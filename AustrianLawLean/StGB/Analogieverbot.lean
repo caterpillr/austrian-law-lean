@@ -30,13 +30,18 @@ Zitate:
 * **Zugunsten des Täters:** RS0088796 (2): „Fall einer zugunsten des Täters zulässigen Analogie“; RS0064076 (1): eine den Täter privilegierende
   Rechtsanwendung sei „auch im Wege von Ähnlichkeitsschlüssen (Gesetzesanalogie) zulässig“.
 * **Strafverfahrensrecht:** RS0088780 (9): „In bezug auf strafprozessuale Vorschriften ist die Schließung einer unbeabsichtigten
-  Regelungslücke im Wege der Analogie generell zulässig.“ RS0105930 (1): „Kein Analogieverbot im Strafverfahrensrecht.“
+  Regelungslücke im Wege der Analogie generell zulässig.“ RS0105930 (1): „Kein Analogieverbot im Strafverfahrensrecht.“ Ob das auch für Eingriffe
+  in Rechte des Beschuldigten (Zwangsmaßnahmen) gilt, sagen beide Sätze nicht; das Modell folgt ihrem Wortlaut (`analogieZuLasten`).
+* **Nicht Strafrecht im engeren Sinn:** RS0088744 (1): Zulässigkeit der Analogie auch zum Nachteil des Täters, „soweit diese nicht materielles Strafrecht
+  (sondern bloß einen Adhäsionsanspruch, hier: § 24 (3) PresseG …) betrifft“ (nicht modelliert).
 
 ## Was modelliert ist
 
 * **`strafbar`:** Eine Tat ist unter einer Lesart strafbar, wenn die Lesart sie erfasst **und** sie im äußersten möglichen Wortsinn der
-  Strafbestimmung liegt (`Auslegung.Rahmen`). Das ist die Übersetzung von „ausdrückliche gesetzliche Strafdrohung“ als Wortsinngrenze, belegt
-  durch RS0088691, RS0088977 und den VwGH oben; **eine Modellentscheidung**, kein Wortlaut des § 1 StGB.
+  Strafbestimmung liegt (`Auslegung.Rahmen`). Das ist die Übersetzung von „ausdrückliche gesetzliche Strafdrohung“ als Wortsinngrenze; sie stützt sich für
+  das StGB auf RS0088691 und RS0088977 (der VwGH-Satz betrifft § 1 VStG, siehe „Nicht modelliert“); **eine Modellentscheidung**, kein Wortlaut des § 1 StGB.
+  Die Rechtssätze sagen nur, dass die Auslegung über den Wortsinn hinaus das Gesetzlichkeitsprinzip überschritte; sie sagen nicht, dass alles
+  innerhalb des äußersten Wortsinns strafbar sei: Die Lesart `l` entscheidet, was innerhalb erfasst ist.
 * **Hauptsatz `analogie_nicht_strafbegruendend`:** Die Menge der strafbaren Fälle unter der analog erweiterten Lesart ist dieselbe wie unter
   der Ausgangslesart. Die Analogie begründet im Modell keine Strafbarkeit.
 * **`Gebiet`, `analogieZuLasten`:** Zulasten des Täters verboten im materiellen Strafrecht und, nach dem VwGH mit einer Entscheidung, im
@@ -58,6 +63,17 @@ Zitate:
   der Schwelle 2 ist die Analogie zugunsten belegt, mit 3 nicht (RS0088796 hat 2 Entscheidungen); eine Entlastung macht nie jemanden
   strafbar, den die Ausgangslesart nicht erfasst hätte.
 * **Im Strafverfahren gilt das Verbot nicht** (`strafverfahren_analogie_erlaubt`, `materiell_und_verwaltungsstraf_verboten`).
+
+## Spannungen
+
+### „Niemals extensiv zum Nachteil“ (RS0008831) gegen „begrenzt extensiv ist zulässig“ (RS0088691)
+**Art:** Höchstgericht
+
+**Wortlaut:** § 1 Abs 1 StGB: „Eine Strafe oder eine vorbeugende Maßnahme darf nur wegen einer Tat verhängt werden, die unter eine ausdrückliche gesetzliche Strafdrohung fällt und schon zur Zeit ihrer Begehung mit Strafe bedroht war.“ (`NOR12029542`)
+
+**Rechtsprechung:** OGH RS0008831 (4 Entscheidungen, Teil b): „Ein Gesetz darf niemals extensiv zum Nachteil eines Beschuldigten (Verurteilten) ausgelegt werden“; OGH RS0088691 (1 Entscheidung): „Begrenzt - extensive Auslegung einer Strafbestimmung (das ist im Rahmen des äußerstmöglichen Wortsinnes der Norm) ist auch zum Nachteil des Täters zulässig, exzessiv - ausdehnende Interpretation (das ist über diese Grenze hinaus) in diese Richtung hin unzulässig“.
+
+**Modell:** folgt RS0088691 (`strafbar`: erfasst und im äußersten Wortsinn); `extensive_auslegung_beispiel` zeigt einen Fall, der unter der üblichen Lesart nicht, unter der äußersten strafbar ist. Folgte das Modell RS0008831 wörtlich, wäre nur die übliche Lesart zulässig.
 
 ## Nicht modelliert
 
@@ -109,8 +125,8 @@ theorem analogiefall_nie_strafbar {α : Type} (l : Lage α) (w : Lesart α) (x :
   refine ⟨by simp [Lage.mitAnalogie, h], ?_⟩
   simp [strafbar, hn]
 
-/-- **Satz (erweiterte Lesart innerhalb der Grenze):** Eine engere Lesart ist nur dann weniger strafbar, wenn die Fälle im Wortsinn
-    liegen: Aus „enger“ folgt „weniger strafbar“. -/
+/-- **Satz (Monotonie der Strafbarkeit; ausgewiesen: entfaltet `strafbar`):** Ist `a` enger als `b` (derselbe Rahmen), dann ist alles, was unter `a`
+    strafbar ist, auch unter `b` strafbar: Die engere Lesart straft nie mehr als die weitere. -/
 theorem strafbar_monoton {α : Type} (r : Rahmen α) {a b : Lesart α} (h : a.enger b) (x : α)
     (hx : strafbar r a x = true) : strafbar r b x = true := by
   simp only [strafbar, Bool.and_eq_true] at hx ⊢
@@ -161,7 +177,7 @@ def analogieZuGunsten (schwelle : Nat) : Zulaessig := if belegt schwelle zugunst
 /-- **Satz (Grenze beidseitig):** Mit der Schwelle 2 ist die Analogie zugunsten des Täters belegt (RS0088796), mit 3 ist sie `offen`. -/
 theorem zugunsten_schwelle : analogieZuGunsten 2 = .erlaubt ∧ analogieZuGunsten 3 = .offen := by decide
 
-/-- **Satz (zugunsten nie verboten):** Das Modell verbietet die Analogie zugunsten des Täters nie. -/
+/-- **Satz (zugunsten nie verboten; ausgewiesen: entfaltet `analogieZuGunsten`):** Das Modell verbietet die Analogie zugunsten des Täters nie. -/
 theorem zugunsten_nie_verboten (schwelle : Nat) : analogieZuGunsten schwelle ≠ .verboten := by
   unfold analogieZuGunsten; split <;> simp
 
@@ -170,20 +186,21 @@ theorem zugunsten_nie_verboten (schwelle : Nat) : analogieZuGunsten schwelle ≠
 def strafbarEntlastet {α : Type} (r : Rahmen α) (l : Lesart α) (schwelle : Nat) (gruppe : α → Bool) (x : α) : Bool :=
   strafbar r l x && !(decide (analogieZuGunsten schwelle = .erlaubt) && gruppe x)
 
-/-- **Satz (Entlastung macht nie strafbar):** Wer unter der Entlastung strafbar ist, war es auch ohne. -/
+/-- **Satz (Entlastung macht nie strafbar; ausgewiesen: entfaltet `strafbarEntlastet`):** Wer unter der Entlastung strafbar ist, war es auch ohne. -/
 theorem entlastung_nie_belastend {α : Type} (r : Rahmen α) (l : Lesart α) (s : Nat) (g : α → Bool) (x : α)
     (h : strafbarEntlastet r l s g x = true) : strafbar r l x = true := by
   simp only [strafbarEntlastet, Bool.and_eq_true] at h
   exact h.1
 
-/-- **Satz (ohne Beleg wirkungslos):** Ist die Analogie zugunsten nicht belegt, ändert die Entlastung nichts. -/
+/-- **Satz (ohne Beleg wirkungslos; ausgewiesen: entfaltet `strafbarEntlastet`):** Ist die Analogie zugunsten nicht belegt, ändert die Entlastung nichts. -/
 theorem entlastung_ohne_beleg_wirkungslos {α : Type} (r : Rahmen α) (l : Lesart α) (s : Nat) (g : α → Bool) (x : α)
     (h : analogieZuGunsten s = .offen) : strafbarEntlastet r l s g x = strafbar r l x := by
   simp [strafbarEntlastet, h]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Beispiel mit der Lage aus `Auslegung`: Fall 2 liegt zwischen üblichem und äußerstem Wortsinn, Fall 3 ist ein Analogiefall. -/
+/-- Beispiel mit der Lage aus `Auslegung`: Fall 2 liegt zwischen üblichem und äußerstem Wortsinn, Fall 3 ist ein Analogiefall. Der `Bereich` der Lage
+    (`privatrecht`) spielt hier keine Rolle, weil nur erwiesene Planwidrigkeit vorkommt; das Beispiel steht für jede Strafbestimmung. -/
 def lageStrafrecht : Lage (Fin 7) := lageBsp .privatrecht
 
 /-- Nicht-Leerheit von `analogie_nicht_strafbegruendend` und `analogiefall_nie_strafbar`: Fall 3 wird von der Analogie erfasst und ist

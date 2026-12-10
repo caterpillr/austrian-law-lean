@@ -17,7 +17,7 @@ open StGB.Analogieverbot ABGB.Auslegung in
 /-- **Frage:** Ein Gericht möchte eine Strafbestimmung auf einen ähnlichen Fall erweitern, den der mögliche Wortsinn der Bestimmung nicht mehr deckt.
     Darf es den Täter bestrafen?
     **Antwort:** Nein, im Modell begründet eine Analogie keine Strafbarkeit: Der Fall wird von der erweiterten Lesart zwar erfasst, liegt aber außerhalb
-    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0008831, RS0107583). Im Strafverfahrensrecht gilt das Verbot nicht (RS0088780). -/
+    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot nicht (RS0088780). -/
 theorem frage_analogie_strafrecht :
     (lageStrafrecht.mitAnalogie rahmenBsp.ueblich).erfasst 3 = true ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3 = false ∧
@@ -56,16 +56,20 @@ theorem frage_luecke_verwaltungsrecht :
 
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Gelten die Auslegungsregeln der §§ 6, 7 ABGB auch für das Bundesstraßen-Mautgesetz, also für öffentliches Recht?
-    **Antwort:** Ja, VwGH und VfGH wenden sie auch im öffentlichen Recht an (VwGH Ra 2025/12/0085, VfGH B54/72). Gefestigt ist das nur bei der Schwelle 1,
-    denn jeder der gelesenen Rechtssätze hat eine Entscheidung; bei der Schwelle 2 ist es eine Lesart ohne gefestigten Beleg. -/
+    **Antwort:** Im Grundsatz ja, aber nicht für beide gleich gut belegt. Zu § 6: Der VwGH geht im öffentlichen Recht nach „den im ABGB normierten
+    grundlegenden Regeln“ vor und nennt § 6 ABGB die „grundlegende Auslegungsregel“ (ECLI:AT:VWGH:2018:RO2018080019.J01, 5 Entscheidungen, und
+    ECLI:AT:VWGH:2017:RA2014080056.L02, 2, unter den gelesenen Treffern). Zu § 7: Nur der VfGH nennt ihn die „auch für den Bereich des öffentlichen
+    Rechtes geltende allgemeine Auslegungsregel“ (B54/72, 1972, und WI-3/49, 1950, je 1 Entscheidung), der VwGH erkennt die Analogie an (Ro 2026/12/0001).
+    Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Die Zahlen sind Untergrenzen. -/
 theorem frage_abgb_im_oeffentlichen_recht :
-    belegt 1 geltungOeffentlichesRecht = true ∧ belegt 2 geltungOeffentlichesRecht = false := by
+    belegt 5 geltungParagraph6Oeffentlich = true ∧ belegt 6 geltungParagraph6Oeffentlich = false ∧
+    belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by
   decide
 
 open BStMG.VignetteAuslegung ABGB.Auslegung Grundlagen.Rechtssatz in
 /-- **Frage:** Entscheidet die Auslegung, ob die Klebevignette 2026 nach dem 30. November 2026 noch gilt, oder hängt das von der Rangfolge der
     Auslegungsmethoden ab?
-    **Antwort:** Ja, es hängt davon ab: Mit Vorrang des Wortsinns gewinnt die wörtliche Lesart, mit Vorrang des Zwecks die Beginn-Lesart, und bei
+    **Antwort:** Im Modell hängt es von der Rangfolge ab (die Auslegung allein entscheidet es nicht): Mit Vorrang des Wortsinns gewinnt die wörtliche Lesart, mit Vorrang des Zwecks die Beginn-Lesart, und bei
     gleichem Rang von Wortsinn und Zusammenhang (Muster des VwGH) bleibt die Frage offen. Eine allgemeine Rangordnung der Methoden gibt es nach OGH RS0008877 nicht. -/
 theorem frage_vignette_rangfolge :
     entscheide rangWortsinn argumente = some .wortlaut ∧ entscheide rangZweck argumente = some .beginn ∧

@@ -709,7 +709,7 @@ def main(argv: list[str]) -> int:
         return stand(a.datei, a.speichern)
 
     if argv[:1] == ["judikatur"]:
-        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm")
+        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm und/oder zu Suchworten im Volltext")
         p.add_argument("norm", nargs="?", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")
         p.add_argument("--suchworte", help="Suchworte im Volltext der Judikatur, z. B. 'bewegliches System'")
         p.add_argument("--gericht", choices=GERICHTE, default="Justiz",

@@ -8,7 +8,8 @@ import AustrianLawLean.Grundlagen.Rechtssatz
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 ABGB `NOR12017696`, § 7 ABGB `NOR12017697`.
 Rechtsprechung (RIS) am 10. Dezember 2026 abgefragt: `ris.py judikatur "ABGB §6"` und `"ABGB §7"` (Justiz, je 50 Rechtssätze von 182
 bzw. 217 Treffern gelesen), `"StGB §1"` (Justiz, alle 94), `"ABGB §6"` und `"ABGB §7"` beim VwGH (je 20 Treffer von 481 bzw. 333) und
-beim VfGH (alle, 5 bzw. 7). **Nur** Normtext und Rechtssätze des RIS; keine Lehrbücher, Kommentare oder Methodenlehre. Was eine
+beim VfGH (alle, 5 bzw. 7), dazu `ris.py judikatur "ABGB §6" --suchworte "öffentlichen Recht"` beim VwGH (20 von 38 Treffern; Review vom
+10. Dezember 2026). **Nur** Normtext und Rechtssätze des RIS; keine Lehrbücher, Kommentare oder Methodenlehre. Was eine
 Methode ist und wann sie greift, steht im Modell nur so weit, wie § 6, § 7 oder ein zitierter Rechtssatz es sagt.
 
 Zitate:
@@ -68,10 +69,15 @@ Zitate:
   ungerechtfertigt und willkürlich wäre“; zur Gänze entkleiden dürfe man die Vorschrift nicht. RS0106113 (42): Nachweis des Gesetzeszwecks.
 * **Im öffentlichen Recht:** OGH RS0008912 (4): „Analogie ist zwar grundsätzlich auch im Verwaltungsrecht erlaubt“, aber „im Zweifel“
   dürfe „aus dem Fehlen einer ausdrücklichen Gesetzesregelung nicht auf eine Lücke geschlossen werden“. VwGH
-  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke „im Zweifel als beabsichtigt“. VwGH (ECLI:AT:VWGH:2026:RA2025120085.L03,
-  1 Entscheidung): „Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
-  vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind.“ VfGH B54/72 (1) nennt die „auch für den
-  Bereich des öffentlichen Rechtes geltenden allgemeinen Auslegungsregel“ des § 7 ABGB.
+  (ECLI:AT:VWGH:2026:RO2026120001.J03 u. a., je 1 Entscheidung): Lücke „im Zweifel als beabsichtigt“.
+* **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** Zu § 6 sagt der VwGH es mehrfach: ECLI:AT:VWGH:2018:RO2018080019.J01 (5 Entscheidungen unter den
+  gelesenen Treffern): „Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses
+  vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in
+  seinem Zusammenhang.“ ECLI:AT:VWGH:2017:RA2014080056.L02 (2): „Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im
+  öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen“. Zu § 7: VfGH B54/72 (1) nennt die „auch für den Bereich
+  des öffentlichen Rechtes geltende allgemeine Auslegungsregel“ des § 7 ABGB (ebenso WI-3/49, 1950); der VwGH erkennt die Analogie im
+  öffentlichen Recht an (ECLI:AT:VWGH:2026:RO2026120001.J03, 1). Dass **beide** Paragrafen in dieser Form (und nicht nur „die im ABGB normierten
+  grundlegenden Regeln“) gelten, sagt kein VwGH-Rechtssatz; für § 7 stehen nur die VfGH-Sätze von 1950 und 1972 und der Analogie-Satz.
 
 ## Befunde
 
@@ -94,16 +100,21 @@ Zitate:
   liefern zwei Rangfolgen verschiedene Lesarten. Welche gilt, sagt im Modell niemand; RS0008877 verneint eine allgemeine Rangordnung.
   Ein Ergebnis wird immer von einem Argument getragen (`entscheide_hat_argument`), und einigen sich die Argumente, ist die Rangfolge
   gleichgültig (`einig_nie_gegenteil`).
-* **Ein eindeutiger Wortlaut blendet die anderen Methoden aus** (`eindeutig_blendet_zweck_aus`), so wie der VwGH es sagt
-  (ECLI:AT:VWGH:2022:RO2018080001.J03, 1 Entscheidung; ECLI:AT:VWGH:2025:RA2024010068.L01, 2 Entscheidungen). Ob ein Wortlaut eindeutig ist,
-  ist Parameter.
+* **Ein eindeutiger Wortlaut blendet die anderen Methoden aus, im Modell nach dem VwGH** (`eindeutig_blendet_zweck_aus`): ECLI:AT:VWGH:2022:RO2018080001.J03
+  (1 Entscheidung): dann „besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“;
+  ECLI:AT:VWGH:2025:RA2024010068.L01 (2): wenn „Zweifel über den Inhalt der Regelung nicht aufkommen“ können, ist die Untersuchung anderer
+  Methoden „nicht möglich“. Das sind Sätze des VwGH zu Verwaltungsgesetzen; die Regel für alle Bereiche ist **Modellentscheidung**. Der OGH
+  sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
+  widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
+  sinnlos blieben (RS0010053); ob das mit dem VwGH-Satz zusammenpasst, ist nicht entschieden. Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine
   spätere Stufe wird nur befragt, wenn die frühere nichts entscheidet; entscheidet keine, ist der Ausgang offen und nicht „kein Anspruch“.
 * **Die Gefestigtheit einer Methode ist eine Schwelle** (`wortsinn_schwelle`, `groessenschluss_nur_einzelentscheidungen`): Der Wortsinn ist
   mit bis zu 40 Entscheidungen belegt, der Größenschluss nur mit je einer; mit der Schwelle 2 fällt er heraus.
-* **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** (`geltung_oeffentliches_recht_schwelle`, `luecke_zweifel_oeffentlich_schwelle`): Ja, belegt durch VwGH
-  und VfGH, aber je Rechtssatz mit einer Entscheidung (unter den gelesenen Treffern); mit der Schwelle 2 ist es nicht mehr gefestigt belegt. Der
-  Zweifelssatz zur Lücke trägt RS0008912 mit 4 Entscheidungen, bei Schwelle 5 fehlt er.
+* **Gelten §§ 6, 7 ABGB im öffentlichen Recht?** (`geltung_paragraph6_schwelle`, `geltung_paragraph7_schwelle`, `luecke_zweifel_oeffentlich_schwelle`): Für § 6
+  ja, nach dem VwGH in ständiger Rechtsprechung (der stärkste Rechtssatz hat 5 Entscheidungen unter den gelesenen Treffern, mit der Schwelle 6 fehlt er);
+  für § 7 stehen die VfGH-Sätze von 1950 bis 1972 und der VwGH-Satz zur Analogie, je mit einer Entscheidung. Der Zweifelssatz zur Lücke trägt RS0008912
+  mit 4 Entscheidungen, bei Schwelle 5 fehlt er. Die Zahlen sind Untergrenzen (Lesestand), keine Aussage über die Rechtslage.
 
 ## Nicht modelliert
 
@@ -414,8 +425,28 @@ def vfghB175_57 : Rechtssatz :=
   { nummer := "ECLI:AT:VFGH:1958:B175.1958", gericht := .vfgh, normen := ["ABGB §6", "ABGB §7"], entscheidungen := 1,
     leitsatz := "Zur Auslegung des § 90 Linzer Bauordnung auch § 85 heranzuziehen und dadurch zum Schluß zu kommen, daß es dem Geist des Gesetzes entspreche, […] entspricht den allgemein anerkannten Auslegungsgrundsätzen (§§ 6, 7 ABGB) und ist daher auch zulässig." }
 
-/-- Rechtssätze, die sagen, dass §§ 6, 7 ABGB (Auslegungsregeln) auch im öffentlichen Recht gelten (Belege der Frage in `Fragen.Auslegung`). -/
-def geltungOeffentlichesRecht : List Rechtssatz := [vwghAbgbOeffentlich, vfghB54_72, vfghB175_57, vfghB174_48, vfghWI3_49]
+/-- VwGH Ro 2018/08/0019 u. a. (5 Entscheidungen, Untergrenze: Ro 2018/08/0019, Ro 2018/10/0033, Ra 2019/01/0312, Ro 2020/01/0013, Fe 2020/05/0001):
+    im öffentlichen Recht gelten die im ABGB normierten grundlegenden Regeln; § 6 ABGB verweist zunächst auf den Wortlaut im Zusammenhang. -/
+def vwghGrundlegendeRegeln : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2018:RO2018080019.J01", gericht := .vwgh, normen := ["ABGB §6", "ABGB §7", "VwRallg"], entscheidungen := 5,
+    leitsatz := "Auch im öffentlichen Recht ist bei einer Interpretation nach jenen grundlegenden Regeln des Rechtsverständnisses vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind. § 6 ABGB verweist zunächst auf die Bedeutung des Wortlautes in seinem Zusammenhang." }
+
+/-- VwGH Ra 2014/08/0056 u. a. (2 Entscheidungen, Untergrenze: Ra 2014/08/0056, Ra 2022/02/0163): im öffentlichen Recht ist nach § 6 ABGB vorzugehen. -/
+def vwghParagraph6 : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2017:RA2014080056.L02", gericht := .vwgh, normen := ["ABGB §6"], entscheidungen := 2,
+    leitsatz := "Nach der ständigen Rechtsprechung des Verwaltungsgerichtshofs ist auch im öffentlichen Recht nach der grundlegenden Auslegungsregel des § 6 ABGB vorzugehen" }
+
+/-- Rechtssätze, die sagen, dass **§ 6 ABGB** auch im öffentlichen Recht gilt (alle VwGH; `vwghAbgbOeffentlich` und `vwghGrundlegendeRegeln` nennen
+    „die im ABGB normierten grundlegenden Regeln“, `vwghParagraph6` nennt § 6). -/
+def geltungParagraph6Oeffentlich : List Rechtssatz := [vwghGrundlegendeRegeln, vwghParagraph6, vwghAbgbOeffentlich]
+
+/-- Rechtssätze, die sagen, dass **§ 7 ABGB** im öffentlichen Recht gilt: VfGH (1950, 1958, 1972) und der VwGH-Satz zur Analogie im öffentlichen Recht. -/
+def geltungParagraph7Oeffentlich : List Rechtssatz := [vfghB54_72, vfghWI3_49, vfghB175_57, vwghAnalogieOeffentlich]
+
+/-- Rechtssätze, die sagen, dass §§ 6, 7 ABGB (Auslegungsregeln) auch im öffentlichen Recht gelten: die beiden Listen zusammen und der VfGH-Satz B174/48
+    (gegenüber Gesetzen gelten die §§ 6 ff., nicht die Vertragsauslegung; er sagt nichts über Privatrecht und öffentliches Recht). Belege der Frage in
+    `Fragen.Auslegung`. -/
+def geltungOeffentlichesRecht : List Rechtssatz := geltungParagraph6Oeffentlich ++ geltungParagraph7Oeffentlich ++ [vfghB174_48]
 
 /-- Rechtssätze zur Regel „im öffentlichen Recht ist eine Lücke im Zweifel beabsichtigt“. -/
 def lueckeZweifelOeffentlich : List Rechtssatz :=
@@ -487,7 +518,9 @@ def Methode.imGesetz : Methode → Bool
   | .wortsinn | .zusammenhang | .absichtGesetzgeber | .gesetzesanalogie | .natuerlicheRechtsgrundsaetze => true
   | _ => false
 
-/-- Die Methode ist belegt: durch den Gesetzestext oder durch einen Rechtssatz mit mindestens `schwelle` Entscheidungen. -/
+/-- Die Methode ist belegt: durch den Gesetzestext oder durch einen Rechtssatz mit mindestens `schwelle` Entscheidungen. „Belegt“ heißt
+    nur, dass ein Rechtssatz (oder das Gesetz) die Methode nennt, nicht dass er ihren Inhalt beschreibt: Bei `Methode.rechtsanalogie` und
+    `Methode.natuerlicheRechtsgrundsaetze` nennt RS0008845 sie nur beim Namen. -/
 def Methode.gefestigtBelegt (schwelle : Nat) (m : Methode) : Bool := m.imGesetz || belegt schwelle m.beleg
 
 /-- **Satz (kein Konstruktor ohne Beleg):** Jede Methode hat mindestens einen Rechtssatz als Beleg. Ausgewiesen: Folgt aus der Liste
@@ -549,18 +582,18 @@ def stufenfolge {β : Type} (worte aehnlich grundsaetze : Option β) : Ausgang �
       | some e => .entschieden .rechtsgrundsaetze e
       | none => .offen
 
-/-- **Satz (Vorrang der ersten Stufe):** Entscheidet die erste Stufe, ist der Ausgang unabhängig von den anderen. -/
+/-- **Satz (Vorrang der ersten Stufe; ausgewiesen: entfaltet `stufenfolge`):** Entscheidet die erste Stufe, ist der Ausgang unabhängig von den anderen. -/
 theorem stufe1_geht_vor {β : Type} (e : β) (a g : Option β) : stufenfolge (some e) a g = .entschieden .worteUndSinn e := rfl
 
-/-- **Satz (zweite Stufe nur nach der ersten):** Die ähnlichen Fälle entscheiden nur, wenn die Worte nichts entscheiden. -/
+/-- **Satz (zweite Stufe nur nach der ersten; ausgewiesen: entfaltet `stufenfolge`):** Die ähnlichen Fälle entscheiden nur, wenn die Worte nichts entscheiden. -/
 theorem stufe2_nur_nach_stufe1 {β : Type} (e : β) (g : Option β) :
     stufenfolge none (some e) g = .entschieden .aehnlicheFaelle e := rfl
 
-/-- **Satz (offen genau dann, wenn keine Stufe entscheidet).** -/
+/-- **Satz (offen genau dann, wenn keine Stufe entscheidet; ausgewiesen: entfaltet `stufenfolge`).** -/
 theorem offen_gdw {β : Type} (w a g : Option β) : stufenfolge w a g = .offen ↔ (w = none ∧ a = none ∧ g = none) := by
   cases w <;> cases a <;> cases g <;> simp [stufenfolge]
 
-/-- **Satz (jedes Ergebnis hat einen Beleg):** Was entschieden wird, ist das Ergebnis einer der drei Stufen. -/
+/-- **Satz (jedes Ergebnis hat einen Beleg; ausgewiesen: entfaltet `stufenfolge`):** Was entschieden wird, ist das Ergebnis einer der drei Stufen. -/
 theorem stufenfolge_hat_beleg {β : Type} (w a g : Option β) (s : Stufe7) (e : β) (h : stufenfolge w a g = .entschieden s e) :
     w = some e ∨ a = some e ∨ g = some e := by
   cases w <;> cases a <;> cases g <;> simp_all [stufenfolge]
@@ -688,7 +721,7 @@ def Lage.behandlung {α : Type} (l : Lage α) (x : α) : Behandlung :=
 def Lage.mitAnalogie {α : Type} (l : Lage α) (w : Lesart α) : Lesart α :=
   ⟨fun x => w.erfasst x || decide (l.behandlung x = .analogie)⟩
 
-/-- **Satz (Kennzeichnung der Analogie):** Analogie ist geboten genau dann, wenn der Fall außerhalb des äußersten Wortsinns liegt, die
+/-- **Satz (Kennzeichnung der Analogie; ausgewiesen: entfaltet `Lage.behandlung`):** Analogie ist geboten genau dann, wenn der Fall außerhalb des äußersten Wortsinns liegt, die
     Planwidrigkeit erwiesen ist und der Fall vergleichbar ist. -/
 theorem behandlung_analogie_iff {α : Type} (l : Lage α) (x : α) :
     l.behandlung x = .analogie ↔
@@ -723,7 +756,7 @@ theorem ohne_erwiesene_luecke_keine_analogie {α : Type} (l : Lage α) (w : Lesa
   have : l.behandlung x ≠ .analogie := fun h2 => h x ((behandlung_analogie_iff l x).1 h2).2.1
   simp [this]
 
-/-- **Satz (Umkehrschluss bei beabsichtigter Lücke):** Ist die Lücke erwiesen beabsichtigt und der Fall außerhalb des Wortsinns, bleibt er
+/-- **Satz (Umkehrschluss bei beabsichtigter Lücke; ausgewiesen: entfaltet `Lage.behandlung`):** Ist die Lücke erwiesen beabsichtigt und der Fall außerhalb des Wortsinns, bleibt er
     von der Ausgangslesart unerfasst und wird auch von der Analogie nicht erfasst (RS0008870). -/
 theorem beabsichtigte_luecke_bleibt {α : Type} (l : Lage α) (w : Lesart α) (x : α) (ha : l.rahmen.aeusserst.erfasst x = false)
     (hp : l.planwidrig x = some false) (hw : w.erfasst x = false) :
@@ -732,13 +765,13 @@ theorem beabsichtigte_luecke_bleibt {α : Type} (l : Lage α) (w : Lesart α) (x
   refine ⟨h1, ?_⟩
   simp [Lage.mitAnalogie, hw, h1]
 
-/-- **Satz (öffentliches Recht: Zweifel geht gegen die Analogie):** Ist im öffentlichen Recht die Planwidrigkeit zweifelhaft und der Fall
+/-- **Satz (öffentliches Recht: Zweifel geht gegen die Analogie; ausgewiesen: entfaltet `Lage.behandlung`, dessen Zweig die Rechtssätze zur Regel machen):** Ist im öffentlichen Recht die Planwidrigkeit zweifelhaft und der Fall
     außerhalb des Wortsinns, ist die Lücke im Modell beabsichtigt, nie Analogie (RS0008912, VwGH Ro 2026/12/0001). -/
 theorem oeffentlich_zweifel_keine_analogie {α : Type} (l : Lage α) (x : α) (hb : l.bereich = .oeffentlichesRecht)
     (hp : l.planwidrig x = none) (ha : l.rahmen.aeusserst.erfasst x = false) : l.behandlung x = .beabsichtigteLuecke := by
   simp [Lage.behandlung, ha, hp, hb]
 
-/-- **Satz (Privatrecht: Zweifel bleibt offen):** Im Privatrecht sagt RS0008912 nur „anders als im Privatrecht“; das Modell bleibt bei
+/-- **Satz (Privatrecht: Zweifel bleibt offen; ausgewiesen: entfaltet `Lage.behandlung`):** Im Privatrecht sagt RS0008912 nur „anders als im Privatrecht“; das Modell bleibt bei
     zweifelhafter Lücke offen und erfindet keine Vermutung. -/
 theorem privat_zweifel_offen {α : Type} (l : Lage α) (x : α) (hb : l.bereich = .privatrecht)
     (hp : l.planwidrig x = none) (ha : l.rahmen.aeusserst.erfasst x = false) : l.behandlung x = .offen := by
@@ -794,7 +827,7 @@ theorem reduktion_enger {α : Type} (v : Reduktion α) (w : Lesart α) : (v.lesa
     simp at hx
     exact hx.1
 
-/-- **Satz (ohne Nachweis keine Reduktion):** Fehlt einer der beiden Nachweise, bleibt die Lesart. -/
+/-- **Satz (ohne Nachweis keine Reduktion; ausgewiesen: entfaltet `Reduktion.lesart`):** Fehlt einer der beiden Nachweise, bleibt die Lesart. -/
 theorem reduktion_ohne_nachweis {α : Type} (v : Reduktion α) (w : Lesart α) (h : v.nachgewiesen = false) : v.lesart w = w := by
   simp [Reduktion.lesart, h]
 
@@ -901,7 +934,10 @@ def Methode.wortlautgruppe : Methode → Bool
 
 /-- Die zulässigen Argumente: Ist der Wortlaut eindeutig (Parameter), zählen nur Argumente der Wortlautgruppe, denn „besteht für eine
     weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“ (VwGH, ECLI:AT:VWGH:2022:RO2018080001.J03, 1 Entscheidung;
-    ebenso ECLI:AT:VWGH:2025:RA2024010068.L01, 2). Ist er nicht eindeutig, zählen alle. -/
+    ebenso ECLI:AT:VWGH:2025:RA2024010068.L01, 2). Ist er nicht eindeutig, zählen alle. **Modellentscheidung:** Die Rechtssätze sind solche des VwGH
+    zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Die Wortlautgruppe
+    (Wortsinn und Zusammenhang) folgt dem VwGH-Satz zum Vorrang der Wortinterpretation „in Verbindung mit der grammatikalischen und der
+    systematischen Auslegung“. -/
 def zulaessige {L : Type} (eindeutig : Bool) (args : List (Argument L)) : List (Argument L) :=
   if eindeutig then args.filter (fun a => a.methode.wortlautgruppe) else args
 
@@ -1007,10 +1043,20 @@ example : ({ lageBsp .privatrecht with planwidrig := fun _ => none } : Lage (Fin
 
 /-! ## Rechtssätze zur Geltung im öffentlichen Recht -/
 
-/-- **Satz (Geltung im öffentlichen Recht, Schwelle):** Dass §§ 6, 7 ABGB im öffentlichen Recht gelten, belegen VwGH und VfGH je mit einer
-    Entscheidung (unter den gelesenen Treffern): mit der Schwelle 1 belegt, mit 2 nicht. -/
+/-- **Satz (§ 6 im öffentlichen Recht, Schwelle):** Der stärkste Rechtssatz (`vwghGrundlegendeRegeln`) hat unter den gelesenen Treffern 5
+    Entscheidungen: mit der Schwelle 5 belegt, mit 6 nicht (Grenze beidseitig; Untergrenze, keine Aussage über die Rechtslage). -/
+theorem geltung_paragraph6_schwelle :
+    belegt 5 geltungParagraph6Oeffentlich = true ∧ belegt 6 geltungParagraph6Oeffentlich = false := by decide
+
+/-- **Satz (§ 7 im öffentlichen Recht, Schwelle):** Die Rechtssätze zu § 7 tragen je eine Entscheidung (unter den gelesenen Treffern):
+    mit der Schwelle 1 belegt, mit 2 nicht. -/
+theorem geltung_paragraph7_schwelle :
+    belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by decide
+
+/-- **Satz (Geltung im öffentlichen Recht, Schwelle):** Alle Rechtssätze zusammen: mit der Schwelle 5 belegt, mit 6 nicht. Die Schwelle 5 trägt
+    nur die Aussage zu § 6; für § 7 siehe `geltung_paragraph7_schwelle`. -/
 theorem geltung_oeffentliches_recht_schwelle :
-    belegt 1 geltungOeffentlichesRecht = true ∧ belegt 2 geltungOeffentlichesRecht = false := by decide
+    belegt 5 geltungOeffentlichesRecht = true ∧ belegt 6 geltungOeffentlichesRecht = false := by decide
 
 /-- **Satz (Zweifel zur Lücke im öffentlichen Recht, Schwelle):** Der Satz „Lücke im Zweifel beabsichtigt“ ist durch RS0008912 mit 4
     Entscheidungen belegt: mit der Schwelle 4 belegt, mit 5 nicht (Grenze beidseitig). -/

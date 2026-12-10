@@ -98,7 +98,7 @@ theorem belegt_antitone (s t : Nat) (h : s ≤ t) (rs : List Rechtssatz) (hr : b
 /-- Ausgewiesen: Eine leere Liste von Rechtssätzen belegt nichts. -/
 theorem belegt_nil (s : Nat) : belegt s [] = false := rfl
 
-/-- Beispiel (Nicht-Leerheit): Ein Rechtssatz mit vier Entscheidungen. -/
+/-- Beispiel (Nicht-Leerheit): Ein **erfundener** Rechtssatz mit vier Entscheidungen (die Nummer `RS0000000` ist keine echte RS-Nummer). -/
 def beispielVier : Rechtssatz :=
   { nummer := "RS0000000", gericht := .ogh, normen := ["ABGB §6"], entscheidungen := 4, leitsatz := "Beispiel" }
 

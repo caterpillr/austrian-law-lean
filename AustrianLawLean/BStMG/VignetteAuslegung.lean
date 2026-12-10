@@ -21,11 +21,12 @@ Zitate:
 
 ## Gelten §§ 6, 7 ABGB für das BStMG?
 
-Das Bundesstraßen-Mautgesetz ist öffentliches Recht. Dass die Auslegungsregeln der §§ 6, 7 ABGB dort gelten, sagen nur Rechtssätze von VwGH und VfGH:
-VwGH (ECLI:AT:VWGH:2026:RA2025120085.L03, 1 Entscheidung unter den gelesenen Treffern): „Auch im öffentlichen Recht ist bei einer Interpretation nach
-jenen grundlegenden Regeln des Rechtsverständnisses vorzugehen, die im ABGB für den Bereich der Privatrechtsordnung normiert sind.“ VfGH B54/72
-(1 Entscheidung) nennt die „auch für den Bereich des öffentlichen Rechtes geltenden allgemeinen Auslegungsregel“ des § 7 ABGB. Das Modell nimmt das mit der
-Schwelle 1 als belegt (`geltung_belegt`), mit der Schwelle 2 nicht mehr. **Ausgewiesen:** Es ist keine gefestigte Linie im Sinn einer höheren Schwelle.
+Das Bundesstraßen-Mautgesetz ist öffentliches Recht. Ein Rechtssatz zum BStMG selbst steht im Lesestand nicht. Allgemein sagen Rechtssätze: Der VwGH geht im
+öffentlichen Recht nach „jenen grundlegenden Regeln des Rechtsverständnisses“ vor, „die im ABGB für den Bereich der Privatrechtsordnung normiert sind“
+(ECLI:AT:VWGH:2018:RO2018080019.J01, 5 Entscheidungen unter den gelesenen Treffern), und nach „der grundlegenden Auslegungsregel des § 6 ABGB“
+(ECLI:AT:VWGH:2017:RA2014080056.L02, 2); für § 7 nennt der VfGH B54/72 (1 Entscheidung, 1972) die „auch für den Bereich des öffentlichen Rechtes
+geltende allgemeine Auslegungsregel“ des § 7 ABGB. Das Modell nimmt § 6 mit der Schwelle 5 als belegt (`geltung_paragraph6_schwelle`), § 7 mit der Schwelle 1
+(`geltung_belegt`). **Ausgewiesen:** Das sind Untergrenzen des Lesestands; für § 7 stehen nur VfGH-Sätze von 1950 bis 1972 und ein VwGH-Satz zur Analogie.
 
 ## Die Argumente (`argumente`)
 
@@ -139,8 +140,9 @@ def argumente : List (Argument LesartAb) :=
   [argWortsinnBerechtigung, argWortsinnFahrttag, argZusammenhangBerechtigung, argZusammenhangPreisformel, argZweckRueckwirkung,
    argMaterialienVignettenjahr]
 
-/-- Die Rechtssätze, die die Geltung der §§ 6, 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungOeffentlichesRecht`). -/
-theorem geltung_belegt : belegt 1 geltungOeffentlichesRecht = true ∧ belegt 2 geltungOeffentlichesRecht = false := by decide
+/-- Die Rechtssätze, die die Geltung des § 7 ABGB im öffentlichen Recht belegen (`Auslegung.geltungParagraph7Oeffentlich`): Schwelle 1 ja, 2 nein; die
+    Rechtssätze zu § 6 trägt `Auslegung.geltung_paragraph6_schwelle`. -/
+theorem geltung_belegt : belegt 1 geltungParagraph7Oeffentlich = true ∧ belegt 2 geltungParagraph7Oeffentlich = false := by decide
 
 /-- **Satz (Rangfolge entscheidet):** Mit Wortsinn-Vorrang gewinnt die wörtliche Lesart, mit Zweck-Vorrang die Beginn-Lesart, mit dem VwGH-Muster
     (Wortsinn und Zusammenhang gleichrangig) bleibt die Frage offen. -/
