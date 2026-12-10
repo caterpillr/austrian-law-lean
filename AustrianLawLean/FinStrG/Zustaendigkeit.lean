@@ -59,6 +59,28 @@ Wertbeträge).
   Wertbeträge die Zuständigkeitsgrenze des § 53 Abs 1 FinStrG oder der auf die Finanzvergehen nach § 35 Abs 1
   bis 3 FinStrG entfallende strafbestimmende Wertbetrag jene des § 53 Abs 2 FinStrG übersteigt“ (mit Verweis auf
   Lässig in WK² FinStrG § 53 Rz 14). Das Modell rechnet das als `summeUeberGrenze`.
+* **OGH 13 Os 58/13y vom 19. 11. 2013, RS0129114** (Entscheidungstext `JJT_20131119_OGH0002_0130OS00058_13Y0000_000`,
+  ECLI:AT:OGH0002:2013:0130OS00058.13Y.1119.000). Der Fall betraf
+  acht Hinterziehungen nach § 33 (Umsatzsteuer und Einkommensteuer, je vier Veranlagungsjahre), „deren
+  strafbestimmende Wertbeträge zwar insgesamt, nicht jedoch je für sich die [...] Grenze für die gerichtliche
+  Zuständigkeit [...] übersteigen“ (damals 100 000 Euro). Der Rechtssatz: „Zusammenrechnung der Abgabenbeträge bei
+  mehreren Finanzvergehen setzt nach § 53 Abs 1 FinStrG voraus, dass alle diese von einem Täter vorsätzlich
+  begangenen Finanzvergehen in die örtliche und sachliche Zuständigkeit derselben Finanzstrafbehörde fielen, womit
+  ausschließlich die gleiche gesetzliche sachliche und örtliche Zuständigkeit der Finanzstrafbehörde erster Instanz
+  gemeint ist.“ Das stützt die Eingabe `dieselbe` und zeigt, dass Umsatzsteuer und Einkommensteuer (verschiedene
+  Abgabenarten, beide § 33) in eine Summe gehören (`gemischte_abgabenarten_summe`; Fall vom OGH nur als
+  Anklagevorwurf zur Zuständigkeitsfrage behandelt, entschieden wurde die Frage der Zuständigkeit derselben Behörde).
+  Dazu OGH 13 Os 86/15v vom 23. 9. 2015 und 13 Os 80/18s (RS0130300): „Da die abgabenbehördliche Kompetenz
+  grundsätzlich die finanzstrafbehördliche nach sich zieht (§ 58 Abs 1 FinStrG), hindert im Regelungsbereich des § 58
+  Abs 1 lit f FinStrG ein Wohnsitzwechsel des Abgabepflichtigen nur dann die Zusammenrechung der strafbestimmenden
+  Wertbeträge (§ 53 Abs 1 erster Satz FinStrG), wenn vor diesem Wechsel von der damals zuständig gewesenen
+  Abgabenbehörde ein Finanzstrafverfahren eingeleitet worden ist“ (Schreibweise „Zusammenrechung“ wie im RIS).
+* **Abgefragt (Issue #42, Stand 9. 12. 2026):** `ris.py judikatur "FinStrG §53"` Justiz (alle 70 Rechtssätze
+  durchgesehen), Volltextsuche Justiz mit „Abgabenhehlerei“, „Zusammenrechnung“, „strafbestimmende Wertbeträge“,
+  „Zoll“, „Umsatzsteuer“ (auch mit dem Feld Norm § 53 Abs 1 und Abs 2) und Vwgh mit „Zusammenrechnung strafbestimmende
+  Wertbeträge“: keine Entscheidung, die eine Gruppe mit Abgabenhehlerei (§ 37 Abs 1 lit b) oder mit
+  Abgabenhinterziehung nach § 33 zusammen mit Eingangsabgabenvergehen zusammenrechnet. Die älteren Rechtssätze
+  zu § 53 Abs 1 lit b (etwa RS0086538, RS0086835) betreffen die frühere Fassung des Absatzes.
 
 ## Befunde
 
@@ -85,7 +107,8 @@ nach Abs 2 allein 75 000 Euro übersteigt. Das war früher anders gerechnet (je 
 Fälle gegen 150 000 Euro). Entschieden hat der OGH den Fall Schmuggel mit vorsätzlichem Eingriff in Monopolrechte
 (§ 44 Abs 1); die Übertragung auf andere gemischte Gruppen (etwa Zollhinterziehung mit Hinterziehung von
 Umsatzsteuer) folgt dem Wortlaut („Summe der maßgeblichen strafbestimmenden Wertbeträge“), ist aber nicht
-ausdrücklich entschieden. Die Gruppe des Abs 2 (`Art.eingangsAusgangsabgaben`) umfasst nach dem Wortlaut beide
+ausdrücklich entschieden. Issue #42, teilweise: Für gleichartige Gruppen aus Umsatz- und Einkommensteuer (beide § 33) liegt 13 Os 58/13y vor;
+für § 33 zusammen mit § 35 oder § 37 Abs 1 ist keine Entscheidung gefunden. Die Gruppe des Abs 2 (`Art.eingangsAusgangsabgaben`) umfasst nach dem Wortlaut beide
 Fälle: lit a (Schmuggel und Hinterziehung von Eingangs- oder Ausgangsabgaben nach § 35) und lit b
 (Abgabenhehlerei nach § 37 Abs 1 mit Sachen, hinsichtlich derer ein Schmuggel, eine Verzollungsumgehung oder
 eine Verkürzung von Eingangs- oder Ausgangsabgaben begangen wurde). Das Modell behandelt beide gleich; ob die
@@ -240,6 +263,19 @@ theorem gemischte_gruppe_gesamtsumme :
     organ sonst [zoll, sonst] true false = .gericht ∧
     organ zoll50 [zoll50, ust70] true false = .spruchsenatWertbetrag ∧
     organ zoll80 [zoll80] true false = .gericht := by
+  decide
+
+/-- Befund (OGH 13 Os 58/13y, RS0129114; Wortlaut § 53 Abs 1): Hinterziehungen von Umsatzsteuer und Einkommensteuer
+    (beide § 33, hier Art `sonstige`) werden über die Abgabenarten hinweg zusammengerechnet: 60 000 und 100 000 Euro
+    sind einzeln bei der Behörde, zusammen (160 000 Euro) beim Gericht; 60 000 und 80 000 Euro (140 000 Euro) bleiben
+    beim Spruchsenat (über 33 000 Euro, nicht Gericht); bei nicht derselben Finanzstrafbehörde gibt es keine Zusammenrechnung. -/
+theorem gemischte_abgabenarten_summe :
+    let ust : Vergehen := { wertCent := 6000000, vorsaetzlich := true }
+    let est : Vergehen := { wertCent := 10000000, vorsaetzlich := true }
+    let est80 : Vergehen := { est with wertCent := 8000000 }
+    organ ust [ust, est] true false = .gericht ∧
+    organ ust [ust, est80] true false = .spruchsenatWertbetrag ∧
+    organ ust [ust, est] false false = .spruchsenatWertbetrag := by
   decide
 
 /-- Befund (§ 53 Abs 1 letzter Satz): Ein schon rechtskräftig entschiedenes Vergehen zählt nicht mit: das
