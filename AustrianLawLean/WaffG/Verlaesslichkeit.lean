@@ -114,13 +114,13 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   **Issue #68, tiefere Suche (9. 12. 2026), Normgeschichte:** Z 4 steht seit der Stammfassung (BGBl. I Nr. 12/1997) unverändert
   im Gesetz (RIS-Fassung vom 1. 6. 2011, NOR12066045: „sofern er bereits zweimal wegen einer solchen verurteilt worden ist“). Die
   ErläutRV 457 BlgNR XX. GP (S 43, zu § 8) sagen: „§ 8 entspricht sinngemäß dem § 6 des geltenden Waffengesetzes; eine
-  inhaltliche Änderung der Verläßlichkeitskriterien wurde zwar nicht vorgenommen“, zu Abs 3 aber nichts zur Zahl der
+  inhaltliche Änderung der Verläßlichkeitskriterien wurde zwar nicht vorgenommen, doch hat das Verfahren zur Feststellung des
+  Vorliegens der Verläßlichkeit eine zusätzliche Determinierung (Abs. 7) erhalten“, zu Abs 3 aber nichts zur Zahl der
   Verurteilungen. Der Vorläufer, § 6 Abs 2 Z 1 WaffG 1986 (NOR12064757, Fassung vom 1. 6. 1996), schloss die Verlässlichkeit
   aus bei einer Verurteilung „zu einer Freiheitsstrafe von mehr als zwei Monaten oder zu einer Geldstrafe von mehr als 120
-  Tagessätzen oder öfter als zweimal zu geringeren Strafen“; nach § 6 Abs 3 Z 2 waren bedingt nachgesehene Verurteilungen „im
-  Sinne des Abs. 2 nicht zu berücksichtigen“. „Öfter als zweimal“ heißt mindestens drei Verurteilungen, (bei Strafen
-  unter den genannten Grenzen). Das stützt
-  die Lesart `.wortlaut` (drei) als sinngemäße Fortführung, ist aber Normgeschichte und Materialien, keine Entscheidung zu § 8
+  Tagessätzen oder öfter als zweimal zu geringeren Strafen“; nach § 6 Abs 3 Z 2 waren Verurteilungen zu einer Geldstrafe oder zu höchstens sechs Monaten Freiheitsstrafe, die bedingt
+  nachgesehen wurden, „im Sinne des Abs. 2 nicht zu berücksichtigen“. „Öfter als zweimal zu geringeren Strafen“ heißt
+  mindestens drei Verurteilungen. Das stützt die Lesart `.wortlaut` (drei) als sinngemäße Fortführung, ist aber Normgeschichte und Materialien, keine Entscheidung zu § 8
   Abs 3 Z 4; die Technik (Abs 4 Satz 2 statt „nicht zu berücksichtigen“) hat sich geändert, und der VwGH hat 2004 zwei
   Verurteilungen genügen lassen. Die Auslegung von „bereits zweimal“ bleibt damit offen.
   Weitere Abfragen (9. 12. 2026): VwGH mit den Suchworten „WaffG zweimal verurteilt Z 4“, „Waffengesetz zweimal verurteilt“,

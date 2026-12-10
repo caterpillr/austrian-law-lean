@@ -211,19 +211,24 @@ theorem suche_delikt_hat_rahmen (n : Bodenfunde.Nachforschung) (d : Delikt)
   all_goals simp_all [rahmen]
   all_goals subst h; rfl
 
-/-- Beispiel (Issue 83, offen): Wann hält das Modell den Verfall für möglich, und was geschieht mit dem
-    Hälfteanteil des Finders nach § 399 ABGB? Der Sondengänger ohne Bewilligung (Nachforschung nach § 10
-    Abs 1) hat Münzen im Wert von 4 000 Euro gefunden:
-    Verfall ist möglich, und die Teilung nach § 399 ABGB gibt dem Finder 2 000 Euro und der Grundeigentümerin
-    2 000 Euro. Ob der Verfall diese Hälften erfasst (Finderanteil, gar Anteil der Grundeigentümerin), sagen
-    weder das DMSG noch die Rechtsprechung; das Modell trifft darüber keine Aussage, es gibt die Teilung
-    nach ABGB und die bloße Möglichkeit des Verfalls nebeneinander an. Für das Delikt nach § 10 Abs 2 (Gerät auf
-    geschütztem Grund) sieht das Modell keinen Verfall vor. Ob der Finderanteil verloren geht oder bleibt,
-    ist hier nicht bewiesen. -/
+/-- Beispiel (Issue 83, offen): Wann hält das Modell den Verfall für möglich, und was geschieht mit den
+    Hälften nach §§ 399, 400 ABGB? Der Sondengänger ohne Bewilligung (Nachforschung nach § 10 Abs 1) hat
+    Münzen im Wert von 4 000 Euro gefunden: Verfall ist möglich. Die Teilung nach § 399 ABGB gibt dem Finder
+    2 000 Euro und der Grundeigentümerin 2 000 Euro, **wenn § 400 ABGB den Finder nicht trifft**. Hat er den
+    Schatz ohne Wissen und Willen des Nutzungseigentümers aufgesucht oder sich dabei einer unerlaubten
+    Handlung schuldig gemacht, fällt seine Hälfte nach § 400 ABGB dem Angeber, sonst dem Staat zu (hier:
+    Finder 0, Grundeigentümerin 2 000 Euro, Staat 2 000 Euro; `Bodenfunde.sondengaenger_verliert_anteil`).
+    Ob schon die Nachforschung ohne Bewilligung nach dem DMSG eine „unerlaubte Handlung“ im Sinn von § 400
+    ABGB ist, ist nicht entschieden. Ob der Verfall nach § 37 Abs 3 DMSG diese Hälften erfasst (Finderanteil,
+    gar Anteil der Grundeigentümerin), sagen weder das DMSG noch die Rechtsprechung; das Modell trifft darüber
+    keine Aussage, es gibt die Teilung nach ABGB und die bloße Möglichkeit des Verfalls nebeneinander an. Für
+    das Delikt nach § 10 Abs 2 (Gerät auf geschütztem Grund) sieht das Modell keinen Verfall vor. Was mit dem
+    Finderanteil geschieht, wenn der Verfall ausgesprochen wird, ist hier nicht bewiesen. -/
 theorem verfall_und_schatzanteil_beispiel :
     deliktFuerSuche sondengaenger = some .nachforschungOhneBewilligung ∧
     verfallMoeglich .nachforschungOhneBewilligung = true ∧
     ABGB.Fund.schatzteilung { wert := 400000 } = ⟨200000, 200000, 0, 0⟩ ∧
+    ABGB.Fund.schatzteilung { wert := 400000, finderVerwirkt := true } = ⟨0, 200000, 0, 200000⟩ ∧
     verfallMoeglich .metallsuchgeraetAufGeschuetztemGrund = false := by
   decide
 

@@ -62,8 +62,8 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
   Erlass, bindet kein Gericht): „Der Steuersatz beträgt 1 Prozent des 14.600 Euro übersteigenden
   Einheitswertes.“ Die Finanzverwaltung rechnet also auch nach der Überschusslesart; eine gerichtliche
   Entscheidung ist das nicht (Issue 89, teilweise).
-* **Materialien und Normgeschichte (Issue #89, Stand 10. 12. 2026):** Die Fassung ab 1. 6. 1962
-  (NOR40260303) lautet in § 4 Abs 2 „1 v. H. des maßgebenden Einheitswertes, soweit dieser 50.000 S
+* **Materialien und Normgeschichte (Issue #89, Stand 10. 12. 2026):** Die Fassung ab 6. 1. 1962
+  (BGBl. Nr. 4/1962, NOR40260303) lautet in § 4 Abs 2 „1 v. H. des maßgebenden Einheitswertes, soweit dieser 50.000 S
   übersteigt“, in § 3 Abs 2 Z 1 „bis einschließlich 50.000 S“ (NOR40260297); die Fassung vom 1. 1. 1990
   (NOR12045743) nennt 200.000 S in beiden, die Euro-Fassung 14 600 Euro in beiden. Der Wortlaut „soweit
   dieser … übersteigt“ blieb also bei allen Betragsumstellungen derselbe. Die Erläuternden Bemerkungen

@@ -109,8 +109,9 @@ Abgefragt (Issue #85, Stand 10. 12. 2026): § 93 Abs 6 EStG schließt mit „Der
 ermächtigt, eine Verordnung zur Durchführung dieser Bestimmung sowie zur Durchführung des § 96 Abs. 4 Z 2 zu
 erlassen.“ (RIS, geltende Fassung). Im RIS (Bundesrecht, konsolidiert; Titel- und Volltextsuche nach
 Verlustausgleich und Steuerreporting) fand sich keine Verordnung dazu; die einzige einschlägige Verordnung ist die
-Steuerreportingverordnung (NOR40264557 bis NOR40264560), deren § 1 bis 4 keine Regel zum 31. Dezember für den
-Verlustausgleich der Bank enthalten (§ 3 Abs 3 und § 4 behandeln Quellensteuer und Fonds). VwGH (Norm
+Steuerreportingverordnung (NOR40264557 bis NOR40264560), die nicht auf die Ermächtigung in § 93 Abs 6, sondern auf
+§ 96 Abs 5 und § 27 Abs 8 EStG gestützt ist (BGBl. II Nr. 213/2024, Eingang der Verordnung); ihre §§ 1 bis 4 enthalten keine Regel
+zum 31. Dezember für den Verlustausgleich der Bank (§ 3 Abs 3 und § 4 behandeln Quellensteuer und Fonds). VwGH (Norm
 „EStG 1988 §93 Abs6“): nur Ro 2016/13/0024 (13. 9. 2017, Rechtssatz 1), eine Entscheidung zur älteren Fassung des
 Abs 6 über den Steuerabzug bei Betriebseinnahmen, nicht zum Verlustausgleich; Volltextsuche (Verlustausgleich,
 depotführende Stelle, Gutschrift, ab 2012) in Vwgh, Bvwg und Justiz ohne Treffer. Die Lesart Kalenderjahr bleibt

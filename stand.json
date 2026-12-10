@@ -1000,7 +1000,8 @@
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
       ]
     },
     {
@@ -19105,7 +19106,7 @@
         "AustrianLawLean/BWAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
-      "notiz": "Abs 1 und 2 zitiert (Z 2 lit b und c gekürzt); Fassung ab 1. 6. 1962 (NOR40260297) zur Normgeschichte (Issue #89)",
+      "notiz": "Abs 1 und 2 zitiert (Z 2 lit b und c gekürzt); Fassung ab 6. 1. 1962 (BGBl. Nr. 4/1962, NOR40260297) zur Normgeschichte (Issue #89)",
       "historisch": [
         "NOR40260297"
       ]
@@ -19120,7 +19121,7 @@
         "AustrianLawLean/BWAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
-      "notiz": "nur Abs 2 zitiert; Fassungen ab 1. 6. 1962 (NOR40260303, 50.000 S) und ab 3. 8. 1973 (NOR12045743, 200.000 S) zur Normgeschichte (Issue #89)",
+      "notiz": "nur Abs 2 zitiert; Fassungen ab 6. 1. 1962 (BGBl. Nr. 4/1962, NOR40260303, 50.000 S) und ab 3. 8. 1973 (NOR12045743, 200.000 S) zur Normgeschichte (Issue #89)",
       "historisch": [
         "NOR40260303",
         "NOR12045743"
@@ -20085,9 +20086,10 @@
       "dokumentnummer": "NOR40273697",
       "dateien": [
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
-        "AustrianLawLean/Fragen/Mietvertragscheck.lean"
+        "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
       ],
-      "notiz": "Abs 4: § 29 nF gilt für Verträge nach dem 31.12.2025; Wortlaut zitiert"
+      "notiz": "Abs 4: § 29 nF gilt für Verträge nach dem 31.12.2025; Wortlaut zitiert (WGG/Mietrecht.lean: sinngemäß, Issue #62)"
     },
     {
       "kurz": "UGB",
