@@ -51,6 +51,20 @@ Materialien und Richtlinie (kein Rechtssatz; keine Entscheidung gefunden):
   Erwägungsgrund nennt die Berechnungsangabe nicht unter den Voraussetzungen.
   Ergebnis: Die Frage der Annahme (4) ist durch diese Quellen nicht entschieden (Issue 26).
 
+Entscheidung (Verbandsverfahren, Issue #26, teilweise): **OGH 9 Ob 18/23x, 27. 9. 2023**
+(`ECLI:AT:OGH0002:2023:0090OB00018.23X.0927.000`, RIS `JJT_20230927_OGH0002_0090OB00018_23X0000_000`),
+Klausel 6 (Preisänderungen). Das Berufungsgericht hatte die Klausel auch deshalb für intransparent
+gehalten, weil „gemäß § 8 Abs 1 letzter Satz PRG im Pauschalreisevertrag anzugeben sei, wie
+Preisänderungen zu berechnen seien“; die Revision hielt dagegen, in § 8 PRG finde sich „keine
+Verpflichtung zur ‚genauen‘ Angabe der Berechnung mehr“. Der OGH entschied darüber nicht, sondern
+hielt die Klausel „schon deshalb für intransparent, weil sie durch den in der Klausel fehlenden
+Hinweis auf das gesetzliche Rücktrittsrecht dem typischen Reisenden dieses Recht verschleiert“
+(Rz 53). Die Frage, ob die fehlende Berechnungsangabe die Preiserhöhung unzulässig macht, ist damit
+weiter offen; die Entscheidung betrifft zudem die Klauselkontrolle nach § 6 Abs 3 KSchG, nicht die
+Zulässigkeit einer einzelnen Erhöhung. Abfragen ohne Treffer zu § 8 PRG: Justiz (Suchworte
+Pauschalreisevertrag, Reiseveranstalter, Preiserhöhung), Vwgh, Vfgh, Lvwg, Bvwg; ein EuGH-Urteil
+zu Art 10 der Richtlinie wurde nicht gefunden (Websuche).
+
 ## Befunde
 
 * **Die 20-Tage-Grenze** (`zu_spaet_unzulaessig`): Eine Preiserhöhung, die dem Reisenden weniger als
@@ -68,7 +82,7 @@ Preiserhöhung sich „unmittelbar“ aus der Änderung ergibt, sagt der Aufrufe
 (`tageVorBeginn ≥ 20`). (4) **Offen:** `voraussetzungen` macht auch die Angabe der Berechnungsweise
 im Vertrag (`berechnungImVertrag`, § 8 Abs 1 Satz 2) zur Bedingung der Zulässigkeit; Satz 1 nennt als
 Bedingungen nur den Vorbehalt und den Hinweis auf die Preissenkung. Die Lesart ist vertretbar, aber
-nicht entschieden: Art 10 Abs 1 der Richtlinie und die ErläutRV (siehe „Rechtsprechung“) sprechen von der
+nicht entschieden (Issue #26, teilweise: OGH 9 Ob 18/23x ließ die Frage offen): Art 10 Abs 1 der Richtlinie und die ErläutRV (siehe „Rechtsprechung“) sprechen von der
 Berechnungsangabe getrennt von den beiden Voraussetzungen, nennen aber keine Rechtsfolge.
 
 ## Nicht modelliert
