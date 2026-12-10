@@ -31,7 +31,8 @@ Der Fall führt durch die Module `StbG/Verleihung.lean`, `StbG/Lebensunterhalt.l
 * **Regulärer Weg:** 131 Monate rechtmäßiger Aufenthalt, 131 davon niedergelassen und 14 Monate Ausland
   innerhalb der geforderten 120 Monate (weniger als 20 v.H. von 120) erfüllen § 10 Abs 1 Z 1; mit Lebensunterhalt, Nachweisen und
   allgemeinen Voraussetzungen ist die Verleihung zulässig, aber kein Anspruch
-  (`dilara_regulaer`).
+  (`dilara_regulaer`). Der Lebensunterhalt reicht dabei nur, weil nach § 10 Abs 5 Satz 4 StbG von den 950 Euro
+  Aufwendungen 386,43 Euro unberücksichtigt bleiben.
 * **Auslandsaufenthalt über 20 v.H.:** Bei 26 Monaten Ausland innerhalb der 120 Monate (mehr als 24) wird der Fristenlauf
   unterbrochen (§ 15 Abs 1 Z 3); die Aufenthaltsvoraussetzung ist nicht erfüllt, das Ergebnis ist
   `fehlt .aufenthalt` (`dilara_zu_lange_im_ausland`).
@@ -134,14 +135,17 @@ def monateAlternativ : List Monat :=
 
 /-- Der Lebensunterhalt nach § 10 Abs 1 Z 7, Abs 1b und Abs 5 (`StbG.Lebensunterhalt.pruefen`) für einen
     Zeitraum: Richtsätze 2024 bis 2026, freie Station 2026, kein Kinderbetreuungsgeld, ohne Sozialhilfe;
-    die Wertung nach Abs 1b ist verneint (Annahme des Falls: Dilara ist gesund und erwerbsfähig). -/
+    die Wertung nach Abs 1b ist verneint (Annahme des Falls: Dilara ist gesund und erwerbsfähig). Die
+    Offen-Ausgänge von `pruefen` würden hier als „nicht gesichert“ gelesen; sie sind mit diesen Eingaben
+    unerreichbar (ohne Kinderbetreuungsgeld fallen die Lesarten zusammen, Abs 1b ist entschieden). -/
 def lebensunterhalt (ms : List Monat) : Bool :=
   pruefen richtsaetze2024bis2026 freieStation2026 [] ms true .nein == .gesichert
 
 /-- Befund: Dilara erfüllt auf dem regulären Weg alle Voraussetzungen; die Verleihung ist zulässig,
-    ein Anspruch besteht auf diesem Weg nicht. -/
+    ein Anspruch besteht auf diesem Weg nicht. Der Lebensunterhalt reicht nur mit § 10 Abs 5 Satz 4 StbG;
+    ohne ihn (`schwelleErreicht`) reichte er nicht. -/
 theorem dilara_regulaer :
-    lebensunterhalt monate = true ∧
+    lebensunterhalt monate = true ∧ schwelleErreicht richtsaetze2024bis2026 monate = false ∧
     pruefe .regulaer dilara aufenthalt (lebensunterhalt monate) nachweise allgemeinOk
       = .verleihungZulaessig := by
   decide

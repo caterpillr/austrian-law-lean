@@ -98,6 +98,36 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
   Personen zu prüfen, ob das Haushaltseinkommen den "Haushaltsrichtsatz" nach § 293 Abs. 1 ASVG
   erreicht“. Das Modell rechnet mit dem Richtsatz für Alleinstehende (Annahme 4); andere Haushalte sind
   andere Werte des Parameters `Richtsaetze`.
+* **„Durchgehend“ in den Rechtssätzen zum Sozialhilfebezug** (VwGH Ra 2017/01/0013, 6. 11. 2018,
+  ECLI:AT:VWGH:2018:RA2017010013.L04; gleichlautend Ro 2020/01/0003, ECLI:AT:VWGH:2022:RO2020010003.J02, und
+  Ra 2019/01/0085, ECLI:AT:VWGH:2019:RA2019010085.L03): „Ein vorübergehender Sozialhilfebezug in der nicht
+  geltend gemachten Zeit der letzten sechs Jahre steht der Erfüllung der Voraussetzung des hinreichend
+  gesicherten Lebensunterhalts gemäß § 10 Abs. 1 Z 7 StbG 1985 nicht entgegen (vgl. VwGH 20.6.2017, Ra
+  2017/01/0127, Rn. 9, sowie RV 2303 BglNr 24. GP, 8). Vielmehr ist der Lebensunterhalt des Fremden dann
+  gemäß § 10 Abs. 5 StbG hinreichend gesichert, wenn in der geltend gemachten Zeit der letzten sechs Jahre
+  vor Antragstellung sein Einkommen durchgehend dem Durchschnitt der Richtsätze des § 293 ASVG der letzten
+  drei Jahre vor Antragstellung erreicht hat, ohne dass dabei Sozialhilfeleistungen der
+  Gebietskörperschaften in Anspruch genommen wurden.“ Der Rechtssatz handelt dem Zusammenhang nach davon, in
+  welchem Zeitraum keine Sozialhilfe bezogen sein darf. Die Formel stammt aus der Rechtslage vor der Novelle
+  BGBl. I Nr. 136/2013 (VwGH 2006/01/0888, 16. 12. 2009, ECLI:AT:VWGH:2009:2006010888.X02: „deren Einkommen
+  durchgehend den "Haushaltsrichtsatz" gemäß § 293 Abs. 1 ASVG erreicht hat“, für den „maßgeblichen Zeitraum
+  der letzten drei Jahre vor dem Entscheidungszeitpunkt“); damals lehnte der VwGH eine Durchrechnung ab
+  (VwGH 2008/01/0494, 4. 9. 2008, ECLI:AT:VWGH:2008:2008010494.X05: „Diese Rechtsansicht wird vom
+  Verwaltungsgerichtshof nicht geteilt.“). Eine Entscheidung nach 2013, die trotz erreichten Durchschnitts
+  auf einzelne Monate abstellt, fand sich unter den Rechtssätzen nicht (Suchwort „durchgehend“: sieben
+  Treffer mit derselben Formel). Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
+  Einkommens“); die strengere **Lesart** „jeder Monat“ (nicht der Wortlaut eines Rechtssatzes) ist zum
+  Vergleich `jederMonatErreicht` (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`).
+* **Unterhalt im gemeinsamen Haushalt** (VwGH 2006/01/0888, X02, wie oben): „ist bei einem gemeinsamen
+  Haushalt von Unterhaltsberechtigtem und Unterhaltsverpflichtetem unter Berücksichtigung der zu
+  versorgenden Personen zu prüfen, ob das Haushaltseinkommen den "Haushaltsrichtsatz" nach § 293 Abs. 1
+  ASVG erreicht“. `anrechenbarerUnterhalt` (Satz 5) gilt daher nur für Unterhalt von einem Verpflichteten
+  außerhalb des gemeinsamen Haushalts (Annahme 6).
+* **Vermögen zählt nicht** (VwGH Ro 2017/01/0003, 30. 4. 2018, ECLI:AT:VWGH:2018:RO2017010003.J03): „da der
+  Gesetzgeber selbst hier ausschließlich auf Einkommensquellen wiederkehrender Natur abstellt“; ebenso Ra
+  2019/01/0004, ECLI:AT:VWGH:2019:RA2019010004.L06 („bestehendes Vermögen an sich bei der Berechnung
+  regelmäßiger eigener Einkünfte nach § 10 Abs. 5 StbG außer Betracht zu bleiben hat“). Im Modell gibt es
+  nur Einkünfte.
 * **Abs 1b eng** (VwGH Ra 2025/01/0149, 14. 7. 2026, ECLI:AT:VWGH:2026:RA2025010149.L03): „Allein eine auf
   Grund des Alters bedingte eingeschränkte Erwerbsfähigkeit des Verleihungswerbers stellt ebenso wie das
   Erreichen des Pensionsalters keinen mit der in § 10 Abs. 1b StbG 1985 angeführten Behinderung oder
@@ -135,8 +165,13 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
 * **Kinderbetreuungsgeld: zwei Lesarten (`lesartB_dann_lesartA`, `kbg_lesarten`, `kbg_rettet`):** Satz 6
   sagt nicht, wie die privilegierten Monate in den Durchschnitt eingehen. Lesart A (sie zählen mindestens
   mit dem Durchschnitt der Richtsätze) ist für jeden Zeitraum mindestens so günstig wie Lesart B (sie fallen
-  aus dem Durchschnitt heraus); bei hohem Einkommen in den privilegierten Monaten geht nur A auf. `pruefen`
-  gibt dann `offenLesartSatz6` aus, nicht „gesichert“ (`gesichert_nur_wenn_beide_lesarten`).
+  aus dem Durchschnitt heraus, es sei denn, der Durchschnitt aller Monate reicht); bei einem privilegierten
+  Monat mit hohem und einem mit niedrigem Einkommen geht nur A auf. `pruefen` gibt dann `offenLesartSatz6`
+  aus, nicht „gesichert“ (`gesichert_nur_wenn_beide_lesarten`). In beiden Lesarten schadet
+  Kinderbetreuungsgeld nie (`kbg_schadet_nie`, `pruefen_kbg_schadet_nie`).
+* **Die strengere Lesart „jeder Monat“ (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`):**
+  Erreicht jeder Monat den Durchschnitt der Richtsätze, dann auch der Durchschnitt, nicht umgekehrt (18 Monate
+  mit 1 600 Euro und 18 mit 1 000 Euro). Zur Formel „durchgehend“ in Rechtssätzen siehe oben.
 
 **Annahmen:** (1) „Im Durchschnitt von 36 Monaten“: genau 36 verschiedene Monate aus den letzten
 72 vor dem Antragszeitpunkt, darunter die letzten sechs; der Antragsteller wählt den Zeitraum (Materialien
@@ -148,44 +183,24 @@ das Zwölffache der Summe der drei Richtsätze). (3) Das Nettoeinkommen eines Mo
 minus regelmäßige Aufwendungen und kann negativ sein. (4) Der Richtsatz nach § 293 ASVG ist als
 Alleinstehender-Wert gewählt; Ehepaare und Unterhaltsberechtigte (andere Sublit.) sind ein anderer
 Parameterwert, nicht modelliert. (5) Satz 4 (**Lesart**): Der Betrag `f` bleibt je Monat einmal von der
-Summe der regelmäßigen Aufwendungen unberücksichtigt, höchstens bis zu deren Höhe; welches Jahr der
-freien Station gilt, ist Parameter (Beispiele mit 2026). (6) Satz 5 (**Lesart**): „das pfändungsfreie
-Existenzminimum gemäß § 291a“ ist der unpfändbare Freibetrag von `EO.Existenzminimum.freibetrag` bei
-monatlicher Leistung; anrechenbar ist höchstens der pfändbare Teil (`anrechenbarerUnterhalt`). (7) Satz 6
-(**Lesarten A und B**, siehe Befunde): Privilegiert sind nur Monate mit Kinderbetreuungsgeld unter den
-letzten sechs vor dem Antrag.
-
-## Spannungen
-
-### Der Durchschnitt des Wortlauts und das „durchgehend“ erreichte Einkommen
-**Art:** Höchstgericht
-
-**Wortlaut:** § 10 Abs 5 Satz 1 StbG „wenn feste und regelmäßige eigene Einkünfte […] zum
-Entscheidungszeitpunkt im Durchschnitt von 36 Monaten aus den letzten sechs Jahren vor dem
-Antragszeitpunkt vom Fremden nachgewiesen werden“ (`NOR40278073`).
-
-**Rechtsprechung:** VwGH Ra 2019/01/0138, 31. 5. 2021 (ECLI:AT:VWGH:2021:RA2019010138.L04), ebenso Ra
-2017/01/0013, 6. 11. 2018 (ECLI:AT:VWGH:2018:RA2017010013.L04) und Ro 2020/01/0003, 18. 10. 2022
-(ECLI:AT:VWGH:2022:RO2020010003.J02): „Vielmehr ist der Lebensunterhalt des Fremden dann gemäß § 10 Abs. 5
-StbG hinreichend gesichert, wenn in der geltend gemachten Zeit der letzten sechs Jahre vor Antragstellung
-sein Einkommen durchgehend dem Durchschnitt der Richtsätze des § 293 ASVG der letzten drei Jahre vor
-Antragstellung erreicht hat, ohne dass dabei Sozialhilfeleistungen der Gebietskörperschaften in Anspruch
-genommen wurden.“ Dagegen VwGH Ra 2017/01/0127, 20. 6. 2017 (ECLI:AT:VWGH:2017:RA2017010127.L03): die
-einkommensstärksten Monate „für die Ermittlung des durchschnittlichen Einkommens“. Zur Rechtslage vor
-der Novelle BGBl. I Nr. 136/2013 hatte der VwGH eine Durchrechnung über 36 Monate abgelehnt (VwGH
-2008/01/0494, 4. 9. 2008, ECLI:AT:VWGH:2008:2008010494.X05: „Diese Rechtsansicht wird vom
-Verwaltungsgerichtshof nicht geteilt.“).
-
-**Modell:** folgt dem Wortlaut („im Durchschnitt“, `schwelleErreichtMit`); die Lesart „jeder Monat“ ist
-`jederMonatErreicht`. Sie zieht den Durchschnitt nach sich (`jeder_monat_dann_durchschnitt`), nicht
-umgekehrt: Bei 18 Monaten mit 1 600 Euro und 18 Monaten mit 1 000 Euro ist der Durchschnitt erreicht,
-aber nicht jeder Monat (`durchschnitt_ohne_jeden_monat`).
+Summe der regelmäßigen Aufwendungen unberücksichtigt, höchstens bis zu deren Höhe. `f` ist ein einziger Wert
+für alle 36 Monate (Vereinfachung: der Wert ändert sich jährlich, das Modell rechnet mit dem Wert eines
+Jahres, die Beispiele mit 2026). (6) Satz 5 (**Lesart**): „das pfändungsfreie Existenzminimum gemäß § 291a“
+ist der unpfändbare Freibetrag von `EO.Existenzminimum.freibetrag` bei monatlicher Leistung; anrechenbar
+ist höchstens der pfändbare Teil (`anrechenbarerUnterhalt`). Das gilt nur für einen Verpflichteten
+außerhalb des gemeinsamen Haushalts (im gemeinsamen Haushalt rechnet der VwGH mit dem Haushaltsrichtsatz,
+siehe oben, nicht modelliert). Die Zahl `n` der Unterhaltsberechtigten des Verpflichteten zählt den
+Fremden selbst mit (§ 291a Abs 2 Z 2 EO: „für jede Person, der der Verpflichtete gesetzlichen Unterhalt
+gewährt“). (7) Satz 6 (**Lesarten A und B**, siehe Befunde): Privilegiert sind nur Monate mit
+Kinderbetreuungsgeld unter den letzten sechs vor dem Antrag. **Lesart:** `ohneSozialhilfe` gilt für den
+ganzen Zeitraum, auch für die privilegierten Monate; der Wortlaut („gilt … der Lebensunterhalt jedenfalls
+als hinreichend gesichert“) ließe auch zu, dass Sozialhilfe in diesen Monaten nicht schadet.
 
 ## Nicht modelliert
 
 * Die Nachweisführung (Beweislast beim Verleihungswerber, VwGH Ra 2023/01/0166), die
-  Entscheidungszeitpunkt-Regel, Vermögen und Sparguthaben (zählen nach VwGH Ra 2019/01/0004 nicht als
-  Einkünfte; im Modell gibt es sie nicht), freiwillige Zuwendungen Dritter (VwGH Ra 2023/01/0208), die
+  Entscheidungszeitpunkt-Regel, Vermögen und Sparguthaben (siehe Rechtsprechung), freiwillige Zuwendungen
+  Dritter (VwGH Ra 2023/01/0208), der Haushaltsrichtsatz bei Unterhalt im gemeinsamen Haushalt, die
   Prognose künftiger Selbsterhaltung und wie Kinderbetreuungsgeld selbst als Einkunft zählt.
 * `lebensunterhaltGesichert` und die Fälle, die es verwenden, rechnen ohne Satz 4 bis 6; die vollständige
   Prüfung ist `pruefen`.
@@ -494,10 +509,11 @@ theorem satz4_entscheidet :
     schwelleErreicht richtsaetze2024bis2026 (monate36 150000 60000) = false := by
   decide
 
-/-! ## Spannung: „im Durchschnitt“ und „durchgehend“ -/
+/-! ## Vergleich: „im Durchschnitt“ und „jeder Monat“ -/
 
-/-- Strengere Lesart (VwGH Ra 2019/01/0138, „durchgehend“, siehe `## Spannungen`): Jeder geltend gemachte
-    Monat erreicht für sich den Durchschnitt der Richtsätze (`3 · Nettobetrag ≥ Summe der Richtsätze`). -/
+/-- Strengere **Lesart** zum Vergleich (nicht der Wortlaut eines Rechtssatzes; zur Formel „durchgehend“ in
+    VwGH-Rechtssätzen siehe `## Rechtsprechung` im Kopf): Jeder geltend gemachte Monat erreicht für sich
+    den Durchschnitt der Richtsätze (`3 · Nettobetrag ≥ Summe der Richtsätze`). -/
 def jederMonatErreicht (r : Richtsaetze) (f : Nat) (ms : List Monat) : Bool :=
   ms.all fun m => decide ((r.summe : Int) ≤ 3 * m.nettoMit f)
 
@@ -548,7 +564,8 @@ theorem durchschnitt_ohne_jeden_monat :
     übersteigt. **Lesart** (Annahme 6): „nur der das pfändungsfreie Existenzminimum … übersteigende
     Einkommensteil“ ist `EO.Existenzminimum.pfaendbar` bei monatlicher Leistung mit dem Richtsatz
     `richtsatz`, dem Merkmal Sonderzahlungen `s`, `n` Unterhaltsberechtigten des Verpflichteten und seiner
-    Berechnungsgrundlage `bg`; anrechenbar ist das Kleinere aus Anspruch und diesem Teil. -/
+    Berechnungsgrundlage `bg`; anrechenbar ist das Kleinere aus Anspruch und diesem Teil. Nur für einen
+    Verpflichteten außerhalb des gemeinsamen Haushalts; `n` zählt den Fremden mit (Annahme 6). -/
 def anrechenbarerUnterhalt (anspruch richtsatz : Nat) (s : Bool) (n bg : Nat) : Nat :=
   min anspruch (EO.Existenzminimum.pfaendbar .monat richtsatz s n bg)
 
@@ -606,10 +623,37 @@ def erreichtA (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat) : B
 /-- Die nicht privilegierten Monate. -/
 def ohneKbg (kbg : List Nat) (ms : List Monat) : List Monat := ms.filter fun m => !kbgMonat kbg m
 
-/-- **Lesart B** zu Satz 6: Privilegierte Monate werden aus dem Durchschnitt herausgenommen; die übrigen
-    Monate müssen im Durchschnitt die Richtsätze erreichen. -/
+/-- Der Durchschnitt aller geltend gemachten Monate erreicht den Durchschnitt der Richtsätze, ohne
+    Rücksicht auf Satz 6 (bei 36 Monaten dasselbe wie `schwelleErreichtMit`, `durchschnittAlle_36`). -/
+def durchschnittAlle (r : Richtsaetze) (f : Nat) (ms : List Monat) : Bool :=
+  decide ((ms.length : Int) * r.summe ≤ 3 * summeMit f ms)
+
+/-- **Lesart B** zu Satz 6: Privilegierte Monate werden aus dem Durchschnitt herausgenommen, die übrigen
+    Monate müssen im Durchschnitt die Richtsätze erreichen; oder der Durchschnitt aller Monate reicht
+    (Satz 6 begünstigt nur, „jedenfalls“; ohne diesen Zusatz könnte das Herausnehmen von Monaten mit hohem
+    Einkommen schaden). -/
 def erreichtB (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat) : Bool :=
   decide (((ohneKbg kbg ms).length : Int) * r.summe ≤ 3 * summeMit f (ohneKbg kbg ms))
+    || durchschnittAlle r f ms
+
+/-- Ausgewiesen: Bei 36 Monaten ist `durchschnittAlle` die Schwelle des Satzes 2 (mit Satz 4). -/
+theorem durchschnittAlle_36 (r : Richtsaetze) (f : Nat) (ms : List Monat) (hl : ms.length = 36) :
+    durchschnittAlle r f ms = schwelleErreichtMit r f ms := by
+  simp only [durchschnittAlle, schwelleErreichtMit, hl, Richtsaetze.summe]
+  apply decide_eq_decide.mpr
+  push_cast
+  omega
+
+/-- Lesart A zählt jeden Monat mindestens mit seinem dreifachen Nettobetrag. -/
+theorem summeA_ge (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat) :
+    3 * summeMit f ms ≤ summeA r f kbg ms := by
+  induction ms with
+  | nil => simp [summeA, summeMit]
+  | cons m ms ih =>
+    have hb : 3 * m.nettoMit f ≤ beitragA r f kbg m := by
+      unfold beitragA; split <;> omega
+    simp only [summeA, summeMit]
+    omega
 
 /-- Hilfssatz: Länge mal Richtsätze minus Beiträge nach A ist höchstens der Fehlbetrag der übrigen
     Monate. -/
@@ -641,9 +685,18 @@ theorem summeA_abschaetzung (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : L
     (Mindestens-Fiktion), für jeden Zeitraum. -/
 theorem lesartB_dann_lesartA (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat)
     (h : erreichtB r f kbg ms = true) : erreichtA r f kbg ms = true := by
-  have := summeA_abschaetzung r f kbg ms
-  simp only [erreichtA, erreichtB, decide_eq_true_eq] at h ⊢
+  have h1 := summeA_abschaetzung r f kbg ms
+  have h2 := summeA_ge r f kbg ms
+  simp only [erreichtA, erreichtB, durchschnittAlle, Bool.or_eq_true, decide_eq_true_eq] at h ⊢
   omega
+
+/-- Befund: Kinderbetreuungsgeld schadet in beiden Lesarten nie: Wer ohne Satz 6 die Schwelle erreicht
+    (Durchschnitt aller Monate), erreicht sie mit jeder Liste privilegierter Monate nach A und nach B. -/
+theorem kbg_schadet_nie (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat)
+    (h : durchschnittAlle r f ms = true) :
+    erreichtA r f kbg ms = true ∧ erreichtB r f kbg ms = true := by
+  have hb : erreichtB r f kbg ms = true := by simp [erreichtB, h]
+  exact ⟨lesartB_dann_lesartA r f kbg ms hb, hb⟩
 
 /-- Ausgewiesen (Rechnung mit der Definition): Ohne Kinderbetreuungsgeld ist Lesart A bei 36 Monaten
     die Schwelle des Satzes 2 (mit Satz 4). -/
@@ -662,24 +715,41 @@ theorem ohne_kbg_wie_satz2 (r : Richtsaetze) (f : Nat) (ms : List Monat) (hl : m
   push_cast
   omega
 
-/-- Zeitraum mit Kinderbetreuungsgeld: in den letzten drei Monaten (1 bis 3) 2 000 Euro (Bezug neben
-    Erwerbseinkommen; wie das Kinderbetreuungsgeld selbst zählt, ist nicht modelliert), in den übrigen 33
-    Monaten 1 250 Euro, keine Aufwendungen. -/
+/-- Zeitraum mit Kinderbetreuungsgeld in den Monaten 1 und 2 vor dem Antrag: im Monat 1 3 000 Euro
+    Einkünfte, im Monat 2 keine (wie das Kinderbetreuungsgeld selbst als Einkunft zählt, ist nicht
+    modelliert), in den übrigen 34 Monaten 1 230 Euro, keine Aufwendungen. -/
+def monateKbgGemischt : List Monat :=
+  (List.range 36).map fun i =>
+    { vorAntrag := i + 1, einkuenfte := if i = 0 then 300000 else if i = 1 then 0 else 123000,
+      aufwendungen := 0 }
+
+/-- Befund: Die beiden Lesarten des Satzes 6 gehen auseinander. Mit Kinderbetreuungsgeld in den Monaten
+    1 und 2 reicht der Zeitraum nach Lesart A (Monat 1 zählt mit 3 000 Euro, Monat 2 mit dem Durchschnitt
+    der Richtsätze), nach Lesart B nicht (die übrigen 34 Monate liegen mit 1 230 Euro unter 1 266,78 Euro,
+    und der Durchschnitt aller 36 Monate reicht auch nicht). Ohne Kinderbetreuungsgeld reicht er nach
+    keiner; liegt der Bezug vor dem sechsten Monat vor dem Antrag (hier: Monate 7 bis 9), wirkt er nicht. -/
+theorem kbg_lesarten :
+    erreichtA richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt = true ∧
+    erreichtB richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt = false ∧
+    erreichtA richtsaetze2024bis2026 freieStation2026 [] monateKbgGemischt = false ∧
+    erreichtB richtsaetze2024bis2026 freieStation2026 [] monateKbgGemischt = false ∧
+    ohneKbg [7, 8, 9] monateKbgGemischt = monateKbgGemischt := by
+  decide
+
+/-- Zeitraum mit hohem Einkommen in den Monaten mit Kinderbetreuungsgeld: in den letzten drei Monaten
+    2 000 Euro, in den übrigen 33 Monaten 1 250 Euro, keine Aufwendungen. -/
 def monateKbg : List Monat :=
   (List.range 36).map fun i =>
     { vorAntrag := i + 1, einkuenfte := if i < 3 then 200000 else 125000, aufwendungen := 0 }
 
-/-- Befund: Die beiden Lesarten des Satzes 6 gehen auseinander. Mit Kinderbetreuungsgeld in den Monaten
-    1 bis 3 reicht der Zeitraum nach Lesart A (die drei Monate zählen mit ihren 2 000 Euro), nach Lesart B
-    nicht (es bleiben 33 Monate mit 1 250 Euro, unter 1 266,78 Euro). Ohne Kinderbetreuungsgeld reicht er
-    nach beiden; liegt der Bezug vor dem sechsten Monat vor dem Antrag (hier: Monate 7 bis 9), wirkt er
-    nicht. -/
-theorem kbg_lesarten :
+/-- Befund (Beispiel zu `kbg_schadet_nie`): Ohne die Monate 1 bis 3 lägen die übrigen 33 Monate unter dem
+    Durchschnitt der Richtsätze; der Durchschnitt aller 36 Monate reicht, also bleibt es nach beiden
+    Lesarten erfüllt. -/
+theorem kbg_schadet_nicht_beispiel :
+    decide ((((ohneKbg [1, 2, 3] monateKbg).length : Int)) * richtsaetze2024bis2026.summe ≤
+      3 * summeMit freieStation2026 (ohneKbg [1, 2, 3] monateKbg)) = false ∧
     erreichtA richtsaetze2024bis2026 freieStation2026 [1, 2, 3] monateKbg = true ∧
-    erreichtB richtsaetze2024bis2026 freieStation2026 [1, 2, 3] monateKbg = false ∧
-    erreichtA richtsaetze2024bis2026 freieStation2026 [] monateKbg = true ∧
-    erreichtB richtsaetze2024bis2026 freieStation2026 [] monateKbg = true ∧
-    ohneKbg [7, 8, 9] monateKbg = monateKbg := by
+    erreichtB richtsaetze2024bis2026 freieStation2026 [1, 2, 3] monateKbg = true := by
   decide
 
 /-- Zeitraum mit niedrigem Einkommen in den Monaten mit Kinderbetreuungsgeld: in den letzten sechs
@@ -702,8 +772,8 @@ theorem kbg_rettet :
 inductive Ergebnis where
   /-- Abs 5 erfüllt (nach beiden Lesarten des Satzes 6). -/
   | gesichert
-  /-- Abs 5 nicht erfüllt, aber der Fremde kann den Lebensunterhalt aus nicht zu vertretenden Gründen
-      dauerhaft nicht sichern (Abs 1 Z 7 zweiter Fall, Abs 1b; Wertung `ja`). -/
+  /-- Abs 5 nicht nach beiden Lesarten des Satzes 6 erfüllt, aber der Fremde kann den Lebensunterhalt aus
+      nicht zu vertretenden Gründen dauerhaft nicht sichern (Abs 1 Z 7 zweiter Fall, Abs 1b; Wertung `ja`). -/
   | unverschuldet
   /-- Erfüllt nach Lesart A des Satzes 6, nicht nach Lesart B: offen. -/
   | offenLesartSatz6
@@ -740,11 +810,28 @@ theorem gesichert_nur_wenn_beide_lesarten (r : Richtsaetze) (f : Nat) (kbg : Lis
     cases hA : erreichtA r f kbg ms <;> simp_all
 
 open Grundlagen.Wertung in
+/-- Befund: Kinderbetreuungsgeld macht aus „gesichert“ nie etwas anderes: Ist der Lebensunterhalt ohne
+    privilegierte Monate gesichert, dann mit jeder Liste `kbg`. -/
+theorem pruefen_kbg_schadet_nie (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat)
+    (o : Bool) (w : Wertung) (h : pruefen r f [] ms o w = .gesichert) :
+    pruefen r f kbg ms o w = .gesichert := by
+  obtain ⟨hz, ho, hB, _⟩ := gesichert_nur_wenn_beide_lesarten r f [] ms o w h
+  have hl : ohneKbg [] ms = ms := by
+    simp [ohneKbg, kbgMonat]
+  have hd : durchschnittAlle r f ms = true := by
+    simp only [erreichtB, hl, Bool.or_eq_true] at hB
+    rcases hB with hB | hB
+    · simpa [durchschnittAlle] using hB
+    · exact hB
+  have hk := (kbg_schadet_nie r f kbg ms hd).2
+  simp [pruefen, hz, ho, hk]
+
+open Grundlagen.Wertung in
 /-- Beispiele für jeden Ausgang von `pruefen`. -/
 theorem pruefen_ausgaenge :
     pruefen richtsaetze2024bis2026 freieStation2026 [] (monate36 150000 60000) true .nein
       = .gesichert ∧
-    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2, 3] monateKbg true .nein
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt true .nein
       = .offenLesartSatz6 ∧
     pruefen richtsaetze2024bis2026 freieStation2026 [] (monate36 100000 60000) true .ja
       = .unverschuldet ∧
