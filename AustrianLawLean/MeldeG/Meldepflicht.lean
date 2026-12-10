@@ -93,7 +93,7 @@ Abgefragt für § 2 und § 5: `ris.py judikatur "MeldeG §2" --gericht Vwgh` (29
 `"MeldeG §2 Abs3"` (5) mit Text; `"MeldeG §5" --gericht Vwgh` (ein Treffer zum MeldeG 1972, nicht einschlägig; zu § 5 in
 der geltenden Fassung keine Rechtsprechung gefunden).
 * **Rechtsprechungssatz: VwGH 98/02/0449, 29. 9. 2000** (ECLI:AT:VWGH:2000:1998020449.X01; Normen MeldeG § 2 Abs 3 Z 1,
-  § 3 Abs 1, § 22 Abs 1 Z 1): Wer die Unterkunft immer wieder kurz verlässt, gibt sie damit nicht auf. „Der Umstand, dass er
+  § 3 Abs 1, § 22 Abs 1 Z 1): Wer die Unterkunft immer wieder kurz verlässt, gibt sie damit für sich allein nicht auf. „Der Umstand, dass er
   JEWEILS VOR ERREICHEN DER ZWEIMONATSFRIST das Haus verlassen habe, kann für sich allein im Sinn der angeführten Judikatur
   nicht als Aufgabe der Unterkunft gewertet werden. Eine Aufgabe der Unterkunft läge etwa dann vor, wenn aus den äußeren
   Umständen - etwa Entfernung der persönlichen Gegenstände des täglichen Gebrauches aus der Wohnung - hervorgekommen wäre,
@@ -106,7 +106,7 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   § 2 Abs 3 Z 2): „§ 2 Abs. 3 Z. 2 MeldeG 1991 steht nicht dem im Beschwerdefall gemäß § 17 Abs. 4 leg. cit. erfolgten
   Auftrag zur Ummeldung entgegen, weil erstere Bestimmung, wie sich aus dem Normzusammenhang ergibt, auf Aufenthalte in
   Krankenanstalten zugeschnitten ist, die bloß vorübergehend (und typischerweise nicht langfristig) sind.“ Das betrifft das
-  Reklamationsverfahren (nicht modelliert); `Personengruppe.pflegling` nennt die Schranke im Docstring, das Modell prüft sie nicht.
+  Reklamationsverfahren (nicht modelliert); `Personengruppe.pflegling` gibt den Satz im Docstring wieder; das Modell prüft die Dauer des Aufenthalts bei Z 2 nicht.
 * **VwGH 2001/10/0209, 20. 12. 2004** (ECLI:AT:VWGH:2004:2001100209.X02; Normen u. a. MeldeG § 1 Abs 7, § 2 Abs 3 Z 3): „Der
   Umstand, dass Minderjährige in den in § 2 Abs. 3 Z 3 Meldegesetz 1991 genannten Fällen, so auch bei der Unterbringung in
   Jugendheimen, nicht zu melden sind, sofern sie schon anderswo gemeldet sind, bedeutet nicht, dass die Bestimmung des
@@ -135,28 +135,32 @@ der geltenden Fassung keine Rechtsprechung gefunden).
 * **Hauptwohnsitz für jede Liste (`keiner_iff`, `eindeutig_ueberwiegt`, `ohne_mittelpunkt_egal`):** Das Modell findet genau
   dann keinen Hauptwohnsitz, wenn an keinem Wohnsitz der Mittelpunkt der Lebensbeziehungen liegt. Nennt es einen Wohnsitz,
   dann liegt dort ein Mittelpunkt, und jeder andere Wohnsitz mit Mittelpunkt hat ein echt geringeres Naheverhältnis (das
-  „überwiegende Naheverhältnis“ des § 1 Abs 7). Wohnsitze ohne Mittelpunkt ändern das Ergebnis nie, wie hoch ihr
+  „überwiegende Naheverhältnis“ des § 1 Abs 7). Angefügte Wohnsitze ohne Mittelpunkt ändern das Ergebnis nie, wie hoch ihr
   Naheverhältnis auch ist.
 * **Wer länger bleibt, wird nie frei (`laenger_bleibt_pflicht`):** Ist eine Unterkunftnahme zu melden, dann auch jede gleiche,
   die später endet. Die Ausnahmen nach der Dauer (§ 2 Abs 2 Z 1: drei Tage; Abs 3 Z 1: zwei Monate unentgeltlich) und § 1 Abs 4
   wirken nur für kurze Aufenthalte. Grenzen beidseitig: `drei_tage_grenze`, `zwei_monate_grenze` (am Monatsende klemmt die
   Frist: ab 31. Dezember reicht sie bis 28. Februar, Lesart).
 * **Zwei Monate gelten nur mit anderer Meldung (`abs3_nur_mit_anderer_meldung`, `ohne_andere_meldung_drei_tage`):** Wer nicht
-  schon anderswo gemeldet ist, kann sich auf keine Ausnahme des § 2 Abs 3 berufen; für ihn gilt in einer Wohnung allein die
-  Grenze von drei Tagen.
+  schon anderswo gemeldet ist, kann sich auf keine Ausnahme des § 2 Abs 3 berufen; gehört er auch keiner der Gruppen des
+  § 2 Abs 2 Z 2 bis 4 an (Staatsgast, Amtssitzausweis, Angehaltene), gilt für ihn in einer Wohnung allein die Grenze von drei
+  Tagen.
 * **Hin und her hilft nicht (`unterbrechung_hilft_nicht`, `pendeln_vor_zwei_monaten`):** Wer jeweils vor Ablauf von zwei Monaten
-  kurz wegfährt, ohne die Unterkunft aufzugeben, bleibt nach VwGH 98/02/0449 in derselben Unterkunft; im Beispiel ist jeder
+  kurz wegfährt, gibt die Unterkunft damit nach VwGH 98/02/0449 „für sich allein“ nicht auf. Ohne Aufgabe ist das Ergebnis für
+  alle Aufenthalte mit gültigen Tagen ab 2000 nie milder als bei getrennter Zählung: Ist ein Abschnitt für sich zu melden, ist es
+  auch der ganze Aufenthalt (Abschnitte mit verschiedenen Angaben verbindet das Modell nicht); im Beispiel ist jeder
   Abschnitt kürzer als zwei Monate, der ganze Aufenthalt aber zu melden. Ob die Unterkunft aufgegeben wurde, ist eine Wertung
   (`aufgegeben`); bleibt sie offen, sagt das Modell `offen`.
-* **Hotel: 24 Stunden sind die äußerste Grenze (`nach_24_stunden_verspaetet`, `rechtzeitig_nur_unverzueglich`,
+* **Hotel: unverzüglich, 24 Stunden sind die äußerste Grenze (`nach_24_stunden_verspaetet`, `rechtzeitig_nur_unverzueglich`,
   `gast_24_stunden_grenze`):** Nach mehr als 24 Stunden ist die Anmeldung immer verspätet; innerhalb davon nur rechtzeitig, wenn sie
   unverzüglich war (Wertung).
 * **Langzeitgast im Hotel hat eine Nachfrist, der Gast in einer Wohnung nach dem Wortlaut nicht (`wohnung_ohne_nachfrist`,
-  `langzeitgast_grenze`):** Für jedes gültige Datum ab 2000 gilt: Wer sich an dem Tag meldet, den § 5 Abs 2 dem Hotelgast lässt
+  `langzeitgast_grenze`):** Für jedes gültige Datum ab 2000 gilt (Lesart: § 3 Abs 1 läuft in der Wohnung ab der Unterkunftnahme): Wer sich an dem Tag meldet, den § 5 Abs 2 dem Hotelgast lässt
   (der dritte Tag nach Ablauf der zwei Monate), wäre in einer Wohnung nach § 3 Abs 1 verspätet. Ob § 5 Abs 2 sinngemäß gilt,
   wenn sich ein unentgeltlicher Aufenthalt in einer Wohnung erst nachträglich über zwei Monate verlängert, sagt das Gesetz nicht.
 * **Reisegruppe (`reisegruppe_grenzen`, `reiseleiter_meldet_sich`):** Ab acht Gästen, mit Sammelliste und höchstens zwei Wochen
-  (14 Tage, Lesart) sind die Mitglieder von der Anmeldung nach § 5 Abs 1 ausgenommen, der Reiseleiter nie.
+  (14 Tage, Lesart) sind die Mitglieder von der Anmeldung nach § 5 Abs 1 ausgenommen; für den Reiseleiter gilt diese Ausnahme
+  nie.
 * **Brücke (`fahrzeug_wie_istWohnung`):** `meldepflicht` und `istWohnung` zählen die drei Tage des § 1 Abs 4 gleich.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Tage seit einem beliebigen Bezugstag; „innerhalb von drei
@@ -170,7 +174,9 @@ seine Zahl entspricht (fehlt er: letzter Tag des Monats). Das MeldeG regelt die 
 Fahrzeug oder Zelt nimmt `Aufnahme` an, dass es die ganze Zeit in derselben Gemeinde als Unterkunft dient. (5) „unentgeltlich“
 (§ 2 Abs 3 Z 1), „unverzüglich“ (§ 5 Abs 1) und die Aufgabe der Unterkunft sind Wertungen (`Grundlagen.Wertung.Wertung`) ohne
 Voreinstellung. (6) Die Personengruppen des § 2 Abs 2 Z 2 bis 4 und Abs 3 Z 2 bis 4 schließen einander im Modell aus
-(eine Gruppe je Person).
+(eine Gruppe je Person). (7) Die Tage einer `Aufnahme` sind gültige Daten ab dem 1. Jänner 2000 (die Tageszählung
+`Grundlagen.Datum.toTag` beginnt dort), und die Unterkunftnahme liegt nicht nach ihrer Aufgabe. `meldepflicht` prüft das
+nicht: Für Daten vor 2000 oder ein Ende vor dem Beginn ist das Ergebnis ohne Bedeutung (etwa `kurzaufenthalt`).
 
 ## Nicht modelliert
 
@@ -178,6 +184,9 @@ Voreinstellung. (6) Die Personengruppen des § 2 Abs 2 Z 2 bis 4 und Abs 3 Z 2 b
   zurück, keine Bewertung), das Gästeverzeichnis (§ 10), Meldung
   Obdachloser (§ 6), Unterkunftgeberbestätigung, Meldezettel und Urkunden (§ 3 Abs 2, 3 Satz 1),
   E-ID-Meldung, Minderjährige (§ 3 Abs 1b, § 7).
+* Was eine Unterkunftnahme ist: `meldepflicht` setzt sie voraus. VwGH 94/08/0188, 5. 9. 1995
+  (ECLI:AT:VWGH:1995:1994080188.X01, Normen u. a. MeldeG 1991 § 2 Abs 2 Z 1, ergangen zu § 27 AlVG): „In der bloßen regelmäßigen
+  Nächtigung kann keine der Befriedigung des Wohnbedürfnisses dienende Unterkunftnahme iSd Meldevorschriften erblickt werden“.
 * § 2 Abs 4 (Anmeldung an der Adresse einer Betreuungseinrichtung zum Schutz vor Gefährdung) und die Frage, ab wann die
   Meldepflicht besteht, wenn ein Aufenthalt erst nachträglich länger als drei Tage oder zwei Monate dauert. `anmeldung` und
   die Funktionen zu § 3 nehmen die Meldepflicht als gegeben; `meldepflicht` sagt, ob sie besteht.
@@ -418,12 +427,14 @@ theorem hauptwohnsitz_eq (ws : List Wohnsitz) : hauptwohnsitz ws = ausSpitze (sp
   unfold hauptwohnsitz spitze hoechstesNaheverhaeltnis kandidaten ausSpitze
   rfl
 
+/-- Hilfssatz: Das Maximum ist nicht kleiner als der Startwert. -/
 theorem foldl_max_ge (l : List Wohnsitz) (m : Nat) :
     m ≤ l.foldl (fun m w => max m w.naheverhaeltnis) m := by
   induction l generalizing m with
   | nil => exact Nat.le_refl m
   | cons w l ih => exact Nat.le_trans (Nat.le_max_left m _) (ih _)
 
+/-- Hilfssatz: Das Maximum ist nicht kleiner als das Naheverhältnis jedes Elements. -/
 theorem foldl_max_ge_mem (l : List Wohnsitz) (m : Nat) :
     ∀ w ∈ l, w.naheverhaeltnis ≤ l.foldl (fun m w => max m w.naheverhaeltnis) m := by
   induction l generalizing m with
@@ -434,6 +445,7 @@ theorem foldl_max_ge_mem (l : List Wohnsitz) (m : Nat) :
     · subst h; exact Nat.le_trans (Nat.le_max_right m _) (foldl_max_ge l _)
     · exact ih _ w h
 
+/-- Hilfssatz: Das Maximum ist der Startwert oder das Naheverhältnis eines Elements. -/
 theorem foldl_max_erreicht (l : List Wohnsitz) (m : Nat) :
     l.foldl (fun m w => max m w.naheverhaeltnis) m = m ∨
       ∃ w ∈ l, l.foldl (fun m w => max m w.naheverhaeltnis) m = w.naheverhaeltnis := by
@@ -517,8 +529,9 @@ theorem eindeutig_ueberwiegt (ws : List Wohnsitz) (i : Nat) (h : hauptwohnsitz w
   unfold hoechstesNaheverhaeltnis at hwe hne
   omega
 
-/-- Befund (für jede Liste): Wohnsitze ohne Mittelpunkt der Lebensbeziehungen ändern das Ergebnis nicht, wie hoch ihr
-    Naheverhältnis auch ist (etwa eine Ferienwohnung, in der man viel Zeit verbringt). -/
+/-- Befund (für jede Liste): Wohnsitze ohne Mittelpunkt der Lebensbeziehungen, die an die Liste angefügt werden, ändern das
+    Ergebnis nicht, wie hoch ihr Naheverhältnis auch ist (etwa eine Ferienwohnung, in der man viel Zeit verbringt). Bewiesen
+    für das Anfügen am Ende; dass die Reihenfolge allgemein gleichgültig ist, ist nicht bewiesen. -/
 theorem ohne_mittelpunkt_egal (ws extra : List Wohnsitz) (h : ∀ w ∈ extra, w.mittelpunkt = false) :
     hauptwohnsitz (ws ++ extra) = hauptwohnsitz ws := by
   have hk : kandidaten (ws ++ extra) = kandidaten ws := by
@@ -581,7 +594,8 @@ inductive Meldepflicht where
   /-- Fahrzeug oder Zelt, das nicht länger als drei Tage in derselben Gemeinde als Unterkunft dient: nach § 1 Abs 4 keine
       Wohnung, § 2 Abs 1 ist nicht erfüllt. -/
   | keineWohnung
-  /-- Das Ergebnis hängt an der offenen Wertung, ob die Unterkunft unentgeltlich gewährt wird (Abs 3 Z 1). -/
+  /-- Das Ergebnis hängt an einer offenen Wertung: ob die Unterkunft unentgeltlich gewährt wird (Abs 3 Z 1), oder in
+      `mitUnterbrechung`, ob die Unterkunft aufgegeben wurde. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -615,6 +629,61 @@ def hoechstensDreiTage (a : Aufnahme) : Bool := a.ende.toTag ≤ a.beginn.toTag 
 def hoechstensZweiMonate (a : Aufnahme) : Bool :=
   a.ende.toTag ≤ (Grundlagen.Datum.plusMonate a.beginn 2).toTag
 
+/-- Kein Monat hat mehr als 31 Tage (Hilfssatz). -/
+theorem tageImMonat_le31 (j m : Nat) : Grundlagen.Datum.tageImMonat j m ≤ 31 := by
+  unfold Grundlagen.Datum.tageImMonat; split <;> (try split) <;> omega
+
+/-- `plusMonate` zählt die Monate fort: Jahr mal 12 plus Monat wächst um `n` (Hilfssatz). -/
+theorem plusMonate_index (d : Grundlagen.Datum) (n : Nat) (hm : 1 ≤ d.monat) :
+    (Grundlagen.Datum.plusMonate d n).jahr * 12 + (Grundlagen.Datum.plusMonate d n).monat = d.jahr * 12 + d.monat + n := by
+  simp only [Grundlagen.Datum.plusMonate]
+  omega
+
+/-- Hilfssatz (für gültige Daten ab 2000): Ein späterer Ausgangstag ergibt zwei Monate später keinen früheren Tag;
+    `plusMonate` ist monoton, auch mit der Klemmregel am Monatsende. -/
+theorem toTag_plusMonate_mono (a b : Grundlagen.Datum) (n : Nat) (ha : a.gueltig = true) (hb : b.gueltig = true)
+    (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) (h : a.toTag ≤ b.toTag) :
+    (Grundlagen.Datum.plusMonate a n).toTag ≤ (Grundlagen.Datum.plusMonate b n).toTag := by
+  have hs : a.schluessel ≤ b.schluessel := by
+    apply Nat.le_of_not_lt
+    intro hlt
+    have := Grundlagen.Datum.toTag_lt b a hb ha hb2 ((Grundlagen.Datum.lt_iff_schluessel b a hb ha).mpr hlt)
+    omega
+  have hpa := (Grundlagen.Datum.plusMonate_klemmt a n ha).1
+  have hpb := (Grundlagen.Datum.plusMonate_klemmt b n hb).1
+  have ga := ha
+  have gb := hb
+  simp only [Grundlagen.Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at ga gb
+  obtain ⟨⟨⟨a1, a2⟩, a3⟩, a4⟩ := ga
+  obtain ⟨⟨⟨b1, b2⟩, b3⟩, b4⟩ := gb
+  have ia := plusMonate_index a n a1
+  have ib := plusMonate_index b n b1
+  have ta := tageImMonat_le31 a.jahr a.monat
+  have tb := tageImMonat_le31 b.jahr b.monat
+  by_cases hjm : a.jahr = b.jahr ∧ a.monat = b.monat
+  · obtain ⟨hj, hm⟩ := hjm
+    have htag : a.tag ≤ b.tag := by simp only [Grundlagen.Datum.schluessel] at hs; omega
+    simp only [Grundlagen.Datum.toTag, Grundlagen.Datum.plusMonate, hj, hm]
+    omega
+  · have hidx : a.jahr * 12 + a.monat < b.jahr * 12 + b.monat := by
+      simp only [Grundlagen.Datum.schluessel] at hs
+      omega
+    have hpa' := hpa
+    have hpb' := hpb
+    simp only [Grundlagen.Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hpa' hpb'
+    obtain ⟨⟨⟨c1, c2⟩, c3⟩, c4⟩ := hpa'
+    obtain ⟨⟨⟨d1, d2⟩, d3⟩, d4⟩ := hpb'
+    have tc := tageImMonat_le31 (Grundlagen.Datum.plusMonate a n).jahr (Grundlagen.Datum.plusMonate a n).monat
+    have hlt : Grundlagen.Datum.lt (Grundlagen.Datum.plusMonate a n) (Grundlagen.Datum.plusMonate b n) = true := by
+      rw [Grundlagen.Datum.lt_iff_schluessel _ _ hpa hpb]
+      simp only [Grundlagen.Datum.schluessel]
+      generalize Grundlagen.Datum.plusMonate a n = p at *
+      generalize Grundlagen.Datum.plusMonate b n = q at *
+      omega
+    have hj2 : 2000 ≤ (Grundlagen.Datum.plusMonate a n).jahr := by
+      simp only [Grundlagen.Datum.plusMonate]; omega
+    exact Nat.le_of_lt (Grundlagen.Datum.toTag_lt _ _ hpa hpb hj2 hlt)
+
 /-- § 2 MeldeG mit § 1 Abs 4: Ist die Unterkunftnahme zu melden?
     * Fahrzeug oder Zelt höchstens drei Tage: keine Wohnung (§ 1 Abs 4 Satz 2).
     * Abs 2 (unabhängig von einer anderen Meldung): Z 1 Wohnung höchstens drei Tage, Z 2 Staatsgast, Z 3 Amtssitzausweis
@@ -641,26 +710,41 @@ def meldepflicht (a : Aufnahme) : Meldepflicht :=
     | .offen => .offen
   else .pflicht
 
+/-- Hilfssatz: Haben zwei Unterkunftnahmen dieselben Angaben außer den Tagen, und erfüllt die zweite die Dauergrenzen nur, wenn
+    die erste sie erfüllt (sie dauert also mindestens so lang), dann ist die zweite zu melden, wenn die erste zu melden ist. -/
+theorem pflicht_mono (a b : Aufnahme) (hart : b.art = a.art) (hg : b.gruppe = a.gruppe)
+    (hu : b.unentgeltlich = a.unentgeltlich) (hm : b.anderswoGemeldet = a.anderswoGemeldet)
+    (h3 : hoechstensDreiTage b = true → hoechstensDreiTage a = true)
+    (h2 : hoechstensZweiMonate b = true → hoechstensZweiMonate a = true)
+    (h : meldepflicht a = .pflicht) : meldepflicht b = .pflicht := by
+  revert h
+  unfold meldepflicht
+  rw [hart, hg, hu, hm]
+  generalize hoechstensDreiTage b = D' at *
+  generalize hoechstensZweiMonate b = Z' at *
+  generalize hoechstensDreiTage a = D at *
+  generalize hoechstensZweiMonate a = Z at *
+  cases D' <;> cases Z' <;> cases D <;> cases Z <;> simp at h3 h2 ⊢ <;>
+    cases a.art <;> cases a.gruppe <;> cases a.anderswoGemeldet <;> cases a.unentgeltlich <;> simp
+
 /-- Befund (für jede Unterkunftnahme): Wer länger bleibt, wird nie von der Meldepflicht frei. Ist eine Unterkunftnahme zu
     melden, dann auch jede, die sonst gleich ist und später endet; die Ausnahmen des § 2 nach der Dauer (Abs 2 Z 1, Abs 3 Z 1)
     und § 1 Abs 4 wirken nur für kurze Aufenthalte. -/
 theorem laenger_bleibt_pflicht (a : Aufnahme) (e : Grundlagen.Datum) (he : a.ende.toTag ≤ e.toTag)
-    (h : meldepflicht a = .pflicht) : meldepflicht { a with ende := e } = .pflicht := by
-  have h3 : hoechstensDreiTage { a with ende := e } = true → hoechstensDreiTage a = true := by
-    simp only [hoechstensDreiTage, decide_eq_true_eq]; omega
-  have h2 : hoechstensZweiMonate { a with ende := e } = true → hoechstensZweiMonate a = true := by
-    simp only [hoechstensZweiMonate, decide_eq_true_eq]; omega
-  revert h
-  unfold meldepflicht
-  simp only
-  generalize hoechstensDreiTage { a with ende := e } = D' at *
-  generalize hoechstensZweiMonate { a with ende := e } = Z' at *
-  generalize hoechstensDreiTage a = D at *
-  generalize hoechstensZweiMonate a = Z at *
-  cases a with
-  | mk art gruppe beginn ende unentgeltlich anderswo =>
-    cases D' <;> cases Z' <;> cases D <;> cases Z <;> simp at h3 h2 ⊢ <;>
-      cases art <;> cases gruppe <;> cases anderswo <;> cases unentgeltlich <;> simp
+    (h : meldepflicht a = .pflicht) : meldepflicht { a with ende := e } = .pflicht :=
+  pflicht_mono a { a with ende := e } rfl rfl rfl rfl
+    (by simp only [hoechstensDreiTage, decide_eq_true_eq]; omega)
+    (by simp only [hoechstensZweiMonate, decide_eq_true_eq]; omega) h
+
+/-- Befund (für jede Unterkunftnahme mit gültigen Tagen ab 2000): Wer früher kommt, wird ebenso wenig frei. Ist eine
+    Unterkunftnahme zu melden, dann auch jede, die sonst gleich ist und früher beginnt. -/
+theorem frueher_bleibt_pflicht (a : Aufnahme) (b : Grundlagen.Datum) (hb : b.gueltig = true) (hab : a.beginn.gueltig = true)
+    (hb2 : 2000 ≤ b.jahr) (ha2 : 2000 ≤ a.beginn.jahr) (hle : b.toTag ≤ a.beginn.toTag)
+    (h : meldepflicht a = .pflicht) : meldepflicht { a with beginn := b } = .pflicht := by
+  have hmono := toTag_plusMonate_mono b a.beginn 2 hb hab hb2 ha2 hle
+  exact pflicht_mono a { a with beginn := b } rfl rfl rfl rfl
+    (by simp only [hoechstensDreiTage, decide_eq_true_eq]; omega)
+    (by simp only [hoechstensZweiMonate, decide_eq_true_eq]; omega) h
 
 /-- Befund (für jede Unterkunftnahme): Wer nicht schon anderswo gemeldet ist, kann sich auf keine Ausnahme des § 2 Abs 3
     berufen; auch die Wertung „unentgeltlich“ spielt dann keine Rolle (`offen` kommt nicht heraus). -/
@@ -675,7 +759,7 @@ theorem abs3_nur_mit_anderer_meldung (a : Aufnahme) (h : a.anderswoGemeldet = fa
     subst h
     cases art <;> cases gruppe <;> simp <;> split <;> simp
 
-/-- Befund (für jede Unterkunftnahme in einer Wohnung): Ohne andere Meldung und ohne besondere Personengruppe entscheidet
+/-- Befund (für jede Unterkunftnahme in einer Wohnung): Ohne andere Meldung und ohne besondere Personengruppe (`allgemein`) entscheidet
     allein die Grenze von drei Tagen (§ 2 Abs 2 Z 1): zu melden ist genau dann, wenn die Unterkunft länger dauert. -/
 theorem ohne_andere_meldung_drei_tage (a : Aufnahme) (hr : a.art = .raum) (hg : a.gruppe = .allgemein)
     (hm : a.anderswoGemeldet = false) :
@@ -703,12 +787,15 @@ theorem fahrzeug_wie_istWohnung (a : Aufnahme) (hf : a.art = .fahrzeugOderZelt) 
     · simp [h]; omega
     · cases Z <;> cases gruppe <;> cases anderswo <;> cases unentgeltlich <;> simp [h] <;> omega
 
-/-- Ein Freund, der schon in einer anderen Gemeinde gemeldet ist, wohnt unentgeltlich in einer Wohnung (Beispielwerte). -/
+/-- Ein Freund, der schon in einer anderen Gemeinde gemeldet ist, wohnt in einer Wohnung; `u` ist die Wertung, ob die Unterkunft
+    unentgeltlich gewährt wird (Beispielwerte). -/
 def gastfreund (beginn ende : Grundlagen.Datum) (u : Grundlagen.Wertung.Wertung) : Aufnahme :=
   { art := .raum, gruppe := .allgemein, beginn, ende, unentgeltlich := u, anderswoGemeldet := true }
 
 /-- Grenze § 2 Abs 2 Z 1 (beidseitig): Besuch ohne andere Meldung vom 5. bis 8. März 2027 (drei Tage) ist nicht zu melden,
-    bis 9. März (vier Tage) schon. Ebenso für ein Zelt: bis 8. März keine Wohnung, bis 9. März zu melden. -/
+    bis 9. März (vier Tage) schon. Ebenso für ein Zelt: bis 8. März keine Wohnung; bis 9. März ist es eine Wohnung und zu
+    melden, hier für jemanden, der schon anderswo gemeldet ist, aber gegen Entgelt wohnt (Wertung `.nein`; mit `.ja` griffe
+    § 2 Abs 3 Z 1). -/
 theorem drei_tage_grenze :
     meldepflicht { gastfreund ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ .nein with anderswoGemeldet := false }
       = .ausgenommen .kurzaufenthalt ∧
@@ -760,27 +847,60 @@ def zusammen (x y : Meldepflicht) : Meldepflicht :=
   else if x == .offen || y == .offen then .offen
   else y
 
+/-- Zwei Abschnitte haben dieselben Angaben außer den Tagen (Art der Unterkunft, Personengruppe, Wertung „unentgeltlich“,
+    andere Meldung). -/
+def gleicheAngaben (vor nach : Aufnahme) : Bool :=
+  vor.art == nach.art && vor.gruppe == nach.gruppe && vor.unentgeltlich == nach.unentgeltlich &&
+    vor.anderswoGemeldet == nach.anderswoGemeldet
+
 /-- Ein Aufenthalt, der unterbrochen wird: erst `vor`, dann `nach` (gleiche Unterkunft und Person, `nach` beginnt nach dem
     Ende von `vor`). `aufgegeben` ist die Wertung, ob die Person die Unterkunft in der Unterbrechung aufgegeben hat. Nach
-    VwGH 98/02/0449 läge eine Aufgabe etwa vor, wenn sich zeigt, dass „der Beschuldigte seine Beziehung zu der Unterkunft
-    gänzlich gelöst hätte“ (etwa durch Entfernung der persönlichen Gegenstände des täglichen Gebrauches); das Verlassen vor Erreichen der Zweimonatsfrist allein ist
-    keine Aufgabe.
-    * `.nein`: eine einzige Unterkunftnahme vom Beginn von `vor` bis zum Ende von `nach` (Anwendung des Erkenntnisses).
+    VwGH 98/02/0449 kann das Verlassen vor Erreichen der Zweimonatsfrist „für sich allein“ nicht als Aufgabe der Unterkunft
+    gewertet werden; eine Aufgabe läge etwa vor, wenn sich zeigt, dass „der Beschuldigte seine Beziehung zu der Unterkunft
+    gänzlich gelöst hätte“ (etwa durch Entfernung der persönlichen Gegenstände des täglichen Gebrauches).
+    * `.nein`: eine einzige Unterkunftnahme vom Beginn von `vor` bis zum Ende von `nach` (Anwendung des Erkenntnisses, Lesart),
+      wenn beide Abschnitte dieselben Angaben haben (`gleicheAngaben`). Haben sie verschiedene Angaben (etwa erst unentgeltlich,
+      dann gegen Entgelt), verbindet das Modell sie nicht: zu melden, wenn ein Abschnitt für sich zu melden ist, sonst `offen`.
     * `.ja`: zwei Unterkunftnahmen, jede für sich geprüft (`zusammen`).
     * `.offen`: das gemeinsame Ergebnis, wenn beide Lesarten übereinstimmen, sonst `offen`. -/
 def mitUnterbrechung (vor nach : Aufnahme) (aufgegeben : Grundlagen.Wertung.Wertung) : Meldepflicht :=
-  let gesamt := meldepflicht { vor with ende := nach.ende }
   let getrennt := zusammen (meldepflicht vor) (meldepflicht nach)
+  let gesamt :=
+    if gleicheAngaben vor nach then meldepflicht { vor with ende := nach.ende }
+    else if getrennt == .pflicht then .pflicht else .offen
   match aufgegeben with
   | .nein => gesamt
   | .ja => getrennt
   | .offen => if gesamt == getrennt then gesamt else .offen
 
-/-- Befund (für alle Aufenthalte, Anwendung von VwGH 98/02/0449): Wird die Unterkunft in der Unterbrechung nicht aufgegeben,
-    hilft das Hin und Her nie: Ist schon der erste Abschnitt zu melden, dann auch der ganze Aufenthalt. -/
-theorem unterbrechung_hilft_nicht (vor nach : Aufnahme) (he : vor.ende.toTag ≤ nach.ende.toTag)
-    (h : meldepflicht vor = .pflicht) : mitUnterbrechung vor nach .nein = .pflicht :=
-  laenger_bleibt_pflicht vor nach.ende he h
+/-- Befund (für alle Aufenthalte mit gültigen Tagen ab 2000, Anwendung von VwGH 98/02/0449): Wird die Unterkunft in der
+    Unterbrechung nicht aufgegeben, ist das Ergebnis nie milder als bei getrennter Zählung. Ist einer der Abschnitte für sich zu
+    melden, ist auch der ganze Aufenthalt zu melden. Annahme: `nach` beginnt nicht vor `vor` und endet nicht vor ihm. -/
+theorem unterbrechung_hilft_nicht (vor nach : Aufnahme)
+    (hv : vor.beginn.gueltig = true) (hn : nach.beginn.gueltig = true)
+    (hv2 : 2000 ≤ vor.beginn.jahr) (hn2 : 2000 ≤ nach.beginn.jahr)
+    (hb : vor.beginn.toTag ≤ nach.beginn.toTag) (he : vor.ende.toTag ≤ nach.ende.toTag)
+    (h : mitUnterbrechung vor nach .ja = .pflicht) : mitUnterbrechung vor nach .nein = .pflicht := by
+  have hz : meldepflicht vor = .pflicht ∨ meldepflicht nach = .pflicht := by
+    revert h
+    simp only [mitUnterbrechung, zusammen]
+    generalize meldepflicht vor = x
+    generalize meldepflicht nach = y
+    cases x <;> cases y <;> simp
+  simp only [mitUnterbrechung]
+  by_cases hg : gleicheAngaben vor nach = true
+  · simp only [hg, ↓reduceIte]
+    simp only [gleicheAngaben, Bool.and_eq_true, beq_iff_eq] at hg
+    obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hg
+    rcases hz with hz | hz
+    · exact laenger_bleibt_pflicht vor nach.ende he hz
+    · have hmono := toTag_plusMonate_mono vor.beginn nach.beginn 2 hv hn hv2 hn2 hb
+      exact pflicht_mono nach { vor with ende := nach.ende } h1 h2 h3 h4
+        (by simp only [hoechstensDreiTage, decide_eq_true_eq]; omega)
+        (by simp only [hoechstensZweiMonate, decide_eq_true_eq]; omega) hz
+  · have hzus : zusammen (meldepflicht vor) (meldepflicht nach) = .pflicht := by
+      rcases hz with hz | hz <;> simp [zusammen, hz]
+    simp [hg, hzus]
 
 /-- Befund (Anwendung von VwGH 98/02/0449, jeder Ausgang der Wertung): Ein Freund, schon in einer anderen Gemeinde gemeldet,
     wohnt unentgeltlich vom 1. März bis 15. April 2027 bei jemandem, fährt drei Tage weg und wohnt dann vom 18. April bis
@@ -795,6 +915,16 @@ theorem pendeln_vor_zwei_monaten :
     mitUnterbrechung vor nach .nein = .pflicht ∧
     mitUnterbrechung vor nach .ja = .ausgenommen .unentgeltlichZweiMonate ∧
     mitUnterbrechung vor nach .offen = .offen := by
+  decide
+
+/-- Beispiel (Abschnitte mit verschiedenen Angaben, aus dem Review): erst unentgeltlich vom 1. März bis 15. April 2027, dann
+    gegen Entgelt (Wertung `.nein`) vom 18. April bis 1. Mai. Der zweite Abschnitt ist für sich zu melden, also auch ohne
+    Aufgabe der Unterkunft. Ist die Unentgeltlichkeit im zweiten Abschnitt offen, bleibt das Ergebnis offen. -/
+example :
+    mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ .ja) (gastfreund ⟨2027, 4, 18⟩ ⟨2027, 5, 1⟩ .nein) .nein
+      = .pflicht ∧
+    mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ .ja) (gastfreund ⟨2027, 4, 18⟩ ⟨2027, 5, 1⟩ .offen) .nein
+      = .offen := by
   decide
 
 /-! ## § 5: Unterkunft in Beherbergungsbetrieben -/
@@ -868,8 +998,10 @@ theorem lt_plusMonate (d : Grundlagen.Datum) (n : Nat) (hn : 1 ≤ n) (hd : d.gu
   simp only [Grundlagen.Datum.schluessel, Grundlagen.Datum.plusMonate] at k1 k2 k3 ⊢
   omega
 
-/-- Befund (für jedes gültige Datum ab 2000): Der Langzeitgast im Hotel hat eine Nachfrist, der unentgeltliche Gast in einer
-    Wohnung nach dem Wortlaut nicht. Für den Gast in einer Wohnung, für den die Ausnahme des § 2 Abs 3 Z 1 nicht greift, gilt
+/-- Befund (für jedes gültige Datum ab 2000; Lesart des Wortlauts): Der Langzeitgast im Hotel hat eine Nachfrist, der
+    unentgeltliche Gast in einer Wohnung nach dem Wortlaut nicht. Bewiesen ist die Rechnung: der Tag, den § 5 Abs 2 lässt, liegt
+    nach dem letzten Tag der Frist des § 3 Abs 1. Dass für den Gast in einer Wohnung, der länger als zwei Monate bleibt, die
+    Frist des § 3 Abs 1 ab der Unterkunftnahme gilt, ist die Lesart des Modells. Für den Gast in einer Wohnung, für den die Ausnahme des § 2 Abs 3 Z 1 nicht greift, gilt
     § 3 Abs 1: drei Tage nach der Unterkunftnahme. Wer sich erst an dem Tag anmeldet, den § 5 Abs 2 dem Hotelgast lässt, ist
     in der Wohnung verspätet (`anmeldung`). Ob § 5 Abs 2 sinngemäß gilt, wenn sich ein Aufenthalt in einer Wohnung erst
     nachträglich über zwei Monate verlängert, sagt das Gesetz nicht; das Modell entscheidet es nicht. -/
@@ -893,10 +1025,13 @@ theorem langzeitgast_grenze :
     anmeldung (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩) (Grundlagen.Datum.toTag ⟨2027, 3, 5⟩) = .verspaetet := by
   decide
 
-/-- § 5 Abs 3 Satz 1 MeldeG: Wer „in einem familiären Verbund“ reist, unterliegt der Meldepflicht nach Abs 1 nicht, wenn sich
-    zumindest ein Gast anmeldet und zu seinen Mitreisenden Vor- und Familiennamen und Geburtsdatum angibt. -/
-def familieAusgenommen (familiaererVerbund mitreisendeAngegeben : Bool) : Bool :=
-  familiaererVerbund && mitreisendeAngegeben
+/-- § 5 Abs 3 Satz 1 MeldeG: Menschen, „die in einem familiären Verbund leben“, unterliegen der Meldepflicht nach Abs 1 nicht,
+    wenn sich zumindest ein Gast anmeldet und zu seinen Mitreisenden Vor- und Familiennamen und Geburtsdatum angibt.
+    `familiaererVerbund` ist eine Wertung (unbestimmter Begriff), `mitreisendeAngegeben` eine Tatsache. Ergebnis als Wertung:
+    `ja` heißt ausgenommen, `nein` nicht ausgenommen, `offen` nicht entschieden. -/
+def familieAusgenommen (familiaererVerbund : Grundlagen.Wertung.Wertung) (mitreisendeAngegeben : Bool) :
+    Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und familiaererVerbund (Grundlagen.Wertung.Wertung.ofBool mitreisendeAngegeben)
 
 /-- Eine Reisegruppe im Sinn von § 5 Abs 3 Satz 2 und 3 MeldeG. -/
 structure Reisegruppe where
@@ -915,16 +1050,18 @@ structure Reisegruppe where
 def reisegruppeAusgenommen (g : Reisegruppe) (istReiseleiter : Bool) : Bool :=
   !istReiseleiter && 8 ≤ g.gaeste && g.sammelliste && g.tage ≤ 14
 
-/-- Befund (für jede Reisegruppe): Der Reiseleiter muss sich immer selbst anmelden. -/
+/-- Befund (für jede Reisegruppe): Die Ausnahme für Reisegruppen gilt für den Reiseleiter nie. Andere Ausnahmen (etwa § 5
+    Abs 3 Satz 1 für den familiären Verbund oder § 2 Abs 2 Z 2) bleiben für ihn möglich. -/
 theorem reiseleiter_meldet_sich (g : Reisegruppe) : reisegruppeAusgenommen g true = false := by
   simp [reisegruppeAusgenommen]
 
 /-- Grenzen § 5 Abs 3 (beidseitig): acht Gäste ja, sieben nein; 14 Tage ja, 15 nein; ohne Sammelliste nein. Familie: mit
-    Angaben zu den Mitreisenden ausgenommen, ohne nicht. -/
+    Angaben zu den Mitreisenden ausgenommen, ohne nicht; ist der familiäre Verbund offen, bleibt es offen. -/
 theorem reisegruppe_grenzen :
     reisegruppeAusgenommen ⟨8, true, 14⟩ false = true ∧ reisegruppeAusgenommen ⟨7, true, 14⟩ false = false ∧
     reisegruppeAusgenommen ⟨8, true, 15⟩ false = false ∧ reisegruppeAusgenommen ⟨8, false, 14⟩ false = false ∧
-    familieAusgenommen true true = true ∧ familieAusgenommen true false = false := by
+    familieAusgenommen .ja true = .ja ∧ familieAusgenommen .ja false = .nein ∧
+    familieAusgenommen .offen true = .offen ∧ familieAusgenommen .nein true = .nein := by
   decide
 
 end AustrianLawLean.MeldeG.Meldepflicht
