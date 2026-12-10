@@ -8328,7 +8328,8 @@
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
-        "AustrianLawLean/Faelle/Werkstattverkauf.lean"
+        "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ]
     },
     {
@@ -23378,6 +23379,17 @@
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Grundsatzbestimmung, Aufnahmepflicht der Krankenanstalten (Z 1); zitiert zu Issue #128 (ErläutRV 546 BlgNR XVII. GP)."
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40174282",
+      "dateien": [
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -43340,7 +43352,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR12016212",
       "dateien": [
-        "AustrianLawLean/BezugeG/Anfall.lean"
+        "AustrianLawLean/BezugeG/Anfall.lean",
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ]
     },
     {
