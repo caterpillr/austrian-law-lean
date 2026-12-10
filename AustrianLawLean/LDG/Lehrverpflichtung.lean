@@ -146,7 +146,8 @@ theorem jahresnorm_grenze :
 
 /-- Issue #268: Das Kalenderjahr des Stichtags nach § 123 Abs 63 LDG: Im Schuljahr 2010/11 ist der Stichtag „1. März 2011“ (Schuljahr 2010 im Modell): Geburt 28. 2. 1968 (43. Geburtstag 28. 2. 2011) liegt davor, Geburt 1. 3. 1968 (43. Geburtstag 1. 3. 2011) nicht.
     Für den 29. Februar zeigt das Beispiel Geburt 29. 2. 1984, Schuljahr 2026/27 den Unterschied der beiden Lesarten: Mit der Klemmregel (§ 902 Abs 2 ABGB, Analogie) ist der 43. Geburtstag der 28. 2. 2027, also vor dem 1. 3. 2027; fiele er auf den 1. 3. 2027, läge er nicht davor.
-    Das Modell rechnet mit der Klemmregel 1 736 Jahresstunden; zum Vergleich hat, wer am 1. 3. 1984 geboren ist (43. Geburtstag am Stichtag), 1 776. -/
+    Das Modell rechnet mit der Klemmregel 1 736 Jahresstunden; zum Vergleich hat, wer am 1. 3. 1984 geboren ist (43. Geburtstag am Stichtag), 1 776.
+    Die Werte für 2010/11 sind die des heutigen § 43 Abs 1: Nach § 123 Abs 63 verkürzt sich die Jahresnorm im Schuljahr 2010/11 zusätzlich um 25 Stunden; das Beispiel zeigt nur den Stichtag, nicht die Jahresnorm jenes Schuljahrs. -/
 theorem jahresnorm_uebergang2010 :
     jahresnorm ⟨1968, 2, 28⟩ 2010 = 1736 ∧ jahresnorm ⟨1968, 3, 1⟩ 2010 = 1776 ∧
     geburtstag ⟨1984, 2, 29⟩ 43 = ⟨2027, 2, 28⟩ ∧

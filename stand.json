@@ -9531,9 +9531,10 @@
       "nummer": "0",
       "dokumentnummer": "NOR40232557",
       "dateien": [
+        "AustrianLawLean/PStG/Anzeige.lean",
         "AustrianLawLean/LDG/Ruhestand.lean"
       ],
-      "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren); Issue #271"
+      "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren) und notifizierte Feiertage; Issue #181, Issue #271"
     },
     {
       "kurz": "WaffG",
@@ -39820,6 +39821,7 @@
         "NOR40154956"
       ],
       "dateien": [
+        "AustrianLawLean/EPG/Aufloesung.lean",
         "AustrianLawLean/EPG/Aufteilung.lean",
         "AustrianLawLean/PKG/Abfindung.lean"
       ],

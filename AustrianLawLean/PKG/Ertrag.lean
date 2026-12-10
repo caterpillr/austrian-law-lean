@@ -192,8 +192,9 @@ theorem sicherheits_ohne_garantie_und_nachschuss :
 
 /-- Issue #325: Die Pensionsgarantie der Sicherheits-VRG (§ 12a Abs 1 Z 2) steht an der Stelle der
     Mindestertragsgarantie, nicht neben ihr. Eine Zusage mit Mindestertragsgarantie wird dort nicht verwaltet
-    (Z 1 lit a), eine ohne wird verwaltet; die `andereGarantie` des § 2 bleibt unzulässig, weil sie die
-    gesetzlich geregelte Pensionsgarantie gar nicht meint. -/
+    (Z 1 lit a), eine ohne wird verwaltet; die `andereGarantie` des § 2 bleibt unzulässig. Der Satz
+    zeigt nur diese drei Werte; dass `andereGarantie` die gesetzliche Pensionsgarantie nicht meint, ist die Auslegung
+    nach dem Wortlaut (siehe oben), nicht Gegenstand des Beweises. -/
 theorem pensionsgarantie_ersetzt_mindestertragsgarantie :
     inSicherheitsVRGVerwaltbar (decide (Zusage.mitMindestertragsgarantie = Zusage.mitMindestertragsgarantie)) false = false ∧
     inSicherheitsVRGVerwaltbar (decide (Zusage.ohneMindestertragsgarantie = Zusage.mitMindestertragsgarantie)) false = true ∧
