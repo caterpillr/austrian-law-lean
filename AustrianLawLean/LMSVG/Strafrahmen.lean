@@ -45,10 +45,12 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
   Schadens oder einer Gefahr; es handelt sich somit um ein so genanntes Ungehorsamsdelikt. Eine Fahrlässigkeit des Bestraften wäre somit (nur) dann
   nicht anzunehmen, hätte er glaubhaft gemacht, dass ihn an der Verletzung der Verwaltungsvorschrift kein Verschulden trifft“. Das Modell stellt das als
   Typ dar: Ob Verschulden vorliegt, ist nicht berechnet; das Ergebnis `Fahrlaessigkeit.ohneWeiteresAnzunehmen` ist der Ausgangspunkt (siehe `LMSVG/Verfolgung.lean`).
-* **VwGH Ra 2019/03/0009 (21. 5. 2019), Rechtssatz** (`ECLI:AT:VWGH:2019:RA2019030009.L04`) zu VStG § 1 Abs 2: „Rechtsänderungen nach abgeschlossener Tat berühren - bei Fehlen besonderer gegenteiliger Übergangsbestimmungen - eine bereits
-  eingetretene Strafbarkeit nicht und haben, wenn Taten der gleichen Art auch weiterhin strafbar bleiben, nach § 1 Abs. 2 VStG nur hinsichtlich der Strafe zur Folge, dass bis zur Fällung der verwaltungsbehördlichen Entscheidung iSd § 1 Abs. 2 leg. cit. ein für den Täter
-  günstigeres Recht zur Anwendung zu kommen hat. Im Zuge des verwaltungsgerichtlichen Verfahrens eingetretene Änderungen der Rechtslage sind im Bereich des Verwaltungsstrafrechts aber nicht erheblich“. Das Modell liest „Zeit der Entscheidung“ danach als den Tag der
-  verwaltungsbehördlichen Entscheidung (Annahme 6); der Rechtssatz betrifft VStG § 5 in der Fassung BGBl. I Nr. 57/2018 und sagt nichts zu § 90 LMSVG.
+* **Zeit der Entscheidung bei Beschwerde (Issue #247: Modell korrigiert, Gegenlinie als Spannung 2):** Seit BGBl. I Nr. 33/2013 lautet VStG § 1 Abs 2 „zur Zeit der Entscheidung“ (`NOR40147705`);
+  davor „zur Zeit der Fällung des Bescheides in erster Instanz“ (`NOR12063083`, Fassung 1. 6. 2012).
+  * **VwGH Ra 2019/11/0017 (21. 5. 2019), Beschluss** (`ECLI:AT:VWGH:2019:RA2019110017.L00`, RIS `JWT_2019110017_20190521L00`, Rn 10): „Die bis zur letztgenannten Novelle erfolgte Einschränkung des Günstigkeitsprinzips auf das zur Zeit der Fällung des Bescheides in erster Instanz geltende Recht ist weggefallen (vgl. die Erläuterungen 2009 Blg. NR XXIV. GP, Seite 18, sowie VwGH 21.11.2014, Ra 2014/02/0051), sodass auch das im Zeitpunkt der Rechtsmittelentscheidung günstigere Recht beachtlich ist.“ Rn 11: Als günstigeres Recht war die im Zeitpunkt der Erlassung des angefochtenen Erkenntnisses geltende Strafnorm maßgebend.
+  * **VwGH (verstärkter Senat) Ra 2021/03/0328 (27. 6. 2022), Beschluss** (`JWT_2021030328_20220627L00`, Rn 20): Es komme „einerseits auf die zum Tatzeitpunkt in Kraft befindlichen Verwaltungsvorschriften an, andererseits auf jene Strafsanktionsnormen, die im Entscheidungszeitpunkt der Behörde bzw. - im Fall einer Beschwerde - des Verwaltungsgerichtes in Geltung stehen“.
+  * **VwGH Ra 2023/03/0103 (21. 8. 2023), Beschluss** (`JWT_2023030103_20230821L00`, Rn 18 und 21; Rechtssätze `ECLI:AT:VWGH:2023:RA2023030103.L01` bis `.L03`): Rn 18 gibt Ra 2019/11/0017 dahin wieder, dass „auch das im Zeitpunkt der Rechtsmittelentscheidung (konkret: der Entscheidung des Verwaltungsgerichtes) günstigere Recht beachtlich ist“. Im Fall selbst blieb die Strafbarkeit aufrecht und die Strafdrohung wurde verschärft; das VwG hat daher zu Recht die Strafnorm der Tatzeit angewendet: „Weil somit das zum Entscheidungszeitpunkt geltende Recht in seiner Gesamtauswirkung für den Täter nicht günstiger, sondern […] sogar ungünstiger war, hat das VwG seinem Erkenntnis zutreffend die zur Tatzeit geltende Strafnorm […] zu Grunde gelegt.“ (L03). Das ist der Vergleich nach Abs 2, nicht die Wahl des Zeitpunkts.
+  * **Gegenlinie** (Spannung 2): VwGH Ra 2019/03/0009 (21. 5. 2019), Rn 25 (`ECLI:AT:VWGH:2019:RA2019030009.L04`, `.L00`), und Ra 2019/06/0280 (14. 7. 2022), Rechtssatz `ECLI:AT:VWGH:2022:RA2019060280.L02`: „Im Zuge des Verfahrens vor den Verwaltungsgerichten eingetretene Änderungen der Rechtslage sind im Bereich des Verwaltungsstrafrechts nicht erheblich“. Ra 2019/03/0009 Rn 25 nennt „die Fällung der verwaltungsbehördlichen Entscheidung iSd § 1 Abs. 2 leg. cit.“ und betrifft eine Änderung des § 5 VStG, die „keine Änderung hinsichtlich der Strafe bewirkt“; zu § 90 LMSVG sagt keine dieser Entscheidungen etwas.
 * **VwGH Ra 2022/10/0087 (29. 7. 2022), Rechtssatz** (`ECLI:AT:VWGH:2022:RA2022100087.L01`) zu § 5 Abs 1a VStG: Ein Verschulden soll nach den
   Gesetzesmaterialien nicht anzunehmen sein, wenn der Verantwortliche nachweist, dass er eine qualitätsgesicherte Organisation eingerichtet und geführt
   hat; der VwGH hält dazu fest, dass es „eine authentische Interpretation der maßgeblichen Norm im Wege bloß von Gesetzesmaterialien nicht gibt“. Das
@@ -66,7 +68,7 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
   einen Tatbestand des Abs 1 Z 1, 2 oder Abs 2 Z 1; fehlt eines, gilt keine Mindeststrafe.
 * **Altes Recht ist nie günstiger (`neuesRecht_immer_guenstiger`):** Für Taten ab dem 7. 8. 2013 vor dem 1. 1. 2022, über die erst ab 2022 entschieden wird,
   ist der Rahmen von 2022 bei Abs 1 bis 4 günstiger (niedrigerer Höchstbetrag, keine Mindeststrafe), bei Abs 5 und 6 gleich (dort hat sich nichts geändert, es gilt das Recht der Tatzeit); nach
-  VStG § 1 Abs 2 gilt bei Abs 1 bis 4 der Rahmen von 2022 (ausgewiesen als Lesart der „Gesamtauswirkung“, Annahme 3, und der „Zeit der Entscheidung“, Annahme 6).
+  VStG § 1 Abs 2 gilt bei Abs 1 bis 4 der Rahmen von 2022 (ausgewiesen als Lesart der „Gesamtauswirkung“, Annahme 3; „Zeit der Entscheidung“ ist bei einer Beschwerde der Tag der Entscheidung des Verwaltungsgerichts, Annahme 6 und `anwendbarNachBeschwerde`).
 * **Abs 6 nennt keine Ersatzfreiheitsstrafe (`ersatzfreiheitsstrafe_abs6`):** Abs 1 bis 5 nennen „bis zu sechs Wochen“; Abs 6 schweigt dazu. VStG § 16 Abs 2 (`NOR12063098`, gelesen): „Die Ersatzfreiheitsstrafe darf das Höchstmaß
   der für die Verwaltungsübertretung angedrohten Freiheitsstrafe und, wenn keine Freiheitsstrafe angedroht und nicht anderes bestimmt ist, zwei Wochen nicht übersteigen. Eine Ersatzfreiheitsstrafe von mehr als sechs Wochen ist nicht zulässig.“ Für Abs 6
   folgt daraus nach dem Wortlaut die Grenze von zwei Wochen (`ersatzfreiheitsstrafeMaxWochenNachVStG`). Issue #245 gelöst: Abs 6 droht nur Geldstrafe an („mit Geldstrafe bis zu 20 000 Euro, im Wiederholungsfall mit Geldstrafe bis zu 40 000 Euro zu bestrafen“), also keine Freiheitsstrafe, und weder Abs 6 noch ein anderer Absatz von § 90 (Abs 7: Verfolgungsverjährung, Abs 8: §§ 83 und 85, Abs 9: Zuständigkeit; gelesen in `NOR40279514`) bestimmt eine Ersatzfreiheitsstrafe oder etwas anderes; der Wortlaut des § 16 Abs 2 VStG entscheidet die Frage. Rechtsprechung dazu wurde nicht gefunden (`ris.py judikatur "VStG §16" --gericht Vwgh`: 259 Treffer, die zehn jüngsten betreffen GSpG-Strafen, Bemessung und Gesamtstrafe, nicht die Zwei-Wochen-Grenze). `ersatzfreiheitsstrafeMaxWochen` bleibt bei „in § 90 nicht angeordnet“.
@@ -83,13 +85,22 @@ ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei L
 **Rechtsprechung:** Zum Wiederholungsfall in § 90 LMSVG wurde kein Rechtssatz gefunden.
 **Modell:** `wiederholung` ist ein Parameter (Annahme 2).
 
+### Spannung 2: Welche Entscheidung zählt bei § 1 Abs 2 VStG, wenn ein Verwaltungsgericht entscheidet (Issue #247)
+
+**Art:** Gerichte
+
+**Wortlaut:** VStG § 1 Abs 2: „Die Strafe richtet sich nach dem zur Zeit der Tat geltenden Recht, es sei denn, dass das zur Zeit der Entscheidung geltende Recht in seiner Gesamtauswirkung für den Täter günstiger wäre.“ (`NOR40147705`; bis 2013 stand dort „zur Zeit der Fällung des Bescheides in erster Instanz“, `NOR12063083`)
+
+**Rechtsprechung:** VwGH (verstärkter Senat) Ra 2021/03/0328, 27. 6. 2022, Rn 20: es komme auf die Strafsanktionsnormen an, „die im Entscheidungszeitpunkt der Behörde bzw. - im Fall einer Beschwerde - des Verwaltungsgerichtes in Geltung stehen“; ebenso Ra 2019/11/0017, 21. 5. 2019, Rn 10 („auch das im Zeitpunkt der Rechtsmittelentscheidung günstigere Recht beachtlich“). Dagegen Ra 2019/03/0009, 21. 5. 2019, Rn 25: „bis zur Fällung der verwaltungsbehördlichen Entscheidung“, „Im Zuge des verwaltungsgerichtlichen Verfahrens eingetretene Änderungen der Rechtslage sind im Bereich des Verwaltungsstrafrechts aber nicht erheblich“ (so auch Ra 2019/06/0280, 14. 7. 2022, Rechtssatz `.L02`, ohne Bezug auf die Novelle 2013).
+
+**Modell:** Das Modell folgt dem Wortlaut seit 2013 und den Entscheidungen, die ausdrücklich auf die Entscheidung des Verwaltungsgerichts abstellen: Bei einer Beschwerde zählt der Tag der Entscheidung des Verwaltungsgerichts (`massgebenderTag`, `anwendbarNachBeschwerde`). Der Unterschied am Beispiel: Tat 15. 6. 2021, Straferkenntnis 20. 12. 2021, Beschwerdeentscheidung 9. 12. 2026 (`beispiel_beschwerde`): mit der Entscheidung der Behörde Rahmen 700 bis 50 000 Euro, mit der des Verwaltungsgerichts 0 bis 35 000 Euro. Die Gegenlinie ist nicht als eigene Lesart modelliert; zur Frage, ob die Behörde oder das Verwaltungsgericht den Rahmen bei bereits abgeschlossenem Straferkenntnis neu bestimmt, gibt es keine weitere Entscheidung zu § 90 LMSVG.
+
 ## Annahmen
 
 (1) Beträge in Cent als `Nat`. (2) „Im Wiederholungsfall“ ist ein Parameter; das LMSVG definiert ihn nicht. (3) Günstigkeit „in der Gesamtauswirkung“ heißt im
 Modell: Der neue Rahmen hat weder höheren Höchst- noch höheren Mindestbetrag (Dominanz); Fälle, in denen ein Rahmen niedrigeren Höchst-, aber höheren
 Mindestbetrag hat, bleiben `nichtVergleichbar` (Lesart; keine Rechtsprechung gelesen). (4) Die Geldstrafe in Euro kann beliebig im Rahmen liegen; wie sie
-zu bemessen ist (VStG § 19), ist nicht modelliert. (5) Fassungsstichtag für die Entscheidung: 9. 12. 2026; was später in Kraft tritt, ist nicht kundgemacht. (6) „Zur Zeit der Entscheidung“ (VStG § 1 Abs 2) ist der Tag der verwaltungsbehördlichen Entscheidung (Lesart nach VwGH Ra 2019/03/0009, der Rechtssatz
-betrifft § 5 VStG); Änderungen während des Verfahrens vor dem Verwaltungsgericht rechnet das Modell nicht ein.
+zu bemessen ist (VStG § 19), ist nicht modelliert. (5) Fassungsstichtag für die Entscheidung: 9. 12. 2026; was später in Kraft tritt, ist nicht kundgemacht. (6) „Zur Zeit der Entscheidung“ (VStG § 1 Abs 2) ist bei einer Beschwerde der Tag der Entscheidung des Verwaltungsgerichts, sonst der Tag der Entscheidung der Behörde (VwGH verstärkter Senat Ra 2021/03/0328 Rn 20; Ra 2019/11/0017 Rn 10; Ra 2023/03/0103 Rn 18; Issue #247, Gegenlinie siehe Spannung 2). Ob die Strafbarkeit aufrecht bleibt (Unwerturteil), prüft das Modell nicht; es vergleicht nur die Rahmen von § 90 (Ra 2023/03/0103, Rn 21).
 
 ## Nicht modelliert
 
@@ -236,6 +247,17 @@ def anwendbar (tat entscheidung : Datum) (t : Tatbestand) (vorsatzInKenntnis fol
     | .nichtVergleichbar => some (.offen alt neu)
   | _, _ => none
 
+/-- Der für VStG § 1 Abs 2 maßgebende Tag der „Entscheidung“: ohne Beschwerde der Tag der Entscheidung der Behörde, mit Beschwerde der Tag der Entscheidung des
+    Verwaltungsgerichts („im Fall einer Beschwerde - des Verwaltungsgerichtes“, VwGH verstärkter Senat Ra 2021/03/0328, Rn 20; Annahme 6). -/
+def massgebenderTag (behoerde : Datum) : Option Datum → Datum
+  | none => behoerde
+  | some verwaltungsgericht => verwaltungsgericht
+
+/-- Wie `anwendbar`, aber mit dem Tag der Entscheidung der Behörde und, falls vorhanden, dem der Entscheidung des Verwaltungsgerichts (Annahme 6). -/
+def anwendbarNachBeschwerde (tat behoerde : Datum) (verwaltungsgericht : Option Datum) (t : Tatbestand)
+    (vorsatzInKenntnis folgenNichtUnbedeutend wiederholung : Bool) : Option Anwendbar :=
+  anwendbar tat (massgebenderTag behoerde verwaltungsgericht) t vorsatzInKenntnis folgenNichtUnbedeutend wiederholung
+
 /-! ## Beispiele und Sätze -/
 
 /-- Nicht-Leerheit und beide Seiten des Stichtags: Der Höchstbetrag für das Inverkehrbringen verdorbener Lebensmittel (Abs 1) am 31. 12. 2021 und am
@@ -311,6 +333,16 @@ theorem beispiel_alttat :
     anwendbar ⟨2021, 6, 15⟩ ⟨2026, 12, 9⟩ .abs1Lebensmittel true true false = some (.rechtDerEntscheidung ⟨0, 3_500_000⟩) ∧
     anwendbar ⟨2021, 6, 15⟩ ⟨2021, 11, 1⟩ .abs1Lebensmittel true true false = some (.rechtDerTatzeit ⟨70_000, 5_000_000⟩) ∧
     anwendbar ⟨2013, 8, 6⟩ ⟨2026, 12, 9⟩ .abs1Lebensmittel true true false = none := by
+  decide
+
+/-- Beispiel (Issue #247), beidseitig: Tat 15. 6. 2021, Straferkenntnis 20. 12. 2021 (altes Recht), Beschwerdeentscheidung des Verwaltungsgerichts 9. 12. 2026.
+    Ohne Beschwerde bliebe es beim Rahmen der Tatzeit (700 bis 50 000 Euro); mit der Entscheidung des Verwaltungsgerichts gilt der günstigere Rahmen von 2022
+    (0 bis 35 000 Euro). Eine Tat, deren Straferkenntnis erst 2022 ergeht, ist von der Wahl nicht berührt. -/
+theorem beispiel_beschwerde :
+    anwendbarNachBeschwerde ⟨2021, 6, 15⟩ ⟨2021, 12, 20⟩ none .abs1Lebensmittel true true false = some (.rechtDerTatzeit ⟨70_000, 5_000_000⟩) ∧
+    anwendbarNachBeschwerde ⟨2021, 6, 15⟩ ⟨2021, 12, 20⟩ (some ⟨2026, 12, 9⟩) .abs1Lebensmittel true true false = some (.rechtDerEntscheidung ⟨0, 3_500_000⟩) ∧
+    anwendbarNachBeschwerde ⟨2021, 6, 15⟩ ⟨2022, 3, 1⟩ none .abs1Lebensmittel true true false = some (.rechtDerEntscheidung ⟨0, 3_500_000⟩) ∧
+    anwendbarNachBeschwerde ⟨2021, 6, 15⟩ ⟨2021, 12, 20⟩ (some ⟨2021, 12, 30⟩) .abs1Lebensmittel true true false = some (.rechtDerTatzeit ⟨70_000, 5_000_000⟩) := by
   decide
 
 end AustrianLawLean.LMSVG.Strafrahmen
