@@ -109,6 +109,26 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   einem Nebensatz offen, „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen
   Abwesenheit die Klausel den Bewohner besser stellte als § 27f KSchG“. Das spricht dafür, dass die
   ersten drei Tage nach § 27f nicht gemindert würden (Lesart B unten), entscheidet es aber nicht.
+  **Issue #46, teilweise (Entscheidungstext JJT_20081119_OGH0002_0030OB00180_08D0000_000 am RIS gelesen, Stand
+  9. 12. 2026):** Die Streitfrage steht im Sachverhaltsteil als **Parteivorbringen**, nicht als Wertung des
+  Gerichts. Der Verband (klagende Partei) trug zur Abwesenheitsklausel vor: „Darüber hinaus umfasse die
+  Entgeltminderung bei einer mehr als dreitägigen Abwesenheit den gesamten Zeitraum der Abwesenheit und sei
+  nicht erst, wie in der angefochtenen Klausel vereinbart, ab dem zweiten Tag zu gewähren.“ (Lesart A). Die
+  beklagte Heimträgerin trug vor: „Nach der vertraglichen Bestimmung erhalte der Heimbewohner bereits ab dem
+  ersten Tag der Abwesenheit die ersparten Kosten gutgeschrieben, während dies nach dem Gesetz erst bei mehr als
+  dreitägiger Abwesenheit der Fall sei.“ (näher an Lesart B). Die beanstandete Klausel 1 lautete: „Für die Dauer
+  von Abwesenheiten vermindern sich bei einer Abwesenheit von mehr als drei Tagen ab jedem weiteren vollen Tag
+  der Abwesenheit die [...] Heimentgelte um den [...] Betrag (Lebensmitteleinsatz je Tag für eine
+  Vollverpflegung). Die Höhe dieses Betrags zum Zeitpunkt des Heimeintritts: 3,04 Euro.“ Der OGH untersagte sie
+  wegen zu geringer Ersparnis (nur Verpflegung berücksichtigt), ohne den Beginn der Minderung zu entscheiden:
+  „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen Abwesenheit die Klausel den Bewohner
+  besser stellte als § 27f KSchG“. Parteivorbringen bindet nicht; die Frage bleibt offen. Die weiteren
+  Entscheidungstexte zu § 27f Satz 2 sind für den Beginn ohne Aussage: 1 Ob 230/06i (JJT_20070123_OGH0002_0010OB00230_06I0000_000,
+  Klausel „von mehr als einem Tag“, nur Pauschalierung und Höhe), 3 Ob 268/09x (JJT_20100224_OGH0002_0030OB00268_09X0000_000,
+  Energieersparnis bei Einzelzimmern), 1 Ob 102/10x (JJT_20100706_OGH0002_0010OB00102_10X0000_000, Entgelt nach Tod; nennt „mehr als drei Tagen“
+  nur im Wortlaut). Abgefragt (Stand 9. 12. 2026): OGD-Volltextsuche Justiz mit „27f KSchG“, „Heimbewohner Abwesenheit“,
+  „Heimvertrag Abwesenheit Tage“, „Heimträger erspart Abwesenheit“; Treffer nur diese vier Entscheidungen
+  (RS0121719, RS0124338 und der Rechtssatz zu 3 Ob 268/09x).
 * **ErläutRV 202 BlgNR XXII. GP** (Heimvertragsgesetz, `https://www.parlament.gv.at/dokument/XXII/I/202/fname_007567.pdf`,
   zu § 27f KSchG, Nr 2): „Zur Preisminderung soll es nach dem zweiten Satz des § 27f KSchG auch dann kommen,
   wenn der Heimbewohner länger als drei Tage abwesend ist. […] Die Entgeltminderung wird in einem solchen Fall
@@ -656,6 +676,16 @@ theorem kuendigung_alle_ausgaenge :
 theorem z4_zahlung_beispiele :
     z4UnwirksamDurchZahlung 14 true = true ∧ z4UnwirksamDurchZahlung 15 true = false ∧
     z4UnwirksamDurchZahlung 3 false = false := by
+  decide
+
+/-- Issue #46: Die Klausel aus 3 Ob 180/08d (3,04 Euro je Tag, siehe Rechtsprechung) bei zehn Tagen
+    Abwesenheit: Lesart A mindert um 10 Tage, Lesart B um 7 Tage; bei genau drei Tagen mindern beide nichts,
+    bei vier Tagen unterscheiden sie sich um drei Tagesersparnisse. Welche Lesart gilt, hat der OGH nicht
+    entschieden (Parteivorbringen in 3 Ob 180/08d). -/
+theorem lesarten_klausel_beispiel :
+    abwesenheitsMinderung 10 304 = 3040 ∧ abwesenheitsMinderungAbVierterTag 10 304 = 2128 ∧
+    abwesenheitsMinderung 3 304 = 0 ∧ abwesenheitsMinderungAbVierterTag 3 304 = 0 ∧
+    abwesenheitsMinderung 4 304 = 1216 ∧ abwesenheitsMinderungAbVierterTag 4 304 = 304 := by
   decide
 
 theorem entgelt_beispiele :
