@@ -30,12 +30,14 @@ monatsgenau verwendet.
 * **Monatsfrist 28 bis 31 Tage (`monatsfrist_laenge`):** Für jedes gültige Datum ab 2000 liegt das
   rechnerische Ende einer Frist von einem Monat (`plusMonate d 1`, mit Klemmregel) mindestens 28 und
   höchstens 31 Tage später; beide Grenzen werden erreicht (`monatsfrist_grenzen`: 31. 1. 2023 bis 28. 2. 2023,
-  15. 1. 2026 bis 15. 2. 2026).
+  16. 1. 2026 bis 16. 2. 2026). Nach der Verschiebung über freie Tage kann eine Monatsfrist länger sein
+  (`BAO.Saeumnis.faelligkeit_beispiele`: Bekanntgabe 25. 11. 2026, Ende 28. 12. 2026, 33 Tage).
 * **Jahresfrist 365 oder 366 Tage (`jahresfrist_laenge`, `jahresfrist_grenzen`):** ebenso für `plusJahre d 1`
   (29. 2. 2024 bis 28. 2. 2025 sind 365 Tage, 1. 3. 2023 bis 1. 3. 2024 sind 366).
 * **Monatsrechnung monoton (`plusMonate_mono`):** Für gültige Daten ab 2000 und jede Zahl von Monaten endet die
   Frist eines späteren Beginns rechnerisch nicht früher; wegen der Klemmregel nicht streng
   (`plusMonate_nicht_streng`: 30. und 31. Jänner 2023 plus ein Monat sind beide der 28. Februar 2023).
+  Ebenso in der Zahl der Monate (`plusMonate_mono_monate`): Mehr Monate enden rechnerisch nicht früher.
 
 ## Prüfung der Zählung
 
@@ -503,7 +505,8 @@ theorem ofTagMonat_eq (j dj m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) (hlo : tageV
     omega
   all_goals rfl
 
-/-- Jeder Tag im Jahr (`dj` kleiner als die Jahreslänge) liegt in genau einem der Monate 1 bis 12. -/
+/-- Jeder Tag im Jahr (`dj` kleiner als die Jahreslänge) liegt in einem der Monate 1 bis 12 (nur die Existenz;
+    dass `ofTag` genau diesen Monat wählt, sagt `ofTagMonat_eq`). -/
 theorem monat_existiert (j dj : Nat) (h : dj < if schaltjahr j then 366 else 365) :
     ∃ m, 1 ≤ m ∧ m ≤ 12 ∧ tageVorMonat j m ≤ dj ∧ dj < tageVorMonat j m + tageImMonat j m := by
   have hauf : ∀ n, n ≤ 10 → dj < tageVorMonat j (n + 2) →
@@ -638,8 +641,9 @@ theorem tageImMonat_28_31 (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
 /-- **Eine Monatsfrist ist 28 bis 31 Tage lang.** Für jedes gültige Datum `d` ab 2000 liegt
     `plusMonate d 1` (der Tag gleicher Zahl im nächsten Monat, sonst dessen letzter Tag: § 902 Abs 2 ABGB,
     § 32 Abs 2 AVG, § 108 Abs 2 BAO, siehe dort) mindestens 28 und höchstens 31 Tage nach `d`. Gemeint ist das
-    rechnerische Ende, vor einer Verschiebung wegen Samstag, Sonntag oder Feiertag. Beide Grenzen werden
-    erreicht (`monatsfrist_grenzen`). -/
+    rechnerische Ende, vor der Verschiebung, wenn es auf einen Samstag, Sonntag, gesetzlichen Feiertag,
+    Karfreitag oder 24. Dezember fällt (§ 33 Abs 2 AVG, § 108 Abs 3 BAO); danach kann die Frist länger sein als
+    31 Tage. Beide Grenzen werden erreicht (`monatsfrist_grenzen`). -/
 theorem monatsfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag d + 28 ≤ toTag (plusMonate d 1) ∧ toTag (plusMonate d 1) ≤ toTag d + 31 := by
   have hd' := hd
@@ -669,11 +673,11 @@ theorem monatsfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤
     simp only [tageImMonat] at h4
     split at hs <;> split at hz <;> omega
 
-/-- Beide Grenzen von `monatsfrist_laenge` werden erreicht: Vom 31. Jänner 2023 zum 28. Februar 2023 sind es
-    28 Tage, vom 15. Jänner 2026 zum 15. Februar 2026 sind es 31 Tage. -/
+/-- Beide Grenzen von `monatsfrist_laenge` werden erreicht: Vom 31. Jänner 2023 zum 28. Februar 2023 (einem
+    Dienstag) sind es 28 Tage, vom 16. Jänner 2026 zum 16. Februar 2026 (einem Montag) sind es 31 Tage. -/
 theorem monatsfrist_grenzen :
     toTag (plusMonate ⟨2023, 1, 31⟩ 1) = toTag ⟨2023, 1, 31⟩ + 28 ∧
-    toTag (plusMonate ⟨2026, 1, 15⟩ 1) = toTag ⟨2026, 1, 15⟩ + 31 := by
+    toTag (plusMonate ⟨2026, 1, 16⟩ 1) = toTag ⟨2026, 1, 16⟩ + 31 := by
   decide
 
 /-- Hilfssatz: Liegt `a` in einem früheren Monat als `b` (gezählt als `12 * jahr + monat`), so liegt `a`
@@ -709,6 +713,20 @@ theorem plusMonate_mono (a b : Datum) (n : Nat) (ha : a.gueltig = true) (hb : b.
     have hka := (plusMonate_klemmt a n ha).1
     have hkb := (plusMonate_klemmt b n hb).1
     have := toTag_lt _ _ hka hkb (by simp only [plusMonate]; omega) hlt
+    omega
+
+/-- **Monotonie in der Zahl der Monate:** Für ein gültiges Datum `d` ab 2000 endet eine Frist von mehr Monaten
+    rechnerisch nicht früher: Aus `n ≤ n'` folgt `toTag (plusMonate d n) ≤ toTag (plusMonate d n')`. -/
+theorem plusMonate_mono_monate (d : Datum) (n n' : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+    (h : n ≤ n') : toTag (plusMonate d n) ≤ toTag (plusMonate d n') := by
+  rcases Nat.eq_or_lt_of_le h with heq | hlt
+  · rw [heq]; exact Nat.le_refl _
+  · have hd' := hd
+    simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
+    have hl : lt (plusMonate d n) (plusMonate d n') = true := by
+      apply lt_of_monatsindex <;> simp only [plusMonate] <;> omega
+    have := toTag_lt _ _ (plusMonate_klemmt d n hd).1 (plusMonate_klemmt d n' hd).1
+      (by simp only [plusMonate]; omega) hl
     omega
 
 /-- Die Klemmregel kann zwei verschiedene Anfangstage auf dasselbe Ende legen: 30. und 31. Jänner 2023 plus

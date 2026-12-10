@@ -5,8 +5,9 @@ import AustrianLawLean.BAO.Beschwerde
 
 Beispielfragen zur Rechnung mit Monats- und Jahresfristen (§ 32 Abs 2 AVG, § 108 Abs 2 BAO) und zu den
 allgemeinen Sätzen über diese Rechnung in `Grundlagen/Datum.lean` und `BAO/Beschwerde.lean`. „Rechnerisch“
-heißt: vor der Verschiebung, wenn das Ende auf einen Samstag, Sonntag oder Feiertag fällt (§ 33 Abs 2 AVG,
-§ 108 Abs 3 BAO). Die Antworten gelten im Modell (siehe Dateikopf der Module), für Daten ab dem Jahr 2000.
+heißt: vor der Verschiebung, wenn das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder
+24. Dezember fällt (§ 33 Abs 2 AVG, § 108 Abs 3 BAO); nach der Verschiebung kann eine Frist länger sein
+(`frage_verschoben_laenger`). Die Antworten gelten im Modell (siehe Dateikopf der Module), für Daten ab dem Jahr 2000.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -19,8 +20,8 @@ open Grundlagen.Datum in
     Endet sie rechnerisch schon am Dienstag, 28. Februar 2023, also nach 28 Tagen?
     **Antwort:** Ja. Die Frist endet an dem Tag des letzten Monats, der durch seine Zahl dem Tag des Beginns
     entspricht; einen 31. Februar gibt es nicht, und dann endet sie „mit Ablauf des letzten Tages dieses
-    Monats“ (§ 32 Abs 2 AVG, gleich § 108 Abs 2 BAO). Ein Monat ist dabei nie kürzer als 28 und nie länger als
-    31 Tage (`monatsfrist_laenge`). -/
+    Monats“ (§ 32 Abs 2 AVG, inhaltlich gleich § 108 Abs 2 BAO). Rechnerisch ist eine Monatsfrist nie kürzer als
+    28 und nie länger als 31 Tage (`monatsfrist_laenge`). -/
 theorem frage_31_jaenner :
     plusMonate ⟨2023, 1, 31⟩ 1 = ⟨2023, 2, 28⟩ ∧
     toTag (plusMonate ⟨2023, 1, 31⟩ 1) = toTag ⟨2023, 1, 31⟩ + 28 := by
@@ -30,8 +31,9 @@ open Grundlagen.Datum in
 /-- **Frage:** Kann eine Frist von einem Monat rechnerisch je kürzer als vier Wochen oder länger als 31 Tage
     sein, gleich an welchem Tag (ab dem Jahr 2000) sie beginnt?
     **Antwort:** Nein. Für jedes gültige Datum ab 2000 liegt das rechnerische Ende mindestens 28 und höchstens
-    31 Tage nach dem Beginn; beide Grenzen kommen vor (`monatsfrist_grenzen`: 31. Jänner 2023 und 15. Jänner
-    2026). -/
+    31 Tage nach dem Beginn; beide Grenzen kommen vor (`monatsfrist_grenzen`: 31. Jänner 2023 und 16. Jänner
+    2026). Das gilt für das rechnerische Ende; nach der Verschiebung über freie Tage kann es länger dauern
+    (`frage_verschoben_laenger`). -/
 theorem frage_monat_28_bis_31 (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag d + 28 ≤ toTag (plusMonate d 1) ∧ toTag (plusMonate d 1) ≤ toTag d + 31 :=
   monatsfrist_laenge d hd h2000
@@ -41,20 +43,34 @@ open AVG.Fristen BAO.Beschwerde in
     Bescheid einer anderen Verwaltungsbehörde (Beschwerdefrist vier Wochen, § 7 Abs 4 VwGVG) zugestellt. Kann
     die Frist gegen den Steuerbescheid früher enden als die gegen den anderen Bescheid?
     **Antwort:** Nein, an keinem Zustelltag: Ein Monat hat mindestens 28 Tage, und das Verschieben über Samstage,
-    Sonntage und Feiertage ändert die Reihenfolge nicht (`bao_frist_nie_kuerzer_als_vwgvg`). Annahmen: keine
-    Hemmung (etwa durch einen Antrag auf Fristverlängerung nach § 245 Abs 3 BAO), beide Fristen mit demselben
-    Kalender der freien Tage. Bei Zustellung am 31. Jänner 2023 enden beide rechnerisch am selben Tag
-    (`monat_vier_wochen_grenze`). -/
-theorem frage_bao_nie_kuerzer (k : Kalender) (zustellung : Tag) :
-    VwGVG.Beschwerde.beschwerdefristEnde k .bescheid zustellung ≤ monatsfristEnde k zustellung :=
-  bao_frist_nie_kuerzer_als_vwgvg k zustellung
+    Sonntage, gesetzliche Feiertage, den Karfreitag und den 24. Dezember ändert die Reihenfolge nicht
+    (`bao_frist_nie_kuerzer_als_vwgvg`). Eine Hemmung der BAO-Frist (Antrag auf Mitteilung der Begründung oder
+    auf Fristverlängerung, § 245 Abs 2 und 3 BAO) verlängert sie nur (`hemmung_nie_verkuerzt`). Annahmen: die
+    Frist nach dem VwGVG ohne Verlängerung, beide Fristen mit demselben Kalender der freien Tage. Bei Zustellung
+    am 31. Jänner 2023 enden beide rechnerisch am selben Tag (`monat_vier_wochen_grenze`). -/
+theorem frage_bao_nie_kuerzer (k : Kalender) (zustellung : Tag) (h : Option Hemmung) :
+    VwGVG.Beschwerde.beschwerdefristEnde k .bescheid zustellung ≤ monatsfristEnde k zustellung h :=
+  Nat.le_trans (bao_frist_nie_kuerzer_als_vwgvg k zustellung) (hemmung_nie_verkuerzt k zustellung h)
+
+open AVG.Fristen BAO.Beschwerde in
+/-- **Frage:** Mir wird ein Steuerbescheid am Mittwoch, 25. November 2026, zugestellt. Habe ich für die Beschwerde
+    (ein Monat) mehr als 31 Tage Zeit?
+    **Antwort:** Ja, hier 33 Tage. Rechnerisch endet die Frist am Freitag, 25. Dezember 2026; das ist ein
+    gesetzlicher Feiertag, danach folgen Samstag und Sonntag, also ist Montag, 28. Dezember 2026 der letzte Tag
+    (§ 108 Abs 3 BAO). Die Grenze von 31 Tagen (`Grundlagen.Datum.monatsfrist_laenge`) gilt nur für das
+    rechnerische Ende. -/
+theorem frage_verschoben_laenger :
+    monatsfristEnde kalender2026 (tagNr 2026 11 25) = tagNr 2026 12 28 ∧
+    tagNr 2026 12 28 = tagNr 2026 11 25 + 33 := by
+  decide
 
 open Grundlagen.Datum in
 /-- **Frage:** Eine Frist von einem Jahr beginnt am Donnerstag, 29. Februar 2024. Endet sie rechnerisch am
     Freitag, 28. Februar 2025, nach nur 365 Tagen?
     **Antwort:** Ja. 2025 hat keinen 29. Februar, die Frist endet mit Ablauf des letzten Tages dieses Monats
-    (§ 32 Abs 2 AVG). Eine Jahresfrist ist im Modell immer 365 oder 366 Tage lang (`jahresfrist_laenge`); vom
-    1. März 2023 zum 1. März 2024 sind es 366 (`jahresfrist_grenzen`). -/
+    (§ 32 Abs 2 AVG). Rechnerisch ist eine Jahresfrist im Modell immer 365 oder 366 Tage lang
+    (`jahresfrist_laenge`); vom 1. März 2023 zum 1. März 2024 sind es 366 (`jahresfrist_grenzen`). Fällt das Ende
+    auf einen freien Tag, verschiebt es sich (§ 33 Abs 2 AVG). -/
 theorem frage_29_februar :
     plusJahre ⟨2024, 2, 29⟩ 1 = ⟨2025, 2, 28⟩ ∧
     toTag (plusJahre ⟨2024, 2, 29⟩ 1) = toTag ⟨2024, 2, 29⟩ + 365 := by

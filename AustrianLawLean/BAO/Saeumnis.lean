@@ -76,7 +76,7 @@ Rechtsprechung abgefragt.
 ## Befunde
 
 * **Fälligkeit ein Monat nach Bekanntgabe, auf den nächsten freien Tag verschoben
-  (`faelligkeit_beispiele`, `faelligkeit_ge_28_tage`):** Dieselbe Rechnung wie bei der Beschwerdefrist; wer
+  (`faelligkeit_beispiele`, `faelligkeit_ge_28_tage`, `faelligkeit_mind_28_tage`):** Dieselbe Rechnung wie bei der Beschwerdefrist; wer
   seinen Bescheid am Donnerstag 3. Dezember 2026 erhält, zahlt bis Montag 4. Jänner 2027.
 * **Nicht jede Verspätung kostet (`erster_sz_beispiele`):** Zahlung nach fünf Tagen (ohne Samstage,
   Sonntage und Feiertage) bleibt zuschlagsfrei, wenn in den letzten sechs Monaten alles pünktlich war
@@ -123,8 +123,9 @@ open AustrianLawLean.BAO.Fristen
     Ausgangsabgaben, nicht bei besonderen Regelungen in Abgabenvorschriften.) -/
 def faelligkeitstag (k : Kalender) (bekanntgabe : Datum) : Tag := fristEnde k (.monate 1) bekanntgabe
 
-/-- Befund: Die Fälligkeit liegt mindestens 28 Tage nach der Bekanntgabe, sofern der Monat so lang ist
-    (die Frist ist wie die Beschwerdefrist gerechnet). -/
+/-- Befund: Die Fälligkeit liegt mindestens 28 Tage nach der Bekanntgabe, sofern der Monat mindestens 28 Tage hat
+    (Voraussetzung `h`; die Frist ist wie die Beschwerdefrist gerechnet). Für gültige Daten ab 2000 ist `h` immer
+    erfüllt: `faelligkeit_mind_28_tage`. -/
 theorem faelligkeit_ge_28_tage (k : Kalender) (d : Datum) (h : d.toTag + 28 ≤ (plusMonate d 1).toTag) :
     d.toTag + 28 ≤ faelligkeitstag k d := by
   have h1 : rohEnde (.monate 1) d = (plusMonate d 1).toTag := rfl
@@ -132,6 +133,12 @@ theorem faelligkeit_ge_28_tage (k : Kalender) (d : Datum) (h : d.toTag + 28 ≤ 
   rw [h1] at this
   unfold faelligkeitstag
   exact Nat.le_trans h this
+
+/-- Befund: Für jeden gültigen Tag der Bekanntgabe ab 2000 liegt die Fälligkeit mindestens 28 Tage danach; die
+    Voraussetzung von `faelligkeit_ge_28_tage` gilt immer (`Grundlagen.Datum.monatsfrist_laenge`). -/
+theorem faelligkeit_mind_28_tage (k : Kalender) (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    d.toTag + 28 ≤ faelligkeitstag k d :=
+  faelligkeit_ge_28_tage k d (Grundlagen.Datum.monatsfrist_laenge d hd h2000).1
 
 /-- Beispiele: Bescheid am Freitag 4. Dezember 2026: fällig am Montag 4. Jänner 2027; am Donnerstag
     3. Dezember 2026: der 3. Jänner ist ein Sonntag, also Montag 4. Jänner 2027; am 25. November 2026: der
