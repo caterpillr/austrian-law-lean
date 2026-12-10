@@ -105,6 +105,17 @@ daher im Modell mit leerem Konto (`lauf` je Jahr aufrufen, `neues_jahr_leeres_ko
 Verlust bleibt nur für die Veranlagung (§ 97 Abs 2) übrig. „Zeitgleich“ ist als „vor dem nächsten Geschäft“
 behandelt. Alle Beträge in Cent.
 
+Abgefragt (Issue #85, Stand 10. 12. 2026): § 93 Abs 6 EStG schließt mit „Der Bundesminister für Finanzen wird
+ermächtigt, eine Verordnung zur Durchführung dieser Bestimmung sowie zur Durchführung des § 96 Abs. 4 Z 2 zu
+erlassen.“ (RIS, geltende Fassung). Im RIS (Bundesrecht, konsolidiert; Titel- und Volltextsuche nach
+Verlustausgleich und Steuerreporting) fand sich keine Verordnung dazu; die einzige einschlägige Verordnung ist die
+Steuerreportingverordnung (NOR40264557 bis NOR40264560), deren § 1 bis 4 keine Regel zum 31. Dezember für den
+Verlustausgleich der Bank enthalten (§ 3 Abs 3 und § 4 behandeln Quellensteuer und Fonds). VwGH (Norm
+„EStG 1988 §93 Abs6“): nur Ro 2016/13/0024 (13. 9. 2017, Rechtssatz 1), eine Entscheidung zur älteren Fassung des
+Abs 6 über den Steuerabzug bei Betriebseinnahmen, nicht zum Verlustausgleich; Volltextsuche (Verlustausgleich,
+depotführende Stelle, Gutschrift, ab 2012) in Vwgh, Bvwg und Justiz ohne Treffer. Die Lesart Kalenderjahr bleibt
+unentschieden (`jahresgrenze_beide_seiten` zeigt beide Seiten).
+
 ## Nicht modelliert
 
 * Verluste gegen Zuwendungen von Privatstiftungen (Abs 8 Z 1, zweiter Halbsatz) und Verlustanteile
@@ -261,6 +272,16 @@ theorem beispiel_beide_reihenfolgen :
     bringen 275 Euro Steuer. -/
 theorem neues_jahr_leeres_konto :
     (lauf [-70000]).verlustOffen = 70000 ∧ (lauf [100000]).kest = 27500 := by decide
+
+/-- Die Jahresgrenze an beiden Seiten (Lesart, Issue #85): Verlust 700 Euro im Dezember und Gewinn 1 000 Euro im
+    Jänner: mit Jahresgrenze 275 Euro Steuer im Folgejahr, ohne Grenze (ein durchgehender Lauf) 82,50 Euro.
+    Gewinn 1 000 Euro im Dezember und Verlust 700 Euro im Jänner: mit Jahresgrenze keine Gutschrift (275 Euro
+    bleiben), ohne Grenze 192,50 Euro Gutschrift. -/
+theorem jahresgrenze_beide_seiten :
+    (lauf [-70000]).verlustOffen = 70000 ∧ (lauf [100000]).kest = 27500 ∧
+    (lauf [-70000, 100000]).kest = 8250 ∧
+    (lauf [100000]).gutschrift = 0 ∧ (lauf [-70000]).gutschrift = 0 ∧
+    (lauf [100000, -70000]).gutschrift = 19250 := by decide
 
 /-- Beispiel Verlust übersteigt Gewinn: 300 Euro Gewinn, dann 2 000 Euro Verlust: Gutschrift 82,50 Euro
     (die ganze Steuer), der Rest des Verlusts bleibt offen für spätere Gewinne. -/

@@ -43304,6 +43304,50 @@
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean"
       ]
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264557",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264558",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264559",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40264560",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
     }
   ],
   "judikatur": [
