@@ -63,6 +63,22 @@ damals galt (der Wortlaut des § 77 Abs 1 Z 1 ist nach RIS seit der Berufungszei
 bekämpfbar ist, folgt im Modell aus § 243 BAO und daraus, dass §§ 52 und 77 ihn nicht ausschließen (Umkehrschluss, Lesart); die Rechtssätze stützen das nur als Vorgängerrecht. Eine Entscheidung des VwGH zur Beschwerde
 gegen Bescheide nach §§ 52, 77 seit 2014 wurde im RIS nicht gefunden.
 
+**Seit 2014: VwGH Ro 2015/16/0012 (30. 5. 2017), Issue #385 (teilweise):** Abgefragt am 10. Dezember 2026: `ris.py judikatur "AbgEO §52"` (null
+Treffer), `"AbgEO §77"` (elf Rechtssätze, der jüngste von 1998), beim VfGH zu § 77 ein Rechtssatz von 1992, zu § 52 keiner; `"AbgEO §65"`
+(38 Rechtssätze) mit der Entscheidung Ro 2015/16/0012. Rechtssatz J04 (ECLI:AT:VWGH:2017:RO2015160012.J04), im Wortlaut: „Der rechtlichen
+Beurteilung des Verwaltungsgerichtes ist daher nicht entgegenzutreten, wenn es über eine Beschwerde gegen einen Pfändungsbescheid in einer
+Abgabenexekutionssache betreffend Vollstreckung auf Arbeitseinkommen erkennt, dass eine Berechnung des Existenzminimums gemäß § 291a EO durch
+die Abgabenbehörde nicht vorgesehen ist.“ Aus dem Entscheidungstext (`JWT_2015160012_20170530J00`, Rz 1 bis 5): Das Finanzamt erließ am
+3. März 2014 einen Pfändungsbescheid nach § 65 AbgEO und „[m]it weiteren Bescheiden vom selben Tag“ die Überweisung nach § 71 und das
+Verfügungsverbot nach § 65 Abs 1; „Mit der gegen den Pfändungsbescheid gerichteten Beschwerde beantragte der Revisionswerber denselben
+aufzuheben“; nach Beschwerdevorentscheidung und Vorlageantrag wies das Bundesfinanzgericht die Beschwerde als unbegründet ab, der VwGH die
+Revision ebenso („Die Revision wird als unbegründet abgewiesen.“).
+
+**Anwendung (nicht im Wortlaut des Rechtssatzes):** Seit der Beschwerde nach § 243 BAO haben Bundesfinanzgericht und VwGH über eine Beschwerde
+gegen den Pfändungsbescheid an den Abgabenschuldner in der Sache entschieden; die Zulässigkeit wird nicht eigens erörtert. Das stützt
+`rechtsmittel .pfaendungsbescheid = .nichtAusgeschlossen` für die heutige Rechtslage. Zu den Ausschlüssen der §§ 52 und 77 sagt die Entscheidung
+nichts: Überweisung und Verfügungsverbot ergingen als eigene Bescheide und waren nicht angefochten.
+
 ## Befunde
 
 * **Aufschiebung nur auf Antrag und aus einem der sieben Gründe (`aufschiebung_beispiele`):** Ohne Antrag ist keine Aufschiebung möglich, auch nicht von Amts wegen (VwGH 87/13/0012); mit
@@ -80,7 +96,8 @@ gegen Bescheide nach §§ 52, 77 seit 2014 wurde im RIS nicht gefunden.
 * **Ermessen:** Ob die Behörde aufschiebt und wie lange (§ 19 Abs 3), ist Ermessen; das Modell liefert nur, ob Ermessen eröffnet ist.
 * **Zuständigkeit:** Das Modell nennt nur das Rechtsmittel (heute Beschwerde nach § 243 BAO; die Rechtssätze sprechen von Berufung) und sagt nicht, wer über sie entscheidet.
 * **Fortgeltung der Ausschlüsse:** Dass die Ausschlüsse der §§ 52, 77 („findet ein Rechtsmittel nicht statt“, „ist unstatthaft“) für die Beschwerde nach § 243 BAO weitergelten, folgt aus „soweit in Abgabenvorschriften nicht anderes
-  bestimmt ist“; das ist eine Lesart (Issue-Kandidat).
+  bestimmt ist“; das ist eine Lesart (Issue #385). Dass der Pfändungsbescheid an den Abgabenschuldner seit 2014 mit Beschwerde bekämpft
+  werden kann, hat der VwGH in Ro 2015/16/0012 der Sache nach vorausgesetzt (siehe Rechtsprechung); zu den Ausschlüssen gibt es keine Entscheidung.
 * **Dauer:** „Für wie lange“ (§ 19 Abs 3) liest das Modell als letzten Tag der Aufschiebung (inklusive); danach sind Vollstreckungshandlungen wieder zulässig (Lesart, keine Rechtsprechung gefunden).
 * **Bescheid statt Verfügung:** Das Modell unterscheidet Bescheid und Verfügung nicht; das Gesetz nennt in § 52 „Bescheide und Verfügungen“ (zu verfahrensleitenden Verfügungen siehe § 244 BAO).
 * **Die Gründe nach § 18 sind eine abgeschlossene Aufzählung:** Das Modell liest „kann … bewilligt werden 1. … 7.“ als abschließend (Lesart; ein Aufschiebungsgrund außerhalb der Ziffern ist im Modell nie möglich).

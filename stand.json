@@ -53473,7 +53473,8 @@
       "norm": "AbgEO §65",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/AbgEO/Forderungen.lean"
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
       ]
     },
     {
