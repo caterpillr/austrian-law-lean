@@ -122,6 +122,17 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   beide Richtungen und damit eine Pflicht der Vermieterin zur Entgeltsenkung vor“. Der OGH prüft die Zweiseitigkeit
   also auch im Mietvertrag am Maßstab des § 6 Abs 1 Z 5 KSchG; über eine Klausel nur nach oben und über das Verhältnis
   zu § 1 Abs 4 MieWeG sagt die Entscheidung nichts (sie betrifft einen Vertrag von 2009).
+* **4Ob103/25p** (11. 9. 2025, Rz 12; ECLI:AT:OGH0002:2025:0040OB00103.25P.0911.000, RIS JJT_20250911_OGH0002_0040OB00103_25P0000_000):
+  „Dass § 6 Abs 1 Z 5 KSchG (idF der Novelle BGBl I 1997/6) die Zweiseitigkeit (Symmetrie) von
+  Preisänderungsklauseln und damit auch eine Pflicht des Unternehmers zur Entgeltsenkung vorsieht, entspricht
+  der bisherigen Rechtsprechung“; nach der Klausel sei „lediglich der Vermieter zur Änderung
+  berechtigt [...] und der Mieter gerade kein korrespondierendes Recht bzw einen Anspruch hat“. Rz 13: Die Revision
+  gehe nicht auf das Argument des Berufungsgerichts ein, dass die Symmetrie „nicht durch einen bloß teilweisen
+  Entfall bewirkt werden könne“. Die Entscheidung bestätigt die Unzulässigkeit, die die Vorinstanzen aus § 6 Abs 1
+  Z 5 KSchG ableiteten, indem sie die Revision mangels erheblicher Rechtsfrage zurückweist; sie betrifft ein
+  Feststellungsbegehren (Rz 7: keine Folgeansprüche); das MieWeG kommt nicht vor.
+* **RS0117365** (5Ob266/02g): „§ 6 Abs 1 Z 5 KSchG idF der Novelle BGBl I 1997/6 sieht die Zweiseitigkeit von
+  Preisgleitklauseln vor, sodass der Unternehmer gegebenenfalls auch den Preis herabzusetzen hat.“
 * **RS0083814** (5Ob149/95), **RS0112180** (5Ob172/99a, 18. 12. 2025): Die Frist des § 16 Abs 8 MRG
   saniert teilnichtige Zinsvereinbarungen durch Fristablauf; auf sie kann nicht im voraus verzichtet werden.
 * **RS0134476** (5Ob211/22y, 29. 8. 2023), **RS0134477**, **RS0112326** (5Ob187/99g), **RS0034454**
@@ -170,15 +181,37 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   RS0134671 legt weit aus; für den Teilanwendungsbereich RS0134743 (Art 4 § 1 WRN 2015). Ein Rechtssatz des
   Landesgerichts Eisenstadt (13R205/06d, 2006) hielt die Überwälzung der Instandhaltung einer Heiztherme
   dagegen für möglich; er ist älter als Z 2a (WRN 2015). Die Prüfung folgt dem OGH.
-* **Wertsicherung, zwei Befunde:** Die einseitige Klausel (nur Erhöhung) wird zweimal gemeldet: als nicht
-  verbindlich nach § 6 Abs 1 Z 5 KSchG (im Verbrauchergeschäft) und als Abweichung vom Modell des § 1 Abs 2
-  MieWeG, die nach Abs 4 auf das Modell begrenzt wird (Parallelrechnung wie § 16 Abs 9 MRG, ErlRV 269
-  BlgNR 28. GP). Beide Befunde schließen einander in den Rechtsfolgen nicht aus, ihr Verhältnis (Begrenzung
-  oder gänzliche Unverbindlichkeit im Verbrauchergeschäft) ist nicht entschieden; ebenso, ob eine solche
-  Klausel „missbräuchlich“ ist und damit § 4 Abs 3 MieWeG (Beschränkung der Rückforderung) nicht gilt.
-  RS0132652 rechtfertigt Wertsicherungsklauseln grundsätzlich; RS0115215 ist an einer Kostenklausel einer Bank
-  gebildet, die Zweiseitigkeit verlangt RS0121395; im Mietvertrag prüft 1 Ob 87/25p (Rz 36) die Zweiseitigkeit am
-  selben Maßstab, ohne eine einseitige Klausel zu behandeln.
+* **Wertsicherung, zwei Befunde (Issue #108, teilweise):** Die einseitige Klausel (nur Erhöhung) wird zweimal
+  gemeldet: als nicht verbindlich nach § 6 Abs 1 Z 5 KSchG (im Verbrauchergeschäft) und als Abweichung vom
+  Modell des § 1 Abs 2 MieWeG, die nach Abs 4 auf das Modell begrenzt wird (Parallelrechnung wie § 16 Abs 9
+  MRG, ErlRV 269 BlgNR 28. GP). **Entschieden** ist die Rechtsfolge nach dem KSchG: In OGH 4Ob103/25p
+  (11. 9. 2025, Rz 12, 13) hielten die Vorinstanzen eine Wertsicherungsklausel in einem Mietvertrag zwischen
+  Konsumenten und einer Unternehmerin (Teilanwendungsbereich des MRG, Abschluss 2013), nach der „lediglich der
+  Vermieter zur Änderung berechtigt ist und der Mieter gerade kein korrespondierendes Recht bzw einen Anspruch
+  hat“, nach § 6 Abs 1 Z 5 KSchG für unzulässig; der OGH wies die Revision mangels erheblicher Rechtsfrage zurück
+  (Feststellungsbegehren; zu Folgeansprüchen sagt die Entscheidung nichts, Rz 7). Das Argument des
+  Berufungsgerichts, die Symmetrie „im Sinne eines Anspruchs auf Entgeltsenkung“ könne „nicht durch einen bloß
+  teilweisen Entfall bewirkt werden“, griff die Revision nicht an (Rz 13). Die Zweiseitigkeit ist ständige Rechtsprechung
+  (RS0117365). **Nicht entschieden** ist das Verhältnis zu § 1 Abs 4 MieWeG und die Frage, ob eine solche
+  Klausel „missbräuchlich“ im Sinn der Klausel-Richtlinie ist und damit § 4 Abs 3 MieWeG (Beschränkung der
+  Rückforderung) nicht gilt. Nach dem Wortlaut sagt § 1 Abs 5 MieWeG nur, dass § 16 Abs 9 MRG und die
+  förderungsrechtlichen Mietzinsvorschriften unberührt bleiben; das KSchG nennt das MieWeG nicht, und
+  § 4 Abs 3 Satz 1 MieWeG setzt eine „unwirksame Wertsicherungsvereinbarung“ voraus (dass sie auch nach
+  anderen Normen unwirksam sein kann, ist eine Lesart des Prüfers, kein Satz der Materialien). Die
+  Erläuterungen (269 BlgNR 28. GP, zu § 4 Abs 3) sagen: „Voraussetzung für die Anwendung des Abs. 3 ist ein vor
+  dem 1. Jänner 2026 geschlossener Vertrag über eine Wohnungsmiete, bei dem eine vereinbarte
+  Wertsicherungsklausel unwirksam ist, wobei die Unwirksamkeit nicht auf einer im Sinn der Klausel-Richtlinie
+  missbräuchlichen Wertsicherungsvereinbarung beruhen darf.“ Zu § 1 Abs 4 sagen sie nur, abweichende
+  Vereinbarungen würden „auf das zulässige Maß reduziert“; zur Zweiseitigkeit und zum KSchG schweigen sie.
+  Gelesen (Volltext Justiz bis 4. 11. 2026): Keine Entscheidung wendet § 1 Abs 4 oder § 4 Abs 3 MieWeG auf eine
+  Wertsicherungsklausel an (fünf Entscheidungen von 2026, 9Ob123/25s, 10Ob17/26m, 1Ob37/26m, 3Ob20/26a und
+  10Ob14/26w, nennen § 4 Abs 3 MieWeG nur im Vergleich zur Übergangsbestimmung des § 879a ABGB); auch
+  1 Ob 87/25p (Rz 36) und 1 Ob 145/26v behandeln keine einseitige Klausel im Sinn des MieWeG. RS0132652
+  rechtfertigt Wertsicherungsklauseln grundsätzlich; RS0115215 ist an einer Kostenklausel einer Bank gebildet,
+  RS0121395 nennt die Zweiseitigkeit als „weiteres Erfordernis“; im Mietvertrag prüft 1 Ob 87/25p (Rz 36) die
+  Zweiseitigkeit am selben Maßstab. Das Modell meldet daher beide Befunde nebeneinander (die Reihenfolge
+  KSchG vor MieWeG ist eine Lesart) und nennt die Frist des § 4 Abs 3 MieWeG mit dem Vorbehalt der
+  Missbräuchlichkeit.
 * **§ 29 Abs 2 MRG bei nicht durchsetzbarer Befristung:** Ob das Kündigungsrecht der Mieterin auch dann
   gilt (und ein längerer Verzicht daher unwirksam ist), wenn die Befristung selbst nicht wirkt, ist nicht
   entschieden; die Parteien bleiben an die vereinbarte Dauer gebunden (RS0109759). Der Prüfer meldet beide
@@ -685,7 +718,7 @@ def rechtssaetze : Mangel → List Rechtssatz
   | .betriebskostenAusserhalbKatalog => [⟨69690, "5Ob1/84"⟩, ⟨117358, "5Ob49/02w"⟩, ⟨34990, "5Ob111/99f"⟩]
   | .vertragserrichtungskosten => [⟨112440, "5Ob224/99y"⟩]
   | .ausmalpflichtNichtig => [⟨20760, "1Ob152/70"⟩, ⟨127698, "2Ob215/10x"⟩]
-  | .einseitigeWertsicherung => [⟨121395, "2Ob142/06f"⟩, ⟨115215, "4Ob28/01y"⟩, ⟨132652, "6Ob226/18f"⟩]
+  | .einseitigeWertsicherung => [⟨117365, "5Ob266/02g"⟩, ⟨121395, "2Ob142/06f"⟩, ⟨115215, "4Ob28/01y"⟩, ⟨132652, "6Ob226/18f"⟩]
   | .lagezuschlagUnzulaessig => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
   | .lagezuschlagUeberGrenze => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
   | .hauptmietzinsUeberHoechstzins => [⟨112326, "5Ob187/99g"⟩, ⟨83814, "5Ob149/95"⟩, ⟨112180, "5Ob172/99a"⟩]
@@ -811,7 +844,7 @@ def wertsicherungFristen (v : Vertrag) : List Frist :=
   if ab2026 v.abschluss then []
   else
     [{ art := .rueckwirkung, stelle := "§ 4 Abs 3 MieWeG", jahre := 5
-       beginn := "nur Zahlungen der letzten fünf Jahre vor Vertragsende oder vor Kenntnis der Unwirksamkeit; gilt nicht, wenn die Klausel im Sinn der Klausel-Richtlinie 93/13/EWG missbräuchlich ist (§ 4 Abs 3 letzter Satz MieWeG; bei einer einseitigen Klausel im Verbrauchergeschäft liegt das nahe, entschieden ist es nicht)" },
+       beginn := "nur Zahlungen der letzten fünf Jahre vor Vertragsende oder vor Kenntnis der Unwirksamkeit; gilt nicht, wenn die Klausel im Sinn der Klausel-Richtlinie 93/13/EWG missbräuchlich ist (§ 4 Abs 3 letzter Satz MieWeG; bei einer einseitigen Klausel im Verbrauchergeschäft liegt das nahe, entschieden ist es nicht; Issue #108, teilweise)" },
      { art := .verjaehrung, stelle := "§ 4 Abs 3 Satz 3 MieWeG", jahre := 3
        beginn := "ab Kenntnis der Unwirksamkeit und des Rückforderungsanspruchs, längstens dreißig Jahre ab Zahlung" }]
 
