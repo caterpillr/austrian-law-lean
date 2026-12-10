@@ -25,10 +25,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §12b" --gericht Justiz`: 0 Treffer (die Bestimmung ist noch nicht in Kraft); VwGH nicht abgefragt. Das Modell setzt nur den Wortlaut um.
 
+Abgefragt (Issue #323, Stand 10. 12. 2026): `ris.py judikatur "BMSVG §17" --gericht Justiz`: zwei Rechtssätze (RS0132120, RS0128484), beide zu § 17 Abs 1 Z 1 BMSVG und nicht zur Frage; `--gericht Vwgh`: 0 Treffer. Websuche zu FMA-Rundschreiben und Verordnungen zum Standardprodukt: nichts gefunden.
+
+Materialien (Issue #323, teilweise): Die Erläuterungen zur Regierungsvorlage 592 der Beilagen XXVIII. GP (parlament.gv.at, Dokument fname_1771075.pdf) sagen zu Z 48 (§ 73 Abs 43 BMSVG): „Inkrafttretensbestimmung. Mit Ausnahme des § 26 Abs. 1 und Abs. 3 Z 2 (die Absenkung der Verwaltungskosten soll mit 1.1.2027 in Kraft treten) sollen die vorgeschlagenen Regelungen mit 1. Jänner 2028 in Kraft treten.“ Eine Übergangsregel nennen sie nur für § 27b BMSVG (Zusammenführung beitragsfreier Konten); zu § 17 Abs 4 BMSVG sagen sie nur, es solle „ein Rechtsanspruch zur Übertragung der Abfertigungsanwartschaft (zur Gänze oder teilweise) in ein – gemäß § 12b PKG neu geschaffenes – Standardprodukt zur Übertragung von Vorsorgeansprüchen (SpÜV) etabliert werden“. Zur Beendigung vor 2028 mit Verfügungsfrist nach 2028 äußern sich die Materialien nicht. Der Gesetzgeber hat Übergangsfragen in derselben Bestimmung (§ 73 Abs 43 BMSVG, § 27b) ausdrücklich geregelt, für § 17 Abs 4 nicht; das ist ein Hinweis, aber keine Entscheidung (Materialien binden nicht, Lesart bleibt).
+
 ## Befunde
 
 * **Erst ab 2028 (`vor_2028_nicht_in_kraft`, `pflicht_ab_2028`):** Vor dem 1. Jänner 2028 gibt es das Standardprodukt nicht. Ab da muss jede Pensionskasse entweder ein Standardprodukt führen oder mit einer überbetrieblichen Pensionskasse einen Kooperationsvertrag schließen.
-* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruch_uebertragung_stichtag`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht nach dem Modell für Beendigungen des Arbeitsverhältnisses ab dem 1. Jänner 2028 und nur außerhalb der Fälle des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig. **Lesart:** § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel; „bei Beendigung des Arbeitsverhältnisses“ liest das Modell als den Tag der Beendigung. Ob ein Anspruch auch bei einer Beendigung vor 2028 besteht, deren Verfügungsfrist (§ 17 Abs 2 BMSVG: sechs Monate) in das Jahr 2028 reicht, ist offen (**Issue-Kandidat**, keine Rechtsprechung, die Bestimmung ist noch nicht in Kraft).
+* **Rechtsanspruch auf die Übertragung nach dem BMSVG (`anspruch_uebertragung_stichtag`):** Der Anspruch auf kostenfreie Übertragung der Abfertigungsanwartschaft nach § 17 Abs 4 BMSVG besteht nach dem Modell für Beendigungen des Arbeitsverhältnisses ab dem 1. Jänner 2028 und nur außerhalb der Fälle des § 14 Abs 2 BMSVG; die Übertragung ist freiwillig. **Lesart:** § 73 Abs 43 BMSVG nennt nur den 1. Jänner 2028 als Inkrafttreten und keine Übergangsregel; „bei Beendigung des Arbeitsverhältnisses“ liest das Modell als den Tag der Beendigung. Ob ein Anspruch auch bei einer Beendigung vor 2028 besteht, deren Verfügungsfrist (§ 17 Abs 2 BMSVG: sechs Monate) in das Jahr 2028 reicht, ist offen (Issue #323, teilweise: Weder Wortlaut noch Materialien regeln den Fall, siehe `## Rechtsprechung`; das Modell bleibt bei der Lesart „Tag der Beendigung“, `beendigung_2027_verfuegung_2028`).
 * **Bedingungen des Standardprodukts (`standard_vollstaendig`, `abweichungen_beispiele`):** Das Modell prüft die Bedingungen mit Zahlen oder Ja-Nein-Antworten (Z 1, 2, 6, 8) und nennt jede verletzte Bedingung; Z 3 bis 5 und 7 sind nicht modelliert. Der Sollwert von 10 vH liegt an der unteren Grenze des Rahmens von § 24 Abs 4 (`sollwert_spuev_zulaessig`).
 * **Verrentung über der Abfindungsgrenze (`verrentung_ueber_grenze`):** Eine Anwartschaft über der Abfindungsgrenze (ab 2028 20 000 Euro, ohne Eigenbeiträge; `PKG.Abfindung`) darf nicht abgefunden werden, sie wird verrentet.
 * **Informationspflicht (`information_vollstaendig`):** Vor der Übertragung muss die Pensionskasse vier Umstände nennen, ein standardisiertes Informationsblatt und die individualisierte Prognose zur Verfügung stellen; fehlt eines, nennt das Modell es.
@@ -89,6 +93,12 @@ def anspruchUebertragung (beendigung : Datum) (ausnahmeNachParagraph14Abs2 : Boo
 theorem anspruch_uebertragung_stichtag :
     anspruchUebertragung ⟨2027, 12, 31⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 1⟩ false = true ∧
     anspruchUebertragung ⟨2028, 1, 1⟩ true = false := by decide
+
+/-- Issue #323, Beispiel: Beendigung am 15. Dezember 2027, die Verfügungsfrist (§ 17 Abs 2 BMSVG, sechs Monate) liefe bis
+    15. Juni 2028. Nach der Lesart des Modells (Tag der Beendigung) besteht kein Anspruch nach Abs 4; bei Beendigung
+    am 15. Jänner 2028 besteht er. Ob der Anspruch auch im ersten Fall bestünde, regeln weder Wortlaut noch Materialien. -/
+theorem beendigung_2027_verfuegung_2028 :
+    anspruchUebertragung ⟨2027, 12, 15⟩ false = false ∧ anspruchUebertragung ⟨2028, 1, 15⟩ false = true := by decide
 
 /-! ## Bedingungen des Standardprodukts (§ 12b Abs 1) -/
 
