@@ -44240,6 +44240,42 @@
         "AustrianLawLean/Befunde/Register.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "VBO 1995",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40000984",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Wochenfrist endet mit Ablauf eines Samstags (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "W-BedG",
+      "gesetzesnummer": "20000547",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "LWI40012009",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Wien",
+      "notiz": "Abs 2: Ablauf einer Woche ab Zugang (Parallelnorm zu § 33 VBG, Issue #125)"
+    },
+    {
+      "kurz": "Oö. LVBG",
+      "gesetzesnummer": "10000420",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LOO40015981",
+      "dateien": [
+        "AustrianLawLean/VBG/Beendigung.lean"
+      ],
+      "land": "Oberösterreich",
+      "notiz": "Abs 1: Wortlaut wie § 33 VBG (Issue #125)"
     }
   ],
   "judikatur": [
