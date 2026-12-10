@@ -81,7 +81,12 @@ Abgefragt (Issue #272, Stand 10. 12. 2026): VwGH-Volltextsuche (OGD-API) „daue
 
 **Annahmen und Lesarten:**
 * Der Widerruf der Erklärung (§ 13c Abs 4, § 17 Abs 3) rechnet nach Monaten (Monatsindex des Wirksamkeitsmonats minus einen beziehungsweise drei, `BDG.Ruhestand.widerrufBisMonat`): Wirksam mit Ablauf 30. 4.,
-  Widerruf bis Ablauf März; nach dem Tag gerechnet (30. 4. minus ein Monat gleicher Benennung) wäre der 30. 3. der letzte Tag. Die Lesart ist nicht entschieden. **Issue-Kandidat.**
+  Widerruf bis Ablauf März; nach dem Tag gerechnet (30. 4. minus ein Monat gleicher Benennung) wäre der 30. 3. der letzte Tag. Die Lesart ist nicht entschieden. **Issue #276, offen.**
+  Abgefragt (Issue #276, Stand 10. 12. 2026): VwGH-Rechtssätze und Entscheidungstexte (Suchworte „Wirksamwerden“, „widerrufen“, „unwiderruflich“, „rückwärts“, „zurückgerechnet“; Normen BDG 1979 § 15 Abs 4, § 15c, LDG 1984 § 13c),
+  Justiz und VfGH (Suchwort „rückwärts“), Websuche zu § 32 Abs 2 AVG und zu den Materialien der Novelle (Budgetbegleitgesetz 2025, 137 der Beilagen XXVIII. GP): keine Entscheidung und keine Materialstelle dazu, wie die Frist „bis spätestens einen Monat
+  vor ihrem Wirksamwerden“ rückwärts zu zählen ist. Einziger Berührungspunkt ist die Parallelnorm § 15 Abs 4 BDG 1979 (Analogie, nicht bindend für das LDG): VwGH 27. 2. 2014, 2013/12/0213 (Rechtssatz JWR_2013120213_20140227X01, Entscheidungstext JWT_2013120213_20140227X00)
+  sagt bei Wirksamkeit mit Ablauf des 31. 1. 2012, die Erklärung sei „nach dem 1. Dezember 2011 unwiderruflich“ geworden; es ging nur um die Schwelle der Übergangsbestimmung § 175 Abs 70 GehG („vor dem 1. Dezember 2011 unwiderruflich“), die Behörde hatte „am 31. Dezember 2011 unwiderruflich“ angenommen. Das passt zu beiden Lesarten, weil der 31. 1. und der 31. 12. zugleich Monatsletzte und Tage gleicher Benennung sind, und entscheidet den Fall eines Wirksamkeitstermins
+  mit Ablauf eines kürzeren Monats nicht. § 32 Abs 2 AVG regelt nur vorwärts laufende Fristen.
 * Die Zwölf-Monats-Grenze der Erklärung (§ 13c Abs 4 Satz 1) rechnet nach Monaten wie im BDG.
 * Dienstunfähigkeit ist durch zwei Angaben des Aufrufers dargestellt (Prognose in Monaten, zumutbarer gleichwertiger Arbeitsplatz). Die Dienstbehörde kann das Ergebnis nicht durch eine Zuweisung auf Zeit abwenden
   (das kennt § 14 Abs 5 BDG, nicht § 12 LDG).
@@ -232,6 +237,14 @@ def widerrufBisMonat (wirksam : Nat) (leiterstelle : Bool) : Nat := BDG.Ruhestan
 theorem widerruf_grenzen :
     widerrufBisMonat (monatsindex ⟨2027, 7, 1⟩) false = monatsindex ⟨2027, 6, 1⟩ ∧
     widerrufBisMonat (monatsindex ⟨2027, 7, 1⟩) true = monatsindex ⟨2027, 4, 1⟩ := by
+  decide
+
+/-- Beispiel aus Issue #276 in der Monatslesart des Modells: Wirksam mit Ablauf des 30. 4. 2027 (Monatsindex April): Widerruf ohne Zustimmung bis Ablauf März 2027 (nicht nur bis 30. 3.), bei Leiterstelle bis Ablauf Jänner 2027;
+    ein Widerruf im April fällt nicht mehr darunter. Die Tageslesart (30. 4. minus ein Monat gleicher Benennung, also 30. 3.) hat das Modell nicht; sie ist ungeprüft. -/
+example :
+    let april := monatsindex ⟨2027, 4, 1⟩
+    widerrufBisMonat april false = monatsindex ⟨2027, 3, 1⟩ ∧ widerrufBisMonat april true = monatsindex ⟨2027, 1, 1⟩ ∧
+    ¬ april ≤ widerrufBisMonat april false := by
   decide
 
 /-! ## Austritt (§ 17 LDG) -/
