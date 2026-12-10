@@ -26,6 +26,8 @@
 \usepackage[autostyle,german=quotes]{csquotes}
 \usepackage{listings}
 \usepackage{enumitem}
+\setlist[description]{style=unboxed}
+\setlength{\emergencystretch}{2em}
 \setlist{itemsep=1pt, parsep=0pt, topsep=4pt}
 \usepackage[automark,headsepline=0.4pt]{scrlayer-scrpage}
 \usepackage{url}
@@ -619,8 +621,8 @@ Wertung offen ist, bleibt es bei jeder Entscheidung dieser Wertung gleich (\code
 Ergebnis bestimmt, wenn niemand die Wertung getroffen hat. Die alten Parameter sind noch nicht umgestellt; die Liste der
 Kandidaten liegt vor.
 
-Wo die Rechtsprechung eine Wertung als Abwägung mehrerer Umstände beschreibt, geht \datei{Grundlagen/Abwaegung.lean} einen
-Schritt weiter. Bei der Sittenwidrigkeit von Haftungserklärungen volljähriger Familienangehöriger ohne zulängliches Einkommen
+Wo die Rechtsprechung eine Wertung als Abwägung mehrerer Umstände beschreibt, geht das Modell einen Schritt weiter
+(\datei{Grundlagen/Abwaegung.lean}). Bei der Sittenwidrigkeit von Haftungserklärungen volljähriger Familienangehöriger ohne zulängliches Einkommen
 und Vermögen verlangt der OGH \enquote{eine auf den Zeitpunkt des
 Vertragsabschlusses bezogene Gesamtwürdigung aller objektiven und subjektiven Umstände} und nennt Umstände, die bei der
 \enquote{Abwägung der für und gegen die Sittenwidrigkeit sprechenden Umstände} zu berücksichtigen sind; die weiteren Indikatoren
