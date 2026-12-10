@@ -379,7 +379,9 @@
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
-        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean",
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
     },
     {
@@ -45628,6 +45630,135 @@
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "78b",
+      "dokumentnummer": "NOR40264203",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263457",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263458",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40263464",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40173782",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40173783",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40173785",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40173787",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40173795",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40173797",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40173799",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40173800",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -54684,28 +54815,75 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2013030105_20131023X01@2026-12-10",
+        "JWR_2013030105_20131023X03@2026-12-10"
+      ],
       "norm": "EisenbahnG 1957 §22a",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/EisbBFG/Schlichtung.lean"
-      ]
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean"
+      ],
+      "notiz": "VwGH 2013/03/0105 (ECLI:AT:VWGH:2013:2013030105.X01, .X03; JWR_2013030105_20131023X01/X03) zu VO 1371/2007 vs. Art. 19 Abs. 10 VO (EU) 2021/782 und § 78b Abs 2 EisbG"
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2013030105_20131023X05@2026-12-10"
+      ],
+      "norm": "EisenbahnG 1957 §78b Abs2 Z1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ],
+      "notiz": "VwGH 2013/03/0105 (ECLI:AT:VWGH:2013:2013030105.X05; JWR_2013030105_20131023X05): Nach § 78b Abs 2 Z 1 EisbG aF (2010) keine behördliche Vorgabe konkreter Pünktlichkeitswerte; modifiziert durch § 78b Abs 2 letzter Satz EisbG nF"
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20200311_W271_2144103_1_00@2026-12-10"
+      ],
       "norm": "EisbBFG §4",
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EisbBFG/Entschaedigung.lean"
-      ]
+      ],
+      "notiz": "Prüfkriterien der SCK zu § 4 Abs 1 Z 2 EisbBFG und § 78b EisbG, wiedergegeben in BVwG W271 2144103-1 (ECLI:AT:BVWG:2020:W271.2144103.1.00, Zurückweisung mangels Rechtsschutzinteresses) und BVwG W158 2234338-1 (ECLI:AT:BVWG:2022:W158.2234338.1.00, Einstellung; Pkt. IV.1.1: Ermessen nachvollziehbar, keine gesetzliche Quote im reinen Fernverkehr)"
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "BVWGT_20251016_W282_2315826_1_00@2026-12-10",
+        "BVWGT_20240527_W187_2285881_1_00@2026-12-10"
+      ],
       "norm": "EisbG §78a",
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EisbBFG/Schlichtung.lean"
-      ]
+      ],
+      "notiz": "BVwG W282 2315826-1 (ECLI:AT:BVWG:2025:W282.2315826.1.00, Beschluss: Vorlage an EuGH zu Art. 3 Z 17 / Art. 19 VO (EU) 2021/782) und BVwG W187 2285881-1 (ECLI:AT:BVWG:2024:W187.2285881.1.00, BVWGT_20240527_W187_2285881_1_00, Erkenntnis: Bescheid ersatzlos behoben, Revision zugelassen; Pkt. 3.2.3–3.2.4: SCK kann nur eine nach § 6 Abs 4 PFAG abgegebene unverbindliche apf-Empfehlung und nur in deren Umfang für verbindlich erklären, keine autonome Auferlegung; § 74 AVG nur Nebenpunkt 3.2.5; Übertragung § 78a Abs 5 aF auf Abs 6 nF als Analogie)"
+    },
+    {
+      "gesichtet": [
+        "BVWGT_20221216_W158_2234338_1_00@2026-12-10",
+        "BVWGT_20200311_W271_2144103_1_00@2026-12-10"
+      ],
+      "norm": "EisbG §78b",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean"
+      ],
+      "notiz": "BVwG W158 2234338-1 (BVWGT_20221216_W158_2234338_1_00) und W271 2144103-1 (BVWGT_20200311_W271_2144103_1_00) zur Unwirksamkeitserklärung und Auftragskompetenz der SCK nach § 78b Abs 2 EisbG"
+    },
+    {
+      "gesichtet": [
+        "JJR_19771110_OGH0002_0020OB00213_7700000_001@2026-12-10"
+      ],
+      "norm": "ABGB §902 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean"
+      ],
+      "notiz": "OGH RS0017517 (ECLI:AT:OGH0002:1977:RS0017517, JJR_19771110_OGH0002_0020OB00213_7700000_001) als Analogie zur Gegenlesart des Fristendes (§ 4 Abs 4, § 9 Abs 7 EisbBFG)"
     },
     {
       "norm": "UIG §2",
