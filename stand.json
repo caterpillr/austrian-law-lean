@@ -8095,7 +8095,9 @@
       "dokumentnummer": "NOR40147921",
       "dateien": [
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
-        "AustrianLawLean/VwGVG/Beschwerde.lean"
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/UIG/Verfahren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
     },
     {
@@ -16577,7 +16579,9 @@
       "dokumentnummer": "NOR40260546",
       "dateien": [
         "AustrianLawLean/IFG/Verfahren.lean",
-        "AustrianLawLean/Faelle/Informationsbegehren.lean"
+        "AustrianLawLean/Faelle/Informationsbegehren.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
     },
     {
@@ -20208,7 +20212,9 @@
       "dateien": [
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
     },
     {
@@ -45351,7 +45357,8 @@
       "dokumentnummer": "NOR40173087",
       "dateien": [
         "AustrianLawLean/UIG/Zugang.lean",
-        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
+        "AustrianLawLean/UIG/Schranken.lean"
       ]
     },
     {
@@ -45410,6 +45417,17 @@
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ],
       "notiz": "Abs 4 (Löschfrist) modelliert"
+    },
+    {
+      "kurz": "UIG",
+      "gesetzesnummer": "10010766",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40062565",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
+      ]
     },
     {
       "kurz": "EisbBFG",
@@ -54598,7 +54616,9 @@
         "AustrianLawLean/UIG/Verfahren.lean"
       ],
       "gesichtet": [
-        "JWR_2026090019_20260910L05@2026-12-10"
+        "JWR_2026090019_20260910L05@2026-12-10",
+        "JWR_2026090036_20260910L03@2026-12-10",
+        "JWR_2026090007_20260910J01@2026-12-10"
       ]
     },
     {
@@ -54623,6 +54643,118 @@
       "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "norm": "UIG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Begriff.lean"
+      ],
+      "gesichtet": [
+        "JWR_2024020003_20250331J04@2026-12-10",
+        "JWR_2023100032_20250327L05@2026-12-10",
+        "JWR_2023020016_20250128J04@2026-12-10",
+        "JWR_2023020016_20250128J05@2026-12-10",
+        "JWR_2022040089_20240903L05@2026-12-10",
+        "JWR_2022040089_20240903L06@2026-12-10",
+        "JWR_2022040089_20240903L07@2026-12-10",
+        "JWR_2022040089_20240903L11@2026-12-10",
+        "JWR_2022040089_20240903L09@2026-12-10",
+        "JWR_2019040120_20211112L06@2026-12-10",
+        "JWR_2019040120_20211112L07@2026-12-10",
+        "JWR_2019040120_20211112L08@2026-12-10",
+        "JWR_2019040120_20211112L09@2026-12-10",
+        "JWR_2017070004_20170330J02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Zugang.lean"
+      ],
+      "gesichtet": [
+        "JWR_2021040016_20211112L02@2026-12-10",
+        "JWR_2021040016_20211112L03@2026-12-10",
+        "JWR_2021040016_20211112L04@2026-12-10",
+        "JWR_2013070081_20131024X01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "32003L0004 Umweltinformationen-RL Art4 Abs4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Zugang.lean"
+      ],
+      "gesichtet": [
+        "JWR_2018070346_20180524L01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UmweltinformationsG Wr 2001 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2022100104_20230918L01@2026-12-10",
+        "JWR_2022100193_20230515L01@2026-12-10",
+        "JWR_2022100063_20230425L01@2026-12-10",
+        "JWR_2022100063_20230425L05@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UmweltinformationsG Stmk 2005 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "JWR_2026090032_20260910L02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §6",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "BVWGT_20260410_W127_2304305_1_00_01@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §8",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/UIG/Verfahren.lean"
+      ],
+      "gesichtet": [
+        "BVWGT_20220527_W113_2254514_1_00@2026-12-10"
+      ]
+    },
+    {
+      "norm": "AuskunftsG NÖ §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2019050078_20190925L09@2026-12-10",
+        "JWR_2018070346_20180524L02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §6 Abs1 Z4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2006070083_20080529X03@2026-12-10"
       ]
     }
   ],
