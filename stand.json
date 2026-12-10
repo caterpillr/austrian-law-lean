@@ -396,7 +396,9 @@
         "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/Faelle/Wanderblog.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {
@@ -45801,6 +45803,24 @@
     },
     {
       "gesichtet": [],
+      "norm": "MedienG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "Fristende § 11 Abs 1 Z 10 (Issue #18): keine Entscheidung zum Fristende bei fehlendem Tag gefunden; OLG Wien 19 Bs 472/97 nennt beiläufig einen Sonntag als letzten Tag"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MedienG §8a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+      ],
+      "notiz": "OGH 13 Os 127/95 (RS0074823): Fristberechnung im MedienG, Fristende 28. 2. 1994 bei Erscheinen 31. 8. 1993"
+    },
+    {
+      "gesichtet": [],
       "norm": "ECG §5",
       "gericht": "Justiz",
       "dateien": [
@@ -47990,7 +48010,8 @@
       "norm": "ABGB §903",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {
