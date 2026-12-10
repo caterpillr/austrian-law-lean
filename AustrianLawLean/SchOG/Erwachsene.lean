@@ -36,6 +36,26 @@ Abgefragt am 9. 12. 2026: VwGH zu `SchOG §8c` (null Treffer) und zu `SchOG §37
 Beamtin, die ein Aufbaugymnasium besucht hatte; beide betreffen die hier gerechneten Aufnahmegrenzen nicht). Eine Auslegungsfrage zu den Grenzen des
 Moduls wurde nicht gefunden.
 
+**Issue #192, teilweise (9. 12. 2026): Wann ist das 20. Lebensjahr in § 8c Abs 2 vollendet?** Eine Entscheidung zu § 8c Abs 2 SchOG oder zu einer
+Altersgrenze im Schulrecht wurde nicht gefunden (VwGH und OGH, Volltextsuche „Lebensjahr“, „Geburtstag“, „Vollendung“; § 8c selbst enthält keine
+Regel). Zur Rechenregel für das Lebensalter im öffentlichen Recht liegen vor (Wortlaut jeweils im RIS gelesen):
+* **VwGH RS 2005/12/0099 vom 31. 1. 2006** (X01, `ECLI:AT:VWGH:2006:2005120099.X01`, `JWR_2005120099_20060131X01`): „Soweit sich im
+  Verwaltungsrecht keine Normen über materiellrechtliche Fristen finden, werden in der Judikatur die Bestimmungen des ABGB analog angewendet.
+  Bestimmungen über materiellrechtliche Fristen finden sich in den §§ 902 f. ABGB.“ Ebenso OGH RS0117587 (`ECLI:AT:OGH0002:2003:RS0117587`): „in analoger
+  Anwendung der §§ 902f ABGB zu ermitteln, soweit es an spezifischen verwaltungsrechtlichen Regeln mangelt.“ Beide sprechen von Fristen; ob das
+  Erreichen eines Mindestalters eine „Frist“ in diesem Sinn ist, sagen sie nicht (Analogie, keine Entscheidung zum Alter).
+* **VwGH RS 95/08/0240 vom 19. 3. 1996** (X02, `ECLI:AT:VWGH:1996:1995080240.X02`, `JWR_1995080240_19960319X02`): „Demnach ist das zweite Lebensjahr des
+  Kindes mit Ablauf des dem zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Für „Dauerzustände (Ersitzungsbesitz, aber auch das Alter)“ sei
+  „der fristauslösende Tag einzubeziehen“; der Rechtssatz nennt dazu „anders E 29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1
+  FamLAG“. Das ist derselbe Zeitpunkt wie der Anfang des Geburtstags (`vollendetAmAnfang`), also die Lesart des Moduls.
+* **Gegenstimme:** VwGH RS 84/03/0354 vom 13. 3. 1985 (X02, `ECLI:AT:VWGH:1985:1984030354.X02`, Stammrechtssatz
+  2601/77): „Ein Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des Geburtsjahres anknüpfende Rechtsverlust erst mit Ende dieses
+  Tages (24 Uhr) eintritt“. Es ist der Stammrechtssatz aus 2601/77, von dem 95/08/0240 ausdrücklich abweicht. Er betrifft nach seinem
+  Wortlaut den **Rechtsverlust**; die Zulassung nach § 8c Abs 2 ist ein Recht, das mit der Vollendung erworben wird, wofür § 903 Satz 1 ABGB den
+  Anfang des Tages nennt („mit dem Anfang dieses Tages erworben“). Dass 84/03/0354 deshalb nicht gegen die Lesart spricht, ist eine eigene
+  Überlegung aus dem Wortlaut, keine Aussage des VwGH. Gelöst ist die Frage damit
+  nicht; siehe die Spannung zur Vollendung des Lebensjahres in `Grundlagen.Lebensalter`.
+
 ## Befunde
 
 * **Das Kalenderjahr entscheidet, nicht der Tag (`berufstaetige_grenze`):** Wer am 31. Dezember 2009 geboren ist, vollendet das
@@ -50,7 +70,8 @@ Moduls wurde nicht gefunden.
 **Annahmen:** (1) „Das 17. Lebensjahr … vollenden“ wird auf das Kalenderjahr bezogen: `geburtsjahr + 17 ≤ aufnahmejahr`; das ist die
 Folge des Wortlauts („spätestens im Kalenderjahr der Aufnahme“) und rechnet nicht mit dem Geburtstag. (2) Für die Zulassung zur
 Studienberechtigungsprüfung wird das 20. Lebensjahr nach der zivilrechtlichen Regel (§ 903 Satz 1 ABGB, `vollendetAmAnfang`)
-mit Beginn des Geburtstags als vollendet angesehen; das SchOG sagt dazu nichts (Lesart). Wer die Ablaufregel anwendet,
+mit Beginn des Geburtstags als vollendet angesehen; das SchOG sagt dazu nichts (Lesart, Issue #192 teilweise: gestützt auf VwGH 95/08/0240 und die
+Analogie nach VwGH 2005/12/0099, siehe `## Rechtsprechung`; nicht entschieden). Wer die Ablaufregel anwendet,
 rechnet einen Tag später (`Datum.am_geburtstag_unterschied`). (3) „eindeutig über die Erfüllung der allgemeinen Schulpflicht hinausgehende erfolgreiche berufliche oder außerberufliche Vorbildung“
 ist ein unbestimmter Rechtsbegriff und Eingabe. (4) Der Stichtag der Zulassung ist der Tag der Zulassung (Lesart).
 
