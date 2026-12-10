@@ -27955,7 +27955,11 @@
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
       ],
-      "land": "Wien"
+      "land": "Wien",
+      "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
+      "bekannt": [
+        "LWI40018471"
+      ]
     },
     {
       "kurz": "Stmk. BaumschutzG 1989",
@@ -29722,7 +29726,8 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Verwaltungsabgaben.lean"
       ],
-      "land": "Niederösterreich"
+      "land": "Niederösterreich",
+      "befristet": "2026-12-31"
     },
     {
       "kurz": "NÖ JG",
@@ -36959,7 +36964,8 @@
         "AustrianLawLean/AMG/Bevorratung.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche"
+      "notiz": "Entschädigung für Bevorratung von Arzneispezialitäten; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer; weiter anwendbar auf bis dahin entstandene Ansprüche",
+      "befristet": "2027-12-31"
     },
     {
       "kurz": "AMG",
@@ -36971,7 +36977,8 @@
         "AustrianLawLean/AMG/Bevorratung.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer"
+      "notiz": "Entschädigung für Bevorratung von Wirkstoffen; tritt mit 31. 12. 2027 außer Kraft (§ 95 Abs 23); in der Fassung vom 1. 6. 2028 nicht mehr im Gesetz, keine zweite Dokumentnummer",
+      "befristet": "2027-12-31"
     },
     {
       "kurz": "AMG",
@@ -38525,6 +38532,9 @@
       "notiz": "Kanzleisitz; Mitteilung von Ruhen und Erlöschen an den Rechtsanwaltskammertag (geltende Fassung bis 31. 12. 2027)",
       "historisch": [
         "NOR40280252"
+      ],
+      "bekannt": [
+        "NOR40280252"
       ]
     },
     {
@@ -38560,6 +38570,9 @@
       ],
       "notiz": "Entscheidung über Leistungen der Versorgungseinrichtung binnen drei Monaten (geltende Fassung bis 31. 12. 2027)",
       "historisch": [
+        "NOR40280272"
+      ],
+      "bekannt": [
         "NOR40280272"
       ]
     },
@@ -40598,7 +40611,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017"
+      "notiz": "Mindeststandards 2017 (Abs 1 bis 4); Verordnung Bedarfsorientierte Mindestsicherung in Wien (WMG-VO 2017), LGBl. Nr. 32/2017",
+      "ausser_kraft": "2017-12-31"
     },
     {
       "kurz": "WMG-VO 2017",
@@ -40622,7 +40636,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "LGBl. Nr. 3/2018, gilt nur für Sachverhalte im Jänner 2018 (danach WMG-VO LGBl. Nr. 4/2018); Abs 1 bis 4"
+      "notiz": "LGBl. Nr. 3/2018, gilt nur für Sachverhalte im Jänner 2018 (danach WMG-VO LGBl. Nr. 4/2018); Abs 1 bis 4",
+      "ausser_kraft": "2018-01-31"
     },
     {
       "kurz": "WMG-VO 2018",
@@ -40646,7 +40661,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12"
+      "notiz": "LGBl. Nr. 4/2018, ab 1.2.2018, erste Verordnung in der Gliederung der Abs 1 bis 13; Abs 1 bis 12",
+      "ausser_kraft": "2018-12-31"
     },
     {
       "kurz": "WMG-VO",
@@ -40658,7 +40674,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018"
+      "notiz": "Inkrafttreten 1. Februar 2018, Sachverhalte nach dem 31. Jänner 2018",
+      "ausser_kraft": "2018-12-31"
     },
     {
       "kurz": "WMG-VO",
@@ -40683,7 +40700,8 @@
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)"
+      "notiz": "Mindeststandards 2019 (Abs 1 bis 12; Verordnung ohne Paragraphenzählung)",
+      "ausser_kraft": "2019-12-31"
     },
     {
       "kurz": "WMG-VO 2019",
@@ -40710,7 +40728,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)"
+      "notiz": "Mindeststandards 2020; heutige Fassung (ab 22.4.2023) mit aufgehobenem Abs 3; Wortlaut des Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40013784)",
+      "ausser_kraft": "2020-12-31"
     },
     {
       "kurz": "WMG-VO 2020",
@@ -40737,7 +40756,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2021; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40014900)"
+      "notiz": "Mindeststandards 2021; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40014900)",
+      "ausser_kraft": "2021-12-31"
     },
     {
       "kurz": "WMG-VO 2021",
@@ -40764,7 +40784,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)"
+      "notiz": "Mindeststandards 2022; Abs 3 aus der Fassung vor dem 22.4.2023 (LWI40015156)",
+      "ausser_kraft": "2022-12-31"
     },
     {
       "kurz": "WMG-VO 2022",
@@ -40788,7 +40809,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)"
+      "notiz": "Mindeststandards 2023 (Paar noch 75 Prozent)",
+      "ausser_kraft": "2023-12-31"
     },
     {
       "kurz": "WMG-VO 2023",
@@ -40812,7 +40834,8 @@
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)"
+      "notiz": "Mindeststandards 2024 (Paar 70 Prozent)",
+      "ausser_kraft": "2024-12-31"
     },
     {
       "kurz": "WMG-VO 2024",
@@ -40837,7 +40860,8 @@
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Mindeststandards 2025"
+      "notiz": "Mindeststandards 2025",
+      "ausser_kraft": "2025-12-31"
     },
     {
       "kurz": "WMG-VO 2025",
@@ -42704,7 +42728,8 @@
       "dokumentnummer": "NOR40280845",
       "dateien": [
         "AustrianLawLean/PKG/Standardprodukt.lean"
-      ]
+      ],
+      "gilt_ab": "2028-01-01"
     },
     {
       "kurz": "PKG",
@@ -42777,7 +42802,8 @@
       "dokumentnummer": "NOR40280846",
       "dateien": [
         "AustrianLawLean/PKG/Standardprodukt.lean"
-      ]
+      ],
+      "gilt_ab": "2028-01-01"
     },
     {
       "kurz": "PKG",
@@ -50575,7 +50601,25 @@
     {
       "gesichtet": [],
       "norm": "EAG §28",
-      "gericht": "Justiz, Vwgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Ausschreibung.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §28",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Ausschreibung.lean"
       ],
@@ -50584,7 +50628,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §73",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Foerdermittel.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §73",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Foerdermittel.lean"
       ],
@@ -50593,7 +50646,34 @@
     {
       "gesichtet": [],
       "norm": "EAG §79",
-      "gericht": "Justiz, Vwgh, Vfgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Gemeinschaft.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §11)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §79",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Gemeinschaft.lean"
       ],
@@ -50602,7 +50682,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §83",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Herkunftsnachweis.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §82)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §83",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Herkunftsnachweis.lean"
       ],
@@ -50611,7 +50700,16 @@
     {
       "gesichtet": [],
       "norm": "EAG §56",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Investitionszuschuss.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §56",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EAG/Investitionszuschuss.lean"
       ],
@@ -50620,7 +50718,25 @@
     {
       "gesichtet": [],
       "norm": "EAG §11",
-      "gericht": "Justiz, Vwgh, Bvwg",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Marktpraemie.lean"
+      ],
+      "notiz": "keine Treffer im RIS (auch EAG §10 Vwgh, EAG §79 Vfgh)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EAG §11",
+      "gericht": "Bvwg",
       "dateien": [
         "AustrianLawLean/EAG/Marktpraemie.lean"
       ],
@@ -50629,7 +50745,7 @@
     {
       "gesichtet": [],
       "norm": "EAG §98",
-      "gericht": "Justiz, Vwgh",
+      "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/EAG/Strafen.lean"
       ],
@@ -50637,6 +50753,17 @@
     },
     {
       "gesichtet": [],
+      "norm": "EAG §98",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EAG/Strafen.lean"
+      ],
+      "notiz": "keine Treffer im RIS"
+    },
+    {
+      "gesichtet": [
+        "JWR_2024120070_20261022L08@2026-12-09"
+      ],
       "norm": "EStG 1988 §3",
       "gericht": "Vwgh",
       "dateien": [
@@ -51115,7 +51242,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §1",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 2, 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §1",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Pflichtversicherung.lean"
       ],
@@ -51124,7 +51260,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §19",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Beitraege.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 20, 20b, 21, 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §19",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Beitraege.lean"
       ],
@@ -51133,7 +51278,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §43",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Leistungen.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 85)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §43",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Leistungen.lean"
       ],
@@ -51169,7 +51323,16 @@
     {
       "gesichtet": [],
       "norm": "B-KUVG §95",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKUVG/Versehrtenrente.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 101, 103, 104, 105)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KUVG §95",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BKUVG/Versehrtenrente.lean"
       ],
@@ -51205,7 +51368,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §25",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Beitrag.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 23)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §25",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Beitrag.lean"
       ],
@@ -51214,7 +51386,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §52",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Pension.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 55, 56, 57, 58)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §52",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Pension.lean"
       ],
@@ -51223,7 +51404,16 @@
     {
       "gesichtet": [],
       "norm": "NVG §62",
-      "gericht": "Justiz und Vwgh",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NVG/Hinterbliebene.lean"
+      ],
+      "notiz": "0 Treffer (ebenso §§ 65, 67, 68)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NVG §62",
+      "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/NVG/Hinterbliebene.lean"
       ],
@@ -51314,7 +51504,20 @@
     {
       "gesichtet": [],
       "norm": "NISG",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NISG/Einstufung.lean",
+        "AustrianLawLean/NISG/Registrierung.lean",
+        "AustrianLawLean/NISG/Meldung.lean",
+        "AustrianLawLean/NISG/Aufsicht.lean",
+        "AustrianLawLean/NISG/Strafen.lean"
+      ],
+      "notiz": "Abfragen \"NISG\", \"NISG §34\", \"NISG 2026 §34\": je 0 Treffer (das Gesetz gilt seit 1. Oktober 2026); Keine Rechtsprechung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "NISG",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/NISG/Einstufung.lean",
         "AustrianLawLean/NISG/Registrierung.lean",
@@ -51346,7 +51549,16 @@
     {
       "gesichtet": [],
       "norm": "E-GovG 2004 §1b",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EGovG/Verkehr.lean"
+      ],
+      "notiz": "0 Treffer (ebenso § 21; BVwG ebenfalls 0)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "E-GovG 2004 §1b",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/EGovG/Verkehr.lean"
       ],
@@ -51364,7 +51576,16 @@
     {
       "gesichtet": [],
       "norm": "KDD-G",
-      "gericht": "Vwgh und Vfgh",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KDDG/Strafen.lean"
+      ],
+      "notiz": "je 0 Treffer (ebenso BVwG); KoPl-G (aufgehoben): 2 VwGH-Rechtssätze und 12 BVwG-Treffer zum Feststellungsverfahren, nicht zitiert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "KDD-G",
+      "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/KDDG/Strafen.lean"
       ],
