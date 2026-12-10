@@ -5211,6 +5211,28 @@
       ]
     },
     {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12024733",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ],
+      "notiz": "Nichtigkeitsgründe abschließend (§§ 21 bis 25), nur als Parallele zu § 19 EPG zitiert (Issue #166)"
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12024743",
+      "dateien": [
+        "AustrianLawLean/EPG/Nichtigkeit.lean"
+      ],
+      "notiz": "Nichtigkeit wegen Verwandtschaft (Verweis nur auf § 6), nur als Parallele zu § 19 Abs 2 Z 4 EPG zitiert (Issue #166)"
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
