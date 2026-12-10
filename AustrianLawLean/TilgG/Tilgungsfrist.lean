@@ -83,7 +83,14 @@ Zeitpunkt fest, zu dem alle Freiheits- oder Geldstrafen und die mit Freiheitsent
 vorbeugenden Maßnahmen vollzogen sind, als vollzogen gelten, nachgesehen worden sind oder nicht mehr
 vollzogen werden dürfen (§ 2 Abs 1 TilgG)“. Das ist eine **Analogie** für Annahme 4: Die Entscheidung
 betrifft eine Zusatzstrafe nach § 31 StGB (spätere Verurteilung auch später vollzogen), nicht den Fall
-des § 4 Abs 1, dass die frühere Verurteilung später vollzogen wird (Issue 74, offen). Zu § 5 Abs 2
+des § 4 Abs 1, dass die frühere Verurteilung später vollzogen wird (Issue 74, offen).
+Abgefragt (Issue #74, Stand 10. 12. 2026): RIS-OGD Judikatur bei Vwgh zu „TilgG 1972 §2“ (9 Treffer) und
+„TilgG 1972 §4“ (11 Treffer, Rechtssätze mit Text gelesen) sowie Volltextsuche „Tilgungsgesetz“ (Vwgh 13,
+Justiz 1 Treffer) und „Tilgungsfrist“ (Vwgh 34, Justiz 18 Rechtssätze); kein Rechtssatz betrifft den Fall,
+dass die frühere Verurteilung später vollzogen wird. In VwGH 2000/20/0396 (RS X03) beginnt die
+Frist mit dem Vollzug der jüngsten Verurteilung (7. 3. 1997), die älteste stammt von 1988; die Entscheidung
+sagt aber nicht, dass der Beginn der späteste ist, wenn die ältere später endet. Das Beispiel
+`spaeterer_vollzug_der_fruehen_beispiel` zeigt die Lesart an Monat 50 und Monat 41. Zu § 5 Abs 2
 und anderen Verurteilungen (Issue 73) gibt es keine Entscheidung: `ris.py judikatur` zu `TilgG §5`
 und `TilgG 1972 §5` liefert bei Justiz, VwGH und VfGH nur drei Rechtssätze zum Tilgungsgesetz 1951
 (RS0075956, RS0075962, RS0075965). VwGH 18. 3. 1992, 91/01/0189 (RS 1) nennt § 4 Abs 1 TilgG „den
@@ -465,6 +472,29 @@ example :
       ≠ .nie ∧
     getilgt 1000 [v1, { rechtskraft := 5, freiheitTage := 1801, unbedingt := true,
                         gruppe := .zehnterAbschnittSonst }] v1 = false := by
+  decide
+
+/-- Frühere Verurteilung des Beispiels zu Issue #74. -/
+def vA : Verurteilung := { rechtskraft := 0, freiheitTage := 240, vollzug := .beendetIm 50 }
+/-- Spätere Verurteilung des Beispiels zu Issue #74. -/
+def vB : Verurteilung := { rechtskraft := 30, freiheitTage := 240, vollzug := .beendetIm 41 }
+
+/-- Beispiel zu Issue #74 (Lesart, Annahme 4, nicht entschieden): Frühere Verurteilung A (Rechtskraft Monat
+    0, acht Monate) wird erst im Monat 50 vollzogen, die spätere B (Rechtskraft Monat 30, ebenfalls acht
+    Monate) schon im Monat 41. Einzelfristen: A bis Monat 110, B bis Monat 101; die gemeinsame Frist
+    beträgt wegen der Summe von 480 Tagen zehn Jahre (120 Monate) und ist länger als die späteste
+    Einzelfrist plus zwei Jahre (84 Monate). Das Modell beginnt sie im spätesten Beginn, Monat 50, und
+    tilgt beide im Monat 170. Wäre A ebenfalls im Monat 41 vollzogen, endete die Frist im Monat 161;
+    ist stattdessen B später (Monat 50) vollzogen und A früher (Monat 41), kommt es auf dasselbe Ende
+    170 an: der Beginn ist der späteste, gleich welche Verurteilung später endet. -/
+theorem spaeterer_vollzug_der_fruehen_beispiel :
+    vorherUngetilgt vA vB = true ∧
+    beginn vA = some 50 ∧ beginn vB = some 41 ∧
+    tilgungsende [vA, vB] vA = .am 170 ∧ tilgungsende [vA, vB] vB = .am 170 ∧
+    getilgt 169 [vA, vB] vA = false ∧ getilgt 170 [vA, vB] vA = true ∧
+    tilgungsende [{ vA with vollzug := .beendetIm 41 }, vB] vA = .am 161 ∧
+    tilgungsende [{ vA with vollzug := .beendetIm 41 }, { vB with vollzug := .beendetIm 50 }] vB
+      = .am 170 := by
   decide
 
 /-- § 3 Abs 1: Mehr Strafe heißt nie kürzere Frist. -/
