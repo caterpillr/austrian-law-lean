@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Wiederkehrende Begutachtung („Pickerl“, § 57a KFG)
 
@@ -7,6 +9,9 @@ Fassung: RIS.
   Nr. 79/2026; Inkrafttreten nach § 135 Abs 51 Z 2 KFG, `NOR40279606`).
 * Übergangsbestimmung KFG § 132 Abs 37 in der Fassung ab 19. Mai 2027 (`NOR40279611`; geltende
   Fassung des § 132: `NOR40279604`).
+* KFG § 36 lit e (`NOR12157774`), geltende Fassung am 10. Dezember 2026.
+* Die Fassungen von § 57a, § 132 und § 135 wurden am 10. Dezember 2026 erneut abgefragt (dieselben
+  Dokumentnummern).
 
 **§ 57a Abs 3 KFG, Fassung bis 18. Mai 2027** (Auszug): „Die wiederkehrende Begutachtung ist jeweils
 zum Jahrestag der ersten Zulassung, auch wenn diese im Ausland erfolgte, oder zum Jahrestag des von
@@ -30,28 +35,84 @@ vierten und nach jeder weiteren Begutachtung“; Fenster: „Die Begutachtung ka
 Zeitpunkt der nächsten Begutachtung – auch in einem Zeitraum von vier Monaten vor dem vorgesehenen
 Begutachtungsmonat vorgenommen werden.“
 
-**§ 132 Abs 37 Z 1 KFG** (Auszug): „Die Begutachtungsfristen gemäß § 57a Abs. 3 Z 3 in der Fassung
-des Bundesgesetzes BGBl. I Nr. 79/2026 gelten auch für bereits vor dem 19. Mai 2027 zugelassene
-Fahrzeuge.“ Der Zulassungsbesitzer kann eine Austauschplakette verlangen, ohne dass eine Begutachtung
-durchgeführt werden muss. „Für Fahrzeuge, die bislang noch keine erste Begutachtung absolviert
-haben, erfolgt die erste Begutachtung vier Jahre nach der erstmaligen Zulassung […]. Wurden bereits
-eine oder mehrere Begutachtungen durchgeführt, so erfolgt die nächste und jede weitere Begutachtung
-zwei Jahre nach der letzten Begutachtung, wobei spätestens im zehnten Jahr nach der Erstzulassung und
-danach, jährlich eine Begutachtung zu erfolgen hat.“ Z 2: „Bis zur Anbringung der Austauschplakette
-gilt die auf der Lochmarkierung der bisherigen Begutachtungsplakette ersichtliche
-Begutachtungsfrist.“ Z 3: Für Stichtage von Februar bis Juli gelten 2027 die bisherigen Fristen
-weiter; für Stichtage von August bis Oktober gilt 2027 „zusätzlich eine Fristverlängerung bis
-inklusive November 2027“. Z 4: „Eine Austauschplakette darf nicht ausgestellt werden, wenn das
-letzte in der Begutachtungsplakettendatenbank gespeicherte Gutachten gemäß § 57a oder § 56 einen
-schweren Mangel oder einen Mangel mit Gefahr im Verzug ausweist.“ Z 5: Für die Austauschplakette
-ohne Begutachtung dürfen die Stellen neben dem Plakettenpreis „einen Kostenersatz von maximal 10 Euro
-einheben“.
+**§ 132 Abs 37 KFG, Fassung ab 19. Mai 2027** (Auszug): „1. Die Begutachtungsfristen gemäß § 57a
+Abs. 3 Z 3 in der Fassung des Bundesgesetzes BGBl. I Nr. 79/2026 gelten auch für bereits vor dem
+19. Mai 2027 zugelassene Fahrzeuge. Der Zulassungsbesitzer eines Fahrzeuges, für das nach dem 19. Mai
+2027 eine längere Frist gilt, als auf der Lochmarkierung der Begutachtungsplakette ersichtlich ist, hat
+die Möglichkeit, bei einer zur Ausfolgung einer Begutachtungsplakette berechtigten Stelle die
+Ausfolgung einer gemäß § 57a Abs. 3 Z 3 in der Fassung des Bundesgesetzes BGBl. I Nr. 79/2026
+gelochten Begutachtungsplakette zu verlangen, ohne dass eine Begutachtung durchgeführt werden muss
+(Austauschplakette). Dabei ist der Termin der nächsten Begutachtung wie folgt festzusetzen: Für
+Fahrzeuge, die bislang noch keine erste Begutachtung absolviert haben, erfolgt die erste Begutachtung
+vier Jahre nach der erstmaligen Zulassung und richten sich die weiteren Termine nach § 57a Abs. 3 Z 3
+in der Fassung des Bundesgesetzes BGBl. I Nr. 79/2026. Wurden bereits eine oder mehrere Begutachtungen
+durchgeführt, so erfolgt die nächste und jede weitere Begutachtung zwei Jahre nach der letzten
+Begutachtung, wobei spätestens im zehnten Jahr nach der Erstzulassung und danach, jährlich eine
+Begutachtung zu erfolgen hat. Wird die Begutachtung trotzdem zu dem auf der Lochmarkierung der
+Begutachtungsplakette ersichtlichen Termin durchgeführt, so erfolgt die nächste und jede weitere
+Begutachtung zwei Jahre nach dieser Begutachtung, wobei spätestens im zehnten Jahr nach der
+Erstzulassung und danach, jährlich eine Begutachtung zu erfolgen hat. 2. Bis zur Anbringung der
+Austauschplakette gilt die auf der Lochmarkierung der bisherigen Begutachtungsplakette ersichtliche
+Begutachtungsfrist. 3. Für Fahrzeuge, deren Stichtag für die wiederkehrende Begutachtung in den Monaten
+Februar bis Juli liegt, gelten für die Begutachtung im Jahr 2027 die gemäß § 57a Abs. 3 dritter Satz
+vorgesehenen Fristen entsprechend der bis zum 18. Mai 2027 geltenden Rechtslage auch nach dem 18. Mai
+2027 weiter. Für Fahrzeuge, deren Stichtag für die wiederkehrende Begutachtung in den Monaten August
+bis Oktober liegt, gilt für die Begutachtung im Jahr 2027 zusätzlich eine Fristverlängerung bis
+inklusive November 2027. 4. Eine Austauschplakette darf nicht ausgestellt werden, wenn das letzte in
+der Begutachtungsplakettendatenbank gespeicherte Gutachten gemäß § 57a oder § 56 einen schweren Mangel
+oder einen Mangel mit Gefahr im Verzug ausweist.“ Z 5: Für die Austauschplakette ohne Begutachtung
+dürfen die Stellen neben dem Plakettenpreis „einen Kostenersatz von maximal 10 Euro einheben“.
+
+**§ 135 Abs 51 Z 2 KFG** (`NOR40279606`): „§ 57a Abs. 3 und § 132 Abs. 37 in der Fassung des
+Bundesgesetzes BGBl. I Nr. 79/2026 treten mit 19. Mai 2027 in Kraft;“
+
+**§ 36 KFG** (Auszug): „Kraftfahrzeuge und Anhänger […] dürfen […] auf Straßen mit öffentlichem
+Verkehr nur verwendet werden, wenn […] e) bei den der wiederkehrenden Begutachtung (§ 57a)
+unterliegenden zum Verkehr zugelassenen Fahrzeugen, soweit sie nicht unter § 57a Abs. 1b fallen, eine
+den Vorschriften entsprechende Begutachtungsplakette (§ 57a Abs. 5 und 6) am Fahrzeug angebracht ist.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine; das Modell setzt nur den Wortlaut um.
+VwGH, Abfragen `ris.py judikatur "KFG 1967 §57a Abs3" --gericht Vwgh` (12 Treffer, alle gelesen) und
+`"KFG 1967 §57a"` (101 Treffer, die ersten 20 gesehen, fast alle zu Abs 2, der Ermächtigung der
+Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum Takt (Abs 3 Z 3) und zum
+Übergang (§ 132 Abs 37) gibt es keine Entscheidung; alle Treffer betreffen ältere Fassungen.
+
+* **VwGH Ra 2016/02/0045, 22. 11. 2016** (`ECLI:AT:VWGH:2016:RA2016020045.L01`): „Wesentlich ist nach
+  § 36 lit. e legcit, dass die gültige Begutachtungsplakette am Fahrzeug angebracht ist, sodass aus ihr
+  jederzeit zu entnehmen ist, dass die Begutachtungsfrist (samt Nachfrist) noch nicht abgelaufen ist“.
+  Rechtsprechungssatz `verwenden_grenzen` mit `plaketteGueltig`: Gefahren werden darf bis zum Ende des
+  Fensters. Der Rechtssatz erging zur alten Fassung mit Nachfrist; für die Fassung ab 19. Mai 2027 ist er
+  eine **Anwendung**.
+* **VwGH 2659/77, 3. 4. 1979** (`ECLI:AT:VWGH:1979:1977002659.X02`): „Eine "Verlängerung" der Fristen
+  nach § 57 a Abs 3 KFG zur Behebung von Mängeln steht keiner zur Vollziehung des Kraftfahrgesetzes 1967
+  berufener Behörde, geschweige denn einem zur Ausstellung der Plakette ermächtigten Verein oder
+  Gewerbetreibenden zu.“ Quelle dafür, dass das Modell keine Verlängerung im Einzelfall kennt; die
+  Verlängerung bis November 2027 kommt vom Gesetzgeber (§ 132 Abs 37 Z 3).
+
+## Materialien
+
+581 d.B. XXVIII. GP, Bericht des Ausschusses für Verkehr und Mobilität über den Antrag 952/A
+(42. KFG-Novelle, BGBl. I Nr. 79/2026), parlament.gv.at:
+
+* Begründung des Antrags zu § 57a Abs 3, S. 3: „Gemäß Art. 5 Abs. 3 der Richtlinie 2014/45/EU dürfen
+  die Zeitabstände des Art. 5 Abs. 1 für die jeweils nächste Prüfung nicht überschritten werden. Dies
+  soll zum Anlass genommen werden, den Toleranzzeitraum für alle Fahrzeuge zu vereinheitlichen.“
+* Begründung des Abänderungsantrags zu § 132 Abs 37, S. 15: „so würde etwa für ein Fahrzeug mit
+  Begutachtungsstichtag im Juni, mit dem Inkrafttreten der Neuregelung die bisherige viermonatige
+  Überziehungsmöglichkeit entfallen, die neu geschaffene Möglichkeit, die Begutachtung vier Monate vor
+  dem vorgesehenen Begutachtungsmonat zu absolvieren, kann vor dem Inkrafttreten der Neuregelung aber
+  ebensowenig in Anspruch genommen werden und stünde somit, statt dem bisherigen Zeitraum von sechs
+  Monaten, nur ein Zeitraum von zwei Monaten für die Absolvierung der Begutachtung zur Verfügung“.
+  Daraus folgt die Lesart des Modells (Annahme 3): Maßgeblich ist die am Tag der Begutachtung geltende
+  Fassung (`materialien_juni`).
+* Ebenda, S. 15, zur Austauschplakette: Die folgenden Termine sind „einmal, zweimal oder dreimal im
+  Zweijahresabstand und danach jährlich zu absolvieren, wobei jedenfalls im zehnten Jahr nach der
+  Erstzulassung und danach jährlich eine Begutachtung zu erfolgen hat und sich der Zeitraum zwischen
+  erster und zweiter Begutachtung nicht auf mehr als zwei Jahre verlängern darf.“ Das stimmt mit
+  `naechsteMitAustauschplakette` überein.
 
 ## Befunde
 
@@ -59,31 +120,73 @@ Keine; das Modell setzt nur den Wortlaut um.
   Erstzulassung sind es nach der Fassung bis Mai 2027 sieben Begutachtungen (Jahr 3, 5, 6, 7, 8, 9,
   10), nach der neuen Fassung vier (Jahr 4, 6, 8, 10). Ab dem zehnten Jahr ist es in beiden
   Fassungen jährlich (`ab_jahr_zehn_jaehrlich`).
-* **Die Nachfrist entfällt (`nachfrist_entfaellt`):** Bisher darf ein Pkw bis zum Ablauf des vierten
-  Monats nach dem Begutachtungsmonat begutachtet werden; ab 19. Mai 2027 nicht mehr nachher, dafür
-  bis zu vier Monate vorher. Für Lkw und andere Fahrzeuge nach Z 1 gab es die Nachfrist nie
-  (`z1_hatte_nie_nachfrist`).
+* **Der Takt für jedes Jahr (`begutachtungsjahr_alt_pkw`, `begutachtungsjahr_neu_pkw`):** Nach der alten
+  Fassung ist ein Pkw genau im Jahr 3 und in jedem Jahr ab dem fünften dran, nach der neuen genau in den
+  Jahren 4, 6, 8 und in jedem Jahr ab dem zehnten. Ab der vierten Begutachtung liegt jede genau drei Jahre
+  später als die gleich gezählte nach der alten Fassung (`neu_drei_jahre_spaeter`), keine früher
+  (`neu_nie_frueher`). Für alle anderen Kategorien ändert sich nichts (`andere_kategorien_unveraendert`).
+* **Drei Begutachtungen weniger (`drei_weniger`, `nie_mehr`):** Für jeden Zeitraum ab neun Jahren nach der
+  Erstzulassung sind es nach der neuen Fassung genau drei weniger, in keinem Zeitraum mehr
+  (geschlossene Formeln `anzahl_alt_pkw`, `anzahl_neu_pkw`). Der Vergleich nimmt an, dass ein Pkw ganz
+  nach einer Fassung begutachtet wird.
+* **Die Nachfrist entfällt (`nachfrist_entfaellt`, `fenster_neu`):** Bisher darf ein Pkw bis zum Ablauf des
+  vierten Monats nach dem Begutachtungsmonat begutachtet werden; ab 19. Mai 2027 nicht mehr nachher, dafür
+  bis zu vier Monate vorher. Was nach der alten Fassung vor oder im Begutachtungsmonat erlaubt war,
+  bleibt erlaubt (`neu_vorher_mindestens_alt`). Für Lkw
+  und andere Fahrzeuge nach Z 1 gab es die Nachfrist nie (`z1_hatte_nie_nachfrist`). Beide Grenzen jedes
+  Fensters: `fenster_alt_z1_z2`, `fenster_alt_z3_bis_z5`, `fenster_neu`.
+* **Fahren bis zum Ende des Fensters (`verwenden_grenzen`, `fahren_solange_fristgerecht`):** Ab dem
+  Begutachtungsmonat darf man genau so lange fahren, wie man noch fristgerecht zur Begutachtung kann
+  (VwGH Ra 2016/02/0045; für die neue Fassung Anwendung).
 * **Übergang (`austauschplakette`):** Ein Pkw, der zuletzt im Jahr 6 nach der Erstzulassung
   begutachtet wurde, muss mit Austauschplakette erst im Jahr 8 wieder (alt: Jahr 7); einer, der noch
   nie begutachtet wurde, erst im Jahr 4; ab dem zehnten Jahr jährlich.
+* **Wann sich die Austauschplakette lohnt (`austausch_lohnt`):** Ohne Mangel genau dann, wenn der Pkw noch
+  nie oder zwei- bis fünfmal begutachtet wurde (letzte Begutachtung im Jahr 5 bis 8). Nach nur einer
+  Begutachtung (Jahr 3) zeigt die Lochung schon das Jahr 5, das auch die neue Rechnung ergibt.
+* **Der Übergang zählt nicht weiter (`uebergang_zaehlt_nicht_weiter`):** Die Regel des § 132 Abs 37 Z 1
+  (zwei Jahre nach der letzten Begutachtung, spätestens im zehnten Jahr) ergibt nach der vierten oder fünften Begutachtung (Jahr 7 oder 8)
+  ein Jahr mehr, als wenn man die neue Z 3 nach der Zahl der Begutachtungen weiterzählte; sonst dasselbe.
+* **Stichtag Jänner 2027 (`jaenner_2027`, `jaenner_2027_genau`, Anwendung):** Z 3 nennt den Jänner nicht.
+  Ein Pkw mit Stichtag Jänner 2027 verliert genau die Tage vom 19. bis 31. Mai 2027, die nach der alten
+  Fassung noch fristgerecht gewesen wären. Für jeden Stichtag bis Dezember 2026 ändert sich nichts
+  (`stichtag_2026_unberuehrt`).
+* **Das Beispiel der Materialien (`materialien_juni`):** Ohne Übergangsregel hätte ein Pkw mit Stichtag
+  Juni 2027 nur Mai und Juni; mit § 132 Abs 37 Z 3 vom 1. Mai bis 31. Oktober 2027.
+* **Eine offene Stelle (`lesarten_nur_juli`, `juli_2027_offen`):** Ob die alten Fristen für Stichtage
+  Februar bis Juli 2027 die neuen ersetzen oder neben ihnen gelten, sagt Z 3 nicht. Das macht genau bei
+  Stichtag Juli 2027, für Fahrzeuge nach Z 3 bis 5, an den Tagen vom 19. bis 31. Mai einen Unterschied;
+  `fristgerecht2027` sagt dort `offen`.
+* **Stichtag August bis Oktober und November 2027 (`august_bis_oktober_2027`, `november_2027`):** bis
+  30. November 2027 noch, ab 1. Dezember nicht mehr; beim Stichtag November keine Verlängerung.
 
 **Annahmen:** (1) Der ganze Begutachtungsmonat (Monat 0) ist zulässig. (2) Jede Begutachtung findet zum
 vorgesehenen Zeitpunkt statt; das Fenster ändert den Zeitpunkt der nächsten nicht (Wortlaut „ohne
-Wirkung für den Zeitpunkt der nächsten Begutachtung“).
+Wirkung für den Zeitpunkt der nächsten Begutachtung“). (3) **Lesart:** Ob eine Begutachtung fristgerecht
+ist, richtet sich nach der Fassung, die am Tag der Begutachtung gilt (gestützt auf das Beispiel der
+Materialien; § 132 Abs 37 Z 3 setzt es voraus, wenn er die alten Fristen „auch nach dem 18. Mai 2027“
+weitergelten lässt). (4) **Lesart:** „Eine längere Frist“ (§ 132 Abs 37 Z 1) heißt ein späteres Jahr der
+nächsten Begutachtung als die Lochung. (5) Die Verlängerung „bis inklusive November 2027“ gilt nach dem
+Stichtag; davor gilt das Fenster der neuen Fassung.
 
 ## Nicht modelliert
 
 * Die genaue Abgrenzung der Fahrzeugkategorien (Klasse L, M1, Taxis, Zugmaschinen, Anhänger nach
   Gewicht und Geschwindigkeit): Die Kategorie ist ein Parameter.
 * Der von der Behörde festgelegte andere Stichtag, Einzelprüfung (§ 31 Abs 3) und besondere
-  Überprüfung (§ 56) als Begutachtung, die Sonderregeln des § 132 Abs 37 Z 3 für das Jahr 2027
-  (zitiert, nicht gerechnet), Plakette, Gutachten und Mängel (§ 57a Abs 4 bis 7), die Folgen einer
-  versäumten Begutachtung (Strafen, Zulassung).
+  Überprüfung (§ 56) als Begutachtung, Plakette, Gutachten und Mängel (§ 57a Abs 4 bis 7), die Folgen
+  einer versäumten Begutachtung (Strafen, Zulassung), der Kostenersatz für die Austauschplakette
+  (§ 132 Abs 37 Z 5).
+* Die Übergangsjahre bei der Austauschplakette werden in Jahren nach der Erstzulassung gerechnet, nicht
+  in Kalendermonaten; die Fahrerlaubnis nach `plaketteGueltig` berücksichtigt die Sonderregeln des
+  Jahres 2027 nicht. Die Gültigkeit eines Kalenderdatums (Monat 1 bis 12, Tage) wird nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.KFG.Begutachtung
+
+open Grundlagen.Wertung
 
 /-- Fassung des § 57a Abs 3 KFG. -/
 inductive Fassung where
@@ -188,6 +291,558 @@ theorem austauschplakette :
     faelligImJahr .bis18Mai2027 .z3PkwMotorrad 4 = 7 ∧
     naechsteMitAustauschplakette (some 9) = 10 ∧
     naechsteMitAustauschplakette (some 10) = 11 := by
+  decide
+
+
+/-! ## Der Takt für jedes `n` (§ 57a Abs 3 Z 3) -/
+
+/-- § 57a Abs 3 Z 3, Fassung bis 18. Mai 2027: Ab der zweiten Begutachtung fällt die `n`-te ins Jahr
+    `n + 3` nach der ersten Zulassung (Jahr 5, 6, 7, …), für jedes `n ≥ 2`. -/
+theorem faellig_alt_pkw (n : Nat) (h : 2 ≤ n) :
+    faelligImJahr .bis18Mai2027 .z3PkwMotorrad n = n + 3 := by
+  have hi : ∀ i, faelligImJahr .bis18Mai2027 .z3PkwMotorrad (i + 2) = i + 5 := by
+    intro i
+    induction i with
+    | zero => decide
+    | succ i ih =>
+      have e : faelligImJahr .bis18Mai2027 .z3PkwMotorrad (i + 1 + 2) =
+          faelligImJahr .bis18Mai2027 .z3PkwMotorrad (i + 2) +
+            abstand .bis18Mai2027 .z3PkwMotorrad (i + 2) := rfl
+      rw [e, ih]
+      simp [abstand]
+      try omega
+  have := hi (n - 2)
+  rw [show n - 2 + 2 = n by omega] at this
+  rw [this]
+  omega
+
+/-- § 57a Abs 3 Z 3, Fassung ab 19. Mai 2027: Die erste bis vierte Begutachtung fallen in die Jahre
+    4, 6, 8 und 10, also die `n`-te ins Jahr `2 n + 2`. -/
+theorem faellig_neu_pkw_bis_vier (n : Nat) (h1 : 1 ≤ n) (h2 : n ≤ 4) :
+    faelligImJahr .ab19Mai2027 .z3PkwMotorrad n = 2 * n + 2 := by
+  have : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by omega
+  rcases this with rfl | rfl | rfl | rfl <;> decide
+
+/-- § 57a Abs 3 Z 3, Fassung ab 19. Mai 2027: Ab der vierten Begutachtung fällt die `n`-te ins Jahr
+    `n + 6` (Jahr 10, 11, 12, …), für jedes `n ≥ 4`. -/
+theorem faellig_neu_pkw (n : Nat) (h : 4 ≤ n) :
+    faelligImJahr .ab19Mai2027 .z3PkwMotorrad n = n + 6 := by
+  have hi : ∀ i, faelligImJahr .ab19Mai2027 .z3PkwMotorrad (i + 4) = i + 10 := by
+    intro i
+    induction i with
+    | zero => decide
+    | succ i ih =>
+      have e : faelligImJahr .ab19Mai2027 .z3PkwMotorrad (i + 1 + 4) =
+          faelligImJahr .ab19Mai2027 .z3PkwMotorrad (i + 4) +
+            abstand .ab19Mai2027 .z3PkwMotorrad (i + 4) := rfl
+      rw [e, ih]
+      have h3 : ¬ i + 4 ≤ 3 := by omega
+      simp [abstand, h3]
+      try omega
+  have := hi (n - 4)
+  rw [show n - 4 + 4 = n by omega] at this
+  rw [this]
+  omega
+
+/-- Befund: Ab der vierten Begutachtung liegt jede Begutachtung nach der Fassung ab 19. Mai 2027 genau
+    drei Jahre später als die gleich gezählte nach der Fassung bis 18. Mai 2027 (für jedes `n ≥ 4`). -/
+theorem neu_drei_jahre_spaeter (n : Nat) (h : 4 ≤ n) :
+    faelligImJahr .ab19Mai2027 .z3PkwMotorrad n =
+      faelligImJahr .bis18Mai2027 .z3PkwMotorrad n + 3 := by
+  rw [faellig_neu_pkw n h, faellig_alt_pkw n (by omega)]
+
+/-- Befund: Für jedes `n` liegt die `n`-te Begutachtung nach der neuen Fassung nie früher als nach der
+    alten. -/
+theorem neu_nie_frueher (n : Nat) :
+    faelligImJahr .bis18Mai2027 .z3PkwMotorrad n ≤ faelligImJahr .ab19Mai2027 .z3PkwMotorrad n := by
+  by_cases h : 4 ≤ n
+  · rw [neu_drei_jahre_spaeter n h]
+    omega
+  · have : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 := by omega
+    rcases this with rfl | rfl | rfl | rfl <;> decide
+
+/-- § 57a Abs 3 Z 1, 2, 4 und 5: Für alle anderen Kategorien ändert die Novelle den Takt nicht; für
+    jedes `n` liegt die `n`-te Begutachtung in beiden Fassungen im selben Jahr. (Folgt unmittelbar aus
+    `abstand`, das beide Fassungen nur in Z 3 unterscheidet: *ausgewiesen*.) -/
+theorem andere_kategorien_unveraendert (k : Kategorie) (hk : k ≠ .z3PkwMotorrad) (n : Nat) :
+    faelligImJahr .bis18Mai2027 k n = faelligImJahr .ab19Mai2027 k n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [faelligImJahr, ih]
+    cases k <;> simp_all [abstand]
+
+/-- Im Jahr `j` nach der ersten Zulassung ist eine Begutachtung fällig (`n`-te Begutachtung, `n ≥ 1`). -/
+def Begutachtungsjahr (f : Fassung) (k : Kategorie) (j : Nat) : Prop :=
+  ∃ n, 1 ≤ n ∧ faelligImJahr f k n = j
+
+/-- Befund: Nach der Fassung bis 18. Mai 2027 ist ein Pkw genau im Jahr 3 und in jedem Jahr ab dem
+    fünften dran, für jedes Jahr `j`. -/
+theorem begutachtungsjahr_alt_pkw (j : Nat) :
+    Begutachtungsjahr .bis18Mai2027 .z3PkwMotorrad j ↔ j = 3 ∨ 5 ≤ j := by
+  constructor
+  · rintro ⟨n, hn, rfl⟩
+    by_cases h : 2 ≤ n
+    · rw [faellig_alt_pkw n h]
+      omega
+    · have : n = 1 := by omega
+      subst this
+      decide
+  · rintro (rfl | h)
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨j - 3, by omega, by rw [faellig_alt_pkw _ (by omega)]; omega⟩
+
+/-- Befund: Nach der Fassung ab 19. Mai 2027 ist ein Pkw genau in den Jahren 4, 6 und 8 und in jedem
+    Jahr ab dem zehnten dran, für jedes Jahr `j`. In den Jahren 1 bis 3, 5, 7 und 9 nie. -/
+theorem begutachtungsjahr_neu_pkw (j : Nat) :
+    Begutachtungsjahr .ab19Mai2027 .z3PkwMotorrad j ↔ j = 4 ∨ j = 6 ∨ j = 8 ∨ 10 ≤ j := by
+  constructor
+  · rintro ⟨n, hn, rfl⟩
+    by_cases h : 4 ≤ n
+    · rw [faellig_neu_pkw n h]
+      omega
+    · rw [faellig_neu_pkw_bis_vier n hn (by omega)]
+      omega
+  · rintro (rfl | rfl | rfl | h)
+    · exact ⟨1, by decide, by decide⟩
+    · exact ⟨2, by decide, by decide⟩
+    · exact ⟨3, by decide, by decide⟩
+    · exact ⟨j - 6, by omega, by rw [faellig_neu_pkw _ (by omega)]; omega⟩
+
+/-- Hilfssatz: Filtert man `0, …, m - 1` mit einer Bedingung, die genau unterhalb einer Schranke `K`
+    gilt, bleiben `min m K` Zahlen. -/
+private theorem laenge_filter_range (p : Nat → Bool) (K : Nat) (hp : ∀ n, p n = true ↔ n < K)
+    (m : Nat) : ((List.range m).filter p).length = min m K := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [List.range_succ, List.filter_append, List.length_append, ih]
+    by_cases h : m < K
+    · have hm : p m = true := (hp m).2 h
+      simp [hm]
+      omega
+    · have hm : p m = false := by
+        cases hpm : p m
+        · rfl
+        · exact absurd ((hp m).1 hpm) h
+      simp [hm]
+      omega
+
+/-- Hilfssatz: Die Zahl der Begutachtungsjahre bis `J` ist `K`, wenn die `(n+1)`-te Begutachtung
+    genau für `n < K` bis zum Jahr `J` fällt. -/
+private theorem laenge_begutachtungsjahre (f : Fassung) (k : Kategorie) (J K : Nat)
+    (hK : ∀ n, faelligImJahr f k (n + 1) ≤ J ↔ n < K) (hKJ : K ≤ J + 1) :
+    (begutachtungsjahre f k J).length = K := by
+  unfold begutachtungsjahre
+  rw [List.filter_map, List.length_map,
+    laenge_filter_range _ K (fun n => by simp [Function.comp_apply, hK n]) (J + 1)]
+  omega
+
+/-- Zahl der Begutachtungen in den ersten `J` Jahren nach der ersten Zulassung. -/
+def anzahl (f : Fassung) (k : Kategorie) (J : Nat) : Nat := (begutachtungsjahre f k J).length
+
+/-- Pkw, Fassung bis 18. Mai 2027: Zahl der Begutachtungen bis zum Jahr `J`, geschlossen. -/
+def anzahlAltFormel (J : Nat) : Nat := if J < 3 then 0 else if J < 5 then 1 else J - 3
+
+/-- Pkw, Fassung ab 19. Mai 2027: Zahl der Begutachtungen bis zum Jahr `J`, geschlossen. -/
+def anzahlNeuFormel (J : Nat) : Nat :=
+  if J < 4 then 0 else if J < 6 then 1 else if J < 8 then 2 else if J < 10 then 3 else J - 6
+
+/-- Die Zahl der Begutachtungen eines Pkw nach der Fassung bis 18. Mai 2027, für jedes `J`. -/
+theorem anzahl_alt_pkw (J : Nat) : anzahl .bis18Mai2027 .z3PkwMotorrad J = anzahlAltFormel J := by
+  apply laenge_begutachtungsjahre
+  · intro n
+    by_cases h : 1 ≤ n
+    · rw [faellig_alt_pkw (n + 1) (by omega)]
+      unfold anzahlAltFormel
+      repeat' split
+      all_goals omega
+    · have : n = 0 := by omega
+      subst this
+      unfold anzahlAltFormel
+      repeat' split
+      all_goals simp [faelligImJahr, abstand]
+      all_goals omega
+  · unfold anzahlAltFormel
+    repeat' split
+    all_goals omega
+
+/-- Die Zahl der Begutachtungen eines Pkw nach der Fassung ab 19. Mai 2027, für jedes `J`. -/
+theorem anzahl_neu_pkw (J : Nat) : anzahl .ab19Mai2027 .z3PkwMotorrad J = anzahlNeuFormel J := by
+  apply laenge_begutachtungsjahre
+  · intro n
+    by_cases h : 3 ≤ n
+    · rw [faellig_neu_pkw (n + 1) (by omega)]
+      unfold anzahlNeuFormel
+      repeat' split
+      all_goals omega
+    · rw [faellig_neu_pkw_bis_vier (n + 1) (by omega) (by omega)]
+      unfold anzahlNeuFormel
+      repeat' split
+      all_goals omega
+  · unfold anzahlNeuFormel
+    repeat' split
+    all_goals omega
+
+/-- Befund: Für jeden Zeitraum ab neun Jahren nach der ersten Zulassung sind es nach der neuen Fassung
+    genau drei Begutachtungen weniger als nach der alten (bei Begutachtung zu jedem vorgesehenen
+    Zeitpunkt nach derselben Fassung, Annahme 2). -/
+theorem drei_weniger (J : Nat) (h : 9 ≤ J) :
+    anzahl .bis18Mai2027 .z3PkwMotorrad J = anzahl .ab19Mai2027 .z3PkwMotorrad J + 3 := by
+  rw [anzahl_alt_pkw, anzahl_neu_pkw]
+  unfold anzahlAltFormel anzahlNeuFormel
+  repeat' split
+  all_goals omega
+
+/-- Befund: In keinem Zeitraum verlangt die neue Fassung mehr Begutachtungen als die alte, für jedes
+    `J`. -/
+theorem nie_mehr (J : Nat) :
+    anzahl .ab19Mai2027 .z3PkwMotorrad J ≤ anzahl .bis18Mai2027 .z3PkwMotorrad J := by
+  rw [anzahl_alt_pkw, anzahl_neu_pkw]
+  unfold anzahlAltFormel anzahlNeuFormel
+  repeat' split
+  all_goals omega
+
+/-- Grenzen der Zählung: Bis zum Jahr 8 sind es nach alter Fassung fünf, nach neuer drei (Unterschied
+    zwei); ab dem Jahr 9 drei. In 15 Jahren 12 gegen 9. -/
+theorem anzahl_beispiele :
+    anzahl .bis18Mai2027 .z3PkwMotorrad 8 = 5 ∧ anzahl .ab19Mai2027 .z3PkwMotorrad 8 = 3 ∧
+    anzahl .bis18Mai2027 .z3PkwMotorrad 9 = 6 ∧ anzahl .ab19Mai2027 .z3PkwMotorrad 9 = 3 ∧
+    anzahl .bis18Mai2027 .z3PkwMotorrad 15 = 12 ∧ anzahl .ab19Mai2027 .z3PkwMotorrad 15 = 9 := by
+  decide
+
+/-! ## Das Fenster: beide Grenzen (§ 57a Abs 3 dritter Satz) -/
+
+/-- Hilfssatz: `fristgerecht` als Aussage über die Grenzen des Fensters. -/
+theorem fristgerecht_iff (f : Fassung) (k : Kategorie) (m : Int) :
+    fristgerecht f k m = true ↔ (fenster f k).1 ≤ m ∧ m ≤ (fenster f k).2 := by
+  simp [fristgerecht]
+
+/-- § 57a Abs 3 dritter Satz, Fassung bis 18. Mai 2027, Z 1 und Z 2: drei Monate vorher noch, vier
+    nicht mehr; im Begutachtungsmonat noch, einen Monat danach nicht mehr. -/
+theorem fenster_alt_z1_z2 (k : Kategorie) (hk : k = .z1Kraftfahrzeug ∨ k = .z2Anhaenger) :
+    fristgerecht .bis18Mai2027 k (-3) = true ∧ fristgerecht .bis18Mai2027 k (-4) = false ∧
+    fristgerecht .bis18Mai2027 k 0 = true ∧ fristgerecht .bis18Mai2027 k 1 = false := by
+  rcases hk with rfl | rfl <;> decide
+
+/-- § 57a Abs 3 dritter Satz, Fassung bis 18. Mai 2027, Z 3 bis 5: ab Beginn des vorausgehenden
+    Monats (−1 noch, −2 nicht mehr) bis zum Ablauf des vierten darauffolgenden (4 noch, 5 nicht mehr). -/
+theorem fenster_alt_z3_bis_z5 (k : Kategorie)
+    (hk : k = .z3PkwMotorrad ∨ k = .z4Historisch ∨ k = .z5LandwirtschaftlicherAnhaenger) :
+    fristgerecht .bis18Mai2027 k (-1) = true ∧ fristgerecht .bis18Mai2027 k (-2) = false ∧
+    fristgerecht .bis18Mai2027 k 4 = true ∧ fristgerecht .bis18Mai2027 k 5 = false := by
+  rcases hk with rfl | rfl | rfl <;> decide
+
+/-- § 57a Abs 3 dritter Satz, Fassung ab 19. Mai 2027, für alle Kategorien: vier Monate vorher noch,
+    fünf nicht mehr; im Begutachtungsmonat noch, einen Monat danach nicht mehr. -/
+theorem fenster_neu (k : Kategorie) :
+    fristgerecht .ab19Mai2027 k (-4) = true ∧ fristgerecht .ab19Mai2027 k (-5) = false ∧
+    fristgerecht .ab19Mai2027 k 0 = true ∧ fristgerecht .ab19Mai2027 k 1 = false := by
+  cases k <;> decide
+
+/-- Befund: Der Begutachtungsmonat selbst ist in jeder Fassung und für jede Kategorie fristgerecht. -/
+theorem begutachtungsmonat_immer (f : Fassung) (k : Kategorie) : fristgerecht f k 0 = true := by
+  cases f <;> cases k <;> decide
+
+/-- Befund: Was nach der alten Fassung vor oder im Begutachtungsmonat erlaubt war, ist es nach der
+    neuen auch (für jede Kategorie und jeden Monat `m ≤ 0`); verloren geht nur die Zeit danach. -/
+theorem neu_vorher_mindestens_alt (k : Kategorie) (m : Int) (hm : m ≤ 0)
+    (h : fristgerecht .bis18Mai2027 k m = true) : fristgerecht .ab19Mai2027 k m = true := by
+  rw [fristgerecht_iff] at h ⊢
+  cases k <;> simp only [fenster] at h ⊢ <;> omega
+
+/-! ## Verwenden mit der Plakette (§ 36 lit e KFG, Rechtsprechung) -/
+
+/-- § 36 lit e KFG mit VwGH Ra 2016/02/0045: Das Fahrzeug darf `monate` Monate nach dem
+    Begutachtungsmonat ohne neue Begutachtung noch verwendet werden, solange die Begutachtungsfrist
+    „(samt Nachfrist)“ nicht abgelaufen ist, also bis zum Ende des Fensters. (Für die Fassung ab
+    19. Mai 2027 ist das eine Anwendung des Rechtssatzes, der zur alten Fassung erging.) -/
+def plaketteGueltig (f : Fassung) (k : Kategorie) (monate : Int) : Bool :=
+  decide (monate ≤ (fenster f k).2)
+
+/-- Rechtsprechungssatz (VwGH Ra 2016/02/0045, Anwendung): Ein Pkw mit Plakette nach alter Fassung
+    darf bis zum vierten Monat nach dem gelochten Monat fahren, im fünften nicht mehr; nach der neuen
+    Fassung nur bis zum Ende des gelochten Monats. Ein Lkw (Z 1) nie nach dem gelochten Monat. -/
+theorem verwenden_grenzen :
+    plaketteGueltig .bis18Mai2027 .z3PkwMotorrad 4 = true ∧
+    plaketteGueltig .bis18Mai2027 .z3PkwMotorrad 5 = false ∧
+    plaketteGueltig .ab19Mai2027 .z3PkwMotorrad 0 = true ∧
+    plaketteGueltig .ab19Mai2027 .z3PkwMotorrad 1 = false ∧
+    plaketteGueltig .bis18Mai2027 .z1Kraftfahrzeug 0 = true ∧
+    plaketteGueltig .bis18Mai2027 .z1Kraftfahrzeug 1 = false := by
+  decide
+
+/-- Befund: Ab dem Begutachtungsmonat darf man genau so lange fahren, wie man noch fristgerecht zur
+    Begutachtung kann, in jeder Fassung, jeder Kategorie und für jeden Monat `m ≥ 0`. -/
+theorem fahren_solange_fristgerecht (f : Fassung) (k : Kategorie) (m : Int) (hm : 0 ≤ m) :
+    plaketteGueltig f k m = fristgerecht f k m := by
+  rw [Bool.eq_iff_iff, fristgerecht_iff]
+  simp only [plaketteGueltig, decide_eq_true_iff]
+  cases f <;> cases k <;> simp only [fenster] <;> omega
+
+/-! ## Übergang mit Austauschplakette (§ 132 Abs 37 Z 1, 2 und 4) -/
+
+/-- Jahr der letzten Begutachtung eines Pkw, der nach der alten Fassung schon `k` Begutachtungen hatte
+    (`none`: noch keine). Annahme (2): jede zum vorgesehenen Zeitpunkt. -/
+def letzteAlt (k : Nat) : Option Nat :=
+  if k = 0 then none else some (faelligImJahr .bis18Mai2027 .z3PkwMotorrad k)
+
+/-- § 132 Abs 37 Z 2: die Lochmarkierung der bisherigen Plakette, also das Jahr der nächsten
+    Begutachtung nach der alten Fassung. -/
+def lochung (k : Nat) : Nat := faelligImJahr .bis18Mai2027 .z3PkwMotorrad (k + 1)
+
+/-- § 132 Abs 37 Z 1 Satz 3 (und Satz 4, wenn trotzdem zum gelochten Termin begutachtet wurde): das
+    Jahr der nächsten Begutachtung nach dem Übergang. -/
+def nachAustausch (k : Nat) : Nat := naechsteMitAustauschplakette (letzteAlt k)
+
+/-- § 132 Abs 37 Z 1 Satz 2 und Z 4: Eine Austauschplakette kann verlangt werden, wenn nach dem
+    19. Mai 2027 eine längere Frist gilt, als die Lochung zeigt, und das letzte gespeicherte Gutachten
+    keinen schweren Mangel und keinen Mangel mit Gefahr im Verzug ausweist (`mangel`, eine Tatsache aus
+    der Datenbank). Lesart: „längere Frist“ heißt ein späteres Jahr der nächsten Begutachtung. -/
+def austauschplaketteMoeglich (k : Nat) (mangel : Bool) : Bool :=
+  decide (lochung k < nachAustausch k) && !mangel
+
+/-- Befund: Ohne Mangel lohnt sich die Austauschplakette genau dann, wenn der Pkw noch gar nicht oder
+    schon zwei bis fünf Mal begutachtet wurde (letzte Begutachtung im Jahr 5 bis 8), für jedes `k`.
+    Nach nur einer Begutachtung (Jahr 3) zeigt die Lochung schon das Jahr 5, ab der sechsten (Jahr 9)
+    ist es in beiden Rechnungen gleich. -/
+theorem austausch_lohnt (k : Nat) :
+    austauschplaketteMoeglich k false = true ↔ k = 0 ∨ (2 ≤ k ∧ k ≤ 5) := by
+  by_cases h : k ≤ 6
+  · have : k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 := by omega
+    rcases this with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  · have hk0 : k ≠ 0 := by omega
+    have hl : lochung k = k + 4 := by
+      unfold lochung
+      rw [faellig_alt_pkw (k + 1) (by omega)]
+    have hn : nachAustausch k = k + 4 := by
+      unfold nachAustausch letzteAlt naechsteMitAustauschplakette
+      simp only [hk0, ↓reduceIte]
+      rw [faellig_alt_pkw k (by omega)]
+      have : ¬ k + 3 < 10 := by omega
+      simp only [this, ite_false]
+    simp only [austauschplaketteMoeglich, hl, hn, Bool.not_false, Bool.and_true, Nat.lt_irrefl,
+      decide_false]
+    constructor
+    · intro h'
+      cases h'
+    · intro h'
+      omega
+
+/-- Die Lesart zum Vergleich (nicht das Gesetz): § 57a Abs 3 Z 3 neu nach der Zahl der schon
+    absolvierten Begutachtungen weitergezählt. -/
+def nachZaehlung (k : Nat) : Nat :=
+  faelligImJahr .bis18Mai2027 .z3PkwMotorrad k + abstand .ab19Mai2027 .z3PkwMotorrad k
+
+/-- Befund: Die Übergangsregel zählt nicht einfach weiter. Gegenüber dem Weiterzählen der neuen Z 3
+    bringt sie nach der vierten oder fünften Begutachtung (Jahr 7 oder 8) ein Jahr mehr, sonst dasselbe,
+    für jedes `k ≥ 1`. -/
+theorem uebergang_zaehlt_nicht_weiter (k : Nat) (h : 1 ≤ k) :
+    nachAustausch k = nachZaehlung k + (if k = 4 ∨ k = 5 then 1 else 0) := by
+  by_cases h6 : k ≤ 6
+  · have : k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 := by omega
+    rcases this with rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+  · have hk0 : k ≠ 0 := by omega
+    have hn : nachAustausch k = k + 4 := by
+      unfold nachAustausch letzteAlt naechsteMitAustauschplakette
+      simp only [hk0, ↓reduceIte]
+      rw [faellig_alt_pkw k (by omega)]
+      have : ¬ k + 3 < 10 := by omega
+      simp only [this, ite_false]
+    have hz : nachZaehlung k = k + 4 := by
+      unfold nachZaehlung abstand
+      rw [faellig_alt_pkw k (by omega)]
+      have h3 : ¬ k ≤ 3 := by omega
+      simp only [hk0, h3, ite_false]
+    rw [hn, hz]
+    have : ¬ (k = 4 ∨ k = 5) := by omega
+    simp only [this, ite_false]
+
+/-- Nicht-Leerheit: Ein Pkw mit Begutachtungen im Jahr 3, 5, 6 und 7 (k = 4) bekommt die
+    Austauschplakette; die Lochung zeigt das Jahr 8, die neue Rechnung das Jahr 9 (Weiterzählen ergäbe
+    8). Mit schwerem Mangel im letzten Gutachten keine Austauschplakette (Z 4). Nach nur einer
+    Begutachtung keine. -/
+theorem austausch_beispiele :
+    letzteAlt 4 = some 7 ∧ lochung 4 = 8 ∧ nachAustausch 4 = 9 ∧ nachZaehlung 4 = 8 ∧
+    austauschplaketteMoeglich 4 false = true ∧ austauschplaketteMoeglich 4 true = false ∧
+    lochung 1 = 5 ∧ nachAustausch 1 = 5 ∧ austauschplaketteMoeglich 1 false = false ∧
+    lochung 0 = 3 ∧ nachAustausch 0 = 4 := by
+  decide
+
+/-! ## Das Jahr 2027 nach Kalendertagen (§ 135 Abs 51 Z 2, § 132 Abs 37 Z 3) -/
+
+/-- Ein Kalendertag (Monat 1 bis 12; die Gültigkeit des Datums wird nicht geprüft). -/
+structure Tag where
+  jahr : Nat
+  monat : Nat
+  tag : Nat
+  deriving DecidableEq, Repr
+
+/-- Ein Kalendermonat, hier der Begutachtungsmonat (Stichtag) nach der Lochung. -/
+structure Monat where
+  jahr : Nat
+  monat : Nat
+  deriving DecidableEq, Repr
+
+/-- Fortlaufende Monatsnummer. -/
+def Monat.index (m : Monat) : Int := (m.jahr : Int) * 12 + m.monat
+
+/-- Fortlaufende Monatsnummer des Monats, in dem der Tag liegt. -/
+def Tag.index (t : Tag) : Int := (t.jahr : Int) * 12 + t.monat
+
+/-- § 135 Abs 51 Z 2: § 57a Abs 3 und § 132 Abs 37 in der neuen Fassung treten mit 19. Mai 2027 in
+    Kraft; `true` für Tage davor. -/
+def Tag.vorNovelle (t : Tag) : Bool :=
+  decide (t.jahr < 2027 ∨ (t.jahr = 2027 ∧ (t.monat < 5 ∨ (t.monat = 5 ∧ t.tag < 19))))
+
+/-- Die am Tag `t` geltende Fassung des § 57a Abs 3. -/
+def Tag.fassung (t : Tag) : Fassung := if t.vorNovelle then .bis18Mai2027 else .ab19Mai2027
+
+/-- Ohne Übergangsregel: Begutachtung am Tag `t` für den Begutachtungsmonat `s` nach der an diesem Tag
+    geltenden Fassung (Vergleichsrechnung für das Beispiel der Materialien). -/
+def fristgerechtOhneUebergang (k : Kategorie) (s : Monat) (t : Tag) : Bool :=
+  fristgerecht t.fassung k (t.index - s.index)
+
+/-- Zwei Lesarten des § 132 Abs 37 Z 3 Satz 1 („gelten … die … Fristen entsprechend der bis zum
+    18. Mai 2027 geltenden Rechtslage auch nach dem 18. Mai 2027 weiter“): Die alten Fristen treten an
+    die Stelle der neuen (`ersetzend`), oder sie gelten neben den neuen (`zusaetzlich`). -/
+inductive LesartZ3 where
+  | ersetzend
+  | zusaetzlich
+  deriving DecidableEq, Repr
+
+/-- § 57a Abs 3 dritter Satz mit § 132 Abs 37 Z 3 und § 135 Abs 51 Z 2: Ist eine Begutachtung am Tag
+    `t` für den Begutachtungsmonat `s` fristgerecht? Lesart (gestützt auf die Materialien, siehe Kopf):
+    maßgeblich ist die am Tag der Begutachtung geltende Fassung. Stichtag Februar bis Juli 2027: nach
+    dem 18. Mai 2027 die alten Fristen (Satz 1, je nach `LesartZ3`); August bis Oktober 2027: die neuen
+    Fristen und „zusätzlich eine Fristverlängerung bis inklusive November 2027“ (Satz 2). -/
+def fristgerechtAmTag (l : LesartZ3) (k : Kategorie) (s : Monat) (t : Tag) : Bool :=
+  let d := t.index - s.index
+  if t.vorNovelle then fristgerecht .bis18Mai2027 k d
+  else if s.jahr = 2027 ∧ 2 ≤ s.monat ∧ s.monat ≤ 7 then
+    match l with
+    | .ersetzend => fristgerecht .bis18Mai2027 k d
+    | .zusaetzlich => fristgerecht .bis18Mai2027 k d || fristgerecht .ab19Mai2027 k d
+  else if s.jahr = 2027 ∧ 8 ≤ s.monat ∧ s.monat ≤ 10 then
+    fristgerecht .ab19Mai2027 k d || (decide (0 < d) && decide (t.index ≤ 2027 * 12 + 11))
+  else fristgerecht .ab19Mai2027 k d
+
+/-- Das Ergebnis ohne Wahl der Lesart: `ja` oder `nein`, wenn beide Lesarten übereinstimmen, sonst
+    `offen`. -/
+def fristgerecht2027 (k : Kategorie) (s : Monat) (t : Tag) : Wertung :=
+  match fristgerechtAmTag .ersetzend k s t, fristgerechtAmTag .zusaetzlich k s t with
+  | true, true => .ja
+  | false, false => .nein
+  | _, _ => .offen
+
+/-- Das Beispiel der Materialien (581 d.B. XXVIII. GP, S. 15): Pkw mit Stichtag Juni 2027. Ohne
+    Übergangsregel bliebe nur Mai und Juni (ab 1. Mai nach alter Fassung, bis Ende Juni nach neuer),
+    zwei Monate statt sechs. Mit § 132 Abs 37 Z 3: 1. Mai bis 31. Oktober 2027. -/
+theorem materialien_juni :
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 4, 30⟩ = false ∧
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 5, 1⟩ = true ∧
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 6, 30⟩ = true ∧
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 7, 1⟩ = false ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 4, 30⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 5, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 10, 31⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 6⟩ ⟨2027, 11, 1⟩ = .nein := by
+  decide
+
+/-- Befund (Anwendung): Der Stichtag Jänner 2027 steht nicht in Z 3. Ein Pkw mit Stichtag Jänner 2027
+    darf bis 18. Mai 2027 zur Begutachtung, ab 19. Mai nicht mehr, obwohl die alte Fassung den ganzen
+    Mai erlaubt hätte. -/
+theorem jaenner_2027 :
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 18⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 19⟩ = .nein ∧
+    fristgerecht .bis18Mai2027 .z3PkwMotorrad 4 = true := by
+  decide
+
+set_option linter.unusedSimpArgs false in
+/-- Befund (Anwendung): Für den Stichtag Jänner 2027 weicht das Ergebnis von der alten Fassung genau an
+    den Tagen vom 19. bis zum Ende des Mai 2027 ab, für jeden Tag `t` und jede Lesart. -/
+theorem jaenner_2027_genau (l : LesartZ3) (t : Tag) :
+    fristgerechtAmTag l .z3PkwMotorrad ⟨2027, 1⟩ t ≠
+        fristgerecht .bis18Mai2027 .z3PkwMotorrad (t.index - Monat.index ⟨2027, 1⟩) ↔
+      t.jahr = 2027 ∧ t.monat = 5 ∧ 19 ≤ t.tag := by
+  rw [ne_eq, Bool.eq_iff_iff]
+  cases l <;> simp only [fristgerechtAmTag] <;> repeat' split
+  all_goals try simp only [Bool.or_eq_true, Bool.and_eq_true, fristgerecht_iff, decide_eq_true_iff,
+    Tag.vorNovelle] at *
+  all_goals try simp only [fenster, Tag.index, Monat.index, iff_self, not_true_eq_false, false_iff,
+    iff_false, true_iff, not_false_eq_true, false_and, true_and] at *
+  all_goals omega
+
+set_option linter.unusedSimpArgs false in
+/-- Befund: Für jeden Stichtag bis Dezember 2026 ändert die Novelle nichts: Das Ergebnis ist für jede
+    Kategorie, jeden Tag und jede Lesart dasselbe wie nach der alten Fassung. (Das Fenster endet
+    spätestens im April 2027.) -/
+theorem stichtag_2026_unberuehrt (l : LesartZ3) (k : Kategorie) (s : Monat) (t : Tag)
+    (hs : s.jahr ≤ 2026) (hm : s.monat ≤ 12) :
+    fristgerechtAmTag l k s t = fristgerecht .bis18Mai2027 k (t.index - s.index) := by
+  rw [Bool.eq_iff_iff]
+  cases l <;> cases k <;> simp only [fristgerechtAmTag] <;> repeat' split
+  all_goals try simp only [Bool.or_eq_true, Bool.and_eq_true, fristgerecht_iff, decide_eq_true_iff,
+    Tag.vorNovelle] at *
+  all_goals try simp only [fenster, Tag.index, Monat.index, iff_self, not_true_eq_false, false_iff,
+    iff_false, true_iff, not_false_eq_true, false_and, true_and] at *
+  all_goals omega
+
+set_option linter.unusedSimpArgs false in
+/-- Befund: Die Lesarten des § 132 Abs 37 Z 3 Satz 1 unterscheiden sich nur bei Stichtag Juli 2027,
+    für Fahrzeuge nach Z 3 bis 5, an den Tagen vom 19. bis zum Ende des Mai 2027 (zwei Monate vor dem
+    Stichtag: nach alter Fassung zu früh, nach neuer nicht), für jede Kategorie, jeden Stichtag und
+    jeden Tag. -/
+theorem lesarten_nur_juli (k : Kategorie) (s : Monat) (t : Tag) :
+    fristgerechtAmTag .ersetzend k s t ≠ fristgerechtAmTag .zusaetzlich k s t ↔
+      (k = .z3PkwMotorrad ∨ k = .z4Historisch ∨ k = .z5LandwirtschaftlicherAnhaenger) ∧
+      s.jahr = 2027 ∧ s.monat = 7 ∧ t.jahr = 2027 ∧ t.monat = 5 ∧ 19 ≤ t.tag := by
+  rw [ne_eq, Bool.eq_iff_iff]
+  cases k <;> simp only [fristgerechtAmTag, reduceCtorEq, or_false, or_true, true_and] <;>
+    repeat' split
+  all_goals try simp only [Bool.or_eq_true, Bool.and_eq_true, fristgerecht_iff, decide_eq_true_iff,
+    Tag.vorNovelle] at *
+  all_goals try simp only [fenster, Tag.index, Monat.index, iff_self, not_true_eq_false, false_iff,
+    iff_false, true_iff, not_false_eq_true, false_and, true_and] at *
+  all_goals omega
+
+/-- Nicht-Leerheit und die offene Stelle: Pkw mit Stichtag Juli 2027, Begutachtung am 20. Mai 2027.
+    Ersetzen die alten Fristen die neuen, ist das zu früh; gelten sie daneben, ist es fristgerecht. Das
+    Modell sagt `offen`. Am 1. Juni ja, am 18. Mai nein (noch alte Fassung, zwei Monate vorher). -/
+theorem juli_2027_offen :
+    fristgerechtAmTag .ersetzend .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 5, 20⟩ = false ∧
+    fristgerechtAmTag .zusaetzlich .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 5, 20⟩ = true ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 5, 20⟩ = .offen ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 5, 18⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 7⟩ ⟨2027, 12, 1⟩ = .nein := by
+  decide
+
+/-- Befund: Stichtag August bis Oktober 2027: bis 30. November 2027 noch, ab 1. Dezember nicht mehr.
+    Gegenüber der alten Fassung (bis zum Ablauf des vierten Monats danach, `fristgerecht` mit 4) fehlen
+    damit beim Stichtag August der Dezember, beim Stichtag Oktober Dezember bis Februar (1. Februar 2028:
+    nein). Frühestens ab 19. Mai 2027 (davor gilt die alte Fassung mit nur einem Monat vorher). Die
+    Verlängerung gilt nach dem Wortlaut („Fahrzeuge“) auch für Fahrzeuge nach Z 1 (Lkw). -/
+theorem august_bis_oktober_2027 :
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 8⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 8⟩ ⟨2027, 12, 1⟩ = .nein ∧
+    fristgerecht .bis18Mai2027 .z3PkwMotorrad 4 = true ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2027, 12, 1⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2028, 2, 1⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 8⟩ ⟨2027, 5, 18⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 8⟩ ⟨2027, 5, 19⟩ = .ja ∧
+    fristgerecht2027 .z1Kraftfahrzeug ⟨2027, 9⟩ ⟨2027, 11, 30⟩ = .ja := by
+  decide
+
+/-- Befund: Stichtag November 2027: keine Verlängerung mehr; im November noch, im Dezember nicht. Das
+    Fenster beginnt vier Monate vorher (Juli ja, Juni nein). -/
+theorem november_2027 :
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 11, 30⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 12, 1⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 7, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 6, 30⟩ = .nein := by
   decide
 
 end AustrianLawLean.KFG.Begutachtung
