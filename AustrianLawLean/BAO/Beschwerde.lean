@@ -259,8 +259,8 @@ theorem monat_mind_vier_wochen (beginn : Tag) :
 
 /-- Befund: Für jeden Bescheid (Bekanntgabe am Tag `beginn`) und jeden Kalender der freien Tage endet die
     Beschwerdefrist der BAO (ein Monat, § 245 Abs 1) nicht vor der des VwGVG (vier Wochen, § 7 Abs 4), beide
-    ohne Hemmung und nach der Verschiebung wegen Samstag, Sonntag oder Feiertag (§ 108 Abs 3 BAO, § 33 Abs 2
-    AVG). Grund: Ein Monat hat mindestens 28 Tage (`monat_mind_vier_wochen`), und die Verschiebung ist monoton
+    ohne Hemmung und nach der Verschiebung, wenn das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag,
+    Karfreitag oder 24. Dezember fällt (§ 108 Abs 3 BAO, § 33 Abs 2 AVG). Grund: Ein Monat hat mindestens 28 Tage (`monat_mind_vier_wochen`), und die Verschiebung ist monoton
     (`AVG.Fristen.verschiebe_mono`). -/
 theorem bao_frist_nie_kuerzer_als_vwgvg (k : Kalender) (beginn : Tag) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid beginn ≤ monatsfristEnde k beginn := by
@@ -270,10 +270,11 @@ theorem bao_frist_nie_kuerzer_als_vwgvg (k : Kalender) (beginn : Tag) :
 
 /-- Genau 28 Tage: Bei Bekanntgabe am Dienstag, 31. Jänner 2023, endet die Monatsfrist rechnerisch am Dienstag,
     28. Februar 2023, am selben Tag wie vier Wochen; die Untergrenze von `monat_mind_vier_wochen` wird erreicht.
-    Bei Bekanntgabe am 15. Jänner 2026 liegen 31 Tage dazwischen. -/
+    Bei Bekanntgabe am Freitag, 16. Jänner 2026, liegen rechnerisch 31 Tage dazwischen (Ende Montag,
+    16. Februar 2026). -/
 theorem monat_vier_wochen_grenze :
     rohEnde (.monate 1) (Datum.ofTag (tagNr 2023 1 31)) = tagNr 2023 1 31 + 28 ∧
-    rohEnde (.monate 1) (Datum.ofTag (tagNr 2026 1 15)) = tagNr 2026 1 15 + 31 := by
+    rohEnde (.monate 1) (Datum.ofTag (tagNr 2026 1 16)) = tagNr 2026 1 16 + 31 := by
   decide
 
 /-- Beispiel zum Vergleich BAO und VwGVG: Zustellung Donnerstag 3. Dezember 2026. Nach der BAO endet
