@@ -55,7 +55,10 @@ theorem befristungsabschlag_nur_bei_wirksamer_befristung :
     viele Klauseln sind zu beanstanden?
     **Antwort:** Im Beispielformular (`beispielVertrag`) meldet der Prüfer vierzehn Befunde aus zwölf der
     fünfzehn Klauseln, darunter den zu hohen Zins (§ 16 Abs 8 MRG), die zu kurze Befristung und die
-    verbotene Ablöse. Der zulässige Mustervertrag (`musterVertrag`) hat keinen Befund. -/
+    verbotene Ablöse. Angenommen (Wertungen des Prüfers im Beispielformular): Klausel 14 ist intransparent
+    (§ 6 Abs 3 KSchG, `intransparent := .ja`) und die starre Ausmalpflicht benachteiligt gröblich (§ 879 Abs 3
+    ABGB, `ausmalenGroeblich := .ja`). Der zulässige Mustervertrag (`musterVertrag`, unter der Annahme
+    `intransparent := .nein`) hat keinen Befund. -/
 theorem formular_vierzehn_befunde :
     (befunde beispielVertrag).length = 14 ∧ befunde musterVertrag = [] := by
   decide
@@ -87,7 +90,7 @@ theorem einzelpruefungen_nichts_uebersehen :
     maengel { musterVertrag with zins := zinsAltbauWien 65000 } = [.hauptmietzinsUeberHoechstzins] ∧
     maengel { musterVertrag with thermeAufMieter := true, vertragserrichtungCent := 30000,
                                  ausmalen := .pauschalBeiRueckgabe,
-                                 wertungen := { ausmalenGroeblich := .ja } } =
+                                 wertungen := { musterVertrag.wertungen with ausmalenGroeblich := .ja } } =
       [.thermeUeberwaelzung, .vertragserrichtungskosten, .ausmalpflichtNichtig] := by
   decide
 
