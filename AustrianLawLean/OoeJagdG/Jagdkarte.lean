@@ -103,6 +103,14 @@ Rechtsprechung zum Oö. Jagdgesetz 2024 und wird hier nicht übertragen.
   Strafregister nur nicht ausstellen darf und die Bezirksverwaltungsbehörde dann nach § 32 Abs 4 (keine Ausstellung binnen vier
   Wochen) über die Verlässlichkeit nach § 33 Abs 5 entscheidet. Das ist eine **Lesart**, die das Modell nicht abbildet:
   `ausstellbar` meint die Ausstellung durch die Landesjägermeisterin bzw. den Landesjägermeister.
+* **Abgefragt (Issue #72, Stand 9. 12. 2026), ohne Treffer:** RIS Judikatur Landesverwaltungsgerichte (Volltext „Jagdgesetz Jagdkarte“,
+  „Oö. Jagdgesetz §33“, Norm „JagdG OÖ 2024“; einziger oberösterreichischer Treffer LVwG-552823/3/KLe/HK vom 22. 2. 2024 betrifft
+  § 48 Abs 3 Oö. Jagdgesetz und nicht die Jagdkarte), VwGH (Volltext „Jagdkarte Verlässlichkeit Oö. Jagdgesetz“, „Jagdkarte
+  Strafregisterbescheinigung“, Norm „JagdG OÖ 1964 §37 Abs 3“: 0 Treffer; zu § 37 Abs 1 lit a nur der Rechtssatz 97/03/0341 vom
+  20. 5. 1998 ohne Aussage zum Strafregister). Die Beilagen des Oö. Landtags liegen auf einem hier nicht erreichbaren Host.
+  Beispiel im Modell: `getilgte_verurteilung_beispiel` (getilgt: Strafregister leer, ausstellbar) und
+  `nicht_getilgte_verurteilung_beispiel` (nicht getilgt, nach § 33 Abs 5 verlässlich, nicht ausstellbar durch die Landesjägermeisterin
+  bzw. den Landesjägermeister, aber ohne Verweigerungsgrund nach § 33 Abs 3).
 * **Jagdgastkarte vier Wochen (`gastkarte_28_tage`):** Die Gastkarte gilt vier Wochen, also 28 Tage (§ 31 Abs 3). Das ist mehr als die
   längste niederösterreichische Karte (14 Tage; siehe `Jagd.laengsteGastkarteTage`) und länger als die Gastfischerkarte desselben
   Landes (drei Wochen).
@@ -291,6 +299,21 @@ theorem sonstige_verurteilung_nur_bei_zweifel (b : Bewerber) (st : Datum) (h : b
 theorem strafregister_sperrt_trotz_abs5 :
     gruende { beispiel with sonstigeVerurteilung := true, strafregisterLeer := false } stichtag = [] ∧
     ausstellbar { beispiel with sonstigeVerurteilung := true, strafregisterLeer := false } stichtag = false := by
+  decide
+
+/-- Beispiel (Issue #72): Eine getilgte Verurteilung erscheint nicht im Strafregister im Sinn von § 83 Abs 1 Z 6 (`strafregisterLeer`);
+    die Jagdkarte ist ausstellbar. Eine nicht getilgte, nach § 33 Abs 5 unbedenkliche sonstige Verurteilung ist kein Verweigerungsgrund
+    (`gruende` leer, `voraussetzungen` erfüllt), sperrt aber die Ausstellung nach § 32 Abs 3; ist die Verlässlichkeit zweifelhaft,
+    liegt zusätzlich Z 4 vor. -/
+theorem getilgte_verurteilung_beispiel :
+    ausstellbar { beispiel with sonstigeVerurteilung := true, strafregisterLeer := true, verlaesslich := true } stichtag = true := by
+  decide
+
+theorem nicht_getilgte_verurteilung_beispiel :
+    voraussetzungen { beispiel with sonstigeVerurteilung := true, strafregisterLeer := false } stichtag = true ∧
+    ausstellbar { beispiel with sonstigeVerurteilung := true, strafregisterLeer := false } stichtag = false ∧
+    gruende { beispiel with sonstigeVerurteilung := true, strafregisterLeer := false, verlaesslich := false } stichtag
+      = [Grund.z4] := by
   decide
 
 /-- Beispiele für die Gastkarte: Dauer, Begleitung. -/
