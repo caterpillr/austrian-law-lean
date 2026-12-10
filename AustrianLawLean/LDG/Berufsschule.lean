@@ -49,6 +49,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LDG 1984 §52" --gericht Vwgh --text` (11 Treffer, die ersten zehn gelesen); zu § 53 ergab die Abfrage `"LDG 1984 §53"` keinen Treffer (0).
+Abgefragt (Issue #277, Stand 10. 12. 2026): VwGH 2003/12/0066 im Entscheidungstext ganz gelesen (Rechtslage damals Abs 7 und 8; die Schülerzahl und eine Rundung sind nicht Gegenstand, nur die Lehrverpflichtung eines Leiters, die auf 0
+vermindert ist, und der „Überhang“ an Absetzstunden); VwGH 85/12/0082 (27. 1. 1986, Rechtssätze zu § 52 Abs 3, 7 und 8 LDG, Parallelnorm BLVG § 9 und § 10): keine Aussage zur Rundung; Volltextsuche der OGD-API in der VwGH-Judikatur mit den Suchworten
+„Berufsschule Schüler Abzugsstunden angefangene“ und „Berufsschulleiter Lehrverpflichtung Schülerzahl je 28 Schüler“: keine Treffer (0). § 3 BLVG (Leiter von Bundesschulen nach Dienstzulagengruppen, nicht nach Schülerzahl) ist keine Parallelnorm zu Abs 10.
+**Materialien (Issue #277, teilweise):** ErläutRV 405 BlgNR XXVIII. GP (https://www.parlament.gv.at/dokument/XXVIII/I/405/fnameorig_1740943.html; sie enthält Art 4 Z 6 bis 8 zu § 52 Abs 11 und 15 und § 123 Abs 105 LDG 1984, also die Fassung nach BGBl. I Nr. 22/2026;
+die Zuordnung folgt aus diesem Inhalt, nicht aus einem Vermerk der Kundmachung). Zu § 52 Abs 11: „Ab 46 Abzugsstunden soll die Schulleitung insgesamt vier Landeslehrpersonen betrauen können: eine mit der Stellvertretung und höchstens drei weitere
+mit der Unterstützung in Verwaltungsaufgaben.“ Davor: „Zusätzlich kann die Schulleitung eine weitere Landeslehrperson mit der verwaltungsmäßigen Unterstützung betrauen.“ Zur Verteilung: „Die Anzahl der Abzugsstunden, die von der Schulleitung auf
+die betrauten Landeslehrpersonen verteilt werden können, ergibt sich aus der tatsächlichen Anzahl an Abzugsstunden minus die 23 Abzugsstunden für die volle Freistellung der Schulleitung. Errechnet sich an einer Berufsschule beispielsweise ein
+Gesamtausmaß von 40 Abzugsstunden, so stehen 17 Abzugsstunden zur Verteilung […] zur Verfügung.“ Das stützt die Lesart zu `LDG.Berufsschule.weitereUnterstuetzung` (eine weitere ab 30, bis zu drei ab 46) und `LDG.Berufsschule.stellvertretungMinimum`
+(40 Abzugsstunden: 17 zu verteilen, die Stellvertretung behält mindestens 6 von 23). Materialien binden nicht; zur Rundung bei „je 28 Schüler“ und zu den „Anspruchsberechtigungen“ (Abs 3) sagen sie nichts.
 * **VwGH 2003/12/0066 (ECLI:AT:VWGH:2004:2003120066.X02):** „Eine Stellvertretung setzt nämlich nach § 52 Abs. 8 LDG 1984 voraus, dass der normalen Lehrverpflichtung von 23 Wochenstunden im Hinblick auf die Schülerzahl
   mehr als (fiktive) 29 Absetzstunden gegenüberstehen.“ Der Rechtssatz zitiert die Rechtslage von 2004 (damals Abs 8, heute Abs 11 mit demselben Inhalt); das Modell nimmt die Zahl 29 aus dem heutigen Text
   (`LDG.Berufsschule.stellvertretungNoetig`). Daraus folgt dort weiter: „dass das LDG 1984 einen Überhang an (fiktiven) Lehrverpflichtungsstunden kennt, für den keine Mehrdienstleistungsvergütung zusteht“.
@@ -72,8 +81,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §52" --gericht Vwgh --text` (11 Treffer,
 * Rechnet in Hundertstel Wochenstunden (24,25 Wochenstunden: 2425), damit die Bruchteile exakt bleiben.
 * Abs 3 Z 1 und 2: Die Zahl der „Anspruchsberechtigungen“ ist im Gesetz nicht erklärt; das Modell nimmt sie als Angabe des Aufrufers je Fachgruppe und mindert um 1 (bei 1 bis 4) beziehungsweise 2 (bei mehr als vier) Wochenstunden je
   Fachgruppe; die Gesamtminderung ist höchstens vier. Ob die „eine Wochenstunde“ je Anspruchsberechtigung oder insgesamt gemeint ist, sagt der Text nicht. **Lesart, Issue-Kandidat.**
-* „Für je 28 Schüler“ (Abs 10): Das Modell zählt volle Gruppen (Abrundung); der Text sagt nicht, ob angefangene Gruppen zählen. **Lesart, Issue-Kandidat.** Die Schülerzahlen der Werkstätten- und Laboratoriumsschüler werden getrennt geführt.
-* „eine weitere, ab 46 Abzugsstunden […] bis zu drei weitere Landeslehrpersonen“ (Abs 11 Satz 3): Das Modell nimmt als höchste Zahl weiterer Personen 1 bei 30 bis 45 Abzugsstunden und 3 ab 46, jeweils zusätzlich zur Stellvertretung. **Lesart.**
+* „Für je 28 Schüler“ (Abs 10): Das Modell zählt volle Gruppen (Abrundung); der Text sagt nicht, ob angefangene Gruppen zählen. **Lesart, Issue #277 (offen):** weder im VwGH noch in den Materialien gefunden. Die Schülerzahlen der Werkstätten- und Laboratoriumsschüler werden getrennt geführt.
+* „eine weitere, ab 46 Abzugsstunden […] bis zu drei weitere Landeslehrpersonen“ (Abs 11 Satz 3): Das Modell nimmt als höchste Zahl weiterer Personen 1 bei 30 bis 45 Abzugsstunden und 3 ab 46, jeweils zusätzlich zur Stellvertretung. **Lesart; Issue #277, teilweise:** Die ErläutRV (siehe oben) bestätigen diese Staffelung, sind aber nicht bindend.
 * Abs 18 (Mischverwendung) verlangt eine Umrechnung im Verhältnis der Lehrverpflichtungen; das Modell prüft das ohne Rundung mit ganzzahligen Hundertstel-Wochenstunden (`erfuellt`). Die Schwelle 12,66 ergibt sich aus dieser Auflösung der Eingabe
   (exakt 12,6522 …); der Text nennt keine Rundung. **Lesart.**
 * Der Stichtag der Schülerzahl (Abs 12) ist der 31. Dezember vor dem Schuljahresbeginn (Kalenderjahr des Schuljahresbeginns minus 1).
@@ -263,6 +272,23 @@ theorem stellvertretung_minimum_hoechstens_23 (abzug : Nat) :
     stellvertretungMinimum abzug ≤ 23 ∧ (23 ≤ abzug → leiterLehrverpflichtung abzug = 0) := by
   unfold stellvertretungMinimum leiterLehrverpflichtung
   omega
+
+/-- Issue #277, Beispiel: Die Abzugsstunden an den Schwellen des Abs 11 bei Schülerzahlen knapp unter und über den Vielfachen von 28 (volle Gruppen): 811 Schüler ergeben 28 Abzugsstunden, 812 ergeben 29, 840 ergeben 30; 1259 ergeben 44, 1260 ergeben 45, 1288 ergeben 46.
+    Mit Werkstättenschülern (je 20): 19 Schüler 0, 20 Schüler 1, 39 Schüler 1 (angefangene Gruppe zählt im Modell nicht). Die Abrundung ist Lesart (Issue #277); das Modell kennt keine zweite Lesart (aufrunden). -/
+theorem abzug_schwellen_beispiel :
+    abzugsstunden 811 0 = 28 ∧ abzugsstunden 812 0 = 29 ∧ abzugsstunden 840 0 = 30 ∧
+    abzugsstunden 1259 0 = 44 ∧ abzugsstunden 1260 0 = 45 ∧ abzugsstunden 1288 0 = 46 ∧
+    abzugsstunden 0 39 = 1 ∧ abzugsstunden 28 20 = 2 := by
+  decide
+
+/-- Issue #277, Beispiel: Aus den Schülerzahlen folgen die Folgen des Abs 11 an den Abzugsstunden 29, 30, 45, 46: bei 812 Schülern (29) keine Stellvertretung und keine weitere Person; bei 840 (30) Stellvertretung mit mindestens 16 Wochenstunden und eine weitere Person; bei 1260 (45) eine weitere Person; bei 1288 (46) bis zu drei.
+    Materialien (ErläutRV 405 BlgNR XXVIII. GP): 40 Abzugsstunden ergeben 17 zu verteilende Abzugsstunden, die Stellvertretung behält mindestens 6 von 23 Wochenstunden. -/
+theorem abs11_beispiel_schuelerzahlen :
+    stellvertretungNoetig (abzugsstunden 812 0) = false ∧ weitereUnterstuetzung (abzugsstunden 812 0) = 0 ∧
+    stellvertretungNoetig (abzugsstunden 840 0) = true ∧ stellvertretungMinimum (abzugsstunden 840 0) = 16 ∧ weitereUnterstuetzung (abzugsstunden 840 0) = 1 ∧
+    weitereUnterstuetzung (abzugsstunden 1260 0) = 1 ∧ weitereUnterstuetzung (abzugsstunden 1288 0) = 3 ∧
+    stellvertretungMinimum 40 = 23 - 17 := by
+  decide
 
 /-- § 52 Abs 13: Kann die Dienstbehörde einen Leiter bei erhöhten Verwaltungsaufgaben von der regelmäßigen Unterrichtserteilung freistellen? Nur wenn seine Lehrverpflichtung nach Abs 10 weniger als zwölf Wochenstunden beträgt
     (Ermessen: `erhoehteVerwaltungsaufgaben` ist Wertung). -/
