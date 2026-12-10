@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Diversion
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Festnahme und Untersuchungshaft (§§ 170, 173, 174, 175 StPO)
@@ -111,6 +112,17 @@ Aufrufers; das Modell wertet sie nicht. (2) Freiheitsstrafen in Monaten (aus
 (3) Haftfristen sind Tage oder Monate; ein Monat wird mit mindestens 28 und höchstens 31 Tagen
 gerechnet.
 
+## Wertung Verhältnismäßigkeit (AP 177)
+
+Die Verhältnismäßigkeit (§ 170 Abs 3 und § 173 Abs 1 Satz 3: nicht außer Verhältnis) ist in beiden Lagen (`Festnahmelage`,
+`Haftlage`) seit AP 177 eine `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`; die Voreinstellung ist
+`offen`. Die Ergebnisse haben dafür je einen eigenen Ausgang: `FestnahmeErgebnis.verhaeltnismaessigkeitOffen` und
+`UhaftErgebnis.verhaeltnismaessigkeitOffen` (alle anderen Erfordernisse liegen vor, soweit sie angegeben sind: Die übrigen Erfordernisse
+sind noch `Bool` mit Voreinstellung, etwa `dringenderTatverdacht := true`; nur diese Wertung fehlt). Fehlt ein anderes
+Erfordernis, steht die Unzulässigkeit schon bei offener Wertung fest und bleibt bei jeder Entscheidung bestehen
+(`festnahme_offen_unzulaessig_bleibt`, `uhaft_offen_unzulaessig_bleibt`). Die übrigen Wertungen (`dringenderTatverdacht`,
+Fluchtgefahr usw.) bleiben `Bool` (Voreinstellung `true` bei `dringenderTatverdacht` ist ein weiterer Kandidat).
+
 ## Nicht modelliert
 
 * Die vier Tatbegehungs-Haftgründe des § 173 Abs 2 Z 3 lit a bis d im Einzelnen, Abs 3 Satz 2 und 3.
@@ -153,8 +165,9 @@ structure Festnahmelage where
   /-- § 170 Abs 2: Auf Grund bestimmter Tatsachen ist anzunehmen, dass alle Haftgründe der Z 2 bis 4
       auszuschließen sind. -/
   haftgruendeAusgeschlossen : Bool := false
-  /-- § 170 Abs 3: Festnahme und Anhaltung stehen nicht außer Verhältnis (Wertung, Parameter). -/
-  verhaeltnismaessig : Bool := true
+  /-- § 170 Abs 3: Festnahme und Anhaltung stehen nicht außer Verhältnis (Wertung, Parameter; seit AP 177 `Wertung`, Voreinstellung
+      `offen`, früher `Bool := true`). -/
+  verhaeltnismaessig : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Ausgang der Prüfung nach § 170 StPO. -/
@@ -167,6 +180,9 @@ inductive FestnahmeErgebnis where
   | zulaessig
   /-- Abs 2: Die Festnahme muss angeordnet werden. -/
   | anzuordnen
+  /-- Ein Festnahmegrund liegt vor (Abs 1 oder 2), aber die Wertung der Verhältnismäßigkeit (Abs 3) ist nicht entschieden (AP 177):
+      Weder zulässig noch unzulässig. -/
+  | verhaeltnismaessigkeitOffen
   deriving DecidableEq, Repr
 
 /-- § 170 Abs 1 Z 1 bis 4: Liegt einer der Festnahmegründe vor? Z 4 verlangt eine mit mehr als sechs
@@ -174,19 +190,43 @@ inductive FestnahmeErgebnis where
 def festnahmegrund (l : Festnahmelage) : Bool :=
   l.frischeTat || l.fluchtgefahr || l.verdunkelung || (hoechstmassUeber l.drohung 6 && l.tatbegehung)
 
-/-- § 170 Abs 1 bis 3 StPO. Abs 3 geht vor; Abs 2 verlangt die Anordnung bei Verbrechen mit mindestens
-    zehnjähriger Freiheitsstrafe, wenn nicht alle Haftgründe auszuschließen sind. -/
-def festnahme (l : Festnahmelage) : FestnahmeErgebnis :=
-  if !l.verhaeltnismaessig then .unverhaeltnismaessig
-  else if mindestmassAb l.drohung 120 && !l.haftgruendeAusgeschlossen then .anzuordnen
+/-- § 170 Abs 1 und 2 StPO ohne den Maßstab des Abs 3: Abs 2 verlangt die Anordnung bei Verbrechen mit mindestens zehnjähriger
+    Freiheitsstrafe, wenn nicht alle Haftgründe auszuschließen sind. Ergebnis `anzuordnen`, `zulaessig` oder `keinGrund`. -/
+def festnahmeOhneVerhaeltnis (l : Festnahmelage) : FestnahmeErgebnis :=
+  if mindestmassAb l.drohung 120 && !l.haftgruendeAusgeschlossen then .anzuordnen
   else if festnahmegrund l then .zulaessig
   else .keinGrund
 
+/-- § 170 Abs 1 bis 3 StPO. Abs 3 geht vor (`nein`: `unverhaeltnismaessig`). Bei `ja` gilt `festnahmeOhneVerhaeltnis`. Ist die
+    Verhältnismäßigkeit `offen` (nicht entschieden), liefert die Prüfung `verhaeltnismaessigkeitOffen`, wenn ein Festnahmegrund
+    vorliegt oder die Anordnung geboten wäre; ohne Grund `keinGrund` (die Festnahme ist dann bei keiner Entscheidung der Wertung
+    zulässig). -/
+def festnahme (l : Festnahmelage) : FestnahmeErgebnis :=
+  match l.verhaeltnismaessig with
+  | .nein => .unverhaeltnismaessig
+  | .ja => festnahmeOhneVerhaeltnis l
+  | .offen =>
+    if festnahmeOhneVerhaeltnis l = .keinGrund then .keinGrund else .verhaeltnismaessigkeitOffen
+
 /-- Befund (§ 170 Abs 3): Außer Verhältnis ist die Festnahme nie zulässig oder anzuordnen. -/
-theorem unverhaeltnismaessig_keine_festnahme (l : Festnahmelage) (h : l.verhaeltnismaessig = false) :
+theorem unverhaeltnismaessig_keine_festnahme (l : Festnahmelage) (h : l.verhaeltnismaessig = .nein) :
     festnahme l = .unverhaeltnismaessig := by
   unfold festnahme
   simp [h]
+
+/-- **Satz (offene Wertung, Festnahme, AP 177):** Liegt bei offener Verhältnismäßigkeit kein Festnahmegrund vor (`keinGrund`), ist die
+    Festnahme bei jeder Entscheidung der Wertung unzulässig: `keinGrund` bei `ja` oder `offen`, `unverhaeltnismaessig` bei `nein`. Die
+    Wertung muss dann nicht entschieden werden. -/
+theorem festnahme_offen_unzulaessig_bleibt (l : Festnahmelage) (w : Grundlagen.Wertung.Wertung)
+    (h : l.verhaeltnismaessig = .offen) (hk : festnahme l = .keinGrund) :
+    festnahme { l with verhaeltnismaessig := w } = .keinGrund ∨
+      festnahme { l with verhaeltnismaessig := w } = .unverhaeltnismaessig := by
+  have hk' : festnahmeOhneVerhaeltnis l = .keinGrund := by
+    by_cases hc : festnahmeOhneVerhaeltnis l = .keinGrund
+    · exact hc
+    · simp [festnahme, h, hc] at hk
+  have e : festnahmeOhneVerhaeltnis { l with verhaeltnismaessig := w } = festnahmeOhneVerhaeltnis l := rfl
+  cases w <;> simp [festnahme, e, hk']
 
 /-- Befund (§ 170 Abs 1 Z 4): Bei einem Höchstmaß bis sechs Monate trägt die Tatbegehungsgefahr allein
     keine Festnahme. -/
@@ -199,18 +239,35 @@ theorem festnahme_z4_braucht_mehr_als_6_monate (l : Festnahmelage)
 /-- Nicht-Leerheit: Jeder Ausgang kommt vor. Raub (§ 142 StGB, 1 bis 10 Jahre) hat ein Mindestmaß
     unter zehn Jahren, ein Verbrechen mit zehn bis zwanzig Jahren dagegen ist anzuordnen. -/
 theorem beispiele_festnahme :
-    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true, verhaeltnismaessig := false }
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true, verhaeltnismaessig := .nein }
       = .unverhaeltnismaessig ∧
-    festnahme { drohung := .freiheitsstrafeMonate 0 12 } = .keinGrund ∧
-    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true } = .zulaessig ∧
-    festnahme { drohung := .freiheitsstrafeMonate 12 120, haftgruendeAusgeschlossen := true } = .keinGrund ∧
-    festnahme { drohung := .freiheitsstrafeMonate 12 120 } = .keinGrund ∧
-    festnahme { drohung := .freiheitsstrafeMonate 120 240 } = .anzuordnen ∧
-    festnahme { drohung := .lebenslang } = .anzuordnen ∧
-    festnahme { drohung := .lebenslang, haftgruendeAusgeschlossen := true } = .keinGrund ∧
-    festnahme { drohung := .freiheitsstrafeMonate 0 7, tatbegehung := true } = .zulaessig ∧
-    festnahme { drohung := .freiheitsstrafeMonate 0 6, tatbegehung := true } = .keinGrund := by
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, verhaeltnismaessig := .ja } = .keinGrund ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    festnahme { drohung := .freiheitsstrafeMonate 12 120, haftgruendeAusgeschlossen := true, verhaeltnismaessig := .ja } = .keinGrund ∧
+    festnahme { drohung := .freiheitsstrafeMonate 12 120, verhaeltnismaessig := .ja } = .keinGrund ∧
+    festnahme { drohung := .freiheitsstrafeMonate 120 240, verhaeltnismaessig := .ja } = .anzuordnen ∧
+    festnahme { drohung := .lebenslang, verhaeltnismaessig := .ja } = .anzuordnen ∧
+    festnahme { drohung := .lebenslang, haftgruendeAusgeschlossen := true, verhaeltnismaessig := .ja } = .keinGrund ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 7, tatbegehung := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 6, tatbegehung := true, verhaeltnismaessig := .ja } = .keinGrund := by
   decide
+
+/-- **Beispiel (offene Wertung, Festnahme, AP 177):** Auf frischer Tat betreten, die Verhältnismäßigkeit nicht entschieden: Das Ergebnis
+    ist `verhaeltnismaessigkeitOffen` (mit `ja` zulässig, mit `nein` unverhältnismäßig). Fehlt der Festnahmegrund, steht die
+    Unzulässigkeit schon fest: `keinGrund`, und bei jeder Entscheidung `keinGrund` oder `unverhaeltnismaessig`
+    (`festnahme_offen_unzulaessig_bleibt`). -/
+theorem festnahme_offen_beispiele :
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true } = .verhaeltnismaessigkeitOffen ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, frischeTat := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    festnahme { drohung := .freiheitsstrafeMonate 120 240 } = .verhaeltnismaessigkeitOffen ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 12 } = .keinGrund ∧
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, verhaeltnismaessig := .nein } = .unverhaeltnismaessig := by
+  decide
+
+/-- Der Satz `festnahme_offen_unzulaessig_bleibt` angewendet (Nicht-Leerheit der Annahmen). -/
+example : festnahme { drohung := .freiheitsstrafeMonate 0 12, verhaeltnismaessig := .ja } = .keinGrund ∨
+    festnahme { drohung := .freiheitsstrafeMonate 0 12, verhaeltnismaessig := .ja } = .unverhaeltnismaessig :=
+  festnahme_offen_unzulaessig_bleibt { drohung := .freiheitsstrafeMonate 0 12 } .ja rfl (by decide)
 
 /-! ## § 173: Untersuchungshaft -/
 
@@ -244,8 +301,8 @@ structure Haftlage where
   /-- § 173 Abs 3 Satz 1: bereits Vorbereitungen zur Flucht getroffen. -/
   fluchtvorbereitungen : Bool := false
   /-- § 173 Abs 1 Satz 3: nicht außer Verhältnis zur Bedeutung der Sache oder zur zu erwartenden
-      Strafe (Wertung, Parameter). -/
-  verhaeltnismaessig : Bool := true
+      Strafe (Wertung, Parameter; seit AP 177 `Wertung`, Voreinstellung `offen`, früher `Bool := true`). -/
+  verhaeltnismaessig : Grundlagen.Wertung.Wertung := .offen
   /-- § 173 Abs 1 Satz 3 und Abs 5: Der Zweck ist durch gelindere Mittel erreichbar (Wertung). -/
   gelindereMittelGenuegen : Bool := false
   /-- § 173 Abs 4: Haftzwecke sind auch durch Strafhaft oder Haft anderer Art erreichbar. -/
@@ -286,18 +343,25 @@ inductive Hindernis where
 inductive UhaftErgebnis where
   | zulaessig
   | unzulaessig (grund : Hindernis)
+  /-- Alle Erfordernisse liegen vor und kein gelinderes Mittel oder keine andere Haft steht entgegen, aber die Wertung der
+      Verhältnismäßigkeit ist nicht entschieden (AP 177): weder zulässig noch unzulässig. -/
+  | verhaeltnismaessigkeitOffen
   deriving DecidableEq, Repr
 
 /-- § 173 Abs 1 und 4 StPO: Verhängung und Fortsetzung sind nur zulässig, wenn alle Voraussetzungen
-    zugleich vorliegen; gemeldet wird das erste fehlende Erfordernis in der Reihenfolge des Gesetzes. -/
+    zugleich vorliegen; gemeldet wird das erste fehlende Erfordernis in der Reihenfolge des Gesetzes. Die Verhältnismäßigkeit ist
+    seit AP 177 eine `Wertung`: `nein` meldet `unverhaeltnismaessig` an der Stelle des Gesetzes; bei `offen` entscheiden zuerst
+    die übrigen Erfordernisse (gelindere Mittel, andere Haft), und nur wenn sonst alles vorliegt, ist das Ergebnis
+    `verhaeltnismaessigkeitOffen`. -/
 def pruefeUhaft (l : Haftlage) : UhaftErgebnis :=
   if !l.antrag then .unzulaessig .keinAntrag
   else if !l.dringenderTatverdacht then .unzulaessig .keinDringenderTatverdacht
   else if !(l.vernommen || l.vernehmungUnmoeglich) then .unzulaessig .nichtVernommen
   else if !haftgrund l then .unzulaessig .keinHaftgrund
-  else if !l.verhaeltnismaessig then .unzulaessig .unverhaeltnismaessig
+  else if l.verhaeltnismaessig = .nein then .unzulaessig .unverhaeltnismaessig
   else if l.gelindereMittelGenuegen then .unzulaessig .gelindereMittel
   else if l.andereHaftGenuegt then .unzulaessig .andereHaft
+  else if l.verhaeltnismaessig = .offen then .verhaeltnismaessigkeitOffen
   else .zulaessig
 
 /-- Befund (§ 173 Abs 1): Ohne Antrag der Staatsanwaltschaft ist die Untersuchungshaft nie zulässig. -/
@@ -312,12 +376,50 @@ theorem uhaft_zulaessig_iff (l : Haftlage) :
     pruefeUhaft l = .zulaessig ↔
       (l.antrag = true ∧ l.dringenderTatverdacht = true ∧
         (l.vernommen = true ∨ l.vernehmungUnmoeglich = true) ∧ haftgrund l = true ∧
-        l.verhaeltnismaessig = true ∧ l.gelindereMittelGenuegen = false ∧
+        l.verhaeltnismaessig = .ja ∧ l.gelindereMittelGenuegen = false ∧
         l.andereHaftGenuegt = false) := by
   unfold pruefeUhaft
   cases l.antrag <;> cases l.dringenderTatverdacht <;> cases l.vernommen <;>
     cases l.vernehmungUnmoeglich <;> cases haftgrund l <;> cases l.verhaeltnismaessig <;>
     cases l.gelindereMittelGenuegen <;> cases l.andereHaftGenuegt <;> simp
+
+/-- Die Erfordernisse der Untersuchungshaft ohne die Verhältnismäßigkeit (Antrag, dringender Tatverdacht, Vernehmung, Haftgrund, kein
+    gelinderes Mittel, keine andere Haft genügt). -/
+def uhaftErfordernisseOhneVerhaeltnis (l : Haftlage) : Prop :=
+  l.antrag = true ∧ l.dringenderTatverdacht = true ∧ (l.vernommen = true ∨ l.vernehmungUnmoeglich = true) ∧
+    haftgrund l = true ∧ l.gelindereMittelGenuegen = false ∧ l.andereHaftGenuegt = false
+
+/-- **Satz (Verhältnismäßigkeit entscheidet erst zuletzt, AP 177):** Die Untersuchungshaft ist genau dann zulässig, wenn die übrigen
+    Erfordernisse vorliegen und die Verhältnismäßigkeit `ja` ist; das Ergebnis ist genau dann `verhaeltnismaessigkeitOffen`, wenn
+    die übrigen Erfordernisse vorliegen und die Wertung `offen` ist. -/
+theorem uhaft_zulaessig_oder_offen_iff (l : Haftlage) :
+    (pruefeUhaft l = .zulaessig ↔ uhaftErfordernisseOhneVerhaeltnis l ∧ l.verhaeltnismaessig = .ja) ∧
+    (pruefeUhaft l = .verhaeltnismaessigkeitOffen ↔
+      uhaftErfordernisseOhneVerhaeltnis l ∧ l.verhaeltnismaessig = .offen) := by
+  unfold pruefeUhaft uhaftErfordernisseOhneVerhaeltnis
+  cases l.antrag <;> cases l.dringenderTatverdacht <;> cases l.vernommen <;>
+    cases l.vernehmungUnmoeglich <;> cases haftgrund l <;> cases l.verhaeltnismaessig <;>
+    cases l.gelindereMittelGenuegen <;> cases l.andereHaftGenuegt <;> simp
+
+/-- **Satz (offene Wertung, Untersuchungshaft, AP 177):** Ist die Untersuchungshaft bei offener Verhältnismäßigkeit schon unzulässig
+    (`unzulaessig` mit irgendeinem Hindernis), so ist sie bei jeder Entscheidung der Wertung weder zulässig noch bloß „offen“. Die
+    Wertung muss dann nicht entschieden werden. -/
+theorem uhaft_offen_unzulaessig_bleibt (l : Haftlage) (w : Grundlagen.Wertung.Wertung) (g : Hindernis)
+    (h : l.verhaeltnismaessig = .offen) (hg : pruefeUhaft l = .unzulaessig g) :
+    pruefeUhaft { l with verhaeltnismaessig := w } ≠ .zulaessig ∧
+    pruefeUhaft { l with verhaeltnismaessig := w } ≠ .verhaeltnismaessigkeitOffen := by
+  have hC : ¬ uhaftErfordernisseOhneVerhaeltnis l := by
+    intro hc
+    have := ((uhaft_zulaessig_oder_offen_iff l).2).mpr ⟨hc, h⟩
+    rw [hg] at this
+    exact UhaftErgebnis.noConfusion this
+  have e : uhaftErfordernisseOhneVerhaeltnis { l with verhaeltnismaessig := w } ↔
+      uhaftErfordernisseOhneVerhaeltnis l := Iff.rfl
+  constructor
+  · intro h1
+    exact hC (e.1 ((uhaft_zulaessig_oder_offen_iff _).1.mp h1).1)
+  · intro h1
+    exact hC (e.1 ((uhaft_zulaessig_oder_offen_iff _).2.mp h1).1)
 
 /-- Befund (§ 173 Abs 3 Satz 1): Bei Höchstmaß bis fünf Jahre, geordneten Lebensverhältnissen, festem
     Wohnsitz im Inland und ohne Fluchtvorbereitungen ist Fluchtgefahr nicht anzunehmen. -/
@@ -339,23 +441,47 @@ theorem kein_tathaftgrund_bei_geringer_drohung (l : Haftlage)
     Jahren Freiheitsstrafe, etwa Raub nach § 142 StGB, ohne Bindung im Inland, Höchstmaß über fünf
     Jahre), und jedes Hindernis kommt einmal vor. -/
 theorem beispiele_uhaft :
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true } = .zulaessig ∧
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false }
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false, verhaeltnismaessig := .ja }
       = .unzulaessig .keinAntrag ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true,
-                  dringenderTatverdacht := false } = .unzulaessig .keinDringenderTatverdacht ∧
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, vernommen := false }
+                  dringenderTatverdacht := false, verhaeltnismaessig := .ja } = .unzulaessig .keinDringenderTatverdacht ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, vernommen := false, verhaeltnismaessig := .ja }
       = .unzulaessig .nichtVernommen ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, vernommen := false,
-                  vernehmungUnmoeglich := true } = .zulaessig ∧
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120 } = .unzulaessig .keinHaftgrund ∧
+                  vernehmungUnmoeglich := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, verhaeltnismaessig := .ja } = .unzulaessig .keinHaftgrund ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true,
-                  verhaeltnismaessig := false } = .unzulaessig .unverhaeltnismaessig ∧
+                  verhaeltnismaessig := .nein } = .unzulaessig .unverhaeltnismaessig ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true,
-                  gelindereMittelGenuegen := true } = .unzulaessig .gelindereMittel ∧
+                  gelindereMittelGenuegen := true, verhaeltnismaessig := .ja } = .unzulaessig .gelindereMittel ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true,
-                  andereHaftGenuegt := true } = .unzulaessig .andereHaft := by
+                  andereHaftGenuegt := true, verhaeltnismaessig := .ja } = .unzulaessig .andereHaft := by
   decide
+
+/-- **Beispiel (offene Wertung, Untersuchungshaft, AP 177):** Mit allen Erfordernissen, aber ohne Entscheidung zur Verhältnismäßigkeit,
+    ist das Ergebnis `verhaeltnismaessigkeitOffen`; mit `ja` zulässig, mit `nein` unzulässig. Was auch bei offener Wertung feststeht:
+    Fehlt der Antrag (oder steht ein gelinderes Mittel oder andere Haft entgegen), ist die Untersuchungshaft unzulässig, gleich wie die
+    Verhältnismäßigkeit ausfällt (`uhaft_offen_unzulaessig_bleibt`). -/
+theorem uhaft_offen_beispiele :
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true } = .verhaeltnismaessigkeitOffen ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, verhaeltnismaessig := .ja } = .zulaessig ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, verhaeltnismaessig := .nein }
+      = .unzulaessig .unverhaeltnismaessig ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false } = .unzulaessig .keinAntrag ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, gelindereMittelGenuegen := true }
+      = .unzulaessig .gelindereMittel ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, gelindereMittelGenuegen := true,
+                  verhaeltnismaessig := .nein } = .unzulaessig .unverhaeltnismaessig := by
+  decide
+
+/-- Der Satz `uhaft_offen_unzulaessig_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Untersuchungshaft schon
+    unzulässig): Auch mit `ja` ist sie nicht zulässig. -/
+example :
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false, verhaeltnismaessig := .ja }
+      ≠ .zulaessig :=
+  (uhaft_offen_unzulaessig_bleibt { drohung := .freiheitsstrafeMonate 12 120, fluchtgefahr := true, antrag := false } .ja
+    .keinAntrag rfl (by decide)).1
 
 /-- Nicht-Leerheit zu Abs 3 Satz 1: Bei 60 Monaten Höchstmaß mit geordneten Verhältnissen und festem
     Wohnsitz keine Fluchtgefahr, bei 61 Monaten schon, und mit Fluchtvorbereitungen wieder. -/

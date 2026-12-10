@@ -116,18 +116,23 @@ theorem jonas_strafdrohung :
     Staatsanwaltschaft „sieht“ Fluchtgefahr, aber bei Höchstmaß bis fünf Jahre, geordneten
     Verhältnissen und festem Wohnsitz im Inland ist sie nicht anzunehmen (§ 173 Abs 3). Wäre Jonas
     dann ohne Wohnsitz im Inland, bliebe die Fluchtgefahr (die Haft wäre bei Antrag zulässig, wenn alle
-    übrigen Voraussetzungen vorliegen). -/
+    übrigen Voraussetzungen vorliegen). Angenommen (Wertung, mit `.ja` entschieden): Die Festnahme und die Haft stehen nicht außer
+    Verhältnis (§ 170 Abs 3, § 173 Abs 1 Satz 3 StPO); ohne diese Entscheidung wäre das Ergebnis nicht „zulässig“, sondern
+    `verhaeltnismaessigkeitOffen` (letzte zwei Aussagen). -/
 theorem jonas_festnahme_und_haft :
-    Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true } = .zulaessig ∧
+    Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true, verhaeltnismaessig := .ja } = .zulaessig ∧
     Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := false, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
+                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
       = .unzulaessig .keinAntrag ∧
     Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
+                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
       = .unzulaessig .keinHaftgrund ∧
     Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true }
-      = .zulaessig := by
+                       geordneteVerhaeltnisse := true, verhaeltnismaessig := .ja }
+      = .zulaessig ∧
+    Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true } = .verhaeltnismaessigkeitOffen ∧
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
+                       geordneteVerhaeltnisse := true } = .verhaeltnismaessigkeitOffen := by
   decide
 
 /-- Teil 1b: Jonas verzichtet bei der Polizei ausdrücklich auf einen Verteidiger; das gilt nur bis zur

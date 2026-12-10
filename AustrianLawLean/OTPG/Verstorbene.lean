@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Auslegungsquellen
 
 /-!
@@ -116,8 +117,18 @@ den Widerspruch als Botin/Bote überbringt.“
   den Status nach PatVG (`PatVG.Patientenverfuegung.Status`); eine Patientenverfügung zählt nur, wenn
   man sie als Erklärung in `vomVerstorbenen` und `liegtAerztenVor` einträgt.
 
-**Annahmen:** Alle Fragen der Tatsachen (Tod festgestellt, Erklärung liegt vor, Entnahmeeinheit
-geeignet) sind Parameter. `zulaessig` heißt nur, dass keine der hier modellierten Hürden besteht, nicht,
+* **Wertung Entnahmeeinheit geeignet (AP 177):** Ob die Entnahmeeinheit die Voraussetzungen des § 16 Abs 1
+  lit a und c bis g KAKuG erfüllt (§ 5 Abs 3), ist eine Wertung und seit AP 177 eine
+  `Grundlagen.Wertung.Wertung` (`entnahmeeinheitGeeignet`, Voreinstellung `offen`, nicht `ja`). Bei `nein` ist
+  die Entnahme unzulässig (`unzulaessigEntnahmeeinheit`); bei `offen` meldet `Entnahme.ergebnis`, wenn sonst
+  nichts entgegensteht, ausdrücklich `entnahmeeinheitOffen` und nicht `zulaessig`. Eine andere Hürde, die
+  unabhängig von der Wertung besteht, wird auch bei offener Wertung gemeldet: Widerspruch, Tod nicht
+  festgestellt und beteiligter Feststeller stehen bei jeder Entscheidung gleich fest
+  (`fruehe_huerde_bleibt`); sonst ist die Entnahme bei offener Wertung nie `zulaessig`
+  (`offen_nie_zulaessig`).
+
+**Annahmen:** Alle Fragen der Tatsachen (Tod festgestellt, Erklärung liegt vor)
+sind Parameter; die Eignung der Entnahmeeinheit ist eine Wertung (`Wertung`). `zulaessig` heißt nur, dass keine der hier modellierten Hürden besteht, nicht,
 dass das Organ medizinisch geeignet ist.
 
 ## Nicht modelliert
@@ -177,8 +188,8 @@ structure Entnahme where
       durch und ist an diesen Eingriffen nicht beteiligt oder durch sie betroffen. -/
   feststellerUnbeteiligt : Bool := true
   /-- § 5 Abs 3: Die Entnahmeeinheit erfüllt die Voraussetzungen des § 16 Abs 1 lit a und c bis g
-      KAKuG. -/
-  entnahmeeinheitGeeignet : Bool := true
+      KAKuG (Wertung; seit AP 177 `Wertung` mit Voreinstellung `offen`). -/
+  entnahmeeinheitGeeignet : Grundlagen.Wertung.Wertung := .offen
   /-- § 7 Abs 1: Die Entnahmeeinheit hat bei der Gesundheit Österreich GmbH angefragt. -/
   registerAbgefragt : Bool := false
   /-- § 5 Abs 1 Satz 5: Die Entnahme führt zu einer die Pietät verletzenden Verunstaltung. -/
@@ -203,19 +214,25 @@ inductive Ergebnis where
   | unzulaessigVerunstaltung
   /-- § 7 Abs 1: Die Registerabfrage fehlt; die Entnahmeeinheit verletzt ihre Pflicht. -/
   | registerNichtAbgefragt
+  /-- § 5 Abs 3: Ob die Entnahmeeinheit geeignet ist, ist offen (Wertung `offen`); keine andere modellierte
+      Hürde besteht. Weder zulässig noch unzulässig (AP 177). -/
+  | entnahmeeinheitOffen
   deriving DecidableEq, Repr
 
 /-- Prüfung in der Reihenfolge: Widerspruch, Todesfeststellung, Feststeller, Entnahmeeinheit, Zweck,
     Verunstaltung, Registerabfrage (§§ 5, 7). Die Reihenfolge ist eine Wahl des Modells; für
-    `zulaessig` kommt es darauf nicht an (`zulaessig_nur_wenn`). -/
+    `zulaessig` kommt es darauf nicht an (`zulaessig_nur_wenn`). Ist die Eignung der Entnahmeeinheit offen
+    (Wertung `entnahmeeinheitGeeignet`) und besteht keine andere Hürde, ist das Ergebnis
+    `entnahmeeinheitOffen`; besteht eine andere Hürde, wird sie gemeldet. -/
 def Entnahme.ergebnis (e : Entnahme) : Ergebnis :=
   if e.widerspruch.wirksam then .unzulaessigWiderspruch
   else if !e.todFestgestellt then .unzulaessigTodNichtFestgestellt
   else if !e.feststellerUnbeteiligt then .unzulaessigFeststellerBeteiligt
-  else if !e.entnahmeeinheitGeeignet then .unzulaessigEntnahmeeinheit
+  else if e.entnahmeeinheitGeeignet = .nein then .unzulaessigEntnahmeeinheit
   else if !e.zweckRettung then .unzulaessigKeinZweck
   else if e.verunstaltung then .unzulaessigVerunstaltung
   else if !e.registerAbgefragt then .registerNichtAbgefragt
+  else if e.entnahmeeinheitGeeignet = .offen then .entnahmeeinheitOffen
   else .zulaessig
 
 /-- Befund (§ 5 Abs 1 Satz 3): Ein wirksamer Widerspruch macht die Entnahme unzulässig. -/
@@ -296,7 +313,7 @@ theorem geloeschter_eintrag_kein_widerspruch :
     gegeben ist, keine Verunstaltung eintritt und die Registerabfrage erfolgt ist. -/
 theorem zulaessig_nur_wenn (e : Entnahme) (h : e.ergebnis = .zulaessig) :
     e.widerspruch.wirksam = false ∧ e.todFestgestellt = true ∧ e.feststellerUnbeteiligt = true ∧
-    e.entnahmeeinheitGeeignet = true ∧ e.zweckRettung = true ∧ e.verunstaltung = false ∧
+    e.entnahmeeinheitGeeignet = .ja ∧ e.zweckRettung = true ∧ e.verunstaltung = false ∧
     e.registerAbgefragt = true := by
   unfold Entnahme.ergebnis at h
   split at h <;> try contradiction
@@ -306,12 +323,14 @@ theorem zulaessig_nur_wenn (e : Entnahme) (h : e.ergebnis = .zulaessig) :
   split at h <;> try contradiction
   split at h <;> try contradiction
   split at h <;> try contradiction
-  rename_i h1 h2 h3 h4 h5 h6 h7
-  simp_all
+  split at h <;> try contradiction
+  rename_i h1 h2 h3 h4 h5 h6 h7 h8
+  cases hw : e.entnahmeeinheitGeeignet <;> simp_all
 
 /-- Ein Fall, in dem alle Annahmen erfüllt sind: Der Tod ist festgestellt, die Registerabfrage ist
     erfolgt und es gibt keinen Widerspruch. -/
-def ohneWiderspruch : Entnahme := { todFestgestellt := true, registerAbgefragt := true }
+def ohneWiderspruch : Entnahme :=
+  { todFestgestellt := true, registerAbgefragt := true, entnahmeeinheitGeeignet := .ja }
 
 /-- Das Beispiel aus Issue #47 im Modell, beide Seiten: Überbringen Angehörige die mündliche Erklärung der oder des Verstorbenen als
     Boten (Zuordnung nur auf die Informationsseite gestützt, `boten_annahme_nur_auslegung`), ist die Entnahme unzulässig; erklären
@@ -334,10 +353,65 @@ example :
       = .unzulaessigWiderspruch ∧
     { ohneWiderspruch with todFestgestellt := false }.ergebnis = .unzulaessigTodNichtFestgestellt ∧
     { ohneWiderspruch with feststellerUnbeteiligt := false }.ergebnis = .unzulaessigFeststellerBeteiligt ∧
-    { ohneWiderspruch with entnahmeeinheitGeeignet := false }.ergebnis = .unzulaessigEntnahmeeinheit ∧
+    { ohneWiderspruch with entnahmeeinheitGeeignet := .nein }.ergebnis = .unzulaessigEntnahmeeinheit ∧
+    { ohneWiderspruch with entnahmeeinheitGeeignet := .offen }.ergebnis = .entnahmeeinheitOffen ∧
     { ohneWiderspruch with zweckRettung := false }.ergebnis = .unzulaessigKeinZweck ∧
     { ohneWiderspruch with verunstaltung := true }.ergebnis = .unzulaessigVerunstaltung ∧
     { ohneWiderspruch with registerAbgefragt := false }.ergebnis = .registerNichtAbgefragt := by
   decide
+
+/-! ## Offene Wertung: Eignung der Entnahmeeinheit (AP 177) -/
+
+/-- **Satz (offene Wertung, AP 177):** Eine Hürde vor der Wertung (wirksamer Widerspruch, Tod nicht festgestellt,
+    Feststeller beteiligt) steht bei jeder Entscheidung der Wertung `entnahmeeinheitGeeignet` gleich fest: Ist das
+    Ergebnis eine dieser Hürden, bleibt es dasselbe, gleich welche Wertung (`ja`, `nein`, `offen`) eingesetzt wird. -/
+theorem fruehe_huerde_bleibt (e : Entnahme) (w : Grundlagen.Wertung.Wertung)
+    (h : e.ergebnis = .unzulaessigWiderspruch ∨ e.ergebnis = .unzulaessigTodNichtFestgestellt ∨
+      e.ergebnis = .unzulaessigFeststellerBeteiligt) :
+    { e with entnahmeeinheitGeeignet := w }.ergebnis = e.ergebnis := by
+  unfold Entnahme.ergebnis at h ⊢
+  have e1 : ({ e with entnahmeeinheitGeeignet := w } : Entnahme).widerspruch = e.widerspruch := rfl
+  have e2 : ({ e with entnahmeeinheitGeeignet := w } : Entnahme).todFestgestellt = e.todFestgestellt := rfl
+  have e3 : ({ e with entnahmeeinheitGeeignet := w } : Entnahme).feststellerUnbeteiligt =
+      e.feststellerUnbeteiligt := rfl
+  rw [e1, e2, e3]
+  split <;> try rfl
+  split <;> try rfl
+  split <;> try rfl
+  exfalso
+  by_cases a : e.entnahmeeinheitGeeignet = .nein <;> by_cases b : e.zweckRettung = false <;>
+    by_cases c : e.verunstaltung = true <;> by_cases d : e.registerAbgefragt = false <;>
+    by_cases f : e.entnahmeeinheitGeeignet = .offen <;> simp_all
+
+/-- **Satz (offene Wertung, AP 177):** Ist die Eignung der Entnahmeeinheit offen, ist die Entnahme nie `zulaessig`:
+    Entweder besteht eine andere Hürde, oder das Ergebnis ist `entnahmeeinheitOffen`. -/
+theorem offen_nie_zulaessig (e : Entnahme) (h : e.entnahmeeinheitGeeignet = .offen) :
+    e.ergebnis ≠ .zulaessig := by
+  intro hz
+  have := (zulaessig_nur_wenn e hz).2.2.2.1
+  rw [h] at this
+  contradiction
+
+/-- Beispiel (offene Wertung): Fehlt die Registerabfrage, ist die Entnahme gleich, ob die Entnahmeeinheit geeignet
+    ist oder nicht, jedenfalls nicht zulässig; ein Widerspruch steht bei offener Wertung schon fest und bleibt bei
+    jeder Entscheidung gleich (`fruehe_huerde_bleibt`). Ohne andere Hürde meldet das Modell `entnahmeeinheitOffen`. -/
+theorem beispiel_wertung_offen :
+    ({ ohneWiderspruch with entnahmeeinheitGeeignet := .offen }).ergebnis = .entnahmeeinheitOffen ∧
+    ({ ohneWiderspruch with entnahmeeinheitGeeignet := .offen, registerAbgefragt := false }).ergebnis =
+      .registerNichtAbgefragt ∧
+    ({ ohneWiderspruch with
+         entnahmeeinheitGeeignet := .offen,
+         widerspruch := { vomVerstorbenen := true, liegtAerztenVor := true } }).ergebnis =
+      .unzulaessigWiderspruch := by
+  decide
+
+example (w : Grundlagen.Wertung.Wertung) :
+    ({ ohneWiderspruch with
+         entnahmeeinheitGeeignet := w,
+         widerspruch := { vomVerstorbenen := true, liegtAerztenVor := true } }).ergebnis =
+      .unzulaessigWiderspruch :=
+  fruehe_huerde_bleibt { ohneWiderspruch with
+      widerspruch := { vomVerstorbenen := true, liegtAerztenVor := true } } w
+    (Or.inl (by cases w <;> decide))
 
 end AustrianLawLean.OTPG.Verstorbene

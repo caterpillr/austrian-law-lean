@@ -21,9 +21,10 @@ open OTPG.Verstorbene in
     **Antwort:** Nach dem Wortlaut des § 5 Abs 1 OTPG ja (keine modellierte Hürde): es zählt als Widerspruch nur die Erklärung der
     oder des Verstorbenen oder die des gesetzlichen Vertreters vor dem Tod; eine Ablehnung der
     Angehörigen nach dem Tod nennt das Gesetz nicht. Die Entnahmeeinheit muss vorher beim
-    Widerspruchsregister anfragen (§ 7). -/
+    Widerspruchsregister anfragen (§ 7). Angenommen ist, dass die Entnahmeeinheit geeignet ist (Wertung
+    `entnahmeeinheitGeeignet := .ja`); bleibt das offen, meldet das Modell `entnahmeeinheitOffen`. -/
 theorem angehoerige_lehnen_ab :
-    { todFestgestellt := true, registerAbgefragt := true,
+    { todFestgestellt := true, registerAbgefragt := true, entnahmeeinheitGeeignet := .ja,
       widerspruch := { vonAngehoerigen := true } : Entnahme }.ergebnis = .zulaessig := by
   decide
 

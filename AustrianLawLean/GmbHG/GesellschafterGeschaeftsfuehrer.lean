@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.GmbHG.Gesellschafter
 
 /-!
@@ -73,6 +74,14 @@ des GmbHG auf den Rechtssatz, nicht Inhalt des Rechtssatzes.
 * **Mehr Anteil macht nie abhängiger (`einfluss_monoton`):** Mit mehr Anteil gewinnt man nie
   Abhängigkeit zurück: Hat jemand bei einem Anteil Einfluss, dann auch bei jedem höheren.
 
+* **Wertung Dienstverhältnis-Merkmale (AP 177):** Ob die Beschäftigung sonst alle Merkmale eines
+  Dienstverhältnisses aufweist (§ 22 Z 2 EStG), ist eine Wertung und seit AP 177 eine
+  `Grundlagen.Wertung.Wertung` (`dienstverhaeltnisMerkmale`, Voreinstellung `offen`, nicht `ja`). Sie wirkt nur bei
+  wesentlich Beteiligten: `ja` ergibt `sonstigeSelbstaendig`, `nein` ergibt `andere`, bei `offen` meldet
+  `einkunftsart` ausdrücklich `merkmaleOffen`. Wer nicht wesentlich beteiligt ist, ist bei jeder Entscheidung der
+  Wertung lohnsteuerpflichtig, und Versicherung, Arbeitslosenversicherung und Abfertigung neu hängen nicht an der
+  Wertung (`einkunftsart_offen_bleibt`, `versicherung_unabhaengig_von_merkmalen`).
+
 **Annahmen:** Anteile in Hundertstelprozent der Stimmen und des Stammkapitals (10 000 sind 100 %),
 Stimmen und Kapital gleich verteilt. Ob die Weisungsmehrheit einfach ist oder qualifiziert, ob der
 Gesellschaftsvertrag Sonderrechte gibt und ob die Geschäftsführerin trotz fehlenden Einflusses nach
@@ -114,13 +123,21 @@ inductive Einkunftsart where
   /-- Wesentlich Beteiligte ohne die Merkmale eines Dienstverhältnisses: andere Einkunftsart
       (etwa Gewerbebetrieb); nicht modelliert. -/
   | andere
+  /-- Wesentlich Beteiligte, ob die Beschäftigung sonst alle Merkmale eines Dienstverhältnisses aufweist, ist
+      offen (Wertung `offen`): sonstige selbständige Einkünfte oder eine andere Einkunftsart; keine
+      Entscheidung (AP 177). -/
+  | merkmaleOffen
   deriving DecidableEq, Repr
 
 /-- Einkunftsart nach § 22 Z 2 und § 25 Abs 1 Z 1 lit b EStG. `dienstverhaeltnisMerkmale`: Die
-    Beschäftigung weist sonst alle Merkmale eines Dienstverhältnisses (§ 47 Abs 2) auf (Parameter). -/
-def einkunftsart (anteil : Nat) (dienstverhaeltnisMerkmale : Bool) : Einkunftsart :=
+    Beschäftigung weist sonst alle Merkmale eines Dienstverhältnisses (§ 47 Abs 2) auf (Wertung, Parameter;
+    bei `offen` ist das Ergebnis für wesentlich Beteiligte `merkmaleOffen`). -/
+def einkunftsart (anteil : Nat) (dienstverhaeltnisMerkmale : Grundlagen.Wertung.Wertung) : Einkunftsart :=
   if wesentlichBeteiligt anteil then
-    if dienstverhaeltnisMerkmale then .sonstigeSelbstaendig else .andere
+    match dienstverhaeltnisMerkmale with
+    | .ja => .sonstigeSelbstaendig
+    | .nein => .andere
+    | .offen => .merkmaleOffen
   else .nichtselbstaendigLohnsteuer
 
 /-- Die Sperre eines Beschlusses mit der Mehrheit `m` durch den Anteil `a`, siehe
@@ -140,8 +157,9 @@ structure Rahmen where
   trotzdemUnabhaengig : Bool := false
   /-- Die GmbH ist Mitglied der Wirtschaftskammer (§ 2 Abs 1 Z 3 GSVG). -/
   kammermitglied : Bool := false
-  /-- Die Beschäftigung weist sonst alle Merkmale eines Dienstverhältnisses auf (§ 22 Z 2 EStG). -/
-  dienstverhaeltnisMerkmale : Bool := true
+  /-- Die Beschäftigung weist sonst alle Merkmale eines Dienstverhältnisses auf (§ 22 Z 2 EStG; Wertung;
+      seit AP 177 `Wertung` mit Voreinstellung `offen`). -/
+  dienstverhaeltnisMerkmale : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Maßgebender Einfluss auf die Gestion (VwGH Ra 2025/08/0025): Mehrheitsgesellschafterin (mehr als
@@ -197,7 +215,7 @@ def folgen (anteil : Nat) (r : Rahmen) : Folgen :=
     Abfertigung neu. -/
 theorem vier_mal_25_gegen_zwei_mal_50 :
     folgen 2500 {} = Folgen.mk .nichtselbstaendigLohnsteuer .asvgDienstnehmerin true true ∧
-    folgen 5000 {} = Folgen.mk .sonstigeSelbstaendig .gsvgZ4 false false ∧
+    folgen 5000 { dienstverhaeltnisMerkmale := .ja } = Folgen.mk .sonstigeSelbstaendig .gsvgZ4 false false ∧
     (folgen 5000 { kammermitglied := true }).versicherung = .gsvgZ3 := by
   decide
 
@@ -205,8 +223,8 @@ theorem vier_mal_25_gegen_zwei_mal_50 :
     blockiert eine Dreiviertelmehrheit nicht, 25,01 % schon. -/
 theorem grenze_25_prozent :
     wesentlichBeteiligt 2500 = false ∧ wesentlichBeteiligt 2501 = true ∧
-    einkunftsart 2500 true = .nichtselbstaendigLohnsteuer ∧
-    einkunftsart 2501 true = .sonstigeSelbstaendig ∧
+    einkunftsart 2500 .ja = .nichtselbstaendigLohnsteuer ∧
+    einkunftsart 2501 .ja = .sonstigeSelbstaendig ∧
     sperrt .dreiViertel 2500 = false ∧ sperrt .dreiViertel 2501 = true := by
   decide
 
@@ -215,11 +233,56 @@ theorem grenze_25_prozent :
     Dreiviertelmehrheit für Weisungen hat man eine Sperrminorität und ist GSVG-versichert. Mit der
     Einzelfallwertung der Unabhängigkeit ebenso. -/
 theorem einkunftsart_und_versicherung_laufen_auseinander :
-    (folgen 3000 {}).einkunftsart = .sonstigeSelbstaendig ∧
+    (folgen 3000 { dienstverhaeltnisMerkmale := .ja }).einkunftsart = .sonstigeSelbstaendig ∧
     (folgen 3000 {}).versicherung = .asvgDienstnehmerin ∧
     (folgen 3000 { weisungsMehrheit := .dreiViertel }).versicherung = .gsvgZ4 ∧
     (folgen 3000 { trotzdemUnabhaengig := true }).versicherung = .gsvgZ4 := by
   decide
+
+/-- **Satz (offene Wertung, AP 177):** Ist das Ergebnis von `einkunftsart` bei offener Wertung nicht
+    `merkmaleOffen`, bleibt es bei jeder Entscheidung der Wertung (`ja`, `nein`, `offen`) dasselbe: Wer nicht
+    wesentlich beteiligt ist, bezieht Arbeitslohn, gleich wie die Merkmale beurteilt werden. -/
+theorem einkunftsart_offen_bleibt (anteil : Nat) (w : Grundlagen.Wertung.Wertung)
+    (h : einkunftsart anteil .offen ≠ .merkmaleOffen) :
+    einkunftsart anteil w = einkunftsart anteil .offen := by
+  unfold einkunftsart at h ⊢
+  by_cases hw : wesentlichBeteiligt anteil = true
+  · simp [hw] at h
+  · simp [hw]
+
+/-- **Satz (offene Wertung, AP 177):** Die Einkunftsart ist bei offener Wertung genau dann offen, wenn die
+    Gesellschafterin wesentlich beteiligt ist (mehr als 25 %). -/
+theorem einkunftsart_offen_gdw (anteil : Nat) :
+    einkunftsart anteil .offen = .merkmaleOffen ↔ wesentlichBeteiligt anteil = true := by
+  unfold einkunftsart
+  by_cases hw : wesentlichBeteiligt anteil = true <;> simp [hw]
+
+/-- **Satz (offene Wertung, AP 177):** Versicherung, Arbeitslosenversicherung und Abfertigung neu hängen nicht an
+    der Wertung `dienstverhaeltnisMerkmale`; sie stehen bei offener Wertung schon fest. -/
+theorem versicherung_unabhaengig_von_merkmalen (anteil : Nat) (r : Rahmen)
+    (w : Grundlagen.Wertung.Wertung) :
+    (folgen anteil { r with dienstverhaeltnisMerkmale := w }).versicherung = (folgen anteil r).versicherung ∧
+    (folgen anteil { r with dienstverhaeltnisMerkmale := w }).arbeitslosenversichert =
+      (folgen anteil r).arbeitslosenversichert ∧
+    (folgen anteil { r with dienstverhaeltnisMerkmale := w }).abfertigungNeu = (folgen anteil r).abfertigungNeu :=
+  ⟨rfl, rfl, rfl⟩
+
+/-- Beispiele (offene Wertung): Mit 50 % ist die Einkunftsart bei offener Wertung `merkmaleOffen`, bei `ja`
+    `sonstigeSelbstaendig`, bei `nein` `andere`; die Versicherung (GSVG Z 4) steht schon fest. Mit 25 % steht
+    die Lohnsteuer fest, gleich wie die Merkmale beurteilt werden (`einkunftsart_offen_bleibt`). -/
+theorem beispiele_merkmale_offen :
+    (folgen 5000 {}).einkunftsart = .merkmaleOffen ∧
+    (folgen 5000 {}).versicherung = .gsvgZ4 ∧
+    (folgen 5000 { dienstverhaeltnisMerkmale := .nein }).einkunftsart = .andere ∧
+    (folgen 2500 {}).einkunftsart = .nichtselbstaendigLohnsteuer ∧
+    (folgen 2500 { dienstverhaeltnisMerkmale := .nein }).einkunftsart = .nichtselbstaendigLohnsteuer := by
+  decide
+
+example : einkunftsart 2500 .offen ≠ .merkmaleOffen := by decide
+
+example (w : Grundlagen.Wertung.Wertung) : einkunftsart 2500 w = .nichtselbstaendigLohnsteuer := by
+  have := einkunftsart_offen_bleibt 2500 w (by decide)
+  rw [this]; decide
 
 /-- Hilfssatz: Wer eine Mehrheit sperrt, sperrt sie auch mit mehr Anteil. -/
 theorem sperrt_monoton (m : Mehrheit) (a b : Nat) (h : a ≤ b) (hb : b ≤ 10000)

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Liefervertrag: Preisänderung, Kündigung, Wechsel, Ratenzahlung (§§ 21, 24, 25, 26, 28 ElWG)
 
@@ -110,7 +112,9 @@ Preisgleitklauseln sind nicht erfasst (Abs 1 Satz 2, Abs 7).
 
 ## Nicht modelliert
 
-* Ob eine Änderung „angemessen“ ist (Abs 3: Anlass, Deckungsbeitrag) ist ein Parameter, ebenso die
+* Ob eine Änderung „angemessen“ ist (Abs 3: Anlass, Deckungsbeitrag) ist eine Wertung und ein Parameter, seit AP 177 vom Typ
+  `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) ohne Voreinstellung (früher `Bool := true`). Bei `offen` meldet
+  `maengel` keinen Mangel `unangemessen`; das ehrliche Ergebnis liefert `zulaessigWertung` (`offen`, wenn nur die Wertung fehlt). Ebenso die
   Entgeltsenkung nach Wegfall des Anlasses (Abs 3, spätestens sechs Monate), die Berichtspflicht des
   Abs 8 und die Folgen des Widerspruchs im Einzelnen (Vertragsende zum Monatsletzten nach drei
   Monaten, Abs 4).
@@ -129,6 +133,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.ElWG.Lieferung
+
+open Grundlagen.Wertung (Wertung)
 
 /-! ## Kundenkreis -/
 
@@ -186,13 +192,15 @@ structure Preisaenderung where
   /-- Volle Monate zwischen Lieferbeginn bzw. Wirksamkeit der vorangegangenen Änderung und der
       Wirksamkeit dieser Erhöhung (Abs 3). -/
   monateSeitLetzterAenderung : Nat
-  /-- Die Änderung steht in angemessenem Verhältnis zum Anlass (Abs 3 Satz 2; Parameter, nur für
-      geschützte Kunden von Belang). -/
-  angemessen : Bool := true
+  /-- Die Änderung steht in angemessenem Verhältnis zum Anlass (Abs 3 Satz 2; Wertung als Parameter ohne Voreinstellung, nur für
+      geschützte Kunden von Belang). `offen`: nicht entschieden. -/
+  angemessen : Wertung
   deriving DecidableEq, Repr
 
 /-- Alle verletzten Hürden einer Preiserhöhung nach § 21 ElWG, in der Reihenfolge des Gesetzes.
-    Die Weitergabe von Steuern und Abgaben (Abs 6) braucht weder Mitteilung noch Wartefrist. -/
+    Die Weitergabe von Steuern und Abgaben (Abs 6) braucht weder Mitteilung noch Wartefrist. Der Mangel `unangemessen` wird nur
+    gemeldet, wenn die Wertung `angemessen` mit `nein` entschieden ist; bei `offen` fehlt er, ohne dass die Änderung damit als
+    angemessen geprüft wäre (siehe `zulaessigWertung`). -/
 def maengel (p : Preisaenderung) : List Mangel :=
   if p.steuerAbgabe then []
   else
@@ -200,7 +208,7 @@ def maengel (p : Preisaenderung) : List Mangel :=
     (if !p.mitteilungVollstaendig then [Mangel.mitteilungUnvollstaendig] else []) ++
     (if p.monateVorWirksamkeit < 1 then [Mangel.mitteilungZuSpaet] else []) ++
     (if p.geschuetzt && p.monateSeitLetzterAenderung < 6 then [Mangel.erhoehungZuFrueh] else []) ++
-    (if p.geschuetzt && !p.angemessen then [Mangel.unangemessen] else [])
+    (if p.geschuetzt && decide (p.angemessen = .nein) then [Mangel.unangemessen] else [])
 
 /-- § 21 Abs 6: Die Weitergabe geänderter Steuern und Abgaben ist nie mangelhaft. -/
 theorem steuer_ohne_mangel (p : Preisaenderung) (h : p.steuerAbgabe = true) : maengel p = [] := by
@@ -221,10 +229,45 @@ theorem maengel_leer_gdw (p : Preisaenderung) :
         ((p.geschuetzt = true → p.unbefristet = true) ∧ p.mitteilungVollstaendig = true ∧
           1 ≤ p.monateVorWirksamkeit ∧
           (p.geschuetzt = true → 6 ≤ p.monateSeitLetzterAenderung) ∧
-          (p.geschuetzt = true → p.angemessen = true)) := by
+          (p.geschuetzt = true → p.angemessen ≠ .nein)) := by
   cases h1 : p.steuerAbgabe <;> cases h2 : p.geschuetzt <;> cases h3 : p.unbefristet <;>
     cases h4 : p.mitteilungVollstaendig <;> cases h5 : p.angemessen <;>
     simp [maengel, h1, h2, h3, h4, h5] <;> omega
+
+/-- Die Hürden des § 21 ohne den Maßstab der Angemessenheit (die vier festen Hürden); bei Steuern und Abgaben (Abs 6) leer. -/
+def maengelOhneAngemessenheit (p : Preisaenderung) : List Mangel :=
+  if p.steuerAbgabe then []
+  else
+    (if p.geschuetzt && !p.unbefristet then [Mangel.befristeterVertrag] else []) ++
+    (if !p.mitteilungVollstaendig then [Mangel.mitteilungUnvollstaendig] else []) ++
+    (if p.monateVorWirksamkeit < 1 then [Mangel.mitteilungZuSpaet] else []) ++
+    (if p.geschuetzt && p.monateSeitLetzterAenderung < 6 then [Mangel.erhoehungZuFrueh] else [])
+
+/-- Die Angemessenheit, soweit sie für das Ergebnis zählt: die Wertung für geschützte Kunden, sonst und bei Steuern und Abgaben `ja`
+    (kein Maßstab, nichts zu werten). -/
+def angemessenheit (p : Preisaenderung) : Wertung :=
+  if p.geschuetzt && !p.steuerAbgabe then p.angemessen else .ja
+
+/-- **Ehrliches Ergebnis (AP 177):** Die Preiserhöhung ist mängelfrei (`ja`), hat einen Mangel (`nein`) oder ist bei den festen Hürden
+    mängelfrei, aber die Angemessenheit ist nicht entschieden (`offen`). Kleene-„und“ der vier festen Hürden und der Angemessenheit. -/
+def zulaessigWertung (p : Preisaenderung) : Wertung :=
+  Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool (maengelOhneAngemessenheit p).isEmpty) (angemessenheit p)
+
+/-- **Satz (bestimmt bleibt bestimmt):** Ist die Preiserhöhung schon bei offener Angemessenheit als mangelhaft erkannt (`nein`), so
+    bleibt es bei jeder Entscheidung der Wertung dabei; ist sie `ja` (bei ungeschützten Kunden und bei Steuern und Abgaben, wo die
+    Angemessenheit nicht zählt), ebenso. Folgt aus `Grundlagen.Wertung.Wertung.und_mono` und
+    `gleich_wenn_bestimmt`. -/
+theorem zulaessigWertung_bleibt (p : Preisaenderung) (w : Wertung) (h : p.angemessen = .offen)
+    (hb : zulaessigWertung p ≠ .offen) : zulaessigWertung { p with angemessen := w } = zulaessigWertung p := by
+  have hm : Grundlagen.Wertung.Wertung.Verfeinert (zulaessigWertung p) (zulaessigWertung { p with angemessen := w }) := by
+    unfold zulaessigWertung
+    apply Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    unfold angemessenheit
+    simp only [h]
+    split
+    · exact Grundlagen.Wertung.Wertung.offen_verfeinert _
+    · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hm hb).symm
 
 /-- Widerspruchsfrist des Kunden in Tagen: vier Wochen ab Zustellung der Mitteilung
     (§ 21 Abs 2). -/
@@ -315,7 +358,7 @@ theorem raten_monatsrechnung_hoechstens_sechs (g b s : Bool) (n : Nat)
     Preiswechsel, angemessen: kein Mangel. -/
 def sauber : Preisaenderung :=
   { geschuetzt := true, unbefristet := true, mitteilungVollstaendig := true,
-    monateVorWirksamkeit := 2, monateSeitLetzterAenderung := 12 }
+    monateVorWirksamkeit := 2, monateSeitLetzterAenderung := 12, angemessen := .ja }
 
 example : maengel sauber = [] := by decide
 
@@ -327,9 +370,51 @@ example : maengel
         mitteilungVollstaendig := false
         monateVorWirksamkeit := 0
         monateSeitLetzterAenderung := 3
-        angemessen := false } =
+        angemessen := .nein } =
     [.befristeterVertrag, .mitteilungUnvollstaendig, .mitteilungZuSpaet, .erhoehungZuFrueh,
      .unangemessen] := by decide
+
+/-- **Beispiel (offene Wertung, AP 177):** Dieselbe saubere Erhöhung, aber die Angemessenheit ist nicht entschieden: `maengel` meldet
+    nichts, das ehrliche Ergebnis `zulaessigWertung` ist `offen`. Entschieden mit `ja` wird es `ja`, mit `nein` kommt der Mangel
+    `unangemessen` und das Ergebnis `nein`. -/
+example :
+    maengel { sauber with angemessen := .offen } = [] ∧ zulaessigWertung { sauber with angemessen := .offen } = .offen ∧
+    zulaessigWertung { sauber with angemessen := .ja } = .ja ∧
+    maengel { sauber with angemessen := .nein } = [.unangemessen] ∧
+    zulaessigWertung { sauber with angemessen := .nein } = .nein := by decide
+
+/-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Ist die Mitteilung unvollständig (Abs 5, Mangel unabhängig von der
+    Angemessenheit) und die Angemessenheit offen, ist das Ergebnis schon `nein`, und es bleibt bei jeder Entscheidung `nein`
+    (`zulaessigWertung_bleibt`). Die Annahmen des Satzes sind erfüllt. -/
+example :
+    zulaessigWertung { sauber with mitteilungVollstaendig := false, angemessen := .offen } = .nein ∧
+    zulaessigWertung { sauber with mitteilungVollstaendig := false, angemessen := .ja } = .nein ∧
+    zulaessigWertung { sauber with mitteilungVollstaendig := false, angemessen := .nein } = .nein := by decide
+
+example : zulaessigWertung { sauber with mitteilungVollstaendig := false, angemessen := .ja } =
+    zulaessigWertung { sauber with mitteilungVollstaendig := false, angemessen := .offen } :=
+  zulaessigWertung_bleibt { sauber with mitteilungVollstaendig := false, angemessen := .offen } .ja rfl (by decide)
+
+/-- **Beispiel (`ja`-Zweig von `zulaessigWertung_bleibt`, AP 177):** Bei einem Kunden, der nicht Haushaltskunde oder
+    Kleinunternehmen ist (`geschuetzt = false`), zählt die Angemessenheit im Modell nicht (`angemessenheit`); die saubere Erhöhung ist
+    `ja`, gleich wie die Wertung ausfällt. -/
+example : zulaessigWertung { sauber with geschuetzt := false, angemessen := .offen } = .ja ∧
+    zulaessigWertung { sauber with geschuetzt := false, angemessen := .nein } = .ja := by decide
+
+example : zulaessigWertung { sauber with geschuetzt := false, angemessen := .nein } =
+    zulaessigWertung { sauber with geschuetzt := false, angemessen := .offen } :=
+  zulaessigWertung_bleibt { sauber with geschuetzt := false, angemessen := .offen } .nein rfl (by decide)
+
+/-- **Satz (Verträglichkeit mit `maengel`, AP 177):** Das Ergebnis ist genau dann `nein`, wenn `maengel` einen Mangel findet; ist
+    es `ja`, ist `maengel` leer; ist es `offen`, ist `maengel` leer und die Angemessenheit nicht entschieden (`offen`). -/
+theorem zulaessigWertung_nein_gdw (p : Preisaenderung) :
+    (zulaessigWertung p = .nein ↔ maengel p ≠ []) ∧ (zulaessigWertung p = .ja → maengel p = []) ∧
+    (zulaessigWertung p = .offen → maengel p = [] ∧ p.angemessen = .offen) := by
+  cases h1 : p.steuerAbgabe <;> cases h2 : p.geschuetzt <;> cases h3 : p.unbefristet <;>
+    cases h4 : p.mitteilungVollstaendig <;> cases h5 : p.angemessen <;>
+    by_cases h6 : p.monateVorWirksamkeit < 1 <;> by_cases h7 : p.monateSeitLetzterAenderung < 6 <;>
+    simp [maengel, zulaessigWertung, maengelOhneAngemessenheit, angemessenheit,
+      Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, h1, h2, h3, h4, h5, h6, h7]
 
 /-- Bei Steuern und Abgaben ist alles erlaubt, auch ohne Vorlauf (Abs 6). -/
 example : maengel

@@ -112,13 +112,14 @@ def josefsVerfuegung : PatVG.Patientenverfuegung.Verfuegung := {}
 
 /-- Teil 3: Josef. Die Patientenverfügung ist nur beachtlich, und weder sie noch der Wunsch der
     Kinder ist eine Erklärung nach § 5 Abs 1 Satz 3 OTPG. Mit festgestelltem Tod und
-    Registerabfrage ist die Entnahme zulässig. Läge dagegen eine ausdrückliche, den Ärzten vorliegende
+    Registerabfrage ist die Entnahme zulässig (Annahme: die Entnahmeeinheit ist geeignet, `.ja`; die Wertung
+    ist seit AP 177 eine `Wertung`). Läge dagegen eine ausdrückliche, den Ärzten vorliegende
     Ablehnung vor (hier als Erklärung eingetragen), wäre sie unzulässig. -/
 theorem josef :
     PatVG.Patientenverfuegung.status josefsVerfuegung 0 = .beachtlich ∧
-    ({ todFestgestellt := true, registerAbgefragt := true,
+    ({ todFestgestellt := true, registerAbgefragt := true, entnahmeeinheitGeeignet := .ja,
        widerspruch := { vonAngehoerigen := true } } : Verstorbene.Entnahme).ergebnis = .zulaessig ∧
-    ({ todFestgestellt := true, registerAbgefragt := true,
+    ({ todFestgestellt := true, registerAbgefragt := true, entnahmeeinheitGeeignet := .ja,
        widerspruch := { vomVerstorbenen := true, liegtAerztenVor := true } }
         : Verstorbene.Entnahme).ergebnis = .unzulaessigWiderspruch := by
   decide
@@ -130,7 +131,7 @@ theorem mia :
       { todFestgestellt := true, registerAbgefragt := true,
         widerspruch := { vomVertreterVorTod := true, imRegister := true } }
     e.ergebnis = .unzulaessigWiderspruch ∧
-    Strafbestimmungen.Verstoss.ausEntnahme e.ergebnis = some .a2z4 ∧
+    Strafbestimmungen.Verstoss.ausEntnahme e.ergebnis = .verstoss .a2z4 ∧
     (Strafbestimmungen.Verstoss.a2z4).hoechststrafe false = 36340 := by
   decide
 

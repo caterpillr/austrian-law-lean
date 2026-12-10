@@ -80,11 +80,14 @@ theorem vertragserrichtung_zehn_jahre :
 /-- **Frage:** Findet der Mietvertrags-Check zumindest alles, was die beiden Einzelprüfungen für den
     Mietvertrag (Prüfung 2) und für den Mietzins (Prüfung 9) finden?
     **Antwort:** Ja: Die Beispiele der beiden Prüfungen kommen mit denselben Mängeln heraus, und ein
-    Mangel aus Prüfung 2 oder 9 fehlt nie in der Gesamtprüfung (`abwaerts_p2`, `abwaerts_p9`). -/
+    Mangel aus Prüfung 2 oder 9 fehlt nie in der Gesamtprüfung (`abwaerts_p2`, `abwaerts_p9`).
+    Angenommen (Wertung des Prüfers, im Beispiel mit `ja` entschieden): Die starre Ausmalpflicht benachteiligt gröblich
+    (§ 879 Abs 3 ABGB); ohne diese Entscheidung bliebe die Gröblichkeit offen und der Mangel `ausmalpflichtNichtig` würde nicht gemeldet. -/
 theorem einzelpruefungen_nichts_uebersehen :
     maengel { musterVertrag with zins := zinsAltbauWien 65000 } = [.hauptmietzinsUeberHoechstzins] ∧
     maengel { musterVertrag with thermeAufMieter := true, vertragserrichtungCent := 30000,
-                                 ausmalen := .pauschalBeiRueckgabe } =
+                                 ausmalen := .pauschalBeiRueckgabe,
+                                 wertungen := { ausmalenGroeblich := .ja } } =
       [.thermeUeberwaelzung, .vertragserrichtungskosten, .ausmalpflichtNichtig] := by
   decide
 

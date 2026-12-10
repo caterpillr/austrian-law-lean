@@ -42,17 +42,17 @@ open StGB.AllgemeinerTeil StPO.Haft in
 /-- **Frage:** Ein Beschuldigter, der einer Straftat mit höchstens fünf Jahren Freiheitsstrafe
     verdächtig ist, lebt seit Jahren in geordneten Verhältnissen mit festem Wohnsitz in Wien und hat
     keine Fluchtvorbereitungen getroffen. Die Staatsanwaltschaft beantragt Untersuchungshaft, weil sie
-    fürchtet, er könnte sich absetzen. Ist die Untersuchungshaft wegen Fluchtgefahr zulässig?
+    fürchtet, er könnte sich absetzen; die Untersuchungshaft steht nicht außer Verhältnis (Wertung, hier `ja`). Ist die Untersuchungshaft wegen Fluchtgefahr zulässig?
     **Antwort:** Nein, in diesem Fall ist Fluchtgefahr „jedenfalls nicht anzunehmen“ (§ 173 Abs 3
     StPO), es fehlt also der Haftgrund (der Antrag liegt vor, das Modell setzt ihn hier ausdrücklich
     mit `antrag := true` an). Hätte er keinen festen Wohnsitz im Inland, wäre die Untersuchungshaft bei
     den übrigen Voraussetzungen zulässig. -/
 theorem frage_uhaft_fluchtgefahr :
     pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
-                  geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
+                  geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
       = .unzulaessig .keinHaftgrund ∧
     pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
-                  geordneteVerhaeltnisse := true } = .zulaessig := by
+                  geordneteVerhaeltnisse := true, verhaeltnismaessig := .ja } = .zulaessig := by
   decide
 
 open StPO.Haft in

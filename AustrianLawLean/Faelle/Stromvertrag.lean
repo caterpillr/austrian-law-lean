@@ -66,7 +66,7 @@ ElWG § 6 (`NOR40273921`), § 21 (`NOR40273936`), § 24 (`NOR40273939`), § 25 (
 
 ## Nicht modelliert
 
-* Ob die Preiserhöhung angemessen ist (hier angenommen: ja), Berechnung der Fristen nach Tagen, die
+* Ob die Preiserhöhung angemessen ist (eine Wertung, seit AP 177 vom Typ `Grundlagen.Wertung.Wertung`; hier angenommen: `ja`), Berechnung der Fristen nach Tagen, die
   Höhe der Nachzahlung und der Stromkosten, vertragliche Preisgleitklauseln (§ 21 Abs 1 Satz 2).
 * Die Rechtsfolgen eines fehlerhaften Mahnverfahrens (Schadenersatz, Wiedereinschaltung), der
   Vorauszahlungszähler (§§ 29, 30 Abs 4), der gestützte Preis (§§ 36 bis 40).
@@ -86,7 +86,7 @@ open ElWG Grundlagen.Bauen
     Monate seit Lieferbeginn am 1. September bis zur Wirksamkeit. -/
 def erhoehung : Lieferung.Preisaenderung :=
   { geschuetzt := true, unbefristet := true, mitteilungVollstaendig := false,
-    monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 4 }
+    monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 4, angemessen := .ja }
 
 /-- Teil 1: Drei Mängel: unvollständige und zu späte Mitteilung, Erhöhung vor Ablauf von sechs
     Monaten. -/

@@ -1,4 +1,5 @@
 import AustrianLawLean.StGB.Koerperverletzung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Strafgesetzbuch: Fahrlässige und grob fahrlässige Tötung (§§ 80, 81 StGB)
@@ -175,6 +176,12 @@ Urteil (AGENTS.md 4.8).
 
 * Geldstrafen (nur das Höchstmaß der Freiheitsstrafe), Strafzumessung, bedingte Nachsicht, Versuch (bei
   Fahrlässigkeitsdelikten nicht strafbar, siehe `StGB.AllgemeinerTeil.kein_versuch_bei_fahrlaessigkeit`).
+* **Wertung `befaehigtUndZumutbar` (AP 177):** Ob der Täter nach seinen geistigen und körperlichen Verhältnissen befähigt war und
+  die Sorgfalt ihm zuzumuten war (§ 6 Abs 1), ist eine Wertung vom Typ `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`),
+  früher `Bool := true`. Die Voreinstellung ist `offen`. Bei `offen` und sonst erfüllter Fahrlässigkeit liefert `beurteile` den
+  Ausgang `Ergebnis.fahrlaessigkeitOffen` (kein Strafrahmen, keine Straflosigkeit); fehlt ein anderes Element der Fahrlässigkeit,
+  steht `fahrlaessigkeitFehlt` schon fest und bleibt es bei jeder Entscheidung (`beurteile_offen_bleibt`). Die übrigen Felder
+  (`sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`) sind weiterhin `Bool := true`; sie sind ebenfalls Wertungen und ein Kandidat für eine spätere Umstellung.
 * Kausalität, objektive Zurechnung und Risikozusammenhang (Parameter `zurechenbar`), die Beurteilung der
   Sorgfaltswidrigkeit, der Vorhersehbarkeit und der Befähigung (Parameter), die Zahl der Menschen, die eine
   „größere Zahl“ ausmacht (kein Rechtssatz zu § 81 Abs 3; Richtwert etwa zehn nur aus Entscheidungen zu anderen
@@ -231,8 +238,8 @@ structure Sachverhalt where
       (OGH RS0129960). -/
   zurechenbar : Bool := true
   /-- § 6 Abs 1: Der Täter war nach seinen geistigen und körperlichen Verhältnissen befähigt und die
-      Sorgfalt war ihm zuzumuten (Schuld; Parameter). -/
-  befaehigtUndZumutbar : Bool := true
+      Sorgfalt war ihm zuzumuten (Schuld; Wertung als Parameter, Voreinstellung `offen`, seit AP 177 `Wertung`, früher `Bool := true`). -/
+  befaehigtUndZumutbar : Grundlagen.Wertung.Wertung := .offen
   /-- § 6 Abs 3, erstes Element: „ungewöhnlich und auffallend sorgfaltswidrig“ (OGH RS0135382). -/
   auffallendSorgfaltswidrig : Bool := false
   /-- § 6 Abs 3, zweites Element: Erfolgseintritt „als geradezu wahrscheinlich vorhersehbar“
@@ -261,9 +268,27 @@ def Sachverhalt.grob (s : Sachverhalt) : Bool :=
   s.auffallendSorgfaltswidrig && s.geradezuWahrscheinlich
 
 /-- Fahrlässigkeit im Sinn des § 6 Abs 1 und „herbeiführt“: objektive Sorgfaltswidrigkeit, Vorhersehbarkeit,
-    Zurechnung und Befähigung samt Zumutbarkeit. -/
-def Sachverhalt.fahrlaessig (s : Sachverhalt) : Bool :=
-  s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar && s.befaehigtUndZumutbar
+    Zurechnung und Befähigung samt Zumutbarkeit. `true` heißt „steht fest“. `false` heißt **nicht** „fehlt“: Bei offener Wertung
+    `befaehigtUndZumutbar` ist es auch `false`; ob die Fahrlässigkeit fehlt oder nur nicht feststeht, sagt `Sachverhalt.fahrlaessigNein`
+    beziehungsweise `Sachverhalt.fahrlaessigW`. -/
+def Sachverhalt.fahrlaessigFeststehend (s : Sachverhalt) : Bool :=
+  s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar && decide (s.befaehigtUndZumutbar = .ja)
+
+/-- Es steht fest, dass die Fahrlässigkeit fehlt: ein Element fehlt oder die Befähigung ist verneint (`nein`). -/
+def Sachverhalt.fahrlaessigNein (s : Sachverhalt) : Bool :=
+  !(s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar) || decide (s.befaehigtUndZumutbar = .nein)
+
+/-- Die Fahrlässigkeit als `Wertung`: Kleene-„und“ der drei Tatsachenelemente und der Wertung `befaehigtUndZumutbar`. -/
+def Sachverhalt.fahrlaessigW (s : Sachverhalt) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool (s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar)) s.befaehigtUndZumutbar
+
+/-- **Satz:** `fahrlaessigFeststehend` (`ja`) und `fahrlaessigNein` (`nein`) sind die beiden entschiedenen Fälle von `fahrlaessigW`. -/
+theorem Sachverhalt.fahrlaessigW_eq (s : Sachverhalt) :
+    (s.fahrlaessigFeststehend = true ↔ s.fahrlaessigW = .ja) ∧ (s.fahrlaessigNein = true ↔ s.fahrlaessigW = .nein) := by
+  unfold Sachverhalt.fahrlaessigFeststehend Sachverhalt.fahrlaessigNein Sachverhalt.fahrlaessigW
+  cases h : s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar <;> cases h2 : s.befaehigtUndZumutbar <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- § 81 Abs 2: Rauschzustand ohne Ausschluss der Zurechnungsfähigkeit und vorhersehbar bevorstehende
     gefährliche Tätigkeit. Der Kausalzusammenhang zwischen Rausch und Erfolg wird nicht verlangt
@@ -301,6 +326,10 @@ inductive Ergebnis where
   /-- Es fehlt die Fahrlässigkeit im Sinn des § 6 Abs 1 oder die Zurechnung („herbeiführt“); die
       §§ 80, 81 sind nicht erfüllt. Ob eine andere Strafbestimmung greift, sagt das Modell nicht. -/
   | fahrlaessigkeitFehlt
+  /-- Die Fahrlässigkeit hängt an der nicht entschiedenen Wertung `befaehigtUndZumutbar` (AP 177): Sorgfaltswidrigkeit,
+      Vorhersehbarkeit und Zurechnung liegen vor, die Befähigung samt Zumutbarkeit ist offen. Kein Strafrahmen, keine
+      Straflosigkeit. -/
+  | fahrlaessigkeitOffen
   /-- Rauschzustand, der die Zurechnungsfähigkeit ausschließt, ohne sonstige Fahrlässigkeit: § 81 Abs 2
       passt nicht; § 287 StGB und die Vorverlagerung der Fahrlässigkeit sind nicht modelliert. -/
   | vollrauschOffen
@@ -311,20 +340,22 @@ def Ergebnis.strafdrohung : Ergebnis → Option Strafdrohung
   | .norm n => some (rahmen n)
   | .keinTod => none
   | .fahrlaessigkeitFehlt => none
+  | .fahrlaessigkeitOffen => none
   | .vollrauschOffen => none
 
 /-- Prüfung einer Tötung nach §§ 80, 81 StGB in der Fassung `f`.
 
-    Seit 2016: Ist die Tat fahrlässig herbeigeführt (`fahrlaessig`), gilt § 81 Abs 1 bei grober Fahrlässigkeit
+    Seit 2016: Ist die Tat fahrlässig herbeigeführt (`fahrlaessigFeststehend`), gilt § 81 Abs 1 bei grober Fahrlässigkeit
     (§ 6 Abs 3) und § 81 Abs 2 bei dem Rausch-Fall; sind das mehr als zwei Tote im Sinn der „größeren Zahl“
     (`groessereZahl` und zumindest zwei Tote), gilt § 81 Abs 3. Sonst § 80 Abs 2 bei mehreren, sonst Abs 1.
     Bei Rausch ohne Zurechnungsfähigkeit und ohne grobe Fahrlässigkeit: `vollrauschOffen`.
+    Ist die Wertung `befaehigtUndZumutbar` offen und fehlt sonst nichts, ist das Ergebnis `fahrlaessigkeitOffen` (AP 177).
 
     Bis 2015: § 81 Abs 1 Z 1 (besonders gefährliche Verhältnisse), Z 2 (Rausch), Z 3 (gefährliches Tier),
     sonst § 80; Mehrfachtötung und größere Zahl kannte die alte Fassung nicht. -/
 def beurteile (f : Fassung) (s : Sachverhalt) : Ergebnis :=
   if s.tote = 0 then .keinTod
-  else if !s.fahrlaessig then .fahrlaessigkeitFehlt
+  else if !s.fahrlaessigFeststehend then (if s.fahrlaessigNein then .fahrlaessigkeitFehlt else .fahrlaessigkeitOffen)
   else
     match f with
     | .bis2015 =>
@@ -383,7 +414,7 @@ theorem grobe_fahrlaessigkeit_braucht_beide_elemente (s : Sachverhalt)
 
 /-- Hilfssatz: Ohne grobe Fahrlässigkeit, ohne Rausch-Fall, ohne Vollrausch und mit höchstens einem Toten
     ist es seit 2016 § 80 Abs 1. -/
-theorem ab2016_einfach (t : Sachverhalt) (h0 : t.tote ≠ 0) (hf : t.fahrlaessig = true)
+theorem ab2016_einfach (t : Sachverhalt) (h0 : t.tote ≠ 0) (hf : t.fahrlaessigFeststehend = true)
     (hg : t.grob = false) (hr : t.rauschFall81Abs2 = false) (hv : t.rausch ≠ .vollrausch)
     (hm : ¬ 2 ≤ t.tote) : beurteile .ab2016 t = .norm .n80Abs1 := by
   simp [beurteile, h0, hf, hg, hr, hv, hm]
@@ -394,7 +425,7 @@ theorem rausch_wie_grob : rahmen .n81Abs2 = rahmen .n81Abs1 := rfl
 /-- Befund: Wer fahrlässig tötet und sich zuvor berauscht hat, ohne grob fahrlässig zu handeln, hat
     mindestens das Dreifache der Höchststrafe des § 80 Abs 1 zu erwarten (36 statt 12 Monate), wenn die
     gefährliche Tätigkeit vorhersehbar war. -/
-theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahrlaessig = true)
+theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahrlaessigFeststehend = true)
     (hr : s.rausch = .berauscht) (ht : s.taetigkeitVorhersehbar = true) (hg : s.grob = false) :
     (beurteile .ab2016 s).hoechst = 3 * (beurteile .ab2016 { s with rausch := .keiner }).hoechst := by
   have hrf : s.rauschFall81Abs2 = true := by simp [Sachverhalt.rauschFall81Abs2, hr, ht]
@@ -411,7 +442,7 @@ theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahr
     (OGH RS0092367, Anwendung auf § 81 Abs 2). -/
 theorem rausch_ursaechlichkeit_unerheblich (f : Fassung) (s : Sachverhalt) (b : Bool) :
     beurteile f { s with rauschUrsaechlich := b } = beurteile f s := by
-  simp [beurteile, Sachverhalt.fahrlaessig, Sachverhalt.grob, Sachverhalt.rauschFall81Abs2]
+  simp [beurteile, Sachverhalt.fahrlaessigFeststehend, Sachverhalt.fahrlaessigNein, Sachverhalt.grob, Sachverhalt.rauschFall81Abs2]
 
 /-- Befund: Die Zahl der Strafrahmen steigt mit der Schwere: § 81 Abs 1 ist nie milder als § 80 Abs 1
     und § 81 Abs 3 ist nie milder als § 81 Abs 1 (Höchstmaß und Mindestmaß). -/
@@ -424,13 +455,14 @@ theorem staffelung :
 /-! ## Verbindung zu `StGB.Koerperverletzung` (Tod nach fahrlässiger Körperverletzung, § 88 Abs 3) -/
 
 /-- Sachverhalt der Tötung zu einer Körperverletzungs-`Tat` mit Todesfolge und fahrlässiger Schuldform:
-    leichte Fahrlässigkeit ist „fahrlässig“ ohne die zwei Elemente des § 6 Abs 3, grobe hat beide.
+    leichte Fahrlässigkeit ist „fahrlässig“ ohne die zwei Elemente des § 6 Abs 3, grobe hat beide. Die Schuldform setzt die
+    Fahrlässigkeit voraus, daher ist die Wertung `befaehigtUndZumutbar` hier `ja`.
     Andere Schuldformen (Vorsatz, Absicht) führen zu §§ 86, 87 (`beurteile` dort), nicht hierher. -/
 def zuToetung (t : Koerperverletzung.Tat) : Option Sachverhalt :=
   match t.schuld with
-  | .leichteFahrlaessigkeit => some {}
+  | .leichteFahrlaessigkeit => some { befaehigtUndZumutbar := .ja }
   | .grobeFahrlaessigkeit =>
-    some { auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }
+    some { befaehigtUndZumutbar := .ja, auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }
   | _ => none
 
 /-- Befund: Stirbt das Opfer einer fahrlässigen Körperverletzung, gilt nicht § 88, sondern bei leichter
@@ -463,11 +495,52 @@ theorem rausch_88_abs3 :
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Ausgang von `beurteile` und jede Norm kommt vor) -/
 
-/-- Fahrlässige Tötung eines Menschen ohne weitere Merkmale. -/
-def einfach : Sachverhalt := {}
+/-- Fahrlässige Tötung eines Menschen ohne weitere Merkmale. Die Wertung `befaehigtUndZumutbar` ist hier mit `ja` entschieden
+    (Annahme des Beispiels; ohne Angabe wäre sie `offen`, siehe `einfach_offen`). -/
+def einfach : Sachverhalt := { befaehigtUndZumutbar := .ja }
 
 /-- Grob fahrlässige Tötung eines Menschen: beide Elemente des § 6 Abs 3 liegen vor. -/
 def grobSv : Sachverhalt := { einfach with auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }
+
+/-- **Beispiel (offene Wertung, AP 177):** Ohne Entscheidung zur Befähigung samt Zumutbarkeit ist das Ergebnis `fahrlaessigkeitOffen`: kein
+    Strafrahmen und keine Straflosigkeit. Mit `ja` gilt § 80 Abs 1, mit `nein` fehlt die Fahrlässigkeit. -/
+theorem einfach_offen :
+    beurteile .ab2016 { einfach with befaehigtUndZumutbar := .offen } = .fahrlaessigkeitOffen ∧
+    (beurteile .ab2016 { einfach with befaehigtUndZumutbar := .offen }).strafdrohung = none ∧
+    beurteile .ab2016 { einfach with befaehigtUndZumutbar := .ja } = .norm .n80Abs1 ∧
+    beurteile .ab2016 { einfach with befaehigtUndZumutbar := .nein } = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 { grobSv with befaehigtUndZumutbar := .offen } = .fahrlaessigkeitOffen := by decide
+
+/-- **Satz (bestimmt bleibt bestimmt, AP 177):** Ist die Wertung `befaehigtUndZumutbar` offen und das Ergebnis dennoch nicht
+    `fahrlaessigkeitOffen` (kein Toter, oder ein Element der Fahrlässigkeit fehlt), so bleibt es bei jeder Entscheidung der Wertung
+    dabei. Die Befähigung muss dann nicht geklärt werden. -/
+theorem beurteile_offen_bleibt (f : Fassung) (s : Sachverhalt) (w : Grundlagen.Wertung.Wertung)
+    (h : s.befaehigtUndZumutbar = .offen) (hb : beurteile f s ≠ .fahrlaessigkeitOffen) :
+    beurteile f { s with befaehigtUndZumutbar := w } = beurteile f s := by
+  by_cases h0 : s.tote = 0
+  · simp [beurteile, h0]
+  · cases hA : (s.sorgfaltswidrig && s.vorhersehbar && s.zurechenbar) with
+    | false =>
+      simp [beurteile, h0, Sachverhalt.fahrlaessigFeststehend, Sachverhalt.fahrlaessigNein, hA]
+    | true =>
+      exfalso
+      apply hb
+      simp [beurteile, h0, Sachverhalt.fahrlaessigFeststehend, Sachverhalt.fahrlaessigNein, hA, h]
+
+/-- Anwendung auf ein Beispiel (Nicht-Leerheit der Annahmen: Wertung offen, Ergebnis nicht `fahrlaessigkeitOffen`): Ist die
+    Sorgfaltswidrigkeit verneint, steht `fahrlaessigkeitFehlt` schon bei offener Befähigung fest und bleibt bei `ja`. -/
+example : beurteile .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .ja } =
+    beurteile .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .offen } :=
+  beurteile_offen_bleibt .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .offen } .ja rfl
+    (by decide)
+
+/-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Bei offener Befähigung ist das Ergebnis `fahrlaessigkeitFehlt`, wenn
+    die Sorgfaltswidrigkeit fehlt, und `keinTod`, wenn niemand starb; beides unabhängig von der Wertung. -/
+theorem offene_befaehigung_feststehend :
+    beurteile .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .offen } = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .nein } = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 { einfach with sorgfaltswidrig := false, befaehigtUndZumutbar := .ja } = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 { einfach with tote := 0, befaehigtUndZumutbar := .offen } = .keinTod := by decide
 
 /-- Alle Ausgänge und alle Normen der neuen Fassung: kein Tod, fehlende Fahrlässigkeit, Vollrausch,
     § 80 Abs 1 und 2, § 81 Abs 1, 2 und 3. -/

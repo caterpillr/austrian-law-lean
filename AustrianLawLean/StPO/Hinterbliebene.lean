@@ -36,6 +36,8 @@ Abgefragt mit `ris.py judikatur`: OGH (Justiz) „StPO §65“ (6 Treffer), „S
 * **Bei Todesfolge nie Diversion ohne den Angehörigenfall (`todesfolge_sperrt_diversion`):** Hat die Tat den Tod
   zur Folge und wurde kein Angehöriger des Beschuldigten fahrlässig getötet, ist Diversion nie geboten, gleich
   welche Strafdrohung (auch bei § 81 Abs 3, bis 5 Jahre, und § 80 Abs 1, bis 1 Jahr).
+* **Ohne Strafdrohung ist die Diversionsfrage offen (`offen_nie_diversion_geboten`):** Bei den Ergebnissen ohne Strafrahmen (kein Toter,
+  Fahrlässigkeit fehlt oder ist offen, Vollrausch offen) liefert `diversionsFall` `none`; „Diversion geboten“ folgt daraus nie.
 * **Jeder nahe Hinterbliebene ist Opfer, der Lebensgefährte des Sohnes nicht (`hinterbliebene_opfer`):**
   Ehegatte, eingetragener Partner, Lebensgefährte, Verwandte in gerader Linie, Geschwister und sonstige
   Unterhaltsberechtigte sind Opfer, sobald der Tod durch eine Straftat herbeigeführt worden sein könnte; nur mit
@@ -92,26 +94,54 @@ theorem hinterbliebene_opfer :
   decide
 
 /-- Der Diversionsfall zu einem Ergebnis aus `StGB.FahrlaessigeToetung`: Strafdrohung des Delikts, die
-    Todesfolge liegt vor, wenn ein Mensch starb. -/
-def diversionsFall (e : Ergebnis) (schwereSchuld angehoerigerAusnahme : Bool) : Diversion.Fall :=
-  { drohung := e.strafdrohung.getD .straflos, todesfolge := true, schwereSchuld := schwereSchuld,
-    todAngehoerigerAusnahme := angehoerigerAusnahme }
+    Todesfolge liegt vor, wenn ein Mensch starb.
+
+    **`none` heißt: die Diversionsfrage ist offen.** Hat das Ergebnis keine Strafdrohung (kein Toter, Fahrlässigkeit fehlt, Fahrlässigkeit offen
+    wegen der Wertung der Befähigung, Vollrausch offen), liefern die §§ 80, 81 StGB keinen Strafrahmen; dann wird weder „straflos“ noch
+    ein Höchstmaß erfunden, und die Prüfung nach § 198 StPO findet nicht statt (`offen_nie_diversion_geboten`). -/
+def diversionsFall (e : Ergebnis) (schwereSchuld angehoerigerAusnahme : Bool) : Option Diversion.Fall :=
+  e.strafdrohung.map fun d =>
+    { drohung := d, todesfolge := true, schwereSchuld := schwereSchuld,
+      todAngehoerigerAusnahme := angehoerigerAusnahme }
+
+/-- Der Ausgang der Diversionsprüfung zu einem Ergebnis; `none`: ohne Strafdrohung nicht entschieden (siehe `diversionsFall`). -/
+def diversionsErgebnis (e : Ergebnis) (schwereSchuld angehoerigerAusnahme : Bool) : Option Diversion.Ergebnis :=
+  (diversionsFall e schwereSchuld angehoerigerAusnahme).map Diversion.ergebnis
 
 /-- Befund (§ 198 Abs 2 Z 3 StPO): Ohne den Angehörigenfall ist bei einem Todesfall nie Diversion geboten. -/
 theorem todesfolge_sperrt_diversion (e : Ergebnis) (s : Bool) :
-    Diversion.ergebnis (diversionsFall e s false) ≠ .diversionGeboten := by
+    diversionsErgebnis e s false ≠ some .diversionGeboten := by
   intro h
-  have := (Diversion.diversion_nur_wenn_alles_erfuellt _ h).2.2.1
-  simp [Diversion.zulaessig, diversionsFall] at this
+  unfold diversionsErgebnis diversionsFall at h
+  cases hd : e.strafdrohung with
+  | none => simp [hd] at h
+  | some d =>
+    simp [hd] at h
+    have := (Diversion.diversion_nur_wenn_alles_erfuellt _ h).2.2.1
+    simp [Diversion.zulaessig] at this
+
+/-- **Befund (offen bleibt offen):** Hat ein Ergebnis keine Strafdrohung, ist die Diversion weder geboten noch unzulässig, sondern
+    nicht geprüft (`none`). Das gilt auch für die Offen-Ausgänge `fahrlaessigkeitOffen` und `vollrauschOffen`, ebenso für `keinTod` und
+    `fahrlaessigkeitFehlt`; „Diversion geboten“ kommt bei ihnen nie heraus, gleich wie die übrigen Parameter stehen. Und umgekehrt:
+    Wo es eine Strafdrohung gibt, liegt ein Fall vor. -/
+theorem offen_nie_diversion_geboten (s a : Bool) :
+    diversionsErgebnis .fahrlaessigkeitOffen s a = none ∧ diversionsErgebnis .vollrauschOffen s a = none ∧
+    diversionsErgebnis .keinTod s a = none ∧ diversionsErgebnis .fahrlaessigkeitFehlt s a = none ∧
+    ∀ e : Ergebnis, (diversionsFall e s a).isSome = e.strafdrohung.isSome := by
+  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+  intro e
+  cases e <;> rfl
 
 /-- Nicht-Leerheit: Bei einem Todesfall (nach § 81 Abs 3 bis zu 5 Jahre, sonst § 80 Abs 1 bis 1 Jahr) ist
-    Diversion nur im Angehörigenfall geboten; bei schwerer Schuld auch dann nicht. -/
+    Diversion nur im Angehörigenfall geboten; bei schwerer Schuld auch dann nicht. Ohne Strafdrohung (`fahrlaessigkeitOffen`) ist
+    die Frage offen, auch im Angehörigenfall. -/
 theorem beispiele_diversion :
-    Diversion.ergebnis (diversionsFall (.norm .n80Abs1) false false) = .unzulaessig ∧
-    Diversion.ergebnis (diversionsFall (.norm .n80Abs1) false true) = .diversionGeboten ∧
-    Diversion.ergebnis (diversionsFall (.norm .n81Abs3) false true) = .diversionGeboten ∧
-    Diversion.ergebnis (diversionsFall (.norm .n81Abs3) true true) = .unzulaessig ∧
-    Diversion.ergebnis (diversionsFall (.norm .n81Abs2) false false) = .unzulaessig := by
+    diversionsErgebnis (.norm .n80Abs1) false false = some .unzulaessig ∧
+    diversionsErgebnis (.norm .n80Abs1) false true = some .diversionGeboten ∧
+    diversionsErgebnis (.norm .n81Abs3) false true = some .diversionGeboten ∧
+    diversionsErgebnis (.norm .n81Abs3) true true = some .unzulaessig ∧
+    diversionsErgebnis (.norm .n81Abs2) false false = some .unzulaessig ∧
+    diversionsErgebnis .fahrlaessigkeitOffen false true = none := by
   decide
 
 end AustrianLawLean.StPO.Hinterbliebene

@@ -74,11 +74,12 @@ open AVG.Fristen AVG.Bescheid in
     11. Jänner 2027. Bekomme ich Wiedereinsetzung, wenn ich am 25. Jänner 2027 den Antrag samt der
     nachgeholten Handlung stelle, und wenn ich erst am 26. Jänner komme?
     **Antwort:** Ja, am 25. Jänner (zwei Wochen nach Wegfall des Hindernisses, unter der Annahme, dass das
-    Ereignis glaubhaft ist und höchstens ein minderer Grad des Versehens vorliegt); nein, am 26. Jänner
-    ist der Antrag verspätet (§ 71 Abs 2 AVG). -/
+    Ereignis glaubhaft ist, höchstens ein minderer Grad des Versehens vorliegt und ich durch die Versäumung einen Rechtsnachteil
+    erleide, den das Modell als Wertung mit `ja` ansetzt); nein, am 26. Jänner ist der Antrag verspätet (§ 71 Abs 2 AVG), gleich wie
+    die Wertung zum Rechtsnachteil ausfällt. -/
 theorem frage_wiedereinsetzung :
     entscheide kalender2026 { grund := .ereignis true true .keines, wegfall := tagNr 2027 1 11,
-                              antragTag := tagNr 2027 1 25 } = .zuBewilligen ∧
+                              antragTag := tagNr 2027 1 25, rechtsnachteil := .ja } = .zuBewilligen ∧
     entscheide kalender2026 { grund := .ereignis true true .keines, wegfall := tagNr 2027 1 11,
                               antragTag := tagNr 2027 1 26 } = .verspaetet := by
   decide

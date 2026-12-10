@@ -103,9 +103,14 @@ theorem lena_grob :
   decide
 
 /-- Teil 3: War Lena nur leicht fahrlässig, kann die Bank höchstens 50 Euro verlangen (§ 68 Abs 1);
-    war ihr Missbrauch unbemerkbar (etwa bei einer Täuschung, die sie nicht bemerken konnte), nichts. -/
+    war ihr Missbrauch unbemerkbar (etwa bei einer Täuschung, die sie nicht bemerken konnte), nichts.
+    Seit AP 177 ist die Wertung, ob die Vorgänge auf einem missbräuchlich verwendeten Zahlungsinstrument
+    beruhen (`instrumentMissbraucht`), eine `Wertung` mit Voreinstellung `offen`: Hier ist sie mit `.ja`
+    angenommen (Annahme, die Zahlung beruht auf den abgegriffenen Zugangsdaten); ohne diese Annahme ist die
+    Haftung bei leichter Fahrlässigkeit `.selbstbehaltOffen`. -/
 theorem lena_leicht :
-    haftung { lena with verletzung63 := .leicht } = .bis 5000 ∧
+    haftung { lena with verletzung63 := .leicht, instrumentMissbraucht := .ja } = .bis 5000 ∧
+    haftung { lena with verletzung63 := .leicht } = .selbstbehaltOffen ∧
     haftung { lena with verletzung63 := .leicht, nichtBemerkbar := true } = .keine ∧
     haftung { lena with verletzung63 := .keines } = .keine := by
   decide

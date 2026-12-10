@@ -26,9 +26,12 @@ open ZaDiG.NichtAutorisiert in
 /-- **Frage:** Ich habe auf einer gefälschten Bankseite meine Daten eingegeben, war dabei aber nur
     leicht fahrlässig. Hafte ich der Bank dann für den vollen Schaden von 5 000 Euro? **Antwort:** Nein,
     bei leichter Fahrlässigkeit höchstens bis 50 Euro (§ 68 Abs 1 ZaDiG 2018); bei grober Fahrlässigkeit
-    wäre es der gesamte Schaden, der aber nach den Umständen geteilt werden kann (§ 68 Abs 3 und 4). -/
+    wäre es der gesamte Schaden, der aber nach den Umständen geteilt werden kann (§ 68 Abs 3 und 4).
+    Angenommen ist, dass die Zahlungen auf einem missbräuchlich verwendeten Zahlungsinstrument beruhen
+    (Wertung `instrumentMissbraucht := .ja`); bleibt das offen, ist die Haftung bei leichter Fahrlässigkeit
+    `.selbstbehaltOffen`. -/
 theorem frage_leichte_fahrlaessigkeit_50_euro :
-    haftung { schadenCent := 500000, verletzung63 := .leicht } = .bis 5000 := by
+    haftung { schadenCent := 500000, verletzung63 := .leicht, instrumentMissbraucht := .ja } = .bis 5000 := by
   decide
 
 open ZaDiG.NichtAutorisiert in

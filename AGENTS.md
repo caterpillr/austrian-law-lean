@@ -98,7 +98,11 @@ prüfbar und aussagekräftig** ist:
    * **Kein `sorry`, kein `axiom`, kein `native_decide`, kein `#exit`, kein `debug.*`.**
    * Deutsche Bezeichner und Kommentare, keine Umlaute in Dateinamen.
    * Geld in ganzen Cent (`Int`/`Nat`), Quoten als `Rat` oder ganzzahlige Kreuzmultiplikation.
-   * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden.
+   * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden. Eine Wertung hat den Typ
+     `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), nie `Bool := true` oder `:= false`; als Voreinstellung ist nur `.offen`
+     erlaubt (sichtbar im Feld), nie `.ja` oder `.nein`. Der Ergebnistyp hat dafür einen eigenen Offen-Ausgang, und eine Bool-Funktion
+     „steht fest“ heißt `…Festgestellt` oder `…Feststehend` (ihr `false` darf nicht wie „nein“ wirken). Wer eine Wertung entscheidet,
+     nennt die Annahme dort, wo der Leser das Ergebnis liest (Näheres im Kopf von `Grundlagen/Wertung.lean`).
    * Gesetzesverweise sind Lean-Imports.
    * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
      oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.

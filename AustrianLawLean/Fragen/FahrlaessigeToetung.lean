@@ -13,22 +13,37 @@ namespace AustrianLawLean.Fragen.FahrlaessigeToetung
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
 /-- **Frage:** Ich bin auf einer Autobahn bei Nacht 155 km/h gefahren, wo wegen der Verhältnisse konkret 70 km/h einzuhalten waren (angeordnet war 100 km/h), und habe
-    einen Menschen getötet. Gilt für mich nur der Strafrahmen der einfachen fahrlässigen Tötung (bis ein Jahr)?
+    einen Menschen getötet; ich war befähigt, und die Sorgfalt war mir zuzumuten. Gilt für mich nur der Strafrahmen der einfachen
+    fahrlässigen Tötung (bis ein Jahr)?
     **Antwort:** Nein, nach dem OGH (12 Os 19/25y) war das grob fahrlässig, wenn Sorgfaltsverstoß und
-    Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. -/
+    Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. (Die Befähigung ist eine Wertung; das Modell
+    nimmt sie hier als `ja` an.) -/
 theorem frage_155_statt_70 :
-    (beurteile .ab2016 { auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }).strafdrohung
+    (beurteile .ab2016 { auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true,
+                         befaehigtUndZumutbar := .ja }).strafdrohung
       = some (.freiheitsstrafeMonate 0 36) := by
   decide
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
 /-- **Frage:** Ich habe nach vier Bier einen Fußgänger leicht fahrlässig getötet, obwohl ich wusste, dass ich
-    noch fahren musste. Gilt für mich trotzdem nur § 80 StGB (bis ein Jahr)?
+    noch fahren musste; ich war befähigt, und die Sorgfalt war mir zuzumuten. Gilt für mich trotzdem nur § 80 StGB (bis ein Jahr)?
     **Antwort:** Nein, bei einem Rauschzustand, der die Zurechnungsfähigkeit nicht ausschließt, gilt
     § 81 Abs 2 StGB wie bei grober Fahrlässigkeit, bis drei Jahre; auf den Zusammenhang von Rausch und Unfall
     kommt es nicht an. -/
 theorem frage_rausch :
-    beurteile .ab2016 { rausch := .berauscht } = .norm .n81Abs2 := by
+    beurteile .ab2016 { rausch := .berauscht, befaehigtUndZumutbar := .ja } = .norm .n81Abs2 := by
+  decide
+
+open AustrianLawLean.StGB.FahrlaessigeToetung in
+/-- **Frage:** Ich habe durch ein sorgfaltswidriges, vorhersehbares Verhalten einen Menschen getötet; ob ich nach meinen geistigen und
+    körperlichen Verhältnissen befähigt war und die Sorgfalt mir zuzumuten war, ist nicht entschieden. Welchen Strafrahmen nennt das Modell?
+    **Antwort:** Keinen: Das Ergebnis ist „Fahrlässigkeit offen“ (nicht „straflos“ und nicht § 80), solange die Wertung nicht
+    entschieden ist. Fehlt dagegen schon die objektive Sorgfaltswidrigkeit, steht „Fahrlässigkeit fehlt“ fest, gleich wie die
+    Wertung ausfällt. -/
+theorem frage_befaehigung_offen :
+    beurteile .ab2016 { befaehigtUndZumutbar := .offen } = .fahrlaessigkeitOffen ∧
+    (beurteile .ab2016 { befaehigtUndZumutbar := .offen }).strafdrohung = none ∧
+    beurteile .ab2016 { sorgfaltswidrig := false, befaehigtUndZumutbar := .offen } = .fahrlaessigkeitFehlt := by
   decide
 
 open AustrianLawLean.StGB.Verkehrsunfall StVO.Alkohol in
@@ -56,7 +71,7 @@ open AustrianLawLean.StPO.Hinterbliebene AustrianLawLean.StGB.FahrlaessigeToetun
     **Antwort:** Nein, die Todesfolge sperrt die Diversion (§ 198 Abs 2 Z 3 StPO), es sei denn, ich habe einen
     Angehörigen fahrlässig getötet und eine Bestrafung erscheint wegen der psychischen Belastung nicht geboten. -/
 theorem frage_diversion_bei_tod :
-    AustrianLawLean.StPO.Diversion.ergebnis (diversionsFall (.norm .n81Abs2) false false) = .unzulaessig := by
+    diversionsErgebnis (.norm .n81Abs2) false false = some .unzulaessig := by
   decide
 
 end AustrianLawLean.Fragen.FahrlaessigeToetung
