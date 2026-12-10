@@ -44,6 +44,22 @@ Zeugnissen von Privatschulen; VwGH Ro 2024/15/0019 (2. 9. 2026) betrifft die Ums
 `ECLI:AT:VWGH:2026:RO2024150019.J04`: eine getrennte nach-schulische Tagesbetreuung ohne Annahmezwang sei „prima facie“ keine der
 öffentlichen Hand vorbehaltene Tätigkeit). Zu den Mindestzahlen oder zur Frist gibt es keine Entscheidung.
 
+**Materialien zu § 8d Abs 3 (Issue #190, teilweise; keine bindende Quelle):** Die Zahl 12 und die schulartenübergreifende
+Führung wurden gemeinsam durch BGBl. I Nr. 73/2011 eingeführt (Fassung ab 1. 8. 2011; Fassung davor nur „ab 15“; Z 2 der Novelle,
+Grundsatzbestimmung, Ausführungsgesetze binnen einem Jahr). ErläutRV 1209 BlgNR XXIV. GP (www.parlament.gv.at, Dokument
+`fnameorig_221888`), Zu Z 1a und 2: „[…] zunächst eine klassen-, dann eine schulstufen-, dann eine schul- und erst dann eine
+schulartenübergreifende Führung anzustreben ist.“ und „Mit der Ergänzung um den Satzteil ‚bei sonstigem Nichtzustandekommen einer
+schulischen Tagesbetreuung auch bei schulartenübergreifender Führung jedenfalls ab 12 angemeldeten Schülern‘ soll sichergestellt
+werden, dass bei Nichterreichung der nötigen Eröffnungszahl für eine Betreuungsgruppe bei Ausnützen aller gesetzlich vorgesehenen
+Möglichkeiten der übergreifenden Führung eine Betreuungsgruppe auch bei einer niedrigeren Schülerzahl zustande kommt.“ Im
+Allgemeinen Teil (Kosten): „[…] die Möglichkeit, nach Ausschöpfung der Prüfung der schul- oder schulartenübergreifenden
+Gruppenbildung, auch bei einer angemeldeten Zahl von mindestens 12 Schülerinnen und Schülern ein Gruppe eröffnen zu können.“
+Danach ist die 12 eine Auffangzahl nach Ausschöpfen aller übergreifenden Führung, nicht eine Zahl, die nur bei einer bestimmten
+Führungsart gilt; ob die Länder sie auch ohne schulartenübergreifende Führung anwenden müssen, sagen die Materialien nicht. Die
+Länder bleiben bei der Gruppengröße frei („bleibt es den Ländern unbenommen, auf landesgesetzlicher Ebene Regelungen […] zu
+treffen“). Das Ausführungsgesetz Niederösterreich (NÖ Pflichtschulgesetz) wiederholt den Wortlaut des Grundsatzgesetzes und
+entscheidet die Frage daher nicht.
+
 ## Befunde
 
 * **Ab 15, in Notfällen ab 12 (`tagesbetreuung_grenze`):** 14 angemeldete Schüler lösen die Pflicht nach § 8d Abs 3 nicht aus,
@@ -61,7 +77,11 @@ Zeugnissen von Privatschulen; VwGH Ro 2024/15/0019 (2. 9. 2026) betrifft die Ums
 **Annahmen:** (1) § 8d Abs 3 wird als Mindestzahl „jedenfalls“ verstanden: ab 15 immer, ab 12 bei sonstigem Nichtzustandekommen;
 unterhalb gibt es keine Pflicht aus dieser Regel (der Ausgang `nichtAusDieserRegel` heißt nicht „verboten“). Ob die Zahl 12 nur
 für die schulartenübergreifende Führung gilt (Wortlaut „auch bei schulartenübergreifender Führung“), ist als Lesart
-offen; das Modell wendet sie auf jede Führung an und entscheidet die Frage nicht. (2) „Zu geringe Schülerzahl“ in § 8h Abs 2 wird als „unter acht“ gelesen; das Gesetz sagt nur „jedenfalls ab acht“.
+offen; das Modell wendet sie auf jede Führung an und entscheidet die Frage nicht. Issue #190, teilweise: Die Materialien zur
+Einführung der Zahl 12 (BGBl. I Nr. 73/2011, ErläutRV 1209 BlgNR XXIV. GP) sprechen dafür, dass die 12 erst nach Ausschöpfen aller
+Möglichkeiten übergreifender Führung (einschließlich der schulartenübergreifenden) greift; der Parameter
+`sonstNichtZustandegekommen` ist als „auch nach Ausschöpfen aller übergreifenden Führung kein Zustandekommen“ zu lesen (siehe
+Rechtsprechung, Materialien). Eine bindende Entscheidung dazu fehlt weiterhin. (2) „Zu geringe Schülerzahl“ in § 8h Abs 2 wird als „unter acht“ gelesen; das Gesetz sagt nur „jedenfalls ab acht“.
 (3) „Zwei Drittel“ heißt `2 · gesamt ≤ 3 · zustimmende` (mindestens). (4) Das Sprachförderkonzept wird nach der Kalenderjahr-
 Regel gerechnet: das vorangehende Schuljahr des Schuljahres, das im September `jahr` beginnt, enthält den 31. März `jahr`;
 die Zählweise der Tage ist nicht geregelt, die Frist wird als Datum geprüft. Für Schuljahre vor 2026/27 ist die Frist nicht
