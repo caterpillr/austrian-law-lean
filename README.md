@@ -177,6 +177,8 @@ Law as Code in Österreich:
 - [dg996/dvns-law](https://github.com/dg996/dvns-law) (Italien): staatliches Recht seit 1861 und Regionalrecht,
   1 658 Verweise auf Aufgehobenes und Textfehler, jeder als Satz in Lean
   ([Projektseite](https://dovevannoinostrisoldi.com/studi/dvns-law))
+- [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan) (Indien): die Verfassung mit allen 106
+  Änderungen als Lean-Text, Regeln mit Zitat, Gesetzentwürfe gegen 39 Tests ([Webseite](https://leanvidhan.kuber.studio))
 
 Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](https://dev.harald.schil.ly/austrian-law-lean/verwandte.html).
 

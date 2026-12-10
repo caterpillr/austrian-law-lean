@@ -1,9 +1,19 @@
 # Verwandte Projekte
 
 Anfang Dezember 2026 sind drei Projekte erschienen, die das Recht eines ganzen Landes in Lean 4 schreiben: für die
-USA, für Kanada und für Italien. Diese Seite vergleicht sie mit diesem Projekt und hält fest, was wir von ihnen
-lernen können. Stand: 9. 12. 2026, gelesen wurden die Repositorien, ihre Beschreibungen und Teile des Codes, nicht
-jede Ergebnisdatei.
+USA, für Kanada und für Italien. Ein viertes, leanvidhan, formalisiert die Verfassung Indiens. Diese Seite vergleicht sie
+mit diesem Projekt und hält fest, was wir von ihnen lernen können. Stand: 9. 12. 2026 (leanvidhan: 10. 12. 2026), gelesen
+wurden die Repositorien, ihre Beschreibungen und Teile des Codes, nicht jede Ergebnisdatei.
+
+Diese Seite ist die ausführliche Sammlung aller verwandten Projekte. README und Paper nennen sie nur kurz und verweisen
+hierher. Eine Übersicht in einer Zeile je Projekt:
+
+- USA: [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), geltendes Bundesrecht und 27 Bundesstaaten.
+- Kanada: [richardsondx/lean-canadian-law](https://github.com/richardsondx/lean-canadian-law), alle Bundesgesetze und Verordnungen.
+- Italien: [dg996/dvns-law](https://github.com/dg996/dvns-law), staatliches Recht seit 1861 und Regionalrecht.
+- Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan), die Verfassung mit allen Änderungen.
+- Österreich: [Offenes Recht](https://offenesrecht.at/), Plattform mit Bereich „Law as Code“.
+- Weitere: [Catala](https://github.com/catalalang/catala), [lexifina/global-law](https://github.com/lexifina/global-law).
 
 Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
 [Offenes Recht](#offenes-recht-osterreich), weiter unten.
@@ -134,9 +144,46 @@ Ablaufdatum aufgehoben ist. Die Hochrechnung (rund 17 400 Absätze mit Fehler, 9
 Doppellesung von 400 Absätzen, die beide Male derselbe KI-Agent gemacht hat; das Projekt sagt selbst, dass die
 Unabhängigkeit der Lesungen begrenzt ist.
 
+## Indien: leanvidhan
+
+**Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan)** („The Indian Constitution Lean
+Formalisation Project“, Apache-2.0, angelegt am 8. 12. 2026), mit der Seite
+[leanvidhan.kuber.studio](https://leanvidhan.kuber.studio). Alle Zahlen in diesem Abschnitt sind Angaben des Projekts
+(README), nicht von uns nachgezählt. Gelesen wurden README, Verzeichnisstruktur, Lakefile und NOTICE, nicht die
+einzelnen Beweise.
+
+Formalisiert ist **ein** Text, die Verfassung Indiens, dafür mit ihrer ganzen Geschichte: der Text von 1949, alle 106
+Änderungsgesetze als 710 genaue Einzeländerungen, und die heutige amtliche Ausgabe. Der Kern ist eine Wiedergabe: Man
+beginnt mit dem Text von 1949, wendet die Änderungen der Reihe nach an und muss die amtliche Ausgabe Wort für Wort
+erhalten; das steht für alle 507 Bestimmungen als Satz in Lean (mit decide im Kernel). Dazu die Kunstgriffe: Ein Text ist
+eine Zahl (seine Bytes zur Basis 256), sodass das Ausschneiden einer Klausel im Kernel eine Division ist; die
+Änderungen wurden mutationsgetestet (710 Änderungen absichtlich verfälscht, Lean wies 2 955 von 2 974 Ergebnissen
+zurück, die 19 übrigen liegen in inzwischen gestrichenen Artikeln). Lean 4.36 ohne Mathlib, 181 Lean-Dateien, laut
+Prüfskript ohne sorry, ohne native_decide und nur mit den Standardaxiomen.
+
+Darauf liegen mehrere Schichten. Erstens eine Regelschicht: Jede Zeile der 472 geltenden Bestimmungen ist von einem
+Sprachmodell in „wer muss, darf oder darf nicht was“ gelesen, 2 623 Regeln, jede mit wörtlichem Zitat; Lean prüft, dass
+jedes Zitat stimmt und keine Zeile übersprungen ist, nicht aber, dass die Regel bedeutet, was die Zeile sagt (das schreibt
+das Projekt selbst unter „Limits“). Zweitens ein Datenbestand über andere Gesetze: Die Texte von 873 Zentralgesetzen sind
+eingelesen, 2 321 Stellen, an denen indisches Recht veraltet oder fehlerhaft ist (etwa Verweise auf aufgehobene
+Gesetze), sind aufgelistet. Drittens eine kleine Sprache für Gesetzentwürfe: Ein Entwurf (Änderungsklauseln wie
+„ersetze diese Worte durch jene“) wird von Lean nur übersetzt, wenn die Worte am Stichtag wirklich im Artikel stehen,
+und 39 Tests der Verfassung zeigen, was der Entwurf bricht; eine zweite Fassung der Sprache in JavaScript läuft im Browser.
+Viertens Fallstudien mit Beweisen, etwa dass die im 132. Änderungsgesetz-Entwurf vorgesehene Erhöhung der Sitze um
+fünfzig Prozent für 19 von 36 Bundesstaaten keine ganze Zahl ergibt, und ein Satz über die Lehre von den Grundstrukturen
+der Verfassung. Die vier Entwürfe (129. bis 132.) stehen als Lean-Dateien im Repo.
+
+**Unterschiede zu diesem Projekt.** Gemeinsam ist die Tiefe: Auch leanvidhan beweist Sätze über Modelle und rechnet mit
+Fristen, nicht nur mit Verweisen, und prüft Gesetzentwürfe vor dem Beschluss. Anders ist der Zuschnitt. leanvidhan nimmt
+einen einzigen Text, die Verfassung, und geht in der Änderungsgeschichte bis ins einzelne Wort; dieses Projekt nimmt viele
+Gesetze und geht bei jedem nur so weit, wie ein Modell für einen Sachverhalt es braucht. Eine Rechtsprechungsschicht fehlt
+dort noch: Die Entscheidungen des Supreme Court stehen unter „What's next“, nicht im Bestand. Und die 2 623 Regeln sind dort
+Daten mit Zitat; die Beweise stehen in von Hand geschriebenen Modellen und Fallstudien daneben, nicht in Regeln, die einen
+Sachverhalt beurteilen. Ob und wie weit das Projekt Fassungen anderer Gesetze nach Stichtag führt, haben wir nicht geprüft.
+
 ## Was anders ist
 
-Alle drei prüfen das Gesetz **von außen**: seine Struktur, seine Verweise, seinen Wortlaut. Sie sind breit (ein
+Alle drei oben (USA, Kanada, Italien) prüfen das Gesetz **von außen**: seine Struktur, seine Verweise, seinen Wortlaut. Sie sind breit (ein
 ganzes Rechtssystem) und flach. Was Lean dort beweist, ist schmal: Aus den eingelesenen Daten folgt, dass ein Verweis
 ins Leere geht. Ob die Daten richtig gelesen sind, beweist es nicht; das sagen alle drei offen. Die eigentliche Arbeit
 steckt im Einlesen der amtlichen Quellen und in der Messung, wie oft das Einlesen irrt. Inhaltliche Fehler
@@ -150,9 +197,9 @@ je Arbeitspaket. Nichts davon haben die drei anderen; ihre Regelschichten halten
 rechnen aber nicht mit ihnen (ausgenommen die kanadische Regelschicht mit Formeln für den Canada Workers Benefit). Umgekehrt fehlt hier jede Prüfung über
 das ganze Rechtssystem.
 
-Gemeinsam ist allen vier: Jede Aussage hängt an einem wörtlichen Zitat, das gegen den amtlichen Text geprüft wird
-(hier tools/zitate.py). Die USA, Kanada und dieses Projekt schließen außerdem sorry, zusätzliche Axiome und
-native_decide ausdrücklich aus.
+Gemeinsam ist allen fünf: Jede Aussage hängt an einem wörtlichen Zitat, das gegen den amtlichen Text geprüft wird
+(hier tools/zitate.py; in Indien übersetzt Lean eine Änderung nur, wenn die Worte da sind). Die USA, Kanada, Indien und dieses Projekt
+schließen außerdem sorry, zusätzliche Axiome und native_decide ausdrücklich aus.
 
 Haralds Erwartung war: Der Ansatz ist ganz anders, übertragbar ist wenig. Für den Kern stimmt das. Übertragbar sind
 aber einige Arbeitsweisen, und eine Lücke wird sichtbar: Österreich fehlt in der Reihe der Länder, deren Verweise
@@ -179,7 +226,8 @@ Die drei Projekte zeigen vier blinde Flecken dieses Projekts.
 4. **Wir wissen nicht, ob die Sätze die Modelle festnageln.** Die USA testen den Bau selbst, unter anderem mit
    veränderten Beweisen. Das Gegenstück hier wären Mutationstests: einen Betrag, eine Frist oder einen Vergleich im
    Modell verändern (25 % statt 20 %, 15 statt 14 Tage, kleiner statt kleiner-gleich) und prüfen, ob dann ein Satz,
-   ein Fall oder eine Frage fehlschlägt. Überlebt eine Mutation, ist diese Stelle des Modells durch nichts geprüft.
+   ein Fall oder eine Frage fehlschlägt. Überlebt eine Mutation, ist diese Stelle des Modells durch nichts geprüft. Indien (leanvidhan) hat das für seine Änderungsgeschichte
+getan: Jede der 710 Änderungen wurde absichtlich verfälscht, und Lean musste das Ergebnis zurückweisen.
 
 ## Was wir mitnehmen können
 
@@ -207,7 +255,8 @@ Nach Nutzen geordnet.
    Novellen. Der nächste Schritt wäre ein Ministerialentwurf in Begutachtung: Novellierungsanordnungen auf die
    betroffenen Module anwenden und zeigen, welche Sätze sich ändern, welche Verweise ins Leere gehen und welche Fälle
    anders ausgehen. Das passt zur Entschließung des Nationalrates zu Law as Code vom 15. 10. 2026 und wäre eine
-   Stellungnahme mit bewiesenen Befunden.
+   Stellungnahme mit bewiesenen Befunden. Indien (leanvidhan) hat vier Gesetzentwürfe als Lean-Dateien und eine Sprache,
+   mit der man einen Entwurf gegen 39 Tests der Verfassung laufen lässt; das ist das nächste Vorbild neben Kanada.
 4. **Abdeckung je Paragraph beweisen.** In den USA zeigt ein Satz je Paragraph, dass jeder Unterabsatz mit eigenem
    Text entweder modelliert oder ausdrücklich als „nicht gelesen“ markiert ist. Hier steht die Abdeckung in Prosa
    (Dateikopf, „Offen:“ in PLAN.md, Karte). Eine maschinell geprüfte Liste je Modul (Absatz, Ziffer: modelliert,
@@ -230,3 +279,10 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   Sozialrecht. Näher an diesem Projekt als die drei oben: Semantik statt Struktur, aber ohne Beweise.
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.
+- Im Paper zitiert, ohne eigenes Repository: das britische Staatsangehörigkeitsgesetz als Logikprogramm (Sergot u. a.,
+  1986), Catala (Merigoux, Chataing, Protzenko, ICFP 2021) und Arbeiten zu Argumentationsschemata der Auslegung (Sartor
+  u. a., JURIX 2014).
+- Österreich, aus der Verwaltung und der Forschung: ein Prototyp des Bundesministeriums für Finanzen,
+  [Grants4Companies (arXiv 2406.15293)](https://arxiv.org/html/2406.15293v1), der aus formalisierten Bedingungen von
+  Förderungen die passenden für ein Unternehmen ermittelt (Common Lisp und Scryer Prolog, kein Lean), und ein
+  [digitaler Zwilling des oö. Tourismusabgabe-Gesetzes der JKU Linz (CEUR-WS, PDF)](https://ceur-ws.org/Vol-4064/SEMDEV-paper5.pdf).
