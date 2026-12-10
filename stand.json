@@ -33691,7 +33691,10 @@
         "AustrianLawLean/Faelle/WasserWald.lean"
       ],
       "notiz": "Fassung seit 31.7.2026: Fließgewässeruferschutzbereich (Donau, Inn, Salzach 200 m, sonst 50 m)",
-      "land": "Oberösterreich"
+      "land": "Oberösterreich",
+      "historisch": [
+        "LOO40002248"
+      ]
     },
     {
       "kurz": "Oö. NSchG 2001",
