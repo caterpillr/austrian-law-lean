@@ -5,7 +5,7 @@ USA, für Kanada und für Italien. Diese Seite vergleicht sie mit diesem Projekt
 lernen können. Stand: 9. 12. 2026, gelesen wurden die Repositorien, ihre Beschreibungen und Teile des Codes, nicht
 jede Ergebnisdatei.
 
-Seit dem 10. 12. 2026 gibt es dazu ein Projekt in Österreich, das ebenfalls Lean 4 verwendet:
+Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
 [Offenes Recht](#offenes-recht-osterreich), weiter unten.
 
 ## Offenes Recht (Österreich)
@@ -30,7 +30,7 @@ Gesetzesnummer und der Stelle im RIS; jede Definition trägt diesen Schlüssel u
 gemeinsames Basismodul definiert die Arten von Befunden als Lean-Aussagen (Widerspruch zweier Regeln, Lücke, Leerlauf,
 Redundanz, Grenzbelastungsfalle); ein Befund gilt als „formal belegt“, wenn ein Satz dieser Form ohne `sorry` und nur mit
 den Standardaxiomen bewiesen ist. Ob ein Befund ein echter Fehler im Gesetz ist, stimmen die Bürgerinnen und Bürger ab:
-„Ein Fehler der Codierung ist kein Fehler im Gesetz.“ Am ersten Tag standen 24 codierte Paragraphen aus vier Gesetzen
+„Ein Fehler der Codierung ist kein Fehler im Gesetz.“ Am Vormittag des ersten Tages standen 24 codierte Paragraphen aus vier Gesetzen
 (ABGB, ZustG, KSchG, AVG) im Register, zehn davon geprüft, und drei Befunde, einer davon belegt.
 
 **Was anders ist.** Offenes Recht ist breit und offen angelegt: viele Beitragende, jede Einheit ein Paragraph, die
@@ -49,7 +49,7 @@ zulässige Fassung, kommt kein neuer Mangel dazu). Solche Anwendungen über mehr
 gefunden. Sie gehen in einer Hinsicht über das hinaus, was eine anwaltliche Prüfung eines einzelnen Vertrags leistet, ersetzen
 sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe bleiben menschliche Arbeit.
 
-**Dieselben Fragen, unabhängig gefunden.** Am ersten Tag standen im Register von Offenes Recht drei Befunde, alle der Art
+**Dieselben Fragen, unabhängig gefunden.** Am Vormittag des ersten Tages standen im Register von Offenes Recht drei Befunde, alle der Art
 „Mehrdeutigkeit“ und alle zur Kalenderrechnung: einer zu einer Frist, zwei zum Zeitpunkt einer Zustellung (zu § 10 ZustG schreibt Offenes Recht
 selbst: „eine Zustellfiktion, keine Frist“):
 
