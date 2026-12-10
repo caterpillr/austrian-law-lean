@@ -33664,7 +33664,8 @@
       "dateien": [
         "AustrianLawLean/ForstG/Strafen.lean",
         "AustrianLawLean/Fragen/WasserWald.lean",
-        "AustrianLawLean/Faelle/WasserWald.lean"
+        "AustrianLawLean/Faelle/WasserWald.lean",
+        "AustrianLawLean/ForstG/Betreten.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Strafen Abs 1 (7 270 / 3 630 / 360 Euro), Abs 3 (150 / 730 / 3 630 Euro), Pilze über 2 kg pro Tag"
     },
