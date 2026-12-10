@@ -46,7 +46,7 @@ für § 10 AZG die Rechtsprechung zum Überstundenzuschlag und zum Freizeitausgl
   darf den Zuschlag für Nachtarbeit senken, nicht aber unter den Überstundenzuschlag von 50 %). **Analogie, kein Beleg:** OGH 21. 11. 1990, 9 ObA 287/90
   (RS0030914, RIS-Dokument JJR_19901121_OGH0002_009OBA00287_9000000_001) zu einem Kollektivvertrag der chemischen Industrie und § 10 AZG:
   „Neben dem auch für nicht als Überstundenarbeit anzusehende Arbeitsleistungen gebührenden Sonntagszuschlag von einhundert Prozent ist auch
-  der auf Basis der Entlohnung für die Normalarbeitsstunde zu berechnende Überstundenzuschlag von fünfzig Prozent zu gewähren“. Dort treffen aber
+  der auf Basis der Entlohnung für die Normalarbeitsstunde zu berechnende Überstundenzuschlag von fünfzig Prozent zu gewähren […]“ (der Rechtssatz fährt fort: „soferne es sich nicht um qualifizierte Überstunden im Sinne des Punktes 50 KollV handelt“). Dort treffen aber
   ein kollektivvertraglicher Sonntagszuschlag und der gesetzliche Zuschlag des AZG zusammen; im LAG regelt Abs 4 den 100-Prozent-Zuschlag selbst und
   „abweichend von Abs. 2“. Die Entscheidung weist daher nur auf die Gegenlesart (150 Prozent) hin und wird nicht auf das LAG übertragen.
 * **Mehr Prozent, mehr Entgelt (`entgelt_monoton_in_prozent`):** Der Mindestbetrag wächst mit dem Zuschlagssatz.

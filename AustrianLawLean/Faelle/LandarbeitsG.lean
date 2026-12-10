@@ -20,7 +20,7 @@ Wann endet das Arbeitsverhältnis? Wie viel Freizeit steht Jonas in der Kündigu
 
 ## Was der Fall zeigt
 
-Das Landarbeitsgesetz 2021 ist ein unmittelbar anwendbares Bundesgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); der Fall rechnet nur mit dem LAG, nicht mit Landesrecht.
+Das Landarbeitsgesetz 2021 ist ein unmittelbar anwendbares Bundesgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`); der Fall rechnet mit dem LAG; Landesrecht kommt nur für die Abfertigung alt hinzu (Stichtag des Landesausführungsgesetzes als Parameter, hier Niederösterreich, siehe `jonas_abfertigung`).
 * **Frist und Termin (`jonas_kuendigung`):** Zwölf vollendete Arbeitsjahre bedeuten drei Monate Frist (§ 107 Abs 2); das Fristende liegt am 20. Februar 2027, und der gesetzliche Termin ist das Ende des
   Kalendervierteljahres: der 31. März 2027 (Lesart der Fristberechnung, siehe `LAG.Kuendigung`).
 * **Freizeit (`jonas_freizeit`):** Auf Verlangen ein Fünftel der Normalarbeitszeit: acht Stunden (480 Minuten) in der Woche (§ 108 Abs 1); wenn er die Freizeit nicht verlangt, kein Anspruch.

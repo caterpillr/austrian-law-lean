@@ -125,7 +125,7 @@ Rechtssatz gefunden).
   2018 bis 2025 haben für die Wohngemeinschaft keine eigene Zeile (die Verordnung 2017 nennt sie in Abs 1 bei den
   Alleinstehenden).
   Nach dem Wortlaut des § 7 Abs 2 Z 1 WMG bildet jede volljährige Person in einer Wohngemeinschaft eine eigene Bedarfsgemeinschaft;
-  **Issue #173 gelöst (Wortlaut):** § 8 Abs 2 Z 1 lit a WMG gibt den Mindeststandard „100 vH des Ausgleichszulagenrichtsatzes […]
+  **Issue #173, erster Teil beantwortet (Wortlaut; zweiter Teil, die Vereinbarkeit der Zeile mit § 5 Abs 2 SH-GG, bleibt offen):** § 8 Abs 2 Z 1 lit a WMG gibt den Mindeststandard „100 vH des Ausgleichszulagenrichtsatzes […]
   abzüglich des Betrages für die Krankenversicherung a) für volljährige Personen ab dem vollendeten 25. Lebensjahr, die in einer
   Bedarfsgemeinschaft gemäß § 7 Abs. 2 Z 1 leben (Alleinstehende)“ (gleichlautend in allen Fassungen vom 1. Februar 2018 bis
   31. Dezember 2025: `LWI40012415`, `LWI40012854`, `LWI40013897`, `LWI40014774`, `LWI40016392`, `LWI40016850`). Die
@@ -159,7 +159,7 @@ Rechtssatz gefunden).
 
 **Annahmen:** (1) Die Konstellationen sind Parameter; die Zuordnung (`Konstellation`) folgt dem Wortlaut der Absätze, in
 `Satz18` sind die zwölf Zeilen der Verordnungen ab 1. Februar 2018 getrennt. Die Wohngemeinschaft hat in den Verordnungen
-2018 bis 2025 keine eigene Zeile; `wert` setzt für sie die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a in Verbindung mit § 7 Abs 2 Z 1 WMG, siehe Befund, Issue #173). (2) Die Jahreswerte sind der Stand im Dezember des
+2018 bis 2025 keine eigene Zeile; `wert` setzt für sie die Zeile der Alleinstehenden (§ 8 Abs 2 Z 1 lit a in Verbindung mit § 7 Abs 2 Z 1 WMG, siehe Befund, Issue #173, erster Teil). (2) Die Jahreswerte sind der Stand im Dezember des
 Jahres (2018: Verordnung ab 1. Februar 2018). (3) Der Basiswert nach § 5 SH-GG (Netto-Ausgleichszulagenrichtsatz für
 Alleinstehende) ist der Mindeststandard der Alleinstehenden desselben Jahres; ein eigener Wortlaut des Begriffs „Netto“ wurde
 nicht gelesen. (4) Gerundet wird kaufmännisch auf ganze Cent (`rund`); weder WMG noch Verordnungen regeln die Rundung.
