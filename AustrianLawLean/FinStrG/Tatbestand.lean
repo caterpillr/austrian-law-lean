@@ -103,7 +103,17 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   Der Parameter `f` ist daher der Fälligkeitstag nach dieser Regel; ob der fünfte Tag danach selbst verschoben
   wird, entscheidet keine gefundene Entscheidung (VwGH und OGH zu § 49 und § 56 FinStrG gesichtet; die
   Entscheidungen des UFS und des BFG, die § 108 BAO im Finanzstrafverfahren anwenden, betreffen
-  Rechtsmittelfristen und Fälligkeit von Geldstrafen). Offen bleibt auch die Dreitagesfrist des § 211 Abs 2 BAO
+  Rechtsmittelfristen und Fälligkeit von Geldstrafen).
+  Abgefragt (Issue #41, Stand 9. 12. 2026): § 56 Abs 2 FinStrG (`NOR40273563`) steht im Zweiten Unterabschnitt
+  (Verwaltungsbehördliches Finanzstrafverfahren) und erklärt für „Anbringen, Niederschriften, Aktenvermerke,
+  Vorladungen, Erledigungen, Fristen sowie Zwangs- und Ordnungsstrafen“ den 3. Abschnitt der BAO „sinngemäß“ für
+  anwendbar; § 108 Abs 3 BAO (`NOR12043881`) verschiebt „das Ende einer Frist“ auf den nächsten Werktag. Ob der
+  fünfte Tag nach Fälligkeit eine solche Frist ist, sagt keine Entscheidung. VwGH-Volltextsuche „fünften Tag
+  nach Fälligkeit“ (4 Rechtssätze: Ra 2023/16/0085, 2011/16/0080, 2009/16/0188, 99/15/0142) und BVwG (1
+  Entscheidung W233 1222337-4, nur Sachverhalt) nennen den Tag nur als Tatbild; zu Samstag, Sonntag, Feiertag
+  oder § 108 Abs 3 BAO nichts. OGH (Justiz): keine Treffer; Rechtssätze zu BAO § 108 (VwGH Ra 2022/13/0035,
+  Ra 2020/15/0124, Ra 2018/15/0038) betreffen Einbringung von Schriftsätzen. Zwei Websuchen ohne bindenden Fund.
+  Das Modell bleibt bei Kalendertagen (`fuenf_tage_grenze_wochenende`). Offen bleibt auch die Dreitagesfrist des § 211 Abs 2 BAO
   (Gutschrift „zwar verspätet, aber noch innerhalb von drei Tagen nach Ablauf der zur Entrichtung einer Abgabe
   zustehenden Frist“ bleibt „ohne Rechtsfolgen“), ob sie im Finanzstrafrecht neben der Fünf-Tage-Grenze wirkt.
 
@@ -326,6 +336,16 @@ theorem fuenf_tage_grenze (f : Tag) :
     finanzordnungswidrigkeit49 true f (f + 5) false = false ∧
     finanzordnungswidrigkeit49 true f (f + 6) false = true := by
   simp [finanzordnungswidrigkeit49]
+
+/-- Issue #41, Beispiel: Fälligkeit Montag (Tag 0), fünfter Tag danach ist Samstag (Tag 5). Zahlung am
+    folgenden Montag (Tag 7). Kalendertage (Modell): strafbar. Verschöbe man den fünften Tag auf den nächsten
+    Werktag (Montag, Tag 7; hier als Schwelle `f + 7` über Fälligkeit 2 ausgedrückt), wäre dieselbe Zahlung
+    noch rechtzeitig. Welche Lesart gilt, ist offen; das Modell rechnet die erste. -/
+theorem fuenf_tage_grenze_wochenende :
+    finanzordnungswidrigkeit49 true 0 7 false = true ∧
+    finanzordnungswidrigkeit49 true 2 7 false = false ∧
+    finanzordnungswidrigkeit49 true 0 5 false = false := by
+  decide
 
 /-- Befund: Wird die Höhe bis zum fünften Tag bekanntgegeben, ist die Verspätung für sich nicht strafbar. -/
 theorem bekanntgabe_verhindert_49 (v : Bool) (f e : Tag) :
