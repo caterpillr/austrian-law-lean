@@ -52,10 +52,17 @@ technischer Undurchführbarkeit noch zurückhalten darf.
   vertreten hat, entfallen sowohl die 4-Euro-Grenze als auch jede Stornogebühr (§ 9 Abs 4 EisbBFG).
   Beim Nachbringen eines gültigen persönlichen Fahrausweises sinkt der erhöhte Fahrpreis von 105
   Euro auf höchstens 10,50 Euro (`teil3_reservierung_und_kontrolle`).
-* **apf-Vorbefassung, Ausschluss und Schienen-Control Kommission:** Nach 1 Monat ohne endgültige Antwort
-  ist der Antrag bei der apf zulässig (§ 78a Abs 4 EisbG); kommt keine einvernehmliche Lösung zustande, kann die
-  Schienen-Control Kommission Empfehlungen zur Entschädigung, Erstattung oder Hilfeleistung nach
-  § 78a Abs 6 EisbG für verbindlich erklären. Der Ausschluss des anderen Fahrgasts ohne Straferkenntnis darf nach
+* **apf-Vorbefassung, PFAG-Verfahren, Ausschluss und Schienen-Control Kommission:** Nach 1 Monat ohne
+  endgültige Antwort ist der Antrag bei der apf zulässig (§ 78a Abs 4 EisbG), sofern kein begründeter Fall
+  für die dreimonatige Antwortfrist vorliegt (im Fall als Wertung `.nein` angenommen; bei `.offen` bleibt
+  die Zulässigkeit offen). Die apf ist als AS-Stelle nach § 4 Abs 1 Z 4 AStG im Eisenbahnverkehr allein
+  zuständig (die Auffangschlichtungsstelle nach § 4 Abs 2 AStG greift nur außerhalb der Z 1 bis 7), behandelt
+  die Beschwerde im Regelfall binnen 90 Tagen (§ 6 Abs 1 PFAG, § 14 Abs 1 AStG), und das gehörig fortgesetzte
+  Verfahren (als Wertung `.ja` angenommen) hemmt Anfang und Fortlauf der Verjährung (§ 6 Abs 3 PFAG, § 18 AStG;
+  im Modell Fortlaufshemmung um 30 Tage ab Tag 100 auf Tag 130). Kommt keine einvernehmliche Lösung zustande
+  und gibt die apf eine unverbindliche Empfehlung nach § 6 Abs 4 PFAG ab, kann die Schienen-Control Kommission
+  diese Empfehlung — und nur in deren Umfang — zur Entschädigung, Erstattung oder Hilfeleistung nach § 78a
+  Abs 6 EisbG für verbindlich erklären. Der Ausschluss des anderen Fahrgasts ohne Straferkenntnis darf nach
   § 19 Abs 1 EisbBFG höchstens sechs Monate dauern, sieben sind nicht zulässig (`teil4_schlichtung_und_sck`).
 
 ## Verwendete Normen
@@ -64,16 +71,19 @@ RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 Modulen: EisbBFG §§ 1, 2 (`NOR40263466`, `NOR40263467`, ab 8. Juni 2030 `NOR40263468`), §§ 3, 4, 5,
 6, 7, 8, 9, 10, 15, 19, 20, 33 (`NOR40148433`, `NOR40263470`, `NOR40263471`, `NOR40263472`,
 `NOR40148437`, `NOR40263473`, `NOR40263482`, `NOR40263507`, `NOR40263512`, `NOR40263513`,
-`NOR40263514`, `NOR40263516`); EisbG §§ 22a, 78a (`NOR40263518`, `NOR40263520`); PFAG §§ 5, 6
-(`NOR40263460`, `NOR40263461`).
+`NOR40263514`, `NOR40263516`); EisbG §§ 22a, 78a, 78b (`NOR40263518`, `NOR40263520`, `NOR40264203`);
+PFAG §§ 1, 2, 5, 6, 8a (`NOR40263457`, `NOR40263458`, `NOR40263460`, `NOR40263461`, `NOR40263464`);
+AStG §§ 1, 4, 6, 14, 18 (`NOR40173782`, `NOR40173785`, `NOR40173787`, `NOR40173795`, `NOR40173799`);
+ABGB § 902 (`NOR12018626`).
 
 ## Nicht modelliert
 
-* Gerichtliche Durchsetzung weitergehender Schadenersatzansprüche sowie das interne Verfahren nach
-  dem PFAG.
+* Gerichtliche Durchsetzung weitergehender Schadenersatzansprüche sowie die gerichtliche Anfechtung von
+  Bescheiden der Schienen-Control Kommission (§ 84 EisbG).
 * Abweichende tarifliche Kulanzregelungen in den Beförderungsbedingungen des konkreten Unternehmens.
-* Ob der Pünktlichkeitsgrad in den beiden Monaten tatsächlich verfehlt wurde und ob ein Taxi erforderlich war: Beides
-  ist Eingabe des Falls.
+* Ob der Pünktlichkeitsgrad in den beiden Monaten tatsächlich verfehlt wurde sowie die Wertungen
+  (Erforderlichkeit/Notwendigkeit des Taxis `.ja`, kein begründeter Dreimonatsfall `.nein`, gehörige
+  Fortsetzung `.ja`): Alle diese Angaben sind Eingaben des Falls.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,8 +97,10 @@ open AustrianLawLean.EisbBFG.Schlichtung
 
 /-- Teil 1: Regionalverkehr eröffnet Art 12 (im Gegensatz zum Vorortverkehr); die Zeitfahrkarten-Regeln gelten
     im Regional- und Vorortverkehr, nicht im Stadtverkehr; im Stadtverkehr bleibt die Erstattung nach § 9 erhalten.
-    Miriams erforderliches Taxi (8 500 Cent) wird bei 6 500 Cent gedeckelt, Katrins notwendiges Taxi mit
-    8 500 Cent voll ersetzt. Die Echtzeitdaten-Ausnahme endet am 7. Juni 2030. -/
+    Angenommen (Wertung: `.ja`): Miriams und Katrins Taxibenützung um 8 500 Cent war mangels zumutbarer
+    öffentlicher Alternative erforderlich bzw. notwendig; Miriams Ersatz wird bei 6 500 Cent gedeckelt, Katrins
+    (PRM) mit 8 500 Cent voll ersetzt (bliebe die Erforderlichkeit `.offen`, ergäbe sich `.wertungOffen`). Die
+    Echtzeitdaten-Ausnahme endet am 7. Juni 2030 (Parameter: technische Undurchführbarkeit `true`). -/
 theorem teil1_geltung_und_kostendeckel :
     euBestimmungGilt .hauptbahn .regionalverkehr .art12Durchgangsfahrkarte = true ∧
     euBestimmungGilt .hauptbahn .vorortverkehr .art12Durchgangsfahrkarte = false ∧
@@ -96,17 +108,19 @@ theorem teil1_geltung_und_kostendeckel :
     zeitfahrkartenGelten .hauptbahn .vorortverkehr = true ∧
     zeitfahrkartenGelten .hauptbahn .stadtverkehr = false ∧
     erstattungGilt .hauptbahn = true ∧
-    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 8500 = some 6500 ∧
-    erstattbareZusatzkostenCent .regionalverkehr true true .taxi 8500 = some 8500 ∧
+    erstattbareZusatzkostenCent .regionalverkehr false .ja .taxi 8500 = .betragCent 6500 ∧
+    erstattbareZusatzkostenCent .regionalverkehr true .ja .taxi 8500 = .betragCent 8500 ∧
+    erstattbareZusatzkostenCent .regionalverkehr false .offen .taxi 8500 = .wertungOffen ∧
     echtzeitAusnahmeGilt (tagNr 2030 6 7) true = true ∧
     echtzeitAusnahmeGilt (tagNr 2030 6 8) true = false := by
   decide
 
-/-- Teil 2: Jahreskarte (960 Euro, 2 verfehlte Monate) bringt mindestens 1 600 Cent unaufgefordert; die
-    50-Cent-Rundung springt zwischen 725 und 726 Cent; die Fünfmonatskarte (150 Euro, ein verfehlter Monat in
-    der Geltungsdauer) fällt unter § 5 und die 4-Euro-Grenze, bei zwei verfehlten Monaten ergäben sich 600 Cent;
-    die Jahresfrist ab Geltungsende 31. 12. 2026 wahrt nach der Lesart des Modells den 31. 12. 2027 und erlischt
-    am 1. 1. 2028. -/
+/-- Teil 2: Jahreskarte (960 Euro, 2 verfehlte Monate, § 3 anwendbar `true`, Bagatellgrenze vom Unternehmen
+    angewandt `true`) bringt mindestens 1 600 Cent unaufgefordert; die 50-Cent-Rundung springt zwischen 725
+    und 726 Cent; die Fünfmonatskarte (150 Euro, ein verfehlter Monat in der Geltungsdauer, Bagatellgrenze
+    angewandt `true`) fällt unter § 5 und die 4-Euro-Grenze, bei zwei verfehlten Monaten ergäben sich 600 Cent;
+    der Pünktlichkeitsgrad von 95 % erfüllt die starre Grenze im Regionalverkehr; die Jahresfrist ab
+    Geltungsende 31. 12. 2026 wahrt nach der Lesart des Modells den 31. 12. 2027 und erlischt am 1. 1. 2028. -/
 theorem teil2_zeitkarte_rundung_und_frist :
     zeitkartenEntschaedigung ⟨12, 96000, 2, true⟩ true = (true, 1600) ∧
     zeitkartenEntschaedigung ⟨5, 15000, 1, true⟩ true = (false, 0) ∧
@@ -118,8 +132,10 @@ theorem teil2_zeitkarte_rundung_und_frist :
     anspruchFristgerecht ⟨2026, 12, 31⟩ (tagNr 2028 1 1) = false := by
   decide
 
-/-- Teil 3: Sitzplatzreservierung über 3,50 Euro wird bei Bahnverschulden ohne 4-Euro-Grenze und ohne
-    Stornogebühr voll erstattet; bei nachträglichem Ausweisnachweis bleiben von 105 Euro höchstens
+/-- Teil 3: Sitzplatzreservierung über 3,50 Euro (Unternehmen schließt Beträge unter 4 Euro aus:
+    `minBetragAusgeschlossen = true`) wird bei Bahnverschulden (`true`) ohne 4-Euro-Grenze und ohne
+    Stornogebühr voll erstattet (ohne Bahnverschulden `false`: 0 Cent; Stornogebühr bei 9 vs. 10 Tagen ohne
+    Bahnverschulden: 50 % vs. 0 %); bei nachträglichem Ausweisnachweis (`true`) bleiben von 105 Euro höchstens
     10,50 Euro. -/
 theorem teil3_reservierung_und_kontrolle :
     erstattungAuszahlungCent 350 true true = 350 ∧
@@ -129,17 +145,35 @@ theorem teil3_reservierung_und_kontrolle :
     maxRestNachAusweisnachweisCent 10500 true = 1050 := by
   decide
 
-/-- Teil 4: Nach Vorbefassung des Unternehmens ist die apf-Beschwerde nach Ablauf eines Monats ohne
-    endgültige Antwort zulässig (im begründeten Fall nach drei Monaten); ein Beförderungsausschluss ohne
-    Straferkenntnis darf höchstens sechs Monate dauern (sieben Monate wie beim anderen Fahrgast: nicht zulässig),
-    und die Schienen-Control Kommission kann Empfehlungen zu Entschädigung und Erstattung für verbindlich
-    erklären. -/
+/-- Teil 4: Nach fristgerechter Vorbefassung des Unternehmens binnen 3 Monaten (`true`) ist die apf-Beschwerde
+    nach Ablauf eines Monats ohne endgültige Antwort zulässig, sofern kein begründeter Fall für eine
+    dreimonatige Antwortfrist vorliegt (Wertung: `begruendeterFallDreiMonate := .nein`; bei `.offen` ergibt
+    sich `.begruendeterFallOffen`). Die apf ist im Eisenbahnverkehr (EWR-Verbraucher `true`, österreichisches
+    Unternehmen `true`) zuständig; ihre 90-Tage-Frist ist bei 90 Tagen auch ohne Entscheidung über
+    Hochkomplexität (`.offen`) gewahrt, und 30 Tage Schlichtungsverfahren bei ursprünglichem Fristende Tag 100
+    verschieben das Ende bei angenommener gehöriger Fortsetzung (Wertung `.ja`) auf Tag 130. Die
+    Schienen-Control Kommission kann nur eine nach § 6 Abs 4 PFAG abgegebene Empfehlung (und nur in deren
+    Umfang) zu Entschädigung und Erstattung für verbindlich erklären. Ein Beförderungsausschluss ohne
+    Straferkenntnis darf nach § 19 Abs 1 EisbBFG höchstens sechs Monate dauern (sieben Monate wie beim anderen
+    Fahrgast: nicht zulässig). -/
 theorem teil4_schlichtung_und_sck :
-    apfZulassung { unternehmenVorbefasst := false } = .erstUnternehmenBefassen ∧
-    apfZulassung { unternehmenVorbefasst := true, wartezeitMonate := 0 } = .antwortfristLaeuftNoch ∧
-    apfZulassung { unternehmenVorbefasst := true, wartezeitMonate := 1 } = .zulaessig ∧
-    sckVerbindlichMoeglich true .fahrpreisEntschaedigung = true ∧
-    sckVerbindlichMoeglich true .sonstigerTarifverstoss = false ∧
+    apfZulassung { binnenDreiMonatenEingebracht := true, unternehmenVorbefasst := false }
+      = .erstUnternehmenBefassen ∧
+    apfZulassung { binnenDreiMonatenEingebracht := true, unternehmenVorbefasst := true,
+                   wartezeitMonate := 0 }
+      = .antwortfristLaeuftNoch ∧
+    apfZulassung { binnenDreiMonatenEingebracht := true, unternehmenVorbefasst := true,
+                   wartezeitMonate := 1 }
+      = .begruendeterFallOffen ∧
+    apfZulassung { binnenDreiMonatenEingebracht := true, unternehmenVorbefasst := true,
+                   begruendeterFallDreiMonate := .nein, wartezeitMonate := 1 }
+      = .zulaessig ∧
+    zustaendigeSchlichtungsstelle .eisenbahnFahrgast true true = .apf ∧
+    apfBehandlungFristgerecht 90 .offen = .ja ∧
+    fristEndeMitHemmung 100 true .ja 30 = .fristEnde 130 ∧
+    sckVerbindlichMoeglich true true .fahrpreisEntschaedigung = true ∧
+    sckVerbindlichMoeglich true false .fahrpreisEntschaedigung = false ∧
+    sckVerbindlichMoeglich true true .sonstigerTarifverstoss = false ∧
     ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 6 } = true ∧
     ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 7 } = false := by
   decide
