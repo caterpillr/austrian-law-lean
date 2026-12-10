@@ -1251,3 +1251,6 @@ import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Schlichtung
 import AustrianLawLean.Fragen.Fahrgastrechte
 import AustrianLawLean.Faelle.Bahnverspaetung
+import AustrianLawLean.BPGG.Anpassung
+import AustrianLawLean.BPGG.Einstufung
+import AustrianLawLean.Fragen.Pflegegeld

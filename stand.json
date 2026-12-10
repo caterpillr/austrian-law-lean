@@ -8236,6 +8236,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40168007",
       "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
@@ -8247,6 +8248,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR40215950",
       "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean",
         "AustrianLawLean/BPGG/Pflegegeld.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ]
@@ -46338,6 +46340,159 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
+    },
+    {
+      "kurz": "BPGG",
+      "gesetzesnummer": "10008859",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40019285",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "kurz": "BPGG",
+      "gesetzesnummer": "10008859",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40205189",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert (Rundung auf volle 10 Cent)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40248558",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 5 und 6 zitiert (Erschwerniszuschlag 50/75/45 Stunden)"
+    },
+    {
+      "kurz": "EinstV",
+      "gesetzesnummer": "10009142",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40103104",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Abs 2 und 3 zitiert (Hilfsverrichtungen, je zehn Stunden)"
+    },
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186511",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "Kinder-EinstV",
+      "gesetzesnummer": "20009626",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40186518",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ],
+      "notiz": "Erschwerniszuschlag für Kinder (50/75 Stunden)"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2020 (BGBl. II Nr. 308/2019)",
+      "gesetzesnummer": "20010783",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40218744",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2020; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2020"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2021 (BGBl. II Nr. 481/2020)",
+      "gesetzesnummer": "20011328",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40227364",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2021; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2021"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2022 (BGBl. II Nr. 485/2021)",
+      "gesetzesnummer": "20011702",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40239062",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2022; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2022"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2023 (BGBl. II Nr. 371/2022)",
+      "gesetzesnummer": "20012034",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40247433",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2023; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2023"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2024 (BGBl. II Nr. 309/2023)",
+      "gesetzesnummer": "20012380",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40256378",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2024; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2024"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2025 (BGBl. II Nr. 291/2024)",
+      "gesetzesnummer": "20012718",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265962",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2025; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2025"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2026 (BGBl. II Nr. 226/2025)",
+      "gesetzesnummer": "20012989",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40272341",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2026; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2026"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2027 (BGBl. II Nr. 308/2026)",
+      "gesetzesnummer": "20013319",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281407",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2027; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2027"
     }
   ],
   "judikatur": [
@@ -56091,6 +56246,38 @@
         "AustrianLawLean/Fragen/Betriebsrat.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §4a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §4 Abs4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Anpassung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BPGG §4 Abs6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BPGG/Einstufung.lean"
+      ]
     }
   ],
   "abdeckung": [
