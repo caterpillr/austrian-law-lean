@@ -17,7 +17,7 @@ hierher. Eine Übersicht in einer Zeile je Projekt:
 - EU und deutschsprachig: [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean) (EU-Recht), dazu deutsches Recht und weitere Länder, siehe [Weitere Projekte in Lean](#weitere-projekte-in-lean).
 
 Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
-[Offenes Recht](#offenes-recht-osterreich), weiter unten.
+[Offenes Recht](#offenes-recht-oesterreich), weiter unten.
 
 ## Offenes Recht (Österreich)
 
