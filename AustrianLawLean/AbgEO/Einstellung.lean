@@ -1,5 +1,5 @@
 /-!
-# Abgabenexekutionsordnung: Einwendungen, Einstellung und Einschränkung der Vollstreckung (§§ 12, 13, 16, 17 AbgEO)
+# Abgabenexekutionsordnung: Einwendungen, Einstellung und Einschränkung der Vollstreckung (§§ 12, 13, 14, 16, 17 AbgEO)
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO) § 12 (`NOR40246258`),
 § 13 (`NOR40246259`), § 14 (`NOR40246260`), § 16 (`NOR40246262`), § 17 (`NOR40246263`). Eine Abfrage mit
@@ -73,15 +73,19 @@ Rechtssätzen), außerdem `"AbgEO §4"`. Der VwGH ist zuständig, weil die Titel
 
 **Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze von 1994 bis 2010 nennen teils die Fassung vor BGBl. I
 Nr. 108/2022. Die Aussagen zu § 12 Abs 1 (Tatsachen nach Entstehung des Titels) und zu § 16 Z 6 sind im geltenden
-Wortlaut gleich geblieben; ob jeder Rechtssatz auf die geltende Fassung ohne Änderung übertragbar ist, hat das Modell nicht
-geprüft.
+Wortlaut gleich geblieben (§ 16 Abs 1 Z 6 der Fassung vom 1. 6. 2010, `NOR12051701`, hat denselben Inhalt); ob jeder Rechtssatz auf die geltende Fassung ohne Änderung übertragbar ist, hat das
+Modell nicht geprüft. Bis 2022 hob jede Einstellung nach § 16 alle bis dahin vollzogenen Vollstreckungsakte auf (so der Rechtssatz VwGH 96/15/0044 X03); seit 2022 gilt das
+nur für die Z 2, 3, 4 und 7 (§ 16 Abs 2, siehe `Grund.folge`), was Rechtssätze zur Folge der Einstellung berührt (siehe `AbgEO.Gebuehren`).
 
 ## Befunde
 
 * **Der Tag der Ausfertigung scheidet die Wege (`einwendung_beispiele`):** Eine den Anspruch aufhebende oder hemmende Tatsache,
-  die nach der Ausstellung des Rückstandsausweises eintritt (Zahlung, Stundung, Einbringungsverjährung), kann nur nach § 12
-  eingewendet werden; eine Tatsache, die schon bei der Ausfertigung bestand, ist ein Fehler des Titels (§ 13). Einwendungen
-  gegen die Richtigkeit des Abgabenbescheides sind weder nach § 12 noch nach § 13 möglich (`bescheid_nie_im_verfahren`).
+  die nach der Ausstellung des Rückstandsausweises eintritt (Zahlung, Stundung, Einbringungsverjährung), ist im Modell eine
+  Einwendung nach § 12 (und nicht ein Fehler des Titels nach § 13); eine Tatsache, die schon bei der Ausfertigung bestand, ordnet
+  das Modell § 13 zu. Daneben ist die Vollstreckung bei getilgtem Anspruch auch auf Antrag oder von Amts wegen einzustellen
+  (§ 16 Abs 1 Z 1, Grund `getilgt`); das Modell entscheidet nur den Weg der Einwendung, nicht, welcher Antrag im Einzelfall
+  gestellt wird. Einwendungen gegen die Richtigkeit des Abgabenbescheides sind weder nach § 12 noch nach § 13 möglich
+  (`bescheid_nie_im_verfahren`).
 * **Pfandrechte bei Hemmung (`pfandrecht_bei_hemmung`):** Wird wegen einer hemmenden Tatsache eingestellt, fallen nur die
   Pfändungspfandrechte, die nach dem Eintritt der Hemmung erworben wurden; ein davor erworbenes bleibt (§ 12 Abs 4 Satz 2).
 * **Zwei Folgen der Einstellung (`folge_beispiele`):** Nach § 16 Abs 2 hebt die Einstellung entweder nur die
@@ -95,9 +99,10 @@ geprüft.
 
 ## Annahmen und Lesarten
 
-* **Zeitpunkt „nach Entstehung des Titels“:** Das Modell zählt in ganzen Tagen. Eine Tatsache am selben Tag wie die Ausfertigung
-  ist keine Tatsache „nach“ der Entstehung (Lesart; keine Rechtsprechung dazu gefunden; abgefragt wie oben). Dasselbe gilt für
-  „nach Eintritt der Hemmungswirkung“ beim Pfandrecht (Lesart).
+* **Zeitpunkt „nach Entstehung“ des Titels:** Das Modell zählt in ganzen Tagen und setzt die „Entstehung des diesem Verfahren zugrunde liegenden Exekutionstitels“ (§ 12 Abs 1) mit der Ausfertigung
+  (§ 13 Abs 1) gleich; der Rechtssatz VwGH 92/17/0129 spricht von der „Ausstellung des vollstreckbaren Rückstandsausweises“. Eine Tatsache am
+  selben Tag wie die Ausfertigung ist keine Tatsache „nach“ der Entstehung (Lesart; keine Rechtsprechung dazu gefunden; abgefragt wie oben).
+  Dasselbe gilt für „nach Eintritt der Hemmungswirkung“ beim Pfandrecht (Lesart).
 * **Der Betrag zu § 16 Z 6** (erwarteter Ertrag, Kosten) ist ein Parameter (Prognose, VwGH 96/15/0044).
 * Die Einstellung wegen § 14 Abs 2 (Widerspruch Dritter) betrifft den vom Widerspruch erfassten Gegenstand; das Modell führt sie
   nur als Grund mit der Folge des Gesetzes („aller bis dahin vollzogenen Vollstreckungsakte“).

@@ -18,7 +18,8 @@ Das Finanzamt gibt die Mahnung am Freitag, dem 4. Dezember 2026, zur Post. Nach 
 Anschrift, nach Schuldigkeiten zergliederter Betrag, Vollstreckbarkeitsklausel) pfändet es am Montag, dem 4. Jänner 2027, das Gehalt beim Arbeitgeber: Das
 Zahlungsverbot wird dem Arbeitgeber an diesem Tag zugestellt, zugleich ergeht der Auftrag, sich binnen vier Wochen über die Forderung zu erklären (§ 70 AbgEO).
 Der Schuldner verdient netto 2 400 Euro im Monat (Berechnungsgrundlage), bekommt Sonderzahlungen und ist für zwei Kinder unterhaltspflichtig; Richtsatz 2026,
-1 308,39 Euro. Am 11. Jänner 2027 wird dem Arbeitgeber das Zahlungsverbot einer Bank zugestellt, die 3 000 Euro vom Schuldner fordert. Am Montag, dem
+1 308,39 Euro (Annahme: Für 2027 ist der Anpassungsfaktor kundgemacht, der Richtsatz 2027 aber im RIS noch nicht gefunden; der Fall rechnet trotz der Pfändung im Jahr 2027 mit dem Richtsatz 2026).
+Am 11. Jänner 2027 wird dem Arbeitgeber das Zahlungsverbot einer Gemeinde zugestellt, die 3 000 Euro an Abgaben vom Schuldner fordert (nach § 2 AbgEO sinngemäß). Am Montag, dem
 8. Februar 2027, pfändet das Finanzamt außerdem bewegliche Sachen des Schuldners. Der Schuldner will die Überweisung der Gehaltsforderung bekämpfen und
 beantragt, nachdem die Pfändung vollzogen war, Zahlungserleichterung.
 
@@ -32,8 +33,8 @@ Erlös? Und kann der Schuldner sich wehren?
   ist tauglich (`mahnung_im_fall`).
 * **Der pfändbare Betrag (§ 53 AbgEO iVm § 291a EO):** Bei 2 400 Euro, zwei Unterhaltsberechtigten und Sonderzahlungen sind 285 Euro im Monat pfändbar
   (`lohn_im_fall`, Anschluss an `EO.Existenzminimum`).
-* **Der Rang (§ 65 Abs 3, § 69 Abs 2 AbgEO):** Das Finanzamt hat sein Zahlungsverbot am 4. Jänner zugestellt, die Bank am 11. Jänner; vom pfändbaren Betrag
-  bekommt zuerst das Finanzamt, die Bank erst, wenn dessen Forderung (5 000 Euro) gedeckt ist: 285 Euro und 0 Euro (`rang_im_fall`).
+* **Der Rang (§ 65 Abs 3, § 69 Abs 2 AbgEO):** Das Finanzamt hat sein Zahlungsverbot am 4. Jänner zugestellt, die Gemeinde am 11. Jänner; vom pfändbaren Betrag
+  bekommt zuerst das Finanzamt, die Gemeinde erst, wenn dessen Forderung (5 000 Euro) gedeckt ist: 285 Euro und 0 Euro (`rang_im_fall`).
 * **Die Fristen des Drittschuldners (§ 70 Abs 1, § 71 Abs 1 AbgEO):** Die Erklärung des Arbeitgebers ist bis Montag, den 1. Februar 2027, fällig; mit der Überweisung
   wartet das Finanzamt bis zum Ablauf der Frist, frühestens am 2. Februar 2027 (`drittschuldner_im_fall`).
 * **Die Versteigerung (§ 41, § 26, § 51 AbgEO):** Nach der Pfändung am 8. Februar 2027 darf ohne Ausnahmegrund erst nach Ablauf von drei Wochen, also frühestens am
@@ -47,11 +48,12 @@ Erlös? Und kann der Schuldner sich wehren?
 ## Verwendete Normen
 
 RIS, Fassung vom 10. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen: AbgEO § 18 (`NOR40246264`), § 26, § 41 (`NOR12042277`), § 51
-(`NOR40218081`), § 53 (`NOR40246267`), § 65 (`NOR40218089`), § 69 (`NOR40218091`), § 70 (`NOR40218092`), § 71 (`NOR40218093`), § 77 (`NOR40218096`).
+(`NOR40218081`), § 53 (`NOR40246267`), § 65 (`NOR40218089`), § 69 (`NOR40218091`), § 70 (`NOR40218092`), § 71 (`NOR40218093`), § 77 (`NOR40218096`);
+BAO § 227 (`NOR40246311`, ab 1. Jänner 2027 `NOR40274686`, Abs 2 unverändert), § 229 und § 230 (ohne künftige Fassung).
 
 ## Nicht modelliert
 
-* Die Berechnung der Berechnungsgrundlage und des Richtsatzes 2027 (nicht kundgemacht), die Unterhaltsexekution, die Gebühren der Verwahrung und die Ermessensentscheidung
+* Die Berechnung der Berechnungsgrundlage und des Richtsatzes 2027 (Richtsatz-Verordnung im RIS noch nicht gefunden; der Fall nimmt den Richtsatz 2026 an), die Unterhaltsexekution, die Gebühren der Verwahrung und die Ermessensentscheidung
   der Behörde über die Aufschiebung und deren Dauer.
 * Das Verhältnis der Lohnpfändung zur Sachenpfändung (Anrechnung der Zahlungen auf die Abgabenschuld) und die Haftung des Arbeitgebers.
 
@@ -78,15 +80,15 @@ theorem lohn_im_fall :
     EO.Existenzminimum.freibetrag .monat EO.Existenzminimum.richtsatz2026 true 2 240000 = 211500 := by
   decide
 
-/-- Teil 3: Das Finanzamt (5 000 Euro, Zustellung am 4. Jänner 2027) geht der Bank (3 000 Euro, Zustellung am 11. Jänner) vor: Aus dem pfändbaren Betrag von
-    285 Euro bekommt das Finanzamt 285 Euro, die Bank nichts. Am selben Tag zugestellt, würden beide nach dem Verhältnis der Gesamtbeträge (5 000 zu 3 000 Euro)
+/-- Teil 3: Das Finanzamt (5 000 Euro, Zustellung am 4. Jänner 2027) geht der Gemeinde (3 000 Euro, Zustellung am 11. Jänner) vor: Aus dem pfändbaren Betrag von
+    285 Euro bekommt das Finanzamt 285 Euro, die Gemeinde nichts. Am selben Tag zugestellt, würden beide nach dem Verhältnis der Gesamtbeträge (5 000 zu 3 000 Euro)
     bekommen: 178,12 Euro und 106,87 Euro (abgerundet). -/
 theorem rang_im_fall :
     let fa : AbgEO.Forderungen.Anspruch := ⟨1, tagNr 2027 1 4, 500000⟩
-    let bank : AbgEO.Forderungen.Anspruch := ⟨2, tagNr 2027 1 11, 300000⟩
-    let bank' : AbgEO.Forderungen.Anspruch := ⟨2, tagNr 2027 1 4, 300000⟩
-    AbgEO.Forderungen.zuteilung 28500 fa [bank] = 28500 ∧ AbgEO.Forderungen.zuteilung 28500 bank [fa] = 0 ∧
-    AbgEO.Forderungen.zuteilung 28500 fa [bank'] = 17812 ∧ AbgEO.Forderungen.zuteilung 28500 bank' [fa] = 10687 := by
+    let gemeinde : AbgEO.Forderungen.Anspruch := ⟨2, tagNr 2027 1 11, 300000⟩
+    let gemeinde' : AbgEO.Forderungen.Anspruch := ⟨2, tagNr 2027 1 4, 300000⟩
+    AbgEO.Forderungen.zuteilung 28500 fa [gemeinde] = 28500 ∧ AbgEO.Forderungen.zuteilung 28500 gemeinde [fa] = 0 ∧
+    AbgEO.Forderungen.zuteilung 28500 fa [gemeinde'] = 17812 ∧ AbgEO.Forderungen.zuteilung 28500 gemeinde' [fa] = 10687 := by
   decide
 
 /-- Teil 4: Auftrag am 4. Jänner 2027 zugestellt: Die Erklärungsfrist endet am 1. Februar 2027, die Überweisung ist frühestens am 2. Februar 2027 möglich. -/

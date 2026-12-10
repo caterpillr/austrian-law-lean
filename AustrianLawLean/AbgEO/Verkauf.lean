@@ -81,14 +81,19 @@ Zu §§ 40, 41 und 45 wurde keine Rechtsprechung gefunden (die Abfragen nach den
   rechnet das Modell nicht (Lesart; keine Rechtsprechung gefunden).
 * **Preis, der den Schätzungswert um mindestens ein Viertel übersteigt:** Preis mindestens das Fünfviertelfache des Schätzungswertes.
 * **Ausrufspreis:** Der Ausrufspreis ist der Schätzwert (§ 45 Abs 1 Satz 2: „unter Angabe des Schätzwertes (Ausrufspreis)“).
-* **Abholfristen (§ 50 Abs 3, 4):** Die zwei Wochen laufen ab Zustellung der Aufforderung (§ 109 BAO) und enden nach § 108 BAO.
+* **Abholfristen (§ 50 Abs 3, 4):** § 109 BAO knüpft den Beginn einer durch eine behördliche Erledigung ausgelösten Frist an den Tag, an dem
+  die Erledigung bekanntgegeben worden ist (§ 97 Abs 1 BAO). Das Modell nimmt als Beginn den Tag der Zustellung der Aufforderung und
+  rechnet das Ende nach § 108 BAO; dass die Zustellung der „Bekanntgabe“ entspricht und § 109 BAO auf diese Aufforderung anzuwenden
+  ist, ist eine **Lesart**.
 * **Ermessen:** Dass die Behörde den Verkauf unter der Hälfte anordnen oder vernichten „kann“, ist Ermessen; die Ergebnisse heißen
   `...Moeglich`.
 
 ## Nicht modelliert
 
 * Freihandverkauf (§ 38), Versteigerungsort, Edikt und Verständigung (§§ 42, 43), Schätzung (§ 44), Bieter (§ 46), Zuschlag und Zahlungsfrist
-  (§ 48), die Zustimmung der Pfandgläubiger und die Einvernehmung des Schuldners zum Übernahmsantrag (§ 40 Abs 1), Aufschub des
+  (§ 48), die Zustimmung der Pfandgläubiger und die Einvernehmung des Schuldners zum Übernahmsantrag (§ 40 Abs 1), dass der Antrag
+  die gepfändeten Sachen „im ganzen oder größere Partien derselben“ betreffen muss, und dass der Übernehmer auch die Schätzungskosten
+  und alle bisher aufgelaufenen Kosten des Vollstreckungsverfahrens ohne Anrechnung auf den Übernahmspreis trägt (§ 40 Abs 1), Aufschub des
   Verkaufsverfahrens und Verfall der Sicherheit (§ 40 Abs 2, 3), der Verkauf aus freier Hand nach § 50 Abs 1 (Sicherheit, Antrag 14 Tage vor
   dem Termin), Versteigerung geringwertiger Pfandgegenstände bei fremdem Termin (§ 50 Abs 5), die Verwendung des Erlöses (siehe
   `AbgEO.Gebuehren`).

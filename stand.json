@@ -43404,7 +43404,11 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Einstellung.lean",
         "AustrianLawLean/AbgEO/Sachen.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12051701"
+      ],
+      "notiz": "Altfassung NOR12051701 (Stand 1. 6. 2010, Z 2 gleich Sachen entzogen, heute Z 3) in AbgEO/Einstellung.lean und AbgEO/Sachen.lean zur Einordnung der Rechtssätze zitiert."
     },
     {
       "kurz": "AbgEO",
@@ -43445,7 +43449,11 @@
       "dokumentnummer": "NOR40246266",
       "dateien": [
         "AustrianLawLean/AbgEO/Gebuehren.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40218062"
+      ],
+      "notiz": "Altfassung NOR40218062 (Stand 1. 1. 2022, Abs 6 betraf die Herabsetzung der Abgabenschuld) in AbgEO/Gebuehren.lean zur Einordnung des Rechtssatzes VwGH 96/15/0044 zitiert."
     },
     {
       "kurz": "AbgEO",
@@ -43496,6 +43504,16 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Verkauf.lean",
         "AustrianLawLean/Faelle/Abgabenexekution.lean"
+      ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "NOR40145167",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Zusammentreffen.lean"
       ]
     },
     {
@@ -43681,6 +43699,10 @@
       "art": "§",
       "nummer": "227",
       "dokumentnummer": "NOR40246311",
+      "bekannt": [
+        "NOR40274686"
+      ],
+      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2); Abs 2 (Mahnfrist) unverändert, in AbgEO/Vollstreckbarkeit.lean im Kopf vermerkt.",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
@@ -43703,6 +43725,26 @@
       "dokumentnummer": "NOR40246313",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40145082",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40246323",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
       ]
     }
   ],

@@ -93,13 +93,15 @@ Zu § 69 (Rang) wurde keine Rechtsprechung gefunden.
   ein Jahr nach dem Ende liegt (Ende am 31. Dezember 2026, Wiederbeginn spätestens am 1. Jänner 2028). Das Gesetz sagt nicht, wie die Jahresfrist
   gerechnet wird (Lesart, keine Rechtsprechung gefunden).
 * **Fristen:** Die Frist von vier Wochen (§ 70 Abs 1) und die Frist der Anzeige (Abs 3) rechnet das Modell nach § 108 BAO (§ 1 AbgEO: Beginn
-  nicht mitgerechnet, Verschiebung bei freiem Tag). Der Beginn der Vier-Wochen-Frist ist die Zustellung des Auftrags (§ 109 BAO).
+  nicht mitgerechnet, Verschiebung bei freiem Tag). § 109 BAO knüpft den Beginn einer durch eine behördliche Erledigung ausgelösten Frist an den Tag, an dem die Erledigung
+  bekanntgegeben worden ist (§ 97 Abs 1 BAO); das Modell nimmt als Beginn der Vier-Wochen-Frist den Tag der Zustellung des Auftrags (Lesart:
+  Zustellung gleich Bekanntgabe, § 109 BAO auf diese Frist anzuwenden).
 * **Haftung:** Die Haftung nach Abs 3 gilt nur bei schuldhafter Verletzung der Pflicht (Verweis auf Abs 2, nicht zitiert); das Modell rechnet nur die
   Obergrenze.
 
 ## Nicht modelliert
 
-* Der Pfändungsbescheid im Einzelnen (Inhalt § 65 Abs 1 Sätze 4 und 5, Ersatzzustellung Abs 2), Papiere (§ 67, § 69 Abs 1), die Äußerungsgegenstände
+* Der Pfändungsbescheid im Einzelnen (Inhalt § 65 Abs 1 Sätze 2, 4 und 5, Ersatzzustellung Abs 2), Papiere (§ 67, § 69 Abs 1), die Äußerungsgegenstände
   des Abs 1 Z 1 bis 7, die Haftung des Drittschuldners nach Abs 2 (Kosten, Schaden), die Wirkung der Überweisung (§§ 72 bis 74), die Verpfändung
   (§ 69 Abs 4), die Vollstreckung beim Konto (siehe `AbgEO.Freibetrag`, § 54), das Zusammentreffen mit gerichtlichen Pfändungen (siehe
   `AbgEO.Zusammentreffen`).

@@ -4,11 +4,14 @@ import AustrianLawLean.BAO.Fristen
 # Abgabenexekutionsordnung: Aufschiebung, Rechtsmittel und ihr Ausschluss (§§ 18, 19, 52, 77 AbgEO)
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO) § 18 (`NOR40246264`), § 19 (`NOR40246265`), § 52
-(`NOR40218083`), § 77 (`NOR40218096`). Eine Abfrage mit `--datum 2027-06-01` liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
+(`NOR40218083`), § 77 (`NOR40218096`); dazu Bundesabgabenordnung (BAO) § 243 (`NOR40145082`) und § 244 (`NOR40246323`). Eine Abfrage mit
+`--datum 2027-06-01` liefert dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
 Wer gegen die Vollstreckung vorgeht, hat drei Wege: den Antrag auf Aufschiebung (§ 18), die Beschwerde gegen einen Vorgang des Vollzugs (§ 18 Z 5, § 6a; siehe
-`AbgEO.Vollzug`) und das Rechtsmittel gegen einen Bescheid. Das Gesetz schließt das Rechtsmittel aber gegen bestimmte Bescheide aus (§§ 52, 77). Das Modul rechnet
-nach, wann eine Aufschiebung möglich ist, was die Aufschiebung mit den bereits vollzogenen Akten macht, und gegen welche Bescheide ein Rechtsmittel offen steht.
+`AbgEO.Vollzug`) und das Rechtsmittel gegen einen Bescheid. Heute ist das Rechtsmittel gegen Bescheide der Abgabenbehörden die Beschwerde an das Verwaltungsgericht (§ 243 BAO), „soweit
+in Abgabenvorschriften nicht anderes bestimmt ist“; die AbgEO schließt sie gegen bestimmte Bescheide aus (§§ 52, 77). Das Modul rechnet nach, wann eine Aufschiebung möglich ist,
+was die Aufschiebung mit den bereits vollzogenen Akten macht, und gegen welche Bescheide die AbgEO das Rechtsmittel ausschließt (alle anderen sind nicht durch §§ 52, 77 ausgeschlossen;
+ob sie anfechtbar sind, sagt das Modell nicht).
 
 Zitate:
 * **§ 18 AbgEO:** „Die Aufschiebung der Vollstreckung kann auf Antrag bewilligt werden 1. wenn die Aufhebung des über den Abgabenanspruch ausgestellten
@@ -31,12 +34,18 @@ Zitate:
 * **§ 77 Abs 2 AbgEO:** „In betreff der Beschlüsse, durch welche die Verwahrung von Gegenständen angeordnet oder ein Verwahrer ernannt wird, gelten die Bestimmungen
   des § 52.“
 
+* **§ 243 BAO:** „Gegen Bescheide, die Abgabenbehörden erlassen, sind Beschwerden (Bescheidbeschwerden) an die Verwaltungsgerichte zulässig, soweit in Abgabenvorschriften nicht
+  anderes bestimmt ist.“
+* **§ 244 BAO:** „Gegen nur das Verfahren betreffende Verfügungen ist weder ein abgesondertes Rechtsmittel noch ein Antrag gemäß § 299 zulässig. Diese können erst in der
+  Bescheidbeschwerde gegen den die Angelegenheit abschließenden Bescheid angefochten werden.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AbgEO §18"` und `"AbgEO §77"` (`--gericht Vwgh --text`; zehn von elf Rechtssätzen zu § 77, neun zu § 18). Die Rechtssätze stammen großteils aus der Zeit
-vor der Verwaltungsgerichtsbarkeits-Novelle 2012 und sprechen von Berufung, Instanzenzug und UVS; sie sind unten wörtlich wiedergegeben und nicht auf die heutige Zuständigkeit umgeschrieben.
+vor der Verwaltungsgerichtsbarkeits-Novelle 2012 (Beschwerde statt Berufung seit 1. Jänner 2014, § 243 BAO in der Fassung ab 2014) und sprechen von Berufung, Instanzenzug und UVS; sie sind unten wörtlich wiedergegeben,
+gelten aber als **Vorgängerrecht**: Sie sind nicht auf die heutige Beschwerde umgeschrieben, und das Modell überträgt sie nicht darauf (siehe Anwendung).
 * **VwGH 90/14/0177** (ECLI:AT:VWGH:1990:1990140177.X01), im Wortlaut: „Zur Bekämpfung gesetzwidriger Vollzugsmaßnahmen (hier in concreto: eines gesetzwidrigen
   Pfändungsvorganges) im finanzbehördlichen Vollstreckungsverfahren steht die in § 18 Z 5 AbgEO erwähnte Beschwerde gegen den Vollstreckungsvollzug zu Gebote“.
 * **VwGH 84/13/0259** (ECLI:AT:VWGH:1986:1984130259.X01), im Wortlaut: „Da § 77 Abs 1 Z 1 AbgEO ein Rechtsmittel nur gegen Bescheide versagt, die dem Abgabenschuldner nach der
@@ -49,27 +58,38 @@ vor der Verwaltungsgerichtsbarkeits-Novelle 2012 und sprechen von Berufung, Inst
 * **VwGH 95/15/0058** (ECLI:AT:VWGH:2001:1995150058.X02), im Wortlaut: „Die Erhebung einer Beschwerde an den Verwaltungsgerichtshof stellt weder eine taugliche Begründung für einen
   Stundungsantrag (Hinweis E 20. Februar 1996, 95/13/0190) noch eine solche für einen Aufschiebungsantrag dar.“
 
+**Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze VwGH 84/13/0259 X01 und 95/13/0274 X01 beziehen sich auf die Berufung nach der BAO vor 2014 und auf die Fassung der §§ 65 und 77, die
+damals galt (der Wortlaut des § 77 Abs 1 Z 1 ist nach RIS seit der Berufungszeit gleich geblieben, soweit er hier zitiert wird). Dass der Pfändungsbescheid an den Abgabenschuldner heute mit Beschwerde
+bekämpfbar ist, folgt im Modell aus § 243 BAO und daraus, dass §§ 52 und 77 ihn nicht ausschließen (Umkehrschluss, Lesart); die Rechtssätze stützen das nur als Vorgängerrecht. Eine Entscheidung des VwGH zur Beschwerde
+gegen Bescheide nach §§ 52, 77 seit 2014 wurde im RIS nicht gefunden.
+
 ## Befunde
 
 * **Aufschiebung nur auf Antrag und aus einem der sieben Gründe (`aufschiebung_beispiele`):** Ohne Antrag ist keine Aufschiebung möglich, auch nicht von Amts wegen (VwGH 87/13/0012); mit
   Antrag und Grund entscheidet die Behörde nach Ermessen („kann“). Z 5 verlangt zusätzlich, dass die Erhebungen nicht unverzüglich stattfinden können, Z 7, dass der Antrag nach Beginn des
   Vollzugs eingebracht wird, Z 2 einen Titel nach § 4 (`z5_ohne_verzoegerung`, `z7_vor_vollzug`).
-* **Bereits vollzogene Akte bleiben (`bestand_beispiele`):** Nur Akte, die zur Zeit des Ansuchens schon in Vollzug gesetzt waren, bleiben bestehen, und nur wenn die Behörde nichts anderes anordnet;
-  neue Vollstreckungshandlungen sind für die Dauer der Aufschiebung nicht zulässig (`aufschiebung_grenze`).
-* **Rechtsmittel (`rechtsmittel_beispiele`):** Das Gesetz schließt das Rechtsmittel gegen neun Arten von Bescheiden und Verfügungen aus; der Pfändungsbescheid an den Abgabenschuldner und die Entscheidung über Einwendungen sind
-  anfechtbar. Gegen einen Vorgang des Vollzugs steht die Vollzugsbeschwerde zur Verfügung (`behelf_beispiele`).
+* **Bereits vollzogene Akte bleiben (`bestand_beispiele`):** § 19 Abs 1 sagt, dass Akte, die zur Zeit des Ansuchens schon in Vollzug gesetzt waren, einstweilen bestehen bleiben, außer die Behörde ordnet anderes an.
+  Für Akte, die damals noch nicht in Vollzug gesetzt waren, sagt Abs 1 nichts; das Modell antwortet dort `nichtGeregelt` und nicht „bleibt nicht bestehen“. Dass neue Vollstreckungshandlungen für die Dauer der Aufschiebung nicht
+  zulässig sind, ist die Lesart der Aufschiebung (`aufschiebung_grenze`).
+* **Rechtsmittel (`rechtsmittel_beispiele`):** Das Gesetz schließt das Rechtsmittel gegen neun Arten von Bescheiden und Verfügungen aus (sechs nach § 52, drei nach § 77 Abs 1). Bei allen übrigen, auch beim Pfändungsbescheid an den
+  Abgabenschuldner, ist es nicht durch §§ 52, 77 ausgeschlossen (`nichtAusgeschlossen`); ob ein Bescheid anfechtbar ist, richtet sich dann nach § 243 BAO (und, bei verfahrensleitenden Verfügungen, § 244 BAO), das
+  Modell entscheidet das nicht. Gegen einen Vorgang des Vollzugs steht die Vollzugsbeschwerde zur Verfügung (`behelf_beispiele`).
 
 ## Annahmen und Lesarten
 
 * **Ermessen:** Ob die Behörde aufschiebt und wie lange (§ 19 Abs 3), ist Ermessen; das Modell liefert nur, ob Ermessen eröffnet ist.
-* **Zuständigkeit:** Das Modell nennt nur das Rechtsmittel (heute Beschwerde nach der BAO; die Rechtssätze sprechen von Berufung) und sagt nicht, wer über sie entscheidet.
+* **Zuständigkeit:** Das Modell nennt nur das Rechtsmittel (heute Beschwerde nach § 243 BAO; die Rechtssätze sprechen von Berufung) und sagt nicht, wer über sie entscheidet.
+* **Fortgeltung der Ausschlüsse:** Dass die Ausschlüsse der §§ 52, 77 („findet ein Rechtsmittel nicht statt“, „ist unstatthaft“) für die Beschwerde nach § 243 BAO weitergelten, folgt aus „soweit in Abgabenvorschriften nicht anderes
+  bestimmt ist“; das ist eine Lesart (Issue-Kandidat).
 * **Dauer:** „Für wie lange“ (§ 19 Abs 3) liest das Modell als letzten Tag der Aufschiebung (inklusive); danach sind Vollstreckungshandlungen wieder zulässig (Lesart, keine Rechtsprechung gefunden).
-* **Bescheid statt Verfügung:** Das Modell unterscheidet Bescheid und Verfügung nicht; das Gesetz nennt in § 52 „Bescheide und Verfügungen“.
+* **Bescheid statt Verfügung:** Das Modell unterscheidet Bescheid und Verfügung nicht; das Gesetz nennt in § 52 „Bescheide und Verfügungen“ (zu verfahrensleitenden Verfügungen siehe § 244 BAO).
+* **Die Gründe nach § 18 sind eine abgeschlossene Aufzählung:** Das Modell liest „kann … bewilligt werden 1. … 7.“ als abschließend (Lesart; ein Aufschiebungsgrund außerhalb der Ziffern ist im Modell nie möglich).
 
 ## Nicht modelliert
 
 * Die Entscheidung über die Aufschiebung (Frist, Rechtsmittel gegen sie), die Wirkung der Aufschiebung auf die Verjährung, die Hemmung der Einbringung selbst (siehe `AbgEO.Vollstreckbarkeit`),
-  die Herabsetzung des Überweisungsbetrags im Einzelnen (§ 19 Abs 2), das Rechtsmittel gegen Bescheide über Einwendungen und Einstellung im Einzelnen (siehe `AbgEO.Einstellung`).
+  die Herabsetzung des Überweisungsbetrags im Einzelnen (§ 19 Abs 2), das Rechtsmittel gegen Bescheide über Einwendungen und Einstellung im Einzelnen (siehe `AbgEO.Einstellung`),
+  § 244 BAO (verfahrensleitende Verfügungen) und § 243 BAO im Einzelnen (Beschwerdefrist, Zuständigkeit).
 * Die Revision gegen das Erkenntnis des Verwaltungsgerichts und die Zuständigkeit im Instanzenzug; die Folgen der Zurückweisung wegen verspäteter Einbringung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -171,12 +191,25 @@ theorem ohne_antrag_unzulaessig (l : Lage) : aufschiebung false l = .unzulaessig
 
 /-! ## Wirkung der Aufschiebung auf die Vollstreckungsakte (§ 19) -/
 
-/-- § 19 Abs 1 AbgEO: Ein Vollstreckungsakt bleibt bei Aufschiebung bestehen, wenn er zur Zeit des Ansuchens bereits in Vollzug gesetzt war und die Behörde nichts anderes anordnet. -/
-def bleibtBestehen (vorAnsuchenInVollzug andersAngeordnet : Bool) : Bool := vorAnsuchenInVollzug && !andersAngeordnet
+/-- Ergebnis des § 19 Abs 1: Der Wortlaut regelt nur Akte, die vor dem Ansuchen in Vollzug gesetzt waren; für andere sagt er nichts (`nichtGeregelt`, nie „bleibt nicht bestehen“). -/
+inductive Bestand where
+  /-- Der Akt bleibt einstweilen bestehen. -/
+  | besteht
+  /-- Die Behörde hat anderes angeordnet (zum Beispiel Aufhebung des Aktes). -/
+  | behoerdeOrdnetAnderesAn
+  /-- § 19 Abs 1 regelt den Fall nicht (Akt war zur Zeit des Ansuchens nicht in Vollzug gesetzt). -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
 
-/-- Beispiele: Eine vor dem Ansuchen vollzogene Pfändung bleibt, außer die Behörde ordnet anderes an; ein erst später gesetzter Akt kommt nicht in Betracht. -/
+/-- § 19 Abs 1 AbgEO: Ein Vollstreckungsakt bleibt bei Aufschiebung bestehen, wenn er zur Zeit des Ansuchens bereits in Vollzug gesetzt war und die Behörde nichts anderes anordnet.
+    War er nicht in Vollzug gesetzt, regelt Abs 1 nichts. -/
+def bleibtBestehen (vorAnsuchenInVollzug andersAngeordnet : Bool) : Bestand :=
+  if vorAnsuchenInVollzug then (if andersAngeordnet then .behoerdeOrdnetAnderesAn else .besteht) else .nichtGeregelt
+
+/-- Beispiele: Eine vor dem Ansuchen vollzogene Pfändung bleibt, außer die Behörde ordnet anderes an; für einen erst später gesetzten Akt sagt Abs 1 nichts. -/
 theorem bestand_beispiele :
-    bleibtBestehen true false = true ∧ bleibtBestehen true true = false ∧ bleibtBestehen false false = false := by
+    bleibtBestehen true false = .besteht ∧ bleibtBestehen true true = .behoerdeOrdnetAnderesAn ∧
+    bleibtBestehen false false = .nichtGeregelt ∧ bleibtBestehen false true = .nichtGeregelt := by
   decide
 
 /-- Ob während der Aufschiebung ein neuer Vollstreckungsakt zulässig ist: am Tag `tag` nur, wenn die Aufschiebung nicht mehr dauert (Lesart: `bis` ist der letzte Tag der Aufschiebung). -/
@@ -211,29 +244,29 @@ inductive Bescheidart where
   | ueberweisung
   /-- Der Pfändungsbescheid an den Abgabenschuldner nach § 65 Abs 1 Satz 2 (Höhe der Schuld und Gebühren). -/
   | pfaendungsbescheid
-  /-- Ein anderer Bescheid (zum Beispiel über Einwendungen, Einstellung oder Aufschiebung). -/
+  /-- Ein anderer Bescheid (zum Beispiel über Einwendungen, Einstellung oder Aufschiebung); von §§ 52, 77 nicht erfasst. -/
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Ob ein Rechtsmittel gegeben ist. -/
+/-- Ob die AbgEO das Rechtsmittel ausschließt. `nichtAusgeschlossen` heißt nur, dass weder § 52 noch § 77 das Rechtsmittel ausschließen; ob es nach § 243 BAO gegeben ist, sagt das Modell nicht. -/
 inductive Zulaessigkeit where
   | unstatthaft
-  | zulaessig
+  | nichtAusgeschlossen
   deriving DecidableEq, Repr
 
-/-- §§ 52 und 77 AbgEO: Ob gegen den Bescheid ein Rechtsmittel gegeben ist. Ausgewiesen: Die Definition entfaltet die Aufzählung der Gesetze; der Pfändungsbescheid an den Abgabenschuldner ist
-    nicht darunter (VwGH 95/13/0274 X01, 84/13/0259 X01). -/
+/-- §§ 52 und 77 AbgEO: Ob die AbgEO das Rechtsmittel gegen den Bescheid ausschließt. Ausgewiesen: Die Definition entfaltet die Aufzählung der Gesetze; der Pfändungsbescheid an den Abgabenschuldner ist
+    nicht darunter (so schon die Rechtssätze VwGH 95/13/0274 X01 und 84/13/0259 X01 zur Berufung, Vorgängerrecht). Alles, was nicht aufgezählt ist, heißt `nichtAusgeschlossen`. -/
 def rechtsmittel : Bescheidart → Zulaessigkeit
   | .verwahrung | .schaetzungVorVersteigerung | .uebersendung | .einbeziehung | .verwahrerErnennung | .versteigerungstermin => .unstatthaft
   | .verfuegungsverbotNachPfaendung | .aeusserungsauftrag | .ueberweisung => .unstatthaft
-  | .pfaendungsbescheid | .sonstiger => .zulaessig
+  | .pfaendungsbescheid | .sonstiger => .nichtAusgeschlossen
 
-/-- Beispiele: Gegen den Bescheid über den Versteigerungstermin, das Verfügungsverbot nach der Pfändung, den Auftrag an den Drittschuldner und die Überweisung gibt es kein Rechtsmittel; gegen den Pfändungsbescheid an den Schuldner
-    und gegen sonstige Bescheide schon. -/
+/-- Beispiele: Gegen den Bescheid über den Versteigerungstermin, das Verfügungsverbot nach der Pfändung, den Auftrag an den Drittschuldner und die Überweisung gibt es kein Rechtsmittel; beim Pfändungsbescheid an den Schuldner
+    und bei sonstigen Bescheiden ist es durch §§ 52, 77 nicht ausgeschlossen. -/
 theorem rechtsmittel_beispiele :
     rechtsmittel .versteigerungstermin = .unstatthaft ∧ rechtsmittel .verfuegungsverbotNachPfaendung = .unstatthaft ∧
     rechtsmittel .aeusserungsauftrag = .unstatthaft ∧ rechtsmittel .ueberweisung = .unstatthaft ∧
-    rechtsmittel .pfaendungsbescheid = .zulaessig ∧ rechtsmittel .sonstiger = .zulaessig := by
+    rechtsmittel .pfaendungsbescheid = .nichtAusgeschlossen ∧ rechtsmittel .sonstiger = .nichtAusgeschlossen := by
   decide
 
 /-- Die Angriffsrichtung des Schuldners. -/
@@ -248,7 +281,7 @@ inductive Angriff where
 inductive Behelf where
   /-- Die Beschwerde gegen den Vollstreckungsvollzug (§ 18 Z 5, § 6a). -/
   | vollzugsbeschwerde
-  /-- Das Rechtsmittel gegen den Bescheid (heute Beschwerde nach der BAO; Lesart). -/
+  /-- Das Rechtsmittel gegen den Bescheid ist durch die AbgEO nicht ausgeschlossen (heute Beschwerde nach § 243 BAO; Lesart). -/
   | bescheidrechtsmittel
   /-- Es gibt kein Rechtsmittel. -/
   | keiner
@@ -258,16 +291,16 @@ inductive Behelf where
 def behelf : Angriff → Behelf
   | .vollzugsvorgang => .vollzugsbeschwerde
   | .bescheid b => match rechtsmittel b with
-    | .zulaessig => .bescheidrechtsmittel
+    | .nichtAusgeschlossen => .bescheidrechtsmittel
     | .unstatthaft => .keiner
 
-/-- Beispiele: Gegen einen gesetzwidrigen Pfändungsvorgang: Vollzugsbeschwerde; gegen die Überweisung: nichts; gegen den Pfändungsbescheid: Rechtsmittel. -/
+/-- Beispiele: Gegen einen gesetzwidrigen Pfändungsvorgang: Vollzugsbeschwerde; gegen die Überweisung: nichts; gegen den Pfändungsbescheid: das Rechtsmittel ist nicht ausgeschlossen. -/
 theorem behelf_beispiele :
     behelf .vollzugsvorgang = .vollzugsbeschwerde ∧ behelf (.bescheid .ueberweisung) = .keiner ∧
     behelf (.bescheid .pfaendungsbescheid) = .bescheidrechtsmittel := by
   decide
 
-/-- Befund: Gegen einen Bescheid steht genau dann kein Behelf offen, wenn das Gesetz das Rechtsmittel ausschließt. -/
+/-- Befund: Im Modell steht gegen einen Bescheid genau dann kein Behelf offen, wenn die AbgEO das Rechtsmittel ausschließt (Definition entfaltet). -/
 theorem behelf_keiner_gdw_unstatthaft (b : Bescheidart) :
     behelf (.bescheid b) = .keiner ↔ rechtsmittel b = .unstatthaft := by
   cases b <;> simp [behelf, rechtsmittel]

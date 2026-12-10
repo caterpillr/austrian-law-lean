@@ -57,9 +57,12 @@ Einige Rechtssätze nennen noch die frühere Ziffernzählung (etwa „§ 29 Z 6�
   gesamten im fraglichen Exekutionsverfahren auflaufenden Kosten; ua gehören zu ihnen die Pfändungsgebühren und der
   Barauslagenersatz.“ (Zum entsprechenden Begriff in § 29 Abs 2 ist das eine Anwendung, nicht Wortlaut.)
 
-**Anwendung (nicht im Wortlaut der Rechtssätze):** Das Modell ordnet die Verletzung des § 29 dem Einstellungsgrund der Z 3 des geltenden § 16
-Abs 1 zu (Sachen, die der Vollstreckung entzogen sind); der Rechtssatz 2009/16/0105 nennt Z 2 (Titel zu Unrecht ausgestellt), wohl nach
-der Gliederung vor der Neufassung des § 16. Welche Ziffer der geltenden Fassung gilt, ist nicht geklärt (Lesart; Issue-Kandidat).
+**Anwendung (nicht im Wortlaut der Rechtssätze):** Das Modell ordnet die Verletzung des § 29 dem Einstellungsgrund der Z 3 des geltenden
+§ 16 Abs 1 zu („die Vollstreckung auf Sachen oder Forderungen geführt wird, die nach den geltenden Vorschriften der Vollstreckung überhaupt oder
+einer abgesonderten Vollstreckung entzogen sind“). Der Rechtssatz 2009/16/0105 nennt „§ 16 Z 2 AbgEO“; das ist die Zählung vor der Neufassung durch
+BGBl. I Nr. 108/2022: In der Fassung vom 1. Juni 2010 (`NOR12051701`) steht in Z 2 der Grund „Sachen entzogen“, in der geltenden
+Fassung steht er in Z 3 und Z 2 betrifft den zu Unrecht ausgestellten Titel. Dass der Rechtssatz auf die heutige Z 3 übertragbar ist,
+ist eine Lesart (der Wortlaut des Grundes ist gleich geblieben).
 
 ## Befunde
 
@@ -75,8 +78,10 @@ der Gliederung vor der Neufassung des § 16. Welche Ziffer der geltenden Fassung
 * **Geringer Wert (`geringer_wert_grenze`):** Der Vollstrecker pfändet nicht, wenn offenkundig ist, dass der Ertrag die Kosten der Exekution
   nicht übersteigt; bei gleich hohem Ertrag und Kosten bleibt die Pfändung also aus, erst ein Cent mehr Ertrag erlaubt sie. Die Kosten
   enthalten nach dem Rechtssatz die Pfändungsgebühr und die Barauslagen (`kosten_der_exekution_beispiel`).
-* **Unpfändbares ist nie verwertbar (`entzogen_nie_pfaendbar`):** Was § 29 entzieht, hat nach VwGH 94/15/0002 keine Pfändung und auch
-  keine Verwertung; die Verletzung führt zum Einstellungsgrund (`entzogen_fuehrt_zur_einstellung`).
+* **Entzogenes ist nicht pfändbar (`entzogen_nie_pfaendbar`):** Das Theorem sagt nur, dass ein Gegenstand, der nach § 29 entzogen ist,
+  im Modell nicht zugleich pfändbar ist (die Definition entfaltet). Dass er auch nicht verwertet werden darf, steht im Rechtssatz
+  VwGH 94/15/0002 (X04) und ist im Modell nicht abgebildet (Verwertung: `AbgEO.Verkauf`). Die Verletzung führt zum Einstellungsgrund
+  (`entzogen_fuehrt_zur_einstellung`).
 
 ## Annahmen und Lesarten
 
@@ -85,7 +90,8 @@ der Gliederung vor der Neufassung des § 16. Welche Ziffer der geltenden Fassung
   Lebensführung entspricht, entscheidet das Modell nicht.
 * Die Wahl der Rohmaterialien nach Z 2 (Wert bis 750 Euro insgesamt) steht als Gesamtwert der gewählten Rohmaterialien.
 * Die Kosten der Exekution in `kostenDerExekution` bestehen aus Pfändungsgebühr, dem Barauslagenersatz und (bei geplanter Versteigerung)
-  der Versteigerungsgebühr (Anwendung der Rechtsprechung zu § 16 Z 6 auf § 29 Abs 2).
+  der Versteigerungsgebühr. Der Rechtssatz VwGH 96/15/0044 (X04) betrifft § 16 Z 6 der früheren Fassung und nennt „die Pfändungsgebühren und der
+  Barauslagenersatz“; die Übertragung auf § 29 Abs 2 und die Einbeziehung der Versteigerungsgebühr sind Analogie, nicht Wortlaut.
 
 ## Nicht modelliert
 
@@ -225,8 +231,8 @@ theorem kosten_der_exekution_beispiel :
 
 /-! ## Unpfändbares ist nicht verwertbar -/
 
-/-- Verwertung und Pfändung: Was nach § 29 entzogen ist, ist nicht pfändbar (nach dem Zeitpunkt der Pfändung, VwGH 94/15/0002).
-    Ausgewiesen: Der Satz entfaltet die Definition. -/
+/-- Pfändbarkeit: Was nach § 29 entzogen ist, ist nicht pfändbar (beurteilt nach dem Zeitpunkt der Pfändung, VwGH 94/15/0002 X02).
+    Ausgewiesen: Der Satz entfaltet die Definition; über die Verwertung sagt er nichts. -/
 theorem entzogen_nie_pfaendbar (g : Gegenstand) (z : Nat) (h : g.pfaendbarkeit = .entzogen z) :
     g.pfaendbarkeit ≠ .pfaendbar := by
   rw [h]

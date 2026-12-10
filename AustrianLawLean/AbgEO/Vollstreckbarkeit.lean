@@ -7,7 +7,10 @@ Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekution
 (`NOR40218045`) und § 4 (`NOR40218046`); Bundesabgabenordnung (BAO) § 227 (`NOR40246311`), § 229 (`NOR40145080`) und
 § 230 (`NOR40246313`). Eine Abfrage der AbgEO mit `--datum 2027-06-01` liefert dieselbe Liste von Bestimmungen und
 Dokumentnummern wie die Abfrage vom 10. Dezember 2026; `ris.py aenderungen` meldet keine kundgemachte Änderung der AbgEO
-ab 2027. Eine künftige Fassung gibt es für diese Bestimmungen im RIS nicht.
+ab 2027. **Künftige Fassung der BAO:** Für § 227 BAO gibt es ab 1. Jänner 2027 eine neue Dokumentnummer (`NOR40274686`,
+Fassung bis 31. Dezember 2026: `NOR40246311`); der Textvergleich beider Fassungen zeigt nur eine Änderung in Abs 4 lit a
+(der Verweis „§ 98 Abs. 2“ wird „§ 99 Abs. 3“). Abs 2 (Mahnfrist, Zustellungsvermutung), den dieses Modul rechnet, ist
+unverändert; Abs 4 lit a ist nicht modelliert. Für § 229 und § 230 BAO (und § 108 BAO) gibt es keine künftige Fassung.
 
 Die AbgEO regelt, wie die Abgabenbehörde fällige Abgaben zwangsweise einbringt. Dieses Modul zeigt die Weichen davor:
 Was ist der Titel (Rückstandsausweis), welche Vollstreckungsart darf die Abgabenbehörde selbst durchführen, und wann darf
@@ -125,6 +128,12 @@ gibt es bei den abgefragten Normen keinen Rechtssatz, der den Verfahrensweg betr
 * Die Wirkung einer Zahlungserleichterung auf Verzinsung und Verjährung (§ 212 Abs 2, § 238 BAO), die Nachfrist nach § 212
   Abs 3 BAO im Einzelnen (im Modell der Fall `beantragtInNachfrist`), Sicherstellung (§ 232 BAO, siehe
   `AbgEO.Zusammentreffen`).
+* Der Antrag nach § 214 Abs 5 BAO, der nach § 230 Abs 4 BAO wie ein spätes Ansuchen aufschiebende Wirkung bekommen kann, und
+  die Frist von zwei Wochen nach Verständigung vom Terminverlust, vor der kein Rückstandsausweis ausgestellt werden darf, wenn der
+  Terminverlust nicht auf einem versäumten Zahlungstermin beruht (§ 230 Abs 5 Satz 3 BAO).
+* Der Verkauf gepfändeter Sachen mit Zustimmung des Abgabenschuldners bei erheblichem Wertverlust „ungeachtet einer
+  Einbringungshemmung (§ 230 BAO) und auch vor Eintritt der Vollstreckbarkeit“ (§ 41a AbgEO): Die Hemmung in `einbringung`
+  gilt dafür nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/

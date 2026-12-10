@@ -6,8 +6,9 @@ import AustrianLawLean.BAO.Fristen
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Abgabenexekutionsordnung (AbgEO) § 53 (`NOR40246267`), § 54
 (`NOR40218085`), § 59 (`NOR40218086`), § 60 (`NOR40218087`). Eine Abfrage mit `--datum 2027-06-01` liefert dieselben Dokumentnummern; eine
-kundgemachte künftige Fassung gibt es nicht. Der Ausgleichszulagenrichtsatz 2027 ist im RIS (noch) nicht kundgemacht; das Modul rechnet daher
-mit dem Richtsatz 2026 aus `EO.Existenzminimum` (Parameter).
+kundgemachte künftige Fassung gibt es nicht. Für 2027 ist der Anpassungsfaktor kundgemacht (BGBl. II Nr. 308/2026, siehe
+`ASVG.BemessungUnfall`), der Ausgleichszulagenrichtsatz 2027 (§ 293 Abs 2 ASVG) ist im RIS aber noch nicht gefunden; das Modul rechnet daher
+mit dem Richtsatz 2026 aus `EO.Existenzminimum` (Parameter) und leitet den Richtsatz 2027 nicht selbst ab.
 
 Was bei der Lohnpfändung unpfändbar ist, regelt für die Abgabenbehörde dieselbe Rechtsfolge wie bei Gericht: Die AbgEO verweist auf die EO und
 rechnet den Freibetrag nicht selbst. Dieses Modul schließt daher an `EO.Existenzminimum` an und modelliert nur, was die AbgEO eigens regelt: welche
@@ -53,7 +54,7 @@ Abgefragt: `ris.py judikatur "AbgEO §59" --gericht Vwgh --text` (vier Rechtssä
 
 ## Befunde
 
-* **Welche EO-Vorschriften gelten (`verweis_beispiele`):** § 53 nennt die §§ 290 bis 291a, 291d, 291e, 292, 292d, 292e, 292f, 292h Abs 1 und 299a EO. Die §§ 291b und
+* **Welche EO-Vorschriften gelten (`verweis_beispiele`):** § 53 nennt die §§ 290 bis einschließlich 291a (also auch 290a bis 290c), 291d, 291e, 292, 292d, 292e, 292f, 292h Abs 1 und 299a EO. Die §§ 291b und
   291c EO stehen nicht in der Aufzählung; für den Pfändungsschutz im Ausnahmefall gelten die §§ 59 und 60 AbgEO.
 * **Der Freibetrag ist derselbe wie bei Gericht (`lohn_beispiel`):** Das Modell rechnet über `EO.Existenzminimum.pfaendbar`. Bei 2 400,00 Euro
   Berechnungsgrundlage, zwei Unterhaltsberechtigten und einem Richtsatz von 1 308,39 Euro (2026) sind 285,00 Euro pfändbar.
@@ -63,12 +64,15 @@ Abgefragt: `ris.py judikatur "AbgEO §59" --gericht Vwgh --text` (vier Rechtssä
   Tagen leisten (Lesart: ab dem Tag nach dem Fristende); bei einer juristischen Person gibt es die Wartezeit nicht.
 * **Freibetrag im Ausnahmefall (`ausnahme_beispiele`):** Die Erhöhung setzt einen Antrag und einen der drei Gründe voraus und steht dann im Ermessen; die
   Herabsetzung setzt keinen Antrag voraus, wohl aber Leistungen Dritter außerhalb des § 290a Abs 2 EO.
-* **Nur für die Zukunft (`wirkung_grenze`):** Die Änderung des Freibetrags wirkt gegenüber dem Drittschuldner erst mit Zustellung des Änderungsbescheids
-  (VwGH 2006/13/0047 X02); bis dahin zahlt er mit befreiender Wirkung nach dem früheren Bescheid.
+* **Nur für die Zukunft (`wirkung_grenze`):** Nach § 60 Satz 3 kann der Drittschuldner „nach dem Inhalt des früheren Pfändungsbescheides mit
+  befreiender Wirkung leisten, bis ihm der Änderungsbescheid zugestellt wird“; das Modell liest das so, dass bis dahin der frühere Freibetrag
+  maßgeblich ist (Lesart: Satz 3 regelt die befreiende Leistung, nicht ausdrücklich den Freibetrag). Dass eine Erhöhung des Freibetrags
+  nicht rückwirkt, sagt VwGH 2006/13/0047 X02; der Rechtssatz spricht von der Erhöhung, das Modell wendet ihn auf jede Änderung an
+  (Analogie, nicht Wortlaut).
 
 ## Annahmen und Lesarten
 
-* **Richtsatz:** 2026 (130 839 Cent) aus `EO.Existenzminimum.richtsatz2026`; der Richtsatz 2027 ist nicht kundgemacht (Parameter `r`).
+* **Richtsatz:** 2026 (130 839 Cent) aus `EO.Existenzminimum.richtsatz2026`; der Anpassungsfaktor 2027 ist kundgemacht, der Richtsatz 2027 im RIS nicht gefunden (Parameter `r`). Für eine Pfändung im Jahr 2027 ist 2026 daher nur eine Annahme.
 * **Wartezeit (Abs 2):** Die vierzehn Tage rechnet das Modell nach § 108 BAO: Fristende ist der 14. Tag nach der Zustellung, verschoben bei Samstag, Sonntag oder
   Feiertag; geleistet werden darf ab dem Tag danach. Das Gesetz sagt nicht, ob am 14. Tag selbst schon geleistet werden darf (Lesart, keine Rechtsprechung gefunden).
 * **Zustellungstag (§ 60):** Am Tag der Zustellung des Änderungsbescheids wirkt der neue Freibetrag bereits (Lesart); „bis ihm der Änderungsbescheid zugestellt wird“ lässt
@@ -97,19 +101,19 @@ open AustrianLawLean.EO.Existenzminimum
 /-- Bestimmungen der Exekutionsordnung, nach denen sich fragt, ob sie im abgabenbehördlichen Verfahren gelten. Die Liste enthält die in § 53 AbgEO genannten
     und die benachbarten, nicht genannten Bestimmungen. -/
 inductive EoNorm where
-  | p290 | p290a | p290b | p291 | p291a | p291b | p291c | p291d | p291e
+  | p290 | p290a | p290b | p290c | p291 | p291a | p291b | p291c | p291d | p291e
   | p292 | p292a | p292b | p292c | p292d | p292e | p292f | p292g | p292hAbs1 | p292hRest | p292i | p299a
   deriving DecidableEq, Repr
 
 /-- § 53 AbgEO: Welche Bestimmungen der EO sinngemäß anzuwenden sind. Ausgewiesen: die Definition entfaltet die Aufzählung des Gesetzes; nicht genannt ist, was `false` ergibt. -/
 def anwendbar : EoNorm → Bool
-  | .p290 | .p290a | .p290b | .p291 | .p291a => true
+  | .p290 | .p290a | .p290b | .p290c | .p291 | .p291a => true
   | .p291d | .p291e | .p292 | .p292d | .p292e | .p292f | .p292hAbs1 | .p299a => true
   | _ => false
 
 /-- Beispiele: § 291a EO gilt (Freibetrag), § 291b und § 291c EO nicht (nicht genannt); § 292i EO nicht (dafür § 54 AbgEO); von § 292h EO nur Abs 1. -/
 theorem verweis_beispiele :
-    anwendbar .p291a = true ∧ anwendbar .p290 = true ∧ anwendbar .p299a = true ∧
+    anwendbar .p291a = true ∧ anwendbar .p290 = true ∧ anwendbar .p290c = true ∧ anwendbar .p299a = true ∧
     anwendbar .p291b = false ∧ anwendbar .p291c = false ∧ anwendbar .p292i = false ∧
     anwendbar .p292hAbs1 = true ∧ anwendbar .p292hRest = false := by
   decide
@@ -227,8 +231,9 @@ theorem ausnahme_beispiele :
     herabsetzung true = .ermessen ∧ herabsetzung false = .unzulaessig := by
   decide
 
-/-- Der gegenüber dem Drittschuldner maßgebliche Freibetrag am Tag `tag` der Leistung: bis zur Zustellung des Änderungsbescheids `z` der frühere, ab dem Zustellungstag der neue (§ 60 Satz 3,
-    VwGH 2006/13/0047 X02; Lesart zum Zustellungstag, siehe Kopf). Ausgewiesen: die Definition entfaltet das Zitat. -/
+/-- Der gegenüber dem Drittschuldner maßgebliche Freibetrag am Tag `tag` der Leistung: bis zur Zustellung des Änderungsbescheids `z` der frühere, ab dem Zustellungstag der neue (§ 60 Satz 3;
+    Lesart: Satz 3 betrifft die befreiende Leistung, und der Zustellungstag zählt schon zum neuen Freibetrag, siehe Annahmen. Der Rechtssatz
+    VwGH 2006/13/0047 X02 nennt nur die Erhöhung, die Anwendung auf jede Änderung ist Analogie). -/
 def massgeblicherFreibetrag (alt neu : Nat) (z tag : Tag) : Nat := if z ≤ tag then neu else alt
 
 /-- Grenze (§ 60): Änderungsbescheid am Tag 800 zugestellt: Eine Leistung am Tag 799 richtet sich nach dem alten Freibetrag (1 500,00 Euro), am Tag 800 nach dem neuen (1 800,00 Euro). Eine

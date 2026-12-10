@@ -51,44 +51,36 @@ VwGH.
 * **VwGH 2006/15/0189** (ECLI:AT:VWGH:2006:2006150189.X01), im Wortlaut: „Ein Bescheid nach § 26 AbgEO verletzt die
   Abgabenschuldnerin nicht in ihrem Recht auf Aussetzung der Einhebung nach § 212a BAO.“
 
-**Anwendung (nicht im Wortlaut der Rechtssätze):** Der Rechtssatz von 2000 betrifft die Fassung vor BGBl. I Nr. 108/2022, die den
-Abs 6 neu gefasst hat; siehe `## Spannungen`.
+**Anwendung (nicht im Wortlaut der Rechtssätze):** Der Rechtssatz von 2000 betrifft die Fassung vor BGBl. I Nr. 108/2022; siehe
+`## Spannungen
 
-## Befunde
-
-* **Das Mindestmaß fängt kleine Beträge auf (`gebuehren_mindestmass`):** Bei einem einzubringenden Betrag von 1 000,00 Euro ist die
-  Pfändungsgebühr genau 10,00 Euro; darunter bleibt sie bei 10,00 Euro, darüber steigt sie mit dem Betrag (`pfaendung_beispiele`). Bei
-  der Versteigerungsgebühr (1,5 %) trägt der Prozentsatz erst ab rund 667 Euro (`versteigerung_beispiele`).
-* **Bargeld statt Pfändung:** Wird nur Bargeld abgenommen, rechnet die Gebühr vom abgenommenen Geldbetrag, nicht vom einzubringenden
-  Betrag; sie ist aber auch dann mindestens 10 Euro (`bargeld_beispiele`).
-* **Wo die Vollstreckungsakte fallen, fallen die Gebühren (`gebuehren_aufgehoben_gdw_alle_akte`):** § 26 Abs 6 hebt die
-  Gebührenfestsetzung genau in den Fällen auf, in denen nach §§ 13, 14 und 16 Abs 2 alle Vollstreckungsakte aufgehoben werden
-  (`Einstellung.Grund.folge`). Bei einer Einstellung wegen Tilgung (Z 1) bleibt die Gebühr.
-* **Reihenfolge des Erlöses (`gebuehren_vor_forderung`):** Aus dem Erlös abzüglich der Versteigerungs- und Schätzungskosten werden zuerst
-  die Gebühren gedeckt und erst dann die Abgabenforderung; die Forderung bekommt nur dann etwas, wenn die Gebühren voll gedeckt sind
-  (`erloes_beispiele`). Es wird nie mehr verteilt, als der Erlös hat (`verteilt_le_erloes`).
-
-## Spannungen
-
-### Pfändungsgebühr entfällt nach dem Rechtssatz auch bei Einstellung wegen fehlenden Ertrags, nach dem Wortlaut des Abs 6 nicht
+### Pfändungsgebühr: Rechtssatz zur früheren Fassung lässt sie bei Einstellung wegen fehlenden Ertrags entfallen, Abs 6 nennt Z 6 nicht
 **Art:** Höchstgericht
 
 **Wortlaut:** § 26 Abs 6 AbgEO: „Im Falle einer Einstellung nach § 13 Abs. 2, § 14 Abs. 2 oder § 16 Abs. 1 Z 2, 3, 4 oder 7 sind
-Gebührenfestsetzungen gemäß Abs. 1 und 3 aufzuheben.“ (`NOR40246266`; Z 6 steht nicht in der Aufzählung)
+Gebührenfestsetzungen gemäß Abs. 1 und 3 aufzuheben.“ (`NOR40246266`; Z 6 steht nicht in der Aufzählung). Bis zum 19. Juli 2022
+regelte Abs 6 etwas anderes, nämlich die nachträgliche Herabsetzung der Abgabenschuld (RIS, Fassung vom 1. 1. 2022, `NOR40218062`).
 
-**Rechtsprechung:** VwGH 96/15/0044, 24. 2. 2000 (RS X03, X07): „Eine Exekution, die wegen des Zutreffens der Voraussetzungen nach
-§ 16 Z 6 AbgEO nicht durchgeführt bzw fortgesetzt werden durfte, ist einer "erfolglos verlaufenen" Exekution iSd § 26 Abs 2 AbgEO
-nicht gleichzusetzen.“ und: „ist ein Anspruch auf Gebühren iSd § 26 AbgEO nicht gegeben“. Der Rechtssatz stammt aus der Zeit vor der
-Neufassung des Abs 6 durch BGBl. I Nr. 108/2022; ob er seither weiter gilt, ist nicht entschieden (im RIS nicht gefunden).
+**Rechtsprechung:** VwGH 96/15/0044, 24. 2. 2000 (RS X03): „Die Gebührenpflicht entfällt, wenn sich die Exekution (nachträglich)
+als unzulässig erweist, weil bei ihrer Durchführung oder Fortsetzung ein Einstellungsgrund im Sinne des § 16 AbgEO nicht beachtet
+wurde.“ Zur Begründung nennt der Rechtssatz, dass nach § 16 „in den dort aufgezählten Fällen die Vollstreckung unter gleichzeitiger
+Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“ einzustellen sei und daraus „abzuleiten“ sei, „dass gegebenenfalls auch
+bereits aufgelaufene Gebühren und Barauslagen entfallen“. Zu Z 6 (RS X07): „Eine Exekution, die wegen des Zutreffens der
+Voraussetzungen nach § 16 Z 6 AbgEO nicht durchgeführt bzw fortgesetzt werden durfte, ist einer "erfolglos verlaufenen" Exekution
+iSd § 26 Abs 2 AbgEO nicht gleichzusetzen.“ Der Rechtssatz stammt aus der Zeit vor der Neufassung durch BGBl. I Nr. 108/2022. Nach
+dem geltenden § 16 Abs 2 hebt die Einstellung nach Z 6 nur noch die Pfändungspfandrechte auf, nicht mehr alle Vollstreckungsakte;
+ob der Rechtssatz seither für Z 6 weiter gilt, ist nicht entschieden (im RIS nicht gefunden).
 
-**Modell:** `gebuehrenNachWortlaut` folgt dem Wortlaut (bei Z 6 bleibt die Gebühr), `gebuehrenNachRechtsprechung` dem Rechtssatz
-(bei Z 6 entfällt sie, wenn der Grund schon bei der Amtshandlung bestand); `spannung_z6` zeigt den Unterschied an einem Beispiel.
+**Modell:** `gebuehrenNachWortlaut` folgt dem Wortlaut (Z 6 ist nicht genannt, die Gebühr bleibt: Lesart, Umkehrschluss),
+`gebuehrenNachRechtsprechung` dem Rechtssatz in seinem Wortlaut (bei Z 6 entfällt sie, aber nur, wenn der Grund schon bei der
+Amtshandlung bestand: Parameter `grundBestandBeiAmtshandlung`); `spannung_z6` zeigt den Unterschied an einem Beispiel. Das Modell
+entscheidet nicht, welche Fassung gilt.
 
 ## Annahmen und Lesarten
 
 * **Rundung:** Das Gesetz sagt nicht, wie ein Prozentbetrag auf Cent zu runden ist. Das Modell rundet auf ganze Cent ab (Lesart; keine
   Rechtsprechung gefunden). Beträge in Cent.
-* **Bemessungsgrundlage:** „Einzubringender Abgabenbetrag“ nimmt das Modell als Parameter; ob Nebengebühren und frühere Gebühren
+* **Bemessungsgrundlage:** „einzubringenden Abgabenbetrag“ nimmt das Modell als Parameter; ob Nebengebühren und frühere Gebühren
   mitzählen, entscheidet der Aufrufer.
 * Der Erlös ist in `verwendung` ein Nat-Betrag; sind die Versteigerungs- und Schätzungskosten höher als der Erlös, ist der verteilbare
   Betrag null. Was mit einem Rest über der Forderung geschieht, regelt § 51 nicht; das Modell führt ihn als `nichtVerwendet`.
@@ -194,13 +186,17 @@ def gebuehrenNachWortlaut : Grund → Gebuehren
   | .abloese => .bleiben
   | .einwendungGegenAnspruch => .bleiben
 
-/-- Wie der Wortlaut, aber nach VwGH 96/15/0044 (RS X03, X07) entfällt der Gebührenanspruch auch, wenn die Vollstreckung wegen des
-    Einstellungsgrundes Z 6 (kein Ertrag über den Kosten) gar nicht durchgeführt werden durfte (Anwendung, siehe Kopf). -/
-def gebuehrenNachRechtsprechung : Grund → Gebuehren
-  | .ertragNichtUeberKosten => .aufgehoben
-  | g => gebuehrenNachWortlaut g
+/-- Wie der Wortlaut, aber nach VwGH 96/15/0044 (RS X03, X07): Der Gebührenanspruch entfällt auch, wenn die Vollstreckung wegen des
+    Einstellungsgrundes Z 6 (kein Ertrag über den Kosten) gar nicht durchgeführt werden durfte, also nur, wenn dieser Grund schon bei
+    der Amtshandlung bestand (`grundBestandBeiAmtshandlung`; bestand er erst später, ist der Rechtssatz nicht einschlägig und es
+    bleibt beim Wortlaut). Anwendung des Rechtssatzes zur früheren Fassung, siehe Kopf. -/
+def gebuehrenNachRechtsprechung (g : Grund) (grundBestandBeiAmtshandlung : Bool) : Gebuehren :=
+  match g with
+  | .ertragNichtUeberKosten => if grundBestandBeiAmtshandlung then .aufgehoben else .bleiben
+  | _ => gebuehrenNachWortlaut g
 
-/-- Befund: Die Gebühren fallen genau dort, wo nach den §§ 13, 14, 16 Abs 2 alle Vollstreckungsakte aufgehoben werden. -/
+/-- Befund: Die Fälle, die § 26 Abs 6 nennt (nach dem Wortlaut), sind genau die Gründe, bei denen alle Vollstreckungsakte aufgehoben
+    werden. Dass die Gebühr in allen übrigen Fällen bleibt, ist der Umkehrschluss (Lesart), siehe Kopf. -/
 theorem gebuehren_aufgehoben_gdw_alle_akte (g : Grund) :
     gebuehrenNachWortlaut g = .aufgehoben ↔ g.folge = .alleVollstreckungsakte := by
   cases g <;> simp [gebuehrenNachWortlaut, Grund.folge]
@@ -210,14 +206,16 @@ theorem aufhebung_beispiele :
     gebuehrenNachWortlaut .keinTitel = .aufgehoben ∧ gebuehrenNachWortlaut .getilgt = .bleiben := by
   decide
 
-/-- Spannung zu Z 6 (siehe Kopf): Nach dem Wortlaut bleibt die Gebühr, nach dem Rechtssatz (zur früheren Fassung) entfällt sie; in
-    allen anderen Fällen stimmen beide überein. -/
+/-- Spannung zu Z 6 (siehe Kopf): Nach dem Wortlaut bleibt die Gebühr, nach dem Rechtssatz (zur früheren Fassung) entfällt sie, wenn der
+    Grund schon bei der Amtshandlung bestand; bestand er erst später, bleibt sie auch nach dem Rechtssatz; in allen anderen Fällen
+    stimmen beide überein. -/
 theorem spannung_z6 :
     gebuehrenNachWortlaut .ertragNichtUeberKosten = .bleiben ∧
-    gebuehrenNachRechtsprechung .ertragNichtUeberKosten = .aufgehoben ∧
-    (∀ g, g ≠ .ertragNichtUeberKosten → gebuehrenNachRechtsprechung g = gebuehrenNachWortlaut g) := by
-  refine ⟨rfl, rfl, ?_⟩
-  intro g hg
+    gebuehrenNachRechtsprechung .ertragNichtUeberKosten true = .aufgehoben ∧
+    gebuehrenNachRechtsprechung .ertragNichtUeberKosten false = .bleiben ∧
+    (∀ g b, g ≠ .ertragNichtUeberKosten → gebuehrenNachRechtsprechung g b = gebuehrenNachWortlaut g) := by
+  refine ⟨rfl, rfl, rfl, ?_⟩
+  intro g b hg
   cases g <;> simp_all [gebuehrenNachRechtsprechung]
 
 /-! ## Verwendung des Erlöses (§ 51 Abs 1) -/
