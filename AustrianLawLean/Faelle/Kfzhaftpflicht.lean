@@ -51,9 +51,11 @@ allgemeinen Versicherungsvertragsrecht (VersVG § 6).
   30. September und zeigte das am 1. Oktober an, bleibt er Rita gegenüber bis 1. Jänner 2027 verpflichtet,
   danach nicht mehr (Lesart zum Tagesende in `KHVG/Direktanspruch.lean`).
 * **Hannas Kündigung (`fall_laufzeit`):** Ohne die Kündigung des Versicherers liefe der Vertrag vom
-  15. März 2026 bis zum 1. April 2027; Hanna müsste bis zum 1. März 2027 schriftlich kündigen, sonst
-  verlängert er sich um ein Jahr (Lesart zu „spätestens einen Monat vor Ablauf“, siehe
-  `KHVG/Laufzeit.lean`, Annahme 2: ob schon der 28. Februar gemeint ist, ist offen).
+  15. März 2026 bis zum 1. April 2027; Hanna müsste bis zum 28. Februar 2027 schriftlich kündigen, sonst
+  verlängert er sich um ein Jahr (strengere Lesart zu „spätestens einen Monat vor Ablauf“, Standard des
+  Modells, siehe `KHVG/Laufzeit.lean`, Annahme 2; nur als Analogie zu OGH RS0028133 gestützt, keine
+  Rechtsprechung zu § 14 KHVG). Nach der milderen Gegenlesart reichte noch der 1. März
+  (`fall_laufzeit_grenze`). Am 2. März ist die Kündigung nach beiden Lesarten zu spät.
 
 ## Verwendete Normen
 
@@ -184,22 +186,27 @@ theorem fall_nachfrist :
   decide
 
 /-- Hannas Vertrag: Beginn 15. März 2026, erste Laufzeit bis 1. April 2027. Schriftliche Kündigung am
-    1. März 2027 rechtzeitig, am 2. März zu spät (dann Verlängerung um ein Jahr). -/
+    28. Februar 2027 rechtzeitig, am 1. März nach der strengeren Lesart des Modells zu spät, am 2. März zu
+    spät (dann Verlängerung um ein Jahr). -/
 theorem fall_laufzeit :
     Laufzeit.ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧
-    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    Laufzeit.nachAblauf false (Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true)
+      = .verlaengert ∧
     Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false ∧
     Laufzeit.nachAblauf false (Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true)
       = .verlaengert := by
   decide
 
-/-- Issue 77: Bei Ablauf am 1. April 2027 ist die Kündigung am 28. Februar auf jeden Fall rechtzeitig; am
-    1. März nur nach der Lesart des Modells, nicht nach der strengeren (offen, keine Rechtsprechung zu § 14 KHVG). -/
+/-- Issue 77: Bei Ablauf am 1. April 2027 ist die Kündigung am 28. Februar nach beiden Lesarten rechtzeitig
+    (das gilt unabhängig von der Lesart); am 1. März nur nach der milderen Gegenlesart, nicht nach der strengeren
+    Lesart des Modells (keine Rechtsprechung zu § 14 KHVG, nur Analogie zu OGH RS0028133). -/
 theorem fall_laufzeit_grenze :
     Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
-    Laufzeit.kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
-    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
-    Laufzeit.kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false := by
+    Laufzeit.kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    Laufzeit.kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true := by
   decide
 
 /-- Versicherungspflicht: Hannas zugelassener Pkw ist pflichtig (§ 59 Abs 1 KFG). -/

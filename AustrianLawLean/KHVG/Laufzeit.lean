@@ -41,9 +41,15 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
 
 * **Das Vertragsjahr endet immer an einem Monatsersten (`ende_ist_monatserster`):** Wer am 15. März
   beginnt, ist bis zum 1. April des Folgejahres gebunden; wer am 1. März beginnt, bis zum 1. März.
-* **Kündigung bis einen Monat vor Ablauf (`kuendigung_zu_spaet`):** Die Kündigung zum Ablauf muss
-  schriftlich sein und mindestens einen Monat vorher erklärt werden, sonst verlängert sich der Vertrag um
-  ein Jahr (`verlaengert_ohne_kuendigung`). Kurze Verträge enden von selbst (`kurzvertrag_endet`).
+* **Kündigung bis einen Monat vor Ablauf (`kuendigung_zu_spaet`, `kuendigung_zu_spaet_beide_lesarten`):**
+  Die Kündigung zum Ablauf muss schriftlich sein und einen Monat vorher erklärt werden, sonst verlängert sich
+  der Vertrag um ein Jahr (`verlaengert_ohne_kuendigung`). Nach der strengeren Lesart, der das Modell folgt
+  (Annahme 2), muss die Monatsfrist ab der Erklärung spätestens am letzten Vertragstag enden: Bei Ablauf am
+  1. April 2027 (0 Uhr) ist die Kündigung am 28. Februar rechtzeitig, am 1. März zu spät. Nach der milderen
+  Gegenlesart (`kuendigungRechtzeitigMilde`) wäre auch der 1. März noch rechtzeitig. Zu spät ist die
+  Kündigung nach beiden Lesarten, sobald die Monatsfrist erst nach dem Ablauf endet
+  (`kuendigung_zu_spaet_beide_lesarten`, etwa am 2. März). Kurze Verträge enden von selbst
+  (`kurzvertrag_endet`).
 * **Kündigung bei Prämienerhöhung (`praemienerhoehung_kuendigung_frist`):** Der Versicherungsnehmer kann
   binnen eines Monats ab Mitteilung kündigen, die Kündigung wirkt nie vor der Erhöhung.
 * **Keine rückwirkende Erhöhung (`erhoehung_wirkt_ab_zugang`):** Eine Prämienerhöhung wirkt erst ab
@@ -54,29 +60,32 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
   Abs 1); wie er Bonus oder Malus daraus berechnet, ist Vertragsbedingung und nicht modelliert.
 
 **Annahmen:** (1) Zeitpunkte als Datum, Fristen kalendermonatsweise wie `AVG.Fristen.plusMonate`.
-(2) „spätestens einen Monat vor Ablauf“ heißt: `plusMonate erklaerung 1 ≤ ende` (Lesart; das Ende
-ist Monatserster 0 Uhr, die Erklärung wird am Erklärungstag gezählt, keine Werktagsverschiebung). Liest man
-„einen Monat vor Ablauf“ strenger (Ablauf 1. April 0 Uhr, also Kündigung bis 28. Februar), wäre die
-Kündigung am 1. März schon zu spät (`kuendigungRechtzeitigStreng`); dazu keine Rechtsprechung zu § 14
-KHVG im RIS (`ris.py judikatur` mit „KHVG §14“, „KHVG 1994 §14“, „KHVG §14 Abs2“: je 0 Treffer; Volltextsuche
-Justiz nach „spätestens einen Monat vor Ablauf“: 0 Treffer), offen. **Analogie (Issue 77, teilweise):** OGH
-RS0028133 (4 Ob 18/75, 22. 4. 1975, `ECLI:AT:OGH0002:1975:RS0028133`, zu § 902 Abs 2 ABGB, Angestelltenkündigung):
-„Gemäß § 902 ABGB ist der letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs
-Wochen jener Wochentag, der seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“
-Im Entscheidungstext (JJT_19750422_OGH0002_0040OB00018_7500000_000) steht dazu: „Der Tag der Kündigungserklärung
-ist somit nicht der letzte Tag der Frist, sondern jener, der den Lauf der Frist auslöst.“ Termin 31. 3. 1974
-(Sonntag), letzter Erklärungstag Sonntag 17. 2. 1974: Der Termin ist dort der letzte Tag, und die Frist
-läuft am Tag der Erklärung an. Das ist eine Wochenfrist in einem anderen Gesetz (§ 902 Abs 2 nur
-„sinngemäß“, Mindestfrist zu Gunsten des Angestellten zwingend), keine Entscheidung zu § 14 KHVG. Überträgt man
-den Gedanken sinngemäß auf Monate und liest „Ablauf“ als Ende des 31. 3. (Vertragsende 1. 4. 0 Uhr), liegt
-eher die strengere Lesart nahe (Kündigung bis 28. 2.), nicht die des Modells (bis 1. 3.); das ist eine
-Übertragung (Analogie) und keine Aussage der Entscheidung. Zur Folge einer zu späten Kündigung: OGH RS0118103
-(7 Ob 210/03p, `ECLI:AT:OGH0002:2003:RS0118103`, zu § 8 Abs 2 VersVG): „Die zeitwidrige Kündigung ist
-grundsätzlich in eine ordnungsgemäße Kündigung umzudeuten, also rechtlich so zu behandeln ist, als ob sie
-unter Einhaltung der vorgeschriebenen Frist zum nächstzulässigen Termin ausgesprochen worden wäre, wenn dies
-dem mutmaßlichen, dem Erklärungsempfänger erkennbaren Willen des Kündigenden zum Zeitpunkt der Kündigung
-entspricht“; die Übertragung auf § 14 Abs 2 KHVG ist Analogie, nicht modelliert (das Modell lässt den Vertrag
-sich verlängern, `nachAblauf`).
+(2) **Lesart zu „spätestens einen Monat vor Ablauf“ (Issue 77, Entscheidung des Maintainers am 10. 12. 2026):**
+Das Modell folgt der **strengeren Lesart** (`kuendigungRechtzeitig`): Das Ablaufende ist Monatserster 0 Uhr, der
+letzte Vertragstag also der Tag davor; die Monatsfrist ab dem Erklärungstag (`plusMonate erklaerung 1`, Erklärungstag
+zählt nicht mit, keine Werktagsverschiebung) muss vor diesem Ablauf enden, also `plusMonate erklaerung 1 < ende`.
+Bei Ablauf am 1. April 2027 muss die Kündigung spätestens am 28. Februar 2027 erklärt werden. Die **mildere
+Gegenlesart** (`kuendigungRechtzeitigMilde`, `plusMonate erklaerung 1 ≤ ende`: Die Monatsfrist darf genau mit dem
+Monatsersten, 0 Uhr, enden, der Erklärungstag zählt mit) hielte die Kündigung am 1. März noch für rechtzeitig; sie
+bleibt als Gegenlesart erhalten (`milde_unterschied`). **Beleg nur als Analogie, keine Rechtsprechung zu § 14 KHVG** (im RIS
+`ris.py judikatur` mit „KHVG §14“, „KHVG 1994 §14“, „KHVG §14 Abs2“: je 0 Treffer; Volltextsuche Justiz nach „spätestens
+einen Monat vor Ablauf“: 0 Treffer): OGH RS0028133 (4 Ob 18/75, 22. 4. 1975, `ECLI:AT:OGH0002:1975:RS0028133`, zu § 902
+Abs 2 ABGB, Angestelltenkündigung): „Gemäß § 902 ABGB ist der letzte Tag für die Erklärung der Kündigung bei einer
+Kündigungsfrist von sechs Wochen jener Wochentag, der seiner Benennung dem Wochentag entspricht, auf den der
+Kündigungstermin fällt.“ Im Entscheidungstext (JJT_19750422_OGH0002_0040OB00018_7500000_000) steht dazu: „Der Tag der
+Kündigungserklärung ist somit nicht der letzte Tag der Frist, sondern jener, der den Lauf der Frist auslöst.“ Termin
+31. 3. 1974 (Sonntag), letzter Erklärungstag Sonntag 17. 2. 1974: Der Termin ist dort der letzte Tag der Frist, und die
+Frist läuft erst ab dem Tag nach der Erklärung. Das ist eine Wochenfrist in einem anderen Gesetz (§ 902 Abs 2 nur
+„sinngemäß“, Mindestfrist zu Gunsten des Angestellten zwingend), keine Entscheidung zu § 14 KHVG. Überträgt man den
+Gedanken sinngemäß auf Monate und liest „Ablauf“ als Ende des 31. 3. (Vertragsende 1. 4. 0 Uhr), liegt die strengere
+Lesart nahe (Kündigung bis 28. 2.); das ist eine Übertragung (**Analogie**) und keine Aussage der Entscheidung, und die
+Frage bleibt für § 14 KHVG selbst offen. Zur Folge einer zu späten Kündigung: OGH RS0118103 (7 Ob 210/03p,
+`ECLI:AT:OGH0002:2003:RS0118103`, zu § 8 Abs 2 VersVG): „Die zeitwidrige Kündigung ist grundsätzlich in eine
+ordnungsgemäße Kündigung umzudeuten, also rechtlich so zu behandeln ist, als ob sie unter Einhaltung der
+vorgeschriebenen Frist zum nächstzulässigen Termin ausgesprochen worden wäre, wenn dies dem mutmaßlichen, dem
+Erklärungsempfänger erkennbaren Willen des Kündigenden zum Zeitpunkt der Kündigung entspricht“; die Übertragung auf
+§ 14 Abs 2 KHVG ist Analogie, nicht modelliert (das Modell lässt den Vertrag sich verlängern, `nachAblauf`), und der
+Rechtssatz sagt nichts zur Berechnung der Frist.
 Abgefragt (Issue 77, Stand 10. 12. 2026): Justiz, Norm „KHVG 1994 §14“, „KHVG §14 Abs2“, „VersVG §8 Abs2“
 (11 Treffer, keiner zur Berechnung der Monatsfrist rückwärts), „ABGB §902 Abs2“ (nur RS0017517 Verjährung,
 RS0028133), „MRG §30 Abs1“ (nichts zur Rückrechnung), Volltext „spätestens einen Monat vor Ablauf“.
@@ -117,23 +126,25 @@ theorem ende_ist_monatserster (b : Datum) : (ersteLaufzeitEnde b).tag = 1 := by
   unfold ersteLaufzeitEnde naechsterMonatserster
   split <;> (try split) <;> rfl
 
-/-- § 14 Abs 2 Satz 1: Die Kündigung zum Ablauf ist rechtzeitig, wenn sie schriftlich erfolgt und
-    spätestens einen Monat vor Ablauf erklärt wird. -/
+/-- § 14 Abs 2 Satz 1, **strengere Lesart** (Standard des Modells, Issue 77, siehe Annahme 2): Die Kündigung zum
+    Ablauf ist rechtzeitig, wenn sie schriftlich erfolgt und die Monatsfrist ab der Erklärung vor dem Ablauf
+    (Monatserster 0 Uhr) endet, also `plusMonate erklaerung 1 < ende`. Bei Ablauf am 1. April: bis 28. Februar.
+    Beleg nur als Analogie (OGH RS0028133 zu § 902 Abs 2 ABGB); keine Rechtsprechung zu § 14 KHVG. -/
 def kuendigungRechtzeitig (ende erklaerung : Datum) (schriftlich : Bool) : Bool :=
-  schriftlich && decide ((plusMonate erklaerung 1).toTag ≤ ende.toTag)
-
-/-- Strengere Lesart zu § 14 Abs 2 Satz 1 (Issue 77, siehe Annahme 2): Die Monatsfrist ab Erklärung muss
-    spätestens am letzten Tag vor dem Ablauf (Monatserster 0 Uhr) enden, also `plusMonate erklaerung 1 < ende`.
-    Keine Rechtsprechung zu § 14 KHVG; das Modell verwendet `kuendigungRechtzeitig`. -/
-def kuendigungRechtzeitigStreng (ende erklaerung : Datum) (schriftlich : Bool) : Bool :=
   schriftlich && decide ((plusMonate erklaerung 1).toTag < ende.toTag)
 
-/-- Die strengere Lesart verlangt mehr als das Modell: Ist die Kündigung nach ihr rechtzeitig, ist sie es
-    auch nach `kuendigungRechtzeitig`. -/
-theorem streng_impliziert_modell (ende erklaerung : Datum) (s : Bool)
-    (h : kuendigungRechtzeitigStreng ende erklaerung s = true) :
-    kuendigungRechtzeitig ende erklaerung s = true := by
-  simp only [kuendigungRechtzeitigStreng, kuendigungRechtzeitig, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+/-- **Mildere Gegenlesart** zu § 14 Abs 2 Satz 1 (Issue 77, siehe Annahme 2): Die Monatsfrist ab der Erklärung darf
+    genau mit dem Ablauf (Monatserster 0 Uhr) enden, also `plusMonate erklaerung 1 ≤ ende`. Bei Ablauf am
+    1. April: noch am 1. März. Das Modell verwendet sie nicht; sie zeigt, was die Wahl der Lesart ausmacht. -/
+def kuendigungRechtzeitigMilde (ende erklaerung : Datum) (schriftlich : Bool) : Bool :=
+  schriftlich && decide ((plusMonate erklaerung 1).toTag ≤ ende.toTag)
+
+/-- Die Lesarten stehen im Verhältnis von streng zu mild: Was nach dem Modell (streng) rechtzeitig ist, ist es auch
+    nach der Gegenlesart. -/
+theorem modell_impliziert_milde (ende erklaerung : Datum) (s : Bool)
+    (h : kuendigungRechtzeitig ende erklaerung s = true) :
+    kuendigungRechtzeitigMilde ende erklaerung s = true := by
+  simp only [kuendigungRechtzeitig, kuendigungRechtzeitigMilde, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
   exact ⟨h.1, Nat.le_of_lt h.2⟩
 
 /-- Was geschieht nach Ablauf der Laufzeit? -/
@@ -155,11 +166,21 @@ theorem verlaengert_ohne_kuendigung (ende erklaerung : Datum) (h : kuendigungRec
     nachAblauf false (kuendigungRechtzeitig ende erklaerung true) = .verlaengert := by
   simp [nachAblauf, h]
 
-/-- Befund (§ 14 Abs 2 Satz 1): Eine Kündigung, die weniger als einen Monat vor Ablauf erklärt wird, ist
-    zu spät. -/
-theorem kuendigung_zu_spaet (ende erklaerung : Datum) (h : ende.toTag < (plusMonate erklaerung 1).toTag)
+/-- Befund (§ 14 Abs 2 Satz 1, nur nach der strengeren Lesart des Modells): Endet die Monatsfrist ab der
+    Erklärung erst mit dem Ablauf oder danach, ist die Kündigung zu spät. Die Gegenlesart sieht die Kündigung
+    mit Fristende genau am Ablauf noch als rechtzeitig (`milde_unterschied`). -/
+theorem kuendigung_zu_spaet (ende erklaerung : Datum) (h : ende.toTag ≤ (plusMonate erklaerung 1).toTag)
     (s : Bool) : kuendigungRechtzeitig ende erklaerung s = false := by
-  simp [kuendigungRechtzeitig, Nat.not_le.2 h]
+  simp [kuendigungRechtzeitig, Nat.not_lt.2 h]
+
+/-- Befund (§ 14 Abs 2 Satz 1, **nach beiden Lesarten**): Endet die Monatsfrist ab der Erklärung erst nach dem
+    Ablauf, ist die Kündigung zu spät, ob man streng oder mild liest. -/
+theorem kuendigung_zu_spaet_beide_lesarten (ende erklaerung : Datum)
+    (h : ende.toTag < (plusMonate erklaerung 1).toTag) (s : Bool) :
+    kuendigungRechtzeitig ende erklaerung s = false ∧
+    kuendigungRechtzeitigMilde ende erklaerung s = false := by
+  refine ⟨kuendigung_zu_spaet ende erklaerung (Nat.le_of_lt h) s, ?_⟩
+  simp [kuendigungRechtzeitigMilde, Nat.not_le.2 h]
 
 /-- Befund (§ 14 Abs 2 Satz 2): Ein Vertrag mit kürzerer Laufzeit endet, ob gekündigt wurde oder nicht. -/
 theorem kurzvertrag_endet (g : Bool) : nachAblauf true g = .endet := by simp [nachAblauf]
@@ -217,23 +238,24 @@ def bescheinigungRechtzeitig (antrag ausstellung : Tag) : Bool := decide (ausste
 example : ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧ ersteLaufzeitEnde ⟨2026, 3, 1⟩ = ⟨2027, 3, 1⟩ ∧
     ersteLaufzeitEnde ⟨2026, 12, 20⟩ = ⟨2028, 1, 1⟩ := by decide
 
-/-- Kündigung zum 1. April 2027: am 1. März rechtzeitig, am 2. März zu spät, mündlich nie. Danach:
-    verlängert sich, endet, oder endet als Kurzvertrag. -/
-example : kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
+/-- Kündigung zum 1. April 2027 (Modell, strenge Lesart): am 28. Februar rechtzeitig, am 1. März und am
+    2. März zu spät, mündlich nie. Danach: verlängert sich, endet, oder endet als Kurzvertrag. -/
+example : kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
     kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false ∧
     kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 1⟩ false = false ∧
     nachAblauf false true = .endet ∧ nachAblauf false false = .verlaengert ∧
     nachAblauf true false = .endet := by decide
 
 /-- Issue 77, Ablauf 1. April 2027: Kündigung am 28. Februar nach beiden Lesarten rechtzeitig, am 1. März nur
-    nach dem Modell, am 2. März nach keiner. -/
-example :
+    nach der milderen Gegenlesart (das Modell sieht sie als zu spät), am 2. März nach keiner. -/
+theorem milde_unterschied :
     kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
-    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
-    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
-    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
     kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false ∧
-    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false := by decide
+    kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false := by decide
 
 /-- Prämienerhöhung, mitgeteilt am 10. Januar 2027: Kündigung am 10. Februar noch zulässig, am 11.
     Februar nicht. Die Erhöhung wird am 1. März wirksam: die Kündigung wirkt ab 1. März, nicht schon am
