@@ -193,6 +193,15 @@ theorem fall_laufzeit :
       = .verlaengert := by
   decide
 
+/-- Issue 77: Bei Ablauf am 1. April 2027 ist die Kündigung am 28. Februar auf jeden Fall rechtzeitig; am
+    1. März nur nach der Lesart des Modells, nicht nach der strengeren (offen, keine Rechtsprechung zu § 14 KHVG). -/
+theorem fall_laufzeit_grenze :
+    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
+    Laufzeit.kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false := by
+  decide
+
 /-- Versicherungspflicht: Hannas zugelassener Pkw ist pflichtig (§ 59 Abs 1 KFG). -/
 theorem fall_pflicht :
     Direktanspruch.pflicht true false false false false = .versicherungspflicht := by decide

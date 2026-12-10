@@ -57,13 +57,29 @@ abgefragt (Hilfsbestimmungen dieses Moduls; die Kernbestimmung des Pakets ist §
 (2) „spätestens einen Monat vor Ablauf“ heißt: `plusMonate erklaerung 1 ≤ ende` (Lesart; das Ende
 ist Monatserster 0 Uhr, die Erklärung wird am Erklärungstag gezählt, keine Werktagsverschiebung). Liest man
 „einen Monat vor Ablauf“ strenger (Ablauf 1. April 0 Uhr, also Kündigung bis 28. Februar), wäre die
-Kündigung am 1. März schon zu spät; dazu keine Rechtsprechung im RIS (`ris.py judikatur "KHVG §14"`:
-0 Treffer), offen. **Analogie (Issue 77):** OGH RS0028133 (4 Ob 18/75, 22. 4. 1975,
-`ECLI:AT:OGH0002:1975:RS0028133`, zu § 902 Abs 2 ABGB, Angestelltenkündigung): „Gemäß § 902 ABGB ist der
-letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs Wochen jener Wochentag, der
-seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“ Das ist eine Wochenfrist
-in einem anderen Gesetz; sie stützt die Lesart (Erklärung am gleichbenannten Tag vor dem Termin) nur
-sinngemäß und sagt zu § 14 KHVG und zur Monatsfrist nichts.
+Kündigung am 1. März schon zu spät (`kuendigungRechtzeitigStreng`); dazu keine Rechtsprechung zu § 14
+KHVG im RIS (`ris.py judikatur` mit „KHVG §14“, „KHVG 1994 §14“, „KHVG §14 Abs2“: je 0 Treffer; Volltextsuche
+Justiz nach „spätestens einen Monat vor Ablauf“: 0 Treffer), offen. **Analogie (Issue 77, teilweise):** OGH
+RS0028133 (4 Ob 18/75, 22. 4. 1975, `ECLI:AT:OGH0002:1975:RS0028133`, zu § 902 Abs 2 ABGB, Angestelltenkündigung):
+„Gemäß § 902 ABGB ist der letzte Tag für die Erklärung der Kündigung bei einer Kündigungsfrist von sechs
+Wochen jener Wochentag, der seiner Benennung dem Wochentag entspricht, auf den der Kündigungstermin fällt.“
+Im Entscheidungstext (JJT_19750422_OGH0002_0040OB00018_7500000_000) steht dazu: „Der Tag der Kündigungserklärung
+ist somit nicht der letzte Tag der Frist, sondern jener, der den Lauf der Frist auslöst.“ Termin 31. 3. 1974
+(Sonntag), letzter Erklärungstag Sonntag 17. 2. 1974: Der Termin ist dort der letzte Tag, und die Frist
+läuft am Tag der Erklärung an. Das ist eine Wochenfrist in einem anderen Gesetz (§ 902 Abs 2 nur
+„sinngemäß“, Mindestfrist zu Gunsten des Angestellten zwingend), keine Entscheidung zu § 14 KHVG. Überträgt man
+den Gedanken sinngemäß auf Monate und liest „Ablauf“ als Ende des 31. 3. (Vertragsende 1. 4. 0 Uhr), liegt
+eher die strengere Lesart nahe (Kündigung bis 28. 2.), nicht die des Modells (bis 1. 3.); das ist eine
+Übertragung (Analogie) und keine Aussage der Entscheidung. Zur Folge einer zu späten Kündigung: OGH RS0118103
+(7 Ob 210/03p, `ECLI:AT:OGH0002:2003:RS0118103`, zu § 8 Abs 2 VersVG): „Die zeitwidrige Kündigung ist
+grundsätzlich in eine ordnungsgemäße Kündigung umzudeuten, also rechtlich so zu behandeln ist, als ob sie
+unter Einhaltung der vorgeschriebenen Frist zum nächstzulässigen Termin ausgesprochen worden wäre, wenn dies
+dem mutmaßlichen, dem Erklärungsempfänger erkennbaren Willen des Kündigenden zum Zeitpunkt der Kündigung
+entspricht“; die Übertragung auf § 14 Abs 2 KHVG ist Analogie, nicht modelliert (das Modell lässt den Vertrag
+sich verlängern, `nachAblauf`).
+Abgefragt (Issue 77, Stand 10. 12. 2026): Justiz, Norm „KHVG 1994 §14“, „KHVG §14 Abs2“, „VersVG §8 Abs2“
+(11 Treffer, keiner zur Berechnung der Monatsfrist rückwärts), „ABGB §902 Abs2“ (nur RS0017517 Verjährung,
+RS0028133), „MRG §30 Abs1“ (nichts zur Rückrechnung), Volltext „spätestens einen Monat vor Ablauf“.
 (3) **Lesart zu § 14a Abs 1 Satz 3:** „Ablauf eines Monats“ wird als Ablauf der Monatsfrist ab
 Mitteilung gelesen (nicht ab der Kündigungserklärung); dazu keine Rechtsprechung gefunden, offen.
 (4) Dass der Versicherer ein Recht zur einseitigen Erhöhung hat, ist Parameter (nicht modelliert).
@@ -105,6 +121,20 @@ theorem ende_ist_monatserster (b : Datum) : (ersteLaufzeitEnde b).tag = 1 := by
     spätestens einen Monat vor Ablauf erklärt wird. -/
 def kuendigungRechtzeitig (ende erklaerung : Datum) (schriftlich : Bool) : Bool :=
   schriftlich && decide ((plusMonate erklaerung 1).toTag ≤ ende.toTag)
+
+/-- Strengere Lesart zu § 14 Abs 2 Satz 1 (Issue 77, siehe Annahme 2): Die Monatsfrist ab Erklärung muss
+    spätestens am letzten Tag vor dem Ablauf (Monatserster 0 Uhr) enden, also `plusMonate erklaerung 1 < ende`.
+    Keine Rechtsprechung zu § 14 KHVG; das Modell verwendet `kuendigungRechtzeitig`. -/
+def kuendigungRechtzeitigStreng (ende erklaerung : Datum) (schriftlich : Bool) : Bool :=
+  schriftlich && decide ((plusMonate erklaerung 1).toTag < ende.toTag)
+
+/-- Die strengere Lesart verlangt mehr als das Modell: Ist die Kündigung nach ihr rechtzeitig, ist sie es
+    auch nach `kuendigungRechtzeitig`. -/
+theorem streng_impliziert_modell (ende erklaerung : Datum) (s : Bool)
+    (h : kuendigungRechtzeitigStreng ende erklaerung s = true) :
+    kuendigungRechtzeitig ende erklaerung s = true := by
+  simp only [kuendigungRechtzeitigStreng, kuendigungRechtzeitig, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  exact ⟨h.1, Nat.le_of_lt h.2⟩
 
 /-- Was geschieht nach Ablauf der Laufzeit? -/
 inductive Folge where
@@ -194,6 +224,16 @@ example : kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true �
     kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 1⟩ false = false ∧
     nachAblauf false true = .endet ∧ nachAblauf false false = .verlaengert ∧
     nachAblauf true false = .endet := by decide
+
+/-- Issue 77, Ablauf 1. April 2027: Kündigung am 28. Februar nach beiden Lesarten rechtzeitig, am 1. März nur
+    nach dem Modell, am 2. März nach keiner. -/
+example :
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
+    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false ∧
+    kuendigungRechtzeitigStreng ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false := by decide
 
 /-- Prämienerhöhung, mitgeteilt am 10. Januar 2027: Kündigung am 10. Februar noch zulässig, am 11.
     Februar nicht. Die Erhöhung wird am 1. März wirksam: die Kündigung wirkt ab 1. März, nicht schon am
