@@ -13,9 +13,12 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG)
 * § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist nicht modelliert (siehe „Nicht modelliert“).
 
 Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`). § 111 Abs 1 verweist allerdings für den Anwendungsbereich auf die „Ausführungsbestimmung zu § 31 des Landarbeitsgesetzes 1984“, also auf das
-frühere Landesrecht (Annahme 1); dieses selbst ist nicht modelliert.
+frühere Landesrecht (Annahme 1). **Issue #174 gelöst:** „anwendbar war“ heißt nicht „Beginn bis 31. 12. 2019“, sondern Beginn vor dem Stichtag des jeweiligen Landesausführungsgesetzes (für NÖ: vor dem 1. 1. 2003); wer danach, aber vor 2020 begann, hatte schon die Mitarbeitervorsorge, und § 111 greift nicht. Das Landesrecht selbst ist nicht modelliert; der Stichtag ist Parameter `landesStichtag` von `system`.
 
 Zitate:
+* **§ 86 Abs 1 LAG (`NOR40268877`, Abschnitt 9):** „Abschnitt 9 gilt für Arbeitsverhältnisse, die nicht unter § 111 fallen.“ (§ 111 und die Mitarbeitervorsorge teilen die Arbeitsverhältnisse also lückenlos auf.)
+* **§ 285 Abs 17 Z 2 LAG 1984 (Grundsatzbestimmung, `NOR40220757`, Fassung 31. 12. 2019):** Die Ausführungsgesetze der Länder haben vorzusehen, „dass … die Ausführungsbestimmungen zu § 31 auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn nach dem In-Kraft-Treten des Ausführungsgesetzes liegt, nicht mehr anzuwenden sind, jedoch weiterhin auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn vor diesem Zeitpunkt liegt.“ Z 3 hält die Ausführungsbestimmungen zu § 31 bei Wiedereinstellung, Fortsetzung mit Anrechnung von Vordienstzeiten und Konzernwechsel aufrecht (das ist der spätere § 111 Abs 2 LAG 2021).
+* **Beispiel eines Ausführungsgesetzes:** NÖ Landarbeitsordnung 1973, Art. VIII Übergangsbestimmungen zur 19. Novelle (`LNO40011445`, Fassung 31. 12. 2019), Abs 2: „Die Bestimmungen des § 30 sind auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn nach dem 31. Dezember 2002 liegt, nicht mehr anzuwenden, jedoch weiterhin auf Dienstverhältnisse, deren vertraglich vereinbarter Beginn vor dem 1. Jänner 2003 liegt.“
 * **§ 111 Abs 1 LAG:** „Die Abs. 2 bis 9 sind auf Arbeitsverhältnisse anzuwenden, auf die bis zum Ablauf des 31. Dezember 2019 die jeweilige Ausführungsbestimmung zu § 31 des
   Landarbeitsgesetzes 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist.“
 * **§ 111 Abs 3 LAG:** „War die Arbeitnehmerin bzw. der Arbeitnehmer durch eine bestimmte Zeit ununterbrochen bei derselben Arbeitgeberin bzw. demselben Arbeitgeber oder in demselben Betrieb
@@ -50,8 +53,9 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 
 ## Befunde
 
-* **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, die bis zum Ablauf des 31. 12. 2019 unter das alte Recht fielen, solange kein Übertritt nach § 96 erfolgt ist
-  (Lesart: Beginn bis 31. 12. 2019; Annahme 1). Wer erst 2020 beginnt (ohne Wiedereinstellungsfälle des Abs 2), fällt in die betriebliche Mitarbeitervorsorge (§§ 93 ff).
+* **Zwei Systeme (`system_grenzen`):** Abs 3 bis 10 gelten nur für Arbeitsverhältnisse, auf die bis zum Ablauf des 31. 12. 2019 die Ausführungsbestimmung zu § 31 LAG 1984 anwendbar war, solange kein Übertritt nach § 96 erfolgt ist.
+  Das sind nach § 285 Abs 17 Z 2 LAG 1984 nur Arbeitsverhältnisse mit Beginn **vor** dem Stichtag des Landesausführungsgesetzes (NÖ: 1. 1. 2003), nicht alle bis Ende 2019 begonnenen. Wer danach beginnt (ohne Abs 2), fällt in die betriebliche Mitarbeitervorsorge (§§ 93 ff, § 86 Abs 1).
+  Grenzfall der Frage: Beginn am 15. 5. 2003 bei Stichtag 1. 1. 2003 (NÖ) heißt Mitarbeitervorsorge; erst bei einem späteren Landesstichtag wäre das Verhältnis noch alt.
 * **Staffel in Prozent des Jahresentgelts (`prozent_staffel`):** nach 3 vollen Arbeitsjahren 12 %, 100 % nach 25 (12 + 22 mal 4), dann gleich bis zum 40.; die Stufe ab dem 40. Arbeitsjahr ist als
   Lesart gelesen (Annahme 2).
 * **Wer selbst kündigt, verliert den Anspruch, außer ein Fall des Abs 7 liegt vor (`anspruch_ausgaenge`):** Abs 5 schließt drei Beendigungen aus; Abs 7 lässt den Anspruch in fünf Fällen
@@ -68,7 +72,7 @@ Abgefragt: `ris.py judikatur "LAG 2021 §111"` (Justiz): 0 Treffer. Zum Vorgäng
 
 ## Annahmen und Lesarten
 
-1. **Altes System („anwendbar war“):** gelesen als Beginn des Arbeitsverhältnisses bis zum 31. 12. 2019. Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
+1. **Altes System („anwendbar war“):** gelesen als vertraglich vereinbarter Beginn des Arbeitsverhältnisses vor dem Stichtag des Landesausführungsgesetzes zu § 285 Abs 17 LAG 1984 (Issue #174 gelöst, Quellen im Kopf; der Stichtag ist Parameter, NÖ: 1. 1. 2003; die Stichtage der übrigen Länder sind hier nicht geprüft). Die Fälle des Abs 2 (Wiedereinstellung, Konzernwechsel) sind Parameter `abs2Fall`.
 2. **40. Arbeitsjahr:** „Vom vollen 40. Arbeitsjahr an erhöht sich die Abfertigung für jedes weitere volle Arbeitsjahr um 3%“ wird so gelesen, dass das 40. Arbeitsjahr die Ausgangsstufe ist
    (100 %) und das 41. um 3 Punkte höher liegt. Nach der anderen Lesart (3 % schon für das 40.) wäre es 103 % im 40. Jahr (**Lesart**, nicht durch Rechtsprechung belegt, Issue-Kandidat).
 3. Das Mindestausmaß wird in Cent aufgerundet („Mindestausmaß“); das Jahresentgelt (Barlohn plus Naturalbezüge nach Abs 4) ist Parameter.
@@ -98,14 +102,16 @@ inductive System where
   | mitarbeitervorsorge
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 1, 2 und § 96: Abfertigung alt gilt für Arbeitsverhältnisse mit Beginn bis 31. 12. 2019 ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). -/
-def system (beginn : Datum) (uebertritt abs2Fall : Bool) : System :=
-  if (Datum.le beginn ⟨2019, 12, 31⟩ && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
+/-- § 111 Abs 1, 2 und § 96 mit § 285 Abs 17 Z 2 und 3 LAG 1984: Abfertigung alt gilt für Arbeitsverhältnisse mit (vertraglich vereinbartem) Beginn vor dem `landesStichtag` (erster Tag, ab dem im jeweiligen Land die Abfertigung neu gilt; NÖ: 1. 1. 2003) ohne Übertritt nach § 96, außerdem in den Fällen des Abs 2 (Annahme 1). Der Stichtag ist Parameter; ist er nach 2019, gilt trotzdem nur das, was bis 31. 12. 2019 anwendbar war. -/
+def system (beginn : Datum) (landesStichtag : Datum) (uebertritt abs2Fall : Bool) : System :=
+  if (Datum.le beginn ⟨2019, 12, 31⟩ && Datum.lt beginn landesStichtag && !uebertritt) || abs2Fall then .abfertigungAlt else .mitarbeitervorsorge
 
-/-- Befund (§ 111 Abs 1, beidseitig): Beginn am 31. 12. 2019 alt, am 1. 1. 2020 neu; Übertritt nach § 96 führt in die Mitarbeitervorsorge; Abs 2 holt ein Verhältnis ab 2020 zurück ins alte System. -/
+/-- Befund (§ 111 Abs 1, beidseitig; Issue #174): Mit Landesstichtag 1. 1. 2003 (NÖ): Beginn am 31. 12. 2002 alt, am 1. 1. 2003 und am 15. 5. 2003 Mitarbeitervorsorge; bei einem späteren Landesstichtag (1. 7. 2003) ist der 15. 5. 2003 noch alt; Übertritt nach § 96 führt in die Mitarbeitervorsorge; Abs 2 holt ein Verhältnis ab 2020 zurück ins alte System; ein Stichtag nach 2019 verlängert das alte System nicht über den 31. 12. 2019 hinaus. -/
 theorem system_grenzen :
-    system ⟨2019, 12, 31⟩ false false = .abfertigungAlt ∧ system ⟨2020, 1, 1⟩ false false = .mitarbeitervorsorge ∧
-    system ⟨2010, 5, 1⟩ true false = .mitarbeitervorsorge ∧ system ⟨2020, 1, 1⟩ false true = .abfertigungAlt := by decide
+    system ⟨2002, 12, 31⟩ ⟨2003, 1, 1⟩ false false = .abfertigungAlt ∧ system ⟨2003, 1, 1⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧
+    system ⟨2003, 5, 15⟩ ⟨2003, 1, 1⟩ false false = .mitarbeitervorsorge ∧ system ⟨2003, 5, 15⟩ ⟨2003, 7, 1⟩ false false = .abfertigungAlt ∧
+    system ⟨2002, 5, 1⟩ ⟨2003, 1, 1⟩ true false = .mitarbeitervorsorge ∧ system ⟨2020, 1, 1⟩ ⟨2003, 1, 1⟩ false true = .abfertigungAlt ∧
+    system ⟨2020, 1, 1⟩ ⟨2021, 1, 1⟩ false false = .mitarbeitervorsorge := by decide
 
 /-- § 111 Abs 3 LAG: Mindestausmaß der Abfertigung in Prozent des Jahresentgelts nach `j` vollen Arbeitsjahren: 0 unter drei Jahren, 12 % nach drei, plus 4 Punkte je weiterem Jahr
     bis zum 25. (100 %), dann 100 bis zum 40., danach 3 Punkte je weiterem Jahr (Annahme 2). -/

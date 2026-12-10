@@ -41441,6 +41441,17 @@
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
     },
     {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40268877",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Abschnitt 9 gilt nicht für Arbeitsverhältnisse nach § 111); Issue #174"
+    },
+    {
       "kurz": "PStG 2013",
       "gesetzesnummer": "20008228",
       "art": "§",
@@ -44393,6 +44404,31 @@
       ],
       "land": "Tirol",
       "notiz": "Abs 1 (Beschlusserfordernisse, Vorbehalt „soweit verfassungsgesetzlich nichts anderes bestimmt ist“), nur zitiert (Issue #169)"
+    },
+    {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "LNO40011445",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Art. VIII Übergangsbestimmungen zur 19. Novelle, Fassung 1.1.2015 bis 30.6.2021 (aufgehoben durch LGBl. Nr. 51/2021); Abs 2 als Beispiel eines Ausführungsgesetzes zitiert (Stichtag 1.1.2003, Issue #174)",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "LAG 1984",
+      "gesetzesnummer": "10008554",
+      "art": "§",
+      "nummer": "285",
+      "dokumentnummer": "NOR40220757",
+      "dateien": [
+        "AustrianLawLean/LAG/Abfertigung.lean"
+      ],
+      "notiz": "Grundsatzbestimmung, Fassung 23.10.2019 bis 31.12.2019; nur Abs 17 Z 2 zitiert (Übergang Abfertigung alt, Issue #174); LAG 1984 durch LAG 2021 abgelöst",
+      "ausser_kraft": "2019-12-31"
     }
   ],
   "judikatur": [
