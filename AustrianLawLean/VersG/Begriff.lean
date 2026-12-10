@@ -94,6 +94,17 @@ VfGH, VwGH und Landesverwaltungsgerichte mit weiteren Wortverbindungen; dazu die
 § 2 VersG nach der Norm. **Eine Entscheidung eines Höchstgerichts, die eine Mindestzahl (zwei, drei oder
 mehr Personen) nennt, wurde nicht gefunden.** Die Rechtsprechung sagt nur „mehrerer Menschen“. Das Modell
 hängt deshalb am gemeinsamen Wirken und führt die Zahl als Parameter (`Wertung.mindestpersonen`).
+Issue #103, teilweise (Stand 9. 12. 2026): Im Entscheidungstext **VfGH 30. 9. 2008, B663/08**
+(`ECLI:AT:VFGH:2008:B663.2008`, Rechtssatz `JFR_09919070_08B00663_01`, Entscheidungstext
+`JFT_09919070_08B00663_00`) gibt der VfGH den Berufungsbescheid der Sicherheitsdirektion Wien wieder: „die
+Rechtsauffassung des VGT, bei einer Teilnehmerzahl von drei Personen sei eine Versammlung nicht als solche
+zu qualifizieren, mit der ständigen Rechtsprechung des VfGH nicht in Einklang zu bringen ist“. Das ist die
+Auffassung der Behörde (Bescheidbegründung), kein Satz des VfGH; der VfGH prüfte die Untersagung nach § 6
+VersG und ging auf die Zahl nicht ein (angezeigt waren 10 Personen). Der Beleg spricht (als Behördenauffassung)
+nur gegen eine Untergrenze über drei; zwischen den Untergrenzen 2 und 3 entscheidet er nicht; die gelesenen Rechtssätze von
+VfGH und VwGH (auch B39/71, B805/87, VwGH Ra 2023/07/0016, die bei der Suche „zwei Personen“ erschienen)
+nennen keine Zahl. Auch eine Suche nach „Einzelperson“ (VfGH B1549/10 betrifft Videoaufnahmen) und bei den
+Landesverwaltungsgerichten brachte keine Entscheidung zur Einzelperson oder zu zwei Personen.
 Ein Landesverwaltungsgericht (LVwG Wien 7. 1. 2026, VGW-103/100/17094/2025, Landesverwaltungsgericht, bindet
 den VfGH und VwGH nicht) hat ein angezeigtes Gebet „40 Tage für das Leben“, bei dem „durchgehend
 durchschnittlich 2-3 Personen“ anwesend sein sollten (angezeigt waren bis zu 50 gleichzeitig Anwesende),
@@ -125,7 +136,8 @@ keine Versammlung sind (B706/89), weicht vom Wortlaut nicht ab, sondern bestimmt
 * **Genau die Zahl ist offen (`zwei_personen_haengt_an_der_wertung`):** Zwei Personen mit Diskussion sind
   mit der Untergrenze 2 eine Versammlung, mit der Untergrenze 3 nicht. Welche Lesart richtig ist,
   entscheidet keine gefundene Entscheidung (in B970/87 waren zwei Personen tätig; der VfGH verneinte die
-  Versammlung dort wegen des Zwecks, nicht wegen der Zahl).
+  Versammlung dort wegen des Zwecks, nicht wegen der Zahl). B663/08 gibt nur die Auffassung der Behörde wieder,
+  drei Personen könnten eine Versammlung sein; das trennt die Untergrenzen 2 und 3 nicht (Issue #103, teilweise).
 * **Geladene Gäste brauchen beides (`geladene_gaeste_braucht_beides`):** Persönliche Einladung allein macht
   die Versammlung nicht geschlossen; es braucht auch die Einlasskontrolle (VfGH B46/75).
 
