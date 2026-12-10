@@ -45568,6 +45568,28 @@
         "AustrianLawLean/EisbBFG/Geltung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263460",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "PFAG",
+      "gesetzesnummer": "20009167",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263461",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -54577,6 +54599,30 @@
       ],
       "gesichtet": [
         "JWR_2026090019_20260910L05@2026-12-10"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §22a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisbBFG §4",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisbG §78a",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean"
       ]
     }
   ],

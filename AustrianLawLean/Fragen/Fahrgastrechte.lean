@@ -20,13 +20,13 @@ open AustrianLawLean.EisbBFG.Geltung in
     nicht, sodass ein Fahrgast eine erforderliche Taxifahrt um 120 Euro bezahlt. Bekommt eine Person
     ohne eingeschränkte Mobilität die vollen 120 Euro ersetzt? **Antwort:** Nein. Im Vorort- und
     Regionalverkehr begrenzt § 2 Abs 2 Satz 2 EisbBFG die Entschädigung für erforderliche
-    Taxibenützung mit 65 Euro (`6 500` Cent; für Übernachtung mit 100 Euro). Nur für Personen mit
+    Taxibenützung mit 65 Euro (6 500 Cent; für Übernachtung mit 100 Euro). Nur für Personen mit
     Behinderung oder eingeschränkter Mobilität (PRM) sind nach § 2 Abs 2 Satz 3 auch notwendige
     höhere Kosten voll zu ersetzen (`EisbBFG.Geltung.taxi_deckel_grenze`,
     `EisbBFG.Geltung.prm_ohne_kostendeckel`). -/
 theorem frage_taxi_deckel_prm :
-    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 12000 = 6500 ∧
-    erstattbareZusatzkostenCent .regionalverkehr true true .taxi 12000 = 12000 := by
+    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 12000 = some 6500 ∧
+    erstattbareZusatzkostenCent .regionalverkehr true true .taxi 12000 = some 12000 := by
   decide
 
 /-! ## Erstattung unter 4 Euro bei Zugausfall und Sitzplatzreservierung -/
@@ -84,14 +84,16 @@ theorem frage_erhoehter_fahrpreis_nachlass :
 /-! ## Schlichtung durch die Agentur für Passagier- und Fahrgastrechte -/
 
 open AustrianLawLean.EisbBFG.Schlichtung in
-/-- **Frage:** Ein Fahrgast ärgert sich über eine abgelehnte Verspätungsentschädigung am Schalter
-    und möchte ohne schriftliche Beschwerde beim Eisenbahnunternehmen sofort ein
-    Schlichtungsverfahren bei der Agentur für Passagier- und Fahrgastrechte (apf) einleiten. Ist
-    diese Direktbeschwerde zulässig? **Antwort:** Nein. Gemäß § 78a Abs 4 EisbG muss der Fahrgast
-    zuerst das Unternehmen gemäß Art. 28 Abs 2 VO (EU) 2021/782 befassen und eine fehlende Einigung
-    oder den Ablauf der einmonatigen (in begründeten Fällen dreimonatigen) Antwortfrist abwarten
-    (`EisbBFG.Schlichtung.apf_braucht_vorbefassung`,
-    `EisbBFG.Schlichtung.apf_antwortfrist_grenze`). -/
+/-- **Frage:** Ein Fahrgast ärgert sich über die Verspätung eines Zuges, hat das Eisenbahnunternehmen mit
+    seinem Anliegen noch gar nicht befasst und möchte sofort ein Schlichtungsverfahren bei der Agentur für
+    Passagier- und Fahrgastrechte (apf) einleiten. Ist diese Direktbeschwerde zulässig? **Antwort:** Nein.
+    Nach § 5 Abs 1 PFAG ist vor der Beschwerde an die apf das Unternehmen mit dem Anliegen zu befassen, und
+    § 78a Abs 4 EisbG lässt die Beschwerde wegen behaupteter Verstöße gegen die VO (EU) 2021/782 oder das
+    EisbBFG erst zu, nachdem das Unternehmen gemäß Art. 28 Abs 2 der VO befasst wurde und es zu keiner Einigung
+    gekommen ist oder binnen einem Monat (in begründeten Fällen binnen höchstens drei Monaten) keine endgültige
+    Antwort erfolgte (`EisbBFG.Schlichtung.apf_braucht_vorbefassung`,
+    `EisbBFG.Schlichtung.apf_antwortfrist_grenze`). Wie die Befassung zu erfolgen hat (schriftlich oder
+    mündlich), sagt § 78a Abs 4 nicht; hier fehlt sie ganz. -/
 theorem frage_apf_direktbeschwerde :
     apfZulassung { unternehmenVorbefasst := false } = .erstUnternehmenBefassen ∧
     apfZulassung { unternehmenVorbefasst := true, wartezeitMonate := 0 } = .antwortfristLaeuftNoch ∧

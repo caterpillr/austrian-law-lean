@@ -59,9 +59,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "EisbBFG"` und `--suchworte "EisbBFG"` sowie `--suchworte "Fahrgastrechte"`
-beim VwGH (jeweils 0 Treffer) und Justiz (jeweils 0 Treffer). Das Modell gibt den Gesetzeswortlaut
-wieder.
+Abgefragt am 10. Dezember 2026 (`ris.py judikatur`): Die Norm `EisbBFG` und die Suchworte `EisbBFG` und
+`Fahrgastrechte` ergeben beim VwGH, bei der Justiz und beim VfGH keinen Treffer. Zu §§ 1, 2, 3, 6, 10 und 33
+EisbBFG liegt damit keine Entscheidung eines Höchstgerichts vor; das Modell gibt den Gesetzeswortlaut wieder.
+Beim BVwG gibt es Entscheidungstexte zu § 4 EisbBFG und zu § 78a EisbG (siehe `EisbBFG.Entschaedigung` und
+`EisbBFG.Schlichtung`); sie binden nicht und tragen keinen Satz dieses Moduls. Eine Vorlage des BVwG an den EuGH
+(W282 2315826-1, 16. 10. 2025) betrifft den Begriff der „Verspätung“ nach Art 3 Z 17 VO (EU) 2021/782; die
+VO selbst konnte hier nicht im Wortlaut gelesen werden (EUR-Lex lieferte nichts), die Angaben zur VO stammen
+nur aus dem Wortlaut des EisbBFG.
 
 ## Befunde
 
@@ -76,7 +81,9 @@ wieder.
   `prm_ohne_kostendeckel`, `taxi_deckel_grenze`, `hotel_deckel_grenze`):** Im Vorort- und
   Regionalverkehr kappt § 2 Abs 2 Satz 2 notwendige Taxi- bzw. Übernachtungskosten bei 6 500 bzw.
   10 000 Cent; für Personen mit Behinderung oder eingeschränkter Mobilität (PRM) sind nach Satz 3
-  auch darüber hinausgehende notwendige Kosten zu ersetzen.
+  auch darüber hinausgehende notwendige Kosten zu ersetzen. Beides setzt voraus, dass Taxi oder Hotel
+  erforderlich waren (Lesart, Annahme 3); im Stadt- und Fernverkehr liefert das Modell `none`
+  (`kosten_nicht_geregelt`).
 * **Befristete Echtzeitdaten-Ausnahme bis 7. Juni 2030 (`echtzeit_ausnahme_ablauf_grenze`):** Bis
   einschließlich 7. Juni 2030 darf ein Eisenbahninfrastrukturunternehmen bei technischer
   Undurchführbarkeit von Art 10 Abs 1 VO (EU) 2021/782 abweichen; ab 8. Juni 2030 tritt § 2 Abs 3
@@ -84,14 +91,35 @@ wieder.
 
 **Annahmen:** (1) Beträge in ganzen Cent (`Nat`), Stichtage über `AVG.Fristen.tagNr`. (2) Ob
 alternative öffentliche Verkehrsmittel zumutbar sind, ob Taxi oder Hotel „erforderlich“ bzw. für PRM
-„notwendig“ waren und ob Echtzeitdaten technisch undurchführbar sind, sind Parameter.
+„notwendig“ waren (Parameter `erforderlich`) und ob Echtzeitdaten technisch undurchführbar sind, sind
+Parameter. (3) **Lesart:** Verstößt der Fahrgast gegen die Pflicht, vorrangig zumutbare Alternativen zu
+benützen, besteht kein Ersatzanspruch für Taxi oder Übernachtung (`some 0`); das Gesetz nennt die Rechtsfolge
+nicht. Satz 3 hebt nach dem Wortlaut nur die Höchstbeträge auf („auch jene Kosten …, die … die Höchstbeträge
+… übersteigen“), nicht die Pflicht zur vorrangigen Benützung von Alternativen; auch Personen mit
+eingeschränkter Mobilität müssen daher zeigen, dass die Taxibenützung oder Übernachtung erforderlich war.
+(4) **Ehrliche Ergebnistypen:** Im Stadtverkehr gilt Art 17 der VO nicht (§ 2 Abs 1 nennt ihn nicht unter den
+weitergeltenden Bestimmungen), im Fernverkehr regelt § 2 Abs 2 nichts; `erstattbareZusatzkostenCent`
+liefert dort `none` („nicht geregelt“), nicht „voller Ersatz“. (5) **Anwendungsvorrang:** Die Abschnitte der
+§§ 6 und 10 gelten nur, „soweit nicht die Bestimmungen der Verordnung (EU) 2021/782 anzuwenden sind“; das
+Modell prüft diesen Vorbehalt nicht selbst (`zeitfahrkartenGelten`, `erstattungGilt` und `abschnitt2Gilt`
+sagen nur, ob das EisbBFG den Bereich erfasst); wo die VO gilt, entscheidet `euBestimmungGilt`.
+(6) **Definitionssätze:** `stadtverkehr_ausnahmen`, `durchgangsfahrkarte_vorort_vs_regional`,
+`prm_ohne_kostendeckel`, `kein_ersatz_ohne_erforderlichkeit` und `kosten_nicht_geregelt` entfalten nur die
+Definitionen und zeigen die Zuordnung zum Wortlaut; die Grenzsätze (`taxi_deckel_grenze`,
+`hotel_deckel_grenze`, `echtzeit_ausnahme_ablauf_grenze`) prüfen die Schwellen an beiden Seiten. Die Stichtage
+7. und 8. Juni 2030 folgen dem Wortlaut („tritt mit Ablauf des 7. Juni 2030 außer Kraft“, § 33 Abs 6).
 
 ## Nicht modelliert
 
 * Nicht vernetzte Nebenbahnen außerhalb des 2. Abschnitts des 3. Hauptstücks (§ 10 EisbBFG) und
   Schienenersatzverkehr im Einzelnen.
-* Die materiellen Tatbestände der Verordnung (EU) 2021/782 selbst sowie die Überprüfung durch die
-  Schienen-Control GmbH nach § 2 Abs 3 Satz 2 und 3 EisbBFG.
+* Die materiellen Tatbestände der Verordnung (EU) 2021/782 selbst, insbesondere die Fahrpreisentschädigung
+  bei Verspätung (Art 19) mit ihren Zeit- und Prozentschwellen, die Erstattung und Weiterreise (Art 18) und die
+  Hilfeleistung (Art 20): Das Paket gibt davon nur wieder, was § 2 EisbBFG ausnimmt oder begrenzt; die
+  Staffel der Verordnung wurde nicht gegen deren Wortlaut geprüft (EUR-Lex nicht abrufbar).
+* Die Überprüfung durch die Schienen-Control GmbH nach § 2 Abs 3 Satz 2 und 3 EisbBFG und die
+  Ausweisung des Vorort- und Regionalverkehrs mit der Zuggattungsbezeichnung (§ 2 Abs 4 EisbBFG); die
+  Verkehrsart (`Verkehrsart`) ist ein Parameter nach dem Hauptzweck des Verkehrs (§ 2 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -150,8 +178,10 @@ def euBestimmungGilt (st : Streckenart) (va : Verkehrsart) (b : EuBestimmung) : 
     | .regionalverkehr => b != .vorortRegionalAusgenommen
     | .fernverkehr => true
 
-/-- § 3 Abs 1 und § 6 EisbBFG: Gilt das 2. Hauptstück (Zeitfahrkarten, §§ 4–5) und der 1. Abschnitt des
-    3. Hauptstücks bzw. speziell § 9 (Erstattung)? -/
+/-- §§ 3 und 6 EisbBFG: Erfasst das EisbBFG das 2. Hauptstück (Zeitfahrkarten, §§ 4–5) und den
+    1. Abschnitt des 3. Hauptstücks (§§ 6–9, außer § 9 im Stadtverkehr)? Gilt auf Haupt- und vernetzten
+    Nebenbahnen außerhalb des Stadtverkehrs; im Vorortverkehr gilt es also. Der Vorbehalt „soweit nicht die
+    Bestimmungen der Verordnung (EU) 2021/782 anzuwenden sind“ (§ 6 Satz 1) ist nicht geprüft. -/
 def zeitfahrkartenGelten (st : Streckenart) (va : Verkehrsart) : Bool :=
   istHauptOderVernetzt st && va != .stadtverkehr
 
@@ -160,8 +190,10 @@ def zeitfahrkartenGelten (st : Streckenart) (va : Verkehrsart) : Bool :=
 def erstattungGilt (st : Streckenart) : Bool :=
   istHauptOderVernetzt st
 
-/-- § 10 EisbBFG: Der 2. Abschnitt (u. a. §§ 11–15, 19–20) gilt auch auf nicht vernetzten Nebenbahnen
-    (soweit nicht die VO 2021/782 anzuwenden ist). -/
+/-- § 10 EisbBFG: Der 2. Abschnitt (§§ 10–21, darunter §§ 15, 19, 20) gilt auf Hauptbahnen und allen
+    Nebenbahnen, auch den nicht vernetzten; der Wert `true` für jede Streckenart ist also die Aussage des
+    Gesetzes (Definitionssatz). Der Vorbehalt „soweit nicht die Bestimmungen der Verordnung (EU) 2021/782 anzuwenden sind“
+    ist nicht geprüft. -/
 def abschnitt2Gilt (_st : Streckenart) : Bool :=
   true
 
@@ -173,8 +205,9 @@ inductive Zusatzkostenart where
 
 /-- § 2 Abs 2 Satz 2–3 EisbBFG: Höchstbetrag der Entschädigung bei erforderlicher Taxibenützung
     (6 500 Cent) oder Übernachtung (10 000 Cent) im Vorort- und Regionalverkehr; für Personen mit
-    Behinderung oder eingeschränkter Mobilität (`prm = true`) und im Fernverkehr ungedeckelt (`none` =
-    kein gesetzlicher Höchstbetrag nach § 2 Abs 2 Satz 2). -/
+    Behinderung oder eingeschränkter Mobilität (`prm = true`) entfällt der Höchstbetrag. `none` heißt nur:
+    § 2 Abs 2 setzt keinen Höchstbetrag; in anderen Verkehrsarten gilt § 2 Abs 2 nicht, was die VO dort
+    vorsieht, ist nicht modelliert. -/
 def kostenDeckelCent (va : Verkehrsart) (prm : Bool) (art : Zusatzkostenart) : Option Nat :=
   if prm then none
   else match va with
@@ -184,17 +217,22 @@ def kostenDeckelCent (va : Verkehrsart) (prm : Bool) (art : Zusatzkostenart) : O
       | .uebernachtung => some 10000
     | _ => none
 
-/-- § 2 Abs 2 Satz 2–3 EisbBFG: Erstattungsbetrag in Cent bei vorrangiger Nutzung zumutbarer
-    alternativer öffentlicher Verkehrsmittel (`alternativenGenutzt = true`). -/
-def erstattbareZusatzkostenCent (va : Verkehrsart) (prm alternativenGenutzt : Bool)
-    (art : Zusatzkostenart) (aufwandCent : Nat) : Nat :=
+/-- § 2 Abs 2 Satz 2–3 EisbBFG: Ersatzfähiger Betrag in Cent für Taxi oder Übernachtung bei Zugausfall
+    oder Verspätung. `erforderlich = true`: Die Taxibenützung oder Übernachtung war erforderlich, weil es
+    keine zumutbare öffentliche Alternative gab oder der Fahrgast sie vorrangig benützt hat (Satz 2); sonst
+    `some 0` (Lesart, siehe Annahme 3). Im Vorort- und Regionalverkehr gilt der Höchstbetrag, für Personen mit
+    Behinderung oder eingeschränkter Mobilität (Satz 3) nur der notwendige Aufwand ohne Höchstbetrag. Im
+    Stadtverkehr gilt Art 17 der VO nicht (§ 2 Abs 1) und im Fernverkehr regelt § 2 Abs 2 nichts: dort `none`
+    („nicht geregelt“, weder „kein Anspruch“ noch „voller Ersatz“). -/
+def erstattbareZusatzkostenCent (va : Verkehrsart) (prm erforderlich : Bool)
+    (art : Zusatzkostenart) (aufwandCent : Nat) : Option Nat :=
   match va with
   | .vorortverkehr | .regionalverkehr =>
-    if !alternativenGenutzt && !prm then 0
+    if !erforderlich then some 0
     else match kostenDeckelCent va prm art with
-      | none => aufwandCent
-      | some cap => Nat.min aufwandCent cap
-  | _ => aufwandCent
+      | none => some aufwandCent
+      | some cap => some (Nat.min aufwandCent cap)
+  | .stadtverkehr | .fernverkehr => none
 
 /-- § 2 Abs 3 iVm § 33 Abs 6 EisbBFG: Gilt die Ausnahme für Echtzeitdaten (Art 10 VO 2021/782) bei
     technischer Undurchführbarkeit noch am Stichtag? Bis Ablauf des 7. Juni 2030 ja (`NOR40263467`),
@@ -202,8 +240,9 @@ def erstattbareZusatzkostenCent (va : Verkehrsart) (prm alternativenGenutzt : Bo
 def echtzeitAusnahmeGilt (stichtag : Tag) (technischUndurchfuehrbar : Bool) : Bool :=
   technischUndurchfuehrbar && decide (stichtag ≤ tagNr 2030 6 7)
 
-/-- Befund (§§ 2 Abs 1, 3, 6 Satz 2): Im Stadtverkehr entfallen Zeitfahrkarten-Entschädigungen (§ 3)
-    und Art 12/17 der VO, die Erstattung nach § 9 EisbBFG gilt jedoch weiter. -/
+/-- Befund (§§ 2 Abs 1, 3, 6 Satz 2; Definitionssatz, ausgewiesen: entfaltet die Definitionen): Im
+    Stadtverkehr entfallen Zeitfahrkarten-Entschädigungen (§ 3) und Art 12/17 der VO, die Erstattung nach
+    § 9 EisbBFG gilt jedoch weiter. -/
 theorem stadtverkehr_ausnahmen (st : Streckenart) (h : istHauptOderVernetzt st = true) :
     zeitfahrkartenGelten st .stadtverkehr = false ∧
     euBestimmungGilt st .stadtverkehr .art12Durchgangsfahrkarte = false ∧
@@ -211,41 +250,56 @@ theorem stadtverkehr_ausnahmen (st : Streckenart) (h : istHauptOderVernetzt st =
     erstattungGilt st = true := by
   simp [zeitfahrkartenGelten, euBestimmungGilt, erstattungGilt, h]
 
-/-- Befund (§ 2 Abs 2 Satz 1): Durchgangsfahrkarten (Art 12) gelten im Regionalverkehr, im
-    Vorortverkehr dagegen nicht. -/
+/-- Befund (§ 2 Abs 2 Satz 1; Definitionssatz, ausgewiesen): Durchgangsfahrkarten (Art 12) gelten im
+    Regionalverkehr, im Vorortverkehr dagegen nicht. -/
 theorem durchgangsfahrkarte_vorort_vs_regional :
     euBestimmungGilt .hauptbahn .vorortverkehr .art12Durchgangsfahrkarte = false ∧
     euBestimmungGilt .hauptbahn .regionalverkehr .art12Durchgangsfahrkarte = true := by
   decide
 
-/-- Befund (§ 2 Abs 2 Satz 2): Im Vorort- und Regionalverkehr sind Taxi- und Übernachtungskosten nie
-    höher als 65 bzw. 100 Euro (ohne PRM). -/
-theorem vorort_regional_kostendeckel (va : Verkehrsart) (alt : Bool) (aufwand : Nat)
+/-- Befund (§ 2 Abs 2 Satz 2): Im Vorort- und Regionalverkehr ist der ersatzfähige Betrag für Taxi nie
+    höher als 65 Euro und für Übernachtung nie höher als 100 Euro (ohne PRM). -/
+theorem vorort_regional_kostendeckel (va : Verkehrsart) (erf : Bool) (aufwand : Nat)
     (hva : va = .vorortverkehr ∨ va = .regionalverkehr) :
-    erstattbareZusatzkostenCent va false alt .taxi aufwand ≤ 6500 ∧
-    erstattbareZusatzkostenCent va false alt .uebernachtung aufwand ≤ 10000 := by
-  rcases hva with rfl | rfl <;>
+    (∀ t, erstattbareZusatzkostenCent va false erf .taxi aufwand = some t → t ≤ 6500) ∧
+    (∀ t, erstattbareZusatzkostenCent va false erf .uebernachtung aufwand = some t → t ≤ 10000) := by
+  rcases hva with rfl | rfl <;> cases erf <;>
     simp [erstattbareZusatzkostenCent, kostenDeckelCent] <;>
-    cases alt <;>
-    simp [Nat.min_le_right]
+    first | exact ⟨Nat.min_le_right _ _, Nat.min_le_right _ _⟩ | (intro t h; omega)
 
 /-- § 2 Abs 2 Satz 2: Beidseitige Grenzabsicherung für den 65-Euro-Taxideckel (6 500 vs 6 501 Cent). -/
 theorem taxi_deckel_grenze :
-    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 6500 = 6500 ∧
-    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 6501 = 6500 := by
+    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 6500 = some 6500 ∧
+    erstattbareZusatzkostenCent .regionalverkehr false true .taxi 6501 = some 6500 := by
   decide
 
 /-- § 2 Abs 2 Satz 2: Beidseitige Grenzabsicherung für den 100-Euro-Hoteldeckel (10 000 vs 10 001 Cent). -/
 theorem hotel_deckel_grenze :
-    erstattbareZusatzkostenCent .vorortverkehr false true .uebernachtung 10000 = 10000 ∧
-    erstattbareZusatzkostenCent .vorortverkehr false true .uebernachtung 10001 = 10000 := by
+    erstattbareZusatzkostenCent .vorortverkehr false true .uebernachtung 10000 = some 10000 ∧
+    erstattbareZusatzkostenCent .vorortverkehr false true .uebernachtung 10001 = some 10000 := by
   decide
 
-/-- Befund (§ 2 Abs 2 Satz 3): Personen mit Behinderung oder eingeschränkter Mobilität erhalten auch
-    notwendige Kosten über 65 bzw. 100 Euro voll ersetzt. -/
-theorem prm_ohne_kostendeckel (va : Verkehrsart) (art : Zusatzkostenart) (aufwand : Nat) :
-    erstattbareZusatzkostenCent va true true art aufwand = aufwand := by
-  cases va <;> cases art <;> simp [erstattbareZusatzkostenCent, kostenDeckelCent]
+/-- Befund (§ 2 Abs 2 Satz 3; Definitionssatz, ausgewiesen): Personen mit Behinderung oder eingeschränkter
+    Mobilität erhalten im Vorort- und Regionalverkehr auch notwendige Kosten über 65 bzw. 100 Euro voll
+    ersetzt, sofern die Taxibenützung oder Übernachtung erforderlich war. -/
+theorem prm_ohne_kostendeckel (va : Verkehrsart) (art : Zusatzkostenart) (aufwand : Nat)
+    (hva : va = .vorortverkehr ∨ va = .regionalverkehr) :
+    erstattbareZusatzkostenCent va true true art aufwand = some aufwand := by
+  rcases hva with rfl | rfl <;> cases art <;> simp [erstattbareZusatzkostenCent, kostenDeckelCent]
+
+/-- Lesart (Annahme 3; Definitionssatz, ausgewiesen): Ohne Erforderlichkeit gibt es im Vorort- und
+    Regionalverkehr keinen Ersatz, auch nicht für Personen mit eingeschränkter Mobilität. -/
+theorem kein_ersatz_ohne_erforderlichkeit (va : Verkehrsart) (prm : Bool) (art : Zusatzkostenart)
+    (aufwand : Nat) (hva : va = .vorortverkehr ∨ va = .regionalverkehr) :
+    erstattbareZusatzkostenCent va prm false art aufwand = some 0 := by
+  rcases hva with rfl | rfl <;> simp [erstattbareZusatzkostenCent]
+
+/-- Annahme 4 (Definitionssatz, ausgewiesen): Im Stadt- und Fernverkehr liefert der Ersatz nach § 2 Abs 2
+    `none` („nicht geregelt“), nie einen Betrag. -/
+theorem kosten_nicht_geregelt (prm erf : Bool) (art : Zusatzkostenart) (aufwand : Nat) :
+    erstattbareZusatzkostenCent .stadtverkehr prm erf art aufwand = none ∧
+    erstattbareZusatzkostenCent .fernverkehr prm erf art aufwand = none := by
+  simp [erstattbareZusatzkostenCent]
 
 /-- Befund (§ 2 Abs 3 iVm § 33 Abs 6 EisbBFG): Beidseitige Stichtagsgrenze 7. Juni vs. 8. Juni 2030
     für die technische Echtzeitdaten-Ausnahme. -/
@@ -259,8 +313,10 @@ example :
     euBestimmungGilt .nichtVernetzteNebenbahn .fernverkehr .sonstigeVo = false ∧
     euBestimmungGilt .hauptbahn .fernverkehr .vorortRegionalAusgenommen = true ∧
     abschnitt2Gilt .nichtVernetzteNebenbahn = true ∧
-    erstattbareZusatzkostenCent .regionalverkehr true false .taxi 12000 = 12000 ∧
-    erstattbareZusatzkostenCent .fernverkehr false false .taxi 12000 = 12000 := by
+    erstattbareZusatzkostenCent .regionalverkehr true false .taxi 12000 = some 0 ∧
+    erstattbareZusatzkostenCent .regionalverkehr true true .taxi 12000 = some 12000 ∧
+    erstattbareZusatzkostenCent .fernverkehr false false .taxi 12000 = none ∧
+    erstattbareZusatzkostenCent .stadtverkehr false true .taxi 12000 = none := by
   decide
 
 end AustrianLawLean.EisbBFG.Geltung

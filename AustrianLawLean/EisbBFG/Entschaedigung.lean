@@ -70,8 +70,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "EisbBFG"` und `--suchworte "EisbBFG"` bei VwGH und Justiz (0 Treffer).
-Das Modell setzt den Gesetzeswortlaut um.
+Abgefragt am 10. Dezember 2026 (`ris.py judikatur`): Zu `EisbBFG` gibt es beim VwGH, bei der Justiz und beim
+VfGH keinen Treffer, also keine Entscheidung eines Höchstgerichts. Beim BVwG (kein Höchstgericht, bindet nicht)
+liegen zum Pünktlichkeitsgrad nach § 4 EisbBFG zwei Entscheidungstexte vor: W271 2144103-1 (11. 3. 2020,
+Beschluss; die Beschwerde gegen einen Bescheid der Schienen-Control Kommission, die vom Unternehmen einen
+höheren Pünktlichkeitsgrad nach § 4 Abs 1 EisbBFG verlangt hatte, wird zurückgewiesen) und W158 2234338-1
+(16. 12. 2022, Beschluss; das Verfahren über die Beschwerde gegen einen Bescheid, der einen Pünktlichkeitsgrad
+von 90,01 % für unwirksam erklärt hatte, wird eingestellt). Beide sagen über die Rechnung dieses Moduls nichts;
+sie zeigen, dass die Schienen-Control Kommission bekanntgegebene Pünktlichkeitsgrade überprüft (§ 4 Abs 1 Z 2:
+„nicht unangemessen und unzumutbar“). Das Modell setzt den Gesetzeswortlaut um.
 
 ## Befunde
 
@@ -79,27 +86,62 @@ Das Modell setzt den Gesetzeswortlaut um.
   1 bis 25 Cent über dem letzten 50-Cent-Schritt werden abgerundet, Rest 26 bis 49 Cent aufgerundet:
   25 Cent wird zu 0, 26 Cent zu 50, 75 Cent zu 50 und 76 Cent zu 100 Cent; alle Ergebnisse sind
   stets durch 50 teilbar (`runde50Cent_durch_50_teilbar`) und monoton (`runde50Cent_monoton`).
-* **Jahreskarte und 6-Monats-Karte unaufgefordert, 1–5 Monate erst ab 4 Euro auf Antrag
-  (`zeitkarte_schwellen_grenze`):** Zeitfahrkarten von 1 bis 5 Monaten fallen unter § 5 (keine
-  unaufgeforderte Auszahlung, 4-Euro-Ausschlussgrenze des § 9 Abs 3 Satz 2 gilt); ab 6 Monaten greift
-  § 4 Abs 5 samt automatischer Auszahlung.
+* **Jahreskarte und 6-Monats-Karte unaufgefordert, 1–5 Monate nur auf Antrag
+  (`zeitkarte_schwellen_grenze`):** Zeitfahrkarten von 1 bis 5 Monaten fallen unter § 5: keine
+  unaufgeforderte Auszahlung, die Entschädigung wird nach Ende der Geltungsdauer geltend gemacht, und das
+  Unternehmen kann Beträge unter 4 Euro von der Auszahlung ausschließen (§ 9 Abs 3 Satz 2 „gilt sinngemäß“;
+  `0` im Ergebnis heißt „Auszahlung ausgeschlossen“, der Anspruch bleibt dem Grunde nach). Ab 6 Monaten
+  greift § 4 Abs 5 samt unaufgeforderter Auszahlung.
+* **Mindestens 95 % Pünktlichkeitsgrad gilt nur im Vorort- und Regionalverkehr (`puenktlichkeit_grenze`):**
+  Der vom Unternehmen im Vorhinein bekanntzugebende Grad darf dort nicht unter 95 % liegen (§ 4 Abs 1 Z 3
+  Satz 4); für andere Züge nennt das Gesetz keine Zahl, das Modell liefert dort `none`.
+* **Jahresfrist (`jahresfrist_erloeschen_grenze`), Lesart:** Die Ansprüche erlöschen, wenn sie nicht binnen
+  eines Jahres geltend gemacht werden; die Frist beginnt mit dem Tag nach dem Geltungsende. Das Modell zählt
+  diesen Tag als ersten Tag und lässt die Frist am Tag gleicher Zahl wie das Geltungsende ein Jahr später
+  enden (§ 902 Abs 2 ABGB, Annahme 7).
 * **4-Euro-Schwelle und 50-%-Stornogebühr entfallen bei Verschulden der Bahn
   (`unternehmen_schuldet_auch_unter_400_cent`, `reservierung_storno_frist_grenze`):** Muss die Bahn
   die Nichtausnutzung vertreten (§ 9 Abs 4), wird auch ein Betrag unter 400 Cent voll und ohne
   Reservierungsgebühr (sonst bis 50 % bei Storno weniger als 10 Tage vor Geltungstag) erstattet.
-* **Mindestens 90 % Nachlass auf erhöhten Fahrpreis (`erhoehter_fahrpreis_nachlass_grenze`):** Wer
+* **Mindestens 90 % Nachlass auf erhöhten Fahrpreis (`erhoehter_fahrpreis_nachlass_beispiel`):** Wer
   nachträglich einen im Kontrollzeitpunkt gültigen persönlichen Fahrausweis nachweist, schuldet
   höchstens noch 10 % des erhöhten Fahrpreises (auf Cent abgerundet).
 
 **Annahmen:** (1) Alle Geldbeträge in ganzen Cent (`Nat`), Monatsanteil einer Jahreskarte als
 ganzzahlig abgerundeter Centbetrag (`preisCent / laufzeitMonate`). (2) Die Beförderungsbedingungen
 legen konkrete Erstattungsquoten fest (hier als Parameter übergeben, sofern § 9 Abs 1 einschlägig).
+(3) **Mindestbetrag:** § 4 Abs 1 Z 5 verlangt „mindestens 10 %“ und lässt das Unternehmen die Höhe im
+Vorhinein bekanntgeben; das Modell rechnet den gesetzlichen Mindestbetrag, nie einen höheren. Die Rundung auf
+50 Cent kann den Betrag unter 10 % drücken; das ordnet Z 5 selbst an („jedenfalls“).
+(4) **Doppeltes Abrunden:** Erst der Monatsanteil, dann die 10 % werden auf ganze Cent abgerundet; bei
+Bruchteilen eines Cent kann das Modell abrunden, wo eine genaue Rechnung bei „alle anderen Beträge aufgerundet
+werden“ aufrunden würde. Das Gesetz sagt zu Bruchteilen nichts (Lesart).
+(5) **Verfehlte Monate:** `verfehlteMonate` ist eine Eingabe; ob der Pünktlichkeitsgrad in einem Monat erreicht
+wurde (Z 4, monatlich), ist nicht modelliert. Der 95-%-Satz betrifft den vom Unternehmen bekanntzugebenden
+Grad, nicht das tatsächlich erreichte. Bei Zeitkarten bis fünf Monate (§ 5) zählt nur die Summe der verfehlten
+Monate in der Geltungsdauer.
+(6) **Unter vier Euro:** § 9 Abs 3 Satz 2 sagt „können … ausgeschlossen werden“; ob und für welche Summe das
+Unternehmen die Grenze anwendet, ist Parameter (`bagatellGrenzeAngewandt`, `minBetragAusgeschlossen`); „unter
+vier Euro pro Person“ wird auf die Gesamtsumme der Entschädigung bezogen, nicht auf den einzelnen Monat (Lesart).
+(7) **Jahresfrist (Lesart):** § 4 Abs 4 und § 9 Abs 7 sagen, die Frist „beginnt mit dem auf den Ablauf der
+Geltungsdauer … folgenden Tag“, rechnen das Ende aber nicht selbst aus. Das Modell lässt sie am Tag gleicher
+Zahl wie das Geltungsende ein Jahr später enden (31. 12. 2026 → 31. 12. 2027, Fristbeginn 1. 1. 2027 zählt mit,
+§ 902 Abs 2 ABGB); nach der Gegenlesart (der Folgetag ist Ereignistag) endete sie einen Tag später, am
+1. 1. 2028. Rechtsprechung dazu: keine gefunden.
+(8) **Definitionssätze:** `puenktlichkeit_grenze`, `reservierung_storno_frist_grenze`,
+`unternehmen_schuldet_auch_unter_400_cent` und `erhoehter_fahrpreis_nachlass_beispiel` entfalten nur die
+jeweilige Definition und prüfen die Schwellen an beiden Seiten; Gehalt hat die Zuordnung zum Wortlaut.
 
 ## Nicht modelliert
 
 * Aufteilung von Netz-Jahreskarten auf mehrere Eisenbahnunternehmen und Dienstqualitätsnormen nach
   § 4 Abs 2 und 3 EisbBFG sowie die konkrete Zumutbarkeit bei Zugüberfüllung (§ 8 Abs 2).
-* Abweichungen in gerichtlichen Mahn- und Inkassoverfahren (§ 15 Abs 1 und 4).
+* Abweichungen in gerichtlichen Mahn- und Inkassoverfahren (§ 15 Abs 1 und 4) und die Einspruchsfrist von
+  einem Monat (§ 15 Abs 2).
+* § 8 Abs 1 EisbBFG (Verlängerung der Geltungsdauer, Höherwertigkeit, Rückbeförderung) ist nur zitiert, nicht
+  modelliert; ebenso die Zahlungsfrist von 30 Tagen (§ 9 Abs 5), der Wahlweg Gutschein oder Geld (§ 4 Abs 1 Z 3
+  Satz 2) und die Erstattung nach § 9 Abs 1 selbst (die Höhe kommt als Parameter).
+* Die Frist des § 4 Abs 1 Z 4 (Pünktlichkeit je Monat) und ob der Grad im Monat erreicht wurde.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -107,6 +149,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EisbBFG.Entschaedigung
 
 open AustrianLawLean.AVG.Fristen
+open AustrianLawLean.EisbBFG.Geltung
 
 /-- § 4 Abs 1 Z 5 Satz 3 EisbBFG: Rundung auf 50-Cent-Beträge: Rest 1..25 (und 51..75, d. h. Rest
     1..25 mod 50) abrunden, Rest 26..49 (und 76..99) aufrunden, 0 und 50 exakt behalten. -/
@@ -145,12 +188,13 @@ structure Zeitkarte where
   bahnanteilCent : Nat
   /-- Anzahl der Monate, in denen der bekanntgegebene Pünktlichkeitsgrad nicht erreicht wurde. -/
   verfehlteMonate : Nat
-  /-- Geltungsdauer auf Haupt- oder vernetzten Nebenbahnen außerhalb des Stadtverkehrs (§ 3). -/
+  /-- Geltungsdauer auf Haupt- oder vernetzten Nebenbahnen außerhalb des Stadtverkehrs (§ 3); der Aufrufer
+      prüft das mit `Geltung.zeitfahrkartenGelten`, der Standard `true` unterstellt es. -/
   anwendbarNachParagraph3 : Bool := true
   deriving DecidableEq, Repr
 
-/-- §§ 4 Abs 1 Z 3, Abs 5 und § 5 EisbBFG: Gesetzliche Mindestentschädigung je verfehltem Monat
-    (mindestens 10 % des rechnerischen Monatsbetrags, auf 50 Cent gerundet) und Anspruchstyp. -/
+/-- §§ 4 Abs 1 Z 5, Abs 5 und § 5 EisbBFG: Gesetzlicher Mindestbetrag der Entschädigung je verfehltem Monat
+    (10 % des auf den Monat entfallenden Bahnanteils, auf 50 Cent gerundet; Annahmen 3 und 4). -/
 def monatsEntschaedigungCent (z : Zeitkarte) : Nat :=
   if z.laufzeitMonate = 0 || !z.anwendbarNachParagraph3 then 0
   else
@@ -158,8 +202,11 @@ def monatsEntschaedigungCent (z : Zeitkarte) : Nat :=
     let zehnProzent := monatspreis / 10
     runde50Cent zehnProzent
 
-/-- §§ 4, 5 EisbBFG: Gesamtentschädigung (bei 1–5 Monaten mit § 9 Abs 3-Ausschluss unter 400 Cent,
-    wenn angewendet). -/
+/-- §§ 4, 5 EisbBFG: Mindestbetrag der Gesamtentschädigung (das Unternehmen kann im Vorhinein höhere Beträge
+    bekanntgeben) und Art der Auszahlung: `true` = unaufgeforderte Auszahlung (ab sechs Monaten); `false` =
+    auf Antrag nach Ende der Geltungsdauer (ein bis fünf Monate), dann mit dem Ausschluss unter 400 Cent
+    (§ 5 Satz 3 iVm § 9 Abs 3 Satz 2), wenn das Unternehmen ihn anwendet; `0` heißt dann „Auszahlung
+    ausgeschlossen“, nicht „kein Anspruch“. -/
 def zeitkartenEntschaedigung (z : Zeitkarte) (bagatellGrenzeAngewandt : Bool) : Bool × Nat :=
   let roh := z.verfehlteMonate * monatsEntschaedigungCent z
   if z.laufzeitMonate ≥ 6 then (true, roh)   -- true = unaufgeforderte Auszahlung (§ 4 Abs 1 Z 3, Abs 5)
@@ -176,28 +223,38 @@ theorem zeitkarte_schwellen_grenze :
     (zeitkartenEntschaedigung ⟨6, 12000, 1, true⟩ true).2 = 200 := by
   decide
 
-/-- § 4 Abs 1 Z 3 Satz 4: Mindestpünktlichkeitsgrad im Vorort- und Regionalverkehr ist 95 %. -/
-def puenktlichkeitZulaessig (gradProzent : Nat) : Bool :=
-  decide (95 ≤ gradProzent)
+/-- § 4 Abs 1 Z 3 Satz 4 EisbBFG: Darf der vom Unternehmen im Vorhinein bekanntzugebende Pünktlichkeitsgrad
+    so niedrig sein? Für Züge im Vorort- und Regionalverkehr muss er mindestens 95 % betragen. Für andere
+    Züge nennt Z 3 keine Zahl, dort gilt nur Z 2 („nicht unangemessen und unzumutbar“): `none` (nicht durch
+    eine Zahl geregelt), nicht „zulässig“. -/
+def puenktlichkeitZulaessig (va : Verkehrsart) (gradProzent : Nat) : Option Bool :=
+  match va with
+  | .vorortverkehr | .regionalverkehr => some (decide (95 ≤ gradProzent))
+  | .stadtverkehr | .fernverkehr => none
 
-/-- § 4 Abs 1 Z 3 Satz 4: Beidseitige Grenzabsicherung: 94 % unzulässig, 95 % zulässig. -/
+/-- § 4 Abs 1 Z 3 Satz 4 (Definitionssatz, ausgewiesen): Beidseitige Grenzabsicherung im Regionalverkehr:
+    94 % unzulässig, 95 % zulässig; außerhalb des Vorort- und Regionalverkehrs `none`. -/
 theorem puenktlichkeit_grenze :
-    puenktlichkeitZulaessig 94 = false ∧ puenktlichkeitZulaessig 95 = true := by
+    puenktlichkeitZulaessig .regionalverkehr 94 = some false ∧
+    puenktlichkeitZulaessig .regionalverkehr 95 = some true ∧
+    puenktlichkeitZulaessig .vorortverkehr 95 = some true ∧
+    puenktlichkeitZulaessig .fernverkehr 80 = none := by
   decide
 
-/-- §§ 4 Abs 4, 9 Abs 7 EisbBFG: Erlöschen nach Ablauf eines Jahres ab dem auf das Geltungsende
-    folgenden Tag. Bei Geltungsende `d` gilt im Modell ein Antrag bis `plusJahre d 1` (plus 1 Tag
-    ab Beginn: Fristende = `(plusJahre (ofTag (d.toTag + 1)) 1).toTag`) als fristwahrend. -/
+/-- §§ 4 Abs 4, 9 Abs 7 EisbBFG: Erlöschen nach Ablauf eines Jahres. **Lesart (Annahme 7):** Das Gesetz sagt,
+    die Frist „beginnt mit dem auf den Ablauf der Geltungsdauer … folgenden Tag“, rechnet ihr Ende aber nicht
+    selbst aus. Das Modell zählt den Folgetag als ersten Tag der Frist; sie endet am Tag gleicher Zahl wie das
+    Geltungsende ein Jahr später (`plusJahre geltungEnde 1`, nach § 902 Abs 2 ABGB; fehlt der Tag im
+    Zielmonat, am letzten Tag des Monats). Nach der Gegenlesart (der Folgetag ist der Ereignistag) endete sie
+    einen Tag später; Rechtsprechung dazu: keine gefunden. -/
 def anspruchFristgerecht (geltungEnde : Datum) (eingereichtTag : Tag) : Bool :=
-  let beginn := Datum.ofTag (geltungEnde.toTag + 1)
-  let fristende := (plusJahre beginn 1).toTag
-  decide (eingereichtTag ≤ fristende)
+  decide (eingereichtTag ≤ (plusJahre geltungEnde 1).toTag)
 
-/-- §§ 4 Abs 4, 9 Abs 7 EisbBFG: Beidseitige Grenze der Jahresfrist bei Geltungsende 31.12.2026
-    (Fristbeginn 1.1.2027, Fristende 1.1.2028; am 2.1.2028 erloschen). -/
+/-- §§ 4 Abs 4, 9 Abs 7 EisbBFG, Lesart: Beidseitige Grenze der Jahresfrist bei Geltungsende 31. 12. 2026
+    (Fristbeginn 1. 1. 2027, Fristende 31. 12. 2027; am 1. 1. 2028 erloschen). -/
 theorem jahresfrist_erloeschen_grenze :
-    anspruchFristgerecht ⟨2026, 12, 31⟩ (tagNr 2028 1 1) = true ∧
-    anspruchFristgerecht ⟨2026, 12, 31⟩ (tagNr 2028 1 2) = false := by
+    anspruchFristgerecht ⟨2026, 12, 31⟩ (tagNr 2027 12 31) = true ∧
+    anspruchFristgerecht ⟨2026, 12, 31⟩ (tagNr 2028 1 1) = false := by
   decide
 
 /-- § 9 Abs 2 Satz 2 EisbBFG: Maximale Stornogebühr für Sitzplatzreservierungen in Prozent (0 %, wenn
@@ -231,8 +288,10 @@ theorem unternehmen_schuldet_auch_unter_400_cent :
     erstattungAuszahlungCent 399 true true = 399 := by
   decide
 
-/-- § 7 EisbBFG: Versäumt der Fahrgast selbst die Abfahrt, gibt es keine Entschädigung nach dem
-    EisbBFG (`false`), vorbehaltlich einer Erstattung nach den Beförderungsbedingungen. -/
+/-- § 7 EisbBFG (Definitionssatz, ausgewiesen: bloße Verneinung): Versäumt der Fahrgast selbst die Abfahrt,
+    gibt es keinen Entschädigungsanspruch (`false`), vorbehaltlich einer Erstattung nach den
+    Beförderungsbedingungen; `true` heißt nur, dass § 7 dem Anspruch nicht entgegensteht, nicht, dass er
+    besteht. -/
 def entschaedigungNachAbfahrtsversaeumnis (fahrgastVersaeumtAbfahrt : Bool) : Bool :=
   !fahrgastVersaeumtAbfahrt
 
@@ -248,8 +307,9 @@ theorem erhoehter_fahrpreis_nachlass_beispiel :
     maxRestNachAusweisnachweisCent 10500 false = 10500 := by
   decide
 
-/-- Nicht-Leerheit: Gutscheine vs. Bargeld (§ 4 Abs 1 Z 3), § 7 Abfahrtsversäumnis und Zahlungsfrist
-    (§ 9 Abs 5) sowie § 8 Weiterfahrt werden in Beispielen abgedeckt. -/
+/-- Nicht-Leerheit: § 7 (beide Ausgänge), der Ausschluss der Stornogebühr bei Bahnverschulden und die
+    Auszahlung unaufgefordert bei einer Zwölfmonatskarte. Gutschein oder Geld, die Zahlungsfrist (§ 9 Abs 5) und
+    § 8 sind nicht modelliert. -/
 example :
     entschaedigungNachAbfahrtsversaeumnis true = false ∧
     entschaedigungNachAbfahrtsversaeumnis false = true ∧
