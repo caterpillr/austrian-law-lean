@@ -46747,6 +46747,17 @@
         "AustrianLawLean/BVG/Altersgrenzen.lean"
       ],
       "notiz": "Vollziehung; nicht modelliert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40270819",
+      "dateien": [
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 mit Anm. 1 (Wert der vollen freien Station) zitiert"
     }
   ],
   "judikatur": [
@@ -47810,8 +47821,8 @@
       "norm": "StbG 1985 §10",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/StbG/Verleihung.lean",
-        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+        "AustrianLawLean/StbG/Lebensunterhalt.lean",
+        "AustrianLawLean/StbG/Verleihung.lean"
       ]
     },
     {

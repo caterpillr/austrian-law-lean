@@ -1271,3 +1271,4 @@ import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Praxisfaelle.StaatsbuergerschaftBehinderung
 import AustrianLawLean.StGG.Aemter
+import AustrianLawLean.Fragen.Staatsbuergerschaft
