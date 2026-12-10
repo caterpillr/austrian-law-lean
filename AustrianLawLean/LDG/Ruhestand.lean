@@ -47,10 +47,19 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LDG 1984 §12" --gericht Vwgh --text` (117 Treffer, die ersten zehn gelesen); `"LDG 1984 §14"` (2 Treffer, alle gelesen): VwGH 86/12/0040: „Es besteht kein Rechtsanspruch des wegen Dienstunfähigkeit (§ 12 Abs 1 Landeslehrer-DienstrechtsG) in den Ruhestand versetzten Landeslehrers, durch Ernennung wieder in den Dienststand aufgenommen zu werden“ (Rechtslage 1986; das Modul prüft nur die Grenzen des Abs 2 und 3); `"LDG 1984 §17"` ergibt 0 Treffer.
+Abgefragt (Issue #272, Stand 10. 12. 2026): VwGH-Volltextsuche (OGD-API) „dauernde Dienstunfähigkeit zwei Jahren Prognose“ (76 Treffer); Entscheidungstexte Ra 2016/12/0079, 2010/12/0035 und 2010/12/0004 ganz gelesen; Ra 2017/12/0121, Ra 2016/12/0071, Ra 2019/12/0007, Ra 2023/12/0057 und Ra 2026/12/0030 auf Fristangaben durchsucht. Eine Entscheidung zu einer Prognose von genau zwei Jahren fand sich nicht.
 * **VwGH Ra 2016/12/0116 (ECLI:AT:VWGH:2017:RA2016120116.L01):** „Es folgt aus dem unzweideutigen Wortlaut der Bestimmung des § 12 Abs. 6 LDG 1984, dass eine rückwirkende Ruhestandsversetzung mit einem
   Wirksamkeitsbeginn vor der Rechtskraft des angefochtenen Bescheids nicht möglich ist.“ Das Modell kennt deshalb nur den Monatsletzten des Monats der Rechtskraft (`LDG.Ruhestand.versetzung`).
-* **VwGH Ra 2016/12/0079 (ECLI:AT:VWGH:2017:RA2016120079.L02):** „Die maßgebliche Grenze für eine "dauernde" Dienstunfähigkeit liegt bei zwei Jahren“. Das Modell setzt die Grenze bei einer Prognose von
-  mindestens 24 Monaten (`LDG.Ruhestand.dauerndAbMonaten`); ob bei genau 24 Monaten „dauernd“ vorliegt, sagt der Rechtssatz nicht: **Lesart, Issue-Kandidat.**
+* **VwGH Ra 2016/12/0079 (ECLI:AT:VWGH:2017:RA2016120079.L02; Entscheidungstext JWT_2016120079_20170530L00):** Rechtssatz: „Die maßgebliche Grenze für eine "dauernde" Dienstunfähigkeit liegt bei zwei Jahren“. Das Modell setzt die Grenze bei einer Prognose von
+  mindestens 24 Monaten (`LDG.Ruhestand.dauerndAbMonaten`). **Issue #272, teilweise (Stand 10. 12. 2026):** Im Entscheidungstext (Landeslehrerin, § 12 LDG) nannte das Gutachten, „dass innerhalb der nächsten zwei Jahre keine ausreichende
+  Stabilität für die berufliche Tätigkeit als Lehrerin erreicht werden könne und eine Kontrolluntersuchung nach zwei Jahren angeregt werde“; die Mitbeteiligte leitete daraus ab, sie sei bis dahin im Krankenstand zu belassen. Der VwGH sah
+  die Rechtsfrage als geklärt: „Danach liegt die maßgebliche Grenze für eine "dauernde" Dienstunfähigkeit bei zwei Jahren (siehe das Erkenntnis vom 22. Februar 2011, 2010/12/0004).“ Eine Prognose, dass binnen zwei Jahren
+  keine Dienstfähigkeit zu erwarten ist, genügt danach für „dauernd“; das stützt die Lesart „ab 24 Monaten“. Ausdrücklich über „genau 24 Monate“ sagt der VwGH nichts, und er stellt auf die Wahrscheinlichkeit der Wiedererlangung
+  innerhalb des Zeitraums ab, nicht auf eine Zahl von Monaten (siehe die beiden folgenden Einträge); das Modell (Prognose als eine Zahl) vereinfacht das.
+* **VwGH 2010/12/0035 (22. 2. 2011, Entscheidungstext JWT_2010120035_20110222X00, Oö LBG, wortgleich mit § 14 Abs 1 BDG 1979; Analogie, nicht LDG):** Die Wiedererlangung der Dienstfähigkeit muss „innerhalb dieses Zeitraumes
+  [etwa zwei Jahre] zumindest (schlicht) wahrscheinlich sein“; sonst ist die Dienstunfähigkeit „dauernd“. Der Zeitraum folgt aus den Materialien zu § 14 Abs 1 BDG 1979 idF BGBl. Nr. 820/1995 (AB 396 BlgNR 19. GP, 3).
+* **VwGH 2010/12/0004 (22. 2. 2011, Rechtssatz JWR_2010120004_20110222X04, § 14 BDG 1979; Analogie, nicht LDG):** „Eine Dienstunfähigkeit, deren Wegfall innerhalb von 18 Monaten absehbar ist, stellt keine "dauernde" dar“; „Die maßgebliche Grenze wird bei zwei Jahren liegen“.
+  Entschieden ist damit nur, dass ein Wegfall binnen 18 Monaten keine dauernde Dienstunfähigkeit ist; zwischen 18 und 24 Monaten sagt der Rechtssatz nichts Bestimmtes.
 * **VwGH Ro 2019/12/0006 (ECLI:AT:VWGH:2020:RO2019120006.J01):** „Die dauernde Dienstunfähigkeit des Beamten ist in Bezug auf den konkret innegehabten, wirksam zugewiesenen Arbeitsplatz zu prüfen“; weiter:
   „Eine Herabsetzung der Jahresnorm bzw. Lehrverpflichtung aus beliebigem Anlass gemäß § 45 LDG 1984 kann nur über Antrag der Beamtin/des Beamten erfolgen.“ Ohne Antrag ist deshalb von einem Arbeitsplatz mit voller
   Lehrverpflichtung auszugehen (`LDG.Ruhestand.massstabLehrverpflichtung`).
@@ -97,7 +106,8 @@ open BDG.Ruhestand
 
 /-! ## Versetzung in den Ruhestand wegen Dienstunfähigkeit (§ 12 LDG) -/
 
-/-- Die maßgebliche Grenze für „dauernde“ Dienstunfähigkeit: zwei Jahre (VwGH Ra 2016/12/0079). Lesart: Eine Prognose von mindestens 24 Monaten genügt. -/
+/-- Die maßgebliche Grenze für „dauernde“ Dienstunfähigkeit: zwei Jahre (VwGH Ra 2016/12/0079). Lesart: Eine Prognose von mindestens 24 Monaten genügt
+    (Issue #272, teilweise: in Ra 2016/12/0079 genügte die Prognose, dass binnen der nächsten zwei Jahre keine Dienstfähigkeit zu erwarten ist; „genau 24 Monate“ ist nicht ausdrücklich entschieden). -/
 def dauerndAbMonaten : Nat := 24
 
 /-- Ist die Prognose „dauernd“ im Sinn des § 12 Abs 1 (Prognose in Monaten, Lesart: ab 24 Monaten)? -/
@@ -112,6 +122,12 @@ def dienstunfaehigLdg (prognoseMonate : Nat) (gleichwertigerArbeitsplatzZumutbar
 theorem dauernd_grenze :
     dienstunfaehigLdg 23 false = false ∧ dienstunfaehigLdg 24 false = true ∧ dienstunfaehigLdg 25 false = true ∧
     dienstunfaehigLdg 120 true = false := by
+  decide
+
+/-- Das Beispiel aus Issue #272: Bei einer Prognose von genau 24 Monaten (Lesart) liegt „dauernd“ vor, bei 23 Monaten nicht, und auch bei 18 Monaten nicht
+    (VwGH 2010/12/0004, Analogie zu § 14 BDG 1979: ein binnen 18 Monaten absehbarer Wegfall ist keine „dauernde“ Dienstunfähigkeit). Nach der Lesart „mehr als 24 Monate“ wäre genau 24 nicht dauernd; das Modell folgt ihr nicht. -/
+theorem dauernd_beispiel_issue272 :
+    dauernd 18 = false ∧ dauernd 23 = false ∧ dauernd 24 = true ∧ dauernd 25 = true := by
   decide
 
 /-- Der Maßstab der Prüfung (VwGH Ro 2019/12/0006): die tatsächliche, nur auf Antrag herabgesetzte Lehrverpflichtung in Prozent der vollen; ohne Antrag 100. -/
