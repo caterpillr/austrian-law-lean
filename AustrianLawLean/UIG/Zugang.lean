@@ -74,8 +74,10 @@ keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG im 
   Beantwortungsfrist nach § 5 Abs 6 UIG und ihre Erstreckung beziehen sich auf die faktische
   Informationserteilung oder -verweigerung in der Verfahrensphase, die dem bescheidförmigen Verfahren nach § 8
   UIG vorgelagert ist (X01); Gegenstand des Verfahrens ist das Begehren nach seinem erkennbaren
-  Erklärungswert (X02, Stammrechtssatz aus 99/04/0042). Aus X01 folgt, dass in der faktischen Phase vor § 8
-  UIG das AVG (und damit auch § 76 AVG zu Barauslagen) nicht ohne Weiteres gilt.
+  Erklärungswert (X02, Stammrechtssatz aus 99/04/0042). X01 sagt nur, auf welche Phase sich § 5 Abs 6 bezieht; ob das AVG
+  (und damit § 76 AVG zu Barauslagen) in der faktischen Phase vor § 8 UIG gilt, sagt der Rechtssatz nicht.
+  Dass es dort „nicht ohne Weiteres“ gilt, ist eine **Lesart** des Moduls (Folgerung aus der Trennung der Phasen),
+  keine Aussage des VwGH.
 * **VwGH Ra 2021/04/0016** (12. 11. 2021, ECLI:AT:VWGH:2021:RA2021040016.L02 und .L03), Rechtssätze: Die
   übermittelte Umweltinformation ist eine Wissenserklärung und kein Bescheid (L03); sind Informationen bei
   einer anderen informationspflichtigen Stelle vorhanden, greift die Weiterleitungs- bzw. Hinweispflicht nach
@@ -140,8 +142,9 @@ am Endtag dieser Frist abgebildet. (3) Ob das Begehren unklar ist, ein zweckmä�
 oder Umfang oder Komplexität die Erstreckung tragen, sind Parameter. (4) **Kostenersatz ohne Verordnung
 (§ 5 Abs 5 Satz 3–4 UIG, Art 18 Abs 1 B-VG, VwGH 2013/07/0081):** Für staatliche Stellen (§ 3 Abs 1 Z 1–3 UIG)
 verlangt das Legalitätsprinzip (Art 18 Abs 1 B-VG) eine gesetzliche Grundlage für Kostenersätze; weil
-VwGH 2013/07/0081 X01 die faktische Phase des § 5 UIG vom AVG-Bescheidverfahren nach § 8 UIG trennt, bietet
-§ 76 AVG in der faktischen Phase keine unmittelbare Gebührengrundlage, und eine Verordnung der Bundesregierung
+VwGH 2013/07/0081 X01 die faktische Phase des § 5 UIG vom Bescheidverfahren nach § 8 UIG trennt, nimmt das Modell
+als **Lesart** an (X01 sagt das nicht ausdrücklich), dass § 76 AVG in der faktischen Phase keine unmittelbare
+Gebührengrundlage bietet, und eine Verordnung der Bundesregierung
 nach § 5 Abs 5 Satz 3 („kann … mit Verordnung Kostenersätze festlegen“) wurde im RIS nicht gefunden. Weil
 Satz 3 eine Kann-Bestimmung ist, Satz 4 „Kostenersätze“ allgemein mit einer angemessenen Höhe begrenzt und
 keine VwGH-Rechtsprechung vorliegt (Abfragen `UIG §5 Abs5`, `UIG Kostenersatz`), folgt das Modell einheitlich
@@ -580,7 +583,7 @@ inductive KostenBeurteilung where
   /-- Unzulässig: überschreitet die angemessene Höhe (§ 5 Abs 5 Satz 4) oder den Verordnungstarif. -/
   | unzulaessigUeberObergrenze
   /-- Behördliche Stelle (§ 3 Abs 1 Z 1–3 UIG) ohne im RIS gefundene Verordnung nach § 5 Abs 5 Satz 3
-      innerhalb der angemessenen Höhe: Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (VwGH 2013/07/0081:
+      innerhalb der angemessenen Höhe: Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (Lesart zu VwGH 2013/07/0081 X01:
       kein § 76 AVG) sprechen gegen eine Gebühr ohne Verordnung, mangels VwGH-Rechtsprechung zu Satz 3/4
       bleibt das Modell offen. -/
   | offenOhneVerordnung

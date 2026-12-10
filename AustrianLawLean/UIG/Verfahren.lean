@@ -67,8 +67,12 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle geles
   VwGH): Das BVwG geht gemäß § 8 Abs 1 UIG (iVm § 8 Abs 1 Satz 2 VwGVG) vom „Einlangen des
   Informationsbegehrens“ bei der informationspflichtigen Stelle aus und rechnet die unterlassene Weiterleitung
   im Rahmen der Verschuldensprüfung der Sphäre der Aufsichtsbehörde zu, weil die beaufsichtigte Stelle dem
-  „Organkomplex“ der Aufsichtsbehörde zuzurechnen ist. Für die Weiterleitung stellt das Modell daher die
-  gestützte Lesart `abErsteinlangen` (§ 8 Abs 1 Satz 2 VwGVG iVm Ra 2018/07/0454 L01 und BVwG W113 2254514-1)
+  „Organkomplex“ der Aufsichtsbehörde zuzurechnen ist. Das BVwG spricht von der Frist „binnen zwei Monaten
+  nach Einlangen des Informationsbegehrens“, wobei im entschiedenen Fall die Weiterleitung gerade
+  unterblieben war (das BVwG hält fest, dass sich eine Konsequenz unterlassener Weiterleitung aus dem Gesetz nicht
+  ergibt) und die Frage des Fristlaufs nach erfolgter Weiterleitung nicht entschieden wird; die Entscheidung ist eine nicht bindende Entscheidung der Verwaltungsgerichtsbarkeit erster
+  Instanz, „gestützt“ heißt hier nur: durch Wortlaut und diese Entscheidung nahegelegt. Für die Weiterleitung
+  stellt das Modell daher die gestützte Lesart `abErsteinlangen` (§ 8 Abs 1 Satz 2 VwGVG iVm Ra 2018/07/0454 L01 und BVwG W113 2254514-1)
   der unbelegten Gegenlesart `abEinlangenBeiBehoerde` gegenüber (`weiterleitung_lesarten_weichen_ab`).
 * **VwGH 2013/07/0081** (ECLI:AT:VWGH:2013:2013070081.X01): Die Beantwortungsfrist nach § 5 Abs 6 UIG hat keinen
   Bezug zum Inhalt eines Bescheids über die Abweisung des Begehrens; sie und ihre Erstreckung betreffen die
@@ -120,7 +124,7 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle geles
   das UIG nicht erfasst (etwa einer nicht kontrollierten 50-vH-GmbH), sperrt das Bundes-UIG das IFG nicht
   (`uigSperrtNicht`; sofern eine andere Sonderregelung greift, bleibt es `offenAndereSonderregelung`). Im
   Kernbereich des UIG gelten dessen Schranken (insbesondere fehlt die Beeinträchtigungsschranke des § 9 Abs 3
-  IFG, BVwG W127 2304305-1). Lehnt das UIG nach § 6 UIG ab, trennt das Modell ehrlich die Sperrwirkungs-Lesart
+  IFG: Wortlaut des § 6 UIG; BVwG W127 2304305-1 stellt das zum Aufwand fest, erörtert aber § 16 IFG nicht). Lehnt das UIG nach § 6 UIG ab, trennt das Modell ehrlich die Sperrwirkungs-Lesart
   (Lesart zu Ra 2026/09/0019 L05 / RV 2238 BlgNR 27. GP) von einem ergänzenden IFG-Rückgriff
   (`offenSperrwirkungBeiAblehnung`); bei fehlender Bundeskompetenz bleibt der mögliche Vorrang eines Landes-UIG
   offen (`offenLandesUig`).
@@ -503,10 +507,12 @@ theorem bundeskompetenz_fehlt_offen_landes_uig (lage : SubsidiaritaetLage)
     pruefeVerhaeltnisUigIfg lage = .offenLandesUig := by
   simp [pruefeVerhaeltnisUigIfg, hu, hb]
 
-/-- Befund (BVwG W127 2304305-1, § 16 IFG vs. § 9 Abs 3 IFG): Im Kernbereich des UIG gilt das UIG allein
-    (`nurUigAnwendbar`); anders als im IFG (wo `beeintraechtigt = true` nach § 9 Abs 3 IFG zur Verweigerung
-    führt) kennt das UIG keine Ablehnung wegen wesentlicher und unverhältnismäßiger Beeinträchtigung der
-    Behördentätigkeit. -/
+/-- Beispielsatz (kein Beweis der allgemeinen Aussage): Bei einer Umweltinformation der Kategorie
+    `z1Umweltbestandteile` gegenüber einer Behörde gilt nach dem Modell das UIG allein (`nurUigAnwendbar`) und
+    die Mitteilung erfolgt (`entscheide`), während das IFG bei `beeintraechtigt = true` nach § 9 Abs 3 IFG zur
+    Verweigerung führt. Dass das UIG keine Ablehnung wegen wesentlicher und unverhältnismäßiger Beeinträchtigung
+    der Behördentätigkeit kennt, folgt aus dem Wortlaut des § 6 UIG und aus BVwG W127 2304305-1 (zum Aufwand;
+    das Gericht erörtert § 16 IFG nicht), nicht aus diesem Satz. -/
 theorem uig_kern_verdraengt_ifg_ohne_beeintraechtigungsschranke :
     let g : Gegenstand := { kategorie := some .z1Umweltbestandteile }
     let s : Stelle := .behoerdeOderAufsichtsorgan false

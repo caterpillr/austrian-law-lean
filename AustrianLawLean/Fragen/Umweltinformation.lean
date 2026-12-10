@@ -80,9 +80,10 @@ theorem frage_verspaetete_fristverlaengerung :
 open UIG.Zugang in
 /-- **Frage:** Eine Bundesbehörde verlangt 5,00 Euro Kostenersatz für die Bereitstellung von
     Umweltinformationen; eine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG wurde im
-    RIS nicht gefunden (Abfrage RIS-Bundesrecht). Ist das zulässig? **Antwort:** Offen, weil für
-    Verwaltungsbehörden zwar Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (VwGH 2013/07/0081: kein
-    § 76 AVG in der faktischen Phase) gegen eine Gebühr ohne Verordnung sprechen, § 5 Abs 5 Satz 3 jedoch als
+    RIS nicht gefunden (Abfrage RIS-Bundesrecht); als angemessene Obergrenze nach Satz 4 nimmt das Modell
+    10,00 Euro an (Parameter). Ist das zulässig? **Antwort:** Offen, weil für
+    Verwaltungsbehörden zwar Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (Lesart zu VwGH 2013/07/0081 X01:
+    kein § 76 AVG in der faktischen Phase) gegen eine Gebühr ohne Verordnung sprechen, § 5 Abs 5 Satz 3 jedoch als
     Kann-Bestimmung gefasst ist, Satz 4 eine angemessene Höhe nennt und im RIS keine VwGH-Rechtsprechung dazu
     gefunden wurde (private Stellen nach § 3 Abs 1 Z 4 trennt das Modell gesondert); Bundesstempelgebühren und
     Bundesverwaltungsabgaben entfallen jedenfalls nach § 16 UIG. -/

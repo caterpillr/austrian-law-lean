@@ -5,6 +5,9 @@ import AustrianLawLean.IFG.Verfahren
 /-!
 # Fall: Emissionsdaten des Versorgers, UIG gegen IFG
 
+**Fiktiver Fall zur Veranschaulichung, keine Entscheidung und kein Ausschnitt aus einer Akte.** Alle Rollen, Daten
+und Zahlen sind erfunden.
+
 ## Sachverhalt
 
 Eine Bürgerin ersucht am 4. Mai 2026 schriftlich um Auskunft zu Überschreitungen von
@@ -21,7 +24,8 @@ einen reinen Bauvertrag ohne Umweltbezug (und ohne sonstige Sonderregelung nach 
 macht bei den Emissionen ein überwiegendes Betriebsgeheimnis geltend (auch Drohung mit Ansehensverlust),
 übermittelt bis zum 8. Juni 2026 weder Auskunft noch Begründung zur Fristverlängerung und leitet das
 Begehren am 18. Mai 2026 nach § 8 Abs 3 UIG an die Bezirksverwaltungsbehörde weiter; diese verlangt
-außerdem 5,00 Euro Kostenersatz für die Bereitstellung der Kopien (eine Bundesverordnung nach § 5 Abs 5
+außerdem 5,00 Euro Kostenersatz für die Bereitstellung der Kopien (angenommene angemessene Obergrenze
+nach § 5 Abs 5 Satz 4 UIG: 10,00 Euro, ein Parameter des Modells; eine Bundesverordnung nach § 5 Abs 5
 Satz 3 UIG wurde im RIS nicht gefunden).
 
 Wie verhalten sich UIG und IFG hinsichtlich Anwendungsbereich (§ 16 IFG), Geheimnisschutz (§ 4 Abs 2
@@ -46,8 +50,10 @@ Antwortfristen, Kostenersatz und Rechtsschutz im Verweigerungsfall?
   Ansehensminderung begründet nach § 6 Abs 3 Satz 2 ohnehin kein Geheimnis (`teil2_kerndaten_und_schranken`).
   Betrifft das Begehren hingegen eine interne Mitteilung nach § 6 Abs 1 Z 1 UIG (ohne überwiegendes
   öffentliches Interesse nach Abs 4; die Gründe sind eng auszulegen), darf die Mitteilung auch bei
-  Umweltinformationen unterbleiben. Ein fertiges Gutachten wäre nach VwGH 2006/07/0083 (X03) nicht schon
-  deshalb „nicht abgeschlossen“ (§ 6 Abs 1 Z 4), weil es noch nicht veröffentlicht ist.
+  Umweltinformationen unterbleiben. Nach VwGH 2006/07/0083 (X03, zu § 6 Abs 1 Z 4 UIG 1993; Übertragung auf die
+  geltende Fassung ist eine Annahme) kommt es für „nicht abgeschlossen“ (§ 6 Abs 1 Z 4) ausschließlich darauf an,
+  ob das Dokument fertig ist; ein fertiges Dokument ist nicht deshalb unabgeschlossen, weil es noch nicht
+  veröffentlicht ist (Folgerung aus dem Rechtssatz).
 * **Ein Monat gegen vier Wochen und verspätete Verlängerung (Lesart der Fristrechnung):** Ab dem 4. Mai 2026 endet
   die Frist im UIG nach der AVG-Verschiebungslesart (ab Einlangen, § 32 Abs 2 und § 33 Abs 2 AVG; der Wortlaut des
   § 5 Abs 6 nennt keinen Beginn) wegen Fronleichnam (4. Juni) am 5. Juni 2026, ohne Verschiebung am 4. Juni 2026,
@@ -68,7 +74,7 @@ Antwortfristen, Kostenersatz und Rechtsschutz im Verweigerungsfall?
   BVwG W113 2254514-1 für den Fristlauf ab Ersteinlangen (Ende 6. Juli 2026), während nach der unbelegten
   Gegenlesart ab Einlangen bei der Behörde erst der 20. Juli 2026 zählt: am 10. Juli bleibt die Säumnis offen
   (`offenWeiterleitungFrist`), ab 21. Juli ist sie nach beiden Lesarten gegeben. Die behördliche
-  Kostenersatzforderung von 5,00 Euro bleibt ohne im RIS gefundene Verordnung offen (`KostenBeurteilung.offenOhneVerordnung`;
+  Kostenersatzforderung von 5,00 Euro bleibt ohne im RIS gefundene Verordnung offen (bei angenommener Obergrenze von 10,00 Euro; `KostenBeurteilung.offenOhneVerordnung`;
   Art 18 Abs 1 B-VG, § 5 Abs 5 Satz 3–4 UIG). Beim reinen Bauvertrag ohne Umweltbezug bei der 50-vH-GmbH
   sperrt das Bundes-UIG das IFG nach § 16 IFG nicht (`uigSperrtNicht`).
 
@@ -149,8 +155,8 @@ theorem teil2_kerndaten_und_schranken :
   decide
 
 /-- Teil 3: Bei Einlangen am 4. Mai 2026 endet die Einmonatsfrist des UIG mit Verschiebung am 5. Juni 2026
-    (vier Tage nach den vier Wochen des IFG am 1. Juni) und ohne Verschiebung am 4. Juni 2026; eine Mitteilung
-    am 8. Juni kommt in beiden Lesarten zu spät; Einsicht vor Ort kostet null Cent. -/
+    (vier Tage nach den vier Wochen des IFG am 1. Juni) und ohne Verschiebung am 4. Juni 2026; eine erst
+    am 8. Juni mitgeteilte Verlängerung kommt in beiden Lesarten zu spät; Einsicht vor Ort kostet null Cent. -/
 theorem teil3_fristen_und_kosten :
     standardFristEnde kalender2026 ⟨2026, 5, 4⟩ = tagNr 2026 6 5 ∧
     IFG.Verfahren.zugangsfristEnde kalender2026 (tagNr 2026 5 4) = tagNr 2026 6 1 ∧

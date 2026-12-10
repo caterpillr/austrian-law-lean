@@ -110,13 +110,23 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
   unterliegen daher dem freien Zugang, und Geschäfts- oder Betriebsgeheimnisse dürfen ihnen nicht entgegengehalten
   werden (siehe Spannungen).
 * **VwGH 2010/03/0035** (ECLI:AT:VWGH:2012:2010030035.X05), Rechtssatz: Eine Ablehnung wegen „zu allgemein
-  geblieben“ (§ 6 Abs 1 Z 3 UIG) ist nur nach einem vorherigen Verbesserungsauftrag zulässig (`zuAllgemein`;
-  im Modell geht `UIG.Zugang.entscheide` dem voraus: `praezisierungAuftragen`).
-* **VwGH 2006/07/0083** (29. 5. 2008, ECLI:AT:VWGH:2008:2006070083.X03, ausschließlich zu **§ 6 Abs 1 Z 4 UIG**,
-  nicht zu Z 1!) und **VwGH Ra 2023/05/0036** (25. 5. 2023, ECLI:AT:VWGH:2023:RA2023050036.L10): Der
-  Ausnahmegrund des § 6 Abs 1 Z 4 UIG („Material, das gerade vervollständigt wird, noch nicht abgeschlossene
-  Schriftstücke oder noch nicht aufbereitete Daten“) gilt nur für noch nicht abgeschlossene Dokumente; fertige
-  Dokumente (etwa fertige Sachverständigengutachten) sind nicht nach Z 4 unabgeschlossen (`Abs1.unabgeschlossen`).
+  geblieben“ (§ 6 Abs 1 Z 3 UIG) ist nur nach einem vorherigen Verbesserungsauftrag zulässig (`zuAllgemein`).
+  Das Modell erzwingt den Verbesserungsauftrag nicht: `UIG.Zugang.entscheide` liefert bei
+  `unklarOhnePraezisierung = true` `praezisierungAuftragen`, nimmt aber bei `zuAllgemein = true` ohne dieses
+  Feld auch unmittelbar `ablehnungAbs1` an. Wer `zuAllgemein` setzt, behauptet damit, der Auftrag sei bereits
+  erteilt und das Begehren trotzdem zu allgemein geblieben (stille Annahme des Aufrufers, nicht geprüft).
+* **VwGH 2006/07/0083** (29. 5. 2008, ECLI:AT:VWGH:2008:2006070083.X03, ausschließlich zu **§ 6 Abs 1 Z 4 UIG 1993**,
+  nicht zu Z 1!), Rechtssatz: Der eng auszulegende Ausnahmegrund („Material, das gerade vervollständigt wird,
+  noch nicht abgeschlossene Schriftstücke oder nicht aufbereitete Daten“) findet nur Anwendung, wenn das
+  konkrete Material oder Schriftstück oder die konkreten Daten noch nicht abgeschlossen oder aufbereitet sind;
+  „maßgebend ist ausschließlich, ob das betreffende Dokument fertig ist“, unabhängig vom Verwaltungsverfahren,
+  in dem es erstellt wurde. Fertige Dokumente, die zur Vorbereitung einer Verwaltungsentscheidung erstellt
+  wurden, unterliegen dem Informationszugangsrecht ohne Einschränkung (`Abs1.unabgeschlossen`). Dass ein
+  fertiges Dokument noch nicht veröffentlicht ist, macht es daher nicht „unabgeschlossen“ (Folgerung aus
+  „maßgebend ist ausschließlich, ob … fertig“). Die Entscheidung betrifft § 6 Abs 1 Z 4 UIG 1993; die
+  Übertragung auf § 6 Abs 1 Z 4 UIG in der geltenden Fassung (gleicher Wortlaut) ist eine Annahme.
+  (Ra 2023/05/0036 L10 betrifft dagegen den Begriff der Umweltinformation in § 2 UIG, nämlich Stellungnahmen,
+  Gutachten und Bescheide, und ist hier nicht einschlägig.)
 * **VwGH Ra 2018/07/0346** (24. 5. 2018, ECLI:AT:VWGH:2018:RA2018070346.L01; L02 betrifft § 12 Abs 4
   NÖ AuskunftsG 1988 / § 6 Abs 4 UIG) und **VwGH Ra 2019/05/0078** (25. 9. 2019,
   ECLI:AT:VWGH:2019:RA2019050078.L09), Rechtssätze zu Art 4 Abs 6 Aarhus-Konvention und Art 4 Abs 4
@@ -152,9 +162,10 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
      (`nicht_oeffentliches_externes_gutachten_in_abwaegung`).
   2. **Zeitliche Grenze (EuGH C-619/19 Tenor 2, Rn. 56, 64 f.):** Die Ausnahme für interne Mitteilungen ist
      zeitlich nicht auf den Verfahrensabschluss begrenzt (der EuGH verwirft in Rn. 56 / Tenor 2 ein
-     automatisches Ende mit Abschluss des Verwaltungsvorgangs), gilt aber „nur in dem Zeitraum […], in dem der
-     Schutz der angeforderten Information gerechtfertigt ist“ (Rn. 64 f., unter Berücksichtigung der seit
-     Erstellung vergangenen Zeit; `verfahrensabschluss_allein_kein_tatbestandsausschluss`).
+     automatisches Ende mit Abschluss des Verwaltungsvorgangs). Sie gilt nach Rn. 64 „nur für den Zeitraum
+     […], in dem der Schutz angesichts des Inhalts einer solchen Mitteilung gerechtfertigt ist“ (Tenor 2 spricht
+     vom Zeitraum, „in dem der Schutz der angeforderten Information gerechtfertigt ist“; maßgeblich ist auch die
+     seit der Erstellung vergangene Zeit; `verfahrensabschluss_allein_kein_tatbestandsausschluss`).
   3. **Einzelfallprüfung und Kassation (BVwG W127 2304305-1 mit EuGH C-619/19 Rn. 66, 69):** Eine pauschale
      Berufung auf „interne Mitteilungen“ ohne Sichtung und ohne Darlegung einer konkret absehbaren, nicht bloß
      hypothetischen Beeinträchtigung trägt eine Ablehnung nicht (BVwG W127 hob gemäß § 28 Abs 3 Satz 2 VwGVG
@@ -174,7 +185,7 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
 ### Emissionsklausel der RL 2003/4/EG gegen das Grundrecht auf Datenschutz (§ 1 Abs 2 DSG / DSGVO)
 **Art:** Unionsrecht
 
-**Wortlaut:** Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG (`32003L0004`): „Die Mitgliedstaaten dürfen aufgrund des Absatzes 2 Buchstaben a), d), f), g) und h) nicht vorsehen, dass ein Antrag abgelehnt werden kann, wenn er sich auf Informationen über Emissionen in die Umwelt bezieht.“ (Buchstabe f: Vertraulichkeit personenbezogener Daten) — gegen § 1 Abs 2 Satz 1 DSG (`NOR40139563`): Beschränkungen des Anspruchs auf Geheimhaltung personenbezogener Daten sind bei Eingriffen einer staatlichen Behörde ohne Zustimmung oder lebenswichtiges Interesse „nur auf Grund von Gesetzen, die aus den in Art. 8 Abs. 2 […] EMRK […] genannten Gründen notwendig sind“, zulässig (vgl. auch Art 4 Abs 2 UAbs 2 Satz 4 RL 2003/4/EG zur Einhaltung der Datenschutzrichtlinie 95/46/EG, heute DSGVO).
+**Wortlaut:** Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG (`32003L0004`): „Die Mitgliedstaaten dürfen aufgrund des Absatzes 2 Buchstaben a), d), f), g) und h) nicht vorsehen, dass ein Antrag abgelehnt werden kann, wenn er sich auf Informationen über Emissionen in die Umwelt bezieht.“ (Buchstabe f: Vertraulichkeit personenbezogener Daten) — gegen § 1 Abs 2 Satz 1 DSG (`NOR40139563`): Beschränkungen des Anspruchs auf Geheimhaltung personenbezogener Daten sind bei Eingriffen einer staatlichen Behörde ohne Zustimmung oder lebenswichtiges Interesse „nur auf Grund von Gesetzen, die aus den in Art. 8 Abs. 2 […] EMRK […] genannten Gründen notwendig sind“, zulässig (vgl. auch Art 4 Abs 2 UAbs 3 RL 2003/4/EG zur Einhaltung der Datenschutzrichtlinie 95/46/EG, heute DSGVO).
 
 **Rechtsprechung:** VwGH Ra 2020/07/0065 (`ECLI:AT:VWGH:2021:RA2020070065.L03`, `.L04`) wendet Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG unmittelbar auf Geschäfts- und Betriebsgeheimnisse (Buchst. d) an; eine VwGH-Entscheidung zur Kollision zwischen Emissionsklausel (Buchst. f) und § 1 Abs 2 DSG / DSGVO wurde im RIS nicht gefunden (Abfrage `UIG §6 Abs2 Z3`, VwGH).
 
@@ -185,7 +196,7 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
 
 **Wortlaut:** Art 4 Abs 4 RL 2003/4/EG (`32003L0004`): „Bei den Behörden vorhandene oder für diese bereitgehaltene Umweltinformationen, zu denen Zugang beantragt wurde, sind auszugsweise zugänglich zu machen, sofern es möglich ist, unter die Ausnahmebestimmungen von Absatz 1 Buchstaben d) und e) oder Absatz 2 fallende Informationen von den anderen beantragten Informationen zu trennen.“ (§ 5 Abs 3 Satz 1 UIG, `NOR40173087`, enthält selbst keine ausdrückliche Teilmitteilungsregel.)
 
-**Rechtsprechung:** VwGH Ra 2018/07/0346 (24. 5. 2018), `ECLI:AT:VWGH:2018:RA2018070346.L01` (bestätigt in Ra 2019/05/0078, `ECLI:AT:VWGH:2019:RA2019050078.L09`, jeweils aus NÖ-Verfahren): „Ein aktives Tätigwerden und Verändern der vorhandenen Informationen durch die Vornahme von ‚simplen Schwärzungen‘ geheimzuhaltender Daten ist hingegen nicht vorgeschrieben. Entscheidend für die Verpflichtung zur Bekanntgabe ist allein die von vornherein gegebene Trennbarkeit der vertraulichen und geheimen Daten von den Daten, denen keine Mitteilungsschranken entgegenstehen.“ Demgegenüber betont EuGH C-619/19 (20. 1. 2021), Rn. 66, dass die Behörde „gemäß Art. 4 Abs. 4 der Richtlinie 2003/4 prüfen [muss], ob bestimmte beantragte Informationen von den Informationen getrennt werden können, die unter die anwendbare Ausnahme vom Zugangsrecht fallen, so dass sie eine teilweise Bekanntgabe vornehmen kann.“
+**Rechtsprechung:** VwGH Ra 2018/07/0346 (24. 5. 2018), `ECLI:AT:VWGH:2018:RA2018070346.L01` (bestätigt in Ra 2019/05/0078, `ECLI:AT:VWGH:2019:RA2019050078.L09`, jeweils aus NÖ-Verfahren): „Ein aktives Tätigwerden und Verändern der vorhandenen Informationen durch die Vornahme von ‚simplen Schwärzungen‘ geheimzuhaltender Daten ist hingegen nicht vorgeschrieben. Entscheidend für die Verpflichtung zur Bekanntgabe ist allein die von vornherein gegebene Trennbarkeit der vertraulichen und geheimen Daten von den Daten, denen keine Mitteilungsschranken entgegenstehen.“ Demgegenüber betont EuGH C-619/19 (20. 1. 2021), Rn. 66, dass die Behörde „gemäß Art. 4 Abs. 4 der Richtlinie 2003/4 prüfen [muss], ob bestimmte beantragte Informationen von den Informationen getrennt werden können, die unter die anwendbare Ausnahme vom Zugangsrecht fallen, so dass sie eine teilweise Bekanntgabe vornehmen kann.“ Auch das BVwG (W127 2304305-1, 10. 4. 2026, `ECLI:AT:BVWG:2026:W127.2304305.1.01`) wendet Rn. 66 an, ohne die VwGH-Einschränkung „von vornherein“ zu nennen; ob das einen Maßstabsunterschied zum VwGH bedeutet, ist offen.
 
 **Modell:** folgt der VwGH-Linie in `pruefeMitAussonderung` (als richtlinienkonforme Anwendung / Analogie bei § 5 Abs 3 UIG): Nur bei `vonVornhereinTrennbar = true` (und aussonderbarem Tatbestand: § 6 Abs 1 Z 1, Z 4 oder § 6 Abs 2) entsteht `TeilmitteilungErgebnis.teilmitteilung`; bloße Schwärzbarkeit (`nurDurchSchwaerzungTrennbar = true`, `vonVornhereinTrennbar = false`) löst im Modell keine Teilmitteilungspflicht aus (`schwaerzung_allein_keine_teilmitteilungspflicht`).
 
@@ -264,8 +275,9 @@ hat und wie die Interessenabwägung des Abs 4 im Einzelfall ausgeht, sind Parame
 betrachtet die ungeteilte Information; die Aussonderung abtrennbarer Teile modelliert `pruefeMitAussonderung`
 als richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01 (von vornherein gegebene Trennbarkeit
 als Parameter). (3) Die Äußerungsfrist des § 7 Abs 1 wird als 14 Tage gelesen (siehe oben, Lesart). (4) Bei
-`pruefeDatenschutzNebenUIG` wird neben § 6 Abs 2 Z 3 UIG die Eingriffsrechtfertigung nach § 1 Abs 2 DSG
-(`DSG.Grundrecht.beurteile`) herangezogen; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens formalisiert.
+`pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = some _`) neben § 6 Abs 2 Z 3 UIG die
+Eingriffsrechtfertigung nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile`) herangezogen; bei Nicht-Kerndaten
+entscheidet allein das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht`) samt Abwägung nach Abs 4; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens formalisiert.
 
 ## Nicht modelliert
 
@@ -312,8 +324,8 @@ structure Abs1 where
   /-- § 6 Abs 1 Z 3: Zu allgemein geblieben (nach Präzisierungsauftrag nach § 5 Abs 1, VwGH 2010/03/0035). -/
   zuAllgemein : Bool := false
   /-- § 6 Abs 1 Z 4: Material in Vervollständigung, unabgeschlossene Schriftstücke, unaufbereitete
-      Daten (VwGH 2006/07/0083 X03: nur noch nicht abgeschlossene Dokumente; fertige Dokumente, etwa fertige
-      Sachverständigengutachten, fallen nicht unter Z 4). -/
+      Daten (VwGH 2006/07/0083 X03, zu § 6 Abs 1 Z 4 UIG 1993: maßgebend ist ausschließlich, ob das Dokument
+      fertig ist; fertige Dokumente fallen nicht unter Z 4). -/
   unabgeschlossen : Bool := false
   /-- Zum Test der Rechtsprechung (VwGH Ro 2023/02/0016): Bloße Angabe wirtschaftlicher Ziele oder
       erfolgloser anderer Akteneinsicht; für sich kein Ablehnungsgrund. Das Feld hat im Modell absichtlich
@@ -684,9 +696,10 @@ def pruefeDatenschutzNebenUIG (kern : Option KernKategorie) (datum : Option Grun
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG): Allgemein verfügbare personenbezogene Daten tragen
     im UIG nach § 1 Abs 1 Satz 2 DSG ebenso wenig ein schutzwürdiges Geheimhaltungsinteresse wie im IFG
-    (`DSG.Grundrecht.interesseBesteht` liefert `false`). Hinweis: Ein öffentliches Register wie das Grundbuch
-    macht Informationen gerade **nicht** allgemein verfügbar, sondern begründet im Gegenteil die
-    Rückführbarkeit (VwGH Ra 2022/10/0063 L06). -/
+    (`DSG.Grundrecht.interesseBesteht` liefert `false`). Hinweis: Dass Grundstücksdaten über die Einsichtnahme im
+    Grundbuch auf Betroffene rückführbar sind (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`;
+    zur allgemeinen Verfügbarkeit sagt L06 nichts, die Einordnung des Grundbuchs als „nicht allgemein
+    verfügbar“ ist eine Annahme des Aufrufers (Feld `allgemeinVerfuegbar`). -/
 theorem allgemein_verfuegbare_daten_auch_im_uig_frei (k : Option KernKategorie) (d : Grundrecht.Datum)
     (e : Grundrecht.Eingriff) (a4 : Bool) (h : d.allgemeinVerfuegbar = true) :
     pruefeDatenschutzNebenUIG k (some d) e a4 = .keinSchutzwuerdigesInteresse := by

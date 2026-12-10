@@ -105,8 +105,10 @@ Abgefragt: `ris.py judikatur "UIG §2" --gericht Vwgh --anzahl 50` (65 Treffer, 
   mit zumindest wahrscheinlicher Auswirkung auf Umweltgüter (VwGH Ro 2023/02/0016,
   ECLI:AT:VWGH:2025:RO2023020016.J04 und .J05; Ra 2022/04/0089 L07: keine Geringfügigkeitsschwelle).
   Ra 2022/04/0089 L06 verneint Umweltinformationen für **Faktoren nach § 2 Z 2 UIG**, die sich nur rein
-  hypothetisch auf Umweltbestandteile auswirken; die Ausdehnung dieses Ausschlusses rein hypothetischer
-  Auswirkungen auf Maßnahmen, Bescheide und Stellungnahmen nach § 2 Z 3 UIG ist eine **Analogie**. Die
+  hypothetisch auf Umweltbestandteile auswirken; die Ausdehnung der Formel „rein hypothetisch“
+  auf Maßnahmen, Bescheide und Stellungnahmen nach § 2 Z 3 UIG ist eine **Analogie**; für Z 3 verlangt allerdings
+  schon der Wortlaut („auswirken oder wahrscheinlich auswirken“, vgl. Ro 2017/07/0004 J03) eine zumindest
+  wahrscheinliche Auswirkung, sodass die Analogie nur die Formel, nicht den Maßstab trägt. Die
   Verallgemeinerung auf sonstige bloß formale Rechtsfragen bleibt eine Analogie und wird in
   `bewertungVerwaltungsakt` ehrlich als `UmweltinfoEinordnung.offen` ausgewiesen
   (`formale_rechtsfrage_jenseits_judikatur_offen`).
