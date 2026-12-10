@@ -31,9 +31,10 @@ open Grundlagen.Stufenbau in
     **Antwort:** Grundsätzlich nein, und das Bundesgesetz geht dem Landesgesetz grundsätzlich auch nicht vor: Beide stehen im
     Stufenbau nebeneinander, denn die Kompetenzverteilung weist eine Angelegenheit dem Bund oder den Ländern zu (Art 10 bis 15
     B-VG). Im Modell gibt es zwischen den beiden Stufen keine Rangbeziehung und keine Derogation. Wer zuständig war,
-    entscheidet über die Verfassungsmäßigkeit (Art 140 Abs 3 B-VG), nicht über einen Vorrang. **Ausnahmen, die das Modell nicht
-    kennt:** Bei der Grundsatzgesetzgebung (Art 12, Art 15 Abs 6 B-VG) sind Landesgesetze dem Grundsatzgesetz anzupassen, und
-    ein Ausführungsgesetz des Bundes nach Säumnis eines Landes tritt mit dem Landesgesetz außer Kraft; ähnlich Art 16 Abs 4 und
+    entscheidet über die Verfassungsmäßigkeit (Art 140 Abs 3 B-VG), nicht über einen Vorrang. **Ausnahmen (außerhalb dieses Grundmodells):**
+    Bei der Grundsatzgesetzgebung (Art 12, Art 15 Abs 6 B-VG) ist das Grundsatzgesetz der Maßstab des Ausführungsgesetzes
+    (`Grundlagen.Stufenbau.massstab`), und ein Ausführungsgesetz des Bundes nach Säumnis eines Landes tritt außer Kraft, sobald das Land
+    sein Ausführungsgesetz erlassen hat (`Grundlagen.Stufenbau.devolutionsgesetzGilt`); ähnlich Art 16 Abs 4 B-VG. Nicht modelliert:
     Art 11 Abs 2 und 5 B-VG. -/
 theorem frage_landesgesetz_gegen_bundesgesetz :
     hoeherB .landesgesetz .bundesgesetz = false ∧ hoeherB .bundesgesetz .landesgesetz = false ∧

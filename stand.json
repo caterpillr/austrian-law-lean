@@ -41147,7 +41147,8 @@
       "nummer": "12",
       "dokumentnummer": "NOR40211944",
       "dateien": [
-        "AustrianLawLean/LAG/Arbeitszeit.lean"
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ],
       "notiz": "Art 12 B-VG: kennt für das LAG keine Grundsatzgesetzgebung mehr; zitiert für die Rechtsnatur des LAG"
     },
@@ -42925,6 +42926,17 @@
         "AustrianLawLean/LAG/Ruhezeit.lean"
       ],
       "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR40152500",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ],
+      "notiz": "Art 16 Abs 4 B-VG: Übergang der Zuständigkeit auf den Bund, Maßnahme des Bundes tritt mit der des Landes außer Kraft"
     },
     {
       "kurz": "BDG 1979",
@@ -52326,6 +52338,22 @@
         "AustrianLawLean/LAG/Arbeitszeit.lean"
       ],
       "notiz": "OGH RS0133121 (9ObA115/19f): Arbeitszeit- und Überstundenregelungen des LAG 1984 als „Angestelltenschutz“ nach Art 12 Abs 1 Z 6 B-VG (Fassung vor BGBl I 2019/14); Abfrage `ris.py judikatur \"LAG\" --gericht Justiz --text` 20 Treffer, alle LAG 1984 oder Landarbeitsordnungen; zum LAG 2021 keine Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art15 Abs6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+      ]
     },
     {
       "gesichtet": [],
