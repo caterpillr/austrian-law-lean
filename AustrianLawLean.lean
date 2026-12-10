@@ -1173,3 +1173,16 @@ import AustrianLawLean.PKG.Kosten
 import AustrianLawLean.PKG.Kuendigung
 import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
+import AustrianLawLean.BezugeG.Anfall
+import AustrianLawLean.BezugeG.Fortzahlung
+import AustrianLawLean.BezugeG.Pensionsbeitrag
+import AustrianLawLean.BezugeG.Pyramide
+import AustrianLawLean.BezugeG.Ruhebezug
+import AustrianLawLean.Faelle.Nationalrat
+import AustrianLawLean.Fragen.Nationalrat
+import AustrianLawLean.GOGNR.Anfragen
+import AustrianLawLean.GOGNR.Beschluesse
+import AustrianLawLean.GOGNR.Fristen
+import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
+import AustrianLawLean.GOGNR.Minderheitsrechte
+import AustrianLawLean.GOGNR.Ordnungsruf
