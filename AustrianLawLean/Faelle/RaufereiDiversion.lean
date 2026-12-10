@@ -37,8 +37,9 @@ Strafdrohung aus dem Strafgesetzbuch (`StGB.Delikte`).
   (§ 170 Abs 1 Z 1). Die Untersuchungshaft ist unzulässig, weil die Staatsanwaltschaft keinen Antrag
   stellt (§ 173 Abs 1; `jonas_festnahme_und_haft`, `.keinAntrag`). Selbst bei einem Antrag fehlte der
   Haftgrund: Bei einem Höchstmaß bis fünf Jahre, geordneten Lebensverhältnissen und festem Wohnsitz im
-  Inland ist Fluchtgefahr nicht anzunehmen (§ 173 Abs 3 Satz 1). Das Modell setzt den Antrag nicht
-  von selbst voraus; im Fall steht `antrag := false` ausdrücklich da.
+  Inland ist Fluchtgefahr nicht anzunehmen (§ 173 Abs 3 Satz 1). Das Modell setzt den Antrag, den
+  dringenden Tatverdacht und die Vernehmung nicht von selbst voraus (Voreinstellung `offen`); im Fall steht
+  `antrag := nein` ausdrücklich da.
 * **Verzicht auf den Verteidiger gilt nur bei der Polizei:** Der Verzicht des § 59 Abs 1 gilt für die
   Anhaltung durch die Kriminalpolizei; käme Jonas in eine Justizanstalt, wäre die Beiziehung wieder zu
   ermöglichen (`jonas_verteidiger`).
@@ -110,29 +111,38 @@ theorem jonas_strafdrohung :
     Diversion.hoechstmassUeber (strafrahmenKv jonasTat) 60 = false := by
   decide
 
-/-- Teil 1: Auf frischer Tat betreten, deshalb zulässige Festnahme (§ 170 Abs 1 Z 1). Nach dem
+/-- Teil 1: Auf frischer Tat betreten, deshalb zulässige Festnahme (§ 170 Abs 1 Z 1). Angenommen (Wertung):
+    Die Festnahme steht nicht außer Verhältnis (`verhaeltnismaessig := ja`, § 170 Abs 3 StPO). Nach dem
     Sachverhalt beantragt die Staatsanwaltschaft keine Untersuchungshaft; sie ist unzulässig
-    (`.keinAntrag`, § 173 Abs 1). Hätte sie den Antrag gestellt, scheiterte die Haft am Haftgrund: Die
-    Staatsanwaltschaft „sieht“ Fluchtgefahr, aber bei Höchstmaß bis fünf Jahre, geordneten
-    Verhältnissen und festem Wohnsitz im Inland ist sie nicht anzunehmen (§ 173 Abs 3). Wäre Jonas
-    dann ohne Wohnsitz im Inland, bliebe die Fluchtgefahr (die Haft wäre bei Antrag zulässig, wenn alle
-    übrigen Voraussetzungen vorliegen). Angenommen (Wertung, mit `.ja` entschieden): Die Festnahme und die Haft stehen nicht außer
-    Verhältnis (§ 170 Abs 3, § 173 Abs 1 Satz 3 StPO); ohne diese Entscheidung wäre das Ergebnis nicht „zulässig“, sondern
-    `verhaeltnismaessigkeitOffen` (letzte zwei Aussagen). -/
+    (`.keinAntrag`, § 173 Abs 1), auch wenn Tatverdacht, Vernehmung und Verhältnismäßigkeit offen bleiben.
+    Hätte sie den Antrag gestellt (`antrag := ja`), scheiterte die Haft am Haftgrund: Die Staatsanwaltschaft
+    „sieht“ Fluchtgefahr, aber bei Höchstmaß bis fünf Jahre, geordneten Verhältnissen und festem Wohnsitz im
+    Inland ist sie nicht anzunehmen (§ 173 Abs 3), wiederum auch bei offenen übrigen Voraussetzungen. Wäre
+    Jonas dann ohne Wohnsitz im Inland, bliebe die Fluchtgefahr; die Haft wäre zulässig unter den
+    ausdrücklichen Annahmen (Wertungen und Verfahrensvoraussetzungen jeweils `ja`): Antrag der
+    Staatsanwaltschaft (`antrag`), dringender Tatverdacht (`dringenderTatverdacht`), gerichtliche Vernehmung
+    (`vernommen`) und Verhältnismäßigkeit (`verhaeltnismaessig`, § 173 Abs 1 Satz 3 StPO), sowie dass
+    gelindere Mittel und andere Haft nicht genügen (Voreinstellung `false`). Ohne Entscheidung zur
+    Verhältnismäßigkeit ergibt sich `verhaeltnismaessigkeitOffen`, ohne Entscheidung zu Tatverdacht oder
+    Vernehmung `voraussetzungenOffen` (letzte drei Aussagen). -/
 theorem jonas_festnahme_und_haft :
     Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true, verhaeltnismaessig := .ja } = .zulaessig ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := false, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := .nein, fluchtgefahr := true,
+                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
       = .unzulaessig .keinAntrag ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := .ja, fluchtgefahr := true,
+                       geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
       = .unzulaessig .keinHaftgrund ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true, verhaeltnismaessig := .ja }
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := .ja, dringenderTatverdacht := .ja,
+                       vernommen := .ja, fluchtgefahr := true, geordneteVerhaeltnisse := true,
+                       verhaeltnismaessig := .ja }
       = .zulaessig ∧
     Haft.festnahme { drohung := strafrahmenKv jonasTat, frischeTat := true } = .verhaeltnismaessigkeitOffen ∧
-    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := true, fluchtgefahr := true,
-                       geordneteVerhaeltnisse := true } = .verhaeltnismaessigkeitOffen := by
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := .ja, dringenderTatverdacht := .ja,
+                       vernommen := .ja, fluchtgefahr := true, geordneteVerhaeltnisse := true }
+      = .verhaeltnismaessigkeitOffen ∧
+    Haft.pruefeUhaft { drohung := strafrahmenKv jonasTat, antrag := .ja, fluchtgefahr := true,
+                       geordneteVerhaeltnisse := true } = .voraussetzungenOffen := by
   decide
 
 /-- Teil 1b: Jonas verzichtet bei der Polizei ausdrücklich auf einen Verteidiger; das gilt nur bis zur

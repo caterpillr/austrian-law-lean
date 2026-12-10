@@ -70,20 +70,31 @@ open StGB.FahrlaessigeToetung StGB.Verkehrsunfall StPO.Hinterbliebene StVO.Alkoh
 /-- Die Messung: 0,65 mg/l Atemluft (Hundertstel mg/l: 65). -/
 def messung : Messung := .atemluft 65
 
-/-- Der Sachverhalt: Ein Mensch stirbt, Gerhard ist sorgfaltswidrig (leicht fahrlässig), im Rauschzustand
-    nach § 5 Abs 1 StVO, mit absehbarer Autofahrt. Angenommen (Wertung, seit AP 177 ausdrücklich): Gerhard war befähigt, und die
-    Sorgfalt war ihm zuzumuten (`befaehigtUndZumutbar := .ja`); ohne diese Annahme wäre das Ergebnis `fahrlaessigkeitOffen`. -/
-def gerhard : Sachverhalt := { rausch := rauschNachStVO {} messung, befaehigtUndZumutbar := .ja }
+/-- Der Sachverhalt: Ein Mensch stirbt, Gerhard fährt im Rauschzustand nach § 5 Abs 1 StVO mit absehbarer
+    Autofahrt. Angenommen (Wertungen, ausdrücklich `ja`): das Verhalten war objektiv sorgfaltswidrig
+    (`sorgfaltswidrig`), der Erfolg objektiv vorhersehbar (`vorhersehbar`) und zurechenbar (`zurechenbar`),
+    Gerhard war befähigt, und die Sorgfalt war ihm zuzumuten (`befaehigtUndZumutbar`), und die bevorstehende
+    gefährliche Tätigkeit (Heimfahrt mit dem Pkw) war vorhersehbar (`taetigkeitVorhersehbar`); bleibt eine
+    der ersten vier Wertungen `offen`, wäre das Ergebnis `fahrlaessigkeitOffen`, bei offenem
+    `taetigkeitVorhersehbar` `rauschQualifikationOffen .n80Abs1`. -/
+def gerhard : Sachverhalt :=
+  { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
+    rausch := rauschNachStVO {} messung, taetigkeitVorhersehbar := .ja }
 
-/-- Teil 1: § 81 Abs 2 StGB, bis 3 Jahre. Ohne Alkohol (0,30 mg/l) bliebe es bei § 80 Abs 1, bis 1 Jahr.
-    Bei grober Fahrlässigkeit ohne Alkohol gilt § 81 Abs 1 mit demselben Rahmen. -/
+/-- Teil 1: § 81 Abs 2 StGB, bis 3 Jahre. Bleibt `taetigkeitVorhersehbar` offen, bleibt die
+    Rauschqualifikation offen (`rauschQualifikationOffen .n80Abs1`). Ohne Alkohol (0,30 mg/l) bliebe es bei
+    § 80 Abs 1, bis 1 Jahr. Bei grober Fahrlässigkeit ohne Alkohol gilt § 81 Abs 1 mit demselben Rahmen
+    (unter denselben Fahrlässigkeitsannahmen wie bei `gerhard`). -/
 theorem gerhard_strafrahmen :
     beurteile .ab2016 gerhard = .norm .n81Abs2 ∧
     (beurteile .ab2016 gerhard).strafdrohung = some (.freiheitsstrafeMonate 0 36) ∧
-    beurteile .ab2016 { rausch := rauschNachStVO {} (.atemluft 30), befaehigtUndZumutbar := .ja } = .norm .n80Abs1 ∧
-    (beurteile .ab2016 { rausch := rauschNachStVO {} (.atemluft 30), befaehigtUndZumutbar := .ja }).strafdrohung
+    beurteile .ab2016 { gerhard with taetigkeitVorhersehbar := .offen }
+      = .rauschQualifikationOffen .n80Abs1 ∧
+    beurteile .ab2016 { gerhard with rausch := rauschNachStVO {} (.atemluft 30) } = .norm .n80Abs1 ∧
+    (beurteile .ab2016 { gerhard with rausch := rauschNachStVO {} (.atemluft 30) }).strafdrohung
       = some (.freiheitsstrafeMonate 0 12) ∧
-    beurteile .ab2016 { auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true, befaehigtUndZumutbar := .ja }
+    beurteile .ab2016 { gerhard with rausch := .keiner, auffallendSorgfaltswidrig := true,
+                                     geradezuWahrscheinlich := true }
       = .norm .n81Abs1 := by
   decide
 
@@ -157,12 +168,16 @@ theorem gerhard_ekhg :
   decide
 
 /-- Variante: Gerhard ist nüchtern. Anton quert bei Rot, das Fehlverhalten ist nicht erkennbar und
-    Gerhard bleibt im erlaubten Risiko: Er darf vertrauen, § 80 ist nicht erfüllt. Hätte er das Fehlverhalten
-    rechtzeitig erkennen können, wäre er leicht fahrlässig: § 80 Abs 1. Angenommen (Wertung, mit `.ja` entschieden): Gerhard war befähigt,
-    und die Sorgfalt war ihm zuzumuten; ohne diese Annahme wäre die zweite Aussage `fahrlaessigkeitOffen` statt § 80 Abs 1. -/
+    Gerhard bleibt im erlaubten Risiko: Er darf vertrauen, § 80 ist nicht erfüllt (auch wenn Vorhersehbarkeit,
+    Zurechenbarkeit und Befähigung offen bleiben). Hätte er das Fehlverhalten rechtzeitig erkennen können,
+    wäre er leicht fahrlässig: § 80 Abs 1. Angenommen (Wertungen, mit `.ja` entschieden): der Erfolg war
+    objektiv vorhersehbar (`vorhersehbar`) und zurechenbar (`zurechenbar`), und Gerhard war befähigt, und die
+    Sorgfalt war ihm zuzumuten (`befaehigtUndZumutbar`); ohne diese Annahmen wäre die zweite Aussage
+    `fahrlaessigkeitOffen` statt § 80 Abs 1. -/
 theorem variante_nuechtern :
-    beurteile .ab2016 (zuSachverhalt {} .ja) = .fahrlaessigkeitFehlt ∧
-    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .ja) = .norm .n80Abs1 := by
+    beurteile .ab2016 (zuSachverhalt {} .offen .offen .offen) = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .ja .ja .ja) = .norm .n80Abs1 ∧
+    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .offen .offen .offen) = .fahrlaessigkeitOffen := by
   decide
 
 end AustrianLawLean.Faelle.Weihnachtsfeier

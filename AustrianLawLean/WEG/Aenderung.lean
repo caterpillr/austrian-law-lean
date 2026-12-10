@@ -105,13 +105,25 @@ Wortlaut steht.
 
 ## Wertungen (AP 177)
 
-Die Wertung „zumutbar“ (Abs 2 Z 3: dem Betroffenen bei billiger Abwägung aller Interessen zumutbar) ist seit AP 177 vom Typ
-`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`. Die Voreinstellung ist `offen`, nicht `ja`: Wer sie
-nicht angibt, hat sie nicht entschieden. Sie zählt nur bei fremden Objekten (Z 3). `ersetzbarW` rechnet die Ersetzbarkeit nach
-Kleene (`ja`, `nein`, `offen`); eine Bool-Funktion „ersetzbar“ gibt es nicht mehr, weil `false` bei offener Wertung wie „nicht ersetzbar“
-gelesen würde. `zustimmung` und `ausgang` haben für den offenen Fall den Ausgang `erforderlichErsetzungOffen` beziehungsweise
-`ersetzungOffen`. Steht schon bei offener Wertung fest, dass die Zustimmung ersetzbar ist (oder nicht), bleibt es dabei
-(`ersetzbarW_bleibt`); vorgeführt sind beide Zweige (`zumutbar_offen_bleibt_ja`, `zumutbar_offen_bleibt_nein`).
+Die Wertungen „Beeinträchtigung schutzwürdiger Interessen möglich“ (`beeintraechtigungMoeglich`, Abs 2 Satz 2), „keine Schädigung
+und keine Beeinträchtigung schutzwürdiger Interessen“ (`keineSchaedigung`, Abs 2 Satz 3 Z 1), „wesentliche und dauernde
+Beeinträchtigung“ (`wesentlichUndDauernd`, Abs 2 Z 3), „zumutbar“ (`zumutbar`, Abs 2 Z 3: dem Betroffenen bei billiger Abwägung
+aller Interessen zumutbar) und „klar und verständlich beschrieben“ (`beschreibungKlar`, Abs 5 Satz 2) sind vom Typ
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true` beziehungsweise `Bool := false`. Die Voreinstellung ist
+jeweils `offen`, nie `ja` oder `nein`: Wer sie nicht angibt, hat sie nicht entschieden. `ersetzbarW` rechnet die Ersetzbarkeit nach
+Kleene (`ja`, `nein`, `offen`); eine Bool-Funktion „ersetzbar“ gibt es nicht mehr, weil `false` bei offener Wertung wie „nicht
+ersetzbar“ gelesen würde. Ebenso rechnet `zustimmungGiltW` die Zustimmung eines Miteigentümers nach Kleene (vor Ablauf der
+Zweimonatsfrist ergibt `verstaendigungOffen` bereits `nein`, weil die Fiktion dann bei keiner Entscheidung von `beschreibungKlar`
+greift; erst nach Fristablauf `offen`). `zustimmung` hat die Offen-Ausgänge `Zustimmung.erforderlichkeitOffen` (bei offenem
+`beeintraechtigungMoeglich`) und `erforderlichErsetzungOffen` (bei `beeintraechtigungMoeglich = ja` und offenem `keineSchaedigung`,
+`wesentlichUndDauernd` oder `zumutbar`); `fiktion` hat `verstaendigungOffen` (bei offenem `beschreibungKlar`); `ausgang` hat
+`Ausgang.erforderlichkeitOffen`, `fiktionOffen` (nach Ablauf der Frist) und `ersetzungOffen`. Steht schon bei offenen Wertungen ein
+bestimmtes Ergebnis fest, bleibt es bei jeder Verfeinerung der offenen Wertungen gleich (`ersetzbarW_bestimmt_bleibt`,
+`ersetzbarW_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`). Die übrigen Felder von
+`Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen; `uebungDesVerkehrs`,
+`wichtigesInteresse` und `anschlussUnmoeglich` konservativ gegen Ersetzbarkeit). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
+`uebersandt` und `rechtsfolgenGenannt` `Bool := true` (ohne gegenteilige Angabe in Richtung `zustimmungFingiert`), bei `Widerspruch`
+bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
 
 ## Nicht modelliert
 
@@ -195,71 +207,116 @@ def jedenfallsNichtVerweigerbar (a : Art) (anschlussUnmoeglich : Bool) : Bool :=
 
 /-! ## Zustimmung (Abs 2) -/
 
-/-- Eine geplante Änderung. Die Wertungen sind Parameter. Die Vorgaben beschreiben die unproblematische
-    Änderung: keine Schädigung, keine fremden Objekte; nur die Möglichkeit einer
-    Beeinträchtigung ist vorbelegt, damit ohne Angabe die Zustimmung verlangt wird. Die Wertung `zumutbar` ist seit AP 177 eine
-    `Wertung` mit Voreinstellung `offen` (früher `true`). -/
+/-- Eine geplante Änderung. Die Wertungen sind Parameter. `beeintraechtigungMoeglich`, `keineSchaedigung`,
+    `wesentlichUndDauernd` und `zumutbar` sind vom Typ `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`
+    (nicht entschieden; früher `Bool := true` beziehungsweise `Bool := false`). -/
 structure Aenderung where
   art : Art
   /-- Abs 2 Satz 2: Eine Beeinträchtigung schutzwürdiger Interessen anderer Wohnungseigentümer ist
-      möglich. -/
-  beeintraechtigungMoeglich : Bool := true
+      möglich (Wertung; Voreinstellung `offen`, nicht entschieden). -/
+  beeintraechtigungMoeglich : Grundlagen.Wertung.Wertung := .offen
   /-- Abs 2 Satz 3 Z 1: Keine Schädigung des Hauses, keine Beeinträchtigung schutzwürdiger Interessen
-      (auch der äußeren Erscheinung), keine Gefahr für Personen oder Sachen. -/
-  keineSchaedigung : Bool := true
+      (auch der äußeren Erscheinung), keine Gefahr für Personen oder Sachen (Wertung; Voreinstellung
+      `offen`, nicht entschieden). -/
+  keineSchaedigung : Grundlagen.Wertung.Wertung := .offen
   /-- Abs 2 Satz 3 Z 2: Allgemeine Teile der Liegenschaft werden in Anspruch genommen. -/
   allgemeineTeile : Bool := false
-  /-- Z 2: Die Änderung entspricht der Übung des Verkehrs. -/
+  /-- Z 2: Die Änderung entspricht der Übung des Verkehrs (konservative Voreinstellung `false`). -/
   uebungDesVerkehrs : Bool := false
-  /-- Z 2: Die Änderung dient einem wichtigen Interesse des Wohnungseigentümers. -/
+  /-- Z 2: Die Änderung dient einem wichtigen Interesse des Wohnungseigentümers (konservative
+      Voreinstellung `false`). -/
   wichtigesInteresse : Bool := false
   /-- Z 2 (Rundfunk): Der Anschluss an eine bestehende Einrichtung ist nicht möglich oder nicht
-      zumutbar. -/
+      zumutbar (konservative Voreinstellung `false`). -/
   anschlussUnmoeglich : Bool := false
   /-- Z 3: Wohnungseigentums- oder Zubehörobjekte anderer Wohnungseigentümer werden in Anspruch
       genommen. -/
   fremdeObjekte : Bool := false
-  /-- Z 3: Die Änderung beeinträchtigt das Wohnungseigentum des Betroffenen wesentlich und dauernd. -/
-  wesentlichUndDauernd : Bool := false
+  /-- Z 3: Die Änderung beeinträchtigt das Wohnungseigentum des Betroffenen wesentlich und dauernd
+      (Wertung; Voreinstellung `offen`, nicht entschieden; zählt nur bei fremden Objekten). -/
+  wesentlichUndDauernd : Grundlagen.Wertung.Wertung := .offen
   /-- Z 3: Die Änderung ist dem Betroffenen bei billiger Abwägung aller Interessen zumutbar (Wertung; Voreinstellung `offen`,
       nicht entschieden; zählt nur bei fremden Objekten). -/
   zumutbar : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Z 3 als Wertung: ohne fremde Objekte `ja`; sonst `nein` bei wesentlicher und dauernder Beeinträchtigung, sonst die Wertung
-    `zumutbar`. -/
+/-- Verfeinerung einer `Aenderung`: alle Tatsachenfelder stimmen überein, und jede der vier Wertungen
+    (`beeintraechtigungMoeglich`, `keineSchaedigung`, `wesentlichUndDauernd`, `zumutbar`) wird im Sinn von
+    `Grundlagen.Wertung.Wertung.Verfeinert` verfeinert. -/
+def Aenderung.Verfeinert (a a' : Aenderung) : Prop :=
+  a.art = a'.art ∧
+  a.allgemeineTeile = a'.allgemeineTeile ∧
+  a.uebungDesVerkehrs = a'.uebungDesVerkehrs ∧
+  a.wichtigesInteresse = a'.wichtigesInteresse ∧
+  a.anschlussUnmoeglich = a'.anschlussUnmoeglich ∧
+  a.fremdeObjekte = a'.fremdeObjekte ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.beeintraechtigungMoeglich a'.beeintraechtigungMoeglich ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.keineSchaedigung a'.keineSchaedigung ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.wesentlichUndDauernd a'.wesentlichUndDauernd ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.zumutbar a'.zumutbar
+
+/-- Z 2 als Wertung: ohne allgemeine Teile `ja`; sonst `ja`, wenn Übung des Verkehrs, wichtiges Interesse
+    oder eine der „jedenfalls“-Änderungen vorliegt, sonst `nein`. -/
+def z2Wertung (a : Aenderung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.ofBool
+    (!a.allgemeineTeile || a.uebungDesVerkehrs || a.wichtigesInteresse ||
+      jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich)
+
+/-- Z 3 als Wertung: ohne fremde Objekte `ja`; sonst Kleene-„und“ aus `nicht wesentlichUndDauernd` und
+    `zumutbar` (§ 16 Abs 2 Z 3: keine wesentliche und dauernde Beeinträchtigung und bei billiger Abwägung
+    aller Interessen zumutbar). -/
 def z3Wertung (a : Aenderung) : Grundlagen.Wertung.Wertung :=
-  if a.fremdeObjekte then (if a.wesentlichUndDauernd then .nein else a.zumutbar) else .ja
+  if a.fremdeObjekte then
+    Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.nicht a.wesentlichUndDauernd) a.zumutbar
+  else .ja
 
 /-- § 16 Abs 2 Satz 3: Die Zustimmung darf nicht verweigert werden und kann gerichtlich ersetzt werden,
     wenn Z 1 (keine Schädigung), Z 2 (bei allgemeinen Teilen: Übung des Verkehrs, wichtiges Interesse
     oder eine der „jedenfalls“-Änderungen) und Z 3 (bei fremden Objekten: nicht wesentlich und dauernd
     beeinträchtigend und zumutbar) erfüllt sind.
 
-    **Ehrlicher Ergebnistyp (AP 177):** Die Ersetzbarkeit der Zustimmung als `Wertung`: Kleene-„und“ aus Z 1 und Z 2 (Tatsachen) und
-    Z 3 (mit der Wertung `zumutbar`). `offen` heißt: Z 1 und Z 2 stehen fest und Z 3 hängt an der nicht entschiedenen Wertung. -/
+    **Ehrlicher Ergebnistyp (AP 177):** Die Ersetzbarkeit der Zustimmung als `Wertung`: Kleene-„und“ aus
+    Z 1 (`keineSchaedigung`), Z 2 (`z2Wertung`) und Z 3 (`z3Wertung` mit `wesentlichUndDauernd` und
+    `zumutbar`). `offen` heißt: keine Voraussetzung ist verneint, aber mindestens eine der Wertungen
+    `keineSchaedigung`, `wesentlichUndDauernd` oder `zumutbar` (letztere beide bei fremden Objekten) ist
+    nicht entschieden. -/
 def ersetzbarW (a : Aenderung) : Grundlagen.Wertung.Wertung :=
-  Grundlagen.Wertung.Wertung.und
-    (Grundlagen.Wertung.Wertung.ofBool (a.keineSchaedigung &&
-      (!a.allgemeineTeile || a.uebungDesVerkehrs || a.wichtigesInteresse ||
-        jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich)))
-    (z3Wertung a)
+  Grundlagen.Wertung.Wertung.und a.keineSchaedigung
+    (Grundlagen.Wertung.Wertung.und (z2Wertung a) (z3Wertung a))
 
-/-- **Satz (bestimmt bleibt bestimmt):** Steht die Ersetzbarkeit schon bei offener Wertung `zumutbar` fest (`ja` oder `nein`), so
+/-- **Satz (Monotonie von `ersetzbarW`):** Verfeinert `a'` die offenen Wertungen von `a`, so verfeinert
+    `ersetzbarW a'` das Ergebnis `ersetzbarW a`. -/
+theorem ersetzbarW_mono {a a' : Aenderung} (hv : a.Verfeinert a') :
+    Grundlagen.Wertung.Wertung.Verfeinert (ersetzbarW a) (ersetzbarW a') := by
+  rcases hv with ⟨hart, hallg, hueb, hwich, hans, hfremd, _, hks, hwes, hzum⟩
+  unfold ersetzbarW
+  apply Grundlagen.Wertung.Wertung.und_mono hks
+  apply Grundlagen.Wertung.Wertung.und_mono
+  · unfold z2Wertung
+    simp only [hart, hallg, hueb, hwich, hans]
+    exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  · unfold z3Wertung
+    simp only [hfremd]
+    split
+    · exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.nicht_mono hwes) hzum
+    · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+
+/-- **Satz (bestimmt bleibt bestimmt):** Steht `ersetzbarW a` schon bei offenen Wertungen fest (`ja` oder
+    `nein`), so bleibt das Ergebnis bei jeder Verfeinerung `a'` gleich. -/
+theorem ersetzbarW_bestimmt_bleibt {a a' : Aenderung} (hv : a.Verfeinert a') (hb : ersetzbarW a ≠ .offen) :
+    ersetzbarW a' = ersetzbarW a :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (ersetzbarW_mono hv) hb).symm
+
+/-- **Satz (bestimmt bleibt bestimmt, `zumutbar`):** Steht die Ersetzbarkeit schon bei offener Wertung `zumutbar` fest (`ja` oder `nein`), so
     bleibt es bei jeder Entscheidung der Wertung dabei. Die Wertung muss dann nicht entschieden werden. -/
 theorem ersetzbarW_bleibt (a : Aenderung) (w : Grundlagen.Wertung.Wertung) (h : a.zumutbar = .offen)
-    (hb : ersetzbarW a ≠ .offen) : ersetzbarW { a with zumutbar := w } = ersetzbarW a := by
-  have hm : Grundlagen.Wertung.Wertung.Verfeinert (ersetzbarW a) (ersetzbarW { a with zumutbar := w }) := by
-    unfold ersetzbarW
-    apply Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
-    unfold z3Wertung
-    simp only [h]
-    split
-    · split
-      · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
-      · exact Grundlagen.Wertung.Wertung.offen_verfeinert _
-    · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
-  exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hm hb).symm
+    (hb : ersetzbarW a ≠ .offen) : ersetzbarW { a with zumutbar := w } = ersetzbarW a :=
+  ersetzbarW_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      by rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ hb
 
 /-- Brauchen die anderen Wohnungseigentümer zuzustimmen? -/
 inductive Zustimmung where
@@ -271,81 +328,181 @@ inductive Zustimmung where
   | erforderlichErsetzbar
   /-- Die Zustimmung aller anderen ist nötig, und eine Verweigerung ist nicht ausgeschlossen. -/
   | erforderlichVerweigerbar
-  /-- Die Zustimmung aller anderen ist nötig; ob sie ersetzbar ist, hängt an der nicht entschiedenen Wertung `zumutbar` (AP 177):
-      Z 1 und Z 2 stehen fest, Z 3 ist offen. -/
+  /-- Die Zustimmung aller anderen ist nötig (`beeintraechtigungMoeglich = ja`), keine Voraussetzung der
+      Z 1 bis Z 3 ist verneint, aber mindestens eine Wertung (`keineSchaedigung`, `wesentlichUndDauernd`
+      oder `zumutbar` bei fremden Objekten) ist `offen` (AP 177). -/
   | erforderlichErsetzungOffen
+  /-- Ob eine Beeinträchtigung schutzwürdiger Interessen möglich ist (`beeintraechtigungMoeglich`, Abs 2
+      Satz 2), ist nicht entschieden (`offen`); damit steht nicht fest, ob eine Zustimmung überhaupt nötig
+      ist (AP 177). -/
+  | erforderlichkeitOffen
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 2 Satz 2 und 3. Bei offener Wertung `zumutbar` (und sonst erfüllten Voraussetzungen) `erforderlichErsetzungOffen`. -/
+/-- § 16 Abs 2 Satz 2 und 3. Bei `beeintraechtigungMoeglich = offen` liefert die Prüfung
+    `Zustimmung.erforderlichkeitOffen`; bei `ja` und offenem `ersetzbarW` liefert sie
+    `erforderlichErsetzungOffen`. -/
 def zustimmung (a : Aenderung) : Zustimmung :=
-  if !a.beeintraechtigungMoeglich then .nichtErforderlich
-  else match ersetzbarW a with
+  match a.beeintraechtigungMoeglich with
+  | .nein => .nichtErforderlich
+  | .offen => .erforderlichkeitOffen
+  | .ja => match ersetzbarW a with
     | .ja => .erforderlichErsetzbar
     | .nein => .erforderlichVerweigerbar
     | .offen => .erforderlichErsetzungOffen
 
+/-- **Satz (bestimmt bleibt bestimmt, `zustimmung`):** Ist `zustimmung a` weder
+    `Zustimmung.erforderlichkeitOffen` noch `erforderlichErsetzungOffen`, so bleibt der Ausgang bei jeder
+    Verfeinerung `a'` gleich. -/
+theorem zustimmung_bestimmt_bleibt {a a' : Aenderung} (hv : a.Verfeinert a')
+    (h1 : zustimmung a ≠ .erforderlichkeitOffen) (h2 : zustimmung a ≠ .erforderlichErsetzungOffen) :
+    zustimmung a' = zustimmung a := by
+  have hm := ersetzbarW_mono hv
+  rcases hv with ⟨_, _, _, _, _, _, hbm, _, _, _⟩
+  cases hbm0 : a.beeintraechtigungMoeglich with
+  | offen =>
+    exfalso; apply h1; simp [zustimmung, hbm0]
+  | nein =>
+    have hbm' : a'.beeintraechtigungMoeglich = .nein :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    simp [zustimmung, hbm0, hbm']
+  | ja =>
+    have hbm' : a'.beeintraechtigungMoeglich = .ja :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    cases he : ersetzbarW a with
+    | offen =>
+      exfalso; apply h2; simp [zustimmung, hbm0, he]
+    | ja =>
+      have he' : ersetzbarW a' = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he] using hm) (by decide)).symm
+      simp [zustimmung, hbm0, hbm', he, he']
+    | nein =>
+      have he' : ersetzbarW a' = .nein :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he] using hm) (by decide)).symm
+      simp [zustimmung, hbm0, hbm', he, he']
+
 /-- Eine Ladestation für ein Elektrofahrzeug an einem Abstellplatz, die allgemeine Teile (Leitung durch
-    die Garage) in Anspruch nimmt, schädigt nichts: Wenn sie zum Langsamladen ist, ist die Zustimmung
-    ersetzbar. Ist sie zum Schnellladen und weder üblich noch wichtig, nicht. -/
+    die Garage) in Anspruch nimmt, schädigt nichts (`keineSchaedigung := ja`), eine Beeinträchtigung
+    schutzwürdiger Interessen ist möglich (`beeintraechtigungMoeglich := ja`): Wenn sie zum Langsamladen
+    ist, ist die Zustimmung ersetzbar. Ist sie zum Schnellladen und weder üblich noch wichtig, nicht (auch
+    bei offener Schädigungswertung). Ist keine Beeinträchtigung möglich (`beeintraechtigungMoeglich := nein`),
+    bedarf die Änderung keiner Zustimmung. -/
 theorem wallbox_ersetzbar :
-    zustimmung { art := .ladestation true, allgemeineTeile := true } = .erforderlichErsetzbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true } = .erforderlichVerweigerbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := true }
-      = .erforderlichErsetzbar ∧
-    zustimmung { art := .sonstige, beeintraechtigungMoeglich := false } = .nichtErforderlich := by decide
+    zustimmung { art := .ladestation true, allgemeineTeile := true,
+                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichErsetzbar ∧
+    zustimmung { art := .ladestation false, allgemeineTeile := true,
+                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichVerweigerbar ∧
+    zustimmung { art := .ladestation false, allgemeineTeile := true,
+                 beeintraechtigungMoeglich := .ja } = .erforderlichVerweigerbar ∧
+    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := true,
+                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichErsetzbar ∧
+    zustimmung { art := .sonstige, beeintraechtigungMoeglich := .nein } = .nichtErforderlich := by decide
 
-/-- **Beispiel (offene Wertung, AP 177):** Eine Änderung nimmt Wohnungseigentumsobjekte anderer in Anspruch (Z 3), beeinträchtigt nicht
-    wesentlich und dauernd, schädigt nichts. Die Zumutbarkeit ist die Wertung: `ja` ergibt „ersetzbar“, `nein` „verweigerbar“, bleibt
-    sie `offen`, ergibt sich `erforderlichErsetzungOffen` (und `ersetzbarW` ist `offen`). -/
+/-- **Beispiel (offene Wertungen, AP 177):** Ohne Angabe der Wertungen (`{ art := .sonstige }`) bleibt
+    `zustimmung` bei `Zustimmung.erforderlichkeitOffen` und `ersetzbarW` bei `offen`. Bei entschiedener
+    Erforderlichkeit (`beeintraechtigungMoeglich := ja`) und offener Schädigungswertung (`keineSchaedigung := offen`)
+    ist das Ergebnis `erforderlichErsetzungOffen`. Bei fremden Objekten ohne wesentliche und dauernde
+    Beeinträchtigung (`wesentlichUndDauernd := nein`) und ohne Schädigung (`keineSchaedigung := ja`)
+    entscheidet `zumutbar`; bleibt `wesentlichUndDauernd` offen, ergibt `zumutbar := ja` noch
+    `erforderlichErsetzungOffen`, `zumutbar := nein` dagegen schon `erforderlichVerweigerbar`. -/
 theorem zumutbar_offen_beispiel :
-    let a : Aenderung := { art := .sonstige, fremdeObjekte := true }
-    zustimmung { a with zumutbar := .ja } = .erforderlichErsetzbar ∧
-    zustimmung { a with zumutbar := .nein } = .erforderlichVerweigerbar ∧
-    zustimmung a = .erforderlichErsetzungOffen ∧ ersetzbarW a = .offen := by decide
+    let a0 : Aenderung := { art := .sonstige }
+    let a1 : Aenderung := { art := .sonstige, beeintraechtigungMoeglich := .ja }
+    let a2 : Aenderung := { art := .sonstige, beeintraechtigungMoeglich := .ja,
+                            keineSchaedigung := .ja, fremdeObjekte := true,
+                            wesentlichUndDauernd := .nein }
+    zustimmung a0 = .erforderlichkeitOffen ∧ ersetzbarW a0 = .offen ∧
+    zustimmung a1 = .erforderlichErsetzungOffen ∧ ersetzbarW a1 = .offen ∧
+    zustimmung { a2 with zumutbar := .ja } = .erforderlichErsetzbar ∧
+    zustimmung { a2 with zumutbar := .nein } = .erforderlichVerweigerbar ∧
+    zustimmung a2 = .erforderlichErsetzungOffen ∧ ersetzbarW a2 = .offen ∧
+    zustimmung { a2 with wesentlichUndDauernd := .offen, zumutbar := .ja } = .erforderlichErsetzungOffen ∧
+    zustimmung { a2 with wesentlichUndDauernd := .offen, zumutbar := .nein } = .erforderlichVerweigerbar := by decide
 
-/-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Beeinträchtigt die Änderung das Wohnungseigentum des Betroffenen
-    wesentlich und dauernd (Z 3) oder schädigt sie (Z 1), ist die Zustimmung nicht ersetzbar, gleich wie die Zumutbarkeit ausfällt:
-    Bei offener Wertung steht das Ergebnis `nein` schon fest und bleibt bei jeder Entscheidung (`ersetzbarW_bleibt`). -/
+/-- **Beispiel (was bei offenen Wertungen feststeht, `nein`-Zweig, AP 177):** Beeinträchtigt die Änderung das
+    Wohnungseigentum des Betroffenen wesentlich und dauernd (Z 3: `wesentlichUndDauernd := ja`) oder
+    schädigt sie (Z 1: `keineSchaedigung := nein`) oder fehlt bei allgemeinen Teilen Z 2, ist die
+    Zustimmung nicht ersetzbar (`nein`), gleich wie die übrigen offenen Wertungen (`keineSchaedigung`,
+    `wesentlichUndDauernd` beziehungsweise `zumutbar`) ausfallen (`ersetzbarW_bestimmt_bleibt`). -/
 theorem zumutbar_offen_bleibt_nein :
-    let a : Aenderung := { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true }
-    ersetzbarW a = .nein ∧ ersetzbarW { a with zumutbar := .ja } = .nein ∧ ersetzbarW { a with zumutbar := .nein } = .nein ∧
+    let a : Aenderung := { art := .sonstige, beeintraechtigungMoeglich := .ja,
+                           fremdeObjekte := true, wesentlichUndDauernd := .ja }
+    ersetzbarW a = .nein ∧
+    ersetzbarW { a with keineSchaedigung := .ja, zumutbar := .ja } = .nein ∧
+    ersetzbarW { a with keineSchaedigung := .nein, zumutbar := .nein } = .nein ∧
     zustimmung a = .erforderlichVerweigerbar ∧
-    ersetzbarW { a with keineSchaedigung := false, wesentlichUndDauernd := false } = .nein := by decide
+    ersetzbarW { art := .sonstige, keineSchaedigung := .nein } = .nein ∧
+    ersetzbarW { art := .sonstige, allgemeineTeile := true } = .nein := by decide
 
-/-- **Beispiel (was bei offener Wertung feststeht, `ja`-Zweig, AP 177):** Betrifft die Änderung keine fremden Objekte (und schädigt sie nicht),
-    ist die Zustimmung ersetzbar, gleich wie die Wertung `zumutbar` ausfällt; sie zählt nur bei fremden Objekten (Z 3). Bei offener Wertung
-    steht das Ergebnis `ja` schon fest und bleibt bei jeder Entscheidung (`ersetzbarW_bleibt`). -/
+/-- **Beispiel (was bei offener Wertung feststeht, `ja`-Zweig, AP 177):** Betrifft die Änderung keine fremden
+    Objekte und schädigt sie nicht (`keineSchaedigung := ja`), ist die Zustimmung ersetzbar, gleich wie die
+    Wertungen `wesentlichUndDauernd` und `zumutbar` ausfallen; sie zählen nur bei fremden Objekten (Z 3).
+    Bei offener Wertung `zumutbar` steht das Ergebnis `ja` schon fest und bleibt bei jeder Entscheidung
+    (`ersetzbarW_bleibt`). -/
 theorem zumutbar_offen_bleibt_ja :
-    let a : Aenderung := { art := .sonstige }
+    let a : Aenderung := { art := .sonstige, beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
     ersetzbarW a = .ja ∧ ersetzbarW { a with zumutbar := .ja } = .ja ∧ ersetzbarW { a with zumutbar := .nein } = .ja ∧
+    ersetzbarW { a with wesentlichUndDauernd := .ja } = .ja ∧
     zustimmung a = .erforderlichErsetzbar := by decide
 
-/-- `ersetzbarW_bleibt` auf das Beispiel angewendet (Nicht-Leerheit der Annahmen: offene Wertung, Ergebnis nicht offen). -/
-example : ersetzbarW { art := .sonstige, zumutbar := .nein } = ersetzbarW { art := .sonstige } :=
-  ersetzbarW_bleibt { art := .sonstige } .nein rfl (by decide)
+/-- `ersetzbarW_bleibt`, `ersetzbarW_bestimmt_bleibt` und `zustimmung_bestimmt_bleibt` auf konkrete
+    Beispiele angewendet (Nicht-Leerheit der Annahmen: offene Wertung wird echt verfeinert, Ergebnis steht
+    schon fest). -/
+example : ersetzbarW { art := .sonstige, keineSchaedigung := .ja, zumutbar := .nein } =
+    ersetzbarW { art := .sonstige, keineSchaedigung := .ja } :=
+  ersetzbarW_bleibt { art := .sonstige, keineSchaedigung := .ja } .nein rfl (by decide)
 
-example : ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .ja } =
-    ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .offen } :=
-  ersetzbarW_bleibt { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .offen } .ja rfl
+example : ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := .ja,
+                       keineSchaedigung := .ja, zumutbar := .ja } =
+    ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := .ja } :=
+  ersetzbarW_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
     (by decide)
 
-/-- Die steckerfertige Balkon-PV nimmt allgemeine Teile in Anspruch (Balkon, Außenwand): Die Zustimmung
-    ist trotzdem ersetzbar, weil sie eine Photovoltaikanlage am Balkon ist (Abs 2 Z 2). -/
+example : zustimmung { art := .sonstige, beeintraechtigungMoeglich := .nein, keineSchaedigung := .nein } =
+    zustimmung { art := .sonstige, beeintraechtigungMoeglich := .nein } :=
+  zustimmung_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+    (by decide) (by decide)
+
+example : zustimmung { art := .ladestation false, allgemeineTeile := true,
+                       beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } =
+    zustimmung { art := .ladestation false, allgemeineTeile := true, beeintraechtigungMoeglich := .ja } :=
+  zustimmung_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+    (by decide) (by decide)
+
+/-- Die steckerfertige Balkon-PV nimmt allgemeine Teile in Anspruch (Balkon, Außenwand): Bei angenommener
+    Beeinträchtigungsmöglichkeit (`beeintraechtigungMoeglich := ja`) und keiner Schädigung
+    (`keineSchaedigung := ja`) ist die Zustimmung trotzdem ersetzbar, weil sie eine Photovoltaikanlage am
+    Balkon ist (Abs 2 Z 2). -/
 theorem pv_steckerfertig_ersetzbar :
-    zustimmung { art := .pvSteckerfertig, allgemeineTeile := true } = .erforderlichErsetzbar := by decide
+    zustimmung { art := .pvSteckerfertig, allgemeineTeile := true,
+                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichErsetzbar := by decide
 
 /-- Die „jedenfalls“-Änderungen bringen nur den Vorteil bei Z 2: Eine Schädigung (Z 1) hebt die
     Ersetzbarkeit trotzdem auf. -/
-theorem schaedigung_blockiert_immer (a : Aenderung) (h : a.keineSchaedigung = false) :
+theorem schaedigung_blockiert_immer (a : Aenderung) (h : a.keineSchaedigung = .nein) :
     ersetzbarW a = .nein := by
-  simp [ersetzbarW, h, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  simp [ersetzbarW, h, Grundlagen.Wertung.Wertung.und]
 
-/-- Langsamladen ist, wenn nichts schädigt und keine fremden Objekte betroffen sind, immer ersetzbar:
-    Übung oder wichtiges Interesse brauchen die Ladestation nicht. -/
+/-- Langsamladen ist, wenn nichts schädigt (`keineSchaedigung = ja`) und keine fremden Objekte betroffen
+    sind, immer ersetzbar: Übung oder wichtiges Interesse brauchen die Ladestation nicht. -/
 theorem langsamladen_immer_ersetzbar (a : Aenderung) (hart : a.art = .ladestation true)
-    (hs : a.keineSchaedigung = true) (hf : a.fremdeObjekte = false) : ersetzbarW a = .ja := by
-  simp [ersetzbarW, z3Wertung, hart, hs, hf, jedenfallsNichtVerweigerbar, Grundlagen.Wertung.Wertung.und,
-    Grundlagen.Wertung.Wertung.ofBool]
+    (hs : a.keineSchaedigung = .ja) (hf : a.fremdeObjekte = false) : ersetzbarW a = .ja := by
+  simp [ersetzbarW, z2Wertung, z3Wertung, hart, hs, hf, jedenfallsNichtVerweigerbar,
+    Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Mehrkosten für die Erhaltung allgemeiner Teile trägt der Änderer nur, wenn die Änderung allgemeine
     Teile in Anspruch nimmt (Abs 6); die Mehrkosten sind Cent. -/
@@ -360,24 +517,38 @@ theorem mehrkosten_nur_bei_allgemeinen_teilen (m : Nat) :
 
 /-! ## Zustimmungsfiktion (Abs 5) -/
 
-/-- Die Verständigung eines anderen Wohnungseigentümers. -/
+/-- Die Verständigung eines anderen Wohnungseigentümers. Die Wertung `beschreibungKlar` („klar und
+    verständlich beschrieben“, Abs 5 Satz 2) ist seit AP 177 eine `Wertung` mit Voreinstellung `offen`
+    (früher `Bool := true`). Die Verfahrenstatsachen `uebersandt` und `rechtsfolgenGenannt` haben
+    Voreinstellung `true` (ohne gegenteilige Angabe in Richtung `zustimmungFingiert`). -/
 structure Verstaendigung where
   /-- Durch Übersendung auf die in § 24 Abs 5 bestimmte Weise (an die Anschrift seines Objekts oder die
-      bekannt gegebene Zustellanschrift). -/
+      bekannt gegebene Zustellanschrift; Voreinstellung `true`, wirkt in Richtung `zustimmungFingiert`). -/
   uebersandt : Bool := true
-  /-- Die geplante Änderung ist klar und verständlich beschrieben. -/
-  beschreibungKlar : Bool := true
-  /-- Die Rechtsfolgen des Unterbleibens eines Widerspruchs sind genannt. -/
+  /-- Die geplante Änderung ist klar und verständlich beschrieben (Wertung; Voreinstellung `offen`, nicht
+      entschieden). -/
+  beschreibungKlar : Grundlagen.Wertung.Wertung := .offen
+  /-- Die Rechtsfolgen des Unterbleibens eines Widerspruchs sind genannt (Voreinstellung `true`, wirkt in
+      Richtung `zustimmungFingiert`). -/
   rechtsfolgenGenannt : Bool := true
   /-- Tag des Zugangs. -/
   zugang : Tag
   deriving DecidableEq, Repr
 
+/-- Verfeinerung einer `Verstaendigung`: Übersendung, Rechtsfolgenhinweis und Zugang stimmen überein, und
+    `beschreibungKlar` wird im Sinn von `Grundlagen.Wertung.Wertung.Verfeinert` verfeinert. -/
+def Verstaendigung.Verfeinert (v v' : Verstaendigung) : Prop :=
+  v.uebersandt = v'.uebersandt ∧
+  v.rechtsfolgenGenannt = v'.rechtsfolgenGenannt ∧
+  v.zugang = v'.zugang ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.beschreibungKlar v'.beschreibungKlar
+
 /-- Ein Widerspruch. -/
 structure Widerspruch where
   /-- Tag der Übermittlung an den Änderungswilligen. -/
   tag : Tag
-  /-- Auf Papier oder in dauerhaft speicherbarer elektronischer Form übermittelt. -/
+  /-- Auf Papier oder in dauerhaft speicherbarer elektronischer Form übermittelt (konservative
+      Voreinstellung `true` gegen `zustimmungFingiert`). -/
   formgerecht : Bool := true
   deriving DecidableEq, Repr
 
@@ -388,6 +559,12 @@ inductive Fiktion where
   /-- Die Verständigung genügt nicht (nicht übersandt, nicht klar beschrieben oder ohne Hinweis auf
       die Rechtsfolgen): die Frist beginnt nicht. -/
   | verstaendigungMangelhaft
+  /-- Die Änderung ist fiktionsfähig, die Verständigung wurde übersandt und nennt die Rechtsfolgen, aber
+      ob die Beschreibung „klar und verständlich“ ist (`beschreibungKlar`), ist `offen` (AP 177): weder
+      Mangel noch Fiktion steht fest. Die Prüfreihenfolge von `fiktion` meldet diesen Ausgang auch bei einem
+      rechtzeitigen, formgerechten Widerspruch (dann steht „keine Fiktion“ in beiden Verfeinerungen fest);
+      auf `zustimmungGiltW` und `ausgang` hat das keine Wirkung (dort `nein`). -/
+  | verstaendigungOffen
   /-- Ein rechtzeitiger, formgerechter Widerspruch liegt vor. -/
   | widersprochen
   /-- Die Frist von zwei Monaten läuft noch. -/
@@ -398,10 +575,12 @@ inductive Fiktion where
 
 /-- § 16 Abs 5 Satz 1 bis 3: `heute` ist der Tag der Beurteilung (nicht vor dem Zugang; für `heute` vor
     `v.zugang` meldet das Modell ebenfalls `.fristLaeuft`). Ein verspäteter oder formloser Widerspruch
-    zählt nicht. -/
+    zählt nicht. Sichere Mängel (`!uebersandt`, `!rechtsfolgenGenannt`, `beschreibungKlar = nein`) greifen
+    vor dem Offen-Ausgang `verstaendigungOffen`. -/
 def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag) : Fiktion :=
   if !fiktionsfaehig art then .nichtAnwendbar
-  else if !(v.uebersandt && v.beschreibungKlar && v.rechtsfolgenGenannt) then .verstaendigungMangelhaft
+  else if !(v.uebersandt && v.rechtsfolgenGenannt) || v.beschreibungKlar = .nein then .verstaendigungMangelhaft
+  else if v.beschreibungKlar = .offen then .verstaendigungOffen
   else
     let wirksam := match w with
       | some w => w.formgerecht && innerhalb v.zugang w.tag 2
@@ -410,17 +589,36 @@ def fiktion (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : T
     else if heute.hoechstens (v.zugang.plusMonateRoh 2) then .fristLaeuft
     else .zustimmungFingiert
 
-/-- Die Verständigung kam am 10. Jänner 2027 an. -/
-def zugangJaenner : Verstaendigung := { zugang := ⟨2027, 1, 10⟩ }
+/-- **Satz (bestimmt bleibt bestimmt, `fiktion`):** Steht bei offener Wertung `beschreibungKlar` schon ein
+    bestimmtes Ergebnis fest (nicht `verstaendigungOffen`, also `nichtAnwendbar` oder
+    `verstaendigungMangelhaft`), so bleibt es bei jeder Entscheidung der Wertung dabei. -/
+theorem fiktion_bestimmt_bleibt (art : Art) (v : Verstaendigung) (w : Option Widerspruch) (heute : Tag)
+    (b : Grundlagen.Wertung.Wertung) (h : v.beschreibungKlar = .offen)
+    (hb : fiktion art v w heute ≠ .verstaendigungOffen) :
+    fiktion art { v with beschreibungKlar := b } w heute = fiktion art v w heute := by
+  unfold fiktion at hb ⊢
+  by_cases hf : fiktionsfaehig art = true
+  · by_cases hu : (v.uebersandt && v.rechtsfolgenGenannt) = true
+    · exfalso; apply hb; simp [hf, hu, h]
+    · simp [hf, hu]
+  · simp [hf]
 
-/-- Wallbox (Langsamladen) und Verständigung am 10. Jänner 2027: Ohne Widerspruch läuft die Frist bis
-    zum 10. März 2027; danach gilt die Zustimmung als erteilt. Ein Widerspruch am 9. März ist
-    rechtzeitig (der verspätete am 11. März steht in `widerspruch_zu_spaet`). -/
+/-- Die Verständigung kam am 10. Jänner 2027 an. Übersendung (`uebersandt := true`) und Rechtsfolgenhinweis
+    (`rechtsfolgenGenannt := true`) folgen den Voreinstellungen (wirken in Richtung `zustimmungFingiert`);
+    angenommen (Wertung): die Änderung ist klar und verständlich beschrieben (`beschreibungKlar := ja`). -/
+def zugangJaenner : Verstaendigung := { zugang := ⟨2027, 1, 10⟩, beschreibungKlar := .ja }
+
+/-- Wallbox (Langsamladen) und Verständigung am 10. Jänner 2027 (klar beschrieben, `beschreibungKlar := ja`):
+    Ohne Widerspruch läuft die Frist bis zum 10. März 2027; danach gilt die Zustimmung als erteilt. Ein
+    Widerspruch am 9. März ist rechtzeitig (der verspätete am 11. März steht in `widerspruch_zu_spaet`).
+    Bleibt `beschreibungKlar` offen, liefert `fiktion` `verstaendigungOffen`, nie `zustimmungFingiert`. -/
 theorem wallbox_fiktion :
     fiktion (.ladestation true) zugangJaenner none ⟨2027, 3, 10⟩ = .fristLaeuft ∧
     fiktion (.ladestation true) zugangJaenner none ⟨2027, 3, 11⟩ = .zustimmungFingiert ∧
     fiktion (.ladestation true) zugangJaenner (some { tag := ⟨2027, 3, 9⟩ }) ⟨2027, 3, 11⟩
-      = .widersprochen := by decide
+      = .widersprochen ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩ } none ⟨2027, 3, 11⟩
+      = .verstaendigungOffen := by decide
 
 /-- Ein Widerspruch nach Ablauf der zwei Monate oder ohne Papier oder dauerhaft speicherbare Form
     hindert die Fiktion nicht. -/
@@ -431,18 +629,35 @@ theorem widerspruch_zu_spaet :
       ⟨2027, 3, 12⟩ = .zustimmungFingiert := by decide
 
 /-- Ohne ordnungsgemäße Verständigung läuft keine Frist: Fehlt der Hinweis auf die Rechtsfolgen oder
-    die Übersendung, gilt auch nach Jahren nichts. -/
+    die Übersendung (auch bei offener Klarheit der Beschreibung) oder ist die Beschreibung nicht klar
+    (`beschreibungKlar := nein`), gilt auch nach Jahren nichts. -/
 theorem verstaendigung_mangel :
-    fiktion (.ladestation true) { zugangJaenner with rechtsfolgenGenannt := false } none ⟨2030, 1, 1⟩
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, rechtsfolgenGenannt := false } none ⟨2030, 1, 1⟩
       = .verstaendigungMangelhaft ∧
-    fiktion (.ladestation true) { zugangJaenner with uebersandt := false } none ⟨2030, 1, 1⟩
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false } none ⟨2030, 1, 1⟩
       = .verstaendigungMangelhaft ∧
-    fiktion (.ladestation true) { zugangJaenner with beschreibungKlar := false } none ⟨2030, 1, 1⟩
+    fiktion (.ladestation true) { zugangJaenner with beschreibungKlar := .nein } none ⟨2030, 1, 1⟩
       = .verstaendigungMangelhaft := by decide
 
-/-- Schnellladen und alle anderen Änderungen haben keine Fiktion. -/
+/-- Nicht-Leerheit von `fiktion_bestimmt_bleibt`: Fehlt die Übersendung, bleibt es auch bei `beschreibungKlar := ja`
+    bei `verstaendigungMangelhaft`; beim Schnellladen bleibt `nichtAnwendbar`. -/
+example :
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false, beschreibungKlar := .ja }
+      none ⟨2030, 1, 1⟩ =
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false } none ⟨2030, 1, 1⟩ :=
+  fiktion_bestimmt_bleibt (.ladestation true) { zugang := ⟨2027, 1, 10⟩, uebersandt := false }
+    none ⟨2030, 1, 1⟩ .ja rfl (by decide)
+
+example :
+    fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩, beschreibungKlar := .ja } none ⟨2030, 1, 1⟩ =
+    fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩ } none ⟨2030, 1, 1⟩ :=
+  fiktion_bestimmt_bleibt (.ladestation false) { zugang := ⟨2027, 1, 10⟩ }
+    none ⟨2030, 1, 1⟩ .ja rfl (by decide)
+
+/-- Schnellladen und alle anderen Änderungen haben keine Fiktion (auch bei offener Beschreibungsklarheit). -/
 theorem schnellladen_keine_fiktion :
     fiktion (.ladestation false) zugangJaenner none ⟨2030, 1, 1⟩ = .nichtAnwendbar ∧
+    fiktion (.ladestation false) { zugang := ⟨2027, 1, 10⟩ } none ⟨2030, 1, 1⟩ = .nichtAnwendbar ∧
     fiktion .sonstige zugangJaenner none ⟨2030, 1, 1⟩ = .nichtAnwendbar := by decide
 
 /-- Wer rechtzeitig und formgerecht widerspricht, dessen Zustimmung gilt nie als erteilt, wann auch
@@ -452,7 +667,9 @@ theorem widerspruch_verhindert_fiktion (art : Art) (v : Verstaendigung) (w : Wid
     fiktion art v (some w) heute ≠ .zustimmungFingiert := by
   unfold fiktion
   simp only [hw, hz, Bool.and_self]
-  split <;> (try split) <;> simp
+  split <;> try simp
+  split <;> try simp
+  split <;> simp
 
 /-- Eine Fiktion tritt nie ein, solange die Frist läuft: Wer vor dem Ablauf fragt, bekommt nie
     „Zustimmung gilt“. -/
@@ -461,6 +678,7 @@ theorem fiktion_nie_vor_fristablauf (art : Art) (v : Verstaendigung) (w : Option
     fiktion art v w heute ≠ .zustimmungFingiert := by
   unfold fiktion
   simp only [h]
+  split <;> try simp
   split <;> try simp
   split <;> try simp
   split <;> (try split) <;> simp
@@ -475,14 +693,93 @@ inductive Reaktion where
   | widerspruch
   deriving DecidableEq, Repr
 
-/-- Die Zustimmung eines Wohnungseigentümers gilt: ausdrücklich oder durch Fiktion. Ein Widerspruch
-    zählt als Verweigerung. Das gilt nur für die Zustimmung als solche, nicht dafür, dass ein
-    wesentlich und dauernd Beeinträchtigter dulden müsste (Abs 5 letzter Satz). -/
-def zustimmungGilt (art : Art) (v : Verstaendigung) (r : Reaktion) (heute : Tag) : Bool :=
+/-- Die Zustimmung eines Wohnungseigentümers als `Wertung`: ausdrücklich (`ja`), Widerspruch (`nein`),
+    oder beim Schweigen nach `fiktion` (`zustimmungFingiert` ergibt `ja`; `verstaendigungOffen` ergibt vor
+    Ablauf der Frist `nein`, weil die Zustimmung dann bei keiner Entscheidung von `beschreibungKlar`
+    fingiert sein kann, und erst nach Ablauf der Frist `offen`; sonst `nein`). Das gilt nur für die
+    Zustimmung als solche, nicht dafür, dass ein wesentlich und dauernd Beeinträchtigter dulden müsste
+    (Abs 5 letzter Satz). -/
+def zustimmungGiltW (art : Art) (v : Verstaendigung) (r : Reaktion) (heute : Tag) :
+    Grundlagen.Wertung.Wertung :=
   match r with
-  | .zugestimmt => true
-  | .widerspruch => false
-  | .still => fiktion art v none heute = .zustimmungFingiert
+  | .zugestimmt => .ja
+  | .widerspruch => .nein
+  | .still =>
+    match fiktion art v none heute with
+    | .zustimmungFingiert => .ja
+    | .verstaendigungOffen =>
+      if heute.hoechstens (v.zugang.plusMonateRoh 2) then .nein else .offen
+    | _ => .nein
+
+/-- **Satz (Monotonie von `zustimmungGiltW`):** Verfeinert `v'` die offene Wertung `beschreibungKlar` von
+    `v`, so verfeinert `zustimmungGiltW art v' r heute` das Ergebnis `zustimmungGiltW art v r heute`. -/
+theorem zustimmungGiltW_mono (art : Art) {v v' : Verstaendigung} (r : Reaktion) (heute : Tag)
+    (hv : v.Verfeinert v') :
+    Grundlagen.Wertung.Wertung.Verfeinert (zustimmungGiltW art v r heute)
+      (zustimmungGiltW art v' r heute) := by
+  rcases hv with ⟨hu, hr, hz, hbk⟩
+  cases r with
+  | zugestimmt => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  | widerspruch => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  | still =>
+    unfold zustimmungGiltW fiktion
+    simp only [hu, hr, hz]
+    by_cases hf : fiktionsfaehig art = true
+    · by_cases hok : (v'.uebersandt && v'.rechtsfolgenGenannt) = true
+      · cases hb : v.beschreibungKlar with
+        | nein =>
+          have hb' : v'.beschreibungKlar = .nein :=
+            (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hb] using hbk) (by decide)).symm
+          simp [hf, hok, hb', Grundlagen.Wertung.Wertung.verfeinert_refl]
+        | ja =>
+          have hb' : v'.beschreibungKlar = .ja :=
+            (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hb] using hbk) (by decide)).symm
+          simp [hf, hok, hb', Grundlagen.Wertung.Wertung.verfeinert_refl]
+        | offen =>
+          by_cases hfr : heute.hoechstens (v'.zugang.plusMonateRoh 2) = true
+          · cases v'.beschreibungKlar <;>
+              simp [hf, hok, hfr, Grundlagen.Wertung.Wertung.verfeinert_refl]
+          · simp [hf, hok, hfr, Grundlagen.Wertung.Wertung.offen_verfeinert]
+      · simp [hf, hok, Grundlagen.Wertung.Wertung.verfeinert_refl]
+    · simp [hf, Grundlagen.Wertung.Wertung.verfeinert_refl]
+
+/-- Punktweise Verfeinerung einer Liste von `(Verstaendigung, Reaktion)`-Paaren: gleiche Länge, gleiche
+    Reaktionen und jede Verständigung wird im Sinn von `Verstaendigung.Verfeinert` verfeinert. -/
+inductive ReaktionenVerfeinert :
+    List (Verstaendigung × Reaktion) → List (Verstaendigung × Reaktion) → Prop where
+  | nil : ReaktionenVerfeinert [] []
+  | cons {v v' : Verstaendigung} {r : Reaktion} {ps ps' : List (Verstaendigung × Reaktion)} :
+      v.Verfeinert v' → ReaktionenVerfeinert ps ps' →
+      ReaktionenVerfeinert ((v, r) :: ps) ((v', r) :: ps')
+
+/-- Ob die Zustimmung aller anderen Wohnungseigentümer gilt (Kleene-„und“ über alle Miteigentümer): ein
+    einzelnes `nein` (Widerspruch oder fehlende Fiktion) ergibt `nein`, auch wenn bei anderen die
+    Verständigung offen ist. -/
+def alleZugestimmtW (art : Art) (andere : List (Verstaendigung × Reaktion)) (heute : Tag) :
+    Grundlagen.Wertung.Wertung :=
+  andere.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute)) .ja
+
+private theorem foldl_alleZugestimmtW_mono (art : Art) (heute : Tag) :
+    ∀ {andere andere' : List (Verstaendigung × Reaktion)} {acc acc' : Grundlagen.Wertung.Wertung},
+      Grundlagen.Wertung.Wertung.Verfeinert acc acc' →
+      ReaktionenVerfeinert andere andere' →
+      Grundlagen.Wertung.Wertung.Verfeinert
+        (andere.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute)) acc)
+        (andere'.foldl (fun a p => Grundlagen.Wertung.Wertung.und a (zustimmungGiltW art p.1 p.2 heute)) acc')
+  | [], [], _, _, hacc, .nil => hacc
+  | _, _, _, _, hacc, .cons hv hps => by
+    simp only [List.foldl]
+    exact foldl_alleZugestimmtW_mono art heute
+      (Grundlagen.Wertung.Wertung.und_mono hacc (zustimmungGiltW_mono art _ heute hv)) hps
+
+/-- **Satz (Monotonie von `alleZugestimmtW`):** Verfeinert jeder Eintrag von `andere'` die offene Wertung
+    `beschreibungKlar` des entsprechenden Eintrags von `andere`, so verfeinert `alleZugestimmtW` das
+    Ergebnis. -/
+theorem alleZugestimmtW_mono (art : Art) {andere andere' : List (Verstaendigung × Reaktion)} (heute : Tag)
+    (hl : ReaktionenVerfeinert andere andere') :
+    Grundlagen.Wertung.Wertung.Verfeinert (alleZugestimmtW art andere heute)
+      (alleZugestimmtW art andere' heute) :=
+  foldl_alleZugestimmtW_mono art heute (Grundlagen.Wertung.Wertung.verfeinert_refl _) hl
 
 /-- Wo steht die Änderung, wenn alle anderen Wohnungseigentümer verständigt wurden? -/
 inductive Ausgang where
@@ -495,59 +792,192 @@ inductive Ausgang where
   | gerichtlicheErsetzungMoeglich
   /-- Es fehlt Zustimmung, und das Gericht ersetzt sie nicht. -/
   | zustimmungFehlt
-  /-- Es fehlt Zustimmung; ob das Gericht sie ersetzen kann, hängt an der nicht entschiedenen Wertung `zumutbar` (AP 177). -/
+  /-- Ob überhaupt eine Zustimmung nötig ist (`beeintraechtigungMoeglich`), ist nicht entschieden (AP 177). -/
+  | erforderlichkeitOffen
+  /-- Eine Zustimmung ist nötig, kein Miteigentümer hat widersprochen oder sicher nicht zugestimmt, aber
+      bei mindestens einem Schweigenden ist `beschreibungKlar` nach Ablauf der Frist offen (AP 177). -/
+  | fiktionOffen
+  /-- Es fehlt Zustimmung; ob das Gericht sie ersetzen kann, hängt an mindestens einer nicht entschiedenen
+      Wertung (`keineSchaedigung`, `wesentlichUndDauernd` oder `zumutbar` bei fremden Objekten, AP 177). -/
   | ersetzungOffen
   deriving DecidableEq, Repr
 
 /-- Zusammenfassung aller anderen Wohnungseigentümer: Jeder hat eine Verständigung (`v`) und eine
     Reaktion. -/
 def ausgang (a : Aenderung) (andere : List (Verstaendigung × Reaktion)) (heute : Tag) : Ausgang :=
-  match zustimmung a with
-  | .nichtErforderlich => .ohneZustimmung
-  | _ =>
-    if andere.all (fun p => zustimmungGilt a.art p.1 p.2 heute) then .zugestimmt
-    else match ersetzbarW a with
+  match a.beeintraechtigungMoeglich with
+  | .nein => .ohneZustimmung
+  | .offen => .erforderlichkeitOffen
+  | .ja =>
+    match alleZugestimmtW a.art andere heute with
+    | .ja => .zugestimmt
+    | .offen => .fiktionOffen
+    | .nein =>
+      match ersetzbarW a with
       | .ja => .gerichtlicheErsetzungMoeglich
       | .nein => .zustimmungFehlt
       | .offen => .ersetzungOffen
 
-/-- Eine Wallbox ohne Schädigung mit zwei Nachbarn: Einer stimmt zu, der andere schweigt zwei Monate:
-    die Zustimmung aller gilt. Widerspricht der andere, bleibt der Weg zum Gericht. -/
+/-- **Satz (bestimmt bleibt bestimmt, `ausgang`):** Ist `ausgang a andere heute` keiner der drei
+    Offen-Ausgänge (`erforderlichkeitOffen`, `fiktionOffen`, `ersetzungOffen`), so bleibt der Ausgang bei
+    jeder Verfeinerung von `a` und der Verständigungen in `andere` gleich. -/
+theorem ausgang_bestimmt_bleibt {a a' : Aenderung} {andere andere' : List (Verstaendigung × Reaktion)}
+    {heute : Tag} (ha : a.Verfeinert a') (hl : ReaktionenVerfeinert andere andere')
+    (h1 : ausgang a andere heute ≠ .erforderlichkeitOffen)
+    (h2 : ausgang a andere heute ≠ .fiktionOffen)
+    (h3 : ausgang a andere heute ≠ .ersetzungOffen) :
+    ausgang a' andere' heute = ausgang a andere heute := by
+  have he := ersetzbarW_mono ha
+  have hart := ha.1
+  have hbm := ha.2.2.2.2.2.2.1
+  have haz := alleZugestimmtW_mono a.art heute hl
+  cases hbm0 : a.beeintraechtigungMoeglich with
+  | offen =>
+    exfalso; apply h1; simp [ausgang, hbm0]
+  | nein =>
+    have hbm' : a'.beeintraechtigungMoeglich = .nein :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    simp [ausgang, hbm0, hbm']
+  | ja =>
+    have hbm' : a'.beeintraechtigungMoeglich = .ja :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hbm0] using hbm) (by decide)).symm
+    cases haz0 : alleZugestimmtW a.art andere heute with
+    | offen =>
+      exfalso; apply h2; simp [ausgang, hbm0, haz0]
+    | ja =>
+      have haz' : alleZugestimmtW a'.art andere' heute = .ja := by
+        rw [← hart]
+        exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [haz0] using haz) (by decide)).symm
+      simp [ausgang, hbm0, hbm', haz0, haz']
+    | nein =>
+      have haz' : alleZugestimmtW a'.art andere' heute = .nein := by
+        rw [← hart]
+        exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [haz0] using haz) (by decide)).symm
+      cases he0 : ersetzbarW a with
+      | offen =>
+        exfalso; apply h3; simp [ausgang, hbm0, haz0, he0]
+      | ja =>
+        have he' : ersetzbarW a' = .ja :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he0] using he) (by decide)).symm
+        simp [ausgang, hbm0, hbm', haz0, haz', he0, he']
+      | nein =>
+        have he' : ersetzbarW a' = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [he0] using he) (by decide)).symm
+        simp [ausgang, hbm0, hbm', haz0, haz', he0, he']
+
+/-- Eine Wallbox ohne Schädigung (`keineSchaedigung := ja`, `beeintraechtigungMoeglich := ja`) mit zwei
+    Nachbarn (klar verständigt, `beschreibungKlar := ja`): Einer stimmt zu, der andere schweigt zwei Monate:
+    die Zustimmung aller gilt. Widerspricht der andere, bleibt der Weg zum Gericht. Bleibt `beschreibungKlar`
+    beim Schweigenden nach Ablauf der Frist offen, liefert `ausgang` `fiktionOffen`; vor Ablauf der Frist
+    (10. März 2027) steht die fehlende Fiktion dagegen schon fest (`gerichtlicheErsetzungMoeglich`, beziehungsweise
+    `zustimmungFehlt` bei `keineSchaedigung := nein`). -/
 theorem wallbox_ausgang :
-    ausgang { art := .ladestation true, allgemeineTeile := true }
-      [(zugangJaenner, .zugestimmt), (zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt ∧
-    ausgang { art := .ladestation true, allgemeineTeile := true }
-      [(zugangJaenner, .zugestimmt), (zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩
+    let wallbox : Aenderung := { art := .ladestation true, allgemeineTeile := true,
+                                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
+    ausgang wallbox [(zugangJaenner, .zugestimmt), (zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt ∧
+    ausgang wallbox [(zugangJaenner, .zugestimmt), (zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩
       = .gerichtlicheErsetzungMoeglich ∧
-    ausgang { art := .ladestation true, allgemeineTeile := true }
-      [(zugangJaenner, .zugestimmt), (zugangJaenner, .still)] ⟨2027, 3, 10⟩
+    ausgang wallbox [(zugangJaenner, .zugestimmt), (zugangJaenner, .still)] ⟨2027, 3, 10⟩
       = .gerichtlicheErsetzungMoeglich ∧
-    ausgang { art := .ladestation false, allgemeineTeile := true }
+    ausgang wallbox [(zugangJaenner, .zugestimmt), ({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 11⟩
+      = .fiktionOffen ∧
+    ausgang wallbox [(zugangJaenner, .zugestimmt), ({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩
+      = .gerichtlicheErsetzungMoeglich ∧
+    ausgang { wallbox with keineSchaedigung := .nein } [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩
+      = .zustimmungFehlt ∧
+    ausgang { art := .ladestation false, allgemeineTeile := true, beeintraechtigungMoeglich := .ja }
       [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
 
-/-- **Beispiel (AP 177):** Bei fremden Objekten und offener Zumutbarkeit fehlt einem Widerspruch gegenüber die Zustimmung, und ob das
-    Gericht sie ersetzt, ist offen (`ersetzungOffen`); mit `ja` wäre es `gerichtlicheErsetzungMoeglich`, mit `nein` `zustimmungFehlt`. -/
+/-- Nicht-Leerheit von `ausgang_bestimmt_bleibt`: Vor Ablauf der Zweimonatsfrist steht `zustimmungFehlt` bei
+    `keineSchaedigung := nein` auch bei offener `beschreibungKlar` fest und bleibt bei jeder Verfeinerung
+    gleich. -/
+example :
+    let a : Aenderung := { art := .ladestation true, allgemeineTeile := true,
+                           beeintraechtigungMoeglich := .ja, keineSchaedigung := .nein }
+    ausgang a [(zugangJaenner, .still)] ⟨2027, 3, 10⟩ =
+    ausgang a [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩ :=
+  ausgang_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+    (ReaktionenVerfeinert.cons
+      ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
+      ReaktionenVerfeinert.nil)
+    (by decide) (by decide) (by decide)
+
+/-- **Beispiel (AP 177):** Bei fremden Objekten, angenommener Beeinträchtigungsmöglichkeit, keiner Schädigung
+    und keiner wesentlichen und dauernden Beeinträchtigung (`wesentlichUndDauernd := nein`), aber offener
+    Zumutbarkeit fehlt einem Widerspruch gegenüber die Zustimmung, und ob das Gericht sie ersetzt, ist offen
+    (`ersetzungOffen`); mit `ja` wäre es `gerichtlicheErsetzungMoeglich`, mit `nein` `zustimmungFehlt`. Bleibt
+    `wesentlichUndDauernd` bei `zumutbar := ja` offen, bleibt es ebenfalls `ersetzungOffen`. Bleibt schon
+    `beeintraechtigungMoeglich` offen, ist der Ausgang `Ausgang.erforderlichkeitOffen`. -/
 theorem ausgang_zumutbar_offen :
-    let a : Aenderung := { art := .sonstige, fremdeObjekte := true }
+    let a : Aenderung := { art := .sonstige, beeintraechtigungMoeglich := .ja,
+                           keineSchaedigung := .ja, fremdeObjekte := true,
+                           wesentlichUndDauernd := .nein }
     ausgang a [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .ersetzungOffen ∧
     ausgang { a with zumutbar := .ja } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .gerichtlicheErsetzungMoeglich ∧
-    ausgang { a with zumutbar := .nein } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
+    ausgang { a with zumutbar := .nein } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt ∧
+    ausgang { a with wesentlichUndDauernd := .offen, zumutbar := .ja }
+      [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .ersetzungOffen ∧
+    ausgang { art := .sonstige } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .erforderlichkeitOffen := by decide
+
+private theorem foldl_und_nein (art : Art) (rest : List (Verstaendigung × Reaktion)) (heute : Tag) :
+    rest.foldl (fun acc p => Grundlagen.Wertung.Wertung.und acc (zustimmungGiltW art p.1 p.2 heute)) .nein = .nein := by
+  induction rest with
+  | nil => rfl
+  | cons _ xs ih =>
+    simp only [List.foldl, Grundlagen.Wertung.Wertung.und]
+    exact ih
 
 /-- Fehlt auch nur einer, der zustimmt, ist es nie `.zugestimmt`: Ein Widerspruch genügt, um die
-    Zustimmung aller zu verhindern (auch wenn das Gericht sie dann ersetzen kann). -/
+    Zustimmung aller zu verhindern (auch wenn bei anderen Nachbarn die Verständigung offen ist und auch
+    wenn das Gericht die Zustimmung dann ersetzen kann). -/
 theorem ein_widerspruch_genuegt (a : Aenderung) (v : Verstaendigung)
     (rest : List (Verstaendigung × Reaktion)) (heute : Tag) :
     ausgang a ((v, .widerspruch) :: rest) heute ≠ .zugestimmt := by
   unfold ausgang
-  split
-  · simp
-  · split
-    · rename_i h2
-      simp [zustimmungGilt] at h2
-    · split <;> simp
+  cases a.beeintraechtigungMoeglich with
+  | nein => simp
+  | offen => simp
+  | ja =>
+    have hw : alleZugestimmtW a.art ((v, .widerspruch) :: rest) heute = .nein := by
+      unfold alleZugestimmtW
+      simp only [List.foldl, zustimmungGiltW, Grundlagen.Wertung.Wertung.und]
+      exact foldl_und_nein a.art rest heute
+    rw [hw]
+    cases ersetzbarW a <;> simp
+
+/-- **Satz (vor Fristablauf bei Schädigung immer `zustimmungFehlt`, AP 177):** Ist Zustimmung nötig
+    (`beeintraechtigungMoeglich = ja`) und liegt eine Schädigung vor (`keineSchaedigung = nein`), so
+    liefert `ausgang` vor Ablauf der Zweimonatsfrist eines Schweigenden immer `zustimmungFehlt`, gleich wie
+    dessen Wertung `beschreibungKlar` steht (auch bei `offen`). -/
+theorem ausgang_vor_fristablauf_schaedigung (a : Aenderung) (v : Verstaendigung)
+    (rest : List (Verstaendigung × Reaktion)) (heute : Tag)
+    (hbm : a.beeintraechtigungMoeglich = .ja) (hks : a.keineSchaedigung = .nein)
+    (hfr : heute.hoechstens (v.zugang.plusMonateRoh 2) = true) :
+    ausgang a ((v, .still) :: rest) heute = .zustimmungFehlt := by
+  have hz : zustimmungGiltW a.art v .still heute = .nein := by
+    unfold zustimmungGiltW
+    have hnf : fiktion a.art v none heute ≠ .zustimmungFingiert :=
+      fiktion_nie_vor_fristablauf a.art v none heute hfr
+    cases hf : fiktion a.art v none heute with
+    | zustimmungFingiert => exact absurd hf hnf
+    | verstaendigungOffen => simp [hfr]
+    | _ => rfl
+  have haz : alleZugestimmtW a.art ((v, .still) :: rest) heute = .nein := by
+    unfold alleZugestimmtW
+    simp only [List.foldl, hz, Grundlagen.Wertung.Wertung.und]
+    exact foldl_und_nein a.art rest heute
+  have he : ersetzbarW a = .nein := schaedigung_blockiert_immer a hks
+  simp [ausgang, hbm, haz, he]
 
 /-- Wer wesentlich und dauernd beeinträchtigt wäre (Abs 5 letzter Satz), muss trotz Schweigens nicht
-    dulden. Das Modell gibt für diesen Fall `false` zurück (`darfOhneDuldung`). -/
+    dulden. Das Modell gibt für diesen Fall `false` zurück (`darfOhneDuldung`). Beide Parameter sind
+    `Bool` ohne Offen-Zustand; die Wertung `Aenderung.wesentlichUndDauernd` fließt hier nicht ein (die
+    dreiwertige Fassung ist `ausgang`). -/
 def darfOhneDuldung (fiktionGilt wesentlichUndDauernd : Bool) : Bool :=
   fiktionGilt && !wesentlichUndDauernd
 
