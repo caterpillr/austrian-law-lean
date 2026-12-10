@@ -36502,7 +36502,10 @@
         "AustrianLawLean/EAG/Marktpraemie.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
-      "notiz": "Berechnung der Marktprämie, Rückvergütung bei großen Anlagen (Abs 6 Lesart)"
+      "notiz": "Berechnung der Marktprämie, Rückvergütung bei großen Anlagen (Abs 6 Lesart)",
+      "historisch": [
+        "NOR40242315"
+      ]
     },
     {
       "kurz": "EAG",
