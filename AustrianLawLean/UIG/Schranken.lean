@@ -278,10 +278,10 @@ hat und wie die Interessenabwägung des Abs 4 im Einzelfall ausgeht, sind Wertun
 betrachtet die ungeteilte Information; die Aussonderung abtrennbarer Teile modelliert `pruefeMitAussonderung`
 als richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01 (Betroffenheit nur eines Teils und
 von vornherein gegebene Trennbarkeit als `Wertung`). (3) Die Äußerungsfrist des § 7 Abs 1 wird als 14 Tage
-gelesen (siehe oben, Lesart). (4) Bei `pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = some _`) neben
+gelesen (siehe oben, Lesart). (4) Bei `pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = KernDatenLage.kern _`) neben
 § 6 Abs 2 Z 3 UIG die Eingriffsrechtfertigung nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile`) herangezogen;
 bei Nicht-Kerndaten entscheidet allein das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht`) samt
-Abwägung nach Abs 4 (`abs4Ueberwiegt` als `Wertung`); Detailfragen der Art 6 und 86 DSGVO sind nicht eigens
+Abwägung nach Abs 4 (`abs4Ueberwiegt` als `Wertung`); ist der Personenbezug oder die Kerndatenlage offen, meldet die Funktion `DatenschutzErgebnis.offenDatenschutz`; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens
 formalisiert.
 
 ## Wertungen (AP 177)
@@ -296,13 +296,15 @@ bleiben außerhalb dieses Moduls, und `PersonenDatenLage.offen` bündelt hier be
 für `SchrankenLage.kern` (Voreinstellung `KernDatenLage.offen`),
 `SchrankenLage.oeffentlichesInteresseUeberwiegt`, `InterneMitteilungPruefung.haetteBereitgestelltWerdenMuessen`,
 `InterneMitteilungPruefung.konkreteBeeintraechtigungAbsehbar` und `abwaegungAbs4`, der Parameter
-`geheimnisMoeglich` in `betroffenenBeteiligung`, der Parameter `abs4Ueberwiegt` in `pruefeDatenschutzNebenUIG`
+`geheimnisMoeglich` in `betroffenenBeteiligung`, die Parameter `kern` (`KernDatenLage`), `datum`
+(`PersonenDatenLage`) und `abs4Ueberwiegt` in `pruefeDatenschutzNebenUIG`
 sowie alle drei Felder von `Teilbarkeit` (`nurTeilBetroffen`, `vonVornhereinTrennbar`,
 `nurDurchSchwaerzungTrennbar`). `Abs1.erfuellt`, `Geschaeftsgeheimnis.schutzwuerdig`, `Abs2.grundVorhanden` und
 `Abs1.aussonderbar` verknüpfen diese Wertungen nach Kleene. Die Ergebnistypen tragen eigene Offen-Ausgänge
 (`SchrankenErgebnis.offenSchranken`, `InterneMitteilungErgebnis.offenTatbestand`,
 `InterneMitteilungErgebnis.offenBeeintraechtigung`, `InterneMitteilungErgebnis.offenAbwaegung`,
-`DatenschutzErgebnis.z3AbwaegungUIG` mit `Wertung`, `TeilmitteilungErgebnis.offenTeilmitteilung`) und kollabieren
+`DatenschutzErgebnis.z3AbwaegungUIG` mit `Wertung`, `DatenschutzErgebnis.offenDatenschutz`,
+`TeilmitteilungErgebnis.offenTeilmitteilung`) und kollabieren
 bei offenen Wertungen niemals still zu einer Freigabe oder Ablehnung. Monotonie und Bestimmtheit sind bewiesen
 (`pruefeSchranken_mono`, `pruefeSchranken_bestimmt_bleibt`, `pruefeInterneMitteilung_bestimmt_bleibt`,
 `pruefeMitAussonderung_mono`, `pruefeMitAussonderung_bestimmt_bleibt`).
@@ -1160,20 +1162,29 @@ inductive DatenschutzErgebnis where
       Verfassungsgrundrecht des § 1 DSG und zur DSGVO (Art 6, 86) ist im RIS nicht durch VwGH entschieden
       (`offen`). -/
   | kerndatenOffenDsgVorbehalt
+  /-- Nicht festgestellt, ob personenbezogene Daten betroffen sind (`PersonenDatenLage.offen`) oder ob es sich
+      bei schutzwürdigem Personenbezug um Kerndaten handelt (`KernDatenLage.offen`): weder Freigabe noch
+      Ablehnung noch DSG-Vorbehalt steht fest. -/
+  | offenDatenschutz
   deriving DecidableEq, Repr
 
 /-- Prüfung des Zusammenspiels von § 4 Abs 2, § 6 Abs 2 Z 3, § 6 Abs 4 UIG mit § 1 Abs 1 und 2 DSG
-    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). Die Abwägung nach § 6 Abs 4 UIG
-    (`abs4Ueberwiegt`) ist eine `Wertung` ohne Voreinstellung. -/
-def pruefeDatenschutzNebenUIG (kern : Option KernKategorie) (datum : Option Grundrecht.Datum)
+    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). Kerndatenlage (`KernDatenLage`) und
+    Personenbezug (`PersonenDatenLage`) sind dreiwertig wie in `SchrankenLage` und `Abs2` (kein stilles
+    „keine Kerndaten“ oder „kein Personenbezug“ durch `none`); die Abwägung nach § 6 Abs 4 UIG
+    (`abs4Ueberwiegt`) ist eine `Wertung` ohne Voreinstellung. Ist der Personenbezug oder bei schutzwürdigem
+    Personenbezug die Kerndatenlage offen, liefert die Funktion `DatenschutzErgebnis.offenDatenschutz`. -/
+def pruefeDatenschutzNebenUIG (kern : KernDatenLage) (datum : PersonenDatenLage)
     (eingriff : Grundrecht.Eingriff) (abs4Ueberwiegt : Wertung) : DatenschutzErgebnis :=
   match datum with
-  | none => .keinPersonenbezug
-  | some d =>
+  | .keine => .keinPersonenbezug
+  | .offen => .offenDatenschutz
+  | .betroffen d =>
       if !Grundrecht.interesseBesteht d then .keinSchutzwuerdigesInteresse
       else match kern with
-        | none => .z3AbwaegungUIG abs4Ueberwiegt
-        | some k =>
+        | .offen => .offenDatenschutz
+        | .keine => .z3AbwaegungUIG abs4Ueberwiegt
+        | .kern k =>
             match Grundrecht.beurteile d eingriff with
             | .zulaessig | .keinGeheimhaltungsanspruch => .kerndatenFreiNachDsg
             | .unzulaessig =>
@@ -1188,9 +1199,9 @@ def pruefeDatenschutzNebenUIG (kern : Option KernKategorie) (datum : Option Grun
     (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`; zur allgemeinen Verfügbarkeit sagt L06
     nichts, die Einordnung des Grundbuchs als „nicht allgemein verfügbar“ ist eine Annahme des Aufrufers
     (Feld `allgemeinVerfuegbar`). -/
-theorem allgemein_verfuegbare_daten_auch_im_uig_frei (k : Option KernKategorie) (d : Grundrecht.Datum)
+theorem allgemein_verfuegbare_daten_auch_im_uig_frei (k : KernDatenLage) (d : Grundrecht.Datum)
     (e : Grundrecht.Eingriff) (a4 : Wertung) (h : d.allgemeinVerfuegbar = true) :
-    pruefeDatenschutzNebenUIG k (some d) e a4 = .keinSchutzwuerdigesInteresse := by
+    pruefeDatenschutzNebenUIG k (.betroffen d) e a4 = .keinSchutzwuerdigesInteresse := by
   simp [pruefeDatenschutzNebenUIG, Grundrecht.interesseBesteht, h]
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG, Umkehrschluss): Nicht auf Betroffene rückführbare Daten
@@ -1215,7 +1226,7 @@ theorem kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen (k : KernKategorie)
     (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
     (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
     (hg : e.gesetzNachArt8Emrk = false) :
-    pruefeDatenschutzNebenUIG (some k) (some d) e a4 = .kerndatenOffenDsgVorbehalt := by
+    pruefeDatenschutzNebenUIG (.kern k) (.betroffen d) e a4 = .kerndatenOffenDsgVorbehalt := by
   have hunz := Grundrecht.behoerde_braucht_gesetz d e hd hb hl hz hg
   cases k with
   | emissionen => exact absurd rfl hk
@@ -1230,7 +1241,7 @@ theorem emissionen_mit_personenbezug_spannung_rl_dsg (d : Grundrecht.Datum) (e :
     (a4 : Wertung) (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
     (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
     (hg : e.gesetzNachArt8Emrk = false) :
-    pruefeDatenschutzNebenUIG (some .emissionen) (some d) e a4 = .emissionenOffenRlGegenDsg := by
+    pruefeDatenschutzNebenUIG (.kern .emissionen) (.betroffen d) e a4 = .emissionenOffenRlGegenDsg := by
   have hunz := Grundrecht.behoerde_braucht_gesetz d e hd hb hl hz hg
   simp [pruefeDatenschutzNebenUIG, hd, hunz]
 
@@ -1241,10 +1252,26 @@ theorem emissionen_mit_personenbezug_spannung_rl_dsg (d : Grundrecht.Datum) (e :
 theorem nicht_kerndaten_personenbezogen_z3_und_abs4 :
     let grundstueck : Grundrecht.Datum :=
       { schutzwuerdigesInteresse := true, allgemeinVerfuegbar := false, nichtRueckfuehrbar := false }
-    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .nein = .z3AbwaegungUIG .nein ∧
-    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .ja = .z3AbwaegungUIG .ja ∧
-    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .offen = .z3AbwaegungUIG .offen := by
+    pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .nein = .z3AbwaegungUIG .nein ∧
+    pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .ja = .z3AbwaegungUIG .ja ∧
+    pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .offen = .z3AbwaegungUIG .offen := by
   decide
+
+/-- Definitionssatz (entfaltet `pruefeDatenschutzNebenUIG`): Ist der Personenbezug nicht festgestellt
+    (`PersonenDatenLage.offen`), oder ist er bei schutzwürdigem Interesse festgestellt, aber die Kerndatenlage
+    offen (`KernDatenLage.offen`), liefert die Funktion `offenDatenschutz` und nie `keinPersonenbezug`,
+    `z3AbwaegungUIG` oder eine Freigabe nach DSG. Fehlt dagegen das schutzwürdige Interesse
+    (`Grundrecht.interesseBesteht = false`), steht `keinSchutzwuerdigesInteresse` unabhängig von der Kerndatenlage
+    fest. -/
+theorem datenschutz_offen_bei_offener_lage (e : Grundrecht.Eingriff) (a4 : Wertung) (k : KernDatenLage)
+    (d : Grundrecht.Datum) (hd : Grundrecht.interesseBesteht d = true) :
+    pruefeDatenschutzNebenUIG k .offen e a4 = .offenDatenschutz ∧
+    pruefeDatenschutzNebenUIG .offen (.betroffen d) e a4 = .offenDatenschutz ∧
+    (Grundrecht.interesseBesteht d = false →
+      pruefeDatenschutzNebenUIG k (.betroffen d) e a4 = .keinSchutzwuerdigesInteresse) := by
+  refine ⟨rfl, by simp [pruefeDatenschutzNebenUIG, hd], ?_⟩
+  intro h
+  simp [pruefeDatenschutzNebenUIG, h]
 
 /-! ## Vertiefung § 5 Abs 3 UIG: Teilmitteilung und Aussonderung (richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346, Ra 2019/05/0078) -/
 
@@ -1482,12 +1509,15 @@ example :
                               einzelfallGeprueft := true,
                               konkreteBeeintraechtigungAbsehbar := .ja, abwaegungAbs4 := .offen }
       = .offenAbwaegung ∧
-    pruefeDatenschutzNebenUIG none none Grundrecht.beispielPrivat .offen = .keinPersonenbezug ∧
-    pruefeDatenschutzNebenUIG (some .zustandBestandteile) (some Grundrecht.beispielDatum)
+    pruefeDatenschutzNebenUIG .keine .keine Grundrecht.beispielPrivat .offen = .keinPersonenbezug ∧
+    pruefeDatenschutzNebenUIG .keine .offen Grundrecht.beispielPrivat .offen = .offenDatenschutz ∧
+    pruefeDatenschutzNebenUIG .offen (.betroffen Grundrecht.beispielDatum) Grundrecht.beispielPrivat .offen
+      = .offenDatenschutz ∧
+    pruefeDatenschutzNebenUIG (.kern .zustandBestandteile) (.betroffen Grundrecht.beispielDatum)
       Grundrecht.beispielPrivat .offen = .kerndatenFreiNachDsg ∧
-    pruefeDatenschutzNebenUIG (some .zustandBestandteile) (some Grundrecht.beispielDatum)
+    pruefeDatenschutzNebenUIG (.kern .zustandBestandteile) (.betroffen Grundrecht.beispielDatum)
       behoerdeOhneGesetz .offen = .kerndatenOffenDsgVorbehalt ∧
-    pruefeDatenschutzNebenUIG (some .emissionen) (some Grundrecht.beispielDatum)
+    pruefeDatenschutzNebenUIG (.kern .emissionen) (.betroffen Grundrecht.beispielDatum)
       behoerdeOhneGesetz .offen = .emissionenOffenRlGegenDsg ∧
     pruefeMitAussonderung {} {} = .offenTeilmitteilung ∧
     pruefeMitAussonderung { abs1 := Abs1.keine, abs2 := Abs2.keine } {} = .vollMitteilung ∧

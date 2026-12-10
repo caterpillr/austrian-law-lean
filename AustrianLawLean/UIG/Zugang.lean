@@ -711,6 +711,34 @@ theorem kostenPruefung_bestimmt_bleibt (vo : Bool) (w : Wertung) (c : Nat) (hc :
   have hne : c ≠ 0 := by omega
   cases w <;> simp [kostenPruefung, hne]
 
+/-- **Satz (bestimmt bleibt bestimmt, `kostenPruefung`, allgemein):** Verfeinert `w'` die Wertung `w` (`angemessen`)
+    und steht `kostenPruefung` für `w` bereits fest (nicht `KostenErgebnis.offenAngemessenheit`), ändert sich das
+    Ergebnis bei `w'` nicht, für Publikationen wie für die Bereitstellung. Das ist die Aussage der übrigen
+    `…_bestimmt_bleibt`-Sätze; `kostenPruefung_bestimmt_bleibt` führt nur die beiden Randfälle (0 Cent, positive
+    Forderung bei `Wertung.offen`) vor. -/
+theorem kostenPruefung_verfeinert_bleibt (c : Nat) (vo : Bool) {w w' : Wertung}
+    (h : Wertung.Verfeinert w w') :
+    (kostenPruefung (.publikation c w) ≠ .offenAngemessenheit →
+      kostenPruefung (.publikation c w') = kostenPruefung (.publikation c w)) ∧
+    (kostenPruefung (.bereitstellung c vo w) ≠ .offenAngemessenheit →
+      kostenPruefung (.bereitstellung c vo w') = kostenPruefung (.bereitstellung c vo w)) := by
+  rcases h with rfl | rfl
+  · refine ⟨fun hb => ?_, fun hb => ?_⟩
+    · by_cases hc : c = 0
+      · subst hc; cases w' <;> simp [kostenPruefung]
+      · simp [kostenPruefung, hc] at hb
+    · by_cases hc : c = 0
+      · subst hc; cases w' <;> simp [kostenPruefung]
+      · simp [kostenPruefung, hc] at hb
+  · exact ⟨fun _ => rfl, fun _ => rfl⟩
+
+/-- Nicht-Leerheit der Annahmen von `kostenPruefung_verfeinert_bleibt`: Bei 0 Cent ist `kostenlos` entschieden, auch
+    wenn `angemessen` später mit `Wertung.nein` entschieden wird (zugleich die dokumentierte Verhaltensänderung
+    gegenüber der Fassung vor AP 177, in der `angemessen = false` bei 0 Cent `unzulaessig` ergab). -/
+example :
+    kostenPruefung (.publikation 0 .nein) = kostenPruefung (.publikation 0 .offen) :=
+  (kostenPruefung_verfeinert_bleibt 0 true (Wertung.offen_verfeinert .nein)).1 (by decide)
+
 /-- Befund (§ 5 Abs 5 Satz 1), Definitionssatz: Zugang zu Verzeichnissen/Listen und Einsichtnahme vor Ort
     sind immer kostenlos (`kostenPruefung` entfaltet). -/
 theorem register_und_einsicht_immer_kostenlos :

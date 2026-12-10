@@ -145,7 +145,10 @@ theorem teil1_vorrang_und_adressaten :
     `KernKategorie.emissionen` — ohnehin verdrängt wäre); interne Mitteilungen dürfen auch bei
     Umweltinformationen nach § 6 Abs 1 unterbleiben.
     **Wertungsannahmen:** `blossAbstrakteRechtsfrage := Wertung.nein`, `unklarOhnePraezisierung := Wertung.nein`;
-    bei den Kerndaten (`kern := KernDatenLage.kern KernKategorie.grenzwertUeberschreitung`) und der
+    das behauptete Betriebsgeheimnis ist beim Beispiel der Kerndaten als schutzwürdig angenommen (`geschuetzt`,
+    `rueckschlussMoeglich` und `nichtGeringfuegigerNachteil` jeweils `Wertung.ja`, dagegen
+    `blossAnsehensminderung` `Wertung.nein`), ohne dass das bei Kerndaten das Ergebnis ändert; bei den Kerndaten
+    (`kern := KernDatenLage.kern KernKategorie.grenzwertUeberschreitung`) und der
     Ansehensminderung (`kern := KernDatenLage.keine`, `Abs2.keine`, `blossAnsehensminderung := Wertung.ja`)
     jeweils `Abs1.keine` (`oeffentlichesInteresseUeberwiegt` bleibt jeweils `Wertung.offen`); bei der internen
     Mitteilung `interneMitteilung := Wertung.ja` und `oeffentlichesInteresseUeberwiegt := Wertung.nein`. -/
