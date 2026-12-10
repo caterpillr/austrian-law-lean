@@ -39567,6 +39567,20 @@
       "notiz": "nur Abs 5 zitiert (Inkrafttreten des EPaRÄG 2025)"
     },
     {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40233249",
+      "historisch": [
+        "NOR40154956"
+      ],
+      "dateien": [
+        "AustrianLawLean/EPG/Aufteilung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut"
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
