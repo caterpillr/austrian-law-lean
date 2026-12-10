@@ -177,7 +177,7 @@ THEMA_GESETZ = {
        "WKG AKG LWKammer WerbeAbgG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg AbgEO",
     6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG",
-    7: "BVG EMRK StGG DSG DSGVO NRWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG ORFBeitrG ZDG WG "
+    7: "BVG EMRK StGG DSG DSGVO NRWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG "
        "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
 }
