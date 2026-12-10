@@ -33,18 +33,22 @@ kein Fehler des Gesetzes; wo ein Satz nur unter Annahmen des Moduls gilt (ein We
 | Mehrdeutigkeit | ZustG § 10 Abs 1: Zustellfiktion bei Sonntag, Samstag, Feiertag | `befund_zustg10` | `ZustG.Uebersendung.ohne_avg33_gdw` | Befund 3 |
 | Mehrdeutigkeit | PStG § 28: „folgender Werktag“ der Todesanzeige | `befund_pstg28` | `PStG.Anzeige.todesanzeige_freitag` | nein |
 | Mehrdeutigkeit | BezG § 26: Untergrenze vor oder nach der Kürzung | `befund_bezg_lesart` | `BezugeG.Ruhebezug.lesarten_gehen_auseinander` | nein |
-| Widerspruch | Kollisionsregeln (lex posterior, lex specialis, lex superior) | `befund_kollisionsregeln` | `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` | nein |
+| Widerspruch (zwischen Kollisionsregeln, je für sich angewandt) | Kollisionsregeln (lex posterior, lex specialis, lex superior) | `befund_kollisionsregeln` | `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` | nein |
 | Toter Verweis (teilweise) | EPG § 19 Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3 | `befund_epg_verweis` | `EPG.Begruendung.fassung_nach_begruendung` | nein |
 | Schwellenfehler | WerbeAbgG: Freigrenze 10 000 Euro, Sprung bei der Abgabe | `befund_werbeabgabe` | `WerbeAbgG.Abgabe.sprung_an_der_grenze` | nein |
 | Lücke | WTBG § 127 Abs 3: genau 25 000 Euro | `befund_wtbg_luecke` | `WTBG.Disziplinar.ersatz_luecke_25000` | nein |
 | Leerlauf | BezG § 26 Abs 3 Z 2: Untergrenze 48 %, ohne Kürzung nie wirksam | `befund_bezg_untergrenze` | `BezugeG.Ruhebezug.untergrenze_ohne_wirkung` | nein |
 
-„Offenes Recht: Befund 1 bis 3“ sind die drei Befunde, die die Plattform am ersten Tag (10. 12. 2026) unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1, `…/2`, `…/3`); alle drei sind Mehrdeutigkeiten zu Fristen.
+„Offenes Recht: Befund 1 bis 3“ sind die drei Befunde, die die Plattform am ersten Tag (10. 12. 2026) unabhängig gemeldet hat (https://offenesrecht.at/#/code/befund/1, `…/2`, `…/3`); alle drei sind Mehrdeutigkeiten der
+Kalenderrechnung: eine zu einer Frist (§ 3 KSchG), zwei zum Zeitpunkt einer Zustellung (§ 26 Abs 2 und § 10 Abs 1 ZustG; Offenes Recht schreibt zu Befund 3 selbst: „eine Zustellfiktion, keine Frist“).
+Die Zuordnung ist nachgesehen (öffentliche API, `finding?id=1` bis `3`, 10. 12. 2026). Bei Befund 3 nimmt Offenes Recht als zweite Lesart § 903 ABGB, nicht § 33 AVG; im Ergebnis ist das hier die Lesart `sonntagFeiertag`
+(siehe `ZustG.Uebersendung`), deshalb belegt `befund_zustg10` beide Abweichungen.
 Unser Befund zu § 26 ZustG steht seit 5. 12. 2026 im Modul (Issue 5), der zu § 3 KSchG seit 10. 12. 2026, der zu § 10 ZustG ist neu (`ZustG.Uebersendung`).
 
 ## Befunde
 
-* **Sechs von elf Einträgen sind Mehrdeutigkeiten** (`register_arten`): fünf betreffen Fristen, Stichtage und Werktage, eine die Reihenfolge zweier Rechenschritte (BezG). Bei Offenes Recht betreffen alle drei bisherigen Mehrdeutigkeiten Fristen.
+* **Sechs von elf Einträgen sind Mehrdeutigkeiten** (`register_arten`): fünf betreffen Fristen, Stichtage und Werktage, eine die Reihenfolge zweier Rechenschritte (BezG). Bei Offenes Recht betreffen alle drei bisherigen Mehrdeutigkeiten
+  die Kalenderrechnung (eine Frist, zwei Zustellzeitpunkte).
 * **Die Sätze der Register stützen sich auf Sätze der Module** (`register_belegt`): Es gibt keinen Eintrag ohne Beweis, weil `BelegterEintrag` den Beweis als Feld trägt.
 * **Drei Einträge hat Offenes Recht unabhängig gemeldet** (`register_offenes_recht`).
 * **Zu Redundanz und Zirkelverweis gibt es keinen Eintrag:** Im Lesestand fand sich kein Modulsatz in dieser Form (`VoBG.Eintragung.laender_alternative_ueberfluessig` ist eine Redundanz nur unter Annahmen über die Zahlen, kein Satz
@@ -105,13 +109,19 @@ theorem befund_zustg26_beispiel :
       = .zugestellt (AVG.Fristen.tagNr 2026 12 16) := by
   decide
 
+set_option maxRecDepth 20000 in
 /-- Befund (Mehrdeutigkeit, § 10 Abs 1 Satz 3 ZustG; Offenes Recht Befund 3): Ohne Verschiebung gilt ein am Sonntag, 29. November 2026, übergebenes Dokument am Sonntag, 13. Dezember 2026, als zugestellt, bei
-    Verschiebung nach § 33 Abs 2 AVG (Analogie) am Montag, 14. Dezember 2026. *Ausgewiesen:* Der Satz folgt aus `ZustG.Uebersendung.ohne_avg33_gdw` (Zieltag frei) und dem Kalender `AVG.Fristen.kalender2026`. -/
+    Verschiebung nach § 33 Abs 2 AVG (Analogie) und ebenso bei Verschiebung auf den nächsten Werktag (`sonntagFeiertag`, im Ergebnis § 903 Satz 3 ABGB sinngemäß, die Lesart von Offenes Recht) am Montag,
+    14. Dezember 2026. *Ausgewiesen:* Der Satz folgt aus `ZustG.Uebersendung.ohne_avg33_gdw` und `ZustG.Uebersendung.ohne_sonntagFeiertag_gdw` (Zieltag frei) und dem Kalender `AVG.Fristen.kalender2026`. -/
 theorem befund_zustg10 :
     Mehrdeutigkeit (fun u : AVG.Fristen.Tag => ZustG.Uebersendung.zugestelltAm .ohne AVG.Fristen.kalender2026 u)
-      (fun u : AVG.Fristen.Tag => ZustG.Uebersendung.zugestelltAm .avg33 AVG.Fristen.kalender2026 u) :=
-  ⟨AVG.Fristen.tagNr 2026 11 29,
-    (ZustG.Uebersendung.ohne_avg33_gdw AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 11 29)).2 (by decide)⟩
+      (fun u : AVG.Fristen.Tag => ZustG.Uebersendung.zugestelltAm .avg33 AVG.Fristen.kalender2026 u) ∧
+    Mehrdeutigkeit (fun u : AVG.Fristen.Tag => ZustG.Uebersendung.zugestelltAm .ohne AVG.Fristen.kalender2026 u)
+      (fun u : AVG.Fristen.Tag => ZustG.Uebersendung.zugestelltAm .sonntagFeiertag AVG.Fristen.kalender2026 u) :=
+  ⟨⟨AVG.Fristen.tagNr 2026 11 29,
+    (ZustG.Uebersendung.ohne_avg33_gdw AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 11 29)).2 (by decide)⟩,
+   ⟨AVG.Fristen.tagNr 2026 11 29,
+    (ZustG.Uebersendung.ohne_sonntagFeiertag_gdw AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 11 29)).2 (by decide)⟩⟩
 
 set_option maxRecDepth 20000 in
 /-- Befund (Mehrdeutigkeit, § 28 Abs 1 PStG): „am folgenden Werktag“ ist bei Samstag als Werktag (`AVG.Fristen.werktagMoSa`) der Samstag, sonst der Montag. Tod am Freitag, 4. Dezember 2026: Die Frist endet am Samstag, 5. Dezember,
@@ -155,9 +165,13 @@ def kollisionsregel (r : Grundlagen.Stufenbau.Regel) :
 def gegensatz (a b : Grundlagen.Stufenbau.Ausgang) : Prop :=
   (a = .erstes ∧ b = .zweites) ∨ (a = .zweites ∧ b = .erstes)
 
-/-- Befund (Widerspruch, Metaregeln): Lex posterior gegen lex specialis entscheidet beim späteren allgemeinen und früheren besonderen Bundesgesetz gegensätzlich; ebenso lex superior gegen lex posterior beim älteren Verfassungsgesetz
-    und späteren einfachen Gesetz (§ 9 ABGB sagt nur „abgeändert oder ausdrücklich aufgehoben“). Das ist ein Satz über das Modell: Welche Metaregel gilt, ist dort Parameter (`Grundlagen.Stufenbau.metaregel_aendert_antwort`); der Widerspruch ist
-    keiner der Logik. *Ausgewiesen:* folgt aus `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` und `Grundlagen.Stufenbau.regelkonflikt_superior_posterior`. -/
+/-- Befund (Widerspruch, Metaregeln): Lex posterior gegen lex specialis entscheidet beim späteren allgemeinen und früheren besonderen Bundesgesetz gegensätzlich (§ 9 ABGB sagt nur „abgeändert oder
+    ausdrücklich aufgehoben“; welche der beiden vorgeht, ist im Modell die Vorrangfrage); ebenso lex superior gegen lex posterior beim älteren Verfassungsgesetz und späteren einfachen Gesetz.
+    **Was der Satz zeigt und was nicht:** Die beiden „Regeln“ sind Kollisionsregeln, je für sich angewandt; ihre „Rechtsfolge“ ist, welche Norm vorgeht. Es ist kein Widerspruch zweier Rechtsnormen, die
+    einem Sachverhalt unvereinbare Rechtsfolgen anordnen, und kein Befund, dass das Recht hier keine Antwort gibt: Für das Verfassungsgesetz gegen das einfache Gesetz steht die Rangordnung (Art 44 Abs 1 B-VG)
+    im Modul `Grundlagen.Stufenbau` neben den Regeln, dort ist nur die Reihenfolge der Regeln Parameter (`Grundlagen.Stufenbau.metaregel_aendert_antwort`). Der Satz sagt: Wer eine Kollisionsregel allein anwendet,
+    kann ein anderes Ergebnis bekommen als mit einer anderen; ein Widerspruch der Logik ist er nicht. *Ausgewiesen:* folgt aus `Grundlagen.Stufenbau.regelkonflikt_posterior_specialis` und
+    `Grundlagen.Stufenbau.regelkonflikt_superior_posterior`. -/
 theorem befund_kollisionsregeln :
     Widerspruch (kollisionsregel .posterior) (kollisionsregel .specialis) gegensatz ∧
     Widerspruch (kollisionsregel .superior) (kollisionsregel .posterior) gegensatz := by
@@ -252,7 +266,8 @@ def untergrenzeRegel : Rechtsregel (Nat × Nat) Nat := fun p =>
   if BezugeG.Ruhebezug.ruhebezugOhneUntergrenze p.1 p.2 < BezugeG.Ruhebezug.untergrenze p.1 then
     some (BezugeG.Ruhebezug.untergrenze p.1) else none
 
-/-- Befund (Leerlauf, § 26 Abs 3 Z 2 BezG): Ohne Kürzung hebt die Untergrenze von 48 % des Bezuges den Ruhebezug bei keiner Dienstzeit an (60 % von 80 % sind 48 %). Das gilt nur für den Fall ohne Kürzung nach § 26 Abs 4; bei vorzeitigem Ruhebezug
+/-- Befund (Leerlauf, § 26 Abs 3 Z 2 BezG): Ohne Kürzung hebt die Untergrenze von 48 % des Bezuges den Ruhebezug bei keiner Dienstzeit an (60 % von 80 % sind 48 %; der Anspruch besteht ab zehn Jahren,
+    das Modell rechnet auch darunter mit mindestens 60 %, `BezugeG.Ruhebezug.prozent_grenzen`). Das gilt nur für den Fall ohne Kürzung nach § 26 Abs 4; bei vorzeitigem Ruhebezug
     wirkt sie (siehe `befund_bezg_lesart`). Der Satz sagt, dass die Regel im Modell hier nichts anordnet, nicht, dass das Gesetz sie umsonst enthält. *Ausgewiesen:* folgt aus `BezugeG.Ruhebezug.untergrenze_ohne_wirkung`. -/
 theorem befund_bezg_untergrenze : Leerlauf untergrenzeRegel := by
   rintro ⟨bezug, monate⟩
@@ -283,8 +298,8 @@ def belegte : List BelegterEintrag :=
     ⟨{ art := .mehrdeutigkeit, titel := "BezG § 26 Abs 3 und 4: Untergrenze des Ruhebezugs vor oder nach der Kürzung",
        normen := ["BezG § 26 (NOR40058631)"], modul := "BezugeG.Ruhebezug",
        satz := "AustrianLawLean.Befunde.Register.befund_bezg_lesart", offenesRecht := none }, _, befund_bezg_lesart⟩,
-    ⟨{ art := .widerspruch, titel := "Kollisionsregeln: lex posterior gegen lex specialis, lex superior gegen lex posterior",
-       normen := ["ABGB § 9 (NOR12017699)"], modul := "Grundlagen.Stufenbau",
+    ⟨{ art := .widerspruch, titel := "Kollisionsregeln, je für sich angewandt: lex posterior gegen lex specialis, lex superior gegen lex posterior (Widerspruch zwischen Metaregeln, nicht zwischen Normen)",
+       normen := ["ABGB § 9 (NOR12017699)", "B-VG Art 44 (NOR40045767)"], modul := "Grundlagen.Stufenbau",
        satz := "AustrianLawLean.Befunde.Register.befund_kollisionsregeln", offenesRecht := none }, _, befund_kollisionsregeln⟩,
     ⟨{ art := .toterVerweis, titel := "EPG § 19 Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3, die seit 1. August 2025 nicht mehr besteht (nur für Partnerschaften ab diesem Tag leer)",
        normen := ["EPG § 19 (NOR40270620)", "EPG § 5 (NOR40270619)", "EPG § 5 alte Fassung (NOR40199482)", "EPG § 45 (NOR40270621)"], modul := "EPG.Nichtigkeit",

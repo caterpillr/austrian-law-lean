@@ -57,6 +57,7 @@
         "AustrianLawLean/BVG/Bundesrat.lean",
         "AustrianLawLean/BVG/Gesetzgebung.lean",
         "AustrianLawLean/BVG/Verfassungsgesetz.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -375,6 +376,7 @@
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
@@ -392,7 +394,8 @@
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Grundlagen/Lebensalter.lean"
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -7946,6 +7949,17 @@
         "AustrianLawLean/AVG/Bescheid.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean"
       ]
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40096019",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
+      ],
+      "notiz": "zitiert (Anwendungsbereich: Gerichte und Verwaltungsbehörden)"
     },
     {
       "kurz": "ZustG",

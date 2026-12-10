@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.Befunde
 
 open Grundlagen.Befund in
 /-- **Frage:** Eine Formel im Gesetz lässt zwei Lesarten zu. Genügt als Befund „mehrdeutig“, dass die beiden Lesarten bei einem einzigen Fall verschieden ausgehen?
-    **Antwort:** Ja, ein Fall genügt: Bei der Jahresvignette 2026 geht die Zulässigkeit der Klebevignette nach der wörtlichen Lesart der Formel „ab dem 1. Dezember 2026 … berechtigen“ anders aus als nach der
+    **Antwort:** Ja, nach der Definition `Mehrdeutigkeit` genügt ein Fall (das legt das Modell fest, kein Gesetz). Ein solcher Fall: Bei der Jahresvignette 2026 geht die Zulässigkeit der Klebevignette nach der wörtlichen Lesart der Formel „ab dem 1. Dezember 2026 … berechtigen“ anders aus als nach der
     Beginn-Lesart (`BStMG.Vignette`). Wie oft die Lesarten abweichen, sagt die Art nicht; sie sagt auch nicht, welche Lesart das Gesetz meint. -/
 theorem frage_ein_fall_genuegt :
     Mehrdeutigkeit (fun v : BStMG.Vignette.Vignette => v.klebevignetteZulaessig .wortlaut)
@@ -31,8 +31,10 @@ theorem frage_formal_belegt :
 
 open Grundlagen.Befund Grundlagen.Stufenbau in
 /-- **Frage:** Zwei Kollisionsregeln (lex posterior und lex specialis) entscheiden dasselbe Normenpaar gegensätzlich. Ist das ein Widerspruch der Logik, aus dem sich alles beweisen ließe?
-    **Antwort:** Nein, der Widerspruch ist ein beweisbarer Satz über das Modell, kein Widerspruch der Logik: Das Modell entscheidet daneben weiter (lex superior lässt bei gleicher Stufe offen). Was gilt, hängt davon ab, welche
-    Vorrangregel zwischen den Kollisionsregeln gewählt wird (`Grundlagen.Stufenbau.metaregel_aendert_antwort`). -/
+    **Antwort:** Nein. `Widerspruch` ist eine gewöhnliche Aussage über das Modell („es gibt ein Normenpaar, für das die eine Regel die erste, die andere die zweite Norm vorgehen lässt“), und der Satz hier beweist sie;
+    daneben liefert lex superior für dasselbe Paar (gleiche Stufe) weiter ein eigenes Ergebnis, nämlich „offen“. Dass die Bibliothek als Ganzes widerspruchsfrei ist, beweist kein Satz in Lean; die Prüfung der
+    Axiome (verify/Axioms.lean) sichert nur, dass keine eigenen Annahmen dazukommen. Was im Modell gilt, hängt davon ab, welche Vorrangregel zwischen den Kollisionsregeln gewählt wird
+    (`Grundlagen.Stufenbau.metaregel_aendert_antwort`). -/
 theorem frage_widerspruch_ist_kein_logischer :
     Widerspruch (Befunde.Register.kollisionsregel .posterior) (Befunde.Register.kollisionsregel .specialis)
       Befunde.Register.gegensatz ∧
@@ -46,7 +48,7 @@ open ZustG.Uebersendung AVG.Fristen in
 /-- **Frage:** Ein Bescheid wird an eine Partei im Ausland ohne inländische Abgabestelle durch Übersendung zugestellt (die Voraussetzungen des § 10 Abs 1 ZustG sind erfüllt, der Auftrag mit Hinweis ergangen, die
     Frist verstrichen). Der Zustelldienst bekommt den Bescheid am Sonntag, 29. November 2026. Gilt er am Sonntag, 13. Dezember 2026, als zugestellt?
     **Antwort:** Offen: Nach dem Wortlaut („zwei Wochen nach Übergabe an den Zustelldienst“) ja, am Sonntag, 13. Dezember; wendet man § 33 Abs 2 AVG sinngemäß an oder verschiebt man auf den nächsten Werktag (der
-    Samstag ist Werktag), erst am Montag, 14. Dezember 2026. Eine Entscheidung dazu fand sich nicht; die Plattform Offenes Recht hat die Frage als Mehrdeutigkeit gemeldet (Befund 3). -/
+    Samstag ist Werktag; im Ergebnis wie § 903 Satz 3 ABGB sinngemäß, die Lesart von Offenes Recht), erst am Montag, 14. Dezember 2026. Eine Entscheidung dazu fand sich nicht; die Plattform Offenes Recht hat die Frage als Mehrdeutigkeit gemeldet (Befund 3). -/
 theorem frage_sonntag_uebersendung :
     uebersendung .ohne kalender2026 beispielLage (tagNr 2026 11 29) = .zugestellt (tagNr 2026 12 13) ∧
     uebersendung .avg33 kalender2026 beispielLage (tagNr 2026 11 29) = .zugestellt (tagNr 2026 12 14) ∧

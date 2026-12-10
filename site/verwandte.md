@@ -50,7 +50,8 @@ gefunden. Sie gehen in einer Hinsicht über das hinaus, was eine anwaltliche Pr�
 sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe bleiben menschliche Arbeit.
 
 **Dieselben Fragen, unabhängig gefunden.** Am ersten Tag standen im Register von Offenes Recht drei Befunde, alle der Art
-„Mehrdeutigkeit“ und alle zu Fristen:
+„Mehrdeutigkeit“ und alle zur Kalenderrechnung: einer zu einer Frist, zwei zum Zeitpunkt einer Zustellung (zu § 10 ZustG schreibt Offenes Recht
+selbst: „eine Zustellfiktion, keine Frist“):
 
 - [§ 26 Abs 2 ZustG](https://offenesrecht.at/#/code/befund/2): Zählt der Samstag beim „dritten Werktag“ mit? Die Frage steht hier
   seit 5. 12. 2026 als Lesart in `ZustG.Zustellung` und als Issue #5, mit zwei Belegen, die dort fehlen: dem Gegenschluss aus § 35 Abs 6
@@ -61,16 +62,21 @@ sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe 
   29. Februar liegt, endet die Frist mit den Tagen zuerst einen Tag später oder einen Tag früher (`keine_lesart_immer_laenger`).
 - [§ 10 Abs 1 ZustG](https://offenesrecht.at/#/code/befund/3): Verschiebt sich die Zustellfiktion „zwei Wochen nach Übergabe“, wenn
   der Tag ein Sonntag oder Feiertag ist? Seit 10. 12. 2026 führt `ZustG.Uebersendung` drei Lesarten (ohne Verschiebung, wie bei
-  Fristen nach § 33 Abs 2 AVG, nächster Werktag) und zeigt, dass sie genau dann abweichen, wenn der Zieltag frei ist
-  (`ohne_avg33_gdw`). Eine Entscheidung des VwGH oder OGH dazu fand sich im RIS nicht.
+  Fristen nach § 33 Abs 2 AVG, nächster Werktag mit Samstag) und zeigt, wann jede von „ohne Verschiebung“ abweicht: mit § 33 Abs 2 AVG
+  genau dann, wenn der Zieltag frei ist (`ohne_avg33_gdw`), mit dem nächsten Werktag genau dann, wenn er ein Sonntag oder Feiertag ist
+  (`ohne_sonntagFeiertag_gdw`). Die zweite Lesart von Offenes Recht (§ 903 ABGB entsprechend) ist im Ergebnis unsere dritte. Eine
+  Entscheidung des VwGH oder OGH dazu fand sich im RIS nicht; die Rechtssätze zu § 10 ZustG betreffen den Auftrag und großteils die
+  Fassung vor 2013 (Hinterlegung bei der Behörde).
 
-Dass beide Projekte zuerst an Fristen hängen bleiben, ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
+Dass beide Projekte zuerst an der Kalenderrechnung hängen bleiben, ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
 Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181, #400).
 
 **Was wir mitnehmen können.**
 
 1. **Befundarten als Lean-Definitionen (übernommen).** Seit 10. 12. 2026 definiert `Grundlagen.Befund` die Arten
-   (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Schwellensprung) als Lean-Aussagen.
+   (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Zirkelverweis, Schwellensprung) als Lean-Aussagen.
+   Widerspruch, Lücke und Leerlauf haben dieselbe Form wie im Basismodul von Offenes Recht, Redundanz ist gleichwertig
+   (`redundanz_iff_basis`); die übrigen sind eigene Definitionen.
    `Befunde.Register` führt elf bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
    „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Drei Einträge verweisen auf die Befunde von
    Offenes Recht.

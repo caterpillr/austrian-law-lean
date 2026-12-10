@@ -1,7 +1,7 @@
 import AustrianLawLean.ABGB.Auslegung
 
 /-!
-# Befundarten als Lean-Aussagen: Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Schwellensprung
+# Befundarten als Lean-Aussagen: Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Zirkelverweis, Schwellensprung
 
 Dieses Modul zitiert keine Norm und keine Entscheidung. Es ist reine Logik. Es liefert die Sprache, in der die Befunde der Bibliothek
 (bisher Prosa unter `## Befunde` in den Dateiköpfen und auf `site/befunde.md`) maschinell eine Art bekommen. Das Register
@@ -11,10 +11,12 @@ Dieses Modul zitiert keine Norm und keine Entscheidung. Es ist reine Logik. Es l
 
 Die Plattform Offenes Recht (offenesrecht.at) definiert in einem gemeinsamen Basismodul die Arten von Befunden als Lean-Aussagen. Ein Befund
 gilt dort als „formal belegt“, wenn ein Satz dieser Form ohne Beweislücke und nur mit den Standardannahmen von Lean bewiesen ist (Stand 10. 12. 2026,
-siehe `site/verwandte.md`, Abschnitt „Offenes Recht (Österreich)“). Wir übernehmen die **Idee**, nicht den Code: Die Definitionen hier sind
-eigene, deutsch, mit anderen Namen und leicht anderen Formen (etwa `Redundanz` als „wo die eine Regel etwas anordnet, ordnet die andere
-dasselbe an“, `Schwellensprung` mit einer Höhe in Cent). Dadurch werden unsere Befunde typisiert und mit denen von Offenes Recht
-vergleichbar.
+siehe `site/verwandte.md`, Abschnitt „Offenes Recht (Österreich)“; das Basismodul steht in der öffentlichen Anleitung der API, Abschnitt basis_module).
+**Was gleich ist:** `Widerspruch`, `Befund.Luecke` und `Leerlauf` haben dieselben Namen und dieselbe Form wie im Basismodul von Offenes Recht (dort
+heißt der Typ der Regel „Regel“, hier `Rechtsregel`). `Redundanz` heißt gleich, ist anders geschrieben (dort mit „≠ none“) und gleichwertig
+(`redundanz_iff_basis`). **Was eigen ist:** `Mehrdeutigkeit`, `VerweisInsLeere`, `ToterVerweis`, `TeilweiseLeer` und `Zirkelverweis` (Offenes Recht nennt
+Mehrdeutigkeit, Zirkelverweis und toten Verweis als Arten, definiert sie im Basismodul aber nicht) und `Schwellensprung` (dort „Grenzbelastungsfalle“ mit einem Schritt von 100 Cent und ohne Höhe; hier ein Cent und eine Höhe in Cent). Dadurch
+werden unsere Befunde typisiert und mit denen von Offenes Recht vergleichbar.
 
 ## Was jede Art bedeutet (`Widerspruch`, `Befund.Luecke`, `Leerlauf`, `Redundanz`, `Mehrdeutigkeit`, `VerweisInsLeere`, `Zirkelverweis`, `Schwellensprung`)
 
@@ -56,17 +58,18 @@ belegenden Satzes, Meldung von Offenes Recht) und `BelegterEintrag` (ein Eintrag
   `Redundanz` ist, gibt es ihn nie, wenn nichts mit sich selbst unvereinbar ist.
 * **Lücke** (`luecke_nil_iff`, `luecke_antitone`, `luecke_cons_leerlauf`, `luecke_mono_erfasst`): Ohne Regeln besteht eine Lücke, sobald es einen erfassten Sachverhalt
   gibt; mehr Regeln können Lücken nur schließen; eine leerlaufende Regel schließt keine.
-* **Redundanz** (`redundanz_refl`, `redundanz_trans`, `leerlauf_redundant`, `redundanz_antisymm`): reflexiv und transitiv; die Regel, die nie etwas anordnet,
-  ist neben jeder Regel redundant; wechselseitig redundante Regeln sind gleich.
+* **Redundanz** (`redundanz_refl`, `redundanz_trans`, `leerlauf_redundant`, `redundanz_antisymm`, `redundanz_iff_basis`): reflexiv und transitiv; die Regel, die nie etwas
+  anordnet, ist neben jeder Regel redundant; wechselseitig redundante Regeln sind gleich; die Form ist gleichwertig mit der von Offenes Recht.
 * **Mehrdeutigkeit** (`mehrdeutigkeit_irrefl`, `mehrdeutigkeit_symm`, `nicht_mehrdeutig_iff`, `mehrdeutigkeit_dreieck`, `mehrdeutigkeit_lesart_iff`,
-  `echtEnger_mehrdeutig`): irreflexiv, symmetrisch; keine Mehrdeutigkeit heißt Gleichheit der Lesarten; bei drei Lesarten sind zwei davon mehrdeutig,
-  wenn die äußeren es sind; zwei `ABGB.Auslegung.Lesart` sind mehrdeutig genau dann, wenn sie verschieden sind.
+  `echtEnger_mehrdeutig`): irreflexiv, symmetrisch; keine Mehrdeutigkeit heißt Gleichheit der Lesarten;
+  eine dritte Lesart ist zu mindestens einer von zwei mehrdeutigen Lesarten mehrdeutig; zwei `ABGB.Auslegung.Lesart` sind mehrdeutig genau dann, wenn sie verschieden sind.
 * **Verweis ins Leere** (`toter_verweis_iff`, `teilweise_leer_nicht_tot`, `tot_nicht_teilweise_leer`, `verweis_ins_leere_gdw_nicht_bestehend`) und **Zirkelverweis** (`selbstverweis_ist_zirkel`,
   `zweierzirkel`, `kein_zirkel_ohne_verweise`).
 * **Schwellensprung** (`schwellensprung_mono`, `kein_schwellensprung_bei_monotonie`): Je kleiner die verlangte Höhe, desto leichter; ist das Netto im Bemessungswert
   nicht fallend, gibt es keinen Sprung.
 
-Die Sätze sind Sätze über die Definitionen, nicht über das Recht. Jede Art hat ein Beispiel (`Befund.beispiel_widerspruch`, `beispiel_luecke`, `beispiel_leerlauf`,
+Die Sätze sind Sätze über die Definitionen, nicht über das Recht. Einige entfalten nur die Definition und sind so ausgewiesen (`redundanz_refl`, `leerlauf_iff`,
+`mehrdeutigkeit_irrefl`, `verweis_ins_leere_gdw_nicht_bestehend`, `toter_verweis_iff`, `selbstverweis_ist_zirkel`, `redundanz_iff_basis`). Jede Art hat ein Beispiel (`Befund.beispiel_widerspruch`, `beispiel_luecke`, `beispiel_leerlauf`,
 `beispiel_redundanz`, `beispiel_mehrdeutigkeit`, `beispiel_verweis_ins_leere`, `beispiel_zirkel`, `beispiel_schwellensprung`), das zeigt, dass sie nicht leer ist, und
 `beispielEintrag` für die Struktur `Befund.Eintrag`.
 
@@ -265,7 +268,7 @@ theorem luecke_cons_leerlauf {S F : Type} {r : Rechtsregel S F} {rs : List (Rech
       exact hl s
     · exact hn r' h
 
-/-- **Satz:** Im Leerlauf heißt: nirgends eine Rechtsfolge. -/
+/-- **Satz:** Im Leerlauf heißt: nirgends eine Rechtsfolge. (*Ausgewiesen:* entfaltet die Definition `Leerlauf` für `Option`.) -/
 theorem leerlauf_iff {S F : Type} (r : Rechtsregel S F) : Leerlauf r ↔ ¬ ∃ (s : S) (f : F), r s = some f := by
   constructor
   · rintro h ⟨s, f, hf⟩
@@ -276,7 +279,7 @@ theorem leerlauf_iff {S F : Type} (r : Rechtsregel S F) : Leerlauf r ↔ ¬ ∃ 
     | none => rfl
     | some f => exact absurd ⟨s, f, hs⟩ h
 
-/-- **Satz (reflexiv):** Jede Regel ist neben sich selbst redundant. -/
+/-- **Satz (reflexiv):** Jede Regel ist neben sich selbst redundant. (*Ausgewiesen:* entfaltet die Definition.) -/
 theorem redundanz_refl {S F : Type} (r : Rechtsregel S F) : Redundanz r r := fun _ _ h => h
 
 /-- **Satz (transitiv):** Ist `r₁` neben `r₂` und `r₂` neben `r₃` redundant, ist `r₁` neben `r₃` redundant. -/
@@ -306,9 +309,22 @@ theorem redundanz_antisymm {S F : Type} {r₁ r₂ : Rechtsregel S F}
       simp at this
   | some f => exact (h₁ s f hs).symm
 
+/-- **Satz (Form von Offenes Recht):** `Redundanz` ist gleichwertig mit der Form im Basismodul von Offenes Recht („Redundanz: Eine Regel ordnet nie etwas anderes an
+    als eine andere“, `∀ s, r₁ s ≠ none → r₁ s = r₂ s`). (*Ausgewiesen:* entfaltet die Definition; der Satz belegt nur, dass beide Formen dasselbe sagen.) -/
+theorem redundanz_iff_basis {S F : Type} (r₁ r₂ : Rechtsregel S F) :
+    Redundanz r₁ r₂ ↔ ∀ s, r₁ s ≠ none → r₁ s = r₂ s := by
+  constructor
+  · intro h s hs
+    cases h1 : r₁ s with
+    | none => exact absurd h1 hs
+    | some f => exact (h s f h1).symm
+  · intro h s f hf
+    have := h s (by rw [hf]; simp)
+    rw [← this, hf]
+
 /-! ## Sätze über Mehrdeutigkeit -/
 
-/-- **Satz (irreflexiv):** Eine Lesart ist mit sich selbst nie mehrdeutig. -/
+/-- **Satz (irreflexiv):** Eine Lesart ist mit sich selbst nie mehrdeutig. (*Ausgewiesen:* entfaltet die Definition.) -/
 theorem mehrdeutigkeit_irrefl {S E : Type} (l : S → E) : ¬ Mehrdeutigkeit l l := by
   rintro ⟨s, h⟩
   exact h rfl
@@ -380,7 +396,7 @@ theorem echtEnger_mehrdeutig {α : Type} {a b : ABGB.Auslegung.Lesart α} (h : a
 theorem verweis_ins_leere_gdw_nicht_bestehend {T Z : Type} (besteht : T → Z → Prop) (t : T) (z : Z) :
     VerweisInsLeere besteht t z ↔ ¬ besteht t z := Iff.rfl
 
-/-- **Satz:** Ein Verweis ist tot genau dann, wenn die Stelle an keinem Stichtag besteht. -/
+/-- **Satz:** Ein Verweis ist tot genau dann, wenn die Stelle an keinem Stichtag besteht. (*Ausgewiesen:* entfaltet die Definition, Logik der Quantoren.) -/
 theorem toter_verweis_iff {T Z : Type} (besteht : T → Z → Prop) (z : Z) :
     ToterVerweis besteht z ↔ ¬ ∃ t, besteht t z := by
   constructor
@@ -408,7 +424,7 @@ theorem Verweiskette.trans {Z : Type} {v : Z → Z → Prop} {a b c : Z}
   | direkt h => exact .verlaengert h h₂
   | verlaengert h _ ih => exact .verlaengert h (ih h₂)
 
-/-- **Satz:** Eine Stelle, die auf sich selbst verweist, ist ein Zirkelverweis. -/
+/-- **Satz:** Eine Stelle, die auf sich selbst verweist, ist ein Zirkelverweis. (*Ausgewiesen:* entfaltet die Definition.) -/
 theorem selbstverweis_ist_zirkel {Z : Type} {v : Z → Z → Prop} {z : Z} (h : v z z) : Zirkelverweis v :=
   ⟨z, .direkt h⟩
 

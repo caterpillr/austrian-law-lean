@@ -3,8 +3,10 @@ import AustrianLawLean.ZustG.Zustellung
 /-!
 # Zustellung durch Übersendung ins Ausland: wann sie zulässig ist und wann das Dokument als zugestellt gilt (§ 10 ZustG)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Zustellgesetz (ZustG, BGBl. Nr. 200/1982): § 10 (`NOR40192229`), § 26 (`NOR40096041`), § 35 (`NOR40211388`); AVG § 32
-(`NOR12063019`), § 33 (`NOR40254631`).
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Zustellgesetz (ZustG, BGBl. Nr. 200/1982): § 1 (`NOR40096019`), § 10 (`NOR40192229`), § 26 (`NOR40096041`), § 35
+(`NOR40211388`); AVG § 32 (`NOR12063019`), § 33 (`NOR40254631`); ABGB § 903 (`NOR12018627`). Den heutigen Wortlaut des § 10 (Übersendung, Zustellfiktion „zwei Wochen nach Übergabe“) hat
+BGBl. I Nr. 33/2013 eingeführt (§ 40 Abs 8 ZustG: in Kraft mit Ablauf des Monats der Kundmachung); die Fassungen davor (abgefragt mit `--datum 2007-06-01`, `2008-03-01`, `2010-06-01`,
+`2011-06-01`) ordneten „die Zustellung ohne Zustellversuch durch Hinterlegung bei der Behörde“ an, seit BGBl. I Nr. 5/2008 mit den Worten „so ist … vorzunehmen“.
 
 Zitate:
 * **§ 10 Abs 1 ZustG:** „Parteien und Beteiligten, die über keine inländische Abgabestelle verfügen, kann von der Behörde aufgetragen werden, innerhalb einer Frist von mindestens zwei Wochen für
@@ -14,25 +16,34 @@ Zitate:
 * **§ 10 Abs 2 ZustG:** „Eine Zustellung gemäß Abs. 1 ist nicht mehr zulässig, sobald die Partei bzw. der Beteiligte 1. einen Zustellungsbevollmächtigten namhaft gemacht hat oder 2. über eine inländische
   Abgabestelle verfügt und diese der Behörde bekannt gegeben hat.“
 * **§ 26 Abs 2 Satz 1 ZustG:** „Die Zustellung gilt als am dritten Werktag nach der Übergabe an das Zustellorgan bewirkt.“
+* **§ 1 ZustG:** „Dieses Bundesgesetz regelt die Zustellung der von Gerichten und Verwaltungsbehörden in Vollziehung der Gesetze zu übermittelnden Dokumente sowie die durch sie
+  vorzunehmende Zustellung von Dokumenten ausländischer Behörden.“
 * **§ 35 Abs 6 Satz 1 ZustG:** „Die Zustellung gilt als am ersten Werktag nach der Versendung der ersten elektronischen Verständigung bewirkt, wobei Samstage nicht als Werktage gelten.“
 * **§ 33 Abs 2 AVG:** „Fällt das Ende einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als
   letzter Tag der Frist anzusehen.“
+* **§ 903 Satz 3 ABGB:** „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle,
+  vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
 Abfragen am 10. 12. 2026: `ris.py judikatur "ZustG §10" --gericht Vwgh` (16 Treffer, 10 gelesen, dazu die übrigen mit `--anzahl 20`), `ris.py judikatur "ZustG §10" --gericht Justiz` (10 Treffer) und
-`ris.py judikatur --suchworte "zwei Wochen nach Übergabe an den Zustelldienst" --gericht Vwgh` (kein Treffer). Früher ergaben die Suchworte Sonntag, Feiertag, § 33 und 903 beim VwGH nichts.
+`ris.py judikatur --suchworte "zwei Wochen nach Übergabe an den Zustelldienst" --gericht Vwgh` (kein Treffer). Früher ergaben die Suchworte Sonntag, Feiertag, § 33 und 903 beim VwGH nichts. Im Review vom
+10. 12. 2026 zusätzlich: dieselben Suchworte beim OGH (`--gericht Justiz`, kein Treffer) und „Zustellung durch Übersendung“ beim VwGH (zwei Treffer zu anderen Fragen).
 **Zum Tag, an dem das übersandte Dokument als zugestellt gilt, fand sich keine Entscheidung, und zu einer Verschiebung bei Sonntag, Samstag oder Feiertag auch nicht.** Die Rechtssätze betreffen den
 Auftrag, einen Zustellungsbevollmächtigten namhaft zu machen:
-* **VwGH 2006/15/0207** (22. 4. 2009, `ECLI:AT:VWGH:2009:2006150207.X03`): Die Aufforderung nach § 10 ZustG ist „ein verfahrensrechtlicher Bescheid“, der „tatsächlich bekämpft werden muss, wenn die zwingende
-  Rechtsfolge des zweiten Satzes leg.cit. nicht eintreten soll“. Das Modell nimmt den Auftrag als gegeben (`Uebersendung.Auftrag`); die Bekämpfung ist nicht modelliert. Dort auch `ECLI:AT:VWGH:2009:2006150207.X05`:
-  „Ab dem Zeitpunkt, an dem eine Partei einen tauglichen Zustellungsbevollmächtigten benennt, ist diesem mit Wirkung für die Partei zuzustellen.“ Das gleicht dem Wortlaut des Abs 2 Z 1.
-* **OGH RS0124260:** „Der Auftrag nach § 10 ZustG ist ein abgesondert anfechtbarer Beschluss.“ (Justiz.)
+* **VwGH 2006/15/0207** (22. 4. 2009, `ECLI:AT:VWGH:2009:2006150207.X03`): Die Aufforderung nach § 10 ZustG stellt „einen verfahrensrechtlichen Bescheid dar“, der „tatsächlich bekämpft werden muss, wenn die
+  zwingende Rechtsfolge des zweiten Satzes leg.cit. nicht eintreten soll“ (ebenso VwGH 2013/16/0045 vom 20. 11. 2014). Die „zwingende Rechtsfolge“ ist die Hinterlegung bei der Behörde der alten Fassung („so ist …
+  vorzunehmen“); der heutige Satz 2 sagt „kann … erfolgen“. Das Modell nimmt den Auftrag als gegeben (`Uebersendung.Auftrag`); die Bekämpfung ist nicht modelliert. Dort auch
+  `ECLI:AT:VWGH:2009:2006150207.X05`: „Ab dem Zeitpunkt, an dem eine Partei einen tauglichen Zustellungsbevollmächtigten benennt, ist diesem mit Wirkung für die Partei zuzustellen.“ Das gleicht dem Wortlaut
+  des Abs 2 Z 1; der Rest dieses Rechtssatzes betrifft „Hinterlegungen ohne Zustellversuch“ der alten Fassung.
+* **OGH RS0124260:** „Der Auftrag nach § 10 ZustG ist ein abgesondert anfechtbarer Beschluss.“ (Justiz; 10 Ob 59/08m und 2 Ob 101/14p vom 27. 11. 2014, nach dem Fassungswechsel; welche Fassung diese anwendet, ist nicht geprüft.)
 * **OGH RS0115089:** Eine Aufforderung nach § 10 ist unzulässig, wenn die Partei im Ausland einen Verfahrenshelfer nach § 64 Abs 1 Z 3 ZPO hat und die Zustellung an diesen möglich ist (nicht modelliert).
-**Vorsicht:** Die Rechtssätze bis 2009 sprechen noch von Zustellung durch Hinterlegung bei der Behörde (etwa OGH RS0110393), der geltende Wortlaut von Übersendung. Den Fassungswechsel (der VwGH nennt
-„ZustG § 10 Abs 1 idF 2008/I/005“) hat dieses Modul nicht im Einzelnen geprüft; die Rechtssätze zum Auftrag werden nur dort genannt, wo sie dem heutigen Wortlaut entsprechen.
+**Vorsicht:** Die Rechtssätze stammen aus Entscheidungen von 1986 bis 2014 (VwGH 16, OGH und OLG 10); keiner betrifft die Übersendung oder die Zustellfiktion von zwei Wochen. Die älteren nennen ausdrücklich die
+Hinterlegung bei der Behörde (etwa OGH RS0110393 und RS0119476, VwGH 2006/15/0207 X05 und 2008/17/0100 zur Fassung BGBl. I Nr. 5/2008), und VwGH 2013/16/0045 (20. 11. 2014) wiederholt die „zwingende Rechtsfolge“
+der alten Fassung. Die Rechtssätze zum Auftrag werden nur dort genannt, wo sie dem heutigen
+Wortlaut entsprechen; ob sie für die heutige Fassung fortgelten, sagt keiner von ihnen (Review vom 10. 12. 2026).
 
 ## Lesarten: wann gilt das Dokument als zugestellt?
 
@@ -45,8 +56,11 @@ Fällt er auf einen Sonntag, Samstag oder Feiertag, gibt es drei Möglichkeiten 
 * **`sonntagFeiertag`: Verschiebung auf den nächsten Werktag, wobei der Samstag Werktag ist.** Der Tag wird auf den nächsten Tag verschoben, der kein Sonntag und kein gesetzlicher Feiertag ist (der Werktagsbegriff
   `AVG.Fristen.werktagMoSa`, Lesart des § 26 Abs 2 ZustG; Gegenschluss: § 35 Abs 6 nimmt die Samstage ausdrücklich aus; Karfreitag und 24. Dezember zählen wie dort als Werktage). **Anwendung:**
   § 26 Abs 2 zählt Werktage, § 10 Abs 1 Satz 3 nennt keine; der Werktagsbegriff wird nur zur Verschiebung herangezogen.
-Das sind Lesarten des Modells, keine Entscheidung: Keine nennt eine Norm als Rechtsfolge der Zustellfiktion. Die Plattform Offenes Recht hat die Frage unabhängig als Mehrdeutigkeit gemeldet
-(Befund 3, https://offenesrecht.at/#/code/befund/3, 10. 12. 2026).
+Das sind Lesarten des Modells, keine Entscheidung: Keine nennt eine Norm als Rechtsfolge der Zustellfiktion. **Welche Fristregel als Vorbild dient, hängt am Verfahren:** Das ZustG gilt für Gerichte und
+Verwaltungsbehörden (§ 1). `avg33` nimmt § 33 Abs 2 AVG zum Vorbild und passt so nur zum Verfahren nach dem AVG; für andere Verfahren wäre das Vorbild deren eigene Fristregel (nicht geprüft). Im Ergebnis
+gleich wie `sonntagFeiertag` rechnet § 903 Satz 3 ABGB sinngemäß („Sonntag oder anerkannten Feiertag“, „der nächstfolgende Werktag“; der Samstag ist dort Werktag). Diese Lesart nimmt die Plattform Offenes Recht
+(Befund 3, https://offenesrecht.at/#/code/befund/3, 10. 12. 2026), die die Frage unabhängig als Mehrdeutigkeit gemeldet hat; der Satz 3 des § 903 ABGB spricht aber von der Abgabe einer Erklärung oder einer
+Leistung, nicht von einer Zustellung (Analogie).
 
 ## Befunde
 
@@ -68,7 +82,8 @@ ein Tag; der Zeitpunkt (Uhrzeit) und der Nachweis der Übergabe sind nicht model
 
 ## Nicht modelliert
 
-* Der Auftrag selbst (Bescheid, Ermessen, Bekämpfung, Fristberechnung der mindestens zwei Wochen ab Zustellung des Auftrags), der Fall des Verfahrenshelfers (OGH RS0115089), die Zustellung ins Ausland nach § 11 ZustG und
+* Der Auftrag selbst (Bescheid, Ermessen, Bekämpfung, Fristberechnung der mindestens zwei Wochen ab Zustellung des Auftrags), ob das Verfahren vom Auftrag erfasst ist („für bestimmte oder für alle …
+  Verfahren“), das Ermessen bei der Übersendung selbst (Satz 2: „kann“), der Fall des Verfahrenshelfers (OGH RS0115089), die Zustellung ins Ausland nach § 11 ZustG und
   Zustellung nach zwischenstaatlichen Abkommen, die Folgen der Zustellfiktion für Rechtsmittelfristen. Selbst wenn die Zustellfiktion nicht verschoben wird (`ohne`), verschiebt § 33 Abs 2 AVG ein Fristende, das auf einen freien Tag
   fällt; dies ist die Frage der folgenden Frist und hier nicht gerechnet.
 * Dass ein Zustellmangel nach § 7 ZustG geheilt sein kann, und der Gegenbeweis der Nichtzustellung.
