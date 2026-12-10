@@ -56,7 +56,7 @@ Art 12 StGG („Die österreichischen Staatsbürger“, `StGG/Grundrechte.lean`)
 
 **Vorfrage und Nachbarmodule.** Der Fall setzt voraus, dass überhaupt eine Versammlung im Sinn des VersG
 vorliegt. Ob das so ist, entscheidet der Versammlungsbegriff der Rechtsprechung (Zusammenkunft mehrerer
-Menschen, Absicht gemeinsamen Wirkens): `VersG.Begriff` (`einordnen`, `istVersammlung`); eine einzelne Person
+Menschen, Absicht gemeinsamen Wirkens): `VersG.Begriff` (`einordnen`, `VersG.Begriff.istVersammlung`); eine einzelne Person
 oder mehrere Personen, die nur ihre Meinung mitteilen, sind keine Versammlung, dann gibt es weder Anzeigepflicht
 noch Untersagung nach dem VersG (Fall 7.13, `Faelle.Einzelkundgebung`). Die Anzeigefrist rechnet `VersG.Anzeige`
 auf die Minute; `Faelle.Einzelkundgebung.bruecke_fall_7_2` zeigt, dass `angezeigtRechtzeitig` (Stunden) und

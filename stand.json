@@ -2550,7 +2550,8 @@
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
-        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Ueberholen.lean"
       ]
     },
     {
@@ -19417,7 +19418,8 @@
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
         "AustrianLawLean/KFG/Mietfahrzeug.lean",
-        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
+        "AustrianLawLean/Faelle/Unfallflucht.lean"
       ],
       "notiz": "Abs 1 Z 1, 2 lit e, 3, Abs 2 und 9 zitiert"
     },
@@ -45759,6 +45761,100 @@
       "dateien": [
         "AustrianLawLean/EisbBFG/Schlichtung.lean"
       ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40214078",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean",
+        "AustrianLawLean/Faelle/Unfallflucht.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40245666",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40245669",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrordnung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 Satz 1 zitiert; Abs 5 Satz 2 nicht modelliert"
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12159061",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12155397",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40276967",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ],
+      "notiz": "Vorbeifahren (nicht Überholen, das ist § 15)"
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12155399",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40173622",
+      "dateien": [
+        "AustrianLawLean/StGB/Imstichlassen.lean",
+        "AustrianLawLean/Faelle/Unfallflucht.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40173623",
+      "dateien": [
+        "AustrianLawLean/StGB/Imstichlassen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -54996,6 +55092,241 @@
       "gesichtet": [
         "JWR_2006070083_20080529X03@2026-12-10"
       ]
+    },
+    {
+      "gesichtet": [
+        "JJR_20050302_OGH0002_0070OB00299_04B0000_001@2026-12-10",
+        "JJR_19781214_OGH0002_0070OB00046_7800000_001@2026-12-10",
+        "JJR_19921001_OGH0002_0070OB00019_9200000_001@2026-12-10",
+        "JJR_19950531_OGH0002_0070OB00023_9500000_001@2026-12-10",
+        "JJR_20200916_OGH0002_0070OB00134_20M0000_001@2026-12-10",
+        "JJR_19760318_OGH0002_0100OS00023_7600000_001@2026-12-10",
+        "JJR_19960919_OGH0002_0020OB02264_96X0000_001@2026-12-10",
+        "JJR_19800904_OGH0002_0120OS00087_8000000_001@2026-12-10",
+        "JJR_19750619_OGH0002_0070OB00115_7500000_001@2026-12-10",
+        "JJR_19750619_OGH0002_0070OB00115_7500000_002@2026-12-10"
+      ],
+      "norm": "StVO §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026020127_20260909L01@2026-12-10",
+        "JWR_2026020127_20260909L02@2026-12-10",
+        "JWR_2026020127_20260909L03@2026-12-10",
+        "JWR_2026020127_20260909L04@2026-12-10",
+        "JWR_2026020127_20260909L05@2026-12-10",
+        "JWR_2026020091_20260720L01@2026-12-10",
+        "JWR_2026020124_20260720L01@2026-12-10",
+        "JWR_2026020124_20260720L02@2026-12-10",
+        "JWR_2026020124_20260720L03@2026-12-10",
+        "JWR_2026020124_20260720L04@2026-12-10",
+        "JWR_2026020124_20260720L05@2026-12-10",
+        "JWR_2026020124_20260720L06@2026-12-10",
+        "JWR_2024020082_20260423L01@2026-12-10",
+        "JWR_2024020082_20260423L02@2026-12-10",
+        "JWR_2024020082_20260423L03@2026-12-10",
+        "JWR_2024020082_20260423L07@2026-12-10",
+        "JWR_2026020006_20260311L01@2026-12-10",
+        "JWR_2026010011_20260217L04@2026-12-10",
+        "JWR_2025020149_20250918L01@2026-12-10",
+        "JWR_2025020149_20250918L02@2026-12-10"
+      ],
+      "norm": "StVO 1960 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JFR_09909298_08B00559_01@2026-12-10",
+        "JFR_09989691_99G00267_01@2026-12-10",
+        "JFR_10019071_97A00035_01@2026-12-10",
+        "JFR_10128870_87B00367_01@2026-12-10",
+        "JFR_19790307_77B00366_01@2026-12-10",
+        "JFR_19740927_73B00308_01@2026-12-10",
+        "JFR_19710928_71B00047_01@2026-12-10",
+        "JFR_19660315_65B00286_01@2026-12-10",
+        "JFR_19621015_62B00122_01@2026-12-10"
+      ],
+      "norm": "StVO 1960 §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026020124_20260720L04@2026-12-10",
+        "JWR_2024020082_20260423L02@2026-12-10",
+        "JWR_2024020212_20241016L01@2026-12-10",
+        "JWR_2020020249_20220314L01@2026-12-10",
+        "JWR_2020020249_20220314L03@2026-12-10",
+        "JWR_2021020038_20210429L01@2026-12-10",
+        "JWR_2019020062_20191029L01@2026-12-10",
+        "JWR_2019020070_20190415L01@2026-12-10",
+        "JWR_2018020311_20190130L01@2026-12-10",
+        "JWR_2018020311_20190130L02@2026-12-10",
+        "JWR_2007020105_20071214X01@2026-12-10",
+        "JWR_2004020003_20040511X01@2026-12-10",
+        "JWR_2003020279_20040326X02@2026-12-10",
+        "JWR_2001030100_20010425X03@2026-12-10",
+        "JWR_2000030264_20001115X02@2026-12-10",
+        "JWR_2000030264_20001115X04@2026-12-10",
+        "JWR_1993020269_19931124X01@2026-12-10",
+        "JWR_1992030099_19931027X02@2026-12-10",
+        "JWR_1993020166_19930929X03@2026-12-10",
+        "JWR_1992020292_19930224X01@2026-12-10"
+      ],
+      "norm": "StVO 1960 §4 Abs5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026020091_20260720L01@2026-12-10",
+        "JWR_2023110032_20230629L01@2026-12-10",
+        "JWR_2021020038_20210429L01@2026-12-10",
+        "JWR_2019020062_20191029L01@2026-12-10",
+        "JWR_2018020274_20190130L01@2026-12-10",
+        "JWR_2018020311_20190130L01@2026-12-10",
+        "JWR_2015020177_20150923L01@2026-12-10",
+        "JWR_2011110214_20121016X01@2026-12-10",
+        "JWR_2005090044_20071213X02@2026-12-10",
+        "JWR_2002030112_20030625X04@2026-12-10"
+      ],
+      "norm": "StVO 1960 §4 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Unfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19731005_OGH0002_0110OS00097_7300000_001@2026-12-10",
+        "JJR_19720406_OGH0002_0020OB00281_7100000_001@2026-12-10",
+        "JJR_19700618_OGH0002_0020OB00185_7000000_001@2026-12-10",
+        "JJR_19690904_OGH0002_0020OB00206_6900000_001@2026-12-10",
+        "JJR_19691113_OGH0002_0020OB00308_6900000_002@2026-12-10",
+        "JJR_19691120_OGH0002_0020OB00210_6900000_001@2026-12-10",
+        "JJR_19771222_OGH0002_0020OB00212_7700000_002@2026-12-10",
+        "JJR_19760129_OGH0002_0020OB00283_7500000_002@2026-12-10",
+        "JJR_19740312_OGH0002_0080OB00032_7400000_001@2026-12-10",
+        "JJR_19691113_OGH0002_0020OB00308_6900000_003@2026-12-10"
+      ],
+      "norm": "StVO §7 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19571113_OGH0002_0020OB00472_5700000_001@2026-12-10",
+        "JJR_19580430_OGH0002_0020OB00625_5700000_001@2026-12-10",
+        "JJR_19691204_OGH0002_0110OS00135_6900000_001@2026-12-10",
+        "JJR_19630321_OGH0002_0020OB00064_6300000_003@2026-12-10",
+        "JJR_19691211_OGH0002_0020OB00352_6900000_002@2026-12-10",
+        "JJR_19710922_OGH0002_0110OS00083_7100000_001@2026-12-10",
+        "JJR_19771020_OGH0002_0020OB00191_7700000_001@2026-12-10",
+        "JJR_20090903_OGH0002_0020OB00023_09K0000_001@2026-12-10",
+        "JJR_19700430_OGH0002_0020OB00138_7000000_002@2026-12-10",
+        "JJR_19930617_OGH0002_0020OB00021_9300000_001@2026-12-10"
+      ],
+      "norm": "StVO §11 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Fahrordnung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19640116_OGH0002_0110OS00212_6300000_003@2026-12-10",
+        "JJR_19630314_OGH0002_0020OB00348_6200000_001@2026-12-10",
+        "JJR_19640116_OGH0002_0110OS00212_6300000_002@2026-12-10",
+        "JJR_19621025_OGH0002_0110OS00221_6200000_002@2026-12-10",
+        "JJR_19680905_OGH0002_0020OB00174_6800000_001@2026-12-10",
+        "JJR_19680606_OGH0002_0020OB00094_6800000_003@2026-12-10",
+        "JJR_19630917_OGH0002_0110OS00110_6300000_002@2026-12-10",
+        "JJR_19611109_OGH0002_0090OS00225_6100000_001@2026-12-10"
+      ],
+      "norm": "StVO 1960 §16",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19680208_OGH0002_0020OB00006_6800000_001@2026-12-10",
+        "JJR_19681018_OGH0002_0020OB00268_6800000_003@2026-12-10",
+        "JJR_19680606_OGH0002_0020OB00109_6800000_001@2026-12-10"
+      ],
+      "norm": "StVO 1960 §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_20190528_OGH0002_0020OB00226_18A0000_001@2026-12-10",
+        "JJR_19780209_OGH0002_0020OB00013_7800000_001@2026-12-10",
+        "JJR_19650712_OGH0002_0020OB00196_6500000_001@2026-12-10",
+        "JJR_19710211_OGH0002_0020OB00317_7000000_001@2026-12-10",
+        "JJR_19990128_OGH0002_0020OB00016_99P0000_001@2026-12-10",
+        "JJR_19850117_OGH0002_0080OB00035_8400000_002@2026-12-10",
+        "JJR_19760929_OGH0002_0080OB00147_7600000_001@2026-12-10",
+        "JJR_19670316_OGH0002_0110OS00005_6700000_002@2026-12-10",
+        "JJR_19850530_OGH0002_0120OS00046_8500000_001@2026-12-10",
+        "JJR_19830712_OGH0002_0020OB00137_8300000_001@2026-12-10"
+      ],
+      "norm": "StVO §18 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2026030007_20260129L02@2026-12-10",
+        "JWR_2023110128_20251014L01@2026-12-10",
+        "JWR_2023110128_20251014L03@2026-12-10",
+        "JWR_2022020117_20230213L01@2026-12-10",
+        "JWR_2021110182_20220826L01@2026-12-10",
+        "JWR_2021020250_20220426L01@2026-12-10",
+        "JWR_2021020105_20210511L01@2026-12-10",
+        "JWR_2020030138_20210128L05@2026-12-10",
+        "JWR_2018020252_20181127M01@2026-12-10",
+        "JWR_2018020252_20181127M02@2026-12-10"
+      ],
+      "norm": "StVO 1960 §18 Abs1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JJR_19760318_OGH0002_0100OS00023_7600000_009@2026-12-10",
+        "JJR_19760318_OGH0002_0100OS00023_7600000_011@2026-12-10",
+        "JJR_19840913_OGH0002_0120OS00116_8400000_003@2026-12-10",
+        "JJR_19840913_OGH0002_0120OS00116_8400000_002@2026-12-10",
+        "JJR_19760824_OGH0002_0100OS00049_7600000_005@2026-12-10",
+        "JJR_19760318_OGH0002_0100OS00023_7600000_012@2026-12-10",
+        "JJR_19801126_OGH0002_0110OS00160_8000000_001@2026-12-10"
+      ],
+      "norm": "StGB §94",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Imstichlassen.lean"
+      ]
     }
   ],
   "abdeckung": [
@@ -55398,6 +55729,169 @@
         "§ 32": "offen",
         "§ 33": "offen",
         "§ 34": "offen"
+      }
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "dateien": [
+        "AustrianLawLean/StVO/Alkohol.lean",
+        "AustrianLawLean/StVO/Fahrordnung.lean",
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Ueberholen.lean",
+        "AustrianLawLean/StVO/Unfall.lean",
+        "AustrianLawLean/StVO/Verkehrsfremd.lean",
+        "AustrianLawLean/StVO/Vorrang.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "offen",
+        "§ 1": "offen",
+        "§ 2": "offen",
+        "§ 3": "modelliert: Abs 1 und 2 (Vertrauensgrundsatz, zitiert)",
+        "§ 4": "modelliert: Abs 1 bis 6 (Pflichten nach Verkehrsunfall); Strafen nach § 99 in Lauf 2",
+        "§ 5": "modelliert: Alkohol (Abs 1); Abs 2 bis 12 (Untersuchungen) nicht",
+        "§ 5a": "offen",
+        "§ 5b": "offen",
+        "§ 6": "offen",
+        "§ 7": "modelliert: Abs 1 bis 6 (allgemeine Fahrordnung)",
+        "§ 8": "offen",
+        "§ 8a": "offen",
+        "§ 8b": "offen",
+        "§ 9": "offen",
+        "§ 10": "offen",
+        "§ 11": "modelliert: Abs 1 bis 5 Satz 1 (Abs 5 Satz 2 nicht)",
+        "§ 12": "modelliert: Abs 1 bis 5 (Einordnen)",
+        "§ 13": "offen",
+        "§ 14": "offen",
+        "§ 15": "offen",
+        "§ 16": "modelliert: Abs 1 bis 3 (Überholverbote)",
+        "§ 17": "modelliert: Abs 1 bis 4 (Vorbeifahren; Abs 2a Satz 2 nicht)",
+        "§ 18": "modelliert: Abs 1 bis 4 (Hintereinanderfahren)",
+        "§ 19": "modelliert: Vorrang",
+        "§ 20": "modelliert: Geschwindigkeit (Abs 1 bis 2, Ortsgebiet und Freiland)",
+        "§ 21": "offen",
+        "§ 22": "offen",
+        "§ 23": "offen",
+        "§ 24": "offen",
+        "§ 25": "offen",
+        "§ 26": "offen",
+        "§ 26a": "offen",
+        "§ 27": "offen",
+        "§ 28": "offen",
+        "§ 29": "offen",
+        "§ 29a": "offen",
+        "§ 29b": "offen",
+        "§ 30": "offen",
+        "§ 31": "offen",
+        "§ 32": "offen",
+        "§ 33": "offen",
+        "§ 34": "offen",
+        "§ 35": "offen",
+        "§ 36": "offen",
+        "§ 37": "offen",
+        "§ 38": "offen",
+        "§ 39": "offen",
+        "§ 40": "offen",
+        "§ 41": "offen",
+        "§ 42": "offen",
+        "§ 43": "offen",
+        "§ 44": "offen",
+        "§ 44a": "offen",
+        "§ 44b": "offen",
+        "§ 44c": "offen",
+        "§ 44d": "offen",
+        "§ 45": "offen",
+        "§ 46": "offen",
+        "§ 47": "offen",
+        "§ 48": "offen",
+        "§ 49": "offen",
+        "§ 50": "offen",
+        "§ 51": "offen",
+        "§ 52": "offen",
+        "§ 53": "offen",
+        "§ 54": "offen",
+        "§ 55": "offen",
+        "§ 56": "offen",
+        "§ 56a": "offen",
+        "§ 57": "offen",
+        "§ 58": "offen",
+        "§ 59": "offen",
+        "§ 60": "offen",
+        "§ 61": "offen",
+        "§ 62": "offen",
+        "§ 64": "offen",
+        "§ 65": "offen",
+        "§ 66": "offen",
+        "§ 67": "offen",
+        "§ 68": "offen",
+        "§ 68a": "offen",
+        "§ 69": "offen",
+        "§ 70": "offen",
+        "§ 71": "offen",
+        "§ 72": "offen",
+        "§ 73": "offen",
+        "§ 74": "offen",
+        "§ 75": "offen",
+        "§ 76": "offen",
+        "§ 76a": "offen",
+        "§ 76b": "offen",
+        "§ 76c": "offen",
+        "§ 76d": "offen",
+        "§ 77": "offen",
+        "§ 78": "offen",
+        "§ 79": "offen",
+        "§ 80": "offen",
+        "§ 81": "offen",
+        "§ 82": "modelliert: Abs 1, 3 und 5 (Benützung der Straße zu verkehrsfremden Zwecken)",
+        "§ 83": "nicht modelliert: nur genannt (Prüfung des Vorhabens)",
+        "§ 84": "offen",
+        "§ 85": "offen",
+        "§ 86": "modelliert: Anzeige von Versammlungen unter freiem Himmel (drei Tage)",
+        "§ 87": "offen",
+        "§ 88": "offen",
+        "§ 88a": "offen",
+        "§ 89": "offen",
+        "§ 89a": "offen",
+        "§ 90": "offen",
+        "§ 91": "offen",
+        "§ 92": "offen",
+        "§ 93": "offen",
+        "§ 94": "offen",
+        "§ 94a": "offen",
+        "§ 94b": "offen",
+        "§ 94c": "offen",
+        "§ 94d": "offen",
+        "§ 94e": "offen",
+        "§ 94f": "offen",
+        "§ 95": "offen",
+        "§ 96": "offen",
+        "§ 97": "offen",
+        "§ 97a": "offen",
+        "§ 98": "offen",
+        "§ 98a": "offen",
+        "§ 98b": "offen",
+        "§ 98c": "offen",
+        "§ 98d": "offen",
+        "§ 98e": "offen",
+        "§ 98f": "offen",
+        "§ 98g": "offen",
+        "§ 98h": "offen",
+        "§ 99": "modelliert: Abs 1 bis 1b, 2d bis 2f, 3, 4 lit c, 6 lit c (Teil; übrige Absätze in AP 178 Lauf 2)",
+        "§ 99a": "offen",
+        "§ 99b": "offen",
+        "§ 99c": "offen",
+        "§ 99d": "offen",
+        "§ 100": "offen",
+        "§ 101": "offen",
+        "§ 102": "offen",
+        "§ 102a": "offen",
+        "§ 103": "offen",
+        "§ 104": "offen",
+        "§ 105": "offen",
+        "§ 106": "offen",
+        "Art. 2": "offen",
+        "Art. 3": "offen",
+        "Art. 4": "offen"
       }
     }
   ]
