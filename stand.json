@@ -7921,7 +7921,8 @@
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/LDG/Ruhestand.lean"
       ]
     },
     {
@@ -9447,9 +9448,22 @@
       "nummer": "5",
       "dokumentnummer": "NOR12010626",
       "dateien": [
-        "AustrianLawLean/WaffG/Waffenverbot.lean"
+        "AustrianLawLean/WaffG/Waffenverbot.lean",
+        "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/LDG/Ernennung.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
+    },
+    {
+      "kurz": "FristenÜbk",
+      "gesetzesnummer": "10000765",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40232557",
+      "dateien": [
+        "AustrianLawLean/LDG/Ruhestand.lean"
+      ],
+      "notiz": "Erklärung der Republik Österreich (Ausschluss von Art 5 nur für Wahlen, Volksabstimmungen, Volksbegehren); Issue #271"
     },
     {
       "kurz": "WaffG",

@@ -1,4 +1,5 @@
 import AustrianLawLean.LDG.Berufsschule
+import AustrianLawLean.LDG.Ruhestand
 
 /-!
 # Landeslehrer: Sonderurlaub, Karenzurlaub, Pflegekarenz, Sabbatical und Pflegefreistellung (§§ 57, 58, 58c, 58d, 59 LDG 1984)
@@ -71,7 +72,10 @@ Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer,
 * § 58c Abs 1a: „mindestens einen Monat und höchstens drei Monate“ rechnet das Modell in ganzen Monaten (`dauerMonate`); wie Teilmonate oder Dauern über Monatsgrenzen zu zählen sind, regelt der Text nicht. „Grundsätzlich nur einmal“:
   das Modell kennt keine weiteren Ausnahmen als die Erhöhung des Pflegebedarfs um eine Pflegegeldstufe (einmalig). **Lesart.**
 * § 58c Abs 3: Der Antrag ist rechtzeitig, wenn der Tag gleicher Benennung zwei Monate nach der Antragstellung nicht nach dem Wirksamkeitsbeginn liegt (wie bei `LDG.Lehrverpflichtung.antragRechtzeitig`).
-* § 58c Abs 4: Zwei Wochen nach dem Wegfall: 14 Tage nach dem Tag des Wegfalls, ohne Verschiebung nach § 33 Abs 2 AVG (ob er gilt, ist offen). **Lesart.**
+* § 58c Abs 4: Zwei Wochen nach dem Wegfall: `meldungSpaetestens` liefert das rechnerische Fristende, 14 Tage nach dem Tag des Wegfalls, ohne Verschiebung; `meldungMitKalender` verschiebt auf den nächsten Werktag. **Issue #271, teilweise (Stand 10. 12. 2026):**
+  Die Meldung ist eine Handlung, die innerhalb der Frist vorzunehmen ist; fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, schließt die Frist den nächsten Werktag ein, nach § 33 Abs 2 AVG (verfahrensrechtliche Frist) oder nach Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen,
+  BGBl. Nr. 254/1983 (materiell-rechtliche Frist). Wortlaut, Entscheidungen (VwGH 95/18/0850, 95/18/0786, 95/02/0014) und der Kalenderunterschied (24. Dezember) stehen in `LDG.Ruhestand` (Abschnitt „Annahmen und Lesarten“, § 14 Abs 3). Zu § 58c LDG gibt es keine Entscheidung zur Fristberechnung;
+  die Übertragung ist Analogie und Auslegung des Übereinkommens. Welche der beiden Regeln gilt, ist **offen**; das Ergebnis ist bei beiden dasselbe, außer am 24. Dezember.
 
 ## Nicht modelliert
 
@@ -203,6 +207,20 @@ def meldungSpaetestens (wegfall : Datum) : Datum := plusTage wegfall 14
 set_option maxRecDepth 100000 in
 /-- Beispiel: Wegfall am 20. 1. 2027: Meldung spätestens am 3. 2. 2027; Wegfall am 20. 2. 2028 (Schaltjahr): 5. 3. 2028. -/
 theorem meldung_grenze : meldungSpaetestens ⟨2027, 1, 20⟩ = ⟨2027, 2, 3⟩ ∧ meldungSpaetestens ⟨2028, 2, 20⟩ = ⟨2028, 3, 5⟩ := by
+  decide
+
+/-- Abs 4 mit Verschiebung: Fällt das rechnerische Ende (14 Tage nach dem Tag des Wegfalls) auf einen Samstag, Sonntag oder Feiertag des Kalenders `k`, ist der nächste Werktag der letzte Tag der Meldung (Issue #271, siehe Kopf). -/
+def meldungMitKalender (k : AVG.Fristen.Kalender) (wegfall : Datum) : Datum :=
+  LDG.Ruhestand.fristendeNachKalender k (meldungSpaetestens wegfall)
+
+set_option maxRecDepth 100000 in
+/-- Beispiel aus Issue #271 (Kalender 2026 und 2027): Wegfall am Samstag, 23. 1. 2027: rechnerisch Samstag, 6. 2. 2027, letzter Tag Montag, 8. 2. 2027. Wegfall am 23. 12. 2026: rechnerisch der 6. 1. 2027 (Heilige Drei Könige), letzter Tag Donnerstag, 7. 1. 2027.
+    Gegenprobe: Wegfall am 20. 1. 2027 (Mittwoch): Ende Mittwoch, 3. 2. 2027, unverschoben. -/
+theorem meldung_verschiebung :
+    meldungMitKalender AVG.Fristen.kalender2026 ⟨2027, 1, 23⟩ = ⟨2027, 2, 8⟩ ∧
+    meldungMitKalender AVG.Fristen.kalender2026 ⟨2026, 12, 23⟩ = ⟨2027, 1, 7⟩ ∧
+    meldungMitKalender AVG.Fristen.kalender2026 ⟨2027, 1, 20⟩ = ⟨2027, 2, 3⟩ ∧
+    meldungSpaetestens ⟨2027, 1, 23⟩ = ⟨2027, 2, 6⟩ := by
   decide
 
 /-! ## Sabbatical (§ 58d LDG) -/

@@ -1,4 +1,5 @@
 import AustrianLawLean.BDG.Ruhestand
+import AustrianLawLean.AVG.Fristen
 
 /-!
 # Landeslehrer: Ruhestand, Korridorpension, Austritt und Wiederaufnahme (§§ 12, 13c, 14, 17, 121j LDG 1984)
@@ -77,7 +78,15 @@ Abgefragt: `ris.py judikatur "LDG 1984 §12" --gericht Vwgh --text` (117 Treffer
 * Dienstunfähigkeit ist durch zwei Angaben des Aufrufers dargestellt (Prognose in Monaten, zumutbarer gleichwertiger Arbeitsplatz). Die Dienstbehörde kann das Ergebnis nicht durch eine Zuweisung auf Zeit abwenden
   (das kennt § 14 Abs 5 BDG, nicht § 12 LDG).
 * „Noch nicht vollendet“ (§ 14 Abs 2) nach der Konvention des Repositories (`Grundlagen.Lebensalter`): am Geburtstag ist das Lebensjahr vollendet.
-* „Zwei Wochen nach Rechtskraft“ (§ 14 Abs 3): vierzehn Tage nach dem Tag der Rechtskraft (`Grundlagen.Datum.plusTage`); die Frist wird nicht nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) verschoben; ob § 33 AVG hier gilt, ist offen (keine Entscheidung gefunden): **Lesart, Issue-Kandidat.**
+* „Zwei Wochen nach Rechtskraft“ (§ 14 Abs 3): `wiederaufnahme` liefert das rechnerische Fristende, vierzehn Tage nach dem Tag der Rechtskraft (`Grundlagen.Datum.plusTage`), ohne Verschiebung. Die Verschiebung auf den nächsten Werktag rechnet `dienstantrittMitKalender`;
+  der Feiertagskalender ist Parameter des Aufrufers. **Issue #271, teilweise (Stand 10. 12. 2026):** Der Dienstantritt ist eine Handlung, die vor Ablauf der Frist vorzunehmen ist. Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, schließt die Frist nach beiden in Frage kommenden Regeln den nächsten Werktag ein:
+  ist sie verfahrensrechtlich, nach § 33 Abs 2 AVG („Fällt das Ende einer Frist auf einen Samstag, Sonntag, gesetzlichen Feiertag, Karfreitag oder 24. Dezember, so ist der nächste Tag, der nicht einer der vorgenannten Tage ist, als letzter Tag der Frist anzusehen.“, NOR40254631); ist sie materiell-rechtlich, nach Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, BGBl. Nr. 254/1983 (NOR12010626):
+  „Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag, der wie ein gesetzlicher Feiertag behandelt wird, so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“ Das Übereinkommen gilt nach Art 1 Abs 1 für „Fristen auf dem Gebiet des Zivil-, Handels- und Verwaltungsrechts einschließlich des diese Gebiete betreffenden Verfahrensrechts“;
+  Österreichs Erklärung nach Art 1 Abs 2 schließt Art 5 nur für Wahlen und für Volksabstimmungen und Volksbegehren aus (NOR40232557). Entscheidungen: VwGH 18. 5. 1995, 95/18/0850 (Rechtssatz JWR_1995180850_19950518X01, Entscheidungstext JWT_1995180850_19950518X00; ebenso 14. 12. 1995, 95/18/0786, JWR_1995180786_19951214X01), zur Frist des § 6 Abs 3 Aufenthaltsgesetz 1992:
+  „Da es sich bei der Frist des § 6 Abs. 3 erster Satz Aufenthaltsgesetz um eine materiell-rechtliche Frist handelt […], kommt zwar nicht die nur für verfahrensrechtliche Fristen geltende Bestimmung des § 33 Abs. 2 AVG, wohl aber Art. 5 des Europäischen Übereinkommens über die Berechnung von Fristen […] zur Anwendung“;
+  VwGH 7. 4. 1995, 95/02/0014 (JWR_1995020014_19950407X01, JWT_1995020014_19950407X00), zur dreijährigen Frist des § 89a Abs 7 StVO für die Kostenvorschreibung: Das Übereinkommen sei „unmittelbar anwendbar“; endete die Frist an einem Samstag, war die am Montag erfolgte Zustellung rechtzeitig.
+  Eine Entscheidung zu einer Frist des LDG gibt es nicht; die Anwendung auf § 14 Abs 3 LDG (Dienstrecht als Verwaltungsrecht, Dienstantritt als Handlung) ist deshalb Analogie zu diesen Entscheidungen und Auslegung des Übereinkommens (VwGH 2008/05/0075, JWR_2008050075_20110215X04, nennt das Übereinkommen „im Bereich des Verwaltungsrechts“ anwendbar). Der Unterschied zwischen beiden Wegen liegt nur im Kalender: Das Übereinkommen kennt die von Österreich notifizierten Feiertage (darunter Karfreitag, nicht der 24. Dezember), § 33 Abs 2 AVG auch den 24. Dezember. **Offen** bleibt, welche der beiden Regeln gilt.
+  Abgefragt (Issue #271, Stand 10. 12. 2026): VwGH ris.py judikatur „LDG 1984 §14“ (zwei Treffer), Volltextsuche VwGH „§ 33 AVG materiellrechtliche Frist“ (8 Treffer), Norm „AVG §33“ mit „Beamte“, „Dienstrecht“, „Disziplinar“, Norm „FristberechnungsÜbk Eur“ (21 Treffer); Websuche (nur Wegweiser): keine Entscheidung zu Fristen des Dienstrechts der Landeslehrer.
 
 ## Nicht modelliert
 
@@ -273,6 +282,26 @@ theorem wiederaufnahme_alter_grenze :
     wiederaufnahme ⟨1967, 3, 10⟩ ⟨2027, 3, 9⟩ true 5 = .zulaessig ⟨2027, 3, 23⟩ ∧
     wiederaufnahme ⟨1967, 3, 10⟩ ⟨2027, 3, 9⟩ true 4 = .prognoseZuKurz ∧
     wiederaufnahme ⟨1967, 3, 10⟩ ⟨2027, 3, 9⟩ false 5 = .nichtDienstfaehig := by
+  decide
+
+/-- Das Datum, an dem eine Frist mit rechnerischem Fristende `ende` tatsächlich endet, wenn sie auf den nächsten Werktag verschoben wird: der nächste Tag, der nicht Samstag, Sonntag oder ein freier Tag des Kalenders `k` ist
+    (`AVG.Fristen.verschiebe`; § 33 Abs 2 AVG, Art 5 des Europäischen Fristenberechnungsübereinkommens). Ist `ende` ein Werktag, bleibt es. -/
+def fristendeNachKalender (k : AVG.Fristen.Kalender) (ende : Datum) : Datum :=
+  Grundlagen.Datum.ofTag (AVG.Fristen.verschiebe k AVG.Fristen.maxVerschiebung ende.toTag)
+
+/-- § 14 Abs 3 mit Verschiebung: Der Dienst ist spätestens zwei Wochen nach Rechtskraft anzutreten; fällt das rechnerische Ende (14 Tage nach dem Tag der Rechtskraft) auf einen Samstag, Sonntag oder Feiertag, ist der nächste Werktag der letzte Tag
+    (Issue #271: § 33 Abs 2 AVG oder Art 5 des Übereinkommens, siehe Kopf; der Kalender ist Parameter). -/
+def dienstantrittMitKalender (k : AVG.Fristen.Kalender) (stichtag : Datum) : Datum :=
+  fristendeNachKalender k (plusTage stichtag 14)
+
+set_option maxRecDepth 100000 in
+/-- Beispiel aus Issue #271 (Kalender 2026 und 2027): Rechtskraft am Sonntag, 7. 3. 2027: rechnerisches Ende Sonntag, 21. 3. 2027, letzter Tag Montag, 22. 3. 2027. Rechtskraft Montag, 15. 3. 2027: rechnerisch der Ostermontag, 29. 3. 2027, letzter Tag Dienstag, 30. 3.
+    Gegenproben: Rechtskraft Freitag, 5. 3. 2027: Ende Freitag, 19. 3. 2027, keine Verschiebung; das rechnerische Ende bleibt in `wiederaufnahme` unverschoben. -/
+theorem dienstantritt_verschiebung :
+    dienstantrittMitKalender AVG.Fristen.kalender2026 ⟨2027, 3, 7⟩ = ⟨2027, 3, 22⟩ ∧
+    dienstantrittMitKalender AVG.Fristen.kalender2026 ⟨2027, 3, 15⟩ = ⟨2027, 3, 30⟩ ∧
+    dienstantrittMitKalender AVG.Fristen.kalender2026 ⟨2027, 3, 5⟩ = ⟨2027, 3, 19⟩ ∧
+    wiederaufnahme ⟨1980, 1, 1⟩ ⟨2027, 3, 7⟩ true 5 = .zulaessig ⟨2027, 3, 21⟩ := by
   decide
 
 end AustrianLawLean.LDG.Ruhestand
