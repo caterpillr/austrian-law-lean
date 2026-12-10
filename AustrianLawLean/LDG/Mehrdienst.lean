@@ -47,6 +47,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
+Abgefragt (Issue #270, Stand 10. 12. 2026): VwGH-Entscheidungstext Ra 2016/12/0005 (ganz gelesen) und 2011/12/0090 (kein Bezug zur Jahresnorm bei Abs 3); VwGH Norm „LDG 1984 §50 Abs3“ (nur Ra 2016/12/0005 und 2002/12/0277, dieses zu einer Altfassung des § 50), Volltext „Dauermehrdienstleistung“ (0 Treffer), „Jahresnorm zugewiesene Stundenausmaß“ (nur L05), „Mehrdienstleistung Landeslehrer Jahresnorm“ ab 2017 (0 Treffer); LVwG „LDG 1984 §50“ (1 Treffer, Dienstfreistellung nach PVG, nicht einschlägig); GehG § 61 (Bundeslehrer: wöchentliche Lehrverpflichtung, kein Jahresnorm-Modell, daher keine Parallelnorm zu Abs 3); Websuche ohne weitere Entscheidung. Nicht gefunden: eine Entscheidung zu 25 gehaltenen bei 22 zugewiesenen Stunden ohne Überschreiten der Jahresnorm.
+
 Abgefragt: `ris.py judikatur "LDG 1984 §50" --gericht Vwgh --text` (67 Treffer, die ersten zehn gelesen) und `"LDG 1984 §51"` (13 Treffer, die ersten zehn gelesen).
 * **VwGH Ra 2016/12/0005 (ECLI:AT:VWGH:2016:RA2016120005.L03):** „§ 50 Abs. 3 LDG 1984 stellt auf vertretungsbedingte Dauermehrdienstleistungen ab, während Abs. 4 legcit Einzelsupplierungen zum
   Gegenstand hat.“ Das Modell unterscheidet deshalb die drei Fälle (`LDG.Mehrdienst.Fall`).
@@ -55,6 +57,8 @@ Abgefragt: `ris.py judikatur "LDG 1984 §50" --gericht Vwgh --text` (67 Treffer,
   zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 LDG 1984 als auch die Jahresnorm überschritten werden, eine besondere Vergütung nach § 50 Abs. 5 LDG 1984.“ Und: „Demgegenüber führen Einzelsupplierungen
   nach Abs. 4 des § 50 LDG 1984 für einen Lehrer erst dann zu nach Abs. 5 legcit zu vergütenden Mehrdienstleistungen, wenn das Stundenausmaß gemäß § 43 Abs. 3 Z 3 LDG 1984 überschritten wird.“ Das Modell
   verlangt deshalb im Fall des Abs 3 beide Überschreitungen (`LDG.Mehrdienst.anspruch`); der Gesetzestext nennt nur das Stundenausmaß. Der Rechtssatz sagt, wann der Anspruch gebührt; dass er bei nicht überschrittener Jahresnorm entfällt (`keinAnspruchJahresnorm`), steht dort nicht wörtlich und ist Umkehrschluss (Lesart).
+  Der Entscheidungstext (RIS JWT_2016120005_20161221L00, Rn 33, 36, 39) hat den Fall eines von der regelmäßigen Unterrichtserteilung befreiten Schulleiters (§ 51 Abs 6) mit fünf vertretungsbedingten Dauerstunden zum Gegenstand und entscheidet nur, dass § 51 Abs 7 (Supplierverpflichtung) bei dauernder Unterrichtserteilung nach Abs 3 keine Vergütung ausschließt. Ob der Anspruch bei nicht überschrittener Jahresnorm entfällt, war nicht Streitpunkt. Die Formel „sowohl das dem Lehrer zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 LDG 1984 als auch die Jahresnorm“ im Rechtssatz stützt sich nach dessen Wortlaut auf „die Materialien (RV 499 BlgNR XXI. GP, 25)“.
+* **Materialien (Issue #270, teilweise):** Die Regierungsvorlage 499 BlgNR XXI. GP (Budgetbegleitgesetz 2002) lautete in § 50 Abs 3: „… durch dauernde Unterrichtserteilung sowohl das dem Lehrer zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 als auch die Jahresnorm überschritten werden, gebührt …“ und erläuterte (Zu Art. 8 Z 17): „Ein Anspruch auf eine Dauer-MDL-Vergütung bei einer unbedingt erforderlichen Änderung der Diensteinteilung für Vertretungsfälle während des Schuljahres soll gemäß Abs. 3 bereits ab der ersten Jahresstunde, die die individuelle Unterrichtsverpflichtung (und zugleich die Jahresnorm) übersteigt, bestehen.“ Das kundgemachte Gesetz (BGBl. I Nr. 47/2001, Art 8 Z 16; Ausschussbericht 539 BlgNR XXI. GP, Abänderungsantrag zu „§ 50 Abs. 1, 2, 3 und 6“) enthält die Worte „sowohl“ und „als auch die Jahresnorm“ in Abs 3 nicht mehr; die konsolidierten Fassungen seit 1. 1. 2002 (mit `--datum` geprüft: 2002, 2006, 2010, 2014, 2016, 2020) lauten wie heute. Die Begründung des Abänderungsantrags nennt zu Abs 3 nur die Überschrift, inhaltlich Änderungen für den zweisprachigen Unterricht und Hauptschullehrer (Abs 1, 6). Das Jahresnorm-Erfordernis steht also in den Materialien und in der Formel des Rechtssatzes, nicht im geltenden Wortlaut. Siehe `## Spannungen`.
 * **VwGH Ro 2015/12/0002 (ECLI:AT:VWGH:2017:RO2015120002.J01):** „Für die Zuordnung zu den in § 43 Abs. 1 Z. 1 LDG 1984 vorgesehenen Kategorien von Landeslehrern ist nicht deren Verwendungsgruppe, sondern
   deren konkrete Verwendung an einer bestimmten Schule maßgeblich“. Die Obergrenze (`grenze`) ist deshalb die der Schule der Verwendung.
 
@@ -77,13 +81,26 @@ Abgefragt: `ris.py judikatur "LDG 1984 §50" --gericht Vwgh --text` (67 Treffer,
 
 **Annahmen und Lesarten:**
 * Der Betrag nach Abs 5 ist abgerundet; der Wortlaut nennt keine Rundung. **Lesart.**
-* Abs 3: Der Anspruch entfällt, wenn zwar das zugewiesene Ausmaß, nicht aber die Jahresnorm überschritten ist (`keinAnspruchJahresnorm`): Umkehrschluss aus VwGH Ra 2016/12/0005 (L05), dessen Rechtssatz nur den Anspruch bei beiden Überschreitungen ausspricht. **Lesart, Issue-Kandidat.**
+* Abs 3: Der Anspruch entfällt, wenn zwar das zugewiesene Ausmaß, nicht aber die Jahresnorm überschritten ist (`keinAnspruchJahresnorm`): Umkehrschluss aus VwGH Ra 2016/12/0005 (L05), dessen Rechtssatz nur den Anspruch bei beiden Überschreitungen ausspricht. Der Wortlaut des geltenden Abs 3 nennt nur das zugewiesene Ausmaß; die Jahresnorm steht in der Regierungsvorlage und in der Formel des Rechtssatzes (Issue #270, teilweise: Materialien und Normgeschichte oben, Entscheidung offen). **Lesart, Issue-Kandidat.**
 * Die aliquote Grenze nach Abs 6 gibt das Modell nur an, wenn sie ganz ist (`LDG.Mehrdienst.aliquoteGrenze`); sonst `none` (Rundung nicht geregelt).
 * Die Wochenvergütung nach Abs 9 wird bei Lehrern, die „an bis zu sechs Tagen in der Woche Unterricht zu erteilen“ haben, durch sechs, sonst durch fünf geteilt (Zehntausendstel Cent, abgerundet bei Brüchen, die nicht aufgehen: **Lesart**).
 * „Bis 30. September des betreffenden Unterrichtsjahres“ (Abs 13): einschließlich des 30. September; nach unten (früheres Datum) ist die Frist nicht begrenzt (Wortlaut). „Bis 1. März des vorangehenden
   Unterrichtsjahres“ (Abs 15 Z 3): für einen Verbrauch im Schuljahr, das im Kalenderjahr `y` beginnt, einschließlich 1. März `y`. **Lesart.**
 * Die Klassenzahl für Abs 6 zählt reguläre und angeschlossene Sonder- und Polytechnik-Klassen zusammen; die Gleichstellung nach Abs 8 (zwei Gruppen der Tagesbetreuung als eine Klasse) rechnet das Modell nicht.
 * Die Abbuchung bei Verbrauch (Abs 15 Z 5) rechnet das Modell in Hundertstel Jahresstunden (Ausmaß mal Prozentsatz); Zwölftel je Monat und 1/360 je Tag sind nicht modelliert.
+
+## Spannungen
+
+### Abs 3: Der Wortlaut verlangt nur das Überschreiten des zugewiesenen Ausmaßes, der Rechtssatz nennt auch die Jahresnorm
+**Art:** Materialien
+
+**Wortlaut:** § 50 Abs 3 LDG 1984: „… durch dauernde Unterrichtserteilung das dem Lehrer zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 überschritten wird, gebührt dem Landeslehrer … eine besondere Vergütung gemäß Abs. 5.“ (NOR40274460)
+
+**Materialien:** RV 499 BlgNR XXI. GP, Entwurfstext des Abs 3: „… sowohl das dem Lehrer zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 als auch die Jahresnorm überschritten werden“; im kundgemachten Text (BGBl. I Nr. 47/2001) fehlt diese Wendung.
+
+**Rechtsprechung:** VwGH 21. 12. 2016, Ra 2016/12/0005, Rechtssatz L05: „… wodurch durch dauernde Unterrichtserteilung sowohl das dem Lehrer zugewiesene Stundenausmaß gemäß § 43 Abs. 1 Z 1 LDG 1984 als auch die Jahresnorm überschritten werden, eine besondere Vergütung nach § 50 Abs. 5 LDG 1984.“
+
+**Modell:** Das Modell folgt der Formel des Rechtssatzes und lässt den Anspruch bei nicht überschrittener Jahresnorm entfallen (`LDG.Mehrdienst.Anspruch.keinAnspruchJahresnorm`); nach dem bloßen Wortlaut bestünde der Anspruch ab der ersten Stunde über dem zugewiesenen Ausmaß. `LDG.Mehrdienst.abs3_beide_ueberschreitungen` zeigt den Unterschied an 25 gehaltenen Stunden bei 22 zugewiesenen: ist auch die Jahresnorm überschritten, drei Stunden (`LDG.Mehrdienst.Anspruch.stunden`), sonst kein Anspruch (`keinAnspruchJahresnorm`). Entschieden hat der VwGH die Frage nicht.
 
 ## Nicht modelliert
 
@@ -131,7 +148,7 @@ inductive Anspruch where
   | keinAnspruchNichtUeberschritten
   /-- Abs 1 Satz 2: Überschreitung aus schulzeitrechtlichen oder kalendermäßigen Gründen: kein Anspruch. -/
   | keinAnspruchSchulzeit
-  /-- Abs 3: Die Jahresnorm ist nicht überschritten: kein Anspruch (Umkehrschluss aus VwGH Ra 2016/12/0005, Lesart). -/
+  /-- Abs 3: Die Jahresnorm ist nicht überschritten: kein Anspruch (Umkehrschluss aus VwGH Ra 2016/12/0005, Lesart; Wortlaut nennt nur das zugewiesene Ausmaß, Issue #270). -/
   | keinAnspruchJahresnorm
   /-- Anspruch für so viele Stunden. -/
   | stunden (n : Nat)
