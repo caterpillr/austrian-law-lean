@@ -77,15 +77,22 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 VwGH, Abfragen `ris.py judikatur "KFG 1967 §57a Abs3" --gericht Vwgh` (12 Treffer, alle gelesen) und
 `"KFG 1967 §57a"` (101 Treffer, die ersten 20 gesehen, fast alle zu Abs 2, der Ermächtigung der
-Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum Takt (Abs 3 Z 3) und zum
-Übergang (§ 132 Abs 37) gibt es keine Entscheidung; alle Treffer betreffen ältere Fassungen.
+Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum Takt (Abs 3 Z 3) wurde keine
+Entscheidung gefunden; alle Treffer betreffen ältere Fassungen. Zu § 132 Abs 37 kann es vor dem 19. Mai
+2027 keine geben.
 
 * **VwGH Ra 2016/02/0045, 22. 11. 2016** (`ECLI:AT:VWGH:2016:RA2016020045.L01`): „Wesentlich ist nach
   § 36 lit. e legcit, dass die gültige Begutachtungsplakette am Fahrzeug angebracht ist, sodass aus ihr
   jederzeit zu entnehmen ist, dass die Begutachtungsfrist (samt Nachfrist) noch nicht abgelaufen ist“.
   Rechtsprechungssatz `verwenden_grenzen` mit `plaketteGueltig`: Gefahren werden darf bis zum Ende des
   Fensters. Der Rechtssatz erging zur alten Fassung mit Nachfrist; für die Fassung ab 19. Mai 2027 ist er
-  eine **Anwendung**.
+  eine **Anwendung**. Ebenso zur damaligen Nachfrist von sechs Monaten **VwGH 2962/76, 6. 6. 1977**
+  (`ECLI:AT:VWGH:1977:1976002962.X01`): Sie „erlaub es dem Zulassungsbesitzer, über den
+  Begutachtungszeitraum hinaus das Kfz noch sechs Monate auf Straßen mit öffentlichem Verkehr zu
+  verwenden“ (ältere Fassung). Die Materialien (S. 15) setzen dasselbe voraus: „Erfolgt somit vor Ablauf
+  der auf der alten Begutachtungsplakette ersichtlichen Begutachtungsfrist keine Begutachtung oder kein
+  Austausch der Plakette, dann liegt bei weiterer Verwendung des Fahrzeuges eine Übertretung des § 36
+  lit. e KFG vor“.
 * **VwGH 2659/77, 3. 4. 1979** (`ECLI:AT:VWGH:1979:1977002659.X02`): „Eine "Verlängerung" der Fristen
   nach § 57 a Abs 3 KFG zur Behebung von Mängeln steht keiner zur Vollziehung des Kraftfahrgesetzes 1967
   berufener Behörde, geschweige denn einem zur Ausstellung der Plakette ermächtigten Verein oder
@@ -119,12 +126,16 @@ Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum 
 * **Weniger Pickerl für Pkw ab Mai 2027 (`pkw_in_zehn_jahren`):** In den ersten zehn Jahren nach der
   Erstzulassung sind es nach der Fassung bis Mai 2027 sieben Begutachtungen (Jahr 3, 5, 6, 7, 8, 9,
   10), nach der neuen Fassung vier (Jahr 4, 6, 8, 10). Ab dem zehnten Jahr ist es in beiden
-  Fassungen jährlich (`ab_jahr_zehn_jaehrlich`).
+  Fassungen jährlich (`begutachtungsjahr_alt_pkw`, `begutachtungsjahr_neu_pkw`); nach vier oder mehr
+  Begutachtungen ist der Abstand in beiden Fassungen ein Jahr (`ab_jahr_zehn_jaehrlich`).
 * **Der Takt für jedes Jahr (`begutachtungsjahr_alt_pkw`, `begutachtungsjahr_neu_pkw`):** Nach der alten
   Fassung ist ein Pkw genau im Jahr 3 und in jedem Jahr ab dem fünften dran, nach der neuen genau in den
   Jahren 4, 6, 8 und in jedem Jahr ab dem zehnten. Ab der vierten Begutachtung liegt jede genau drei Jahre
   später als die gleich gezählte nach der alten Fassung (`neu_drei_jahre_spaeter`), keine früher
-  (`neu_nie_frueher`). Für alle anderen Kategorien ändert sich nichts (`andere_kategorien_unveraendert`).
+  (`neu_nie_frueher`). Für alle anderen Kategorien ändert sich der Takt nicht
+  (`andere_kategorien_unveraendert`); das Fenster ändert sich dagegen für alle: Auch historische Fahrzeuge
+  (Z 4) und Anhänger nach Z 5 verlieren die Nachfrist, Fahrzeuge nach Z 1 und Z 2 dürfen vier statt drei
+  Monate vorher (`fenster_alt_z1_z2`, `fenster_alt_z3_bis_z5`, `fenster_neu`).
 * **Drei Begutachtungen weniger (`drei_weniger`, `nie_mehr`):** Für jeden Zeitraum ab neun Jahren nach der
   Erstzulassung sind es nach der neuen Fassung genau drei weniger, in keinem Zeitraum mehr
   (geschlossene Formeln `anzahl_alt_pkw`, `anzahl_neu_pkw`). Der Vergleich nimmt an, dass ein Pkw ganz
@@ -158,7 +169,9 @@ Prüfstellen); Volltextsuche „Begutachtungsmonat“ beim VwGH: 0 Treffer. Zum 
   Stichtag Juli 2027, für Fahrzeuge nach Z 3 bis 5, an den Tagen vom 19. bis 31. Mai einen Unterschied;
   `fristgerecht2027` sagt dort `offen`.
 * **Stichtag August bis Oktober und November 2027 (`august_bis_oktober_2027`, `november_2027`):** bis
-  30. November 2027 noch, ab 1. Dezember nicht mehr; beim Stichtag November keine Verlängerung.
+  30. November 2027 noch, ab 1. Dezember nicht mehr; beim Stichtag November keine Verlängerung. Die
+  Grenzen der Übergangsregel auf beiden Seiten (Jänner/Februar, Jahr 2027, nur nach dem Stichtag):
+  `grenzen_der_uebergangsregel`.
 
 **Annahmen:** (1) Der ganze Begutachtungsmonat (Monat 0) ist zulässig. (2) Jede Begutachtung findet zum
 vorgesehenen Zeitpunkt statt; das Fenster ändert den Zeitpunkt der nächsten nicht (Wortlaut „ohne
@@ -239,8 +252,9 @@ theorem pkw_in_zehn_jahren :
     begutachtungsjahre .ab19Mai2027 .z3PkwMotorrad 10 = [4, 6, 8, 10] := by
   decide
 
-/-- Befund: Ab der vierten (bisher: zweiten) Begutachtung ist der Abstand für Pkw in beiden
-    Fassungen ein Jahr; die fünfte Begutachtung nach neuer Fassung fällt ins Jahr 11. -/
+/-- Befund: Nach vier oder mehr Begutachtungen beträgt der Abstand zur nächsten für Pkw in beiden
+    Fassungen ein Jahr (nach der alten Fassung schon ab der zweiten). In welchen Jahren das ist, zeigen
+    `begutachtungsjahr_alt_pkw` und `begutachtungsjahr_neu_pkw`. -/
 theorem ab_jahr_zehn_jaehrlich (n : Nat) (h : 4 ≤ n) :
     abstand .bis18Mai2027 .z3PkwMotorrad n = 1 ∧ abstand .ab19Mai2027 .z3PkwMotorrad n = 1 := by
   have h1 : n ≠ 0 := by omega
@@ -591,7 +605,7 @@ def letzteAlt (k : Nat) : Option Nat :=
     Begutachtung nach der alten Fassung. -/
 def lochung (k : Nat) : Nat := faelligImJahr .bis18Mai2027 .z3PkwMotorrad (k + 1)
 
-/-- § 132 Abs 37 Z 1 Satz 3 (und Satz 4, wenn trotzdem zum gelochten Termin begutachtet wurde): das
+/-- § 132 Abs 37 Z 1 Satz 3 und 4 (und Satz 5, wenn trotzdem zum gelochten Termin begutachtet wurde): das
     Jahr der nächsten Begutachtung nach dem Übergang. -/
 def nachAustausch (k : Nat) : Nat := naechsteMitAustauschplakette (letzteAlt k)
 
@@ -843,6 +857,21 @@ theorem november_2027 :
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 12, 1⟩ = .nein ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 7, 1⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 11⟩ ⟨2027, 6, 30⟩ = .nein := by
+  decide
+
+/-- Die Grenzen der Übergangsregel auf beiden Seiten (§ 132 Abs 37 Z 3): Der Februar 2027 gehört dazu
+    (am 1. Juni 2027 noch die alte Nachfrist), der Jänner nicht; nur Stichtage „im Jahr 2027“ (ein Pkw
+    mit Stichtag Juni 2028 hat keine Nachfrist); die Verlängerung bis November wirkt nur nach dem
+    Stichtag (Annahme 5: Stichtag Oktober 2027 am 20. Mai 2027 zu früh, am 1. Juni rechtzeitig); ein
+    Stichtag im Dezember 2026 endet mit April 2027. -/
+theorem grenzen_der_uebergangsregel :
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 2⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 6, 1⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 6⟩ ⟨2028, 7, 1⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2027, 5, 20⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2027, 6, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2026, 12⟩ ⟨2027, 4, 30⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2026, 12⟩ ⟨2027, 5, 1⟩ = .nein := by
   decide
 
 end AustrianLawLean.KFG.Begutachtung
