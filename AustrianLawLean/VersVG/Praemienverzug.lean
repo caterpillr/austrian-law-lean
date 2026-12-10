@@ -78,7 +78,43 @@ Abfrage `ris.py judikatur "VersVG §39" --gericht Justiz` (75 Treffer, die erste
   Zahlung annimmt; die Zahlung ohne Zutun des Versicherers und die Fiktion nach Satz 2 (statt einer
   ausdrücklichen Erklärung) sind dort nicht entschieden. Das Modell lässt die Fiktion deshalb bei einer
   späten Zahlung bestehen (Prüftag nach Fristablauf, Prämie am Tag nach Fristablauf noch offen) und
-  sagt nichts zu ihrer Wirkung (siehe „Nicht modelliert“).
+  sagt nichts zu ihrer Wirkung (siehe „Nicht modelliert“). Entscheidungstext (Abfrage 9. Dezember 2026,
+  JJT_19590312_OGH0002_0030OB00503_5800000_000, SZ 32/35; die Zahlung erfolgte hier
+  am 16. 9. 1957, zwei Tage nach der Mahnklage vom 14. 9. 1957, also nach Fristablauf): „Es ist aber ohne
+  weiteres zulässig, nach Ablauf der dreimonatigen Frist zu vereinbaren, daß das Versicherungsverhältnis
+  ungeachtet der genannten Bestimmung bestehen bleiben und der Rücktritt vom Vertrag aufgehoben sein
+  soll.“ Und: „Die nachträgliche gerichtliche Einklagung und Annahme der Prämie stellt eine derartige
+  Vereinbarung dar.“ Der OGH stützt die Wirkung also auf eine (schlüssige) Vereinbarung (§ 863 ABGB), die
+  er im Einklagen und Annehmen der Prämie sieht; ob die bloße Annahme einer ohne Aufforderung gezahlten
+  Prämie genügt, sagt der Text nicht.
+* **7 Ob 39/81** (OGH, 17. September 1981, SZ 54/127; Entscheidungstext
+  JJT_19810917_OGH0002_0070OB00039_8100000_000; zu § 38 Abs 1 Satz 2; Abfrage 9. Dezember 2026), Grundlage
+  von RS0080555: Der Versicherer hatte die Erstprämie (bis 1. 12. 1979 gestundet) nicht binnen dreier
+  Monate eingeklagt; der Versicherungsnehmer hatte am 6. 2. 1980, also innerhalb der drei Monate, die
+  Prämie begleichen wollen. Der OGH: „Nach der zutreffenden Ansicht des Berufungsgerichtes kann die sonst
+  unwiderlegbare Vermutung des Rücktrittes vom Vertrag jedoch keinesfalls aus einem Verhalten des
+  Versicherers während der dreimonatigen Klagefrist widerlegt werden (SZ 32/35).“ Der Umstand, dass der
+  Beklagte die Prämie begleichen wollte, helfe der klagenden Partei nicht, „wenn sie die Annahme der
+  Leistung verweigerte und dennoch die Klage nicht rechtzeitig erhob“. Das betrifft ein Angebot innerhalb
+  der Frist, das der Versicherer ablehnt; eine tatsächlich gezahlte Prämie (Modell: `gezahltAm`) ist dort
+  nicht entschieden. Der Satz, dass die Vermutung „nur dann nicht anwendbar“ sei, wenn der Vertrag
+  durch eine ausdrückliche oder stillschweigende Vereinbarung aufrechterhalten wurde, nennt die
+  Vereinbarung als den Weg, die Fiktion zu beseitigen.
+* **RS0080566** (OGH, 1Ob467/50, 1Ob280/52, 1Ob224/74; zu § 38 Abs 1 und FristenG § 1; Abfrage 9. Dezember
+  2026): „§ 38 Abs 1 Satz 2 VersVG behandelt einen besonders geregelten stillschweigenden Rücktritt vom
+  Vertrag, bei dem schon der Unterlassung der fristgemäßen gerichtlichen Geltendmachung durch das Gesetz
+  die Bedeutung einer stillschweigenden Rücktrittserklärung im Sinne des § 863 ABGB beigemessen wird.“
+  Die Fiktion ist damit ein gesetzlich angeordneter stillschweigender Rücktritt.
+* **RS0080545** (OGH, 7 Ob 1/84, 7 Ob 6/07v; zu § 38; Abfrage 9. Dezember 2026): § 38 regle die Folgen
+  nicht rechtzeitiger Zahlung „nur bei einem aufrecht bestehenden Versicherungsvertrag“; für eine bereits
+  beendete Versicherung enthalte er keine Fallfrist für die Einklagung der Prämie. Das Modell setzt einen
+  bestehenden Vertrag voraus (nicht geprüft).
+* Suche nach Entscheidungstexten mit Stichworten wie „Erstprämie“, „Rücktrittsvermutung“, „Dauerauftrag“,
+  „Einzugsermächtigung“ (Justiz, alle Jahre): Treffer nur 7 Ob 1/84, 7 Ob 39/81 und 3 Ob 503/58; keine
+  Entscheidung zu einer Zahlung durch Einzug, Dauerauftrag oder Dritte nach Ablauf der drei Monate. Die
+  Materialien zum Satz 2 wurden nicht gefunden: Er steht schon in § 38 VersVG 1958 (der Entscheidungstext
+  3 Ob 503/58 zitiert ihn); seine Herkunft und eine Novelle, die ihn eingeführt hätte, wurden nicht
+  geprüft.
 
 ## Befunde
 
@@ -107,7 +143,10 @@ Monatsfristen rechnen wie `AVG.Fristen.plusMonate`.
   Deckung und eine Zahlung nach Ablauf der drei Monate sind nicht modelliert. Nach RS0038785 verliert
   der Versicherer, der nach Fristablauf die Prämie fordert und die Zahlung annimmt, das Recht, sich auf
   den Rücktritt zu berufen; ob das auch für die Fiktion nach Satz 2 und für eine Zahlung ohne
-  Aufforderung gilt, ist offen (Issue 25). Das Verhältnis des Beginns der Dreimonatsfrist (Fälligkeitstag,
+  Aufforderung gilt, ist offen (Issue #25, teilweise: 3 Ob 503/58 sieht den Weg in einer Vereinbarung
+  nach Fristablauf, die im Einklagen und Annehmen der Prämie liegt; 7 Ob 39/81 verlangt eine
+  Vereinbarung, einseitiges Verhalten des Versicherers genügt nicht; zur bloßen Annahme einer
+  ungeforderten Zahlung gibt es keine gefundene Entscheidung). Das Verhältnis des Beginns der Dreimonatsfrist (Fälligkeitstag,
   RS0080582) zur 14-Tage-Frist ist im Modell so gelöst, dass die Fiktion zusätzlich ein bestehendes
   Rücktrittsrecht am Tag nach Fristablauf verlangt (Modellannahme, nicht Wortlaut).
 * Das Versicherungsverhältnis nach Kündigung im Einzelnen, Teilzahlungen, Mahnspesen, Zahlungsort und
@@ -252,6 +291,18 @@ example :
     -- Prämie schon gezahlt: kein Anspruch, keine Fiktion
     ruecktrittFiktion { e with gezahltAm := some 5 } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false ∧
     ruecktrittFiktion { e with hingewiesen := false } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false := by
+  decide
+
+/-- Beispiel (Grenze der Lesart, Issue #25): Wird die Erstprämie erst nach Ablauf der drei Monate gezahlt
+    (hier am 10. April 2026, ohne dass das Modell eine Aufforderung oder Annahme kennt), bleibt die
+    Fiktion bestehen. Eine Zahlung am 2. April (Tag nach Fristablauf, dem Prüftag des Modells) oder am
+    1. April (letzter Tag der Frist) löst sie dagegen nicht aus. Ob eine Annahme der Zahlung die Fiktion beseitigt, ist nicht modelliert (Vereinbarung
+    nach 3 Ob 503/58, SZ 32/35). -/
+example :
+    let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }
+    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 10) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = true ∧
+    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 2) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false ∧
+    ruecktrittFiktion { e with gezahltAm := some (tagNr 2026 4 1) } ⟨2026, 1, 1⟩ none (tagNr 2026 6 1) = false := by
   decide
 
 /-- Befund (§ 38 Abs 1 Satz 2): Wer die Prämie vor Ablauf der drei Monate gezahlt hat, gilt nicht als
