@@ -45007,6 +45007,50 @@
       ],
       "ausser_kraft": "1997-06-30",
       "notiz": "Vorläufer von WaffG 1996 § 8 (aufgehoben durch BGBl. I Nr. 12/1997); Abs 2 Z 1 und Abs 3 Z 2 zur Normgeschichte zitiert (Issue #68)"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264557",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40264558",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264559",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40264560",
+      "dateien": [
+        "AustrianLawLean/EStG/Verlustausgleich.lean"
+      ],
+      "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
     }
   ],
   "judikatur": [
