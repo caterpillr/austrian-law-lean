@@ -124,25 +124,29 @@ theorem zubau_und_teilung :
   decide
 
 /-- Der Walnussbaum von Frau Huber: Äste hängen über, Wurzeln dringen ein, keine
-    Baumschutzvorschrift (Annahme). -/
+    Baumschutzvorschrift (Annahme). **Angenommen (Wertung):** Lichtentzug überschreitet das Maß des § 364
+    Abs 2 (`ueberMassDesAbs2 := .ja`) und beeinträchtigt unzumutbar (`unzumutbar := .ja`). -/
 def walnuss : Nachbarrecht.Baum :=
   { aesteHaengenUeber := true, wurzelnDringenEin := true,
-    entzugVonLichtOderLuft := true, ueberMassDesAbs2 := true, unzumutbar := true }
+    entzugVonLichtOderLuft := true, ueberMassDesAbs2 := .ja, unzumutbar := .ja }
 
 /-- Teil 4: Die Äste und Wurzeln dürfen fachgerecht entfernt werden (§ 422 Abs 1). Weil die Terrasse
     beschädigt ist, trägt Frau Huber die Hälfte der 80 000 Cent, das Haus die andere Hälfte
-    (§ 422 Abs 2). Der Entzug des Lichts ist untersagbar (§ 364 Abs 3), wenn das Maß überschritten
-    und die Benutzung unzumutbar beeinträchtigt ist (hier angenommen); mit nur gewöhnlichem Schatten
-    nicht. Der Ziegel von Hubers Dach: Ablösung eines Gebäudeteils wegen Mangels, ohne
-    Sorgfaltsbeweis haftet der Besitzer (§ 1319). -/
+    (§ 422 Abs 2). Der Entzug des Lichts ist untersagbar (`ja`, § 364 Abs 3), wenn das Maß überschritten
+    und die Benutzung unzumutbar beeinträchtigt ist (**Angenommen (Wertung):** `ueberMassDesAbs2 := .ja`,
+    `unzumutbar := .ja`); ist die Beeinträchtigung zumutbar (`unzumutbar := .nein`), ist der Entzug nicht
+    untersagbar (`nein`), bleibt die Unzumutbarkeit offen, liefert das Modell `offen`. Der Ziegel von
+    Hubers Dach: Ablösung eines Gebäudeteils wegen Mangels, ohne Sorgfaltsbeweis haftet der Besitzer
+    (§ 1319). -/
 theorem baum_und_ziegel :
     Nachbarrecht.schnittErlaubnis walnuss = .erlaubtFachgerechtUndSchonend ∧
     Nachbarrecht.schnittErlaubnis { walnuss with baumschutzvorschrift := true }
       = .baumschutzPruefen ∧
     Nachbarrecht.kostenAnteilBaumeigentuemer 80000 true = 40000 ∧
     Nachbarrecht.kostenAnteilBeeintraechtigter 80000 true = 40000 ∧
-    Nachbarrecht.lichtUntersagbar walnuss = true ∧
-    Nachbarrecht.lichtUntersagbar { walnuss with unzumutbar := false } = false ∧
+    Nachbarrecht.lichtUntersagbar walnuss = .ja ∧
+    Nachbarrecht.lichtUntersagbar { walnuss with unzumutbar := .nein } = .nein ∧
+    Nachbarrecht.lichtUntersagbar { walnuss with unzumutbar := .offen } = .offen ∧
     Nachbarrecht.gebaeudehaftung ⟨true, true, false⟩ = .haftet ∧
     Nachbarrecht.gebaeudehaftung ⟨true, true, true⟩ = .entlastet := by
   decide

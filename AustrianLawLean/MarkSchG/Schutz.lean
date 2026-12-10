@@ -94,31 +94,48 @@ steht:
 **Annahmen:** (1) Zeiten sind ganze Monate seit einem Bezugspunkt, „fünf Jahre“ heißt 60 Monate und
 „innerhalb der letzten fünf Jahre vor dem Tag der Antragstellung“ heißt: Benutzung im Monat `m`, wenn
 `antrag ≤ m + 60` und `m ≤ antrag`; der Tag der Antragstellung selbst und die tagesgenaue Frist sind nicht
-modelliert. (2) Ob ein Zeichen unterscheidungskräftig, beschreibend, üblich oder täuschend ist, geben
-Parameter vor.
+modelliert. (2) Ob ein Zeichen eintragungsfähig, unterscheidungskräftig, beschreibend, üblich,
+sittenwidrig, täuschend oder verkehrsdurchgesetzt ist, geben Wertungsparameter (`Grundlagen.Wertung.Wertung`)
+vor.
 
-## Wertungen der Eintragungsfähigkeit (AP 177)
+## Wertungen der Eintragungsfähigkeit und Ausschlussgründe (AP 177)
 
-Beide Voraussetzungen der Eintragungsfähigkeit nach § 1 MSchG sind `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`)
-mit Voreinstellung `offen` (früher `Bool := true`): `unterscheidungsgeeignet` (§ 1 Z 1) und `darstellbar` (§ 1 Z 2).
-`Zeichen.eintragungsfaehigW` verknüpft beide nach Kleene (`Wertung.und`). Ist mindestens eine der beiden Wertungen `nein`,
-schließt § 4 Abs 1 Z 2 das Zeichen aus (`ausgeschlossen`). Kommt es bei `offen` auf eine noch nicht entschiedene Wertung
-an, liefert `registrierung` einen eigenen Offen-Ausgang (`unterscheidungseignungOffen`, `darstellbarkeitOffen` oder
-`eintragungsfaehigkeitOffen`, wenn beide offen sind). Schließt schon ein anderer Grund das Zeichen aus (nicht heilbarer
-Grund, heilbarer Grund ohne Verkehrsdurchsetzung oder `nein` im anderen Merkmal des § 1), steht `ausgeschlossen` bei jeder
-Entscheidung fest (`registrierung_bestimmt_bleibt`, `registrierung_offen_ausgeschlossen_bleibt`,
-`registrierung_offen_bestimmt_nur_ausgeschlossen`, `unterscheidungsgeeignet_bestimmt_bleibt`,
-`darstellbar_bestimmt_bleibt`). Die übrigen Ausschluss- und Heilungsfelder
-bleiben vorerst `Bool` mit Voreinstellung `false`. Das ist eine stille Annahme: Die Felder `ohneUnterscheidungskraft`,
-`beschreibend`, `ueblich`, `sittenwidrig` und `taeuschend` sind ebenfalls Wertungen; wer sie nicht angibt, nimmt „kein
-Ausschlussgrund“ an. Ein Ergebnis `eintragbar` heißt daher nur: kein Ausschlussgrund unter den angegebenen Parametern,
-und beide Wertungen nach § 1 sind mit `ja` entschieden.
+Sämtliche neun Felder von `Zeichen` sind `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit
+Voreinstellung `offen`: `unterscheidungsgeeignet` (§ 1 Z 1), `darstellbar` (§ 1 Z 2),
+`ohneUnterscheidungskraft` (§ 4 Abs 1 Z 3), `beschreibend` (§ 4 Abs 1 Z 4), `ueblich` (§ 4 Abs 1 Z 5),
+`sittenwidrig` (§ 4 Abs 1 Z 7), `taeuschend` (§ 4 Abs 1 Z 8), `sonstigerAusschluss` (§ 4 Abs 1 Z 1, 6,
+9 bis 12) und `verkehrsdurchgesetzt` (§ 4 Abs 2).
+
+`Zeichen.eintragungsfaehigW` (Kleene-„und“ nach § 1), `Zeichen.nichtHeilbarW` (Kleene-„oder“ der nicht
+heilbaren Gründe), `Zeichen.heilbarW` (Kleene-„oder“ der Z 3 bis 5) und `Zeichen.ausgeschlossenW`
+berechnen die Prüfgruppen ohne stille Voreinstellung. Steht ein Ausschlussgrund fest (`eintragungsfaehigW = nein`,
+`nichtHeilbarW = ja`, oder `heilbarW = ja` bei `verkehrsdurchgesetzt = nein`), liefert `registrierung`
+`ausgeschlossen` unabhängig von noch offenen Wertungen. Steht die Eintragbarkeit fest (`eintragungsfaehigW = ja`,
+`nichtHeilbarW = nein`, `heilbarW = nein`), liefert `registrierung` `eintragbar` auch bei offenem
+`verkehrsdurchgesetzt`; bei `heilbarW = ja` und `verkehrsdurchgesetzt = ja` folgt
+`eintragbarWegenVerkehrsdurchsetzung`. In allen übrigen Fällen liefert `registrierung` einen eigenen
+Offen-Ausgang (`unterscheidungseignungOffen`, `darstellbarkeitOffen`, `eintragungsfaehigkeitOffen`,
+`ausschlussgruendeOffen` oder `verkehrsdurchsetzungOffen`), nie `eintragbar` oder
+`eintragbarWegenVerkehrsdurchsetzung` (`registrierung_bestimmt_bleibt`,
+`registrierung_offen_bestimmt_nur_ausgeschlossen`, `registrierung_ausschlussgrund_offen_nur_ausgeschlossen`,
+`registrierung_verkehr_offen_nie_durchsetzung`, `unterscheidungsgeeignet_bestimmt_bleibt`,
+`darstellbar_bestimmt_bleibt`).
+
+**Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
+* `Zeichen` enthält kein `Bool`-Feld mehr.
+* `Benutzung.nachKenntnisVorbereitet : Bool := false` (Tatsachenparameter zu § 33a Abs 3: Vorbereitung
+  erst nach Kenntnis vom möglichen Löschungsantrag; Voreinstellung `false` = permissiv für den
+  Markeninhaber, die Benutzung bleibt nicht nach § 33a Abs 3 unberücksichtigt).
+* Funktionsparameter ohne Voreinstellung (müssen ausdrücklich übergeben werden): `markenrechtBesteht`
+  (`eingetragen`), `loeschbarWegenNichtbenutzung` (`gerechtfertigt`), `loeschbarWegenBoesglaeubigkeit`
+  (`boesglaeubig`), `loeschungstatbestandGilt` (`beklagterBehauptetNichtbenutzung`,
+  `inhaberBeweistBenutzung`), `kannSichWidersetzen` (`inKenntnis`, `boesglaeubigeAnmeldung`).
 
 ## Nicht modelliert
 
 * Die weiteren Ausschlussgründe des § 4 Abs 1 (Z 1 Hoheitszeichen, Z 6 Formmarken, Z 9 bis 12
-  Ursprungsbezeichnungen, Weine, Spezialitäten, Sortenbezeichnungen) außer als Sammelparameter, § 4
-  Abs 3, § 5, § 6.
+  Ursprungsbezeichnungen, Weine, Spezialitäten, Sortenbezeichnungen) außer als Sammelwertung
+  `sonstigerAusschluss`, § 4 Abs 3, § 5, § 6.
 * Das Registrierungsverfahren (§§ 16 ff, Widerspruch §§ 29a bis 29c), die Benutzungsschonfrist nach § 33a
   Abs 1a und 1b, Abs 2 (gesetzliche Beschränkungen des Verkehrs), Abs 4 (abweichende Benutzungsformen,
   Export), § 58 Abs 2 und 3, die Unionsmarke und internationale Registrierungen (§ 2 Abs 2 und 3).
@@ -132,55 +149,70 @@ namespace AustrianLawLean.MarkSchG.Schutz
 /-- Ergebnis der Prüfung, ob ein Zeichen eingetragen werden kann (§ 1, § 4). „Nicht eintragbar“ ist ein
     eigenes Ergebnis, kein „erlaubt“. -/
 inductive Registrierung where
-  /-- Kein Ausschlussgrund nach § 4 Abs 1 und eintragungsfähig nach § 1 (`ja` bei beiden Wertungen), soweit die Parameter
-      der übrigen Ausschlussgründe (Voreinstellung `false`, siehe Modulkopf) richtig angegeben sind. -/
+  /-- Kein Ausschlussgrund nach § 4 Abs 1 (`nichtHeilbarW = nein` und `heilbarW = nein`) und
+      eintragungsfähig nach § 1 (`ja` bei beiden Wertungen). -/
   | eintragbar
-  /-- Nur wegen Verkehrsdurchsetzung (§ 4 Abs 2) eintragbar: Z 3, 4 oder 5 liegen vor, aber das Zeichen
-      hat im Inland Unterscheidungskraft erworben. -/
+  /-- Nur wegen Verkehrsdurchsetzung (§ 4 Abs 2) eintragbar: § 1 ist erfüllt, kein nicht heilbarer
+      Ausschlussgrund liegt vor, mindestens einer der Gründe Z 3, 4 oder 5 liegt vor, und das Zeichen
+      hat im Inland Unterscheidungskraft erworben (`verkehrsdurchgesetzt = ja`). -/
   | eintragbarWegenVerkehrsdurchsetzung
   /-- Ausgeschlossen. -/
   | ausgeschlossen
-  /-- Ob das Zeichen eintragbar ist, hängt allein an der nicht entschiedenen Wertung `unterscheidungsgeeignet`
-      (§ 1 Z 1, AP 177): `darstellbar` ist mit `ja` entschieden und kein anderer Grund schließt das Zeichen aus. -/
+  /-- `unterscheidungsgeeignet` (§ 1 Z 1) ist offen (`darstellbar = ja`, ggf. sind auch Wertungen nach § 4
+      offen), und kein Ausschlussgrund steht fest (AP 177). -/
   | unterscheidungseignungOffen
-  /-- Ob das Zeichen eintragbar ist, hängt allein an der nicht entschiedenen Wertung `darstellbar`
-      (§ 1 Z 2, AP 177): `unterscheidungsgeeignet` ist mit `ja` entschieden und kein anderer Grund schließt das Zeichen aus. -/
+  /-- `darstellbar` (§ 1 Z 2) ist offen (`unterscheidungsgeeignet = ja`, ggf. sind auch Wertungen nach § 4
+      offen), und kein Ausschlussgrund steht fest (AP 177). -/
   | darstellbarkeitOffen
-  /-- Beide Wertungen der Eintragungsfähigkeit nach § 1 (`unterscheidungsgeeignet` und `darstellbar`) sind offen
-      (AP 177), und kein anderer Grund schließt das Zeichen schon aus. -/
+  /-- Beide Wertungen der Eintragungsfähigkeit nach § 1 (`unterscheidungsgeeignet` und `darstellbar`) sind
+      offen (ggf. neben Wertungen nach § 4), und kein Ausschlussgrund steht fest (AP 177). -/
   | eintragungsfaehigkeitOffen
+  /-- § 1 ist erfüllt (`ja` bei beiden Wertungen) und kein Ausschlussgrund steht fest, aber mindestens eine
+      Ausschlussgrund-Wertung nach § 4 Abs 1 (`nichtHeilbarW` oder `heilbarW`) ist offen (AP 177). Hinweis:
+      In den 7 Fällen mit `nichtHeilbarW = .nein`, `heilbarW = .offen` und `verkehrsdurchgesetzt = .ja` steht
+      die Eintragbarkeit selbst bereits fest (`ausgeschlossenW = .nein`); offen ist dort nur der
+      Konstruktor/das Etikett (`eintragbar` gegenüber `eintragbarWegenVerkehrsdurchsetzung`), weil ein festes
+      Etikett gegen die Verfeinerungs-Monotonie verstieße. -/
+  | ausschlussgruendeOffen
+  /-- § 1 ist erfüllt, kein nicht heilbarer Grund liegt vor, ein heilbarer Grund nach § 4 Abs 1 Z 3, 4
+      oder 5 liegt vor, aber die Verkehrsdurchsetzung nach § 4 Abs 2 (`verkehrsdurchgesetzt`) ist offen
+      (AP 177). -/
+  | verkehrsdurchsetzungOffen
   deriving DecidableEq, Repr
 
-/-- Ist das Ergebnis der Registrierungsprüfung offen (mindestens eine Wertung nach § 1 nicht entschieden)? -/
+/-- Ist das Ergebnis der Registrierungsprüfung offen (hängt es an mindestens einer noch nicht entschiedenen
+    Wertung nach § 1 oder § 4)? -/
 def Registrierung.istOffen : Registrierung → Prop
-  | .unterscheidungseignungOffen | .darstellbarkeitOffen | .eintragungsfaehigkeitOffen => True
+  | .unterscheidungseignungOffen | .darstellbarkeitOffen | .eintragungsfaehigkeitOffen
+  | .ausschlussgruendeOffen | .verkehrsdurchsetzungOffen => True
   | _ => False
 
 instance (r : Registrierung) : Decidable r.istOffen := by
   cases r <;> unfold Registrierung.istOffen <;> infer_instance
 
-/-- Die Parameter eines Zeichens. -/
+/-- Die Wertungsparameter eines Zeichens (§§ 1, 4 MSchG). Alle neun Felder haben den Typ
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen` (keine stille Entscheidung). -/
 structure Zeichen where
   /-- § 1 Z 1: geeignet, Waren oder Dienstleistungen eines Unternehmens von denen anderer zu
-      unterscheiden (Wertung als Parameter; seit AP 177 `Wertung`, Voreinstellung `offen`, früher `Bool := true`). -/
+      unterscheiden (Wertung, Voreinstellung `offen`). -/
   unterscheidungsgeeignet : Grundlagen.Wertung.Wertung := .offen
-  /-- § 1 Z 2: im Markenregister klar und eindeutig darstellbar (Wertung als Parameter; `Wertung`, Voreinstellung
-      `offen`, früher `Bool := true`). -/
+  /-- § 1 Z 2: im Markenregister klar und eindeutig darstellbar (Wertung, Voreinstellung `offen`). -/
   darstellbar : Grundlagen.Wertung.Wertung := .offen
-  /-- § 4 Abs 1 Z 3: keine Unterscheidungskraft (Parameter). -/
-  ohneUnterscheidungskraft : Bool := false
-  /-- § 4 Abs 1 Z 4: besteht ausschließlich aus beschreibenden Angaben (Parameter). -/
-  beschreibend : Bool := false
-  /-- § 4 Abs 1 Z 5: besteht ausschließlich aus üblichen Angaben (Parameter). -/
-  ueblich : Bool := false
-  /-- § 4 Abs 1 Z 7: verstößt gegen die öffentliche Ordnung oder die guten Sitten (Parameter). -/
-  sittenwidrig : Bool := false
-  /-- § 4 Abs 1 Z 8: geeignet, das Publikum zu täuschen (Parameter). -/
-  taeuschend : Bool := false
-  /-- Sonstige Ausschlussgründe des § 4 Abs 1 (Z 1, 6, 9 bis 12; Sammelparameter). -/
-  sonstigerAusschluss : Bool := false
-  /-- § 4 Abs 2: im Inland durch Benutzung Unterscheidungskraft erworben (Parameter). -/
-  verkehrsdurchgesetzt : Bool := false
+  /-- § 4 Abs 1 Z 3: keine Unterscheidungskraft (Wertung, Voreinstellung `offen`). -/
+  ohneUnterscheidungskraft : Grundlagen.Wertung.Wertung := .offen
+  /-- § 4 Abs 1 Z 4: besteht ausschließlich aus beschreibenden Angaben (Wertung, Voreinstellung `offen`). -/
+  beschreibend : Grundlagen.Wertung.Wertung := .offen
+  /-- § 4 Abs 1 Z 5: besteht ausschließlich aus üblichen Angaben (Wertung, Voreinstellung `offen`). -/
+  ueblich : Grundlagen.Wertung.Wertung := .offen
+  /-- § 4 Abs 1 Z 7: verstößt gegen die öffentliche Ordnung oder die guten Sitten (Wertung, Voreinstellung
+      `offen`). -/
+  sittenwidrig : Grundlagen.Wertung.Wertung := .offen
+  /-- § 4 Abs 1 Z 8: geeignet, das Publikum zu täuschen (Wertung, Voreinstellung `offen`). -/
+  taeuschend : Grundlagen.Wertung.Wertung := .offen
+  /-- Sonstige Ausschlussgründe des § 4 Abs 1 (Z 1, 6, 9 bis 12; Sammelwertung, Voreinstellung `offen`). -/
+  sonstigerAusschluss : Grundlagen.Wertung.Wertung := .offen
+  /-- § 4 Abs 2: im Inland durch Benutzung Unterscheidungskraft erworben (Wertung, Voreinstellung `offen`). -/
+  verkehrsdurchgesetzt : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Eintragungsfähigkeit nach § 1 MSchG als `Wertung`: Kleene-„und“ von `unterscheidungsgeeignet` (Z 1) und
@@ -188,24 +220,66 @@ structure Zeichen where
 def Zeichen.eintragungsfaehigW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.und z.unterscheidungsgeeignet z.darstellbar
 
-/-- Informationsordnung auf `Zeichen`: `z'` verfeinert `z`, wenn `unterscheidungsgeeignet` und `darstellbar` verfeinert
-    werden und alle übrigen Parameter gleich bleiben. -/
+/-- Nicht durch Verkehrsdurchsetzung heilbare Ausschlussgründe des § 4 Abs 1 (Z 7, Z 8 und sonstige) als
+    Kleene-„oder“. -/
+def Zeichen.nichtHeilbarW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder z.sittenwidrig
+    (Grundlagen.Wertung.Wertung.oder z.taeuschend z.sonstigerAusschluss)
+
+/-- Durch Verkehrsdurchsetzung (§ 4 Abs 2) heilbare Ausschlussgründe des § 4 Abs 1 (Z 3, Z 4, Z 5) als
+    Kleene-„oder“. -/
+def Zeichen.heilbarW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder z.ohneUnterscheidungskraft
+    (Grundlagen.Wertung.Wertung.oder z.beschreibend z.ueblich)
+
+/-- Steht der Ausschluss nach § 1, § 4 Abs 1 und 2 fest (`ja`), ist er ausgeschlossen (`nein`) oder offen?
+    Kleene-Formel: `¬eintragungsfaehigW ∨ nichtHeilbarW ∨ (heilbarW ∧ ¬verkehrsdurchgesetzt)`. -/
+def Zeichen.ausgeschlossenW (z : Zeichen) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.nicht z.eintragungsfaehigW)
+    (Grundlagen.Wertung.Wertung.oder z.nichtHeilbarW
+      (Grundlagen.Wertung.Wertung.und z.heilbarW (Grundlagen.Wertung.Wertung.nicht z.verkehrsdurchgesetzt)))
+
+/-- Informationsordnung auf `Zeichen`: `z'` verfeinert `z`, wenn jede der neun Wertungen verfeinert wird. -/
 def Zeichen.Verfeinert (z z' : Zeichen) : Prop :=
   Grundlagen.Wertung.Wertung.Verfeinert z.unterscheidungsgeeignet z'.unterscheidungsgeeignet ∧
   Grundlagen.Wertung.Wertung.Verfeinert z.darstellbar z'.darstellbar ∧
-  z.ohneUnterscheidungskraft = z'.ohneUnterscheidungskraft ∧
-  z.beschreibend = z'.beschreibend ∧
-  z.ueblich = z'.ueblich ∧
-  z.sittenwidrig = z'.sittenwidrig ∧
-  z.taeuschend = z'.taeuschend ∧
-  z.sonstigerAusschluss = z'.sonstigerAusschluss ∧
-  z.verkehrsdurchgesetzt = z'.verkehrsdurchgesetzt
+  Grundlagen.Wertung.Wertung.Verfeinert z.ohneUnterscheidungskraft z'.ohneUnterscheidungskraft ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.beschreibend z'.beschreibend ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.ueblich z'.ueblich ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.sittenwidrig z'.sittenwidrig ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.taeuschend z'.taeuschend ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.sonstigerAusschluss z'.sonstigerAusschluss ∧
+  Grundlagen.Wertung.Wertung.Verfeinert z.verkehrsdurchgesetzt z'.verkehrsdurchgesetzt
 
 /-- **Satz (Monotonie von `Zeichen.eintragungsfaehigW`, AP 177):** Verfeinerung der Eingaben verfeinert die
     Eintragungsfähigkeit nach § 1. -/
 theorem eintragungsfaehigW_mono {z z' : Zeichen} (h : z.Verfeinert z') :
     Grundlagen.Wertung.Wertung.Verfeinert z.eintragungsfaehigW z'.eintragungsfaehigW :=
   Grundlagen.Wertung.Wertung.und_mono h.1 h.2.1
+
+/-- **Satz (Monotonie von `Zeichen.nichtHeilbarW`, AP 177):** Verfeinerung der Eingaben verfeinert die
+    nicht heilbaren Ausschlussgründe. -/
+theorem nichtHeilbarW_mono {z z' : Zeichen} (h : z.Verfeinert z') :
+    Grundlagen.Wertung.Wertung.Verfeinert z.nichtHeilbarW z'.nichtHeilbarW :=
+  Grundlagen.Wertung.Wertung.oder_mono h.2.2.2.2.2.1
+    (Grundlagen.Wertung.Wertung.oder_mono h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1)
+
+/-- **Satz (Monotonie von `Zeichen.heilbarW`, AP 177):** Verfeinerung der Eingaben verfeinert die heilbaren
+    Ausschlussgründe (Z 3 bis 5). -/
+theorem heilbarW_mono {z z' : Zeichen} (h : z.Verfeinert z') :
+    Grundlagen.Wertung.Wertung.Verfeinert z.heilbarW z'.heilbarW :=
+  Grundlagen.Wertung.Wertung.oder_mono h.2.2.1
+    (Grundlagen.Wertung.Wertung.oder_mono h.2.2.2.1 h.2.2.2.2.1)
+
+/-- **Satz (Monotonie von `Zeichen.ausgeschlossenW`, AP 177):** Verfeinerung der Eingaben verfeinert das
+    Ausschlussurteil. -/
+theorem ausgeschlossenW_mono {z z' : Zeichen} (h : z.Verfeinert z') :
+    Grundlagen.Wertung.Wertung.Verfeinert z.ausgeschlossenW z'.ausgeschlossenW :=
+  Grundlagen.Wertung.Wertung.oder_mono
+    (Grundlagen.Wertung.Wertung.nicht_mono (eintragungsfaehigW_mono h))
+    (Grundlagen.Wertung.Wertung.oder_mono (nichtHeilbarW_mono h)
+      (Grundlagen.Wertung.Wertung.und_mono (heilbarW_mono h)
+        (Grundlagen.Wertung.Wertung.nicht_mono h.2.2.2.2.2.2.2.2)))
 
 /-- Kern der Prüfung über drei Gruppen von Gründen: `nichtheilbar` (Gründe, die § 4 Abs 2 nicht
     heilt), `heilbar` (Z 3, 4, 5) und `verkehr` (Verkehrsdurchsetzung). -/
@@ -214,59 +288,186 @@ def registrierungAus (nichtheilbar heilbar verkehr : Bool) : Registrierung :=
   else if heilbar then (if verkehr then .eintragbarWegenVerkehrsdurchsetzung else .ausgeschlossen)
   else .eintragbar
 
-/-- § 1 und § 4 Abs 1 und 2: Kann das Zeichen registriert werden? Z 2 des § 4 Abs 1 ist erfüllt, wenn
-    § 1 nicht erfüllt ist (`unterscheidungsgeeignet = nein` oder `darstellbar = nein`, also
-    `Zeichen.eintragungsfaehigW = nein`). Steht kein Ausschlussgrund fest, bleibt das Ergebnis bei offener
-    Wertung nach § 1 offen: `unterscheidungseignungOffen` (nur `unterscheidungsgeeignet` offen, `darstellbar = ja`),
-    `darstellbarkeitOffen` (nur `darstellbar` offen, `unterscheidungsgeeignet = ja`) oder
-    `eintragungsfaehigkeitOffen` (beide Wertungen offen). -/
+/-- § 1 und § 4 Abs 1 und 2: Kann das Zeichen registriert werden? Steht ein Ausschlussgrund fest
+    (`Zeichen.ausgeschlossenW = ja`: § 1 verneint, nicht heilbarer Grund `ja`, oder heilbarer Grund `ja`
+    bei `verkehrsdurchgesetzt = nein`), ist das Ergebnis `ausgeschlossen`. Sonst werden zuerst offene
+    Wertungen nach § 1 ausgewiesen (`unterscheidungseignungOffen`, `darstellbarkeitOffen`,
+    `eintragungsfaehigkeitOffen`), danach offene Ausschlussgründe nach § 4 Abs 1 (`ausschlussgruendeOffen`)
+    und eine offene Verkehrsdurchsetzung nach § 4 Abs 2 (`verkehrsdurchsetzungOffen`). Nur wenn § 1 erfüllt
+    ist und alle Ausschlussgründe verneint sind (oder ein heilbarer Grund mit `verkehrsdurchgesetzt = ja`
+    geheilt ist), folgt `eintragbar` bzw. `eintragbarWegenVerkehrsdurchsetzung`. Hinweis: In den 7 Fällen mit
+    § 1 = `ja`, `nichtHeilbarW = .nein`, `heilbarW = .offen` und `verkehrsdurchgesetzt = .ja` liefert
+    `registrierung` `ausschlussgruendeOffen`, obwohl die Eintragbarkeit selbst schon feststeht — offen ist dort
+    nur der Konstruktor/das Etikett (`eintragbar` gegenüber `eintragbarWegenVerkehrsdurchsetzung`), weil ein
+    festes Etikett gegen die Verfeinerungs-Monotonie verstieße. -/
 def registrierung (z : Zeichen) : Registrierung :=
-  let andere := z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss
-  let heilbar := z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich
-  let schonAusgeschlossen := andere || (heilbar && !z.verkehrsdurchgesetzt)
-  match z.unterscheidungsgeeignet, z.darstellbar with
+  if z.ausgeschlossenW == .ja then .ausgeschlossen
+  else match z.unterscheidungsgeeignet, z.darstellbar with
+  | .offen, .ja => .unterscheidungseignungOffen
+  | .ja, .offen => .darstellbarkeitOffen
+  | .offen, .offen => .eintragungsfaehigkeitOffen
+  | .ja, .ja =>
+      match z.nichtHeilbarW, z.heilbarW, z.verkehrsdurchgesetzt with
+      | .nein, .nein, _ => .eintragbar
+      | .nein, .ja, .ja => .eintragbarWegenVerkehrsdurchsetzung
+      | .nein, .ja, .offen => .verkehrsdurchsetzungOffen
+      | _, _, _ => .ausschlussgruendeOffen
   | .nein, _ | _, .nein => .ausgeschlossen
-  | .ja, .ja => registrierungAus andere heilbar z.verkehrsdurchgesetzt
-  | .offen, .ja => if schonAusgeschlossen then .ausgeschlossen else .unterscheidungseignungOffen
-  | .ja, .offen => if schonAusgeschlossen then .ausgeschlossen else .darstellbarkeitOffen
-  | .offen, .offen => if schonAusgeschlossen then .ausgeschlossen else .eintragungsfaehigkeitOffen
 
-/-- **Satz (Entfaltung für entschiedene Wertungen, AP 177):** Sind `unterscheidungsgeeignet` und `darstellbar` beide mit
-    `ja` entschieden, rechnet `registrierung` wie `registrierungAus`; ist mindestens eine `nein`, ist das Zeichen
-    ausgeschlossen. -/
-theorem registrierung_entschieden (z : Zeichen) :
-    (z.unterscheidungsgeeignet = .ja → z.darstellbar = .ja →
-      registrierung z = registrierungAus (z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss)
-        (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich) z.verkehrsdurchgesetzt) ∧
-    ((z.unterscheidungsgeeignet = .nein ∨ z.darstellbar = .nein) → registrierung z = .ausgeschlossen) := by
-  constructor
-  · intro h1 h2; simp [registrierung, h1, h2]
-  · intro h; rcases h with h | h
-    · simp [registrierung, h]
-    · cases hu : z.unterscheidungsgeeignet <;> simp [registrierung, h, hu]
+/-- **Satz (Entfaltung für entschiedene Wertungen, AP 177):** Sind alle neun Wertungen entschieden
+    (`ofBool`), rechnet `registrierung` für § 1 = `ja` wie `registrierungAus`; fehlt ein Merkmal des § 1,
+    ist das Zeichen `ausgeschlossen`. -/
+theorem registrierung_entschieden (u d z3 z4 z5 z7 z8 s v : Bool) :
+    let z : Zeichen :=
+      { unterscheidungsgeeignet := Grundlagen.Wertung.Wertung.ofBool u
+        darstellbar := Grundlagen.Wertung.Wertung.ofBool d
+        ohneUnterscheidungskraft := Grundlagen.Wertung.Wertung.ofBool z3
+        beschreibend := Grundlagen.Wertung.Wertung.ofBool z4
+        ueblich := Grundlagen.Wertung.Wertung.ofBool z5
+        sittenwidrig := Grundlagen.Wertung.Wertung.ofBool z7
+        taeuschend := Grundlagen.Wertung.Wertung.ofBool z8
+        sonstigerAusschluss := Grundlagen.Wertung.Wertung.ofBool s
+        verkehrsdurchgesetzt := Grundlagen.Wertung.Wertung.ofBool v }
+    registrierung z =
+      if u && d then registrierungAus (z7 || z8 || s) (z3 || z4 || z5) v else .ausgeschlossen := by
+  dsimp only
+  unfold registrierung Zeichen.ausgeschlossenW Zeichen.eintragungsfaehigW
+    Zeichen.nichtHeilbarW Zeichen.heilbarW
+  simp only [(Grundlagen.Wertung.Wertung.bool_vertraeglich _ _).1,
+    (Grundlagen.Wertung.Wertung.bool_vertraeglich _ _).2.1,
+    (Grundlagen.Wertung.Wertung.bool_vertraeglich _ true).2.2]
+  have h1 : (z7 || z8 || s) = (z7 || (z8 || s)) := by cases z7 <;> cases z8 <;> cases s <;> rfl
+  have h2 : (z3 || z4 || z5) = (z3 || (z4 || z5)) := by cases z3 <;> cases z4 <;> cases z5 <;> rfl
+  rw [h1, h2]
+  generalize (z7 || (z8 || s)) = nh
+  generalize (z3 || (z4 || z5)) = hb
+  cases u <;> cases d <;> cases nh <;> cases hb <;> cases v <;> rfl
 
-/-- **Satz (bestimmt bleibt bestimmt, allgemein, AP 177):** Ist das Ergebnis von `registrierung` für `z` schon bestimmt
-    (kein Offen-Ausgang), so bleibt es bei jeder Verfeinerung `z'` der offenen Wertungen gleich. -/
+/-- **Satz (bestimmt bleibt bestimmt, allgemein, AP 177):** Ist das Ergebnis von `registrierung` für `z`
+    schon bestimmt (kein Offen-Ausgang), so bleibt es bei jeder Verfeinerung `z'` der neun Wertungen
+    gleich. -/
 theorem registrierung_bestimmt_bleibt {z z' : Zeichen} (h : z.Verfeinert z')
     (hb : ¬ (registrierung z).istOffen) : registrierung z' = registrierung z := by
-  obtain ⟨hu, hd, h1, h2, h3, h4, h5, h6, h7⟩ := h
+  have ha := ausgeschlossenW_mono h
+  have hn := nichtHeilbarW_mono h
+  have hh := heilbarW_mono h
+  have hu := h.1
+  have hd := h.2.1
+  have hv := h.2.2.2.2.2.2.2.2
   unfold registrierung at hb ⊢
-  rw [← h1, ← h2, ← h3, ← h4, ← h5, ← h6, ← h7]
-  generalize (z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss) = a at hb ⊢
-  generalize (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich) = b at hb ⊢
-  generalize z.verkehrsdurchgesetzt = v at hb ⊢
-  cases hu1 : z.unterscheidungsgeeignet <;> cases hu2 : z'.unterscheidungsgeeignet <;>
-    cases hd1 : z.darstellbar <;> cases hd2 : z'.darstellbar <;>
-    cases a <;> cases b <;> cases v <;>
-    simp_all [Grundlagen.Wertung.Wertung.Verfeinert, Registrierung.istOffen, registrierungAus]
+  by_cases ha1 : z.ausgeschlossenW = .ja
+  · have ha2 : z'.ausgeschlossenW = .ja :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt ha (by simp [ha1])).symm.trans ha1
+    simp [ha1, ha2]
+  · simp only [ha1, beq_iff_eq, ↓reduceIte] at hb ⊢
+    cases hu1 : z.unterscheidungsgeeignet <;> cases hd1 : z.darstellbar <;>
+      simp only [hu1, hd1, Registrierung.istOffen] at hb ⊢
+    · have hu2 : z'.unterscheidungsgeeignet = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hu (by simp [hu1])).symm.trans hu1
+      have hd2 : z'.darstellbar = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hd (by simp [hd1])).symm.trans hd1
+      cases hn1 : z.nichtHeilbarW <;> cases hh1 : z.heilbarW <;> cases hv1 : z.verkehrsdurchgesetzt <;>
+        simp only [hn1, hh1, hv1] at hb ⊢
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · have hn2 : z'.nichtHeilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hn (by simp [hn1])).symm.trans hn1
+        have hh2 : z'.heilbarW = .ja :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hh (by simp [hh1])).symm.trans hh1
+        have hv2 : z'.verkehrsdurchgesetzt = .ja :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hv (by simp [hv1])).symm.trans hv1
+        have ha2 : z'.ausgeschlossenW ≠ .ja := by
+          simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu2, hd2, hn2, hh2, hv2,
+            Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+            Grundlagen.Wertung.Wertung.nicht]
+        simp [ha2, hu2, hd2, hn2, hh2, hv2]
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · have hn2 : z'.nichtHeilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hn (by simp [hn1])).symm.trans hn1
+        have hh2 : z'.heilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hh (by simp [hh1])).symm.trans hh1
+        have ha2 : z'.ausgeschlossenW ≠ .ja := by
+          cases hzv : z'.verkehrsdurchgesetzt <;>
+          simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu2, hd2, hn2, hh2, hzv,
+            Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+            Grundlagen.Wertung.Wertung.nicht]
+        simp [ha2, hu2, hd2, hn2, hh2]
+      · have hn2 : z'.nichtHeilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hn (by simp [hn1])).symm.trans hn1
+        have hh2 : z'.heilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hh (by simp [hh1])).symm.trans hh1
+        have ha2 : z'.ausgeschlossenW ≠ .ja := by
+          cases hzv : z'.verkehrsdurchgesetzt <;>
+          simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu2, hd2, hn2, hh2, hzv,
+            Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+            Grundlagen.Wertung.Wertung.nicht]
+        simp [ha2, hu2, hd2, hn2, hh2]
+      · have hn2 : z'.nichtHeilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hn (by simp [hn1])).symm.trans hn1
+        have hh2 : z'.heilbarW = .nein :=
+          (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hh (by simp [hh1])).symm.trans hh1
+        have ha2 : z'.ausgeschlossenW ≠ .ja := by
+          cases hzv : z'.verkehrsdurchgesetzt <;>
+          simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu2, hd2, hn2, hh2, hzv,
+            Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+            Grundlagen.Wertung.Wertung.nicht]
+        simp [ha2, hu2, hd2, hn2, hh2]
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+      · exact absurd trivial hb
+    · exfalso; apply ha1
+      simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu1, hd1,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.nicht]
+    · exact absurd trivial hb
+    · exfalso; apply ha1
+      simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu1, hd1,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.nicht]
+    · exfalso; apply ha1
+      simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu1, hd1,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.nicht]
+    · exfalso; apply ha1
+      simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu1, hd1,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.nicht]
+    · exact absurd trivial hb
+    · exfalso; apply ha1
+      simp [Zeichen.ausgeschlossenW, Zeichen.eintragungsfaehigW, hu1, hd1,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.nicht]
+    · exact absurd trivial hb
 
-/-- **Satz (offene Wertung `unterscheidungsgeeignet`, AP 177):** Ist das Zeichen bei offener Unterscheidungseignung schon
-    `ausgeschlossen`, so bleibt es bei jeder Entscheidung der Wertung dabei. Die Wertung muss dann nicht entschieden werden. -/
+/-- **Satz (offene Wertung `unterscheidungsgeeignet`, AP 177):** Ist das Zeichen bei offener
+    Unterscheidungseignung schon `ausgeschlossen`, so bleibt es bei jeder Entscheidung der Wertung dabei.
+    Die Wertung muss dann nicht entschieden werden. -/
 theorem registrierung_offen_ausgeschlossen_bleibt (z : Zeichen) (w : Grundlagen.Wertung.Wertung)
     (h : z.unterscheidungsgeeignet = .offen) (hb : registrierung z = .ausgeschlossen) :
     registrierung { z with unterscheidungsgeeignet := w } = .ausgeschlossen := by
   have hv : z.Verfeinert { z with unterscheidungsgeeignet := w } := by
-    refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
     rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
   rw [registrierung_bestimmt_bleibt hv (by simp [hb, Registrierung.istOffen]), hb]
 
@@ -279,28 +480,65 @@ theorem registrierung_offen_bestimmt_nur_ausgeschlossen (z : Zeichen)
     (hb : ¬ (registrierung z).istOffen) :
     registrierung z = .ausgeschlossen := by
   unfold registrierung at hb ⊢
-  dsimp only at hb ⊢
-  generalize ((z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss) ||
-      (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich) && !z.verkehrsdurchgesetzt) = s at hb ⊢
-  cases hu : z.unterscheidungsgeeignet <;> cases hd : z.darstellbar <;> cases s <;>
+  generalize z.ausgeschlossenW = a at hb ⊢
+  cases a <;> cases hu : z.unterscheidungsgeeignet <;> cases hd : z.darstellbar <;>
     simp_all [Registrierung.istOffen]
 
-/-- **Satz (bestimmt bleibt bestimmt, `unterscheidungsgeeignet`, AP 177):** Ist `unterscheidungsgeeignet` offen und steht
-    das Ergebnis von `registrierung` schon fest (kein Offen-Ausgang), bleibt es bei jeder Entscheidung gleich. -/
+/-- **Satz (offener Ausschlussgrund nach § 4 Abs 1 erlaubt nur Ausschluss als bestimmtes Ergebnis, AP 177):**
+    Ist `nichtHeilbarW` oder `heilbarW` offen und das Ergebnis von `registrierung` dennoch nicht offen, so
+    steht zwingend `ausgeschlossen` fest (nie `eintragbar` und nie `eintragbarWegenVerkehrsdurchsetzung`). -/
+theorem registrierung_ausschlussgrund_offen_nur_ausgeschlossen (z : Zeichen)
+    (ho : z.nichtHeilbarW = .offen ∨ z.heilbarW = .offen)
+    (hb : ¬ (registrierung z).istOffen) :
+    registrierung z = .ausgeschlossen := by
+  unfold registrierung at hb ⊢
+  generalize z.ausgeschlossenW = a at hb ⊢
+  generalize hn : z.nichtHeilbarW = n at ho hb ⊢
+  generalize hh : z.heilbarW = h at ho hb ⊢
+  cases a <;> cases hu : z.unterscheidungsgeeignet <;> cases hd : z.darstellbar <;>
+    cases n <;> cases h <;> cases hv : z.verkehrsdurchgesetzt <;>
+    simp_all [Registrierung.istOffen]
+
+/-- **Satz (offene Verkehrsdurchsetzung ergibt nie `eintragbarWegenVerkehrsdurchsetzung`, AP 177):** Ist
+    `verkehrsdurchgesetzt` offen, kann das Zeichen nie `eintragbarWegenVerkehrsdurchsetzung` sein (wohl aber
+    `eintragbar`, wenn kein heilbarer Ausschlussgrund vorliegt, oder `ausgeschlossen`, wenn ein anderer Grund
+    greift). -/
+theorem registrierung_verkehr_offen_nie_durchsetzung (z : Zeichen)
+    (ho : z.verkehrsdurchgesetzt = .offen) :
+    registrierung z ≠ .eintragbarWegenVerkehrsdurchsetzung := by
+  unfold registrierung
+  generalize z.ausgeschlossenW = a
+  generalize z.nichtHeilbarW = n
+  generalize z.heilbarW = h
+  cases a <;> cases hu : z.unterscheidungsgeeignet <;> cases hd : z.darstellbar <;>
+    cases n <;> cases h <;> simp [ho]
+
+/-- **Satz (bestimmt bleibt bestimmt, `unterscheidungsgeeignet`, AP 177):** Ist `unterscheidungsgeeignet`
+    offen und steht das Ergebnis von `registrierung` schon fest (kein Offen-Ausgang), bleibt es bei jeder
+    Entscheidung gleich. -/
 theorem unterscheidungsgeeignet_bestimmt_bleibt (z : Zeichen) (w : Grundlagen.Wertung.Wertung)
     (h : z.unterscheidungsgeeignet = .offen) (hb : ¬ (registrierung z).istOffen) :
     registrierung { z with unterscheidungsgeeignet := w } = registrierung z := by
   apply registrierung_bestimmt_bleibt _ hb
-  refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
   rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
 
-/-- **Satz (bestimmt bleibt bestimmt, `darstellbar`, AP 177):** Ist `darstellbar` offen und steht das Ergebnis von
-    `registrierung` schon fest (kein Offen-Ausgang), bleibt es bei jeder Entscheidung von `darstellbar` gleich. -/
+/-- **Satz (bestimmt bleibt bestimmt, `darstellbar`, AP 177):** Ist `darstellbar` offen und steht das
+    Ergebnis von `registrierung` schon fest (kein Offen-Ausgang), bleibt es bei jeder Entscheidung von
+    `darstellbar` gleich. -/
 theorem darstellbar_bestimmt_bleibt (z : Zeichen) (w : Grundlagen.Wertung.Wertung)
     (h : z.darstellbar = .offen) (hb : ¬ (registrierung z).istOffen) :
     registrierung { z with darstellbar := w } = registrierung z := by
   apply registrierung_bestimmt_bleibt _ hb
-  refine ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, ?_, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  refine ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, ?_,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
   rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
 
 /-- Befund: Verkehrsdurchsetzung heilt nur die Gründe der Z 3, 4 und 5, nie die der Z 2, 7, 8 (und die
@@ -318,68 +556,134 @@ theorem verkehr_nie_schlechter (n h : Bool)
     registrierungAus n h true ≠ .ausgeschlossen := by
   cases n <;> cases h <;> simp_all [registrierungAus]
 
-/-- Beispiele (Nicht-Leerheit): alle drei entschiedenen Ausgänge bei entschiedenen Wertungen nach § 1
-    (`unterscheidungsgeeignet := .ja`, `darstellbar := .ja`, bzw. je `.nein`). Angenommen: Außer den ausdrücklich
-    gesetzten Feldern liegt kein Ausschlussgrund vor (Voreinstellungen `false` der Felder des § 4 Abs 1). -/
+/-- Beispiele (Nicht-Leerheit): alle drei entschiedenen Ausgänge bei ausdrücklich entschiedenen Wertungen
+    nach §§ 1 und 4 MSchG (Angenommen: alle jeweils nicht greifenden Ausschlussgründe ausdrücklich `.nein`;
+    `verkehrsdurchgesetzt` bleibt im ersten Fall offen und entscheidet ohne heilbaren Grund nichts). -/
 example :
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja } = .eintragbar ∧
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja, beschreibend := true,
-                    verkehrsdurchgesetzt := true } = .eintragbarWegenVerkehrsdurchsetzung ∧
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja, beschreibend := true } = .ausgeschlossen ∧
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja, taeuschend := true,
-                    verkehrsdurchgesetzt := true } = .ausgeschlossen ∧
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .nein } = .ausgeschlossen ∧
-    registrierung { unterscheidungsgeeignet := .nein, darstellbar := .ja } = .ausgeschlossen := by
+    let klar : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein,
+        sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein }
+    registrierung klar = .eintragbar ∧
+    registrierung { klar with beschreibend := .ja, verkehrsdurchgesetzt := .ja }
+      = .eintragbarWegenVerkehrsdurchsetzung ∧
+    registrierung { klar with beschreibend := .ja, verkehrsdurchgesetzt := .nein } = .ausgeschlossen ∧
+    registrierung { klar with taeuschend := .ja, verkehrsdurchgesetzt := .ja } = .ausgeschlossen ∧
+    registrierung { klar with darstellbar := .nein } = .ausgeschlossen ∧
+    registrierung { klar with unterscheidungsgeeignet := .nein } = .ausgeschlossen := by
   decide
 
-/-- **Beispiel (offene Wertungen, AP 177):** Alle drei Offen-Ausgänge kommen vor: beide offen (`eintragungsfaehigkeitOffen`),
-    nur `unterscheidungsgeeignet` offen bei `darstellbar := .ja` (`unterscheidungseignungOffen`) und nur `darstellbar` offen
-    bei `unterscheidungsgeeignet := .ja` (`darstellbarkeitOffen`). Was bei offener Wertung feststeht: Ist das Zeichen
-    täuschend (§ 4 Abs 1 Z 8), beschreibend ohne Verkehrsdurchsetzung oder fehlt das andere Merkmal des § 1 (`nein`), ist es
-    schon `ausgeschlossen`, und es bleibt so bei jeder Entscheidung der offenen Wertung (`registrierung_bestimmt_bleibt`).
-    Beschreibend mit Verkehrsdurchsetzung hängt dagegen an den offenen Wertungen des § 1. -/
+/-- **Beispiel (offene Wertungen, AP 177):** Alle fünf Offen-Ausgänge kommen vor: beide §-1-Wertungen offen
+    (`eintragungsfaehigkeitOffen`), nur `unterscheidungsgeeignet` offen (`unterscheidungseignungOffen`),
+    nur `darstellbar` offen (`darstellbarkeitOffen`), § 1 erfüllt bei offenen §-4-Abs-1-Gründen
+    (`ausschlussgruendeOffen`) und heilbarer Grund ohne entschiedene Verkehrsdurchsetzung
+    (`verkehrsdurchsetzungOffen`). Was bei offenen Wertungen feststeht: `taeuschend = ja`,
+    `beschreibend = ja` bei `verkehrsdurchgesetzt = nein`, oder ein `nein` nach § 1 erzwingt sofort
+    `ausgeschlossen`; ein vollständig verneinter § 4 Abs 1 ergibt `eintragbar` auch bei offener
+    Verkehrsdurchsetzung. -/
 theorem registrierung_offen_beispiele :
+    let keinNichtHeilbar : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein }
     registrierung {} = .eintragungsfaehigkeitOffen ∧
     registrierung { darstellbar := .ja } = .unterscheidungseignungOffen ∧
     registrierung { unterscheidungsgeeignet := .ja } = .darstellbarkeitOffen ∧
-    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja } = .eintragbar ∧
-    registrierung { taeuschend := true } = .ausgeschlossen ∧
-    registrierung { taeuschend := true, unterscheidungsgeeignet := .ja, darstellbar := .ja } = .ausgeschlossen ∧
-    registrierung { taeuschend := true, unterscheidungsgeeignet := .nein } = .ausgeschlossen ∧
-    registrierung { beschreibend := true } = .ausgeschlossen ∧
-    registrierung { beschreibend := true, verkehrsdurchgesetzt := true, darstellbar := .ja }
+    registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja } = .ausschlussgruendeOffen ∧
+    registrierung { keinNichtHeilbar with beschreibend := .ja } = .verkehrsdurchsetzungOffen ∧
+    registrierung { keinNichtHeilbar with
+      ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein } = .eintragbar ∧
+    registrierung { taeuschend := .ja } = .ausgeschlossen ∧
+    registrierung { taeuschend := .ja, unterscheidungsgeeignet := .ja, darstellbar := .ja }
+      = .ausgeschlossen ∧
+    registrierung { beschreibend := .ja, verkehrsdurchgesetzt := .nein } = .ausgeschlossen ∧
+    registrierung { beschreibend := .ja, verkehrsdurchgesetzt := .ja, darstellbar := .ja }
       = .unterscheidungseignungOffen ∧
-    registrierung { beschreibend := true, verkehrsdurchgesetzt := true, unterscheidungsgeeignet := .ja }
+    registrierung { beschreibend := .ja, verkehrsdurchgesetzt := .ja, unterscheidungsgeeignet := .ja }
       = .darstellbarkeitOffen ∧
-    registrierung { beschreibend := true, verkehrsdurchgesetzt := true } = .eintragungsfaehigkeitOffen ∧
-    registrierung { beschreibend := true, verkehrsdurchgesetzt := true, unterscheidungsgeeignet := .ja,
-                    darstellbar := .ja } = .eintragbarWegenVerkehrsdurchsetzung ∧
+    registrierung { beschreibend := .ja, verkehrsdurchgesetzt := .ja } = .eintragungsfaehigkeitOffen ∧
+    registrierung { keinNichtHeilbar with beschreibend := .ja, verkehrsdurchgesetzt := .ja }
+      = .eintragbarWegenVerkehrsdurchsetzung ∧
     registrierung { darstellbar := .nein } = .ausgeschlossen ∧
     registrierung { unterscheidungsgeeignet := .nein } = .ausgeschlossen := by
   decide
 
-/-- `registrierung_bestimmt_bleibt` angewendet (Nicht-Leerheit: beide Wertungen offen, `taeuschend = true` entscheidet `ausgeschlossen`). -/
-example : registrierung { taeuschend := true, unterscheidungsgeeignet := .ja, darstellbar := .ja } =
-    registrierung { taeuschend := true } :=
+/-- `registrierung_bestimmt_bleibt` angewendet — Zweig `ausgeschlossen` (Nicht-Leerheit: alle übrigen
+    Wertungen offen, `taeuschend = ja` entscheidet `ausgeschlossen`). -/
+example : registrierung { taeuschend := .ja, unterscheidungsgeeignet := .ja, darstellbar := .ja } =
+    registrierung { taeuschend := .ja } :=
   registrierung_bestimmt_bleibt
     ⟨Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.offen_verfeinert _,
-     rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ (by decide)
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
 
-/-- `registrierung_offen_ausgeschlossen_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ergebnis `ausgeschlossen`). -/
-example : registrierung { taeuschend := true, unterscheidungsgeeignet := .ja } = .ausgeschlossen :=
-  registrierung_offen_ausgeschlossen_bleibt { taeuschend := true } .ja rfl (by decide)
+/-- `registrierung_bestimmt_bleibt` angewendet — Zweig `eintragbar` (Nicht-Leerheit: `verkehrsdurchgesetzt`
+    offen, alle Ausschlussgründe `.nein`, § 1 `.ja` -> Entscheidung von `verkehrsdurchgesetzt` ändert nichts). -/
+example :
+    let z : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        ohneUnterscheidungskraft := .nein, beschreibend := .nein, ueblich := .nein,
+        sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein }
+    registrierung { z with verkehrsdurchgesetzt := .nein } = registrierung z :=
+  registrierung_bestimmt_bleibt
+    ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ (by decide)
 
-/-- `registrierung_offen_bestimmt_nur_ausgeschlossen` angewendet (Nicht-Leerheit: `darstellbar` offen, `taeuschend = true`). -/
-example : registrierung { unterscheidungsgeeignet := .ja, taeuschend := true } = .ausgeschlossen :=
-  registrierung_offen_bestimmt_nur_ausgeschlossen { unterscheidungsgeeignet := .ja, taeuschend := true }
+/-- `registrierung_bestimmt_bleibt` angewendet — Zweig `eintragbarWegenVerkehrsdurchsetzung`
+    (Nicht-Leerheit: `beschreibend = ja` und `verkehrsdurchgesetzt = ja` entscheiden bei verneinten nicht
+    heilbaren Gründen unabhängig von den noch offenen Feldern `ohneUnterscheidungskraft` und `ueblich`). -/
+example :
+    let z : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        beschreibend := .ja, sittenwidrig := .nein, taeuschend := .nein,
+        sonstigerAusschluss := .nein, verkehrsdurchgesetzt := .ja }
+    registrierung { z with ohneUnterscheidungskraft := .nein, ueblich := .nein } = registrierung z :=
+  registrierung_bestimmt_bleibt
+    ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
+
+/-- `registrierung_offen_ausgeschlossen_bleibt` angewendet (Nicht-Leerheit: Wertung offen, Ergebnis
+    `ausgeschlossen`). -/
+example : registrierung { taeuschend := .ja, unterscheidungsgeeignet := .ja } = .ausgeschlossen :=
+  registrierung_offen_ausgeschlossen_bleibt { taeuschend := .ja } .ja rfl (by decide)
+
+/-- `registrierung_offen_bestimmt_nur_ausgeschlossen` angewendet (Nicht-Leerheit: `darstellbar` offen,
+    `taeuschend = ja`). -/
+example : registrierung { unterscheidungsgeeignet := .ja, taeuschend := .ja } = .ausgeschlossen :=
+  registrierung_offen_bestimmt_nur_ausgeschlossen { unterscheidungsgeeignet := .ja, taeuschend := .ja }
     (Or.inr rfl) (by decide)
 
-/-- `unterscheidungsgeeignet_bestimmt_bleibt` angewendet (Nicht-Leerheit: `unterscheidungsgeeignet` offen, `darstellbar = nein`). -/
+/-- `registrierung_ausschlussgrund_offen_nur_ausgeschlossen` angewendet (Nicht-Leerheit: `beschreibend`
+    offen, `darstellbar = nein` schließt aus). -/
+example : registrierung { unterscheidungsgeeignet := .ja, darstellbar := .nein } = .ausgeschlossen :=
+  registrierung_ausschlussgrund_offen_nur_ausgeschlossen
+    { unterscheidungsgeeignet := .ja, darstellbar := .nein } (Or.inr rfl) (by decide)
+
+/-- `registrierung_verkehr_offen_nie_durchsetzung` angewendet (Nicht-Leerheit: `verkehrsdurchgesetzt` offen,
+    `beschreibend = ja`). -/
+example :
+    let z : Zeichen :=
+      { unterscheidungsgeeignet := .ja, darstellbar := .ja,
+        sittenwidrig := .nein, taeuschend := .nein, sonstigerAusschluss := .nein,
+        beschreibend := .ja }
+    registrierung z ≠ .eintragbarWegenVerkehrsdurchsetzung :=
+  registrierung_verkehr_offen_nie_durchsetzung _ rfl
+
+/-- `unterscheidungsgeeignet_bestimmt_bleibt` angewendet (Nicht-Leerheit: `unterscheidungsgeeignet` offen,
+    `darstellbar = nein`). -/
 example : registrierung { darstellbar := .nein, unterscheidungsgeeignet := .ja } =
     registrierung { darstellbar := .nein } :=
   unterscheidungsgeeignet_bestimmt_bleibt { darstellbar := .nein } .ja rfl (by decide)
 
-/-- `darstellbar_bestimmt_bleibt` angewendet (Nicht-Leerheit: `darstellbar` offen, `unterscheidungsgeeignet = nein`). -/
+/-- `darstellbar_bestimmt_bleibt` angewendet (Nicht-Leerheit: `darstellbar` offen,
+    `unterscheidungsgeeignet = nein`). -/
 example : registrierung { unterscheidungsgeeignet := .nein, darstellbar := .ja } =
     registrierung { unterscheidungsgeeignet := .nein } :=
   darstellbar_bestimmt_bleibt { unterscheidungsgeeignet := .nein } .ja rfl (by decide)
@@ -425,7 +729,8 @@ structure Benutzung where
   /-- Monat der ernsthaften kennzeichenmäßigen Benutzung im Inland. -/
   monat : Nat
   /-- Die Vorbereitungen fanden erst statt, nachdem der Markeninhaber vom möglichen Löschungsantrag
-      Kenntnis hatte (§ 33a Abs 3; Parameter). -/
+      Kenntnis hatte (§ 33a Abs 3; Tatsachenparameter, Voreinstellung `false` = permissiv für den
+      Markeninhaber). -/
   nachKenntnisVorbereitet : Bool := false
   deriving DecidableEq, Repr
 
@@ -437,13 +742,15 @@ def unberuecksichtigt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : B
     !(alle.any fun c => c.monat < b.monat && b.monat ≤ c.monat + 60)
 
 /-- § 33a Abs 1 (mit Abs 3): Die Benutzung zählt, wenn sie in den letzten fünf Jahren vor dem Antrag lag
-    und nicht nach Abs 3 unberücksichtigt bleibt. -/
+    und nicht nach Abs 3 unberücksichtigt bleibt. Bei `nachKenntnisVorbereitet = false` (Voreinstellung)
+    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). -/
 def zaehlt (antrag : Nat) (alle : List Benutzung) (b : Benutzung) : Bool :=
   antrag ≤ b.monat + 60 && b.monat ≤ antrag && !unberuecksichtigt antrag alle b
 
 /-- § 33a Abs 1: Die Marke kann gelöscht werden, soweit sie innerhalb der letzten fünf Jahre vor dem
     Antrag nicht ernsthaft benutzt wurde, es sei denn, der Markeninhaber kann die Nichtbenutzung
-    rechtfertigen (Parameter `gerechtfertigt`). -/
+    rechtfertigen (Parameter `gerechtfertigt`). Bei `nachKenntnisVorbereitet = false` (Voreinstellung)
+    zählt die Benutzung auch in den drei Monaten vor dem Antrag (§ 33a Abs 3). -/
 def loeschbarWegenNichtbenutzung (antrag : Nat) (benutzungen : List Benutzung)
     (gerechtfertigt : Bool) : Bool :=
   !gerechtfertigt && !(benutzungen.any (zaehlt antrag benutzungen))

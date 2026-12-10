@@ -134,15 +134,22 @@ namespace AustrianLawLean.Faelle.Sonnenbrot
 open UWG UWG.Geschaeftspraktik UWG.Ansprueche MarkSchG BVergG
 
 /-- Teil 1: Verbotsrecht nach § 10 Abs 1 Z 2 MSchG (ähnliches Zeichen, gleiche Waren, Verwechslungs-
-    gefahr); ohne Verwechslungsgefahr gäbe es das Verbot nicht. Leo handelte grob fahrlässig: ohne
+    gefahr); ohne Verwechslungsgefahr und ohne im Inland bekannte Marke (§ 10 Abs 2) gäbe es das Verbot
+    nicht, bei offener Wertung bleibt das Ergebnis `tatbestandOffen`. **Angenommen
+    (Tatsachen/Voreinstellungen):** Durch Leos Bäckerei nebenan in Linz sind geschäftlicher Verkehr im
+    Inland (`geschaeftlichInland := true`), fehlende Zustimmung (`zugestimmt := false`) und fehlende
+    Erschöpfung (`imEwrInVerkehrGebracht := false`) getragen. **Angenommen (Wertung):**
+    `verwechslungsgefahr := .ja` für das Verbot; für das Gegenbeispiel `verwechslungsgefahr := .nein` und
+    `bekannt := .nein` (übrige Wertungen offen). Leo handelte grob fahrlässig: ohne
     Schadensnachweis das Doppelte des angemessenen Entgelts, 6 000 Euro (§ 53 Abs 3). „Sonnenkorn“
     ist wegen fünf Jahren ohne Benutzung löschbar (Antrag im Monat 95, Dezember 2026; Jänner 2019 ist Monat 0), „Sonnenbrot“
     wird laufend benutzt (zuletzt im Monat 93) und ist nicht löschbar (§ 33a Abs 1 MSchG). -/
 theorem eva_marke :
-    Verletzung.verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := true }
+    Verletzung.verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := .ja }
       = .verwechslungsgefahr ∧
-    Verletzung.verbot { zeichen := .aehnlich, waren := .gleich }
-      = .keinVerbotNachDiesenTatbestaenden ∧
+    Verletzung.verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := .nein,
+                        bekannt := .nein } = .keinVerbotNachDiesenTatbestaenden ∧
+    Verletzung.verbot { zeichen := .aehnlich, waren := .gleich } = .tatbestandOffen ∧
     Verletzung.ansprueche true .grob = ⟨true, true, true⟩ ∧
     Verletzung.hoechstesEntgelt 300000 .grob = 600000 ∧
     Schutz.loeschbarWegenNichtbenutzung 95 [] false = true ∧

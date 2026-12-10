@@ -67,13 +67,21 @@ open MarkSchG.Verletzung in
 /-- **Frage:** Meine Bäckerei heißt „Sonnenbrot“, die Wortmarke ist für Backwaren registriert. Nebenan
     eröffnet jemand „Sonnenbrod“ und verkauft Brot. Kann ich ihm das verbieten? **Antwort:** Ja, wenn
     für das Publikum Verwechslungsgefahr besteht (ob das so ist, ist eine Wertung, im Modell ein
-    Parameter): Ein ähnliches Zeichen für gleiche Waren verbietet § 10 Abs 1 Z 2 MSchG. Ohne
-    Verwechslungsgefahr gibt es auf dieser Grundlage kein Verbot. -/
+    `Grundlagen.Wertung.Wertung`-Parameter): Ein ähnliches Zeichen für gleiche Waren verbietet
+    § 10 Abs 1 Z 2 MSchG. Ohne Verwechslungsgefahr gibt es kein Verbot nach diesen Tatbeständen, sofern
+    die Marke auch nicht im Inland bekannt ist (§ 10 Abs 2). **Angenommen (Tatsachen/Voreinstellungen):**
+    Durch die Bäckerei nebenan sind geschäftlicher Verkehr im Inland (`geschaeftlichInland := true`),
+    fehlende Zustimmung (`zugestimmt := false`) und fehlende Erschöpfung (`imEwrInVerkehrGebracht := false`)
+    getragen. **Angenommen (Wertung):** Im ersten Fall
+    `verwechslungsgefahr := .ja` (übrige Wertungen offen); im zweiten Fall `verwechslungsgefahr := .nein`
+    und `bekannt := .nein` (`ausnutzungOderBeeintraechtigung` bleibt offen); ohne Entscheidung über die
+    Verwechslungsgefahr liefert das Modell `tatbestandOffen`. -/
 theorem frage_sonnenbrod :
-    verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := true }
+    verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := .ja }
       = .verwechslungsgefahr ∧
-    verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := false }
-      = .keinVerbotNachDiesenTatbestaenden := by
+    verbot { zeichen := .aehnlich, waren := .gleich, verwechslungsgefahr := .nein,
+             bekannt := .nein } = .keinVerbotNachDiesenTatbestaenden ∧
+    verbot { zeichen := .aehnlich, waren := .gleich } = .tatbestandOffen := by
   decide
 
 /-! ## Öffentliche Aufträge -/

@@ -53,14 +53,14 @@ def ohneMahnung (rueckstandTage ueblicheFristTage : Nat) : Lage :=
 def mitMahnung : Lage :=
   { mahnungNachFaelligkeit := true, rueckstandTage := 12, ueblicheFristTage := 0 }
 
-/-- **Frage:** Die Vermieterin kündigt nur wegen Mietzinsrückstands (Z 1) auf und hat die Mieterin vorher nicht gemahnt; der Rückstand ist fällig. Ist die Aufkündigung begründet? **Antwort:** Nein, ohne Mahnung liegt Z 1 nicht vor, die Kündigung ist nicht begründet, gleich wie hoch der Rückstand ist und wie lange er schon fällig ist (so entschieden: OGH 1 Ob 156/15w; das Modell kommt zum selben Ergebnis). -/
+/-- **Frage:** Die Vermieterin kündigt nur wegen Mietzinsrückstands (Z 1) auf und hat die Mieterin vorher nicht gemahnt; der Rückstand ist fällig. Ist die Aufkündigung begründet? **Antwort:** Nein, ohne Mahnung liegt Z 1 nicht vor, die Kündigung ist nicht begründet, gleich wie hoch der Rückstand ist und wie lange er schon fällig ist (so entschieden: OGH 1 Ob 156/15w; das Modell kommt zum selben Ergebnis; `grobesVerschulden` und die nicht angeführten Gründe bleiben `offen`). -/
 theorem ohne_mahnung_wie_entschieden (r f : Nat) :
-    ausgang (ohneMahnung r f) [Grund.z1] false false = Ausgang.nichtBegruendet := by
-  simp [ausgang, tragendeGruende, liegtVor, ohneMahnung]
+    ausgang (ohneMahnung r f) [Grund.z1] .offen false = Ausgang.nichtBegruendet := by
+  simp [ausgang, andererAngefuehrterGrund, liegtVor, ohneMahnung, Grundlagen.Wertung.Wertung.ofBool]
 
-/-- **Frage:** Die Vermieterin hat die Mieterin nach Eintritt der Fälligkeit gemahnt, der Rückstand besteht seit zwölf Tagen und die Mieterin zahlt nicht; sie hat nicht grob verschuldet und nicht gezahlt. Ist die Aufkündigung wegen Z 1 begründet? **Antwort:** Ja, mit Mahnung und mehr als acht Tagen Rückstand liegt Z 1 vor und die Kündigung ist wirksam (Gegenstück zur Entscheidung 1 Ob 156/15w, die ausdrücklich acht Tage und Mahnung verlangt). -/
+/-- **Frage:** Die Vermieterin hat die Mieterin nach Eintritt der Fälligkeit gemahnt, der Rückstand besteht seit zwölf Tagen und die Mieterin zahlt nicht. Ist die Aufkündigung wegen Z 1 begründet? **Antwort:** Ja, mit Mahnung und mehr als acht Tagen Rückstand liegt Z 1 vor und die Kündigung ist wirksam (Gegenstück zur Entscheidung 1 Ob 156/15w, die ausdrücklich acht Tage und Mahnung verlangt). Hinweis: Im Aufruf ist `grobesVerschulden := .nein` gesetzt, bleibt aber wegen fehlender Zahlung (`zahltVorSchluss := false`) ohne Einfluss auf das Ergebnis. -/
 theorem mit_mahnung_gegenstueck :
-    ausgang mitMahnung [Grund.z1] false false = Ausgang.kuendigungWirksam := by
+    ausgang mitMahnung [Grund.z1] .nein false = Ausgang.kuendigungWirksam := by
   decide
 
 end AustrianLawLean.Praxisfaelle.KuendigungMahnung

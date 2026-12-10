@@ -66,14 +66,29 @@ open MRG.Kuendigung in
     **Antwort:** Nein, noch nicht: Wer ein Miethaus durch Rechtsgeschäft unter Lebenden erworben hat, kann
     sich auf diesen Kündigungsgrund (§ 30 Abs 2 Z 8 MRG) erst zehn Jahre nach dem Erwerb berufen
     (§ 30 Abs 3 MRG). Nach zehn Jahren wäre es möglich, und schon jetzt, wenn er mir eine Ersatzwohnung
-    beschafft (Z 9); jedenfalls kann er nur gerichtlich kündigen (§ 33 Abs 1 MRG). -/
+    beschafft (Z 9); jedenfalls kann er nur gerichtlich kündigen (§ 33 Abs 1 MRG).
+    **Angenommen (Tatsachen):** Vermieter ist zumindest Hälfteeigentümer (`mindestensHaelfteEigentum := true`,
+    Voreinstellung), keine nach Wohnungseigentumsbegründung vermietete Eigentumswohnung
+    (`eigentumswohnungNachBegruendung := false`), keine Ersatzbeschaffung außer im letzten Vergleichsfall
+    (`ersatzWirdBeschafft := false`) sowie für `wichtigerGrund` kein Mietzinsrückstand, keine Weitergabe,
+    Mieter lebt und keine weiteren Gründe (`weitere := []`).
+    **Angenommen (Wertung):** `dringend := .ja` und `unverhaeltnismaessigGroessererNachteil := .ja`; für
+    den Ausschluss sonstiger Kündigungsgründe in `wichtigerGrund` zusätzlich kein erheblich nachteiliger
+    Gebrauch (`nein`), keine unverhältnismäßig hohe Gegenleistung (`nein`) und regelmäßige Verwendung
+    (`ja`). Für die reinen Eigenbedarfsgründe Z 8 und Z 9 (`liegtVor`) sind die übrigen Wertungen
+    unerheblich. -/
 theorem eigenbedarf_nach_kauf :
     let e : Eigenbedarf :=
-      { person := .verwandteAbsteigend, dringend := true
-        unverhaeltnismaessigGroessererNachteil := true, jahreSeitErwerbUnterLebenden := some 6 }
-    wichtigerGrund { eigenbedarf := e } = false ∧
-    wichtigerGrund { eigenbedarf := { e with jahreSeitErwerbUnterLebenden := some 10 } } = true ∧
-    wichtigerGrund { eigenbedarf := { e with ersatzWirdBeschafft := true } } = true ∧
+      { person := .verwandteAbsteigend, dringend := .ja
+        unverhaeltnismaessigGroessererNachteil := .ja, jahreSeitErwerbUnterLebenden := some 6 }
+    let basis : Lage :=
+      { erheblichNachteiligerGebrauch := .nein, unverhaeltnismaessigHoheGegenleistung := .nein,
+        regelmaessigVerwendet := .ja }
+    liegtVor { eigenbedarf := e } .z8 = .nein ∧
+    liegtVor { eigenbedarf := e } .z9 = .nein ∧
+    wichtigerGrund { basis with eigenbedarf := e } = .nein ∧
+    wichtigerGrund { eigenbedarf := { e with jahreSeitErwerbUnterLebenden := some 10 } } = .ja ∧
+    wichtigerGrund { eigenbedarf := { e with ersatzWirdBeschafft := true } } = .ja ∧
     formWirksam .vermieter .schriftlich = false := by
   decide
 
