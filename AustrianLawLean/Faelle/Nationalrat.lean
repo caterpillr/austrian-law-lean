@@ -20,7 +20,7 @@ schriftliche Anfrage an die Bundesministerin; die Antwort geht am 15. März 2027
 Sitzungswoche bisher kein Verlangen einer Debatte über die Beantwortung eingebracht und will am Mittwoch, dem 12. Mai 2027, ein solches
 Verlangen stellen. Die Erstunterzeichnerin des Verlangens, Mitglied des Nationalrates seit 23. Oktober 2015, geboren 1984,
 scheidet mit Ablauf des 31. Mai 2027 aus der Funktion aus, steht in keinem pensionsversicherungsfreien Dienstverhältnis, übt
-danach eine selbständige Tätigkeit mit Jahreseinkünften von 24 000 Euro aus und beantragt die Bezugsfortzahlung. Ihr
+danach keine Erwerbstätigkeit aus, bezieht aber Jahreseinkünfte von 24 000 Euro aus Vermietung und Verpachtung (§ 2 Abs 3 Z 6 EStG 1988) und beantragt die Bezugsfortzahlung. Ihr
 monatlicher Bezug beträgt im Fall 7 418,60 Euro (der Grundbetrag des Gesetzes gerundet; der geltende Betrag steht in einer
 Kundmachung, die das Modell nicht kennt).
 
@@ -35,9 +35,9 @@ Kundmachung, die das Modell nicht kennt).
   Benennung) liegt am 15. Mai 2027, am 16. Mai nicht mehr (die Grenzfälle sind reine Rechnung, ein Verlangen setzt eine Sitzung voraus), und nicht, wenn der Klub in der Sitzungswoche schon ein Verlangen eingebracht hat (`anfrage_im_fall`).
 * **Der Bezug im Mai 2027 (§ 4 BBezG):** Die Funktion wird den ganzen Mai ausgeübt, der Bezug gebührt voll (`bezug_im_fall`).
 * **Bezugsfortzahlung (§ 6 BBezG):** Kein Berufsverbot nach dem UTG, daher höchstens drei Monate; 75% mal 14/12 des Bezuges
-  (6 491,30 Euro) abzüglich eines Zwölftels der Jahreseinkünfte (2 000 Euro): 4 491,30 Euro im Monat, in drei Monaten 13 473,90 Euro
-  (`fortzahlung_im_fall`). **Lesart:** Die selbständigen Einkünfte mindern die Fortzahlung nach Abs 1a, beenden sie aber nicht nach Abs 2 Z 2 (siehe
-  `BezugeG/Fortzahlung.lean`, Annahme 2a; das Gesetz sagt das nicht ausdrücklich). Der Pensionsversicherungsbeitrag des Jahrgangs 1984 beträgt 10,40% der Beitragsgrundlage
+  (6 491,30 Euro) abzüglich eines Zwölftels der Jahreseinkünfte aus Vermietung und Verpachtung (2 000 Euro; Abs 1a): 4 491,30 Euro im Monat, in drei Monaten 13 473,90 Euro
+  (`fortzahlung_im_fall`). Hätte sie stattdessen eine selbständige Tätigkeit aufgenommen, fielen die Einkünfte nicht unter Abs 1a (§ 2 Abs 3 Z 2, nicht Z 5 bis 7 EStG 1988), und die Fortzahlung endete nach Abs 2 Z 2 (Lesart), sobald ein Anspruch auf Geldleistungen dafür besteht (`BezugeG.Fortzahlung.selbstaendig_beendet_fortzahlung`; Issue #362, siehe
+  `BezugeG/Fortzahlung.lean`, Annahme 2a). Der Pensionsversicherungsbeitrag des Jahrgangs 1984 beträgt 10,40% der Beitragsgrundlage
   (8 655,03 Euro: 900,12 Euro; § 12 Abs 1a BBezG), der Anrechnungsbetrag des Bundes 22,8% (1 973,35 Euro, § 13 Abs 3)
   (`beitrag_im_fall`).
 * **Kein Ruhebezug nach dem Bezügegesetz 1972 (§ 49e Abs 1):** Wer erst nach dem 31. Juli 1997 eintrat (hier 2015), kann keinen
