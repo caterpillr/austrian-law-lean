@@ -43143,6 +43143,9 @@
       "dokumentnummer": "NOR12017123",
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean"
+      ],
+      "historisch": [
+        "NOR12008323"
       ]
     },
     {
@@ -43154,6 +43157,9 @@
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean",
         "AustrianLawLean/GOGNR/Minderheitsrechte.lean"
+      ],
+      "historisch": [
+        "NOR12008324"
       ]
     },
     {
@@ -43399,6 +43405,11 @@
       "dokumentnummer": "NOR40223641",
       "dateien": [
         "AustrianLawLean/GOGNR/Fristen.lean"
+      ],
+      "historisch": [
+        "NOR40264996",
+        "NOR12009345",
+        "NOR12015944"
       ]
     },
     {
