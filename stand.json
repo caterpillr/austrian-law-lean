@@ -378,7 +378,8 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
       ]
     },
     {
@@ -31275,7 +31276,8 @@
       "nummer": "65",
       "dokumentnummer": "NOR40145314",
       "dateien": [
-        "AustrianLawLean/BDG/Urlaub.lean"
+        "AustrianLawLean/BDG/Urlaub.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
       ],
       "notiz": "Ausmaß des Erholungsurlaubs"
     },
@@ -43041,7 +43043,8 @@
       "nummer": "123",
       "dokumentnummer": "NOR40277183",
       "dateien": [
-        "AustrianLawLean/LDG/Disziplinar.lean"
+        "AustrianLawLean/LDG/Disziplinar.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
       ]
     },
     {

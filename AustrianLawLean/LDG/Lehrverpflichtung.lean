@@ -86,7 +86,11 @@ Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer,
 
 **Annahmen und Lesarten:**
 * „Vor dem 1. März des betreffenden Schuljahres“ ist der 1. März im Kalenderjahr nach dem Schuljahresbeginn (Schuljahr 2026/27: 1. März 2027). Die Auslegung folgt dem Wortlaut; eine Entscheidung dazu wurde nicht gefunden.
-  Für die am 29. Februar Geborenen (der 43. Geburtstag liegt nur über die Klemmregel im Februar, `Grundlagen.Datum.geburtstag`: 28. Februar) wäre bei der Lesart „1. März“ die Jahresnorm im Schuljahr 2026/27 1 776 statt 1 736; das Modell entscheidet nicht (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
+  Für die am 29. Februar Geborenen (der 43. Geburtstag liegt nur über die Klemmregel im Februar, `Grundlagen.Datum.geburtstag`: 28. Februar) wäre bei der Lesart „1. März“ die Jahresnorm im Schuljahr 2026/27 1 776 statt 1 736; das Modell entscheidet nicht (Lesart, keine Entscheidung gefunden). **Issue #268.**
+  Issue #268, teilweise (Stand 10. 12. 2026): (1) Das **Kalenderjahr des Stichtags** entscheidet der Gesetzestext selbst: § 123 Abs 63 LDG (NOR40277183) sagt für das Schuljahr 2010/11: „Für das Schuljahr 2010/11 verkürzt sich für Landeslehrpersonen, deren 43. Geburtstag vor dem 1. März 2011 liegt, die Jahresnorm abweichend von § 43 Abs. 1 um 25 Jahresstunden.“ Der 1. März liegt also im Kalenderjahr nach dem Schuljahresbeginn (`jahresnorm_uebergang2010`).
+  (2) Für die am 29. Februar Geborenen: § 902 Abs 2 ABGB (NOR12018626) „wenn aber dieser Tag in dem letzten Monat fehlt, auf den letzten Tag dieses Monats“ ist der Wortlaut der Klemmregel für Fristen nach Jahren; der VwGH wendet § 902 Abs 2 ABGB auch auf „das Alter“ an (VwGH 95/08/0240, Rechtssatz X02, siehe `Grundlagen.Lebensalter`). Das ist eine **Analogie** (das Alter ist keine Frist; zu § 43 LDG keine Entscheidung), die Klemmregel bleibt Lesart.
+  Die Materialien (ErläutRV 981 dB XXIV. GP, Art. 128 Z 1 zu § 43 Abs. 1 LDG, https://www.parlament.gv.at/dokument/XXIV/I/981/fnameorig_201069.html) sagen nur: „Durch diese Änderung soll der für die Bediensteten des allgemeinen Verwaltungsdienstes mit Wirksamkeit ab dem 1. Jänner 2011 an die Vollendung des 43. Lebensjahres bis spätestens zum 30. Juni des betreffenden Kalenderjahres anknüpfende Anspruch auf die sechste Urlaubswoche auf Landeslehrpersonen entsprechend angepasst werden.“ Zum 29. Februar nichts; die Parallelnorm § 65 Abs 1 BDG 1979 (NOR40145314) „ab dem Kalenderjahr, in dem der 43. Geburtstag vor dem 1. Juli liegt“ hat denselben Anknüpfungspunkt (43. Geburtstag), ebenfalls ohne Regel für den 29. Februar.
+  Abgefragt (Issue #268, Stand 10. 12. 2026), ohne Treffer zur Frage: Vwgh, Justiz, Vfgh mit Suchworten „29. Februar Geburtstag“, „Schalttag“, „Schaltjahr Geburtstag“, „Landeslehrer Jahresnorm 1736“, „Jahresnorm 43. Geburtstag“, „43. Geburtstag Urlaubsausmaß“ (0 Treffer; „29. Februar Lebensjahr vollendet“ Vwgh: 5 Treffer zum NAG und FPG, nicht zum Dienstrecht); Lvwg „Geburtstag 29. Februar geboren Frist“ (17 Treffer zu NAG, StbG, KFG, SPG, nicht zu § 43 LDG); Bvwg „Schalttag“ (1 Treffer, Asylrecht). Materialien zu BGBl. I Nr. 111/2010 (ErläutRV 981 dB XXIV. GP) gelesen; kein Bundeslehrer-Gegenstück zur Altersstaffel der Jahresnorm gefunden (Bundeslehrer haben die Lehrverpflichtung in Werteinheiten, § 61 BDG 1979).
 * „Bei Lehrern für einzelne Unterrichtsgegenstände gilt abweichend von Z 1 und 2 jeweils ausschließlich das in Z 1 und 2 genannte Höchstausmaß von 792 bzw. 660 Jahresstunden“: Das Modell nimmt wörtlich 792 für Z 1 (auch an Mittelschulen, an denen das Höchstausmaß sonst 756 ist);
   der Wortlaut nennt kein anderes Höchstausmaß. **Lesart.**
 * Abs 3 Z 2 („für die Erfüllung der Aufgaben eines Klassenvorstandes und für die Klassenführung 66 Jahresstunden“) nennt keine Bedingung; das Modell rechnet die 66 Stunden wörtlich für jede Landeslehrperson in `festeSonstige`
@@ -131,6 +135,16 @@ theorem jahresnorm_grenze :
     jahresnorm ⟨1984, 2, 28⟩ 2026 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2026 = 1776 ∧
     jahresnorm ⟨1984, 2, 29⟩ 2026 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2027 = 1736 ∧
     jahresnorm ⟨1985, 3, 1⟩ 2027 = 1776 := by
+  decide
+
+/-- Issue #268: Das Kalenderjahr des Stichtags nach § 123 Abs 63 LDG: Im Schuljahr 2010/11 ist der Stichtag „1. März 2011“ (Schuljahr 2010 im Modell): Geburt 28. 2. 1968 (43. Geburtstag 28. 2. 2011) liegt davor, Geburt 1. 3. 1968 (43. Geburtstag 1. 3. 2011) nicht.
+    Für den 29. Februar zeigt das Beispiel Geburt 29. 2. 1984, Schuljahr 2026/27 den Unterschied der beiden Lesarten: Mit der Klemmregel (§ 902 Abs 2 ABGB, Analogie) ist der 43. Geburtstag der 28. 2. 2027, also vor dem 1. 3. 2027; fiele er auf den 1. 3. 2027, läge er nicht davor.
+    Das Modell rechnet mit der Klemmregel 1 736 Jahresstunden; zum Vergleich hat, wer am 1. 3. 1984 geboren ist (43. Geburtstag am Stichtag), 1 776. -/
+theorem jahresnorm_uebergang2010 :
+    jahresnorm ⟨1968, 2, 28⟩ 2010 = 1736 ∧ jahresnorm ⟨1968, 3, 1⟩ 2010 = 1776 ∧
+    geburtstag ⟨1984, 2, 29⟩ 43 = ⟨2027, 2, 28⟩ ∧
+    lt (geburtstag ⟨1984, 2, 29⟩ 43) ⟨2027, 3, 1⟩ = true ∧
+    jahresnorm ⟨1984, 2, 29⟩ 2026 = 1736 ∧ jahresnorm ⟨1984, 3, 1⟩ 2026 = 1776 := by
   decide
 
 /-- Die Lehrertypen, für die § 43 Abs 1 verschiedene Rahmen vorsieht (maßgeblich ist die Schule der Verwendung, VwGH Ro 2015/12/0002). -/
