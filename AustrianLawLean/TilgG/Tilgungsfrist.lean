@@ -115,6 +115,11 @@ Zu § 1 (Folgen der Tilgung) siehe `TilgG/Anschluss.lean`.
   denen das Gericht schon in der Strafbemessung ein besonders schweres Unwerturteil zum Ausdruck
   gebracht hat“). Dagegen kann sprechen, dass nur § 5 Abs 1 ausdrücklich auch „die Tilgung aller
   anderen Verurteilungen“ ausschließt; Abs 2 sagt dazu nichts. Entschieden ist die Frage nicht.
+  Abgefragt (Issue #73, Stand 9. 12. 2026): RIS-OGD Judikatur bei Justiz, Vwgh, Vfgh, Bvwg und Lvwg mit
+  der Norm „TilgG 1972 §5 Abs2“ (0 Treffer) und Volltextsuche „Tilgungsgesetz untilgbar“ und
+  „Tilgungsgesetz § 5“ bei Justiz und Vwgh (kein Treffer zu § 5 Abs 2; VwGH Ra 2023/03/0150 vom
+  13. 12. 2024 betrifft § 5 Abs 2 Z 1 GütbefG, nicht das TilgG); Normfassung vom 1. 6. 2009
+  (BGBl. I Nr. 40/2009) wortgleich mit der geltenden.
   Das gilt auch, wenn die untilgbare Verurteilung zugleich unbedingt und nach § 4a verlängert ist
   (dann ist sie nicht „eigenständig“ im Sinn von § 4a Abs 4a).
 * **Zeit tilgt nur vorwärts (`getilgt_monoton`):** Was getilgt ist, bleibt es.
@@ -442,6 +447,24 @@ example :
     tilgungsende [v1, { rechtskraft := 5, unterbringung := true }] v1 = .am 60 ∧
     tilgungsende [v1, { rechtskraft := 5, unterbringung := true }]
       { rechtskraft := 5, unterbringung := true } = .am 185 := by
+  decide
+
+/-- Beispiel zu Issue #73 (Lesart, nicht entschieden): Eine kleine Verurteilung (acht Monate bedingt)
+    und eine Verurteilung im 10. Abschnitt zu genau fünf Jahren (1800 Tage, nicht „mehr als fünf
+    Jahre“) bleiben beide tilgbar; 1801 Tage machen die zweite untilgbar und im Modell zugleich die
+    kleine. Hat das Gericht die Tilgbarkeit ausgesprochen, ist die kleine wieder tilgbar (Tilgungsende nicht „nie“). -/
+example :
+    untilgbar { rechtskraft := 5, freiheitTage := 1800, unbedingt := true,
+                gruppe := .zehnterAbschnittSonst } = false ∧
+    untilgbar { rechtskraft := 5, freiheitTage := 1801, unbedingt := true,
+                gruppe := .zehnterAbschnittSonst } = true ∧
+    tilgungsende [v1, { rechtskraft := 5, freiheitTage := 1801, unbedingt := true,
+                        gruppe := .zehnterAbschnittSonst }] v1 = .nie ∧
+    tilgungsende [v1, { rechtskraft := 5, freiheitTage := 1801, unbedingt := true,
+                        gruppe := .zehnterAbschnittSonst, tilgbarkeitAusgesprochen := true }] v1
+      ≠ .nie ∧
+    getilgt 1000 [v1, { rechtskraft := 5, freiheitTage := 1801, unbedingt := true,
+                        gruppe := .zehnterAbschnittSonst }] v1 = false := by
   decide
 
 /-- § 3 Abs 1: Mehr Strafe heißt nie kürzere Frist. -/
