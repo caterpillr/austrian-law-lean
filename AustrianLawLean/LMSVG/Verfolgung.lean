@@ -77,6 +77,8 @@ zehn gelesen).
   (`abs1aGiltAm`, `vermutungGiltAm`).
 * **Die Jahresfrist des § 90 Abs 7 gleicht der des VStG (`abs7_gleich_vstg`):** § 31 Abs 1 VStG hat dieselbe Frist von einem Jahr; Abs 7 ändert für Abs 1 bis 4 nichts, Abs 5
   und 6 sind von Abs 7 nicht erfasst (Wortlaut), es gilt allein das VStG.
+* **Die Frist des Abs 7 wird verschoben (`abs7_fristende_samstag`, Issue #244, teilweise):** Fällt das Ende der Jahresfrist auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist der nächste andere Tag der letzte Tag (§ 33 Abs 2 AVG über
+  § 24 VStG; Übertragung der Rechtsprechung zu § 31 VStG, keine Entscheidung zu Abs 7 gefunden). Beispiel: Tat Freitag 4. 12. 2026, Fristende Samstag 4. 12. 2027, letzter Tag Montag 6. 12. 2027.
 * **Die Frist beginnt bei Auslieferung (`frist_ab_expedition`):** Für den Erzeugungsbetrieb ist die Tat am Tag der Expedition abgeschlossen (VwGH Ra 2017/10/0147); die Jahresfrist
   läuft von dort.
 * **Die Zuständigkeit nach Abs 9 hat Lücken (`zustaendigkeit_abs9_luecken`):** Satz 2 (Sitz) gilt nur für Mitwirkungs- und Auskunftspflichten, nicht für Meldepflichten juristischer
@@ -110,8 +112,8 @@ denselben Wortlaut wie heute; die Abfrage `"LMSVG §92" --gericht Vwgh` ergibt n
 ## Annahmen
 
 (1) Die Fassung von VStG § 5 Abs 1a und § 31 Abs 1 am 9. 12. 2026 gilt; Abs 1a gilt erst für Taten ab 1. 1. 2019 (BGBl. I Nr. 57/2018; VwGH Ra 2019/03/0009: keine Rückwirkung über das Günstigkeitsprinzip), davor nicht (`abs1aGiltAm`). (2) „Binnen
-Jahresfrist“ in Abs 7 beginnt wie in VStG § 31 Abs 1 (Lesart; Abs 7 nennt keinen Beginn). Die Fristberechnung ist ohne Verschiebung bei Samstag, Sonntag oder Feiertag gerechnet (`kalender = none`); der VwGH wendet § 33 Abs 2 AVG auf die Fristen des § 31 VStG an (Ra 2021/17/0092, Entscheidungstext,
-siehe `VStG/Verjaehrung.lean`), für § 90 Abs 7 ist das nicht ausdrücklich entschieden (Lesart: Abs 7 gilt wie § 31 Abs 1, mit Verschiebung `pruefe (some k)`). In den Beispielen endet die Frist an einem Werktag, die Verschiebung ändert sie nicht. (3) Die Verjährung des VStG (drei Jahre, § 31 Abs 2) gilt daneben (`VStG/Verjaehrung.lean`).
+Jahresfrist“ in Abs 7 beginnt wie in VStG § 31 Abs 1 (Lesart; Abs 7 nennt keinen Beginn). Die Fristberechnung verschiebt das Ende, wenn es auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt, auf den nächsten anderen Tag (§ 33 Abs 2 AVG, Kalender `kalender2026`).
+**Issue #244, teilweise:** Abs 7 ist eine Verjährungsfrist im Verwaltungsstrafverfahren; dort gilt das AVG, soweit das VStG nichts anderes bestimmt (§ 24 Satz 1 VStG: „Soweit sich aus diesem Bundesgesetz nicht anderes ergibt, gilt das AVG auch im Verwaltungsstrafverfahren.“, `NOR40280807`; § 33 AVG steht nicht in der Ausnahmeliste des Satzes 2), und der VwGH wendet § 33 Abs 2 AVG auf die Verjährungsfristen des § 31 VStG an (Ra 2021/17/0092, Entscheidungstext, siehe `VStG/Verjaehrung.lean`). Zu § 90 Abs 7 LMSVG selbst fand das RIS keine Entscheidung (VwGH, Norm „LMSVG §90“ und Suchworte zu § 33 AVG: kein Treffer, der die Frist des Abs 7 betrifft); die Verschiebung ist daher Übertragung der Rechtsprechung zu § 31 VStG (Analogie, keine Entscheidung zu Abs 7). Vor dem 9. 12. 2026 rechnete das Modell hier ohne Verschiebung, obwohl diese Annahme schon die Verschiebung als Lesart nannte; das war ein Widerspruch zwischen Text und Code. Der Vergleichswert ohne Verschiebung bleibt als `verfolgungsfristEnde none`. In den Beispielen endet die Frist an einem Werktag; `abs7_fristende_samstag` zeigt den Samstag. (3) Die Verjährung des VStG (drei Jahre, § 31 Abs 2) gilt daneben (`VStG/Verjaehrung.lean`).
 (4) Der Rechtssatz zum Tatort betrifft einen Tatbestand von Abs 3. (5) Beträge in Cent.
 
 ## Nicht modelliert
@@ -212,24 +214,36 @@ def abs7Gilt : Tatbestand → Bool
   | .abs6 => false
   | _ => true
 
-/-- § 90 Abs 7: Letzter Tag der Jahresfrist, ohne Verschiebung bei Samstag, Sonntag oder Feiertag (Lesart, Annahme 2; mit Verschiebung wäre es `verfolgungsfristEnde (some k) t`). -/
-def abs7FristEnde (t : Tat) : Tag := (plusJahre t.beginn 1).toTag
+/-- § 90 Abs 7: Letzter Tag der Jahresfrist, verschoben nach § 33 Abs 2 AVG, wenn das Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt (Annahme 2; Übertragung der
+    Rechtsprechung zu § 31 VStG, Issue #244). -/
+def abs7FristEnde (k : Kalender) (t : Tat) : Tag := verfolgungsfristEnde (some k) t
 
-/-- Befund (ausgewiesen: Vergleich der Definitionen): Für Abs 1 bis 4 endet die Frist des Abs 7 am selben Tag wie die des VStG § 31 Abs 1, und Abs 5 und 6 sind von Abs 7 nicht erfasst. -/
-theorem abs7_gleich_vstg (t : Tat) :
-    abs7FristEnde t = verfolgungsfristEnde none t ∧ abs7Gilt .abs1Lebensmittel = true ∧ abs7Gilt .abs4 = true ∧
+/-- Befund (ausgewiesen: Vergleich der Definitionen): Für Abs 1 bis 4 endet die Frist des Abs 7 am selben Tag wie die des VStG § 31 Abs 1 (mit Verschiebung), und Abs 5 und 6 sind von Abs 7 nicht erfasst. -/
+theorem abs7_gleich_vstg (k : Kalender) (t : Tat) :
+    abs7FristEnde k t = verfolgungsfristEnde (some k) t ∧ abs7Gilt .abs1Lebensmittel = true ∧ abs7Gilt .abs4 = true ∧
     abs7Gilt .abs5 = false ∧ abs7Gilt .abs6 = false := by
-  simp [abs7FristEnde, verfolgungsfristEnde, abs7Gilt]
+  simp [abs7FristEnde, abs7Gilt]
+
+/-- Befund (beidseitig, Issue #244): Tat am Freitag 4. 12. 2026: Das Jahr endet rechnerisch am Samstag 4. 12. 2027 und nach § 33 Abs 2 AVG am Montag 6. 12. 2027. Eine Verfolgungshandlung am
+    Montag 6. 12. 2027 ist rechtzeitig, am Dienstag 7. 12. 2027 nicht mehr; ohne Verschiebung (Vergleichswert) wäre schon der Montag zu spät. -/
+theorem abs7_fristende_samstag :
+    wtNr (abs7FristEnde kalender2026 tat20261204) = 0 ∧
+    abs7FristEnde kalender2026 tat20261204 = tagNr 2027 12 6 ∧
+    verfolgungsfristEnde none tat20261204 = tagNr 2027 12 4 ∧
+    verfolgungszeitig (some kalender2026) tat20261204 [tagNr 2027 12 6] = true ∧
+    verfolgungszeitig (some kalender2026) tat20261204 [tagNr 2027 12 7] = false ∧
+    verfolgungszeitig none tat20261204 [tagNr 2027 12 6] = false := by
+  decide
 
 /-- Die Tat eines Erzeugungsbetriebs, der falsch gekennzeichnete Ware ausliefert: abgeschlossen am Tag der Expedition (VwGH Ra 2017/10/0147). -/
 def tatErzeugungsbetrieb (expediert : Datum) : Tat := { abgeschlossen := expediert }
 
-/-- Beispiel: Ware am 9. 12. 2026 expediert. Strafverfügung am 8. 12. 2027 (letzter Tag der Jahresfrist, Frist läuft bis 9. 12. 2027): zeitig; am 10. 12. 2027: verjährt (nach dem
-    Rechenmodell ohne Verschiebung). -/
+/-- Beispiel: Ware am 9. 12. 2026 expediert. Strafverfügung am 8. 12. 2027 (letzter Tag der Jahresfrist, Frist läuft bis 9. 12. 2027): zeitig; am 10. 12. 2027: verjährt (9. 12. 2027 ist ein
+    Donnerstag, die Verschiebung ändert hier nichts). -/
 theorem frist_ab_expedition :
-    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 8] (tagNr 2028 2 1) = .nichtVerjaehrt ∧
-    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 9] (tagNr 2028 2 1) = .nichtVerjaehrt ∧
-    pruefe none (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 10] (tagNr 2028 2 1) = .verfolgungsverjaehrt := by
+    pruefe (some kalender2026) (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 8] (tagNr 2028 2 1) = .nichtVerjaehrt ∧
+    pruefe (some kalender2026) (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 9] (tagNr 2028 2 1) = .nichtVerjaehrt ∧
+    pruefe (some kalender2026) (tatErzeugungsbetrieb ⟨2026, 12, 9⟩) 0 [tagNr 2027 12 10] (tagNr 2028 2 1) = .verfolgungsverjaehrt := by
   decide
 
 /-! ## Örtliche Zuständigkeit bei Melde-, Mitwirkungs- und Auskunftspflichten (§ 90 Abs 9) -/

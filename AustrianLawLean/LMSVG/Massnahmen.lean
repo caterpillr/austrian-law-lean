@@ -39,6 +39,9 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §39" --gericht Vwgh` (fünf 
 * **VwGH Ro 2021/10/0001 (12. 12. 2022), Rechtssatz** (`ECLI:AT:VWGH:2022:RO2021100001.J01`) zu § 39 Abs 1 Z 1 und § 5 Abs 5 Z 2: Vorlage an den EuGH, ob Lebensmittel nur bei den Gründen des Art 14
   Abs 5 VO (EG) Nr. 178/2002 als ungeeignet gelten. Der Ausgang wurde nicht abgefragt; die Frage beeinflusst, wann ein Verstoß vorliegt, nicht die Fristen dieses Moduls.
 
+* **Issue #244, teilweise (Fristende an Samstag, Sonntag oder Feiertag):** Zu § 39 Abs 3 und § 41 Abs 3 LMSVG kein Treffer; die Volltextsuche im VwGH nach „materiellrechtliche Frist“ und „§ 33 Abs 2 AVG“ (fünf Treffer, alle zu § 33 Abs 3 AVG oder zu Landesvergaberecht) und nach Beschlagnahme mit § 33 AVG (null) ergab keine Entscheidung zu diesen Fristen.
+  Die Rechtsprechung trennt aber nach der Art der Frist: **VwGH 95/18/0850 (18. 5. 1995), Rechtssatz** (`JWR_1995180850_19950518X01`, ebenso 95/18/0786, 14. 12. 1995, `JWR_1995180786_19951214X01`) zu § 6 Abs 3 AufenthaltsG 1992: „Da es sich bei der Frist […] um eine materiell-rechtliche Frist handelt, kommt zwar nicht die nur für verfahrensrechtliche Fristen geltende Bestimmung des § 33 Abs 2 AVG, wohl aber Art 5 des Europäischen Fristenberechnungsübereinkommens zur Anwendung […]. Fällt jedoch der dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist, auf einen Samstag, Sonntag, gesetzlichen Feiertag […], so wird die Frist dahin verlängert, daß sie den nächstfolgenden Werktag einschließt.“ Danach käme es auf die Einordnung an. Ob die Frist, in der die Behörde den Bescheid erlassen muss, verfahrensrechtlich (dann § 33 Abs 2 AVG) oder materiellrechtlich (dann nach dieser Entscheidung Art 5 des Übereinkommens) ist, steht in keiner gefundenen Entscheidung; dass beide Wege zum Werktag führen, ist eine Übertragung dieses Rechtssatzes (Analogie, er betrifft den Antrag einer Partei, nicht eine Behördenfrist). Das Modell bleibt bei der Rechnung ohne Verschiebung (Lesart). Beispiele für ein Fristende an einem Samstag (Rechnung ohne Verschiebung, `beschlagnahme_fristende_wochenende`): Beschlagnahme Donnerstag 3. 12. 2026, vier Wochen enden Donnerstag 31. 12. 2026; Beschlagnahme Samstag 5. 12. 2026, Ende Samstag 2. 1. 2027 (nach der Lesart mit Verschiebung Montag 4. 1. 2027).
+
 ## Befunde
 
 * **Vor Schließung oder Verbot keine Aufforderung (`aufforderung_nicht_vor_z1_2_3_4_8`):** Das Aufsichtsorgan darf vor dem Bescheid zur Abstellung auffordern, aber nicht bei den Maßnahmen Z 1 (Einschränkung
@@ -55,7 +58,7 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §39" --gericht Vwgh` (fünf 
 ## Annahmen
 
 (1) Fristen sind Lesarten: Die Frist beginnt am Tag nach der Anordnung beziehungsweise Beschlagnahme und endet mit dem Ablauf des Tages gleicher Benennung (zwei Wochen = 14 Tage, vier Wochen = 28 Tage); das Modell rechnet ohne Verschiebung bei Samstag, Sonntag
-oder Feiertag. Ob § 33 Abs 2 AVG auf diese behördlichen Fristen anzuwenden ist, ist offen (im RIS zu § 39 und § 41 LMSVG kein Rechtssatz gefunden, siehe Rechtsprechung); fiele das Fristende auf einen solchen Tag, könnte der Bescheid nach der anderen Lesart einen Tag oder mehr später ergehen. In den Beispielen (Fall) endet
+oder Feiertag. Ob § 33 Abs 2 AVG auf diese behördlichen Fristen anzuwenden ist, ist offen (Issue #244, teilweise: im RIS zu § 39 und § 41 LMSVG keine Entscheidung gefunden; der VwGH wendet § 33 Abs 2 AVG nur auf verfahrensrechtliche Fristen an, siehe Rechtsprechung, und ob diese Fristen verfahrensrechtlich sind, ist nicht entschieden); fiele das Fristende auf einen solchen Tag, könnte der Bescheid nach der anderen Lesart einen Tag oder mehr später ergehen. In den Beispielen (Fall) endet
 die Frist an einem Montag. „Binnen […] erlassen“ heißt: Der Bescheid ist am letzten Tag der Frist oder davor erlassen (Tag
 der Erlassung, nicht Zustellung; Lesart). (2) Die zwei Tage in § 38 Abs 1 Z 6 beginnen mit dem Vorliegen der Ergebnisse (Lesart; das Gesetz nennt keinen Beginn). (3) Ob Gefahr im Verzug vorliegt, ob die Maßnahme
 verhältnismäßig ist und ob Gesundheitsschädlichkeit vorliegt, sind Parameter. (4) Fällt die Tat in die Zuständigkeit der Gerichte, ist „gerichtlich strafbar“ ein Parameter.
@@ -191,6 +194,15 @@ theorem beschlagnahme_vier_wochen :
     beschlagnahmeBestand .verwaltungsuebertretung ⟨2026, 12, 7⟩ none ⟨2027, 1, 4⟩ = .besteht ∧
     beschlagnahmeBestand .verwaltungsuebertretung ⟨2026, 12, 7⟩ none ⟨2027, 1, 5⟩ = .erloschen ∧
     beschlagnahmeBestand .gerichtlichStrafbar ⟨2026, 12, 7⟩ none ⟨2027, 6, 1⟩ = .besteht := by
+  decide
+
+/-- Beispiel (Issue #244, Rechnung ohne Verschiebung): Beschlagnahme Donnerstag 3. 12. 2026: Fristende Donnerstag 31. 12. 2026; Beschlagnahme Samstag 5. 12. 2026: Fristende Samstag 2. 1. 2027; ein Bescheid
+    am Montag 4. 1. 2027 käme nach dieser Lesart zu spät, nach der Lesart mit Verschiebung (§ 33 Abs 2 AVG) zeitig. -/
+theorem beschlagnahme_fristende_wochenende :
+    (Datum.le (fristEnde ⟨2026, 12, 3⟩ 28) ⟨2026, 12, 31⟩ && Datum.le ⟨2026, 12, 31⟩ (fristEnde ⟨2026, 12, 3⟩ 28)) = true ∧
+    (Datum.le (fristEnde ⟨2026, 12, 5⟩ 28) ⟨2027, 1, 2⟩ && Datum.le ⟨2027, 1, 2⟩ (fristEnde ⟨2026, 12, 5⟩ 28)) = true ∧
+    Datum.le ⟨2027, 1, 3⟩ (fristEnde ⟨2026, 12, 5⟩ 28) = false ∧
+    beschlagnahmeBestand .verwaltungsuebertretung ⟨2026, 12, 5⟩ (some ⟨2027, 1, 4⟩) ⟨2027, 2, 1⟩ = .erloschen := by
   decide
 
 /-- Wer über die Ware verfügen darf (Abs 4). -/
