@@ -7939,7 +7939,8 @@
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
     {
@@ -7953,7 +7954,8 @@
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
     {
