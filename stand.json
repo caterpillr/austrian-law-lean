@@ -9475,6 +9475,17 @@
       ]
     },
     {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40237069",
+      "notiz": "Nur Abs 1 Z 2 zitiert, als Parallelnorm zu § 16 Abs 1 Z 3 AbgEO (Analogie, Issue #386).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
@@ -46120,6 +46131,14 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean"
       ]
+    },
+    {
+      "norm": "EO §39 Abs1 Z2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
     },
     {
       "gesichtet": [],
