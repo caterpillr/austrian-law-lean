@@ -105,6 +105,18 @@ Abgefragt: `ris.py judikatur "BEinstG §8" --gericht Justiz` (32 Treffer, zehn g
   Aneinanderreihung (Kettenverträge, Umgehung) wurde nicht gefunden (OGH 9 ObA 26/22x, Rz 11, rechnet eine
   frühere Überlassung als Leiharbeitskraft nicht zusammen: dort kommt „eine Ausnahme allenfalls bei einem
   Arbeitsplatzwechsel innerhalb eines Konzerns“ in Betracht).
+  Issue #52, offen: Ob eine Unterbrechung von wenigen Tagen über den 1. 1. 2011 ein neues Dienstverhältnis
+  begründet (Lesart A, `begruendetVor2011 := false`, Dauer ab Neubeginn) oder das alte fortsetzt (Lesart B,
+  `begruendetVor2011 := true`, Dauer samt Vordienstzeit), ist nicht entschieden; das Modell folgt der
+  Neubegründung (Lesart A). Beide Lesarten zeigt `unterbrechung_ueber_2011_zwei_lesarten`.
+  Abgefragt (Issue #52, Stand 9. 12. 2026): RIS Justiz, Norm „BEinstG §8“ (32 Treffer, nur Rechtssätze) mit
+  den Suchworten Unterbrechung, Kettenvertrag, Vordienstzeiten, Wiedereinstellung, Karenz, „neu begründet“
+  (jeweils 0 Treffer; einzeln: „neu“ nur RS0129177, „begründet“ nur ein Rechtssatz zu 9 ObA 48/08m ohne Bezug zur Unterbrechung); Norm „BEinstG §27“ (0
+  Treffer); Volltext ohne Normfilter („Behinderteneinstellungsgesetz“, „begünstigter Behinderter“,
+  „Kettenarbeitsverträge“ usw.) ohne Entscheidung zur Unterbrechung; Entscheidungstext OGH 9 ObA 96/13b
+  (26. 11. 2013, JJT_20131126_OGH0002_009OBA00096_13B0000_000, Beschäftigung ab 10. 8. 2011) gelesen: betrifft
+  nur die Lage der Feststellung, nicht die Unterbrechung. Eine Entscheidung zur Zusammenrechnung von
+  Vordienstzeiten bei der Wartezeit des § 8 Abs 6 lit b wurde nicht gefunden.
 * **OGH RS0107830** (ECLI:AT:OGH0002:1997:RS0107830): „Es besteht eine Pflicht des Dienstnehmers, die
   ihm bekannte Eigenschaft als begünstigter Behinderter dem Dienstgeber mitzuteilen, weil es sich
   dabei um eine Angelegenheit handelt, die infolge gesetzlicher Bestimmungen unmittelbar Einfluss auf
@@ -377,6 +389,22 @@ theorem beispiele_wartezeit :
     ({ dauerMonate := 60, beguenstigt := true, betriebsratsmitglied := true } : Dienstverhaeltnis).schutz
       = false ∧
     ({ dauerMonate := 60, beguenstigt := false } : Dienstverhaeltnis).schutz = false := by
+  decide
+
+/-- Issue #52, zwei Lesarten: Ein Dienstverhältnis, das 2009 begründet wurde, endet am 29. 12. 2010 und wird
+    am 3. 1. 2011 beim selben Dienstgeber neu begründet; gekündigt wird nach 30 Monaten seit der
+    Wiedereinstellung (54 Monate samt 24 Monaten Vordienstzeit). Lesart A (Neubegründung, ErläutRV 981 BlgNR
+    XXIV. GP, S 179): Wartezeit vier Jahre, 30 Monate, kein Schutz. Lesart B (das alte Dienstverhältnis
+    dauert fort, Zusammenrechnung): Wartezeit sechs Monate, Schutz. Die Rechtsprechung entscheidet das nicht
+    (siehe Kopf); das Modell folgt A. Gegenprobe zu A: Mit 49 Monaten seit der Wiedereinstellung besteht auch
+    nach A Schutz. -/
+theorem unterbrechung_ueber_2011_zwei_lesarten :
+    ({ dauerMonate := 30, beguenstigt := true, feststellung := .vorDienstbeginn,
+       begruendetVor2011 := false } : Dienstverhaeltnis).schutz = false ∧
+    ({ dauerMonate := 54, beguenstigt := true, feststellung := .vorDienstbeginn,
+       begruendetVor2011 := true } : Dienstverhaeltnis).schutz = true ∧
+    ({ dauerMonate := 49, beguenstigt := true, feststellung := .vorDienstbeginn,
+       begruendetVor2011 := false } : Dienstverhaeltnis).schutz = true := by
   decide
 
 /-- Beispiel zum Arbeitsunfall: Nur mit örtlichem, zeitlichem und ursächlichem Zusammenhang nach § 175
