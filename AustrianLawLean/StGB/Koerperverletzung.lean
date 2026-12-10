@@ -178,13 +178,40 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   Erläuterungen (RV 30 BlgNR XIII. GP; Bericht des Justizausschusses 959 BlgNR XIII. GP) wurden gesucht, der
   Bericht behandelt das Verbrechensmaß, nicht die Erfolgsqualifikation. Annahme des Modells
   (`vorsaetzlicheGrundtat`).
-* **Keine Rechtsprechung zu einer Frage:** Ob das Angehörigen- und Berufsprivileg des § 88 Abs 2 Z 1 und 3
-  (und Z 2 bei einer „an sich schweren“ Verletzung von höchstens 14 Tagen) auch die schwere
-  Körperverletzung des § 88 Abs 4 Satz 1 erfasst, ist in den abgefragten Rechtssätzen
-  (§ 88 Abs 2: 35, § 88 Abs 4: 11 Treffer) nicht beantwortet; auch Websuchen (5. und 6. 12. 2026,
-  Entscheidungstexte des OGH, RIS, jusline) ergaben nichts. Der Wortlaut von Abs 2 („so ist der Täter nach
-  Abs. 1 nicht zu bestrafen“) nennt nur Abs 1; Abs 4 Satz 1 beginnt „Hat die Tat nach Abs. 1 eine schwere
-  Körperverletzung […] zur Folge“. Das Modell lässt die Frage offen (`Ergebnis.offenAbs2Abs4`).
+* **Abs 2 und Abs 4 Satz 1 (Issue #95, teilweise: Z 1 und Z 3 nach Wortlaut und Materialien beantwortet, Z 2 offen):** Ob das Angehörigen- und
+  Berufsprivileg des § 88 Abs 2 Z 1 und 3 auch die schwere Körperverletzung des § 88 Abs 4 Satz 1 erfasst,
+  beantwortet kein abgefragter Rechtssatz (§ 88 Abs 2: 35, § 88 Abs 4: 11 Treffer) und keine gefundene
+  Entscheidung; die Materialien beantworten sie. Der Wortlaut von Abs 2 („so ist der Täter nach Abs. 1 nicht
+  zu bestrafen“) nennt nur Abs 1; Abs 4 Satz 1 beginnt „Hat die Tat nach Abs. 1 eine schwere Körperverletzung
+  […] zur Folge“. Das Strafrechtsänderungsgesetz 2015, BGBl. I Nr. 112/2015, fasste Abs 2 bis 4 neu und
+  hatte in Z 3 noch ausdrücklich „die Körperverletzung nicht schwer (§ 84 Abs. 1)“ verlangt (Gesetzestext
+  der Regierungsvorlage 689 BlgNR XXV. GP, 5, und des BGBl., im Bundesgesetzblatt selbst gelesen:
+  https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2015_I_112/BGBLA_2015_I_112.pdfsig). Das JGG-ÄndG 2015,
+  BGBl. I Nr. 154/2015, Art 2 Z 12 (in Kraft 1. 1. 2016, Art 3), strich diese Worte; der Bericht des
+  Justizausschusses 929 BlgNR XXV. GP begründet das („Zu Z 12 (§ 88 Abs. 2 Z 3 StGB)“): „Es erscheint
+  unsystematisch, in dieser Bestimmung besonders darauf hinzuweisen, dass die Verletzung nicht schwer sein
+  darf, nicht aber in § 88 Abs. 2 Z 1 StGB. Der Umstand, dass es sich nicht um eine schwere Verletzung
+  handeln darf, ergibt sich ohnehin aus der Systematik und Abs. 4.“ (gelesen auf parlament.gv.at:
+  https://www.parlament.gv.at/dokument/XXV/I/929/fname_491557.pdf). Damit sind nach den Materialien Z 1 und
+  Z 3 bei einer schweren Körperverletzung nicht anzuwenden; es gilt Abs 4 Satz 1 (bis 6 Monate). Das
+  Modell folgt dem (`abs2_schuetzt_nicht_vor_abs4`). Das sind Materialien, keine Entscheidung eines
+  Höchstgerichts; eine OGH-Entscheidung dazu wurde nicht gefunden. **Offen bleibt** die Ecke der Z 2: eine
+  „an sich schwere“ Verletzung (§ 84 Abs 1) mit nicht mehr als vierzehntägiger Dauer. Die Erläuterungen
+  zur Regierungsvorlage (689 BlgNR XXV. GP, 7 f) nehmen an, dass bei einer „an sich schweren aber mit einer
+  Gesundheitsschädigung oder Berufsunfähigkeit von nicht mehr als 14 Tagen verbundenen Verletzung“ Ärzten
+  „der allgemeine Straflosigkeitsgrund des Abs. 2 Z 2 zugutekommen“ würde, der Ausschussbericht spricht nur
+  von Z 1 und Z 3. Dafür liefert das Modell weiter `Ergebnis.offenAbs2Abs4` (`offen_bei_z2_ecke`).
+
+## Spannungen
+
+### Materialien zu § 88 Abs 2 Z 2 bei „an sich schwerer“ Verletzung bis 14 Tage gehen nicht eindeutig zusammen
+**Art:** Materialien
+
+**Wortlaut:** § 88 Abs 2 Z 2: „aus der Tat keine Gesundheitsschädigung oder Berufsunfähigkeit einer anderen Person von mehr als vierzehntägiger Dauer erfolgt“; Abs 4 Satz 1: „Hat die Tat nach Abs. 1 eine schwere Körperverletzung (§ 84 Abs. 1) zur Folge“ (`NOR40177257`)
+
+**Materialien:** Erläuterungen zur Regierungsvorlage 689 BlgNR XXV. GP: „bei einer zwar an sich schweren aber mit einer Gesundheitsschädigung oder Berufsunfähigkeit von nicht mehr als 14 Tagen verbundenen Verletzung würde Ärzten und Ärztinnen hingegen der allgemeine Straflosigkeitsgrund des Abs. 2 Z 2 zugutekommen“; Bericht des Justizausschusses 929 BlgNR XXV. GP, Zu Z 12: „Der Umstand, dass es sich nicht um eine schwere Verletzung handeln darf, ergibt sich ohnehin aus der Systematik und Abs. 4.“ (dort zu Z 1 und Z 3)
+
+**Modell:** Z 1 und Z 3 schließen Abs 4 Satz 1 nicht aus (`abs2_schuetzt_nicht_vor_abs4`); für die Ecke der Z 2 liefert das Modell `Ergebnis.offenAbs2Abs4` statt einer Strafdrohung (`offen_bei_z2_ecke`).
 
 ## Befunde
 
@@ -210,13 +237,16 @@ im Wortlaut gelesen, Entscheidungstext von 10Os113/78 im RIS nachgelesen.
   oder Schwager sind Angehörige nach § 72 Abs 1, aber nicht privilegiert.
   `vetter_nicht_privilegiert`: Eine leicht fahrlässige Verletzung des Vetters mit 20 Tagen Dauer ist
   nach Abs 1 strafbar (bis 3 Monate), die des Bruders straflos.
-* **Offene Stelle bei § 88 Abs 2 und Abs 4 (`offen_bei_bruder_und_schwerer_folge`):** Für die leicht
-  fahrlässige schwere Körperverletzung an einem Bruder (ebenso bei Täter im Gesundheitsberuf und bei einer
-  „an sich schweren“ Verletzung von höchstens 14 Tagen) liefert das Modell `offenAbs2Abs4`, während
-  `StGB.Delikte.strafrahmenKv` dort stets bis 6 Monate gibt (`unterschied_zu_delikte`).
+* **Abs 2 Z 1 und Z 3 schützen nicht vor Abs 4 (`abs2_schuetzt_nicht_vor_abs4`):** Eine leicht fahrlässige
+  Verletzung des Bruders mit 24 Tagen ist straflos, mit 25 Tagen (schwere Körperverletzung) strafbar bis
+  6 Monate; ebenso beim Täter im Gesundheitsberuf. Das gilt nach den Materialien (Bericht des
+  Justizausschusses 929 BlgNR XXV. GP, keine Entscheidung eines Höchstgerichts).
+* **Offene Stelle nur noch in der Ecke der Z 2 (`offen_bei_z2_ecke`, `unterschied_zu_delikte`):** Bei einer
+  „an sich schweren“ Verletzung von höchstens 14 Tagen liefert das Modell `offenAbs2Abs4`, während
+  `StGB.Delikte.strafrahmenKv` dort stets bis 6 Monate gibt.
 * **Das Modell stimmt mit `StGB.Delikte` überein, wo beide dasselbe regeln
   (`stimmt_mit_delikte`):** für die Fälle ohne Dauerfolge, Todesfolge, Absicht, § 84 Abs 3 und ohne die
-  offene Stelle.
+  offene Stelle der Z 2.
 
 ## Nicht modelliert
 
@@ -384,9 +414,9 @@ inductive Ergebnis where
       mit § 87 Abs 1; OGH RS0092582: bei keiner oder nur leichter Verletzung „kommt nur Versuch in
       Frage“). -/
   | versuchAbs87 (n : Norm)
-  /-- Leichte Fahrlässigkeit, ein Grund des § 88 Abs 2 (Z 1 Angehöriger, Z 2 höchstens 14 Tage bei einer
-      „an sich schweren“ Verletzung, Z 3 Gesundheitsberuf) und schwere Körperverletzung: ob § 88 Abs 2 auch
-      § 88 Abs 4 Satz 1 erfasst, ist offen (keine Rechtsprechung gefunden). -/
+  /-- Leichte Fahrlässigkeit und eine „an sich schwere“ Verletzung (§ 84 Abs 1) von höchstens 14 Tagen
+      Dauer: ob § 88 Abs 2 Z 2 auch § 88 Abs 4 Satz 1 ausschließt, ist offen (die Materialien sind nur zu
+      Z 1 und Z 3 eindeutig, siehe Kopf). Z 1 und Z 3 schließen Abs 4 Satz 1 nicht aus. -/
   | offenAbs2Abs4
   /-- Todesfolge bei fahrlässiger Körperverletzung: nicht mehr § 88, sondern § 80 oder § 81 (hier nicht
       modelliert, siehe `StGB.FahrlaessigeToetung.kv_tod_in_80_oder_81`). -/
@@ -449,8 +479,9 @@ def beurteile (f : Fassung) (t : Tat) : Ergebnis :=
         .norm .n88Abs2Straflos
       else .norm .n88Abs1
     | _ =>
-      if privilegiertZ1 t.beziehung || t.gesundheitsschaedigungTage ≤ 14 || t.taeterGesundheitsberuf then
-        .offenAbs2Abs4
+      -- Z 1 und Z 3 schützen nicht vor Abs 4 (Bericht des Justizausschusses 929 BlgNR XXV. GP, Zu Z 12);
+      -- offen bleibt nur die Ecke der Z 2 (höchstens 14 Tage bei „an sich schwerer“ Verletzung).
+      if t.gesundheitsschaedigungTage ≤ 14 then .offenAbs2Abs4
       else .norm .n88Abs4Satz1
 
 /-- Ist die Grundtat vorsätzlich (für die Einteilung nach § 17 Abs 1)? Bei den erfolgsqualifizierten
@@ -528,14 +559,12 @@ theorem stimmt_mit_delikte_vorsatz (t : Tat) (h1 : t.tod = false) (h2 : t.dauerf
       h1, h2, h3, ha, hb, hq, hm, hv, hg, hs]
 
 /-- Stimmt mit `StGB.Delikte` überein (Fahrlässigkeit), außer an der offenen Stelle: leichte
-    Fahrlässigkeit, schwere Körperverletzung und ein Grund des § 88 Abs 2 (Angehöriger, Gesundheitsberuf,
-    höchstens 14 Tage bei „an sich schwerer“ Verletzung). Dort gibt `strafrahmenKv` stets bis 6 Monate
-    (§ 88 Abs 4 Satz 1, ohne Rücksicht auf Abs 2), `beurteile` lässt es offen. -/
+    Fahrlässigkeit und schwere Körperverletzung bei höchstens 14 Tagen Dauer (Z 2, „an sich schwere“
+    Verletzung). Dort gibt `strafrahmenKv` bis 6 Monate (§ 88 Abs 4 Satz 1), `beurteile` lässt es offen. -/
 theorem stimmt_mit_delikte_fahrlaessig (t : Tat) (h1 : t.tod = false) (h2 : t.dauerfolge = false)
     (hs : t.schuld = .leichteFahrlaessigkeit ∨ t.schuld = .grobeFahrlaessigkeit)
     (hoffen : ¬ (t.schuld = .leichteFahrlaessigkeit ∧ istSchwereKv t.toKv = true ∧
-      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true ∨
-        t.gesundheitsschaedigungTage ≤ 14))) :
+      t.gesundheitsschaedigungTage ≤ 14)) :
     (beurteile .ab2020 t).strafdrohung = some (strafrahmenKv t.toKv) := by
   by_cases ha : 24 < t.gesundheitsschaedigungTage <;> by_cases hb : t.anSichSchwer = true <;>
     by_cases hz : privilegiertZ1 t.beziehung = true <;> by_cases hg : t.taeterGesundheitsberuf = true <;>
@@ -546,12 +575,11 @@ theorem stimmt_mit_delikte_fahrlaessig (t : Tat) (h1 : t.tod = false) (h2 : t.da
 
 /-- Befund: Wo `StGB.Delikte` und dieses Modul dasselbe regeln, geben sie dieselbe Strafdrohung
     (ohne Absicht, Dauerfolge, Todesfolge, § 84 Abs 3 und ohne die offene Stelle von § 88 Abs 2 mit
-    Abs 4; dort gibt `strafrahmenKv` bis 6 Monate, dieses Modul nichts). -/
+    Abs 4 in der Ecke der Z 2; dort gibt `strafrahmenKv` bis 6 Monate, dieses Modul nichts). -/
 theorem stimmt_mit_delikte (t : Tat) (h1 : t.tod = false) (h2 : t.dauerfolge = false)
     (h3 : t.dreiTaten84Abs3 = false) (hs : t.schuld ≠ .absichtSchwereKv)
     (hoffen : ¬ (t.schuld = .leichteFahrlaessigkeit ∧ istSchwereKv t.toKv = true ∧
-      (privilegiertZ1 t.beziehung = true ∨ t.taeterGesundheitsberuf = true ∨
-        t.gesundheitsschaedigungTage ≤ 14))) :
+      t.gesundheitsschaedigungTage ≤ 14)) :
     (beurteile .ab2020 t).strafdrohung = some (strafrahmenKv t.toKv) := by
   cases hsch : t.schuld
   · exact absurd hsch hs
@@ -590,8 +618,7 @@ theorem alle_normen_erreichbar :
     beurteile .ab2020 { einfach .grobeFahrlaessigkeit 30 with groessereZahlMenschen := true }
       = .norm .n88Abs4GroessereZahl ∧
     beurteile .ab2020 (einfach .absichtSchwereKv 3) = .versuchAbs87 .n87Abs1 ∧
-    beurteile .ab2020 { einfach .leichteFahrlaessigkeit 30 with beziehung := .geschwister }
-      = .offenAbs2Abs4 ∧
+    beurteile .ab2020 { einfach .leichteFahrlaessigkeit 3 with anSichSchwer := true } = .offenAbs2Abs4 ∧
     beurteile .ab2020 { einfach .leichteFahrlaessigkeit 3 with tod := true } = .fahrlaessigeToetung80 := by
   decide
 
@@ -738,25 +765,48 @@ theorem vierzehn_tage_grenze :
     beurteile .ab2020 (einfach .grobeFahrlaessigkeit 14) = .norm .n88Abs3 := by
   decide
 
-/-- Offene Stelle: Leichte Fahrlässigkeit, 30 Tage Dauer, Opfer ist der Bruder: das Modell lässt offen,
-    ob § 88 Abs 2 Z 1 auch § 88 Abs 4 Satz 1 ausschließt; `StGB.Delikte.strafrahmenKv` gibt dort bis
-    6 Monate. Mit grober Fahrlässigkeit gilt Abs 2 nie (Abs 4 Satz 2). -/
-theorem offen_bei_bruder_und_schwerer_folge :
-    let t : Tat := { einfach .leichteFahrlaessigkeit 30 with beziehung := .geschwister }
-    beurteile .ab2020 t = .offenAbs2Abs4 ∧ (beurteile .ab2020 t).strafdrohung = none ∧
-    beurteile .ab2020 { t with schuld := .grobeFahrlaessigkeit } = .norm .n88Abs4Satz2 := by
+/-- Materialien (Bericht des Justizausschusses 929 BlgNR XXV. GP, Zu Z 12: „Der Umstand, dass es sich nicht
+    um eine schwere Verletzung handeln darf, ergibt sich ohnehin aus der Systematik und Abs. 4.“): Z 1
+    (Angehöriger) und Z 3 (Gesundheitsberuf) schützen nicht vor § 88 Abs 4 Satz 1. Beidseitig an der
+    Grenze von 24 und 25 Tagen: Beim Bruder und beim Täter im Gesundheitsberuf ist die 24 Tage dauernde
+    Verletzung straflos, die 25 Tage dauernde strafbar bis 6 Monate (Vergehen); mit grober Fahrlässigkeit
+    gilt Abs 4 Satz 2 (bis 2 Jahre). -/
+theorem abs2_schuetzt_nicht_vor_abs4 :
+    let bruder : Nat → Tat := fun tage => { einfach .leichteFahrlaessigkeit tage with beziehung := .geschwister }
+    let arzt : Nat → Tat := fun tage =>
+      { einfach .leichteFahrlaessigkeit tage with taeterGesundheitsberuf := true }
+    beurteile .ab2020 (bruder 24) = .norm .n88Abs2Straflos ∧
+    beurteile .ab2020 (bruder 25) = .norm .n88Abs4Satz1 ∧
+    (beurteile .ab2020 (bruder 25)).strafdrohung = some (.freiheitsstrafeMonate 0 6) ∧
+    beurteile .ab2020 (arzt 24) = .norm .n88Abs2Straflos ∧
+    beurteile .ab2020 (arzt 25) = .norm .n88Abs4Satz1 ∧
+    beurteile .ab2020 { bruder 25 with schuld := .grobeFahrlaessigkeit } = .norm .n88Abs4Satz2 := by
   decide
 
-/-- Unterschied zu `StGB.Delikte`: dort ist dieser Fall mit Höchstmaß 6 Monate beantwortet, hier offen.
-    Das gilt für alle drei Gründe des § 88 Abs 2: Angehöriger (Z 1), höchstens 14 Tage bei einer „an sich
-    schweren“ Verletzung (Z 2), Täter im Gesundheitsberuf (Z 3). -/
+/-- Offene Stelle (Z 2): Leichte Fahrlässigkeit, „an sich schwere“ Verletzung von 3 Tagen Dauer: das
+    Modell lässt offen, ob § 88 Abs 2 Z 2 auch § 88 Abs 4 Satz 1 ausschließt; die Erläuterungen zur
+    Regierungsvorlage (689 BlgNR XXV. GP) sprechen für Straflosigkeit, der Ausschussbericht nur von Z 1 und
+    Z 3. `StGB.Delikte.strafrahmenKv` gibt dort bis 6 Monate. Mit grober Fahrlässigkeit gilt Abs 2 nie
+    (Abs 4 Satz 2). Gegenprobe: dieselbe Verletzung mit 15 Tagen ist keine Ecke der Z 2 mehr. -/
+theorem offen_bei_z2_ecke :
+    let t : Tat := { einfach .leichteFahrlaessigkeit 3 with anSichSchwer := true }
+    beurteile .ab2020 t = .offenAbs2Abs4 ∧ (beurteile .ab2020 t).strafdrohung = none ∧
+    beurteile .ab2020 { t with schuld := .grobeFahrlaessigkeit } = .norm .n88Abs4Satz2 ∧
+    beurteile .ab2020 { t with gesundheitsschaedigungTage := 15 } = .norm .n88Abs4Satz1 := by
+  decide
+
+/-- Unterschied zu `StGB.Delikte`: nur in der Ecke der Z 2 (höchstens 14 Tage bei einer „an sich
+    schweren“ Verletzung) ist der Fall dort mit Höchstmaß 6 Monate beantwortet, hier offen. Bei Z 1 und
+    Z 3 stimmen beide überein (bis 6 Monate). -/
 theorem unterschied_zu_delikte :
-    let t : Tat := { einfach .leichteFahrlaessigkeit 30 with beziehung := .geschwister }
     let z2 : Tat := { einfach .leichteFahrlaessigkeit 3 with anSichSchwer := true }
+    let z1 : Tat := { einfach .leichteFahrlaessigkeit 30 with beziehung := .geschwister }
     let z3 : Tat := { einfach .leichteFahrlaessigkeit 30 with taeterGesundheitsberuf := true }
-    strafrahmenKv t.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 t).strafdrohung = none ∧
     strafrahmenKv z2.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 z2).strafdrohung = none ∧
-    strafrahmenKv z3.toKv = .freiheitsstrafeMonate 0 6 ∧ (beurteile .ab2020 z3).strafdrohung = none ∧
+    strafrahmenKv z1.toKv = .freiheitsstrafeMonate 0 6 ∧
+    (beurteile .ab2020 z1).strafdrohung = some (strafrahmenKv z1.toKv) ∧
+    strafrahmenKv z3.toKv = .freiheitsstrafeMonate 0 6 ∧
+    (beurteile .ab2020 z3).strafdrohung = some (strafrahmenKv z3.toKv) ∧
     (beurteile .ab2020 (einfach .leichteFahrlaessigkeit 30)).strafdrohung
       = some (.freiheitsstrafeMonate 0 6) := by
   decide
