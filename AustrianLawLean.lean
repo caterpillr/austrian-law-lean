@@ -1223,3 +1223,8 @@ import AustrianLawLean.UIG.Zugang
 import AustrianLawLean.UIG.Verfahren
 import AustrianLawLean.Fragen.Umweltinformation
 import AustrianLawLean.Faelle.UmweltinformationVergleich
+import AustrianLawLean.EisbBFG.Geltung
+import AustrianLawLean.EisbBFG.Entschaedigung
+import AustrianLawLean.EisbBFG.Schlichtung
+import AustrianLawLean.Fragen.Fahrgastrechte
+import AustrianLawLean.Faelle.Bahnverspaetung
