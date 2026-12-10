@@ -1261,3 +1261,13 @@ import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
 import AustrianLawLean.Fragen.Lenkberechtigung
 import AustrianLawLean.Praxisfaelle.KontrollintervallDiabetes
+import AustrianLawLean.BVG.Altersgrenzen
+import AustrianLawLean.BVG.Gleichheit
+import AustrianLawLean.BVG.Gleichstellung
+import AustrianLawLean.EMRK.Diskriminierung
+import AustrianLawLean.EMRK.Ehegatten
+import AustrianLawLean.EMRK.Wahlen
+import AustrianLawLean.Faelle.ZugangZumAmt
+import AustrianLawLean.Fragen.Gleichheit
+import AustrianLawLean.Praxisfaelle.StaatsbuergerschaftBehinderung
+import AustrianLawLean.StGG.Aemter
