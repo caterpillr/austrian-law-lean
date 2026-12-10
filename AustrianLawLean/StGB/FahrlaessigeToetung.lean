@@ -421,7 +421,7 @@ def Ergebnis.strafdrohung : Ergebnis → Option Strafdrohung
 /-- Prüfung einer Tötung nach §§ 80, 81 StGB in der Fassung `f`.
 
     Seit 2016: Ist die Tat fahrlässig herbeigeführt (`fahrlaessigW = ja`), gilt § 81 Abs 1 bei grober Fahrlässigkeit
-    (§ 6 Abs 3) und § 81 Abs 2 bei dem Rausch-Fall (`rauschFall81Abs2 = ja`); sind das mehr als zwei Tote im Sinn der „größeren Zahl“
+    (§ 6 Abs 3) und § 81 Abs 2 bei dem Rausch-Fall (`rauschFall81Abs2 = ja`); sind das mehrere Tote im Sinn der „größeren Zahl“
     (`groessereZahl` und zumindest zwei Tote), gilt § 81 Abs 3. Ist bei `rausch = berauscht` ohne grobe
     Fahrlässigkeit `taetigkeitVorhersehbar = offen`, liefert die Prüfung `rauschQualifikationOffen` mit der
     feststehenden Grundnorm (`n80Abs2` bei mehreren Toten, sonst `n80Abs1`). Sonst § 80 Abs 2 bei mehreren,
@@ -594,7 +594,8 @@ theorem kv_tod_in_80_oder_81 :
 
 /-- § 88 Abs 3 zweiter Fall: Wer in dem in § 81 Abs 2 bezeichneten Fall (Rausch) einen anderen verletzt,
     wird wie ein grob Fahrlässiger bestraft. Die Funktion hebt leichte Fahrlässigkeit bei Rausch auf grobe
-    an und lässt alles andere unverändert. -/
+    an und lässt alles andere unverändert. Der Parameter `rauschFall` ist `Bool` ohne Offen-Zustand; die
+    dreiwertige Rausch-Wertung steht in `rauschFall81Abs2` und im Ausgang `rauschQualifikationOffen`. -/
 def mitRausch (t : Koerperverletzung.Tat) (rauschFall : Bool) : Koerperverletzung.Tat :=
   if rauschFall && t.schuld == .leichteFahrlaessigkeit then { t with schuld := .grobeFahrlaessigkeit } else t
 

@@ -379,6 +379,10 @@ inductive Hindernis where
 
 /-- Ausgang der Prüfung nach § 173 StPO. -/
 inductive UhaftErgebnis where
+  /-- Antrag, dringender Tatverdacht, Vernehmung und Verhältnismäßigkeit sind entschieden erfüllt, und nach
+      den übergebenen `Bool`-Parametern liegt ein Haftgrund vor, ohne dass gelindere Mittel oder andere
+      Haft genügen. Die `Bool`-Parameter (`haftgrund`, `gelindereMittelGenuegen`, `andereHaftGenuegt`;
+      Voreinstellung `false`) haben keinen Offen-Zustand: „zulässig“ gilt unter ihrer Annahme. -/
   | zulaessig
   | unzulaessig (grund : Hindernis)
   /-- Kein festgestelltes Hindernis steht entgegen, aber mindestens eine der Voraussetzungen des § 173 Abs 1
@@ -399,7 +403,9 @@ inductive UhaftErgebnis where
     zugleich vorliegen; gemeldet wird das erste sicher fehlende Erfordernis in der Reihenfolge des Gesetzes.
     Erst wenn kein Hindernis feststeht, greifen die Offen-Ausgänge: `voraussetzungenOffen`, wenn `antrag`,
     `dringenderTatverdacht` oder `vernehmungW` `offen` ist; `verhaeltnismaessigkeitOffen`, wenn diese
-    entschieden erfüllt sind und nur `verhaeltnismaessig` `offen` ist. -/
+    entschieden erfüllt sind und nur `verhaeltnismaessig` `offen` ist. Annahme für `zulaessig`: Haftgrund
+    sowie `gelindereMittelGenuegen` und `andereHaftGenuegt` kommen als `Bool` ohne Offen-Zustand herein.
+    `antrag` und `vernommen` sind Tatsachen (offen heißt hier „unbekannt“), keine Wertungen. -/
 def pruefeUhaft (l : Haftlage) : UhaftErgebnis :=
   if l.antrag = .nein then .unzulaessig .keinAntrag
   else if l.dringenderTatverdacht = .nein then .unzulaessig .keinDringenderTatverdacht

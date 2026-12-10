@@ -87,10 +87,10 @@ open WEG.Aenderung
     Angenommen (Wertungen): `beeintraechtigungMoeglich := ja` und `keineSchaedigung := ja` gelten zugleich
     ohne Widerspruch, weil § 16 Abs 2 Satz 2 WEG die Zustimmungspflicht schon an die bloße Möglichkeit einer
     Beeinträchtigung schutzwürdiger Interessen knüpft (hier durch die Leitung über allgemeine Teile),
-    während § 16 Abs 2 Satz 3 Z 1 WEG die gerichtliche Ersetzung erst bei einer tatsächlichen Schädigung
-    oder wesentlichen Beeinträchtigung schutzwürdiger Interessen sperrt (OGH RS0083236: nicht jede
+    während § 16 Abs 2 Satz 3 Z 1 WEG die gerichtliche Ersetzung nur bei einer Schädigung des Hauses oder
+    einer Beeinträchtigung schutzwürdiger Interessen versagt, „zur Folge hat“ (OGH RS0083236: nicht jede
     Beeinträchtigung steht entgegen, sondern nur eine wesentliche Beeinträchtigung, die das Verfügungsrecht
-    zurücktreten lässt). Fremde Objekte sind nicht betroffen; daher bleiben `wesentlichUndDauernd := offen`
+    zurücktreten lässt; die Trennung von „möglich“ und „Folge“ ist Auslegung, nicht Rechtssatz). Fremde Objekte sind nicht betroffen; daher bleiben `wesentlichUndDauernd := offen`
     und `zumutbar := offen` unerheblich. -/
 def lenasWallbox : Aenderung :=
   { art := .ladestation true, allgemeineTeile := true,
@@ -104,9 +104,10 @@ def verstaendigung : Verstaendigung := { zugang := ⟨2027, 1, 10⟩, beschreibu
 /-- Heute: 11. März 2027. -/
 def heute : WEG.Frist.Tag := ⟨2027, 3, 11⟩
 
-/-- Wenn niemand widerspricht: Alle 19 anderen schweigen, die Fiktion greift für jeden. Am 10. März läuft
-    die Frist noch, die Zustimmung gilt noch nicht als erteilt (es bleibt bei der gerichtlichen
-    Ersetzungsmöglichkeit); ab 11. März gilt sie als erteilt. -/
+/-- Wenn niemand widerspricht: Alle 19 anderen schweigen, die Fiktion greift für jeden (mit den Annahmen
+    von `lenasWallbox` und `verstaendigung`: `keineSchaedigung := ja`, `beschreibungKlar := ja`). Am
+    10. März läuft die Frist noch, die Zustimmung gilt noch nicht als erteilt (es bleibt bei der
+    gerichtlichen Ersetzungsmöglichkeit); ab 11. März gilt sie als erteilt. -/
 theorem ohne_widerspruch :
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) heute = .zugestimmt ∧
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) ⟨2027, 3, 10⟩

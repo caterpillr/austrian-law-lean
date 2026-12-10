@@ -561,7 +561,9 @@ inductive Fiktion where
   | verstaendigungMangelhaft
   /-- Die Änderung ist fiktionsfähig, die Verständigung wurde übersandt und nennt die Rechtsfolgen, aber
       ob die Beschreibung „klar und verständlich“ ist (`beschreibungKlar`), ist `offen` (AP 177): weder
-      Mangel noch Fiktion steht fest. -/
+      Mangel noch Fiktion steht fest. Die Prüfreihenfolge von `fiktion` meldet diesen Ausgang auch bei einem
+      rechtzeitigen, formgerechten Widerspruch (dann steht „keine Fiktion“ in beiden Verfeinerungen fest);
+      auf `zustimmungGiltW` und `ausgang` hat das keine Wirkung (dort `nein`). -/
   | verstaendigungOffen
   /-- Ein rechtzeitiger, formgerechter Widerspruch liegt vor. -/
   | widersprochen
@@ -973,7 +975,9 @@ theorem ausgang_vor_fristablauf_schaedigung (a : Aenderung) (v : Verstaendigung)
   simp [ausgang, hbm, haz, he]
 
 /-- Wer wesentlich und dauernd beeinträchtigt wäre (Abs 5 letzter Satz), muss trotz Schweigens nicht
-    dulden. Das Modell gibt für diesen Fall `false` zurück (`darfOhneDuldung`). -/
+    dulden. Das Modell gibt für diesen Fall `false` zurück (`darfOhneDuldung`). Beide Parameter sind
+    `Bool` ohne Offen-Zustand; die Wertung `Aenderung.wesentlichUndDauernd` fließt hier nicht ein (die
+    dreiwertige Fassung ist `ausgang`). -/
 def darfOhneDuldung (fiktionGilt wesentlichUndDauernd : Bool) : Bool :=
   fiktionGilt && !wesentlichUndDauernd
 
