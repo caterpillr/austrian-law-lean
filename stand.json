@@ -43746,6 +43746,329 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Rechtsmittel.lean"
       ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40176407",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40176409",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40176419",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40263662",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40263664",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "19c",
+      "dokumentnummer": "NOR40151271",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40263665",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "21b",
+      "dokumentnummer": "NOR40228450",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40078956",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40078974",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40134558",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40228453",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40228480",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40078999",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40079000",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40079004",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40228485",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40263679",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40117172",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean",
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "225",
+      "dokumentnummer": "NOR40228572",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "226",
+      "dokumentnummer": "NOR40228573",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "227",
+      "dokumentnummer": "NOR40228574",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "231",
+      "dokumentnummer": "NOR40228576",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40140447",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40140476",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40140479",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40140481",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40140482",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40280413",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ],
+      "notiz": "Fassung ab 5. August 2026"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40140540",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40280415",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "EisbKrV 2012",
+      "gesetzesnummer": "20007888",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40140543",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -52190,6 +52513,62 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AbgEO/Zusammentreffen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Genehmigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §48",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Kreuzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisbKrV 2012 §99",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Verhalten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EisenbahnG 1957 §225",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EisbG/Strafen.lean"
       ]
     }
   ],

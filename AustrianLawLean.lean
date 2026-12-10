@@ -1198,3 +1198,10 @@ import AustrianLawLean.AbgEO.Vollzug
 import AustrianLawLean.AbgEO.Zusammentreffen
 import AustrianLawLean.Faelle.Abgabenexekution
 import AustrianLawLean.Fragen.Abgabenexekution
+import AustrianLawLean.EisbG.Betrieb
+import AustrianLawLean.EisbG.Genehmigung
+import AustrianLawLean.EisbG.Kreuzung
+import AustrianLawLean.EisbG.Strafen
+import AustrianLawLean.EisbG.Verhalten
+import AustrianLawLean.Faelle.Eisenbahn
+import AustrianLawLean.Fragen.Eisenbahn
