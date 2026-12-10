@@ -15,6 +15,11 @@ Rechtsprechung zu einer Norm (Rechtssätze und Entscheidungstexte):
     python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
     python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh --anzahl 20
 
+Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerichte):
+    python3 tools/ris.py stand
+    python3 tools/ris.py stand --norm "ABGB § 367"
+    python3 tools/ris.py stand --gericht Vwgh
+
 Neue Bundesgesetze und Novellen im BGBl (Arbeitspaket-Vorschläge):
     python3 tools/ris.py aenderungen --tage 30
     python3 tools/ris.py aenderungen --seit 2026-10-01 --teil alle --pakete
@@ -341,22 +346,195 @@ def gruppierte_gesetze(cfg: dict) -> set[tuple[str | None, str]]:
     return abdeckung_keys | {k for k, c in zaehler.items() if c >= 3}
 
 
-def stand(pfad: str, speichern: bool) -> int:
+def norm_schluessel(s: str) -> str:
+    """Normalisiert eine Normbezeichnung für den Vergleich zwischen `normen` („ABGB § 367“,
+    „AngG Art. 1 § 20“) und `judikatur` („ABGB §367“, „B-VG Art44“, „UIG §6 Abs1 Z4“)."""
+    s = re.sub(r"\s+", " ", s.strip().lower())
+    s = re.sub(r"\s*§+\s*", lambda m: " " + m.group(0).strip(), s)
+    s = re.sub(r"\b(?:artikel|art\.?)\s*(?=[0-9])", "art", s)
+    s = re.sub(r"\b(?:anlage|anl\.?)\s*(?=[0-9])", "anl", s)
+    s = re.sub(r"\babs\.?\s*(?=[0-9])", "abs", s)
+    s = re.sub(r"\bz\.?\s*(?=[0-9])", "z", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def judikatur_norm_passt(j_norm: str, norm_filter_wert: str) -> bool:
+    """Prüft, ob eine Judikatur-Norm zu einem `--norm`-Filter passt (exakt oder Untergliederung wie Abs./Z.)."""
+    jn = norm_schluessel(j_norm)
+    fn = norm_schluessel(norm_filter_wert)
+    return jn == fn or jn.startswith(fn + " ")
+
+
+def _textwert(x) -> str:
+    if isinstance(x, dict):
+        x = x.get("#text", "")
+    return str(x).strip() if x is not None else ""
+
+
+def _iso_datum(s: str) -> str:
+    s = s.strip()
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        return s
+    m = re.fullmatch(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", s)
+    if m:
+        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    return s
+
+
+def _geschaeftszahlen(raw_gz) -> list[str]:
+    """Extrahiert einzelne Geschäftszahlen aus einem RIS-Metadatenfeld (Wert, Liste oder ';'-getrennt)."""
+    teile: list[str] = []
+    for eintrag in liste(raw_gz):
+        text = _textwert(eintrag)
+        if not text:
+            continue
+        for teil in text.split(";"):
+            teil = teil.strip()
+            if teil:
+                teile.append(teil)
+    return teile
+
+
+def _entscheidungstext_gz_datum(et) -> tuple[str, str]:
+    """Extrahiert `(Geschaeftszahl, Entscheidungsdatum)` aus einem Eintrag von `Justiz.Entscheidungstexte`."""
+    if isinstance(et, dict):
+        if "Geschaeftszahl" in et or "Entscheidungsdatum" in et:
+            gzs = _geschaeftszahlen(et.get("Geschaeftszahl"))
+            gz = gzs[0] if gzs else ""
+            if len(gzs) > 1 and gz and not re.search(r"(?:^|\s)u\.?\s*a\.?$", gz, re.IGNORECASE):
+                gz = f"{gz} ua"
+            datum = _iso_datum(_textwert(et.get("Entscheidungsdatum")))
+            return gz, datum
+        if "#text" in et:
+            et = et["#text"]
+        elif len(et) == 1 and isinstance(next(iter(et.values())), dict):
+            return _entscheidungstext_gz_datum(next(iter(et.values())))
+        else:
+            return "", ""
+    text = str(et).strip() if et is not None else ""
+    if not text:
+        return "", ""
+    m = re.search(r"\b(\d{4}-\d{2}-\d{2})\b", text) or re.search(r"\b(\d{1,2}\.\d{1,2}\.\d{4})\b", text)
+    if m:
+        datum = _iso_datum(m.group(1))
+        vor = text[:m.start()]
+        gz = re.sub(r"(?:\s+vom|\s*[,(;:-])+\s*$", "", vor, flags=re.IGNORECASE).strip()
+        return gz, datum
+    return text, ""
+
+
+def judikatur_meldung(jd: dict, gericht: str | None = None) -> str:
+    """Kompakte Meldung für `stand`: Dokumenttyp, maßgebliche Geschäftszahl, Datum und ECLI.
+
+    Bei Justiz-Rechtssätzen stehen die Entscheidungen in Beisatz-Reihenfolge (T1, T2, …); der letzte
+    Eintrag von `Justiz.Entscheidungstexte` liefert die auslösende Geschäftszahl samt eigenem
+    Entscheidungsdatum (während `jd["Entscheidungsdatum"]` das Maximum über alle Entscheidungen ist).
+    Bei anderen Datensätzen (z. B. VfGH-Sammelverfahren, Entscheidungstexten) entspricht die erste
+    Geschäftszahl der ECLI; weitere werden mit „ ua“ abgekürzt.
+    """
+    doktyp = _textwert(jd.get("Dokumenttyp"))
+    ecli = ", ".join(s for s in (_textwert(x) for x in liste(jd.get("EuropeanCaseLawIdentifier"))) if s)
+    gzs = _geschaeftszahlen(jd.get("Geschaeftszahl"))
+    datum = _iso_datum(_textwert(jd.get("Entscheidungsdatum")))
+
+    justiz = jd.get("Justiz")
+    andere_gerichte = any(k in jd for k in ("Vfgh", "Vwgh", "Bvwg", "Lvwg"))
+    ist_justiz_rs = doktyp.lower() == "rechtssatz" and (
+        isinstance(justiz, dict)
+        or gericht == "Justiz"
+        or (not andere_gerichte and ":RS" in ecli)
+    )
+
+    if ist_justiz_rs:
+        et_gz, et_datum = "", ""
+        if isinstance(justiz, dict):
+            for et in reversed(liste(justiz.get("Entscheidungstexte"))):
+                et_gz, et_datum = _entscheidungstext_gz_datum(et)
+                if et_gz or et_datum:
+                    break
+        gz = et_gz or (gzs[-1] if gzs else "")
+        if et_datum:
+            datum = et_datum
+    else:
+        gz = gzs[0] if gzs else ""
+        if len(gzs) > 1 and gz and not re.search(r"(?:^|\s)u\.?\s*a\.?$", gz, re.IGNORECASE):
+            gz = f"{gz} ua"
+
+    kopf = " ".join(x for x in (doktyp, gz) if x)
+    return ", ".join(x for x in (kopf, datum, ecli) if x)
+
+
+def stand(pfad: str, speichern: bool, normen: list[str] | None = None, gerichte: list[str] | None = None) -> int:
     global _ABFRAGEN
     _ABFRAGEN = 0
+    gefiltert = bool(normen or gerichte)
+    if speichern and gefiltert:
+        raise SystemExit("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
     with open(pfad, encoding="utf-8") as f:
         cfg = json.load(f)
+
+    alle_gruppiert = gruppierte_gesetze(cfg)
+
+    norm_filter_eintraege = [(raw, norm_schluessel(raw)) for raw in normen] if normen else []
+    norm_filter = {k for _, k in norm_filter_eintraege} if normen else None
+    gericht_filter = set(gerichte) if gerichte else None
+    getroffene_normen: set[str] = set()
+
+    if norm_filter is not None:
+        ziel_normen = []
+        for n in cfg.get("normen", []):
+            nk = norm_schluessel(f'{n["kurz"]} {n["art"]} {n["nummer"]}')
+            if nk in norm_filter:
+                ziel_normen.append(n)
+                getroffene_normen.add(nk)
+    elif gericht_filter is not None:
+        ziel_normen = []
+    else:
+        ziel_normen = list(cfg.get("normen", []))
+
+    ziel_abdeckung = [] if gefiltert else list(cfg.get("abdeckung", []))
+    ziel_judikatur = []
+    for j in cfg.get("judikatur", []):
+        if gericht_filter is not None and j["gericht"] not in gericht_filter:
+            continue
+        if norm_filter is not None:
+            jk = norm_schluessel(j["norm"])
+            treffer = [fk for fk in norm_filter if jk == fk or jk.startswith(fk + " ")]
+            if not treffer:
+                continue
+            getroffene_normen.update(treffer)
+        ziel_judikatur.append(j)
+
+    if gefiltert and not ziel_normen and not ziel_judikatur:
+        filter_teile = []
+        if normen:
+            filter_teile.append(f"--norm {', '.join(normen)}")
+        if gerichte:
+            filter_teile.append(f"--gericht {', '.join(gerichte)}")
+        print(f"Keine passenden Einträge in {pfad} gefunden ({'; '.join(filter_teile)}).", file=sys.stderr)
+        return 1
+
+    if normen:
+        gewarnt: set[str] = set()
+        for raw, fk in norm_filter_eintraege:
+            if fk not in getroffene_normen and fk not in gewarnt:
+                gewarnt.add(fk)
+                print(f"Warnung: Kein passender Eintrag in {pfad} für --norm {raw!r}.", file=sys.stderr)
+
     heute = datetime.date.today()
     seit = cfg["stand"]
     offen: list[dict] = []
 
     # Gesetze mit >= 3 Normen oder Abdeckung einmal pro Gesetz laden und lokal abgleichen
+    ziel_cfg = {"normen": ziel_normen, "abdeckung": ziel_abdeckung}
     gesetz_cache: dict[tuple[str | None, str], list[dict]] = {}
-    for land, nr in sorted(gruppierte_gesetze(cfg), key=lambda x: (x[0] or "", x[1])):
+    for land, nr in sorted(gruppierte_gesetze(ziel_cfg), key=lambda x: (x[0] or "", x[1])):
         gesetz_cache[(land, nr)] = geltende_bestimmungen(nr, heute.isoformat(), land)
 
-    print(f"Stand: {seit}, geprüft am {heute}\n\nNormen:")
-    for n in cfg["normen"]:
+    print(f"Stand: {seit}, geprüft am {heute}")
+    if ziel_normen or not gefiltert:
+        print("\nNormen:")
+    for n in ziel_normen:
         name = f'{n["kurz"]} {n["art"]} {n["nummer"]}'
         bekannt = {n["dokumentnummer"], *n.get("bekannt", [])}
         meldungen = []
@@ -369,6 +547,9 @@ def stand(pfad: str, speichern: bool) -> int:
             f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
         else:
             f_ = fassung(n["gesetzesnummer"], n["art"], n["nummer"], pruef_tag, land)
+            if f_ is None and pruef_tag == heute.isoformat() and key not in gesetz_cache and key in alle_gruppiert:
+                gesetz_cache[key] = geltende_bestimmungen(n["gesetzesnummer"], heute.isoformat(), land)
+                f_ = norm_in_gesetz_suchen(gesetz_cache[key], n["art"], n["nummer"], land)
         if f_ is None:
             # `ausser_kraft` in stand.json: bekannt aufgehoben, das Modell bildet es ab (Stichtag).
             if not (n.get("ausser_kraft") and n["ausser_kraft"] < heute.isoformat()):
@@ -394,9 +575,9 @@ def stand(pfad: str, speichern: bool) -> int:
             offen.append({"was": "norm", "norm": name, "meldung": m, "dateien": n.get("dateien", [])})
 
     # Abdeckung: Gesetze, die vollständig bearbeitet werden (nutzt denselben Cache ohne neue Abfragen).
-    if cfg.get("abdeckung"):
+    if ziel_abdeckung:
         print("\nAbdeckung:")
-    for g in cfg.get("abdeckung", []):
+    for g in ziel_abdeckung:
         key = (g.get("land"), g["gesetzesnummer"])
         docs = gesetz_cache.get(key) or geltende_bestimmungen(g["gesetzesnummer"], heute.isoformat(), g.get("land"))
         geltend = [bezeichnung(d) for d in docs]
@@ -417,12 +598,12 @@ def stand(pfad: str, speichern: bool) -> int:
     # tragen das Datum ihrer jüngsten Entscheidung; Entscheidungen erscheinen oft erst Monate später
     # im RIS. Deshalb ein Fenster von zwei Jahren vor dem Stand, gefiltert nach dem Änderungsdatum.
     fenster = (datetime.date.fromisoformat(seit) - datetime.timedelta(days=730)).isoformat()
-    print("\nRechtsprechung:")
-    for j in cfg["judikatur"]:
+    if ziel_judikatur or not gefiltert:
+        print("\nRechtsprechung:")
+    for j in ziel_judikatur:
         # alle Seiten: bei mehr als 100 Treffern im Fenster (etwa ABGB § 879, B-VG Art 140) fehlten sonst Dokumente
         docs = alle_seiten("Judikatur", {"Applikation": j["gericht"], "Norm": j["norm"],
                                          "EntscheidungsdatumVon": fenster})
-        hits = len(docs)
         gesichtet = set(j.get("gesichtet", []))
         neu = []
         for d in docs:
@@ -432,8 +613,7 @@ def stand(pfad: str, speichern: bool) -> int:
             if geaendert >= seit and schluessel not in gesichtet:
                 jd = d["Data"]["Metadaten"]["Judikatur"]
                 neu.append({"was": "judikatur", "norm": f'{j["norm"]} ({j["gericht"]})', "schluessel": schluessel,
-                            "meldung": f'{jd.get("Dokumenttyp", "")} {"; ".join(liste(jd.get("Geschaeftszahl")))}, '
-                                       f'{jd.get("Entscheidungsdatum", "")}, {jd.get("EuropeanCaseLawIdentifier", "")}',
+                            "meldung": judikatur_meldung(jd, j["gericht"]),
                             "dateien": j.get("dateien", [])})
         print(f"  {'OFFEN' if neu else 'ok   '} {j['norm']} ({j['gericht']}): {len(neu)} neu oder geändert")
         for x in neu:
@@ -700,13 +880,23 @@ def main(argv: list[str]) -> int:
         return aenderungen(a.datei, a.seit, a.tage, a.teil, a.pakete, a.als_json)
 
     if argv[:1] == ["stand"]:
-        p = argparse.ArgumentParser(prog="ris.py stand",
-                                    description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung")
+        p = argparse.ArgumentParser(
+            prog="ris.py stand",
+            description="Gleicht stand.json mit dem RIS ab: neue Fassungen, neue Rechtsprechung",
+            epilog="Beispiele: ris.py stand --norm 'ABGB § 367', ris.py stand --gericht Vwgh",
+        )
         p.add_argument("--datei", default="stand.json")
         p.add_argument("--speichern", action="store_true",
-                       help="Ergebnis in die Datei schreiben; ist nichts offen, rückt der Stand auf heute vor")
+                       help="Ergebnis in die Datei schreiben; ist nichts offen, rückt der Stand auf heute vor (nicht mit --norm/--gericht)")
+        p.add_argument("--norm", action="append", metavar="NORM",
+                       help="nur diese Norm prüfen (wiederholbar; z. B. 'ABGB § 367' oder 'ABGB §367'; "
+                            "schließt bei Rechtsprechung auch Untergliederungen wie 'Abs. 1 Z 4' ein); überspringt Abdeckung")
+        p.add_argument("--gericht", action="append", choices=GERICHTE,
+                       help="nur Rechtsprechung dieses Gerichts prüfen (wiederholbar; ohne --norm werden Normen und Abdeckung übersprungen)")
         a = p.parse_args(argv[1:])
-        return stand(a.datei, a.speichern)
+        if a.speichern and (a.norm or a.gericht):
+            p.error("--speichern kann nicht mit --norm oder --gericht kombiniert werden")
+        return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)
 
     if argv[:1] == ["judikatur"]:
         p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm und/oder zu Suchworten im Volltext")

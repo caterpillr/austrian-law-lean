@@ -51,7 +51,8 @@ Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüf
 
 ### Quelle A: Aktualisierungs- und Änderungs-Check (immer zuerst!)
 
-1. `python3 tools/ris.py stand` ausführen → meldet neue geltende Fassungen, angekündigte künftige
+1. `python3 tools/ris.py stand` ausführen (der volle Lauf dauert über zehn Minuten; gezielt mit `--norm "ABGB §6"` und/oder
+   `--gericht Vwgh`, beide wiederholbar, ohne `abdeckung` und ohne `--speichern`; die Meldungen nennen Auslöser-Geschäftszahl, Datum und ECLI) → meldet neue geltende Fassungen, angekündigte künftige
    Fassungen, geänderte Paragraphen in `abdeckung`-Gesetzen und neue/geänderte Höchstgerichts-
    Rechtsprechung.
 2. `python3 tools/ris.py aenderungen --tage 30 --pakete` (bzw. `--seit <stand>` und ggf. `--teil alle`
