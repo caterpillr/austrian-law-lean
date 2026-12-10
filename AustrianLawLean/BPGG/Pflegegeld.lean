@@ -84,8 +84,10 @@ Wortlaut der Verordnung und in der Anmerkung zu § 5 Abs 1; **für 2027 gibt es 
 ## Nicht modelliert
 
 * Der Personenkreis (§ 3 BPGG: Bezieher von Pensionen u. a.) und der gewöhnliche Aufenthalt.
-* Die Einstufungsverordnung (Richtwerte für Betreuung und Hilfe, Hilfsverrichtungen bis 50 Stunden), der
-  Erschwerniszuschlag für Kinder (§ 4 Abs 3 und 4) und für Demenz (§ 4 Abs 5 und 6).
+* Die Richtwerte der Einstufungsverordnung für die Betreuung. Die Hilfe (§ 2 EinstV), den
+  Erschwerniszuschlag für Kinder (§ 4 Abs 3 und 4) und ab 15 (§ 4 Abs 5 und 6) und die Mindesteinstufung
+  (§ 4a) rechnet `AustrianLawLean.BPGG.Einstufung`, die jährliche Anpassung der Beträge (§ 5 Abs 2)
+  `AustrianLawLean.BPGG.Anpassung`.
 * Anrechnung anderer Leistungen (§ 7), Ruhen, Entziehung, Beginn und Ende (§ 9 Abs 1 bis 4), das
   Verfahren und die Entscheidungsträger. Das Taschengeld bei Heimaufenthalt (§ 13 BPGG).
 * Die Landespflegegeldgesetze.
