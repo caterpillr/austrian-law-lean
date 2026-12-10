@@ -35714,6 +35714,9 @@
       "dokumentnummer": "NOR40280179",
       "dateien": [
         "AustrianLawLean/LFG/Gebiete.lean"
+      ],
+      "historisch": [
+        "NOR12157754"
       ]
     },
     {
