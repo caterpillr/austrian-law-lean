@@ -43065,6 +43065,28 @@
       ]
     },
     {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40257708",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 1 letzter Satz (66 Jahresstunden, Issue #269)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40274458",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 3a letzter Satz (66 Jahresstunden, Issue #269)"
+    },
+    {
       "kurz": "B-VG",
       "gesetzesnummer": "10000138",
       "art": "Art",

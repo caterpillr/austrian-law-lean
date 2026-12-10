@@ -94,7 +94,9 @@ Abgefragt: `ris.py judikatur "LDG 1984 §43" --gericht Vwgh --text` (91 Treffer,
 * „Bei Lehrern für einzelne Unterrichtsgegenstände gilt abweichend von Z 1 und 2 jeweils ausschließlich das in Z 1 und 2 genannte Höchstausmaß von 792 bzw. 660 Jahresstunden“: Das Modell nimmt wörtlich 792 für Z 1 (auch an Mittelschulen, an denen das Höchstausmaß sonst 756 ist);
   der Wortlaut nennt kein anderes Höchstausmaß. **Lesart.**
 * Abs 3 Z 2 („für die Erfüllung der Aufgaben eines Klassenvorstandes und für die Klassenführung 66 Jahresstunden“) nennt keine Bedingung; das Modell rechnet die 66 Stunden wörtlich für jede Landeslehrperson in `festeSonstige`
-  (Summe 201), auch wenn sie weder Klassenvorstand ist noch eine Klasse führt. Ob die 66 Stunden dann entfallen (Summe 135), ist nicht entschieden; `pruefeEinteilung` meldet ein Unterschreiten der 201 Stunden deshalb als `sonstigeReichenNicht`. **Lesart, Issue-Kandidat.**
+  (Summe 201), auch wenn sie weder Klassenvorstand ist noch eine Klasse führt. Ob die 66 Stunden dann entfallen (Summe 135), ist nicht entschieden; `pruefeEinteilung` meldet ein Unterschreiten der 201 Stunden deshalb als `sonstigeReichenNicht`. **Lesart, Issue #269.**
+  Issue #269, teilweise (Stand 10. 12. 2026): Die Materialien sprechen für die Bindung an die Funktion, entscheiden aber nicht: ErläutRV 499 dB XXI. GP (Regierungsvorlage zu BGBl. I Nr. 47/2001, der Novelle, die § 43 LDG mit der Jahresnorm neu gefasst hat; https://www.parlament.gv.at/dokument/XXI/I/499/fname_089399.pdf), zu Art. 8 Z 8 (§ 43 LDG 1984): „Weitere 66 Jahresstunden werden in Abs. 3 Z 2 (gegebenenfalls) für Klassenvorstandstätigkeiten bzw. für die Klassenführung an Volksschulen gesetzlich vorgegeben.“ Dasselbe Wort steht zu Art. 8 Z 14 (§ 47 Abs. 3a): „jedenfalls die vollen 66 Jahresstunden für eine (gegebenenfalls vorgesehene) Übernahme der Funktion eines Klassenvorstandes bzw. der Klassenführung“. Der Gesetzestext selbst knüpft die 66 Stunden an die Aufgabe: § 47 Abs 3a (NOR40274458) „Dies gilt jedoch nicht für die 66 Jahresstunden, die in § 43 Abs. 3 Z 2 für die Erfüllung der Aufgaben eines Klassenvorstandes oder für die Klassenführung festgelegt sind.“ (ebenso § 15 Abs 1, NOR40257708). Die Texte sagen nicht, ob die 66 Stunden bei einer Lehrperson ohne diese Aufgabe in der Diensteinteilung entfallen oder anders vorzusehen sind; Materialien allein entscheiden das nicht. Der Ministerialentwurf (146/ME XXI. GP, Jänner 2001) hatte denselben Wortlaut. Das Modell bleibt bei der wörtlichen Lesart (201); die andere Lesart (135) zeigt das Beispiel `lesarten_66_stunden`.
+  Abgefragt (Issue #269, Stand 10. 12. 2026), ohne Treffer zur Frage: Vwgh mit den Suchworten „Klassenvorstand Jahresnorm Landeslehrer“ (0 Treffer), Lvwg (2 Treffer, nicht einschlägig); Parallelnormen: Bundeslehrer rechnen in Werteinheiten (BLVG), kein Gegenstück zu den 66 Stunden; Landeslehrer-Dienstrechtsgesetz § 43 in den Fassungen 2002 und 2008 gelesen (Abs 3 Z 2 mit gleichem Wortlaut, nur Z 3 mit zehn statt 20 Stunden).
 * Z 2 ist fünf Sechstel von Z 1 (ganzzahlig abgerundet; für die Werte 720, 756 und 792 exakt, `vorbereitung_exakt`). Die Aliquotierung bei nicht ganzjähriger Verwendung (Abs 1) rechnet das Modul nicht (Rundung nicht geregelt).
 * Ob die Unterschreitung nach Abs 2a bei einer Landeslehrperson, die schon im Vorjahr unterstützt hat, neu zu entscheiden ist, regelt der Text nicht; das Modul prüft nur die Voraussetzungen (Fassung, Klassenzahl, höchstens zwei Personen, Ressourcen).
 * Die Grenzen von höchstens zwei, fünf und zehn Jahren (§ 44 Abs 4) und von insgesamt mehr als zehn Jahren (§ 45 Abs 3) rechnen in vollen Monaten (24, 60, 120; bei § 45 Abs 3: mehr als 120).
@@ -304,6 +306,14 @@ example :
     pruefeEinteilung { e with unterricht := 1100 } = .ueberschreitungUnzulaessig 240 ∧
     pruefeEinteilung { e with unterricht := 1100, zwingend := true } = .ueberschreitungZwingend 240 ∧
     pruefeEinteilung { e with unterricht := 792, jahresnorm := 1500 } = .sonstigeReichenNicht 153 := by
+  decide
+
+/-- Issue #269 (Beispiel, beide Lesarten): Fachlehrerin mit 792 Jahresstunden Unterricht (Z 2: 660), Jahresnorm 1 600, nicht Klassenvorstand. Für Z 3 bleiben 148 Stunden. Wörtliche Lesart (Modell): 201 feste Stunden, es fehlen 53.
+    Lesart ohne die 66 Stunden: 100 + 20 + 15 = 135 feste Stunden, 148 reichen (ungeprüft, nicht Modell). Mit Jahresnorm 1 776 reichen beide Lesarten (Rest 324). -/
+theorem lesarten_66_stunden :
+    festeSonstige = 201 ∧ 100 + 20 + 15 = 135 ∧ sonstige 1600 792 = 148 ∧
+    pruefeEinteilung ⟨.mitAbs2a, .einzelneGegenstaende, 1600, 792, false, 20, 0, false, false⟩ = .sonstigeReichenNicht 53 ∧
+    pruefeEinteilung ⟨.mitAbs2a, .einzelneGegenstaende, 1776, 792, false, 20, 0, false, false⟩ = .imRahmen 660 324 123 := by
   decide
 
 /-- Befund (zwei Fassungen): Dieselbe Diensteinteilung (Volksschule, 700 Jahresstunden Unterricht, Jahresnorm 1 776, 14 Klassen, eine unterstützte Person, Ressourcen vorhanden, kein besonderer Fall) ist in der
