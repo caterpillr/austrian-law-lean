@@ -33,7 +33,8 @@ open EPG.Aufloesung in
     auflösen. Kann ich die Auflösung durchsetzen, ohne ihm ein Verschulden nachzuweisen?
     **Antwort:** Ja, im Modell: Ist die häusliche Gemeinschaft seit drei Jahren aufgehoben, ist dem Begehren
     „jedenfalls“ stattzugeben (§ 15 Abs 3 EPG). Bei der Ehe gilt das erst nach sechs Jahren; dazwischen gibt es dort
-    die Abweisung bei erwarteter Wiederherstellung (§ 55 EheG). Vor Ablauf von drei Jahren gibt Abs 3 kein
+    die Abweisung bei erwarteter Wiederherstellung (§ 55 EheG). Die Härteklausel des § 15 Abs 4 EPG betrifft nur
+    die Fälle des Abs 2, und die Materialien sagen, dass § 55 Abs 3 EheG nicht übernommen werden soll. Vor Ablauf von drei Jahren gibt Abs 3 kein
     Klagerecht (andere Gründe bleiben unberührt). -/
 theorem frage_drei_jahre :
     abs3 36 = .stattgeben ∧ abs3 35 = .zuFrueh ∧
