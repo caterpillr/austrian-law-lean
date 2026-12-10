@@ -46338,6 +46338,17 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12157774",
+      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -56091,6 +56102,14 @@
         "AustrianLawLean/Fragen/Betriebsrat.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §57a Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
     }
   ],
   "abdeckung": [
