@@ -449,7 +449,10 @@ def erstattbareHotelNaechteArt20 (va : Verkehrsart)
     mit geänderter Streckenführung nicht binnen 100 Minuten nach der planmäßigen Abfahrtszeit mitgeteilt
     (Abs. 3 UAbs. 2), darf er selbst Verträge mit anderen Anbietern öffentlicher Verkehrsdienste mit
     Eisenbahn, Reisebus oder Bus schließen. Gilt auf Haupt- und vernetzten Nebenbahnen außerhalb des
-    Stadtverkehrs (§ 2 Abs 2 nimmt nur Art. 18 Abs. 5 aus, nicht Abs. 3); sonst `none`. -/
+    Stadtverkehrs (§ 2 Abs 2 nimmt nur Art. 18 Abs. 5 aus, nicht Abs. 3); sonst `none`.
+    **Lesart (Grenzwert):** „nicht binnen 100 Minuten“ ist als „100 Minuten oder mehr ohne Mitteilung“
+    (`100 ≤ wartezeitMinOhneMitteilung`) gelesen; ob bei genau 100 Minuten noch „binnen“ vorliegt, ist
+    Auslegungsfrage. `wartezeitMinOhneMitteilung` zählt ab der planmäßigen Abfahrtszeit. -/
 def selbstvornahmeArt18Abs3Zulaessig (st : Streckenart) (va : Verkehrsart)
     (erwarteteAnkunftsverspaetungMin wartezeitMinOhneMitteilung : Nat) : Option Bool :=
   if !istHauptOderVernetzt st || va == .stadtverkehr then none
@@ -476,7 +479,8 @@ def echtzeitAusnahmeGilt (stichtag : Tag) (technischUndurchfuehrbar : Bool) : Bo
   technischUndurchfuehrbar && decide (stichtag ≤ tagNr 2030 6 7)
 
 /-- Befund (§§ 2 Abs 1, 3, 6 Satz 2; Definitionssatz, ausgewiesen: entfaltet die Definitionen): Im
-    Stadtverkehr entfallen Zeitfahrkarten-Entschädigungen (§ 3) und Art. 12/17 der VO, die Erstattung nach
+    Stadtverkehr entfallen Zeitfahrkarten-Entschädigungen (§ 3) und Art. 12 der VO (Durchgangsfahrkarten;
+    Art. 17 ist nicht Gegenstand dieses Satzes), die Erstattung nach
     § 9 EisbBFG gilt jedoch weiter. -/
 theorem stadtverkehr_ausnahmen (st : Streckenart) (h : istHauptOderVernetzt st = true) :
     zeitfahrkartenGelten st .stadtverkehr = false ∧

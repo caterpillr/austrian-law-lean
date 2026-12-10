@@ -174,8 +174,10 @@ theorem teil4_schlichtung_und_sck :
     sckVerbindlichMoeglich true true .fahrpreisEntschaedigung = true ∧
     sckVerbindlichMoeglich true false .fahrpreisEntschaedigung = false ∧
     sckVerbindlichMoeglich true true .sonstigerTarifverstoss = false ∧
-    ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 6 } = true ∧
-    ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 7 } = false := by
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, aufBehinderungZurueckzufuehren := .nein,
+                          dauerMonate := some 6 } = .ja ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, aufBehinderungZurueckzufuehren := .nein,
+                          dauerMonate := some 7 } = .nein := by
   decide
 
 end AustrianLawLean.Faelle.Bahnverspaetung

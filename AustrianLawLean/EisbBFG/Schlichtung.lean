@@ -230,14 +230,17 @@ Abgefragt am 10. Dezember 2026 (`ris.py judikatur` nach Norm und Suchworten):
 Die unbestimmten Rechtsbegriffe „begründeter Fall“ für die dreimonatige Antwortfrist (`BeschwerdeLage.begruendeterFallDreiMonate`,
 Voreinstellung `.offen`), „hochkomplexe Streitigkeit“ (§ 6 Abs 1 PFAG, § 14 Abs 2 AStG), Mutwilligkeit oder
 ernsthafte Beeinträchtigung des effektiven Betriebs (§ 6 Abs 2 PFAG, § 6 Abs 6 Z 1 und 5 AStG), „umgehend“
-(§ 6 Abs 4 Satz 1 PFAG) und „gehörige Fortsetzung“ (§ 6 Abs 3 PFAG, § 18 AStG) sind als `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`)
+(§ 6 Abs 4 Satz 1 PFAG), „gehörige Fortsetzung“ (§ 6 Abs 3 PFAG, § 18 AStG) sowie in § 19 EisbBFG der
+Tatbestand nach Abs 1 Z 1 bis 4 (u. a. unzumutbare Belästigung) und das auf eine Behinderung zurückzuführende
+Verhalten (`AusschlussLage.grundZ1BisZ4`, `AusschlussLage.aufBehinderungZurueckzufuehren`; Ergebnis von
+`ausschlussZulaessig` ebenfalls `Wertung`) sind als `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`)
 modelliert. `ApfZulassung`, `ApfAblehnungsgrund` und `HemmungsErgebnis` tragen dafür eigene Offen-Ausgänge
 (`.begruendeterFallOffen`, `.mutwilligOderBeeintraechtigungOffen`, `.fortsetzungOffen`); `apfBehandlungFristgerecht`
 und `pfagAblehnungMitteilungFristgerecht` liefern unmittelbar eine `Wertung` nach Kleene-Logik.
 
 **Annahmen:** (1) Die Monatsfristen des § 78a Abs 4 EisbG werden als volle Monate (`wartezeitMonate`)
 angegeben; für die Jahresfrist des § 6 Abs 2 PFAG und die Verjährungshemmung des § 6 Abs 3 PFAG / § 18 AStG
-wird tagesgenau über `AVG.Fristen` (`Datum`, `Tag`, `plusJahre`) gerechnet. (2) Unzumutbare Belästigung,
+wird tagesgenau über `AVG.Fristen` (`Datum`, `Tag`, `plusJahre`) gerechnet. (2) Unzumutbare Belästigung (Abs 1 Z 1 bis 4),
 schwerwiegender Verstoß, begründeter Fall (3 Monate), Hochkomplexität (§ 6 Abs 1 PFAG), Mutwilligkeit
 (§ 6 Abs 2 PFAG), „umgehend“ (§ 6 Abs 4 Satz 1 PFAG) und „gehörige Fortsetzung“ (§ 6 Abs 3 PFAG / § 18 AStG)
 sind Parameter (Wertungen als `Grundlagen.Wertung.Wertung`, siehe Abschnitt „Wertungen“). (3) **Lesarten zu
@@ -265,6 +268,13 @@ Kalendersonderregeln wie § 903 ABGB; Anfangshemmung siehe „Nicht modelliert�
 
 * Die Anfangshemmung der Verjährung und sonstiger Fristen nach § 6 Abs 3 PFAG und § 18 AStG (das Modell
   bildet nur die Fortlaufshemmung ab) sowie Kalendersonderregeln (etwa § 903 ABGB).
+* § 19 Abs 1 Satz 2 EisbBFG (kein Anspruch auf Erstattung oder Entschädigung bei rechtmäßigem Ausschluss)
+  und die Rechtsfolgen eines unzulässigen Ausschlusses; `ausschlussZulaessig` beantwortet nur die Zulässigkeit
+  (als `Wertung`, `.offen` = nicht entschieden).
+* Der Umfang der Verbindlicherklärung („nur in deren Umfang“, § 78a Abs 6 EisbG; Beleg BVwG W187 2285881-1
+  Pkt. 3.2.4 zur Vorgängerfassung): `sckVerbindlichMoeglich` beantwortet nur, ob eine Verbindlicherklärung
+  möglich ist, nicht deren Reichweite, und bildet auch „wegen eines behaupteten Verstoßes“ (Abs 6 Satz 2)
+  nicht ab.
 * Die Kollisionsregel des § 2 AStG (Vorrang des AStG gegenüber sektorspezifischen Umsetzungsbestimmungen,
   hier nur zitiert) sowie die Abgrenzung der Verbraucher- und Inlandsunternehmensgrenze des § 1 Abs 1 AStG
   (und § 1 PFAG) gegenüber der sektorspezifischen apf-Zuständigkeit und dem Verhältnis zwischen „umgehend“
@@ -291,14 +301,17 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 19 EisbBFG: Beförderungsausschluss und Behindertenklausel-Lesarten -/
 
-/-- Prüfung eines Beförderungsausschlusses nach § 19 Abs 1 und 2 EisbBFG. -/
+/-- Prüfung eines Beförderungsausschlusses nach § 19 Abs 1 und 2 EisbBFG. Die Wertungsfragen
+    (`grundZ1BisZ4`, `aufBehinderungZurueckzufuehren`) sind `Grundlagen.Wertung.Wertung` ohne Voreinstellung
+    zugunsten eines Ausgangs; Tatsachen (Straferkenntnis, Dauer) sind `Bool` bzw. `Option Nat`. -/
 structure AusschlussLage where
-  /-- Liegt ein Tatbestand nach § 19 Abs 1 Z 1 bis 4 vor? -/
-  grundZ1BisZ4 : Bool
-  /-- Handelt es sich bloß um ein auf eine Behinderung zurückzuführendes Verhalten (Abs 1 Halbsatz 2)? -/
-  aufBehinderungZurueckzufuehren : Bool := false
+  /-- Liegt ein Tatbestand nach § 19 Abs 1 Z 1 bis 4 vor (u. a. unzumutbare Belästigung; Wertung)? -/
+  grundZ1BisZ4 : Wertung
+  /-- Handelt es sich bloß um ein auf eine Behinderung zurückzuführendes Verhalten (Abs 1 Halbsatz 2;
+      Wertung)? Ohne Angabe bleibt die Frage `.offen`. -/
+  aufBehinderungZurueckzufuehren : Wertung := .offen
   /-- Liegt ein rechtskräftiges Straferkenntnis wegen schwerwiegender oder wiederholter Verstöße gegen die
-      Ordnung oder Sicherheit vor (§ 19 Abs 2)? -/
+      Ordnung oder Sicherheit vor (§ 19 Abs 2; Tatsache)? -/
   rechtskraeftigesStraferkenntnis : Bool := false
   /-- Vorgesehene Ausschlussdauer in Monaten (`none` = dauerhaft). -/
   dauerMonate : Option Nat
@@ -314,63 +327,74 @@ inductive BehindertenklauselLesart where
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 und 2 EisbBFG mit ausdrücklicher Lesart (`BehindertenklauselLesart`): Ist der Ausschluss
-    zulässig? Abs 2 verlangt nur das rechtskräftige Straferkenntnis (dann befristet oder dauerhaft), nicht
-    zusätzlich einen Tatbestand nach Abs 1 Z 1 bis 4. Abs 1 gilt ohne Straferkenntnis: Tatbestand Z 1 bis 4,
-    höchstens sechs Monate, nicht wegen eines auf die Behinderung zurückzuführenden Verhaltens. -/
-def ausschlussZulaessigNach (l : BehindertenklauselLesart) (a : AusschlussLage) : Bool :=
+    zulässig (`Wertung`)? Abs 2 verlangt nur das rechtskräftige Straferkenntnis (dann befristet oder
+    dauerhaft), nicht zusätzlich einen Tatbestand nach Abs 1 Z 1 bis 4. Abs 1 gilt ohne Straferkenntnis:
+    Tatbestand Z 1 bis 4, höchstens sechs Monate, nicht wegen eines auf die Behinderung zurückzuführenden
+    Verhaltens. `.offen` bedeutet: nach den angegebenen Wertungen ist die Zulässigkeit nicht entschieden
+    (nicht „zulässig“ und nicht „unzulässig“). Dass ein rechtmäßiger Ausschluss keinen Anspruch auf
+    Erstattung oder Entschädigung auslöst (§ 19 Abs 1 Satz 2), ist nicht modelliert. -/
+def ausschlussZulaessigNach (l : BehindertenklauselLesart) (a : AusschlussLage) : Wertung :=
   let abs2Erlaubt := match l with
-    | .nurAbs1 => a.rechtskraeftigesStraferkenntnis
-    | .abs1UndAbs2 => a.rechtskraeftigesStraferkenntnis && !a.aufBehinderungZurueckzufuehren
+    | .nurAbs1 => Wertung.ofBool a.rechtskraeftigesStraferkenntnis
+    | .abs1UndAbs2 =>
+        Wertung.und (Wertung.ofBool a.rechtskraeftigesStraferkenntnis) (Wertung.nicht a.aufBehinderungZurueckzufuehren)
   let abs1Erlaubt :=
-    a.grundZ1BisZ4 && !a.aufBehinderungZurueckzufuehren &&
+    Wertung.und (Wertung.und a.grundZ1BisZ4 (Wertung.nicht a.aufBehinderungZurueckzufuehren))
       (match a.dauerMonate with
-       | none => false
-       | some m => decide (m ≤ 6))
-  abs2Erlaubt || abs1Erlaubt
+       | none => .nein
+       | some m => Wertung.ofBool (decide (m ≤ 6)))
+  Wertung.oder abs2Erlaubt abs1Erlaubt
 
 /-- § 19 Abs 1 und 2 EisbBFG in der engen Wortlautlesart (`BehindertenklauselLesart.nurAbs1`). Siehe
     `ausschlussZulaessigNach` für die Gegenlesart (`BehindertenklauselLesart.abs1UndAbs2`). -/
-def ausschlussZulaessig (a : AusschlussLage) : Bool :=
+def ausschlussZulaessig (a : AusschlussLage) : Wertung :=
   ausschlussZulaessigNach .nurAbs1 a
 
 /-- Befund (§ 19 Abs 1 Halbsatz 2; Definitionssatz, ausgewiesen): Ohne rechtskräftiges Straferkenntnis darf ein
-    auf die Behinderung zurückzuführendes Verhalten nicht zum Ausschluss führen. -/
+    nachweislich auf die Behinderung zurückzuführendes Verhalten (`.ja`) nicht zum Ausschluss führen. -/
 theorem behinderung_sperrt_ausschluss (a : AusschlussLage)
-    (h : a.aufBehinderungZurueckzufuehren = true) (h2 : a.rechtskraeftigesStraferkenntnis = false) :
-    ausschlussZulaessig a = false := by
-  simp [ausschlussZulaessig, ausschlussZulaessigNach, h, h2]
+    (h : a.aufBehinderungZurueckzufuehren = .ja) (h2 : a.rechtskraeftigesStraferkenntnis = false) :
+    ausschlussZulaessig a = .nein := by
+  unfold ausschlussZulaessig ausschlussZulaessigNach
+  rw [h, h2]
+  cases a.grundZ1BisZ4 <;> cases a.dauerMonate <;> simp [Wertung.ofBool, Wertung.und, Wertung.oder, Wertung.nicht]
 
 /-- Befund (§ 19 Abs 1 EisbBFG; Definitionssatz, ausgewiesen): Ohne rechtskräftiges Straferkenntnis stimmen
     beide Lesarten der Behindertenklausel für alle Fälle überein. -/
 theorem behindertenklausel_ohne_straferkenntnis_einig (a : AusschlussLage)
     (h : a.rechtskraeftigesStraferkenntnis = false) :
     ausschlussZulaessigNach .nurAbs1 a = ausschlussZulaessigNach .abs1UndAbs2 a := by
-  simp [ausschlussZulaessigNach, h]
+  simp [ausschlussZulaessigNach, h, Wertung.ofBool, Wertung.und, Wertung.oder]
 
 /-- Befund (§ 19 Abs 1 vs. Abs 2 EisbBFG, Lesartenvergleich): Liegt ein rechtskräftiges Straferkenntnis vor,
-    beruht das Verhalten aber auf einer Behinderung, trennen sich die Lesarten (`nurAbs1` = `true`,
-    `abs1UndAbs2` = `false`). -/
+    beruht das Verhalten aber nachweislich auf einer Behinderung, trennen sich die Lesarten (`nurAbs1` =
+    `.ja`, `abs1UndAbs2` = `.nein`). -/
 theorem behindertenklausel_lesarten_divergenz :
     ausschlussZulaessigNach .nurAbs1
-      { grundZ1BisZ4 := false, aufBehinderungZurueckzufuehren := true,
-        rechtskraeftigesStraferkenntnis := true, dauerMonate := some 12 } = true ∧
+      { grundZ1BisZ4 := .nein, aufBehinderungZurueckzufuehren := .ja,
+        rechtskraeftigesStraferkenntnis := true, dauerMonate := some 12 } = .ja ∧
     ausschlussZulaessigNach .abs1UndAbs2
-      { grundZ1BisZ4 := false, aufBehinderungZurueckzufuehren := true,
-        rechtskraeftigesStraferkenntnis := true, dauerMonate := some 12 } = false := by
+      { grundZ1BisZ4 := .nein, aufBehinderungZurueckzufuehren := .ja,
+        rechtskraeftigesStraferkenntnis := true, dauerMonate := some 12 } = .nein := by
   decide
 
-/-- Befund (§ 19 Abs 1 vs. Abs 2): Beidseitige Grenze bei 6 Monaten ohne Straferkenntnis: 6 Monate
-    zulässig, 7 Monate (oder dauerhaft) ohne Straferkenntnis unzulässig; mit Straferkenntnis dauerhaft
-    zulässig, auch ohne Tatbestand nach Abs 1 Z 1 bis 4. -/
+/-- Befund (§ 19 Abs 1 vs. Abs 2): Beidseitige Grenze bei 6 Monaten ohne Straferkenntnis, soweit die
+    Wertungen entschieden sind (Tatbestand `.ja`, keine Behinderung `.nein`): 6 Monate zulässig, 7 Monate
+    (oder dauerhaft) unzulässig; mit Straferkenntnis dauerhaft zulässig, auch ohne Tatbestand nach Abs 1
+    Z 1 bis 4. Bleibt die Behinderungsfrage offen, ist auch das Ergebnis `.offen` und nicht „zulässig“. -/
 theorem ausschluss_dauer_grenze :
-    ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 6 } = true ∧
-    ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := some 7 } = false ∧
-    ausschlussZulaessig { grundZ1BisZ4 := true, dauerMonate := none } = false ∧
-    ausschlussZulaessig { grundZ1BisZ4 := true, rechtskraeftigesStraferkenntnis := true,
-                          dauerMonate := none } = true ∧
-    ausschlussZulaessig { grundZ1BisZ4 := false, rechtskraeftigesStraferkenntnis := true,
-                          dauerMonate := none } = true ∧
-    ausschlussZulaessig { grundZ1BisZ4 := false, dauerMonate := some 1 } = false := by
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, aufBehinderungZurueckzufuehren := .nein,
+                          dauerMonate := some 6 } = .ja ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, aufBehinderungZurueckzufuehren := .nein,
+                          dauerMonate := some 7 } = .nein ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, aufBehinderungZurueckzufuehren := .nein,
+                          dauerMonate := none } = .nein ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, rechtskraeftigesStraferkenntnis := true,
+                          dauerMonate := none } = .ja ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .nein, rechtskraeftigesStraferkenntnis := true,
+                          dauerMonate := none } = .ja ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .nein, dauerMonate := some 1 } = .nein ∧
+    ausschlussZulaessig { grundZ1BisZ4 := .ja, dauerMonate := some 6 } = .offen := by
   decide
 
 /-! ## § 20 Abs 7–8 EisbBFG, Art. 28 Abs. 2 VO (EU) 2021/782, § 78a EisbG und § 5 / § 8a PFAG -/

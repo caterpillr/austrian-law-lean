@@ -151,7 +151,8 @@ Abgefragt am 10. Dezember 2026 (`ris.py judikatur` nach Norm und Suchworten):
     freiwilliger Anpassung auf 92,00 % eingestellt. In Pkt. IV.1.1 stellt das BVwG klar, dass im reinen
     Fernverkehr keine gesetzliche Quote nach § 4 Abs 1 Z 3 gilt, hält aber die behördliche Ermessensausübung
     der SCK nach § 4 Abs 1 Z 2 (unter Berücksichtigung von Verspätungsschwelle 5 Min. 29 Sek., Abstand zum
-    Ist-Wert und fehlender ausländischer Verspätungsursachen) für nachvollziehbar. Anders als nach der
+    Ist-Wert und fehlender ausländischer Verspätungsursachen) für nachvollziehbar (obiter: nach der tragenden
+    Einstellung mangels fortdauernder Beschwer: „Selbst wenn man … davon ausginge“). Anders als nach der
     früheren Rechtslage (VwGH 23. 10. 2013, 2013/03/0105) erlaube § 78b Abs 2 letzter Satz EisbG idF
     BGBl. I Nr. 40/2013 nunmehr den Auftrag eines Mindestprozentsatzes zur Herstellung des rechtmäßigen
     Zustands.
@@ -254,7 +255,7 @@ ab, da die Verordnung keine Cent-Rundungsregel vorschreibt (ausdrückliche Annah
 3 333 Cent im Modell 1 666 Cent statt 1 666,5 Cent; geprüft in `art19_entschaedigung_fernverkehr_vs_regional`).
 (5) **Verfehlte Monate, Ausfallberücksichtigung (Lesart) und Angemessenheit:** `verfehlteMonate` und
 `modalitaetenAngemessenNachZ2` sind Eingaben (unbestimmter Rechtsbegriff bzw. behördliches Ermessen der SCK,
-in BVwG W158 2234338-1 Pkt. IV.1.1 als nachvollziehbar beurteilt). Dass `puenktlichkeitPruefen` fehlende
+in BVwG W158 2234338-1 Pkt. IV.1.1 obiter als nachvollziehbar beurteilt). Dass `puenktlichkeitPruefen` fehlende
 Ausfallberücksichtigung (`ausfaelleBeruecksichtigt = false`) eigenständig als Verstoß gegen § 4 Abs 1 Z 2
 wertet, ist eine **Lesart** nach dem in BVwG W271 2144103-1 wiedergegebenen Prüfkriterium der SCK (im
 Gesetzeswortlaut sind Zugausfälle in § 4 Abs 1 Z 2–3 nicht ausdrücklich genannt, und W271 wies mangels
@@ -334,7 +335,11 @@ inductive BefreiungsgrundArt19 where
     Sorgfalt“ unvermeidbar und unabwendbar); bei Buchst. b (Verschulden des Fahrgasts) gilt keine
     Sorgfaltsklausel (`.ja` auch bei `.offen`); Streiks des Personals des Eisenbahnunternehmens sowie
     Handlungen oder Unterlassungen anderer Unternehmen auf derselben Infrastruktur und der Infrastruktur- und
-    Bahnhofsbetreiber befreien nach UAbs 2 nie (`.nein` auch bei `.offen`). -/
+    Bahnhofsbetreiber befreien nach UAbs 2 nie (`.nein` auch bei `.offen`). **Lesart:** Der Wortlaut von
+    UAbs 2 nimmt diese Fälle nur von der „Ausnahme nach Unterabsatz 1 Buchstabe c“ aus; dass sie auch nicht
+    über Buchst. a (außergewöhnliche Umstände) befreien, folgt aus dem Erwägungsgrund 37 („sollten sich nicht
+    auf die Haftung für Verspätungen auswirken“) und ist hier als Zuordnung nach Ursache modelliert. Die
+    Beweislast („nachweisen können“) liegt beim Eisenbahnunternehmen und ist nicht Teil des Modells. -/
 def art19Befreit (g : BefreiungsgrundArt19) (sorgfaltUnvermeidbar : Wertung) : Wertung :=
   match g with
   | .aussergewoehnlicheUmstaende => sorgfaltUnvermeidbar
@@ -366,7 +371,8 @@ theorem hoehere_gewalt_alt_vs_neu_2021_782 :
 
 /-- Befund (Art 19 Abs 10 UAbs 1 und 2 VO (EU) 2021/782; Definitionssatz, ausgewiesen): Streiks des eigenen
     Personals und Handlungen oder Unterlassungen von Infrastruktur- bzw. Bahnhofsbetreibern oder anderen EVU
-    auf derselben Infrastruktur befreien selbst bei offener Sorgfaltswertung nie (`Wertung.nein`);
+    auf derselben Infrastruktur befreien selbst bei offener Sorgfaltswertung nie (`Wertung.nein`; Wortlaut
+    UAbs 2 nur für Buchst. c, darüber hinaus Erwägungsgrund 37, siehe `art19Befreit`);
     Fahrgastverschulden befreit ohne Sorgfaltsklausel immer (`Wertung.ja`), Drittverhalten bei angenommener
     Unvermeidbarkeit trotz gebotener Sorgfalt (`.ja`). -/
 theorem streik_eigenes_personal_nicht_befreit :
@@ -516,7 +522,9 @@ structure Zeitkarte where
   deriving DecidableEq, Repr
 
 /-- §§ 4 Abs 1 Z 5, Abs 5 und § 5 EisbBFG: Gesetzlicher Mindestbetrag der Entschädigung je verfehltem Monat
-    (10 % des auf den Monat entfallenden Bahnanteils, auf 50 Cent gerundet; Annahmen 3 und 4). -/
+    (10 % des auf den Monat entfallenden Bahnanteils, auf 50 Cent gerundet; Annahmen 3 und 4). `0` heißt hier
+    auch „nicht erfasst“ (Laufzeit 0 oder Karte außerhalb des Anwendungsbereichs nach § 3), nicht „kein
+    Anspruch“: in diesen Fällen trifft das Modell keine Aussage über den Anspruch. -/
 def monatsEntschaedigungCent (z : Zeitkarte) : Nat :=
   if z.laufzeitMonate = 0 || !z.anwendbarNachParagraph3 then 0
   else
@@ -556,7 +564,8 @@ def zeitkartenEntschaedigungNach (l : BagatellLesart) (z : Zeitkarte)
 
 /-- §§ 4, 5 EisbBFG: Mindestbetrag der Gesamtentschädigung und Art der Auszahlung nach der
     Gesamtbetrags-Lesart (`BagatellLesart.gesamtbetragProKarte`); `0` bei Anwendung der Bagatellgrenze heißt
-    „Auszahlung ausgeschlossen“, nicht „kein Anspruch“. -/
+    „Auszahlung ausgeschlossen“, nicht „kein Anspruch“; ebenso heißt `0` bei `anwendbarNachParagraph3 = false`
+    oder Laufzeit 0 „nicht erfasst“ (siehe `monatsEntschaedigungCent`). -/
 def zeitkartenEntschaedigung (z : Zeitkarte) (bagatellGrenzeAngewandt : Bool) : Bool × Nat :=
   zeitkartenEntschaedigungNach .gesamtbetragProKarte z bagatellGrenzeAngewandt
 
@@ -688,7 +697,9 @@ theorem puenktlichkeit_modalitaeten_spannung :
 /-- Befund (Fernverkehr, § 4 Abs 1 Z 2 EisbBFG iVm Art 19 Abs 2 VO (EU) 2021/782; Prüfkriterium der SCK,
     wiedergegeben in BVwG W158 2234338-1, Pkt. IV.1.1): Im Fernverkehr gilt keine starre 95-%-Zahl
     (`puenktlichkeitZulaessig = none`), sondern die behördliche Angemessenheitsprüfung nach § 4 Abs 1 Z 2
-    (Anlassfall SCK-19-033: 90 % unangemessen `.nein`, 92 % angemessen `.ja`, ohne Entscheidung `.offen`);
+    (Anlassfall W158 2234338-1: der Bescheid erklärte 90,01 % für unwirksam und trug 92,00 % auf; das BVwG
+    stellte ein und beurteilte das Ermessen nur obiter als nachvollziehbar; die Beispiele 90 % `.nein` und
+    92 % `.ja` sind Eingaben der Wertung, keine Entscheidung; ohne Angabe `.offen`);
     im Stadtverkehr greift unabhängig von der Wertung § 3 Satz 2 (`.nichtAnwendbarStadtverkehr`). -/
 theorem puenktlichkeit_fernverkehr_einzelfall :
     puenktlichkeitZulaessig .fernverkehr 90 = none ∧

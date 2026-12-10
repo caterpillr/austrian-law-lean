@@ -64,10 +64,10 @@ open AustrianLawLean.EisbBFG.Entschaedigung in
     der 4-Euro-Bagatellgrenze durch das Unternehmen), und in einem Monat wird der bekanntgegebene
     Pünktlichkeitsgrad verfehlt. Muss das Eisenbahnunternehmen die Entschädigung von sich aus unaufgefordert
     auszahlen? **Antwort:** Nein. Die unaufgeforderte Auszahlung am Laufzeitende gilt nach § 4 Abs 1 Z 3 und
-    Abs 5 EisbBFG erst für Zeitfahrkarten ab sechs Monaten Geltungsdauer (hier 200 Cent unaufgefordert); für
+    Abs 5 EisbBFG erst für Zeitfahrkarten ab sechs Monaten Geltungsdauer (bei der Sechsmonatskarte hier 200 Cent unaufgefordert); für
     Zeitfahrkarten von ein bis fünf Monaten ordnet § 5 EisbBFG ausdrücklich eine Geltendmachung durch den
     Fahrgast erst nach Ende der Geltungsdauer an und verweist sinngemäß auf die 4-Euro-Ausschlussgrenze des
-    § 9 Abs 3 Satz 2 (hier 200 Cent < 400 Cent → Auszahlung 0 Cent bei angewandter Grenze;
+    § 9 Abs 3 Satz 2 (bei der Fünfmonatskarte 200 Cent < 400 Cent → Auszahlung 0 Cent bei angewandter Grenze;
     `EisbBFG.Entschaedigung.zeitkarte_schwellen_grenze`). -/
 theorem frage_fuenfmonatskarte_unaufgefordert :
     (zeitkartenEntschaedigung ⟨5, 10000, 1, true⟩ true).1 = false ∧
@@ -90,7 +90,10 @@ open AustrianLawLean.EisbBFG.Schlichtung in
     `EisbBFG.Schlichtung.apf_antwortfrist_grenze`). Im Beispiel wird nach einem Monat Wartezeit ohne Antwort
     kein begründeter Fall für drei Monate angenommen (Wertung `begruendeterFallDreiMonate := .nein`, sonst
     `.begruendeterFallOffen`). Wie die Befassung zu erfolgen hat (schriftlich oder mündlich), sagt § 78a Abs 4
-    nicht; hier fehlt sie ganz. -/
+    nicht; hier fehlt sie ganz. Dass die Dreimonatsfrist des Art 28 Abs 2 die apf-Zulassung sperrt, ist eine
+    **Lesart** (§ 20 Abs 8 EisbBFG und Art 28 Abs 2 nennen keine Rechtsfolge der Versäumung;
+    `EisbBFG.Schlichtung.BeschwerdefristLesart`); für diesen Fall ohne Bedeutung, weil das Unternehmen gar
+    nicht befasst wurde. -/
 theorem frage_apf_direktbeschwerde :
     apfZulassung { binnenDreiMonatenEingebracht := true, unternehmenVorbefasst := false }
       = .erstUnternehmenBefassen ∧
@@ -118,7 +121,8 @@ open AustrianLawLean.EisbBFG.Entschaedigung in
     Abs 10 Buchst. a zwar bei nachgewiesenen außergewöhnlichen Umständen wie großen Naturkatastrophen, sofern
     sie trotz gebotener Sorgfalt unvermeidbar waren (Wertung `sorgfaltUnvermeidbar := .ja`; bei `.offen`
     ergibt sich `.befreiungSorgfaltOffen`), Streiks des Personals des Eisenbahnunternehmens fallen aber nach
-    Art 19 Abs 10 UAbs 2 selbst bei offener Sorgfaltswertung nie unter die Befreiung
+    Art 19 Abs 10 UAbs 2 (für Buchst. c; für Buchst. a ergibt sich das aus Erwägungsgrund 37, eine Lesart)
+    selbst bei offener Sorgfaltswertung nie unter die Befreiung
     (`EisbBFG.Entschaedigung.hoehere_gewalt_alt_vs_neu_2021_782`,
     `EisbBFG.Entschaedigung.streik_eigenes_personal_nicht_befreit`,
     `EisbBFG.Entschaedigung.art19_entschaedigung_fernverkehr_vs_regional`). -/
