@@ -39,6 +39,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §82" --gericht Vfgh` und `"G
 ## Nicht modelliert
 
 * Die weiteren Beschlusserfordernisse des § 82 Abs 2 (Z 1a, 2a, 7 und 7a: Verfassungsmehrheit für Unionsvertrag, Informationsordnungsgesetz, Art 14 Abs 10 B-VG, Grenzänderungen) außer dem, was in `Beschlussart` steht; Wahlen (§ 82 Abs 3, § 87), Abstimmung durch Zählung, elektronische und namentliche Abstimmung (§ 66, siehe `GOGNR/Minderheitsrechte.lean`).
+* Die Beschlüsse mit Zweidrittelmehrheit der anwesenden Ausschussmitglieder (§ 41 Abs 2 und 6) und die Wahlen im Ausschuss (§ 41 Abs 10).
 * Wie die Stimmen gezählt werden, Pairing, Stimmrecht des Präsidenten (§ 68) und ob jemand wirklich anwesend ist.
 * Die Abstimmung im Bundesrat und die Ausschüsse des Bundesrates (`BVG/Bundesrat.lean`).
 
@@ -142,7 +143,8 @@ theorem anwesenheit_grenzen :
     erfuellt .anklage 92 50 42 = true ∧ erfuellt .anklage 91 50 41 = false := by
   decide
 
-/-- § 82 Abs 2 Z 1: 62 von 92 sind genau zwei Drittel; 61 zu 31 nicht. -/
+/-- § 82 Abs 2 Z 1: Bei 92 Anwesenden und 92 abgegebenen Stimmen sind zwei Drittel 61,33; 62 Ja-Stimmen (die kleinste ganze Zahl, die
+    zwei Drittel erreicht) genügen, 61 Ja- zu 31 Nein-Stimmen nicht. -/
 theorem zweidrittel_grenze :
     erfuellt .verfassung 92 62 30 = true ∧ erfuellt .verfassung 92 61 31 = false := by
   decide
@@ -225,7 +227,8 @@ inductive Lesart where
   deriving DecidableEq, Repr
 
 /-- § 41 Abs 9: Beschluss des Ausschusses nach der gewählten Lesart; der Obmann stimmt wie jedes andere Mitglied mit,
-    bei Stimmengleichheit gilt der Antrag als abgelehnt. -/
+    bei Stimmengleichheit gilt der Antrag als abgelehnt. Gilt nur, „soweit nicht ausdrücklich anderes bestimmt ist“: Die
+    Zweidrittelmehrheit der anwesenden Mitglieder in § 41 Abs 2 und 6 und die Wahlen nach Abs 10 sind nicht modelliert. -/
 def ausschussBeschluss (l : Lesart) (anwesend ja nein : Nat) : Bool :=
   decide (ja + nein ≤ anwesend) &&
     match l with

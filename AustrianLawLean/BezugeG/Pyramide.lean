@@ -18,8 +18,8 @@ Zitate:
 * **§ 21 Abs 23 BBezG:** „Die in § 2 Abs. 2 vorgesehene Anpassung des Ausgangsbetrages gemäß § 3 des Bundesverfassungsgesetzes über die Begrenzung von Bezügen öffentlicher Funktionäre, BGBl. I Nr. 64/1997, entfällt bis 31. Dezember 2026 für Bezüge der in § 3 Abs. 1 genannten Organe.“
 * **§ 21 Abs 24 BBezG:** „Die in § 2 Abs. 2 vorgesehene Anpassung des Ausgangsbetrages gemäß § 3 des Bundesverfassungsgesetzes über die Begrenzung von Bezügen öffentlicher Funktionäre, BGBl. I Nr. 64/1997, entfällt bis 31. Dezember 2027 für die Bezüge der in § 3 Abs. 1 genannten Organe. Stattdessen erfolgt die Anpassung des Ausgangsbetrags ab 1. Jänner 2027 mit dem Anpassungsfaktor 1,01.“
 * **§ 1 Abs 1 BezBegrBVG (Auszug):** „Für Funktionen in Ländern und Gemeinden werden, bezogen auf einen Ausgangsbetrag von 7 418,62 € (monatlicher Bezug eines Mitgliedes des Nationalrates), folgende monatliche Bezüge als Obergrenzen festgelegt: 1. für einen Landeshauptmann 200%, […] 10. für einen Abgeordneten zum Landtag 80%.“
-* **§ 3 Abs 1 Satz 3 und 4 BezBegrBVG:** „Bei der Rundung sind Restbeträge von weniger als 5 Cent zu vernachlässigen und Restbeträge von 5 Cent und mehr auf volle 10 Cent aufzurunden („kaufmännische Rundung“).“
-* **§ 3 Abs 2 Satz 3 und 4 BezBegrBVG:** „Der Bundesminister für Arbeit, Soziales und Konsumentenschutz hat dem Präsidenten des Rechnungshofes den für die Anpassung der Pensionen aus der gesetzlichen Sozialversicherung für das jeweils folgende Jahr geltenden Anpassungsfaktor mitzuteilen. Der niedrigere der beiden Faktoren ist der Anpassungsfaktor gemäß Abs. 1.“
+* **§ 3 Abs 1 Satz 3 BezBegrBVG:** „Bei der Rundung sind Restbeträge von weniger als 5 Cent zu vernachlässigen und Restbeträge von 5 Cent und mehr auf volle 10 Cent aufzurunden („kaufmännische Rundung“).“
+* **§ 3 Abs 2 Satz 2 und 3 BezBegrBVG:** „Der Bundesminister für Arbeit, Soziales und Konsumentenschutz hat dem Präsidenten des Rechnungshofes den für die Anpassung der Pensionen aus der gesetzlichen Sozialversicherung für das jeweils folgende Jahr geltenden Anpassungsfaktor mitzuteilen. Der niedrigere der beiden Faktoren ist der Anpassungsfaktor gemäß Abs. 1.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -33,14 +33,22 @@ Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
 * **Der Ausgangsbetrag steht zweimal im Gesetz und ist nicht der geltende Betrag:** BBezG § 2 und BezBegrBVG § 1 nennen 7 418,62 €, in
   § 2 Abs 2 verweist das BBezG für die Anpassung auf § 3 BezBegrBVG. Der Rechnungshofpräsident kundmacht jährlich den Anpassungsfaktor und die
   Beträge, gerundet auf 10 Cent; der **geltende** Ausgangsbetrag steht nicht im Gesetzestext des RIS. Das Modell nimmt den geltenden Ausgangsbetrag in Cent als Parameter (`bezug`).
+  **Die Kundmachung nennt seit 2024 drei verschiedene Ausgangsbeträge** (Kundmachung der Präsidentin des Rechnungshofes vom 3. Dezember 2025, auf rechnungshof.gv.at,
+  nicht im RIS): I für die Länder (§ 1 BezBegrBVG), II für die Organe nach § 3 Abs 1 Z 1 bis 11 BBezG und III für die Organe nach Z 12 bis 17 (darunter das Mitglied des
+  Nationalrates). Der Grund sind die Abweichungen in § 21 Abs 19 bis 21 BBezG, die für Z 1 bis 11 und Z 12 bis 17 verschieden sind. Die Kundmachung nennt für 2026 nach
+  der damals geltenden Rechtslage die angepassten Ausgangsbeträge 9 793,41 € (II) und 10 630,88 € (III); der Bundeskanzler wird mit 250% von II gerechnet (24 483,50 €), das Mitglied
+  des Nationalrates mit 100% von III (10 630,90 €). Ein einziger Parameter `ausgang` für alle Organe (so rechnet `bezug`) stimmt daher nur, wenn alle drei Beträge gleich
+  sind (wie bei den Grundbeträgen im Gesetz); für die geltenden Beträge nimmt `bezugKundmachung` den Ausgangsbetrag je Gruppe (`gruppe`, `kundmachung_beispiel`). Die
+  Beträge sind ein Beispiel aus der Kundmachung, nicht aus dem RIS; ob sie dem tatsächlich gebührenden Bezug entsprechen (Nullrunde 2026 nach § 21 Abs 23), ist hier nicht
+  geprüft.
 * **Der Betrag der Pyramide (`bezug`, `bezugskette_nr_basis`):** Das Mitglied des Nationalrates erhält 100% des Ausgangsbetrages, mit dem Grundbetrag 7 418,62 € gerundet 7 418,60 € (741 860 Cent); der Bundespräsident 280%: 20 772,136 € gerundet 20 772,10 € (`bundespraesident_betrag`).
 * **Rangfolge (`rang_bundespraesident_hoechster`, `bezug_monoton`):** Kein Organ erhält mehr als 280%, und ein höherer Hundertsatz ergibt nie einen niedrigeren Betrag. Das Landeshauptmann-Maximum von 200% des BezBegrBVG entspricht dem Bundesminister (`landesobergrenzen_unter_dem_bund`).
-* **Mehrere Ansprüche (`hoechsterBezug`, `mehrere_bezuege`):** Ein Mitglied des Nationalrates, das zugleich Präsident (210%) und Klubobmann (170%) ist, erhält nur 210%.
+* **Mehrere Ansprüche (`hoechsterBezug`, `mehrere_bezuege`):** Ein Mitglied des Nationalrates, das zugleich Präsident (210%) und Klubobmann (170%) ist, erhält nur 210%. Das Modell vergleicht die Hundertsätze; weil Z 1 bis 11 und Z 12 bis 17 verschiedene Ausgangsbeträge haben können (siehe oben), ist das nur so lange derselbe Vergleich wie der der Beträge, als der Betrag der Z 12 bis 17 nicht das 1,6-fache des Ausgangsbetrags der Z 1 bis 11 übersteigt (Lesart).
 * **Nullrunde 2026, Faktor 1,01 am 1. Jänner 2027 (`anpassungswirkung`, `nullrunde_2026`, `anpassung_2027`):** § 21 Abs 23 lässt die Anpassung bis 31. Dezember 2026 entfallen; Abs 24 lässt sie bis 31. Dezember 2027 entfallen und setzt „stattdessen“ ab 1. Jänner 2027 den Faktor 1,01. **Lesart:** Der Faktor 1,01 wirkt am 1. Jänner 2027 einmal; die nächste Anpassung wirkt am 1. Jänner 2028 und folgt dem regulären Verfahren (der niedrigere von Inflations- und Pensionsanpassungsfaktor, `regelfaktor`). Der Wortlaut („entfällt bis 31. Dezember 2027“ und „stattdessen … ab 1. Jänner 2027“) sagt das nicht ausdrücklich; wer „bis 31. Dezember 2027“ auf die Anpassung mit Wirksamkeit 1. Jänner 2028 bezieht, kommt zu einer weiteren Nullrunde. Das Modell entscheidet das nicht. Beispiel: Aus dem Grundbetrag 7 418,62 € ergibt der Faktor 1,01 gerundet 7 492,80 € für ein Mitglied des Nationalrates (illustrativ; der geltende Betrag 2026 ist ein anderer).
 * **Termine der Anpassung (`kundmachung_vor_wirksamkeit`):** Der Präsident des Rechnungshofes kundmacht den Faktor bis 5. Dezember und er wirkt am 1. Jänner des Folgejahres; die Kundmachung liegt immer vor der Wirksamkeit.
 * **Auszahlung neben Ruhebezügen (`auszahlungNachRuhebezug`, `ruhebezug_mindert_bezug`):** § 3 Abs 3 BBezG zahlt den Bezug nur in dem Ausmaß aus, um den er die Summe der Ruhebezüge übersteigt.
 
-**Annahmen und Lesarten:** (1) Der Faktor wird auf den ungerundeten Ausgangsbetrag angewandt, gerundet wird erst der Betrag der Funktion (§ 3 Abs 1 Satz 2 BezBegrBVG: „die sich hieraus für die […] genannten Funktionen ergebenden Beträge, gerundet auf 10 Cent“); ob ein bereits kundgemachter, gerundeter Ausgangsbetrag weiter angepasst wird, sagt das Gesetz nicht. (2) Faktoren stehen in Zehntausendsteln als Bruch `fz / fn`. (3) Der Bezug nach § 3 Abs 3 Satz 2 BBezG (Erhöhung bei Anwendung des BezBegrBVG) ist nicht modelliert. (4) Die Bezüge gebühren vierzehnmal (§ 1 Abs 5 BezBegrBVG für Landesfunktionen; für Bundesorgane § 5 BBezG, siehe `BezugeG/Anfall.lean`).
+**Annahmen und Lesarten:** (1) Der Faktor wird auf den ungerundeten Ausgangsbetrag angewandt, gerundet wird erst der Betrag der Funktion (§ 3 Abs 1 Satz 2 BezBegrBVG: „die sich hieraus für die […] genannten Funktionen ergebenden Beträge, gerundet auf 10 Cent“); ob ein bereits kundgemachter, gerundeter Ausgangsbetrag weiter angepasst wird, sagt das Gesetz nicht. (2) Faktoren stehen als Bruch `fz / fn`. (2a) `bezug` rechnet mit einem Ausgangsbetrag für alle Organe (so wie das Gesetz mit dem Betrag von 7 418,62 €); die geltenden Beträge sind nach Gruppen verschieden (`bezugKundmachung`). (3) Der Bezug nach § 3 Abs 3 Satz 2 BBezG (Erhöhung bei Anwendung des BezBegrBVG) ist nicht modelliert. (4) Die Bezüge gebühren vierzehnmal (§ 1 Abs 5 BezBegrBVG für Landesfunktionen; für Bundesorgane § 5 BBezG, siehe `BezugeG/Anfall.lean`).
 
 ## Nicht modelliert
 
@@ -126,6 +134,34 @@ def grundbetrag : Nat := 741862
 /-- Monatlicher Bezug in Cent: `ausgang` (geltender Ausgangsbetrag in Cent, Parameter), mit dem Anpassungsfaktor `fz / fn`
     angepasst, mal Hundertsatz, gerundet auf 10 Cent. -/
 def bezug (ausgang fz fn : Nat) (o : Organ) : Nat := rundeZehn (ausgang * fz * prozent o) (fn * 100)
+
+/-- Gruppen der Ausgangsbeträge nach der Kundmachung des Rechnungshofes: II für § 3 Abs 1 Z 1 bis 11, III für Z 12 bis 17. -/
+inductive Gruppe where
+  | zweite
+  | dritte
+  deriving DecidableEq, Repr
+
+/-- Die Gruppe des Organs: Z 1 bis 11 (zweite) oder Z 12 bis 17 (dritte). -/
+def gruppe : Organ → Gruppe
+  | .mitgliedNationalrat => .dritte
+  | .praesidentBundesrat => .dritte
+  | .stellvertreterBundesrat => .dritte
+  | .fraktionsvorsitzenderBundesrat => .dritte
+  | .mitgliedBundesrat => .dritte
+  | _ => .zweite
+
+/-- Monatlicher Bezug in Cent mit den Ausgangsbeträgen der Kundmachung: `ausII` für die Organe der Z 1 bis 11, `ausIII` für die der
+    Z 12 bis 17 (Parameter, Cent). -/
+def bezugKundmachung (ausII ausIII fz fn : Nat) (o : Organ) : Nat :=
+  bezug (match gruppe o with | .zweite => ausII | .dritte => ausIII) fz fn o
+
+/-- Beispiel aus der Kundmachung vom 3. Dezember 2025 (Rechnungshof, nicht im RIS): II = 9 793,41 €, III = 10 630,88 €: Bundeskanzler 24 483,50 € (250% von II,
+    24 483,525 € gerundet), Mitglied des Nationalrates 10 630,90 €, Mitglied des Bundesrates 5 315,40 € (50% von III). Ein einziger Ausgangsbetrag (III) für alle
+    gäbe dem Bundeskanzler 26 577,20 €: Die Gruppen sind zu unterscheiden. Beispiel der Rechnung, keine Aussage über den gebührenden Bezug. -/
+theorem kundmachung_beispiel :
+    bezugKundmachung 979341 1063088 1 1 .bundeskanzler = 2448350 ∧ bezugKundmachung 979341 1063088 1 1 .mitgliedNationalrat = 1063090 ∧
+    bezugKundmachung 979341 1063088 1 1 .mitgliedBundesrat = 531540 ∧ bezug 1063088 1 1 .bundeskanzler = 2657720 := by
+  decide
 
 /-- Mit dem Grundbetrag ohne Anpassung: Mitglied des Nationalrates 7 418,60 €, Mitglied des Bundesrates 3 709,30 € (50%),
     der zweite Präsident des Nationalrates 170% = 12 611,654 € gerundet 12 611,70 €. -/

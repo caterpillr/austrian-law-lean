@@ -26,11 +26,11 @@ Abgefragt (10. 12. 2026): `ris.py judikatur "BBezG §12"` und `"BBezG §13"` bei
 
 * **Der Beitragssatz nach Geburtsjahr (`satz`, `satz_beispiele`, `satz_monoton`, `satz_grenzen`):** Organe der Geburtsjahrgänge ab 1985 zahlen 10,35%, der Jahrgang 1984 10,40%, bis zum Jahrgang 1955 mit 11,82%; für Organe der Jahrgänge vor 1955 gilt § 12 Abs 1 mit 12,55%. Je später geboren, desto niedriger oder gleich der Satz (`satz_monoton`, geprüft für die Jahrgänge 1940 bis 2010). Der Satz springt vom Jahrgang 1955 (11,82%) zum Jahrgang 1954 (12,55%) um 0,73 Prozentpunkte.
 * **Anrechnungsbetrag (`anrechnungssatz`, `anrechnung_aelter_hoeher`):** 22,8% der Beitragsgrundlage für die Jahrgänge der Tabelle (ab 1955), 23,6% für alle übrigen: der Bund zahlt für ältere Organe mehr. Mit der Beitragsgrundlage 8 655,03 € (Bezug 7 418,60 € zuzüglich Sonderzahlung, 14/12): Beitrag des Jahrgangs 1984 900,12 €, des Jahrgangs 1954 1 086,21 €; Anrechnungsbetrag 1 973,35 € und 2 042,59 €.
-* **Beitragsgrundlage und Höchstgrenze (`beitragsgrundlage`):** Auf die Beitragsgrundlage sind die §§ 45 und 54 ASVG anzuwenden (§ 12 Abs 1 Satz 2); die Höchstbeitragsgrundlage ist ein Parameter (Cent je Monat), die Grundlage ist das Minimum von Bezug und Höchstgrenze (`beitrag_hoechstens_grundlage`).
+* **Beitragsgrundlage und Höchstgrenze (`beitragsgrundlage`):** Auf die Beitragsgrundlage sind die §§ 45 und 54 ASVG anzuwenden (§ 12 Abs 1 Satz 2). Die Höchstbeitragsgrundlage ist ein Parameter (Cent je Monat). § 54 Abs 1 ASVG kappt die Sonderzahlungen eines Kalenderjahres gesondert „bis zum 60fachen Betrag“ der (täglichen) Höchstbeitragsgrundlage, das sind zwei Monatsbeträge; das Modell kappt daher den Monatsbezug bei der Höchstgrenze und die auf den Monat verteilte Sonderzahlung (zwei Monatsbezüge im Jahr, ein Zwölftel) bei einem Sechstel der Höchstgrenze (`grundlage_hoechstens_hoechstgrenze`). Das ist eine Lesart des Zusammenspiels von § 12 Abs 1 BBezG mit §§ 45 und 54 ASVG (die Zusammenrechnung nach § 45 Abs 2 ASVG ist nicht modelliert).
 * **Pensionsversicherungsfreie Organe (`beitrag`, `anrechnungsbetrag`):** Wer in einem pensionsversicherungsfreien Dienstverhältnis steht, zahlt weder Beitrag noch löst er den Anrechnungsbetrag aus (§ 12 Abs 2).
 * **Freiwillige Pensionsvorsorge (`pensionskassePflicht`, `pensionskasseFreiwillig`, `kuerzung_gleich_beitrag`):** Organe mit Berufsverbot nach UTG: 10% der Bezüge und Sonderzahlungen an die Pensionskasse (Abs 1). Die übrigen können erklären, einen Beitrag zu leisten: der Bezug verringert sich auf zehn Elftel und der Beitrag beträgt 10% des verringerten Bezuges: das ist genau ein Elftel des ursprünglichen Bezuges, der Beitrag ist also gleich der Kürzung (`kuerzung_gleich_beitrag`). Mit 7 418,60 €: Abs 1 74 186 Cent (741,86 €), Abs 2 verringerter Bezug 6 744,18 € (gerundet nach unten), Beitrag 674,41 €.
 
-**Annahmen und Lesarten:** (1) Die Prozentsätze stehen in Hundertsteln eines Prozents (12,55% = 1255). (2) Die Beitragsgrundlage ist der Monatsbezug mal 14/12 (einschließlich der Sonderzahlung), ohne Höchstbeitragsgrundlage; das Modell rechnet in ganzen Cent und rundet kaufmännisch (das BBezG sagt nichts über die Rundung der Beiträge). (3) „Organe der im § 12 Abs. 1a angeführten Geburtsjahrgänge“ (§ 13 Abs 3 Z 1) sind die Jahrgänge ab 1955 (Lesart: die Tabelle beginnt bei „ab 1985“ und endet bei 1955; ältere Jahrgänge stehen nicht darin). (4) Die verringerten Bezüge nach § 15 Abs 2 werden auf ganze Cent abgerundet (Ganzzahldivision).
+**Annahmen und Lesarten:** (1) Die Prozentsätze stehen in Hundertsteln eines Prozents (12,55% = 1255). (2) Die Beitragsgrundlage ist der Monatsbezug mal 14/12 (einschließlich der Sonderzahlung), jeweils bis zur Höchstbeitragsgrundlage (siehe oben); das Modell rechnet in ganzen Cent und rundet kaufmännisch (das BBezG sagt nichts über die Rundung der Beiträge). (3) „Organe der im § 12 Abs. 1a angeführten Geburtsjahrgänge“ (§ 13 Abs 3 Z 1) sind die Jahrgänge ab 1955 (Lesart: die Tabelle beginnt bei „ab 1985“ und endet bei 1955; ältere Jahrgänge stehen nicht darin). (4) Die verringerten Bezüge nach § 15 Abs 2 werden auf ganze Cent abgerundet (Ganzzahldivision).
 
 ## Nicht modelliert
 
@@ -75,9 +75,11 @@ theorem satz_grenzen :
     (List.range 71).all (fun i => decide (1035 ≤ satz (1940 + i)) && decide (satz (1940 + i) ≤ 1255)) = true := by
   decide +kernel
 
-/-- Die Beitragsgrundlage eines Monats: der Bezug einschließlich der Sonderzahlung (Bezug mal 14/12), höchstens die
-    Höchstbeitragsgrundlage `hoechst` (Parameter, §§ 45 und 54 ASVG). -/
-def beitragsgrundlage (bezug hoechst : Nat) : Nat := min (bezug * 14 / 12) hoechst
+/-- Die Beitragsgrundlage eines Monats: der Bezug, höchstens die Höchstbeitragsgrundlage `hoechst` (Parameter, Cent je Monat, § 45
+    ASVG), zuzüglich der auf den Monat verteilten Sonderzahlungen (zwei Monatsbezüge im Jahr, ein Zwölftel), die gesondert bei
+    zwei Monatsbeträgen der Höchstbeitragsgrundlage im Jahr gekappt werden (§ 54 Abs 1 ASVG, 60faches der täglichen Höchstbeitragsgrundlage;
+    Lesart). Ohne Kappung ist das der Bezug mal 14/12. -/
+def beitragsgrundlage (bezug hoechst : Nat) : Nat := min bezug hoechst + min (2 * bezug) (2 * hoechst) / 12
 
 /-- Beitrag in Cent: Grundlage mal Satz (Hundertstel Prozent), kaufmännisch auf ganze Cent gerundet; null bei einem
     pensionsversicherungsfreien Dienstverhältnis (Abs 2). -/
@@ -122,9 +124,18 @@ theorem beitrag_hoechstens_grundlage (g j : Nat) (b : Bool) : beitrag g j b ≤ 
     have : g * satz j ≤ g * 1255 := Nat.mul_le_mul_left g (satz_hoechstens_1255 j)
     omega
 
-/-- Die Höchstgrenze bleibt eine Obergrenze der Beitragsgrundlage (ausgewiesen: Definitionssatz, folgt aus `min`). -/
-theorem grundlage_hoechstens_hoechstgrenze (bezug hoechst : Nat) : beitragsgrundlage bezug hoechst ≤ hoechst :=
-  Nat.min_le_right _ _
+/-- Die Beitragsgrundlage übersteigt die Höchstgrenze höchstens um die gesondert gekappte Sonderzahlung (ein Sechstel der Höchstgrenze,
+    zwei Monatsbeträge im Jahr geteilt durch zwölf; ausgewiesen: Definitionssatz, folgt aus `min`). -/
+theorem grundlage_hoechstens_hoechstgrenze (bezug hoechst : Nat) : beitragsgrundlage bezug hoechst ≤ hoechst + hoechst / 6 := by
+  unfold beitragsgrundlage
+  have h1 : min bezug hoechst ≤ hoechst := Nat.min_le_right _ _
+  have h2 : min (2 * bezug) (2 * hoechst) ≤ 2 * hoechst := Nat.min_le_right _ _
+  omega
+
+/-- Wirkt die Höchstgrenze (frei gewählter Beispielwert 5 000,00 €, Bezug 7 418,60 €), kappt sie Monatsbezug und Sonderzahlung
+    getrennt: 5 000,00 € + 833,33 € (zwei Monatsbeträge, geteilt durch zwölf) = 5 833,33 € (nicht 5 000,00 €). -/
+theorem hoechstgrenze_beispiel : beitragsgrundlage 741860 500000 = 583333 := by
+  decide
 
 /-! ## Pensionskassenbeitrag (§ 15) -/
 

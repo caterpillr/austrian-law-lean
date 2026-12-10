@@ -186,7 +186,7 @@ theorem debatte_verlangen :
     debatteVerlangenZulaessig 5 1 = false := by
   decide
 
-/-- § 33 Abs 4 Satz 5: Wird das Verlangen von Abgeordneten mehrerer Klubs unterstützt, ist es dem Klub des
+/-- § 33 Abs 4 Satz 5 und 6: Wird das Verlangen von Abgeordneten mehrerer Klubs unterstützt, ist es dem Klub des
     Erstunterzeichners anzurechnen; gehört dieser keinem Klub an, gilt das für den Zweitunterzeichner und so weiter.
     Die Liste enthält je Unterzeichner in der Reihenfolge der Unterschriften den Klub (`none`: klublos). -/
 def angerechnetAnKlub (unterzeichner : List (Option Nat)) : Option Nat :=
@@ -231,8 +231,11 @@ theorem einsetzungswege :
     einsetzungsweg 46 5 true true false = .aufBeschluss := by
   decide
 
-/-- Nach VfGH UA1/2024 ändert ein Verstoß des Untersuchungsgegenstandes gegen Art 53 B-VG die Einsetzung nicht: Das
-    Ergebnis hängt von diesem Parameter nicht ab. -/
+/-- Nach VfGH UA1/2024 ist die Einsetzung auch bei einem Verstoß des Untersuchungsgegenstandes gegen Art 53 B-VG rechtswirksam
+    (keine absolute Nichtigkeit). Ausgewiesen: Definitionssatz zu `einsetzungsweg`, das den Parameter nicht verwendet; der Satz
+    beweist nur diese Konstruktion, nicht den Rechtssatz. Ob das Verlangen vom Geschäftsordnungsausschuss für ganz oder teilweise
+    unzulässig erklärt wird (`ausschussHaeltFuerUnzulaessig`, § 33 Abs 9, Art 138b Abs 1 Z 1 B-VG), bleibt ein eigener Parameter und
+    kann die Einsetzung verhindern. -/
 theorem verfassungswidriger_gegenstand_aendert_nichts (v a : Nat) (b h : Bool) :
     einsetzungsweg v a b h true = einsetzungsweg v a b h false := by
   simp [einsetzungsweg]

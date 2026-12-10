@@ -27,10 +27,10 @@ Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
 
 ## Befunde
 
-* **Wann eine erste Lesung stattfindet (`ersteLesung`, `erste_lesung_wann`):** Bei Volksbegehren, Regierungsvorlagen und Anträgen des Bundesrates nur auf Beschluss des Nationalrates (der Beschluss ist der einzige Weg); bei Initiativanträgen von Abgeordneten, wenn es im Antrag verlangt wird (und nur dann; ein Beschluss ist dort nicht vorgesehen).
+* **Wann eine erste Lesung stattfindet (`ersteLesung`, `erste_lesung_wann`):** Bei Volksbegehren, Regierungsvorlagen und Anträgen des Bundesrates nur auf Beschluss des Nationalrates (der Beschluss ist der einzige Weg); bei Initiativanträgen von Abgeordneten, wenn es im Antrag verlangt wird (Lesart: nur dann; § 69 Abs 3 nimmt die Anträge von Abgeordneten vom Beschluss aus und Abs 4 nennt nur das Verlangen, ein Beschluss ist dort nicht vorgesehen, ausdrücklich ausgeschlossen ist er nicht).
 * **Zuweisung ohne erste Lesung (`zuweisungsTag`, `zuweisung_sitzungen`):** Initiativanträge in der nächstfolgenden Sitzung, alle anderen in der zweitfolgenden. Mit den Sitzungen am 6. Oktober, 7. Oktober und 20. Oktober 2027 wird eine am 5. Oktober verteilte Regierungsvorlage am 7. Oktober, ein am 5. Oktober eingebrachter Initiativantrag am 6. Oktober zugewiesen.
 * **Drei Monate (`ersteLesungZiel`, `erste_lesung_drei_monate`):** „innerhalb von drei Monaten“ ist keine Frist, sondern eine Rücksicht bei der Erstellung der Tagesordnungen („ist dies […] zu berücksichtigen“); das Modell gibt nur den Tag an, bis zu dem die Lesung angestrebt wird (Klemmregel: 30. November 2026 → 28. Februar 2027 bei Einbringung am 30. November; 31. Mai → 31. August).
-* **Anträge in der ersten und dritten Lesung (`ersteLesungAntragZulaessig`, `dritteLesungAntragZulaessig`, `antraege_lesungen`):** In der ersten Lesung nur der Antrag auf Wahl eines besonderen Ausschusses; in der dritten nur Anträge auf Behebung von Widersprüchen (Entschließungsanträge nicht mehr, Abs 2 Satz 3). Eine Debatte nur auf Beschluss und mit höchstens fünf Minuten Redezeit (`dritte_lesung_debatte`).
+* **Anträge in der ersten und dritten Lesung (`ersteLesungAntragZulaessig`, `dritteLesungAntragZulaessig`, `antraege_lesungen`):** In der ersten Lesung nur der Antrag auf Wahl eines besonderen Ausschusses; in der dritten nur Anträge auf Behebung von Widersprüchen (Entschließungsanträge nicht mehr, Abs 2 Satz 2). Eine Debatte nur auf Beschluss und mit höchstens fünf Minuten Redezeit (`dritte_lesung_debatte`).
 * **Einspruch des Bundesrates (`einspruchZuweisungstag`, `wiederholung_hebt_einspruch`):** Der Ausschuss wird in der nächstfolgenden Sitzung nach der Verteilung zugewiesen. Wiederholt der Nationalrat seinen Beschluss bei Anwesenheit von mindestens der Hälfte der Mitglieder (92 von 183), ist ein einfaches Gesetz nach Art 42 B-VG beurkundbar (`BVG.Gesetzgebung.bundesrat_kann_einfaches_gesetz_nicht_verhindern`; hier als `wiederholung_hebt_einspruch` mit der Anwesenheitsprüfung des GOG-NR verbunden).
 
 **Annahmen und Lesarten:** (1) Sitzungen sind eine Liste von Tagen in zeitlicher Reihenfolge (Parameter); die „nächstfolgende“ Sitzung ist die erste, die nach dem Tag der Verteilung oder Einbringung liegt, die „zweitfolgende“ die zweite (**Lesart**: eine Sitzung am Tag der Verteilung selbst zählt nicht; das Gesetz sagt es nicht). (2) § 69 Abs 7: die Verteilung bei Volksbegehren, Regierungsvorlagen und Bundesratsanträgen ist ein anderer Tag als die Einbringung des Initiativantrags; das Modell nimmt in beiden Fällen denselben Parameter `verteilt`. (3) § 107 nennt § 69 Abs 4 unter den Fristen, die die tagungsfreie Zeit hemmt; weil Abs 4 Satz 2 nur eine Rücksicht bei der Erstellung der Tagesordnungen verlangt, ist die Hemmung hier nicht modelliert (**Lesart offen**; die Rechnung steht in `Fristen.endeMitHemmung`). (4) Die Zahl der Mitglieder des Bundesrates steht im Parameter `mitgliederBR`.
@@ -68,8 +68,8 @@ def ersteLesung : Vorlage → (beschlossen verlangt : Bool) → Bool
   | .abgeordnete, _, verlangt => verlangt
   | _, beschlossen, _ => beschlossen
 
-/-- Initiativanträge: Verlangen genügt, ein Beschluss bringt nichts; alle anderen Vorlagen: Beschluss nötig, ein Verlangen
-    im Antrag bringt nichts. -/
+/-- Initiativanträge: Verlangen genügt, ein Beschluss bringt nichts (Lesart, siehe Kopf); alle anderen Vorlagen: Beschluss
+    nötig, ein Verlangen im Antrag bringt nichts. -/
 theorem erste_lesung_wann :
     ersteLesung .abgeordnete false true = true ∧ ersteLesung .abgeordnete true false = false ∧
     ersteLesung .regierung true false = true ∧ ersteLesung .regierung false true = false ∧
@@ -144,7 +144,7 @@ def ersteLesungAntragZulaessig : Antrag → Bool
   | _ => false
 
 /-- § 74 Abs 2: In der dritten Lesung können nur Anträge auf Behebung von Widersprüchen gestellt werden; Entschließungsanträge
-    nicht (Satz 3). -/
+    nicht (Satz 2). -/
 def dritteLesungAntragZulaessig : Antrag → Bool
   | .widerspruchsbehebung => true
   | _ => false

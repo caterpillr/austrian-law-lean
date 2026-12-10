@@ -9,7 +9,7 @@ import AustrianLawLean.BezugeG.Ruhebezug
 Beispielfragen an die Module von AP 169 (Geschäftsordnungsgesetz 1975, GOG-NR, und Bezüge: Bundesbezügegesetz, Bezügegesetz 1972,
 BezBegrBVG). Die Antworten gelten im Modell (siehe Dateikopf der Module). Beträge der Bezüge sind **Grundbeträge** des Gesetzes
 oder frei gewählte Beispielwerte; der geltende Ausgangsbetrag steht in einer Kundmachung des Rechnungshofpräsidenten, die das
-Modell nicht kennt. Keine Rechtsauskunft. Siehe README.
+Modell nicht kennt (und der seit 2024 nach Gruppen der Organe verschieden ist, siehe `BezugeG/Pyramide.lean`). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Nationalrat

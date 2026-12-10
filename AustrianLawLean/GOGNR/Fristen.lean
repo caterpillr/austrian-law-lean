@@ -27,14 +27,14 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §26" --gericht Vfgh`, `"GOG-
 
 ## Befunde
 
-* **Ein Verlangen nach § 26 Abs 7 ist erst am Tag nach Ablauf von sechs Monaten möglich (`vorberatung_verlangen_grenze`):** Wurde der Antrag am 10. Jänner 2027 zugewiesen und hat der Ausschuss bis zum 10. Juli 2027 nicht begonnen, kann ab 11. Juli verlangt werden; die acht Wochen laufen ab der Übergabe (`vorberatung_frist_acht_wochen`). Dazwischen steht die tagungsfreie Zeit (§ 107), die die sechs Monate hemmt (`hemmung_verlaengert`): Im Beispielfall mit Zuweisung am 12. Juni 2027 und der Sommerpause als tagungsfreier Zeit endet die Frist nicht am 12. Dezember 2027, sondern am 11. Februar 2028.
+* **Ein Verlangen nach § 26 Abs 7 ist erst am Tag nach Ablauf von sechs Monaten möglich (`vorberatung_verlangen_grenze`):** Wurde der Antrag am 10. Jänner 2027 zugewiesen und hat der Ausschuss bis zum 10. Juli 2027 nicht begonnen, kann ab 11. Juli verlangt werden; die acht Wochen laufen ab der Übergabe und werden in der Lesart des Modells ebenfalls durch die tagungsfreie Zeit gehemmt (`vorberatung_frist_acht_wochen`: Übergabe am 20. Juli 2027, Ende am 14. September 2027 ohne und am 9. November 2027 mit Sommerpause). Dazwischen steht die tagungsfreie Zeit (§ 107), die die sechs Monate hemmt (`hemmung_verlaengert`): Im Beispielfall mit Zuweisung am 12. Juni 2027 und der Sommerpause als tagungsfreier Zeit endet die Frist nicht am 12. Dezember 2027, sondern am 11. Februar 2028.
 * **Das Verlangen nach § 26 Abs 8 muss innerhalb von sechs Monaten nach Zuweisung überreicht sein (`berichtsverlangen_grenze`):** Überreichung am 10. Juli 2027 nach Zuweisung am 10. Jänner 2027 noch rechtzeitig, am 11. Juli nicht mehr; der Bericht ist ein Jahr nach der Zuweisung fällig (`bericht_ein_jahr`). Kein Abgeordneter darf mehr als zwei solcher Verlangen im Jahr unterstützen: mit zwei Unterstützungen im Jahr zulässig, mit der dritten nicht (`berichtsverlangen_zaehlung`).
-* **Volksbegehren (`volksbegehren_fristen`):** Die Vorberatung beginnt spätestens einen Monat nach Zuweisung, ein Bericht ist „nach weiteren vier Monaten“ fällig. Die Lesart des Modells zählt die vier Monate ab dem Ende der ersten Frist (nicht ab dem tatsächlichen Beginn der Beratung); gerechnet in zwei Schritten kann das Ende vom Ende einer Gesamtfrist von fünf Monaten abweichen (`zweistufig_gegen_fuenf_monate`: Zuweisung am 31. Jänner).
+* **Volksbegehren (`volksbegehren_fristen`):** Die Vorberatung beginnt spätestens einen Monat nach Zuweisung, ein Bericht ist „nach weiteren vier Monaten“ fällig. Die vier Monate werden ebenfalls durch die tagungsfreie Zeit gehemmt (Lesart, `volksbegehren_bericht_hemmung`). Die Lesart des Modells zählt die vier Monate ab dem Ende der ersten Frist (nicht ab dem tatsächlichen Beginn der Beratung); gerechnet in zwei Schritten kann das Ende vom Ende einer Gesamtfrist von fünf Monaten abweichen (`zweistufig_gegen_fuenf_monate`: Zuweisung am 31. Jänner).
 * **Untersuchungsausschuss (`untersuchungsausschuss_fristen`):** Der Geschäftsordnungsausschuss nimmt die Beratung binnen vier Wochen auf und berichtet innerhalb weiterer vier Wochen (Lesart: gerechnet ab dem Ende der ersten Frist, insgesamt 56 Tage ab Zuweisung).
 * **Die 24 Stunden vor der Verhandlung (`vierundzwanzig_stunden_grenze`):** Ein Ausschussbericht, der am 1. Dezember 2027 um 10:00 Uhr verteilt wurde, darf am 2. Dezember um 10:00 Uhr verhandelt werden, um 09:59 Uhr nicht; mit dem Beschluss mit Zweidrittelmehrheit auf Vorschlag des Präsidenten gilt die Frist nicht.
 * **Zwei Wochen, acht Tage (`ausserordentliche_tagung_zwei_wochen`, `sitzung_acht_werktage`):** Der Nationalrat tritt auf Verlangen zu einer außerordentlichen Tagung spätestens am 14. Tag nach Eintreffen beim Bundespräsidenten zusammen; die Sitzung nach § 46 Abs 6 oder 7 spätestens am achten Tag, wobei Samstage, Sonn- und Feiertage nicht eingerechnet werden (Parameter `feiertag`).
 
-**Annahmen und Lesarten:** (1) Der Tag der Zuweisung, der Übergabe oder des Eintreffens zählt nicht mit; ein Fristende ist der Tag gleicher Benennung, der noch zur Frist gehört (Lesart; das GOG-NR sagt es nicht). (2) **§ 107:** Die „tagungsfreie Zeit“ ist ein Parameter (`tagungsfrei : Datum → Bool`); die Tagung dauert nach § 46 Abs 1 vom 15. September bis „nicht länger als bis zum 15. Juli“, ihr Ende wird aber vom Nationalrat beschlossen (§ 46 Abs 3), das Modell kennt daher keine feste Sommerpause. Gehemmt heißt: Die Tage der tagungsfreien Zeit zählen nicht mit (Lesart); `endeMitHemmung` zählt dazu nur die Tage außerhalb der tagungsfreien Zeit (der n-te Tag, der nicht tagungsfrei ist; bei beliebig vielen getrennten tagungsfreien Zeiten richtig, bis zu 800 Schritte). Eine Hemmung gilt nur für die in § 107 genannten Fristen: von diesem Modul die Fristen nach § 24 Abs 2 und § 26 Abs 7, nicht die nach § 26 Abs 8, § 33 Abs 6, § 44 Abs 1 und § 46. (3) **§ 24 Abs 2:** „nach weiteren vier Monaten“ ab dem Ende der ersten Frist (siehe oben). (4) **§ 44 Abs 1:** 24 Stunden sind 24 Stunden; die Uhrzeit der Verteilung steht in Minuten seit Mitternacht. (5) Feiertage sind ein Parameter (die gesetzlichen Feiertage regelt das Arbeitsruhegesetz, siehe `ARG`); das Modell bringt für das Beispiel zwei Feiertage mit.
+**Annahmen und Lesarten:** (1) Der Tag der Zuweisung, der Übergabe oder des Eintreffens zählt nicht mit; ein Fristende ist der Tag gleicher Benennung, der noch zur Frist gehört (Lesart; das GOG-NR sagt es nicht). (2) **§ 107:** Die „tagungsfreie Zeit“ ist ein Parameter (`tagungsfrei : Datum → Bool`); die Tagung dauert nach § 46 Abs 1 vom 15. September bis „nicht länger als bis zum 15. Juli“, ihr Ende wird aber vom Nationalrat beschlossen (§ 46 Abs 3), das Modell kennt daher keine feste Sommerpause. Gehemmt heißt: Die Tage der tagungsfreien Zeit zählen nicht mit (Lesart); `endeMitHemmung` zählt dazu nur die Tage außerhalb der tagungsfreien Zeit (der n-te Tag, der nicht tagungsfrei ist; bei beliebig vielen getrennten tagungsfreien Zeiten richtig, bis zu 800 Schritte). Eine Hemmung gilt nur für die in § 107 genannten Fristen: von diesem Modul die Fristen nach § 24 Abs 2 und § 26 Abs 7, nicht die nach § 26 Abs 8, § 33 Abs 6, § 44 Abs 1 und § 46. § 107 nennt die Absätze („In den Fällen der §§ … 24 Abs. 2, 26 Abs. 7 …“, „der jeweiligen Frist“); **Lesart:** Das erfasst jede Frist dieser Absätze, in § 26 Abs 7 also die sechs Monate bis zum Verlangen (`endeMitHemmung`) und die acht Wochen bis zur Aufnahme der Vorberatung (`vorberatungSpaetestensGehemmt`), in § 24 Abs 2 den Monat bis zum Beginn der Vorberatung und die weiteren vier Monate bis zum Bericht (`volksbegehrenBerichtGehemmt`). Die Fristen ohne Hemmung (`vorberatungSpaetestens`, `volksbegehrenBerichtSpaetestens`) sind die Rechnung ohne § 107; eine Rechtsprechung dazu gibt es nicht. (3) **§ 24 Abs 2:** „nach weiteren vier Monaten“ ab dem Ende der ersten Frist (siehe oben). (4) **§ 44 Abs 1:** 24 Stunden sind 24 Stunden; die Uhrzeit der Verteilung steht in Minuten seit Mitternacht. (5) Feiertage sind ein Parameter (die gesetzlichen Feiertage regelt das Arbeitsruhegesetz, siehe `ARG`); das Modell bringt für das Beispiel zwei Feiertage mit.
 
 ## Nicht modelliert
 
@@ -67,6 +67,9 @@ def zaehleBis (frei : Datum → Bool) (d : Datum) (rest : Nat) : Nat → Datum
     Tage (`e` ist `plusMonate start monate`); gezählt werden nur Tage außerhalb der tagungsfreien Zeit (`frei`). -/
 def endeMitHemmung (frei : Datum → Bool) (start : Datum) (monate : Nat) : Datum :=
   zaehleBis frei start (Datum.toTag (Datum.plusMonate start monate) - Datum.toTag start) 800
+
+/-- Ende einer Frist von `tage` Tagen ab `start` mit der Hemmung des § 107 (nur Tage außerhalb der tagungsfreien Zeit `frei` zählen). -/
+def endeTageMitHemmung (frei : Datum → Bool) (start : Datum) (tage : Nat) : Datum := zaehleBis frei start tage 800
 
 /-- Beispiel einer tagungsfreien Zeit: vom 16. Juli bis 14. September (Parameter, keine Gesetzesregel). -/
 def sommerpause (d : Datum) : Bool :=
@@ -120,17 +123,23 @@ theorem vorberatung_verlangen_grenze :
     vorberatungVerlangbar (fun _ => false) ⟨2027, 1, 10⟩ ⟨2027, 7, 11⟩ (some ⟨2027, 7, 11⟩) = true := by
   decide +kernel
 
-/-- Übergabe am 20. Juli 2027: Die Vorberatung muss spätestens am 14. September 2027 aufgenommen werden (acht Wochen,
-    ein Dienstag wie der Tag der Übergabe). -/
+/-- § 26 Abs 7 mit § 107 (Lesart, siehe Kopf): Die acht Wochen (56 Tage) nach der Übergabe laufen nicht in der tagungsfreien Zeit. -/
+def vorberatungSpaetestensGehemmt (frei : Datum → Bool) (uebergabe : Datum) : Datum := endeTageMitHemmung frei uebergabe 56
+
+/-- Übergabe am 20. Juli 2027: Ohne Hemmung muss die Vorberatung spätestens am 14. September 2027 aufgenommen werden (acht Wochen,
+    ein Dienstag wie der Tag der Übergabe). Mit der Sommerpause als tagungsfreier Zeit (16. Juli bis 14. September, Parameter) zählen die
+    56 Tage erst ab dem 15. September: das Ende ist der 9. November 2027. -/
 theorem vorberatung_frist_acht_wochen :
-    vorberatungSpaetestens ⟨2027, 7, 20⟩ = ⟨2027, 9, 14⟩ := by
+    vorberatungSpaetestens ⟨2027, 7, 20⟩ = ⟨2027, 9, 14⟩ ∧
+    vorberatungSpaetestensGehemmt sommerpause ⟨2027, 7, 20⟩ = ⟨2027, 11, 9⟩ ∧
+    vorberatungSpaetestensGehemmt (fun _ => false) ⟨2027, 7, 20⟩ = ⟨2027, 9, 14⟩ := by
   decide +kernel
 
 /-- § 26 Abs 8: Ein Verlangen auf Bericht nach einem Jahr muss innerhalb von sechs Monaten nach Zuweisung überreicht
     sein (Tag gleicher Benennung noch rechtzeitig), von fünf Abgeordneten einschließlich der Antragsteller unterstützt
     werden (`Minderheitsrechte.Recht.selbstaendigerAntrag` hat dieselbe Zahl) und kein Unterstützer darf im Jahr mehr
-    als zwei solcher Verlangen unterstützen (`bisherUnterstuetzt`: wie viele jeder Unterstützer schon unterstützt hat,
-    höchstens eines je Unterstützer). -/
+    als zwei solcher Verlangen unterstützen (`hoechstBisher`: die größte Zahl solcher Verlangen, die einer der Unterstützer im Jahr
+    schon unterstützt hat; mit dem neuen Verlangen darf keiner über zwei kommen, also `hoechstBisher < 2`). -/
 def berichtsverlangenZulaessig (zuweisung ueberreicht : Datum) (unterstuetzer : Nat) (hoechstBisher : Nat) : Bool :=
   Datum.le ueberreicht (Datum.plusMonate zuweisung 6) && decide (5 ≤ unterstuetzer) && decide (hoechstBisher < 2)
 
@@ -183,12 +192,26 @@ theorem zweistufig_gegen_fuenf_monate :
     die Frist hemmt. -/
 def volksbegehrenBeginnGehemmt (frei : Datum → Bool) (zuweisung : Datum) : Datum := endeMitHemmung frei zuweisung 1
 
+/-- § 24 Abs 2 Satz 2 mit § 107 (Lesart, siehe Kopf): Bericht „nach weiteren vier Monaten“, gerechnet ab dem (gehemmten) Ende der ersten
+    Frist; auch diese vier Monate laufen nicht in der tagungsfreien Zeit. -/
+def volksbegehrenBerichtGehemmt (frei : Datum → Bool) (zuweisung : Datum) : Datum :=
+  endeMitHemmung frei (volksbegehrenBeginnGehemmt frei zuweisung) 4
+
 /-- Zuweisung am 10. Juli 2027 (Sommerpause als tagungsfreie Zeit): Die Frist endet nicht am 10. August, sondern am
     10. Oktober 2027: Fünf Tage zählen vor der Pause (11. bis 15. Juli), die übrigen 26 ab dem 15. September; ohne
     tagungsfreie Zeit endet sie am 10. August 2027. -/
 theorem volksbegehren_hemmung :
     volksbegehrenBeginnGehemmt sommerpause ⟨2027, 7, 10⟩ = ⟨2027, 10, 10⟩ ∧
     volksbegehrenBeginnGehemmt (fun _ => false) ⟨2027, 7, 10⟩ = ⟨2027, 8, 10⟩ := by
+  decide +kernel
+
+/-- Zuweisung am 10. Juni 2027: Beginn bis 10. Juli (keine Pause), der Bericht ohne Hemmung bis 10. November 2027; mit der Sommerpause
+    als tagungsfreier Zeit zählen die 123 Tage der vier Monate erst ab 15. September (fünf Tage vor der Pause): das Ende ist der
+    10. Jänner 2028. -/
+theorem volksbegehren_bericht_hemmung :
+    volksbegehrenBerichtSpaetestens ⟨2027, 6, 10⟩ = ⟨2027, 11, 10⟩ ∧
+    volksbegehrenBerichtGehemmt sommerpause ⟨2027, 6, 10⟩ = ⟨2028, 1, 10⟩ ∧
+    volksbegehrenBerichtGehemmt (fun _ => false) ⟨2027, 6, 10⟩ = ⟨2027, 11, 10⟩ := by
   decide +kernel
 
 /-! ## Untersuchungsausschuss (§ 33 Abs 6) -/
