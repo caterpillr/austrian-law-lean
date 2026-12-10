@@ -21,6 +21,16 @@ theorem frage_subsidiaer_verlaengerung :
     gueltigkeitMonate .subsidiaer 2 = some 60 := by
   decide
 
+open AsylG.Schutzstatus in
+/-- **Frage:** Ich war am 12. Juni 2026 Asylberechtigter mit einer befristeten Aufenthaltsberechtigung. Muss ich
+    sie verlängern lassen? **Antwort:** Nein, sie „gilt ab diesem Stichtag unbefristet weiter“ (§ 75 Abs 34
+    Satz 1 AsylG); wer erst nach dem Stichtag den Antrag stellt, bekommt dagegen den ersten Titel für 36 Monate
+    (Asyl, Art 24 Abs 4 Statusverordnung, § 3 Abs 1 AsylG). -/
+theorem frage_altfall_befristet :
+    ersttitel .asyl 20211201 true true = .unbefristetWeiter ∧
+    ersttitel .asyl 20261201 false false = .monate 36 := by
+  decide
+
 /-! ## Entzug und Rückkehr -/
 
 open AsylG.Schutzstatus in
