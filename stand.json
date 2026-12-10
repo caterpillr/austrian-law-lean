@@ -48750,6 +48750,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "MRG §29 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "FSG 1997 §26 Abs3",
       "gericht": "Vwgh",
       "dateien": [
