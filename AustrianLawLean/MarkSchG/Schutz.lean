@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Marke: Eintragung, Schutzdauer, Löschung, Verwirkung (§§ 1, 2, 4, 19, 33a, 34, 58 MSchG 1970)
 
@@ -95,6 +97,15 @@ steht:
 modelliert. (2) Ob ein Zeichen unterscheidungskräftig, beschreibend, üblich oder täuschend ist, geben
 Parameter vor.
 
+## Wertung Unterscheidungseignung (AP 177)
+
+Ob das Zeichen geeignet ist, Waren oder Dienstleistungen eines Unternehmens von denen anderer zu unterscheiden (§ 1 Z 1), ist seit
+AP 177 eine `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`; die Voreinstellung ist `offen`. Bei `offen`
+liefert `registrierung` den Ausgang `unterscheidungseignungOffen`, wenn es auf diese Wertung ankommt; schließt schon ein anderer
+Grund das Zeichen aus (nicht heilbarer Grund, oder heilbarer Grund ohne Verkehrsdurchsetzung), steht `ausgeschlossen` bei jeder
+Entscheidung fest (`registrierung_offen_ausgeschlossen_bleibt`). Die übrigen Felder (`darstellbar` mit Voreinstellung `true`) bleiben
+`Bool`.
+
 ## Nicht modelliert
 
 * Die weiteren Ausschlussgründe des § 4 Abs 1 (Z 1 Hoheitszeichen, Z 6 Formmarken, Z 9 bis 12
@@ -120,13 +131,16 @@ inductive Registrierung where
   | eintragbarWegenVerkehrsdurchsetzung
   /-- Ausgeschlossen. -/
   | ausgeschlossen
+  /-- Ob das Zeichen eintragbar ist, hängt an der nicht entschiedenen Wertung `unterscheidungsgeeignet` (AP 177): kein anderer Grund
+      schließt es schon aus. -/
+  | unterscheidungseignungOffen
   deriving DecidableEq, Repr
 
 /-- Die Parameter eines Zeichens. -/
 structure Zeichen where
   /-- § 1 Z 1: geeignet, Waren oder Dienstleistungen eines Unternehmens von denen anderer zu
-      unterscheiden (Parameter). -/
-  unterscheidungsgeeignet : Bool := true
+      unterscheiden (Wertung als Parameter; seit AP 177 `Wertung`, Voreinstellung `offen`, früher `Bool := true`). -/
+  unterscheidungsgeeignet : Grundlagen.Wertung.Wertung := .offen
   /-- § 1 Z 2: im Markenregister klar und eindeutig darstellbar (Parameter). -/
   darstellbar : Bool := true
   /-- § 4 Abs 1 Z 3: keine Unterscheidungskraft (Parameter). -/
@@ -155,11 +169,36 @@ def registrierungAus (nichtheilbar heilbar verkehr : Bool) : Registrierung :=
 /-- § 1 und § 4 Abs 1 und 2: Kann das Zeichen registriert werden? Z 2 des § 4 Abs 1 ist erfüllt, wenn
     § 1 nicht erfüllt ist. -/
 def registrierung (z : Zeichen) : Registrierung :=
-  registrierungAus
-    (!z.unterscheidungsgeeignet || !z.darstellbar || z.sittenwidrig || z.taeuschend ||
-      z.sonstigerAusschluss)
-    (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich)
-    z.verkehrsdurchgesetzt
+  let andere := !z.darstellbar || z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss
+  let heilbar := z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich
+  match z.unterscheidungsgeeignet with
+  | .nein => .ausgeschlossen
+  | .ja => registrierungAus andere heilbar z.verkehrsdurchgesetzt
+  | .offen =>
+    if andere || (heilbar && !z.verkehrsdurchgesetzt) then .ausgeschlossen
+    else .unterscheidungseignungOffen
+
+/-- **Satz (Entfaltung für entschiedene Wertungen, AP 177):** Ist die Unterscheidungseignung mit `ja` entschieden, rechnet
+    `registrierung` wie `registrierungAus`; mit `nein` ist das Zeichen ausgeschlossen. -/
+theorem registrierung_entschieden (z : Zeichen) :
+    (z.unterscheidungsgeeignet = .ja →
+      registrierung z = registrierungAus (!z.darstellbar || z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss)
+        (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich) z.verkehrsdurchgesetzt) ∧
+    (z.unterscheidungsgeeignet = .nein → registrierung z = .ausgeschlossen) := by
+  constructor
+  · intro h; simp [registrierung, h]
+  · intro h; simp [registrierung, h]
+
+/-- **Satz (offene Wertung, AP 177):** Ist das Zeichen bei offener Unterscheidungseignung schon `ausgeschlossen`, so bleibt es bei jeder
+    Entscheidung der Wertung dabei. Die Wertung muss dann nicht entschieden werden. -/
+theorem registrierung_offen_ausgeschlossen_bleibt (z : Zeichen) (w : Grundlagen.Wertung.Wertung)
+    (h : z.unterscheidungsgeeignet = .offen) (hb : registrierung z = .ausgeschlossen) :
+    registrierung { z with unterscheidungsgeeignet := w } = .ausgeschlossen := by
+  unfold registrierung at hb ⊢
+  simp only [h] at hb
+  cases hA : (!z.darstellbar || z.sittenwidrig || z.taeuschend || z.sonstigerAusschluss) <;>
+    cases hH : (z.ohneUnterscheidungskraft || z.beschreibend || z.ueblich) <;>
+    cases hV : z.verkehrsdurchgesetzt <;> cases w <;> simp_all [registrierungAus]
 
 /-- Befund: Verkehrsdurchsetzung heilt nur die Gründe der Z 3, 4 und 5, nie die der Z 2, 7, 8 (und die
     übrigen). -/
@@ -176,15 +215,37 @@ theorem verkehr_nie_schlechter (n h : Bool)
     registrierungAus n h true ≠ .ausgeschlossen := by
   cases n <;> cases h <;> simp_all [registrierungAus]
 
-/-- Beispiele (Nicht-Leerheit): alle drei Ausgänge. -/
+/-- Beispiele (Nicht-Leerheit): alle drei Ausgänge bei entschiedener Unterscheidungseignung (`ja`). -/
 example :
-    registrierung {} = .eintragbar ∧
-    registrierung { beschreibend := true, verkehrsdurchgesetzt := true }
+    registrierung { unterscheidungsgeeignet := .ja } = .eintragbar ∧
+    registrierung { unterscheidungsgeeignet := .ja, beschreibend := true, verkehrsdurchgesetzt := true }
       = .eintragbarWegenVerkehrsdurchsetzung ∧
-    registrierung { beschreibend := true } = .ausgeschlossen ∧
-    registrierung { taeuschend := true, verkehrsdurchgesetzt := true } = .ausgeschlossen ∧
-    registrierung { darstellbar := false } = .ausgeschlossen := by
+    registrierung { unterscheidungsgeeignet := .ja, beschreibend := true } = .ausgeschlossen ∧
+    registrierung { unterscheidungsgeeignet := .ja, taeuschend := true, verkehrsdurchgesetzt := true } = .ausgeschlossen ∧
+    registrierung { unterscheidungsgeeignet := .ja, darstellbar := false } = .ausgeschlossen ∧
+    registrierung { unterscheidungsgeeignet := .nein } = .ausgeschlossen := by
   decide
+
+/-- **Beispiel (offene Wertung, AP 177):** Ob ein Zeichen unterscheidungsgeeignet ist, ist nicht entschieden: Das Ergebnis ist
+    `unterscheidungseignungOffen` (mit `ja` eintragbar, mit `nein` ausgeschlossen). Was bei offener Wertung feststeht: Ist das Zeichen
+    täuschend (§ 4 Abs 1 Z 8) oder beschreibend ohne Verkehrsdurchsetzung, ist es schon `ausgeschlossen`, und es bleibt so bei jeder
+    Entscheidung der Wertung (`registrierung_offen_ausgeschlossen_bleibt`). Beschreibend mit Verkehrsdurchsetzung hängt dagegen an der
+    Wertung. -/
+theorem registrierung_offen_beispiele :
+    registrierung {} = .unterscheidungseignungOffen ∧
+    registrierung { unterscheidungsgeeignet := .ja } = .eintragbar ∧
+    registrierung { taeuschend := true } = .ausgeschlossen ∧
+    registrierung { taeuschend := true, unterscheidungsgeeignet := .ja } = .ausgeschlossen ∧
+    registrierung { taeuschend := true, unterscheidungsgeeignet := .nein } = .ausgeschlossen ∧
+    registrierung { beschreibend := true } = .ausgeschlossen ∧
+    registrierung { beschreibend := true, verkehrsdurchgesetzt := true } = .unterscheidungseignungOffen ∧
+    registrierung { beschreibend := true, verkehrsdurchgesetzt := true, unterscheidungsgeeignet := .ja }
+      = .eintragbarWegenVerkehrsdurchsetzung := by
+  decide
+
+/-- `registrierung_offen_ausgeschlossen_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ergebnis `ausgeschlossen`). -/
+example : registrierung { taeuschend := true, unterscheidungsgeeignet := .ja } = .ausgeschlossen :=
+  registrierung_offen_ausgeschlossen_bleibt { taeuschend := true } .ja rfl (by decide)
 
 /-- § 2 Abs 1 und § 19 Abs 1 Satz 1: Das Markenrecht besteht erst mit der Eintragung. -/
 def markenrechtBesteht (eingetragen : Bool) : Bool := eingetragen

@@ -69,7 +69,7 @@ open VbVG StGB.Delikte
     zu Gunsten der GmbH (Aufwand erspart); die Unterlassungen des Geschäftsführers haben die Tat
     ermöglicht. -/
 def paulsTat : Verantwortlichkeit.Tat :=
-  { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := false,
+  { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := .nein,
     mitarbeiterSorgfaltswidrig := true, organisationsmangel := true }
 
 /-- Die Körperverletzung: grob fahrlässig, 40 Tage Gesundheitsschädigung (§ 88 Abs 4 StGB). -/
@@ -129,9 +129,10 @@ theorem geruest_nachsicht :
 
 /-- Variante: Der Prokurist betrügt die Firma (hier: zu Gunsten der GmbH) um 8 000 Euro Schaden.
     Strafdrohung bis zu drei Jahre, also 85 Tagessätze; Entscheidungsträger, daher kein
-    Organisationsmangel nötig; über 70 Tagessätzen keine gänzliche Nachsicht. -/
+    Organisationsmangel nötig; über 70 Tagessätzen keine gänzliche Nachsicht. Angenommen (Wertung, seit AP 177 ausdrücklich): Der
+    Prokurist hat schuldhaft gehandelt; ohne diese Entscheidung wäre das Ergebnis `schuldOffen`. -/
 theorem variante_prokurist :
-    Verantwortlichkeit.ergebnis { taeter := .vertretungsbefugt, zuGunsten := true }
+    Verantwortlichkeit.ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, schuldhaft := .ja }
       = .verantwortlichDurchEntscheidungstraeger ∧
     strafrahmenBetrug 800000 false = .freiheitsstrafeMonate 0 36 ∧
     Geldbusse.hoechstzahl (strafrahmenBetrug 800000 false) = some 85 ∧

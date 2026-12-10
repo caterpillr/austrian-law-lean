@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.AVG.Fristen
 
 /-!
@@ -78,6 +79,16 @@ ohne Frist, mit Frist). Für die Beschwerde an das Verwaltungsgericht gilt statt
 (Frist ebenfalls zwei Wochen, dort Abs 3; Z 2 von § 71 Abs 1 hat in § 33 Abs 1 VwGVG kein ausdrückliches
 Gegenstück); das Modell nutzt die Funktion für beide und wendet für Beschwerden nur den Grund
 „Ereignis“ an (Anwendung, nicht Wortlaut).
+
+## Wertung Rechtsnachteil (AP 177)
+
+Ob die Partei durch die Versäumung einen Rechtsnachteil erleidet (§ 71 Abs 1), ist seit AP 177 eine `Grundlagen.Wertung.Wertung`
+(`ja`, `nein`, `offen`), früher `Bool := true`; die Voreinstellung ist `offen`. `entscheide` meldet bei `offen`, wenn alle anderen
+Voraussetzungen erfüllt sind, den Ausgang `rechtsnachteilOffen` (weder zu bewilligen noch abzuweisen). Fehlt eine andere
+Voraussetzung (Frist, Nachholen, Grund), steht der Ausgang schon bei offener Wertung fest und bleibt bei `ja` gleich
+(`entscheide_offen_ja_bleibt`). Bei `nein` bleibt der Antrag ebenfalls abgewiesen und wird nie bewilligt (`entscheide_offen_bleibt`),
+aber der gemeldete Mangel kann ein anderer sein: `entscheide` prüft den Rechtsnachteil vor dem Nachholen und dem Grund, ein
+fehlendes Nachholen oder ein nicht tragender Grund wird bei `nein` also als `keinRechtsnachteil` gemeldet.
 
 ## Nicht modelliert
 
@@ -258,8 +269,9 @@ def grundTraegt : Grund → Bool
 
 /-- Der Antrag auf Wiedereinsetzung. -/
 structure Antrag where
-  /-- Die Partei erleidet durch die Versäumung einen Rechtsnachteil (Abs 1). -/
-  rechtsnachteil : Bool := true
+  /-- Die Partei erleidet durch die Versäumung einen Rechtsnachteil (Abs 1; Wertung; seit AP 177 `Wertung`, Voreinstellung `offen`,
+      früher `Bool := true`). -/
+  rechtsnachteil : Grundlagen.Wertung.Wertung := .offen
   /-- Der Grund. -/
   grund : Grund
   /-- Tag des Wegfalls des Hindernisses (Abs 2), bzw. der Kenntnis von der Zulässigkeit des Rechtsmittels. -/
@@ -287,17 +299,23 @@ inductive Ausgang where
   | nichtNachgeholt
   /-- Der Grund trägt nicht (Abs 1 Z 1 oder 2). -/
   | keinGrund
+  /-- Alle anderen Voraussetzungen sind erfüllt, aber ob die Partei einen Rechtsnachteil erleidet (Abs 1), ist nicht entschieden
+      (AP 177): weder zu bewilligen noch abzuweisen. -/
+  | rechtsnachteilOffen
   deriving DecidableEq, Repr
 
 /-- § 71 Abs 1, 2, 3 und 5 AVG: Entscheidung über den Antrag (Abs 5: gegen die Versäumung der
     Wiedereinsetzungsfrist selbst keine Wiedereinsetzung). Die Reihenfolge der Prüfung ist keine
-    gesetzliche Vorgabe; sie bestimmt nur, welcher Mangel gemeldet wird. -/
+    gesetzliche Vorgabe; sie bestimmt nur, welcher Mangel gemeldet wird. Der Rechtsnachteil ist seit AP 177 eine `Wertung`: `nein`
+    meldet `keinRechtsnachteil`; bei `offen` entscheiden zuerst die anderen Voraussetzungen, und nur wenn sonst alles vorliegt, ist
+    der Ausgang `rechtsnachteilOffen`. -/
 def entscheide (k : Kalender) (a : Antrag) : Ausgang :=
   if a.versaeumteFristIstWiedereinsetzungsfrist then .keineWiedereinsetzungGegenWiedereinsetzungsfrist
   else if a.antragTag > fristEndeWochen k a.wegfall 2 then .verspaetet
-  else if !a.rechtsnachteil then .keinRechtsnachteil
+  else if a.rechtsnachteil = .nein then .keinRechtsnachteil
   else if !a.nachgeholt then .nichtNachgeholt
   else if !grundTraegt a.grund then .keinGrund
+  else if a.rechtsnachteil = .offen then .rechtsnachteilOffen
   else .zuBewilligen
 
 /-- Befund (Abs 2): Ein Antrag nach Ablauf der zwei Wochen wird nie bewilligt, wie gut der Grund auch
@@ -320,7 +338,49 @@ theorem ohne_nachholen_keine_wiedereinsetzung (k : Kalender) (a : Antrag)
   by_cases h0 : a.versaeumteFristIstWiedereinsetzungsfrist = true
   · simp [h0]
   · by_cases h1 : fristEndeWochen k a.wegfall 2 < a.antragTag <;>
-      by_cases h2 : a.rechtsnachteil = true <;> simp [h, h0, h1, h2]
+      cases h2 : a.rechtsnachteil <;> simp [h, h0, h1]
+
+/-- **Satz (offene Wertung, AP 177), Zweig `ja`:** Ist die Wiedereinsetzung bei offenem Rechtsnachteil schon aus einem anderen Grund
+    abzuweisen (Ausgang nicht `rechtsnachteilOffen`; bei offener Wertung heißt das: verspätet, Wiedereinsetzungsfrist, nicht nachgeholt oder
+    kein Grund), so bleibt derselbe Ausgang, wenn die Wertung mit `ja` entschieden wird. -/
+theorem entscheide_offen_ja_bleibt (k : Kalender) (a : Antrag)
+    (h : a.rechtsnachteil = .offen) (hb : entscheide k a ≠ .rechtsnachteilOffen) :
+    entscheide k { a with rechtsnachteil := .ja } = entscheide k a := by
+  unfold entscheide at hb ⊢
+  simp only [h] at hb
+  by_cases h0 : a.versaeumteFristIstWiedereinsetzungsfrist = true
+  · simp [h0]
+  · by_cases h1 : a.antragTag > fristEndeWochen k a.wegfall 2
+    · simp [h0, h1]
+    · have h1' : ¬ (fristEndeWochen k a.wegfall 2 < a.antragTag) := h1
+      by_cases h3 : a.nachgeholt = true
+      · by_cases h4 : grundTraegt a.grund = true
+        · simp [h0, h1, h3, h4] at hb
+        · simp [h, h0, h1', h3, h4]
+      · have h3' : a.nachgeholt = false := by simpa using h3
+        simp [h, h0, h1', h3']
+
+/-- **Satz (offene Wertung, AP 177), Zweig `nein` und beliebig:** Ist die Wiedereinsetzung bei offenem Rechtsnachteil schon aus einem
+    anderen Grund abzuweisen (Ausgang nicht `rechtsnachteilOffen`), so wird sie bei jeder Entscheidung der Wertung nie bewilligt und
+    der Ausgang ist nie `rechtsnachteilOffen`. Bei `nein` kann der gemeldete Mangel ein anderer sein (`keinRechtsnachteil`, weil der
+    Rechtsnachteil vor Nachholen und Grund geprüft wird); gleich bleibt er nur bei `ja` (`entscheide_offen_ja_bleibt`). -/
+theorem entscheide_offen_bleibt (k : Kalender) (a : Antrag) (w : Grundlagen.Wertung.Wertung)
+    (h : a.rechtsnachteil = .offen) (hb : entscheide k a ≠ .rechtsnachteilOffen) :
+    entscheide k { a with rechtsnachteil := w } ≠ .zuBewilligen ∧
+    entscheide k { a with rechtsnachteil := w } ≠ .rechtsnachteilOffen := by
+  unfold entscheide at hb ⊢
+  simp only [h] at hb
+  by_cases h0 : a.versaeumteFristIstWiedereinsetzungsfrist = true
+  · cases w <;> simp [h0]
+  · by_cases h1 : a.antragTag > fristEndeWochen k a.wegfall 2
+    · cases w <;> simp [h0, h1]
+    · by_cases h3 : a.nachgeholt = true
+      · by_cases h4 : grundTraegt a.grund = true
+        · simp [h0, h1, h3, h4] at hb
+        · cases w <;> simp [h0, h1, h3, h4]
+      · have h1' : ¬ (fristEndeWochen k a.wegfall 2 < a.antragTag) := h1
+        have h3' : a.nachgeholt = false := by simpa using h3
+        cases w <;> simp [h0, h1', h3']
 
 /-- Befund (Abs 1 Z 1): Bei grobem Verschulden trägt das Ereignis die Wiedereinsetzung nicht. -/
 theorem grobes_verschulden_schliesst_z1_aus (g u : Bool) :
@@ -345,14 +405,54 @@ theorem wiedereinsetzung_grund_z2 :
     zwei Wochen später, am Freitag 18. Dezember, endet die Frist. -/
 example :
     let a : Antrag := { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
-                        antragTag := tagNr 2026 12 18 }
+                        antragTag := tagNr 2026 12 18, rechtsnachteil := .ja }
     entscheide kalender2026 a = .zuBewilligen ∧
     entscheide kalender2026 { a with antragTag := tagNr 2026 12 19 } = .verspaetet ∧
-    entscheide kalender2026 { a with rechtsnachteil := false } = .keinRechtsnachteil ∧
+    entscheide kalender2026 { a with rechtsnachteil := .nein } = .keinRechtsnachteil ∧
     entscheide kalender2026 { a with versaeumteFristIstWiedereinsetzungsfrist := true }
       = .keineWiedereinsetzungGegenWiedereinsetzungsfrist ∧
     entscheide kalender2026 { a with nachgeholt := false } = .nichtNachgeholt ∧
-    entscheide kalender2026 { a with grund := .ereignis true true .grob } = .keinGrund := by
+    entscheide kalender2026 { a with grund := .ereignis true true .grob } = .keinGrund ∧
+    entscheide kalender2026 { a with rechtsnachteil := .offen } = .rechtsnachteilOffen := by
   decide
+
+/-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Der Antrag kommt einen Tag zu spät. Gleich, ob der Rechtsnachteil
+    offen, `ja` oder `nein` ist: Der Ausgang ist `verspaetet`, die Wiedereinsetzung wird nie bewilligt (`entscheide_offen_bleibt`).
+    Fehlt dagegen das Nachholen, bleibt der Ausgang `nichtNachgeholt` bei `offen` und `ja`, bei `nein` wird er `keinRechtsnachteil`.
+    Ist dagegen alles andere in Ordnung, hängt der Ausgang an der Wertung: `rechtsnachteilOffen` bei `offen`, `zuBewilligen` bei `ja`,
+    `keinRechtsnachteil` bei `nein`. -/
+theorem beispiele_rechtsnachteil_offen :
+    let a : Antrag := { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                        antragTag := tagNr 2026 12 19 }
+    entscheide kalender2026 a = .verspaetet ∧
+    entscheide kalender2026 { a with rechtsnachteil := .ja } = .verspaetet ∧
+    entscheide kalender2026 { a with rechtsnachteil := .nein } = .verspaetet ∧
+    entscheide kalender2026 { a with antragTag := tagNr 2026 12 18 } = .rechtsnachteilOffen ∧
+    entscheide kalender2026 { a with antragTag := tagNr 2026 12 18, rechtsnachteil := .ja } = .zuBewilligen ∧
+    entscheide kalender2026 { a with antragTag := tagNr 2026 12 18, rechtsnachteil := .nein } = .keinRechtsnachteil := by
+  decide
+
+/-- Das Beispiel: nicht nachgeholt. Bei `offen` und `ja` derselbe Ausgang, bei `nein` ein anderer Mangel. -/
+theorem beispiel_nicht_nachgeholt :
+    let a : Antrag := { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                        antragTag := tagNr 2026 12 18, nachgeholt := false }
+    entscheide kalender2026 a = .nichtNachgeholt ∧
+    entscheide kalender2026 { a with rechtsnachteil := .ja } = .nichtNachgeholt ∧
+    entscheide kalender2026 { a with rechtsnachteil := .nein } = .keinRechtsnachteil := by
+  decide
+
+/-- `entscheide_offen_ja_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ausgang nicht `rechtsnachteilOffen`). -/
+example : entscheide kalender2026 { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                                    antragTag := tagNr 2026 12 18, nachgeholt := false, rechtsnachteil := .ja } =
+    entscheide kalender2026 { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                              antragTag := tagNr 2026 12 18, nachgeholt := false } :=
+  entscheide_offen_ja_bleibt kalender2026 { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                                            antragTag := tagNr 2026 12 18, nachgeholt := false } rfl (by decide)
+
+/-- `entscheide_offen_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ausgang nicht `rechtsnachteilOffen`). -/
+example : entscheide kalender2026 { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                                    antragTag := tagNr 2026 12 19, rechtsnachteil := .ja } ≠ .zuBewilligen :=
+  (entscheide_offen_bleibt kalender2026 { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2026 12 4,
+                                          antragTag := tagNr 2026 12 19 } .ja rfl (by decide)).1
 
 end AustrianLawLean.AVG.Bescheid

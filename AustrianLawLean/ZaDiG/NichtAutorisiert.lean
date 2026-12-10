@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ABGB.Schadenersatz
 
 /-!
@@ -236,6 +237,16 @@ vorliegt, ist `.keines`. (4) Der Selbstbehalt von 50 Euro gilt nur, wenn die nic
 Zahlungsvorgänge auf einem verlorenen, gestohlenen oder missbräuchlich verwendeten Zahlungsinstrument
 beruhen (Parameter `instrumentMissbraucht`).
 
+## Wertung Zahlungsinstrument missbraucht (AP 177)
+
+Ob die Vorgänge auf einem verlorenen, gestohlenen oder missbräuchlich verwendeten Zahlungsinstrument beruhen
+(§ 68 Abs 1), ist eine Wertung und seit AP 177 eine `Grundlagen.Wertung.Wertung` (`instrumentMissbraucht`,
+Voreinstellung `offen`, nicht `ja`). Sie wirkt nur beim Selbstbehalt nach § 68 Abs 1 (leichte Fahrlässigkeit):
+Bei `ja` bleibt es bei `Haftung.bis 5000`, bei `nein` bei `Haftung.keine`, bei `offen` ist das Ergebnis
+`Haftung.selbstbehaltOffen` (entweder nichts oder höchstens 50 Euro; die Wertung steht nicht fest). Alle anderen
+Ausgänge hängen nicht an der Wertung; `haftung_offen_bleibt` hält fest: Ist das Ergebnis bei offener Wertung nicht
+`selbstbehaltOffen`, bleibt es bei jeder Entscheidung der Wertung gleich.
+
 ## Nicht modelliert
 
 * Die Beurteilung der groben Fahrlässigkeit im Einzelfall (kein Rechtssatz unter den abgefragten Normen,
@@ -295,7 +306,7 @@ structure Sachverhalt where
   betruegerischeAbsicht : Bool := false
   /-- § 68 Abs 1: Die Vorgänge beruhen auf einem verlorenen, gestohlenen oder missbräuchlich
       verwendeten Zahlungsinstrument. -/
-  instrumentMissbraucht : Bool := true
+  instrumentMissbraucht : Grundlagen.Wertung.Wertung := .offen
   /-- § 68 Abs 2 Z 1: Verlust, Diebstahl oder Missbrauch war für den Zahler vor der Zahlung nicht
       bemerkbar. -/
   nichtBemerkbar : Bool := false
@@ -370,6 +381,10 @@ inductive Haftung where
   /-- § 66 Abs 1 und 3: Der Zahlungsdienstleister hat den nötigen Nachweis nicht erbracht; im Modell
       kann dem Zahler die Haftung nicht angelastet werden. -/
   | nachweisFehlt
+  /-- § 68 Abs 1 bei leichter Fahrlässigkeit: Ob die Vorgänge auf einem missbrauchten
+      Zahlungsinstrument beruhen, ist offen (Wertung `offen`); die Haftung ist entweder ausgeschlossen
+      (`keine`) oder auf 50 Euro begrenzt (`bis 5000`). Eine Entscheidung steht aus (AP 177). -/
+  | selbstbehaltOffen
   deriving DecidableEq, Repr
 
 /-- Gründe, die die Haftung nach Abs 1 und 3 ausschließen, außer bei betrügerischer Absicht:
@@ -387,7 +402,8 @@ def ausschlussAbs2 (s : Sachverhalt) : Bool :=
     Vorgänge scheiden aus; die Ausschlüsse nach Abs 5 und 6 gelten außer bei betrügerischer Absicht;
     dann Beweislast (§ 66); dann Abs 3 (Betrug, Vorsatz: gesamter Schaden; grobe Fahrlässigkeit:
     gesamter Schaden, Schadensteilung nach Abs 4 möglich); bei leichter Fahrlässigkeit höchstens
-    50 Euro (Abs 1), außer nach Abs 2 oder wenn kein missbrauchtes Zahlungsinstrument vorliegt. -/
+    50 Euro (Abs 1), außer nach Abs 2 oder wenn kein missbrauchtes Zahlungsinstrument vorliegt;
+    ist das (Wertung `instrumentMissbraucht`) offen, ist das Ergebnis `.selbstbehaltOffen`. -/
 def haftung (s : Sachverhalt) : Haftung :=
   if autorisiert s then .autorisiert
   else if ausschlussAbs56 s && !s.betruegerischeAbsicht then .keine
@@ -396,11 +412,16 @@ def haftung (s : Sachverhalt) : Haftung :=
   else if s.betruegerischeAbsicht || s.verletzung63 == .vorsatz then .gesamterSchaden
   else if s.verletzung63 == .grob then .mitTeilung
   else if s.verletzung63 == .leicht then
-    (if ausschlussAbs2 s || !s.instrumentMissbraucht then .keine else .bis 5000)
+    (if ausschlussAbs2 s then .keine
+     else match s.instrumentMissbraucht with
+       | .nein => .keine
+       | .ja => .bis 5000
+       | .offen => .selbstbehaltOffen)
   else .keine
 
 /-- Obergrenze des Ersatzes in Cent bei Schaden `schaden` (bei `.mitTeilung` ist die Teilung
-    offen; die Obergrenze ist der gesamte Schaden). -/
+    offen; die Obergrenze ist der gesamte Schaden). Bei `.selbstbehaltOffen` (Wertung `instrumentMissbraucht` offen) ist es die
+    Obergrenze des ungünstigsten Falls (`ja`: bis 5000 Cent); bei `nein` wäre die Haftung `.keine`, also 0. -/
 def Haftung.obergrenze (schaden : Nat) : Haftung → Nat
   | .autorisiert => 0
   | .keine => 0
@@ -408,6 +429,7 @@ def Haftung.obergrenze (schaden : Nat) : Haftung → Nat
   | .gesamterSchaden => schaden
   | .mitTeilung => schaden
   | .nachweisFehlt => 0
+  | .selbstbehaltOffen => min 5000 schaden
 
 /-! ## Anzeige und Berichtigung (§ 65) -/
 
@@ -446,7 +468,7 @@ example :
     haftung { zustimmung := true, schadenCent := 1000 } = .autorisiert ∧
     haftung { schadenCent := 1000, verletzung63 := .leicht, nichtBemerkbar := true } = .keine ∧
     haftung { schadenCent := 1000 } = .keine ∧
-    haftung { schadenCent := 100000, verletzung63 := .leicht } = .bis 5000 ∧
+    haftung { schadenCent := 100000, verletzung63 := .leicht, instrumentMissbraucht := .ja } = .bis 5000 ∧
     haftung { schadenCent := 100000, verletzung63 := .vorsatz,
               nachweis := { unterstuetzendeBeweismittel := true } } = .gesamterSchaden ∧
     haftung { schadenCent := 100000, verletzung63 := .grob,
@@ -460,7 +482,7 @@ example :
     nahmen grobes Verschulden an; ob das stimmt, entscheidet das Modell nicht (Parameter). Gezeigt wird
     beidseitig: Die Erstattung nach § 67 ist in beiden Lesarten gleich (`.erstattenBis`); die Haftung
     unterscheidet sich (grob mit Beweismitteln: `.mitTeilung`; grob ohne Beweismittel: `.nachweisFehlt`;
-    nur leicht: `.bis 5000`); hat der Kontoinhaber dem Vorgang zugestimmt (so ging der Kläger in
+    nur leicht und Zahlungsinstrument missbraucht: `.bis 5000`); hat der Kontoinhaber dem Vorgang zugestimmt (so ging der Kläger in
     OGH 7 Ob 95/24g Rz 10 selbst vor), ist der Vorgang autorisiert und § 68 greift nicht. -/
 example :
     let phishing : Sachverhalt :=
@@ -470,8 +492,25 @@ example :
     erstattungFuer { phishing with verletzung63 := .leicht } false 10 = .erstattenBis 11 ∧
     haftung phishing = .mitTeilung ∧
     haftung { phishing with nachweis := {} } = .nachweisFehlt ∧
-    haftung { phishing with verletzung63 := .leicht } = .bis 5000 ∧
+    haftung { phishing with verletzung63 := .leicht, instrumentMissbraucht := .ja } = .bis 5000 ∧
     haftung { phishing with zustimmung := true } = .autorisiert := by
+  decide
+
+/-- Beispiele (AP 177, offene Wertung `instrumentMissbraucht`): Bei leichter Fahrlässigkeit ist die Haftung
+    offen (`.selbstbehaltOffen`; Obergrenze 50 Euro, bei kleinerem Schaden der Schaden); bei `.ja` ist es
+    `.bis 5000`, bei `.nein` `.keine`. Was nicht an der Wertung hängt, steht auch bei offener Wertung fest:
+    grobe Fahrlässigkeit mit Beweismitteln `.mitTeilung`, Unbemerkbarkeit `.keine`, ein autorisierter Vorgang
+    `.autorisiert`. -/
+example :
+    haftung { schadenCent := 100000, verletzung63 := .leicht } = .selbstbehaltOffen ∧
+    (haftung { schadenCent := 100000, verletzung63 := .leicht }).obergrenze 100000 = 5000 ∧
+    (haftung { schadenCent := 3000, verletzung63 := .leicht }).obergrenze 3000 = 3000 ∧
+    haftung { schadenCent := 100000, verletzung63 := .leicht, instrumentMissbraucht := .ja } = .bis 5000 ∧
+    haftung { schadenCent := 100000, verletzung63 := .leicht, instrumentMissbraucht := .nein } = .keine ∧
+    haftung { schadenCent := 100000, verletzung63 := .leicht, nichtBemerkbar := true } = .keine ∧
+    haftung { schadenCent := 100000, verletzung63 := .grob,
+              nachweis := { unterstuetzendeBeweismittel := true } } = .mitTeilung ∧
+    haftung { zustimmung := true, schadenCent := 1000, verletzung63 := .leicht } = .autorisiert := by
   decide
 
 /-- Beispiele für `erstattung`: autorisiert, Erstattung bis zum folgenden Geschäftstag,
@@ -555,9 +594,31 @@ theorem leicht_hoechstens_50_euro (s : Sachverhalt) (hv : s.verletzung63 = .leic
   · simp [haftung, ha, hx, hb, Haftung.obergrenze]
   by_cases hw : beweisErbracht s = true
   · rcases hv with h | h <;>
-    · by_cases hm : (ausschlussAbs2 s = true ∨ s.instrumentMissbraucht = false) <;>
-      simp [haftung, ha, hx, hb, hw, h, hm, Haftung.obergrenze, Nat.min_le_left]
+    · cases hi : s.instrumentMissbraucht <;> by_cases hm : ausschlussAbs2 s = true <;>
+      simp [haftung, ha, hx, hb, hw, h, hm, hi, Haftung.obergrenze, Nat.min_le_left]
   · simp [haftung, ha, hx, hb, hw, Haftung.obergrenze]
+
+/-- **Satz (offene Wertung, AP 177):** Ist die Wertung `instrumentMissbraucht` offen und das Ergebnis von
+    `haftung` nicht `.selbstbehaltOffen`, bleibt es bei jeder Entscheidung der Wertung (`ja`, `nein`, `offen`)
+    dasselbe. Nur der Selbstbehalt nach § 68 Abs 1 hängt an der Wertung; alle anderen Ausgänge (autorisiert,
+    Nachweis fehlt, gesamter Schaden, mit Teilung, keine) stehen bei offener Wertung schon fest. -/
+theorem haftung_offen_bleibt (s : Sachverhalt) (w : Grundlagen.Wertung.Wertung)
+    (hs : s.instrumentMissbraucht = .offen) (h : haftung s ≠ .selbstbehaltOffen) :
+    haftung { s with instrumentMissbraucht := w } = haftung s := by
+  have e1 : autorisiert { s with instrumentMissbraucht := w } = autorisiert s := rfl
+  have e2 : ausschlussAbs56 { s with instrumentMissbraucht := w } = ausschlussAbs56 s := rfl
+  have e3 : beweisErbracht { s with instrumentMissbraucht := w } = beweisErbracht s := rfl
+  have e4 : ausschlussAbs2 { s with instrumentMissbraucht := w } = ausschlussAbs2 s := rfl
+  have e5 : ({ s with instrumentMissbraucht := w }).betruegerischeAbsicht = s.betruegerischeAbsicht := rfl
+  have e6 : ({ s with instrumentMissbraucht := w }).verletzung63 = s.verletzung63 := rfl
+  have e7 : ({ s with instrumentMissbraucht := w }).instrumentMissbraucht = w := rfl
+  unfold haftung at h ⊢
+  rw [e1, e2, e3, e4, e5, e6, e7]
+  rw [hs] at h
+  cases w
+  all_goals
+    repeat' split
+    all_goals first | rfl | simp_all
 
 /-- Befund: Der Zahler haftet nie auf mehr als den Schaden. -/
 theorem haftung_nie_ueber_schaden (s : Sachverhalt) :

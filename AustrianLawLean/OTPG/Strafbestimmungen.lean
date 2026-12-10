@@ -62,7 +62,7 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "Organtransplantationsgesetz
 * **Nicht im Katalog (`todesfeststellung_nicht_in_18`, `formfehler_nicht_in_18`):** § 18 nennt die
   Verletzung des § 5 Abs 2 (Todesfeststellung, unbeteiligter Arzt) nicht und bei der Lebendspende nur
   die fehlende Einwilligung und die fehlende Aufklärung (Z 9), nicht die Formmängel nach § 8 Abs 4.
-  Das Modell sagt dafür `none`: nach § 18 nicht ausdrücklich erfasst. Das heißt **nicht** „straflos“;
+  Das Modell sagt dafür `nichtErfasst` (bei der Lebendspende `none`): nach § 18 nicht ausdrücklich erfasst. Das heißt **nicht** „straflos“;
   andere Gesetze (etwa das Strafgesetzbuch) sind nicht modelliert. Ob ein formmangelhaft erklärtes
   Einverständnis noch eine „Einwilligung“ im Sinn der Z 9 ist, ist eine **Lesart** ohne Rechtsprechung.
 * **Versuch (`versuch_nur_abs2`):** Strafbar ist der Versuch nur bei den Fällen des Abs 2. Ob das auch
@@ -142,19 +142,35 @@ def Verstoss.hoechststrafe (v : Verstoss) (gefahrOderZweimal : Bool) : Nat :=
 def Verstoss.versuchStrafbar (v : Verstoss) : Option Bool :=
   if v.istAbs2 then some true else none
 
+/-- Einordnung eines Ausgangs der Entnahmeprüfung nach § 18: ein Verstoß, kein Verstoß, im Katalog nicht erfasst oder **offen**
+    (der Verstoß hängt an einer nicht entschiedenen Wertung; AP 177). -/
+inductive Einordnung where
+  /-- Der Ausgang ist der Verstoß `v`. -/
+  | verstoss (v : Verstoss)
+  /-- Die Entnahme ist zulässig; es liegt kein Verstoß vor. -/
+  | keinVerstoss
+  /-- Der Ausgang ist unzulässig, steht aber nicht im Katalog des § 18 (nicht: straflos). -/
+  | nichtErfasst
+  /-- Ob ein Verstoß vorliegt, ist nicht entschieden (die Wertung `entnahmeeinheitGeeignet` ist offen). Das ist **nicht**
+      „kein Verstoß“: Entschiede die Wertung mit `nein`, läge `a2z6` vor. -/
+  | offen
+  deriving DecidableEq, Repr
+
 /-- Anwendung auf die Entnahme bei Verstorbenen: Welche Verstoßart ein unzulässiger Ausgang der
-    Prüfung nach `Verstorbene` ist. `none` heißt: § 18 nennt den Fall nicht ausdrücklich (nicht:
-    straflos), oder es liegt kein Verstoß vor. Die Verletzung des § 5 Abs 2 (Todesfeststellung) steht
+    Prüfung nach `Verstorbene` ist. `nichtErfasst`: § 18 nennt den Fall nicht ausdrücklich (nicht:
+    straflos); `keinVerstoss`: die Entnahme ist zulässig; `offen`: bei `entnahmeeinheitOffen` ist nicht entschieden, ob
+    `a2z6` vorliegt (`ausEntnahme_entnahmeeinheit`). Die Verletzung des § 5 Abs 2 (Todesfeststellung) steht
     nicht im Katalog. -/
-def Verstoss.ausEntnahme : Verstorbene.Ergebnis → Option Verstoss
-  | .unzulaessigWiderspruch => some .a2z4
-  | .unzulaessigVerunstaltung => some .a2z5
-  | .unzulaessigEntnahmeeinheit => some .a2z6
-  | .registerNichtAbgefragt => some .a2z7
-  | .zulaessig => none
-  | .unzulaessigTodNichtFestgestellt => none
-  | .unzulaessigFeststellerBeteiligt => none
-  | .unzulaessigKeinZweck => none
+def Verstoss.ausEntnahme : Verstorbene.Ergebnis → Einordnung
+  | .unzulaessigWiderspruch => .verstoss .a2z4
+  | .unzulaessigVerunstaltung => .verstoss .a2z5
+  | .unzulaessigEntnahmeeinheit => .verstoss .a2z6
+  | .registerNichtAbgefragt => .verstoss .a2z7
+  | .zulaessig => .keinVerstoss
+  | .unzulaessigTodNichtFestgestellt => .nichtErfasst
+  | .unzulaessigFeststellerBeteiligt => .nichtErfasst
+  | .unzulaessigKeinZweck => .nichtErfasst
+  | .entnahmeeinheitOffen => .offen
 
 /-- Anwendung auf die Lebendspende: Verstoßart des unzulässigen Ausgangs. `none`: nicht ausdrücklich
     erfasst (nicht: straflos) oder kein Verstoß. Z 9 nennt nur die fehlende Einwilligung und die
@@ -203,7 +219,7 @@ theorem versuch_nur_abs2 (v : Verstoss) :
 
 /-- Befund: Die Entnahme trotz wirksamen Widerspruchs ist Abs 2 Z 4 (bis 36 340 Euro). -/
 theorem widerspruch_missachtet (e : Entnahme) (h : e.widerspruch.wirksam = true) :
-    Verstoss.ausEntnahme e.ergebnis = some .a2z4 ∧
+    Verstoss.ausEntnahme e.ergebnis = .verstoss .a2z4 ∧
     (Verstoss.a2z4).hoechststrafe false = 36340 := by
   rw [widerspruch_geht_vor e h]
   decide
@@ -220,14 +236,23 @@ theorem minderjaehrige_spenderin (s : Spende)
 theorem abfrage_eigens_strafbar :
     Verstoss.ausEntnahme
         ({ todFestgestellt := true, registerAbgefragt := false } : Entnahme).ergebnis
-      = some .a2z7 := by
+      = .verstoss .a2z7 := by
   decide
 
 /-- Befund: Die Verletzung des § 5 Abs 2 (Todesfeststellung) steht nicht im Katalog des § 18; das
-    Modell sagt `none`, nicht „straflos“. -/
+    Modell sagt `nichtErfasst`, nicht „straflos“. -/
 theorem todesfeststellung_nicht_in_18 :
     Verstoss.ausEntnahme
-        ({ todFestgestellt := false } : Entnahme).ergebnis = none := by
+        ({ todFestgestellt := false } : Entnahme).ergebnis = .nichtErfasst := by
+  decide
+
+/-- **Befund (AP 177):** Ist die Entnahmeeinheit ungeeignet (`nein`), ist die Entnahme ein Verstoß nach Abs 2 Z 6; ist die Eignung nicht
+    entschieden (`offen`) und besteht keine andere Hürde, ist die Einordnung `offen`, nicht „kein Verstoß“; ist sie geeignet (`ja`),
+    liegt keiner vor. -/
+theorem ausEntnahme_entnahmeeinheit :
+    Verstoss.ausEntnahme ({ ohneWiderspruch with entnahmeeinheitGeeignet := .nein } : Entnahme).ergebnis = .verstoss .a2z6 ∧
+    Verstoss.ausEntnahme ({ ohneWiderspruch with entnahmeeinheitGeeignet := .offen } : Entnahme).ergebnis = .offen ∧
+    Verstoss.ausEntnahme ({ ohneWiderspruch with entnahmeeinheitGeeignet := .ja } : Entnahme).ergebnis = .keinVerstoss := by
   decide
 
 /-- Befund (Lesart): Ein Formmangel der Einwilligung (§ 8 Abs 4) steht nicht in Z 9; das Modell sagt

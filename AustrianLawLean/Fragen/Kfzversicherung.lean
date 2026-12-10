@@ -78,7 +78,8 @@ open KHVG.Laufzeit in
     10. Februar noch kündigen, und am 11. Februar?
     **Antwort:** Ja, im Modell für den 10. Februar: Du kannst binnen eines Monats ab Mitteilung kündigen
     (§ 14a Abs 1 KHVG). Am 11. Februar wäre die Monatsfrist vorbei, dann bleibt nur die Kündigung zum
-    Ablauf des Vertragsjahres (§ 14 Abs 2 KHVG), spätestens einen Monat vorher. -/
+    Ablauf des Vertragsjahres (§ 14 Abs 2 KHVG), spätestens einen Monat vorher; das Modell liest das streng
+    (bei Ablauf am 1. April 2027 spätestens am 28. Februar, siehe `KHVG/Laufzeit.lean`, Annahme 2). -/
 theorem frage_kuendigung_praemienerhoehung :
     kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = true ∧
     kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = false := by

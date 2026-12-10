@@ -88,9 +88,11 @@ open Zustaendigkeit (Organ)
 def verantwortlichkeit (t : VbVG.Verantwortlichkeit.Tat) : VbVG.Verantwortlichkeit.Ergebnis :=
   VbVG.Verantwortlichkeit.ergebnis { t with finanzvergehen := false }
 
-/-- Ist der Verband für das Finanzvergehen verantwortlich (durch Entscheidungsträger oder Mitarbeiter)? -/
-def verantwortlich (t : VbVG.Verantwortlichkeit.Tat) : Bool :=
-  VbVG.Verantwortlichkeit.verantwortlich { t with finanzvergehen := false }
+/-- Steht fest, dass der Verband für das Finanzvergehen verantwortlich ist (durch Entscheidungsträger oder Mitarbeiter)? `false` heißt
+    **nicht** „nicht verantwortlich“: Bei offener Schuld des Entscheidungsträgers ist es auch `false` (`verantwortlichkeit` sagt dann
+    `schuldOffen`, `folge` sagt `verantwortlichkeitOffen`). -/
+def verantwortlichFestgestellt (t : VbVG.Verantwortlichkeit.Tat) : Bool :=
+  VbVG.Verantwortlichkeit.verantwortlichFestgestellt { t with finanzvergehen := false }
 
 /-- Befund: Gehört ein Finanzvergehen zur Anknüpfungstat, verweist das VbVG an das FinStrG: Das Ergebnis des
     VbVG-Moduls lautet `finanzvergehenNachFinStrG` (wenn das Gebilde ein Verband ist). -/
@@ -126,17 +128,27 @@ inductive Folge where
   | geldbusse (hoechstCent : Nat)
   /-- Nicht verantwortlich, mit Grund (kein „straflos“-Urteil über die Tat). -/
   | nichtVerantwortlich (grund : VbVG.Verantwortlichkeit.Ergebnis)
+  /-- Die Verantwortlichkeit hängt an der nicht entschiedenen Schuld eines Entscheidungsträgers (`VbVG.Verantwortlichkeit.Ergebnis.schuldOffen`,
+      AP 177): weder eine Geldbuße noch „nicht verantwortlich“. -/
+  | verantwortlichkeitOffen
   deriving DecidableEq, Repr
 
 /-- Folge für den Verband: nur wenn er nach §§ 2, 3 VbVG verantwortlich ist, gibt es eine Verbandsgeldbuße. -/
 def folge (t : VbVG.Verantwortlichkeit.Tat) (d : Delikt) (w : Nat) (o : Organ) (g : Bool) : Folge :=
-  if verantwortlich t then .geldbusse (verbandsgeldbusseHoechst d w o g)
+  if verantwortlichFestgestellt t then .geldbusse (verbandsgeldbusseHoechst d w o g)
+  else if verantwortlichkeit t = .schuldOffen then .verantwortlichkeitOffen
   else .nichtVerantwortlich (verantwortlichkeit t)
 
-/-- Befund: Es gibt nur dann eine Verbandsgeldbuße, wenn der Verband verantwortlich ist. -/
+/-- Befund: Es gibt nur dann eine Verbandsgeldbuße, wenn feststeht, dass der Verband verantwortlich ist; sonst ist die Folge
+    „nicht verantwortlich“ oder „offen“, nie eine Geldbuße. -/
 theorem geldbusse_nur_wenn_verantwortlich (t : VbVG.Verantwortlichkeit.Tat) (d : Delikt) (w : Nat) (o : Organ)
-    (g : Bool) (h : verantwortlich t = false) : ∃ e, folge t d w o g = .nichtVerantwortlich e := by
-  exact ⟨verantwortlichkeit t, by simp [folge, h]⟩
+    (g : Bool) (h : verantwortlichFestgestellt t = false) :
+    (∃ e, folge t d w o g = .nichtVerantwortlich e) ∨ folge t d w o g = .verantwortlichkeitOffen := by
+  unfold folge
+  simp only [h]
+  by_cases hs : verantwortlichkeit t = .schuldOffen
+  · right; simp [hs]
+  · left; exact ⟨verantwortlichkeit t, by simp [hs]⟩
 
 /-- Befund (§ 28a Abs 2): Vor der Finanzstrafbehörde ist die Verbandsgeldbuße höchstens so hoch wie die
     angedrohte Geldstrafe (ohne Abgabenbetrug, der nur vor Gericht verhandelt wird). -/
@@ -185,14 +197,16 @@ theorem abgabenbetrug_verband :
 
 /-- Befund (§ 3 Abs 3 VbVG): Mitarbeitertat ohne Organisationsmangel: Der Verband ist nicht verantwortlich;
     mit Organisationsmangel ist er es, vor Gericht mit dem Höchstmaß 1,5-fach (Bedarf der Freiheitsstrafe
-    angenommen), ebenso eine Tat eines Entscheidungsträgers zu Gunsten des Verbandes. -/
+    angenommen), ebenso eine Tat eines Entscheidungsträgers zu Gunsten des Verbandes. Angenommen (Wertung, mit `ja` entschieden): der
+    Entscheidungsträger (`gf`) handelte schuldhaft; bliebe die Schuld `offen`, wäre die Folge `verantwortlichkeitOffen`, keine Geldbuße. -/
 theorem mitarbeitertat_ohne_mangel :
     let ohne : VbVG.Verantwortlichkeit.Tat :=
       { taeter := .arbeitsverhaeltnis, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true,
         mitarbeiterVorsatz := true }
     let mit : VbVG.Verantwortlichkeit.Tat := { ohne with organisationsmangel := true }
     let gf : VbVG.Verantwortlichkeit.Tat :=
-      { taeter := .vertretungsbefugt, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true }
+      { taeter := .vertretungsbefugt, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true,
+        schuldhaft := .ja }
     folge ohne .hinterziehung 10000000 .gericht true
       = .nichtVerantwortlich .organisationsmangelFehlt ∧
     folge mit .hinterziehung 10000000 .gericht true = .geldbusse 30000000 ∧
@@ -200,7 +214,8 @@ theorem mitarbeitertat_ohne_mangel :
     folge { gf with gebilde := .einzelunternehmer } .hinterziehung 10000000 .gericht true
       = .nichtVerantwortlich .keinVerband ∧
     folge { gf with zuGunsten := false } .hinterziehung 10000000 .gericht true
-      = .nichtVerantwortlich .keinBezugZumVerband := by
+      = .nichtVerantwortlich .keinBezugZumVerband ∧
+    folge { gf with schuldhaft := .offen } .hinterziehung 10000000 .gericht true = .verantwortlichkeitOffen := by
   decide
 
 end AustrianLawLean.FinStrG.Verband

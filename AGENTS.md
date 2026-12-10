@@ -30,6 +30,20 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 
 ## 2. Wie neue Arbeitspakete (Milestones) definiert werden
 
+**Was steht als Nächstes an? Nachsehen, in dieser Reihenfolge:**
+
+1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
+   oder sich überlappen; jedes PR wird reviewt, bevor es gepusht wird (Ablauf und Wünsche an Beitragende in
+   `CONTRIBUTING.md`).
+2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
+   Kommentare fremder Konten
+   (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
+3. **Neue Gesetze und Änderungen:** Quelle A unten (`tools/ris.py stand`, `tools/ris.py aenderungen`);
+   Aktualisierungen gehen neuen Modulen vor.
+4. **Plan:** `PLAN.md`, Abschnitt „Nächste Sitzung“ und die offenen Arbeitspakete (nicht durchgestrichen),
+   dann Quelle B.
+5. **Offene Issues aus Reviews:** die eigenen Issues, gesammelt abarbeiten, wenn 1 bis 4 nichts ergeben.
+
 Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüft werden:
 
 ### Quelle A: Aktualisierungs- und Änderungs-Check (immer zuerst!)
@@ -84,7 +98,11 @@ prüfbar und aussagekräftig** ist:
    * **Kein `sorry`, kein `axiom`, kein `native_decide`, kein `#exit`, kein `debug.*`.**
    * Deutsche Bezeichner und Kommentare, keine Umlaute in Dateinamen.
    * Geld in ganzen Cent (`Int`/`Nat`), Quoten als `Rat` oder ganzzahlige Kreuzmultiplikation.
-   * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden.
+   * Unbestimmte Rechtsbegriffe und Ermessen werden als Parameter modelliert, nicht erfunden. Eine Wertung hat den Typ
+     `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), nie `Bool := true` oder `:= false`; als Voreinstellung ist nur `.offen`
+     erlaubt (sichtbar im Feld), nie `.ja` oder `.nein`. Der Ergebnistyp hat dafür einen eigenen Offen-Ausgang, und eine Bool-Funktion
+     „steht fest“ heißt `…Festgestellt` oder `…Feststehend` (ihr `false` darf nicht wie „nein“ wirken). Wer eine Wertung entscheidet,
+     nennt die Annahme dort, wo der Leser das Ergebnis liest (Näheres im Kopf von `Grundlagen/Wertung.lean`).
    * Gesetzesverweise sind Lean-Imports.
    * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
      oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Verbandsverantwortlichkeit: Verband, Entscheidungsträger, Mitarbeiter (§§ 1 bis 3 VbVG)
 
@@ -74,6 +76,13 @@ Abgefragt: `ris.py judikatur "VbVG §3" --gericht Justiz` (RIS, 4. Dezember 2026
 * **Entscheidungsträger und Mitarbeiter schließen einander aus (`nie_beides`):** Das Modell ordnet
   jede Stellung genau einer Gruppe oder keiner zu. Wer beides sein könnte (etwa ein Geschäftsführer
   mit Dienstvertrag), ist als Entscheidungsträger zu führen (Annahme des Modells).
+
+**Wertung Schuld (AP 177):** Ob der Täter „schuldhaft“ gehandelt hat (§ 3 Abs 2), ist eine `Grundlagen.Wertung.Wertung` (`ja`,
+`nein`, `offen`), früher `Bool := true`; die Voreinstellung ist `offen`. Sie zählt nur bei der Tat eines Entscheidungsträgers (bei
+Mitarbeitern ist die Schuld unerheblich, `mitarbeiter_schuld_unerheblich`). Bei `offen` und sonst erfüllten Voraussetzungen liefert
+`ergebnis` den Ausgang `schuldOffen` (weder verantwortlich noch nicht verantwortlich), `verantwortlichFestgestellt` ist dann `false` im Sinn
+von „nicht festgestellt“ (nicht „nicht verantwortlich“). Steht schon ohne die Schuld fest, dass der Verband nicht verantwortlich ist (kein Verband, kein Bezug, keine
+Rechtswidrigkeit …), bleibt es bei jeder Entscheidung dabei (`ergebnis_schuld_offen_bleibt`).
 
 **Annahmen:** (1) `zuGunsten` und `pflichtverletzung` sind Wertungen; es genügt eine (RS0132041).
 (2) Für Verbände, die Kapitalgesellschaften sind, gilt § 1 Abs 2 (juristische Person); für Vereine und
@@ -187,8 +196,9 @@ structure Tat where
   pflichtverletzung : Bool := false
   /-- § 3 Abs 2 und Abs 3 Z 1: Der Täter hat den Tatbestand rechtswidrig verwirklicht. -/
   rechtswidrig : Bool := true
-  /-- § 3 Abs 2: Der Täter hat schuldhaft gehandelt. -/
-  schuldhaft : Bool := true
+  /-- § 3 Abs 2: Der Täter hat schuldhaft gehandelt (Wertung; seit AP 177 `Wertung`, Voreinstellung `offen`, früher `Bool := true`;
+      zählt nur bei Entscheidungsträgern). -/
+  schuldhaft : Grundlagen.Wertung.Wertung := .offen
   /-- § 3 Abs 3 Z 1: Die Straftat setzt vorsätzliches Handeln voraus (sonst: Fahrlässigkeitsdelikt). -/
   vorsatzdelikt : Bool := false
   /-- § 3 Abs 3 Z 1: Der Mitarbeiter hat vorsätzlich gehandelt. -/
@@ -215,6 +225,9 @@ inductive Ergebnis where
   | anknuepfungstatFehlt
   /-- § 3 Abs 3 Z 2: Der Organisationsmangel fehlt. -/
   | organisationsmangelFehlt
+  /-- § 3 Abs 2: Der Täter ist Entscheidungsträger, Bezug zum Verband und Rechtswidrigkeit liegen vor, aber ob er schuldhaft gehandelt
+      hat, ist nicht entschieden (AP 177): Der Verband ist weder als verantwortlich festgestellt noch als nicht verantwortlich. -/
+  | schuldOffen
   /-- § 3 Abs 1 und 2: Der Verband ist für die Tat eines Entscheidungsträgers verantwortlich. -/
   | verantwortlichDurchEntscheidungstraeger
   /-- § 3 Abs 1 und 3: Der Verband ist für die Tat von Mitarbeitern verantwortlich. -/
@@ -229,6 +242,15 @@ def bezug (t : Tat) : Bool := t.zuGunsten || t.pflichtverletzung
 def mitarbeiterTatErfuellt (t : Tat) : Bool :=
   t.rechtswidrig && (if t.vorsatzdelikt then t.mitarbeiterVorsatz else t.mitarbeiterSorgfaltswidrig)
 
+/-- § 3 Abs 2: Tat eines Entscheidungsträgers, Bezug liegt vor: Rechtswidrigkeit und Schuld. Ohne Rechtswidrigkeit fehlt die
+    Anknüpfungstat; die Schuld ist `ja` (verantwortlich), `nein` (Anknüpfungstat fehlt) oder `offen` (`schuldOffen`). -/
+def schuldErgebnis (rechtswidrig : Bool) (schuld : Grundlagen.Wertung.Wertung) : Ergebnis :=
+  if !rechtswidrig then .anknuepfungstatFehlt
+  else match schuld with
+    | .ja => .verantwortlichDurchEntscheidungstraeger
+    | .nein => .anknuepfungstatFehlt
+    | .offen => .schuldOffen
+
 /-- §§ 1 bis 3 VbVG: Prüfreihenfolge Verband, Finanzvergehen, Bezug (Abs 1), Täter, Anknüpfungstat,
     Organisationsmangel (nur Mitarbeiter). -/
 def ergebnis (t : Tat) : Ergebnis :=
@@ -236,16 +258,17 @@ def ergebnis (t : Tat) : Ergebnis :=
   else if t.finanzvergehen then .finanzvergehenNachFinStrG
   else if !bezug t then .keinBezugZumVerband
   else if istEntscheidungstraeger t.taeter then
-    (if t.rechtswidrig && t.schuldhaft then .verantwortlichDurchEntscheidungstraeger
-     else .anknuepfungstatFehlt)
+    schuldErgebnis t.rechtswidrig t.schuldhaft
   else if istMitarbeiter t.taeter then
     (if !mitarbeiterTatErfuellt t then .anknuepfungstatFehlt
      else if !t.organisationsmangel then .organisationsmangelFehlt
      else .verantwortlichDurchMitarbeiter)
   else .taeterGehoertNichtDazu
 
-/-- Ist der Verband verantwortlich (egal wodurch)? -/
-def verantwortlich (t : Tat) : Bool :=
+/-- Steht fest, dass der Verband verantwortlich ist (egal wodurch)? `true` heißt: ja, es steht fest. `false` heißt **nicht** „nicht
+    verantwortlich“: bei `schuldOffen` ist es auch `false`, weil nichts entschieden ist (siehe `Ergebnis.schuldOffen`); ob der Verband
+    nicht verantwortlich ist oder die Frage offen ist, sagt `ergebnis`. -/
+def verantwortlichFestgestellt (t : Tat) : Bool :=
   ergebnis t == .verantwortlichDurchEntscheidungstraeger ||
   ergebnis t == .verantwortlichDurchMitarbeiter
 
@@ -259,7 +282,7 @@ theorem abs1_alternativ (t : Tat) :
   rfl
 
 /-- Befund (§ 3 Abs 3 Z 1): Die Schuld des Mitarbeiters ist unerheblich. -/
-theorem mitarbeiter_schuld_unerheblich (t : Tat) (h : istMitarbeiter t.taeter = true) (b : Bool) :
+theorem mitarbeiter_schuld_unerheblich (t : Tat) (h : istMitarbeiter t.taeter = true) (b : Grundlagen.Wertung.Wertung) :
     ergebnis { t with schuldhaft := b } = ergebnis t := by
   have : istEntscheidungstraeger t.taeter = false := by
     cases ht : t.taeter <;> simp_all [istEntscheidungstraeger, istMitarbeiter]
@@ -268,9 +291,24 @@ theorem mitarbeiter_schuld_unerheblich (t : Tat) (h : istMitarbeiter t.taeter = 
 /-- Befund (§ 3 Abs 2): Ein nicht schuldhaft handelnder Entscheidungsträger löst die
     Verantwortlichkeit nicht aus. -/
 theorem entscheidungstraeger_braucht_schuld (t : Tat) (h : istEntscheidungstraeger t.taeter = true)
-    (hs : t.schuldhaft = false) : verantwortlich t = false := by
+    (hs : t.schuldhaft = .nein) : verantwortlichFestgestellt t = false := by
   cases hg : istVerband t.gebilde <;> cases hf : t.finanzvergehen <;> cases hb : bezug t <;>
-    simp [verantwortlich, ergebnis, h, hs, hg, hf, hb]
+    cases hr : t.rechtswidrig <;> simp [verantwortlichFestgestellt, ergebnis, h, hs, hg, hf, hb, schuldErgebnis, hr]
+
+/-- **Satz (offene Wertung, AP 177):** Ist die Schuld offen und das Ergebnis dennoch nicht `schuldOffen` (der Verband ist schon aus
+    einem anderen Grund nicht verantwortlich: kein Verband, Finanzvergehen, kein Bezug, keine Rechtswidrigkeit, Täter gehört nicht
+    dazu, oder ein Mitarbeiter-Ausgang), so bleibt das Ergebnis bei jeder Entscheidung der Wertung gleich. Die Schuld muss dann nicht
+    geklärt werden. -/
+theorem ergebnis_schuld_offen_bleibt (t : Tat) (w : Grundlagen.Wertung.Wertung) (h : t.schuldhaft = .offen)
+    (hb : ergebnis t ≠ .schuldOffen) : ergebnis { t with schuldhaft := w } = ergebnis t := by
+  have em : mitarbeiterTatErfuellt { t with schuldhaft := w } = mitarbeiterTatErfuellt t := rfl
+  have eb : bezug { t with schuldhaft := w } = bezug t := rfl
+  unfold ergebnis at hb ⊢
+  dsimp only
+  rw [em, eb]
+  rw [h] at hb
+  cases hV : istVerband t.gebilde <;> cases hF : t.finanzvergehen <;> cases hE : istEntscheidungstraeger t.taeter <;>
+    cases hB : bezug t <;> cases hr : t.rechtswidrig <;> cases w <;> simp_all [schuldErgebnis]
 
 /-- Befund (§ 3 Abs 2 gegen Abs 3 Z 2): Bei der Tat eines Entscheidungsträgers ist ein
     Organisationsmangel für die Verantwortlichkeit unerheblich. -/
@@ -280,21 +318,21 @@ theorem organisationsmangel_nur_bei_mitarbeitern (t : Tat) (h : istEntscheidungs
 
 /-- Befund (§ 3 Abs 3 Z 2): Bei der Tat eines Mitarbeiters ist der Organisationsmangel unverzichtbar. -/
 theorem mitarbeitertat_braucht_organisationsmangel (t : Tat) (h : istMitarbeiter t.taeter = true)
-    (hm : t.organisationsmangel = false) : verantwortlich t = false := by
+    (hm : t.organisationsmangel = false) : verantwortlichFestgestellt t = false := by
   have : istEntscheidungstraeger t.taeter = false := by
     cases ht : t.taeter <;> simp_all [istEntscheidungstraeger, istMitarbeiter]
   cases hg : istVerband t.gebilde <;> cases hf : t.finanzvergehen <;> cases hb : bezug t <;>
     cases hm2 : mitarbeiterTatErfuellt t <;>
-    simp [verantwortlich, ergebnis, this, h, hm, hg, hf, hb, hm2]
+    simp [verantwortlichFestgestellt, ergebnis, this, h, hm, hg, hf, hb, hm2]
 
 /-- Befund (§ 3 Abs 3 Z 1): Bei einem Vorsatzdelikt genügt ein bloß fahrlässig handelnder Mitarbeiter
     nicht. -/
 theorem vorsatzdelikt_braucht_vorsatz_des_mitarbeiters (t : Tat) (h : istMitarbeiter t.taeter = true)
-    (hv : t.vorsatzdelikt = true) (hm : t.mitarbeiterVorsatz = false) : verantwortlich t = false := by
+    (hv : t.vorsatzdelikt = true) (hm : t.mitarbeiterVorsatz = false) : verantwortlichFestgestellt t = false := by
   have : istEntscheidungstraeger t.taeter = false := by
     cases ht : t.taeter <;> simp_all [istEntscheidungstraeger, istMitarbeiter]
   cases hg : istVerband t.gebilde <;> cases hf : t.finanzvergehen <;> cases hb : bezug t <;>
-    simp [verantwortlich, ergebnis, this, h, hv, hm, hg, hf, hb, mitarbeiterTatErfuellt]
+    simp [verantwortlichFestgestellt, ergebnis, this, h, hv, hm, hg, hf, hb, mitarbeiterTatErfuellt]
 
 /-! ## Nicht-Leerheit: jeder Ausgang kommt vor -/
 
@@ -306,15 +344,36 @@ theorem beispiele_ergebnis :
       = .finanzvergehenNachFinStrG ∧
     ergebnis { taeter := .vertretungsbefugt } = .keinBezugZumVerband ∧
     ergebnis { taeter := .dritter, zuGunsten := true } = .taeterGehoertNichtDazu ∧
-    ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, schuldhaft := false }
+    ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, schuldhaft := .nein }
       = .anknuepfungstatFehlt ∧
+    ergebnis { taeter := .vertretungsbefugt, zuGunsten := true } = .schuldOffen ∧
     ergebnis { taeter := .arbeitsverhaeltnis, pflichtverletzung := true } = .anknuepfungstatFehlt ∧
     ergebnis { taeter := .arbeitsverhaeltnis, pflichtverletzung := true, mitarbeiterSorgfaltswidrig := true }
       = .organisationsmangelFehlt ∧
-    ergebnis { taeter := .vertretungsbefugt, zuGunsten := true } = .verantwortlichDurchEntscheidungstraeger ∧
+    ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, schuldhaft := .ja } = .verantwortlichDurchEntscheidungstraeger ∧
     ergebnis { taeter := .ueberlassen, zuGunsten := true, mitarbeiterSorgfaltswidrig := true,
                organisationsmangel := true } = .verantwortlichDurchMitarbeiter := by
   decide
+
+/-- **Beispiel (was bei offener Schuld feststeht, AP 177):** Ohne Bezug zum Verband, ohne Rechtswidrigkeit oder bei einem Täter, der
+    nicht dazugehört, ist das Ergebnis schon bei offener Schuld festgelegt und bleibt bei jeder Entscheidung gleich
+    (`ergebnis_schuld_offen_bleibt`); die Verantwortlichkeit ist dann in jedem Fall nicht festgestellt (`verantwortlichFestgestellt` ist `false`). Mit Bezug und Rechtswidrigkeit hängt sie
+    an der Schuld: `ja` verantwortlich, `nein` Anknüpfungstat fehlt, `offen` schuldOffen. -/
+theorem beispiele_schuld_offen :
+    let t : Tat := { taeter := .vertretungsbefugt }
+    ergebnis t = .keinBezugZumVerband ∧ ergebnis { t with schuldhaft := .ja } = .keinBezugZumVerband ∧
+    ergebnis { t with schuldhaft := .nein } = .keinBezugZumVerband ∧
+    ergebnis { t with zuGunsten := true, rechtswidrig := false } = .anknuepfungstatFehlt ∧
+    ergebnis { t with zuGunsten := true, rechtswidrig := false, schuldhaft := .ja } = .anknuepfungstatFehlt ∧
+    ergebnis { t with zuGunsten := true } = .schuldOffen ∧
+    ergebnis { t with zuGunsten := true, schuldhaft := .ja } = .verantwortlichDurchEntscheidungstraeger ∧
+    ergebnis { t with zuGunsten := true, schuldhaft := .nein } = .anknuepfungstatFehlt ∧
+    verantwortlichFestgestellt { t with zuGunsten := true } = false := by
+  decide
+
+/-- `ergebnis_schuld_offen_bleibt` angewendet (Nicht-Leerheit der Annahmen: Schuld offen, Ergebnis nicht `schuldOffen`). -/
+example : ergebnis { taeter := .vertretungsbefugt, schuldhaft := .ja } = ergebnis { taeter := .vertretungsbefugt } :=
+  ergebnis_schuld_offen_bleibt { taeter := .vertretungsbefugt } .ja rfl (by decide)
 
 /-- Nicht-Leerheit zu § 1: jedes Gebilde, Ausnahmen mit und ohne Vollziehung bzw. Seelsorge. -/
 theorem beispiele_verband :

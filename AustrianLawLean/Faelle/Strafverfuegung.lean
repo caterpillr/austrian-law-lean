@@ -120,14 +120,15 @@ theorem mara_beschwerde :
   decide
 
 /-- Teil 5: Hat Mara den Einspruch versäumt, weil sie unvorhergesehen im Krankenhaus lag (entlassen am
-    Montag 11. Jänner 2027), kommt Wiedereinsetzung bis 25. Jänner in Betracht, bei grobem Verschulden nie. -/
+    Montag 11. Jänner 2027), kommt Wiedereinsetzung bis 25. Jänner in Betracht, bei grobem Verschulden nie. Angenommen (Wertung,
+    seit AP 177 ausdrücklich): Mara erleidet durch die Versäumung einen Rechtsnachteil (`rechtsnachteil := .ja`). -/
 theorem mara_wiedereinsetzung :
     AVG.Bescheid.entscheide kalender2026
       { grund := .ereignis true true .mindererGrad, wegfall := tagNr 2027 1 11,
-        antragTag := tagNr 2027 1 25 } = .zuBewilligen ∧
+        antragTag := tagNr 2027 1 25, rechtsnachteil := .ja } = .zuBewilligen ∧
     AVG.Bescheid.entscheide kalender2026
       { grund := .ereignis true true .grob, wegfall := tagNr 2027 1 11,
-        antragTag := tagNr 2027 1 25 } = .keinGrund := by
+        antragTag := tagNr 2027 1 25, rechtsnachteil := .ja } = .keinGrund := by
   decide
 
 /-- Teil 6: Verfahrensart. Für 150 Euro wegen dienstlicher Wahrnehmung ist die Strafverfügung möglich,

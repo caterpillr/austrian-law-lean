@@ -1,5 +1,6 @@
 import AustrianLawLean.WEG.Frist
 import AustrianLawLean.WEG.Beschluss
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Änderungen durch einen Wohnungseigentümer, Zustimmungsfiktion, Ladestationen (§ 16 WEG 2002)
@@ -102,6 +103,16 @@ Wortlaut steht.
   Jahren nach Errichtung muss niemand seine Einzelladestation zugunsten einer gemeinsamen Ladeanlage
   aufgeben, auch wenn ein Beschluss gefasst ist und die gemeinsame Anlage läuft.
 
+## Wertungen (AP 177)
+
+Die Wertung „zumutbar“ (Abs 2 Z 3: dem Betroffenen bei billiger Abwägung aller Interessen zumutbar) ist seit AP 177 vom Typ
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`. Die Voreinstellung ist `offen`, nicht `ja`: Wer sie
+nicht angibt, hat sie nicht entschieden. Sie zählt nur bei fremden Objekten (Z 3). `ersetzbarW` rechnet die Ersetzbarkeit nach
+Kleene (`ja`, `nein`, `offen`); eine Bool-Funktion „ersetzbar“ gibt es nicht mehr, weil `false` bei offener Wertung wie „nicht ersetzbar“
+gelesen würde. `zustimmung` und `ausgang` haben für den offenen Fall den Ausgang `erforderlichErsetzungOffen` beziehungsweise
+`ersetzungOffen`. Steht schon bei offener Wertung fest, dass die Zustimmung ersetzbar ist (oder nicht), bleibt es dabei
+(`ersetzbarW_bleibt`); vorgeführt sind beide Zweige (`zumutbar_offen_bleibt_ja`, `zumutbar_offen_bleibt_nein`).
+
 ## Nicht modelliert
 
 * Alle anderen Änderungen im Einzelnen: die Frage, ob eine Beeinträchtigung „möglich“, „schutzwürdig“,
@@ -185,8 +196,9 @@ def jedenfallsNichtVerweigerbar (a : Art) (anschlussUnmoeglich : Bool) : Bool :=
 /-! ## Zustimmung (Abs 2) -/
 
 /-- Eine geplante Änderung. Die Wertungen sind Parameter. Die Vorgaben beschreiben die unproblematische
-    Änderung: keine Schädigung, zumutbar, keine fremden Objekte; nur die Möglichkeit einer
-    Beeinträchtigung ist vorbelegt, damit ohne Angabe die Zustimmung verlangt wird. -/
+    Änderung: keine Schädigung, keine fremden Objekte; nur die Möglichkeit einer
+    Beeinträchtigung ist vorbelegt, damit ohne Angabe die Zustimmung verlangt wird. Die Wertung `zumutbar` ist seit AP 177 eine
+    `Wertung` mit Voreinstellung `offen` (früher `true`). -/
 structure Aenderung where
   art : Art
   /-- Abs 2 Satz 2: Eine Beeinträchtigung schutzwürdiger Interessen anderer Wohnungseigentümer ist
@@ -209,19 +221,45 @@ structure Aenderung where
   fremdeObjekte : Bool := false
   /-- Z 3: Die Änderung beeinträchtigt das Wohnungseigentum des Betroffenen wesentlich und dauernd. -/
   wesentlichUndDauernd : Bool := false
-  /-- Z 3: Die Änderung ist dem Betroffenen bei billiger Abwägung aller Interessen zumutbar. -/
-  zumutbar : Bool := true
+  /-- Z 3: Die Änderung ist dem Betroffenen bei billiger Abwägung aller Interessen zumutbar (Wertung; Voreinstellung `offen`,
+      nicht entschieden; zählt nur bei fremden Objekten). -/
+  zumutbar : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Z 3 als Wertung: ohne fremde Objekte `ja`; sonst `nein` bei wesentlicher und dauernder Beeinträchtigung, sonst die Wertung
+    `zumutbar`. -/
+def z3Wertung (a : Aenderung) : Grundlagen.Wertung.Wertung :=
+  if a.fremdeObjekte then (if a.wesentlichUndDauernd then .nein else a.zumutbar) else .ja
 
 /-- § 16 Abs 2 Satz 3: Die Zustimmung darf nicht verweigert werden und kann gerichtlich ersetzt werden,
     wenn Z 1 (keine Schädigung), Z 2 (bei allgemeinen Teilen: Übung des Verkehrs, wichtiges Interesse
     oder eine der „jedenfalls“-Änderungen) und Z 3 (bei fremden Objekten: nicht wesentlich und dauernd
-    beeinträchtigend und zumutbar) erfüllt sind. -/
-def ersetzbar (a : Aenderung) : Bool :=
-  a.keineSchaedigung &&
-    (!a.allgemeineTeile || a.uebungDesVerkehrs || a.wichtigesInteresse ||
-      jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich) &&
-    (!a.fremdeObjekte || (!a.wesentlichUndDauernd && a.zumutbar))
+    beeinträchtigend und zumutbar) erfüllt sind.
+
+    **Ehrlicher Ergebnistyp (AP 177):** Die Ersetzbarkeit der Zustimmung als `Wertung`: Kleene-„und“ aus Z 1 und Z 2 (Tatsachen) und
+    Z 3 (mit der Wertung `zumutbar`). `offen` heißt: Z 1 und Z 2 stehen fest und Z 3 hängt an der nicht entschiedenen Wertung. -/
+def ersetzbarW (a : Aenderung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool (a.keineSchaedigung &&
+      (!a.allgemeineTeile || a.uebungDesVerkehrs || a.wichtigesInteresse ||
+        jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich)))
+    (z3Wertung a)
+
+/-- **Satz (bestimmt bleibt bestimmt):** Steht die Ersetzbarkeit schon bei offener Wertung `zumutbar` fest (`ja` oder `nein`), so
+    bleibt es bei jeder Entscheidung der Wertung dabei. Die Wertung muss dann nicht entschieden werden. -/
+theorem ersetzbarW_bleibt (a : Aenderung) (w : Grundlagen.Wertung.Wertung) (h : a.zumutbar = .offen)
+    (hb : ersetzbarW a ≠ .offen) : ersetzbarW { a with zumutbar := w } = ersetzbarW a := by
+  have hm : Grundlagen.Wertung.Wertung.Verfeinert (ersetzbarW a) (ersetzbarW { a with zumutbar := w }) := by
+    unfold ersetzbarW
+    apply Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    unfold z3Wertung
+    simp only [h]
+    split
+    · split
+      · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+      · exact Grundlagen.Wertung.Wertung.offen_verfeinert _
+    · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hm hb).symm
 
 /-- Brauchen die anderen Wohnungseigentümer zuzustimmen? -/
 inductive Zustimmung where
@@ -233,13 +271,18 @@ inductive Zustimmung where
   | erforderlichErsetzbar
   /-- Die Zustimmung aller anderen ist nötig, und eine Verweigerung ist nicht ausgeschlossen. -/
   | erforderlichVerweigerbar
+  /-- Die Zustimmung aller anderen ist nötig; ob sie ersetzbar ist, hängt an der nicht entschiedenen Wertung `zumutbar` (AP 177):
+      Z 1 und Z 2 stehen fest, Z 3 ist offen. -/
+  | erforderlichErsetzungOffen
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 2 Satz 2 und 3. -/
+/-- § 16 Abs 2 Satz 2 und 3. Bei offener Wertung `zumutbar` (und sonst erfüllten Voraussetzungen) `erforderlichErsetzungOffen`. -/
 def zustimmung (a : Aenderung) : Zustimmung :=
   if !a.beeintraechtigungMoeglich then .nichtErforderlich
-  else if ersetzbar a then .erforderlichErsetzbar
-  else .erforderlichVerweigerbar
+  else match ersetzbarW a with
+    | .ja => .erforderlichErsetzbar
+    | .nein => .erforderlichVerweigerbar
+    | .offen => .erforderlichErsetzungOffen
 
 /-- Eine Ladestation für ein Elektrofahrzeug an einem Abstellplatz, die allgemeine Teile (Leitung durch
     die Garage) in Anspruch nimmt, schädigt nichts: Wenn sie zum Langsamladen ist, ist die Zustimmung
@@ -251,6 +294,41 @@ theorem wallbox_ersetzbar :
       = .erforderlichErsetzbar ∧
     zustimmung { art := .sonstige, beeintraechtigungMoeglich := false } = .nichtErforderlich := by decide
 
+/-- **Beispiel (offene Wertung, AP 177):** Eine Änderung nimmt Wohnungseigentumsobjekte anderer in Anspruch (Z 3), beeinträchtigt nicht
+    wesentlich und dauernd, schädigt nichts. Die Zumutbarkeit ist die Wertung: `ja` ergibt „ersetzbar“, `nein` „verweigerbar“, bleibt
+    sie `offen`, ergibt sich `erforderlichErsetzungOffen` (und `ersetzbarW` ist `offen`). -/
+theorem zumutbar_offen_beispiel :
+    let a : Aenderung := { art := .sonstige, fremdeObjekte := true }
+    zustimmung { a with zumutbar := .ja } = .erforderlichErsetzbar ∧
+    zustimmung { a with zumutbar := .nein } = .erforderlichVerweigerbar ∧
+    zustimmung a = .erforderlichErsetzungOffen ∧ ersetzbarW a = .offen := by decide
+
+/-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Beeinträchtigt die Änderung das Wohnungseigentum des Betroffenen
+    wesentlich und dauernd (Z 3) oder schädigt sie (Z 1), ist die Zustimmung nicht ersetzbar, gleich wie die Zumutbarkeit ausfällt:
+    Bei offener Wertung steht das Ergebnis `nein` schon fest und bleibt bei jeder Entscheidung (`ersetzbarW_bleibt`). -/
+theorem zumutbar_offen_bleibt_nein :
+    let a : Aenderung := { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true }
+    ersetzbarW a = .nein ∧ ersetzbarW { a with zumutbar := .ja } = .nein ∧ ersetzbarW { a with zumutbar := .nein } = .nein ∧
+    zustimmung a = .erforderlichVerweigerbar ∧
+    ersetzbarW { a with keineSchaedigung := false, wesentlichUndDauernd := false } = .nein := by decide
+
+/-- **Beispiel (was bei offener Wertung feststeht, `ja`-Zweig, AP 177):** Betrifft die Änderung keine fremden Objekte (und schädigt sie nicht),
+    ist die Zustimmung ersetzbar, gleich wie die Wertung `zumutbar` ausfällt; sie zählt nur bei fremden Objekten (Z 3). Bei offener Wertung
+    steht das Ergebnis `ja` schon fest und bleibt bei jeder Entscheidung (`ersetzbarW_bleibt`). -/
+theorem zumutbar_offen_bleibt_ja :
+    let a : Aenderung := { art := .sonstige }
+    ersetzbarW a = .ja ∧ ersetzbarW { a with zumutbar := .ja } = .ja ∧ ersetzbarW { a with zumutbar := .nein } = .ja ∧
+    zustimmung a = .erforderlichErsetzbar := by decide
+
+/-- `ersetzbarW_bleibt` auf das Beispiel angewendet (Nicht-Leerheit der Annahmen: offene Wertung, Ergebnis nicht offen). -/
+example : ersetzbarW { art := .sonstige, zumutbar := .nein } = ersetzbarW { art := .sonstige } :=
+  ersetzbarW_bleibt { art := .sonstige } .nein rfl (by decide)
+
+example : ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .ja } =
+    ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .offen } :=
+  ersetzbarW_bleibt { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := true, zumutbar := .offen } .ja rfl
+    (by decide)
+
 /-- Die steckerfertige Balkon-PV nimmt allgemeine Teile in Anspruch (Balkon, Außenwand): Die Zustimmung
     ist trotzdem ersetzbar, weil sie eine Photovoltaikanlage am Balkon ist (Abs 2 Z 2). -/
 theorem pv_steckerfertig_ersetzbar :
@@ -259,14 +337,15 @@ theorem pv_steckerfertig_ersetzbar :
 /-- Die „jedenfalls“-Änderungen bringen nur den Vorteil bei Z 2: Eine Schädigung (Z 1) hebt die
     Ersetzbarkeit trotzdem auf. -/
 theorem schaedigung_blockiert_immer (a : Aenderung) (h : a.keineSchaedigung = false) :
-    ersetzbar a = false := by
-  simp [ersetzbar, h]
+    ersetzbarW a = .nein := by
+  simp [ersetzbarW, h, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Langsamladen ist, wenn nichts schädigt und keine fremden Objekte betroffen sind, immer ersetzbar:
     Übung oder wichtiges Interesse brauchen die Ladestation nicht. -/
 theorem langsamladen_immer_ersetzbar (a : Aenderung) (hart : a.art = .ladestation true)
-    (hs : a.keineSchaedigung = true) (hf : a.fremdeObjekte = false) : ersetzbar a = true := by
-  simp [ersetzbar, hart, hs, hf, jedenfallsNichtVerweigerbar]
+    (hs : a.keineSchaedigung = true) (hf : a.fremdeObjekte = false) : ersetzbarW a = .ja := by
+  simp [ersetzbarW, z3Wertung, hart, hs, hf, jedenfallsNichtVerweigerbar, Grundlagen.Wertung.Wertung.und,
+    Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Mehrkosten für die Erhaltung allgemeiner Teile trägt der Änderer nur, wenn die Änderung allgemeine
     Teile in Anspruch nimmt (Abs 6); die Mehrkosten sind Cent. -/
@@ -416,6 +495,8 @@ inductive Ausgang where
   | gerichtlicheErsetzungMoeglich
   /-- Es fehlt Zustimmung, und das Gericht ersetzt sie nicht. -/
   | zustimmungFehlt
+  /-- Es fehlt Zustimmung; ob das Gericht sie ersetzen kann, hängt an der nicht entschiedenen Wertung `zumutbar` (AP 177). -/
+  | ersetzungOffen
   deriving DecidableEq, Repr
 
 /-- Zusammenfassung aller anderen Wohnungseigentümer: Jeder hat eine Verständigung (`v`) und eine
@@ -425,8 +506,10 @@ def ausgang (a : Aenderung) (andere : List (Verstaendigung × Reaktion)) (heute 
   | .nichtErforderlich => .ohneZustimmung
   | _ =>
     if andere.all (fun p => zustimmungGilt a.art p.1 p.2 heute) then .zugestimmt
-    else if ersetzbar a then .gerichtlicheErsetzungMoeglich
-    else .zustimmungFehlt
+    else match ersetzbarW a with
+      | .ja => .gerichtlicheErsetzungMoeglich
+      | .nein => .zustimmungFehlt
+      | .offen => .ersetzungOffen
 
 /-- Eine Wallbox ohne Schädigung mit zwei Nachbarn: Einer stimmt zu, der andere schweigt zwei Monate:
     die Zustimmung aller gilt. Widerspricht der andere, bleibt der Weg zum Gericht. -/
@@ -441,6 +524,14 @@ theorem wallbox_ausgang :
       = .gerichtlicheErsetzungMoeglich ∧
     ausgang { art := .ladestation false, allgemeineTeile := true }
       [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
+
+/-- **Beispiel (AP 177):** Bei fremden Objekten und offener Zumutbarkeit fehlt einem Widerspruch gegenüber die Zustimmung, und ob das
+    Gericht sie ersetzt, ist offen (`ersetzungOffen`); mit `ja` wäre es `gerichtlicheErsetzungMoeglich`, mit `nein` `zustimmungFehlt`. -/
+theorem ausgang_zumutbar_offen :
+    let a : Aenderung := { art := .sonstige, fremdeObjekte := true }
+    ausgang a [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .ersetzungOffen ∧
+    ausgang { a with zumutbar := .ja } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .gerichtlicheErsetzungMoeglich ∧
+    ausgang { a with zumutbar := .nein } [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
 
 /-- Fehlt auch nur einer, der zustimmt, ist es nie `.zugestimmt`: Ein Widerspruch genügt, um die
     Zustimmung aller zu verhindern (auch wenn das Gericht sie dann ersetzen kann). -/

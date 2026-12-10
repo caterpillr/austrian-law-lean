@@ -19,14 +19,16 @@ open ElWG.Lieferung in
     **Antwort:** Nein, nach dem ElWG braucht eine Preiserhöhung eine Mitteilung mit Anlass, Voraussetzungen,
     Umfang und Zeitpunkt (sonst ist sie unwirksam, § 21 Abs 5), mindestens einen Monat Vorlauf (Abs 2) und
     sie darf bei Haushalten frühestens sechs Monate nach Lieferbeginn wirksam werden (Abs 3). Nur geänderte
-    Steuern und Abgaben darf er sofort weitergeben (Abs 6). -/
+    Steuern und Abgaben darf er sofort weitergeben (Abs 6). Ob die Erhöhung angemessen ist (Abs 3 Satz 2), eine Wertung, bleibt
+    hier offen: Die drei Mängel stehen auch so fest. -/
 theorem frage_preiserhoehung :
     maengel { geschuetzt := true, unbefristet := true, mitteilungVollstaendig := false,
-              monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 3 } =
+              monateVorWirksamkeit := 0, monateSeitLetzterAenderung := 3,
+              angemessen := .offen } =
       [.mitteilungUnvollstaendig, .mitteilungZuSpaet, .erhoehungZuFrueh] ∧
     maengel { geschuetzt := true, unbefristet := true, steuerAbgabe := true,
               mitteilungVollstaendig := false, monateVorWirksamkeit := 0,
-              monateSeitLetzterAenderung := 3 } = [] := by
+              monateSeitLetzterAenderung := 3, angemessen := .offen } = [] := by
   decide
 
 /-! ## Kündigung -/

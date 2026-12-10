@@ -23,7 +23,7 @@ open VbVG.Verantwortlichkeit in
     Sorgfaltsverstöße die Tat ermöglicht oder erleichtert haben; die Schuld des Mitarbeiters ist nicht
     verlangt. Fehlt der Organisationsmangel, ist die GmbH dagegen nicht verantwortlich. -/
 theorem frage_gmbh_mitarbeiter :
-    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := false,
+    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := .nein,
                mitarbeiterSorgfaltswidrig := true, organisationsmangel := true }
       = .verantwortlichDurchMitarbeiter ∧
     ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, mitarbeiterSorgfaltswidrig := true }

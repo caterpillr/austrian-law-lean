@@ -95,10 +95,13 @@ open GmbHG.GesellschafterGeschaeftsfuehrer in
     ASVG-Dienstnehmerin, sondern regelmäßig (bei Überschreiten der Versicherungsgrenze oder auf Antrag
     nach § 2 Abs 1 Z 4 GSVG) nach dem GSVG versichert, ohne Arbeitslosenversicherung und
     Abfertigung neu. Die steuerliche Grenze liegt bei mehr als 25 %: schon mit 25,01 % ist man
-    wesentlich beteiligt, bei einfacher Weisungsmehrheit aber weiter ASVG-Dienstnehmerin. -/
+    wesentlich beteiligt, bei einfacher Weisungsmehrheit aber weiter ASVG-Dienstnehmerin. Angenommen ist, dass die
+    Beschäftigung sonst alle Merkmale eines Dienstverhältnisses aufweist (Wertung
+    `dienstverhaeltnisMerkmale := .ja`); bleibt das offen, ist die Einkunftsart `merkmaleOffen`, die Versicherung
+    ändert sich nicht. -/
 theorem frage_zwei_mal_50 :
-    folgen 5000 {} = Folgen.mk .sonstigeSelbstaendig .gsvgZ4 false false ∧
-    (folgen 2501 {}).einkunftsart = .sonstigeSelbstaendig ∧
+    folgen 5000 { dienstverhaeltnisMerkmale := .ja } = Folgen.mk .sonstigeSelbstaendig .gsvgZ4 false false ∧
+    (folgen 2501 { dienstverhaeltnisMerkmale := .ja }).einkunftsart = .sonstigeSelbstaendig ∧
     (folgen 2501 {}).versicherung = .asvgDienstnehmerin := by
   decide
 

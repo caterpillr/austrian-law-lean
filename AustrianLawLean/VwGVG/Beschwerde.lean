@@ -297,7 +297,7 @@ def wiedereinsetzung (k : Kalender) (a : Bescheid.Antrag) : Option Bescheid.Ausg
 example :
     wiedereinsetzung kalender2026
       { grund := .ereignis true true .keines, wegfall := tagNr 2026 12 4,
-        antragTag := tagNr 2026 12 18 } = some .zuBewilligen ∧
+        antragTag := tagNr 2026 12 18, rechtsnachteil := .ja } = some .zuBewilligen ∧
     wiedereinsetzung kalender2026
       { grund := .belehrungsmangel .fehlt, wegfall := tagNr 2026 12 4,
         antragTag := tagNr 2026 12 18 } = none := by

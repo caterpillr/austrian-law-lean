@@ -4,13 +4,24 @@
 Dieses Modul zitiert keine Norm und keine Entscheidung. Es ist reine Logik und liefert die Sprache, in der die Module der
 Methodenschicht (AP 174) und künftige Module unbestimmte Rechtsbegriffe führen können.
 
-## Modellierungsregel: Wertungen als Parameter, nicht als Voreinstellung
+## Modellierungsregel: Wertungen als Parameter, ohne stille Entscheidung
 
 Viele Tatbestandsmerkmale sind Wertungen (unbestimmte Rechtsbegriffe, Ermessen): „sittenwidrig“, „grob fahrlässig“, „gröblich
-benachteiligend“, „angemessen“, „wichtiger Grund“. Das Modell kann sie nicht ausrechnen. Bisher stehen sie als `Bool`-Parameter, oft
-mit Voreinstellung (etwa ein Feld „ausmalenGroeblich : Bool := true“ im Mietvertragscheck, ein Feld „sittenwidrig : Bool := false“ im Markenschutz). Die Regel lautet seit AP 174: **Eine Wertung
-ist ein Parameter ohne Voreinstellung**, und ihr Typ kennt den Fall, dass sie nicht entschieden ist (`Wertung`, Konstruktor
-`Wertung.offen`).
+benachteiligend“, „angemessen“, „wichtiger Grund“. Das Modell kann sie nicht ausrechnen. Früher standen sie als `Bool`-Parameter, oft
+mit Voreinstellung (etwa ein Feld „ausmalenGroeblich : Bool := true“ im Mietvertragscheck, seit AP 177 umgestellt; ein Feld
+„sittenwidrig : Bool := false“ im Markenschutz steht noch so und ist ein Kandidat der Liste in PLAN.md). Die Regel
+lautet seit AP 174 und gilt in der Fassung von AP 177: **Eine Wertung ist ein Parameter vom Typ `Wertung`, der den Fall „nicht
+entschieden“ kennt (Konstruktor `Wertung.offen`); die Entscheidung trifft der Aufrufer ausdrücklich.** Zulässig ist
+
+* **keine Voreinstellung** (der Aufrufer muss `ja`, `nein` oder `offen` angeben), oder
+* **die Voreinstellung `Wertung.offen`**: Sie ist sichtbar (steht im Feld und im Docstring), entscheidet nichts und lässt `{}` weiter
+  zu; der Ergebnistyp des Moduls trägt dafür einen eigenen Offen-Ausgang oder eine Kleene-Wertungsfunktion, sodass ein offenes Ergebnis
+  nie wie „zulässig“, „straflos“ oder „kein Mangel“ aussieht.
+
+Nicht zulässig sind die Voreinstellungen `Wertung.ja` und `Wertung.nein` sowie ein `Bool` mit „:= true“ oder „:= false“. Ein Aufrufer, der
+eine Wertung entscheidet (`.ja` oder `.nein`), nennt die Annahme dort, wo ein Leser das Ergebnis liest (Docstring des Falls oder der Frage).
+Eine Bool-Funktion „steht fest“ (etwa `true` nur bei `ja`) darf nicht `false` liefern und dadurch wie „nein“ wirken; sie heißt dann
+`…Festgestellt` oder `…Feststehend` oder entfällt zugunsten der `Wertung`-Funktion.
 
 **Fehlerklasse „Parameter mit Voreinstellung `true`“:** Wer „:= true“ oder „:= false“ schreibt, entscheidet die Wertung im Stillen:
 Ohne Angabe gilt „ja“ oder „nein“, und kein Leser sieht, dass hier gewertet wurde. Die Reviews der Ring-11-Module haben diese Klasse

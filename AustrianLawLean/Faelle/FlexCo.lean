@@ -147,7 +147,8 @@ theorem wirtschaftliche_eigentuemer :
 /-- Teil 5 (Variante): Vier Gründerinnen mit je 25 % statt zwei mit je 50 %. Wirtschaftliches Eigentum
     nach Anteilen: niemand (oberste Führungsebene), bei 2 mal 50 % beide. Geschäftsführerinnen: mit
     25 % Lohnsteuer, ASVG, Arbeitslosenversicherung, Abfertigung neu; mit 50 % sonstige selbständige
-    Einkünfte und GSVG ohne beides. -/
+    Einkünfte und GSVG ohne beides (Annahme für die 50 %: die Beschäftigung weist sonst alle Merkmale eines
+    Dienstverhältnisses auf, Wertung `dienstverhaeltnisMerkmale := .ja`; sie ist seit AP 177 eine `Wertung`). -/
 theorem variante_vier_mal_25 :
     feststellung 10000 [.person 1 2500, .person 2 2500, .person 3 2500, .person 4 2500] [] =
       .obersteFuehrungsebene ∧
@@ -155,7 +156,7 @@ theorem variante_vier_mal_25 :
     GmbHG.GesellschafterGeschaeftsfuehrer.folgen 2500 {} =
       GmbHG.GesellschafterGeschaeftsfuehrer.Folgen.mk .nichtselbstaendigLohnsteuer
         .asvgDienstnehmerin true true ∧
-    GmbHG.GesellschafterGeschaeftsfuehrer.folgen 5000 {} =
+    GmbHG.GesellschafterGeschaeftsfuehrer.folgen 5000 { dienstverhaeltnisMerkmale := .ja } =
       GmbHG.GesellschafterGeschaeftsfuehrer.Folgen.mk .sonstigeSelbstaendig .gsvgZ4 false false := by
   decide
 

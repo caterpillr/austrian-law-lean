@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Verbrauchergewährleistung: objektive Eigenschaften und Aktualisierungspflicht (§§ 6, 7 VGG)
 
@@ -67,6 +69,16 @@ Rechtsprechung vor. Zur Parallele im ABGB (§ 922 Abs 2, öffentliche Äußerung
   (`Zustimmung.wirksam`, `befund`, `aktualisierungMonate`, `haftetFuerUnterlasseneAktualisierung`); die Rechtsaussage
   steckt in ihnen. Die Fassungen des § 6 (vor und ab 1. Oktober 2026) unterscheidet das Modell nicht (nur ein Wort).
 
+## Wertung üblicher Zweck (AP 177)
+
+Ob die Ware oder digitale Leistung „für die üblichen Zwecke geeignet“ ist (§ 6 Abs 2 Z 1), ist seit AP 177 eine
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`; die Voreinstellung ist `offen`. `Objektiv.erfuelltW`
+verknüpft sie nach Kleene mit den übrigen Merkmalen (eine Bool-Funktion „erfüllt“, die bei `offen` `false` wäre, gibt es nicht mehr). Bei offener Wertung
+(und ohne wirksame Zustimmung) liefert `befund` den Ausgang `objektiverMangelOffen`; steht schon ein anderes Merkmal als
+verfehlt fest, ist der objektive Mangel auch ohne die Wertung entschieden (`erfuelltW_nein_bleibt`). Die Merkmale
+`probeEntspricht`, `zubehoerVollstaendig` und `uebrigeMerkmale` sind weiterhin `Bool := true` (ebenfalls Wertungen, Kandidaten für
+eine spätere Umstellung).
+
 ## Nicht modelliert
 
 * Die vertraglich vereinbarten Eigenschaften (§ 5) und ihre Auslegung; der Inhalt der Merkmale der Abs 2 und die
@@ -100,8 +112,9 @@ def Zustimmung.wirksam (z : Zustimmung) : Bool :=
 
 /-- Prüfergebnis zu den objektiv erforderlichen Eigenschaften (§ 6 Abs 2 und 3 VGG). -/
 structure Objektiv where
-  /-- Z 1: für die üblichen Zwecke geeignet (mit technischen Normen). -/
-  ueblicherZweck : Bool := true
+  /-- Z 1: für die üblichen Zwecke geeignet (mit technischen Normen). Wertung; seit AP 177 `Wertung`, Voreinstellung `offen`
+      (früher `Bool := true`). -/
+  ueblicherZweck : Grundlagen.Wertung.Wertung := .offen
   /-- Z 2 und 3: entspricht der vorgelegten Probe, dem Muster, der Testversion oder Vorschau (`true`, wenn es keine
       gab). -/
   probeEntspricht : Bool := true
@@ -118,11 +131,26 @@ structure Objektiv where
   erklaerungBeweisausnahme : Bool := false
   deriving DecidableEq, Repr
 
-/-- Sind die objektiv erforderlichen Eigenschaften erfüllt? Eine verfehlte öffentliche Erklärung zählt nur, wenn der
-    Unternehmer keine Ausnahme nach Abs 3 beweist. -/
-def Objektiv.erfuellt (o : Objektiv) : Bool :=
-  o.ueblicherZweck && o.probeEntspricht && o.zubehoerVollstaendig && o.uebrigeMerkmale &&
-    (!o.erklaerungVerfehlt || o.erklaerungBeweisausnahme)
+/-- Die Merkmale Z 2 bis 5 samt öffentlicher Erklärung (Tatsachenparameter): Eine verfehlte öffentliche Erklärung zählt nur, wenn
+    der Unternehmer keine Ausnahme nach Abs 3 beweist. -/
+def Objektiv.uebrigeErfuellt (o : Objektiv) : Bool :=
+  o.probeEntspricht && o.zubehoerVollstaendig && o.uebrigeMerkmale && (!o.erklaerungVerfehlt || o.erklaerungBeweisausnahme)
+
+/-- Sind die objektiv erforderlichen Eigenschaften erfüllt, als `Wertung`: Kleene-„und“ der Wertung `ueblicherZweck` (Z 1) und der
+    übrigen Merkmale. `offen`, wenn alle übrigen erfüllt sind und der übliche Zweck nicht entschieden ist. -/
+def Objektiv.erfuelltW (o : Objektiv) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und o.ueblicherZweck (Grundlagen.Wertung.Wertung.ofBool o.uebrigeErfuellt)
+
+/-- **Satz (bestimmt bleibt bestimmt, AP 177):** Ist schon bei offenem üblichem Zweck ein anderes Merkmal verfehlt
+    (`erfuelltW = nein`), bleibt es bei jeder Entscheidung der Wertung dabei. -/
+theorem erfuelltW_nein_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung) (h : o.ueblicherZweck = .offen)
+    (hn : o.erfuelltW = .nein) : ({ o with ueblicherZweck := w } : Objektiv).erfuelltW = .nein := by
+  unfold Objektiv.erfuelltW at hn ⊢
+  have e : ({ o with ueblicherZweck := w } : Objektiv).uebrigeErfuellt = o.uebrigeErfuellt := rfl
+  simp only [e] at ⊢
+  simp only [h] at hn
+  cases hu : o.uebrigeErfuellt <;> cases w <;>
+    simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Mangelbefund nach §§ 4 bis 7 VGG (soweit modelliert). -/
 inductive Mangelbefund where
@@ -134,6 +162,9 @@ inductive Mangelbefund where
   | objektiverMangel
   /-- Mangel: Aktualisierungspflicht verletzt (§ 7). -/
   | aktualisierungsMangel
+  /-- Die vertraglichen Eigenschaften sind erfüllt und keine wirksame Zustimmung liegt vor, aber ob ein objektiver Mangel vorliegt,
+      hängt an der nicht entschiedenen Wertung `ueblicherZweck` (AP 177): weder mangelfrei noch Mangel festgestellt. -/
+  | objektiverMangelOffen
   deriving DecidableEq, Repr
 
 /-- Befund zu einer Ware oder digitalen Leistung: Prüfung zuerst der vertraglichen, dann der objektiven Eigenschaften
@@ -141,9 +172,12 @@ inductive Mangelbefund where
 def befund (vereinbartErfuellt : Bool) (o : Objektiv) (abweichungZugestimmt : Option Zustimmung)
     (aktualisiertWieGeschuldet : Bool) : Mangelbefund :=
   if !vereinbartErfuellt then .vertraglicherMangel
-  else if !o.erfuellt && !(abweichungZugestimmt.map Zustimmung.wirksam).getD false then .objektiverMangel
-  else if !aktualisiertWieGeschuldet then .aktualisierungsMangel
-  else .mangelfrei
+  else if (abweichungZugestimmt.map Zustimmung.wirksam).getD false then
+    (if !aktualisiertWieGeschuldet then .aktualisierungsMangel else .mangelfrei)
+  else match o.erfuelltW with
+    | .nein => .objektiverMangel
+    | .offen => .objektiverMangelOffen
+    | .ja => if !aktualisiertWieGeschuldet then .aktualisierungsMangel else .mangelfrei
 
 /-- Art der Bereitstellung der digitalen Leistung (§ 7 Abs 2 VGG). -/
 inductive Bereitstellung where
@@ -188,9 +222,20 @@ theorem zustimmung_braucht_alle_merkmale (z : Zustimmung) :
 
 /-- Befund (§ 6 Abs 1): Ohne wirksame Zustimmung ist eine verfehlte objektive Eigenschaft ein Mangel, sofern die
     vertraglichen Eigenschaften erfüllt sind. -/
-theorem objektive_abweichung_ohne_zustimmung (o : Objektiv) (h : o.erfuellt = false) :
+theorem objektive_abweichung_ohne_zustimmung (o : Objektiv) (h : o.erfuelltW = .nein) :
     befund true o none true = .objektiverMangel := by
   simp [befund, h]
+
+/-- **Satz (offene Wertung, AP 177):** Sind die vertraglichen Eigenschaften erfüllt (`vereinbartErfuellt = true`) und liegt keine
+    Zustimmung vor (`none`), gibt es bei offenem üblichem Zweck nie „mangelfrei“: Das Ergebnis ist `objektiverMangelOffen`, wenn alle
+    übrigen Merkmale erfüllt sind, sonst `objektiverMangel` (festgestellt, gleich wie die Wertung ausfällt). -/
+theorem befund_offen_nie_mangelfrei (o : Objektiv) (h : o.ueblicherZweck = .offen) (a : Bool) :
+    befund true o none a ≠ .mangelfrei ∧
+    (o.uebrigeErfuellt = true → befund true o none a = .objektiverMangelOffen) ∧
+    (o.uebrigeErfuellt = false → befund true o none a = .objektiverMangel) := by
+  unfold befund
+  cases hu : o.uebrigeErfuellt <;> simp [Objektiv.erfuelltW, h, hu, Grundlagen.Wertung.Wertung.und,
+    Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 7 Abs 2 Z 2): Bei Waren mit digitalen Elementen und fortlaufender, befristeter Bereitstellung gilt
     die Aktualisierungspflicht mindestens 24 Monate; bei einer reinen digitalen Leistung nicht. -/
@@ -212,19 +257,43 @@ theorem ohne_information_haftet_unternehmer (a b : Bool) :
 def volleZustimmung : Zustimmung :=
   { ausdruecklich := true, gesondert := true, inKenntnisGesetzt := true, beiVertragsabschluss := true }
 
+/-- Ein Objekt, dessen üblicher Zweck (Wertung) mit `ja` entschieden ist; sonst gelten die Voreinstellungen. -/
+def objektivOk : Objektiv := { ueblicherZweck := .ja }
+
 /-- Jeder Konstruktor von `Mangelbefund` kommt vor. Ein Staubsauger, der in der Werbung ‚5 Jahre Garantie auf den
     Motor‘ verspricht, den Motor aber früher verliert, hat einen objektiven Mangel (öffentliche Erklärung); mit
     voller Zustimmung zur Abweichung nicht. -/
 theorem beispiele_befund :
-    befund true {} none true = .mangelfrei ∧
-    befund false {} none true = .vertraglicherMangel ∧
-    befund true { erklaerungVerfehlt := true } none true = .objektiverMangel ∧
-    befund true { erklaerungVerfehlt := true } (some volleZustimmung) true = .mangelfrei ∧
-    befund true { erklaerungVerfehlt := true } (some { volleZustimmung with gesondert := false }) true =
+    befund true objektivOk none true = .mangelfrei ∧
+    befund false objektivOk none true = .vertraglicherMangel ∧
+    befund true { objektivOk with erklaerungVerfehlt := true } none true = .objektiverMangel ∧
+    befund true { objektivOk with erklaerungVerfehlt := true } (some volleZustimmung) true = .mangelfrei ∧
+    befund true { objektivOk with erklaerungVerfehlt := true } (some { volleZustimmung with gesondert := false }) true =
       .objektiverMangel ∧
-    befund true { erklaerungVerfehlt := true, erklaerungBeweisausnahme := true } none true = .mangelfrei ∧
-    befund true {} none false = .aktualisierungsMangel := by
+    befund true { objektivOk with erklaerungVerfehlt := true, erklaerungBeweisausnahme := true } none true = .mangelfrei ∧
+    befund true objektivOk none false = .aktualisierungsMangel ∧
+    befund true {} none true = .objektiverMangelOffen := by
   decide
+
+/-- **Beispiel (offene Wertung, AP 177):** Ob der Staubsauger „für die üblichen Zwecke geeignet“ ist, ist nicht entschieden: Das
+    Ergebnis ist `objektiverMangelOffen` (mit `ja` mangelfrei, mit `nein` objektiver Mangel); mit wirksamer Zustimmung zur Abweichung
+    ist die Wertung bedeutungslos (`mangelfrei`). Was bei offener Wertung feststeht: Ist ein anderes Merkmal verfehlt (hier die
+    öffentliche Erklärung), ist der objektive Mangel schon festgestellt und bleibt es bei jeder Entscheidung der Wertung
+    (`erfuelltW_nein_bleibt`). -/
+theorem beispiele_ueblicher_zweck_offen :
+    befund true {} none true = .objektiverMangelOffen ∧
+    befund true { ueblicherZweck := .ja } none true = .mangelfrei ∧
+    befund true { ueblicherZweck := .nein } none true = .objektiverMangel ∧
+    befund true {} (some volleZustimmung) true = .mangelfrei ∧
+    befund true { erklaerungVerfehlt := true } none true = .objektiverMangel ∧
+    befund true { erklaerungVerfehlt := true, ueblicherZweck := .ja } none true = .objektiverMangel ∧
+    befund true { erklaerungVerfehlt := true, ueblicherZweck := .nein } none true = .objektiverMangel ∧
+    ({ erklaerungVerfehlt := true } : Objektiv).erfuelltW = .nein := by
+  decide
+
+/-- `erfuelltW_nein_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ergebnis schon `nein`). -/
+example : ({ erklaerungVerfehlt := true, ueblicherZweck := .ja } : Objektiv).erfuelltW = .nein :=
+  erfuelltW_nein_bleibt { erklaerungVerfehlt := true } .ja rfl (by decide)
 
 /-- Aktualisierung: Ein Kopfhörer mit App (Cloud nur 12 Monate bereitzustellen) wird 24 Monate lang aktualisiert;
     ein Abo über 12 Monate 12 Monate; ein Abo ohne Ende ohne Grenze. -/
