@@ -343,6 +343,8 @@ LEAN_FORMAT = HtmlFormatter(cssclass="highlight", nobackground=True)
 
 def lean_html(code: str) -> str:
     """Lean-Quelltext als hervorgehobenes HTML (`<div class="highlight"><pre>…</pre></div>`)."""
+    if CHECK_ONLY:
+        return f'<div class="highlight"><pre>{html.escape(code)}</pre></div>'
     return highlight(code, LEAN_LEXER, LEAN_FORMAT)
 
 
@@ -453,6 +455,7 @@ class ApiIndex:
 
 API: ApiIndex | None = None
 API_FEHLER: list[str] = []
+CHECK_ONLY: bool = False
 # Namen in `<code>`, die wie Deklarationsnamen aussehen, aber keine sind (Variablen im Text, Bezeichner anderer
 # Programme): eine Zeile je Name in `site/code-ohne-api.txt` (Kommentare mit `#`).
 API_AUSNAHMEN: set[str] = set()
@@ -577,7 +580,13 @@ def api_links(body: str, basis: str, seite: str, eigenes_modul: str = "", import
                 kontext.add(api.modul[eindeutig[i]])
         for i in range(1, len(teile), 2):
             if teile[i].startswith("<pre"):
-                teile[i] = pre_links(teile[i], basis, eigenes_modul, importe, kontext)
+                if CHECK_ONLY:
+                    klartext = html.unescape(re.sub(r"<[^>]+>", "", teile[i]))
+                    for geoeffnet in re.findall(r"(?m)^\s*open[ \t]+([^\n]+?)(?=[ \t]+in\b|$)", klartext):
+                        for name in geoeffnet.split():
+                            kontext.update(api.module_zu(name))
+                else:
+                    teile[i] = pre_links(teile[i], basis, eigenes_modul, importe, kontext)
                 continue
             text = kandidat(teile[i])
             if not text:
@@ -1189,7 +1198,7 @@ def umfang_karte_block() -> str:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    p.add_argument("ausgabe", type=Path)
+    p.add_argument("ausgabe", type=Path, nargs="?")
     p.add_argument("--api-docs", type=Path, default=None)
     p.add_argument("--leanviz", type=Path, default=None)
     p.add_argument("--ausprobieren", type=Path, default=None,
@@ -1197,24 +1206,31 @@ def main() -> None:
                         "(mietvertragscheck.txt, meinvertrag.txt)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
+    p.add_argument("--check-only", action="store_true",
+                   help="Prüft Links und API-Verweise ohne Syntaxhervorhebung und ohne Ausgabedateien zu schreiben")
     a = p.parse_args()
-    global API, API_AUSNAHMEN
+    if not a.check_only and a.ausgabe is None:
+        p.error("AUSGABE erforderlich (außer mit --check-only)")
+    global API, API_AUSNAHMEN, CHECK_ONLY
+    CHECK_ONLY = a.check_only
     if a.api_index is not None:
         API = ApiIndex(a.api_index, a.api_docs)
         API_AUSNAHMEN = api_ausnahmen_laden()
-    aus: Path = a.ausgabe
-    aus.mkdir(parents=True, exist_ok=True)
+    aus: Path | None = a.ausgabe
     hat_docs = a.api_docs is not None
-    if hat_docs:
-        shutil.copytree(a.api_docs, aus / "docs", dirs_exist_ok=True)
     hat_leanviz = a.leanviz is not None
-    if hat_leanviz:
-        shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
-    (aus / "style.css").write_text((ROOT / "site" / "style.css").read_text(encoding="utf-8") + highlight_css(),
-                                   encoding="utf-8")
-    shutil.copy(ROOT / "stand.json", aus / "stand.json")
-    if (ROOT / "site" / "umfang.svg").exists():
-        shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
+    if not CHECK_ONLY:
+        assert aus is not None
+        aus.mkdir(parents=True, exist_ok=True)
+        if hat_docs:
+            shutil.copytree(a.api_docs, aus / "docs", dirs_exist_ok=True)
+        if hat_leanviz:
+            shutil.copytree(a.leanviz, aus / "leanviz", dirs_exist_ok=True)
+        (aus / "style.css").write_text((ROOT / "site" / "style.css").read_text(encoding="utf-8") + highlight_css(),
+                                       encoding="utf-8")
+        shutil.copy(ROOT / "stand.json", aus / "stand.json")
+        if (ROOT / "site" / "umfang.svg").exists():
+            shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -1252,10 +1268,12 @@ def main() -> None:
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
-        body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
-        if "<!-- UMFANG_KARTE -->" in body:
-            body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
-        (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
+        if not CHECK_ONLY:
+            assert aus is not None
+            body = body.replace("<!-- EINSTIEG -->", einstieg(hat_docs, hat_leanviz))
+            if "<!-- UMFANG_KARTE -->" in body:
+                body = body.replace("<!-- UMFANG_KARTE -->", umfang_karte_block())
+            (aus / ausgabe).write_text(seite(titel, body, ausgabe, hat_docs, hat_leanviz), encoding="utf-8")
 
     # Eigene Unterseiten pro Fall und pro Prüfung
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
@@ -1264,12 +1282,14 @@ def main() -> None:
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html")):
         for e in sammlung:
-            ziel = aus / e["rel_url"]
-            ziel.parent.mkdir(parents=True, exist_ok=True)
             titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
                                      eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
                                      importe=frozenset(importe_aus_datei(e.get("quelle_datei", ""))))
-            ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+            if not CHECK_ONLY:
+                assert aus is not None
+                ziel = aus / e["rel_url"]
+                ziel.parent.mkdir(parents=True, exist_ok=True)
+                ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)
@@ -1277,8 +1297,10 @@ def main() -> None:
             print("  " + f, file=sys.stderr)
         sys.exit(1)
 
-    # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
-    (aus / ".nojekyll").write_text("", encoding="utf-8")
+    if not CHECK_ONLY:
+        assert aus is not None
+        # GitHub Pages soll kein Jekyll über die Ausgabe von doc-gen4 laufen lassen
+        (aus / ".nojekyll").write_text("", encoding="utf-8")
 
 
 if __name__ == "__main__":

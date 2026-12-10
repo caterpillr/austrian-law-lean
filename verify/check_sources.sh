@@ -6,25 +6,39 @@
 #    verstecken. (Übernommen aus math-convex-analysis.)
 set -euo pipefail
 fail=0
-while IFS= read -r f; do
-  m="$(printf "%s" "${f%.lean}" | tr / .)"
-  if ! grep -Eq "^(public )?import ${m//./\\.}\$" AustrianLawLean.lean; then
-    echo "nicht in AustrianLawLean.lean importiert: $m"
-    fail=1
-  fi
-done < <(find AustrianLawLean -name "*.lean" | sort)
+python3 - <<'PY' || fail=1
+import re
+from pathlib import Path
+
+root_imports = Path("AustrianLawLean.lean").read_text(encoding="utf-8")
+importiert = set(re.findall(r"^(?:public )?import\s+(\S+)\s*$", root_imports, re.M))
+stand_nors = set(re.findall(r'"((?:NOR|L[A-Z]{2})[0-9]{5,})"', Path("stand.json").read_text(encoding="utf-8")))
+nor_re = re.compile(r"(NOR|L[A-Z]{2})[0-9]{5,}")
+
+gefunden_nors: set[str] = set()
+bad = False
+for f in sorted(Path("AustrianLawLean").rglob("*.lean")):
+    mod = ".".join(f.with_suffix("").parts)
+    if mod not in importiert:
+        print(f"nicht in AustrianLawLean.lean importiert: {mod}")
+        bad = True
+    src = f.read_text(encoding="utf-8")
+    for m in nor_re.finditer(src):
+        gefunden_nors.add(m.group(0))
+
+for nor in sorted(gefunden_nors):
+    if nor not in stand_nors:
+        print(f"zitierte Fassung {nor} fehlt in stand.json")
+        bad = True
+
+if bad:
+    raise SystemExit(1)
+PY
 if grep -rnE "debug\.|#exit|native_decide|implemented_by|@\[extern" AustrianLawLean AustrianLawLean.lean; then
   echo "verbotene Option oder verbotener Befehl (siehe oben)"
   fail=1
 fi
-# 3. Jede zitierte RIS-Fassung (Dokumentnummer NOR… im Bundesrecht, LWI…, LNO… usw. im Landesrecht)
-#    steht in stand.json, damit `tools/ris.py stand` Änderungen an ihr bemerkt.
-for nor in $(grep -rhoE "(NOR|L[A-Z]{2})[0-9]{5,}" AustrianLawLean | sort -u); do
-  if ! grep -q "\"$nor\"" stand.json; then
-    echo "zitierte Fassung $nor fehlt in stand.json"
-    fail=1
-  fi
-done
+# 3. (inkl. aller NOR…/L??…-Prüfungen oben in einem Durchgang gegen stand.json geprüft)
 # 4. Literatur ist Gegenstand der Untersuchung, nie Beleg (AGENTS.md Abschnitt 4 Punkt 9): Nur Dateien unter
 #    AustrianLawLean/Literatur/ und die Sammeldatei AustrianLawLean.lean dürfen Literatur-Module importieren.
 if grep -rlE "^(public )?import AustrianLawLean\.Literatur\." AustrianLawLean | grep -v "^AustrianLawLean/Literatur/"; then
