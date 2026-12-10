@@ -144,7 +144,19 @@ Z 6a und schweigen zu Z 6; die Annahme beruht auf dem Wortlaut, nicht auf dem Sc
 auch die Ziffern 1a, 1b und 2a umfasst, ist ungeklärt (`none`, Issue 75). **Offene Lesart:** In der
 österreichischen Gesetzessprache sind eingefügte Ziffern (1a, 1b, 2a) üblicherweise in einem Verweis „Z 1
 bis 3“ eingeschlossen; das spräche für `some true`. Belegt ist das für Abs 5 nicht, das Modell bleibt bei
-`none`.
+`none`. Issue 75, teilweise (Normgeschichte, RIS `ris.py "Tilgungsgesetz 1972" § 6 --datum …`,
+Stand 10. 12. 2026): Z 1a steht in § 6 Abs 1 schon in der Fassung vom 1. 6. 1998, nicht aber in
+der vom 1. 1. 1998; Z 2a in der Fassung vom 1. 1. 2006, nicht aber vom 1. 1. 2004; Z 1b in der
+Fassung vom 1. 1. 2010, nicht aber vom 1. 1. 2008. Abs 5 lautete in allen diesen Fassungen weiter
+„Abs. 1 Z. 1 bis 3“ bzw. „Abs. 1 Z 1 bis 3“, ohne dass die Verweisung bei einer Einfügung geändert
+wurde; erst BGBl. I Nr. 65/2025 hat sie auf „Z 1 bis 3, 5 und 6a“ erweitert. Das entscheidet die
+Frage nicht (ein Verweis „1 bis 3“ kann die eingefügten Ziffern einschließen oder nicht), sagt aber,
+dass der Gesetzgeber 2025 den Verweis neu gefasst hat, ohne die Buchstabenziffern zu erwähnen. Die
+Legistischen Richtlinien 1990 des Bundeskanzleramts waren aus dieser Sitzung nicht erreichbar
+(Host gesperrt). Abgefragt (Issue 75, Stand 10. 12. 2026): OGD-API Judikatur Vwgh, Justiz, Vfgh mit
+„Tilgungsgesetz“ und „nicht verpflichtet“ bzw. „Abs. 1 Z 1 bis 3“ ohne Treffer; Bvwg und Lvwg
+mit Treffern ohne Aussage zu § 6 Abs 5 (BVwG 22. 10. 2025, W602 1216636-2; 8. 5. 2020, W101
+2134867-1; 17. 4. 2019, W108 2208999-1 betreffen Tilgung und § 6 Abs 2 bis 3, nicht Abs 5).
 
 ## Nicht modelliert
 
@@ -417,6 +429,26 @@ example :
     Empfaenger.mussAngeben .finanzstrafZ1a = none ∧
     Empfaenger.mussAngeben .staatsschutzZ6a = some true ∧
     Empfaenger.mussAngeben .abwehrZ6 = some false := by
+  decide
+
+/-- § 6 Abs 5, jede Ziffer des Abs 1: `some true` (Pflicht, Z 1, 2, 3, 5, 6a), `some false` (keine Pflicht,
+    Z 4, 6, 7, 8, 9 und jede sonstige Stelle) und `none` (Z 1a, 1b, 2a: Verweis „Z 1 bis 3“ ungeklärt,
+    Issue 75). Zeigt, dass jeder Ausgang erreicht wird. -/
+theorem mussAngeben_jede_ziffer :
+    Empfaenger.mussAngeben .gerichtsverfahrenZ1 = some true ∧
+    Empfaenger.mussAngeben .finanzstrafZ1a = none ∧
+    Empfaenger.mussAngeben .schutzberechtigteZ1b = none ∧
+    Empfaenger.mussAngeben .gnadeZ2 = some true ∧
+    Empfaenger.mussAngeben .vollzugZ2a = none ∧
+    Empfaenger.mussAngeben .waffenZ3 = some true ∧
+    Empfaenger.mussAngeben .gewerbeSicherheitZ4 = some false ∧
+    Empfaenger.mussAngeben .sicherheitsueberpruefungZ5 = some true ∧
+    Empfaenger.mussAngeben .abwehrZ6 = some false ∧
+    Empfaenger.mussAngeben .staatsschutzZ6a = some true ∧
+    Empfaenger.mussAngeben .passStaatsbuergerFremdeZ7 = some false ∧
+    Empfaenger.mussAngeben .jugendhilfeZ8 = some false ∧
+    Empfaenger.mussAngeben .vereineZ9 = some false ∧
+    Empfaenger.mussAngeben .sonstige = some false := by
   decide
 
 /-- § 1 Abs 5: Eine getilgte Verurteilung erscheint in keiner Auskunft. -/
