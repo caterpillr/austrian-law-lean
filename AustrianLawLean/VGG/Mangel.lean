@@ -100,14 +100,21 @@ In `befund` verdeckt ein offenes objektives Merkmal (`erfuelltW = .offen`) keine
 Fehlt die geschuldete Aktualisierung (`aktualisiertWieGeschuldet = false`), liefert `befund` auch bei `erfuelltW = .offen`
 den Ausgang `aktualisierungsMangel` (`befund_aktualisierungsmangel_nicht_verdeckt`), und erst wenn die Aktualisierung in
 Ordnung ist, `objektiverMangelOffen` (`befund_offen_nie_mangelfrei`). Unabhängig von den objektiven Merkmalen bleibt
-fehlende Aktualisierung immer ein Mangel (`befund_ohne_aktualisierung_immer_mangel`), und unter jeder Verfeinerung eines
+bei erfüllten vertraglichen Eigenschaften fehlende Aktualisierung immer ein Mangel (`befund_ohne_aktualisierung_immer_mangel`), und unter jeder Verfeinerung eines
 offenen `Objektiv` bleibt der Fall ein Mangel (`befund_offen_aktualisierung_bleibt_mangel`; ein Wechsel zu `objektiverMangel`
 tritt nur ohne wirksame Zustimmung ein, wenn mindestens eine zuvor offene objektive Wertung zu `nein` entschieden wird).
 
 ## Nicht modelliert
 
-* Die vertraglich vereinbarten Eigenschaften (§ 5) und ihre Auslegung; der Inhalt der Merkmale der Abs 2 und die
-  Frage, was der Verbraucher „vernünftigerweise erwarten kann“: Eingaben als Wahrheitswerte.
+* Die vertraglich vereinbarten Eigenschaften (§ 5) und ihre Auslegung (Eingabe `vereinbartErfuellt : Bool`); der Inhalt der
+  Merkmale der Abs 2 und die Frage, was der Verbraucher „vernünftigerweise erwarten kann“: Eingaben (die vier Wertungen
+  von `Objektiv`, siehe oben). Ob die Aktualisierung „wie geschuldet“ erfolgt ist (`aktualisiertWieGeschuldet : Bool`,
+  ohne Voreinstellung), ist selbst eine Wertung (notwendig, rechtzeitig, § 7 Abs 1) und steht als Tatsache der Eingabe;
+  `aktualisierungsMangel` heißt daher „Mangel, wenn die Eingabe stimmt“. Die Zustimmung (`Zustimmung`) gilt im Modell nur
+  für § 6; eine Zustimmung zur Abweichung von der Aktualisierungspflicht (§ 7 Abs 1 Satz 2) unterscheidet `befund` nicht.
+* Mehrere Mängel nebeneinander: `befund` liefert einen Mangel je Prüfung, den ersten in der Reihenfolge vertraglich,
+  objektiv, Aktualisierung; bei `erfuelltW = nein` und fehlender Aktualisierung steht `objektiverMangel`, der
+  Aktualisierungsmangel ist dann nicht eigens ausgewiesen.
 * Die Montage, Installation und Integration (§ 8).
 * Abs 4 (neueste Version bei digitalen Leistungen) und Abs 2 Z 2 bis 4 einzeln: sie sind in `Objektiv` zusammengefasst.
 * Die Dauer, die der Verbraucher bei einmaliger Bereitstellung „vernünftigerweise erwarten kann“ (Abs 2 Z 1): Parameter

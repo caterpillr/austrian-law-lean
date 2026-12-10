@@ -109,7 +109,10 @@ Grund, heilbarer Grund ohne Verkehrsdurchsetzung oder `nein` im anderen Merkmal 
 Entscheidung fest (`registrierung_bestimmt_bleibt`, `registrierung_offen_ausgeschlossen_bleibt`,
 `registrierung_offen_bestimmt_nur_ausgeschlossen`, `unterscheidungsgeeignet_bestimmt_bleibt`,
 `darstellbar_bestimmt_bleibt`). Die übrigen Ausschluss- und Heilungsfelder
-bleiben vorerst `Bool`.
+bleiben vorerst `Bool` mit Voreinstellung `false`. Das ist eine stille Annahme: Die Felder `ohneUnterscheidungskraft`,
+`beschreibend`, `ueblich`, `sittenwidrig` und `taeuschend` sind ebenfalls Wertungen; wer sie nicht angibt, nimmt „kein
+Ausschlussgrund“ an. Ein Ergebnis `eintragbar` heißt daher nur: kein Ausschlussgrund unter den angegebenen Parametern,
+und beide Wertungen nach § 1 sind mit `ja` entschieden.
 
 ## Nicht modelliert
 
@@ -129,7 +132,8 @@ namespace AustrianLawLean.MarkSchG.Schutz
 /-- Ergebnis der Prüfung, ob ein Zeichen eingetragen werden kann (§ 1, § 4). „Nicht eintragbar“ ist ein
     eigenes Ergebnis, kein „erlaubt“. -/
 inductive Registrierung where
-  /-- Kein Ausschlussgrund nach § 4 Abs 1 und eintragungsfähig nach § 1. -/
+  /-- Kein Ausschlussgrund nach § 4 Abs 1 und eintragungsfähig nach § 1 (`ja` bei beiden Wertungen), soweit die Parameter
+      der übrigen Ausschlussgründe (Voreinstellung `false`, siehe Modulkopf) richtig angegeben sind. -/
   | eintragbar
   /-- Nur wegen Verkehrsdurchsetzung (§ 4 Abs 2) eintragbar: Z 3, 4 oder 5 liegen vor, aber das Zeichen
       hat im Inland Unterscheidungskraft erworben. -/
@@ -315,7 +319,8 @@ theorem verkehr_nie_schlechter (n h : Bool)
   cases n <;> cases h <;> simp_all [registrierungAus]
 
 /-- Beispiele (Nicht-Leerheit): alle drei entschiedenen Ausgänge bei entschiedenen Wertungen nach § 1
-    (`unterscheidungsgeeignet := .ja`, `darstellbar := .ja`, bzw. je `.nein`). -/
+    (`unterscheidungsgeeignet := .ja`, `darstellbar := .ja`, bzw. je `.nein`). Angenommen: Außer den ausdrücklich
+    gesetzten Feldern liegt kein Ausschlussgrund vor (Voreinstellungen `false` der Felder des § 4 Abs 1). -/
 example :
     registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja } = .eintragbar ∧
     registrierung { unterscheidungsgeeignet := .ja, darstellbar := .ja, beschreibend := true,

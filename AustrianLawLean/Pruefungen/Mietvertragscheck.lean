@@ -118,9 +118,15 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   (5Ob49/02w, 3. 12. 2002): Eine „Reparaturrücklage“ findet im Betriebskostenkatalog keine Deckung.
 * **RS0112440** (5Ob224/99y): Vertragserrichtungskosten, die der Vermieter auf den Mieter überwälzt, können
   zurückgefordert werden.
-* **RS0020760** (1Ob152/70), **RS0127698** (2Ob215/10x, 27. 2. 2012): keine Pflicht zur Endrenovierung
-  unabhängig vom Zustand; das Ausmalen fällt in keinem Anwendungsbereich in die Erhaltungspflicht des
-  Vermieters.
+* **RS0020760** (1Ob152/70): der Mieter muss für die durch den vertragsmäßigen Gebrauch bewirkte Abnutzung nicht
+  aufkommen, nur für übermäßige Abnützung und Missbrauch. **RS0127698** (2Ob215/10x, 27. 2. 2012): das Ausmalen
+  fällt in keinem Anwendungsbereich in die Erhaltungspflicht des Vermieters; eine Übertragung von
+  Endrenovierungspflichten auf den Mieter ist daher nicht schon deshalb unzulässig, eine solche Klausel in AGB
+  unterliegt aber der Inhaltskontrolle nach § 879 Abs 3 ABGB. **RS0127701** (2Ob215/10x, 5Ob183/16x): eine Klausel
+  in AGB oder Vertragsformblättern, das Mietobjekt bei Beendigung „ordnungsgemäß“ in weißer Farbe ausgemalt
+  zurückzustellen, benachteiligt den Mieter gröblich (§ 879 Abs 3 ABGB). Ob das für die Ausmalpflichten des
+  Modells (`Ausmalpflicht.pauschalBeiRueckgabe`, `regelmaessigWaehrendMiete`) die Wertung `ausmalenGroeblich`
+  schon entscheidet, hat das Modell nicht entschieden.
 * **RS0115215** (4Ob28/01y): Eine Kostenänderungsklausel in AGB für Verbrauchergirokonten ohne Verpflichtung
   zur Entgeltsenkung ist unzulässig (nicht zur Wertsicherung im Mietvertrag; die Zweiseitigkeit von
   Preisgleitklauseln verlangt allgemein **RS0121395**, 2Ob142/06f); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
@@ -274,8 +280,7 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   die Prüfung weder `ausmalpflichtNichtig` noch `klauselIntransparent`, gibt aber die einschlägigen Hinweise
   (`Hinweis.ausmalenGroeblichOffen` bei starrer Ausmalpflicht im Formblatt, `Hinweis.transparenzOffen` beim
   Verbrauchermietvertrag im Formblatt), und `zulaessigWertung` ist nicht `ja` (ebenso meldet `bericht` nicht
-  „kein Mangel gefunden“ ohne
-  Offen-Vorbehalt). Die Rechtssätze sind eine Auswahl, keine vollständige Rechtsprechungsübersicht; wo keiner gelesen
+  „kein Mangel gefunden“ ohne Offen-Vorbehalt). Die Rechtssätze sind eine Auswahl, keine vollständige Rechtsprechungsübersicht; wo keiner gelesen
   wurde, steht „keiner gelesen“.
 * Die Zahl der Monatsmieten der Kaution wird aus Betrag und Zins gerundet (ganzzahlig).
 * Der Beginn der Fristen ist für das Fristende der Abschlusstag (Zinsvereinbarung) beziehungsweise eine Zahlung
@@ -1900,7 +1905,7 @@ def Hinweis.text : Hinweis → String
   | .angemessenerBetragNichtGeprueft => "Der Zins ist frei bis zum angemessenen Betrag (§ 16 Abs 1 MRG); er wird nicht berechnet."
   | .erneuerungNichtGeprueft => "Der Vertrag wurde vor dem 1. 1. 2026 geschlossen: Für eine Verlängerung oder gesetzliche Erneuerung nach dem 31. 12. 2025 gilt § 29 MRG in der neuen Fassung (§ 49k Abs 4 MRG, Erläuterungen 269 BlgNR 28. GP); das ist hier nicht geprüft."
   | .abschlagWegfallNichtAusgewiesen => "Der unbefristete Zins ist im Vertrag nicht ziffernmäßig ausgewiesen; der Abschlag entfällt bei Umwandlung nicht (§ 16 Abs 7 Satz 2 MRG)."
-  | .ausmalenGroeblichOffen => "Der Vertrag enthält eine starre Ausmalpflicht im Formblatt; ob sie gröblich benachteiligt (§ 879 Abs 3 ABGB), ist nicht entschieden. Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. Zum Mangel `ausmalpflichtNichtig` führt das Modul die Rechtssätze RS0020760 und RS0127698 (keine Pflicht zur Endrenovierung unabhängig vom Zustand); ob sie die Gröblichkeit für diese Klausel schon entscheiden, hat das Modell nicht entschieden."
+  | .ausmalenGroeblichOffen => "Der Vertrag enthält eine starre Ausmalpflicht im Formblatt; ob sie gröblich benachteiligt (§ 879 Abs 3 ABGB), ist nicht entschieden. Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. Zum Mangel `ausmalpflichtNichtig` führt das Modul die Rechtssätze RS0020760 (keine Haftung für vertragsmäßige Abnutzung), RS0127698 (Endrenovierungsklauseln in AGB unterliegen der Inhaltskontrolle nach § 879 Abs 3 ABGB) und RS0127701 (Klausel, das Mietobjekt „ordnungsgemäß“ in weißer Farbe ausgemalt zurückzustellen: gröblich benachteiligend); ob sie die Gröblichkeit für diese Klausel schon entscheiden, hat das Modell nicht entschieden."
   | .transparenzOffen => "Der Vertrag ist ein Verbrauchermietvertrag im Formblatt; ob eine Formblattklausel unklar oder unverständlich ist (§ 6 Abs 3 KSchG, OGH RS0122168), ist nicht entschieden. Es ist weder ein Transparenzmangel gemeldet noch die Verständlichkeit der Klauseln als zulässig geprüft."
 
 /-- **Der Prüfbericht.** `titel` nennt den Vertrag. -/
