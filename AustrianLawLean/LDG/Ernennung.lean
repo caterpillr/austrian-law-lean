@@ -100,7 +100,15 @@ Abgefragt: `ris.py judikatur "LDG 1984 §9" --gericht Vwgh --text` (18 Treffer, 
 * „Während der ersten sechs Monate“ endet am Tag vor dem Tag gleicher Benennung sechs Monate nach Dienstbeginn (Klemmregel nach § 902 Abs 2 ABGB, `Grundlagen.Datum.plusMonate`); beginnt das Dienstverhältnis
   an einem 31., kann das Ende der Probezeit mit der Klemmregel um einen Tag früher fallen (Randfall, nicht entschieden). Die Dienstjahre rechnen ebenso.
 * **Höchstausmaß der Einrechnung (Abs 3):** „im Fall der Z 2 und 3 bis zum Höchstausmaß von zwei Jahren“ lässt zwei Lesarten zu: zwei Jahre je Ziffer (`LDG.Ernennung.eingerechneteMonate`) oder zwei Jahre für Z 2 und Z 3 zusammen
-  (`LDG.Ernennung.eingerechneteMonateGemeinsam`). Das Modell entscheidet nicht; `einrechnung_lesarten` zeigt den Unterschied. **Issue-Kandidat.**
+  (`LDG.Ernennung.eingerechneteMonateGemeinsam`). Das Modell entscheidet nicht; `einrechnung_lesarten` und `einrechnung_beispiel_20_20` zeigen den Unterschied. **Issue #274, teilweise:**
+  Normgeschichte und Materialien stützen die zweite Lesart (gemeinsam), entscheiden aber nicht. Bis zum 9. 10. 2024 (Fassung 1. 9. 2024, `NOR40172296`) lautete Abs 3: „2. einer einschlägigen Berufstätigkeit oder eines
+  einschlägigen Verwaltungspraktikums nach § 12 Abs. 3 GehG ganz oder zum Teil, im Fall der Z 2 bis zum Höchstausmaß von zwei Jahren, eingerechnet werden“: eine einzige Ziffer, ein Höchstausmaß. Die Dienstrechts-Novelle 2024,
+  BGBl. I Nr. 143/2024, teilte sie in Z 2 und Z 3 und schrieb „im Fall der Z 2 und 3“. Die Materialien (2711 der Beilagen XXVII. GP, Bericht und Antrag des Budgetausschusses, zu Art. 1 Z 4 § 11 Abs. 3 BDG 1979, auf den
+  die Erläuterung zu Art. 5 Z 1 § 10 Abs. 3 LDG 1984 verweist) sagen dazu nur: „Es erfolgt eine begriffliche Anpassung an die mit der Dienstrechts-Novelle 2020, BGBl. I Nr. 153/2020, geänderten Bestimmungen des § 12 GehG.“
+  Danach war eine inhaltliche Änderung des Höchstausmaßes nicht erkennbar beabsichtigt (Materialien, nicht bindend; der Schluss daraus ist eine Auslegung, keine Rechtsprechung). Die Parallelnorm § 11 Abs 3 BDG 1979 ist wortgleich
+  (`NOR40265542`); zu ihr und zu § 10 Abs 3 LDG gibt es im RIS keine VwGH-Entscheidung (Stand 10. 12. 2026). Entscheidungstext VwGH Ra 2021/12/0037 gelesen: enthält nichts zu Abs 3.
+  Abgefragt (Issue #274, Stand 10. 12. 2026): `ris.py judikatur "BDG 1979 §11" --gericht Vwgh` (45 Treffer; die ersten zehn betreffen Abs 1), `"BDG 1979 §11 Abs3"`, `"LDG 1984 §10 Abs3"`, `"LLDG 1985 §10"` (0 Treffer);
+  Volltextsuche VwGH „Einrechnung Vordienstzeiten Definitivstellung Höchstausmaß“ (0 Treffer); Fassungen des § 10 LDG 2013 bis 2025; Materialien DRN 2020 (461 d.B. XXVII. GP) und DRN 2024 (2711 d.B. XXVII. GP; 14/A XXVIII. GP).
 * „Bis zu drei Monate nach dessen rechtskräftigem Abschluß“ (Abs 5) rechnet das Modell einschließlich des Tages, der drei Monate nach der Rechtskraft dieselbe Zahl trägt (`Grundlagen.Datum.plusMonate`); eine Verschiebung nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) wird nicht angewendet; ob § 33 AVG für diese Frist gilt, ist offen (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
 * Kündigungsgründe sind „insbesondere“ vier; `LDG.Ernennung.Kuendigungsgrund.sonstiger` steht für jeden anderen Grund. Ob er trägt, ist Wertung.
 * Die besonderen Ernennungserfordernisse der Anlage 1 sind ein Parameter (`besondereErfordernisse`).
@@ -391,6 +399,13 @@ def eingerechneteMonateGemeinsam (z1 z2 z3 : Nat) : Nat := z1 + min (z2 + z3) 24
 theorem einrechnung_lesarten :
     eingerechneteMonate 0 24 24 = 48 ∧ eingerechneteMonateGemeinsam 0 24 24 = 24 ∧
     eingerechneteMonate 0 12 12 = eingerechneteMonateGemeinsam 0 12 12 := by
+  decide
+
+/-- Beispiel aus Issue #274: 20 Monate nach Z 2 und 20 Monate nach Z 3 (beide zur Gänze als Vordienstzeiten angerechnet). Lesart 1 (je Ziffer): 20 plus 20, also 40 Monate;
+    Lesart 2 (Z 2 und 3 zusammen): 24 Monate. Beide Lesarten zeigen auch ohne Z 2 und 3 (nur Z 1) dasselbe: Z 1 hat kein Höchstausmaß. -/
+theorem einrechnung_beispiel_20_20 :
+    eingerechneteMonate 0 20 20 = 40 ∧ eingerechneteMonateGemeinsam 0 20 20 = 24 ∧
+    eingerechneteMonate 30 0 0 = eingerechneteMonateGemeinsam 30 0 0 := by
   decide
 
 /-- Ausgang eines Disziplinarverfahrens für § 10 Abs 5 und 6. -/

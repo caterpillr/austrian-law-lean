@@ -31043,7 +31043,8 @@
       "nummer": "11",
       "dokumentnummer": "NOR40265542",
       "dateien": [
-        "AustrianLawLean/BDG/Ernennung.lean"
+        "AustrianLawLean/BDG/Ernennung.lean",
+        "AustrianLawLean/LDG/Ernennung.lean"
       ],
       "notiz": "Definitivstellung"
     },
@@ -42805,7 +42806,11 @@
       "dokumentnummer": "NOR40267051",
       "dateien": [
         "AustrianLawLean/LDG/Ernennung.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40172296"
+      ],
+      "notiz": "NOR40172296 = Fassung bis 9. 10. 2024 (Abs 3 mit Z 1 und Z 2, Issue #274)"
     },
     {
       "kurz": "LDG 1984",
