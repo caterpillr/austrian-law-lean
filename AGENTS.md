@@ -190,7 +190,9 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    * Datei und Deklaration,
    * was im RIS schon gesucht wurde,
    * welche Fundstelle helfen würde.
-   Am Ende steht der Hinweis, dass das Projekt inoffiziell und keine Rechtsauskunft ist. So ist
+   Den Hinweis, dass das Projekt inoffiziell und keine Rechtsauskunft ist, bekommt ein Issue oder
+   Kommentar nur, wenn er eine rechtliche Antwort gibt, die jemand als Auskunft lesen könnte (etwa eine
+   Rechtsfolge an einem Beispiel); eine bloße Frage oder ein Hinweis auf Code braucht ihn nicht. So ist
    sichtbar, was unklar ist, und andere können mithelfen. Ist eine Frage beantwortet, kommt die
    Fundstelle in den Code, und der Commit schließt das Issue („Fixes #N“). Keine privaten Daten in
    Issues. **Neue Informationen kommen als Kommentar ins Issue** (seit 6. 12. 2026), auch Teilfunde, die
