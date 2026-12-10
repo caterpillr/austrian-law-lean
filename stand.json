@@ -46338,6 +46338,28 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231598",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert, Abs 4 nicht modelliert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40247580",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 und 3 zitiert (Abs 3 gekürzt)"
     }
   ],
   "judikatur": [
@@ -56091,6 +56113,14 @@
         "AustrianLawLean/Fragen/Betriebsrat.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "MeldeG 1991 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
     }
   ],
   "abdeckung": [
