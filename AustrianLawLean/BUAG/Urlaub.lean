@@ -28,12 +28,21 @@ Abgefragt: `ris.py judikatur "BUAG §4" --gericht Justiz --text` (ein Rechtssatz
 
 Zu § 4 Abs 1a und § 6 wurde keine Rechtsprechung gefunden (Abfrage zu § 4 ergab nur RS0029058). Rechtssätze mit Zahlen gibt es nicht; kein Praxisfall.
 
+## Normgeschichte und Materialien (Issue #136, teilweise)
+
+Gelesen an der Quelle (RIS, `ris.py` mit `--datum`, BGBl-PDF, parlament.gv.at):
+* **Stammfassung** (BGBl. Nr. 414/1972, Bauarbeiter-Urlaubsgesetz 1972, § 7 Abs 1, Seite 3235): „Der Urlaub kann nur während des Bestandes eines Arbeitsverhältnisses verbraucht werden; er kann in zwei Teilen verbraucht werden, wobei ein Teil mindestens sechs Werktage oder ein Vielfaches hievon betragen muß.“ Der Urlaub betrug damals 18, 24 oder 30 Werktage (§ 4 Abs 1, Seite 3234), also drei, vier oder fünf Wochen. Die Wendung steht seit der Stammfassung im Gesetz; geändert wurden die Zahl der Teile („in zwei Teilen“, später „in Teilen“) und der Satzbau.
+* **BGBl. I Nr. 44/2000** (ARÄG 2000, Art 11 Z 6, ausgegeben 7. Juli 2000, in Kraft ab 1. Jänner 2001; RIS-Fassung `NOR40040260`, gültig 2. Juli 2001 bis 31. Dezember 2010): „§ 7 Abs. 1 und 2 lauten: (1) Der Urlaub kann nur während des Bestandes eines Arbeitsverhältnisses verbraucht werden. Er kann in Teilen verbraucht werden, wobei ein Teil mindestens sechs Werktage oder ein Vielfaches davon betragen muss.“ Der Satz „Der Urlaub kann nur in ganzen Tagen verbraucht werden.“ kam später dazu (Fassung `NOR40119893`, 1. Jänner 2011 bis 31. Dezember 2014, Satz 2 wortgleich; der geltende § 7 `NOR40153926` gilt seit 1. Jänner 2015). Das RIS führt für die Zeit vor dem 2. Juli 2001 keine konsolidierte Fassung dieses Paragraphen.
+* **Materialien:** Die Regierungsvorlage (91 der Beilagen XXI. GP) enthält die Änderung des § 7 noch nicht. Der Ausschussbericht des Ausschusses für Arbeit und Soziales (189 der Beilagen XXI. GP, Scan Seite 22 von 39, „Zu § 7 Abs. 1 und 2 Bauarbeiter-Urlaubs- und Abfertigungsgesetz“) sagt: „Der Urlaub kann in Teilen verbraucht werden. Ein Urlaubsteil muss – im Hinblick auf den Erholungszweck – jedenfalls mindestens eine Woche (oder ein Vielfaches davon) umfassen; der Rest des Urlaubs kann in kürzeren Teilen, daher auch tageweise, verbraucht werden.“ Materialien binden die Gerichte nicht.
+* **Parallelnorm** § 4 Abs 3 UrlG (`NOR40137145`): „Der Urlaub kann in zwei Teilen verbraucht werden, doch muß ein Teil mindestens sechs Werktage betragen.“ Dort steht bei gleichem Satzbau ohne „Vielfaches“ nur die Untergrenze für einen der beiden Teile.
+* **Rechtsprechung:** keine. Der OGH hat zu § 7 BUAG nur RS0124724 (Urlaubsvorgriff; Entscheidungen 8 ObA 85/08w, 8 ObA 86/10w, 9 ObA 145/17i, deren Entscheidungstexte weder „Vielfaches“ noch „sechs Werktage“ enthalten); eine Volltextsuche (Justiz, VwGH) nach „Vielfaches“, „sechs Werktage“, „Urlaubsteil“ zusammen mit BUAG ergab keinen einschlägigen Treffer.
+
 ## Annahmen (Lesart)
 
 * **Ausmaß im Jahr (§ 4 Abs 1a):** Das Vollausmaß (30 oder 36 Werktage) entsteht „im Verhältnis“ zu den im Urlaubsjahr zurückgelegten Wochen; das Modell rechnet Vollausmaß mal Wochen durch 52, kaufmännisch gerundet auf ganze Tage (`ausmassWerktage`), mit höchstens 52 Wochen. Wann das Vollausmaß 36 gilt, ist Lesart: Das Modell
   nimmt an, dass es genügt, wenn die Summe der Anwartschaftswochen einschließlich der des Urlaubsjahres mindestens 1 040 beträgt (`vollausmass`); der Wortlaut „erreicht wurden“ sagt nicht, ob die Wochen des laufenden Jahres schon zählen.
 * **Teilwochen (§ 6 Abs 3):** Teile einer Woche werden zu Arbeitstagen zusammengerechnet, fünf Arbeitstage ergeben eine Anwartschaftswoche (`anwartschaftswochen`); das Gesetz sagt, dass „daraus entstehende volle Anwartschaftswochen“ berücksichtigt werden, den Umrechnungsfaktor fünf nennt es nicht ausdrücklich (Lesart, folgt aus § 6 Abs 1 „an fünf Arbeitstagen“).
-* **Teile des Urlaubs (§ 7 Abs 1):** „mindestens sechs Werktage oder ein Vielfaches davon“ wird gelesen als: ein Vielfaches von sechs Werktagen (`teilZulaessig`). Lesart ohne Rechtsprechung.
+* **Teile des Urlaubs (§ 7 Abs 1):** „mindestens sechs Werktage oder ein Vielfaches davon“ wird gelesen als: ein Vielfaches von sechs Werktagen (`teilZulaessig`). Lesart ohne Rechtsprechung (Issue #136, teilweise: Die Materialien zur Fassung BGBl. I Nr. 44/2000 lesen die Stelle anders, siehe die Abschnitte „Normgeschichte und Materialien“ und „Spannungen“; die Gegenlesart „mindestens sechs Werktage“ steht als `teilMindestensEineWoche` daneben, das Modell bleibt bei `teilZulaessig`).
 * **Verfall (§ 7 Abs 6):** Der Anspruch verfällt mit Ablauf des 31. März des Jahres `Entstehungsjahr + 3`. Die Rechtsfolge tritt nach § 903 Satz 2 ABGB mit Ablauf des letzten Tages ein; die Verlängerung bei Karenz ist nicht modelliert, weil das Gesetz kein Maß nennt.
 
 ## Befunde
@@ -41,6 +50,17 @@ Zu § 4 Abs 1a und § 6 wurde keine Rechtsprechung gefunden (Abfrage zu § 4 erg
 * Ein volles Jahr (52 Wochen) gibt das Vollausmaß, nie mehr (`ausmass_hoechstens_vollausmass`), jede weitere Woche nie weniger Urlaub (`ausmass_monoton`); mit weniger als 52 Wochen ist es proportional und kaufmännisch gerundet (`beispiel_ausmass`: 26 Wochen ergeben 15 Werktage, 13 Wochen 8 Werktage, 1 Woche 1 Werktag).
 * Der Schichturlaub steigt in Schritten zu je acht Wochen, bei 52 Wochen sind es sechs Arbeitstage (`schichturlaub_je_acht_wochen`).
 * Der Urlaub nach BUAG verfällt am 31. März des drittfolgenden Jahres, der Urlaub nach UrlG verjährt nach 24 Monaten ab Ende des Urlaubsjahres: Urlaub aus 2026 ist nach UrlG ab 1. Jänner 2029 nach Ablauf von 24 Monaten verjährt (im Beispiel der Parameter 25: der 25. Monat nach dem Ende des Urlaubsjahres ist angelaufen, `UrlG.Anspruch.verjaehrt` zählt „mehr als 24“), nach BUAG noch bis 31. März 2029 verbrauchbar (`buag_laenger_als_urlg`).
+
+## Spannungen
+
+### Ein Urlaubsteil nach § 7 Abs 1 BUAG: Vielfaches von sechs Werktagen oder mindestens eine Woche?
+**Art:** Materialien
+
+**Wortlaut:** § 7 Abs 1 BUAG (`NOR40153926`, seit BGBl. I Nr. 44/2000 gleich): „Er kann in Teilen verbraucht werden, wobei ein Teil mindestens sechs Werktage oder ein Vielfaches davon betragen muss.“
+
+**Materialien:** Ausschussbericht 189 der Beilagen XXI. GP (ARÄG 2000), Scan Seite 22 von 39: „Ein Urlaubsteil muss – im Hinblick auf den Erholungszweck – jedenfalls mindestens eine Woche (oder ein Vielfaches davon) umfassen; der Rest des Urlaubs kann in kürzeren Teilen, daher auch tageweise, verbraucht werden.“ Die Stammfassung (BGBl. Nr. 414/1972, § 7 Abs 1) und die Parallelnorm § 4 Abs 3 UrlG sprechen ebenfalls von „ein Teil“ mit Untergrenze sechs Werktage. Rechtsprechung dazu wurde nicht gefunden. Die Materialien binden die Gerichte nicht, und der Wortlaut lässt auch die engere Lesart (jeder Teil ein Vielfaches von sechs) zu.
+
+**Modell:** `teilZulaessig` folgt der engen Lesart (jeder Teil ist ein Vielfaches von sechs Werktagen, 8 Werktage in einem Stück sind nicht zulässig); `teilMindestensEineWoche` bildet die Lesart der Materialien vereinfacht ab (ein Teil von mindestens sechs Werktagen, 8 Werktage sind zulässig). Die Materialien verlangen die Untergrenze nur für einen Teil („ein Urlaubsteil“, „der Rest“); ob dieser eine Teil selbst ein Vielfaches sein muss, sagen auch sie nicht eindeutig („(oder ein Vielfaches davon)“). Der Unterschied zeigt sich bei 8 Werktagen: `beispiel_lesarten_teil`. Die weitere Aussage der Materialien, dass der Rest des Urlaubs in kürzeren Teilen, auch tageweise, genommen werden kann, ist nicht modelliert (das Modell beurteilt nur einen einzelnen Teil).
 
 ## Nicht modelliert
 
@@ -126,6 +146,22 @@ theorem beispiel_teilwochen : anwartschaftswochen 10 12 = 12 ∧ anwartschaftswo
 
 /-- § 7 Abs 1 Satz 2: Ein Teil des Urlaubs hat mindestens sechs Werktage oder ein Vielfaches davon zu betragen (Lesart: ein Vielfaches von sechs Werktagen). -/
 def teilZulaessig (werktage : Nat) : Bool := decide (0 < werktage ∧ werktage % 6 = 0)
+
+/-- § 7 Abs 1 Satz 2, Gegenlesart (Issue #136): Ein Teil des Urlaubs hat mindestens sechs Werktage zu betragen, also mindestens eine Woche. Vereinfachte Fassung der Materialien (189 der Beilagen XXI. GP): „jedenfalls mindestens eine Woche (oder ein Vielfaches davon)“, „der Rest des Urlaubs kann in kürzeren Teilen, daher auch tageweise, verbraucht werden“; ein Stück von 8 Werktagen ist danach möglich. Ob der eine Teil selbst ein Vielfaches sein muss, lassen die Materialien offen. Das Modell nimmt die Gegenlesart nicht als Maßstab, sie steht zum Vergleich neben `teilZulaessig`. -/
+def teilMindestensEineWoche (werktage : Nat) : Bool := decide (6 ≤ werktage)
+
+/-- Befund (Issue #136): Die enge Lesart `teilZulaessig` ist strenger als die Lesart der Materialien: Jeder Teil, den `teilZulaessig` zulässt, genügt auch `teilMindestensEineWoche`. Die Umkehrung gilt nicht (siehe `beispiel_lesarten_teil`). -/
+theorem teilZulaessig_impl_mindestens (w : Nat) (h : teilZulaessig w = true) : teilMindestensEineWoche w = true := by
+  simp only [teilZulaessig, teilMindestensEineWoche, decide_eq_true_eq] at h ⊢
+  omega
+
+/-- Beispiel aus Issue #136 an der Grenze, beide Lesarten: 8 Werktage in einem Stück sind nach der engen Lesart (Vielfaches von sechs) nicht zulässig, nach der Lesart der Materialien (mindestens sechs) schon; 6 und 12 sind nach beiden zulässig, 5 nach keiner. -/
+theorem beispiel_lesarten_teil :
+    teilZulaessig 8 = false ∧ teilMindestensEineWoche 8 = true ∧
+    teilZulaessig 6 = true ∧ teilMindestensEineWoche 6 = true ∧
+    teilZulaessig 12 = true ∧ teilMindestensEineWoche 12 = true ∧
+    teilZulaessig 5 = false ∧ teilMindestensEineWoche 5 = false := by
+  decide
 
 /-- § 7 Abs 6: Der letzte Tag, an dem der Urlaub aus einem Anspruch, der im Jahr `entstehungsjahr` entstanden ist, noch verbraucht werden kann: der 31. März des drittfolgenden Jahres. -/
 def verfallstag (entstehungsjahr : Nat) : Datum := ⟨entstehungsjahr + 3, 3, 31⟩
