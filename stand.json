@@ -37196,7 +37196,10 @@
         "AustrianLawLean/ApothekenG/Hausapotheke.lean",
         "AustrianLawLean/Faelle/Arzneimittel.lean"
       ],
-      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft"
+      "notiz": "Hausapothekenbewilligung: 6 000 m, Nachfolger 4 000 m, Verlegung, Rücknahme, Einstellung drei Jahre nach Rechtskraft",
+      "historisch": [
+        "NOR40076137"
+      ]
     },
     {
       "kurz": "ApoG",
