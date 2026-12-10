@@ -126,6 +126,10 @@ Abfragen: `ris.py judikatur "EStG 1988 §27 Abs3" --gericht Vwgh` (15 Treffer, 1
   Ausnahme in Abs 2 („Abs. 1 gilt nicht für […]“) und zu Abs 2a verhält, sagt der Wortlaut nicht, und eine
   Entscheidung dazu gibt es im RIS nicht (VwGH `EStG 1988 §27a Abs2`: 7 Rechtssätze, alle zu Ro 2019/15/0184
   und zu Derivaten nach Abs 2 Z 7, abgefragt 6. Dezember 2026).
+  Abgefragt (Issue #84, Stand 9. 12. 2026): RIS-Judikatur Vwgh, Volltext „Investmentfonds unbestimmten
+  Personenkreis“ seit 1. 1. 2019 (0 Treffer) und „nicht öffentlich angeboten Investmentfonds 27a“ (0 Treffer);
+  eine Abfrage der Anwendung Bfg über die OGD-Judikatur-Schnittstelle (v2.6) scheiterte an deren Schema, das BFG ist also ungeprüft; Findok und ErläutRV nicht
+  weiter durchsucht. Beispiel mit beiden Seiten: `beispiel_fonds_angebot`.
 * **Der Verlust bei einem Derivat kommt zustande, wenn der Differenzausgleich kleiner als die
   Anschaffungskosten ist (`derivat_differenzausgleich_verlust`)**, die Prämie beim Verfall des
   Optionsrechts ist voller Ertrag des Stillhalters (`derivat_stillhalter_verfall`).
@@ -340,6 +344,15 @@ theorem satz_oeffentlich_27_5 :
     satz .forderungswertpapier true = .besonderer 275 ∧
     satz .immobilienfondsanteil true = .besonderer 275 := by
   decide
+
+/-- Issue #84, beide Seiten: Ein Investmentfonds hat im Modell 27,5 % unabhängig vom Angebot (Erlasslage
+    InvFR 2018 Rz 149 und 154), eine nicht öffentlich angebotene Anleihe dagegen den Tarif, eine öffentlich
+    angebotene 27,5 %. 1 000 Euro Einkünfte bringen beim Fonds 275 Euro Steuer. -/
+theorem beispiel_fonds_angebot :
+    satz .fondsanteil true = .besonderer 275 ∧ satz .fondsanteil false = .besonderer 275 ∧
+    satz .forderungswertpapier false = .tarif ∧ satz .forderungswertpapier true = .besonderer 275 ∧
+    steuerBesonders (satz .fondsanteil false) 100000 = some 27500 ∧
+    steuerBesonders (satz .forderungswertpapier false) 100000 = none := by decide
 
 /-- Nicht öffentlich angebotene Anleihen und Immobilienfonds unterliegen dem Tarif. -/
 theorem satz_privat_platziert_tarif :
