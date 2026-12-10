@@ -63,4 +63,18 @@ theorem frage_berichtigung_nach_14_monaten :
     ruegeVersaeumt true (ruegefristMonate true none) 0 14 = true := by
   decide
 
+open ZaDiG.NichtAutorisiert in
+/-- **Frage:** Ein angeblicher Bankmitarbeiter hat mich angerufen, und ich habe die Überweisungen
+    selbst in meiner Banking-App freigegeben. Kann ich die Erstattung nach § 67 ZaDiG 2018 verlangen?
+    **Antwort:** Im Modell nur, wenn ich dem Zahlungsvorgang nicht zugestimmt habe: Ein Vorgang, dem der
+    Zahler zugestimmt hat, gilt als autorisiert (§ 58 Abs 1), und dann greifen weder § 67 noch § 68. In
+    OGH 7 Ob 95/24g (28. 8. 2024, Rz 10) ging der Kläger selbst von autorisierten Zahlungen aus, weshalb eine
+    Haftung nach §§ 67, 68 „keinesfalls in Betracht“ kam; ob die Zustimmung bei Täuschung gilt, ist damit nicht
+    entschieden, und ob grobe Fahrlässigkeit vorlag, entscheidet das Modell nicht. -/
+theorem frage_phishing_eigene_freigabe :
+    haftung { schadenCent := 2765000, verletzung63 := .grob, zustimmung := true,
+              nachweis := { unterstuetzendeBeweismittel := true } } = .autorisiert ∧
+    erstattungFuer { schadenCent := 2765000, zustimmung := true } false 10 = .autorisiert := by
+  decide
+
 end AustrianLawLean.Fragen.Zahlungsdienste
