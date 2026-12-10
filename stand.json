@@ -44024,7 +44024,7 @@
       "bekannt": [
         "NOR40274686"
       ],
-      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2); Abs 2 (Mahnfrist) unverändert, in AbgEO/Vollstreckbarkeit.lean im Kopf vermerkt.",
+      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2, BGBl. I Nr. 97/2025); Abs 2 (Mahnfrist) unverändert. Der Verweis ist in AbgEO/Vollstreckbarkeit.lean in beiden Fassungen modelliert (verweisLitA); nach ErläutRV 294 BlgNR XXVIII. GP steht die Zustellregel ab 2027 in § 99 Abs 4 (Spannung, Issue #388).",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
@@ -44067,6 +44067,20 @@
       "dokumentnummer": "NOR40246323",
       "dateien": [
         "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40269939",
+      "bekannt": [
+        "NOR40274635"
+      ],
+      "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
     },
     {
