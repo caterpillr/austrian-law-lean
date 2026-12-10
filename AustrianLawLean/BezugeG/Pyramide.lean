@@ -28,6 +28,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt (10. 12. 2026): `ris.py judikatur "BBezG §1"`, `"BBezG §3"`, `"BezBegrBVG §1"`, `"BezBegrBVG §3"` beim VfGH und beim VwGH: je 0 Treffer. Keine
 Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
 
+Abgefragt (Issue #363, Stand 10. 12. 2026): BGBl. I Nr. 4/2019, 155/2020, 185/2023, 156/2024, 120/2025 und 72/2026 im RIS (BgblAuth, PDF) gelesen; Materialien auf parlament.gv.at:
+467 der Beilagen XXVI. GP (Ausschussbericht zu 500/A), Initiativanträge 1195/A XXVII. GP, 3723/A XXVII. GP, 562/A und 935/A XXVIII. GP, Parlamentskorrespondenz Nr. 1092/2024 und Nr. 1181/2025.
+Die Materialien binden nicht; sie bestätigen den Wortlaut. Die Kundmachungen des Rechnungshofes stehen nicht im RIS und wurden nicht gelesen; ihre Beträge stehen hier nur als Beispiel.
+
 ## Befunde
 
 * **Der Ausgangsbetrag steht zweimal im Gesetz und ist nicht der geltende Betrag:** BBezG § 2 und BezBegrBVG § 1 nennen 7 418,62 €, in
@@ -35,16 +39,27 @@ Rechtsprechung zu diesen Bestimmungen im RIS gefunden.
   Beträge, gerundet auf 10 Cent; der **geltende** Ausgangsbetrag steht nicht im Gesetzestext des RIS. Das Modell nimmt den geltenden Ausgangsbetrag in Cent als Parameter (`bezug`).
   **Die Kundmachung nennt seit 2024 drei verschiedene Ausgangsbeträge** (Kundmachung der Präsidentin des Rechnungshofes vom 3. Dezember 2025, auf rechnungshof.gv.at,
   nicht im RIS): I für die Länder (§ 1 BezBegrBVG), II für die Organe nach § 3 Abs 1 Z 1 bis 11 BBezG und III für die Organe nach Z 12 bis 17 (darunter das Mitglied des
-  Nationalrates). Der Grund sind die Abweichungen in § 21 Abs 19 bis 21 BBezG, die für Z 1 bis 11 und Z 12 bis 17 verschieden sind. Die Kundmachung nennt für 2026 nach
+  Nationalrates). **Herkunft der Gruppen (Issue #363 gelöst):** Der Ausgangsbetrag wird jährlich
+  angepasst (§ 3 Abs 1 BezBegrBVG: „der für das entsprechende Jahr geltende Ausgangsbetrag […] mit Wirksamkeit zum 1. Jänner des Folgejahres anzupassen“); eine
+  entfallene Anpassung wird nicht nachgeholt, sondern der niedrigere Betrag ist die Grundlage der nächsten Anpassung. Verschieden sind die Beträge, weil
+  § 21 BBezG Anpassungen nur für einen Teil der Organe aussetzt: Abs 19 (BGBl. I Nr. 4/2019, durch Abänderungsantrag im Verfassungsausschuss, 467 der Beilagen XXVI. GP: „entfällt
+  bis einschließlich 2019“) und Abs 20 (BGBl. I Nr. 155/2020, Initiativantrag 1195/A XXVII. GP: für 2021) für Z 1 bis 11; Abs 21 (BGBl. I Nr. 185/2023,
+  Initiativantrag 3723/A XXVII. GP: 2024) für Z 1 bis 11 ganz und für Z 12 bis 17 „um die Hälfte reduziert“. Die Materialien zu Abs 21 sagen es ausdrücklich: „Der Entfall sowie die Verringerung der Erhöhung auf die Hälfte
+  wirken nachhaltig. Die nächste Anpassung mit 1. Jänner 2025 wird daher für die in § 3 Abs. 1 Z 1 bis 11 genannten Organe den mit 1. Jänner 2023 festgelegten Ausgangsbetrag und für die in
+  § 3 Abs. 1 Z 12 bis 17 genannten Organe den mit 1. Jänner 2024 festgelegten Ausgangsbetrag zur Grundlage haben.“ Abs 22 (BGBl. I Nr. 156/2024, 2025, nur dieser eine Absatz), Abs 23
+  (BGBl. I Nr. 120/2025, 2026) und Abs 24 (BGBl. I Nr. 72/2026, 2027) gelten für alle Organe des § 3 Abs 1; die Abstände bleiben dadurch erhalten (Materialien 562/A XXVIII. GP: „Der Entfall soll nachhaltig wirken.
+  Die nächste Anpassung mit 1. Jänner 2027 wird daher für die in § 3 Abs. 1 genannten Organe die jeweils unterschiedlichen Ausgangsbeträge des Jahres 2025 zur Grundlage haben.“). Das Modell bildet das als Faktor je Gruppe und
+  Jahr ab (`gruppenfaktor`); die Ausgangsbeträge selbst (die Kundmachungen des Rechnungshofes) bleiben Parameter. Die Kundmachung nennt für 2026 nach
   der damals geltenden Rechtslage die angepassten Ausgangsbeträge 9 793,41 € (II) und 10 630,88 € (III); der Bundeskanzler wird mit 250% von II gerechnet (24 483,50 €), das Mitglied
   des Nationalrates mit 100% von III (10 630,90 €). Ein einziger Parameter `ausgang` für alle Organe (so rechnet `bezug`) stimmt daher nur, wenn alle drei Beträge gleich
   sind (wie bei den Grundbeträgen im Gesetz); für die geltenden Beträge nimmt `bezugKundmachung` den Ausgangsbetrag je Gruppe (`gruppe`, `kundmachung_beispiel`). Die
-  Beträge sind ein Beispiel aus der Kundmachung, nicht aus dem RIS; ob sie dem tatsächlich gebührenden Bezug entsprechen (Nullrunde 2026 nach § 21 Abs 23), ist hier nicht
-  geprüft.
+  Beträge sind ein Beispiel aus der Kundmachung, nicht aus dem RIS. Die Kundmachung vom 3. Dezember 2025 liegt vor dem Abs 23 (BGBl. I Nr. 120/2025, 30. Dezember 2025); nach den
+  Materialien (562/A) bleiben für 2026 die Ausgangsbeträge des Jahres 2025 maßgeblich, die angepassten Beträge sind daher kein gebührender Bezug. Die Kundmachung für 2027 wurde nicht gelesen
+  (sie steht nicht im RIS).
 * **Der Betrag der Pyramide (`bezug`, `bezugskette_nr_basis`):** Das Mitglied des Nationalrates erhält 100% des Ausgangsbetrages, mit dem Grundbetrag 7 418,62 € gerundet 7 418,60 € (741 860 Cent); der Bundespräsident 280%: 20 772,136 € gerundet 20 772,10 € (`bundespraesident_betrag`).
 * **Rangfolge (`rang_bundespraesident_hoechster`, `bezug_monoton`):** Kein Organ erhält mehr als 280%, und ein höherer Hundertsatz ergibt nie einen niedrigeren Betrag. Das Landeshauptmann-Maximum von 200% des BezBegrBVG entspricht dem Bundesminister (`landesobergrenzen_unter_dem_bund`).
 * **Mehrere Ansprüche (`hoechsterBezug`, `mehrere_bezuege`):** Ein Mitglied des Nationalrates, das zugleich Präsident (210%) und Klubobmann (170%) ist, erhält nur 210%. Das Modell vergleicht die Hundertsätze; weil Z 1 bis 11 und Z 12 bis 17 verschiedene Ausgangsbeträge haben können (siehe oben), ist das nur so lange derselbe Vergleich wie der der Beträge, als der Betrag der Z 12 bis 17 nicht das 1,6-fache des Ausgangsbetrags der Z 1 bis 11 übersteigt (Lesart).
-* **Nullrunde 2026, Faktor 1,01 am 1. Jänner 2027 (`anpassungswirkung`, `nullrunde_2026`, `anpassung_2027`):** § 21 Abs 23 lässt die Anpassung bis 31. Dezember 2026 entfallen; Abs 24 lässt sie bis 31. Dezember 2027 entfallen und setzt „stattdessen“ ab 1. Jänner 2027 den Faktor 1,01. **Lesart:** Der Faktor 1,01 wirkt am 1. Jänner 2027 einmal; die nächste Anpassung wirkt am 1. Jänner 2028 und folgt dem regulären Verfahren (der niedrigere von Inflations- und Pensionsanpassungsfaktor, `regelfaktor`). Der Wortlaut („entfällt bis 31. Dezember 2027“ und „stattdessen … ab 1. Jänner 2027“) sagt das nicht ausdrücklich; wer „bis 31. Dezember 2027“ auf die Anpassung mit Wirksamkeit 1. Jänner 2028 bezieht, kommt zu einer weiteren Nullrunde. Das Modell entscheidet das nicht. Beispiel: Aus dem Grundbetrag 7 418,62 € ergibt der Faktor 1,01 gerundet 7 492,80 € für ein Mitglied des Nationalrates (illustrativ; der geltende Betrag 2026 ist ein anderer).
+* **Nullrunde 2026, Faktor 1,01 am 1. Jänner 2027 (`anpassungswirkung`, `nullrunde_2026`, `anpassung_2027`):** § 21 Abs 23 lässt die Anpassung bis 31. Dezember 2026 entfallen; Abs 24 lässt sie bis 31. Dezember 2027 entfallen und setzt „stattdessen“ ab 1. Jänner 2027 den Faktor 1,01. **Lesart:** Der Faktor 1,01 wirkt am 1. Jänner 2027 einmal; die nächste Anpassung wirkt am 1. Jänner 2028 und folgt dem regulären Verfahren (der niedrigere von Inflations- und Pensionsanpassungsfaktor, `regelfaktor`). Der Wortlaut („entfällt bis 31. Dezember 2027“ und „stattdessen … ab 1. Jänner 2027“) sagt das nicht ausdrücklich; die Materialien (Initiativantrag 935/A XXVIII. GP) stützen die Lesart: „Die nächste Anpassung mit 1. Jänner 2028 wird daher für die in § 3 Abs. 1 genannten Organe die gemäß § 21 Abs. 24 erhöhten unterschiedlichen Ausgangsbeträge des Jahres 2027 zur Grundlage haben.“ (nicht bindend); wer „bis 31. Dezember 2027“ auf die Anpassung mit Wirksamkeit 1. Jänner 2028 bezieht, kommt zu einer weiteren Nullrunde. Das Modell folgt der Lesart der Materialien (`gruppenfaktor`: ab 2028 regulär). Beispiel: Aus dem Grundbetrag 7 418,62 € ergibt der Faktor 1,01 gerundet 7 492,80 € für ein Mitglied des Nationalrates (illustrativ; der geltende Betrag 2026 ist ein anderer).
 * **Termine der Anpassung (`kundmachung_vor_wirksamkeit`):** Der Präsident des Rechnungshofes kundmacht den Faktor bis 5. Dezember und er wirkt am 1. Jänner des Folgejahres; die Kundmachung liegt immer vor der Wirksamkeit.
 * **Auszahlung neben Ruhebezügen (`auszahlungNachRuhebezug`, `ruhebezug_mindert_bezug`):** § 3 Abs 3 BBezG zahlt den Bezug nur in dem Ausmaß aus, um den er die Summe der Ruhebezüge übersteigt.
 
@@ -247,6 +262,51 @@ theorem anpassung_2027_erhoeht (ausgang : Nat) (o : Organ) :
   rw [e1, e2]
   generalize ausgang * prozent o = x
   omega
+
+/-- Der Anpassungsfaktor `regel` (Bruch) des Jahres `j` für die Gruppe `g` nach § 21 Abs 19 bis 24 BBezG (Wirksamkeit am 1. Jänner `j`):
+    2019 (Abs 19) und 2021 (Abs 20): Z 1 bis 11 keine Anpassung (Faktor 1), Z 12 bis 17 der reguläre Faktor; 2024 (Abs 21): Z 1 bis 11 keine,
+    Z 12 bis 17 die Hälfte der Anpassung (aus `fz / fn` wird `(fz + fn) / (2 * fn)`; Lesart: Hälfte des Zuwachses, wie es die Materialien 3723/A
+    beschreiben: „Verringerung der Erhöhung auf die Hälfte“); 2025 (Abs 22) und 2026 (Abs 23): für alle keine Anpassung; 2027 (Abs 24): für alle Faktor 1,01;
+    andere Jahre ab 2019 ohne Abweichung im Gesetz: der reguläre Faktor. Vor 2019 `none` (nicht modelliert: die älteren Absätze, § 11 BezBegrBVG). -/
+def gruppenfaktor (g : Gruppe) (j : Nat) (regel : Nat × Nat) : Option (Nat × Nat) :=
+  if j < 2019 then none
+  else if j = 2019 ∨ j = 2021 then
+    (match g with | .zweite => some (1, 1) | .dritte => some regel)
+  else if j = 2024 then
+    (match g with | .zweite => some (1, 1) | .dritte => some (regel.1 + regel.2, 2 * regel.2))
+  else if j = 2025 ∨ j = 2026 then some (1, 1)
+  else if j = 2027 then some (101, 100)
+  else some regel
+
+/-- Die Abweichungen in der Reihenfolge der Novellen (reguläre Faktoren als Beispiel 1,03 und 1,097): 2019 und 2021 nur Z 12 bis 17 angepasst; 2024 Z 1 bis 11 keine, Z 12 bis 17 die
+    halbe Anpassung (1,0485); 2022 für alle regulär; 2025 und 2026 für alle keine, 2027 für alle 1,01; vor 2019 nicht modelliert. -/
+theorem gruppenfaktor_beispiele :
+    gruppenfaktor .zweite 2019 (103, 100) = some (1, 1) ∧ gruppenfaktor .dritte 2019 (103, 100) = some (103, 100) ∧
+    gruppenfaktor .zweite 2021 (103, 100) = some (1, 1) ∧ gruppenfaktor .dritte 2021 (103, 100) = some (103, 100) ∧
+    gruppenfaktor .zweite 2022 (103, 100) = some (103, 100) ∧ gruppenfaktor .dritte 2022 (103, 100) = some (103, 100) ∧
+    gruppenfaktor .zweite 2024 (1097, 1000) = some (1, 1) ∧ gruppenfaktor .dritte 2024 (1097, 1000) = some (2097, 2000) ∧
+    gruppenfaktor .zweite 2025 (103, 100) = some (1, 1) ∧ gruppenfaktor .dritte 2025 (103, 100) = some (1, 1) ∧
+    gruppenfaktor .zweite 2026 (103, 100) = some (1, 1) ∧ gruppenfaktor .dritte 2026 (103, 100) = some (1, 1) ∧
+    gruppenfaktor .zweite 2027 (103, 100) = some (101, 100) ∧ gruppenfaktor .dritte 2027 (103, 100) = some (101, 100) ∧
+    gruppenfaktor .dritte 2018 (103, 100) = none := by
+  decide
+
+/-- Für 2026 und 2027 stimmt `gruppenfaktor` für beide Gruppen mit `anpassungswirkung` überein (Abs 23 und 24 gelten für alle Organe des § 3 Abs 1). -/
+theorem gruppenfaktor_wie_anpassungswirkung (g : Gruppe) (r : Nat × Nat) :
+    gruppenfaktor g 2026 r = anpassungswirkung 2026 ∧ gruppenfaktor g 2027 r = anpassungswirkung 2027 := by
+  cases g <;> simp [gruppenfaktor, anpassungswirkung]
+
+/-- 2024 (Abs 21) liegt der Faktor der Z 12 bis 17 zwischen dem der Z 1 bis 11 (keine Anpassung, Faktor 1) und dem regulären Faktor (bei regulärem Faktor ab 1): der Abstand der
+    beiden Ausgangsbeträge wächst (Kreuzmultiplikation). -/
+theorem gruppenfaktor_2024_dazwischen (fz fn : Nat) (h : fn ≤ fz) :
+    gruppenfaktor .zweite 2024 (fz, fn) = some (1, 1) ∧
+    ∃ z n, gruppenfaktor .dritte 2024 (fz, fn) = some (z, n) ∧ 1 * n ≤ z * 1 ∧ z * fn ≤ fz * n := by
+  refine ⟨by simp [gruppenfaktor], fz + fn, 2 * fn, by simp [gruppenfaktor], ?_, ?_⟩
+  · omega
+  · have : fn * fn ≤ fz * fn := Nat.mul_le_mul_right fn h
+    calc (fz + fn) * fn = fz * fn + fn * fn := by rw [Nat.add_mul]
+      _ ≤ fz * fn + fz * fn := Nat.add_le_add_left this _
+      _ = fz * (2 * fn) := by rw [Nat.mul_left_comm]; omega
 
 /-- Kundmachung bis 5. Dezember, Wirksamkeit am 1. Jänner des Folgejahres: Die Kundmachung liegt immer davor. -/
 theorem kundmachung_vor_wirksamkeit (j : Nat) :
