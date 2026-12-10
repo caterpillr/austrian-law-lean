@@ -60,16 +60,20 @@ sie aber nicht: Wertungen und die Übertragung des Vertragstexts in die Eingabe 
   `KSchG.Ruecktritt` beide Lesarten und zeigt zusätzlich, dass keine immer die längere ist: Je nachdem, in welchem Jahr der
   29. Februar liegt, endet die Frist mit den Tagen zuerst einen Tag später oder einen Tag früher (`keine_lesart_immer_laenger`).
 - [§ 10 Abs 1 ZustG](https://offenesrecht.at/#/code/befund/3): Verschiebt sich die Zustellfiktion „zwei Wochen nach Übergabe“, wenn
-  der Tag ein Sonntag oder Feiertag ist? § 10 ZustG ist hier nicht modelliert; eine Entscheidung des VwGH dazu fand sich im RIS nicht.
+  der Tag ein Sonntag oder Feiertag ist? Seit 10. 12. 2026 führt `ZustG.Uebersendung` drei Lesarten (ohne Verschiebung, wie bei
+  Fristen nach § 33 Abs 2 AVG, nächster Werktag) und zeigt, dass sie genau dann abweichen, wenn der Zieltag frei ist
+  (`ohne_avg33_gdw`). Eine Entscheidung des VwGH oder OGH dazu fand sich im RIS nicht.
 
 Dass beide Projekte zuerst an Fristen hängen bleiben, ist kein Zufall: Wer ein Datum ausrechnen muss, muss entscheiden, was der
-Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181).
+Wortlaut offen lässt. Die offenen Issues hier zeigen dasselbe Muster (#5, #16, #41, #141, #146, #181, #400).
 
 **Was wir mitnehmen können.**
 
-1. **Befundarten als Lean-Definitionen.** Unsere Befunde stehen in Prosa und sind nach Themen geordnet (siehe Punkt 5
-   unten). Eine gemeinsame Definition je Art (Widerspruch, Lücke, Leerlauf, Redundanz, Verweis ins Leere) und die Regel
-   „belegt heißt: ein Satz dieser Form ist bewiesen“ würden Befunde vergleichbar machen, auch mit Offenes Recht.
+1. **Befundarten als Lean-Definitionen (übernommen).** Seit 10. 12. 2026 definiert `Grundlagen.Befund` die Arten
+   (Widerspruch, Lücke, Leerlauf, Redundanz, Mehrdeutigkeit, Verweis ins Leere, Schwellensprung) als Lean-Aussagen.
+   `Befunde.Register` führt elf bestehende Befunde als Aussagen dieser Arten, jeden mit Beweis aus den Modulsätzen;
+   „belegt“ heißt dort wörtlich, dass ein Satz dieser Form bewiesen ist. Drei Einträge verweisen auf die Befunde von
+   Offenes Recht.
 2. **Ein Schlüssel je Stelle im RIS.** Trägt jede Definition die Dokumentnummer und die Stelle (Absatz, Ziffer), lässt sich die
    Abdeckung je Paragraph maschinell zählen (siehe Punkt 4 unten). Unsere Docstrings nennen die Stelle, aber nicht in
    einer Form, die ein Werkzeug liest.

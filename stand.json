@@ -7898,7 +7898,8 @@
       "dokumentnummer": "NOR12063019",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -7909,8 +7910,10 @@
       "dokumentnummer": "NOR40254631",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
-        "AustrianLawLean/Faelle/StreitInDerWohnung.lean"
+        "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -7982,6 +7985,8 @@
       "nummer": "26",
       "dokumentnummer": "NOR40096041",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean",
         "AustrianLawLean/ZustG/Zustellung.lean"
       ]
     },
@@ -7992,6 +7997,8 @@
       "nummer": "35",
       "dokumentnummer": "NOR40211388",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean",
         "AustrianLawLean/ZustG/Zustellung.lean"
       ],
       "notiz": "Abs 6 zitiert (Gegenschluss zu § 26 Abs 2)"
@@ -12831,8 +12838,9 @@
       "nummer": "3",
       "dokumentnummer": "NOR40204682",
       "dateien": [
-        "AustrianLawLean/KSchG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+        "AustrianLawLean/Befunde/Register.lean",
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Ruecktritt.lean"
       ]
     },
     {
@@ -17840,6 +17848,7 @@
         "AustrianLawLean/BStMG/Mautschuldner.lean",
         "AustrianLawLean/BStMG/Vignette.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
@@ -17851,7 +17860,8 @@
       "dokumentnummer": "NOR40272739",
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean",
-        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
       ]
     },
     {
@@ -20034,6 +20044,7 @@
       "nummer": "9",
       "dokumentnummer": "NOR12017699",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -23792,6 +23803,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40218376",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
       "notiz": "Abs 1 und 4: Abfuhr und Grenze von 10 000 Euro (Lesart Freigrenze)"
@@ -38795,6 +38807,7 @@
       "nummer": "127",
       "dokumentnummer": "NOR40252060",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/WTBG/Disziplinar.lean"
       ],
       "notiz": "Strafarten und Geldbußenrahmen, ersatzweise Untersagung (Lücke bei genau 25 000 Euro)"
@@ -39203,6 +39216,7 @@
       "nummer": "5",
       "dokumentnummer": "NOR40270619",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Begruendung.lean",
         "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
       ],
@@ -39327,6 +39341,7 @@
       "nummer": "19",
       "dokumentnummer": "NOR40270620",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Nichtigkeit.lean"
       ],
       "notiz": "Nichtigkeit; Abs 2 Z 4 verweist auf § 5 Abs 1 Z 3, die es seit 1. 8. 2025 nicht mehr gibt"
@@ -39449,6 +39464,7 @@
       "nummer": "45",
       "dokumentnummer": "NOR40270621",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/EPG/Begruendung.lean",
         "AustrianLawLean/Faelle/EingetragenePartnerschaft.lean"
       ],
@@ -41443,6 +41459,7 @@
       "nummer": "28",
       "dokumentnummer": "NOR40257133",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Personenstand.lean",
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
@@ -43024,6 +43041,7 @@
       "nummer": "26",
       "dokumentnummer": "NOR40058631",
       "dateien": [
+        "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/BezugeG/Ruhebezug.lean"
       ]
     },
@@ -44142,6 +44160,18 @@
         "AustrianLawLean/StGB/Analogieverbot.lean"
       ],
       "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "ZustG",
+      "gesetzesnummer": "10005522",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40192229",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/Befunde/Register.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
     }
   ],
   "judikatur": [
@@ -52893,6 +52923,22 @@
       "dateien": [
         "AustrianLawLean/ABGB/Auslegung.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZustG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     }
   ],
