@@ -60,7 +60,8 @@ für Photovoltaik; alles folgt dem Wortlaut. Die Fördersätze stehen in einer V
 * Lesehinweis (eigene Auslegung, keine Rechtsprechung): Weil die Grenzen in § 11 für den Betrag nach den Zu- und Abschlägen gelten
   (Abs 2 hebt sie gerade für Anlagen mit Zuschlag an), spricht der Verordnungstext eher dafür, den Deckel als Grenze der Höhe nach dem Abschlag
   anzuwenden, also zuerst Abschlag, dann Deckel (`abschlagVorDeckel`). Das Gesetz (§ 56 Abs 7, 8) und die Verordnung sagen es nicht
-  ausdrücklich; entschieden ist die Frage damit nicht. Das Modell (`zuschussCent`) bleibt bei der Lesart Deckel vor Abschlag, die für den
+  ausdrücklich; entschieden ist die Frage damit nicht. Gegenindiz im Gesetz: Dort steht der Deckel (Abs 7: Die Höhe bestimmt sich aus Förderbedarf oder Fördersatz „und ist mit maximal 30% des unmittelbar für die Errichtung oder Erweiterung erforderlichen Investitionsvolumens“ begrenzt)
+  vor dem Abschlag (Abs 8: „verringert sich der Investitionszuschuss um einen Abschlag von 25 %“), was zur Modelllesart Deckel vor Abschlag passt; auch das entscheidet nicht. Das Modell (`zuschussCent`) bleibt bei der Lesart Deckel vor Abschlag, die für den
   Antragsteller nie günstiger ist. Rechtsprechung dazu gibt es nach den Abfragen im RIS nicht; die Erläuterungen (733 der Beilagen XXVII. GP)
   äußern sich zu § 56 nicht zur Reihenfolge (sie stammen aus der Fassung vor Einfügung der Abs 7 und 8).
 

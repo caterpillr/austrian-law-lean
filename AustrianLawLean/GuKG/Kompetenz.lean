@@ -146,7 +146,7 @@ gibt es keine Entscheidung.
 
 **Wortlaut:** § 35 Abs 2 Z 1 GuKG: „nicht mehr als 15 v.H. des Pflegepersonals durch Arbeitskräfteüberlassung einsetzen“ (`NOR40185031`)
 
-**Materialien:** Ausschussbericht 959 BlgNR 22. GP (Gesundheitsausschuss, 25. 5. 2005; gelesen: parlament.gv.at/dokument/XXII/I/959/fnameorig_042881.html). Zum Abänderungsantrag: „Aus fachlicher Sicht wird eine Herabsetzung des in der Regierungsvorlage vorgesehenen Höchstanteils von einem Drittel an überlassenem Pflegepersonal je Einrichtung unter Bedachtnahme auf die Gewährleistung der Pflegequalität und Pflegekontinuität auf 15 % für erforderlich erachtet.“ Im Besonderen Teil: „Unter Bedachtnahme auf die Pflegequalität und -kontinuität geht der Gesundheitsausschuss allerdings davon aus, dass der für den Personaleinsatz im Wege der Arbeitskräfteüberlassung normierte Höchstanteil von 15 Prozent des Pflegepersonals sich nicht nur auf eine Einrichtung insgesamt, sondern auch auf deren einzelne Organisationseinheiten bzw. Suborganisationseinheiten erstreckt.“ Davor steht: „Aus verfassungsrechtlicher Sicht sind zwar organisationsrechtliche Regelungen in einem Bundesgesetz nicht möglich.“
+**Materialien:** Ausschussbericht 959 BlgNR 22. GP (Gesundheitsausschuss, 25. 5. 2005; gelesen: parlament.gv.at/dokument/XXII/I/959/fnameorig_042881.html). Zum Abänderungsantrag: „Aus fachlicher Sicht wird eine Herabsetzung des in der Regierungsvorlage vorgesehenen Höchstanteils von einem Drittel an überlassenem Pflegepersonal je Einrichtung unter Bedachtnahme auf die Gewährleistung der Pflegequalität und Pflegekontinuität auf 15 % für erforderlich erachtet.“ In der vom Gesundheitsausschuss mit Stimmenmehrheit beschlossenen Feststellung „Zu Artikel 1 Z 11 und 24 (§§ 35 Abs. 2 und 90 Abs. 2 GuKG)“: „Unter Bedachtnahme auf die Pflegequalität und -kontinuität geht der Gesundheitsausschuss allerdings davon aus, dass der für den Personaleinsatz im Wege der Arbeitskräfteüberlassung normierte Höchstanteil von 15 Prozent des Pflegepersonals sich nicht nur auf eine Einrichtung insgesamt, sondern auch auf deren einzelne Organisationseinheiten bzw. Suborganisationseinheiten erstreckt.“ Davor steht: „Aus verfassungsrechtlicher Sicht sind zwar organisationsrechtliche Regelungen in einem Bundesgesetz nicht möglich.“
 
 **Rechtsprechung:** keine gefunden (`ris.py judikatur "GuKG §35"`: Justiz kein Treffer; VwGH zwei Rechtssätze, Ra 2018/12/0042 und 2009/09/0004, die § 35 in anderem Zusammenhang nennen, Besoldung und Ausländerbeschäftigung).
 
@@ -258,8 +258,9 @@ theorem nicht_delegierbar_geht_vor (m : Massnahme) (hb : m.bereich = .medizinisc
     (hd : m.nichtDelegierbar = true) : zulaessigkeit m = .nichtDelegierbar := by
   simp [zulaessigkeit, hb, hd]
 
-/-- Befund (§ 15 Abs 1 Satz 2; Satz 1 nach VwGH Ra 2023/11/0117, Rn 58, „generelle Delegationen“ sind keine ärztliche Anordnung, siehe
-    Annahmen 5): Eine generelle Anordnung genügt nur für standardisierte diagnostische Maßnahmen. -/
+/-- Befund (§ 15 Abs 1 Satz 2, **Lesart** durch Umkehrschluss aus Satz 2, siehe Annahmen 5; der VwGH hat in Ra 2023/11/0117, Rn 58, zur Fassung vor 2024
+    „generelle Delegationen“ als keine ärztliche Anordnung gewertet, die Entscheidung betraf Diagnostik): Eine generelle Anordnung genügt nur für
+    standardisierte diagnostische Maßnahmen (ausgewiesen: entfaltet `zulaessigkeit`). -/
 theorem generelle_anordnung_nur_fuer_standardisierte_diagnostik (m : Massnahme)
     (hb : m.bereich = .medizinischeDiagnostikTherapie) (hd : m.nichtDelegierbar = false)
     (hg : m.anordnung = .generell) :
