@@ -4,7 +4,7 @@ import AustrianLawLean.KFG.Begutachtung
 # Fragen: Pickerl im Übergangsjahr 2027
 
 Beispielfragen an `KFG/Begutachtung.lean` (wiederkehrende Begutachtung nach § 57a Abs 3 KFG, Übergang
-nach § 132 Abs 37 KFG). Die Antworten gelten im Modell (siehe Dateikopf des Moduls, Annahmen 1 bis 4).
+nach § 132 Abs 37 KFG). Die Antworten gelten im Modell (siehe Dateikopf des Moduls, Annahmen 1 bis 5).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -20,7 +20,7 @@ open AustrianLawLean.KFG.Begutachtung AustrianLawLean.Grundlagen.Wertung
     aber ab 19. Mai 2027 gilt die neue Fassung ohne Nachfrist, und die Übergangsregel des § 132 Abs 37 Z 3
     nennt nur die Stichtage Februar bis Juli und August bis Oktober, nicht den Jänner. Am 18. Mai 2027 wäre
     es noch rechtzeitig. Annahme: Maßgeblich ist die Fassung am Tag der Begutachtung (so setzen es die
-    Materialien voraus, siehe Dateikopf); eine Entscheidung dazu gibt es nicht. -/
+    Materialien voraus, siehe Dateikopf); eine Entscheidung dazu wurde nicht gefunden. -/
 theorem frage_jaenner_2027 :
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 25⟩ = .nein ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 1⟩ ⟨2027, 5, 18⟩ = .ja := by
@@ -35,7 +35,10 @@ theorem frage_jaenner_2027 :
 theorem frage_september_2027 :
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 9⟩ ⟨2027, 11, 30⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 9⟩ ⟨2027, 12, 1⟩ = .nein ∧
-    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 9⟩ ⟨2027, 10, 1⟩ = false := by
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 9⟩ ⟨2027, 9, 30⟩ = true ∧
+    fristgerechtOhneUebergang .z3PkwMotorrad ⟨2027, 9⟩ ⟨2027, 10, 1⟩ = false ∧
+    fristgerecht .bis18Mai2027 .z3PkwMotorrad 4 = true ∧
+    fristgerecht .bis18Mai2027 .z3PkwMotorrad 5 = false := by
   decide
 
 /-- **Frage:** Mein Pickerl ist für Juli 2027 gelocht. Darf ich schon am 20. Mai 2027 zur Begutachtung?
@@ -77,9 +80,11 @@ theorem frage_austauschplakette :
 theorem frage_fuenfzehn_jahre :
     anzahl .bis18Mai2027 .z3PkwMotorrad 15 = 12 ∧ anzahl .ab19Mai2027 .z3PkwMotorrad 15 = 9 ∧
     anzahl .bis18Mai2027 .z3PkwMotorrad 15 = anzahl .ab19Mai2027 .z3PkwMotorrad 15 + 3 ∧
-    (∀ j, 10 ≤ j → Begutachtungsjahr .ab19Mai2027 .z3PkwMotorrad j) :=
+    (∀ j, 10 ≤ j → Begutachtungsjahr .ab19Mai2027 .z3PkwMotorrad j) ∧
+    (∀ j, 10 ≤ j → Begutachtungsjahr .bis18Mai2027 .z3PkwMotorrad j) :=
   ⟨by decide, by decide, drei_weniger 15 (by decide),
-    fun j hj => (begutachtungsjahr_neu_pkw j).2 (Or.inr (Or.inr (Or.inr hj)))⟩
+    fun j hj => (begutachtungsjahr_neu_pkw j).2 (Or.inr (Or.inr (Or.inr hj))),
+    fun j hj => (begutachtungsjahr_alt_pkw j).2 (Or.inr (by omega))⟩
 
 /-- **Frage:** Darf ich mit meinem Pkw noch fahren, wenn der gelochte Monat vorbei ist und ich noch nicht
     beim Pickerl war?
