@@ -169,7 +169,7 @@ THEMA_GESETZ = {
        "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG",
     3: "MRG RichtWG WEG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
-    4: "ABGB FAGG KSchG VGG PRG VKrG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
+    4: "ABGB FAGG KSchG VGG PRG VKrG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "

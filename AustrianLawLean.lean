@@ -1217,3 +1217,8 @@ import AustrianLawLean.Befunde.Register
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Grundlagen.Befund
 import AustrianLawLean.ZustG.Uebersendung
+import AustrianLawLean.EisbBFG.Geltung
+import AustrianLawLean.EisbBFG.Entschaedigung
+import AustrianLawLean.EisbBFG.Schlichtung
+import AustrianLawLean.Fragen.Fahrgastrechte
+import AustrianLawLean.Faelle.Bahnverspaetung

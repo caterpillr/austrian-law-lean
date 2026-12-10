@@ -44731,6 +44731,186 @@
       ],
       "notiz": "Lebensmittelgesetz 1975, aufgehoben durch BGBl. I Nr. 13/2006 (LMSVG), außer Kraft mit 20. 1. 2006; nur zur Normgeschichte von § 92 und § 90 Abs 8 LMSVG zitiert (Issue #243), im RIS nur mit --datum 2005-12-31 abrufbar",
       "ausser_kraft": "2006-01-20"
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263466",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40263467",
+      "bekannt": [
+        "NOR40263468"
+      ],
+      "notiz": "NOR40263468 (ab 2030-06-08, BGBl. I Nr. 114/2024): § 2 Abs 3 (Echtzeitdaten-Ausnahme) tritt mit Ablauf des 7. Juni 2030 außer Kraft (§ 33 Abs 6 EisbBFG); als stichtagsabhängige Auslaufgrenze in EisbBFG/Geltung.lean (echtzeitAusnahmeGilt) modelliert.",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40148433",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40263470",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263471",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40263472",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40148437",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40263473",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40263482",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40263507",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40263512",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40263513",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40263514",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbBFG",
+      "gesetzesnummer": "20008278",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40263516",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Geltung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40263518",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
+    },
+    {
+      "kurz": "EisbG",
+      "gesetzesnummer": "10011302",
+      "art": "§",
+      "nummer": "78a",
+      "dokumentnummer": "NOR40263520",
+      "dateien": [
+        "AustrianLawLean/EisbBFG/Schlichtung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+      ]
     }
   ],
   "judikatur": [
