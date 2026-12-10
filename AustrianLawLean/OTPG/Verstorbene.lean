@@ -57,6 +57,14 @@ Erläuterungen nennen als Widersprechende nur die Verstorbene oder den Verstorbe
 zu Lebzeiten; Angehörige kommen nicht vor. Sie sagen aber nichts dazu, ob Angehörige eine mündliche Äußerung der
 oder des Verstorbenen wirksam weitergeben können.
 
+Abgefragt (Issue #47, Stand 9. 12. 2026): Vorgängerbestimmung § 62a KAKuG (NOR40096665, Fassung vom 20. 3. 2008 bis 13. 12. 2012)
+wörtlich gelesen: Abs 1 Satz 2 „Die Entnahme ist unzulässig, wenn den Ärzten eine Erklärung vorliegt, mit der der Verstorbene oder, vor
+dessen Tod, sein gesetzlicher Vertreter eine Organspende ausdrücklich abgelehnt hat.“ Auch dort kommen Angehörige nicht vor und es gibt
+keine Regel zu Boten. OGD-API (Justiz, VwGH, VfGH) mit den Suchworten „Organentnahme Widerspruch“, „62a KAKuG“, „Organspende
+Angehörige“ und „Widerspruchsregister“: je 0 Treffer. Landesverwaltungsgerichte: wenige Treffer, nach den Metadaten zu
+Krankenanstaltsgebühren in Tirol. BVwG: 84 bzw. 28 Treffer für „Organentnahme Widerspruch“ und „Organspende Angehörige“, nur nach
+den Metadaten gesichtet, Texte nicht gelesen. Keine Rechtsprechung und keine weiteren Materialien zum Boten-Fall gefunden.
+
 **Informationsseite einer Behörde** (Auslegungsquelle ohne Rang, `Auslegungsart.informationsseite`; kein Gesetz, keine Rechtsprechung,
 nicht bindend, Entscheidung vom 7. 12. 2026 zu #47): Das Bundesministerium für Arbeit,
 Soziales, Gesundheit, Pflege und Konsumentenschutz schreibt auf `oesterreich.gv.at` (Seite „Widerspruch gegen
@@ -304,6 +312,16 @@ theorem zulaessig_nur_wenn (e : Entnahme) (h : e.ergebnis = .zulaessig) :
 /-- Ein Fall, in dem alle Annahmen erfüllt sind: Der Tod ist festgestellt, die Registerabfrage ist
     erfolgt und es gibt keinen Widerspruch. -/
 def ohneWiderspruch : Entnahme := { todFestgestellt := true, registerAbgefragt := true }
+
+/-- Das Beispiel aus Issue #47 im Modell, beide Seiten: Überbringen Angehörige die mündliche Erklärung der oder des Verstorbenen als
+    Boten (Zuordnung nur auf die Informationsseite gestützt, `boten_annahme_nur_auslegung`), ist die Entnahme unzulässig; erklären
+    sie dagegen selbst nach dem Tod die Ablehnung, bleibt sie im Modell zulässig. -/
+theorem boten_fall_entnahme :
+    { ohneWiderspruch with widerspruch := { vomVerstorbenen := true, liegtAerztenVor := true } }.ergebnis
+      = .unzulaessigWiderspruch ∧
+    { ohneWiderspruch with widerspruch := { vonAngehoerigen := true, liegtAerztenVor := true } }.ergebnis
+      = .zulaessig := by
+  decide
 
 /-- Nicht-Leerheit: Jeder Ausgang kommt vor. Angehörige allein hindern die Entnahme nicht; der
     Registereintrag und die Erklärung des Vertreters vor dem Tod hindern sie. -/
