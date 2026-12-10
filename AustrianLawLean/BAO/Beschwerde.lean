@@ -84,8 +84,9 @@ Abfrage: `ris.py judikatur "BAO §245 Abs1" --gericht Vwgh` (43 Treffer, die ers
 * **Die Beschwerdefrist der BAO ist nie kürzer als die des VwGVG (`bao_frist_nie_kuerzer_als_vwgvg`):**
   Ein Monat (§ 245 Abs 1 BAO) umfasst mindestens 28 Tage, vier Wochen (§ 7 Abs 4 VwGVG) sind genau 28
   (`monat_mind_vier_wochen`, bewiesen für jeden Beginntag; genau 28 Tage bei Bekanntgabe am 31. Jänner 2023,
-  `monat_vier_wochen_grenze`). Bei
-  Zustellung am Donnerstag 3. Dezember 2026 endet die Frist nach der BAO am Montag 4. Jänner 2027, nach
+  `monat_vier_wochen_grenze`). Annahmen: beide Fristen mit demselben Kalender der freien Tage verschoben, die
+  VwGVG-Frist ohne Verlängerung, die BAO-Frist ohne Hemmung (eine Hemmung verlängert sie nur,
+  `hemmung_nie_verkuerzt`). Bei Zustellung am Donnerstag 3. Dezember 2026 endet die Frist nach der BAO am Montag 4. Jänner 2027, nach
   dem VwGVG schon am Donnerstag 31. Dezember 2026 (`vergleich_bao_vwgvg_beispiel`).
 * **Hemmung verkürzt nie (`hemmung_nie_verkuerzt`):** Ein Antrag auf Mitteilung der Begründung oder auf
   Fristverlängerung schiebt das Fristende nie vor. Bei Verlängerungsanträgen deckelt Abs 4 Satz 2 das
@@ -260,8 +261,8 @@ theorem monat_mind_vier_wochen (beginn : Tag) :
 /-- Befund: Für jeden Bescheid (Bekanntgabe am Tag `beginn`) und jeden Kalender der freien Tage endet die
     Beschwerdefrist der BAO (ein Monat, § 245 Abs 1) nicht vor der des VwGVG (vier Wochen, § 7 Abs 4), beide
     ohne Hemmung und nach der Verschiebung, wenn das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag,
-    Karfreitag oder 24. Dezember fällt (§ 108 Abs 3 BAO, § 33 Abs 2 AVG). Grund: Ein Monat hat mindestens 28 Tage (`monat_mind_vier_wochen`), und die Verschiebung ist monoton
-    (`AVG.Fristen.verschiebe_mono`). -/
+    Karfreitag oder 24. Dezember fällt (§ 108 Abs 3 BAO, § 33 Abs 2 AVG). Grund: Ein Monat hat mindestens
+    28 Tage (`monat_mind_vier_wochen`), und die Verschiebung ist monoton (`BAO.Fristen.verschiebe_mono`). -/
 theorem bao_frist_nie_kuerzer_als_vwgvg (k : Kalender) (beginn : Tag) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid beginn ≤ monatsfristEnde k beginn := by
   unfold VwGVG.Beschwerde.beschwerdefristEnde fristEndeWochen VwGVG.Beschwerde.beschwerdefristWochen

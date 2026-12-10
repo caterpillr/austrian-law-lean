@@ -214,7 +214,8 @@ theorem verjaehrung_grenzen :
     verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ 0 = false ∧ verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ 0 = true := by decide
 
 /-- Befund (§ 100 Abs 7): Eine Karenz verlängert die Frist, kürzt sie nie: am Tag nach Ablauf der Zweijahresfrist ist der Anspruch ohne Karenz verjährt,
-    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; die allgemeine Monotonie von `Datum.plusMonate` ist nicht bewiesen). -/
+    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; die Monotonie von `Datum.plusMonate` in der Zahl der Monate ist allgemein bewiesen,
+    `Grundlagen.Datum.plusMonate_mono_monate`, für `verjaehrt` selbst steht hier nur das Beispiel). -/
 theorem karenz_verlaengert :
     verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 6 = false := by decide
 

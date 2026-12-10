@@ -26,7 +26,8 @@ monatsgenau verwendet.
 * **Umkehrung bewiesen (`ofTag_toTag`, `toTag_ofTag`, `ofTag_gueltig`):** Für jedes gültige Datum ab 2000 ist
   `ofTag (toTag d) = d`, und für jede Tageszahl `t` ist `ofTag t` gültig, ab 2000 und hat die Tageszahl `t`.
   Daraus: `toTag` ist auf gültigen Daten ab 2000 injektiv (`toTag_inj`), eine Frist von `n` Tagen endet genau
-  `n` Tageszahlen später (`toTag_plusTage`), und der Wochentag rückt um `n` weiter (`wochentag_plusTage`).
+  `n` Tageszahlen später (`toTag_plusTage`), und der Wochentag rückt um `n` weiter (`wochentag_plusTage`);
+  kalendarisch gilt beides für Daten ab 2000.
 * **Monatsfrist 28 bis 31 Tage (`monatsfrist_laenge`):** Für jedes gültige Datum ab 2000 liegt das
   rechnerische Ende einer Frist von einem Monat (`plusMonate d 1`, mit Klemmregel) mindestens 28 und
   höchstens 31 Tage später; beide Grenzen werden erreicht (`monatsfrist_grenzen`: 31. 1. 2023 bis 28. 2. 2023,
@@ -606,12 +607,15 @@ theorem ofTag_toTag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr
   obtain ⟨h1, h2, h3⟩ := ofTag_spec (toTag d)
   exact toTag_inj _ _ h1 hd h2 h2000 h3
 
-/-- Eine Frist von `n` Tagen ab `d` endet genau `n` Tageszahlen später, für jedes Datum `d` (auch über
-    Monats-, Jahres- und Jahrhundertgrenzen). -/
+/-- Eine Frist von `n` Tagen ab `d` endet genau `n` Tageszahlen später (auch über Monats-, Jahres- und
+    Jahrhundertgrenzen). Als Aussage über Tageszahlen gilt das für jedes Datum `d`; kalendarisch sinnvoll ist es
+    nur für Daten ab 2000, weil `toTag` vorher nur den Tag im Jahr zählt (Kopf, „Vor dem Jahr 2000“): etwa ist
+    `plusTage ⟨1999, 12, 31⟩ 1` der 31. 12. 2000. -/
 theorem toTag_plusTage (d : Datum) (n : Nat) : toTag (plusTage d n) = toTag d + n :=
   toTag_ofTag _
 
-/-- `plusTage` liefert für jedes Datum und jedes `n` ein gültiges Datum. -/
+/-- `plusTage` liefert für jedes Datum und jedes `n` ein gültiges Datum (ab 2000; für Anfangsdaten vor 2000
+    nicht das kalendarisch richtige, siehe `toTag_plusTage`). -/
 theorem plusTage_gueltig (d : Datum) (n : Nat) : (plusTage d n).gueltig = true :=
   ofTag_gueltig _
 
@@ -622,7 +626,8 @@ theorem plusTage_null (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.ja
   exact ofTag_toTag d hd h2000
 
 /-- Der Wochentag rückt mit jedem Tag um eins weiter: `n` Tage nach `d` ist der Wochentag
-    `(wochentag d + n) % 7`; insbesondere ist sieben Tage später derselbe Wochentag. -/
+    `(wochentag d + n) % 7`; insbesondere ist sieben Tage später derselbe Wochentag (Rechnung über Tageszahlen,
+    kalendarisch für Daten ab 2000, siehe `toTag_plusTage`). -/
 theorem wochentag_plusTage (d : Datum) (n : Nat) :
     wochentag (plusTage d n) = (wochentag d + n) % 7 := by
   simp only [wochentag, toTag_plusTage]
