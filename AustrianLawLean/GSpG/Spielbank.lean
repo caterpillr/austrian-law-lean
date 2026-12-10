@@ -90,6 +90,15 @@ als Rechtsentwicklung (keine Quelle sagt, dass die Regel umgekehrt werden sollte
 nicht. Der OGH zitiert den Satz in 5 Ob 33/23y (5. 2. 2024) nur im Gesetzestext und legt ihn nicht aus; der
 VfGH hat in G 259/2022 (14. 12. 2022) die Wortfolge „oder wenn ihr bei der Erfüllung ihrer Pflichten nur
 leichte Fahrlässigkeit vorwerfbar ist“ aufgehoben, den Satz im Übrigen nicht.
+Issue 76, teilweise (Abgefragt am 10. 12. 2026: RIS Justiz, Vfgh, Vwgh, Bvwg, Suchwort „Spielbankleitung“, dazu die
+Entscheidungstexte 1 Ob 77/24s, 2 Ob 186/11h, 6 Ob 118/12i, 5 Ob 33/23y ohne Auslegung des Satzes): Der VfGH gibt in
+G 259/2022 (RIS-Dokument JFT_20221214_22G00259_00) im Abschnitt über die Äußerung der Bundesregierung deren
+Darstellung der Rechtslage wieder: „Mit der Änderung durch BGBl I Nr 126/2008 wurde der Bestimmung des §25 Abs3 GSpG
+im Wesentlichen eine übersichtlichere Struktur gegeben.“ Das ist eine Parteiäußerung, keine Entscheidung des VfGH,
+und sie sagt nichts zum Wort „nicht“; sie passt zur Lesart des Modells als Neufassung ohne Inhaltsänderung, entscheidet
+aber nichts. Derselbe Text zitiert die Fassung BGBl. I Nr. 71/2003 („Macht der Spielteilnehmer bei seiner Befragung
+unrichtige oder unvollständige Angaben, haftet die Spielbankleitung nicht für einen Schaden des Spielteilnehmers.“).
+Eine Entscheidung, die den heutigen Satz auslegt, wurde nicht gefunden.
 
 ## Nicht modelliert
 
@@ -215,6 +224,16 @@ theorem haftung_beispiel :
       true true false = true ∧
     mussUntersagen { euEwrStaatsbuerger := true, begruendeteAnnahme := true,
                      bestaetigtOderVerweigert := false } = false := by
+  decide
+
+/-- Grenzfall zur Lesart des letzten Satzes von Abs 3 (Issue 76): Bei sonst gleichen Voraussetzungen haftet die
+    Spielbankleitung, wenn die Angaben des Spielteilnehmers nicht offensichtlich unrichtig waren, und
+    haftet nicht, wenn sie offensichtlich unrichtig waren (Lesart des Modells). -/
+theorem haftung_angaben_grenze :
+    haftet { euEwrStaatsbuerger := true, begruendeteAnnahme := true, bestaetigtOderVerweigert := true }
+      true true false = true ∧
+    haftet { euEwrStaatsbuerger := true, begruendeteAnnahme := true, bestaetigtOderVerweigert := true }
+      true true true = false := by
   decide
 
 /-- Befund: Nach 36 Monaten ist die Klagefrist noch gewahrt, nach 37 Monaten nicht mehr. -/
