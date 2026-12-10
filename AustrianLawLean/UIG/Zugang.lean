@@ -5,8 +5,8 @@ import AustrianLawLean.IFG.Verfahren
 # Zugang, Form, Kosten und Fristen im Umweltinformationsgesetz (§§ 4 Abs 1, 5, 16 UIG)
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026. UIG § 4 (`NOR40062555`), § 5 (`NOR40173087`),
-§ 9 (`NOR40062561`), § 16 (`NOR40062565`); AVG § 32 (`NOR12063019`), § 33 (`NOR40254631`); IFG § 8
-(`NOR40260542`), § 12 (`NOR40260546`).
+§ 9 (`NOR40062561`), § 16 (`NOR40062565`); B-VG Art 18 (`NOR40139660`); AVG § 32 (`NOR12063019`), § 33
+(`NOR40254631`); IFG § 8 (`NOR40260542`), § 12 (`NOR40260546`).
 
 Zitate:
 * **§ 4 Abs 1 UIG:** „Das Recht auf freien Zugang zu Umweltinformationen, die bei den
@@ -58,6 +58,7 @@ Zitate:
 * **§ 16 UIG:** „Begehren auf Mitteilung und Mitteilungen von Umweltinformationen nach diesem
   Bundesgesetz unterliegen nicht der Pflicht zur Entrichtung von Stempelgebühren des Bundes und von
   Bundesverwaltungsabgaben.“
+* **Art 18 Abs 1 B-VG:** „Die gesamte staatliche Verwaltung darf nur auf Grund der Gesetze ausgeübt werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -73,11 +74,16 @@ keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG im 
   Beantwortungsfrist nach § 5 Abs 6 UIG und ihre Erstreckung beziehen sich auf die faktische
   Informationserteilung oder -verweigerung in der Verfahrensphase, die dem bescheidförmigen Verfahren nach § 8
   UIG vorgelagert ist (X01); Gegenstand des Verfahrens ist das Begehren nach seinem erkennbaren
-  Erklärungswert (X02, Stammrechtssatz aus 99/04/0042).
+  Erklärungswert (X02, Stammrechtssatz aus 99/04/0042). Aus X01 folgt, dass in der faktischen Phase vor § 8
+  UIG das AVG (und damit auch § 76 AVG zu Barauslagen) nicht ohne Weiteres gilt.
 * **VwGH Ra 2021/04/0016** (12. 11. 2021, ECLI:AT:VWGH:2021:RA2021040016.L02 und .L03), Rechtssätze: Die
   übermittelte Umweltinformation ist eine Wissenserklärung und kein Bescheid (L03); sind Informationen bei
   einer anderen informationspflichtigen Stelle vorhanden, greift die Weiterleitungs- bzw. Hinweispflicht nach
   § 5 Abs 2 UIG (L02).
+* **VwGH Ra 2018/07/0346** (24. 5. 2018, ECLI:AT:VWGH:2018:RA2018070346.L01, Rechtssatz zu Art 4 Abs 4
+  RL 2003/4/EG und Art 4 Abs 6 Aarhus-Konvention aus einem Verfahren zum NÖ AuskunftsG 1988): Teilmitteilung
+  durch Aussonderung von vornherein trennbarer freier Informationen; Verankerung in § 5 Abs 3 UIG als
+  **richtlinienkonforme Anwendung / Analogie** (`entscheideMitAussonderung`, siehe auch `UIG/Schranken.lean`).
 * **VwGH Ro 2023/02/0016** (ECLI:AT:VWGH:2025:RO2023020016.J06): Das Recht nach § 4 Abs 1 UIG besteht
   unabhängig von Rechtsanspruch oder rechtlichem Interesse (in `Schranken.lean` ausgewiesen).
 
@@ -89,7 +95,7 @@ keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG im 
 * **Fristbeginn nach Präzisierung und Lesarten der faktischen Frist (`praezisierung_verschiebt_beginn_grenze`,
   `beantwortungsfrist_werktag_grenze`, `beantwortungsfrist_feiertag_lesarten_grenze`,
   `ohne_avg33_le_mit_avg33`, `lesarten_einig_am_werktag`):** Bei Entsprechung eines Präzisierungsauftrags
-  ordnen § 5 Abs 1 Satz 5 UIG ausdrücklich den Tag des Einlangens des präzisierten Ansuchens als neuen
+  ordnet § 5 Abs 1 Satz 5 UIG ausdrücklich den Tag des Einlangens des präzisierten Ansuchens als neuen
   Einbringungstag an (`fristBeginn`). Für die faktische Beantwortungsfrist des § 5 Abs 6 UIG (die
   VwGH 2013/07/0081 vom AVG-Bescheidverfahren nach § 8 trennt) stellt `pruefeBeantwortungsfrist` beide
   Lesarten (mit und ohne Feiertagsverschiebung nach § 33 Abs 2 AVG) gegenüber: An normalen Werktagen sind
@@ -99,7 +105,9 @@ keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG im 
   `verlaengerung_mitteilung_grenze`, `verspaetete_verlaengerung_unwirksam`):** Eine Präzisierungsfrist über
   14 Tagen widerspricht § 5 Abs 1 Satz 3 („zwei Wochen nicht übersteigend“). Eine Verlängerung der
   einmonatigen Antwortfrist auf zwei Monate wirkt nach § 5 Abs 6 nur, wenn die Gründe vor Ablauf des ersten
-  Monats mitgeteilt werden (beidseitige Grenze: am Endtag wirksam, einen Tag danach unwirksam).
+  Monats mitgeteilt werden (`verlaengerungWirksam` und `geltendeFristEnde` sind nach `FristLesart`
+  parametrisiert: bei Einlangen am 4. Mai 2026 liegt die Grenze ohne § 33 Abs 2 AVG zwischen 4. und 5. Juni,
+  mit Verschiebung zwischen 5. und 6. Juni; an Werktagen stimmen beide überein).
 * **Ein Monat im UIG gegen vier Wochen im IFG (`ein_monat_uig_vs_vier_wochen_ifg`):** Bei Einlangen am
   4. Mai 2026 enden vier Wochen nach § 8 Abs 1 IFG am 1. Juni 2026, ein Monat nach § 5 Abs 6 UIG
   nach der Lesart mit Verschiebung nach § 33 Abs 2 AVG wegen Fronleichnam (4. Juni) erst am
@@ -108,28 +116,41 @@ keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG im 
 * **Register und Einsicht vor Ort immer kostenlos (`register_und_einsicht_immer_kostenlos`), Kostenersatz-Verordnung
   und § 16 UIG (`bereitstellung_angemessenheit_grenze`, `bereitstellung_verordnung_tarif_grenze`,
   `ohne_verordnung_nie_zulaessig_entschieden`, `ueber_obergrenze_immer_unzulaessig`,
-  `uig16_vs_ifg12_abgabenfreiheit`):** Zugang zu Verzeichnissen/Listen (§ 9 Abs 6 Z 3) und Einsichtnahme vor
-  Ort sind unentgeltlich (§ 5 Abs 5 Satz 1). Eine Bundesverordnung nach § 5 Abs 5 Satz 3 wurde im RIS nicht
-  gefunden: `pruefeBereitstellungsKosten` unterscheidet daher eine durch Verordnung und Angemessenheitsgrenze
-  (Satz 4) gedeckte Gebühr von einem Kostenersatz ohne Verordnung (`offenOhneVerordnung`, nie ungeprüft als
-  zulässig bewertet). Nach § 16 UIG sind Begehren und Mitteilungen von Bundesstempelgebühren und
-  Bundesverwaltungsabgaben befreit; Landes- und Gemeindeverwaltungsabgaben nennt § 16 UIG anders als
-  § 12 Abs 2 IFG nicht (`nichtInUig16Geregelt`).
+  `kostenpruefung_ohne_verordnung_konsistent`, `uig16_vs_ifg12_abgabenfreiheit`):** Zugang zu
+  Verzeichnissen/Listen (§ 9 Abs 6 Z 3) und Einsichtnahme vor Ort sind unentgeltlich (§ 5 Abs 5 Satz 1). Eine
+  Bundesverordnung nach § 5 Abs 5 Satz 3 wurde im RIS nicht gefunden: Beide Funktionen (`kostenPruefung` und
+  `pruefeBereitstellungsKosten`) weisen eine positive Bereitstellungsforderung ohne Verordnung konsistent
+  nicht als zulässig aus, sondern unterscheiden zwischen behördlichen Stellen unter Art 18 Abs 1 B-VG
+  (`KostenBeurteilung.offenOhneVerordnung`) und privaten Stellen nach § 3 Abs 1 Z 4 UIG (`offenOhneVerordnungPrivat`). Nach
+  § 16 UIG sind Begehren und Mitteilungen von Bundesstempelgebühren und Bundesverwaltungsabgaben befreit;
+  Landes- und Gemeindeverwaltungsabgaben nennt § 16 UIG anders als § 12 Abs 2 IFG nicht
+  (`nichtInUig16Geregelt`).
 * **Teilmitteilung im Gesamtverfahren (`teilmitteilung_bei_trennbarer_schranke`):** `entscheideMitAussonderung`
-  verbindet die Zugangsentscheidung mit `Schranken.pruefeMitAussonderung` (§ 5 Abs 3 UIG, VwGH Ra 2018/07/0346).
+  verbindet die Zugangsentscheidung mit `Schranken.pruefeMitAussonderung` (§ 5 Abs 3 UIG als richtlinienkonforme
+  Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01 aus einem NÖ-Verfahren).
 
 **Annahmen und Lesarten:** (1) Die Fristen des § 5 Abs 1 und 6 sind Lesarten. § 5 Abs 6 nennt keinen
 Fristbeginn („innerhalb eines Monats“); das Modell beginnt mit `fristBeginn` (Einlangen bzw. nach § 5 Abs 1
 Satz 5 Einlangen der Präzisierung, so auch § 5 Abs 4 und § 8 Abs 1). Ob § 33 Abs 2 AVG die faktische Frist
 des § 5 Abs 6 verschiebt, ist offen (VwGH 2013/07/0081): `standardFristEnde` rechnet die AVG-Lesart,
-`pruefeBeantwortungsfrist` stellt beide Lesarten nebeneinander. Dasselbe gilt für „zwei Wochen nicht
-übersteigend“ in § 5 Abs 1 (gelesen als höchstens 14 Tage) und für „bis zu zwei Monate“. (2) „Vor Ablauf
-der einmonatigen Frist“ in § 5 Abs 6 wird als Zugang spätestens am Endtag dieser Frist abgebildet. (3) Ob
-das Begehren unklar ist, ein zweckmäßiges anderes Format vorliegt oder Umfang oder Komplexität die
-Erstreckung tragen, sind Parameter. (4) In `kostenPruefung` ist die Anforderung `verordnungVorhanden` eine
-strenge Lesart; `pruefeBereitstellungsKosten` weist denselben Fall ohne im RIS gefundene Verordnung ehrlich
-als `offenOhneVerordnung` aus. Die „angemessene Höhe“ (§ 5 Abs 5 Satz 4) ist als Obergrenze in Cent
-(`angemesseneObergrenzeCent`) parametrisiert.
+`verlaengerungWirksam`, `geltendeFristEnde` und `pruefeBeantwortungsfrist` trennen beide Lesarten über
+`FristLesart`. Dasselbe gilt für „zwei Wochen nicht übersteigend“ in § 5 Abs 1 (gelesen als höchstens 14 Tage)
+und für „bis zu zwei Monate“. (2) „Vor Ablauf der einmonatigen Frist“ in § 5 Abs 6 wird als Zugang spätestens
+am Endtag dieser Frist abgebildet. (3) Ob das Begehren unklar ist, ein zweckmäßiges anderes Format vorliegt
+oder Umfang oder Komplexität die Erstreckung tragen, sind Parameter. (4) **Kostenersatz ohne Verordnung
+(§ 5 Abs 5 Satz 3–4 UIG, Art 18 Abs 1 B-VG, VwGH 2013/07/0081):** Für staatliche Stellen (§ 3 Abs 1 Z 1–3 UIG)
+verlangt das Legalitätsprinzip (Art 18 Abs 1 B-VG) eine gesetzliche Grundlage für Kostenersätze; weil
+VwGH 2013/07/0081 X01 die faktische Phase des § 5 UIG vom AVG-Bescheidverfahren nach § 8 UIG trennt, bietet
+§ 76 AVG in der faktischen Phase keine unmittelbare Gebührengrundlage, und eine Verordnung der Bundesregierung
+nach § 5 Abs 5 Satz 3 („kann … mit Verordnung Kostenersätze festlegen“) wurde im RIS nicht gefunden. Weil
+Satz 3 eine Kann-Bestimmung ist, Satz 4 „Kostenersätze“ allgemein mit einer angemessenen Höhe begrenzt und
+keine VwGH-Rechtsprechung vorliegt (Abfragen `UIG §5 Abs5`, `UIG Kostenersatz`), folgt das Modell einheitlich
+in `kostenPruefung` und `pruefeBereitstellungsKosten` der ehrlichen Lesart, positive Kostenforderungen ohne
+Verordnung innerhalb der angemessenen Obergrenze nicht als zulässig zu entscheiden, sondern als
+`KostenBeurteilung.offenOhneVerordnung` bzw. `KostenErgebnis.offenOhneVerordnung` auszuweisen. Für **private Stellen nach § 3 Abs 1 Z 4 UIG** gilt Art 18 Abs 1 B-VG nicht
+unmittelbar wie für Verwaltungsbehörden; `pruefeBereitstellungsKosten` trennt diese Konstellation daher
+gesondert als `offenOhneVerordnungPrivat` (weiterhin gebunden an die Angemessenheitsgrenze des § 5 Abs 5
+Satz 4, parametrisiert als `angemesseneObergrenzeCent`).
 
 ## Nicht modelliert
 
@@ -248,6 +269,22 @@ theorem praezisierungsfrist_grenze :
     praezisierungsfristZulaessig 14 = true ∧ praezisierungsfristZulaessig 15 = false := by
   decide
 
+/-- Lesart für die Berechnung der faktischen Beantwortungsfrist (§ 5 Abs 6 UIG): Ob §§ 32, 33 AVG in der
+    dem Bescheidverfahren (§ 8 Abs 2 UIG) vorgelagerten faktischen Phase (VwGH 2013/07/0081 X01) eine
+    Feiertags- und Wochenendverschiebung (§ 33 Abs 2 AVG) bewirken, ist nicht entschieden. -/
+inductive FristLesart where
+  /-- Monatsfrist nach § 32 Abs 2 AVG mit Verschiebung bei freiem Endtag nach § 33 Abs 2 AVG. -/
+  | mitAvg33Verschiebung
+  /-- Monatsfrist nach Kalendermonat ohne Verschiebung nach § 33 Abs 2 AVG. -/
+  | ohneAvg33Verschiebung
+  deriving DecidableEq, Repr
+
+/-- Fristende nach `monate` Monaten unter der gewählten `FristLesart`. -/
+def fristEndeNachLesart (l : FristLesart) (k : Kalender) (beginn : Datum) (monate : Nat) : Tag :=
+  match l with
+  | .mitAvg33Verschiebung => fristEndeMonate k beginn monate
+  | .ohneAvg33Verschiebung => (plusMonate beginn monate).toTag
+
 /-- § 5 Abs 6 Satz 1 UIG: Regelantwortfrist von einem Monat. Lesart: ab Einlangen des Begehrens und gerechnet
     wie eine AVG-Frist (§ 32 Abs 2, § 33 Abs 2 AVG; siehe Annahmen). -/
 def standardFristEnde (k : Kalender) (einlangen : Datum) : Tag :=
@@ -259,28 +296,28 @@ def standardFristEnde (k : Kalender) (einlangen : Datum) : Tag :=
 def verlaengerteFristEnde (k : Kalender) (einlangen : Datum) : Tag :=
   fristEndeMonate k einlangen 2
 
-/-- § 5 Abs 6 Satz 2 und 3 UIG: Die Erstreckung ist wirksam, wenn Umfang oder Komplexität sie
-    erfordern und der Antragsteller unter Angabe von Gründen „vor Ablauf der einmonatigen Frist“ verständigt
-    wird. Lesart: spätestens am letzten Tag der einmonatigen Frist (der Endtag zählt noch mit). -/
-def verlaengerungWirksam (k : Kalender) (einlangen : Datum) (umfangOderKomplexitaet : Bool)
-    (verstaendigtAm : Option Tag) : Bool :=
+/-- § 5 Abs 6 Satz 2 und 3 UIG: Die Erstreckung ist wirksam, wenn Umfang oder Komplexität sie erfordern und
+    der Antragsteller unter Angabe von Gründen „vor Ablauf der einmonatigen Frist“ verständigt wird.
+    Parametrisiert nach `FristLesart` (Lesart: spätestens am letzten Tag der einmonatigen Frist). -/
+def verlaengerungWirksam (l : FristLesart) (k : Kalender) (einlangen : Datum)
+    (umfangOderKomplexitaet : Bool) (verstaendigtAm : Option Tag) : Bool :=
   umfangOderKomplexitaet && (match verstaendigtAm with
     | none => false
-    | some t => decide (t ≤ standardFristEnde k einlangen))
+    | some t => decide (t ≤ fristEndeNachLesart l k einlangen 1))
 
-/-- Geltendes Ende der Antwortfrist nach § 5 Abs 6 UIG. -/
-def geltendeFristEnde (k : Kalender) (einlangen : Datum) (umfangOderKomplexitaet : Bool)
-    (verstaendigtAm : Option Tag) : Tag :=
-  if verlaengerungWirksam k einlangen umfangOderKomplexitaet verstaendigtAm then
-    verlaengerteFristEnde k einlangen
-  else standardFristEnde k einlangen
+/-- Geltendes Ende der Antwortfrist nach § 5 Abs 6 UIG unter der gewählten `FristLesart`. -/
+def geltendeFristEnde (l : FristLesart) (k : Kalender) (einlangen : Datum)
+    (umfangOderKomplexitaet : Bool) (verstaendigtAm : Option Tag) : Tag :=
+  if verlaengerungWirksam l k einlangen umfangOderKomplexitaet verstaendigtAm then
+    fristEndeNachLesart l k einlangen 2
+  else fristEndeNachLesart l k einlangen 1
 
-/-- Befund (§ 5 Abs 6 Satz 3, Lesart des Fristendes): Erfolgt die Verständigung erst nach Ablauf der
-    Einmonatsfrist, bleibt es bei der Einmonatsfrist. -/
-theorem verspaetete_verlaengerung_unwirksam (k : Kalender) (e : Datum) (t : Tag) (u : Bool)
-    (h : standardFristEnde k e < t) :
-    geltendeFristEnde k e u (some t) = standardFristEnde k e := by
-  have hnot : ¬ t ≤ standardFristEnde k e := Nat.not_le.mpr h
+/-- Befund (§ 5 Abs 6 Satz 3, für beide Fristlesarten): Erfolgt die Verständigung erst nach Ablauf der
+    Einmonatsfrist der jeweiligen `FristLesart`, bleibt es bei der Einmonatsfrist. -/
+theorem verspaetete_verlaengerung_unwirksam (l : FristLesart) (k : Kalender) (e : Datum) (t : Tag) (u : Bool)
+    (h : fristEndeNachLesart l k e 1 < t) :
+    geltendeFristEnde l k e u (some t) = fristEndeNachLesart l k e 1 := by
+  have hnot : ¬ t ≤ fristEndeNachLesart l k e 1 := Nat.not_le.mpr h
   simp [geltendeFristEnde, verlaengerungWirksam, hnot]
 
 /-- Befund (§ 5 Abs 6 UIG vs. § 8 Abs 1 IFG, Lesart der Fristrechnung): Bei Einlangen am 4. Mai 2026 enden vier
@@ -302,27 +339,35 @@ inductive Zugangsart where
   | einsichtVorOrt
   /-- Kaufpreis oder Schutzgebühr für Publikationen (§ 5 Abs 5 Satz 2). -/
   | publikation (betragCent : Nat) (angemessen : Bool)
-  /-- Verordnungsweiser Kostenersatz für Bereitstellung (§ 5 Abs 5 Satz 3). -/
+  /-- Verordnungsweiser Kostenersatz für Bereitstellung (§ 5 Abs 5 Satz 3 und 4). -/
   | bereitstellung (betragCent : Nat) (verordnungVorhanden : Bool) (angemessen : Bool)
   deriving DecidableEq, Repr
 
-/-- Ergebnis der Kostenprüfung nach § 5 Abs 5 UIG. -/
+/-- Ergebnis der Kostenprüfung nach § 5 Abs 5 UIG (konsistent mit `pruefeBereitstellungsKosten`). -/
 inductive KostenErgebnis where
   /-- Unentgeltlich (0 Cent). -/
   | kostenlos
   /-- Zulässiger Kostenersatz bzw. Kaufpreis in Cent. -/
   | entgeltCent (cent : Nat)
-  /-- Unzulässig: unangemessene Höhe (§ 5 Abs 5 Satz 4) oder, nach der Lesart in den Annahmen, fehlende
-      Verordnung (§ 5 Abs 5 Satz 3). -/
+  /-- Unzulässig: unangemessene Höhe (§ 5 Abs 5 Satz 4). -/
   | unzulaessig
+  /-- Positive Bereitstellungsforderung innerhalb angemessener Höhe ohne Verordnung nach § 5 Abs 5 Satz 3
+      (im RIS nicht gefunden; siehe Annahme 4 zu Art 18 Abs 1 B-VG und VwGH 2013/07/0081). -/
+  | offenOhneVerordnung
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 5 UIG: Prüfung von Unentgeltlichkeit und Kostenersatz. -/
+/-- § 5 Abs 5 UIG: Prüfung von Unentgeltlichkeit und Kostenersatz (einheitliche Lesart mit
+    `pruefeBereitstellungsKosten`: ohne Verordnung wird ein positiver Bereitstellungskostenersatz innerhalb
+    angemessener Höhe nicht als zulässig entschieden, sondern als `KostenErgebnis.offenOhneVerordnung` ausgewiesen). -/
 def kostenPruefung : Zugangsart → KostenErgebnis
   | .verzeichnisOderListe => .kostenlos
   | .einsichtVorOrt => .kostenlos
-  | .publikation c ang => if ang then .entgeltCent c else .unzulaessig
-  | .bereitstellung c vo ang => if vo && ang then .entgeltCent c else .unzulaessig
+  | .publikation c ang => if !ang then .unzulaessig else if c = 0 then .kostenlos else .entgeltCent c
+  | .bereitstellung c vo ang =>
+      if !ang then .unzulaessig
+      else if c = 0 then .kostenlos
+      else if vo then .entgeltCent c
+      else .offenOhneVerordnung
 
 /-- Befund (§ 5 Abs 5 Satz 1), Definitionssatz: Zugang zu Verzeichnissen/Listen und Einsichtnahme vor Ort
     sind immer kostenlos (`kostenPruefung` entfaltet). -/
@@ -351,13 +396,14 @@ example :
     entscheide s { gegenstand := gKern, schranken := { abs2 := { z5GeistigesEigentum := true } } }
       = .ablehnungAbs2 ∧
     kostenPruefung (.publikation 500 true) = .entgeltCent 500 ∧
+    kostenPruefung (.bereitstellung 500 false true) = .offenOhneVerordnung ∧
     kostenPruefung (.bereitstellung 5000 true false) = .unzulaessig := by
   decide
 
 /-! ## Vertiefung § 5 Abs 3 UIG: Entscheidung mit Teilmitteilung und Aussonderung -/
 
-/-- Ausgang des Mitteilungsbegehrens einschließlich Teilmitteilung nach § 5 Abs 3 UIG iVm Art 4 Abs 4
-    RL 2003/4/EG und VwGH Ra 2018/07/0346 L01. -/
+/-- Ausgang des Mitteilungsbegehrens einschließlich Teilmitteilung nach § 5 Abs 3 UIG (richtlinienkonforme
+    Anwendung / Analogie zu Art 4 Abs 4 RL 2003/4/EG und VwGH Ra 2018/07/0346 L01 aus einem NÖ-Verfahren). -/
 inductive AusgangMitAussonderung where
   | nichtInformationspflichtig
   | keineUmweltinformation
@@ -367,14 +413,16 @@ inductive AusgangMitAussonderung where
   | nichtVorhandenKeineAndereBekannt
   /-- Vollständige Mitteilung aller begehrten Umweltinformationen. -/
   | vollMitteilung
-  /-- Teilweise Mitteilung der von vornherein trennbaren nicht geschützten Bestandteile (§ 5 Abs 3 UIG). -/
+  /-- Teilweise Mitteilung der von vornherein trennbaren nicht geschützten Bestandteile (§ 5 Abs 3 UIG als
+      richtlinienkonforme Anwendung von Art 4 Abs 4 RL 2003/4/EG). -/
   | teilmitteilung
   | ablehnungAbs1
   | ablehnungAbs2
   deriving DecidableEq, Repr
 
-/-- §§ 2 bis 6 UIG mit Aussonderung (§ 5 Abs 3 UIG): Bei nur teilweise betroffenen, von vornherein trennbaren
-    Informationen ergeht statt pauschaler Ablehnung eine Teilmitteilung. -/
+/-- §§ 2 bis 6 UIG mit Aussonderung (§ 5 Abs 3 UIG als richtlinienkonforme Anwendung / Analogie zu
+    VwGH Ra 2018/07/0346 L01): Bei nur teilweise betroffenen, von vornherein trennbaren Informationen ergeht
+    statt pauschaler Ablehnung eine Teilmitteilung. -/
 def entscheideMitAussonderung (s : Stelle) (b : Begehren) (t : Teilbarkeit) : AusgangMitAussonderung :=
   if !Begriff.informationspflichtig s b.gegenstand.bundeskompetenz then .nichtInformationspflichtig
   else if !Begriff.istUmweltinformation b.gegenstand then .keineUmweltinformation
@@ -390,9 +438,10 @@ def entscheideMitAussonderung (s : Stelle) (b : Begehren) (t : Teilbarkeit) : Au
     | .vollAblehnungAbs1 => .ablehnungAbs1
     | .vollAblehnungAbs2 => .ablehnungAbs2
 
-/-- Befund (§ 5 Abs 3 UIG, VwGH Ra 2018/07/0346 L01): Trifft ein Geschäftsgeheimnis (§ 6 Abs 2 Z 4) außerhalb
-    der Kerndaten nur einen von vornherein trennbaren Teil, ergeht Teilmitteilung statt Vollablehnung; lässt sich
-    der geheime Teil hingegen nur durch aktive Schwärzungen abtrennen, bleibt es bei der Vollablehnung. -/
+/-- Befund (§ 5 Abs 3 UIG als richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01): Trifft ein
+    Geschäftsgeheimnis (§ 6 Abs 2 Z 4) außerhalb der Kerndaten nur einen von vornherein trennbaren Teil, ergeht
+    Teilmitteilung statt Vollablehnung; lässt sich der geheime Teil hingegen nur durch aktive Schwärzungen
+    abtrennen, bleibt es bei der Vollablehnung. -/
 theorem teilmitteilung_bei_trennbarer_schranke :
     let g : Gegenstand := { kategorie := some .z3Massnahmen }
     let s : Stelle := .behoerdeOderAufsichtsorgan false
@@ -421,22 +470,6 @@ structure AntragsEingang where
 /-- § 5 Abs 1 letzter Satz UIG: Maßgebliches Einbringungsdatum für den Fristbeginn. -/
 def fristBeginn (a : AntragsEingang) : Datum :=
   a.praezisierungEingelangt.getD a.einlangen
-
-/-- Lesart für die Berechnung der faktischen Beantwortungsfrist (§ 5 Abs 6 UIG): Ob §§ 32, 33 AVG in der
-    dem Bescheidverfahren (§ 8 Abs 2 UIG) vorgelagerten faktischen Phase (VwGH 2013/07/0081 X01) eine
-    Feiertags- und Wochenendverschiebung (§ 33 Abs 2 AVG) bewirken, ist nicht entschieden. -/
-inductive FristLesart where
-  /-- Monatsfrist nach § 32 Abs 2 AVG mit Verschiebung bei freiem Endtag nach § 33 Abs 2 AVG. -/
-  | mitAvg33Verschiebung
-  /-- Monatsfrist nach Kalendermonat ohne Verschiebung nach § 33 Abs 2 AVG. -/
-  | ohneAvg33Verschiebung
-  deriving DecidableEq, Repr
-
-/-- Fristende nach `monate` Monaten unter der gewählten `FristLesart`. -/
-def fristEndeNachLesart (l : FristLesart) (k : Kalender) (beginn : Datum) (monate : Nat) : Tag :=
-  match l with
-  | .mitAvg33Verschiebung => fristEndeMonate k beginn monate
-  | .ohneAvg33Verschiebung => (plusMonate beginn monate).toTag
 
 /-- Ergebnis der Fristprüfung über beide Lesarten von § 5 Abs 6 UIG. -/
 inductive FristPruefung where
@@ -505,11 +538,19 @@ theorem beantwortungsfrist_feiertag_lesarten_grenze :
     pruefeBeantwortungsfrist kalender2026 a 1 (tagNr 2026 6 6) = .verspaetet := by
   decide
 
-/-- Beidseitige Grenzabsicherung der Verlängerungsverständigung (§ 5 Abs 6 Satz 3 UIG, AVG-Lesart): Am letzten
-    Tag der Einmonatsfrist (5. Juni 2026) wirkt die Verlängerung noch, am Folgetag (6. Juni 2026) nicht mehr. -/
+/-- Beidseitige Grenzabsicherung der Verlängerungsverständigung (§ 5 Abs 6 Satz 3 UIG) für beide Fristlesarten:
+    Bei Einlangen am 4. Mai 2026 liegt die Grenze ohne Verschiebung (§ 33 Abs 2 AVG) zwischen 4. und 5. Juni
+    2026 (Fronleichnam), mit Verschiebung zwischen 5. und 6. Juni 2026; am Werktag (Einlangen 10. März 2026)
+    stimmen beide Lesarten überein (10. April wirksam, 11. April verspätet). -/
 theorem verlaengerung_mitteilung_grenze :
-    verlaengerungWirksam kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 5)) = true ∧
-    verlaengerungWirksam kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 6)) = false := by
+    verlaengerungWirksam .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 4)) = true ∧
+    verlaengerungWirksam .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 5)) = false ∧
+    verlaengerungWirksam .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 5)) = true ∧
+    verlaengerungWirksam .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 6)) = false ∧
+    verlaengerungWirksam .ohneAvg33Verschiebung kalender2026 ⟨2026, 3, 10⟩ true (some (tagNr 2026 4 10)) = true ∧
+    verlaengerungWirksam .ohneAvg33Verschiebung kalender2026 ⟨2026, 3, 10⟩ true (some (tagNr 2026 4 11)) = false ∧
+    verlaengerungWirksam .mitAvg33Verschiebung kalender2026 ⟨2026, 3, 10⟩ true (some (tagNr 2026 4 10)) = true ∧
+    verlaengerungWirksam .mitAvg33Verschiebung kalender2026 ⟨2026, 3, 10⟩ true (some (tagNr 2026 4 11)) = false := by
   decide
 
 /-! ## Vertiefung § 5 Abs 5 Satz 3 und 4 sowie § 16 UIG: Kostenersatz-Verordnung und Abgabenfreiheit -/
@@ -525,6 +566,9 @@ structure BereitstellungsKosten where
   /-- Durch eine Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 gedeckter Höchstsatz in Cent (`none`,
       wenn keine Verordnung besteht bzw. im RIS nicht gefunden wurde). -/
   verordnungTarifCent : Option Nat := none
+  /-- Handelt es sich um eine private informationspflichtige Stelle nach § 3 Abs 1 Z 4 UIG (für die Art 18
+      Abs 1 B-VG nicht unmittelbar wie für Verwaltungsbehörden gilt)? -/
+  privateStelleZ4 : Bool := false
   deriving DecidableEq, Repr
 
 /-- Ehrliche Beurteilung einer Kostenersatzforderung für die Bereitstellung (§ 5 Abs 5 Sätze 3 und 4 UIG). -/
@@ -535,22 +579,28 @@ inductive KostenBeurteilung where
   | zulaessigCent (cent : Nat)
   /-- Unzulässig: überschreitet die angemessene Höhe (§ 5 Abs 5 Satz 4) oder den Verordnungstarif. -/
   | unzulaessigUeberObergrenze
-  /-- Ohne Verordnung nach § 5 Abs 5 Satz 3 (im RIS nicht gefunden) und innerhalb der angemessenen Höhe bleibt
-      mangels Rechtsprechung offen, ob der Wortlaut („kann … festlegen“) einen Kostenersatz ausschließt oder
-      tatsächliche Auslagen zulässt. -/
+  /-- Behördliche Stelle (§ 3 Abs 1 Z 1–3 UIG) ohne im RIS gefundene Verordnung nach § 5 Abs 5 Satz 3
+      innerhalb der angemessenen Höhe: Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (VwGH 2013/07/0081:
+      kein § 76 AVG) sprechen gegen eine Gebühr ohne Verordnung, mangels VwGH-Rechtsprechung zu Satz 3/4
+      bleibt das Modell offen. -/
   | offenOhneVerordnung
+  /-- Private Stelle nach § 3 Abs 1 Z 4 UIG ohne im RIS gefundene Verordnung innerhalb der angemessenen Höhe
+      (§ 5 Abs 5 Satz 4): Art 18 Abs 1 B-VG bindet private Stellen nicht wie Verwaltungsbehörden; mangels
+      Rechtsprechung bleibt auch hier offen, ob ohne Verordnung ein angemessener Kostenersatz zulässig ist. -/
+  | offenOhneVerordnungPrivat
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 5 Sätze 3 und 4 UIG: Beurteilung eines Kostenersatzes für die Bereitstellung. -/
+/-- § 5 Abs 5 Sätze 3 und 4 UIG: Beurteilung eines Kostenersatzes für die Bereitstellung (unterscheidet
+    behördliche Stellen nach § 3 Abs 1 Z 1–3 von privaten Stellen nach § 3 Abs 1 Z 4 UIG). -/
 def pruefeBereitstellungsKosten (b : BereitstellungsKosten) : KostenBeurteilung :=
   if b.betragCent = 0 then .kostenlos
   else if b.angemesseneObergrenzeCent < b.betragCent then .unzulaessigUeberObergrenze
   else match b.verordnungTarifCent with
-    | none => .offenOhneVerordnung
+    | none => if b.privateStelleZ4 then .offenOhneVerordnungPrivat else .offenOhneVerordnung
     | some tarif => if b.betragCent ≤ tarif then .zulaessigCent b.betragCent else .unzulaessigUeberObergrenze
 
 /-- Befund (§ 5 Abs 5 Satz 4 UIG): Übersteigt die Forderung die angemessene Höhe, ist sie auch bei vorhandener
-    Verordnung stets unzulässig. -/
+    Verordnung und unabhängig vom Stellentyp stets unzulässig. -/
 theorem ueber_obergrenze_immer_unzulaessig (b : BereitstellungsKosten)
     (h : b.angemesseneObergrenzeCent < b.betragCent) :
     pruefeBereitstellungsKosten b = .unzulaessigUeberObergrenze := by
@@ -558,8 +608,7 @@ theorem ueber_obergrenze_immer_unzulaessig (b : BereitstellungsKosten)
   simp [pruefeBereitstellungsKosten, hne, h]
 
 /-- Befund (§ 5 Abs 5 Satz 3 UIG): Ohne Verordnung (`verordnungTarifCent = none`) wird eine positive
-    Kostenersatzforderung im Modell niemals als zulässig ausgewiesen (entweder `offenOhneVerordnung` oder
-    `unzulaessigUeberObergrenze`). -/
+    Kostenersatzforderung im Modell weder für behördliche noch für private Stellen als zulässig ausgewiesen. -/
 theorem ohne_verordnung_nie_zulaessig_entschieden (b : BereitstellungsKosten) (c : Nat)
     (hvo : b.verordnungTarifCent = none) :
     pruefeBereitstellungsKosten b ≠ .zulaessigCent c := by
@@ -568,7 +617,24 @@ theorem ohne_verordnung_nie_zulaessig_entschieden (b : BereitstellungsKosten) (c
   · simp
   · split
     · simp
-    · simp [hvo]
+    · simp only [hvo]
+      cases b.privateStelleZ4 <;> simp
+
+/-- Konsistenzsatz (§ 5 Abs 5 Satz 3 und 4 UIG): Bei einer positiven, angemessenen Forderung ohne Verordnung
+    widersprechen `kostenPruefung` und `pruefeBereitstellungsKosten` einander nicht — beide weisen für
+    behördliche Stellen `KostenBeurteilung.offenOhneVerordnung` bzw. `KostenErgebnis.offenOhneVerordnung` (und für private Stellen § 3 Abs 1 Z 4 `offenOhneVerordnungPrivat`)
+    aus. -/
+theorem kostenpruefung_ohne_verordnung_konsistent (c o : Nat) (hc : 0 < c) (ho : c ≤ o) :
+    kostenPruefung (.bereitstellung c false true) = .offenOhneVerordnung ∧
+    pruefeBereitstellungsKosten
+      { betragCent := c, angemesseneObergrenzeCent := o, verordnungTarifCent := none, privateStelleZ4 := false }
+      = .offenOhneVerordnung ∧
+    pruefeBereitstellungsKosten
+      { betragCent := c, angemesseneObergrenzeCent := o, verordnungTarifCent := none, privateStelleZ4 := true }
+      = .offenOhneVerordnungPrivat := by
+  have hne : c ≠ 0 := by omega
+  have hnot : ¬ o < c := by omega
+  simp [kostenPruefung, pruefeBereitstellungsKosten, hne, hnot]
 
 /-- Beidseitige Grenzabsicherung der Angemessenheitsgrenze (§ 5 Abs 5 Satz 4 UIG): Bei angemessener Obergrenze
     von 10,00 Euro (1000 Cent) und Verordnungstarif 12,00 Euro sind 1000 Cent zulässig, 1001 Cent unzulässig. -/
@@ -635,6 +701,9 @@ example :
     pruefeBereitstellungsKosten { betragCent := 0, angemesseneObergrenzeCent := 1000 } = .kostenlos ∧
     pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := 1000 }
       = .offenOhneVerordnung ∧
+    pruefeBereitstellungsKosten
+      { betragCent := 500, angemesseneObergrenzeCent := 1000, privateStelleZ4 := true }
+      = .offenOhneVerordnungPrivat ∧
     entscheideMitAussonderung s { gegenstand := g } {} = .vollMitteilung ∧
     entscheideMitAussonderung s { gegenstand := { g with bundeskompetenz := false } } {}
       = .nichtInformationspflichtig ∧

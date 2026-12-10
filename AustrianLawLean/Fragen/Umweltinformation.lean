@@ -3,13 +3,13 @@ import AustrianLawLean.UIG.Verfahren
 /-!
 # Fragen: Umweltinformationsgesetz (UIG)
 
-Beispielfragen zu §§ 1–9a UIG im Vergleich mit dem Informationsfreiheitsgesetz (IFG). Die Antworten
+Beispielfragen zu §§ 1–9a, 16 UIG im Vergleich mit dem Informationsfreiheitsgesetz (IFG). Die Antworten
 gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Umweltinformation
 
-/-! ## Umweltinformationen: Adressaten und Schranken -/
+/-! ## Umweltinformationen: Adressaten, Schranken und Teilmitteilung -/
 
 open UIG.Begriff IFG.Pflicht in
 /-- **Frage:** Ein börsennotierter Energieversorger steht zu 60 vH im Eigentum einer Stelle nach § 3 Abs 1
@@ -42,62 +42,14 @@ theorem frage_grenzwertueberschreitung_gegen_geheimnis :
         schranken := { kern := some .grenzwertUeberschreitung, abs2 := geheim } } = .mitteilung := by
   decide
 
-open UIG.Begriff UIG.Schranken in
-/-- **Frage:** Gilt eine bloße Rufschädigung durch das Bekanntwerden umweltbelastender Tätigkeiten
-    außerhalb der Kerndaten als schutzwürdiges Betriebsgeheimnis? **Antwort:** Nein, § 6 Abs 3 Satz 2
-    UIG schließt ein schutzwürdiges Geheimhaltungsinteresse ausdrücklich aus, wenn der wirtschaftliche
-    Nachteil bloß auf einer Minderung des Ansehens in der Öffentlichkeit beruht. -/
-theorem frage_ansehensminderung_kein_geheimnis :
-    pruefeSchranken
-      { abs2 :=
-          { z4Geschaeftsgeheimnis :=
-              { geschuetzt := true, rueckschlussMoeglich := true,
-                nichtGeringfuegigerNachteil := true, blossAnsehensminderung := true } } } = .frei := by
-  decide
-
-/-! ## Umweltinformationen: Fristen, Kosten und Rechtsschutz -/
-
-open AVG.Fristen UIG.Zugang in
-/-- **Frage:** Ich beantrage am 4. Mai 2026 Umweltinformationen. Die Behörde meldet sich erst am
-    8. Juni 2026 mit einer Fristverlängerung wegen Komplexität. Wirkt die Verlängerung noch?
-    **Antwort:** Nein, die einmonatige Frist endete nach der Lesart des Modells (gerechnet ab Einlangen, mit
-    Verschiebung nach § 33 Abs 2 AVG wegen Fronleichnam am 4. Juni) am 5. Juni 2026, ohne Verschiebung am
-    4. Juni; in beiden Fällen kommt die Verlängerung am 8. Juni zu spät (§ 5 Abs 6 Satz 3 UIG: „vor Ablauf der
-    einmonatigen Frist“). -/
-theorem frage_verspaetete_fristverlaengerung :
-    geltendeFristEnde kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8)) = tagNr 2026 6 5 := by
-  decide
-
-open UIG.Verfahren in
-/-- **Frage:** Ein kontrolliertes privates Wasserversorgungsunternehmen ohne Behördenqualität lehnt mein
-    UIG-Begehren stillschweigend ab, und eine sachliche Aufsicht besteht nicht. Muss ich selbst binnen
-    vier Wochen zum Verwaltungsgericht? **Antwort:** Nein, § 8 Abs 3 UIG sieht hier die Weiterleitung an
-    die Bezirksverwaltungsbehörde (oder den Verweis dorthin) vor, während das IFG gegenüber Privaten in
-    § 14 Abs 2 einen unmittelbaren Antrag an das Verwaltungsgericht binnen vier Wochen nach Ablauf der Frist zur
-    Informationserteilung vorsieht. -/
-theorem frage_privatunternehmen_ohne_bescheidbefugnis :
-    bescheidZustaendigkeit false false false = .bezirksverwaltungsbehoerde := by
-  decide
-
-open UIG.Begriff in
-/-- **Frage:** Ich frage bei der Gewerbebehörde bloß an, ob für einen Betrieb eine
-    Betriebsanlagengenehmigung nach §§ 74 f GewO 1994 vorliegt, ohne nach konkreten Emissions- oder
-    Schutzauflagen zu fragen. Ist das eine Umweltinformation nach dem heutigen § 2 UIG?
-    **Antwort:** Nein, der Verwaltungsgerichtshof hält auch unter dem geltenden § 2 UIG an seiner
-    Rechtsprechung fest (VwGH Ra 2019/04/0120 L06, Ra 2023/10/0032 L05 zu 99/04/0042): Die bloße Existenzfrage
-    ist keine Umweltinformation, wohl aber der umweltrelevante Inhalt eines Genehmigungsbescheids. -/
-theorem frage_existenz_betriebsanlagengenehmigung :
-    bewertungVerwaltungsakt true .nurExistenzBetriebsanlagengenehmigung = .keineUmweltinformation ∧
-    bewertungVerwaltungsakt true (.bescheidInhaltMitUmweltbezug true) = .umweltinformation := by
-  decide
-
 open UIG.Schranken in
 /-- **Frage:** Ein angeforderter Umweltbericht enthält in einem eigenständigen Anhang ein schutzwürdiges
     Betriebsgeheimnis (keine Kerndaten), der übrige Bericht ist von vornherein davon trennbar. Darf die
-    Behörde den gesamten Bericht verweigern? **Antwort:** Nein, nach § 5 Abs 3 UIG iVm Art 4 Abs 4
-    RL 2003/4/EG und VwGH Ra 2018/07/0346 L01 ist der von vornherein trennbare freie Teil im Wege der
-    Teilmitteilung herauszugeben; nur wenn eine Trennung erst durch aktive Schwärzungen herzustellen wäre,
-    verneint der VwGH eine Herausgabepflicht. -/
+    Behörde den gesamten Bericht verweigern? **Antwort:** Nein, nach § 5 Abs 3 UIG in richtlinienkonformer
+    Anwendung von Art 4 Abs 4 RL 2003/4/EG (Analogie zu VwGH Ra 2018/07/0346 L01 und Ra 2019/05/0078 L09 aus
+    Verfahren zum NÖ AuskunftsG) ist der von vornherein trennbare freie Teil im Wege der Teilmitteilung
+    herauszugeben; nur wenn eine Trennung erst durch aktive Schwärzungen herzustellen wäre, verneint der VwGH
+    eine Herausgabepflicht. -/
 theorem frage_teilmitteilung_und_schwaerzung :
     let geheim : SchrankenLage :=
       { abs2 := { z4Geschaeftsgeheimnis :=
@@ -109,25 +61,48 @@ theorem frage_teilmitteilung_und_schwaerzung :
       = .vollAblehnungAbs2 := by
   decide
 
+/-! ## Umweltinformationen: Fristen, Kosten und Rechtsschutz -/
+
+open AVG.Fristen UIG.Zugang in
+/-- **Frage:** Ich beantrage am 4. Mai 2026 Umweltinformationen. Die Behörde meldet sich erst am
+    8. Juni 2026 mit einer Fristverlängerung wegen Komplexität. Wirkt die Verlängerung noch?
+    **Antwort:** Nein, die einmonatige Frist endete nach beiden Fristlesarten vor dem 8. Juni 2026 (ohne
+    Verschiebung nach § 33 Abs 2 AVG am 4. Juni, mit Verschiebung wegen Fronleichnam am 5. Juni); in beiden
+    Lesarten kommt die Verlängerung am 8. Juni zu spät (§ 5 Abs 6 Satz 3 UIG: „vor Ablauf der einmonatigen
+    Frist“). -/
+theorem frage_verspaetete_fristverlaengerung :
+    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
+      = tagNr 2026 6 4 ∧
+    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
+      = tagNr 2026 6 5 := by
+  decide
+
 open UIG.Zugang in
 /-- **Frage:** Eine Bundesbehörde verlangt 5,00 Euro Kostenersatz für die Bereitstellung von
-    Umweltinformationen, obwohl im RIS keine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5
-    Satz 3 UIG kundgemacht ist. Ist das zulässig? **Antwort:** Offen, weil § 5 Abs 5 Satz 3 UIG nur eine
-    Kann-Ermächtigung enthält und ohne im RIS gefundene Verordnung und ohne VwGH-Rechtsprechung offen bleibt,
-    ob angemessene Auslagen dennoch verlangt werden dürfen; Bundesstempelgebühren und
+    Umweltinformationen; eine Kostenersatz-Verordnung der Bundesregierung nach § 5 Abs 5 Satz 3 UIG wurde im
+    RIS nicht gefunden (Abfrage RIS-Bundesrecht). Ist das zulässig? **Antwort:** Offen, weil für
+    Verwaltungsbehörden zwar Art 18 Abs 1 B-VG und die Abgrenzung zur AVG-Phase (VwGH 2013/07/0081: kein
+    § 76 AVG in der faktischen Phase) gegen eine Gebühr ohne Verordnung sprechen, § 5 Abs 5 Satz 3 jedoch als
+    Kann-Bestimmung gefasst ist, Satz 4 eine angemessene Höhe nennt und im RIS keine VwGH-Rechtsprechung dazu
+    gefunden wurde (private Stellen nach § 3 Abs 1 Z 4 trennt das Modell gesondert); Bundesstempelgebühren und
     Bundesverwaltungsabgaben entfallen jedenfalls nach § 16 UIG. -/
 theorem frage_kostenersatz_ohne_verordnung :
     pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := 1000 }
       = .offenOhneVerordnung ∧
+    pruefeBereitstellungsKosten
+      { betragCent := 500, angemesseneObergrenzeCent := 1000, privateStelleZ4 := true }
+      = .offenOhneVerordnungPrivat ∧
     abgabenfreiheitUig16 .bundesstempelgebuehr = .befreit := by
   decide
 
 open AVG.Fristen UIG.Verfahren in
 /-- **Frage:** Mein UIG-Begehren langt am 4. Mai 2026 bei einem nicht bescheidbefugten Versorger ein und wird
     nach § 8 Abs 3 UIG am 18. Mai 2026 an die Bezirksverwaltungsbehörde weitergeleitet. Ist diese am
-    10. Juli 2026 bereits säumig? **Antwort:** Offen, denn § 8 Abs 3 UIG sagt nicht, ob die zweimonatige
-    Bescheidfrist ab dem Ersteinlangen (Ende 6. Juli 2026) weiterläuft oder ab dem Einlangen bei der Behörde
-    (Ende 20. Juli 2026) neu beginnt; ab dem 21. Juli 2026 besteht nach beiden Lesarten Säumnis. -/
+    10. Juli 2026 bereits säumig? **Antwort:** Offen, denn zwar sprechen § 8 Abs 1 Satz 2 VwGVG iVm
+    VwGH Ra 2018/07/0454 L01 und BVwG W113 2254514-1 für den Fristbeginn ab Ersteinlangen (Ende 6. Juli 2026),
+    doch wurde im RIS keine VwGH-Entscheidung zu § 8 Abs 3 gefunden, sodass das Modell die unbelegte
+    Gegenlesart ab Einlangen bei der Behörde (Ende 20. Juli 2026) gegenüberstellt; ab dem 21. Juli 2026 besteht
+    nach beiden Lesarten Säumnis. -/
 theorem frage_weiterleitung_fristlauf_saeumnis :
     pruefeSaeumnisNachWeiterleitung kalender2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ false (tagNr 2026 7 10)
       = .offenWeiterleitungFrist ∧

@@ -5,7 +5,8 @@ import AustrianLawLean.IFG.Zugang
 # Rechtsschutz (§ 8 UIG), PRTR-Register (§ 9a UIG) und Vorrang vor dem IFG (§ 16 IFG)
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026. UIG § 8 (`NOR40173089`), § 9a (`NOR40209173`);
-IFG § 11 (`NOR40260545`), § 14 (`NOR40260548`), § 16 (`NOR40260550`); B-VG Art 131 (`NOR40260257`).
+VwGVG § 8 (`NOR40147921`); IFG § 11 (`NOR40260545`), § 14 (`NOR40260548`), § 16 (`NOR40260550`); B-VG Art 131
+(`NOR40260257`).
 
 Zitate:
 * **§ 8 Abs 1 UIG:** „Werden die verlangten Umweltinformationen nicht oder nicht im begehrten Umfang
@@ -30,6 +31,8 @@ Zitate:
   sinngemäß anzuwenden.“
 * **§ 9a Abs 4 UIG:** „Zehn Jahre nach der erstmaligen Einstellung der Informationen in das nationale
   PRTR hat das Umweltbundesamt ihre Löschung vorzunehmen.“
+* **§ 8 Abs 1 Satz 2 VwGVG:** „Die Frist beginnt mit dem Zeitpunkt, in dem der Antrag auf Sachentscheidung
+  bei der Stelle eingelangt ist, bei der er einzubringen war.“
 * **§ 16 IFG:** „Soweit in anderen Bundes- oder Landesgesetzen besondere Informationszugangsregelungen
   bestehen oder besondere öffentliche elektronische Register eingerichtet sind, ist dieses
   Bundesgesetz nicht anzuwenden.“
@@ -59,28 +62,33 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle geles
 * **VwGH Ro 2017/07/0026** (24. 5. 2018, ECLI:AT:VWGH:2018:RO2017070026.J19), Rechtssatz: Anders als § 4
   AuskunftspflichtG 1987 beschränkt § 8 Abs 1 und 3 UIG die Verpflichtung zur Bescheiderlassung auf Stellen
   mit behördlicher Funktion; zum Fristlauf nach einer Weiterleitung gemäß § 8 Abs 3 sagt der Rechtssatz nichts.
-* **BVwG W113 2254514-1** (27. 5. 2022, ECLI:AT:BVWG:2022:W113.2254514.1.00, Verwaltungsgericht, keine
-  VwGH-Entscheidung zu § 8 Abs 3 Fristlauf im RIS): Unterlässt eine nicht bescheidbefugte Stelle die
-  Weiterleitung nach § 8 Abs 3 UIG, rechnete das BVwG die zweimonatige Entscheidungsfrist ab dem ursprünglichen
-  Einlangen bei der informationspflichtigen Stelle und rechnete das Verschulden nicht dem Antragsteller zu.
-  Für den allgemeinen Fall einer Weiterleitung lässt das Modell beide Lesarten offen
-  (`weiterleitung_lesarten_weichen_ab`).
+* **BVwG W113 2254514-1** (27. 5. 2022, ECLI:AT:BVWG:2022:W113.2254514.1.00; eine VwGH-Entscheidung zum
+  Fristlauf nach § 8 Abs 3 UIG wurde im RIS nicht gefunden, Abfragen `UIG §8 Abs3` und `UIG Weiterleitung`,
+  VwGH): Das BVwG geht gemäß § 8 Abs 1 UIG (iVm § 8 Abs 1 Satz 2 VwGVG) vom „Einlangen des
+  Informationsbegehrens“ bei der informationspflichtigen Stelle aus und rechnet die unterlassene Weiterleitung
+  im Rahmen der Verschuldensprüfung der Sphäre der Aufsichtsbehörde zu, weil die beaufsichtigte Stelle dem
+  „Organkomplex“ der Aufsichtsbehörde zuzurechnen ist. Für die Weiterleitung stellt das Modell daher die
+  gestützte Lesart `abErsteinlangen` (§ 8 Abs 1 Satz 2 VwGVG iVm Ra 2018/07/0454 L01 und BVwG W113 2254514-1)
+  der unbelegten Gegenlesart `abEinlangenBeiBehoerde` gegenüber (`weiterleitung_lesarten_weichen_ab`).
 * **VwGH 2013/07/0081** (ECLI:AT:VWGH:2013:2013070081.X01): Die Beantwortungsfrist nach § 5 Abs 6 UIG hat keinen
   Bezug zum Inhalt eines Bescheids über die Abweisung des Begehrens; sie und ihre Erstreckung betreffen die
   faktische Informationserteilung oder -verweigerung vor dem Verfahren nach § 8.
 * **VwGH Ra 2026/09/0019** (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090019.L05), Rechtssatz zu § 16 IFG: Das IFG
   ist insoweit nicht anzuwenden, als in einem Landesgesetz eine besondere Informationszugangsregelung
   besteht; eine Regelung, die den Zugang nur ausschließt (dort eine Verschwiegenheitspflicht), ist keine
-  „Informationszugangsregelung“ im Sinn des § 16 IFG. Wo eine solche besondere Zugangsregelung besteht, gehen
-  die materieninhärenten Verschwiegenheitspflichten vor (Verweis auf RV 2238 BlgNR XXVII. GP). Nach
-  **VwGH Ra 2026/09/0036** (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090036.L03) ist für § 16 IFG die Sach- und
-  Rechtslage im Entscheidungszeitpunkt des Verwaltungsgerichts maßgeblich. **VwGH Ra 2026/09/0032**
-  (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090032.L02) grenzt das Antragsrecht Betroffener auf Bescheiderlassung
-  nach § 8 Abs 5 Stmk. UIG (wortgleich mit § 8 Abs 5 UIG) von der bloßen Anhörungs- und Verständigungspflicht
-  nach § 10 Abs 1 IFG ab. **BVwG W127 2304305-1** (10. 4. 2026, ECLI:AT:BVWG:2026:W127.2304305.1.01) hält
-  ausdrücklich fest, dass das UIG keine dem § 9 Abs 3 IFG entsprechende Schranke wegen wesentlicher und
-  unverhältnismäßiger Beeinträchtigung kennt. Eine VwGH-Entscheidung speziell zur Sperrwirkung des UIG
-  gegenüber dem IFG fand sich nicht.
+  „Informationszugangsregelung“ im Sinn des § 16 IFG. Wo eine solche besondere Zugangsregelung besteht,
+  heißt es im Rechtssatz wörtlich: „In diesem Fall geht die Informationsgewährung nach der spezielleren Norm
+  vor und sind dabei die ‚materieninhärenten Verschwiegenheitspflichten‘ zu beachten“ (RV 2238, BlgNR 27. GP).
+  Die Folgerung, dass bei einer Ablehnung nach § 6 UIG kein Rückgriff auf das IFG offensteht, ist eine
+  **Lesart** (`SperrwirkungLesart.abschliessendeSperrwirkung`). Nach **VwGH Ra 2026/09/0036** (10. 9. 2026,
+  ECLI:AT:VWGH:2026:RA2026090036.L03) ist für § 16 IFG die Sach- und Rechtslage im Entscheidungszeitpunkt des
+  Verwaltungsgerichts maßgeblich. **VwGH Ra 2026/09/0032** (10. 9. 2026, ECLI:AT:VWGH:2026:RA2026090032.L02)
+  grenzt das Antragsrecht Betroffener auf Bescheiderlassung nach § 8 Abs 5 Stmk. UIG (inhaltsgleich mit
+  § 8 Abs 5 UIG) von der bloßen Anhörungs- und Verständigungspflicht nach § 10 Abs 1 IFG ab. **BVwG
+  W127 2304305-1** (10. 4. 2026, ECLI:AT:BVWG:2026:W127.2304305.1.01) hält ausdrücklich fest, dass das UIG
+  keine dem § 9 Abs 3 IFG entsprechende Schranke wegen wesentlicher und unverhältnismäßiger Beeinträchtigung
+  kennt. Eine VwGH-Entscheidung speziell zur Sperrwirkung des UIG gegenüber dem IFG wurde im RIS nicht gefunden
+  (Abfrage `IFG §16`, VwGH).
 
 ## Befunde
 
@@ -90,26 +98,30 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle geles
   (`IFG.Verfahren.kein_bescheid_ohne_schriftlichen_antrag`), und gegen private Stellen des IFG gibt es gar
   keinen Bescheid (§ 14 IFG, unmittelbarer Antrag beim Verwaltungsgericht binnen vier Wochen nach Ablauf der
   Informationsfrist). Nach § 8 Abs 1 UIG löst schon die Nichtmitteilung den Bescheidanspruch binnen zwei
-  Monaten ab dem Einlangen des Informationsbegehrens (bzw. nach § 5 Abs 1 Satz 5 ab Einlangen der
-  Präzisierung, `bescheidfrist_grenze_nach_praezisierung`) aus; § 8 Abs 2 UIG erklärt für das Bescheidverfahren
-  das AVG für anwendbar.
+  Monaten ab dem Einlangen des Informationsbegehrens aus (die Erstreckung der Fiktion des § 5 Abs 1 Satz 5
+  auf die Bescheidfrist nach § 8 Abs 1 bei Präzisierung ist eine **Lesart**,
+  `bescheidfrist_grenze_nach_praezisierung`); § 8 Abs 2 UIG erklärt für das Bescheidverfahren das AVG für
+  anwendbar.
 * **Fristlauf nach Weiterleitung gemäß § 8 Abs 3 UIG (`weiterleitung_lesarten_weichen_ab`,
   `weiterleitung_selber_tag_kein_unterschied`):** Eine nicht bescheidbefugte Stelle hat den Vorgang nach
-  § 8 Abs 3 UIG an die Aufsichtsbehörde oder die Bezirksverwaltungsbehörde weiterzuleiten. Ob die
-  zweimonatige Bescheidfrist dann ab dem ursprünglichen Einlangen weiterläuft (so BVwG W113 2254514-1 beim
-  Unterbleiben der Weiterleitung) oder ab dem Einlangen bei der Behörde neu beginnt, ist vom VwGH nicht
-  entschieden: Bei 14 Tagen Differenz (4. Mai gegen 18. Mai 2026) weichen die beiden Lesarten zwischen dem
-  7. Juli und dem 20. Juli 2026 voneinander ab (`offenWeiterleitungFrist`); ab 21. Juli 2026 besteht nach
-  beiden Lesarten Säumnis.
+  § 8 Abs 3 UIG an die Aufsichtsbehörde oder die Bezirksverwaltungsbehörde weiterzuleiten (oder den
+  Informationssuchenden an diese zu verweisen; nicht modelliert). Nach § 8 Abs 1 Satz 2 VwGVG iVm
+  VwGH Ra 2018/07/0454 L01 (schon das Informationsbegehren ist Bescheidantrag) und BVwG W113 2254514-1
+  („Einlangen des Informationsbegehrens“, „Organkomplex“) läuft die zweimonatige Bescheidfrist bereits ab dem
+  Ersteinlangen (`abErsteinlangen`). Da im RIS keine VwGH-Entscheidung zu § 8 Abs 3 gefunden wurde, stellt
+  das Modell dieser gestützten Lesart die **unbelegte Gegenlesart** `abEinlangenBeiBehoerde` gegenüber: Bei
+  14 Tagen Differenz (4. Mai gegen 18. Mai 2026) weichen beide zwischen dem 7. Juli und dem 20. Juli 2026 ab
+  (`offenWeiterleitungFrist`); ab 21. Juli 2026 besteht nach beiden Lesarten Säumnis.
 * **„Insoweit“-Subsidiarität des § 16 IFG zum UIG (`keine_umweltinfo_oeffnet_ifg`,
   `uig_stelle_nicht_erfasst_oeffnet_ifg`, `bundeskompetenz_fehlt_offen_landes_uig`,
   `uig_kern_verdraengt_ifg_ohne_beeintraechtigungsschranke`, `ablehnung_nach_uig_sperrwirkung_lesarten`):**
   Nach § 16 IFG ist das IFG nur insoweit nicht anzuwenden, als das UIG (oder ein Landes-UIG) eine besondere
   Informationszugangsregelung vorsieht. Außerhalb des Umweltinformationsbegriffs oder gegenüber Stellen, die
-  das UIG nicht erfasst (etwa einer nicht kontrollierten 50-vH-GmbH), sperrt das UIG das IFG nicht. Im
+  das UIG nicht erfasst (etwa einer nicht kontrollierten 50-vH-GmbH), sperrt das Bundes-UIG das IFG nicht
+  (`uigSperrtNicht`; sofern eine andere Sonderregelung greift, bleibt es `offenAndereSonderregelung`). Im
   Kernbereich des UIG gelten dessen Schranken (insbesondere fehlt die Beeinträchtigungsschranke des § 9 Abs 3
   IFG, BVwG W127 2304305-1). Lehnt das UIG nach § 6 UIG ab, trennt das Modell ehrlich die Sperrwirkungs-Lesart
-  (Materialien zu § 16 IFG / Ra 2026/09/0019 L05) von einem ergänzenden IFG-Rückgriff
+  (Lesart zu Ra 2026/09/0019 L05 / RV 2238 BlgNR 27. GP) von einem ergänzenden IFG-Rückgriff
   (`offenSperrwirkungBeiAblehnung`); bei fehlender Bundeskompetenz bleibt der mögliche Vorrang eines Landes-UIG
   offen (`offenLandesUig`).
 * **Unmittelbare Bundesverwaltung vs. Landesverwaltungsgericht (`unmittelbare_bundesverwaltung_bvwg`):**
@@ -133,16 +145,20 @@ eine Sache der unmittelbaren Bundesverwaltung vorliegt, sind Parameter. (2) Die 
 rechnet `AVG.Fristen` (§ 32 Abs 2, § 33 Abs 2 AVG; § 8 Abs 2 UIG erklärt das AVG für das Bescheidverfahren für
 anwendbar). Dass § 33 Abs 2 AVG auch die Entscheidungsfrist der Behörde verschiebt, ist eine Anwendung und keine
 Aussage des UIG; geprüft ist sie nicht (wie im Modul `IFG/Verfahren.lean`). (3) Die Frist des § 8 Abs 1 beginnt
-mit dem Einlangen des Begehrens (bzw. der Präzisierung nach § 5 Abs 1 Satz 5). Bei einer Weiterleitung nach
-§ 8 Abs 3 stellt `pruefeSaeumnisNachWeiterleitung` beide Lesarten (`abErsteinlangen` und
-`abEinlangenBeiBehoerde`) nebeneinander und gibt dazwischen `offenWeiterleitungFrist` zurück. (4) Ob § 16 IFG
-bei einer Ablehnung nach § 6 UIG einen Rückgriff auf das IFG sperrt, wird über `SperrwirkungLesart` als Lesart
+mit dem Einlangen des Begehrens; die Erstreckung der Fiktion des § 5 Abs 1 Satz 5 UIG (Tag des Einlangens der
+Präzisierung) auf die Bescheidfrist nach § 8 Abs 1 ist eine **Lesart** (`bescheidfristEndeNachEingang`). Bei
+einer Weiterleitung nach § 8 Abs 3 stellt `pruefeSaeumnisNachWeiterleitung` die auf § 8 Abs 1 Satz 2 VwGVG,
+VwGH Ra 2018/07/0454 L01 und BVwG W113 2254514-1 gestützte Lesart `abErsteinlangen` der unbelegten Gegenlesart
+`abEinlangenBeiBehoerde` gegenüber und gibt dazwischen `offenWeiterleitungFrist` zurück. (4) Ob § 16 IFG bei
+einer Ablehnung nach § 6 UIG einen Rückgriff auf das IFG sperrt, wird über `SperrwirkungLesart` als **Lesart**
 offengelegt.
 
 ## Nicht modelliert
 
 * Beschwerdevorentscheidung und Verfahren vor dem Verwaltungsgericht (§§ 14 ff VwGVG), Revision an
   den VwGH, Verordnungsdetails zum nationalen PRTR (§ 9a Abs 1 bis 3).
+* Die zweite Handlungsalternative des § 8 Abs 3 UIG („oder den/die Informationssuchende/n an diese zu
+  verweisen“ statt Weiterleitung des Antrags durch die nicht bescheidbefugte Stelle).
 * Die neun Landes-Umweltinformationsgesetze und deren Sperrwirkung nach § 16 IFG (`offenLandesUig`) sowie
   das genaue Verhältnis von proaktiver Veröffentlichung (§ 4 IFG) und Umweltinformationsverbreitung (§ 9 UIG).
 * Die Verschuldensprüfung bei der Säumnisbeschwerde nach § 8 Abs 1 Satz 3 VwGVG (vgl. BVwG W113 2254514-1).
@@ -293,15 +309,16 @@ example :
 
 /-! ## Vertiefung § 8 Abs 1 und Abs 3 UIG: Präzisierung und Fristlauf nach Weiterleitung -/
 
-/-- § 8 Abs 1 iVm § 5 Abs 1 Satz 5 und § 8 Abs 2 UIG: Ende der zweimonatigen Bescheidfrist ab dem nach
-    `Zugang.fristBeginn` maßgeblichen Einbringungsdatum (ursprüngliches Einlangen oder Einlangen der
-    Präzisierung). -/
+/-- § 8 Abs 1 iVm § 5 Abs 1 Satz 5 und § 8 Abs 2 UIG (Lesart): Ende der zweimonatigen Bescheidfrist ab dem
+    nach `Zugang.fristBeginn` maßgeblichen Einbringungsdatum (die Erstreckung der Fiktion des § 5 Abs 1 Satz 5
+    auf die Bescheidfrist nach § 8 Abs 1 bei Präzisierung ist eine Lesart). -/
 def bescheidfristEndeNachEingang (k : Kalender) (a : AntragsEingang) : Tag :=
   bescheidfristEnde k (fristBeginn a)
 
-/-- Beidseitige Grenzabsicherung (§ 8 Abs 1 iVm § 5 Abs 1 Satz 5 UIG): Nach einem Präzisierungsauftrag gilt
-    die Präzisierung vom 18. Mai 2026 als Einbringungstag; zwei Monate enden am Montag, 20. Juli 2026
-    (18. Juli ist ein Samstag): am 20. Juli noch keine Säumnis, ab 21. Juli Säumnisbeschwerde erhebbar. -/
+/-- Beidseitige Grenzabsicherung (§ 8 Abs 1 iVm § 5 Abs 1 Satz 5 UIG, Lesart): Nach einem Präzisierungsauftrag
+    gilt die Präzisierung vom 18. Mai 2026 nach der Lesart als Einbringungstag auch für § 8 Abs 1; zwei Monate
+    enden am Montag, 20. Juli 2026 (18. Juli ist ein Samstag): am 20. Juli noch keine Säumnis, ab 21. Juli
+    Säumnisbeschwerde erhebbar. -/
 theorem bescheidfrist_grenze_nach_praezisierung :
     let a : AntragsEingang := { einlangen := ⟨2026, 5, 4⟩, praezisierungEingelangt := some ⟨2026, 5, 18⟩ }
     bescheidfristEndeNachEingang kalender2026 a = tagNr 2026 7 20 ∧
@@ -309,14 +326,17 @@ theorem bescheidfrist_grenze_nach_praezisierung :
     saeumnisbeschwerdeErhebbar kalender2026 (fristBeginn a) false (tagNr 2026 7 21) = true := by
   decide
 
-/-- Lesarten zum Fristlauf nach Weiterleitung gemäß § 8 Abs 3 UIG (keine VwGH-Entscheidung im RIS;
-    BVwG W113 2254514-1 rechnete bei unterbliebener Weiterleitung ab dem Ersteinlangen). -/
+/-- Lesarten zum Fristlauf nach Weiterleitung gemäß § 8 Abs 3 UIG (VwGH-Entscheidung im RIS nicht gefunden,
+    Abfragen `UIG §8 Abs3` und `UIG Weiterleitung`, VwGH; die Variante „an diese zu verweisen“ ist nicht
+    modelliert). -/
 inductive WeiterleitungFristLesart where
-  /-- Die zweimonatige Bescheidfrist läuft vom ursprünglichen Einlangen bei der nicht bescheidbefugten
-      informationspflichtigen Stelle weiter (vgl. BVwG W113 2254514-1 bei unterbliebener Weiterleitung). -/
+  /-- Gestützte Lesart (§ 8 Abs 1 Satz 2 VwGVG iVm VwGH Ra 2018/07/0454 L01 und BVwG W113 2254514-1): Schon
+      das Informationsbegehren ist Antrag auf Bescheiderlassung; die zweimonatige Bescheidfrist beginnt mit
+      dem „Einlangen des Informationsbegehrens“ bei der Stelle, bei der es einzubringen war (die beaufsichtigte
+      Stelle zählt nach BVwG W113 zum „Organkomplex“). -/
   | abErsteinlangen
-  /-- Die zweimonatige Bescheidfrist beginnt mit dem Einlangen des weitergeleiteten Antrags bei der
-      Aufsichts- oder Bezirksverwaltungsbehörde neu zu laufen. -/
+  /-- Unbelegte Gegenlesart: Die zweimonatige Bescheidfrist beginnt erst mit dem Einlangen des weitergeleiteten
+      Antrags bei der Aufsichts- oder Bezirksverwaltungsbehörde neu zu laufen. -/
   | abEinlangenBeiBehoerde
   deriving DecidableEq, Repr
 
@@ -385,10 +405,11 @@ theorem bescheid_erlassen_nie_saeumig_nach_weiterleitung (k : Kalender) (e1 e2 :
 /-- Lesarten zur Sperrwirkung des § 16 IFG, wenn ein Begehren zwar unter das UIG fällt, die Mitteilung dort
     aber nach § 6 UIG abgelehnt wird. -/
 inductive SperrwirkungLesart where
-  /-- Abschließende Sperrwirkung (vgl. VwGH Ra 2026/09/0019 L05 mit RV 2238 BlgNR XXVII. GP: die
-      materieninhärenten Schranken der besonderen Zugangsregelung gehen vor; kein Rückgriff auf das IFG). -/
+  /-- Lesart (gestützt auf VwGH Ra 2026/09/0019 L05: „In diesem Fall geht die Informationsgewährung nach der
+      spezielleren Norm vor und sind dabei die ‚materieninhärenten Verschwiegenheitspflichten‘ zu beachten“,
+      RV 2238, BlgNR 27. GP): abschließende Sperrwirkung, kein Rückgriff auf das IFG. -/
   | abschliessendeSperrwirkung
-  /-- Ergänzender Rückgriff auf das IFG, falls das IFG nach § 6 IFG keinen Ablehnungsgrund sähe (Gegenlesart). -/
+  /-- Gegenlesart: Ergänzender Rückgriff auf das IFG, falls das IFG nach § 6 IFG keinen Ablehnungsgrund sähe. -/
   | ergaenzenderIfgRueckgriff
   deriving DecidableEq, Repr
 
@@ -403,6 +424,9 @@ structure SubsidiaritaetLage where
   /-- Betrifft das Begehren keine Einzelanfrage, sondern eine proaktive Veröffentlichungspflicht (§ 4 IFG
       gegenüber § 9 UIG)? -/
   proaktiveVeroeffentlichung : Bool := false
+  /-- Besteht außerhalb des UIG eine andere besondere Informationszugangsregelung oder ein besonderes
+      öffentliches elektronisches Register im Sinn des § 16 IFG (Parameter)? -/
+  andereSonderregelung : Bool := false
   deriving DecidableEq, Repr
 
 /-- Einordnung des Verhältnisses von UIG und IFG nach § 16 IFG. -/
@@ -410,9 +434,13 @@ inductive VerhaeltnisUigIfg where
   /-- Das UIG regelt den Zugang als besondere Informationszugangsregelung; das IFG ist nach § 16 IFG insoweit
       nicht anzuwenden. -/
   | nurUigAnwendbar
-  /-- Außerhalb des UIG (keine Umweltinformation oder Stelle vom UIG nicht erfasst): § 16 IFG sperrt das IFG
-      wegen des UIG nicht. -/
-  | ifgAnwendbar
+  /-- Außerhalb des Bundes-UIG (keine Umweltinformation oder Stelle vom Bundes-UIG nicht erfasst) und ohne
+      sonstige bekannte Sonderregelung: Das Bundes-UIG sperrt das IFG nach § 16 IFG nicht (ob das IFG im
+      Übrigen greift, prüft `IFG.Zugang.entscheide`). -/
+  | uigSperrtNicht
+  /-- Außerhalb des Bundes-UIG greift eine andere besondere Zugangsregelung oder ein Register nach § 16 IFG
+      (Parameter `andereSonderregelung = true`; Reichweite hier nicht modelliert). -/
+  | offenAndereSonderregelung
   /-- UIG anwendbar, lehnt aber nach § 6 UIG ab: Reichweite der Sperrwirkung im UIG nicht durch VwGH
       entschieden (trennt `SperrwirkungLesart`). -/
   | offenSperrwirkungBeiAblehnung
@@ -426,46 +454,48 @@ inductive VerhaeltnisUigIfg where
 
 /-- § 16 IFG im Verhältnis zum UIG: Bildet das „Soweit“ der Subsidiarität ab. -/
 def pruefeVerhaeltnisUigIfg (lage : SubsidiaritaetLage) : VerhaeltnisUigIfg :=
-  if !istUmweltinformation lage.gegenstand then .ifgAnwendbar
+  if !istUmweltinformation lage.gegenstand then
+    if lage.andereSonderregelung then .offenAndereSonderregelung else .uigSperrtNicht
   else if !lage.gegenstand.bundeskompetenz then .offenLandesUig
-  else if !informationspflichtig lage.uigStelle true then .ifgAnwendbar
+  else if !informationspflichtig lage.uigStelle true then
+    if lage.andereSonderregelung then .offenAndereSonderregelung else .uigSperrtNicht
   else if lage.proaktiveVeroeffentlichung then .offenProaktiveVeroeffentlichung
   else if lage.uigAblehnungNachParagraph6 then .offenSperrwirkungBeiAblehnung
   else .nurUigAnwendbar
 
-/-- Entscheidet unter Wahl einer `SperrwirkungLesart`, ob das IFG nach § 16 IFG gesperrt ist (`none` bei
-    offener Landes-UIG- oder Proaktiv-Abgrenzung). -/
+/-- Entscheidet unter Wahl einer `SperrwirkungLesart`, ob das IFG nach § 16 IFG durch das Bundes-UIG gesperrt
+    ist (`none` bei offener Landes-UIG-, Proaktiv- oder sonstiger Sonderregelungs-Abgrenzung). -/
 def ifgGesperrtNachLesart (l : SperrwirkungLesart) (lage : SubsidiaritaetLage) : Option Bool :=
   match pruefeVerhaeltnisUigIfg lage with
   | .nurUigAnwendbar => some true
-  | .ifgAnwendbar => some false
+  | .uigSperrtNicht => some false
   | .offenSperrwirkungBeiAblehnung =>
       match l with
       | .abschliessendeSperrwirkung => some true
       | .ergaenzenderIfgRueckgriff => some false
-  | .offenLandesUig | .offenProaktiveVeroeffentlichung => none
+  | .offenAndereSonderregelung | .offenLandesUig | .offenProaktiveVeroeffentlichung => none
 
-/-- Definitionssatz zu § 16 IFG: Handelt es sich nicht um eine Umweltinformation nach § 2 UIG, sperrt das UIG
-    den Zugang nach dem IFG nicht. -/
+/-- Definitionssatz zu § 16 IFG: Handelt es sich nicht um eine Umweltinformation nach § 2 UIG und greift keine
+    andere Sonderregelung, sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`). -/
 theorem keine_umweltinfo_oeffnet_ifg (lage : SubsidiaritaetLage)
-    (h : istUmweltinformation lage.gegenstand = false) :
-    pruefeVerhaeltnisUigIfg lage = .ifgAnwendbar := by
-  simp [pruefeVerhaeltnisUigIfg, h]
+    (h : istUmweltinformation lage.gegenstand = false) (ha : lage.andereSonderregelung = false) :
+    pruefeVerhaeltnisUigIfg lage = .uigSperrtNicht := by
+  simp [pruefeVerhaeltnisUigIfg, h, ha]
 
 /-- Befund (§ 16 IFG): Ist die angefragte Stelle nach dem UIG nicht informationspflichtig (etwa eine 50-vH-GmbH
-    ohne sonstige Kontrolle nach § 3 Abs 2 UIG), sperrt das UIG das IFG nicht — das IFG bleibt über Art 22a
-    Abs 3 Z 1 B-VG anwendbar. -/
+    ohne sonstige Kontrolle nach § 3 Abs 2 UIG) und besteht keine andere Sonderregelung, sperrt das Bundes-UIG
+    das IFG nicht (`uigSperrtNicht`), und das IFG greift über Art 22a Abs 3 Z 1 B-VG (`IFG.Zugang.entscheide`). -/
 theorem uig_stelle_nicht_erfasst_oeffnet_ifg :
     let g : Gegenstand := { kategorie := some .z3Massnahmen }
     let uig50 : PrivatStelle := { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 50 }
     let ifg50 : IFG.Pflicht.Privat :=
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true, beteiligungVH := 50 }
-    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50 } = .ifgAnwendbar ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50 } = .uigSperrtNicht ∧
     IFG.Zugang.entscheide (.privat ifg50) {} = .voll := by
   decide
 
 /-- Definitionssatz (§ 3 Abs 1 UIG, § 16 IFG): Fehlt bei einer Umweltinformation die Bundesgesetzgebungskompetenz,
-    meldet das Modell ehrlich `offenLandesUig` statt `ifgAnwendbar`, weil ein Landes-UIG nach § 16 IFG vorgehen
+    meldet das Modell ehrlich `offenLandesUig` statt `uigSperrtNicht`, weil ein Landes-UIG nach § 16 IFG vorgehen
     kann. -/
 theorem bundeskompetenz_fehlt_offen_landes_uig (lage : SubsidiaritaetLage)
     (hu : istUmweltinformation lage.gegenstand = true)
@@ -504,6 +534,8 @@ example :
     let s : Stelle := .behoerdeOderAufsichtsorgan false
     pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := s, proaktiveVeroeffentlichung := true }
       = .offenProaktiveVeroeffentlichung ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := { kategorie := none }, uigStelle := s,
+                              andereSonderregelung := true } = .offenAndereSonderregelung ∧
     ifgGesperrtNachLesart .abschliessendeSperrwirkung
       { gegenstand := g, uigStelle := s, proaktiveVeroeffentlichung := true } = none ∧
     ifgGesperrtNachLesart .abschliessendeSperrwirkung { gegenstand := g, uigStelle := s } = some true ∧

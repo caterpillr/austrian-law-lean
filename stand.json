@@ -8095,7 +8095,9 @@
       "dokumentnummer": "NOR40147921",
       "dateien": [
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
-        "AustrianLawLean/VwGVG/Beschwerde.lean"
+        "AustrianLawLean/VwGVG/Beschwerde.lean",
+        "AustrianLawLean/UIG/Verfahren.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
     },
     {
@@ -20210,7 +20212,9 @@
       "dateien": [
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/Faelle/UmweltinformationVergleich.lean"
       ]
     },
     {
@@ -54676,7 +54680,8 @@
       "norm": "32003L0004 Umweltinformationen-RL Art4 Abs4",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/UIG/Schranken.lean"
+        "AustrianLawLean/UIG/Schranken.lean",
+        "AustrianLawLean/UIG/Zugang.lean"
       ],
       "gesichtet": [
         "JWR_2018070346_20180524L01@2026-12-10"
@@ -54724,6 +54729,27 @@
       ],
       "gesichtet": [
         "BVWGT_20220527_W113_2254514_1_00@2026-12-10"
+      ]
+    },
+    {
+      "norm": "AuskunftsG NÖ §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2019050078_20190925L09@2026-12-10",
+        "JWR_2018070346_20180524L02@2026-12-10"
+      ]
+    },
+    {
+      "norm": "UIG §6 Abs1 Z4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/UIG/Schranken.lean"
+      ],
+      "gesichtet": [
+        "JWR_2006070083_20080529X03@2026-12-10"
       ]
     }
   ],
