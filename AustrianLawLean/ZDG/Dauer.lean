@@ -69,6 +69,15 @@ und Fassungsvergleich; eine Entscheidung des VwGH oder eine Verwaltungsauskunft 
 16 Treffer, Rechtssätze und Texte zu Abs 1 und 2 gesichtet; Ra 2024/11/0124 betrifft die Zuweisung nach Abs 1).
 (4) Maßgeblicher Tag für das Alter ist der Tag der Zuweisung (Satz 2).
 
+Abgefragt (Issue #43, Stand 9. 12. 2026), ohne Treffer zur Frage: OGD-API VwGH mit „Zivildienst“ und „Vollendung des 35. Lebensjahres“
+(3 Treffer: Ra 2024/11/0124, 2006/11/0266, 2004/11/0252; alle zu Abs 1, Erlöschen ohne Zuweisung, nicht zu teilweisem
+Präsenzdienst) und weitere Suchwortkombinationen („Altersgrenze“, „Präsenzdienst geleistet“, „Truppenübungen“, „Kaderübungen“;
+VwGH, VfGH, BVwG); 14 BVwG-Entscheidungstexte 2014 bis 2026 zu Zivildienst und 35. Lebensjahr bzw. Altersgrenze gelesen (Stichwörter
+„bereits Präsenzdienst“, „teilweise geleistet“, „§ 7 Abs 2“): keine behandelt die Altersgrenze nach teilweise geleistetem
+Präsenzdienst. Fassungen von § 7 ZDG: die vom 1. 1. 1997 bis 31. 12. 2005 (NOR12065686) und die vom 1. 11. 2010 bis
+18. 7. 2024 (NOR40122076) haben in Abs 2 denselben Satz „in diesen Fällen ist ordentlicher Zivildienst auch nach
+Vollendung des 35. Lebensjahres zu leisten“ wie heute. Materialien zu späteren Novellen nicht gesondert gesucht.
+
 ## Nicht modelliert
 
 * Teilung der Dienstleistung (§ 7 Abs 3), Unterbrechungen (Abs 4), Verlängerung nach § 13, Dauer des
@@ -194,6 +203,17 @@ example :
     ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 9⟩ false = true ∧
     ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ false = false ∧
     ordentlicherZivildienstPflicht ⟨1992, 5, 10⟩ ⟨2027, 5, 10⟩ true = true := by
+  decide
+
+/-- Beispiel zu Annahme 3 (Issue #43), beide Lesarten nebeneinander: Wer mit 36 Jahren nach drei Monaten
+    Präsenzdienst (Grundwehrdienst nicht vollständig) zugewiesen wird, ist nach der weiten Lesart (jeder
+    geleistete Präsenzdienst) noch zu sechs Monaten verpflichtet; nach einer engen Lesart (nur nach vollständigem
+    Grundwehrdienst, Parameter `gwdVollstaendig`) wäre er es nicht. Das Modell folgt der weiten Lesart. -/
+example :
+    let d : Dienst := { antritt := ⟨2027, 1, 1⟩, praesenzMonate := 3 }
+    dauerMonate d = 6 ∧
+    ordentlicherZivildienstPflicht ⟨1990, 5, 10⟩ ⟨2027, 1, 1⟩ (decide (0 < d.praesenzMonate)) = true ∧
+    ordentlicherZivildienstPflicht ⟨1990, 5, 10⟩ ⟨2027, 1, 1⟩ d.gwdVollstaendig = false := by
   decide
 
 end AustrianLawLean.ZDG.Dauer
