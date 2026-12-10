@@ -19423,12 +19423,13 @@
       "nummer": "103",
       "dokumentnummer": "NOR40253991",
       "dateien": [
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean",
         "AustrianLawLean/Faelle/Lenkerauskunft.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean",
+        "AustrianLawLean/Faelle/Unfallflucht.lean",
         "AustrianLawLean/KFG/Lenkerauskunft.lean",
         "AustrianLawLean/KFG/Mietfahrzeug.lean",
-        "AustrianLawLean/KFG/Zulassungsbesitzer.lean",
-        "AustrianLawLean/Faelle/Unfallflucht.lean"
+        "AustrianLawLean/KFG/Zulassungsbesitzer.lean"
       ],
       "notiz": "Abs 1 Z 1, 2 lit e, 3, Abs 2 und 9 zitiert"
     },
@@ -45778,6 +45779,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40214078",
       "dateien": [
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean",
         "AustrianLawLean/Faelle/Unfallflucht.lean",
         "AustrianLawLean/StVO/Strafen.lean",
         "AustrianLawLean/StVO/Unfall.lean"
@@ -46337,6 +46339,211 @@
       "dokumentnummer": "NOR40275623",
       "dateien": [
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40277397",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40277331",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40277332",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40216159",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40277336",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40129849",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40172239",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40277401",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40277338",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40277339",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40131370",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40131371",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean",
+        "AustrianLawLean/FSGGV/Zucker.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40131372",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40131373",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40037062",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40174989",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40216795",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40131378",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12158011",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "kurz": "FSG-GV",
+      "gesetzesnummer": "10012726",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40200969",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Zucker.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
     }
   ],
@@ -56091,6 +56298,114 @@
         "AustrianLawLean/Fragen/Betriebsrat.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Klassen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean",
+        "AustrianLawLean/FSGGV/Eignung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §3 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Erteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §8 Abs5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Gutachten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Eignung.lean",
+        "AustrianLawLean/FSGGV/Zucker.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Sehen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG-GV 1997 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSGGV/Zucker.lean",
+        "AustrianLawLean/Praxisfaelle/KontrollintervallDiabetes.lean",
+        "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
     }
   ],
   "abdeckung": [
