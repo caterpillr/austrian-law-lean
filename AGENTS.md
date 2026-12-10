@@ -37,7 +37,7 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
    `CONTRIBUTING.md`).
 2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
    Kommentare fremder Konten
-   (`gh api "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>"`).
+   (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
 3. **Neue Gesetze und Änderungen:** Quelle A unten (`tools/ris.py stand`, `tools/ris.py aenderungen`);
    Aktualisierungen gehen neuen Modulen vor.
 4. **Plan:** `PLAN.md`, Abschnitt „Nächste Sitzung“ und die offenen Arbeitspakete (nicht durchgestrichen),
