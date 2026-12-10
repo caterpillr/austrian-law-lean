@@ -102,6 +102,34 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
   Beschwerdeführer sei bei einer Verurteilung (2017, 120 Tagessätze wegen § 83 Abs 1 StGB) „auch nicht iSv § 8 Abs. 3
   Z 4 WaffG wegen einer der in Z 1 genannten strafbaren Handlung bereits zweimal verurteilt worden“; die Auslegung von
   „bereits zweimal“ wird nicht erörtert und widerspricht beiden Lesarten nicht (eine Verurteilung genügt in keiner).
+* **VwGH 2000/20/0425** (12. 9. 2002, Waffenverbot, RS JWR_2000200425_20020912X05; Abs 3 und 4 zur Stammfassung): Die
+  neuerliche Verurteilung nach § 27 Abs 2 SMG und § 207a Abs 1 Z 2 StGB sei „in zweifacher Hinsicht ungeeignet“, die
+  Unverlässlichkeit zu begründen: Sie betraf „keines der nach § 8 Abs. 3 WaffG 1996 hiefür in Frage kommenden Delikte, und
+  die sechs Monate nicht übersteigende Freiheitsstrafe wurde bedingt nachgesehen, sodass eine die Verlässlichkeit
+  ausschließende Verurteilung gemäß § 8 Abs. 4 letzter Satz WaffG 1996 selbst dann nicht vorläge, wenn es sich im Sinne des
+  § 8 Abs. 3 WaffG 1996 etwa um ein Gewaltdelikt gehandelt hätte“. Das stützt nur Abs 4 Satz 2 (bedingte Nachsicht bis sechs
+  Monate entlastet eine Verurteilung im Sinne des Abs 3, `bedingte_nachsicht_bis_sechs_monate`); Z 4 und die Zahl der
+  Verurteilungen kommen nicht vor. Daraus, ob eine bedingt nachgesehene Verurteilung als Vorverurteilung der Z 4 mitzählt,
+  folgt nichts.
+  **Issue #68, tiefere Suche (9. 12. 2026), Normgeschichte:** Z 4 steht seit der Stammfassung (BGBl. I Nr. 12/1997) unverändert
+  im Gesetz (RIS-Fassung vom 1. 6. 2011, NOR12066045: „sofern er bereits zweimal wegen einer solchen verurteilt worden ist“). Die
+  ErläutRV 457 BlgNR XX. GP (S 43, zu § 8) sagen: „§ 8 entspricht sinngemäß dem § 6 des geltenden Waffengesetzes; eine
+  inhaltliche Änderung der Verläßlichkeitskriterien wurde zwar nicht vorgenommen“, zu Abs 3 aber nichts zur Zahl der
+  Verurteilungen. Der Vorläufer, § 6 Abs 2 Z 1 WaffG 1986 (NOR12064757, Fassung vom 1. 6. 1996), schloss die Verlässlichkeit
+  aus bei einer Verurteilung „zu einer Freiheitsstrafe von mehr als zwei Monaten oder zu einer Geldstrafe von mehr als 120
+  Tagessätzen oder öfter als zweimal zu geringeren Strafen“; nach § 6 Abs 3 Z 2 waren bedingt nachgesehene Verurteilungen „im
+  Sinne des Abs. 2 nicht zu berücksichtigen“. „Öfter als zweimal“ heißt mindestens drei Verurteilungen, (bei Strafen
+  unter den genannten Grenzen). Das stützt
+  die Lesart `.wortlaut` (drei) als sinngemäße Fortführung, ist aber Normgeschichte und Materialien, keine Entscheidung zu § 8
+  Abs 3 Z 4; die Technik (Abs 4 Satz 2 statt „nicht zu berücksichtigen“) hat sich geändert, und der VwGH hat 2004 zwei
+  Verurteilungen genügen lassen. Die Auslegung von „bereits zweimal“ bleibt damit offen.
+  Weitere Abfragen (9. 12. 2026): VwGH mit den Suchworten „WaffG zweimal verurteilt Z 4“, „Waffengesetz zweimal verurteilt“,
+  „Waffenpass 8 Abs 3 Z 4“, „WaffG bedingt nachgesehen Verlässlichkeit Abs 4“, „Waffenverbot zwei Verurteilungen bedingt“,
+  „Waffengesetz Z 4 Verurteilungen Gewalt“ (0 bis 2 Treffer, neu nur 2000/20/0425 und ein Rechtssatz zu § 22 Abs 2,
+  Ra 2021/03/0114, ohne Bezug); LVwG mit „WaffG Z 4 bereits zweimal verurteilt“ (95 Treffer, die 20 neuesten Texte
+  (Entscheidungsdaten 18. 11. 2024 bis 29. 9. 2026) nach „Z 4“, „zweimal“, „dritte“, „Vorverurteilung“ durchsucht: sie zitieren
+  Z 4 nur im Gesetzestext, keine wendet sie an oder begründet die Zahl). Die ErläutRV zur Stammfassung (parlament.gv.at) sagen zu
+  Z 4 nichts Eigenes.
 
 ## Spannungen
 
@@ -112,7 +140,7 @@ Die Rechtssätze zitieren die Entziehung noch als § 25 WaffG (frühere Nummerie
 
 **Rechtsprechung:** VwGH 2000/20/0396, 19. 2. 2004 (RS 1): „Der Beschwerdeführer wurde mit Urteilen vom 9. September 1988 und vom 14. Juni 1996 jeweils wegen § 83 Abs. 1 StGB zu unbedingten Geldstrafen verurteilt. War im Bescheiderlassungszeitpunkt keine dieser beiden Verurteilungen getilgt, so ergibt sich aus § 8 Abs. 3 Z. 4 WaffG […] die unwiderlegliche Rechtsvermutung der waffenrechtlichen Unverlässlichkeit des Beschwerdeführers“. Die belangte Behörde hatte „durch die zweimalige Verurteilung wegen § 83 Abs. 1 StGB den Tatbestand des § 8 Abs. 3 Z. 4 WaffG“ als verwirklicht angesehen (insgesamt fünf Verurteilungen im Strafregister, nur zwei davon wegen einer Tat nach Z 1); nach RS 2 kam der Wegfall der Verlässlichkeit nach Z 4 „erst mit seiner weiteren Verurteilung vom 14. Juni 1996 in Betracht“. Die Zahl der Verurteilungen war nicht strittig (der Beschwerdeführer bestritt die Verurteilungen nicht, nur dass die von 1988 nicht getilgt sei), und das Erkenntnis erörtert die Auslegung von „bereits zweimal“ nicht.
 
-**Modell:** Beide Lesarten (`LesartZ4`, Voreinstellung `.vwgh`; Entscheidung von Harald zu Issue #68). `.wortlaut`: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`z4 .wortlaut`; zwei Verurteilungen genügen nicht, `z4_wortlaut_beispiel`). `.vwgh`: Z 4 greift schon bei der zweiten (die erste ist die Vorverurteilung), so wie das Erkenntnis sie anwendet (`z4_vwgh_beispiel`). Die Voreinstellung ist die einzige höchstgerichtliche Anwendung: Die Behörde zählte zwei Verurteilungen, der VwGH bestätigte. Die Lesarten weichen nur ab, wenn es mindestens zwei nicht getilgte Verurteilungen nach Z 1 gibt, die zweite von Abs 4 Satz 2 nicht entlastet ist und jede weitere entlastet ist (`lesarten_z4_unterschied`, `lesarten_z4_beispiele`); `.vwgh` ist strenger (`z4_vwgh_strenger`, `abs3_vwgh_strenger`, `verlaesslich_vwgh_strenger`). Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen; weitere Entscheidungen dazu fanden sich nicht (siehe Rechtsprechung).
+**Modell:** Beide Lesarten (`LesartZ4`, Voreinstellung `.vwgh`; Entscheidung von Harald zu Issue #68). `.wortlaut`: Z 4 greift erst bei der dritten nicht getilgten Verurteilung wegen einer Tat nach Z 1 (`z4 .wortlaut`; zwei Verurteilungen genügen nicht, `z4_wortlaut_beispiel`). `.vwgh`: Z 4 greift schon bei der zweiten (die erste ist die Vorverurteilung), so wie das Erkenntnis sie anwendet (`z4_vwgh_beispiel`). Die Voreinstellung ist die einzige höchstgerichtliche Anwendung: Die Behörde zählte zwei Verurteilungen, der VwGH bestätigte. Die Lesarten weichen nur ab, wenn es mindestens zwei nicht getilgte Verurteilungen nach Z 1 gibt, die zweite von Abs 4 Satz 2 nicht entlastet ist und jede weitere entlastet ist (`lesarten_z4_unterschied`, `lesarten_z4_beispiele`); `.vwgh` ist strenger (`z4_vwgh_strenger`, `abs3_vwgh_strenger`, `verlaesslich_vwgh_strenger`). Ob der VwGH „bereits zweimal“ als „insgesamt zweimal“ liest oder die Zahl nur nicht geprüft hat, ist aus dem Erkenntnis nicht zu entnehmen; weitere Entscheidungen dazu fanden sich nicht (siehe Rechtsprechung). **Materialien/Normgeschichte** (Issue #68, teilweise): Der Vorläufer § 6 Abs 2 Z 1 WaffG 1986 sprach von „öfter als zweimal zu geringeren Strafen“, die ErläutRV nennen keine inhaltliche Änderung; das stützt die Lesart `.wortlaut`, entscheidet aber nicht (siehe Rechtsprechung).
 
 ## Befunde
 
@@ -554,6 +582,26 @@ theorem z4_vwgh_beispiel :
           { delikt := .gewalt, strafe := .geld 30 }] .vwgh = true ∧
     abs3 [{ delikt := .sonstiges, strafe := .geld 30 }, { delikt := .gewalt, strafe := .geld 30 }]
       .vwgh = false := by
+  decide
+
+/-- Issue #68, zwei bedingt nachgesehene Verurteilungen und eine dritte unbedingte (je 30 Tagessätze wegen einer Tat
+    nach Z 1): Beide Lesarten greifen. `.wortlaut`: Die ersten beiden sind die Vorverurteilungen (sie zählen trotz Nachsicht),
+    die dritte ist unbedingt und trägt Z 4. `.vwgh`: Die erste ist die Vorverurteilung, die zweite ist durch Abs 4 Satz 2
+    entlastet, die dritte trägt Z 4. Bei den beiden bedingten allein greift keine Lesart (die zweite ist entlastet, die dritte
+    fehlt). Die Lesarten gehen hier also gleich aus; der Unterschied entsteht erst bei zwei unbedingten
+    (`lesarten_z4_beispiele`). Ob eine bedingt nachgesehene Vorverurteilung mitzählt, ist nicht entschieden
+    (siehe Befunde, Annahme 2). -/
+theorem z4_zwei_bedingte_dritte_unbedingt :
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30 }] .wortlaut = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30 }] .vwgh = true ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .wortlaut = false ∧
+    abs3 [{ delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt },
+          { delikt := .gewalt, strafe := .geld 30, nachsicht := .bedingt }] .vwgh = false := by
   decide
 
 /-- Beispiele für beide Ausgänge (Nicht-Leerheit von `lesarten_z4_unterschied`): Die Lesarten gehen verschieden aus
