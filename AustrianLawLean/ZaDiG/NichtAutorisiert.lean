@@ -177,11 +177,10 @@ Wortlaut gelesen:
   dem Zahlungsdienstleister die Beweislast für die grobe Fahrlässigkeit des Zahlers“ auf. Das bestätigt die
   Trennung von § 67 und § 68 im Modell. Einen Maßstab, wann Phishing grob fahrlässig ist, gibt auch das
   nicht.
-Der Beiname der Rechtssache ist in 8 Ob 115/25g Rz 24 „Tukowiecka“ (der Beschluss schreibt im Spruch „Takowicka“).
 Für Phishing ist die Frage damit nicht entschieden und bleibt Parameter (`Verschuldensgrad`).
 
 **Issue #58, teilweise:** Abgefragt (Stand 9. 12. 2026, Justiz, Entscheidungstexte): Suchworte „ZaDiG“,
-„Phishing“, „ZaDiG grob fahrlässig“, „C-70/25“, „Tukowiecka“ mit Entscheidungsdatum ab 2024-01-01, ab
+„Phishing“, „ZaDiG grob fahrlässig“, „C-70/25“ mit Entscheidungsdatum ab 2024-01-01, ab
 2025-06-01 und ab 2026-10-01; Geschäftszahl 8 Ob 115/25g. Ab 1. 10. 2026 gibt es zu ZaDiG keinen
 Entscheidungstext (keine Fortsetzungsentscheidung zu 8 Ob 115/25g und keine Folgeentscheidung zu 5 Ob 54/24p). Ein
 Prüfmaßstab für die grobe Fahrlässigkeit beim Phishing steht in keiner gelesenen Entscheidung; die

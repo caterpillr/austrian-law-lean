@@ -107,7 +107,7 @@ nennt aber, anders als § 12 Abs 2 Satz 3 PRG, auch die Preisminderung (siehe Sp
 
 **Rechtsprechung:** EuGH 12. 1. 2023, C-396/21, FTI Touristik, Rn 40 (zu Art 14 Abs 1 der Richtlinie, auf dem § 12 Abs 1 PRG beruht): „Tut er dies nicht, so kann dieses Versäumnis bei der Festlegung der Minderung des Preises der Pauschalreise berücksichtigt werden, wenn eine solche Meldung die Dauer der festgestellten Vertragswidrigkeit hätte begrenzen können.“ Eine Entscheidung des OGH dazu gibt es im RIS nicht. **Unionsrecht:** Richtlinie (EU) 2015/2302, Erwägungsgrund 34: „Tut er dies nicht, so kann dieses Versäumnis bei der Festlegung der angemessenen Preisminderung oder eines angemessenen Schadenersatzes berücksichtigt werden, wenn eine solche Meldung den Schaden verhindert oder verringert hätte.“ **Materialien:** ErläutRV 1513 BlgNR XXV. GP, Zu § 11 Z 3, nennen nur das Mitverschulden beim Schadenersatz.
 
-**Modell:** Folgt dem EuGH: `preisminderungMitMitteilung` kürzt die Minderung um die Tage, die eine unverzügliche Mitteilung der Vertragswidrigkeit erspart hätte (Parameter vermeidbareTage, Wertung des Aufrufers); `preisminderung` selbst bleibt der Wortlaut ohne Mitteilung. `mitverschuldenAnrechenbar` betrifft weiter nur den Schadenersatz (Abs 2 Satz 3). Der Satz `mitteilung_kuerzt_preisminderung` zeigt den Unterschied an einem Beispiel (`preisminderungMitMitteilung 240000 8 4 30 false true 3 ≠ preisminderung 240000 8 4 30 false`), `mitteilung_unterlassen_ohne_wirkung` die Grenze (kann die Meldung die Dauer nicht begrenzen, keine Kürzung, Rn 41). Ob die Rechtsprechung dies über die Zurechnung in Abs 1 Satz 2 oder über § 1304 ABGB begründet, sagt der EuGH nicht und bildet das Modell nicht ab.
+**Modell (Lesart):** Der EuGH lässt die Berücksichtigung zu, wenn die Meldung die Dauer hätte begrenzen können, und sagt nichts dazu, wie sich das auf die Höhe auswirkt; die tageweise Kürzung ist eine Annahme des Modells. `preisminderungMitMitteilung` kürzt die Minderung um die Tage, die eine unverzügliche Mitteilung der Vertragswidrigkeit erspart hätte (Parameter vermeidbareTage, Wertung des Aufrufers); `preisminderung` selbst bleibt der Wortlaut ohne Mitteilung. `mitverschuldenAnrechenbar` betrifft weiter nur den Schadenersatz (Abs 2 Satz 3). Der Satz `mitteilung_kuerzt_preisminderung` zeigt den Unterschied an einem Beispiel (`preisminderungMitMitteilung 240000 8 4 30 false true 3 ≠ preisminderung 240000 8 4 30 false`), `mitteilung_unterlassen_ohne_wirkung` die Grenze (kann die Meldung die Dauer nicht begrenzen, keine Kürzung, Rn 41). Ob die Rechtsprechung dies über die Zurechnung in Abs 1 Satz 2 oder über § 1304 ABGB begründet, sagt der EuGH nicht und bildet das Modell nicht ab.
 
 ## Befunde
 
@@ -120,7 +120,7 @@ nennt aber, anders als § 12 Abs 2 Satz 3 PRG, auch die Preisminderung (siehe Sp
   kann auch bei der Preisminderung berücksichtigt werden, aber nur, wenn eine Meldung die Dauer der
   Vertragswidrigkeit hätte begrenzen können (`preisminderungMitMitteilung`, `mitteilung_kuerzt_preisminderung`,
   `mitteilung_unterlassen_ohne_wirkung`); eine Kürzung der Tage, an denen die Meldung nichts geändert hätte,
-  gibt es nicht. Eine Entscheidung des OGH dazu gibt es nicht.
+  gibt es im Modell nicht (die Bemessung entscheidet der EuGH nicht, die Tagesrechnung ist Lesart). Eine Entscheidung des OGH dazu gibt es nicht.
 * **Schadenersatz und Urlaubsfreude** (`ersatz_urlaubsfreude_nur_bei_erheblichkeit`): Entgangene
   Urlaubsfreude gibt es nur bei erheblicher Vertragswidrigkeit und wenn nichts nach Abs 3 ausschließt.
 * **Ausschlussgründe nach Abs 3** (`ausschluss_z1_z2_z3`): Zurechnung an den Reisenden, an einen nicht
@@ -197,8 +197,8 @@ def unterbringungNaechte (besondererPersonenkreis mitgeteilt48h : Bool) (unionsN
 def preisminderung (preis dauerTage betroffeneTage prozent : Nat) (reisendenZuzurechnen : Bool) : Nat :=
   if reisendenZuzurechnen then 0 else preis * betroffeneTage * prozent / (dauerTage * 100)
 
-/-- § 12 Abs 1 mit unterlassener Mitteilung nach § 11 Abs 2, nach EuGH 12. 1. 2023, C-396/21, Rn 40
-    (Art 14 Abs 1 der Richtlinie (EU) 2015/2302): Hat der Reisende die Vertragswidrigkeit nicht
+/-- § 12 Abs 1 mit unterlassener Mitteilung nach § 11 Abs 2, angelehnt an EuGH 12. 1. 2023, C-396/21, Rn 40
+    (Art 14 Abs 1 der Richtlinie (EU) 2015/2302); die Höhe der Kürzung ist Lesart des Modells: Hat der Reisende die Vertragswidrigkeit nicht
     mitgeteilt, kann das bei der Preisminderung berücksichtigt werden, „wenn eine solche Meldung die Dauer
     der festgestellten Vertragswidrigkeit hätte begrenzen können“. `vermeidbareTage` sind die betroffenen
     Tage, die eine unverzügliche Meldung erspart hätte (Wertung des Aufrufers); nur sie fallen weg, höchstens

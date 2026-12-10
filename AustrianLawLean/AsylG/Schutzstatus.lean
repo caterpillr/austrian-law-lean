@@ -124,9 +124,9 @@ der erst nach dem Stichtag zuerkannt wird, folgt also nicht automatisch dem neue
 des Antrags an (Parameter `antragAm`). Wortlaut Abs 34 Satz 1 (RIS, `NOR40278146`): „Eine zum 12. Juni 2026
 befristete Aufenthaltsberechtigung gemäß § 3 Abs. 4 erster Satz in der Fassung vor Inkrafttreten des
 Bundesgesetzes BGBl. I Nr. 39/2026 gilt ab diesem Stichtag unbefristet weiter.“ Praxis (nicht bindend): BVwG
-24. 8. 2026, W182 2335874-1 (ECLI:AT:BVWG:2026:W182.2335874.1.00, `BVWGT_20260824_W182_2335874_1_00`) wendet
-Abs 34 so an: Eltern mit am Stichtag befristeter Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1 gilt sie
-„unbefristet weiter“. Höchstgerichtliche Rechtsprechung zu § 75 Abs 33 bis 36 wurde bis 9. 12. 2026 nicht
+24. 8. 2026, W182 2335874-1 (ECLI:AT:BVWG:2026:W182.2335874.1.00, `BVWGT_20260824_W182_2335874_1_00`) geht
+im entschiedenen Fall von Abs 34 aus (Eltern mit am Stichtag befristeter Aufenthaltsberechtigung nach altem § 3 Abs 4 Satz 1): Sie gilt
+„unbefristet weiter“ (eine Auslegung über den Wortlaut hinaus findet sich dort nicht). Höchstgerichtliche Rechtsprechung zu § 75 Abs 33 bis 36 wurde bis 9. 12. 2026 nicht
 gefunden (VwGH-Volltextsuche „Statusverordnung“ „Art. 24“ seit 12. 6. 2026: 0 Treffer; BVwG: Entscheidungen
 zitieren die Absätze, ohne sie auszulegen). Issue #44: Übergangsrecht abgebildet, soweit der Wortlaut reicht.
 

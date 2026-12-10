@@ -295,8 +295,10 @@ example :
 
 /-- Beispiel (Grenze der Lesart, Issue #25): Wird die Erstprämie erst nach Ablauf der drei Monate gezahlt
     (hier am 10. April 2026, ohne dass das Modell eine Aufforderung oder Annahme kennt), bleibt die
-    Fiktion bestehen. Eine Zahlung am 2. April (Tag nach Fristablauf, dem Prüftag des Modells) oder am
-    1. April (letzter Tag der Frist) löst sie dagegen nicht aus. Ob eine Annahme der Zahlung die Fiktion beseitigt, ist nicht modelliert (Vereinbarung
+    Fiktion bestehen. Eine Zahlung am 1. April (letzter Tag der Frist) löst sie dagegen nicht aus. Die
+    Zahlung am 2. April ist ein Randeffekt des Modells, keine Aussage des Gesetzes: Es prüft, ob die Prämie am
+    Tag nach Fristablauf (`ende + 1`, `ruecktrittsrecht`, `offenAm`) noch offen ist, und eine Zahlung genau
+    an diesem Tag gilt dort schon als erfolgt, obwohl die Frist da abgelaufen ist. Ob eine Annahme der Zahlung die Fiktion beseitigt, ist nicht modelliert (Vereinbarung
     nach 3 Ob 503/58, SZ 32/35). -/
 example :
     let e : Erstpraemie := { abschluss := 0, aufforderung := 0, hingewiesen := true }

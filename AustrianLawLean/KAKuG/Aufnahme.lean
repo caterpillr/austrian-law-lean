@@ -79,8 +79,9 @@ Abgefragt: `ris.py judikatur "KAKuG §22" --gericht Justiz --text` (1 Treffer), 
   sind, soweit die Voraussetzungen nach Abs. 1 bis 7 gegeben sind, verpflichtet, Personen als Patienten aufzunehmen,
   für die Leistungsansprüche aus der Sozialversicherung bestehen.“ (Abs 2 desselben Paragraphen enthält die Bedachtnahme auf Zweck
   und Umfang.) § 36 Abs 1 Satz 2 Wr. KAG 1987 (`LWI40005284`) stellt die Bedachtnahme auf Zweck und Umfang an den
-  Anfang, für alle Patienten; die Wiener Fassung hat keinen eigenen Satz zur Aufnahme Sozialversicherter. § 39 Abs 2 NÖ KAG (`LNO40011537`)
-  hat keinen eigenen Satz für öffentliche Anstalten (Satz 2 dort wie im Bundesgesetz). Ob ein Land mit „soweit“ die Vorgabe des Bundes korrekt umsetzt, ist
+  Anfang, für alle Patienten; die Wiener Fassung hat keinen eigenen Satz zur Aufnahme Sozialversicherter. § 39 Abs 2 Satz 4 NÖ KAG (`LNO40011537`)
+  lautet: „Anstaltsbedürftige Personen nur dann, wenn Leistungsansprüche aus der sozialen Krankenversicherung bestehen.“ (Wie
+  dieser Satz zu Satz 4 des Bundesgesetzes steht, ist hier nicht ausgelegt.) Ob ein Land mit „soweit“ die Vorgabe des Bundes korrekt umsetzt, ist
   damit nicht gesagt.
 * **Bindende Quelle fehlt weiterhin:** Zu Abs 2 Satz 4 und Satz 2 hat die Suche in RIS Justiz und RIS Landesverwaltungsgerichte
   (Stichworte Krankenanstalt, Aufnahmepflicht, Anstaltszweck) nichts ergeben. OGH RS0106690 (`ECLI:AT:OGH0002:1996:RS0106690`,

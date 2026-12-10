@@ -96,7 +96,7 @@ open PRG.Gewaehrleistung in
     Dass ich nichts gemeldet habe, kann mir beim **Schadenersatz** als Mitverschulden angerechnet werden
     (§ 11 Abs 2, § 12 Abs 2 Satz 3 PRG; so die Materialien, ErläutRV 1513 BlgNR XXV. GP). Auch die
     Preisminderung kann deshalb gekürzt werden, aber nur, wenn eine Meldung die Dauer begrenzt hätte (EuGH
-    C-396/21, Rn 40); das Modell zieht die Tage ab, die die Meldung erspart hätte: Hätte der Reiseleiter den Strom nach einem Tag wieder eingeschaltet (drei Tage
+    C-396/21, Rn 40); wie hoch die Kürzung ausfällt, sagt der EuGH nicht, das Modell zieht als Lesart die Tage ab, die die Meldung erspart hätte: Hätte der Reiseleiter den Strom nach einem Tag wieder eingeschaltet (drei Tage
     vermeidbar), blieben 90 Euro; hätte eine Meldung nichts geändert, bleiben die 360 Euro. Bei erheblichem
     Mangel kommt beim Schadenersatz der Ersatz der entgangenen Urlaubsfreude dazu. -/
 theorem frage_preisminderung_pauschalreise :
