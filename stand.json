@@ -36636,7 +36636,11 @@
         "AustrianLawLean/PartG/Valorisierung.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
-      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen"
+      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen",
+      "historisch": [
+        "NOR40215550",
+        "NOR40245730"
+      ]
     },
     {
       "kurz": "PartG",
@@ -36774,7 +36778,11 @@
       "dateien": [
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
-      "notiz": "Valorisierung der Beträge"
+      "notiz": "Valorisierung der Beträge",
+      "historisch": [
+        "NOR40213794",
+        "NOR40215557"
+      ]
     },
     {
       "kurz": "PartG",
