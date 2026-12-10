@@ -1,4 +1,5 @@
 import AustrianLawLean.ARG.Feiertage
+import AustrianLawLean.Grundlagen.Bundesland
 
 /-!
 # Landarbeitsgesetz 2021: Nachtruhe, Ruhepause, Wochenend- und Feiertagsruhe (§§ 161, 162, 163 LAG)
@@ -6,7 +7,10 @@ import AustrianLawLean.ARG.Feiertage
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 161 (`NOR40232780`), § 162
 (`NOR40232781`), § 163 (`NOR40232782`). Alle drei lauten in der Fassung vom 1. Jänner 2027 gleich; eine kundgemachte künftige Fassung
 gibt es nicht. Das LAG ist kein Grundsatzgesetz, es gibt keine Landes-Ausführungsgesetze zu modellieren (Begründung im Dateikopf von
-`LAG.Arbeitszeit`: Art 11 Abs 1 Z 9 B-VG, § 430 Abs 3 LAG).
+`LAG.Arbeitszeit`: Art 11 Abs 1 Z 9 B-VG, § 430 Abs 3 LAG). Issue #180 gelöst (Näheres im Dateikopf von `LAG.Arbeitszeit`):
+Die Landarbeitsordnungen galten ab 1. 1. 2020 als Bundesrecht weiter (Art 151 Abs 63 Z 4 B-VG) und traten am 30. 6. 2021 außer Kraft
+(§ 430 Abs 3 LAG); fort gilt nur, was § 163 Abs 8 Satz 3 LAG als „sonstige Feiertage“ aufrecht hält. Welche Tage das sind, steht in
+den Landarbeitsordnungen in der Fassung vom 31. 12. 2019 (Abschnitt „Sonstige Feiertage“ unten, `sonstigerFeiertag`).
 
 Zitate:
 * **§ 161 Abs 1 LAG:** „Der Arbeitnehmerin bzw. dem Arbeitnehmer gebührt auch in der arbeitsreichen Zeit eine ununterbrochene
@@ -68,11 +72,36 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
    Bool ein; eine andere Teilung durch Kollektivvertrag oder Betriebsvereinbarung (Satz 3) ist nicht modelliert.
 4. Der Durchrechnungszeitraum des § 163 Abs 5 hat genau vier Wochen; der Fall des Abs 4 (Schichtplan) geht als gegeben ein.
 
+## Sonstige Feiertage der Länder (§ 163 Abs 8 Satz 3 und 4 LAG, Issue #180)
+
+§ 163 Abs 8 Satz 3 LAG (`NOR40232782`): „Sonstige Feiertage, die bis zum Ablauf des 31. Dezember 2019 in den Ausführungsgesetzen zum
+Landarbeitsgesetz 1984 vorgesehen waren, bleiben im jeweiligen Bundesland aufrecht.“ Satz 4: „Der Kollektivvertrag kann anstelle der
+sonstigen Feiertage einen Ersatz festlegen.“ Welche Tage das waren, steht in den Landarbeitsordnungen (RIS, Landesrecht, Fassung vom
+31. 12. 2019, CC BY 4.0), über die gesetzliche Liste des Abs 7 hinaus:
+* **Burgenland:** § 64 Abs 2 Bgld. LAO 1977 (`LBG40000822`): „Als gesetzlicher Ruhetag gilt der 11. November als Tag des Burgenländischen Landespatrons.“
+* **Kärnten:** § 85 Abs 1 Ktn. LAO 1995 (`LKT40014520`): „Ferner sind noch der 19. März (Josefitag) und der 10. Oktober (Volksabstimmungsgedenktag) gesetzliche Ruhetage.“
+* **Niederösterreich:** § 60a Abs 3 NÖ LAO 1973 (`LNO40041777`): unter den Feiertagen „15. November (Fest des Landespatrones)“.
+* **Oberösterreich:** § 63a Abs 3 Oö. LAO 1989 (`LOO40020732`, Fassung LGBl. Nr. 111/2019): unter den Feiertagen „29. Juni (Peter und Paul)“.
+* **Steiermark:** § 85a Abs 3 Stmk. LAO 2001 (`LST40025556`, Fassung LGBl. Nr. 100/2019): „Als weitere gesetzliche Ruhetage sind der 19. März (Josefstag) und der 29. Juni (Peter-und-Paul-Tag) anzusehen.“
+* **Vorarlberg:** § 83a Abs 3 lit c Vlbg. Land- und Forstarbeitsgesetz (`LVB40038544`, Fassung LGBl. Nr. 56/2019): „c) das Fest des örtlichen Kirchenpatrones“ (der Tag steht nicht im Gesetz, sondern hängt vom Ort ab).
+* **Salzburg, Tirol, Wien:** Die Listen (§ 74a Abs 3 Sbg. LAO 1995 `LSB40022632`, § 77a Abs 3 Tir. LAO 2000 `LTI40042448`, § 61 Abs 1 Wr. LAO 1990
+  `LWI40007710`) enthalten keinen Feiertag über Abs 7 hinaus.
+Gemeinsame Grundlage: Art 151 Abs 63 Z 4 B-VG (`NOR40277967`, Art 151 Abs 63; Fassung BGBl. I Nr. 14/2019): „… in diesen Angelegenheiten erlassene
+Landesgesetze werden, je nachdem, ob die Gesetzgebung in diesen Angelegenheiten auf Grund der Bestimmungen dieses Bundesverfassungsgesetzes
+Bundessache oder Landessache ist, entweder für das Land, in dem sie erlassen worden sind, Bundesgesetze oder bleiben weiter Landesgesetze.“ Die Landarbeitsordnungen
+sind also seit 1. 1. 2020 Bundesrecht für das jeweilige Land, nicht Landesrecht; § 430 Abs 3 LAG nennt sie ausdrücklich als Rechtsvorschriften, die seit 1. 1. 2020 als Bundesrecht weitergelten.
+Die Karfreitagsregelung für evangelische usw. Arbeitnehmer (etwa § 64 Abs 1 Bgld., § 85 Abs 1 Ktn., § 61 Abs 1 Wr. LAO) ist ein Feiertag nur für Angehörige
+bestimmter Kirchen; ob sie ein „sonstiger Feiertag“ im Sinn des Satzes 3 geblieben ist, sagt weder der Wortlaut noch eine gefundene Entscheidung (**offen**, nicht modelliert).
+Entgelt (Beispiel des Issue #180): § 166 Abs 5 LAG gilt „Für Feiertage, die gemäß § 163 Abs. 8 als Ruhetage gelten“. Abs 8 Satz 1 lautet
+„Feiertage sind gesetzliche Ruhetage.“, und Satz 3 nennt die fortgeltenden Tage „Sonstige Feiertage“; der Verweis nennt Abs 8 als Ganzes. Das Modell
+liest daher, dass das Feiertagsentgelt des § 166 Abs 5 (`LAG.Ueberstundenentgelt.feiertagsentgeltCent`) auch für die sonstigen Feiertage
+gebührt (Lesart nach dem Wortlaut; zu § 166 LAG 2021 gibt es keine Entscheidung, `ris.py judikatur "LAG 2021 §166"`: 0 Treffer).
+
 ## Nicht modelliert
 
 * Ausnahmen von der Wochenend- und Feiertagsruhe (§ 164), Ausgleichsruhe (§ 165), die Verkürzungen bei Almbewirtschaftung und Ernteübernahme
   (§ 163 Abs 3 und 6), Entgelt für Feiertage und Überstunden (siehe `LAG.Ueberstundenentgelt`), die „sonstigen Feiertage“ der Länder nach
-  § 163 Abs 8 Satz 3 (Landesrecht, nicht gelesen) und der Ersatz durch Kollektivvertrag (Satz 4), die Unwirksamkeit der Karfreitagsregelungen
+  § 163 Abs 8 Satz 3 sind nur als Datum und Land modelliert (`sonstigerFeiertag`); der Ersatztag nach Satz 4 und das Fest des örtlichen Kirchenpatrons in Vorarlberg sind es nicht (`none`/Parameter), die Unwirksamkeit der Karfreitagsregelungen
   (§ 163 Abs 9).
 
 Keine Rechtsauskunft. Siehe README.
@@ -164,7 +193,7 @@ def feiertagsruheGewaehrt (dauerStunden : Nat) : Bool := decide (24 ≤ dauerStu
 theorem feiertagsruhe_grenze : feiertagsruheGewaehrt 24 = true ∧ feiertagsruheGewaehrt 23 = false := by decide
 
 /-- § 163 Abs 7 LAG: Ist der Tag ein Feiertag im Sinne des LAG? Dieselben dreizehn Tage wie § 7 Abs 2 ARG (Wortlaut beider Normen
-    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. `false` heißt nur: nicht in der Liste des Abs 7; ein „sonstiger Feiertag“ eines Landes nach Abs 8 Satz 2 und 3 ist damit nicht erfasst (Landesrecht, nicht modelliert). -/
+    verglichen): Delegation an `ARG.Feiertage.istFeiertag`. `false` heißt nur: nicht in der Liste des Abs 7; ein „sonstiger Feiertag“ eines Landes nach Abs 8 Satz 3 ist damit nicht erfasst; dafür `istFeiertagImLand`. -/
 def istFeiertag (d : Datum) : Bool := ARG.Feiertage.istFeiertag d
 
 /-- Befund (§ 163 Abs 7, Definitionsgleichung der Delegation, kein eigener Befund): Das LAG und das ARG kennen im Jahr dieselben Feiertage. -/
@@ -175,5 +204,41 @@ theorem feiertage_wie_arg (d : Datum) : istFeiertag d = ARG.Feiertage.istFeierta
 theorem karfreitag_kein_feiertag_lag :
     istFeiertag ⟨2027, 3, 26⟩ = false ∧ istFeiertag ⟨2027, 3, 29⟩ = true ∧ istFeiertag ⟨2027, 5, 1⟩ = true ∧
     istFeiertag ⟨2027, 12, 26⟩ = true ∧ istFeiertag ⟨2027, 12, 27⟩ = false := by decide
+
+/-- § 163 Abs 8 Satz 3 LAG: Ist der Tag ein „sonstiger Feiertag“, der in den Landarbeitsordnungen (Ausführungsgesetzen zum LAG 1984) bis 31. 12. 2019
+    vorgesehen war und im Bundesland aufrecht bleibt? Burgenland 11. 11., Kärnten 19. 3. und 10. 10., Niederösterreich 15. 11., Oberösterreich 29. 6.,
+    Steiermark 19. 3. und 29. 6.; Salzburg, Tirol, Wien keine (Quellen im Dateikopf). Vorarlberg: „das Fest des örtlichen Kirchenpatrones“
+    steht nicht als Datum im Gesetz, daher `none` („weiß das Modell nicht“) statt `some false`. `kvErsatz`: Der Kollektivvertrag hat
+    nach Satz 4 anstelle der sonstigen Feiertage einen Ersatz festgelegt; dann gilt der Tag nicht mehr (der Ersatztag ist nicht modelliert). -/
+def sonstigerFeiertag (land : Bundesland) (kvErsatz : Bool) (d : Datum) : Option Bool :=
+  match land with
+  | .vorarlberg => if kvErsatz then some false else none
+  | _ =>
+    if kvErsatz then some false
+    else some (match land with
+      | .burgenland => d.monat == 11 && d.tag == 11
+      | .kaernten => (d.monat == 3 && d.tag == 19) || (d.monat == 10 && d.tag == 10)
+      | .niederoesterreich => d.monat == 11 && d.tag == 15
+      | .oberoesterreich => d.monat == 6 && d.tag == 29
+      | .steiermark => (d.monat == 3 && d.tag == 19) || (d.monat == 6 && d.tag == 29)
+      | _ => false)
+
+/-- § 163 Abs 7 und Abs 8 Satz 3 LAG: Ist der Tag im Bundesland ein Feiertag? Ein Feiertag des Abs 7 gilt überall (`some true`); sonst entscheidet
+    `sonstigerFeiertag` (Vorarlberg: `none`, wenn der Tag nicht schon nach Abs 7 Feiertag ist). -/
+def istFeiertagImLand (land : Bundesland) (kvErsatz : Bool) (d : Datum) : Option Bool :=
+  if istFeiertag d then some true else sonstigerFeiertag land kvErsatz d
+
+/-- Befund (§ 163 Abs 8 Satz 3 und 4, beidseitig; Issue #180): Der 11. November 2027 ist nur im Burgenland ein Feiertag, nicht in Wien
+    und nicht (ohne Landesfeiertag) in Salzburg; mit Kollektivvertrags-Ersatz entfällt er; der 19. März 2027 gilt in Kärnten und der Steiermark,
+    nicht im Burgenland; der 1. Mai gilt in jedem Land (Abs 7); in Vorarlberg ist ein Kirchenpatronsfest nicht bestimmbar (`none`), der 1. Mai aber sicher. -/
+theorem sonstige_feiertage_je_land :
+    istFeiertagImLand .burgenland false ⟨2027, 11, 11⟩ = some true ∧ istFeiertagImLand .wien false ⟨2027, 11, 11⟩ = some false ∧
+    istFeiertagImLand .salzburg false ⟨2027, 11, 11⟩ = some false ∧ istFeiertagImLand .burgenland true ⟨2027, 11, 11⟩ = some false ∧
+    istFeiertagImLand .kaernten false ⟨2027, 3, 19⟩ = some true ∧ istFeiertagImLand .steiermark false ⟨2027, 3, 19⟩ = some true ∧
+    istFeiertagImLand .burgenland false ⟨2027, 3, 19⟩ = some false ∧ istFeiertagImLand .kaernten false ⟨2027, 10, 10⟩ = some true ∧
+    istFeiertagImLand .niederoesterreich false ⟨2027, 11, 15⟩ = some true ∧ istFeiertagImLand .oberoesterreich false ⟨2027, 6, 29⟩ = some true ∧
+    istFeiertagImLand .steiermark false ⟨2027, 6, 29⟩ = some true ∧ istFeiertagImLand .tirol false ⟨2027, 6, 29⟩ = some false ∧
+    istFeiertagImLand .vorarlberg false ⟨2027, 6, 29⟩ = none ∧ istFeiertagImLand .vorarlberg false ⟨2027, 5, 1⟩ = some true ∧
+    istFeiertagImLand .wien false ⟨2027, 5, 1⟩ = some true := by decide
 
 end AustrianLawLean.LAG.Ruhezeit

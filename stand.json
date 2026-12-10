@@ -42891,6 +42891,18 @@
       ]
     },
     {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "151",
+      "dokumentnummer": "NOR40277967",
+      "dateien": [
+        "AustrianLawLean/LAG/Arbeitszeit.lean",
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Art 151 Abs 63 Z 4 (BGBl. I Nr. 14/2019): Landesgesetze in Angelegenheiten des bisherigen Art 12 werden Bundesgesetze für das Land; Issue #180"
+    },
+    {
       "kurz": "BDG 1979",
       "gesetzesnummer": "10008470",
       "art": "§",
@@ -44499,6 +44511,19 @@
       "ausser_kraft": "2021-06-30"
     },
     {
+      "kurz": "NÖ LAO",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001036",
+      "art": "§",
+      "nummer": "60a",
+      "dokumentnummer": "LNO40041777",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 15. November (Landespatron); Fassung 9.5.2019 bis 30.6.2021; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
       "kurz": "LAG 1984",
       "gesetzesnummer": "10008554",
       "art": "§",
@@ -44521,6 +44546,110 @@
       ],
       "notiz": "Fassung 16.1.2019 bis 31.12.2019; nur Abs 1 Satz 2 zitiert (40-Jahres-Stufe, Normgeschichte zu § 111 Abs 3 LAG 2021, Issue #175)",
       "ausser_kraft": "2019-12-31"
+    },
+    {
+      "kurz": "Bgld. LAO 1977",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000119",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40000822",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 2: 11. November (Landespatron); sonstiger Feiertag nach § 163 Abs 8 Satz 3 LAG, Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "K-LAO",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000018",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LKT40014520",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 1: 19. März und 10. Oktober; sonstige Feiertage nach § 163 Abs 8 Satz 3 LAG, Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "Oö. LAO 1989",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000276",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "LOO40020732",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 29. Juni (Peter und Paul); Fassung 13.12.2019 bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "Sbg. LAO 1995",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000929",
+      "art": "§",
+      "nummer": "74a",
+      "dokumentnummer": "LSB40022632",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: nur die dreizehn Feiertage, kein sonstiger Feiertag; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "StLAO 2001",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000320",
+      "art": "§",
+      "nummer": "85a",
+      "dokumentnummer": "LST40025556",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: 19. März und 29. Juni, Fassung LGBl. Nr. 100/2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "Tir. LAO 2000",
+      "land": "Tirol",
+      "gesetzesnummer": "20000236",
+      "art": "§",
+      "nummer": "77a",
+      "dokumentnummer": "LTI40042448",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3: nur die dreizehn Feiertage, kein sonstiger Feiertag; Fassung bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "Vbg. LFAG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000596",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "LVB40038544",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 3 lit c: Fest des örtlichen Kirchenpatrones (ohne Datum); Fassung bis 31.12.2019; Issue #180",
+      "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "Wr. LAO 1990",
+      "land": "Wien",
+      "gesetzesnummer": "20000429",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LWI40007710",
+      "dateien": [
+        "AustrianLawLean/LAG/Ruhezeit.lean"
+      ],
+      "notiz": "Abs 1: Feiertage nach dem Feiertagsruhegesetz 1957, kein sonstiger Landesfeiertag; Issue #180",
+      "ausser_kraft": "2021-06-30"
     }
   ],
   "judikatur": [
