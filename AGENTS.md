@@ -35,6 +35,9 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
    oder sich überlappen; jedes PR wird reviewt, bevor es gepusht wird (Ablauf und Wünsche an Beitragende in
    `CONTRIBUTING.md`).
+   **Neue Committer:** Wer noch keinen gemergten PR hat (vertraut sind bisher `pzauner` und `mnoebauer`), bekommt vor dem Merge eine
+   genaue Durchsicht des Diffs (Änderungen an `.github/`, `tools/`, `verify/`, Skripten, Abhängigkeiten, Netzzugriffen) und wird
+   nur nach Rückfrage beim Maintainer gemergt. Der stündliche Check (CronCreate, nur in der laufenden Sitzung) folgt dieser Liste.
 2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
    Kommentare fremder Konten
    (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
