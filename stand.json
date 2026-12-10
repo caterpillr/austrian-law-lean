@@ -42997,7 +42997,11 @@
       "nummer": "53",
       "dokumentnummer": "NOR40106243",
       "dateien": [
-        "AustrianLawLean/LDG/Berufsschule.lean"
+        "AustrianLawLean/LDG/Berufsschule.lean",
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "historisch": [
+        "NOR12112408"
       ]
     },
     {
@@ -43108,6 +43112,28 @@
         "AustrianLawLean/LDG/Lehrverpflichtung.lean"
       ],
       "notiz": "nur Abs 3a letzter Satz (66 Jahresstunden, Issue #269)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40229820",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert (Planstelle und Amtstitel der Lehrer für einzelne Unterrichtsgegenstände, Issue #273)"
+    },
+    {
+      "kurz": "LDG 1984",
+      "gesetzesnummer": "10008549",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40089141",
+      "dateien": [
+        "AustrianLawLean/LDG/Lehrverpflichtung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Landeslehrer für einzelne Unterrichtsgegenstände, Issue #273)"
     },
     {
       "kurz": "B-VG",
