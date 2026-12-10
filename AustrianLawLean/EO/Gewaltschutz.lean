@@ -96,6 +96,25 @@ Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten
   (ohne Verschiebung) ist demnach nur für das rechnerische Ende richtig. Die 14-Tage-Frist bis zur
   ersten Beratung (§ 382f Abs 4 Satz 2) ist hier nicht modelliert.
 
+  **Issue #16, teilweise (Stand 9. 12. 2026):** Die Materialien zu Abs 4 (Erläuterungen, 1102 der
+  Beilagen XXVII. GP, www.parlament.gv.at/dokument/XXVII/I/1102/fnameorig_1002362.html, Zu Z 1 und 2
+  §§ 382f und 503 EO) nennen die Frist so: „Der Auftrag des Gerichts geht dahin, dass der Antragsgegner
+  binnen fünf Tagen ab Erlassung der einstweiligen Verfügung eine Beratungsstelle zur Gewaltprävention
+  zwecks Vereinbarung einer Beratung kontaktieren und dann aktiv an einer Beratung teilnehmen muss. Die
+  Beratung selbst hat – so wie die Beratung nach § 38a des Sicherheitspolzeigesetzes – binnen 14 Tagen
+  zu beginnen. Mit diesen vergleichsweise knappen Fristen soll sichergestellt werden, dass die Beratung
+  als präventive Maßnahme zeitnah zum Anlass […] in die Wege geleitet und durchgeführt wird.“ Die
+  Materialien sagen nichts zu Wochenenden und Feiertagen; sie zeigen nur, dass die Frist dem Muster des
+  § 38a Abs 8 SPG folgt (Zweck: Zeitnähe) und eine vom Gericht aufgetragene Frist ist. Das spricht
+  weder für noch gegen die Anwendung des § 126 Abs 2 ZPO; die Frage bleibt offen. Die Auszählung ist
+  `kontaktfristNachZpo` (Lesart, Anwendung des § 126 Abs 2 ZPO, bei Wochenenden und Feiertagen), `kontaktfristEnde` bleibt das
+  rechnerische Ende. Abgefragt (Issue #16, Stand 9. 12. 2026): RIS-OGD Justiz, Suchwort
+  „Gewaltpräventionsberatung“ (0 Treffer), `ris.py judikatur "ZPO §126" --gericht Justiz` (keine
+  Entscheidung zu gerichtlich aufgetragenen Handlungsfristen nach § 382f EO), VwGH, Suchwort
+  „Gewaltpräventionsberatung“ (3 Rechtssätze, keine zur Kontaktfrist); Landesverwaltungsgerichte nur zur
+  Parallelnorm § 38a Abs 8 SPG (Analogie, nicht bindend, nicht gelesen). Ob statt § 126 ZPO
+  § 903 ABGB heranzuziehen wäre, wurde nicht geprüft.
+
 ## Nicht modelliert
 
 * Die Unzumutbarkeit des Zusammenlebens oder Zusammentreffens, die Erheblichkeit der Beeinträchtigung
@@ -228,6 +247,27 @@ def beratungAuftragbar (schonTeilgenommen : Bool) : Bool := !schonTeilgenommen
     Verfahren käme nach § 78 Abs 1 EO iVm § 126 Abs 2 ZPO bei einem Fristende am Samstag, Sonntag oder
     Feiertag die Verschiebung hinzu (siehe Befunde). -/
 def kontaktfristEnde (erlassung : AVG.Fristen.Tag) : Nat := erlassung + 5
+
+/-- Lesart (Anwendung des § 126 Abs 2 ZPO über § 78 Abs 1 EO, keine Entscheidung dazu): Fällt das
+    rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten
+    Tag, der keiner dieser Tage ist. Der Kalender ist ein Parameter (`AVG.Fristen.Kalender`). Achtung: Der Kalender des AVG
+    enthält auch den 24. Dezember (§ 33 Abs 2 AVG), den § 126 Abs 2 ZPO nicht nennt; für ein rechnerisches
+    Ende am 24. Dezember ist ein Kalender ohne diesen Tag zu übergeben. Im Beispiel unten spielt das keine Rolle. -/
+def kontaktfristNachZpo (k : AVG.Fristen.Kalender) (erlassung : AVG.Fristen.Tag) : Nat :=
+  AVG.Fristen.fristEndeTage k erlassung 5
+
+/-- Das Beispiel aus Issue #16: Erlassung Montag 7. 12. 2026; rechnerisches Ende Samstag 12. 12. Ein
+    Anruf bei der Beratungsstelle am Montag 14. 12. ist nach dem rechnerischen Ende verspätet, nach der
+    Lesart des § 126 Abs 2 ZPO rechtzeitig; am Dienstag 15. 12. ist er nach beiden verspätet. -/
+example :
+    let e := AVG.Fristen.tagNr 2026 12 7
+    let anruf := AVG.Fristen.tagNr 2026 12 14
+    AVG.Fristen.wtNr (kontaktfristEnde e) = 5 ∧
+    decide (anruf ≤ kontaktfristEnde e) = false ∧
+    kontaktfristNachZpo AVG.Fristen.kalender2026 e = anruf ∧
+    decide (anruf ≤ kontaktfristNachZpo AVG.Fristen.kalender2026 e) = true ∧
+    decide (anruf + 1 ≤ kontaktfristNachZpo AVG.Fristen.kalender2026 e) = false := by
+  decide
 
 /-- Beispiele: jeder Ausgang kommt vor. -/
 example :
