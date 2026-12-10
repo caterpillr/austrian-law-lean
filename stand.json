@@ -7984,8 +7984,14 @@
         "AustrianLawLean/VersG/Anzeige.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
-        "AustrianLawLean/UIG/Zugang.lean"
-      ]
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/AVG/Feiertagskalender.lean"
+      ],
+      "historisch": [
+        "NOR40095824",
+        "NOR40148217"
+      ],
+      "notiz": "Altfassungen NOR40095824 (bis 2013-02-28, Abs 2 ohne 24. Dezember) und NOR40148217 (ab 2013-03-01, Abs 2 wie geltend) in AVG/Feiertagskalender.lean zum Vergleich zitiert."
     },
     {
       "kurz": "AVG",
@@ -8016,6 +8022,20 @@
       "dateien": [
         "AustrianLawLean/AVG/Bescheid.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean"
+      ]
+    },
+    {
+      "kurz": "Feiertagsruhegesetz 1957",
+      "gesetzesnummer": "10008168",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40213432",
+      "dateien": [
+        "AustrianLawLean/AVG/Feiertagskalender.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Liste der Feiertage); das RIS führt keine Abkürzung, kurz ist der Kurztitel. Altfassung NOR12094414 (bis 2019-03-21) nennt in Abs 1 dieselben dreizehn Tage.",
+      "historisch": [
+        "NOR12094414"
       ]
     },
     {
@@ -50759,6 +50779,14 @@
       "dateien": [
         "AustrianLawLean/LMSVG/Massnahmen.lean"
       ]
+    },
+    {
+      "norm": "FeiertagsruheG 1957 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AVG/Feiertagskalender.lean"
+      ],
+      "gesichtet": []
     },
     {
       "gesichtet": [],

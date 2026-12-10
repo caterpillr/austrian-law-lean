@@ -50,8 +50,8 @@ Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzeln
   in diesen Zeiten gibt es nach § 23 Abs 1 AußStrG nicht (§ 222 ZPO ist ausgenommen), das Modell hemmt nichts.
 * Die Verschiebung wird auch auf Fristen des Gerichts („binnen vier Tagen“) angewendet; der Wortlaut des § 126 ZPO spricht von „gesetzlichen und
   richterlichen Fristen“. Ohne Verschiebung ist der rechnerische Endtag das Ende (`rohEnde`); `fristende_nie_frueher` zeigt, dass die Verschiebung nie kürzt.
-* Welche Tage Feiertage sind, liefert der Kalender (Beispielkalender für 2026 und 2027, aus dem Beispielkalender des AVG gebildet, nicht aus dem
-  Feiertagsruhegesetz geprüft).
+* Welche Tage Feiertage sind, liefert der Kalender (Beispielkalender für 2026 und 2027, aus dem Beispielkalender des AVG gebildet; dieser ist mit der
+  Liste des Feiertagsruhegesetzes, dem Karfreitag und dem 24. Dezember abgeglichen in `AVG.Feiertagskalender.kalender2026_aus_gesetz`).
 * „Werktag“ in § 10 Abs 3 UbG: Der Wortlaut sagt, dass der Samstag nicht als Werktag gilt. Das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage
   (`kalenderWerktag`); Karfreitag gilt als Werktag, denn er ist kein gesetzlicher Feiertag.
 

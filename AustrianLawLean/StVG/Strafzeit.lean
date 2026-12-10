@@ -76,8 +76,8 @@ das Modell von Belang:
   Samstag, Sonntag oder Feiertag ist nicht angeordnet und wird nicht gerechnet.
 * **Wochenzahl in § 3a Abs 1:** „bei wöchentlich zehn Arbeitsstunden benötigen würde“: Das Modell rundet auf ganze Wochen auf
   (Lesart; das Gesetz sagt nichts zur Rundung).
-* **Kalender:** Feiertage liefert `AVG.Fristen.kalender2026` (Beispielkalender 2026 und 2027, nicht aus dem Feiertagsruhegesetz
-  geprüft). Ob an einem gesetzlichen Feiertag „Amtsstunden abgehalten werden“, entscheidet die Anstalt; das Modell nimmt an: nein.
+* **Kalender:** Feiertage liefert `AVG.Fristen.kalender2026` (Beispielkalender 2026 und 2027, mit der Liste des Feiertagsruhegesetzes,
+  dem Karfreitag und dem 24. Dezember abgeglichen in `AVG.Feiertagskalender.kalender2026_aus_gesetz`). Ob an einem gesetzlichen Feiertag „Amtsstunden abgehalten werden“, entscheidet die Anstalt; das Modell nimmt an: nein.
 * **Ausgewiesene Sätze:** Sätze, die nur die Definition entfalten, sind in den Docstrings als „ausgewiesen“ gekennzeichnet; mehr als die Definition zeigen `mehr_vorhaft_nie_spaeter`, `rueckwaerts_amtstag` und die Beispiele.
 * **Vorhaft:** `vorhaft` ist die nach § 38 StGB anzurechnende Zeit in Tagen und gilt als verbüßt; Unterbrechungen und nicht
   eingerechnete Zeiten stehen in `nichtEingerechnet` (§ 99 Abs 4 StVG).

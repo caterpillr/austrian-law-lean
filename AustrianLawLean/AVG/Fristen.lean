@@ -70,12 +70,13 @@ im Kalendermodul `Grundlagen/Datum.lean`; dieses Modul leitet sie weiter und hä
 **Annahmen:** Zeiten sind ganze Tage (Tag 0 ist der 1. Jänner 2000); Fristen laufen bis zum Ablauf des
 Endtags. Welche Tage gesetzliche Feiertage sind, einschließlich Karfreitag und 24. Dezember, liefert
 der Aufrufer als Liste (`Kalender.freieTage`); die Beispiele verwenden die Feiertage der Jahre 2026
-und 2027 (Ostern: 5. April 2026 und 28. März 2027).
+und 2027 (Ostern: 5. April 2026 und 28. März 2027). Die Liste für wählbare Jahre aus dem
+Feiertagsruhegesetz 1957, mit Karfreitag und 24. Dezember (§ 33 Abs 2 in der Fassung seit 1. März 2013),
+bildet `AVG.Feiertagskalender.kalenderJahre`.
 
 ## Nicht modelliert
 
-* Das Feiertagsruhegesetz selbst und der Karfreitag als bewegliches Datum (Ostern wird nicht
-  berechnet), Stunden und Uhrzeiten, Fristverlängerung durch die Behörde (§ 33 Abs 4), Fristen, die nach
+* Stunden und Uhrzeiten, Fristverlängerung durch die Behörde (§ 33 Abs 4), Fristen, die nach
   Stunden bestimmt sind, die elektronische Einbringung (§ 33 Abs 3 Z 2).
 * Ob eine Frist verfahrensrechtlich oder materiell-rechtlich ist, entscheidet der Aufrufer (VwGH
   Ra 2022/04/0026, Rechtssätze L11 und L12: im Zweifel verfahrensrechtlich).
@@ -179,7 +180,8 @@ def rechtzeitigOhnePostlauf (ende einlangen : Tag) : Bool := decide (einlangen �
     Karfreitag, Ostermontag, Staatsfeiertag, Christi Himmelfahrt, Pfingstmontag, Fronleichnam,
     Mariä Himmelfahrt, Nationalfeiertag, Allerheiligen, Mariä Empfängnis, 24., 25. und 26. Dezember;
     2026 fiel Ostern auf den 5. April, 2027 auf den 28. März; Karfreitag 3. April 2026 und 26. März
-    2027). Berechnet aus dem Osterdatum, nicht aus dem Feiertagsruhegesetz geprüft. -/
+    2027). Stimmt mit dem Kalender überein, den `AVG.Feiertagskalender.kalenderJahre` aus dem
+    Feiertagsruhegesetz 1957, dem Karfreitag und dem 24. Dezember ableitet (`AVG.Feiertagskalender.kalender2026_aus_gesetz`). -/
 def kalender2026 : Kalender where
   keineFeiertage := [tagNr 2026 4 3, tagNr 2026 12 24, tagNr 2027 3 26, tagNr 2027 12 24]
   freieTage :=

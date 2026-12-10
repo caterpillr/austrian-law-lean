@@ -34,8 +34,8 @@ sie sind auf die geltende Fassung nicht ohne Weiteres übertragbar und werden hi
 
 ## Modellannahmen (Lesart)
 
-* **Fristrechnung nach §§ 32, 33 AVG.** Fristen vor dem Verwaltungsgericht rechnet das Modell nach §§ 32 und 33 AVG (§ 17 VwGVG; die Anwendung auf die Beschwerdefrist ist Lesart, siehe den Dateikopf von `VwGVG.Beschwerde`): der Tag der Zustellung zählt nicht mit, Wochenenden und Feiertage verschieben das Ende (`AVG.Fristen.kalender2026`, nicht aus dem
-  Feiertagsruhegesetz geprüft).
+* **Fristrechnung nach §§ 32, 33 AVG.** Fristen vor dem Verwaltungsgericht rechnet das Modell nach §§ 32 und 33 AVG (§ 17 VwGVG; die Anwendung auf die Beschwerdefrist ist Lesart, siehe den Dateikopf von `VwGVG.Beschwerde`): der Tag der Zustellung zählt nicht mit, Wochenenden und Feiertage verschieben das Ende (`AVG.Fristen.kalender2026`, mit der
+  Liste des Feiertagsruhegesetzes, dem Karfreitag und dem 24. Dezember abgeglichen in `AVG.Feiertagskalender.kalender2026_aus_gesetz`).
 * **Die Fälle der Verfahrensverordnung sind Parameter.** Was „Fälle des Art. 67 Abs. 7 lit. a der Verfahrensverordnung“ (`Entscheidung.artikel67Abs7a`) sind, steht nicht im BFA-VG, und das Modell prüft die Verordnung nicht. Ebenso ob der Beschwerdeführer zum Verbleib berechtigt ist (`Lage.keinRechtAufVerbleib`).
 * Mit dem Bescheid verbundene Spruchpunkte (Abs 2 Z 4, Abs 1 letzter Halbsatz) teilen die Frist der Entscheidung, mit der sie verbunden sind; sie sind keine eigene Fallgruppe. Eine Rückkehrentscheidung allein (ohne Zusammenhang mit Antrag auf internationalen Schutz) hat die Frist des VwGVG: vier Wochen.
 * **Aberkennung:** Abs 4 sagt „ist … abzuerkennen“ (keine Ermessensübung), Abs 5 „kann … aberkannt werden“. Das Modell unterscheidet `abzuerkennen` und `aberkennbar`. Ob die Aberkennung tatsächlich ausgesprochen wurde, ist ein weiterer Schritt (Abs 7 setzt ihn voraus), und das Modell setzt ihn nicht voraus: `wirkungNachBVwG` fragt nach der Wirkung, wenn die Beschwerde gegen eine Aberkennung stattgegeben wird.

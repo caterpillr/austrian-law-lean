@@ -55,7 +55,7 @@ mit Zahlen und gefestigter Linie zur Drohnenstrafe wurde nicht gefunden; **kein 
 * **Frist der Auskunft.** § 169 Abs 5 nennt „binnen zwei Wochen nach Zustellung“, aber keine Rechenregel. Das Modell wendet § 32 AVG an (Wochenfrist: derselbe Wochentag
   zwei Wochen später, Verschiebung bei Samstag, Sonntag, Feiertag nach § 33 Abs 2 AVG), weil § 24 Satz 1 VStG das AVG im Verwaltungsstrafverfahren für anwendbar
   erklärt. Ob die Auskunftspflicht nach Abs 5 eine Frist des Verwaltungsstrafverfahrens im Sinn des § 32 AVG ist, ist **Lesart**; Rechtsprechung dazu wurde nicht
-  gefunden (siehe oben). Der Beispielkalender (`AVG.Fristen.kalender2026`) ist aus dem Osterdatum berechnet, nicht aus dem Feiertagsruhegesetz geprüft.
+  gefunden (siehe oben). Der Beispielkalender (`AVG.Fristen.kalender2026`) ist mit der Liste des Feiertagsruhegesetzes, dem Karfreitag und dem 24. Dezember abgeglichen (`AVG.Feiertagskalender.kalender2026_aus_gesetz`).
 * **Mehrere Straftaten, Strafbemessung.** Wie die Behörde innerhalb des Rahmens bemisst (§ 19 VStG), ist nicht modelliert; das Modell prüft nur, ob eine Strafe im
   Rahmen liegt. Die Ersatzfreiheitsstrafe (§ 16 VStG) ist nicht modelliert.
 

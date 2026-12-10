@@ -220,8 +220,10 @@ import AustrianLawLean.UGB.Personengesellschaften
 import AustrianLawLean.VerG.Organe
 import AustrianLawLean.AVG.Bescheid
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.AVG.Feiertagskalender
 import AustrianLawLean.Faelle.Strafverfuegung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
+import AustrianLawLean.Fragen.Feiertagskalender
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VwGVG.Beschwerde
