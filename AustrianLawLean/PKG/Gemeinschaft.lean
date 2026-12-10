@@ -35,6 +35,9 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §12" --gericht Vwgh` (1 Treffer
 * **Termin: 31. Oktober (`termin_grenze`):** Die Erklärung muss bis 31. Oktober (einschließlich) bei der Pensionskasse eingehen, damit der Wechsel am 1. Jänner des folgenden Jahres wirksam wird.
 * **Zwei Töpfe (`vrg_vermoegen_nur_fuer_vrg_schulden`):** Wer eine Verbindlichkeit hat, die für das einer VRG zugeordnete Vermögen begründet wurde, kann nur auf dieses Exekution führen; wer eine andere Forderung gegen die Pensionskasse hat, nicht auf das VRG-Vermögen (§ 13). Auf welches Vermögen er dann zugreift, sagt § 13 nicht.
 
+**Issue #324, teilweise (Stand 10. 12. 2026):** Die Materialien zur Änderung ab 2028 (RV 592 BlgNR XXVIII. GP, Art 9 „Zu Z 3 und Z 4 (§ 12 Abs. 6 und Abs. 7 Z 2 PKG)“, www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf) sagen: „Bisher war die Wahl der Sub-VG nur bis zur Leistungsphase möglich – dies soll nunmehr auch Leistungsberechtigten ermöglicht werden.“ und „Weiters soll jede überbetriebliche Pensionskasse zumindest eine VRG anbieten müssen, die die Wahl unterschiedlicher Anlagestrategien, Ertragsziele und Risikoprofile über Sub-VGen ermöglicht.“ Das stützt beide Lesarten (bis 2027 kein Wechsel der Sub-VG für Leistungsberechtigte; „solche VRG“ in Abs 6 Satz 2 ist eine VRG mit Sub-VG, auch nach dem Wortlaut von Satz 1), sagt aber nichts über den Wechsel von Leistungsberechtigten in eine andere VRG; dieser bleibt Lesart aus Z 3 letzter Satz (der Wortlaut bleibt ab 2028 unverändert). Materialien binden nicht. Die Regierungsvorlage nennt als Inkrafttreten den 1. Jänner 2027 (ausgenommen §§ 12b, 19c), die kundgemachte Fassung (§ 51 Abs 47) den 1. Jänner 2028; das Modell folgt der kundgemachten Fassung.
+Abgefragt (Issue #324, Stand 10. 12. 2026): OGD-API Justiz mit Suchworten „Pensionskasse Veranlagungs- und Risikogemeinschaft Wechsel“ (0 Treffer); VwGH mit „Pensionskasse Veranlagungs- und Risikogemeinschaft“ (2 Treffer, AW 2005/17/0055 und 0056 vom 18. 1. 2006, Aufschiebung, zur Frage ohne Bezug); Websuche nach FMA-Rundschreiben zum Wechsel zwischen VRG: keines gefunden.
+
 **Annahmen und Lesarten:** Dass bis 2027 Leistungsberechtigte gar nicht wechseln können, liest das Modell aus dem letzten Satz von Z 3 („Für Leistungsberechtigte ist ein Wechsel unzulässig“) und dem Wortlaut von Z 2 („der Anwartschaftsberechtigte“); der Satz steht in Z 3, ob er auch für Z 2 gilt, sagt der Wortlaut nicht (Lesart, keine Rechtsprechung). Ab 2028 sagt Z 2 selbst, dass ein Wechsel der Sub-VG auch für Leistungsberechtigte möglich ist; der Wechsel in eine andere VRG bleibt ihnen im Modell verwehrt (Lesart aus Z 3 letzter Satz). Dass die „solche VRG“ in Abs 6 Satz 2 (ab 2028) eine VRG meint, in der Sub-VG eingerichtet sind, ist Lesart (`ueberbetrieblichErfuellt`). „Fünf Jahre“ rechnet das Modell als 60 Monate (`unterschreitungsdauerMaxMonate`), die Zählung nach Kalenderregeln ist nicht modelliert. Dass in § 12 Abs 6 (bis 2027) „höchstens fünf“ Sub-VG je VRG gilt (in höchstens drei VRG), ist Lesart des Wortlauts; Rechtsprechung dazu wurde nicht gefunden (**Issue-Kandidat**). Dass nach einem Eingang der Erklärung nach dem 31. Oktober der Wechsel nicht zum 1. Jänner des folgenden Jahres wirksam wird, ist der Wortlaut („damit“); ob er dann ein Jahr später wirkt, sagt das Gesetz nicht: das Modell liefert `nichtRechtzeitig`.
 
 ## Nicht modelliert
@@ -227,6 +230,16 @@ theorem leistungsberechtigte_wechsel :
     wechsel .bis2027 true .andereSubVG 0 true true true = .unzulaessigLeistungsberechtigter ∧
     wechsel .ab2028 true .andereSubVG 0 true true true = .zulaessig ∧
     wechsel .ab2028 true .andereVRG 0 true true true = .unzulaessigLeistungsberechtigter := by decide
+
+/-- Issue #324, Wechselwunsch einer Leistungsberechtigten in eine andere VRG: weder 2027 noch 2028 zulässig; in die
+    andere Sub-VG nur ab 2028 (Gegenseite: Anwartschaftsberechtigte können in beiden Fassungen in die andere VRG). -/
+theorem leistungsberechtigte_vrg_wechselwunsch :
+    wechsel .bis2027 true .andereVRG 0 true true true = .unzulaessigLeistungsberechtigter ∧
+    wechsel .ab2028 true .andereVRG 0 true true true = .unzulaessigLeistungsberechtigter ∧
+    wechsel .bis2027 true .andereSubVG 0 true true true = .unzulaessigLeistungsberechtigter ∧
+    wechsel .ab2028 true .andereSubVG 0 true true true = .zulaessig ∧
+    wechsel .bis2027 false .andereVRG 0 true true true = .zulaessig ∧
+    wechsel .ab2028 false .andereVRG 0 true true true = .zulaessig := by decide
 
 /-- Die übrigen Ausgänge: ohne Information nicht, ohne Vereinbarung im Pensionskassenvertrag oder bei
     unbeschränkter Nachschusspflicht gibt es das Wechselrecht nicht. -/
