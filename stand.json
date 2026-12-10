@@ -49293,6 +49293,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "ASVG §182",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "AMPFG §2",
       "gericht": "Vwgh",
       "dateien": [

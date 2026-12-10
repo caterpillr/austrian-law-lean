@@ -195,7 +195,21 @@ Keine festgestellt. Die einzige Stelle, die auf den ersten Blick vom Wortlaut ab
   2026 sind es 13 424,03 Euro (ab 15), 17 900,44 Euro (ab 18) und 26 850,14 Euro (ab 24). Das Alter ist
   das bei der Leistung (die Rente steigt, wenn die Person 18 oder 24 wird). Unter 15 nennt § 181b keinen
   Betrag (`schueler_unter_15`): das Modell liefert dann `ermessen` (§ 182), eine Lücke des § 181b, die das
-  Modell nach dem Wortlaut des § 182 so füllt (keine Rechtsprechung gefunden). Bei 50 v. H. Minderung
+  Modell nach dem Wortlaut des § 182 so füllt (keine Rechtsprechung gefunden). Issue #98, teilweise:
+  Die Lücke ist keine Randerscheinung, sondern im Gesetz angelegt. Teilversichert sind nach § 8 Abs 1 Z 3
+  lit h alle „Schüler an Schulen im Sinne des Schulorganisationsgesetzes“ (also auch Volksschüler) und
+  nach lit l „Kinder, die im letzten Jahr vor Schulpflicht eine institutionelle Kinderbetreuungseinrichtung
+  [...] im Ausmaß von 16 Stunden oder mehr besuchen“ (§ 8, `NOR40276429`, RIS-Fassung vom 9. Dezember 2026);
+  § 181b lit a beginnt aber erst ab „Vollendung des 15.“ Lebensjahr. Für diese Personen kann die
+  Bemessungsgrundlage „nach den §§ 179 bis 181b nicht errechnet werden“ (Wortlaut § 182 Satz 1), so dass
+  der Wortlaut zu § 182 führt. Die Normgeschichte hilft nicht: Die Fassungen vom 1. 1. 2000, 1. 1. 2010
+  und 1. 1. 2020 kennen ebenfalls erst ab 15 Jahren einen Betrag. Offen bleibt, ob das Gericht für das
+  Ermessen den Betrag der Gruppe ab 15 als Maßstab nimmt (so für § 181 OGH RS0116805, 10ObS170/02a:
+  Ausgang von der festen Bemessungsgrundlage auch bei Ermessen nach § 182 für einen nichtversicherten
+  Selbständigen; für Schüler unter 15 Analogie, keine Entscheidung gefunden) oder die Vergleichsperson
+  des § 179 Abs 4. Volltextsuchen im OGH-Bestand (Schülerunfall, Schüler Bemessungsgrundlage, Kindergarten
+  Unfallversicherung Bemessungsgrundlage) und die Fassungen von 2000, 2010, 2020 ergaben nichts zu Kindern
+  unter 15; die ErläutRV zur 32. ASVG-Novelle wurden nicht gefunden. Bei 50 v. H. Minderung
   der Erwerbsfähigkeit beträgt die Jahresrente einer 16jährigen Schülerin 2026 447 467 Cent
   (`schuelerin_rente`), das sind 4 474,67 Euro. Die Schwelle für den Rentenanspruch liegt für diese
   Gruppe bei 50 v. H. (§ 203 Abs 2, `ASVG/Versehrtenrente`).
