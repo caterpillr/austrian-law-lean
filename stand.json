@@ -4106,8 +4106,10 @@
       "dateien": [
         "AustrianLawLean/SchPflG/Schulpflicht.lean"
       ],
-      "notiz": "Ab 1. September 2026 Strafrahmen 150 bis 800 Euro; Altfassung NOR40264651 (bis 31. August 2026, 110 bis 440 Euro) als Vergleich in SchPflG/Schulpflicht.lean zitiert.",
+      "notiz": "Ab 1. September 2026 Strafrahmen 150 bis 800 Euro; Altfassung NOR40264651 (bis 31. August 2026, 110 bis 440 Euro) als Vergleich in SchPflG/Schulpflicht.lean zitiert. Ältere Fassungen NOR40203801 (1. 9. 2018 bis 31. 8. 2026) und NOR40163134 (bis 31. 8. 2018, Anzeige erst nach erfolgloser Durchführung der Maßnahmen nach § 25 Abs 2 bis 6) zur Normgeschichte zitiert (Issue #94).",
       "historisch": [
+        "NOR40163134",
+        "NOR40203801",
         "NOR40264651"
       ]
     },
@@ -53477,6 +53479,22 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ZustG/Uebersendung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchPflG 1985 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchPflG 1985 §24",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SchPflG/Schulpflicht.lean"
       ]
     }
   ],

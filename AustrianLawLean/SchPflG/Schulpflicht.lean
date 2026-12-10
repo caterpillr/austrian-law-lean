@@ -103,6 +103,49 @@ das Lebensjahr nach dem 1. September vollendet; wann ein am 1. September geboren
 31. August, VwGH 95/08/0240) beginnt, sagt es nicht; es widerspricht Annahme 2 nicht. Eine Entscheidung zu
 genau diesem Geburtstag, ein Erlass oder Materialien dazu wurden nicht gefunden (Issue 80, teilweise).
 
+Zu § 24 Abs 4 (Issue #94, teilweise): Fassungsgeschichte nach RIS: Bis 31. August 2018 war die Verletzung der Pflicht zum
+regelmäßigen Schulbesuch nach § 24 Abs 4 (NOR40163134) „erst nach erfolgloser Durchführung der Maßnahmen gemäß § 25 Abs. 2 bis 6“
+eine Verwaltungsübertretung (Fünf-Stufen-Plan). Seit 1. September
+2018 (BGBl. I Nr. 35/2018, § 30 Abs 23 Z 3 SchPflG; § 24 NOR40203801, § 25 NOR40203802) steht „jedenfalls aber“ im Text. Die
+Regierungsvorlage (107 BlgNR XXVI. GP, Erläuterungen zu Art. 4 Z 8 und 9) hatte noch keinen Verweis auf § 25 Abs 2 und sagte:
+„eine klare Grenze, ab der eine Schulpflichtverletzung jedenfalls zur Anzeige zu bringen ist“. Den Verweis „nach Setzung
+geeigneter Maßnahmen gemäß § 25 Abs. 2“ fügte erst der Abänderungsantrag AA-17 XXVI. GP (Taschner, Mölzer) ein, mit der
+Begründung (parlament.gv.at/dokument/XXVI/AA/17/imfname_695104.pdf): „die große Bedeutung, die dem Einsatz sinnvoller
+pädagogischer Maßnahmen zur Vermeidung von Schulpflichtverletzungen zukommt, bevor eine Anzeige gemäß § 24 Abs. 4 erstattet
+wird, durch einen Verweis auf § 25 Abs. 2 herausgestrichen werden“. Der Ausschussbericht (120 BlgNR XXVI. GP) nennt als Ziel
+„die Anzeigepflicht jedenfalls bei mehr als drei Unterrichtstagen des ungerechtfertigten Fernbleibens“. Materialien binden nicht.
+Der VwGH hat die Frage zur Neufassung nicht entschieden (VwGH-Abfrage mit „SchPflG 1985 §24“: 23 Treffer, die zehn gezeigten Rechtssätze 2021 bis
+2024 betreffen überwiegend § 25a Abs 4 VwGG; VfGH null Treffer). Zur Altfassung (Maßnahmen als Voraussetzung nur beim nicht regelmäßigen
+Schulbesuch) VwGH Ro 2018/10/0020, 24. 10. 2018, Rechtssatz ECLI:AT:VWGH:2018:RO2018100020.J03 (JWR_2018100020_20181024J03):
+„In einem Fall, in dem die aus § 5 Abs. 1 iVm § 24 Abs. 1 SchPflG 1985 resultierende Pflicht der Eltern, für den Besuch einer
+für die Erfüllung der Schulpflicht geeigneten Schule durch ihr schulpflichtiges Kind zu sorgen, von vornherein nicht erfüllt
+wird, bedarf es für die Verhängung einer Verwaltungsstrafe keiner vorherigen Durchführung der in § 25 Abs. 2 bis 6 SchPflG 1985
+vorgesehenen Maßnahmen.“ (Sachverhalt dort: über mehrere Monate keine einzige Unterrichtsstunde besucht; Altfassung; kein
+Fall von fünf Fehltagen.) Das Landesverwaltungsgericht Tirol (LVwG-2025/27/1507-3, 16. 9. 2026,
+ECLI:AT:LVWGTI:2026:LVwG.2025.27.1507.3, LVWGT_TI_20260916_LVwG_2025_27_1507_3_00) liest die Neufassung anders als das Modell:
+bei mehr als drei ungerechtfertigten Schultagen sei „jedenfalls und somit unabhängig von Maßnahmen nach § 25 Abs 2
+Schulpflichtgesetz 1985 eine Bestrafung auszusprechen“ (ebenso LVwG-2026/27/2553-1, 29. 9. 2026,
+ECLI:AT:LVWGTI:2026:LVwG.2026.27.2553.1). Das ist ein Verwaltungsgericht, kein Höchstgericht, und der Sachverhalt war ein
+durchgängiger Nichtbesuch; Spannung siehe unten.
+
+## Spannungen
+
+### Anzeige bei mehr als drei ungerechtfertigten Schultagen auch ohne Maßnahmen nach § 25 Abs 2?
+**Art:** Gerichte
+
+**Wortlaut:** § 24 Abs 4 SchPflG (NOR40273740): „… die nach Setzung geeigneter Maßnahmen gemäß § 25 Abs. 2 und je nach Schwere der
+Pflichtverletzung, jedenfalls aber bei ungerechtfertigtem Fernbleiben … an jeweils mehr als drei … Schultagen … bei der
+Bezirksverwaltungsbehörde zur Anzeige zu bringen ist …“
+
+**Rechtsprechung:** LVwG Tirol LVwG-2025/27/1507-3, 16. 9. 2026: „jedenfalls und somit unabhängig von Maßnahmen nach § 25 Abs 2
+Schulpflichtgesetz 1985 eine Bestrafung auszusprechen“. **Materialien:** AA-17 XXVI. GP: Anzeige erst nach „sinnvoller[n]
+pädagogische[n] Maßnahmen“ („bevor eine Anzeige gemäß § 24 Abs. 4 erstattet wird“); Erläuterungen zur Regierungsvorlage:
+„eine klare Grenze, ab der eine Schulpflichtverletzung jedenfalls zur Anzeige zu bringen ist“.
+
+**Modell:** `anzeige` folgt der Lesart „Maßnahmen zuerst“ (Wortlaut „nach Setzung … und … jedenfalls aber“ mit den Maßnahmen als
+Voraussetzung auch für die Drei-Tage-Grenze). Die Lesart des LVwG Tirol bildet `anzeigeOhneMassnahmenVoraussetzung` ab;
+`anzeige_lesarten_weichen_ab` zeigt den Unterschied bei fünf Tagen ohne Maßnahmen. Offen; Höchstgericht fehlt.
+
 ## Befunde
 
 * **Neun Schuljahre, 15 bis 16 Jahre (`schulpflichtig_alter`):** Wer am Stichtag schulpflichtig ist, hat
@@ -519,7 +562,10 @@ inductive Anzeige where
   | jeNachSchwere
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 4 mit § 25 Abs 2. -/
+/-- § 24 Abs 4 mit § 25 Abs 2. Lesart: Die Maßnahmen nach § 25 Abs 2 sind Voraussetzung jeder Anzeige, auch
+    der „jedenfalls“-Anzeige (Materialien AA-17 XXVI. GP). Dagegen liest das LVwG Tirol (LVwG-2025/27/1507-3) die
+    Drei-Tage-Grenze als von Maßnahmen unabhängig (`anzeigeOhneMassnahmenVoraussetzung`); Issue #94, teilweise,
+    siehe `## Spannungen` im Dateikopf. -/
 def anzeige (ungerechtfertigteTage : Nat) (massnahmenGesetzt : Bool) : Anzeige :=
   if !massnahmenGesetzt then .nochNicht
   else if ungerechtfertigteTage > 3 then .jedenfalls
@@ -530,6 +576,24 @@ def anzeige (ungerechtfertigteTage : Nat) (massnahmenGesetzt : Bool) : Anzeige :
     (`anzeige_beispiele`). -/
 theorem jedenfalls_bleibt (t : Nat) (h : 4 ≤ t) : anzeige t true = .jedenfalls := by
   simp [anzeige]; omega
+
+/-- Lesart des LVwG Tirol (LVwG-2025/27/1507-3, 16. 9. 2026): mehr als drei ungerechtfertigte Schultage sind
+    „jedenfalls“ anzuzeigen, unabhängig von Maßnahmen nach § 25 Abs 2; sonst ist die Anzeige nur nach Maßnahmen
+    und je nach Schwere vorgesehen. Keine Lesart des Höchstgerichts. -/
+def anzeigeOhneMassnahmenVoraussetzung (ungerechtfertigteTage : Nat) (massnahmenGesetzt : Bool) : Anzeige :=
+  if ungerechtfertigteTage > 3 then .jedenfalls
+  else if massnahmenGesetzt then .jeNachSchwere
+  else .nochNicht
+
+/-- Spannung (Issue #94): Bei fünf ungerechtfertigten Tagen ohne Maßnahmen weichen die Lesarten ab; mit
+    Maßnahmen oder bei höchstens drei Tagen stimmen sie überein. -/
+theorem anzeige_lesarten_weichen_ab :
+    anzeige 5 false ≠ anzeigeOhneMassnahmenVoraussetzung 5 false ∧
+    anzeigeOhneMassnahmenVoraussetzung 5 false = .jedenfalls ∧
+    anzeige 5 true = anzeigeOhneMassnahmenVoraussetzung 5 true ∧
+    anzeige 3 false = anzeigeOhneMassnahmenVoraussetzung 3 false ∧
+    anzeige 3 true = anzeigeOhneMassnahmenVoraussetzung 3 true := by
+  decide
 
 /-- Beispiele für alle drei Ausgänge. -/
 theorem anzeige_beispiele :
