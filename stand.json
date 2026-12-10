@@ -37688,7 +37688,10 @@
       "dateien": [
         "AustrianLawLean/GelverkG/Betriebsordnung.lean"
       ],
-      "notiz": "Beschaffenheit: Maße, Türen, Euro 6, Elektropflicht für neue Taxis ab 2025"
+      "notiz": "Beschaffenheit: Maße, Türen, Euro 6, Elektropflicht für neue Taxis ab 2025",
+      "historisch": [
+        "LWI40014427"
+      ]
     },
     {
       "kurz": "LBO Wien",
