@@ -113,6 +113,24 @@ Rechtsprechung gefunden.
   wirtschaftlicher Tätigkeit, mag sie auch nicht auf Gewinn gerichtet sein“; Rechtsprechung zum „Vermieter als
   Unternehmer“, RS0065317, soll herangezogen werden), sagen aber zu den Bauvereinigungen nichts; die Frage bleibt
   offen.
+  Abgefragt (Issue #62, Stand 9. 12. 2026): ris.py "WGG" § 20 mit Stichtag 1. 6. 2025 (lit c lautet
+  vor und nach dem 1. Jänner 2026 gleich, „drei Jahren“); ris.py "MRG" § 49k (Abs 4: § 29 MRG nF gilt für
+  Verträge, die nach dem 31. Dezember 2025 geschlossen oder erneuert werden; eine Übergangsbestimmung im WGG
+  dazu gibt es nicht); Justiz (OGD) Norm "WGG §20" (38 Treffer, kein Rechtssatz und keine Entscheidung zur
+  lit c), Norm "MRG §29" ab 1. 6. 2025 (nur allgemeine Rechtssätze, keine Entscheidung zum WGG) und
+  Volltext „Bauvereinigung“ ab 1. 1. 2026 (drei Rechtssätze zu § 22 WGG bzw. MRG § 15, nichts zur
+  Befristung). Entscheidung nach 1. 1. 2026 zur Mindestdauer: keine gefunden. Verwandt, aber nicht
+  entscheidend: § 8 Abs 3 WGG (NOR40216869): „Bei der,
+  vorbehaltlich wohnbauförderungsrechtlicher Vorschriften der Länder, grundsätzlich unbefristeten Vergabe
+  von Wohnungen hat sich die Bauvereinigung von objektiven Gesichtspunkten […] leiten zu lassen“ (Vergabe,
+  Gebarungsrecht, keine Mindestdauer). Die parlamentarische Anfrage 6096/J XXVIII. GP fragt nach einer
+  „wohnzivilrechtliche[n] Verankerung des weitestgehenden Befristungsverbots gemäß § 8 WGG“ und nennt
+  dessen Charakter „rein gebarungsrechtlich[]“; die Anfragebeantwortung 5481/AB vom 20. 7. 2026 sagt nur,
+  das Ressort werde „dieses Anliegen im Zuge von zukünftigen Gesetzesvorhaben prüfen“. Zur Frage drei
+  oder fünf Jahre sagen beide nichts. Beispiel: ein Vertrag auf
+  vier Jahre (48 Monate) ohne Ausnahme ist nach dem Wortlaut des WGG zulässig (ab drei Jahren), nach § 29
+  Abs 1 Z 3 lit b MRG für einen Unternehmer als Vermieter nicht (unter fünf Jahren); das Modell sagt
+  `none` (`vier_jahre_offen`).
 * **Ausnahmen drücken die Frist nur ab (`ausnahme_nie_mehr`):** Die Ausnahmen aa) bis ee) erlauben eine
   kürzere Befristung, nie eine längere Mindestdauer; bei aa) gilt eine Mindestdauer von zwei Monaten.
 * **Ersatz für Verbesserungen sinkt (abgerundet linear) auf null (`ersatz_le`, `ersatz_mono`):** Bei der
@@ -334,6 +352,12 @@ example : befristungZulaessig 24 none = some false ∧ befristungZulaessig 36 no
     befristungZulaessig 6 (some .sanierung) = some true ∧
     befristungZulaessig 1 (some .beherbergungOderHeim) = some false ∧
     befristungZulaessig 2 (some .beherbergungOderHeim) = some true := by decide
+
+/-- Issue #62: Ein Vertrag auf vier Jahre ohne Ausnahme bleibt offen (`none`); mit drei Jahren minus einem
+    Monat unzulässig, mit fünf Jahren zulässig (beide Seiten der offenen Spanne). -/
+theorem vier_jahre_offen :
+    befristungZulaessig 48 none = none ∧ befristungZulaessig 35 none = some false ∧
+    befristungZulaessig 59 none = none ∧ befristungZulaessig 60 none = some true := by decide
 
 example : anzeigefrist .einvernehmlich = .tage 14 ∧ anzeigefrist .kuendigungDurchMieter = .tage 14 ∧
     anzeigefrist .uebrige = .monate 2 := by decide

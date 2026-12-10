@@ -16154,6 +16154,17 @@
       "kurz": "WGG",
       "gesetzesnummer": "10011509",
       "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216869",
+      "notiz": "nur Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    },
+    {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
       "nummer": "13",
       "dokumentnummer": "NOR40268883",
       "notiz": "Abs 1 und 4a, 4b zitiert, Abs 2 bis 3 nicht modelliert",
