@@ -24,6 +24,8 @@ Die Quoren des B-VG selbst (Art 31, Art 44 Abs 1, Art 42 Abs 4) stehen in `BVG/G
 
 ## Rechtsprechung
 
+Abgefragt (Issue #364, Stand 10. 12. 2026), Z 8 mit der Anwesenheit nach Abs 1: VfGH-Volltextsuche der OGD-API (Suchworte „Geschäftsordnungsgesetz“ mit „Zweidrittelmehrheit“, „Anwesenheit“, „Drittel“) ohne einschlägigen Treffer; Normen §§ 44, 49, 53, 57 GOG-NR im RIS nachgelesen. Keine Rechtsprechung und keine Materialien gefunden. Der Wortlaut legt die Antwort nahe (Auslegung, keine Entscheidung): Abs 1 verlangt die Anwesenheit von einem Drittel, „soweit im folgenden nicht anderes bestimmt ist“; Z 8 beginnt mit „Ferner bedarf es“ und nennt nur „eine[r] Mehrheit von zwei Dritteln der abgegebenen Stimmen“, keine Anwesenheit. Anders als bei Z 1, 1a, 2, 2a, 6, 7, 7a regelt Z 8 die Anwesenheit nicht abweichend; Abs 1 gilt daher für sie weiter (`zweidrittel_beschluss_anwesenheit`). Dieselbe Technik wendet das Modell auf Z 3 bis 5 an, die nur die Anwesenheit nennen und für die Mehrheit auf Abs 1 zurückfallen.
+
 Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §82" --gericht Vfgh` und `"GOG §82"` (jeweils 0 Treffer); zu § 33 GOG-NR (Untersuchungsausschüsse) siehe `GOGNR/Minderheitsrechte.lean`. Keine Rechtsprechung zu den Quoren des § 82; die Quoren des B-VG selbst prüft der VfGH im Rahmen von Art 140 B-VG (siehe `BVG/Gesetzgebung.lean`).
 
 ## Befunde
@@ -34,7 +36,7 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "GOG-NR §82" --gericht Vfgh` und `"G
 * **Ein Beschluss mit Verfassungsmehrheit erfüllt auch die übrigen Quoren der Ziffern 3, 4 und 5 (`verfassungsmehrheit_genuegt_fuer_anwesenheitsfaelle`).**
 * **Ausschuss (`ausschuss_beschlussfaehig_grenze`, `ausschuss_gleichheit_abgelehnt`):** In einem Ausschuss mit 9 Mitgliedern sind 5 Anwesende beschlussfähig, 4 nicht; bei 4 zu 4 Stimmen ist der Antrag abgelehnt. Wer Stimmenmehrheit „der anwesenden Mitglieder“ als mehr als die Hälfte der Anwesenden liest, kommt bei Abgabe aller Stimmen (kein Enthalten nach § 64 Abs 2) zum selben Ergebnis wie bei „mehr Ja als Nein“ (`lesarten_gleich_ohne_enthaltung`).
 
-**Annahmen und Lesarten:** (1) Die Zahl der Abgeordneten ist 183 (§ 1 Abs 1 NRWO 1992, `BVG.Verfassungsgesetz.mitglieder`). (2) Abgegebene Stimmen sind Ja plus Nein (§ 64 Abs 2: kein Enthalten); mindestens eine Ja-Stimme ist Modellannahme wie in `BVG/Gesetzgebung.lean`. (3) **Z 8 (Zweidrittelmehrheit der abgegebenen Stimmen für Absetzung und Vertagung)** nennt nur die Mehrheit; das Modell verlangt daneben die Anwesenheit von einem Drittel nach Abs 1 (Lesart, keine Rechtsprechung). (4) **Z 2a** (Informationsordnungsgesetz) hat dasselbe Quorum wie Z 2 und wird hier nicht eigens geführt. (5) In § 41 Abs 9 ist offen, ob „Stimmenmehrheit der anwesenden Ausschußmitglieder“ mehr Ja als Nein oder mehr als die Hälfte der Anwesenden meint; ohne Stimmenthaltung (§ 64 Abs 2 gilt sinngemäß) macht es keinen Unterschied (`lesarten_gleich_ohne_enthaltung`); das Modell nimmt „mehr Ja als Nein“ an.
+**Annahmen und Lesarten:** (1) Die Zahl der Abgeordneten ist 183 (§ 1 Abs 1 NRWO 1992, `BVG.Verfassungsgesetz.mitglieder`). (2) Abgegebene Stimmen sind Ja plus Nein (§ 64 Abs 2: kein Enthalten); mindestens eine Ja-Stimme ist Modellannahme wie in `BVG/Gesetzgebung.lean`. (3) **Z 8 (Zweidrittelmehrheit der abgegebenen Stimmen für Absetzung und Vertagung)** nennt nur die Mehrheit; das Modell verlangt daneben die Anwesenheit von einem Drittel nach Abs 1 (nach dem Wortlaut von Abs 1 „soweit im folgenden nicht anderes bestimmt ist“ und Z 8 „Ferner“; Auslegung des Wortlauts, keine Rechtsprechung; Issue #364). (4) **Z 2a** (Informationsordnungsgesetz) hat dasselbe Quorum wie Z 2 und wird hier nicht eigens geführt. (5) In § 41 Abs 9 ist offen, ob „Stimmenmehrheit der anwesenden Ausschußmitglieder“ mehr Ja als Nein oder mehr als die Hälfte der Anwesenden meint; ohne Stimmenthaltung (§ 64 Abs 2 gilt sinngemäß) macht es keinen Unterschied (`lesarten_gleich_ohne_enthaltung`); das Modell nimmt „mehr Ja als Nein“ an.
 
 ## Nicht modelliert
 
@@ -186,6 +188,13 @@ theorem jede_art_erreichbar :
     erfuellt .anklage 100 51 49 = true ∧ erfuellt .anklage 80 51 29 = false ∧
     erfuellt .bundesversammlung 120 80 40 = true ∧ erfuellt .bundesversammlung 90 60 30 = false ∧
     erfuellt .zweidrittelBeschluss 61 41 20 = true ∧ erfuellt .zweidrittelBeschluss 61 40 21 = false := by
+  decide
+
+/-- Z 8 regelt nur die Mehrheit; die Anwesenheit von einem Drittel nach Abs 1 gilt weiter: 60 Anwesende mit 60 zu 0 Stimmen
+    genügen nicht, 61 Anwesende mit 61 zu 0 schon; 61 Anwesende mit 40 zu 21 verfehlen die zwei Drittel. -/
+theorem zweidrittel_beschluss_anwesenheit :
+    erfuellt .zweidrittelBeschluss 60 60 0 = false ∧ erfuellt .zweidrittelBeschluss 61 61 0 = true ∧
+    erfuellt .zweidrittelBeschluss 61 40 21 = false := by
   decide
 
 /-! ## Anwesenheit nur bei Abstimmungen und Wahlen (§ 48 Abs 1) -/
