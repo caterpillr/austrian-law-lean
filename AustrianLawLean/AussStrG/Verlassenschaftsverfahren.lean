@@ -110,6 +110,29 @@ Abfrage `ris.py judikatur "AußStrG §153" --gericht Justiz` am 4. Dezember 2026
   des Modells noch ihr Gegenteil ausdrücklich entschieden; die frühere Fassung und die Erläuterungen von
   2003 sprechen eher dafür, dass die Eintragungsvoraussetzung auch für Aktiven bis 5 000 Euro gilt
   (**Vermutung**, nicht belegt). Das Modell behält die Lesart des Wortlauts und ist insoweit großzügiger.
+* **Issue 32, teilweise (Stand 9. 12. 2026): Entscheidungstexte nach 2017.** Volltextsuche der RIS-OGD-API
+  (Justiz, Entscheidungstexte, ab 1. 1. 2017; Suchworte „Abhandlung unterbleibt Liegenschaft“, „§ 153
+  AußStrG Abhandlung unterbleibt“, „Unterbleiben der Abhandlung“ (zu viele Treffer, nicht alle durchgesehen), „Eintragungen in die
+  öffentlichen Bücher“).
+  Keine Entscheidung nach 2017 hat eine Liegenschaft in einem Nachlass bis 5 000 Euro zum Gegenstand und
+  entscheidet die Klammerung; zwei Entscheidungen geben Abs 1 mit der Wertgrenze **nur beiläufig** wieder,
+  verschieden:
+  * **OGH 2 Ob 83/19y**, 29. 6. 2020 (`ECLI:AT:OGH0002:2021:E128506`, `JJT_20200629_OGH0002_0020OB00083_19Y0000_000`,
+    Ermächtigung nach Abs 2; Aktiven ein Bankguthaben von 2 011,65 Euro, keine Liegenschaft): „Gemäß § 153
+    Abs 1 AußStrG unterbleibt die Abhandlung unter anderem dann, wenn die Aktiven der Verlassenschaft
+    5.000 EUR nicht übersteigen, keine Eintragungen in die öffentlichen Bücher erforderlich sind und kein
+    Antrag auf Fortsetzung des Verlassenschaftsverfahrens gestellt wird.“ Das liest die Eintragungsvoraussetzung
+    als Bedingung auch der Wertgrenze (`abhandlungUnterbleibtStreng`), die Frage war aber nicht
+    entscheidungserheblich.
+  * **OGH 2 Ob 21/26s**, 26. 3. 2026 (`ECLI:AT:OGH0002:2026:0020OB00021.26S.0326.000`,
+    `JJT_20260326_OGH0002_0020OB00021_26S0000_000`, Fortsetzungsantrag eines Pflichtteilsverzichters): „Nach
+    § 153 Abs 1 AußStrG unterbleibt (unter anderem) für den Fall, dass die Aktiven der Verlassenschaft den
+    Wert von 5.000 EUR nicht übersteigen, die Abhandlung, wenn kein Antrag auf Fortsetzung des
+    Verlassenschaftsverfahrens gestellt wird.“ Das nennt für die Wertgrenze keine Eintragungsvoraussetzung
+    (so das Modell), auch hier ohne Entscheidung der Klammerung.
+  Beides sind Wiedergaben des Gesetzes, kein Rechtssatz und keine Auslegung; die Frage bleibt **offen**, das
+  Modell bleibt bei der Lesart des Wortlauts. `abhandlungUnterbleibtStreng` zeigt die Gegenlesart und den
+  Unterschied (`klammerung_unterschied`).
 
 ## Befunde
 
@@ -211,6 +234,13 @@ def wertgrenze : Nat := 500000
 def abhandlungUnterbleibt (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig fortsetzungsantrag : Bool) :
     Bool :=
   !fortsetzungsantrag && (decide (aktivenCent ≤ wertgrenze) || (vonGesetzesWegen && !eintragungNoetig))
+
+/-- Gegenlesart zu `abhandlungUnterbleibt` (Issue 32): Die Eintragungsvoraussetzung gilt für beide
+    Alternativen. Für die Wertgrenze war das bis 2016 der Wortlaut (Fassung BGBl. I Nr. 111/2003, damals
+    ohne die Alternative „von Gesetzes wegen“); so gibt auch OGH 2 Ob 83/19y Abs 1 beiläufig wieder. Nur zum Vergleich; das Modell folgt `abhandlungUnterbleibt`. -/
+def abhandlungUnterbleibtStreng (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig fortsetzungsantrag : Bool) :
+    Bool :=
+  !fortsetzungsantrag && !eintragungNoetig && (decide (aktivenCent ≤ wertgrenze) || vonGesetzesWegen)
 
 /-- § 153 Abs 2 AußStrG: Ermächtigung zur Übernahme auf Antrag, bei österreichischem Recht und
     bescheinigtem Anspruch. -/
@@ -399,6 +429,20 @@ theorem grenze_5000_euro :
     abhandlungUnterbleibt 500001 true true false = false ∧
     abhandlungUnterbleibt 100 false true true = false := by
   decide
+
+/-- Issue 32: Die strenge Lesart unterbleibt nie häufiger als das Modell; sie unterscheidet sich genau
+    bei nötiger Eintragung (etwa einer Liegenschaft) und Aktiven bis 5 000 Euro. Beide Seiten der Grenze
+    sind erreicht: mit Liegenschaft unterbleibt die Abhandlung nach dem Modell, nicht nach der
+    strengen Lesart; ohne Eintragung stimmen beide überein. -/
+theorem klammerung_unterschied :
+    (∀ a g e f, abhandlungUnterbleibtStreng a g e f = true → abhandlungUnterbleibt a g e f = true) ∧
+    abhandlungUnterbleibt 300000 false true false = true ∧
+    abhandlungUnterbleibtStreng 300000 false true false = false ∧
+    abhandlungUnterbleibt 300000 false false false = true ∧
+    abhandlungUnterbleibtStreng 300000 false false false = true := by
+  refine ⟨?_, by decide, by decide, by decide, by decide⟩
+  intro a g e f h
+  cases f <;> cases g <;> cases e <;> simp_all [abhandlungUnterbleibt, abhandlungUnterbleibtStreng]
 
 /-- § 154 Abs 1: Eine unbedingte Erbantrittserklärung schließt die Überlassung aus. Ebenso ein
     Insolvenzverfahren und ein Antrag auf Überlassung als erblos. -/
