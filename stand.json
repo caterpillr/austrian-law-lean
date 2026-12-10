@@ -18864,7 +18864,11 @@
       "dateien": [
         "AustrianLawLean/DMSG/Strafen.lean",
         "AustrianLawLean/Faelle/Denkmalbauernhaus.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40152005"
+      ],
+      "notiz": "Fassung bis 31. 8. 2024 (NOR40152005, § 37 Abs 2 Z 2 alt, Verfall) zum Vergleich zitiert (Issue #83)."
     },
     {
       "kurz": "InvFG 2011",
