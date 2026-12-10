@@ -30,6 +30,20 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 
 ## 2. Wie neue Arbeitspakete (Milestones) definiert werden
 
+**Was steht als Nächstes an? Nachsehen, in dieser Reihenfolge:**
+
+1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
+   oder sich überlappen; jedes PR wird reviewt, bevor es gepusht wird (Ablauf und Wünsche an Beitragende in
+   `CONTRIBUTING.md`).
+2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
+   Kommentare fremder Konten
+   (`gh api "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>"`).
+3. **Neue Gesetze und Änderungen:** Quelle A unten (`tools/ris.py stand`, `tools/ris.py aenderungen`);
+   Aktualisierungen gehen neuen Modulen vor.
+4. **Plan:** `PLAN.md`, Abschnitt „Nächste Sitzung“ und die offenen Arbeitspakete (nicht durchgestrichen),
+   dann Quelle B.
+5. **Offene Issues aus Reviews:** die eigenen Issues, gesammelt abarbeiten, wenn 1 bis 4 nichts ergeben.
+
 Arbeitspakete entstehen aus **zwei Quellen**, die vor jedem neuen Zyklus geprüft werden:
 
 ### Quelle A: Aktualisierungs- und Änderungs-Check (immer zuerst!)
