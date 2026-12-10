@@ -112,7 +112,15 @@ Rechtssatz gefunden).
   offen):** § 8 Abs 6 Satz 1 WMG sagt, der Mindeststandard nach Abs 2 Z 1 erhöhe sich „mit dem gleichen Prozentsatz wie der
   Ausgleichszulagenrichtsatz“; 2017 bis 2025 trifft das bis auf ein Promille zu, 2026 nicht (1,7 gegen 2,7 Prozent). Ob der
   Abzug nach Abs 2 Z 1 vorgeht oder die Verordnung 2026 dem Satz 1 widerspricht, ist nicht entschieden (keine Rechtsprechung
-  gelesen); das Modell stellt nur den Zahlenunterschied fest.
+  gelesen); das Modell stellt nur den Zahlenunterschied fest. **Issue #172, teilweise:** Der Wortlaut des Abs 2 Z 1 („100 vH des
+  Ausgleichszulagenrichtsatzes nach § 293 Abs. 1 lit. a sublit. bb ASVG abzüglich des Betrages für die Krankenversicherung“,
+  `LWI40017903`) legt den Mindeststandard selbst als Richtsatz abzüglich des Krankenversicherungsbetrags fest; 1 308,39 mal 0,94
+  ergibt die 1 229,89 Euro der Verordnung 2026. Die Materialien zur Novelle (Initiativantrag LG-1492616-2025, Eingang 10. 11. 2025,
+  Erläuterungen zu Art I Z 7, wien.gv.at/ma08/infodat/2025/lg-1492616-2025-lat.pdf) sprechen von dem Basiswert als „Netto-
+  Ausgleichszulagenrichtsatz“: „Z 1: 100% des Netto-Ausgleichszulagenrichtsatzes (AZ) stehen weiterhin volljährigen Personen ab
+  dem vollendeten 25. Lebensjahr, die alleine in einer Wohnung leben, zu.“ Das stützt, dass der Abzug Teil des Mindeststandards
+  ist, entscheidet aber nicht, ob Abs 6 Satz 1 eine Fortschreibung des Nettobetrags oder des Bruttorichtsatzes meint. Weder in
+  den Materialien noch im RIS (Lvwg, Abfrage „WMG §8“) ein Rechtssatz zu Abs 6 gefunden.
 * **Wohngemeinschaft 2025 auf 2026: nach der Lesart minus 29 Prozent (`wg_2026_unter_2025`, `wg_sinkt_nur_2026`):** Die Verordnungen
   2018 bis 2025 haben für die Wohngemeinschaft keine eigene Zeile (die Verordnung 2017 nennt sie in Abs 1 bei den
   Alleinstehenden).
