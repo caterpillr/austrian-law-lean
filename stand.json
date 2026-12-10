@@ -11402,10 +11402,14 @@
         "AustrianLawLean/WMG/Mindeststandards.lean",
         "AustrianLawLean/WMG/Zeitreihe.lean"
       ],
-      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018)",
+      "notiz": "Abs 2 nur teilweise zitiert (Z 1 bis 4 und 7); Abs 6 (Satz 1 Aufwertung wie Richtsatz, Satz 2 Kundmachung, Zusatz rückwirkend seit 1.2.2018); Abs 2 Z 1 lit a in allen Fassungen 1.2.2018 bis 31.12.2025 gleichlautend (Issue #173)",
       "historisch": [
         "LWI40004560",
         "LWI40012415",
+        "LWI40012854",
+        "LWI40013897",
+        "LWI40014774",
+        "LWI40016392",
         "LWI40016850"
       ]
     },
@@ -41049,13 +41053,14 @@
       "nummer": "7",
       "dokumentnummer": "LWI40017902",
       "historisch": [
+        "LWI40012414",
         "LWI40016849"
       ],
       "dateien": [
         "AustrianLawLean/WMG/Zeitreihe.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean"
       ],
-      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025"
+      "notiz": "Abs 2 Z 1 zitiert (Wohngemeinschaft); Fassung LWI40016849 (gilt vom 1.3.2024 bis 31.12.2025) für die Jahre 2024 und 2025; Fassung LWI40012414 (1.2.2018 bis 30.4.2020) für die Wohngemeinschaft ebenso (Issue #173)"
     },
     {
       "kurz": "SH-GG",
