@@ -43275,6 +43275,17 @@
       ]
     },
     {
+      "kurz": "PKG",
+      "gesetzesnummer": "10007055",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40243407",
+      "dateien": [
+        "AustrianLawLean/PKG/Ertrag.lean"
+      ],
+      "notiz": "nur Abs 2a zitiert (Eigenmittel für die Pensionsgarantie der Sicherheits-VRG, Issue #325)"
+    },
+    {
       "kurz": "BBezG",
       "gesetzesnummer": "10001475",
       "art": "§",
