@@ -4484,7 +4484,9 @@
       "dokumentnummer": "NOR40245727",
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
         "AustrianLawLean/Faelle/Planungsbuero.lean"
       ]
     },
@@ -4495,7 +4497,9 @@
       "nummer": "107",
       "dokumentnummer": "NOR40123098",
       "dateien": [
-        "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean"
+        "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
     {
@@ -7965,6 +7969,7 @@
       "dokumentnummer": "NOR12063019",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
         "AustrianLawLean/UIG/Zugang.lean",
@@ -7980,14 +7985,15 @@
       "dokumentnummer": "NOR40254631",
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/LDG/Ruhestand.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
-        "AustrianLawLean/UIG/Zugang.lean"
+        "AustrianLawLean/LDG/Ruhestand.lean",
+        "AustrianLawLean/UIG/Zugang.lean",
+        "AustrianLawLean/VersG/Anzeige.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -46005,6 +46011,333 @@
       "dateien": [
         "AustrianLawLean/StGB/Imstichlassen.lean"
       ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR12096997",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12096998",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12097000",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12097004",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12097030",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12097063",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12097064",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "96a",
+      "dokumentnummer": "NOR12097069",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR12097071",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR12097075",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "106",
+      "dokumentnummer": "NOR12097081",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR12097095",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR12097096",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR12097097",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR12112274",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40047754",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40062841",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40091855",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40123089",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40123091",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40123092",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40123095",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40123100",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40123101",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40123102",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40123103",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40143021",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40188837",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40229114",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40229115",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40264545",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean"
+      ]
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR40275623",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -55576,6 +55909,188 @@
       "dateien": [
         "AustrianLawLean/StGB/Imstichlassen.lean"
       ]
+    },
+    {
+      "norm": "ArbVG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/Fragen/Betriebsvereinbarung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/Fragen/Betriebsvereinbarung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/Fragen/Betriebsvereinbarung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/Fragen/Betriebsvereinbarung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §40",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §50",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §96",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/Fragen/Betriebsvereinbarung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §101",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §107",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §109",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Mitwirkung.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §117",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §120",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §121",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §122",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §105 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §105 Abs2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "ArbVG §105 Abs4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
+      ],
+      "gesichtet": []
     }
   ],
   "abdeckung": [
@@ -56146,6 +56661,305 @@
         "Art. 2": "offen",
         "Art. 3": "offen",
         "Art. 4": "offen"
+      }
+    },
+    {
+      "kurz": "ArbVG",
+      "gesetzesnummer": "10008329",
+      "dateien": [
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
+        "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/Mitwirkung.lean",
+        "AustrianLawLean/ArbVG/Wahlrecht.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Novellenhinweis",
+        "§ 1": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 2": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 3": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 4": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 5": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 6": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 7": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 8": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 9": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 10": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 11": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 12": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 13": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 14": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 15": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 16": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 17": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 18": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 19": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 20": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 21": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 22": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 23": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 24": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 25": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 26": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 27": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 28": "nicht modelliert: I. Teil Kollektive Rechtsgestaltung (Kollektivvertrag, Satzung, Mindestlohntarif, Lehrlingseinkommen); eigener Arbeitsbereich",
+        "§ 29": "modelliert: ganzer Wortlaut (Begriff: schriftliche Vereinbarung zwischen Betriebsinhaber und Betriebsrat in den von Gesetz oder Kollektivvertrag vorbehaltenen Angelegenheiten; Modul `ArbVG.Betriebsvereinbarung`)",
+        "§ 30": "modelliert: Abs 1 und 2 (Kundmachung im Betrieb, Auflage; Wirkungsbeginn und Kundmachung als Lesart gekennzeichnet)",
+        "§ 31": "modelliert: Abs 1 und 3 (Normwirkung für Arbeitsverhältnisse, Verhältnis zur Einzelvereinbarung); übrige Absätze nicht",
+        "§ 32": "modelliert: Abs 1 bis 3 (Kündigung: Frist, Termin, Schriftform; erzwingbare nicht kündbar; Nachwirkung als Rechtssatz-Lesart)",
+        "§ 33": "nicht modelliert: nur zitiert (Geltungsbereich der Betriebsverfassung; die Module setzen sie voraus)",
+        "§ 34": "nicht modelliert: Allgemeines der Betriebsverfassung (Betriebsbegriff, Gleichstellung, Rechte, Aufgaben, Grundsätze); Wertungs- und Programmsätze ohne feste Rechtsfolge",
+        "§ 35": "nicht modelliert: Allgemeines der Betriebsverfassung (Betriebsbegriff, Gleichstellung, Rechte, Aufgaben, Grundsätze); Wertungs- und Programmsätze ohne feste Rechtsfolge",
+        "§ 36": "modelliert: Abs 1 (Arbeitnehmerbegriff, als Wertung); übrige Absätze nicht",
+        "§ 37": "nicht modelliert: Allgemeines der Betriebsverfassung (Betriebsbegriff, Gleichstellung, Rechte, Aufgaben, Grundsätze); Wertungs- und Programmsätze ohne feste Rechtsfolge",
+        "§ 38": "nicht modelliert: Allgemeines der Betriebsverfassung (Betriebsbegriff, Gleichstellung, Rechte, Aufgaben, Grundsätze); Wertungs- und Programmsätze ohne feste Rechtsfolge",
+        "§ 39": "nicht modelliert: Allgemeines der Betriebsverfassung (Betriebsbegriff, Gleichstellung, Rechte, Aufgaben, Grundsätze); Wertungs- und Programmsätze ohne feste Rechtsfolge",
+        "§ 40": "modelliert: Abs 1 bis 3 (Betriebsrat ab fünf Arbeitnehmern, Gruppen, gemeinsamer Betriebsrat)",
+        "§ 41": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 42": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 43": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 44": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 45": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 46": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 47": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 48": "nicht modelliert: Belegschaftsorgane der Arbeitnehmerschaft, Versammlungen und Beschlussfassung (Verfahrensrecht der Organe)",
+        "§ 49": "modelliert: Abs 1 und 2 (Stimmberechtigung in der Betriebsversammlung; Beschluss über gemeinsamen Betriebsrat)",
+        "§ 50": "modelliert: Abs 1 und 2 (Zahl der Betriebsratsmitglieder, Staffel bis 1 000 und darüber)",
+        "§ 51": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 52": "modelliert: Abs 1 (aktives Wahlrecht, Alter, Arbeitnehmereigenschaft); Abs 2 und 3 nicht",
+        "§ 53": "modelliert: Abs 1, 3, 5 und 6 (passives Wahlrecht, Monatsregel bis zur Ausschreibung als Lesart, Ausschlüsse); Abs 2 und 4 nicht",
+        "§ 54": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 55": "modelliert: Teil (Abs 4: Wahlvorschlag und Unterschriften bis 100 Arbeitnehmer; ab 101 nicht)",
+        "§ 56": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 57": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 58": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 59": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 60": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 61": "modelliert: Abs 1 (Tätigkeitsdauer des Betriebsrates: fünf Jahre)",
+        "§ 62": "modelliert: Auswahl der Beendigungsgründe (Funktionsunfähigkeit als Indiz, nie als „nein“; RS0050976 auf Z 2 als Lesart angewandt); übrige Ziffern und Folgen nicht",
+        "§ 62a": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 62b": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 62c": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 63": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 64": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 65": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 66": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 67": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 68": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 69": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 70": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 71": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 72": "nicht modelliert: Betriebsrat, Wahlverfahren und Geschäftsführung (Durchführung der Wahl, Anfechtung, Konstituierung, Sitzungen); Verfahrensrecht",
+        "§ 73": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 74": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 75": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 76": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 77": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 78": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 79": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 80": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 81": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 82": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 83": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 84": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 85": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 86": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 87": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 88": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 88a": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 88b": "nicht modelliert: Betriebsratsfonds, Betriebsausschuss, Betriebsräteversammlung, Zentralbetriebsrat, Konzernvertretung (Organe und Verwaltung)",
+        "§ 89": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 90": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 91": "nicht modelliert: nur zitiert (allgemeine Information; Modul `ArbVG.Mitwirkung` behandelt die Beratung nach § 92)",
+        "§ 92": "modelliert: Abs 1 (Beratung: Abstand vierteljährlich oder auf Verlangen, Fristberechnung nach AVG)",
+        "§ 92a": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 92b": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 93": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 94": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 95": "nicht modelliert: Befugnisse der Arbeitnehmerschaft (Intervention, Arbeitsschutz, Frauenförderung, Wohlfahrtseinrichtungen); Wertungs- und Verfahrensrecht",
+        "§ 96": "modelliert: Abs 1 und 2 (zustimmungspflichtige Maßnahmen, Zustimmungsbedarf)",
+        "§ 96a": "modelliert: Abs 1 bis 3 (ersetzbare Zustimmung, Anwendbarkeit)",
+        "§ 97": "modelliert: Abs 3 (Anwendbarkeit des Abs 1 Z 4 und Z 7 nach Betriebsgröße); übrige Absätze nicht",
+        "§ 98": "nicht modelliert: nur zitiert (Überschrift der Mitwirkung in personellen Angelegenheiten; modelliert sind §§ 99, 101, 105 bis 107)",
+        "§ 99": "modelliert: Abs 3 und 4 (Beratung bei Einstellung, Pflichten); Abs 1 und 2 nicht",
+        "§ 100": "nicht modelliert: personelle Angelegenheiten (Leistungsentlohnung, Disziplinarmaßnahmen, Werkwohnungen, Beförderungen, einvernehmliche Lösungen)",
+        "§ 101": "modelliert: Satz 1 und 2 (verschlechternde dauernde Einreihung, Zustimmung, Rechtswirksamkeit; arbeitsvertragliche Zulässigkeit nicht)",
+        "§ 102": "nicht modelliert: personelle Angelegenheiten (Leistungsentlohnung, Disziplinarmaßnahmen, Werkwohnungen, Beförderungen, einvernehmliche Lösungen)",
+        "§ 103": "nicht modelliert: personelle Angelegenheiten (Leistungsentlohnung, Disziplinarmaßnahmen, Werkwohnungen, Beförderungen, einvernehmliche Lösungen)",
+        "§ 104": "nicht modelliert: personelle Angelegenheiten (Leistungsentlohnung, Disziplinarmaßnahmen, Werkwohnungen, Beförderungen, einvernehmliche Lösungen)",
+        "§ 104a": "nicht modelliert: personelle Angelegenheiten (Leistungsentlohnung, Disziplinarmaßnahmen, Werkwohnungen, Beförderungen, einvernehmliche Lösungen)",
+        "§ 105": "modelliert: Abs 1, Abs 2 Satz 2 und Abs 4 (Verständigung, Wochenfrist, Anfechtungsfristen; Beratung auf Verlangen, Verständigung vom Ausspruch als Pflicht, Klagsrücknahme nicht; Anfechtungsgründe Abs 3 in `ArbVG.Kuendigungsanfechtung`)",
+        "§ 106": "modelliert: Abs 1 (Entlassung: unverzügliche Verständigung, Beratung innerhalb von drei Arbeitstagen); übrige Absätze nicht",
+        "§ 107": "modelliert: Anfechtung durch den Arbeitnehmer (Kündigungs- und Entlassungsverfahren, Klagefrist)",
+        "§ 108": "modelliert: Abs 3 (Jahresabschluss: Übermittlung an Betriebsrat; Industrie und Bergbau ohne Zahl als Lesart); übrige Absätze nicht modelliert",
+        "§ 109": "modelliert: Abs 1 und 3 (Betriebsänderungen; Betriebsvereinbarung nach Abs 3 mit Z 1a als offen); übrige Absätze nicht",
+        "§ 110": "nicht modelliert: wirtschaftliche Angelegenheiten und Organzuständigkeit (Aufsichtsrat, Wirtschaftsführung, Kompetenzübertragung)",
+        "§ 111": "nicht modelliert: wirtschaftliche Angelegenheiten und Organzuständigkeit (Aufsichtsrat, Wirtschaftsführung, Kompetenzübertragung)",
+        "§ 112": "nicht modelliert: wirtschaftliche Angelegenheiten und Organzuständigkeit (Aufsichtsrat, Wirtschaftsführung, Kompetenzübertragung)",
+        "§ 113": "nicht modelliert: wirtschaftliche Angelegenheiten und Organzuständigkeit (Aufsichtsrat, Wirtschaftsführung, Kompetenzübertragung)",
+        "§ 114": "nicht modelliert: wirtschaftliche Angelegenheiten und Organzuständigkeit (Aufsichtsrat, Wirtschaftsführung, Kompetenzübertragung)",
+        "§ 115": "nicht modelliert: nur zitiert (Abs 3: Schutz des Betriebsrates; berührt über § 120 Abs 1 Satz 2)",
+        "§ 116": "nicht modelliert: Freizeitgewährung (Rechtsstellung der Mitglieder)",
+        "§ 117": "modelliert: Abs 1 und 2 (Freistellung: nur Untergrenze, Zählung in Schritten von dreitausend)",
+        "§ 118": "offen: Bildungsfreistellung und erweiterte Bildungsfreistellung (Rechtsstellung der Mitglieder; nächster Lauf)",
+        "§ 119": "offen: Bildungsfreistellung und erweiterte Bildungsfreistellung (Rechtsstellung der Mitglieder; nächster Lauf)",
+        "§ 120": "modelliert: Abs 1, 3 und 4 Z 1 (Schutz des Betriebsratsmitglieds, Ersatzmitglied, Zustimmung/Gericht)",
+        "§ 121": "modelliert: ganzer Wortlaut (Z 1 bis 3: Betriebseinschränkung, Arbeitsunfähigkeit, Pflichtverletzung als Voraussetzungen der gerichtlichen Zustimmung)",
+        "§ 122": "modelliert: Abs 1 bis 3 (Entlassungsschutz, Voraussetzungen der Entlassung)",
+        "§ 123": "modelliert: Abs 1 und 3 (Jugendvertretung: Errichtung ab fünf Jugendlichen, Zahl, sinngemäß § 40); übrige Absätze nicht",
+        "§ 124": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 125": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 126": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 127": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 128": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 129": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 130": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131a": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131b": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131c": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131d": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131e": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 131f": "offen: Jugendvertrauensrat und weitere Jugendvertretungsorgane (§ 123 nur teilweise)",
+        "§ 132": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 133": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 133a": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 134": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 134a": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 134b": "nicht modelliert: Vorschriften für einzelne Betriebsarten (Theater, Rundfunk, öffentlicher Personennahverkehr, Land- und Forstwirtschaft, Häuser)",
+        "§ 141": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 142": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 144": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 145": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 146": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 147": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 148": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 149": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 150": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 151": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 153": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 154": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 155": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 158": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 159": "nicht modelliert: Behörden und Verfahren (Einigungsamt, Schlichtungsstelle, Bundeseinigungsamt)",
+        "§ 160": "offen: Strafbestimmung (bis 2 180 Euro für Verstöße gegen die Betriebsverfassung)",
+        "§ 161": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 162": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 163": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 164": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 165": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 169": "modelliert: Fristenberechnung nach §§ 32 und 33 AVG, in den ArbVG-Modulen mit `AVG.Fristen` (Kalender als Eingabe); Postlauf nicht",
+        "§ 170": "nicht modelliert: Schluss- und Übergangsbestimmungen (Vorbehalt, Außerkrafttreten, Weitergelten, COVID-19)",
+        "§ 171": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 172": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 173": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 174": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 175": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 176": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 177": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 178": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 179": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 180": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 181": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 182": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 183": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 184": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 185": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 186": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 187": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 188": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 189": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 190": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 191": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 192": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 193": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 194": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 195": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 196": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 197": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 198": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 199": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 200": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 201": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 202": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 203": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 203a": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 204": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 205": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 206": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 207": "nicht modelliert: V. Teil Europäische Betriebsverfassung (Europäischer Betriebsrat, Unterrichtung und Anhörung; Unionsrecht)",
+        "§ 208": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 209": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 210": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 211": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 212": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 213": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 214": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 215": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 216": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 217": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 218": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 219": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 220": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 221": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 222": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 223": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 224": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 225": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 226": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 227": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 228": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 229": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 230": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 231": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 232": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 233": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 234": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 235": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 236": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 237": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 238": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 239": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 240": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 241": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 242": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 243": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 244": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 245": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 246": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 247": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 248": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 249": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 250": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 251": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 252": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 253": "nicht modelliert: VI. Teil Beteiligung der Arbeitnehmer in der Europäischen Gesellschaft (SE)",
+        "§ 254": "nicht modelliert: VII. Teil Beteiligung der Arbeitnehmer in der Europäischen Genossenschaft (SCE)",
+        "§ 255": "nicht modelliert: VII. Teil Beteiligung der Arbeitnehmer in der Europäischen Genossenschaft (SCE)",
+        "§ 256": "nicht modelliert: VII. Teil Beteiligung der Arbeitnehmer in der Europäischen Genossenschaft (SCE)",
+        "§ 257": "nicht modelliert: VII. Teil Beteiligung der Arbeitnehmer in der Europäischen Genossenschaft (SCE)",
+        "§ 258": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 259": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 260": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 261": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 262": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 263": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 264": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 265": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 266": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 267": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 268": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 269": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 270": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 271": "nicht modelliert: Mitbestimmung bei grenzüberschreitenden Umwandlungen, Verschmelzungen und Spaltungen von Kapitalgesellschaften",
+        "§ 272": "nicht modelliert: Wirksamkeitsbeginn und Vollziehung",
+        "Art. 1": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
+        "Art. 3": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
+        "Art. 4": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
+        "Art. 2": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
+        "Art. 79": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)"
       }
     }
   ]
