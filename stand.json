@@ -19964,6 +19964,17 @@
       ]
     },
     {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40167603",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 als Parallelnorm zitiert (Beginn der Aufbewahrungsfrist; Issue #326, Analogie)"
+    },
+    {
       "kurz": "VGG",
       "gesetzesnummer": "20011654",
       "art": "§",
@@ -23212,6 +23223,17 @@
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
       "notiz": "Aufwertungszahlen (Anmerkung 1)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR12093783",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -39539,6 +39561,17 @@
       "dateien": [
         "AustrianLawLean/EPG/Nichtigkeit.lean"
       ]
+    },
+    {
+      "kurz": "EPG",
+      "gesetzesnummer": "20006586",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40233249",
+      "dateien": [
+        "AustrianLawLean/PKG/Abfindung.lean"
+      ],
+      "notiz": "nur die Aufzählung in Abs 1 durchsucht (PKG nicht genannt; Issue #326)"
     },
     {
       "kurz": "EPG",
