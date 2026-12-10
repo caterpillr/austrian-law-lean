@@ -156,7 +156,18 @@ gelesen, die Entscheidung 10ObS156/98h im Volltext.
 * **Keine Rechtsprechung gefunden** zur Reihenfolge von Anpassung (§ 179 Abs 5) und Kappung (§ 178
   Abs 2): Gesucht wurden § 178 und § 179 (OGH und VwGH) wie oben. Das Modell kappt nach der Anpassung
   (`bemessung`); die andere Reihenfolge ist `bemessungKappungDavor`, der Unterschied
-  `kappung_reihenfolge`.
+  `kappung_reihenfolge`. Issue #97, teilweise: Weitere Volltextsuchen im OGH-Bestand (Justiz;
+  „Höchstbemessungsgrundlage Unfallversicherung Anpassungsfaktor“, „Versehrtenrente Höchstbeitragsgrundlage
+  aufgewertet Anpassungsfaktor“: je 0 Treffer; „Bemessungsgrundlage 179 Abs 5 ASVG“: ein Rechtssatz, der
+  nur eine Liste von Geschäftszahlen zeigt) fanden keine Entscheidung zur Reihenfolge. Zur Normgeschichte:
+  § 178 Abs 2 (Kalenderjahr vor dem Versicherungsfall, Sonderzahlungen bis zum 60fachen) und § 179 Abs 5
+  stehen schon in der Fassung vom 1. 6. 2003, fehlen aber in der vom 1. 6. 2002; beide kamen also mit
+  derselben Novelle (Materialien: ErläutRV 1183 BlgNR 21. GP, siehe oben), und die Reihenfolge stand nie ausdrücklich da. Ein
+  Wortlauthinweis, kein Beleg: § 179 Abs 5 vervielfacht „die nach den Abs. 1 bis 4 ermittelte
+  Bemessungsgrundlage“, nennt also § 178 Abs 2 nicht unter dem, was vervielfacht wird. § 178 Abs 2
+  begrenzt „die Bemessungsgrundlage“, ohne den Anpassungsschritt zu erwähnen. Parallelnormen mit
+  ausdrücklicher Reihenfolge wurden nicht gefunden (GSVG § 178 ist eine Ersatzregel, keine Bemessung;
+  BSVG und B-KUVG nicht im Einzelnen durchgesehen).
 
 ## Spannungen
 
