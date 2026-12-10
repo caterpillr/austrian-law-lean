@@ -19105,7 +19105,10 @@
         "AustrianLawLean/BWAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
-      "notiz": "Abs 1 und 2 zitiert (Z 2 lit b und c gekürzt)"
+      "notiz": "Abs 1 und 2 zitiert (Z 2 lit b und c gekürzt); Fassung ab 1. 6. 1962 (NOR40260297) zur Normgeschichte (Issue #89)",
+      "historisch": [
+        "NOR40260297"
+      ]
     },
     {
       "kurz": "BWAG",
@@ -19117,7 +19120,11 @@
         "AustrianLawLean/BWAG/Abgabe.lean",
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean"
       ],
-      "notiz": "nur Abs 2 zitiert"
+      "notiz": "nur Abs 2 zitiert; Fassungen ab 1. 6. 1962 (NOR40260303, 50.000 S) und ab 3. 8. 1973 (NOR12045743, 200.000 S) zur Normgeschichte (Issue #89)",
+      "historisch": [
+        "NOR40260303",
+        "NOR12045743"
+      ]
     },
     {
       "kurz": "BWAG",

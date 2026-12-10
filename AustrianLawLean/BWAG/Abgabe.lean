@@ -62,6 +62,25 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
   Erlass, bindet kein Gericht): „Der Steuersatz beträgt 1 Prozent des 14.600 Euro übersteigenden
   Einheitswertes.“ Die Finanzverwaltung rechnet also auch nach der Überschusslesart; eine gerichtliche
   Entscheidung ist das nicht (Issue 89, teilweise).
+* **Materialien und Normgeschichte (Issue #89, Stand 10. 12. 2026):** Die Fassung ab 1. 6. 1962
+  (NOR40260303) lautet in § 4 Abs 2 „1 v. H. des maßgebenden Einheitswertes, soweit dieser 50.000 S
+  übersteigt“, in § 3 Abs 2 Z 1 „bis einschließlich 50.000 S“ (NOR40260297); die Fassung vom 1. 1. 1990
+  (NOR12045743) nennt 200.000 S in beiden, die Euro-Fassung 14 600 Euro in beiden. Der Wortlaut „soweit
+  dieser … übersteigt“ blieb also bei allen Betragsumstellungen derselbe. Die Erläuternden Bemerkungen
+  des Initiativantrags 153/A IX. GP (gescanntes Original, parlament.gv.at,
+  gelesen am 10. 12. 2026), der § 4 Abs 2 in der Fassung 1962 so vorschlug, sagen: „Die Bodenwertabgabe soll
+  nach dem Entwurf für das Kalenderjahr 1962 und die folgenden Jahre einheitlich 1 vom Hundert des
+  maßgebenden Einheitswertes betragen, soweit dieser 50.000 S übersteigt. Der Freibetrag von 50.000 S
+  wird allen Abgabepflichtigen zugute kommen. Bei einem Einheitswert zum 1. Jänner 1962 von 100.000 S ist
+  daher die Bodenwertabgabe mit 1 vom Hundert von 50.000 S = 500 S zu berechnen.“ Das ist die
+  Überschusslesart des Modells (Freibetrag, nicht Schwelle). Es sind Materialien eines Initiativantrags
+  (kein Höchstgericht, keine Regierungsvorlage); die Beschlussfassung (Ausschussbericht) wurde nicht
+  gelesen. Zum Thema „soweit dieser … übersteigt“ als Freibetrag gibt es keine Entscheidung des
+  VwGH oder VfGH (VwGH 2029/63 zu 1962 betrifft nur § 3 Abs 2 Z 1 in der damaligen Fassung).
+  Abgefragt (Issue #89, Stand 10. 12. 2026): RIS Judikatur VfGH, Suchwort „Bodenwertabgabe“ (9 Treffer,
+  1932 bis 2026, VfGH B310/61 und B502/62 zu Befreiung lit b und c bzw. Kompetenz, nicht zur Berechnung);
+  Justiz 0 Treffer; VwGH „Bodenwertabgabe Einheitswert übersteigt“ nur VwGH 2029/63. Eine Suche beim BFG war
+  über die OGD-API nicht möglich (die Abfrage der Anwendung Bfg scheiterte am Schema); das BFG ist also ungeprüft.
 
 ## Befunde
 
@@ -74,7 +93,8 @@ zweieinhalbfachen Einheitswert, VwGH 808/63 und 178/63).
   Widerspruch, er stellt nur klar, dass unterhalb der Grenze nichts anfällt. Die andere Lesart (1 Prozent des
   **gesamten** Einheitswerts ab 14 600 Euro und einem Cent, dann wäre § 4 Abs 2 „soweit“ gleich „wenn“) ist
   als `betragGanz` mitgeführt; sie ist nie niedriger (`ueberschuss_nie_mehr`). Die Entscheidung UFS
-  RV/0049-K/09 (siehe oben, keine höchstgerichtliche) rechnet mit dem Überschuss.
+  RV/0049-K/09 (siehe oben, keine höchstgerichtliche) rechnet mit dem Überschuss, ebenso die
+  Materialien zur Fassung 1962 (siehe oben).
 * **Befreit, wo keine Grundsteuer anfällt (`ohne_grundsteuer_befreit`):** Wer keine Grundsteuer
   schuldet, schuldet auch keine Bodenwertabgabe (§ 3 Abs 1).
 * **Nur unbebaut (`bebaut_kein_gegenstand`):** Ein bebautes Grundstück ist kein Abgabegegenstand.
@@ -246,6 +266,22 @@ theorem bebauung_hebt_auf (e s a : Bool) :
   cases e <;> cases s <;> cases a <;> simp [aufzuhebendeJahre]
 
 /-! ## Beispiele (Nicht-Leerheit) -/
+
+/-- Issue #89: Die Grenze in beiden Lesarten bei 14 599, 14 600, 14 601 und 20 000 Euro Einheitswert.
+    Die Befreiung nach § 3 Abs 2 Z 1 greift bis einschließlich 14 600 Euro; ab 14 601 Euro rechnet das Modell
+    (Überschuss) 1 Cent, die Gegenlesart (ganzer Einheitswert) 146,01 Euro; bei 20 000 Euro 54 Euro gegenüber
+    200 Euro. Oberhalb der Grenze trennt die Lesarten immer derselbe Betrag, 146 Euro (1 Prozent von 14 600 Euro);
+    an der Grenze springt die Gegenlesart von 0 auf 146,01 Euro, das Modell von 0 auf 1 Cent. -/
+theorem grenze_beide_lesarten :
+    let g : Grundstueck := { unbebaut := true, einheitswertCent := 0 }
+    beurteile { g with einheitswertCent := 1459900 } = .entfaellt .untereGrenze ∧
+    beurteile { g with einheitswertCent := 1460000 } = .entfaellt .untereGrenze ∧
+    beurteile { g with einheitswertCent := 1460100 } = .abgabe 1 ∧
+    beurteile { g with einheitswertCent := 2000000 } = .abgabe 5400 ∧
+    betragNurUeberschuss 1460100 = 1 ∧ betragGanz 1460100 = 14601 ∧
+    betragNurUeberschuss 2000000 = 5400 ∧ betragGanz 2000000 = 20000 ∧
+    betragNurUeberschuss 1460000 = 0 ∧ betragGanz 1460000 = 14600 := by
+  decide
 
 /-- Ein Baugrundstück, unbebaut, Einheitswert 40 000 Euro, keine Befreiung: 254 Euro im Jahr (1 Prozent
     von 25 400 Euro). Bei 14 600 Euro (genau die Grenze) nichts, bei 14 601 Euro 1 Cent (1 Prozent von einem
