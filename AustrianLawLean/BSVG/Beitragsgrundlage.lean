@@ -95,8 +95,19 @@ reiner Innengesellschafter ist (dh ein Gesellschafter dieser bloßen Innengesell
 Namen im Rahmen der Betriebsführung Geschäfte abschließt), und er daher aus der Betriebsführung im Außenverhältnis
 nicht berechtigt und verpflichtet wird, ist eine Betriebsführung auf seine Rechnung und Gefahr iSd § 2 Abs 1 Z 1 BSVG zu
 verneinen.“ Das Modell nimmt die Zuteilung des Einheitswertes (Anteil, Ehegatten) als Eingabe (`ewAnteil`); die Frage
-der Betriebsführung und die Gesellschaft bürgerlichen Rechts (lit. h) sind nicht modelliert. Zu den Hundertsätzen und
-zur Option wurde keine Entscheidung gelesen.
+der Betriebsführung und die Gesellschaft bürgerlichen Rechts (lit. h) sind nicht modelliert.
+
+Abfrage `ris.py judikatur "BSVG §23" --gericht Vwgh --suchworte "Versicherungswert"` (11. Dezember 2026, 9 Treffer,
+Liste gesehen; Suchworte „Versicherungswert Hundertsatz“: 0 Treffer) und `"BSVG §30"` mit Suchwort
+„Beitragsgrundlagenoption“ (1 Treffer, gelesen): VwGH 26. 2. 2014, Ro 2014/08/0036 (ECLI:AT:VWGH:2014:RO2014080036.J01),
+Rechtssatz, wörtlich: „Es ist das Wesen der Mindestbeitragsgrundlage nach § 23 Abs. 10 BSVG (der gemäß § 30 Abs. 1 BSVG
+auch bei der Ermittlung der Beiträge zur Unfallversicherung anzuwenden ist), dass sie gerade dann heranzuziehen ist,
+wenn sich aus dem Versicherungswert (bzw. - insbesondere im Fall einer Beitragsgrundlagenoption nach § 23 Abs. 1a BSVG -
+den Einkünften) eine niedrigere Beitragsgrundlage ergeben würde.“ Das trägt `bgl` (Maximum aus Mindestgrundlage und
+Versicherungswert) und die Sätze `mindest_genau` und `uv_mindest_genau` (Anwendung: die Einheitswerte, bei denen der
+Versicherungswert 2026 unter der Mindestgrundlage liegt). Welche Mindestgrundlage bei Option für die Unfallversicherung
+gilt (`BSVG.Beitrag`, Annahme 4), sagt der Rechtssatz nicht. Zur Rechnung der Stufen des Hundertsatzes (Annahme 2)
+wurde keine Entscheidung gefunden.
 
 ## Spannungen
 
@@ -105,10 +116,21 @@ ausgewiesen.
 
 ## Befunde
 
-* **Der Versicherungswert wächst stufenweise mit dem Einheitswert, die Grenzabgabe sinkt (`vw_5000`, `vw_monoton`):**
+* **Der Versicherungswert wächst stufenweise mit dem Einheitswert (`vw_5000`, `vw_monoton`):**
   Mit den Hundertsätzen 2026 ergibt ein Einheitswert von 5 000 Euro einen monatlichen Versicherungswert von 1 331,65
   Euro, 10 000 Euro: 2 739,13 Euro (`vw_10000`), 40 000 Euro: 6 004,83 Euro. Er steigt nie, wenn der Einheitswert sinkt
-  (`vw_monoton`).
+  (`vw_monoton`); dasselbe gilt für die Beitragsgrundlage mit Mindest- und Höchstgrenze (`bgl_monoton`).
+* **Die Grenzbelastung steigt zuerst und fällt dann (`grenzbetrag_2026`, `grenzbetrag_hoechst_in_stufe2`):** Für jeden
+  Einheitswert (Lesart der Stufen, Annahme 2): Weitere 100 Euro Einheitswert erhöhen den monatlichen Versicherungswert
+  2026 bis 5 000 Euro um 26,63 bis 26,64 Euro, zwischen 5 000 und 8 700 Euro um 29,59 bis 29,60 Euro und darüber Stufe
+  für Stufe weniger, ab 43 600 Euro um 4,25 bis 4,26 Euro. Der zweite Bereich ist der steilste, weil der Hundertsatz der
+  Z 2 für 5 100 bis 8 700 Euro (14,82346, für 2026 29,59227) über dem der Z 1 (13,34110, für 2026 26,63301) liegt. Für
+  beliebige Hundertsätze ist der Grenzbetrag der Hundertsatz der Stufe mal 100 Euro, auf Cent abgerundet oder einen Cent
+  mehr (`grenzbetrag_satz`, über `summe_schritt`).
+* **Die Grenzen genau, für jeden Einheitswert (`mindest_genau`, `uv_mindest_genau`, `hoechst_genau`):** 2026 gilt in der
+  Kranken- und Pensionsversicherung die Mindestbeitragsgrundlage genau bei einem Einheitswert unter 2 100 Euro, in der
+  Unfallversicherung (und bei Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung) genau unter
+  4 100 Euro; die Höchstbeitragsgrundlage genau ab 87 900 Euro. Beide Seiten jeder Grenze sind bewiesen.
 * **Unter einem Einheitswert von 2 100 Euro gilt die Mindestbeitragsgrundlage (`bgl_ew2000`, `bgl_ew2100`):** 2 000
   Euro Einheitswert ergeben 532,66 Euro, also die Mindestbeitragsgrundlage von 551,10 Euro in der Kranken- und
   Pensionsversicherung; 2 100 Euro ergeben 559,29 Euro.
@@ -373,5 +395,200 @@ theorem hundertsaetze2027_az1000 : hundertsaetze2027 1000 = hundertsaetze2026 :=
     Hundertsatz 2027 27,96466 (26,63301 mal 1,05). -/
 example : (hundertsaetze2027 1050).s1 = 2796466 := by
   decide
+
+/-! ## Sprungstellen und Grenzbetrag für jeden Einheitswert (2026)
+
+Die Sätze oben rechnen einzelne Einheitswerte. Die folgenden gelten für jeden Einheitswert: wo die Mindest- und die
+Höchstbeitragsgrundlage genau greifen und um wie viel der Versicherungswert je weitere 100 Euro Einheitswert steigt. -/
+
+/-- Die Summe des § 23 Abs 2 vor der Rundung auf Cent, in Hunderttausendsteln Cent (`vwRoh` ohne die Rundung). -/
+def vwSumme (hs : Hundertsaetze) (e : Nat) : Nat :=
+  min e 5000 * hs.s1 + (min e 8700 - 5000) * hs.s2 + (min e 10900 - 8700) * hs.s3 +
+    (min e 14500 - 10900) * hs.s4 + (min e 21800 - 14500) * hs.s5 + (min e 29000 - 21800) * hs.s6 +
+    (min e 36300 - 29000) * hs.s7 + (min e 43600 - 36300) * hs.s8 + (e - 43600) * hs.s9
+
+/-- Ausgewiesen (entfaltet nur die Definition): `vwRoh` ist `vwSumme`, kaufmännisch auf Cent gerundet. -/
+theorem vwRoh_summe (hs : Hundertsaetze) (e : Nat) : vwRoh hs e = (vwSumme hs e + 50000) / 100000 := rfl
+
+/-- Der Hundertsatz der Stufe, in der der Schritt von `x` auf `x + 100` Euro Einheitswert liegt (§ 23 Abs 2 Z 1
+    und Z 2: „für je weitere 100 € Einheitswert bei Einheitswerten von 5 100 € bis 8 700 €“ usw.; für `x` unter
+    5 000 Euro der Satz der Z 1, Lesart der Stufen wie Annahme 2). -/
+def satzBei (hs : Hundertsaetze) (x : Nat) : Nat :=
+  if x < 5000 then hs.s1 else if x < 8700 then hs.s2 else if x < 10900 then hs.s3 else
+  if x < 14500 then hs.s4 else if x < 21800 then hs.s5 else if x < 29000 then hs.s6 else
+  if x < 36300 then hs.s7 else if x < 43600 then hs.s8 else hs.s9
+
+set_option linter.unusedSimpArgs false in
+/-- Für beliebige Hundertsätze und jeden auf volle hundert Euro abgerundeten Einheitswert `x`: Weitere 100 Euro
+    Einheitswert erhöhen die ungerundete Summe um genau 100 mal den Hundertsatz der Stufe (Lesart der Stufen). -/
+theorem summe_schritt (hs : Hundertsaetze) (x : Nat) (h : x % 100 = 0) :
+    vwSumme hs (x + 100) = vwSumme hs x + 100 * satzBei hs x := by
+  unfold satzBei
+  repeat' split
+  all_goals
+    simp (disch := omega) only [vwSumme, Nat.min_eq_left, Nat.min_eq_right, Nat.sub_eq_zero_of_le,
+      Nat.sub_add_comm, Nat.add_mul, Nat.zero_mul]
+    omega
+
+/-- Der Grenzbetrag: um so viele Cent steigt der monatliche Versicherungswert, wenn der Einheitswert `ew` um
+    100 Euro steigt. -/
+def grenzbetrag (hs : Hundertsaetze) (ew : Nat) : Nat :=
+  versicherungswert hs (ew + 100) - versicherungswert hs ew
+
+/-- Für beliebige Hundertsätze und jeden Einheitswert: Der Grenzbetrag ist der Hundertsatz der Stufe des
+    abgerundeten Einheitswertes mal 100 Euro, in Cent abgerundet, oder einen Cent mehr (die Rundung auf Cent nach
+    § 23 Abs 2 Satz 3 wirkt je Versicherungswert, nicht je Stufe). -/
+theorem grenzbetrag_satz (hs : Hundertsaetze) (ew : Nat) :
+    satzBei hs (abrunden100 ew) / 1000 ≤ grenzbetrag hs ew ∧
+    grenzbetrag hs ew ≤ satzBei hs (abrunden100 ew) / 1000 + 1 := by
+  have h1 : abrunden100 (ew + 100) = abrunden100 ew + 100 := by simp only [abrunden100]; omega
+  have h2 : abrunden100 ew % 100 = 0 := by simp only [abrunden100]; omega
+  simp only [grenzbetrag, versicherungswert, h1, vwRoh_summe, summe_schritt hs _ h2]
+  generalize vwSumme hs (abrunden100 ew) = S
+  generalize satzBei hs (abrunden100 ew) = r
+  omega
+
+/-- Ausgewiesen (entfaltet nur die Definition): die Hundertsätze 2026 in `satzBei` eingesetzt. -/
+theorem satzBei_2026 (x : Nat) :
+    satzBei hundertsaetze2026 x =
+      if x < 5000 then 2663301 else if x < 8700 then 2959227 else if x < 10900 then 2404369 else
+      if x < 14500 then 1664569 else if x < 21800 then 1350148 else if x < 29000 then 998743 else
+      if x < 36300 then 739809 else if x < 43600 then 554858 else 425390 := rfl
+
+/-- Befund: Der Grenzbetrag 2026 je Stufe, für jeden Einheitswert. Weitere 100 Euro Einheitswert erhöhen die
+    monatliche Beitragsgrundlage vor Mindest- und Höchstgrenze um 26,63 bis 26,64 Euro (bis 5 000 Euro), 29,59 bis
+    29,60 Euro (5 000 bis 8 700 Euro), 24,04 bis 24,05 Euro (bis 10 900), 16,64 bis 16,65 Euro (bis 14 500), 13,50 bis
+    13,51 Euro (bis 21 800), 9,98 bis 9,99 Euro (bis 29 000), 7,39 bis 7,40 Euro (bis 36 300), 5,54 bis 5,55 Euro (bis
+    43 600) und 4,25 bis 4,26 Euro darüber. Die Grenzen der Stufen beziehen sich auf den Einheitswert vor dem Schritt
+    (abgerundet auf volle hundert Euro). -/
+theorem grenzbetrag_2026 (ew : Nat) :
+    let g := grenzbetrag hundertsaetze2026 ew
+    (ew < 5000 → 2663 ≤ g ∧ g ≤ 2664) ∧
+    (5000 ≤ ew → ew < 8700 → 2959 ≤ g ∧ g ≤ 2960) ∧
+    (8700 ≤ ew → ew < 10900 → 2404 ≤ g ∧ g ≤ 2405) ∧
+    (10900 ≤ ew → ew < 14500 → 1664 ≤ g ∧ g ≤ 1665) ∧
+    (14500 ≤ ew → ew < 21800 → 1350 ≤ g ∧ g ≤ 1351) ∧
+    (21800 ≤ ew → ew < 29000 → 998 ≤ g ∧ g ≤ 999) ∧
+    (29000 ≤ ew → ew < 36300 → 739 ≤ g ∧ g ≤ 740) ∧
+    (36300 ≤ ew → ew < 43600 → 554 ≤ g ∧ g ≤ 555) ∧
+    (43600 ≤ ew → 425 ≤ g ∧ g ≤ 426) := by
+  intro g
+  have hg := grenzbetrag_satz hundertsaetze2026 ew
+  have ha : abrunden100 ew ≤ ew ∧ ew < abrunden100 ew + 100 := by simp only [abrunden100]; omega
+  have hm : abrunden100 ew % 100 = 0 := by simp only [abrunden100]; omega
+  generalize abrunden100 ew = x at hg ha hm
+  rw [satzBei_2026] at hg
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> split at hg <;> (try split at hg) <;>
+    (try split at hg) <;> (try split at hg) <;> (try split at hg) <;> (try split at hg) <;>
+    (try split at hg) <;> (try split at hg) <;> omega
+
+/-- Befund: Die Grenzbelastung steigt zuerst und fällt dann. Der zweite Bereich (Einheitswert 5 000 bis 8 700 Euro) hat
+    den höchsten Grenzbetrag: Kein Schritt von 100 Euro erhöht den Versicherungswert 2026 um mehr als 29,60 Euro, unter
+    5 000 Euro um höchstens 26,64 Euro, ab 8 700 Euro um höchstens 24,05 Euro. -/
+theorem grenzbetrag_hoechst_in_stufe2 (ew : Nat) :
+    grenzbetrag hundertsaetze2026 ew ≤ 2960 ∧
+    (ew < 5000 → grenzbetrag hundertsaetze2026 ew ≤ 2664) ∧
+    (8700 ≤ ew → grenzbetrag hundertsaetze2026 ew ≤ 2405) := by
+  have h := grenzbetrag_2026 ew
+  simp only at h
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
+  refine ⟨?_, ?_, ?_⟩
+  · by_cases a : ew < 5000; · exact Nat.le_trans (h1 a).2 (by decide)
+    by_cases b : ew < 8700; · exact (h2 (by omega) b).2
+    by_cases c : ew < 10900; · exact Nat.le_trans (h3 (by omega) c).2 (by decide)
+    by_cases d : ew < 14500; · exact Nat.le_trans (h4 (by omega) d).2 (by decide)
+    by_cases e : ew < 21800; · exact Nat.le_trans (h5 (by omega) e).2 (by decide)
+    by_cases f : ew < 29000; · exact Nat.le_trans (h6 (by omega) f).2 (by decide)
+    by_cases g : ew < 36300; · exact Nat.le_trans (h7 (by omega) g).2 (by decide)
+    by_cases i : ew < 43600; · exact Nat.le_trans (h8 (by omega) i).2 (by decide)
+    exact Nat.le_trans (h9 (by omega)).2 (by decide)
+  · intro a; exact (h1 a).2
+  · intro a
+    by_cases c : ew < 10900; · exact (h3 a c).2
+    by_cases d : ew < 14500; · exact Nat.le_trans (h4 (by omega) d).2 (by decide)
+    by_cases e : ew < 21800; · exact Nat.le_trans (h5 (by omega) e).2 (by decide)
+    by_cases f : ew < 29000; · exact Nat.le_trans (h6 (by omega) f).2 (by decide)
+    by_cases g : ew < 36300; · exact Nat.le_trans (h7 (by omega) g).2 (by decide)
+    by_cases i : ew < 43600; · exact Nat.le_trans (h8 (by omega) i).2 (by decide)
+    exact Nat.le_trans (h9 (by omega)).2 (by decide)
+
+/-- Beispiel (Nicht-Leerheit, beide Enden der Stufe 2): Von 5 000 auf 5 100 Euro Einheitswert steigt der
+    Versicherungswert 2026 um 29,59 Euro, von 4 900 auf 5 000 Euro um 26,63 Euro, von 8 700 auf 8 800 Euro um
+    24,05 Euro. -/
+example :
+    grenzbetrag hundertsaetze2026 5000 = 2959 ∧ grenzbetrag hundertsaetze2026 4900 = 2663 ∧
+    grenzbetrag hundertsaetze2026 8700 = 2405 := by
+  decide
+
+/-- Die Beitragsgrundlage eines Betriebsführers steigt nie, wenn der Einheitswert sinkt (für beliebige
+    Hundertsätze, Mindest- und Höchstgrundlage). -/
+theorem bgl_monoton (hs : Hundertsaetze) (mind hoechst a b : Nat) (h : a ≤ b) :
+    bgl hs a mind hoechst ≤ bgl hs b mind hoechst := by
+  have := vw_monoton hs a b h
+  simp only [bgl]
+  omega
+
+/-- Befund (für jeden Einheitswert, beide Seiten der Grenze): 2026 gilt in der Kranken- und Pensionsversicherung die
+    Mindestbeitragsgrundlage (551,10 Euro) genau bei einem Einheitswert unter 2 100 Euro; ab 2 100 Euro liegt die
+    Beitragsgrundlage darüber. Anwendung von VwGH Ro 2014/08/0036 (siehe Kopf): Die Mindestbeitragsgrundlage greift
+    gerade dann, wenn der Versicherungswert niedriger wäre. -/
+theorem mindest_genau (ew : Nat) :
+    (ew < 2100 → bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 = mindestKvPv2026) ∧
+    (2100 ≤ ew → mindestKvPv2026 < bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026) := by
+  have a : versicherungswert hundertsaetze2026 2099 = 53266 := by decide
+  have b : versicherungswert hundertsaetze2026 2100 = 55929 := by decide
+  have m : mindestKvPv2026 = 55110 := by decide
+  have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
+  constructor
+  · intro h
+    have := vw_monoton hundertsaetze2026 ew 2099 (by omega)
+    simp only [bgl, m, hb]; omega
+  · intro h
+    have := vw_monoton hundertsaetze2026 2100 ew h
+    simp only [bgl, m, hb]; omega
+
+/-- Befund (für jeden Einheitswert, beide Seiten der Grenze): In der Unfallversicherung (Mindestgrundlage
+    1 091,21 Euro, sublit ab) und bei der Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung
+    (ebenfalls 1 091,21 Euro, sublit ba mit Abs 4a Z 2 lit a) greift die Mindestgrundlage 2026 genau bei einem
+    Einheitswert unter 4 100 Euro, fast doppelt so weit hinauf wie in der Kranken- und Pensionsversicherung ohne
+    Option (2 100 Euro, `mindest_genau`). -/
+theorem uv_mindest_genau (ew : Nat) :
+    (ew < 4100 → bgl hundertsaetze2026 ew mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 = mindestUv2026 ∧
+      bglOptionVorlaeufig hundertsaetze2026 ew mindestOptionPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 none =
+        mindestOptionPv2026) ∧
+    (4100 ≤ ew → mindestUv2026 < bgl hundertsaetze2026 ew mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 ∧
+      mindestOptionPv2026 <
+        bglOptionVorlaeufig hundertsaetze2026 ew mindestOptionPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 none) := by
+  have a : versicherungswert hundertsaetze2026 4099 = 106532 := by decide
+  have b : versicherungswert hundertsaetze2026 4100 = 109195 := by decide
+  have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
+  constructor
+  · intro h
+    have := vw_monoton hundertsaetze2026 ew 4099 (by omega)
+    simp only [bglOptionVorlaeufig, bgl, mindestUv2026, mindestOptionPv2026, hb]; omega
+  · intro h
+    have := vw_monoton hundertsaetze2026 4100 ew h
+    simp only [bglOptionVorlaeufig, bgl, mindestUv2026, mindestOptionPv2026, hb]; omega
+
+/-- Befund (für jeden Einheitswert, beide Seiten der Grenze): Die Höchstbeitragsgrundlage 2026 (8 085 Euro) ist genau
+    ab einem Einheitswert von 87 900 Euro erreicht; darunter liegt die Beitragsgrundlage unter ihr. -/
+theorem hoechst_genau (ew : Nat) :
+    (ew < 87900 →
+      bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 <
+        GSVG.Beitragsgrundlage.hbgMonat2026) ∧
+    (87900 ≤ ew →
+      bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 =
+        GSVG.Beitragsgrundlage.hbgMonat2026) := by
+  have a : versicherungswert hundertsaetze2026 87899 = 808480 := by decide
+  have b : versicherungswert hundertsaetze2026 87900 = 808906 := by decide
+  have m : mindestKvPv2026 = 55110 := by decide
+  have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
+  constructor
+  · intro h
+    have := vw_monoton hundertsaetze2026 ew 87899 (by omega)
+    simp only [bgl, m, hb]; omega
+  · intro h
+    have := vw_monoton hundertsaetze2026 87900 ew h
+    simp only [bgl, m, hb]; omega
 
 end AustrianLawLean.BSVG.Beitragsgrundlage
