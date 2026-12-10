@@ -108,6 +108,23 @@ Modell der erste Tag nach der Rückkehr, der kein Samstag, Sonntag oder freier T
 § 17 Abs 3 Satz 4 sagt nur, die Zustellung werde am Tag nach der Rückkehr wirksam, „innerhalb der
 Abholfrist“, an dem das Dokument behoben werden könnte; fällt dieser Tag nach dem Ende der Abholfrist,
 lässt das Modell nicht zustellen (Anwendung).
+Issue #7, teilweise (Stand 9. 12. 2026): Ob ein Feiertag, Samstag oder Sonntag am Ende der zweiwöchigen
+Abholfrist diese hinausschiebt, ist offen. Gelesen (RIS): (a) Der Wortlaut des § 17 Abs 3 ZustG
+(dem Inhalt nach gleich seit BGBl. Nr. 200/1982, Fassung RIS NOR12060678 bis 31. 12. 2007, dort
+„Sendung“ statt „Dokument“) und das ganze
+ZustG enthalten keine Regel zum Fristende an Samstag, Sonntag oder Feiertag; ein Verweis auf § 33 AVG
+steht nicht darin.
+(b) VwGH 28. 11. 1996, 96/11/0143 (RIS JWR_1996110143_19961128X02): Für die Zustellung nach § 17 Abs 3
+vierter Satz „kommt es nicht darauf an, ob die Sendung nach Ende der Abholfrist noch abholbar ist, sondern
+nur darauf, wann die Abholfrist, welche sich nach dem Beginn der Abholbarkeit der Sendung richtet und
+welche in der Hinterlegungsanzeige aufzuscheinen hat […], endet“; das Ende zählt also, die Entscheidung
+sagt aber nichts zu Wochenende oder Feiertag. (c) VwGH Ra 2021/02/0091 (15. 6. 2021, RS
+JWR_2021020091_20210615L02) und Ro 2019/03/0027 (1. 9. 2021) behandeln ein Wochenende nur innerhalb der Abholfrist
+(Rechtzeitigkeit), nicht an ihrem Ende. (d) Die Volltextabfragen der OGD-API (VwGH, VfGH, OGH:
+„Abholfrist“ mit „Feiertag“, „Sonntag“, „Samstag“, „nächsten Werktag“, „Ende der Abholfrist“) fanden
+keine Entscheidung, die § 33 Abs 2 AVG auf die Abholfrist anwendet; die Verwaltungsgerichte (BVwG, LVwG)
+zitieren § 33 AVG nur für Rechtsmittelfristen. Die Materialien zur Fassung von 1982 (RV 162 BlgNR XV. GP)
+wurden hier nicht gelesen (nicht abrufbar). Das Modell bleibt bei der Lesart ohne Verschiebung.
 
 ## Nicht modelliert
 
@@ -154,7 +171,9 @@ structure Hinterlegung where
     wegen eines Feiertags nach § 33 Abs 2 AVG hinausgeschoben wird (bei Hinterlegung am Freitag
     18. Dezember 2026: Freitag 1. Jänner 2027, Montag 4. Jänner), ist nicht entschieden; eine
     Rechtsprechungsstelle dazu fand die Abfrage `ris.py judikatur "ZustG §17" --gericht Vwgh` nicht. Das
-    Modell verschiebt nicht (offen). Das Ende dient nur als Obergrenze für den Tag nach einer Rückkehr. -/
+    Modell verschiebt nicht (offen, Issue #7, teilweise: siehe Kopf, Annahme (3)). Das Ende dient nur
+    als Obergrenze für den Tag nach einer Rückkehr; wer die Verschiebung annimmt, setzt `abholfristTage`
+    entsprechend höher (`abholfrist_ende_lesarten`). -/
 def Hinterlegung.abholfristEnde (h : Hinterlegung) : Tag := h.beginn + h.abholfristTage - 1
 
 /-- § 17 Abs 3 ZustG: Tag, an dem die Zustellung durch Hinterlegung wirksam wird. Ohne ordnungsgemäße
@@ -214,6 +233,27 @@ theorem abwesenheit_beispiele :
       = .nichtZugestellt ∧
     zustellungHinterlegung kalender2026 { beginn := b, verstaendigungOk := false }
       = .nichtZugestellt := by
+  decide
+
+set_option maxRecDepth 20000 in
+/-- Issue #7, Lesarten: Hinterlegung am Freitag 18. Dezember 2026. Ohne Verschiebung (14 Tage) endet die
+    Abholfrist am Donnerstag 31. Dezember; mit Verschiebung nach § 33 Abs 2 AVG (Freitag 1. Jänner Feiertag,
+    Wochenende) am Montag 4. Jänner 2027, also 18 Tage in der Zählung des Modells. Rückkehr am Mittwoch
+    30. Dezember: in beiden Lesarten zugestellt am Donnerstag 31. Dezember. Rückkehr am Donnerstag
+    31. Dezember: erster behebbarer Tag ist der Montag 4. Jänner; das ist nur in der Lesart mit Verschiebung
+    noch innerhalb der Abholfrist. Das Modell nimmt die erste Lesart (Standard) und rechnet die zweite nur
+    zum Vergleich. -/
+theorem abholfrist_ende_lesarten :
+    let b := tagNr 2026 12 18
+    (Hinterlegung.abholfristEnde { beginn := b } = tagNr 2026 12 31) ∧
+    (Hinterlegung.abholfristEnde { beginn := b, abholfristTage := 18 } = tagNr 2027 1 4) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 30) }
+      = .zugestellt (tagNr 2026 12 31) ∧
+    zustellungHinterlegung kalender2026 { beginn := b, rueckkehr := some (tagNr 2026 12 31) }
+      = .nichtZugestellt ∧
+    zustellungHinterlegung kalender2026
+      { beginn := b, abholfristTage := 18, rueckkehr := some (tagNr 2026 12 31) }
+      = .zugestellt (tagNr 2027 1 4) := by
   decide
 
 /-! ## Zustellung ohne Zustellnachweis (§ 26 ZustG) -/
