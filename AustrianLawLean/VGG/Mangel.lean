@@ -83,20 +83,38 @@ Als Auslegung des VGG sind die Rechtssätze damit nicht belegt:
   (`Zustimmung.wirksam`, `befund`, `aktualisierungMonate`, `haftetFuerUnterlasseneAktualisierung`); die Rechtsaussage
   steckt in ihnen. Die Fassungen des § 6 (vor und ab 1. Oktober 2026) unterscheidet das Modell nicht (nur ein Wort).
 
-## Wertung üblicher Zweck (AP 177)
+## Wertungen objektiver Eigenschaften (AP 177)
 
-Ob die Ware oder digitale Leistung „für die üblichen Zwecke geeignet“ ist (§ 6 Abs 2 Z 1), ist seit AP 177 eine
-`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := true`; die Voreinstellung ist `offen`. `Objektiv.erfuelltW`
-verknüpft sie nach Kleene mit den übrigen Merkmalen (eine Bool-Funktion „erfüllt“, die bei `offen` `false` wäre, gibt es nicht mehr). Bei offener Wertung
-(und ohne wirksame Zustimmung) liefert `befund` den Ausgang `objektiverMangelOffen`; steht schon ein anderes Merkmal als
-verfehlt fest, ist der objektive Mangel auch ohne die Wertung entschieden (`erfuelltW_nein_bleibt`). Die Merkmale
-`probeEntspricht`, `zubehoerVollstaendig` und `uebrigeMerkmale` sind weiterhin `Bool := true` (ebenfalls Wertungen, Kandidaten für
-eine spätere Umstellung).
+Die vier wertungsabhängigen Merkmale der objektiv erforderlichen Eigenschaften (§ 6 Abs 2 VGG) sind
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen` (früher `Bool := true`):
+`ueblicherZweck` (Z 1), `probeEntspricht` (Z 2 und 3), `zubehoerVollstaendig` (Z 4) und `uebrigeMerkmale` (Z 5).
+`Objektiv.erfuelltW` verknüpft sie nach Kleene (`Wertung.und`) mit den öffentlichen Erklärungen (`Objektiv.erklaerungOk`,
+Tatsachenparameter zu Z 5 und Abs 3; eine Bool-Funktion „objektiv erfüllt“, die bei `offen` `false` wäre, gibt es nicht).
+Steht schon ein Merkmal als verfehlt fest (`nein` oder verfehlte öffentliche Erklärung ohne Ausnahme nach Abs 3,
+`erklaerungOk = false`), ist `Objektiv.erfuelltW`
+bereits `nein` und bleibt es bei jeder Verfeinerung der offenen Wertungen (`erfuelltW_bestimmt_bleibt`,
+`ueblicherZweck_bestimmt_bleibt`, `probeEntspricht_bestimmt_bleibt`, `zubehoerVollstaendig_bestimmt_bleibt`,
+`uebrigeMerkmale_bestimmt_bleibt`).
+
+In `befund` verdeckt ein offenes objektives Merkmal (`erfuelltW = .offen`) keinen feststehenden Aktualisierungsmangel (§ 7):
+Fehlt die geschuldete Aktualisierung (`aktualisiertWieGeschuldet = false`), liefert `befund` auch bei `erfuelltW = .offen`
+den Ausgang `aktualisierungsMangel` (`befund_aktualisierungsmangel_nicht_verdeckt`), und erst wenn die Aktualisierung in
+Ordnung ist, `objektiverMangelOffen` (`befund_offen_nie_mangelfrei`). Unabhängig von den objektiven Merkmalen bleibt
+bei erfüllten vertraglichen Eigenschaften fehlende Aktualisierung immer ein Mangel (`befund_ohne_aktualisierung_immer_mangel`), und unter jeder Verfeinerung eines
+offenen `Objektiv` bleibt der Fall ein Mangel (`befund_offen_aktualisierung_bleibt_mangel`; ein Wechsel zu `objektiverMangel`
+tritt nur ohne wirksame Zustimmung ein, wenn mindestens eine zuvor offene objektive Wertung zu `nein` entschieden wird).
 
 ## Nicht modelliert
 
-* Die vertraglich vereinbarten Eigenschaften (§ 5) und ihre Auslegung; der Inhalt der Merkmale der Abs 2 und die
-  Frage, was der Verbraucher „vernünftigerweise erwarten kann“: Eingaben als Wahrheitswerte.
+* Die vertraglich vereinbarten Eigenschaften (§ 5) und ihre Auslegung (Eingabe `vereinbartErfuellt : Bool`); der Inhalt der
+  Merkmale der Abs 2 und die Frage, was der Verbraucher „vernünftigerweise erwarten kann“: Eingaben (die vier Wertungen
+  von `Objektiv`, siehe oben). Ob die Aktualisierung „wie geschuldet“ erfolgt ist (`aktualisiertWieGeschuldet : Bool`,
+  ohne Voreinstellung), ist selbst eine Wertung (notwendig, rechtzeitig, § 7 Abs 1) und steht als Tatsache der Eingabe;
+  `aktualisierungsMangel` heißt daher „Mangel, wenn die Eingabe stimmt“. Die Zustimmung (`Zustimmung`) gilt im Modell nur
+  für § 6; eine Zustimmung zur Abweichung von der Aktualisierungspflicht (§ 7 Abs 1 Satz 2) unterscheidet `befund` nicht.
+* Mehrere Mängel nebeneinander: `befund` liefert einen Mangel je Prüfung, den ersten in der Reihenfolge vertraglich,
+  objektiv, Aktualisierung; bei `erfuelltW = nein` und fehlender Aktualisierung steht `objektiverMangel`, der
+  Aktualisierungsmangel ist dann nicht eigens ausgewiesen.
 * Die Montage, Installation und Integration (§ 8).
 * Abs 4 (neueste Version bei digitalen Leistungen) und Abs 2 Z 2 bis 4 einzeln: sie sind in `Objektiv` zusammengefasst.
 * Die Dauer, die der Verbraucher bei einmaliger Bereitstellung „vernünftigerweise erwarten kann“ (Abs 2 Z 1): Parameter
@@ -129,42 +147,118 @@ structure Objektiv where
   /-- Z 1: für die üblichen Zwecke geeignet (mit technischen Normen). Wertung; seit AP 177 `Wertung`, Voreinstellung `offen`
       (früher `Bool := true`). -/
   ueblicherZweck : Grundlagen.Wertung.Wertung := .offen
-  /-- Z 2 und 3: entspricht der vorgelegten Probe, dem Muster, der Testversion oder Vorschau (`true`, wenn es keine
-      gab). -/
-  probeEntspricht : Bool := true
-  /-- Z 4: mit dem erwartbaren Zubehör einschließlich Verpackung und Anleitungen ausgestattet. -/
-  zubehoerVollstaendig : Bool := true
+  /-- Z 2 und 3: entspricht der vorgelegten Probe, dem Muster, der Testversion oder Vorschau (`ja`, wenn es keine
+      gab). Wertung; `Wertung`, Voreinstellung `offen` (früher `Bool := true`). -/
+  probeEntspricht : Grundlagen.Wertung.Wertung := .offen
+  /-- Z 4: mit dem erwartbaren Zubehör einschließlich Verpackung und Anleitungen ausgestattet. Wertung; `Wertung`,
+      Voreinstellung `offen` (früher `Bool := true`). -/
+  zubehoerVollstaendig : Grundlagen.Wertung.Wertung := .offen
   /-- Z 5: übliche Menge, Qualität, Haltbarkeit, Reparierbarkeit usw. (ohne öffentliche Erklärungen). Die
       „Reparierbarkeit“ nennt § 6 Abs 2 Z 5 erst in der Fassung für Verträge nach dem 30. September 2026
       (§ 29 Abs 4); bei älteren Verträgen fällt sie unter „sonstige Merkmale“. Das Modell unterscheidet die Fassungen
-      nicht. -/
-  uebrigeMerkmale : Bool := true
+      nicht. Wertung; `Wertung`, Voreinstellung `offen` (früher `Bool := true`). -/
+  uebrigeMerkmale : Grundlagen.Wertung.Wertung := .offen
   /-- Z 5: Eine öffentliche Erklärung des Unternehmers oder seiner Vormänner wird nicht erfüllt. -/
   erklaerungVerfehlt : Bool := false
   /-- Abs 3: Der Unternehmer beweist einen der drei Gründe (nicht gekannt, berichtigt, nicht beeinflusst). -/
   erklaerungBeweisausnahme : Bool := false
   deriving DecidableEq, Repr
 
-/-- Die Merkmale Z 2 bis 5 samt öffentlicher Erklärung (Tatsachenparameter): Eine verfehlte öffentliche Erklärung zählt nur, wenn
+/-- Z 5 und Abs 3 (öffentliche Erklärungen, Tatsachenparameter): Eine verfehlte öffentliche Erklärung zählt nur, wenn
     der Unternehmer keine Ausnahme nach Abs 3 beweist. -/
-def Objektiv.uebrigeErfuellt (o : Objektiv) : Bool :=
-  o.probeEntspricht && o.zubehoerVollstaendig && o.uebrigeMerkmale && (!o.erklaerungVerfehlt || o.erklaerungBeweisausnahme)
+def Objektiv.erklaerungOk (o : Objektiv) : Bool :=
+  !o.erklaerungVerfehlt || o.erklaerungBeweisausnahme
 
-/-- Sind die objektiv erforderlichen Eigenschaften erfüllt, als `Wertung`: Kleene-„und“ der Wertung `ueblicherZweck` (Z 1) und der
-    übrigen Merkmale. `offen`, wenn alle übrigen erfüllt sind und der übliche Zweck nicht entschieden ist. -/
+/-- Sind die objektiv erforderlichen Eigenschaften erfüllt, als `Wertung`: Kleene-„und“ der vier Wertungen
+    (`ueblicherZweck`, `probeEntspricht`, `zubehoerVollstaendig`, `uebrigeMerkmale`) und der öffentlichen Erklärung
+    (`erklaerungOk`). Ist mindestens ein Merkmal verfehlt (`nein` oder verfehlte öffentliche Erklärung ohne Ausnahme
+    nach Abs 3, `erklaerungOk = false`), ist das Ergebnis `nein`; sind alle vier `ja` und die Erklärung in Ordnung,
+    ist es `ja`; sonst `offen`. -/
 def Objektiv.erfuelltW (o : Objektiv) : Grundlagen.Wertung.Wertung :=
-  Grundlagen.Wertung.Wertung.und o.ueblicherZweck (Grundlagen.Wertung.Wertung.ofBool o.uebrigeErfuellt)
+  Grundlagen.Wertung.Wertung.und o.ueblicherZweck
+    (Grundlagen.Wertung.Wertung.und o.probeEntspricht
+      (Grundlagen.Wertung.Wertung.und o.zubehoerVollstaendig
+        (Grundlagen.Wertung.Wertung.und o.uebrigeMerkmale
+          (Grundlagen.Wertung.Wertung.ofBool o.erklaerungOk))))
+
+/-- Informationsordnung auf `Objektiv`: `o'` verfeinert `o`, wenn jede der vier Wertungen verfeinert wird und die
+    Tatsachenfelder zur öffentlichen Erklärung gleich bleiben. -/
+def Objektiv.Verfeinert (o o' : Objektiv) : Prop :=
+  Grundlagen.Wertung.Wertung.Verfeinert o.ueblicherZweck o'.ueblicherZweck ∧
+  Grundlagen.Wertung.Wertung.Verfeinert o.probeEntspricht o'.probeEntspricht ∧
+  Grundlagen.Wertung.Wertung.Verfeinert o.zubehoerVollstaendig o'.zubehoerVollstaendig ∧
+  Grundlagen.Wertung.Wertung.Verfeinert o.uebrigeMerkmale o'.uebrigeMerkmale ∧
+  o.erklaerungVerfehlt = o'.erklaerungVerfehlt ∧
+  o.erklaerungBeweisausnahme = o'.erklaerungBeweisausnahme
+
+/-- **Satz (Monotonie von `Objektiv.erfuelltW`, AP 177):** Werden offene Wertungen von `Objektiv` entschieden, verfeinert
+    sich das Ergebnis `erfuelltW`. -/
+theorem erfuelltW_mono {o o' : Objektiv} (h : o.Verfeinert o') :
+    Grundlagen.Wertung.Wertung.Verfeinert o.erfuelltW o'.erfuelltW := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
+  unfold Objektiv.erfuelltW
+  have he : o.erklaerungOk = o'.erklaerungOk := by simp [Objektiv.erklaerungOk, h5, h6]
+  rw [he]
+  exact Grundlagen.Wertung.Wertung.und_mono h1
+    (Grundlagen.Wertung.Wertung.und_mono h2
+      (Grundlagen.Wertung.Wertung.und_mono h3
+        (Grundlagen.Wertung.Wertung.und_mono h4 (Grundlagen.Wertung.Wertung.verfeinert_refl _))))
+
+/-- **Satz (bestimmt bleibt bestimmt, allgemein, AP 177):** Steht `Objektiv.erfuelltW` bei `o` schon fest (`≠ .offen`),
+    bleibt es bei jeder Verfeinerung `o'` der offenen Wertungen gleich. -/
+theorem erfuelltW_bestimmt_bleibt {o o' : Objektiv} (h : o.Verfeinert o') (hb : o.erfuelltW ≠ .offen) :
+    o'.erfuelltW = o.erfuelltW :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (erfuelltW_mono h) hb).symm
 
 /-- **Satz (bestimmt bleibt bestimmt, AP 177):** Ist schon bei offenem üblichem Zweck ein anderes Merkmal verfehlt
     (`erfuelltW = nein`), bleibt es bei jeder Entscheidung der Wertung dabei. -/
 theorem erfuelltW_nein_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung) (h : o.ueblicherZweck = .offen)
     (hn : o.erfuelltW = .nein) : ({ o with ueblicherZweck := w } : Objektiv).erfuelltW = .nein := by
-  unfold Objektiv.erfuelltW at hn ⊢
-  have e : ({ o with ueblicherZweck := w } : Objektiv).uebrigeErfuellt = o.uebrigeErfuellt := rfl
-  simp only [e] at ⊢
-  simp only [h] at hn
-  cases hu : o.uebrigeErfuellt <;> cases w <;>
-    simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  have hv : o.Verfeinert { o with ueblicherZweck := w } := by
+    refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+    rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
+  rw [erfuelltW_bestimmt_bleibt hv (by simp [hn]), hn]
+
+/-- **Satz (bestimmt bleibt bestimmt, `ueblicherZweck`, AP 177):** Ist `ueblicherZweck` offen und `erfuelltW` schon
+    entschieden, ändert jede Entscheidung von `ueblicherZweck` das Ergebnis nicht. -/
+theorem ueblicherZweck_bestimmt_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung)
+    (h : o.ueblicherZweck = .offen) (hb : o.erfuelltW ≠ .offen) :
+    ({ o with ueblicherZweck := w } : Objektiv).erfuelltW = o.erfuelltW := by
+  apply erfuelltW_bestimmt_bleibt _ hb
+  refine ⟨?_, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+  rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
+
+/-- **Satz (bestimmt bleibt bestimmt, `probeEntspricht`, AP 177):** Ist `probeEntspricht` offen und `erfuelltW` schon
+    entschieden, ändert jede Entscheidung von `probeEntspricht` das Ergebnis nicht. -/
+theorem probeEntspricht_bestimmt_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung)
+    (h : o.probeEntspricht = .offen) (hb : o.erfuelltW ≠ .offen) :
+    ({ o with probeEntspricht := w } : Objektiv).erfuelltW = o.erfuelltW := by
+  apply erfuelltW_bestimmt_bleibt _ hb
+  refine ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, ?_, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+  rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
+
+/-- **Satz (bestimmt bleibt bestimmt, `zubehoerVollstaendig`, AP 177):** Ist `zubehoerVollstaendig` offen und `erfuelltW`
+    schon entschieden, ändert jede Entscheidung von `zubehoerVollstaendig` das Ergebnis nicht. -/
+theorem zubehoerVollstaendig_bestimmt_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung)
+    (h : o.zubehoerVollstaendig = .offen) (hb : o.erfuelltW ≠ .offen) :
+    ({ o with zubehoerVollstaendig := w } : Objektiv).erfuelltW = o.erfuelltW := by
+  apply erfuelltW_bestimmt_bleibt _ hb
+  refine ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, ?_,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+  rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
+
+/-- **Satz (bestimmt bleibt bestimmt, `uebrigeMerkmale`, AP 177):** Ist `uebrigeMerkmale` offen und `erfuelltW` schon
+    entschieden, ändert jede Entscheidung von `uebrigeMerkmale` das Ergebnis nicht. -/
+theorem uebrigeMerkmale_bestimmt_bleibt (o : Objektiv) (w : Grundlagen.Wertung.Wertung)
+    (h : o.uebrigeMerkmale = .offen) (hb : o.erfuelltW ≠ .offen) :
+    ({ o with uebrigeMerkmale := w } : Objektiv).erfuelltW = o.erfuelltW := by
+  apply erfuelltW_bestimmt_bleibt _ hb
+  refine ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _, ?_, rfl, rfl⟩
+  rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert w
 
 /-- Mangelbefund nach §§ 4 bis 7 VGG (soweit modelliert). -/
 inductive Mangelbefund where
@@ -174,15 +268,20 @@ inductive Mangelbefund where
   | vertraglicherMangel
   /-- Mangel: objektiv erforderliche Eigenschaft fehlt (§ 6). -/
   | objektiverMangel
-  /-- Mangel: Aktualisierungspflicht verletzt (§ 7). -/
+  /-- Mangel: Aktualisierungspflicht verletzt (§ 7); ohne wirksame Zustimmung nach § 6 Abs 1 Satz 2 sind
+      die objektiven Eigenschaften dabei erfüllt oder offen (`erfuelltW ≠ nein`). -/
   | aktualisierungsMangel
-  /-- Die vertraglichen Eigenschaften sind erfüllt und keine wirksame Zustimmung liegt vor, aber ob ein objektiver Mangel vorliegt,
-      hängt an der nicht entschiedenen Wertung `ueblicherZweck` (AP 177): weder mangelfrei noch Mangel festgestellt. -/
+  /-- Die vertraglichen Eigenschaften und die Aktualisierungspflicht sind erfüllt und keine wirksame Zustimmung liegt vor,
+      aber ob ein objektiver Mangel vorliegt, hängt an mindestens einer nicht entschiedenen Wertung in `Objektiv`
+      (`ueblicherZweck`, `probeEntspricht`, `zubehoerVollstaendig` oder `uebrigeMerkmale`; AP 177): weder mangelfrei
+      noch Mangel festgestellt. -/
   | objektiverMangelOffen
   deriving DecidableEq, Repr
 
 /-- Befund zu einer Ware oder digitalen Leistung: Prüfung zuerst der vertraglichen, dann der objektiven Eigenschaften
-    (§ 6 Abs 1) mit Zustimmung zur Abweichung, zuletzt der Aktualisierungen (§ 7). -/
+    (§ 6 Abs 1) mit Zustimmung zur Abweichung, zuletzt der Aktualisierungen (§ 7). Ist `o.erfuelltW` offen, verdeckt das
+    einen feststehenden Aktualisierungsmangel nicht: fehlt die Aktualisierung (`aktualisiertWieGeschuldet = false`),
+    kommt `aktualisierungsMangel`, erst sonst `objektiverMangelOffen`. -/
 def befund (vereinbartErfuellt : Bool) (o : Objektiv) (abweichungZugestimmt : Option Zustimmung)
     (aktualisiertWieGeschuldet : Bool) : Mangelbefund :=
   if !vereinbartErfuellt then .vertraglicherMangel
@@ -190,7 +289,7 @@ def befund (vereinbartErfuellt : Bool) (o : Objektiv) (abweichungZugestimmt : Op
     (if !aktualisiertWieGeschuldet then .aktualisierungsMangel else .mangelfrei)
   else match o.erfuelltW with
     | .nein => .objektiverMangel
-    | .offen => .objektiverMangelOffen
+    | .offen => if !aktualisiertWieGeschuldet then .aktualisierungsMangel else .objektiverMangelOffen
     | .ja => if !aktualisiertWieGeschuldet then .aktualisierungsMangel else .mangelfrei
 
 /-- Art der Bereitstellung der digitalen Leistung (§ 7 Abs 2 VGG). -/
@@ -241,15 +340,95 @@ theorem objektive_abweichung_ohne_zustimmung (o : Objektiv) (h : o.erfuelltW = .
   simp [befund, h]
 
 /-- **Satz (offene Wertung, AP 177):** Sind die vertraglichen Eigenschaften erfüllt (`vereinbartErfuellt = true`) und liegt keine
-    Zustimmung vor (`none`), gibt es bei offenem üblichem Zweck nie „mangelfrei“: Das Ergebnis ist `objektiverMangelOffen`, wenn alle
-    übrigen Merkmale erfüllt sind, sonst `objektiverMangel` (festgestellt, gleich wie die Wertung ausfällt). -/
-theorem befund_offen_nie_mangelfrei (o : Objektiv) (h : o.ueblicherZweck = .offen) (a : Bool) :
-    befund true o none a ≠ .mangelfrei ∧
-    (o.uebrigeErfuellt = true → befund true o none a = .objektiverMangelOffen) ∧
-    (o.uebrigeErfuellt = false → befund true o none a = .objektiverMangel) := by
+    Zustimmung vor (`none`), gibt es bei offener objektiver Eigenschaft (`erfuelltW = offen`) nie „mangelfrei“: Fehlt die
+    Aktualisierung (`a = false`), steht `aktualisierungsMangel` fest (die offene Wertung verdeckt ihn nicht); ist aktualisiert
+    (`a = true`), ist das Ergebnis `objektiverMangelOffen`. Steht schon ein objektives Merkmal als verfehlt fest
+    (`erfuelltW = nein`), ist das Ergebnis `objektiverMangel`. -/
+theorem befund_offen_nie_mangelfrei (o : Objektiv) (a : Bool) :
+    (o.erfuelltW = .offen → befund true o none a ≠ .mangelfrei) ∧
+    (o.erfuelltW = .offen → a = true → befund true o none a = .objektiverMangelOffen) ∧
+    (o.erfuelltW = .offen → a = false → befund true o none a = .aktualisierungsMangel) ∧
+    (o.erfuelltW = .nein → befund true o none a = .objektiverMangel) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro h; cases a <;> simp [befund, h]
+  · intro h ha; simp [befund, h, ha]
+  · intro h ha; simp [befund, h, ha]
+  · intro h; simp [befund, h]
+
+/-- **Satz (kein Verdecken von `aktualisierungsMangel`, AP 177):** Ist `o.erfuelltW` offen, aber die geschuldete
+    Aktualisierung fehlt (`aktualisiertWieGeschuldet = false`), liefert `befund` unabhängig von einer Zustimmung zur
+    Abweichung von § 6 stets `aktualisierungsMangel` und nicht `objektiverMangelOffen`. -/
+theorem befund_aktualisierungsmangel_nicht_verdeckt (o : Objektiv) (z : Option Zustimmung)
+    (h : o.erfuelltW = .offen) :
+    befund true o z false = .aktualisierungsMangel := by
   unfold befund
-  cases hu : o.uebrigeErfuellt <;> simp [Objektiv.erfuelltW, h, hu, Grundlagen.Wertung.Wertung.und,
-    Grundlagen.Wertung.Wertung.ofBool]
+  cases hw : (z.map Zustimmung.wirksam).getD false <;> simp [h]
+
+/-- **Satz (fehlende Aktualisierung ist stets ein Mangel, AP 177):** Fehlt die geschuldete Aktualisierung
+    (`aktualisiertWieGeschuldet = false`), meldet `befund` bei erfüllten vertraglichen Eigenschaften unabhängig von den
+    objektiven Merkmalen stets einen Mangel (nie `mangelfrei`, nie `objektiverMangelOffen`): bei `o.erfuelltW ≠ nein`
+    oder wirksamer Zustimmung `aktualisierungsMangel`, bei `o.erfuelltW = nein` ohne wirksame Zustimmung vorrangig
+    `objektiverMangel`. -/
+theorem befund_ohne_aktualisierung_immer_mangel (o : Objektiv) (z : Option Zustimmung) :
+    befund true o z false ≠ .mangelfrei ∧
+    befund true o z false ≠ .objektiverMangelOffen ∧
+    (o.erfuelltW ≠ .nein → befund true o z false = .aktualisierungsMangel) ∧
+    (o.erfuelltW = .nein → (z.map Zustimmung.wirksam).getD false = false →
+      befund true o z false = .objektiverMangel) ∧
+    ((z.map Zustimmung.wirksam).getD false = true →
+      befund true o z false = .aktualisierungsMangel) := by
+  unfold befund
+  cases hw : (z.map Zustimmung.wirksam).getD false <;> cases ho : o.erfuelltW <;> simp
+
+private theorem und_eq_nein_iff (a b : Grundlagen.Wertung.Wertung) :
+    Grundlagen.Wertung.Wertung.und a b = .nein ↔ a = .nein ∨ b = .nein := by
+  cases a <;> cases b <;> simp [Grundlagen.Wertung.Wertung.und]
+
+private theorem verfeinert_offen_of_nein {a b : Grundlagen.Wertung.Wertung}
+    (hv : Grundlagen.Wertung.Wertung.Verfeinert a b) (ha : a ≠ .nein) (hb : b = .nein) :
+    a = .offen := by
+  cases hv with
+  | inl h => exact h
+  | inr h => exact absurd (h.trans hb) ha
+
+/-- **Satz (Aktualisierungsmangel bleibt Mangel unter Verfeinerung, AP 177):** Ist `o.erfuelltW = offen` und fehlt die
+    Aktualisierung (`false`), steht schon `aktualisierungsMangel` fest; bei jeder Verfeinerung `o'` bleibt ein Mangel
+    bestehen (nie `mangelfrei`, nie `objektiverMangelOffen`). Bleibt `o'.erfuelltW` offen oder wird `ja`, bleibt es
+    `aktualisierungsMangel`; wird `o'.erfuelltW = nein` ohne wirksame Zustimmung, meldet `befund` vorrangig
+    `objektiverMangel`, und unter der Verfeinerung `o.Verfeinert o'` kann das nur geschehen, weil mindestens eine zuvor
+    offene objektive Wertung zu `nein` entschieden wurde (öffentliche Erklärungen bleiben unverändert erfüllt). -/
+theorem befund_offen_aktualisierung_bleibt_mangel (o o' : Objektiv) (z : Option Zustimmung)
+    (hv : o.Verfeinert o') (h : o.erfuelltW = .offen) :
+    befund true o z false = .aktualisierungsMangel ∧
+    befund true o' z false ≠ .mangelfrei ∧
+    befund true o' z false ≠ .objektiverMangelOffen ∧
+    (o'.erfuelltW ≠ .nein → befund true o' z false = .aktualisierungsMangel) ∧
+    (o'.erfuelltW = .nein → (z.map Zustimmung.wirksam).getD false = false →
+      befund true o' z false = .objektiverMangel) ∧
+    (befund true o' z false = .objektiverMangel →
+      (o.ueblicherZweck = .offen ∧ o'.ueblicherZweck = .nein) ∨
+      (o.probeEntspricht = .offen ∧ o'.probeEntspricht = .nein) ∨
+      (o.zubehoerVollstaendig = .offen ∧ o'.zubehoerVollstaendig = .nein) ∨
+      (o.uebrigeMerkmale = .offen ∧ o'.uebrigeMerkmale = .nein)) := by
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hv
+  have hbase := befund_ohne_aktualisierung_immer_mangel o' z
+  refine ⟨befund_aktualisierungsmangel_nicht_verdeckt o z h, hbase.1, hbase.2.1, hbase.2.2.1, hbase.2.2.2.1, ?_⟩
+  intro hobj
+  have ho'_nein : o'.erfuelltW = .nein := by
+    unfold befund at hobj
+    cases hw : (z.map Zustimmung.wirksam).getD false <;> cases ho' : o'.erfuelltW <;> simp_all
+  have he : o.erklaerungOk = o'.erklaerungOk := by simp [Objektiv.erklaerungOk, h5, h6]
+  have hne : ¬ (o.erfuelltW = .nein) := by rw [h]; decide
+  unfold Objektiv.erfuelltW at hne ho'_nein
+  rw [he] at hne
+  simp only [und_eq_nein_iff, not_or] at hne
+  simp only [und_eq_nein_iff] at ho'_nein
+  rcases ho'_nein with h' | h' | h' | h' | h'
+  · exact Or.inl ⟨verfeinert_offen_of_nein h1 hne.1 h', h'⟩
+  · exact Or.inr (Or.inl ⟨verfeinert_offen_of_nein h2 hne.2.1 h', h'⟩)
+  · exact Or.inr (Or.inr (Or.inl ⟨verfeinert_offen_of_nein h3 hne.2.2.1 h', h'⟩))
+  · exact Or.inr (Or.inr (Or.inr ⟨verfeinert_offen_of_nein h4 hne.2.2.2.1 h', h'⟩))
+  · exact absurd h' hne.2.2.2.2
 
 /-- Befund (§ 7 Abs 2 Z 2): Bei Waren mit digitalen Elementen und fortlaufender, befristeter Bereitstellung gilt
     die Aktualisierungspflicht mindestens 24 Monate; bei einer reinen digitalen Leistung nicht. -/
@@ -271,10 +450,13 @@ theorem ohne_information_haftet_unternehmer (a b : Bool) :
 def volleZustimmung : Zustimmung :=
   { ausdruecklich := true, gesondert := true, inKenntnisGesetzt := true, beiVertragsabschluss := true }
 
-/-- Ein Objekt, dessen üblicher Zweck (Wertung) mit `ja` entschieden ist; sonst gelten die Voreinstellungen. -/
-def objektivOk : Objektiv := { ueblicherZweck := .ja }
+/-- Ein Objekt, dessen vier Wertungen zu § 6 Abs 2 (`ueblicherZweck`, `probeEntspricht`, `zubehoerVollstaendig`,
+    `uebrigeMerkmale`) ausdrücklich mit `ja` entschieden sind; öffentliche Erklärungen sind nicht verfehlt. -/
+def objektivOk : Objektiv :=
+  { ueblicherZweck := .ja, probeEntspricht := .ja, zubehoerVollstaendig := .ja, uebrigeMerkmale := .ja }
 
-/-- Jeder Konstruktor von `Mangelbefund` kommt vor. Ein Staubsauger, der in der Werbung ‚5 Jahre Garantie auf den
+/-- Jeder Konstruktor von `Mangelbefund` kommt vor. Angenommen (Wertungen in `objektivOk`): alle vier objektiven
+    Merkmale des § 6 Abs 2 sind mit `ja` entschieden. Ein Staubsauger, der in der Werbung ‚5 Jahre Garantie auf den
     Motor‘ verspricht, den Motor aber früher verliert, hat einen objektiven Mangel (öffentliche Erklärung); mit
     voller Zustimmung zur Abweichung nicht. -/
 theorem beispiele_befund :
@@ -289,15 +471,17 @@ theorem beispiele_befund :
     befund true {} none true = .objektiverMangelOffen := by
   decide
 
-/-- **Beispiel (offene Wertung, AP 177):** Ob der Staubsauger „für die üblichen Zwecke geeignet“ ist, ist nicht entschieden: Das
-    Ergebnis ist `objektiverMangelOffen` (mit `ja` mangelfrei, mit `nein` objektiver Mangel); mit wirksamer Zustimmung zur Abweichung
-    ist die Wertung bedeutungslos (`mangelfrei`). Was bei offener Wertung feststeht: Ist ein anderes Merkmal verfehlt (hier die
-    öffentliche Erklärung), ist der objektive Mangel schon festgestellt und bleibt es bei jeder Entscheidung der Wertung
-    (`erfuelltW_nein_bleibt`). -/
+/-- **Beispiel (offene Wertung `ueblicherZweck`, AP 177):** Angenommen: die übrigen drei Wertungen in `objektivOk`
+    (`probeEntspricht`, `zubehoerVollstaendig`, `uebrigeMerkmale`) sind mit `ja` entschieden, nur `ueblicherZweck` ist
+    offen: Das Ergebnis ist `objektiverMangelOffen` (mit `ja` mangelfrei, mit `nein` objektiver Mangel); mit wirksamer
+    Zustimmung zur Abweichung ist die Wertung bedeutungslos (`mangelfrei`). Was bei offener Wertung feststeht: Ist ein
+    anderes Merkmal verfehlt (hier die öffentliche Erklärung), ist der objektive Mangel schon festgestellt und bleibt es
+    bei jeder Entscheidung der Wertung (`erfuelltW_nein_bleibt`). -/
 theorem beispiele_ueblicher_zweck_offen :
     befund true {} none true = .objektiverMangelOffen ∧
-    befund true { ueblicherZweck := .ja } none true = .mangelfrei ∧
-    befund true { ueblicherZweck := .nein } none true = .objektiverMangel ∧
+    befund true { objektivOk with ueblicherZweck := .offen } none true = .objektiverMangelOffen ∧
+    befund true objektivOk none true = .mangelfrei ∧
+    befund true { objektivOk with ueblicherZweck := .nein } none true = .objektiverMangel ∧
     befund true {} (some volleZustimmung) true = .mangelfrei ∧
     befund true { erklaerungVerfehlt := true } none true = .objektiverMangel ∧
     befund true { erklaerungVerfehlt := true, ueblicherZweck := .ja } none true = .objektiverMangel ∧
@@ -305,9 +489,73 @@ theorem beispiele_ueblicher_zweck_offen :
     ({ erklaerungVerfehlt := true } : Objektiv).erfuelltW = .nein := by
   decide
 
+/-- **Beispiel (weitere objektive Wertungen und Aktualisierungsmangel, AP 177):** Jede der drei weiteren Wertungen
+    (`probeEntspricht`, `zubehoerVollstaendig`, `uebrigeMerkmale`) führt für sich allein (wenn die übrigen drei mit `ja`
+    angenommen sind) bei `offen` zu `objektiverMangelOffen` und bei `nein` zu `objektiverMangel`. Fehlt dagegen die
+    geschuldete Aktualisierung (`false`), verdeckt das offene objektive Merkmal den `aktualisierungsMangel` nicht. -/
+theorem beispiele_weitere_wertungen_offen :
+    befund true { objektivOk with probeEntspricht := .offen } none true = .objektiverMangelOffen ∧
+    befund true { objektivOk with probeEntspricht := .nein } none true = .objektiverMangel ∧
+    befund true { objektivOk with zubehoerVollstaendig := .offen } none true = .objektiverMangelOffen ∧
+    befund true { objektivOk with zubehoerVollstaendig := .nein } none true = .objektiverMangel ∧
+    befund true { objektivOk with uebrigeMerkmale := .offen } none true = .objektiverMangelOffen ∧
+    befund true { objektivOk with uebrigeMerkmale := .nein } none true = .objektiverMangel ∧
+    befund true {} none false = .aktualisierungsMangel ∧
+    befund true { objektivOk with probeEntspricht := .offen } none false = .aktualisierungsMangel := by
+  decide
+
+/-- `erfuelltW_bestimmt_bleibt` angewendet (Nicht-Leerheit: mehrere Wertungen offen, `erklaerungVerfehlt = true` bestimmt `nein`). -/
+example : ({ objektivOk with erklaerungVerfehlt := true } : Objektiv).erfuelltW =
+    ({ erklaerungVerfehlt := true } : Objektiv).erfuelltW :=
+  erfuelltW_bestimmt_bleibt
+    ⟨Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl⟩
+    (by decide)
+
 /-- `erfuelltW_nein_bleibt` angewendet (Nicht-Leerheit der Annahmen: Wertung offen, Ergebnis schon `nein`). -/
 example : ({ erklaerungVerfehlt := true, ueblicherZweck := .ja } : Objektiv).erfuelltW = .nein :=
   erfuelltW_nein_bleibt { erklaerungVerfehlt := true } .ja rfl (by decide)
+
+/-- `ueblicherZweck_bestimmt_bleibt` angewendet (Nicht-Leerheit: `ueblicherZweck` offen, `probeEntspricht = nein`). -/
+example : ({ probeEntspricht := .nein, ueblicherZweck := .ja } : Objektiv).erfuelltW =
+    ({ probeEntspricht := .nein } : Objektiv).erfuelltW :=
+  ueblicherZweck_bestimmt_bleibt { probeEntspricht := .nein } .ja rfl (by decide)
+
+/-- `probeEntspricht_bestimmt_bleibt` angewendet (Nicht-Leerheit: `probeEntspricht` offen, `erklaerungVerfehlt = true`). -/
+example : ({ erklaerungVerfehlt := true, probeEntspricht := .ja } : Objektiv).erfuelltW =
+    ({ erklaerungVerfehlt := true } : Objektiv).erfuelltW :=
+  probeEntspricht_bestimmt_bleibt { erklaerungVerfehlt := true } .ja rfl (by decide)
+
+/-- `zubehoerVollstaendig_bestimmt_bleibt` angewendet (Nicht-Leerheit: `zubehoerVollstaendig` offen, `uebrigeMerkmale = nein`). -/
+example : ({ uebrigeMerkmale := .nein, zubehoerVollstaendig := .ja } : Objektiv).erfuelltW =
+    ({ uebrigeMerkmale := .nein } : Objektiv).erfuelltW :=
+  zubehoerVollstaendig_bestimmt_bleibt { uebrigeMerkmale := .nein } .ja rfl (by decide)
+
+/-- `uebrigeMerkmale_bestimmt_bleibt` angewendet (Nicht-Leerheit: `uebrigeMerkmale` offen, `ueblicherZweck = nein`). -/
+example : ({ ueblicherZweck := .nein, uebrigeMerkmale := .ja } : Objektiv).erfuelltW =
+    ({ ueblicherZweck := .nein } : Objektiv).erfuelltW :=
+  uebrigeMerkmale_bestimmt_bleibt { ueblicherZweck := .nein } .ja rfl (by decide)
+
+/-- `befund_aktualisierungsmangel_nicht_verdeckt` angewendet (Nicht-Leerheit: `erfuelltW = offen`, fehlende Aktualisierung). -/
+example : befund true {} none false = .aktualisierungsMangel :=
+  befund_aktualisierungsmangel_nicht_verdeckt {} none (by decide)
+
+/-- `befund_offen_aktualisierung_bleibt_mangel` angewendet (Nicht-Leerheit: echte Verfeinerung auf `objektivOk`
+    bleibt `aktualisierungsMangel`; echte Verfeinerung mit `ueblicherZweck := .nein` wechselt zu `objektiverMangel`). -/
+example :
+    befund true { objektivOk with ueblicherZweck := .offen } none false = .aktualisierungsMangel ∧
+    befund true objektivOk none false = .aktualisierungsMangel ∧
+    befund true { objektivOk with ueblicherZweck := .nein } none false = .objektiverMangel := by
+  have h1 := befund_offen_aktualisierung_bleibt_mangel { objektivOk with ueblicherZweck := .offen } objektivOk none
+    ⟨Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+    (by decide)
+  have h2 := befund_offen_aktualisierung_bleibt_mangel { objektivOk with ueblicherZweck := .offen }
+    { objektivOk with ueblicherZweck := .nein } none
+    ⟨Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl⟩
+    (by decide)
+  exact ⟨h1.1, h1.2.2.2.1 (by decide), h2.2.2.2.2.1 (by decide) rfl⟩
 
 /-- Aktualisierung: Ein Kopfhörer mit App (Cloud nur 12 Monate bereitzustellen) wird 24 Monate lang aktualisiert;
     ein Abo über 12 Monate 12 Monate; ein Abo ohne Ende ohne Grenze. -/

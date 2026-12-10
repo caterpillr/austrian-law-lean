@@ -118,9 +118,15 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   (5Ob49/02w, 3. 12. 2002): Eine „Reparaturrücklage“ findet im Betriebskostenkatalog keine Deckung.
 * **RS0112440** (5Ob224/99y): Vertragserrichtungskosten, die der Vermieter auf den Mieter überwälzt, können
   zurückgefordert werden.
-* **RS0020760** (1Ob152/70), **RS0127698** (2Ob215/10x, 27. 2. 2012): keine Pflicht zur Endrenovierung
-  unabhängig vom Zustand; das Ausmalen fällt in keinem Anwendungsbereich in die Erhaltungspflicht des
-  Vermieters.
+* **RS0020760** (1Ob152/70): der Mieter muss für die durch den vertragsmäßigen Gebrauch bewirkte Abnutzung nicht
+  aufkommen, nur für übermäßige Abnützung und Missbrauch. **RS0127698** (2Ob215/10x, 27. 2. 2012): das Ausmalen
+  fällt in keinem Anwendungsbereich in die Erhaltungspflicht des Vermieters; eine Übertragung von
+  Endrenovierungspflichten auf den Mieter ist daher nicht schon deshalb unzulässig, eine solche Klausel in AGB
+  unterliegt aber der Inhaltskontrolle nach § 879 Abs 3 ABGB. **RS0127701** (2Ob215/10x, 5Ob183/16x): eine Klausel
+  in AGB oder Vertragsformblättern, das Mietobjekt bei Beendigung „ordnungsgemäß“ in weißer Farbe ausgemalt
+  zurückzustellen, benachteiligt den Mieter gröblich (§ 879 Abs 3 ABGB). Ob das für die Ausmalpflichten des
+  Modells (`Ausmalpflicht.pauschalBeiRueckgabe`, `regelmaessigWaehrendMiete`) die Wertung `ausmalenGroeblich`
+  schon entscheidet, hat das Modell nicht entschieden.
 * **RS0115215** (4Ob28/01y): Eine Kostenänderungsklausel in AGB für Verbrauchergirokonten ohne Verpflichtung
   zur Entgeltsenkung ist unzulässig (nicht zur Wertsicherung im Mietvertrag; die Zweiseitigkeit von
   Preisgleitklauseln verlangt allgemein **RS0121395**, 2Ob142/06f); **RS0132652** (6Ob226/18f): eine Wertsicherungsklausel im Mietvertrag
@@ -269,11 +275,13 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
 * Verträge des Teilanwendungsbereichs und der Vollausnahme außerhalb der Mängel der Prüfungen 2 und 9;
   Betriebskostenabrechnung, Umsatzsteuer, Heizkosten, Untermiete.
 * Die Wertungen (Transparenz nach § 6 Abs 3 KSchG, Gröblichkeit nach § 879 Abs 3 ABGB) sind Parameter des
-  Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Die Gröblichkeit der starren Ausmalpflicht ist seit AP 177 eine
-  `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`); ohne Entscheidung des Prüfers ist sie `offen`: Dann meldet die Prüfung
-  keinen Mangel `ausmalpflichtNichtig`, aber den Hinweis `Hinweis.ausmalenGroeblichOffen`, und `zulaessigWertung` ist nicht `ja`.
-  Die Transparenz (`intransparent`) bleibt vorerst ein `Bool` mit Voreinstellung `false`. Die Rechtssätze sind eine Auswahl, keine
-  vollständige Rechtsprechungsübersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
+  Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Beide Felder (`intransparent` und `ausmalenGroeblich`) sind
+  `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen`: Ohne Entscheidung des Prüfers meldet
+  die Prüfung weder `ausmalpflichtNichtig` noch `klauselIntransparent`, gibt aber die einschlägigen Hinweise
+  (`Hinweis.ausmalenGroeblichOffen` bei starrer Ausmalpflicht im Formblatt, `Hinweis.transparenzOffen` beim
+  Verbrauchermietvertrag im Formblatt), und `zulaessigWertung` ist nicht `ja` (ebenso meldet `bericht` nicht
+  „kein Mangel gefunden“ ohne Offen-Vorbehalt). Die Rechtssätze sind eine Auswahl, keine vollständige Rechtsprechungsübersicht; wo keiner gelesen
+  wurde, steht „keiner gelesen“.
 * Die Zahl der Monatsmieten der Kaution wird aus Betrag und Zins gerundet (ganzzahlig).
 * Der Beginn der Fristen ist für das Fristende der Abschlusstag (Zinsvereinbarung) beziehungsweise eine Zahlung
   am Abschlusstag; spätere Zahlungen verschieben das Ende der Verjährung, Hemmung ist nicht berücksichtigt.
@@ -359,15 +367,17 @@ def Ausmalpflicht.starr : Ausmalpflicht → Bool
 
 /-- **Wertungen des Prüfers.** Hier endet das, was das Gesetz in Zahlen und Tatsachen sagt: Ob eine Klausel
     unklar ist oder eine Ausmalpflicht gröblich benachteiligt, entscheidet am Ende das Gericht. Die
-    Vorgaben sind deshalb ausdrücklich Parameter. Die Gröblichkeit ist seit AP 177 eine `Wertung` mit der
-    Voreinstellung `offen` (früher `true`); die Voreinstellung bleibt, weil `{}` an vielen Stellen steht, sie
-    entscheidet aber nichts: Bei `offen` gilt die Ausmalpflicht weder als nichtig noch als zulässig (siehe
-    `Hinweis.ausmalenGroeblichOffen`). -/
+    Vorgaben sind deshalb ausdrücklich Parameter. Beide Felder (`intransparent` und `ausmalenGroeblich`) sind
+    `Wertung` mit der Voreinstellung `offen` (früher `Bool := false` bzw. `Bool := true`); die Voreinstellung
+    bleibt, weil `{}` an vielen Stellen steht, sie entscheidet aber nichts: Bei `offen` gilt weder ein Mangel als
+    festgestellt noch die jeweilige Klausel als zulässig (siehe `Hinweis.ausmalenGroeblichOffen` und
+    `Hinweis.transparenzOffen`). -/
 structure Wertungen where
-  /-- § 6 Abs 3 KSchG: Eine Formblattklausel ist unklar oder unverständlich (Wertung). -/
-  intransparent : Bool := false
+  /-- § 6 Abs 3 KSchG: Eine Formblattklausel ist unklar oder unverständlich (Wertung; Voreinstellung: offen, nicht
+      entschieden; früher `Bool := false`). -/
+  intransparent : Wertung.Wertung := .offen
   /-- § 879 Abs 3 ABGB: Eine starre Ausmalpflicht benachteiligt gröblich (Wertung; Voreinstellung: offen, nicht
-      entschieden). -/
+      entschieden; früher `Bool := true`). -/
   ausmalenGroeblich : Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
@@ -481,7 +491,8 @@ def Vertrag.wertsicherungP2 (v : Vertrag) : MRG.Mietvertrag.Wertsicherung :=
   | .vertraglichAbweichend => .zweiseitig
 
 /-- Der Wohnungsmietvertrag der Prüfung 2, abgeleitet aus den strukturierten Klauseln, für den
-    Anwendungsbereich `b` (Zuordnung des § 1 MRG in die Einteilung der Prüfung 2). -/
+    Anwendungsbereich `b` (Zuordnung des § 1 MRG in die Einteilung der Prüfung 2); `intransparenteKlausel` und
+    `pauschaleAusmalpflicht` sind ‚festgestellt‘ (`true` nur bei `ja`). -/
 def p2Von (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich) : MRG.Mietvertrag.Wohnungsmietvertrag :=
   { bereich := b
     vermieterUnternehmer := v.vermieterUnternehmer
@@ -498,7 +509,7 @@ def p2Von (v : Vertrag) (b : MRG.Mietvertrag.Anwendungsbereich) : MRG.Mietvertra
     vertragserrichtungskostenAufMieter := decide (0 < v.vertragserrichtungCent)
     verzichtAufZinsminderung := v.verzichtZinsminderung
     pauschaleAusmalpflicht := v.ausmalen.starr && decide (v.wertungen.ausmalenGroeblich = .ja)
-    intransparenteKlausel := v.wertungen.intransparent }
+    intransparenteKlausel := decide (v.wertungen.intransparent = .ja) }
 
 /-- Der Wohnungsmietvertrag der Prüfung 2 für den Vertrag. `none`, wenn der Mietgegenstand keine Wohnung
     ist oder das Modell den Anwendungsbereich nicht kennt (§ 1 Abs 3 und 5 MRG). -/
@@ -656,8 +667,9 @@ theorem mem_maengel (v : Vertrag) (m : Mangel) :
   simp [maengel, mem_dedup]
 
 /-! Eine Bool-Funktion „zulässig, wenn kein Mangel gefunden“ gibt es hier nicht mehr (AP 177): Bei einer offenen Wertung
-(`Wertung.offen`, siehe `Hinweis.ausmalenGroeblichOffen`) findet die Prüfung keinen Mangel, weil sie nichts entscheidet; der Vertrag
-wäre dann „zulässig“, obwohl nichts geprüft ist. Die Antwort auf „zulässig?“ gibt allein `zulaessigWertung`. -/
+(`Wertung.offen`, siehe `Hinweis.ausmalenGroeblichOffen` und `Hinweis.transparenzOffen`) findet die Prüfung keinen Mangel,
+weil sie nichts entscheidet; der Vertrag wäre dann „zulässig“, obwohl nichts geprüft ist. Die Antwort auf „zulässig?“ gibt
+allein `zulaessigWertung`. -/
 
 /-! ## Befunde: Norm, Rechtssatz, Rechtsfolge, Frist -/
 
@@ -1148,7 +1160,7 @@ def ersetze (k : Klauselart) (v : Vertrag) : Vertrag :=
   | .zinsminderung => { v with verzichtZinsminderung := false }
   | .ausmalen => { v with ausmalen := .uebermaessigeAbnutzung }
   | .wertsicherung => { v with wertsicherung := .gesetzlichesModell }
-  | .transparenz => { v with wertungen := { v.wertungen with intransparent := false } }
+  | .transparenz => { v with wertungen := { v.wertungen with intransparent := .nein } }
 
 theorem any_filter_imKatalog (l : List Kostenposten) :
     (l.filter Kostenposten.imKatalog).any (fun p => !p.imKatalog) = false := by
@@ -1197,7 +1209,10 @@ theorem ersetze_p2 (k : Klauselart) (v : Vertrag) (b : MRG.Mietvertrag.Anwendung
     have e : p2Von (ersetze .wertsicherung v) b = { p2Von v b with wertsicherung := .zweiseitig } := by
       simp only [p2Von, ersetze, Vertrag.wertsicherungP2]; rfl
     rw [e]; exact p2_ws _
-  | transparenz => exact p2_intr (p2Von v b)
+  | transparenz =>
+    have e : p2Von (ersetze .transparenz v) b = { p2Von v b with intransparenteKlausel := false } := by
+      rfl
+    rw [e]; exact p2_intr _
 
 theorem ersetze_p9 (k : Klauselart) (v : Vertrag) : P9Sub (zuP9 (ersetze k v)) (zuP9 v) := by
   cases k with
@@ -1373,9 +1388,13 @@ inductive Hinweis
   | abschlagWegfallNichtAusgewiesen
   /-- Befristeter Vertrag aus der Zeit vor 2026: Für spätere Verlängerungen und Erneuerungen gilt die neue Fassung. -/
   | erneuerungNichtGeprueft
-  /-- Der Vertrag hat eine starre Ausmalpflicht, und der Prüfer hat ihre Gröblichkeit (§ 879 Abs 3 ABGB) nicht entschieden
-      (`Wertung.offen`): Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. -/
+  /-- Der Vertrag hat eine starre Ausmalpflicht im Formblatt, und der Prüfer hat ihre Gröblichkeit (§ 879 Abs 3 ABGB)
+      nicht entschieden (`Wertung.offen`): Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. -/
   | ausmalenGroeblichOffen
+  /-- Der Vertrag ist ein Verbrauchermietvertrag im Formblatt, und der Prüfer hat die Transparenz der Klauseln
+      (§ 6 Abs 3 KSchG) nicht entschieden (`Wertung.offen`): Es ist weder ein Transparenzmangel gemeldet noch die
+      Verständlichkeit der Klauseln als zulässig geprüft. -/
+  | transparenzOffen
   deriving DecidableEq, Repr
 
 /-- Abbildung der Hinweise der Prüfung 9. -/
@@ -1385,10 +1404,17 @@ def ausH : Pruefungen.Mietzins.Hinweis → Hinweis
   | .mietzinsgrenzeUnbekannt => .mietzinsgrenzeUnbekannt
   | .abschlagWegfallNichtAusgewiesen => .abschlagWegfallNichtAusgewiesen
 
-/-- Eine starre Ausmalpflicht in einem Wohnungsmietvertrag des MRG, deren Gröblichkeit nicht entschieden ist (`offen`): Hier hängt
-    ein möglicher Mangel (`ausmalpflichtNichtig`) an der Wertung des Prüfers. -/
+/-- Eine starre Ausmalpflicht im Formblatt in einem Wohnungsmietvertrag (§ 879 Abs 3 ABGB), deren Gröblichkeit nicht
+    entschieden ist (`offen`): Hier hängt ein möglicher Mangel (`ausmalpflichtNichtig`) an der Wertung des Prüfers. -/
 def ausmalenOffen (v : Vertrag) : Bool :=
-  v.objekt.wohnung && (zuP2 v).isSome && v.ausmalen.starr && decide (v.wertungen.ausmalenGroeblich = .offen)
+  v.objekt.wohnung && (zuP2 v).isSome && v.formblatt && v.ausmalen.starr &&
+    decide (v.wertungen.ausmalenGroeblich = .offen)
+
+/-- Ein Verbrauchermietvertrag im Formblatt, bei dem die Transparenz der Formblattklauseln (§ 6 Abs 3 KSchG) nicht
+    entschieden ist (`offen`): Hier hängt ein möglicher Mangel (`klauselIntransparent`) an der Wertung des Prüfers. -/
+def transparenzOffen (v : Vertrag) : Bool :=
+  v.objekt.wohnung && (zuP2 v).isSome && v.vermieterUnternehmer && v.mieterVerbraucher &&
+    v.formblatt && decide (v.wertungen.intransparent = .offen)
 
 /-- Die Hinweise zum Vertrag. -/
 def hinweise (v : Vertrag) : List Hinweis :=
@@ -1397,18 +1423,28 @@ def hinweise (v : Vertrag) : List Hinweis :=
       | none => [Hinweis.anwendungsbereichOffen]
       | some _ => []) ++ (Pruefungen.Mietzins.hinweise (zuP9 v)).map ausH ++
     (if !ab2026 v.abschluss && befristungVereinbart v then [Hinweis.erneuerungNichtGeprueft] else []) ++
-    (if ausmalenOffen v then [Hinweis.ausmalenGroeblichOffen] else [])
+    (if ausmalenOffen v then [Hinweis.ausmalenGroeblichOffen] else []) ++
+    (if transparenzOffen v then [Hinweis.transparenzOffen] else [])
   else [.keineWohnung]
 
 /-- **Ehrliches Ergebnis der Gesamtprüfung (AP 177):** `nein`, wenn die Prüfung einen Mangel findet; `offen`, wenn sie keinen findet,
-    aber die Gröblichkeit einer starren Ausmalpflicht nicht entschieden ist (`ausmalenOffen`); sonst `ja`. Eine offene Wertung wird nie zur
-    Zulässigkeit: `ja` heißt „kein Mangel und keine offene Wertung“. -/
+    aber mindestens eine einschlägige Wertung nicht entschieden ist (`ausmalenOffen` oder `transparenzOffen`); sonst `ja`. Eine offene
+    Wertung wird nie zur Zulässigkeit: `ja` heißt „kein Mangel und keine offene Wertung“. -/
 def zulaessigWertung (v : Vertrag) : Wertung.Wertung :=
-  if (maengel v).isEmpty then (if ausmalenOffen v then .offen else .ja) else .nein
+  if (maengel v).isEmpty then (if ausmalenOffen v || transparenzOffen v then .offen else .ja) else .nein
 
 /-- Der Vertrag mit der Entscheidung `w` der Wertung „gröblich“ (AP 177). -/
 def Vertrag.mitGroeblich (v : Vertrag) (w : Wertung.Wertung) : Vertrag :=
   { v with wertungen := { v.wertungen with ausmalenGroeblich := w } }
+
+/-- Der Vertrag mit der Entscheidung `w` der Wertung „intransparent“ (AP 177). -/
+def Vertrag.mitIntransparent (v : Vertrag) (w : Wertung.Wertung) : Vertrag :=
+  { v with wertungen := { v.wertungen with intransparent := w } }
+
+/-- Informationsordnung auf `Wertungen`: `w'` verfeinert `w`, wenn beide Wertungen verfeinert werden. -/
+def Wertungen.Verfeinert (w w' : Wertungen) : Prop :=
+  Wertung.Wertung.Verfeinert w.intransparent w'.intransparent ∧
+  Wertung.Wertung.Verfeinert w.ausmalenGroeblich w'.ausmalenGroeblich
 
 /-- **Satz (offene Wertung, Mängel bleiben):** Ist die Gröblichkeit der Ausmalpflicht offen, so findet die Prüfung bei jeder Entscheidung
     der Wertung (`ja` oder `nein`) mindestens die Mängel, die sie bei offener Wertung schon findet. Eine Entscheidung nimmt keinen
@@ -1426,7 +1462,24 @@ theorem maengel_offen_sub (v : Vertrag) (w : Wertung.Wertung) (h : v.wertungen.a
   · exact Or.inr (Or.inl hm)
   · exact Or.inr (Or.inr hm)
 
-/-- **Satz (bestimmt bleibt bestimmt, Ausmalen):** Ist der Vertrag bei offener Gröblichkeit schon als nicht zulässig erkannt
+/-- **Satz (offene Wertung `intransparent`, Mängel bleiben, AP 177):** Ist die Transparenz offen, so findet die Prüfung
+    bei jeder Entscheidung der Wertung (`ja` oder `nein`) mindestens die Mängel, die sie bei offener Wertung schon
+    findet. Eine Entscheidung nimmt keinen Mangel weg; sie kann (bei `ja` im Verbrauchermietvertrag im Formblatt) den
+    Mangel `klauselIntransparent` hinzufügen. -/
+theorem maengel_intransparent_offen_sub (v : Vertrag) (w : Wertung.Wertung) (h : v.wertungen.intransparent = .offen) :
+    ∀ m ∈ maengel v, m ∈ maengel (v.mitIntransparent w) := by
+  intro m hm
+  rw [mem_maengel] at hm ⊢
+  rcases hm with hm | hm | hm
+  · refine Or.inl (maengelP2_sub (v.mitIntransparent w) v rfl rfl (fun b => ?_) m hm)
+    have e : p2Von v b = { p2Von (v.mitIntransparent w) b with intransparenteKlausel := false } := by
+      have hd : decide (Wertung.Wertung.offen = Wertung.Wertung.ja) = false := by decide
+      simp only [p2Von, Vertrag.mitIntransparent, h, hd]; rfl
+    rw [e]; exact p2_intr _
+  · exact Or.inr (Or.inl hm)
+  · exact Or.inr (Or.inr hm)
+
+/-- **Satz (bestimmt bleibt bestimmt, Ausmalen, `nein`-Seite):** Ist der Vertrag bei offener Gröblichkeit schon als nicht zulässig erkannt
     (`zulaessigWertung = nein`, mindestens ein anderer oder schon fest stehender Mangel), so bleibt es bei jeder Entscheidung der
     Wertung dabei. Die Wertung muss dann nicht entschieden werden. -/
 theorem zulaessigWertung_nein_bleibt (v : Vertrag) (w : Wertung.Wertung)
@@ -1447,6 +1500,235 @@ theorem zulaessigWertung_nein_bleibt (v : Vertrag) (w : Wertung.Wertung)
       | nil => simp [hl] at this
       | cons a l => rfl
     simp [hne']
+
+/-- Hilfssatz: `mitGroeblich` ändert nicht, ob `zuP2` definiert ist. -/
+private theorem zuP2_isSome_mitGroeblich (v : Vertrag) (w : Wertung.Wertung) :
+    (zuP2 (v.mitGroeblich w)).isSome = (zuP2 v).isSome := by
+  have hb : bereich (v.mitGroeblich w) = bereich v := rfl
+  have hobj : (v.mitGroeblich w).objekt.wohnung = v.objekt.wohnung := rfl
+  unfold zuP2
+  rw [hb, hobj]
+  by_cases hw : v.objekt.wohnung = true
+  · simp only [hw, ↓reduceIte]
+    cases MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) <;> rfl
+  · simp [hw]
+
+/-- Hilfssatz: `mitIntransparent` ändert nicht, ob `zuP2` definiert ist. -/
+private theorem zuP2_isSome_mitIntransparent (v : Vertrag) (w : Wertung.Wertung) :
+    (zuP2 (v.mitIntransparent w)).isSome = (zuP2 v).isSome := by
+  have hb : bereich (v.mitIntransparent w) = bereich v := rfl
+  have hobj : (v.mitIntransparent w).objekt.wohnung = v.objekt.wohnung := rfl
+  unfold zuP2
+  rw [hb, hobj]
+  by_cases hw : v.objekt.wohnung = true
+  · simp only [hw, ↓reduceIte]
+    cases MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) <;> rfl
+  · simp [hw]
+
+/-- Hilfssatz: Ohne starre Ausmalpflicht im Formblatt oder außerhalb von `zuP2` ändert `mitGroeblich` die Mängel nicht. -/
+private theorem maengel_mitGroeblich_eq (v : Vertrag) (w : Wertung.Wertung)
+    (h : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨ v.formblatt = false ∨ v.ausmalen.starr = false) :
+    maengel (v.mitGroeblich w) = maengel v := by
+  have h1 : maengelP9 (v.mitGroeblich w) = maengelP9 v := rfl
+  have h2 : eigeneMaengel (v.mitGroeblich w) = eigeneMaengel v := rfl
+  have hb : bereich (v.mitGroeblich w) = bereich v := rfl
+  have hobj : (v.mitGroeblich w).objekt.wohnung = v.objekt.wohnung := rfl
+  have h3 : maengelP2 (v.mitGroeblich w) = maengelP2 v := by
+    unfold maengelP2 zuP2
+    rw [hb, hobj]
+    rcases h with hw | hzp | hfb | hst
+    · simp [hw]
+    · unfold zuP2 at hzp
+      by_cases hw : v.objekt.wohnung = true
+      · simp only [hw, ↓reduceIte] at hzp ⊢
+        cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+        | none => rfl
+        | some b => simp [hf] at hzp
+      · simp [hw]
+    · by_cases hw : v.objekt.wohnung = true
+      · simp only [hw, ↓reduceIte]
+        cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+        | none => rfl
+        | some b =>
+          have hpr : MRG.Mietvertrag.pruefe (p2Von (v.mitGroeblich w) b) =
+              MRG.Mietvertrag.pruefe (p2Von v b) := by
+            unfold MRG.Mietvertrag.pruefe MRG.Mietvertrag.vollstaendigkeitsMaengel MRG.Mietvertrag.klauselMaengel
+              p2Von Vertrag.mitGroeblich
+            simp only [hfb, Bool.false_and]
+            rfl
+          simp [hpr]
+      · simp [hw]
+    · have e : ∀ b, p2Von (v.mitGroeblich w) b = p2Von v b := fun b => by
+        unfold p2Von Vertrag.mitGroeblich
+        simp only [hst, Bool.false_and]
+        rfl
+      by_cases hw : v.objekt.wohnung = true
+      · simp only [hw, ↓reduceIte]
+        cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+        | none => rfl
+        | some b => simp [e b]
+      · simp [hw]
+  simp [maengel, h1, h2, h3]
+
+/-- Hilfssatz: Ohne Verbrauchermietvertrag im Formblatt oder außerhalb von `zuP2` ändert `mitIntransparent` die
+    Mängel nicht. -/
+private theorem maengel_mitIntransparent_eq (v : Vertrag) (w : Wertung.Wertung)
+    (h : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨
+         (v.vermieterUnternehmer && v.mieterVerbraucher && v.formblatt) = false) :
+    maengel (v.mitIntransparent w) = maengel v := by
+  have h1 : maengelP9 (v.mitIntransparent w) = maengelP9 v := rfl
+  have h2 : eigeneMaengel (v.mitIntransparent w) = eigeneMaengel v := rfl
+  have hb : bereich (v.mitIntransparent w) = bereich v := rfl
+  have hobj : (v.mitIntransparent w).objekt.wohnung = v.objekt.wohnung := rfl
+  have h3 : maengelP2 (v.mitIntransparent w) = maengelP2 v := by
+    unfold maengelP2 zuP2
+    rw [hb, hobj]
+    rcases h with hw | hzp | hkf
+    · simp [hw]
+    · unfold zuP2 at hzp
+      by_cases hw : v.objekt.wohnung = true
+      · simp only [hw, ↓reduceIte] at hzp ⊢
+        cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+        | none => rfl
+        | some b => simp [hf] at hzp
+      · simp [hw]
+    · by_cases hw : v.objekt.wohnung = true
+      · simp only [hw, ↓reduceIte]
+        cases hf : MRG.Anwendungsbereich.fuerMietvertragPruefung (bereich v) with
+        | none => rfl
+        | some b =>
+          have hpr : MRG.Mietvertrag.pruefe (p2Von (v.mitIntransparent w) b) =
+              MRG.Mietvertrag.pruefe (p2Von v b) := by
+            unfold MRG.Mietvertrag.pruefe MRG.Mietvertrag.vollstaendigkeitsMaengel MRG.Mietvertrag.klauselMaengel
+              MRG.Mietvertrag.Wohnungsmietvertrag.verbrauchergeschaeft p2Von Vertrag.mitIntransparent
+            simp only [hkf, Bool.false_and]
+            rfl
+          simp [hpr]
+      · simp [hw]
+  simp [maengel, h1, h2, h3]
+
+/-- **Satz (bestimmt bleibt bestimmt, `ausmalenGroeblich`, AP 177):** Ist `ausmalenGroeblich` offen und steht
+    `zulaessigWertung v` schon fest (`ja` oder `nein`), bleibt es bei jeder Entscheidung der Wertung gleich. -/
+theorem ausmalenGroeblich_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
+    (h : v.wertungen.ausmalenGroeblich = .offen) (hb : zulaessigWertung v ≠ .offen) :
+    zulaessigWertung (v.mitGroeblich w) = zulaessigWertung v := by
+  cases hz : zulaessigWertung v with
+  | offen => exact absurd hz hb
+  | nein => exact zulaessigWertung_nein_bleibt v w h hz
+  | ja =>
+    unfold zulaessigWertung at hz ⊢
+    by_cases hm : (maengel v).isEmpty = true
+    · simp only [hm, ↓reduceIte] at hz
+      have hao : ausmalenOffen v = false := by
+        cases h1 : ausmalenOffen v <;> simp [h1] at hz ⊢
+      have hto : transparenzOffen v = false := by
+        cases h2 : transparenzOffen v <;> simp [hao, h2] at hz ⊢
+      have hcond : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨ v.formblatt = false ∨
+          v.ausmalen.starr = false := by
+        unfold ausmalenOffen at hao
+        have hd : decide (v.wertungen.ausmalenGroeblich = .offen) = true := by simp [h]
+        simp only [hd, Bool.and_true] at hao
+        cases hw : v.objekt.wohnung <;> cases hzp : (zuP2 v).isSome <;> cases hfb : v.formblatt <;>
+          cases hst : v.ausmalen.starr <;> simp_all
+      have hmeq : maengel (v.mitGroeblich w) = maengel v := maengel_mitGroeblich_eq v w hcond
+      have hzps : (zuP2 (v.mitGroeblich w)).isSome = (zuP2 v).isSome := zuP2_isSome_mitGroeblich v w
+      have hao' : ausmalenOffen (v.mitGroeblich w) = false := by
+        unfold ausmalenOffen
+        rw [hzps]
+        rcases hcond with hw | hzpf | hfb | hst
+        · simp [Vertrag.mitGroeblich, hw]
+        · simp [Vertrag.mitGroeblich, hzpf]
+        · simp [Vertrag.mitGroeblich, hfb]
+        · simp [Vertrag.mitGroeblich, hst]
+      have hto' : transparenzOffen (v.mitGroeblich w) = false := by
+        unfold transparenzOffen at hto ⊢
+        rw [hzps]
+        exact hto
+      simp [hmeq, hm, hao', hto']
+    · simp [hm] at hz
+
+/-- **Satz (bestimmt bleibt bestimmt, `intransparent`, AP 177):** Ist `intransparent` offen und steht `zulaessigWertung v`
+    schon fest (`ja` oder `nein`), bleibt es bei jeder Entscheidung der Wertung gleich: bei `nein` bleibt mindestens ein
+    Mangel bestehen; bei `ja` ist der Vertrag kein Verbrauchermietvertrag im Formblatt (oder außerhalb von `zuP2`), sodass
+    die Transparenzwertung keinen Mangel auslöst. -/
+theorem intransparent_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
+    (h : v.wertungen.intransparent = .offen) (hb : zulaessigWertung v ≠ .offen) :
+    zulaessigWertung (v.mitIntransparent w) = zulaessigWertung v := by
+  cases hz : zulaessigWertung v with
+  | offen => exact absurd hz hb
+  | nein =>
+    unfold zulaessigWertung at hz ⊢
+    by_cases hm : (maengel v).isEmpty = true
+    · simp [hm] at hz
+      split at hz <;> simp at hz
+    · have hne : ∃ m, m ∈ maengel v := by
+        cases hl : maengel v with
+        | nil => simp [hl] at hm
+        | cons a l => exact ⟨a, by simp⟩
+      obtain ⟨m, hm'⟩ := hne
+      have : m ∈ maengel (v.mitIntransparent w) := maengel_intransparent_offen_sub v w h m hm'
+      have hne' : (maengel (v.mitIntransparent w)).isEmpty = false := by
+        cases hl : maengel (v.mitIntransparent w) with
+        | nil => simp [hl] at this
+        | cons a l => rfl
+      simp [hne']
+  | ja =>
+    unfold zulaessigWertung at hz ⊢
+    by_cases hm : (maengel v).isEmpty = true
+    · simp only [hm, ↓reduceIte] at hz
+      have hao : ausmalenOffen v = false := by
+        cases h1 : ausmalenOffen v <;> simp [h1] at hz ⊢
+      have hto : transparenzOffen v = false := by
+        cases h2 : transparenzOffen v <;> simp [hao, h2] at hz ⊢
+      have hcond : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨
+          (v.vermieterUnternehmer && v.mieterVerbraucher && v.formblatt) = false := by
+        unfold transparenzOffen at hto
+        have hd : decide (v.wertungen.intransparent = .offen) = true := by simp [h]
+        simp only [hd, Bool.and_true] at hto
+        cases hw : v.objekt.wohnung <;> cases hzp : (zuP2 v).isSome <;>
+          cases hu : v.vermieterUnternehmer <;> cases hm' : v.mieterVerbraucher <;>
+          cases hf : v.formblatt <;> simp_all
+      have hmeq : maengel (v.mitIntransparent w) = maengel v := maengel_mitIntransparent_eq v w hcond
+      have hzps : (zuP2 (v.mitIntransparent w)).isSome = (zuP2 v).isSome := zuP2_isSome_mitIntransparent v w
+      have hao' : ausmalenOffen (v.mitIntransparent w) = false := by
+        unfold ausmalenOffen at hao ⊢
+        rw [hzps]
+        exact hao
+      have hto' : transparenzOffen (v.mitIntransparent w) = false := by
+        unfold transparenzOffen
+        rw [hzps]
+        rcases hcond with hw | hzpf | hkf
+        · simp [Vertrag.mitIntransparent, hw]
+        · simp [Vertrag.mitIntransparent, hzpf]
+        · cases hu : v.vermieterUnternehmer <;> cases hm' : v.mieterVerbraucher <;>
+            cases hf : v.formblatt <;> simp_all [Vertrag.mitIntransparent]
+      simp [hmeq, hm, hao', hto']
+    · simp [hm] at hz
+
+/-- **Satz (bestimmt bleibt bestimmt, beide Wertungen, AP 177):** Steht `zulaessigWertung v` schon fest (`ja` oder
+    `nein`), so bleibt es bei jeder Verfeinerung beider Wertungen (`intransparent` und `ausmalenGroeblich`) gleich. -/
+theorem zulaessigWertung_bestimmt_bleibt (v : Vertrag) (w' : Wertungen)
+    (hv : v.wertungen.Verfeinert w') (hb : zulaessigWertung v ≠ .offen) :
+    zulaessigWertung { v with wertungen := w' } = zulaessigWertung v := by
+  obtain ⟨hi, ha⟩ := hv
+  let v1 := v.mitIntransparent w'.intransparent
+  have h1 : zulaessigWertung v1 = zulaessigWertung v := by
+    cases hi with
+    | inl ho => exact intransparent_bestimmt_bleibt v w'.intransparent ho hb
+    | inr heq =>
+      have : v1 = v := by simp only [v1, Vertrag.mitIntransparent, ← heq]
+      rw [this]
+  have hb1 : zulaessigWertung v1 ≠ .offen := by rw [h1]; exact hb
+  have h2 : zulaessigWertung (v1.mitGroeblich w'.ausmalenGroeblich) = zulaessigWertung v1 := by
+    cases ha with
+    | inl ho => exact ausmalenGroeblich_bestimmt_bleibt v1 w'.ausmalenGroeblich ho hb1
+    | inr heq =>
+      have : v1.mitGroeblich w'.ausmalenGroeblich = v1 := by
+        simp only [Vertrag.mitGroeblich, v1, Vertrag.mitIntransparent, ← heq]
+      rw [this]
+  have hEq : v1.mitGroeblich w'.ausmalenGroeblich = { v with wertungen := w' } := by
+    cases v; cases w'; rfl
+  rw [← hEq, h2, h1]
 
 /-! ## Der Prüfbericht als Text -/
 
@@ -1623,17 +1905,29 @@ def Hinweis.text : Hinweis → String
   | .angemessenerBetragNichtGeprueft => "Der Zins ist frei bis zum angemessenen Betrag (§ 16 Abs 1 MRG); er wird nicht berechnet."
   | .erneuerungNichtGeprueft => "Der Vertrag wurde vor dem 1. 1. 2026 geschlossen: Für eine Verlängerung oder gesetzliche Erneuerung nach dem 31. 12. 2025 gilt § 29 MRG in der neuen Fassung (§ 49k Abs 4 MRG, Erläuterungen 269 BlgNR 28. GP); das ist hier nicht geprüft."
   | .abschlagWegfallNichtAusgewiesen => "Der unbefristete Zins ist im Vertrag nicht ziffernmäßig ausgewiesen; der Abschlag entfällt bei Umwandlung nicht (§ 16 Abs 7 Satz 2 MRG)."
-  | .ausmalenGroeblichOffen => "Der Vertrag enthält eine starre Ausmalpflicht; ob sie gröblich benachteiligt (§ 879 Abs 3 ABGB), ist nicht entschieden. Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. Zum Mangel `ausmalpflichtNichtig` führt das Modul die Rechtssätze RS0020760 und RS0127698 (keine Pflicht zur Endrenovierung unabhängig vom Zustand); ob sie die Gröblichkeit für diese Klausel schon entscheiden, hat das Modell nicht entschieden."
+  | .ausmalenGroeblichOffen => "Der Vertrag enthält eine starre Ausmalpflicht im Formblatt; ob sie gröblich benachteiligt (§ 879 Abs 3 ABGB), ist nicht entschieden. Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. Zum Mangel `ausmalpflichtNichtig` führt das Modul die Rechtssätze RS0020760 (keine Haftung für vertragsmäßige Abnutzung), RS0127698 (Endrenovierungsklauseln in AGB unterliegen der Inhaltskontrolle nach § 879 Abs 3 ABGB) und RS0127701 (Klausel, das Mietobjekt „ordnungsgemäß“ in weißer Farbe ausgemalt zurückzustellen: gröblich benachteiligend); ob sie die Gröblichkeit für diese Klausel schon entscheiden, hat das Modell nicht entschieden."
+  | .transparenzOffen => "Der Vertrag ist ein Verbrauchermietvertrag im Formblatt; ob eine Formblattklausel unklar oder unverständlich ist (§ 6 Abs 3 KSchG, OGH RS0122168), ist nicht entschieden. Es ist weder ein Transparenzmangel gemeldet noch die Verständlichkeit der Klauseln als zulässig geprüft."
 
 /-- **Der Prüfbericht.** `titel` nennt den Vertrag. -/
 def bericht (titel : String) (v : Vertrag) : String :=
   let bs := befunde v
+  let ergebnisText :=
+    if !bs.isEmpty then s!"{bs.length} Befunde"
+    else match ausmalenOffen v, transparenzOffen v with
+      | true, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht und die Transparenz der Formblattklauseln offen sind (siehe Hinweise)"
+      | true, false =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht offen ist (siehe Hinweis)"
+      | false, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Transparenz der Formblattklauseln offen ist (siehe Hinweis)"
+      | false, false =>
+          "kein Mangel gefunden"
   let kopf :=
     [s!"PRÜFBERICHT: {titel}",
      s!"Abschluss: {datumText v.abschluss}. § 29 MRG in der Fassung {if ab2026 v.abschluss then "des 5. MILG (ab 1. 1. 2026, § 49k Abs 4 MRG)" else "vor dem 5. MILG (§ 49k Abs 4 MRG: alte Rechtslage)"}.",
      s!"Anwendungsbereich: {bereichText (bereich v)}.",
      s!"Parteien: Vermieterin {if v.vermieterUnternehmer then "Unternehmerin" else "keine Unternehmerin"}, Mieterin {if v.mieterVerbraucher then "Verbraucherin" else "keine Verbraucherin"} (KSchG {if v.vermieterUnternehmer && v.mieterVerbraucher then "anwendbar" else "nicht anwendbar"}).",
-     s!"Ergebnis: {if bs.isEmpty then (if ausmalenOffen v then "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht offen ist (siehe Hinweis)" else "kein Mangel gefunden") else s!"{bs.length} Befunde"}."]
+     s!"Ergebnis: {ergebnisText}."]
   let koerper := (bs.zipIdx).map fun (b, i) => Befund.text v (i + 1) b
   let hs := (hinweise v).map fun h => s!"Hinweis: {h.text}"
   String.intercalate "\n" (kopf ++ [""] ++ (koerper.map (· ++ "\n")) ++ hs ++
@@ -1660,7 +1954,10 @@ def formularNummern : List (Klauselart × Nat) :=
    (.zinsminderung, 11), (.abloese, 12), (.transparenz, 14)]
 
 /-- **Das Formular mit Mängeln:** Eine Hausverwaltung GmbH (Unternehmerin) vermietet einer Verbraucherin
-    eine Altbauwohnung in Wien am 1. März 2026; ein Formular mit fünfzehn Klauseln, vierzehn Mängeln. -/
+    eine Altbauwohnung in Wien am 1. März 2026; ein Formular mit fünfzehn Klauseln, vierzehn Mängeln.
+    Angenommen (Wertungen des Prüfers, mit `ja` entschieden): Klausel 14 ist intransparent (§ 6 Abs 3 KSchG,
+    `intransparent := .ja`) und die starre Ausmalpflicht in Klausel 9 benachteiligt gröblich (§ 879 Abs 3 ABGB,
+    `ausmalenGroeblich := .ja`). -/
 def beispielVertrag : Vertrag :=
   { abschluss := ⟨2026, 3, 1⟩
     vermieterUnternehmer := true
@@ -1679,7 +1976,7 @@ def beispielVertrag : Vertrag :=
     verzichtZinsminderung := true
     abloesen := [{ art := .uebernahmeAbloese, leistung := 450000, gegenleistung := 180000
                    uebersiedlungskosten := 30000 }]
-    wertungen := { intransparent := true, ausmalenGroeblich := .ja }
+    wertungen := { intransparent := .ja, ausmalenGroeblich := .ja }
     nummern := formularNummern }
 
 /-- Das Formular als Text, wie die Vertragsparteien es lesen. -/
@@ -1703,7 +2000,10 @@ def formularText : String :=
      "14. Die Mieterin trägt alle sonstigen Aufwendungen, die mit dem Gebrauch in Zusammenhang stehen.",
      "15. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien."]
 
-/-- **Der zulässige Mustervertrag:** gleicher Sachverhalt, aber fünf Jahre befristet, zulässige Klauseln. -/
+/-- **Der zulässige Mustervertrag:** gleicher Sachverhalt, aber fünf Jahre befristet, zulässige Klauseln.
+    Angenommen (Wertung des Prüfers, mit `nein` entschieden): Die Formblattklauseln sind transparent (§ 6 Abs 3 KSchG,
+    `intransparent := .nein`); die Gröblichkeit einer starren Ausmalpflicht bleibt `offen`, weil der Vertrag keine
+    starre Ausmalpflicht enthält. -/
 def musterVertrag : Vertrag :=
   { abschluss := ⟨2026, 3, 1⟩
     vermieterUnternehmer := true
@@ -1717,6 +2017,7 @@ def musterVertrag : Vertrag :=
       .oeffentlicheAbgaben]
     ausmalen := .uebermaessigeAbnutzung
     abloesen := [{ art := .uebernahmeAbloese, leistung := 150000, gegenleistung := 150000 }]
+    wertungen := { intransparent := .nein }
     nummern := formularNummern }
 
 #eval IO.println formularText
@@ -1728,7 +2029,8 @@ def musterVertrag : Vertrag :=
 /-! ## Die Beispiele als Theoreme -/
 
 /-- **Frage und Antwort zum Mustervertrag:** Der zulässige Mustervertrag hat keinen Mangel, also einen
-    leeren Bericht, und keine offene Wertung (`zulaessigWertung` ist `ja`). -/
+    leeren Bericht, und keine offene Wertung (`zulaessigWertung` ist `ja`). Angenommen (im Mustervertrag):
+    die Formblattklauseln sind transparent (`intransparent := .nein`). -/
 theorem muster_zulaessig : maengel musterVertrag = [] ∧ befunde musterVertrag = [] ∧
     zulaessigWertung musterVertrag = .ja := by
   decide
@@ -1793,22 +2095,35 @@ theorem beispiele_pruefung2 :
       = [] ∧
     maengel { musterVertrag with thermeAufMieter := true, vertragserrichtungCent := 30000,
                                  ausmalen := .pauschalBeiRueckgabe,
-                                 wertungen := { ausmalenGroeblich := .ja } } =
+                                 wertungen := { musterVertrag.wertungen with ausmalenGroeblich := .ja } } =
       [.thermeUeberwaelzung, .vertragserrichtungskosten, .ausmalpflichtNichtig] ∧
     maengel { musterVertrag with dauer := some (.befristet 60 true 24 3), wertsicherung := .nurNachOben } =
       [.mieterKuendigungsrechtEingeschraenkt, .einseitigeWertsicherung, .wertsicherungWeichtAb] := by
   decide
 
-/-- **Beispiel (offene Gröblichkeit, AP 177):** Der Mustervertrag mit einer pauschalen Ausmalpflicht bei Rückgabe. Entscheidet der
-    Prüfer die Gröblichkeit mit `ja`, ist die Klausel nichtig (ein Mangel, nicht zulässig); mit `nein`, ist der Vertrag mängelfrei und
-    zulässig; bleibt sie `offen`, meldet die Prüfung keinen Mangel, aber den Hinweis `Hinweis.ausmalenGroeblichOffen`, und
-    `zulaessigWertung` ist `offen` (nicht `ja`: „kein Mangel gefunden“ ist hier nicht „zulässig“). -/
+/-- **Beispiel (offene Gröblichkeit, AP 177):** Der Mustervertrag (mit angenommener Transparenz `intransparent := .nein`)
+    samt pauschaler Ausmalpflicht bei Rückgabe. Entscheidet der Prüfer die Gröblichkeit mit `ja`, ist die Klausel nichtig
+    (ein Mangel, nicht zulässig); mit `nein`, ist der Vertrag mängelfrei und zulässig; bleibt sie `offen`, meldet die Prüfung
+    keinen Mangel, aber den Hinweis `Hinweis.ausmalenGroeblichOffen`, und `zulaessigWertung` ist `offen` (nicht `ja`:
+    „kein Mangel gefunden“ ist hier nicht „zulässig“). -/
 theorem beispiel_ausmalen_offen :
     let v : Vertrag := { musterVertrag with ausmalen := .pauschalBeiRueckgabe }
     maengel (v.mitGroeblich .ja) = [.ausmalpflichtNichtig] ∧ zulaessigWertung (v.mitGroeblich .ja) = .nein ∧
     maengel (v.mitGroeblich .nein) = [] ∧ zulaessigWertung (v.mitGroeblich .nein) = .ja ∧
     maengel v = [] ∧ zulaessigWertung v = .offen ∧
     Hinweis.ausmalenGroeblichOffen ∈ hinweise v ∧ Hinweis.ausmalenGroeblichOffen ∉ hinweise (v.mitGroeblich .nein) := by
+  decide
+
+/-- **Beispiel (offene Transparenz, AP 177):** Der Mustervertrag (Verbrauchermietvertrag im Formblatt) mit offener
+    Transparenzwertung (`intransparent := .offen`). Mit `ja` meldet die Prüfung `klauselIntransparent` (`nein`); mit
+    `nein` ist der Vertrag mängelfrei und zulässig (`ja`); bei `offen` meldet sie keinen Mangel, aber den Hinweis
+    `Hinweis.transparenzOffen`, und `zulaessigWertung` ist `offen` (nie `ja`). -/
+theorem beispiel_intransparent_offen :
+    let v : Vertrag := musterVertrag.mitIntransparent .offen
+    maengel (v.mitIntransparent .ja) = [.klauselIntransparent] ∧ zulaessigWertung (v.mitIntransparent .ja) = .nein ∧
+    maengel (v.mitIntransparent .nein) = [] ∧ zulaessigWertung (v.mitIntransparent .nein) = .ja ∧
+    maengel v = [] ∧ zulaessigWertung v = .offen ∧
+    Hinweis.transparenzOffen ∈ hinweise v ∧ Hinweis.transparenzOffen ∉ hinweise (v.mitIntransparent .nein) := by
   decide
 
 /-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Das Formular mit seinen Mängeln, aber ohne Entscheidung zur Gröblichkeit
@@ -1820,16 +2135,78 @@ theorem beispiel_formular_nein_trotz_offen :
     zulaessigWertung (v.mitGroeblich .nein) = .nein := by
   decide
 
-/-- **Beispiel (`ja`-Seite, AP 177):** Ohne starre Ausmalpflicht kommt die Wertung nicht ins Spiel: Der Mustervertrag ist bei offener, bei
-    bejahter und bei verneinter Gröblichkeit gleich `ja` (zulässig, keine offene Wertung). -/
+/-- **Beispiel (was bei offener Transparenz feststeht, `nein`-Seite, AP 177):** Das Formular mit seinen Mängeln, aber
+    offener Transparenzwertung: Die Prüfung findet dreizehn Mängel (alle bis auf `klauselIntransparent`), `zulaessigWertung`
+    ist schon `nein` und bleibt es bei jeder Entscheidung (`intransparent_bestimmt_bleibt`). -/
+theorem beispiel_formular_intransparent_offen :
+    let v : Vertrag := beispielVertrag.mitIntransparent .offen
+    (maengel v).length = 13 ∧ zulaessigWertung v = .nein ∧ zulaessigWertung (v.mitIntransparent .ja) = .nein ∧
+    zulaessigWertung (v.mitIntransparent .nein) = .nein := by
+  decide
+
+/-- **Beispiel (`ja`-Seite, Ausmalen, AP 177):** Ohne starre Ausmalpflicht kommt die Wertung nicht ins Spiel: Der
+    Mustervertrag (mit angenommener Transparenz `intransparent := .nein`) ist bei offener, bei bejahter und bei verneinter
+    Gröblichkeit gleich `ja` (zulässig, keine offene Wertung). -/
 theorem beispiel_muster_ja_bleibt :
     zulaessigWertung (musterVertrag.mitGroeblich .offen) = .ja ∧ zulaessigWertung (musterVertrag.mitGroeblich .ja) = .ja ∧
     zulaessigWertung (musterVertrag.mitGroeblich .nein) = .ja := by
   decide
 
+/-- **Beispiel (kein Formblatt, § 879 Abs 3 ABGB nicht anwendbar, AP 177):** Ohne Vertragsformblatt
+    (`formblatt := false`) greift § 879 Abs 3 ABGB nicht: Eine pauschale Ausmalpflicht mit
+    `ausmalenGroeblich := .offen` löst keinen Hinweis `Hinweis.ausmalenGroeblichOffen` aus, ergibt
+    `zulaessigWertung = .ja` und bleibt bei jeder Entscheidung von `ausmalenGroeblich` `ja`. -/
+theorem beispiel_kein_formblatt_ausmalen_offen :
+    let v : Vertrag :=
+      { musterVertrag with formblatt := false, ausmalen := .pauschalBeiRueckgabe,
+                           wertungen := { intransparent := .nein, ausmalenGroeblich := .offen } }
+    maengel v = [] ∧ zulaessigWertung v = .ja ∧
+    Hinweis.ausmalenGroeblichOffen ∉ hinweise v ∧
+    zulaessigWertung (v.mitGroeblich .ja) = .ja ∧ zulaessigWertung (v.mitGroeblich .nein) = .ja := by
+  decide
+
+/-- **Beispiel (`ja`-Seite, Transparenz, AP 177):** Bei einem privaten Vermieter (kein Verbrauchergeschäft, § 6 Abs 3
+    KSchG nicht anwendbar) kommt die Transparenzwertung nicht ins Spiel: Selbst mit `wertungen := {}` (beide Wertungen
+    `offen`) ist `zulaessigWertung` bereits `ja` und bleibt es bei jeder Entscheidung von `intransparent`. -/
+theorem beispiel_privat_intransparent_ja_bleibt :
+    let v : Vertrag := { musterVertrag with vermieterUnternehmer := false, wertungen := {} }
+    zulaessigWertung v = .ja ∧ zulaessigWertung (v.mitIntransparent .ja) = .ja ∧
+    zulaessigWertung (v.mitIntransparent .nein) = .ja := by
+  decide
+
 /-- Der Satz `zulaessigWertung_nein_bleibt` auf das Formular angewendet (Nicht-Leerheit der Annahmen). -/
 example : zulaessigWertung ((beispielVertrag.mitGroeblich .offen).mitGroeblich .ja) = .nein :=
   zulaessigWertung_nein_bleibt _ _ rfl (by decide)
+
+/-- `ausmalenGroeblich_bestimmt_bleibt` angewendet (`ja`-Zweig: Mustervertrag ohne starre Ausmalpflicht). -/
+example : zulaessigWertung (musterVertrag.mitGroeblich .ja) = zulaessigWertung musterVertrag :=
+  ausmalenGroeblich_bestimmt_bleibt musterVertrag .ja rfl (by decide)
+
+/-- `intransparent_bestimmt_bleibt` angewendet (`nein`-Zweig: Beispielformular mit übrigen Mängeln). -/
+example : zulaessigWertung ((beispielVertrag.mitIntransparent .offen).mitIntransparent .ja) =
+    zulaessigWertung (beispielVertrag.mitIntransparent .offen) :=
+  intransparent_bestimmt_bleibt (beispielVertrag.mitIntransparent .offen) .ja rfl (by decide)
+
+/-- `intransparent_bestimmt_bleibt` angewendet (`ja`-Zweig: privater Vermieter, kein Verbrauchergeschäft). -/
+example : zulaessigWertung (({ musterVertrag with vermieterUnternehmer := false, wertungen := {} } : Vertrag).mitIntransparent .ja) =
+    zulaessigWertung { musterVertrag with vermieterUnternehmer := false, wertungen := {} } :=
+  intransparent_bestimmt_bleibt { musterVertrag with vermieterUnternehmer := false, wertungen := {} } .ja rfl (by decide)
+
+/-- `zulaessigWertung_bestimmt_bleibt` angewendet (`nein`-Zweig: beide Wertungen offen im Beispielformular). -/
+example : zulaessigWertung { { beispielVertrag with wertungen := {} } with
+      wertungen := { intransparent := .ja, ausmalenGroeblich := .ja } } =
+    zulaessigWertung { beispielVertrag with wertungen := {} } :=
+  zulaessigWertung_bestimmt_bleibt { beispielVertrag with wertungen := {} }
+    { intransparent := .ja, ausmalenGroeblich := .ja }
+    ⟨Wertung.Wertung.offen_verfeinert _, Wertung.Wertung.offen_verfeinert _⟩ (by decide)
+
+/-- `zulaessigWertung_bestimmt_bleibt` angewendet (`ja`-Zweig: privater Vermieter ohne starre Ausmalpflicht, beide offen). -/
+example : zulaessigWertung { { musterVertrag with vermieterUnternehmer := false, wertungen := {} } with
+      wertungen := { intransparent := .ja, ausmalenGroeblich := .ja } } =
+    zulaessigWertung { musterVertrag with vermieterUnternehmer := false, wertungen := {} } :=
+  zulaessigWertung_bestimmt_bleibt { musterVertrag with vermieterUnternehmer := false, wertungen := {} }
+    { intransparent := .ja, ausmalenGroeblich := .ja }
+    ⟨Wertung.Wertung.offen_verfeinert _, Wertung.Wertung.offen_verfeinert _⟩ (by decide)
 
 /-- **Die Beispiele der Prüfung 9:** der Muster-Mietzins ist zulässig, 650 Euro sind zu hoch, 600 Euro
     vergessen bei Befristung den Abschlag (beim unbefristeten Vertrag wären sie in Ordnung). -/
