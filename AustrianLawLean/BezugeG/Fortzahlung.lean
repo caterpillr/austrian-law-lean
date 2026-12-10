@@ -16,9 +16,13 @@ Zitate:
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**§ 2 Abs 3 EStG 1988** (NOR40246516, ebenso in der Fassung vom 1. 9. 2003, NOR40043539): „Der Einkommensteuer unterliegen nur: 1. Einkünfte aus Land- und Forstwirtschaft (§ 21), 2. Einkünfte aus selbständiger Arbeit (§ 22), 3. Einkünfte aus Gewerbebetrieb (§ 23), 4. Einkünfte aus nichtselbständiger Arbeit (§ 25), 5. Einkünfte aus Kapitalvermögen (§ 27), 6. Einkünfte aus Vermietung und Verpachtung (§ 28), 7. sonstige Einkünfte im Sinne des § 29.“ Abs 1a verweist auf **Z 5 bis 7**, also nicht auf Z 1 bis 3 (Land- und Forstwirtschaft, selbständige Arbeit, Gewerbebetrieb).
+
 ## Rechtsprechung
 
-Abgefragt (10. 12. 2026): `ris.py judikatur "BBezG §6"` beim VfGH und beim VwGH, je 0 Treffer. Zum früheren Recht gibt es Rechtsprechung zu § 14 Abs 2 Bezügegesetz 1972 (einmalige Entschädigung der Mitglieder des Nationalrates;
+**Issue #362 (Stand 10. 12. 2026), Materialien zu § 6 Abs 1a:** Der Bericht des Budgetausschusses 116 d.B. XXII. GP (Initiativantrag 132/A, BGBl. I Nr. 38/2003, www.parlament.gv.at/dokument/XXII/I/116/fnameorig_004365.html) sagt zur Bezugsfortzahlung: „Darüber hinaus werden auf die Bezugsfortzahlung auch Einkünfte nach § 2 Abs. 3 Z 5 bis 7 des Einkommenssteuergesetzes 1988, z.B. aus Kapitalvermögen, aus Vermietung und Verpachtung, angerechnet.“ Der Initiativantrag 132/A (fnameorig_003954.html) nennt in der Begründung dieselbe Anrechnung. Der Wortlaut von Abs 1a (mit „bzw. Ansprüche auf solche Einkünfte“) stammt aus dem Abänderungsantrag im Ausschuss (Beschluss mit dem Text in 116 d.B.). Die Materialien nennen als Beispiele Kapitalvermögen sowie Vermietung und Verpachtung, nicht die selbständige Arbeit. Das bestätigt den Wortlaut des § 2 Abs 3 EStG 1988 (oben): Z 5 bis 7 sind Kapitalvermögen, Vermietung und Verpachtung und sonstige Einkünfte. Materialien binden Gerichte nicht.
+
+Abgefragt (10. 12. 2026): `ris.py judikatur "BBezG §6"` beim VfGH und beim VwGH, je 0 Treffer; Websuche (Initiativantrag, Budgetausschuss, Parlamentskorrespondenz) nur als Wegweiser, ein Rundschreiben oder ein Bericht des Rechnungshofs zur Auslegung wurde nicht gefunden. Zum früheren Recht gibt es Rechtsprechung zu § 14 Abs 2 Bezügegesetz 1972 (einmalige Entschädigung der Mitglieder des Nationalrates;
 Abschnitt I des Bezügegesetzes 1972 ist nach § 49e Abs 4 nicht mehr anzuwenden, siehe `BezugeG/Ruhebezug.lean`): VwGH 2006/15/0295 vom 28. 10. 2010 (ECLI:AT:VWGH:2010:2006150295.X02): „Voraussetzung für die einmalige Entschädigung/Zuwendung ist demnach, dass die Funktion über einen Mindestzeitraum ausgeübt wurde und der jeweilige Funktionär aus der Funktion ausgeschieden ist“. Der Rechtssatz betrifft die Steuerfreiheit nach § 67 Abs 3 EStG 1988 und nicht die Bezugsfortzahlung des BBezG; es trägt zum Modell nichts bei.
 
 ## Befunde
@@ -29,7 +33,7 @@ Abschnitt I des Bezügegesetzes 1972 ist nach § 49e Abs 4 nicht mehr anzuwenden
 * **Nie mehr als der Monatsbezug (`fortzahlung_unter_bezug`, `einkuenfte_mindern`):** Die monatliche Fortzahlung übersteigt den Monatsbezug nicht (87,5% plus Rundung); sie sinkt mit steigenden Einkünften (Abs 1a).
 * **Anrechnung früherer Leistungen (`nachAnrechnung`):** Eine frühere vergleichbare Leistung wird auf den Gesamtbetrag angerechnet (Abs 5). **Lesart:** Anrechnung des Gesamtbetrags; der Text sagt nicht, ob stattdessen die Monate verkürzt werden.
 
-**Annahmen und Lesarten:** (1) Die Sonderzahlungen werden mit 14/12 berücksichtigt (oben). (2) Die Einkünfte nach § 2 Abs 3 Z 5 bis 7 EStG (Einkünfte aus Land- und Forstwirtschaft, selbständiger Arbeit, Gewerbebetrieb: Z 5 bis 7 hängt von der Fassung ab) sind Jahresbeträge in Cent (Parameter). (2a) **Abs 1a gegen Abs 2 Z 2:** Einkünfte aus selbständiger Arbeit, Gewerbebetrieb und Land- und Forstwirtschaft mindern die Fortzahlung um ein Zwölftel (Abs 1a), während der Anspruch nach Abs 2 Z 2 endet, sobald ein Anspruch auf Geldleistungen „für eine sonstige Erwerbstätigkeit“ besteht. Lesart des Modells: Abs 1a ist die Sonderregel für diese Einkünfte; sie beenden die Fortzahlung nicht (`einkuenfte_mindern`), anderweitige Geldleistungen nach Abs 2 sind der Parameter `anderweitigNachMonaten`. Das Gesetz sagt das nicht ausdrücklich; keine Rechtsprechung (VfGH und VwGH zu § 6 BBezG: 0 Treffer; **nicht entschieden**). (3) Das Modell prüft einen Anspruch je Antragsmonat nicht: Die Zahl der Monate bis zum Anspruch auf Geldleistung nach Abs 2 ist ein Parameter (`anderweitigNachMonaten`). (4) Rundung auf 10 Cent nach § 7 Abs 3 BBezG (kaufmännisch, `Pyramide.rundeZehn`); die Bestimmungen über die Bezüge gelten für die Fortzahlung (Abs 6, nicht modelliert: Auszahlung im Voraus, Sonderzahlung).
+**Annahmen und Lesarten:** (1) Die Sonderzahlungen werden mit 14/12 berücksichtigt (oben). (2) Die Einkünfte nach § 2 Abs 3 Z 5 bis 7 EStG 1988 (Kapitalvermögen, Vermietung und Verpachtung, sonstige Einkünfte nach § 29; Parameter `einkuenfte`) sind Jahresbeträge in Cent. (2a) **Abs 1a gegen Abs 2 Z 2 (Issue #362, gelöst durch den Wortlaut des EStG und die Materialien):** Abs 1a erfasst nur die Einkünfte nach Z 5 bis 7; Einkünfte aus Land- und Forstwirtschaft, selbständiger Arbeit und Gewerbebetrieb sind Z 1 bis 3 und fallen nicht darunter. Eine selbständige Tätigkeit mindert die Fortzahlung daher nicht nach Abs 1a; das Modell nimmt sie als „sonstige Erwerbstätigkeit“ im Sinn von Abs 2 Z 2 (Lesart): Besteht ein Anspruch auf Geldleistungen dafür, endet die Fortzahlung (im Modell der Parameter `anderweitigNachMonaten`, bei Beginn der Tätigkeit mit Monat 0: `selbstaendig_beendet_fortzahlung`). Einkünfte nach Z 5 bis 7 beenden die Fortzahlung nicht, sondern mindern sie um ein Zwölftel (`einkuenfte_mindern`, `selbstaendig_beendet_fortzahlung`). Offen bleibt, ab welchem Monat ein „Anspruch auf Geldleistungen“ aus einer selbständigen Tätigkeit besteht (Parameter); keine Rechtsprechung (VfGH und VwGH zu § 6 BBezG: 0 Treffer; **nicht entschieden**). Berichtigung: Bis 10. 12. 2026 stand hier, Einkünfte aus selbständiger Arbeit minderten nur nach Abs 1a; das verwechselte Z 5 bis 7 mit Z 1 bis 3. (3) Das Modell prüft einen Anspruch je Antragsmonat nicht: Die Zahl der Monate bis zum Anspruch auf Geldleistung nach Abs 2 ist ein Parameter (`anderweitigNachMonaten`). (4) Rundung auf 10 Cent nach § 7 Abs 3 BBezG (kaufmännisch, `Pyramide.rundeZehn`); die Bestimmungen über die Bezüge gelten für die Fortzahlung (Abs 6, nicht modelliert: Auszahlung im Voraus, Sonderzahlung).
 
 ## Nicht modelliert
 
@@ -45,7 +49,9 @@ namespace AustrianLawLean.BezugeG.Fortzahlung
 open Pyramide (rundeZehn)
 
 /-- Monatliche Fortzahlung in Cent: 75% des Monatsbezuges `bezug` mal 14/12 (anteilsmäßige Sonderzahlungen), abzüglich
-    eines Zwölftels der Jahreseinkünfte `einkuenfte` (Cent; Abs 1a), nicht unter 0, gerundet auf 10 Cent. -/
+    eines Zwölftels der Jahreseinkünfte `einkuenfte` nach § 2 Abs 3 Z 5 bis 7 EStG 1988 (Kapitalvermögen, Vermietung und
+    Verpachtung, sonstige Einkünfte; Cent; Abs 1a), nicht unter 0, gerundet auf 10 Cent. Einkünfte aus selbständiger Arbeit
+    gehören nicht hierher (Z 2), sie wirken über Abs 2 Z 2 (`anderweitigNachMonaten`). -/
 def fortzahlungMonat (bezug einkuenfte : Nat) : Nat := rundeZehn (bezug * 1050 - einkuenfte * 100) 1200
 
 /-- Höchstdauer in Monaten: sechs, wenn das UTG einen anderen Beruf verbietet (Z 1), sonst drei (Z 2). -/
@@ -70,6 +76,16 @@ def nachAnrechnung (gesamt frueher : Nat) : Nat := gesamt - frueher
 /-- Monatsbezug 7 418,60 €: Fortzahlung 6 491,30 € ohne Einkünfte, 4 491,30 € mit Jahreseinkünften von 24 000 €. -/
 theorem fortzahlung_beispiel :
     fortzahlungMonat 741860 0 = 649130 ∧ fortzahlungMonat 741860 2400000 = 449130 := by
+  decide
+
+/-- Issue #362: Eine selbständige Tätigkeit (Einkünfte nach Z 2, nicht Z 5 bis 7) ist eine „sonstige Erwerbstätigkeit“ nach Abs 2 Z 2;
+    mit Anspruch auf Geldleistungen von Beginn an (`some 0`) bleiben null Monate und der Gesamtbetrag ist 0. Dagegen mindern
+    Einkünfte nach Z 5 bis 7 (hier 24 000 € Jahreseinkünfte, etwa aus Vermietung) die Fortzahlung nur um 2 000 € im Monat:
+    drei Monate zu 4 491,30 € = 13 473,90 €. -/
+theorem selbstaendig_beendet_fortzahlung :
+    fortzahlungsMonate false (some 0) = 0 ∧
+    gesamtFortzahlung true true false false (some 0) 741860 0 = 0 ∧
+    gesamtFortzahlung true true false false none 741860 2400000 = 1347390 := by
   decide
 
 /-- Sechs Monate bei Berufsverbot, drei sonst. -/

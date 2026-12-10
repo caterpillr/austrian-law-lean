@@ -11031,11 +11031,15 @@
       "dokumentnummer": "NOR40246516",
       "dateien": [
         "AustrianLawLean/EStG/Lohnsteuer.lean",
-        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean"
+        "AustrianLawLean/Faelle/Arbeitnehmerveranlagung.lean",
+        "AustrianLawLean/BezugeG/Fortzahlung.lean"
       ],
       "notiz": "NOR40280832 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 124b Z 500 NOR40280839): Abs 2 nennt „Freibeträge nach den §§ 105 und 105a“ (Aktivitätsfreibetrag neu); im Modell kein Freibetrag nach § 105 und keiner nach § 105a, Modell unverändert. Davor: nur Abs 2 zitiert.",
       "bekannt": [
         "NOR40280832"
+      ],
+      "historisch": [
+        "NOR40043539"
       ]
     },
     {
