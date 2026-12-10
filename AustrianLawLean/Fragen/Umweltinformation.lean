@@ -14,13 +14,15 @@ namespace AustrianLawLean.Fragen.Umweltinformation
 open UIG.Begriff IFG.Pflicht in
 /-- **Frage:** Ein börsennotierter Energieversorger steht zu 60 vH im Eigentum einer Stelle nach § 3 Abs 1
     Z 1 bis 3 UIG und erbringt öffentliche Dienstleistungen mit Bezug zu Wasser und Luft in Bundessache. Kann ich
-    dort Umweltinformationen verlangen? **Antwort:** Ja, nach § 3 Abs 1 Z 4 UIG besteht
+    dort Umweltinformationen verlangen? **Antwort:** Ja (`Wertung.ja`), nach § 3 Abs 1 Z 4 UIG besteht
     Informationspflicht (Kapitalmehrheit begründet nach § 3 Abs 3 Z 1 die Vermutung beherrschenden Einflusses,
-    sie ist widerlegbar), während § 13 Abs 3 IFG börsennotierte Gesellschaften vom IFG ausnimmt. -/
+    sie ist widerlegbar), während § 13 Abs 3 IFG börsennotierte Gesellschaften vom IFG ausnimmt.
+    **Wertungsannahmen:** `umweltOeffentlicheAufgabe := Wertung.ja`, `vermutungWiderlegt := Wertung.nein`
+    (`unterAufsicht` und `sonstBeherrschenderEinfluss` bleiben `Wertung.offen`). -/
 theorem frage_boersennotierter_versorger :
     informationspflichtig
-      (.privat { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 60,
-                 boersennotiertOderAbhaengig := true }) true = true ∧
+      (.privat { umweltOeffentlicheAufgabe := .ja, kapitalAnteilVH := 60,
+                 vermutungWiderlegt := .nein, boersennotiertOderAbhaengig := true }) true = .ja ∧
     IFG.Pflicht.Privat.informationspflichtig
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true,
         beteiligungVH := 60, boersennotiertOderAbhaengig := true } = false := by
@@ -31,15 +33,21 @@ open UIG.Begriff UIG.Schranken UIG.Zugang in
     Hinweis auf ein Betriebsgeheimnis des Betreibers verweigern? **Antwort:** Nein, nach § 4 Abs 2 Z 4
     iVm § 6 Abs 2 UIG greifen die Ablehnungsgründe des § 6 Abs 2 (einschließlich Geschäfts- und
     Betriebsgeheimnissen) bei solchen Kerndaten nicht; nur ein Grund des § 6 Abs 1 könnte entgegenstehen
-    (VwGH Ra 2023/03/0110 L06), und das öffentliche Interesse nach § 6 Abs 4 ist abzuwägen. -/
+    (VwGH Ra 2023/03/0110 L06), und das öffentliche Interesse nach § 6 Abs 4 ist abzuwägen.
+    **Wertungsannahmen:** `blossAbstrakteRechtsfrage := Wertung.nein`, `unklarOhnePraezisierung := Wertung.nein`,
+    kein Grund nach § 6 Abs 1 (`Abs1.keine`), schutzwürdiges Betriebsgeheimnis nach § 6 Abs 2 Z 4 und Abs 3
+    (`geschuetzt`, `rueckschlussMoeglich`, `nichtGeringfuegigerNachteil` jeweils `Wertung.ja`,
+    `blossAnsehensminderung := Wertung.nein`); `oeffentlichesInteresseUeberwiegt` bleibt `Wertung.offen`. -/
 theorem frage_grenzwertueberschreitung_gegen_geheimnis :
     let geheim : Abs2 :=
       { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true,
-            nichtGeringfuegigerNachteil := true } }
+          { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+            nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } }
     entscheide (.behoerdeOderAufsichtsorgan false)
-      { gegenstand := { kategorie := some .z2Faktoren },
-        schranken := { kern := some .grenzwertUeberschreitung, abs2 := geheim } } = .mitteilung := by
+      { gegenstand := { kategorie := some .z2Faktoren, blossAbstrakteRechtsfrage := .nein },
+        unklarOhnePraezisierung := .nein,
+        schranken := { kern := .kern .grenzwertUeberschreitung, abs1 := Abs1.keine, abs2 := geheim } }
+      = .mitteilung := by
   decide
 
 open UIG.Schranken in
@@ -49,15 +57,24 @@ open UIG.Schranken in
     Anwendung von Art 4 Abs 4 RL 2003/4/EG (Analogie zu VwGH Ra 2018/07/0346 L01 und Ra 2019/05/0078 L09 aus
     Verfahren zum NÖ AuskunftsG) ist der von vornherein trennbare freie Teil im Wege der Teilmitteilung
     herauszugeben; nur wenn eine Trennung erst durch aktive Schwärzungen herzustellen wäre, verneint der VwGH
-    eine Herausgabepflicht. -/
+    eine Herausgabepflicht. **Wertungsannahmen:** keine Kerndaten (`kern := KernDatenLage.keine`), kein Grund
+    nach § 6 Abs 1 (`Abs1.keine`), kein überwiegendes öffentliches Interesse nach § 6 Abs 4
+    (`oeffentlichesInteresseUeberwiegt := Wertung.nein`), schutzwürdiges Betriebsgeheimnis ohne bloße
+    Ansehensminderung (`geschuetzt`, `rueckschlussMoeglich`, `nichtGeringfuegigerNachteil` jeweils `Wertung.ja`,
+    `blossAnsehensminderung := Wertung.nein`), `nurTeilBetroffen := Wertung.ja`,
+    `vonVornhereinTrennbar := Wertung.ja` (bzw. `Wertung.nein` bei `nurDurchSchwaerzungTrennbar := Wertung.ja`). -/
 theorem frage_teilmitteilung_und_schwaerzung :
     let geheim : SchrankenLage :=
-      { abs2 := { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true, nichtGeringfuegigerNachteil := true } } }
-    pruefeMitAussonderung geheim { nurTeilBetroffen := true, vonVornhereinTrennbar := true }
+      { kern := .keine,
+        abs1 := Abs1.keine,
+        abs2 := { z4Geschaeftsgeheimnis :=
+          { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+            nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } },
+        oeffentlichesInteresseUeberwiegt := .nein }
+    pruefeMitAussonderung geheim { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .ja }
       = .teilmitteilung ∧
     pruefeMitAussonderung geheim
-      { nurTeilBetroffen := true, vonVornhereinTrennbar := false, nurDurchSchwaerzungTrennbar := true }
+      { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .nein, nurDurchSchwaerzungTrennbar := .ja }
       = .vollAblehnungAbs2 := by
   decide
 
@@ -69,12 +86,18 @@ open AVG.Fristen UIG.Zugang in
     **Antwort:** Nein, die einmonatige Frist endete nach beiden Fristlesarten vor dem 8. Juni 2026 (ohne
     Verschiebung nach § 33 Abs 2 AVG am 4. Juni, mit Verschiebung wegen Fronleichnam am 5. Juni); in beiden
     Lesarten kommt die Verlängerung am 8. Juni zu spät (§ 5 Abs 6 Satz 3 UIG: „vor Ablauf der einmonatigen
-    Frist“). -/
+    Frist“). **Wertungsannahme:** geprüft in beiden Fristlesarten sowohl für `umfangOderKomplexitaet := Wertung.ja`
+    als auch für `Wertung.offen` (die verspätete Verständigung bleibt in beiden Fällen unwirksam, allgemein
+    `verspaetete_verlaengerung_unwirksam`). -/
 theorem frage_verspaetete_fristverlaengerung :
-    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
-      = tagNr 2026 6 4 ∧
-    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
-      = tagNr 2026 6 5 := by
+    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .ja (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 4) ∧
+    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .offen (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 4) ∧
+    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .ja (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 5) ∧
+    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .offen (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 5) := by
   decide
 
 open UIG.Zugang in
@@ -86,12 +109,14 @@ open UIG.Zugang in
     kein § 76 AVG in der faktischen Phase) gegen eine Gebühr ohne Verordnung sprechen, § 5 Abs 5 Satz 3 jedoch als
     Kann-Bestimmung gefasst ist, Satz 4 eine angemessene Höhe nennt und im RIS keine VwGH-Rechtsprechung dazu
     gefunden wurde (private Stellen nach § 3 Abs 1 Z 4 trennt das Modell gesondert); Bundesstempelgebühren und
-    Bundesverwaltungsabgaben entfallen jedenfalls nach § 16 UIG. -/
+    Bundesverwaltungsabgaben entfallen jedenfalls nach § 16 UIG. **Wertungsannahme:**
+    `angemesseneObergrenzeCent := some 1000` (ohne Obergrenze ergibt `pruefeBereitstellungsKosten`
+    `KostenBeurteilung.offenAngemessenheit`). -/
 theorem frage_kostenersatz_ohne_verordnung :
-    pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := 1000 }
+    pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := some 1000 }
       = .offenOhneVerordnung ∧
     pruefeBereitstellungsKosten
-      { betragCent := 500, angemesseneObergrenzeCent := 1000, privateStelleZ4 := true }
+      { betragCent := 500, angemesseneObergrenzeCent := some 1000, privateStelleZ4 := true }
       = .offenOhneVerordnungPrivat ∧
     abgabenfreiheitUig16 .bundesstempelgebuehr = .befreit := by
   decide
