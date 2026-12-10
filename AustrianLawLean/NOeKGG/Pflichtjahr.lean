@@ -61,6 +61,11 @@ einschränken, die Abfrage ist daher nicht auf Niederösterreich beschränkt. Ke
 gefunden; alles hier ist Wortlaut. Zum Schulbeginn bei Geburtstag am 1. September deckt sich die
 Annahme mit einer Veröffentlichung des Amtsportals oesterreich.gv.at (keine Rechtsnorm; siehe
 `SchPflG/Schulpflicht.lean`, Issue 80). Materialien zu § 19a (‚inklusive‘) wurden nicht gelesen.
+Abgefragt (Issue #80, Stand 9. 12. 2026): Volltextsuche der RIS-OGD-API in Vwgh, Vfgh und Lvwg zu Schulpflicht mit
+Geburtstag am 1. September: keine Treffer zu § 2 SchPflG (nur LVwG Tirol, Geschäftszahl LVwG-2024/32/0517-6, § 24 Abs 4,
+Volksschule nicht besucht; Bvwg-Treffer nach den Geschäftszahlen Fremdenrecht, nicht gelesen). Die 15a-Vereinbarung ist im RIS als Gesetzesnummer 20012012
+geführt; deren Erläuterungen und die Landtagsmaterialien zu § 19a wurden (parlament.gv.at liefert nur Weiterleitungen,
+landtag-noe.at ist nicht freigegeben) nicht gelesen.
 
 ## Befunde
 
@@ -320,6 +325,17 @@ theorem haeuslich_lage :
       = .vorschreibungDurchBescheid ∧
     haeuslichLage { anzeigeMonat := some 12 } = .anzeigeFehlt ∧
     haeuslichLage { sprachfoerderbedarf := true } = .anzeigeFehlt := by
+  decide
+
+/-- Issue #80, Grenze beidseitig: Kind vom 31. August, 1. September und 2. September 2021. Die ersten beiden
+    haben „bis inklusive 1. September“ 2026 den 5. Geburtstag (Pflichtjahr 2026, Schulbeginn 2027); das dritte
+    erst 2027 (Schulbeginn 2028). -/
+example :
+    ersterPflichtjahr ⟨2021, 8, 31⟩ = 2026 ∧ ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧
+    ersterPflichtjahr ⟨2021, 9, 2⟩ = 2027 ∧
+    schulbeginnJahr ⟨2021, 8, 31⟩ = 2027 ∧ schulbeginnJahr ⟨2021, 9, 1⟩ = 2027 ∧
+    schulbeginnJahr ⟨2021, 9, 2⟩ = 2028 ∧
+    hatFuenftenBis ⟨2021, 9, 1⟩ 2026 = true ∧ hatFuenftenBis ⟨2021, 9, 2⟩ 2026 = false := by
   decide
 
 /-- Beispiele für den Status: Kind vom 15. März 2021 (Pflichtjahr 2026), vom 1. September 2021

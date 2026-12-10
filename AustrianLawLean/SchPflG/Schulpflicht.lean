@@ -102,6 +102,11 @@ September vollendet, ist im betreffenden Schuljahr daher nicht schulpflichtig.�
 das Lebensjahr nach dem 1. September vollendet; wann ein am 1. September geborenes Kind (Vollendung mit Ablauf des
 31. August, VwGH 95/08/0240) beginnt, sagt es nicht; es widerspricht Annahme 2 nicht. Eine Entscheidung zu
 genau diesem Geburtstag, ein Erlass oder Materialien dazu wurden nicht gefunden (Issue 80, teilweise).
+Abgefragt (Issue #80, Stand 9. 12. 2026): Volltextsuche der RIS-OGD-API mit „Schulpflicht 1. September Geburtstag
+sechsten Lebensjahr“ und „Schulpflichtgesetz Vollendung sechstes Lebensjahr 1. September“ in Vwgh, Vfgh, Lvwg und Bvwg:
+keine Entscheidung zu § 2 Abs 1 (einziger Lvwg-Treffer LVwG Tirol LVwG-2024/32/0517-6 betrifft § 24 Abs 4; die Bvwg-Treffer
+nach den Geschäftszahlen Fremdenrecht, nicht gelesen). Erläuterungen zur 15a-Vereinbarung Elementarpädagogik (RIS-Gesetzesnummer 20012012) und
+Landtagsmaterialien zu § 19a NÖ KG nicht erreichbar bzw. nicht freigegeben, daher nicht gelesen.
 
 Zu § 24 Abs 4 (Issue #94, teilweise): Fassungsgeschichte nach RIS: Bis 31. August 2018 war die Verletzung der Pflicht zum
 regelmäßigen Schulbesuch nach § 24 Abs 4 (NOR40163134) „erst nach erfolgloser Durchführung der Maßnahmen gemäß § 25 Abs. 2 bis 6“
