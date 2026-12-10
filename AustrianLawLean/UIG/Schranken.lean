@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UIG.Begriff
 import AustrianLawLean.DSG.Grundrecht
 
@@ -112,9 +113,10 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
 * **VwGH 2010/03/0035** (ECLI:AT:VWGH:2012:2010030035.X05), Rechtssatz: Eine Ablehnung wegen „zu allgemein
   geblieben“ (§ 6 Abs 1 Z 3 UIG) ist nur nach einem vorherigen Verbesserungsauftrag zulässig (`zuAllgemein`).
   Das Modell erzwingt den Verbesserungsauftrag nicht: `UIG.Zugang.entscheide` liefert bei
-  `unklarOhnePraezisierung = true` `praezisierungAuftragen`, nimmt aber bei `zuAllgemein = true` ohne dieses
-  Feld auch unmittelbar `ablehnungAbs1` an. Wer `zuAllgemein` setzt, behauptet damit, der Auftrag sei bereits
-  erteilt und das Begehren trotzdem zu allgemein geblieben (stille Annahme des Aufrufers, nicht geprüft).
+  `unklarOhnePraezisierung = Wertung.ja` `praezisierungAuftragen`, nimmt aber bei `zuAllgemein = Wertung.ja`
+  und `unklarOhnePraezisierung = Wertung.nein` (bei `oeffentlichesInteresseUeberwiegt = Wertung.nein`) auch
+  unmittelbar `ablehnungAbs1` an. Wer `zuAllgemein = Wertung.ja` setzt, behauptet damit, der Auftrag sei
+  bereits erteilt und das Begehren trotzdem zu allgemein geblieben (stille Annahme des Aufrufers, nicht geprüft).
 * **VwGH 2006/07/0083** (29. 5. 2008, ECLI:AT:VWGH:2008:2006070083.X03, ausschließlich zu **§ 6 Abs 1 Z 4 UIG 1993**,
   nicht zu Z 1!), Rechtssatz: Der eng auszulegende Ausnahmegrund („Material, das gerade vervollständigt wird,
   noch nicht abgeschlossene Schriftstücke oder nicht aufbereitete Daten“) findet nur Anwendung, wenn das
@@ -198,7 +200,7 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen
 
 **Rechtsprechung:** VwGH Ra 2018/07/0346 (24. 5. 2018), `ECLI:AT:VWGH:2018:RA2018070346.L01` (bestätigt in Ra 2019/05/0078, `ECLI:AT:VWGH:2019:RA2019050078.L09`, jeweils aus NÖ-Verfahren): „Ein aktives Tätigwerden und Verändern der vorhandenen Informationen durch die Vornahme von ‚simplen Schwärzungen‘ geheimzuhaltender Daten ist hingegen nicht vorgeschrieben. Entscheidend für die Verpflichtung zur Bekanntgabe ist allein die von vornherein gegebene Trennbarkeit der vertraulichen und geheimen Daten von den Daten, denen keine Mitteilungsschranken entgegenstehen.“ Demgegenüber betont EuGH C-619/19 (20. 1. 2021), Rn. 66, dass die Behörde „gemäß Art. 4 Abs. 4 der Richtlinie 2003/4 prüfen [muss], ob bestimmte beantragte Informationen von den Informationen getrennt werden können, die unter die anwendbare Ausnahme vom Zugangsrecht fallen, so dass sie eine teilweise Bekanntgabe vornehmen kann.“ Auch das BVwG (W127 2304305-1, 10. 4. 2026, `ECLI:AT:BVWG:2026:W127.2304305.1.01`) wendet Rn. 66 an, ohne die VwGH-Einschränkung „von vornherein“ zu nennen; ob das einen Maßstabsunterschied zum VwGH bedeutet, ist offen.
 
-**Modell:** folgt der VwGH-Linie in `pruefeMitAussonderung` (als richtlinienkonforme Anwendung / Analogie bei § 5 Abs 3 UIG): Nur bei `vonVornhereinTrennbar = true` (und aussonderbarem Tatbestand: § 6 Abs 1 Z 1, Z 4 oder § 6 Abs 2) entsteht `TeilmitteilungErgebnis.teilmitteilung`; bloße Schwärzbarkeit (`nurDurchSchwaerzungTrennbar = true`, `vonVornhereinTrennbar = false`) löst im Modell keine Teilmitteilungspflicht aus (`schwaerzung_allein_keine_teilmitteilungspflicht`).
+**Modell:** folgt der VwGH-Linie in `pruefeMitAussonderung` (als richtlinienkonforme Anwendung / Analogie bei § 5 Abs 3 UIG): Nur bei `vonVornhereinTrennbar = Wertung.ja` (und `nurTeilBetroffen = Wertung.ja` sowie aussonderbarem Tatbestand: § 6 Abs 1 Z 1, Z 4 oder § 6 Abs 2) entsteht `TeilmitteilungErgebnis.teilmitteilung`; bloße Schwärzbarkeit (`nurDurchSchwaerzungTrennbar = Wertung.ja`, `vonVornhereinTrennbar = Wertung.nein`) löst im Modell keine Teilmitteilungspflicht aus (`schwaerzung_allein_keine_teilmitteilungspflicht`), und offene Trennbarkeit führt ehrlich zu `TeilmitteilungErgebnis.offenTeilmitteilung`.
 
 ## Befunde
 
@@ -270,14 +272,44 @@ Rechtssatz (L06) vorgibt. Nicht-trivial sind die Verknüpfungen mit `DSG.Grundre
 `kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen`, `emissionen_mit_personenbezug_spannung_rl_dsg`) sowie
 die Zusammenspiel-Sätze `missbrauch_keine_teilmitteilung` und `kerndaten_bleiben_vollmitteilung`.
 
-**Annahmen:** (1) Ob ein Ablehnungsgrund nach Abs 1 oder Abs 2 Z 1, 2, 5, 6, 7 negative Auswirkungen
-hat und wie die Interessenabwägung des Abs 4 im Einzelfall ausgeht, sind Parameter. (2) `pruefeSchranken`
+**Annahmen:** (1) Ob ein Ablehnungsgrund nach Abs 1 oder Abs 2 Z 1, 2, 4, 5, 6, 7 negative Auswirkungen
+hat und wie die Interessenabwägung des Abs 4 im Einzelfall ausgeht, sind Wertungsparameter
+(`Grundlagen.Wertung.Wertung`, siehe Abschnitt „Wertungen“). (2) `pruefeSchranken`
 betrachtet die ungeteilte Information; die Aussonderung abtrennbarer Teile modelliert `pruefeMitAussonderung`
-als richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01 (von vornherein gegebene Trennbarkeit
-als Parameter). (3) Die Äußerungsfrist des § 7 Abs 1 wird als 14 Tage gelesen (siehe oben, Lesart). (4) Bei
-`pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = some _`) neben § 6 Abs 2 Z 3 UIG die
-Eingriffsrechtfertigung nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile`) herangezogen; bei Nicht-Kerndaten
-entscheidet allein das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht`) samt Abwägung nach Abs 4; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens formalisiert.
+als richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01 (Betroffenheit nur eines Teils und
+von vornherein gegebene Trennbarkeit als `Wertung`). (3) Die Äußerungsfrist des § 7 Abs 1 wird als 14 Tage
+gelesen (siehe oben, Lesart). (4) Bei `pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = some _`) neben
+§ 6 Abs 2 Z 3 UIG die Eingriffsrechtfertigung nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile`) herangezogen;
+bei Nicht-Kerndaten entscheidet allein das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht`) samt
+Abwägung nach Abs 4 (`abs4Ueberwiegt` als `Wertung`); Detailfragen der Art 6 und 86 DSGVO sind nicht eigens
+formalisiert.
+
+## Wertungen (AP 177)
+
+Sämtliche unbestimmten Rechtsbegriffe, Beurteilungen und Abwägungen dieses Moduls sind als
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) bzw. als dreiwertige Lagetypen mit Voreinstellung `offen`
+ohne stille Vorentscheidung modelliert: alle fünf Felder von `Abs1`, alle vier Felder von `Geschaeftsgeheimnis`,
+die Wertungsfelder von `Abs2` (`z1SicherheitVerteidigung`, `z2Umweltschutz`, `z5GeistigesEigentum`,
+`z6VertraulicheBeratung`, `z7Gerichtsverfahren`, `nurZpoUnerlangbar`) sowie `PersonenDatenLage` für
+`z3PersonenDaten` (Voreinstellung `PersonenDatenLage.offen`; die Wertungsfelder in `DSG.Grundrecht` (`Bool`)
+bleiben außerhalb dieses Moduls, und `PersonenDatenLage.offen` bündelt hier beide Dimensionen), `KernDatenLage`
+für `SchrankenLage.kern` (Voreinstellung `KernDatenLage.offen`),
+`SchrankenLage.oeffentlichesInteresseUeberwiegt`, `InterneMitteilungPruefung.haetteBereitgestelltWerdenMuessen`,
+`InterneMitteilungPruefung.konkreteBeeintraechtigungAbsehbar` und `abwaegungAbs4`, der Parameter
+`geheimnisMoeglich` in `betroffenenBeteiligung`, der Parameter `abs4Ueberwiegt` in `pruefeDatenschutzNebenUIG`
+sowie alle drei Felder von `Teilbarkeit` (`nurTeilBetroffen`, `vonVornhereinTrennbar`,
+`nurDurchSchwaerzungTrennbar`). `Abs1.erfuellt`, `Geschaeftsgeheimnis.schutzwuerdig`, `Abs2.grundVorhanden` und
+`Abs1.aussonderbar` verknüpfen diese Wertungen nach Kleene. Die Ergebnistypen tragen eigene Offen-Ausgänge
+(`SchrankenErgebnis.offenSchranken`, `InterneMitteilungErgebnis.offenTatbestand`,
+`InterneMitteilungErgebnis.offenBeeintraechtigung`, `InterneMitteilungErgebnis.offenAbwaegung`,
+`DatenschutzErgebnis.z3AbwaegungUIG` mit `Wertung`, `TeilmitteilungErgebnis.offenTeilmitteilung`) und kollabieren
+bei offenen Wertungen niemals still zu einer Freigabe oder Ablehnung. Monotonie und Bestimmtheit sind bewiesen
+(`pruefeSchranken_mono`, `pruefeSchranken_bestimmt_bleibt`, `pruefeInterneMitteilung_bestimmt_bleibt`,
+`pruefeMitAussonderung_mono`, `pruefeMitAussonderung_bestimmt_bleibt`).
+
+Bewusst als `Bool` verbleiben reine Sachverhalts- und Verfahrensfragen: die Tatsachen- und Verfahrensfelder in
+`InterneMitteilungPruefung` (`verliessInterneSphaere`, `vorEingangOeffentlich`, `ausExternerQuelle`,
+`einzelfallGeprueft`, `verfahrenAbgeschlossen`) sowie `mitgeteiltTrotzWiderspruch` in `betroffenenBeteiligung`.
 
 ## Nicht modelliert
 
@@ -295,6 +327,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UIG.Schranken
 
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.DSG
 
 /-- Die fünf Kerngruppen des § 4 Abs 2 UIG, für die die Ablehnungsgründe des § 6 Abs 2 nicht gelten. -/
@@ -313,165 +346,430 @@ inductive KernKategorie where
   | ressourcenAggregiert
   deriving DecidableEq, Repr
 
-/-- Mitteilungsschranken des § 6 Abs 1 Z 1 bis 4 UIG (gelten für alle Umweltinformationen). -/
+/-- Mitteilungsschranken des § 6 Abs 1 Z 1 bis 4 UIG (gelten für alle Umweltinformationen).
+    Sämtliche Felder sind Wertungs- bzw. Beurteilungsfragen (`Wertung`, Voreinstellung `Wertung.offen`). -/
 structure Abs1 where
-  /-- § 6 Abs 1 Z 1: Interne Mitteilungen. -/
-  interneMitteilung : Bool := false
-  /-- § 6 Abs 1 Z 2: Offenbar missbräuchlich (VwGH Ro 2023/02/0016: wirtschaftliche Ziele oder
-      erfolglose Akteneinsicht allein genügen nicht; VwGH Ra 2022/04/0089: Tatsachen, die dem Auskunftswerber
-      aus eigener Wahrnehmung bekannt sind, sind als missbräuchlich anzusehen). -/
-  offenbarMissbraeuchlich : Bool := false
-  /-- § 6 Abs 1 Z 3: Zu allgemein geblieben (nach Präzisierungsauftrag nach § 5 Abs 1, VwGH 2010/03/0035). -/
-  zuAllgemein : Bool := false
+  /-- § 6 Abs 1 Z 1: Interne Mitteilungen (Wertung, Voreinstellung `Wertung.offen`). -/
+  interneMitteilung : Wertung := .offen
+  /-- § 6 Abs 1 Z 2: Offenbar missbräuchlich (Wertung, Voreinstellung `Wertung.offen`; VwGH Ro 2023/02/0016:
+      wirtschaftliche Ziele oder erfolglose Akteneinsicht allein genügen nicht; VwGH Ra 2022/04/0089 L09 —
+      Stammrechtssatz aus 2014/02/0006 zum AuskunftspflichtG, im RIS bei § 6 Abs 1 Z 2 UIG verzeichnet:
+      Tatsachen, die dem Auskunftswerber ohnehin aus eigener Wahrnehmung bekannt sind, sind als missbräuchlich
+      anzusehen). -/
+  offenbarMissbraeuchlich : Wertung := .offen
+  /-- § 6 Abs 1 Z 3: Zu allgemein geblieben (nach Präzisierungsauftrag nach § 5 Abs 1, VwGH 2010/03/0035;
+      Wertung, Voreinstellung `Wertung.offen`). -/
+  zuAllgemein : Wertung := .offen
   /-- § 6 Abs 1 Z 4: Material in Vervollständigung, unabgeschlossene Schriftstücke, unaufbereitete
       Daten (VwGH 2006/07/0083 X03, zu § 6 Abs 1 Z 4 UIG 1993: maßgebend ist ausschließlich, ob das Dokument
-      fertig ist; fertige Dokumente fallen nicht unter Z 4). -/
-  unabgeschlossen : Bool := false
+      fertig ist; fertige Dokumente fallen nicht unter Z 4; Wertung, Voreinstellung `Wertung.offen`). -/
+  unabgeschlossen : Wertung := .offen
   /-- Zum Test der Rechtsprechung (VwGH Ro 2023/02/0016): Bloße Angabe wirtschaftlicher Ziele oder
-      erfolgloser anderer Akteneinsicht; für sich kein Ablehnungsgrund. Das Feld hat im Modell absichtlich
-      keine Wirkung (`erfuellt` liest es nicht). -/
-  nurWirtschaftlicheZieleOderAkteneinsicht : Bool := false
+      erfolgloser anderer Akteneinsicht; für sich kein Ablehnungsgrund (Wertung, Voreinstellung `Wertung.offen`).
+      Das Feld hat im Modell absichtlich keine Wirkung (`Abs1.erfuellt` liest es nicht). -/
+  nurWirtschaftlicheZieleOderAkteneinsicht : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Ist ein Tatbestand des § 6 Abs 1 erfüllt? -/
-def Abs1.erfuellt (a : Abs1) : Bool :=
-  a.interneMitteilung || a.offenbarMissbraeuchlich || a.zuAllgemein || a.unabgeschlossen
+/-- Ausdrückliche Annahme, dass keiner der vier Tatbestände des § 6 Abs 1 Z 1 bis 4 UIG erfüllt ist
+    (keine Voreinstellung; Aufrufer nennen die Annahme im Docstring). -/
+def Abs1.keine : Abs1 :=
+  { interneMitteilung := .nein, offenbarMissbraeuchlich := .nein,
+    zuAllgemein := .nein, unabgeschlossen := .nein }
+
+/-- Informationsordnung auf `Abs1`: verfeinert alle fünf Wertungen komponentenweise. -/
+def Abs1.Verfeinert (a a' : Abs1) : Prop :=
+  Wertung.Verfeinert a.interneMitteilung a'.interneMitteilung ∧
+  Wertung.Verfeinert a.offenbarMissbraeuchlich a'.offenbarMissbraeuchlich ∧
+  Wertung.Verfeinert a.zuAllgemein a'.zuAllgemein ∧
+  Wertung.Verfeinert a.unabgeschlossen a'.unabgeschlossen ∧
+  Wertung.Verfeinert a.nurWirtschaftlicheZieleOderAkteneinsicht a'.nurWirtschaftlicheZieleOderAkteneinsicht
+
+/-- Ist ein Tatbestand des § 6 Abs 1 erfüllt (`Wertung`, Kleene-„oder“ der Z 1 bis 4)? Ein `Wertung.ja` genügt
+    auch bei offenen übrigen Ziffern; `Wertung.nein` erfordert, dass alle vier Ziffern verneint sind. -/
+def Abs1.erfuellt (a : Abs1) : Wertung :=
+  Wertung.oder (Wertung.oder a.interneMitteilung a.offenbarMissbraeuchlich)
+    (Wertung.oder a.zuAllgemein a.unabgeschlossen)
+
+/-- **Satz (Monotonie von `Abs1.erfuellt`).** -/
+theorem abs1_erfuellt_mono {a a' : Abs1} (h : a.Verfeinert a') :
+    Wertung.Verfeinert a.erfuellt a'.erfuellt := by
+  rcases h with ⟨h1, h2, h3, h4, _⟩
+  exact Wertung.oder_mono (Wertung.oder_mono h1 h2) (Wertung.oder_mono h3 h4)
 
 /-- Voraussetzungen für ein schutzwürdiges Geschäfts- und Betriebsgeheimnis nach § 6 Abs 2 Z 4 iVm
-    Abs 3 UIG. -/
+    Abs 3 UIG. Alle vier Felder sind Wertungen (`Wertung`, Voreinstellung `Wertung.offen`). -/
 structure Geschaeftsgeheimnis where
-  /-- § 6 Abs 2 Z 4: Durch innerstaatliches oder Unionsrecht geschütztes Geheimnis berührt. -/
-  geschuetzt : Bool := false
-  /-- § 6 Abs 3 Satz 1: Unmittelbare oder mittelbare Offenlegung durch Rückschlüsse möglich. -/
-  rueckschlussMoeglich : Bool := false
-  /-- § 6 Abs 3 Satz 1: Mehr als bloß geringfügiger wirtschaftlicher Nachteil droht. -/
-  nichtGeringfuegigerNachteil : Bool := false
+  /-- § 6 Abs 2 Z 4: Durch innerstaatliches oder Unionsrecht geschütztes Geheimnis berührt
+      (Wertung, Voreinstellung `Wertung.offen`). -/
+  geschuetzt : Wertung := .offen
+  /-- § 6 Abs 3 Satz 1: Unmittelbare oder mittelbare Offenlegung durch Rückschlüsse möglich
+      (Wertung, Voreinstellung `Wertung.offen`). -/
+  rueckschlussMoeglich : Wertung := .offen
+  /-- § 6 Abs 3 Satz 1: Mehr als bloß geringfügiger wirtschaftlicher Nachteil droht
+      (Wertung, Voreinstellung `Wertung.offen`). -/
+  nichtGeringfuegigerNachteil : Wertung := .offen
   /-- § 6 Abs 3 Satz 2: Der Nachteil beruht bloß auf Ansehensminderung wegen Bekanntwerdens
-      umweltbelastender Tätigkeiten (dann kein schutzwürdiges Interesse). -/
-  blossAnsehensminderung : Bool := false
+      umweltbelastender Tätigkeiten (dann kein schutzwürdiges Interesse; Wertung, Voreinstellung
+      `Wertung.offen`). -/
+  blossAnsehensminderung : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 2 Z 4 iVm Abs 3 UIG: Schutzwürdiges Geschäfts- oder Betriebsgeheimnis. -/
-def Geschaeftsgeheimnis.schutzwuerdig (g : Geschaeftsgeheimnis) : Bool :=
-  g.geschuetzt && g.rueckschlussMoeglich && g.nichtGeringfuegigerNachteil && !g.blossAnsehensminderung
+/-- Ausdrückliche Annahme, dass kein geschütztes Geschäfts- oder Betriebsgeheimnis berührt ist
+    (`geschuetzt := Wertung.nein`, womit `Geschaeftsgeheimnis.schutzwuerdig` bereits `Wertung.nein` ist). -/
+def Geschaeftsgeheimnis.keines : Geschaeftsgeheimnis :=
+  { geschuetzt := .nein }
 
-/-- § 6 Abs 2 Z 1 bis 7 UIG (gelten nur außerhalb von § 4 Abs 2). -/
+/-- Informationsordnung auf `Geschaeftsgeheimnis`: verfeinert alle vier Wertungen komponentenweise. -/
+def Geschaeftsgeheimnis.Verfeinert (g g' : Geschaeftsgeheimnis) : Prop :=
+  Wertung.Verfeinert g.geschuetzt g'.geschuetzt ∧
+  Wertung.Verfeinert g.rueckschlussMoeglich g'.rueckschlussMoeglich ∧
+  Wertung.Verfeinert g.nichtGeringfuegigerNachteil g'.nichtGeringfuegigerNachteil ∧
+  Wertung.Verfeinert g.blossAnsehensminderung g'.blossAnsehensminderung
+
+/-- § 6 Abs 2 Z 4 iVm Abs 3 UIG: Schutzwürdiges Geschäfts- oder Betriebsgeheimnis (`Wertung`, Kleene-„und“).
+    Bereits ein `Wertung.nein` bei den positiven Merkmalen oder `blossAnsehensminderung = Wertung.ja` ergibt
+    `Wertung.nein`; `Wertung.ja` verlangt die ausdrückliche Entscheidung aller vier Merkmale. -/
+def Geschaeftsgeheimnis.schutzwuerdig (g : Geschaeftsgeheimnis) : Wertung :=
+  Wertung.und (Wertung.und g.geschuetzt g.rueckschlussMoeglich)
+    (Wertung.und g.nichtGeringfuegigerNachteil (Wertung.nicht g.blossAnsehensminderung))
+
+/-- **Satz (Monotonie von `Geschaeftsgeheimnis.schutzwuerdig`).** -/
+theorem geschaeftsgeheimnis_schutzwuerdig_mono {g g' : Geschaeftsgeheimnis} (h : g.Verfeinert g') :
+    Wertung.Verfeinert g.schutzwuerdig g'.schutzwuerdig := by
+  rcases h with ⟨h1, h2, h3, h4⟩
+  exact Wertung.und_mono (Wertung.und_mono h1 h2) (Wertung.und_mono h3 (Wertung.nicht_mono h4))
+
+/-- Einordnung personenbezogener Daten für § 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 DSG.
+    Ohne Angabe bleibt die Datenschutzprüfung `offen` (keine stille Annahme, dass keine personenbezogenen
+    Daten betroffen seien). -/
+inductive PersonenDatenLage where
+  /-- Noch nicht geprüft, ob schutzwürdige personenbezogene Daten betroffen sind. -/
+  | offen
+  /-- Ausdrücklich keine personenbezogenen Daten betroffen (§ 6 Abs 2 Z 3 greift nicht). -/
+  | keine
+  /-- Personenbezogene Daten betroffen; ob ein schutzwürdiges Geheimhaltungsinteresse besteht, prüft
+      `DSG.Grundrecht.interesseBesteht`. -/
+  | betroffen (datum : Grundrecht.Datum)
+  deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `PersonenDatenLage`: `offen` wird durch jede konkrete Feststellung verfeinert. -/
+def PersonenDatenLage.Verfeinert (p p' : PersonenDatenLage) : Prop :=
+  p = .offen ∨ p = p'
+
+/-- Wertung für § 6 Abs 2 Z 3 UIG aus `PersonenDatenLage`. -/
+def PersonenDatenLage.grundVorhanden : PersonenDatenLage → Wertung
+  | .offen => .offen
+  | .keine => .nein
+  | .betroffen d => Wertung.ofBool (Grundrecht.interesseBesteht d)
+
+/-- **Satz (Monotonie von `PersonenDatenLage.grundVorhanden`).** -/
+theorem personenDatenLage_grundVorhanden_mono {p p' : PersonenDatenLage} (h : p.Verfeinert p') :
+    Wertung.Verfeinert p.grundVorhanden p'.grundVorhanden := by
+  cases h with
+  | inl h => subst h; exact Wertung.offen_verfeinert _
+  | inr h => subst h; exact Wertung.verfeinert_refl _
+
+/-- § 6 Abs 2 Z 1 bis 7 UIG (gelten nur außerhalb von § 4 Abs 2).
+    Alle Ablehnungsgründe sind Wertungen (`Wertung`, `PersonenDatenLage`, `Geschaeftsgeheimnis`) mit
+    Voreinstellung `offen`. -/
 structure Abs2 where
   /-- § 6 Abs 2 Z 1: Negative Auswirkungen auf internationale Beziehungen, öffentliche Sicherheit oder
-      umfassende Landesverteidigung. -/
-  z1SicherheitVerteidigung : Bool := false
-  /-- § 6 Abs 2 Z 2: Negative Auswirkungen auf den Schutz betroffener Umweltbereiche. -/
-  z2Umweltschutz : Bool := false
-  /-- § 6 Abs 2 Z 3 iVm § 1 DSG: Vertraulichkeit personenbezogener Daten (`none`: keine
-      personenbezogenen Daten betroffen). -/
-  z3PersonenDaten : Option Grundrecht.Datum := none
-  /-- § 6 Abs 2 Z 4 iVm Abs 3: Geschäfts- oder Betriebsgeheimnisse. -/
+      umfassende Landesverteidigung (Wertung, Voreinstellung `Wertung.offen`). -/
+  z1SicherheitVerteidigung : Wertung := .offen
+  /-- § 6 Abs 2 Z 2: Negative Auswirkungen auf den Schutz betroffener Umweltbereiche
+      (Wertung, Voreinstellung `Wertung.offen`). -/
+  z2Umweltschutz : Wertung := .offen
+  /-- § 6 Abs 2 Z 3 iVm § 1 DSG: Vertraulichkeit personenbezogener Daten
+      (Voreinstellung `PersonenDatenLage.offen`). -/
+  z3PersonenDaten : PersonenDatenLage := .offen
+  /-- § 6 Abs 2 Z 4 iVm Abs 3: Geschäfts- oder Betriebsgeheimnisse (alle Teilwertungen `Wertung.offen`). -/
   z4Geschaeftsgeheimnis : Geschaeftsgeheimnis := {}
-  /-- § 6 Abs 2 Z 5: Rechte an geistigem Eigentum. -/
-  z5GeistigesEigentum : Bool := false
-  /-- § 6 Abs 2 Z 6: Gesetzlich vorgesehene Vertraulichkeit der Beratungen. -/
-  z6VertraulicheBeratung : Bool := false
+  /-- § 6 Abs 2 Z 5: Rechte an geistigem Eigentum (Wertung, Voreinstellung `Wertung.offen`). -/
+  z5GeistigesEigentum : Wertung := .offen
+  /-- § 6 Abs 2 Z 6: Gesetzlich vorgesehene Vertraulichkeit der Beratungen
+      (Wertung, Voreinstellung `Wertung.offen`). -/
+  z6VertraulicheBeratung : Wertung := .offen
   /-- § 6 Abs 2 Z 7: Negative Auswirkungen auf laufende Gerichtsverfahren, faires Verfahren oder
-      strafrechtliche bzw. disziplinarrechtliche Untersuchungen. -/
-  z7Gerichtsverfahren : Bool := false
+      strafrechtliche bzw. disziplinarrechtliche Untersuchungen (Wertung, Voreinstellung `Wertung.offen`). -/
+  z7Gerichtsverfahren : Wertung := .offen
   /-- Zum Test der Rechtsprechung (VwGH Ra 2023/03/0110 L08): Nur im Zivilprozess nach §§ 303 ff ZPO
-      nicht erlangbar; begründet für sich keinen Z-7-Grund. Das Feld hat im Modell absichtlich keine Wirkung
-      (`grundVorhanden` liest es nicht). -/
-  nurZpoUnerlangbar : Bool := false
+      nicht erlangbar; begründet für sich keinen Z-7-Grund (Wertung, Voreinstellung `Wertung.offen`). Das Feld
+      hat im Modell absichtlich keine Wirkung (`Abs2.grundVorhanden` liest es nicht). -/
+  nurZpoUnerlangbar : Wertung := .offen
   deriving DecidableEq, Repr
 
+/-- Ausdrückliche Annahme, dass keiner der Ablehnungsgründe nach § 6 Abs 2 Z 1 bis 7 UIG vorliegt
+    (keine Voreinstellung; Aufrufer nennen die Annahme im Docstring). -/
+def Abs2.keine : Abs2 :=
+  { z1SicherheitVerteidigung := .nein, z2Umweltschutz := .nein,
+    z3PersonenDaten := .keine, z4Geschaeftsgeheimnis := .keines,
+    z5GeistigesEigentum := .nein, z6VertraulicheBeratung := .nein,
+    z7Gerichtsverfahren := .nein }
+
+/-- Informationsordnung auf `Abs2`: verfeinert alle enthaltenen Wertungen komponentenweise. -/
+def Abs2.Verfeinert (b b' : Abs2) : Prop :=
+  Wertung.Verfeinert b.z1SicherheitVerteidigung b'.z1SicherheitVerteidigung ∧
+  Wertung.Verfeinert b.z2Umweltschutz b'.z2Umweltschutz ∧
+  b.z3PersonenDaten.Verfeinert b'.z3PersonenDaten ∧
+  b.z4Geschaeftsgeheimnis.Verfeinert b'.z4Geschaeftsgeheimnis ∧
+  Wertung.Verfeinert b.z5GeistigesEigentum b'.z5GeistigesEigentum ∧
+  Wertung.Verfeinert b.z6VertraulicheBeratung b'.z6VertraulicheBeratung ∧
+  Wertung.Verfeinert b.z7Gerichtsverfahren b'.z7Gerichtsverfahren ∧
+  Wertung.Verfeinert b.nurZpoUnerlangbar b'.nurZpoUnerlangbar
+
 /-- § 6 Abs 2 UIG (ohne § 4 Abs 2-Vorrang und ohne Abs-4-Abwägung): Liegt ein einschlägiger
-    Ablehnungsgrund vor? -/
-def Abs2.grundVorhanden (b : Abs2) : Bool :=
-  b.z1SicherheitVerteidigung ||
-  b.z2Umweltschutz ||
-  (match b.z3PersonenDaten with
-   | none => false
-   | some d => Grundrecht.interesseBesteht d) ||
-  b.z4Geschaeftsgeheimnis.schutzwuerdig ||
-  b.z5GeistigesEigentum ||
-  b.z6VertraulicheBeratung ||
-  b.z7Gerichtsverfahren
+    Ablehnungsgrund vor (`Wertung`, Kleene-„oder“ der Z 1 bis 7)? -/
+def Abs2.grundVorhanden (b : Abs2) : Wertung :=
+  Wertung.oder
+    (Wertung.oder b.z1SicherheitVerteidigung b.z2Umweltschutz)
+    (Wertung.oder
+      (Wertung.oder b.z3PersonenDaten.grundVorhanden b.z4Geschaeftsgeheimnis.schutzwuerdig)
+      (Wertung.oder b.z5GeistigesEigentum (Wertung.oder b.z6VertraulicheBeratung b.z7Gerichtsverfahren)))
+
+/-- **Satz (Monotonie von `Abs2.grundVorhanden`).** -/
+theorem abs2_grundVorhanden_mono {b b' : Abs2} (h : b.Verfeinert b') :
+    Wertung.Verfeinert b.grundVorhanden b'.grundVorhanden := by
+  rcases h with ⟨h1, h2, h3, h4, h5, h6, h7, _⟩
+  exact Wertung.oder_mono (Wertung.oder_mono h1 h2)
+    (Wertung.oder_mono (Wertung.oder_mono (personenDatenLage_grundVorhanden_mono h3)
+      (geschaeftsgeheimnis_schutzwuerdig_mono h4))
+      (Wertung.oder_mono h5 (Wertung.oder_mono h6 h7)))
+
+/-- Einordnung, ob Umweltinformationen unter die fünf Kerngruppen des § 4 Abs 2 Z 1 bis 5 UIG fallen.
+    Ohne Angabe bleibt die Kerndateneinordnung `offen` (keine stille Voreinstellung „keine Kerndaten“, da
+    Kerndaten nach § 6 Abs 2 UIG alle Abs-2-Ablehnungsgründe verdrängen). -/
+inductive KernDatenLage where
+  /-- Noch nicht geprüft, ob eine Kerngruppe nach § 4 Abs 2 Z 1 bis 5 UIG vorliegt. -/
+  | offen
+  /-- Ausdrücklich keine Kerndaten nach § 4 Abs 2 UIG (§ 6 Abs 2 ist anwendbar). -/
+  | keine
+  /-- Kerndaten der genannten Kategorie nach § 4 Abs 2 UIG (§ 6 Abs 2 greift nicht, VwGH Ra 2023/03/0110 L06). -/
+  | kern (k : KernKategorie)
+  deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `KernDatenLage`: `offen` wird durch jede konkrete Feststellung verfeinert. -/
+def KernDatenLage.Verfeinert (k k' : KernDatenLage) : Prop :=
+  k = .offen ∨ k = k'
 
 /-- Gesamte Schrankenlage nach §§ 4 Abs 2 und 6 UIG. -/
 structure SchrankenLage where
-  /-- Liegen Informationen nach § 4 Abs 2 Z 1 bis 5 UIG vor? (`none`: nein). -/
-  kern : Option KernKategorie := none
-  /-- Mitteilungsschranken nach § 6 Abs 1. -/
+  /-- Liegen Informationen nach § 4 Abs 2 Z 1 bis 5 UIG vor (Voreinstellung `KernDatenLage.offen`, damit
+      ohne ausdrückliche Feststellung `KernDatenLage.keine` keine stille Ablehnung nach § 6 Abs 2 erfolgt)? -/
+  kern : KernDatenLage := .offen
+  /-- Mitteilungsschranken nach § 6 Abs 1 (Voreinstellung: alle Wertungen `Wertung.offen`). -/
   abs1 : Abs1 := {}
-  /-- Ablehnungsgründe nach § 6 Abs 2. -/
+  /-- Ablehnungsgründe nach § 6 Abs 2 (Voreinstellung: alle Wertungen `Wertung.offen`). -/
   abs2 : Abs2 := {}
   /-- § 6 Abs 4: Überwiegt im Einzelfall das öffentliche Interesse an der Bekanntgabe (etwa
-      Gesundheitsschutz, Schutz vor schwerwiegenden Umweltbelastungen) das Verweigerungsinteresse? -/
-  oeffentlichesInteresseUeberwiegt : Bool := false
+      Gesundheitsschutz, Schutz vor schwerwiegenden Umweltbelastungen) das Verweigerungsinteresse
+      (Abwägung als `Wertung`, Voreinstellung `Wertung.offen`)? -/
+  oeffentlichesInteresseUeberwiegt : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `SchrankenLage`: verfeinert Kerndatenlage und alle Wertungen komponentenweise. -/
+def SchrankenLage.Verfeinert (l l' : SchrankenLage) : Prop :=
+  l.kern.Verfeinert l'.kern ∧
+  l.abs1.Verfeinert l'.abs1 ∧
+  l.abs2.Verfeinert l'.abs2 ∧
+  Wertung.Verfeinert l.oeffentlichesInteresseUeberwiegt l'.oeffentlichesInteresseUeberwiegt
 
 /-- Ergebnis der Schrankenprüfung nach §§ 4 Abs 2, 6 UIG. -/
 inductive SchrankenErgebnis where
   /-- Information ist mitzuteilen (kein anwendbarer Grund oder durch § 4 Abs 2 bzw. § 6 Abs 4
       überwunden). -/
   | frei
-  /-- Mitteilung darf nach § 6 Abs 1 unterbleiben. -/
+  /-- Mitteilung darf nach § 6 Abs 1 unterbleiben (bei verneintem überwiegendem öffentlichem Interesse). -/
   | ablehnbarAbs1
-  /-- Mitteilung darf nach § 6 Abs 2 unterbleiben (nur bei Nicht-Kerndaten). -/
+  /-- Mitteilung darf nach § 6 Abs 2 unterbleiben (nur bei Nicht-Kerndaten und verneintem überwiegendem
+      öffentlichem Interesse). -/
   | ablehnbarAbs2
+  /-- Mindestens eine für das Ergebnis maßgebliche Wertung (§ 4 Abs 2, § 6 Abs 1, § 6 Abs 2 oder Abwägung nach
+      Abs 4) ist offen (`Wertung.offen` bzw. `KernDatenLage.offen`): weder Freigabe noch Ablehnung steht fest. -/
+  | offenSchranken
   deriving DecidableEq, Repr
 
-/-- §§ 4 Abs 2, 6 UIG: Prüfung von Schranken und Abwägung (§ 6 Abs 4).
-    Bei Informationen nach § 4 Abs 2 bleiben alle Gründe des § 6 Abs 2 außer Betracht
-    (VwGH Ra 2023/03/0110 L06). Überwiegt das öffentliche Interesse nach § 6 Abs 4, ist die
-    Information mitzuteilen. -/
+/-- Informationsordnung auf `SchrankenErgebnis`: `offenSchranken` wird durch jedes Ergebnis verfeinert. -/
+def SchrankenErgebnis.Verfeinert (a b : SchrankenErgebnis) : Prop :=
+  a = .offenSchranken ∨ a = b
+
+/-- §§ 4 Abs 2, 6 UIG: Prüfung von Schranken und Abwägung (§ 6 Abs 4) nach Kleene-Logik.
+    Überwiegt das öffentliche Interesse (`Wertung.ja`), ist die Information stets `frei`.
+    Bei Informationen nach § 4 Abs 2 (`KernDatenLage.kern _`) bleiben alle Gründe des § 6 Abs 2 außer Betracht
+    (VwGH Ra 2023/03/0110 L06), sodass bei `abs1.erfuellt = Wertung.nein` stets `frei` feststeht (auch bei
+    offener Abwägung nach Abs 4). Bleibt die Kerndateneinordnung offen (`KernDatenLage.offen`), während ein
+    Abs-2-Grund vorliegt (`Wertung.ja`) oder offen ist, liefert die Funktion ehrlich `offenSchranken` statt
+    still nach Abs 2 abzulehnen. Hinweis: Der ungelöste verfassungs- und unionsrechtliche Datenschutzvorbehalt
+    bei Kerndaten mit Personenbezug (Spannung zwischen Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG und § 1 Abs 2 DSG
+    / DSGVO) wird nicht von `pruefeSchranken`, sondern gesondert von `pruefeDatenschutzNebenUIG` ausgewiesen. -/
 def pruefeSchranken (l : SchrankenLage) : SchrankenErgebnis :=
-  if l.oeffentlichesInteresseUeberwiegt then .frei
-  else if l.abs1.erfuellt then .ablehnbarAbs1
-  else match l.kern with
-    | some _ => .frei
-    | none => if l.abs2.grundVorhanden then .ablehnbarAbs2 else .frei
+  match l.oeffentlichesInteresseUeberwiegt with
+  | .ja => .frei
+  | .nein =>
+      match l.abs1.erfuellt with
+      | .ja => .ablehnbarAbs1
+      | .offen => .offenSchranken
+      | .nein =>
+          match l.kern with
+          | .kern _ => .frei
+          | .keine =>
+              match l.abs2.grundVorhanden with
+              | .ja => .ablehnbarAbs2
+              | .nein => .frei
+              | .offen => .offenSchranken
+          | .offen =>
+              match l.abs2.grundVorhanden with
+              | .nein => .frei
+              | .ja | .offen => .offenSchranken
+  | .offen =>
+      match l.abs1.erfuellt with
+      | .nein =>
+          match l.kern with
+          | .kern _ => .frei
+          | .keine | .offen =>
+              match l.abs2.grundVorhanden with
+              | .nein => .frei
+              | .ja | .offen => .offenSchranken
+      | .ja | .offen => .offenSchranken
+
+/-- **Satz (Monotonie von `pruefeSchranken`):** Verfeinert `l'` die Schrankenlage `l`, verfeinert sich das
+    Ergebnis von `pruefeSchranken`. -/
+theorem pruefeSchranken_mono {l l' : SchrankenLage} (h : l.Verfeinert l') :
+    SchrankenErgebnis.Verfeinert (pruefeSchranken l) (pruefeSchranken l') := by
+  rcases h with ⟨hk, h1, h2, h4⟩
+  have he1 := abs1_erfuellt_mono h1
+  have he2 := abs2_grundVorhanden_mono h2
+  unfold pruefeSchranken
+  cases ha4 : l.oeffentlichesInteresseUeberwiegt with
+  | ja =>
+      have ha4' : l'.oeffentlichesInteresseUeberwiegt = .ja :=
+        (Wertung.gleich_wenn_bestimmt h4 (by simp [ha4])).symm.trans ha4
+      simp [ha4', SchrankenErgebnis.Verfeinert]
+  | nein =>
+      have ha4' : l'.oeffentlichesInteresseUeberwiegt = .nein :=
+        (Wertung.gleich_wenn_bestimmt h4 (by simp [ha4])).symm.trans ha4
+      simp only [ha4']
+      cases hb1 : l.abs1.erfuellt with
+      | offen => exact Or.inl rfl
+      | ja =>
+          have hb1' : l'.abs1.erfuellt = .ja :=
+            (Wertung.gleich_wenn_bestimmt he1 (by simp [hb1])).symm.trans hb1
+          simp [hb1', SchrankenErgebnis.Verfeinert]
+      | nein =>
+          have hb1' : l'.abs1.erfuellt = .nein :=
+            (Wertung.gleich_wenn_bestimmt he1 (by simp [hb1])).symm.trans hb1
+          simp only [hb1']
+          cases hkl : l.kern with
+          | kern k =>
+              have hkl' : l'.kern = .kern k := by
+                cases hk with
+                | inl ho => simp [hkl] at ho
+                | inr heq => rw [← heq, hkl]
+              simp [hkl', SchrankenErgebnis.Verfeinert]
+          | keine =>
+              have hkl' : l'.kern = .keine := by
+                cases hk with
+                | inl ho => simp [hkl] at ho
+                | inr heq => rw [← heq, hkl]
+              simp only [hkl']
+              cases hb2 : l.abs2.grundVorhanden with
+              | offen => exact Or.inl rfl
+              | ja =>
+                  have hb2' : l'.abs2.grundVorhanden = .ja :=
+                    (Wertung.gleich_wenn_bestimmt he2 (by simp [hb2])).symm.trans hb2
+                  simp [hb2', SchrankenErgebnis.Verfeinert]
+              | nein =>
+                  have hb2' : l'.abs2.grundVorhanden = .nein :=
+                    (Wertung.gleich_wenn_bestimmt he2 (by simp [hb2])).symm.trans hb2
+                  simp [hb2', SchrankenErgebnis.Verfeinert]
+          | offen =>
+              cases hb2 : l.abs2.grundVorhanden with
+              | ja | offen => exact Or.inl rfl
+              | nein =>
+                  have hb2' : l'.abs2.grundVorhanden = .nein :=
+                    (Wertung.gleich_wenn_bestimmt he2 (by simp [hb2])).symm.trans hb2
+                  cases l'.kern <;> simp [hb2', SchrankenErgebnis.Verfeinert]
+  | offen =>
+      cases hb1 : l.abs1.erfuellt with
+      | ja | offen => exact Or.inl rfl
+      | nein =>
+          have hb1' : l'.abs1.erfuellt = .nein :=
+            (Wertung.gleich_wenn_bestimmt he1 (by simp [hb1])).symm.trans hb1
+          cases hkl : l.kern with
+          | kern k =>
+              have hkl' : l'.kern = .kern k := by
+                cases hk with
+                | inl ho => simp [hkl] at ho
+                | inr heq => rw [← heq, hkl]
+              cases l'.oeffentlichesInteresseUeberwiegt <;>
+                simp [hb1', hkl', SchrankenErgebnis.Verfeinert]
+          | keine | offen =>
+              cases hb2 : l.abs2.grundVorhanden with
+              | ja | offen => exact Or.inl rfl
+              | nein =>
+                  have hb2' : l'.abs2.grundVorhanden = .nein :=
+                    (Wertung.gleich_wenn_bestimmt he2 (by simp [hb2])).symm.trans hb2
+                  cases l'.oeffentlichesInteresseUeberwiegt <;> cases l'.kern <;>
+                    simp [hb1', hb2', SchrankenErgebnis.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefeSchranken`):** Steht `pruefeSchranken l` bereits fest
+    (nicht `offenSchranken`), bleibt das Ergebnis bei jeder Verfeinerung offener Wertungen identisch. -/
+theorem pruefeSchranken_bestimmt_bleibt {l l' : SchrankenLage} (h : l.Verfeinert l')
+    (hb : pruefeSchranken l ≠ .offenSchranken) :
+    pruefeSchranken l' = pruefeSchranken l := by
+  cases pruefeSchranken_mono h with
+  | inl ho => exact absurd ho hb
+  | inr heq => exact heq.symm
 
 /-- Befund (VwGH Ra 2023/03/0110 L06): Informationen nach § 4 Abs 2 (z. B. Grenzwertüberschreitungen
-    oder aggregierte Emissionen) sind trotz Geschäftsgeheimnis, Datenschutz, geistigem Eigentum oder
-    laufendem Gerichtsverfahren frei, sofern kein § 6 Abs 1-Grund eingreift. -/
+    oder Emissionen) sind trotz Geschäftsgeheimnis, Datenschutz, geistigem Eigentum oder laufendem
+    Gerichtsverfahren `frei` (auch bei offener Abwägung nach § 6 Abs 4), sofern kein § 6 Abs 1-Grund
+    eingreift (`l.abs1.erfuellt = Wertung.nein`). -/
 theorem kerndaten_verdraengen_abs2 (k : KernKategorie) (l : SchrankenLage)
-    (hk : l.kern = some k) (h1 : l.abs1.erfuellt = false) :
+    (hk : l.kern = .kern k) (h1 : l.abs1.erfuellt = .nein) :
     pruefeSchranken l = .frei := by
   unfold pruefeSchranken
-  split
-  · rfl
-  · simp [h1, hk]
+  cases l.oeffentlichesInteresseUeberwiegt <;> simp [h1, hk]
 
 /-- Befund (VwGH Ra 2023/03/0110 L06): Die Gründe des § 6 Abs 1 (z. B. interne Mitteilung oder
     offenbarer Missbrauch) gelten dagegen auch für § 4 Abs 2-Kerndaten, solange kein überwiegendes
-    öffentliches Interesse (§ 6 Abs 4) vorliegt. -/
+    öffentliches Interesse (§ 6 Abs 4) vorliegt (`oeffentlichesInteresseUeberwiegt = Wertung.nein`). -/
 theorem abs1_gilt_auch_fuer_kerndaten (l : SchrankenLage)
-    (h1 : l.abs1.erfuellt = true) (h4 : l.oeffentlichesInteresseUeberwiegt = false) :
+    (h1 : l.abs1.erfuellt = .ja) (h4 : l.oeffentlichesInteresseUeberwiegt = .nein) :
     pruefeSchranken l = .ablehnbarAbs1 := by
   simp [pruefeSchranken, h1, h4]
 
 /-- Befund (§ 6 Abs 3 Satz 2): Beruht der wirtschaftliche Nachteil bloß auf einer Minderung des
-    Ansehens wegen umweltbelastender Tätigkeiten, besteht kein schutzwürdiges Betriebsgeheimnis. -/
+    Ansehens wegen umweltbelastender Tätigkeiten (`blossAnsehensminderung = Wertung.ja`), besteht
+    unabhängig von den übrigen Merkmalen kein schutzwürdiges Betriebsgeheimnis (`Wertung.nein`). -/
 theorem ansehensminderung_kein_geheimnis (g : Geschaeftsgeheimnis)
-    (h : g.blossAnsehensminderung = true) :
-    g.schutzwuerdig = false := by
-  simp [Geschaeftsgeheimnis.schutzwuerdig, h]
+    (h : g.blossAnsehensminderung = .ja) :
+    g.schutzwuerdig = .nein := by
+  unfold Geschaeftsgeheimnis.schutzwuerdig
+  rw [h]
+  cases g.geschuetzt <;> cases g.rueckschlussMoeglich <;> cases g.nichtGeringfuegigerNachteil <;> rfl
 
 /-- Befund (VwGH Ro 2023/02/0016), Definitionssatz: Wirtschaftliche Ziele oder fehlgeschlagene Akteneinsicht
-    allein schaffen ohne Vorliegen eines Abs-1-Tatbestands keinen Missbrauchsgrund. Der Satz zeigt, dass
-    `Abs1.erfuellt` das Feld nicht liest. -/
+    allein ändern `Abs1.erfuellt` nie und schaffen bei verneinten Z 1 bis 4 (`Abs1.keine`) keinen
+    Missbrauchsgrund (`Wertung.nein`). Der Satz zeigt, dass `Abs1.erfuellt` das Feld nicht liest. -/
 theorem wirtschaftliche_ziele_allein_nicht_missbraeuchlich :
-    ({ nurWirtschaftlicheZieleOderAkteneinsicht := true } : Abs1).erfuellt = false := by
-  decide
+    (∀ (a : Abs1) (w : Wertung),
+      ({ a with nurWirtschaftlicheZieleOderAkteneinsicht := w } : Abs1).erfuellt = a.erfuellt) ∧
+    ({ Abs1.keine with nurWirtschaftlicheZieleOderAkteneinsicht := .ja } : Abs1).erfuellt = .nein :=
+  ⟨fun _ _ => rfl, by decide⟩
 
 /-- Befund (VwGH Ra 2023/03/0110 L08), Definitionssatz: Allein die Unerlangbarkeit im Zivilprozess nach
-    §§ 303 ff ZPO begründet keinen Ablehnungsgrund nach § 6 Abs 2 Z 7. Der Satz zeigt, dass
-    `Abs2.grundVorhanden` das Feld nicht liest. -/
+    §§ 303 ff ZPO ändert `Abs2.grundVorhanden` nie und begründet bei verneinten Z 1 bis 7 (`Abs2.keine`)
+    keinen Ablehnungsgrund (`Wertung.nein`). Der Satz zeigt, dass `Abs2.grundVorhanden` das Feld nicht liest. -/
 theorem zpo_unerlangbarkeit_allein_kein_z7_grund :
-    ({ nurZpoUnerlangbar := true } : Abs2).grundVorhanden = false := by
-  decide
+    (∀ (b : Abs2) (w : Wertung),
+      ({ b with nurZpoUnerlangbar := w } : Abs2).grundVorhanden = b.grundVorhanden) ∧
+    ({ Abs2.keine with nurZpoUnerlangbar := .ja } : Abs2).grundVorhanden = .nein :=
+  ⟨fun _ _ => rfl, by decide⟩
 
-/-- Befund (§ 6 Abs 4): Überwiegt im Einzelfall das öffentliche Interesse (etwa Gesundheitsschutz),
-    greift weder Abs 1 noch Abs 2. -/
+/-- Befund (§ 6 Abs 4): Überwiegt im Einzelfall das öffentliche Interesse (`Wertung.ja`, etwa
+    Gesundheitsschutz), greift weder Abs 1 noch Abs 2 — auch wenn deren Wertungen offen sind. -/
 theorem oeffentliches_interesse_bricht_schranke (l : SchrankenLage)
-    (h : l.oeffentlichesInteresseUeberwiegt = true) :
+    (h : l.oeffentlichesInteresseUeberwiegt = .ja) :
     pruefeSchranken l = .frei := by
   simp [pruefeSchranken, h]
 
@@ -487,166 +785,353 @@ theorem geschaeftsgeheimnis_anhoerung_grenze :
   decide
 
 /-- § 7 Abs 1 und 2 UIG: Verständigungs- und Äußerungspflichten bei Berührung eines möglichen
-    Geschäftsgeheimnisses. -/
-def betroffenenBeteiligung (geheimnisMoeglich mitgeteiltTrotzWiderspruch : Bool) : Bool × Bool :=
-  (geheimnisMoeglich, geheimnisMoeglich && mitgeteiltTrotzWiderspruch)
+    Geschäftsgeheimnisses (`geheimnisMoeglich` als `Wertung` ohne Voreinstellung für „Grund zu der Annahme“
+    nach § 7 Abs 1; `mitgeteiltTrotzWiderspruch` als Verfahrens-Sachverhalt bewusst `Bool`). **Lesart zu
+    § 7 Abs 2:** Komponente 2 (schriftliche Verständigung nach Mitteilung trotz Widerspruchs) ist hier über
+    `Wertung.und` an das Vorliegen von „Grund zu der Annahme“ (§ 7 Abs 1) gekoppelt statt allein an Widerspruch
+    und Mitteilung. -/
+def betroffenenBeteiligung (geheimnisMoeglich : Wertung) (mitgeteiltTrotzWiderspruch : Bool) :
+    Wertung × Wertung :=
+  (geheimnisMoeglich, Wertung.und geheimnisMoeglich (Wertung.ofBool mitgeteiltTrotzWiderspruch))
 
-/-- Nicht-Leerheit: Alle Ausgänge von `pruefeSchranken` und beide Komponenten der Beteiligung werden
-    erreicht. -/
+/-- Nicht-Leerheit: Alle Ausgänge von `pruefeSchranken` (einschließlich `offenSchranken` bei `KernDatenLage.offen`)
+    und alle Fälle von `betroffenenBeteiligung` werden erreicht; außerdem Anwendung von
+    `pruefeSchranken_bestimmt_bleibt`. -/
 example :
-    pruefeSchranken {} = .frei ∧
-    pruefeSchranken { abs1 := { interneMitteilung := true } } = .ablehnbarAbs1 ∧
-    pruefeSchranken { abs2 := { z7Gerichtsverfahren := true } } = .ablehnbarAbs2 ∧
-    pruefeSchranken { kern := some .grenzwertUeberschreitung,
+    pruefeSchranken {} = .offenSchranken ∧
+    pruefeSchranken { abs1 := Abs1.keine, abs2 := Abs2.keine } = .frei ∧
+    pruefeSchranken { abs1 := { interneMitteilung := .ja }, oeffentlichesInteresseUeberwiegt := .nein }
+      = .ablehnbarAbs1 ∧
+    pruefeSchranken { abs1 := { interneMitteilung := .ja } } = .offenSchranken ∧
+    pruefeSchranken { abs1 := Abs1.keine, abs2 := { z7Gerichtsverfahren := .ja },
+                      oeffentlichesInteresseUeberwiegt := .nein } = .offenSchranken ∧
+    pruefeSchranken { kern := .keine, abs1 := Abs1.keine, abs2 := { z7Gerichtsverfahren := .ja },
+                      oeffentlichesInteresseUeberwiegt := .nein } = .ablehnbarAbs2 ∧
+    pruefeSchranken { kern := .kern .grenzwertUeberschreitung, abs1 := Abs1.keine,
                       abs2 := { z4Geschaeftsgeheimnis :=
-                        { geschuetzt := true, rueckschlussMoeglich := true,
-                          nichtGeringfuegigerNachteil := true } } } = .frei ∧
-    pruefeSchranken { kern := some .emissionen,
+                        { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+                          nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } } } = .frei ∧
+    pruefeSchranken { kern := .kern .emissionen, abs1 := Abs1.keine,
                       abs2 := { z4Geschaeftsgeheimnis :=
-                        { geschuetzt := true, rueckschlussMoeglich := true,
-                          nichtGeringfuegigerNachteil := true } } } = .frei ∧
-    betroffenenBeteiligung true true = (true, true) := by
+                        { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+                          nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } } } = .frei ∧
+    betroffenenBeteiligung .ja true = (.ja, .ja) ∧
+    betroffenenBeteiligung .offen false = (.offen, .nein) ∧
+    betroffenenBeteiligung .offen true = (.offen, .offen) := by
   decide
+
+/-- Nicht-Leerheit der Annahmen von `pruefeSchranken_bestimmt_bleibt`: Bei überwiegendem öffentlichem Interesse
+    (`Wertung.ja`) bleibt `pruefeSchranken` auch bei Verfeinerung der offenen Kerndaten-, Abs-1- und
+    Abs-2-Wertungen `frei`. -/
+example :
+    let lOffen : SchrankenLage := { oeffentlichesInteresseUeberwiegt := .ja }
+    let lEntschieden : SchrankenLage :=
+      { kern := .keine, oeffentlichesInteresseUeberwiegt := .ja, abs1 := { interneMitteilung := .ja } }
+    pruefeSchranken lEntschieden = pruefeSchranken lOffen :=
+  pruefeSchranken_bestimmt_bleibt
+    ⟨Or.inl rfl,
+      ⟨Wertung.offen_verfeinert _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+        Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩,
+      ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Or.inl rfl,
+        ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+          Wertung.verfeinert_refl _⟩,
+        Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+        Wertung.verfeinert_refl _⟩,
+      Wertung.verfeinert_refl _⟩ (by decide)
 
 /-! ## Vertiefung § 6 Abs 1 Z 1 UIG: „interne Mitteilungen“ (EuGH C-619/19 und BVwG W127 2304305-1) -/
 
 /-- Kriterien für die Prüfung einer „internen Mitteilung“ nach § 6 Abs 1 Z 1 iVm Abs 4 UIG
-    (EuGH C-619/19 Rn. 43, 49, 53, 56, 64 f., 69, Tenor 1 und 2; BVwG W127 2304305-1). -/
+    (EuGH C-619/19 Rn. 43, 49, 53, 56, 64 f., 69, Tenor 1 und 2; BVwG W127 2304305-1).
+    Die reinen Tatsachen- und Verfahrensfragen (`verliessInterneSphaere`, `vorEingangOeffentlich`,
+    `ausExternerQuelle`, `einzelfallGeprueft`, `verfahrenAbgeschlossen`) bleiben bewusst `Bool`; die
+    wertenden bzw. rechtlichen Beurteilungen (`haetteBereitgestelltWerdenMuessen`,
+    `konkreteBeeintraechtigungAbsehbar`, `abwaegungAbs4`) sind `Wertung` mit Voreinstellung `Wertung.offen`. -/
 structure InterneMitteilungPruefung where
   /-- Hat die Mitteilung den Binnenbereich der Behörde bereits verlassen (etwa Übermittlung an Dritte oder
-      Veröffentlichung; EuGH C-619/19 Rn. 42, 53, Tenor 1)? Dann liegt kein Z-1-Tatbestand vor. -/
+      Veröffentlichung; EuGH C-619/19 Rn. 42, 53, Tenor 1; Sachverhaltsfrage, `Bool`)? Dann liegt kein
+      Z-1-Tatbestand vor. -/
   verliessInterneSphaere : Bool := false
   /-- Wurde die Information (insbesondere bei Eingang aus externer Quelle) der Öffentlichkeit bereits vor ihrem
-      Eingang bei der Behörde zugänglich gemacht oder hätte sie ihr zugänglich gemacht werden müssen
-      (EuGH C-619/19 Rn. 43, 53, Tenor 1)? Dann liegt kein Z-1-Tatbestand vor. -/
-  vorEingangOeffentlichOderBereitzustellen : Bool := false
-  /-- Stammt die Information von einer externen Quelle (etwa ein externes Gutachten)? Nach EuGH C-619/19
-      Rn. 43, 53, Tenor 1 schließt das den Charakter als interne Mitteilung für sich allein nicht aus; das Feld
-      hat im Modell absichtlich keinen pauschalen Ausschlusseffekt. -/
+      Eingang bei der Behörde tatsächlich zugänglich gemacht (EuGH C-619/19 Rn. 43, 53, Tenor 1; reine
+      Tatsachenfrage, `Bool`)? Dann liegt kein Z-1-Tatbestand vor. -/
+  vorEingangOeffentlich : Bool := false
+  /-- Hätte die Information der Öffentlichkeit vor ihrem Eingang bei der Behörde zugänglich gemacht werden
+      müssen (EuGH C-619/19 Rn. 43, 53, Tenor 1; rechtliche Pflichtenbeurteilung als `Wertung`, Voreinstellung
+      `Wertung.offen`)? Bei `Wertung.ja` liegt kein Z-1-Tatbestand vor; bei `Wertung.offen` bleibt der
+      Tatbestand ehrlich offen (`InterneMitteilungErgebnis.offenTatbestand`), sofern weder der Binnenbereich
+      verlassen wurde noch tatsächliche Öffentlichkeit vor Eingang bestand. -/
+  haetteBereitgestelltWerdenMuessen : Wertung := .offen
+  /-- Stammt die Information von einer externen Quelle (etwa ein externes Gutachten; Sachverhaltsfrage,
+      `Bool`)? Nach EuGH C-619/19 Rn. 43, 53, Tenor 1 schließt das den Charakter als interne Mitteilung für
+      sich allein nicht aus; das Feld hat im Modell absichtlich keinen pauschalen Ausschlusseffekt. -/
   ausExternerQuelle : Bool := false
   /-- Hat die Stelle das konkrete Material tatsächlich gesichtet und einzelfallbezogen geprüft
-      (BVwG W127 2304305-1: keine pauschale Berufung auf § 6 Abs 1 Z 1)? Verpflichtender Parameter ohne
-      Voreinstellung `true`. -/
+      (BVwG W127 2304305-1: keine pauschale Berufung auf § 6 Abs 1 Z 1; Verfahrens-Sachverhalt ohne
+      Voreinstellung, `Bool`)? -/
   einzelfallGeprueft : Bool
   /-- Ist eine konkrete, tatsächliche und angemessen absehbare (nicht bloß hypothetische) Beeinträchtigung
-      der internen Kommunikation dargelegt (BVwG W127 2304305-1 mit EuGH C-619/19 Rn. 69)? -/
-  konkreteBeeintraechtigungAbsehbar : Bool := false
-  /-- Ist das zugrunde liegende Verwaltungsverfahren bereits abgeschlossen? Nach EuGH C-619/19 Tenor 2, Rn. 56,
-      64 f. beendet der Verfahrensabschluss allein den Z-1-Tatbestand nicht automatisch; der Zeitablauf ist aber
-      bei der Frage, ob der Schutz noch gerechtfertigt ist, und in der Abwägung nach § 6 Abs 4 zu gewichten. -/
+      der internen Kommunikation dargelegt (BVwG W127 2304305-1 mit EuGH C-619/19 Rn. 69; Wertung,
+      Voreinstellung `Wertung.offen`)? -/
+  konkreteBeeintraechtigungAbsehbar : Wertung := .offen
+  /-- Ist das zugrunde liegende Verwaltungsverfahren bereits abgeschlossen (Sachverhaltsfrage, `Bool`)? Nach
+      EuGH C-619/19 Tenor 2, Rn. 56, 64 f. beendet der Verfahrensabschluss allein den Z-1-Tatbestand nicht
+      automatisch; der Zeitablauf ist aber bei der Frage, ob der Schutz noch gerechtfertigt ist, und in der
+      Abwägung nach § 6 Abs 4 zu gewichten. -/
   verfahrenAbgeschlossen : Bool := false
-  /-- Ergebnis der Einzelfallabwägung nach § 6 Abs 4 UIG (`some true`: öffentliches Interesse überwiegt;
-      `some false`: Geheimhaltungsinteresse überwiegt auch unter Berücksichtigung des Zeitablaufs nach
-      EuGH C-619/19 Rn. 64 f.; `none`: Abwägung nicht getroffen oder offen). -/
-  abwaegungAbs4 : Option Bool := none
+  /-- Ergebnis der Einzelfallabwägung nach § 6 Abs 4 UIG (`Wertung.ja`: öffentliches Interesse überwiegt;
+      `Wertung.nein`: Geheimhaltungsinteresse überwiegt auch unter Berücksichtigung des Zeitablaufs nach
+      EuGH C-619/19 Rn. 64 f.; `Wertung.offen`: Abwägung nicht getroffen oder offen). -/
+  abwaegungAbs4 : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `InterneMitteilungPruefung`: gleiche Sachverhaltsfelder und Verfeinerung der
+    Wertungen `haetteBereitgestelltWerdenMuessen`, `konkreteBeeintraechtigungAbsehbar` und `abwaegungAbs4`. -/
+def InterneMitteilungPruefung.Verfeinert (p p' : InterneMitteilungPruefung) : Prop :=
+  p.verliessInterneSphaere = p'.verliessInterneSphaere ∧
+  p.vorEingangOeffentlich = p'.vorEingangOeffentlich ∧
+  Wertung.Verfeinert p.haetteBereitgestelltWerdenMuessen p'.haetteBereitgestelltWerdenMuessen ∧
+  p.ausExternerQuelle = p'.ausExternerQuelle ∧
+  p.einzelfallGeprueft = p'.einzelfallGeprueft ∧
+  p.verfahrenAbgeschlossen = p'.verfahrenAbgeschlossen ∧
+  Wertung.Verfeinert p.konkreteBeeintraechtigungAbsehbar p'.konkreteBeeintraechtigungAbsehbar ∧
+  Wertung.Verfeinert p.abwaegungAbs4 p'.abwaegungAbs4
 
 /-- Ergebnis der vertieften Prüfung nach § 6 Abs 1 Z 1 iVm Abs 4 UIG. -/
 inductive InterneMitteilungErgebnis where
   /-- Kein Z-1-Tatbestand: Information hat den Binnenbereich verlassen oder war vor Eingang bereits öffentlich
       oder bereitzustellen (EuGH C-619/19 Rn. 42, 43, 53, Tenor 1). -/
   | keinTatbestand
-  /-- Ablehnung nicht getragen: keine konkrete Sichtung/Einzelfallprüfung oder keine konkret absehbare, nicht
-      bloß hypothetische Beeinträchtigung dargelegt (BVwG W127 2304305-1 kassierte mangels Ermittlung und
-      Nachvollziehbarkeit nach § 28 Abs 3 Satz 2 VwGVG; EuGH C-619/19 Rn. 69). -/
+  /-- Die Information hat den Binnenbereich nicht verlassen und war vor Eingang nicht tatsächlich öffentlich,
+      aber ob sie vor Eingang hätte zugänglich gemacht werden müssen (EuGH C-619/19 Tenor 1), ist nicht
+      entschieden (`haetteBereitgestelltWerdenMuessen = Wertung.offen`). -/
+  | offenTatbestand
+  /-- Ablehnung nicht getragen: keine konkrete Sichtung/Einzelfallprüfung oder konkret absehbare
+      Beeinträchtigung verneint (BVwG W127 2304305-1 kassierte mangels Ermittlung und Nachvollziehbarkeit nach
+      § 28 Abs 3 Satz 2 VwGVG; EuGH C-619/19 Rn. 69). -/
   | ablehnungNichtGetragen
   /-- Das öffentliche Interesse an der Bekanntgabe überwiegt nach § 6 Abs 4 UIG. -/
   | mitteilungWegenAbs4
   /-- Ablehnung nach § 6 Abs 1 Z 1 zulässig (konkret geprüft, absehbare Beeinträchtigung, Geheimhaltungsinteresse
       überwiegt nach § 6 Abs 4 unter Berücksichtigung des Zeitablaufs). -/
   | ablehnbar
-  /-- Tatbestand und absehbare Beeinträchtigung geprüft, Einzelfallabwägung nach § 6 Abs 4 ist offen. -/
+  /-- Tatbestand und Einzelfallprüfung liegen vor, aber ob eine konkret absehbare Beeinträchtigung besteht, ist
+      nicht entschieden (`konkreteBeeintraechtigungAbsehbar = Wertung.offen`). -/
+  | offenBeeintraechtigung
+  /-- Tatbestand und absehbare Beeinträchtigung geprüft, Einzelfallabwägung nach § 6 Abs 4 ist offen
+      (`abwaegungAbs4 = Wertung.offen`). -/
   | offenAbwaegung
   deriving DecidableEq, Repr
 
 /-- § 6 Abs 1 Z 1 iVm Abs 4 UIG nach EuGH C-619/19 (Tenor 1 und 2, Rn. 43, 49, 53, 56, 64 f., 69) und
-    BVwG W127 2304305-1: Pauschale oder bloß hypothetische Berufung trägt die Ablehnung nicht
-    (`ablehnungNichtGetragen`); ohne Abwägung nach Abs 4 bleibt das Ergebnis `offenAbwaegung`. -/
+    BVwG W127 2304305-1: Verknüpft die Tatsache `vorEingangOeffentlich` mit der Pflichtenbeurteilung
+    `haetteBereitgestelltWerdenMuessen` per `Wertung.oder`, sodass eine offene Zugänglichmachungspflicht vor
+    Eingang ehrlich `offenTatbestand` liefert statt still von `keinTatbestand` wegzulenken. Pauschale oder bloß
+    hypothetische Berufung trägt die Ablehnung nicht (`ablehnungNichtGetragen`); bleibt
+    `konkreteBeeintraechtigungAbsehbar` offen, meldet die Funktion `offenBeeintraechtigung`; ohne Abwägung nach
+    Abs 4 bleibt das Ergebnis `offenAbwaegung`. -/
 def pruefeInterneMitteilung (p : InterneMitteilungPruefung) : InterneMitteilungErgebnis :=
-  if p.verliessInterneSphaere || p.vorEingangOeffentlichOderBereitzustellen then .keinTatbestand
-  else if !p.einzelfallGeprueft || !p.konkreteBeeintraechtigungAbsehbar then .ablehnungNichtGetragen
-  else match p.abwaegungAbs4 with
-    | some true => .mitteilungWegenAbs4
-    | some false => .ablehnbar
-    | none => .offenAbwaegung
+  if p.verliessInterneSphaere then .keinTatbestand
+  else match Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p.haetteBereitgestelltWerdenMuessen with
+    | .ja => .keinTatbestand
+    | .offen => .offenTatbestand
+    | .nein =>
+        if !p.einzelfallGeprueft then .ablehnungNichtGetragen
+        else match p.konkreteBeeintraechtigungAbsehbar with
+          | .nein => .ablehnungNichtGetragen
+          | .offen => .offenBeeintraechtigung
+          | .ja =>
+              match p.abwaegungAbs4 with
+              | .ja => .mitteilungWegenAbs4
+              | .nein => .ablehnbar
+              | .offen => .offenAbwaegung
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefeInterneMitteilung`):** Ist das Ergebnis weder `offenTatbestand`,
+    noch `offenBeeintraechtigung`, noch `offenAbwaegung`, ändert jede Verfeinerung der Wertungen das Ergebnis
+    nicht. -/
+theorem pruefeInterneMitteilung_bestimmt_bleibt {p p' : InterneMitteilungPruefung} (h : p.Verfeinert p')
+    (h0 : pruefeInterneMitteilung p ≠ .offenTatbestand)
+    (h1 : pruefeInterneMitteilung p ≠ .offenBeeintraechtigung)
+    (h2 : pruefeInterneMitteilung p ≠ .offenAbwaegung) :
+    pruefeInterneMitteilung p' = pruefeInterneMitteilung p := by
+  rcases h with ⟨hv, hvo, hbp, _, he, _, hkb, ha4⟩
+  have htor := Wertung.oder_mono (Wertung.verfeinert_refl (Wertung.ofBool p.vorEingangOeffentlich)) hbp
+  unfold pruefeInterneMitteilung at h0 h1 h2 ⊢
+  rw [← hv, ← hvo, ← he]
+  by_cases hV : p.verliessInterneSphaere = true
+  · simp [hV]
+  · simp only [hV, Bool.false_eq_true, ↓reduceIte] at h0 h1 h2 ⊢
+    cases ht : Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p.haetteBereitgestelltWerdenMuessen with
+    | offen => simp [ht] at h0
+    | ja =>
+        have ht' :
+            Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p'.haetteBereitgestelltWerdenMuessen = .ja :=
+          (Wertung.gleich_wenn_bestimmt htor (by simp [ht])).symm.trans ht
+        simp [ht']
+    | nein =>
+        have ht' :
+            Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p'.haetteBereitgestelltWerdenMuessen = .nein :=
+          (Wertung.gleich_wenn_bestimmt htor (by simp [ht])).symm.trans ht
+        simp only [ht] at h1 h2
+        simp only [ht']
+        by_cases hE : p.einzelfallGeprueft = true
+        · simp only [hE, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h1 h2 ⊢
+          cases hk : p.konkreteBeeintraechtigungAbsehbar with
+          | offen => simp [hk] at h1
+          | nein =>
+              have hk' : p'.konkreteBeeintraechtigungAbsehbar = .nein :=
+                (Wertung.gleich_wenn_bestimmt hkb (by simp [hk])).symm.trans hk
+              simp [hk']
+          | ja =>
+              have hk' : p'.konkreteBeeintraechtigungAbsehbar = .ja :=
+                (Wertung.gleich_wenn_bestimmt hkb (by simp [hk])).symm.trans hk
+              simp only [hk] at h2
+              simp only [hk']
+              cases ha : p.abwaegungAbs4 with
+              | offen => simp [ha] at h2
+              | ja =>
+                  have ha' : p'.abwaegungAbs4 = .ja :=
+                    (Wertung.gleich_wenn_bestimmt ha4 (by simp [ha])).symm.trans ha
+                  simp [ha']
+              | nein =>
+                  have ha' : p'.abwaegungAbs4 = .nein :=
+                    (Wertung.gleich_wenn_bestimmt ha4 (by simp [ha])).symm.trans ha
+                  simp [ha']
+        · have hEf : p.einzelfallGeprueft = false := by simpa using hE
+          simp [hEf]
+
+/-- Nicht-Leerheit der Annahmen von `pruefeInterneMitteilung_bestimmt_bleibt`: Hat die Information den
+    Binnenbereich bereits verlassen (`verliessInterneSphaere := true`), steht `keinTatbestand` fest, auch wenn
+    alle offenen Wertungen (`haetteBereitgestelltWerdenMuessen`, `konkreteBeeintraechtigungAbsehbar`,
+    `abwaegungAbs4`) später entschieden werden. -/
+example :
+    let pOffen : InterneMitteilungPruefung :=
+      { verliessInterneSphaere := true, einzelfallGeprueft := true }
+    let pEntschieden : InterneMitteilungPruefung :=
+      { pOffen with haetteBereitgestelltWerdenMuessen := .nein,
+                    konkreteBeeintraechtigungAbsehbar := .ja, abwaegungAbs4 := .nein }
+    pruefeInterneMitteilung pEntschieden = pruefeInterneMitteilung pOffen :=
+  pruefeInterneMitteilung_bestimmt_bleibt
+    ⟨rfl, rfl, Wertung.offen_verfeinert _, rfl, rfl, rfl,
+      Wertung.offen_verfeinert _, Wertung.offen_verfeinert _⟩
+    (by decide) (by decide) (by decide)
 
 /-- Definitionssatz zu BVwG W127 2304305-1 und EuGH C-619/19 Rn. 69 (entfaltet `pruefeInterneMitteilung`):
-    Ohne konkrete Einzelfallprüfung (Sichtung) oder ohne Darlegung einer absehbaren Beeinträchtigung ist eine
-    Ablehnung nach § 6 Abs 1 Z 1 UIG niemals zulässig. -/
+    Ohne konkrete Einzelfallprüfung (Sichtung) oder ohne festgestellte absehbare Beeinträchtigung
+    (`konkreteBeeintraechtigungAbsehbar ≠ Wertung.ja`, also `nein` oder `offen`) führt `pruefeInterneMitteilung`
+    nie zum Ausgang `ablehnbar`; bei `Wertung.offen` ist die Ablehnung nicht entschieden (`offenBeeintraechtigung`
+    bzw. `offenTatbestand`). -/
 theorem pauschale_ablehnung_nie_zulaessig (p : InterneMitteilungPruefung)
-    (h : p.einzelfallGeprueft = false ∨ p.konkreteBeeintraechtigungAbsehbar = false) :
+    (h : p.einzelfallGeprueft = false ∨ p.konkreteBeeintraechtigungAbsehbar ≠ .ja) :
     pruefeInterneMitteilung p ≠ .ablehnbar := by
   unfold pruefeInterneMitteilung
   split
   · decide
-  · cases h with
-    | inl h1 => simp [h1]
-    | inr h2 => simp [h2]
+  · cases Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p.haetteBereitgestelltWerdenMuessen with
+    | ja => simp
+    | offen => simp
+    | nein =>
+        simp only
+        cases h with
+        | inl h1 => simp [h1]
+        | inr h2 =>
+            split
+            · decide
+            · cases hk : p.konkreteBeeintraechtigungAbsehbar with
+              | ja => exact absurd hk h2
+              | nein => simp
+              | offen => simp
 
 /-- Definitionssatz zu BVwG W127 2304305-1 (§ 28 Abs 3 Satz 2 VwGVG): Liegt der Tatbestand einer internen
-    Mitteilung vor, fehlt es aber an Sichtung oder an absehbarer Beeinträchtigung, liefert
-    `pruefeInterneMitteilung` ausdrücklich `ablehnungNichtGetragen` statt `keinTatbestand`. -/
+    Mitteilung vor (`verliessInterneSphaere = false`, `vorEingangOeffentlich = false`,
+    `haetteBereitgestelltWerdenMuessen = Wertung.nein`), fehlt es aber an Sichtung oder wird eine absehbare
+    Beeinträchtigung verneint (`Wertung.nein`), liefert `pruefeInterneMitteilung` ausdrücklich
+    `ablehnungNichtGetragen` statt `keinTatbestand`. -/
 theorem fehlende_pruefung_nicht_getragen (p : InterneMitteilungPruefung)
-    (hs : p.verliessInterneSphaere = false) (hv : p.vorEingangOeffentlichOderBereitzustellen = false)
-    (h : p.einzelfallGeprueft = false ∨ p.konkreteBeeintraechtigungAbsehbar = false) :
+    (hs : p.verliessInterneSphaere = false) (hv : p.vorEingangOeffentlich = false)
+    (hp : p.haetteBereitgestelltWerdenMuessen = .nein)
+    (h : p.einzelfallGeprueft = false ∨ p.konkreteBeeintraechtigungAbsehbar = .nein) :
     pruefeInterneMitteilung p = .ablehnungNichtGetragen := by
   cases h with
-  | inl h1 => simp [pruefeInterneMitteilung, hs, hv, h1]
-  | inr h2 => simp [pruefeInterneMitteilung, hs, hv, h2]
+  | inl h1 => simp [pruefeInterneMitteilung, hs, hv, hp, Wertung.ofBool, Wertung.oder, h1]
+  | inr h2 =>
+      unfold pruefeInterneMitteilung
+      cases p.einzelfallGeprueft <;> simp [hs, hv, hp, Wertung.ofBool, Wertung.oder, h2]
 
 /-- Definitionssatz zu EuGH C-619/19 Rn. 43, 53 und Tenor 1: Auch ein von einer externen Quelle eingegangenes
     Gutachten führt nicht zu `keinTatbestand`, sondern in Einzelfallprüfung und Abwägung, solange es vor Eingang
-    der Öffentlichkeit weder zugänglich gemacht wurde noch zugänglich zu machen war und den Binnenbereich der
-    Behörde nicht verlassen hat. -/
+    der Öffentlichkeit weder zugänglich gemacht wurde (`vorEingangOeffentlich = false`) noch zugänglich zu machen
+    war (`haetteBereitgestelltWerdenMuessen = Wertung.nein`) und den Binnenbereich der Behörde nicht verlassen
+    hat. -/
 theorem nicht_oeffentliches_externes_gutachten_in_abwaegung (p : InterneMitteilungPruefung)
     (hext : p.ausExternerQuelle = true) (hs : p.verliessInterneSphaere = false)
-    (hv : p.vorEingangOeffentlichOderBereitzustellen = false)
-    (he : p.einzelfallGeprueft = true) (hb : p.konkreteBeeintraechtigungAbsehbar = true) :
+    (hv : p.vorEingangOeffentlich = false) (hp : p.haetteBereitgestelltWerdenMuessen = .nein)
+    (he : p.einzelfallGeprueft = true) (hb : p.konkreteBeeintraechtigungAbsehbar = .ja) :
     pruefeInterneMitteilung p ≠ .keinTatbestand ∧
-    (p.abwaegungAbs4 = none → pruefeInterneMitteilung p = .offenAbwaegung) := by
+    (p.abwaegungAbs4 = .offen → pruefeInterneMitteilung p = .offenAbwaegung) := by
   have _ := hext
   constructor
   · unfold pruefeInterneMitteilung
-    simp only [hs, hv, Bool.or_self, Bool.false_eq_true, ↓reduceIte, he, hb, Bool.not_true]
-    cases p.abwaegungAbs4 with
-    | none => decide
-    | some b => cases b <;> decide
+    simp only [hs, hv, hp, Wertung.ofBool, Wertung.oder, Bool.false_eq_true, ↓reduceIte, he, Bool.not_true, hb]
+    cases p.abwaegungAbs4 <;> decide
   · intro ha
-    simp [pruefeInterneMitteilung, hs, hv, he, hb, ha]
+    simp [pruefeInterneMitteilung, hs, hv, hp, Wertung.ofBool, Wertung.oder, he, hb, ha]
 
 /-- Definitionssatz zu EuGH C-619/19 Rn. 43, 53 und Tenor 1: War eine eingegangene Information vor Eingang bei
-    der Behörde bereits öffentlich zugänglich oder zugänglich zu machen, greift § 6 Abs 1 Z 1 nicht. -/
+    der Behörde bereits öffentlich zugänglich (`vorEingangOeffentlich = true`) oder hätte sie zugänglich gemacht
+    werden müssen (`haetteBereitgestelltWerdenMuessen = Wertung.ja`), greift § 6 Abs 1 Z 1 nicht. -/
 theorem vor_eingang_oeffentlich_kein_tatbestand (p : InterneMitteilungPruefung)
-    (hv : p.vorEingangOeffentlichOderBereitzustellen = true) :
+    (hv : p.vorEingangOeffentlich = true ∨ p.haetteBereitgestelltWerdenMuessen = .ja) :
     pruefeInterneMitteilung p = .keinTatbestand := by
-  simp [pruefeInterneMitteilung, hv]
+  unfold pruefeInterneMitteilung
+  cases p.verliessInterneSphaere with
+  | true => rfl
+  | false =>
+      cases hv with
+      | inl h1 =>
+          simp only [Bool.false_eq_true, ↓reduceIte, h1, Wertung.ofBool]
+          cases p.haetteBereitgestelltWerdenMuessen <;> rfl
+      | inr h2 =>
+          simp only [Bool.false_eq_true, ↓reduceIte, h2]
+          cases p.vorEingangOeffentlich <;> rfl
 
-/-- Definitionssatz (§ 6 Abs 4 UIG): Fehlt die Einzelfallabwägung (`abwaegungAbs4 = none`), führt
+/-- Definitionssatz (§ 6 Abs 4 UIG): Fehlt die Einzelfallabwägung (`abwaegungAbs4 = Wertung.offen`), führt
     `pruefeInterneMitteilung` niemals zur Ablehnung (`ablehnbar`). -/
-theorem ohne_abwaegung_offen (p : InterneMitteilungPruefung) (h : p.abwaegungAbs4 = none) :
+theorem ohne_abwaegung_offen (p : InterneMitteilungPruefung) (h : p.abwaegungAbs4 = .offen) :
     pruefeInterneMitteilung p ≠ .ablehnbar := by
   unfold pruefeInterneMitteilung
   split
   · decide
-  · split
-    · decide
-    · simp [h]
+  · cases Wertung.oder (Wertung.ofBool p.vorEingangOeffentlich) p.haetteBereitgestelltWerdenMuessen with
+    | ja => simp
+    | offen => simp
+    | nein =>
+        simp only
+        split
+        · decide
+        · cases p.konkreteBeeintraechtigungAbsehbar <;> simp [h]
 
 /-- Definitionssatz zu EuGH C-619/19 Tenor 2, Rn. 56, 64 f.: Der Abschluss des Verwaltungsverfahrens allein
     (`verfahrenAbgeschlossen = true`) führt nie zu `keinTatbestand`; der Schutz entfällt nicht automatisch mit
     Verfahrensabschluss, sondern besteht solange er angesichts von Inhalt und Zeitablauf gerechtfertigt ist. -/
 theorem verfahrensabschluss_allein_kein_tatbestandsausschluss (p : InterneMitteilungPruefung)
-    (hs : p.verliessInterneSphaere = false) (hv : p.vorEingangOeffentlichOderBereitzustellen = false)
-    (hab : p.verfahrenAbgeschlossen = true) :
+    (hs : p.verliessInterneSphaere = false) (hv : p.vorEingangOeffentlich = false)
+    (hp : p.haetteBereitgestelltWerdenMuessen ≠ .ja) (hab : p.verfahrenAbgeschlossen = true) :
     pruefeInterneMitteilung p ≠ .keinTatbestand := by
   have _ := hab
   unfold pruefeInterneMitteilung
-  simp only [hs, hv, Bool.or_self, Bool.false_eq_true, ↓reduceIte]
-  split
-  · decide
-  · cases p.abwaegungAbs4 with
-    | none => decide
-    | some b => cases b <;> decide
+  simp only [hs, hv, Wertung.ofBool, Bool.false_eq_true, ↓reduceIte]
+  cases hpm : p.haetteBereitgestelltWerdenMuessen with
+  | ja => exact absurd hpm hp
+  | offen => simp [Wertung.oder]
+  | nein =>
+      simp only [Wertung.oder]
+      split
+      · decide
+      · cases p.konkreteBeeintraechtigungAbsehbar with
+        | nein => simp
+        | offen => simp
+        | ja => cases p.abwaegungAbs4 <;> simp
 
 /-! ## Vertiefung DSG und DSGVO neben § 6 Abs 2 Z 3 UIG -/
 
@@ -659,8 +1144,9 @@ inductive DatenschutzErgebnis where
       das Grundbuch rückführbare Grundstücksdaten siehe VwGH Ra 2022/10/0063 L06). -/
   | keinSchutzwuerdigesInteresse
   /-- Nicht-Kerndaten mit schutzwürdigem Geheimhaltungsinteresse: Ablehnungsgrund nach § 6 Abs 2 Z 3 UIG
-      greift, vorbehaltlich der Einzelfallabwägung nach § 6 Abs 4 UIG (Analogie zu VwGH Ra 2022/10/0193 L02). -/
-  | z3AbwaegungUIG (mitteilungWegenAbs4 : Bool)
+      greift, vorbehaltlich der Einzelfallabwägung nach § 6 Abs 4 UIG (Analogie zu VwGH Ra 2022/10/0193 L02;
+      `mitteilungWegenAbs4` als `Wertung`: `ja`, `nein` oder `offen`). -/
+  | z3AbwaegungUIG (mitteilungWegenAbs4 : Wertung)
   /-- Kerndaten (§ 4 Abs 2 UIG) mit Personenbezug, bei denen der Eingriff auch nach § 1 Abs 2 DSG
       (`DSG.Grundrecht.beurteile`) zulässig ist. -/
   | kerndatenFreiNachDsg
@@ -677,9 +1163,10 @@ inductive DatenschutzErgebnis where
   deriving DecidableEq, Repr
 
 /-- Prüfung des Zusammenspiels von § 4 Abs 2, § 6 Abs 2 Z 3, § 6 Abs 4 UIG mit § 1 Abs 1 und 2 DSG
-    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). -/
+    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). Die Abwägung nach § 6 Abs 4 UIG
+    (`abs4Ueberwiegt`) ist eine `Wertung` ohne Voreinstellung. -/
 def pruefeDatenschutzNebenUIG (kern : Option KernKategorie) (datum : Option Grundrecht.Datum)
-    (eingriff : Grundrecht.Eingriff) (abs4Ueberwiegt : Bool) : DatenschutzErgebnis :=
+    (eingriff : Grundrecht.Eingriff) (abs4Ueberwiegt : Wertung) : DatenschutzErgebnis :=
   match datum with
   | none => .keinPersonenbezug
   | some d =>
@@ -696,29 +1183,35 @@ def pruefeDatenschutzNebenUIG (kern : Option KernKategorie) (datum : Option Grun
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG): Allgemein verfügbare personenbezogene Daten tragen
     im UIG nach § 1 Abs 1 Satz 2 DSG ebenso wenig ein schutzwürdiges Geheimhaltungsinteresse wie im IFG
-    (`DSG.Grundrecht.interesseBesteht` liefert `false`). Hinweis: Dass Grundstücksdaten über die Einsichtnahme im
-    Grundbuch auf Betroffene rückführbar sind (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`;
-    zur allgemeinen Verfügbarkeit sagt L06 nichts, die Einordnung des Grundbuchs als „nicht allgemein
-    verfügbar“ ist eine Annahme des Aufrufers (Feld `allgemeinVerfuegbar`). -/
+    (`DSG.Grundrecht.interesseBesteht` liefert `false`), unabhängig von `abs4Ueberwiegt` (auch bei `Wertung.offen`).
+    Hinweis: Dass Grundstücksdaten über die Einsichtnahme im Grundbuch auf Betroffene rückführbar sind
+    (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`; zur allgemeinen Verfügbarkeit sagt L06
+    nichts, die Einordnung des Grundbuchs als „nicht allgemein verfügbar“ ist eine Annahme des Aufrufers
+    (Feld `allgemeinVerfuegbar`). -/
 theorem allgemein_verfuegbare_daten_auch_im_uig_frei (k : Option KernKategorie) (d : Grundrecht.Datum)
-    (e : Grundrecht.Eingriff) (a4 : Bool) (h : d.allgemeinVerfuegbar = true) :
+    (e : Grundrecht.Eingriff) (a4 : Wertung) (h : d.allgemeinVerfuegbar = true) :
     pruefeDatenschutzNebenUIG k (some d) e a4 = .keinSchutzwuerdigesInteresse := by
   simp [pruefeDatenschutzNebenUIG, Grundrecht.interesseBesteht, h]
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG, Umkehrschluss): Nicht auf Betroffene rückführbare Daten
-    lösen nach § 1 Abs 1 Satz 2 DSG keinen Datenschutzvorbehalt nach § 6 Abs 2 Z 3 UIG aus. -/
+    lösen nach § 1 Abs 1 Satz 2 DSG keinen Datenschutzvorbehalt nach § 6 Abs 2 Z 3 UIG aus
+    (`PersonenDatenLage.grundVorhanden = Wertung.nein`; bei verneinten übrigen Abs-2-Gründen `Abs2.keine`
+    ist auch `Abs2.grundVorhanden = Wertung.nein`). -/
 theorem nicht_rueckfuehrbare_daten_kein_z3_grund (d : Grundrecht.Datum)
     (h : d.nichtRueckfuehrbar = true) :
-    ({ z3PersonenDaten := some d } : Abs2).grundVorhanden = false := by
-  simp [Abs2.grundVorhanden, Grundrecht.interesseBesteht, Geschaeftsgeheimnis.schutzwuerdig, h]
+    PersonenDatenLage.grundVorhanden (.betroffen d) = .nein ∧
+    ({ Abs2.keine with z3PersonenDaten := .betroffen d } : Abs2).grundVorhanden = .nein := by
+  simp [PersonenDatenLage.grundVorhanden, Abs2.grundVorhanden, Abs2.keine,
+    Geschaeftsgeheimnis.keines, Geschaeftsgeheimnis.schutzwuerdig,
+    Grundrecht.interesseBesteht, Wertung.ofBool, Wertung.oder, Wertung.und, h]
 
 /-- Befund (§ 4 Abs 2 UIG gegen § 1 Abs 2 DSG, außerhalb von Emissionen): Betreffen Nicht-Emissions-Kerndaten
     (etwa `KernKategorie.zustandBestandteile` oder `KernKategorie.ressourcenAggregiert`) schutzwürdige
     personenbezogene Daten und greift eine Behörde ohne Zustimmung, ohne lebenswichtiges Interesse und ohne
-    ausreichende Eingriffsgrundlage nach Art 8 Abs 2 EMRK ein, meldet `pruefeDatenschutzNebenUIG` ehrlich
-    `kerndatenOffenDsgVorbehalt` statt bedingungsloser Freigabe. -/
+    ausreichende Eingriffsgrundlage nach Art 8 Abs 2 EMRK ein, meldet `pruefeDatenschutzNebenUIG` unabhängig
+    von `abs4Ueberwiegt` ehrlich `kerndatenOffenDsgVorbehalt` statt bedingungsloser Freigabe. -/
 theorem kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen (k : KernKategorie) (hk : k ≠ .emissionen)
-    (d : Grundrecht.Datum) (e : Grundrecht.Eingriff) (a4 : Bool)
+    (d : Grundrecht.Datum) (e : Grundrecht.Eingriff) (a4 : Wertung)
     (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
     (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
     (hg : e.gesetzNachArt8Emrk = false) :
@@ -731,10 +1224,10 @@ theorem kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen (k : KernKategorie)
 
 /-- Befund (Spannung Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG gegen § 1 Abs 2 DSG): Betreffen Informationen über
     Emissionen in die Umwelt (`KernKategorie.emissionen`) schutzwürdige personenbezogene Daten ohne
-    Eingriffsgrundlage nach § 1 Abs 2 DSG, weist `pruefeDatenschutzNebenUIG` ausdrücklich die unionsrechtliche
-    Spannung `emissionenOffenRlGegenDsg` aus. -/
+    Eingriffsgrundlage nach § 1 Abs 2 DSG, weist `pruefeDatenschutzNebenUIG` unabhängig von `abs4Ueberwiegt`
+    ausdrücklich die unionsrechtliche Spannung `emissionenOffenRlGegenDsg` aus. -/
 theorem emissionen_mit_personenbezug_spannung_rl_dsg (d : Grundrecht.Datum) (e : Grundrecht.Eingriff)
-    (a4 : Bool) (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
+    (a4 : Wertung) (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
     (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
     (hg : e.gesetzNachArt8Emrk = false) :
     pruefeDatenschutzNebenUIG (some .emissionen) (some d) e a4 = .emissionenOffenRlGegenDsg := by
@@ -744,30 +1237,41 @@ theorem emissionen_mit_personenbezug_spannung_rl_dsg (d : Grundrecht.Datum) (e :
 /-- Definitionssatz (Analogie zu VwGH Ra 2022/10/0193 L02, Ra 2022/10/0104 L01 und Ra 2022/10/0063 L06 zum
     inhaltsgleichen Wr. UIG; entfaltet `pruefeDatenschutzNebenUIG`): Bei Nicht-Kerndaten mit schutzwürdigem
     Personenbezug (z. B. über das Grundbuch rückführbare Grundstücksadressen) greift § 6 Abs 2 Z 3 UIG und
-    führt in die Einzelfallabwägung nach § 6 Abs 4 UIG. -/
+    führt in die Einzelfallabwägung nach § 6 Abs 4 UIG (`Wertung.ja`, `Wertung.nein`, `Wertung.offen`). -/
 theorem nicht_kerndaten_personenbezogen_z3_und_abs4 :
     let grundstueck : Grundrecht.Datum :=
       { schutzwuerdigesInteresse := true, allgemeinVerfuegbar := false, nichtRueckfuehrbar := false }
-    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat false = .z3AbwaegungUIG false ∧
-    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat true = .z3AbwaegungUIG true := by
+    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .nein = .z3AbwaegungUIG .nein ∧
+    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .ja = .z3AbwaegungUIG .ja ∧
+    pruefeDatenschutzNebenUIG none (some grundstueck) Grundrecht.beispielPrivat .offen = .z3AbwaegungUIG .offen := by
   decide
 
 /-! ## Vertiefung § 5 Abs 3 UIG: Teilmitteilung und Aussonderung (richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346, Ra 2019/05/0078) -/
 
 /-- Trennbarkeit geschützter und nicht geschützter Bestandteile nach § 5 Abs 3 UIG als richtlinienkonforme
     Anwendung / Analogie zu Art 4 Abs 4 RL 2003/4/EG sowie VwGH Ra 2018/07/0346 L01 und Ra 2019/05/0078 L09
-    (beide aus Verfahren zum NÖ AuskunftsG 1988). -/
+    (beide aus Verfahren zum NÖ AuskunftsG 1988). Alle drei Beurteilungsfelder sind `Wertung` mit
+    Voreinstellung `Wertung.offen`, sodass ohne Angabe keine stille Vollablehnung entsteht. -/
 structure Teilbarkeit where
-  /-- Trifft die Mitteilungsschranke oder der Ablehnungsgrund nur auf einen Teil der begehrten Informationen zu? -/
-  nurTeilBetroffen : Bool := false
+  /-- Trifft die Mitteilungsschranke oder der Ablehnungsgrund nur auf einen Teil der begehrten Informationen zu
+      (Beurteilung als `Wertung`, Voreinstellung `Wertung.offen`)? -/
+  nurTeilBetroffen : Wertung := .offen
   /-- Sind die freien Daten von den geheim zu haltenden Daten von vornherein ohne Beeinträchtigung der
-      Vertraulichkeit aussonderbar oder trennbar (VwGH Ra 2018/07/0346 L01)? -/
-  vonVornhereinTrennbar : Bool := false
+      Vertraulichkeit aussonderbar oder trennbar (VwGH Ra 2018/07/0346 L01; Wertung, Voreinstellung
+      `Wertung.offen`)? -/
+  vonVornhereinTrennbar : Wertung := .offen
   /-- Wäre eine Trennung nur durch aktives Verändern der vorhandenen Informationen mittels simpler Schwärzungen
-      möglich? Nach VwGH Ra 2018/07/0346 L01 und Ra 2019/05/0078 L09 begründet das allein keine
-      Herausgabepflicht (Feld wird von `pruefeMitAussonderung` absichtlich nicht als Trennbarkeit gewertet). -/
-  nurDurchSchwaerzungTrennbar : Bool := false
+      möglich (Wertung, Voreinstellung `Wertung.offen`)? Nach VwGH Ra 2018/07/0346 L01 und Ra 2019/05/0078 L09
+      begründet das allein keine Herausgabepflicht (Feld wird von `pruefeMitAussonderung` absichtlich nicht als
+      Trennbarkeit gewertet). -/
+  nurDurchSchwaerzungTrennbar : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Teilbarkeit`: verfeinert alle drei Wertungen komponentenweise. -/
+def Teilbarkeit.Verfeinert (t t' : Teilbarkeit) : Prop :=
+  Wertung.Verfeinert t.nurTeilBetroffen t'.nurTeilBetroffen ∧
+  Wertung.Verfeinert t.vonVornhereinTrennbar t'.vonVornhereinTrennbar ∧
+  Wertung.Verfeinert t.nurDurchSchwaerzungTrennbar t'.nurDurchSchwaerzungTrennbar
 
 /-- Ergebnis der Schrankenprüfung mit Berücksichtigung von Teilmitteilung und Aussonderung (§ 5 Abs 3 UIG als
     richtlinienkonforme Anwendung von Art 4 Abs 4 RL 2003/4/EG). -/
@@ -783,13 +1287,31 @@ inductive TeilmitteilungErgebnis where
   | vollAblehnungAbs1
   /-- Vollständige Ablehnung nach § 6 Abs 2 UIG (ganz betroffen oder nicht von vornherein trennbar). -/
   | vollAblehnungAbs2
+  /-- Mindestens eine für die Schranken- oder Aussonderungsprüfung maßgebliche Wertung ist offen
+      (`Wertung.offen`). -/
+  | offenTeilmitteilung
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `TeilmitteilungErgebnis`: `offenTeilmitteilung` wird durch jedes Ergebnis verfeinert. -/
+def TeilmitteilungErgebnis.Verfeinert (a b : TeilmitteilungErgebnis) : Prop :=
+  a = .offenTeilmitteilung ∨ a = b
 
 /-- Art 4 Abs 4 RL 2003/4/EG erfasst bei den Schranken des § 6 Abs 1 nur Z 1 (interne Mitteilungen,
     Art 4 Abs 1 lit e) und Z 4 (unabgeschlossenes Material, Art 4 Abs 1 lit d), nicht jedoch das ganze
-    Begehren betreffenden Missbrauch (Z 2) oder ein zu allgemein gebliebenes Begehren (Z 3). -/
-def Abs1.aussonderbar (a : Abs1) : Bool :=
-  !a.offenbarMissbraeuchlich && !a.zuAllgemein && (a.interneMitteilung || a.unabgeschlossen)
+    Begehren betreffenden Missbrauch (Z 2) oder ein zu allgemein gebliebenes Begehren (Z 3) (`Wertung`,
+    Kleene-Verknüpfung). -/
+def Abs1.aussonderbar (a : Abs1) : Wertung :=
+  Wertung.und
+    (Wertung.und (Wertung.nicht a.offenbarMissbraeuchlich) (Wertung.nicht a.zuAllgemein))
+    (Wertung.oder a.interneMitteilung a.unabgeschlossen)
+
+/-- **Satz (Monotonie von `Abs1.aussonderbar`).** -/
+theorem abs1_aussonderbar_mono {a a' : Abs1} (h : a.Verfeinert a') :
+    Wertung.Verfeinert a.aussonderbar a'.aussonderbar := by
+  rcases h with ⟨h1, h2, h3, h4, _⟩
+  exact Wertung.und_mono
+    (Wertung.und_mono (Wertung.nicht_mono h2) (Wertung.nicht_mono h3))
+    (Wertung.oder_mono h1 h4)
 
 /-- § 5 Abs 3 UIG (richtlinienkonforme Anwendung / Analogie zu Art 4 Abs 4 RL 2003/4/EG und
     VwGH Ra 2018/07/0346 L01 aus einem NÖ-Verfahren): Prüft, ob statt pauschaler Ablehnung eine Teilmitteilung
@@ -798,67 +1320,144 @@ def Abs1.aussonderbar (a : Abs1) : Bool :=
 def pruefeMitAussonderung (l : SchrankenLage) (t : Teilbarkeit) : TeilmitteilungErgebnis :=
   match pruefeSchranken l with
   | .frei => .vollMitteilung
+  | .offenSchranken => .offenTeilmitteilung
   | .ablehnbarAbs1 =>
-      if t.nurTeilBetroffen && t.vonVornhereinTrennbar && l.abs1.aussonderbar then .teilmitteilung
-      else .vollAblehnungAbs1
+      match Wertung.und (Wertung.und t.nurTeilBetroffen t.vonVornhereinTrennbar) l.abs1.aussonderbar with
+      | .ja => .teilmitteilung
+      | .nein => .vollAblehnungAbs1
+      | .offen => .offenTeilmitteilung
   | .ablehnbarAbs2 =>
-      if t.nurTeilBetroffen && t.vonVornhereinTrennbar then .teilmitteilung
-      else .vollAblehnungAbs2
+      match Wertung.und t.nurTeilBetroffen t.vonVornhereinTrennbar with
+      | .ja => .teilmitteilung
+      | .nein => .vollAblehnungAbs2
+      | .offen => .offenTeilmitteilung
+
+/-- **Satz (Monotonie von `pruefeMitAussonderung`):** Verfeinern `l'` und `t'` die Eingaben `l` und `t`,
+    verfeinert sich das Ergebnis von `pruefeMitAussonderung`. -/
+theorem pruefeMitAussonderung_mono {l l' : SchrankenLage} {t t' : Teilbarkeit}
+    (hl : l.Verfeinert l') (ht : t.Verfeinert t') :
+    TeilmitteilungErgebnis.Verfeinert (pruefeMitAussonderung l t) (pruefeMitAussonderung l' t') := by
+  have hs := pruefeSchranken_mono hl
+  have htren := Wertung.und_mono ht.1 ht.2.1
+  have hauss := abs1_aussonderbar_mono hl.2.1
+  have habs1 := Wertung.und_mono htren hauss
+  unfold pruefeMitAussonderung
+  cases hps : pruefeSchranken l <;> cases hps' : pruefeSchranken l' <;>
+    simp_all [SchrankenErgebnis.Verfeinert, TeilmitteilungErgebnis.Verfeinert]
+  · cases h1 : Wertung.und (Wertung.und t.nurTeilBetroffen t.vonVornhereinTrennbar) l.abs1.aussonderbar <;>
+      cases h2 : Wertung.und (Wertung.und t'.nurTeilBetroffen t'.vonVornhereinTrennbar) l'.abs1.aussonderbar <;>
+      simp_all [Wertung.Verfeinert]
+  · cases h1 : Wertung.und t.nurTeilBetroffen t.vonVornhereinTrennbar <;>
+      cases h2 : Wertung.und t'.nurTeilBetroffen t'.vonVornhereinTrennbar <;>
+      simp_all [Wertung.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefeMitAussonderung`):** Steht `pruefeMitAussonderung l t` bereits
+    fest (nicht `offenTeilmitteilung`), ändert keine Verfeinerung offener Wertungen das Ergebnis. -/
+theorem pruefeMitAussonderung_bestimmt_bleibt {l l' : SchrankenLage} {t t' : Teilbarkeit}
+    (hl : l.Verfeinert l') (ht : t.Verfeinert t')
+    (hb : pruefeMitAussonderung l t ≠ .offenTeilmitteilung) :
+    pruefeMitAussonderung l' t' = pruefeMitAussonderung l t := by
+  cases pruefeMitAussonderung_mono hl ht with
+  | inl ho => exact absurd ho hb
+  | inr heq => exact heq.symm
+
+/-- Nicht-Leerheit der Annahmen von `pruefeMitAussonderung_bestimmt_bleibt`: Bei Kerndaten ohne Abs-1-Grund
+    steht `vollMitteilung` fest, auch wenn `oeffentlichesInteresseUeberwiegt` und die Trennbarkeitswertungen
+    später entschieden werden. -/
+example :
+    let lOffen : SchrankenLage := { kern := .kern .emissionen, abs1 := Abs1.keine }
+    let lEntschieden : SchrankenLage := { lOffen with oeffentlichesInteresseUeberwiegt := .nein }
+    let tOffen : Teilbarkeit := {}
+    let tEntschieden : Teilbarkeit := { nurTeilBetroffen := .nein, vonVornhereinTrennbar := .nein }
+    pruefeMitAussonderung lEntschieden tEntschieden = pruefeMitAussonderung lOffen tOffen :=
+  pruefeMitAussonderung_bestimmt_bleibt
+    ⟨Or.inr rfl,
+      ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+        Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩,
+      ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Or.inl rfl,
+        ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+          Wertung.verfeinert_refl _⟩,
+        Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+        Wertung.verfeinert_refl _⟩,
+      Wertung.offen_verfeinert _⟩
+    ⟨Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, Wertung.verfeinert_refl _⟩
+    (by decide)
 
 /-- Definitionssatz (richtlinienkonforme Anwendung / Analogie zu § 5 Abs 3 UIG, Art 4 Abs 4 RL 2003/4/EG und
     VwGH Ra 2018/07/0346 L01; entfaltet `pruefeMitAussonderung`): Greift ein Ablehnungsgrund nach § 6 Abs 2
-    nur für einen Teil und sind die freien Daten von vornherein trennbar, ist statt pauschaler Ablehnung eine
-    Teilmitteilung geschuldet. -/
+    nur für einen Teil (`nurTeilBetroffen = Wertung.ja`) und sind die freien Daten von vornherein trennbar
+    (`vonVornhereinTrennbar = Wertung.ja`), ist statt pauschaler Ablehnung eine Teilmitteilung geschuldet. -/
 theorem aussonderung_erzwingt_teilmitteilung_abs2 (l : SchrankenLage) (t : Teilbarkeit)
     (h2 : pruefeSchranken l = .ablehnbarAbs2)
-    (ht : t.nurTeilBetroffen = true) (hv : t.vonVornhereinTrennbar = true) :
+    (ht : t.nurTeilBetroffen = .ja) (hv : t.vonVornhereinTrennbar = .ja) :
     pruefeMitAussonderung l t = .teilmitteilung := by
-  simp [pruefeMitAussonderung, h2, ht, hv]
+  simp [pruefeMitAussonderung, h2, ht, hv, Wertung.und]
 
 /-- Definitionssatz (richtlinienkonforme Anwendung / Analogie zu § 5 Abs 3 UIG, Art 4 Abs 4 RL 2003/4/EG;
     entfaltet `pruefeMitAussonderung`): Auch bei internen Mitteilungen (§ 6 Abs 1 Z 1) oder unabgeschlossenem
-    Material (§ 6 Abs 1 Z 4) ohne Missbrauch oder Unbestimmtheit führt die von vornherein gegebene Trennbarkeit
-    zur Teilmitteilung statt zur Vollablehnung. -/
+    Material (§ 6 Abs 1 Z 4) ohne Missbrauch oder Unbestimmtheit (`aussonderbar = Wertung.ja`) führt die von
+    vornherein gegebene Trennbarkeit zur Teilmitteilung statt zur Vollablehnung. -/
 theorem aussonderung_erzwingt_teilmitteilung_z1_z4 (l : SchrankenLage) (t : Teilbarkeit)
     (h1 : pruefeSchranken l = .ablehnbarAbs1)
-    (ha : l.abs1.aussonderbar = true)
-    (ht : t.nurTeilBetroffen = true) (hv : t.vonVornhereinTrennbar = true) :
+    (ha : l.abs1.aussonderbar = .ja)
+    (ht : t.nurTeilBetroffen = .ja) (hv : t.vonVornhereinTrennbar = .ja) :
     pruefeMitAussonderung l t = .teilmitteilung := by
-  simp [pruefeMitAussonderung, h1, ha, ht, hv]
+  simp [pruefeMitAussonderung, h1, ha, ht, hv, Wertung.und]
 
-/-- Befund (Art 4 Abs 4 RL 2003/4/EG): Bei offenbarem Missbrauch (§ 6 Abs 1 Z 2) gibt es keine Teilmitteilung
-    durch Aussonderung, solange das öffentliche Interesse nach Abs 4 nicht überwiegt. -/
+/-- Befund (Art 4 Abs 4 RL 2003/4/EG): Bei offenbarem Missbrauch (§ 6 Abs 1 Z 2, `Wertung.ja`) gibt es —
+    unabhängig von `t` (auch bei offenen Trennbarkeitswertungen) — keine Teilmitteilung durch Aussonderung,
+    solange das öffentliche Interesse nach Abs 4 nicht überwiegt (`Wertung.nein`). -/
 theorem missbrauch_keine_teilmitteilung (l : SchrankenLage) (t : Teilbarkeit)
-    (hm : l.abs1.offenbarMissbraeuchlich = true) (h4 : l.oeffentlichesInteresseUeberwiegt = false) :
+    (hm : l.abs1.offenbarMissbraeuchlich = .ja) (h4 : l.oeffentlichesInteresseUeberwiegt = .nein) :
     pruefeMitAussonderung l t = .vollAblehnungAbs1 := by
-  have he : l.abs1.erfuellt = true := by simp [Abs1.erfuellt, hm]
+  have he : l.abs1.erfuellt = .ja := by
+    unfold Abs1.erfuellt
+    rw [hm]
+    cases l.abs1.interneMitteilung <;> cases l.abs1.zuAllgemein <;> cases l.abs1.unabgeschlossen <;> rfl
   have hp : pruefeSchranken l = .ablehnbarAbs1 := abs1_gilt_auch_fuer_kerndaten l he h4
-  have ha : l.abs1.aussonderbar = false := by simp [Abs1.aussonderbar, hm]
-  simp [pruefeMitAussonderung, hp, ha]
+  have ha : l.abs1.aussonderbar = .nein := by
+    unfold Abs1.aussonderbar
+    rw [hm]
+    cases l.abs1.zuAllgemein <;> cases l.abs1.interneMitteilung <;> cases l.abs1.unabgeschlossen <;> rfl
+  unfold pruefeMitAussonderung
+  rw [hp, ha]
+  cases Wertung.und t.nurTeilBetroffen t.vonVornhereinTrennbar <;> rfl
 
 /-- Definitionssatz (richtlinienkonforme Anwendung / Analogie zu VwGH Ra 2018/07/0346 L01, Ra 2019/05/0078 L09
     aus NÖ-Verfahren; entfaltet `pruefeMitAussonderung`): Sind geschützte und freie Daten nicht von vornherein
-    trennbar, begründet die bloße Möglichkeit aktiver Schwärzungen im Modell keine Pflicht zur Teilmitteilung. -/
+    trennbar (`vonVornhereinTrennbar = Wertung.nein`), begründet die bloße Möglichkeit aktiver Schwärzungen im
+    Modell keine Pflicht zur Teilmitteilung. -/
 theorem schwaerzung_allein_keine_teilmitteilungspflicht (l : SchrankenLage) (t : Teilbarkeit)
-    (hv : t.vonVornhereinTrennbar = false) :
+    (hv : t.vonVornhereinTrennbar = .nein) :
     pruefeMitAussonderung l t ≠ .teilmitteilung := by
   unfold pruefeMitAussonderung
-  cases pruefeSchranken l <;> simp [hv]
+  cases pruefeSchranken l <;>
+    cases t.nurTeilBetroffen <;>
+    cases l.abs1.aussonderbar <;>
+    simp [hv, Wertung.und]
 
-/-- Befund (Konsistenz mit § 4 Abs 2): Kerndaten ohne § 6 Abs 1-Grund bleiben auch mit `pruefeMitAussonderung`
-    stets voll mitzuteilen. -/
+/-- Befund (Konsistenz mit § 4 Abs 2): Kerndaten ohne § 6 Abs 1-Grund (`abs1.erfuellt = Wertung.nein`) bleiben
+    auch mit `pruefeMitAussonderung` (unabhängig von `t` und `oeffentlichesInteresseUeberwiegt`) stets voll
+    mitzuteilen. -/
 theorem kerndaten_bleiben_vollmitteilung (k : KernKategorie) (l : SchrankenLage) (t : Teilbarkeit)
-    (hk : l.kern = some k) (h1 : l.abs1.erfuellt = false) :
+    (hk : l.kern = .kern k) (h1 : l.abs1.erfuellt = .nein) :
     pruefeMitAussonderung l t = .vollMitteilung := by
   simp [pruefeMitAussonderung, kerndaten_verdraengen_abs2 k l hk h1]
 
 /-- Gegenbeispiele und Nicht-Leerheit: Alle Ausgänge von `pruefeInterneMitteilung`,
-    `pruefeDatenschutzNebenUIG` und `pruefeMitAussonderung` werden erreicht. -/
+    `pruefeDatenschutzNebenUIG` und `pruefeMitAussonderung` (einschließlich der offenen Ausgänge) werden
+    erreicht. -/
 example :
     let geheim : SchrankenLage :=
-      { abs2 := { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true, nichtGeringfuegigerNachteil := true } } }
-    let intern : SchrankenLage := { abs1 := { interneMitteilung := true } }
+      { kern := .keine,
+        abs1 := Abs1.keine,
+        abs2 := { z4Geschaeftsgeheimnis :=
+          { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+            nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } },
+        oeffentlichesInteresseUeberwiegt := .nein }
+    let intern : SchrankenLage :=
+      { abs1 := { Abs1.keine with interneMitteilung := .ja },
+        oeffentlichesInteresseUeberwiegt := .nein }
     let behoerdeOhneGesetz : Grundrecht.Eingriff :=
       { eingreifer := .behoerde, lebenswichtigesInteresse := false, zustimmung := false,
         ueberwiegendesInteresseEinesAnderen := true, gesetzNachArt8Emrk := false,
@@ -866,30 +1465,40 @@ example :
         gelindestesMittel := true }
     pruefeInterneMitteilung { verliessInterneSphaere := true, einzelfallGeprueft := true }
       = .keinTatbestand ∧
-    pruefeInterneMitteilung { einzelfallGeprueft := false, konkreteBeeintraechtigungAbsehbar := true }
+    pruefeInterneMitteilung { einzelfallGeprueft := true }
+      = .offenTatbestand ∧
+    pruefeInterneMitteilung { haetteBereitgestelltWerdenMuessen := .nein,
+                              einzelfallGeprueft := false, konkreteBeeintraechtigungAbsehbar := .ja }
       = .ablehnungNichtGetragen ∧
-    pruefeInterneMitteilung { einzelfallGeprueft := true, konkreteBeeintraechtigungAbsehbar := true,
-                              abwaegungAbs4 := some true } = .mitteilungWegenAbs4 ∧
-    pruefeInterneMitteilung { einzelfallGeprueft := true, konkreteBeeintraechtigungAbsehbar := true,
-                              verfahrenAbgeschlossen := true, abwaegungAbs4 := some false } = .ablehnbar ∧
-    pruefeInterneMitteilung { ausExternerQuelle := true, einzelfallGeprueft := true,
-                              konkreteBeeintraechtigungAbsehbar := true, abwaegungAbs4 := none }
+    pruefeInterneMitteilung { haetteBereitgestelltWerdenMuessen := .nein, einzelfallGeprueft := true }
+      = .offenBeeintraechtigung ∧
+    pruefeInterneMitteilung { haetteBereitgestelltWerdenMuessen := .nein, einzelfallGeprueft := true,
+                              konkreteBeeintraechtigungAbsehbar := .ja,
+                              abwaegungAbs4 := .ja } = .mitteilungWegenAbs4 ∧
+    pruefeInterneMitteilung { haetteBereitgestelltWerdenMuessen := .nein, einzelfallGeprueft := true,
+                              konkreteBeeintraechtigungAbsehbar := .ja,
+                              verfahrenAbgeschlossen := true, abwaegungAbs4 := .nein } = .ablehnbar ∧
+    pruefeInterneMitteilung { haetteBereitgestelltWerdenMuessen := .nein, ausExternerQuelle := true,
+                              einzelfallGeprueft := true,
+                              konkreteBeeintraechtigungAbsehbar := .ja, abwaegungAbs4 := .offen }
       = .offenAbwaegung ∧
-    pruefeDatenschutzNebenUIG none none Grundrecht.beispielPrivat false = .keinPersonenbezug ∧
+    pruefeDatenschutzNebenUIG none none Grundrecht.beispielPrivat .offen = .keinPersonenbezug ∧
     pruefeDatenschutzNebenUIG (some .zustandBestandteile) (some Grundrecht.beispielDatum)
-      Grundrecht.beispielPrivat false = .kerndatenFreiNachDsg ∧
+      Grundrecht.beispielPrivat .offen = .kerndatenFreiNachDsg ∧
     pruefeDatenschutzNebenUIG (some .zustandBestandteile) (some Grundrecht.beispielDatum)
-      behoerdeOhneGesetz false = .kerndatenOffenDsgVorbehalt ∧
+      behoerdeOhneGesetz .offen = .kerndatenOffenDsgVorbehalt ∧
     pruefeDatenschutzNebenUIG (some .emissionen) (some Grundrecht.beispielDatum)
-      behoerdeOhneGesetz false = .emissionenOffenRlGegenDsg ∧
-    pruefeMitAussonderung {} {} = .vollMitteilung ∧
-    pruefeMitAussonderung geheim { nurTeilBetroffen := true, vonVornhereinTrennbar := true }
+      behoerdeOhneGesetz .offen = .emissionenOffenRlGegenDsg ∧
+    pruefeMitAussonderung {} {} = .offenTeilmitteilung ∧
+    pruefeMitAussonderung { abs1 := Abs1.keine, abs2 := Abs2.keine } {} = .vollMitteilung ∧
+    pruefeMitAussonderung geheim { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .ja }
       = .teilmitteilung ∧
-    pruefeMitAussonderung geheim { nurTeilBetroffen := true, vonVornhereinTrennbar := false,
-                                   nurDurchSchwaerzungTrennbar := true } = .vollAblehnungAbs2 ∧
-    pruefeMitAussonderung intern { nurTeilBetroffen := true, vonVornhereinTrennbar := true }
+    pruefeMitAussonderung geheim {} = .offenTeilmitteilung ∧
+    pruefeMitAussonderung geheim { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .nein,
+                                   nurDurchSchwaerzungTrennbar := .ja } = .vollAblehnungAbs2 ∧
+    pruefeMitAussonderung intern { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .ja }
       = .teilmitteilung ∧
-    pruefeMitAussonderung intern { nurTeilBetroffen := false } = .vollAblehnungAbs1 := by
+    pruefeMitAussonderung intern { nurTeilBetroffen := .nein } = .vollAblehnungAbs1 := by
   decide
 
 end AustrianLawLean.UIG.Schranken

@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.UIG.Zugang
 import AustrianLawLean.IFG.Zugang
 
@@ -145,7 +146,8 @@ die Divergenz der Weiterleitungs- und Sperrwirkungslesarten belegen `weiterleitu
 `weiterleitung_selber_tag_kein_unterschied` und `ablehnung_nach_uig_sperrwirkung_lesarten`.
 
 **Annahmen und Lesarten:** (1) Ob eine Stelle behördliche Aufgaben im Sinn des § 8 Abs 1 Satz 2 besorgt und ob
-eine Sache der unmittelbaren Bundesverwaltung vorliegt, sind Parameter. (2) Die Bescheidfrist von zwei Monaten
+eine Sache der unmittelbaren Bundesverwaltung vorliegt, sind Zuständigkeits- bzw. Sachverhaltsparameter
+(`Bool`). (2) Die Bescheidfrist von zwei Monaten
 rechnet `AVG.Fristen` (§ 32 Abs 2, § 33 Abs 2 AVG; § 8 Abs 2 UIG erklärt das AVG für das Bescheidverfahren für
 anwendbar). Dass § 33 Abs 2 AVG auch die Entscheidungsfrist der Behörde verschiebt, ist eine Anwendung und keine
 Aussage des UIG; geprüft ist sie nicht (wie im Modul `IFG/Verfahren.lean`). (3) Die Frist des § 8 Abs 1 beginnt
@@ -155,7 +157,24 @@ einer Weiterleitung nach § 8 Abs 3 stellt `pruefeSaeumnisNachWeiterleitung` die
 VwGH Ra 2018/07/0454 L01 und BVwG W113 2254514-1 gestützte Lesart `abErsteinlangen` der unbelegten Gegenlesart
 `abEinlangenBeiBehoerde` gegenüber und gibt dazwischen `offenWeiterleitungFrist` zurück. (4) Ob § 16 IFG bei
 einer Ablehnung nach § 6 UIG einen Rückgriff auf das IFG sperrt, wird über `SperrwirkungLesart` als **Lesart**
-offengelegt.
+offengelegt; ob eine UIG-Ablehnung nach § 6 oder eine andere Sonderregelung nach § 16 IFG vorliegt, sind
+Wertungen (`Grundlagen.Wertung.Wertung`, siehe Abschnitt „Wertungen“).
+
+## Wertungen (AP 177)
+
+In `SubsidiaritaetLage` sind `uigAblehnungNachParagraph6` und `andereSonderregelung` als
+`Grundlagen.Wertung.Wertung` (Voreinstellung `Wertung.offen`) modelliert; vorgelagerte Wertungen aus
+`UIG.Begriff` (`istUmweltinformation`, `informationspflichtig`) werden ebenfalls dreiwertig übernommen.
+`VerhaeltnisUigIfg` trägt dafür den eigenen Offen-Ausgang `offenVerhaeltnis` (in `ifgGesperrtNachLesart` als
+`none`), sodass offene Wertungen nie still zu `nurUigAnwendbar` oder `uigSperrtNicht` kollabieren. Monotonie
+und Bestimmtheit sind in `pruefeVerhaeltnisUigIfg_mono` und `pruefeVerhaeltnisUigIfg_bestimmt_bleibt` bewiesen.
+
+Bewusst als `Bool` verbleiben reine Verfahrens-, Tatsachen- und Zuständigkeitsfragen ohne stille Wertung:
+`vollErteilt`, `bescheidbefugt` und `sachlicheAufsichtVorhanden` (`bescheidZustaendigkeit`), `bescheidErlassen`
+(`saeumnisbeschwerdeErhebbar`, `pruefeSaeumnisNachWeiterleitung`), `unmittelbareBundesverwaltung`
+(`beschwerdeGericht`), `mitteilungErfolgt`, `antragBetroffener` und `behoerdlich` (`betroffenenBescheidanspruch`)
+sowie `SubsidiaritaetLage.proaktiveVeroeffentlichung` (Verfahrensart: Einzelanfrage gegen proaktive
+Veröffentlichung).
 
 ## Nicht modelliert
 
@@ -172,9 +191,11 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UIG.Verfahren
 
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.VwGVG.Beschwerde
 open AustrianLawLean.UIG.Begriff
+open AustrianLawLean.UIG.Schranken
 open AustrianLawLean.UIG.Zugang
 
 /-- Behördlicher Rechtsschutzweg bei Nicht- oder Teilmitteilung nach § 8 Abs 1 und 3 UIG. -/
@@ -417,21 +438,33 @@ inductive SperrwirkungLesart where
   | ergaenzenderIfgRueckgriff
   deriving DecidableEq, Repr
 
-/-- Sachlage zur Abgrenzung von UIG und IFG nach § 16 IFG („Soweit“). -/
+/-- Sachlage zur Abgrenzung von UIG und IFG nach § 16 IFG („Soweit“).
+    `proaktiveVeroeffentlichung` kennzeichnet die Verfahrensart (Einzelanfrage gegen proaktive Veröffentlichung
+    nach § 4 IFG / § 9 UIG) und bleibt bewusst `Bool`; die Beurteilungsfragen `uigAblehnungNachParagraph6` und
+    `andereSonderregelung` sind `Wertung` mit Voreinstellung `Wertung.offen`. -/
 structure SubsidiaritaetLage where
   /-- Gegenstand nach § 2 UIG samt Bundesgesetzgebungskompetenz (§ 3 Abs 1 UIG). -/
   gegenstand : Gegenstand
   /-- Angefragte Stelle nach dem UIG-Adressatenkreis (§ 3 Abs 1 UIG). -/
   uigStelle : Stelle
-  /-- Lehnt das UIG die Mitteilung nach § 6 UIG ab? -/
-  uigAblehnungNachParagraph6 : Bool := false
+  /-- Lehnt das UIG die Mitteilung nach § 6 UIG ab (Wertung, Voreinstellung `Wertung.offen`)? -/
+  uigAblehnungNachParagraph6 : Wertung := .offen
   /-- Betrifft das Begehren keine Einzelanfrage, sondern eine proaktive Veröffentlichungspflicht (§ 4 IFG
-      gegenüber § 9 UIG)? -/
+      gegenüber § 9 UIG; Verfahrensart, daher bewusst `Bool`)? -/
   proaktiveVeroeffentlichung : Bool := false
   /-- Besteht außerhalb des UIG eine andere besondere Informationszugangsregelung oder ein besonderes
-      öffentliches elektronisches Register im Sinn des § 16 IFG (Parameter)? -/
-  andereSonderregelung : Bool := false
+      öffentliches elektronisches Register im Sinn des § 16 IFG (Wertung, Voreinstellung `Wertung.offen`)? -/
+  andereSonderregelung : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `SubsidiaritaetLage`: gleiche Verfahrensart sowie Verfeinerung aller enthaltenen
+    Wertungen (`gegenstand`, `uigStelle`, `uigAblehnungNachParagraph6`, `andereSonderregelung`). -/
+def SubsidiaritaetLage.Verfeinert (l l' : SubsidiaritaetLage) : Prop :=
+  l.gegenstand.Verfeinert l'.gegenstand ∧
+  l.uigStelle.Verfeinert l'.uigStelle ∧
+  Wertung.Verfeinert l.uigAblehnungNachParagraph6 l'.uigAblehnungNachParagraph6 ∧
+  l.proaktiveVeroeffentlichung = l'.proaktiveVeroeffentlichung ∧
+  Wertung.Verfeinert l.andereSonderregelung l'.andereSonderregelung
 
 /-- Einordnung des Verhältnisses von UIG und IFG nach § 16 IFG. -/
 inductive VerhaeltnisUigIfg where
@@ -443,10 +476,10 @@ inductive VerhaeltnisUigIfg where
       Übrigen greift, prüft `IFG.Zugang.entscheide`). -/
   | uigSperrtNicht
   /-- Außerhalb des Bundes-UIG greift eine andere besondere Zugangsregelung oder ein Register nach § 16 IFG
-      (Parameter `andereSonderregelung = true`; Reichweite hier nicht modelliert). -/
+      (Wertung `andereSonderregelung = Wertung.ja`; Reichweite hier nicht modelliert). -/
   | offenAndereSonderregelung
-  /-- UIG anwendbar, lehnt aber nach § 6 UIG ab: Reichweite der Sperrwirkung im UIG nicht durch VwGH
-      entschieden (trennt `SperrwirkungLesart`). -/
+  /-- UIG anwendbar, lehnt aber nach § 6 UIG ab (`uigAblehnungNachParagraph6 = Wertung.ja`): Reichweite der
+      Sperrwirkung im UIG nicht durch VwGH entschieden (trennt `SperrwirkungLesart`). -/
   | offenSperrwirkungBeiAblehnung
   /-- Umweltinformation in Landesgesetzgebungskompetenz: Bundes-UIG gilt nicht, jedoch kann ein Landes-UIG das
       IFG nach § 16 IFG verdrängen (nicht modelliert). -/
@@ -454,21 +487,130 @@ inductive VerhaeltnisUigIfg where
   /-- Verhältnis der proaktiven Veröffentlichung (§ 4 IFG) zur aktiven Umweltinformationsverbreitung (§ 9 UIG)
       ist nicht entschieden. -/
   | offenProaktiveVeroeffentlichung
+  /-- Mindestens eine für die Abgrenzung maßgebliche Wertung (Umweltinformationsbegriff, UIG-Pflichtigkeit der
+      Stelle, UIG-Ablehnung nach § 6 oder Bestehen einer anderen Sonderregelung nach § 16 IFG) ist offen
+      (`Wertung.offen`). -/
+  | offenVerhaeltnis
   deriving DecidableEq, Repr
 
-/-- § 16 IFG im Verhältnis zum UIG: Bildet das „Soweit“ der Subsidiarität ab. -/
+/-- Informationsordnung auf `VerhaeltnisUigIfg`: `offenVerhaeltnis` wird durch jedes Ergebnis verfeinert. -/
+def VerhaeltnisUigIfg.Verfeinert (a b : VerhaeltnisUigIfg) : Prop :=
+  a = .offenVerhaeltnis ∨ a = b
+
+/-- § 16 IFG im Verhältnis zum UIG: Bildet das „Soweit“ der Subsidiarität ab. Offene Wertungen führen ehrlich
+    zu `VerhaeltnisUigIfg.offenVerhaeltnis` statt still zu `nurUigAnwendbar` oder `uigSperrtNicht` zu
+    kollabieren. -/
 def pruefeVerhaeltnisUigIfg (lage : SubsidiaritaetLage) : VerhaeltnisUigIfg :=
-  if !istUmweltinformation lage.gegenstand then
-    if lage.andereSonderregelung then .offenAndereSonderregelung else .uigSperrtNicht
-  else if !lage.gegenstand.bundeskompetenz then .offenLandesUig
-  else if !informationspflichtig lage.uigStelle true then
-    if lage.andereSonderregelung then .offenAndereSonderregelung else .uigSperrtNicht
-  else if lage.proaktiveVeroeffentlichung then .offenProaktiveVeroeffentlichung
-  else if lage.uigAblehnungNachParagraph6 then .offenSperrwirkungBeiAblehnung
-  else .nurUigAnwendbar
+  match istUmweltinformation lage.gegenstand with
+  | .offen => .offenVerhaeltnis
+  | .nein =>
+      match lage.andereSonderregelung with
+      | .ja => .offenAndereSonderregelung
+      | .nein => .uigSperrtNicht
+      | .offen => .offenVerhaeltnis
+  | .ja =>
+      if !lage.gegenstand.bundeskompetenz then .offenLandesUig
+      else match informationspflichtig lage.uigStelle true with
+        | .offen => .offenVerhaeltnis
+        | .nein =>
+            match lage.andereSonderregelung with
+            | .ja => .offenAndereSonderregelung
+            | .nein => .uigSperrtNicht
+            | .offen => .offenVerhaeltnis
+        | .ja =>
+            if lage.proaktiveVeroeffentlichung then .offenProaktiveVeroeffentlichung
+            else match lage.uigAblehnungNachParagraph6 with
+              | .ja => .offenSperrwirkungBeiAblehnung
+              | .nein => .nurUigAnwendbar
+              | .offen => .offenVerhaeltnis
+
+/-- **Satz (Monotonie von `pruefeVerhaeltnisUigIfg`):** Verfeinert `lage'` die Sachlage `lage`, verfeinert sich
+    das Ergebnis von `pruefeVerhaeltnisUigIfg`. -/
+theorem pruefeVerhaeltnisUigIfg_mono {lage lage' : SubsidiaritaetLage} (h : lage.Verfeinert lage') :
+    VerhaeltnisUigIfg.Verfeinert (pruefeVerhaeltnisUigIfg lage) (pruefeVerhaeltnisUigIfg lage') := by
+  rcases h with ⟨hg, hs, habl, hpro, hand⟩
+  have hbk : lage.gegenstand.bundeskompetenz = lage'.gegenstand.bundeskompetenz := hg.2.2.1
+  have humw := istUmweltinformation_mono hg
+  have hinfo := informationspflichtig_mono true hs
+  unfold pruefeVerhaeltnisUigIfg
+  cases hu : istUmweltinformation lage.gegenstand with
+  | offen => exact Or.inl rfl
+  | nein =>
+      have hu' : istUmweltinformation lage'.gegenstand = .nein :=
+        (Wertung.gleich_wenn_bestimmt humw (by simp [hu])).symm.trans hu
+      simp only [hu']
+      cases ha : lage.andereSonderregelung with
+      | offen => exact Or.inl rfl
+      | ja =>
+          have ha' : lage'.andereSonderregelung = .ja :=
+            (Wertung.gleich_wenn_bestimmt hand (by simp [ha])).symm.trans ha
+          simp [ha']
+          exact Or.inr rfl
+      | nein =>
+          have ha' : lage'.andereSonderregelung = .nein :=
+            (Wertung.gleich_wenn_bestimmt hand (by simp [ha])).symm.trans ha
+          simp [ha']
+          exact Or.inr rfl
+  | ja =>
+      have hu' : istUmweltinformation lage'.gegenstand = .ja :=
+        (Wertung.gleich_wenn_bestimmt humw (by simp [hu])).symm.trans hu
+      simp only [hu', ← hbk]
+      by_cases hbf : lage.gegenstand.bundeskompetenz = true
+      · simp only [hbf, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+        cases hi : informationspflichtig lage.uigStelle true with
+        | offen => exact Or.inl rfl
+        | nein =>
+            have hi' : informationspflichtig lage'.uigStelle true = .nein :=
+              (Wertung.gleich_wenn_bestimmt hinfo (by simp [hi])).symm.trans hi
+            simp only [hi']
+            cases ha : lage.andereSonderregelung with
+            | offen => exact Or.inl rfl
+            | ja =>
+                have ha' : lage'.andereSonderregelung = .ja :=
+                  (Wertung.gleich_wenn_bestimmt hand (by simp [ha])).symm.trans ha
+                simp [ha']
+                exact Or.inr rfl
+            | nein =>
+                have ha' : lage'.andereSonderregelung = .nein :=
+                  (Wertung.gleich_wenn_bestimmt hand (by simp [ha])).symm.trans ha
+                simp [ha']
+                exact Or.inr rfl
+        | ja =>
+            have hi' : informationspflichtig lage'.uigStelle true = .ja :=
+              (Wertung.gleich_wenn_bestimmt hinfo (by simp [hi])).symm.trans hi
+            simp only [hi', ← hpro]
+            by_cases hp : lage.proaktiveVeroeffentlichung = true
+            · simp [hp]
+              exact Or.inr rfl
+            · have hpf : lage.proaktiveVeroeffentlichung = false := by simpa using hp
+              simp only [hpf, Bool.false_eq_true, ↓reduceIte]
+              cases hab : lage.uigAblehnungNachParagraph6 with
+              | offen => exact Or.inl rfl
+              | ja =>
+                  have hab' : lage'.uigAblehnungNachParagraph6 = .ja :=
+                    (Wertung.gleich_wenn_bestimmt habl (by simp [hab])).symm.trans hab
+                  simp [hab']
+                  exact Or.inr rfl
+              | nein =>
+                  have hab' : lage'.uigAblehnungNachParagraph6 = .nein :=
+                    (Wertung.gleich_wenn_bestimmt habl (by simp [hab])).symm.trans hab
+                  simp [hab']
+                  exact Or.inr rfl
+      · have hbn : lage.gegenstand.bundeskompetenz = false := by simpa using hbf
+        simp [hbn]
+        exact Or.inr rfl
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefeVerhaeltnisUigIfg`):** Steht `pruefeVerhaeltnisUigIfg lage` bereits
+    fest (nicht `offenVerhaeltnis`), ändert keine Verfeinerung offener Wertungen das Ergebnis. -/
+theorem pruefeVerhaeltnisUigIfg_bestimmt_bleibt {lage lage' : SubsidiaritaetLage} (h : lage.Verfeinert lage')
+    (hb : pruefeVerhaeltnisUigIfg lage ≠ .offenVerhaeltnis) :
+    pruefeVerhaeltnisUigIfg lage' = pruefeVerhaeltnisUigIfg lage := by
+  cases pruefeVerhaeltnisUigIfg_mono h with
+  | inl ho => exact absurd ho hb
+  | inr heq => exact heq.symm
 
 /-- Entscheidet unter Wahl einer `SperrwirkungLesart`, ob das IFG nach § 16 IFG durch das Bundes-UIG gesperrt
-    ist (`none` bei offener Landes-UIG-, Proaktiv- oder sonstiger Sonderregelungs-Abgrenzung). -/
+    ist (`none` bei offener Landes-UIG-, Proaktiv-, Sonderregelungs- oder Wertungslage). -/
 def ifgGesperrtNachLesart (l : SperrwirkungLesart) (lage : SubsidiaritaetLage) : Option Bool :=
   match pruefeVerhaeltnisUigIfg lage with
   | .nurUigAnwendbar => some true
@@ -477,76 +619,115 @@ def ifgGesperrtNachLesart (l : SperrwirkungLesart) (lage : SubsidiaritaetLage) :
       match l with
       | .abschliessendeSperrwirkung => some true
       | .ergaenzenderIfgRueckgriff => some false
-  | .offenAndereSonderregelung | .offenLandesUig | .offenProaktiveVeroeffentlichung => none
+  | .offenAndereSonderregelung | .offenLandesUig | .offenProaktiveVeroeffentlichung | .offenVerhaeltnis => none
 
-/-- Definitionssatz zu § 16 IFG: Handelt es sich nicht um eine Umweltinformation nach § 2 UIG und greift keine
-    andere Sonderregelung, sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`). -/
+/-- Definitionssatz zu § 16 IFG: Handelt es sich nicht um eine Umweltinformation nach § 2 UIG
+    (`istUmweltinformation = Wertung.nein`) und greift keine andere Sonderregelung (`Wertung.nein`), sperrt das
+    Bundes-UIG das IFG nicht (`uigSperrtNicht`). -/
 theorem keine_umweltinfo_oeffnet_ifg (lage : SubsidiaritaetLage)
-    (h : istUmweltinformation lage.gegenstand = false) (ha : lage.andereSonderregelung = false) :
+    (h : istUmweltinformation lage.gegenstand = .nein) (ha : lage.andereSonderregelung = .nein) :
     pruefeVerhaeltnisUigIfg lage = .uigSperrtNicht := by
   simp [pruefeVerhaeltnisUigIfg, h, ha]
 
 /-- Befund (§ 16 IFG): Ist die angefragte Stelle nach dem UIG nicht informationspflichtig (etwa eine 50-vH-GmbH
-    ohne sonstige Kontrolle nach § 3 Abs 2 UIG) und besteht keine andere Sonderregelung, sperrt das Bundes-UIG
-    das IFG nicht (`uigSperrtNicht`), und das IFG greift über Art 22a Abs 3 Z 1 B-VG (`IFG.Zugang.entscheide`). -/
+    unter den ausdrücklichen Wertungsannahmen `umweltOeffentlicheAufgabe := Wertung.ja`,
+    `unterAufsicht := Wertung.nein`, `sonstBeherrschenderEinfluss := Wertung.nein`) und besteht keine andere
+    Sonderregelung (`andereSonderregelung := Wertung.nein`, Gegenstand als Umweltinformation gewertet mit
+    `blossAbstrakteRechtsfrage := Wertung.nein`), sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`), und
+    das IFG greift über Art 22a Abs 3 Z 1 B-VG (`IFG.Zugang.entscheide`). Bleiben Aufsicht und sonstiger
+    beherrschender Einfluss offen, meldet das Modell ehrlich `offenVerhaeltnis`. -/
 theorem uig_stelle_nicht_erfasst_oeffnet_ifg :
-    let g : Gegenstand := { kategorie := some .z3Massnahmen }
-    let uig50 : PrivatStelle := { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 50 }
+    let g : Gegenstand := { kategorie := some .z3Massnahmen, blossAbstrakteRechtsfrage := .nein }
+    let uig50OhneKontrolle : PrivatStelle :=
+      { umweltOeffentlicheAufgabe := .ja, kapitalAnteilVH := 50,
+        unterAufsicht := .nein, sonstBeherrschenderEinfluss := .nein }
+    let uig50Offen : PrivatStelle :=
+      { umweltOeffentlicheAufgabe := .ja, kapitalAnteilVH := 50 }
     let ifg50 : IFG.Pflicht.Privat :=
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true, beteiligungVH := 50 }
-    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50 } = .uigSperrtNicht ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50OhneKontrolle,
+                              andereSonderregelung := .nein } = .uigSperrtNicht ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50Offen,
+                              andereSonderregelung := .nein } = .offenVerhaeltnis ∧
     IFG.Zugang.entscheide (.privat ifg50) {} = .voll := by
   decide
 
-/-- Definitionssatz (§ 3 Abs 1 UIG, § 16 IFG): Fehlt bei einer Umweltinformation die Bundesgesetzgebungskompetenz,
-    meldet das Modell ehrlich `offenLandesUig` statt `uigSperrtNicht`, weil ein Landes-UIG nach § 16 IFG vorgehen
-    kann. -/
+/-- Definitionssatz (§ 3 Abs 1 UIG, § 16 IFG): Fehlt bei einer Umweltinformation (`Wertung.ja`) die
+    Bundesgesetzgebungskompetenz, meldet das Modell unabhängig von den übrigen Wertungen ehrlich
+    `offenLandesUig` statt `uigSperrtNicht`, weil ein Landes-UIG nach § 16 IFG vorgehen kann. -/
 theorem bundeskompetenz_fehlt_offen_landes_uig (lage : SubsidiaritaetLage)
-    (hu : istUmweltinformation lage.gegenstand = true)
+    (hu : istUmweltinformation lage.gegenstand = .ja)
     (hb : lage.gegenstand.bundeskompetenz = false) :
     pruefeVerhaeltnisUigIfg lage = .offenLandesUig := by
   simp [pruefeVerhaeltnisUigIfg, hu, hb]
 
 /-- Beispielsatz (kein Beweis der allgemeinen Aussage): Bei einer Umweltinformation der Kategorie
-    `z1Umweltbestandteile` gegenüber einer Behörde gilt nach dem Modell das UIG allein (`nurUigAnwendbar`) und
-    die Mitteilung erfolgt (`entscheide`), während das IFG bei `beeintraechtigt = true` nach § 9 Abs 3 IFG zur
-    Verweigerung führt. Dass das UIG keine Ablehnung wegen wesentlicher und unverhältnismäßiger Beeinträchtigung
-    der Behördentätigkeit kennt, folgt aus dem Wortlaut des § 6 UIG und aus BVwG W127 2304305-1 (zum Aufwand;
-    das Gericht erörtert § 16 IFG nicht), nicht aus diesem Satz. -/
+    `z1Umweltbestandteile` gegenüber einer Behörde (unter den ausdrücklichen Wertungsannahmen
+    `blossAbstrakteRechtsfrage := Wertung.nein`, `uigAblehnungNachParagraph6 := Wertung.nein`,
+    `unklarOhnePraezisierung := Wertung.nein`, `Abs1.keine`, `Abs2.keine`) gilt nach dem Modell das UIG allein
+    (`nurUigAnwendbar`) und die Mitteilung erfolgt (`Zugang.entscheide`), während das IFG bei
+    `beeintraechtigt = true` nach § 9 Abs 3 IFG zur Verweigerung führt. Dass das UIG keine Ablehnung wegen
+    wesentlicher und unverhältnismäßiger Beeinträchtigung der Behördentätigkeit kennt, folgt aus dem Wortlaut
+    des § 6 UIG und aus BVwG W127 2304305-1 (zum Aufwand; das Gericht erörtert § 16 IFG nicht), nicht aus
+    diesem Satz. -/
 theorem uig_kern_verdraengt_ifg_ohne_beeintraechtigungsschranke :
-    let g : Gegenstand := { kategorie := some .z1Umweltbestandteile }
+    let g : Gegenstand := { kategorie := some .z1Umweltbestandteile, blossAbstrakteRechtsfrage := .nein }
     let s : Stelle := .behoerdeOderAufsichtsorgan false
-    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := s } = .nurUigAnwendbar ∧
-    Zugang.entscheide s { gegenstand := g } = .mitteilung ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := s,
+                              uigAblehnungNachParagraph6 := .nein } = .nurUigAnwendbar ∧
+    Zugang.entscheide s { gegenstand := g, unklarOhnePraezisierung := .nein,
+                          schranken := { abs1 := Abs1.keine, abs2 := Abs2.keine } } = .mitteilung ∧
     IFG.Zugang.entscheide (.verwaltung none) { beeintraechtigt := true } = .verweigertAbs3 := by
   decide
 
-/-- Befund (§ 16 IFG bei Ablehnung nach § 6 UIG): Lehnt das UIG eine Umweltinformation nach § 6 UIG ab,
+/-- Befund (§ 16 IFG bei Ablehnung nach § 6 UIG): Lehnt das UIG eine Umweltinformation
+    (`blossAbstrakteRechtsfrage := Wertung.nein`) nach § 6 UIG ab (`uigAblehnungNachParagraph6 := Wertung.ja`),
     weichen die beiden Lesarten der Sperrwirkung voneinander ab (`offenSperrwirkungBeiAblehnung`). -/
 theorem ablehnung_nach_uig_sperrwirkung_lesarten :
     let lage : SubsidiaritaetLage :=
-      { gegenstand := { kategorie := some .z3Massnahmen },
+      { gegenstand := { kategorie := some .z3Massnahmen, blossAbstrakteRechtsfrage := .nein },
         uigStelle := .behoerdeOderAufsichtsorgan false,
-        uigAblehnungNachParagraph6 := true }
+        uigAblehnungNachParagraph6 := .ja }
     pruefeVerhaeltnisUigIfg lage = .offenSperrwirkungBeiAblehnung ∧
     ifgGesperrtNachLesart .abschliessendeSperrwirkung lage = some true ∧
     ifgGesperrtNachLesart .ergaenzenderIfgRueckgriff lage = some false := by
   decide
 
 /-- Nicht-Leerheit der Vertiefungsfunktionen in `Verfahren.lean`: alle Ausgänge von `pruefeVerhaeltnisUigIfg`
-    und `ifgGesperrtNachLesart` werden erreicht. -/
+    (einschließlich `offenVerhaeltnis`) und `ifgGesperrtNachLesart` werden erreicht. -/
 example :
-    let g : Gegenstand := { kategorie := some .z1Umweltbestandteile }
+    let g : Gegenstand := { kategorie := some .z1Umweltbestandteile, blossAbstrakteRechtsfrage := .nein }
     let s : Stelle := .behoerdeOderAufsichtsorgan false
+    pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := s } = .offenVerhaeltnis ∧
     pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := s, proaktiveVeroeffentlichung := true }
       = .offenProaktiveVeroeffentlichung ∧
     pruefeVerhaeltnisUigIfg { gegenstand := { kategorie := none }, uigStelle := s,
-                              andereSonderregelung := true } = .offenAndereSonderregelung ∧
+                              andereSonderregelung := .ja } = .offenAndereSonderregelung ∧
+    pruefeVerhaeltnisUigIfg { gegenstand := { kategorie := none }, uigStelle := s }
+      = .offenVerhaeltnis ∧
     ifgGesperrtNachLesart .abschliessendeSperrwirkung
       { gegenstand := g, uigStelle := s, proaktiveVeroeffentlichung := true } = none ∧
-    ifgGesperrtNachLesart .abschliessendeSperrwirkung { gegenstand := g, uigStelle := s } = some true ∧
+    ifgGesperrtNachLesart .abschliessendeSperrwirkung { gegenstand := g, uigStelle := s } = none ∧
     ifgGesperrtNachLesart .abschliessendeSperrwirkung
-      { gegenstand := { kategorie := none }, uigStelle := s } = some false := by
+      { gegenstand := g, uigStelle := s, uigAblehnungNachParagraph6 := .nein } = some true ∧
+    ifgGesperrtNachLesart .abschliessendeSperrwirkung
+      { gegenstand := { kategorie := none }, uigStelle := s,
+        andereSonderregelung := .nein } = some false := by
   decide
+
+/-- Nicht-Leerheit der Annahmen von `pruefeVerhaeltnisUigIfg_bestimmt_bleibt`: Bei fehlender Bundeskompetenz
+    steht `offenLandesUig` fest, auch wenn `uigAblehnungNachParagraph6` und `andereSonderregelung` später
+    entschieden werden. -/
+example :
+    let g : Gegenstand :=
+      { kategorie := some .z1Umweltbestandteile, blossAbstrakteRechtsfrage := .nein, bundeskompetenz := false }
+    let s : Stelle := .behoerdeOderAufsichtsorgan false
+    let lOffen : SubsidiaritaetLage := { gegenstand := g, uigStelle := s }
+    let lEntschieden : SubsidiaritaetLage :=
+      { lOffen with uigAblehnungNachParagraph6 := .nein, andereSonderregelung := .nein }
+    pruefeVerhaeltnisUigIfg lEntschieden = pruefeVerhaeltnisUigIfg lOffen :=
+  pruefeVerhaeltnisUigIfg_bestimmt_bleibt
+    ⟨⟨rfl, rfl, rfl, Wertung.verfeinert_refl _⟩, rfl, Wertung.offen_verfeinert _, rfl,
+      Wertung.offen_verfeinert _⟩ (by decide)
 
 end AustrianLawLean.UIG.Verfahren

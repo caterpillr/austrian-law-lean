@@ -41,8 +41,8 @@ Antwortfristen, Kostenersatz und Rechtsschutz im Verweigerungsfall?
   auskunftspflichtig (die Vermutung der Beherrschung ist unwiderlegt), während sie im IFG nach § 13 Abs 3
   ausgenommen wäre. Umgekehrt reicht bei einer nicht beaufsichtigten GmbH genau 50 vH Kapitalbeteiligung zwar
   im IFG (Art 22a Abs 3 B-VG), löst aber im UIG mangels Kapitalmehrheit noch keine Vermutung nach § 3 Abs 3
-  Z 1 UIG aus; ob die GmbH nach § 3 Abs 2 UIG sonst kontrolliert wird, sagt der Sachverhalt nicht (angenommen:
-  nein). Auch das landesgesetzlich eingerichtete Organ ist nach VwGH Ra 2022/07/0216 bei Bundeskompetenz nach dem
+  Z 1 UIG aus; sonst kontrolliert wird die GmbH nach § 3 Abs 2 UIG laut Sachverhalt nicht (Wertungsannahmen in
+  `wasserGmbH50`). Auch das landesgesetzlich eingerichtete Organ ist nach VwGH Ra 2022/07/0216 bei Bundeskompetenz nach dem
   UIG pflichtig.
 * **Kerndaten schlagen Betriebsgeheimnisse, interne Mitteilungen bleiben ablehnbar:** Die
   Grenzwertüberschreitungen (§ 4 Abs 2 Z 4 UIG) müssen mitgeteilt werden, obwohl ein
@@ -75,8 +75,9 @@ Antwortfristen, Kostenersatz und Rechtsschutz im Verweigerungsfall?
   Gegenlesart ab Einlangen bei der Behörde erst der 20. Juli 2026 zählt: am 10. Juli bleibt die Säumnis offen
   (`offenWeiterleitungFrist`), ab 21. Juli ist sie nach beiden Lesarten gegeben. Die behördliche
   Kostenersatzforderung von 5,00 Euro bleibt ohne im RIS gefundene Verordnung offen (bei angenommener Obergrenze von 10,00 Euro; `KostenBeurteilung.offenOhneVerordnung`;
-  Art 18 Abs 1 B-VG, § 5 Abs 5 Satz 3–4 UIG). Beim reinen Bauvertrag ohne Umweltbezug bei der 50-vH-GmbH
-  sperrt das Bundes-UIG das IFG nach § 16 IFG nicht (`uigSperrtNicht`).
+  Art 18 Abs 1 B-VG, § 5 Abs 5 Satz 3 bis 4 UIG). Beim reinen Bauvertrag ohne Umweltbezug bei der 50-vH-GmbH
+  sperrt das Bundes-UIG das IFG nach § 16 IFG nicht (`uigSperrtNicht`). Alle in den Teilen 1 bis 5 gesetzten
+  Wertungsannahmen (`Grundlagen.Wertung.Wertung`) stehen ausdrücklich im jeweiligen Satz-Docstring.
 
 ## Verwendete Normen
 
@@ -107,63 +108,90 @@ open AustrianLawLean.UIG.Schranken
 open AustrianLawLean.UIG.Zugang
 open AustrianLawLean.UIG.Verfahren
 
-/-- Die börsennotierte Energieversorgungs-AG mit 60 vH öffentlicher Beteiligung. -/
+/-- Die börsennotierte Energieversorgungs-AG mit 60 vH öffentlicher Beteiligung.
+    **Wertungsannahmen:** `umweltOeffentlicheAufgabe := Wertung.ja` und `vermutungWiderlegt := Wertung.nein`
+    (`unterAufsicht` und `sonstBeherrschenderEinfluss` bleiben `Wertung.offen`). -/
 def energieAg : PrivatStelle :=
-  { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 60, boersennotiertOderAbhaengig := true }
+  { umweltOeffentlicheAufgabe := .ja, kapitalAnteilVH := 60,
+    vermutungWiderlegt := .nein, boersennotiertOderAbhaengig := true }
 
-/-- Eine Wasserversorgungs-GmbH mit genau 50 vH Kapitalanteil ohne sonstige Aufsicht oder
-    Beherrschung. -/
+/-- Eine Wasserversorgungs-GmbH mit genau 50 vH Kapitalanteil ohne sonstige Aufsicht oder Beherrschung.
+    **Wertungsannahmen:** `umweltOeffentlicheAufgabe := Wertung.ja`, `unterAufsicht := Wertung.nein`,
+    `sonstBeherrschenderEinfluss := Wertung.nein` (`vermutungWiderlegt` bleibt `Wertung.offen`). -/
 def wasserGmbH50 : PrivatStelle :=
-  { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 50 }
+  { umweltOeffentlicheAufgabe := .ja, kapitalAnteilVH := 50,
+    unterAufsicht := .nein, sonstBeherrschenderEinfluss := .nein }
 
 /-- Teil 1: Gilt das UIG als besondere Zugangsregelung (`sonderregelung := true`, Parameter), ist das IFG nach
-    § 16 IFG insoweit nicht anzuwenden; das Landesorgan und die börsennotierte AG sind nach UIG pflichtig,
-    während die AG im IFG ausgenommen ist und die 50-%-GmbH nur im IFG erfasst ist (im UIG greift für sie die
-    Vermutung nicht; sonstige Kontrolle ist nach dem Sachverhalt nicht gegeben). -/
+    § 16 IFG insoweit nicht anzuwenden; das Landesorgan und die börsennotierte AG sind nach UIG pflichtig
+    (`Wertung.ja`), während die AG im IFG ausgenommen ist und die 50-%-GmbH nur im IFG erfasst ist (`Wertung.nein`
+    im UIG unter den in `energieAg` und `wasserGmbH50` gesetzten Wertungsannahmen: unwiderlegte Kapitalmehrheit
+    bei der AG, verneinte Aufsicht und verneinter sonstiger beherrschender Einfluss bei der GmbH). -/
 theorem teil1_vorrang_und_adressaten :
     IFG.Zugang.entscheide (.verwaltung none) { sonderregelung := true } = .keinRecht .andereRegelung ∧
-    informationspflichtig (.behoerdeOderAufsichtsorgan true) true = true ∧
-    informationspflichtig (.privat energieAg) true = true ∧
+    informationspflichtig (.behoerdeOderAufsichtsorgan true) true = .ja ∧
+    informationspflichtig (.privat energieAg) true = .ja ∧
     IFG.Pflicht.Privat.informationspflichtig
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true,
         beteiligungVH := 60, boersennotiertOderAbhaengig := true } = false ∧
-    informationspflichtig (.privat wasserGmbH50) true = false ∧
+    informationspflichtig (.privat wasserGmbH50) true = .nein ∧
     IFG.Pflicht.Privat.informationspflichtig
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true, beteiligungVH := 50 } = true := by
   decide
 
 /-- Teil 2: Emissionsgrenzwertüberschreitungen (§ 4 Abs 2 Z 4) setzen sich gegen Geschäftsgeheimnisse
-    durch; bloße Ansehensminderung begründet kein Geheimnis (§ 6 Abs 3 Satz 2); interne Mitteilungen
-    dürfen auch bei Umweltinformationen nach § 6 Abs 1 unterbleiben. -/
+    durch; bloße Ansehensminderung begründet kein Geheimnis (§ 6 Abs 3 Satz 2, hier am Projektbericht außerhalb
+    der Kerndaten geprüft, weil bei Emissionsdaten selbst § 6 Abs 2 wegen VwGH Ra 2020/07/0065 —
+    `KernKategorie.emissionen` — ohnehin verdrängt wäre); interne Mitteilungen dürfen auch bei
+    Umweltinformationen nach § 6 Abs 1 unterbleiben.
+    **Wertungsannahmen:** `blossAbstrakteRechtsfrage := Wertung.nein`, `unklarOhnePraezisierung := Wertung.nein`;
+    bei den Kerndaten (`kern := KernDatenLage.kern KernKategorie.grenzwertUeberschreitung`) und der
+    Ansehensminderung (`kern := KernDatenLage.keine`, `Abs2.keine`, `blossAnsehensminderung := Wertung.ja`)
+    jeweils `Abs1.keine` (`oeffentlichesInteresseUeberwiegt` bleibt jeweils `Wertung.offen`); bei der internen
+    Mitteilung `interneMitteilung := Wertung.ja` und `oeffentlichesInteresseUeberwiegt := Wertung.nein`. -/
 theorem teil2_kerndaten_und_schranken :
-    let emission : Gegenstand := { kategorie := some .z2Faktoren }
+    let emission : Gegenstand := { kategorie := some .z2Faktoren, blossAbstrakteRechtsfrage := .nein }
+    let projektbericht : Gegenstand := { kategorie := some .z3Massnahmen, blossAbstrakteRechtsfrage := .nein }
     let geheimnis : Abs2 :=
       { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true,
-            nichtGeringfuegigerNachteil := true } }
+          { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+            nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } }
     entscheide (.privat energieAg)
       { gegenstand := emission,
-        schranken := { kern := some .grenzwertUeberschreitung, abs2 := geheimnis } } = .mitteilung ∧
+        unklarOhnePraezisierung := .nein,
+        schranken := { kern := .kern .grenzwertUeberschreitung, abs1 := Abs1.keine, abs2 := geheimnis } }
+      = .mitteilung ∧
+    entscheide (.privat energieAg)
+      { gegenstand := projektbericht,
+        unklarOhnePraezisierung := .nein,
+        schranken := { kern := .keine, abs1 := Abs1.keine,
+                       abs2 := { Abs2.keine with z4Geschaeftsgeheimnis :=
+                         { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+                           nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .ja } } } }
+      = .mitteilung ∧
     entscheide (.privat energieAg)
       { gegenstand := emission,
-        schranken := { abs2 := { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true,
-            nichtGeringfuegigerNachteil := true, blossAnsehensminderung := true } } } } = .mitteilung ∧
-    entscheide (.privat energieAg)
-      { gegenstand := emission,
-        schranken := { abs1 := { interneMitteilung := true } } } = .ablehnungAbs1 := by
+        unklarOhnePraezisierung := .nein,
+        schranken := { abs1 := { interneMitteilung := .ja },
+                       oeffentlichesInteresseUeberwiegt := .nein } } = .ablehnungAbs1 := by
   decide
 
 /-- Teil 3: Bei Einlangen am 4. Mai 2026 endet die Einmonatsfrist des UIG mit Verschiebung am 5. Juni 2026
     (vier Tage nach den vier Wochen des IFG am 1. Juni) und ohne Verschiebung am 4. Juni 2026; eine erst
-    am 8. Juni mitgeteilte Verlängerung kommt in beiden Lesarten zu spät; Einsicht vor Ort kostet null Cent. -/
+    am 8. Juni mitgeteilte Verlängerung kommt in beiden Lesarten zu spät (geprüft in beiden Fristlesarten sowohl
+    für `umfangOderKomplexitaet := Wertung.ja` als auch für `Wertung.offen`, allgemein
+    `verspaetete_verlaengerung_unwirksam`); Einsicht vor Ort kostet null Cent. -/
 theorem teil3_fristen_und_kosten :
     standardFristEnde kalender2026 ⟨2026, 5, 4⟩ = tagNr 2026 6 5 ∧
     IFG.Verfahren.zugangsfristEnde kalender2026 (tagNr 2026 5 4) = tagNr 2026 6 1 ∧
-    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
-      = tagNr 2026 6 5 ∧
-    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ true (some (tagNr 2026 6 8))
-      = tagNr 2026 6 4 ∧
+    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .ja (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 5) ∧
+    geltendeFristEnde .mitAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .offen (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 5) ∧
+    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .ja (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 4) ∧
+    geltendeFristEnde .ohneAvg33Verschiebung kalender2026 ⟨2026, 5, 4⟩ .offen (some (tagNr 2026 6 8))
+      = .fristEnde (tagNr 2026 6 4) ∧
     kostenPruefung .einsichtVorOrt = .kostenlos := by
   decide
 
@@ -187,23 +215,34 @@ theorem teil4_rechtsschutz :
     (Analogie zu VwGH Ra 2018/07/0346 L01); nach Weiterleitung am 18. Mai 2026 an die Bezirksverwaltungsbehörde
     bleibt die Säumnis am 10. Juli 2026 offen (`offenWeiterleitungFrist`) und greift ab 21. Juli 2026 sicher;
     die behördliche Kostenersatzforderung von 5,00 Euro bleibt ohne im RIS gefundene Verordnung offen; und beim
-    reinen Bauvertrag ohne Umweltbezug bei der 50-vH-GmbH sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`). -/
+    reinen Bauvertrag ohne Umweltbezug bei der 50-vH-GmbH sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`).
+    **Wertungsannahmen:** beim Projektbericht `blossAbstrakteRechtsfrage := Wertung.nein`,
+    `unklarOhnePraezisierung := Wertung.nein`, `kern := KernDatenLage.keine`, `Abs1.keine`, schutzwürdiges
+    Betriebsgeheimnis ohne bloße Ansehensminderung, `oeffentlichesInteresseUeberwiegt := Wertung.nein`,
+    `nurTeilBetroffen := Wertung.ja`, `vonVornhereinTrennbar := Wertung.ja`; beim Kostenersatz
+    `angemesseneObergrenzeCent := some 1000`; beim Bauvertrag `andereSonderregelung := Wertung.nein`
+    (`blossAbstrakteRechtsfrage` bleibt `Wertung.offen`, weil `kategorie := none` bereits `Wertung.nein`
+    festlegt). -/
 theorem teil5_vertiefung :
     let geheim : Abs2 :=
       { z4Geschaeftsgeheimnis :=
-          { geschuetzt := true, rueckschlussMoeglich := true, nichtGeringfuegigerNachteil := true } }
+          { geschuetzt := .ja, rueckschlussMoeglich := .ja,
+            nichtGeringfuegigerNachteil := .ja, blossAnsehensminderung := .nein } }
     let bauvertrag : Gegenstand := { kategorie := none }
     entscheideMitAussonderung (.privat energieAg)
-      { gegenstand := { kategorie := some .z3Massnahmen }, schranken := { abs2 := geheim } }
-      { nurTeilBetroffen := true, vonVornhereinTrennbar := true } = .teilmitteilung ∧
+      { gegenstand := { kategorie := some .z3Massnahmen, blossAbstrakteRechtsfrage := .nein },
+        unklarOhnePraezisierung := .nein,
+        schranken := { kern := .keine, abs1 := Abs1.keine, abs2 := geheim,
+                       oeffentlichesInteresseUeberwiegt := .nein } }
+      { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .ja } = .teilmitteilung ∧
     pruefeSaeumnisNachWeiterleitung kalender2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ false (tagNr 2026 7 10)
       = .offenWeiterleitungFrist ∧
     pruefeSaeumnisNachWeiterleitung kalender2026 ⟨2026, 5, 4⟩ ⟨2026, 5, 18⟩ false (tagNr 2026 7 21)
       = .saeumig ∧
-    pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := 1000 }
+    pruefeBereitstellungsKosten { betragCent := 500, angemesseneObergrenzeCent := some 1000 }
       = .offenOhneVerordnung ∧
-    pruefeVerhaeltnisUigIfg { gegenstand := bauvertrag, uigStelle := .privat wasserGmbH50 }
-      = .uigSperrtNicht := by
+    pruefeVerhaeltnisUigIfg { gegenstand := bauvertrag, uigStelle := .privat wasserGmbH50,
+                              andereSonderregelung := .nein } = .uigSperrtNicht := by
   decide
 
 end AustrianLawLean.Faelle.UmweltinformationVergleich
