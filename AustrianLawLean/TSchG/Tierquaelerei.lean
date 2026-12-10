@@ -76,6 +76,25 @@ Abgefragt: `ris.py judikatur "TierschutzG §5" --gericht Vwgh` (68 Treffer) und 
   Strafsatz“ (Höchststrafe 3 750 Euro) für die bloße Verwendung. LVwG Vorarlberg LVwG-1-522/13
   (16.4.2014, Z 3 lit a, § 5 Abs 4): Besitz und Inverkehrbringen von Stachelhalsbändern sind verboten,
   Strafe nach § 38 Abs 3.
+* **Issue #70, teilweise (Stand 9. 12. 2026), weitere Landesverwaltungsgerichte (nicht bindend):**
+  VGW Wien VGW-001/073/34132/2014 (9.4.2015, Dokumentnummer LVWGT_WI_20150409_VGW_001_073_34132_2014_00,
+  Z 3 lit a, Stachelhalsband am Hund, Straferkenntnis nach „§ 38 Abs. 1 Z 1 iVm § 5 Abs. 2 Z 3a“ bestätigt):
+  „Es handelt sich bei einer solchen Übertretung daher um ein Erfolgsdelikt.“ Der Amtstierarzt habe
+  ausgeführt, „dass ein Stachelhalsband einem Tier Schmerzen zufügt“; es komme für das Tatbild „alleine
+  auf das Zufügen von Schmerzen“ an. Das Gericht verlangt also den Erfolg, nimmt ihn beim Stachelhalsband
+  aber aus dem Gutachten als gegeben an (dritte Lesart: Erfolg verlangt, bei Z 3 lit a regelmäßig
+  vermutet, wie ErläutRV 446 BlgNR 22. GP zu Abs 2 „gesetzlich vermutet“). LVwG Niederösterreich
+  LVwG-S-1668/001-2016 (3.10.2016, LVWGT_NI_20161003_LVwG_S_1668_001_2016_00, Z 3 lit b, Zughalsband):
+  „Die Verwendung des Zughalsbandes alleine stellt noch keine unter Strafe stehende Handlung dar“; die
+  gesetzliche Vermutung greife nur, wenn mit der Verwendung darauf abgezielt wird, das Verhalten des Tieres
+  „durch Härte oder durch Strafreize“ zu beeinflussen (Parallelnorm lit b, nicht lit a). Gesucht und
+  ohne Treffer: VwGH-Volltext (Entscheidungstexte, Suchworte Stachelhalsband, Korallenhalsband,
+  elektrisierend Dressurgerät, ab 2012) 0 Treffer; LVwG-Volltext Stachelhalsband und Korallenhalsband je
+  4 Treffer (gelesen: oben genannte; LVwG Tirol LVwG-2018/23/2319-6 betrifft Rinder, nicht Z 3; LVwG
+  Steiermark 30.9-1466/2024 nennt Z 14 nur im Gesetzestext). Zu Z 14 und Erfolg kein neuer Beleg.
+  Ein VwGH-Rechtssatz zu Z 3 lit a und Z 14 bleibt aus; die Frage ist offen. Das Beispiel
+  `stachelhalsband_angelegt_beide_lesarten` zeigt die Lesarten an einem Stachelhalsband, das angelegt, aber
+  nicht benützt wurde.
 * **Abweichung und Modellfolge:** Die Materialien und VwGH 2011/02/0284 sehen im Verbot der
   Tierquälerei einen Erfolg („Zufügung“); die LVwG Steiermark und Tirol strafen Z 3 ohne Erfolg
   (Steiermark: Ungehorsamsdelikt, aber nach Abs 1; Tirol: nach Abs 3). Das Modell folgt dem Wortlaut
@@ -249,6 +268,20 @@ theorem stachelhalsband_rahmen_nach_erfolg :
       = .geldstrafe { mindest := 0, hoechst := 375000 } ∧
     sanktion { verhalten := .stachelhalsband, erfolg := true } false false false
       = .geldstrafe { mindest := 0, hoechst := 750000 } := by
+  decide
+
+/-- Beispiel zu Issue #70 (beide Lesarten): Ein Stachelhalsband ist angelegt, aber nicht benützt (kein
+    Schmerz, kein Leiden, `erfolg := false`). Wortlaut-Lesart (Z 3 lit a nennt keinen Erfolg, Modell
+    `stachelhalsband`): Verstoß. Erfolgs-Lesart (Verbot nur bei Erfolg, wie bei `zufuegen`; so VwGH
+    Ra 2024/02/0211 allgemein zu Abs 1, VGW Wien VGW-001/073/34132/2014 verlangt den Erfolg): kein
+    Verstoß, nur bei strafbarem Versuch (§ 38 Abs 5) ein Versuch. Der Erfolg im Gegenbeispiel
+    (Schmerzen eingetreten) ist nach beiden Lesarten ein Verstoß. -/
+theorem stachelhalsband_angelegt_beide_lesarten :
+    pruefen { verhalten := .stachelhalsband } = .verstoss ∧
+    pruefen { verhalten := .zufuegen } = .keinVerstoss ∧
+    pruefen { verhalten := .zufuegen, versuch := true } = .versuch ∧
+    pruefen { verhalten := .stachelhalsband, erfolg := true } = .verstoss ∧
+    pruefen { verhalten := .zufuegen, erfolg := true } = .verstoss := by
   decide
 
 /-- Befund: Jeder Rahmen ist geordnet (Mindest ≤ Höchststrafe). -/
