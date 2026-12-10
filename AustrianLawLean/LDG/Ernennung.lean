@@ -109,7 +109,11 @@ Abgefragt: `ris.py judikatur "LDG 1984 §9" --gericht Vwgh --text` (18 Treffer, 
   (`NOR40265542`); zu ihr und zu § 10 Abs 3 LDG gibt es im RIS keine VwGH-Entscheidung (Stand 10. 12. 2026). Entscheidungstext VwGH Ra 2021/12/0037 gelesen: enthält nichts zu Abs 3.
   Abgefragt (Issue #274, Stand 10. 12. 2026): `ris.py judikatur "BDG 1979 §11" --gericht Vwgh` (45 Treffer; die ersten zehn betreffen Abs 1), `"BDG 1979 §11 Abs3"`, `"LDG 1984 §10 Abs3"`, `"LLDG 1985 §10"` (0 Treffer);
   Volltextsuche VwGH „Einrechnung Vordienstzeiten Definitivstellung Höchstausmaß“ (0 Treffer); Fassungen des § 10 LDG 2013 bis 2025; Materialien DRN 2020 (461 d.B. XXVII. GP) und DRN 2024 (2711 d.B. XXVII. GP; 14/A XXVIII. GP).
-* „Bis zu drei Monate nach dessen rechtskräftigem Abschluß“ (Abs 5) rechnet das Modell einschließlich des Tages, der drei Monate nach der Rechtskraft dieselbe Zahl trägt (`Grundlagen.Datum.plusMonate`); eine Verschiebung nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) wird nicht angewendet; ob § 33 AVG für diese Frist gilt, ist offen (Lesart, keine Entscheidung gefunden). **Issue-Kandidat.**
+* „Bis zu drei Monate nach dessen rechtskräftigem Abschluß“ (Abs 5) rechnet das Modell einschließlich des Tages, der drei Monate nach der Rechtskraft dieselbe Zahl trägt (`Grundlagen.Datum.plusMonate`), ohne Verschiebung bei Samstag, Sonntag oder Feiertag. **Issue #271, teilweise (Stand 10. 12. 2026):**
+  Abs 5 setzt keine Frist, vor deren Ablauf jemand eine Handlung vorzunehmen hat; er sagt nur: „Die Wirkung des Abs. 1 tritt … nicht ein.“ Art 5 Satz 1 des Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983, NOR12010626) sagt:
+  „Samstage, Sonntage und gesetzliche Feiertage werden bei der Berechnung einer Frist mitgezählt.“ Nur Satz 2 verlängert, und nur bei „dies ad quem einer Frist, vor deren Ablauf eine Handlung vorzunehmen ist“ (Wortlaut Art 5); ebenso verlangt § 33 Abs 2 AVG ein „Ende einer Frist“ im Verfahren. Das Modell verschiebt hier deshalb nicht (Auslegung des Wortlauts;
+  keine Entscheidung zu § 10 Abs 5 LDG gefunden). Anders ist es bei den Fristen mit einer Handlung (§ 14 Abs 3, § 58c Abs 4, § 72 LDG): dort gibt es eine Verschiebung (`LDG.Ruhestand.dienstantrittMitKalender`, siehe dort Wortlaut und VwGH 95/18/0850, 95/02/0014). **Lesart** bleibt, dass Abs 5 keine Verschiebung kennt.
+  Abgefragt (Issue #271, Stand 10. 12. 2026): VwGH ris.py judikatur „LDG 1984 §10“ (nur Ra 2021/12/0037), Volltext zu „§ 33 AVG“ und dem Übereinkommen (siehe `LDG.Ruhestand`); keine Entscheidung zu Abs 5.
 * Kündigungsgründe sind „insbesondere“ vier; `LDG.Ernennung.Kuendigungsgrund.sonstiger` steht für jeden anderen Grund. Ob er trägt, ist Wertung.
 * Die besonderen Ernennungserfordernisse der Anlage 1 sind ein Parameter (`besondereErfordernisse`).
 
@@ -441,6 +445,16 @@ def gehemmt (stichtag : Datum) : Disziplinarstand → Bool
   | .abgeschlossen am (.schuldspruchOhneStrafe false) => le stichtag (plusMonate am 3)
   | .abgeschlossen _ (.andere true) => false
   | .abgeschlossen am (.andere false) => le stichtag (plusMonate am 3)
+
+set_option maxRecDepth 100000 in
+/-- Beispiel aus Issue #271: Rechtskraft (Schuldspruch mit Strafe) am Sonntag, 4. 4. 2027; drei Monate später ist Sonntag, 4. 7. 2027. Das Modell zählt den 4. 7. 2027 noch mit (gehemmt), den Montag, 5. 7. 2027 nicht mehr; ohne Verschiebung,
+    weil Abs 5 keine Handlung vor Fristablauf verlangt (siehe Kopf, Lesart). Gegenprobe: am Tag der Rechtskraft selbst gehemmt, bei Einstellung nicht. -/
+theorem gehemmt_sonntag_ohne_verschiebung :
+    gehemmt ⟨2027, 7, 4⟩ (.abgeschlossen ⟨2027, 4, 4⟩ (.andere false)) = true ∧
+    gehemmt ⟨2027, 7, 5⟩ (.abgeschlossen ⟨2027, 4, 4⟩ (.andere false)) = false ∧
+    gehemmt ⟨2027, 4, 4⟩ (.abgeschlossen ⟨2027, 4, 4⟩ (.andere false)) = true ∧
+    gehemmt ⟨2027, 7, 4⟩ (.abgeschlossen ⟨2027, 4, 4⟩ .einstellung) = false := by
+  decide
 
 /-- Ergebnis der Prüfung, ob das Dienstverhältnis auf Antrag definitiv wird (§ 10 Abs 1 und 5). -/
 inductive Definitivstellung where
