@@ -67,6 +67,15 @@ Klassenschülerzahl und zum Verfahren nach § 8a Abs 2 gibt es keine Entscheidun
   27, 33 und 51 (und für die übrigen Schulen die §§ 43, 57 und 71) „in der am 31. August 2018 geltenden Fassung“ als Grundlage für die Berechnung und Zuweisung der
   Lehrpersonalressourcen gelten; die schulautonome Festlegung der Klassenschülerzahlen darf die Bemessung nicht ändern. Die alten Zahlen sind damit keine Grenze für die
   Klasse, wirken aber in der Bemessung der Lehrpersonenwochenstunden fort. Das Modell rechnet diese Bemessung nicht.
+  Issue #193, teilweise: Der Wortlaut sagt selbst, was die Fortgeltung bewirkt: Die Fassung vom 31. 8. 2018 gilt „als Grundlage für die Berechnung und Zuweisung der
+  Lehrpersonalressourcen an die Schulen“, und die schulautonomen Gestaltungsmöglichkeiten, insbesondere die Festlegung der Klassenschülerzahlen, „dürfen jedoch zu
+  keiner Änderung dieser Bemessung führen“ (§ 8a Abs 3 Satz 3 und 5); die Zahl in einer Volksschulklasse legt nach § 14 (geltende Fassung, `NOR40197664`) die
+  Schulleitung fest. Materialien (kein bindender Beleg): Initiativantrag 2254/A XXV. GP zum Bildungsreformgesetz 2017
+  (BGBl. I Nr. 138/2017), Erläuterungen zu Art 9 (SchOG), PDF S. 130: „Lediglich für die Ressourcenberechnung (im Bundes- und im Pflichtschulbereich) sollen die bislang
+  geltenden Regelungen über Klassenschülerzahlen und Gruppengrößen weiterhin zu Grunde gelegt werden.“ Dort (PDF S. 124) steht auch: „Durch die oben genannten Schlüssel
+  ergibt sich jedenfalls kein Anspruch für einzelne Schulen, genau die sich daraus ergebende Zahl an Lehrpersonenwochenstunden zugewiesen zu bekommen.“ Das stützt die
+  Modellannahme (keine Grenze für die Klasse, Fortwirkung nur in der Ressourcenbemessung, kein Rechtsanspruch auf die errechnete Zahl). Offen bleibt, wie die Bemessung im
+  Einzelnen rechnet (Planstellen nach dem Dienstpostenplan, Schlüssel je Schulart); dazu fand sich keine Rechtsprechung (VwGH und VfGH zu `SchOG §8a`: null Treffer).
 * **Dieselbe Klasse, verschiedene Fassungen (`fassungen_unterscheiden_sich`):** Eine Volksschulklasse mit 26 Kindern lag 2018 über dem
   Richtwert (Abweichung durch die Behörde nötig), seit 2018 hat das Gesetz keine Zahl dazu; die Fassung entscheidet das Datum
   (`fassungAm`).
