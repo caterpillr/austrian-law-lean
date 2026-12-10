@@ -30727,7 +30727,11 @@
       "dateien": [
         "AustrianLawLean/LandesAbg/Windkraft.lean"
       ],
-      "land": "Burgenland"
+      "land": "Burgenland",
+      "historisch": [
+        "LBG40024719"
+      ],
+      "notiz": "Vorgänger § 53b (Fassung 1. 6. 2023, LBG40024719) als Normgeschichte zitiert (Issue #122)."
     },
     {
       "kurz": "Bemessungsgrundlage Windkraft- und Photovoltaikabgabe",
@@ -32610,6 +32614,18 @@
         "AustrianLawLean/Raumordnung/Befristung.lean"
       ],
       "land": "Burgenland"
+    },
+    {
+      "kurz": "Bgld. RPG 2019",
+      "gesetzesnummer": "20001224",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LBG40027590",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Windkraft.lean"
+      ],
+      "land": "Burgenland",
+      "notiz": "Abs 13a: rückwirkende marktpreisabhängige Erhöhung zulässig, soweit angemessen (Issue #122)"
     },
     {
       "kurz": "K-ROG 2021",
