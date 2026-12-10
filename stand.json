@@ -48561,6 +48561,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "StVO 1960 §82",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "MRG §3",
       "gericht": "Justiz",
       "dateien": [
