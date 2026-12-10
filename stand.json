@@ -395,7 +395,8 @@
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean"
       ]
     },
     {
