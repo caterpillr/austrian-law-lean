@@ -46,8 +46,26 @@ Abfragen `ris.py judikatur "EStG 1988 §30 Abs1"` und `"EStG 1988 §6 Z9"` beim 
   Spekulationsfrist iSd § 30 Abs. 1 Z 1 lit. a EStG 1988 idF vor dem 1. StabG 2012 abgelaufen war“. Der
   VwGH setzt die Steuerverfangenheit also mit dem Ablauf der Spekulationsfrist der lit a gleich, und
   beschreibt diese Frist mit zehn und, bei verteilten Herstellungsaufwendungen, 15 Jahren
-  (`steuerverfangenAltesRecht`). Entschieden war ein Grundstück von 2006 ohne Verlängerung; ein Fall mit
-  der 15-Jahres-Verlängerung liegt nicht vor.
+  (`steuerverfangenAltesRecht`). Entschieden war ein Grundstück von 2006 ohne Verlängerung.
+* **VfGH G 3/2017 vom 3. 3. 2017 (VfSlg 20136, ECLI:AT:VFGH:2017:G3.2017, Leitsatz-Dokument
+  `JFR_20170303_17G00003_01`, Entscheidungstext `JFT_20170303_17G00003_00`, Rn 4.3 des dort
+  wiedergegebenen Prüfungsbeschlusses):** Der Fall mit der 15-Jahres-Verlängerung. „Auf Antrag des
+  Beschwerdeführers wurden für die mit Kaufvertrag vom 10. Mai 2001 bzw. vom 26. Juni 2002 erworbenen
+  Grundstücksteile Herstellungsaufwendungen in Teilbeträgen gemäß §28 Abs3 EStG 1988 abgesetzt, wodurch
+  sich die Spekulationsfrist gemäß §30 Abs1 Z1 lita zweiter Satz EStG 1988 von zehn auf fünfzehn Jahre
+  verlängerte. Nach der bis zum 31. März 2012 geltenden Rechtslage wäre eine steuerfreie Veräußerung der in
+  Rede stehenden Liegenschaft daher frühestens im Jahr 2016 möglich gewesen. Da die Grundstücksteile zum
+  Stichtag somit noch steuerverfangen waren, gelten diese […] als Neuvermögen“. Rechtssatz: Kein Verstoß
+  gegen den Vertrauensschutz, „auch für jene Fälle, in denen der Steuerpflichtige nach Anschaffung der
+  Liegenschaft Herstellungsaufwendungen getätigt hat, die gemäß §28 Abs3 EStG 1988 über seinen Antrag
+  gleichmäßig auf fünfzehn Jahre verteilt worden sind“; die „verlängerte“ Steuerverfangenheit sei „nicht
+  unsachlich“ (beides im Rechtssatz). Am Modell: `verlaengerung_vfgh_fall`.
+* **Anknüpfung der Frist (Anschaffungstag):** VwGH Ro 2019/15/0177 vom 24. 10. 2019 (`JWR_2019150177_20191024J01`): „Für die Berechnung der Spekulationsfrist ist daher
+  der Zeitpunkt des Zustandekommens dieser schuldrechtlichen Rechtsgeschäfte - insbesondere Kaufverträge -
+  maßgeblich.“ (ebenso VwGH Ra 2018/13/0052 vom 23. 1. 2019, `JWR_2018130052_20190123L06`; VwGH
+  2010/15/0079 vom 25. 4. 2013, `JWR_2010150079_20130425X03`: „nicht das Verfügungsgeschäft, sondern das
+  Verpflichtungsgeschäft maßgebend“). Maßgebend ist also der Tag des Kaufvertrags, nicht der der
+  Grundbuchseintragung.
 * **VwGH Ra 2019/15/0052 (ECLI:AT:VWGH:2021:RA2019150052.L03):** Ein unentgeltlicher Erwerb ist nicht nur
   bei einer reinen, sondern auch bei einer gemischten Schenkung anzunehmen (subjektives Element des
   Bereichernwollens, bei nahen Angehörigen im Zweifel vermutet). Das Modell nimmt die Unentgeltlichkeit
@@ -79,7 +97,14 @@ Veräußerung „nicht mehr als zehn Jahre“ beträgt (Satz 1); „Für Grundst
 Jahren nach ihrer Anschaffung Herstellungsaufwendungen in Teilbeträgen gemäß § 28 Abs. 3 abgesetzt wurden,
 verlängert sich die Frist auf 15 Jahre.“ (Satz 2). `steuerverfangenAltesRecht` rechnet beide Fälle
 (Monatsgenauigkeit: Anschaffung ab April 2002 bzw. bei verteilten Herstellungsaufwendungen ab April 1997;
-März 2002 bzw. März 1997 hängen vom Tag ab und gelten hier als nicht verfangen). Ob Herstellungsaufwendungen
+März 2002 bzw. März 1997 hängen vom Tag ab und gelten hier als nicht verfangen). Issue #38, teilweise: Eine
+bindende Aussage, wie der letzte Tag der Frist („nicht mehr als zehn Jahre“) zu zählen ist (Tag des Vertrags
+mitgezählt, Anwendung des § 108 BAO), fand sich weder in den VwGH-Rechtssätzen zur Spekulationsfrist noch im
+RIS-Erlassbestand; die Monatsgenauigkeit bleibt deshalb eine offene Lesart, und das Modell rechnet die
+Grenzmonate nicht tagesgenau. Abgefragt (Stand 9. 12. 2026): Vwgh Suchworte „Spekulationsfrist“ (31 Treffer
+gelesen), „Spekulationsfrist Fristberechnung“, „Steuerverfangenheit“, „steuerverfangen“; VfGH G 3/2017;
+Erlässe „Spekulationsfrist Herstellungsaufwendungen“ (kein Treffer; EStR 2000 Rz 6620 ff. nicht lesbar
+gefunden). Ob Herstellungsaufwendungen
 verteilt abgesetzt wurden, ist Eingabe. Das Beispiel `beispielStichtag` ist der Fall ohne Verlängerung. Dass der
 Erbfall (Erbanfall) eine unentgeltliche Übernahme im Sinn des § 6 Z 9 lit a ist, entspricht der
 Verwaltungspraxis und der Lehre, der Wortlaut sagt nur „unentgeltlich übernommen“.
@@ -209,6 +234,20 @@ theorem steuerverfangen_fuenfzehn_jahre :
     steuerverfangenAltesRecht true (monatNr 2000 5) = true ∧
     steuerverfangenAltesRecht true (monatNr 1996 5) = false ∧
     steuerverfangenAltesRecht false (monatNr 2005 5) = true := by
+  decide
+
+/-- Entschiedener Fall mit Verlängerung (VfGH G 3/2017, Rn 4.3): Kaufvertrag vom 10. Mai 2001 mit verteilt
+    abgesetzten Herstellungsaufwendungen (15 Jahre, Ende 2016) war am 31. März 2012 steuerverfangen; ohne die
+    Verteilung (zehn Jahre, Ende 2011) wäre das Grundstück Altvermögen gewesen. Der Kaufvertrag vom 26. Juni
+    2002 war schon nach der Zehnjahresfrist verfangen (Ende Juni 2012). Beidseitig: Mai 1996 ist auch mit
+    Verteilung nicht verfangen (Ende Mai 2011). Monatsgenau, nicht tagesgenau. -/
+theorem verlaengerung_vfgh_fall :
+    steuerverfangenAltesRecht true (monatNr 2001 5) = true ∧
+    steuerverfangenAltesRecht false (monatNr 2001 5) = false ∧
+    steuerverfangenAltesRecht false (monatNr 2002 6) = true ∧
+    steuerverfangenAltesRecht true (monatNr 1996 5) = false ∧
+    ermittlung (steuerverfangenAltesRecht true) false (.entgeltlich (monatNr 2001 5)) = .tatsaechlich ∧
+    ermittlung (steuerverfangenAltesRecht false) false (.entgeltlich (monatNr 2001 5)) = .altPauschal := by
   decide
 
 /-- Nicht-Leerheit: Hat der Vorgänger 1995 gekauft, ist das Grundstück beim Erben (2026) Altvermögen
