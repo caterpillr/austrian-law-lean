@@ -250,7 +250,11 @@ AGENTS.md 4.8: Dass beide auseinandergehen, hängt an der Lesart der Formel und 
   digitale Vignette für Unternehmer, keiner die Formel oder die Gültigkeit nach dem 30. November 2026; OGH und
   VfGH: 0 Treffer zu § 11 BStMG, Abfrage 7. Dezember 2026; die Entscheidungen von 2025 betreffen die Ausnahme von
   der Vignettenpflicht für Einsatzfahrzeuge in der Mautordnung, nicht Punkt 1.5). Der Gesetzestext allein entscheidet die
-  Auslegung nicht. Das Papier dazu: `paper/vignette/vergessene-uebergangsregel.tex`.
+  Auslegung nicht. Abgefragt (Issue 78, Stand 10. Dezember 2026, ohne neuen Fund): VwGH `ris.py judikatur "BStMG 2002 §11"`
+  (24 Treffer, keiner nach dem 10. Juli 2026, keiner zu Punkt 1.5), VwGH und VfGH mit Suchwort Vignette und
+  Entscheidungsdatum ab 1. November 2026 (0 Treffer), `ris.py gesetz "Vignettenpreisverordnung"` (nur die Verordnung 2025,
+  keine für Vignetten ab 1. Dezember 2026), `ris.py aenderungen --tage 14 --teil alle` (keine Kundmachung zu BStMG,
+  Vignette oder Maut). Das Papier dazu: `paper/vignette/vergessene-uebergangsregel.tex`.
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 
@@ -641,6 +645,17 @@ theorem mautordnung_punkt_1_5 :
     ({ typ := .zehntages, erster := ⟨2026, 11, 30⟩ } : Vignette).klebevignetteZulaessig = true ∧
     ({ typ := .zweimonats, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig = false ∧
     ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).klebevignetteZulaessig = false := by
+  decide
+
+/-- Beispiel (Issue 78): Die Klebe-Jahresvignette 2026 berechtigt am 31. Jänner 2027 noch, am 1. Februar 2027 nicht
+    mehr; das gilt unabhängig von der Lesart, weil `gueltigAm` nur § 11 Abs 1 abbildet. Die Lesarten unterscheiden
+    sich bei der Frage, ob sie als Klebevignette ausgegeben sein darf: Beginn-Lesart ja (Punkt 1.5.1 der
+    Mautordnung), Wortlaut nein (sie berechtigt am 1. Dezember 2026 noch, `LesartAb.wortlaut`). -/
+example :
+    (jahresvignette 2026).gueltigAm (tagNr 2027 1 31) = true ∧
+    (jahresvignette 2026).gueltigAm (tagNr 2027 2 1) = false ∧
+    (jahresvignette 2026).klebevignetteZulaessig .beginn = true ∧
+    (jahresvignette 2026).klebevignetteZulaessig .wortlaut = false := by
   decide
 
 /-- Befund: Jede Vignette gilt an ihrem ersten Gültigkeitstag. -/
