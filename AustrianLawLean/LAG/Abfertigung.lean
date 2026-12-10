@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, Landarbeitsgesetz 2021 (LAG)
 * § 96 (`NOR40232715`, Übertritt): in der Fassung vom 1. Jänner 2027 gleich.
 * **§ 95 (zwei Fassungen):** bis 31. Dezember 2027 `NOR40232714`, ab 1. Jänner 2028 `NOR40280860` (BGBl. I Nr. 88/2026, Inkrafttreten nach § 430 Abs 23 LAG, ohne eigene Übergangsbestimmung). Die Fassung ab 2028 ergänzt Abs 1 Z 4 lit a um die
   Einmalprämie in eine Lebensversicherung, **verlangt für die Pensionszusatzversicherung zusätzlich, dass sie „im Verfügungszeitpunkt bereits“ abgeschlossen ist** (Voraussetzung, nicht modelliert), und fügt Abs 5 an
-  (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`); welcher Zeitpunkt (Beendigung oder Verfügung) für die Fassung maßgeblich ist, sagt § 430 Abs 23 nicht, `fassungAm` nimmt den `stichtag` als gegeben.
+  (kostenfreie Übertragung in ein Standardprodukt einer Pensionskasse). Das Modell führt beide Fassungen (`Fassung`); welcher Zeitpunkt (Beendigung oder Verfügung) für die Fassung maßgeblich ist, sagt § 430 Abs 23 nicht, `fassungAm` nimmt den `stichtag` als gegeben. **Issue #179, teilweise:** Auch die gleichzeitige Novelle des BMSVG (§ 73 Abs 43 BMSVG, BGBl. I Nr. 88/2026) enthält für § 17 BMSVG keine Übergangsbestimmung, und die Materialien (ErläutRV 592 BlgNR XXVIII. GP) sagen zur Frage nichts; entschieden ist sie nicht (siehe „Befunde“, Fassungen von § 95).
 * § 111a (Abfertigung bei Teilpension, seit 1. Jänner 2026) ist nicht modelliert (siehe „Nicht modelliert“).
 
 Das LAG ist kein Grundsatzgesetz (Begründung im Dateikopf von `LAG.Arbeitszeit`). § 111 Abs 1 verweist allerdings für den Anwendungsbereich auf die „Ausführungsbestimmung zu § 31 des Landarbeitsgesetzes 1984“, also auf das
@@ -75,6 +75,12 @@ Die Selbstkündigung nach Abs 7 Z 4 und die Erklärung nach § 95 Abs 2 sind Erk
 * **Verfügungsfrist (§ 95 Abs 2, `verfuegungsfrist_grenzen`):** Sechs Monate nach Beendigung; wird in der Frist ein arbeitsgerichtliches Verfahren eingeleitet, verlängert sie sich auf sechs Monate nach
   Rechtskraft, wenn das später endet.
 * **Fassungen von § 95 (`fassung_2028_mehr`):** Die Fassung ab 1. 1. 2028 kennt zwei Verfügungen mehr (Lebensversicherung, Standardprodukt); jede der hier modellierten Arten der Verfügung, die bis 2027 möglich ist, bleibt der Art nach möglich. Die Voraussetzung „im Verfügungszeitpunkt bereits nachweislich abgeschlossen“ für die Pensionszusatzversicherung ab 2028 ist **nicht** modelliert: wer die Versicherung erst nach der Verfügung abschließt, kann nach 2028 nicht mehr so verfügen, bis 2027 schon. Das Modell sagt nur „der Art nach möglich“.
+* **Welche Fassung gilt bei Beendigung 2027 und Verfügung 2028 (Issue #179, teilweise, `beendigung_vor_verfuegung_nach`):** Das Modell entscheidet die Anknüpfung nicht: `fassungAm` nimmt den Stichtag als Eingabe, der Satz rechnet beide Lesarten. Gelesen und geprüft:
+  * § 430 Abs 23 LAG (`NOR40280861`): „§ 95 Abs. 1 Z 4 lit. a und Abs. 5 in der Fassung des Bundesgesetzes BGBl. I Nr. 88/2026 tritt mit 1. Jänner 2028 in Kraft.“ Eine Übergangsbestimmung (etwa „gilt für Beendigungen ab“) fehlt. Anders als bei anderen Absätzen desselben § 430 (etwa Abs 11: „für ab diesem Zeitpunkt abgeschlossene Arbeitsverträge“; Abs 14: „auf ab diesem Zeitpunkt neu geschlossene Telearbeitsvereinbarungen“) knüpft die Bestimmung nicht an einen Sachverhalt an.
+  * § 73 Abs 43 BMSVG (BGBl. I Nr. 88/2026, Art 8 Z 48): § 17 Abs 1 Z 4 lit. a und Abs 4 BMSVG „treten mit 1. Jänner 2028 in Kraft“; ein Übergangsrecht gibt es dort nur für § 27b BMSVG (Zusammenführung beitragsfreier Konten, gestaffelt bis 2030). Die ErläutRV (592 BlgNR XXVIII. GP, Zu Z 48) nennen sie ausdrücklich und sagen für § 17 nichts. Die früheren Änderungen von § 17 Abs 1 Z 4 lit. a BMSVG (§ 73 Abs 3 und Abs 25) hatten ebenfalls nur eine Inkrafttretensbestimmung.
+  * Die Materialien zu Art 11 (LAG): „Im Landarbeitsgesetz werden die Änderungen im 4. Abschnitt des 1. Teils des BMSVG nachvollzogen.“ Zu § 17 Abs 1 Z 4 lit. a BMSVG sprechen sie von einer „vom Arbeitnehmer im Verfügungszeitpunkt bereits nachweislich abgeschlossene (oder zum Anlass der Übertragung abgeschlossene) Lebensversicherung“ und der Übertragung „im Fall einer verfügungsbegründenden Beendigung des Arbeitsverhältnisses“; zum Zeitpunkt für die Fassung äußern sie sich nicht.
+  * OGH 7 Ob 540/84, `RS0008715` (ECLI:AT:OGH0002:1984:RS0008715): „Nach § 5 ABGB sind nur die nach dem Inkrafttreten eines Gesetzes verwirklichten Sachverhalte nach dem neuen Gesetz zu beurteilen, vorher geschehene Handlungen und analog sonstige Sachverhalte aber wie vorher entstandene Rechte weiterhin dem alten Gesetz zu unterwerfen“. Das stützt die allgemeine Regel, entscheidet aber nicht, ob der „Sachverhalt“ die Beendigung (Entstehen des Verfügungsrechts) oder die Verfügungserklärung ist. Rechtsprechung zu § 95 LAG oder § 17 BMSVG dazu fehlt (RIS-Abfrage „BMSVG §17“, „LAG 2021 §95“: keine einschlägige Entscheidung).
+  Beide Anknüpfungen sind Lesarten (für den Verfügungszeitpunkt spricht, dass § 95 Abs 1 Z 4 lit a ab 2028 selbst auf den „Verfügungszeitpunkt“ abstellt; für die Beendigung, dass das Verfügungsrecht mit ihr entsteht; beides eigene Überlegung). Wer der einen oder anderen folgt, ruft `verfuegungMoeglich` mit `fassungAm` am Tag der Verfügung oder am Tag der Beendigung auf.
 
 ## Annahmen und Lesarten
 
@@ -307,5 +313,14 @@ theorem verfuegungsfrist_grenzen :
 theorem frist_nach_geburt :
     (⟨2027, 5, 31⟩ : Datum).plusMonate 3 = ⟨2027, 8, 31⟩ ∧ (⟨2026, 11, 30⟩ : Datum).plusMonate 3 = ⟨2027, 2, 28⟩ ∧
     Datum.le ⟨2027, 8, 31⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) ∧ ¬ Datum.le ⟨2027, 9, 1⟩ ((⟨2027, 5, 31⟩ : Datum).plusMonate 3) := by decide +kernel
+
+/-- Befund (Issue #179, teilweise; Lesart, beidseitig): Beendigung 15. 12. 2027, Verfügung 10. 2. 2028, also innerhalb der Frist von sechs Monaten (bis 15. 6. 2028). Knüpft man die Fassung an den
+    Verfügungszeitpunkt, ist die Lebensversicherung möglich; knüpft man sie an die Beendigung, nicht. Die Verfügung am 15. 6. 2028 liegt noch in der Frist, die am 16. 6. 2028 nicht mehr. Das Gesetz entscheidet
+    die Anknüpfung nicht (kein Übergangsrecht in § 430 Abs 23 LAG). -/
+theorem beendigung_vor_verfuegung_nach :
+    verfuegungMoeglich (fassungAm ⟨2028, 2, 10⟩) false .lebensversicherung = true ∧
+    verfuegungMoeglich (fassungAm ⟨2027, 12, 15⟩) false .lebensversicherung = false ∧
+    weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 2, 10⟩ = false ∧
+    weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 6, 15⟩ = false ∧ weiterZuVeranlagen ⟨2027, 12, 15⟩ none ⟨2028, 6, 16⟩ = true := by decide +kernel
 
 end AustrianLawLean.LAG.Abfertigung

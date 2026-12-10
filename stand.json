@@ -41470,7 +41470,8 @@
       "dokumentnummer": "NOR40280861",
       "dateien": [
         "AustrianLawLean/LAG/Arbeitszeit.lean",
-        "AustrianLawLean/LAG/Kuendigung.lean"
+        "AustrianLawLean/LAG/Kuendigung.lean",
+        "AustrianLawLean/LAG/Abfertigung.lean"
       ],
       "notiz": "Abs 3 (Aufhebung der Landarbeitsordnungen mit 30.6.2021, Rechtsnatur), Abs 22 (§ 107 Abs 2 und 4 rückwirkend ab 1.7.2025, Übergangsrecht), Abs 23 (§ 95 Abs 1 Z 4 lit a und Abs 5 ab 1.1.2028)"
     },
