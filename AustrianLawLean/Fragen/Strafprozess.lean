@@ -40,19 +40,26 @@ theorem frage_geldbetrag_grenze :
 
 open StGB.AllgemeinerTeil StPO.Haft in
 /-- **Frage:** Ein Beschuldigter, der einer Straftat mit höchstens fünf Jahren Freiheitsstrafe
-    verdächtig ist, lebt seit Jahren in geordneten Verhältnissen mit festem Wohnsitz in Wien und hat
+    dringend verdächtig ist, lebt seit Jahren in geordneten Verhältnissen mit festem Wohnsitz in Wien und hat
     keine Fluchtvorbereitungen getroffen. Die Staatsanwaltschaft beantragt Untersuchungshaft, weil sie
-    fürchtet, er könnte sich absetzen; die Untersuchungshaft steht nicht außer Verhältnis (Wertung, hier `ja`). Ist die Untersuchungshaft wegen Fluchtgefahr zulässig?
+    fürchtet, er könnte sich absetzen; er wurde vom Gericht vernommen, und die Untersuchungshaft steht nicht
+    außer Verhältnis (Wertungen und Voraussetzungen `antrag`, `dringenderTatverdacht`, `vernommen`,
+    `verhaeltnismaessig` jeweils `ja`). Ist die Untersuchungshaft wegen Fluchtgefahr zulässig?
     **Antwort:** Nein, in diesem Fall ist Fluchtgefahr „jedenfalls nicht anzunehmen“ (§ 173 Abs 3
-    StPO), es fehlt also der Haftgrund (der Antrag liegt vor, das Modell setzt ihn hier ausdrücklich
-    mit `antrag := true` an). Hätte er keinen festen Wohnsitz im Inland, wäre die Untersuchungshaft bei
-    den übrigen Voraussetzungen zulässig. -/
+    StPO), es fehlt also der Haftgrund (auch wenn Tatverdacht, Vernehmung und Verhältnismäßigkeit offen
+    bleiben). Hätte er keinen festen Wohnsitz im Inland, wäre die Untersuchungshaft bei den ausdrücklich
+    angenommenen übrigen Voraussetzungen (`ja`) zulässig, wenn gelindere Mittel und andere Haft nicht
+    genügen (Voreinstellung `false`); blieben Tatverdacht oder Vernehmung offen, lieferte das Modell
+    `voraussetzungenOffen`. -/
 theorem frage_uhaft_fluchtgefahr :
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
-                  geordneteVerhaeltnisse := true, festerWohnsitzInland := true, verhaeltnismaessig := .ja }
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := .ja, fluchtgefahr := true,
+                  geordneteVerhaeltnisse := true, festerWohnsitzInland := true }
       = .unzulaessig .keinHaftgrund ∧
-    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := true, fluchtgefahr := true,
-                  geordneteVerhaeltnisse := true, verhaeltnismaessig := .ja } = .zulaessig := by
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := .ja, dringenderTatverdacht := .ja,
+                  vernommen := .ja, fluchtgefahr := true, geordneteVerhaeltnisse := true,
+                  verhaeltnismaessig := .ja } = .zulaessig ∧
+    pruefeUhaft { drohung := .freiheitsstrafeMonate 0 60, antrag := .ja, fluchtgefahr := true,
+                  geordneteVerhaeltnisse := true } = .voraussetzungenOffen := by
   decide
 
 open StPO.Haft in

@@ -84,11 +84,22 @@ namespace AustrianLawLean.Faelle.Wallbox
 open WEG.Aenderung
 
 /-- Lenas Änderung: Wallbox zum Langsamladen am eigenen Stellplatz, das Kabel läuft über allgemeine Teile.
-    Niemand wird geschädigt; fremde Objekte sind nicht betroffen. -/
-def lenasWallbox : Aenderung := { art := .ladestation true, allgemeineTeile := true }
+    Angenommen (Wertungen): `beeintraechtigungMoeglich := ja` und `keineSchaedigung := ja` gelten zugleich
+    ohne Widerspruch, weil § 16 Abs 2 Satz 2 WEG die Zustimmungspflicht schon an die bloße Möglichkeit einer
+    Beeinträchtigung schutzwürdiger Interessen knüpft (hier durch die Leitung über allgemeine Teile),
+    während § 16 Abs 2 Satz 3 Z 1 WEG die gerichtliche Ersetzung erst bei einer tatsächlichen Schädigung
+    oder wesentlichen Beeinträchtigung schutzwürdiger Interessen sperrt (OGH RS0083236: nicht jede
+    Beeinträchtigung steht entgegen, sondern nur eine wesentliche Beeinträchtigung, die das Verfügungsrecht
+    zurücktreten lässt). Fremde Objekte sind nicht betroffen; daher bleiben `wesentlichUndDauernd := offen`
+    und `zumutbar := offen` unerheblich. -/
+def lenasWallbox : Aenderung :=
+  { art := .ladestation true, allgemeineTeile := true,
+    beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
 
-/-- Die Verständigung vom 10. Jänner 2027: übersandt, klar beschrieben, mit Hinweis auf die Rechtsfolge. -/
-def verstaendigung : Verstaendigung := { zugang := ⟨2027, 1, 10⟩ }
+/-- Die Verständigung vom 10. Jänner 2027: übersandt (`uebersandt := true`), mit Hinweis auf die Rechtsfolge
+    (`rechtsfolgenGenannt := true`, Voreinstellungen in Richtung `zustimmungFingiert`); angenommen (Wertung):
+    die geplante Änderung ist klar und verständlich beschrieben (`beschreibungKlar := ja`). -/
+def verstaendigung : Verstaendigung := { zugang := ⟨2027, 1, 10⟩, beschreibungKlar := .ja }
 
 /-- Heute: 11. März 2027. -/
 def heute : WEG.Frist.Tag := ⟨2027, 3, 11⟩
@@ -100,6 +111,14 @@ theorem ohne_widerspruch :
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) heute = .zugestimmt ∧
     ausgang lenasWallbox (List.replicate 19 (verstaendigung, .still)) ⟨2027, 3, 10⟩
       = .gerichtlicheErsetzungMoeglich := by
+  decide
+
+/-- Vor Ablauf der Zweimonatsfrist (10. März 2027) steht bei angenommener Schädigung
+    (`keineSchaedigung := nein`) schon `zustimmungFehlt` fest, auch wenn `beschreibungKlar` beim
+    Schweigenden noch offen ist (`ausgang_vor_fristablauf_schaedigung`, AP 177). -/
+example :
+    ausgang { lenasWallbox with keineSchaedigung := .nein }
+      [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩ = .zustimmungFehlt := by
   decide
 
 /-- Die Frist beträgt zwei Monate ab Zugang: bis einschließlich 10. März 2027. -/
@@ -131,12 +150,16 @@ theorem wesentliche_beeintraechtigung :
     darfOhneDuldung true true = false ∧ darfOhneDuldung true false = true := by
   decide
 
-/-- Eine Vorrichtung zum Schnellladen: keine Fiktion. Die Zustimmung bleibt ersetzbar nur, wenn die
-    Änderung der Übung des Verkehrs entspricht oder einem wichtigen Interesse dient. -/
+/-- Eine Vorrichtung zum Schnellladen: keine Fiktion. Bei angenommener Beeinträchtigungsmöglichkeit
+    (`beeintraechtigungMoeglich := ja`) ist die Zustimmung ohne Übung des Verkehrs oder wichtiges Interesse
+    schon bei offener Schädigungswertung (`keineSchaedigung := offen`) nicht ersetzbar; mit Übung des
+    Verkehrs und angenommener Schadlosigkeit (`keineSchaedigung := ja`) ist sie ersetzbar. -/
 theorem schnellladen_im_fall :
     fiktion (.ladestation false) verstaendigung none heute = .nichtAnwendbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true } = .erforderlichVerweigerbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := true }
+    zustimmung { art := .ladestation false, allgemeineTeile := true,
+                 beeintraechtigungMoeglich := .ja } = .erforderlichVerweigerbar ∧
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := true,
+                 beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
       = .erforderlichErsetzbar := by
   decide
 

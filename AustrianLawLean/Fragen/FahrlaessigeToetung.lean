@@ -13,37 +13,52 @@ namespace AustrianLawLean.Fragen.FahrlaessigeToetung
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
 /-- **Frage:** Ich bin auf einer Autobahn bei Nacht 155 km/h gefahren, wo wegen der Verhältnisse konkret 70 km/h einzuhalten waren (angeordnet war 100 km/h), und habe
-    einen Menschen getötet; ich war befähigt, und die Sorgfalt war mir zuzumuten. Gilt für mich nur der Strafrahmen der einfachen
+    einen Menschen getötet; mein Verhalten war objektiv sorgfaltswidrig, der Tod vorhersehbar und zurechenbar, ich war befähigt und die Sorgfalt war mir zuzumuten. Gilt für mich nur der Strafrahmen der einfachen
     fahrlässigen Tötung (bis ein Jahr)?
     **Antwort:** Nein, nach dem OGH (12 Os 19/25y) war das grob fahrlässig, wenn Sorgfaltsverstoß und
-    Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. (Die Befähigung ist eine Wertung; das Modell
-    nimmt sie hier als `ja` an.) -/
+    Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. (Die vier Wertungen
+    `sorgfaltswidrig`, `vorhersehbar`, `zurechenbar` und `befaehigtUndZumutbar` nimmt das Modell hier
+    entsprechend der Frage als `ja` an.) -/
 theorem frage_155_statt_70 :
-    (beurteile .ab2016 { auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true,
-                         befaehigtUndZumutbar := .ja }).strafdrohung
+    (beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                         befaehigtUndZumutbar := .ja,
+                         auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }).strafdrohung
       = some (.freiheitsstrafeMonate 0 36) := by
   decide
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
-/-- **Frage:** Ich habe nach vier Bier einen Fußgänger leicht fahrlässig getötet, obwohl ich wusste, dass ich
-    noch fahren musste; ich war befähigt, und die Sorgfalt war mir zuzumuten. Gilt für mich trotzdem nur § 80 StGB (bis ein Jahr)?
+/-- **Frage:** Ich habe nach vier Bier einen Fußgänger durch ein objektiv sorgfaltswidriges Verhalten mit
+    vorhersehbarer und zurechenbarer Todesfolge getötet, obwohl ich wusste, dass ich noch fahren musste;
+    ich war befähigt, und die Sorgfalt war mir zuzumuten. Gilt für mich trotzdem nur § 80 StGB (bis ein Jahr)?
     **Antwort:** Nein, bei einem Rauschzustand, der die Zurechnungsfähigkeit nicht ausschließt, gilt
     § 81 Abs 2 StGB wie bei grober Fahrlässigkeit, bis drei Jahre; auf den Zusammenhang von Rausch und Unfall
-    kommt es nicht an. -/
+    kommt es nicht an. (Die fünf Wertungen `sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`,
+    `befaehigtUndZumutbar` und `taetigkeitVorhersehbar` sind hier entsprechend der Frage als `ja` angenommen;
+    bliebe `taetigkeitVorhersehbar` offen, lieferte das Modell `rauschQualifikationOffen .n80Abs1`.) -/
 theorem frage_rausch :
-    beurteile .ab2016 { rausch := .berauscht, befaehigtUndZumutbar := .ja } = .norm .n81Abs2 := by
+    beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                        befaehigtUndZumutbar := .ja, rausch := .berauscht,
+                        taetigkeitVorhersehbar := .ja } = .norm .n81Abs2 ∧
+    beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                        befaehigtUndZumutbar := .ja, rausch := .berauscht }
+      = .rauschQualifikationOffen .n80Abs1 := by
   decide
 
 open AustrianLawLean.StGB.FahrlaessigeToetung in
-/-- **Frage:** Ich habe durch ein sorgfaltswidriges, vorhersehbares Verhalten einen Menschen getötet; ob ich nach meinen geistigen und
-    körperlichen Verhältnissen befähigt war und die Sorgfalt mir zuzumuten war, ist nicht entschieden. Welchen Strafrahmen nennt das Modell?
-    **Antwort:** Keinen: Das Ergebnis ist „Fahrlässigkeit offen“ (nicht „straflos“ und nicht § 80), solange die Wertung nicht
-    entschieden ist. Fehlt dagegen schon die objektive Sorgfaltswidrigkeit, steht „Fahrlässigkeit fehlt“ fest, gleich wie die
-    Wertung ausfällt. -/
+/-- **Frage:** Ich habe durch ein objektiv sorgfaltswidriges Verhalten mit vorhersehbarem und zurechenbarem
+    Erfolg einen Menschen getötet; ob ich nach meinen geistigen und körperlichen Verhältnissen befähigt war
+    und die Sorgfalt mir zuzumuten war, ist nicht entschieden. Welchen Strafrahmen nennt das Modell?
+    **Antwort:** Keinen: Das Ergebnis ist „Fahrlässigkeit offen“ (nicht „straflos“ und nicht § 80), solange
+    mindestens eine der vier Wertungen nicht entschieden ist (auch bei einem leeren Sachverhalt ohne
+    Wertungsangaben). Fehlt dagegen schon die objektive Sorgfaltswidrigkeit, steht „Fahrlässigkeit fehlt“
+    fest, gleich wie die übrigen Wertungen ausfallen. -/
 theorem frage_befaehigung_offen :
-    beurteile .ab2016 { befaehigtUndZumutbar := .offen } = .fahrlaessigkeitOffen ∧
-    (beurteile .ab2016 { befaehigtUndZumutbar := .offen }).strafdrohung = none ∧
-    beurteile .ab2016 { sorgfaltswidrig := false, befaehigtUndZumutbar := .offen } = .fahrlaessigkeitFehlt := by
+    beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                        befaehigtUndZumutbar := .offen } = .fahrlaessigkeitOffen ∧
+    (beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
+                         befaehigtUndZumutbar := .offen }).strafdrohung = none ∧
+    beurteile .ab2016 {} = .fahrlaessigkeitOffen ∧
+    beurteile .ab2016 { sorgfaltswidrig := .nein } = .fahrlaessigkeitFehlt := by
   decide
 
 open AustrianLawLean.StGB.Verkehrsunfall StVO.Alkohol in

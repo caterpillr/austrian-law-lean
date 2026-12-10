@@ -52,10 +52,15 @@ open WEG.Aenderung in
     widersprochen; heute ist der 11. März 2027. Gilt die Zustimmung aller als erteilt?
     **Antwort:** Ja. Für die Anbringung einer Vorrichtung zum Langsamladen gilt die Zustimmung als erteilt,
     wenn der Wohnungseigentümer ordnungsgemäß verständigt wurde und nicht binnen zwei Monaten nach Zugang
-    widerspricht (§ 16 Abs 5 WEG); die zwei Monate laufen ab dem Zugang, nicht ab der Absendung. Eine wesentliche und dauernde Beeinträchtigung seines Objekts muss
-    allerdings auch ein Schweigender nicht dulden. -/
+    widerspricht (§ 16 Abs 5 WEG); die zwei Monate laufen ab dem Zugang, nicht ab der Absendung. (Die
+    Wertung `beschreibungKlar` ist hier entsprechend der Frage als `ja` angenommen; bleibt sie `offen`,
+    liefert das Modell `verstaendigungOffen`.) Eine wesentliche und dauernde Beeinträchtigung seines
+    Objekts muss allerdings auch ein Schweigender nicht dulden. -/
 theorem wallbox_ohne_widerspruch :
-    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩ } none ⟨2027, 3, 11⟩ = .zustimmungFingiert := by
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩, beschreibungKlar := .ja } none ⟨2027, 3, 11⟩
+      = .zustimmungFingiert ∧
+    fiktion (.ladestation true) { zugang := ⟨2027, 1, 10⟩ } none ⟨2027, 3, 11⟩
+      = .verstaendigungOffen := by
   decide
 
 open WEG.Aenderung in

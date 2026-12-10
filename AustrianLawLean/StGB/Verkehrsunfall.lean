@@ -213,11 +213,17 @@ structure Fahrverhalten where
 def sorgfaltswidrig (v : Fahrverhalten) : Bool :=
   v.ueberErlaubtesRisiko || (!vertrauen v.gegenueber v.erkennbar && !v.vorkehrungen)
 
-/-- Der Sachverhalt für `StGB.FahrlaessigeToetung`: Die Sorgfaltswidrigkeit kommt aus dem Fahrverhalten; die Wertung
-    `befaehigtUndZumutbar` (Befähigung und Zumutbarkeit, § 6 Abs 1 StGB) gibt der Aufrufer an (seit AP 177 ohne Voreinstellung;
-    `offen` heißt: nicht entschieden); alle anderen Parameter bleiben bei ihren Voreinstellungen. -/
-def zuSachverhalt (v : Fahrverhalten) (befaehigt : Grundlagen.Wertung.Wertung) : Sachverhalt :=
-  { sorgfaltswidrig := sorgfaltswidrig v, befaehigtUndZumutbar := befaehigt }
+/-- Der Sachverhalt für `StGB.FahrlaessigeToetung`: Die Sorgfaltswidrigkeit kommt aus dem Fahrverhalten
+    (`ofBool (sorgfaltswidrig v)`); die übrigen drei Wertungen (`vorhersehbar`, `zurechenbar`,
+    `befaehigtUndZumutbar`, § 6 Abs 1 StGB) gibt der Aufrufer ausdrücklich an (ohne Voreinstellung;
+    `offen` heißt: nicht entschieden); `rausch` bleibt `keiner` (daher ist `taetigkeitVorhersehbar := offen`
+    unerheblich), alle anderen Parameter bleiben bei ihren Voreinstellungen. -/
+def zuSachverhalt (v : Fahrverhalten)
+    (vorhersehbar zurechenbar befaehigt : Grundlagen.Wertung.Wertung) : Sachverhalt :=
+  { sorgfaltswidrig := Grundlagen.Wertung.Wertung.ofBool (sorgfaltswidrig v),
+    vorhersehbar := vorhersehbar,
+    zurechenbar := zurechenbar,
+    befaehigtUndZumutbar := befaehigt }
 
 /-- Befund: Die Lesart des OGH ist enger als der Wortlaut: Wer nach der Rechtsprechung vertrauen darf, darf
     es auch nach dem Wortlaut allein. -/
@@ -243,32 +249,35 @@ theorem kind_ohne_vorkehrung_sorgfaltswidrig :
   decide
 
 /-- Befund (OGH RS0114575, RS0073181): Wer vertrauen darf und im erlaubten Risiko bleibt, ist nicht
-    sorgfaltswidrig; damit führt der Sachverhalt in `StGB.FahrlaessigeToetung` zu „Fahrlässigkeit fehlt“. -/
-theorem vertrauen_entlastet (v : Fahrverhalten) (b : Grundlagen.Wertung.Wertung)
+    sorgfaltswidrig; damit führt der Sachverhalt in `StGB.FahrlaessigeToetung` zu „Fahrlässigkeit fehlt“,
+    gleich wie die übrigen Wertungen (`vorhersehbar`, `zurechenbar`, `befaehigtUndZumutbar`) ausfallen. -/
+theorem vertrauen_entlastet (v : Fahrverhalten) (vo z b : Grundlagen.Wertung.Wertung)
     (h : vertrauen v.gegenueber v.erkennbar = true) (hr : v.ueberErlaubtesRisiko = false) :
-    sorgfaltswidrig v = false ∧ beurteile .ab2016 (zuSachverhalt v b) = .fahrlaessigkeitFehlt := by
+    sorgfaltswidrig v = false ∧ beurteile .ab2016 (zuSachverhalt v vo z b) = .fahrlaessigkeitFehlt := by
   have hs : sorgfaltswidrig v = false := by simp [sorgfaltswidrig, h, hr]
   refine ⟨hs, ?_⟩
-  have hs' : (zuSachverhalt v b).sorgfaltswidrig = false := hs
-  have hf : (zuSachverhalt v b).fahrlaessigFeststehend = false := by simp [Sachverhalt.fahrlaessigFeststehend, hs']
-  have hn : (zuSachverhalt v b).fahrlaessigNein = true := by simp [Sachverhalt.fahrlaessigNein, hs']
-  have h0 : (zuSachverhalt v b).tote ≠ 0 := by simp [zuSachverhalt]
-  simp [beurteile, h0, hf, hn]
+  have hfw : (zuSachverhalt v vo z b).fahrlaessigW = .nein := by
+    simp [zuSachverhalt, Sachverhalt.fahrlaessigW, hs, Grundlagen.Wertung.Wertung.ofBool,
+      Grundlagen.Wertung.Wertung.und]
+  have h0 : (zuSachverhalt v vo z b).tote ≠ 0 := by simp [zuSachverhalt]
+  simp [beurteile, h0, hfw]
 
 /-- Beispiele: Ein Lenker bleibt im erlaubten Risiko und sieht den Fußgänger nicht (kein Tod strafbar, § 80
     nicht erfüllt); derselbe Lenker bei rechtzeitig erkennbarem Fehlverhalten ohne Reaktion ist sorgfaltswidrig und
-    leicht fahrlässig (§ 80 Abs 1), wenn der Lenker befähigt und die Sorgfalt ihm zumutbar war (Wertung `ja`). Bleibt diese Wertung
-    `offen`, ist das Ergebnis im zweiten und dritten Fall `fahrlaessigkeitOffen`; im ersten und vierten Fall steht
-    `fahrlaessigkeitFehlt` schon fest (AP 177). -/
+    leicht fahrlässig (§ 80 Abs 1), wenn Vorhersehbarkeit, Zurechenbarkeit sowie Befähigung und Zumutbarkeit
+    mit `ja` angenommen sind. Bleibt eine dieser Wertungen `offen`, ist das Ergebnis im zweiten und dritten Fall
+    `fahrlaessigkeitOffen`; im ersten und vierten Fall steht `fahrlaessigkeitFehlt` schon bei dreimal `offen`
+    fest (AP 177). -/
 theorem beispiele_vertrauen :
-    beurteile .ab2016 (zuSachverhalt {} .ja) = .fahrlaessigkeitFehlt ∧
-    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .ja) = .norm .n80Abs1 ∧
-    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind } .ja) = .norm .n80Abs1 ∧
-    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind, vorkehrungen := true } .ja) = .fahrlaessigkeitFehlt ∧
-    beurteile .ab2016 (zuSachverhalt {} .offen) = .fahrlaessigkeitFehlt ∧
-    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .offen) = .fahrlaessigkeitOffen ∧
-    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind } .offen) = .fahrlaessigkeitOffen ∧
-    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind, vorkehrungen := true } .offen) = .fahrlaessigkeitFehlt := by
+    beurteile .ab2016 (zuSachverhalt {} .ja .ja .ja) = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .ja .ja .ja) = .norm .n80Abs1 ∧
+    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind } .ja .ja .ja) = .norm .n80Abs1 ∧
+    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind, vorkehrungen := true } .ja .ja .ja) = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 (zuSachverhalt {} .offen .offen .offen) = .fahrlaessigkeitFehlt ∧
+    beurteile .ab2016 (zuSachverhalt { erkennbar := true } .offen .offen .offen) = .fahrlaessigkeitOffen ∧
+    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind } .ja .ja .offen) = .fahrlaessigkeitOffen ∧
+    beurteile .ab2016 (zuSachverhalt { gegenueber := .kind, vorkehrungen := true } .offen .offen .offen)
+      = .fahrlaessigkeitFehlt := by
   decide
 
 /-! ## Alkohol: Rauschzustand, Verwaltungsstrafe, Entziehung -/
@@ -380,11 +389,18 @@ theorem rausch_nach_stvo_beispiele :
     rauschNachStVO {} (.atemluft 39) = .keiner := by
   decide
 
-/-- Befund: Mit 1,3 ‰ und vorhersehbar bevorstehender Autofahrt führt eine leicht fahrlässige Tötung zu § 81
-    Abs 2 (bis 3 Jahre); mit 0,7 ‰ bei sonst gleichen Umständen zu § 80 Abs 1 (bis 1 Jahr). -/
+/-- Befund: Mit 1,3 ‰ und vorhersehbar bevorstehender Autofahrt (`taetigkeitVorhersehbar := ja`) führt eine
+    leicht fahrlässige Tötung (angenommen als Wertungen `ja`: `sorgfaltswidrig`, `vorhersehbar`,
+    `zurechenbar`, `befaehigtUndZumutbar`) zu § 81 Abs 2 (bis 3 Jahre); bleibt `taetigkeitVorhersehbar`
+    offen, ergibt sich `rauschQualifikationOffen .n80Abs1`. Mit 0,7 ‰ bei sonst gleichen Umständen gilt
+    § 80 Abs 1 (bis 1 Jahr). -/
 theorem alkohol_hebt_strafrahmen :
-    let sv (m : Messung) : Sachverhalt := { rausch := rauschNachStVO {} m, befaehigtUndZumutbar := .ja }
+    let sv (m : Messung) : Sachverhalt :=
+      { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
+        rausch := rauschNachStVO {} m, taetigkeitVorhersehbar := .ja }
     beurteile .ab2016 (sv (.blut 130)) = .norm .n81Abs2 ∧
+    beurteile .ab2016 { sv (.blut 130) with taetigkeitVorhersehbar := .offen }
+      = .rauschQualifikationOffen .n80Abs1 ∧
     beurteile .ab2016 (sv (.blut 70)) = .norm .n80Abs1 := by
   decide
 
