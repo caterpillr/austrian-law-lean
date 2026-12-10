@@ -80,6 +80,16 @@ abschreibt („1 vH pro Jahr“), sagt der Wortlaut nicht. Zur geltenden Fassung
 gefunden; der OGH hat in 5 Ob 323/00m zur alten Fassung (2 vH pro Jahr) in Monaten gezählt (Analogie, siehe
 „Rechtsprechung“). Die Alternative ist als `abschreibungNachMonaten` modelliert und liefert bei 17 Jahren und
 11 Monaten mehr Abschreibung (`monate_ge_jahre`); `abschreibung` bleibt die Lesart nach vollendeten Jahren.
+Issue #65, teilweise (Stand 9. 12. 2026): Die Normgeschichte
+(`ris.py WGG § 17 --datum`) zeigt „pro Jahr“ in allen Fassungen: bis 30. 6. 2000 „2 v. H. pro Jahr“ mit Aufwertung, ab
+1. 7. 2000 (BGBl I 36/2000) „1 vH pro Jahr“ ohne Aufwertung; eine Umstellung zwischen Jahren und Monaten gab es nicht. Die
+Übergangsbestimmung § 39 Abs 27 WGG (NOR40268886) sagt für Baulichkeiten, die vor dem 1. Juli 2000 bezogen wurden: bis
+31. Dezember 2000 Rückzahlung „im Ausmaß gemäß § 17 Abs. 4 in der bis 30. Juni 2000 geltenden Fassung“, „ab dem 1. Jänner 2001
+vermindert um eine Abschreibung von 1 vH pro Jahr“ (nicht modelliert). Eine OGH-Entscheidung zur Zählung von Teiljahren in der
+geltenden Fassung wurde nicht gefunden. Abgefragt: Justiz, Suchworte „Finanzierungsbeitrag“ (12 Rechtssätze, keiner zur
+Zählweise), „Abschreibung“ mit Norm WGG § 17, „Benützungsbewilligung Abschreibung“, „Finanzierungsbeitrag Monate
+Abschreibung“; Bvwg „Finanzierungsbeitrag Abschreibung“ (ein Treffer, nicht gelesen). Beide Rechnungen am Beispiel 14 000 Euro,
+17 Jahre 11 Monate stehen unten (Jahre: 2380 Euro, Monate: 2508,33 Euro Abschreibung).
 (2) Cent; Abschreibung abgerundet, die Rückzahlung also zugunsten der Bauvereinigung höchstens einen Cent
 zu niedrig. (3) Der Beitrag gilt als gleichbleibend (keine Aufwertung; die Wertsicherung nach § 17
 Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden Wortlauts).
@@ -91,6 +101,10 @@ Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden 
   Satz 1, Preisbasis wird nur als Alter geprüft), die Umfinanzierung (§§ 17a bis 17c: nur der Anspruch
   auf Rückzahlung nach 8 Wochen ist als `umfinanzierungFaellig` modelliert), Auswirkung der Insolvenz
   (RS0134344), mehrere Mieter und Erben, die Rückzahlung bei Eintritt (§ 14 MRG, RS0116682, RS0116683).
+* Die Übergangsregel § 39 Abs 27 WGG für vor dem 1. Juli 2000 bezogene Baulichkeiten (Altbetrag mit 2 vH und Aufwertung bis
+  31. 12. 2000, danach 1 vH; dazu LG Wr. Neustadt 18 R 132/15p, Rechtssatz RWN0000020, 19. 4. 2016, ECLI:AT:LG00239:2016:RWN0000020:
+  zum 31. 12. 2000 ist eine „Bilanz“ zu erstellen, der Betrag „wird in Folge einer 1%-igen Abwertung unterzogen“; Landesgericht, nicht
+  bindend). `abschreibung` gilt nur für die reine 1-vH-Rechnung, also für Fälle ohne diese Übergangsregel.
 * Tage: Fristen als ganze Tage seit Räumung, ohne Samstag, Sonntag, Feiertag (§ 903 ABGB).
 
 Keine Rechtsauskunft. Siehe README.
@@ -222,6 +236,12 @@ theorem rueckzahlung_beispiele :
 /-- 14 000 Euro, Benützungsbewilligung Jänner 2009, Auszug Dezember 2026 (17 Jahre 11 Monate, also 215
     Monate): nach vollendeten Jahren 17 vH (2380 Euro), anteilig nach Monaten 2508,33 Euro (abgerundet). -/
 example : abschreibung 1400000 17 = 238000 ∧ abschreibungNachMonaten 1400000 215 = 250833 := by decide
+
+/-- Issue #65, beide Rechnungen im Vergleich (14 000 Euro, 17 Jahre 11 Monate): nach Jahren 17 vH, anteilig nach Monaten
+    215/1200 des Beitrags, also mehr Abschreibung und weniger Rückzahlung; bei genau 18 Jahren (216 Monaten) sind beide gleich
+    (18 vH = 252 000 Cent). -/
+example : rueckzahlung 1400000 17 = 1162000 ∧ 1400000 - abschreibungNachMonaten 1400000 215 = 1149167 ∧
+    abschreibung 1400000 18 = 252000 ∧ abschreibungNachMonaten 1400000 216 = 252000 := by decide
 
 /-- Beide Ausgänge des Anspruchs: Bewilligung 2009 (Betrag), Bewilligung 1954 (Regel gilt nicht). -/
 example : anspruch 2009 1400000 17 = .betrag 1162000 ∧ anspruch 1954 1400000 70 = .geltenNicht ∧
