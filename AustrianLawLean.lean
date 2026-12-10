@@ -38,6 +38,11 @@ import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StVO.Unfall
 import AustrianLawLean.StVO.Fahrordnung
 import AustrianLawLean.StVO.Ueberholen
+import AustrianLawLean.StVO.HaltenParken
+import AustrianLawLean.StVO.Kurzparkzone
+import AustrianLawLean.StVO.Schutzweg
+import AustrianLawLean.StVO.Ueberholvorgang
+import AustrianLawLean.StVO.Strafen
 import AustrianLawLean.StGB.Imstichlassen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.TJG.Querschnitt
@@ -659,6 +664,8 @@ import AustrianLawLean.BStMG.Mautschuldner
 import AustrianLawLean.Faelle.Mietwagenurlaub
 import AustrianLawLean.Faelle.Unfallflucht
 import AustrianLawLean.Fragen.Unfall
+import AustrianLawLean.Fragen.Parken
+import AustrianLawLean.Faelle.ParkenSchutzweg
 import AustrianLawLean.Fragen.Fahrregeln
 import AustrianLawLean.Fragen.KennzeichenMiete
 import AustrianLawLean.KFG.Kennzeichen

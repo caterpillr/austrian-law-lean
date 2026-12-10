@@ -2514,13 +2514,16 @@
       "dateien": [
         "AustrianLawLean/Faelle/Einzelkundgebung.lean",
         "AustrianLawLean/Faelle/Lenkerauskunft.lean",
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/Strafen.lean",
         "AustrianLawLean/StVO/Verkehrsfremd.lean"
       ]
     },
@@ -45769,8 +45772,9 @@
       "nummer": "4",
       "dokumentnummer": "NOR40214078",
       "dateien": [
-        "AustrianLawLean/StVO/Unfall.lean",
-        "AustrianLawLean/Faelle/Unfallflucht.lean"
+        "AustrianLawLean/Faelle/Unfallflucht.lean",
+        "AustrianLawLean/StVO/Strafen.lean",
+        "AustrianLawLean/StVO/Unfall.lean"
       ]
     },
     {
@@ -45832,7 +45836,153 @@
       "nummer": "18",
       "dokumentnummer": "NOR12155399",
       "dateien": [
+        "AustrianLawLean/StVO/Strafen.lean",
         "AustrianLawLean/StVO/Ueberholen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40276985",
+      "dateien": [
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/Ueberholvorgang.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40245667",
+      "dateien": [
+        "AustrianLawLean/StVO/HaltenParken.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40128456",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Schutzweg.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40276986",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholvorgang.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12155402",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholvorgang.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40245674",
+      "dateien": [
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40261448",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40276969",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "StVO 1960",
+      "gesetzesnummer": "10011336",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12146627",
+      "dateien": [
+        "AustrianLawLean/StVO/Schutzweg.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097866",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40097867",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40097868",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
+      ]
+    },
+    {
+      "kurz": "KPZÜV",
+      "gesetzesnummer": "10012343",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12154703",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean"
       ]
     },
     {
@@ -49740,8 +49890,9 @@
       "norm": "StVO 1960 §99",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/StVO/Verkehrsfremd.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
+        "AustrianLawLean/StVO/Strafen.lean",
+        "AustrianLawLean/StVO/Verkehrsfremd.lean"
       ]
     },
     {
@@ -55313,6 +55464,104 @@
       ]
     },
     {
+      "gesichtet": [],
+      "norm": "StVO 1960 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Schutzweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Schutzweg.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §15",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholvorgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StVO/Ueberholvorgang.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §24",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StVO 1960 §25",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/ParkenSchutzweg.lean",
+        "AustrianLawLean/Fragen/Parken.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean",
+        "AustrianLawLean/StVO/Strafen.lean"
+      ]
+    },
+    {
       "gesichtet": [
         "JJR_19760318_OGH0002_0100OS00023_7600000_009@2026-12-10",
         "JJR_19760318_OGH0002_0100OS00023_7600000_011@2026-12-10",
@@ -55738,7 +55987,12 @@
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Fahrordnung.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
+        "AustrianLawLean/StVO/HaltenParken.lean",
+        "AustrianLawLean/StVO/Kurzparkzone.lean",
+        "AustrianLawLean/StVO/Schutzweg.lean",
+        "AustrianLawLean/StVO/Strafen.lean",
         "AustrianLawLean/StVO/Ueberholen.lean",
+        "AustrianLawLean/StVO/Ueberholvorgang.lean",
         "AustrianLawLean/StVO/Unfall.lean",
         "AustrianLawLean/StVO/Verkehrsfremd.lean",
         "AustrianLawLean/StVO/Vorrang.lean"
@@ -55746,7 +56000,7 @@
       "bestimmungen": {
         "§ 0": "offen",
         "§ 1": "offen",
-        "§ 2": "offen",
+        "§ 2": "modelliert: Teil (Abs 1 Z 26 bis 28 Anhalten, Halten, Parken; Z 29 Überholen als Auszug); übrige Begriffe offen",
         "§ 3": "modelliert: Abs 1 und 2 (Vertrauensgrundsatz, zitiert)",
         "§ 4": "modelliert: Abs 1 bis 6 (Pflichten nach Verkehrsunfall); Strafen nach § 99 in Lauf 2",
         "§ 5": "modelliert: Alkohol (Abs 1); Abs 2 bis 12 (Untersuchungen) nicht",
@@ -55754,26 +56008,26 @@
         "§ 5b": "offen",
         "§ 6": "offen",
         "§ 7": "modelliert: Abs 1 bis 6 (allgemeine Fahrordnung)",
-        "§ 8": "offen",
+        "§ 8": "modelliert: Teil (Abs 4 Gehsteig, nur als Verweis in `StVO.HaltenParken`); übrige Absätze offen",
         "§ 8a": "offen",
         "§ 8b": "offen",
-        "§ 9": "offen",
+        "§ 9": "modelliert: Abs 2 (Schutzweg, Radfahrerüberfahrt); übrige Absätze (Bodenmarkierungen) nicht modelliert",
         "§ 10": "offen",
         "§ 11": "modelliert: Abs 1 bis 5 Satz 1 (Abs 5 Satz 2 nicht)",
         "§ 12": "modelliert: Abs 1 bis 5 (Einordnen)",
         "§ 13": "offen",
         "§ 14": "offen",
-        "§ 15": "offen",
+        "§ 15": "modelliert: Abs 1 bis 5 (Überholen: Seite, Anzeige, Seitenabstand, Geschwindigkeit des Überholten)",
         "§ 16": "modelliert: Abs 1 bis 3 (Überholverbote)",
         "§ 17": "modelliert: Abs 1 bis 4 (Vorbeifahren; Abs 2a Satz 2 nicht)",
         "§ 18": "modelliert: Abs 1 bis 4 (Hintereinanderfahren)",
         "§ 19": "modelliert: Vorrang",
         "§ 20": "modelliert: Geschwindigkeit (Abs 1 bis 2, Ortsgebiet und Freiland)",
         "§ 21": "offen",
-        "§ 22": "offen",
-        "§ 23": "offen",
-        "§ 24": "offen",
-        "§ 25": "offen",
+        "§ 22": "modelliert: Teil (Abs 1 Satz 1: Warnzeichen beim Überholen nur, wenn es die Verkehrssicherheit erfordert, als Eingabe in `StVO.Ueberholvorgang`); übrige Absätze offen",
+        "§ 23": "modelliert: Abs 1 bis 3 (Aufstellen, Einfahrt); nicht: Abs 2 Satz 2 und 3, Abs 2a, 3a bis 6",
+        "§ 24": "modelliert: Abs 1 bis 3 und 5 Satz 1 und 2 (Verbote als Eingaben, Abstände, Einfahrt, Fahrstreifen, Gehsteig, Arzt im Dienst); nicht: Abs 2a, 3 lit f und i, 5a bis 5c, 6 bis 8",
+        "§ 25": "modelliert: Abs 1 bis 3 (Kurzparkzone, Kurzparknachweis, Parkscheibe); Abs 4 und 5 nicht modelliert",
         "§ 26": "offen",
         "§ 26a": "offen",
         "§ 27": "offen",
@@ -55876,7 +56130,7 @@
         "§ 98f": "offen",
         "§ 98g": "offen",
         "§ 98h": "offen",
-        "§ 99": "modelliert: Abs 1 bis 1b, 2d bis 2f, 3, 4 lit c, 6 lit c (Teil; übrige Absätze in AP 178 Lauf 2)",
+        "§ 99": "modelliert: Abs 1 bis 1b, 2 lit a, c, d, 2c Z 1 bis 4, 2d bis 2f, 3 lit a, b, d, 4 lit c, 6 lit a bis d (Teil; nicht: Abs 2 lit e und f, 2a, 2b, 2c Z 5 bis 10, 2g, 3 lit c, e bis k, 4 ausser lit c, 4a, 5, 6 lit e, 7)",
         "§ 99a": "offen",
         "§ 99b": "offen",
         "§ 99c": "offen",
