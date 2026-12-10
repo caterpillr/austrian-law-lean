@@ -42,6 +42,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer, die ersten zehn gelesen) `"LDG 1984 §57"` (5 Treffer, alle gelesen: Sonderurlaub ist eine Ermessensentscheidung, die Einstiegsvoraussetzung „wichtiger Grund“ ist striktrechtlich auszulegen, VwGH 2005/12/0239; ohne Zahlen, deshalb Parameter `zwingendeErfordernisse`) und `"LDG 1984 §59"` (0 Treffer).
+
+**Issue #275 (zwölftes Lebensjahr, Abs 4 Z 2), teilweise:** Abgefragt (Issue #275, Stand 10. 12. 2026): `"UrlG §16"` (Justiz, 7 Treffer, keine zum Alter des Kindes), `"BDG 1979 §76"` (VwGH, 5 Treffer, keine zum Alter), `"VBG §29f"` (VwGH, 0 Treffer); Phrasensuche
+(Applikationen Justiz, Vwgh und Vfgh) nach „Lebensjahr überschritten“, „Lebensjahres überschritten“ und „zwölfte Lebensjahr noch nicht überschritten“ (Letzteres 0 Treffer); von den Treffern zum Wort „überschritten“ gelesen: OGH RS0114590, RS0110347, RS0124265, RS0086348, RS0117100,
+VwGH Ra 2020/14/0006, 2008/18/0624, 2005/08/0195, 2002/05/0349; keine zu Pflegefreistellung oder zum Zeitpunkt, an dem das zwölfte Lebensjahr „überschritten“ ist. Der Wortlaut von § 76 Abs 4 Z 2 BDG 1979 und § 16 Abs 2 UrlG ist gleich (NOR40249591 für LDG).
+* **Materialien (Parallelnorm UrlG, Analogie, keine Rechtsprechung):** Die Regierungsvorlage zum Arbeits- und Sozialrechts-Änderungsgesetz (735 der Beilagen zu den Stenographischen Protokollen des Nationalrates, XVIII. GP, S. 49 des gescannten Originals,
+  https://www.parlament.gv.at/dokument/XVIII/I/735/imfname_261861.pdf) gab § 16 Abs 2 UrlG den Wortlaut „welches das zwölfte Lebensjahr noch nicht überschritten hat“ (Artikel XIII). Die Erläuterungen zu Artikel XIII und XIV umschreiben ihn mit „wegen Pflege eines Kindes unter zwölf Jahren“
+  (Abs 2) und „der Pflege eines erkrankten Kindes unter zwölf Jahren“ (Abs 3). „Unter zwölf Jahren“ spricht für Lesart A (bis zum zwölften Geburtstag); eine Entscheidung ist das nicht, denn Materialien binden nicht und gelten dem UrlG, nicht dem LDG.
+* **Wortgebrauch (Analogie):** OGH RS0114590 (Rechtssatz zu § 205 StGB) setzt „das 14. Lebensjahr überschritten“ dem Gegenteil von „Unmündigen“ gleich; § 74 Abs 1 Z 1 StGB: „unmündig: wer das vierzehnte Lebensjahr noch nicht vollendet hat“. Das ist Sprachgebrauch in einem anderen Gesetz, keine Auslegung von § 59 LDG.
+* Im selben Paragraphen verwendet Abs 1 Z 3 „das zehnte Lebensjahr noch nicht vollendet hat“ (`begleitung_grenze`: am Geburtstag nicht mehr), Abs 4 Z 2 „noch nicht überschritten“; ob der Gesetzgeber damit einen Unterschied meint, sagt keine Quelle.
 * **VwGH 2008/12/0171 (ECLI:AT:VWGH:2009:2008120171.X01, Stammrechtssatz):** „Eine Ermessensentscheidung gemäß § 58 Abs. 1 LDG 1984 besteht in einer Abwägung der für bzw. gegen die Gewährung des Karenzurlaubes
   sprechenden dienstlichen bzw. privaten Interessen. Dabei sind im Bescheid die für bzw. gegen die Gewährung des Karenzurlaubes sprechenden Interessen darzustellen und sodann gegeneinander abzuwägen, wobei in Ansehung
   der Gewichtung dieser Interessen ein Ermessensspielraum der Behörde besteht“. Das Modell nimmt deshalb die Gewährung des Karenzurlaubs nach Abs 1 nicht als Ergebnis, sondern prüft nur die zahlenmäßigen Grenzen (`LDG.Freistellung.karenzEnde`).
@@ -60,7 +69,7 @@ Abgefragt: `ris.py judikatur "LDG 1984 §58" --gericht Vwgh --text` (51 Treffer,
 * **Pflegefreistellung (`pflegefreistellung_hoechstausmass`, `berufsschule_wie_lehrverpflichtung`):** Bei Unterrichtsverpflichtung 792 Jahresstunden 22, bei 756 21, bei 720 20 Stunden je Schuljahr (ein Sechsunddreißigstel);
   an Berufsschulen 23, 24,25 und 22 Wochenstunden, das sind genau die Lehrverpflichtungen nach `LDG.Berufsschule.lehrverpflichtung`.
 * **Zweites Kontingent (`kind_zwoelf_lesarten`):** Das Kind darf das zwölfte Lebensjahr noch nicht überschritten haben, es sei denn, für das Kind wird erhöhte Familienbeihilfe bezogen; die beiden Lesarten von „überschritten“
-  unterscheiden sich um ein Jahr (Lesart A: bis Vollendung des zwölften Lebensjahres, Lesart B: bis Vollendung des dreizehnten). **Lesart, Issue-Kandidat.**
+  unterscheiden sich um ein Jahr (Lesart A: bis Vollendung des zwölften Lebensjahres, Lesart B: bis Vollendung des dreizehnten). **Lesart, Issue #275 (teilweise: Materialien zur Parallelnorm UrlG sprechen von „unter zwölf Jahren“, siehe Rechtsprechung).**
 
 **Annahmen und Lesarten:**
 * Sonderurlaub: Die Grenze (zwölf Wochen der regelmäßigen Dienstzeit) rechnet das Modell in Stunden (`dienstzeitWoche` mal zwölf); wie die regelmäßige Dienstzeit einer Landeslehrperson mit Jahresnorm zu einer Wochenzahl wird, regelt der Text nicht.
@@ -294,6 +303,14 @@ theorem kind_zwoelf_lesarten :
     zweitesKontingent .bisVollendung12 ⟨2014, 3, 1⟩ ⟨2026, 3, 1⟩ false = false ∧ zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2026, 3, 1⟩ false = true ∧
     zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2027, 2, 28⟩ false = true ∧ zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2027, 3, 1⟩ false = false ∧
     zweitesKontingent .bisVollendung12 ⟨2014, 3, 1⟩ ⟨2030, 1, 1⟩ true = true := by
+  decide
+
+/-- Beispiel aus Issue #275: Am dreizehnten Geburtstag (1. 3. 2027) erfüllt das Kind keine der beiden Lesarten (ohne erhöhte Familienbeihilfe); am Tag davor nur Lesart B, am zwölften Geburtstag nur Lesart B.
+    So unterscheiden sich die Lesarten genau in dem Jahr zwischen zwölftem und dreizehntem Geburtstag. -/
+theorem kind_zwoelf_dreizehn_geburtstag :
+    zweitesKontingent .bisVollendung12 ⟨2014, 3, 1⟩ ⟨2027, 3, 1⟩ false = false ∧ zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2027, 3, 1⟩ false = false ∧
+    zweitesKontingent .bisVollendung12 ⟨2014, 3, 1⟩ ⟨2027, 2, 28⟩ false = false ∧ zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2027, 2, 28⟩ false = true ∧
+    zweitesKontingent .bisVollendung12 ⟨2014, 3, 1⟩ ⟨2026, 3, 1⟩ false = false ∧ zweitesKontingent .bisVollendung13 ⟨2014, 3, 1⟩ ⟨2026, 3, 1⟩ false = true := by
   decide
 
 /-- Abs 1 Z 3: Das Kind darf das zehnte Lebensjahr noch nicht vollendet haben (Begleitung bei stationärem Aufenthalt); nach der Konvention des Repositories am Geburtstag schon vollendet. -/
