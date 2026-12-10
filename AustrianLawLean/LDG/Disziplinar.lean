@@ -46,6 +46,9 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
   Verfolgungsverjährung gegenüber den einer Dienstpflichtverletzung beschuldigten Beamten zu verhindern“. Die Rechtssätze beziehen sich auf die Fassung bis 31. 12. 2024 (Abs 1 Z 1 alt: Disziplinarverfügung erlassen **oder Disziplinarverfahren eingeleitet** innerhalb von sechs Monaten). In der neuen Fassung steht
   die Einleitung in Z 2 (ein Jahr), Z 1 nennt Disziplinarverfügung und Anzeige; das Merkmal „gegen sie“ steht im Einleitungssatz aller drei Ziffern. Dass der Rechtssatz für die Einleitung nach Z 2 neu gilt, ist eine
   Übertragung auf die geänderte Fassung (Lesart); das Modell übernimmt die Rechnung des BDG, in dem § 94 Abs 1 gleich gebaut ist.
+* **Issue #267, teilweise (Analogie, Parallelnormen; Stand 10. 12. 2026):** **VwGH 2009/09/0132, 29. 4. 2011** (Entscheidungstext JWT_2009090132_20110429X00; Rechtssatz JWR_2009090132_20110429X01, BDG 1979): „Daher kann es auch keinem Zweifel unterliegen, dass die Anwendung von ungünstigeren Strafzumessungsregeln in einem Fall unzulässig ist, wenn diese zum Zeitpunkt der Tat noch nicht gegolten haben“;
+  im Entscheidungstext: „Auch ist auf die zum Zeitpunkt der Tatbegehung geltende Rechtslage abzustellen“. **VwGH 99/09/0028, 21. 6. 2000** (JWR_1999090028_20000621X04, Wiener Dienstordnung 1994): „Ändert sich zwischen der Tat und der Verfolgung die Rechtslage, so gilt im Falle der Strafbarkeit nach beiden Rechtslagen das Günstigkeitsprinzip, das heißt, dass jene Normen zur Anwendung gelangen, die in ihrer Gesamtschau für den Beschuldigten günstiger sind.“
+  Beide betreffen nicht das LDG und nicht die Geldbuße; die Übertragung auf § 70 Abs 1 LDG ist Analogie. Abgefragt (VwGH, Volltext): „Günstigkeitsprinzip“ (36 Treffer, kein LDG), Norm BDG 1979 §92 mit „Günstigkeitsprinzip“ (0), „Tatzeit“ (2), Norm LDG 1984 §70 mit „Rechtslage“ (6); nichts zu § 70 Abs 1 LDG selbst. BDG § 92 Abs 1 in der Fassung 2019 (Geldbuße bis ein Monatsbezug): § 284 Abs 103 BDG regelt nur das Inkrafttreten.
 * **VwGH Ra 2020/09/0051 (ECLI:AT:VWGH:2020:RA2020090051.L03):** „Während nach § 32 Abs. 1 StGB Grundlage für die Bemessung der Strafe die Schuld des Täters ist, ist nach § 71 Abs. 1 LDG 1984 das Maß für die Höhe der
   (Disziplinar-)Strafe die Schwere der Dienstpflichtverletzung.“ Die Strafbemessung ist Wertung und nicht modelliert; das Modul prüft nur den Rahmen (`LDG.Disziplinar.geldleistung`).
 * **VwGH Ra 2022/09/0043 (ECLI:AT:VWGH:2022:RA2022090043.L06):** „Auf eine allfällig bereits mögliche Ruhestandsversetzung des Beamten ist im Disziplinarverfahren nicht Rücksicht zu nehmen“. Ruhestand siehe `LDG.Ruhestand`.
@@ -63,7 +66,9 @@ Abgefragt: `ris.py judikatur "LDG 1984 §72" --gericht Vwgh --text` (27 Treffer,
 **Annahmen und Lesarten:**
 * **Welcher Strafrahmen für Taten vor 2025?** § 123 Abs 99 ordnet die alte Fassung nur für § 70 **Abs 2**, § 72 und § 86 Abs 2 an. Für § 70 **Abs 1** gibt es keine Übergangsregel. Das Modell nimmt deshalb den **Zeitpunkt der
   Strafentscheidung** (ab 1. 1. 2025 neue Fassung, davor alte). Ob für Taten vor 2025 die mildere Fassung gilt (etwa Art 7 EMRK), sagt der Text nicht; die neue Obergrenze der Geldbuße (ein ganzer statt ein halber Monatsbezug) ist
-  strenger. **Lesart, Issue-Kandidat.**
+  strenger. **Lesart, Issue #267, teilweise:** Die Materialien (Bericht des Budgetausschusses 2711 d.B. XXVII. GP, Zu Art. 5 Z 13, 14 und 24) sagen zum Übergang nichts; sie nennen als Zweck den Gleichklang mit § 92 BDG 1979 (BGBl. I Nr. 58/2019). Auch § 284 Abs 103 BDG setzt § 92 Abs 1 Z 2 und 3 in der Fassung BGBl. I Nr. 58/2019 nur in Kraft, ohne Übergangsregel.
+  Der VwGH stellt im Disziplinarrecht dagegen auf die **Tatzeit** ab und wendet bei Rechtsänderung die in der Gesamtschau günstigere Rechtslage an (siehe `## Rechtsprechung`, Analogie zum BDG und zur Wiener Dienstordnung). Das Modell (`geldleistung`, Tag der Entscheidung) folgt dem nicht; es ist deshalb für Taten bis 31. 12. 2024 mit Entscheidung ab 1. 1. 2025 nur eine Lesart. Ob die neue Geldbuße bis zu einem ganzen Monatsbezug gegenüber der Lücke der alten Fassung „günstiger“ ist, ist eine Wertung, die nicht modelliert ist.
+  Beispiel (`beispiel_issue_267`): Tat 10. 12. 2024, Entscheidung 15. 3. 2025, 0,8 Monatsbezüge: alte Fassung Lücke, neue Geldbuße; das Modell liefert Geldbuße.
 * Die Fassung für den Monatsbezug nach Abs 2 richtet sich nach dem Tag der Dienstpflichtverletzung (Abs 99 Satz 1: „begangen“), die für die Verjährung nach dem Tag der Kenntnis (Satz 2: „zur Kenntnis gelangen“). Das Modell folgt dem Wortlaut.
   Bei Dauer- oder Fortsetzungsdelikten („bis zum Ablauf des 31. Dezember 2024 begangen“) kann das zweifelhaft sein; nicht modelliert. **Lesart.**
 * Die Hemmung (Abs 2, 2a, 3) ist als Anzahl gehemmter Tage Angabe des Aufrufers (nicht überlappend), wie im BDG.
@@ -132,6 +137,13 @@ theorem strafrahmen_grenzen :
     geldleistungAlt 299999 300000 = .luecke ∧ geldleistungAlt 300000 300000 = .geldstrafe ∧
     geldleistungAlt 1500000 300000 = .geldstrafe ∧ geldleistungAlt 1500001 300000 = .ueberHoechstmass ∧
     geldleistung ⟨2024, 12, 31⟩ 200000 300000 = .luecke ∧ geldleistung ⟨2025, 1, 1⟩ 200000 300000 = .geldbusse := by
+  decide
+
+/-- Issue #267, Beispiel: Tat am 10. 12. 2024, Entscheidung am 15. 3. 2025, Strafe 0,8 Monatsbezüge (240 000 von 300 000 Cent). Alte Fassung: Lücke (weder Geldbuße noch Geldstrafe); neue Fassung: Geldbuße. Das Modell (Tag der Entscheidung) liefert die Geldbuße; bei Entscheidung am 31. 12. 2024 wäre es die Lücke. Gegenprobe: 0,5 Monatsbezüge sind in beiden Fassungen Geldbuße. -/
+theorem beispiel_issue_267 :
+    geldleistungAlt 240000 300000 = .luecke ∧ geldleistungNeu 240000 300000 = .geldbusse ∧
+    geldleistung ⟨2025, 3, 15⟩ 240000 300000 = .geldbusse ∧ geldleistung ⟨2024, 12, 31⟩ 240000 300000 = .luecke ∧
+    geldleistungAlt 150000 300000 = .geldbusse ∧ geldleistungNeu 150000 300000 = .geldbusse := by
   decide
 
 /-- Befund: Die Lücke gibt es nur in der alten Fassung: Bei einer Entscheidung ab 1. 1. 2025 ist nie ein Betrag in der Lücke; in der alten Fassung bei jedem Monatsbezug ab 3 Cent ein Betrag (ein halber plus 1 Cent). -/
