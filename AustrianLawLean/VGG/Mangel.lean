@@ -53,6 +53,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `python3 tools/ris.py judikatur "VGG §6" --gericht Justiz` und `"VGG §5"`: kein Treffer. Zu § 7 liegt keine
 Rechtsprechung vor. Zur Parallele im ABGB (§ 922 Abs 2, öffentliche Äußerungen) wurde nicht gesucht.
 
+Am 10. Dezember 2026 meldete der RIS-Abgleich zwei Rechtssätze des OGH unter „VGG §6“ (Abfrage `ris.py judikatur "VGG §6" --gericht
+Justiz`, 2 Treffer). Beide sind alte Rechtssätze zum ABGB (1980 und 1990), denen das RIS die Entscheidung 8Ob29/26m (2026) als jüngste zuordnet; der
+Entscheidungstext war am 10. Dezember 2026 im RIS nicht abrufbar, ob diese Entscheidung das VGG anwendet, ist daher nicht geprüft.
+Als Auslegung des VGG sind die Rechtssätze damit nicht belegt:
+* **OGH RS0018547** (ECLI:AT:OGH0002:1990:RS0018547, Normen laut RIS: ABGB § 922, VGG § 4, VGG § 6): „Eine Leistung ist nur dann
+  mangelhaft im Sinne des § 922 ABGB, wenn sie qualitativ oder quantitativ hinter dem Geschuldeten, das heißt dem Vertragsinhalt,
+  zurückbleibt.“ Lesart des Modells (nicht Inhalt des Rechtssatzes): Das passt zu § 6 Abs 1 VGG, der die objektiv erforderlichen
+  Eigenschaften „zusätzlich zu den vertraglich vereinbarten“ nennt (`Objektiv`, `befund`); der Rechtssatz ändert am Modell nichts.
+* **OGH RS0018070** (ECLI:AT:OGH0002:1980:RS0018070, Normen laut RIS: ABGB § 914, § 923, VGG § 6 Abs 1): „Die Zusage des Verkäufers, die
+  verkaufte Heizung funktioniere, umfaßt nach redlicher Verkehrsübung auch deren vorschriftsgemäßen Zustand, also neben der
+  technischen auch die rechtliche Mängelfreiheit, somit, daß die Anlage betriebssicher und kommissioniert ist.“ Das betrifft die
+  Auslegung einer Zusage, also die vertraglich vereinbarten Eigenschaften (§ 5 VGG), die das Modell nicht abbildet (siehe „Nicht
+  modelliert“); die objektiven Merkmale des § 6 bleiben Eingaben.
+
 ## Befunde
 
 * **Wer die Abweichung nicht ausdrücklich, gesondert und nach eigener Aufklärung akzeptiert, kann nicht

@@ -46,6 +46,34 @@ Abgefragt: `ris.py judikatur "BFA-VG §9" --gericht Vwgh --text` und `ris.py jud
 * **VwGH Ra 2023/17/0076 (ECLI:AT:VWGH:2026:RA2023170076.L02, Stammrechtssatz):** „Dem Umstand, dass der Aufenthaltsstatus des Fremden ein unsicherer war, kommt zwar Bedeutung zu, er hat aber nicht zur Konsequenz, dass der während unsicheren Aufenthaltes
   erlangten Integration überhaupt kein Gewicht beizumessen ist“. Die Abwägung nach Abs 2 bleibt im Modell ein Parameter (`Abwaegung.dringendGeboten`).
 
+Am 10. Dezember 2026 zusätzlich gesichtet (VwGH Ra 2023/22/0017 vom 17. 11. 2026, zu §§ 11 und 21 NAG, und Ra 2024/22/0067 vom
+4. 11. 2026; die Rechtssätze verweisen auf Stammrechtssätze). Sie betreffen die Abwägung nach Abs 1 und 2, die im Modell Parameter ist;
+am Modell ändert sich nichts:
+* **Aufenthaltsdauer** (ECLI:AT:VWGH:2026:RA2023220017.L05, zu Abs 2 Z 1): „Einer Aufenthaltsdauer von weniger als fünf Jahren kommt für sich
+  betrachtet noch keine maßgebliche Bedeutung für die durchzuführende Interessenabwägung zu“; auch kann „nicht gesagt werden“, dass
+  „bei Unterschreiten einer bestimmten Mindestdauer des Aufenthalts in Österreich jedenfalls von einem deutlichen Überwiegen der öffentlichen
+  Interessen an der Beendigung des Aufenthalts im Bundesgebiet gegenüber den gegenteiligen privaten Interessen auszugehen ist“. Die Fristen
+  des Modells (60 und 96 Monate, `sperre`) sind die gesetzlichen Sperren des Abs 5 und 6, keine Schwelle der Abwägung; `Sperre.keine`
+  sagt nur, dass Abs 5 und 6 nicht entgegenstehen, und das Modell schließt aus einer kürzeren Niederlassung nichts auf die Zulässigkeit.
+* **Unterbrechung** (ECLI:AT:VWGH:2026:RA2023220017.L06): „Bei einer mehrjährigen Unterbrechung des Inlandsaufenthalts ist nicht (mehr) von
+  einer vergleichbaren ‚Verdichtung‘ der persönlichen Interessen an einem Verbleib in Österreich auszugehen, wie bei einem durchgehenden
+  langjährigen Aufenthalt“. Abs 5 und 6 verlangen „ununterbrochen“; das Modell zählt nur die Monate ununterbrochener Niederlassung
+  (`Niedergelassen.monate`).
+* **Trennung der Ehepartner** (ECLI:AT:VWGH:2026:RA2023220017.L08): „Eine Trennung der Ehepartner ist nur dann gerechtfertigt, wenn dem
+  öffentlichen Interesse an der Vornahme einer aufenthaltsbeendenden Maßnahme ein sehr großes Gewicht beizumessen ist, wie etwa bei
+  Straffälligkeit des Fremden“ […] „oder bei einer von Anfang an beabsichtigten Umgehung der Regelungen über eine geordnete Zuwanderung
+  und den ‚Familiennachzug‘“. Wertung im Einzelfall (Parameter `Abwaegung.dringendGeboten`).
+* **Zurückliegende Verurteilungen** (ECLI:AT:VWGH:2026:RA2023220017.L09, zu Abs 2 Z 6 und 7): „Unabhängig von einer allfälligen Tilgung ist die
+  Berücksichtigung auch länger zurückliegender Verurteilungen bzw. des zugrunde liegenden strafbaren Verhaltens bei der Beurteilung der
+  Gesamtpersönlichkeit des Fremden nicht zu beanstanden, da gemäß § 9 Abs. 2 Z 6 BFA-VG die Frage der strafgerichtlichen Unbescholtenheit
+  für die Beurteilung des Privat- und Familienlebens heranzuziehen ist, ohne dass das Gesetz insofern für das zeitliche Zurückliegen
+  (allfälliger Verurteilungen bzw. des zugrunde liegenden strafbaren Verhaltens) eine Grenze setzt“. Die Tilgung wirkt also unterschiedlich:
+  In Abs 6 Satz 2 ordnet das Gesetz § 73 StGB an (Parameter `Niedergelassen.voraussetzungenAbs53Abs3`, siehe „Nicht modelliert“); in der
+  Abwägung nach Abs 2 Z 6 ist sie nach diesem Rechtssatz keine Grenze. Das Modell rechnet die Abwägung nicht und ändert sich nicht.
+* **Gefährdungsprognose** (Ra 2024/22/0067, ECLI:AT:VWGH:2026:RA2024220067.L01, im RIS auch unter § 9 BFA-VG): „Die damit erforderliche, auf
+  den konkreten Fall abstellende individuelle Prognosebeurteilung ist jeweils anhand der Umstände des Einzelfalles vorzunehmen“; siehe
+  `FPG.Rueckkehr` und `NAG.Voraussetzungen`.
+
 ## Modellannahmen (Lesart)
 
 * **Die Abwägung nach Abs 1 und 2 ist Parameter.** Die neun Kriterien des Abs 2 sind „insbesondere“ zu berücksichtigen und führen zu einer Gesamtabwägung im Einzelfall; das Modell rechnet sie nicht aus. `Abwaegung.dringendGeboten` ist das Ergebnis dieser Abwägung. `abwaegungAusEMRK` bildet es
@@ -66,6 +94,7 @@ Abgefragt: `ris.py judikatur "BFA-VG §9" --gericht Vwgh --text` und `ris.py jud
 
 * Die Kriterien des Abs 2 im Einzelnen und ihre Gewichtung, Abs 4 (aufgehoben), die Frage, ob eine Maßnahme „aufenthaltsbeendend“ ist, die Durchführung der Abwägung im Verfahren (Begründung, Verhandlung) und das Zusammenspiel mit den Schranken anderer Gesetze (etwa § 52 Abs 4 FPG und § 11 NAG im Einzelnen).
 * Die Tilgung nach § 73 StGB (Abs 6 Satz 2): Der Parameter `voraussetzungenAbs53Abs3` setzt voraus, dass der Aufrufer sie schon berücksichtigt hat.
+  Für die Abwägung nach Abs 2 Z 6 gilt das nicht: dort ist eine Tilgung nach VwGH Ra 2023/22/0017 (siehe Rechtsprechung) keine Grenze.
 
 Keine Rechtsauskunft. Siehe README.
 -/

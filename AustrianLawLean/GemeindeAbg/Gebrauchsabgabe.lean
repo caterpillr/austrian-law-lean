@@ -46,6 +46,11 @@ Zitate (Wortlaut RIS):
   Rechtssatz zum Abgabenjahr: Die Jahresabgabe ist „für jedes begonnene Abgabenjahr zu entrichten; Abgabenjahr ist das Kalenderjahr“ (§ 11 Abs 3).
 * VwGH 19. 3. 2026, Ro 2025/05/0012 (Tarif D Post 2): Rechtssatz: „Schanigärten fallen unter die in Tarif D Post 2 GAG genannten ‚Vorgärten‘“; nach einem weiteren Rechtssatz ist eine Gebrauchserlaubnis nicht schon deshalb zu versagen, weil sich der beantragte Schanigarten seitlich über die Front des Lokals hinaus erstreckt. Das Modell bildet das Ausmaß als Eingabe (`menge`).
 * VfGH 5. 6. 2025, G51/2024 (Wr. Gebrauchsabgabegesetz 1966 § 2 Abs 6a, § 6a): Ablehnung eines Parteiantrags (Haftungsausschluss der Stadt Wien bei Sondernutzung); keine Abgabenhöhe, nicht modelliert.
+* VfGH 22. 9. 2026, V62/2026 ua (ECLI:AT:VFGH:2026:V62.2026; Wr. Gebrauchsabgabegesetz 1966 §§ 1, 1b, 2, 16, Zonierungsverordnung für Wien –
+  Innere Stadt II): Zurückweisung von Individualanträgen auf Aufhebung von Teilen der Verordnung. Der Rechtssatz sagt: „Den antragstellenden
+  Gesellschaften steht es offen, einen Antrag gemäß §2 Abs1 GAG auf Erteilung einer Gebrauchserlaubnis nach Tarif D Post 5 GAG zu stellen.“
+  Er betrifft die Zulässigkeit des Individualantrags (zumutbarer Weg über Bescheid und Verwaltungsgericht), nicht Abgabe oder Erlaubnis in
+  der Sache; das Modell bildet weder das Erlaubnisverfahren noch Rechtsschutz ab, es ändert sich nichts.
 * **Linz, Rechtsnatur der Sondernutzungsentgelte (Tarifordnung für die Sondernutzung, Fassung 2025):** Eine Entscheidung des VfGH, des VwGH oder der Gerichte zur Frage, ob die Entgelte der Tarifordnung Abgaben oder privatrechtliche Entgelte sind, wurde im RIS **nicht gefunden** (Suchworte „Sondernutzung“, „Gebrauchsabgabenordnung“, „Tarifordnung“ in Vfgh, Vwgh, Lvwg und Justiz). Die Tarifordnung spricht von „Entgelten“, und nach ihrem Punkt XXV gilt sie nicht, wenn für denselben Gebrauch eine Gebrauchsabgabe nach der Gebrauchsabgabenordnung zu entrichten ist. Die Rechtsnatur ist **nicht geklärt**; das Modell enthält nur die Beträge (`linzSchanigarten`) und nennt sie Entgelt.
 * Eine gefestigte Rechtsprechung mit Zahlen liegt nicht vor. **Kein Praxisfall** (genannt in der Paketdatei unter `offen`).
 

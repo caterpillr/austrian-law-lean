@@ -34,6 +34,24 @@ Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py 
 * **VwGH Ra 2025/17/0070 (ECLI:AT:VWGH:2026:RA2025170070.L01, Stammrechtssatz):** „Die Rechtmäßigkeit ihres Aufenthalts (vgl. auch § 31 Abs. 1 Z 4 FrPolG 2005) bewirkte aber - über die Fälle des § 60 Abs. 3 FrPolG 2005 hinaus - die Gegenstandslosigkeit der bekämpften Rückkehrentscheidung sowie der damit im
   Zusammenhang stehenden Aussprüche.“ Der Rechtssatz betrifft die Rechtslage vor dem 12. Juni 2026 (Zulassung zum Asylverfahren nach § 13 AsylG 2005, den es im geltenden AsylG nicht mehr gibt); das Modell übernimmt ihn nicht (siehe Spannungen).
 * **VwGH Ra 2026/20/0426 (ECLI:AT:VWGH:2026:RA2026200426.L01):** Zur Interessenabwägung siehe `BFAVG.Privatleben`: „[…] hat eine Rückkehrentscheidung zu unterbleiben; zugleich ist in einem solchen Fall auszusprechen, ob die Erlassung einer Rückkehrentscheidung nur vorübergehend oder auf Dauer unzulässig ist.“
+* **VwGH Ra 2024/22/0050** (16. 11. 2026, ECLI:AT:VWGH:2026:RA2024220050.L02, Stammrechtssatz, zu Abs 5): „Die Tatbestände des § 53
+  Abs. 3 FPG, die per se nur das Vorliegen eines geringeren Gefährdungsmaßstabs (‚schwerwiegende Gefahr für die öffentliche Ordnung
+  und Sicherheit‘) annehmen lassen, können auch eine Gefährdung im Sinn des § 52 Abs. 5 FPG indizieren. Es ist aber in jedem Einzelfall
+  zu prüfen, ob tatsächlich eine ‚gegenwärtige, hinreichend schwere Gefahr für die öffentliche Ordnung oder Sicherheit‘ vorliegt“.
+  Im selben Rechtssatz: „Es ist nicht auf die bloße Tatsache einer Verurteilung oder Bestrafung des Fremden, sondern auf die Art und
+  Schwere der zugrunde liegenden Straftaten und das sich daraus ergebende Persönlichkeitsbild abzustellen“. Das Modell folgt dem: Die
+  Gefahr des Abs 5 ist als Ganzes der Wahrheitswert `daueraufenthaltGefahr`, er ist keine Folgerung aus den Ziffern des § 53 Abs 3
+  (`FPG.Einreiseverbot` behandelt die Ziffern ebenso als Indizien).
+* **VwGH Ra 2024/22/0050** (ECLI:AT:VWGH:2026:RA2024220050.L03, Stammrechtssatz): „[…] dass bei einer Verurteilung zu einer zur Gänze
+  bedingt nachgesehenen Freiheitsstrafe eine solche Gefahr im Sinn des § 52 Abs. 5 FrPolG 2005 in der Regel nicht vorliegen werde“. Das
+  ist eine Regel für die Prognose („in der Regel“), keine Ausnahme im Gesetz; das Modell kennt sie nicht und rechnet die Prognose nicht.
+* **VwGH Ra 2024/22/0067** (4. 11. 2026, ECLI:AT:VWGH:2026:RA2024220067.L01, Stammrechtssatz, zu Abs 4 Z 1): „Bei der Prüfung, ob die
+  Annahme, dass der (weitere) Aufenthalt des Fremden die öffentliche Ordnung oder Sicherheit gefährden würde, gerechtfertigt ist, muss
+  eine das Gesamtverhalten des Fremden berücksichtigende Prognosebeurteilung vorgenommen werden.“ Ob ein „nachträglich“ eingetretener
+  Versagungsgrund nach § 11 Abs 4 Z 1 NAG vorliegt, ist im Modell der Wahrheitswert `abs4Z1` (siehe `NAG.Voraussetzungen`).
+* **VwGH Ra 2024/22/0050** (ECLI:AT:VWGH:2026:RA2024220050.L01, Stammrechtssatz): „Eine Rückstufung setzt in einem ersten Schritt
+  voraus, dass § 28 Abs. 1 NAG 2005 überhaupt zur Anwendung kommt, was nur dann der Fall ist, wenn die Voraussetzungen des § 52 Abs. 5
+  FrPolG 2005 erfüllt sind.“ Die Rückstufung nach § 28 NAG ist nicht modelliert.
 
 ## Modellannahmen (Lesart)
 
@@ -71,7 +89,9 @@ Abgefragt: `ris.py judikatur "FPG 2005 §52" --gericht Vwgh --text` und `ris.py 
 ## Nicht modelliert
 
 * Die Verfahrensverordnung (Art 37), der Inhalt der Versagungsgründe (§ 60 AsylG, § 11 NAG), die Gefahrenprognose nach § 53 Abs 3 (Parameter `daueraufenthaltGefahr`), die Begriffe „begünstigter Drittstaatsangehöriger“ und „Rückübernahmeabkommen“, Abs 8 (Durchsetzbarkeit, siehe `FPG.Ausreisefrist`), Abs 9 und 10 (Zulässigkeit der Abschiebung, siehe `FPG.Abschiebung`), § 52 Abs 11, § 59 Abs 1 und 4,
-  der Mitteilungsweg der NAG-Behörde (Abs 4 Satz 2) und die Beschränkung des Prüfungsumfangs im Verlängerungsverfahren (Abs 4 Satz 3).
+  der Mitteilungsweg der NAG-Behörde (Abs 4 Satz 2) und die Beschränkung des Prüfungsumfangs im Verlängerungsverfahren (Abs 4 Satz 3),
+  die Rückstufung nach § 28 NAG, die nach Abs 5 voraussetzt (VwGH Ra 2024/22/0050), und die Regel, dass eine zur Gänze bedingt nachgesehene
+  Freiheitsstrafe „in der Regel“ keine Gefahr nach Abs 5 begründet (siehe Rechtsprechung).
 
 Keine Rechtsauskunft. Siehe README.
 -/

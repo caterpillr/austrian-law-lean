@@ -54,7 +54,10 @@ Zitate:
   Auslegung vor“, solange sie nicht zu widersprüchlichen Ergebnissen oder offenbaren Wertungswidersprüchen führt.
 * **Materialien:** RS0008776 (28): „Sie hat aber eine gewisse Vermutung der Richtigkeit für sich.“ RS0008800 (21): Materialien erst,
   „wenn die Ausdrucksweise des Gesetzes selbst zweifelhaft ist“; RS0008799 (43): ein Rechtssatz, der nur in den Materialien steht,
-  „kann nicht durch Auslegung Geltung erlangen“.
+  „kann nicht durch Auslegung Geltung erlangen“. VwGH (ECLI:AT:VWGH:2026:RA2026010124.L04, `vwghMaterialienHinweis`): „Erläuterungen zur
+  Regierungsvorlage können im Rahmen der Interpretation des Gesetzes einen Hinweis auf das Verständnis des Gesetzes bieten. Dabei bewirkt
+  die Bindung der Verwaltung nach Art. 18 B-VG einen Vorrang des Gesetzeswortlautes, wobei § 6 ABGB auf die Bedeutung des Wortlauts in
+  seinem Zusammenhang verweist“; das deckt sich mit `vwghWortlautVorrang` und mit `rangVwgh`, ändert am Modell aber nichts.
 * **Keine feste Rangfolge:** RS0008877 (12): „[…] eine generelle erschöpfende Rangordnung der einzelnen Auslegungskriterien nicht
   aufgestellt werden kann“, die Methoden dürften „nicht mechanisch hintereinander angewendet werden“, es sei „eine Gesamtwürdigung
   vorzunehmen“. Daher ist die Rangfolge im Modell ein Parameter.
@@ -349,6 +352,14 @@ def vwghWortsinnZweck : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2026:RA2026010124.L05", gericht := .vwgh, normen := ["ABGB §6", "VwRallg"], entscheidungen := 4,
     leitsatz := "Bei der Interpretation einer Gesetzesnorm ist auf den Wortsinn und insbesondere auch auf den Zweck der Regelung, auf den Zusammenhang mit anderen Normen sowie die Absicht des Gesetzgebers abzustellen." }
 
+/-- VwGH Ra 2026/01/0124 (Stammrechtssatz Ro 2022/06/0008, RS 1; 2 Entscheidungen unter den ersten 20 Treffern der Abfrage, Untergrenze: Ra 2026/01/0124 und
+    Ra 2023/02/0015 im RIS-Auszug; unter den ersten 100 Treffern tragen ihn weitere vier, nämlich Ro 2022/01/0010, Ra 2023/01/0359, Ro 2024/01/0003 und Ro 2022/06/0008 selbst):
+    Erläuterungen zur Regierungsvorlage als Hinweis auf das Verständnis, mit Vorrang des Gesetzeswortlauts wegen Art 18 B-VG. Der Rechtssatz ändert
+    die Methodenlage nicht, er belegt die Materialien als Auslegungshilfe im öffentlichen Recht neben dem Vorrang des Wortlauts. -/
+def vwghMaterialienHinweis : Rechtssatz :=
+  { nummer := "ECLI:AT:VWGH:2026:RA2026010124.L04", gericht := .vwgh, normen := ["ABGB §6", "B-VG Art18", "VwRallg"], entscheidungen := 2,
+    leitsatz := "Erläuterungen zur Regierungsvorlage können im Rahmen der Interpretation des Gesetzes einen Hinweis auf das Verständnis des Gesetzes bieten. Dabei bewirkt die Bindung der Verwaltung nach Art. 18 B-VG einen Vorrang des Gesetzeswortlautes, wobei § 6 ABGB auf die Bedeutung des Wortlauts in seinem Zusammenhang verweist (vgl. etwa VwGH 10.5.2023, Ra 2022/01/0314, mwN)." }
+
 /-- VwGH Ra 2023/04/0058 u. a. (2 Entscheidungen, Untergrenze): Vorrang der Wortinterpretation bei Verwaltungsgesetzen wegen Art 18 B-VG. -/
 def vwghWortlautVorrang : Rechtssatz :=
   { nummer := "ECLI:AT:VWGH:2025:RA2023040058.L03", gericht := .vwgh, normen := ["ABGB §6", "ABGB §7", "B-VG Art18", "VwRallg"], entscheidungen := 2,
@@ -472,7 +483,8 @@ inductive Methode where
   | zusammenhang
   /-- Absicht des Gesetzgebers: § 6 ABGB („klaren Absicht des Gesetzgebers“), RS0008836 (42). -/
   | absichtGesetzgeber
-  /-- Historische Auslegung an Hand der Gesetzesmaterialien: RS0008776 (28), RS0008800 (21). -/
+  /-- Historische Auslegung an Hand der Gesetzesmaterialien: RS0008776 (28), RS0008800 (21); beim VwGH `vwghMaterialienHinweis` (Hinweis auf das
+      Verständnis, Vorrang des Wortlauts). -/
   | historisch
   /-- Zweck der Regelung (objektiv-teleologisch): RS0008836 (42), RS0109735 (24). -/
   | zweck
@@ -508,7 +520,7 @@ def Methode.beleg : Methode → List Rechtssatz
   | .wortsinn => [rs0008896, rs0008796, vwghWortsinnZweck]
   | .zusammenhang => [rs0008787, vwghWortsinnZweck]
   | .absichtGesetzgeber => [rs0008836, vwghWortsinnZweck]
-  | .historisch => [rs0008776, rs0008800]
+  | .historisch => [rs0008776, rs0008800, vwghMaterialienHinweis]
   | .zweck => [rs0008836, rs0109735, vwghWortsinnZweck]
   | .verfassungskonform => [rs0008793, vwghWortlautgrenze]
   | .richtlinienkonform => [rs0114158]

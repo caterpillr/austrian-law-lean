@@ -48,6 +48,15 @@ VfGH (abgefragt: `ris.py judikatur "EMRK Art11" --gericht Vfgh`):
   gewährleistete Versammlungsfreiheit liegt nicht nur dann vor, wenn die Versammlungsbehörde eine
   Versammlung förmlich untersagt, sondern auch dann, wenn sie die Teilnahme an einer gesetzmäßig
   veranstalteten Versammlung intentional verunmöglicht“. Der Eingriff ist im Modell ein Parameter.
+* **VfGH E1498/2026** (ECLI:AT:VFGH:2026:E1498.2026, 22. 9. 2026, Ablehnung der Behandlung einer Beschwerde zur
+  Kollektivvertragsfähigkeit nach § 4 Abs 2 Z 2 ArbVG): „Nach der Rsp des EGMR kommt den Mitgliedstaaten bei Eingriffen
+  in die – von Art11 EMRK mitumfasste – Koalitionsfreiheit angesichts dessen, dass in diesem Bereich ‚heikle soziale und
+  politische Fragestellungen berührt werden und ein angemessener Ausgleich zwischen den Interessen von Arbeitnehmern und
+  Arbeitgebern gefunden werden muss‘, grundsätzlich ein weiter Beurteilungsspielraum zu.“ Das betrifft die Koalitionsfreiheit
+  (Art 11 Abs 1, Gewerkschaften), nicht die Versammlungsfreiheit; das Modell prüft Art 11 nur im Schema (Schutzbereich,
+  Eingriff, gesetzliche Grundlage, Ziel, Verhältnismäßigkeit). Den Beurteilungsspielraum der Staaten rechnet es nicht
+  (siehe „Nicht modelliert“); die Verhältnismäßigkeit bleibt Parameter. Der Beschluss lehnt die Behandlung ab und
+  entscheidet die Sache nicht; der Rechtssatz gibt nur die Begründung wieder.
 
 Was eine „Versammlung“ im Sinn des VersG ist und ob eine einzelne Person sie bildet, steht in
 `VersG/Begriff.lean`; der Schutzbereich des Art 11 EMRK (ein „weiter“ Versammlungsbegriff) ist damit nicht

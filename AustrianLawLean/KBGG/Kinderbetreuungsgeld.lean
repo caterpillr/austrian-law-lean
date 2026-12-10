@@ -71,6 +71,12 @@ Abgefragt: `ris.py judikatur "KBGG §5b" --gericht Justiz` (2 Treffer). Der Rech
 der andere Treffer (RS0042656) betrifft § 502 ZPO. Für die hier modellierten Regeln gibt es danach keine
 Rechtsprechung im Modell; sie stützen sich auf den Wortlaut.
 
+Der RIS-Abgleich vom 10. Dezember 2026 meldete RS0042656 als geändert (als jüngste Entscheidung nennt das RIS jetzt 8ObA13/26h vom
+25. 6. 2026). Gelesen: „Trotz Fehlens einer ausdrücklichen Rechtsprechung des Obersten Gerichtshofs zu einer konkreten Fallgestaltung
+liegt dann keine erhebliche Rechtsfrage vor, wenn das Gesetz selbst eine klare, das heißt eindeutige Regelung trifft.“ Das ist ein Satz
+zur Zulässigkeit der Revision (§ 502 ZPO), keine Aussage zum Partnerschaftsbonus; das RIS führt § 5b KBGG nur unter den Normen des
+Rechtssatzes. Am Modell ändert sich nichts.
+
 ## Befunde
 
 * **Einkommensabhängig nie weniger bei gleicher Bezugsdauer (`eae_nie_weniger_als_konto`):** Wer sich für das

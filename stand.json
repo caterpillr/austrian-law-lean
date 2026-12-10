@@ -46255,12 +46255,15 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19920322_OGH0002_0050OB00105_9000000_001@2026-12-10"
+      ],
       "norm": "KBGG §5b",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KBGG/Kinderbetreuungsgeld.lean"
-      ]
+      ],
+      "notiz": "RS0042656 (ZPO § 502, klare Regelung, keine erhebliche Rechtsfrage): kein Bezug zum Partnerschaftsbonus, Modell unverändert"
     },
     {
       "gesichtet": [],
@@ -46633,7 +46636,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20260922_26E01498_01@2026-12-10"
+      ],
       "norm": "EMRK Art11",
       "gericht": "Vfgh",
       "dateien": [
@@ -47383,7 +47388,17 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023220017_20261117L03@2026-12-10",
+        "JWR_2023220017_20261117L04@2026-12-10",
+        "JWR_2023220017_20261117L05@2026-12-10",
+        "JWR_2023220017_20261117L06@2026-12-10",
+        "JWR_2023220017_20261117L07@2026-12-10",
+        "JWR_2023220017_20261117L08@2026-12-10",
+        "JWR_2023220017_20261117L09@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10",
+        "JWR_2024220067_20261104L02@2026-12-10"
+      ],
       "norm": "NAG 2005 §11",
       "gericht": "Vwgh",
       "dateien": [
@@ -49548,7 +49563,11 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20261007_26G00189_01@2026-12-10",
+        "JFR_20260922_26G00160_01@2026-12-10",
+        "JFR_20260921_26G00181_01@2026-12-10"
+      ],
       "norm": "B-VG Art140",
       "gericht": "Vfgh",
       "dateien": [
@@ -49590,7 +49609,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20260922_26V00062_01@2026-12-10",
+        "JFR_20260921_25V00269_01@2026-12-10"
+      ],
       "norm": "B-VG Art139",
       "gericht": "Vfgh",
       "dateien": [
@@ -50729,7 +50751,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JFR_20260922_26V00062_01@2026-12-10"
+      ],
       "norm": "Wr. GebrauchsabgabeG 1966 §2",
       "gericht": "Vfgh",
       "dateien": [
@@ -51370,7 +51394,12 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2024220050_20261116L01@2026-12-10",
+        "JWR_2024220050_20261116L02@2026-12-10",
+        "JWR_2024220050_20261116L03@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10"
+      ],
       "norm": "FPG §52",
       "gericht": "Vwgh",
       "dateien": [
@@ -51378,7 +51407,9 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2024220050_20261116L02@2026-12-10"
+      ],
       "norm": "FPG §53",
       "gericht": "Vwgh",
       "dateien": [
@@ -51426,7 +51457,11 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2023220017_20261117L07@2026-12-10",
+        "JWR_2023220017_20261117L08@2026-12-10",
+        "JWR_2024220067_20261104L01@2026-12-10"
+      ],
       "norm": "BFA-VG §9",
       "gericht": "Vwgh",
       "dateien": [
@@ -52126,12 +52161,16 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JJR_19901010_OGH0002_0020OB00535_9000000_001@2026-12-10",
+        "JJR_19800612_OGH0002_0070OB00562_8000000_001@2026-12-10"
+      ],
       "norm": "VGG §6",
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/VGG/Mangel.lean"
-      ]
+      ],
+      "notiz": "RS0018547, RS0018070: alte Rechtssätze zum ABGB (§§ 922, 923), im RIS neu mit VGG § 6 verschlagwortet (8Ob29/26m, Entscheidungstext noch nicht im RIS); im Kopf von VGG/Mangel.lean vermerkt, Modell unverändert"
     },
     {
       "gesichtet": [],
@@ -54537,7 +54576,10 @@
       ]
     },
     {
-      "gesichtet": [],
+      "gesichtet": [
+        "JWR_2026010124_20261105L03@2026-12-09",
+        "JWR_2026010124_20261105L04@2026-12-09"
+      ],
       "norm": "ABGB §6",
       "gericht": "Vwgh",
       "dateien": [

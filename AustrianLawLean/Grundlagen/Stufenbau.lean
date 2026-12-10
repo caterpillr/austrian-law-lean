@@ -256,7 +256,17 @@ ist, ist ein Parameter, kein Ergebnis des Modells.
   (Art 11, 12), Landesverordnung auf Grund eines Bundesgesetzes, Gesetz und Verordnung desselben Rangs im Konflikt mit EU-Grundrechten.
 * Inhalt der Baugesetze, das Verfahren der Aufhebung (Antragsberechtigte, Prüfungsumfang, Wiederinkrafttreten früherer
   Bestimmungen nach Art 140 Abs 6), Rückwirkung, Anlassfall außer als Merkmal, Art 139 Abs 4 und Art 140 Abs 4 (Ausspruch, dass eine
-  bereits außer Kraft getretene Norm rechtswidrig war).
+  bereits außer Kraft getretene Norm rechtswidrig war). Die Zulässigkeit der Anträge (Gerichts-, Partei-, Individualantrag) ist
+  Verfahrensrecht des VfGH und nicht modelliert; fünf VfGH-Rechtssätze zu Art 139 und 140 vom September und Oktober 2026 betreffen
+  nur sie und sind am 10. Dezember 2026 gesichtet, ohne dass sich am Modell etwas ändert:
+  ECLI:AT:VFGH:2026:G189.2026 (Parteiantrag unzulässig, weil aus Anlass eines Rechtsmittels gegen eine Entscheidung zweiter Instanz gestellt; allgemein: „Der
+  Rechtsbehelf eines Individualantrages steht dem Einzelnen nur insoweit zur Verfügung, als ihm kein anderer zumutbarer Weg offen steht,
+  Rechtsschutz gegen verfassungswidrige Gesetze zu erlangen.“), ECLI:AT:VFGH:2026:G181.2026 („Unzulässigkeit eines Antrags auf Aufhebung
+  von §55 Abs1, §355 Abs1, §359 Abs1 sowie der Wortfolge ‚nicht‘ in §59 Abs1 EO wegen Stellung aus Anlass eines Exekutionsverfahrens iSd
+  §62a Abs1 Z9 VfGG.“), ECLI:AT:VFGH:2026:G160.2026 („Der VfGH kann über dieselben Bedenken gegen dieselbe Bestimmung nur einmal
+  absprechen“), ECLI:AT:VFGH:2026:V62.2026 (Individualantrag gegen eine Verordnung; „Für die Frage der Zumutbarkeit ist es belanglos,
+  ob das Beschreiten dieses Weges für den Betroffenen in der Sache selbst wegen der bestehenden einfachgesetzlichen Rechtslage
+  aussichtsreich ist.“) und ECLI:AT:VFGH:2026:V269.2025 (Einstellung nach Zurückziehung eines Antrags des LVwG).
 * Derogation durch Einzelakte (Bescheid hebt Bescheid auf), Verfassungskonforme und unionsrechtskonforme Auslegung.
 
 Keine Rechtsauskunft. Siehe README.
