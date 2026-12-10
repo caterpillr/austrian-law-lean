@@ -94,11 +94,15 @@ open PRG.Gewaehrleistung in
     angemessene Preisminderung für jeden von der Vertragswidrigkeit betroffenen Zeitraum (§ 12 Abs 1 PRG);
     bei einer als angemessen angenommenen Minderung von 30 Prozent je betroffenem Tag hier 360 Euro.
     Dass ich nichts gemeldet habe, kann mir beim **Schadenersatz** als Mitverschulden angerechnet werden
-    (§ 11 Abs 2, § 12 Abs 2 Satz 3 PRG; so die Materialien, ErläutRV 1513 BlgNR XXV. GP); eine Kürzung der
-    Preisminderung nennen die Materialien nicht, Rechtsprechung dazu fehlt (offen). Bei erheblichem Mangel kommt beim Schadenersatz der Ersatz der
-    entgangenen Urlaubsfreude dazu. -/
+    (§ 11 Abs 2, § 12 Abs 2 Satz 3 PRG; so die Materialien, ErläutRV 1513 BlgNR XXV. GP). Auch die
+    Preisminderung kann deshalb gekürzt werden, aber nur, wenn eine Meldung die Dauer begrenzt hätte (EuGH
+    C-396/21, Rn 40); das Modell zieht die Tage ab, die die Meldung erspart hätte: Hätte der Reiseleiter den Strom nach einem Tag wieder eingeschaltet (drei Tage
+    vermeidbar), blieben 90 Euro; hätte eine Meldung nichts geändert, bleiben die 360 Euro. Bei erheblichem
+    Mangel kommt beim Schadenersatz der Ersatz der entgangenen Urlaubsfreude dazu. -/
 theorem frage_preisminderung_pauschalreise :
     preisminderung 240000 8 4 30 false = 36000 ∧
+    preisminderungMitMitteilung 240000 8 4 30 false true 3 = 9000 ∧
+    preisminderungMitMitteilung 240000 8 4 30 false true 0 = 36000 ∧
     mitverschuldenAnrechenbar true = true ∧
     ersatz { erheblich := true } = .mitUrlaubsfreude := by
   decide
