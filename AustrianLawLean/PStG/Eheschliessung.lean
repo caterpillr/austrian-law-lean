@@ -43,6 +43,14 @@ Treffer, die Rechtssätze im Wortlaut:
   verschiedenen Geschlechts zu verstehen. Dieser Rechtssatz betrifft die Rechtslage vor der Aufhebung der Wortfolge „verschiedenen Geschlechtes“ in § 44 ABGB durch den VfGH (G 258-259/2017, 4. 12. 2017,
   `ECLI:AT:VFGH:2017:G258.2017`, Aufhebung der Wortfolge „verschiedenen Geschlechtes“ in § 44 ABGB); § 44 ABGB lautet heute „zwey Personen“. Das Modell übernimmt ihn nicht.
 
+* **VfGH G 18/2013 ua, 19. 6. 2013** (VfSlg 19758, `ECLI:AT:VFGH:2013:G18.2013`, Entscheidungstext `JFT_20130619_13G00018_00`; Issue #183 gelöst): Zur Begründung der eingetragenen Partnerschaft (§ 47a PStG, Vorläufer
+  des § 25; § 6 EPG): „Dass der Gesetzgeber die entsprechenden Rechtswirkungen bei der Trauung von Eheleuten am mündlichen Eheversprechen, bei der Begründung einer eingetragenen Partnerschaft an der Unterfertigung der Niederschrift –
+  also an der verschriftlichten Form des mündlichen Versprechens – anknüpft, liegt (…) in seinem Gestaltungsspielraum.“ Und: „Das Wesen der Niederschrift ist die Verschriftlichung einer mündlichen Erklärung“. Der VfGH
+  gibt auch den Gesetzestext wieder: „§6 Abs2 EPG regelt, dass die Bezirksverwaltungsbehörde die Erklärungen der beiden Partner, eine eingetragene Partnerschaft begründen zu wollen, protokolliert, wodurch die eingetragene
+  Partnerschaft zustande kommt. Das Protokoll ist von beiden Partnern zu unterschreiben.“ Die Entscheidung betrifft § 47a PStG (BGBl I 135/2009, dessen Abs 3 zusätzlich das Amtssiegel nannte), nicht § 25 PStG 2013; die
+  Materialien zu § 25 (ErläutRV 1907 BlgNR XXIV. GP) sagen: „§ 25 entspricht inhaltlich dem geltenden § 47a“ und es werde „klargestellt (…), dass mit den in Abs. 1 genannten Voraussetzungen die eingetragene Partnerschaft
+  als begründet anzusehen ist“ (Materialien, keine Rechtsprechung).
+
 ## Annahmen (Lesart)
 
 1. **Fristende der sechs Monate (§ 17 Abs 3 und 4, § 24 Abs 3):** „Sechs Monate gerechnet vom Tag der Ausstellung“ lässt zwei Lesarten zu: Der Ausstellungstag zählt nicht mit (letzter Tag der
@@ -55,6 +63,17 @@ Treffer, die Rechtssätze im Wortlaut:
 3. **§ 16 Abs 2:** „Nicht zugemutet“ und „auch in seiner Abwesenheit ermittelt werden“ sind Parameter (`Verlobter`); beides muss zugleich vorliegen. Liegt nur die Unzumutbarkeit vor, folgt aus Abs 1, dass der Verlobte
    zu erscheinen hat (`mitBeiden`).
 
+## Spannungen
+
+### Der Wortlaut des § 6 Abs 2 EPG („Protokollieren“) nennt einen früheren Zeitpunkt als die Unterschrift nach § 25 PStG
+**Art:** Höchstgericht
+
+**Wortlaut:** § 6 Abs 2 EPG: „Die gemäß Abs. 1 zuständige Behörde protokolliert die Erklärungen der beiden Partner, eine eingetragene Partnerschaft begründen zu wollen, wodurch die eingetragene Partnerschaft zustande kommt. Die Behörde lässt das Protokoll von beiden unterschreiben.“ (NOR40112707); § 25 Abs 1 PStG: „Der Beamte der Personenstandsbehörde hat in Anwesenheit beider Partnerschaftswerber eine Niederschrift über die Begründung der eingetragenen Partnerschaft aufzunehmen, die von den Partnerschaftswerbern, einem allenfalls zugezogenen Dolmetscher und dem Beamten zu unterschreiben ist. Damit gilt die eingetragene Partnerschaft als begründet.“ (NOR40189615)
+
+**Rechtsprechung:** VfGH G 18/2013 ua, 19. 6. 2013: Der Gesetzgeber knüpfe „bei der Begründung einer eingetragenen Partnerschaft an der Unterfertigung der Niederschrift – also an der verschriftlichten Form des mündlichen Versprechens“ an. Ebenso Punkt 2.4 der Entscheidungsgründe: „Die Unterfertigung der Niederschrift von beiden Partnerschaftswerbern und vom Beamten der Bezirksverwaltungsbehörde begründet im Rechtssinn die eingetragene Partnerschaft.“ (zu § 47a PStG, siehe Rechtsprechung)
+
+**Modell:** `begruendet` folgt § 25 Abs 1 PStG und der Entscheidung des VfGH: Die Partnerschaft ist begründet, wenn alle Pflichtunterschriften unter der Niederschrift vorliegen; bloßes Protokollieren der Erklärungen genügt nicht (`protokolliert_ohne_unterschrift`). Anders als bei der Ehe (§ 17 EheG: Erklärung vor dem Standesbeamten) ist die Niederschrift hier konstitutiv, nicht nur Beurkundung.
+
 ## Befunde
 
 * **Mündliche Verhandlung (`verhandlung_beispiele`, `entfaellt_nur_wenn_beide`):** Beide Verlobte müssen anwesend sein; ist einem das Erscheinen nicht zumutbar und die Ehefähigkeit auch ohne ihn
@@ -65,6 +84,8 @@ Treffer, die Rechtssätze im Wortlaut:
 * **Verfahren und Trauung (`verfahren_beispiele`):** Ist die Ehefähigkeit am 9. 12. 2026 festgestellt, läuft das Verfahren bis Ende der Sechsmonatsfrist; eine Trauung nach dem Fristende ist nicht mehr im
   laufenden Verfahren möglich: Es ist einzustellen. Beantragt ein Verlobter vorher die Ehe mit einer anderen Person, ist es einzustellen.
 * **Zeugen (`zeugen_grenze`):** Zwei Zeugen genügen immer; einer oder keiner nur, wenn beide Verlobte es erklären.
+* **Zeitpunkt der Begründung (`protokolliert_ohne_unterschrift`, `begruendet_nur_mit_allen_unterschriften`, `begruendet_beispiele`):** Unter den Annahmen des Modells (Niederschrift nach § 25 Abs 1 PStG, Dolmetscher nur, wenn beigezogen) ist die eingetragene
+  Partnerschaft begründet, sobald beide Partnerschaftswerber, der Beamte und ein allenfalls zugezogener Dolmetscher unterschrieben haben; vorher nicht, auch wenn die Erklärungen schon protokolliert sind (VfGH G 18/2013, zu § 47a PStG).
 * **Zeugnis nur für den Personenkreis des § 35 Abs 2 (`zeugnisausstellung_beispiele`):** Das Zeugnis wird nur auf Antrag und für Personen des § 35 Abs 2 ausgestellt (anknüpfend an `Zustaendigkeit.imPersonenkreis`);
   `nichtImPersonenkreis` heißt: Abs 1 gibt keinen Anspruch, nicht: verboten.
 
@@ -72,7 +93,8 @@ Treffer, die Rechtssätze im Wortlaut:
 
 * Die Ermittlung der Ehefähigkeit und der Fähigkeit zur Begründung einer eingetragenen Partnerschaft selbst (`EheG/`, `EPG/Begruendung.lean`), Urkunden und Nachweise (§§ 15, 22), die Niederschrift (§ 18 Abs 4 und 5, § 25), der Trauungsort und die
   Form der Trauung (§ 18 Abs 1: „der Bedeutung der Ehe entsprechen“; Wertungsbegriff, kein Rechtsanspruch auf einen bestimmten Ort nach VwGH Ra 2018/01/0264), Dolmetscher, Zustimmung des gesetzlichen Vertreters (§ 67 Abs 1 Z 2).
-* Die Begründung der eingetragenen Partnerschaft (§ 25: die Partnerschaft gilt mit der Unterschrift unter die Niederschrift als begründet) ist nicht modelliert; für den Zeitpunkt, in dem die Partnerschaft zustande kommt, stellt § 6 Abs 2 EPG auf das Protokollieren der Erklärungen („wodurch die eingetragene Partnerschaft zustande kommt“) und § 25 Abs 1 PStG auf die Unterschrift unter der Niederschrift („Damit gilt die eingetragene Partnerschaft als begründet“) ab; ob das einen Unterschied macht, ist nicht entschieden und nicht modelliert.
+* Die Niederschrift selbst (Inhalt nach § 18 Abs 5, § 25 Abs 2) und die sinngemäße Geltung der §§ 93 bis 93b ABGB sowie des § 18 Abs 1 bis 3 nach § 25 Abs 3: Das Modell bildet nur den Zeitpunkt ab, in dem die eingetragene Partnerschaft nach
+  § 25 Abs 1 als begründet gilt (`Niederschrift`, `begruendet`); die Ermittlung der Fähigkeit, die persönliche und gleichzeitige Anwesenheit (§ 6 Abs 1 EPG) und das Verbot von Bedingung und Zeitbestimmung (§ 6 Abs 3 EPG) stehen nicht hier.
 * Fristen vor Eheschließung außerhalb der sechs Monate (Aufgebot gibt es im PStG nicht), die Gültigkeit ausländischer Ehefähigkeitszeugnisse und Verfahren vor ausländischen Behörden.
 
 Keine Rechtsauskunft. Siehe README.
@@ -186,6 +208,30 @@ def zeugnisausstellung (p : Person) (ehefaehig : Bool) : Ausstellung :=
 def zeugenAusreichend (zeugen : Nat) (beideVerlobteErklaeren : Bool) : Bool :=
   decide (2 ≤ zeugen) || beideVerlobteErklaeren
 
+/-! ## Begründung der eingetragenen Partnerschaft (§ 25 Abs 1 PStG, § 6 Abs 2 EPG) -/
+
+/-- Stand der Niederschrift über die Begründung der eingetragenen Partnerschaft (§ 25 Abs 1 PStG): wer sie unterschrieben hat. -/
+structure Niederschrift where
+  /-- Die Erklärungen der beiden Partnerschaftswerber sind protokolliert (§ 6 Abs 2 Satz 1 EPG). -/
+  protokolliert : Bool
+  /-- Der erste Partnerschaftswerber hat unterschrieben. -/
+  unterschriftErster : Bool
+  /-- Der zweite Partnerschaftswerber hat unterschrieben. -/
+  unterschriftZweiter : Bool
+  /-- Ein Dolmetscher wurde zugezogen. -/
+  dolmetscherBeigezogen : Bool
+  /-- Der Dolmetscher hat unterschrieben (nur von Belang, wenn er beigezogen wurde). -/
+  unterschriftDolmetscher : Bool
+  /-- Der Beamte der Personenstandsbehörde hat unterschrieben. -/
+  unterschriftBeamter : Bool
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 1 PStG: Die Niederschrift ist „von den Partnerschaftswerbern, einem allenfalls zugezogenen Dolmetscher und dem Beamten zu unterschreiben“; „Damit gilt die eingetragene Partnerschaft als begründet.“
+    Nach VfGH G 18/2013 knüpft das Gesetz die Rechtswirkung an die Unterfertigung der Niederschrift (zum Vorgänger § 47a PStG). Das Protokollieren allein (§ 6 Abs 2 EPG) genügt im Modell nicht (Spannungen). -/
+def begruendet (n : Niederschrift) : Bool :=
+  n.protokolliert && n.unterschriftErster && n.unterschriftZweiter && n.unterschriftBeamter &&
+    (!n.dolmetscherBeigezogen || n.unterschriftDolmetscher)
+
 /-! ## Sätze -/
 
 /-- § 16: Alle Ausgänge von `verhandlung`. Ein Verlobter ist nur ausgenommen, wenn ihm das Erscheinen nicht zumutbar und die Ehefähigkeit auch ohne ihn ermittelbar ist. -/
@@ -263,5 +309,29 @@ theorem zeugnisausstellung_beispiele :
     zeugnisausstellung { Zustaendigkeit.fremde with oesterreicher := true } false = .keineEhefaehigkeit ∧
     zeugnisausstellung Zustaendigkeit.fremde true = .nichtImPersonenkreis := by
   decide
+
+/-- Rechtsprechungssatz (VfGH G 18/2013, `ECLI:AT:VFGH:2013:G18.2013`, zu § 47a PStG): Die Rechtswirkung hängt an der Unterfertigung der Niederschrift. Sind die Erklärungen protokolliert, aber nicht alle unterschrieben,
+    ist die Partnerschaft nicht begründet; fehlt nur die Unterschrift des Beamten oder des beigezogenen Dolmetschers, ebenso nicht. -/
+theorem protokolliert_ohne_unterschrift :
+    begruendet ⟨true, false, false, false, false, false⟩ = false ∧
+    begruendet ⟨true, true, true, false, false, false⟩ = false ∧
+    begruendet ⟨true, true, true, true, false, false⟩ = false ∧
+    begruendet ⟨true, true, true, true, true, false⟩ = false := by
+  decide
+
+/-- Nicht-Leerheit und Grenze: Mit allen Pflichtunterschriften (ohne Dolmetscher bzw. mit Dolmetscher) ist die Partnerschaft begründet; die Unterschrift des Dolmetschers zählt nur, wenn einer beigezogen wurde. -/
+theorem begruendet_beispiele :
+    begruendet ⟨true, true, true, false, false, true⟩ = true ∧
+    begruendet ⟨true, true, true, true, true, true⟩ = true ∧
+    begruendet ⟨true, true, false, false, false, true⟩ = false := by
+  decide
+
+/-- Die Begründung setzt die Protokollierung und jede Pflichtunterschrift voraus (beide Partnerschaftswerber, Beamter); dass die vollständigen Unterschriften genügen, zeigt `begruendet_beispiele`. -/
+theorem begruendet_nur_mit_allen_unterschriften (n : Niederschrift) (h : begruendet n = true) :
+    n.protokolliert = true ∧ n.unterschriftErster = true ∧ n.unterschriftZweiter = true ∧
+    n.unterschriftBeamter = true := by
+  unfold begruendet at h
+  cases n with
+  | mk a b c d e f => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;> simp_all
 
 end AustrianLawLean.PStG.Eheschliessung
