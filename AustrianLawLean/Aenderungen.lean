@@ -17,6 +17,7 @@ import AustrianLawLean.Pruefungen.Arbeitsvertragscheck
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.LandesAbg.Sonderabgaben
+import AustrianLawLean.SchUG.Fernbleiben
 
 /-!
 # Änderungs- und Regressionstests für Gesetzesnovellen
@@ -65,6 +66,8 @@ Zitierte Fassungen (alle in `stand.json` erfasst):
   (`NOR40279875`, BGBl. I Nr. 62/2026) samt § 26c Z 102 lit a (`NOR40279878`)
 * NoVAG § 3 Abs 2 und 3: Fassung bis 31. Dezember 2026 (`NOR40273766`) vs. Fassung ab 1. Jänner 2027
   (`NOR40281985`, BGBl. I Nr. 104/2026) samt § 15 Abs 30 (`NOR40281986`)
+* SchUG § 45 Abs 5: Fassung bis 31. August 2027 (`NOR40245011`) vs. Fassung ab 1. September 2027 (`NOR40282000`,
+  BGBl. I Nr. 105/2026) samt § 82 Abs 31 Z 3 (`NOR40282004`)
 * ZPO § 501 Abs 1: Fassung bis 31. Dezember 2026 (`NOR40106070`, 2 700 Euro) vs. Fassung ab 1. Jänner 2027
   (`NOR40279836`, 3 500 Euro, BGBl. I Nr. 62/2026) samt Übergangsbestimmung § 636 Abs 7 (`NOR40279839`:
   anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2026 liegt)
@@ -558,6 +561,43 @@ theorem test_novag_3_einsatzfahrzeug_feuerwehr_2027 :
     NoVAG.Abgabe.ergebnis 2026 { klasse := .pkw, co2 := some 133, bemessungsgrundlage := 3000000 }
       { vorgangJahr := 2027, beguenstigteVerwendungProzent := some 81 }
       = .befreitImWegeDerVerguetung 205000 := by
+  decide
+
+/-! ## SchUG § 45 Abs 5 (Abmeldung kraft Gesetzes, ab 1. September 2027, BGBl. I Nr. 105/2026)
+
+Fassung bis 31. August 2027 (`NOR40245011`): „Wenn ein Schüler einer mittleren oder höheren Schule länger als eine Woche oder
+fünf nicht zusammenhängende Schultage oder 30 Unterrichtsstunden im Unterrichtsjahr dem Unterricht fernbleibt, ohne das
+Fernbleiben zu rechtfertigen (Abs. 3) und auch auf schriftliche Aufforderung hin eine Mitteilung binnen einer Woche nicht
+eintrifft, so gilt der Schüler als vom Schulbesuch abgemeldet (§ 33 Abs. 2 lit. c).“
+
+Fassung ab 1. September 2027 (`NOR40282000`): „Wenn ein Schüler einer mittleren oder höheren Schule oder in einem freiwilligen
+zehnten oder elften Schuljahr an einer allgemeinbildenden Pflichtschule gemäß § 32 Abs. 2a und 2b länger als eine Woche
+oder fünf nicht zusammenhängende Schultage oder 30 Unterrichtsstunden im Unterrichtsjahr dem Unterricht fernbleibt, ohne das
+Fernbleiben zu rechtfertigen (Abs. 3) und auch auf schriftliche Aufforderung hin eine Mitteilung unter Angabe einer
+Rechtfertigung für das Fernbleiben binnen einer Woche nicht eintrifft, so gilt der Schüler als vom Schulbesuch abgemeldet
+(§ 33 Abs. 2 lit. c).“ Inkrafttreten: § 82 Abs 31 Z 3 (`NOR40282004`, BGBl. I Nr. 105/2026): „§ 18 Abs. 1 und 4, § 20 Abs. 2,
+§ 23b Abs. 7, § 37 Abs. 1, § 38 Abs. 6, § 40 Abs. 1, § 45 Abs. 5, § 70a Abs. 1, 2 und 3 sowie § 71 Abs. 7a treten mit
+1. September 2027 in Kraft.“ Eine Übergangsbestimmung fehlt.
+-/
+
+/-- Änderungstest 19 (SchUG § 45 Abs 5, `NOR40245011` vs. `NOR40282000`): Ein nicht schulpflichtiger Schüler einer höheren Schule fehlt
+    sechs Schultage ungerechtfertigt, wurde schriftlich aufgefordert und teilt binnen einer Woche mit, ohne eine Rechtfertigung
+    anzugeben: Am 31. August 2027 gilt er nicht als abgemeldet, am 1. September 2027 schon; gibt die Mitteilung eine
+    Rechtfertigung an, in keiner Fassung. Ein Schüler im freiwilligen zehnten Schuljahr einer allgemeinbildenden Pflichtschule
+    (keine mittlere oder höhere Schule) ohne Mitteilung ist bis 31. August 2027 nicht erfasst, ab 1. September 2027 abgemeldet;
+    genau fünf Schultage (Grenze, „länger als“) genügen nie, und ein Schulpflichtiger wird nie abgemeldet. Die Fassung bestimmt
+    das Datum, an dem die Wochenfrist für die Mitteilung abläuft (Annahme, siehe `SchUG.Fernbleiben`). -/
+theorem test_schug_45_abmeldung_2027 :
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 8, 31⟩ false true false
+      { zusammenhaengend := 6, mitteilungBinnenWoche := true } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false
+      { zusammenhaengend := 6, mitteilungBinnenWoche := true } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false
+      { zusammenhaengend := 6, mitteilungBinnenWoche := true, mitteilungMitRechtfertigung := true } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 8, 31⟩ false false true { zusammenhaengend := 6 } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false false true { zusammenhaengend := 6 } = true ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ false true false { zusammenhaengend := 5 } = false ∧
+    SchUG.Fernbleiben.abgemeldetAm ⟨2027, 9, 1⟩ true false true { zusammenhaengend := 6 } = false := by
   decide
 
 /-! ## ZPO § 501 Abs 1 (Bagatellberufung, ab 1. Jänner 2027, BGBl. I Nr. 62/2026)

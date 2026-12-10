@@ -3,10 +3,11 @@ import AustrianLawLean.SchUG.Aufsteigen
 /-!
 # Widerspruch gegen schulische Entscheidungen (§§ 70, 71 SchUG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026 (CC BY 4.0). Schulunterrichtsgesetz (Gesetzesnummer
+Fassung: RIS, geltende Fassung am 10. Dezember 2026 (CC BY 4.0). Schulunterrichtsgesetz (Gesetzesnummer
 10009600): § 70 (`NOR40264633`), § 71 (`NOR40256599`). § 71 hat ab 1. September 2027 eine schon
-kundgemachte neue Fassung (`NOR40282002`; in Abs 7a entfällt „erster Instanz“); hier ist die geltende
-modelliert.
+kundgemachte neue Fassung (`NOR40282002`, BGBl. I Nr. 105/2026, Inkrafttreten § 82 Abs 31 Z 3, `NOR40282004`): In Abs 7a
+entfallen „erster Instanz“ (zweimal) und „wegen vorgetäuschter Leistungen“ (Abs 7a ist nicht modelliert). Alle übrigen
+Absätze, auch die zitierten, sind wörtlich gleich; hier ist die geltende Fassung modelliert.
 
 Zitate:
 * **§ 70 Abs 1 lit j SchUG:** „Soweit zur Durchführung von Verfahren andere Organe als die Schulbehörden

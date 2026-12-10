@@ -1,11 +1,15 @@
 /-!
 # Aufsteigen, Wiederholungsprüfung und Wiederholen (§§ 18, 19, 22, 23, 25, 27 SchUG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026 (CC BY 4.0). Schulunterrichtsgesetz
+Fassung: RIS, geltende Fassung am 10. Dezember 2026 (CC BY 4.0). Schulunterrichtsgesetz
 (Gesetzesnummer 10009600): § 18 (`NOR40275506`), § 19 (`NOR40244994`), § 20 (`NOR40247612`), § 22
 (`NOR40275507`), § 23 (`NOR40281990`, seit 3. Dezember 2026), § 25 (`NOR40275512`), § 27
-(`NOR40245004`). Für §§ 18 und 20 gilt ab 1. September 2027 eine schon kundgemachte neue Fassung
-(`NOR40281988`, `NOR40281989`); hier ist nur die geltende modelliert.
+(`NOR40245004`). BGBl. I Nr. 105/2026 (Kundmachung 2. Dezember 2026) hat die zitierten Absätze nicht geändert:
+Für §§ 18 und 20 gilt ab 1. September 2027 eine schon kundgemachte neue Fassung (`NOR40281988`, `NOR40281989`;
+Inkrafttreten § 82 Abs 31 Z 3, `NOR40282004`), die nur § 18 Abs 1 und 4 und § 20 Abs 2 ändert (nicht modelliert; § 18
+Abs 2 und § 20 Abs 6 sind wörtlich gleich). In § 23 hat die Novelle am 3. Dezember 2026 in Abs 1a Satz 2 „einem
+Pflichtgegenstand“ durch „zwei Pflichtgegenständen“ ersetzt (Wiederholungsprüfung in der letzten Stufe von Schulen mit
+abschließender Prüfung, § 82 Abs 31 Z 1; nicht modelliert); Abs 1, Abs 1a Satz 1 und Abs 1d sind unverändert.
 
 Zitate:
 * **§ 18 Abs 2 Satz 1 SchUG:** „Für die Beurteilung der Leistungen der Schüler sind folgende
@@ -138,7 +142,9 @@ dort § 25 Abs 5 SchUG: Aufsteigen trotz „Nicht genügend“ im höheren Nivea
   Deutschförderklassen und -kurse (Abs 5c, 5d), Pflichtpraktika (Abs 8), Auslandsaufenthalt (Abs 9). Das
   Modell gibt hier `ausserhalbDesModells` zurück und sagt nicht „berechtigt“ oder „nicht berechtigt“.
 * Die Wiederholungsprüfung beim Übertritt in eine andere Schulart (§ 23 Abs 2 und 3), in Freigegenständen
-  (Abs 4), Termine, Prüfer und Beisitzer, Prüfungsform (Abs 1a bis 1c, 5, 6).
+  (Abs 4), Termine, Prüfer und Beisitzer, Prüfungsform (Abs 1a bis 1c, 5, 6), insbesondere die Wiederholungsprüfung in
+  höchstens zwei Pflichtgegenständen in der letzten Stufe von Schulen mit abschließender Prüfung (Abs 1a Satz 2, geändert
+  seit 3. Dezember 2026).
 * Höchstdauer des Schulbesuches (§ 32) und Beendigung des Schulbesuchs (§ 33): nur als Parameter.
 * Den Inhalt der Leistungsbeurteilung (§ 18 Abs 1 und 3 bis 6, § 20 Abs 1 bis 5): Noten sind Eingabe.
 

@@ -4181,7 +4181,8 @@
       ],
       "bekannt": [
         "NOR40281988"
-      ]
+      ],
+      "notiz": "NOR40281988 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 1 (zulässige Hilfsmittel bekanntgeben) und Abs 4 (mitgeführte Hilfsmittel beenden die Leistungsfeststellung) ergänzt, nicht modelliert; zitierter Abs 2 wörtlich gleich."
     },
     {
       "kurz": "SchUG",
@@ -4207,7 +4208,8 @@
       ],
       "bekannt": [
         "NOR40281989"
-      ]
+      ],
+      "notiz": "NOR40281989 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 2 (bei lehrgangsmäßigen Berufsschulen eine Woche statt zwei Wochen Verständigung) geändert, nicht modelliert; zitierter Abs 6 wörtlich gleich."
     },
     {
       "kurz": "SchUG",
@@ -4230,7 +4232,7 @@
         "AustrianLawLean/Faelle/ZweiFuenfer.lean",
         "AustrianLawLean/SchUG/Aufsteigen.lean"
       ],
-      "notiz": "geltend seit 3. Dezember 2026"
+      "notiz": "geltend seit 3. Dezember 2026 (BGBl. I Nr. 105/2026, § 82 Abs 31 Z 1): Abs 1a Satz 2 „zwei Pflichtgegenständen“ statt „einem Pflichtgegenstand“ (Wiederholungsprüfung in der letzten Stufe von Schulen mit abschließender Prüfung), nicht modelliert; zitierte Abs 1, Abs 1a Satz 1 und Abs 1d unverändert."
     },
     {
       "kurz": "SchUG",
@@ -4261,11 +4263,13 @@
       "nummer": "45",
       "dokumentnummer": "NOR40245011",
       "dateien": [
-        "AustrianLawLean/SchUG/Fernbleiben.lean"
+        "AustrianLawLean/SchUG/Fernbleiben.lean",
+        "AustrianLawLean/Aenderungen.lean"
       ],
       "bekannt": [
         "NOR40282000"
-      ]
+      ],
+      "notiz": "NOR40282000 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 5 Satz 1 geändert (freiwilliges zehntes oder elftes Schuljahr an einer allgemeinbildenden Pflichtschule dazu, Mitteilung nur mit Angabe einer Rechtfertigung); im Modell als Fassung.ab2027, abgemeldetFassung, abgemeldetAm (Änderungstest 19). Abs 1 bis 4, 6, 7 wörtlich gleich, keine Übergangsbestimmung."
     },
     {
       "kurz": "SchUG",
@@ -4289,7 +4293,20 @@
       ],
       "bekannt": [
         "NOR40282002"
-      ]
+      ],
+      "notiz": "NOR40282002 (ab 2027-09-01, BGBl. I Nr. 105/2026, § 82 Abs 31 Z 3): nur Abs 7a („erster Instanz“ zweimal und „wegen vorgetäuschter Leistungen“ entfallen), nicht modelliert; zitierte Absätze wörtlich gleich."
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40282004",
+      "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean"
+      ],
+      "notiz": "nur Abs 31 (Inkrafttreten der Änderungen durch BGBl. I Nr. 105/2026: Z 1 mit Ablauf des Tages der Kundmachung, Z 3 mit 1. September 2027, u. a. § 45 Abs 5)"
     },
     {
       "kurz": "SchZG",
@@ -36931,7 +36948,7 @@
         "AustrianLawLean/PartG/Valorisierung.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
-      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen",
+      "notiz": "Begriffe: Spende (Z 5), Sachleistung, Sponsoring, Wahlwerbung (Z 4), Z 5b Meldeschwellen; Z 5b lit j vom VfGH aufgehoben (Erkenntnis 6. 10. 2026, G 136/2025-26, Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026, mit Spruch Z 3 nicht mehr anzuwenden), der RIS-Text enthält sie noch; nicht modelliert (Kopf von PartG/Spenden.lean)",
       "historisch": [
         "NOR40215550",
         "NOR40245730"
@@ -44798,8 +44815,11 @@
       "dateien": [
         "AustrianLawLean/ABGB/AdoptionEnde.lean"
       ],
-      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar",
-      "ausser_kraft": "2013-01-31"
+      "notiz": "Fassung vom 1. 1. 2012, nur als Normgeschichte zitiert (Issue #92); ersetzt durch das KindNamRÄG 2013 (BGBl. I Nr. 15/2013) mit 1. 2. 2013, im RIS nur mit --datum 2013-01-31 abrufbar. Seit 1. 2. 2013 steht unter § 184 ABGB ein anderer Gegenstand (Pflegeeltern, NOR40146796): kein Altverweis der Dokumentnummer und keine Textänderung, sondern dieselbe Paragraphennummer mit neuem Inhalt; in `bekannt`, damit `ris.py stand` sie nicht als neue Fassung meldet. Das Modell zitiert die Nummer nur für die alte Widerrufsregel.",
+      "ausser_kraft": "2013-01-31",
+      "bekannt": [
+        "NOR40146796"
+      ]
     },
     {
       "kurz": "StGB",
