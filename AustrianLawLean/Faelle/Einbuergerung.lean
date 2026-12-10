@@ -12,7 +12,8 @@ einen Aufenthaltstitel; niedergelassen (§ 2 Abs 2 NAG) ist sie seit dem ersten 
 Dezember 2026 sind das 131 volle Monate. In den letzten 120 Monaten (der geforderten Frist) war sie
 zusammen 14 Monate im Ausland (Besuche bei der Familie und acht Monate Pflege ihrer Mutter). Sie arbeitet in Teilzeit: In den
 letzten zwölf Monaten vor dem Antrag verdiente sie 2 100 Euro monatlich, davor 1 900 Euro. Miete
-(520 Euro) und eine Kreditrate (130 Euro) belasten sie regelmäßig mit 650 Euro. Sie hat ein
+(820 Euro) und eine Kreditrate (130 Euro) belasten sie regelmäßig mit 950 Euro. Sie ist gesund und hat nie
+Sozialhilfe bezogen; Kinderbetreuungsgeld hat sie nicht bezogen. Sie hat ein
 Deutschzeugnis und die Staatsbürgerschaftsprüfung der Landesregierung bestanden; Vorstrafen und
 andere Hindernisse gibt es nicht, und sie hat ihre frühere Staatsangehörigkeit aufgegeben.
 
@@ -34,12 +35,16 @@ Der Fall führt durch die Module `StbG/Verleihung.lean`, `StbG/Lebensunterhalt.l
 * **Auslandsaufenthalt über 20 v.H.:** Bei 26 Monaten Ausland innerhalb der 120 Monate (mehr als 24) wird der Fristenlauf
   unterbrochen (§ 15 Abs 1 Z 3); die Aufenthaltsvoraussetzung ist nicht erfüllt, das Ergebnis ist
   `fehlt .aufenthalt` (`dilara_zu_lange_im_ausland`).
-* **Lebensunterhalt über 36 Monate:** Das Nettoeinkommen (Einkünfte abzüglich Miete und Kredit)
-  muss im Durchschnitt dem Durchschnitt der Richtsätze der letzten drei Jahre entsprechen. Mit einem
+* **Lebensunterhalt über 36 Monate:** Das Nettoeinkommen (Einkünfte abzüglich Miete und Kredit, wobei
+  nach § 10 Abs 5 Satz 4 StbG einmalig der Wert der vollen freien Station, 2026 386,43 Euro,
+  unberücksichtigt bleibt) muss im Durchschnitt dem Durchschnitt der Richtsätze der letzten drei Jahre
+  entsprechen. Mit einem
   Jahr Arbeitslosengeld in diesem Zeitraum reicht es nicht; Dilara kann aber einen anderen
   36-Monats-Zeitraum der letzten sechs Jahre geltend machen (hier: die letzten sechs Monate und
   die 30 Monate vor dem Arbeitslosengeld), in dem es reicht, solange die letzten sechs Monate dabei
-  sind (`dilara_lebensunterhalt`, `dilara_lebensunterhalt_luecke`).
+  sind (`dilara_lebensunterhalt`, `dilara_lebensunterhalt_luecke`). Der Betrag nach Satz 4 zählt: Mit
+  650 Euro Aufwendungen (Fassung des Falls bis 11. 12. 2026) hätte auch der Zeitraum mit dem
+  Arbeitslosengeld gereicht (`luecke_bei_650_euro`).
 * **Deutschnachweis und Prüfung:** Ohne bestandene Prüfung und ohne Schulabschluss in Geschichte und
   Sozialkunde fehlen die Nachweise nach § 10a, auch wenn alles andere stimmt
   (`dilara_ohne_pruefung`).
@@ -69,12 +74,12 @@ Modulen: StbG 1985 § 10 (`NOR40278073`), § 10a (`NOR40193317`), § 11 (`NOR401
   nach einer Unterbrechung (Aufrufer liefert die Monate seit der letzten rechtmäßigen Einreise) und
   die Frage, ob der Fremde „niedergelassen“ war.
 * Die Abwägung des Gesamtverhaltens nach § 11, die Beibehaltung (§ 28), Gebühren, Verfahren und die
-  Staatsbürgerschaftsprüfung selbst. Lebensunterhalt: der einmalige Freibetrag nach § 292 Abs 3 ASVG
-  und das Kinderbetreuungsgeld. Der Fall verwendet den Richtsatz für Alleinstehende. Beim Ehegatten
+  Staatsbürgerschaftsprüfung selbst. Lebensunterhalt: Der Fall verwendet den Richtsatz für
+  Alleinstehende und den Wert der freien Station 2026 für alle Monate (Lesart, siehe
+  `StbG/Lebensunterhalt.lean`, Annahmen 2 und 5). Beim Ehegatten
   im gemeinsamen Haushalt gilt der Richtsatz für Ehepaare (§ 293 Abs 1 lit a sublit aa ASVG) und es
   kommt auf die Einkünfte beider an; das ist nicht modelliert, `dilara_ehe` setzt den Lebensunterhalt
-  deshalb als gesichert voraus. Der einmalige Freibetrag würde die Summe nur erhöhen; er ändert
-  keines der Ergebnisse (die Lücke in `monateLuecke` beträgt über 10 000 Euro).
+  deshalb als gesichert voraus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -101,18 +106,22 @@ def aufenthalt : Aufenthalt :=
   { rechtmaessigMonate := 131, niedergelassenMonate := 131, auslandMonate := 14 }
 
 /-- Die geltend gemachten 36 Monate: in den letzten zwölf Monaten 2 100 Euro, davor 1 900 Euro,
-    jeweils 650 Euro regelmäßige Aufwendungen. -/
+    jeweils 950 Euro regelmäßige Aufwendungen. -/
 def monate : List Monat :=
   (List.range 36).map fun i =>
-    { vorAntrag := i + 1, einkuenfte := if i < 12 then 210000 else 190000, aufwendungen := 65000 }
+    { vorAntrag := i + 1, einkuenfte := if i < 12 then 210000 else 190000, aufwendungen := 95000 }
 
 /-- Ein ungünstiger Verlauf der letzten 72 Monate (`vorAntrag` zählt rückwärts, 1 ist der letzte Monat
     vor dem Antrag): In den jüngsten 14 Monaten (1 bis 14) 1 900 Euro, davor zwölf Monate (15 bis 26)
-    nur 900 Euro Arbeitslosengeld, davor (ab 27) 2 100 Euro; Aufwendungen unverändert 650 Euro. -/
-def verlaufLuecke (vorAntrag : Nat) : Monat :=
+    nur 900 Euro Arbeitslosengeld, davor (ab 27) 2 100 Euro; Aufwendungen unverändert `aufwendungen`
+    Cent (im Fall 950 Euro). -/
+def verlaufLueckeMit (aufwendungen vorAntrag : Nat) : Monat :=
   { vorAntrag := vorAntrag,
     einkuenfte := if vorAntrag ≤ 14 then 190000 else if vorAntrag ≤ 26 then 90000 else 210000,
-    aufwendungen := 65000 }
+    aufwendungen := aufwendungen }
+
+/-- Der ungünstige Verlauf mit 950 Euro Aufwendungen. -/
+def verlaufLuecke (vorAntrag : Nat) : Monat := verlaufLueckeMit 95000 vorAntrag
 
 /-- Der Zeitraum der letzten 36 Monate (1 bis 36) in diesem Verlauf: enthält das Arbeitslosengeld. -/
 def monateLuecke : List Monat := (List.range 36).map fun i => verlaufLuecke (i + 1)
@@ -123,10 +132,11 @@ def monateAlternativ : List Monat :=
   ((List.range 6).map fun i => verlaufLuecke (i + 1)) ++
     ((List.range 30).map fun i => verlaufLuecke (i + 27))
 
-/-- Der Lebensunterhalt nach § 10 Abs 1 Z 7 für einen Zeitraum, ohne Sozialhilfe und ohne
-    Ausnahme nach Abs 1b. -/
+/-- Der Lebensunterhalt nach § 10 Abs 1 Z 7, Abs 1b und Abs 5 (`StbG.Lebensunterhalt.pruefen`) für einen
+    Zeitraum: Richtsätze 2024 bis 2026, freie Station 2026, kein Kinderbetreuungsgeld, ohne Sozialhilfe;
+    die Wertung nach Abs 1b ist verneint (Annahme des Falls: Dilara ist gesund und erwerbsfähig). -/
 def lebensunterhalt (ms : List Monat) : Bool :=
-  lebensunterhaltGesichert richtsaetze2024bis2026 ms true false
+  pruefen richtsaetze2024bis2026 freieStation2026 [] ms true .nein == .gesichert
 
 /-- Befund: Dilara erfüllt auf dem regulären Weg alle Voraussetzungen; die Verleihung ist zulässig,
     ein Anspruch besteht auf diesem Weg nicht. -/
@@ -163,8 +173,16 @@ theorem dilara_lebensunterhalt_luecke :
     ist unzulässig. -/
 theorem dilara_lebensunterhalt :
     zeitraumZulaessig monate = true ∧
-    zeitraumZulaessig ({ vorAntrag := 40, einkuenfte := 210000, aufwendungen := 65000 } :: monate.tail)
+    zeitraumZulaessig ({ vorAntrag := 40, einkuenfte := 210000, aufwendungen := 95000 } :: monate.tail)
       = false := by
+  decide
+
+/-- Befund: Mit 650 statt 950 Euro Aufwendungen reicht nach § 10 Abs 5 Satz 4 StbG (freie Station 2026)
+    auch der Zeitraum der letzten 36 Monate mit dem Arbeitslosengeld; ohne Satz 4 (`schwelleErreicht`)
+    reichte er nicht. Die Fassung des Falls bis 11. 12. 2026 rechnete ohne Satz 4. -/
+theorem luecke_bei_650_euro :
+    let ms := (List.range 36).map fun i => verlaufLueckeMit 65000 (i + 1)
+    lebensunterhalt ms = true ∧ schwelleErreicht richtsaetze2024bis2026 ms = false := by
   decide
 
 /-- Befund: Ohne bestandene Prüfung (und ohne Schulabschluss) fehlen die Nachweise nach § 10a. -/
