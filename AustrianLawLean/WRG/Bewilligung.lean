@@ -45,6 +45,13 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
 * **VwGH Ro 2016/07/0013 (14. 12. 2017), Rechtssatz J01:** „Im WRG 1959 ist keine Bestimmung vorgesehen, nach der die gemäß § 27 Abs. 3 WRG 1959 gesetzte Frist zur Wiederaufnahme des ordnungsgemäßen Betriebs einer Anlage verlängert werden kann.
   § 27 Abs. 2 WRG 1959 bezieht sich ausdrücklich nur auf die Möglichkeit der Verlängerung der gesetzlich bestimmten dreijährigen Erlöschensfrist nach § 27 Abs. 1 lit. g WRG 1959“. Im Modell: `fristMonate` betrifft nur lit g; die Frist nach Abs 3 ist nicht verlängerbar
   (nicht modelliert). Der Satz nennt die Verlängerung der dreijährigen Frist, entscheidet aber nicht, ob „bis zu fünf Jahren“ die Gesamtdauer oder die Verlängerung meint.
+* **VwGH 87/07/0079 (12. 7. 1988), Entscheidungstext (`JWT_1987070079_19880712X00`, ECLI:AT:VWGH:1988:1987070079.X00), Begründung Punkt 3 (kein Rechtssatz, nur der Entscheidungstext):** Die Anlage war seit 1. 3. 1982 betriebsunfähig. Die
+  Behörde hatte erwogen, ein Antrag „auf Verlängerung der Erlöschensfrist von drei auf fünf Jahre (§ 27 Abs. 1 lit. g und Abs. 2 WRG 1959)“ erübrige sich, „da die begehrte Fünf-Jahre-Frist auch im Falle der Stattgebung des betreffenden Antrages mit 1. März 1987
+  abgelaufen wäre“. Der VwGH weist die Beschwerde ab: „Da, ausgehend von der unbedenklichen Annahme, die Anlage der Beschwerdeführerin habe sich seit 1. März 1982 nicht mehr in betriebsfähigem Zustand befunden, eine Fristverlängerung gemäß § 27 Abs. 2
+  WRG 1959 äußerstenfalls bis 1. März 1987 zulässig gewesen wäre, ist die beschwerdeführende Gesellschaft durch die nach diesem Zeitpunkt ergangene ersatzlose Aufhebung der von der Erstinstanz ausgesprochenen Fristerstreckung bis 31. Mai 1987 […] nicht verletzt worden.“
+  **Issue #137 gelöst:** „Bis zu fünf Jahren“ ist die Gesamtdauer der Erlöschensfrist (fünf Jahre ab Beginn der Betriebsunfähigkeit), nicht eine Verlängerung um fünf weitere Jahre (3 + 5). Der Gerichtshof begründet es nicht ausführlich, die Rechnung (Betriebsunfähigkeit
+  seit 1. 3. 1982, äußerstenfalls bis 1. 3. 1987) trägt aber die Abweisung. Die Rechtssätze der Entscheidung (RS 1, Stammrechtssatz, `JWR_1987070079_19880712X01`) sagen dazu nichts; spätere Entscheidungen im RIS rechnen nicht anders. Die Normfassung ist seit dem Stand 1. 1. 1991 unverändert
+  (`NOR12130564`, Fassung 1991; `NOR12141094`, Fassung 2000).
 
 ## Modellannahmen
 
@@ -58,8 +65,8 @@ Abgefragt: `ris.py judikatur "WRG 1959 §27" --gericht Vwgh --text` (die ersten 
   ob das AVG auf diese Frist der Behörde anzuwenden ist, wurde nicht geprüft (Annahme).
 * **Eingabe `monate` (§ 27 Abs 1 lit g):** die Monate, in denen die zur Wasserbenutzung nötigen Vorrichtungen weggefallen, zerstört oder (wesentliche Teile) betriebsunfähig sind (Rechtssatz L03); wer eine betriebsfähige Anlage bloß nicht benutzt, erfüllt
   lit g nicht (dafür § 27 Abs 3: Fristsetzung zur Wiederaufnahme, `wiederaufnahmefristZulaessig`).
-* **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ kann die Gesamtdauer der Frist oder die Verlängerung meinen. Das Modell nimmt die geltende Frist als Eingabe (`fristMonate`, 36 ohne Verlängerung);
-  zu dieser Frage wurde im RIS keine Rechtsprechung gefunden (Abfrage siehe oben), sie ist als offene Rechtsfrage vermerkt.
+* **Abs 2 des § 27:** „bis zu fünf Jahren verlängern“ meint die Gesamtdauer der Erlöschensfrist (VwGH 87/07/0079, Entscheidungstext, siehe oben; Issue #137 gelöst). `verlaengerteFrist` begrenzt die geltende Frist deshalb auf 60 Monate (`hoechstfristMonate`);
+  die Behörde entscheidet im Einzelfall, wie weit sie verlängert (Eingabe `gewuenscht`, Ermessen und die außerordentliche oder wirtschaftliche Schwierigkeiten sind nicht modelliert). Bleibt die Verlängerung aus, gilt die Frist von 36 Monaten.
 
 ## Befunde
 
@@ -149,8 +156,16 @@ def wiederverleihung (antrag ablauf : Datum) (oeffentlicheInteressenImWeg beacht
 
 /-- § 27 Abs 1 lit g WRG: Das Wasserbenutzungsrecht erlischt, wenn die Unterbrechung der Wasserbenutzung wegen Wegfall oder Zerstörung der Vorrichtungen „über drei Jahre“ gedauert hat. `monate` zählt
     die Monate, in denen die Vorrichtungen weggefallen, zerstört oder betriebsunfähig sind (VwGH Ra 2024/07/0106, Rechtssatz L03: maßgebend ist der betriebsunfähige Zustand); die Nichtbenutzung einer betriebsfähigen Anlage zählt nicht
-    (dafür Abs 3). `fristMonate` ist die geltende Frist (36, bei einer Verlängerung nach Abs 2 mehr, siehe Annahmen). Erlöschen mit Eintritt der Voraussetzungen, ohne Bescheid (VwGH Ra 2024/07/0106, Rechtssatz L06). -/
+    (dafür Abs 3). `fristMonate` ist die geltende Frist (36, bei einer Verlängerung nach Abs 2 höchstens 60, siehe `verlaengerteFrist`). Erlöschen mit Eintritt der Voraussetzungen, ohne Bescheid (VwGH Ra 2024/07/0106, Rechtssatz L06). -/
 def erloschenDurchUnterbrechung (monate fristMonate : Nat) : Bool := decide (fristMonate < monate)
+
+/-- § 27 Abs 2 WRG: Die Behörde kann die Frist „bis zu fünf Jahren verlängern“. „Bis zu fünf Jahren“ ist die Gesamtdauer der Frist (VwGH 87/07/0079, 12. 7. 1988: bei Betriebsunfähigkeit seit 1. 3. 1982 war eine Fristverlängerung
+    „äußerstenfalls bis 1. März 1987“ zulässig): 60 Monate ab Beginn der Betriebsunfähigkeit. -/
+def hoechstfristMonate : Nat := 60
+
+/-- § 27 Abs 1 lit g, Abs 2 WRG: Die geltende Erlöschensfrist in Monaten, wenn die Behörde eine Frist von `gewuenscht` Monaten festsetzt: nie unter den gesetzlichen 36 Monaten (ohne Verlängerung) und nie über der Gesamtdauer von 60 Monaten
+    (`hoechstfristMonate`). Ob die Voraussetzungen („außerordentliche oder wirtschaftliche Schwierigkeiten“) vorliegen und wie weit verlängert wird, ist Ermessen der Behörde und hier die Eingabe `gewuenscht`. -/
+def verlaengerteFrist (gewuenscht : Nat) : Nat := max 36 (min gewuenscht hoechstfristMonate)
 
 /-- § 27 Abs 3 Satz 1 WRG: Die Frist zur Wiederaufnahme des Betriebs ist angemessen und „mindestens mit einem Jahre zu bemessen“ (hier in Monaten): zulässig ab zwölf Monaten. -/
 def wiederaufnahmefristZulaessig (monate : Nat) : Bool := decide (12 ≤ monate)
@@ -239,6 +254,22 @@ theorem verlaengerung_verschiebt (monate f1 f2 : Nat) (h : f1 ≤ f2) (e : erlos
   unfold erloschenDurchUnterbrechung at *
   simp only [decide_eq_true_eq] at *
   omega
+
+/-- Die verlängerte Frist liegt immer zwischen 36 und 60 Monaten (§ 27 Abs 1 lit g, Abs 2; VwGH 87/07/0079). -/
+theorem verlaengerte_frist_grenzen (g : Nat) : 36 ≤ verlaengerteFrist g ∧ verlaengerteFrist g ≤ 60 := by
+  unfold verlaengerteFrist hoechstfristMonate
+  omega
+
+/-- Issue #137, Beispiel: Anlage seit 1. 1. 2020 betriebsunfähig. Mit der größten Verlängerung (gesamt fünf Jahre) ist das Recht mit Ablauf von 60 Monaten, also Ende 2024, noch nicht erloschen, im 61. Monat (ab 1. 1. 2025) erloschen; auch ein
+    Antrag auf mehr als fünf Jahre (hier 96 Monate, die Lesart 3 + 5) ändert daran nichts. Die frühere Lesart (Verlängerung um fünf Jahre auf 96 Monate) würde das Recht im 61. Monat noch bestehen lassen (Gegenprobe, ohne `verlaengerteFrist`). Beide Ausgänge kommen vor. -/
+theorem frist_gesamtdauer_beispiel :
+    erloschenDurchUnterbrechung 60 (verlaengerteFrist 60) = false ∧
+    erloschenDurchUnterbrechung 61 (verlaengerteFrist 60) = true ∧
+    erloschenDurchUnterbrechung 61 (verlaengerteFrist 96) = true ∧
+    erloschenDurchUnterbrechung 61 96 = false := by decide
+
+/-- Ohne Verlängerung bleibt es bei 36 Monaten: im 37. Monat erloschen. -/
+theorem ohne_verlaengerung_36 : erloschenDurchUnterbrechung 37 (verlaengerteFrist 0) = true ∧ erloschenDurchUnterbrechung 36 (verlaengerteFrist 0) = false := by decide
 
 /-- Die Betriebsunfähigkeit zählt als Unterbrechung, eine Renovierung nicht als Nutzung (VwGH Ra 2024/07/0106, Rechtssätze L03 bis L05, Anwendung auf die Eingabe `monate`; Zahlenbeispiel, ausgewiesen): Ist die Anlage
     38 Monate betriebsunfähig (auch wenn sie renoviert wird), ist das Recht erloschen. -/
