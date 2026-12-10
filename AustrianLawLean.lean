@@ -1210,3 +1210,6 @@ import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.BStMG.VignetteAuslegung
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.StGB.Analogieverbot
+import AustrianLawLean.Grundlagen.Abwaegung
+import AustrianLawLean.Fragen.Wertung
+import AustrianLawLean.Grundlagen.Wertung

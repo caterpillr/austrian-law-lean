@@ -1035,6 +1035,7 @@
       "dokumentnummer": "NOR12018602",
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/MRG/Mietvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertrag.lean",
@@ -47986,6 +47987,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
+        "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
       ]

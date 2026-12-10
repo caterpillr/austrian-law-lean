@@ -39,6 +39,16 @@ def _bgbl_doc(teil: str, nr: str, datum: str, kurztitel: str, titel: str | None 
 
 
 class TestRisTools(unittest.TestCase):
+    def test_judikatur_params_suchworte(self):
+        p = ris.judikatur_params(None, "bewegliches System", "Justiz", 10)
+        self.assertEqual(p["Suchworte"], "bewegliches System")
+        self.assertNotIn("Norm", p)
+        p = ris.judikatur_params("ABGB §879", None, "Justiz", 10)
+        self.assertEqual(p["Norm"], "ABGB §879")
+        self.assertNotIn("Suchworte", p)
+        p = ris.judikatur_params("ABGB §879", "sittenwidrig", "Vwgh", 10)
+        self.assertEqual((p["Norm"], p["Suchworte"], p["Applikation"]), ("ABGB §879", "sittenwidrig", "Vwgh"))
+
     def test_norm_nummer(self):
         self.assertEqual(ris.norm_nummer("§ 11a"), "11a")
         self.assertEqual(ris.norm_nummer("Art. 44"), "44")
