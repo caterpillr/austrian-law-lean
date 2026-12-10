@@ -9486,6 +9486,17 @@
       ]
     },
     {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40041557",
+      "notiz": "Nur Abs 2 zitiert, als Vorbild des § 9 AbgEO (ErläutRV 981 BlgNR XXIV. GP, Issue #377).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
@@ -43696,6 +43707,10 @@
       "dokumentnummer": "NOR40124333",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollzug.lean"
+      ],
+      "notiz": "Altfassung NOR12042245 (Stand 1. 1. 2009, ohne Samstage und Uhrzeiten) in AbgEO/Vollzug.lean zur Herkunft der Neufassung durch BGBl. I Nr. 111/2010 zitiert (Issue #377).",
+      "historisch": [
+        "NOR12042245"
       ]
     },
     {
@@ -46137,6 +46152,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "EO §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
       ],
       "gesichtet": []
     },

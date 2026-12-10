@@ -31,6 +31,30 @@ Abgefragt: `ris.py judikatur "AbgEO §9" --gericht Vwgh --text` und `ris.py judi
 jeweils null Treffer. Auch zu `BAO §108` gibt es Rechtsprechung (siehe `BAO.Fristen`), aber keine, die die Frist des § 6a
 AbgEO ausdrücklich behandelt. „Keine Rechtsprechung gefunden“ heißt hier nur: bei diesen Abfragen nichts.
 
+## Herkunft des § 9 und Parallelnorm der EO (Issue #377, teilweise)
+
+* **Frühere Fassung** (`NOR12042245`, Stand 1. 1. 2009): „An Sonntagen und gesetzlichen Feiertagen sowie zur Nachtzeit dürfen
+  Vollstreckungshandlungen nur in dringlichen Fällen mit Erlaubnis des Vorstandes des Finanzamtes oder seines Vertreters vorgenommen
+  werden.“ Samstage und die Uhrzeiten „von 22 bis 6 Uhr“ kamen erst mit der Neufassung durch BGBl. I Nr. 111/2010 (Budgetbegleitgesetz
+  2011, Art. 79 Z 1, in Kraft am 31. Dezember 2010).
+* **Materialien** (nicht bindend): ErläutRV 981 BlgNR XXIV. GP, zu Art. 79 Z 1 und 2, S. 146: „Durch die vorgesehenen Änderungen erfolgen
+  Anpassungen an die einschlägigen Bestimmungen für das gerichtliche Exekutionsverfahren (§ 30 Abs. 2 EO bzw. § 294 Abs. 2 EO iVm § 106
+  ZPO).“
+* **§ 30 Abs 2 EO** (`NOR40041557`, seit 1. Jänner 2004; inhaltlich gleich, § 9 AbgEO spricht von Vollstreckung statt Exekution): „An
+  Samstagen, Sonntagen und gesetzlichen Feiertagen sowie von 22 bis 6 Uhr darf das Vollstreckungsorgan Exekutionshandlungen nur 1. in
+  dringenden Fällen, insbesondere wenn der Zweck der Exekution nicht anders erreicht werden kann, oder 2. wenn ein Vollzugsversuch an
+  Werktagen zur Tageszeit erfolglos war, vornehmen.“ Die Erläuterungen zur EO-Novelle 2003 (ErläutRV 39 BlgNR XXII. GP, Materialien S. 32;
+  nur als gescanntes PDF auf parlament.gv.at, Text per Texterkennung gelesen) beschreiben die Regel so: „§ 30 Abs. 2 enthält die derzeitige
+  Regelung des Abs. 1, wann eine Exekutionshandlung am Wochenende, an einem Feiertag oder zur Nachtzeit durchgeführt werden kann.“
+* **Rechtsprechung zur Parallelnorm:** `ris.py judikatur "EO §30" --gericht Justiz` liefert zwei Rechtssätze, keiner zu Uhrzeit oder
+  Werktag (RS0000687: „Der 8. Dezember 1954 war kein gesetzlicher Feiertag.“; RS0110840 betrifft Übersetzungen ausländischer Titel). Die
+  Volltextsuche der Justiz nach „22 bis 6 Uhr“ (vier Treffer, alle zu Lärm nach § 364 ABGB) und „Werktagen zur Tageszeit“ (null Treffer)
+  ergab nichts Einschlägiges (Abfragen am 10. Dezember 2026).
+* **Ergebnis:** § 9 ist der EO nachgebildet; Rechtsprechung zur EO-Parallele kann die Fragen künftig klären. Zur Frage „Werktag“ in Z 2
+  stützen die Materialien zur EO die Lesart des Modells: Die Sperrzeit ist „am Wochenende, an einem Feiertag oder zur Nachtzeit“, ein
+  „Werktag zur Tageszeit“ also die Zeit außerhalb davon (der Samstag gehört zum Wochenende). Ob 22:00 Uhr und 6:00 Uhr selbst dazugehören,
+  sagen weder Gesetz noch Materialien.
+
 ## Befunde
 
 * **Vier Ausgänge für die Tageszeit (`zeit_beispiele`):** Zur regulären Zeit ist jede Vollstreckungshandlung zulässig; in
@@ -48,11 +72,13 @@ AbgEO ausdrücklich behandelt. „Keine Rechtsprechung gefunden“ heißt hier n
 ## Annahmen und Lesarten
 
 * **Uhrzeit:** Die Grenzen „von 22 bis 6 Uhr“ sind in der Bibliothek einschließlich beider Grenzen modelliert (`Grundlagen.Uhrzeit`).
-  Das Gesetz sagt nicht, ob 22:00 Uhr und 6:00 Uhr selbst noch dazugehören (Lesart, keine Rechtsprechung gefunden).
+  Das Gesetz sagt nicht, ob 22:00 Uhr und 6:00 Uhr selbst noch dazugehören (Lesart, keine Rechtsprechung gefunden, auch nicht zu
+  § 30 Abs 2 EO, dem § 9 nachgebildet ist).
 * **Feiertage:** Ein „gesetzlicher Feiertag“ ist ein Tag der Liste des Kalenders, der nicht in `keineFeiertage` steht (Karfreitag
   und 24. Dezember sind es nicht). Welche Tage das sind, liefert der Aufrufer.
 * **„Werktag“ in Z 2:** Das Modell nimmt als Werktag des früheren Versuchs jeden Tag außerhalb der Sperrzeit (kein Samstag,
-  Sonntag, Feiertag); Z 2 verlangt „zur Tageszeit“, die Zeit außerhalb von 22 bis 6 Uhr (Lesart).
+  Sonntag, Feiertag); Z 2 verlangt „zur Tageszeit“, die Zeit außerhalb von 22 bis 6 Uhr (Lesart, gestützt durch die Materialien zur
+  Parallelnorm § 30 Abs 2 EO, siehe „Herkunft des § 9“).
 * **Beschwerdefrist:** Die Rechnung folgt § 108 BAO (Beginn nicht mitgerechnet; Ende verschoben). Ob für die Einbringung der
   Postlauf nach § 108 Abs 4 BAO zählt oder das Einlangen maßgeblich ist, ist ein Parameter (`einlangenMassgeblich`; VwGH
   Ro 2024/16/0009 zu § 108 Abs 4 BAO im Modul `BAO.Fristen`).
