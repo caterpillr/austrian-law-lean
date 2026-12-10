@@ -31,6 +31,11 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §1" --gericht Justiz` (0 Treffe
 
 **Annahmen und Lesarten:** Die Fassung ab 2028 hat keine Rechtsprechung; dass „Barwert des Auszahlungsbetrages durch Beiträge des Arbeitgebers …“ den vom Arbeitgeber (und lohngestaltend) finanzierten Teil des Barwertes meint und Eigenbeiträge ausscheidet, ist die Lesart des Modells (**Issue-Kandidat**). Dass die Grenze im Jahr 2028 20 000 Euro beträgt, folgt aus der Lage von § 1 Abs 2a (der Vergleichswert ist der Index vom Jänner 2028, ein neuer Betrag gilt frühestens ab 1. Jänner 2029). Wann der Fall des § 5 Abs 4 zweiter Satz BPG vorliegt, ist ein Parameter (das BPG ist nicht modelliert).
 
+**Issue #326, Fragen zu den Eigenbeiträgen ab 2028 und zur eingetragenen Partnerschaft, teilweise (Stand 10. 12. 2026):**
+* **Eigenbeiträge:** Der Wortlaut sagt es selbst („geleistete Eigenbeiträge des Anwartschaftsberechtigten haben unberücksichtigt zu bleiben“, siehe oben). Die Materialien (RV 592 BlgNR XXVIII. GP, Art 9 „Zu Z 1 und Z 2 (§ 1 Abs. 2 Z 1 und Abs. 2a PKG)“, www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf) bestätigen die Lesart des Modells: „Der Abfindungsgrenzbetrag soll auf 20 000 Euro angehoben werden. Weiters soll geregelt werden, dass geleistete Eigenbeiträge des Anwartschaftsberechtigten bei der Beurteilung, ob der Abfindungsgrenzbetrag erreicht wird, unberücksichtigt zu bleiben haben.“ Offen bleibt, was das Wort „Eigenbeiträge“ im Einzelnen umfasst (der Wortlaut nimmt die lohngestalteten Beiträge nach § 68 Abs 5 Z 1 bis 6 EStG 1988 ausdrücklich in die Grenze auf); das Modell nimmt die Aufteilung als Parameter (`Barwerte`). Die Erläuterungen zu Art 10 Z 4 (§ 5 Abs 4 BPG) rechnen ein Beispiel für die halbe Grenze: Unverfallbarkeitsbetrag 10 500 Euro, davon 800 Euro freiwillig geleistete Beiträge des Anwartschaftsberechtigten, Ende des Arbeitsverhältnisses 2028 vor dem Leistungsfall: Barabfindung möglich, „da der Unverfallbarkeitsbetrag (ohne Berücksichtigung der außer Acht zu lassenden Eigenbeiträge) unter dem Wert von 10.000 Euro liegt“ (`rv592_beispiel_eigenbeitraege`; die Rechnung des Beispiels gehört zum BPG, das Modell wendet dieselben Zahlen auf § 1 Abs 2 PKG an). Die Abfindung freiwillig geleisteter Eigenbeiträge selbst (laut Materialien bei Beendigung des Arbeitsverhältnisses immer möglich) ist BPG und nicht modelliert. Materialien binden nicht.
+* **Eingetragene Partnerschaft in Z 2:** Nichts Neues, das die Frage entscheidet. § 1 Abs 2 Z 2 nennt nur die Wiederverehelichung. Die Aufzählung des § 43 Abs 1 EPG (NOR40233249, sinngemäß anwendbare Bestimmungen für Ehegatten) enthält das PKG nicht (Abfrage „Pensionskass“ im Text von § 43: kein Treffer). § 5 Z 2 lit b PKG spricht von „Witwer-, Witwen- und Waisenpension“; erst § 12b Abs 1 Z 2 (ab 2028) nennt „Ehegatten und eingetragene Partner“ ausdrücklich. Das ist ein Hinweis, keine Entscheidung; die Frage bleibt offen.
+Abgefragt (Issue #326, Stand 10. 12. 2026): OGD-API Justiz und VwGH mit „Pensionskasse Abfindung Eigenbeiträge Barwert“ (0 Treffer); Websuche und ErläutRV 592 d.B. gelesen (Zusammenfassung des Textes nur an der Quelle geprüft); Ausschussbericht nicht gelesen.
+
 ## Nicht modelliert
 
 * Die Rechenregel der Valorisierung: Wann „seine Veränderung … den Betrag von 300 Euro übersteigt oder unterschreitet“ (Schritte zu 300 Euro, Index 1996 bzw. 2025, Julibasis), steht nicht im Modell. Es prüft nur, ob ein kundgemachter Wert in Schritten von 300 Euro zum Grundbetrag passt (`schrittwert`).
@@ -175,6 +180,15 @@ theorem eigenbeitraege_ohne_wirkung (g : Option Nat) (h : Bool) (a e1 e2 : Nat) 
 theorem fassung2028_gegen_2026 :
     abfindung2027 (some 2000000) ⟨1500000, 1000000⟩ false false = .unzulaessig ∧
     abfindung2028 (some 2000000) false ⟨1500000, 1000000⟩ false false = .zulaessigBarwertGrenze := by decide
+
+/-- Issue #326, Beispiel der Materialien (RV 592 d.B., Art 10 Z 4, in der Rechnung des Modells): halbe Grenze
+    (10 000 Euro), Gesamtbetrag 10 500 Euro, davon 800 Euro Eigenbeiträge: Die Abfindung ist ab 2028 zulässig (9 700 Euro
+    zählen). Die Gegenseite: 10 500 Euro, die ganz vom Arbeitgeber stammen, überschreiten die halbe Grenze. Mit einer
+    angenommenen Grenze von 10 000 Euro und der Zählung des Gesamtbetrages (Fassung bis 2027) wäre sie unzulässig. -/
+theorem rv592_beispiel_eigenbeitraege :
+    abfindung2028 grenze2028 true ⟨970000, 80000⟩ false false = .zulaessigBarwertGrenze ∧
+    abfindung2028 grenze2028 true ⟨1050000, 0⟩ false false = .unzulaessig ∧
+    abfindung2027 (some 1000000) ⟨970000, 80000⟩ false false = .unzulaessig := by decide
 
 /-- Plausibilitätsprüfung der Schritte (ausgewiesen): Beide Grundbeträge sind sie selbst, ein Schritt von
     300 Euro darüber oder darunter passt, 150 Euro daneben nicht. -/

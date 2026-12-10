@@ -30,6 +30,11 @@ Abgefragt (9. 12. 2026): `ris.py judikatur "PKG §19" --gericht Justiz` (2 Treff
 
 **Annahmen und Lesarten:** „Mit Ende des dritten Monats, nach dem die Information … zur Verfügung gestellt wurde“ liest das Modell als das Ende des dritten Kalendermonats nach dem Monat der Zurverfügungstellung; eine Kürzung wirkt zulässig erst für Zeiträume nach diesem Ende (Lesart, keine Rechtsprechung gefunden; **Issue-Kandidat**). Dass die sieben Jahre am Tag der Entscheidung beginnen und mit dem Tag gleicher Benennung enden (`plusJahre 7`, § 902 Abs 2 ABGB), ist eine Annahme: Das Gesetz sagt nicht, wann die Aufbewahrungsfrist beginnt (Lesart). Wann die Information „zur Verfügung gestellt“ ist (Zugang), ist Parameter.
 
+**Issue #326, Fragen zu § 19 Abs 4 und § 19b, teilweise (Stand 10. 12. 2026):**
+* **§ 19 Abs 4 Satz 5 („Ende des dritten Monats“):** Die Materialien zu dieser Fassung (RV 206 BlgNR XXVI. GP, Erläuterungen „Zu § 19 Abs. 4“, www.parlament.gv.at/dokument/XXVI/I/206/fname_699847.pdf; Novelle BGBl. I Nr. 81/2018, der Wortlaut von Satz 5 steht dort schon so) sagen: „In der Praxis wird die Änderung der Pensionshöhe rückwirkend per 1.1. berechnet und die – positive wie negative – Veränderung der Pensionshöhe erfolgt sodann im Rahmen der Auszahlung der Monatspension einschließlich der ersten Sonderzahlung Ende Mai/Anfang Juni. Dafür hätte die Information über die Pensionskürzung somit bis Ende Februar zu erfolgen und somit gesondert von der Kontoinformation.“ Das passt zur Rechnung in Kalendermonaten (Information im Februar, drittes Monatsende danach: 31. Mai, `kuerzungsende_ende_februar`); es unterscheidet aber nicht gegen eine Rechnung nach Tagen (28. Februar plus drei Monate ist der 28. Mai), und es sagt nicht, ob die Ende Mai ausgezahlte Pension schon gekürzt sein darf. Die Materialien binden nicht; Lesart bleibt.
+* **§ 19b Abs 1 Satz 2 (Beginn der Aufbewahrungsfrist):** Die Materialien zur Einführung von § 19b (RV 1749 BlgNR XXIV. GP, Erläuterungen „Zu § 19b PKG“, www.parlament.gv.at/dokument/XXIV/I/1749/fname_250229.pdf) behandeln die Information vor dem Wechsel („Eine solche Entscheidung setzt aber ausreichende Information des Anwartschaftsberechtigten voraus.“), nicht die Aufbewahrung. Als Parallele zur Fristrechnung (kein Beleg für § 19b, Analogie) nennt § 212 Abs 2 UGB für die siebenjährige Aufbewahrung der Unternehmensunterlagen: „Die Frist läuft vom Schluß des Kalenderjahrs an, für das die letzte Bucheintragung vorgenommen, das Inventar aufgestellt, die Eröffnungsbilanz und der Jahresabschluß festgestellt, der Konzernabschluß aufgestellt oder der Geschäftsbrief empfangen oder abgesendet worden ist.“ (NOR40167603). Die Aufzeichnungen nach § 19b sind dort nicht genannt; dass die Frist wie in § 212 UGB erst mit dem Kalenderjahresende beginnt, ist deshalb nicht belegt. Das Modell bleibt beim Tag der Entscheidung (`plusJahre 7`); bei Beginn mit Jahresende wäre die Pflicht länger, nie kürzer. Zusätzlich verlangt Satz 3 (im Zitat oben ausgelassen): „Die Aufzeichnungen sind auf einem Datenträger aufzubewahren, damit diese der FMA auch in Zukunft unverzüglich zugänglich gemacht werden können.“ (nicht modelliert).
+Abgefragt (Issue #326, Stand 10. 12. 2026): OGD-API Justiz und VwGH mit „Pensionskasse Kürzung dritten Monats Information“ (0 Treffer); Websuche nach Erläuterungen zu § 19b PKG: keine Aussage zur Aufbewahrungsfrist; die Materialien zur Einführung von § 19b (RV 1749 d.B.) sagen nichts zur Aufbewahrung.
+
 ## Nicht modelliert
 
 * Form und Inhalt der Informationen nach § 19 (Abs 1a, 2 bis 3, 5 bis 6): die jährliche Leistungsinformation und Renteninformation (Abs 3), die allgemeinen Informationen (Abs 2a), die Mitteilungspflichten des Arbeitgebers und der Berechtigten (Abs 1), die Verordnung der FMA (Abs 6) und die Auskunft an die Interessenvertretung (Abs 5c).
@@ -72,6 +77,13 @@ theorem kuerzungsende_spaeter_alle_monate :
 theorem kuerzung_grenze :
     kuerzungsende ⟨2027, 1, 15⟩ = ⟨2027, 4, 30⟩ ∧
     kuerzungZulaessig ⟨2027, 1, 15⟩ ⟨2027, 5, 1⟩ = true ∧ kuerzungZulaessig ⟨2027, 1, 15⟩ ⟨2027, 4, 30⟩ = false := by decide
+
+/-- Issue #326: Das Beispiel der Materialien (Information über die Kürzung bis Ende Februar): Information am 28. Februar
+    2027, Ende des dritten Monats ist in der Lesart des Modells der 31. Mai 2027; eine Kürzung ab 1. Juni 2027 ist
+    zulässig, ab 31. Mai 2027 nicht. -/
+theorem kuerzungsende_ende_februar :
+    kuerzungsende ⟨2027, 2, 28⟩ = ⟨2027, 5, 31⟩ ∧
+    kuerzungZulaessig ⟨2027, 2, 28⟩ ⟨2027, 6, 1⟩ = true ∧ kuerzungZulaessig ⟨2027, 2, 28⟩ ⟨2027, 5, 31⟩ = false := by decide
 
 /-- Über den Jahreswechsel und mit Schaltjahr: Information am 30. November 2027: Ende des dritten Monats ist der
     29. Februar 2028 (Schaltjahr); Information am 31. Dezember 2026: der 31. März 2027. -/

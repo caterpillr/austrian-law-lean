@@ -20121,6 +20121,17 @@
       ]
     },
     {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "212",
+      "dokumentnummer": "NOR40167603",
+      "dateien": [
+        "AustrianLawLean/PKG/Information.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 als Parallelnorm zitiert (Beginn der Aufbewahrungsfrist; Issue #326, Analogie)"
+    },
+    {
       "kurz": "VGG",
       "gesetzesnummer": "20011654",
       "art": "§",
@@ -23391,6 +23402,17 @@
         "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Sonderzahlungen bis zum 60fachen der Höchstbeitragsgrundlage, Issue #365)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "266",
+      "dokumentnummer": "NOR12093783",
+      "dateien": [
+        "AustrianLawLean/PKG/Standardprodukt.lean"
+      ],
+      "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
     },
     {
       "kurz": "Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025)",
@@ -39795,9 +39817,10 @@
         "NOR40154956"
       ],
       "dateien": [
-        "AustrianLawLean/EPG/Aufteilung.lean"
+        "AustrianLawLean/EPG/Aufteilung.lean",
+        "AustrianLawLean/PKG/Abfindung.lean"
       ],
-      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut"
+      "notiz": "nur Abs 1 Z 27 zitiert (Issue #165); NOR40154956 = Fassung ab 1. 8. 2013 (AdRÄG 2013), gleicher Wortlaut; für das PKG nur die Aufzählung in Abs 1 durchsucht (PKG nicht genannt; Issue #326)"
     },
     {
       "kurz": "ABGB",
