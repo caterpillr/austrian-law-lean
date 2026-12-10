@@ -86,26 +86,31 @@ Abs 6: Abfrage `ris.py judikatur "AMPFG §11" --gericht Vwgh` am 10. 12. 2026, 0
   Beitragsgrundlage innerhalb der Grenzen des § 2a (2026 nicht kundgemacht), mindert § 2a Abs 5 den Beitrag
   (`selbstaendig_staffel`, Lesart); ob schon das Viertel dort liegt, ist ohne die Grenzen nicht zu sagen.
 * **Die Staffel hat Sprungstellen: ein Cent mehr Beitragsgrundlage, weniger übrig (`sprung_weniger_uebrig`):** Für alle
-  streng geordneten Grenzen ab 5 Euro, jedes Jahr ab 2026 und beide Lagen gilt: Steigt an einer Grenze der Satz, bleibt nach dem
+  streng geordneten Grenzen ab 5 Euro, jedes Jahr ab 2026 (nach 2027 mit der Lesart der Annahme (7)) und beide Lagen gilt: Steigt an einer Grenze der Satz, bleibt nach dem
   Arbeitslosenversicherungsbeitrag mit einem Cent mehr Beitragsgrundlage weniger übrig als genau auf der Grenze, denn der höhere
   Satz gilt für die ganze Beitragsgrundlage, nicht nur für den Teil über der Grenze. 2026 steigt der Satz an allen drei Grenzen
   (`sprung_2026`). An der ersten Grenze kostet der eine Cent 2026 genau `g1` Cent Beitrag (`sprung_eins_2026`), bei den
   Grundbeträgen 16,48 Euro. Betrachtet wird nur dieser Beitrag; Kranken- und Pensionsversicherung und Lohnsteuer sind nicht Teil
   des Moduls.
-* **Die Nettofalle ist rund 1 Prozent der Grenze breit (`nettofalle_eins_2026`, `nettofallen_grundbetraege`):** Für alle
-  Grenzen bleibt 2026 bis knapp `g1` Cent über der ersten Grenze weniger übrig als auf der Grenze, ab `2 · g1` Cent darüber (in der
-  zweiten Stufe) wieder mindestens gleich viel. Bei den Grundbeträgen als Grenzen sind die drei Fallen 16,64, 18,34 und
-  19,06 Euro breit.
+* **Die Falle an der ersten Grenze ist 2026 zwischen 1 und 2 Prozent der Grenze breit (`falle_eins_2026`,
+  `fallen_grundbetraege`):** Für alle Grenzen bleibt 2026 nach dem Arbeitslosenversicherungsbeitrag weniger übrig als auf der
+  ersten Grenze, solange die Beitragsgrundlage weniger als `g1` Cent (1 Prozent der Grenze) darüber und noch in der zweiten Stufe
+  liegt; ab `2 · g1` Cent darüber (in der zweiten Stufe) wieder mindestens gleich viel. Bei den Grundbeträgen als Grenzen reichen
+  die drei Fallen 2026 bis 16,63, 18,33 und 19,05 Euro über die Grenze. Für die Jahre des Übergangs ist die Breite nicht
+  allgemein bewiesen (sie ist kleiner, weil die Sprünge kleiner sind).
 * **Trotz der Sprünge steigt der Beitrag mit der Beitragsgrundlage (`beitragDn_monoton`, `stufe_monoton`):** Wer mehr verdient,
-  zahlt nie weniger Beitrag, für alle Grenzen und Jahre; nur der Rest nach dem Beitrag kann sinken.
+  zahlt nie weniger Beitrag, für alle Grenzen und Jahre ab 2026 (nach 2027 mit der Lesart der Annahme (7)); nur der Rest nach dem
+  Beitrag kann sinken.
 * **Wann die Sprungstellen verschwinden (`letzte_sprungstellen`, `keine_sprungstelle_spaet`):** Bestehende Dienstverhältnisse
   haben 2031 noch eine Sprungstelle (erste Grenze, 2,5 auf 2,95 Prozent), neue 2028 (erste Grenze, 2,0 auf 2,95 Prozent); ab 2032
   bzw. 2029 gilt in jeder Stufe 2,95 Prozent und mehr Beitragsgrundlage lässt nie weniger übrig (Lesart für nicht genannte Jahre,
   Annahme (7)).
 * **Selbständige verlieren die Staffel schon 2027 (`selbstaendig_ab_2027_voll`, `selbstaendig_2026_2027`, Lesart):** § 11 Abs 6
   lässt nur § 2a Abs 1 bis 4 und 7 für Dienstverhältnisse weiter gelten, nicht Abs 5. Ab 2027 zahlen nach § 3 AlVG Versicherte daher
-  für jede Beitragsgrundlage 5,9 Prozent, nie weniger als 2026 (bei 1 600 Euro und den Grundbeträgen als Grenzen 94,40 statt 47,20
-  Euro).
+  für jede Beitragsgrundlage 5,9 Prozent, nie weniger als 2026. Ob 2026 überhaupt eine Minderung bestand, hängt von den Grenzen
+  des Jahres ab: Die kleinste wählbare Beitragsgrundlage (ein Viertel, 2 021,25 Euro) liegt über den Grundbeträgen des
+  Gesetzestextes; liegt sie nicht über der aufgewerteten ersten Grenze, zahlt sie 2026 59,62 Euro und 2027 119,25 Euro
+  (`selbstaendig_viertel`).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent. (2) Der Beitrag wird auf Cent abgerundet (der Normtext regelt die
 Rundung nicht, Annahme). (3) Die Beitragsgrundlage ist die allgemeine Beitragsgrundlage bis zur Höchstbeitragsgrundlage (30 mal
@@ -119,8 +124,13 @@ Arbeitslosenversicherungsbeitrages entsprechend vermindert wird“) lässt auch 
 (7) *AMPFG: Für Jahre, die § 11 Abs 6 nicht nennt, sagt das Gesetz nicht ausdrücklich, welcher Satz gilt.* Wortlaut: § 11 Abs 6 AMPFG (`NOR40280212`): „§ 2a samt Überschrift tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“ Die
 Tabellen nennen für bestehende Dienstverhältnisse Z 1 die Jahre 2027 bis 2031, Z 2 die Jahre 2027 bis 2029, Z 3 nur 2027; für
 neue Dienstverhältnisse Z 1 die Jahre 2027 und 2028, Z 2 nur 2027 und Z 3 gar kein Jahr. Das Modell nimmt an: In den nicht genannten Jahren und Stufen gilt der Satz nach § 2 Abs 3 (2,95 Prozent, Hälfte von 5,9 Prozent), weil § 2a
-dann nicht mehr anzuwenden ist (Lesart; `nicht_genannt_normal`). Keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ am 10. 12. 2026
-ohne Treffer. Aus dieser Lesart folgt, dass die Sprungstellen 2032 (bestehende) bzw. 2029 (neue Dienstverhältnisse) ganz
+dann nicht mehr anzuwenden ist (Lesart; `nicht_genannt_normal`). Der zweite Satz von § 11 Abs 6 lässt § 2a Abs 1 für aufrechte
+Dienstverhältnisse „weiterhin mit der Maßgabe anzuwenden“, dass der Beitragssatz „im jeweiligen Kalenderjahr wie folgt beträgt“; für
+nicht genannte Jahre sagt er nichts. Der Wortlaut ließe auch die Lesart zu, dass § 2a Abs 1 in diesen Jahren ohne Maßgabe weiter gilt
+(also wieder 0, 1 oder 2 Prozent); dann fiele der Satz etwa in der zweiten Stufe bestehender Dienstverhältnisse von 2,5 Prozent (2029)
+auf 1 Prozent (2030). Alle Sätze über Jahre nach 2027 im Abschnitt „Sprungstellen“ (`anteilDnJahr_monoton`, `beitragDn_monoton`,
+`sprung_weniger_uebrig`, `letzte_sprungstellen`, `keine_sprungstelle_spaet`) gelten unter dieser Lesart. Keine Rechtsprechung:
+VwGH-Abfrage „AMPFG §11“ am 10. 12. 2026 ohne Treffer; Materialien zur Novelle bei einer Websuche nicht gefunden. Aus dieser Lesart folgt, dass die Sprungstellen 2032 (bestehende) bzw. 2029 (neue Dienstverhältnisse) ganz
 verschwinden (`keine_sprungstelle_spaet`).
 (8) **Lesart:** Für nach § 3 AlVG
 Versicherte gilt ab 2027 keine Staffel mehr, weil § 11 Abs 6 § 2a Abs 5 nicht nennt und nur von Dienstverhältnissen spricht
@@ -409,7 +419,8 @@ def beitragDn (g : Grenzen) (dv : Dv) (jahr : Nat) (b : Nat) : Nat :=
 def nachAlv (g : Grenzen) (dv : Dv) (jahr : Nat) (b : Nat) : Nat :=
   b - beitragDn g dv jahr b
 
-/-- Ab 2032 nennt § 11 Abs 6 kein Jahr mehr: der Satz ist in jeder Stufe 2,95 vH (Lesart, siehe `nicht_genannt_normal`). -/
+/-- Ab 2032 nennt § 11 Abs 6 kein Jahr mehr: der Satz ist in jeder Stufe 2,95 vH (Lesart, siehe `nicht_genannt_normal`).
+    Ausgewiesen (liest die Definition ab). -/
 theorem anteilDnUebergang_spaet (dv : Dv) (st : Stufe) (jahr : Nat) (h : 2032 ≤ jahr) :
     anteilDnUebergang dv st jahr = 295 := by
   unfold anteilDnUebergang
@@ -463,7 +474,8 @@ theorem stufe_monoton (g : Grenzen) (b b' : Nat) (h : b ≤ b') : (stufe g b).ra
   all_goals first | (simp only [Stufe.rang]; omega) | omega
 
 /-- Befund: In jedem Jahr ab 2026 und jeder Lage steigt der Satz mit der Stufe (2026: 0, 1, 2, 2,95 vH; danach nach § 11
-    Abs 6). Gilt für alle Jahre, nicht nur für die genannten. -/
+    Abs 6, in nicht genannten Jahren mit der Lesart der Annahme (7)). Für Jahre vor 2026 rechnet das Modell mit den Sätzen 2026
+    und gilt nicht. -/
 theorem anteilDnJahr_monoton (dv : Dv) (jahr : Nat) (st st' : Stufe) (h : st.rang ≤ st'.rang) :
     anteilDnJahr dv jahr st ≤ anteilDnJahr dv jahr st' := by
   rw [anteilDnJahr_norm dv jahr st, anteilDnJahr_norm dv jahr st']
@@ -477,7 +489,8 @@ theorem anteilDnJahr_monoton (dv : Dv) (jahr : Nat) (st st' : Stufe) (h : st.ran
 theorem beitrag_monoton {b b' p p' : Nat} (hb : b ≤ b') (hp : p ≤ p') : beitrag b p ≤ beitrag b' p' :=
   Nat.div_le_div_right (Nat.mul_le_mul hb hp)
 
-/-- Befund: Mehr Beitragsgrundlage, nie weniger Beitrag. Für alle Grenzen, Jahre und Lagen steigt der
+/-- Befund: Mehr Beitragsgrundlage, nie weniger Beitrag. Für alle Grenzen, Jahre ab 2026 (Lesart der Annahme (7) für nicht
+    genannte Jahre) und Lagen steigt der
     Arbeitslosenversicherungsbeitrag des Dienstnehmers (schwach) mit der Beitragsgrundlage, trotz der Sprünge an den Grenzen. -/
 theorem beitragDn_monoton (g : Grenzen) (dv : Dv) (jahr : Nat) {b b' : Nat} (h : b ≤ b') :
     beitragDn g dv jahr b ≤ beitragDn g dv jahr b' :=
@@ -557,7 +570,7 @@ theorem weniger_uebrig (G p q : Nat) (hpq : p + 45 ≤ q) (hG : 445 ≤ G) (hq :
 
 /-- **Befund: Sprungstellen.** An jeder Grenze der Staffel, an der der Satz steigt, bleibt nach dem
     Arbeitslosenversicherungsbeitrag mit einem Cent mehr Beitragsgrundlage **weniger** übrig als genau auf der Grenze. Das gilt
-    für alle geordneten Grenzen ab 5 Euro, alle Jahre ab 2026 und beide Lagen; ob der Satz an der Grenze steigt, steht in
+    für alle streng geordneten Grenzen ab 5 Euro, alle Jahre ab 2026 (nach 2027 mit der Lesart der Annahme (7)) und beide Lagen; ob der Satz an der Grenze steigt, steht in
     der Voraussetzung `hs` (2026 steigt er an allen drei Grenzen, siehe `sprung_2026`). -/
 theorem sprung_weniger_uebrig (g : Grenzen) (dv : Dv) (jahr : Nat) (h0 : 5 ≤ g.g1) (h1 : g.g1 < g.g2)
     (h2 : g.g2 < g.g3) (st : Stufe) (hst : st ≠ .keine)
@@ -588,8 +601,8 @@ theorem sprung_weniger_uebrig (g : Grenzen) (dv : Dv) (jahr : Nat) (h0 : 5 ≤ g
       stufe_keine g (100 * g.g3 + 1) (by omega) (by omega) (by omega)]
     exact weniger_uebrig _ _ _ ha (by omega) (hq _)
 
-/-- Befund: 2026 steigt der Satz an allen drei Grenzen (0 auf 1, 1 auf 2, 2 auf 2,95 vH); damit hat die Staffel 2026 drei
-    Sprungstellen (`sprung_weniger_uebrig`). -/
+/-- Ausgewiesen (liest die Tabelle des § 2a Abs 1 ab): 2026 steigt der Satz an allen drei Grenzen (0 auf 1, 1 auf 2, 2 auf
+    2,95 vH); mit `sprung_weniger_uebrig` hat die Staffel 2026 damit drei Sprungstellen. -/
 theorem sprung_2026 (dv : Dv) :
     anteilDnJahr dv 2026 .eins < anteilDnJahr dv 2026 .zwei ∧ anteilDnJahr dv 2026 .zwei < anteilDnJahr dv 2026 .drei ∧
     anteilDnJahr dv 2026 .drei < anteilDnJahr dv 2026 .keine := by
@@ -604,11 +617,11 @@ theorem sprung_eins_2026 (g : Grenzen) (dv : Dv) (h1 : g.g1 < g.g2) :
     anteilDn2026, beitrag]
   omega
 
-/-- **Befund: Die Nettofalle an der ersten Grenze 2026 ist zwischen `g1` und `2 · g1` Cent breit.** Für alle Grenzen:
-    Liegt die Beitragsgrundlage über der Grenze, aber weniger als `g1` Cent darüber (1 vH der Grenze), bleibt nach dem
-    Beitrag weniger übrig als auf der Grenze; ab `2 · g1` Cent darüber (und noch in der zweiten Stufe) wieder mindestens
-    so viel. -/
-theorem nettofalle_eins_2026 (g : Grenzen) (dv : Dv) (b : Nat) :
+/-- **Befund: Die Falle an der ersten Grenze ist 2026 zwischen `g1` und `2 · g1` Cent breit.** Für alle Grenzen: Liegt die
+    Beitragsgrundlage über der ersten Grenze, aber weniger als `g1` Cent darüber (1 vH der Grenze) und nicht über der zweiten
+    Grenze, bleibt nach dem Arbeitslosenversicherungsbeitrag weniger übrig als auf der Grenze; ab `2 · g1` Cent darüber (und
+    nicht über der zweiten Grenze) wieder mindestens so viel. „Übrig“ heißt nach `nachAlv`, kein Nettolohn. -/
+theorem falle_eins_2026 (g : Grenzen) (dv : Dv) (b : Nat) :
     (100 * g.g1 < b → b < 100 * g.g1 + g.g1 → b ≤ 100 * g.g2 →
       nachAlv g dv 2026 b < nachAlv g dv 2026 (100 * g.g1)) ∧
     (100 * g.g1 + 2 * g.g1 ≤ b → b ≤ 100 * g.g2 →
@@ -625,13 +638,12 @@ theorem nettofalle_eins_2026 (g : Grenzen) (dv : Dv) (b : Nat) :
     · simp only [nachAlv, beitragDn, h0, Nat.mul_zero, anteilDnJahr_2026, anteilDn2026, beitrag]
       omega
 
-/-- Befund: Die Nettofallen bei den Grundbeträgen des Gesetzestextes (als Grenzen zur Veranschaulichung, kein
+/-- Befund: Die Fallen bei den Grundbeträgen des Gesetzestextes (als Grenzen zur Veranschaulichung, kein
     Kalenderjahr), 2026, an ihrem oberen Rand: An der ersten Grenze (1 648 Euro) bleibt bei 1 664,63 Euro noch weniger übrig als
     auf der Grenze, bei 1 664,64 Euro gleich viel; an der zweiten (1 798 Euro) bei 1 816,33 Euro weniger, bei 1 816,34 Euro
-    gleich viel; an der dritten (1 948 Euro) bei 1 967,05 Euro weniger, bei 1 967,06 Euro gleich viel. Die Fallen sind also
-    rund 16,64, 18,34 und 19,06 Euro breit. (Geprüft sind die Randpunkte; dass dazwischen überall weniger übrig bleibt, zeigt
-    für die erste Grenze `nettofalle_eins_2026` nur bis 16,48 Euro über der Grenze.) -/
-theorem nettofallen_grundbetraege :
+    gleich viel; an der dritten (1 948 Euro) bei 1 967,05 Euro weniger, bei 1 967,06 Euro gleich viel. (Geprüft sind die Randpunkte; dass dazwischen überall weniger übrig bleibt, zeigt
+    für die erste Grenze `falle_eins_2026` nur bis 16,48 Euro über der Grenze.) -/
+theorem fallen_grundbetraege :
     nachAlv grundbetraege .bestehend 2026 166463 < nachAlv grundbetraege .bestehend 2026 164800 ∧
     nachAlv grundbetraege .bestehend 2026 166464 = nachAlv grundbetraege .bestehend 2026 164800 ∧
     nachAlv grundbetraege .bestehend 2026 181633 < nachAlv grundbetraege .bestehend 2026 179800 ∧
@@ -666,7 +678,7 @@ theorem keine_sprungstelle_spaet (g : Grenzen) (dv : Dv) (jahr : Nat)
   simp only [nachAlv, beitragDn, hc]
   exact einheitlich_monoton hb
 
-/-- Befund: Das letzte Jahr mit Sprungstelle. Bestehende Dienstverhältnisse haben 2031 noch einen Sprung an der ersten
+/-- Ausgewiesen (liest die Tabelle des § 11 Abs 6 mit der Lesart der Annahme (7) ab): Das letzte Jahr mit Sprungstelle. Bestehende Dienstverhältnisse haben 2031 noch einen Sprung an der ersten
     Grenze (2,5 auf 2,95 vH), neue 2028 an der ersten (2,0 auf 2,95 vH); in der Übergangszeit liegt der Sprung bei neuen
     Dienstverhältnissen 2027 an der zweiten Grenze (2,0 auf 2,95 vH), an der dritten nicht mehr. -/
 theorem letzte_sprungstellen :
@@ -681,21 +693,38 @@ theorem letzte_sprungstellen :
     Dienstverhältnis, 2027, erste Grenze (0,5 auf 1,5 vH): auf 1 648 Euro bleiben 1 639,76 Euro, einen Cent darüber
     1 623,29 Euro. -/
 theorem sprung_beispiel_2027 :
-    anteilDnJahr .bestehend 2027 Stufe.eins < anteilDnJahr .bestehend 2027 Stufe.eins.naechste ∧
+    nachAlv grundbetraege .bestehend 2027 (grenzeCent grundbetraege .eins + 1) <
+      nachAlv grundbetraege .bestehend 2027 (grenzeCent grundbetraege .eins) ∧
     nachAlv grundbetraege .bestehend 2027 (grenzeCent grundbetraege .eins) = 163976 ∧
-    nachAlv grundbetraege .bestehend 2027 (grenzeCent grundbetraege .eins + 1) = 162329 := by
-  decide
+    nachAlv grundbetraege .bestehend 2027 (grenzeCent grundbetraege .eins + 1) = 162329 :=
+  ⟨sprung_weniger_uebrig grundbetraege .bestehend 2027 (by decide) (by decide) (by decide) .eins (by decide) (by decide),
+    by decide, by decide⟩
+
+/-- Beispiel (Nicht-Leerheit von `falle_eins_2026`, beide Teile): Grundbeträge als Grenzen; 1 649 Euro liegen in der Falle
+    (weniger als 16,48 Euro über der Grenze), 1 680,96 Euro (genau `2 · g1` Cent darüber) nicht mehr. -/
+example :
+    nachAlv grundbetraege .bestehend 2026 164900 < nachAlv grundbetraege .bestehend 2026 164800 ∧
+    nachAlv grundbetraege .bestehend 2026 164800 ≤ nachAlv grundbetraege .bestehend 2026 168096 :=
+  ⟨(falle_eins_2026 grundbetraege .bestehend 164900).1 (by decide) (by decide) (by decide),
+    (falle_eins_2026 grundbetraege .bestehend 168096).2 (by decide) (by decide)⟩
+
+/-- Beispiel (Nicht-Leerheit von `keine_sprungstelle_spaet`): 2032, bestehendes Dienstverhältnis, Grundbeträge als Grenzen:
+    über die frühere erste Grenze hinweg bleibt mit einem Cent mehr nicht weniger übrig. -/
+example : nachAlv grundbetraege .bestehend 2032 164800 ≤ nachAlv grundbetraege .bestehend 2032 164801 :=
+  keine_sprungstelle_spaet grundbetraege .bestehend 2032 (Or.inl ⟨rfl, by decide⟩) (by decide)
 
 /-! ## Selbständige nach dem 31. Dezember 2026 -/
 
 /-- Der Beitrag der nach § 3 AlVG Versicherten (Cent) im Jahr `jahr`: 2026 mit der Staffel nach § 2a Abs 5 (Lesart,
     `beitragSelbstStaffel`), ab 2027 voll 5,9 vH. § 11 Abs 6 lässt nur § 2a Abs 1 bis 4 und 7 für Dienstverhältnisse
-    weiter gelten, nicht Abs 5 (Lesart nach dem Wortlaut, keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ ohne Treffer). -/
+    weiter gelten, nicht Abs 5 (Lesart nach dem Wortlaut, keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ ohne Treffer). Für
+    Jahre vor 2026 gilt das Modell nicht (frühere Fassungen nicht modelliert). -/
 def beitragSelbstJahr (g : Grenzen) (jahr : Nat) (b : Nat) : Nat :=
   if jahr ≤ 2026 then beitragSelbstStaffel g b else beitrag b (satz .uebrige)
 
 /-- Befund (Lesart): Ab 2027 zahlen Selbständige mit freiwilliger Arbeitslosenversicherung für jede Beitragsgrundlage und
-    alle Grenzen den vollen Satz von 5,9 vH, also nie weniger als 2026; Dienstnehmer behalten bis 2031 eine Ermäßigung. -/
+    alle Grenzen den vollen Satz von 5,9 vH, also nie weniger als 2026. (Dienstnehmer behalten nach § 11 Abs 6 noch eine
+    Ermäßigung; das ist nicht Teil dieses Satzes.) -/
 theorem selbstaendig_ab_2027_voll (g : Grenzen) (jahr b : Nat) (h : 2027 ≤ jahr) :
     beitragSelbstJahr g jahr b = beitrag b (satz .uebrige) ∧ beitragSelbstJahr g 2026 b ≤ beitragSelbstJahr g jahr b := by
   have hj : ¬ jahr ≤ 2026 := by omega
@@ -708,11 +737,27 @@ theorem selbstaendig_ab_2027_voll (g : Grenzen) (jahr b : Nat) (h : 2027 ≤ jah
     generalize stufe g b = st at *
     cases st <;> simp_all [anteilDn2026, satzHaelfte, satz]
 
-/-- Beispiel (Nicht-Leerheit, beide Ausgänge): Mit den Grundbeträgen als Grenzen zahlt ein Selbständiger bei 1 600 Euro 2026
-    47,20 Euro, 2027 94,40 Euro; bei 2 000 Euro (über der Staffel) in beiden Jahren 118 Euro. -/
+/-- Befund (Lesart): Wählt ein Selbständiger die kleinste Beitragsgrundlage (ein Viertel der Höchstbeitragsgrundlage nach
+    § 48 GSVG 2026, 2 021,25 Euro) und liegt sie nicht über der ersten Grenze (Annahme, die Grenzen sind Parameter), zahlt er
+    2026 59,62 Euro (2,95 vH, § 2a Abs 5) und 2027 119,25 Euro (5,9 vH): der Beitrag verdoppelt sich fast. (Für 2027 ist mit
+    der Höchstbeitragsgrundlage 2026 gerechnet.) -/
+theorem selbstaendig_viertel (g : Grenzen) (h : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 ≤ 100 * g.g1) :
+    beitragSelbstJahr g 2026 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 5962 ∧
+    beitragSelbstJahr g 2027 (bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026) = 11925 := by
+  have hv : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 = 202125 := by decide
+  rw [hv] at h ⊢
+  have hs : stufe g 202125 = .eins := by
+    unfold stufe
+    simp [h]
+  simp only [beitragSelbstJahr, beitragSelbstStaffel, hs]
+  decide
+
+/-- Beispiel (Nicht-Leerheit, beide Ausgänge): Mit frei gewählten Grenzen von 2 100, 2 300 und 2 500 Euro (kein
+    Kalenderjahr) liegt das Viertel in der ersten Stufe und `selbstaendig_viertel` greift; mit den Grundbeträgen des
+    Gesetzestextes als Grenzen liegt es über der Staffel und kostet 2026 wie 2027 119,25 Euro. -/
 theorem selbstaendig_2026_2027 :
-    beitragSelbstJahr grundbetraege 2026 160000 = 4720 ∧ beitragSelbstJahr grundbetraege 2027 160000 = 9440 ∧
-    beitragSelbstJahr grundbetraege 2026 200000 = 11800 ∧ beitragSelbstJahr grundbetraege 2027 200000 = 11800 := by
+    beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2026 202125 = 5962 ∧ beitragSelbstJahr ⟨2100, 2300, 2500⟩ 2027 202125 = 11925 ∧
+    beitragSelbstJahr grundbetraege 2026 202125 = 11925 ∧ beitragSelbstJahr grundbetraege 2027 202125 = 11925 := by
   decide
 
 end AustrianLawLean.AMPFG.Arbeitslosenversicherung
