@@ -1,7 +1,7 @@
 import AustrianLawLean.MeldeG.Meldepflicht
 
 /-!
-# Fragen: Besuch, Hotel und Meldezettel
+# Fragen: Besuch, Hotel und Anmeldung
 
 Beispielfragen zu den Ausnahmen von der Meldepflicht (§ 2 MeldeG) und zur Meldung in Beherbergungsbetrieben (§ 5 MeldeG).
 Die Antworten gelten im Modell (siehe Dateikopf von `MeldeG.Meldepflicht`), mit dessen Zählung der Tage und Monate (Lesart).
@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.Fragen.Meldepflicht
 
-/-! ## Besuch und Meldezettel -/
+/-! ## Besuch in der Wohnung -/
 
 open MeldeG.Meldepflicht in
 /-- **Frage:** Meine Schwester ist nirgends sonst in Österreich gemeldet und übernachtet von Freitag, 5. März, bis Montag,
@@ -52,8 +52,8 @@ theorem frage_hin_und_her :
 /-! ## Im Hotel -/
 
 open MeldeG.Meldepflicht in
-/-- **Frage:** Ich komme um 22 Uhr im Hotel an und fülle den Meldezettel erst am nächsten Abend um 23 Uhr aus, also nach
-    25 Stunden. Ist das noch rechtzeitig?
+/-- **Frage:** Ich komme um 22 Uhr im Hotel an und gebe meine Daten für die Anmeldung erst am nächsten Abend um 23 Uhr an der
+    Rezeption bekannt, also nach 25 Stunden. Ist das noch rechtzeitig?
     **Antwort:** Nein, der Gast hat sich unverzüglich, jedenfalls aber innerhalb von 24 Stunden nach dem Eintreffen anzumelden
     (§ 5 Abs 1 MeldeG); nach mehr als 24 Stunden ist es immer zu spät, auch mit gutem Grund. -/
 theorem frage_hotel_24_stunden :
@@ -75,11 +75,11 @@ theorem frage_langzeit_hotel :
 
 open MeldeG.Meldepflicht in
 /-- **Frage:** Wir reisen als Gruppe von acht Gästen, dazu unsere Reiseleiterin, für zehn Tage ins selbe Hotel, und die
-    Reiseleiterin legt eine unterschriebene Sammelliste vor. Muss jeder von uns selbst den Meldezettel ausfüllen?
+    Reiseleiterin legt eine unterschriebene Sammelliste vor. Muss sich jeder von uns selbst im Hotel anmelden?
     **Antwort:** Nein, die Mitglieder einer mindestens acht Gäste umfassenden Reisegruppe sind mit der Sammelliste von der
     Anmeldung nach § 5 Abs 1 MeldeG ausgenommen, wenn die Gruppe nicht länger als zwei Wochen im selben Betrieb wohnt; die
-    Reiseleiterin selbst muss sich anmelden. Bei sieben Gästen gilt die Ausnahme nicht (ob die Reiseleiterin zu den acht zählt,
-    sagt das Gesetz nicht; hier ist sie nicht mitgezählt). -/
+    Reiseleiterin selbst muss sich anmelden. Bei sieben Gästen gilt die Ausnahme im Modell nicht, wenn die Reiseleiterin nicht mitgezählt
+    wird; ob sie zu den acht Gästen zählt, sagt das Gesetz nicht (offen). -/
 theorem frage_reisegruppe :
     reisegruppeAusgenommen ⟨8, true, 10⟩ false = true ∧ reisegruppeAusgenommen ⟨8, true, 10⟩ true = false ∧
     reisegruppeAusgenommen ⟨7, true, 10⟩ false = false := by
