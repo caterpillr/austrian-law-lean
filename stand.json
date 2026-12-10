@@ -40411,7 +40411,10 @@
         "AustrianLawLean/Landesverfassung/Untersuchung.lean"
       ],
       "land": "Tirol",
-      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)"
+      "notiz": "Antrag mit zehn Unterschriften, Beschluss mit Zustimmung von mindestens zehn Abgeordneten (Lesart Art 23 Abs 8; geltend seit 1. 9. 2026)",
+      "historisch": [
+        "LTI12006384"
+      ]
     },
     {
       "kurz": "Vlbg. LV",
@@ -44351,6 +44354,18 @@
         "AustrianLawLean/NO/Disziplinar.lean"
       ],
       "notiz": "Abs 1 Z 1 bis 3 (Verjährung), nur als Wortlautparallele zu § 160 Abs 1 NO zitiert (Issue #160)"
+    },
+    {
+      "kurz": "Tiroler Landtag Geschäftsordnung 2015",
+      "gesetzesnummer": "20000605",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LTI40055411",
+      "dateien": [
+        "AustrianLawLean/Landesverfassung/Untersuchung.lean"
+      ],
+      "land": "Tirol",
+      "notiz": "Abs 1 (Beschlusserfordernisse, Vorbehalt „soweit verfassungsgesetzlich nichts anderes bestimmt ist“), nur zitiert (Issue #169)"
     }
   ],
   "judikatur": [
