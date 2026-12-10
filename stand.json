@@ -13984,6 +13984,7 @@
       "dateien": [
         "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/VersStG/Gegenstand.lean",
+        "AustrianLawLean/VersStG/Kraftraeder.lean",
         "AustrianLawLean/VersStG/Motorbezogen.lean"
       ],
       "notiz": "nur Abs 3 Z 4 bis 9 zitiert; ab 1. Jänner 2028 neue Fassung",
@@ -14003,7 +14004,7 @@
         "AustrianLawLean/VersStG/Kraftraeder.lean",
         "AustrianLawLean/VersStG/Motorbezogen.lean"
       ],
-      "notiz": "Abs 1 Z 2 und Z 3 lit a, Abs 3, 5, 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
+      "notiz": "Abs 1 Z 1 bis 3, Abs 3 bis 6, 10 zitiert; ab 1. Jänner 2027 andere Berechnung für elektrische Krafträder",
       "bekannt": [
         "NOR40273612"
       ]
@@ -56405,6 +56406,14 @@
         "AustrianLawLean/FSGGV/Zucker.lean",
         "AustrianLawLean/Praxisfaelle/KontrollintervallDiabetes.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersStG 1953 §6 Abs4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VersStG/Motorbezogen.lean"
       ]
     }
   ],
