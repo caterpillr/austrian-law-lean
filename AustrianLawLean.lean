@@ -1251,3 +1251,13 @@ import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Schlichtung
 import AustrianLawLean.Fragen.Fahrgastrechte
 import AustrianLawLean.Faelle.Bahnverspaetung
+import AustrianLawLean.FSG.Erteilung
+import AustrianLawLean.FSG.Gutachten
+import AustrianLawLean.FSG.Klassen
+import AustrianLawLean.FSG.Pruefung
+import AustrianLawLean.FSGGV.Eignung
+import AustrianLawLean.FSGGV.Sehen
+import AustrianLawLean.FSGGV.Zucker
+import AustrianLawLean.Faelle.FuehrerscheinNachKrankheit
+import AustrianLawLean.Fragen.Lenkberechtigung
+import AustrianLawLean.Praxisfaelle.KontrollintervallDiabetes
