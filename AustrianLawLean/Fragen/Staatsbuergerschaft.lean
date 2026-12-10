@@ -38,12 +38,13 @@ theorem frage_miete_350 :
 
 open StbG.Lebensunterhalt in
 /-- **Frage:** Ich habe kein eigenes Einkommen; mein Unterhaltsanspruch gegen meinen Vater beträgt 500 Euro im
-    Monat. Er verdient 1 300 Euro (Berechnungsgrundlage nach der Exekutionsordnung) und bekommt 13. und 14.
-    Gehalt. Zählt der Unterhalt für die Einbürgerung?
+    Monat. Er lebt nicht mit mir im gemeinsamen Haushalt, verdient 1 300 Euro (Berechnungsgrundlage nach der
+    Exekutionsordnung) und bekommt 13. und 14. Gehalt. Zählt der Unterhalt für die Einbürgerung?
     **Antwort:** Nein, nach § 10 Abs 5 Satz 5 StbG zählt nur der Teil seines Einkommens über dem
     pfändungsfreien Existenzminimum (§ 291a EO); bei 1 300 Euro liegt er nicht über dem Richtsatz von
     1 308,39 Euro, es bleibt nichts. Annahme: Lesart des Moduls (anrechenbar ist höchstens der pfändbare
-    Teil), Sie sind die einzige Person, der er Unterhalt leistet. -/
+    Teil), Sie sind die einzige Person, der er Unterhalt leistet. Im gemeinsamen Haushalt rechnet der
+    Verwaltungsgerichtshof dagegen mit dem Haushaltsrichtsatz; das ist nicht modelliert. -/
 theorem frage_unterhalt_vater :
     anrechenbarerUnterhalt 50000 EO.Existenzminimum.richtsatz2026 true 1 130000 = 0 := by
   decide
@@ -64,11 +65,14 @@ theorem frage_kinderbetreuungsgeld :
 open StbG.Lebensunterhalt in
 /-- **Frage:** Ich habe 18 Monate lang 1 600 Euro und 18 Monate lang 1 000 Euro verdient, keine Miete. Reicht
     der Durchschnitt von 1 300 Euro, obwohl ich in der Hälfte der Monate unter 1 266,78 Euro lag?
-    **Antwort:** Offen. Nach dem Wortlaut („im Durchschnitt von 36 Monaten“) reicht es, und so rechnet das
-    Modell. Der Verwaltungsgerichtshof formuliert in mehreren Rechtssätzen aber, das Einkommen müsse den
-    Durchschnitt der Richtsätze „durchgehend“ erreicht haben; nach der Lesart „jeder Monat“ reicht es nicht
-    (siehe die Spannung im Modul). -/
+    **Antwort:** Ja, nach dem Wortlaut („im Durchschnitt von 36 Monaten“) und nach VwGH Ra 2017/01/0127
+    („durchschnittlichen Einkommens“) zählt der Durchschnitt, und so rechnet das Modell. Rechtssätze des
+    Verwaltungsgerichtshofs sprechen zwar von einem Einkommen, das den Durchschnitt der Richtsätze
+    „durchgehend“ erreicht hat; dem Zusammenhang nach betrifft das den Sozialhilfebezug, und eine
+    Entscheidung nach 2013, die Monat für Monat prüft, wurde nicht gefunden. Nach der strengeren Lesart
+    „jeder Monat“ reichte es nicht. Annahme: keine Sozialhilfe im Zeitraum. -/
 theorem frage_schwankendes_einkommen :
+    pruefen richtsaetze2024bis2026 freieStation2026 [] monateSchwankend true .nein = .gesichert ∧
     schwelleErreichtMit richtsaetze2024bis2026 freieStation2026 monateSchwankend = true ∧
     jederMonatErreicht richtsaetze2024bis2026 freieStation2026 monateSchwankend = false := by
   decide
