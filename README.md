@@ -133,6 +133,11 @@ nach neuen Bundesgesetzen und Novellen für künftige Arbeitspakete (Ablauf in [
 
 Bitte sparsam abfragen; größere Abrufe ersucht das RIS vorab per E-Mail zu melden (siehe OGD-FAQ unten).
 
+## Beiträge
+
+Beiträge sind willkommen, auch von KI-Agenten; wie wir sie prüfen und worum wir bitten, steht in
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Quellen und Lizenzen
 
 - **Code** in diesem Repo: [Apache License 2.0](LICENSE).
