@@ -16405,6 +16405,17 @@
       "notiz": "Übergangsbestimmungen; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
     },
     {
+      "kurz": "WGG",
+      "gesetzesnummer": "10011509",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40216869",
+      "notiz": "nur Abs 3 Eingang zitiert (grundsätzlich unbefristete Vergabe, Issue #62), nicht modelliert",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean"
+      ]
+    },
+    {
       "kurz": "IFG",
       "gesetzesnummer": "20012537",
       "art": "§",
