@@ -124,8 +124,9 @@ vorgesehenen Maßnahmen.“ (Sachverhalt dort: über mehrere Monate keine einzig
 Fall von fünf Fehltagen.) Das Landesverwaltungsgericht Tirol (LVwG-2025/27/1507-3, 16. 9. 2026,
 ECLI:AT:LVWGTI:2026:LVwG.2025.27.1507.3, LVWGT_TI_20260916_LVwG_2025_27_1507_3_00) liest die Neufassung anders als das Modell:
 bei mehr als drei ungerechtfertigten Schultagen sei „jedenfalls und somit unabhängig von Maßnahmen nach § 25 Abs 2
-Schulpflichtgesetz 1985 eine Bestrafung auszusprechen“ (ebenso LVwG-2026/27/2553-1, 29. 9. 2026,
-ECLI:AT:LVWGTI:2026:LVwG.2026.27.2553.1). Das ist ein Verwaltungsgericht, kein Höchstgericht, und der Sachverhalt war ein
+Schulpflichtgesetz 1985 eine Bestrafung auszusprechen“ (LVwG-2026/27/2553-1, 29. 9. 2026,
+ECLI:AT:LVWGTI:2026:LVwG.2026.27.2553.1, sagt dazu weniger: beim durchgängigen Nichtbesuch sei nach VwGH Ro 2018/10/0020 keine Maßnahme
+nach § 25 Abs 2 Voraussetzung, also die Aussage zur Altfassung, nicht die Lesart „jedenfalls“ der Neufassung). Das ist ein Verwaltungsgericht, kein Höchstgericht, und der Sachverhalt war ein
 durchgängiger Nichtbesuch; Spannung siehe unten.
 
 ## Spannungen

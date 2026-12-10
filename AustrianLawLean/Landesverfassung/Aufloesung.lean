@@ -81,7 +81,9 @@ für Landesrecht und Wahlfristen. Ein Fall, in dem der VfGH eine Frist einer Lan
   Grenzen gewahrt sein (`wahltagUrteilNoe`, `noe_obergrenze_schneidet_ab`). Die Parallelnorm Art 11 (`LNO40026479`) sagt für die reguläre Wahl: „frühestens acht Wochen vor
   und spätestens am Tag des Ablaufs des fünften Jahres der Gesetzgebungsperiode“. Eine Entscheidung dazu und die Wahltermine der Praxis wurden im RIS nicht gefunden (VfGH-Abfrage
   zu NÖ Landesverfassung Art 10: 0 Treffer, 9. 12. 2026); die Lesart folgt dem Wortlaut. Der Ablauf des fünften Jahres wird nach § 902 Abs 2 ABGB gerechnet (60 Monate nach dem Tag der ersten Sitzung, Klemmregel; Lesart, wie die übrigen Fristen dieses
-  Moduls).
+  Moduls). Gegenlesart: Art 9 Abs 2 lässt die Periode am Tag des ersten Zusammentretens beginnen; das Bundesrecht rechnet vergleichbar
+  „vom Tag seines ersten Zusammentrittes an“ (Art 27 Abs 1 B-VG) und lässt den neuen Nationalrat „am Tag nach dem Ablauf des fünften Jahres“ zusammentreten (Art 27 Abs 2 B-VG).
+  Wird der Tag des Beginns mitgerechnet, läge das Ende am Vortag des Jahrestags; das Modell wäre dann einen Tag zu großzügig (offen, nicht entschieden).
 * **Wer „Landesverfassungsgesetz“ sagt, braucht Art 99 Abs 2 B-VG:** Oberösterreich verlangt für die Selbstauflösung ein
   Landesverfassungsgesetz, also Anwesenheit der Hälfte und zwei Drittel der abgegebenen Stimmen (`aufloesung_ooe_braucht_art_99`). Tirol
   verlangt ausdrücklich zwei Drittel der abgegebenen Stimmen im Text des Art 28; das Burgenland verlangt ein einfaches „Gesetz“ mit
@@ -335,7 +337,7 @@ def wahltagUrteil (l : Land) (aufloesung ausschreibung wahltag : Datum) : Fristu
 
 /-- Niederösterreich, Art 10 Abs 2 NÖ LV: Die Wahl muss „innerhalb von vier Monaten ab dem Tag der Auflösung des Landtages, spätestens jedoch am Tag des Ablaufs des
     fünften Jahres der Gesetzgebungsperiode“ stattfinden. `beginnPeriode` ist der Tag des ersten Zusammentretens des aufgelösten Landtages (Art 9 Abs 2); das fünfte Jahr
-    läuft 60 Monate danach ab (Lesart nach § 902 Abs 2 ABGB, Klemmregel). `gewahrt` verlangt beide Grenzen; jede verfehlte Grenze ergibt `verfehlt`.
+    läuft 60 Monate danach ab (Lesart nach § 902 Abs 2 ABGB, Klemmregel; Gegenlesart: Vortag des Jahrestags, siehe Spannungen). `gewahrt` verlangt beide Grenzen; jede verfehlte Grenze ergibt `verfehlt`.
     Die Ausschreibungsfrist von drei Wochen bleibt in `ausschreibungUrteil`. -/
 def wahltagUrteilNoe (beginnPeriode aufloesung ausschreibung wahltag : Datum) : Fristurteil :=
   match wahltagUrteil .niederoesterreich aufloesung ausschreibung wahltag with

@@ -94,8 +94,8 @@ Quellen stützen (Lesart des Modells bleibt: nein):
   Wochen je Arbeitsunfall oder Berufskrankheit“ ausgeschöpft werden. Die Vorlage kannte für Arbeiter noch kein
   halbes Entgelt (nach Dauer 4, 6, 8, 10 Wochen; halbes Entgelt nannte sie nur für das Angestelltengesetz).
   Der Satz über das halbe Entgelt kam erst später in das Gesetz; Ausschussbericht nicht gelesen.
-* **Rechtsprechung:** OGH 4 Ob 52/76 (15. 6. 1976, SZ 49/80, RS0058468) stützt sich auf diese Materialien für
-  die Sonderstellung des Abs 5; OGH 8 ObA 44/08s (14. 10. 2008) beschreibt den Anspruch nach Abs 5 als „mit der
+* **Rechtsprechung:** OGH 4 Ob 52/76 (15. 6. 1976, SZ 49/80, RS0058468) verweist auf diese Materialien (und darauf, dass der Satz 3 des Abs 5 dort noch fehlte);
+  eine Aussage zum halben Entgelt bei Arbeitsunfall wurde dort nicht gefunden; OGH 8 ObA 44/08s (14. 10. 2008) beschreibt den Anspruch nach Abs 5 als „mit der
   sich aus § 2 Abs 5 Satz 1 und 2 EFZG ergebenden Höhe begrenzt“ (RS0124306, siehe oben). OGH 10 ObS 261/95
   (26. 3. 1996, SZ 69/79, RS0104901) sagt zu § 17a BAG, der Gesetzgeber habe eine dem § 2 Abs 5 Satz 3 EFZG entsprechende Beschränkung „bewußt unterlassen hat und
   damit die Lehrlinge bessergestellt hat als die Arbeitnehmer, für die das EFZG gilt“. Keine dieser Stellen entscheidet ausdrücklich, ob nach acht (zehn) Wochen Arbeitsunfall
