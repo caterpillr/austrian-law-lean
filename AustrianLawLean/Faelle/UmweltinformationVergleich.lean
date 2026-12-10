@@ -3,16 +3,16 @@ import AustrianLawLean.IFG.Zugang
 import AustrianLawLean.IFG.Verfahren
 
 /-!
-# Fall 7.14: Emissionsdaten des Versorgers — UIG gegen IFG
+# Fall: Emissionsdaten des Versorgers, UIG gegen IFG
 
 ## Sachverhalt
 
 Eine Bürgerin ersucht am 4. Mai 2026 schriftlich um Auskunft zu Überschreitungen von
-Emissionsgrenzwerten sowie zu einem noch nicht veröffentlichten internen Gutachten zu geplanten
-Filteranlagen bei zwei Rechtsträgern in Angelegenheiten der Bundesgesetzgebung: Erstens bei einer
+Emissionsgrenzwerten sowie um eine interne Mitteilung eines Referats zu geplanten Filteranlagen bei zwei
+Rechtsträgern in Angelegenheiten der Bundesgesetzgebung: Erstens bei einer
 landesgesetzlich eingerichteten Bezirksverwaltungsbehörde als Vollzugsorgan des Bundes, zweitens bei
-einer börsennotierten Energieversorgungs-AG, an der die öffentliche Hand zu 60 vH beteiligt ist und
-die öffentliche Dienstleistungen im Zusammenhang mit der Umwelt erbringt (ohne behördliche Befugnis
+einer börsennotierten Energieversorgungs-AG, an der eine Stelle nach § 3 Abs 1 Z 1 bis 3 UIG zu 60 vH beteiligt ist
+und die öffentliche Dienstleistungen im Zusammenhang mit der Umwelt erbringt (ohne behördliche Befugnis
 und ohne benannte sachliche Aufsicht). Ein zweites Auskunftsersuchen derselben Bürgerin an eine
 Wasserversorgungs-GmbH mit genau 50 vH Beteiligung (ohne sonstige Aufsicht oder Beherrschung)
 betrifft einen nicht-kerndatenbezogenen Bauvertrag. Das Unternehmen macht bei den Emissionen ein
@@ -25,29 +25,36 @@ Rechtsschutz im Verweigerungsfall?
 
 ## Was der Fall zeigt
 
-* **Vorrang des UIG und Schere bei Börsennotierung und 50-%-Schwelle:** Für Umweltinformationen
-  verdrängt das UIG nach § 16 IFG das IFG vollständig (`teil1_vorrang_und_adressaten`). Die
-  börsennotierte Versorgungs-AG mit 60 vH öffentlicher Beteiligung ist nach § 3 Abs 1 Z 4 UIG
-  auskunftspflichtig, während sie im IFG nach § 13 Abs 3 vollständig ausgenommen wäre. Umgekehrt
-  reicht bei einer nicht beaufsichtigten GmbH genau 50 vH Kapitalbeteiligung zwar im IFG (Art 22a Abs 3
-  B-VG), löst aber im UIG mangels Kapitalmehrheit noch keine Vermutung nach § 3 Abs 3 Z 1 UIG aus. Auch
-  das landesgesetzlich eingerichtete Organ ist nach VwGH Ra 2022/07/0216 bei Bundeskompetenz nach dem
+* **Vorrang des UIG und Schere bei Börsennotierung und 50-%-Schwelle:** Für Umweltinformationen ist das IFG
+  nach § 16 IFG insoweit nicht anzuwenden, als das UIG eine besondere Informationszugangsregelung enthält
+  (`teil1_vorrang_und_adressaten`; im Modell ist das ein Parameter des IFG-Moduls, `sonderregelung`, kein
+  Ergebnis des UIG-Moduls). Die börsennotierte Versorgungs-AG mit 60 vH ist nach § 3 Abs 1 Z 4 UIG
+  auskunftspflichtig (die Vermutung der Beherrschung ist unwiderlegt), während sie im IFG nach § 13 Abs 3
+  ausgenommen wäre. Umgekehrt reicht bei einer nicht beaufsichtigten GmbH genau 50 vH Kapitalbeteiligung zwar
+  im IFG (Art 22a Abs 3 B-VG), löst aber im UIG mangels Kapitalmehrheit noch keine Vermutung nach § 3 Abs 3
+  Z 1 UIG aus; ob die GmbH nach § 3 Abs 2 UIG sonst kontrolliert wird, sagt der Sachverhalt nicht (angenommen:
+  nein). Auch das landesgesetzlich eingerichtete Organ ist nach VwGH Ra 2022/07/0216 bei Bundeskompetenz nach dem
   UIG pflichtig.
-* **Kerndaten schlagen Betriebsgeheimnisse, interne Entwürfe bleiben geschützt:** Die
+* **Kerndaten schlagen Betriebsgeheimnisse, interne Mitteilungen bleiben ablehnbar:** Die
   Grenzwertüberschreitungen (§ 4 Abs 2 Z 4 UIG) müssen mitgeteilt werden, obwohl ein
   Betriebsgeheimnis nach § 6 Abs 2 Z 4 behauptet wird (VwGH Ra 2023/03/0110 L06); bloße
   Ansehensminderung begründet nach § 6 Abs 3 Satz 2 ohnehin kein Geheimnis (`teil2_kerndaten_und_schranken`).
   Betrifft das Begehren hingegen eine interne Mitteilung nach § 6 Abs 1 Z 1 UIG (ohne überwiegendes
-  öffentliches Interesse), darf die Mitteilung auch bei Umweltinformationen unterbleiben.
-* **Ein Monat gegen vier Wochen und verspätete Verlängerung:** Ab dem 4. Mai 2026 endet die Frist
-  im UIG wegen Fronleichnam (4. Juni) am 5. Juni 2026, die Vierwochenfrist des IFG am 1. Juni 2026;
-  eine erst am 8. Juni 2026 mitgeteilte Verlängerung greift im UIG nicht mehr (`teil3_fristen_und_kosten`).
-  Einsichtnahme vor Ort und öffentliche Register sind immer kostenlos.
-* **Bescheid ohne Zweitantrag gegen VwG-Direktweg:** Verweigert die Versorgungs-AG die Auskunft,
-  muss nach § 8 Abs 3 UIG an die Bezirksverwaltungsbehörde weitergeleitet oder verwiesen werden, und
-  binnen zwei Monaten ab dem Erstbegehren (bis 6. Juli 2026; Säumnis ab 7. Juli 2026) muss ein Bescheid
-  ergehen — ohne dass wie nach § 11 IFG ein zweiter schriftlicher Bescheidantrag nötig wäre
-  (VwGH Ra 2018/07/0454; `teil4_rechtsschutz`).
+  öffentliches Interesse nach Abs 4; die Gründe sind eng auszulegen), darf die Mitteilung auch bei
+  Umweltinformationen unterbleiben. Ein fertiges Gutachten wäre nach VwGH 2006/07/0083 (X03) nicht schon
+  deshalb „nicht abgeschlossen“ (Z 4), weil es noch nicht veröffentlicht ist.
+* **Ein Monat gegen vier Wochen und verspätete Verlängerung (Lesart der Fristrechnung):** Ab dem 4. Mai 2026 endet
+  die Frist im UIG nach der Lesart des Modells (ab Einlangen, § 32 Abs 2 und § 33 Abs 2 AVG; der Wortlaut des § 5
+  Abs 6 nennt keinen Beginn) wegen Fronleichnam (4. Juni) am 5. Juni 2026, die Vierwochenfrist des IFG am
+  1. Juni 2026; eine erst am 8. Juni 2026 mitgeteilte Verlängerung greift im UIG auch ohne die Verschiebung
+  nicht mehr (`teil3_fristen_und_kosten`). Einsichtnahme vor Ort und öffentliche Register sind immer kostenlos.
+* **Bescheid ohne Zweitantrag gegen VwG-Direktweg:** Verweigert die Versorgungs-AG die Auskunft, hat sie das
+  Begehren nach § 8 Abs 3 UIG an die Bezirksverwaltungsbehörde weiterzuleiten oder die Bürgerin dorthin zu
+  verweisen; die AG selbst erlässt keinen Bescheid. Eine Stelle mit Behördenqualität (hier die
+  Bezirksverwaltungsbehörde als erste Adressatin) muss binnen zwei Monaten ab Einlangen des Begehrens
+  (bis 6. Juli 2026; Säumnisbeschwerde ab 7. Juli 2026) einen Bescheid erlassen, ohne dass wie nach § 11 IFG ein
+  zweiter schriftlicher Bescheidantrag nötig wäre (VwGH Ra 2018/07/0454; `teil4_rechtsschutz`). Wann die
+  Frist bei der Behörde endet, an die die AG weiterleitet, sagt § 8 nicht (nicht modelliert).
 
 ## Verwendete Normen
 
@@ -61,7 +68,8 @@ UIG §§ 1–9a (`NOR40062552`, `NOR40062553`, `NOR40062554`, `NOR40062555`, `NO
 * Die Abwägung nach § 6 Abs 4 UIG bei nicht unter § 4 Abs 2 fallenden Umweltinformationen sowie die
   Ausscheidung abtrennbarer geheimer Teile.
 * Die behördliche Zuständigkeit innerhalb des Bundeslandes (§ 8 Abs 3) über den gesetzlichen
-  Verweis auf Aufsichts- bzw. Bezirksverwaltungsbehörde hinaus.
+  Verweis auf Aufsichts- bzw. Bezirksverwaltungsbehörde hinaus, und der Fristlauf nach der Weiterleitung.
+* Die Fristrechnung selbst ist Lesart (siehe `UIG/Zugang.lean`, `UIG/Verfahren.lean`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -83,9 +91,10 @@ def energieAg : PrivatStelle :=
 def wasserGmbH50 : PrivatStelle :=
   { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 50 }
 
-/-- Teil 1: § 16 IFG schließt das IFG im Anwendungsbereich des UIG aus; das Landesorgan und die
-    börsennotierte AG sind nach UIG pflichtig, während die AG im IFG ausgenommen und die 50-%-GmbH nur
-    im IFG erfasst ist. -/
+/-- Teil 1: Gilt das UIG als besondere Zugangsregelung (`sonderregelung := true`, Parameter), ist das IFG nach
+    § 16 IFG insoweit nicht anzuwenden; das Landesorgan und die börsennotierte AG sind nach UIG pflichtig,
+    während die AG im IFG ausgenommen ist und die 50-%-GmbH nur im IFG erfasst ist (im UIG greift für sie die
+    Vermutung nicht; sonstige Kontrolle ist nach dem Sachverhalt nicht gegeben). -/
 theorem teil1_vorrang_und_adressaten :
     IFG.Zugang.entscheide (.verwaltung none) { sonderregelung := true } = .keinRecht .andereRegelung ∧
     informationspflichtig (.behoerdeOderAufsichtsorgan true) true = true ∧
@@ -120,9 +129,9 @@ theorem teil2_kerndaten_und_schranken :
         schranken := { abs1 := { interneMitteilung := true } } } = .ablehnungAbs1 := by
   decide
 
-/-- Teil 3: Bei Einlangen am 4. Mai 2026 endet die Einmonatsfrist des UIG am 5. Juni 2026 (vier Tage
-    nach den vier Wochen des IFG am 1. Juni); eine Mitteilung am 8. Juni kommt zu spät; Einsicht vor
-    Ort kostet null Cent. -/
+/-- Teil 3: Bei Einlangen am 4. Mai 2026 endet die Einmonatsfrist des UIG nach der Lesart des Modells am
+    5. Juni 2026 (vier Tage nach den vier Wochen des IFG am 1. Juni); eine Mitteilung am 8. Juni kommt zu
+    spät; Einsicht vor Ort kostet null Cent. -/
 theorem teil3_fristen_und_kosten :
     standardFristEnde kalender2026 ⟨2026, 5, 4⟩ = tagNr 2026 6 5 ∧
     IFG.Verfahren.zugangsfristEnde kalender2026 (tagNr 2026 5 4) = tagNr 2026 6 1 ∧
@@ -131,9 +140,9 @@ theorem teil3_fristen_und_kosten :
   decide
 
 /-- Teil 4: Ohne Behördenqualität und Aufsicht geht der UIG-Rechtsbehelf ohne weiteren Antrag an die
-    Bezirksverwaltungsbehörde; ab dem 7. Juli 2026 ist Säumnisbeschwerde wegen der
-    zweimonatigen Bescheidpflicht ab Erstbegehren erhebbar (im IFG bräuchte eine Privat-GmbH dagegen
-    keinen Bescheid, sondern einen VwG-Antrag nach Ablauf der Informationsfrist). -/
+    Bezirksverwaltungsbehörde; bei einer Stelle mit Behördenqualität ist ab dem 7. Juli 2026 die
+    Säumnisbeschwerde wegen der zweimonatigen Bescheidpflicht ab Erstbegehren erhebbar (im IFG bräuchte eine
+    Privat-GmbH dagegen keinen Bescheid, sondern einen VwG-Antrag nach Ablauf der Informationsfrist). -/
 theorem teil4_rechtsschutz :
     bescheidZustaendigkeit false false false = .bezirksverwaltungsbehoerde ∧
     bescheidfristEnde kalender2026 ⟨2026, 5, 4⟩ = tagNr 2026 7 6 ∧

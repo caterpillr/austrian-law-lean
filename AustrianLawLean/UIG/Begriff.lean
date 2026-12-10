@@ -60,21 +60,39 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "UIG §3" --gericht Vwgh` (vier Treffer) sowie `ris.py judikatur "UIG §8" --gericht Vwgh`
+Abgefragt: `ris.py judikatur "UIG §3" --gericht Vwgh` (vier Treffer, alle gelesen) sowie `ris.py judikatur "UIG §8" --gericht Vwgh`
 und `"UIG §6" --gericht Vwgh`.
-* **VwGH Ra 2022/07/0216** (ECLI:AT:VWGH:2023:RA2022070216.L01 und .L02): Nach § 3 Abs 1 UIG sind
+* **VwGH Ra 2022/07/0216** (ECLI:AT:VWGH:2023:RA2022070216.L01), Rechtssatz: Nach § 3 Abs 1 UIG sind
   organisatorisch sowohl bundes- als auch landesgesetzlich eingerichtete Behörden und staatliche
   Stellen informationspflichtig, funktionell jedoch nur, soweit sich die angefragten
-  Umweltinformationen auf Angelegenheiten in Gesetzgebungskompetenz des Bundes beziehen. Ohne
-  Bundeskompetenz greift nach diesem Rechtssatz das jeweilige Landesrecht, nicht das Bundes-UIG
-  (`ohne_bundeskompetenz_nicht_uig`).
-* **VwGH Ra 2019/07/0021** (ECLI:AT:VWGH:2019:RA2019070021.L01): Der Begriff „Politiken“ in
-  § 2 Z 3 UIG umfasst auch legistische Vorhaben und Stellungnahmen von Ministerien dazu
-  (`politiken_z3_erfasst`).
-* **VwGH 99/04/0042** (ECLI:AT:VWGH:1999:1999040042.X02), Rechtssatz: Bei der bloßen Frage, ob
-  eine Tätigkeit gewerbsmäßig ist oder ob eine Betriebsanlagengenehmigung erteilt wurde (ohne Frage
-  nach konkretem umweltrelevantem Inhalt des Bescheids wie Grundwasserschutz oder Lärmschutz), handelt
-  es sich um keine Umweltinformation nach § 2 UIG (`bloss_formale_rechtsfrage_keine_umweltinfo`).
+  Umweltinformationen auf Angelegenheiten in Gesetzgebungskompetenz des Bundes beziehen
+  (`landesorgan_mit_bundeskompetenz_pflichtig`, `ohne_bundeskompetenz_nicht_uig`). Der zweite Rechtssatz
+  (ECLI:AT:VWGH:2023:RA2022070216.L02) wendet das auf Auskunftsbegehren nach dem BiozidG 2000 an
+  (Kompetenzgrundlage Art 10 Abs 1 Z 8 bzw. Z 12 B-VG): Das Verwaltungsgericht ging zu Unrecht davon aus,
+  dass sie nur nach dem Krnt. ISG 2005 und nicht „(auch)“ nach dem UIG 1993 zu beurteilen sind. Was bei
+  fehlender Bundeskompetenz gilt, sagen beide Rechtssätze nicht; nach dem Wortlaut des § 3 Abs 1 gilt das
+  Bundes-UIG dann nicht, welches Landesrecht stattdessen anzuwenden ist, ist nicht modelliert.
+* **VwGH Ra 2019/07/0021** (ECLI:AT:VWGH:2019:RA2019070021.L01), Rechtssatz: Unter „Politiken“ (§ 2 Z 3
+  UIG) werden Absichtserklärungen mit langfristigen Zielvorgaben verstanden, aber auch legistische
+  Vorhaben. Dass auch Stellungnahmen von Ministerien dazu unter die RL 2003/4/EG fallen, leitet der
+  Rechtssatz aus der Rechtsprechung des EuGH ab (14. 2. 2012, Flachglas Torgau, C-204/09): Die Entscheidung
+  setze voraus, dass Stellungnahmen im Gesetzgebungsverfahren „(zumindest abstrakt)“ Umweltinformationen sein
+  können. Das Modell kennt dafür nur die Kategorie `z3Massnahmen` (`politiken_z3_erfasst`), keine
+  eigene Art „Stellungnahme“.
+* **VwGH Ro 2017/07/0026** (ECLI:AT:VWGH:2018:RO2017070026.J15), Rechtssatz: § 3 Abs 1 Z 1 UIG geht bei
+  den Verwaltungsbehörden und den sonstigen Organen der Verwaltung von einem funktionellen Organbegriff
+  aus, der an die Betrauung mit einer Aufgabe der Bundesverwaltung anknüpft; erfasst sind auch ausgegliederte
+  Rechtsträger oder Private, denen Hoheitsgewalt übertragen ist (Beliehene), und in Dienst genommene
+  Private. Das Modell nimmt Z 1 als Parameter (`behoerdeOderAufsichtsorgan`).
+* **VwGH 99/04/0042** (ECLI:AT:VWGH:1999:1999040042.X02), Rechtssatz, zu § 2 UIG 1993 vor der Novelle
+  BGBl. I Nr. 6/2005 (die RL 2003/4/EG umsetzt, vgl. VwGH 2006/07/0083, ECLI:AT:VWGH:2008:2006070083.X01):
+  Die Angaben, ob eine Tätigkeit gewerbsmäßig im Sinn des § 1 Abs 2 GewO 1994 ist und ob für die Anlage eine
+  Betriebsanlagengenehmigung nach §§ 74 f GewO 1994 erteilt wurde, sind für sich keine Umweltdaten; ob dem
+  Bescheid Informationen zu entnehmen sind, die es sind, hängt von seinem Inhalt ab (konkrete Vorkehrungen
+  zum Schutz des Grundwassers oder vor Lärm). Das Modell verallgemeinert das zu bloß abstrakten
+  Rechtsfragen (`bloss_formale_rechtsfrage_keine_umweltinfo`); das ist eine Lesart (Analogie), nicht der
+  Wortlaut des Rechtssatzes. Ob der Rechtssatz unter dem heutigen § 2 (Z 3: auch Verwaltungsakte und
+  Tätigkeiten) im selben Umfang gilt, ist nicht entschieden.
 
 ## Befunde
 
@@ -83,20 +101,35 @@ und `"UIG §6" --gericht Vwgh`.
   ausgenommen (`IFG.Pflicht.boersennotiert_nie_informationspflichtig`). § 3 Abs 1 Z 4 UIG kennt im
   Wortlaut keine Börsenausnahme: Übt ein privates Unternehmen unter Kontrolle einer Stelle nach Z 1 bis 3
   öffentliche Aufgaben oder Dienstleistungen im Zusammenhang mit der Umwelt aus (Bundessache), ist es
-  nach UIG informationspflichtig.
+  nach UIG informationspflichtig. Eine Entscheidung zur Börsennotierung im UIG fand sich im RIS nicht
+  (Abfrage `UIG §3`, VwGH).
 * **50 % gegen über 50 % Kapitalanteil (`fuenfzig_prozent_ifg_vs_uig`):** Die Rechnungshof-Schwelle
   des Art 22a Abs 3 Z 1 B-VG und § 14 Abs 1 Z 1 IFG greift schon bei mindestens 50 vH Beteiligung; die
-  Eigentumsvermutung des § 3 Abs 3 Z 1 UIG verlangt die „Mehrheit“ (ab 51 vH bei ganzen Prozentpunkten,
-  sofern nicht Stimmrechte, Organbestellung, Aufsicht oder sonstiger beherrschender Einfluss greifen;
-  `kapitalmehrheit_grenze`).
+  Eigentumsvermutung des § 3 Abs 3 Z 1 UIG verlangt die „Mehrheit“ (ab 51 vH bei ganzen Prozentpunkten).
+  Bei genau 50 vH greift also die Vermutung nicht; dass dann keine Kontrolle vorliegt, folgt daraus nicht:
+  Aufsicht, Stimmrechts- oder Organmehrheit oder sonstiger beherrschender Einfluss (§ 3 Abs 2) bleiben möglich
+  (`kapitalmehrheit_grenze`). Beide Schwellen prüfen verschiedene Dinge: das IFG die Beteiligung an einer
+  Unternehmung unter Rechnungshofkontrolle, das UIG die Vermutung eines beherrschenden Einflusses.
 * **Organisatorisch Landesbehörde, funktionell UIG (`landesorgan_mit_bundeskompetenz_pflichtig`):**
   Auch ein landesgesetzlich eingerichtetes Organ fällt unter § 3 Abs 1 UIG, sobald die begehrte
   Umweltinformation eine Angelegenheit der Bundesgesetzgebung betrifft (VwGH Ra 2022/07/0216).
 
+**Sätze, die nur eine Definition entfalten:** `ohne_bundeskompetenz_nicht_uig`,
+`landesorgan_mit_bundeskompetenz_pflichtig`, `bloss_formale_rechtsfrage_keine_umweltinfo` und
+`politiken_z3_erfasst` zeigen, dass `istUmweltinformation` und `informationspflichtig` so gebaut sind, wie
+Wortlaut und Rechtssätze es vorgeben (Felder wie `landesorgan` oder `boersennotiertOderAbhaengig` haben
+absichtlich keine Wirkung); sie beweisen keine neue Folgerung. Der Vergleich mit dem IFG
+(`boersennotiert_unter_uig_trotz_ifg_ausnahme`, `fuenfzig_prozent_ifg_vs_uig`) stützt sich auf die
+IFG-Seite (`IFG.Pflicht.Privat.informationspflichtig`) und ist dort nicht trivial.
+
 **Annahmen:** (1) Kapital- und Stimmrechtsanteile sind in ganzen Prozentpunkten (`Nat`), die Mehrheit
 des Abs 3 Z 1 bis 3 bedeutet streng mehr als 50 % bzw. streng mehr als die Hälfte der Organmitglieder.
 (2) Ob eine Angelegenheit in Gesetzgebung Bundessache fällt (Art 10 ff B-VG), ob eine Umweltaufgabe
-vorliegt und ob die Vermutung des § 3 Abs 3 widerlegt ist, sind Parameter.
+vorliegt und ob die Vermutung des § 3 Abs 3 widerlegt ist, sind Parameter. (3) Der Anteil oder die
+Mehrheit liegt bei einer Stelle nach Abs 1 Z 1 bis 3 (Einleitungssatz des Abs 3); das Modell fragt nicht, bei
+welcher. (4) `informationspflichtig = false` heißt: nach den Parametern nicht nachgewiesen, nicht: sicher
+nicht pflichtig: Kontrolle nach Abs 2 Z 2 kann auch ohne die Vermutung vorliegen
+(`sonstBeherrschenderEinfluss`).
 
 ## Nicht modelliert
 
@@ -104,6 +137,7 @@ vorliegt und ob die Vermutung des § 3 Abs 3 widerlegt ist, sind Parameter.
   Landesgesetzgebung (§ 3 Abs 1 Einleitungssatz), die genaue Abgrenzung nach Art 10 bis 15 B-VG.
 * Wann genau eine Aufgabe „im Zusammenhang mit der Umwelt“ eine „öffentliche Aufgabe“ oder
   „öffentliche Dienstleistung“ darstellt (EuGH-Rechtsprechung zu Art 2 Z 2 Umweltinformations-RL).
+* Der funktionelle Organbegriff des § 3 Abs 1 Z 1 (Beliehene, in Dienst genommene Private; VwGH Ro 2017/07/0026).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,8 +169,9 @@ structure Gegenstand where
   materielleForm : Bool := true
   /-- § 2 Z 1 bis 6: Einschlägige Umweltkategorie (`none`, wenn kein Umweltbezug nach Z 1 bis 6). -/
   kategorie : Option UmweltinfoKategorie
-  /-- VwGH 99/04/0042: Nur eine abstrakte rechtliche Qualifikation ohne konkreten Umweltinhalt
-      (etwa ob eine Betriebsanlagengenehmigung vorliegt oder nicht, ohne Frage nach Umweltauflagen). -/
+  /-- Lesart nach VwGH 99/04/0042 (zu § 2 vor der Novelle 2005): Nur eine abstrakte rechtliche
+      Qualifikation ohne konkreten Umweltinhalt (der Rechtssatz nennt die Gewerbsmäßigkeit und das Vorliegen
+      einer Betriebsanlagengenehmigung, ohne Frage nach Umweltauflagen); die Verallgemeinerung ist Analogie. -/
   blossAbstrakteRechtsfrage : Bool := false
   /-- § 3 Abs 1 Eingangssatz, VwGH Ra 2022/07/0216: Angelegenheit der Bundesgesetzgebung. -/
   bundeskompetenz : Bool := true
@@ -146,15 +181,18 @@ structure Gegenstand where
 def istUmweltinformation (g : Gegenstand) : Bool :=
   g.materielleForm && g.kategorie.isSome && !g.blossAbstrakteRechtsfrage
 
-/-- VwGH 99/04/0042: Bloße Frage nach der abstrakten rechtlichen Qualifikation oder dem bloßen Vorliegen
-    einer Bewilligung ohne Umweltinhalt ist keine Umweltinformation. -/
+/-- Lesart nach VwGH 99/04/0042 (Definitionssatz, entfaltet `istUmweltinformation`): Wer das Feld
+    `blossAbstrakteRechtsfrage` setzt, behauptet, dass es nur um die Gewerbsmäßigkeit oder das bloße Vorliegen
+    einer Bewilligung ohne Umweltinhalt geht; dann ist es keine Umweltinformation. -/
 theorem bloss_formale_rechtsfrage_keine_umweltinfo (g : Gegenstand)
     (h : g.blossAbstrakteRechtsfrage = true) :
     istUmweltinformation g = false := by
   simp [istUmweltinformation, h]
 
-/-- VwGH Ra 2019/07/0021: Eine in materieller Form vorliegende Information zu Politiken/legistischen
-    Vorhaben (§ 2 Z 3 UIG) ist bei konkretem Umweltbezug eine Umweltinformation. -/
+/-- Definitionssatz zu § 2 Z 3 UIG, VwGH Ra 2019/07/0021: Eine in materieller Form vorliegende Information der
+    Kategorie `z3Massnahmen` (dazu zählen nach dem Rechtssatz Politiken und legistische Vorhaben) ist eine
+    Umweltinformation. Ob der Gegenstand die Auswirkung auf Umweltbestandteile hat, die Z 3 verlangt, ist
+    mit der Wahl der Kategorie vorausgesetzt (Parameter). -/
 theorem politiken_z3_erfasst :
     istUmweltinformation { materielleForm := true, kategorie := some .z3Massnahmen,
                            blossAbstrakteRechtsfrage := false, bundeskompetenz := true } = true := by
@@ -242,14 +280,17 @@ theorem organmehrheit_grenze :
     beherrschenderEinflussVermutet { basis with bestellbareOrganmitglieder := 4 } = true := by
   decide
 
-/-- Befund (VwGH Ra 2022/07/0216): Fehlt die Bundesgesetzgebungskompetenz, ist das Bundes-UIG nicht
-    anwendbar (keine Informationspflicht nach § 3 Abs 1 UIG). -/
+/-- Definitionssatz zu § 3 Abs 1 Einleitungssatz UIG: Fehlt die Bundesgesetzgebungskompetenz, ist das
+    Bundes-UIG nicht anwendbar (keine Informationspflicht nach § 3 Abs 1 UIG). VwGH Ra 2022/07/0216 bestätigt
+    den Anknüpfungspunkt; was bei fehlender Bundeskompetenz gilt, sagt der Rechtssatz nicht. -/
 theorem ohne_bundeskompetenz_nicht_uig (s : Stelle) :
     informationspflichtig s false = false := by
   simp [informationspflichtig]
 
-/-- Befund (VwGH Ra 2022/07/0216): Auch ein organisatorisch landesgesetzliches Verwaltungsorgan ist
-    nach § 3 Abs 1 Z 1 UIG informationspflichtig, sobald die Information Bundessache betrifft. -/
+/-- Befund (VwGH Ra 2022/07/0216 L01): Auch ein organisatorisch landesgesetzliches Verwaltungsorgan ist
+    nach § 3 Abs 1 Z 1 UIG informationspflichtig, sobald die Information Bundessache betrifft. Im Modell hat das
+    Feld `landesorgan` keine Wirkung; das ist die Aussage des Rechtssatzes (der Satz entfaltet
+    `informationspflichtig`). -/
 theorem landesorgan_mit_bundeskompetenz_pflichtig :
     informationspflichtig (.behoerdeOderAufsichtsorgan true) true = true ∧
     informationspflichtig (.behoerdeOderAufsichtsorgan true) false = false := by
@@ -258,7 +299,10 @@ theorem landesorgan_mit_bundeskompetenz_pflichtig :
 /-- Befund (§ 3 Abs 1 Z 4 UIG vs. § 13 Abs 3 IFG): Ein börsennotiertes Energie- oder Verkehrsunternehmen
     unter mehrheitlicher öffentlicher Kapitalbeteiligung (60 vH) mit Umwelt-Dienstleistung in
     Bundessache ist nach § 13 Abs 3 IFG ausgenommen, nach § 3 Abs 1 Z 4 UIG jedoch
-    informationspflichtig. -/
+    informationspflichtig, sofern die Kontrolle nach § 3 Abs 2 und 3 besteht (hier die Vermutung bei
+    Kapitalmehrheit, nicht widerlegt). Auf der UIG-Seite wirkt nur, dass `boersennotiertOderAbhaengig`
+    dort keine Rolle spielt (der Wortlaut kennt keine Börsenausnahme); die IFG-Seite folgt aus § 13 Abs 3
+    IFG. -/
 theorem boersennotiert_unter_uig_trotz_ifg_ausnahme :
     let uigPrivat : PrivatStelle :=
       { umweltOeffentlicheAufgabe := true, kapitalAnteilVH := 60, boersennotiertOderAbhaengig := true }
@@ -269,10 +313,11 @@ theorem boersennotiert_unter_uig_trotz_ifg_ausnahme :
     informationspflichtig (.privat uigPrivat) true = true := by
   decide
 
-/-- Befund (Art 22a Abs 3 Z 1 B-VG / § 14 Abs 1 Z 1 IFG vs. § 3 Abs 3 Z 1 UIG): Bei genau 50 vH
-    Beteiligung unter Rechnungshofkontrolle greift das IFG bereits über die 50-vH-Regel; im UIG reicht
-    ein bloßer 50-vH-Kapitalanteil für die gesetzliche Vermutung des § 3 Abs 3 Z 1 noch nicht (erst ab
-    51 vH bzw. bei Aufsicht, Stimmrechts- oder Organmehrheit). -/
+/-- Befund (Art 22a Abs 3 Z 1 B-VG vs. § 3 Abs 3 Z 1 UIG): Bei genau 50 vH Beteiligung unter
+    Rechnungshofkontrolle greift das IFG bereits über die 50-vH-Regel; im UIG reicht ein bloßer
+    50-vH-Kapitalanteil für die gesetzliche Vermutung des § 3 Abs 3 Z 1 noch nicht (erst ab 51 vH). `false`
+    heißt hier: Die Vermutung greift nicht und die Parameter nennen keinen anderen Grund; Aufsicht, Stimmrechts-
+    oder Organmehrheit oder sonstiger beherrschender Einfluss nach Abs 2 Z 2 bleiben möglich. -/
 theorem fuenfzig_prozent_ifg_vs_uig :
     let ifg50 : AustrianLawLean.IFG.Pflicht.Privat :=
       { stiftungFondsAnstalt := false, rechnungshofKontrolle := true, beteiligungVH := 50 }

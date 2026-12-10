@@ -66,7 +66,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, zehn gelesen).
+Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, alle gelesen).
 * **VwGH Ra 2023/03/0110** (ECLI:AT:VWGH:2024:RA2023030110.L06): Die Mitteilungsschranken des § 6
   Abs 1 UIG gelten für sämtliche Umweltinformationen; die Ablehnungsgründe des § 6 Abs 2 UIG greifen
   hingegen ausschließlich für solche Umweltinformationen, die nicht bereits in § 4 Abs 2 UIG genannt
@@ -79,18 +79,40 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, zehn gelesen
   der Informationssuchenden oder erfolglose Versuche einer Akteneinsicht begründen für sich allein noch
   keine offenbare Missbräuchlichkeit im Sinn des § 6 Abs. 1 Z 2 UIG
   (`wirtschaftliche_ziele_allein_nicht_missbraeuchlich`).
-* **VwGH Ra 2022/04/0089** (ECLI:AT:VWGH:2024:RA2022040089.L09): Betrifft ein Ersuchen bloß
-  Tatsachen, die dem Auskunftswerber ohnehin aus eigener Wahrnehmung bekannt sind, kann Missbräuchlichkeit
-  nach § 6 Abs 1 Z 2 UIG vorliegen (Parameter `bereitsAusEigenerWahrnehmungBekannt`).
+* **VwGH Ra 2022/04/0089** (ECLI:AT:VWGH:2024:RA2022040089.L09), Stammrechtssatz (aus 2014/02/0006, zum
+  AuskunftspflichtG): Betrifft ein Ersuchen Tatsachen, die dem Auskunftswerber ohnehin aus eigener Wahrnehmung
+  bekannt sind, ist es als missbräuchlich anzusehen. Der Rechtssatz ist bei § 6 Abs 1 Z 2 UIG
+  verzeichnet; das Modell hat dafür keinen eigenen Parameter, wer das annimmt, setzt `offenbarMissbraeuchlich`.
+* **VwGH Ra 2020/07/0065** (ECLI:AT:VWGH:2021:RA2020070065.L03 und .L04), Rechtssätze: Die Einschränkung
+  „in zeitlich aggregierter oder statistisch dargestellter Form“ in § 4 Abs 2 Z 3 UIG ist wegen
+  Art 4 Abs 2 UAbs 2 letzter Satz RL 2003/4/EG unanwendbar; Informationen über Emissionen in die Umwelt
+  unterliegen daher dem freien Zugang, und Geschäfts- oder Betriebsgeheimnisse dürfen ihnen nicht entgegengehalten
+  werden (siehe Spannungen).
+* **VwGH 2010/03/0035** (ECLI:AT:VWGH:2012:2010030035.X05), Rechtssatz: Eine Ablehnung wegen „zu allgemein
+  geblieben“ (§ 6 Abs 1 Z 3 UIG) ist nur nach einem vorherigen Verbesserungsauftrag zulässig (`zuAllgemein`;
+  im Modell geht `UIG.Zugang.entscheide` dem voraus: `praezisierungAuftragen`).
+
+## Spannungen
+
+### Informationen über Emissionen sind auch ohne Aggregierung frei zugänglich
+**Art:** Unionsrecht
+
+**Wortlaut:** § 4 Abs 2 Z 3 „Emissionen gemäß § 2 Z 2 in die Umwelt in zeitlich aggregierter oder statistisch dargestellter Form“ (`NOR40062555`)
+
+**Rechtsprechung:** VwGH Ra 2020/07/0065 (6. 7. 2021), `ECLI:AT:VWGH:2021:RA2020070065.L03`: Die nationalen Behörden und Gerichte sind verpflichtet, die Einschränkung „in zeitlich aggregierter oder statistisch dargestellter Form“ „unangewendet zu lassen“; Informationen über Emissionen in die Umwelt unterliegen daher „dem freien Zugang“.
+
+**Modell:** folgt der Rechtsprechung: Die Kategorie `KernKategorie.emissionen` hat keine Aggregierungsbedingung (`kerndaten_verdraengen_abs2` gilt für sie wie für jede Kerngruppe). Nach dem Wortlaut allein fielen nur aggregierte oder statistisch dargestellte Emissionsinformationen darunter, einzelne Messwerte unter § 6 Abs 2 Z 4.
 
 ## Befunde
 
-* **Kerndaten brechen alle § 6 Abs 2-Gründe (`kerndaten_verdraengen_abs2`):** Informationen über den
-  Zustand von Umweltbestandteilen, Lärm/Strahlen, Emissionen in aggregierter/statistischer Form,
-  Grenzwertüberschreitungen und aggregierten Ressourcenverbrauch (§ 4 Abs 2) können weder mit
-  Geschäftsgeheimnissen (§ 6 Abs 2 Z 4), Datenschutz (Z 3), geistigem Eigentum (Z 5) noch laufenden
-  Gerichtsverfahren (Z 7) verweigert werden. Im IFG gilt dieser Vorrang nicht: Dort greift § 6 Abs 1
-  IFG bei jeder Information (`IFG.Geheimhaltung`).
+* **Kerndaten brechen die Ablehnungsgründe des § 6 Abs 2 (`kerndaten_verdraengen_abs2`):** Informationen über
+  den Zustand von Umweltbestandteilen, Lärm/Strahlen, Emissionen (nach VwGH Ra 2020/07/0065 auch nicht
+  aggregiert, siehe Spannungen), Grenzwertüberschreitungen und aggregierten Ressourcenverbrauch (§ 4 Abs 2)
+  können nicht auf die Gründe des § 6 Abs 2 gestützt verweigert werden: Geschäfts- und Betriebsgeheimnisse
+  (Z 4), geistiges Eigentum (Z 5), laufende Gerichtsverfahren (Z 7), Vertraulichkeit personenbezogener Daten
+  (Z 3) und die übrigen. § 6 Abs 1 und die Abwägung nach Abs 4 bleiben. Ob das Datenschutzrecht (DSGVO,
+  § 1 DSG) bei personenbezogenen Kerndaten unabhängig von § 6 Abs 2 Z 3 Grenzen setzt, ist nicht modelliert.
+  Im IFG gibt es diesen Vorrang nicht: Dort wägt § 6 Abs 1 IFG bei jeder Information ab (`IFG.Geheimhaltung`).
 * **§ 6 Abs 1 gilt auch bei Kerndaten (`abs1_gilt_auch_fuer_kerndaten`):** Interne Mitteilungen,
   offenbarer Missbrauch, zu allgemeine Begehren und unfertiges Material (§ 6 Abs 1) dürfen auch bei
   Informationen nach § 4 Abs 2 zur Unterlassung führen (VwGH Ra 2023/03/0110 L06), vorbehaltlich
@@ -99,12 +121,24 @@ Abgefragt: `ris.py judikatur "UIG §6" --gericht Vwgh` (25 Treffer, zehn gelesen
   wirtschaftlicher Nachteil bloß wegen öffentlicher Kritik an umweltbelastenden Tätigkeiten, besteht
   nach § 6 Abs 3 Satz 2 kein schutzwürdiges Geheimhaltungsinteresse.
 * **Zwei Wochen Äußerungsfrist für Betroffene (`geschaeftsgeheimnis_anhoerung_grenze`):** Der Inhaber
-  eines möglichen Betriebsgeheimnisses muss sich binnen 14 Tagen äußern (§ 7 Abs 1).
+  eines möglichen Betriebsgeheimnisses soll sich binnen zwei Wochen äußern (§ 7 Abs 1). Das Modell liest das
+  als 14 Tage (Lesart: das Gesetz sagt nicht, wie die Wochenfrist gerechnet wird; die Verschiebung nach § 33
+  Abs 2 AVG ist nicht eingerechnet).
+
+**Sätze, die nur eine Definition entfalten:** `wirtschaftliche_ziele_allein_nicht_missbraeuchlich` und
+`zpo_unerlangbarkeit_allein_kein_z7_grund` zeigen nur, dass `Abs1.erfuellt` und `Abs2.grundVorhanden` die Felder
+`nurWirtschaftlicheZieleOderAkteneinsicht` und `nurZpoUnerlangbar` nicht lesen; die Rechtssätze selbst
+(Ro 2023/02/0016, Ra 2023/03/0110 L08) sind der Grund dafür, nicht das Ergebnis eines Beweises.
+`ansehensminderung_kein_geheimnis`, `abs1_gilt_auch_fuer_kerndaten` und `oeffentliches_interesse_bricht_schranke`
+entfalten `schutzwuerdig` und `pruefeSchranken`; `kerndaten_verdraengen_abs2` ebenso, trägt aber als Aussage die
+Rangfolge, die der Rechtssatz (L06) vorgibt.
 
 **Annahmen:** (1) Ob ein Ablehnungsgrund nach Abs 1 oder Abs 2 Z 1, 2, 5, 6, 7 negative Auswirkungen
 hat und wie die Interessenabwägung des Abs 4 im Einzelfall ausgeht, sind Parameter. (2) Das Modell
-betrachtet die ungeteilte Information; eine teilweise Aussonderung geheimer Teile (vgl. § 5 Abs 3 iVm
-Art 4 Abs 4 RL 2003/4/EG) ist unter „Nicht modelliert“ ausgewiesen.
+betrachtet die ungeteilte Information; eine teilweise Aussonderung geheimer Teile ist unter „Nicht
+modelliert“ ausgewiesen (§ 5 Abs 3 UIG verlangt die Mitteilung „unter Bedachtnahme auf“ die Schranken; ob
+daraus eine Pflicht zur Teilmitteilung folgt, ist nicht geprüft). (3) Die Äußerungsfrist des § 7 Abs 1 wird
+als 14 Tage gelesen (siehe oben, Lesart).
 
 ## Nicht modelliert
 
@@ -126,9 +160,10 @@ inductive KernKategorie where
   | zustandBestandteile
   /-- § 4 Abs 2 Z 2: Lärm- oder Strahlenbelastung. -/
   | laermUndStrahlen
-  /-- § 4 Abs 2 Z 3: Emissionen gemäß § 2 Z 2 in zeitlich aggregierter oder statistisch
-      dargestellter Form. -/
-  | emissionenAggregiert
+  /-- § 4 Abs 2 Z 3: Emissionen gemäß § 2 Z 2 in die Umwelt. Nach dem Wortlaut nur „in zeitlich aggregierter
+      oder statistisch dargestellter Form“; die Einschränkung ist nach VwGH Ra 2020/07/0065 (L03) unanwendbar,
+      das Modell folgt dem (siehe Spannungen). -/
+  | emissionen
   /-- § 4 Abs 2 Z 4: Überschreitung von Emissionsgrenzwerten (auch einzeln, nicht aggregiert). -/
   | grenzwertUeberschreitung
   /-- § 4 Abs 2 Z 5: Verbrauch von Wasser, Luft oder Boden in aggregierter oder statistischer Form. -/
@@ -140,16 +175,17 @@ structure Abs1 where
   /-- § 6 Abs 1 Z 1: Interne Mitteilungen. -/
   interneMitteilung : Bool := false
   /-- § 6 Abs 1 Z 2: Offenbar missbräuchlich (VwGH Ro 2023/02/0016: wirtschaftliche Ziele oder
-      erfolglose Akteneinsicht allein genügen nicht; VwGH Ra 2022/04/0089: bekannte Tatsachen aus
-      eigener Wahrnehmung). -/
+      erfolglose Akteneinsicht allein genügen nicht; VwGH Ra 2022/04/0089: Tatsachen, die dem Auskunftswerber
+      aus eigener Wahrnehmung bekannt sind, sind als missbräuchlich anzusehen). -/
   offenbarMissbraeuchlich : Bool := false
-  /-- § 6 Abs 1 Z 3: Zu allgemein geblieben (nach Präzisierungsaufforderung § 5 Abs 1). -/
+  /-- § 6 Abs 1 Z 3: Zu allgemein geblieben (nach Präzisierungsauftrag nach § 5 Abs 1, VwGH 2010/03/0035). -/
   zuAllgemein : Bool := false
   /-- § 6 Abs 1 Z 4: Material in Vervollständigung, unabgeschlossene Schriftstücke, unaufbereitete
       Daten. -/
   unabgeschlossen : Bool := false
   /-- Zum Test der Rechtsprechung (VwGH Ro 2023/02/0016): Bloße Angabe wirtschaftlicher Ziele oder
-      erfolgloser anderer Akteneinsicht; für sich kein Ablehnungsgrund. -/
+      erfolgloser anderer Akteneinsicht; für sich kein Ablehnungsgrund. Das Feld hat im Modell absichtlich
+      keine Wirkung (`erfuellt` liest es nicht). -/
   nurWirtschaftlicheZieleOderAkteneinsicht : Bool := false
   deriving DecidableEq, Repr
 
@@ -195,7 +231,8 @@ structure Abs2 where
       strafrechtliche bzw. disziplinarrechtliche Untersuchungen. -/
   z7Gerichtsverfahren : Bool := false
   /-- Zum Test der Rechtsprechung (VwGH Ra 2023/03/0110 L08): Nur im Zivilprozess nach §§ 303 ff ZPO
-      nicht erlangbar; begründet für sich keinen Z-7-Grund. -/
+      nicht erlangbar; begründet für sich keinen Z-7-Grund. Das Feld hat im Modell absichtlich keine Wirkung
+      (`grundVorhanden` liest es nicht). -/
   nurZpoUnerlangbar : Bool := false
   deriving DecidableEq, Repr
 
@@ -273,14 +310,16 @@ theorem ansehensminderung_kein_geheimnis (g : Geschaeftsgeheimnis)
     g.schutzwuerdig = false := by
   simp [Geschaeftsgeheimnis.schutzwuerdig, h]
 
-/-- Befund (VwGH Ro 2023/02/0016): Wirtschaftliche Ziele oder fehlgeschlagene Akteneinsicht allein
-    schaffen ohne Vorliegen eines Abs-1-Tatbestands keinen Missbrauchsgrund. -/
+/-- Befund (VwGH Ro 2023/02/0016), Definitionssatz: Wirtschaftliche Ziele oder fehlgeschlagene Akteneinsicht
+    allein schaffen ohne Vorliegen eines Abs-1-Tatbestands keinen Missbrauchsgrund. Der Satz zeigt, dass
+    `Abs1.erfuellt` das Feld nicht liest. -/
 theorem wirtschaftliche_ziele_allein_nicht_missbraeuchlich :
     ({ nurWirtschaftlicheZieleOderAkteneinsicht := true } : Abs1).erfuellt = false := by
   decide
 
-/-- Befund (VwGH Ra 2023/03/0110 L08): Allein die Unerlangbarkeit im Zivilprozess nach §§ 303 ff ZPO
-    begründet keinen Ablehnungsgrund nach § 6 Abs 2 Z 7. -/
+/-- Befund (VwGH Ra 2023/03/0110 L08), Definitionssatz: Allein die Unerlangbarkeit im Zivilprozess nach
+    §§ 303 ff ZPO begründet keinen Ablehnungsgrund nach § 6 Abs 2 Z 7. Der Satz zeigt, dass
+    `Abs2.grundVorhanden` das Feld nicht liest. -/
 theorem zpo_unerlangbarkeit_allein_kein_z7_grund :
     ({ nurZpoUnerlangbar := true } : Abs2).grundVorhanden = false := by
   decide
@@ -292,12 +331,13 @@ theorem oeffentliches_interesse_bricht_schranke (l : SchrankenLage)
     pruefeSchranken l = .frei := by
   simp [pruefeSchranken, h]
 
-/-- § 7 Abs 1 UIG: Frist von zwei Wochen (14 Tagen) für die Äußerung des möglichen
-    Geheimnisinhabers. Am 14. Tag noch fristgerecht, am 15. Tag verspätet. -/
+/-- § 7 Abs 1 UIG: Frist von zwei Wochen für die Äußerung des möglichen Geheimnisinhabers. Lesart: 14 Tage
+    ab der Aufforderung (der Tag der Aufforderung zählt nicht mit); am 14. Tag noch fristgerecht, am 15. Tag
+    verspätet. Eine Verschiebung bei freiem Tag (§ 33 Abs 2 AVG) ist nicht eingerechnet. -/
 def aeusserungsfristRechtzeitig (tageSeitAufforderung : Nat) : Bool :=
   decide (tageSeitAufforderung ≤ 14)
 
-/-- § 7 Abs 1 UIG: Beidseitige Grenzabsicherung der 14-tägigen Äußerungsfrist. -/
+/-- § 7 Abs 1 UIG: Beidseitige Grenzabsicherung der Äußerungsfrist nach der Lesart von 14 Tagen. -/
 theorem geschaeftsgeheimnis_anhoerung_grenze :
     aeusserungsfristRechtzeitig 14 = true ∧ aeusserungsfristRechtzeitig 15 = false := by
   decide
@@ -314,6 +354,10 @@ example :
     pruefeSchranken { abs1 := { interneMitteilung := true } } = .ablehnbarAbs1 ∧
     pruefeSchranken { abs2 := { z7Gerichtsverfahren := true } } = .ablehnbarAbs2 ∧
     pruefeSchranken { kern := some .grenzwertUeberschreitung,
+                      abs2 := { z4Geschaeftsgeheimnis :=
+                        { geschuetzt := true, rueckschlussMoeglich := true,
+                          nichtGeringfuegigerNachteil := true } } } = .frei ∧
+    pruefeSchranken { kern := some .emissionen,
                       abs2 := { z4Geschaeftsgeheimnis :=
                         { geschuetzt := true, rueckschlussMoeglich := true,
                           nichtGeringfuegigerNachteil := true } } } = .frei ∧

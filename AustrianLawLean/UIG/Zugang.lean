@@ -56,11 +56,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (sieben Treffer, alle gelesen).
+Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (acht Treffer, alle gelesen).
 * **VwGH 2013/07/0081** (ECLI:AT:VWGH:2013:2013070081.X01 und .X02), Rechtssätze: Die
-  Beantwortungsfrist nach § 5 Abs 6 UIG betrifft ausschließlich die faktische Mitteilungs- oder
-  Verweigerungsphase vor dem bescheidförmigen Verfahren nach § 8 UIG; Gegenstand des Verfahrens ist
-  das Begehren nach seinem erkennbaren Erklärungswert.
+  Beantwortungsfrist nach § 5 Abs 6 UIG und ihre Erstreckung beziehen sich auf die faktische
+  Informationserteilung oder -verweigerung in der Verfahrensphase, die dem bescheidförmigen Verfahren nach § 8
+  UIG vorgelagert ist (X01); Gegenstand des Verfahrens ist das Begehren nach seinem erkennbaren
+  Erklärungswert (X02, Stammrechtssatz aus 99/04/0042).
 * **VwGH Ro 2023/02/0016** (ECLI:AT:VWGH:2025:RO2023020016.J06): Das Recht nach § 4 Abs 1 UIG besteht
   unabhängig von Rechtsanspruch oder rechtlichem Interesse (in `Schranken.lean` ausgewiesen).
 
@@ -76,17 +77,26 @@ Abgefragt: `ris.py judikatur "UIG §8" --gericht Vwgh` (sieben Treffer, alle gel
   werden.
 * **Ein Monat im UIG gegen vier Wochen im IFG (`ein_monat_uig_vs_vier_wochen_ifg`):** Bei Einlangen am
   4. Mai 2026 enden vier Wochen nach § 8 Abs 1 IFG am 1. Juni 2026, ein Monat nach § 5 Abs 6 UIG
-  wegen Fronleichnam (4. Juni) erst am 5. Juni 2026. Bei der maximalen Erstreckung (2 Monate im UIG
-  gegen 4 + 4 Wochen im IFG) liegen zwei Monate oft hinter acht Wochen.
+  nach der Lesart unten (mit Verschiebung nach § 33 Abs 2 AVG) wegen Fronleichnam (4. Juni) erst am
+  5. Juni 2026, ohne Verschiebung am 4. Juni. Bei der maximalen Erstreckung (2 Monate im UIG gegen
+  4 + 4 Wochen im IFG) sind zwei Monate immer länger als acht Wochen (mindestens 59 gegen 56 Tage).
 * **Register und Einsicht vor Ort immer kostenlos (`register_und_einsicht_immer_kostenlos`):** Anders
-  als Kopien oder Publikationen dürfen Zugang zu öffentlichen Verzeichnissen (§ 9 Abs 6 Z 3) und
-  Einsichtnahme an Ort und Stelle niemals entgeltpflichtig gemacht werden (§ 5 Abs 5 Satz 1).
+  als Publikationen oder die Bereitstellung gegen Kostenersatz dürfen der Zugang zu öffentlichen
+  Verzeichnissen oder Listen (vgl. die Pflicht zu Listen und Verzeichnissen in § 9 Abs 6 Z 3) und die
+  Einsichtnahme an Ort und Stelle nicht entgeltpflichtig gemacht werden (§ 5 Abs 5 Satz 1). Der Satz entfaltet
+  `kostenPruefung`.
 
-**Annahmen:** (1) Fristen werden über `AVG/Fristen.lean` gerechnet (§ 32 Abs 2 Monatsfrist,
-Verschiebung nach § 33 Abs 2 AVG an freien Tagen); „vor Ablauf der einmonatigen Frist“ in § 5 Abs 6
-wird als Zugang spätestens am Endtag dieser Frist abgebildet. (2) Ob das begehrte Begehren unklar ist,
-ein zweckmäßiges anderes Format vorliegt oder Umfang/Komplexität die Erstreckung tragen, sind
-Parameter.
+**Annahmen und Lesarten:** (1) Die Fristen des § 5 Abs 1 und 6 sind Lesarten. § 5 Abs 6 nennt keinen
+Fristbeginn („innerhalb eines Monats“); das Modell beginnt mit dem Einlangen (so sagen es § 5 Abs 4 und § 8 Abs 1
+für ihre Fristen) und rechnet nach `AVG/Fristen.lean` (§ 32 Abs 2 AVG Monatsfrist, Verschiebung nach § 33 Abs 2
+AVG an freien Tagen). Ob das AVG diese Frist überhaupt erfasst, ist offen: VwGH 2013/07/0081 ordnet sie der
+faktischen Phase vor dem Bescheidverfahren zu. Ohne die Verschiebung endet die Frist im Beispiel am 4. Juni 2026.
+Dasselbe gilt für „zwei Wochen nicht übersteigend“ in § 5 Abs 1 (gelesen als höchstens 14 Tage) und für
+„bis zu zwei Monate“. (2) „Vor Ablauf der einmonatigen Frist“ in § 5 Abs 6 wird als Zugang spätestens am Endtag
+dieser Frist abgebildet. (3) Ob das Begehren unklar ist, ein zweckmäßiges anderes Format vorliegt oder
+Umfang oder Komplexität die Erstreckung tragen, sind Parameter. (4) Dass ein Kostenersatz nach § 5 Abs 5
+Satz 3 nur mit Verordnung der Bundesregierung zulässig ist (`verordnungVorhanden`), ist eine Lesart: Der Satz sagt
+„kann … festlegen“, und die Verordnung selbst ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -178,41 +188,46 @@ def entscheide (s : Stelle) (b : Begehren) : Ausgang :=
     | .ablehnbarAbs1 => .ablehnungAbs1
     | .ablehnbarAbs2 => .ablehnungAbs2
 
-/-- Befund (§ 4 Abs 1 Satz 1 UIG): Das Ergebnis hängt niemals davon ab, ob der Antragsteller ein
-    rechtliches Interesse oder einen Rechtsanspruch nachweist. -/
+/-- Befund (§ 4 Abs 1 Satz 1 UIG), Definitionssatz: Das Ergebnis hängt niemals davon ab, ob der Antragsteller
+    ein rechtliches Interesse oder einen Rechtsanspruch nachweist. `entscheide` liest das Feld
+    `rechtlichesInteresseNachgewiesen` nicht; der Satz zeigt das, er beweist nichts darüber hinaus. -/
 theorem ohne_rechtsinteresse_gleicher_ausgang (s : Stelle) (b : Begehren) (r : Bool) :
     entscheide s { b with rechtlichesInteresseNachgewiesen := r } = entscheide s b := by
   rfl
 
-/-- Befund (§ 4 Abs 1 Satz 3): Ein dritter Aufbewahrer macht die Information nur ohne fehlenden
-    Übermittlungsanspruch „bereitgehalten“. -/
+/-- Befund (§ 4 Abs 1 Satz 3): Die Information, die ein Dritter aufbewahrt, ist nur dann „bereitgehalten“,
+    wenn die Stelle darauf einen Übermittlungsanspruch hat; ohne ihn liegt sie nicht vor. -/
 theorem bereitgehalten_ohne_uebermittlungsanspruch_fehlt :
     verfuegbar (.bereitgehalten false) = false ∧ verfuegbar (.bereitgehalten true) = true := by
   decide
 
 /-! ## Fristen (§ 5 Abs 1 und Abs 6 UIG) -/
 
-/-- § 5 Abs 1 Satz 3 UIG: Ein Präzisierungsauftrag darf zwei Wochen (14 Tage) nicht übersteigen. -/
+/-- § 5 Abs 1 Satz 3 UIG: Ein Präzisierungsauftrag darf zwei Wochen nicht übersteigen. Lesart: höchstens
+    14 Tage. -/
 def praezisierungsfristZulaessig (tage : Nat) : Bool :=
   decide (tage ≤ 14)
 
-/-- § 5 Abs 1 Satz 3 UIG: Beidseitige Grenzabsicherung: 14 Tage zulässig, 15 Tage überschreiten zwei
-    Wochen. -/
+/-- § 5 Abs 1 Satz 3 UIG: Beidseitige Grenzabsicherung der Lesart: 14 Tage zulässig, 15 Tage überschreiten
+    zwei Wochen. -/
 theorem praezisierungsfrist_grenze :
     praezisierungsfristZulaessig 14 = true ∧ praezisierungsfristZulaessig 15 = false := by
   decide
 
-/-- § 5 Abs 6 Satz 1 UIG: Regelantwortfrist von einem Monat ab Eingang des Antrags. -/
+/-- § 5 Abs 6 Satz 1 UIG: Regelantwortfrist von einem Monat. Lesart: ab Einlangen des Begehrens und gerechnet
+    wie eine AVG-Frist (§ 32 Abs 2, § 33 Abs 2 AVG; siehe Annahmen). -/
 def standardFristEnde (k : Kalender) (einlangen : Datum) : Tag :=
   fristEndeMonate k einlangen 1
 
-/-- § 5 Abs 6 Satz 2 UIG: Maximal mögliche Verlängerung auf zwei Monate ab Eingang. -/
+/-- § 5 Abs 6 Satz 2 UIG: Höchstens mögliche Erstreckung auf zwei Monate. Lesart wie bei `standardFristEnde`
+    (ab Einlangen, § 32 Abs 2 und § 33 Abs 2 AVG). Die Erstreckung „auf bis zu zwei Monate“ um weniger ist nicht
+    modelliert. -/
 def verlaengerteFristEnde (k : Kalender) (einlangen : Datum) : Tag :=
   fristEndeMonate k einlangen 2
 
 /-- § 5 Abs 6 Satz 2 und 3 UIG: Die Erstreckung ist wirksam, wenn Umfang oder Komplexität sie
-    erfordern und der Antragsteller unter Angabe von Gründen spätestens am letzten Tag der
-    einmonatigen Frist verständigt wird. -/
+    erfordern und der Antragsteller unter Angabe von Gründen „vor Ablauf der einmonatigen Frist“ verständigt
+    wird. Lesart: spätestens am letzten Tag der einmonatigen Frist (der Endtag zählt noch mit). -/
 def verlaengerungWirksam (k : Kalender) (einlangen : Datum) (umfangOderKomplexitaet : Bool)
     (verstaendigtAm : Option Tag) : Bool :=
   umfangOderKomplexitaet && (match verstaendigtAm with
@@ -226,17 +241,17 @@ def geltendeFristEnde (k : Kalender) (einlangen : Datum) (umfangOderKomplexitaet
     verlaengerteFristEnde k einlangen
   else standardFristEnde k einlangen
 
-/-- Befund (§ 5 Abs 6 Satz 3): Erfolgt die Verständigung erst nach Ablauf der Einmonatsfrist, bleibt
-    es bei der Einmonatsfrist. -/
+/-- Befund (§ 5 Abs 6 Satz 3, Lesart des Fristendes): Erfolgt die Verständigung erst nach Ablauf der
+    Einmonatsfrist, bleibt es bei der Einmonatsfrist. -/
 theorem verspaetete_verlaengerung_unwirksam (k : Kalender) (e : Datum) (t : Tag) (u : Bool)
     (h : standardFristEnde k e < t) :
     geltendeFristEnde k e u (some t) = standardFristEnde k e := by
   have hnot : ¬ t ≤ standardFristEnde k e := Nat.not_le.mpr h
   simp [geltendeFristEnde, verlaengerungWirksam, hnot]
 
-/-- Befund (§ 5 Abs 6 Satz 2 vs. § 8 Abs 1 IFG): Bei Einlangen am 4. Mai 2026 enden vier Wochen nach
-    § 8 Abs 1 IFG am 1. Juni 2026, ein Monat nach § 5 Abs 6 UIG wegen Fronleichnam (4. Juni) erst am
-    5. Juni 2026 (vier Tage später). -/
+/-- Befund (§ 5 Abs 6 UIG vs. § 8 Abs 1 IFG, Lesart der Fristrechnung): Bei Einlangen am 4. Mai 2026 enden vier
+    Wochen nach § 8 Abs 1 IFG am 1. Juni 2026, ein Monat nach § 5 Abs 6 UIG wegen Fronleichnam (4. Juni) mit
+    Verschiebung nach § 33 Abs 2 AVG erst am 5. Juni 2026 (vier Tage später). -/
 theorem ein_monat_uig_vs_vier_wochen_ifg :
     IFG.Verfahren.zugangsfristEnde kalender2026 (tagNr 2026 5 4) = tagNr 2026 6 1 ∧
     standardFristEnde kalender2026 ⟨2026, 5, 4⟩ = tagNr 2026 6 5 ∧
@@ -263,7 +278,8 @@ inductive KostenErgebnis where
   | kostenlos
   /-- Zulässiger Kostenersatz bzw. Kaufpreis in Cent. -/
   | entgeltCent (cent : Nat)
-  /-- Unzulässig: fehlende Verordnungsgrundlage oder unangemessene Höhe (§ 5 Abs 5 Sätze 3 und 4). -/
+  /-- Unzulässig: unangemessene Höhe (§ 5 Abs 5 Satz 4) oder, nach der Lesart in den Annahmen, fehlende
+      Verordnung (§ 5 Abs 5 Satz 3). -/
   | unzulaessig
   deriving DecidableEq, Repr
 
@@ -274,8 +290,8 @@ def kostenPruefung : Zugangsart → KostenErgebnis
   | .publikation c ang => if ang then .entgeltCent c else .unzulaessig
   | .bereitstellung c vo ang => if vo && ang then .entgeltCent c else .unzulaessig
 
-/-- Befund (§ 5 Abs 5 Satz 1): Zugang zu Verzeichnissen/Listen und Einsichtnahme vor Ort sind immer
-    kostenlos. -/
+/-- Befund (§ 5 Abs 5 Satz 1), Definitionssatz: Zugang zu Verzeichnissen/Listen und Einsichtnahme vor Ort
+    sind immer kostenlos (`kostenPruefung` entfaltet). -/
 theorem register_und_einsicht_immer_kostenlos :
     kostenPruefung .verzeichnisOderListe = .kostenlos ∧
     kostenPruefung .einsichtVorOrt = .kostenlos := by
