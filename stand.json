@@ -53522,6 +53522,14 @@
       ]
     },
     {
+      "norm": "AbgEO §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ],
+      "gesichtet": []
+    },
+    {
       "gesichtet": [],
       "norm": "EisenbahnG 1957 §14",
       "gericht": "Vwgh",
