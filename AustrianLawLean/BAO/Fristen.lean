@@ -83,7 +83,8 @@ open AustrianLawLean.ZustG.Zustellung (Zustellung)
 
 /-! ## Rückrechnung von der Tageszahl zum Datum
 
-Die Umkehrung von `Datum.toTag` ist `Grundlagen.Datum.ofTag` (Weiterleitung `AVG.Fristen.Datum.ofTag`). -/
+Die Umkehrung von `Datum.toTag` ist `Grundlagen.Datum.ofTag` (Weiterleitung `AVG.Fristen.Datum.ofTag`); sie ist
+für jedes gültige Datum ab 2000 bewiesen (`Grundlagen.Datum.ofTag_toTag`, `Grundlagen.Datum.toTag_ofTag`). -/
 
 set_option maxRecDepth 100000 in
 /-- Die Umkehrung stimmt an den Beispieltagen (Jahreswechsel, Schalttag). -/
