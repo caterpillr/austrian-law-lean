@@ -67,7 +67,8 @@ theorem frage_elektrokraftrad_vertragstag :
 /-- **Frage:** Mein Elektro-Moped hat 4 kW. Zahle ich motorbezogene Versicherungssteuer? Und wenn ich eines mit 5 kW nehme?
     **Antwort:** Nein, mit 4 kW ist es nach § 4 Abs 3 Z 6 VersStG ausgenommen. Mit 5 kW zahlen Sie dagegen mindestens 2,00 Euro im
     Monat, gleich ob der Versicherungsvertrag vor oder ab dem 1. Jänner 2027 geschlossen wird und gleich wie schwer das Kraftrad ist:
-    Nach § 6 Abs 1 Z 1 lit a sind mindestens 4 Kilowatt anzusetzen (ab 2027 zusätzlich mindestens 10 Kilogramm). Einen gleitenden
+    Nach § 6 Abs 1 Z 1 lit a sind mindestens 4 Kilowatt anzusetzen (ab 2027 zusätzlich mindestens 10 Kilogramm), nach der Lesart
+    des Modells von der um 5 Kilowatt verringerten Leistung. Einen gleitenden
     Übergang gibt es nicht. Beim Verbrennungsmotor liegt die Grenze bei 100 Kubikzentimetern (§ 4 Abs 3 Z 7). -/
 theorem frage_elektromoped_4_oder_5_kw (abschluss : Grundlagen.Datum) (kg : Nat) :
     VersStG.Kraftraeder.elektroMitAusnahme abschluss 4 kg = 0 ∧
@@ -91,12 +92,13 @@ theorem frage_elektromotorrad_schwer_2027 :
     externe Aufladung ist es umgekehrt: Dasselbe Fahrzeug wird bei späterer Erstzulassung nie billiger. -/
 theorem frage_plugin_hybrid_2028 :
     VersStG.Motorbezogen.hybrid 2027 90 45 = 38160 ∧ VersStG.Motorbezogen.hybrid 2028 90 45 = 30240 ∧
-    VersStG.Motorbezogen.verbrenner 2027 90 130 ≤ VersStG.Motorbezogen.verbrenner 2028 90 130 := by
-  decide
+    (∀ kw co2, VersStG.Motorbezogen.verbrenner 2027 kw co2 ≤ VersStG.Motorbezogen.verbrenner 2028 kw co2) :=
+  ⟨by decide, by decide, fun kw co2 => VersStG.Motorbezogen.verbrenner_spaeter_nie_billiger (by decide) kw co2⟩
 
 /-- **Frage:** Mein Elektroauto hat 50 kW und wiegt 1 050 kg. Zahle ich weniger als mein Nachbar mit 55 kW und 1 100 kg?
     **Antwort:** Nein, beide zahlen 5,50 Euro im Monat. Nach § 6 Abs 1 Z 2 lit a sind mindestens 10 Kilowatt über 45 und 200 Kilogramm
-    über 900 anzusetzen; bis 55 kW und 1 100 kg zahlt also jedes Elektroauto denselben Betrag. -/
+    über 900 anzusetzen (Lesart des Modells: die Mindestwerte gelten für die verringerten Werte); bis 55 kW und 1 100 kg zahlt also
+    jedes Elektroauto denselben Betrag, darüber mehr. -/
 theorem frage_elektroauto_sockel :
     VersStG.Motorbezogen.elektroPkw 50 1050 = 5500 ∧ VersStG.Motorbezogen.elektroPkw 55 1100 = 5500 := by
   decide
