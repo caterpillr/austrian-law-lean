@@ -56406,6 +56406,14 @@
         "AustrianLawLean/Praxisfaelle/KontrollintervallDiabetes.lean",
         "AustrianLawLean/Faelle/FuehrerscheinNachKrankheit.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ]
     }
   ],
   "abdeckung": [
