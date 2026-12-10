@@ -9494,6 +9494,28 @@
       ]
     },
     {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40237069",
+      "notiz": "Nur Abs 1 Z 2 zitiert, als Parallelnorm zu § 16 Abs 1 Z 3 AbgEO (Analogie, Issue #386).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40041557",
+      "notiz": "Nur Abs 2 zitiert, als Vorbild des § 9 AbgEO (ErläutRV 981 BlgNR XXIV. GP, Issue #377).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ]
+    },
+    {
       "kurz": "FristenÜbk",
       "gesetzesnummer": "10000765",
       "art": "Art",
@@ -43965,6 +43987,10 @@
       "dokumentnummer": "NOR40124333",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollzug.lean"
+      ],
+      "notiz": "Altfassung NOR12042245 (Stand 1. 1. 2009, ohne Samstage und Uhrzeiten) in AbgEO/Vollzug.lean zur Herkunft der Neufassung durch BGBl. I Nr. 111/2010 zitiert (Issue #377).",
+      "historisch": [
+        "NOR12042245"
       ]
     },
     {
@@ -44304,7 +44330,7 @@
       "bekannt": [
         "NOR40274686"
       ],
-      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2); Abs 2 (Mahnfrist) unverändert, in AbgEO/Vollstreckbarkeit.lean im Kopf vermerkt.",
+      "notiz": "NOR40274686 (ab 2027-01-01): nur Abs 4 lit a ändert sich (Verweis § 99 Abs. 3 statt § 98 Abs. 2, BGBl. I Nr. 97/2025); Abs 2 (Mahnfrist) unverändert. Der Verweis ist in AbgEO/Vollstreckbarkeit.lean in beiden Fassungen modelliert (verweisLitA); nach ErläutRV 294 BlgNR XXVIII. GP steht die Zustellregel ab 2027 in § 99 Abs 4 (Spannung, Issue #388).",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
@@ -44347,6 +44373,20 @@
       "dokumentnummer": "NOR40246323",
       "dateien": [
         "AustrianLawLean/AbgEO/Rechtsmittel.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40269939",
+      "bekannt": [
+        "NOR40274635"
+      ],
+      "notiz": "Nur Abs 2 Satz 1 zitiert (Zustellregel für elektronisch zugestellte Dokumente, Verweisziel von § 227 Abs 4 lit a bis 2026). Ab 2027-01-01 NOR40274635 ohne Abs 1a und 2 (BGBl. I Nr. 97/2025); die Zustellregel steht dann in § 99 Abs 4 (Issue #388).",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
       ]
     },
     {
@@ -46696,6 +46736,22 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean"
       ]
+    },
+    {
+      "norm": "EO §39 Abs1 Z2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "EO §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Vollzug.lean"
+      ],
+      "gesichtet": []
     },
     {
       "gesichtet": [],
@@ -54047,7 +54103,8 @@
       "norm": "AbgEO §65",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/AbgEO/Forderungen.lean"
+        "AustrianLawLean/AbgEO/Forderungen.lean",
+        "AustrianLawLean/AbgEO/Rechtsmittel.lean"
       ]
     },
     {
@@ -54113,6 +54170,14 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Zusammentreffen.lean"
       ]
+    },
+    {
+      "norm": "AbgEO §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Gebuehren.lean"
+      ],
+      "gesichtet": []
     },
     {
       "gesichtet": [],

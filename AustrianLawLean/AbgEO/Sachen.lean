@@ -64,6 +64,29 @@ BGBl. I Nr. 108/2022: In der Fassung vom 1. Juni 2010 (`NOR12051701`) steht in Z
 Fassung steht er in Z 3 und Z 2 betrifft den zu Unrecht ausgestellten Titel. Dass der Rechtssatz auf die heutige Z 3 übertragbar ist,
 ist eine Lesart (der Wortlaut des Grundes ist gleich geblieben).
 
+**Nachtrag zu Issue #386 (Materialien und Parallelnorm, keine Entscheidung zur heutigen Z 3):**
+* **Fassung 2010** (`NOR12051701`): „Außer in den in den §§ 12 bis 14 angeführten Fällen ist die Vollstreckung unter gleichzeitiger
+  Aufhebung aller bis dahin vollzogenen Vollstreckungsakte auf Antrag oder von Amts wegen einzustellen […] 2. wenn die Vollstreckung auf
+  Sachen oder Forderungen geführt wird, die nach den geltenden Vorschriften der Vollstreckung überhaupt oder einer abgesonderten
+  Vollstreckung entzogen sind;“. Die Textgegenüberstellung der Regierungsvorlage (1534 BlgNR XXVII. GP, Art. 15, S. 83 f.) stellt diese
+  Z 2 der neuen Z 3 gegenüber; die neue Z 3 übernimmt den Wortlaut und fügt „oder die vernichtet wurden“ an.
+* **Die Folge ist für diesen Grund gleich geblieben:** Damals erfolgte jede Einstellung nach § 16 Abs 1 „unter gleichzeitiger
+  Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“, heute gilt das nach § 16 Abs 2 für „Z 2, 3, 4 und 7“, also auch für Z 3 (`z3_folge_wie_vor_2022`). Bei Z 6 hat
+  sich die Folge dagegen geändert (siehe `AbgEO.Gebuehren`, Spannung).
+* **Materialien** (ErläutRV 1534 BlgNR XXVII. GP, „Zu Z 8 und 9 (§ 16)“, S. 46): Abs 2 differenziere, „ob die Exekutionsführung zunächst zu
+  Recht stattgefunden hat oder ob ein Exekutionstitel entweder gar nicht oder zu Unrecht bestanden hat“; „Die in Abs. 1 angeführten
+  Gründe für die Einstellung der Exekution waren bislang stark an § 39 EO angelehnt; nunmehr soll durch die Neuformulierung deutlicher
+  den Erfordernissen des abgabenbehördlichen Vollstreckungsverfahrens Rechnung getragen werden.“ Zur Z 3 im Einzelnen sagen sie nichts.
+* **Parallelnorm der EO** (Analogie, nicht Rechtsprechung zur AbgEO): § 39 Abs 1 Z 2 EO (`NOR40237069`): „wenn die Exekution auf Sachen,
+  Rechte oder Forderungen geführt wird, die nach den geltenden Vorschriften der Exekution überhaupt oder einer abgesonderten
+  Exekutionsführung entzogen sind“. OGH RS0001228 (ECLI:AT:OGH0002:1969:RS0001228, zuletzt 3Ob33/08m): „dem Verpflichteten bleibt es
+  dann unbenommen, eine allenfalls nur bedingte Pfändbarkeit der in Exekution gezogenen Forderung nach § 39 Abs 1 Z 2 EO geltend zu
+  machen.“
+* **Abfragen am 10. Dezember 2026:** `ris.py judikatur "AbgEO §16" --gericht Vwgh --anzahl 50` (25 Rechtssätze; seit 2022 nur
+  Ra 2020/16/0114 zur Tilgung) und der Volltext „AbgEO Z 3 entzogen“ beim VwGH: keine Entscheidung zur heutigen Z 3.
+  Ergebnis: Wortlaut und Folge des Grundes sind gleich geblieben, die Übertragung des Rechtssatzes 2009/16/0105 auf die Z 3 bleibt aber
+  eine Lesart, weil kein Gericht sie seit 2022 ausgesprochen hat.
+
 ## Befunde
 
 * **Die Grenze von 750 Euro ist scharf (`grenze_750`):** Ein Haustier mit gefühlsmäßiger Bindung, das nicht zur Veräußerung bestimmt
@@ -250,6 +273,18 @@ theorem entzogen_fuehrt_zur_einstellung :
     (einstellungsgrund (Gegenstand.hilfsmittel.pfaendbarkeit)).map Einstellung.Grund.folge
       = some Einstellung.Folge.alleVollstreckungsakte ∧
     einstellungsgrund Gegenstand.sonstiger.pfaendbarkeit = none := by
+  decide
+
+/-- § 16 Abs 1 AbgEO in der Fassung vor BGBl. I Nr. 108/2022 (`NOR12051701`): Jede Einstellung nach § 16 erfolgte „unter gleichzeitiger
+    Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“, gleich aus welchem Grund. -/
+def folgeVor2022 : Einstellung.Folge := .alleVollstreckungsakte
+
+/-- Issue #386: Für Sachen, die der Vollstreckung entzogen sind (früher Z 2, heute Z 3), ist die Folge der Einstellung vor und nach 2022
+    dieselbe; für den Grund des fehlenden Ertrags (Z 6) nicht. Ausgewiesen: Vergleich von `folgeVor2022` mit `Einstellung.Grund.folge`.
+    Das stützt die Übertragung des Rechtssatzes VwGH 2009/16/0105 auf die heutige Z 3, entscheidet sie aber nicht (siehe Kopf). -/
+theorem z3_folge_wie_vor_2022 :
+    Einstellung.Grund.entzogeneSache.folge = folgeVor2022 ∧
+    Einstellung.Grund.ertragNichtUeberKosten.folge ≠ folgeVor2022 := by
   decide
 
 end AustrianLawLean.AbgEO.Sachen

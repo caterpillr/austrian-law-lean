@@ -37,7 +37,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "AbgEO §26" --gericht Vwgh --text` (die ersten zehn von 40 Rechtssätzen); Verwaltungsrecht, daher
-VwGH.
+VwGH. Am 10. Dezember 2026 nachgefragt (Issue #374): `"AbgEO §26"` mit `--anzahl 50` (40 Rechtssätze, der jüngste VwGH 2009/16/0226 vom
+10. 5. 2010) und `"AbgEO §16"` (25 Rechtssätze, der jüngste Ra 2020/16/0114 vom 4. 5. 2023, zur Tilgung): keine Entscheidung zu den
+Gebühren nach der Neufassung durch BGBl. I Nr. 108/2022.
 * **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X01), im Wortlaut: „Die Pfändungsgebühr ist eine reine Amtshandlungsgebühr.
   Sie wird insbesondere wegen der der Behörde bei Durchführung der Pfändung auflaufenden Kosten erhoben und sie ist sohin
   auch dann zu entrichten, wenn die durchgeführte Amtshandlung zu keiner Pfändung führte, sei es, daß keine pfändbaren
@@ -48,14 +50,27 @@ VwGH.
 * **VwGH 96/15/0044** (ECLI:AT:VWGH:2000:1996150044.X03), im Wortlaut: „Wenn im Hinblick auf § 16 AbgEO von der Durchführung
   oder Fortsetzung einer Exekution Abstand zu nehmen wäre, liegen ungeeignete Vollstreckungsmaßnahmen vor und ist ein Anspruch
   auf Gebühren iSd § 26 AbgEO nicht gegeben“.
+* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X02), im Wortlaut: „Handlungen, die sich von vornherein als objektiv ungeeignet
+  darstellen, begründen keine Kostenpflicht. Die Gebührenpflicht entfällt auch dann, wenn sich die Exekution (nachträglich) als
+  unzulässig erweist, weil bei ihrer Durchführung oder Fortsetzung ein Einstellungsgrund iSd § 16 AbgEO nicht beachtet wurde.“ Und:
+  „Dementsprechend ist bei der Gebührenvorschreibung als Vorfrage anhand einer auf den Zeitpunkt des Beginnes der Amtshandlung
+  abgestellten Betrachtungsweise zu prüfen, ob die tatsächlich durchgeführten Vollstreckungsmaßnahmen im Hinblick auf das Vorliegen
+  von Erstellungsgründen unzulässig gewesen wären.“ („Erstellungsgründen“ so im RIS.)
+* **VwGH 92/15/0176** (ECLI:AT:VWGH:1994:1992150176.X05), im Wortlaut: „Die Anordnung des § 26 Abs 2 AbgEO kommt somit dann nicht zum
+  Tragen, wenn eine Pfändung deshalb rechtmäßig gar nicht durchgeführt werden durfte, weil ihr der Einstellungsgrund des § 16 Z 6 AbgEO
+  entgegenstand. § 26 Abs 2 AbgEO verbleibt für jene Fälle, in denen die Exekution mangels Vorliegens von Einstellungsgründen rechtmäßig
+  hätte durchgeführt werden dürfen.“
 * **VwGH 2006/15/0189** (ECLI:AT:VWGH:2006:2006150189.X01), im Wortlaut: „Ein Bescheid nach § 26 AbgEO verletzt die
   Abgabenschuldnerin nicht in ihrem Recht auf Aussetzung der Einhebung nach § 212a BAO.“
 
-**Anwendung (nicht im Wortlaut der Rechtssätze):** Der Rechtssatz von 2000 betrifft die Fassung vor BGBl. I Nr. 108/2022; siehe
-`## Spannungen
+**Anwendung (nicht im Wortlaut der Rechtssätze):** Die Rechtssätze von 1994 und 2000 betreffen die Fassung vor BGBl. I Nr. 108/2022; siehe
+„Spannungen“. Der Parameter `grundBestandBeiAmtshandlung` in `gebuehrenNachRechtsprechung` folgt der „auf den Zeitpunkt des Beginnes der
+Amtshandlung abgestellten Betrachtungsweise“ (VwGH 92/15/0176 X02).
+
+## Spannungen
 
 ### Pfändungsgebühr: Rechtssatz zur früheren Fassung lässt sie bei Einstellung wegen fehlenden Ertrags entfallen, Abs 6 nennt Z 6 nicht
-**Art:** Höchstgericht
+**Art:** Novelle
 
 **Wortlaut:** § 26 Abs 6 AbgEO: „Im Falle einer Einstellung nach § 13 Abs. 2, § 14 Abs. 2 oder § 16 Abs. 1 Z 2, 3, 4 oder 7 sind
 Gebührenfestsetzungen gemäß Abs. 1 und 3 aufzuheben.“ (`NOR40246266`; Z 6 steht nicht in der Aufzählung). Bis zum 19. Juli 2022
@@ -69,12 +84,29 @@ bereits aufgelaufene Gebühren und Barauslagen entfallen“. Zu Z 6 (RS X07): �
 Voraussetzungen nach § 16 Z 6 AbgEO nicht durchgeführt bzw fortgesetzt werden durfte, ist einer "erfolglos verlaufenen" Exekution
 iSd § 26 Abs 2 AbgEO nicht gleichzusetzen.“ Der Rechtssatz stammt aus der Zeit vor der Neufassung durch BGBl. I Nr. 108/2022. Nach
 dem geltenden § 16 Abs 2 hebt die Einstellung nach Z 6 nur noch die Pfändungspfandrechte auf, nicht mehr alle Vollstreckungsakte;
-ob der Rechtssatz seither für Z 6 weiter gilt, ist nicht entschieden (im RIS nicht gefunden).
+ob der Rechtssatz seither für Z 6 weiter gilt, ist nicht entschieden (im RIS nicht gefunden). Schon VwGH 92/15/0176 (27. 1. 1994, RS X02,
+X05) sagt dasselbe und begründet es außerdem mit der Eignung der Amtshandlung: „Handlungen, die sich von vornherein als objektiv
+ungeeignet darstellen, begründen keine Kostenpflicht“; die Prüfung ist eine „Vorfrage“ der „Gebührenvorschreibung“, bezogen auf den
+„Zeitpunkt des Beginnes der Amtshandlung“. Dieser Teil der Begründung knüpft an § 26 Abs 1 und 2 an (ob die Gebühr entsteht), nicht an
+die Folge der Einstellung nach § 16.
 
-**Modell:** `gebuehrenNachWortlaut` folgt dem Wortlaut (Z 6 ist nicht genannt, die Gebühr bleibt: Lesart, Umkehrschluss),
-`gebuehrenNachRechtsprechung` dem Rechtssatz in seinem Wortlaut (bei Z 6 entfällt sie, aber nur, wenn der Grund schon bei der
-Amtshandlung bestand: Parameter `grundBestandBeiAmtshandlung`); `spannung_z6` zeigt den Unterschied an einem Beispiel. Das Modell
-entscheidet nicht, welche Fassung gilt.
+**Materialien:** ErläutRV 1534 BlgNR XXVII. GP (Abgabenänderungsgesetz 2022, Art. 15), „Zu Z 13 (§ 26 Abs. 6)“, S. 47: „Die Anpassungen in
+den Regelungen über die Einwendungen im Vollstreckungsverfahren in den §§ 12 bis 16 AbgEO erfordern auch eine entsprechende Adaptierung des
+§ 26 Abs. 6 AbgEO, zumal ausschließlich mit Einstellungen in den taxativ erwähnten Fällen auch die Aufhebung der korrespondierenden
+Nebengebührenbescheide einhergehen soll.“ Zu § 13 (S. 46) verbinden sie den Wegfall der Gebühren mit der Aufhebung aller
+Vollstreckungsakte: Mit der Formulierung „unter gleichzeitiger Aufhebung aller bis dahin vollzogenen Vollstreckungsakte“ solle „bloß
+klargestellt werden“, dass „bereits aufgelaufene Gebühren und Barauslagen entfallen (vgl. VwGH 27. 1. 1994, 92/15/0176; UFS 3. 10. 2005,
+RV/1156-L/04)“. Zu § 16 (S. 46): Abs 2 differenziere, „ob die Exekutionsführung zunächst zu Recht stattgefunden hat oder ob ein
+Exekutionstitel entweder gar nicht oder zu Unrecht bestanden hat“. Die Materialien stützen damit für die **Aufhebung** festgesetzter
+Gebühren (Abs 6) den Umkehrschluss: Bei Z 6 werden Gebührenfestsetzungen nicht nach Abs 6 aufgehoben. Zur Frage, ob bei einer Amtshandlung,
+die wegen Z 6 schon bei ihrem Beginn unzulässig war, die Gebühr überhaupt **entsteht** (VwGH 92/15/0176 X02, X05; 96/15/0044 X07), sagen
+sie nichts.
+
+**Modell:** `gebuehrenNachWortlaut` folgt dem Wortlaut (Z 6 ist nicht genannt, die Gebühr bleibt: Umkehrschluss, für Abs 6 von den
+Materialien gestützt), `gebuehrenNachRechtsprechung` dem Rechtssatz in seinem Wortlaut (bei Z 6 entfällt sie, aber nur, wenn der Grund
+schon bei der Amtshandlung bestand: Parameter `grundBestandBeiAmtshandlung`); `spannung_z6` zeigt den Unterschied an einem Beispiel. Das
+Modell entscheidet nicht, welche Lesart gilt; die Materialien betreffen nur die Aufhebung nach Abs 6, nicht das Entstehen der Gebühr,
+an das die Rechtssätze ebenfalls anknüpfen (Issue #374, teilweise).
 
 ## Annahmen und Lesarten
 
@@ -171,7 +203,9 @@ inductive Gebuehren where
   | aufgehoben
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 6 AbgEO nach dem Wortlaut: aufzuheben bei Einstellung nach § 13 Abs 2, § 14 Abs 2 oder § 16 Abs 1 Z 2, 3, 4 oder 7. -/
+/-- § 26 Abs 6 AbgEO nach dem Wortlaut: aufzuheben bei Einstellung nach § 13 Abs 2, § 14 Abs 2 oder § 16 Abs 1 Z 2, 3, 4 oder 7. Dass
+    die Aufzählung abschließend ist, sagen die Materialien („ausschließlich mit Einstellungen in den taxativ erwähnten Fällen“,
+    ErläutRV 1534 BlgNR XXVII. GP, S. 47; siehe Kopf). -/
 def gebuehrenNachWortlaut : Grund → Gebuehren
   | .einwendungGegenTitel => .aufgehoben
   | .widerspruchDritter => .aufgehoben
@@ -186,17 +220,19 @@ def gebuehrenNachWortlaut : Grund → Gebuehren
   | .abloese => .bleiben
   | .einwendungGegenAnspruch => .bleiben
 
-/-- Wie der Wortlaut, aber nach VwGH 96/15/0044 (RS X03, X07): Der Gebührenanspruch entfällt auch, wenn die Vollstreckung wegen des
-    Einstellungsgrundes Z 6 (kein Ertrag über den Kosten) gar nicht durchgeführt werden durfte, also nur, wenn dieser Grund schon bei
-    der Amtshandlung bestand (`grundBestandBeiAmtshandlung`; bestand er erst später, ist der Rechtssatz nicht einschlägig und es
-    bleibt beim Wortlaut). Anwendung des Rechtssatzes zur früheren Fassung, siehe Kopf. -/
+/-- Wie der Wortlaut, aber nach VwGH 96/15/0044 (RS X03, X07) und 92/15/0176 (RS X02, X05): Der Gebührenanspruch entfällt auch, wenn
+    die Vollstreckung wegen des Einstellungsgrundes Z 6 (kein Ertrag über den Kosten) gar nicht durchgeführt werden durfte, also nur,
+    wenn dieser Grund schon bei der Amtshandlung bestand (`grundBestandBeiAmtshandlung`, nach der „auf den Zeitpunkt des Beginnes der
+    Amtshandlung abgestellten Betrachtungsweise“ von 92/15/0176 X02; bestand er erst später, ist der Rechtssatz nicht einschlägig und es
+    bleibt beim Wortlaut). Anwendung der Rechtssätze zur früheren Fassung, siehe Kopf. -/
 def gebuehrenNachRechtsprechung (g : Grund) (grundBestandBeiAmtshandlung : Bool) : Gebuehren :=
   match g with
   | .ertragNichtUeberKosten => if grundBestandBeiAmtshandlung then .aufgehoben else .bleiben
   | _ => gebuehrenNachWortlaut g
 
 /-- Befund: Die Fälle, die § 26 Abs 6 nennt (nach dem Wortlaut), sind genau die Gründe, bei denen alle Vollstreckungsakte aufgehoben
-    werden. Dass die Gebühr in allen übrigen Fällen bleibt, ist der Umkehrschluss (Lesart), siehe Kopf. -/
+    werden. Dass die Gebührenfestsetzung in allen übrigen Fällen nicht nach Abs 6 aufgehoben wird, ist der Umkehrschluss; die Materialien
+    zur Novelle 2022 nennen die Fälle „taxativ“ (siehe Kopf). -/
 theorem gebuehren_aufgehoben_gdw_alle_akte (g : Grund) :
     gebuehrenNachWortlaut g = .aufgehoben ↔ g.folge = .alleVollstreckungsakte := by
   cases g <;> simp [gebuehrenNachWortlaut, Grund.folge]

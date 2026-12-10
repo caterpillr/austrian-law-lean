@@ -16,3 +16,4 @@ abgabeFliesstIhrZu  # Konstruktorargument von Partei.gebietskoerperschaft (BVwAb
 unmittelbareVoraussetzung  # Konstruktorargument von Partei.vollziehungstraeger (BVwAbgV), keine eigene Deklaration
 monateSeitGeburt  # Konstruktorargument von Befreiung.geburt (KGG), keine eigene Deklaration
 landOderGemeinde  # Parameter von anteilLandGemeinde (GebG.Reisedokumente), keine eigene Deklaration
+grundBestandBeiAmtshandlung  # Parameter von gebuehrenNachRechtsprechung (AbgEO.Gebuehren), im Text der Spannung zu § 26 Abs 6, keine eigene Deklaration
