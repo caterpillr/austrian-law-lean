@@ -42293,6 +42293,17 @@
       ]
     },
     {
+      "kurz": "SchOG",
+      "gesetzesnummer": "10009265",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40197604",
+      "dateien": [
+        "AustrianLawLean/SchOG/Grundsatz.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert (Verfassungsbestimmung: §§ 8a, 8b, 8e, 14, 21, 21h, 27, 33, 51 unmittelbar anzuwendendes Bundesrecht; Issue #188)"
+    },
+    {
       "kurz": "LMSVG",
       "gesetzesnummer": "20004546",
       "art": "§",
