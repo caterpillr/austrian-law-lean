@@ -47,16 +47,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "EisenbahnG 1957 §225" --gericht Vwgh --text` (1 Treffer) und `"EisbKrV 2012 §99"` (3 Treffer, siehe `EisbG.Verhalten`).
 * **VwGH Ra 2022/03/0229** (ECLI:AT:VWGH:2023:RA2022030229.L01, zu § 225 Abs 3 EisenbahnG 1957), im Wortlaut: „Das VwG hätte daher für den Fall, dass - abhängig von der noch festzustellenden
   Art der Sicherung der Eisenbahnkreuzung - die Entfernung des Fahrzeuges des Beschuldigten von der Eisenbahnkreuzung und die Geschwindigkeit des Fahrzeuges für die Frage, ob eine strafbare
-  Übertretung des Anhaltegebotes vorlag, von Amts wegen entsprechende Feststellungen zu treffen gehabt“. Ob das Anhalten noch möglich war, ist Tatfrage (Parameter in `EisbG.Verhalten.gebot`).
+  Übertretung des Anhaltegebotes vorlag, von Amts wegen entsprechende Feststellungen zu treffen gehabt“. Ob das Anhalten noch möglich war, ist Tatfrage; das Modell wertet sie nur in `EisbG.Verhalten.gebotNachRechtsprechung` (der Wortlautfassung `EisbG.Verhalten.gebot` ist sie bei Rotlicht gleichgültig).
 * **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02, zur Fassung des § 162 Abs 3 EisenbahnG 1957 vor der Neufassung der Strafbestimmungen), im Wortlaut: „Hat der Lenker eines
   Kraftfahrzeuges an einer durch Lichtzeichen mit Schranken gesicherten Eisenbahnkreuzung trotz rot blinkenden Lichts nicht angehalten, liegt schon die erste Voraussetzung für die Anwendung des
   § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.“ Das Modell kennt das Absehen von der Strafe nach § 45 VStG nicht (siehe `VStG.Strafverfahren`).
 
 ## Befunde
 
-* **Wer bei Rot oder geschlossener Schranke fährt, riskiert bis zu 726 Euro (`rahmen_abs3`):** Die Geldstrafe für Zuwiderhandlungen gegen die Verhaltensvorschriften an Eisenbahnübergängen
+* **Wer ein Haltegebot an der Kreuzung missachtet (Rot, geschlossene Schranke), riskiert bis zu 726 Euro (`rahmen_abs3`):** Ob eine Zuwiderhandlung vorliegt, hängt auch davon ab, ob Anhalten noch möglich war
+  (Ra 2022/03/0229, `EisbG.Verhalten.gebotNachRechtsprechung`). Die Geldstrafe für Zuwiderhandlungen gegen die Verhaltensvorschriften an Eisenbahnübergängen
   (§ 225 Abs 3) beträgt höchstens 726 Euro, unabhängig davon, wie oft jemand schon bestraft wurde (`geldstrafe_immer_726`); der Geldstrafenrahmen wächst bei Wiederholung nicht, wohl aber kann nach
-  einer Vorstrafe an ihrer Stelle eine Freiheitsstrafe bis zu 14 Tagen verhängt werden, nach zwei Vorstrafen auch daneben (`freiheitsstrafe_nur_mit_vorstrafe_und_bedarf`).
+  einer Vorstrafe an ihrer Stelle eine Freiheitsstrafe bis zu zwei Wochen (14 Tage, Annahme 7) verhängt werden, nach zwei Vorstrafen auch daneben (`freiheitsstrafe_nur_mit_vorstrafe_und_bedarf`).
 * **Der Sachschaden an einer Schranke ist nicht strafbar, wenn gemeldet wird (`strafbarkeit_regel`):** Wer an einem Bahnübergang eine Sicherungseinrichtung beschädigt und die Bahndienststelle oder Polizei ohne unnötigen
   Aufschub unter Bekanntgabe der Identität verständigt, begeht nach § 225 Abs 5 Z 1 keine Verwaltungsübertretung; ohne Meldung bleibt die Strafbarkeit. Die Z 1 betrifft den Sachschaden als Folge der Tat,
   nicht die Zuwiderhandlung selbst; ob schon die Zuwiderhandlung straflos bleibt, wenn sie einen Sachschaden an der Einrichtung verursacht, ist Wortlautfrage (Lesart: der Sachschaden entlastet, wenn gemeldet wird).
@@ -67,7 +68,7 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §225" --gericht Vwgh --text` (1 T
 
 **Annahmen:** (1) Beträge in ganzen Cent. (2) „Bereits einmal bestraft“ ist die Zahl der Vorstrafen wegen einer derartigen Zuwiderhandlung (Tilgung, Verjährung und Rechtskraft sind nicht modelliert). (3) Ob eine Freiheitsstrafe „ihrer bedarf“ (Spezialprävention),
 ist Parameter. (4) Treffen die Z 1 und Z 2 des § 225 Abs 5 zugleich zu, nennt das Modell die Z 2 (Vorrang der Gerichte). (5) Die Verteilung der Strafgelder rundet jeden Anteil ab; das Gesetz regelt die Rundung nicht. (6) Das Zusammentreffen von Bundespolizei-Feststellung und bildverarbeitender
-Einrichtung ist nicht modelliert (`Feststellung` ist ausschließend).
+Einrichtung ist nicht modelliert (`Feststellung` ist ausschließend). (7) „Zwei Wochen“ rechnet das Modell als 14 Tage; das Gesetz sagt es nicht (Lesart).
 
 ## Nicht modelliert
 
@@ -86,7 +87,7 @@ open EisbG.Genehmigung (Bahnart Erlaubnis Vorhaben Pflicht erforderlich baugeneh
 
 /-- Die Tatbestände der Strafbestimmungen, soweit das Modell sie kennt. -/
 inductive Delikt where
-  /-- § 225 Abs 1: Zuwiderhandlung gegen §§ 42, 43 (Bauverbot, Gefährdungsbereich), §§ 46 bis 47b (Verhalten und Betreten von Eisenbahnanlagen) und Verordnungen nach §§ 47c, 49. -/
+  /-- § 225 Abs 1: Zuwiderhandlung gegen §§ 42, 43 (Bauverbot, Gefährdungsbereich), §§ 46 bis 47b (Verhalten und Betreten von Eisenbahnanlagen) und Verordnungen nach §§ 47c, 49; die Verhaltensvorschriften für Eisenbahnübergänge nach § 49 Abs 3 fallen unter Abs 3 (`verhaltenAmEisenbahnuebergang`, „sofern im folgenden nichts anderes bestimmt ist“). -/
   | anrainerUndAnlagen
   /-- § 225 Abs 3: Zuwiderhandlung gegen die Vorschriften über das Verhalten bei Annäherung an und beim Übersetzen von schienengleichen Eisenbahnübergängen und über die Beachtung der
       sichernden Verkehrszeichen (zum Beispiel Rotlicht, geschlossene Schranken, `EisbG.Verhalten`). -/

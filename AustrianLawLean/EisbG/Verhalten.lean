@@ -59,8 +59,9 @@ Abgefragt: `ris.py judikatur "EisbKrV 2012 §99" --gericht Vwgh --text` (3 Treff
   Fahrzeug bereits beim erstmaligen Ertönen eines akustischen oder Aufleuchten eines optischen Zeichens vor den Schranken anzuhalten. Dies
   setzt jedoch voraus, dass es dem Fahrzeuglenker auch möglich ist, vom Zeitpunkt des Beginns des Signals aus gerechnet, sein Fahrzeug noch vor
   den Schranken zum Stillstand zu bringen.“ Der Satz reicht weiter als § 99 Abs 1 Satz 2 (bei Gelb weiterfahren, wenn Anhalten nicht mehr
-  möglich): Er spricht vom ersten Zeichen vor den Schranken; das Modell setzt nur das gelbe Licht um (`gebot`, Satz 2 des Wortlauts), alles
-  Weitere ist unter „Nicht modelliert“ genannt.
+  möglich): Er spricht vom ersten Zeichen vor den Schranken. `gebot` folgt dem Wortlaut (nur das gelbe Licht); `gebotNachRechtsprechung` wendet den Rechtssatz auf das erste Signal
+  an (Lesart, welche Zeichen er erfasst: Annahme 6). Wer bei Rot oder rot blinkendem Licht nicht mehr anhalten kann, hat nach diesem Rechtssatz die Kreuzung zu übersetzen; die
+  Aussage „bei Rot immer anhalten“ gilt also nur nach dem Wortlaut.
 * **VwGH Ra 2018/03/0098** (ECLI:AT:VWGH:2018:RA2018030098.L02), im Wortlaut: „Hat der Lenker eines Kraftfahrzeuges an einer durch Lichtzeichen
   mit Schranken gesicherten Eisenbahnkreuzung trotz rot blinkenden Lichts nicht angehalten, liegt schon die erste Voraussetzung für die
   Anwendung des § 45 Abs. 1 Z 4 VStG, nämlich eine geringe Bedeutung des strafrechtlich geschützten Rechtsgutes nicht vor.“ (zur Strafnorm in
@@ -72,12 +73,15 @@ Abgefragt: `ris.py judikatur "EisbKrV 2012 §99" --gericht Vwgh --text` (3 Treff
   Lichtzeichen, Schrankenbaum, Bewachungsorgan), muss man vor der anhalten, die man von der Straße kommend zuerst erreicht, das ist die vom Gleis
   am weitesten entfernte; Andreaskreuz, Lichtzeichen und Hilfseinrichtung zählen mit mindestens 3 m vor der nächstgelegenen Schiene.
   Steht das Andreaskreuz 2 m vom Gleis, ist 3 m Abstand zu halten (`andreaskreuz_mindestens_3m`).
+* **Rot: nach dem Wortlaut immer anhalten, nach dem VwGH nur, wenn Anhalten noch möglich ist (`rot_und_schranken_anhalten`, `rot_erstes_zeichen_nicht_anhaltbar`):** § 99 Abs 1 Satz 2
+  nennt nur das gelbe Licht; Ra 2022/03/0229 verlangt das Anhalten beim ersten Signal nur, wenn der Lenker noch zum Stillstand kommen kann, sonst hat er die Kreuzung zu übersetzen.
+  `gebot` gibt den Wortlaut wieder, `gebotNachRechtsprechung` den Rechtssatz (Lesart, Annahme 6).
 * **Nicht beim Gelb auf der Kreuzung stehenbleiben (`gelb_gebote`, `gebote_ausgaenge`):** Bei gelbem Licht ist anzuhalten, außer ein sicheres Anhalten ist
   nicht mehr möglich (dann weiterfahren); wer schon auf der Kreuzung ist, hat sie bei Gelb, rot blinkendem Licht, akustischen Zeichen oder
   rotierenden Warnsignalen so rasch wie möglich zu verlassen. Für Rotlicht und geschlossene Schranken bei einem Fahrzeug, das schon auf der Kreuzung steht,
   trifft § 99 Abs 2 keine Regel (`Gebot.nichtGeregelt`; das Verbot des Verweilens steht in § 99 Abs 3).
 * **Länge und Höhe (`uebersetzen_grenze`):** Ein Fahrzeug von genau 20 m darf eine Eisenbahnkreuzung übersetzen (soweit nicht ein anderer Verbotsfall
-  trifft), eines mit mehr als 20 m nur mit Zustimmung des Eisenbahnunternehmens; entsprechend 4,00 m Höhe bei Oberleitung.
+  trifft), eines mit mehr als 20 m nur mit Zustimmung des Eisenbahnunternehmens oder, wenn es sie verweigert, mit Gestattung der Behörde (§ 96 Abs 3); entsprechend 4,00 m Höhe bei Oberleitung.
 * **Lkw über 7,5 t halten 100 m vorher an (`lkw_grenze`):** Genau 7,5 t Gesamtgewicht genügen nicht, 7 501 kg schon; Zugmaschinen, Fuhrwerke und Motorkarren
   haben die Pflicht auch bei niedrigem Gewicht.
 * **Betreten nur an bestimmten Stellen (`betreten_regel`):** Ohne bestimmte Stelle oder Erlaubniskarte ist das Betreten von Eisenbahnanlagen nicht gestattet;
@@ -86,14 +90,16 @@ Abgefragt: `ris.py judikatur "EisbKrV 2012 §99" --gericht Vwgh --text` (3 Treff
 **Annahmen:** (1) Abstände in Zentimetern, Längen in Zentimetern, Gewichte in Kilogramm. (2) „Etwa 100 m“ in § 97 Abs 5 ist als Richtwert gelesen; das
 Modell rechnet keinen Abstand, nur die Pflicht. (3) Ob ein sicheres Anhalten möglich ist, ist Parameter (hängt von Geschwindigkeit und Entfernung ab,
 Ra 2022/03/0229). (4) Ob „geschlossene Schranken“ und die übrigen Zeichen wahrgenommen wurden, ist Tatfrage. (5) Die Entfernung der Markierungen von der
-Schiene ist die Entfernung zur nächstgelegenen Schiene.
+Schiene ist die Entfernung zur nächstgelegenen Schiene. (6) Ra 2022/03/0229 nennt „akustische“ und „optische“ Zeichen; das Modell bezieht den Rechtssatz auf die Zeichen der
+Z 1 bis 3 des § 99 Abs 1 (gelbes, rotes und rot blinkendes Licht, rotierende Warnsignale, akustische Zeichen), nicht auf Schrankenbewegung, Schrankenschluss, Bewachungsorgane, das
+Vorschriftszeichen „Halt“ und das stehende Schienenfahrzeug (Lesart; eine Übertragung dorthin wäre eine Ausdehnung). Ob ein Zeichen das erste ist, ist Parameter.
 
 ## Nicht modelliert
 
 * § 97 Abs 1 bis 3 (Geschwindigkeitswahl, Ausblick, barrierefreie Einrichtungen), § 98 (Vorschriftszeichen „Geschwindigkeitsbeschränkung“ und „Halt“), § 99 Abs 3 und 4
   (Übersetzen erst nach Erlöschen, Verweilen verboten), §§ 100 bis 103 (Tiere, Nebelsicht, Fußgänger und Radfahrer) und die übrigen Verbote des § 96 (Überholen,
-  Parken, Sicherungseinrichtungen, Z 3 bis 6 des Abs 2: langsame Fahrzeuge unter 10 km/h).
-* Die Erweiterung des Weiterfahrgebots auf andere erste Zeichen als Gelb (Ra 2022/03/0229) und die Pflicht, bei Verdacht auf Verspätung des Zuges zu warten.
+  Parken, Sicherungseinrichtungen, Z 3 bis 6 des Abs 2: langsame Fahrzeuge unter 10 km/h, Fuhrwerke unter 8 oder 6 km/h, Fahrräder über 3 m Länge unter 6 km/h).
+* Ob Ra 2022/03/0229 auch bei Schranken, Bewachungsorganen und dem Vorschriftszeichen „Halt“ gilt, und die Pflicht, bei Verdacht auf Verspätung des Zuges zu warten.
 * § 46 EisbG (störendes Verhalten) im Einzelnen und § 47 Abs 2 bis 4 (Organe, Ausweis, Schadenersatz bei Unfall von Berechtigten).
 * Die Strafe: siehe `EisbG.Strafen` (§ 225 Abs 1 und 3); die Haftung nach einem Unfall siehe `EKHG.Haftung`.
 
@@ -134,7 +140,7 @@ inductive Zeichen where
 inductive Gebot where
   /-- § 99 Abs 1 Satz 1: anhalten. -/
   | anhalten
-  /-- § 99 Abs 1 Satz 2: bei Gelb weiterfahren, wenn ein sicheres Anhalten nicht mehr möglich ist. -/
+  /-- § 99 Abs 1 Satz 2: bei Gelb weiterfahren, wenn ein sicheres Anhalten nicht mehr möglich ist; nach Ra 2022/03/0229 auch beim ersten Signal (`gebotNachRechtsprechung`). -/
   | weiterfahren
   /-- § 99 Abs 2: die Kreuzung so rasch wie möglich verlassen. -/
   | kreuzungRaschVerlassen
@@ -162,8 +168,9 @@ def gebot (z : Option Zeichen) (sicheresAnhaltenMoeglich schonAufKreuzung : Bool
     else if z = .gelbesLicht && !sicheresAnhaltenMoeglich then .weiterfahren
     else .anhalten
 
-/-- Befund (§ 99 Abs 1): Rotes Licht, rot blinkendes Licht und geschlossene Schranken: vor der Kreuzung anhalten, ob Anhalten noch möglich wäre oder nicht (der
-    Satz 2 des Abs 1 nennt nur das gelbe Licht). Der Satz sagt nur: Für diese Zeichen kommt `weiterfahren` im Modell nicht vor. -/
+/-- Befund (Wortlaut des § 99 Abs 1, nicht Ra 2022/03/0229): Rotes Licht, rot blinkendes Licht und geschlossene Schranken: Das Wortlautmodell `gebot` verlangt das Anhalten,
+    welchen Wert `sicheresAnhaltenMoeglich` auch hat (der Satz 2 des Abs 1 nennt nur das gelbe Licht). Der Satz sagt nur: Für diese Zeichen kommt `weiterfahren` in `gebot`
+    nicht vor; die Spannung zum Rechtssatz zeigt `rot_erstes_zeichen_nicht_anhaltbar`. -/
 theorem rot_und_schranken_anhalten (m : Bool) :
     gebot (some .rotesLicht) m false = .anhalten ∧ gebot (some .rotBlinkendesLicht) m false = .anhalten ∧
     gebot (some .schrankenGeschlossen) m false = .anhalten := by
@@ -179,6 +186,37 @@ theorem gebote_ausgaenge :
     gebot (some .gelbesLicht) false false = .weiterfahren ∧ gebot (some .gelbesLicht) true true = .kreuzungRaschVerlassen ∧
     gebot (some .rotesLicht) true true = .nichtGeregelt ∧ gebot (some .schrankenSenkenSich) true false = .anhalten ∧
     gebot (some .stehendesSchienenfahrzeug) true false = .anhalten := by decide
+
+/-- Die Zeichen, auf die das Modell Ra 2022/03/0229 bezieht: die optischen und akustischen Signale der Z 1 bis 3 des § 99 Abs 1 (Annahme 6, Lesart). -/
+def istSignal : Zeichen → Bool
+  | .gelbesLicht => true
+  | .rotesLicht => true
+  | .rotBlinkendesLicht => true
+  | .rotierendesWarnsignal => true
+  | .akustischesZeichen => true
+  | _ => false
+
+/-- Das Gebot nach Ra 2022/03/0229: Wer beim ersten Signal nicht mehr anhalten kann, hat die Kreuzung zu übersetzen (`weiterfahren`); sonst gilt `gebot`.
+    `erstesZeichen` heißt, dass es das erste Zeichen ist, das der Lenker vor den Schranken wahrnimmt (Tatfrage, Parameter). -/
+def gebotNachRechtsprechung (z : Option Zeichen) (erstesZeichen sicheresAnhaltenMoeglich schonAufKreuzung : Bool) : Gebot :=
+  match z with
+  | none => gebot z sicheresAnhaltenMoeglich schonAufKreuzung
+  | some z' =>
+    if !schonAufKreuzung && erstesZeichen && istSignal z' && !sicheresAnhaltenMoeglich then .weiterfahren
+    else gebot z sicheresAnhaltenMoeglich schonAufKreuzung
+
+/-- Befund (Spannung Wortlaut gegen Ra 2022/03/0229): Bei Rotlicht als erstem Zeichen, wenn Anhalten nicht mehr möglich ist, verlangt der Wortlaut (`gebot`) das Anhalten, der
+    Rechtssatz das Übersetzen; ist Anhalten möglich, oder ist das Zeichen nicht das erste, oder sind es geschlossene Schranken, stimmen beide überein. -/
+theorem rot_erstes_zeichen_nicht_anhaltbar :
+    gebot (some .rotesLicht) false false = .anhalten ∧
+    gebotNachRechtsprechung (some .rotesLicht) true false false = .weiterfahren ∧
+    gebotNachRechtsprechung (some .rotesLicht) true true false = .anhalten ∧
+    gebotNachRechtsprechung (some .rotesLicht) false false false = .anhalten ∧
+    gebotNachRechtsprechung (some .rotBlinkendesLicht) true false false = .weiterfahren ∧
+    gebotNachRechtsprechung (some .schrankenGeschlossen) true false false = .anhalten ∧
+    gebotNachRechtsprechung (some .gelbesLicht) true false false = .weiterfahren ∧
+    gebotNachRechtsprechung (some .rotesLicht) true false true = .nichtGeregelt ∧
+    gebotNachRechtsprechung none true false false = .keinAnhaltegebot := by decide
 
 /-! ## Wo ist anzuhalten (§ 97 Abs 4 EisbKrV) -/
 

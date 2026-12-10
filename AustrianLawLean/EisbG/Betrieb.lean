@@ -20,6 +20,8 @@ Zitate:
 * **§ 21 Abs 1 EisbG:** „Ein zum Bau und zum Betrieb von Eisenbahnen berechtigtes Eisenbahnunternehmen hat einen Betriebsleiter zu bestellen, der für die
   Sicherheit und Ordnung des Betriebes der Eisenbahn einschließlich der Eisenbahnanlagen, Betriebsmittel und des sonstigen Zugehörs sowie des Betriebes von
   Schienenfahrzeugen auf der Eisenbahn verantwortlich ist.“
+* **§ 21 Abs 2 EisbG:** „Ein zur Erbringung von Eisenbahnverkehrsdiensten auf Eisenbahnen berechtigtes Eisenbahnunternehmen hat einen Betriebsleiter zu bestellen, der für die
+  Sicherheit und Ordnung des Betriebes der Eisenbahnanlagen, Betriebsmittel und des sonstigen Zugehörs und des Betriebes von Schienenfahrzeugen auf Eisenbahnen verantwortlich ist.“
 * **§ 21 Abs 4 und 5 EisbG:** „(4) Für den Betriebsleiter ist zumindest ein Stellvertreter zu bestellen. (5) Abs. 1 bis 4 gilt nicht für ausschließlich zum Bau
   und zum Betrieb von sowie zur Erbringung von Eisenbahnverkehrsdiensten auf Anschlussbahnen ohne Eigenbetrieb berechtigte Eisenbahnunternehmen.“
 * **§ 21 Abs 6 Satz 1 und 2 EisbG:** „Die Bestellung des Betriebsleiters und seines Stellvertreters bedarf der Genehmigung der Behörde. Die Genehmigung ist zu
@@ -50,9 +52,10 @@ Zitate:
   Person verwendet werden soll, […] 3. die Kenntnis der für das Fachgebiet in Betracht kommenden Rechtsvorschriften.“
 * **§ 40 Abs 3 Satz 1 EisbG:** „Von den Erfordernissen gemäß Abs. 2 Z 1 und 2 kann Abstand genommen werden, wenn der Nachweis der Befähigung auf andere Weise
   erbracht wird.“
-* **§ 40 Abs 4 EisbG** (Einleitung und Z 1): „Personen, die in einem nach eisenbahntechnischen Fachgebieten unterteilten Verzeichnis geführt werden, dürfen Prüfungen
+* **§ 40 Abs 4 EisbG** (Einleitung, Z 1 und 2): „Personen, die in einem nach eisenbahntechnischen Fachgebieten unterteilten Verzeichnis geführt werden, dürfen Prüfungen
   gemäß § 19a nur dann durchführen, 1. wenn sie in einem Zeitraum von weniger als fünf Jahren vor Durchführung der Prüfung in das Verzeichnis eingetragen wurden
-  oder 2. wenn in einem Zeitraum von weniger als fünf Jahren […]“
+  oder 2. wenn in einem Zeitraum von weniger als fünf Jahren vor Durchführung der Prüfung dem Bundesminister für Verkehr, Innovation und Technologie nachgewiesen wurde, dass diese
+  Personen noch die Voraussetzungen für ihre Führung in diesem Verzeichnis erfüllen; […]“
 * **§ 42 Abs 1 bis 3 EisbG:** „(1) Bei Hauptbahnen, Nebenbahnen und nicht-öffentlichen Eisenbahnen ist die Errichtung bahnfremder Anlagen jeder Art in einer
   Entfernung bis zu zwölf Meter von der Mitte des äußersten Gleises, bei Bahnhöfen innerhalb der Bahnhofsgrenze und bis zu zwölf Meter von dieser, verboten
   (Bauverbotsbereich). (2) Die Bestimmungen des Abs. 1 gelten auch für Straßenbahnen auf eigenem Bahnkörper in unverbautem Gebiet. (3) Die Behörde kann Ausnahmen von
@@ -85,14 +88,16 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §19" --gericht Vwgh --text` (33 T
   tödlichen oder schweren Unfall im Zusammenhang mit ihrer Tätigkeit unmittelbar miterlebt haben, sind von jeder Arbeitsleistung freizustellen; die Freistellung kann
   unterbleiben, wenn geschulte Kräfte die weitere Eignung feststellen (Ermessen, `Freistellung.absehenMoeglich`).
 * **Verzeichnis der Fachleute (`verzeichnis_grenze`):** Sieben Jahre praktische Betätigung (84 Monate), davon drei Jahre (36 Monate) im Fachgebiet, und ein
-  abgeschlossenes Studium; 83 und 35 Monate genügen nicht. Prüfungen nach § 19a darf nur machen, wer vor weniger als fünf Jahren eingetragen wurde (`pruefen_grenze`).
-* **Bauverbot gilt bis einschließlich 12 m (`bauverbot_grenze`):** Eine bahnfremde Anlage 12,00 m von der Mitte des äußersten Gleises ist noch verboten, 12,01 m nicht
+  abgeschlossenes Studium; 83 und 35 Monate genügen nicht. Eine im Verzeichnis geführte Person darf Prüfungen nach § 19a nur machen, wenn sie vor weniger als fünf Jahren eingetragen wurde oder wenn innerhalb von weniger als fünf Jahren vor
+  der Prüfung dem Bundesminister nachgewiesen wurde, dass sie die Voraussetzungen noch erfüllt (`pruefen_grenze`); § 19a Abs 2 nennt daneben andere Prüfberechtigte (Anstalten, Ziviltechniker und so weiter).
+* **Bauverbot gilt bis einschließlich 12 m (`bauverbot_grenze`; freie Strecke, Annahme 4):** Eine bahnfremde Anlage 12,00 m von der Mitte des äußersten Gleises ist noch verboten, 12,01 m nicht
   mehr; eine Ausnahme der Behörde oder eine Einigung mit dem Eisenbahnunternehmen macht sie zulässig. Für die Eisenbahnanlage selbst gilt das Bauverbot nicht.
 
 **Annahmen:** (1) „Zeitraum von jeweils fünf Jahren“ (§ 19a) liest das Modell als 60 Monate ab der letzten Prüfung (Lesart ohne Rechtsprechungsfund; die erste Prüfung
 und die Frist ab Inbetriebnahme sind nicht modelliert). (2) Praxiszeiten in Monaten (7 Jahre = 84, 3 Jahre = 36). (3) Ob Bedenken hinsichtlich Verlässlichkeit und Eignung
 bestehen, und der Nachweis der Befähigung auf andere Weise sind Parameter. (4) Abstände in Zentimetern; bei Bahnhöfen gilt statt des Gleisabstands die Bahnhofsgrenze (`bauverbot`
-rechnet nur den Abstand von der Gleismitte). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwert gelesen.
+rechnet nur den Abstand von der Gleismitte; für eine Anlage innerhalb der Bahnhofsgrenze oder bis 12 m davon sagt `ausserhalbBereich` also nichts, die Befunde zum Bauverbot gelten
+für die freie Strecke). (5) „In der Regel“ in § 43 Abs 2 wird als Regelwert gelesen.
 
 ## Nicht modelliert
 
@@ -100,6 +105,8 @@ rechnet nur den Abstand von der Gleismitte). (5) „In der Regel“ in § 43 Abs
   an Eisenbahnbedienstete) und § 30 (Eisenbahnaufsichtsorgane), das Sicherheitsmanagementsystem (§§ 188 ff), die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff).
 * Der Umfang der Meldung nach § 19c (Verordnung), die Fristen im Untersuchungsverfahren und die Unfalluntersuchung nach dem Unfalluntersuchungsgesetz.
 * Das Alkoholmaß, bei dem ein Triebfahrzeugführer „beeinträchtigt“ ist (§ 21b Abs 1 nennt keinen Grenzwert), und die Folgen eines Verstoßes (siehe `EisbG.Strafen`, § 231).
+* § 21 Abs 2 (Betriebsleiter des Eisenbahnverkehrsunternehmens), Abs 3 (eine Person genügt bei Bau, Betrieb und Verkehrsdiensten), Abs 8 (fachlich zuständige Betriebsleiter) und den Widerruf
+  der Genehmigung (Abs 6 Satz 3); `betriebsleiter` unterscheidet nicht, ob das Unternehmen zum Bau und Betrieb (Abs 1) oder zu Verkehrsdiensten (Abs 2) berechtigt ist.
 * Der Gefährdungsbereich außerhalb von Hochspannungsleitungen (§ 43 Abs 1 und 3, Bewilligungspflicht; § 43 Abs 4: Einigung), die Beseitigung (§ 44), Naturereignisse (§ 45) und die
   Bahnhofsgrenze im Bauverbotsbereich.
 
@@ -289,12 +296,19 @@ theorem verzeichnis_grenze :
     eintragung { vollQualifiziert with eisenbahnbediensteter := false } = .erfordernisseFehlen ∧
     eintragung { vollQualifiziert with studium := false } = .erfordernisseFehlen := by decide
 
-/-- § 40 Abs 4 Z 1: Eine verzeichnete Person darf Prüfungen nach § 19a durchführen, wenn sie vor weniger als fünf Jahren (also weniger als 60 Monaten) eingetragen wurde
-    (die Alternative der Z 2, der Nachweis beim Bundesminister, ist nicht modelliert). -/
-def darfPruefen (monateSeitEintragung : Nat) : Bool := decide (monateSeitEintragung < 60)
+/-- § 40 Abs 4: Eine im Verzeichnis geführte Person darf Prüfungen nach § 19a nur durchführen, wenn sie vor weniger als fünf Jahren (weniger als 60 Monate, Lesart) eingetragen wurde (Z 1)
+    oder wenn in einem Zeitraum von weniger als fünf Jahren vor der Prüfung dem Bundesminister nachgewiesen wurde, dass sie die Voraussetzungen noch erfüllt (Z 2;
+    `monateSeitNachweis`, `none`: kein Nachweis). Die Bestätigung des Bundesministers (Z 2 zweiter Halbsatz) ist nicht modelliert. Die anderen Prüfberechtigten des § 19a Abs 2
+    fallen nicht unter § 40 Abs 4. -/
+def darfPruefen (monateSeitEintragung : Nat) (monateSeitNachweis : Option Nat) : Bool :=
+  decide (monateSeitEintragung < 60) || (match monateSeitNachweis with
+    | some m => decide (m < 60)
+    | none => false)
 
-/-- Grenzfälle: 59 Monate seit der Eintragung genügen, 60 nicht mehr. -/
-theorem pruefen_grenze : darfPruefen 59 = true ∧ darfPruefen 60 = false := by decide
+/-- Grenzfälle: 59 Monate seit der Eintragung genügen (Z 1), 60 nicht mehr; mit einem Nachweis vor 59 Monaten genügt es auch dann (Z 2), mit einem Nachweis vor 60 Monaten nicht. -/
+theorem pruefen_grenze :
+    darfPruefen 59 none = true ∧ darfPruefen 60 none = false ∧
+    darfPruefen 120 (some 59) = true ∧ darfPruefen 120 (some 60) = false ∧ darfPruefen 59 (some 60) = true := by decide
 
 /-! ## Bauverbotsbereich und Gefährdungsbereich (§§ 42, 43) -/
 

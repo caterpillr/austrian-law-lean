@@ -86,38 +86,63 @@ Abgefragt: `ris.py judikatur "EisenbahnG 1957 §48" --gericht Vwgh --text` (194 
   Sicherungsarten") und andererseits nach Maßgabe der örtlichen Verhältnisse und Verkehrserfordernisse zu treffen.“ Die Zulässigkeitsprüfungen
   des Modells (`sichtraumZulaessig`, `lichtzeichenZulaessig`, `schrankenPflicht`, `bewachungZulaessig`) sind nur der erste Teil dieser Entscheidung;
   die Wertung nach den örtlichen Verhältnissen steckt im Parameter `Lage.entgegensteht`.
+* **VwGH Ra 2024/03/0085** (ECLI:AT:VWGH:2025:RA2024030085.L01), im Wortlaut: „Entscheidet die Behörde gemäß § 49 Abs. 2 EisbG über die im
+  Einzelfall zur Anwendung kommende Sicherung, sind die Bestimmungen des § 48 Abs. 2 bis 4 EisbG sinngemäß anzuwenden.“ Das trägt die Kostenteilung
+  bei der Sicherung (`sicherungskostenNachEntscheidung`).
+* **VwGH Ro 2021/03/0016** (ECLI:AT:VWGH:2022:RO2021030016.J02), im Wortlaut: „Kommt es nicht zu der entsprechend § 48 Abs. 2 erster Halbsatz
+  EisenbahnG 1957 im Vordergrund stehenden einvernehmlichen Regelung der Kostenfrage und will sich einer der beteiligten Verkehrsträger nicht mit
+  der subsidiären gesetzlichen Regelung des § 48 Abs. 2 zweiter Halbsatz EisenbahnG 1957 "begnügen", die eine Kostenaufteilung je zur Hälfte vorsieht,
+  obliegt es ihm, durch rechtzeitige Antragstellung nach § 48 Abs. 3 EisenbahnG 1957 eine andere (ihn begünstigende) Kostenaufteilung zu erwirken.“
+  Die Hälfte ist die gesetzliche Auffangregel; die abweichende Aufteilung nach § 48 Abs 3 braucht einen Antrag (nicht modelliert).
+* **VwGH Ra 2021/03/0091** (ECLI:AT:VWGH:2021:RA2021030091.L01), im Wortlaut: „Wird von der Behörde im "neuen" Sicherungsbescheid ausgesprochen, dass
+  die bisherige Sicherungsart der Eisenbahnkreuzung beibehalten werden könne, kommt die sinngemäße Anwendung des § 48 Abs. 2 bis 4 EisenbahnG 1957 nicht
+  zum Tragen“. Bei bloßer Beibehaltung der bisherigen Sicherung gibt es also keine Kostenteilung nach § 48 Abs 2 (`Sicherungsentscheidung`).
+* **VwGH Ra 2020/03/0079** (ECLI:AT:VWGH:2020:RA2020030079.L04), im Wortlaut: „[…] wobei die Antragstellung nur innerhalb einer Frist von drei Jahren ab
+  Rechtskraft einer behördlichen Anordnung nach § 48 Abs 1 EisenbahnG 1957 bzw - auf Grund der Verweisung in § 49 Abs 2 EisenbahnG 1957 - nach § 49 Abs 2
+  EisenbahnG 1957 zulässig ist.“ Die Dreijahresfrist läuft bei der Sicherung ab Rechtskraft der Entscheidung nach § 49 Abs 2; wie das Fristende zu rechnen ist,
+  sagt der Rechtssatz nicht (Annahme 4).
 
 ## Befunde
 
 * **Wer zahlt: ohne Einvernehmen die Hälfte, die Absperrung zur Gänze die Bahn (`kosten_summe`, `abtragung_traegt_eisenbahn`):** Die Anteile
   ergeben immer genau die Gesamtkosten, die Abtragungs- und Absperrungskosten trägt allein das Eisenbahnunternehmen, und nur bei der
-  Umgestaltung wird geteilt; bei ungerader Centzahl bekommt das Eisenbahnunternehmen den Rest (Annahme, das Gesetz regelt die Rundung nicht).
-* **Materialbahn: Sicherung allein auf Kosten der Bahn (`materialbahn_sicherung_allein`):** Auf einer Materialbahn ohne beschränkt-öffentlichen
-  Verkehr trägt das Eisenbahnunternehmen die Sicherungskosten ganz, sofern keine andere Vereinbarung besteht; mit beschränkt-öffentlichem Verkehr,
-  bei Haupt-, Neben-, Straßen- und Anschlussbahn teilt § 48 Abs 2 sinngemäß hälftig.
+  Umgestaltung wird geteilt; bei ungerader Centzahl bekommt das Eisenbahnunternehmen den Rest (Annahme, das Gesetz regelt die Rundung nicht). Bei
+  einem Einvernehmen gilt im Modell die Vereinbarung für alle Kosten, auch für Abtragung und Absperrung (Annahme 8).
+* **Sicherung: neue Entscheidung, dann ohne Vereinbarung die Hälfte; Materialbahn allein (`sicherungskostenNachEntscheidung`,
+  `materialbahn_sicherung_allein`, `beibehaltung_keine_kostenteilung`):** Legt die Behörde nach § 49 Abs 2 eine Sicherung fest, gilt § 48 Abs 2 sinngemäß
+  (Ra 2024/03/0085); ohne Vereinbarung trägt auf einer Materialbahn ohne beschränkt-öffentlichen Verkehr das Eisenbahnunternehmen die Sicherungskosten
+  ganz, sonst teilen sich beide je zur Hälfte (Hälfte als Auffangregel nach Ro 2021/03/0016). Stellt die Behörde nur fest, dass die bisherige Sicherung
+  bleiben kann, gibt es keine Kostenteilung nach § 48 Abs 2 (Ra 2021/03/0091). Für die Straßenbahn ist die sinngemäße Anwendung eine Lesart (Annahme 3).
 * **Frist für die abweichende Kostenfestsetzung (`antrag_frist_grenze`):** Der Antrag nach § 48 Abs 3 ist nur binnen drei Jahren ab Rechtskraft der
-  Anordnung zulässig; eine Anordnung am 15. März 2027 rechtskräftig lässt den Antrag bis 15. März 2030 zu, am 16. März 2030 nicht mehr (Lesart des
-  Fristendes, siehe Annahmen).
+  Anordnung zulässig (bei der Sicherung ab Rechtskraft der Entscheidung nach § 49 Abs 2, Ra 2020/03/0079); eine Anordnung am 15. März 2027 rechtskräftig
+  lässt den Antrag bis 15. März 2030 zu, am 16. März 2030 nicht mehr (Lesart des Fristendes, siehe Annahmen).
 * **Lichtzeichen allein ab 141 km/h nie, Sichtraum ab 81 km/h nie (`lichtzeichen_grenze`, `sichtraum_grenze`):** Die Grenzwerte der
   Verordnung sind beidseitig gesichert. Ab mehr als 140 km/h braucht jede Kreuzung Schranken (`schranken_ab_141`); die Z 2 des § 38 Abs 1
   fügt zu Z 1 nichts hinzu, weil § 37 Z 1 Lichtzeichen allein schon ab 141 km/h ausschließt (`schrankenPflicht_z2_gedeckt`, ausgewiesen).
   Eine Obergrenze (über 160 km/h) nennt § 38 nicht; das Modell wendet auch dort Z 1 an.
 
 **Annahmen:** (1) Beträge in ganzen Cent. (2) Bei ungerader Centzahl trägt das Eisenbahnunternehmen den Rest (`haelfte`); das Gesetz sagt nur
-„je zur Hälfte“. (3) Die sinngemäße Anwendung des § 48 Abs 2 auf die Kosten der Sicherungseinrichtungen (§ 49 Abs 2) ist die Lesart des
-Modells; der Wortlaut des § 49 Abs 2 nennt nur die Ausnahme für Materialbahnen, und Ro 2025/03/0007 bestätigt „sinngemäß anzuwenden“ für
-§ 48 Abs 2 bis 4. (4) Das Ende der Dreijahresfrist des § 48 Abs 3 rechnet das Modell mit `plusJahre` (Tag gleicher Zahl, Klemmregel),
+„je zur Hälfte“. (3) Die sinngemäße Anwendung des § 48 Abs 2 auf die Kosten der Sicherungseinrichtungen (§ 49 Abs 2) folgt dem VwGH (Ro 2025/03/0007,
+Ra 2024/03/0085, Ro 2021/03/0016); die Teilung je zur Hälfte ist die Auffangregel, die abweichende Aufteilung nach § 48 Abs 3 braucht einen Antrag (nicht
+modelliert). Das Modell wendet die Hälfte auf alle Bahnarten an, die § 1 EisbKrV nennt (Haupt-, Neben-, Straßen-, Anschluss- und Materialbahn); § 48 Abs 1
+nennt die Straßenbahn nicht, und ein Rechtssatz, der die Hälfte für die Straßenbahn bestätigt, wurde nicht gefunden (Lesart). (4) Das Ende der Dreijahresfrist des § 48 Abs 3 rechnet das Modell mit `plusJahre` (Tag gleicher Zahl, Klemmregel),
 ohne Verschiebung bei Samstag, Sonntag und Feiertag; ob die Frist eine verfahrensrechtliche (§ 32 AVG) oder eine materiell-rechtliche ist,
 ist nicht entschieden (Lesart, kein Rechtsprechungsfund). (5) „In der Regel“ in § 37 Z 2, § 38 Abs 2 und § 32 Abs 1 wird als Grenzwert
 gelesen; Ausnahmen im Einzelfall sind nicht modelliert. (6) § 32 Abs 2 (5,2 m auf 30 m) gilt, wenn die Breite von mehr als 5,8 m auf 80 m
 nicht vorhanden ist oder nicht mit wirtschaftlich vertretbaren Mitteln herstellbar; das Modell lässt die Breite von 5,2 m auf 30 m auch dann
 genügen, wenn die Breite von mehr als 5,8 m auf 80 m gegeben ist (dann genügt ohnehin Abs 1). (7) Die Wertung „entgegenstehen“ (Leichtigkeit,
-Flüssigkeit und Sicherheit des Straßenverkehrs, örtliche Verhältnisse) ist Parameter.
+Flüssigkeit und Sicherheit des Straßenverkehrs, örtliche Verhältnisse) ist Parameter. (8) „Einvernehmen über die Regelung der Kostentragung“ (§ 48 Abs 2 Satz 1) liest das
+Modell als Einvernehmen über alle Kosten: Es ersetzt auch die Regel des Satzes 2 (Abtragung und Absperrung allein durch das Eisenbahnunternehmen). Der Wortlaut des
+Satzes 2 knüpft nicht an das Fehlen eines Einvernehmens an; ob eine Vereinbarung davon abweichen darf, ist ohne Rechtssatz (Lesart).
 
 ## Nicht modelliert
 
 * § 48 Abs 1 Z 2 (Anordnung der Auflassung: Verkehrserfordernisse, wirtschaftliche Zumutbarkeit, Wegenetz; Ra 2024/03/0114), § 48 Abs 3
-  (Entscheidung der Behörde über die Höhe und die Berücksichtigung von Ersparnissen und Sonderinteressen), § 48 Abs 4 (Sachverständigenkommission).
+  (Entscheidung der Behörde über die Höhe und die Berücksichtigung von Ersparnissen und Sonderinteressen; nur die Hälfte als Auffangregel ist modelliert), § 48 Abs 4
+  (Sachverständigenkommission), § 35 Abs 2 EisbKrV (Sicherung durch Sichtraum unter der Bedingung, dass der Sichtraum innerhalb einer Frist hergestellt wird), § 8 Abs 2 EisbG
+  (das Gesetz gilt nicht für bestimmte Materialbahnen ohne beschränkt-öffentlichen Verkehr: Bestandteil eines Bergwerks, eines gewerblichen oder land- oder forstwirtschaftlichen
+  Betriebes, Feldbahnen; das Modell prüft das nicht) und die Kosten über die Umsetzung der festgelegten Sicherung hinaus (Ra 2022/03/0283: nur die Maßnahmen zur Umsetzung der
+  konkret festgelegten Sicherung sind aufzuteilen).
 * § 49 Abs 1 (Verordnungsermächtigung und kostenlose Duldung durch die Straßenverwaltungen), § 49 Abs 3 und die Verhaltensregeln (siehe `EisbG.Verhalten`),
   § 5 EisbKrV (Entscheidung über die Art der Sicherung), § 36 EisbKrV (akustische Signale), die Beschaffenheit der Sicherungseinrichtungen
   (Abschnitte 3 bis 5), § 32 EisbKrV im Übrigen (Sperrlinie, Leitlinie, Länge der Breite).
@@ -156,8 +181,8 @@ structure Massnahme where
   abtragungAbsperrung : Nat
   deriving DecidableEq, Repr
 
-/-- § 48 Abs 2: Wer trägt welche Kosten? Mit Einvernehmen gilt die Vereinbarung (die Abs 2 nicht anwendbar macht, soweit sie reicht), sonst die
-    Hälfte der Umgestaltungskosten für jeden Teil und die Abtragungs- und Absperrungskosten zur Gänze das Eisenbahnunternehmen. -/
+/-- § 48 Abs 2: Wer trägt welche Kosten? Mit Einvernehmen gilt die Vereinbarung für alle Kosten (Lesart, Annahme 8: der Satz 2 des Abs 2 knüpft nicht an das Fehlen
+    eines Einvernehmens an), sonst die Hälfte der Umgestaltungskosten für jeden Teil und die Abtragungs- und Absperrungskosten zur Gänze das Eisenbahnunternehmen. -/
 def kosten (m : Massnahme) (einvernehmen : Option Anteile) : Anteile :=
   match einvernehmen with
   | some a => a
@@ -181,8 +206,9 @@ theorem haelfte_fast_gleich (k : Nat) : (haelfte k).strasse ≤ (haelfte k).eise
   simp only [haelfte]
   omega
 
-/-- § 49 Abs 2: Wer trägt die Kosten der Sicherungseinrichtungen? Ohne Vereinbarung: Materialbahn ohne beschränkt-öffentlichen Verkehr das
-    Eisenbahnunternehmen allein, sonst nach § 48 Abs 2 sinngemäß je zur Hälfte (Lesart, siehe Annahme 3). -/
+/-- § 49 Abs 2: Wer trägt die Kosten der Sicherungseinrichtungen, wenn die Behörde eine Sicherung festlegt (siehe `sicherungskostenNachEntscheidung`)? Ohne Vereinbarung:
+    Materialbahn ohne beschränkt-öffentlichen Verkehr das Eisenbahnunternehmen allein, sonst nach § 48 Abs 2 sinngemäß je zur Hälfte (Ra 2024/03/0085, Ro 2021/03/0016;
+    für die Straßenbahn Lesart, siehe Annahme 3). -/
 def sicherungskosten (art : Bahnart) (beschraenktOeffentlich : Bool) (k : Nat) (vereinbarung : Option Anteile) : Anteile :=
   match vereinbarung with
   | some a => a
@@ -192,6 +218,33 @@ def sicherungskosten (art : Bahnart) (beschraenktOeffentlich : Bool) (k : Nat) (
 theorem materialbahn_sicherung_allein (k : Nat) :
     sicherungskosten .materialbahn false k none = ⟨k, 0⟩ := by
   simp [sicherungskosten]
+
+/-- Was die Behörde im Verfahren nach § 49 Abs 2 über die Sicherung entschieden hat. -/
+inductive Sicherungsentscheidung where
+  /-- Die Behörde legt die Ausgestaltung der Sicherung im Einzelfall fest (auch wenn sie einer früheren vergleichbar ist). -/
+  | neueSicherungFestgelegt
+  /-- Die Behörde stellt nur fest, dass die bisherige Sicherung beibehalten werden kann. -/
+  | bisherigeSicherungBeibehalten
+  deriving DecidableEq, Repr
+
+/-- § 49 Abs 2 mit § 48 Abs 2: Die Kostenregel greift nur bei einer neuen Sicherungsentscheidung (Ra 2024/03/0085, Ra 2021/03/0091). `none`
+    heißt: keine Kostenteilung nach § 48 Abs 2 bis 4, nicht „die Bahn zahlt“ und nicht „die Straße zahlt“. -/
+def sicherungskostenNachEntscheidung (e : Sicherungsentscheidung) (art : Bahnart) (beschraenktOeffentlich : Bool) (k : Nat)
+    (vereinbarung : Option Anteile) : Option Anteile :=
+  match e with
+  | .neueSicherungFestgelegt => some (sicherungskosten art beschraenktOeffentlich k vereinbarung)
+  | .bisherigeSicherungBeibehalten => none
+
+/-- Befund (Ra 2021/03/0091): Bei bloßer Beibehaltung der bisherigen Sicherung gibt es keine Kostenteilung, welche Bahnart und welche Kosten auch im Spiel sind. -/
+theorem beibehaltung_keine_kostenteilung (art : Bahnart) (b : Bool) (k : Nat) (v : Option Anteile) :
+    sicherungskostenNachEntscheidung .bisherigeSicherungBeibehalten art b k v = none := rfl
+
+/-- Beispiele (beide Ausgänge): Neue Sicherung für 60 000 Cent: Hälfte; bloße Beibehaltung: keine Teilung. -/
+example :
+    sicherungskostenNachEntscheidung .neueSicherungFestgelegt .hauptbahn false 60000 none = some ⟨30000, 30000⟩ ∧
+    sicherungskostenNachEntscheidung .neueSicherungFestgelegt .materialbahn false 60000 none = some ⟨60000, 0⟩ ∧
+    sicherungskostenNachEntscheidung .bisherigeSicherungBeibehalten .hauptbahn false 60000 none = none := by
+  decide
 
 /-- Beispiele (alle Ausgänge): 100 000 Cent Umgestaltung und 20 000 Cent Absperrung: Eisenbahn 70 000, Straße 50 000; ein vereinbarter Anteil geht
     vor; die Sicherung für 60 000 Cent teilt sich 30 000 zu 30 000, bei ungerader Zahl bekommt die Bahn den Cent; eine Materialbahn mit
@@ -216,8 +269,9 @@ def durchfuehrungsfristZulaessig (monate : Nat) : Bool := decide (24 ≤ monate)
 theorem durchfuehrungsfrist_grenze :
     durchfuehrungsfristZulaessig 24 = true ∧ durchfuehrungsfristZulaessig 23 = false := by decide
 
-/-- § 48 Abs 3: Der Antrag auf abweichende Kostenfestsetzung ist nur binnen drei Jahren ab Rechtskraft der Anordnung zulässig. Letzter Tag ist der
-    Tag, der durch seine Zahl der Rechtskraft drei Jahre später entspricht (Lesart, siehe Annahme 4). -/
+/-- § 48 Abs 3: Der Antrag auf abweichende Kostenfestsetzung ist nur binnen drei Jahren ab Rechtskraft der Anordnung zulässig (nach § 48 Abs 1 oder, bei der Sicherung, nach
+    § 49 Abs 2: Ra 2020/03/0079). Letzter Tag ist der Tag, der durch seine Zahl der Rechtskraft drei Jahre später entspricht (Lesart, siehe Annahme 4; fällt er auf einen
+    Samstag, Sonntag oder Feiertag, verschiebt das Modell nicht). -/
 def antragsfristEnde (rechtskraft : Datum) : Datum := plusJahre rechtskraft 3
 
 /-- Ist der Antrag am `tag` noch rechtzeitig? -/

@@ -76,10 +76,18 @@ Vorortverkehr“ oder „im Regionalverkehr“ erbracht wird, ist unbestimmt (Pa
 des § 15 (Wohnsitz oder Sitz in Österreich) oder nicht (Parameter `inlaendisch`); für nicht inländische Antragsteller regelt das Modell
 nichts (`Erlaubnis.nichtModelliert`). (3) Ob eine Beeinträchtigung subjektiv öffentlicher Rechte Dritter vorliegt, ob Arbeiten
 „umfangreich“ sind und ob eine Person im Verzeichnis nach § 40 geführt wird, sind Parameter. (4) „Nicht ortsfeste
-eisenbahnsicherungstechnische Einrichtungen“ und Eisenbahnanlagen sind im Modell nicht unterschieden.
+eisenbahnsicherungstechnische Einrichtungen“ und Eisenbahnanlagen sind im Modell nicht unterschieden. (5) `.materialbahn` steht für eine Materialbahn, auf die das Gesetz anzuwenden ist; für
+Materialbahnen ohne beschränkt-öffentlichen Verkehr, die Bestandteil eines Bergwerks, eines gewerblichen oder eines land- oder forstwirtschaftlichen Betriebes sind, und für Feldbahnen
+gilt das Gesetz nach § 8 Abs 2 nicht, und dann ist auch keine Genehmigung nach § 17 erforderlich; das prüft das Modell nicht (kein Parameter), `erforderlich` liefert dort
+`.genehmigungNichtOeffentlich`. Dasselbe gilt für alle Aussagen der Module des Pakets zur Materialbahn.
 
 ## Nicht modelliert
 
+* **Auswahl:** Das Paket (alle fünf Module `EisbG.*`) modelliert 23 von 389 Bestimmungen des Eisenbahngesetzes (§§ 14, 15, 16, 17, 19a, 19c, 21, 21b, 31, 34, 35, 36, 40, 42, 43, 46, 47, 48, 49,
+  225, 226, 227, 231) und 9 von 117 der Eisenbahnkreuzungsverordnung 2012 (§§ 3, 32, 35, 37, 38, 39, 96, 97, 99). Sie sind nach dem Arbeitsauftrag gewählt (Bahnübergänge: Kosten, Sicherung, Verhalten;
+  Konzession und Genehmigung; Betrieb; Strafen), nicht nach Vollständigkeit; nicht erfasst sind unter anderem der Zugang zur Eisenbahninfrastruktur und die Entgelte (§§ 53 ff, Schienen-Control),
+  die Fahrerlaubnis der Triebfahrzeugführer (§§ 124 ff), das Sicherheitsmanagement (§§ 188 ff), die Enteignung und die übrigen Vorschriften der Verordnung (Beschaffenheit der Sicherungseinrichtungen,
+  Übergangsrecht).
 * § 36 Abs 1 Z 3 (Inbetriebnahme von Kleinstfahrzeugen und Zweiwegefahrzeugen), Abs 1 letzter Satz (Stand der Technik), Abs 2
   (Verordnung zur näheren Bezeichnung freier Vorhaben) und Abs 3 (europäische technische Zulassung).
 * Der Inhalt der Konzession, der Verkehrsgenehmigung und der Baugenehmigung (§§ 14a ff, 31a ff), die Voraussetzungen ihrer Erteilung
@@ -162,7 +170,7 @@ def verkehrskonzessionGenuegt : Dienst → Bool
   | .gueterSonstige => false
 
 /-- §§ 14 bis 17 EisbG: Welche Berechtigung braucht die Tätigkeit auf der Bahn? `bundeseigen` ist die Eigentumsform nach § 14 Abs 2,
-    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). -/
+    `inlaendisch` der Antragsteller im Sinne des § 15 (Wohnsitz oder Sitz in Österreich). Die Ausnahme des § 8 Abs 2 für bestimmte Materialbahnen ist nicht modelliert (Annahme 5). -/
 def erforderlich (art : Bahnart) (bundeseigen inlaendisch : Bool) : Taetigkeit → Erlaubnis
   | .bauUndBetrieb =>
     match art with
