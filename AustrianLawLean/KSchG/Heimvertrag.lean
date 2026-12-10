@@ -116,11 +116,13 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   nicht erst, wie in der angefochtenen Klausel vereinbart, ab dem zweiten Tag zu gewähren.“ (Lesart A). Die
   beklagte Heimträgerin trug vor: „Nach der vertraglichen Bestimmung erhalte der Heimbewohner bereits ab dem
   ersten Tag der Abwesenheit die ersparten Kosten gutgeschrieben, während dies nach dem Gesetz erst bei mehr als
-  dreitägiger Abwesenheit der Fall sei.“ (näher an Lesart B). Die beanstandete Klausel 1 lautete: „Für die Dauer
-  von Abwesenheiten vermindern sich bei einer Abwesenheit von mehr als drei Tagen ab jedem weiteren vollen Tag
-  der Abwesenheit die [...] Heimentgelte um den [...] Betrag (Lebensmitteleinsatz je Tag für eine
-  Vollverpflegung). Die Höhe dieses Betrags zum Zeitpunkt des Heimeintritts: 3,04 Euro.“ Der OGH untersagte sie
-  wegen zu geringer Ersparnis (nur Verpflegung berücksichtigt), ohne den Beginn der Minderung zu entscheiden:
+  dreitägiger Abwesenheit der Fall sei.“ (näher an Lesart B). Die Klausel im Vertrag (Klagebegehren Punkt 3) lautete: „Für die Dauer
+  von Abwesenheiten vermindern sich ab jedem vollen Tag der Abwesenheit die [...] Heimentgelte um den [...]
+  Betrag (Lebensmitteleinsatz je Tag für eine Vollverpflegung). Die Höhe dieses Betrags zum Zeitpunkt des
+  Heimeintritts: 3,04 Euro.“ Sie unterscheidet nicht nach der Dauer der Abwesenheit. Das Erstgericht hatte sie
+  nur in einer umformulierten Fassung („bei einer Abwesenheit von mehr als drei Tagen ab jedem weiteren vollen
+  Tag“) untersagt; der OGH lehnte diese Umformulierung ab („bei der nicht nach der Dauer der Abwesenheit
+  differenzierenden Klausel“) und untersagte die Klausel wegen zu geringer Ersparnis (nur Verpflegung berücksichtigt), ohne den Beginn der Minderung zu entscheiden:
   „auch wenn es zuträfe, dass für die ersten drei Tage der jeweiligen Abwesenheit die Klausel den Bewohner
   besser stellte als § 27f KSchG“. Parteivorbringen bindet nicht; die Frage bleibt offen. Die weiteren
   Entscheidungstexte zu § 27f Satz 2 sind für den Beginn ohne Aussage: 1 Ob 230/06i (JJT_20070123_OGH0002_0010OB00230_06I0000_000,

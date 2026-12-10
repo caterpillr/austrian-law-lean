@@ -131,8 +131,9 @@ Montag bis Freitag; am Samstag bleibt Abs 2. Das stützt der Wortlaut („soweit
 die Festlegung nach Z 1 gilt nur „an Werktagen ausgenommen Samstag“); die ErläutRV 140 sagen zu dieser Frage
 nur, die Regelung zu den Bäckereien ab 5.30 Uhr werde „wieder ins Gesetz übernommen (Abs. 2)“. Rechtsprechung
 dazu gibt es im RIS nicht; entschieden ist die Frage nicht. **Issue #51 (Teil 2), teilweise:** Der Wortlaut
-entscheidet die Frage für den Samstag schon im Gesetz (§ 4a Abs 1: „an Werktagen ausgenommen Samstag 1. ab 5
-Uhr“; eine Festlegung nach Z 1 kann den Samstag also nicht erfassen). Die Landesverordnungen im RIS zeigen
+spricht für den Samstag klar für 5.30 Uhr (§ 4a Abs 1: „an Werktagen ausgenommen Samstag 1. ab 5
+Uhr“; eine Festlegung nach Z 1 kann den Samstag also nicht erfassen, und „soweit“ in § 4 Abs 2 lässt Abs 2
+für den Samstag bestehen). Die Landesverordnungen im RIS zeigen
 diese Aufteilung: NÖ Öffnungszeitenverordnung 2003, LGBl. 7010, § 2 Abs 1 (LNO40009150, Fassung vom 9. 12.
 2026): „An Montagen bis Freitagen dürfen alle Verkaufsstellen ab 5.00 Uhr offen gehalten werden.“ (also eine
 Festlegung nach Z 1 nur für Montag bis Freitag; für Samstag trifft die Verordnung keine Festlegung ab 5 Uhr).

@@ -67,9 +67,10 @@ Wertbeträge).
   mehreren Finanzvergehen setzt nach § 53 Abs 1 FinStrG voraus, dass alle diese von einem Täter vorsätzlich
   begangenen Finanzvergehen in die örtliche und sachliche Zuständigkeit derselben Finanzstrafbehörde fielen, womit
   ausschließlich die gleiche gesetzliche sachliche und örtliche Zuständigkeit der Finanzstrafbehörde erster Instanz
-  gemeint ist.“ Das stützt die Eingabe `dieselbe` und zeigt, dass Umsatzsteuer und Einkommensteuer (verschiedene
-  Abgabenarten, beide § 33) in eine Summe gehören (`gemischte_abgabenarten_summe`; Fall vom OGH nur als
-  Anklagevorwurf zur Zuständigkeitsfrage behandelt, entschieden wurde die Frage der Zuständigkeit derselben Behörde).
+  gemeint ist.“ Das stützt die Eingabe `dieselbe`. Die Zusammenrechnung von Umsatzsteuer und Einkommensteuer (verschiedene
+  Abgabenarten, beide § 33) setzt der OGH dabei voraus, entscheidet sie aber nicht: Er weist die Nichtigkeitsbeschwerde
+  der Staatsanwaltschaft zurück, weil Feststellungen zur Zuständigkeit derselben Finanzstrafbehörde fehlten
+  (`gemischte_abgabenarten_summe` rechnet nach dem Wortlaut von § 53 Abs 1 und diesem Verständnis).
   Dazu OGH 13 Os 86/15v vom 23. 9. 2015 und 13 Os 80/18s (RS0130300): „Da die abgabenbehördliche Kompetenz
   grundsätzlich die finanzstrafbehördliche nach sich zieht (§ 58 Abs 1 FinStrG), hindert im Regelungsbereich des § 58
   Abs 1 lit f FinStrG ein Wohnsitzwechsel des Abgabepflichtigen nur dann die Zusammenrechung der strafbestimmenden
@@ -107,7 +108,7 @@ nach Abs 2 allein 75 000 Euro übersteigt. Das war früher anders gerechnet (je 
 Fälle gegen 150 000 Euro). Entschieden hat der OGH den Fall Schmuggel mit vorsätzlichem Eingriff in Monopolrechte
 (§ 44 Abs 1); die Übertragung auf andere gemischte Gruppen (etwa Zollhinterziehung mit Hinterziehung von
 Umsatzsteuer) folgt dem Wortlaut („Summe der maßgeblichen strafbestimmenden Wertbeträge“), ist aber nicht
-ausdrücklich entschieden. Issue #42, teilweise: Für gleichartige Gruppen aus Umsatz- und Einkommensteuer (beide § 33) liegt 13 Os 58/13y vor;
+ausdrücklich entschieden. Issue #42, teilweise: Für gleichartige Gruppen aus Umsatz- und Einkommensteuer (beide § 33) geht 13 Os 58/13y von der Zusammenrechnung aus (ohne sie ausdrücklich zu entscheiden);
 für § 33 zusammen mit § 35 oder § 37 Abs 1 ist keine Entscheidung gefunden. Die Gruppe des Abs 2 (`Art.eingangsAusgangsabgaben`) umfasst nach dem Wortlaut beide
 Fälle: lit a (Schmuggel und Hinterziehung von Eingangs- oder Ausgangsabgaben nach § 35) und lit b
 (Abgabenhehlerei nach § 37 Abs 1 mit Sachen, hinsichtlich derer ein Schmuggel, eine Verzollungsumgehung oder
@@ -265,7 +266,7 @@ theorem gemischte_gruppe_gesamtsumme :
     organ zoll80 [zoll80] true false = .gericht := by
   decide
 
-/-- Befund (OGH 13 Os 58/13y, RS0129114; Wortlaut § 53 Abs 1): Hinterziehungen von Umsatzsteuer und Einkommensteuer
+/-- Befund (Wortlaut § 53 Abs 1; OGH 13 Os 58/13y, RS0129114, setzt es voraus, ohne es auszusprechen): Hinterziehungen von Umsatzsteuer und Einkommensteuer
     (beide § 33, hier Art `sonstige`) werden über die Abgabenarten hinweg zusammengerechnet: 60 000 und 100 000 Euro
     sind einzeln bei der Behörde, zusammen (160 000 Euro) beim Gericht; 60 000 und 80 000 Euro (140 000 Euro) bleiben
     beim Spruchsenat (über 33 000 Euro, nicht Gericht); bei nicht derselben Finanzstrafbehörde gibt es keine Zusammenrechnung. -/

@@ -68,7 +68,7 @@ das Modell folgt ihnen als Regelhöhe):**
   aufzuwenden gewesen wäre, jedoch nicht mehr als die tatsächlichen Kosten.“
 * **Weitere Satzungen mit demselben Deckel (Issue #55, teilweise; am 9. 12. 2026 im RIS gelesen):**
   Mustersatzung des Dachverbands, Fassung avsv Nr. 88/2020 (Kundmachung 19. 11. 2020, AVSV_2020_0088),
-  § 23 Abs 1: „jedenfalls aber das Honorar, das dem/der Wahlarzt/Wahlärztin oder der Wahl-Gruppenpraxis
+  § 18 Abs 1: „jedenfalls aber das Honorar, das dem/der Wahlarzt/Wahlärztin oder der Wahl-Gruppenpraxis
   tatsächlich entrichtet wurde, nicht übersteigen.“ Wortgleich in der Satzung 2016 der OÖGKK (Nr. 173/2016),
   der KGKK (Nr. 139/2016), der BGKK (Nr. 71/2016) und, mit leicht anderem Wortlaut, der TGKK (Nr. 132/2016: „Die
   Kostenerstattung darf jedenfalls aber das Honorar […] nicht übersteigen“), der NÖGKK (Nr. 104/2016) und der StGKK
@@ -83,7 +83,7 @@ das Modell folgt ihnen als Regelhöhe):**
   dieser Regelung ist es, dass der Krankenversicherungsträger nicht mit höheren (aber auch nicht mit niedrigeren)
   Kosten belastet sein soll, als wenn der Versicherte einen Vertragsarzt in Anspruch genommen hätte.“ Das
   Urteil entscheidet die Frage der Kappung am Honorar nicht; es betraf die wahlzahnärztliche Behandlung der Klägerin
-  durch ihren Ehegatten, einen Nichtvertragsarzt, und nennt als Kern: „Entscheidend ist nun, welches Honorar die Klägerin bei Inanspruchnahme eines
+  durch ihren Ehegatten, einen Nichtvertragsarzt, und nennt als Kern: „Entscheidend ist, welches Honorar die Klägerin bei Inanspruchnahme eines
   Wahlarztes aufzuwenden hatte.“ (RIS-Dokumentnummer des Rechtssatzes: JJR_19911126_OGH0002_010OBS00327_9100000_001).
   Eine OGH-Entscheidung, die ausdrücklich die Erstattung beim Wahlarzt mit dem tatsächlich bezahlten Honorar
   deckelt, wurde nicht gefunden.
