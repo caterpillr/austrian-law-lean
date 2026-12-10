@@ -95,6 +95,24 @@ UWG § 1 (`NOR40279746`), § 1a (`NOR40279747`), § 2 (`NOR40279748`), Anhang (`
   Kopplungen mit Speisen nicht entschieden (nur für Smartphones und Tarife, 4 Ob 102/21k, 4 Ob 76/24s);
   die Wertung bleibt Parameter. Ein Kaffee, der den Gesamteindruck „kostenlos“ nicht erweckt, wäre kein
   Fall der Z 20.
+  *Issue #28, teilweise (Stand 9. 12. 2026):* Zur Frage, ob ein nur beim Kauf eines anderen Produkts
+  erhältlicher Gratisartikel „gratis“ heißen darf, sagt 4 Ob 102/21k vom 16. Dezember 2021 (ECLI:AT:OGH0002:2021:0040OB00102.21K.1216.000,
+  JJT_20211216_OGH0002_0040OB00102_21K0000_000) in Rn 25: „Der Unternehmer ist durch diesen Tatbestand der schwarzen Liste auch
+  nicht grundsätzlich daran gehindert, gekoppelte Angebote und Gesamtangebote zu vertreiben (zB „buy two, get
+  one free“), bei denen ein Teil als Gratisleistung beworben wird.“ Und: „Verboten sind aber „im
+  Gesamtangebot versteckte Kosten“, wenn der Unternehmer bei einer Werbung für „kostenlose“ Zugaben oder
+  Teilleistungen gleichzeitig den Preis für die Hauptware erhöht oder die Qualität der Hauptware absenkt,
+  ohne dies kenntlich zu machen (vgl 4 Ob 148/10h).“ Maßstab ist also der versteckte Aufschlag auf die
+  Hauptleistung; die bloße Kopplung genügt nicht. Das Modell bildet diesen Aufschlag nicht ab: ob das
+  Frühstücksmenü um 12 Euro teurer ist als dasselbe Menü ohne Kaffee, ist nicht modelliert und geht
+  nur als Wertung in den Parameter `anhangZiffer` ein. In 4 Ob 148/10h vom 5. Oktober 2010 (Zeitung mit „gratis“
+  beigegebenem Fernsehmagazin, an diesen Tagen höherer Verkaufspreis) ließ der OGH offen, ob Z 20 erfüllt ist, weil
+  das Verbot jedenfalls aus § 2 UWG gerechtfertigt war (Rn 1.1: Verschweigen des niedrigeren Preises ohne Beilage); ebenso
+  4 Ob 29/10h und 4 Ob 47/10f (je vom 11. Mai 2010, „0 % Zinsen“; Wortlaut aus 4 Ob 29/10h): „Ob darüber hinaus der Tatbestand der Z 20 Anhang zum UWG
+  erfüllt ist, bedarf bei dieser Sachlage keiner weiteren Prüfung.“ Eine Entscheidung zu Speisen oder Getränken
+  fand die Suche nicht; ebenso keine EuGH-Entscheidung zu Nr 20 Anhang I RL 2005/29/EG. Der EuGH hat in den
+  verbundenen Rs C-261/07 und C-299/07 (VTB-VAB, 23. April 2009, Rn 57) nur festgestellt, dass sich Kopplungsangebote
+  nicht unter den Praktiken des Anhangs I befinden; sie sind daher nicht per se, sondern nach Art 5 bis 9 zu beurteilen.
 * Der Zusammenhang mit UWG § 9 (Kennzeichenmissbrauch) neben dem MSchG, die Bekanntmachung nach
   § 47 BVergG und die Eignungsprüfung des Bieters.
 * Die Wahl des Verfahrens, wenn keine Direktvergabe zulässig ist (§§ 31 ff. BVergG), und ob Linz zu
@@ -144,6 +162,17 @@ theorem leo_gratis_kaffee :
     darfKlagen {} .vki .p2 = some true ∧
     verbraucherersatz gratisKaffee true = true ∧
     unternehmerersatz .p2 = true := by
+  decide
+
+/-- Gegenstück zu Teil 2 (Issue #28): Fällt die Ankündigung nicht unter Z 20, weil nach dem Gesamteindruck
+    der Kaffee erkennbar im Menüpreis enthalten ist (4 Ob 76/24s Rn 27), gibt es keine schwarze Liste; ohne
+    unrichtige Angabe, Täuschung oder sonstige Unlauterkeit bleibt kein Tatbestand erfüllt. Verschweigt Leo dagegen einen höheren Menüpreis und
+    veranlasst das zur Entscheidung, bleibt § 2 Abs 1 UWG (so ohne Prüfung der Z 20 im Ergebnis 4 Ob 148/10h und
+    4 Ob 29/10h). Die Wertung, welche Lage vorliegt, bleibt Parameter. -/
+theorem kaffee_ohne_z20 :
+    einordnung {} = .keinTatbestandErfuellt ∧
+    einordnung { unrichtigeAngabe := true, veranlasstEntscheidung := true } = .irrefuehrend ∧
+    einordnung gratisKaffee = .schwarzeListeIrrefuehrend := by
   decide
 
 /-- Teil 3: Leo kann die Hygienebehauptung nicht beweisen („unbewiesen“): Unterlassung, Schadenersatz

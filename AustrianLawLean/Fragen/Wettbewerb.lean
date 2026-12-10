@@ -38,7 +38,10 @@ open UWG.Geschaeftspraktik UWG.Ansprueche in
     Abs 1 UWG Anspruch auf Ersatz des positiven Schadens. Das entspricht der Entscheidung 4 Ob 102/21k
     (Mobiltelefon um 0 Euro; nach 4 Ob 76/24s Rn 21 wegen Z 20 beanstandet); ob schon ein bloßes
     Kopplungsangebot („Gratis-Kaffee“ nur zum Menü) unter Z 20 fällt, hängt nach 4 Ob 76/24s Rn 27 vom
-    Gesamteindruck der Ankündigung ab und ist hier nicht entschieden. -/
+    Gesamteindruck der Ankündigung ab; nach 4 Ob 102/21k Rn 25 sind gekoppelte Angebote mit einem als
+    Gratisleistung beworbenen Teil nicht grundsätzlich verboten, verboten sind „im Gesamtangebot versteckte
+    Kosten“ (Preisaufschlag auf die Hauptware ohne Kenntlichmachung). Für Speisen und Getränke ist das nicht
+    entschieden. -/
 theorem frage_gratis :
     einordnung { anhangZiffer := some ⟨20, 0⟩ } = .schwarzeListeIrrefuehrend ∧
     verbraucherersatz { anhangZiffer := some ⟨20, 0⟩ } true = true := by
