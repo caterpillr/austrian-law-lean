@@ -61,7 +61,9 @@ Rückkehrschranken und der Weg zum Bleiberecht (§§ 54 bis 59).
   geboten, wegen Modul 1 die „Aufenthaltsberechtigung plus“. Sie gilt zwölf Monate, hat freien
   Arbeitsmarktzugang wie die „Rot-Weiß-Rot – Karte plus“, ist aber nicht verlängerbar; die zwölf Monate auf ihr
   zählen bei einem unmittelbar folgenden Titel nach dem NAG zur Gänze auf die Fünfjahresfrist des § 45 NAG
-  (`bojana_art8_titel`, `bojana_daueraufenthalt`).
+  (`bojana_art8_titel`, `bojana_daueraufenthalt`). **Angenommene Wertungen:** Schutzbereich eröffnet (Privat- und Familienleben) und
+  Rückkehrentscheidung unverhältnismäßig (`bojanaSachverhalt`); wäre die Abwägung nicht entschieden, wäre auch die Gebotenheit eines Titels offen
+  und es folgte weder ein Titel noch die Aussage „kein Titel“ (`bojana_abwaegung_offen`, `Anspruch55.offen`).
 * **Dragan:** Nach § 56 kommen nur die Zeiten der Z 1 und 2 zusammen; ohne Modul 1 und ohne Einkommen gibt es
   die „Aufenthaltsberechtigung“ ohne freien Arbeitsmarktzugang (`dragan_paragraph_56`).
 
@@ -150,21 +152,30 @@ theorem karim_entzug :
     schrankeNachFuenfJahren 60 false true = true := by
   decide
 
-/-- Bojana: Eingriff in Art 8 EMRK durch eine Rückkehrentscheidung, unverhältnismäßig. -/
-def bojanaSachverhalt : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel := rueckkehr true false
+/-- Bojana: Eingriff in Art 8 EMRK durch eine Rückkehrentscheidung. **Angenommene Wertungen (Sachverhalt des Falls):** Der
+    Schutzbereich ist eröffnet (Privat- und Familienleben bestehen), und die Rückkehrentscheidung ist unverhältnismäßig. -/
+def bojanaSachverhalt : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel := rueckkehr .ja .nein
 
 /-- Teil 5: Bojanas Rückkehrentscheidung wäre eine Verletzung von Art 8 EMRK, ein Titel nach § 55 ist
     geboten; mit Modul 1 ist es die „Aufenthaltsberechtigung plus“ (12 Monate, freier Arbeitsmarkt wie
     die „Rot-Weiß-Rot – Karte plus“, nicht verlängerbar). Ohne Modul 1 und ohne Einkommen wäre es die
     „Aufenthaltsberechtigung“. -/
 theorem bojana_art8_titel :
-    gebotenNachArt8 bojanaSachverhalt = true ∧
-    titel55 (gebotenNachArt8 bojanaSachverhalt) true = some .plus ∧
-    titel55 (gebotenNachArt8 bojanaSachverhalt) false = some .normal ∧
+    gebotenNachArt8 bojanaSachverhalt = .ja ∧
+    titel55 (gebotenNachArt8 bojanaSachverhalt) true = .titel .plus ∧
+    titel55 (gebotenNachArt8 bojanaSachverhalt) false = .titel .normal ∧
     Titel.plus.dauerMonate = 12 ∧
     NAG.Titel.Titel.rwrKartePlus.erwerb = some Titel.plus.erwerb ∧
     Grundlage.art8.verlaengerbar = false ∧
     antragsart .art8 .rechtzeitig 0 false false = .nichtVerlaengerbar := by
+  decide
+
+/-- Teil 5a: Ist die Abwägung (Verhältnismäßigkeit) in Bojanas Fall nicht entschieden, ist die Gebotenheit offen und es folgt
+    weder ein Titel noch die Aussage „kein Titel“; die Annahme des Falls (unverhältnismäßig) trägt den Titel. -/
+theorem bojana_abwaegung_offen :
+    gebotenNachArt8 { bojanaSachverhalt with verhaeltnismaessig := .offen } = .offen ∧
+    titel55 (gebotenNachArt8 { bojanaSachverhalt with verhaeltnismaessig := .offen }) true = .offen ∧
+    titel55 (gebotenNachArt8 { bojanaSachverhalt with verhaeltnismaessig := .offen }) false = .offen := by
   decide
 
 /-- Teil 5b: Nach dem Titel kann Bojana einen Titel nach dem NAG erhalten; die zwölf Monate auf der

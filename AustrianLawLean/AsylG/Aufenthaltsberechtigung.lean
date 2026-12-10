@@ -145,7 +145,10 @@ Abgefragt: `ris.py judikatur "AsylG 2005 §55" --gericht Vwgh` (423 Treffer, die
   zählt ein Antrag bis drei Jahre nach Ablauf noch als Verlängerungsantrag, der Aufenthalt ist dann aber
   nicht rechtmäßig (`nach_ablauf_ohne_rechtmaessigkeit_nur_54a`).
 * **Art 8 EMRK (`art8_titel_wenn_unverhaeltnismaessig`):** Anschluss an `EMRK.Eingriff`: ist eine
-  Rückkehrentscheidung nach dem Schema des Art 8 EMRK unverhältnismäßig, ist ein Titel nach § 55 geboten.
+  Rückkehrentscheidung nach dem Schema des Art 8 EMRK unverhältnismäßig, ist ein Titel nach § 55 geboten. Ist die Prüfung nach Art 8
+  EMRK **offen** (eine Wertung nicht entschieden), ist die Gebotenheit offen (`gebotenNachArt8` ist `Wertung.offen`) und der Anspruch nach
+  § 55 offen (`Anspruch55.offen`, `titel55_offen`): weder ein Titel noch „kein Titel“. Eine getroffene Entscheidung kippt nicht
+  (`gebotenNachArt8_bestimmt_bleibt`). Bei entschiedenen Wertungen liefern `gebotenNachArt8` und `titel55` dasselbe wie die frühere Fassung mit `Bool`.
 
 **Annahmen:** (1) „Geboten“ in § 55 Abs 1 Z 1 wird als so, dass die Rückkehrentscheidung nach dem Schema des
 Art 8 EMRK eine Verletzung wäre gelesen. Das ist eine **Anwendung** (siehe § 58 Abs 2: Titel von Amts wegen,
@@ -251,18 +254,37 @@ def amtswegig54a : Ausgang → Bool
 /-- § 55 Abs 1 Z 1: Ist ein Titel zur Aufrechterhaltung des Privat- und Familienlebens geboten?
     **Anwendung:** gelesen so, dass eine Rückkehrentscheidung nach dem Schema des Art 8 EMRK eine
     Verletzung wäre (`EMRK.Eingriff.pruefe`); wer nicht betroffen ist oder nur gerechtfertigt eingegriffen
-    wird, hat daraus keinen Titel. -/
-def gebotenNachArt8 (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) : Bool :=
+    wird, hat daraus keinen Titel (`nein`). **Offen** (`Wertung.offen`), wenn die Prüfung nach Art 8 EMRK offen ist (etwa die
+    Verhältnismäßigkeit nicht entschieden): Die Gebotenheit ist dann nicht festgestellt und nie „nein“. Das ist **vorsichtig**: Ist der Schutzbereich
+    offen und fehlt der Eingriff (oder ist sonst alles `ja`), stünde „nein“ in jeder Verfeinerung fest, das Ergebnis bleibt trotzdem `offen`
+    (Review vom 10. 12. 2026, Hinweis; die Prüfung `EMRK.Eingriff.pruefe` selbst ist in diesen Fällen genau). -/
+def gebotenNachArt8 (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) : Grundlagen.Wertung.Wertung :=
   match EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s with
-  | .verletzt _ => true
-  | _ => false
+  | .verletzt _ => .ja
+  | .offen _ => .offen
+  | _ => .nein
+
+/-- Was § 55 Abs 1 und 2 ergibt. `offen` heißt: Ob ein Titel geboten ist, ist nicht entschieden; es ist weder ein Titel noch
+    „kein Titel“. -/
+inductive Anspruch55 where
+  /-- Kein Titel nach § 55 (nicht geboten). -/
+  | keinTitel
+  /-- Der höchstmögliche Titel nach § 55. -/
+  | titel (t : Titel)
+  /-- Nicht entschieden, ob ein Titel geboten ist. -/
+  | offen
+  deriving DecidableEq, Repr
 
 /-- § 55 Abs 1 und 2: „Aufenthaltsberechtigung plus“, wenn der Titel geboten ist und das Modul 1 der
     Integrationsvereinbarung erfüllt ist oder eine erlaubte Erwerbstätigkeit über der
-    Geringfügigkeitsgrenze ausgeübt wird; liegt nur Z 1 vor, die „Aufenthaltsberechtigung“. `none`:
-    kein Titel nach § 55. -/
-def titel55 (geboten modul1OderErwerb : Bool) : Option Titel :=
-  if !geboten then none else if modul1OderErwerb then some .plus else some .normal
+    Geringfügigkeitsgrenze ausgeübt wird; liegt nur Z 1 vor, die „Aufenthaltsberechtigung“. `keinTitel`: nicht geboten (`nein`);
+    `offen`: die Gebotenheit ist offen (`Wertung.offen`). Bei entschiedener Gebotenheit ist das Ergebnis das der früheren Fassung
+    mit `Bool` (`some` Titel bzw. `none`). -/
+def titel55 (geboten : Grundlagen.Wertung.Wertung) (modul1OderErwerb : Bool) : Anspruch55 :=
+  match geboten with
+  | .nein => .keinTitel
+  | .offen => .offen
+  | .ja => if modul1OderErwerb then .titel .plus else .titel .normal
 
 /-- Aufenthaltszeiten für § 56 Abs 1, in Monaten. -/
 structure Zeiten56 where
@@ -329,7 +351,7 @@ theorem gefahr_sperrt_nur_duldung (f : Fall57) (hg : f.gefahr = true) (hs : f.st
 /-- Befund: Die „Aufenthaltsberechtigung plus“ kommt aus §§ 55 und 56 nur mit Modul 1 oder
     Erwerbseinkommen über der Geringfügigkeitsgrenze. -/
 theorem plus_braucht_modul1_oder_erwerb :
-    (∀ g m, titel55 g m = some .plus → m = true) ∧
+    (∀ g m, titel55 g m = .titel .plus → m = true) ∧
     (∀ z, titel56 z = some .plus → z.modul1OderErwerb = true) := by
   constructor
   · intro g m h
@@ -350,9 +372,19 @@ theorem titel56_braucht_fuenf_und_drei_jahre (z : Zeiten56) (t : Titel) (h : tit
     omega
   · simp at h
 
-/-- Befund: Ein Titel nach § 55 setzt „geboten“ voraus; ohne Gebotenheit gibt es keinen. -/
-theorem titel55_braucht_gebot (m : Bool) : titel55 false m = none := by
+/-- Befund: Ein Titel nach § 55 setzt „geboten“ voraus; ohne Gebotenheit (`nein`) gibt es keinen. Ist die Gebotenheit offen, gibt es
+    weder einen Titel noch die Aussage „kein Titel“ (`titel55_offen`). -/
+theorem titel55_braucht_gebot (m : Bool) : titel55 .nein m = .keinTitel := by
   cases m <;> rfl
+
+/-- Befund: Ist die Gebotenheit offen, ist der Anspruch offen, für jedes `modul1OderErwerb`; nie ein Titel, nie „kein Titel“. -/
+theorem titel55_offen (m : Bool) : titel55 .offen m = .offen := by
+  cases m <;> rfl
+
+/-- Ein Titel nach § 55 folgt nur aus einer festgestellten Gebotenheit: `titel55 g m = .titel t` gilt nur für `g = ja`. -/
+theorem titel55_titel_nur_bei_ja (g : Grundlagen.Wertung.Wertung) (m : Bool) (t : Titel) (h : titel55 g m = .titel t) :
+    g = .ja := by
+  cases g <;> cases m <;> simp_all [titel55]
 
 /-- Befund: Die Titel aus §§ 55 und 56 sind nicht verlängerbar, nur die aus §§ 54a und 57. -/
 theorem verlaengerbar_nur_54a_und_57 (g : Grundlage) :
@@ -360,23 +392,48 @@ theorem verlaengerbar_nur_54a_und_57 (g : Grundlage) :
   cases g <;> simp [Grundlage.verlaengerbar]
 
 /-- Hilfsdefinition für die Beispiele: Eingriff in Art 8 EMRK durch eine Rückkehrentscheidung, gesetzlich
-    vorgesehen, Ziel öffentliche Ruhe und Ordnung; `v` ist die Abwägung. -/
-def rueckkehr (schutzbereich v : Bool) : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel :=
-  { schutzbereich := schutzbereich, eingriff := true, gesetzlicheGrundlage := true,
-    ziel := some .oeffentlicheRuheUndOrdnung, verhaeltnismaessig := v }
+    vorgesehen, Ziel öffentliche Ruhe und Ordnung, das auch tatsächlich verfolgt wird (angenommene Wertungen der Beispiele);
+    `schutzbereich` (Privat- und Familienleben) und `v` (die Abwägung) sind die Wertungen, die die Beispiele ändern. -/
+def rueckkehr (schutzbereich v : Grundlagen.Wertung.Wertung) : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel :=
+  { schutzbereich := schutzbereich, eingriff := true, gesetzlicheGrundlage := .ja,
+    ziel := some .oeffentlicheRuheUndOrdnung, zielVerfolgt := .ja, verhaeltnismaessig := v }
 
 /-- Befund (Anwendung, Anschluss an Art 8 EMRK): Ist die Rückkehrentscheidung nach dem Schema des Art 8
     EMRK unverhältnismäßig, ist ein Titel nach § 55 geboten; ist sie verhältnismäßig oder der Schutzbereich
-    nicht eröffnet, folgt daraus kein Titel. -/
+    nicht eröffnet, folgt daraus kein Titel; ist die Abwägung oder der Schutzbereich nicht entschieden, ist die Gebotenheit offen. -/
 theorem art8_titel_wenn_unverhaeltnismaessig :
-    gebotenNachArt8 (rueckkehr true false) = true ∧
-    gebotenNachArt8 (rueckkehr true true) = false ∧
-    gebotenNachArt8 (rueckkehr false false) = false := by
+    gebotenNachArt8 (rueckkehr .ja .nein) = .ja ∧
+    gebotenNachArt8 (rueckkehr .ja .ja) = .nein ∧
+    gebotenNachArt8 (rueckkehr .nein .nein) = .nein ∧
+    gebotenNachArt8 (rueckkehr .ja .offen) = .offen ∧
+    gebotenNachArt8 (rueckkehr .offen .nein) = .offen := by
   decide
+
+/-- Die Gebotenheit nach Art 8 EMRK ist `ja` genau dann, wenn das Schema eine Verletzung ergibt. -/
+theorem gebotenNachArt8_ja_iff (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) :
+    gebotenNachArt8 s = .ja ↔ ∃ m, EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s = .verletzt m := by
+  unfold gebotenNachArt8
+  split <;> simp_all
+
+/-- **Monotonie (eine getroffene Entscheidung kippt nie):** Ist die Gebotenheit bei offenen Wertungen schon `ja` oder `nein`,
+    bleibt sie es bei jeder Verfeinerung der Wertungen. -/
+theorem gebotenNachArt8_bestimmt_bleibt {s s' : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel}
+    (h : s.Verfeinert s') (hb : gebotenNachArt8 s ≠ .offen) : gebotenNachArt8 s' = gebotenNachArt8 s := by
+  have hn : ∀ st, EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s ≠ .offen st := by
+    intro st hst
+    apply hb
+    simp [gebotenNachArt8, hst]
+  have := EMRK.Eingriff.pruefe_bestimmt_bleibt EMRK.Eingriff.art8 h hn
+  unfold EMRK.Eingriff.Ergebnis.GleichBisAufGrund at this
+  unfold gebotenNachArt8
+  rcases this with h1 | ⟨m, m', h1, h2⟩
+  · rw [← h1]
+  · rw [h1, h2]
 
 /-- Beispiele: alle Ausgänge von `titel55`, `titel56` und `titel54a`; § 57 aus den drei Gründen. -/
 example :
-    titel55 true true = some .plus ∧ titel55 true false = some .normal ∧ titel55 false true = none ∧
+    titel55 .ja true = .titel .plus ∧ titel55 .ja false = .titel .normal ∧ titel55 .nein true = .keinTitel ∧
+    titel55 .offen true = .offen ∧
     titel56 { durchgaengigMonate := 60, rechtmaessigMonate := 36, modul1OderErwerb := true } = some .plus ∧
     titel56 { durchgaengigMonate := 60, rechtmaessigMonate := 36, modul1OderErwerb := false } = some .normal ∧
     titel56 { durchgaengigMonate := 59, rechtmaessigMonate := 36, modul1OderErwerb := true } = none ∧

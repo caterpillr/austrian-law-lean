@@ -78,6 +78,8 @@ am Modell ändert sich nichts:
 
 * **Die Abwägung nach Abs 1 und 2 ist Parameter.** Die neun Kriterien des Abs 2 sind „insbesondere“ zu berücksichtigen und führen zu einer Gesamtabwägung im Einzelfall; das Modell rechnet sie nicht aus. `Abwaegung.dringendGeboten` ist das Ergebnis dieser Abwägung. `abwaegungAusEMRK` bildet es
   aus dem allgemeinen Schema von Art 8 EMRK (`EMRK.Eingriff.pruefe`): Das ist eine Anwendung, gleichgesetzt wird „dringend geboten“ mit „gerechtfertigt“ im Sinn des Schemas.
+  Ist die Prüfung nach Art 8 EMRK **offen** (eine Wertung nicht entschieden), gibt es keine Abwägung und keinen Ausspruch (`abwaegungAusEMRK` ist `none`, `abwaegungAusEMRK_offen`): aus einer offenen Wertung folgt weder „zulässig“ noch „unzulässig“.
+  `Abwaegung` selbst führt die Ergebnisse der Gesamtabwägung (`dringendGeboten`) und die Dauer der Umstände als entschiedene `Bool` ohne Voreinstellung; sie auf `Wertung` umzustellen ist nicht Teil der Umstellung der Schablone (siehe „Nicht modelliert“).
 * **Dauer in Monaten.** „Fünf Jahre“ und „acht Jahre“ in Abs 5 und 6 rechnet das Modell als 60 und 96 Monate ununterbrochener, rechtmäßiger Niederlassung vor Verwirklichung des maßgeblichen Sachverhalts; Tagesgenauigkeit ist nicht modelliert.
 * **`Sperre.keine` heißt nur, dass Abs 5 und 6 nicht entgegenstehen.** Ob die Rückkehrentscheidung im Ganzen zulässig ist, entscheidet die Abwägung nach Abs 1 und 3 (und das Fremdenpolizeigesetz).
 * Dass der Ausspruch nach Abs 3 „jedenfalls“ zu treffen ist, bildet `ausspruch` ab: Jeder Eingriff führt zu einem der drei Ausgänge `zulaessig`, `unzulaessigVorUebergehend`, `unzulaessigAufDauer`.
@@ -93,6 +95,7 @@ am Modell ändert sich nichts:
 ## Nicht modelliert
 
 * Die Kriterien des Abs 2 im Einzelnen und ihre Gewichtung, Abs 4 (aufgehoben), die Frage, ob eine Maßnahme „aufenthaltsbeendend“ ist, die Durchführung der Abwägung im Verfahren (Begründung, Verhandlung) und das Zusammenspiel mit den Schranken anderer Gesetze (etwa § 52 Abs 4 FPG und § 11 NAG im Einzelnen).
+* Offene Wertungen in `Abwaegung` selbst (`dringendGeboten`, `umstaendeDauerhaft`, `bezugDauerhaftBerechtigter`): Sie sind entschiedene `Bool` ohne Voreinstellung; ein Offen-Ausgang für den `Ausspruch` besteht nur über `abwaegungAusEMRK` (offene Prüfung nach Art 8 EMRK ergibt keine Abwägung).
 * Die Tilgung nach § 73 StGB (Abs 6 Satz 2): Der Parameter `voraussetzungenAbs53Abs3` setzt voraus, dass der Aufrufer sie schon berücksichtigt hat.
   Für die Abwägung nach Abs 2 Z 6 gilt das nicht: dort ist eine Tilgung nach VwGH Ra 2023/22/0017 (siehe Rechtsprechung) keine Grenze.
 
@@ -149,12 +152,42 @@ def folge : Ausspruch → Folge
   | .zulaessig => .keine
   | .keinEingriff => .keine
 
-/-- Anschluss an Art 8 EMRK: Die Abwägung aus dem allgemeinen Schema (`EMRK.Eingriff.pruefe` mit `EMRK.Eingriff.art8`): „dringend geboten“ gleichgesetzt mit „gerechtfertigt“ (Anwendung). -/
-def abwaegungAusEMRK (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) (dauerhaft : Bool) : Abwaegung where
-  eingriff := s.schutzbereich && s.eingriff
-  dringendGeboten := decide (EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s = .gerechtfertigt)
-  umstaendeDauerhaft := dauerhaft
-  bezugDauerhaftBerechtigter := false
+/-- Anschluss an Art 8 EMRK: Die Abwägung aus dem allgemeinen Schema (`EMRK.Eingriff.pruefe` mit `EMRK.Eingriff.art8`): „dringend geboten“ gleichgesetzt mit „gerechtfertigt“ (Anwendung).
+    Ist die Prüfung nach Art 8 EMRK **offen** (Schutzbereich, gesetzliche Grundlage, Zielverfolgung oder Verhältnismäßigkeit nicht entschieden), gibt es **keine** Abwägung (`none`):
+    Aus einer offenen Wertung folgt weder „dringend geboten“ noch „nicht dringend geboten“, also auch kein Ausspruch. Bei entschiedenen Wertungen ist die Abwägung dieselbe wie
+    bisher (Eingriff, wenn Schutzbereich und Eingriff gegeben sind; dringend geboten genau bei „gerechtfertigt“). Das ist **vorsichtig**: Ist der Schutzbereich
+    offen und fehlt der Eingriff (`Sachverhalt.eingriff` ist `false`), stünde „kein Eingriff“ in jeder Verfeinerung fest, die Abwägung bleibt trotzdem `none`
+    (Review vom 10. 12. 2026, Hinweis). **Stille Annahme (nicht Teil der Umstellung):** `bezugDauerhaftBerechtigter` ist hier fest `false`; ob die Maßnahme
+    schon allein wegen des Privat- und Familienlebens im Hinblick auf Österreicher oder Dauerberechtigte unzulässig wäre (Abs 3 Satz 3), prüft diese Brücke nicht
+    und nimmt „nein“ an; „auf Dauer“ hängt damit allein am Parameter `dauerhaft`. -/
+def abwaegungAusEMRK (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) (dauerhaft : Bool) : Option Abwaegung :=
+  match EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s with
+  | .offen _ => none
+  | e => some
+      { eingriff := !(decide (e = .nichtBetroffen) || decide (e = .keinEingriff))
+        dringendGeboten := decide (e = .gerechtfertigt)
+        umstaendeDauerhaft := dauerhaft
+        bezugDauerhaftBerechtigter := false }
+
+/-- Ist die Prüfung nach Art 8 EMRK offen, gibt es keine Abwägung und damit keinen Ausspruch (nie „zulässig“ aus „offen“). -/
+theorem abwaegungAusEMRK_offen (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) (dauerhaft : Bool) (st : EMRK.Eingriff.Stufe)
+    (h : EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s = .offen st) : abwaegungAusEMRK s dauerhaft = none := by
+  simp [abwaegungAusEMRK, h]
+
+/-- Ist die Prüfung nach Art 8 EMRK entschieden (nicht offen), gibt es eine Abwägung, und deren „dringend geboten“ ist genau
+    „gerechtfertigt“. -/
+theorem abwaegungAusEMRK_entschieden (s : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel) (dauerhaft : Bool)
+    (h : ∀ st, EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s ≠ .offen st) :
+    ∃ a, abwaegungAusEMRK s dauerhaft = some a ∧
+      (a.dringendGeboten = true ↔ EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s = .gerechtfertigt) := by
+  unfold abwaegungAusEMRK
+  generalize hp : EMRK.Eingriff.pruefe EMRK.Eingriff.art8 s = e
+  cases e with
+  | offen st => exact absurd hp (h st)
+  | nichtBetroffen => exact ⟨_, rfl, by simp⟩
+  | keinEingriff => exact ⟨_, rfl, by simp⟩
+  | verletzt m => exact ⟨_, rfl, by simp⟩
+  | gerechtfertigt => exact ⟨_, rfl, by simp⟩
 
 /-- Abs 1 und 3 („jedenfalls“): Der Ausspruch ist immer einer der vier Ausgänge, und wo ein Eingriff vorliegt, nie `keinEingriff`. -/
 theorem ausspruch_nie_offen (a : Abwaegung) (h : a.eingriff = true) : ausspruch a ≠ .keinEingriff := by
@@ -179,8 +212,10 @@ theorem folge_dauerhaft : folge .unzulaessigAufDauer = .titelNachAsylG55Pruefen 
 /-- Anschluss `AsylG.Aufenthaltsberechtigung`: Gilt die Rückkehrentscheidung auf Dauer als unzulässig, ist der Titel nach § 55 AsylG gegeben (mit Modul 1 oder Erwerb die „Aufenthaltsberechtigung plus“,
     sonst die „Aufenthaltsberechtigung“); bei bloß vorübergehender Unzulässigkeit gibt es keinen Titel nach § 55. -/
 theorem dauerhaft_fuehrt_zu_titel (m : Bool) :
-    AsylG.Aufenthaltsberechtigung.titel55 (decide (folge .unzulaessigAufDauer = .titelNachAsylG55Pruefen)) m ≠ none ∧
-    AsylG.Aufenthaltsberechtigung.titel55 (decide (folge .unzulaessigVorUebergehend = .titelNachAsylG55Pruefen)) m = none := by
+    AsylG.Aufenthaltsberechtigung.titel55
+      (Grundlagen.Wertung.Wertung.ofBool (decide (folge .unzulaessigAufDauer = .titelNachAsylG55Pruefen))) m ≠ .keinTitel ∧
+    AsylG.Aufenthaltsberechtigung.titel55
+      (Grundlagen.Wertung.Wertung.ofBool (decide (folge .unzulaessigVorUebergehend = .titelNachAsylG55Pruefen))) m = .keinTitel := by
   cases m <;> decide
 
 /-! ## Abs 5 und 6: Schutz nach langer Niederlassung -/
@@ -275,12 +310,14 @@ theorem sperre_beispiele :
   decide
 
 /-- Anschluss an Art 8 EMRK (Anwendung): Ist die Rückkehrentscheidung nach dem Schema des Art 8 EMRK verhältnismäßig, ist sie nach § 9 Abs 1 „dringend geboten“ (zulässig); ist sie unverhältnismäßig, ist sie unzulässig, dauerhaft nur mit
-    dauerhaften Umständen. -/
+    dauerhaften Umständen. Ist die Abwägung (Verhältnismäßigkeit) oder der Schutzbereich nicht entschieden, gibt es keinen Ausspruch (`none`). -/
 theorem emrk_anschluss :
-    ausspruch (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr true true) false) = .zulaessig ∧
-    ausspruch (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr true false) false) = .unzulaessigVorUebergehend ∧
-    ausspruch (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr true false) true) = .unzulaessigAufDauer ∧
-    ausspruch (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr false false) false) = .keinEingriff := by
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .ja .ja) false).map ausspruch = some .zulaessig ∧
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .ja .nein) false).map ausspruch = some .unzulaessigVorUebergehend ∧
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .ja .nein) true).map ausspruch = some .unzulaessigAufDauer ∧
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .nein .nein) false).map ausspruch = some .keinEingriff ∧
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .ja .offen) false).map ausspruch = none ∧
+    (abwaegungAusEMRK (AsylG.Aufenthaltsberechtigung.rueckkehr .offen .nein) false).map ausspruch = none := by
   decide
 
 end AustrianLawLean.BFAVG.Privatleben

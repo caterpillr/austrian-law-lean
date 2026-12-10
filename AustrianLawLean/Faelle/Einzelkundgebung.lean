@@ -64,7 +64,9 @@ Vorfrage ist der Versammlungsbegriff (`VersG.Begriff`).
   gesetzliche Grundlage, weil keine Bewilligungspflicht besteht: Das Modell liefert `verletzt` mit
   dem Mangel `keineGesetzlicheGrundlage`, noch vor der Abwägung. Auf der Fahrbahn gibt es die Grundlage,
   und es entscheidet allein die Verhältnismäßigkeit im Einzelfall (VwGH 2013/02/0249; VfGH B970/87
-  hatte keine Bedenken gegen die Regelung als solche). Art 13 StGG gilt für „Jedermann“ und kommt im Modell
+  hatte keine Bedenken gegen die Regelung als solche): bejaht gerechtfertigt, verneint verletzt, **nicht entschieden** (`Wertung.offen`)
+  offen. Das Modell nimmt dabei an, dass der Schutzbereich eröffnet ist und die Bestrafung tatsächlich der Sicherheit des Verkehrs dient;
+  beides steht im Docstring von `sachverhaltBestrafung`. Art 13 StGG gilt für „Jedermann“ und kommt im Modell
   zum selben Ergebnis.
 
 ## Verwendete Normen
@@ -102,7 +104,7 @@ Geschäftszahlen in den drei Modulen).
   Strafgesetze. „Nicht anzeigepflichtig“ heißt nicht „durch nichts einschränkbar“.
 * Die Wertung, ob die Zusammenkunft ein gemeinsames Wirken ist (Eingabe `Wirken`, Fall der Wertung des
   Einzelfalles) und wo die Beeinträchtigung des Verkehrs „ganz geringfügig“ ist (Parameter `geringfuegig`).
-* Die Abwägung nach Art 10 EMRK selbst (Parameter `verhaeltnismaessig`), Spontanversammlungen (im Modell
+* Die Abwägung nach Art 10 EMRK selbst (die Wertung `verhaeltnismaessig` ist eine Eingabe von `sachverhaltBestrafung`), Spontanversammlungen (im Modell
   offen, `VersG.Anzeige`) und die Rechtsmittel.
 * Die Frage, ob bei Versammlungen auch die Anzeige nach § 86 StVO (drei Tage) fehlt: Sie wird in
   `StVO.Verkehrsfremd` behandelt, hier nicht weiter verfolgt.
@@ -246,34 +248,41 @@ theorem variante_e_infostand :
 /-- Eingriffsprüfung nach Art 10 EMRK für eine Bestrafung nach § 99 Abs 3 lit d StVO: Die gesetzliche
     Grundlage besteht nur, wenn die Tätigkeit nach der Rechtsprechung bewilligungspflichtig ist. Als Ziel
     nennt die Behörde die Sicherheit des Verkehrs (öffentliche Sicherheit). `abwaegung`: die Bestrafung ist
-    verhältnismäßig (Parameter). -/
-def sachverhaltBestrafung (s : Szenario) (w : Wertung) (abwaegung : Bool) : Sachverhalt Ziel :=
-  { schutzbereich := true, eingriff := true,
-    gesetzlicheGrundlage := bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit,
-    ziel := some .oeffentlicheSicherheit, verhaeltnismaessig := abwaegung }
+    verhältnismäßig (Wertung; `offen` heißt nicht entschieden). **Angenommene Wertungen (Sachverhalt des Falls):** Die
+    politische Meinungsäußerung fällt in den Schutzbereich des Art 10 Abs 1 EMRK, und die Bestrafung dient tatsächlich der
+    Sicherheit des Verkehrs (`zielVerfolgt`); der Fall fragt nach der gesetzlichen Grundlage und der Abwägung. -/
+def sachverhaltBestrafung (s : Szenario) (w : VersG.Begriff.Wertung) (abwaegung : Grundlagen.Wertung.Wertung) :
+    Sachverhalt Ziel :=
+  { schutzbereich := .ja, eingriff := true,
+    gesetzlicheGrundlage :=
+      Grundlagen.Wertung.Wertung.ofBool (bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit),
+    ziel := some .oeffentlicheSicherheit, zielVerfolgt := .ja, verhaeltnismaessig := abwaegung }
 
-/-- Dasselbe für Art 13 StGG. -/
-def sachverhaltBestrafungStGG (s : Szenario) (w : Wertung) (abwaegung : Bool) :
-    Sachverhalt Interesse :=
-  { schutzbereich := true, eingriff := true,
-    gesetzlicheGrundlage := bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit,
-    ziel := some .oeffentlich, verhaeltnismaessig := abwaegung }
+/-- Dasselbe für Art 13 StGG (mit den entsprechenden Annahmen; das öffentliche Interesse liegt vor). -/
+def sachverhaltBestrafungStGG (s : Szenario) (w : VersG.Begriff.Wertung)
+    (abwaegung : Grundlagen.Wertung.Wertung) : Sachverhalt Interesse :=
+  { schutzbereich := .ja, eingriff := true,
+    gesetzlicheGrundlage :=
+      Grundlagen.Wertung.Wertung.ofBool (bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit),
+    ziel := some .oeffentlich, zielVerfolgt := .ja, verhaeltnismaessig := abwaegung }
 
 /-- Die Bestrafung der Flugblätter auf dem Gehsteig verletzt Art 10 EMRK schon mangels gesetzlicher
-    Grundlage, gleich wie die Abwägung ausfiele. -/
-theorem bestrafung_gehsteig_art10 (abwaegung : Bool) :
+    Grundlage, gleich wie die Abwägung ausfiele (`ja`, `nein` oder noch offen). -/
+theorem bestrafung_gehsteig_art10 (abwaegung : Grundlagen.Wertung.Wertung) :
     pruefe art10 (sachverhaltBestrafung varianteDGehsteig {} abwaegung)
       = .verletzt .keineGesetzlicheGrundlage := by
   cases abwaegung <;> decide
 
-/-- Auf der Fahrbahn gibt es die Grundlage; es entscheidet allein die Verhältnismäßigkeit. -/
+/-- Auf der Fahrbahn gibt es die Grundlage; es entscheidet allein die Verhältnismäßigkeit: `ja` rechtfertigt, `nein` verletzt, ist
+    sie nicht entschieden, ist das Ergebnis offen. -/
 theorem bestrafung_fahrbahn_haengt_an_abwaegung :
-    pruefe art10 (sachverhaltBestrafung varianteDFahrbahn {} true) = .gerechtfertigt ∧
-    pruefe art10 (sachverhaltBestrafung varianteDFahrbahn {} false) = .verletzt .unverhaeltnismaessig := by
+    pruefe art10 (sachverhaltBestrafung varianteDFahrbahn {} .ja) = .gerechtfertigt ∧
+    pruefe art10 (sachverhaltBestrafung varianteDFahrbahn {} .nein) = .verletzt .unverhaeltnismaessig ∧
+    pruefe art10 (sachverhaltBestrafung varianteDFahrbahn {} .offen) = .offen .verhaeltnismaessigkeit := by
   decide
 
 /-- Art 13 StGG gilt für „Jedermann“ und kommt im Modell auf dem Gehsteig zum selben Ergebnis. -/
-theorem bestrafung_gehsteig_art13 (staatsbuerger : Bool) (abwaegung : Bool) :
+theorem bestrafung_gehsteig_art13 (staatsbuerger : Bool) (abwaegung : Grundlagen.Wertung.Wertung) :
     art13 staatsbuerger (sachverhaltBestrafungStGG varianteDGehsteig {} abwaegung)
       = .verletzt .keineGesetzlicheGrundlage := by
   cases staatsbuerger <;> cases abwaegung <;> decide

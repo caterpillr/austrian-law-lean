@@ -80,7 +80,8 @@ open Faelle.Versammlung in
     gefährdet: Eine bloße Störung nennt § 6 Abs 1 Versammlungsgesetz nicht, es braucht einen
     strafgesetzwidrigen Zweck oder eine solche Gefährdung. Ohne diese Grundlage ist die Untersagung
     nach Art 11 EMRK verletzt. Ob eine erhebliche Verkehrsbehinderung schon das öffentliche Wohl
-    gefährdet, ist ein unbestimmter Rechtsbegriff und im Modell ein Parameter (hier: nein). -/
+    gefährdet, ist ein unbestimmter Rechtsbegriff und im Modell eine Wertung (hier angenommen: nein; bliebe sie offen, bliebe auch
+    das Ergebnis offen, solange die Untersagung nicht schon unverhältnismäßig ist). -/
 theorem frage_versammlung_stoerung :
     pruefeArt11 hauptfall = .verletzt .keineGesetzlicheGrundlage := by
   decide
@@ -93,7 +94,7 @@ open Faelle.Versammlung in
 theorem frage_versammlung_drittstaat :
     pruefeArt12 false varianteB = .nichtBetroffen ∧
     pruefeArt11 varianteB = .gerechtfertigt ∧
-    pruefeArt11 { varianteB with verhaeltnismaessig := false } = .verletzt .unverhaeltnismaessig := by
+    pruefeArt11 { varianteB with verhaeltnismaessig := .nein } = .verletzt .unverhaeltnismaessig := by
   decide
 
 end AustrianLawLean.Fragen.Grundrechte
