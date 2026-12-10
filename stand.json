@@ -17838,6 +17838,7 @@
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean",
         "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
       ]
     },
@@ -17848,7 +17849,8 @@
       "nummer": "12",
       "dokumentnummer": "NOR40272739",
       "dateien": [
-        "AustrianLawLean/BStMG/Vignette.lean"
+        "AustrianLawLean/BStMG/Vignette.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
       ]
     },
     {
@@ -44095,6 +44097,50 @@
       "dateien": [
         "AustrianLawLean/EisbG/Verhalten.lean"
       ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12017696",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12017697",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12029542",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ],
+      "notiz": "Abs 1 zitiert; Abs 2 (Rückwirkungsverbot) nicht modelliert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12016938",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -47973,6 +48019,8 @@
       "norm": "ABGB §7",
       "gericht": "Justiz",
       "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean",
         "AustrianLawLean/Grundlagen/Stufenbau.lean"
       ]
     },
@@ -52790,6 +52838,59 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/EisbG/Strafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/StGB/Analogieverbot.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/BStMG/VignetteAuslegung.lean"
       ]
     }
   ],
