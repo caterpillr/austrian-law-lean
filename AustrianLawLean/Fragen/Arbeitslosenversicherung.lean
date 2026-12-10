@@ -1,0 +1,67 @@
+import AustrianLawLean.AMPFG.Arbeitslosenversicherung
+
+/-!
+# Fragen: Arbeitslosenversicherung bei geringem Einkommen
+
+Beispielfragen an `AMPFG.Arbeitslosenversicherung` (Staffel nach § 2a AMPFG bis 2026, Übergang nach § 11 Abs 6 AMPFG ab
+2027). Die Antworten gelten im Modell (siehe Dateikopf des Moduls: die Grenzen eines Jahres sind Parameter, betrachtet wird nur
+der Arbeitslosenversicherungsbeitrag, nicht Kranken- und Pensionsversicherung oder Lohnsteuer). Stand 10. 12. 2026. Keine
+Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Arbeitslosenversicherung
+
+/-! ## Arbeitslosenversicherung bei geringem Einkommen -/
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Meine monatliche Beitragsgrundlage liegt 2026 genau auf der ersten Grenze der Staffel nach § 2a AMPFG. Bleibt mir
+    nach dem Arbeitslosenversicherungsbeitrag mehr, wenn die Beitragsgrundlage um einen Cent steigt?
+    **Antwort:** Nein, weniger: Auf der Grenze zahle ich 0 Prozent, einen Cent darüber 1 Prozent der ganzen Beitragsgrundlage.
+    Das gilt für alle (streng geordneten) Grenzen ab 5 Euro, also auch für die aufgewerteten Beträge des Jahres, die das Modell
+    nicht kennt; bei den Grundbeträgen des Gesetzes (1 648 Euro) kostet der Cent 16,48 Euro. -/
+theorem frage_ein_cent_mehr (g : Grenzen) (h0 : 5 ≤ g.g1) (h1 : g.g1 < g.g2) (h2 : g.g2 < g.g3) :
+    nachAlv g .bestehend 2026 (100 * g.g1 + 1) < nachAlv g .bestehend 2026 (100 * g.g1) ∧
+    beitragDn grundbetraege .bestehend 2026 164801 - beitragDn grundbetraege .bestehend 2026 164800 = 1648 :=
+  ⟨sprung_weniger_uebrig g .bestehend 2026 h0 h1 h2 .eins (by decide) (sprung_2026 _).1, by decide⟩
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Kann ich wegen der Staffel bei höherer Beitragsgrundlage einen niedrigeren Arbeitslosenversicherungsbeitrag zahlen?
+    **Antwort:** Nein: Für alle Grenzen, jedes Jahr und beide Lagen des Dienstverhältnisses steigt der Beitrag mit der
+    Beitragsgrundlage (schwach). Sinken kann nur, was nach dem Beitrag übrig bleibt. -/
+theorem frage_mehr_verdienen_weniger_beitrag (g : Grenzen) (dv : Dv) (jahr b b' : Nat) (h : b ≤ b') :
+    beitragDn g dv jahr b ≤ beitragDn g dv jahr b' :=
+  beitragDn_monoton g dv jahr h
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Ich habe seit 2020 eine Teilzeitstelle mit einer Beitragsgrundlage in der ersten Stufe der Staffel. Zahle ich 2029
+    noch weniger als den normalen Anteil von 2,95 Prozent?
+    **Antwort:** Ja, 1,5 Prozent (§ 11 Abs 6 Z 1 AMPFG für am 31. Dezember 2026 aufrechte Dienstverhältnisse). 2031 sind es
+    2,5 Prozent, ab 2032 nennt das Gesetz keinen Satz mehr, dann gilt nach der Lesart des Modells der normale Anteil. Vorausgesetzt
+    ist, dass meine Beitragsgrundlage in dem Jahr unter der aufgewerteten ersten Grenze bleibt. -/
+theorem frage_teilzeit_2029 :
+    anteilDnJahr .bestehend 2029 .eins = 150 ∧ anteilDnJahr .bestehend 2031 .eins = 250 ∧
+    anteilDnJahr .bestehend 2032 .eins = 295 := by
+  decide
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Ich beginne im März 2027 eine neue Stelle mit 1 600 Euro Beitragsgrundlage im Monat, die in der ersten Stufe liegt.
+    Zahle ich so wenig wie eine Kollegin mit gleicher Beitragsgrundlage, deren Dienstverhältnis schon am 31. Dezember 2026 bestand?
+    **Antwort:** Nein: Für neue Dienstverhältnisse beträgt der Satz 2027 in der ersten Stufe 1,0 Prozent, für bestehende 0,5 Prozent
+    (§ 11 Abs 6 AMPFG); ich zahle 16 Euro im Monat, sie 8 Euro. -/
+theorem frage_neue_stelle_2027 :
+    beitrag 160000 (anteilDnJahr .neu 2027 .eins) = 1600 ∧ beitrag 160000 (anteilDnJahr .bestehend 2027 .eins) = 800 := by
+  decide
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Ich bin selbständig und freiwillig arbeitslosenversichert. 2026 hat mir die Staffel den Beitrag gemindert. Gilt
+    das 2027 noch?
+    **Antwort:** Nein, nach der Lesart des Modells: § 11 Abs 6 AMPFG lässt § 2a nur in Abs 1 bis 4 und 7 und nur für
+    Dienstverhältnisse weiter gelten, nicht die Regel für Selbständige in Abs 5. Ab 2027 zahle ich 5,9 Prozent der
+    Beitragsgrundlage, bei 1 600 Euro also 94,40 Euro statt 47,20 Euro (Grundbeträge als Grenzen). Eine Entscheidung dazu fand
+    die Abfrage im RIS nicht. -/
+theorem frage_selbstaendig_2027 (g : Grenzen) (b : Nat) :
+    beitragSelbstJahr g 2027 b = beitrag b (satz .uebrige) ∧
+    beitragSelbstJahr grundbetraege 2026 160000 = 4720 ∧ beitragSelbstJahr grundbetraege 2027 160000 = 9440 :=
+  ⟨(selbstaendig_ab_2027_voll g 2027 b (Nat.le_refl _)).1, by decide, by decide⟩
+
+end AustrianLawLean.Fragen.Arbeitslosenversicherung
