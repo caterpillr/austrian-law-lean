@@ -42528,7 +42528,8 @@
       "nummer": "86",
       "dokumentnummer": "NOR40163942",
       "dateien": [
-        "AustrianLawLean/LMSVG/Gerichtlich.lean"
+        "AustrianLawLean/LMSVG/Gerichtlich.lean",
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
       ]
     },
     {
@@ -44684,6 +44685,30 @@
       ],
       "notiz": "Abs 1: Feiertage nach dem Feiertagsruhegesetz 1957, kein sonstiger Landesfeiertag; Issue #180",
       "ausser_kraft": "2021-06-30"
+    },
+    {
+      "kurz": "LMG 1975",
+      "gesetzesnummer": "10010375",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40043080",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "notiz": "Lebensmittelgesetz 1975, aufgehoben durch BGBl. I Nr. 13/2006 (LMSVG), außer Kraft mit 20. 1. 2006; nur zur Normgeschichte von § 92 und § 90 Abs 8 LMSVG zitiert (Issue #243), im RIS nur mit --datum 2005-12-31 abrufbar",
+      "ausser_kraft": "2006-01-20"
+    },
+    {
+      "kurz": "LMG 1975",
+      "gesetzesnummer": "10010375",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40016910",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
+      ],
+      "notiz": "Lebensmittelgesetz 1975, aufgehoben durch BGBl. I Nr. 13/2006 (LMSVG), außer Kraft mit 20. 1. 2006; nur zur Normgeschichte von § 92 und § 90 Abs 8 LMSVG zitiert (Issue #243), im RIS nur mit --datum 2005-12-31 abrufbar",
+      "ausser_kraft": "2006-01-20"
     }
   ],
   "judikatur": [
@@ -52529,6 +52554,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/LMSVG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VStG §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/LMSVG/Verfolgung.lean"
       ]
     },
     {
