@@ -148,7 +148,10 @@ W203 2309164-1 nicht) dem Zweck der Heimbeihilfe und § 12 Abs 9 Z 4 („wenn di
 diesen Übereinkommen ergibt“ gilt im Modell auch für EWR- und EU-Staatsbürger (eine `Wertung`); der Satzbau lässt
 auch zu, ihn nur auf Drittstaatsangehörige zu beziehen. § 24a nennt als durch § 1a Z 2 umgesetzt auch die
 Richtlinie 2004/38/EG über das Recht der Unionsbürger, sich im Hoheitsgebiet der Mitgliedstaaten frei zu bewegen und
-aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden).
+aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden). (5) Der
+Besuch „als ordentlicher Schüler“ (oder nach § 1b Abs 4 gleichgestellt) ist für jede Schulart verlangt, auch für die
+Schule für medizinische Assistenzberufe, bei der § 9 Abs 1 die Worte nach dem Satzbau nicht ausdrücklich wiederholt;
+§ 11 Abs 1 sagt für „eine in § 9 Abs. 1 genannte Schule“ „als ordentlicher Schüler“ (`grund_feststehender_mangel`).
 
 ## Nicht modelliert
 
@@ -535,7 +538,8 @@ theorem sonst_mit_elternteil :
     grund { hakSchuelerin 10 with stellung := .sonst, elternteilFuenfJahre := true } = ⟨.ja, .ja, .ja⟩ ∧
     grund { hakSchuelerin 10 with stellung := .sonst } = ⟨.nein, .nein, .nein⟩ := by decide
 
-/-- **Satz:** § 9 Abs 1 nennt für die Schule für medizinische Assistenzberufe (Ausbildung in der medizinischen
+/-- **Satz (ausgewiesen, entfaltet die Definitionen):** § 9 Abs 1 nennt für die Schule für medizinische
+    Assistenzberufe (Ausbildung in der medizinischen
     Fachassistenz) keine Schulstufe: Für jede Schulstufe berechtigt sie dem Grunde nach zur Schul- und zur
     Heimbeihilfe. -/
 theorem fachassistenz_jede_stufe (n : Nat) :
@@ -547,11 +551,12 @@ theorem fachassistenz_jede_stufe (n : Nat) :
 theorem aufgabe_kuerzer_als_ein_jahr :
     einkuenfteZaehlen ⟨true, .ja, false⟩ ⟨false, .nein, false⟩ = (.ja, .ja) := by decide
 
-/-- Die Höchstgrenze „insgesamt fünf Jahre“ (§ 2 Z 2) in halben Monaten, beidseitig: Zehn Jahre Selbsterhalt oder
-    neun Jahre und ein Monat Pflege erreichen den Deckel von 120 halben Monaten; acht Jahre und 23 Monate Pflege
-    bleiben mit 119 halben Monaten darunter. Weil das Alter in ganzen Monaten verglichen wird, gibt
-    `altersgrenzeEingehalten` mit 119 und 120 halben Monaten dasselbe Ergebnis (Beginn spätestens mit 39 Jahren und
-    11 Monaten); der Deckel selbst ist deshalb nur hier beobachtbar. -/
+/-- Die Höchstgrenze „insgesamt fünf Jahre“ (§ 2 Z 2) in halben Monaten, beidseitig: Zehn Jahre Selbsterhalt, oder
+    neun Jahre Selbsterhalt und ein Monat Pflege, erreichen den Deckel von 120 halben Monaten; acht Jahre
+    Selbsterhalt und 23 Monate Pflege bleiben mit 119 halben Monaten darunter. Weil das Alter in ganzen Monaten
+    verglichen wird, gibt `altersgrenzeEingehalten` mit 119 und 120 halben Monaten dasselbe Ergebnis (Beginn
+    spätestens mit 39 Jahren und 11 Monaten); der Unterschied zwischen 119 und 120 ist deshalb nur hier beobachtbar
+    (ein Deckel von 121 fiele schon bei `altersgrenze_hoechstens_vierzig` auf). -/
 theorem erhoehung_deckel :
     erhoehungHalbmonate ⟨0, true, 10, 0⟩ = 120 ∧ erhoehungHalbmonate ⟨0, true, 9, 1⟩ = 120 ∧
     erhoehungHalbmonate ⟨0, true, 8, 23⟩ = 119 ∧

@@ -212,14 +212,18 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 * **Die Verordnung 2026 ist aus der Verordnung 2025 richtig gerechnet (`verordnung2026_aus_2025`,
   `verordnung2026_rundet_kaufmaennisch`):** Alle 22 Beträge, die das Modell führt, sind die Beträge 2025 mal dem
   Anpassungsfaktor 2026 von 1,027, auf Euro gerundet, so wie es § 12 Abs 4 anordnet (Ausgangsbetrag: die Beträge des
-  vorangegangenen Schuljahres, Satz 3). Gerundet ist kaufmännisch: Abgeschnitten wäre der Grundbetrag der
-  Schulbeihilfe 1 894 statt 1 895 Euro, aufgerundet die Erhöhung nach Abs 3 2 177 statt 2 176 Euro. Geprüft an
+  vorangegangenen Schuljahres, Satz 3). Gerundet ist auf den nächsten Euro, nicht ab und nicht auf: Abgeschnitten
+  wäre der Grundbetrag der Schulbeihilfe 1 894 statt 1 895 Euro, aufgerundet die Erhöhung nach Abs 3 2 177 statt
+  2 176 Euro. Dass genau 50 Cent aufgerundet werden (kaufmännisch), zeigen die Tabellen nicht, weil kein Produkt auf
+  genau 50 Cent endet (Lesart). Geprüft an
   diesen beiden Tabellen; ebenso die drei Beträge der besonderen Schulbeihilfe (`Besondere.verordnung2026_aus_2025`).
-* **Ein erheblich behindertes Kind bekommt bis zu einem um 8 704 Euro höheren Elterneinkommen Schulbeihilfe
-  (`behindert_nie_weniger`, `behindert_letzter_euro`):** Für jeden Fall gilt: Die Erhöhung nach § 12 Abs 3
-  (2 176 Euro „insgesamt“, bei einer Beihilfe die Hälfte) kommt ungekürzt dazu, nie gibt es weniger. Mit der
-  Schulbeihilfe allein, Eltern zusammen und sonst nichts endet sie im Schuljahr 2026/27 erst nach 37 308,40 statt
-  nach 28 604,40 Euro Bemessungsgrundlage der Eltern. Ebenso gibt ein Erhöhungsgrund nach Abs 2 nie weniger
+* **Für ein erheblich behindertes Kind endet die Schulbeihilfe später (`behindert_nie_weniger`,
+  `behindert_letzter_euro`):** Für jeden Fall gilt: Die Erhöhung nach § 12 Abs 3 (2 176 Euro „insgesamt“, bei einer
+  Beihilfe die Hälfte) kommt vor der Rundung und vor dem Abschneiden bei 0 ungekürzt dazu, nie gibt es weniger
+  (nach der Rundung kann der Zuwachs kleiner sein: bei 30 000 Euro Bemessungsgrundlage der Eltern 914 statt 0 Euro).
+  Mit der Schulbeihilfe allein, Eltern zusammen und sonst nichts endet sie im Schuljahr 2026/27 erst nach
+  37 308,40 statt nach 28 604,40 Euro Bemessungsgrundlage der Eltern, 8 704 Euro später (in der 25-%-Stufe; bei
+  beiden Beihilfen nach `jeVoll` oder mit eigenem Einkommen ist der Abstand ein anderer). Ebenso gibt ein Erhöhungsgrund nach Abs 2 nie weniger
   (`erhoehungsgrund_nie_weniger`).
 * **Absetzbetrag und Freibetrag an ihren Grenzen (`absetzbetrag_grenze`, `freibetrag_gedeckelt`):** Ein Kind
   mit 2 425 Euro eigenem Einkommen behält den vollen Absetzbetrag, jeder Cent darüber mindert ihn; der
@@ -960,7 +964,8 @@ beobachtbar (Mutationstest im Review zu PR #771). -/
 /-- § 12 Abs 4 SchBG: jeden Betrag einer Tabelle mit dem Anpassungsfaktor (in Promille) vervielfachen und auf Euro
     runden (Satz 1); Ausgangsbetrag sind „die für das jeweils vorangegangene Schuljahr festgestellten Beträge“
     (Satz 3). Dass kaufmännisch gerundet wird (`ASVG.BemessungUnfall.aufwerten`), ist eine **Lesart**: Satz 1 sagt
-    nur „auf Euro gerundeten“; `verordnung2026_rundet_kaufmaennisch` zeigt, dass die Verordnung 2026 so rundet. -/
+    nur „auf Euro gerundeten“; `verordnung2026_rundet_kaufmaennisch` zeigt, dass die Verordnung 2026 auf den nächsten
+    Euro rundet, nicht ab und nicht auf (ein Produkt, das auf genau 50 Cent endet, kommt in den Tabellen nicht vor). -/
 def Betraege.aufgewertet (promille : Nat) (b : Betraege) : Betraege where
   grundSchul := ASVG.BemessungUnfall.aufwerten promille b.grundSchul
   grundHeim := ASVG.BemessungUnfall.aufwerten promille b.grundHeim
@@ -994,7 +999,7 @@ def Betraege.aufgewertet (promille : Nat) (b : Betraege) : Betraege where
 theorem verordnung2026_aus_2025 :
     betraege2025.aufgewertet ASVG.BemessungUnfall.anpassungsfaktor2026 = betraege2026 := rfl
 
-/-- Die Verordnung rundet kaufmännisch, nicht ab und nicht auf: Abgeschnitten wäre der Grundbetrag der Schulbeihilfe
+/-- Die Verordnung rundet auf den nächsten Euro, nicht ab und nicht auf: Abgeschnitten wäre der Grundbetrag der Schulbeihilfe
     1 894 statt 1 895 Euro (1 845 · 1,027 = 1 894,815), aufgerundet die Erhöhung nach § 12 Abs 3 2 177 statt
     2 176 Euro (2 119 · 1,027 = 2 176,213). -/
 theorem verordnung2026_rundet_kaufmaennisch :
@@ -1112,9 +1117,11 @@ theorem eltern_und_ehegatte :
     ergebnis betraege2026 { elternFall .schul 1500000 with ehegattenBemessungsgrundlage := 1000000 } =
       .beihilfe 1182 := by decide +kernel
 
-/-- **Satz:** Für jede Tabelle, jede Stellung und jede Art der Einkünfte gilt: Wer keine Einkünfte aus
-    nichtselbständiger Arbeit hat, bekommt keinen Freibetrag nach § 12 Abs 10 (Deckel des letzten Satzes). Daraus
-    folgt, dass die Bedingung `nichtselbst = 0` in `freibetrag` neben dem Deckel nichts ändert. -/
+/-- **Satz (ausgewiesen, entfaltet `freibetrag`):** Für jede Tabelle, jede Stellung und jede Art der Einkünfte
+    gilt: Wer keine Einkünfte aus
+    nichtselbständiger Arbeit hat, bekommt keinen Freibetrag nach § 12 Abs 10 (Deckel des letzten Satzes).
+    Folgerung (nicht Inhalt des Satzes): Die Bedingung `nichtselbst = 0` in `freibetrag` ändert neben dem Deckel
+    nichts, weil `min _ 0 = 0`. -/
 theorem freibetrag_ohne_lohn (b : Betraege) (schueler nurEin ausschl : Bool) :
     freibetrag b schueler 0 nurEin ausschl = 0 := by
   simp [freibetrag]

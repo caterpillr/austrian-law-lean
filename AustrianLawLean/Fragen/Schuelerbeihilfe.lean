@@ -56,7 +56,7 @@ theorem frage_besondere_ams :
 
 open SchBG.Hoehe in
 /-- **Frage:** Unser Sohn (10. Schulstufe, nur Schulbeihilfe, kein eigenes Einkommen) ist ein erheblich behindertes Kind im Sinne des Familienlastenausgleichsgesetzes 1967. Wir leben zusammen, unsere gemeinsame Bemessungsgrundlage beträgt 30 000 Euro. Bekommt er Schulbeihilfe?
-    **Antwort:** Ja, 914 Euro im Schuljahr 2026/27. Ohne die Behinderung bekäme er bei 30 000 Euro nichts. Die Erhöhung nach § 12 Abs 3 SchBG (2 176 Euro „insgesamt“) zählt bei der Schulbeihilfe allein zur Hälfte (§ 12 Abs 1): 1 895 + 1 088 Euro, davon geht die Hälfte der zumutbaren Unterhaltsleistung der Eltern ab (4 137,90 Euro nach § 12 Abs 6), es bleiben 914,05 Euro, gerundet 914 Euro. Die Schulbeihilfe endet für ihn erst bei einer Bemessungsgrundlage über 37 308,40 Euro statt über 28 604,40 Euro. -/
+    **Antwort:** Ja, 914 Euro im Schuljahr 2026/27. Ohne die Behinderung bekäme er bei 30 000 Euro nichts. Die Erhöhung nach § 12 Abs 3 SchBG (2 176 Euro „insgesamt“) zählt bei der Schulbeihilfe allein zur Hälfte (§ 12 Abs 1): 1 895 + 1 088 Euro, davon geht die Hälfte der zumutbaren Unterhaltsleistung der Eltern ab (4 137,90 Euro nach § 12 Abs 6), es bleiben 914,05 Euro, gerundet 914 Euro. Die Schulbeihilfe endet für ihn erst bei einer Bemessungsgrundlage über 37 308,40 Euro statt über 28 604,40 Euro. Annahmen: Der Anspruch dem Grunde nach besteht (§§ 1a, 2, 9), es liegt kein Erhöhungsgrund nach § 12 Abs 2 vor, er ist nicht verheiratet. -/
 theorem frage_behindertes_kind :
     ergebnis betraege2026 { elternFall .schul 3000000 with behindert := true } = .beihilfe 914 ∧
     ergebnis betraege2026 (elternFall .schul 3000000) = .keineBeihilfe ∧
