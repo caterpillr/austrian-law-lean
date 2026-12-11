@@ -1,11 +1,14 @@
 % English edition of the technical paper for the library (counterpart to oesterreichisches-recht-in-lean4.tex).
+% Release tags `bericht-vN.M` build and publish PDFs via .github/workflows/paper.yml; upload to aiXiv takes
+% place only after Harald Schilly's explicit approval (paper/aixiv-publish.sh).
 %
 % All figures about the library (size, commit, date) come from zahlen-en.tex and are counted from the sources
 % at the stated commit by tools/paper_zahlen.py; none are written by hand in the text.
 % New snapshot: `python3 tools/paper_zahlen.py --axiome --issues` on the target commit, then commit zahlen.tex
 % and zahlen-en.tex. CI verifies with `--pruefen` that both files match their commit.
-% The few figures not covered by zahlen-en.tex (case-law tests, rows of the tax overview, tax-module reviews,
-% fundamental-rights map counts) are defined below as \Z... macros with the command that counts them.
+% Axiom check and GitHub issue counts cannot be derived from the Git tree alone and are refreshed only with
+% those options. Review finding counts (\ZahlFunde...) are counted roughly from class headings in review files.
+% The few figures not covered by zahlen-en.tex are shared across both editions in paper/zahlen-hand.tex.
 \documentclass[a4paper,11pt,oneside,titlepage=false,abstract=true,parskip=half-,
   headings=small,numbers=noenddot]{scrartcl}
 \usepackage[T1]{fontenc}
@@ -82,20 +85,7 @@
 \renewcommand{\lstlistingname}{Listing}
 
 \input{zahlen-en}
-% Figures without a macro in zahlen-en.tex, recounted on 11 December 2026 (commit 01b55a1):
-%   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
-%   ZSteuernZeilen:       length of list in site/steuern.json
-%   ZSteuernModell:       rows with non-empty "module"; ZSteuernAbgeschafft: group "Abgeschaffte Abgaben"
-%   ZReviewsRing:         reviews/2026-12-07-ap114.md through -ap129b.md (tax and levy modules)
-%   ZGrundrechte*:        site/grundrechte.json (total entries, modelled, templates)
-\newcommand{\ZPraxisfaelle}{33}
-\newcommand{\ZSteuernZeilen}{273}
-\newcommand{\ZSteuernModell}{259}
-\newcommand{\ZSteuernAbgeschafft}{10}
-\newcommand{\ZReviewsRing}{18}
-\newcommand{\ZGrundrechteGesamt}{104}
-\newcommand{\ZGrundrechteModelliert}{87}
-\newcommand{\ZGrundrechteSchablonen}{8}
+\input{zahlen-hand}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\datei}[1]{\texttt{\small #1}}
 
@@ -117,7 +107,7 @@
   statutory version recorded by its official document number in the Austrian Federal Legal Information System
   (\emph{Rechtsinformationssystem des Bundes}, RIS). The library provides definitions, deadlines, monetary amounts,
   and statutory versions on which higher-level applications can build. We describe its modelling rules together with
-  a static core-logic gate, a methodological layer for statutory interpretation, gap-filling, and legal balancing
+  a static check enforcing the core-logic rules, a methodological layer for statutory interpretation, gap-filling, and legal balancing
   grounded in statutory text and supreme-court headnotes (\emph{Rechtssätze}), a template architecture for
   fundamental rights and legal obligations with Graphviz export, the review and verification process for citations,
   case law, and models, and two applications: a residential lease checker that produces a human-readable audit
@@ -183,7 +173,7 @@ code.\footnote{\emph{Merigoux/Chataing/Protzenko}, Catala: A Programming Languag
 Proceedings of the ACM on Programming Languages~5 (ICFP 2021) Article~77 (29 pages).} Our work differs in three
 respects: it uses a general-purpose proof assistant to prove theorems \emph{about} the rules rather than only
 evaluating individual cases; it explicitly incorporates supreme-court case law, including points where case law
-diverges from statutory wording; and it binds every modelled norm to its dated version in the RIS. In AI and Law
+diverges from statutory wording; and it binds the modelled norms to their versions in the RIS. In AI and Law
 research, statutory interpretation has been modelled using argumentation schemes;\footnote{\emph{Sartor/Walton/Macagno/Rotolo}, Argumentation Schemes for
 Statutory Interpretation: A Logical Analysis, in: Legal Knowledge and Information Systems (JURIX 2014) 11--20.} the
 methodological layer of this library (Section~\ref{sec:auslegung}) is a lightweight form grounded directly in
@@ -196,12 +186,12 @@ Another domain-specific language is \emph{L4 (Legalese)}, designed for contracts
 we read the reference pages (fetched as summaries) and the tutorial \emph{Proving assertions}
 (\url{https://legalese.com/l4/tutorials/getting-started/proving-assertions}), not the source code.}
 According to that tutorial, \code{l4 prove} passes assertions (\code{\#ASSERT}) to an SMT solver (z3, falling back
-to cvc5 on timeout) and verifies them for all inputs within a decidable fragment (Booleans, exact numbers, records,
-and algebraic data types); dates, lists, strings, recursion, and the obligations layer itself are not supported by
+to cvc5 on timeout) and verifies them for all inputs within a supported fragment (Booleans, exact numbers, records,
+and sum types); dates, lists, strings, recursion, and the obligations layer itself are not supported by
 the solver (\enquote{undecided, out of fragment}), and value judgments or discretion are not addressed on the pages
 we read. Our library instead writes directly in Lean~4: verification rests on a small kernel rather than an SMT
 solver, extends beyond that fragment (dates and deadlines, lists, recursion, induction), and uses three-valued
-judgments (\code{Wertung}). Inspired by L4, however, we built our own obligation template with diagram export
+value judgments (\code{Wertung}). Inspired by L4, however, we built our own obligation template with diagram export
 directly in Lean (Section~\ref{sec:pflichten}).
 
 In early December 2026, concurrently with this library, three projects appeared that encode the law of an entire
@@ -212,8 +202,8 @@ Italy.\footnote{\url{https://github.com/dg996/dvns-law}; \url{https://dovevannoi
 They ingest official statutory texts, representing each provision as a Lean value, and prove via \code{decide}
 which cross-references dangle or point to repealed provisions. They add mechanical checks, such as numbering
 consistency, and in the US project errors found and recorded during reading, including logical errors, though not
-formally proved. Canada measures the precision of its checks on stratified random samples and publishes all
-judgments; Italy openly states that its extrapolation rests on two readings by the same AI agent, limiting
+formally proved. Canada measures the precision of its checks on stratified random samples and publishes every verdict of the sample
+review; Italy openly states that its extrapolation rests on two readings by the same AI agent, limiting
 independence. These projects examine the law primarily from the outside, broad and shallow: its structure and
 cross-references. Only Canada computes with substantive content, in a pilot for a social benefit (Canada Workers
 Benefit) with formulas, worked cases, and a measured encoding error rate. By contrast, our library examines the law
@@ -223,7 +213,7 @@ is discussed in Sections~\ref{sec:grenzen} and~\ref{sec:ausblick}; a more detail
 project website.\footnote{\url{https://dev.harald.schil.ly/austrian-law-lean/verwandte.html}.}
 Another Lean~4 project formalizes the Constitution of India together with all its amendments, including rules and
 draft bills.\footnote{\url{https://github.com/Kuberwastaken/leanvidhan}.}
-In the German-speaking area and EU law, several projects follow a similar pattern: \code{eu-law-lean} for EU law
+For German-speaking countries and for EU law, several projects follow a similar pattern: \code{eu-law-lean} for EU law
 (checking citations against official texts from CELLAR; one contributor also participates in this
 library),\footnote{\url{https://github.com/pzauner/eu-law-lean}.} and \code{lean4germanlaw} and \code{gesetz-lean}
 for Germany.\footnote{\url{https://github.com/lukaskawerau/lean4germanlaw}; \url{https://github.com/KarstenKreh/gesetz-lean}.}
@@ -284,7 +274,7 @@ a human or a language model wrote it does not matter. Three properties of this a
     this is the reason to use a proof assistant rather than an ordinary programming language.
   \item[Assumptions are part of the theorem.] A theorem of the form \enquote{if $H$, then $R$} does not assert that
     $H$ holds. \code{stichtag\_befristung}, for instance, assumes that a flat falls under MRG protection, that the
-    landlord is a business (\emph{Unternehmerin}), and that the fixed term lasts 36 to 59~months; it says nothing
+    landlord is a trader (\emph{Unternehmer} within the meaning of the KSchG), and that the fixed term lasts 36 to 59~months; it says nothing
     about other contracts. Value judgments enter in the same way: as parameters for which the theorem holds at
     \emph{every} value, or as an explicit hypothesis. A theorem therefore never decides a value judgment; it shows
     what depends on it.
@@ -323,7 +313,7 @@ places.
     (\code{ersetze\_monoton}: replacing a defective clause introduces no new defect) are statements about this
     order. \enquote{An amount never decreases after an amendment} is also a monotonicity claim.
   \item[Information and balancing.] An open value judgment carries less information than a decided one; this
-    information order is a partial order, and the connectives on judgments are monotone in it. In legal balancing,
+    information order is a partial order, and the connectives on value judgments are monotone in it. In legal balancing,
     a partial order ranks cases by how strongly they support an outcome; this underpins \emph{a fortiori} reasoning
     from a decided precedent to a stronger case (Section~\ref{sec:wertung}).
 \end{description}
@@ -350,9 +340,9 @@ a contract drafter or legislator has.
     therefore requires non-vacuity examples satisfying the hypotheses of every main theorem.
   \item[\enquote{Law is indeterminate; value judgments, discretion, and interpretation cannot be computed.}] That is
     correct, and the library does not attempt to compute them. Indeterminate legal concepts are parameters, open
-    interpretive questions are explicit readings (\emph{Lesarten}), and a theorem shows where they diverge
-    (Section~\ref{sec:lesarten}). Formalization does not replace judgment; it pinpoints where judgment decides the
-    outcome. An open judgment stays open, and where case law describes a balancing test, the model infers only from
+    interpretive questions are \emph{Lesarten}, and a theorem shows where they diverge
+    (Section~\ref{sec:lesarten}). Formalization does not replace value judgment; it pinpoints where value judgment decides the
+    outcome. An open value judgment stays open, and where case law describes a balancing test, the model infers only from
     decided cases to stronger ones (Section~\ref{sec:wertung}). Gaps remain gaps: \enquote{not regulated} never
     becomes \enquote{permitted} (Section~\ref{sec:aufbau})---the difference between \enquote{nothing forbids it} and
     \enquote{a norm permits it}.
@@ -362,7 +352,7 @@ a contract drafter or legislator has.
     RIS \emph{Rechtssätze} (Section~\ref{sec:auslegung}). They do not dissolve every conflict. The Austrian Supreme
     Court of Justice (\emph{Oberster Gerichtshof}, OGH) itself states that no general exhaustive ranking of
     interpretive methods can be established; where wording and purpose diverge, the outcome depends on their
-    weighting, and the model makes that weighting explicit. A conflict resolved by a documented rule is resolved by
+    weighting, and the model makes that weighting explicit. A conflict resolved by a documented rule can be resolved by
     the model; one resolved only by weighting remains visible.
   \item[\enquote{Gödel showed that logic cannot do this.}] The first incompleteness theorem states that in any
     consistent system with mechanically checkable axioms containing enough arithmetic, there are true arithmetic
@@ -383,7 +373,8 @@ a contract drafter or legislator has.
     not generate correctness. Logic distinguishes the validity of an inference from the truth of its premises; the
     latter is governed by source discipline, case-law tests, and reviews (Section~\ref{sec:quellen}). Formalization
     does not prevent modelling errors, but it makes them findable: every assumption is written out, every number
-    carries a citation, and a false assumption produces a provable mismatch against a decided judgment.
+    carries a citation, and a false assumption, once tested against a decided case, shows up as a demonstrable
+    mismatch against the ruling.
 \end{description}
 
 \subsection{What \enquote{Working} Means}
@@ -441,10 +432,10 @@ Measured against every section of Austrian law, this is small. Measured against 
 persons (family and inheritance, employment and social security, housing, consumer purchases and debt, business and
 taxes, criminal and administrative law, citizen and state), a broad foundation is in place: each area has worked
 cases and answered questions, augmented since 11~December 2026 by the fundamental-rights group with its own map
-(Section~\ref{sec:grundrechte}) as well as additional everyday statutes from Rings~15 and~16 (including equal
-treatment under the GlBG, driver licensing under FSG and FSG-GV, timesharing under TNG~2011, property-developer
-contracts under BTVG, school grants under SchBG, and presidential elections under BPräsWG, partly through external
-contributions on GitHub). Completeness across the legal system is not claimed. One partial exception as a goal is
+(Section~\ref{sec:grundrechte}) as well as additional everyday statutes from Ring~16 (equal treatment under the
+GlBG, driver licensing under FSG and FSG-GV) and from external contributions on GitHub (including timesharing under
+TNG~2011, property-developer contracts under BTVG, school grants under SchBG, and presidential elections under
+BPräsWG). Completeness across the legal system is not claimed. One exception, as a goal, is
 tax and levy law: every currently active levy in the overview in Section~\ref{sec:steuern} has a module or an
 explicit reason why not, even though the overview itself is not exhaustive.
 
@@ -486,7 +477,7 @@ on the standard axioms. In addition, rules specific to law apply:
     facts and value judgments. Since 11~December 2026, three binding rules apply: (1)~input structures in new
     modules must not carry silent fact defaults (\code{Bool := true/false}); facts are mandatory fields and value
     judgments default exclusively to \code{.offen}. (2)~Established statutory exclusions and defects are evaluated
-    \emph{before} open judgments (\enquote{established beats open}); questions of fact and questions of law remain
+    \emph{before} open value judgments (\enquote{established beats open}); questions of fact and questions of law remain
     separated. (3)~A \code{Wertung} must not be silently projected to \code{Bool} via \code{== .ja} or similar where
     \code{.offen} requires a different outcome from \code{.nein} (exceptions are explicitly named
     \code{\dots Festgestellt}, \code{\dots Feststehend}, or \code{\dots Entschieden}). The static gate
@@ -568,7 +559,7 @@ EU law is not connected to the Austrian hierarchy in this model: there is no ran
 and the Federal Constitution. EU law has primacy of application (\emph{Anwendungsvorrang}), not primacy of validity
 (\emph{Geltungsvorrang}): a conflicting Austrian norm stays on the books but is disapplied.\footnote{CJEU
 15~July 1964, 6/64; CJEU 9~March 1978, 106/77, paras~21/23; VfGH E~4329/2019.}
-The CJEU holds that this applies even against national constitutional law;\footnote{CJEU 17~December 1970, 11/70,
+The CJEU holds that this applies even against the Federal Constitution;\footnote{CJEU 17~December 1970, 11/70,
 para~3.} we found no VfGH \emph{Rechtssatz} on this point, and the model assumes it. The module
 \datei{Grundlagen/Unionsrecht.lean} encodes only this framework, not substantive EU law, which is too vast for
 comprehensive formalization and is modelled only where an Austrian module needs it (e.g., GDPR, consumer directives
@@ -590,7 +581,7 @@ that the same facts yield different outcomes under the directive alone versus th
 interpretation is impossible and the provision is treated as unconditional (\code{charta\_verdraengt\_richtlinie\_nicht});
 both are parameters, and unconditionality is documented only for Art~31 para~2 CFR. Which of these routes the OGH
 uses to disapply limitation of annual leave under §~4 para~5 UrlG (\emph{Urlaubsgesetz}, Annual Leave Act) is not
-stated in its decision;\footnote{OGH 8~ObA~23/23z, following CJEU 22~September 2022, C-120/21.} the model shows one
+stated in its decision;\footnote{OGH 8~ObA~23/23z, following CJEU 22~September 2022, C-120/21.} the model shows only one
 possible path and tracks the question as an issue.
 
 \subsection{Explicit Readings Instead of Hidden Value Judgments}\label{sec:lesarten}
@@ -609,7 +600,7 @@ and for ten-day, two-month, and annual stickers \enquote{die ab dem 1.~Dezember 
 berechtigen} (unofficial translation: \enquote{that entitle use of the toll roads from 1~December 2026 onwards})
 must be made exclusively by licence-plate registration. Whether this also affects the 2026 annual sticker, which
 begins on 1~December 2025 and remains valid until 31~January 2027, is not stated in the statute; the motorway
-operator ASFINAG's toll regulations allow it to remain valid, and whether that conforms to the statute is open.
+operator ASFINAG's toll regulations (\emph{Mautordnung}) allow it to remain valid, and whether that conforms to the statute is open.
 The module \datei{BStMG/Vignette.lean} models the formula as a type \code{LesartAb} with two constructors:
 \code{wortlaut} captures any sticker valid on any day from the cut-off date onward (\code{erfasst\_wortlaut\_iff}),
 whereas \code{beginn} captures only stickers whose first day of validity is on or after the cut-off date
@@ -622,8 +613,8 @@ answer using that default and presented it as fact; the question now states both
 
 Making a reading explicit does not always mean computing both. For the advertising levy (\emph{Werbeabgabe}), the
 module reads the EUR~10,000 threshold (§~4 para~4 WerbeAbgG) as an exemption threshold (\emph{Freigrenze}): once
-reached, the entire sum is taxed. The wording also permits reading it as taxing only amounts above the threshold;
-that reading is not modelled, we found no court decision on it, and the module states both
+reached, the entire sum is taxed. The wording also permits reading it as meaning that only services rendered from the point the threshold is reached
+are taxed; that reading is not modelled, we found no court decision on it, and the module states both
 (\code{sprung\_an\_der\_grenze}: EUR~0 at EUR~9,999.99, EUR~500.00 at EUR~10,000.00).
 
 Two further rules emerged from reviews of the tax modules (Section~\ref{sec:reviews}). First, theorems that merely
@@ -696,22 +687,23 @@ the older root \emph{Rechtssatz}. What the model omits is stated explicitly: for
 
 Indeterminate concepts such as \enquote{immoral} (\emph{sittenwidrig}) or \enquote{grossly negligent} (\emph{grob
 fahrlässig}) cannot be computed; the modelling rules turn them into parameters (Section~\ref{sec:aufbau}). In many
-older modules, however, such a parameter was a \code{Bool} with a default value, and reviews repeatedly found that
+modules, however, such a parameter is still a \code{Bool} with a default value, and reviews repeatedly found that
 the default hid a value judgment (Section~\ref{sec:reviews}). \datei{Grundlagen/Wertung.lean} therefore introduces a
 three-valued type \code{Wertung} with values \code{ja} (yes), \code{nein} (no), and \code{offen} (open). It is
 ordered by information: \code{offen} lies below both \code{ja} and \code{nein}, which are incomparable, forming a
 partial order. The Kleene connectives \enquote{and}, \enquote{or}, and \enquote{not} evaluate so that a decided
-judgment determines the outcome whenever it suffices alone (\enquote{no and open} is \enquote{no}); otherwise the
+value judgment determines the outcome whenever it suffices alone (\enquote{no and open} is \enquote{no}); otherwise the
 result remains \code{offen}. This is conservative: \code{offen} can arise even where every resolution would yield
 the same value (\enquote{$a$ or not $a$}), but never an outcome that a later decision would overturn. The
 connectives are monotone in the information order. From this follows the key theorem: if an expression built from
-judgments already has a definite value while one judgment is still open, it keeps that value under every resolution
-of that judgment (\code{ausdruck\_bestimmt\_bleibt}). Conversely, \code{voreinstellung\_entscheidet\_bei\_offen}
+value judgments already has a definite value while one value judgment is still open, it keeps that value under every resolution
+of that value judgment (\code{ausdruck\_bestimmt\_bleibt}). Conversely, \code{voreinstellung\_entscheidet\_bei\_offen}
 shows that for a \code{Bool} with a default, the default alone decides the outcome when nobody has made the
-judgment. Core templates (\datei{EMRK/Eingriff.lean}, \datei{StGG/Grundrechte.lean}) and numerous modules
-(including WEG, StGB, StPO, MRG, UWG, ABGB, DSG, IFG, and UIG) have since been migrated to
-\code{Grundlagen.Wertung}; remaining legacy defaults are being retired step by step under the static core-logic
-gate (\datei{verify/kernlogik.py}).
+value judgment. The fundamental-rights templates (\datei{EMRK/Eingriff.lean}, \datei{StGG/Grundrechte.lean}) and
+data-protection law (\datei{DSG/}) have been fully migrated to \code{Grundlagen.Wertung}; in numerous further
+modules (including ABGB, StPO, MRG, WEG, UWG, IFG, and UIG) migration has begun but is not yet complete (inventory:
+\datei{verify/bool\_defaults.json}), and the remaining legacy defaults are being retired step by step under the
+static core-logic gate (\datei{verify/kernlogik.py}).
 
 Where case law describes a value judgment as a balancing of multiple factors, the model goes one step further
 (\datei{Grundlagen/Abwaegung.lean}). For the immorality of guarantees by adult family members without adequate
@@ -745,16 +737,18 @@ the criteria of gross negligence (whose directions are not stated in the \emph{R
 
 Austrian fundamental rights are dispersed across multiple constitutional sources: the Basic Law of 1867
 (\emph{Staatsgrundgesetz 1867}, StGG), the European Convention on Human Rights (ECHR, \emph{EMRK}) with its
-Protocols, the B-VG and standalone federal constitutional acts (such as the PersFrBVG on personal liberty, the BVG
+Protocols, the B-VG and standalone federal constitutional acts (\emph{Bundesverfassungsgesetze}, BVG, such as the
+\emph{Bundesverfassungsgesetz über den Schutz der persönlichen Freiheit} [PersFrBVG] on personal liberty, the BVG
 on children's rights, and the BVG against racial discrimination), minority rights (Treaty of St.~Germain, Austrian
-State Treaty of 1955, Ethnic Groups Act), as well as data protection (§~1 DSG) and equal treatment (GlBG). Rather
-than modelling each article as an isolated function, the library organizes them around \ZGrundrechteSchablonen{}
-shared verification templates: liberty rights with statutory limitation clauses (\datei{EMRK/Eingriff.lean},
-\datei{StGG/Grundrechte.lean}), equality, closed grounds for deprivation of liberty, non-derogable rights,
-procedural guarantees, entitlement rights, constitutional rank, and remedies before the VfGH. Protected scope,
-statutory basis, legitimate aim, and proportionality---or unequal treatment and objective justification---are
-modelled as three-valued \code{Wertung} fields defaulting to \code{.offen}; whenever a judgment is open, the
-template returns a dedicated open outcome, never \enquote{justified}.
+State Treaty of 1955 [\emph{Staatsvertrag von Wien}], Ethnic Groups Act [\emph{Volksgruppengesetz}]), as well as
+data protection (§~1 DSG) and equal treatment (GlBG). The verification functions for individual articles follow
+\ZGrundrechteSchablonen{} shared verification templates: liberty rights with statutory limitation clauses
+(\datei{EMRK/Eingriff.lean}), equality (\datei{StGG/Grundrechte.lean}), closed grounds for deprivation of liberty,
+non-derogable rights, procedural guarantees, entitlement rights, constitutional rank, and remedies for
+fundamental-rights violations. Protected scope, statutory basis, legitimate aim, and proportionality---or unequal
+treatment and objective justification---are modelled as three-valued \code{Wertung} fields defaulting to
+\code{.offen}; whenever a value judgment is open, the template returns a dedicated open outcome, never
+\enquote{justified}.
 
 The \emph{Karte Grundrechte} (Fundamental-Rights Map) on the website (\datei{site/grundrechte.md}, generated from
 \datei{site/grundrechte.json}) tracks \ZGrundrechteGesamt{} entries across six catalogues:
@@ -776,15 +770,17 @@ applies), both defaulting to \code{.offen}. Given a list of events, \code{Pflich
 impediment is explicitly excluded, an expired deadline remains \code{offen}, never \enquote{breached}. For every
 obligation and every event list, we prove uniqueness independent of order and duplicates (\code{zustand\_perm},
 \code{zustand\_gleiche\_ereignisse}), invariance under future events (\code{zustand\_nach\_stichtag}), monotonicity
-under refinement of judgments (\code{zustand\_bestimmt\_bleibt}), irreversibility of breach
-(\code{verletzt\_bleibt}), and two-sided deadline boundaries (\code{letzter\_tag\_erfuellt},
-\code{naechster\_tag\_verletzt}, \code{monatsfrist\_grenzen\_allgemein}).
+under refinement of value judgments (\code{zustand\_bestimmt\_bleibt}), and irreversibility of breach under later
+events (\code{verletzt\_bleibt}); in addition, two-sided deadline boundaries are proved for every obligation whose
+start date is not after its end date, with a single performance (\code{letzter\_tag\_erfuellt}), with impediments
+excluded (\code{naechster\_tag\_verletzt}), and for one-month deadlines from the year~2000 onward
+(\code{monatsfrist\_grenzen\_allgemein}).
 
 To make such workflows readable, \datei{Grundlagen/Diagramm.lean} translates state models into Graphviz DOT text
 (\code{Diagramm.toDot}); the script \datei{tools/dot\_export.sh} generates the diagrams for the website
 (\datei{site/dot.md}) and checks via \code{--pruefen} that checked-in DOT files match what Lean currently produces.
-Not only the legal model, but the export itself is verified: every node and edge appears in the DOT output
-(\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), and exactly the node corresponding to the
+Not only the legal model, but the export itself is verified: every node and edge appears in the lines of the DOT
+output (\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), and exactly the node corresponding to the
 current state is highlighted (\code{Pflicht.diagramm\_markiert\_zustand}). Three application modules exercise the
 template and export: grace period and rescission for default under §~918 ABGB (\datei{ABGB/Verzug.lean}), consumer
 withdrawal under §~3 KSchG (\datei{KSchG/RuecktrittAblauf.lean}, with a proved equivalence to the existing deadline
@@ -800,7 +796,7 @@ question with a theorem (\enquote{Must a single person protesting in the street 
 invoice, company articles) and produce a list of defects. Section~\ref{sec:miete} describes the residential lease
 checker (Check~10), the largest check; the employment-contract checker (Check~11) follows the same pattern, taking
 the contract as written and evaluating it under the statutory version of the signing date. Check~12 audits not a
-contract, but a household's self-compiled list of taxes and levies (Section~\ref{sec:steuern}). A fourth category is
+contract, but a household's list of taxes and levies (Section~\ref{sec:steuern}). A fourth category is
 \emph{Praxisfälle} (case-law tests): rather than synthetic scenarios, they reproduce decided supreme-court cases
 (Section~\ref{sec:praxis}).
 
@@ -825,7 +821,7 @@ build resolving every code identifier against the API index (next subsection).
 Case law is subject to a strict rule: any proposition attributed to a \emph{Rechtssatz} must actually appear in its
 wording. Further inferences must be labelled as analogy or scholarly opinion. Secondary sources (law-firm blogs,
 newspapers, commentaries) serve only as signposts; only texts read directly at the primary source are cited, with
-docket number, date, and court. Ministerial decrees (\emph{Erlässe}) are read in the original and explicitly
+docket number (\emph{Geschäftszahl}), date, and court. Ministerial decrees (\emph{Erlässe}) are read in the original and explicitly
 labelled as decrees because they do not bind courts.
 
 \subsection{The Website and API Index}\label{sec:api}
@@ -901,7 +897,8 @@ three-year limitation period for punishability (§~31 para~2 VStG [\emph{Verwalt
 Penal Act]) was tolled from the filing of a constitutional complaint until service of the VwGH's quashing judgment
 (365~days) and by a COVID-19 tolling provision (40~days). The question: when did the period expire, and was a
 decision served on Monday, 12~April 2021 still timely? The VwGH calculated expiry at the end of Sunday,
-11~April 2021, shifted the end of the period to Monday under §~33 para~2 AVG, and dismissed the appeal.\footnote{VwGH
+11~April 2021, shifted the end of the period to Monday under §~33 para~2 AVG, and rejected the appeal on points of
+law (\emph{Revision}) as inadmissible (\emph{zurückgewiesen}).\footnote{VwGH
 15~September 2021, Ra~2021/17/0092, para~21; likewise VwGH 8~May 2025, Ro~2022/02/0026.} Our model initially
 diverged: it shifted only the annual period and would have returned \enquote{time-barred}. The bug was fixed in the
 module; \code{ohne\_verschiebung\_verjaehrt} records what the model previously returned (Listing~\ref{lst:praxis}).
@@ -920,10 +917,9 @@ The same case illustrates the limits of such tests. A later decision counts the 
 separately upon referral;\footnote{VwGH 27~January 2022, Ra~2021/02/0198.} whether that shortens the 365~days
 depends on a date omitted from the judgment text. The test is therefore reliable only for the specific point tested
 (expiry on Sunday, service on Monday); the divergence is recorded as a tension in the header of
-\datei{VStG/Verjaehrung.lean}. \emph{Praxisfall}~1 was the first case to force a model correction; even with
-\ZPraxisfaelle{} \emph{Praxisfälle} now in place, the claim remains modest: they are few relative to the library's
-size, in Case~14 a 50-cent discrepancy in the administrative assessment remains unexplained (the VwGH states no
-amount), and many legal areas lack settled case law with worked numbers.
+\datei{VStG/Verjaehrung.lean}. The \ZPraxisfaelle{} \emph{Praxisfälle} remain a modest sample: they are few relative
+to the library's size, in Case~14 a 50-cent discrepancy in the administrative assessment remains unexplained (the
+VwGH states no amount), and many legal areas lack settled case law with worked numbers.
 
 \subsection{Reviews and Issues}\label{sec:reviews}
 
@@ -933,13 +929,13 @@ overstated claims where a theorem proves less than its docstring asserts (Class~
 (Class~4). The reviewer re-reads statutes and \emph{Rechtssätze} independently, fixes findings at the root, and
 documents them in a review file before publication. Questions that remain unresolved even after searching the RIS,
 Federal Law Gazettes, legislative materials, and judgment texts become public GitHub issues: one question per issue,
-stating an example, the model's assumption, the file, and the primary source that would settle it.
+stating an example, the model's assumption, the file, and the primary source that would help resolve it.
 
 Reviews catch real bugs. Examples from recent days, all fixed: double rounding in historical inheritance tax where
 §~204 BAO permits only one rounding step; a \emph{Rechtssatz} cited for two-sided rent indexation that actually
 concerned a bank-account fee clause; two mixed-up VfGH decisions (B100/67 and B970/87) distinguishing public
 assembly from non-traffic street use; settlement negotiations presented as a split between two \emph{Rechtssatz}
-lines when the OGH in fact follows a single line (expiry tolling). Even the claim about a lone protester in assembly
+lines when the OGH in fact follows a single line (expiry tolling, \emph{Ablaufhemmung}). Even the claim about a lone protester in assembly
 law did not survive review: the cited VfGH decisions (B706/89 on five persons with placards, B970/87 on two persons)
 never involved a single person. The result follows from the statutory definition, not case law, and is now labelled
 accordingly.
@@ -953,7 +949,7 @@ agrees in \ZahlKlassenStimmt{} out of \ZahlKlassenAngegeben{} cases, and otherwi
 \ZahlFundeDrei{} overstated claims, and \ZahlFundeVier{} minor imprecisions. At least one Class~1 or Class~2 finding
 appeared in \ZahlReviewsSchwererFund{} of the \ZahlReviewsPakete{} reviews. This is not the library's residual error
 rate: it counts pre-fix findings, a single review often covers several packages, and anything the reviewer also
-missed is uncounted. It does show, however, that almost every review uncovered at least one Class~1 or Class~2 bug.
+missed is uncounted. It does show, however, that about four out of five reviews reported at least one Class~1 or Class~2 finding.
 How many errors remain after review is unmeasured (Section~\ref{sec:grenzen}).
 
 The \ZReviewsRing{} reviews of the tax and levy modules (Section~\ref{sec:steuern}) reveal six recurring error
@@ -993,15 +989,16 @@ appear in both the package-authoring guide and the reviewer checklist.
 \subsection{The Legal Framework in Brief}
 
 Whether and how far the Tenancy Act (\emph{Mietrechtsgesetz}, MRG) applies depends on the leased premises (§~1 MRG:
-full application, partial application, or exemption). Under full application, main rent is capped---for historic
+full application [\emph{Vollanwendungsbereich}], partial application [\emph{Teilanwendungsbereich}], or exemption).
+Under full application, main rent is capped---for historic
 apartments by the statutory benchmark rent (\emph{Richtwertmietzins}) plus surcharges and deductions (§~16 MRG);
-for fixed-term leases it is reduced by 25\% (§~16 para~7). A fixed term must be in writing and meet a minimum
-duration; since 1~January 2026 that minimum is five years where the landlord is a business (\emph{Unternehmerin})
-under the KSchG, and three years otherwise (§~29 para~1 item~3 lit~b MRG as amended by the 5th~MILG, §~49k para~4
-MRG). If the fixed term is too short, the lease is deemed indefinite (§~29 para~3 lit~a). Security deposits must be
-invested to earn interest (§~16b), operating costs may be billed only within the catalogue of §~21, and upfront
-payments without equivalent consideration---such as an inflated \emph{Ablöse} (transfer payment for fixtures)---are
-recoverable under §~27 para~1 item~1 and para~3. Alongside the MRG sit unfair-term control under §~879 para~3 ABGB
+for fixed-term leases (\emph{Befristung}) it is reduced by 25\% (§~16 para~7). A fixed term must be in writing and meet a minimum
+duration; since 1~January 2026 that minimum is five years where the landlord is a trader (\emph{Unternehmer} within
+the meaning of the KSchG), and three years otherwise (§~29 para~1 item~3 lit~b MRG as amended by the 5th~MILG, §~49k para~4
+MRG). If the fixed term is too short, the lease is deemed indefinite (§~29 para~3 lit~a). Security deposits
+(\emph{Kaution}) must be invested to earn interest (§~16b), operating costs (\emph{Betriebskosten}) may be billed
+only within the catalogue of §~21, and upfront payments without equivalent consideration---such as an inflated
+\emph{Ablöse}---are recoverable under §~27 para~1 item~1 and para~3. Alongside the MRG sit unfair-term control under §~879 para~3 ABGB
 and §~6 KSchG, the mandatory rent-reduction right (§~1096 para~1 ABGB), and since 2026 the Rent Indexation Act
 (\emph{Mieten-Wertsicherungsgesetz}, MieWeG).
 
@@ -1038,7 +1035,7 @@ structure Vertrag where
 The checker derives the inputs for two older partial checks---the clause check (Check~2) and the rent check
 (Check~9)---and adds two checks of its own: minimum fixed-term duration under the statutory version on the signing
 date, and prohibited \emph{Ablöse} under §~27 para~1 MRG by calling \datei{MRG/Abloese}. The result is a list of
-defects. Each defect is enriched into a finding (\code{Befund}, Listing~\ref{lst:befund}) naming the clause, the
+defects. Each defect is enriched into a finding (\code{Mietvertragscheck.Befund}, Listing~\ref{lst:befund}) naming the clause, the
 statute with its RIS document number, relevant \emph{Rechtssätze}, legal consequence, and statutory limitation
 periods.
 
@@ -1068,8 +1065,7 @@ management GmbH rents a 60~m² apartment in a pre-1945 Viennese building (\emph{
 upward-only rent indexation, a building repair reserve billed under operating costs, boiler maintenance shifted to
 the tenant, a blanket repainting obligation, lease-drafting fees, a waiver of rent reduction, and an \emph{Ablöse}
 of EUR~4,500 for furniture with a residual value of EUR~1,800. The checker finds fourteen defects
-(\code{beispiel\_vierzehn\_befunde}). Listing~\ref{lst:bericht} shows two findings from the German report output
-verbatim.
+(\code{beispiel\_vierzehn\_befunde}). Listing~\ref{lst:bericht} shows two findings from the report output (abridged; the checker's output is in German).
 
 \begin{lstlisting}[language={},caption={Two findings from the audit report on the example lease (German output of \code{bericht}, abridged).},label=lst:bericht]
 [10] Klausel 2 (Hauptmietzins): Der Hauptmietzins übersteigt den zulässigen
@@ -1155,8 +1151,8 @@ which reading it follows:
 
 \begin{enumerate}
   \item Does the 25\% fixed-term rent discount of §~16 para~7 MRG apply even when the fixed term is unenforceable?
-    The statute refers to a \enquote{befristeter Hauptmietvertrag (§~29 Abs.~1 Z~3)} (unofficial translation:
-    \enquote{fixed-term main lease (§~29 para~1 item~3)}). The checker applies the discount only to valid fixed
+    The statute speaks of a \enquote{befristeten Hauptmietvertrags (§~29 Abs.~1 Z~3)} (unofficial translation:
+    \enquote{of a fixed-term main lease (§~29 para~1 item~3)}). The checker applies the discount only to valid fixed
     terms and prints the figures for the alternative reading; in our example, the difference is EUR~158.55 per
     month.
   \item How do §~6 para~1 item~5 KSchG and §~1 para~4 MieWeG interact for an upward-only indexation clause? Under the
@@ -1267,7 +1263,8 @@ inductive Grund where
 
 We prove what follows for totals: the sum over all items is computable if and only if every item is computable
 (\code{summeBetrag\_cent\_iff}); a tenant never obtains a complete sum because property tax (\emph{Grundsteuer})
-for the building appears in their list while the building's assessed value and municipal multiplier are missing
+for the building appears in their list while the building's assessed value (\emph{Einheitswert}) and municipal
+multiplier (\emph{Hebesatz}) are missing
 (\code{mieter\_nie\_vollstaendig}---a consequence of the model, not a statutory rule). The sum of computable items
 is therefore only a lower bound. What \enquote{applies to me} includes is not defined by statute; the module
 provides four readings (all items, only directly owed items, only recurring items, or both). Two theorems record
@@ -1293,8 +1290,8 @@ produces no amount. The last finding is neither an error in the household's list
     definitions faithfully capture the statute is checked by language-model reviews, not by the kernel. Reviews also
     err and are checked in turn against code and the RIS.
   \item \textbf{Verification is not independent.} Packages, reviews, and review follow-ups are written largely by
-    language models from the same family reading the same sources and seeing the model's reading; correlated errors
-    can escape review. Independent clean-room recalculation from statutory text alone, without seeing the first
+    language models from the same family (occasionally a second model, Section~\ref{sec:ki}), reading the same
+    sources and seeing the model's reading; correlated errors can escape review. Independent clean-room recalculation from statutory text alone, without seeing the first
     agent's code, is planned but deferred.
   \item \textbf{The residual error rate is unknown.} Section~\ref{sec:reviews} counts pre-fix findings, not
     remaining errors. Measuring precision on a random sample---such as answered questions checked against the RIS
@@ -1306,7 +1303,7 @@ produces no amount. The last finding is neither an error in the household's list
   \item \textbf{Statutory texts themselves are not audited.} Modules assume the statutory text is coherent. Broken
     cross-references surface only when an agent stumbles across them: §~19 para~2 item~4 EPG
     (\emph{Eingetragene Partnerschaft-Gesetz}, Registered Partnership Act) still refers to §~5 para~1 item~3, yet
-    since the EPaRÄG~2025 amendment §~5 para~1 has only two items (the kinship bar moved to item~2). For
+    since the EPaRÄG~2025 amendment §~5 para~1 has only two items (the kinship bar is now in item~2). For
     partnerships registered before 1~August 2025, the old version with item~3 continues to apply under §~45 para~5
     item~2 EPG. This also shows why purely structural checks miss transitional law: their hits are candidates, not
     automatic defects.
@@ -1325,7 +1322,7 @@ produces no amount. The last finding is neither an error in the household's list
     caught such gaps (Section~\ref{sec:reviews}). The model therefore never claims \enquote{does not exist}, yet
     even \enquote{not found} is only as good as the search.
   \item \textbf{Case-law tests are few and test one point at a time.} There are \ZPraxisfaelle{} \emph{Praxisfälle},
-    a few with caveats (Section~\ref{sec:praxis}). A \emph{Praxisfall} shows that the model agrees with one court
+    three with caveats (Section~\ref{sec:praxis}). A \emph{Praxisfall} shows that the model agrees with one court
     decision at one point, not that it captures an entire legal domain.
   \item \textbf{The household levy list covers only simple households.} \code{Lebenslage} models one annual wage-tax
     calculation, one car, and one holiday; multiple items would require summing a list of situations. Municipal
@@ -1333,8 +1330,8 @@ produces no amount. The last finding is neither an error in the household's list
     with stated reasons.
   \item \textbf{Currency.} Statutes change; the library's state is tied to RIS document numbers and checked
     periodically against the RIS. Annually promulgated amounts enter the model only once officially published: the
-    2027 indexation factor and maximum contribution base were not promulgated on 7~December 2026 and remain
-    parameters.
+    2027 indexation factor (\emph{Aufwertungszahl}) and maximum contribution base (\emph{Höchstbeitragsgrundlage})
+    were not promulgated on 7~December 2026 and remain parameters.
 \end{itemize}
 
 \section{Use of AI}\label{sec:ki}
@@ -1347,15 +1344,15 @@ re-reads primary sources, and fixes findings. Harald Schilly sets the direction:
 the workflow and rules (such as turning open questions into public GitHub issues and adding the \enquote{Spannungen}
 section), and approves releases. In addition, external contributors submit pull requests on GitHub (subject to the
 same review requirement), and a second language model (Gemini) was used for initial triage of open issues, the
-core-logic audit (\datei{reviews/2026-12-11-kernlogik-audit.md}), and drafting the Version~1.6 update and this
-English edition; its findings and prose are verified by Claude and Harald Schilly against the code and the RIS.
+core-logic audit (\datei{reviews/2026-12-11-kernlogik-audit.md}), and drafting Version~1.6 and this
+English edition; its findings and prose are verified by Claude (review) and Harald Schilly against the code and the RIS.
 Versions through~1.5 of this paper were drafted by Claude, with Harald Schilly setting direction and content and
 reviewing the text.
 
 The Lean kernel makes proofs verifiable regardless of who wrote them. For everything the kernel does not check---the
 faithfulness of models to statutes and the accuracy of citations---we rely on source discipline, case-law tests, and
-reviews. Because most of those checks are also written and executed by language models from the same family, their
-independence is limited as noted in Section~\ref{sec:grenzen}.
+reviews. Because most of those checks are also written and executed largely by language models from the same family
+(occasionally a second model, see above), their independence is limited as noted in Section~\ref{sec:grenzen}.
 
 \section{Outlook}\label{sec:ausblick}
 
@@ -1363,10 +1360,11 @@ The tax and levy modules (Section~\ref{sec:steuern}) are complete insofar as sou
 package has been reviewed. Several items remain open: the two missing chamber dues are set by chamber resolutions
 not published in the RIS; state and municipal coverage in the overview is incomplete; 2027 rates will follow once
 promulgated; and the interpretive questions exposed as readings await primary authorities (\ZahlIssuesOffen{} issues
-open, \ZahlIssuesGeschlossen{} closed). Beyond this, three directions are natural. First, additional document checks
+open, \ZahlIssuesGeschlossen{} closed). Beyond this, three directions suggest themselves. First, additional document checks
 following the lease- and employment-contract pattern, taking documents as written and evaluating them under the
-signing-date version. Second, ongoing maintenance: new Federal Law Gazette amendments tracked with change tests, and
-new supreme-court judgments turned into \emph{Praxisfälle} where settled case law provides worked figures. Third,
+signing-date version. Second, ongoing maintenance: new Federal Law Gazette amendments tracked with change tests that
+show what an amendment changes, and new supreme-court judgments turned into \emph{Praxisfälle} where settled case
+law provides worked figures. Third,
 formalizing legal argumentation itself: a scholarly article defending one reading of an open question can be
 reconstructed in Lean as a chain of premises and inferences to test whether the conclusion follows from stated
 premises or relies on an unstated bridge. A first study of this kind exists, formalizing Huber's article on dual-use
@@ -1377,14 +1375,13 @@ not bridged by the article.\footnote{\emph{Schilly/Claude}, Dual-Use-Verträge, 
 From the comparison with the US, Canadian, and Italian projects (Section~\ref{sec:einleitung}), four initiatives
 address the limitations in Section~\ref{sec:grenzen}. First, a cross-reference audit: a tool collecting cited
 provisions and checking in the RIS whether each exists and is in force on the \emph{Stichtag}, followed by auditing
-cross-references inside the text of modelled sections against transitional law; Austria is currently missing from
-the countries with such an audit. Second, measuring precision on a random sample and publishing all judgments,
+cross-references inside the text of modelled sections against transitional law; Austria is not yet among the countries whose cross-references have been audited this way. Second, measuring precision on a random sample and publishing every verdict of the sample review,
 following Canada's lead. Third, mutation testing to measure whether theorems actually pin down the models. Fourth,
 as resources permit, independent clean-room recalculation directly from statutory text.
 
 For the methodological layer and core logic (Sections~\ref{sec:aufbau}, \ref{sec:auslegung}, and~\ref{sec:wertung}),
-three steps are next. First, a substantial share of value judgments has already been migrated (fundamental-rights
-templates and numerous existing modules) and new silent \code{Bool} defaults are blocked by the static gate
+three steps are next. First, part of the value judgments has already been migrated (fundamental-rights
+templates and data-protection law in full, further existing modules in part) and new silent \code{Bool} defaults are blocked by the static gate
 (\datei{verify/kernlogik.py}); next come a shared typeclass interface for refinement and monotonicity and the
 step-by-step retirement of legacy defaults in \datei{verify/bool\_defaults.json}. Second, general business-day
 shifting for deadlines and real judgment texts as precedents for legal balancing under \emph{Praxisfall} rules.

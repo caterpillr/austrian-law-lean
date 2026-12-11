@@ -5,7 +5,7 @@ Schreibt `paper/zahlen.tex` (deutsch) und `paper/zahlen-en.tex` (englisch) mit L
 alle gezählt an einem Commit (Standard: HEAD) aus dem Git-Baum, nicht aus dem Arbeitsverzeichnis. Die Papers binden die
 Dateien mit `\\input{zahlen}` bzw. `\\input{zahlen-en}` ein und schreiben keine dieser Zahlen von Hand.
 
-    python3 tools/paper_zahlen.py                    # an HEAD zählen, paper/zahlen.tex schreiben
+    python3 tools/paper_zahlen.py                    # an HEAD zählen, paper/zahlen.tex und paper/zahlen-en.tex schreiben
     python3 tools/paper_zahlen.py --rev 390c159      # an einem bestimmten Commit
     python3 tools/paper_zahlen.py --axiome           # zusätzlich verify/Axioms.lean laufen lassen (Lean, lokal)
     python3 tools/paper_zahlen.py --issues           # zusätzlich Issues zählen (gh, braucht Netz)
@@ -103,7 +103,7 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
 
-def zaehlen(rev: str, sprache: str = "de") -> dict[str, str]:
+def zaehlen_basis(rev: str) -> tuple[dict[str, str], str, int]:
     dateien = [f for f in git("ls-tree", "-r", "--name-only", rev).splitlines()]
     lean = [f for f in dateien if f.startswith("AustrianLawLean/") and f.endswith(".lean")]
     zeilen = saetze = beispiele = defs = 0
@@ -147,27 +147,15 @@ def zaehlen(rev: str, sprache: str = "de") -> dict[str, str]:
     datum = git("log", "-1", "--format=%cs", rev).strip()
     kurz = git("rev-parse", "--short", rev).strip()
     j, m, t = (int(x) for x in datum.split("-"))
-    if sprache == "en":
-        monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
-                  "October", "November", "December"]
-        worte = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-                 "eleven", "twelve"]
-        commit_datum = f"{t}~{monate[m - 1]} {j}"
-    else:
-        monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
-                  "Oktober", "November", "Dezember"]
-        worte = ["null", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
-                 "elf", "zwölf"]
-        commit_datum = f"{t}.~{monate[m - 1]} {j}"
     from datetime import date
     tage = (date(j, m, t) - date.fromisoformat(erster)).days + 1
     toolchain = git("show", f"{rev}:lean-toolchain").strip().split(":")[-1]
-    return {
+    basis = {
         "Commit": kurz,
-        "CommitDatum": commit_datum,
+        "CommitDatum": "",
         "ErsterCommit": erster,
         "Commits": str(commits),
-        "Tage": worte[tage] if tage < len(worte) else str(tage),
+        "Tage": "",
         "Lean": toolchain,
         "Dateien": str(len(lean) + 1),  # dazu AustrianLawLean.lean
         "Zeilen": str(zeilen),
@@ -195,6 +183,27 @@ def zaehlen(rev: str, sprache: str = "de") -> dict[str, str]:
         "KlassenAngegeben": str(angegeben),
         "KlassenStimmt": str(stimmt),
     }
+    return basis, datum, tage
+
+
+def lokalisiere(basis: dict[str, str], datum: str, tage: int, sprache: str) -> dict[str, str]:
+    j, m, t = (int(x) for x in datum.split("-"))
+    if sprache == "en":
+        monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                  "October", "November", "December"]
+        worte = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                 "eleven", "twelve"]
+        commit_datum = f"{t}~{monate[m - 1]} {j}"
+    else:
+        monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+                  "Oktober", "November", "Dezember"]
+        worte = ["null", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
+                 "elf", "zwölf"]
+        commit_datum = f"{t}.~{monate[m - 1]} {j}"
+    z = dict(basis)
+    z["CommitDatum"] = commit_datum
+    z["Tage"] = worte[tage] if tage < len(worte) else str(tage)
+    return z
 
 
 def bisherige(pfad: Path = AUS) -> dict[str, str]:
@@ -222,7 +231,7 @@ def issues() -> dict[str, str]:
 
 def tex(z: dict[str, str], sprache: str = "de") -> str:
     def fmt(k: str, v: str) -> str:
-        if v.isdigit() and len(v) >= 4 and (sprache == "en" or k not in ("Commits",)):
+        if v.isdigit() and len(v) >= 4:
             sep = "," if sprache == "en" else "\\,"
             v = f"{int(v):,}".replace(",", sep)
         return f"\\newcommand{{\\Zahl{k}}}{{{v}}}"
@@ -249,12 +258,13 @@ def main() -> int:
         if not rev:
             print("paper/zahlen.tex fehlt oder nennt keinen Commit")
             return 1
+        basis, datum, tage = zaehlen_basis(rev)
         fehler = False
         for pfad, sprache in ((AUS, "de"), (AUS_EN, "en")):
             if pfad == AUS_EN and not pfad.exists():
                 continue
             vorhanden = bisherige(pfad)
-            z = zaehlen(rev, sprache)
+            z = lokalisiere(basis, datum, tage, sprache)
             sep = "," if sprache == "en" else "\\,"
             falsch = [k for k, v in z.items() if vorhanden.get(k, "").replace(sep, "") != v]
             for k in falsch:
@@ -268,8 +278,9 @@ def main() -> int:
         print(f"OK: {geprueft} passen zu den Quellen am Commit {rev}")
         return 0
     rev = a.rev or "HEAD"
-    z_de = zaehlen(rev, "de")
-    z_en = zaehlen(rev, "en")
+    basis, datum, tage = zaehlen_basis(rev)
+    z_de = lokalisiere(basis, datum, tage, "de")
+    z_en = lokalisiere(basis, datum, tage, "en")
     extra: dict[str, str] = {}
     for k in ("Deklarationen", "IssuesOffen", "IssuesGeschlossen"):
         if k in alt:

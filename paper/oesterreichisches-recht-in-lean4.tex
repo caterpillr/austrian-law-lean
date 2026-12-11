@@ -85,20 +85,7 @@
 \renewcommand{\lstlistingname}{Auszug}
 
 \input{zahlen}
-% Zahlen ohne Makro in zahlen.tex, nachgezählt am 11. Dezember 2026 (Commit 01b55a1):
-%   ZPraxisfaelle:        ls AustrianLawLean/Praxisfaelle | wc -l
-%   ZSteuernZeilen:       Länge der Liste in site/steuern.json
-%   ZSteuernModell:       Zeilen mit nichtleerem Feld "module"; ZSteuernAbgeschafft: Gruppe "Abgeschaffte Abgaben"
-%   ZReviewsRing:         reviews/2026-12-07-ap114.md bis -ap129b.md (die Module zu den Steuern und Abgaben)
-%   ZGrundrechte*:        site/grundrechte.json (Einträge gesamt, modelliert, Schablonen)
-\newcommand{\ZPraxisfaelle}{33}
-\newcommand{\ZSteuernZeilen}{273}
-\newcommand{\ZSteuernModell}{259}
-\newcommand{\ZSteuernAbgeschafft}{10}
-\newcommand{\ZReviewsRing}{18}
-\newcommand{\ZGrundrechteGesamt}{104}
-\newcommand{\ZGrundrechteModelliert}{87}
-\newcommand{\ZGrundrechteSchablonen}{8}
+\input{zahlen-hand}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\datei}[1]{\texttt{\small #1}}
 
@@ -157,7 +144,8 @@ Fristenrechnung der Bibliothek. Er modelliert diese Regeln im Wesentlichen nicht
 
 \paragraph{Beiträge.} Abschnitt~\ref{sec:logik} erklärt vorab, was formalisiert wird, was ein bewiesener Satz bedeutet
 und was die üblichen Einwände gegen eine Formalisierung des Rechts treffen und was nicht. Danach beschreiben wir (1) den Aufbau der Bibliothek und ihre Modellierungsregeln, darunter die
-Lesarten als Mittel gegen verdeckte Wertungen und die Methodenschicht aus Auslegung, Lückenfüllung und Abwägung
+Lesarten als Mittel gegen verdeckte Wertungen, die Methodenschicht aus Auslegung, Lückenfüllung und Abwägung, die
+Karte Grundrechte und die Pflichten-Schablone mit Diagramm-Export
 (Abschnitt~\ref{sec:aufbau}), (2) das Verfahren, mit dem Zitate,
 Rechtsprechung und Modelle geprüft werden, mit den Praxisfällen als Tests an entschiedenen Fällen und den
 wiederkehrenden Fehlerklassen der Reviews (Abschnitt~\ref{sec:quellen}), (3) den Mietvertrags-Check mit den über ihn
@@ -423,9 +411,9 @@ Menschen im Alltag an das Recht haben (Familie und Erbe, Arbeit und Sozialversic
 Schulden, Unternehmen und Steuern, Strafe und Verwaltung, Staat und Bürger), ist ein breiter Anfang gemacht:
 Für jede dieser Gruppen gibt es durchgerechnete Fälle und beantwortete Fragen, seit dem 11.~Dezember 2026
 zusätzlich die Grundrechte-Gruppe mit eigener Karte (Abschnitt~\ref{sec:grundrechte}) sowie weitere
-Alltagsgesetze der Ringe~15 und~16 (darunter Gleichbehandlung nach dem GlBG, Führerscheinrecht nach FSG und
-FSG-GV, Timesharing nach dem TNG~2011, Bauträgervertragsrecht nach dem BTVG, Schülerbeihilfen nach dem SchBG
-und Bundespräsidentenwahlrecht nach dem BPräsWG, teils durch externe Beiträge auf GitHub). Vollständigkeit über das
+Alltagsgesetze aus Ring~16 (Gleichbehandlung nach dem GlBG, Führerscheinrecht nach FSG und FSG-GV) und aus externen
+Beiträgen auf GitHub (darunter Timesharing nach dem TNG~2011, Bauträgervertragsrecht nach dem BTVG, Schülerbeihilfen
+nach dem SchBG und Bundespräsidentenwahlrecht nach dem BPräsWG). Vollständigkeit über das
 gesamte Recht besteht nicht. Eine Ausnahme als Ziel ist das Abgabenrecht: Dort hat jede geltende Abgabe der Übersicht in
 Abschnitt~\ref{sec:steuern} ein Modul oder einen genannten Grund, warum nicht, auch wenn die Übersicht selbst nicht
 vollständig ist.
@@ -672,9 +660,10 @@ ergäbe (\enquote{a oder nicht a}), aber nie ein Ergebnis, das eine spätere Ent
 dieser Ordnung. Daraus folgt der Satz, auf den es ankommt: Hat ein aus Wertungen zusammengesetzter Ausdruck schon einen bestimmten
 Wert, solange eine Wertung offen ist, behält er ihn bei jeder Entscheidung dieser Wertung (\code{ausdruck\_bestimmt\_bleibt}). Umgekehrt zeigt
 \code{voreinstellung\_entscheidet\_bei\_offen}, dass bei einem \code{Bool} mit Voreinstellung allein die Voreinstellung das
-Ergebnis bestimmt, wenn niemand die Wertung getroffen hat. Zentrale Schablonen (\datei{EMRK/Eingriff.lean},
-\datei{StGG/Grundrechte.lean}) sowie zahlreiche Module (u.\,a.\ WEG, StGB, StPO, MRG, UWG, ABGB, DSG, IFG, UIG) sind
-inzwischen auf \code{Grundlagen.Wertung} umgestellt; die verbliebenen Altlasten werden schrittweise unter der Kontrolle des
+Ergebnis bestimmt, wenn niemand die Wertung getroffen hat. Die Grundrechte-Schablonen (\datei{EMRK/Eingriff.lean}, \datei{StGG/Grundrechte.lean}) und das Datenschutzrecht
+(\datei{DSG/}) sind vollständig auf \code{Grundlagen.Wertung} umgestellt; in zahlreichen weiteren Modulen (u.\,a.\
+ABGB, StPO, MRG, WEG, UWG, IFG, UIG) ist die Umstellung begonnen, aber noch nicht abgeschlossen (Bestand:
+\datei{verify/bool\_defaults.json}), und die verbliebenen Altlasten werden schrittweise unter der Kontrolle des
 Kernlogik-Gates (\datei{verify/kernlogik.py}) abgebaut.
 
 Wo die Rechtsprechung eine Wertung als Abwägung mehrerer Umstände beschreibt, geht das Modell einen Schritt weiter
@@ -705,10 +694,10 @@ Die österreichischen Grundrechte sind über mehrere Verfassungsquellen verstreu
 Europäische Menschenrechtskonvention (EMRK) samt Zusatzprotokollen, das B-VG und eigene Bundesverfassungsgesetze
 (etwa das PersFrBVG, das BVG über die Rechte von Kindern und das BVG gegen rassische Diskriminierung), Minderheitenrechte
 (Staatsvertrag von St.~Germain, Staatsvertrag von Wien, Volksgruppengesetz) sowie Datenschutz (§~1 DSG) und
-Gleichbehandlung (GlBG). Die Bibliothek modelliert sie nicht Artikel für Artikel als isolierte Funktionen, sondern über
-\ZGrundrechteSchablonen{} gemeinsame Prüfschablonen: Freiheitsrechte mit Gesetzesvorbehalt (\datei{EMRK/Eingriff.lean},
-\datei{StGG/Grundrechte.lean}), Gleichheit, geschlossene Freiheitsentzugsgründe, unabwägbare Rechte, Verfahrensgarantien,
-Leistungsansprüche, verfassungsrechtlicher Rang und Rechtsschutzwege zum VfGH. Schutzbereich, gesetzliche Grundlage,
+Gleichbehandlung (GlBG). Die Prüffunktionen der einzelnen Artikel folgen \ZGrundrechteSchablonen{} gemeinsamen Prüfschablonen:
+Freiheitsrechte mit Gesetzesvorbehalt (\datei{EMRK/Eingriff.lean}), Gleichheit (\datei{StGG/Grundrechte.lean}),
+geschlossene Freiheitsentzugsgründe, unabwägbare Rechte, Verfahrensgarantien, Leistungsansprüche,
+verfassungsrechtlicher Rang und Rechtsschutzwege bei Grundrechtsverletzungen. Schutzbereich, gesetzliche Grundlage,
 Zielverfolgung und Verhältnismäßigkeit bzw.\ Ungleichbehandlung und Sachlichkeit sind dabei als dreiwertige
 \code{Wertung} mit Voreinstellung \code{.offen} modelliert; bei offener Wertung liefert die Schablone einen eigenen
 Offen-Ausgang, nie \enquote{zulässig}.
@@ -732,15 +721,17 @@ eine wiederverwendbare \code{Pflicht} aus Partei, Handlung, Frist (gerechnet mit
 (\code{ja} = erfüllt, \code{nein} = verletzt, \code{offen}); ohne Ausschluss eines Hinderungsgrunds bleibt eine abgelaufene
 Frist \code{offen}, nicht \enquote{verletzt}. Für jede Pflicht und jede Ereignisliste sind Eindeutigkeit unabhängig von
 Reihenfolge und Doppelungen (\code{zustand\_perm}, \code{zustand\_gleiche\_ereignisse}), Stabilität gegenüber künftigen
-Ereignissen (\code{zustand\_nach\_stichtag}), Monotonie bei Verfeinerung der Wertungen (\code{zustand\_bestimmt\_bleibt}),
-Irreversibilität einer einmal eingetretenen Verletzung (\code{verletzt\_bleibt}) sowie beidseitige Fristgrenzen
-(\code{letzter\_tag\_erfuellt}, \code{naechster\_tag\_verletzt}, \code{monatsfrist\_grenzen\_allgemein}) bewiesen.
+Ereignissen (\code{zustand\_nach\_stichtag}), Monotonie bei Verfeinerung der Wertungen (\code{zustand\_bestimmt\_bleibt})
+und Irreversibilität einer einmal eingetretenen Verletzung bei späteren Ereignissen (\code{verletzt\_bleibt}) bewiesen;
+dazu kommen beidseitige Fristgrenzen für jede Pflicht, deren Beginn nicht nach dem Ende liegt, mit genau einer Handlung
+(\code{letzter\_tag\_erfuellt}), bei ausgeschlossenem Hinderungsgrund (\code{naechster\_tag\_verletzt}) und für
+Monatsfristen ab dem Jahr~2000 (\code{monatsfrist\_grenzen\_allgemein}).
 
 Um solche Abläufe für Leserinnen und Leser sichtbar zu machen, übersetzt \datei{Grundlagen/Diagramm.lean} Zustandsmodelle
 in Graphviz-DOT-Text (\code{Diagramm.toDot}); das Skript \datei{tools/dot\_export.sh} erzeugt die Diagramme für die
 Webseite (\datei{site/dot.md}) und prüft mit \code{--pruefen}, dass die eingecheckten DOT-Dateien dem Lean-Stand entsprechen.
-Bewiesen ist dabei nicht nur das Rechtsmodell, sondern auch der Export selbst: Alle Knoten und Kanten erscheinen im
-DOT-Text (\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), und genau der Knoten des aktuellen Zustands wird
+Bewiesen ist dabei nicht nur das Rechtsmodell, sondern auch der Export selbst: Alle Knoten und Kanten erscheinen in den
+Zeilen des DOT-Texts (\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), und genau der Knoten des aktuellen Zustands wird
 markiert (\code{Pflicht.diagramm\_markiert\_zustand}). Drei Anwendungsmodule zeigen die Schablone und den Export im Einsatz:
 Nachfrist und Rücktritt nach §~918 ABGB (\datei{ABGB/Verzug.lean}), die Rücktrittsfrist nach §~3 KSchG
 (\datei{KSchG/RuecktrittAblauf.lean}, mit bewiesener Äquivalenz zur bestehenden Fristrechnung) sowie die Eingriffsprüfung
@@ -776,8 +767,8 @@ zitiert: Jedes Zitat über 25~Zeichen muss dort stehen, Auslassungen trennen Bru
 verfälschte Zitate, keine falsch zugeordneten oder falsch verstandenen. Zitate aus Entscheidungen kann es nicht
 bestätigen; es meldet sie, und der Autor prüft sie am Entscheidungstext. Das Werkzeug läuft beim Bau eines Pakets, nicht
 in der CI. Vor jedem Commit laufen der Build ohne Warnungen, eine Prüfung, dass
-jedes Modul seine Quellen nennt, der Axiom-Check, Tests des RIS-Werkzeugs und der Bau der Webseite, der jeden Namen
-im Text gegen die API auflöst (nächster Abschnitt).
+jedes Modul seine Quellen nennt und die Kernlogik-Regeln einhält (\datei{verify/check\_sources.sh}), der Axiom-Check,
+Tests des RIS-Werkzeugs und der Bau der Webseite, der jeden Namen im Text gegen die API auflöst (nächster Abschnitt).
 
 Für Rechtsprechung gilt eine strenge Regel: Was einem Rechtssatz zugeschrieben wird, muss in seinem
 Wortlaut stehen. Weitergehende Schlüsse sind als Analogie oder Lehrmeinung zu kennzeichnen. Sekundärquellen
@@ -877,9 +868,8 @@ Derselbe Fall zeigt die Grenze des Tests. Eine spätere Entscheidung rechnet bei
 die Zeiträume vor VfGH und VwGH getrennt;\footnote{VwGH 27.~1.~2022, Ra~2021/02/0198.} ob das die 365 Tage verringert,
 hängt an einem Tag, den der Entscheidungstext nicht nennt. Belastbar ist der Fall deshalb nur für den getesteten Punkt
 (Fristende am Sonntag, Erlassung am Montag); die Abweichung steht als Spannung im Kopf von
-\datei{VStG/Verjaehrung.lean}. Praxisfall~1 war der erste Fall, der eine Korrektur des Modells erzwang; auch bei den
-inzwischen \ZPraxisfaelle{} Praxisfällen bleibt die Aussage bescheiden: Sie sind gemessen am Umfang der Bibliothek wenige,
-bei Fall~14 bleibt eine Abweichung von 50~Cent im Bescheid der Behörde unerklärt (der
+\datei{VStG/Verjaehrung.lean}. Die \ZPraxisfaelle{} Praxisfälle bleiben eine bescheidene Probe: Sie sind gemessen am
+Umfang der Bibliothek wenige, bei Fall~14 bleibt eine Abweichung von 50~Cent im Bescheid der Behörde unerklärt (der
 VwGH nennt keinen Betrag), und für viele Gebiete gibt es keine gefestigte Rechtsprechung mit Zahlen.
 
 \subsection{Reviews und Issues}\label{sec:reviews}
@@ -911,8 +901,7 @@ sie um eins daneben.} Die \ZahlReviewsPakete{} Reviews von Paketen, die ihre Fun
 oder Rundungsrichtungen, \ZahlFundeZwei{} direkte sachliche Widersprüche, \ZahlFundeDrei{} überzogene Behauptungen und
 \ZahlFundeVier{} kleinere Unschärfen. In \ZahlReviewsSchwererFund{} der \ZahlReviewsPakete{} Reviews stand mindestens ein Fund
 der ersten beiden Klassen. Das ist keine Fehlerquote der Bibliothek: Gezählt sind Funde vor ihrer Korrektur, ein Review
-deckt oft mehrere Pakete, und was auch das Review übersehen hat, steht in keiner Zählung. Es zeigt aber, dass fast jedes
-Review in den Paketen, die es prüfte, mindestens einen Fund der Klassen 1 oder 2 meldete. Wie viele Fehler nach dem Review bleiben, ist nicht gemessen
+deckt oft mehrere Pakete, und was auch das Review übersehen hat, steht in keiner Zählung. Es zeigt aber, dass rund vier von fünf Reviews in den Paketen, die sie prüften, mindestens einen Fund der Klassen 1 oder 2 meldeten. Wie viele Fehler nach dem Review bleiben, ist nicht gemessen
 (Abschnitt~\ref{sec:grenzen}).
 
 Die \ZReviewsRing{} Reviews der Module zu den Steuern und Abgaben (Abschnitt~\ref{sec:steuern}) zeigen, welche
@@ -1115,7 +1104,7 @@ nennt im Bericht, welcher Lesart er folgt:
 
 \begin{enumerate}
   \item Gilt der Befristungsabschlag des §~16 Abs~7 MRG auch, wenn die Befristung nicht durchsetzbar ist?
-    Der Wortlaut spricht vom \enquote{befristeten Hauptmietvertrag (§~29 Abs.~1 Z~3)}. Der Prüfer setzt den
+    Der Wortlaut nennt den Abschlag bei Vorliegen eines \enquote{befristeten Hauptmietvertrags (§~29 Abs.~1 Z~3)}. Der Prüfer setzt den
     Abschlag nur bei wirksamer Befristung an und nennt die Zahlen der anderen Lesart. Im Beispiel macht das
     158,55~Euro im Monat aus.
   \item Wie verhalten sich §~6 Abs~1 Z~5 KSchG und §~1 Abs~4 MieWeG bei einer Wertsicherung nur nach oben?
@@ -1158,7 +1147,7 @@ Gemeindeabgaben und die abgeschafften Abgaben; Landes- und Gemeindeabgaben stehe
 Die Liste hat \ZSteuernZeilen{} Zeilen; das ist die Zahl der Zeilen, keine amtliche Zählung. Eine Veröffentlichung, die
 die oft genannte Zahl \enquote{über 100 Steuern} belegt, haben wir nicht gefunden, und sie hängt davon ab, was man
 mitzählt. \ZSteuernAbgeschafft{} Zeilen sind abgeschaffte Abgaben; sie stehen drin, weil das FAG 2024 manche noch
-nennt. Davon haben \ZSteuernModell{} ein Modul. Ohne Modul sind vierzehn Zeilen: neun abgeschaffte Abgaben, zwei Kammerumlagen
+nennt. Von den \ZSteuernZeilen{} Zeilen haben \ZSteuernModell{} ein Modul. Ohne Modul sind vierzehn Zeilen: neun abgeschaffte Abgaben, zwei Kammerumlagen
 (Ziviltechniker, Rechtsanwälte) und drei Tiroler Landesmauten (Zillertaler Höhenstraße, Hinterriß-Eng, Kaiserbachtalweg),
 jeweils mit Begründung in der Anmerkung. \enquote{Modelliert} heißt nur, dass die
 Regeln der Abgabe oder ein Teil davon in einem Modul stehen; was fehlt, nennt der Dateikopf. Die Liste ist nicht
@@ -1248,8 +1237,8 @@ heißt: fehlt gegenüber dem Modell, nicht gegenüber dem Gesetz.
   \item \textbf{Das Modell ist nicht das Gesetz.} Ein Beweis zeigt, dass ein Satz aus den Definitionen folgt.
     Ob die Definitionen das Gesetz richtig wiedergeben, prüfen Reviews durch Sprachmodelle, nicht der
     Kernel. Reviews irren ebenfalls; sie werden ihrerseits gegen Code und RIS geprüft.
-  \item \textbf{Die Prüfung ist nicht unabhängig.} Paket, Review und die Nachprüfung des Reviews schreiben Sprachmodelle
-    derselben Familie. Sie lesen dieselben Quellen und kennen die Lesart des Modells; ihre Fehler können gleichgerichtet
+  \item \textbf{Die Prüfung ist nicht unabhängig.} Paket, Review und die Nachprüfung des Reviews schreiben überwiegend Sprachmodelle
+    derselben Familie (ergänzend ein zweites Modell, Abschnitt~\ref{sec:ki}). Sie lesen dieselben Quellen und kennen die Lesart des Modells; ihre Fehler können gleichgerichtet
     sein, und dann findet das Review sie nicht. Eine unabhängige Nachrechnung, bei der ein zweiter Agent nur aus dem Wortlaut
     rechnet, ohne den Code des ersten zu sehen, ist vorgesehen, aber zurückgestellt.
   \item \textbf{Die eigene Fehlerquote ist unbekannt.} Abschnitt~\ref{sec:reviews} zählt Funde, nicht verbliebene Fehler.
@@ -1279,7 +1268,7 @@ heißt: fehlt gegenüber dem Modell, nicht gegenüber dem Gesetz.
     stehen oft nur im Landesgesetzblatt und nicht im konsolidierten Landesrecht; eine Suche im RIS kann sie
     übersehen, und die Reviews haben solche Lücken gefunden (Abschnitt~\ref{sec:reviews}). Das Modell sagt deshalb nie
     \enquote{gibt es nicht}, aber auch ein \enquote{nicht gefunden} ist nur so gut wie die Suche.
-  \item \textbf{Praxisfälle sind wenige und prüfen nur einen Punkt.} Es gibt \ZPraxisfaelle{} davon, einzelne mit
+  \item \textbf{Praxisfälle sind wenige und prüfen nur einen Punkt.} Es gibt \ZPraxisfaelle{} davon, drei mit
     Vorbehalt (Abschnitt~\ref{sec:praxis}). Ein Praxisfall zeigt, dass das Modell an einer Stelle mit einer Entscheidung
     übereinstimmt, nicht, dass es das Gebiet richtig abbildet.
   \item \textbf{Die Abgabenliste kennt nur einfache Haushalte.} Die Lebenslage hat eine Jahresrechnung der Lohnsteuer,
@@ -1303,14 +1292,14 @@ die Richtung vor: Er wählt die Gebiete, entscheidet die Arbeitsweise und die Re
 offene Fragen öffentliche Issues werden, oder den Abschnitt \enquote{Spannungen}) und gibt frei, was
 veröffentlicht wird. Daneben fließen externe Beiträge über Pull Requests auf GitHub ein (die derselben Review-Pflicht
 unterliegen), und für die Vorrecherche offener Issues, das Kernlogik-Audit (\datei{reviews/2026-12-11-kernlogik-audit.md})
-sowie die Aktualisierung auf Version~1.6 und deren englische Übersetzung wurde ergänzend ein zweites Sprachmodell (Gemini)
-herangezogen; seine Befunde und Texte werden von Claude und Harald Schilly gegen Code und RIS geprüft. Dieses Paper hat in
+sowie einen Entwurf der Version~1.6 und ihrer englischen Übersetzung wurde ergänzend ein zweites Sprachmodell (Gemini)
+herangezogen; seine Befunde und Texte werden von Claude (Review) und Harald Schilly gegen Code und RIS geprüft. Dieses Paper hat in
 seinen Fassungen bis Version~1.5 Claude geschrieben; Harald Schilly hat Richtung und Inhalt vorgegeben und es durchgesehen.
 
 Der Kernel macht die Beweise unabhängig davon, wer sie geschrieben hat, überprüfbar. Für alles, was der
 Kernel nicht prüft, also die Treue der Modelle zum Gesetz und die Richtigkeit der Zitate, verlassen wir uns
-auf die Quellendisziplin, die Praxisfälle und die Reviews. Auch diese Prüfungen schreiben und führen Sprachmodelle
-derselben Familie; was daraus für ihre Unabhängigkeit folgt, steht in Abschnitt~\ref{sec:grenzen}.
+auf die Quellendisziplin, die Praxisfälle und die Reviews. Auch diese Prüfungen schreiben und führen überwiegend Sprachmodelle
+derselben Familie (ergänzend ein zweites Modell, siehe oben); was daraus für ihre Unabhängigkeit folgt, steht in Abschnitt~\ref{sec:grenzen}.
 
 \section{Ausblick}\label{sec:ausblick}
 
@@ -1339,8 +1328,8 @@ Zufallsstichprobe, veröffentlicht mit allen Urteilen, nach dem Vorbild Kanadas.
 ob die Sätze das Modell festlegen. Viertens, wenn die Mittel reichen, eine unabhängige Nachrechnung aus dem Wortlaut.
 
 Für die Methodenschicht und die Kernlogik (Abschnitte~\ref{sec:aufbau}, \ref{sec:auslegung} und~\ref{sec:wertung}) liegen drei
-Schritte nahe. Erstens ist ein wesentlicher Teil der Wertungen bereits umgestellt (Grundrechte-Schablonen sowie zahlreiche
-Bestandsmodule) und neue stille \code{Bool}-Voreinstellungen sind durch das statische Gate (\datei{verify/kernlogik.py})
+Schritte nahe. Erstens ist ein Teil der Wertungen bereits umgestellt (Grundrechte-Schablonen sowie das Datenschutzrecht vollständig,
+weitere Bestandsmodule teilweise) und neue stille \code{Bool}-Voreinstellungen sind durch das statische Gate (\datei{verify/kernlogik.py})
 gesperrt; als Nächstes folgen eine gemeinsame Typklassen-Schnittstelle für Verfeinerung und Monotonie sowie der schrittweise
 Abbau der verbliebenen Altlasten in \datei{verify/bool\_defaults.json}. Zweitens die allgemeine Werktagsverschiebung bei
 Fristen sowie Entscheidungstexte als Präjudizien der Abwägung, mit Sachverhalt und Ergebnis, wie das Gericht sie festgestellt
@@ -1360,7 +1349,7 @@ Begriffe hin. Daraus sind die Abschnitte~\ref{sec:auslegung} und~\ref{sec:wertun
 \section*{Verfügbarkeit}
 
 Quellcode, Reviews und Issues: \url{https://github.com/haraldschilly/austrian-law-lean} (Apache-Lizenz~2.0).
-Die Gesetzestexte stammen aus dem RIS (CC~BY~4.0). Webseite mit Fragen, Fällen, Praxisfällen, Befunden, Spannungen, der Übersicht der Steuern und
+Die Gesetzestexte stammen aus dem RIS (CC~BY~4.0). Webseite mit Fragen, Fällen, Praxisfällen, Befunden, Spannungen, Karte Grundrechte, Abläufen als Diagramme, der Übersicht der Steuern und
 Abgaben und API-Dokumentation: \url{https://dev.harald.schil.ly/austrian-law-lean/}.
 
 Der Mietvertrags-Check steht in \path{AustrianLawLean/Pruefungen/Mietvertragscheck.lean}; der Prüfbericht erscheint
