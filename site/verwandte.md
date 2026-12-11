@@ -13,7 +13,7 @@ hierher. Eine Übersicht in einer Zeile je Projekt:
 - Italien: [dg996/dvns-law](https://github.com/dg996/dvns-law), staatliches Recht seit 1861 und Regionalrecht.
 - Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan), die Verfassung mit allen Änderungen.
 - Österreich: [Offenes Recht](https://offenesrecht.at/), Plattform mit Bereich „Law as Code“.
-- Weitere: [Catala](https://github.com/catalalang/catala), [lexifina/global-law](https://github.com/lexifina/global-law).
+- Weitere: [Catala](https://github.com/catalalang/catala), [L4 (Legalese)](https://legalese.com/l4), [lexifina/global-law](https://github.com/lexifina/global-law).
 - EU und deutschsprachig: [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean) (EU-Recht), dazu deutsches Recht und weitere Länder, siehe [Weitere Projekte in Lean](#weitere-projekte-in-lean).
 
 Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
@@ -278,6 +278,20 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
 
 - [Catala](https://github.com/catalalang/catala): Programmiersprache für Gesetze, u. a. im französischen Steuer- und
   Sozialrecht. Näher an diesem Projekt als die drei oben: Semantik statt Struktur, aber ohne Beweise.
+- [L4 (Legalese)](https://legalese.com/l4), [Referenz](https://legalese.com/l4/reference): eine eigene Sprache für Verträge und
+  Regeln, gedacht für Juristinnen und Juristen ohne Programmierkenntnisse (Apache-2.0, Stand 11. 12. 2026). Laut Referenz gibt es
+  Typen und Regeln in klassischer Logik (`DECIDE … MEANS … UNLESS`), Pflichten und Rechte mit Fristen und Folgen
+  (`PARTY … MUST/MAY/SHANT … WITHIN … HENCE/LEST`, Endzustände erfüllt oder verletzt, `#TRACE` über eine Ereignisliste),
+  Direktiven (`#EVAL`, `#CHECK`, `#ASSERT`), Bibliotheken für Datum, Währung und Verträge sowie Werkzeuge (Web-IDE, VS Code,
+  Bereitstellung als API oder MCP-Server, eine KI, die Prosa in L4 übersetzt). Gelesen wurden nur die Referenzseiten
+  (als Zusammenfassung abgerufen), nicht der Quellcode. Ein Beweis- oder Solver-Verfahren, eine Behandlung von Wertungen und
+  Ermessen, kodierte Gesetze und der Sprachraum stehen auf den gelesenen Seiten nicht; ob es sie gibt, haben wir nicht geprüft.
+  **Unterschied:** L4 ist eine eigene Sprache mit Auswertung; dieses Projekt schreibt in Lean 4 und lässt den Kernel Sätze über
+  alle Eingaben beweisen, mit Dreiwertigkeit (ja, nein, offen) für Wertungen und mit Normtexten und Rechtssätzen aus dem RIS.
+  Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den Lean-Code, und Lean lässt
+  sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone (Partei, Handlung,
+  Frist, Folge, Ausgang erfüllt, verletzt oder offen) können wir in Lean selbst bauen, mit Beweisen über Eindeutigkeit und
+  Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen wäre eine eigene Seite.
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.
 - Im Paper zitiert, ohne eigenes Repository: das britische Staatsangehörigkeitsgesetz als Logikprogramm (Sergot u. a.,
