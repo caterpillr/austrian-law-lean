@@ -66,7 +66,9 @@ Rechtsprechung zu den Klassen 1 und 2, zum Alter des Betreibers oder zum Einflug
 * `bewilligung_nur_bei_beidem`: Die Bewilligung für Klasse 1 ist nur zu erteilen, wenn Lufttüchtigkeit glaubhaft ist **und** Sicherheit und
   Lärm unbedenklich sind; fehlt eines, nennt das Ergebnis den Mangel.
 * `betrieb_entbindet_nicht`: Ein nach §§ 24f bis 24k zulässiger Betrieb ist nicht automatisch datenschutzrechtlich zulässig (§ 24l); das
-  Modell zeigt es mit `DSG.Grundrecht.beurteile` als Beispiel (das Gesetz verweist auf Art 5 ff DSGVO, nicht auf § 1 DSG; siehe unten).
+  Modell zeigt es mit `DSG.Grundrecht.verwendungZulaessig` als Beispiel (das Gesetz verweist auf Art 5 ff DSGVO, nicht auf § 1 DSG; siehe unten).
+  Monotonie, Bestimmtheitserhalt und Exaktheit von `aufnahme` über `Datum` und `Eingriff` sind bewiesen (`aufnahme_monoton`,
+  `aufnahme_bestimmt_bleibt`, `aufnahme_exakt`).
 * `einflug_oesterreichisch`: Einflüge mit österreichischer Staatszugehörigkeit brauchen nie eine Bewilligung nach § 24k.
 
 ## Nicht modelliert
@@ -273,26 +275,87 @@ inductive Aufnahme where
   | betriebUnzulaessig
   /-- Der Betrieb ist zulässig, aber die Aufnahme verletzt die Rechte Dritter (§ 24l). -/
   | persoenlichkeitsrechteVerletzt
+  /-- Der Betrieb ist zulässig, aber die datenschutzrechtliche Beurteilung ist offen (AP 177). -/
+  | datenschutzOffen
   /-- Betrieb und Aufnahme sind nach diesem Modell zulässig. -/
   | zulaessig
   deriving DecidableEq, Repr
 
+/-- Informationsordnung auf `Aufnahme`: `datenschutzOffen` wird durch jedes bestimmte Ergebnis verfeinert. -/
+def Aufnahme.Verfeinert (a b : Aufnahme) : Prop :=
+  a = .datenschutzOffen ∨ a = b
+
 /-- § 24l LFG als Beispiel: Zulässiger Betrieb und Wahrung der Persönlichkeitsrechte Dritter sind getrennt zu prüfen. Die Beurteilung des
-    Datenschutzes ist hier `DSG.Grundrecht.beurteile` (§ 1 DSG), stellvertretend für die Pflichten, auf die § 24l verweist (Art 5 ff DSGVO). -/
-def aufnahme (betriebZulaessig : Bool) (datenschutz : DSG.Grundrecht.Beurteilung) : Aufnahme :=
+    Datenschutzes verwendet hier `DSG.Grundrecht.verwendungZulaessig` (§ 1 Abs 1 und 2 DSG), stellvertretend für die Pflichten, auf die § 24l
+    verweist (Art 5 ff DSGVO). Weil `verwendungZulaessig` exakt ist, liefert `aufnahme` bei feststehender Rechtfertigung (etwa `zustimmung = ja`)
+    auch bei offenem `Datum` unmittelbar `zulaessig` und bei echter Unentschiedenheit ehrlich `datenschutzOffen`, nie voreilig `zulaessig`. -/
+def aufnahme (betriebZulaessig : Bool) (d : DSG.Grundrecht.Datum) (e : DSG.Grundrecht.Eingriff) : Aufnahme :=
   if !betriebZulaessig then .betriebUnzulaessig
-  else if datenschutz = .unzulaessig then .persoenlichkeitsrechteVerletzt
-  else .zulaessig
+  else match DSG.Grundrecht.verwendungZulaessig d e with
+    | .ja => .zulaessig
+    | .nein => .persoenlichkeitsrechteVerletzt
+    | .offen => .datenschutzOffen
+
+/-- **Satz (Monotonie, `aufnahme`, AP 177).** -/
+theorem aufnahme_monoton (betriebZulaessig : Bool) {d d' : DSG.Grundrecht.Datum}
+    {e e' : DSG.Grundrecht.Eingriff} (hd : d.Verfeinert d') (he : e.Verfeinert e') :
+    Aufnahme.Verfeinert (aufnahme betriebZulaessig d e) (aufnahme betriebZulaessig d' e') := by
+  have hv := DSG.Grundrecht.verwendungZulaessig_monoton hd he
+  unfold aufnahme
+  cases betriebZulaessig
+  · exact Or.inr rfl
+  · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+    cases h1 : DSG.Grundrecht.verwendungZulaessig d e <;>
+      cases h2 : DSG.Grundrecht.verwendungZulaessig d' e' <;>
+      simp_all [Aufnahme.Verfeinert, Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `aufnahme`, AP 177).** -/
+theorem aufnahme_bestimmt_bleibt (betriebZulaessig : Bool) {d d' : DSG.Grundrecht.Datum}
+    {e e' : DSG.Grundrecht.Eingriff} (hd : d.Verfeinert d') (he : e.Verfeinert e')
+    (hb : aufnahme betriebZulaessig d e ≠ .datenschutzOffen) :
+    aufnahme betriebZulaessig d' e' = aufnahme betriebZulaessig d e := by
+  rcases aufnahme_monoton betriebZulaessig hd he with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+/-- **Satz (Exaktheit, `aufnahme`, AP 177):** Liefert `aufnahme betriebZulaessig d e` den Ausgang
+    `datenschutzOffen`, so existieren zwei vollständig entschiedene Verfeinerungspaare `(d1, e1)` und
+    `(d2, e2)` mit den Ergebnissen `zulaessig` und `persoenlichkeitsrechteVerletzt`. -/
+theorem aufnahme_exakt (betriebZulaessig : Bool) (d : DSG.Grundrecht.Datum) (e : DSG.Grundrecht.Eingriff)
+    (ho : aufnahme betriebZulaessig d e = .datenschutzOffen) :
+    ∃ d1 d2 : DSG.Grundrecht.Datum, ∃ e1 e2 : DSG.Grundrecht.Eingriff,
+      d.Verfeinert d1 ∧ d.Verfeinert d2 ∧ e.Verfeinert e1 ∧ e.Verfeinert e2 ∧
+      d1.entschieden ∧ d2.entschieden ∧ e1.entschieden ∧ e2.entschieden ∧
+      aufnahme betriebZulaessig d1 e1 = .zulaessig ∧
+      aufnahme betriebZulaessig d2 e2 = .persoenlichkeitsrechteVerletzt := by
+  cases betriebZulaessig
+  · simp [aufnahme] at ho
+  · have hvo : DSG.Grundrecht.verwendungZulaessig d e = .offen := by
+      unfold aufnahme at ho
+      cases hv : DSG.Grundrecht.verwendungZulaessig d e <;> simp_all
+    obtain ⟨d1, d2, e1, e2, hd1, hd2, he1, he2, hed1, hed2, hee1, hee2, hv1, hv2⟩ :=
+      DSG.Grundrecht.verwendungZulaessig_exakt d e hvo
+    exact ⟨d1, d2, e1, e2, hd1, hd2, he1, he2, hed1, hed2, hee1, hee2,
+      by simp [aufnahme, hv1], by simp [aufnahme, hv2]⟩
 
 /-- Befund (§ 24l): Ein zulässiger Betrieb schließt eine Verletzung der Persönlichkeitsrechte nicht aus. -/
 theorem betrieb_entbindet_nicht :
-    aufnahme true .unzulaessig = .persoenlichkeitsrechteVerletzt := by
+    aufnahme true DSG.Grundrecht.beispielDatum { DSG.Grundrecht.beispielPrivat with zustimmung := .nein }
+      = .persoenlichkeitsrechteVerletzt := by
   decide
 
-/-- Beispiele: jeder Ausgang von `aufnahme` kommt vor. -/
+/-- Beispiele: jeder Ausgang von `aufnahme` (einschließlich `datenschutzOffen` und der exakten Freigabe bei
+    Zustimmung trotz offenem `Datum`) kommt vor. -/
 theorem aufnahme_beispiele :
-    aufnahme false .zulaessig = .betriebUnzulaessig ∧ aufnahme true .unzulaessig = .persoenlichkeitsrechteVerletzt ∧
-    aufnahme true .zulaessig = .zulaessig ∧ aufnahme true .keinGeheimhaltungsanspruch = .zulaessig := by
+    aufnahme false DSG.Grundrecht.beispielDatum DSG.Grundrecht.beispielPrivat = .betriebUnzulaessig ∧
+    aufnahme false {} { eingreifer := .privat } = .betriebUnzulaessig ∧
+    aufnahme true DSG.Grundrecht.beispielDatum { DSG.Grundrecht.beispielPrivat with zustimmung := .nein }
+      = .persoenlichkeitsrechteVerletzt ∧
+    aufnahme true {} { eingreifer := .privat } = .datenschutzOffen ∧
+    aufnahme true DSG.Grundrecht.beispielDatum { eingreifer := .privat } = .datenschutzOffen ∧
+    aufnahme true {} { eingreifer := .privat, zustimmung := .ja } = .zulaessig ∧
+    aufnahme true DSG.Grundrecht.beispielDatum DSG.Grundrecht.beispielPrivat = .zulaessig ∧
+    aufnahme true { allgemeinVerfuegbar := .ja } { eingreifer := .privat } = .zulaessig := by
   decide
 
 /-! ## Beispiele zu §§ 24f, 24g -/

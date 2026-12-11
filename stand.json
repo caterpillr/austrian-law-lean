@@ -7173,6 +7173,7 @@
       "dokumentnummer": "NOR12016939",
       "dateien": [
         "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
         "AustrianLawLean/EMRK/Schutzgueter.lean",
         "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
         "AustrianLawLean/Fragen/FamilieUndEhe.lean"
@@ -7186,6 +7187,7 @@
       "dokumentnummer": "NOR12016941",
       "dateien": [
         "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
         "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
         "AustrianLawLean/StGG/Schranken.lean"
       ]
@@ -7198,6 +7200,7 @@
       "dokumentnummer": "NOR12016942",
       "dateien": [
         "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/EingriffAblauf.lean",
         "AustrianLawLean/Faelle/Versammlung.lean",
         "AustrianLawLean/StGG/Art12.lean"
       ]
@@ -13078,7 +13081,8 @@
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
-        "AustrianLawLean/KSchG/Ruecktritt.lean"
+        "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/KSchG/RuecktrittAblauf.lean"
       ]
     },
     {
@@ -48538,6 +48542,17 @@
       "notiz": "Gewaltverbot in der Erziehung (Abs 2), nur als einfachgesetzliche Brücke zu Art 5 BVG Kinderrechte"
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "918",
+      "dokumentnummer": "NOR12018643",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
+    },
+    {
       "kurz": "BVG Kinderrechte",
       "gesetzesnummer": "20007136",
       "art": "§",
@@ -51346,6 +51361,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/KSchG/Ruecktritt.lean",
+        "AustrianLawLean/KSchG/RuecktrittAblauf.lean",
         "AustrianLawLean/Praxisfaelle/KschgRuecktritt1.lean"
       ]
     },
@@ -60198,6 +60214,15 @@
         "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
       ],
       "notiz": "VfGH G18/2014 (Aufhebung der Wortfolge „mindestens sechzehn Jahre“, Praxisfall 26)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §918",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "409 Treffer, mit Suchwort Nachfrist 41; Rechtssätze RS0018362, RS0018375, RS0018340 übernommen (Androhung des Rücktritts; Nachfrist als gewährte Frist); RS0018371, RS0018428, RS0018400, RS0018395 gelesen und nicht modelliert"
     },
     {
       "gesichtet": [],

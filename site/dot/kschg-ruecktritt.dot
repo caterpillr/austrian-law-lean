@@ -1,0 +1,12 @@
+digraph "Pflicht: Verbraucher, Rücktritt absenden" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflicht: Verbraucher, Rücktritt absenden"; labelloc=t; fontname="Helvetica";
+  "offen" [label="offen\nVerbraucher: Rücktritt absenden\nFrist 10. 3. 2027 bis 24. 3. 2028", fillcolor="#dbe9f7"];
+  "erfuellt" [label="rechtzeitig abgesendet\nRücktrittsfrist gewahrt (Abs 4)", fillcolor="#c7e9c0", peripheries=2];
+  "verletzt" [label="Frist versäumt\nFrist des Abs 1 abgelaufen", fillcolor="#f4b6b6", peripheries=2, penwidth=3];
+  "offen" -> "erfuellt" [label="Handlung bis 24. 3. 2028"];
+  "offen" -> "verletzt" [label="Fristablauf 24. 3. 2028 ohne Handlung, kein Hinderungsgrund", style=dashed];
+  "offen" -> "offen" [label="Fristablauf, Hinderungsgrund ja oder offen", style=dashed];
+}

@@ -91,10 +91,16 @@ Siehe auch die Hinweise in `Geheimhaltung.lean`, `Zugang.lean` und `Verfahren.le
 * **Börsennotierte sind ausgenommen (`boersennotiert_nie_informationspflichtig`):** Auch Unternehmungen
   unter beherrschendem Einfluss einer börsennotierten Gesellschaft (§ 13 Abs 3), selbst wenn der Bund
   zu 100 vH beteiligt ist.
+* **Offene Geheimhaltungswertung (§ 4 Abs 1 mit § 6 Abs 1 Z 7 lit a IFG, § 1 Abs 1 DSG):** Bleibt
+  `Geheimhaltung.geheim i.geheim` wegen einer offenen Wertung in `DSG.Grundrecht.Datum` offen
+  (`Geheimhaltung.Ergebnis.offen`), liefert `pflicht` den eigenen Offen-Ausgang `Pflicht.offenGeheimhaltung`,
+  nie `Pflicht.pflicht`. Monotonie, Bestimmtheitserhalt und Exaktheit über `Geheimhaltung.Lage.Verfeinert`
+  sind bewiesen (`pflicht_monoton`, `pflicht_bestimmt_bleibt`, `pflicht_exakt`).
 
 **Annahmen:** Ob eine Information einen allgemeinen Personenkreis betrifft und ob ein allgemeines
 Interesse noch angenommen werden kann, sind Parameter (unbestimmte Rechtsbegriffe). Die Einwohnerzahl ist die
-der Gemeinde zum maßgeblichen Zeitpunkt (das Gesetz sagt nicht, welcher; Parameter).
+der Gemeinde zum maßgeblichen Zeitpunkt (das Gesetz sagt nicht, welcher; Parameter). Die Prüfung von § 6
+IFG (`i.geheim`) übernimmt die dreiwertige Datenschutz-Wertung aus `IFG.Geheimhaltung`.
 
 ## Nicht modelliert
 
@@ -195,12 +201,31 @@ inductive Pflicht where
   | geheim
   /-- Nur ein Teil ist geheim, der Rest ist zu veröffentlichen (§ 6 Abs 2). -/
   | teilweiseGeheim
+  /-- Die Geheimhaltungsprüfung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG ist offen; ob
+      Veröffentlichungspflicht oder Geheimhaltung greift, steht nicht fest. -/
+  | offenGeheimhaltung
   /-- Kein allgemeines Interesse (mehr), keine Veröffentlichungspflicht (§ 4 Abs 1). -/
   | keinAllgemeinesInteresse
   /-- § 4 Abs 1 und Art 22a Abs 1 nennen diese Stelle nicht: keine Veröffentlichungspflicht nach
       diesen Bestimmungen. -/
   | nichtAdressat
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Pflicht`: `offenGeheimhaltung` wird durch jeden bestimmten Ausgang verfeinert. -/
+def Pflicht.Verfeinert (a b : Pflicht) : Prop :=
+  a = .offenGeheimhaltung ∨ a = b
+
+/-- Informationsordnung auf `Information`: verfeinert `geheim` über `Geheimhaltung.Lage.Verfeinert` und
+    lässt die übrigen Felder gleich. -/
+def Information.Verfeinert (i i' : Information) : Prop :=
+  i.entstehung = i'.entstehung ∧
+  i.allgemeinerPersonenkreis = i'.allgemeinerPersonenkreis ∧
+  i.vertragswertCent = i'.vertragswertCent ∧
+  i.interesseAngenommen = i'.interesseAngenommen ∧
+  i.geheim.Verfeinert i'.geheim
+
+/-- Alle Wertungsfelder einer `Information` (im Feld `geheim`) sind entschieden. -/
+def Information.entschieden (i : Information) : Prop := i.geheim.entschieden
 
 /-- § 4 Abs 1, § 20 Abs 3 IFG; Art 22a Abs 1 B-VG: Muss die Stelle die Information proaktiv
     veröffentlichen? Geprüft in dieser Reihenfolge: Adressat; kleine Gemeinde; Altbestand; Geheimhaltung;
@@ -218,6 +243,7 @@ def pflicht (s : Stelle) (i : Information) : Pflicht :=
     else match Geheimhaltung.geheim i.geheim with
       | .geheim => .geheim
       | .teilweise => .teilweiseGeheim
+      | .offen => .offenGeheimhaltung
       | .frei =>
         if i.allgemeinesInteresse && i.interesseAngenommen then .pflicht
         else .keinAllgemeinesInteresse
@@ -255,8 +281,115 @@ theorem grosser_vertrag_ist_allgemeines_interesse (i : Information) (w : Nat)
 theorem vertrag_ab_100000_pflicht (e : Tag) (w : Nat) (he : stichtag ≤ e) (hw : grosserVertragCent ≤ w) :
     pflicht .gericht { entstehung := e, vertragswertCent := some w } = .pflicht := by
   have h1 : ¬ e < stichtag := Nat.not_lt.mpr he
-  simp [pflicht, h1, Information.allgemeinesInteresse, hw, Geheimhaltung.geheim,
-    Geheimhaltung.Lage.grundVorhanden, Geheimhaltung.Z7.erfuellt, Geheimhaltung.Z7.interesseBetroffen]
+  simp [pflicht, h1, Information.allgemeinesInteresse, hw, Geheimhaltung.geheim]
+
+/-- **Satz (Monotonie, `pflicht`):** Verfeinerung der DSG-Wertung in `i.geheim` verfeinert das Ergebnis
+    von `pflicht`. -/
+theorem pflicht_monoton (s : Stelle) {i i' : Information} (h : i.Verfeinert i') :
+    Pflicht.Verfeinert (pflicht s i) (pflicht s i') := by
+  obtain ⟨he, hp, hv, hi, hg⟩ := h
+  have hgm := Geheimhaltung.geheim_monoton hg
+  have hai : i'.allgemeinesInteresse = i.allgemeinesInteresse := by
+    simp [Information.allgemeinesInteresse, hp, hv]
+  cases s with
+  | selbstverwaltung => exact Or.inr rfl
+  | privat _ => exact Or.inr rfl
+  | verwaltung n =>
+      cases n with
+      | none =>
+          simp only [pflicht, ← he, ← hi, hai, Bool.false_eq_true, ↓reduceIte]
+          by_cases hst : i.entstehung < stichtag
+          · simp [hst, Pflicht.Verfeinert]
+          · simp only [hst, ↓reduceIte]
+            cases h1 : Geheimhaltung.geheim i.geheim <;> cases h2 : Geheimhaltung.geheim i'.geheim <;>
+              simp_all [Pflicht.Verfeinert, Geheimhaltung.Ergebnis.Verfeinert]
+      | some m =>
+          simp only [pflicht, ← he, ← hi, hai]
+          by_cases hm : m < gemeindeGrenze
+          · simp [hm, Pflicht.Verfeinert]
+          · simp only [hm, decide_false, Bool.false_eq_true, ↓reduceIte]
+            by_cases hst : i.entstehung < stichtag
+            · simp [hst, Pflicht.Verfeinert]
+            · simp only [hst, ↓reduceIte]
+              cases h1 : Geheimhaltung.geheim i.geheim <;> cases h2 : Geheimhaltung.geheim i'.geheim <;>
+                simp_all [Pflicht.Verfeinert, Geheimhaltung.Ergebnis.Verfeinert]
+  | gericht =>
+      simp only [pflicht, ← he, ← hi, hai, Bool.false_eq_true, ↓reduceIte]
+      by_cases hst : i.entstehung < stichtag
+      · simp [hst, Pflicht.Verfeinert]
+      · simp only [hst, ↓reduceIte]
+        cases h1 : Geheimhaltung.geheim i.geheim <;> cases h2 : Geheimhaltung.geheim i'.geheim <;>
+          simp_all [Pflicht.Verfeinert, Geheimhaltung.Ergebnis.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `pflicht`).** -/
+theorem pflicht_bestimmt_bleibt (s : Stelle) {i i' : Information} (h : i.Verfeinert i')
+    (hb : pflicht s i ≠ .offenGeheimhaltung) : pflicht s i' = pflicht s i := by
+  rcases pflicht_monoton s h with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+/-- **Satz (Exaktheit, `pflicht`):** Liefert `pflicht s i` den Ausgang `Pflicht.offenGeheimhaltung`,
+    existieren zwei entschiedene Verfeinerungen `i1` und `i2` mit verschiedenen bestimmten Ergebnissen
+    (`geheim`/`teilweiseGeheim` einerseits und `pflicht`/`keinAllgemeinesInteresse` andererseits). -/
+theorem pflicht_exakt (s : Stelle) (i : Information) (ho : pflicht s i = .offenGeheimhaltung) :
+    ∃ i1 i2 : Information, i.Verfeinert i1 ∧ i.Verfeinert i2 ∧ i1.entschieden ∧ i2.entschieden ∧
+      pflicht s i1 ≠ pflicht s i2 := by
+  have fromOffen : ∀ (hgo : Geheimhaltung.geheim i.geheim = .offen)
+      (h1 : ∀ g, pflicht s { i with geheim := g } =
+        match Geheimhaltung.geheim g with
+        | .geheim => .geheim
+        | .teilweise => .teilweiseGeheim
+        | .offen => .offenGeheimhaltung
+        | .frei => if i.allgemeinesInteresse && i.interesseAngenommen then .pflicht else .keinAllgemeinesInteresse),
+      ∃ i1 i2 : Information, i.Verfeinert i1 ∧ i.Verfeinert i2 ∧ i1.entschieden ∧ i2.entschieden ∧
+        pflicht s i1 ≠ pflicht s i2 := by
+    intro hgo h1
+    obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := Geheimhaltung.geheim_exakt i.geheim hgo
+    refine ⟨{ i with geheim := g1 }, { i with geheim := g2 },
+      ⟨rfl, rfl, rfl, rfl, hg1⟩, ⟨rfl, rfl, rfl, rfl, hg2⟩, he1, he2, ?_⟩
+    rw [h1 g1, h1 g2, hres1, hres2]
+    cases i.geheim.nurTeil <;> cases (i.allgemeinesInteresse && i.interesseAngenommen) <;> decide
+  cases s with
+  | selbstverwaltung => simp [pflicht] at ho
+  | privat _ => simp [pflicht] at ho
+  | verwaltung n =>
+      cases n with
+      | none =>
+          simp only [pflicht, Bool.false_eq_true, ↓reduceIte] at ho
+          by_cases hst : i.entstehung < stichtag
+          · simp [hst] at ho
+          · simp only [hst, ↓reduceIte] at ho
+            have hgo : Geheimhaltung.geheim i.geheim = .offen := by
+              cases h1 : Geheimhaltung.geheim i.geheim with
+              | offen => rfl
+              | geheim | teilweise => simp [h1] at ho
+              | frei => rw [h1] at ho; dsimp only at ho; split at ho <;> cases ho
+            exact fromOffen hgo (fun g => by simp [pflicht, Information.allgemeinesInteresse, hst])
+      | some m =>
+          simp only [pflicht] at ho
+          by_cases hm : m < gemeindeGrenze
+          · simp [hm] at ho
+          · simp only [hm, decide_false, Bool.false_eq_true, ↓reduceIte] at ho
+            by_cases hst : i.entstehung < stichtag
+            · simp [hst] at ho
+            · simp only [hst, ↓reduceIte] at ho
+              have hgo : Geheimhaltung.geheim i.geheim = .offen := by
+                cases h1 : Geheimhaltung.geheim i.geheim with
+                | offen => rfl
+                | geheim | teilweise => simp [h1] at ho
+                | frei => rw [h1] at ho; dsimp only at ho; split at ho <;> cases ho
+              exact fromOffen hgo (fun g => by simp [pflicht, Information.allgemeinesInteresse, hm, hst])
+  | gericht =>
+      simp only [pflicht, Bool.false_eq_true, ↓reduceIte] at ho
+      by_cases hst : i.entstehung < stichtag
+      · simp [hst] at ho
+      · simp only [hst, ↓reduceIte] at ho
+        have hgo : Geheimhaltung.geheim i.geheim = .offen := by
+          cases h1 : Geheimhaltung.geheim i.geheim with
+          | offen => rfl
+          | geheim | teilweise => simp [h1] at ho
+          | frei => rw [h1] at ho; dsimp only at ho; split at ho <;> cases ho
+        exact fromOffen hgo (fun g => by simp [pflicht, Information.allgemeinesInteresse, hst])
 
 /-- Befund: Private und Selbstverwaltungskörper sind keine Adressaten der Veröffentlichungspflicht
     nach § 4 Abs 1. -/
@@ -284,14 +417,18 @@ theorem beispiele_privat :
        beherrscht := true } : Privat).informationspflichtig = true := by
   decide
 
-/-- Beispiele für `pflicht` (alle Ausgänge). Eine Stadt mit 12 000 Einwohnern, Tätigkeitsbericht 2026:
-    Pflicht; Gemeinde mit 4 200: freiwillig; Bericht von 2024: freiwillig; mit Geheimhaltung (Z 7 lit b
-    überwiegt): geheim, mit Teil: teilweise geheim; ohne allgemeines Interesse; Gemeinde ohne
-    Veröffentlichungspflicht im Gesetz (Selbstverwaltung). -/
+/-- Beispiele für `pflicht` (alle Ausgänge einschließlich `offenGeheimhaltung`). Eine Stadt mit 12 000
+    Einwohnern, Tätigkeitsbericht 2026: Pflicht; Gemeinde mit 4 200: freiwillig; Bericht von 2024:
+    freiwillig; mit Geheimhaltung (Z 7 lit b überwiegt): geheim, mit Teil: teilweise geheim; mit offenem
+    `DSG.Grundrecht.Datum` bei überwiegender und erforderlicher Geheimhaltung: `offenGeheimhaltung`; ohne
+    allgemeines Interesse; Gemeinde ohne Veröffentlichungspflicht im Gesetz (Selbstverwaltung). -/
 theorem beispiele_pflicht :
     let bericht : Information := { entstehung := tagNr 2026 3 1, allgemeinerPersonenkreis := true }
     let geheimLage : Geheimhaltung.Lage :=
       { z7 := { geschaeftsgeheimnis := true, ueberwiegt := true },
+        erforderlichUndVerhaeltnismaessig := true }
+    let offenLage : Geheimhaltung.Lage :=
+      { z7 := { personenbezogen := some {}, ueberwiegt := true },
         erforderlichUndVerhaeltnismaessig := true }
     pflicht (.verwaltung (some 12000)) bericht = .pflicht ∧
     pflicht (.verwaltung (some 4200)) bericht = .freiwillig ∧
@@ -299,6 +436,7 @@ theorem beispiele_pflicht :
     pflicht (.verwaltung none) { bericht with geheim := geheimLage } = .geheim ∧
     pflicht (.verwaltung none) { bericht with geheim := { geheimLage with nurTeil := true } }
       = .teilweiseGeheim ∧
+    pflicht (.verwaltung none) { bericht with geheim := offenLage } = .offenGeheimhaltung ∧
     pflicht (.verwaltung none) { bericht with allgemeinerPersonenkreis := false }
       = .keinAllgemeinesInteresse ∧
     pflicht (.verwaltung none) { bericht with interesseAngenommen := false }

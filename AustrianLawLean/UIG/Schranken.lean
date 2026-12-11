@@ -281,8 +281,11 @@ von vornherein gegebene Trennbarkeit als `Wertung`). (3) Die Äußerungsfrist de
 gelesen (siehe oben, Lesart). (4) Bei `pruefeDatenschutzNebenUIG` wird bei Kerndaten (`kern = KernDatenLage.kern _`) neben
 § 6 Abs 2 Z 3 UIG die Eingriffsrechtfertigung nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile`) herangezogen;
 bei Nicht-Kerndaten entscheidet allein das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht`) samt
-Abwägung nach Abs 4 (`abs4Ueberwiegt` als `Wertung`); ist der Personenbezug oder die Kerndatenlage offen, meldet die Funktion `DatenschutzErgebnis.offenDatenschutz`; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens
-formalisiert.
+Abwägung nach Abs 4 (`abs4Ueberwiegt` als `Wertung`); ist der Personenbezug (`PersonenDatenLage.offen`),
+das schutzwürdige Interesse (`DSG.Grundrecht.interesseBesteht d = .offen`), bei schutzwürdigem Personenbezug
+die Kerndatenlage (`KernDatenLage.offen`) oder bei Kerndaten die DSG-Eingriffsprüfung
+(`DSG.Grundrecht.beurteile d eingriff = .offen`) offen, meldet die Funktion
+`DatenschutzErgebnis.offenDatenschutz`; Detailfragen der Art 6 und 86 DSGVO sind nicht eigens formalisiert.
 
 ## Wertungen (AP 177)
 
@@ -291,8 +294,8 @@ Sämtliche unbestimmten Rechtsbegriffe, Beurteilungen und Abwägungen dieses Mod
 ohne stille Vorentscheidung modelliert: alle fünf Felder von `Abs1`, alle vier Felder von `Geschaeftsgeheimnis`,
 die Wertungsfelder von `Abs2` (`z1SicherheitVerteidigung`, `z2Umweltschutz`, `z5GeistigesEigentum`,
 `z6VertraulicheBeratung`, `z7Gerichtsverfahren`, `nurZpoUnerlangbar`) sowie `PersonenDatenLage` für
-`z3PersonenDaten` (Voreinstellung `PersonenDatenLage.offen`; die Wertungsfelder in `DSG.Grundrecht` (`Bool`)
-bleiben außerhalb dieses Moduls, und `PersonenDatenLage.offen` bündelt hier beide Dimensionen), `KernDatenLage`
+`z3PersonenDaten` (Voreinstellung `PersonenDatenLage.offen`; die Wertungsfelder in `DSG.Grundrecht.Datum`
+und `DSG.Grundrecht.Eingriff` sind seit AP 177 Teil 6 ebenfalls `Wertung` mit Voreinstellung `offen`), `KernDatenLage`
 für `SchrankenLage.kern` (Voreinstellung `KernDatenLage.offen`),
 `SchrankenLage.oeffentlichesInteresseUeberwiegt`, `InterneMitteilungPruefung.haetteBereitgestelltWerdenMuessen`,
 `InterneMitteilungPruefung.konkreteBeeintraechtigungAbsehbar` und `abwaegungAbs4`, der Parameter
@@ -454,22 +457,24 @@ inductive PersonenDatenLage where
   | betroffen (datum : Grundrecht.Datum)
   deriving DecidableEq, Repr
 
-/-- Informationsordnung auf `PersonenDatenLage`: `offen` wird durch jede konkrete Feststellung verfeinert. -/
+/-- Informationsordnung auf `PersonenDatenLage`: `offen` wird durch jede konkrete Feststellung verfeinert,
+    und `betroffen d` durch jede Verfeinerung von `d : Grundrecht.Datum`. -/
 def PersonenDatenLage.Verfeinert (p p' : PersonenDatenLage) : Prop :=
-  p = .offen ∨ p = p'
+  p = .offen ∨ p = p' ∨ ∃ d d', p = .betroffen d ∧ p' = .betroffen d' ∧ d.Verfeinert d'
 
 /-- Wertung für § 6 Abs 2 Z 3 UIG aus `PersonenDatenLage`. -/
 def PersonenDatenLage.grundVorhanden : PersonenDatenLage → Wertung
   | .offen => .offen
   | .keine => .nein
-  | .betroffen d => Wertung.ofBool (Grundrecht.interesseBesteht d)
+  | .betroffen d => Grundrecht.interesseBesteht d
 
 /-- **Satz (Monotonie von `PersonenDatenLage.grundVorhanden`).** -/
 theorem personenDatenLage_grundVorhanden_mono {p p' : PersonenDatenLage} (h : p.Verfeinert p') :
     Wertung.Verfeinert p.grundVorhanden p'.grundVorhanden := by
-  cases h with
-  | inl h => subst h; exact Wertung.offen_verfeinert _
-  | inr h => subst h; exact Wertung.verfeinert_refl _
+  rcases h with h | h | ⟨d, d', hp, hp', hd⟩
+  · subst h; exact Wertung.offen_verfeinert _
+  · subst h; exact Wertung.verfeinert_refl _
+  · subst hp; subst hp'; exact Grundrecht.interesseBesteht_monoton hd
 
 /-- § 6 Abs 2 Z 1 bis 7 UIG (gelten nur außerhalb von § 4 Abs 2).
     Alle Ablehnungsgründe sind Wertungen (`Wertung`, `PersonenDatenLage`, `Geschaeftsgeheimnis`) mit
@@ -1152,80 +1157,96 @@ inductive DatenschutzErgebnis where
   /-- Kerndaten (§ 4 Abs 2 UIG) mit Personenbezug, bei denen der Eingriff auch nach § 1 Abs 2 DSG
       (`DSG.Grundrecht.beurteile`) zulässig ist. -/
   | kerndatenFreiNachDsg
-  /-- Emissionsdaten (§ 4 Abs 2 Z 3 UIG) mit schutzwürdigem Personenbezug ohne festgestellte Zulässigkeit nach
-      § 1 Abs 2 DSG: unmittelbare Spannung zwischen Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG (kein
-      Datenschutz-Ablehnungsgrund nach Buchst. f bei Emissionen in die Umwelt) und § 1 Abs 2 DSG / DSGVO
-      (siehe Spannungen). -/
+  /-- Emissionsdaten (§ 4 Abs 2 Z 3 UIG) mit schutzwürdigem Personenbezug und feststehend unzulässigem
+      Eingriff nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile d eingriff = .unzulaessig`): unmittelbare
+      Spannung zwischen Art 4 Abs 2 UAbs 2 Satz 3 RL 2003/4/EG (kein Datenschutz-Ablehnungsgrund nach
+      Buchst. f bei Emissionen in die Umwelt) und § 1 Abs 2 DSG / DSGVO (siehe Spannungen). -/
   | emissionenOffenRlGegenDsg
-  /-- Übrige Kerndaten (§ 4 Abs 2 Z 1, 2, 4, 5 UIG) mit schutzwürdigem Personenbezug ohne festgestellte
-      Zulässigkeit nach § 1 Abs 2 DSG: § 6 Abs 2 Z 3 UIG gilt zwar nicht, das Verhältnis zum
-      Verfassungsgrundrecht des § 1 DSG und zur DSGVO (Art 6, 86) ist im RIS nicht durch VwGH entschieden
-      (`offen`). -/
+  /-- Übrige Kerndaten (§ 4 Abs 2 Z 1, 2, 4, 5 UIG) mit schutzwürdigem Personenbezug und feststehend
+      unzulässigem Eingriff nach § 1 Abs 2 DSG (`DSG.Grundrecht.beurteile d eingriff = .unzulaessig`):
+      § 6 Abs 2 Z 3 UIG gilt zwar nicht, das Verhältnis zum Verfassungsgrundrecht des § 1 DSG und zur
+      DSGVO (Art 6, 86) ist im RIS nicht durch VwGH entschieden (`offen`). -/
   | kerndatenOffenDsgVorbehalt
-  /-- Nicht festgestellt, ob personenbezogene Daten betroffen sind (`PersonenDatenLage.offen`) oder ob es sich
-      bei schutzwürdigem Personenbezug um Kerndaten handelt (`KernDatenLage.offen`): weder Freigabe noch
-      Ablehnung noch DSG-Vorbehalt steht fest. -/
+  /-- Eine entscheidungserhebliche Vorfrage der datenschutzrechtlichen Prüfung ist offen — nämlich ob
+      personenbezogene Daten betroffen sind (`PersonenDatenLage.offen`), ob ein schutzwürdiges Interesse
+      besteht (`DSG.Grundrecht.interesseBesteht d = .offen`), ob es sich bei schutzwürdigem Personenbezug
+      um Kerndaten handelt (`KernDatenLage.offen`) oder ob bei Kerndaten der Eingriff nach § 1 Abs 2 DSG
+      zulässig ist (`DSG.Grundrecht.beurteile d eingriff = .offen`): weder Freigabe noch Ablehnung noch
+      DSG-Vorbehalt steht fest. -/
   | offenDatenschutz
   deriving DecidableEq, Repr
 
 /-- Prüfung des Zusammenspiels von § 4 Abs 2, § 6 Abs 2 Z 3, § 6 Abs 4 UIG mit § 1 Abs 1 und 2 DSG
-    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). Kerndatenlage (`KernDatenLage`) und
-    Personenbezug (`PersonenDatenLage`) sind dreiwertig wie in `SchrankenLage` und `Abs2` (kein stilles
-    „keine Kerndaten“ oder „kein Personenbezug“ durch `none`); die Abwägung nach § 6 Abs 4 UIG
-    (`abs4Ueberwiegt`) ist eine `Wertung` ohne Voreinstellung. Ist der Personenbezug oder bei schutzwürdigem
-    Personenbezug die Kerndatenlage offen, liefert die Funktion `DatenschutzErgebnis.offenDatenschutz`. -/
+    (`DSG.Grundrecht.interesseBesteht` und `DSG.Grundrecht.beurteile`). Kerndatenlage (`KernDatenLage`),
+    Personenbezug (`PersonenDatenLage`) und die Wertungsfelder von `DSG.Grundrecht` sind dreiwertig;
+    die Abwägung nach § 6 Abs 4 UIG (`abs4Ueberwiegt`) ist eine `Wertung` ohne Voreinstellung. Ist der
+    Personenbezug, das schutzwürdige Interesse, bei schutzwürdigem Personenbezug die Kerndatenlage oder bei
+    Kerndaten die DSG-Eingriffsprüfung offen, liefert die Funktion `DatenschutzErgebnis.offenDatenschutz`. -/
 def pruefeDatenschutzNebenUIG (kern : KernDatenLage) (datum : PersonenDatenLage)
     (eingriff : Grundrecht.Eingriff) (abs4Ueberwiegt : Wertung) : DatenschutzErgebnis :=
   match datum with
   | .keine => .keinPersonenbezug
   | .offen => .offenDatenschutz
   | .betroffen d =>
-      if !Grundrecht.interesseBesteht d then .keinSchutzwuerdigesInteresse
-      else match kern with
-        | .offen => .offenDatenschutz
-        | .keine => .z3AbwaegungUIG abs4Ueberwiegt
-        | .kern k =>
-            match Grundrecht.beurteile d eingriff with
-            | .zulaessig | .keinGeheimhaltungsanspruch => .kerndatenFreiNachDsg
-            | .unzulaessig =>
-                match k with
-                | .emissionen => .emissionenOffenRlGegenDsg
-                | _ => .kerndatenOffenDsgVorbehalt
+      match Grundrecht.interesseBesteht d with
+      | .nein => .keinSchutzwuerdigesInteresse
+      | .offen => .offenDatenschutz
+      | .ja =>
+          match kern with
+          | .offen => .offenDatenschutz
+          | .keine => .z3AbwaegungUIG abs4Ueberwiegt
+          | .kern k =>
+              match Grundrecht.beurteile d eingriff with
+              | .zulaessig | .keinGeheimhaltungsanspruch => .kerndatenFreiNachDsg
+              | .offen => .offenDatenschutz
+              | .unzulaessig =>
+                  match k with
+                  | .emissionen => .emissionenOffenRlGegenDsg
+                  | _ => .kerndatenOffenDsgVorbehalt
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG): Allgemein verfügbare personenbezogene Daten tragen
     im UIG nach § 1 Abs 1 Satz 2 DSG ebenso wenig ein schutzwürdiges Geheimhaltungsinteresse wie im IFG
-    (`DSG.Grundrecht.interesseBesteht` liefert `false`), unabhängig von `abs4Ueberwiegt` (auch bei `Wertung.offen`).
-    Hinweis: Dass Grundstücksdaten über die Einsichtnahme im Grundbuch auf Betroffene rückführbar sind
-    (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`; zur allgemeinen Verfügbarkeit sagt L06
-    nichts, die Einordnung des Grundbuchs als „nicht allgemein verfügbar“ ist eine Annahme des Aufrufers
-    (Feld `allgemeinVerfuegbar`). -/
+    (`DSG.Grundrecht.interesseBesteht` liefert `Wertung.nein`), unabhängig von `abs4Ueberwiegt` (auch bei
+    `Wertung.offen`). Hinweis: Dass Grundstücksdaten über die Einsichtnahme im Grundbuch auf Betroffene
+    rückführbar sind (VwGH Ra 2022/10/0063 L06), spricht gegen `nichtRueckfuehrbar`; zur allgemeinen
+    Verfügbarkeit sagt L06 nichts, die Einordnung des Grundbuchs als „nicht allgemein verfügbar“ ist eine
+    Annahme des Aufrufers (Feld `allgemeinVerfuegbar`). -/
 theorem allgemein_verfuegbare_daten_auch_im_uig_frei (k : KernDatenLage) (d : Grundrecht.Datum)
-    (e : Grundrecht.Eingriff) (a4 : Wertung) (h : d.allgemeinVerfuegbar = true) :
+    (e : Grundrecht.Eingriff) (a4 : Wertung) (h : d.allgemeinVerfuegbar = .ja) :
     pruefeDatenschutzNebenUIG k (.betroffen d) e a4 = .keinSchutzwuerdigesInteresse := by
-  simp [pruefeDatenschutzNebenUIG, Grundrecht.interesseBesteht, h]
+  have hi : Grundrecht.interesseBesteht d = .nein := by
+    unfold Grundrecht.interesseBesteht
+    rw [h]
+    cases d.schutzwuerdigesInteresse <;> cases d.nichtRueckfuehrbar <;> rfl
+  simp [pruefeDatenschutzNebenUIG, hi]
 
 /-- Befund (§ 6 Abs 2 Z 3 UIG iVm § 1 Abs 1 Satz 2 DSG, Umkehrschluss): Nicht auf Betroffene rückführbare Daten
     lösen nach § 1 Abs 1 Satz 2 DSG keinen Datenschutzvorbehalt nach § 6 Abs 2 Z 3 UIG aus
     (`PersonenDatenLage.grundVorhanden = Wertung.nein`; bei verneinten übrigen Abs-2-Gründen `Abs2.keine`
     ist auch `Abs2.grundVorhanden = Wertung.nein`). -/
 theorem nicht_rueckfuehrbare_daten_kein_z3_grund (d : Grundrecht.Datum)
-    (h : d.nichtRueckfuehrbar = true) :
+    (h : d.nichtRueckfuehrbar = .ja) :
     PersonenDatenLage.grundVorhanden (.betroffen d) = .nein ∧
     ({ Abs2.keine with z3PersonenDaten := .betroffen d } : Abs2).grundVorhanden = .nein := by
+  have hi : Grundrecht.interesseBesteht d = .nein := by
+    unfold Grundrecht.interesseBesteht
+    rw [h]
+    cases d.schutzwuerdigesInteresse <;> cases d.allgemeinVerfuegbar <;> rfl
   simp [PersonenDatenLage.grundVorhanden, Abs2.grundVorhanden, Abs2.keine,
     Geschaeftsgeheimnis.keines, Geschaeftsgeheimnis.schutzwuerdig,
-    Grundrecht.interesseBesteht, Wertung.ofBool, Wertung.oder, Wertung.und, h]
+    hi, Wertung.oder, Wertung.und]
 
 /-- Befund (§ 4 Abs 2 UIG gegen § 1 Abs 2 DSG, außerhalb von Emissionen): Betreffen Nicht-Emissions-Kerndaten
     (etwa `KernKategorie.zustandBestandteile` oder `KernKategorie.ressourcenAggregiert`) schutzwürdige
-    personenbezogene Daten und greift eine Behörde ohne Zustimmung, ohne lebenswichtiges Interesse und ohne
-    ausreichende Eingriffsgrundlage nach Art 8 Abs 2 EMRK ein, meldet `pruefeDatenschutzNebenUIG` unabhängig
-    von `abs4Ueberwiegt` ehrlich `kerndatenOffenDsgVorbehalt` statt bedingungsloser Freigabe. -/
+    personenbezogene Daten und greift eine Behörde ohne Zustimmung (`nein`), ohne lebenswichtiges Interesse
+    (`nein`) und ohne ausreichende Eingriffsgrundlage nach Art 8 Abs 2 EMRK (`nein`) ein, meldet
+    `pruefeDatenschutzNebenUIG` unabhängig von `abs4Ueberwiegt` ehrlich `kerndatenOffenDsgVorbehalt` statt
+    bedingungsloser Freigabe. -/
 theorem kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen (k : KernKategorie) (hk : k ≠ .emissionen)
     (d : Grundrecht.Datum) (e : Grundrecht.Eingriff) (a4 : Wertung)
-    (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
-    (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
-    (hg : e.gesetzNachArt8Emrk = false) :
+    (hd : Grundrecht.interesseBesteht d = .ja) (hb : e.eingreifer = .behoerde)
+    (hl : e.lebenswichtigesInteresse = .nein) (hz : e.zustimmung = .nein)
+    (hg : e.gesetzNachArt8Emrk = .nein) :
     pruefeDatenschutzNebenUIG (.kern k) (.betroffen d) e a4 = .kerndatenOffenDsgVorbehalt := by
   have hunz := Grundrecht.behoerde_braucht_gesetz d e hd hb hl hz hg
   cases k with
@@ -1238,36 +1259,38 @@ theorem kerndaten_mit_personenbezug_ohne_dsg_zulassung_offen (k : KernKategorie)
     Eingriffsgrundlage nach § 1 Abs 2 DSG, weist `pruefeDatenschutzNebenUIG` unabhängig von `abs4Ueberwiegt`
     ausdrücklich die unionsrechtliche Spannung `emissionenOffenRlGegenDsg` aus. -/
 theorem emissionen_mit_personenbezug_spannung_rl_dsg (d : Grundrecht.Datum) (e : Grundrecht.Eingriff)
-    (a4 : Wertung) (hd : Grundrecht.interesseBesteht d = true) (hb : e.eingreifer = .behoerde)
-    (hl : e.lebenswichtigesInteresse = false) (hz : e.zustimmung = false)
-    (hg : e.gesetzNachArt8Emrk = false) :
+    (a4 : Wertung) (hd : Grundrecht.interesseBesteht d = .ja) (hb : e.eingreifer = .behoerde)
+    (hl : e.lebenswichtigesInteresse = .nein) (hz : e.zustimmung = .nein)
+    (hg : e.gesetzNachArt8Emrk = .nein) :
     pruefeDatenschutzNebenUIG (.kern .emissionen) (.betroffen d) e a4 = .emissionenOffenRlGegenDsg := by
   have hunz := Grundrecht.behoerde_braucht_gesetz d e hd hb hl hz hg
   simp [pruefeDatenschutzNebenUIG, hd, hunz]
 
 /-- Definitionssatz (Analogie zu VwGH Ra 2022/10/0193 L02, Ra 2022/10/0104 L01 und Ra 2022/10/0063 L06 zum
     inhaltsgleichen Wr. UIG; entfaltet `pruefeDatenschutzNebenUIG`): Bei Nicht-Kerndaten mit schutzwürdigem
-    Personenbezug (z. B. über das Grundbuch rückführbare Grundstücksadressen) greift § 6 Abs 2 Z 3 UIG und
-    führt in die Einzelfallabwägung nach § 6 Abs 4 UIG (`Wertung.ja`, `Wertung.nein`, `Wertung.offen`). -/
+    Personenbezug (z. B. über das Grundbuch rückführbare Grundstücksadressen; **Wertungsannahmen:**
+    `schutzwuerdigesInteresse := Wertung.ja`, `allgemeinVerfuegbar := Wertung.nein`,
+    `nichtRueckfuehrbar := Wertung.nein`) greift § 6 Abs 2 Z 3 UIG und führt in die Einzelfallabwägung nach
+    § 6 Abs 4 UIG (`Wertung.ja`, `Wertung.nein`, `Wertung.offen`). -/
 theorem nicht_kerndaten_personenbezogen_z3_und_abs4 :
     let grundstueck : Grundrecht.Datum :=
-      { schutzwuerdigesInteresse := true, allgemeinVerfuegbar := false, nichtRueckfuehrbar := false }
+      { schutzwuerdigesInteresse := .ja, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
     pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .nein = .z3AbwaegungUIG .nein ∧
     pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .ja = .z3AbwaegungUIG .ja ∧
     pruefeDatenschutzNebenUIG .keine (.betroffen grundstueck) Grundrecht.beispielPrivat .offen = .z3AbwaegungUIG .offen := by
   decide
 
 /-- Definitionssatz (entfaltet `pruefeDatenschutzNebenUIG`): Ist der Personenbezug nicht festgestellt
-    (`PersonenDatenLage.offen`), oder ist er bei schutzwürdigem Interesse festgestellt, aber die Kerndatenlage
-    offen (`KernDatenLage.offen`), liefert die Funktion `offenDatenschutz` und nie `keinPersonenbezug`,
-    `z3AbwaegungUIG` oder eine Freigabe nach DSG. Fehlt dagegen das schutzwürdige Interesse
-    (`Grundrecht.interesseBesteht = false`), steht `keinSchutzwuerdigesInteresse` unabhängig von der Kerndatenlage
-    fest. -/
+    (`PersonenDatenLage.offen`), ist das schutzwürdige Interesse offen (`Grundrecht.interesseBesteht = Wertung.offen`)
+    oder ist bei schutzwürdigem Interesse die Kerndatenlage offen (`KernDatenLage.offen`), liefert die
+    Funktion `offenDatenschutz` und nie `keinPersonenbezug`, `z3AbwaegungUIG` oder eine Freigabe nach DSG.
+    Fehlt dagegen das schutzwürdige Interesse (`Grundrecht.interesseBesteht = Wertung.nein`), steht
+    `keinSchutzwuerdigesInteresse` unabhängig von der Kerndatenlage fest. -/
 theorem datenschutz_offen_bei_offener_lage (e : Grundrecht.Eingriff) (a4 : Wertung) (k : KernDatenLage)
-    (d : Grundrecht.Datum) (hd : Grundrecht.interesseBesteht d = true) :
+    (d : Grundrecht.Datum) (hd : Grundrecht.interesseBesteht d = .ja) :
     pruefeDatenschutzNebenUIG k .offen e a4 = .offenDatenschutz ∧
     pruefeDatenschutzNebenUIG .offen (.betroffen d) e a4 = .offenDatenschutz ∧
-    (Grundrecht.interesseBesteht d = false →
+    (Grundrecht.interesseBesteht d = .nein →
       pruefeDatenschutzNebenUIG k (.betroffen d) e a4 = .keinSchutzwuerdigesInteresse) := by
   refine ⟨rfl, by simp [pruefeDatenschutzNebenUIG, hd], ?_⟩
   intro h
@@ -1486,10 +1509,10 @@ example :
       { abs1 := { Abs1.keine with interneMitteilung := .ja },
         oeffentlichesInteresseUeberwiegt := .nein }
     let behoerdeOhneGesetz : Grundrecht.Eingriff :=
-      { eingreifer := .behoerde, lebenswichtigesInteresse := false, zustimmung := false,
-        ueberwiegendesInteresseEinesAnderen := true, gesetzNachArt8Emrk := false,
-        besondersSchutzwuerdigeDaten := false, wichtigesOeffentlichesInteresseMitGarantien := false,
-        gelindestesMittel := true }
+      { eingreifer := .behoerde, lebenswichtigesInteresse := .nein, zustimmung := .nein,
+        ueberwiegendesInteresseEinesAnderen := .ja, gesetzNachArt8Emrk := .nein,
+        besondersSchutzwuerdigeDaten := .nein, wichtigesOeffentlichesInteresseMitGarantien := .nein,
+        gelindestesMittel := .ja }
     pruefeInterneMitteilung { verliessInterneSphaere := true, einzelfallGeprueft := true }
       = .keinTatbestand ∧
     pruefeInterneMitteilung { einzelfallGeprueft := true }
@@ -1519,6 +1542,8 @@ example :
       behoerdeOhneGesetz .offen = .kerndatenOffenDsgVorbehalt ∧
     pruefeDatenschutzNebenUIG (.kern .emissionen) (.betroffen Grundrecht.beispielDatum)
       behoerdeOhneGesetz .offen = .emissionenOffenRlGegenDsg ∧
+    pruefeDatenschutzNebenUIG (.kern .emissionen) (.betroffen Grundrecht.beispielDatum)
+      { eingreifer := .behoerde } .offen = .offenDatenschutz ∧
     pruefeMitAussonderung {} {} = .offenTeilmitteilung ∧
     pruefeMitAussonderung { abs1 := Abs1.keine, abs2 := Abs2.keine } {} = .vollMitteilung ∧
     pruefeMitAussonderung geheim { nurTeilBetroffen := .ja, vonVornhereinTrennbar := .ja }

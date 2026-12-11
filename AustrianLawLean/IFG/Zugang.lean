@@ -107,10 +107,15 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   gebietet das Unterbleiben (§ 10 Abs 2).
 * **Weiterleiten statt entscheiden (`unzustaendig_wird_weitergeleitet`):** Ein unzuständiges Organ
   entscheidet nie in der Sache, sofern ein Recht besteht (§ 7 Abs 3).
+* **Offene Datenschutz-Wertung (`entscheide_monoton`, `entscheide_bestimmt_bleibt`, `entscheide_exakt`):**
+  Bleibt die Geheimhaltungsprüfung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG offen
+  (`Geheimhaltung.Ergebnis.offen`), gibt `entscheide` den eigenen Offen-Ausgang `Ausgang.offenGeheimhaltung`
+  zurück, nie `Ausgang.voll`.
 
 **Annahmen:** § 9 Abs 3 (Missbrauch, wesentliche Beeinträchtigung) wird als ganze Verweigerung
 modelliert. Ob eine Teilauskunft möglich ist und einen unverhältnismäßig hohen Aufwand verursacht, ist ein
-Parameter. Die Reihenfolge der Prüfung ist keine gesetzliche Vorgabe.
+Parameter. Die Reihenfolge der Prüfung ist keine gesetzliche Vorgabe. Die Geheimhaltungsprüfung übernimmt
+die dreiwertige Datenschutz-Wertung aus `IFG.Geheimhaltung`.
 
 ## Nicht modelliert
 
@@ -220,10 +225,36 @@ inductive Ausgang where
   | teilauskunftNichtGeschuldet
   /-- Der Zugang ist nicht zu gewähren: Geheimhaltung (§ 6; Mitteilung nach § 8 Abs 1 Satz 2). -/
   | verweigertGeheimhaltung
+  /-- Die Geheimhaltungsprüfung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG ist offen; weder voller
+      Zugang noch Verweigerung steht fest. -/
+  | offenGeheimhaltung
   /-- Der Zugang ist nicht zu gewähren: offenbarer Missbrauch oder wesentliche und unverhältnismäßige
       Beeinträchtigung (§ 9 Abs 3). -/
   | verweigertAbs3
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Ausgang`: `offenGeheimhaltung` wird durch jeden bestimmten Ausgang verfeinert. -/
+def Ausgang.Verfeinert (a b : Ausgang) : Prop :=
+  a = .offenGeheimhaltung ∨ a = b
+
+/-- Informationsordnung auf `Begehren`: verfeinert `geheim` über `Geheimhaltung.Lage.Verfeinert` und
+    lässt die übrigen Felder gleich. -/
+def Begehren.Verfeinert (b b' : Begehren) : Prop :=
+  b.sonderregelung = b'.sonderregelung ∧
+  b.eigenerWirkungsbereich = b'.eigenerWirkungsbereich ∧
+  b.antragstellerMitglied = b'.antragstellerMitglied ∧
+  b.zustaendig = b'.zustaendig ∧
+  b.schriftlich = b'.schriftlich ∧
+  b.alsIfgAntragBezeichnet = b'.alsIfgAntragBezeichnet ∧
+  b.identitaetGlaubhaft = b'.identitaetGlaubhaft ∧
+  b.missbraeuchlich = b'.missbraeuchlich ∧
+  b.beeintraechtigt = b'.beeintraechtigt ∧
+  b.teilauskunftMoeglich = b'.teilauskunftMoeglich ∧
+  b.wettbewerb = b'.wettbewerb ∧
+  b.geheim.Verfeinert b'.geheim
+
+/-- Alle Wertungsfelder eines `Begehren` (im Feld `geheim`) sind entschieden. -/
+def Begehren.entschieden (b : Begehren) : Prop := b.geheim.entschieden
 
 /-- § 13 Abs 4 IFG: Die Form des Antrags an einen privaten Informationspflichtigen. -/
 def privatFormErfuellt (b : Begehren) : Bool :=
@@ -246,15 +277,184 @@ def entscheide (s : Stelle) (b : Begehren) : Ausgang :=
       | .frei => .voll
       | .geheim => .verweigertGeheimhaltung
       | .teilweise => if b.teilauskunftMoeglich then .teilweise else .teilauskunftNichtGeschuldet
+      | .offen => .offenGeheimhaltung
   | r => .keinRecht r
 
-/-- Befund (VwGH Ra 2026/09/0019): Ohne § 6-Tatbestand und ohne § 9 Abs 3 gibt es vollen Zugang,
-    sofern das Organ zuständig ist und kein Sonderrecht gilt. -/
+/-- Befund (VwGH Ra 2026/09/0019): Ohne § 6-Tatbestand (`grundVorhanden = Wertung.nein`) und ohne § 9 Abs 3
+    gibt es vollen Zugang, sofern das Organ zuständig ist und kein Sonderrecht gilt. -/
 theorem ohne_tatbestand_voller_zugang (g : Option Nat) (b : Begehren)
     (h1 : b.sonderregelung = false) (h2 : b.zustaendig = true) (h3 : b.missbraeuchlich = false)
-    (h4 : b.beeintraechtigt = false) (h5 : b.geheim.grundVorhanden = false) :
+    (h4 : b.beeintraechtigt = false) (h5 : b.geheim.grundVorhanden = .nein) :
     entscheide (.verwaltung g) b = .voll := by
   simp [entscheide, recht, h1, h2, h3, h4, ohne_grund_keine_geheimhaltung b.geheim h5]
+
+private theorem entscheide_kern_monoton (z f mb tm : Bool) {g g' : Ergebnis} :
+    Ergebnis.Verfeinert g g' →
+    Ausgang.Verfeinert
+      (if !z then .weiterleiten
+       else if f then .formmangelPrivat
+       else if mb then .verweigertAbs3
+       else match g with
+         | .frei => .voll
+         | .geheim => .verweigertGeheimhaltung
+         | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+         | .offen => .offenGeheimhaltung)
+      (if !z then .weiterleiten
+       else if f then .formmangelPrivat
+       else if mb then .verweigertAbs3
+       else match g' with
+         | .frei => .voll
+         | .geheim => .verweigertGeheimhaltung
+         | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+         | .offen => .offenGeheimhaltung) := by
+  intro hg
+  cases z <;> cases f <;> cases mb <;> cases g <;> cases g' <;>
+    simp_all [Ausgang.Verfeinert, Ergebnis.Verfeinert]
+
+/-- **Satz (Monotonie, `entscheide`):** Verfeinerung der DSG-Wertung in `b.geheim` verfeinert das Ergebnis
+    von `entscheide`. -/
+theorem entscheide_monoton (s : Stelle) {b b' : Begehren} (h : b.Verfeinert b') :
+    Ausgang.Verfeinert (entscheide s b) (entscheide s b') := by
+  obtain ⟨hs, hew, ham, hz, hsch, hbez, hid, hm, hbe, htm, hw, hge⟩ := h
+  have hrecht : recht s b' = recht s b := by
+    unfold recht
+    cases s <;> simp [hs, hew, ham]
+  have hpf : privatFormErfuellt b' = privatFormErfuellt b := by
+    simp [privatFormErfuellt, hsch, hbez, hid]
+  cases s with
+  | privat p =>
+      unfold entscheide
+      rw [hrecht, ← hz, hpf, ← hm, ← hbe, ← htm, ← hw]
+      cases recht (.privat p) b with
+      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheimPrivat_monoton hge b.wettbewerb)
+      | _ => exact Or.inr rfl
+  | verwaltung n =>
+      unfold entscheide
+      rw [hrecht, ← hz, ← hm, ← hbe, ← htm]
+      cases recht (.verwaltung n) b with
+      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheim_monoton hge)
+      | _ => exact Or.inr rfl
+  | gericht =>
+      unfold entscheide
+      rw [hrecht, ← hz, ← hm, ← hbe, ← htm]
+      cases recht .gericht b with
+      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheim_monoton hge)
+      | _ => exact Or.inr rfl
+  | selbstverwaltung =>
+      unfold entscheide
+      rw [hrecht, ← hz, ← hm, ← hbe, ← htm]
+      cases recht .selbstverwaltung b with
+      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheim_monoton hge)
+      | _ => exact Or.inr rfl
+
+/-- **Satz (bestimmt bleibt bestimmt, `entscheide`).** -/
+theorem entscheide_bestimmt_bleibt (s : Stelle) {b b' : Begehren} (h : b.Verfeinert b')
+    (hb : entscheide s b ≠ .offenGeheimhaltung) : entscheide s b' = entscheide s b := by
+  rcases entscheide_monoton s h with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+private theorem entscheide_kern_eq_offen (z f mb tm : Bool) (g : Ergebnis)
+    (h : (if !z then Ausgang.weiterleiten
+          else if f then .formmangelPrivat
+          else if mb then .verweigertAbs3
+          else match g with
+            | .frei => .voll
+            | .geheim => .verweigertGeheimhaltung
+            | .teilweise => if tm then .teilweise else .teilauskunftNichtGeschuldet
+            | .offen => .offenGeheimhaltung) = .offenGeheimhaltung) :
+    z = true ∧ f = false ∧ mb = false ∧ g = .offen := by
+  cases z <;> cases f <;> cases mb <;> cases g <;> cases tm <;> simp_all
+
+/-- **Satz (Exaktheit, `entscheide`):** Liefert `entscheide s b` den Ausgang `Ausgang.offenGeheimhaltung`,
+    existieren zwei entschiedene Verfeinerungen `b1` und `b2` mit verschiedenen bestimmten Ergebnissen
+    (Verweigerung/Teilauskunft einerseits und `voll` andererseits). -/
+theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .offenGeheimhaltung) :
+    ∃ b1 b2 : Begehren, b.Verfeinert b1 ∧ b.Verfeinert b2 ∧ b1.entschieden ∧ b2.entschieden ∧
+      entscheide s b1 ≠ entscheide s b2 := by
+  cases s with
+  | privat p =>
+      unfold entscheide at ho
+      cases hr : recht (.privat p) b with
+      | besteht =>
+          rw [hr] at ho
+          obtain ⟨hz, hfm, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
+          obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheimPrivat_exakt b.geheim b.wettbewerb hgo
+          let b1 : Begehren := { b with geheim := g1 }
+          let b2 : Begehren := { b with geheim := g2 }
+          refine ⟨b1, b2,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
+            he1, he2, ?_⟩
+          have hr1 : recht (.privat p) b1 = .besteht := hr
+          have hr2 : recht (.privat p) b2 = .besteht := hr
+          have hfm1 : (!privatFormErfuellt b1) = false := hfm
+          have hfm2 : (!privatFormErfuellt b2) = false := hfm
+          unfold entscheide
+          rw [hr1, hr2, hfm1, hfm2]
+          simp only [b1, b2, hz, hmb, hres1, hres2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+          cases b.geheim.nurTeil <;> cases b.teilauskunftMoeglich <;> decide
+      | _ => rw [hr] at ho; cases ho
+  | verwaltung n =>
+      unfold entscheide at ho
+      cases hr : recht (.verwaltung n) b with
+      | besteht =>
+          rw [hr] at ho
+          obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
+          obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
+          let b1 : Begehren := { b with geheim := g1 }
+          let b2 : Begehren := { b with geheim := g2 }
+          refine ⟨b1, b2,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
+            he1, he2, ?_⟩
+          have hr1 : recht (.verwaltung n) b1 = .besteht := hr
+          have hr2 : recht (.verwaltung n) b2 = .besteht := hr
+          unfold entscheide
+          rw [hr1, hr2]
+          simp only [b1, b2, hz, hmb, hres1, hres2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+          cases b.geheim.nurTeil <;> cases b.teilauskunftMoeglich <;> decide
+      | _ => rw [hr] at ho; cases ho
+  | gericht =>
+      unfold entscheide at ho
+      cases hr : recht .gericht b with
+      | besteht =>
+          rw [hr] at ho
+          obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
+          obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
+          let b1 : Begehren := { b with geheim := g1 }
+          let b2 : Begehren := { b with geheim := g2 }
+          refine ⟨b1, b2,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
+            he1, he2, ?_⟩
+          have hr1 : recht .gericht b1 = .besteht := hr
+          have hr2 : recht .gericht b2 = .besteht := hr
+          unfold entscheide
+          rw [hr1, hr2]
+          simp only [b1, b2, hz, hmb, hres1, hres2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+          cases b.geheim.nurTeil <;> cases b.teilauskunftMoeglich <;> decide
+      | _ => rw [hr] at ho; cases ho
+  | selbstverwaltung =>
+      unfold entscheide at ho
+      cases hr : recht .selbstverwaltung b with
+      | besteht =>
+          rw [hr] at ho
+          obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
+          obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
+          let b1 : Begehren := { b with geheim := g1 }
+          let b2 : Begehren := { b with geheim := g2 }
+          refine ⟨b1, b2,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
+            he1, he2, ?_⟩
+          have hr1 : recht .selbstverwaltung b1 = .besteht := hr
+          have hr2 : recht .selbstverwaltung b2 = .besteht := hr
+          unfold entscheide
+          rw [hr1, hr2]
+          simp only [b1, b2, hz, hmb, hres1, hres2, Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+          cases b.geheim.nurTeil <;> cases b.teilauskunftMoeglich <;> decide
+      | _ => rw [hr] at ho; cases ho
 
 /-- Befund (§ 7 Abs 1): Gegenüber einem Verwaltungsorgan ist der Ausgang von den Formvoraussetzungen
     des § 13 Abs 4 unabhängig. -/
@@ -317,15 +517,23 @@ theorem sonderregelung_geht_vor (s : Stelle) (b : Begehren) (h : b.sonderregelun
 def geheimLage : Lage :=
   { z7 := { geschaeftsgeheimnis := true, ueberwiegt := true }, erforderlichUndVerhaeltnismaessig := true }
 
-/-- Beispiele für alle Ausgänge bei einem Verwaltungsorgan (hier eine Gemeinde mit 4 200 Einwohnern;
-    die Einwohnergrenze betrifft nur die Veröffentlichung, nicht den Antrag). -/
+/-- Beispiele für alle Ausgänge (einschließlich `offenGeheimhaltung`) bei einem Verwaltungsorgan (hier eine
+    Gemeinde mit 4 200 Einwohnern; die Einwohnergrenze betrifft nur die Veröffentlichung, nicht den Antrag).
+    Bei offenem `DSG.Grundrecht.Datum` (`some {}`) oder offenem `schutzwuerdigesInteresse` (sonst `nein`)
+    liefert `entscheide` ehrlich `offenGeheimhaltung`, nie `voll`. -/
 theorem beispiele_entscheide :
     let g := Stelle.verwaltung (some 4200)
+    let offenDatum : AustrianLawLean.DSG.Grundrecht.Datum :=
+      { schutzwuerdigesInteresse := .offen, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
     entscheide g {} = .voll ∧
     entscheide g { geheim := geheimLage } = .verweigertGeheimhaltung ∧
     entscheide g { geheim := { geheimLage with nurTeil := true } } = .teilweise ∧
     entscheide g { geheim := { geheimLage with nurTeil := true }, teilauskunftMoeglich := false }
       = .teilauskunftNichtGeschuldet ∧
+    entscheide g { geheim := { z7 := { personenbezogen := some {}, ueberwiegt := true },
+                               erforderlichUndVerhaeltnismaessig := true } } = .offenGeheimhaltung ∧
+    entscheide g { geheim := { z7 := { personenbezogen := some offenDatum, ueberwiegt := true },
+                               erforderlichUndVerhaeltnismaessig := true } } = .offenGeheimhaltung ∧
     entscheide g { missbraeuchlich := true } = .verweigertAbs3 ∧
     entscheide g { beeintraechtigt := true } = .verweigertAbs3 ∧
     entscheide g { zustaendig := false } = .weiterleiten ∧

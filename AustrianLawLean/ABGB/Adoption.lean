@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.Name
 
@@ -143,10 +144,71 @@ dem Vertragstag (`Wahlkind.schliesst`).
   hat (`vertrag_als_vertreter_entfaellt`).** Wer für ein unmündiges Wahlkind den Vertrag schließt, stimmt
   damit schon zu.
 
-**Annahmen:** Wertungen sind Parameter (Wohl des Kindes, Beziehung, enges Verhältnis, überwiegendes
-Anliegen eines leiblichen Kindes, gerechtfertigte Gründe der Weigerung). `Hindernis` ist eine Liste der
-Gründe, nie ein bloßes „nein“; die Bewilligung selbst bleibt dem Gericht (Ermessensfragen: „zu
-bewilligen“ heißt hier nur: kein Hindernis im Modell).
+**Annahmen:** Wertungen sind dreiwertige Parameter (`Grundlagen.Wertung.Wertung`, Voreinstellung `offen`:
+Wohl des Kindes und Beziehung, Nachweis eines engen Verhältnisses, überwiegendes Anliegen eines leiblichen
+Kindes, ähnliche und besonders gewichtige Gründe für die Einzelannahme, gerechtfertigte Gründe der Weigerung,
+Kindeswohlgefährdung und unverhältnismäßige Schwierigkeiten bei der Anhörung). `Lage.hindernisse` sammelt die
+feststehenden Hindernisse, `Lage.offeneHindernisse` die offenen Wertungspunkte, und `Lage.bewilligbar` liefert
+eine dreiwertige `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`). Feststehende Hindernisse (Alter,
+Altersabstand, Entscheidungsfähigkeit, Vermögenssorge, fehlende Zustimmung, feststehend verneinte
+Wertungen) schlagen jede offene Wertung; die Bewilligung selbst bleibt dem Gericht („bewilligbar“ heißt hier
+nur: kein Hindernis und kein offener Wertungspunkt im Modell).
+
+## Wertungen (AP 177)
+
+Die acht unbestimmten Rechtsbegriffe und gerichtlichen Wertungsparameter dieses Moduls sind als
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) modelliert — sieben Strukturfelder mit Voreinstellung
+`offen`, dazu der Funktionsparameter `weigerungGerechtfertigt` in `einwilligungVertreter` ohne
+Voreinstellung (beides nach AGENTS.md 3.2 zulässig):
+* `Ausnahme.aehnlicheGruende` (§ 191 Abs 2 Satz 2: „ähnliche und besonders gewichtige Gründe“; früher
+  `Bool := false`, stille Verneinung der Ausnahme).
+* `einwilligungVertreter` (§ 192 Abs 3 Satz 2: Funktionsparameter `weigerungGerechtfertigt` ohne
+  Voreinstellung, „keine gerechtfertigten Gründe für die Weigerung vorliegen“; Ergebnis
+  `Einwilligung.ersetzbarkeitOffen` bei Verweigerung mit offener Rechtfertigung).
+* `Zustimmungsberechtigter.weigerungGerechtfertigt` (§ 195 Abs 3: „keine gerechtfertigten Gründe für die
+  Weigerung vorliegen“; früher `Bool := false`, stille Annahme der Ersetzbarkeit; jetzt
+  `Stand.ersetzbarkeitOffen` bei offener Wertung; `Stand.genuegt` bleibt dabei feststehend `false`, weil
+  die Zustimmung weder erteilt noch gerichtlich ersetzt ist).
+* `Anhoerung.wohlGefaehrdet` (§ 196 Abs 2 Satz 1: „durch die Anhörung dessen Wohl gefährdet wäre“; früher
+  `Bool := false`, stille Bejahung des Anhörungsrechts).
+* `Anhoerung.unverhaeltnismaessigeSchwierigkeiten` (§ 196 Abs 2 Satz 2: „nur mit unverhältnismäßigen
+  Schwierigkeiten gehört werden könnte“; früher `Bool := false`, stille Bejahung des Anhörungsrechts).
+* `Lage.wohlUndBeziehung` (§ 194 Abs 1 Satz 1: Wohl des minderjährigen Kindes und dem Eltern-Kind-Verhältnis
+  entsprechende Beziehung; früher `Bool := false`, stille Feststellung eines Hindernisses).
+* `Lage.engesVerhaeltnisNachgewiesen` (§ 194 Abs 1 Satz 2: Nachweis eines engen, dem Eltern-Kind-Verhältnis
+  entsprechenden Verhältnisses beim volljährigen Wahlkind; früher `Bool := false`).
+* `Lage.anliegenLeiblichenKindes` (§ 194 Abs 2: „überwiegendes Anliegen eines leiblichen Kindes des
+  Annehmenden“; früher `Bool := false`, stille Verneinung eines entgegenstehenden Anliegens).
+
+Alle Auswertungsfunktionen sind mit der früheren Bool-Logik auf entschiedenen Eingaben deckungsgleich,
+monoton in der Informationsordnung (`Grundlagen.Wertung.Wertung.Verfeinert`) und exakt (jeder Offen-Ausgang
+besitzt zwei entschiedene Verfeinerungen mit verschiedenem Ergebnis): `Ausnahme.vorliegt_monoton`,
+`Ausnahme.vorliegt_exakt`, `einwilligungVertreter_monoton`, `einwilligungVertreter_exakt`,
+`Zustimmungsberechtigter.stand_monoton`, `Zustimmungsberechtigter.stand_exakt`, `Anhoerung.recht_monoton`,
+`Anhoerung.recht_exakt`, `Lage.bewilligbar_monoton`, `Lage.bewilligbar_bestimmt_bleibt`,
+`Lage.bewilligbar_exakt`.
+
+**Verbleibende `Bool`-Parameter und ihre Einordnung (Offenlegung nach AGENTS.md 3.2):**
+* `Annehmender.entscheidungsfaehig : Bool := true` (Status- und Fähigkeitsparameter zu § 191 Abs 1 Satz 1
+  ABGB; Voreinstellung `true` = permissiv, stützt sich für den mindestens 25-jährigen Annehmenden auf die
+  gesetzliche Zweifelsvermutung für Volljährige nach § 24 Abs 2 Satz 2 ABGB, wie in `OTPG.Lebendspende`;
+  `Wahlkind.entscheidungsfaehigFestgestellt : Option Bool := none` folgt der gesetzlichen Vermutung des
+  § 192 Abs 2 Satz 2 ABGB über `ABGB.Name.entscheidungsfaehig`).
+* `Annehmender.vermoegenssorgeOffen : Bool := false` (Tatsachen- und Verfahrensparameter zu § 191 Abs 3:
+  gerichtliche Betrauung mit der Vermögenssorge ohne Entbindung; Voreinstellung `false` = permissiv).
+* `Ausnahme.leiblichesKindDesAnderen : Bool := false` (Tatsachenparameter zu § 191 Abs 2 Satz 2;
+  Voreinstellung `false` = streng gegen die Ausnahme).
+* `Ausnahme.anderer_nicht_imstande : Bool := false` (umfasst nach § 191 Abs 2 Satz 2 die
+  Entscheidungsfähigkeit und das Alter des anderen Ehegatten; bleibt hier als `Bool := false` streng gegen
+  die Ausnahme und wird im Zusammenhang mit #672 mitgeführt).
+* `Zustimmungsberechtigter.zugestimmt : Bool := false`, `vertragAlsVertreterGeschlossen : Bool := false`,
+  `gerichtlichErsetzt : Bool := false` (reine Verfahrens- und Tatsachenparameter zu § 195; streng `false`).
+* `Zustimmungsberechtigter.aeusserungDauerhaftUnfaehig : Bool := false`,
+  `Anhoerung.aeusserungUnfaehig : Bool := false` (medizinisch-tatsächlicher Status „zu einer Äußerung nicht
+  nur vorübergehend unfähig“, § 195 Abs 2, § 196 Abs 2; streng `false` zugunsten des Zustimmungs- bzw.
+  Anhörungsrechts).
+* `Anhoerung.vertragAlsVertreterGeschlossen : Bool := false` (Verfahrenstatsache zu § 196 Abs 2; streng).
+* `einwilligungVertreter`: `erteilt : Bool` (Verfahrenstatsache ohne Voreinstellung).
 
 ## Nicht modelliert
 
@@ -170,6 +232,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.ABGB.Adoption
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Die Beteiligten -/
 
@@ -177,10 +240,12 @@ open AustrianLawLean.Grundlagen
 structure Annehmender where
   /-- Geburtsdatum (für § 193). -/
   geburt : Datum
-  /-- § 191 Abs 1 Satz 1: entscheidungsfähig. -/
+  /-- § 191 Abs 1 Satz 1: entscheidungsfähig (Statusparameter; Voreinstellung `true` nach der gesetzlichen
+      Zweifelsvermutung für Volljährige gemäß § 24 Abs 2 Satz 2 ABGB). -/
   entscheidungsfaehig : Bool := true
   /-- § 191 Abs 3: Ihr ist die Sorge für das Vermögen des Wahlkindes durch gerichtliche Verfügung
-      anvertraut und sie ist (noch) nicht davon entbunden (samt Rechnungslegung). -/
+      anvertraut und sie ist (noch) nicht davon entbunden (samt Rechnungslegung; Verfahrensparameter,
+      Voreinstellung `false` = permissiv). -/
   vermoegenssorgeOffen : Bool := false
   deriving DecidableEq, Repr
 
@@ -196,24 +261,38 @@ def Annehmender.aelterAls (a : Annehmender) (kindGeburt : Datum) : Bool :=
 
 /-- Ausnahmen von der gemeinsamen Annahme durch Ehegatten (§ 191 Abs 2 Satz 2 ABGB). -/
 structure Ausnahme where
-  /-- Das leibliche Kind des anderen Ehegatten soll angenommen werden (Stiefkindadoption). -/
+  /-- Das leibliche Kind des anderen Ehegatten soll angenommen werden (Stiefkindadoption; Tatsache, streng `false`). -/
   leiblichesKindDesAnderen : Bool := false
   /-- Der andere Ehegatte kann nicht annehmen, weil er die Voraussetzungen der Entscheidungsfähigkeit
-      oder des Alters nicht erfüllt. -/
+      oder des Alters nicht erfüllt (Tatsache/Status, streng `false`). -/
   anderer_nicht_imstande : Bool := false
   /-- Monate, seit denen der Aufenthalt des anderen Ehegatten unbekannt ist (mindestens ein Jahr). -/
   aufenthaltUnbekanntMonate : Nat := 0
   /-- Monate, seit denen die Ehegatten die eheliche Gemeinschaft aufgegeben haben (mindestens drei
       Jahre). -/
   gemeinschaftAufgegebenMonate : Nat := 0
-  /-- Ähnliche und besonders gewichtige Gründe: Wertung des Gerichts, Parameter. -/
-  aehnlicheGruende : Bool := false
+  /-- Ähnliche und besonders gewichtige Gründe: gerichtliche Wertung (Voreinstellung `Wertung.offen`, AP 177). -/
+  aehnlicheGruende : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 191 Abs 2 Satz 2 ABGB: Liegt eine der fünf Ausnahmen vor? -/
-def Ausnahme.vorliegt (a : Ausnahme) : Bool :=
-  a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
-    decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate) ||
+/-- Informationsordnung auf `Ausnahme`: `a'` verfeinert `a`, wenn `aehnlicheGruende` verfeinert wird und alle
+    Tatsachenfelder gleich bleiben. -/
+def Ausnahme.Verfeinert (a a' : Ausnahme) : Prop :=
+  a.leiblichesKindDesAnderen = a'.leiblichesKindDesAnderen ∧
+  a.anderer_nicht_imstande = a'.anderer_nicht_imstande ∧
+  a.aufenthaltUnbekanntMonate = a'.aufenthaltUnbekanntMonate ∧
+  a.gemeinschaftAufgegebenMonate = a'.gemeinschaftAufgegebenMonate ∧
+  Wertung.Verfeinert a.aehnlicheGruende a'.aehnlicheGruende
+
+/-- Alle Wertungsfelder einer `Ausnahme` sind entschieden. -/
+def Ausnahme.entschieden (a : Ausnahme) : Prop := a.aehnlicheGruende ≠ .offen
+
+/-- § 191 Abs 2 Satz 2 ABGB: Liegt eine der fünf Ausnahmen vor (Kleene-„oder“)? Greift eine der vier
+    Tatsachenausnahmen, steht `Wertung.ja` auch bei offenem `aehnlicheGruende` fest. -/
+def Ausnahme.vorliegt (a : Ausnahme) : Wertung :=
+  Wertung.oder
+    (Wertung.ofBool (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+      decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate)))
     a.aehnlicheGruende
 
 /-- Familienstand des (ersten) Annehmenden. -/
@@ -223,6 +302,17 @@ inductive Ehe where
   /-- Verheiratet; die Ausnahmen sind für die Einzelannahme zu prüfen. -/
   | verheiratet (ausnahme : Ausnahme)
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Ehe`. -/
+def Ehe.Verfeinert : Ehe → Ehe → Prop
+  | .ledig, .ledig => True
+  | .verheiratet a, .verheiratet a' => a.Verfeinert a'
+  | _, _ => False
+
+/-- Alle Wertungsfelder in `Ehe` sind entschieden. -/
+def Ehe.entschieden : Ehe → Prop
+  | .ledig => True
+  | .verheiratet a => a.entschieden
 
 /-- Die Beziehung zweier gemeinsam Annehmender zueinander (§ 191 Abs 2, § 200 Abs 1 Z 3). -/
 inductive Paarbeziehung where
@@ -248,6 +338,13 @@ structure Antrag where
   /-- Familienstand des ersten Annehmenden, wenn er allein annimmt (§ 191 Abs 2). -/
   ehe : Ehe := .ledig
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Antrag`. -/
+def Antrag.Verfeinert (a a' : Antrag) : Prop :=
+  a.erster = a'.erster ∧ a.zweiter = a'.zweiter ∧ a.beziehung = a'.beziehung ∧ a.ehe.Verfeinert a'.ehe
+
+/-- Alle Wertungsfelder in `Antrag` sind entschieden. -/
+def Antrag.entschieden (a : Antrag) : Prop := a.ehe.entschieden
 
 /-- Das Wahlkind. -/
 structure Wahlkind where
@@ -291,11 +388,21 @@ inductive Einwilligung where
   | ersetzbar
   /-- Verweigert aus gerechtfertigten Gründen: keine Ersetzung. -/
   | verweigertGerechtfertigt
+  /-- Verweigert, aber ob gerechtfertigte Gründe vorliegen, ist offen (AP 177). -/
+  | ersetzbarkeitOffen
   deriving DecidableEq, Repr
 
-/-- § 192 Abs 3 Satz 2 ABGB. -/
-def einwilligungVertreter (erteilt weigerungGerechtfertigt : Bool) : Einwilligung :=
-  if erteilt then .erteilt else if weigerungGerechtfertigt then .verweigertGerechtfertigt else .ersetzbar
+/-- Informationsordnung auf `Einwilligung`: `ersetzbarkeitOffen` wird durch jede Entscheidung verfeinert. -/
+def Einwilligung.Verfeinert (a b : Einwilligung) : Prop :=
+  a = .ersetzbarkeitOffen ∨ a = b
+
+/-- § 192 Abs 3 Satz 2 ABGB (dreiwertig in `weigerungGerechtfertigt`, AP 177). -/
+def einwilligungVertreter (erteilt : Bool) (weigerungGerechtfertigt : Wertung) : Einwilligung :=
+  if erteilt then .erteilt
+  else match weigerungGerechtfertigt with
+    | .ja => .verweigertGerechtfertigt
+    | .nein => .ersetzbar
+    | .offen => .ersetzbarkeitOffen
 
 /-! ## Zustimmung (§ 195) -/
 
@@ -333,19 +440,33 @@ def ZArt.aufenthaltRelevant : ZArt → Bool
 /-- Eine zustimmungsberechtigte Person und ihre Lage. -/
 structure Zustimmungsberechtigter where
   art : ZArt
-  /-- Sie hat der Annahme zugestimmt. -/
+  /-- Sie hat der Annahme zugestimmt (Verfahrenstatsache, streng `false`). -/
   zugestimmt : Bool := false
-  /-- Sie hat als gesetzlicher Vertreter des Wahlkindes den Annahmevertrag geschlossen (Abs 2). -/
+  /-- Sie hat als gesetzlicher Vertreter des Wahlkindes den Annahmevertrag geschlossen (Abs 2; Tatsache, streng `false`). -/
   vertragAlsVertreterGeschlossen : Bool := false
-  /-- Sie ist zu einer Äußerung nicht nur vorübergehend unfähig (Abs 2). -/
+  /-- Sie ist zu einer Äußerung nicht nur vorübergehend unfähig (Abs 2; medizinisch-tatsächlicher Status, streng `false`). -/
   aeusserungDauerhaftUnfaehig : Bool := false
   /-- Monate, seit denen ihr Aufenthalt unbekannt ist (Abs 2: mindestens sechs). -/
   aufenthaltUnbekanntMonate : Nat := 0
-  /-- Ob die Weigerung gerechtfertigt ist (Abs 3): Wertung, Parameter. -/
-  weigerungGerechtfertigt : Bool := false
-  /-- Das Gericht hat die verweigerte Zustimmung auf Antrag ersetzt (Abs 3). -/
+  /-- Ob die Weigerung gerechtfertigt ist (Abs 3): gerichtliche Wertung (Voreinstellung `Wertung.offen`, AP 177). -/
+  weigerungGerechtfertigt : Wertung := .offen
+  /-- Das Gericht hat die verweigerte Zustimmung auf Antrag ersetzt (Abs 3; Verfahrenstatsache, streng `false`). -/
   gerichtlichErsetzt : Bool := false
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Zustimmungsberechtigter`. -/
+def Zustimmungsberechtigter.Verfeinert (z z' : Zustimmungsberechtigter) : Prop :=
+  z.art = z'.art ∧
+  z.zugestimmt = z'.zugestimmt ∧
+  z.vertragAlsVertreterGeschlossen = z'.vertragAlsVertreterGeschlossen ∧
+  z.aeusserungDauerhaftUnfaehig = z'.aeusserungDauerhaftUnfaehig ∧
+  z.aufenthaltUnbekanntMonate = z'.aufenthaltUnbekanntMonate ∧
+  Wertung.Verfeinert z.weigerungGerechtfertigt z'.weigerungGerechtfertigt ∧
+  z.gerichtlichErsetzt = z'.gerichtlichErsetzt
+
+/-- Alle Wertungsfelder eines `Zustimmungsberechtigter` sind entschieden. -/
+def Zustimmungsberechtigter.entschieden (z : Zustimmungsberechtigter) : Prop :=
+  z.weigerungGerechtfertigt ≠ .offen
 
 /-- Stand der Zustimmung einer Person. -/
 inductive Stand where
@@ -360,26 +481,40 @@ inductive Stand where
   | ersetzbar
   /-- Nicht erteilt und nicht ersetzbar (gerechtfertigte Weigerung oder Z 4). -/
   | fehlt
+  /-- Nicht erteilt und nicht gerichtlich ersetzt, bei grundsätzlich ersetzbarer Gruppe (Z 1 bis 3, 5),
+      aber ob gerechtfertigte Gründe für die Weigerung vorliegen, ist offen (AP 177). Für die Bewilligung
+      genügt dieser Stand feststehend nicht (`Stand.genuegt = false`). -/
+  | ersetzbarkeitOffen
   deriving DecidableEq, Repr
 
-/-- § 195 Abs 1 bis 3 ABGB. -/
+/-- Informationsordnung auf `Stand`: `ersetzbarkeitOffen` wird durch jede Entscheidung verfeinert. -/
+def Stand.Verfeinert (a b : Stand) : Prop :=
+  a = .ersetzbarkeitOffen ∨ a = b
+
+/-- § 195 Abs 1 bis 3 ABGB (dreiwertig in `weigerungGerechtfertigt`, AP 177). -/
 def Zustimmungsberechtigter.stand (z : Zustimmungsberechtigter) : Stand :=
   if z.zugestimmt then .erteilt
   else if z.vertragAlsVertreterGeschlossen then .entfallen
   else if z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig then .entfallen
   else if z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate) then .entfallen
   else if z.art.ersetzbar then
-    (if z.gerichtlichErsetzt then .ersetzt
-     else if z.weigerungGerechtfertigt then .fehlt else .ersetzbar)
+    if z.gerichtlichErsetzt then .ersetzt
+    else match z.weigerungGerechtfertigt with
+      | .ja => .fehlt
+      | .nein => .ersetzbar
+      | .offen => .ersetzbarkeitOffen
   else .fehlt
 
-/-- Reicht der Stand für die Bewilligung (§ 195 Abs 1: „nur erteilt werden, wenn … zustimmen“)? -/
+/-- Reicht der Stand für die Bewilligung (§ 195 Abs 1: „nur erteilt werden, wenn … zustimmen“)?
+    Auch `ersetzbarkeitOffen` genügt feststehend nicht (`false`), weil beide möglichen Entscheidungen
+    (`ersetzbar` und `fehlt`) mangels gerichtlicher Ersetzung nicht genügen. -/
 def Stand.genuegt : Stand → Bool
   | .erteilt => true
   | .ersetzt => true
   | .entfallen => true
   | .ersetzbar => false
   | .fehlt => false
+  | .ersetzbarkeitOffen => false
 
 /-! ## Anhörung (§ 196) -/
 
@@ -394,21 +529,38 @@ inductive AnhoerungsArt where
 /-- Angaben zum Entfallen des Anhörungsrechts (§ 196 Abs 2). -/
 structure Anhoerung where
   art : AnhoerungsArt
-  /-- Nur Wahlkind: nicht nur vorübergehend zu einer Äußerung unfähig. -/
+  /-- Nur Wahlkind: nicht nur vorübergehend zu einer Äußerung unfähig (medizinisch-tatsächlicher Status, streng `false`). -/
   aeusserungUnfaehig : Bool := false
-  /-- Nur Wahlkind: Die Anhörung würde sein Wohl gefährden. -/
-  wohlGefaehrdet : Bool := false
-  /-- Sonstige: Sie hat als gesetzlicher Vertreter den Vertrag geschlossen. -/
+  /-- Nur Wahlkind: Die Anhörung würde sein Wohl gefährden (gerichtliche Wertung, Voreinstellung `Wertung.offen`, AP 177). -/
+  wohlGefaehrdet : Wertung := .offen
+  /-- Sonstige: Sie hat als gesetzlicher Vertreter den Vertrag geschlossen (Verfahrenstatsache, streng `false`). -/
   vertragAlsVertreterGeschlossen : Bool := false
-  /-- Sonstige: Sie könnte nicht oder nur mit unverhältnismäßigen Schwierigkeiten gehört werden. -/
-  unverhaeltnismaessigeSchwierigkeiten : Bool := false
+  /-- Sonstige: Sie könnte nicht oder nur mit unverhältnismäßigen Schwierigkeiten gehört werden
+      (gerichtliche Wertung, Voreinstellung `Wertung.offen`, AP 177). -/
+  unverhaeltnismaessigeSchwierigkeiten : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 196 Abs 2 ABGB: Besteht das Anhörungsrecht (noch)? -/
-def Anhoerung.recht (a : Anhoerung) : Bool :=
+/-- Informationsordnung auf `Anhoerung`. -/
+def Anhoerung.Verfeinert (a a' : Anhoerung) : Prop :=
+  a.art = a'.art ∧
+  a.aeusserungUnfaehig = a'.aeusserungUnfaehig ∧
+  Wertung.Verfeinert a.wohlGefaehrdet a'.wohlGefaehrdet ∧
+  a.vertragAlsVertreterGeschlossen = a'.vertragAlsVertreterGeschlossen ∧
+  Wertung.Verfeinert a.unverhaeltnismaessigeSchwierigkeiten a'.unverhaeltnismaessigeSchwierigkeiten
+
+/-- Alle Wertungsfelder einer `Anhoerung` sind entschieden. -/
+def Anhoerung.entschieden (a : Anhoerung) : Prop :=
+  a.wohlGefaehrdet ≠ .offen ∧ a.unverhaeltnismaessigeSchwierigkeiten ≠ .offen
+
+/-- § 196 Abs 2 ABGB: Besteht das Anhörungsrecht (noch)? Dreiwertige Kleene-Verknüpfung (AP 177):
+    Steht ein tatsächlicher Ausschlussgrund fest (`aeusserungUnfaehig` beim Wahlkind bzw.
+    `vertragAlsVertreterGeschlossen` bei Sonstigen), entfällt das Recht (`Wertung.nein`) auch bei offener
+    Wertung. -/
+def Anhoerung.recht (a : Anhoerung) : Wertung :=
   match a.art with
-  | .wahlkind => !(a.aeusserungUnfaehig || a.wohlGefaehrdet)
-  | _ => !(a.vertragAlsVertreterGeschlossen || a.unverhaeltnismaessigeSchwierigkeiten)
+  | .wahlkind => Wertung.nicht (Wertung.oder (Wertung.ofBool a.aeusserungUnfaehig) a.wohlGefaehrdet)
+  | _ => Wertung.nicht (Wertung.oder (Wertung.ofBool a.vertragAlsVertreterGeschlossen)
+      a.unverhaeltnismaessigeSchwierigkeiten)
 
 /-- § 196 Abs 1 ABGB: Welche Anhörungsberechtigten gibt es bei diesem Wahlkind? Z 1 nur beim nicht
     entscheidungsfähigen minderjährigen, Z 2 nur beim volljährigen Wahlkind; Z 3 und 4 immer. -/
@@ -455,14 +607,41 @@ structure Lage where
   zustimmungen : List Zustimmungsberechtigter := []
   /-- § 194 Abs 1 Satz 1: Die Annahme dient dem Wohl des minderjährigen Kindes und eine dem Verhältnis
       zwischen leiblichen Eltern und Kindern entsprechende Beziehung besteht oder soll hergestellt
-      werden. Wertung. -/
-  wohlUndBeziehung : Bool := false
+      werden (gerichtliche Wertung, Voreinstellung `Wertung.offen`, AP 177). -/
+  wohlUndBeziehung : Wertung := .offen
   /-- § 194 Abs 1 Satz 2: Die Antragsteller haben ein enges Verhältnis nachgewiesen (volljähriges
-      Wahlkind). Fünf Jahre Gemeinschaft sind nur ein Beispiel („insbesondere“). -/
-  engesVerhaeltnisNachgewiesen : Bool := false
-  /-- § 194 Abs 2: Ein überwiegendes Anliegen eines leiblichen Kindes steht entgegen. Wertung. -/
-  anliegenLeiblichenKindes : Bool := false
+      Wahlkind). Fünf Jahre Gemeinschaft sind nur ein Beispiel („insbesondere“; gerichtliche Wertung,
+      Voreinstellung `Wertung.offen`, AP 177). -/
+  engesVerhaeltnisNachgewiesen : Wertung := .offen
+  /-- § 194 Abs 2: Ein überwiegendes Anliegen eines leiblichen Kindes steht entgegen (gerichtliche
+      Wertung, Voreinstellung `Wertung.offen`, AP 177). -/
+  anliegenLeiblichenKindes : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Punktweise Informationsordnung auf einer Liste von Zustimmungsberechtigten. -/
+def zustimmungenVerfeinert : List Zustimmungsberechtigter → List Zustimmungsberechtigter → Prop
+  | [], [] => True
+  | z :: zs, z' :: zs' => z.Verfeinert z' ∧ zustimmungenVerfeinert zs zs'
+  | _, _ => False
+
+/-- Informationsordnung auf `Lage`: `l'` verfeinert `l`, wenn alle Wertungsfelder in Antrag,
+    Zustimmungsberechtigten und `Lage` verfeinert werden und alle Tatsachenfelder gleich bleiben. -/
+def Lage.Verfeinert (l l' : Lage) : Prop :=
+  l.antrag.Verfeinert l'.antrag ∧
+  l.wahlkind = l'.wahlkind ∧
+  l.stichtag = l'.stichtag ∧
+  zustimmungenVerfeinert l.zustimmungen l'.zustimmungen ∧
+  Wertung.Verfeinert l.wohlUndBeziehung l'.wohlUndBeziehung ∧
+  Wertung.Verfeinert l.engesVerhaeltnisNachgewiesen l'.engesVerhaeltnisNachgewiesen ∧
+  Wertung.Verfeinert l.anliegenLeiblichenKindes l'.anliegenLeiblichenKindes
+
+/-- Alle Wertungsfelder einer `Lage` sind entschieden. -/
+def Lage.entschieden (l : Lage) : Prop :=
+  l.antrag.entschieden ∧
+  (∀ z ∈ l.zustimmungen, z.entschieden) ∧
+  l.wohlUndBeziehung ≠ .offen ∧
+  l.engesVerhaeltnisNachgewiesen ≠ .offen ∧
+  l.anliegenLeiblichenKindes ≠ .offen
 
 /-- Eine Bedingung als Liste: `[h]` oder `[]`. -/
 def wenn (b : Bool) (h : Hindernis) : List Hindernis := if b then [h] else []
@@ -474,27 +653,58 @@ def Annehmender.hindernisse (a : Annehmender) (w : Wahlkind) (stichtag : Datum) 
   wenn (!a.aelterAls w.geburt) .nichtAelterAlsWahlkind ++
   wenn a.vermoegenssorgeOffen .vermoegenssorge
 
-/-- Hindernisse aus der Zahl und dem Familienstand der Annehmenden (§ 191 Abs 2). -/
+/-- Dreiwertige Prüfung der Zahl und des Familienstands der Annehmenden (§ 191 Abs 2):
+    `Wertung.ja` wenn kein Ehe- oder Paarbeziehungshindernis besteht, `Wertung.nein` wenn ein
+    Hindernis feststeht, `Wertung.offen` wenn bei Einzelannahme eines Ehegatten nur
+    `Ausnahme.aehnlicheGruende` offen ist. -/
+def Antrag.eheOk (a : Antrag) : Wertung :=
+  match a.zweiter with
+  | some _ => Wertung.ofBool (a.beziehung != .keine)
+  | none => match a.ehe with
+    | .ledig => .ja
+    | .verheiratet ausnahme => ausnahme.vorliegt
+
+/-- Feststehende Hindernisse aus der Zahl und dem Familienstand der Annehmenden (§ 191 Abs 2). -/
 def Antrag.eheHindernisse (a : Antrag) : List Hindernis :=
   match a.zweiter with
   | some _ => wenn (a.beziehung == .keine) .mehrereOhnePaarbeziehung
   | none => match a.ehe with
     | .ledig => []
-    | .verheiratet ausnahme => wenn (!ausnahme.vorliegt) .ehegatteAllein
+    | .verheiratet ausnahme => wenn (ausnahme.vorliegt == .nein) .ehegatteAllein
 
-/-- Hindernisse aus § 194 (Wohl, Beziehung, Anliegen des leiblichen Kindes). -/
+/-- Offene Prüfungspunkte aus dem Familienstand des Annehmenden (§ 191 Abs 2). -/
+def Antrag.offeneEheHindernisse (a : Antrag) : List Hindernis :=
+  match a.zweiter with
+  | some _ => []
+  | none => match a.ehe with
+    | .ledig => []
+    | .verheiratet ausnahme => wenn (ausnahme.vorliegt == .offen) .ehegatteAllein
+
+/-- Feststehende Hindernisse aus § 194 (Wohl, Beziehung, Anliegen des leiblichen Kindes).
+    Offene Wertungen werden hier nicht als feststehendes Hindernis gewertet, sondern in
+    `Lage.offeneBeziehungsHindernisse` ausgewiesen (AP 177). -/
 def Lage.beziehungsHindernisse (l : Lage) : List Hindernis :=
   (if l.wahlkind.minderjaehrig l.stichtag
-   then wenn (!l.wohlUndBeziehung) .wohlOderBeziehungFehlt
-   else wenn (!l.engesVerhaeltnisNachgewiesen) .keinNachweisEngesVerhaeltnis) ++
-  wenn l.anliegenLeiblichenKindes .anliegenLeiblichesKind
+   then wenn (l.wohlUndBeziehung == .nein) .wohlOderBeziehungFehlt
+   else wenn (l.engesVerhaeltnisNachgewiesen == .nein) .keinNachweisEngesVerhaeltnis) ++
+  wenn (l.anliegenLeiblichenKindes == .ja) .anliegenLeiblichesKind
 
-/-- Fehlende Zustimmungen (§ 195). -/
+/-- Offene Wertungspunkte aus § 194 (Wohl/Beziehung bzw. enges Verhältnis, Anliegen des leiblichen Kindes). -/
+def Lage.offeneBeziehungsHindernisse (l : Lage) : List Hindernis :=
+  (if l.wahlkind.minderjaehrig l.stichtag
+   then wenn (l.wohlUndBeziehung == .offen) .wohlOderBeziehungFehlt
+   else wenn (l.engesVerhaeltnisNachgewiesen == .offen) .keinNachweisEngesVerhaeltnis) ++
+  wenn (l.anliegenLeiblichenKindes == .offen) .anliegenLeiblichesKind
+
+/-- Fehlende Zustimmungen (§ 195). Unabhängig von `Zustimmungsberechtigter.weigerungGerechtfertigt`,
+    weil sowohl `Stand.ersetzbar` als auch `Stand.fehlt` und `Stand.ersetzbarkeitOffen` mangels
+    gerichtlicher Ersetzung nicht genügen. -/
 def Lage.zustimmungsHindernisse (l : Lage) : List Hindernis :=
   (l.zustimmungen.filter (fun z => !z.stand.genuegt)).map (fun z => .zustimmungFehlt z.art)
 
-/-- Alle Hindernisse im Modell (§§ 191 bis 195 ABGB). Leer heißt: Im Modell steht der Bewilligung
-    nichts entgegen. -/
+/-- Liefert ausschließlich die **feststehenden** Hindernisse im Modell (§§ 191 bis 195 ABGB). Leer heißt
+    nur: kein Hindernis steht fest; ob Wertungen offen sind, zeigt `Lage.offeneHindernisse` bzw.
+    `Lage.bewilligbar`. -/
 def Lage.hindernisse (l : Lage) : List Hindernis :=
   l.antrag.erster.hindernisse l.wahlkind l.stichtag ++
   (match l.antrag.zweiter with
@@ -502,15 +712,644 @@ def Lage.hindernisse (l : Lage) : List Hindernis :=
    | none => []) ++
   l.antrag.eheHindernisse ++ l.beziehungsHindernisse ++ l.zustimmungsHindernisse
 
-/-- Steht im Modell der Bewilligung nichts entgegen? -/
-def Lage.bewilligbar (l : Lage) : Bool := l.hindernisse.isEmpty
+/-- Alle **offenen Wertungspunkte** der Bewilligungsprüfung (§ 191 Abs 2, § 194 ABGB). Die hier
+    wiederverwendeten `Hindernis`-Konstruktoren (z. B. `ehegatteAllein`, `wohlOderBeziehungFehlt`,
+    `keinNachweisEngesVerhaeltnis`, `anliegenLeiblichesKind`) bezeichnen ausdrücklich noch offene
+    Prüfungspunkte und **keine** feststehenden Hindernisse. -/
+def Lage.offeneHindernisse (l : Lage) : List Hindernis :=
+  l.antrag.offeneEheHindernisse ++ l.offeneBeziehungsHindernisse
+
+/-- Steht im Modell der Bewilligung nichts entgegen (dreiwertig, AP 177)?
+    Feststehende Hindernisse (`Lage.hindernisse`) ergeben stets `Wertung.nein`, auch bei offenen
+    Wertungen; fehlen feststehende Hindernisse, aber ist mindestens ein Wertungspunkt in
+    `Lage.offeneHindernisse` offen, liefert die Funktion `Wertung.offen`, sonst `Wertung.ja`. -/
+def Lage.bewilligbar (l : Lage) : Wertung :=
+  if !l.hindernisse.isEmpty then .nein
+  else if !l.offeneHindernisse.isEmpty then .offen
+  else .ja
+
+/-! ## Sätze: Monotonie, Verhaltenserhalt und Exaktheit (AP 177) -/
+
+/-- Hilfsfunktion: Ersetzt `Wertung.offen` durch `w`, lässt entschiedene Wertungen unverändert. -/
+private def entscheideWertung (v w : Wertung) : Wertung :=
+  match v with
+  | .offen => w
+  | _ => v
+
+private theorem entscheideWertung_verfeinert (v w : Wertung) :
+    Wertung.Verfeinert v (entscheideWertung v w) := by
+  cases v <;> simp [entscheideWertung, Wertung.Verfeinert]
+
+private theorem entscheideWertung_ne_offen (v w : Wertung) (hw : w ≠ .offen) :
+    entscheideWertung v w ≠ .offen := by
+  cases v <;> simp [entscheideWertung, hw]
+
+private theorem entscheideWertung_ofBool (b : Bool) (w : Wertung) :
+    entscheideWertung (Wertung.ofBool b) w = Wertung.ofBool b := by
+  cases b <;> rfl
+
+private theorem entscheideWertung_und_ja (a b : Wertung) :
+    entscheideWertung (Wertung.und a b) .ja =
+      Wertung.und (entscheideWertung a .ja) (entscheideWertung b .ja) := by
+  cases a <;> cases b <;> rfl
+
+private theorem entscheideWertung_und_nein (a b : Wertung) :
+    entscheideWertung (Wertung.und a b) .nein =
+      Wertung.und (entscheideWertung a .nein) (entscheideWertung b .nein) := by
+  cases a <;> cases b <;> rfl
+
+private theorem entscheideWertung_oder_ja (a b : Wertung) :
+    entscheideWertung (Wertung.oder a b) .ja =
+      Wertung.oder (entscheideWertung a .ja) (entscheideWertung b .ja) := by
+  cases a <;> cases b <;> rfl
+
+private theorem entscheideWertung_oder_nein (a b : Wertung) :
+    entscheideWertung (Wertung.oder a b) .nein =
+      Wertung.oder (entscheideWertung a .nein) (entscheideWertung b .nein) := by
+  cases a <;> cases b <;> rfl
+
+private theorem entscheideWertung_nicht_ja (a : Wertung) :
+    entscheideWertung (Wertung.nicht a) .ja = Wertung.nicht (entscheideWertung a .nein) := by
+  cases a <;> rfl
+
+private theorem entscheideWertung_nicht_nein (a : Wertung) :
+    entscheideWertung (Wertung.nicht a) .nein = Wertung.nicht (entscheideWertung a .ja) := by
+  cases a <;> rfl
+
+private theorem isEmpty_append {α : Type} (xs ys : List α) :
+    (xs ++ ys).isEmpty = (xs.isEmpty && ys.isEmpty) := by
+  cases xs <;> rfl
+
+/-- **Satz (Verhaltenserhalt, `Ausnahme.vorliegt`, AP 177):** Bei entschiedener Wertung
+    `aehnlicheGruende = Wertung.ofBool b` stimmt `Ausnahme.vorliegt` exakt mit der früheren
+    Bool-Logik überein. -/
+theorem Ausnahme.vorliegt_entschieden (a : Ausnahme) (b : Bool) (h : a.aehnlicheGruende = Wertung.ofBool b) :
+    a.vorliegt = Wertung.ofBool (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+      decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate) || b) := by
+  unfold Ausnahme.vorliegt
+  rw [h, (Wertung.bool_vertraeglich _ b).2.1]
+
+/-- **Satz (Monotonie, `Ausnahme.vorliegt`, AP 177).** -/
+theorem Ausnahme.vorliegt_monoton {a a' : Ausnahme} (h : a.Verfeinert a') :
+    Wertung.Verfeinert a.vorliegt a'.vorliegt := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  unfold Ausnahme.vorliegt
+  rw [← h1, ← h2, ← h3, ← h4]
+  exact Wertung.oder_mono (Wertung.verfeinert_refl _) h5
+
+/-- **Satz (bestimmt bleibt bestimmt, `Ausnahme.vorliegt`, AP 177).** -/
+theorem Ausnahme.vorliegt_bestimmt_bleibt {a a' : Ausnahme} (h : a.Verfeinert a')
+    (hb : a.vorliegt ≠ .offen) : a'.vorliegt = a.vorliegt :=
+  (Wertung.gleich_wenn_bestimmt (Ausnahme.vorliegt_monoton h) hb).symm
+
+/-- **Satz (Exaktheit, `Ausnahme.vorliegt`, AP 177):** Liefert `Ausnahme.vorliegt` `Wertung.offen`, so
+    existieren zwei entschiedene Verfeinerungen mit Ergebnis `Wertung.ja` und `Wertung.nein`. -/
+theorem Ausnahme.vorliegt_exakt (a : Ausnahme) (ho : a.vorliegt = .offen) :
+    ∃ a1 a2 : Ausnahme, a.Verfeinert a1 ∧ a.Verfeinert a2 ∧ a1.entschieden ∧ a2.entschieden ∧
+      a1.vorliegt = .ja ∧ a2.vorliegt = .nein := by
+  have hparts : (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+      decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate)) = false ∧
+      a.aehnlicheGruende = .offen := by
+    unfold Ausnahme.vorliegt at ho
+    cases hf : (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+      decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate)) <;>
+      cases ha : a.aehnlicheGruende <;>
+      simp_all [Wertung.ofBool, Wertung.oder]
+  refine ⟨{ a with aehnlicheGruende := .ja }, { a with aehnlicheGruende := .nein },
+    ⟨rfl, rfl, rfl, rfl, by rw [hparts.2]; exact Wertung.offen_verfeinert _⟩,
+    ⟨rfl, rfl, rfl, rfl, by rw [hparts.2]; exact Wertung.offen_verfeinert _⟩,
+    by simp [Ausnahme.entschieden], by simp [Ausnahme.entschieden], ?_, ?_⟩
+  · unfold Ausnahme.vorliegt; simp [hparts.1, Wertung.ofBool, Wertung.oder]
+  · unfold Ausnahme.vorliegt; simp [hparts.1, Wertung.ofBool, Wertung.oder]
+
+/-- **Satz (Verhaltenserhalt, `einwilligungVertreter`, AP 177).** -/
+theorem einwilligungVertreter_entschieden (erteilt weigerungGerechtfertigt : Bool) :
+    einwilligungVertreter erteilt (Wertung.ofBool weigerungGerechtfertigt) =
+      (if erteilt then .erteilt else if weigerungGerechtfertigt then .verweigertGerechtfertigt else .ersetzbar) := by
+  cases erteilt <;> cases weigerungGerechtfertigt <;> rfl
+
+/-- **Satz (Monotonie, `einwilligungVertreter`, AP 177).** -/
+theorem einwilligungVertreter_monoton (erteilt : Bool) {w w' : Wertung} (hw : Wertung.Verfeinert w w') :
+    Einwilligung.Verfeinert (einwilligungVertreter erteilt w) (einwilligungVertreter erteilt w') := by
+  cases erteilt <;> cases w <;> cases w' <;> simp_all [einwilligungVertreter, Einwilligung.Verfeinert, Wertung.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `einwilligungVertreter`, AP 177).** -/
+theorem einwilligungVertreter_bestimmt_bleibt (erteilt : Bool) {w w' : Wertung} (hw : Wertung.Verfeinert w w')
+    (hb : einwilligungVertreter erteilt w ≠ .ersetzbarkeitOffen) :
+    einwilligungVertreter erteilt w' = einwilligungVertreter erteilt w := by
+  rcases einwilligungVertreter_monoton erteilt hw with h | h
+  · exact absurd h hb
+  · exact h.symm
+
+/-- **Satz (Exaktheit, `einwilligungVertreter`, AP 177).** -/
+theorem einwilligungVertreter_exakt (erteilt : Bool) (w : Wertung)
+    (ho : einwilligungVertreter erteilt w = .ersetzbarkeitOffen) :
+    ∃ w1 w2 : Wertung, Wertung.Verfeinert w w1 ∧ Wertung.Verfeinert w w2 ∧ w1 ≠ .offen ∧ w2 ≠ .offen ∧
+      einwilligungVertreter erteilt w1 = .verweigertGerechtfertigt ∧
+      einwilligungVertreter erteilt w2 = .ersetzbar := by
+  cases erteilt
+  · cases w
+    · simp [einwilligungVertreter] at ho
+    · simp [einwilligungVertreter] at ho
+    · exact ⟨Wertung.ja, Wertung.nein, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _,
+        by decide, by decide, rfl, rfl⟩
+  · simp [einwilligungVertreter] at ho
+
+/-- **Satz (Verhaltenserhalt, `Zustimmungsberechtigter.stand`, AP 177).** -/
+theorem Zustimmungsberechtigter.stand_entschieden (z : Zustimmungsberechtigter) (b : Bool)
+    (h : z.weigerungGerechtfertigt = Wertung.ofBool b) :
+    z.stand =
+      (if z.zugestimmt then .erteilt
+       else if z.vertragAlsVertreterGeschlossen then .entfallen
+       else if z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig then .entfallen
+       else if z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate) then .entfallen
+       else if z.art.ersetzbar then
+         if z.gerichtlichErsetzt then .ersetzt else if b then .fehlt else .ersetzbar
+       else .fehlt) := by
+  unfold Zustimmungsberechtigter.stand
+  rw [h]
+  cases b <;> rfl
+
+/-- **Satz (Monotonie, `Zustimmungsberechtigter.stand`, AP 177).** -/
+theorem Zustimmungsberechtigter.stand_monoton {z z' : Zustimmungsberechtigter} (h : z.Verfeinert z') :
+    Stand.Verfeinert z.stand z'.stand := by
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h
+  unfold Zustimmungsberechtigter.stand
+  rw [← h1, ← h2, ← h3, ← h4, ← h5, ← h7]
+  cases z.zugestimmt
+  · cases z.vertragAlsVertreterGeschlossen
+    · cases (z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig)
+      · cases (z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate))
+        · cases z.art.ersetzbar
+          · exact Or.inr rfl
+          · cases z.gerichtlichErsetzt
+            · cases hw1 : z.weigerungGerechtfertigt <;> cases hw2 : z'.weigerungGerechtfertigt <;>
+                simp_all [Stand.Verfeinert, Wertung.Verfeinert]
+            · exact Or.inr rfl
+        · exact Or.inr rfl
+      · exact Or.inr rfl
+    · exact Or.inr rfl
+  · exact Or.inr rfl
+
+/-- **Satz (bestimmt bleibt bestimmt, `Zustimmungsberechtigter.stand`, AP 177).** -/
+theorem Zustimmungsberechtigter.stand_bestimmt_bleibt {z z' : Zustimmungsberechtigter} (h : z.Verfeinert z')
+    (hb : z.stand ≠ .ersetzbarkeitOffen) : z'.stand = z.stand := by
+  rcases Zustimmungsberechtigter.stand_monoton h with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+/-- **Satz (Exaktheit, `Zustimmungsberechtigter.stand`, AP 177).** -/
+theorem Zustimmungsberechtigter.stand_exakt (z : Zustimmungsberechtigter) (ho : z.stand = .ersetzbarkeitOffen) :
+    ∃ z1 z2 : Zustimmungsberechtigter, z.Verfeinert z1 ∧ z.Verfeinert z2 ∧ z1.entschieden ∧ z2.entschieden ∧
+      z1.stand = .fehlt ∧ z2.stand = .ersetzbar := by
+  have hcond : z.zugestimmt = false ∧ z.vertragAlsVertreterGeschlossen = false ∧
+      (z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig) = false ∧
+      (z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate)) = false ∧
+      z.art.ersetzbar = true ∧ z.gerichtlichErsetzt = false ∧ z.weigerungGerechtfertigt = .offen := by
+    unfold Zustimmungsberechtigter.stand at ho
+    cases h1 : z.zugestimmt
+    · cases h2 : z.vertragAlsVertreterGeschlossen
+      · cases h3 : (z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig)
+        · cases h4 : (z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate))
+          · cases h5 : z.art.ersetzbar
+            · simp [h1, h2, h3, h4, h5] at ho
+            · cases h6 : z.gerichtlichErsetzt
+              · cases h7 : z.weigerungGerechtfertigt <;> simp_all
+              · simp [h1, h2, h3, h4, h5, h6] at ho
+          · simp [h1, h2, h3, h4] at ho
+        · simp [h1, h2, h3] at ho
+      · simp [h1, h2] at ho
+    · simp [h1] at ho
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := hcond
+  refine ⟨{ z with weigerungGerechtfertigt := .ja }, { z with weigerungGerechtfertigt := .nein },
+    ⟨rfl, rfl, rfl, rfl, rfl, by rw [h7]; exact Wertung.offen_verfeinert _, rfl⟩,
+    ⟨rfl, rfl, rfl, rfl, rfl, by rw [h7]; exact Wertung.offen_verfeinert _, rfl⟩,
+    by simp [Zustimmungsberechtigter.entschieden], by simp [Zustimmungsberechtigter.entschieden], ?_, ?_⟩
+  · unfold Zustimmungsberechtigter.stand; simp [h1, h2, h3, h4, h5, h6]
+  · unfold Zustimmungsberechtigter.stand; simp [h1, h2, h3, h4, h5, h6]
+
+/-- **Satz (`Stand.genuegt` ist unabhängig von `weigerungGerechtfertigt`):** Verfeinerung eines
+    `Zustimmungsberechtigter` ändert `stand.genuegt` nie. -/
+theorem Zustimmungsberechtigter.genuegt_invariant {z z' : Zustimmungsberechtigter} (h : z.Verfeinert z') :
+    z'.stand.genuegt = z.stand.genuegt := by
+  obtain ⟨h1, h2, h3, h4, h5, _, h7⟩ := h
+  unfold Zustimmungsberechtigter.stand
+  rw [← h1, ← h2, ← h3, ← h4, ← h5, ← h7]
+  cases z.zugestimmt
+  · cases z.vertragAlsVertreterGeschlossen
+    · cases (z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig)
+      · cases (z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate))
+        · cases z.art.ersetzbar
+          · rfl
+          · cases z.gerichtlichErsetzt
+            · cases z.weigerungGerechtfertigt <;> cases z'.weigerungGerechtfertigt <;> rfl
+            · rfl
+        · rfl
+      · rfl
+    · rfl
+  · rfl
+
+/-- **Satz (Verhaltenserhalt, `Anhoerung.recht`, AP 177).** -/
+theorem Anhoerung.recht_entschieden (a : Anhoerung) (bw bu : Bool)
+    (hw : a.wohlGefaehrdet = Wertung.ofBool bw) (hu : a.unverhaeltnismaessigeSchwierigkeiten = Wertung.ofBool bu) :
+    a.recht = Wertung.ofBool (match a.art with
+      | .wahlkind => !(a.aeusserungUnfaehig || bw)
+      | _ => !(a.vertragAlsVertreterGeschlossen || bu)) := by
+  unfold Anhoerung.recht
+  cases a.art
+  · rw [hw]; cases a.aeusserungUnfaehig <;> cases bw <;> rfl
+  · rw [hu]; cases a.vertragAlsVertreterGeschlossen <;> cases bu <;> rfl
+  · rw [hu]; cases a.vertragAlsVertreterGeschlossen <;> cases bu <;> rfl
+  · rw [hu]; cases a.vertragAlsVertreterGeschlossen <;> cases bu <;> rfl
+
+/-- **Satz (Monotonie, `Anhoerung.recht`, AP 177).** -/
+theorem Anhoerung.recht_monoton {a a' : Anhoerung} (h : a.Verfeinert a') :
+    Wertung.Verfeinert a.recht a'.recht := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  unfold Anhoerung.recht
+  rw [← h1, ← h2, ← h4]
+  cases a.art
+  · exact Wertung.nicht_mono (Wertung.oder_mono (Wertung.verfeinert_refl _) h3)
+  · exact Wertung.nicht_mono (Wertung.oder_mono (Wertung.verfeinert_refl _) h5)
+  · exact Wertung.nicht_mono (Wertung.oder_mono (Wertung.verfeinert_refl _) h5)
+  · exact Wertung.nicht_mono (Wertung.oder_mono (Wertung.verfeinert_refl _) h5)
+
+/-- **Satz (bestimmt bleibt bestimmt, `Anhoerung.recht`, AP 177).** -/
+theorem Anhoerung.recht_bestimmt_bleibt {a a' : Anhoerung} (h : a.Verfeinert a')
+    (hb : a.recht ≠ .offen) : a'.recht = a.recht :=
+  (Wertung.gleich_wenn_bestimmt (Anhoerung.recht_monoton h) hb).symm
+
+/-- **Satz (Exaktheit, `Anhoerung.recht`, AP 177).** -/
+theorem Anhoerung.recht_exakt (a : Anhoerung) (ho : a.recht = .offen) :
+    ∃ a1 a2 : Anhoerung, a.Verfeinert a1 ∧ a.Verfeinert a2 ∧ a1.entschieden ∧ a2.entschieden ∧
+      a1.recht = .ja ∧ a2.recht = .nein := by
+  refine ⟨{ a with wohlGefaehrdet := entscheideWertung a.wohlGefaehrdet .nein,
+                   unverhaeltnismaessigeSchwierigkeiten := entscheideWertung a.unverhaeltnismaessigeSchwierigkeiten .nein },
+          { a with wohlGefaehrdet := entscheideWertung a.wohlGefaehrdet .ja,
+                   unverhaeltnismaessigeSchwierigkeiten := entscheideWertung a.unverhaeltnismaessigeSchwierigkeiten .ja },
+          ⟨rfl, rfl, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _⟩,
+          ⟨rfl, rfl, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _⟩,
+          ⟨entscheideWertung_ne_offen _ _ (by decide), entscheideWertung_ne_offen _ _ (by decide)⟩,
+          ⟨entscheideWertung_ne_offen _ _ (by decide), entscheideWertung_ne_offen _ _ (by decide)⟩,
+          ?_, ?_⟩
+  · unfold Anhoerung.recht at ho ⊢
+    cases ha : a.art <;> simp only [ha] at ho ⊢
+    · cases h1 : a.aeusserungUnfaehig <;> cases h2 : a.wohlGefaehrdet <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+  · unfold Anhoerung.recht at ho ⊢
+    cases ha : a.art <;> simp only [ha] at ho ⊢
+    · cases h1 : a.aeusserungUnfaehig <;> cases h2 : a.wohlGefaehrdet <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+    · cases h1 : a.vertragAlsVertreterGeschlossen <;> cases h2 : a.unverhaeltnismaessigeSchwierigkeiten <;>
+        simp_all [entscheideWertung, Wertung.ofBool, Wertung.oder, Wertung.nicht]
+
+/-- Hilfssatz: `Antrag.eheOk` ist monoton in der Informationsordnung. -/
+theorem Antrag.eheOk_monoton {a a' : Antrag} (h : a.Verfeinert a') :
+    Wertung.Verfeinert a.eheOk a'.eheOk := by
+  obtain ⟨_, h2, h3, h4⟩ := h
+  unfold Antrag.eheOk
+  rw [← h2, ← h3]
+  cases a.zweiter with
+  | some _ => exact Wertung.verfeinert_refl _
+  | none =>
+      cases he1 : a.ehe <;> cases he2 : a'.ehe <;> rw [he1, he2] at h4
+      · exact Wertung.verfeinert_refl _
+      · exact False.elim h4
+      · exact False.elim h4
+      · exact Ausnahme.vorliegt_monoton h4
+
+private theorem zustimmungsHindernisse_invariant {zs zs' : List Zustimmungsberechtigter}
+    (h : zustimmungenVerfeinert zs zs') :
+    (zs'.filter (fun z => !z.stand.genuegt)).map (fun z => Hindernis.zustimmungFehlt z.art) =
+    (zs.filter (fun z => !z.stand.genuegt)).map (fun z => Hindernis.zustimmungFehlt z.art) := by
+  induction zs generalizing zs' with
+  | nil =>
+      cases zs' with
+      | nil => rfl
+      | cons _ _ => exact False.elim h
+  | cons z rest ih =>
+      cases zs' with
+      | nil => exact False.elim h
+      | cons z' rest' =>
+          obtain ⟨hz, hrest⟩ := h
+          have hg := Zustimmungsberechtigter.genuegt_invariant hz
+          have ha : z.art = z'.art := hz.1
+          cases hgen : (!z.stand.genuegt) <;>
+            simp [List.filter, hg, ha, hgen, ih hrest]
+
+private theorem Antrag.eheHindernisse_isEmpty (a : Antrag) :
+    a.eheHindernisse.isEmpty = (a.eheOk != .nein) ∧
+    a.offeneEheHindernisse.isEmpty = (a.eheOk != .offen) := by
+  unfold Antrag.eheHindernisse Antrag.offeneEheHindernisse Antrag.eheOk
+  cases a.zweiter with
+  | some _ => cases a.beziehung <;> exact ⟨rfl, rfl⟩
+  | none =>
+      cases a.ehe with
+      | ledig => exact ⟨rfl, rfl⟩
+      | verheiratet ausnahme =>
+          cases hv : ausnahme.vorliegt <;> simp [hv, wenn]
+
+/-- Hilfssatz: `Lage.bewilligbar` ist exakt die Kleene-Konjunktion aller feststehenden Tatsachenhürden,
+    `Antrag.eheOk`, der Beziehungs- und Nachweiswertung (§ 194 Abs 1) und der Verneinung von
+    `anliegenLeiblichenKindes` (§ 194 Abs 2). -/
+theorem Lage.bewilligbar_eq_kleene (l : Lage) :
+    l.bewilligbar =
+      Wertung.und
+        (Wertung.ofBool
+          ((l.antrag.erster.hindernisse l.wahlkind l.stichtag).isEmpty &&
+           (match l.antrag.zweiter with
+            | some z => (z.hindernisse l.wahlkind l.stichtag).isEmpty
+            | none => true) &&
+           l.zustimmungsHindernisse.isEmpty))
+        (Wertung.und l.antrag.eheOk
+          (Wertung.und
+            (if l.wahlkind.minderjaehrig l.stichtag then l.wohlUndBeziehung else l.engesVerhaeltnisNachgewiesen)
+            (Wertung.nicht l.anliegenLeiblichenKindes))) := by
+  have he := l.antrag.eheHindernisse_isEmpty
+  unfold Lage.bewilligbar Lage.hindernisse Lage.offeneHindernisse
+    Lage.beziehungsHindernisse Lage.offeneBeziehungsHindernisse
+  simp only [isEmpty_append, he.1, he.2]
+  have h2e : (match l.antrag.zweiter with
+              | some z => z.hindernisse l.wahlkind l.stichtag
+              | none => []).isEmpty =
+             (match l.antrag.zweiter with
+              | some z => (z.hindernisse l.wahlkind l.stichtag).isEmpty
+              | none => true) := by
+    cases l.antrag.zweiter <;> rfl
+  rw [h2e]
+  cases (l.antrag.erster.hindernisse l.wahlkind l.stichtag).isEmpty <;>
+    cases (match l.antrag.zweiter with | some z => (z.hindernisse l.wahlkind l.stichtag).isEmpty | none => true) <;>
+    cases l.zustimmungsHindernisse.isEmpty <;>
+    cases l.antrag.eheOk <;>
+    cases l.wahlkind.minderjaehrig l.stichtag <;>
+    cases l.wohlUndBeziehung <;> cases l.engesVerhaeltnisNachgewiesen <;>
+    cases l.anliegenLeiblichenKindes <;> rfl
+
+/-- **Satz (Monotonie, `Lage.bewilligbar`, AP 177):** Verfeinerung der Wertungen verfeinert `Lage.bewilligbar`. -/
+theorem Lage.bewilligbar_monoton {l l' : Lage} (h : l.Verfeinert l') :
+    Wertung.Verfeinert l.bewilligbar l'.bewilligbar := by
+  have he := Antrag.eheOk_monoton h.1
+  obtain ⟨ha, hw, hs, hz, hwb, hev, han⟩ := h
+  have hz' : l'.zustimmungsHindernisse = l.zustimmungsHindernisse :=
+    zustimmungsHindernisse_invariant hz
+  rw [Lage.bewilligbar_eq_kleene l, Lage.bewilligbar_eq_kleene l',
+      ← ha.1, ← ha.2.1, ← hw, ← hs, hz']
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.und_mono he
+      (Wertung.und_mono (by cases l.wahlkind.minderjaehrig l.stichtag <;> assumption)
+        (Wertung.nicht_mono han)))
+
+/-- **Satz (bestimmt bleibt bestimmt, `Lage.bewilligbar`, AP 177):** Steht `Lage.bewilligbar` trotz offener
+    Wertungen schon fest (`ja` oder `nein`), bleibt es bei jeder Verfeinerung unverändert. -/
+theorem Lage.bewilligbar_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l')
+    (hb : l.bewilligbar ≠ .offen) : l'.bewilligbar = l.bewilligbar :=
+  (Wertung.gleich_wenn_bestimmt (Lage.bewilligbar_monoton h) hb).symm
+
+/-- **Satz (Monotonie feststehender Hindernisse, AP 177):** Ein feststehendes Hindernis in `Lage.hindernisse`
+    verschwindet durch keine Verfeinerung offener Wertungen. -/
+theorem Lage.hindernisse_monoton {l l' : Lage} (h : l.Verfeinert l') {x : Hindernis}
+    (hx : x ∈ l.hindernisse) : x ∈ l'.hindernisse := by
+  obtain ⟨ha, hw, hs, hz, hwb, hev, han⟩ := h
+  have hz' : l'.zustimmungsHindernisse = l.zustimmungsHindernisse :=
+    zustimmungsHindernisse_invariant hz
+  have he : ∀ y, y ∈ l.antrag.eheHindernisse → y ∈ l'.antrag.eheHindernisse := by
+    intro y hy
+    obtain ⟨_, h2, h3, h4⟩ := ha
+    unfold Antrag.eheHindernisse at hy ⊢
+    rw [← h2, ← h3]
+    cases hz2 : l.antrag.zweiter with
+    | some _ => simpa [hz2] using hy
+    | none =>
+        simp only [hz2] at hy
+        cases he1 : l.antrag.ehe <;> cases he2 : l'.antrag.ehe <;> rw [he1, he2] at h4
+        · simp [he1] at hy
+        · exact False.elim h4
+        · exact False.elim h4
+        · simp only [he1] at hy
+          rename_i a a'
+          have hm := Ausnahme.vorliegt_monoton h4
+          cases hv1 : a.vorliegt <;> cases hv2 : a'.vorliegt <;>
+            simp_all [wenn, Wertung.Verfeinert]
+  have hb : ∀ y, y ∈ l.beziehungsHindernisse → y ∈ l'.beziehungsHindernisse := by
+    intro y hy
+    unfold Lage.beziehungsHindernisse at hy ⊢
+    rw [← hw, ← hs]
+    simp only [List.mem_append] at hy ⊢
+    rcases hy with hy1 | hy2
+    · left
+      cases hm : l.wahlkind.minderjaehrig l.stichtag <;> simp only [hm] at hy1 ⊢
+      · cases h1 : l.engesVerhaeltnisNachgewiesen <;> cases h2 : l'.engesVerhaeltnisNachgewiesen <;>
+          simp_all [wenn, Wertung.Verfeinert]
+      · cases h1 : l.wohlUndBeziehung <;> cases h2 : l'.wohlUndBeziehung <;>
+          simp_all [wenn, Wertung.Verfeinert]
+    · right
+      cases h1 : l.anliegenLeiblichenKindes <;> cases h2 : l'.anliegenLeiblichenKindes <;>
+        simp_all [wenn, Wertung.Verfeinert]
+  unfold Lage.hindernisse at hx ⊢
+  rw [← ha.1, ← ha.2.1, ← hw, ← hs, hz']
+  simp only [List.mem_append] at hx ⊢
+  rcases hx with (((hx | hx) | hx) | hx) | hx
+  · exact Or.inl (Or.inl (Or.inl (Or.inl hx)))
+  · exact Or.inl (Or.inl (Or.inl (Or.inr hx)))
+  · exact Or.inl (Or.inl (Or.inr (he x hx)))
+  · exact Or.inl (Or.inr (hb x hx))
+  · exact Or.inr hx
+
+/-- **Satz (offener Punkt verhindert `Wertung.ja`, AP 177):** Besteht mindestens ein offener Wertungspunkt,
+    ist `Lage.bewilligbar` nie `Wertung.ja`. -/
+theorem Lage.offen_nie_bewilligbar (l : Lage) (ho : l.offeneHindernisse ≠ []) :
+    l.bewilligbar ≠ .ja := by
+  unfold Lage.bewilligbar
+  cases hl : l.hindernisse.isEmpty
+  · simp
+  · cases ho' : l.offeneHindernisse with
+    | nil => exact absurd ho' ho
+    | cons _ _ => simp
+
+/-- **Satz (Verhaltenserhalt, `Lage.bewilligbar`, AP 177):** Sind alle Wertungsfelder in `l` entschieden,
+    gibt es keinen offenen Wertungspunkt (`offeneHindernisse = []`) und `bewilligbar` entspricht exakt
+    `Wertung.ofBool l.hindernisse.isEmpty`. -/
+theorem Lage.bewilligbar_entschieden (l : Lage) (he : l.entschieden) :
+    l.offeneHindernisse = [] ∧ l.bewilligbar = Wertung.ofBool l.hindernisse.isEmpty := by
+  obtain ⟨ha, _, hwb, hev, han⟩ := he
+  have hoe : l.antrag.offeneEheHindernisse = [] := by
+    unfold Antrag.offeneEheHindernisse
+    cases l.antrag.zweiter with
+    | some _ => rfl
+    | none =>
+        cases he1 : l.antrag.ehe with
+        | ledig => rfl
+        | verheiratet a =>
+            have ha' : a.aehnlicheGruende ≠ .offen := by
+              simpa [Antrag.entschieden, Ehe.entschieden, Ausnahme.entschieden, he1] using ha
+            unfold Ausnahme.vorliegt
+            cases ha2 : a.aehnlicheGruende
+            · cases hf : (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+                decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate)) <;>
+                simp [hf, ha2, Wertung.ofBool, Wertung.oder, wenn]
+            · cases hf : (a.leiblichesKindDesAnderen || a.anderer_nicht_imstande ||
+                decide (12 ≤ a.aufenthaltUnbekanntMonate) || decide (36 ≤ a.gemeinschaftAufgegebenMonate)) <;>
+                simp [hf, ha2, Wertung.ofBool, Wertung.oder, wenn]
+            · exact absurd ha2 ha'
+  have hob : l.offeneBeziehungsHindernisse = [] := by
+    unfold Lage.offeneBeziehungsHindernisse
+    have hb1 : (if l.wahlkind.minderjaehrig l.stichtag
+        then wenn (l.wohlUndBeziehung == .offen) .wohlOderBeziehungFehlt
+        else wenn (l.engesVerhaeltnisNachgewiesen == .offen) .keinNachweisEngesVerhaeltnis) = [] := by
+      cases l.wahlkind.minderjaehrig l.stichtag
+      · cases h1 : l.engesVerhaeltnisNachgewiesen <;> simp_all [wenn]
+      · cases h1 : l.wohlUndBeziehung <;> simp_all [wenn]
+    have hb2 : wenn (l.anliegenLeiblichenKindes == .offen) .anliegenLeiblichesKind = [] := by
+      cases h1 : l.anliegenLeiblichenKindes <;> simp_all [wenn]
+    simp [hb1, hb2]
+  have ho : l.offeneHindernisse = [] := by simp [Lage.offeneHindernisse, hoe, hob]
+  refine ⟨ho, ?_⟩
+  unfold Lage.bewilligbar
+  rw [ho]
+  cases l.hindernisse.isEmpty <;> rfl
+
+/-- Hilfsfunktion zur konstruktiven Verfeinerung einer `Lage` für den Exaktheitssatz. -/
+private def Lage.verfeinere (l : Lage) (pos : Bool) : Lage :=
+  let wPos : Wertung := if pos then .ja else .nein
+  let wNeg : Wertung := if pos then .nein else .ja
+  let ehe' : Ehe := match l.antrag.ehe with
+    | .ledig => .ledig
+    | .verheiratet a => .verheiratet { a with aehnlicheGruende := entscheideWertung a.aehnlicheGruende wPos }
+  { l with
+    antrag := { l.antrag with ehe := ehe' }
+    zustimmungen := l.zustimmungen.map (fun z =>
+      { z with weigerungGerechtfertigt := entscheideWertung z.weigerungGerechtfertigt wNeg })
+    wohlUndBeziehung := entscheideWertung l.wohlUndBeziehung wPos
+    engesVerhaeltnisNachgewiesen := entscheideWertung l.engesVerhaeltnisNachgewiesen wPos
+    anliegenLeiblichenKindes := entscheideWertung l.anliegenLeiblichenKindes wNeg }
+
+private theorem zustimmungenVerfeinert_map (zs : List Zustimmungsberechtigter) (w : Wertung) :
+    zustimmungenVerfeinert zs (zs.map (fun z =>
+      { z with weigerungGerechtfertigt := entscheideWertung z.weigerungGerechtfertigt w })) := by
+  induction zs with
+  | nil => trivial
+  | cons z rest ih =>
+      exact ⟨⟨rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, rfl⟩, ih⟩
+
+private theorem Lage.verfeinere_verfeinert (l : Lage) (pos : Bool) :
+    l.Verfeinert (l.verfeinere pos) := by
+  refine ⟨⟨rfl, rfl, rfl, ?_⟩, rfl, rfl, zustimmungenVerfeinert_map _ _,
+    entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+  unfold Lage.verfeinere
+  cases l.antrag.ehe with
+  | ledig => trivial
+  | verheiratet a => exact ⟨rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _⟩
+
+private theorem Lage.verfeinere_entschieden (l : Lage) (pos : Bool) :
+    (l.verfeinere pos).entschieden := by
+  have hwPos : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
+  have hwNeg : (if pos then Wertung.nein else Wertung.ja) ≠ .offen := by cases pos <;> decide
+  refine ⟨?_, ?_, entscheideWertung_ne_offen _ _ hwPos,
+    entscheideWertung_ne_offen _ _ hwPos, entscheideWertung_ne_offen _ _ hwNeg⟩
+  · unfold Lage.verfeinere Antrag.entschieden
+    cases l.antrag.ehe with
+    | ledig => trivial
+    | verheiratet a => exact entscheideWertung_ne_offen _ _ hwPos
+  · intro z hz
+    simp only [Lage.verfeinere, List.mem_map] at hz
+    rcases hz with ⟨z0, _, rfl⟩
+    exact entscheideWertung_ne_offen _ _ hwNeg
+
+private theorem Lage.eheOk_verfeinere_ja (l : Lage) :
+    (l.verfeinere true).antrag.eheOk = entscheideWertung l.antrag.eheOk .ja := by
+  unfold Lage.verfeinere Antrag.eheOk
+  cases l.antrag.zweiter with
+  | some _ => exact (entscheideWertung_ofBool _ _).symm
+  | none =>
+      cases l.antrag.ehe with
+      | ledig => rfl
+      | verheiratet a =>
+          unfold Ausnahme.vorliegt
+          simp only [↓reduceIte]
+          rw [entscheideWertung_oder_ja, entscheideWertung_ofBool]
+
+private theorem Lage.eheOk_verfeinere_nein (l : Lage) :
+    (l.verfeinere false).antrag.eheOk = entscheideWertung l.antrag.eheOk .nein := by
+  unfold Lage.verfeinere Antrag.eheOk
+  cases l.antrag.zweiter with
+  | some _ => exact (entscheideWertung_ofBool _ _).symm
+  | none =>
+      cases l.antrag.ehe with
+      | ledig => rfl
+      | verheiratet a =>
+          unfold Ausnahme.vorliegt
+          simp only [Bool.false_eq_true, ↓reduceIte]
+          rw [entscheideWertung_oder_nein, entscheideWertung_ofBool]
+
+private theorem Lage.bewilligbar_verfeinere_ja (l : Lage) :
+    (l.verfeinere true).bewilligbar = entscheideWertung l.bewilligbar .ja := by
+  have hz : (l.verfeinere true).zustimmungsHindernisse = l.zustimmungsHindernisse :=
+    zustimmungsHindernisse_invariant (l.verfeinere_verfeinert true).2.2.2.1
+  rw [Lage.bewilligbar_eq_kleene (l.verfeinere true), Lage.bewilligbar_eq_kleene l,
+      hz, Lage.eheOk_verfeinere_ja]
+  have h1 : (l.verfeinere true).antrag.erster = l.antrag.erster := rfl
+  have h2 : (l.verfeinere true).antrag.zweiter = l.antrag.zweiter := rfl
+  have h3 : (l.verfeinere true).wahlkind = l.wahlkind := rfl
+  have h4 : (l.verfeinere true).stichtag = l.stichtag := rfl
+  have h5 : (l.verfeinere true).wohlUndBeziehung = entscheideWertung l.wohlUndBeziehung .ja := rfl
+  have h6 : (l.verfeinere true).engesVerhaeltnisNachgewiesen =
+      entscheideWertung l.engesVerhaeltnisNachgewiesen .ja := rfl
+  have h7 : (l.verfeinere true).anliegenLeiblichenKindes =
+      entscheideWertung l.anliegenLeiblichenKindes .nein := rfl
+  rw [h1, h2, h3, h4, h5, h6, h7]
+  rw [entscheideWertung_und_ja, entscheideWertung_ofBool,
+      entscheideWertung_und_ja, entscheideWertung_und_ja, entscheideWertung_nicht_ja]
+  cases l.wahlkind.minderjaehrig l.stichtag <;> rfl
+
+private theorem Lage.bewilligbar_verfeinere_nein (l : Lage) :
+    (l.verfeinere false).bewilligbar = entscheideWertung l.bewilligbar .nein := by
+  have hz : (l.verfeinere false).zustimmungsHindernisse = l.zustimmungsHindernisse :=
+    zustimmungsHindernisse_invariant (l.verfeinere_verfeinert false).2.2.2.1
+  rw [Lage.bewilligbar_eq_kleene (l.verfeinere false), Lage.bewilligbar_eq_kleene l,
+      hz, Lage.eheOk_verfeinere_nein]
+  have h1 : (l.verfeinere false).antrag.erster = l.antrag.erster := rfl
+  have h2 : (l.verfeinere false).antrag.zweiter = l.antrag.zweiter := rfl
+  have h3 : (l.verfeinere false).wahlkind = l.wahlkind := rfl
+  have h4 : (l.verfeinere false).stichtag = l.stichtag := rfl
+  have h5 : (l.verfeinere false).wohlUndBeziehung = entscheideWertung l.wohlUndBeziehung .nein := rfl
+  have h6 : (l.verfeinere false).engesVerhaeltnisNachgewiesen =
+      entscheideWertung l.engesVerhaeltnisNachgewiesen .nein := rfl
+  have h7 : (l.verfeinere false).anliegenLeiblichenKindes =
+      entscheideWertung l.anliegenLeiblichenKindes .ja := rfl
+  rw [h1, h2, h3, h4, h5, h6, h7]
+  rw [entscheideWertung_und_nein, entscheideWertung_ofBool,
+      entscheideWertung_und_nein, entscheideWertung_und_nein, entscheideWertung_nicht_nein]
+  cases l.wahlkind.minderjaehrig l.stichtag <;> rfl
+
+/-- **Satz (Exaktheit, `Lage.bewilligbar`, AP 177):** Liefert `Lage.bewilligbar` `Wertung.offen`, so
+    existieren zwei vollständig entschiedene Verfeinerungen `l1` und `l2` mit `l1.bewilligbar = Wertung.ja`
+    und `l2.bewilligbar = Wertung.nein` (kein überflüssiges `offen`). -/
+theorem Lage.bewilligbar_exakt (l : Lage) (ho : l.bewilligbar = .offen) :
+    ∃ l1 l2 : Lage, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧ l1.entschieden ∧ l2.entschieden ∧
+      l1.bewilligbar = .ja ∧ l2.bewilligbar = .nein :=
+  ⟨l.verfeinere true, l.verfeinere false,
+   l.verfeinere_verfeinert true, l.verfeinere_verfeinert false,
+   l.verfeinere_entschieden true, l.verfeinere_entschieden false,
+   by rw [Lage.bewilligbar_verfeinere_ja, ho]; rfl,
+   by rw [Lage.bewilligbar_verfeinere_nein, ho]; rfl⟩
 
 /-! ## Sätze -/
 
 /-- § 193 Abs 1: Wer am Stichtag das 25. Lebensjahr noch nicht vollendet hat, kann nicht
-    bewilligt angenommen haben: `unter25` ist ein Hindernis, die Lage ist nicht bewilligbar. -/
+    bewilligt angenommen haben: `unter25` ist ein Hindernis, die Lage ist feststehend nicht bewilligbar
+    (`Wertung.nein`), auch wenn Wertungsfelder offen sind. -/
 theorem unter_25_nie_bewilligbar (l : Lage) (h : l.antrag.erster.mindestalter l.stichtag = false) :
-    Hindernis.unter25 ∈ l.hindernisse ∧ l.bewilligbar = false := by
+    Hindernis.unter25 ∈ l.hindernisse ∧ l.bewilligbar = .nein := by
   have hm : Hindernis.unter25 ∈ l.hindernisse := by
     simp [Lage.hindernisse, Annehmender.hindernisse, wenn, h]
   refine ⟨hm, ?_⟩
@@ -519,11 +1358,11 @@ theorem unter_25_nie_bewilligbar (l : Lage) (h : l.antrag.erster.mindestalter l.
   | nil => rw [hl] at hm; simp at hm
   | cons _ _ => rfl
 
-/-- § 193 Abs 2: Ist der Annehmende nicht strikt früher geboren als das Wahlkind, ist die Lage nicht
-    bewilligbar (auch nicht mit 25 oder mehr Jahren). -/
+/-- § 193 Abs 2: Ist der Annehmende nicht strikt früher geboren als das Wahlkind, ist die Lage feststehend
+    nicht bewilligbar (`Wertung.nein`), auch nicht mit 25 oder mehr Jahren und auch bei offenen Wertungen. -/
 theorem nicht_aelter_nie_bewilligbar (l : Lage)
     (h : l.antrag.erster.aelterAls l.wahlkind.geburt = false) :
-    Hindernis.nichtAelterAlsWahlkind ∈ l.hindernisse ∧ l.bewilligbar = false := by
+    Hindernis.nichtAelterAlsWahlkind ∈ l.hindernisse ∧ l.bewilligbar = .nein := by
   have hm : Hindernis.nichtAelterAlsWahlkind ∈ l.hindernisse := by
     simp [Lage.hindernisse, Annehmender.hindernisse, wenn, h]
   refine ⟨hm, ?_⟩
@@ -541,10 +1380,11 @@ theorem spaeter_nie_zu_jung (a : Annehmender) (s1 s2 : Datum) (h12 : Datum.le s1
   omega
 
 /-- § 191 Abs 2: Ein verheirateter Annehmender, der allein annimmt, ohne dass eine der Ausnahmen
-    vorliegt, ist nicht bewilligbar. -/
+    vorliegt (`Ausnahme.vorliegt = Wertung.nein`), ist feststehend nicht bewilligbar (`Wertung.nein`),
+    auch bei offenen sonstigen Wertungen. -/
 theorem einzelner_ehegatte_braucht_ausnahme (l : Lage) (hz : l.antrag.zweiter = none)
-    (a : Ausnahme) (he : l.antrag.ehe = .verheiratet a) (hv : a.vorliegt = false) :
-    Hindernis.ehegatteAllein ∈ l.hindernisse ∧ l.bewilligbar = false := by
+    (a : Ausnahme) (he : l.antrag.ehe = .verheiratet a) (hv : a.vorliegt = .nein) :
+    Hindernis.ehegatteAllein ∈ l.hindernisse ∧ l.bewilligbar = .nein := by
   have hm : Hindernis.ehegatteAllein ∈ l.hindernisse := by
     simp [Lage.hindernisse, Antrag.eheHindernisse, hz, he, hv, wenn]
   refine ⟨hm, ?_⟩
@@ -554,18 +1394,19 @@ theorem einzelner_ehegatte_braucht_ausnahme (l : Lage) (hz : l.antrag.zweiter = 
   | cons _ _ => rfl
 
 /-- § 195 Abs 3: Verweigert ein Elternteil (oder eine andere Person aus Abs 1 Z 1 bis 3 und 5) die
-    Zustimmung ohne gerechtfertigten Grund und ist nichts anderes eingetreten, ist die Zustimmung
-    ersetzbar. -/
+    Zustimmung ohne gerechtfertigten Grund (`weigerungGerechtfertigt = Wertung.nein`) und ist nichts
+    anderes eingetreten, ist die Zustimmung ersetzbar. -/
 theorem verweigerung_ohne_grund_ersetzbar (z : Zustimmungsberechtigter) (hart : z.art.ersetzbar = true)
     (hz : z.zugestimmt = false) (hv : z.vertragAlsVertreterGeschlossen = false)
     (hae : (z.art.aeusserungRelevant && z.aeusserungDauerhaftUnfaehig) = false)
     (hau : (z.art.aufenthaltRelevant && decide (6 ≤ z.aufenthaltUnbekanntMonate)) = false)
-    (hg : z.weigerungGerechtfertigt = false) (he : z.gerichtlichErsetzt = false) :
+    (hg : z.weigerungGerechtfertigt = .nein) (he : z.gerichtlichErsetzt = false) :
     z.stand = .ersetzbar := by
   simp [Zustimmungsberechtigter.stand, hart, hz, hv, hae, hau, hg, he]
 
 /-- Das nicht entscheidungsfähige volljährige Wahlkind (Z 4) steht nicht in § 195 Abs 3: Fehlt seine
-    Zustimmung (und entfällt das Recht nicht nach Abs 2), ist sie nicht ersetzbar. -/
+    Zustimmung (und entfällt das Recht nicht nach Abs 2), ist sie nicht ersetzbar (auch bei offenem
+    `weigerungGerechtfertigt`). -/
 theorem volljaehriges_wahlkind_nicht_ersetzbar (z : Zustimmungsberechtigter)
     (hart : z.art = .wahlkindVolljaehrig) (hz : z.zugestimmt = false)
     (hv : z.vertragAlsVertreterGeschlossen = false) (hae : z.aeusserungDauerhaftUnfaehig = false) :
@@ -602,7 +1443,9 @@ def stefan : Annehmender := { geburt := ⟨1990, 3, 12⟩ }
 def jonas : Wahlkind := { geburt := ⟨2014, 6, 1⟩ }
 
 /-- Eine vollständige, bewilligbare Lage: Stiefkindadoption, alle Zustimmungen erteilt oder
-    entfallen, Wohl und Beziehung bejaht. -/
+    entfallen. **Wertungsannahmen:** `wohlUndBeziehung := Wertung.ja`, `anliegenLeiblichenKindes := Wertung.nein`
+    (`engesVerhaeltnisNachgewiesen` bleibt `Wertung.offen`, weil das Wahlkind minderjährig ist;
+    `Ausnahme.aehnlicheGruende` bleibt `Wertung.offen`, weil `leiblichesKindDesAnderen := true` genügt). -/
 def lageOk : Lage :=
   { antrag := { erster := stefan, ehe := .verheiratet { leiblichesKindDesAnderen := true } }
     wahlkind := jonas
@@ -611,18 +1454,37 @@ def lageOk : Lage :=
       [ { art := .eltern, vertragAlsVertreterGeschlossen := true },  -- Mutter schließt als Vertreterin
         { art := .eltern, zugestimmt := true },                       -- leiblicher Vater
         { art := .gesetzlicherVertreter, vertragAlsVertreterGeschlossen := true } ]
-    wohlUndBeziehung := true }
+    wohlUndBeziehung := .ja
+    anliegenLeiblichenKindes := .nein }
 
-example : lageOk.bewilligbar = true := by decide
+example : lageOk.bewilligbar = .ja := by decide
 example : lageOk.hindernisse = [] := by decide
+example : lageOk.offeneHindernisse = [] := by decide
 
-/-- Der leibliche Vater verweigert ohne gerechtfertigten Grund: nicht bewilligbar, aber ersetzbar. -/
+/-- Offene Wertung (AP 177): Bleibt `wohlUndBeziehung` oder `anliegenLeiblichenKindes` offen, ist die
+    Lage nicht feststehend bewilligbar, sondern `Wertung.offen` (mit dem jeweiligen Punkt in
+    `offeneHindernisse` und leerem `hindernisse`). -/
+example : ({ lageOk with wohlUndBeziehung := .offen } : Lage).hindernisse = [] ∧
+    ({ lageOk with wohlUndBeziehung := .offen } : Lage).offeneHindernisse = [.wohlOderBeziehungFehlt] ∧
+    ({ lageOk with wohlUndBeziehung := .offen } : Lage).bewilligbar = .offen ∧
+    ({ lageOk with anliegenLeiblichenKindes := .offen } : Lage).bewilligbar = .offen := by decide
+
+/-- Feststehendes Hindernis schlägt offene Wertungen (AP 177): Unter 25 bleibt `Wertung.nein`, auch wenn
+    alle Wertungen offen sind. -/
+example : ({ antrag := { erster := { geburt := ⟨2010, 1, 1⟩ } }, wahlkind := jonas, stichtag := heute } : Lage).bewilligbar
+    = .nein := by decide
+
+/-- Der leibliche Vater verweigert: Bei offener Rechtfertigung ist der Stand `ersetzbarkeitOffen`,
+    mit `weigerungGerechtfertigt := Wertung.nein` `ersetzbar`, mit `Wertung.ja` `fehlt`; in allen drei
+    Fällen fehlt die Zustimmung feststehend als Hindernis. -/
 example : ({ lageOk with
     zustimmungen := [ { art := .eltern, vertragAlsVertreterGeschlossen := true },
                       { art := .eltern } ] } : Lage).hindernisse = [.zustimmungFehlt .eltern] := by decide
 
-example : ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbar := by decide
-example : ({ art := .eltern, weigerungGerechtfertigt := true } : Zustimmungsberechtigter).stand = .fehlt := by
+example : ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbarkeitOffen := by decide
+example : ({ art := .eltern, weigerungGerechtfertigt := .nein } : Zustimmungsberechtigter).stand = .ersetzbar := by
+  decide
+example : ({ art := .eltern, weigerungGerechtfertigt := .ja } : Zustimmungsberechtigter).stand = .fehlt := by
   decide
 example : ({ art := .eltern, gerichtlichErsetzt := true } : Zustimmungsberechtigter).stand = .ersetzt := by
   decide
@@ -639,15 +1501,20 @@ example : (Annehmender.mindestalter { geburt := ⟨2001, 12, 5⟩ } heute) = tru
 example : (Annehmender.aelterAls { geburt := ⟨1990, 3, 12⟩ } ⟨1990, 3, 12⟩) = false := by decide
 example : (Annehmender.aelterAls { geburt := ⟨1990, 3, 11⟩ } ⟨1990, 3, 12⟩) = true := by decide
 
-/-- Ehe: allein, ohne Ausnahme; mit der Ausnahme des Aufenthalts (12 Monate). -/
-example : (Ausnahme.vorliegt {}) = false := by decide
-example : (Ausnahme.vorliegt { aufenthaltUnbekanntMonate := 12 }) = true := by decide
-example : (Ausnahme.vorliegt { aufenthaltUnbekanntMonate := 11 }) = false := by decide
-example : (Ausnahme.vorliegt { gemeinschaftAufgegebenMonate := 36 }) = true := by decide
-example : (Ausnahme.vorliegt { anderer_nicht_imstande := true }) = true := by decide
+/-- Ehe: allein, mit offenen ähnlichen Gründen (`offen`), mit verneinten ähnlichen Gründen (`nein`), und
+    mit einer Tatsachenausnahme (`ja`, auch bei offenen ähnlichen Gründen). -/
+example : (Ausnahme.vorliegt {}) = .offen := by decide
+example : (Ausnahme.vorliegt { aehnlicheGruende := .nein }) = .nein := by decide
+example : (Ausnahme.vorliegt { aufenthaltUnbekanntMonate := 12 }) = .ja := by decide
+example : (Ausnahme.vorliegt { aufenthaltUnbekanntMonate := 11, aehnlicheGruende := .nein }) = .nein := by decide
+example : (Ausnahme.vorliegt { aufenthaltUnbekanntMonate := 11 }) = .offen := by decide
+example : (Ausnahme.vorliegt { gemeinschaftAufgegebenMonate := 36 }) = .ja := by decide
+example : (Ausnahme.vorliegt { anderer_nicht_imstande := true }) = .ja := by decide
 
-example : ({ lageOk with antrag := { erster := stefan, ehe := .verheiratet {} } } : Lage).hindernisse =
+example : ({ lageOk with antrag := { erster := stefan, ehe := .verheiratet { aehnlicheGruende := .nein } } } : Lage).hindernisse =
     [.ehegatteAllein] := by decide
+example : ({ lageOk with antrag := { erster := stefan, ehe := .verheiratet {} } } : Lage).bewilligbar =
+    .offen := by decide
 
 /-- Unter 25 und nicht älter als das Wahlkind. -/
 example : ({ lageOk with antrag := { erster := { geburt := ⟨2014, 6, 1⟩ } } } : Lage).hindernisse =
@@ -675,30 +1542,40 @@ example : ({ geburt := ⟨2011, 6, 1⟩, entscheidungsfaehigFestgestellt := some
     .gesetzlicherVertreter := by decide
 example : ({ geburt := ⟨1990, 6, 1⟩ } : Wahlkind).schliesst heute = .wahlkindSelbst := by decide
 
-/-- Einwilligung des Vertreters. -/
-example : einwilligungVertreter true false = .erteilt ∧ einwilligungVertreter false false = .ersetzbar ∧
-    einwilligungVertreter false true = .verweigertGerechtfertigt := by decide
+/-- Einwilligung des Vertreters (alle vier Ausgänge). -/
+example : einwilligungVertreter true .offen = .erteilt ∧ einwilligungVertreter false .nein = .ersetzbar ∧
+    einwilligungVertreter false .ja = .verweigertGerechtfertigt ∧
+    einwilligungVertreter false .offen = .ersetzbarkeitOffen := by decide
 
-/-- Anhörung: Beim 12-Jährigen das Kind selbst, beim Volljährigen die Eltern. -/
+/-- Anhörung: Beim 12-Jährigen das Kind selbst, beim Volljährigen die Eltern; Wertungen dreiwertig. -/
 example : anhoerungsArten jonas heute =
     [.wahlkind, .pflegeelternOderHeimleiter, .jugendhilfetraeger] := by decide
 example : anhoerungsArten ({ geburt := ⟨1990, 6, 1⟩ } : Wahlkind) heute =
     [.elternVolljaehrigesWahlkind, .pflegeelternOderHeimleiter, .jugendhilfetraeger] := by decide
-example : ({ art := .wahlkind } : Anhoerung).recht = true := by decide
-example : ({ art := .wahlkind, wohlGefaehrdet := true } : Anhoerung).recht = false := by decide
-example : ({ art := .jugendhilfetraeger } : Anhoerung).recht = true := by decide
-example : ({ art := .jugendhilfetraeger, unverhaeltnismaessigeSchwierigkeiten := true } : Anhoerung).recht = false := by
+example : ({ art := .wahlkind } : Anhoerung).recht = .offen := by decide
+example : ({ art := .wahlkind, wohlGefaehrdet := .nein } : Anhoerung).recht = .ja := by decide
+example : ({ art := .wahlkind, wohlGefaehrdet := .ja } : Anhoerung).recht = .nein := by decide
+example : ({ art := .wahlkind, aeusserungUnfaehig := true } : Anhoerung).recht = .nein := by decide
+example : ({ art := .jugendhilfetraeger } : Anhoerung).recht = .offen := by decide
+example : ({ art := .jugendhilfetraeger, unverhaeltnismaessigeSchwierigkeiten := .nein } : Anhoerung).recht = .ja := by decide
+example : ({ art := .jugendhilfetraeger, unverhaeltnismaessigeSchwierigkeiten := .ja } : Anhoerung).recht = .nein := by
+  decide
+example : ({ art := .jugendhilfetraeger, vertragAlsVertreterGeschlossen := true } : Anhoerung).recht = .nein := by
   decide
 
-/-- Volljähriges Wahlkind ohne Nachweis des engen Verhältnisses. -/
+/-- Volljähriges Wahlkind ohne festgestellten Nachweis des engen Verhältnisses (`engesVerhaeltnisNachgewiesen := Wertung.offen`
+    aus `lageOk`; mit `.nein` feststehendes Hindernis, mit `.ja` bewilligbar). -/
 def lageErwachsen : Lage :=
   { lageOk with wahlkind := { geburt := ⟨1990, 6, 1⟩ }, antrag := { erster := { geburt := ⟨1960, 1, 1⟩ } }, zustimmungen := [] }
 
-example : lageErwachsen.hindernisse = [.keinNachweisEngesVerhaeltnis] := by decide
-example : ({ lageErwachsen with engesVerhaeltnisNachgewiesen := true } : Lage).bewilligbar = true := by decide
+example : lageErwachsen.bewilligbar = .offen ∧ lageErwachsen.offeneHindernisse = [.keinNachweisEngesVerhaeltnis] := by
+  decide
+example : ({ lageErwachsen with engesVerhaeltnisNachgewiesen := .nein } : Lage).hindernisse =
+    [.keinNachweisEngesVerhaeltnis] := by decide
+example : ({ lageErwachsen with engesVerhaeltnisNachgewiesen := .ja } : Lage).bewilligbar = .ja := by decide
 
 /-- Anliegen eines leiblichen Kindes. -/
-example : ({ lageOk with anliegenLeiblichenKindes := true } : Lage).hindernisse = [.anliegenLeiblichesKind] := by
+example : ({ lageOk with anliegenLeiblichenKindes := .ja } : Lage).hindernisse = [.anliegenLeiblichesKind] := by
   decide
 
 end AustrianLawLean.ABGB.Adoption

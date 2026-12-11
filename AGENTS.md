@@ -35,12 +35,19 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
    oder sich überlappen; jedes PR wird reviewt, bevor es gepusht wird (Ablauf und Wünsche an Beitragende in
    `CONTRIBUTING.md`).
-   **Neue Committer:** Wer noch keinen gemergten PR hat (vertraut sind bisher `pzauner` und `mnoebauer`), bekommt vor dem Merge eine
+   **Neue Committer:** Wer noch keinen gemergten PR hat (vertraut sind bisher `pzauner`, `mnoebauer` und seit dem Merge von #577 am 11. 12. 2026 `caterpillr`), bekommt vor dem Merge eine
    genaue Durchsicht des Diffs (Änderungen an `.github/`, `tools/`, `verify/`, Skripten, Abhängigkeiten, Netzzugriffen) und wird
    nur nach Rückfrage beim Maintainer gemergt. Der stündliche Check (CronCreate, nur in der laufenden Sitzung) folgt dieser Liste.
 2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
    Kommentare fremder Konten
    (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
+   **Gemini-Kommentare des Maintainers:** Kommentare von `haraldschilly`, die mit „Gemini-Recherche“ beginnen, sind Vorrecherchen
+   des Maintainers zu offenen Issues. Sie sind meist nützlich, aber nie ungeprüft zu übernehmen (Codezahlen können veraltet sein,
+   Beispiele ohne Fundstelle zählen nicht). Der stündliche Check meldet nur ihre Zahl. Gelesen werden sie gestaffelt nach einer
+   Rangliste in `PLAN.md` („Gemini-Triage“): zuerst vermutete Fehler im Modell, die sich gegen Code und RIS bestätigen, dann kleine
+   sichere Verbesserungen, dann größere Umbauten (eigene Pakete), zuletzt Anregungen ohne Beleg; höchstens ein bis zwei Einträge
+   zwischen zwei Paketen, nie hundert auf einmal. Ein Eintrag ist erledigt, wenn er gegen Code und RIS geprüft ist und im Issue ein
+   Kommentar mit der Fundstelle steht.
 3. **Neue Gesetze und Änderungen:** Quelle A unten (`tools/ris.py stand`, `tools/ris.py aenderungen`);
    Aktualisierungen gehen neuen Modulen vor.
 4. **Plan:** `PLAN.md`, Abschnitt „Nächste Sitzung“ und die offenen Arbeitspakete (nicht durchgestrichen),
