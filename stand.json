@@ -54797,7 +54797,8 @@
       "norm": "BSVG §30",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/BSVG/Beitrag.lean"
+        "AustrianLawLean/BSVG/Beitrag.lean",
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ]
     },
     {
@@ -61432,6 +61433,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
       ]
     }
   ],
