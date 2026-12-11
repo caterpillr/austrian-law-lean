@@ -30,8 +30,9 @@ open EuWO.Wahlrecht in
     Wien. Darf ich bei der Europawahl in Österreich wählen und kandidieren, und bei der Nationalratswahl?
     **Antwort:** Ja bei der Europawahl, wenn Sie nach § 5 EuWEG in die Europa-Wählerevidenz eingetragen werden können
     (Antrag, Identitätsausweis, förmliche Erklärung): Dann sind Sie wahlberechtigt (§ 10 EuWO) und wählbar (§ 29
-    EuWO). Bei der Nationalratswahl nein, dort braucht es die österreichische Staatsbürgerschaft (§ 21 NRWO).
-    Angenommen: kein Ausschluss vom Wahlrecht oder von der Wählbarkeit. -/
+    EuWO); als Bewerberin müssen Sie zudem bis zum 44. Tag vor der Wahl, 17 Uhr, die förmliche Erklärung nach § 31
+    Abs 3 EuWO abgeben (im Modell nicht geprüft). Bei der Nationalratswahl nein, dort braucht es die österreichische
+    Staatsbürgerschaft (§ 21 NRWO). Angenommen: kein Ausschluss vom Wahlrecht oder von der Wählbarkeit. -/
 theorem frage_unionsbuergerin :
     wahlberechtigt unionsbuergerin stichtag2029 wahltag2029 = true ∧
     waehlbar unionsbuergerin stichtag2029 wahltag2029 = true ∧
@@ -59,8 +60,8 @@ open EuWO.Mandatsverteilung NRWO.Mandatsverteilung in
     Mandat?
     **Antwort:** Nein. Über der Sperrklausel (§ 77 Abs 2 EuWO) ist sie, aber die Mandate verteilt § 77 Abs 4 bis 6
     nach der Wahlzahl; bei 20 Mandaten sichert erst mehr als ein Einundzwanzigstel der Stimmen aller Parteien über
-    der Sperrklausel ein Mandat (`mandat_sicher`). Beispiel: mit 100 von 2 101 Stimmen (4,76 %) gegen eine Partei mit
-    2 001 kein Mandat, mit 101 Stimmen eines. Angenommen: 20 zu wählende Mitglieder. -/
+    der Sperrklausel ein Mandat (`mandat_sicher_europawahl`). Beispiel: mit 100 von 2 101 Stimmen (4,76 %) gegen
+    eine Partei mit 2 001 kein Mandat, mit 101 Stimmen eines. Angenommen: 20 zu wählende Mitglieder. -/
 theorem frage_vier_prozent :
     ueberVierProzent 100 2101 = true ∧
     dhondtListe 2 20 (teilnehmend 2 (zweiParteien 100)) = [20, 0] ∧
