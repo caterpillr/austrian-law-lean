@@ -29,6 +29,6 @@ fi
 OUT="${1:-site/dot}"
 tools/begrenzt.sh lake env lean --run tools/DotExport.lean "$OUT"
 for f in "$OUT"/*.dot; do
-  dot -Tsvg "$f" -o "${f%.dot}.svg"
+  dot -Grankdir=TB -Tsvg "$f" -o "${f%.dot}.svg"
   echo "${f%.dot}.svg"
 done

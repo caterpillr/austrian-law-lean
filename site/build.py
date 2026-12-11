@@ -70,7 +70,7 @@ SEITEN = [
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
     ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
-    ("site/dot.md", "dot.html", "Abläufe als Diagramme"),
+    ("site/diagramme.md", "diagramme.html", "Diagramme"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
@@ -82,7 +82,7 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "dot.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -93,8 +93,10 @@ def link(href: str, basis: str = "") -> str:
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
-    if re.fullmatch(r"dot/[a-z0-9-]+\.(?:dot|svg)", pfad):  # Ausgaben von tools/dot_export.sh, der Bau kopiert sie
+    if re.fullmatch(r"(?:dot/[a-z0-9-]+\.(?:dot|svg)|umfang\.svg)", pfad):  # Ausgaben von tools/dot_export.sh / umfang.svg
         return basis + pfad
+    if pfad in ("site/dot.md", "dot.md", "dot.html"):
+        return basis + "diagramme/ablaeufe.html" + anker
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
         return (basis + href) if not href.startswith("../") else href
     for quelle, ausgabe, _ in SEITEN:
@@ -641,7 +643,8 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
     if toc and md.toc_tokens:
         body = re.sub(r"(</h1>)", r'\1<nav class="toc"><p>Auf dieser Seite</p>' + md.toc + "</nav>",
                       body, count=1)
-    body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
+    body = re.sub(r'(href|src)="([^"]*)"',
+                  lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
     body = api_links(body, basis, seite, eigenes_modul, importe)
@@ -1405,6 +1408,23 @@ def main() -> None:
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+
+    # Unterseiten unter Diagramme (derzeit: Abläufe aus site/dot.md)
+    ablaeufe_text = dot_platzhalter((ROOT / "site" / "dot.md").read_text(encoding="utf-8"))
+    ab_titel, ab_body = md_zu_html(ablaeufe_text, toc=True, basis="../", seite="diagramme/ablaeufe.html")
+    if not CHECK_ONLY:
+        assert aus is not None
+        ziel = aus / "diagramme" / "ablaeufe.html"
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_text(seite(ab_titel, ab_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+        # Weiterleitung für bisherige Links auf dot.html
+        (aus / "dot.html").write_text(
+            '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
+            '<meta http-equiv="refresh" content="0; url=diagramme/ablaeufe.html">'
+            '<title>Weiterleitung</title></head><body>'
+            '<p>Weiterleitung nach <a href="diagramme/ablaeufe.html">Diagramme / Abläufe</a>.</p></body></html>\n',
+            encoding="utf-8",
+        )
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)

@@ -72,6 +72,20 @@ h3 { font-size: 1.15rem; }
 
 a { color: var(--accent); }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+main img[src$=".svg"] {
+  margin: 1rem auto;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.6rem;
+}
+
 code {
   font-family: "JuliaMono", "DejaVu Sans Mono", "Menlo", "Consolas", monospace;
   font-size: 0.86em;
