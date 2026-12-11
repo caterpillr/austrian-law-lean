@@ -59,6 +59,17 @@ header nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95
 header nav a { opacity: 0.82; }
 header nav a:hover, header nav a.current { opacity: 1; text-decoration: underline; }
 
+@media (min-width: 720px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  :target {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
 main {
   max-width: 62rem;
   margin: 0 auto;
