@@ -3,6 +3,7 @@ import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Kalender
 
 /-!
 # Fragen: Familie
@@ -96,6 +97,53 @@ theorem frage_beihilfe_tochter_studium :
     anspruch ⟨22, false⟩ (some ⟨true, 1, false, true⟩) = .berufsausbildung ∧
     anspruch ⟨22, false⟩ (some ⟨true, 2, false, true⟩) = .studienzeitUeberschritten ∧
     kuerzungEuro 15000 true = 0 ∧ monatsbetrag [⟨22, false⟩] = 20040 := by
+  decide
+
+open FLAG.Kalender FLAG.Familienbeihilfe in
+/-- **Frage:** Unser Sohn ist am 31. Mai 2023 geboren und wird erst am letzten Tag des Monats drei. Bekommen wir
+    für Mai 2026 schon die höhere Familienbeihilfe von 148 Euro? **Antwort:** Ja. Nach § 8 Abs 2 lit b FLAG gilt der
+    höhere Betrag „ab Beginn des Kalendermonats, in dem“ das Kind das 3. Lebensjahr vollendet, also für den ganzen
+    Mai 2026; für April 2026 sind es noch 138,40 Euro (Beträge 2026). -/
+theorem frage_beihilfe_dritter_geburtstag_ende_mai :
+    grundbetragImMonat .amGeburtstag ⟨2023, 5, 31⟩ (monatsnummer 2026 5) = 14800 ∧
+    grundbetragImMonat .mitAblaufVortag ⟨2023, 5, 31⟩ (monatsnummer 2026 5) = 14800 ∧
+    grundbetragImMonat .amGeburtstag ⟨2023, 5, 31⟩ (monatsnummer 2026 4) = 13840 := by
+  decide
+
+open FLAG.Kalender in
+/-- **Frage:** Unsere Tochter studiert und ist am 1. März 2002 geboren; am 1. März 2026 wird sie 24. Die
+    übrigen Voraussetzungen sind erfüllt, sie ist nicht erheblich behindert. Bekommen wir für März 2026 noch
+    Familienbeihilfe? **Antwort:** Offen. Nach § 2 Abs 1 lit b FLAG endet der Anspruch mit dem Monat, in dem sie
+    das 24. Lebensjahr vollendet (§ 10 Abs 2). Wird das Lebensjahr am Geburtstag vollendet (VwGH 2601/77, zum
+    FamLAG), ist das der März, und März 2026 zählt noch. Wird es mit Ablauf des Vortags vollendet (VwGH 95/08/0240,
+    zum AlVG), ist das der Februar, und März 2026 zählt nicht mehr. Für Februar 2026 ja nach beiden Lesarten.
+    Wäre sie am 2. März geboren, wäre die Antwort für März 2026 nach beiden Lesarten ja. -/
+theorem frage_beihilfe_vierundzwanzig_am_ersten :
+    altersgrenzeImMonat .amGeburtstag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 3) = true ∧
+    altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 3) = false ∧
+    altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 2) = true ∧
+    altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 2⟩ 24 (monatsnummer 2026 3) = true := by
+  decide
+
+open FLAG.Familienbeihilfe in
+/-- **Frage:** Unser Sohn ist 21, in Berufsausbildung, und wir bekommen für ihn das ganze Jahr 2026
+    Familienbeihilfe (12 mal 200,40 Euro, keine erhöhte Beihilfe). Er verdient nebenbei und hat 2026 ein zu
+    versteuerndes Einkommen von 19 616 Euro. Bleibt uns noch etwas von der Beihilfe für 2026? **Antwort:** Ja, aber
+    nur 80 Cent. Nach § 5 Abs 1 FLAG verringert sich die Beihilfe um den 17 212 Euro übersteigenden Betrag, hier um
+    2 404 Euro von 2 404,80 Euro. Ab 19 617 Euro Einkommen bliebe nichts. -/
+theorem frage_beihilfe_einkommen_wegfall :
+    jahresbeihilfeNachKuerzungCent (12 * 20040) 19616 true = 80 ∧
+    jahresbeihilfeNachKuerzungCent (12 * 20040) 19617 true = 0 := by
+  decide
+
+open FLAG.Familienbeihilfe in
+/-- **Frage:** Wir haben fünf Kinder, ein sechstes kommt. Steigen die Geschwisterzuschläge dadurch stärker als
+    beim fünften Kind? **Antwort:** Nein. Nach § 8 Abs 3 FLAG stiegen die Zuschläge mit dem fünften Kind
+    insgesamt um 66,10 Euro im Monat, mit dem sechsten nur um 65,90 Euro (sechs mal 43,40 statt fünf mal
+    38,90 Euro). Erst das siebente Kind brächte 181,30 Euro mehr Zuschlag. Dazu kommt jeweils der Betrag für
+    das neue Kind selbst (Beträge 2026). -/
+theorem frage_beihilfe_sechstes_kind :
+    zuschlagZuwachs 4 = 6610 ∧ zuschlagZuwachs 5 = 6590 ∧ zuschlagZuwachs 6 = 18130 := by
   decide
 
 end AustrianLawLean.Fragen.Familie
