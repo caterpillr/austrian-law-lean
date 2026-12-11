@@ -20,7 +20,7 @@ wird bezogen. Den Antrag auf den Familienzeitbonus für 31 Tage ab dem Tag der G
 19. Jänner 2027 (Tag 40) beim Krankenversicherungsträger ein.
 
 Bekommt Lukas den Familienzeitbonus, für wie viele Tage und in welcher Höhe? Was ändert sich, wenn der Antrag
-erst am Tag 122 einlangt, oder wenn er den Bonus erst ab dem 61. Tag nach der Geburt nehmen will?
+erst am Tag 122 einlangt, oder wenn er den Bonus erst ab dem 62. Tag nach der Geburt nehmen will?
 
 ## Was der Fall zeigt
 
@@ -28,23 +28,27 @@ erst am Tag 122 einlangt, oder wenn er den Bonus erst ab dem 61. Tag nach der Ge
   medizinisch indiziert (eine Wertung, die der Fall nicht trifft, sondern in beiden Richtungen durchrechnet),
   wird nach § 2 Abs 3b FamZeitbG der gemeinsame Haushalt angenommen, weil Lukas im Schnitt mehr als zwei Stunden
   täglich im Beisein des Kindes da ist: 31 Tage, 1 700,97 Euro (`lukas_indiziert`). Ist er nicht indiziert,
-  fehlt nach RS0132377 an den vier Tagen der Haushalt, und nach RS0133955 gebühren die übrigen 27 Tage anteilig:
-  1 481,49 Euro (`lukas_nicht_indiziert`). Bleibt die Wertung offen, ist das Ergebnis offen (`lukas_offen`).
+  fehlt nach RS0132377 (Lesart: Abs 3b kann dann nicht greifen) an den vier Tagen der Haushalt. Dann stehen zwei
+  Rechtssätze gegeneinander: Nach RS0133955 gebühren die übrigen 27 Tage anteilig, 1 481,49 Euro; nach RS0133088
+  besteht kein Anspruch, weil die verbleibenden 27 Tage die gewählte Dauer von 31 Tagen (und das Mindestmaß von
+  28 Tagen) nicht erreichen. Das Modell entscheidet das nicht (`lukas_nicht_indiziert`: `anteiligOderKeiner 27`,
+  siehe `## Spannungen` in `FamZeitbG/Anspruch.lean`). Bleibt die Wertung offen, ist das Ergebnis offen
+  (`lukas_offen`).
 * **Die späte Anmeldung schadet nicht.** Die Tochter ist elf Tage nach der Unterkunftnahme angemeldet: nach § 3
   Abs 1 MeldeG verspätet, nach § 2 Abs 3 Satz 2 FamZeitbG mit RS0132533 (13 Tage) unschädlich
   (`lukas_meldung`). Das Modell nimmt den Haushalt ab Tag 4 deshalb als gegeben.
 * **Der Jahreswechsel kostet nichts.** 22 Tage liegen im Jahr 2026, 9 im Jahr 2027; der Tagesbetrag ist in beiden
   Jahren 54,87 Euro, weil die Anpassung für 2026 bis 2028 ausgesetzt ist (`lukas_betrag`).
 * **Verspätet oder zu spät begonnen.** Langt der Antrag erst am Tag 122 ein, ist er nach beiden Zählungen der Frist
-  verspätet, und der Anspruch geht verloren; 31 Tage ab Tag 61 reichen über den 91-Tage-Zeitraum hinaus
-  (`lukas_varianten`). Das Modell gibt dann auch für die Tage innerhalb des Zeitraums nichts
+  verspätet, und der Anspruch geht verloren; 31 Tage ab Tag 62 reichen über den 91-Tage-Zeitraum hinaus, ebenfalls
+  nach beiden Zählungen (`lukas_varianten`). Das Modell gibt dann auch für die Tage innerhalb des Zeitraums nichts
   (`ausserhalbRahmen`), weil der Bonus nach § 3 Abs 2 „ausschließlich“ für einen Zeitraum innerhalb der 91 Tage
   gebührt; das ist eine **Lesart** (ob RS0133955 hier einen anteiligen Anspruch gibt, ist nicht geprüft).
 
 ## Verwendete Normen
 
 §§ 2, 3, 12 FamZeitbG (`FamZeitbG/Anspruch.lean`, `FamZeitbG/Hoehe.lean`), § 3 Abs 1 MeldeG
-(`MeldeG/Meldepflicht.lean`); OGH RS0132377, RS0133955, RS0132533, RS0132835.
+(`MeldeG/Meldepflicht.lean`); OGH RS0132377, RS0133955, RS0133088, RS0132533, RS0132835.
 
 ## Nicht modelliert
 
@@ -83,8 +87,8 @@ def lukas (w : Wertung) (einlangen beginn : Nat := 40) : Fall where
 /-- Ist Miras Aufenthalt medizinisch indiziert (Annahme), gebührt der Bonus für alle 31 Tage. -/
 theorem lukas_indiziert : pruefen (lukas .ja 40 0) = .anspruch 31 := by decide
 
-/-- Ist er nicht indiziert (Annahme), gebührt er nach RS0133955 für 27 Tage. -/
-theorem lukas_nicht_indiziert : pruefen (lukas .nein 40 0) = .anspruch 27 := by decide
+/-- Ist er nicht indiziert (Annahme), bleibt offen: 27 Tage nach RS0133955 oder keiner nach RS0133088. -/
+theorem lukas_nicht_indiziert : pruefen (lukas .nein 40 0) = .anteiligOderKeiner 27 := by decide
 
 /-- Ohne Wertung bleibt das Ergebnis offen. -/
 theorem lukas_offen : pruefen (lukas .offen 40 0) = .offen := by decide
@@ -94,16 +98,17 @@ theorem lukas_offen : pruefen (lukas .offen 40 0) = .offen := by decide
 theorem lukas_meldung :
     MeldeG.Meldepflicht.anmeldung 4 15 = .verspaetet ∧ meldungUnschaedlich 4 15 = true := by decide
 
-/-- Der Betrag: 22 Tage 2026 und 9 Tage 2027 ergeben 1 700,97 Euro; 27 Tage (erste vier Tage ohne Anspruch, also
-    18 Tage 2026 und 9 Tage 2027) ergeben 1 481,49 Euro. -/
+/-- Der Betrag: 22 Tage 2026 und 9 Tage 2027 ergeben 1 700,97 Euro; anteilig nach RS0133955 27 Tage (erste vier
+    Tage ohne Anspruch, also 18 Tage 2026 und 9 Tage 2027) ergeben 1 481,49 Euro. -/
 theorem lukas_betrag :
     FamZeitbG.Hoehe.gesamtCent true (List.replicate 22 2026 ++ List.replicate 9 2027) = some 170097 ∧
     FamZeitbG.Hoehe.gesamtCent true (List.replicate 18 2026 ++ List.replicate 9 2027) = some 148149 := by
   decide
 
-/-- Varianten: Antrag erst am Tag 122 eingelangt, oder Beginn am Tag 61 mit 31 Tagen. -/
+/-- Varianten: Antrag erst am Tag 122 eingelangt, oder Beginn am Tag 62 mit 31 Tagen; beides nach beiden Zählungen
+    zu spät. -/
 theorem lukas_varianten :
-    pruefen (lukas .ja 122 0) = .keinAnspruch .antragVerspaetet ∧
-    pruefen (lukas .ja 40 61) = .keinAnspruch .ausserhalbRahmen := by decide
+    pruefen (lukas .ja 122 0) = .keinAnspruch .antragVerspaetet ∧ antragRechtzeitigOhneGeburtstag 122 = false ∧
+    pruefen (lukas .ja 40 62) = .keinAnspruch .ausserhalbRahmen ∧ imRahmenOhneGeburtstag 62 31 = false := by decide
 
 end AustrianLawLean.Faelle.Papamonat

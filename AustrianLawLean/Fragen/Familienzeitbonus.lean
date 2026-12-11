@@ -43,8 +43,10 @@ open FamZeitbG.Anspruch in
     **Antwort:** Offen. Ist der Krankenhausaufenthalt meiner Partnerin medizinisch indiziert, ja: Bei
     durchschnittlich mindestens zwei Stunden Pflege und Betreuung täglich im Beisein des Kindes wird der gemeinsame
     Haushalt angenommen (§ 2 Abs 3b FamZeitbG, Geburten nach dem 31. Oktober 2023). Ist er es nicht, nein: Dann fehlt
-    nach dem OGH (RS0132377) der gemeinsame Haushalt, und der Bonus gebührt für die übrigen Tage anteilig
-    (RS0133955). Ob ein Aufenthalt nach einer Geburt medizinisch indiziert ist, entscheidet das Modell nicht. -/
+    nach dem OGH (RS0132377) an diesen Tagen der gemeinsame Haushalt. Ob dann für die übrigen Tage ein anteiliger
+    Bonus gebührt (RS0133955) oder gar keiner, weil die übrigen Tage die gewählte Dauer nicht erreichen
+    (RS0133088), ist ebenfalls offen. Ob ein Aufenthalt nach einer Geburt medizinisch indiziert ist, entscheidet das
+    Modell nicht. -/
 theorem frage_krankenhaus_nach_geburt :
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .ja, 540, 0⟩) = .ja ∧
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .nein, 540, 0⟩) = .nein ∧
@@ -55,7 +57,7 @@ open FamZeitbG.Anspruch in
     versicherungspflichtige Arbeit und kein Arbeitslosengeld. Schadet das? **Antwort:** Nein. Unterbrechungen von
     insgesamt nicht mehr als 14 Tagen schaden nicht (§ 2 Abs 1 Z 5 FamZeitbG); mit 15 Tagen wäre die Voraussetzung
     nicht mehr erfüllt. Anders, wenn die Lücke am Anfang der 182 Tage liegt: Dann ist sie nach dem OGH keine
-    „Unterbrechung“ (RS0129363, zum KBGG, im RIS auch zu dieser Bestimmung verschlagwortet). -/
+    „Unterbrechung“ (RS0129363, zum KBGG, im RIS auch zu dieser Bestimmung verschlagwortet; hier als Anwendung). -/
 theorem frage_luecke_14_tage :
     Vorbeschaeftigung.erfuellt ⟨14, false, .keine⟩ = .ja ∧
     Vorbeschaeftigung.erfuellt ⟨15, false, .keine⟩ = .nein ∧

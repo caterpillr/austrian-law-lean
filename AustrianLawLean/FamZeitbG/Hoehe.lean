@@ -71,12 +71,15 @@ Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS013
 * **Die Aussetzung wurde um ein Jahr verlängert** (`aussetzung_verlaengert`): In der Fassung vom Jänner 2026
   galt die Aussetzung für 2026 und 2027, seit dem Budgetbegleitgesetz 2027-2028 auch für 2028; die beiden
   Fassungen unterscheiden sich genau im Jahr 2028. Bis Ende 2028 bleibt der Tagesbetrag bei 54,87 Euro
-  (`betrag_2025_bis_2028_gleich`), ab 2029 sagt das Modell nichts (`ab_2029_offen`).
-* **Ein voller Bonus 2026 bis 2028 beträgt 1 536,36 bis 1 700,97 Euro** (`gesamt_grenzen_2026`): 28 mal 54,87 und
-  31 mal 54,87 Euro, vor Abzug vergleichbarer Leistungen.
+  (`betrag_2025_bis_2028_gleich`, ausgewiesen), ab 2029 sagt das Modell nichts (`ab_2029_offen`, ausgewiesen). Die
+  geltende Fassung verweist dabei auf § 3 Abs 1a und § 6 Abs 4 „in der Fassung des Bundesgesetzes BGBl. I
+  Nr. 174/2022“, die vom Jänner 2026 auf die Fassung BGBl. I Nr. 115/2023.
+* **Ein voller Bonus 2025 bis 2028 beträgt 1 536,36 bis 1 700,97 Euro** (`gesamt_grenzen_2025_bis_2028`, für jedes dieser
+  Jahre): 28 mal 54,87 und 31 mal 54,87 Euro, vor Abzug vergleichbarer Leistungen.
 * **Mehr als das Doppelte der Stammfassung** (`mehr_als_verdoppelt`): 54,87 Euro sind mehr als zweimal 22,60
   Euro; 31 Tage brachten nach der Stammfassung (ohne Anpassung) 700,60 Euro.
-* **Vergleichbare Leistungen kürzen, aber nie unter null** (`kuerzung_hoechstens_betrag`, `kuerzung_grenze`).
+* **Vergleichbare Leistungen kürzen, aber nie unter null** (`kuerzung_hoechstens_betrag`, ausgewiesen;
+  `kuerzung_grenze`).
 * **Rückforderung binnen sieben Jahren nach Jahresende** (`rueckforderung_grenze`): Für einen Bezug 2026 ist ein
   Bescheid im Jahr 2033 noch zulässig, 2034 nicht mehr (Ende des Kalenderjahres 2033 als Fristende).
 * **Der andere Elternteil haftet bis zur Hälfte, beim Ermöglichen voll** (`ersatz_grenzen`).
@@ -88,7 +91,9 @@ Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS013
 * Ob ein Bezugszeitraum über den Jahreswechsel mit dem Betrag jedes Kalendertags gerechnet wird: Das Modell
   rechnet je Tag mit dem Betrag seines Kalenderjahres (`gesamtCent`); das ist eine **Lesart** von „für
   Bezugszeiträume ab 1. Jänner 2025“.
-* Die Rundung nach § 6 Abs 2: Ganze Tage mal ein Betrag in ganzen Cent ergeben keine Bruchteile eines Cents.
+* Die Rundung nach § 6 Abs 2: Ganze Tage mal ein Betrag in ganzen Cent ergeben keine Bruchteile eines Cents. Die
+  Hälfte des Ersatzes nach § 7 Abs 2 kann einen halben Cent ergeben (850,485 Euro); ob § 6 Abs 2 („die nach
+  diesem Bundesgesetz gebührenden Beträge“) dafür gilt, ist offen; `ersatzZulaessig` rundet nicht (**Lesart**).
 * Welche Leistungen „vergleichbar“ sind (Parameter `vergleichbarCent`), die Aufrechnung des Service-Entgelts
   (§ 6 Abs 3), Rückforderung beim Tod des Kindes (§ 7 Abs 3 letzter Satz), Raten, Stundung und Verzicht
   (§ 7 Abs 3), das Außerkrafttreten eines nicht vollzogenen Bescheids (§ 7 Abs 4 Satz 2).
@@ -137,23 +142,26 @@ def rueckforderungZulaessig (bezugsjahr bescheidjahr : Nat) : Bool := bescheidja
 
 /-- § 7 Abs 2 Satz 2 und 3: Ein Ersatz `ersatzCent` des anderen Elternteils für den unberechtigt bezogenen Betrag
     `bezugCent` ist höchstens die Hälfte, bei Ermöglichen oder Verursachen höchstens der volle Betrag
-    (Hälfte ohne Rundung: zweimal der Ersatz höchstens der Bezug). -/
+    (Hälfte ohne Rundung: zweimal der Ersatz höchstens der Bezug; **Lesart**, ob die Rundung nach § 6 Abs 2 auf
+    den Ersatz anzuwenden ist, ist offen). -/
 def ersatzZulaessig (bezugCent ersatzCent : Nat) (ermoeglicht : Bool) : Bool :=
   if ermoeglicht then ersatzCent ≤ bezugCent else 2 * ersatzCent ≤ bezugCent
 
-/-- Befund: 2025 bis 2028 ist der Tagesbetrag gleich, 54,87 Euro, unabhängig vom Geburtsdatum. -/
+/-- Befund (ausgewiesen: erster Zweig von `tagesbetrag`): 2025 bis 2028 ist der Tagesbetrag gleich, 54,87 Euro,
+    unabhängig vom Geburtsdatum. -/
 theorem betrag_2025_bis_2028_gleich (g : Bool) (jahr : Nat) (h1 : 2025 ≤ jahr) (h2 : jahr ≤ 2028) :
     tagesbetrag g jahr = some 5487 := by
   simp [tagesbetrag, h1, h2]
 
-/-- Befund: Ab 2029 liefert das Modell keinen Betrag (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch
-    nicht bekannt); ebenso 2023 und 2024. -/
+/-- Befund (ausgewiesen: folgt aus der Definition `tagesbetrag`): Ab 2029 liefert das Modell keinen Betrag
+    (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch nicht bekannt); ebenso 2023 und 2024. -/
 theorem ab_2029_offen (g : Bool) (jahr : Nat) (h : 2029 ≤ jahr) : tagesbetrag g jahr = none := by
   have h1 : ¬ jahr ≤ 2028 := by omega
   have h2 : ¬ jahr ≤ 2022 := by omega
   simp [tagesbetrag, h1, h2]
 
-/-- 2023 und 2024 und das letzte Jahr vor der Aussetzung sind nicht im Modell; 2022 schon (Stammfassung). -/
+/-- 2023 und 2024 sind nicht im Modell, ebenso 2016 (vor dem Inkrafttreten, § 12 Abs 1); 2022 schon
+    (Stammfassung). -/
 theorem jahre_ohne_betrag :
     tagesbetrag true 2023 = none ∧ tagesbetrag false 2023 = none ∧ tagesbetrag true 2024 = none ∧
     tagesbetrag false 2022 = some 2260 ∧ tagesbetrag false 2016 = none := by decide
@@ -171,10 +179,13 @@ theorem aussetzung_grenzen :
     anpassungAusgesetzt 2025 = false ∧ anpassungAusgesetzt 2026 = true ∧
     anpassungAusgesetzt 2028 = true ∧ anpassungAusgesetzt 2029 = false := by decide
 
-/-- Befund: Ein voller Bonus 2026 kostet 1 536,36 Euro bei 28 Tagen und 1 700,97 Euro bei 31 Tagen. -/
-theorem gesamt_grenzen_2026 :
-    gesamtCent true (List.replicate 28 2026) = some 153636 ∧
-    gesamtCent true (List.replicate 31 2026) = some 170097 := by decide
+/-- Befund: Ein voller Bonus in jedem Jahr von 2025 bis 2028 beträgt 1 536,36 Euro bei 28 Tagen und 1 700,97 Euro
+    bei 31 Tagen. -/
+theorem gesamt_grenzen_2025_bis_2028 (j : Nat) (h1 : 2025 ≤ j) (h2 : j ≤ 2028) :
+    gesamtCent true (List.replicate 28 j) = some 153636 ∧
+    gesamtCent true (List.replicate 31 j) = some 170097 := by
+  have : j = 2025 ∨ j = 2026 ∨ j = 2027 ∨ j = 2028 := by omega
+  rcases this with rfl | rfl | rfl | rfl <;> decide
 
 /-- Über den Jahreswechsel 2028/2029 fehlt der Betrag des Jahres 2029, das Modell liefert keinen Gesamtbetrag. -/
 theorem jahreswechsel_2029 :
@@ -191,7 +202,8 @@ theorem gesamt_ein_tag_mehr (g : Bool) (j : Nat) (js : List Nat) (b r : Nat)
 theorem mehr_als_verdoppelt :
     2 * 2260 < 5487 ∧ gesamtCent false (List.replicate 31 2020) = some 70060 := by decide
 
-/-- § 3 Abs 1 Satz 2: Die Kürzung führt nie über den Betrag hinaus und nie unter null (für alle Beträge). -/
+/-- § 3 Abs 1 Satz 2 (ausgewiesen: Eigenschaft der Subtraktion natürlicher Zahlen): Die Kürzung führt nie über den
+    Betrag hinaus und nie unter null (für alle Beträge). -/
 theorem kuerzung_hoechstens_betrag (b v : Nat) : gekuerzt b v ≤ b := by
   unfold gekuerzt; omega
 
