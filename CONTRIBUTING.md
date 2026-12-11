@@ -40,6 +40,11 @@ python3 verify/test_ris.py
 verify/check_links.sh
 ```
 
+`verify/check_sources.sh` prüft auch die Kernlogik-Regeln aus `AGENTS.md` (Abschnitt 3.2): keine stille Wertung als
+Voreinstellung (`: Wertung := .ja`/`.nein` ist ein Fehler, `.offen` ist erlaubt) und keine neuen stillen
+`Bool := true/false`-Voreinstellungen in `structure`-Feldern (Bestand je Datei in `verify/bool_defaults.json`, er darf nur
+sinken; nach einem Abbau `python3 verify/kernlogik.py --aktualisieren` und die Datei mitcommitten).
+
 Im PR-Text bitte angeben, ob ein Mensch den Inhalt geprüft hat, und welche Issues der PR ganz oder nur teilweise
 erledigt (`Fixes #…` nur, wenn das Issue wirklich ganz beantwortet ist, sonst `Refs #…`).
 

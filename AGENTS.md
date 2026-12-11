@@ -114,6 +114,24 @@ prüfbar und aussagekräftig** ist:
      erlaubt (sichtbar im Feld), nie `.ja` oder `.nein`. Der Ergebnistyp hat dafür einen eigenen Offen-Ausgang, und eine Bool-Funktion
      „steht fest“ heißt `…Festgestellt` oder `…Feststehend` (ihr `false` darf nicht wie „nein“ wirken). Wer eine Wertung entscheidet,
      nennt die Annahme dort, wo der Leser das Ergebnis liest (Näheres im Kopf von `Grundlagen/Wertung.lean`).
+   * **Kernlogik-Regeln (seit 11. 12. 2026, Audit `reviews/2026-12-11-kernlogik-audit.md`, AP 209):**
+     * **Keine stillen Tatsachen-Defaults.** Eingabe-Strukturen für Rechtsprüfungen tragen in **neuen** Modulen keine stillen
+       `Bool := true`- oder `Bool := false`-Voreinstellungen (#618, #605, #637). Tatsachen sind Pflichtfelder, Wertungen haben die
+       Voreinstellung `.offen`; Voreinstellungen für Beispiele und Tests stehen in ausdrücklichen `muster`-/`beispiel`-Definitionen.
+       Für bestehende Module gilt der Ratchet unten: kein Anstieg, bei jeder Berührung abbauen.
+     * **Feststehend schlägt offen; Tat- und Rechtsfrage getrennt.** Feststehende Tatbestandsausschlüsse und Mängel werden **vor**
+       offenen Wertungen ausgewertet: Steht aus den Tatsachen fest, dass ein Tatbestand ausscheidet oder eine Voraussetzung fehlt,
+       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777). Eine Tatfrage (aus den Eingaben berechenbar) und
+       eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in getrennten Feldern oder Schritten geführt.
+     * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
+       in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
+       Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.
+     * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
+       `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
+       `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
+       Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
+       Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
    * Gesetzesverweise sind Lean-Imports.
    * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
      oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.
@@ -158,7 +176,7 @@ prüfbar und aussagekräftig** ist:
    ```sh
    source ~/scratch/lean/env.sh
    tools/begrenzt.sh lake build AustrianLawLean --wfail
-   verify/check_sources.sh
+   verify/check_sources.sh   # auch das Kernlogik-Gate (3.2); nach einem Abbau: python3 verify/kernlogik.py --aktualisieren
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
