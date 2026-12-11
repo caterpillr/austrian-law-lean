@@ -74,12 +74,15 @@ open WMG.Mindeststandards WMG.Gesamtleistung in
 /-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen ist 1 224,89 Euro im Monat, meine Restmiete 700 Euro. Ich
     bekomme 5,00 Euro Mindestsicherung und 360,31 Euro Mietbeihilfe. Verliere ich die Mietbeihilfe, wenn mein Einkommen um fünf
     Euro auf 1 229,89 Euro steigt?
-    **Antwort:** Ja, im Modell: Dann erreicht das Einkommen den Mindeststandard 2026, es gibt keine Leistung nach § 8 Abs 1 WMG
-    und damit nach § 9 Abs 2 WMG („Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1
-    erhalten.“) auch keine Mietbeihilfe; so hat das Landesverwaltungsgericht Wien am 3. April 2026 für ein Einkommen über dem
-    Mindeststandard entschieden (VGW-141/086/2746/2026), ein Höchstgericht hat das nicht entschieden. Zusammen mit dem
+    **Antwort:** Ja, im Modell: Die Mietbeihilfe ist die Obergrenze von 667,78 Euro minus der Grundbetrag von 307,47 Euro. Mit
+    1 229,89 Euro erreicht das Einkommen den Mindeststandard 2026; es gibt keine Leistung nach § 8 Abs 1 WMG und damit nach dem
+    Wortlaut des § 9 Abs 2 WMG („Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“)
+    auch keine Mietbeihilfe. Das Landesverwaltungsgericht Wien hat am 3. April 2026 so für ein Einkommen über dem
+    Mindeststandard entschieden (VGW-141/086/2746/2026); ein Höchstgericht hat das nicht entschieden. Zusammen mit dem
     Einkommen sind das 1 229,89 statt 1 590,20 Euro. -/
 theorem frage_wien_mietbeihilfe_weg :
+    WMG.Mietbeihilfe.mietbeihilfe true 70000 1 1 (grundbetrag2026 .alleinstehend)
+      (WMG.Mietbeihilfe.obergrenze .alleinstehend) = 36031 ∧
     ergebnis (vo2026 .alleinstehend) 122489 36031 .offen = .leistung 500 36031 ∧
     ergebnis (vo2026 .alleinstehend) 122989 36031 .offen = .keineLeistung := by
   decide

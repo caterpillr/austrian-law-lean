@@ -69,7 +69,8 @@ Parameter; die Voraussetzung, dass die Bedarfsgemeinschaft Mindestsicherung nach
   Verordnung nennt sie nur für Alleinerziehende), Härtefallprüfung (§ 9 Abs 5), Nachweis der Miete,
   Abzug sonstiger Leistungen (Wohnbeihilfe, Wohnbeihilfe nach Landesrecht) von der Miete im Einzelnen.
 * Ob die Bedarfsgemeinschaft eine Leistung nach § 8 Abs 1 erhält (`erhaeltLeistung`, § 9 Abs 2), ist hier ein Parameter;
-  aus Mindeststandard, Einkommen und Fünf-Euro-Schwelle berechnet es `WMG.Gesamtleistung.ergebnis`.
+  das Zusammenspiel mit Mindeststandard, Einkommen und Fünf-Euro-Schwelle steht in `WMG.Gesamtleistung.ergebnis`, im Fenster
+  unter fünf Euro bleibt es dort offen (`WMG.Gesamtleistung.offen_gdw`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
