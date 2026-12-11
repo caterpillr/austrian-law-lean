@@ -1,5 +1,6 @@
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Geschwindigkeit: Höchstgeschwindigkeiten, Strafen und Entziehung (StVO §§ 2, 20, 99; FSG §§ 4, 7, 26)
@@ -159,6 +160,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   keine Entziehung, einen Monat oder mindestens drei Monate (ohne Umstände nach Z 3) oder mindestens sechs
   Monate (mit ihnen) gibt; die Geschwindigkeit allein entscheidet es nicht. 50 km/h zu schnell im Ortsgebiet
   bei Hauseinfahrten und parkenden Autos ergab beim VwGH Z 3 (`anwendung_vwgh_2002_11_0135`).
+* **Offen-Ausgang nach der Schnittstelle (`entziehungMitWertung_monoton_exakt`,
+  `entziehungMitWertung_offen_gdw`):** Wer die Wertung nach Z 3 entscheidet, macht aus „offen“ eines der beiden
+  mitgeführten Ergebnisse und ändert nie ein feststehendes; offen ist das Ergebnis genau dann, wenn `ja` und
+  `nein` verschieden ausgehen.
 
 **Annahmen:** (1) Zwischen § 99 Abs 2d, 2e und 2f StVO verdrängt im Modell die höhere Stufe die
 niedrigere. (2) Autobahnen zählen zu den Freilandstraßen, also gilt § 4 Abs 6 Z 2 lit b FSG auch dort
@@ -663,6 +668,85 @@ theorem offen_fest_bleibt (s : Strassenart) (u : Nat) (umst : Umstaende) (e : En
     · simp only [entziehungMitWertung, hz, hg, ↓reduceIte, ErgebnisMitWertung.fest.injEq] at h ⊢
       cases w <;> simp [h]
     · simp [entziehungMitWertung, hz, hg] at h
+
+/-! ### Schnittstelle für den Offen-Ausgang (`Grundlagen.WertungSchnittstelle`) -/
+
+open Grundlagen.WertungSchnittstelle in
+/-- `ErgebnisMitWertung` mit der Informationsordnung der Schnittstelle: `offen e₁ e₂` wird durch sich selbst, `fest e₁`
+    und `fest e₂` verfeinert, `fest e` nur durch sich selbst; entschieden heißt `fest`. Nicht flach, weil der Offen-Ausgang
+    die beiden möglichen Ergebnisse mitführt. -/
+instance : Verfeinerbar ErgebnisMitWertung :=
+  ⟨fun a b => a = b ∨ ∃ e₁ e₂, a = .offen e₁ e₂ ∧ (b = .fest e₁ ∨ b = .fest e₂),
+   fun a => ∃ e, a = .fest e⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Ausgewiesen: Die entschiedenen Werte (`fest`) sind maximal. -/
+theorem ergebnisMitWertung_maximal : EntschiedenMaximal ErgebnisMitWertung := by
+  refine ⟨fun x => Or.inl rfl, fun x y hx h => ?_⟩
+  obtain ⟨e, rfl⟩ := hx
+  rcases h with h | ⟨_, _, h, _⟩
+  · exact h.symm
+  · cases h
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Für jede Straßenart, Überschreitung und alle Umstände ist
+    `entziehungMitWertung` als Funktion der Wertung nach § 7 Abs 3 Z 3 FSG monoton (wer die Wertung entscheidet, macht aus
+    `offen` eines der beiden mitgeführten Ergebnisse und ändert nie ein feststehendes) und ihr Offen-Ausgang exakt (`ja`
+    und `nein` führen dann zu verschiedenen feststehenden Ergebnissen). -/
+theorem entziehungMitWertung_monoton_exakt (s : Strassenart) (u : Nat) (umst : Umstaende) :
+    Monoton (entziehungMitWertung s u umst) ∧ Exakt (entziehungMitWertung s u umst) := by
+  constructor
+  · intro w w' h
+    rcases h with h | h
+    · subst h
+      by_cases hz : schwelleZ3 s < u
+      · exact Or.inl (by simp [entziehungMitWertung, hz])
+      · by_cases hg : entziehung s u umst = entziehungZ3 umst
+        · refine Or.inl ?_
+          cases w' <;> simp [entziehungMitWertung, hz, hg]
+        · cases w' with
+          | offen => exact Or.inl rfl
+          | ja => exact Or.inr ⟨entziehung s u umst, entziehungZ3 umst, by simp [entziehungMitWertung, hz, hg],
+              Or.inr (by simp [entziehungMitWertung, hz])⟩
+          | nein => exact Or.inr ⟨entziehung s u umst, entziehungZ3 umst, by simp [entziehungMitWertung, hz, hg],
+              Or.inl (by simp [entziehungMitWertung, hz])⟩
+    · subst h
+      exact Or.inl rfl
+  · intro w ho
+    have hz : ¬ schwelleZ3 s < u := fun hz => ho ⟨entziehung s u umst, by simp [entziehungMitWertung, hz]⟩
+    have hg : entziehung s u umst ≠ entziehungZ3 umst := fun hg =>
+      ho ⟨entziehung s u umst, by cases w <;> simp [entziehungMitWertung, hz, hg]⟩
+    have hw : w = .offen := by
+      cases w with
+      | offen => rfl
+      | ja => exact absurd ⟨entziehungZ3 umst, by simp [entziehungMitWertung, hz]⟩ ho
+      | nein => exact absurd ⟨entziehung s u umst, by simp [entziehungMitWertung, hz]⟩ ho
+    subst hw
+    refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ⟨entziehungZ3 umst, by simp [entziehungMitWertung, hz]⟩,
+      ⟨entziehung s u umst, by simp [entziehungMitWertung, hz]⟩, ?_⟩
+    simp only [entziehungMitWertung, hz, ↓reduceIte]
+    rintro (h | ⟨_, _, h, _⟩)
+    · exact hg (ErgebnisMitWertung.fest.inj h).symm
+    · cases h
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (offen genau bei zwei verschiedenen Entscheidungen):** `entziehungMitWertung` ist genau dann nicht
+    entschieden, wenn zwei Entscheidungen der Wertung zu verschiedenen feststehenden Ergebnissen führen (aus
+    `entziehungMitWertung_monoton_exakt` mit `WertungSchnittstelle.offen_gdw`). -/
+theorem entziehungMitWertung_offen_gdw (s : Strassenart) (u : Nat) (umst : Umstaende) (w : Wertung) :
+    ¬ Verfeinerbar.Entschieden (entziehungMitWertung s u umst w) ↔
+      ∃ w1 w2 : Wertung, Verfeinerbar.Verfeinert w w1 ∧ Verfeinerbar.Verfeinert w w2 ∧
+        Verfeinerbar.Entschieden (entziehungMitWertung s u umst w1) ∧
+        Verfeinerbar.Entschieden (entziehungMitWertung s u umst w2) ∧
+        entziehungMitWertung s u umst w1 ≠ entziehungMitWertung s u umst w2 :=
+  offen_gdw ergebnisMitWertung_maximal (entziehungMitWertung_monoton_exakt s u umst).1
+    (entziehungMitWertung_monoton_exakt s u umst).2 w
+
+/-- Beispiel: 50 km/h zu schnell im Ortsgebiet, technisch gemessen, erstmalig: Bei offener Wertung ist das Ergebnis nicht
+    entschieden; `ja` (mindestens sechs Monate) und `nein` (ein Monat) sind die beiden verschiedenen Entscheidungen. -/
+example : entziehungMitWertung .ortsgebiet 50 {} .offen = .offen (.dauer (.fix 1)) (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 {} .ja = .fest (.dauer (.mindestens 6)) ∧
+    entziehungMitWertung .ortsgebiet 50 {} .nein = .fest (.dauer (.fix 1)) := by decide
 
 /-- **Rechtsprechungssatz (VwGH 2005/11/0023):** „Die Überschreitung der zulässigen Höchstgeschwindigkeit erfüllt
     daher - für sich allein - noch nicht den Tatbestand“ des § 7 Abs 3 Z 3 FSG; es kommt auf die Umstände an.
