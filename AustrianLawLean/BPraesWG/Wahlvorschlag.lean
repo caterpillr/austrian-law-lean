@@ -112,7 +112,7 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   (`waehlbar_dann_achtzehn`). Mit der Grenze für die Wiederwahl folgt: Wer wählbar ist, kommt mit der neuen
   Periode auf höchstens zwölf Jahre ohne Unterbrechung (`hoechstens_zwoelf_jahre`; Lesart des § 6 Abs 2).
 * Eine wegen Tod verschobene Wahl liegt 42 bis 70 Tage nach dem alten Termin (`verschiebung_grenzen`; Lesart:
-  „der verschobene Termin“ ist der ursprünglich angesetzte Wahltag).
+  „nach dem verschobenen Termin“ meint den ursprünglich angesetzten Wahltag).
 
 ## Nicht modelliert
 
@@ -134,6 +134,11 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Mängel über Verlangen, „wobei die Wiedervorlage des verbesserten Landeswahlvorschlages gleichfalls innerhalb
   der für die Einbringung von Landeswahlvorschlägen vorgeschriebenen Frist erfolgen muß“) und eine neue
   Vorlage vor Ablauf der Vorlagefrist. Das Modell prüft einen Vorschlag, wie er zuletzt vorliegt.
+* Die übrigen nach § 24 BPräsWG anzuwendenden Bestimmungen der NRWO: schriftliche Anbringen nach Maßgabe der
+  technischen Mittel (§ 122), Befreiung von Verwaltungsabgaben (§ 125), sprachliche Gleichbehandlung (§ 126)
+  und die Erlaubnis der Bundeswahlbehörde, Termine der NRWO zu überschreiten (§ 12 Abs 6 NRWO über § 24 Abs 2
+  BPräsWG). Keine davon ändert eine modellierte Frist: § 12 Abs 6 NRWO gilt nur für Termine, die in der NRWO
+  festgesetzt sind, und die Fristen der §§ 7, 8, 10, 19 und 21 BPräsWG stehen im BPräsWG selbst.
 * Ob „bis 17 Uhr“ die Minute 17:00 einschließt, sagt das Gesetz nicht ausdrücklich; das Modell schließt sie
   ein (Lesart).
 

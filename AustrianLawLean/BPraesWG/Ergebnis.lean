@@ -77,7 +77,9 @@ des Postlaufs werden in die Fristen nicht eingerechnet.“
 Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §21" --gericht Vfgh` (21 Treffer;
 das RIS führt das Gesetz unter dieser Bezeichnung, die Abfrage mit „BPräsWG 1971 §21“ ergibt 0 Treffer) und
 die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze). Zur Mehrheit (§ 17) und zur engeren
-Wahl (§§ 18, 20) fand sich kein Rechtssatz.
+Wahl (§§ 18, 20) fand sich kein Rechtssatz. Die Normsuche der VfGH-Judikatur im RIS (11. 12. 2026) nennt zu
+§ 17 nur WI12/2016 (Anfechtungsfrist, unten), zu §§ 18 und 20 nichts und zu § 21 keine Entscheidung nach
+dem 14. 11. 2022.
 
 * **VfGH WI11/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI11.2022`): „Die Berechnung der Frist für die
   Einbringung einer Anfechtung der Wahl des Bundespräsidenten wird nicht im BPräsWG geregelt; das BPräsWG
@@ -109,9 +111,12 @@ Wahl (§§ 18, 20) fand sich kein Rechtssatz.
   Gesetz entsprochen hätten.“ Und **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Keine
   Legitimation der Zweit- und Drittanfechtungswerber, die die Wahl im eigenen Namen bzw als politische
   Partei des Wahlwerbers anfechten, aber keine zustellungsbevollmächtigten Vertreter eines Wahlvorschlags
-  sind“. Ebenso **VfGH WI6/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI6.2022`) und **VfGH WI14/2016,
-  9. 1. 2017** (`ECLI:AT:VFGH:2017:WI14.2016`): „Ausdrückliche und abschließende Regelung über die
-  Anfechtungslegitimation in §21 Abs2 BPräsWG“. Eingeschränkt durch **VfGH WI9/2022, 14. 11. 2022**
+  sind“. Ebenso **VfGH WI14/2016, 9. 1. 2017** (`ECLI:AT:VFGH:2017:WI14.2016`), Rechtssatz: „Ausdrückliche
+  und abschließende Regelung über die Anfechtungslegitimation in §21 Abs2 BPräsWG“, und **VfGH WI6/2022,
+  14. 11. 2022** (`ECLI:AT:VFGH:2022:WI6.2022`), Volltext Punkt 3.1: „Die Legitimation zur Anfechtung der
+  Wahl des Bundespräsidenten ist allein auf Grund dieser – gegenüber §67 Abs2 VfGG speziellen – Regelung (lex
+  specialis) des §21 Abs2 BPräsWG zu beurteilen“; der Anfechtungswerber focht „im eigenen Namen“ an (Punkt
+  3.2). Eingeschränkt durch **VfGH WI9/2022, 14. 11. 2022**
   (`ECLI:AT:VFGH:2022:WI9.2022`): „Die Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines
   nicht veröffentlichten Wahlvorschlages betrifft lediglich die Überprüfung der Entscheidung, den
   Wahlvorschlag nicht zuzulassen und zu veröffentlichen.“ (Rechtsprechungssatz `anfechtung_legitimation`).
@@ -162,6 +167,11 @@ Wahl (§§ 18, 20) fand sich kein Rechtssatz.
 * Ob eine Rechtswidrigkeit auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und
   nicht modelliert; ebenso, ob eine Anfechtung hinreichend begründet ist (§ 21 Abs 2 Satz 2).
 * Die Fristen getrennt nach Wahlgängen (WI12/2016: Frist für den ersten Wahlgang ab dessen Verlautbarung).
+* Die Stimmabgabe im Wahllokal und die Wahlkuverts (§§ 10a, 10b), der Datenschutz (§ 25a), das Verbot, mit
+  der Wahl eine andere Wahl oder eine Volksabstimmung zu verbinden (§ 26), die Sonderbestimmungen nur für die
+  Wiederholung des zweiten Wahlgangs 2016 (§ 26b) und die Vollziehung (§ 27). § 23 ist aufgehoben (§ 28 Abs 4:
+  „§ 23 tritt mit Ablauf des 30. Juni 2007 außer Kraft.“). Die Inkrafttretensbestimmungen (§ 28 Abs 1 bis 17)
+  betreffen frühere Fassungen; die modellierten Bestimmungen gelten in den oben genannten Fassungen.
 
 ## Spannungen
 
@@ -528,7 +538,7 @@ inductive Legitimation where
 /-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH: Anfechten kann nur der Vertreter eines Vorschlags, der
     veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen hätte (WI-15/92, WI-6/04,
     WI9/2022); dieser nur wegen der Nichtzulassung (WI9/2022). Wahlwerber, Partei und andere nicht (WI5/2016,
-    WI6/2022, WI14/2016: „abschließende Regelung“). -/
+    WI6/2022; WI14/2016: „abschließende Regelung“). -/
 def legitimation : Anfechtender → Legitimation
   | .vertreterVeroeffentlicht => .voll
   | .vertreterZuUnrechtNichtVeroeffentlicht => .nurNichtzulassung
