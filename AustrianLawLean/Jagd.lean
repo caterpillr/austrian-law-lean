@@ -83,10 +83,12 @@ def laengsteGastkarteTage (land : Bundesland) : Option Nat :=
   | _ => none
 
 /-- Wird die Jagdkarte einer unauffälligen Bewerberin oder eines Bewerbers (Geburtsdatum `geb`, am `stichtag`, mit oder ohne
-    Waffenverbot) ausgestellt? NÖ §§ 58, 61, OÖ §§ 32, 33; sonst `none`. -/
+    Waffenverbot, ohne Verurteilung) ausgestellt? NÖ §§ 58, 61, OÖ §§ 32, 33; sonst `none`. Ohne Verurteilung ist die
+    Wertung der NÖ Z 11 ohne Wirkung (`NOeJagdG.Jagdkarte.grundW_feststehend_schlaegt_offen`), die Antwort also immer
+    entschieden; `ja` heißt ausgestellt. -/
 def jagdkarteAusstellbar (land : Bundesland) (geb stichtag : Datum) (waffenverbot : Bool) : Option Bool :=
   match land with
-  | .niederoesterreich => some (NOeJagdG.Jagdkarte.ausstellbar { geb := geb, waffenverbot := waffenverbot } stichtag)
+  | .niederoesterreich => some (decide (NOeJagdG.Jagdkarte.ausstellbarW { geb := geb, waffenverbot := waffenverbot } stichtag = .ja))
   | .oberoesterreich => some (OoeJagdG.Jagdkarte.ausstellbar { geb := geb, waffenverbot := waffenverbot } stichtag)
   | _ => none
 

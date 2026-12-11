@@ -101,8 +101,8 @@ theorem max_gastkarte :
     Oberösterreich: Jagdkarte ja, aber allein jagen nicht; mit Begleitperson ja. Jagdgewehr der Kategorie B: Besitz verboten;
     Kategorie C mit Bewilligung nach § 11 Abs 2 WaffG nicht. -/
 theorem lukas_jagdkarte :
-    NOeJagdG.Jagdkarte.ausstellbar { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := true } stichtag = true ∧
-    NOeJagdG.Jagdkarte.ausstellbar { geb := ⟨2009, 3, 1⟩ } stichtag = false ∧
+    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := true } stichtag = .ja ∧
+    NOeJagdG.Jagdkarte.ausstellbarW { geb := ⟨2009, 3, 1⟩ } stichtag = .nein ∧
     OoeJagdG.Jagdkarte.ausstellbar { geb := ⟨2009, 3, 1⟩ } stichtag = true ∧
     OoeJagdG.Jagdkarte.darfJagen { legitimation := true, erlaubnisschein := true, volljaehrig := false } = false ∧
     OoeJagdG.Jagdkarte.darfJagen
@@ -114,13 +114,15 @@ theorem lukas_jagdkarte :
 /-- Teil 4: Franz' Verurteilung wegen einer Gewalttat (§ 12 Abs 1a Z 1 WaffG) ist jedenfalls eine bestimmte Tatsache: Das
     Waffenverbot ist zu verhängen. Dann ist die Jagdkarte in Niederösterreich zu entziehen und in Oberösterreich nicht auszustellen,
     gleich wie die übrigen Tatsachen liegen. Wäre es nur eine sonstige Straftat ohne schlechte Prognose, gäbe es kein Waffenverbot
-    aus diesem Grund und die Jagdkarte bliebe (soweit nichts anderes vorliegt). -/
+    aus diesem Grund und die Jagdkarte bliebe (soweit nichts anderes vorliegt). **Annahme:** Z 11 NÖ JG (Verurteilung, Erforderlichkeit der
+    Verweigerung, eine Wertung) wird nicht geprüft (`rechtskraeftigVerurteilt` bleibt `false`); mit rechtskräftiger Verurteilung und der
+    Voreinstellung `offen` wäre der letzte Fall `offen` statt `nein`, der Waffenverbotsfall bliebe `ja`. -/
 theorem franz_waffenverbot :
     WaffG.Waffenverbot.mussVerbieten false [{ kategorie := .z1GewaltOderGemeingefahr }] = true ∧
-    NOeJagdG.Jagdkarte.entziehen { geb := ⟨1975, 4, 12⟩, waffenverbot := true } stichtag = true ∧
+    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩, waffenverbot := true } stichtag = .ja ∧
     OoeJagdG.Jagdkarte.zuEntziehen { geb := ⟨1975, 4, 12⟩, waffenverbot := true } stichtag = true ∧
     WaffG.Waffenverbot.mussVerbieten false [{ kategorie := .sonstiges }] = false ∧
-    NOeJagdG.Jagdkarte.entziehen { geb := ⟨1975, 4, 12⟩ } stichtag = false := by
+    NOeJagdG.Jagdkarte.entziehenW { geb := ⟨1975, 4, 12⟩ } stichtag = .nein := by
   decide
 
 /-- Teil 5: Der Jagdschaden, den Max anrichtet: Franz ersetzt ihn nach § 101 Abs 1 Z 1 NÖ JG. Die Haftung für Besorgungsgehilfen

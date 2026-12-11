@@ -99,7 +99,7 @@ Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
   (Theorem `abs3_nach_fuenf_jahren_nicht_mehr`); vorher entzog das Modell auch länger abgelaufene
   Pässe. Die Vorlagepflicht (§ 10a Abs 1) war schon so modelliert.
 * **Modellannahme:** Den Rechtssätzen entnimmt das Modell nur, dass die Gründe Z 3 bis 5 eine
-  tragfähige Prognose aus konkreten Tatsachen brauchen (Parameter `prognoseTragfaehig`). Dass das
+  tragfähige Prognose aus konkreten Tatsachen brauchen (Wertung `prognoseTragfaehig`, siehe unten). Dass das
   auch für Inländer gilt, folgt aus dem Wortlaut „Tatsachen die Annahme rechtfertigen“, die
   unionsrechtliche Begründung (Gaydarov) betrifft Unionsbürger; die Gleichsetzung ist **Lehre**.
 
@@ -107,7 +107,8 @@ Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
 
 * **Ohne konkrete Prognose keine Versagung nach Z 3 bis 5 (`ohne_prognose_kein_z3_bis_z5`):** Das
   Modell setzt die Rechtsprechung (Tatsachen, konkrete Feststellungen) als Bedingung der Gründe
-  Z 3, 4 und 5 um. Das ist die Modellannahme, die an die Rechtssätze oben anknüpft, kein Gesetzessatz.
+  Z 3, 4 und 5 um: Trägt die Prognose nicht (`nein`), sind sie nicht erfüllt. Das ist die Modellannahme, die an die Rechtssätze oben
+  anknüpft, kein Gesetzessatz.
 * **Drei Jahre genügen nicht (`z3_lit_a_genau_drei_jahre`):** Die Strafverfolgung muss wegen einer
   Tat „mit mehr als drei Jahren Freiheitsstrafe bedroht“ eingeleitet sein; bei genau drei Jahren
   gibt es keinen Versagungsgrund nach Z 3 lit a (nur bei sonstigen Gründen).
@@ -131,8 +132,18 @@ Versagung); die Voreinstellung ist `offen`. `versagungsgrundW` liefert dafür ei
 „nicht zu versagen“); ein feststehender anderer Grund (Z 1, 3, 4, 5) schlägt die offene Wertung, und ohne Freizügigkeitsbeschränkung
 spielt sie keine Rolle (`versagungsgrundW_wie_bisher`, `versagungsgrundW_monoton_exakt`, `versagungsgrund_offen_beispiele`).
 
+**Wertung Tragfähigkeit der Prognose (AP 209c, Gruppe 5):** Ob die Prognose der Gründe Z 3 bis 5 trägt (konkrete Feststellungen,
+Gesamtverhalten, Verhältnismäßigkeit, VwGH Ra 2025/01/0055), ist ebenfalls eine `Grundlagen.Wertung.Wertung`, früher `Bool := true`
+(stillschweigend „trägt“: wer nur `z3Sonstige := true` setzte, behauptete damit die Versagung). Die Voreinstellung ist jetzt `offen`; wer
+die Gründe Z 3 bis 5 behauptet, entscheidet die Prognose ausdrücklich (`ja`). Bei offener Prognose ist das Ergebnis offen
+(`versagungsgrundW = offen`), nie „zu versagen“ und nie „nicht zu versagen“, sofern Tatsachen für Z 3, 4 oder 5 vorliegen
+(`z3bis5Tatsachen`); ohne solche Tatsachen spielt die Prognose keine Rolle, und ein feststehender anderer Grund schlägt sie
+(`versagungsgrundW_feststehend_schlaegt_offen`, `versagungsgrundW_wie_bisher`, `versagenMitAusnahmeW_monoton_exakt`,
+`prognose_offen_beispiele`). Die Tatsachenfelder `z3Sonstige`, `z4Sicherheit`, `z5Organisation` und `entziehungAbsicht` („Tatsachen
+rechtfertigen die Annahme“) bleiben `Bool` (Kandidaten von AP 209c).
+
 **Annahmen:** (1) Alle Tatsachenfragen („Tatsachen die Annahme rechtfertigen“) sind Bool-Parameter (die Erforderlichkeit der
-Versagung nach Z 2 ist eine Wertung, siehe oben);
+Versagung nach Z 2 und die Tragfähigkeit der Prognose nach Z 3 bis 5 sind Wertungen, siehe oben);
 das Modell entscheidet nur, welche Folge aus den Gründen entsteht. (2) „Nicht länger als fünf Jahre
 abgelaufen“ heißt: bis zum fünften Jahrestag des letzten Gültigkeitstages einschließlich. (3) Für Abs 3 ist
 der Bezugstag der Tag der Entziehung (`stichtag`); der Rechtssatz sagt in der Gegenwart, länger als fünf Jahre
@@ -165,8 +176,8 @@ inductive Art where
   | personalausweis
   deriving DecidableEq, Repr
 
-/-- Die Tatsachen zu § 14 Abs 1 PassG. Voreinstellung: kein Versagungsgrund aus Tatsachen; die Erforderlichkeit der Versagung (Z 2) ist
-    eine Wertung und steht auf `offen`. -/
+/-- Die Tatsachen zu § 14 Abs 1 PassG. Voreinstellung: kein Versagungsgrund aus Tatsachen; die Erforderlichkeit der Versagung (Z 2) und
+    die Tragfähigkeit der Prognose (Z 3 bis 5) sind Wertungen und stehen auf `offen`. -/
 structure Versagungsfakten where
   /-- Z 1: Der Passwerber weist seine Identität zweifelsfrei nach. -/
   identitaetNachgewiesen : Bool := true
@@ -194,8 +205,9 @@ structure Versagungsfakten where
       kriminellen Organisation oder Vereinigung die Sicherheit gefährden. -/
   z5Organisation : Bool := false
   /-- Rechtsprechung (VwGH Ra 2025/01/0055): Die Prognose beruht auf konkreten Feststellungen
-      (Gesamtverhalten, konkrete Tatsachen) und wahrt die Verhältnismäßigkeit. -/
-  prognoseTragfaehig : Bool := true
+      (Gesamtverhalten, konkrete Tatsachen) und wahrt die Verhältnismäßigkeit. Eine Wertung, kein Faktum; Voreinstellung offen (früher
+      stillschweigend `true`). -/
+  prognoseTragfaehig : Wertung := .offen
   /-- § 14 Abs 3: Voraussichtlich länger als drei Monate dauernder Hinderungsgrund für die Abnahme
       von Papillarlinienabdrücken. -/
   fingerabdruckHindernis : Bool := false
@@ -216,48 +228,69 @@ inductive Grund where
 def z3LitA (f : Versagungsfakten) : Bool :=
   f.strafverfolgungEingeleitet && decide (3 < f.strafdrohungJahre) && f.entziehungAbsicht
 
-/-- Z 3 gilt, wenn lit a oder einer der sonstigen Zwecke vorliegt und die Prognose trägt. -/
-def z3Erfuellt (f : Versagungsfakten) : Bool :=
-  (z3LitA f || f.z3Sonstige) && f.prognoseTragfaehig
+/-- Z 3 steht fest, wenn lit a oder einer der sonstigen Zwecke vorliegt und die Prognose trägt (`ja`). Bei offener Prognose steht Z 3
+    nicht fest (und auch nicht das Gegenteil, siehe `z3bis5W`). -/
+def z3Feststehend (f : Versagungsfakten) : Bool :=
+  (z3LitA f || f.z3Sonstige) && decide (f.prognoseTragfaehig = .ja)
 
-/-- Die erfüllten Versagungsgründe des § 14 Abs 1 aus Tatsachen (Z 1, 3, 4, 5), ohne Z 2 (Wertung, siehe `versagungZ2W`). -/
+/-- Die Tatsachen für Z 1: Identität nicht nachgewiesen oder Mitwirkung verweigert. -/
+def z1Tatsache (f : Versagungsfakten) : Bool := !f.identitaetNachgewiesen || f.mitwirkungVerweigert
+
+/-- Die Tatsachen, die (mit tragfähiger Prognose) einen Grund nach Z 3, 4 oder 5 begründen. -/
+def z3bis5Tatsachen (f : Versagungsfakten) : Bool :=
+  z3LitA f || f.z3Sonstige || f.z4Sicherheit || f.z5Organisation
+
+/-- Die **feststehenden** Versagungsgründe des § 14 Abs 1 aus Tatsachen (Z 1; Z 3, 4, 5 nur bei tragfähiger Prognose `ja`), ohne Z 2
+    (Wertung, siehe `versagungZ2W`). Bei offener Prognose fehlen Z 3 bis 5 in dieser Liste; ob ein Grund vorliegt, sagt dann
+    `versagungsgrundW` (`offen`), nie die Leerheit der Liste. -/
 def gruendeOhneZ2 (f : Versagungsfakten) : List Grund :=
   (if !f.identitaetNachgewiesen then [Grund.z1Identitaet] else []) ++
   (if f.mitwirkungVerweigert then [Grund.z1Mitwirkung] else []) ++
-  (if z3Erfuellt f then [Grund.z3] else []) ++
-  (if f.z4Sicherheit && f.prognoseTragfaehig then [Grund.z4] else []) ++
-  (if f.z5Organisation && f.prognoseTragfaehig then [Grund.z5] else [])
+  (if z3Feststehend f then [Grund.z3] else []) ++
+  (if f.z4Sicherheit && decide (f.prognoseTragfaehig = .ja) then [Grund.z4] else []) ++
+  (if f.z5Organisation && decide (f.prognoseTragfaehig = .ja) then [Grund.z5] else [])
+
+/-- § 14 Abs 1 Z 3 bis 5: Tatsachen (lit a, sonstige Zwecke, Sicherheit, Organisation) und tragfähige Prognose (Wertung), Kleene-`und`.
+    Ohne Tatsachen für Z 3 bis 5 `nein`, auch bei offener Prognose; bei Tatsachen entscheidet allein die Prognose. -/
+def z3bis5W (f : Versagungsfakten) : Wertung :=
+  Wertung.und (Wertung.ofBool (z3bis5Tatsachen f)) f.prognoseTragfaehig
 
 /-- § 14 Abs 1 Z 2: Freizügigkeit beschränkt (Tatsache) und Versagung erforderlich (Wertung), Kleene-`und`. Ohne Freizügigkeitsbeschränkung
     `nein`, auch bei offener Erforderlichkeit. -/
 def versagungZ2W (f : Versagungsfakten) : Wertung :=
   Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) f.versagungErforderlich
 
-/-- § 14 Abs 1: Ist die Ausstellung zu versagen (mindestens ein Grund)? Ein Grund aus Tatsachen (Z 1, 3, 4, 5) oder Z 2 (Wertung),
-    Kleene-`oder`: `ja` zu versagen, `nein` nicht, `offen` hängt an der Erforderlichkeit (Z 2). Steht ein anderer Grund fest, ist das
-    Ergebnis `ja`, auch bei offener Wertung. -/
+/-- § 14 Abs 1: Ist die Ausstellung zu versagen (mindestens ein Grund)? Z 1 (Tatsachen), Z 3 bis 5 (Tatsachen mit Prognose, Wertung) oder
+    Z 2 (Wertung), Kleene-`oder`: `ja` zu versagen, `nein` nicht, `offen` hängt an der Prognose (Z 3 bis 5) oder an der Erforderlichkeit
+    (Z 2). Steht ein anderer Grund fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
 def versagungsgrundW (f : Versagungsfakten) : Wertung :=
-  Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (versagungZ2W f)
+  Wertung.oder (Wertung.ofBool (z1Tatsache f)) (Wertung.oder (z3bis5W f) (versagungZ2W f))
 
 /-- § 14 Abs 2: Eine Ausnahme von den Versagungsgründen gibt es nur für den Reisepass, der nach § 4a
     Abs 1 Z 3 nur der Einreise in das Bundesgebiet dient (`nurEinreise`). -/
 def versagenMitAusnahmeW (f : Versagungsfakten) (nurEinreise : Bool) : Wertung :=
   Wertung.und (Wertung.ofBool !nurEinreise) (versagungsgrundW f)
 
-/-- Ohne Versagungsfakten (Voreinstellung) wird nie versagt: Ohne Freizügigkeitsbeschränkung ist Z 2 verneint, auch bei offener
-    Erforderlichkeit. -/
+/-- Ohne Versagungsfakten (Voreinstellung) wird nie versagt: Ohne Freizügigkeitsbeschränkung ist Z 2 verneint, ohne Tatsachen für
+    Z 3 bis 5 sind diese verneint, jeweils auch bei offener Wertung. -/
 example : versagungsgrundW {} = .nein := by decide
 
 /-- Befund: Ist die Identität nicht nachgewiesen, ist zu versagen (§ 14 Abs 1 Z 1). -/
 theorem identitaet_ungeklaert_versagt (f : Versagungsfakten) (h : f.identitaetNachgewiesen = false) :
     versagungsgrundW f = .ja := by
-  simp [versagungsgrundW, gruendeOhneZ2, h, Wertung.oder, Wertung.ofBool]
+  simp [versagungsgrundW, z1Tatsache, h, Wertung.oder, Wertung.ofBool]
 
-/-- Befund (Rechtsprechung als Modellannahme): Trägt die Prognose nicht, ist weder Z 3 noch Z 4 noch
-    Z 5 erfüllt (VwGH Ra 2025/01/0055: konkrete Feststellungen nötig). -/
-theorem ohne_prognose_kein_z3_bis_z5 (f : Versagungsfakten) (h : f.prognoseTragfaehig = false) :
-    Grund.z3 ∉ gruendeOhneZ2 f ∧ Grund.z4 ∉ gruendeOhneZ2 f ∧ Grund.z5 ∉ gruendeOhneZ2 f := by
-  simp [gruendeOhneZ2, z3Erfuellt, h]
+/-- Befund (Rechtsprechung als Modellannahme): Trägt die Prognose nicht (`nein`), ist weder Z 3 noch Z 4 noch
+    Z 5 erfüllt (VwGH Ra 2025/01/0055: konkrete Feststellungen nötig): Die Gründe fehlen in der Liste der feststehenden Gründe, und
+    `z3bis5W` ist `nein`. Auch bei offener Prognose stehen die Gründe nicht fest. -/
+theorem ohne_prognose_kein_z3_bis_z5 (f : Versagungsfakten) (h : f.prognoseTragfaehig = .nein) :
+    Grund.z3 ∉ gruendeOhneZ2 f ∧ Grund.z4 ∉ gruendeOhneZ2 f ∧ Grund.z5 ∉ gruendeOhneZ2 f ∧ z3bis5W f = .nein := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp [gruendeOhneZ2, z3Feststehend, h]
+  · simp [gruendeOhneZ2, h]
+  · simp [gruendeOhneZ2, h]
+  · simp [z3bis5W, h, Wertung.und, Wertung.ofBool]
+    cases z3bis5Tatsachen f <;> rfl
 
 /-- Befund: Bei genau drei Jahren Strafdrohung ist Z 3 lit a nicht erfüllt, bei vier Jahren schon. -/
 theorem z3_lit_a_genau_drei_jahre :
@@ -267,11 +300,11 @@ theorem z3_lit_a_genau_drei_jahre :
       = true := by
   decide
 
-/-- Beispiel: Z 3 lit a mit vier Jahren führt zur Versagung; ohne eingeleitete Strafverfolgung
-    nicht. -/
+/-- Beispiel: Z 3 lit a mit vier Jahren führt bei tragfähiger Prognose (`ja`, ausdrücklich angegeben) zur Versagung; ohne eingeleitete
+    Strafverfolgung nicht. Mit der Voreinstellung (Prognose offen) wäre es `offen`. -/
 example :
     versagungsgrundW { strafverfolgungEingeleitet := true, strafdrohungJahre := 4,
-                       entziehungAbsicht := true } = .ja ∧
+                       entziehungAbsicht := true, prognoseTragfaehig := .ja } = .ja ∧
     versagungsgrundW { strafdrohungJahre := 4, entziehungAbsicht := true } = .nein := by
   decide
 
@@ -453,76 +486,139 @@ example :
       .gewoehnlicherReisepass false ⟨2026, 12, 5⟩ = false := by
   decide
 
-/-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
+/-! ## Offene Wertungen: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) und Tragfähigkeit der Prognose (Z 3 bis 5) -/
 
-/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `versagungsgrundW` wie die frühere Bool-Fassung
-    (`versagungErforderlich : Bool`, `ja` als `true`): Ein Grund aus Tatsachen oder Z 2 (Freizügigkeit beschränkt und Versagung
-    erforderlich) führt zur Versagung. -/
-theorem versagungsgrundW_wie_bisher (f : Versagungsfakten) (h : f.versagungErforderlich ≠ .offen) :
+/-- Hilfssatz: Die Liste der feststehenden Gründe ist genau dann leer, wenn weder Z 1 gilt noch Tatsachen für Z 3 bis 5 mit
+    Prognose `ja` vorliegen. -/
+theorem gruendeOhneZ2_isEmpty (f : Versagungsfakten) :
+    (gruendeOhneZ2 f).isEmpty = !(z1Tatsache f || (z3bis5Tatsachen f && decide (f.prognoseTragfaehig = .ja))) := by
+  have key : ∀ a b c d e : Bool,
+      (((if a then [Grund.z1Identitaet] else []) ++ (if b then [Grund.z1Mitwirkung] else []) ++ (if c then [Grund.z3] else []) ++
+        (if d then [Grund.z4] else []) ++ (if e then [Grund.z5] else [])).isEmpty) = !(a || b || c || d || e) := by
+    decide
+  have h := key (!f.identitaetNachgewiesen) f.mitwirkungVerweigert (z3Feststehend f)
+    (f.z4Sicherheit && decide (f.prognoseTragfaehig = .ja)) (f.z5Organisation && decide (f.prognoseTragfaehig = .ja))
+  unfold gruendeOhneZ2
+  rw [h]
+  unfold z1Tatsache z3bis5Tatsachen z3Feststehend z3LitA
+  cases f.identitaetNachgewiesen <;> cases f.mitwirkungVerweigert <;> cases f.strafverfolgungEingeleitet <;>
+    cases decide (3 < f.strafdrohungJahre) <;> cases f.entziehungAbsicht <;> cases f.z3Sonstige <;>
+    cases f.z4Sicherheit <;> cases f.z5Organisation <;> cases decide (f.prognoseTragfaehig = .ja) <;> rfl
+
+/-- **Satz (Verhalten wie bisher):** Sind beide Wertungen entschieden, rechnet `versagungsgrundW` wie die frühere Bool-Fassung
+    (`versagungErforderlich : Bool` und `prognoseTragfaehig : Bool`, `ja` als `true`): Ein Grund aus Tatsachen (mit tragfähiger Prognose
+    für Z 3 bis 5) oder Z 2 (Freizügigkeit beschränkt und Versagung erforderlich) führt zur Versagung. -/
+theorem versagungsgrundW_wie_bisher (f : Versagungsfakten) (h : f.versagungErforderlich ≠ .offen)
+    (hp : f.prognoseTragfaehig ≠ .offen) :
     versagungsgrundW f = Wertung.ofBool
       (!(gruendeOhneZ2 f).isEmpty || (f.freizuegigkeitBeschraenkt && decide (f.versagungErforderlich = .ja))) := by
-  unfold versagungsgrundW versagungZ2W
-  cases hw : f.versagungErforderlich <;> rw [hw] at h <;> try exact absurd rfl h
+  rw [gruendeOhneZ2_isEmpty]
+  unfold versagungsgrundW versagungZ2W z3bis5W
+  cases hw : f.versagungErforderlich <;> cases hq : f.prognoseTragfaehig <;> rw [hw] at h <;> rw [hq] at hp <;>
+    try exact absurd rfl h
+  all_goals try exact absurd rfl hp
   all_goals
-    cases (!(gruendeOhneZ2 f).isEmpty) <;> cases f.freizuegigkeitBeschraenkt <;>
+    cases z1Tatsache f <;> cases z3bis5Tatsachen f <;> cases f.freizuegigkeitBeschraenkt <;>
       simp [Wertung.und, Wertung.oder, Wertung.ofBool]
 
-/-- **Satz (feststehend schlägt offen, § 14 Abs 1):** Steht ein Grund aus Tatsachen fest (Z 1, 3, 4, 5), ist zu versagen, auch bei
-    offener Erforderlichkeit. Ohne Freizügigkeitsbeschränkung spielt Z 2 keine Rolle: Dann entscheiden allein die Tatsachen. -/
+/-- **Satz (feststehend schlägt offen, § 14 Abs 1):** Steht ein Grund aus Tatsachen fest (Z 1; Z 3 bis 5 mit tragfähiger Prognose),
+    ist zu versagen, auch bei offenen Wertungen (`ja`). Ohne Freizügigkeitsbeschränkung spielt Z 2 keine Rolle; ohne Tatsachen für
+    Z 3 bis 5 spielt die Prognose keine Rolle. -/
 theorem versagungsgrundW_feststehend_schlaegt_offen (f : Versagungsfakten) :
     (gruendeOhneZ2 f ≠ [] → versagungsgrundW f = .ja) ∧
-    (f.freizuegigkeitBeschraenkt = false → versagungsgrundW f = Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) := by
-  refine ⟨fun h => ?_, fun h => ?_⟩
-  · have : (!(gruendeOhneZ2 f).isEmpty) = true := by
+    (f.freizuegigkeitBeschraenkt = false →
+      versagungsgrundW f = Wertung.oder (Wertung.ofBool (z1Tatsache f)) (z3bis5W f)) ∧
+    (z3bis5Tatsachen f = false →
+      versagungsgrundW f = Wertung.oder (Wertung.ofBool (z1Tatsache f)) (versagungZ2W f)) := by
+  refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
+  · have hne : (gruendeOhneZ2 f).isEmpty = false := by
       cases hl : gruendeOhneZ2 f with
       | nil => exact absurd hl h
       | cons _ _ => rfl
-    simp [versagungsgrundW, this, Wertung.oder, Wertung.ofBool]
+    rw [gruendeOhneZ2_isEmpty] at hne
+    unfold versagungsgrundW z3bis5W
+    have hz : (z1Tatsache f || (z3bis5Tatsachen f && decide (f.prognoseTragfaehig = .ja))) = true := by
+      cases hh : (z1Tatsache f || (z3bis5Tatsachen f && decide (f.prognoseTragfaehig = .ja))) <;> simp_all
+    cases hp : f.prognoseTragfaehig <;> cases hz1 : z1Tatsache f <;> cases hz3 : z3bis5Tatsachen f <;>
+      simp_all [Wertung.und, Wertung.oder, Wertung.ofBool]
   · simp [versagungsgrundW, versagungZ2W, h, Wertung.und, Wertung.ofBool, Wertung.oder]
-    cases (!(gruendeOhneZ2 f).isEmpty) <;> rfl
+    cases z1Tatsache f <;> cases z3bis5W f <;> rfl
+  · simp [versagungsgrundW, z3bis5W, h, Wertung.und, Wertung.ofBool, Wertung.oder]
+    cases z1Tatsache f <;> cases versagungZ2W f <;> rfl
 
-/-- Die Tatsachen als Eingabe: `f'` verfeinert `f`, wenn es sich nur in der Wertung `versagungErforderlich` unterscheidet und diese
-    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+/-- Die Tatsachen als Eingabe: `f'` verfeinert `f`, wenn es sich nur in den Wertungen `versagungErforderlich` und
+    `prognoseTragfaehig` unterscheidet und diese verfeinert; entschieden heißt: keine von beiden ist `offen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Versagungsfakten :=
-  ⟨fun f f' => ∃ w, f' = { f with versagungErforderlich := w } ∧ Wertung.Verfeinert f.versagungErforderlich w,
-   fun f => f.versagungErforderlich ≠ .offen⟩
+  ⟨fun f f' => ∃ w v, f' = { f with versagungErforderlich := w, prognoseTragfaehig := v } ∧
+      Wertung.Verfeinert f.versagungErforderlich w ∧ Wertung.Verfeinert f.prognoseTragfaehig v,
+   fun f => f.versagungErforderlich ≠ .offen ∧ f.prognoseTragfaehig ≠ .offen⟩
 
-/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `versagenMitAusnahmeW`, Schnittstelle):** Entscheidet man die Erforderlichkeit,
-    verfeinert sich das Ergebnis (`ja` und `nein` bleiben), ist es offen, gibt es zwei Verfeinerungen mit `ja` und `nein`
-    (`Grundlagen.WertungSchnittstelle.offen_gdw`), und bei entschiedener Wertung ist es nie offen. Der Beweis zerlegt die Funktion in die
-    Tatsachen (`Exakt.ofBool_und`, `Exakt.ofBool_oder`) und die Wertung (`exakt_wertung`, `Exakt.zerlegt`). Gilt ebenso für
-    `versagungsgrundW` (`nurEinreise = false`). -/
+/-- Der Kern von `versagenMitAusnahmeW` als Funktion der beiden Wertungen `c = (Prognose, Erforderlichkeit)`: Die Tatsachen sind
+    fest, die Wertungen gehen je einmal ein (read-once). -/
+def versagenKern (f : Versagungsfakten) (nurEinreise : Bool) (c : Wertung × Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool !nurEinreise)
+    (Wertung.oder (Wertung.ofBool (z1Tatsache f))
+      (Wertung.oder (Wertung.und (Wertung.ofBool (z3bis5Tatsachen f)) c.1)
+        (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c.2)))
+
+/-- `versagenMitAusnahmeW` ist der Kern, angewandt auf die beiden Wertungen der Tatsachen. -/
+theorem versagenMitAusnahmeW_eq_kern (f : Versagungsfakten) (nurEinreise : Bool) :
+    versagenMitAusnahmeW f nurEinreise = versagenKern f nurEinreise (f.prognoseTragfaehig, f.versagungErforderlich) := rfl
+
+/-- Hilfssatz: Der Kern ist in den beiden Wertungen monoton. -/
+theorem versagenKern_monoton (f : Versagungsfakten) (nurEinreise : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (versagenKern f nurEinreise) := by
+  rintro ⟨p, e⟩ ⟨p', e'⟩ ⟨hp, he⟩
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.oder_mono (Wertung.verfeinert_refl _)
+      (Wertung.oder_mono (Wertung.und_mono (Wertung.verfeinert_refl _) hp)
+        (Wertung.und_mono (Wertung.verfeinert_refl _) he)))
+
+/-- Hilfssatz: Der Kern ist in den beiden Wertungen exakt (aus den Kombinatoren: `Exakt.ofBool_und`, `Exakt.ofBool_oder`,
+    `Exakt.prod_oder`, `exakt_wertung`): jede Wertung geht genau einmal ein. -/
+theorem versagenKern_exakt (f : Versagungsfakten) (nurEinreise : Bool) :
+    Grundlagen.WertungSchnittstelle.Exakt (versagenKern f nurEinreise) :=
+  Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
+    (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+      (Grundlagen.WertungSchnittstelle.Exakt.prod_oder
+        (f := fun c : Wertung => Wertung.und (Wertung.ofBool (z3bis5Tatsachen f)) c)
+        (g := fun c : Wertung => Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c)
+        Wertung.verfeinert_refl Wertung.verfeinert_refl
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)))
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `versagenMitAusnahmeW`, Schnittstelle):** Entscheidet man die Erforderlichkeit
+    und die Prognose, verfeinert sich das Ergebnis (`ja` und `nein` bleiben), ist es offen, gibt es zwei Verfeinerungen mit `ja` und
+    `nein` (`Grundlagen.WertungSchnittstelle.offen_gdw`), und bei entschiedenen Wertungen ist es nie offen. Der Beweis zerlegt die
+    Funktion in die Tatsachen und die beiden Wertungen (`versagenKern`, `Exakt.zerlegt`); jede Wertung geht genau einmal ein. Gilt
+    ebenso für `versagungsgrundW` (`nurEinreise = false`). -/
 theorem versagenMitAusnahmeW_monoton_exakt (nurEinreise : Bool) :
     Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) ∧
     Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) ∧
     Grundlagen.WertungSchnittstelle.Vollstaendig (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) := by
   have hfix : ∀ f f' : Versagungsfakten, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f' →
-      (fun c => Wertung.und (Wertung.ofBool !nurEinreise) (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f').isEmpty)
-        (Wertung.und (Wertung.ofBool f'.freizuegigkeitBeschraenkt) c))) =
-      (fun c => Wertung.und (Wertung.ofBool !nurEinreise) (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty)
-        (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c))) := by
-    rintro f _ ⟨w, rfl, _⟩; rfl
+      versagenKern f' nurEinreise = versagenKern f nurEinreise := by
+    rintro f _ ⟨w, v, rfl, _, _⟩; rfl
   have hex : Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) :=
     Grundlagen.WertungSchnittstelle.Exakt.zerlegt
-      (g := fun (f : Versagungsfakten) (c : Wertung) => Wertung.und (Wertung.ofBool !nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c)))
-      (r := fun (f : Versagungsfakten) => f.versagungErforderlich)
-      (fun f => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
-        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
-          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)))
-      hfix (fun f c h => ⟨{ f with versagungErforderlich := c }, ⟨c, rfl, h⟩, rfl⟩)
+      (g := fun (f : Versagungsfakten) (c : Wertung × Wertung) => versagenKern f nurEinreise c)
+      (r := fun (f : Versagungsfakten) => (f.prognoseTragfaehig, f.versagungErforderlich))
+      (fun f => versagenKern_exakt f nurEinreise) hfix
+      (by
+        rintro f ⟨c1, c2⟩ ⟨h1, h2⟩
+        exact ⟨{ f with versagungErforderlich := c2, prognoseTragfaehig := c1 }, ⟨c2, c1, rfl, h2, h1⟩, rfl⟩)
   refine ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
-      (g := fun (f : Versagungsfakten) (c : Wertung) => Wertung.und (Wertung.ofBool !nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c)))
-      (r := fun (f : Versagungsfakten) => f.versagungErforderlich)
-      (fun f c c' h => Wertung.und_mono (Wertung.verfeinert_refl _)
-        (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h)))
-      hfix (by rintro f _ ⟨w, rfl, hw⟩; exact hw),
+      (g := fun (f : Versagungsfakten) (c : Wertung × Wertung) => versagenKern f nurEinreise c)
+      (r := fun (f : Versagungsfakten) => (f.prognoseTragfaehig, f.versagungErforderlich))
+      (fun f => versagenKern_monoton f nurEinreise) hfix
+      (by rintro f _ ⟨w, v, rfl, hw, hv⟩; exact ⟨hv, hw⟩),
     hex,
     Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
-      (by rintro f _ hf ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hf]) hex⟩
+      (by
+        rintro f _ hf ⟨w, v, rfl, hw, hv⟩
+        rw [← Wertung.gleich_wenn_bestimmt hw hf.1, ← Wertung.gleich_wenn_bestimmt hv hf.2]) hex⟩
 
-/-- **Beispiel (offene Wertung, AP 209c):** Bei beschränkter Freizügigkeit und der Voreinstellung (Erforderlichkeit offen) ist
+/-- **Beispiel (offene Wertungen, AP 209c):** Bei beschränkter Freizügigkeit und der Voreinstellung (Erforderlichkeit offen) ist
     die Versagung offen, weder „zu versagen“ noch „nicht zu versagen“. Mit `ja` ist zu versagen, mit `nein` nicht. Ein Grund aus
     Tatsachen schlägt die offene Wertung (`ja`); ohne Beschränkung der Freizügigkeit spielt sie keine Rolle (`nein`). Für den
     Einreisepass (Abs 2) bleibt es bei `nein`. -/
@@ -535,6 +631,31 @@ theorem versagungsgrund_offen_beispiele :
     versagungsgrundW { freizuegigkeitBeschraenkt := false } = .nein ∧
     versagenMitAusnahmeW { freizuegigkeitBeschraenkt := true } false = .offen ∧
     versagenMitAusnahmeW { freizuegigkeitBeschraenkt := true } true = .nein := by
+  decide
+
+/-- **Beispiel (offene Prognose, AP 209c, Gruppe 5):** Wer Tatsachen für einen Grund nach Z 3 bis 5 behauptet (`z3Sonstige`, `z4Sicherheit`,
+    `z5Organisation`, Z 3 lit a), aber die Prognose nicht entscheidet (Voreinstellung `offen`, früher stillschweigend `true`), erhält
+    weder „zu versagen“ noch „nicht zu versagen“ (`offen`). Mit `ja` ist zu versagen, mit `nein` nicht. Ohne solche Tatsachen spielt die
+    Prognose keine Rolle (`nein`); ein feststehender anderer Grund (Z 1) schlägt sie (`ja`); für den Einreisepass (Abs 2) bleibt es bei
+    `nein`. Die beiden Wertungen gehen unabhängig voneinander ein. -/
+theorem prognose_offen_beispiele :
+    ({} : Versagungsfakten).prognoseTragfaehig = .offen ∧
+    versagungsgrundW { z3Sonstige := true } = .offen ∧
+    versagungsgrundW { z4Sicherheit := true } = .offen ∧
+    versagungsgrundW { z5Organisation := true } = .offen ∧
+    versagungsgrundW { strafverfolgungEingeleitet := true, strafdrohungJahre := 4, entziehungAbsicht := true } = .offen ∧
+    versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .ja } = .ja ∧
+    versagungsgrundW { z4Sicherheit := true, prognoseTragfaehig := .ja } = .ja ∧
+    versagungsgrundW { z5Organisation := true, prognoseTragfaehig := .ja } = .ja ∧
+    versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .nein } = .nein ∧
+    versagungsgrundW { strafdrohungJahre := 4, entziehungAbsicht := true } = .nein ∧
+    versagungsgrundW { z3Sonstige := true, identitaetNachgewiesen := false } = .ja ∧
+    versagenMitAusnahmeW { z3Sonstige := true } true = .nein ∧
+    versagungsgrundW { z3Sonstige := true, freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein } = .offen ∧
+    versagungsgrundW { z3Sonstige := true, freizuegigkeitBeschraenkt := true, versagungErforderlich := .ja } = .ja ∧
+    versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .nein, freizuegigkeitBeschraenkt := true } = .offen ∧
+    versagungsgrundW { z3Sonstige := true, prognoseTragfaehig := .nein, freizuegigkeitBeschraenkt := true,
+                       versagungErforderlich := .nein } = .nein := by
   decide
 
 end AustrianLawLean.PassG.Versagung

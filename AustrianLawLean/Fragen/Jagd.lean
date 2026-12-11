@@ -17,10 +17,10 @@ open NOeJagdG.Jagdkarte in
     **Antwort:** Nein, sie ist 15 und hat das 16. Lebensjahr noch nicht vollendet; dann ist die Ausstellung der Jagdkarte zu
     verweigern (§ 61 Abs 1 Z 3 NÖ Jagdgesetz 1974). Mit dem 1. Juni 2027 fällt dieser Grund weg, aber dann gilt als 16-Jährige die Zustimmungsregel (§ 61 Abs 1 Z 4): ohne Zustimmung der Eltern oder Ausnahmebewilligung gibt es die Karte auch dann nicht. -/
 theorem frage_tochter_fuenfzehn :
-    ausstellbar { geb := ⟨2011, 6, 1⟩ } ⟨2026, 12, 5⟩ = false ∧
-    ausstellbar { geb := ⟨2011, 6, 1⟩ } ⟨2027, 6, 1⟩ = false ∧
-    gruende { geb := ⟨2011, 6, 1⟩ } ⟨2026, 12, 5⟩ = [.z3] ∧
-    gruende { geb := ⟨2011, 6, 1⟩ } ⟨2027, 6, 1⟩ = [.z4] := by
+    ausstellbarW { geb := ⟨2011, 6, 1⟩ } ⟨2026, 12, 5⟩ = .nein ∧
+    ausstellbarW { geb := ⟨2011, 6, 1⟩ } ⟨2027, 6, 1⟩ = .nein ∧
+    gruendeOhneZ11 { geb := ⟨2011, 6, 1⟩ } ⟨2026, 12, 5⟩ = [.z3] ∧
+    gruendeOhneZ11 { geb := ⟨2011, 6, 1⟩ } ⟨2027, 6, 1⟩ = [.z4] := by
   decide
 
 open NOeJagdG.Jagdkarte in
@@ -30,8 +30,8 @@ open NOeJagdG.Jagdkarte in
     ohne die Zustimmung (und ohne waffenrechtliche Ausnahmebewilligung) ist die Ausstellung zu verweigern (§ 61 Abs 1 Z 4 NÖ
     Jagdgesetz 1974). -/
 theorem frage_sohn_siebzehn :
-    ausstellbar { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := true } ⟨2026, 12, 5⟩ = true ∧
-    ausstellbar { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := false } ⟨2026, 12, 5⟩ = false := by
+    ausstellbarW { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := true } ⟨2026, 12, 5⟩ = .ja ∧
+    ausstellbarW { geb := ⟨2009, 3, 1⟩, zustimmungVertreter := false } ⟨2026, 12, 5⟩ = .nein := by
   decide
 
 /-! ## Jagdkarte und Waffenverbot -/
@@ -43,8 +43,8 @@ open NOeJagdG.Jagdkarte in
     **Antwort:** Ja, sie muss sie für die Dauer des Verbots entziehen; eine zusätzliche Verlässlichkeitsprüfung ist nach dem
     Verwaltungsgerichtshof nicht nötig (§ 62 mit § 61 Abs 1 Z 2 NÖ Jagdgesetz 1974; VwGH Ra 2016/03/0022). -/
 theorem frage_waffenverbot_jagdkarte :
-    entziehen { geb := ⟨1980, 5, 5⟩, waffenverbot := true } ⟨2026, 12, 5⟩ = true ∧
-    entziehen { geb := ⟨1980, 5, 5⟩ } ⟨2026, 12, 5⟩ = false := by
+    entziehenW { geb := ⟨1980, 5, 5⟩, waffenverbot := true } ⟨2026, 12, 5⟩ = .ja ∧
+    entziehenW { geb := ⟨1980, 5, 5⟩ } ⟨2026, 12, 5⟩ = .nein := by
   decide
 
 /-! ## Jagdgäste -/

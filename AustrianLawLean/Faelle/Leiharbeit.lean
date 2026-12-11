@@ -132,12 +132,15 @@ theorem montage_kg :
 
 /-- Variante: Innerhalb des EWR ist § 16 nicht anzuwenden (keine Bewilligung nach § 16 nötig, ob sonst
     zulässig, sagt § 16 nicht); in einen Drittstaat ohne Verordnung wäre sie ohne Bewilligung nicht zulässig; aus dem Drittstaat nach
-    Österreich nur mit Bewilligung, und nicht bei einem Verstoß gegen das AÜG. -/
+    Österreich nur mit Bewilligung, und nicht bei einem Verstoß gegen das AÜG. **Annahme:** Im vierten Satz steht die Wertung der Z 3
+    (erhebliche Verletzung) auf `nein`; sie ist dort ohne Belang, denn der Verstoß nach Z 1 schließt allein aus (feststehend schlägt offen).
+    Im letzten Satz bleibt sie `offen` (und kein anderer Grund steht fest): Das Ergebnis ist `ausschlussOffen`, nicht `erteilbar`. -/
 theorem variante_ausland :
     Grenzueberschreitend.pruefe16 { richtung := .insAusland, innerhalbEwr := true } = .nichtAnwendbar ∧
     Grenzueberschreitend.pruefe16 { richtung := .insAusland } = .unzulaessig ∧
     Grenzueberschreitend.pruefe16 { richtung := .insInland } = .unzulaessig ∧
-    Grenzueberschreitend.pruefeBewilligung ⟨true, true, true, true, false, false⟩ = .ausgeschlossen := by
+    Grenzueberschreitend.pruefeBewilligung ⟨true, true, true, true, false, .nein⟩ = .ausgeschlossen ∧
+    Grenzueberschreitend.pruefeBewilligung ⟨true, true, true, false, false, .offen⟩ = .ausschlussOffen := by
   decide
 
 end AustrianLawLean.Faelle.Leiharbeit

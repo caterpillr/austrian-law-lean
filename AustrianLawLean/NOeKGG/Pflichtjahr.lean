@@ -1,4 +1,5 @@
 import AustrianLawLean.SchPflG.Schulpflicht
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Verpflichtendes Kindergartenjahr in Niederösterreich: Wer, ab wann, Ausnahmen, Erfüllung (§ 19a NÖ KG 2006)
@@ -87,6 +88,18 @@ landtag-noe.at ist nicht freigegeben) nicht gelesen.
   ist die Pflicht nach Abs 8 verletzt; ist sie da, kann die Landesregierung die Erfüllung im
   Kindergarten nur vorschreiben, wenn sie große Wahrscheinlichkeit der Ungleichwertigkeit annimmt.
 
+* **„Gefährdung oder unzumutbare Störung“ ist eine Wertung (AP 209c, `status_wie_bisher`, `status_monoton_exakt`,
+  `status_offen_beispiele`):** Ob die gesundheitlichen Beeinträchtigungen oder Verhaltensweisen eines Kindes eine Gefährdung anderer
+  Kinder oder eine unzumutbare Störung des Kindergartenbetriebes „befürchten lassen“ (Abs 3 Z 3), ist keine Tatsache, sondern eine
+  Prognose und Bewertung. Sie steht im Modell auf `offen`, bis jemand sie entscheidet (früher `Bool := false`, also stillschweigend
+  „keine Ausnahme“, und das Kind galt als `verpflichtet`). Bei offener Wertung ist das Ergebnis `Status.ausnahmeOffen`, nie
+  `verpflichtet` und nie „keine Pflicht“: mit `ja` ist das Kind ausgenommen, mit `nein` entscheidet Z 4 (Entfernung), sonst ist es
+  verpflichtet. Feststehendes schlägt das Offene: Hauptwohnsitz, Alter, Schulpflicht und die Ausnahmen Z 1 und Z 2 stehen vor der
+  Wertung (`status_feststehend_schlaegt_offen`). Bewusst grob: Ist zugleich Z 4 gegeben, ist das Kind in beiden Verfeinerungen
+  ausgenommen (Z 3 gegen Z 4), das Ergebnis bleibt dennoch `Status.ausnahmeOffen`, weil sich der Grund unterscheidet. Z 2 und Z 4 sind
+  ebenfalls unbestimmte Rechtsbegriffe („unzumutbare Belastung“, „nicht zugemutet“); sie bleiben hier Tatsachen-Parameter mit
+  Voreinstellung `false` und sind in der Kandidatenliste von AP 209c.
+
 **Annahmen:** (1) Kindergartenjahre werden mit dem Kalenderjahr bezeichnet, in dem sie im September
 beginnen („Jahr 2026“ ist das Kindergartenjahr 2026/27); innerhalb des Jahres wird nicht auf den
 ersten Montag im September oder den Beginn der Hauptferien geschaut. (2) Der fünfte Geburtstag ist
@@ -113,6 +126,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.NOeKGG.Pflichtjahr
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Der fünfte Geburtstag: derselbe Monat und Tag, fünf Jahre später (§ 19a Abs 1 Satz 1). Bei Geburt
     am 29. Februar ist das Ergebnis in Nichtschaltjahren kein gültiges Datum (29. 2.); für den einzigen
@@ -181,7 +195,8 @@ def Ausnahme.antragsberechtigt (a : Ausnahme) (erhalter : Bool) : Bool :=
   | .gefaehrdungOderStoerung => true
   | .entfernung => !erhalter
 
-/-- Ein Kind samt den Tatsachen für § 19a Abs 1 und 3 (Ausnahmen sind Parameter, siehe Dateikopf). -/
+/-- Ein Kind samt den Tatsachen für § 19a Abs 1 und 3 (Ausnahmen sind Parameter, siehe Dateikopf). Die Gefährdung oder Störung
+    (Z 3) ist eine Wertung und steht auf `offen`. -/
 structure Kind where
   geb : Datum
   /-- Abs 1: Hauptwohnsitz in Niederösterreich. -/
@@ -190,8 +205,9 @@ structure Kind where
   vorzeitigVolksschule : Bool := false
   /-- Z 2: medizinische Gründe stehen entgegen. -/
   medizinisch : Bool := false
-  /-- Z 3: Gefährdung anderer oder unzumutbare Störung. -/
-  gefaehrdung : Bool := false
+  /-- Z 3: Gefährdung anderer oder unzumutbare Störung des Kindergartenbetriebes. Eine Wertung (Prognose „befürchten lassen“,
+      Zumutbarkeit), kein Faktum; Voreinstellung offen. -/
+  gefaehrdung : Wertung := .offen
   /-- Z 4: Besuch wegen der Entfernung nicht zumutbar. -/
   entfernung : Bool := false
   deriving DecidableEq, Repr
@@ -209,24 +225,43 @@ inductive Status where
   | ausgenommen (grund : Ausnahme)
   /-- Die Eltern müssen für den Kindergartenbesuch sorgen (Abs 1). -/
   | verpflichtet
+  /-- Ob die Ausnahme der Z 3 (Gefährdung oder unzumutbare Störung) vorliegt, ist nicht entschieden (Wertung), und keine
+      Ausnahme der Z 1 oder 2 steht fest: Mit `ja` ist das Kind ausgenommen, mit `nein` entscheidet Z 4, sonst ist es
+      verpflichtet. Weder „verpflichtet“ noch „keine Pflicht“; wer den Status als Bool `status = .verpflichtet` weitergibt
+      (etwa an `Strafe.beurteile`), darf dies bei `Status.ausnahmeOffen` nicht als „nicht verpflichtet“ lesen. Bewusst grob: Ist zugleich
+      Z 4 gegeben, ist das Kind in beiden Verfeinerungen ausgenommen (Z 3 gegen Z 4), das Ergebnis bleibt `Status.ausnahmeOffen`, weil
+      sich der Grund unterscheidet. -/
+  | ausnahmeOffen
   deriving DecidableEq, Repr
 
-/-- Die Ausnahme, die für das Kind vorliegt (Reihenfolge Z 1 bis 4), falls eine vorliegt. -/
+/-- Die Ausnahme, die für das Kind **feststeht** (Reihenfolge Z 1 bis 4). `none` heißt nur: Keine Ausnahme steht fest; ob eine
+    offene Wertung der Z 3 den Ausschlag gäbe, sagt `Kind.ausnahmeOffen`. Bei offener Gefährdung (Z 3) steht auch eine Ausnahme der
+    Z 4 nicht fest, denn mit `ja` gälte Z 3, mit `nein` Z 4. -/
 def Kind.ausnahme? (k : Kind) : Option Ausnahme :=
   if k.vorzeitigVolksschule then some .vorzeitigeVolksschule
   else if k.medizinisch then some .medizinisch
-  else if k.gefaehrdung then some .gefaehrdungOderStoerung
-  else if k.entfernung then some .entfernung
-  else none
+  else match k.gefaehrdung with
+    | .ja => some .gefaehrdungOderStoerung
+    | .offen => none
+    | .nein => if k.entfernung then some .entfernung else none
 
-/-- § 19a Abs 1 und 3: Die Lage des Kindes im Kindergartenjahr `y`. -/
+/-- Offen, ob eine Ausnahme vorliegt: Keine Ausnahme der Z 1 oder 2 steht fest, und die Wertung der Z 3 ist offen. -/
+def Kind.ausnahmeOffen (k : Kind) : Bool :=
+  !k.vorzeitigVolksschule && !k.medizinisch && decide (k.gefaehrdung = .offen)
+
+/-- Der Status eines Kindes im Pflichtalter nach den Ausnahmen des Abs 3: ausgenommen (feststehend), offen oder verpflichtet. -/
+def Kind.ausnahmeStatus (k : Kind) : Status :=
+  match k.ausnahme? with
+  | some a => .ausgenommen a
+  | none => if k.ausnahmeOffen then .ausnahmeOffen else .verpflichtet
+
+/-- § 19a Abs 1 und 3: Die Lage des Kindes im Kindergartenjahr `y`. Bei offener Wertung der Z 3 (und ohne feststehende Ausnahme
+    der Z 1 oder 2) ist der Status `Status.ausnahmeOffen`, nie `verpflichtet`. -/
 def status (k : Kind) (y : Nat) : Status :=
   if k.hauptwohnsitzNoe = false then .keinHauptwohnsitzNoe
   else if schulbeginnJahr k.geb ≤ y then .bereitsSchulpflichtig
   else if y < ersterPflichtjahr k.geb then .nochNichtImPflichtalter
-  else match k.ausnahme? with
-    | some a => .ausgenommen a
-    | none => .verpflichtet
+  else k.ausnahmeStatus
 
 /-- Befund: Wer verpflichtet ist, ist im selben Jahr noch nicht schulpflichtig und hat den fünften
     Geburtstag bis zum 1. September erreicht. -/
@@ -254,7 +289,8 @@ theorem ausnahme_verdraengt_pflicht (k : Kind) (y : Nat) (a : Ausnahme)
   · simp [h1, h2] at hv
   by_cases h3 : y < ersterPflichtjahr k.geb
   · simp [h1, h2, h3] at hv
-  simp [h1, h2, h3, h] at hv
+  simp only [h1, h2, h3, ite_false, Kind.ausnahmeStatus, h] at hv
+  cases hv
 
 /-! ## Erfüllung der Pflicht (Abs 1, 2, 8) -/
 
@@ -339,19 +375,21 @@ example :
   decide
 
 /-- Beispiele für den Status: Kind vom 15. März 2021 (Pflichtjahr 2026), vom 1. September 2021
-    (Pflichtjahr 2026, Schulbeginn 2027) und vom 2. September 2021 (Pflichtjahr 2027). -/
+    (Pflichtjahr 2026, Schulbeginn 2027) und vom 2. September 2021 (Pflichtjahr 2027). **Annahme:** Keine Gefährdung oder
+    Störung (Z 3, eine Wertung): `gefaehrdung := .nein`; mit der Voreinstellung `offen` wäre der Status der verpflichtenden Jahre
+    `Status.ausnahmeOffen` (siehe `status_offen_beispiele`). -/
 example :
-    status { geb := ⟨2021, 3, 15⟩ } 2026 = .verpflichtet ∧
-    status { geb := ⟨2021, 3, 15⟩ } 2025 = .nochNichtImPflichtalter ∧
-    status { geb := ⟨2021, 3, 15⟩ } 2027 = .bereitsSchulpflichtig ∧
-    status { geb := ⟨2021, 3, 15⟩, hauptwohnsitzNoe := false } 2026 = .keinHauptwohnsitzNoe ∧
-    status { geb := ⟨2021, 3, 15⟩, entfernung := true } 2026 = .ausgenommen .entfernung ∧
-    status { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true, medizinisch := true } 2026
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } 2026 = .verpflichtet ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } 2025 = .nochNichtImPflichtalter ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } 2027 = .bereitsSchulpflichtig ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein, hauptwohnsitzNoe := false } 2026 = .keinHauptwohnsitzNoe ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein, entfernung := true } 2026 = .ausgenommen .entfernung ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein, vorzeitigVolksschule := true, medizinisch := true } 2026
       = .ausgenommen .vorzeitigeVolksschule ∧
-    status { geb := ⟨2021, 9, 1⟩ } 2026 = .verpflichtet ∧
-    status { geb := ⟨2021, 9, 1⟩ } 2027 = .bereitsSchulpflichtig ∧
-    status { geb := ⟨2021, 9, 2⟩ } 2026 = .nochNichtImPflichtalter ∧
-    status { geb := ⟨2021, 9, 2⟩ } 2027 = .verpflichtet ∧
+    status { geb := ⟨2021, 9, 1⟩, gefaehrdung := .nein } 2026 = .verpflichtet ∧
+    status { geb := ⟨2021, 9, 1⟩, gefaehrdung := .nein } 2027 = .bereitsSchulpflichtig ∧
+    status { geb := ⟨2021, 9, 2⟩, gefaehrdung := .nein } 2026 = .nochNichtImPflichtalter ∧
+    status { geb := ⟨2021, 9, 2⟩, gefaehrdung := .nein } 2027 = .verpflichtet ∧
     pflichtjahre ⟨2021, 3, 15⟩ = 1 ∧ pflichtjahre ⟨2021, 9, 1⟩ = 1 ∧ pflichtjahre ⟨2021, 9, 2⟩ = 1 := by
   decide
 
@@ -362,6 +400,168 @@ example :
     Ausnahme.antragsberechtigt .gefaehrdungOderStoerung true = true ∧
     Ausnahme.antragsberechtigt .entfernung true = false ∧
     Ausnahme.antragsberechtigt .entfernung false = true := by
+  decide
+
+/-! ## Offene Wertung: Gefährdung oder unzumutbare Störung (§ 19a Abs 3 Z 3) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `status` wie die frühere Bool-Fassung
+    (`gefaehrdung : Bool`, `ja` als `true`): Ausnahmen in der Reihenfolge Z 1 bis 4. -/
+theorem status_wie_bisher (k : Kind) (y : Nat) (h : k.gefaehrdung ≠ .offen) :
+    status k y =
+      if k.hauptwohnsitzNoe = false then .keinHauptwohnsitzNoe
+      else if schulbeginnJahr k.geb ≤ y then .bereitsSchulpflichtig
+      else if y < ersterPflichtjahr k.geb then .nochNichtImPflichtalter
+      else if k.vorzeitigVolksschule then .ausgenommen .vorzeitigeVolksschule
+      else if k.medizinisch then .ausgenommen .medizinisch
+      else if k.gefaehrdung = .ja then .ausgenommen .gefaehrdungOderStoerung
+      else if k.entfernung then .ausgenommen .entfernung
+      else .verpflichtet := by
+  unfold status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+  cases hw : k.gefaehrdung <;> rw [hw] at h <;> try exact absurd rfl h
+  all_goals
+    cases k.hauptwohnsitzNoe <;> cases k.vorzeitigVolksschule <;> cases k.medizinisch <;> cases k.entfernung <;>
+      simp <;> split <;> simp
+
+/-- **Satz (feststehend schlägt offen):** Kein Hauptwohnsitz, Schulpflicht, fehlendes Pflichtalter und eine feststehende Ausnahme der
+    Z 1 oder 2 stehen vor der Wertung: Dort ist der Status nie `Status.ausnahmeOffen`, auch bei offener Gefährdung. Eine offene Wertung
+    macht ein Kind nie zu einem `verpflichteten`. -/
+theorem status_feststehend_schlaegt_offen (k : Kind) (y : Nat) :
+    (k.hauptwohnsitzNoe = false → status k y = .keinHauptwohnsitzNoe) ∧
+    (k.hauptwohnsitzNoe = true → schulbeginnJahr k.geb ≤ y → status k y = .bereitsSchulpflichtig) ∧
+    (k.hauptwohnsitzNoe = true → ¬ schulbeginnJahr k.geb ≤ y → y < ersterPflichtjahr k.geb →
+      status k y = .nochNichtImPflichtalter) ∧
+    ((k.vorzeitigVolksschule = true ∨ k.medizinisch = true) → status k y ≠ .ausnahmeOffen) ∧
+    (k.gefaehrdung = .offen → status k y ≠ .verpflichtet) := by
+  refine ⟨fun h => by simp [status, h], fun h1 h2 => by simp [status, h1, h2],
+    fun h1 h2 h3 => by simp [status, h1, h2, h3], fun h => ?_, fun h => ?_⟩
+  · unfold status
+    split <;> (try split) <;> (try split) <;> (try simp) <;>
+      (unfold Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+       rcases h with h | h <;> cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;>
+         cases hg : k.gefaehrdung <;> cases hn : k.entfernung <;> simp_all)
+  · unfold status
+    split <;> (try split) <;> (try split) <;> (try simp) <;>
+      (unfold Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+       cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;> cases hn : k.entfernung <;> simp_all)
+
+/-- Das Kind als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung `gefaehrdung` unterscheidet und diese verfeinert;
+    entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Kind :=
+  ⟨fun k k' => ∃ w, k' = { k with gefaehrdung := w } ∧ Wertung.Verfeinert k.gefaehrdung w,
+   fun k => k.gefaehrdung ≠ .offen⟩
+
+/-- Der Status als flacher Ergebnistyp mit dem Offen-Ausgang `Status.ausnahmeOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Status :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Status.ausnahmeOffen
+
+/-- Die Wertung, an der `status` im Jahr `y` hängt: die Gefährdung (Z 3), sofern Hauptwohnsitz, Alter, Schulpflicht und die
+    Ausnahmen Z 1 und 2 sie überhaupt zum Zuge kommen lassen (Kleene-`und` mit dieser Tatsache), sonst `nein`. -/
+def gefaehrdungW (y : Nat) (k : Kind) : Wertung :=
+  Wertung.und
+    (Wertung.ofBool (k.hauptwohnsitzNoe && !decide (schulbeginnJahr k.geb ≤ y) && !decide (y < ersterPflichtjahr k.geb) &&
+      !k.vorzeitigVolksschule && !k.medizinisch))
+    k.gefaehrdung
+
+/-- Hilfssatz: Die Wertung `gefaehrdungW` ist monoton und exakt (aus den Kombinatoren: `Exakt.ofBool_und`, `exakt_wertung`,
+    `Exakt.zerlegt`). -/
+private theorem gefaehrdungW_monoton_exakt (y : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (gefaehrdungW y) ∧ Grundlagen.WertungSchnittstelle.Exakt (gefaehrdungW y) := by
+  have hfix : ∀ k k' : Kind, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k k' →
+      (fun c => Wertung.und (Wertung.ofBool (k'.hauptwohnsitzNoe && !decide (schulbeginnJahr k'.geb ≤ y) &&
+        !decide (y < ersterPflichtjahr k'.geb) && !k'.vorzeitigVolksschule && !k'.medizinisch)) c) =
+      (fun c => Wertung.und (Wertung.ofBool (k.hauptwohnsitzNoe && !decide (schulbeginnJahr k.geb ≤ y) &&
+        !decide (y < ersterPflichtjahr k.geb) && !k.vorzeitigVolksschule && !k.medizinisch)) c) := by
+    rintro k _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (k : Kind) (c : Wertung) => Wertung.und (Wertung.ofBool (k.hauptwohnsitzNoe &&
+        !decide (schulbeginnJahr k.geb ≤ y) && !decide (y < ersterPflichtjahr k.geb) && !k.vorzeitigVolksschule &&
+        !k.medizinisch)) c)
+      (r := fun (k : Kind) => k.gefaehrdung)
+      (fun k c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) h) hfix
+      (by rintro k _ ⟨w, rfl, hw⟩; exact hw),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (k : Kind) (c : Wertung) => Wertung.und (Wertung.ofBool (k.hauptwohnsitzNoe &&
+        !decide (schulbeginnJahr k.geb ≤ y) && !decide (y < ersterPflichtjahr k.geb) && !k.vorzeitigVolksschule &&
+        !k.medizinisch)) c)
+      (r := fun (k : Kind) => k.gefaehrdung)
+      (fun k => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)
+      hfix (fun k c h => ⟨{ k with gefaehrdung := c }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `status`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich der Status:
+    `Status.ausnahmeOffen` darf sich entscheiden, Entschiedenes bleibt. Und der Status ist genau dann `Status.ausnahmeOffen`, wenn zwei
+    Verfeinerungen der Wertung verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist das Kind
+    ausgenommen (Z 3), mit `nein` nie nach Z 3. Der Beweis folgt aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem status_monoton_exakt (y : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun k : Kind => status k y) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun k : Kind => status k y) := by
+  obtain ⟨hm, he⟩ := gefaehrdungW_monoton_exakt y
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Status.ausnahmeOffen (gefaehrdungW y)
+    (fun _ => .ausgenommen .gefaehrdungOderStoerung)
+    (fun k => status { k with gefaehrdung := .nein } y)
+    (fun k => by
+      unfold gefaehrdungW status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+      cases hh : k.hauptwohnsitzNoe <;> cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;>
+        cases hg : k.gefaehrdung <;> cases hn : k.entfernung <;>
+        by_cases h2 : schulbeginnJahr k.geb ≤ y <;> by_cases h3 : y < ersterPflichtjahr k.geb <;>
+        simp [Wertung.und, Wertung.ofBool, h2, h3])
+    hm he (fun _ _ _ => rfl) (by rintro k _ ⟨w, rfl, _⟩; rfl)
+    (fun _ => by simp)
+    (fun k => by
+      unfold status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+      simp only [ne_eq]
+      repeat' split
+      all_goals first | (intro h; cases h; done) | simp_all)
+    (fun k h => by
+      unfold gefaehrdungW at h
+      unfold status Kind.ausnahmeStatus Kind.ausnahme? Kind.ausnahmeOffen
+      cases hh : k.hauptwohnsitzNoe <;> cases hv : k.vorzeitigVolksschule <;> cases hm : k.medizinisch <;>
+        cases hg : k.gefaehrdung <;> cases hn : k.entfernung <;>
+        by_cases h2 : schulbeginnJahr k.geb ≤ y <;> by_cases h3 : y < ersterPflichtjahr k.geb <;>
+        simp_all [Wertung.und, Wertung.ofBool] <;> (try split) <;> (try split) <;> first | omega | simp)
+
+/-- **Satz (Monotonie, `status`):** Aus `status_monoton_exakt`. -/
+theorem status_monoton (y : Nat) : Grundlagen.WertungSchnittstelle.Monoton (fun k : Kind => status k y) :=
+  (status_monoton_exakt y).1
+
+/-- **Satz (Exaktheit, `status`):** Aus `status_monoton_exakt`. -/
+theorem status_exakt (y : Nat) : Grundlagen.WertungSchnittstelle.Exakt (fun k : Kind => status k y) :=
+  (status_monoton_exakt y).2
+
+/-- **Satz (Vollständigkeit, `status`, Schnittstelle):** Ist die Wertung entschieden, ist der Status nie `Status.ausnahmeOffen`. -/
+theorem status_vollstaendig (y : Nat) : Grundlagen.WertungSchnittstelle.Vollstaendig (fun k : Kind => status k y) :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro k _ hk ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hk])
+    (status_exakt y)
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Gefährdung offen) ist ein Kind im Pflichtjahr weder
+    „verpflichtet“ noch ausgenommen (`Status.ausnahmeOffen`). Mit `nein` ist es verpflichtet, mit `ja` nach Z 3 ausgenommen. Gilt zugleich
+    Z 4 (Entfernung), bleibt es bei der offenen Wertung (Z 3 gegen Z 4). Feststehendes schlägt Offenes: kein Hauptwohnsitz, noch nicht
+    im Pflichtalter, schon schulpflichtig, vorzeitiger Volksschulbesuch oder medizinische Gründe (Z 1, Z 2). -/
+theorem status_offen_beispiele :
+    ({ geb := ⟨2021, 3, 15⟩ } : Kind).gefaehrdung = .offen ∧
+    status { geb := ⟨2021, 3, 15⟩ } 2026 = .ausnahmeOffen ∧
+    status { geb := ⟨2021, 9, 2⟩ } 2027 = .ausnahmeOffen ∧
+    status { geb := ⟨2021, 3, 15⟩, entfernung := true } 2026 = .ausnahmeOffen ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } 2026 = .verpflichtet ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .ja } 2026 = .ausgenommen .gefaehrdungOderStoerung ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein, entfernung := true } 2026 = .ausgenommen .entfernung ∧
+    status { geb := ⟨2021, 3, 15⟩, hauptwohnsitzNoe := false } 2026 = .keinHauptwohnsitzNoe ∧
+    status { geb := ⟨2021, 3, 15⟩ } 2025 = .nochNichtImPflichtalter ∧
+    status { geb := ⟨2021, 3, 15⟩ } 2027 = .bereitsSchulpflichtig ∧
+    status { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true } 2026 = .ausgenommen .vorzeitigeVolksschule ∧
+    status { geb := ⟨2021, 3, 15⟩, medizinisch := true } 2026 = .ausgenommen .medizinisch := by
+  decide
+
+/-- **Beispiel (`Kind.ausnahmeOffen` allein, Review AP 209c):** Die Hilfsfunktion ist nur bei offener Gefährdung und ohne feststehende
+    Ausnahme der Z 1 oder 2 wahr; eine Entfernung (Z 4) ändert daran nichts. Im `status` kommt sie erst nach `Kind.ausnahme?` zum Zug,
+    daher sind die Bedingungen zu Z 1 und Z 2 dort allein nicht zu sehen. -/
+example :
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩ } = true ∧
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, entfernung := true } = true ∧
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, gefaehrdung := .ja } = false ∧
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } = false ∧
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, vorzeitigVolksschule := true } = false ∧
+    Kind.ausnahmeOffen { geb := ⟨2021, 3, 15⟩, medizinisch := true } = false := by
   decide
 
 end AustrianLawLean.NOeKGG.Pflichtjahr

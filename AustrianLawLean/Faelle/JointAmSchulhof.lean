@@ -130,12 +130,14 @@ theorem jan_probezeit :
 
 /-- Teil 3: Die Kriminalpolizei teilt mit und berichtet; die Direktorin verständigt die
     Gesundheitsbehörde, weil die Eltern die Untersuchung verweigern. Jan als Minderjähriger: Pflicht
-    für ihn und die Eltern. -/
+    für ihn und die Eltern. **Annahme:** Der Verdacht der Direktorin beruht „auf Grund bestimmter Tatsachen“ (§ 13 Abs 1 SMG, eine
+    Wertung); das Modell nimmt sie als `ja` an (`missbrauchVerdacht := .ja`). Ohne diese Annahme (Voreinstellung `offen`) wäre das
+    Ergebnis `verdachtOffen`, nicht die Mitteilung. -/
 theorem jan_meldewege :
     Gesundheit.vorgehen { quelle := .kriminalpolizei, eigengebrauchOhneVorteil := true }
       = .mitteilungUndAbtretungsbericht ∧
     Gesundheit.vorgehen { quelle := .schule, eigengebrauchOhneVorteil := true,
-                          missbrauchVerdacht := true, verweigert := true }
+                          missbrauchVerdacht := .ja, verweigert := true }
       = .mitteilungAnGesundheitsbehoerde ∧
     Gesundheit.verpflichtet { bedarf := true, notwendigZweckmaessig := true, moeglichZumutbar := true,
                               offenbarAussichtslos := false, minderjaehrig := true }

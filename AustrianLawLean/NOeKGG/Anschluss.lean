@@ -171,7 +171,7 @@ theorem hoechststrafe_ueber_schulpflicht :
   decide
 
 /-- Beispiele: Geburtstag am 31. August, 1. und 2. September 2021 nach NÖ Gesetz und Vereinbarung,
-    Beginn der Schulpflicht dazu. -/
+    Beginn der Schulpflicht dazu. **Annahme:** Keine Gefährdung oder Störung (Z 3, eine Wertung): `gefaehrdung := .nein`. -/
 example :
     ersterPflichtjahr ⟨2021, 8, 31⟩ = 2026 ∧ vereinbarungErsterJahr ⟨2021, 8, 31⟩ = 2026 ∧
     ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧ vereinbarungErsterJahr ⟨2021, 9, 1⟩ = 2026 ∧
@@ -179,7 +179,7 @@ example :
     schulbeginnJahr ⟨2021, 8, 31⟩ = 2027 ∧ schulbeginnJahr ⟨2021, 9, 1⟩ = 2027 ∧
     vereinbarungPflicht ⟨2021, 9, 1⟩ 2026 = true ∧ vereinbarungPflicht ⟨2021, 9, 2⟩ 2026 = false ∧
     vereinbarungPflicht ⟨2021, 8, 31⟩ 2026 = true ∧
-    status { geb := ⟨2021, 9, 1⟩ } 2026 = .verpflichtet := by
+    status { geb := ⟨2021, 9, 1⟩, gefaehrdung := .nein } 2026 = .verpflichtet := by
   decide
 
 end AustrianLawLean.NOeKGG.Anschluss

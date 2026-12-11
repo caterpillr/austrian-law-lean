@@ -17,9 +17,10 @@ open NOeKGG.Pflichtjahr in
     Niederösterreich. Müssen wir sie im Kindergartenjahr 2026/27 in den Kindergarten schicken?
     **Antwort:** Ja, sie hat bis zum 1. September 2026 den fünften Geburtstag und ist 2026 noch nicht
     schulpflichtig (die Schulpflicht beginnt am 1. September 2027), das Kindergartenjahr ist also ihr
-    verpflichtendes Jahr nach § 19a NÖ KG 2006 (außer bei einer der vier Ausnahmen). -/
+    verpflichtendes Jahr nach § 19a NÖ KG 2006 (außer bei einer der vier Ausnahmen). **Annahme:** Keine Gefährdung anderer Kinder
+    und keine unzumutbare Störung (Ausnahme Z 3, eine Wertung): `gefaehrdung := .nein`; offen ließe sie den Status offen. -/
 theorem tochter_marz_2021 :
-    status { geb := ⟨2021, 3, 15⟩ } 2026 = .verpflichtet ∧
+    status { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein } 2026 = .verpflichtet ∧
     schulbeginnJahr ⟨2021, 3, 15⟩ = 2027 := by
   decide
 
@@ -27,10 +28,11 @@ open NOeKGG.Pflichtjahr in
 /-- **Frage:** Unser Sohn ist am 2. September 2021 geboren, wir wohnen in Niederösterreich. Ist er
     schon im Kindergartenjahr 2026/27 zum Kindergartenbesuch verpflichtet?
     **Antwort:** Nein, den fünften Geburtstag hat er erst am 2. September 2026, also nach dem
-    1. September; verpflichtet ist er erst im Kindergartenjahr 2027/28, dem Jahr vor Schulbeginn. -/
+    1. September; verpflichtet ist er erst im Kindergartenjahr 2027/28, dem Jahr vor Schulbeginn. **Annahme:** Keine Gefährdung
+    und keine unzumutbare Störung (Ausnahme Z 3, eine Wertung): `gefaehrdung := .nein`. -/
 theorem sohn_2_september :
-    status { geb := ⟨2021, 9, 2⟩ } 2026 = .nochNichtImPflichtalter ∧
-    status { geb := ⟨2021, 9, 2⟩ } 2027 = .verpflichtet := by
+    status { geb := ⟨2021, 9, 2⟩, gefaehrdung := .nein } 2026 = .nochNichtImPflichtalter ∧
+    status { geb := ⟨2021, 9, 2⟩, gefaehrdung := .nein } 2027 = .verpflichtet := by
   decide
 
 open NOeKGG.Anschluss in

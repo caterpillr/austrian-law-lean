@@ -68,14 +68,16 @@ namespace AustrianLawLean.Faelle.Kindergartenpflicht
 
 open AustrianLawLean.Grundlagen NOeKGG NOeKGG.Pflichtjahr NOeKGG.Besuch NOeKGG.Strafe NOeKGG.Anschluss
 
-/-- Lena: geboren am 15. März 2021. -/
-def lena : Kind := { geb := ⟨2021, 3, 15⟩ }
+/-- Lena: geboren am 15. März 2021. **Annahme** (für alle drei Kinder): Keine Gefährdung anderer Kinder und keine unzumutbare
+    Störung des Kindergartenbetriebes (Ausnahme Z 3, eine Wertung): `gefaehrdung := .nein`; die Voreinstellung `offen` ließe den
+    Status der verpflichtenden Jahre offen. -/
+def lena : Kind := { geb := ⟨2021, 3, 15⟩, gefaehrdung := .nein }
 
-/-- Ben: geboren am 1. September 2021. -/
-def ben : Kind := { geb := ⟨2021, 9, 1⟩ }
+/-- Ben: geboren am 1. September 2021 (Annahme wie bei Lena). -/
+def ben : Kind := { geb := ⟨2021, 9, 1⟩, gefaehrdung := .nein }
 
-/-- Zoe: geboren am 2. September 2021. -/
-def zoe : Kind := { geb := ⟨2021, 9, 2⟩ }
+/-- Zoe: geboren am 2. September 2021 (Annahme wie bei Lena). -/
+def zoe : Kind := { geb := ⟨2021, 9, 2⟩, gefaehrdung := .nein }
 
 /-- Teil 1: Lena ist 2026 verpflichtet und 2027 schulpflichtig; Zoe erst 2027 verpflichtet und 2028
     schulpflichtig; Ben 2026 verpflichtet und 2027 schon schulpflichtig (Beginn der Schulpflicht am sechsten

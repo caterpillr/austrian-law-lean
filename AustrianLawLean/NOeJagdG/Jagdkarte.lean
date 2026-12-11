@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # NÖ Jagdgesetz 1974: Jagdkarte und Jagdgastkarte (§§ 58, 59, 61, 62)
@@ -102,6 +103,17 @@ Norm heißt im RIS „JagdG NÖ 1974“, mit dem Titel „NÖ Jagdgesetz 1974“
 * **Gastkarte, drei oder 14 Tage (`gastkarte_nach_vierzehn_tagen_ungueltig`):** Auch die längste Karte gilt nur 14 Tage ab
   Ausfolgung; Gäste mit Jagdkarte irgendeines Bundeslandes können sie bekommen (§ 59 Abs 1).
 
+* **„Erforderlich erscheint“ (Z 11) ist eine Wertung (AP 209c, `grundW_wie_bisher`, `grundW_monoton_exakt`,
+  `jagdkarte_offen_beispiele`):** Dass jemand rechtskräftig verurteilt wurde, ist eine Tatsache (`rechtskraeftigVerurteilt`); ob die
+  Verweigerung „wegen der Art der strafbaren Handlung und der Persönlichkeit des Verurteilten erforderlich erscheint“, ist eine
+  Wertung (`verurteilungErforderlich`). Früher stand beides in einem einzigen `Bool := false` (stillschweigend „nicht erforderlich“);
+  jetzt sind Tat- und Rechtsfrage getrennt, die Wertung steht auf `offen`. Der Grund Z 11 ist die Kleene-Verbindung beider
+  (`z11W`): ohne Verurteilung `nein`, auch bei offener Erforderlichkeit. Ob **ein** Verweigerungsgrund vorliegt, ist `grundW`: `ja`,
+  sobald ein anderer Grund feststeht (feststehend schlägt offen, `grundW_feststehend_schlaegt_offen`); bei offener Z 11 und sonst
+  keinem Grund `offen`, nie „ausstellbar“ (`ausstellbarW`, `entziehenW`). Der Rechtssatz VwGH Ra 2020/03/0167 (oben) sagt, die Z 11
+  setze „ausschließlich an der rechtskräftigen Verurteilung“ an, und grenzt sie damit von der Bindung an das Waffenverbot (Z 2) ab; zur
+  Klausel „sofern und solange dies … erforderlich erscheint“ äußert er sich nicht, sie bleibt Teil des Wortlauts.
+
 **Annahmen:** Alle Tatsachen der Z 5 bis 9, 11 bis 14 (Gebrechen, Sucht, Verhalten, Verurteilung, Bestrafung usw.) sind
 Parameter des Sachverhalts; „solange keine Heilung nachgewiesen ist“ steckt im Parameter (wahr = Zustand liegt vor und
 Heilung ist nicht nachgewiesen). Die Lebensjahre folgen § 903 ABGB (`Lebensalter`, Analogie; keine Rechtsprechung dazu
@@ -122,6 +134,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.NOeJagdG.Jagdkarte
 
 open Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 61 Abs 1 Z 3: Mindestalter für die Jagdkarte (vollendetes 16. Lebensjahr). -/
 def mindestalter : Nat := 16
@@ -130,7 +143,8 @@ def mindestalter : Nat := 16
 def zustimmungBis : Nat := 18
 
 /-- Angaben zur Bewerberin oder zum Bewerber. Wahr bedeutet jeweils: Der Umstand liegt vor. Die Voreinstellung
-    ist der unauffällige Bewerber mit bezahlter Abgabe und nachgewiesener Eignung. -/
+    ist der unauffällige Bewerber mit bezahlter Abgabe und nachgewiesener Eignung, ohne Verurteilung; die Erforderlichkeit der
+    Verweigerung nach Z 11 ist eine Wertung und steht auf `offen`. -/
 structure Bewerber where
   /-- Geburtsdatum. -/
   geb : Datum
@@ -159,8 +173,11 @@ structure Bewerber where
   ueberlassung : Bool := false
   /-- Z 10: Die Jagdkarte wurde in Niederösterreich oder einem anderen Bundesland entzogen, Entziehungsdauer läuft. -/
   entzogen : Bool := false
-  /-- Z 11: rechtskräftig verurteilt, und das erscheint wegen Art der Tat und Persönlichkeit erforderlich. -/
-  verurteilungErforderlich : Bool := false
+  /-- Z 11: wegen einer gerichtlich strafbaren Handlung rechtskräftig verurteilt (Tatsache). -/
+  rechtskraeftigVerurteilt : Bool := false
+  /-- Z 11: Die Verweigerung erscheint wegen der Art der strafbaren Handlung und der Persönlichkeit des Verurteilten erforderlich.
+      Eine Wertung, kein Faktum; Voreinstellung offen (ohne Verurteilung ohne Wirkung). -/
+  verurteilungErforderlich : Wertung := .offen
   /-- Z 12: Weidgerechtigkeit verletzt oder Tat verabscheuungswürdig, oder wiederholte Bestrafung, wenn die
       Schwere der Delikte es erfordert (Ergebnis der Würdigung, innerhalb von fünf Jahren seit Rechtskraft). -/
   weidgerechtigkeitVerletzt : Bool := false
@@ -175,9 +192,10 @@ inductive Grund where
   | z1 | z2 | z2a | z3 | z4 | z5 | z6 | z7 | z8 | z9 | z10 | z11 | z12 | z13 | z14
   deriving DecidableEq, Repr
 
-/-- § 61 Abs 1: Die Gründe, die bei `b` am `stichtag` vorliegen. Z 3: das 16. Lebensjahr ist nicht vollendet; Z 4: es ist
-    vollendet, das 18. nicht, und weder Zustimmung des gesetzlichen Vertreters noch Ausnahmebewilligung liegen vor. -/
-def gruende (b : Bewerber) (stichtag : Datum) : List Grund :=
+/-- § 61 Abs 1: Die Gründe aus Tatsachen, die bei `b` am `stichtag` vorliegen, **ohne Z 11** (die Erforderlichkeit der Verweigerung
+    ist eine Wertung, siehe `z11W`). Z 3: das 16. Lebensjahr ist nicht vollendet; Z 4: es ist vollendet, das 18. nicht, und weder
+    Zustimmung des gesetzlichen Vertreters noch Ausnahmebewilligung liegen vor. -/
+def gruendeOhneZ11 (b : Bewerber) (stichtag : Datum) : List Grund :=
   (if !b.abgabeEntrichtet || !b.eignung then [Grund.z1] else []) ++
   (if b.waffenverbot then [Grund.z2] else []) ++
   (if b.zivildienstWaffenverbot then [Grund.z2a] else []) ++
@@ -190,18 +208,30 @@ def gruende (b : Bewerber) (stichtag : Datum) : List Grund :=
   (if b.waffenverhalten then [Grund.z8] else []) ++
   (if b.ueberlassung then [Grund.z9] else []) ++
   (if b.entzogen then [Grund.z10] else []) ++
-  (if b.verurteilungErforderlich then [Grund.z11] else []) ++
   (if b.weidgerechtigkeitVerletzt then [Grund.z12] else []) ++
   (if b.keineGewaehr then [Grund.z13] else []) ++
   (if b.disziplinarAusschluss then [Grund.z14] else [])
 
+/-- § 61 Abs 1 Z 11: rechtskräftig verurteilt (Tatsache) und die Verweigerung erscheint erforderlich (Wertung), Kleene-`und`. Ohne
+    Verurteilung `nein`, auch bei offener Erforderlichkeit. -/
+def z11W (b : Bewerber) : Wertung :=
+  Wertung.und (Wertung.ofBool b.rechtskraeftigVerurteilt) b.verurteilungErforderlich
+
+/-- § 61 Abs 1: Liegt ein Verweigerungsgrund vor? Ein Grund aus Tatsachen (Z 1 bis 10, 12 bis 14) oder Z 11 (Wertung), Kleene-`oder`:
+    `ja`, wenn ein Grund feststeht, `nein`, wenn keiner vorliegt, `offen`, wenn nur die Erforderlichkeit der Z 11 offen ist. Steht ein
+    anderer Grund fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
+def grundW (b : Bewerber) (stichtag : Datum) : Wertung :=
+  Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b stichtag).isEmpty) (z11W b)
+
 /-- § 58 Abs 3 mit § 61 Abs 1: Die Jagdkarte darf ausgestellt werden, wenn kein Verweigerungsgrund vorliegt
-    (die Voraussetzungen des § 58 Abs 3 Z 1 und 2 sind Grund Z 1). -/
-def ausstellbar (b : Bewerber) (stichtag : Datum) : Bool := (gruende b stichtag).isEmpty
+    (die Voraussetzungen des § 58 Abs 3 Z 1 und 2 sind Grund Z 1). `ja` ausstellbar, `nein` nicht, `offen` hängt an der
+    Erforderlichkeit der Z 11 (nie „ausstellbar“). -/
+def ausstellbarW (b : Bewerber) (stichtag : Datum) : Wertung := Wertung.nicht (grundW b stichtag)
 
 /-- § 62: Die Behörde hat die Jagdkarte einer Inhaberin oder eines Inhabers zu entziehen (für ungültig zu erklären und
-    einzuziehen), wenn Gründe vorliegen, derentwegen die Ausstellung zu verweigern ist. -/
-def entziehen (b : Bewerber) (stichtag : Datum) : Bool := !ausstellbar b stichtag
+    einzuziehen), wenn Gründe vorliegen, derentwegen die Ausstellung zu verweigern ist. `ja` zu entziehen, `nein` nicht, `offen`
+    hängt an der Erforderlichkeit der Z 11 (nie „keine Entziehung“). -/
+def entziehenW (b : Bewerber) (stichtag : Datum) : Wertung := grundW b stichtag
 
 /-- § 61 Abs 2 Satz 1: Mindestdauer der Verweigerung oder Entziehung in Jahren. `some 1` für Z 8, 9, 12 und 13; `some 0` für die
     in Abs 2 ausgenommenen Fälle (Z 2, 2a, 3, 4, 5, 6, 7, 10, 11, 14); `none` für Z 1: Abs 2 nimmt sie nicht aus, die
@@ -281,36 +311,45 @@ def beispiel : Bewerber := { geb := ⟨2000, 1, 1⟩ }
 /-- Stichtag der Beispiele. -/
 def stichtag : Datum := ⟨2026, 12, 5⟩
 
-/-- Beispiele: Der unauffällige Bewerber bekommt die Karte; fehlende Abgabe, Waffenverbot oder Alter 15 verhindern sie. -/
+/-- Hilfssatz: Eine nichtleere Liste ist nicht leer. -/
+theorem isEmpty_false_of_mem {l : List Grund} {g : Grund} (h : g ∈ l) : l.isEmpty = false := by
+  cases l with
+  | nil => simp at h
+  | cons _ _ => rfl
+
+/-- Beispiele: Der unauffällige Bewerber (ohne Verurteilung) bekommt die Karte; fehlende Abgabe, Waffenverbot oder Alter 15
+    verhindern sie. -/
 example :
-    ausstellbar beispiel stichtag = true ∧
-    ausstellbar { beispiel with abgabeEntrichtet := false } stichtag = false ∧
-    ausstellbar { beispiel with waffenverbot := true } stichtag = false ∧
-    ausstellbar { beispiel with geb := ⟨2011, 6, 1⟩ } stichtag = false ∧
-    gruende { beispiel with geb := ⟨2011, 6, 1⟩ } stichtag = [.z3] ∧
-    gruende { beispiel with geb := ⟨2010, 6, 1⟩ } stichtag = [.z4] ∧
-    entziehen { beispiel with entzogen := true } stichtag = true := by
+    ausstellbarW beispiel stichtag = .ja ∧
+    ausstellbarW { beispiel with abgabeEntrichtet := false } stichtag = .nein ∧
+    ausstellbarW { beispiel with waffenverbot := true } stichtag = .nein ∧
+    ausstellbarW { beispiel with geb := ⟨2011, 6, 1⟩ } stichtag = .nein ∧
+    gruendeOhneZ11 { beispiel with geb := ⟨2011, 6, 1⟩ } stichtag = [.z3] ∧
+    gruendeOhneZ11 { beispiel with geb := ⟨2010, 6, 1⟩ } stichtag = [.z4] ∧
+    entziehenW { beispiel with entzogen := true } stichtag = .ja := by
   decide
 
 /-- Befund (§ 61 Abs 1 Z 3): Wer am Stichtag das 16. Lebensjahr nicht vollendet hat, bekommt nie eine Jagdkarte,
     gleich wie die übrigen Angaben lauten. -/
 theorem unter_sechzehn_nie (b : Bewerber) (st : Datum)
-    (h : Datum.vollendetAmAnfang b.geb st 16 = false) : ausstellbar b st = false := by
-  simp [ausstellbar, gruende, h, mindestalter]
+    (h : Datum.vollendetAmAnfang b.geb st 16 = false) : ausstellbarW b st = .nein := by
+  have hm : Grund.z3 ∈ gruendeOhneZ11 b st := by simp [gruendeOhneZ11, h, mindestalter]
+  simp [ausstellbarW, grundW, isEmpty_false_of_mem hm, Wertung.oder, Wertung.ofBool, Wertung.nicht]
 
 /-- Befund (§ 61 Abs 1 Z 4): Wer das 16., aber nicht das 18. Lebensjahr vollendet hat und sonst keinen Verweigerungsgrund
     bietet, bekommt die Jagdkarte genau dann, wenn der gesetzliche Vertreter zustimmt oder eine waffenrechtliche
     Ausnahmebewilligung vorliegt. Geboren am 1. 6. 2010, Stichtag 5. 12. 2026: 16 Jahre. -/
 theorem jugendliche_zustimmung (z a : Bool) :
-    ausstellbar { geb := ⟨2010, 6, 1⟩, zustimmungVertreter := z, ausnahmebewilligung := a } stichtag
-      = (z || a) := by
+    ausstellbarW { geb := ⟨2010, 6, 1⟩, zustimmungVertreter := z, ausnahmebewilligung := a } stichtag
+      = Wertung.ofBool (z || a) := by
   cases z <;> cases a <;> decide
 
 /-- Befund (§ 61 Abs 1 Z 2 und § 62; VwGH Ra 2016/03/0022): Besteht ein Waffenverbot, ist die Jagdkarte nie auszustellen und
     zu entziehen, gleich wie die übrigen Tatsachen liegen (keine zusätzliche Verlässlichkeitsprüfung). -/
 theorem waffenverbot_entzieht_immer (b : Bewerber) (st : Datum) (h : b.waffenverbot = true) :
-    ausstellbar b st = false ∧ entziehen b st = true := by
-  simp [entziehen, ausstellbar, gruende, h]
+    ausstellbarW b st = .nein ∧ entziehenW b st = .ja := by
+  have hm : Grund.z2 ∈ gruendeOhneZ11 b st := by simp [gruendeOhneZ11, h]
+  simp [entziehenW, ausstellbarW, grundW, isEmpty_false_of_mem hm, Wertung.oder, Wertung.ofBool, Wertung.nicht]
 
 /-- Befund (§ 61 Abs 2, Z 12, Z 13): Wo eine Mindestdauer und eine Höchstdauer genannt sind, liegt die Mindestdauer nicht über
     der Höchstdauer. -/
@@ -339,5 +378,111 @@ example :
 theorem gastkarte_nach_vierzehn_tagen_ungueltig (d : Dauer) (tage : Nat) (h : 14 ≤ tage) :
     gastkarteGueltig d tage = false := by
   cases d <;> exact decide_eq_false (by simp only [Dauer.tage]; omega)
+
+/-! ## Offene Wertung: Erforderlichkeit der Verweigerung (§ 61 Abs 1 Z 11) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `grundW` wie die frühere Bool-Fassung
+    (`verurteilungErforderlich : Bool`, Verurteilung und Erforderlichkeit in einem Feld, `ja` als `true`): Ein Grund aus
+    Tatsachen oder Z 11 (verurteilt und erforderlich) verweigert die Karte. -/
+theorem grundW_wie_bisher (b : Bewerber) (st : Datum) (h : b.verurteilungErforderlich ≠ .offen) :
+    grundW b st = Wertung.ofBool
+      (!(gruendeOhneZ11 b st).isEmpty || (b.rechtskraeftigVerurteilt && decide (b.verurteilungErforderlich = .ja))) := by
+  unfold grundW z11W
+  cases hw : b.verurteilungErforderlich <;> rw [hw] at h <;> try exact absurd rfl h
+  all_goals
+    cases (!(gruendeOhneZ11 b st).isEmpty) <;> cases b.rechtskraeftigVerurteilt <;>
+      simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen, § 61 Abs 1):** Steht ein Grund aus Tatsachen fest, liegt ein Verweigerungsgrund vor, auch bei
+    offener Erforderlichkeit (`ja`). Ohne rechtskräftige Verurteilung spielt Z 11 keine Rolle: Dann entscheiden allein die
+    Tatsachen. -/
+theorem grundW_feststehend_schlaegt_offen (b : Bewerber) (st : Datum) :
+    (gruendeOhneZ11 b st ≠ [] → grundW b st = .ja) ∧
+    (b.rechtskraeftigVerurteilt = false → grundW b st = Wertung.ofBool !(gruendeOhneZ11 b st).isEmpty) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have : (!(gruendeOhneZ11 b st).isEmpty) = true := by
+      cases hl : gruendeOhneZ11 b st with
+      | nil => exact absurd hl h
+      | cons _ _ => rfl
+    simp [grundW, this, Wertung.oder, Wertung.ofBool]
+  · simp [grundW, z11W, h, Wertung.und, Wertung.ofBool, Wertung.oder]
+    cases (!(gruendeOhneZ11 b st).isEmpty) <;> rfl
+
+/-- **Satz:** Die Entziehung (§ 62) ist die Verneinung der Ausstellbarkeit: `entziehenW` und `ausstellbarW` sind einander
+    entgegengesetzt, bei `offen` beide offen. -/
+theorem entziehenW_eq_nicht_ausstellbarW (b : Bewerber) (st : Datum) :
+    entziehenW b st = Wertung.nicht (ausstellbarW b st) := by
+  unfold entziehenW ausstellbarW
+  rw [Wertung.nicht_nicht]
+
+/-- Die Angaben als Eingabe: `b'` verfeinert `b`, wenn es sich nur in der Wertung `verurteilungErforderlich` unterscheidet und diese
+    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Bewerber :=
+  ⟨fun b b' => ∃ w, b' = { b with verurteilungErforderlich := w } ∧ Wertung.Verfeinert b.verurteilungErforderlich w,
+   fun b => b.verurteilungErforderlich ≠ .offen⟩
+
+/-- Hilfssatz: Der Grund `grundW` (und damit `entziehenW`) ist monoton und exakt (aus den Kombinatoren: `Exakt.ofBool_oder`,
+    `Exakt.ofBool_und`, `exakt_wertung`, `Exakt.zerlegt`). -/
+private theorem grundW_monoton_exakt_aux (st : Datum) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun b : Bewerber => grundW b st) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => grundW b st) := by
+  have hfix : ∀ b b' : Bewerber, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert b b' →
+      (fun c => Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b' st).isEmpty)
+        (Wertung.und (Wertung.ofBool b'.rechtskraeftigVerurteilt) c)) =
+      (fun c => Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b st).isEmpty)
+        (Wertung.und (Wertung.ofBool b.rechtskraeftigVerurteilt) c)) := by
+    rintro b _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (b : Bewerber) (c : Wertung) => Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b st).isEmpty)
+        (Wertung.und (Wertung.ofBool b.rechtskraeftigVerurteilt) c))
+      (r := fun (b : Bewerber) => b.verurteilungErforderlich)
+      (fun b c c' h => Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h)) hfix
+      (by rintro b _ ⟨w, rfl, hw⟩; exact hw),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (b : Bewerber) (c : Wertung) => Wertung.oder (Wertung.ofBool !(gruendeOhneZ11 b st).isEmpty)
+        (Wertung.und (Wertung.ofBool b.rechtskraeftigVerurteilt) c))
+      (r := fun (b : Bewerber) => b.verurteilungErforderlich)
+      (fun b => Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung))
+      hfix (fun b c h => ⟨{ b with verurteilungErforderlich := c }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `grundW`, `entziehenW` und `ausstellbarW`, Schnittstelle):** Entscheidet man die
+    Erforderlichkeit der Z 11, verfeinert sich das Ergebnis (`ja` und `nein` bleiben); ist es offen, gibt es zwei Verfeinerungen mit
+    `ja` und `nein` (`Grundlagen.WertungSchnittstelle.offen_gdw`); bei entschiedener Wertung ist es nie offen. Der Beweis zerlegt die
+    Funktion in die Tatsachen (`Exakt.ofBool_oder`, `Exakt.ofBool_und`) und die Wertung (`exakt_wertung`, `Exakt.zerlegt`); die
+    Verneinung (`Exakt.nicht`) gibt `ausstellbarW`. -/
+theorem grundW_monoton_exakt (st : Datum) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun b : Bewerber => grundW b st) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => grundW b st) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun b : Bewerber => grundW b st) ∧
+    Grundlagen.WertungSchnittstelle.Monoton (fun b : Bewerber => ausstellbarW b st) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => ausstellbarW b st) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun b : Bewerber => ausstellbarW b st) := by
+  obtain ⟨hm, he⟩ := grundW_monoton_exakt_aux st
+  have hα : ∀ a a' : Bewerber, Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden a →
+      Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a a' → a' = a := by
+    rintro b _ hb ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hb]
+  have hne : Grundlagen.WertungSchnittstelle.Exakt (fun b : Bewerber => ausstellbarW b st) :=
+    Grundlagen.WertungSchnittstelle.Exakt.nicht he
+  exact ⟨hm, he, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig hα he,
+    fun b b' h => Wertung.nicht_mono (hm b b' h), hne, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig hα hne⟩
+
+/-- **Beispiel (offene Wertung, AP 209c):** Wer rechtskräftig verurteilt ist und dessen Erforderlichkeit (Voreinstellung) offen
+    ist, bekommt die Karte weder sicher noch sicher nicht (`offen`), die Karte wird weder sicher entzogen noch sicher behalten.
+    Mit `ja` ist sie zu verweigern, mit `nein` nicht. Ohne Verurteilung spielt die Wertung keine Rolle (`ja`, auch bei offener
+    Erforderlichkeit); ein anderer feststehender Grund (Waffenverbot) schlägt die offene Wertung (`nein`). -/
+theorem jagdkarte_offen_beispiele :
+    ({ geb := ⟨2000, 1, 1⟩ } : Bewerber).verurteilungErforderlich = .offen ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩ } stichtag = .ja ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
+    entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .offen ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = .nein ∧
+    entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .ja } stichtag = .ja ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = .ja ∧
+    entziehenW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, verurteilungErforderlich := .nein } stichtag = .nein ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, verurteilungErforderlich := .ja } stichtag = .ja ∧
+    ausstellbarW { geb := ⟨2000, 1, 1⟩, rechtskraeftigVerurteilt := true, waffenverbot := true } stichtag = .nein ∧
+    ausstellbarW { geb := ⟨2011, 6, 1⟩, rechtskraeftigVerurteilt := true } stichtag = .nein := by
+  decide
 
 end AustrianLawLean.NOeJagdG.Jagdkarte

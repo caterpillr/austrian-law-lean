@@ -1,4 +1,5 @@
 import AustrianLawLean.SMG.Suchtgift
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Gesundheitsbezogene Maßnahmen bei Suchtgiftmissbrauch (§§ 11, 12, 13 SMG)
@@ -72,8 +73,17 @@ wurde keine eigene Abfrage gemacht und keine Rechtsprechung zitiert.
   entfällt, wenn die Maßnahme nicht notwendig, nicht zweckmäßig, nicht möglich oder zumutbar oder
   offenbar aussichtslos ist.
 
-**Annahmen:** Alle Wertungen (Bedarf, Notwendigkeit, Zumutbarkeit, bestimmte Tatsachen für den
-Verdacht) sind Parameter; das Modell nimmt keine Begutachtung vor.
+* **„Auf Grund bestimmter Tatsachen anzunehmen“ ist eine Wertung (AP 209c, `vorgehen_wie_bisher`,
+  `vorgehen_monoton_exakt`, `vorgehen_offen_beispiele`):** Ob für den Schulleiter auf Grund bestimmter Tatsachen anzunehmen ist,
+  dass ein Schüler Suchtgift missbraucht (§ 13 Abs 1), ist eine Beurteilung des Gewichts der Tatsachen, kein Faktum. Sie steht im
+  Modell auf `offen`, bis jemand sie entscheidet (früher `Bool := false`, also stillschweigend „kein Verdacht“, und damit
+  `nichtGeregelt`). Bei offener Wertung ist das Ergebnis `Vorgehen.verdachtOffen`, nie `nichtGeregelt`: mit `ja` greift die
+  Untersuchung oder die Verständigung, mit `nein` ordnet § 13 Abs 1 nichts an. Die Quellen `behoerde` und `kriminalpolizei`
+  lesen die Wertung nicht (Abs 2a und 2b hängen am Anfangsverdacht auf Eigengebrauch, einer Tatsache des Anlasses).
+
+**Annahmen:** Alle übrigen Wertungen (Bedarf, Notwendigkeit, Zumutbarkeit) sind Tatsachen-Parameter; das Modell nimmt keine
+Begutachtung vor. Wer die Wertung „bestimmte Tatsachen für den Verdacht“ entscheidet (`ja` oder `nein`), nennt die Annahme dort, wo
+er das Ergebnis liest (so `Faelle.JointAmSchulhof.jan_meldewege`).
 
 ## Nicht modelliert
 
@@ -88,6 +98,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.SMG.Gesundheit
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Gesundheitsbezogene Maßnahmen nach § 11 Abs 2 Z 1 bis 5 SMG. -/
 inductive Massnahme where
@@ -161,8 +173,9 @@ structure Anlass where
   /-- Anfangsverdacht auf eine Straftat nach § 27 Abs 1 oder 2, ausschließlich für den
       persönlichen Gebrauch, ohne Vorteil (§ 13 Abs 2a). -/
   eigengebrauchOhneVorteil : Bool
-  /-- Schule: Verdacht auf Suchtgiftmissbrauch auf Grund bestimmter Tatsachen (§ 13 Abs 1). -/
-  missbrauchVerdacht : Bool := false
+  /-- Schule: Verdacht auf Suchtgiftmissbrauch auf Grund bestimmter Tatsachen (§ 13 Abs 1). Eine Wertung (ob auf Grund bestimmter
+      Tatsachen anzunehmen ist), kein Faktum; Voreinstellung offen. -/
+  missbrauchVerdacht : Wertung := .offen
   /-- Schule: notwendige Maßnahme ist nicht sichergestellt (§ 13 Abs 1 Satz 3). -/
   massnahmeNichtSichergestellt : Bool := false
   /-- Schule: Untersuchung oder Konsultierung wird verweigert (§ 13 Abs 1 Satz 3). -/
@@ -181,15 +194,23 @@ inductive Vorgehen where
   /-- § 13 SMG ordnet für diesen Anlass nichts an; das Modell sagt nichts (insbesondere nicht, dass
       eine Strafanzeige zu unterbleiben hätte). -/
   | nichtGeregelt
+  /-- Schule: Ob auf Grund bestimmter Tatsachen anzunehmen ist, dass der Schüler Suchtgift missbraucht (§ 13 Abs 1), ist nicht
+      entschieden (Wertung): Mit `ja` greift die Untersuchung oder die Verständigung, mit `nein` ordnet § 13 Abs 1 nichts an
+      (`nichtGeregelt`). Weder „kein Verdacht“ noch „Untersuchung“. -/
+  | verdachtOffen
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1, 2a und 2b SMG. -/
+/-- § 13 Abs 1, 2a und 2b SMG. Schule: Bei verneintem Verdacht ordnet § 13 nichts an, bei offenem ist das Ergebnis `verdachtOffen`
+    (nie `nichtGeregelt`), bei bejahtem entscheiden Sicherstellung und Verweigerung. -/
 def vorgehen (a : Anlass) : Vorgehen :=
   match a.quelle with
   | .schule =>
-      if !a.missbrauchVerdacht then .nichtGeregelt
-      else if a.massnahmeNichtSichergestellt || a.verweigert then .mitteilungAnGesundheitsbehoerde
-      else .schulaerztlicheUntersuchung
+      match a.missbrauchVerdacht with
+      | .nein => .nichtGeregelt
+      | .offen => .verdachtOffen
+      | .ja =>
+          if a.massnahmeNichtSichergestellt || a.verweigert then .mitteilungAnGesundheitsbehoerde
+          else .schulaerztlicheUntersuchung
   | .behoerde => if a.eigengebrauchOhneVorteil then .mitteilungAnGesundheitsbehoerde else .nichtGeregelt
   | .kriminalpolizei =>
       if a.eigengebrauchOhneVorteil then .mitteilungUndAbtretungsbericht else .nichtGeregelt
@@ -211,7 +232,7 @@ theorem kriminalpolizei_meldet_und_berichtet :
 /-- Der Schulleiter verständigt die Gesundheitsbehörde nur, wenn die Maßnahme nicht sichergestellt
     ist oder die Untersuchung verweigert wird. -/
 theorem schule_meldet_nur_bei_luecke (a : Anlass) (hq : a.quelle = .schule)
-    (hv : a.missbrauchVerdacht = true)
+    (hv : a.missbrauchVerdacht = .ja)
     (h : vorgehen a = .mitteilungAnGesundheitsbehoerde) :
     a.massnahmeNichtSichergestellt = true ∨ a.verweigert = true := by
   unfold vorgehen at h
@@ -236,11 +257,12 @@ theorem pflicht_braucht_alle_bedingungen (l : Lage) (h : pflicht l = true) :
 
 /-- Alle Ausgänge von `vorgehen`, `verpflichtet`. -/
 theorem beispiele :
-    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := true }
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .ja }
       = .schulaerztlicheUntersuchung ∧
-    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := true,
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .ja,
                verweigert := true } = .mitteilungAnGesundheitsbehoerde ∧
-    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false } = .nichtGeregelt ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .nein } = .nichtGeregelt ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false } = .verdachtOffen ∧
     vorgehen { quelle := .behoerde, eigengebrauchOhneVorteil := false } = .nichtGeregelt ∧
     verpflichtet { bedarf := true, notwendigZweckmaessig := true, moeglichZumutbar := true,
                    offenbarAussichtslos := false, minderjaehrig := true } = .personUndEltern ∧
@@ -249,6 +271,117 @@ theorem beispiele :
     verpflichtet { bedarf := true, notwendigZweckmaessig := true, moeglichZumutbar := true,
                    offenbarAussichtslos := true, minderjaehrig := false } = .niemand ∧
     Massnahme.psychosozial.ziffer = 5 := by
+  decide
+
+/-! ## Offene Wertung: Verdacht auf Grund bestimmter Tatsachen (§ 13 Abs 1) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `vorgehen` wie die frühere Bool-Fassung
+    (`missbrauchVerdacht : Bool`, `ja` als `true`). -/
+theorem vorgehen_wie_bisher (a : Anlass) (h : a.missbrauchVerdacht ≠ .offen) :
+    vorgehen a =
+      match a.quelle with
+      | .schule =>
+          if !decide (a.missbrauchVerdacht = .ja) then .nichtGeregelt
+          else if a.massnahmeNichtSichergestellt || a.verweigert then .mitteilungAnGesundheitsbehoerde
+          else .schulaerztlicheUntersuchung
+      | .behoerde => if a.eigengebrauchOhneVorteil then .mitteilungAnGesundheitsbehoerde else .nichtGeregelt
+      | .kriminalpolizei =>
+          if a.eigengebrauchOhneVorteil then .mitteilungUndAbtretungsbericht else .nichtGeregelt := by
+  unfold vorgehen
+  cases hq : a.quelle <;> simp only
+  cases hw : a.missbrauchVerdacht <;> rw [hw] at h <;> try exact absurd rfl h
+  all_goals simp
+
+/-- **Satz (feststehend schlägt offen):** Die Quellen `behoerde` und `kriminalpolizei` lesen den Verdacht nicht: Ihr Vorgehen
+    steht bei jeder Wertung fest, auch bei offener. -/
+theorem vorgehen_andere_quellen_feststehend (a : Anlass) (w : Wertung) (h : a.quelle ≠ .schule) :
+    vorgehen { a with missbrauchVerdacht := w } = vorgehen a := by
+  unfold vorgehen
+  cases hq : a.quelle <;> simp_all
+
+/-- Der Anlass als Eingabe: `a'` verfeinert `a`, wenn es sich nur in der Wertung `missbrauchVerdacht` unterscheidet und diese
+    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Anlass :=
+  ⟨fun a a' => ∃ w, a' = { a with missbrauchVerdacht := w } ∧ Wertung.Verfeinert a.missbrauchVerdacht w,
+   fun a => a.missbrauchVerdacht ≠ .offen⟩
+
+/-- Das Vorgehen als flacher Ergebnistyp mit dem Offen-Ausgang `Vorgehen.verdachtOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Vorgehen :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Vorgehen.verdachtOffen
+
+/-- Die Wertung, an der `vorgehen` hängt: der Verdacht bei der Schule (Kleene-`und` mit der Tatsache „Quelle ist die Schule“), bei
+    anderen Quellen `nein`. -/
+def verdachtW (a : Anlass) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (a.quelle = .schule))) a.missbrauchVerdacht
+
+/-- Hilfssatz: Die Wertung `verdachtW` ist monoton und exakt (aus den Kombinatoren: `Exakt.ofBool_und`, `exakt_wertung`,
+    `Exakt.zerlegt`). -/
+private theorem verdacht_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton verdachtW ∧ Grundlagen.WertungSchnittstelle.Exakt verdachtW := by
+  have hfix : ∀ a a' : Anlass, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a a' →
+      (fun c => Wertung.und (Wertung.ofBool (decide (a'.quelle = .schule))) c) =
+      (fun c => Wertung.und (Wertung.ofBool (decide (a.quelle = .schule))) c) := by
+    rintro a _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (a : Anlass) (c : Wertung) => Wertung.und (Wertung.ofBool (decide (a.quelle = .schule))) c)
+      (r := fun (a : Anlass) => a.missbrauchVerdacht)
+      (fun a c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) h) hfix
+      (by rintro a _ ⟨w, rfl, hw⟩; exact hw),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (a : Anlass) (c : Wertung) => Wertung.und (Wertung.ofBool (decide (a.quelle = .schule))) c)
+      (r := fun (a : Anlass) => a.missbrauchVerdacht)
+      (fun a => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)
+      hfix (fun a c h => ⟨{ a with missbrauchVerdacht := c }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `vorgehen`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich das Ergebnis:
+    `verdachtOffen` darf sich entscheiden, Entschiedenes bleibt. Und das Ergebnis ist genau dann `verdachtOffen`, wenn zwei
+    Verfeinerungen der Wertung verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist es eine Untersuchung
+    oder Verständigung, mit `nein` nie. Der Beweis folgt aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem vorgehen_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton vorgehen ∧ Grundlagen.WertungSchnittstelle.Exakt vorgehen := by
+  obtain ⟨hm, he⟩ := verdacht_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Vorgehen.verdachtOffen verdachtW
+    (fun a => if a.massnahmeNichtSichergestellt || a.verweigert then .mitteilungAnGesundheitsbehoerde
+      else .schulaerztlicheUntersuchung)
+    (fun a => vorgehen { a with missbrauchVerdacht := .nein })
+    (fun a => by
+      unfold vorgehen verdachtW
+      cases hq : a.quelle <;> cases hw : a.missbrauchVerdacht <;> simp_all [Wertung.und, Wertung.ofBool])
+    hm he (by rintro a _ ⟨w, rfl, _⟩; rfl) (by rintro a _ ⟨w, rfl, _⟩; rfl)
+    (fun a => by split <;> simp)
+    (fun a => by unfold vorgehen; cases a.quelle <;> simp <;> split <;> simp)
+    (fun a h => by
+      unfold verdachtW at h
+      unfold vorgehen
+      cases hq : a.quelle <;> cases hw : a.missbrauchVerdacht <;> simp_all [Wertung.und, Wertung.ofBool] <;> split <;> simp)
+
+/-- **Satz (Monotonie, `vorgehen`):** Aus `vorgehen_monoton_exakt`. -/
+theorem vorgehen_monoton : Grundlagen.WertungSchnittstelle.Monoton vorgehen := vorgehen_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `vorgehen`):** Aus `vorgehen_monoton_exakt`. -/
+theorem vorgehen_exakt : Grundlagen.WertungSchnittstelle.Exakt vorgehen := vorgehen_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `vorgehen`, Schnittstelle):** Ist die Wertung entschieden, ist das Ergebnis nie `verdachtOffen`. -/
+theorem vorgehen_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig vorgehen :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
+    vorgehen_exakt
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Verdacht offen) ist das Vorgehen der Schule weder
+    „keine Regelung“ noch „Untersuchung“ (`verdachtOffen`), auch wenn die Eltern die Untersuchung verweigern. Mit `ja` greift
+    Abs 1, mit `nein` ordnet § 13 Abs 1 nichts an. Behörde und Kriminalpolizei lesen die Wertung nicht. -/
+theorem vorgehen_offen_beispiele :
+    ({ quelle := .schule, eigengebrauchOhneVorteil := false } : Anlass).missbrauchVerdacht = .offen ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false } = .verdachtOffen ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, verweigert := true } = .verdachtOffen ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, verweigert := true, missbrauchVerdacht := .ja }
+      = .mitteilungAnGesundheitsbehoerde ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, missbrauchVerdacht := .ja } = .schulaerztlicheUntersuchung ∧
+    vorgehen { quelle := .schule, eigengebrauchOhneVorteil := false, verweigert := true, missbrauchVerdacht := .nein }
+      = .nichtGeregelt ∧
+    vorgehen { quelle := .behoerde, eigengebrauchOhneVorteil := true } = .mitteilungAnGesundheitsbehoerde ∧
+    vorgehen { quelle := .behoerde, eigengebrauchOhneVorteil := false } = .nichtGeregelt ∧
+    vorgehen { quelle := .kriminalpolizei, eigengebrauchOhneVorteil := true } = .mitteilungUndAbtretungsbericht := by
   decide
 
 end AustrianLawLean.SMG.Gesundheit

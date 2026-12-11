@@ -100,6 +100,9 @@ nur die Frist.
   des Ziels der Beschränkung erforderlich ist (`PassG/Versagung.lean`, Wertung, Voreinstellung `offen`). Bleibt sie offen und ist
   kein anderer Versagungsgrund festgestellt, ist das Ergebnis `versagungsgrundOffen`, nie `ausgestellt`; steht schon ohne Z 2 ein
   Versagungsgrund fest oder fehlt die Staatsbürgerschaft, schlägt das Feststehende das Offene.
+* **Auch die Tragfähigkeit der Prognose ist eine Wertung (AP 209c, Gruppe 5, `pruefe_prognose_beispiele`):** Wer Tatsachen für einen Grund
+  nach § 14 Abs 1 Z 3 bis 5 behauptet, entscheidet die Prognose ausdrücklich (`Versagungsfakten.prognoseTragfaehig`; früher stillschweigend
+  `true`); bleibt sie offen, ist das Ergebnis ebenfalls `versagungsgrundOffen`, nie `ausgestellt`.
 * **Zehn Jahre, bei Dienstpässen fünf (`gueltigkeit_hoechstens_zehn_jahre`,
   `dienstpass_hoechstens_fuenf_jahre`):** Keine Kürzung gibt zehn Jahre; jede Kürzung macht die Dauer
   nie länger. Eine Verlängerung gibt es nie (`verlaengerung_nie`).
@@ -258,9 +261,9 @@ inductive Ergebnis where
   | versagtKeineStaatsbuergerschaft
   /-- § 14 Abs 1: ein Versagungsgrund (Abs 2 Ausnahme beachtet). -/
   | versagtNachParagraph14
-  /-- § 14 Abs 1 Z 2: Ob die Versagung wegen der beschränkten Freizügigkeit erforderlich ist, ist nicht entschieden (Wertung), und
-      kein anderer Versagungsgrund steht fest: Weder ausgestellt noch versagt. Mit `ja` ist es `versagtNachParagraph14`, mit `nein`
-      entscheiden §§ 8 weiter. -/
+  /-- § 14 Abs 1 Z 2 oder Z 3 bis 5: Ob die Versagung wegen der beschränkten Freizügigkeit erforderlich ist (Z 2) oder ob die Prognose
+      der Gründe Z 3 bis 5 trägt, ist nicht entschieden (Wertung), und kein anderer Versagungsgrund steht fest: Weder ausgestellt noch
+      versagt. Mit `ja` ist es `versagtNachParagraph14`, mit `nein` entscheiden §§ 8 weiter. -/
   | versagungsgrundOffen
   /-- § 8 Abs 1: Zustimmung des gesetzlichen Vertreters fehlt (mündiger Minderjähriger). -/
   | zustimmungFehlt
@@ -268,8 +271,9 @@ inductive Ergebnis where
   | genehmigungFehlt
   deriving DecidableEq, Repr
 
-/-- Prüfung in der Reihenfolge § 4, § 14, § 8 Abs 1, § 8 Abs 2. Bei offener Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) ist das
-    Ergebnis `versagungsgrundOffen` (nie `ausgestellt`), sofern nicht schon die Staatsbürgerschaft fehlt oder ein anderer Grund feststeht. -/
+/-- Prüfung in der Reihenfolge § 4, § 14, § 8 Abs 1, § 8 Abs 2. Bei offener Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) oder offener
+    Prognose (Z 3 bis 5, mit Tatsachen für sie) ist das Ergebnis `versagungsgrundOffen` (nie `ausgestellt`), sofern nicht schon die
+    Staatsbürgerschaft fehlt oder ein anderer Grund feststeht. -/
 def pruefe (a : Antrag) : Ergebnis :=
   if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
   else match versagenMitAusnahmeW a.fakten a.nurEinreise with
@@ -505,9 +509,11 @@ theorem saeumig_erst_nach_fristende :
 
 /-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
 
-/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `pruefe` wie die frühere Bool-Fassung
-    (`versagungErforderlich : Bool`, `ja` als `true`): zuerst § 4, dann § 14 (mit der Ausnahme des Abs 2), dann § 8. -/
-theorem pruefe_wie_bisher (a : Antrag) (h : a.fakten.versagungErforderlich ≠ .offen) :
+/-- **Satz (Verhalten wie bisher):** Sind die Wertungen (Erforderlichkeit, Tragfähigkeit der Prognose) entschieden, rechnet `pruefe` wie
+    die frühere Bool-Fassung (`versagungErforderlich` und `prognoseTragfaehig : Bool`, `ja` als `true`): zuerst § 4, dann § 14 (mit der
+    Ausnahme des Abs 2), dann § 8. -/
+theorem pruefe_wie_bisher (a : Antrag) (h : a.fakten.versagungErforderlich ≠ .offen)
+    (hp : a.fakten.prognoseTragfaehig ≠ .offen) :
     pruefe a =
       if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
       else if (!(gruendeOhneZ2 a.fakten).isEmpty ||
@@ -519,7 +525,7 @@ theorem pruefe_wie_bisher (a : Antrag) (h : a.fakten.versagungErforderlich ≠ .
                               wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
         then .genehmigungFehlt
       else .ausgestellt := by
-  have hw := versagungsgrundW_wie_bisher a.fakten h
+  have hw := versagungsgrundW_wie_bisher a.fakten h hp
   unfold pruefe versagenMitAusnahmeW
   rw [hw]
   cases a.staatsbuerger <;> cases a.nurEinreise <;>
@@ -538,51 +544,46 @@ theorem pruefe_feststehend_schlaegt_offen (a : Antrag) :
   cases a.staatsbuerger <;> simp [h1]
   split <;> (try split) <;> simp
 
-/-- Der Antrag als Eingabe: `a'` verfeinert `a`, wenn es sich nur in der Wertung `fakten.versagungErforderlich` unterscheidet und
-    diese verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+/-- Der Antrag als Eingabe: `a'` verfeinert `a`, wenn es sich nur in den Wertungen `fakten.versagungErforderlich` und
+    `fakten.prognoseTragfaehig` unterscheidet und diese verfeinert; entschieden heißt: keine von beiden ist `offen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Antrag :=
-  ⟨fun a a' => ∃ w, a' = { a with fakten := { a.fakten with versagungErforderlich := w } } ∧
-      Wertung.Verfeinert a.fakten.versagungErforderlich w,
-   fun a => a.fakten.versagungErforderlich ≠ .offen⟩
+  ⟨fun a a' => ∃ w v, a' = { a with fakten := { a.fakten with versagungErforderlich := w, prognoseTragfaehig := v } } ∧
+      Wertung.Verfeinert a.fakten.versagungErforderlich w ∧ Wertung.Verfeinert a.fakten.prognoseTragfaehig v,
+   fun a => a.fakten.versagungErforderlich ≠ .offen ∧ a.fakten.prognoseTragfaehig ≠ .offen⟩
 
 /-- Das Ergebnis des Antrags als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.versagungsgrundOffen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
   Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.versagungsgrundOffen
 
 /-- Hilfssatz: Die Versagungsprüfung des Antrags (Staatsbürgerschaft, § 14 mit Ausnahme) ist monoton und exakt (aus den Kombinatoren:
-    `Exakt.ofBool_und`, `Exakt.ofBool_oder`, `exakt_wertung`, `Exakt.zerlegt`). -/
+    `Exakt.ofBool_und`, `PassG.Versagung.versagenKern_exakt`, `Exakt.zerlegt`): Die beiden Wertungen gehen je einmal ein. -/
 private theorem versagung_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton
       (fun a : Antrag => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenMitAusnahmeW a.fakten a.nurEinreise)) ∧
     Grundlagen.WertungSchnittstelle.Exakt
       (fun a : Antrag => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenMitAusnahmeW a.fakten a.nurEinreise)) := by
   have hfix : ∀ a a' : Antrag, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a a' →
-      (fun c => Wertung.und (Wertung.ofBool a'.staatsbuerger) (Wertung.und (Wertung.ofBool !a'.nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a'.fakten).isEmpty)
-          (Wertung.und (Wertung.ofBool a'.fakten.freizuegigkeitBeschraenkt) c)))) =
-      (fun c => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
-          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c)))) := by
-    rintro a _ ⟨w, rfl, _⟩; rfl
+      (fun c : Wertung × Wertung => Wertung.und (Wertung.ofBool a'.staatsbuerger) (versagenKern a'.fakten a'.nurEinreise c)) =
+      (fun c : Wertung × Wertung => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenKern a.fakten a.nurEinreise c)) := by
+    rintro a _ ⟨w, v, rfl, _, _⟩; rfl
   exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
-      (g := fun (a : Antrag) (c : Wertung) => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
-          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c))))
-      (r := fun (a : Antrag) => a.fakten.versagungErforderlich)
-      (fun a c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
-        (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h))))
-      hfix (by rintro a _ ⟨w, rfl, hw⟩; exact hw),
+      (g := fun (a : Antrag) (c : Wertung × Wertung) =>
+        Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenKern a.fakten a.nurEinreise c))
+      (r := fun (a : Antrag) => (a.fakten.prognoseTragfaehig, a.fakten.versagungErforderlich))
+      (fun a c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) (versagenKern_monoton a.fakten a.nurEinreise c c' h))
+      hfix (by rintro a _ ⟨w, v, rfl, hw, hv⟩; exact ⟨hv, hw⟩),
     Grundlagen.WertungSchnittstelle.Exakt.zerlegt
-      (g := fun (a : Antrag) (c : Wertung) => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
-        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
-          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c))))
-      (r := fun (a : Antrag) => a.fakten.versagungErforderlich)
-      (fun a => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
-        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
-          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung))))
-      hfix (fun a c h => ⟨{ a with fakten := { a.fakten with versagungErforderlich := c } }, ⟨c, rfl, h⟩, rfl⟩)⟩
+      (g := fun (a : Antrag) (c : Wertung × Wertung) =>
+        Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenKern a.fakten a.nurEinreise c))
+      (r := fun (a : Antrag) => (a.fakten.prognoseTragfaehig, a.fakten.versagungErforderlich))
+      (fun a => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ (versagenKern_exakt a.fakten a.nurEinreise))
+      hfix
+      (by
+        rintro a ⟨c1, c2⟩ ⟨h1, h2⟩
+        exact ⟨{ a with fakten := { a.fakten with versagungErforderlich := c2, prognoseTragfaehig := c1 } },
+          ⟨c2, c1, rfl, h2, h1⟩, rfl⟩)⟩
 
-/-- **Satz (Monotonie und Exaktheit, `pruefe`, Schnittstelle):** Entscheidet man die Erforderlichkeit der Versagung, verfeinert sich das
+/-- **Satz (Monotonie und Exaktheit, `pruefe`, Schnittstelle):** Entscheidet man die Erforderlichkeit der Versagung und die Prognose, verfeinert sich das
     Ergebnis: `versagungsgrundOffen` darf sich entscheiden, Entschiedenes bleibt. Und es ist genau dann offen, wenn zwei Verfeinerungen
     verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist es `versagtNachParagraph14`, mit `nein` nie. Der
     Beweis folgt aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
@@ -602,7 +603,7 @@ theorem pruefe_monoton_exakt :
     (fun a => by
       unfold pruefe
       cases a.staatsbuerger <;> cases versagenMitAusnahmeW a.fakten a.nurEinreise <;> simp [Wertung.und, Wertung.ofBool])
-    hm he (fun _ _ _ => rfl) (by rintro a _ ⟨w, rfl, _⟩; rfl)
+    hm he (fun _ _ _ => rfl) (by rintro a _ ⟨w, v, rfl, _, _⟩; rfl)
     (fun _ => by simp) (fun a => by split <;> (try split) <;> (try split) <;> simp)
     (fun a _ => by split <;> (try split) <;> (try split) <;> simp)
 
@@ -612,12 +613,12 @@ theorem pruefe_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefe := pruef
 /-- **Satz (Exaktheit, `pruefe`):** Aus `pruefe_monoton_exakt`. -/
 theorem pruefe_exakt : Grundlagen.WertungSchnittstelle.Exakt pruefe := pruefe_monoton_exakt.2
 
-/-- **Satz (Vollständigkeit, `pruefe`, Schnittstelle):** Ist die Erforderlichkeit entschieden, ist das Ergebnis nie
+/-- **Satz (Vollständigkeit, `pruefe`, Schnittstelle):** Sind Erforderlichkeit und Prognose entschieden, ist das Ergebnis nie
     `versagungsgrundOffen`. -/
 theorem pruefe_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruefe :=
   Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
-    (by rintro a _ ha ⟨w, rfl, hw⟩
-        rw [← Wertung.gleich_wenn_bestimmt hw ha])
+    (by rintro a _ ha ⟨w, v, rfl, hw, hv⟩
+        rw [← Wertung.gleich_wenn_bestimmt hw ha.1, ← Wertung.gleich_wenn_bestimmt hv ha.2])
     pruefe_exakt
 
 /-- **Beispiel (offene Wertung, AP 209c):** Bei beschränkter Freizügigkeit und offener Erforderlichkeit ist das Ergebnis
@@ -635,6 +636,21 @@ theorem pruefe_offen_beispiele :
     pruefe { alter := 40, fakten := { freizuegigkeitBeschraenkt := true, identitaetNachgewiesen := false } }
       = .versagtNachParagraph14 ∧
     pruefe { alter := 40, nurEinreise := true, fakten := { freizuegigkeitBeschraenkt := true } } = .ausgestellt := by
+  decide
+
+/-- **Beispiel (offene Prognose, AP 209c, Gruppe 5):** Mit Tatsachen für Z 3 bis 5 und der Voreinstellung (Prognose offen) ist das
+    Ergebnis `versagungsgrundOffen` (nie `ausgestellt`); mit `ja` wird nach § 14 versagt, mit `nein` entscheiden §§ 8. Ohne Tatsachen
+    für Z 3 bis 5 spielt die Prognose keine Rolle; der Einreisepass (Abs 2) und die fehlende Staatsbürgerschaft schlagen das Offene. -/
+theorem pruefe_prognose_beispiele :
+    pruefe { alter := 40, fakten := { z3Sonstige := true } } = .versagungsgrundOffen ∧
+    pruefe { alter := 9, fakten := { z4Sicherheit := true }, widerspruch := some .vater } = .versagungsgrundOffen ∧
+    pruefe { alter := 40, fakten := { z5Organisation := true, prognoseTragfaehig := .ja } } = .versagtNachParagraph14 ∧
+    pruefe { alter := 40, fakten := { z3Sonstige := true, prognoseTragfaehig := .nein } } = .ausgestellt ∧
+    pruefe { alter := 15, fakten := { z3Sonstige := true, prognoseTragfaehig := .nein } } = .zustimmungFehlt ∧
+    pruefe { alter := 40, fakten := { prognoseTragfaehig := .offen } } = .ausgestellt ∧
+    pruefe { alter := 40, nurEinreise := true, fakten := { z3Sonstige := true } } = .ausgestellt ∧
+    pruefe { alter := 40, staatsbuerger := false, fakten := { z3Sonstige := true } } = .versagtKeineStaatsbuergerschaft ∧
+    pruefe { alter := 40, fakten := { z3Sonstige := true, identitaetNachgewiesen := false } } = .versagtNachParagraph14 := by
   decide
 
 end AustrianLawLean.PassG.Ausstellung

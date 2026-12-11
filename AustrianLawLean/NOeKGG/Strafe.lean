@@ -104,7 +104,9 @@ structure Eltern where
   deriving DecidableEq, Repr
 
 /-- Die verletzten Pflichten. `verpflichtet` heißt: Das Kind ist nach § 19a Abs 1 besuchspflichtig
-    (`Pflichtjahr.status = .verpflichtet`). -/
+    (`Pflichtjahr.status = .verpflichtet`). **Achtung:** Bei `Pflichtjahr.Status.ausnahmeOffen` (Gefährdung oder Störung nach Z 3 offen)
+    steht die Pflicht nicht fest; dann darf der Aufrufer nicht `false` einsetzen, denn `false` hieße „keine Verletzung“ (`beurteile`
+    kennt keinen Offen-Ausgang). -/
 def verletzt (verpflichtet : Bool) (e : Eltern) : List Norm :=
   (if verpflichtet && e.erfuellung.isNone then [Norm.p19a 1] else []) ++
   (if verpflichtet && e.erfuellung == some .kindergarten && !ausmassErfuellt e.tage e.stunden
