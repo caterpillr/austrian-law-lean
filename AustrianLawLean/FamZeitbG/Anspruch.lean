@@ -39,7 +39,7 @@ Zitate:
 * **§ 2 Abs 3b FamZeitbG:** „Bei einem medizinisch indizierten Krankenhausaufenthalt des anderen Elternteils
   wird bei persönlicher Pflege und Betreuung des anderen Elternteils durch den Vater im Beisein des Kindes im
   Mindestausmaß von durchschnittlich zwei Stunden täglich ausnahmsweise der gemeinsame Haushalt im Sinne des
-  Abs. 3 angenommen.“
+  Abs. 3 angenommen. […]“
 * **§ 2 Abs 4 FamZeitbG:** „Als Familienzeit im Sinne dieses Gesetzes versteht man den Zeitraum zwischen 28 und
   31 Tagen (§ 3 Abs. 2), in dem sich ein Vater aufgrund der kürzlich erfolgten Geburt seines Kindes
   ausschließlich seiner Familie widmet und dazu die Erwerbstätigkeit (Abs. 1 Z 5) unterbricht, keine andere
@@ -68,7 +68,10 @@ nicht selbst an, und eine Rechtsprechung dazu fand die Suche nicht (`ris.py judi
 „Familienzeitbonus Tag der Geburt“, „Familienzeitbonus 91 Tagen“, „Familienzeitbonus 121 Tagen“ und
 „91-Tage-Frist“ bei der Justiz: jeweils 0 Treffer). Eine Zählung wie in § 902 ABGB (der Tag des Ereignisses
 zählt nicht mit) ergäbe je einen Tag mehr; `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121` zeigt,
-dass sich die beiden Lesarten bei der Antragsfrist nur an einem Tag unterscheiden.
+dass sich die beiden Lesarten bei der Antragsfrist nur an einem Tag unterscheiden; beim Rahmen von 91 Tagen
+liegt der Unterschied ebenso an einem Tag (`rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag`). Die Frist für
+die Änderung der Dauer heißt im Gesetz „binnen 182 Tagen ab der Geburt“ (nicht „ab dem Tag der Geburt“); das
+Modell zählt sie gleich (Tage 0 bis 181), auch das ist eine **Lesart**.
 
 ## Rechtsprechung
 
@@ -102,47 +105,80 @@ Rechtssätze gelesen). Verwendet:
 * **RS0132377** (OGH 10 ObS 109/18d, ECLI:AT:OGH0002:2018:RS0132377): „Während des Krankenhausaufenthalts von
   Mutter und Kind nach der Geburt hat der Vater wegen Fehlens eines gemeinsamen Haushalts mit dem Kind keinen
   Anspruch auf Familienzeitbonus.“ Der Rechtssatz stammt von vor Abs 3b (in Kraft für Geburten nach dem
-  31. 10. 2023); das Modell wendet ihn nur an, wo Abs 3b nicht greift und die Indikation verneint ist
-  (`Tageslage.mutterUndKindImKrankenhaus`).
+  31. 10. 2023); das Modell wendet ihn nur an, wo die medizinische Indikation des Aufenthalts verneint ist, Abs 3b
+  also nicht greifen kann (`Tageslage.mutterUndKindImKrankenhaus`; **Lesart**).
 * **RS0133896** (OGH 10 ObS 82/21p, ECLI:AT:OGH0002:2022:RS0133896): „§ 2 Abs 3a FamZeitbG ist nur auf medizinisch
   indizierte Krankenhausaufenthalte des Kindes anzuwenden. Wurde das gesunde Kind gemeinsam mit dem erkrankten
   Elternteil aufgenommen, ist das Vorliegen eines gemeinsamen Haushalts nach der generellen Regel des § 2 Abs 3
   FamZeitbG zu prüfen.“ → Abs 3a nur bei `Tageslage.kindImKrankenhaus`.
+* **RS0133015** (OGH 10 ObS 147/19v, 10 ObS 82/21p, ECLI:AT:OGH0002:2020:RS0133015): „Im Fall eines
+  unvorhersehbaren, medizinisch erforderlichen stationären Krankenhausaufenthalts des ‚anderen Elternteils‘
+  während der Familienzeit des Vaters liegt weiterhin ein gemeinsamer Haushalt iSd § 2 Abs 1 Z 3, Abs 3
+  FamZeitbG vor.“ Zur Rechtslage vor Abs 3b; ob er neben Abs 3b fortgilt, entscheidet das Modell nicht: Greift
+  Abs 3b nicht und ist die Indikation nicht verneint, liefert `Tageslage.haushalt` `offen`.
 * **RS0133955** (OGH 10 ObS 161/21f, ECLI:AT:OGH0002:2022:RS0133955): „Unterbricht der Vater für den gesamten
   beantragten Anspruchszeitraum, der zwischen 28 und 31 Tagen umfassen muss, seine Erwerbstätigkeit, um sich
   aus Anlass der Geburt eines Kindes seiner Familie zu widmen (Familienzeit), und fehlt es während des
   Antragszeitraums nur an einzelnen Tagen an der Erfüllung einer der sonstigen Anspruchsvoraussetzungen des § 2
   FamZeitbG, so besteht (nur) für die Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein
-  anteiliger Anspruch auf Familienzeitbonus.“ → `pruefen`, `anteilig_hoechstens_dauer`,
-  `ein_tag_ohne_haushalt_kostet_einen_tag`.
+  anteiliger Anspruch auf Familienzeitbonus.“ → `Ergebnis.anteiligOderKeiner`, `anteilig_hoechstens_dauer`.
 * **RS0133088** (OGH 10 ObS 113/19v, ECLI:AT:OGH0002:2020:RS0133088): „Wenn während des
   Krankenhausaufenthalts von Mutter und Kind kein Anspruch auf Familienzeitbonus besteht und die verbleibenden
   Tage, in der Familienzeit beansprucht wird, die vom Kläger gewählte Mindestbezugsdauer nicht erreichen,
   besteht kein Anspruch auf Familienzeitbonus.“ Dieser Rechtssatz und RS0133955 werden beide (auch) von
   10 ObS 161/21f, 10 ObS 60/22d, 10 ObS 109/22k und 10 ObS 44/26g getragen; die Entscheidungstexte sind nicht
-  gelesen. **Lesart** des Modells, die beide verträgt: Die Familienzeit (die Unterbrechung der
-  Erwerbstätigkeit) muss die ganze gewählte Dauer decken (§ 2 Abs 1 Z 3 „im gesamten Anspruchszeitraum“, sonst
-  `keineFamilienzeit`, `familienzeit_kuerzer_als_dauer`); fehlt bei gedeckter Familienzeit an einzelnen Tagen
-  der Haushalt, gebührt der Bonus anteilig. Siehe `## Nicht modelliert`.
+  gelesen (`ris.py judikatur` liefert bei der Justiz nur Rechtssätze). Wie die beiden Rechtssätze abzugrenzen
+  sind (etwa nach der Zahl der fehlenden Tage oder danach, ob der Krankenhausaufenthalt bei der Antragstellung
+  schon feststand), entscheidet das Modell nicht: Fehlt bei sonst erfüllten Voraussetzungen an einem Teil der
+  Tage der Haushalt, liefert `pruefen` `anteiligOderKeiner n` (anteilig `n` Tage nach RS0133955 oder kein
+  Anspruch nach RS0133088), siehe `## Spannungen`.
+
+## Spannungen
+
+### Anteiliger Bonus trotz „ausschließlich“ 28 bis 31 Tagen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 3 Abs 2 FamZeitbG „Der Familienzeitbonus gebührt ausschließlich für eine ununterbrochene Dauer
+von 28, 29, 30 oder 31 aufeinanderfolgenden Kalendertagen innerhalb eines Zeitraumes von 91 Tagen ab dem Tag der
+Geburt des Kindes.“ (`NOR40269660`)
+
+**Rechtsprechung:** OGH 10 ObS 161/21f, RS0133955 (ECLI:AT:OGH0002:2022:RS0133955): „so besteht (nur) für die
+Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein anteiliger Anspruch auf Familienzeitbonus.“ Daneben
+OGH 10 ObS 113/19v, RS0133088 (ECLI:AT:OGH0002:2020:RS0133088): „Wenn während des Krankenhausaufenthalts von
+Mutter und Kind kein Anspruch auf Familienzeitbonus besteht und die verbleibenden Tage, in der Familienzeit
+beansprucht wird, die vom Kläger gewählte Mindestbezugsdauer nicht erreichen, besteht kein Anspruch auf
+Familienzeitbonus.“
+
+**Modell:** Nach dem Wortlaut gebührt der Bonus nur, wenn alle Voraussetzungen an mindestens 28 Tagen bestehen
+(`nachWortlaut`), nach RS0133955 für die Tage mit allen Voraussetzungen (`nachRS0133955`);
+`wortlaut_und_rs0133955_verschieden` zeigt es an 27 von 31 Tagen (0 gegen 27 Tage). `pruefen` folgt keiner der
+beiden Lesarten allein, sondern liefert `anteiligOderKeiner`, solange die Abgrenzung zu RS0133088 nicht aus den
+Entscheidungstexten belegt ist.
 
 ## Befunde
 
-* **Ein Tag ohne Haushalt kostet einen Tag, nicht den Bonus** (`ein_tag_ohne_haushalt_kostet_einen_tag`): Fehlt
-  bei sonst erfüllten Voraussetzungen an einem Tag der gemeinsame Haushalt, gebühren nach RS0133955 genau die
-  übrigen Tage. Allgemein ist die Zahl der Tage mit Anspruch nie größer als die gewählte Dauer
-  (`anteilig_hoechstens_dauer`).
+* **Fehlen einzelne Haushaltstage, entscheidet das Modell nicht zwischen anteilig und nichts**
+  (`ein_tag_ohne_haushalt`, `anteilig_hoechstens_dauer`): Fehlt bei sonst erfüllten Voraussetzungen an einem Tag
+  der gemeinsame Haushalt, gebühren nach RS0133955 die übrigen Tage; ob RS0133088 dann „kein Anspruch“ verlangt,
+  ist offen (`anteiligOderKeiner`). Die Zahl der anteiligen Tage ist nie größer als die gewählte Dauer, für jeden
+  Fall. Nur wenn an allen Tagen alle Voraussetzungen erfüllt sind, gibt das Modell einen festen Anspruch
+  (`beispiel_voll`).
 * **„durchschnittlich zwei Stunden täglich“ heißt im Schnitt** (`durchschnitt_gleicht_aus`): Ein Besuch von
   einer Stunde an einem Tag und drei Stunden am nächsten reicht nach Abs 3a, obwohl der erste Tag allein die zwei
-  Stunden nicht erreicht. Die Grenze liegt bei 120 Minuten je Tag im Schnitt (`krankenhaus_grenze`).
+  Stunden nicht erreicht. Dass der Schnitt über den ganzen Aufenthalt gebildet wird, ist eine **Lesart** (das
+  Gesetz nennt den Zeitraum des Durchschnitts nicht). Die Grenze liegt bei 120 Minuten je Tag im Schnitt
+  (`krankenhaus_grenze`).
 * **Die Kindesmeldung hat 13 Tage Luft, drei aus dem Meldegesetz und zehn aus dem FamZeitbG**
-  (`meldung_drei_plus_zehn`, `meldung_grenze`): Jede nach § 3 Abs 1 MeldeG rechtzeitige Anmeldung ist auch
-  hier unschädlich (`meldeg_rechtzeitig_unschaedlich`), aber nicht umgekehrt (`meldeg_verspaetet_aber_unschaedlich`).
-* **Der späteste Beginn hängt an der Dauer** (`spaetester_beginn`): Wer 28 Tage nimmt, muss spätestens am Tag 63
-  nach der Geburt beginnen, wer 31 Tage nimmt, am Tag 60 (Lesart der Zählung oben).
+  (`meldung_drei_plus_zehn`, ausgewiesen; `meldung_grenze`): Jede nach § 3 Abs 1 MeldeG rechtzeitige Anmeldung ist
+  auch hier unschädlich (`meldeg_rechtzeitig_unschaedlich`), aber nicht umgekehrt
+  (`meldeg_verspaetet_aber_unschaedlich`).
+* **Der späteste Beginn hängt an der Dauer** (`spaetester_beginn`, ausgewiesen): Wer 28 Tage nimmt, muss
+  spätestens am Tag 63 nach der Geburt beginnen, wer 31 Tage nimmt, am Tag 60 (Lesart der Zählung oben).
 * **Die Post zählt nicht** (`postlauf_zaehlt_nicht`): Ein am letzten Tag aufgegebener Antrag, der zwei Tage
   später einlangt, ist verspätet (RS0132835), anders als bei verfahrensrechtlichen Fristen nach § 33 Abs 3 AVG.
 * **Höchstens 14 Tage Lücke vor dem Bezug** (`vorbeschaeftigung_grenze`): 14 Tage ohne Erwerbstätigkeit in den
-  182 Tagen schaden nicht, 15 schon; eine Lücke am Anfang schadet immer (`luecke_am_anfang_schadet`).
+  182 Tagen schaden nicht, 15 schon; eine Lücke am Anfang schadet immer (`luecke_am_anfang_schadet`, ausgewiesen;
+  **Anwendung** von RS0129363, der vom KBGG spricht).
 
 ## Nicht modelliert
 
@@ -151,18 +187,21 @@ Rechtssätze gelesen). Verwendet:
   Das Modell behandelt nur den leiblichen Vater mit Erwerbstätigkeit in den 182 Tagen.
 * Geburten vor dem 1. November 2023 (Abs 3a und 3b in der älteren Fassung, RS0132950 zu Geburten vor 2019):
   `pruefen` liefert für sie `nichtModelliert`.
+* Das tageweise Fehlen anderer Voraussetzungen als des Haushalts (etwa Familienbeihilfe erst ab dem zweiten Tag):
+  RS0133955 spricht von „einer der sonstigen Anspruchsvoraussetzungen“, das Modell prüft Z 1, Z 2, Z 5, Z 6 und
+  § 2 Abs 2 nur für den ganzen Bezug (`hindernis`, **Lesart**).
 * Die Tatbestände „Mittelpunkt der Lebensinteressen“ (Z 2) und „rechtmäßiger Aufenthalt“ (Z 6) im Einzelnen; Z 2
   ist eine Wertung (`Wertung`), Z 6 eine festgestellte Tatsache; § 2 Abs 1 letzter Satz (Verweis auf § 2 Abs 1
   letzter Absatz KBGG).
 * Die „dauerhaften Wohn- und Wirtschaftsgemeinschaft“ (RS0133073: tatsächlich aufgenommen und auf Dauer gewollt) und
   die Hauptwohnsitzmeldung von Vater und anderem Elternteil: Das Modell nimmt den Haushalt je Tag als Eingabe
   (`Tageslage`) und prüft nur die Meldung des Kindes und die Krankenhausfälle.
-* Ob ein Überhang der Unterbrechung, der nicht mehr „wenige Tage“ ist, schadet: RS0132552 entscheidet nur den
-  Fall weniger Tage; das Modell liefert sonst `offen`.
-* Ob RS0133088 bei gedeckter Familienzeit noch etwas anderes verlangt als RS0133955 (Entscheidungstexte nicht
-  gelesen, siehe oben); ebenso Leistungen aus der Arbeitslosenversicherung außer Bildungsteilzeitgeld, etwa das
-  Weiterbildungszeitgeld (`AlvLeistung.andere` liefert `offen`, wenn sie keine eindeutige Geldleistung wie das
-  Arbeitslosengeld ist).
+* Ob ein Überhang der Unterbrechung schadet, der nicht mehr „wenige Tage“ ist oder vor dem Bezug liegt: RS0132552
+  entscheidet nur wenige Tage über das Ende des Bezugs hinaus; das Modell liefert sonst `offen` (ein Überhang vor
+  dem Bezug fällt zudem in die 182 Tage des § 2 Abs 1 Z 5, die Verbindung zu `Vorbeschaeftigung` ist nicht
+  modelliert).
+* Leistungen aus der Arbeitslosenversicherung außer Arbeitslosengeld und Bildungsteilzeitgeld, etwa das
+  Weiterbildungszeitgeld (`AlvLeistung.andere` liefert `offen`).
 * Die Änderung der Anspruchsdauer (§ 3 Abs 3 letzter Satz) nur als Frist (`aenderungRechtzeitig`); ihr Verhältnis
   zu schon ausgezahlten Beträgen nicht.
 * Zuständigkeit, Verfahren, Auszahlung, Datenverarbeitung (§§ 4 bis 6, 8 bis 11).
@@ -216,9 +255,9 @@ theorem dauer_grenzen :
     dauerZulaessig 27 = false ∧ dauerZulaessig 28 = true ∧
     dauerZulaessig 31 = true ∧ dauerZulaessig 32 = false := by decide
 
-/-- Befund (Lesart der Zählung): Der späteste Beginn ist Tag `91 - dauer`; für 28 Tage Tag 63, für 31 Tage
-    Tag 60. Für jede Dauer und jeden Beginn gilt: im Rahmen genau dann, wenn der Beginn höchstens `91 - dauer`
-    ist (und die Dauer 91 nicht übersteigt). -/
+/-- Befund (Lesart der Zählung; ausgewiesen: Umformung der Definition `imRahmen`): Der späteste Beginn ist Tag
+    `91 - dauer`; für 28 Tage Tag 63, für 31 Tage Tag 60. Für jede Dauer bis 91 und jeden Beginn gilt: im Rahmen
+    genau dann, wenn der Beginn höchstens `91 - dauer` ist. -/
 theorem spaetester_beginn (beginn dauer : Nat) (h : dauer ≤ 91) :
     imRahmen beginn dauer = true ↔ beginn ≤ 91 - dauer := by
   unfold imRahmen
@@ -229,6 +268,17 @@ theorem spaetester_beginn (beginn dauer : Nat) (h : dauer ≤ 91) :
 theorem rahmen_grenzen :
     imRahmen 63 28 = true ∧ imRahmen 64 28 = false ∧
     imRahmen 60 31 = true ∧ imRahmen 61 31 = false := by decide
+
+/-- Der Rahmen nach der anderen Zählung (der Tag der Geburt zählt nicht mit, Tage 1 bis 91), nur zum
+    Vergleich. -/
+def imRahmenOhneGeburtstag (beginn dauer : Nat) : Bool := beginn + dauer ≤ 92
+
+/-- Die beiden Zählungen des Rahmens unterscheiden sich nur, wenn der letzte Bezugstag genau Tag 91 ist (für
+    jeden Beginn und jede Dauer); für 31 Tage ab Tag 61 etwa. -/
+theorem rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag (beginn dauer : Nat) :
+    imRahmen beginn dauer ≠ imRahmenOhneGeburtstag beginn dauer ↔ beginn + dauer = 92 := by
+  unfold imRahmen imRahmenOhneGeburtstag
+  by_cases h1 : beginn + dauer ≤ 91 <;> by_cases h2 : beginn + dauer ≤ 92 <;> simp [h1, h2] <;> omega
 
 /-- Antragsfrist (Lesart): am Tag 120 rechtzeitig, am Tag 121 nicht mehr. -/
 theorem antragsfrist_grenze : antragRechtzeitig 120 = true ∧ antragRechtzeitig 121 = false := by decide
@@ -249,8 +299,8 @@ theorem postlauf_zaehlt_nicht :
   intro a b h
   simp [Antrag.rechtzeitig, h]
 
-/-- § 3 Abs 3 Satz 3: Die Änderung der Dauer ist am Tag 181 noch möglich, am Tag 182 nicht mehr, und nur
-    einmal. -/
+/-- § 3 Abs 3 Satz 3 (Lesart der Zählung): Die Änderung der Dauer ist am Tag 181 noch möglich, am Tag 182 nicht
+    mehr, und nur einmal. -/
 theorem aenderung_grenzen :
     aenderungRechtzeitig 181 false 28 = true ∧ aenderungRechtzeitig 182 false 28 = false ∧
     aenderungRechtzeitig 100 true 28 = false ∧ aenderungRechtzeitig 100 false 32 = false := by decide
@@ -295,7 +345,8 @@ theorem vorbeschaeftigung_grenze :
     Vorbeschaeftigung.erfuellt ⟨14, false, .keine⟩ = .ja ∧
     Vorbeschaeftigung.erfuellt ⟨15, false, .keine⟩ = .nein := by decide
 
-/-- RS0129363 (Anwendung): Eine Lücke am Anfang des Zeitraums schadet immer, auch wenn sie kurz ist. -/
+/-- RS0129363 (Anwendung; ausgewiesen: erster Zweig von `Vorbeschaeftigung.erfuellt`): Eine Lücke am Anfang des
+    Zeitraums schadet immer, auch wenn sie kurz ist. -/
 theorem luecke_am_anfang_schadet (l : Nat) (a : AlvLeistung) :
     Vorbeschaeftigung.erfuellt ⟨l, true, a⟩ = .nein := by
   simp [Vorbeschaeftigung.erfuellt]
@@ -342,18 +393,21 @@ def Familienzeit.ueberhang (f : Familienzeit) (beginn dauer : Nat) : Nat :=
 
 /-- § 2 Abs 1 Z 3 und Abs 4 FamZeitbG: Der Vater ist „im gesamten Anspruchszeitraum“ in Familienzeit, wenn die
     Unterbrechung den ganzen Bezug deckt und keine schädlichen Einkünfte fließen. Ein Überhang der Unterbrechung
-    schadet nach RS0132552 nicht, wenn er gering ist; sonst entscheidet das Modell nicht (`offen`). -/
+    über das Ende des Bezugs schadet nach RS0132552 nicht, wenn er gering ist; ein größerer Überhang oder einer vor
+    dem Bezug ist nicht entschieden (`offen`). -/
 def Familienzeit.pruefen (f : Familienzeit) (beginn dauer : Nat) : Wertung :=
   if f.schaedlicheEinkuenfte || decide (beginn < f.vonTag) || decide (f.bisTag + 1 < beginn + dauer) then .nein
   else if f.ueberhang beginn dauer = 0 then .ja
-  else if f.ueberhangGering = .ja then .ja
+  else if f.vonTag = beginn && f.ueberhangGering = .ja then .ja
   else .offen
 
-/-- RS0132552: Ein geringer Überhang (hier drei Tage) schadet nicht; ohne Wertung bleibt er offen. -/
+/-- RS0132552: Ein geringer Überhang nach dem Bezug (hier zwei Tage) schadet nicht; ohne Wertung bleibt er offen;
+    ein Überhang vor dem Bezug bleibt auch mit der Wertung offen. -/
 theorem geringer_ueberhang_schadet_nicht :
     Familienzeit.pruefen ⟨0, 33, false, .ja, .rueckkehr⟩ 0 31 = .ja ∧
     Familienzeit.pruefen ⟨0, 33, false, .offen, .rueckkehr⟩ 0 31 = .offen ∧
-    Familienzeit.pruefen ⟨0, 30, false, .offen, .rueckkehr⟩ 0 31 = .ja := by decide
+    Familienzeit.pruefen ⟨0, 30, false, .offen, .rueckkehr⟩ 0 31 = .ja ∧
+    Familienzeit.pruefen ⟨0, 30, false, .ja, .rueckkehr⟩ 3 28 = .offen := by decide
 
 /-- RS0133930, RS0134454 (ausgewiesen: das Ergebnis hängt nach der Definition nicht vom Anschluss ab): Karenz
     nach dem VKG oder ein neuer Dienstgeber im Anschluss ändern nichts. -/
@@ -375,8 +429,9 @@ def meldungUnschaedlich (nahme meldung : Nat) : Bool := meldung ≤ nahme + 13
 /-- Grenze: Meldung am 13. Tag nach der Unterkunftnahme unschädlich, am 14. nicht. -/
 theorem meldung_grenze : meldungUnschaedlich 0 13 = true ∧ meldungUnschaedlich 0 14 = false := by decide
 
-/-- Befund (RS0132533): Die 13 Tage sind die drei Tage des § 3 Abs 1 MeldeG plus die zehn Tage des § 2 Abs 3
-    Satz 2 FamZeitbG. Für jeden Tag der Unterkunftnahme und der Meldung. -/
+/-- Befund (RS0132533; ausgewiesen: schreibt die 13 der Definition als 3 + 10): Die 13 Tage sind die drei Tage des
+    § 3 Abs 1 MeldeG plus die zehn Tage des § 2 Abs 3 Satz 2 FamZeitbG. Für jeden Tag der Unterkunftnahme und der
+    Meldung. -/
 theorem meldung_drei_plus_zehn (n m : Nat) : meldungUnschaedlich n m = decide (m ≤ (n + 3) + 10) := by
   simp [meldungUnschaedlich, Nat.add_assoc]
 
@@ -429,8 +484,10 @@ inductive Tageslage where
     * Abs 3b: anderer Elternteil medizinisch indiziert im Krankenhaus, Vater im Schnitt zwei Stunden täglich → ja;
       sonst offen (RS0133015 hatte vor Abs 3b bei einem unvorhersehbaren Aufenthalt den Haushalt bejaht; ob die
       allgemeine Regel nach Abs 3b noch so trägt, entscheidet das Modell nicht).
-    * Mutter und gesundes Kind im Krankenhaus: Abs 3b wie oben → ja; ist die Indikation verneint oder der Schnitt
-      verfehlt → nein (RS0132377, RS0133896: allgemeine Regel); Indikation offen → offen. -/
+    * Mutter und gesundes Kind im Krankenhaus: Indikation verneint → nein (RS0132377, Lesart: Abs 3b kann nicht
+      greifen); Abs 3b erfüllt → ja; sonst offen (RS0133896 verweist auf die allgemeine Regel des Abs 3,
+      RS0133015 hat sie vor Abs 3b beim unvorhersehbaren Aufenthalt bejaht).
+    Der Schnitt wird über den ganzen Aufenthalt gebildet (Lesart, `Aufenthalt`). -/
 def Tageslage.haushalt : Tageslage → Wertung
   | .gemeinsamerHaushalt => .ja
   | .keinHaushalt => .nein
@@ -441,7 +498,8 @@ def Tageslage.haushalt : Tageslage → Wertung
   | .andererElternteilImKrankenhaus a =>
       if schnittZweiStunden a.minutenVater a.tage && a.indiziert == .ja then .ja else .offen
   | .mutterUndKindImKrankenhaus a =>
-      if schnittZweiStunden a.minutenVater a.tage then a.indiziert else .nein
+      if a.indiziert = .nein then .nein
+      else if schnittZweiStunden a.minutenVater a.tage then a.indiziert else .offen
 
 /-- Befund: Der Schnitt gleicht aus. Zwei Tage im Krankenhaus mit 60 und 180 Minuten Betreuung durch jeden
     Elternteil (zusammen 240 Minuten) erfüllen Abs 3a; eine Prüfung Tag für Tag hätte den ersten Tag verneint
@@ -450,18 +508,20 @@ theorem durchschnitt_gleicht_aus :
     Tageslage.haushalt (.kindImKrankenhaus ⟨2, .ja, 60 + 180, 60 + 180⟩) = .ja ∧
     schnittZweiStunden 60 1 = false := by decide
 
-/-- Grenze des Schnitts: 120 Minuten je Tag reichen, 119 nicht (hier über drei Tage: 360 und 359 Minuten). -/
+/-- Grenze des Schnitts: 120 Minuten je Tag reichen, 119 nicht (hier über drei Tage: 360 und 359 Minuten); bei
+    Mutter und Kind ist das Ergebnis unter der Grenze offen, nicht nein. -/
 theorem krankenhaus_grenze :
     Tageslage.haushalt (.kindImKrankenhaus ⟨3, .ja, 360, 360⟩) = .ja ∧
     Tageslage.haushalt (.kindImKrankenhaus ⟨3, .ja, 359, 360⟩) = .nein ∧
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .ja, 360, 0⟩) = .ja ∧
-    Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .ja, 359, 0⟩) = .nein := by decide
+    Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .ja, 359, 0⟩) = .offen := by decide
 
 /-- Alle Ausgänge der Haushaltsprüfung werden erreicht. -/
 theorem haushalt_ausgaenge :
     Tageslage.haushalt .gemeinsamerHaushalt = .ja ∧ Tageslage.haushalt .keinHaushalt = .nein ∧
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨4, .nein, 600, 0⟩) = .nein ∧
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨4, .offen, 600, 0⟩) = .offen ∧
+    Tageslage.haushalt (.kindImKrankenhaus ⟨4, .offen, 600, 600⟩) = .offen ∧
     Tageslage.haushalt (.andererElternteilImKrankenhaus ⟨2, .ja, 240, 0⟩) = .ja ∧
     Tageslage.haushalt (.andererElternteilImKrankenhaus ⟨2, .nein, 240, 0⟩) = .offen := by decide
 
@@ -507,8 +567,11 @@ inductive Grund where
 
 /-- Ergebnis der Prüfung. -/
 inductive Ergebnis where
-  /-- Anspruch für `tage` Tage (nach RS0133955 anteilig, wenn an einzelnen Tagen der Haushalt fehlt). -/
+  /-- Anspruch für alle `tage` Tage der gewählten Dauer. -/
   | anspruch (tage : Nat)
+  /-- An einem Teil der Tage fehlt der Haushalt: anteiliger Anspruch für `tage` Tage nach RS0133955 oder kein
+      Anspruch nach RS0133088; das Modell entscheidet nicht (`## Spannungen`). -/
+  | anteiligOderKeiner (tage : Nat)
   /-- Kein Anspruch. -/
   | keinAnspruch (grund : Grund)
   /-- Eine Wertung ist offen; das Modell entscheidet nicht. -/
@@ -537,8 +600,10 @@ inductive Hindernis where
   | offen
   deriving DecidableEq, Repr
 
-/-- Die festen Voraussetzungen nach §§ 2 und 3 FamZeitbG, die für den ganzen Bezug gelten müssen: Dauer,
-    Rahmen, Antrag, Abs 2, Z 1, Z 2, Z 3 (Familienzeit), Z 5, Z 6. `none` heißt: alle erfüllt. -/
+/-- Die festen Voraussetzungen nach §§ 2 und 3 FamZeitbG, die das Modell für den ganzen Bezug prüft: Dauer,
+    Rahmen, Antrag, Abs 2, Z 1, Z 2, Z 3 (Familienzeit), Z 5, Z 6. `none` heißt: alle erfüllt. Dass Z 1, Z 2, Z 5,
+    Z 6 und Abs 2 nicht tageweise geprüft werden (RS0133955 spricht von „einer der sonstigen
+    Anspruchsvoraussetzungen“), ist eine **Lesart**; Z 3 verlangt der Wortlaut „im gesamten Anspruchszeitraum“. -/
 def hindernis (f : Fall) : Option Hindernis :=
   if f.tage.length ≠ f.dauer then some (.grund .tageNichtPassend)
   else if !f.geburtNachOktober2023 then some .nichtModelliert
@@ -557,8 +622,8 @@ def hindernis (f : Fall) : Option Hindernis :=
   else none
 
 /-- Gesamtprüfung nach §§ 2 und 3 FamZeitbG für Geburten nach dem 31. 10. 2023. Die festen Voraussetzungen
-    (`hindernis`) müssen ganz erfüllt sein; der Haushalt (Z 4) wird nach RS0133955 je Tag geprüft, und der Bonus
-    gebührt für die Tage mit Haushalt (Lesart zu RS0133088 im Dateikopf). -/
+    (`hindernis`) müssen ganz erfüllt sein; der Haushalt (Z 4) wird je Tag geprüft. An allen Tagen erfüllt:
+    Anspruch; an einem Teil: `anteiligOderKeiner` (RS0133955 gegen RS0133088, `## Spannungen`). -/
 def pruefen (f : Fall) : Ergebnis :=
   match hindernis f with
   | some .nichtModelliert => .nichtModelliert
@@ -568,7 +633,7 @@ def pruefen (f : Fall) : Ergebnis :=
     match tageMitHaushalt f.tage with
     | none => .offen
     | some 0 => .keinAnspruch .keinTagMitHaushalt
-    | some (n + 1) => .anspruch (n + 1)
+    | some (n + 1) => if n + 1 = f.dauer then .anspruch (n + 1) else .anteiligOderKeiner (n + 1)
 
 /-- Die Tage mit Haushalt sind nie mehr als die Tage der Liste. -/
 theorem tageMitHaushalt_le (ts : List Tageslage) (n : Nat) (h : tageMitHaushalt ts = some n) :
@@ -588,20 +653,37 @@ theorem hindernis_none_laenge (f : Fall) (h : hindernis f = none) : f.tage.lengt
   · rw [hindernis, ite_eq_left hl] at h
     cases h
 
-/-- Befund (RS0133955): Ein Anspruch umfasst nie mehr Tage als die gewählte Dauer, für jeden Fall. -/
-theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) (h : pruefen f = .anspruch n) : n ≤ f.dauer := by
-  unfold pruefen at h
+/-- Befund (RS0133955): Ein anteiliger Anspruch umfasst nie mehr Tage als die gewählte Dauer, ein fester Anspruch
+    genau die gewählte Dauer, für jeden Fall. -/
+theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) :
+    (pruefen f = .anteiligOderKeiner n → n ≤ f.dauer) ∧ (pruefen f = .anspruch n → n = f.dauer) := by
+  unfold pruefen
   cases hh : hindernis f with
-  | some x => cases x <;> simp [hh] at h
+  | some x => cases x <;> simp
   | none =>
-    rw [← hindernis_none_laenge f hh]
+    have hl := hindernis_none_laenge f hh
     cases ht : tageMitHaushalt f.tage with
-    | none => simp [hh, ht] at h
+    | none => simp
     | some k =>
       have := tageMitHaushalt_le _ _ ht
       cases k with
-      | zero => simp [hh, ht] at h
-      | succ k => simp [hh, ht] at h; omega
+      | zero => simp
+      | succ k =>
+        by_cases he : k + 1 = f.dauer
+        · simp [he]; omega
+        · simp [he]; omega
+
+/-- Nach dem Wortlaut des § 3 Abs 2 (Vergleich für `## Spannungen`): Der Bonus gebührt nur, wenn an mindestens 28
+    Tagen alle Voraussetzungen bestehen, und dann für diese Tage (Lesart des Wortlauts „ausschließlich“). -/
+def nachWortlaut (tageMitAllenVoraussetzungen : Nat) : Nat :=
+  if 28 ≤ tageMitAllenVoraussetzungen then tageMitAllenVoraussetzungen else 0
+
+/-- Nach RS0133955: für die Tage, an denen alle Voraussetzungen erfüllt sind. -/
+def nachRS0133955 (tageMitAllenVoraussetzungen : Nat) : Nat := tageMitAllenVoraussetzungen
+
+/-- Spannung: Bei 27 von 31 Tagen gibt der Wortlaut nichts, RS0133955 27 Tage; ab 28 Tagen stimmen beide überein. -/
+theorem wortlaut_und_rs0133955_verschieden :
+    nachWortlaut 27 ≠ nachRS0133955 27 ∧ nachWortlaut 28 = nachRS0133955 28 := by decide
 
 /-- Beispiel: ein Vater, Geburt im Dezember 2026, 31 Tage ab Tag 5, Antrag am Tag 20, alles erfüllt; `tage`
     gibt an jedem Tag den gemeinsamen Haushalt an, außer wo angegeben. -/
@@ -622,12 +704,14 @@ def beispiel (tage : List Tageslage) : Fall where
 /-- Alle Tage mit Haushalt: Anspruch auf 31 Tage. -/
 theorem beispiel_voll : pruefen (beispiel (List.replicate 31 .gemeinsamerHaushalt)) = .anspruch 31 := by decide
 
-/-- Befund (RS0133955): Ein Tag ohne Haushalt (am ersten Tag) kostet genau einen Tag. -/
-theorem ein_tag_ohne_haushalt_kostet_einen_tag :
-    pruefen (beispiel (.keinHaushalt :: List.replicate 30 .gemeinsamerHaushalt)) = .anspruch 30 := by decide
+/-- Befund: Fehlt am ersten Tag der Haushalt, bleibt offen, ob nach RS0133955 die übrigen 30 Tage gebühren oder
+    nach RS0133088 keiner. -/
+theorem ein_tag_ohne_haushalt :
+    pruefen (beispiel (.keinHaushalt :: List.replicate 30 .gemeinsamerHaushalt)) = .anteiligOderKeiner 30 := by
+  decide
 
 /-- Ausgänge der Gesamtprüfung: verspäteter Antrag, Unterbrechung zu kurz, offene Indikation, kein Tag mit
-    Haushalt, alte Geburt. -/
+    Haushalt, alte Geburt; dazu jeder weitere Grund und ein offenes Hindernis (`pruefen_gruende`). -/
 theorem pruefen_ausgaenge :
     pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with einlangen := 121 } =
       .keinAnspruch .antragVerspaetet ∧
@@ -638,5 +722,21 @@ theorem pruefen_ausgaenge :
     pruefen (beispiel (List.replicate 31 .keinHaushalt)) = .keinAnspruch .keinTagMitHaushalt ∧
     pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with geburtNachOktober2023 := false } =
       .nichtModelliert := by decide
+
+/-- Jeder weitere Grund und der Offen-Ausgang über eine offene Wertung (Mittelpunkt, Überhang). -/
+theorem pruefen_gruende :
+    let v := beispiel (List.replicate 31 .gemeinsamerHaushalt)
+    pruefen { v with dauer := 32 } = .keinAnspruch .tageNichtPassend ∧
+    pruefen { v with dauer := 32, tage := List.replicate 32 .gemeinsamerHaushalt } =
+      .keinAnspruch .dauerUnzulaessig ∧
+    pruefen { v with beginn := 61 } = .keinAnspruch .ausserhalbRahmen ∧
+    pruefen { v with schonBezogen := true } = .keinAnspruch .schonBezogen ∧
+    pruefen { v with kinderbetreuungsgeld := true } = .keinAnspruch .kinderbetreuungsgeld ∧
+    pruefen { v with familienbeihilfe := false } = .keinAnspruch .keineFamilienbeihilfe ∧
+    pruefen { v with aufenthalt := false } = .keinAnspruch .keinAufenthalt ∧
+    pruefen { v with mittelpunkt := .nein } = .keinAnspruch .keinMittelpunkt ∧
+    pruefen { v with vorbeschaeftigung := ⟨15, false, .keine⟩ } = .keinAnspruch .keineVorbeschaeftigung ∧
+    pruefen { v with mittelpunkt := .offen } = .offen ∧
+    pruefen { v with familienzeit := ⟨5, 37, false, .offen, .rueckkehr⟩ } = .offen := by decide
 
 end AustrianLawLean.FamZeitbG.Anspruch
