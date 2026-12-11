@@ -88,8 +88,9 @@ Entschädigungen oder Zinsen.“
 
 ## Rechtsprechung
 
-Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben keine Entscheidung; §§ 13 und 14 sind nicht
-als Norm abgefragt (Abfragen am 11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
+Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben keine Entscheidung, die Normabfrage „TNG“
+(alle Paragraphen, auch §§ 13 und 14) nur zwei Rechtssätze zum TNG 1997, keinen zu diesen Bestimmungen (Abfragen am
+11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
 
 ## Befunde
 
