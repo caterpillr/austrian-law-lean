@@ -20,6 +20,7 @@
 \usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{xcolor}
@@ -733,10 +734,20 @@ Webseite (\datei{site/dot.md}) und prüft mit \code{--pruefen}, dass die eingech
 Bewiesen ist dabei nicht nur das Rechtsmodell, sondern auch der Export selbst: Alle Knoten und Kanten erscheinen in den
 Zeilen des DOT-Texts (\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), und genau der Knoten des aktuellen Zustands wird
 markiert (\code{Pflicht.diagramm\_markiert\_zustand}). Drei Anwendungsmodule zeigen die Schablone und den Export im Einsatz:
-Nachfrist und Rücktritt nach §~918 ABGB (\datei{ABGB/Verzug.lean}), die Rücktrittsfrist nach §~3 KSchG
+Nachfrist und Rücktritt nach §~918 ABGB (\datei{ABGB/Verzug.lean}, Abbildung~\ref{fig:abgb-verzug}), die Rücktrittsfrist nach §~3 KSchG
 (\datei{KSchG/RuecktrittAblauf.lean}, mit bewiesener Äquivalenz zur bestehenden Fristrechnung) sowie die Eingriffsprüfung
 bei den Grundrechten (\datei{EMRK/EingriffAblauf.lean}, bei der jeder Pfad im Prüfungsergebnis endet und alle zehn Endknoten
 erreichbar sind).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig/abgb-verzug.pdf}
+  \caption{Graphviz-Export aus \datei{ABGB/Verzug.lean} (erzeugt aus \datei{site/dot/abgb-verzug.dot} mit
+    \code{dot -Grankdir=TB}): Leistungsfrist bis 31.~März 2027, Nachfrist 6.\ bis 20.~April 2027, Stichtag 21.~April 2027
+    ohne Leistung (ohne Hinderungsgrund). Fristabläufe sind gestrichelt, Endzustände doppelt umrahmt und farbig (erfüllt
+    grün, verletzt rot), der Zustand zum Stichtag durch einen dicken Rand markiert.}
+  \label{fig:abgb-verzug}
+\end{figure}
 
 \subsection{Anwendungen: Fragen, Fälle und Prüfungen}
 

@@ -20,6 +20,7 @@
 \usepackage[a4paper,margin=25mm,headheight=14pt]{geometry}
 \usepackage{microtype}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{xcolor}
@@ -782,10 +783,22 @@ To make such workflows readable, \datei{Grundlagen/Diagramm.lean} translates sta
 Not only the legal model, but the export itself is verified: every node and edge appears in the lines of the DOT
 output (\code{zeile\_knoten\_enthalten}, \code{zeile\_kante\_enthalten}), and exactly the node corresponding to the
 current state is highlighted (\code{Pflicht.diagramm\_markiert\_zustand}). Three application modules exercise the
-template and export: grace period and rescission for default under §~918 ABGB (\datei{ABGB/Verzug.lean}), consumer
-withdrawal under §~3 KSchG (\datei{KSchG/RuecktrittAblauf.lean}, with a proved equivalence to the existing deadline
-calculation), and fundamental-rights interference review (\datei{EMRK/EingriffAblauf.lean}, where every path ends in
-the review outcome and all ten terminal nodes are proved reachable).
+template and export: grace period and rescission for default under §~918 ABGB (\datei{ABGB/Verzug.lean},
+Figure~\ref{fig:abgb-verzug}), consumer withdrawal under §~3 KSchG (\datei{KSchG/RuecktrittAblauf.lean}, with a
+proved equivalence to the existing deadline calculation), and fundamental-rights interference review
+(\datei{EMRK/EingriffAblauf.lean}, where every path ends in the review outcome and all ten terminal nodes are proved
+reachable).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig/abgb-verzug.pdf}
+  \caption{Graphviz export from \datei{ABGB/Verzug.lean} (rendered from \datei{site/dot/abgb-verzug.dot} with
+    \code{dot -Grankdir=TB}; labels are in German as emitted by Lean): performance due by 31~March 2027, grace
+    period (\emph{Nachfrist}) 6--20~April 2027, reference date 21~April 2027 without performance (assuming no
+    impediment). Dashed edges denote deadline expiries, double borders mark terminal states (green = fulfilled, red
+    = breached), and the bold border highlights the state on the \emph{Stichtag}.}
+  \label{fig:abgb-verzug}
+\end{figure}
 
 \subsection{Applications: Questions, Cases, and Document Checks}
 
