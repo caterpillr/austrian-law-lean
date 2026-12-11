@@ -1,0 +1,93 @@
+import AustrianLawLean.EuWO.Wahlrecht
+import AustrianLawLean.EuWO.Wahlvorschlag
+import AustrianLawLean.EuWO.Mandatsverteilung
+
+/-!
+# Fragen: Europawahl
+
+Beispielfragen an die Module zur Europawahlordnung (`EuWO/Wahlrecht.lean`, `EuWO/Wahlvorschlag.lean`,
+`EuWO/Mandatsverteilung.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft.
+Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Europawahl
+
+/-! ## Wählen und kandidieren -/
+
+open EuWO.Wahlrecht in
+/-- **Frage:** Meine Tochter ist Österreicherin, lebt in Linz und wird am 11. Juni 2029 sechzehn. Darf sie bei einer
+    Europawahl am Sonntag, 10. Juni 2029 wählen?
+    **Antwort:** Nein, wahlberechtigt ist nur, wer am Tag der Wahl das 16. Lebensjahr vollendet hat (§ 10 EuWO,
+    Art 23a Abs 1 B-VG); wer am 10. Juni 2013 geboren ist, darf wählen (Lesart des Modells: das Lebensjahr ist mit
+    dem Beginn des Geburtstags vollendet). Angenommen: Stichtag 20. März 2029, kein Ausschluss vom Wahlrecht. -/
+theorem frage_sechzehn :
+    wahlberechtigt (inlaenderin ⟨2013, 6, 11⟩) stichtag2029 wahltag2029 = false ∧
+    wahlberechtigt (inlaenderin ⟨2013, 6, 10⟩) stichtag2029 wahltag2029 = true := by
+  decide
+
+open EuWO.Wahlrecht in
+/-- **Frage:** Ich bin Staatsangehörige eines anderen EU-Mitgliedstaats, 39 Jahre alt und lebe mit Hauptwohnsitz in
+    Wien. Darf ich bei der Europawahl in Österreich wählen und kandidieren, und bei der Nationalratswahl?
+    **Antwort:** Ja bei der Europawahl, wenn Sie nach § 5 EuWEG in die Europa-Wählerevidenz eingetragen werden können
+    (Antrag, Identitätsausweis, förmliche Erklärung): Dann sind Sie wahlberechtigt (§ 10 EuWO) und wählbar (§ 29
+    EuWO). Bei der Nationalratswahl nein, dort braucht es die österreichische Staatsbürgerschaft (§ 21 NRWO).
+    Angenommen: kein Ausschluss vom Wahlrecht oder von der Wählbarkeit. -/
+theorem frage_unionsbuergerin :
+    wahlberechtigt unionsbuergerin stichtag2029 wahltag2029 = true ∧
+    waehlbar unionsbuergerin stichtag2029 wahltag2029 = true ∧
+    NRWO.Wahlrecht.wahlberechtigt ⟨false, 39, false⟩ = false := by
+  decide
+
+/-! ## Wahlvorschlag -/
+
+open EuWO.Wahlvorschlag in
+/-- **Frage:** Unsere Liste hat 2 599 gültige Unterstützungserklärungen und die Unterschriften von zwei
+    Abgeordneten zum Nationalrat, rechtzeitig vorgelegt, Kostenbeitrag bezahlt. Bekommen wir eine Nachfrist?
+    **Antwort:** Nein, der Wahlvorschlag ist zurückzuweisen (§ 34 Abs 3 EuWO): Es braucht drei Abgeordnete oder ein
+    Mitglied des Europäischen Parlaments oder 2 600 Erklärungen; das Modell zählt die Wege nicht zusammen (Lesart
+    des „oder“ in § 30 Abs 2). Eine Frist zur Verbesserung wie bei der Bundespräsidentenwahl (§ 8 Abs 3 BPräsWG)
+    sieht die EuWO nicht vor; verbessert werden kann nur innerhalb der Vorlagefrist (§ 30 Abs 1). -/
+theorem frage_2599 :
+    pruefen { musterVorschlag with unterstuetzung := ⟨2, 0, 2599⟩ } = .zurueckweisenUnterstuetzung ∧
+    pruefen { musterVorschlag with unterstuetzung := ⟨3, 0, 0⟩ } = .entspricht := by
+  decide
+
+/-! ## Mandate und Vorzugsstimmen -/
+
+open EuWO.Mandatsverteilung NRWO.Mandatsverteilung in
+/-- **Frage:** Eine Partei hat bei der Europawahl mehr als 4 % der gültigen Stimmen. Bekommt sie damit sicher ein
+    Mandat?
+    **Antwort:** Nein. Über der Sperrklausel (§ 77 Abs 2 EuWO) ist sie, aber die Mandate verteilt § 77 Abs 4 bis 6
+    nach der Wahlzahl; bei 20 Mandaten sichert erst mehr als ein Einundzwanzigstel der Stimmen aller Parteien über
+    der Sperrklausel ein Mandat (`mandat_sicher`). Beispiel: mit 100 von 2 101 Stimmen (4,76 %) gegen eine Partei mit
+    2 001 kein Mandat, mit 101 Stimmen eines. Angenommen: 20 zu wählende Mitglieder. -/
+theorem frage_vier_prozent :
+    ueberVierProzent 100 2101 = true ∧
+    dhondtListe 2 20 (teilnehmend 2 (zweiParteien 100)) = [20, 0] ∧
+    dhondtListe 2 20 (teilnehmend 2 (zweiParteien 101)) = [19, 1] := by
+  decide
+
+open EuWO.Mandatsverteilung in
+/-- **Frage:** Ich stehe auf Platz 4 der Liste meiner Partei. Die Partei hat 1 000 000 Stimmen und bekommt ein
+    Mandat; ich habe 60 000 Vorzugsstimmen, mehr als jeder andere auf der Liste. Bekomme ich das Mandat?
+    **Antwort:** Ja. Mit mindestens 5 % der Stimmen der Partei (hier 50 000) wird das Mandat zuerst nach den
+    Vorzugsstimmen zugewiesen (§ 77 Abs 7 EuWO), gleich auf welchem Listenplatz. Mit 49 999 Vorzugsstimmen ginge es
+    an den Listenersten, wenn auch sonst niemand die Schwelle erreicht (§ 77 Abs 8). -/
+theorem frage_vorzugsstimmen :
+    gewaehlte 1000000 1 [30000, 20000, 0, 60000] = [3] ∧
+    gewaehlte 1000000 1 [30000, 20000, 0, 49999] = [0] := by
+  decide
+
+open EuWO.Wahlvorschlag in
+/-- **Frage:** Das Ergebnis der Europawahl wurde am Mittwoch, 27. Juni 2029 verlautbart. Wir haben unsere Anfechtung
+    am 4. Juli zur Post gegeben, sie kam am 5. Juli beim Verfassungsgerichtshof an. Ist das rechtzeitig?
+    **Antwort:** Nein. Die Anfechtung muss innerhalb einer Woche vom Tag der Verlautbarung eingebracht werden (§ 80
+    EuWO), die Tage des Postlaufs zählen mit (§ 84 Abs 2); letzter Tag war der 4. Juli. Die vier Wochen des § 68
+    VfGG gelten für die Europawahl nicht (VfGH WI-8/04). Angenommen: Sie vertreten einen veröffentlichten
+    Wahlvorschlag. -/
+theorem frage_anfechtung :
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 5) = false ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4) = true := by
+  decide
+
+end AustrianLawLean.Fragen.Europawahl

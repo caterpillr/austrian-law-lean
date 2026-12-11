@@ -1,0 +1,425 @@
+import AustrianLawLean.BPraesWG.Wahlvorschlag
+
+/-!
+# Europawahl: Stichtag, Wahlvorschlag, Unterstützung und Prüfung (§§ 2, 30, 31, 34 bis 38, 84 EuWO)
+
+Fassung: RIS, geltende Fassungen am 11. Dezember 2026 (Europawahlordnung – EuWO, BGBl. Nr. 117/1996,
+Gesetzesnummer 10001436). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+§ 2 EuWO (`NOR40137011`): „(1) Die Wahl ist von der Bundesregierung durch Verordnung im Bundesgesetzblatt
+auszuschreiben. Die Verordnung hat den Wahltag zu enthalten, der von der Bundesregierung im Einvernehmen mit dem
+Hauptausschuß des Nationalrats auf einen Sonntag oder gesetzlichen Feiertag festzusetzen ist. Die Verordnung hat
+weiters den Stichtag zu enthalten. (2) Der Stichtag darf nicht vor dem Tag der Ausschreibung der Wahl und nicht
+nach dem zweiundsiebzigsten Tag vor dem Wahltag liegen.“
+
+§ 30 EuWO (`NOR40250919`): „(1) Eine wahlwerbende Partei hat ihren Wahlvorschlag spätestens am
+vierundvierzigsten Tag vor dem Wahltag bis 17 Uhr der Bundeswahlbehörde vorzulegen. […] Fallen dem
+Bundeswahlleiter an einem rechtzeitig vorgelegten Wahlvorschlag offensichtliche Mängel auf, so hat der
+Bundeswahlleiter der wahlwerbenden Partei über ihr Verlangen die Möglichkeit zur Verbesserung einzuräumen, wobei
+die Wiedervorlage des verbesserten Wahlvorschlags gleichfalls innerhalb der für die Einbringung von
+Wahlvorschlägen vorgeschriebenen Frist erfolgen muß, und erst danach den Eingangsvermerk anzubringen. (2) Der
+Wahlvorschlag muss von wenigstens drei Abgeordneten zum Nationalrat oder von wenigstens einem auf Grund dieses
+Bundesgesetzes bei der letzten Wahl zum Europäischen Parlament gewählten Mitglied unterschrieben oder von 2 600
+Personen, die am Stichtag in der Europa-Wählerevidenz eingetragen und wahlberechtigt (§ 10) waren, unterstützt
+sein; hat ein Abgeordneter oder ein Mitglied mehrere Wahlvorschläge unterschrieben, so ist nur jene Unterschrift
+gültig, die sich auf dem ersteingebrachten Antrag befindet. […] (3) Die Unterstützungserklärung hat die
+Bestätigung der Gemeinde zu enthalten, dass die in der Erklärung genannte Person am Stichtag in der
+Europa-Wählerevidenz eingetragen und wahlberechtigt (§ 10) war. […] (5) Eine Bestätigung gemäß Abs. 3 darf für
+eine Person nur einmal ausgestellt werden.“
+
+§ 31 EuWO (`NOR40250920`): „(1) Der Wahlvorschlag hat zu enthalten: 1. die Parteibezeichnung in Worten sowie
+allenfalls eine Kurzbezeichnung bestehend aus nicht mehr als sieben Buchstaben, die ein Wort ergeben können;
+2. die Parteiliste, das ist ein Verzeichnis von höchstens 42 Bewerbern, in der beantragten, mit arabischen
+Ziffern bezeichneten Reihenfolge […]; 3. die Bezeichnung des zustellungsbevollmächtigten Vertreters (Vorname,
+Familienname, Beruf, Adresse), der die Voraussetzungen des § 29 erfüllen muss. (2) In den Wahlvorschlag darf ein
+Bewerber nur dann aufgenommen werden, wenn er hierzu seine Zustimmung schriftlich erklärt hat. […] (3) Ein
+Unionsbürger mit Hauptwohnsitz im Inland, der nicht die österreichische Staatsbürgerschaft besitzt, hat als
+Bewerber überdies bis zum vierundvierzigsten Tag vor der Wahl, 17.00 Uhr, […] eine förmliche Erklärung
+abzugeben […] (5) Die wahlwerbenden Parteien haben an den Bund einen Beitrag für die Kosten der Herstellung der
+amtlichen Stimmzettel in der Höhe von 3 600 Euro zu leisten. Der Betrag ist gleichzeitig mit der Vorlage des
+Wahlvorschlags (Abs. 1) bei der Bundeswahlbehörde bar zu erlegen. Anstelle des Barerlags kann auch die Vorlage
+eines Zahlungsbelegs treten, aus der die Einzahlung des Kostenbeitrags auf ein Konto des Bundesministeriums für
+Inneres hervorgeht. Wird der Kostenbeitrag nicht erlegt, so gilt der Wahlvorschlag als nicht eingebracht.“
+
+§ 34 EuWO (`NOR40202831`): „(1) Die Bundeswahlbehörde hat unverzüglich zu überprüfen, ob die eingelangten
+Wahlvorschläge von wenigstens drei Abgeordneten zum Nationalrat oder von einem auf Grund dieses Bundesgesetzes bei
+der letzten Wahl zum Europäischen Parlament gewählten Mitglied unterschrieben oder von der gemäß § 30 Abs. 2
+erforderlichen Zahl der Wahlberechtigten unterstützt sind und ob die in den Wahlvorschlägen vorgeschlagenen
+Bewerber wählbar sind. […] Die Bundeswahlbehörde hat, wenn ein Wahlberechtigter mehrere Wahlvorschläge
+unterstützt hat, dessen Unterstützung für den ersten eingelangten Wahlvorschlag als gültig anzuerkennen. Die
+Unterstützungen für die anderen Wahlvorschläge gelten als nicht eingebracht. (2) Eine Zurückziehung einzelner
+Unterstützungserklärungen nach Einlangen des Wahlvorschlags ist von der Bundeswahlbehörde nicht zur Kenntnis zu
+nehmen, es sei denn, daß der Unterstützende der Bundeswahlbehörde glaubhaft macht, daß er durch einen
+wesentlichen Irrtum oder durch arglistige Täuschung oder Drohung zur Unterstützung des Wahlvorschlags bestimmt
+worden ist, und die Zurückziehung der Unterstützungserklärung spätestens am einundvierzigsten Tag vor dem Wahltag
+erfolgt ist. (3) Weist ein Wahlvorschlag nicht die erforderliche Zahl von Unterstützungserklärungen auf oder
+entspricht er nicht den im § 31 Abs. 1 geforderten Voraussetzungen, so ist er spätestens am einunddreißigsten Tag
+vor dem Wahltag von der Bundeswahlbehörde zurückzuweisen. Bewerber, die nicht wählbar sind oder deren
+schriftliche Erklärungen nicht vorliegen, werden im Wahlvorschlag gestrichen. […]“
+
+§ 35 EuWO (`NOR40129406`): „[…] Ergänzungs-Wahlvorschläge sowie die Erklärung müssen jedoch spätestens am
+einundvierzigsten Tag vor dem Wahltag bis 17 Uhr bei der Bundeswahlbehörde einlangen.“
+
+§ 36 Abs 1 EuWO (`NOR40250921`): „Spätestens am einunddreißigsten Tag vor dem Wahltag hat die
+Bundeswahlbehörde die Wahlvorschläge abzuschließen. Falls eine Parteiliste überzählige Bewerber enthält, sind
+diese zu streichen. […]“
+
+§ 37 Abs 1 EuWO (`NOR40129408`): „[…] Diese Erklärung muss jedoch spätestens am vierunddreißigsten Tag vor dem
+Wahltag bis 17 Uhr bei der Bundeswahlbehörde einlangen […]“
+
+§ 38 EuWO (`NOR12015692`): „Wird ein Wahlvorschlag nicht veröffentlicht, so ist der Kostenbeitrag (§ 31 Abs. 5)
+zurückzuerstatten.“
+
+§ 80 EuWO (`NOR40116112`): „Innerhalb einer Woche vom Tag der Verlautbarung kann die Feststellung der
+Bundeswahlbehörde (§ 78) beim Verfassungsgerichtshof wegen jeder behaupteten Rechtswidrigkeit des Wahlverfahrens vom
+zustellungsbevollmächtigten Vertreter eines veröffentlichten Wahlvorschlags (§ 36) angefochten werden. […]“
+
+§ 84 EuWO (`NOR40137016`): „(1) Der Beginn und Lauf einer in diesem Bundesgesetz vorgesehenen Frist wird durch
+Sonntage oder gesetzliche Feiertage nicht behindert. Das gleiche gilt für Samstage und den Karfreitag. […] (2) Die
+Tage des Postlaufes werden in die Frist eingerechnet.“
+
+## Rechtsprechung
+
+Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchworte „Europawahlordnung“ (13 Treffer), Volltexte der
+Wahlanfechtungen gelesen.
+
+* **VfGH WI4/2024, 30. 7. 2024** (`ECLI:AT:VFGH:2024:WI4.2024`), Europawahl 2024: Eine Wählergruppe hatte einen
+  Wahlvorschlag „mit sechs Unterstützungserklärungen“ vorgelegt; die Bundeswahlbehörde wies ihn nach § 34 Abs 3
+  zurück. Der VfGH (Rz 6): „Da die anfechtungswerbende Wählergruppe somit – mangels Beibringung von 2.600
+  Unterstützungserklärungen – keinen dem Gesetz entsprechenden Wahlvorschlag vorgelegt hat, hat die
+  Bundeswahlbehörde den Wahlvorschlag gemäß §34 Abs3 EuWO zu Recht zurückgewiesen und nicht veröffentlicht.“ Das
+  bestätigt den Wortlaut (Quelle für `pruefen`). Darüber hinaus zur Anfechtung (Rz 3): „Dabei muss der
+  tatsächlichen Veröffentlichung die rechtlich gebotene Publizierung gleichgehalten werden“, und „Die
+  Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines nicht veröffentlichten Wahlvorschlages
+  betrifft lediglich die Überprüfung der Entscheidung, den Wahlvorschlag nicht zuzulassen und zu veröffentlichen“;
+  Rz 7: „Da der Wahlvorschlag der anfechtungswerbenden Wählergruppe zu Recht nicht veröffentlicht wurde, ist die
+  Anfechtung mangels Legitimation zurückzuweisen“ (Rechtsprechungssatz `anfechtung_wi4_2024`). Rz 5.2: Gegen die
+  Regelungen über Unterstützungserklärungen und den Wahlkostenbeitrag bestehen nach ständiger Rechtsprechung
+  „keine verfassungsrechtlichen Bedenken“.
+* **VfGH WI-8/04, 18. 8. 2004** (`ECLI:AT:VFGH:2004:WI8.2004`, VfSlg 17269), Europawahl 2004: Verlautbarung des
+  Ergebnisses am 30. Juni 2004, „Das Ende der Anfechtungsfrist iSd §80 erster Satz EuWO fiel somit auf den 7. Juli
+  2004. Die Anfechtung wurde jedoch erst am 23. Juli 2004 - also verspätet - beim Verfassungsgerichtshof
+  eingebracht.“ Die Frist sei „allein auf Grund dieser - speziellen - Regelung (lex specialis) des §80 erster Satz
+  EuWO zu beurteilen“; die vier Wochen des § 68 Abs 1 VfGG seien „ohne Relevanz“ (Rechtsprechungssatz
+  `anfechtung_wi8_04`).
+* Zum Kostenbeitrag des § 31 Abs 5 EuWO wurde keine Entscheidung gefunden. Die Rechtsprechung des VfGH zum
+  gleichlautenden letzten Satz des § 7 Abs 9 BPräsWG („Ein derartiger Mangel ist nicht verbesserungsfähig.“, VfGH
+  WI5/2016, `ECLI:AT:VFGH:2016:WI5.2016`, zitiert in `BPraesWG.Wahlvorschlag`) wird hier als **Analogie**
+  übernommen: Das Modell prüft den Kostenbeitrag zuerst.
+
+## Befunde
+
+* **Keine Nachfrist für Unterschriften (`zu_wenig_unterstuetzung_zurueckweisen`, `vergleich_bpraeswg`):**
+  Anders als § 8 Abs 3 BPräsWG (drei Tage Verbesserung bei 5 999 statt 6 000 Unterstützungserklärungen) ordnet
+  § 34 Abs 3 EuWO für einen Wahlvorschlag mit zu wenigen Unterstützungserklärungen die Zurückweisung an; eine
+  Verbesserung gibt es nur „über ihr Verlangen“ innerhalb der Vorlagefrist (§ 30 Abs 1). Im Modell wird ein
+  Wahlvorschlag mit 2 599 Erklärungen zurückgewiesen, gleich was danach geschieht.
+* **Die drei Wege des § 30 Abs 2 werden nicht zusammengezählt (`wege_nicht_addiert`):** Zwei Abgeordnete zum
+  Nationalrat und 2 599 Unterstützungserklärungen genügen nicht; drei Abgeordnete, ein Mitglied des Europäischen
+  Parlaments (gewählt bei der letzten Wahl nach der EuWO) oder 2 600 Erklärungen genügen je für sich (Lesart des
+  „oder“; das Gesetz sagt nicht ausdrücklich, dass gemischte Unterstützung nicht reicht).
+* **Wenigstens vier Wochen zum Sammeln (`sammelzeit_mindestens_28`):** Weil der Stichtag spätestens am 72. Tag
+  vor dem Wahltag liegt (§ 2 Abs 2) und der Wahlvorschlag spätestens am 44. Tag vorzulegen ist (§ 30 Abs 1),
+  liegen zwischen Stichtag und Ende der Vorlagefrist für jeden zulässigen Stichtag mindestens 28 Tage. Dass erst
+  ab dem Stichtag gesammelt werden kann, ist eine **Lesart** (die Gemeinde bestätigt nach § 30 Abs 3 die
+  Eintragung „am Stichtag“).
+* **Eine Woche, nicht vier (`anfechtung_wi8_04`):** Die Anfechtung muss binnen einer Woche nach der Verlautbarung
+  beim VfGH einlangen (§ 80 Satz 1, § 84 Abs 2); bei Verlautbarung am Mittwoch, 30. Juni 2004, war der 7. Juli der
+  letzte Tag, der 23. Juli zu spät, obwohl er innerhalb von vier Wochen lag.
+* **Wer zu Recht nicht veröffentlicht wurde, kann die Wahl nicht anfechten (`anfechtung_wi4_2024`):** für jeden
+  Wahlvorschlag mit weniger als 2 600 Unterstützungserklärungen (ohne Abgeordnete und Mitglieder des Europäischen
+  Parlaments), nach VfGH WI4/2024.
+* **Die Termine sind geordnet (`termine_geordnet`):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
+  förmliche Erklärung der Unionsbürger (44. Tag, 17 Uhr), Ergänzung und Zurückziehung einer Unterstützung
+  (41. Tag), Zurückziehung des Wahlvorschlags (34. Tag, 17 Uhr), Zurückweisung und Abschluss (spätestens
+  31. Tag).
+
+## Nicht modelliert
+
+* Welcher von mehreren Wahlvorschlägen die Unterschrift eines Abgeordneten oder die Unterstützung eines
+  Wahlberechtigten erhält (§ 30 Abs 2 zweiter Halbsatz, § 34 Abs 1 letzte Sätze: der erste eingebrachte bzw.
+  eingelangte); das Modell zählt nur gültige Unterschriften und Erklärungen.
+* Die Form der Unterstützungserklärung (§ 30 Abs 3 bis 5, Anlage 3), die förmliche Erklärung der Unionsbürger
+  im Einzelnen (§ 31 Abs 3, 4, 6 und 7), die Unterscheidbarkeit der Parteibezeichnungen (§ 32), der
+  zustellungsbevollmächtigte Vertreter (§ 33), die Zurückziehung im Einzelnen (§ 37: Unterschriften, Verzicht
+  aller Bewerber), die Veröffentlichung und Reihenfolge der Listen (§ 36 Abs 3 bis 6).
+* Die Rechtsfolge eines verspätet vorgelegten Wahlvorschlags: § 30 Abs 1 setzt die Frist, die EuWO nennt (anders
+  als § 8 Abs 3 BPräsWG) keine ausdrückliche Rechtsfolge. Das Modell gibt dafür einen eigenen Ausgang
+  `fristVersaeumt` aus und sagt nicht, ob der Vorschlag zurückzuweisen ist oder als nicht eingebracht gilt.
+* Ob eine Zurückziehung nach § 34 Abs 2 glaubhaft gemacht ist (Irrtum, Täuschung, Drohung): Wertung, nicht
+  modelliert; das Modell nimmt die Zahl der gültigen Unterstützungserklärungen als Eingabe.
+* Der Umfang der Anfechtung (Nichtigerklärung des ganzen Verfahrens oder eines Teils, § 80 Satz 2) und die
+  Entscheidung des VfGH in der Sache; das Modell sagt nur, ob die Anfechtung rechtzeitig und der Vertreter
+  legitimiert ist.
+* Die Berechnung der Tage vor dem Wahltag aus Kalenderdaten (siehe den Fall `Faelle/Europawahl.lean`) und die
+  Vorsorge der Behörden an Samstagen, Sonn- und Feiertagen (§ 84 Abs 1 Satz 3).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EuWO.Wahlvorschlag
+
+/-! ## Stichtag und Termine (§ 2 Abs 2, §§ 30, 31, 34, 35, 36, 37) -/
+
+/-- § 2 Abs 2: Der Stichtag liegt nicht vor dem Tag der Ausschreibung und nicht nach dem 72. Tag vor dem
+    Wahltag. Alle drei Tage als Tageszahlen (fortlaufend gezählte Tage); „nicht nach dem 72. Tag vor dem Wahltag“
+    heißt `stichtag ≤ wahltag - 72`, ganzzahlig `stichtag + 72 ≤ wahltag`. -/
+def stichtagZulaessig (ausschreibung stichtag wahltag : Nat) : Bool :=
+  ausschreibung ≤ stichtag && stichtag + 72 ≤ wahltag
+
+/-- Grenze des § 2 Abs 2 auf beiden Seiten (für jeden Wahltag ab dem 72. Tag der Zählung): Stichtag am 72. Tag
+    vor dem Wahltag zulässig, am 71. nicht; Stichtag am Tag der Ausschreibung zulässig, am Tag davor nicht. -/
+theorem stichtag_grenzen (w : Nat) (hw : 73 ≤ w) :
+    stichtagZulaessig (w - 72) (w - 72) w = true ∧ stichtagZulaessig (w - 72) (w - 71) w = false ∧
+    stichtagZulaessig (w - 72) (w - 73) w = false := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [stichtagZulaessig] <;> omega
+
+/-- Eine Handlung „spätestens am `frist`-ten Tag vor dem Wahltag bis 17 Uhr“ (§ 30 Abs 1: 44, § 31 Abs 3: 44,
+    § 35: 41, § 37 Abs 1: 34). `tageVorWahltag` zählt vom Wahltag zurück, `minute` ist die Uhrzeit in Minuten
+    nach Mitternacht. Lesart wie in `BPraesWG.Wahlvorschlag.rechtzeitig`: 17:00 ist noch rechtzeitig, 17:01
+    nicht. -/
+def bis17Uhr (frist tageVorWahltag minute : Nat) : Bool :=
+  frist < tageVorWahltag || (tageVorWahltag == frist && minute ≤ 17 * 60)
+
+/-- § 30 Abs 1: Vorlage spätestens am 44. Tag vor dem Wahltag bis 17 Uhr. -/
+def vorlageFrist : Nat := 44
+/-- § 35 letzter Satz: Ergänzungs-Wahlvorschläge spätestens am 41. Tag vor dem Wahltag bis 17 Uhr; § 34 Abs 2:
+    Zurückziehung einer Unterstützungserklärung spätestens am 41. Tag. -/
+def ergaenzungFrist : Nat := 41
+/-- § 37 Abs 1: Zurückziehung des Wahlvorschlags spätestens am 34. Tag vor dem Wahltag bis 17 Uhr. -/
+def zurueckziehungFrist : Nat := 34
+/-- § 34 Abs 3, § 36 Abs 1: Zurückweisung und Abschluss spätestens am 31. Tag vor dem Wahltag. -/
+def abschlussTag : Nat := 31
+/-- § 2 Abs 2: Der Stichtag liegt spätestens am 72. Tag vor dem Wahltag. -/
+def stichtagSpaetestens : Nat := 72
+
+/-- Grenze des § 30 Abs 1 beidseitig: am 44. Tag um 17:00 rechtzeitig, um 17:01 nicht; am 43. Tag zu jeder
+    Uhrzeit zu spät, am 45. auch um 23:59 rechtzeitig. -/
+theorem vorlage_grenze :
+    bis17Uhr vorlageFrist 44 (17 * 60) = true ∧ bis17Uhr vorlageFrist 44 (17 * 60 + 1) = false ∧
+    bis17Uhr vorlageFrist 43 0 = false ∧ bis17Uhr vorlageFrist 45 (23 * 60 + 59) = true := by
+  decide
+
+/-- Für jede Frist und jede Uhrzeit: Nach dem Frist-Tag (weniger Tage vor dem Wahltag) ist es zu spät, vor dem
+    Frist-Tag ist es rechtzeitig. -/
+theorem bis17Uhr_jede_uhrzeit (frist t minute : Nat) :
+    (t < frist → bis17Uhr frist t minute = false) ∧ (frist < t → bis17Uhr frist t minute = true) := by
+  constructor <;> intro h <;> simp [bis17Uhr] <;> omega
+
+/-- Ausgewiesen (Zahlen des Gesetzes): Die Termine liegen in dieser Reihenfolge vor dem Wahltag: Stichtag
+    spätestens am 72. Tag, Vorlage am 44., Ergänzung am 41., Zurückziehung des Vorschlags am 34., Abschluss am
+    31. Tag; für Ergänzungen bleiben nach dem Ende der Vorlagefrist drei Tage. -/
+theorem termine_geordnet :
+    abschlussTag < zurueckziehungFrist ∧ zurueckziehungFrist < ergaenzungFrist ∧
+    ergaenzungFrist < vorlageFrist ∧ vorlageFrist < stichtagSpaetestens ∧
+    vorlageFrist - ergaenzungFrist = 3 := by
+  decide
+
+/-- Zwischen einem zulässigen Stichtag (§ 2 Abs 2) und dem Tag, an dem die Vorlagefrist endet (44. Tag vor dem
+    Wahltag, § 30 Abs 1), liegen für jede Wahl mindestens 28 Tage (Tageszahlen); die Grenze ist scharf: Mit dem
+    spätesten Stichtag sind es genau 28. -/
+theorem sammelzeit_mindestens_28 (ausschreibung stichtag wahltag : Nat)
+    (h : stichtagZulaessig ausschreibung stichtag wahltag = true) :
+    stichtag + 28 ≤ wahltag - vorlageFrist := by
+  simp [stichtagZulaessig, vorlageFrist] at h ⊢; omega
+
+/-- Die Grenze von 28 Tagen wird erreicht: Wahltag am Tag 100, Stichtag am 28. (72 Tage davor), Ende der
+    Vorlagefrist am Tag 56. -/
+theorem sammelzeit_scharf :
+    stichtagZulaessig 20 28 100 = true ∧ 100 - vorlageFrist = 28 + 28 := by
+  decide
+
+/-! ## Unterstützung (§ 30 Abs 2, § 34 Abs 1) -/
+
+/-- Was § 30 Abs 2 zählt: gültige Unterschriften von Abgeordneten zum Nationalrat, von Mitgliedern des
+    Europäischen Parlaments, die bei der letzten Wahl auf Grund der EuWO gewählt wurden, und gültige
+    Unterstützungserklärungen (Personen, die am Stichtag in der Europa-Wählerevidenz eingetragen und
+    wahlberechtigt waren). -/
+structure Unterstuetzung where
+  /-- Gültige Unterschriften von Abgeordneten zum Nationalrat. -/
+  abgeordnete : Nat
+  /-- Gültige Unterschriften von Mitgliedern des Europäischen Parlaments (bei der letzten Wahl nach der EuWO
+      gewählt). -/
+  mitgliederEP : Nat
+  /-- Gültige Unterstützungserklärungen. -/
+  erklaerungen : Nat
+  deriving DecidableEq, Repr
+
+/-- § 30 Abs 2: wenigstens drei Abgeordnete zum Nationalrat oder wenigstens ein Mitglied des Europäischen
+    Parlaments oder 2 600 Unterstützungserklärungen. Lesart: Die drei Wege stehen je für sich („oder“), sie
+    werden nicht zusammengezählt. -/
+def ausreichend (u : Unterstuetzung) : Bool :=
+  3 ≤ u.abgeordnete || 1 ≤ u.mitgliederEP || 2600 ≤ u.erklaerungen
+
+/-- Grenzen des § 30 Abs 2 beidseitig, je Weg allein: 2 600 Erklärungen genügen, 2 599 nicht; drei Abgeordnete
+    genügen, zwei nicht; ein Mitglied des Europäischen Parlaments genügt, keines nicht. -/
+theorem unterstuetzung_grenzen :
+    ausreichend ⟨0, 0, 2600⟩ = true ∧ ausreichend ⟨0, 0, 2599⟩ = false ∧
+    ausreichend ⟨3, 0, 0⟩ = true ∧ ausreichend ⟨2, 0, 0⟩ = false ∧
+    ausreichend ⟨0, 1, 0⟩ = true ∧ ausreichend ⟨0, 0, 0⟩ = false := by
+  decide
+
+/-- Die Wege werden nicht addiert (Lesart des „oder“): Wer zwei Abgeordnete und 2 599 Erklärungen hat, hat
+    nicht genug, für jede Zahl von Erklärungen unter 2 600. -/
+theorem wege_nicht_addiert (e : Nat) (he : e < 2600) : ausreichend ⟨2, 0, e⟩ = false := by
+  simp [ausreichend]; omega
+
+/-! ## Prüfung durch die Bundeswahlbehörde (§ 31 Abs 5, § 34 Abs 3) -/
+
+/-- Ein vorgelegter Wahlvorschlag, wie ihn die Bundeswahlbehörde prüft. -/
+structure Vorschlag where
+  /-- Tag der Vorlage, gezählt vom Wahltag zurück. -/
+  tageVorWahltag : Nat
+  /-- Uhrzeit der Vorlage in Minuten nach Mitternacht. -/
+  minute : Nat
+  /-- Unterschriften und Unterstützungserklärungen (§ 30 Abs 2). -/
+  unterstuetzung : Unterstuetzung
+  /-- Der Vorschlag enthält Parteibezeichnung, Parteiliste und zustellungsbevollmächtigten Vertreter
+      (§ 31 Abs 1; Tatsache). -/
+  inhaltNachAbs1 : Bool
+  /-- Kostenbeitrag gleichzeitig erlegt oder Zahlungsbeleg vorgelegt (§ 31 Abs 5). -/
+  kostenbeitragErlegt : Bool
+  deriving DecidableEq, Repr
+
+/-- Ausgänge der Prüfung. -/
+inductive Pruefung where
+  /-- § 31 Abs 5 letzter Satz: ohne Kostenbeitrag gilt der Wahlvorschlag als nicht eingebracht. -/
+  | nichtEingebracht
+  /-- § 30 Abs 1: nach dem 44. Tag vor dem Wahltag, 17 Uhr, vorgelegt. Die EuWO nennt dafür keine ausdrückliche
+      Rechtsfolge; das Modell sagt nur, dass die Frist versäumt ist. -/
+  | fristVersaeumt
+  /-- § 34 Abs 3 Satz 1: zu wenige Unterschriften oder Unterstützungserklärungen; spätestens am 31. Tag vor dem
+      Wahltag zurückzuweisen. -/
+  | zurueckweisenUnterstuetzung
+  /-- § 34 Abs 3 Satz 1: Inhalt nach § 31 Abs 1 fehlt; ebenso zurückzuweisen. -/
+  | zurueckweisenInhalt
+  /-- Der Vorschlag entspricht den modellierten Voraussetzungen. -/
+  | entspricht
+  deriving DecidableEq, Repr
+
+/-- § 31 Abs 5, § 30 Abs 1, § 34 Abs 3: zuerst der Kostenbeitrag (wie beim BPräsWG nach VfGH WI5/2016, hier als
+    Analogie), dann die Frist, dann Unterstützung und Inhalt. Treffen mehrere Mängel zusammen, nennt das Modell
+    den ersten in dieser Reihenfolge. -/
+def pruefen (v : Vorschlag) : Pruefung :=
+  if !v.kostenbeitragErlegt then .nichtEingebracht
+  else if !bis17Uhr vorlageFrist v.tageVorWahltag v.minute then .fristVersaeumt
+  else if !ausreichend v.unterstuetzung then .zurueckweisenUnterstuetzung
+  else if !v.inhaltNachAbs1 then .zurueckweisenInhalt
+  else .entspricht
+
+/-- Ein Vorschlag ohne Mängel, am letzten Tag um 17 Uhr mit 2 600 Erklärungen vorgelegt. -/
+def musterVorschlag : Vorschlag :=
+  { tageVorWahltag := 44, minute := 17 * 60, unterstuetzung := ⟨0, 0, 2600⟩, inhaltNachAbs1 := true,
+    kostenbeitragErlegt := true }
+
+/-- Jeder Ausgang der Prüfung kommt vor. -/
+theorem pruefung_ausgaenge :
+    pruefen musterVorschlag = .entspricht ∧
+    pruefen { musterVorschlag with kostenbeitragErlegt := false } = .nichtEingebracht ∧
+    pruefen { musterVorschlag with minute := 17 * 60 + 1 } = .fristVersaeumt ∧
+    pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, 2599⟩ } = .zurueckweisenUnterstuetzung ∧
+    pruefen { musterVorschlag with inhaltNachAbs1 := false } = .zurueckweisenInhalt := by
+  decide
+
+/-- § 34 Abs 3: Ein rechtzeitig vorgelegter Vorschlag mit Kostenbeitrag, aber zu wenig Unterstützung, ist
+    zurückzuweisen, für jede Zahl von Erklärungen unter 2 600 (ohne Abgeordnete und Mitglieder des Europäischen
+    Parlaments); eine Nachfrist kennt die Bestimmung nicht. -/
+theorem zu_wenig_unterstuetzung_zurueckweisen (e : Nat) (he : e < 2600) :
+    pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, e⟩ } = .zurueckweisenUnterstuetzung := by
+  have h : ausreichend ⟨0, 0, e⟩ = false := by simp [ausreichend]; omega
+  simp [pruefen, musterVorschlag, bis17Uhr, vorlageFrist, h]
+
+/-- **Vergleich mit der Bundespräsidentenwahl** (Anwendung beider Modelle): Fehlt bei der Bundespräsidentenwahl
+    eine einzige der 6 000 Unterstützungserklärungen, entscheidet die Behebung binnen drei Tagen (§ 8 Abs 3
+    BPräsWG, `BPraesWG.Wahlvorschlag.unterstuetzungen_verbesserungsfaehig`); fehlt bei der Europawahl eine der
+    2 600, ist der Vorschlag nach § 34 Abs 3 EuWO zurückzuweisen. -/
+theorem vergleich_bpraeswg :
+    BPraesWG.Wahlvorschlag.entsprichtNachPruefung
+        { BPraesWG.Wahlvorschlag.musterVorschlag with unterstuetzungen := 5999 } true = true ∧
+      pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, 2599⟩ } = .zurueckweisenUnterstuetzung := by
+  decide
+
+/-- § 38: Wird ein Wahlvorschlag nicht veröffentlicht, ist der erlegte Kostenbeitrag (3 600 Euro, in Cent)
+    zurückzuerstatten; ohne Erlag gibt es nichts zurück. -/
+def rueckerstattung (kostenbeitragErlegt veroeffentlicht : Bool) : Nat :=
+  if kostenbeitragErlegt && !veroeffentlicht then 360000 else 0
+
+/-- § 38: alle vier Fälle. -/
+theorem rueckerstattung_faelle :
+    rueckerstattung true false = 360000 ∧ rueckerstattung true true = 0 ∧
+    rueckerstattung false false = 0 ∧ rueckerstattung false true = 0 := by
+  decide
+
+/-! ## Parteiliste (§ 31 Abs 1 Z 2 und Abs 2, § 34 Abs 3 Satz 2, § 36 Abs 1) -/
+
+/-- Ein Bewerber auf der Parteiliste, wie ihn die Bundeswahlbehörde prüft. -/
+structure Bewerber where
+  /-- Wählbar nach § 29 (siehe `EuWO.Wahlrecht.waehlbar`). -/
+  waehlbar : Bool
+  /-- Schriftliche Zustimmung liegt vor (§ 31 Abs 2). -/
+  zustimmung : Bool
+  deriving DecidableEq, Repr
+
+/-- § 34 Abs 3 Satz 2: Bewerber, die nicht wählbar sind oder deren schriftliche Erklärung nicht vorliegt, werden
+    gestrichen; § 36 Abs 1 Satz 2: überzählige Bewerber werden gestrichen. Lesart: Zuerst wird nach § 34 Abs 3
+    gestrichen (Prüfung „unverzüglich“), dann beim Abschluss nach § 36 Abs 1 alles hinter dem 42. Platz
+    (§ 31 Abs 1 Z 2: „höchstens 42 Bewerbern“). -/
+def abgeschlosseneListe (l : List Bewerber) : List Bewerber :=
+  (l.filter fun b => b.waehlbar && b.zustimmung).take 42
+
+/-- Nach dem Abschluss stehen nie mehr als 42 Bewerber auf einer Parteiliste (für jede Liste). -/
+theorem hoechstens_42 (l : List Bewerber) : (abgeschlosseneListe l).length ≤ 42 := by
+  simp only [abgeschlosseneListe, List.length_take]
+  exact Nat.min_le_left _ _
+
+/-- Ein ordnungsgemäßer Bewerber. -/
+def ok : Bewerber := ⟨true, true⟩
+
+/-- Reihenfolge der Streichungen (Lesart): 43 Bewerber, einer davon nicht wählbar: Nach der Streichung nach § 34
+    Abs 3 bleiben 42, kein Bewerber ist überzählig. Sind alle 43 in Ordnung, fällt der 43. weg. -/
+theorem streichung_reihenfolge :
+    (abgeschlosseneListe (List.replicate 5 ok ++ [⟨false, true⟩] ++ List.replicate 37 ok)).length = 42 ∧
+    (abgeschlosseneListe (List.replicate 43 ok)).length = 42 ∧
+    (abgeschlosseneListe (List.replicate 42 ok)).length = 42 ∧
+    (abgeschlosseneListe (List.replicate 41 ok ++ [⟨true, false⟩])).length = 41 := by
+  decide
+
+/-! ## Anfechtung (§ 80, § 84 Abs 2) -/
+
+/-- § 80 Satz 1 mit § 84 Abs 2: Die Anfechtung muss „innerhalb einer Woche vom Tag der Verlautbarung“ beim VfGH
+    einlangen (Tage des Postlaufs zählen mit). Tageszahlen (`AVG.Fristen.tagNr`). Lesart nach VfGH WI-8/04
+    (Verlautbarung am 30. Juni, Fristende am 7. Juli): Die Frist endet an dem Tag, der eine Woche nach dem Tag der
+    Verlautbarung dieselbe Benennung trägt. -/
+def anfechtungRechtzeitig (verlautbarung einlangen : Nat) : Bool :=
+  einlangen ≤ verlautbarung + 7
+
+/-- **Rechtsprechungssatz** (VfGH WI-8/04, `ECLI:AT:VFGH:2004:WI8.2004`): Verlautbarung am 30. Juni 2004; eine
+    Anfechtung, die am 7. Juli 2004 einlangt, ist rechtzeitig, eine am 8. Juli nicht, die am 23. Juli eingebrachte
+    war verspätet, obwohl sie nur 23 Tage nach der Verlautbarung kam, also innerhalb der vier Wochen des § 68 Abs 1
+    VfGG, die nach dem VfGH für die Europawahl nicht gelten. -/
+theorem anfechtung_wi8_04 :
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2004 6 30) (AVG.Fristen.tagNr 2004 7 7) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2004 6 30) (AVG.Fristen.tagNr 2004 7 8) = false ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2004 6 30) (AVG.Fristen.tagNr 2004 7 23) = false ∧
+    AVG.Fristen.tagNr 2004 7 23 - AVG.Fristen.tagNr 2004 6 30 = 23 := by
+  decide
+
+/-- § 80 Satz 1 mit VfGH WI4/2024 Rz 3: Anfechten kann der Vertreter eines veröffentlichten Wahlvorschlags; der
+    tatsächlichen Veröffentlichung steht die rechtlich gebotene gleich, im Modell ein Vorschlag, der nach `pruefen`
+    dem Gesetz entspricht. -/
+def anfechtungsberechtigt (veroeffentlicht : Bool) (v : Vorschlag) : Bool :=
+  veroeffentlicht || pruefen v == .entspricht
+
+/-- **Rechtsprechungssatz** (VfGH WI4/2024, `ECLI:AT:VFGH:2024:WI4.2024`, Rz 6 und 7): Ein nicht veröffentlichter
+    Wahlvorschlag mit weniger als 2 600 Unterstützungserklärungen (sonst wie `musterVorschlag`) wurde zu Recht
+    zurückgewiesen; sein Vertreter ist zur Anfechtung der Wahl nicht legitimiert, für jede solche Zahl. Ein
+    veröffentlichter Vorschlag und ein zu Unrecht nicht veröffentlichter (mit 2 600 Erklärungen) geben die
+    Legitimation. -/
+theorem anfechtung_wi4_2024 (e : Nat) (he : e < 2600) :
+    anfechtungsberechtigt false { musterVorschlag with unterstuetzung := ⟨0, 0, e⟩ } = false ∧
+    anfechtungsberechtigt false musterVorschlag = true ∧
+    anfechtungsberechtigt true { musterVorschlag with unterstuetzung := ⟨0, 0, e⟩ } = true := by
+  refine ⟨?_, by decide, by simp [anfechtungsberechtigt]⟩
+  simp [anfechtungsberechtigt, zu_wenig_unterstuetzung_zurueckweisen e he]
+
+end AustrianLawLean.EuWO.Wahlvorschlag
