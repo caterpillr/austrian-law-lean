@@ -353,6 +353,13 @@ theorem uv_mindest_hoeher :
     bgl hundertsaetze2026 2000 mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 = 109121 := by
   decide
 
+/-- Beispiel (Review PR #850, hält die festen Beträge der Verordnung fest): Art. 1 § 6 Z 1 bis 3 der Verordnung BGBl. II
+    Nr. 263/2025 setzt 2026 die Mindestbeitragsgrundlagen des § 23 Abs 10 lit a sublit ab, ba und bb auf 1 091,21, 1 091,21
+    und 2 050,52 Euro (Cent); die Option in der Unfallversicherung liegt über der Mindestgrundlage ohne Option. -/
+example : mindestUv2026 = 109121 ∧ mindestOptionPv2026 = 109121 ∧ mindestOptionUv2026 = 205052 ∧
+    mindestUv2026 < mindestOptionUv2026 := by
+  decide
+
 /-- Befund: Die Option führt zu einer Grundlage zwischen Mindest- und Höchstbeitragsgrundlage. -/
 theorem option_zwischen (mind hoechst : Nat) (j : GSVG.Beitragsgrundlage.Jahr) (h : mind ≤ hoechst) :
     mind ≤ bglOption mind hoechst j ∧ bglOption mind hoechst j ≤ hoechst :=
@@ -395,6 +402,12 @@ theorem hundertsaetze2027_az1000 : hundertsaetze2027 1000 = hundertsaetze2026 :=
 /-- Beispiel (Nicht-Leerheit): Bei Aufwertungszahl 1,050 (zur Veranschaulichung, keine Prognose) ist der erste
     Hundertsatz 2027 27,96466 (26,63301 mal 1,05). -/
 example : (hundertsaetze2027 1050).s1 = 2796466 := by
+  decide
+
+/-- Beispiel (Review PR #850, hält die Rundung der Aufwertung fest, Annahme 3): Bei der Aufwertungszahl 1,002 (zur
+    Veranschaulichung, keine Prognose) sind 26,63301 mal 1,002 genau 26,68627602, kaufmännisch auf fünf Dezimalstellen
+    gerundet 26,68628 (nicht abgeschnitten 26,68627); der zweite Hundertsatz 29,59227 mal 1,002 gibt 29,65145. -/
+example : (hundertsaetze2027 1002).s1 = 2668628 ∧ (hundertsaetze2027 1002).s2 = 2965145 := by
   decide
 
 /-! ## Sprungstellen und Grenzbetrag für jeden Einheitswert (2026)

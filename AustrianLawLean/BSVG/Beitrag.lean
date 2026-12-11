@@ -90,9 +90,10 @@ XXVIII. GP (https://www.parlament.gv.at/dokument/XXVIII/I/815/fname_1794029.pdf)
 Anführungszeichen hier einfach gesetzt) und „§ 424. § 24 Abs. 6
 in der Fassung des Bundesgesetzes BGBI. I Nr. xxx/2026 tritt mit 1. Jänner 2027 in Kraft.“ Der Nationalrat hat ihn laut
 Parlamentsseite zu 1166/A am 10. 12. 2026 beschlossen (110. Sitzung); kundgemacht ist er am 11. 12. 2026 nicht (RIS,
-§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent). Der Text des Beschlusses ist der des Ausschussberichts; ob das
-Plenum ihn geändert hat, ist nicht geprüft (der Abänderungsantrag im Plenum liegt nur als Scan vor und wurde nicht
-gelesen). Maßgeblich wird erst die Kundmachung.
+§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent). Der Text des Beschlusses ist der des Ausschussberichts. Der
+Abänderungsantrag 68/AAA wurde im Ausschuss am 2. 12. 2026 angenommen und ändert nur die Nummer der Schlussbestimmung
+(§ 424 statt § 423, „redaktionelles Versehen“, Bericht 815 d.B.), nicht die Sätze; im Plenum verzeichnet die Parlamentsseite
+zu 1166/A keinen Abänderungsantrag (das Plenarprotokoll ist nicht gelesen). Maßgeblich wird erst die Kundmachung.
 
 **Modell:** Das Modell folgt dem Wortlaut im RIS: 9,36 Prozent selbst, 7,64 Prozent aus Mitteln der
 Pensionsversicherung, zusammen 17,00 Prozent (`aufschub2027_luecke`, für jede Beitragsgrundlage
@@ -406,6 +407,12 @@ theorem entfall_materialien :
     entfall 1700 = 764 ∧ 1700 - entfall 1700 = 936 ∧
     entfall 2000 = 899 ∧ 2000 - entfall 2000 = 1101 ∧
     entfall pvSelbst2027 = 782 ∧ pvSelbst2027 - entfall pvSelbst2027 = 958 := by
+  decide
+
+/-- Beispiel (Review PR #850, hält die Konstante 44,956 Prozent der Erläuterungen am Rand der Rundung fest; die Sätze sind
+    fiktiv): Bei 11,20 Prozent ergeben 44,956 Prozent rund 5,0351 und damit kaufmännisch 5,04 Prozent (mit 44,955 Prozent
+    5,03); bei 11,40 Prozent ergeben 44,956 Prozent rund 5,1250 und damit 5,12 Prozent (mit 44,957 Prozent 5,13). -/
+example : entfall 1120 = 504 ∧ 1120 - entfall 1120 = 616 ∧ entfall 1140 = 512 ∧ 1140 - entfall 1140 = 628 := by
   decide
 
 /-- § 24 Abs 6 BSVG in der Fassung des Gesetzesbeschlusses des Nationalrates vom 10. Dezember 2026 (815 d.B.

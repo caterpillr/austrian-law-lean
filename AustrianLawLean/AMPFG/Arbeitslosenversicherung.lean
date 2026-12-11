@@ -346,6 +346,14 @@ theorem uebergang_neu :
     anteilDnUebergang .neu .zwei 2027 = 200 ∧ anteilDnUebergang .neu .drei 2027 = 295 := by
   decide
 
+/-- Befund (Review PR #850, hält die übrigen Zeilen der Tabelle des § 11 Abs 6 fest): Für am 31. Dezember 2026 bestehende
+    Dienstverhältnisse beträgt der Satz der Z 2 (zweite Stufe) 1,5 vH (2027), 2,0 vH (2028) und 2,5 vH (2029), der der Z 3
+    (dritte Stufe) 2,5 vH (2027). -/
+theorem uebergang_bestehend_zwei_drei :
+    anteilDnUebergang .bestehend .zwei 2027 = 150 ∧ anteilDnUebergang .bestehend .zwei 2028 = 200 ∧
+    anteilDnUebergang .bestehend .zwei 2029 = 250 ∧ anteilDnUebergang .bestehend .drei 2027 = 250 := by
+  decide
+
 /-- Befund (Lesart): In nicht genannten Jahren und Stufen gilt der normale Satz von 2,95 vH. -/
 theorem nicht_genannt_normal :
     anteilDnUebergang .bestehend .zwei 2030 = 295 ∧ anteilDnUebergang .neu .eins 2029 = 295 ∧
