@@ -50,11 +50,16 @@ open WaffG.Dokumente in
     eine Repetierflinte. Habe ich Anspruch auf die Waffenbesitzkarte? Und ohne Jagdkarte?
     **Antwort:** Ja, mit gültiger Jagdkarte und Nachweis der Erforderlichkeit für die Jagd genügt das
     vollendete 21. Lebensjahr (§ 21 Abs 1a WaffG), und die Jagd ist eine Rechtfertigung (§ 22 Abs 1
-    Z 3). Ohne Jagdkarte nein, dann wäre das Mindestalter 25 (§ 21 Abs 1). -/
+    Z 3). Ohne Jagdkarte nein, dann wäre das Mindestalter 25 (§ 21 Abs 1).
+    **Annahmen** (Wertungen, hier ausdrücklich entschieden): Es sprechen keine Tatsachen für einen verfassungsgefährdenden Angriff
+    (§ 21 Abs 1 Satz 1), der Nachweis der jagdlichen Erforderlichkeit gilt als erbracht (§ 21 Abs 1a), und für den Beruf ist der
+    Besitz nicht erforderlich (§ 21 Abs 1 Satz 2). Bliebe eine dieser Wertungen offen, wäre die Antwort `Entscheidung.offen`, wo es
+    darauf ankommt (siehe `WaffG.Dokumente.ausstellung_offen_beispiele`). -/
 theorem frage_jungjaeger_wbk :
-    waffenbesitzkarte { alter := 22, ewr := true, jagdkarte := true, jagdErforderlich := true,
-                        jagdOderSport := true } = .anspruch ∧
-    waffenbesitzkarte { alter := 22, ewr := true, jagdOderSport := true } = .versagt := by
+    waffenbesitzkarte { alter := 22, ewr := true, jagdkarte := true, jagdErforderlich := .ja,
+                        jagdOderSport := true, verfassungsgefaehrdung := .nein, berufErforderlich := .nein } = .anspruch ∧
+    waffenbesitzkarte { alter := 22, ewr := true, jagdOderSport := true, verfassungsgefaehrdung := .nein,
+                        berufErforderlich := .nein } = .versagt := by
   decide
 
 open WaffG.Dokumente in

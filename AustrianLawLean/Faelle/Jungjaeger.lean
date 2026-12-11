@@ -61,7 +61,9 @@ WaffG 1996 § 7 (`NOR12066044`), § 8 (`NOR40271898`), § 17 (`NOR40271905`), §
 ## Nicht modelliert
 
 * Die Prognose nach § 8 Abs 1 (angenommen gut), ob Jonas die Jagd als Rechtfertigung glaubhaft macht und
-  den Nachweis der Erforderlichkeit erbringt (angenommen ja), Tilgung der Verurteilung.
+  den Nachweis der Erforderlichkeit erbringt (angenommen ja; eine Wertung, `jagdErforderlich := .ja`), ob Tatsachen die
+  Annahme eines verfassungsgefährdenden Angriffs rechtfertigen (angenommen nein; Wertung `verfassungsgefaehrdung := .nein`) und ob der
+  Besitz für den Beruf erforderlich ist (angenommen nein; Wertung `berufErforderlich := .nein`), Tilgung der Verurteilung.
 * Das Verfahren, die Verwahrung (§ 15), Munition (§ 31), ein Waffenverbot nach § 12 WaffG wegen der
   Rauferei (Modul `WaffG.Waffenverbot`; hier angenommen: keines), die jagdrechtlichen Voraussetzungen der Jagdkarte (Landesrecht).
 
@@ -109,10 +111,14 @@ theorem jonas_verlaesslichkeit :
     pruefen { jonas with prognoseGut := false } = .nichtVerlaesslich .abs1 := by
   decide
 
-/-- Jonas als Antragsteller: 23 Jahre, EWR-Bürger, Jagdkarte, Jagd erforderlich und Rechtfertigung. -/
+/-- Jonas als Antragsteller: 23 Jahre, EWR-Bürger, Jagdkarte, Jagd erforderlich und Rechtfertigung. **Annahmen** (Wertungen, hier
+    ausdrücklich entschieden): Jonas macht den Nachweis der jagdlichen Erforderlichkeit (`jagdErforderlich := .ja`), keine Tatsachen
+    sprechen für einen verfassungsgefährdenden Angriff (`verfassungsgefaehrdung := .nein`), und der Besitz ist für seinen Beruf nicht
+    erforderlich (`berufErforderlich := .nein`). Mit der Voreinstellung `offen` wäre das Ergebnis von `waffenbesitzkarte` bei diesen
+    Wertungen `Entscheidung.offen` (siehe `WaffG.Dokumente.ausstellung_offen_beispiele`). -/
 def antrag : Antragsteller :=
   { alter := 23, ewr := true, verlaesslich := verlaesslich jonas, jagdkarte := true,
-    jagdErforderlich := true, jagdOderSport := true }
+    jagdErforderlich := .ja, jagdOderSport := true, verfassungsgefaehrdung := .nein, berufErforderlich := .nein }
 
 /-- Teil 3: Jonas hat Anspruch auf die Waffenbesitzkarte (Mindestalter 21 wegen der Jagdkarte). Wäre er
     22 ohne Jagdkarte, ginge es nicht (Mindestalter 25): weder Anspruch noch Ermessen. Wäre er
@@ -120,7 +126,7 @@ def antrag : Antragsteller :=
     Jagdkarte hätte keinen Anspruch, aber die Ausstellung läge im Ermessen. -/
 theorem jonas_waffenbesitzkarte :
     waffenbesitzkarte antrag = .anspruch ∧
-    waffenbesitzkarte { antrag with alter := 22, jagdkarte := false, jagdErforderlich := false }
+    waffenbesitzkarte { antrag with alter := 22, jagdkarte := false, jagdErforderlich := .nein }
       = .versagt ∧
     waffenbesitzkarte
       { antrag with verlaesslich :=
