@@ -98,10 +98,10 @@ open Grundlagen.Datum in
     **Antwort:** Nein. Beginnt sie am 31. Jänner 2026, endet sie am 31. Juli 2026, nach 181 Tagen, einen Tag vor Ablauf
     von 26 Wochen. Allgemein ist eine Frist von sechs Monaten rechnerisch 181 bis 184 Tage lang (`monate_laenge`, für
     gültige Daten ab 2000); 184 Tage sind es etwa vom 1. März 2027 bis 1. September 2027. -/
-theorem frage_sechs_monate :
+theorem frage_sechs_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    (toTag d + 181 ≤ toTag (plusMonate d 6) ∧ toTag (plusMonate d 6) ≤ toTag d + 184) ∧
     plusMonate ⟨2026, 1, 31⟩ 6 = ⟨2026, 7, 31⟩ ∧ toTag (plusMonate ⟨2026, 1, 31⟩ 6) = toTag ⟨2026, 1, 31⟩ + 181 ∧
-    toTag (plusMonate ⟨2027, 3, 1⟩ 6) = toTag ⟨2027, 3, 1⟩ + 184 ∧
-    monateUntergrenze 6 = 181 ∧ monateObergrenze 6 = 184 := by
-  decide
+    toTag (plusMonate ⟨2027, 3, 1⟩ 6) = toTag ⟨2027, 3, 1⟩ + 184 :=
+  ⟨monate_laenge d 6 hd h2000, by decide, by decide, by decide⟩
 
 end AustrianLawLean.Fragen.Monatsfrist

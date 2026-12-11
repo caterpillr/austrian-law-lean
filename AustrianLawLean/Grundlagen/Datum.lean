@@ -39,13 +39,14 @@ monatsgenau verwendet.
   Frist eines späteren Beginns rechnerisch nicht früher; wegen der Klemmregel nicht streng
   (`plusMonate_nicht_streng`: 30. und 31. Jänner 2023 plus ein Monat sind beide der 28. Februar 2023).
   Ebenso in der Zahl der Monate (`plusMonate_mono_monate`): Mehr Monate enden rechnerisch nicht früher.
-* **Frist von `n` Monaten, scharf (`monate_laenge`):** Für jedes gültige Datum ab 2000 und jedes `n` liegt das
+* **Frist von `n` Monaten, scharf bis 24 Monate (`monate_laenge`):** Für jedes gültige Datum ab 2000 und jedes `n` liegt das
   rechnerische Ende von `n` Monaten zwischen `monateUntergrenze n` und `monateObergrenze n` Tagen nach dem Beginn:
   zwei Monate 59 bis 62 Tage (nicht 56 bis 62, wie die einfache Schranke `28 · n` bis `31 · n` sagen würde), drei Monate
   89 bis 92, sechs Monate 181 bis 184. Die untere Schranke wird für jedes `n` bis 24 erreicht, die obere für jedes `n`
   bis 23 (`monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`). Zwölf Monate mehr sind immer 365 oder 366 Tage
   mehr (`plusMonate_zwoelf_mehr`), zwei Jahre 730 oder 731 Tage (`zwei_jahre_laenge`, scharf; die allgemeine obere
-  Schranke sagt dort 732). Für mehr als 24 Monate sind die Schranken richtig, aber nicht als scharf bewiesen.
+  Schranke sagt dort 732). Für mehr als 24 Monate sind die Schranken richtig; die untere ist dort nicht als scharf
+  bewiesen, die obere ist es schon bei 24 Monaten nicht.
 
 ## Prüfung der Zählung
 
@@ -838,7 +839,7 @@ theorem jahresfrist_grenzen :
     toTag (plusJahre ⟨2023, 3, 1⟩ 1) = toTag ⟨2023, 3, 1⟩ + 366 := by
   decide
 
-/-! ## Länge einer Frist von `n` Monaten (scharfe Schranken)
+/-! ## Länge einer Frist von `n` Monaten (scharfe Schranken bis 24 Monate)
 
 `monatsfrist_laenge` und `jahresfrist_laenge` behandeln einen Monat und ein Jahr. Für `n` Monate ist die Schranke
 `28 · n` bis `31 · n` zwar richtig, aber ab zwei Monaten nicht scharf (zwei Monate sind 59 bis 62 Tage, nicht 56 bis 62).
@@ -846,7 +847,7 @@ Die scharfen Schranken stehen in `monateUntergrenze` und `monateObergrenze`; `mo
 gültige Datum ab 2000 und jedes `n`, `monate_untergrenze_erreicht` und `monate_obergrenze_erreicht` zeigen, für welche
 `n` sie erreicht werden. -/
 
-/-- Ein Jahr weiter im selben Monat (Tag `t`, mit Klemmregel in beiden Jahren) sind es 365 oder 366 Tage, auch im Februar
+/-- Ein Jahr weiter im selben Monat (Jahr `j` ab 2000, Tag `t`, mit Klemmregel in beiden Jahren) sind es 365 oder 366 Tage, auch im Februar
     (29. Februar 2024 zum 28. Februar 2025: 365 Tage; 28. Februar 2023 mit `t = 29` zum 29. Februar 2024: 366 Tage). -/
 theorem jahr_weiter (j m t : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) (ht : 1 ≤ t) :
     toTag ⟨j, m, min t (tageImMonat j m)⟩ + 365 ≤ toTag ⟨j + 1, m, min t (tageImMonat (j + 1) m)⟩ ∧
@@ -906,8 +907,9 @@ def monateUntergrenze (n : Nat) : Nat := 365 * (n / 12) + monateUntergrenzeRest 
 
 /-- Obere Schranke in Tagen für eine Frist von `n` Monaten: 366 Tage je volle zwölf Monate und für den Rest
     `monateObergrenzeRest` (zwei Monate 62, drei Monate 92, sechs Monate 184, zwölf Monate 366). Scharf für `n` bis 23
-    (`monate_obergrenze_erreicht`); ab 24 Monaten nicht mehr, weil nicht zwei aufeinanderfolgende Jahre Schaltjahre sein
-    können (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). -/
+    (`monate_obergrenze_erreicht`); bei 24 Monaten nicht mehr, weil nicht zwei aufeinanderfolgende Jahre Schaltjahre sein
+    können (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). Für mehr als 24 Monate ist
+    die Schranke richtig (`monate_laenge`), ob sie erreicht wird, ist nicht bewiesen. -/
 def monateObergrenze (n : Nat) : Nat := 366 * (n / 12) + monateObergrenzeRest (n % 12)
 
 /-- Die Schranken für weniger als zwölf Monate (Hilfssatz zu `monate_laenge`). Der Beweis geht alle Paare aus Monat des
@@ -979,8 +981,8 @@ theorem monate_untergrenze_erreicht :
 
 /-- **Die obere Schranke wird für jedes `n` von 1 bis 23 erreicht**, je nach `n` beim Beginn am 1. März, 1. Juli oder
     1. Mai 2027 (ohne Klemmung, mit dem Schalttag 29. Februar 2028 in der Frist, sobald sie über ihn reicht): etwa zwei
-    Monate ab 1. Juli 2027 (Juli und August, 62 Tage), sechs Monate ab 1. März 2027 (184 Tage). Für `n = 0` ist sie 0
-    (`plusMonate d 0 = d`). Geprüft an diesen Daten (Kernel-`decide`). -/
+    Monate ab 1. Juli 2027 (Juli und August, 62 Tage), sechs Monate ab 1. März 2027 (184 Tage). Für `n = 0` sind beide
+    Schranken 0 (`monate_laenge` mit `n = 0`: Länge 0). Geprüft an diesen Daten (Kernel-`decide`). -/
 theorem monate_obergrenze_erreicht :
     (∀ n ∈ [1, 3, 5, 6, 8, 10, 11, 12, 13, 15, 17, 18, 20, 22, 23],
       toTag (plusMonate ⟨2027, 3, 1⟩ n) = toTag ⟨2027, 3, 1⟩ + monateObergrenze n) ∧

@@ -78,8 +78,8 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
   Vorhinein“, siehe Annahmen). Verzichtet die Arbeitnehmerin auf Ersuchen der Arbeitgeberin, ist der Tag doppelt zu bezahlen (`verzicht_doppelt`).
 * **Verjährung nach zwei Jahren (`verjaehrung_grenzen`):** Für ein Urlaubsjahr, das am 31. 12. 2026 endet, läuft die Frist bis 31. 12. 2028 einschließlich; am
   1. 1. 2029 ist der Anspruch verjährt; eine Karenz verlängert die Frist um ihre Dauer (Lesart: Tag gleicher Benennung, Annahme 3).
-* **Verjährung allgemein (`karenz_nie_frueher`, `verjaehrt_bleibt`, `verjaehrung_tage`):** Für jedes Ende des Urlaubsjahres ab 2000 und jeden Stichtag
-  im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren; verjährt bleibt verjährt; ohne Karenz ist der Anspruch bis 730 Tage nach dem
+* **Verjährung allgemein (`karenz_nie_frueher`, `verjaehrt_bleibt`, `verjaehrung_tage`):** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden
+  gültigen Stichtag (für `verjaehrung_tage` ab 2000) im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren; verjährt bleibt verjährt; ohne Karenz ist der Anspruch bis 730 Tage nach dem
   Ende des Urlaubsjahres nie verjährt und ab dem 732. Tag immer, am 731. Tag je nachdem, ob ein 29. Februar in der Frist liegt (`verjaehrung_tag_731`).
   Das folgt aus der Monatsrechnung in `Grundlagen.Datum` (`Grundlagen.Datum.plusMonate_mono_monate`, `Grundlagen.Datum.zwei_jahre_laenge`) und gilt mit der
   Lesart der Fristberechnung (Annahme 3).
@@ -298,6 +298,12 @@ theorem verjaehrung_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2
     1. 1. 2029, 732 Tage danach: verjährt. -/
 example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true :=
   (verjaehrung_tage _ _ (by decide) (by decide) (by decide) (by decide)).2 (by decide)
+
+/-- Beispiel zum ersten Teil von `verjaehrung_tage`: Ende des Urlaubsjahres 31. 12. 2025, Stichtag 31. 12. 2027, genau 730 Tage danach (letzter
+    Tag der Frist): nicht verjährt. -/
+example : Datum.toTag ⟨2027, 12, 31⟩ = Datum.toTag ⟨2025, 12, 31⟩ + 730 ∧
+    verjaehrt ⟨2025, 12, 31⟩ ⟨2027, 12, 31⟩ 0 = false :=
+  ⟨by decide, (verjaehrung_tage _ _ (by decide) (by decide) (by decide) (by decide)).1 (by decide)⟩
 
 /-- Befund (§ 100 Abs 7, beidseitig zu `verjaehrung_tage`): Der 731. Tag nach dem Ende des Urlaubsjahres entscheidet sich am Schalttag. Ende
     31. 12. 2025: die Frist endet am 31. 12. 2027 (730 Tage), am 1. 1. 2028 (731 Tage danach) ist der Anspruch verjährt. Ende 31. 12. 2026: die
