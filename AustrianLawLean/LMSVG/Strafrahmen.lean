@@ -54,7 +54,7 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
 * **VwGH Ra 2022/10/0087 (29. 7. 2022), Rechtssatz** (`ECLI:AT:VWGH:2022:RA2022100087.L01`) zu § 5 Abs 1a VStG: Ein Verschulden soll nach den
   Gesetzesmaterialien nicht anzunehmen sein, wenn der Verantwortliche nachweist, dass er eine qualitätsgesicherte Organisation eingerichtet und geführt
   hat; der VwGH hält dazu fest, dass es „eine authentische Interpretation der maßgeblichen Norm im Wege bloß von Gesetzesmaterialien nicht gibt“. Das
-  Modell zieht daraus keine Folge (Lesart offen, siehe Spannung 1).
+  Modell zieht daraus keine Folge (Lesart offen, siehe Annahme 7).
 * **VwGH Ra 2020/10/0076 (3. 11. 2021), Rechtssatz** (`ECLI:AT:VWGH:2021:RA2020100076.L01`): Es bedarf „zufolge § 44a Z 1 VStG bereits im Spruch der Anführung
   aller wesentlichen Tatbestandsmerkmale“; wird ein wesentliches Tatbestandselement im Spruch unterlassen, kann dies nicht durch die Begründung ersetzt
   werden. Das Modell berührt das nicht (kein Spruchmodell); der Satz grenzt ab, was der Strafrahmen *nicht* leistet.
@@ -77,17 +77,6 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
 
 ## Spannungen
 
-### Spannung 1: Wiederholungsfall und Fahrlässigkeitsvermutung
-
-**Art:** Ergänzung
-
-Der Wortlaut hat hier eine Lücke (kein Begriff des Wiederholungsfalls); eine ergänzende Rechtsprechung dazu wurde nicht gefunden.
-
-**Wortlaut:** „im Wiederholungsfall bis zu 70 000 Euro“ (Abs 1 bis 4); das LMSVG sagt nicht, was ein Wiederholungsfall ist. VStG § 5 Abs 1a („Abs. 1 zweiter Satz gilt nicht, wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist“)
-ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei Lesarten von „bedroht“).
-**Rechtsprechung:** Zum Wiederholungsfall in § 90 LMSVG wurde kein Rechtssatz gefunden.
-**Modell:** `wiederholung` ist ein Parameter (Annahme 2).
-
 ### Spannung 2: Welche Entscheidung zählt bei § 1 Abs 2 VStG, wenn ein Verwaltungsgericht entscheidet (Issue #247)
 
 **Art:** Gerichte
@@ -104,6 +93,8 @@ ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei L
 Modell: Der neue Rahmen hat weder höheren Höchst- noch höheren Mindestbetrag (Dominanz); Fälle, in denen ein Rahmen niedrigeren Höchst-, aber höheren
 Mindestbetrag hat, bleiben `nichtVergleichbar` (Lesart; keine Rechtsprechung gelesen). (4) Die Geldstrafe in Euro kann beliebig im Rahmen liegen; wie sie
 zu bemessen ist (VStG § 19), ist nicht modelliert. (5) Fassungsstichtag für die Entscheidung: 9. 12. 2026; was später in Kraft tritt, ist nicht kundgemacht. (6) „Zur Zeit der Entscheidung“ (VStG § 1 Abs 2) ist bei einer Beschwerde der Tag der Entscheidung des Verwaltungsgerichts, sonst der Tag der Entscheidung der Behörde (VwGH verstärkter Senat Ra 2021/03/0328 Rn 20; Ra 2019/11/0017 Rn 10; Ra 2023/03/0103 Rn 18; Issue #247, Gegenlinie siehe Spannung 2). Ob die Strafbarkeit aufrecht bleibt (Unwerturteil), prüft das Modell nicht; es vergleicht nur die Rahmen von § 90 (Ra 2023/03/0103, Rn 21).
+(7) *Wiederholungsfall und Fahrlässigkeitsvermutung.* Der Wortlaut hat hier eine Lücke (kein Begriff des Wiederholungsfalls); eine ergänzende Rechtsprechung dazu wurde nicht gefunden. **Wortlaut:** „im Wiederholungsfall bis zu 70 000 Euro“ (Abs 1 bis 4); das LMSVG sagt nicht, was ein Wiederholungsfall ist. VStG § 5 Abs 1a („Abs. 1 zweiter Satz gilt nicht, wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist“)
+ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei Lesarten von „bedroht“). **Rechtsprechung:** Zum Wiederholungsfall in § 90 LMSVG wurde kein Rechtssatz gefunden. **Modell:** Das Modell nimmt an, dass `wiederholung` ein Parameter ist (Annahme 2); keine Rechtsprechung.
 
 ## Nicht modelliert
 

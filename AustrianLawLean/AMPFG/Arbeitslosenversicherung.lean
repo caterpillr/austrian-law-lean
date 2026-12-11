@@ -62,18 +62,6 @@ Eingabe (`Wahl`). VwGH 13. 9. 2022, Ra 2018/08/0197 (ECLI:AT:VWGH:2022:RA2018080
 laufenden Entgelt […] auch die Sonderzahlungen (§ 49 Abs. 2 ASVG)“; die Sonderbeiträge sind nicht modelliert. Zum Übergang nach § 11
 Abs 6 wurde keine Entscheidung gelesen.
 
-## Spannungen
-
-### AMPFG: Für Jahre, die § 11 Abs 6 nicht nennt, sagt das Gesetz nicht ausdrücklich, welcher Satz gilt
-**Art:** Lesart
-
-**Wortlaut:** § 11 Abs 6 AMPFG (`NOR40280212`): „§ 2a samt Überschrift tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“ Die
-Tabellen nennen für bestehende Dienstverhältnisse Z 1 die Jahre 2027 bis 2031, Z 2 die Jahre 2027 bis 2029, Z 3 nur 2027; für
-neue Dienstverhältnisse Z 1 die Jahre 2027 und 2028, Z 2 nur 2027 und Z 3 gar kein Jahr.
-
-**Modell:** In den nicht genannten Jahren und Stufen gilt der Satz nach § 2 Abs 3 (2,95 Prozent, Hälfte von 5,9 Prozent), weil § 2a
-dann nicht mehr anzuwenden ist (Lesart; `nicht_genannt_normal`). Keine Rechtsprechung gelesen.
-
 ## Befunde
 
 * **Der Arbeitslosenversicherungsbeitrag ist 5,9 Prozent, je zur Hälfte Dienstnehmer und Dienstgeber (`satz_summe`):** Jeder
@@ -105,6 +93,10 @@ Selbständige und sonstige Versicherte nach § 3 AlVG gilt § 2a Abs 5: Innerhal
 (`selbstaendig_staffel`). Der Wortlaut („an Stelle des vom Arbeitnehmer zu tragenden Anteils die Hälfte des
 Arbeitslosenversicherungsbeitrages entsprechend vermindert wird“) lässt auch andere Lesarten zu; keine Rechtsprechung gelesen.
 (6) Ob ein Dienstverhältnis am 31. Dezember 2026 bestand oder später begann, ist Eingabe.
+(7) *AMPFG: Für Jahre, die § 11 Abs 6 nicht nennt, sagt das Gesetz nicht ausdrücklich, welcher Satz gilt.* Wortlaut: § 11 Abs 6 AMPFG (`NOR40280212`): „§ 2a samt Überschrift tritt mit Ablauf des 31. Dezember 2026 außer Kraft.“ Die
+Tabellen nennen für bestehende Dienstverhältnisse Z 1 die Jahre 2027 bis 2031, Z 2 die Jahre 2027 bis 2029, Z 3 nur 2027; für
+neue Dienstverhältnisse Z 1 die Jahre 2027 und 2028, Z 2 nur 2027 und Z 3 gar kein Jahr. Das Modell nimmt an: In den nicht genannten Jahren und Stufen gilt der Satz nach § 2 Abs 3 (2,95 Prozent, Hälfte von 5,9 Prozent), weil § 2a
+dann nicht mehr anzuwenden ist (Lesart; `nicht_genannt_normal`). Keine Rechtsprechung gelesen.
 
 ## Nicht modelliert
 

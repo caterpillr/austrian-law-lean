@@ -46,21 +46,6 @@ Rechtsprechung gefunden worden.
 
 Materialien (keine Rechtsprechung): ErläutRV 373 BlgNR XXVI. GP (BGBl. I Nr. 101/2018), Zu Z 31 und Zu Z 34, siehe Annahme 1.
 
-## Spannungen
-
-### Genügt beim höheren Leistungsniveau „Standard AHS“ jede positive Note oder auch dort nur „Gut“? (§ 40 Abs 2 Z 2 und Abs 3 SchOG, Issue #189)
-**Art:** Materialien
-
-**Wortlaut:** § 40 Abs 3 Z 1 (`NOR40247631`): „… in allen leistungsdifferenzierten Pflichtgegenständen gemäß dem höheren Leistungsniveau oder gemäß dem niedrigeren Leistungsniveau nicht schlechter als mit „Gut“ beurteilt wird“; § 40 Abs 2 Z 2 ebenso. Es steht **ein** Prädikat („beurteilt wird“) mit zwei Niveau-Angaben davor; „nicht schlechter als mit „Gut““ bezieht sich grammatisch auf beide, zwingend ist das nicht. Zum Vergleich § 55 Abs 1a (`NOR40212173`): „eine Beurteilung gemäß dem Leistungsniveau „Standard AHS“ oder eine Beurteilung gemäß dem Leistungsniveau „Standard“ nicht schlechter als mit „Befriedigend““: dort bindet die Schwelle nur das zweite Glied.
-
-**Materialien:** ErläutRV 373 BlgNR XXVI. GP, Zu Z 31: Die Erläuterungen geben § 40 Abs 2 und 3 mit der Schwelle „Gut“ für beide Niveaus wieder (Zitate in Annahme 1); sie sind selbst mehrdeutig. Für § 55 Abs 1a formulieren sie mit abgesetztem ersten Glied („gemäß dem Leistungsniveau „Standard AHS“ beurteilt wurden oder gemäß dem Leistungsniveau „Standard“ eine Beurteilung nicht schlechter als „Befriedigend“ aufweisen“; aus dem Prüfbericht vom 11. 12. 2026 übernommen, im Review vom 11. 12. 2026 gegen die Erläuterungen (PDF) gelesen).
-
-**Verwaltungspraxis (kein bindendes Recht):** Informationsblatt des Bildungsministeriums „AHS/ORG Aufnahmsprüfung, Oktober 2023“ (`https://rundschreiben.bmbwf.gv.at/download/informationsblatt_ahs_bdw.pdf`, am 11. 12. 2026 gelesen; als gesetzliche Grundlage nennt es „§ 40 Abs. 3 Schulorganisationsgesetz“, die Übersicht betrifft Deutsch, Mathematik und Erste Lebende Fremdsprache): Mittelschule, „Standard AHS“: Aufnahmsprüfung „nein“; „Standard (D,E,M) „Sehr gut“ oder „Gut““: „nein“; „Standard (D,E,M) schlechter als „Gut““: „ja“. Polytechnische Schule: „Höheres Leistungsniveau (D,E,M) und in den übrigen Pflichtgegenständen nicht schlechter als „Befriedigend““: „nein“; „Niedriges Leistungsniveau (D,E,M) nicht schlechter als „Gut“ und in den übrigen Pflichtgegenständen nicht schlechter als „Befriedigend““: „nein“. Das Blatt nennt beim Niveau „Standard AHS“ keine Notenschwelle; verlangt wird nach seinem Kopf grundsätzlich der „positive Abschluss der 8. Schulstufe“.
-
-**Rechtsprechung:** keine (VwGH und VfGH zu `SchOG §40 Abs2` und `SchOG §40 Abs3`: null Treffer, abgefragt am 9. 12. 2026).
-
-**Modell:** `uebertritt` rechnet beide Lesarten über die Wertung `standardAHSGenuegtJedePositive` (Voreinstellung `offen`): `nein` Schwelle „Gut“ für beide Niveaus (Wortlaut und Materialien), `ja` jede positive Note bei „Standard AHS“ (Praxis des Ministeriums), `offen` der eigene Ausgang `Folge.offen` bei „Standard AHS“ mit „Befriedigend“ oder „Genügend“. Der Unterschied am Beispiel (`standardAHS_grenzen`): ein Fach „Standard AHS“ mit „Befriedigend“ ergibt bei `nein` `aufnahmsprueung`, bei `ja` `berechtigt`, bei `offen` `Folge.offen`. Für die Polytechnische Schule gilt dasselbe für das höhere Niveau in den leistungsdifferenzierten Pflichtgegenständen; die Praxis nennt dort das „höhere“ und das „niedrige“ Leistungsniveau.
-
 ## Befunde
 
 * **Je Fach, nicht pauschal (`pruefung_nur_in_defizitfaechern`):** Wer in nur einem leistungsdifferenzierten Fach „Gut“
@@ -85,9 +70,23 @@ das Niveau je Fach in die Eingabe (`Fach.niveau`; `standardAHS` heißt in Abs 2 
 Noten bis „Gut“ ist alles eindeutig. **Wertung:** Ob beim höheren Niveau „Standard AHS“ auch „Befriedigend“ oder „Genügend“ genügt, entscheidet das Modell nicht (`standardAHSGenuegtJedePositive`, Voreinstellung `offen`, Ausgang
 `Folge.offen`); „Nicht genügend“ genügt in keiner Lesart (der Wortlaut verlangt zugleich den erfolgreichen Abschluss, die Praxis einen positiven). *Nein* ist die Lesart des Wortlauts und der Materialien (ErläutRV 373 BlgNR XXVI. GP, Zu Z 31 (§ 40 Abs. 2 und 3), Seite 4:
 „… in allen leistungsdifferenzierten Pflichtgegenständen gemäß dem Leistungsniveau „Standard AHS“ oder gemäß dem Leistungsniveau „Standard“ nicht schlechter als mit „Gut“ beurteilt wurden“ (Abs 2) und „… gemäß dem höheren Leistungsniveau oder gemäß dem niedrigeren Leistungsniveau nicht schlechter als mit „Gut“ beurteilt wurden“ (Abs 3));
-sie war bis 10. 12. 2026 die einzige Annahme des Modells. *Ja* ist die Lesart der veröffentlichten Verwaltungspraxis (Informationsblatt des Bildungsministeriums „AHS/ORG Aufnahmsprüfung, Oktober 2023“, siehe Spannungen). Anders als in § 55 Abs 1a, wo „Standard AHS“
+sie war bis 10. 12. 2026 die einzige Annahme des Modells. *Ja* ist die Lesart der veröffentlichten Verwaltungspraxis (Informationsblatt des Bildungsministeriums „AHS/ORG Aufnahmsprüfung, Oktober 2023“, siehe Annahme 1a). Anders als in § 55 Abs 1a, wo „Standard AHS“
 jede Note genügt (`bms_niveau_grenze`), nennt § 40 die Schwelle „Gut“ im selben Prädikat für beide Niveaus. Materialien binden Gerichte nicht und das Informationsblatt ist kein bindendes Recht; eine Entscheidung von VwGH oder VfGH zu § 40 Abs 2 oder 3 gibt es nicht (null Treffer).
-*§ 68 SchOG* (berufsbildende höhere Schule) kommt im Modell nicht vor (Suche in `AustrianLawLean/` ohne Treffer); eine Abstimmung der Lesart gibt es dort daher nicht. (2) Die
+*§ 68 SchOG* (berufsbildende höhere Schule) kommt im Modell nicht vor (Suche in `AustrianLawLean/` ohne Treffer); eine Abstimmung der Lesart gibt es dort daher nicht.
+
+(1a) *Genügt beim höheren Leistungsniveau „Standard AHS“ jede positive Note oder auch dort nur „Gut“? (§ 40 Abs 2 Z 2 und Abs 3 SchOG, Issue #189)*
+
+**Wortlaut:** § 40 Abs 3 Z 1 (`NOR40247631`): „… in allen leistungsdifferenzierten Pflichtgegenständen gemäß dem höheren Leistungsniveau oder gemäß dem niedrigeren Leistungsniveau nicht schlechter als mit „Gut“ beurteilt wird“; § 40 Abs 2 Z 2 ebenso. Es steht **ein** Prädikat („beurteilt wird“) mit zwei Niveau-Angaben davor; „nicht schlechter als mit „Gut““ bezieht sich grammatisch auf beide, zwingend ist das nicht. Zum Vergleich § 55 Abs 1a (`NOR40212173`): „eine Beurteilung gemäß dem Leistungsniveau „Standard AHS“ oder eine Beurteilung gemäß dem Leistungsniveau „Standard“ nicht schlechter als mit „Befriedigend““: dort bindet die Schwelle nur das zweite Glied.
+
+**Materialien:** ErläutRV 373 BlgNR XXVI. GP, Zu Z 31: Die Erläuterungen geben § 40 Abs 2 und 3 mit der Schwelle „Gut“ für beide Niveaus wieder (Zitate in Annahme 1); sie sind selbst mehrdeutig. Für § 55 Abs 1a formulieren sie mit abgesetztem ersten Glied („gemäß dem Leistungsniveau „Standard AHS“ beurteilt wurden oder gemäß dem Leistungsniveau „Standard“ eine Beurteilung nicht schlechter als „Befriedigend“ aufweisen“; aus dem Prüfbericht vom 11. 12. 2026 übernommen, im Review vom 11. 12. 2026 gegen die Erläuterungen (PDF) gelesen).
+
+**Verwaltungspraxis (kein bindendes Recht):** Informationsblatt des Bildungsministeriums „AHS/ORG Aufnahmsprüfung, Oktober 2023“ (`https://rundschreiben.bmbwf.gv.at/download/informationsblatt_ahs_bdw.pdf`, am 11. 12. 2026 gelesen; als gesetzliche Grundlage nennt es „§ 40 Abs. 3 Schulorganisationsgesetz“, die Übersicht betrifft Deutsch, Mathematik und Erste Lebende Fremdsprache): Mittelschule, „Standard AHS“: Aufnahmsprüfung „nein“; „Standard (D,E,M) „Sehr gut“ oder „Gut““: „nein“; „Standard (D,E,M) schlechter als „Gut““: „ja“. Polytechnische Schule: „Höheres Leistungsniveau (D,E,M) und in den übrigen Pflichtgegenständen nicht schlechter als „Befriedigend““: „nein“; „Niedriges Leistungsniveau (D,E,M) nicht schlechter als „Gut“ und in den übrigen Pflichtgegenständen nicht schlechter als „Befriedigend““: „nein“. Das Blatt nennt beim Niveau „Standard AHS“ keine Notenschwelle; verlangt wird nach seinem Kopf grundsätzlich der „positive Abschluss der 8. Schulstufe“.
+
+**Rechtsprechung:** keine (VwGH und VfGH zu `SchOG §40 Abs2` und `SchOG §40 Abs3`: null Treffer, abgefragt am 9. 12. 2026).
+
+**Modell:** `uebertritt` rechnet beide Lesarten über die Wertung `standardAHSGenuegtJedePositive` (Voreinstellung `offen`): `nein` Schwelle „Gut“ für beide Niveaus (Wortlaut und Materialien), `ja` jede positive Note bei „Standard AHS“ (Praxis des Ministeriums), `offen` der eigene Ausgang `Folge.offen` bei „Standard AHS“ mit „Befriedigend“ oder „Genügend“. Der Unterschied am Beispiel (`standardAHS_grenzen`): ein Fach „Standard AHS“ mit „Befriedigend“ ergibt bei `nein` `aufnahmsprueung`, bei `ja` `berechtigt`, bei `offen` `Folge.offen`. Für die Polytechnische Schule gilt dasselbe für das höhere Niveau in den leistungsdifferenzierten Pflichtgegenständen; die Praxis nennt dort das „höhere“ und das „niedrige“ Leistungsniveau. Das Modell nimmt an, dass beim Ausgang `ja` die Notenschwelle „positiv“ gilt, also jede Note bis „Genügend“ und nicht „Nicht genügend“ (Annahme des Modells: Das Informationsblatt nennt keine Notenschwelle, es verlangt nur den „positiven Abschluss der 8. Schulstufe“). Rechtsprechung dazu gibt es keine; das Informationsblatt ist Verwaltungspraxis, keine Rechtsprechung.
+
+(2) Die
 relevanten Fächer liefert der Aufrufer: Bei der 1. Klasse (Abs 2 Z 1) Deutsch, Mathematik und Lebende Fremdsprache, sonst alle
 leistungsdifferenzierten Pflichtgegenstände (6. bis 8. Schulstufe: Deutsch, Mathematik, Lebende Fremdsprache). (3) Ein
 „Standard AHS“-Beurteilung genügt nach dem Wortlaut unabhängig von der Note (§ 55 Abs 1a); dass der erfolgreiche Abschluss
@@ -137,7 +136,7 @@ inductive Herkunft where
   deriving DecidableEq, Repr
 
 /-- Leistungsniveau der Mittelschule in den leistungsdifferenzierten Pflichtgegenständen (§ 21b Abs 2). In § 40 Abs 2 Z 2 und Abs 3 heißt `standardAHS` das „höhere“ und `standard` das „niedrigere“ Leistungsniveau
-    (Lesart nach den Materialien und der Verwaltungspraxis, siehe Spannungen). -/
+    (Lesart nach den Materialien und der Verwaltungspraxis, siehe Annahme 1a). -/
 inductive Niveau where
   | standard
   | standardAHS
