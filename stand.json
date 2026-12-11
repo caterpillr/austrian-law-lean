@@ -5996,6 +5996,7 @@
       "dokumentnummer": "NOR40280887",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
     },
@@ -6006,7 +6007,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR40269644",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -6017,6 +6019,7 @@
       "dokumentnummer": "NOR40269646",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
     },
@@ -6027,7 +6030,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40169865",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -61432,6 +61436,23 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §10 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     }
   ],
