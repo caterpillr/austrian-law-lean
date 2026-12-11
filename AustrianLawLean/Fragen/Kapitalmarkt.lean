@@ -15,9 +15,10 @@ namespace AustrianLawLean.Fragen.Kapitalmarkt
 set_option maxRecDepth 8192 in
 open AustrianLawLean.KMG.Prospektpflicht in
 /-- **Frage:** Ich will Aktien meiner AG im Gesamtwert von genau 2 000 000 Euro öffentlich anbieten (andere befreite Angebote gab es in den letzten zwölf Monaten nicht, die Emission insgesamt bleibt unter zwölf Millionen Euro). Brauche ich nach dem KMG 2019 einen Prospekt?
-    **Antwort:** Ja, einen vereinfachten Prospekt nach Anlage D (§ 12 Abs 3 KMG 2019): Die Befreiung des § 12 Abs 2 gilt nur für weniger als zwei Millionen Euro, bei genau zwei Millionen Euro greift sie nicht. Bei 1 999 999,99 Euro wäre das Angebot befreit. Ab zwölf Millionen Euro in zwölf Monaten ist die Verordnung (EU) 2017/1129 maßgebend; das ist nicht modelliert. Ob die Befreiungen der Verordnung (zum Beispiel weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt beseitigen, prüft das Modell nicht. -/
+    **Antwort:** Nach dem Wortlaut ja, einen vereinfachten Prospekt nach Anlage D (§ 12 Abs 3 KMG 2019): Die Befreiung des § 12 Abs 2 gilt nur für weniger als zwei Millionen Euro, bei genau zwei Millionen Euro greift sie nicht. Bei 1 999 999,99 Euro wäre das Angebot befreit. Ab zwölf Millionen Euro in zwölf Monaten ist die Verordnung (EU) 2017/1129 maßgebend; das ist nicht modelliert. Ob die Befreiungen der Verordnung (zum Beispiel weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt beseitigen, ist offen (Issue #144, Wortlaut der Verordnung nicht geprüft): `prospektpflichtWertpapierMitVO` gibt dann, solange die Wertung offen ist, `anlageDVorbehaltlichVO` aus, also weder „Pflicht“ noch „keine Pflicht“. -/
 theorem frage_prospekt_zwei_millionen :
     prospektpflicht ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO ⟨.wertpapier, 200000000, 0, 0, 200000000, false, 0, 0, false, 200⟩ = .anlageDVorbehaltlichVO ∧
     prospektpflicht ⟨.wertpapier, 199999999, 0, 0, 199999999, false, 0, 0, false, 200⟩ = .befreit .unterZweiMillionen := by
   decide
 

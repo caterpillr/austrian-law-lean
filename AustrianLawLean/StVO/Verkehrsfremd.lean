@@ -132,7 +132,7 @@ Alle Zitate sind aus dem RIS gelesen.
 ## Spannungen
 
 ### Der Wortlaut des § 82 Abs 1 kennt keine Ausnahme für politische Flugblätter
-**Art:** Einschränkung (teleologische Reduktion)
+**Art:** Einschränkung
 
 **Wortlaut:** § 82 Abs 1 StVO „Für die Benützung von Straßen [...] zu anderen Zwecken als zu solchen des
 Straßenverkehrs, z. B. zu gewerblichen Tätigkeiten und zur Werbung, ist unbeschadet sonstiger
@@ -149,7 +149,8 @@ StVO zu verneinen.“ Der VfGH (B970/87) hat gegen die Bewilligungspflicht für 
 bewirkt wird; die beiden Entscheidungen betreffen verschiedene Sachverhalte (Tisch in einer Passage gegen
 einzelne Person ohne Tisch auf einem 3 bis 4 m breiten Gehsteig).
 
-**Modell:** `bewilligungspflichtigWortlaut` und `bewilligungspflichtigNachRsp` stehen nebeneinander.
+**Modell:** Die Einschränkung ist eine teleologische Reduktion des § 82 Abs 1. `bewilligungspflichtigWortlaut` und
+`bewilligungspflichtigNachRsp` stehen nebeneinander.
 `rsp_enger_als_wortlaut` zeigt, dass die Rechtsprechung nur herausnimmt; `flugblattGehsteig_spannung` zeigt den
 Unterschied am Fall der einzelnen Person auf dem Gehsteig: Wortlaut `true`, Rechtsprechung `false`.
 Die Ausnahme hängt an drei Parametern: politisch, aktueller Anlass (95/02/0291) und Beeinträchtigung „von

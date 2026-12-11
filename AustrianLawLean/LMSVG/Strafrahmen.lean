@@ -79,7 +79,10 @@ Abgefragt am 9. 12. 2026: `ris.py judikatur "LMSVG §90" --gericht Vwgh` (35 Tre
 
 ### Spannung 1: Wiederholungsfall und Fahrlässigkeitsvermutung
 
-**Art:** Lücke.
+**Art:** Ergänzung
+
+Der Wortlaut hat hier eine Lücke (kein Begriff des Wiederholungsfalls); eine ergänzende Rechtsprechung dazu wurde nicht gefunden.
+
 **Wortlaut:** „im Wiederholungsfall bis zu 70 000 Euro“ (Abs 1 bis 4); das LMSVG sagt nicht, was ein Wiederholungsfall ist. VStG § 5 Abs 1a („Abs. 1 zweiter Satz gilt nicht, wenn die Verwaltungsübertretung mit einer Geldstrafe von über 50 000 Euro bedroht ist“)
 ist in `LMSVG/Verfolgung.lean` gelesen und dort als Spannung 2 behandelt (zwei Lesarten von „bedroht“).
 **Rechtsprechung:** Zum Wiederholungsfall in § 90 LMSVG wurde kein Rechtssatz gefunden.

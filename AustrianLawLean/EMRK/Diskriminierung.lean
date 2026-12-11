@@ -22,8 +22,13 @@ VfGH (abgefragt: `ris.py judikatur "EMRK Art14" --gericht Vfgh`, 49 Treffer, die
   Ungleichbehandlung zu rechtfertigen, die an diskriminierungsverdächtigen Merkmalen anknüpft, wie sie in Art7 Abs1 Satz 2 B-VG oder auch in
   Art14 EMRK enthalten sind. Ebenso müssen nach der Rsp des EGMR und des VfGH besonders schwerwiegende Gründe vorliegen, um eine am Geschlecht
   oder an der sexuellen Orientierung anknüpfende Differenzierung nicht als Diskriminierung und damit Verletzung des Art14 EMRK iVm einem
-  einschlägigen Konventionsrecht, insbesondere Art8 EMRK, zu erweisen.“ Das trägt im Modell zweierlei: den strengeren Maßstab bei den
-  genannten Merkmalen (`Massstab.besondersSchwerwiegend`) und die Verbindung mit einem Konventionsrecht (`Sachverhalt.konventionsrecht`).
+  einschlägigen Konventionsrecht, insbesondere Art8 EMRK, zu erweisen.“ Das trägt im Modell dreierlei: den strengeren Maßstab bei den
+  genannten Merkmalen (`Massstab.besondersSchwerwiegend`), die Verbindung mit einem Konventionsrecht (`Sachverhalt.konventionsrecht`) und, seit
+  11. 12. 2026, die **sexuelle Orientierung** als eigene Anknüpfung mit demselben Maßstab (`Anknuepfung.sexuelleOrientierung`; vorher stand sie als
+  `sonstigerStatus` mit `ungeklaert`). Im selben Rechtssatz steht: „Es müssen daher iSd Rsp des EGMR und des VfGH besonders schwerwiegende Gründe
+  vorliegen, um die nach dem Geschlecht und der sexuellen Orientierung differenzierende Regelung des §144 ABGB nicht als Diskriminierung und damit
+  Verletzung von Art7 Abs1 B-VG respektive Art14 iVm Art8 EMRK zu erweisen.“ Für Art 14 EMRK nennt der Rechtssatz die sexuelle Orientierung also
+  allein („am Geschlecht oder an der sexuellen Orientierung“); für Art 7 Abs 1 B-VG nur zusammen mit dem Geschlecht (siehe Spannungen).
 * **VfGH E4248/2017 ua** (ECLI:AT:VFGH:2018:E4248.2017, 10. 10. 2018, zu § 35 Abs 2 AsylG): „Keine Bedenken im Hinblick auf Art14 iVm Art8
   EMRK sowie das Recht auf Gleichbehandlung von Fremden untereinander: Der VfGH kann in der Differenzierung zwischen Asylberechtigten und
   subsidiär Schutzberechtigten keine unsachliche Ungleichbehandlung erblicken, zumal zwischen diesen Gruppen im ausreichenden Maße
@@ -37,7 +42,9 @@ VfGH (abgefragt: `ris.py judikatur "EMRK Art14" --gericht Vfgh`, 49 Treffer, die
   festgelegten Rechte und Freiheiten“ trägt das, ob das Konventionsrecht dabei verletzt sein muss (die Lehre sagt: nein, es genügt, dass die
   Sache in seinen Anwendungsbereich fällt), ist hier **nicht gelesen** und steht als Wertung `konventionsrecht`.
 
-EGMR-Entscheidungen sind über `ris.py` nicht abrufbar und nicht vorausgesetzt.
+EGMR-Entscheidungen sind über `ris.py` nicht abrufbar und nicht vorausgesetzt. Dass der EGMR für die sexuelle Orientierung selbst „besonders
+schwerwiegende Gründe“ verlangt, steht hier nur als Aussage im VfGH-Rechtssatz („nach der Rsp des EGMR und des VfGH“); die EGMR-Originale wurden
+**nicht gelesen** (HUDOC war bei der Prüfung nicht abrufbar).
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -47,10 +54,21 @@ sind (`vergleichbar`) und ob die Differenzierung gerechtfertigt ist (`rechtferti
 (`differenziert`). Das Ergebnis hat den Ausgang `Ergebnis.offen` mit der Stufe, an der es hängt.
 
 **Geschlossene und offene Liste:** Art 14 EMRK zählt Merkmale „insbesondere“ auf; die Liste ist offen („oder im sonstigen Status“). Das Modell
-führt die genannten Merkmale als geschlossene Aufzählung (`Merkmal`) und alles andere als `Anknuepfung.sonstigerStatus` mit einer Wertung, ob es ein
-Status ist. **Aus „nicht in der Liste“ folgt nie „erlaubt“:** Ein nicht genanntes Merkmal, dessen Statuseigenschaft offen ist, ergibt `offen`;
+führt die genannten Merkmale als geschlossene Aufzählung (`Merkmal`), die sexuelle Orientierung als eigene Anknüpfung (`Anknuepfung.sexuelleOrientierung`, nur
+auf Grund von G230/2021, nicht auf Grund des Wortlauts) und alles andere als `Anknuepfung.sonstigerStatus` mit einer Wertung, ob es ein Status ist. **Aus „nicht in der Liste“ folgt nie „erlaubt“:** Ein nicht genanntes Merkmal, dessen Statuseigenschaft offen ist, ergibt `offen`;
 ist sie verneint, ist Art 14 nicht einschlägig (`nichtBetroffen`), was nichts über andere Normen sagt; und `erlaubt` gibt es nur bei einer
 bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
+
+## Spannungen
+
+### Art 14 EMRK nennt die sexuelle Orientierung nicht; der VfGH verlangt für sie „besonders schwerwiegende Gründe“
+**Art:** Ergänzung
+
+**Wortlaut:** Art 14 EMRK (`NOR12016945`): „… insbesondere im Geschlecht, in der Rasse, Hautfarbe, Sprache, Religion, in den politischen oder sonstigen Anschauungen, in nationaler oder sozialer Herkunft, in der Zugehörigkeit zu einer nationalen Minderheit, im Vermögen, in der Geburt oder im sonstigen Status“. Die sexuelle Orientierung steht nicht darin.
+
+**Rechtsprechung:** VfGH G230/2021, 30. 6. 2022 (Rechtssatz `JFR_20220630_21G00230_01`, `ECLI:AT:VFGH:2022:G230.2021`): „Ebenso müssen nach der Rsp des EGMR und des VfGH besonders schwerwiegende Gründe vorliegen, um eine am Geschlecht oder an der sexuellen Orientierung anknüpfende Differenzierung nicht als Diskriminierung und damit Verletzung des Art14 EMRK iVm einem einschlägigen Konventionsrecht, insbesondere Art8 EMRK, zu erweisen.“ Die EGMR-Rechtsprechung, auf die der VfGH verweist, wurde nicht im Original gelesen.
+
+**Modell:** Das Modell folgt dem VfGH: `Anknuepfung.sexuelleOrientierung` ist ein Status (`ja`) mit dem Maßstab `besondersSchwerwiegend`, wie ein genanntes Merkmal (`sexuelle_orientierung_wie_genannt`). Vor dem 11. 12. 2026 stand die sexuelle Orientierung als `sonstigerStatus .offen` mit dem Maßstab `ungeklaert`; das war vorsichtiger als der Rechtssatz, den dieses Modul selbst zitiert. Für Art 7 Abs 1 B-VG übernimmt das Modell das nicht (siehe `GlBG.Verfassung`).
 
 ## Befunde
 
@@ -60,6 +78,13 @@ bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
   ergibt sich dasselbe Verbot, dieselbe Offenheit und dieselbe Unanwendbarkeit wie bei einem genannten Merkmal; verschieden ist nur der
   Maßstab bei „erlaubt“: Für die genannten Merkmale stützt G230/2021 die besonders schwerwiegenden Gründe, für den sonstigen Status ist der
   Maßstab hier nicht gelesen (`Massstab.ungeklaert`).
+* **Die sexuelle Orientierung hat denselben Maßstab wie ein genanntes Merkmal (`sexuelle_orientierung_wie_genannt`):** Sie ist ein Status (`ja`) und
+  verlangt besonders schwerwiegende Gründe (G230/2021); das Ergebnis ist in jedem Fall dasselbe wie bei einem genannten Merkmal, etwa dem Geschlecht
+  (`sexuelle_orientierung_erlaubt_streng`). **Verhaltensänderung gegenüber dem Stand vom 10. 12. 2026** (bei bejahtem Konventionsrecht und bejahter Differenzierung; sechs der
+  54 Kombinationen der übrigen Eingaben): Bei bejahter Vergleichbarkeit und Rechtfertigung war das Ergebnis `offen .status`, jetzt ist es
+  `erlaubt .besondersSchwerwiegend`; bei verneinter Rechtfertigung `verboten` statt `offen .status`; bei offener Rechtfertigung `offen .rechtfertigung`
+  statt `offen .status`; bei offener Vergleichbarkeit (jede Rechtfertigung) `offen .vergleichbarkeit` statt `offen .status`. In den beiden letzten Fällen bleibt das Ergebnis
+  offen, nur die Stufe ändert sich.
 * **Erlaubt nur mit Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`):** `erlaubt` setzt eine bejahte Rechtfertigung voraus; weder ein
   fehlendes Merkmal noch eine offene Wertung macht eine Differenzierung „erlaubt“.
 * **Eine getroffene Entscheidung kippt nicht (`pruefe_bestimmt_bleibt`):** Ist das Ergebnis bei offenen Wertungen schon entschieden, bleibt
@@ -104,26 +129,32 @@ inductive Merkmal where
 inductive Anknuepfung where
   /-- Ein in Art 14 genanntes Merkmal. -/
   | genannt (m : Merkmal)
+  /-- Die sexuelle Orientierung: nicht im Wortlaut des Art 14 genannt, aber nach dem VfGH ein Merkmal, bei dem „besonders schwerwiegende Gründe“ vorliegen müssen, um die
+      Differenzierung nicht als Verletzung des Art 14 EMRK zu erweisen (G230/2021: „eine am Geschlecht oder an der sexuellen Orientierung anknüpfende Differenzierung“). Eigene Anknüpfung
+      statt `Merkmal`, weil `Merkmal` die geschlossene Aufzählung des Wortlauts ist. -/
+  | sexuelleOrientierung
   /-- Ein nicht genanntes Merkmal; die Wertung sagt, ob es ein „sonstiger Status“ im Sinn des Art 14 ist. -/
   | sonstigerStatus (istStatus : Wertung)
   deriving DecidableEq, Repr
 
-/-- Die Statuseigenschaft der Anknüpfung: ein genanntes Merkmal ist ein Status (`ja`), sonst entscheidet die Wertung. -/
+/-- Die Statuseigenschaft der Anknüpfung: ein genanntes Merkmal und die sexuelle Orientierung (G230/2021) sind ein Status (`ja`), sonst entscheidet die Wertung. -/
 def Anknuepfung.statusWertung : Anknuepfung → Wertung
   | .genannt _ => .ja
+  | .sexuelleOrientierung => .ja
   | .sonstigerStatus w => w
 
 /-- Maßstab der Rechtfertigung. -/
 inductive Massstab where
-  /-- „Nur besonders schwerwiegende Gründe“ (VfGH G230/2021 für die Merkmale des Art 7 Abs 1 Satz 2 B-VG und des Art 14 EMRK). -/
+  /-- „Nur besonders schwerwiegende Gründe“ (VfGH G230/2021 für die Merkmale des Art 7 Abs 1 Satz 2 B-VG und des Art 14 EMRK sowie für die Differenzierung nach dem Geschlecht oder der sexuellen Orientierung bei Art 14 EMRK). -/
   | besondersSchwerwiegend
   /-- Der Maßstab ist für diese Anknüpfung nicht gelesen (nicht genanntes Merkmal). -/
   | ungeklaert
   deriving DecidableEq, Repr
 
-/-- Der Maßstab nach der Anknüpfung: besonders schwerwiegende Gründe für die genannten Merkmale (G230/2021), sonst ungeklärt. -/
+/-- Der Maßstab nach der Anknüpfung: besonders schwerwiegende Gründe für die genannten Merkmale und die sexuelle Orientierung (G230/2021), sonst ungeklärt. -/
 def Anknuepfung.massstab : Anknuepfung → Massstab
   | .genannt _ => .besondersSchwerwiegend
+  | .sexuelleOrientierung => .besondersSchwerwiegend
   | .sonstigerStatus _ => .ungeklaert
 
 /-- Ein Sachverhalt für Art 14 EMRK. -/
@@ -231,6 +262,25 @@ theorem sonstiger_status_wie_genannt (s : Sachverhalt) (m : Merkmal) :
   refine ⟨?_, fun st => ?_, fun g => ?_⟩ <;>
     cases k <;> cases v <;> cases r <;> cases d <;> simp [kern]
 
+/-- **Die sexuelle Orientierung verhält sich wie ein genanntes Merkmal (VfGH G230/2021):** Sie ist ein Status und hat den strengen Maßstab; das Ergebnis ist bei jedem Sachverhalt
+    dasselbe wie beim Geschlecht. Das ist die Änderung gegenüber dem Stand vom 10. 12. 2026, in dem sie als `sonstigerStatus .offen` mit `ungeklaert` geführt wurde. -/
+theorem sexuelle_orientierung_wie_genannt (s : Sachverhalt) :
+    pruefe { s with anknuepfung := .sexuelleOrientierung } = pruefe { s with anknuepfung := .genannt .geschlecht } := by
+  obtain ⟨k, a, d, v, r⟩ := s
+  simp [pruefe, Anknuepfung.statusWertung, Anknuepfung.massstab]
+
+/-- Die sexuelle Orientierung an den Grenzen: bejahte Rechtfertigung ist `erlaubt` mit dem strengen Maßstab, verneinte `verboten`, offene `offen`; ohne Konventionsrecht `nichtBetroffen`;
+    ohne Differenzierung `nichtBetroffen`; offenes Konventionsrecht oder offene Vergleichbarkeit `offen` (nie `offen .status`, denn der Status steht fest). -/
+theorem sexuelle_orientierung_erlaubt_streng :
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, rechtfertigung := .ja } = .erlaubt .besondersSchwerwiegend ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, rechtfertigung := .nein } = .verboten ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, rechtfertigung := .offen } = .offen .rechtfertigung ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, konventionsrecht := .nein } = .nichtBetroffen .keinKonventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, differenziert := false } = .nichtBetroffen .keineDifferenzierung ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, konventionsrecht := .offen } = .offen .konventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .sexuelleOrientierung, vergleichbar := .offen } = .offen .vergleichbarkeit := by
+  decide
+
 /-- Nicht-Leerheit: `erlaubt` mit dem strengen Maßstab (genanntes Merkmal), mit dem ungeklärten (sonstiger Status), `verboten`, jede
     Unanwendbarkeit und jedes `offen` sind erreichbar. -/
 example :
@@ -265,6 +315,7 @@ def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
   Wertung.Verfeinert s.rechtfertigung s'.rechtfertigung ∧
   (match s.anknuepfung, s'.anknuepfung with
    | .genannt m, .genannt m' => m = m'
+   | .sexuelleOrientierung, .sexuelleOrientierung => True
    | .sonstigerStatus w, .sonstigerStatus w' => Wertung.Verfeinert w w'
    | _, _ => False)
 
@@ -294,9 +345,10 @@ theorem pruefe_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s') (hb : 
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   simp only at h1 h2 h3 h4 h5
   subst h2
-  rcases a with m | w <;> rcases a' with m' | w' <;> simp only [] at h5
+  rcases a with m | _ | w <;> rcases a' with m' | _ | w' <;> simp only [] at h5
   · subst h5
     exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
+  · exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
   · exact kern_bestimmt_bleibt h1 h5 h3 h4 hb
 
 end AustrianLawLean.EMRK.Diskriminierung

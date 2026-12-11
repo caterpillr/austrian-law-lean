@@ -155,7 +155,7 @@ Alle Zitate sind aus dem RIS gelesen.
 ## Spannungen
 
 ### Eine versäumte Anzeige allein trägt weder Untersagung noch Auflösung
-**Art:** Einschränkung (verfassungskonforme Auslegung des § 13 Abs 1 im Licht des Art 11 Abs 2 EMRK)
+**Art:** Einschränkung
 
 **Wortlaut:** § 13 Abs 1 VersG „Wenn eine Versammlung gegen die Vorschriften dieses Gesetzes veranstaltet
 wird, so ist sie von der Behörde (§§ 16 Abs. 1 und 17) zu untersagen und nach Umständen aufzulösen.“
@@ -170,7 +170,8 @@ die zur Verletzung der Anzeigepflicht hinzuzutreten haben, damit eine Versammlun
 ist, müssen so geartet sein, daß ohne diese Maßnahme eines der in der zitierten Konventionsnorm
 aufgezählten Schutzgüter gefährdet wäre.“
 
-**Modell:** Das Modell kennt beide Lesarten (`massnahmeNachWortlaut`, `massnahmeNachRechtsprechung`) und
+**Modell:** Die Einschränkung ist eine verfassungskonforme Auslegung des § 13 Abs 1 im Licht des Art 11 Abs 2
+EMRK. Das Modell kennt beide Lesarten (`massnahmeNachWortlaut`, `massnahmeNachRechtsprechung`) und
 folgt für die Frage, ob die Behörde eingreifen darf, der Rechtsprechung. `massnahme...` fasst Untersagung
 und Auflösung zusammen. `nur_anzeigemangel_spannung` zeigt den Unterschied am Fall, dass nur die Anzeige
 fehlt: Der Wortlaut (Untersagung zwingend, Auflösung „nach Umständen“, hier als zulässig gelesen) sagt

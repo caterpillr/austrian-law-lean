@@ -157,6 +157,12 @@ def spannungen() -> list[dict]:
                 titel, _, rest = teil.partition("\n")
                 art = re.search(r"\*\*Art:\*\*\s*([^\n.,;—–-]+)", rest)
                 art = art.group(1).strip() if art else ""
+                zeile = re.search(r"\*\*Art:\*\*([^\n]*)", rest)
+                gefunden = [k for k in SPANNUNG_ARTEN if zeile and k in zeile.group(1)]
+                if art not in SPANNUNG_ARTEN or len(gefunden) != 1:
+                    print(f"WARNUNG: Spannung „{titel.strip()}“ ({datei.relative_to(ROOT)}): "
+                          f"„**Art:**“ ist {('„' + zeile.group(1).strip() + '“') if zeile else 'nicht vorhanden'}, "
+                          f"verlangt ist genau ein Schlüssel aus {', '.join(SPANNUNG_ARTEN)}", file=sys.stderr)
                 eintraege.append({"titel": titel.strip(), "text": rest.strip(), "art": art,
                                   "datei": str(datei.relative_to(ROOT))})
     return eintraege

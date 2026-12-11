@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Prospektpflicht und Schwellen (§§ 2, 3, 5, 12 KMG 2019)
 
@@ -48,8 +50,13 @@ gelten für das KMG 2019 nur als **Analogie**; für die Schwellen und Zahlen der
 * **Die Zwei-Millionen-Grenze ist eine „weniger als“-Grenze (`z3_genau_zwei_millionen`):** Bei genau zwei Millionen Euro gilt die Ausnahme nicht; die Einnahmen aus prospektfreien Angeboten der letzten zwölf Monate
   zählen mit (`z3_zaehlt_letzte_zwoelf_monate`). Die Fünf-Millionen-Grenze über sieben Jahre (§ 3 Abs 3) schaltet nur die Ausnahme der Z 3 ab, nicht die der Z 2, 4 und 5 (`z3_sieben_jahre`, `sieben_jahre_nur_z3`).
 * **Die Grenzen sind je Ziffer monoton (`z3_mono`, `z5_mono`):** Weniger Gesamtgegenwert oder weniger Angesprochene machen die Ausnahme nie unanwendbar.
-* **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist ein vereinfachter Prospekt zu erstellen (ohne Prüfung der Befreiungen der Verordnung, siehe Nicht modelliert), darüber gilt die Verordnung
-  (EU) 2017/1129, die das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
+* **Bei Wertpapieren regelt das KMG nur die untere Hälfte (`wertpapier_unter_zwei_millionen`):** Unter zwei Millionen Euro gilt keine Prospektpflicht, unter zwölf Millionen ist nach dem Wortlaut des § 12 Abs 3 ein vereinfachter Prospekt zu erstellen (`prospektAnlageD`; **ohne** Prüfung der Befreiungen der Verordnung, siehe Nicht modelliert und
+  den nächsten Punkt), darüber gilt die Verordnung (EU) 2017/1129, die das Modell nicht abbildet (`prospektVO`, ehrlicher Ergebnistyp). Ausgewiesen: `wertpapier_zwoelf_millionen_pruefung_der_verordnung` entfaltet die Definition.
+* **Ob eine Befreiung nach der Verordnung die Pflicht zum vereinfachten Prospekt beseitigt, ist offen (`prospektpflichtWertpapierMitVO`, Issue #144):** Die neue Funktion nimmt dazu eine Wertung
+  `befreitNachVO` (Voreinstellung `offen`). Bei `offen` ist der Ausgang `anlageDVorbehaltlichVO`, nie „ist zu erstellen“ (`mitVO_offen_nie_pflicht`); bei `nein` gilt wie bisher `prospektAnlageD`
+  (`mitVO_nein_wie_bisher`); bei `ja` ist es `befreitNachVO` (Lesart des Aufrufers, keine Pflicht). Alle anderen Ausgänge bleiben gleich (`mitVO_sonst_wie_bisher`). **Verhaltensänderung: keine**, `prospektpflicht` und
+  `prospektpflichtWertpapier` sind unverändert; nur die neue Funktion kennt den Vorbehalt. **Wortlaut der Verordnung nicht geprüft:** Art 1 Abs 4 und Art 3 der Verordnung konnten bei der Prüfung am 11. 12. 2026 nicht
+  auf EUR-Lex gelesen werden; die Wertung sagt nichts darüber, ob die Voraussetzungen der Verordnung vorliegen.
 * **Ausgewiesen:** `befreit_gdw_befreiung` entfaltet `prospektpflicht` für Veranlagungen; die `example`-Sätze sind Rechenbeispiele.
 
 **Annahmen:** Alle Geldbeträge in Cent (1 Euro gleich 100). „Gesamtgegenwert im EWR“ ist eine Angabe des Aufrufers; das Modell rechnet nicht in Euro um. Wann eine geplante Emission dazu führen kann, dass fünf Millionen Euro
@@ -69,7 +76,8 @@ eine Befreiung auch dann nutzen darf, wenn mehrere Angebote zusammenhängen, ist
   stand „Abweichend von Abs. 8“, also als Erleichterung innerhalb der Prospektpflicht. Die Materialien zum KMG 2019 (Bericht und Antrag des Finanzausschusses mit den Erläuterungen, 644 der Beilagen XXVI. GP) sagen zu § 12: „Die Abs. 2 und 3 übertragen für Wertpapiere § 3 Abs. 1 Z 10 und § 7 Abs. 8a KMG alt.“
   Das spricht dafür, dass Abs 3 wie die Altregelung nur ein Angebot erfasst, das überhaupt prospektpflichtig ist, ist aber nur Materialien- und Entstehungsbefund (Auslegungshinweis), keine bindende Entscheidung. (3) Die Materialien der Novelle zur Anhebung auf zwölf Millionen Euro (404 der Beilagen XXVIII. GP) behandeln
   die Frage nicht; sie nennen Art. 1 Abs. 4 nur zu § 13 Abs. 4. Rechtsprechung dazu gibt es im RIS nicht (OGH, Abfragen „KMG 2019 §12“ und „KMG §7“: 0 Treffer). `prospektAnlageD` rechnet sie bei Wertpapieren zwischen zwei und zwölf Millionen Euro nicht ein
-  (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro). Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
+  (nur die Ausnahme des § 12 Abs 2 unter zwei Millionen Euro); das Ergebnis heißt daher nur „nach dem Wortlaut des § 12 Abs 3“, nicht „endgültig zu erstellen“. Die offene Frage steht in
+  `prospektpflichtWertpapierMitVO` als Wertung `befreitNachVO` (Voreinstellung `offen`, eigener Ausgang `anlageDVorbehaltlichVO`). Ebenso ist der freiwillige Prospekt nach der Verordnung statt des vereinfachten (§ 12 Abs 2 und 3 jeweils zweiter Satz) nicht abgebildet.
 * Inhalt und Sprache des Prospekts (§ 5 Abs 1, 2, 4, 5), Werbung (§ 4), Verbraucherrücktritt und Haftung (siehe `KMG.Prospektverfahren`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -143,8 +151,16 @@ inductive Prospektpflicht where
   | prospektAnlageAOderD
   /-- Veranlagungen ab zwölf Millionen Euro in zwölf Monaten: Prospekt nach Anlage A, der vereinfachte genügt nicht (§ 5 Abs 3 zweiter Satz). -/
   | prospektAnlageA
-  /-- Wertpapiere unter zwölf Millionen Euro in zwölf Monaten: vereinfachter Prospekt nach Anlage D ist zu erstellen (§ 12 Abs 3). -/
+  /-- Wertpapiere ab zwei und unter zwölf Millionen Euro in zwölf Monaten: Nach dem **Wortlaut** des § 12 Abs 3 ist ein vereinfachter Prospekt nach Anlage D zu erstellen. Das ist das Ergebnis
+      **ohne** Prüfung einer Befreiung nach der Verordnung (EU) 2017/1129 (Art 1 Abs 4); ob eine solche Befreiung die Pflicht beseitigt, ist offen (Issue #144) und steht in
+      `prospektpflichtWertpapierMitVO`. Nicht als endgültige Pflicht lesen. -/
   | prospektAnlageD
+  /-- Wie `prospektAnlageD`, aber ausdrücklich vorbehaltlich einer Befreiung nach der Verordnung: Ob die Pflicht des § 12 Abs 3 besteht, ist offen (nur von `prospektpflichtWertpapierMitVO` erzeugt, bei
+      `befreitNachVO = .offen`). Weder „Pflicht“ noch „keine Pflicht“. Wortlaut der Verordnung nicht geprüft. -/
+  | anlageDVorbehaltlichVO
+  /-- Lesart des Aufrufers (`befreitNachVO = .ja`): Das Angebot ist nach der Verordnung befreit, und diese Befreiung beseitigt auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3. Eine Entscheidung
+      dazu gibt es nicht (Issue #144). Das ist nicht `befreit`, denn § 12 Abs 2 und § 3 Abs 1 sind es nicht. -/
+  | befreitNachVO
   /-- Wertpapiere ab zwölf Millionen Euro: maßgebend ist die Verordnung (EU) 2017/1129 (§ 12 Abs 1); nicht modelliert. -/
   | prospektVO
   deriving DecidableEq, Repr
@@ -181,6 +197,19 @@ def prospektpflichtWertpapier (a : Angebot) : Prospektpflicht :=
   if a.gesamtgegenwertCent + a.vorherBefreit12MonateCent < zweiMillionenCent then .befreit .unterZweiMillionen
   else if a.gesamt12MonateCent < zwoelfMillionenCent then .prospektAnlageD
   else .prospektVO
+
+/-- Prospektpflicht bei Wertpapieren wie `prospektpflichtWertpapier`, aber mit der offenen Frage, ob eine Befreiung nach der Verordnung (EU) 2017/1129 (Art 1 Abs 4: zum Beispiel Angebote nur an qualifizierte
+    Anleger oder an weniger als 150 Personen je Mitgliedstaat) auch die Pflicht zum vereinfachten Prospekt nach § 12 Abs 3 beseitigt (Issue #144). Der Wortlaut des § 12 Abs 3 kennt diese Ausnahme nicht; im Vorgängerrecht
+    stand der vereinfachte Prospekt innerhalb der Prospektpflicht (§ 7 Abs 8a KMG alt „Abweichend von Abs. 8“), was eher für „ja“ spricht, aber nur als Entstehungsbefund (keine Entscheidung).
+    **Wertung `befreitNachVO` (Voreinstellung `offen`):** `ja` heißt: Das Angebot ist nach der Verordnung befreit und diese Befreiung beseitigt auch die Pflicht nach Abs 3 (Lesart, Ergebnis `befreitNachVO`);
+    `nein`: die Pflicht des Abs 3 besteht nach dem Wortlaut (wie `prospektpflichtWertpapier`: `prospektAnlageD`); `offen`: `anlageDVorbehaltlichVO`. Nur der Ausgang `prospektAnlageD` der bisherigen Funktion
+    wird so aufgespalten, alle anderen (befreit unter zwei Millionen Euro, Verordnung ab zwölf Millionen Euro) bleiben gleich. **Wortlaut der Verordnung nicht geprüft** (EUR-Lex bei der Prüfung am 11. 12. 2026
+    nicht abrufbar). -/
+def prospektpflichtWertpapierMitVO (a : Angebot) (befreitNachVO : Grundlagen.Wertung.Wertung := .offen) : Prospektpflicht :=
+  match prospektpflichtWertpapier a, befreitNachVO with
+  | .prospektAnlageD, .ja => .befreitNachVO
+  | .prospektAnlageD, .offen => .anlageDVorbehaltlichVO
+  | p, _ => p
 
 /-- Prospektpflicht nach dem KMG 2019 für ein Angebot (je nach Gegenstand). -/
 def prospektpflicht (a : Angebot) : Prospektpflicht :=
@@ -272,6 +301,42 @@ theorem veranlagung_ab_zwoelf_millionen_voller_prospekt (a : Angebot) (hg : a.ge
   have h' : ¬ (a.gesamt12MonateCent < zwoelfMillionenCent) := by omega
   simp [hg, hb, h']
 
+/-- **Bei `nein` wie bisher:** Mit verneinter Befreiung ist das Ergebnis dasselbe wie in `prospektpflichtWertpapier` (Wortlaut des § 12 Abs 3, keine Verhaltensänderung). -/
+theorem mitVO_nein_wie_bisher (a : Angebot) :
+    prospektpflichtWertpapierMitVO a .nein = prospektpflichtWertpapier a := by
+  unfold prospektpflichtWertpapierMitVO
+  cases prospektpflichtWertpapier a <;> rfl
+
+/-- **Alle anderen Ausgänge bleiben gleich:** Ist das Ergebnis von `prospektpflichtWertpapier` nicht `prospektAnlageD` (befreit unter zwei Millionen Euro, Verordnung ab zwölf Millionen Euro), ändert die Wertung
+    nichts; nur der Ausgang „vereinfachter Prospekt“ hängt an `befreitNachVO`. -/
+theorem mitVO_sonst_wie_bisher (a : Angebot) (w : Grundlagen.Wertung.Wertung) (h : prospektpflichtWertpapier a ≠ .prospektAnlageD) :
+    prospektpflichtWertpapierMitVO a w = prospektpflichtWertpapier a := by
+  unfold prospektpflichtWertpapierMitVO
+  cases hp : prospektpflichtWertpapier a <;> cases w <;> simp_all
+
+/-- Die bisherige Funktion kennt die beiden neuen Ausgänge nicht: Sie liefert weder `anlageDVorbehaltlichVO` noch `befreitNachVO` (Hilfssatz für die Sätze zu `prospektpflichtWertpapierMitVO`). -/
+theorem wertpapier_nie_vorbehalt (a : Angebot) :
+    prospektpflichtWertpapier a ≠ .anlageDVorbehaltlichVO ∧ prospektpflichtWertpapier a ≠ .befreitNachVO := by
+  unfold prospektpflichtWertpapier
+  split <;> try split
+  all_goals simp
+
+/-- **Offen ist nie „Pflicht“:** Mit offener Befreiung ist das Ergebnis weder `prospektAnlageD` („ist zu erstellen“) noch `befreitNachVO`; es ist `anlageDVorbehaltlichVO`, wenn das KMG nach dem Wortlaut einen
+    vereinfachten Prospekt verlangt. -/
+theorem mitVO_offen_nie_pflicht (a : Angebot) :
+    prospektpflichtWertpapierMitVO a .offen ≠ .prospektAnlageD ∧ prospektpflichtWertpapierMitVO a .offen ≠ .befreitNachVO := by
+  obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a
+  unfold prospektpflichtWertpapierMitVO
+  cases hp : prospektpflichtWertpapier a <;> simp_all
+
+/-- **Der Vorbehalt betrifft genau den Bereich ab zwei und unter zwölf Millionen Euro:** `anlageDVorbehaltlichVO` und `befreitNachVO` kommen nur dort vor, wo `prospektpflichtWertpapier` `prospektAnlageD` liefert. -/
+theorem mitVO_vorbehalt_nur_bei_anlageD (a : Angebot) (w : Grundlagen.Wertung.Wertung)
+    (h : prospektpflichtWertpapierMitVO a w = .anlageDVorbehaltlichVO ∨ prospektpflichtWertpapierMitVO a w = .befreitNachVO) :
+    prospektpflichtWertpapier a = .prospektAnlageD := by
+  obtain ⟨h1, h2⟩ := wertpapier_nie_vorbehalt a
+  unfold prospektpflichtWertpapierMitVO at h
+  cases hp : prospektpflichtWertpapier a <;> cases w <;> simp_all
+
 /-! ## Beispiele (fiktive Zahlen); jeder Ausgang von `prospektpflicht` wird erreicht -/
 
 /-- Ein Angebot von Veranlagungen: 1,8 Millionen Euro, kleine Zeichnungsbeträge (je 500 Euro), 300 nicht qualifizierte Personen in Österreich. -/
@@ -323,6 +388,19 @@ example : prospektpflicht wertpapierEins = .befreit .unterZweiMillionen := by de
 example : prospektpflicht { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .prospektAnlageD := by decide
 
 example : prospektpflicht { wertpapierEins with gesamtgegenwertCent := 1200000000, gesamt12MonateCent := 1200000000 } = .prospektVO := by decide
+
+/-- Die offene Frage der Befreiung nach der Verordnung (Issue #144) an beiden Grenzen des Wertpapier-Bereichs: bei 800 000 000 Cent (acht Millionen Euro) hängt der Ausgang an der Wertung (`ja`: `befreitNachVO`,
+    `nein`: `prospektAnlageD`, `offen` und Voreinstellung: `anlageDVorbehaltlichVO`); unter zwei Millionen Euro und ab zwölf Millionen Euro ändert sie nichts. -/
+example :
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .ja = .befreitNachVO ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .nein = .prospektAnlageD ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } .offen = .anlageDVorbehaltlichVO ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 800000000, gesamt12MonateCent := 800000000 } = .anlageDVorbehaltlichVO ∧
+    prospektpflichtWertpapierMitVO wertpapierEins .offen = .befreit .unterZweiMillionen ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 200000000, gesamt12MonateCent := 200000000 } .ja = .befreitNachVO ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 199999999, gesamt12MonateCent := 199999999 } .ja = .befreit .unterZweiMillionen ∧
+    prospektpflichtWertpapierMitVO { wertpapierEins with gesamtgegenwertCent := 1200000000, gesamt12MonateCent := 1200000000 } .ja = .prospektVO := by
+  decide
 
 /-- Geldmarktinstrumente: elf Monate Laufzeit frei, zwölf Monate nicht. -/
 example : geldmarktinstrumentFrei 11 = true ∧ geldmarktinstrumentFrei 12 = false := by decide
