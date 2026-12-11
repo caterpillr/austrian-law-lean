@@ -53,15 +53,20 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Materialien
 
-* **ErläutRV 1193 BlgNR XVII. GP** zu § 4, wiedergegeben im Erkenntnis VwGH 2000/19/0154 (das Erkenntnis schreibt „1193 BlgNR
-  18. GP“; nach der Angabe zur Stammfassung im RIS, „NR: GP XVII RV 1193“, und nach VwGH 99/10/0048 („1193 BlgNR XVII. GP“) ist es die
-  XVII. GP; die Materialien selbst sind hier
-  nicht gelesen): „Auf diese Bestimmung werden sich künftig etwa Bedienstete des privaten und öffentlichen Bereiches, auf deren
+* **RV 1193 BlgNR XVII. GP** (Regierungsvorlage, ausgegeben am 28. 2. 1990; gelesen am 11. Dezember 2026 im gescannten Original
+  auf parlament.gv.at; VwGH 2000/19/0154 gibt die Stelle wieder und schreibt „1193 BlgNR 18. GP“, gemeint ist die XVII. GP), S 9:
+  „Der Entwurf sieht einen generellen Befreiungstatbestand vor, der sowohl auf eine unverhältnismäßige persönliche oder
+  wirtschaftliche Belastung durch eine Tätigkeit als ehrenamtlicher Richter als auch auf schwerwiegende öffentliche Interessen
+  Rücksicht nimmt. Auf diese Bestimmung werden sich künftig etwa Bedienstete des privaten und öffentlichen Bereiches, auf deren
   Mitarbeit auch für den Fall bloß kurzfristiger Abwesenheit auf Grund besonders gelagerter Umstände nicht verzichtet werden kann,
-  aber auch allein erziehende Elternteile berufen können, die unmündige Kinder zu betreuen haben, ohne auf ausreichende
+  aber auch alleinerziehende Elternteile berufen können, die unmündige Kinder zu betreuen haben, ohne auf ausreichende
   Unterstützung von dritter Seite zurückgreifen zu können.“ „Über diese allgemeine Befreiungsmöglichkeit hinaus besteht keine
   Veranlassung, für einzelne Berufsgruppen (Ärzte, Apotheker, Dentisten, Gemeindebedienstete) weiterhin Sonderregelungen
-  vorzusehen.“
+  vorzusehen.“ „Der Entwurf sieht vor, Geschworene und Schöffen grundsätzlich zum Dienst an höchstens fünf Verhandlungstagen, dies
+  allerdings jeweils in zwei aufeinanderfolgenden Jahren, heranzuziehen.“ S 10, zur Rechtsbelehrung der Ausgelosten:
+  Befreiungsgründen „wird in diesem Verfahrensstadium allerdings nur dann Rechnung getragen werden können, wenn es sich um solche
+  Befreiungsgründe handelt, die unabhängig von einzelnen Terminen im wesentlichen während der gesamten Amtsperiode
+  Berücksichtigung beanspruchen.“ Grundlage des Stichtags in `beispielLage`.
 
 ## Rechtsprechung
 
@@ -120,7 +125,7 @@ gelesen.
 * **Landesverwaltungsgerichte** (Abfrage am 11. Dezember 2026 im RIS mit der Norm „GSchG“, 26 Entscheidungstexte von 2015 bis
   2026, gelesen; keine Entscheidung des BVwG zur Befreiung). Sie binden nicht und sind hier Quelle, kein Rechtsprechungssatz:
   * LVwG Steiermark 13. 11. 2024, LVwG 41.39-4300/2024 (ECLI:AT:LVWGST:2024:LVwG.41.39.4300.2024), gibt die Materialien zu § 8
-    wieder (RV 1193 BlgNR XVII. GP, S 10; die Materialien selbst sind hier nicht gelesen): Befreiungsgründen werde „in diesem
+    wieder (RV 1193 BlgNR XVII. GP, S 10; an der Quelle nachgelesen, siehe „Materialien“): Befreiungsgründen werde „in diesem
     Verfahrensstadium allerdings nur dann Rechnung getragen werden können, wenn es sich um solche Befreiungsgründe handelt, die
     unabhängig von einzelnen Terminen im wesentlichen während der gesamten Amtsperiode Berücksichtigung beanspruchen.“ Grundlage
     des Stichtags in `beispielLage`.
@@ -180,7 +185,7 @@ fünf Gründe tragen sie je für sich nicht; alles andere ist eine `Wertung`. Mi
 Unterstützung sagt die höchstgerichtliche Rechtsprechung nichts (`offen`, kein Umkehrschluss); ob ein berufstätiger Elternteil im
 Haushalt „ausreichende Unterstützung“ ist, sehen Landesverwaltungsgerichte verschieden (siehe Spannungen), das Modell lässt es als
 Wertung. Der Stichtag für die Unmündigkeit ist ein Parameter; in den Beispielen ist es das Ende der zwei Jahre (31. 12. 2028),
-weil Befreiungsgründe nach den Materialien zu § 8 „im wesentlichen während der gesamten Amtsperiode“ bestehen müssen. (5) § 15 Abs 2: Ob die dargelegten Umstände geeignet sind, eine
+weil Befreiungsgründe nach den Materialien (S 10) „im wesentlichen während der gesamten Amtsperiode“ bestehen müssen. (5) § 15 Abs 2: Ob die dargelegten Umstände geeignet sind, eine
 Voraussetzung in Zweifel zu ziehen, ist eine eigene `Wertung` des Antrags (`Enthebungsantrag.umstaendeGeeignet`), nicht das
 Ergebnis der Prüfung der Person.
 
@@ -824,7 +829,7 @@ theorem befreiungsdauer_grenze : befreiungsdauerZulaessig 24 = true ∧ befreiun
 
 /-- Befreiungslage für Beispiele (Jahreslisten 2027 und 2028): Antrag gestellt, in der vorangegangenen Geltungsdauer nicht
     gedient, keine Gefährdung öffentlicher Interessen (Annahmen der Beispiele, keine Voreinstellung); die Belastung aus den
-    Vorbringen am Stichtag 31. 12. 2028, dem Ende der Geltungsdauer. Lesart nach den Materialien zu § 8 (Befreiungsgründe
+    Vorbringen am Stichtag 31. 12. 2028, dem Ende der Geltungsdauer. Lesart nach den Materialien (RV 1193 BlgNR XVII. GP, S 10: Befreiungsgründe
     müssen „im wesentlichen während der gesamten Amtsperiode“ bestehen, siehe Dateikopf): Ein Kind, das am Ende der zwei
     Jahre noch unmündig ist, war es während der ganzen Zeit. -/
 def beispielLage (vs : List Vorbringen) : Befreiungslage :=
