@@ -134,14 +134,25 @@ theorem lena_verjaehrung :
   decide
 
 /-- **Frage:** Dürfen Lenas Aufnahmen des Fußgängers verwendet werden? **Antwort:** Nein. Der Betrieb war ohne Zustimmung nicht zulässig; wäre die Zustimmung da gewesen, verletzen die Aufnahmen die Persönlichkeitsrechte des
-    Fußgängers, weil er nicht zugestimmt hat und kein überwiegendes Interesse Lenas besteht (§ 24l LFG, § 1 DSG als Maßstab des Modells). -/
+    Fußgängers, weil er nicht zugestimmt hat und kein überwiegendes Interesse Lenas besteht (§ 24l LFG, § 1 DSG als Maßstab des Modells). Blieben die Wertungen des § 1 DSG offen, wäre das Ergebnis bei zulässigem Betrieb `datenschutzOffen` (nie `zulaessig`).
+    **Wertungsannahmen:** `schutzwuerdigesInteresse := Wertung.ja`, `allgemeinVerfuegbar := Wertung.nein`, `nichtRueckfuehrbar := Wertung.nein`, `lebenswichtigesInteresse := Wertung.nein`, `zustimmung := Wertung.nein`, `ueberwiegendesInteresseEinesAnderen := Wertung.nein`, `gelindestesMittel := Wertung.nein` (und Satz-2-Felder `Wertung.nein`). -/
 theorem lena_aufnahme :
-    let beurteilung := DSG.Grundrecht.beurteile ⟨true, false, false⟩
-      ⟨.privat, false, false, false, false, false, false, false⟩
-    beurteilung = .unzulaessig ∧
-    LFG.Betrieb.aufnahme (LFG.Luftverkehrsregeln.pruefe lenasFlug [] == .paragraph18Erfuellt) beurteilung = .betriebUnzulaessig ∧
+    let datum : DSG.Grundrecht.Datum :=
+      { schutzwuerdigesInteresse := .ja, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
+    let eingriff : DSG.Grundrecht.Eingriff :=
+      { eingreifer := .privat, lebenswichtigesInteresse := .nein, zustimmung := .nein,
+        ueberwiegendesInteresseEinesAnderen := .nein, gesetzNachArt8Emrk := .nein,
+        besondersSchutzwuerdigeDaten := .nein, wichtigesOeffentlichesInteresseMitGarantien := .nein,
+        gelindestesMittel := .nein }
+    let eingriffOffen : DSG.Grundrecht.Eingriff := { eingreifer := .privat }
+    DSG.Grundrecht.beurteile datum eingriff = .unzulaessig ∧
+    DSG.Grundrecht.beurteile datum eingriffOffen = .offen ∧
+    LFG.Betrieb.aufnahme (LFG.Luftverkehrsregeln.pruefe lenasFlug [] == .paragraph18Erfuellt)
+      datum eingriff = .betriebUnzulaessig ∧
     LFG.Betrieb.aufnahme (LFG.Luftverkehrsregeln.pruefe lenasFlug [.zustimmungFlugverkehrskontrollstelle]
-      == .paragraph18Erfuellt) beurteilung = .persoenlichkeitsrechteVerletzt := by
+      == .paragraph18Erfuellt) datum eingriff = .persoenlichkeitsrechteVerletzt ∧
+    LFG.Betrieb.aufnahme (LFG.Luftverkehrsregeln.pruefe lenasFlug [.zustimmungFlugverkehrskontrollstelle]
+      == .paragraph18Erfuellt) datum eingriffOffen = .datenschutzOffen := by
   decide
 
 /-- **Frage:** Welche Fassung des § 24j Abs 8 LFG gilt am Flugtag? **Antwort:** Die geltende Fassung bis 30. März 2027; die kundgemachte Fassung mit dem zweiten Satz über die Sicherheitsbehörden gilt erst ab dem 31. März 2027. -/

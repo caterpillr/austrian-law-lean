@@ -29,13 +29,16 @@ theorem frage_zu_jung :
 open ABGB.Adoption in
 /-- **Frage:** Der leibliche Vater meines Stiefsohns will einer Adoption durch mich nicht zustimmen,
     nennt aber keinen Grund. Ist die Adoption damit gescheitert?
-    **Antwort:** Nein. Verweigert ein Elternteil die Zustimmung ohne gerechtfertigte Gründe, hat das
-    Gericht sie auf Antrag eines Vertragsteils zu ersetzen (§ 195 Abs 3 ABGB). Bis dahin ist die
-    Annahme nicht bewilligbar; liegt ein gerechtfertigter Grund vor, ist die Zustimmung nicht ersetzbar. -/
+    **Antwort:** Nein. Verweigert ein Elternteil die Zustimmung ohne gerechtfertigte Gründe
+    (`weigerungGerechtfertigt := Wertung.nein`, Annahme aus dem Sachverhalt), hat das Gericht sie auf Antrag
+    eines Vertragsteils zu ersetzen (§ 195 Abs 3 ABGB). Bis dahin ist die Annahme nicht bewilligbar
+    (`Stand.genuegt = false`, auch bei offener Rechtfertigung `Stand.ersetzbarkeitOffen`); liegt ein
+    gerechtfertigter Grund vor (`Wertung.ja`), ist die Zustimmung nicht ersetzbar (`Stand.fehlt`). -/
 theorem frage_vater_verweigert :
-    ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbar ∧
+    ({ art := .eltern, weigerungGerechtfertigt := .nein } : Zustimmungsberechtigter).stand = .ersetzbar ∧
+    ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbarkeitOffen ∧
     ({ art := .eltern } : Zustimmungsberechtigter).stand.genuegt = false ∧
-    ({ art := .eltern, weigerungGerechtfertigt := true } : Zustimmungsberechtigter).stand = .fehlt := by
+    ({ art := .eltern, weigerungGerechtfertigt := .ja } : Zustimmungsberechtigter).stand = .fehlt := by
   decide
 
 open ABGB.Adoption in
@@ -44,14 +47,19 @@ open ABGB.Adoption in
     **Antwort:** Nein. Bei einem volljährigen, entscheidungsfähigen Wahlkind haben die Eltern nur ein
     Recht auf Anhörung (§ 196 Abs 1 Z 2 ABGB), kein Zustimmungsrecht (§ 195 Abs 1 Z 1 gilt nur für
     minderjährige Wahlkinder). Nötig ist aber der Nachweis eines engen Verhältnisses (§ 194 Abs 1
-    Satz 2), etwa fünf Jahre häusliche Gemeinschaft. -/
+    Satz 2), etwa fünf Jahre häusliche Gemeinschaft. **Wertungsannahmen:** `engesVerhaeltnisNachgewiesen := Wertung.ja`,
+    `anliegenLeiblichenKindes := Wertung.nein` (ohne diese Festlegungen bleibt `bewilligbar = Wertung.offen`). -/
 theorem frage_erwachsener_eltern :
     AnhoerungsArt.elternVolljaehrigesWahlkind ∈
       anhoerungsArten { geburt := ⟨1986, 7, 1⟩ } ⟨2026, 12, 5⟩ ∧
     ({ antrag := { erster := { geburt := ⟨1950, 1, 1⟩ } }
        wahlkind := { geburt := ⟨1986, 7, 1⟩ }
        stichtag := ⟨2026, 12, 5⟩
-       engesVerhaeltnisNachgewiesen := true } : Lage).bewilligbar = true := by
+       engesVerhaeltnisNachgewiesen := .ja
+       anliegenLeiblichenKindes := .nein } : Lage).bewilligbar = .ja ∧
+    ({ antrag := { erster := { geburt := ⟨1950, 1, 1⟩ } }
+       wahlkind := { geburt := ⟨1986, 7, 1⟩ }
+       stichtag := ⟨2026, 12, 5⟩ } : Lage).bewilligbar = .offen := by
   decide
 
 /-! ## Wirkungen: Erbrecht und Familie -/
