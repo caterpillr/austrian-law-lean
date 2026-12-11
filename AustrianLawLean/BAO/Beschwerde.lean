@@ -82,10 +82,13 @@ Abfrage: `ris.py judikatur "BAO §245 Abs1" --gericht Vwgh` (43 Treffer, die ers
 ## Befunde
 
 * **Die Beschwerdefrist der BAO ist nie kürzer als die des VwGVG (`bao_frist_nie_kuerzer_als_vwgvg`):**
-  Ein Monat (§ 245 Abs 1 BAO) umfasst mindestens 28 Tage, vier Wochen (§ 7 Abs 4 VwGVG) sind genau 28
-  (`monat_mind_vier_wochen_2026_bis_2028`, geprüft für alle Beginntage der Jahre 2026 bis 2028). Bei
-  Zustellung am Donnerstag 3. Dezember 2026 endet die Frist nach der BAO am Montag 4. Jänner 2027, nach
-  dem VwGVG schon am Donnerstag 31. Dezember 2026 (`vergleich_bao_vwgvg_beispiel`).
+  Ein Monat (§ 245 Abs 1 BAO) umfasst rechnerisch (vor der Verschiebung über freie Tage) mindestens 28 Tage,
+  vier Wochen (§ 7 Abs 4 VwGVG) sind genau 28 (`monat_mind_vier_wochen`, bewiesen für jeden Beginntag; genau
+  28 Tage bei Bekanntgabe am 31. Jänner 2023, `monat_vier_wochen_grenze`). Annahmen: beide Fristen mit
+  demselben Kalender der freien Tage verschoben, die VwGVG-Frist ohne Verlängerung, die BAO-Frist ohne Hemmung
+  (eine Hemmung verlängert sie nur, `hemmung_nie_verkuerzt`). Bei Zustellung am Donnerstag 3. Dezember 2026
+  endet die Frist nach der BAO am Montag 4. Jänner 2027, nach dem VwGVG schon am Donnerstag 31. Dezember 2026
+  (`vergleich_bao_vwgvg_beispiel`).
 * **Hemmung verkürzt nie (`hemmung_nie_verkuerzt`):** Ein Antrag auf Mitteilung der Begründung oder auf
   Fristverlängerung schiebt das Fristende nie vor. Bei Verlängerungsanträgen deckelt Abs 4 Satz 2 das
   Ende mit dem Zeitpunkt, bis zu dem zuletzt verlängert werden sollte
@@ -244,23 +247,37 @@ def pruefe (k : Kalender) (beginn : Option Tag) (h : Option Hemmung) (e : Einbri
     | .verspaetet => .verspaetet
     | .nichtEingelangt => .nichtEingelangt
 
-set_option maxRecDepth 100000 in
-/-- Hilfssatz: Ein Monat hat mindestens 28 Tage: geprüft für jeden Beginntag der Jahre 2026 bis 2028
-    (1096 Tage ab dem 1. Jänner 2026). -/
-theorem monat_mind_vier_wochen_2026_bis_2028 :
-    ∀ t ∈ List.range 1096,
-      tagNr 2026 1 1 + t + 28 ≤ rohEnde (.monate 1) (Datum.ofTag (tagNr 2026 1 1 + t)) := by
-  decide +kernel
+/-- Hilfssatz: Ein Monat hat mindestens 28 Tage: Für jeden Tag `beginn` (Tageszahl ab dem 1. Jänner 2000) liegt
+    das rechnerische Ende einer Monatsfrist (§ 108 Abs 2 BAO, `rohEnde (.monate 1)`) mindestens 28 Tage danach
+    (aus `Grundlagen.Datum.monatsfrist_laenge` und der Umkehrung `Grundlagen.Datum.ofTag_spec`; bis 10. 12. 2026
+    nur für die Beginntage 2026 bis 2028 mit `decide` geprüft). -/
+theorem monat_mind_vier_wochen (beginn : Tag) :
+    beginn + 28 ≤ rohEnde (.monate 1) (Datum.ofTag beginn) := by
+  obtain ⟨hg, hj, ht⟩ := Grundlagen.Datum.ofTag_spec beginn
+  have := (Grundlagen.Datum.monatsfrist_laenge (Grundlagen.Datum.ofTag beginn) hg hj).1
+  rw [ht] at this
+  simp only [rohEnde, Datum.ofTag, Datum.toTag, plusMonate] at this ⊢
+  omega
 
-/-- Befund: Für jeden Bescheid (Bekanntgabe am Tag `beginn`), bei dem ein Monat mindestens 28 Tage hat,
-    endet die Beschwerdefrist der BAO nicht vor der des VwGVG (vier Wochen). Die Voraussetzung ist für
-    alle Beginntage 2026 bis 2028 erfüllt (`monat_mind_vier_wochen_2026_bis_2028`). -/
-theorem bao_frist_nie_kuerzer_als_vwgvg (k : Kalender) (beginn : Tag)
-    (h : beginn + 28 ≤ rohEnde (.monate 1) (Datum.ofTag beginn)) :
+/-- Befund: Für jeden Bescheid (Bekanntgabe am Tag `beginn`) und jeden Kalender der freien Tage endet die
+    Beschwerdefrist der BAO (ein Monat, § 245 Abs 1) nicht vor der des VwGVG (vier Wochen, § 7 Abs 4), beide
+    ohne Hemmung und nach der Verschiebung, wenn das Ende auf einen Samstag, Sonntag, gesetzlichen Feiertag,
+    Karfreitag oder 24. Dezember fällt (§ 108 Abs 3 BAO, § 33 Abs 2 AVG). Grund: Ein Monat hat mindestens
+    28 Tage (`monat_mind_vier_wochen`), und die Verschiebung ist monoton (`BAO.Fristen.verschiebe_mono`). -/
+theorem bao_frist_nie_kuerzer_als_vwgvg (k : Kalender) (beginn : Tag) :
     VwGVG.Beschwerde.beschwerdefristEnde k .bescheid beginn ≤ monatsfristEnde k beginn := by
   unfold VwGVG.Beschwerde.beschwerdefristEnde fristEndeWochen VwGVG.Beschwerde.beschwerdefristWochen
     monatsfristEnde rohEndeGehemmt
-  exact verschiebe_mono k maxVerschiebung _ _ (by simpa using h)
+  exact verschiebe_mono k maxVerschiebung _ _ (by simpa using monat_mind_vier_wochen beginn)
+
+/-- Genau 28 Tage: Bei Bekanntgabe am Dienstag, 31. Jänner 2023, endet die Monatsfrist rechnerisch am Dienstag,
+    28. Februar 2023, am selben Tag wie vier Wochen; die Untergrenze von `monat_mind_vier_wochen` wird erreicht.
+    Bei Bekanntgabe am Freitag, 16. Jänner 2026, liegen rechnerisch 31 Tage dazwischen (Ende Montag,
+    16. Februar 2026). -/
+theorem monat_vier_wochen_grenze :
+    rohEnde (.monate 1) (Datum.ofTag (tagNr 2023 1 31)) = tagNr 2023 1 31 + 28 ∧
+    rohEnde (.monate 1) (Datum.ofTag (tagNr 2026 1 16)) = tagNr 2026 1 16 + 31 := by
+  decide
 
 /-- Beispiel zum Vergleich BAO und VwGVG: Zustellung Donnerstag 3. Dezember 2026. Nach der BAO endet
     die Frist am Montag 4. Jänner 2027 (3. Jänner ist ein Sonntag), nach dem VwGVG am Donnerstag
