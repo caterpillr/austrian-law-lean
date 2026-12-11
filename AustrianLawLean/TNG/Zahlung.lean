@@ -279,7 +279,9 @@ theorem rate_forderbar_beispiele :
     `kuendigungsrechtNachTNG`): Ist eine Kündigung zum nächsten Fälligkeitstermin rechtzeitig? Geprüft werden nur die
     Mindestzahl der Raten und die Frist des Satzes 2, nicht der Fälligkeitstermin selbst. Voraussetzung: mindestens zwei
     Raten entrichtet (Satz 1). Hat der Verbraucher die Aufforderung zur nächsten Rate schon erhalten (Tag `erhalt`), muss
-    er spätestens 14 Tage danach kündigen (Satz 2); vorher ist die Kündigung jederzeit möglich (`none`). -/
+    er spätestens 14 Tage danach kündigen (Satz 2); hat er sie noch nicht erhalten (`none`), setzt Satz 2 keine Frist, und
+    das Modell zählt die Kündigung als rechtzeitig (*Lesart*; die Kündigung „zum nächsten Fälligkeitstermin“ aus Satz 1
+    prüft die Funktion nicht). -/
 def kuendigungRechtzeitig (bezahlteRaten : Nat) (erhalt : Option Nat) (erklaerung : Nat) : Bool :=
   decide (2 ≤ bezahlteRaten) &&
   match erhalt with
@@ -322,9 +324,10 @@ def kuendigungsrechtNachTNG : Fassung → Vertragsart → Bool
   | .tng1997, _ => false
   | .tng2011, art => art == .nutzungsverguenstigung
 
-/-- **Befund (Novelle):** Ein Nutzungsvergünstigungsvertrag vom 23. Februar 2011 ist nach § 16 kündbar; einer vom Vortag
-    § 19 ordnet keines der beiden Gesetze an (`TNG.Begriffe.fassung` gibt `none`). Ein Teilzeitnutzungsvertrag hat nach keiner
-    der beiden Fassungen ein Kündigungsrecht aus dem TNG, weder vom 22. noch vom 23. Februar 2011. -/
+/-- **Befund (Novelle):** Ein Nutzungsvergünstigungsvertrag vom 23. Februar 2011 hat nach § 16 ein Kündigungsrecht; für
+    einen vom Vortag ordnet § 19 keines der beiden Gesetze an (`TNG.Begriffe.fassung` gibt `none`). Ein
+    Teilzeitnutzungsvertrag hat nach keiner der beiden Fassungen ein Kündigungsrecht aus dem TNG, weder vom 22. noch vom
+    23. Februar 2011. -/
 theorem kuendigungsrecht_novelle :
     (fassung .nutzungsverguenstigung ⟨2011, 2, 23⟩).map (kuendigungsrechtNachTNG · .nutzungsverguenstigung) = some true ∧
     fassung .nutzungsverguenstigung ⟨2011, 2, 22⟩ = none ∧

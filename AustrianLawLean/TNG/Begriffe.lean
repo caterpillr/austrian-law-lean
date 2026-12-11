@@ -61,7 +61,8 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
 * **RS0115410** (OGH 6 Ob 104/01i, 6. 6. 2001; ECLI:AT:OGH0002:2001:RS0115410), zum TNG 1997: „Die Richtlinie und das
   TNG enthalten zwingende Bestimmungen über die Informationspflicht des Unternehmers und das Rücktrittsrecht des
   Verbrauchers, nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG vorsieht.“ Das TNG 2011 hat mit § 16 ein
-  Kündigungsrecht eingeführt, aber nur für Nutzungsvergünstigungsverträge (`TNG.Zahlung.kuendigungsrecht_novelle`).
+  Kündigungsrecht eingeführt, nach der *Lesart* des Modells nur für Nutzungsvergünstigungsverträge (`TNG.Zahlung.kuendigungsrecht_novelle`,
+  Begründung im Kopf von `TNG/Zahlung.lean`).
 * **RS0110645** (OGH 1 Ob 176/98h und weitere, zuletzt 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110645; Normen ABGB
   § 918, § 1118): „Ein Teilzeitnutzungsverhältnis an einer Immobilie ("Time-Sharing") kann als Dauerschuldverhältnis aus
   wichtigem Grund jederzeit aufgelöst werden. Ist das Teilzeitnutzungsrecht übertragbar, liegt ein wichtiger
@@ -116,7 +117,7 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
   hypothetisch: Krankheit) für sich vorläge. Für andere Gründe (Beisatz T1, oben) gibt das Modell dann `offen` aus, nie
   „nein“ (`fremde_sphaere_nie_nein`; die Beschränkung ist eine *Lesart*). Ist die Verkaufsmöglichkeit
   nicht entschieden, kann das Modell nur „nein“ oder „offen“ sagen, nie „ja“ (`wichtiger_grund_hoechstens_offen`).
-* **Lange Bindung: zehn Jahre halten, mehr als fünfzehn ohne Ausstieg nicht (`bindung_grenzen`):** Nach dem Wortlaut
+* **Lange Bindung, im Modell (*Anwendung*): bis zehn Jahre nie übermäßig, über fünfzehn Jahre ohne Ausstieg übermäßig (`bindung_grenzen`):** Nach dem Wortlaut
   von RS0110644 liegt die zulässige Bindungsfrist je nach Vertrag zwischen zehn und fünfzehn Jahren (nach 3 Ob 132/15f
   in 1 Ob 176/98h „letztlich obiter“; dort 15 Jahre „jedenfalls zulässig“). Das Modell liest
   daraus (Anwendung): bis 120 Monate nicht übermäßig, über 180 Monate übermäßig, wenn feststeht, dass der Verbraucher
@@ -133,6 +134,10 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 * Die Begriffe „Unternehmer“ und „Verbraucher“ (§ 1 KSchG; siehe `KSchG/Geltungsbereich.lean`), „wiederkehrend“ und
   „begrenzter Zeitraum“: Parameter.
 * Das TNG 1997 selbst (nur als Ergebnis von `fassung`).
+* Die Abgrenzung zum Fern- und Auswärtsgeschäfte-Gesetz: § 1 Abs 2 Z 9 FAGG nimmt Verträge aus, die in den Geltungsbereich
+  der Richtlinie 2008/122/EG fallen (Wortlaut im RIS am 11. 12. 2026 gelesen, hier nicht zitiert); ebenso nicht modelliert
+  ist das Verhältnis zu § 3 KSchG. Die TNG-Module importieren weder `FAGG` noch `KSchG/Ruecktritt.lean`; `TNG.Ruecktritt`
+  rechnet seine Fristen selbst (Review zu PR 739, Klasse 4).
 * Ob ein Umstand einen wichtigen Grund ergibt (Vorhersehbarkeit bei Abschluss, Sphäre; 1 Ob 176/98h, RS0110645 T2):
   nur als Wertung `wichtigerGrundSonst`. Gründe aus der Sphäre des Unternehmers (RS0110645 T1) nur bis `offen`.
   Irrtumsanfechtung (RS0110868), § 15 KSchG. Die Folgen einer zu langen Bindung: geltungserhaltende Reduktion auf die

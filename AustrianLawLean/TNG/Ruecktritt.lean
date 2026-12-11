@@ -56,8 +56,16 @@ Entschädigungen oder Zinsen.“
 ## Rechnung der Fristen (Lesarten)
 
 * **Tageszählung:** Tage sind Tageszahlen nach `Grundlagen.Datum.toTag`. „Binnen 14 Tagen“ ab dem Tag `b` endet am Tag
-  `b + 14` (der Tag des Ereignisses zählt nicht mit, wie in `KSchG/Ruecktritt.lean`); *Lesart*, § 8 sagt nur, mit
-  welchem Tag die Frist „beginnt“. `fristende` ist der letzte Tag vor jeder Verschiebung.
+  `b + 14`: Das folgt aus § 902 Abs 1 ABGB (`NOR12018626`: „Eine durch Vertrag oder Gesetz bestimmte Frist ist
+  vorbehaltlich anderer Festsetzung so zu berechnen, daß bei einer nach Tagen bestimmten Frist der Tag nicht mitgezählt
+  wird, in welchen das Ereignis fällt, von dem der Fristenlauf beginnt.“), wenn man § 8 Abs 2 („Die Frist zum Rücktritt
+  beginnt 1. mit dem Tag des Abschlusses des Vertrags oder des verbindlichen Vorvertrags“) als Ereignis nimmt, von dem der Fristenlauf beginnt (*Lesart*; ebenso `KSchG/Ruecktritt.lean`).
+  `fristende` ist der letzte Tag vor jeder Verschiebung.
+* **Absenden vor dem Fristbeginn (Lesart, nicht belegt):** Das TNG sagt nicht, ob ein Rücktritt vor dem Tag nach § 8
+  Abs 2 (etwa vor dem Abschluss) „innerhalb der Rücktrittsfrist“ liegt. Das Modell zählt jeden Tag bis zum Fristende
+  als `laeuft` (`rechtzeitig` gibt für ein Absenden am 5. Juli 2027 bei Abschluss am 10. Juli 2027 `some true`); anders
+  als bei § 3 Abs 1 Satz 2 KSchG (`NOR40204682`: „bis zum Zustandekommen des Vertrags oder danach binnen 14 Tagen“) steht dafür im
+  TNG kein Wortlaut. Ein Satz dazu fehlt (Issue-Kandidat im Review zu PR 739).
 * **Ende an einem freien Tag (offen):** Fällt das Ende auf einen Sonntag oder anerkannten Feiertag, tritt nach § 903
   Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`); nach § 1 Abs 1
   des Fristenablauf-Hemmungsgesetzes kommen Samstag und Karfreitag hinzu (Wortlaut in `GlBG/Fristen.lean`). Ob und wie
@@ -65,8 +73,9 @@ Entschädigungen oder Zinsen.“
   Absenden nach dem Ende, aber spätestens am ersten Tag danach, der weder Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG
   noch Karfreitag ist (`spaetestesEnde`), kein Ergebnis aus (`Stand.offen`, `rechtzeitig` gibt `none`); erst danach
   ist die Frist abgelaufen (`sofort_grenze`, `werktag_grenze`).
-* **Drei Monate und 14 Tage, ein Jahr und 14 Tage:** erst die Monate (`Grundlagen.Datum.plusMonate`, fehlender Tag:
-  Monatsletzter), dann die 14 Tage (*Lesart* wie `KSchG.Ruecktritt.LesartReihenfolge.monateZuerst`).
+* **Drei Monate und 14 Tage, ein Jahr und 14 Tage:** erst die Monate (`Grundlagen.Datum.plusMonate`; § 902 Abs 2 ABGB:
+  „wenn aber dieser Tag in dem letzten Monat fehlt, auf den letzten Tag dieses Monats“), dann die 14 Tage (*Lesart* der
+  Reihenfolge, wie `KSchG.Ruecktritt.LesartReihenfolge.monateZuerst`).
 * **Nie nachgeholt:** Holt der Unternehmer die Informationen nicht innerhalb der drei Monate (bzw. das Formblatt nicht
   innerhalb des Jahres) nach, beginnt nach dem Wortlaut keine Frist; das Recht erlischt nach Satz 2 mit dem Ablauf der
   drei Monate und 14 Tage (bzw. des Jahres und 14 Tage). Das Modell setzt dafür den Beginn auf den letzten Tag der
@@ -118,7 +127,7 @@ Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben kein
   `zusammentreffen_innerhalb_gleich`, dass er bei einem Formblatt innerhalb der drei Monate ausbleibt.
 * **Einheitliche Frist für den Tauschvertrag (`tausch_folgt_teilzeit`):** Wurde der Tauschsystemvertrag gleichzeitig
   angeboten, endet seine Rücktrittsfrist mit der des Teilzeitnutzungsvertrags, auch wenn er später unterschrieben wurde.
-* **Rücktritt nimmt Kredit und Nebenverträge mit, Vermittlung nicht (`erstreckung_ausgaenge`, `erstreckung_vollstaendig`):** § 13 gilt nur für den
+* **Rücktritt nimmt Kredit und Nebenverträge mit; beim Vermittlungsvertrag nur den Kredit (`erstreckung_ausgaenge`, `erstreckung_vollstaendig`):** § 13 gilt nur für den
   Rücktritt vom Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag, § 14 für jeden Vertrag nach § 1 mit verbundenem
   Kredit. Der Kreditgeber erhält nur nicht rückforderbare Zahlungen an öffentliche Stellen (`kreditgeber_keine_zinsen`).
 
@@ -274,7 +283,9 @@ def stand (l : Lage) (tag : Nat) : Stand :=
 /-- § 10 Abs 1: Der Rücktritt ist rechtzeitig, wenn die Erklärung in Papierform oder auf dauerhaftem Datenträger
     (`formGewahrt`) innerhalb der Frist abgesendet wird. `none`: je nach Lesart des § 9 oder weil das Ende auf einen
     freien Tag fällt und die Verschiebung nicht entschieden ist; bei nicht gewahrter Form `some false` (kein Rücktritt
-    nach § 10). -/
+    nach § 10; *Lesart*: § 10 Abs 1 Satz 1 sagt „muss … mitgeteilt werden“ und nennt die Rechtsfolge einer anderen Form
+    nicht). Jeder Tag bis zum Fristende zählt als `laeuft`, auch einer vor dem Fristbeginn (siehe Kopf, Abschnitt über das
+    Absenden vor dem Fristbeginn). -/
 def rechtzeitig (l : Lage) (absendetag : Nat) (formGewahrt : Bool) : Option Bool :=
   if !formGewahrt then some false
   else match stand l absendetag with
