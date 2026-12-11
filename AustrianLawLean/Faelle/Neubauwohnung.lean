@@ -2,7 +2,7 @@ import AustrianLawLean.BTVG.Ratenplan
 import AustrianLawLean.BTVG.Ruecktritt
 
 /-!
-# Fall 3.11: Die Neubauwohnung vom Bauträger, Rücktritt, Raten und Mängel
+# Fall: Die Neubauwohnung vom Bauträger, Rücktritt, Raten und Mängel
 
 ## Sachverhalt
 
@@ -28,7 +28,8 @@ Drei Fragen stellen sich nacheinander:
   Das BTVG gilt (§ 1 Abs 1, `kaeuferin_btvg`).
 * **Rücktritt:** Vier Tage Vorlauf sind weniger als eine Woche, das Rücktrittsrecht nach § 5 Abs 1 entsteht. Die Frist
   beginnt erst mit der Belehrung an Tag 20 und läuft bis Tag 34 (Zählung nach § 902 ABGB, Lesart); an Tag 30 ist der Rücktritt
-  rechtzeitig, an Tag 35 wäre er verspätet (`kaeuferin_ruecktritt`).
+  rechtzeitig. An Tag 35 bis 38 hängt es davon ab, ob Tag 34 ein freier Tag ist und sich das Ende verschiebt (das Modell
+  entscheidet es nicht); an Tag 39 wäre er jedenfalls verspätet (`kaeuferin_ruecktritt`).
 * **Verfrühte Zahlung:** Nach Rohbau und Dach sind nach Plan B höchstens 40 vom Hundert fällig, also 168 000 Euro; 180 000 Euro
   sind verfrüht (`kaeuferin_verfrueht`, OGH RS0132450); verfrüht ist der Teil über dem Höchstbetrag, 12 000 Euro. Weil die nächste Rate inzwischen (nach 50 Tagen) fällig geworden ist,
   bleibt nach OGH RS0129152 kein Kapitalanspruch, aber Zinsen (Basiszinssatz plus acht Prozentpunkte, § 14 Abs 1) auf die
@@ -46,7 +47,8 @@ Drei Fragen stellen sich nacheinander:
 ## Nicht modelliert
 
 Die Höhe der Zinsen in Euro (der Basiszinssatz ist Eingabe), ob die Mängel wesentlich sind und wie viel zurückbehalten werden
-darf, Fristverschiebung über Wochenende und Feiertag (§ 903 ABGB), die Folgen eines Rücktritts.
+darf, ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB; das Modell lässt die vier
+Tage danach offen), die Folgen eines Rücktritts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -63,11 +65,13 @@ def preis : Nat := 42000000
 theorem kaeuferin_btvg :
     anwendbar 37380000 8540 = true ∧ anwendbar 1281000 8540 = false ∧ anwendbar 1281001 8540 = true := by decide
 
-/-- § 5 Abs 1 und 2: vier Tage Vorlauf, Belehrung an Tag 20, Rücktritt an Tag 30 rechtzeitig, Frist bis Tag 34. -/
+/-- § 5 Abs 1 und 2: vier Tage Vorlauf, Belehrung an Tag 20, Rücktritt an Tag 30 rechtzeitig, rechnerische Frist bis Tag 34;
+    Tag 35 offen (Verschiebung von einem freien Tag), Tag 39 verspätet. -/
 theorem kaeuferin_ruecktritt :
     BTVG.Ruecktritt.pruefen (some 4) (some 20) 30 = .rechtzeitig ∧
     BTVG.Ruecktritt.pruefen (some 4) (some 20) 34 = .rechtzeitig ∧
-    BTVG.Ruecktritt.pruefen (some 4) (some 20) 35 = .verspaetet := by decide
+    BTVG.Ruecktritt.pruefen (some 4) (some 20) 35 = .offen ∧
+    BTVG.Ruecktritt.pruefen (some 4) (some 20) 39 = .verspaetet := by decide
 
 /-- § 10 Abs 2 Z 2 lit a und b: 180 000 Euro nach Rohbau und Dach sind verfrüht, 168 000 Euro wären die Grenze; nach den
     Rohinstallationen liegen die 180 000 Euro im Rahmen. -/
