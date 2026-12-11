@@ -64,9 +64,10 @@ theorem frage_juli_2027_frueh :
     sogar ein Jahr später, als wenn man den neuen Takt nach der Zahl der Begutachtungen weiterzählte
     (Jahr 8). Nicht, wenn das letzte Gutachten einen schweren Mangel oder einen Mangel mit Gefahr im Verzug
     ausweist (Z 4). Wäre der Pkw erst einmal (im Jahr 3) begutachtet worden, brächte der Austausch nichts:
-    Die Lochung zeigt dann schon das Jahr 5. Annahme: alle Begutachtungen zum vorgesehenen Zeitpunkt. -/
+    Die Lochung zeigt dann schon das Jahr 5. Wer im Jahr 8 trotzdem zum Pickerl geht, ist erst im Jahr 10
+    (2030) wieder dran (§ 132 Abs 37 Z 1 Satz 5). Annahme: alle Begutachtungen zum vorgesehenen Zeitpunkt. -/
 theorem frage_austauschplakette :
-    lochung 4 = 8 ∧ nachAustausch 4 = 9 ∧ nachZaehlung 4 = 8 ∧
+    lochung 4 = 8 ∧ nachAustausch 4 = 9 ∧ nachZaehlung 4 = 8 ∧ nachTrotzdemBegutachtet 4 = 10 ∧
     austauschplaketteMoeglich 4 false = true ∧ austauschplaketteMoeglich 4 true = false ∧
     austauschplaketteMoeglich 1 false = false := by
   decide

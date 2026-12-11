@@ -5,7 +5,10 @@ import AustrianLawLean.StVO.Geschwindigkeit
 
 Beispielfragen an `StVO/Geschwindigkeit.lean`: Strafstufen des § 99 StVO, Entziehung der Lenkberechtigung nach §§ 7 und 26
 FSG und schwere Verstöße in der Probezeit nach § 4 FSG. Die Antworten gelten im Modell (siehe Dateikopf des Moduls), für eine
-erste Übertretung ohne Alkohol, wenn nichts anderes steht. Keine Rechtsauskunft. Siehe README.
+erste Übertretung ohne Alkohol, wenn nichts anderes steht. „Führerschein weg“ heißt: Die Lenkberechtigung ist zu entziehen;
+ausgesprochen wird die Entziehung nach § 26 Abs 3 FSG erst, wenn das Strafverfahren in erster Instanz durch Strafbescheid
+abgeschlossen ist (§ 26 Abs 4 FSG). Die genannten Geschwindigkeiten sind die festgestellten, nach Abzug einer Messtoleranz
+(Messtoleranzen sind nicht modelliert). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Geschwindigkeit

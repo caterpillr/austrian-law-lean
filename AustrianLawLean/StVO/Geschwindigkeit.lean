@@ -111,9 +111,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   bis 40 km/h könne ein "Wheelie" keinesfalls diese Eignung aufweisen“. Der Fall betrifft kein
   Geschwindigkeitsdelikt. Dass unter der „jedenfalls“-Schwelle auch eine bloße Überschreitung samt
   Umständen unter Z 3 fallen kann, ist daher **Lesart**, gestützt auf das „insbesondere“ im Wortlaut, auf
-  diesen Rechtssatz und auf die ältere Rechtsprechung oben (Anwendung auf die heutige Fassung). Im Modell:
+  diesen Rechtssatz, auf VwGH Ra 2025/11/0136 (unten) und auf die ältere Rechtsprechung oben (Anwendung auf
+  die heutige Fassung). Im Modell:
   Unter der „jedenfalls“-Schwelle ist Z 3 eine Wertung (`entziehungMitWertung`), über ihr ist sie
   gleichgültig (`wertung_gleichgueltig_ueber_jedenfalls`).
+* **VwGH Ra 2025/11/0136** (28. Juli 2026, `ECLI:AT:VWGH:2026:RA2025110136.L01`): „Es ist darauf hinzuweisen,
+  dass die Aufzählung der Verhaltensweisen, die geeignet sind, besonders gefährliche Verhältnisse
+  herbeizuführen und damit eine bestimmte Tatsache iSd § 7 Abs. 1 FSG begründen, in § 7 Abs. 3 Z 3 FSG
+  lediglich eine demonstrative ist“. Die unmittelbarste Stütze der Lesart oben; dass gerade eine bloße
+  Überschreitung samt Umständen unter der „jedenfalls“-Schwelle darunterfällt, sagt auch dieser Rechtssatz
+  nicht ausdrücklich.
+* **VwGH Ra 2020/11/0229** (4. März 2021, `ECLI:AT:VWGH:2021:RA2020110229.L01`): Ein „Wheelie“-Überholmanöver
+  „in Verbindung mit dem Überfahren der Sperrlinie (nach den Feststellungen noch dazu im Bereich eines
+  Schutzweges) und der erheblichen Geschwindigkeitsüberschreitung“ als Verhalten nach Z 3 zu werten,
+  „bewegt sich … innerhalb der Leitlinien der hg. Judikatur“. Ein Beispiel für Umstände neben der
+  Geschwindigkeit, die das Modell nur gesammelt als Wertung kennt.
 * Abgefragt am 11. Dezember 2026: `ris.py judikatur "FSG §7" --gericht Vwgh` mit den Suchworten
   „Messtoleranz“ (kein Treffer, Messtoleranzen bleiben nicht modelliert), „Geschwindigkeitsüberschreitung
   besonders gefährliche Verhältnisse“ (2 Treffer) und „Höchstgeschwindigkeit demonstrativ“ (3 Treffer).
@@ -139,7 +151,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   bzw. 50/51, 60/61 bzw. 70/71, 80/81 bzw. 90/91 km/h und für die Probezeit 20/21 bzw. 40/41 km/h; für jede
   Überschreitung beschreiben `strafstufe_abs2f_gdw`, `mindestens_abs2e_gdw`, `mindestens_abs2d_gdw` und
   `keine_strafstufe_gdw` die Stufen vollständig.
-* **Ohne besondere Umstände Führerschein weg nur mit § 99 Abs 2e oder 2f StVO (`entziehung_nur_mit_abs2e`,
+* **Aus der Geschwindigkeit allein Entziehung nur mit § 99 Abs 2e oder 2f StVO (`entziehung_nur_mit_abs2e`,
   `gemessen_entziehung_gdw`):** Jede Entziehung, die `entziehung` aus der Geschwindigkeit ableitet, trifft
   mit der Strafstufe des § 99 Abs 2e oder 2f StVO zusammen, nie mit Abs 2d oder 3 lit a. Das gilt unter
   Annahme 4 (keine Umstände nach § 7 Abs 3 Z 3 FSG unterhalb der „jedenfalls“-Schwelle); mit solchen
@@ -150,7 +162,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   `z3_immer_abs2f`).
 * **Mehr Tempo, nie kürzer (`schneller_nie_kuerzer`):** Unter Annahme 4, ohne Alkoholdelikt und ohne
   frühere Übertretung nach § 7 Abs 3 Z 3 macht eine größere Überschreitung die ausgesprochene Entziehung bei gleicher Prognose
-  nie kürzer; ebenso eine Vorgeschichte nach Z 4 (`vorgeschichte_nie_kuerzer`) und die technische Messung
+  nie kürzer (die Prognose über die Mindestdauer hinaus wie in `FSG.Entziehung.ausgesprocheneDauer`, dort für
+  § 26 Abs 2a und Abs 3 außer Satz 2 als Analogie gekennzeichnet; Beispiel mit Prognose acht Monate:
+  `prognose_beispiel`); ebenso eine Vorgeschichte nach Z 4 (`vorgeschichte_nie_kuerzer`) und die technische Messung
   (`messung_nie_kuerzer`). Mit früherer Übertretung nach Z 3 lässt sich der Vergleich im Modell nicht
   ziehen, weil § 26 die Wiederholung nicht regelt (`wiederholung_z3_grenze_des_modells`).
 * **Unter 81 bzw. 91 km/h entscheiden die Umstände (`geschwindigkeit_allein_entscheidet_nicht`):** Die
@@ -343,7 +357,8 @@ theorem probefuehrerschein_21_im_ortsgebiet :
   decide
 
 /-- Befund: Bis einschließlich 40 km/h im Ortsgebiet bzw. 50 km/h außerhalb gibt es aus der
-    Geschwindigkeit allein keine Entziehung, gleich wie gemessen wurde und wie die Vorgeschichte ist. -/
+    Geschwindigkeit allein keine Entziehung, gleich wie gemessen wurde und wie die Vorgeschichte ist. Das gilt
+    für `entziehung`, also unter Annahme 4; mit Umständen nach § 7 Abs 3 Z 3 FSG siehe `entziehungMitWertung`. -/
 theorem unter_schwelle_keine_entziehung (s : Strassenart) (ueberschreitung : Nat) (u : Umstaende)
     (h : ueberschreitung ≤ schwelle2e s) :
     entziehung s ueberschreitung u = .keineBestimmteTatsache := by
@@ -598,6 +613,21 @@ theorem messung_nie_kuerzer (s : Strassenart) (u p : Nat) (f : Option Bool) :
   cases f with
   | none => simp only [stufenMonate] <;> (repeat' split) <;> simp_all <;> omega
   | some fq => cases fq <;> simp only [stufenMonate] <;> (repeat' split) <;> simp_all <;> omega
+
+/-- Beispiel zu `schneller_nie_kuerzer`, `vorgeschichte_nie_kuerzer` und `messung_nie_kuerzer` mit einer Prognose
+    von acht Monaten, erstmalig, ohne Alkohol, im Ortsgebiet: 45 km/h zu schnell bleibt bei einem Monat (§ 26 Abs 3
+    Z 1, fester Zeitraum), 61 und 81 km/h geben acht Monate (die Prognose geht über die Mindestdauer von drei bzw.
+    sechs Monaten hinaus), 35 km/h keine. Mit qualifizierter Vorgeschichte nach Z 4 sind es bei 45 km/h mindestens sechs
+    Monate (§ 26 Abs 3 Satz 2), mit der Prognose acht; ohne technische Messung bleibt es bei 61 km/h ohne Entziehung. -/
+theorem prognose_beispiel :
+    ausgesprocheneMonate (entziehung .ortsgebiet 35 { technischGemessen := true }) 8 = some 0 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 45 { technischGemessen := true }) 8 = some 1 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { technischGemessen := true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 81 { technischGemessen := true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 45
+      { technischGemessen := true, fruehereZ4BinnenVierJahren := some true }) 8 = some 8 ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { technischGemessen := false }) 8 = some 0 := by
+  decide
 
 /-! ## Besonders gefährliche Verhältnisse unterhalb der „jedenfalls“-Schwelle (§ 7 Abs 3 Z 3 FSG)
 
