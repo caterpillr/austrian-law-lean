@@ -43,7 +43,7 @@ bis zu 7 260 Euro zu bestrafen.“
 
 * **Fälligkeit „vor Ablauf der Rücktrittsfrist“:** Der Unternehmer darf frühestens am Tag nach dem letzten Tag der Frist
   (siehe `TNG.Ruecktritt.fristende`) fordern oder annehmen. Geht das Fristende nach den Lesarten auseinander oder fällt
-  es auf einen freien Tag (Verschiebung nach § 903 Satz 3 ABGB nicht entschieden, siehe `TNG.Ruecktritt.stand`), ist
+  es auf einen freien Tag (Verschiebung nach § 903 Satz 3 ABGB oder Art 5 des Fristenübereinkommens nicht entschieden, siehe `TNG.Ruecktritt.stand`), ist
   die Annahme in der Zwischenzeit offen.
 * **„Spätestens 14 Tage vor jedem Fälligkeitstermin“:** Übermittlung am Tag `F - 14` ist noch rechtzeitig, am Tag `F - 13`
   nicht mehr. Ob es auf das Absenden oder den Zugang ankommt, sagt Abs 2 nicht („zu übermitteln“); das Modell nimmt den

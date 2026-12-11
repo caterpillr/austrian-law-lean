@@ -16,7 +16,8 @@ open TNG.Ruecktritt in
     Rücktrittsformular sofort bekommen. Kann ich am 24. Juli noch per Brief zurücktreten?
     **Antwort:** Ja, nach § 8 TNG 2011 läuft die Frist 14 Tage ab dem Abschluss, und nach § 10 Abs 1 genügt es, den Brief
     am letzten Tag abzusenden. Der 24. Juli 2027 ist ein Samstag; ob man auch noch am Montag, 26. Juli absenden kann
-    (§ 903 Satz 3 ABGB mit dem Fristenablauf-Hemmungsgesetz), sagt das Modell nicht. Am 27. Juli wäre es zu spät. -/
+    (§ 903 Satz 3 ABGB, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen), sagt das Modell nicht.
+    Am 27. Juli wäre es zu spät. -/
 theorem frage_ruecktritt_14_tage :
     rechtzeitig sofort.lage (tag 2027 7 24) true = some true ∧
     rechtzeitig sofort.lage (tag 2027 7 26) true = none ∧
@@ -42,7 +43,8 @@ open TNG.Ruecktritt in
     (`Fristlage.frist_grenzen`; Annahme: der Zeitpunkt nach § 8 Abs 2 ist ein gültiges Datum ab 2000, die Grenze der
     Kalenderrechnung). Erreicht werden die 380 Tage bei einem Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende
     24. Juli 2028, das Jahr enthält den 29. Februar 2028). Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag auf
-    den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB), sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
+    den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB nennt Sonntag und anerkannten Feiertag, Art 5 des Europäischen
+    Übereinkommens über die Berechnung von Fristen auch den Samstag), sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
 theorem frage_hoechstens_380_tage :
     (∀ f : Fristlage, f.beginnDatum.gueltig = true → 2000 ≤ f.beginnDatum.jahr →
       endeKumulativ f.lage ≤ f.lage.beginn + 380 ∧ endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧

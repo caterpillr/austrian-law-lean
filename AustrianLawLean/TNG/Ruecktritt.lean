@@ -67,12 +67,19 @@ Entschädigungen oder Zinsen.“
   als bei § 3 Abs 1 Satz 2 KSchG (`NOR40204682`: „bis zum Zustandekommen des Vertrags oder danach binnen 14 Tagen“) steht dafür im
   TNG kein Wortlaut. Ein Satz dazu fehlt (Issue-Kandidat im Review zu PR 739).
 * **Ende an einem freien Tag (offen):** Fällt das Ende auf einen Sonntag oder anerkannten Feiertag, tritt nach § 903
-  Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`); nach § 1 Abs 1
-  des Fristenablauf-Hemmungsgesetzes kommen Samstag und Karfreitag hinzu (Wortlaut in `GlBG/Fristen.lean`). Ob und wie
-  das für die Rücktrittsfrist und die Höchstgrenzen des § 9 gilt, entscheidet das Modell nicht. Es gibt deshalb für ein
-  Absenden nach dem Ende, aber spätestens am ersten Tag danach, der weder Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG
-  noch Karfreitag ist (`spaetestesEnde`), kein Ergebnis aus (`Stand.offen`, `rechtzeitig` gibt `none`); erst danach
-  ist die Frist abgelaufen (`sofort_grenze`, `werktag_grenze`).
+  Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`). Art 5 des
+  Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983, Wortlaut mit Art 1 Abs 1 und der
+  Erklärung Österreichs in `PStG/Anzeige.lean`) verlängert eine Frist, deren letzter Tag auf einen Samstag, Sonntag,
+  gesetzlichen Feiertag oder einen Tag fällt, „der wie ein gesetzlicher Feiertag behandelt wird“; als Feiertag hat
+  Österreich bei der Ratifikation auch den Karfreitag notifiziert. Samstag und Karfreitag nannte früher auch § 1 Abs 1 des
+  Bundesgesetzes über die Hemmung des Fristenablaufes durch Samstage und den Karfreitag (BGBl. Nr. 37/1961, Wortlaut in
+  `GlBG/Fristen.lean`); dieses ist nach BGBl. I Nr. 100/2011 Art 8 Abs 1 Z 2 und Abs 2 Z 2 mit Ablauf des 31. Dezember
+  2011 aufgehoben. Ob und wie eine Verlängerung für die Rücktrittsfrist und die Höchstgrenzen des § 9 gilt (und ob der
+  Karfreitag noch zählt, der seit BGBl. I Nr. 22/2019 kein Feiertag nach dem ARG ist,
+  `ARG.Feiertage.karfreitag_kein_feiertag`), entscheidet das Modell nicht. Es gibt deshalb für ein Absenden nach dem
+  Ende, aber spätestens am ersten Tag danach, der weder Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG noch Karfreitag ist
+  (`spaetestesEnde`), kein Ergebnis aus (`Stand.offen`, `rechtzeitig` gibt `none`); erst danach ist die Frist abgelaufen
+  (`sofort_grenze`, `werktag_grenze`).
 * **Drei Monate und 14 Tage, ein Jahr und 14 Tage:** erst die Monate (`Grundlagen.Datum.plusMonate`; § 902 Abs 2 ABGB:
   „wenn aber dieser Tag in dem letzten Monat fehlt, auf den letzten Tag dieses Monats“), dann die 14 Tage (*Lesart* der
   Reihenfolge, wie `KSchG.Ruecktritt.LesartReihenfolge.monateZuerst`).
@@ -244,13 +251,14 @@ def fristende (l : Lage) : Fristende :=
 
 /-- Kann der Tag `t` das Fristende verschieben? Samstag oder Sonntag (`AVG.Fristen.wtNr`), Feiertag nach § 7 Abs 2 ARG
     (`ARG.Feiertage.istFeiertag`) oder Karfreitag (zwei Tage vor `ARG.Feiertage.osterTag`): die Tage, die § 903 Satz 3
-    ABGB und § 1 Abs 1 des Fristenablauf-Hemmungsgesetzes nennen (siehe Kopf). Ob sie hier verschieben, ist offen. -/
+    ABGB und Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen mit den von Österreich notifizierten
+    Feiertagen nennen (siehe Kopf). Ob sie hier verschieben, ist offen. -/
 def moeglichFrei (t : Nat) : Bool :=
   decide (5 ≤ AVG.Fristen.wtNr t) || ARG.Feiertage.istFeiertag (Grundlagen.Datum.ofTag t) ||
     t + 2 == ARG.Feiertage.osterTag (Grundlagen.Datum.ofTag t).jahr
 
 /-- Erster Tag ab `t`, der kein `moeglichFrei`-Tag ist (höchstens `n` Schritte): das späteste Fristende, das eine
-    Verschiebung nach § 903 Satz 3 ABGB mit dem Fristenablauf-Hemmungsgesetz ergeben könnte. -/
+    Verschiebung nach § 903 Satz 3 ABGB oder Art 5 des Fristenübereinkommens ergeben könnte. -/
 def spaetestesEndeNach : Nat → Nat → Nat
   | 0, t => t
   | n + 1, t => if moeglichFrei t then spaetestesEndeNach n (t + 1) else t
@@ -760,13 +768,19 @@ example : sofort.lage.geordnet :=
   Fristlage.lage_geordnet sofort h.1 h.2
 
 /-- `Fristlage.frist_grenzen` an einer Fristlage mit Dokument am 20. Juli 2027 und ohne Informationen: Das Ende liegt
-    nicht nach dem 3. August 2028 (20. Juli 2027 plus 380 Tage). -/
+    nicht nach dem 3. August 2028 (20. Juli 2027 plus 380 Tage). Das tatsächliche Ende ist früher, siehe das Beispiel
+    darunter. -/
 example : endeGetrennt { sofort with dokument := ⟨2027, 7, 20⟩, informationen := none }.lage ≤ tag 2028 8 3 := by
   have h := (Fristlage.frist_grenzen { sofort with dokument := ⟨2027, 7, 20⟩, informationen := none }
     (by decide) (by decide)).2.2
   have hb : ({ sofort with dokument := ⟨2027, 7, 20⟩, informationen := none } : Fristlage).lage.beginn + 380 =
     tag 2028 8 3 := by decide
   exact Nat.le_trans h (Nat.le_of_eq hb)
+
+/-- Dieselbe Fristlage genau: Ohne Informationen endet die Frist nach § 9 Abs 1 Satz 2 drei Monate und 14 Tage nach dem
+    Beginn, am 3. November 2027 (20. Oktober 2027 plus 14 Tage), weit unter der Schranke des Satzes. -/
+example : endeGetrennt { sofort with dokument := ⟨2027, 7, 20⟩, informationen := none }.lage = tag 2027 11 3 ∧
+    endeKumulativ { sofort with dokument := ⟨2027, 7, 20⟩, informationen := none }.lage = tag 2027 11 3 := by decide
 
 /-- `Fristlage.mangel_verlaengert_kalender`: Informationen erst am 1. September 2027 (Abschluss 10. Juli), das Ende liegt nach dem
     24. Juli 2027. -/
@@ -776,6 +790,11 @@ example : tag 2027 7 24 < endeGetrennt { sofort with informationen := some ⟨20
   have hb : ({ sofort with informationen := some ⟨2027, 9, 1⟩ } : Fristlage).lage.beginn + 14 = tag 2027 7 24 := by
     decide
   exact Nat.lt_of_le_of_lt (Nat.le_of_eq hb.symm) h
+
+/-- Dieselbe Fristlage genau: Die Frist beginnt nach § 9 Abs 1 Satz 1 mit dem Erhalt der Informationen am
+    1. September 2027 und endet am 15. September 2027. -/
+example : endeGetrennt { sofort with informationen := some ⟨2027, 9, 1⟩ }.lage = tag 2027 9 15 ∧
+    endeKumulativ { sofort with informationen := some ⟨2027, 9, 1⟩ }.lage = tag 2027 9 15 := by decide
 
 /-- `Fristlage.offen_nur_bei_beiden_maengeln_kalender` an der Lage aus `zusammentreffen_offen`: Das Formblatt (1. März 2028) kam
     nach der Grenze der drei Monate (10. Oktober 2027). -/
