@@ -60,8 +60,11 @@ RIS, Fassung vom 5. Dezember 2026. Der Wortlaut steht in den importierten Module
 
 ## Nicht modelliert
 
-* Das Verfahren, die Bewilligung selbst, ob die Annahme dem Wohl von Jonas dient (Parameter, hier
-  bejaht), Verfahrenskosten.
+* Das Verfahren, die Bewilligung selbst, ob die Annahme dem Wohl von Jonas dient (Wertungsparameter
+  `wohlUndBeziehung`, hier als `Wertung.ja` gesetzt), ob ein überwiegendes Anliegen von Stefans leiblicher
+  Tochter Lea entgegensteht (Wertungsparameter `anliegenLeiblichenKindes`, hier als `Wertung.nein` gesetzt),
+  ob Peters Weigerung ohne Grund ungerechtfertigt ist (`weigerungGerechtfertigt := Wertung.nein`) und
+  Verfahrenskosten.
 * Die Höhe des Unterhalts (siehe `Unterhalt.lean`), Obsorge nach der Annahme, Staatsbürgerschaft,
   Pflichtteil von Jonas, die dritte und vierte Linie in der Erbfolge.
 * Gemeinsame Annahme durch eingetragene Partner und Lebensgefährten: siehe `ABGB/Adoption.lean`
@@ -73,6 +76,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Faelle.Stiefkindadoption
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ABGB
 open AustrianLawLean.ABGB.Adoption
 open AustrianLawLean.ABGB.AdoptionWirkung
@@ -96,49 +100,68 @@ def zMara : List Zustimmungsberechtigter :=
     { art := .ehegatteAnnehmender, vertragAlsVertreterGeschlossen := true },
     { art := .gesetzlicherVertreter, vertragAlsVertreterGeschlossen := true } ]
 
-/-- Peter verweigert ohne Grund: Zustimmung nach § 195 Abs 1 Z 1 fehlt (aber ersetzbar). -/
-def peterVerweigert : Zustimmungsberechtigter := { art := .eltern }
+/-- Peter verweigert ohne Grund: Zustimmung nach § 195 Abs 1 Z 1 fehlt (aber ersetzbar).
+    **Wertungsannahme:** `weigerungGerechtfertigt := Wertung.nein` (Sachverhalt: „ohne einen Grund zu nennen“). -/
+def peterVerweigert : Zustimmungsberechtigter :=
+  { art := .eltern, weigerungGerechtfertigt := .nein }
 
-/-- Die Lage, wenn Peter verweigert. -/
+/-- Die Lage, wenn Peter verweigert.
+    **Wertungsannahmen:** `wohlUndBeziehung := Wertung.ja`, `anliegenLeiblichenKindes := Wertung.nein`
+    (kein entgegenstehendes überwiegendes Anliegen von Stefans Tochter Lea angenommen); bei
+    `peterVerweigert` `weigerungGerechtfertigt := Wertung.nein`. -/
 def lage : Lage :=
   { antrag := { erster := stefan, ehe := .verheiratet { leiblichesKindDesAnderen := true } }
     wahlkind := jonas
     stichtag := vertragstag
     zustimmungen := peterVerweigert :: zMara
-    wohlUndBeziehung := true }
+    wohlUndBeziehung := .ja
+    anliegenLeiblichenKindes := .nein }
 
 /-- Teil 1: Stefan erfüllt Alter (36, älter als Jonas), ist als Ehegatte allein annahmeberechtigt, weil er
     das leibliche Kind seiner Ehegattin annimmt (§ 191 Abs 2). Der Vertrag wird für Jonas von der
     Vertreterin geschlossen (§ 192 Abs 3), Peters Zustimmung fehlt, ist aber ersetzbar. Einziges
-    Hindernis ist Peters Zustimmung. -/
+    Hindernis ist Peters Zustimmung (`bewilligbar = Wertung.nein`); bliebe offen, ob Peters Weigerung
+    gerechtfertigt ist, stünde `Stand.ersetzbarkeitOffen` fest und die Zustimmung fehlte dennoch.
+    **Wertungsannahmen:** wie in `lage` und `peterVerweigert`. -/
 theorem peter_verweigert :
     stefan.mindestalter vertragstag = true ∧ stefan.aelterAls jonas.geburt = true ∧
     jonas.schliesst vertragstag = .gesetzlicherVertreter ∧
     peterVerweigert.stand = .ersetzbar ∧
-    lage.hindernisse = [.zustimmungFehlt .eltern] ∧ lage.bewilligbar = false := by
+    ({ art := .eltern } : Zustimmungsberechtigter).stand = .ersetzbarkeitOffen ∧
+    lage.hindernisse = [.zustimmungFehlt .eltern] ∧ lage.bewilligbar = .nein := by
   decide
 
 /-- Hat das Gericht Peters Zustimmung ersetzt (§ 195 Abs 3), steht der Bewilligung im Modell nichts
-    mehr entgegen. -/
+    mehr entgegen (`Wertung.ja`). Bleibt dagegen ungeprüft, ob ein überwiegendes Anliegen von Stefans
+    leiblicher Tochter Lea entgegensteht (`anliegenLeiblichenKindes := Wertung.offen`), bleibt das Ergebnis
+    ehrlich `Wertung.offen`. **Wertungsannahmen:** `wohlUndBeziehung := Wertung.ja`,
+    `anliegenLeiblichenKindes := Wertung.nein` (im ersten Teil). -/
 theorem nach_ersetzung_bewilligbar :
     ({ lage with zustimmungen := { peterVerweigert with gerichtlichErsetzt := true } :: zMara } : Lage).bewilligbar
-      = true := by
+      = .ja ∧
+    ({ lage with zustimmungen := { peterVerweigert with gerichtlichErsetzt := true } :: zMara,
+                 anliegenLeiblichenKindes := .offen } : Lage).bewilligbar
+      = .offen := by
   decide
 
 /-- Variante: Peters Aufenthalt ist seit sieben Monaten unbekannt: Sein Zustimmungsrecht entfällt
-    (§ 195 Abs 2), die Annahme ist ohne Ersetzung bewilligbar. -/
+    (§ 195 Abs 2), die Annahme ist ohne Ersetzung bewilligbar (`Wertung.ja` unter den Wertungsannahmen
+    von `lage`: `wohlUndBeziehung := Wertung.ja`, `anliegenLeiblichenKindes := Wertung.nein`). -/
 theorem variante_aufenthalt_unbekannt :
     ({ peterVerweigert with aufenthaltUnbekanntMonate := 7 } : Zustimmungsberechtigter).stand = .entfallen ∧
     ({ lage with zustimmungen := { peterVerweigert with aufenthaltUnbekanntMonate := 7 } :: zMara } : Lage).bewilligbar
-      = true := by
+      = .ja := by
   decide
 
-/-- Variante: Stefan ist erst 24. Dann steht § 193 Abs 1 entgegen, auch wenn Peter zustimmt. -/
+/-- Variante: Stefan ist erst 24. Dann steht § 193 Abs 1 feststehend entgegen (`Wertung.nein`), auch wenn
+    Peter zustimmt und selbst bei offenen Wertungen. -/
 def lageZuJung : Lage :=
   { lage with antrag := { erster := { geburt := ⟨2002, 3, 12⟩ }, ehe := .verheiratet { leiblichesKindDesAnderen := true } },
               zustimmungen := { peterVerweigert with zugestimmt := true } :: zMara }
 
-theorem variante_zu_jung : lageZuJung.hindernisse = [.unter25] ∧ lageZuJung.bewilligbar = false := by
+theorem variante_zu_jung :
+    lageZuJung.hindernisse = [.unter25] ∧ lageZuJung.bewilligbar = .nein ∧
+    ({ lageZuJung with wohlUndBeziehung := .offen, anliegenLeiblichenKindes := .offen } : Lage).bewilligbar = .nein := by
   decide
 
 /-- Anhörung (§ 196): Beim 12-jährigen Jonas hat er selbst ein Recht auf Anhörung, dazu der
@@ -206,32 +229,42 @@ theorem jonas_erbt_beide_seiten :
   decide
 
 /-- Teil 5 (Variante Erwachsenenadoption): Walter (geboren 1950, ledig) nimmt Karl (geboren 1985, seit
-    Jahren in seinem Haushalt) an. Karl ist entscheidungsfähig und schließt selbst. Ohne Nachweis des
-    engen Verhältnisses steht § 194 Abs 1 Satz 2 entgegen; mit dem Nachweis (hier fünf Jahre häusliche
-    Gemeinschaft) und ohne Zustimmungsrechte der Eltern (nur Anhörung, § 196 Abs 1 Z 2) ist die Annahme
-    bewilligbar. Nach der Annahme durch einen einzelnen Wahlvater erlischt die Beziehung zum leiblichen
-    Vater nur nach Maßgabe von § 197 Abs 3; die leibliche Mutter ist nicht verdrängt. -/
+    Jahren in seinem Haushalt) an. Karl ist entscheidungsfähig und schließt selbst. Bei ungeprüftem Nachweis
+    bleibt die Lage `Wertung.offen`; ohne Nachweis (`engesVerhaeltnisNachgewiesen := Wertung.nein`) steht
+    § 194 Abs 1 Satz 2 feststehend entgegen; mit dem Nachweis (`Wertung.ja`, hier fünf Jahre häusliche
+    Gemeinschaft) und verneintem entgegenstehendem Anliegen leiblicher Kinder
+    (`anliegenLeiblichenKindes := Wertung.nein`) sowie ohne Zustimmungsrechte der Eltern (nur Anhörung,
+    § 196 Abs 1 Z 2) ist die Annahme bewilligbar (`Wertung.ja`). Nach der Annahme durch einen einzelnen
+    Wahlvater erlischt die Beziehung zum leiblichen Vater nur nach Maßgabe von § 197 Abs 3; die leibliche
+    Mutter ist nicht verdrängt. -/
 def lageErwachsener : Lage :=
   { antrag := { erster := { geburt := ⟨1950, 1, 1⟩ } }
     wahlkind := { geburt := ⟨1985, 7, 1⟩ }
-    stichtag := vertragstag }
+    stichtag := vertragstag
+    anliegenLeiblichenKindes := .nein }
 
 theorem erwachsenenadoption :
-    lageErwachsener.hindernisse = [.keinNachweisEngesVerhaeltnis] ∧
-    ({ lageErwachsener with engesVerhaeltnisNachgewiesen := true } : Lage).bewilligbar = true ∧
+    lageErwachsener.bewilligbar = .offen ∧
+    ({ lageErwachsener with engesVerhaeltnisNachgewiesen := .nein } : Lage).hindernisse =
+      [.keinNachweisEngesVerhaeltnis] ∧
+    ({ lageErwachsener with engesVerhaeltnisNachgewiesen := .ja } : Lage).bewilligbar = .ja ∧
     lageErwachsener.wahlkind.schliesst vertragstag = .wahlkindSelbst ∧
     anhoerungsArten lageErwachsener.wahlkind vertragstag =
       [.elternVolljaehrigesWahlkind, .pflegeelternOderHeimleiter, .jugendhilfetraeger] ∧
     erloschen (.einzelnerWahlvater false) = ⟨false, true⟩ := by
   decide
 
-/-- Teil 6 (Ende): Stefan und Jonas beantragen gemeinsam die Aufhebung (§ 201 Abs 1 Z 4); mit der
-    Rechtskraft erlöschen die Beziehungen zu den Wahleltern und leben die zu den leiblichen Eltern
-    wieder auf (§ 202). Ohne Grund wäre die Aufhebung unzulässig (§ 203). -/
+/-- Teil 6 (Ende): Stefan und Jonas beantragen gemeinsam die Aufhebung (§ 201 Abs 1 Z 4): feststehend
+    aufhebbar (`Wertung.ja`), auch wenn übrige Wertungen offen bleiben; mit der Rechtskraft erlöschen die
+    Beziehungen zu den Wahleltern und leben die zu den leiblichen Eltern wieder auf (§ 202). Ohne Grund
+    (ausdrückliche Wertungsannahmen: `namensOderSchein := Wertung.nein`,
+    `wohlErnstlichGefaehrdet := Wertung.nein`) wäre die Beendigung unzulässig (§ 203, `Wertung.nein`);
+    bleiben die Wertungen offen, liefert `beendigungZulaessig {} {}` ehrlich `Wertung.offen`. -/
 theorem aufhebung_jonas :
-    aufhebbar { beideBeantragen := true } = true ∧
+    aufhebbar { beideBeantragen := true } = .ja ∧
     nachAufhebung (.partnerKind .vater) (nachAnnahme (.partnerKind .vater)) = ⟨false, true, true⟩ ∧
-    beendigungZulaessig {} {} = false := by
+    beendigungZulaessig { namensOderSchein := .nein } { wohlErnstlichGefaehrdet := .nein } = .nein ∧
+    beendigungZulaessig {} {} = .offen := by
   decide
 
 end AustrianLawLean.Faelle.Stiefkindadoption
