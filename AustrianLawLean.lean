@@ -500,8 +500,14 @@ import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
+import AustrianLawLean.BBG.Behindertenpass
+import AustrianLawLean.BBG.Einschaetzung
+import AustrianLawLean.BBG.Verfahren
+import AustrianLawLean.BBG.Zusatzeintragungen
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Fragen.Behinderung
+import AustrianLawLean.Faelle.Behindertenpass
+import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.AMSG.Weiterbildungsbeihilfe
 import AustrianLawLean.AVRAG.Weiterbildung
 import AustrianLawLean.AlVG.Weiterbildungsgeld
