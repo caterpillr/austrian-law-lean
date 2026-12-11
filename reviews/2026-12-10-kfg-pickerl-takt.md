@@ -1,28 +1,28 @@
 # Review: KFG Pickerl, Takt und Übergang 2027 (`KFG/Begutachtung.lean`, `Fragen/Pickerl.lean`)
 
-Gegenstand: `git diff b30c297 4ef50b7` (Commit „Pickerl: Takt und Fenster allgemein, Übergang 2027 nach
-Kalendertagen“), dazu aus `5ec5faa` die Zeile in `site/befunde.md` und die Einträge in `stand.json`.
+Gegenstand: die Änderungen an `KFG/Begutachtung.lean` und die neue Datei `Fragen/Pickerl.lean`, dazu die Zeile
+in `site/befunde.md` und die Einträge in `stand.json`.
 Methode: `.agents/skills/semantische-pruefung/SKILL.md` (Achse 1 und 2), `AGENTS.md` Abschnitt 3,
 `PAKET.md` („Häufige Fehler“, „Nicht-Leerheit“, „Grenzen beidseitig“). Reviewer: zweiter Agent (Opus),
 unabhängig vom Autor.
 
 ## Quellen, selbst gelesen
 
-* RIS über das Fleet-Gate (Fenster offen, keine Cache-Dateien nötig), Abfrage am 10. 12. 2026:
+* RIS über `tools/ris.py` (keine Cache-Dateien nötig), Abfrage am 10. 12. 2026:
   * KFG § 57a geltend (`NOR40279590`) und `--datum 2027-05-20` (`NOR40279608`): Abs 3 Z 1 bis 5 und dritter
     Satz in beiden Fassungen mit dem Modell verglichen.
   * KFG § 132 `--datum 2027-05-20` (`NOR40279611`): Abs 37 Z 1 bis 5 ganz gelesen, Kopfzitat wörtlich.
   * KFG § 135 (`NOR40279606`): Abs 51 Z 2 wörtlich.
   * KFG § 36 (`NOR12157774`): lit e wörtlich.
-  * `judikatur "KFG 1967 §57a Abs3" --gericht Vwgh --text`: 12 Treffer (das Gate zeigte 10, die zwei
-    übrigen, 2485/77 und 2962/76, in `paket/tmp-pickerl/jud_abs3.txt` gelesen). Rechtssatz
+  * `judikatur "KFG 1967 §57a Abs3" --gericht Vwgh --text`: 12 Treffer (die erste Seite zeigte 10, die zwei
+    übrigen, 2485/77 und 2962/76, auf der zweiten gelesen). Rechtssatz
     Ra 2016/02/0045 (`ECLI:AT:VWGH:2016:RA2016020045.L01`) und 2659/77 (`ECLI:AT:VWGH:1979:1977002659.X02`):
     Zitate wörtlich, ECLI stimmen.
 * Materialien 581 d.B. XXVIII. GP (`/tmp/w1210-2-pdf/b.txt`): Zitat zu § 57a Abs 3 steht auf S. 3 in der
   Begründung des Initiativantrags, die Zitate zu § 132 Abs 37 („Begutachtungsstichtag im Juni …“,
   „einmal, zweimal oder dreimal im Zweijahresabstand …“) auf S. 15 in der Begründung des
   Abänderungsantrags. Wörtlich und mit richtiger Seitenangabe.
-* `tools/zitate.py` über das Gate: alle Normzitate gefunden; die 5 Meldungen betreffen nur Rechtssätze und
+* `tools/zitate.py`: alle Normzitate gefunden; die 5 Meldungen betreffen nur Rechtssätze und
   Materialien (bekannte Grenze des Werkzeugs, siehe AGENTS.md-Notiz vom 4. 12.), oben von Hand geprüft.
 * Für die Gegenbeispiele unten eine Testdatei gegen das gebaute Modul geprüft (`lake env lean -M 2048`,
   danach gelöscht).

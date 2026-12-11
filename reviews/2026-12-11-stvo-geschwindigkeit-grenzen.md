@@ -1,6 +1,6 @@
 # Semantisches Review vom 11. Dezember 2026: StVO/Geschwindigkeit, Grenzen beidseitig, Gleichlauf mit FSG, Wertung Z 3
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 (besonders 3.2, Wertungen) und `PAKET.md` („Was du lieferst“, „Häufige Fehler“). Gegenstand: der Bereich `64a0b6f..HEAD` (Commits `8faf9d2` und `ac92595`, Zweig `fleet/stvo-geschwindigkeit-grenzen`):
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 (besonders 3.2, Wertungen) und `PAKET.md` („Was du lieferst“, „Häufige Fehler“). Gegenstand: die Änderungen an `StVO/Geschwindigkeit.lean` und die neue Datei `Fragen/Geschwindigkeit.lean`:
 
 * `AustrianLawLean/StVO/Geschwindigkeit.lean` (Kopf und alles ab `/-! ## Grenzen beidseitig`; ältere Definitionen, soweit die neue Prosa auf ihnen aufbaut),
 * `AustrianLawLean/Fragen/Geschwindigkeit.lean` (neu),
@@ -18,8 +18,8 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 4, Klasse 4: 3.
 
 ## Werkzeuge und Quellen
 
-* **Gesetzestexte über das RIS-Gate** (`ris_gate.py tools/ris.py`): FSG § 7 (`NOR40236370`, Fassung 11. 12. 2026), FSG § 7 mit `--datum 2004-03-23` (`NOR40030439`), FSG § 26 (`NOR40277412`), FSG § 4 (`NOR40277333`). Die übrigen Normzitate (StVO §§ 2, 20, 99) hat `tools/zitate.py` über das Gate geprüft. Alle Normzitate wurden gefunden. Als „nicht gefunden“ meldet das Werkzeug nur die 16 Zitate aus Rechtssätzen und die Suchworte; es prüft nur NOR-Texte. Die Rechtssatzzitate habe ich von Hand verglichen (unten). Hinweis: `zitate.py` lief versehentlich zweimal.
-* **Rechtsprechung über das Gate:** `judikatur "FSG 1997 §7" --gericht Vwgh --text` mit den Suchworten „Geschwindigkeitsüberschreitung besonders gefährliche Verhältnisse“ (2 Treffer: Ra 2020/11/0229, 2002/11/0135) und „Höchstgeschwindigkeit demonstrativ“ (3 Treffer: Ra 2024/11/0062, Ra 2018/11/0187, 2005/11/0023). Die Trefferzahlen im Kopf (Zeile 115–117) stimmen. Dazu `judikatur "FSG 1997 §26 Abs3" --gericht Vwgh --text`, Suchworte „bestimmte Tatsache“ (8 Treffer); dieselbe Abfrage mit „weitere bestimmte Tatsachen“ ergab 0 Treffer.
+* **Gesetzestexte über `tools/ris.py`:** FSG § 7 (`NOR40236370`, Fassung 11. 12. 2026), FSG § 7 mit `--datum 2004-03-23` (`NOR40030439`), FSG § 26 (`NOR40277412`), FSG § 4 (`NOR40277333`). Die übrigen Normzitate (StVO §§ 2, 20, 99) hat `tools/zitate.py` geprüft. Alle Normzitate wurden gefunden. Als „nicht gefunden“ meldet das Werkzeug nur die 16 Zitate aus Rechtssätzen und die Suchworte; es prüft nur NOR-Texte. Die Rechtssatzzitate habe ich von Hand verglichen (unten). Hinweis: `zitate.py` lief versehentlich zweimal.
+* **Rechtsprechung über `tools/ris.py`:** `judikatur "FSG 1997 §7" --gericht Vwgh --text` mit den Suchworten „Geschwindigkeitsüberschreitung besonders gefährliche Verhältnisse“ (2 Treffer: Ra 2020/11/0229, 2002/11/0135) und „Höchstgeschwindigkeit demonstrativ“ (3 Treffer: Ra 2024/11/0062, Ra 2018/11/0187, 2005/11/0023). Die Trefferzahlen im Kopf (Zeile 115–117) stimmen. Dazu `judikatur "FSG 1997 §26 Abs3" --gericht Vwgh --text`, Suchworte „bestimmte Tatsache“ (8 Treffer); dieselbe Abfrage mit „weitere bestimmte Tatsachen“ ergab 0 Treffer.
 * **Lean:** `lake build AustrianLawLean.StVO.Geschwindigkeit AustrianLawLean.Fragen.Geschwindigkeit --wfail` grün. Die Gegenbeispiele unten habe ich in einer Testdatei unter `paket/tmp-review/` mit `decide` bewiesen (Verzeichnis danach gelöscht). Den ganzen Gate (Abschnitt 3.3) habe ich nicht laufen lassen.
 
 ## Was geprüft wurde und stimmt
