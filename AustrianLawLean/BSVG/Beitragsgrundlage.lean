@@ -122,7 +122,7 @@ ausgewiesen.
   (`vw_monoton`); dasselbe gilt für die Beitragsgrundlage mit Mindest- und Höchstgrenze (`bgl_monoton`).
 * **Die Grenzbelastung steigt zuerst und fällt dann (`grenzbetrag_2026`, `grenzbetrag_hoechst_in_stufe2`):** Für jeden
   Einheitswert (Lesart der Stufen, Annahme 2): Weitere 100 Euro Einheitswert erhöhen den monatlichen Versicherungswert
-  2026 bis 5 000 Euro um 26,63 bis 26,64 Euro, zwischen 5 000 und 8 700 Euro um 29,59 bis 29,60 Euro und darüber Stufe
+  2026 unter 5 000 Euro um 26,63 bis 26,64 Euro, ab 5 000 und unter 8 700 Euro um 29,59 bis 29,60 Euro und darüber Stufe
   für Stufe weniger, ab 43 600 Euro um 4,25 bis 4,26 Euro. Der zweite Bereich ist der steilste, weil der Hundertsatz der
   Z 2 für 5 100 bis 8 700 Euro (14,82346, für 2026 29,59227) über dem der Z 1 (13,34110, für 2026 26,63301) liegt. Für
   beliebige Hundertsätze ist der Grenzbetrag der Hundertsatz der Stufe mal 100 Euro, auf Cent abgerundet oder einen Cent
@@ -456,10 +456,10 @@ theorem satzBei_2026 (x : Nat) :
       if x < 36300 then 739809 else if x < 43600 then 554858 else 425390 := rfl
 
 /-- Befund: Der Grenzbetrag 2026 je Stufe, für jeden Einheitswert. Weitere 100 Euro Einheitswert erhöhen die
-    monatliche Beitragsgrundlage vor Mindest- und Höchstgrenze um 26,63 bis 26,64 Euro (bis 5 000 Euro), 29,59 bis
-    29,60 Euro (5 000 bis 8 700 Euro), 24,04 bis 24,05 Euro (bis 10 900), 16,64 bis 16,65 Euro (bis 14 500), 13,50 bis
-    13,51 Euro (bis 21 800), 9,98 bis 9,99 Euro (bis 29 000), 7,39 bis 7,40 Euro (bis 36 300), 5,54 bis 5,55 Euro (bis
-    43 600) und 4,25 bis 4,26 Euro darüber. Die Grenzen der Stufen beziehen sich auf den Einheitswert vor dem Schritt
+    monatlichen Versicherungswert (die Beitragsgrundlage vor Mindest- und Höchstgrenze) um 26,63 bis 26,64 Euro (unter
+    5 000 Euro), 29,59 bis 29,60 Euro (ab 5 000 und unter 8 700 Euro), 24,04 bis 24,05 Euro (unter 10 900), 16,64 bis
+    16,65 Euro (unter 14 500), 13,50 bis 13,51 Euro (unter 21 800), 9,98 bis 9,99 Euro (unter 29 000), 7,39 bis 7,40 Euro
+    (unter 36 300), 5,54 bis 5,55 Euro (unter 43 600) und 4,25 bis 4,26 Euro ab 43 600 Euro. Die Grenzen der Stufen beziehen sich auf den Einheitswert vor dem Schritt
     (abgerundet auf volle hundert Euro). -/
 theorem grenzbetrag_2026 (ew : Nat) :
     let g := grenzbetrag hundertsaetze2026 ew

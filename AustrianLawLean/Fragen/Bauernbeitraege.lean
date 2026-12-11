@@ -27,12 +27,13 @@ theorem frage_mindest_2050 :
   ⟨(mindest_genau 2050).1 (by decide), (mindest_genau 2100).2 (by decide), ((uv_mindest_genau 4050).1 (by decide)).1⟩
 
 open BSVG.Beitragsgrundlage in
-/-- **Frage:** Der Einheitswert unseres Hofes steigt um 100 Euro. Steigt unsere monatliche Beitragsgrundlage 2026 stärker,
-    wenn der Einheitswert vorher 6 000 Euro war, als wenn er 4 000 Euro war?
+/-- **Frage:** Der Einheitswert unseres Hofes steigt um 100 Euro. Steigt der monatliche Versicherungswert 2026 (aus dem die
+    Beitragsgrundlage in der Kranken- und Pensionsversicherung folgt) stärker, wenn der Einheitswert vorher 6 000 Euro
+    war, als wenn er 4 000 Euro war?
     **Antwort:** Ja: Von 6 000 auf 6 100 Euro steigt der Versicherungswert um 29,60 Euro (Hundertsatz der Stufe 5 100
     bis 8 700 Euro), von 4 000 auf 4 100 Euro um 26,63 Euro. Ab 8 700 Euro wird der Schritt kleiner; kein Schritt von
-    100 Euro bringt mehr als 29,60 Euro (Lesart der Stufen in § 23 Abs 2 BSVG, siehe Dateikopf; vor Mindest- und
-    Höchstgrenze). -/
+    100 Euro bringt mehr als 29,60 Euro (Lesart der Stufen in § 23 Abs 2 BSVG, siehe Dateikopf). Die Beitragsgrundlage
+    selbst steigt nur so weit, wie der Versicherungswert über der Mindest- und unter der Höchstgrundlage liegt. -/
 theorem frage_grenzbetrag :
     grenzbetrag hundertsaetze2026 6000 = 2960 ∧ grenzbetrag hundertsaetze2026 4000 = 2663 ∧
     ∀ ew, grenzbetrag hundertsaetze2026 ew ≤ 2960 :=
@@ -41,10 +42,13 @@ theorem frage_grenzbetrag :
 /-! ## Beiträge im Monat -/
 
 open BSVG.Beitrag in
-/-- **Frage:** Kann ein Betriebsführer ohne Option 2026 in der Kranken- und Pensionsversicherung zusammen mehr als
-    2 000 Euro im Monat zahlen, wenn der Hof nur sehr groß genug ist?
+/-- **Frage:** Kann ein Betriebsführer ohne Option und ohne mitversicherte Angehörige 2026 an Beiträgen nach § 24
+    Abs 1 und 2 BSVG (Kranken- und Pensionsversicherung) zusammen mehr als 2 000 Euro im Monat zahlen, wenn der Hof nur
+    groß genug ist?
     **Antwort:** Nein: Die Beitragsgrundlage ist mit 8 085 Euro gedeckelt (§ 23 Abs 9 lit a BSVG), daraus sind es
-    höchstens 1 924,23 Euro (6,8 und 17 Prozent, § 24 Abs 1 und 2 BSVG); am anderen Ende mindestens 131,16 Euro. -/
+    höchstens 1 924,23 Euro (6,8 und 17 Prozent); am anderen Ende mindestens 131,16 Euro. Mit einem Angehörigen kommt
+    der Zusatzbeitrag nach § 24b BSVG dazu (3,4 Prozent, an der Höchstgrenze 274,89 Euro, nicht modelliert), dann
+    kann es mehr sein. -/
 theorem frage_hoechstens :
     ∀ ew, selbst pvSelbst2026 (BSVG.Beitragsgrundlage.bgl BSVG.Beitragsgrundlage.hundertsaetze2026 ew
       BSVG.Beitragsgrundlage.mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026) < 200000 :=

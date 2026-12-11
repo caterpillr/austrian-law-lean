@@ -74,7 +74,7 @@ von 7,64% der Beitragsgrundlage aus Mitteln der Pensionsversicherung zu zahlen�
 Abs 2 Z 1 nennt 17,4 Prozent. Im GSVG ergeben die Teile des § 27 Abs 6 (10,18 und 8,32 Prozent) genau den Satz von 18,5 Prozent
 des Abs 2 Z 1.
 
-**Materialien:** Erläuterungen zur Regierungsvorlage 592 d.B. XXVIII. GP („Arbeiten im Alter“, Allgemeiner Teil,
+**Materialien:** Erläuterungen zur Regierungsvorlage 592 d.B. XXVIII. GP („Arbeiten im Alter“, Besonderer Teil, zu Art. 1 Z 1 und 3,
 https://www.parlament.gv.at/dokument/XXVIII/I/592/fname_1771075.pdf, S. 2 f.): „Es ist daher der Beitragsteil der Versicherten
 nach § 51 Abs. 3 Z 2 ASVG in Höhe von 10,25% ins Verhältnis zum gesamten Beitragssatz in der Pensionsversicherung nach § 51
 Abs. 1 Z 3 ASVG in Höhe von 22,8% zu setzen. Genau im selben Verhältnis soll der Beitragssatz der selbständig
@@ -115,11 +115,14 @@ Fassung zu ersetzen und die Spannung aufzulösen.
   Pensionsversicherung die Hälfte des Eigenanteils (8,5 Prozent, Lesart), ab 1. Jänner 2027 zahlt die Person 9,36 Prozent
   selbst und die Pensionsversicherung 7,64 Prozent. Die Eigenleistung steigt damit um 0,86 Prozentpunkte.
 * **Für jeden Einheitswert zwischen 131,16 und 1 924,23 Euro im Monat (`eigenleistung2026_grenzen`):** Ohne Option zahlt
-  ein Betriebsführer 2026 in der Kranken- und Pensionsversicherung zusammen (6,8 und 17 Prozent) mindestens 131,16 Euro
+  ein Betriebsführer 2026 in der Kranken- und Pensionsversicherung zusammen (6,8 und 17 Prozent nach § 24 Abs 1 und 2;
+  ohne den Zusatzbeitrag für Angehörige nach § 24b, der bis zu 274,89 Euro dazukommen kann) mindestens 131,16 Euro
   (aus der Mindestbeitragsgrundlage) und höchstens 1 924,23 Euro (aus der Höchstbeitragsgrundlage), und mit höherem
   Einheitswert nie weniger.
-* **Die Anhebung 2027 kostet höchstens 32,34 Euro im Monat (`anhebung2027_allgemein`):** Für jede Beitragsgrundlage bis
-  8 085 Euro (Höchstbeitragsgrundlage 2026; die von 2027 ist nicht kundgemacht); an der Grenze genau 32,34 Euro. Der
+* **Die Anhebung 2027 kostet bis 8 085 Euro Beitragsgrundlage höchstens 32,34 Euro im Monat (`anhebung2027_allgemein`):**
+  Für jede Beitragsgrundlage bis zur Höchstbeitragsgrundlage 2026; an dieser Grenze genau 32,34 Euro. Die
+  Höchstbeitragsgrundlage 2027 ist nicht kundgemacht; sie ist mindestens 8 260 Euro
+  (`GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`), und dort kostet die Anhebung 33,04 Euro. Der
   Mehrbetrag weicht für jede Beitragsgrundlage höchstens um einen Cent von 0,4 Prozent ab.
 * **Aufschub bis 2026 und 2027, für jede Beitragsgrundlage (`aufschub2026_haelfte_allgemein`,
   `aufschub2027_luecke_allgemein`, `beschluss_schliesst_luecke`):** Bis 2026 ergeben die zwei Hälften den Eigenanteil
@@ -148,7 +151,7 @@ aus derselben Sublit., Wegweiser). (5) Der Messbetrag nach dem Grundsteuergesetz
 ## Nicht modelliert
 
 * Beiträge der Weiterversicherten (§§ 27, 28), Beiträge in der Krankenversicherung für Pensionisten (§ 26), Zusatzbeitrag
-  für Angehörige (§ 25), Fälligkeit und Vorschreibung (§§ 31 ff.), Beitragsrückerstattung nach § 24d (läuft aus,
+  für Angehörige (§ 24b: 3,4 Prozent der Beitragsgrundlage, trägt die versicherte Person allein), Fälligkeit und Vorschreibung (§§ 31 ff.), Beitragsrückerstattung nach § 24d (läuft aus,
   Hauptfeststellung 2014/2015) und weitere Rückerstattungen.
 * § 24 Abs 4 (Beitrag bei Fortführung nach dem Tod), § 30 Abs 2 (Schuldner), Abs 4 und 5 (Einhebung des Zuschlags,
   Vergütung 1,33 Prozent), Abs 6 (Beiträge ohne Betriebsbeitrag, Satzung) und Abs 7 (Selbstversicherung, mindestens 24,49
@@ -318,7 +321,8 @@ theorem beitrag_monoton (a b bp : Nat) (h : a ≤ b) : beitrag a bp ≤ beitrag 
   Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right bp h) 5000)
 
 /-- Befund (für jeden Einheitswert, ohne Option): Ein Betriebsführer zahlt 2026 in der Kranken- und
-    Pensionsversicherung zusammen (6,8 und 17 Prozent) mindestens 131,16 Euro und höchstens 1 924,23 Euro im Monat, aus
+    Pensionsversicherung zusammen (Beiträge nach § 24 Abs 1 und 2, 6,8 und 17 Prozent; ohne den Zusatzbeitrag für
+    Angehörige nach § 24b, nicht modelliert) mindestens 131,16 Euro und höchstens 1 924,23 Euro im Monat, aus
     der Mindest- und der Höchstbeitragsgrundlage (551,10 und 8 085 Euro); mit höherem Einheitswert nie weniger. -/
 theorem eigenleistung2026_grenzen (ew : Nat) :
     let b := fun e => Beitragsgrundlage.bgl Beitragsgrundlage.hundertsaetze2026 e Beitragsgrundlage.mindestKvPv2026
@@ -341,14 +345,16 @@ theorem eigenleistung2026_grenzen (ew : Nat) :
     simp only [selbst]
     exact Nat.add_le_add (beitrag_monoton _ _ _ m) (beitrag_monoton _ _ _ m)
 
-/-- Befund (für jede Beitragsgrundlage bis zur Höchstbeitragsgrundlage 2026): Die Anhebung des Eigenanteils in der
-    Pensionsversicherung 2027 (17 auf 17,4 Prozent) kostet höchstens 32,34 Euro im Monat; an der Höchstbeitragsgrundlage
-    (8 085 Euro) genau so viel. Für jede Beitragsgrundlage weicht der Mehrbetrag um höchstens einen Cent von 0,4
-    Prozent ab (Rundung). -/
+/-- Befund: Die Anhebung des Eigenanteils in der Pensionsversicherung 2027 (17 auf 17,4 Prozent) kostet bei jeder
+    Beitragsgrundlage bis zur Höchstbeitragsgrundlage 2026 (8 085 Euro) höchstens 32,34 Euro im Monat, an dieser genau so
+    viel. Die Höchstbeitragsgrundlage 2027 ist nicht kundgemacht und mindestens 8 260 Euro
+    (`GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`); dort sind es 33,04 Euro. Für jede Beitragsgrundlage weicht der
+    Mehrbetrag um höchstens einen Cent von 0,4 Prozent ab (Rundung). -/
 theorem anhebung2027_allgemein (b : Nat) :
     (b ≤ GSVG.Beitragsgrundlage.hbgMonat2026 → beitrag b pvSelbst2027 - beitrag b pvSelbst2026 ≤ 3234) ∧
     beitrag GSVG.Beitragsgrundlage.hbgMonat2026 pvSelbst2027 -
       beitrag GSVG.Beitragsgrundlage.hbgMonat2026 pvSelbst2026 = 3234 ∧
+    beitrag 826000 pvSelbst2027 - beitrag 826000 pvSelbst2026 = 3304 ∧
     beitrag b pvSelbst2026 + beitrag b 40 ≤ beitrag b pvSelbst2027 + 1 ∧
     beitrag b pvSelbst2027 ≤ beitrag b pvSelbst2026 + beitrag b 40 + 1 := by
   have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
