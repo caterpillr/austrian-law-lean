@@ -73,6 +73,8 @@ sind Parameter; die Voraussetzungen des § 4 Abs 1 sind ein Bool je Ziffer.
   fiktive Anrechnung (Abs 5), Unterhalt (§ 7 Abs 3 und 4), Sonderfälle wie die Ausnahmen vom
   Vermögen nach § 12 Abs 3 Z 1 bis 4 und 6, Zuerkennung gegen Sicherstellung (§ 13).
 * Höhe der Anrechnung des Vermögens über dem Freibetrag, Mitwirkungspflichten, Kürzungen (§§ 14, 15).
+* Die Mietbeihilfe in der Fünf-Euro-Schwelle des § 4 Abs 2 („einschließlich Mietbeihilfe“): `anspruch` rechnet ohne
+  sie; die Zusammenrechnung mit Mietbeihilfe steht in `WMG.Gesamtleistung` (`anspruch_ohne_mietbeihilfe`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
