@@ -122,7 +122,8 @@ inductive Ausgang where
   /-- Das verwertbare Vermögen übersteigt den Vermögensfreibetrag um `ueberschuss` Cent; das Modell
       rechnet die Anrechnung nach § 12 Abs 1 nicht aus. -/
   | vermoegenUeberFreibetrag (ueberschuss : Nat)
-  /-- Das Einkommen deckt den Mindeststandard, oder der Unterschied liegt unter fünf Euro (§ 4 Abs 2). -/
+  /-- Das Einkommen deckt den Mindeststandard, oder der Unterschied liegt unter fünf Euro (§ 4 Abs 2), gerechnet ohne
+      Mietbeihilfe (mit ihr siehe `WMG.Gesamtleistung.offen_gdw`). -/
   | keineLeistung
   /-- Monatliche Mindestsicherung in Cent. -/
   | monatlich (cent : Nat)
