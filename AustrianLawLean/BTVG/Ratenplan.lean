@@ -92,14 +92,17 @@ Abgefragt: `ris.py judikatur "BTVG §10"`, `"BTVG §14"`, `"BTVG §1"` (0 Treffe
   nicht ausdrücklich, außer dass lit g auf § 4 Abs 4 verweist.
 * **Ratenplan B verlangt nie mehr als Ratenplan A, und A ist höchstens 10 Prozentpunkte voraus** (`b_nie_mehr_als_a`,
   `vorsprung_a_hoechstens_zehn`): Nach dem Rohbau bis zur Fassade beträgt der Vorsprung genau 10 Punkte
-  (`vorsprung_genau_zehn`), ab der Gesamtanlage null. Die Zusatzsicherheit, die § 9 Abs 4 bei Plan A und dringendem
+  (`vorsprung_genau_zehn`), nach der Bezugsfertigstellung 5, ab der Gesamtanlage null. Die Zusatzsicherheit, die § 9 Abs 4 bei Plan A und dringendem
   Wohnbedürfnis verlangt, beträgt mindestens 10 % des Preises, also genau den größten Vorsprung
-  (`zusatzsicherheit_deckt_vorsprung`). Auch das ist ein Vergleich der Zahlen, keine Aussage des Gesetzes über den Zweck.
+  (`zusatzsicherheit_deckt_vorsprung`). Auch das ist ein Vergleich der Zahlen, keine Aussage des Gesetzes über den Zweck;
+  ausgewiesen: Diese Sätze rechnen die Tabelle des § 10 Abs 2 Abschnitt für Abschnitt nach.
 * **Wer Plan B einhält, hält Plan A ein** (`konform_b_dann_konform_a`), für jeden Preis, jeden Betrag und jeden Bauabschnitt,
   unter den Annahmen des Satzes: Die Sicherungen liegen vor (bei Plan A samt der Zusatzsicherheit des § 9 Abs 4, wo sie
   erforderlich ist; sie steckt in der Eingabe `sicherungLiegtVor`), keine Garantie nach lit g, Abschnitte der Reihe nach.
-* **Fällig heißt nicht: jetzt zu zahlen** (`rechtsprechung_faellig_heisst_nicht_zahlen`): Eine Rate innerhalb des
-  Ratenplans darf ein Verbraucher nach OGH RS0129938 bei unbehobenen Mängeln trotzdem zurückhalten.
+* **Fällig heißt nicht: jetzt zu zahlen** (`rechtsprechung_faellig_heisst_nicht_zahlen`): Die bei Fertigstellung der
+  Gesamtanlage fällige Rate darf ein Verbraucher nach OGH RS0129938 bei unbehobenen Mängeln trotzdem zurückhalten. Für frühere
+  Raten (RS0134756: „kann sich auch […] erstrecken“) und für Erwerber, die keine Verbraucher sind, bleibt es offen; wie viel
+  zurückbehalten werden darf, ist nicht modelliert.
 * **Geltungsbereich mit Schwelle** (`anwendbar_grenze`): Bei 80 m² Nutzfläche sind 12 000 € Vorauszahlung noch außerhalb des
   BTVG, 12 000,01 € innerhalb; mehr Vorauszahlung macht nie aus einem erfassten Vertrag einen freien (`anwendbar_monoton`).
 
@@ -108,8 +111,10 @@ Abgefragt: `ris.py judikatur "BTVG §10"`, `"BTVG §14"`, `"BTVG §1"` (0 Treffe
 * **Rest bei Garantie (§ 10 Abs 2 lit g):** Hat der Bauträger die Gewährleistung durch Garantie oder Versicherung gesichert,
   bindet lit g den Rest nicht an die drei Jahre; einen anderen Termin nennt § 10 nicht. Vor der Fertigstellung der Gesamtanlage
   hält das Modell an den Höchstsätzen der lit a bis e fest (§ 10 Abs 1: Raten „jeweils erst nach Abschluß der […] Bauabschnitte“).
-  Nach der Gesamtanlage sagt es nur, was sicher ist: bis 98 % „eingehalten“, über 100 % „überschritten“, dazwischen
-  `Ergebnis.offen` (`garantie_rest_offen`).
+  Nach der Gesamtanlage und vor Ablauf von drei Jahren ab der Übergabe sagt es nur, was sicher ist: bis 98 % „eingehalten“,
+  über 100 % „überschritten“, dazwischen `Ergebnis.offen` (`garantie_rest_offen`). Nach Ablauf der drei Jahre ist der ganze
+  Preis auch bei Garantie „eingehalten“: Die Garantie lässt nach dem Wortlaut nur die Bindung an die drei Jahre wegfallen, sie
+  schiebt den Rest nicht über sie hinaus (Lesart; `garantie_nach_drei_jahren`).
 * **Reihenfolge der Abschnitte:** `erreicht` ist der späteste Abschnitt, bis zu dem alle Abschnitte der lit a bis g abgeschlossen
   sind. Werden Abschnitte außer der Reihe fertig (etwa Fassade vor den Rohinstallationen, vorzeitige Übergabe nach lit e), ist
   die Summe der Raten der tatsächlich abgeschlossenen Abschnitte maßgeblich; das rechnet das Modell nicht, mit dem kürzeren
@@ -118,6 +123,8 @@ Abgefragt: `ris.py judikatur "BTVG §10"`, `"BTVG §14"`, `"BTVG §1"` (0 Treffe
   im Sinn des § 7 Abs 4; fehlt sie, wo sie erforderlich ist, ist `sicherungLiegtVor` falsch einzugeben.
 * **Vor Baubeginn (§ 10 Abs 3):** Ob der hohe Wert der Liegenschaft „eine ausreichende Sicherheit bietet“, ist eine Wertung
   (`hoherWertReicht`), voreingestellt `offen`. Bei `ja` darf höchstens die erste Rate fällig werden.
+* **Bezugspunkt der Prüfung:** `gezahltCent` kann verlangte oder schon gezahlte Beträge enthalten; „verfrüht“ im Sinn des § 14
+  Abs 1 (RS0132450) ist nur eine Zahlung, die verlangte, aber nicht gezahlte Summe ist nur „nicht fällig“.
 * **Zinsenlauf (§ 14 Abs 1 mit RS0129152):** Ohne Fälligkeit zählt das Modell die Zinstage vom Zahlungstag bis zum
   Rückzahlungstag; diesen Endpunkt nennt § 14 nicht ausdrücklich.
 
@@ -150,8 +157,8 @@ open Grundlagen.Wertung (Wertung)
 /-! ## Geltungsbereich (§ 1 Abs 1) -/
 
 /-- § 1 Abs 1 Satz 1: Das BTVG gilt, wenn der Erwerber vor der Fertigstellung vereinbarungsgemäß „mehr als 150 Euro pro
-    Quadratmeter Nutzfläche“ zahlen muss. `zahlungenCent`: alle vor der Fertigstellung vereinbarten Zahlungen samt Sonder- und
-    Zusatzleistungen (Satz 2); `nutzflaecheHundertstelM2`: Nutzfläche in Hundertstel Quadratmeter. 150 € je m² sind 150 Cent je
+    Quadratmeter Nutzfläche“ zahlen muss. `zahlungenCent`: alle vor der Fertigstellung vereinbarten Zahlungen (Eingabe; was
+    im Einzelnen mitzählt, ist nicht modelliert); `nutzflaecheHundertstelM2`: Nutzfläche in Hundertstel Quadratmeter. 150 € je m² sind 150 Cent je
     Hundertstel Quadratmeter. -/
 def anwendbar (zahlungenCent nutzflaecheHundertstelM2 : Nat) : Bool :=
   decide (zahlungenCent > 150 * nutzflaecheHundertstelM2)
@@ -276,12 +283,13 @@ example : kumuliert .a .rohinstallationen ≤ kumuliert .b .rohinstallationen + 
   vorsprung_a_hoechstens_zehn .rohinstallationen
 
 /-- Der Vorsprung von 10 Punkten wird erreicht (nach Rohbau, Rohinstallationen und Fassade) und verschwindet ab der
-    Gesamtanlage; nach Baubeginn sind es 5 Punkte. -/
+    Gesamtanlage; nach Baubeginn und nach der Bezugsfertigstellung sind es 5 Punkte. -/
 theorem vorsprung_genau_zehn :
     kumuliert .a .rohbauDach = kumuliert .b .rohbauDach + 10 ∧
     kumuliert .a .rohinstallationen = kumuliert .b .rohinstallationen + 10 ∧
     kumuliert .a .fassadeFenster = kumuliert .b .fassadeFenster + 10 ∧
     kumuliert .a .baubeginn = kumuliert .b .baubeginn + 5 ∧
+    kumuliert .a .bezugsfertig = kumuliert .b .bezugsfertig + 5 ∧
     kumuliert .a .gesamtanlage = kumuliert .b .gesamtanlage := by decide
 
 /-! ## Haftrücklass (§ 4 Abs 4) und Zusatzsicherheit (§ 9 Abs 4) -/
@@ -330,8 +338,9 @@ theorem zusatzsicherheit_ausgaenge :
     zusatzsicherheit .a .ja = .erforderlich ∧ zusatzsicherheit .a .nein = .nichtErforderlich ∧
     zusatzsicherheit .a .offen = .offen ∧ zusatzsicherheit .b .ja = .nichtErforderlich := by decide
 
-/-- **Befund (Vergleich der Zahlen):** Die Mindesthöhe der Zusatzsicherheit (10 %) deckt in jedem Abschnitt den Vorsprung, den
-    Plan A gegenüber Plan B an fälligen Zahlungen hat. -/
+/-- **Befund (Vergleich der Zahlen, ausgewiesen):** Die Mindesthöhe der Zusatzsicherheit (10 %) ist in jedem Abschnitt
+    mindestens so groß wie der Vorsprung, den Plan A gegenüber Plan B an fälligen Zahlungen hat. Der Satz ist
+    `vorsprung_a_hoechstens_zehn` mit der Zahl `zusatzMindestProzent`; über die Wirkung der Sicherheit sagt er nichts. -/
 theorem zusatzsicherheit_deckt_vorsprung (k : Abschnitt) :
     kumuliert .a k ≤ kumuliert .b k + zusatzMindestProzent := vorsprung_a_hoechstens_zehn k
 
@@ -345,7 +354,7 @@ example : kumuliert .a .rohbauDach ≤ kumuliert .b .rohbauDach + zusatzMindestP
 inductive Ergebnis where
   /-- Innerhalb des Höchstbetrags. -/
   | eingehalten
-  /-- Über dem Höchstbetrag: verfrüht im Sinn von § 14 Abs 1 (OGH RS0132450). -/
+  /-- Über dem Höchstbetrag: nicht fällig; schon gezahlt, ist es verfrüht im Sinn von § 14 Abs 1 (OGH RS0132450). -/
   | ueberschritten
   /-- Das Modell entscheidet nicht (Wertung offen oder Termin des Rests bei Garantie nicht geregelt). -/
   | offen
@@ -417,7 +426,7 @@ theorem ratenplan_grenze :
     pruefen (muster .b 16000000) = .eingehalten ∧ pruefen (muster .b 16000001) = .ueberschritten ∧
     pruefen (muster .a 20000000) = .eingehalten ∧ pruefen (muster .a 20000001) = .ueberschritten := by decide
 
-/-- § 7 Abs 4: Ohne Sicherung ist selbst die erste Rate verfrüht. -/
+/-- § 7 Abs 4: Ohne Sicherung ist schon ein Cent zu viel; nichts zu zahlen ist eingehalten. -/
 theorem ohne_sicherung_nichts_faellig :
     pruefen { muster .b 1 with sicherungLiegtVor := false } = .ueberschritten ∧
     pruefen { muster .b 0 with sicherungLiegtVor := false } = .eingehalten := by decide
@@ -438,6 +447,13 @@ theorem garantie_rest_offen :
     pruefen { muster .b 40000000 with erreicht := some .gesamtanlage, garantie := true } = .offen ∧
     pruefen { muster .b 40000001 with erreicht := some .gesamtanlage, garantie := true } = .ueberschritten ∧
     pruefen { muster .b 35600001 with erreicht := some .bezugsfertig, garantie := true } = .ueberschritten := by decide
+
+/-- Lesart zu § 10 Abs 2 lit g bei Garantie: Nach Ablauf von drei Jahren ab der Übergabe ist der ganze Preis auch mit Garantie
+    eingehalten, ein Cent darüber nicht. -/
+theorem garantie_nach_drei_jahren :
+    pruefen { muster .b 40000000 with erreicht := some .dreiJahreNachUebergabe, garantie := true } = .eingehalten ∧
+    pruefen { muster .b 40000001 with erreicht := some .dreiJahreNachUebergabe, garantie := true } = .ueberschritten := by
+  decide
 
 /-- **Befund:** Wer Ratenplan B einhält, hält auch Ratenplan A ein, für jeden Preis, jeden Betrag und jeden Abschnitt (bei
     Sicherung, ohne Garantie). -/
@@ -475,8 +491,9 @@ inductive Verlangbar where
   deriving DecidableEq, Repr
 
 /-- OGH RS0129938 und RS0134756 zu § 10 BTVG mit § 1052 ABGB. `letzteRate`: die bei Fertigstellung der Gesamtanlage fällige
-    Rate (lit f); `maengelUnbehoben`: der Bauträger behebt vorhandene Mängel nicht (Tatsache); `verbraucher`: Erwerber ist
-    Verbraucher. -/
+    Rate (lit f), nur für diese Rate `true` einzugeben; `maengelUnbehoben`: der Bauträger behebt vorhandene Mängel nicht
+    (Tatsache); `verbraucher`: Erwerber ist Verbraucher. Wie schwer die Mängel wiegen und wie viel zurückbehalten werden darf,
+    ist nicht modelliert. -/
 def zahlungVerlangbar (faellig : Ergebnis) (letzteRate maengelUnbehoben verbraucher : Bool) : Verlangbar :=
   match faellig with
   | .ueberschritten => .nichtFaellig
@@ -488,7 +505,7 @@ def zahlungVerlangbar (faellig : Ergebnis) (letzteRate maengelUnbehoben verbrauc
 
 /-- **Rechtsprechungssatz (OGH RS0129938, ECLI:AT:OGH0002:2014:RS0129938):** Eine Rate kann den Ratenplan einhalten und
     trotzdem nicht zu zahlen sein. Musterfall: Plan B, 400 000 €, Gesamtanlage fertig, 98 % verlangt, Mängel unbehoben,
-    Verbraucher. -/
+    Verbraucher. Ausgewiesen: Der zweite Teil entfaltet `zahlungVerlangbar`, das den Rechtssatz umsetzt. -/
 theorem rechtsprechung_faellig_heisst_nicht_zahlen :
     let s := { muster .b 39200000 with erreicht := some .gesamtanlage }
     pruefen s = .eingehalten ∧ zahlungVerlangbar (pruefen s) true true true = .zurueckbehaltung := by decide

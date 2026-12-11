@@ -14,7 +14,7 @@ namespace AustrianLawLean.Fragen.Bautraeger
 
 open BTVG.Ratenplan in
 /-- **Frage:** Ich kaufe vom Bauträger eine noch zu errichtende Wohnung mit 70 m² Nutzfläche und muss vor der Fertigstellung insgesamt nur 10 000 Euro zahlen, den Rest danach. Gilt dafür das Bauträgervertragsgesetz?
-    **Antwort:** Nein, im Modell nicht: Das BTVG gilt erst bei Zahlungen von mehr als 150 Euro pro Quadratmeter Nutzfläche vor der Fertigstellung (§ 1 Abs 1 BTVG), bei 70 m² also bei mehr als 10 500 Euro. Mit 10 500,01 Euro wäre es anwendbar. -/
+    **Antwort:** Nein, im Modell nicht: Das BTVG gilt erst bei Zahlungen von mehr als 150 Euro pro Quadratmeter Nutzfläche vor der Fertigstellung (§ 1 Abs 1 BTVG), bei 70 m² also bei mehr als 10 500 Euro. Mitzuzählen sind alle Zahlungen, die vor der Fertigstellung vereinbart sind. Mit 10 500,01 Euro wäre es anwendbar. -/
 theorem frage_anzahlung_unter_schwelle :
     anwendbar 1000000 7000 = false ∧ anwendbar 1050000 7000 = false ∧ anwendbar 1050001 7000 = true := by decide
 
@@ -34,7 +34,7 @@ theorem frage_ruecktritt_sechs_wochen :
 
 open BTVG.Ratenplan in
 /-- **Frage:** Die Gesamtanlage ist fertig, die Rate nach Fertigstellung der Gesamtanlage (§ 10 Abs 2 Z 2 lit f BTVG) ist nach Ratenplan B fällig. Der Bauträger behebt Mängel in meiner Wohnung aber nicht. Muss ich als Verbraucher die Rate trotzdem zahlen?
-    **Antwort:** Nein. Nach dem OGH (RS0129938) kann jedenfalls ein Verbraucher die letzte, bei Fertigstellung der Gesamtanlage fällige Kaufpreisrate nach § 1052 ABGB zurückhalten, solange der Bauträger vorhandene Mängel nicht behebt. Ob das auch für frühere Raten gilt, lässt das Modell offen (RS0134756: „kann sich auch […] erstrecken“). -/
+    **Antwort:** Nein. Nach dem OGH (RS0129938) kann jedenfalls ein Verbraucher die letzte, bei Fertigstellung der Gesamtanlage fällige Kaufpreisrate nach § 1052 ABGB zurückhalten, solange der Bauträger vorhandene Mängel nicht behebt. Ob das auch für frühere Raten gilt, lässt das Modell offen (RS0134756: „kann sich auch […] erstrecken“); wie viel man bei welchen Mängeln zurückbehalten darf, rechnet es nicht. -/
 theorem frage_letzte_rate_maengel :
     zahlungVerlangbar (pruefen (gesichert .b 30000000 29400000 .gesamtanlage)) true true true = .zurueckbehaltung ∧
     zahlungVerlangbar (pruefen (gesichert .b 30000000 21600000 .fassadeFenster)) false true true = .offen := by decide
