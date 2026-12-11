@@ -2,11 +2,12 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.ABGB.Verzug
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.EMRK.EingriffAblauf
+import AustrianLawLean.Grundlagen.StufenbauDiagramm
 
 /-!
 # Schreibt die DOT-Dateien der Beispiele (AP 200)
 
-Aufruf (aus dem Wurzelverzeichnis des Projekts, nach `lake build` der vier Module):
+Aufruf (aus dem Wurzelverzeichnis des Projekts, nach `lake build` der fünf Module):
 
     tools/begrenzt.sh lake env lean --run tools/DotExport.lean [Verzeichnis]
 
@@ -23,7 +24,10 @@ def beispiele : List (String × Diagramm) :=
       Grundlagen.Pflichtschablone.beispiel.diagramm [⟨⟨2027, 3, 10⟩, .handlung "Zahlung"⟩] ⟨2027, 4, 1⟩),
     ("abgb-verzug", ABGB.Verzug.ablaufBeispiel),
     ("kschg-ruecktritt", KSchG.RuecktrittAblauf.diagrammBeispiel),
-    ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel) ]
+    ("emrk-eingriff", EMRK.EingriffAblauf.pfadBeispiel),
+    ("stufenbau", Grundlagen.StufenbauDiagramm.stufenbau),
+    ("stufenbau-konflikt", Grundlagen.StufenbauDiagramm.konfliktBeispiel),
+    ("stufenbau-fehlerkalkuel", Grundlagen.StufenbauDiagramm.fehlerkalkuelBeispiel) ]
 
 def main (args : List String) : IO Unit := do
   let verz := args.headD "site/dot"

@@ -1,0 +1,20 @@
+digraph "Fehlerkalkül: Ist die Norm anzuwenden?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Fehlerkalkül: Ist die Norm anzuwenden?"; labelloc=t; fontname="Helvetica";
+  "start" [label="Eine Norm, ein Tag t\n(ob die Norm rangwidrig ist,\nwird nicht gefragt)", fillcolor="#dbe9f7", penwidth=3];
+  "aufgehoben" [label="Hat der VfGH die Norm aufgehoben?\n(erster Tag ohne Geltung: d)", fillcolor="#f2f2f2", penwidth=3];
+  "vorAufhebung" [label="Liegt der Tatbestand vor dem Tag d\nund ist er nicht der Anlassfall?", fillcolor="#f2f2f2"];
+  "unionsrecht" [label="Steht unmittelbar anwendbares Unionsrecht\nentgegen (und ist die Norm nationales Recht)?", fillcolor="#f2f2f2", penwidth=3];
+  "anwendbar" [label="anwendbar", fillcolor="#c7e9c0", peripheries=2, penwidth=3];
+  "unanwendbarAufgehoben" [label="nicht anwendbar:\naufgehoben", fillcolor="#f4b6b6", peripheries=2];
+  "unanwendbarVorrang" [label="nicht anwendbar: Anwendungsvorrang\n(die Norm gilt weiter, wird aber nicht angewendet)", fillcolor="#f9d5b0", peripheries=2];
+  "start" -> "aufgehoben" [label=""];
+  "aufgehoben" -> "unionsrecht" [label="nein"];
+  "aufgehoben" -> "vorAufhebung" [label="ja"];
+  "vorAufhebung" -> "unionsrecht" [label="ja"];
+  "vorAufhebung" -> "unanwendbarAufgehoben" [label="nein"];
+  "unionsrecht" -> "anwendbar" [label="nein"];
+  "unionsrecht" -> "unanwendbarVorrang" [label="ja"];
+}

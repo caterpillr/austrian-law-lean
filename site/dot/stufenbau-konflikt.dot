@@ -1,0 +1,23 @@
+digraph "Normkonflikt: Welche Norm geht vor?" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Normkonflikt: Welche Norm geht vor?"; labelloc=t; fontname="Helvetica";
+  "start" [label="Zwei Normen a und b widersprechen sich\n(die Reihenfolge der Regeln ist die Metaregel,\nein Parameter)", fillcolor="#dbe9f7", penwidth=3];
+  "regel0" [label="Regel 1:\nLex superior\n(die höhere Stufe geht vor)", fillcolor="#f2f2f2", penwidth=3];
+  "regel1" [label="Regel 2:\nLex specialis\n(die speziellere Norm geht vor)", fillcolor="#f2f2f2", penwidth=3];
+  "regel2" [label="Regel 3:\nLex posterior\n(die spätere Norm geht vor)", fillcolor="#f2f2f2"];
+  "erstes" [label="Norm a geht vor", fillcolor="#c7e9c0", peripheries=2];
+  "zweites" [label="Norm b geht vor", fillcolor="#c7e9c0", peripheries=2, penwidth=3];
+  "offen" [label="offen:\nkeine Regel entscheidet", fillcolor="#ffe9a8", peripheries=2];
+  "start" -> "regel0" [label=""];
+  "regel0" -> "erstes" [label="a geht vor"];
+  "regel1" -> "erstes" [label="a geht vor"];
+  "regel2" -> "erstes" [label="a geht vor"];
+  "regel0" -> "zweites" [label="b geht vor"];
+  "regel1" -> "zweites" [label="b geht vor"];
+  "regel2" -> "zweites" [label="b geht vor"];
+  "regel0" -> "regel1" [label="Regel lässt offen", style=dotted];
+  "regel1" -> "regel2" [label="Regel lässt offen", style=dotted];
+  "regel2" -> "offen" [label="Regel lässt offen", style=dotted];
+}

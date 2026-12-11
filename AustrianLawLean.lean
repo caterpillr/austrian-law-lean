@@ -720,6 +720,7 @@ import AustrianLawLean.KSchG.GemischterZweck
 import AustrianLawLean.Literatur.Huber2018.Argument
 import AustrianLawLean.Fragen.Stufenbau
 import AustrianLawLean.Grundlagen.Stufenbau
+import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Fragen.Unionsrecht
 import AustrianLawLean.Fragen.Auslegungsquellen
 import AustrianLawLean.Grundlagen.Unionsrecht

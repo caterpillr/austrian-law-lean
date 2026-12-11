@@ -1,0 +1,31 @@
+digraph "Stufenbau der Rechtsordnung" {
+  rankdir=TB;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Stufenbau der Rechtsordnung"; labelloc=t; fontname="Helvetica";
+  "unionPrimaer" [label="Unionsprimärrecht\n(Verträge)", fillcolor="#cfe3f5"];
+  "unionSekundaer" [label="Unionssekundärrecht\n(Verordnungen, Richtlinien,\nBeschlüsse)", fillcolor="#cfe3f5"];
+  "baugesetz" [label="Baugesetze\n(Grundprinzipien der\nBundesverfassung)", fillcolor="#e2d3f0"];
+  "bundesverfassung" [label="Sonstiges\nBundesverfassungsrecht", fillcolor="#e2d3f0"];
+  "landesverfassung" [label="Landesverfassungsrecht", fillcolor="#e2d3f0"];
+  "bundesgesetz" [label="Einfaches Bundesgesetz", fillcolor="#c7e9c0"];
+  "landesgesetz" [label="Einfaches Landesgesetz", fillcolor="#c7e9c0"];
+  "verordnungBund" [label="Bundesverordnung", fillcolor="#ffe9a8"];
+  "verordnungLand" [label="Landesverordnung", fillcolor="#ffe9a8"];
+  "einzelakt" [label="Einzelakt\n(Bescheid, Urteil)", fillcolor="#f9d5b0"];
+  compound=true;
+  subgraph "cluster_union" { label="Unionsrecht (nicht in der Rangordnung)"; style="rounded,dashed"; color="#2b6cb0"; fontname="Helvetica"; "unionPrimaer"; "unionSekundaer"; }
+  subgraph "cluster_national" { label="Österreichisches Recht (Rangordnung)"; style="rounded"; color="#555555"; fontname="Helvetica"; "baugesetz"; "bundesverfassung"; "landesverfassung"; "bundesgesetz"; "landesgesetz"; "verordnungBund"; "verordnungLand"; "einzelakt"; }
+  "unionPrimaer" -> "unionSekundaer" [label="Art 263 AEUV"];
+  "baugesetz" -> "bundesverfassung" [label="Art 44 Abs 3\n(Lesart)"];
+  "bundesverfassung" -> "landesverfassung" [label="Art 99 Abs 1"];
+  "bundesverfassung" -> "bundesgesetz" [label="Art 140 Abs 1"];
+  "landesverfassung" -> "landesgesetz" [label="Art 140 Abs 1"];
+  "bundesgesetz" -> "verordnungBund" [label="Art 18 Abs 2,\nArt 139 Abs 1"];
+  "landesgesetz" -> "verordnungLand" [label="Art 18 Abs 2,\nArt 139 Abs 1"];
+  "verordnungBund" -> "einzelakt" [label="Art 18 Abs 2, Art 89 Abs 2,\nArt 139 Abs 6"];
+  "verordnungLand" -> "einzelakt" [label="Art 18 Abs 2, Art 89 Abs 2,\nArt 139 Abs 6"];
+  "unionSekundaer" -> "bundesverfassung" [label="Anwendungsvorrang\nvor jeder nationalen Stufe\n(für Verfassungsrecht: Annahme)", style=dashed, color="#2b6cb0", fontcolor="#2b6cb0", constraint=false, ltail="cluster_union", lhead="cluster_national"];
+  "bundesgesetz" -> "landesgesetz" [label="unvergleichbar\n(kein Rang)", style=dotted, dir=none, color="#7a7a7a", fontcolor="#7a7a7a"];
+  "verordnungBund" -> "verordnungLand" [label="unvergleichbar\n(kein Rang)", style=dotted, dir=none, color="#7a7a7a", fontcolor="#7a7a7a"];
+}

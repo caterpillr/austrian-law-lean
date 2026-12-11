@@ -82,6 +82,11 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
+# Unterseiten unter „Diagramme“: (Quelle, Ausgabe unter AUSGABE/). Jede Seite hat Inhaltsverzeichnis und die Navigation „Diagramme“.
+DIAGRAMM_SEITEN = [
+    ("site/dot.md", "diagramme/ablaeufe.html"),
+    ("site/stufenbau.md", "diagramme/stufenbau.html"),
+]
 MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
@@ -95,8 +100,11 @@ def link(href: str, basis: str = "") -> str:
     anker = f"#{anker}" if anker else ""
     if re.fullmatch(r"(?:dot/[a-z0-9-]+\.(?:dot|svg)|umfang\.svg)", pfad):  # Ausgaben von tools/dot_export.sh / umfang.svg
         return basis + pfad
-    if pfad in ("site/dot.md", "dot.md", "dot.html"):
+    if pfad in ("dot.md", "dot.html"):
         return basis + "diagramme/ablaeufe.html" + anker
+    for quelle, ausgabe in DIAGRAMM_SEITEN:
+        if pfad in (quelle, Path(quelle).name):
+            return basis + ausgabe + anker
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
         return (basis + href) if not href.startswith("../") else href
     for quelle, ausgabe, _ in SEITEN:
@@ -1452,14 +1460,17 @@ def main() -> None:
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
 
-    # Unterseiten unter Diagramme (derzeit: Abläufe aus site/dot.md)
-    ablaeufe_text = dot_platzhalter((ROOT / "site" / "dot.md").read_text(encoding="utf-8"))
-    ab_titel, ab_body = md_zu_html(ablaeufe_text, toc=True, basis="../", seite="diagramme/ablaeufe.html")
+    # Unterseiten unter Diagramme (DIAGRAMM_SEITEN: Abläufe aus site/dot.md, Stufenbau aus site/stufenbau.md)
+    for quelle, ausgabe in DIAGRAMM_SEITEN:
+        unter_text = dot_platzhalter((ROOT / quelle).read_text(encoding="utf-8"))
+        u_titel, u_body = md_zu_html(unter_text, toc=True, basis="../", seite=ausgabe)
+        if not CHECK_ONLY:
+            assert aus is not None
+            ziel = aus / ausgabe
+            ziel.parent.mkdir(parents=True, exist_ok=True)
+            ziel.write_text(seite(u_titel, u_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
     if not CHECK_ONLY:
         assert aus is not None
-        ziel = aus / "diagramme" / "ablaeufe.html"
-        ziel.parent.mkdir(parents=True, exist_ok=True)
-        ziel.write_text(seite(ab_titel, ab_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
         # Weiterleitung für bisherige Links auf dot.html
         (aus / "dot.html").write_text(
             '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
