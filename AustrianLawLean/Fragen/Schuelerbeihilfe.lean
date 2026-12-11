@@ -29,8 +29,9 @@ open SchBG.Hoehe in
 /-- **Frage:** Wir leben zusammen, unsere gemeinsame Bemessungsgrundlage nach § 12 Abs 9 und 10 SchBG beträgt 30 000 Euro. Bekommt unser Sohn (nur Schulbeihilfe, kein eigenes Einkommen, kein Erhöhungsgrund) Schulbeihilfe?
     **Antwort:** Nein. Die zumutbare Unterhaltsleistung (§ 12 Abs 6) beträgt 4 137,90 Euro, ihre Hälfte ist mehr als der Grundbetrag von 1 895 Euro. Lebten die Eltern getrennt und hätte jeder 15 000 Euro, wären es 1 326 Euro, weil jeder Elternteil seine eigene Staffel hat. -/
 theorem frage_eltern_dreissigtausend :
-    ergebnis betraege2026 { art := .schul, eltern := .gemeinsam 3000000 } = .keineBeihilfe ∧
-    ergebnis betraege2026 { art := .schul, eltern := .getrennt 1500000 1500000 } = .beihilfe 1326 := by decide
+    ergebnis betraege2026 (elternFall .schul 3000000) = .keineBeihilfe ∧
+    ergebnis betraege2026 { elternFall .schul 0 with eltern := .getrennt 1500000 1500000 } = .beihilfe 1326 := by
+  decide +kernel
 
 open SchBG.Anspruch in
 /-- **Frage:** Ich habe meinen Job aufgegeben, um die Abendschule (HAK für Berufstätige) zu machen. Mein Mann arbeitet weiter. Zählt sein Einkommen bei der Schulbeihilfe?
