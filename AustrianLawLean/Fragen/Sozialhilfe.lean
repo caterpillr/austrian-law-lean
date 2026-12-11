@@ -2,6 +2,7 @@ import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.Anrechnung
+import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WWBG.Wohnbeihilfe
 
 /-!
@@ -56,6 +57,44 @@ open WMG.Mindeststandards WMG.Anrechnung in
     die Anrechnung im Einzelnen läuft, sagt das Modell nicht. -/
 theorem frage_wien_ersparnisse :
     anspruch {} (vo2026 .alleinstehend) 0 1 800000 = .vermoegenUeberFreibetrag 62066 := by
+  decide
+
+open WMG.Mindeststandards WMG.Gesamtleistung in
+/-- **Frage:** Ich lebe allein in Wien und bekomme 2026 Mindestsicherung. Mein angerechnetes Einkommen liegt 4,99 Euro unter
+    dem Mindeststandard von 1 229,89 Euro, Mietbeihilfe steht mir keine zu. Bekomme ich die 4,99 Euro?
+    **Antwort:** Nein, ein Anspruch besteht erst ab einem errechneten Mindestbetrag von fünf Euro im Monat (§ 4 Abs 2 WMG); liegt
+    das Einkommen genau fünf Euro unter dem Mindeststandard, gibt es die fünf Euro. Im Modell sind Einkommen und Leistung
+    zusammen der Mindeststandard, solange Leistung fließt; an der Schwelle kostet ein Cent mehr Einkommen 4,99 Euro. -/
+theorem frage_wien_unter_fuenf_euro :
+    ergebnis (vo2026 .alleinstehend) 122490 0 .offen = .keineLeistung ∧
+    ergebnis (vo2026 .alleinstehend) 122489 0 .offen = .leistung 500 0 := by
+  decide
+
+open WMG.Mindeststandards WMG.Gesamtleistung in
+/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen ist 1 224,89 Euro im Monat, meine Restmiete 700 Euro. Ich
+    bekomme 5,00 Euro Mindestsicherung und 360,31 Euro Mietbeihilfe. Verliere ich die Mietbeihilfe, wenn mein Einkommen um fünf
+    Euro auf 1 229,89 Euro steigt?
+    **Antwort:** Ja, im Modell: Dann erreicht das Einkommen den Mindeststandard 2026, es gibt keine Leistung nach § 8 Abs 1 WMG
+    und damit nach § 9 Abs 2 WMG („Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1
+    erhalten.“) auch keine Mietbeihilfe; so hat das Landesverwaltungsgericht Wien am 3. April 2026 für ein Einkommen über dem
+    Mindeststandard entschieden (VGW-141/086/2746/2026), ein Höchstgericht hat das nicht entschieden. Zusammen mit dem
+    Einkommen sind das 1 229,89 statt 1 590,20 Euro. -/
+theorem frage_wien_mietbeihilfe_weg :
+    ergebnis (vo2026 .alleinstehend) 122489 36031 .offen = .leistung 500 36031 ∧
+    ergebnis (vo2026 .alleinstehend) 122989 36031 .offen = .keineLeistung := by
+  decide
+
+open WMG.Mindeststandards WMG.Gesamtleistung in
+/-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen liegt 3,89 Euro unter dem Mindeststandard 2026, meine
+    Mietbeihilfe würde 292,53 Euro betragen. Bekomme ich die 3,89 Euro und die Mietbeihilfe?
+    **Antwort:** Offen. § 4 Abs 2 WMG lässt den Anspruch ab einem errechneten Mindestbetrag von fünf Euro „einschließlich
+    Mietbeihilfe“ entstehen; zählt die Summe, gibt es 296,42 Euro. Verlangt man, dass schon die Leistung nach § 8 Abs 1 allein
+    fünf Euro erreicht, damit eine Mietbeihilfe nach § 9 Abs 2 zusteht, gibt es nichts. Eine Entscheidung dazu ist nicht
+    gefunden. -/
+theorem frage_wien_mietbeihilfe_offen :
+    ergebnis (vo2026 .alleinstehend) 122600 29253 .offen = .offen ∧
+    (ergebnis (vo2026 .alleinstehend) 122600 29253 .ja).betrag = some 29642 ∧
+    (ergebnis (vo2026 .alleinstehend) 122600 29253 .nein).betrag = some 0 := by
   decide
 
 /-! ## Wohnbeihilfe in Wien -/
