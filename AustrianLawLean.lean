@@ -1306,3 +1306,14 @@ import AustrianLawLean.EMRK.Zwangsarbeit
 import AustrianLawLean.Faelle.SchubhaftUndFolterverbot
 import AustrianLawLean.Fragen.FairesVerfahren
 import AustrianLawLean.Praxisfaelle.Doppelverfolgung
+import AustrianLawLean.ABGB.Ehre
+import AustrianLawLean.AngG.Entlassung
+import AustrianLawLean.EMRK.Missbrauch
+import AustrianLawLean.Faelle.KritikAmDienstgeber
+import AustrianLawLean.Fragen.Meinung
+import AustrianLawLean.Praxisfaelle.Plakatierungsverbot
+import AustrianLawLean.StGB.Ehre
+import AustrianLawLean.StGB.Verhetzung
+import AustrianLawLean.StGG.Meinung
+import AustrianLawLean.StGG.Schranken
+import AustrianLawLean.UWG.Geschaeftsgeheimnis

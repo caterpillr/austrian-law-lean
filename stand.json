@@ -2225,7 +2225,11 @@
       "dokumentnummer": "NOR12092396",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ]
     },
     {
@@ -7168,7 +7172,9 @@
       "nummer": "10",
       "dokumentnummer": "NOR12016941",
       "dateien": [
-        "AustrianLawLean/EMRK/Eingriff.lean"
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ]
     },
     {
@@ -7231,9 +7237,13 @@
       "nummer": "13",
       "dokumentnummer": "NOR12000053",
       "dateien": [
-        "AustrianLawLean/StGG/Grundrechte.lean"
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Grundrechte.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "Satz 1 (Meinungsfreiheit) in StGG/Grundrechte.lean, Satz 2 und 3 (Zensur, Konzession, Postverbot) in StGG/Meinung.lean zitiert; der RIS-Text hat keine Absätze, die Zählung „Abs 2“ für das Zensurverbot stammt aus der Rechtsprechung des VfGH"
     },
     {
       "kurz": "VersG",
@@ -47601,6 +47611,181 @@
         "AustrianLawLean/EMRK/Leben.lean"
       ],
       "notiz": "Verfassungsbestimmung"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40173633",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Üble Nachrede; Strafrahmen Abs 1 und 2 als Rechenregel"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12029655",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Wahrheitsbeweis, Ausschluss des Beweises"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12029657",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Entschuldigung, Verhältnis zum Recht"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40194044",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Beleidigung; vor mehreren Leuten ab drei Dritten"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40194045",
+      "dateien": [
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Ermächtigungs- und Privatanklagedelikte"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40229320",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Verhetzung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Verhetzung; Richtwerte 10 und 30"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1330",
+      "dokumentnummer": "NOR12019074",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ehre.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Ehrenbeleidigung und Kreditschädigung"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "NOR40212408",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Geschäftsgeheimnis"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "NOR40212409",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Rechtswidrigkeit"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26d",
+      "dokumentnummer": "NOR40212410",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Ausnahmen, Meinungsfreiheit und Aufdeckung"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12000051",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "Petitionsrecht"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "NOR12000056",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "Wissenschaft und Lehre"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "17a",
+      "dokumentnummer": "NOR12010327",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Kunst"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "NOR12016948",
+      "dateien": [
+        "AustrianLawLean/EMRK/Missbrauch.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Verbot des Missbrauchs der Rechte"
     }
   ],
   "judikatur": [
@@ -58062,6 +58247,112 @@
         "AustrianLawLean/BVG/Beschwerde.lean"
       ],
       "notiz": "VfGH B711/94, E2917/2020: Beschwerde gegen Erkenntnisse der Verwaltungsgerichte; Abtretung an den VwGH"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "OGH RS0114454, RS0075702, RS0075690, RS0075706, RS0093181, RS0127026, RS0093188, RS0093201, RS0123503, RS0093233: Tatsachenbehauptung und Werturteil, Wahrheitsbeweis, breite Öffentlichkeit; nur wörtlich übernommen, was im RIS-Rechtssatz steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "OGH RS0093430, RS0093419 (Entrüstung; Legaldefinition); vor mehreren Leuten: mehr als zwei Dritte"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §283",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Verhetzung.lean"
+      ],
+      "notiz": "OGH RS0131087, RS0132087, RS0131994, RS0118413 (Aufstacheln, Menschenwürde, Richtwerte)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1330",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ehre.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean"
+      ],
+      "notiz": "OGH RS0032212, RS0031883, RS0115694, RS0079693 (Tatsachen, Unwahrheit, Wahrheitsbeweis)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean"
+      ],
+      "notiz": "OGH RS0029845, RS0029827, RS0029876, RS0029630, RS0029646, RS0029754, RS0060938, RS0029868, RS0029870 (erhebliche Ehrverletzung; Z 1 ohne Rechtssatz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "OGH RS0133480, RS0133481, RS0133483, RS0135255, RS0133484 (Geschäftsgeheimnis); zu § 26d keine Rechtssätze gefunden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "VfGH E1042/2021 (Pressefreiheit, Konzessionssystem), G31/71, G1/90 und G70/90 (Vorzensur, Bewilligungspflicht), B934/87 (Postverbot, letzter Satz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art17a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "VfGH B1218/86, G97/88, B1883/94, B1519/04, G110/2024 (Kunstfreiheit, immanente Schranken, Abwägung)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "VfGH B1400/92 (Wissenschaft und Lehre als Sonderfall der Meinungsfreiheit)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "OGH RS0075696, RS0115541, RS0123667 (Schutz auch der Form; Politiker; public watchdog)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "VfGH B20/02, V183/2021, V20/2019 (Plakatierungsverbot, Praxisfall 22)"
     }
   ],
   "abdeckung": [
