@@ -218,6 +218,12 @@ prüfbar und aussagekräftig** ist:
      reviewten Commit pushen. Offene Reviews stehen in `PLAN.md` unter „Review-Stand“.
    * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
      `markdown` ausschließlich `uv run --no-project --with …` verwenden.
+   * **Korrekturenliste (seit 11. 12. 2026):** Bei inhaltlichen Korrekturen an bereits veröffentlichten Modellen oder
+     Befunden (Klasse 1 und 2 aus Reviews, externe PRs, geschärfte Lesarten) und bei bewusst dokumentierten
+     Abgrenzungen gegen vermeintliche Modellfehler kommt eine kurze Zeile in `CORRECTIONS.md` (alt gegen neu,
+     Commit, Issue oder Review, keine Parteinamen). Reine Prosa-Korrekturen (Klasse 4) gehören nicht hinein. Bei
+     künftigen Verweisprüfungen gegen das RIS wird auf `Grundlagen.Verweispruefung` aufgesetzt, und jeder Treffer
+     wird als Kandidat zuerst gegen das Übergangsrecht geprüft, bevor ein Befund gemeldet wird.
 
 ## 4. Breite vor Tiefe: Arbeitspakete mit Subagenten (seit 4. 12. 2026)
 
