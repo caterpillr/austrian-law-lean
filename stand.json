@@ -1145,8 +1145,32 @@
       "nummer": "41",
       "dokumentnummer": "NOR40254279",
       "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
         "AustrianLawLean/Landesverfassung/Wahlrecht.lean"
       ]
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40137000",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NRWO",
+      "gesetzesnummer": "10001199",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40250836",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (sinngemäß nach § 7 Abs 1 BPräsWG)"
     },
     {
       "kurz": "Inflationsanpassungsverordnung 2027",
@@ -24599,6 +24623,7 @@
       "nummer": "35",
       "dokumentnummer": "NOR40166292",
       "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean",
         "AustrianLawLean/VfGG/Eingabengebuehr.lean"
       ],
       "notiz": "Verfahrenshilfe, Verweis auf ZPO"
@@ -49151,6 +49176,17 @@
       "notiz": "Abs 1: „Abschnitt V des III. Teiles des Staatsvertrages von Saint-Germain“ als Verfassungsgesetz; der Staatsvertrag von Wien ist dort nicht genannt"
     },
     {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "60",
+      "dokumentnummer": "NOR40235171",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
       "kurz": "VoGrG",
       "gesetzesnummer": "10000602",
       "art": "§",
@@ -49433,6 +49469,158 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ratenplan.lean"
       ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137005",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245544",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40129381",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40250959",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40180735",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40250960",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40250961",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40250963",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12017072",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40129389",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40250968",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40116322",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40116323",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40042613",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40250966",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
     }
   ],
   "judikatur": [
@@ -60702,6 +60890,24 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ruecktritt.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "WI-9/98, WI-15/92, WI-6/04, WI-11/98, WI5/2016, WI10/2022"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "WI11/2022, WI9/2022, WI6/2022, WI14/2016, WI12/2016, WI6/2016, WI5/2016, WI-6/04, WI-15/92"
     }
   ],
   "abdeckung": [
