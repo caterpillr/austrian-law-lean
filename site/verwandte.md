@@ -14,6 +14,7 @@ hierher. Eine Übersicht in einer Zeile je Projekt:
 - Indien: [Kuberwastaken/leanvidhan](https://github.com/Kuberwastaken/leanvidhan), die Verfassung mit allen Änderungen.
 - Österreich: [Offenes Recht](https://offenesrecht.at/), Plattform mit Bereich „Law as Code“.
 - Weitere: [Catala](https://github.com/catalalang/catala), [L4 (Legalese)](https://legalese.com/l4), [lexifina/global-law](https://github.com/lexifina/global-law).
+- Schweiz, Fehler im Bundesrecht (über drei Sprachfassungen): [Birchler, Bericht](https://pascalbirchler.com/errors-in-swiss-federal-law/) und [swissspidy/lean-ch-law](https://github.com/swissspidy/lean-ch-law).
 - EU und deutschsprachig: [pzauner/eu-law-lean](https://github.com/pzauner/eu-law-lean) (EU-Recht), dazu deutsches Recht und weitere Länder, siehe [Weitere Projekte in Lean](#weitere-projekte-in-lean).
 
 Seit dem 10. 12. 2026 codiert auch ein Projekt in Österreich Gesetze in Lean 4 (die Plattform selbst läuft schon länger im Pilotbetrieb):
@@ -305,6 +306,21 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   (Partei, Handlung, Frist, Folge, Ausgang erfüllt, verletzt oder offen) bauen wir in Lean selbst, mit Beweisen über Eindeutigkeit
   und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen ist umgesetzt (AP 200, Seite [Abläufe als Diagramme](dot.md), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung). Der Solver-Ansatz zeigt, was wir
   zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa durch Prüfen über endliche Bereiche mit decide).
+- Schweiz, Fehler im Bundesrecht: [Finding errors in Swiss federal law with Lean and AI](https://pascalbirchler.com/errors-in-swiss-federal-law/)
+  (Pascal Birchler, 11. 12. 2026; Code: [swissspidy/lean-ch-law](https://github.com/swissspidy/lean-ch-law), Apache-2.0, Befunde auf
+  [swissspidy.github.io/lean-ch-law](https://swissspidy.github.io/lean-ch-law/)). Gelesen wurde der Bericht, nicht der Code. Laut Bericht lädt
+  das Projekt die über 2 000 geltenden Bundeserlasse (und über 200 künftige Fassungen) als XML von Fedlex in allen drei Amtssprachen,
+  zieht über 52 000 Querverweise und prüft mit Lean den Verweisgraphen (kaputte Verweise, Nummerierungslücken); Skripte suchen
+  dazu Abweichungen zwischen den Sprachfassungen bei Beträgen, Fristen, Verneinungen, „und“ gegen „oder“ und Strafen, und ein
+  KI-Reviewer bewertet jeden nicht redaktionellen Fund einzeln gegen alle drei Fassungen. Ergebnis: 690 Befunde, davon 365 echte
+  Fehler und 51 substanzielle (etwa: im Militärstrafgesetz „mindestens ein Jahr“ in der deutschen und französischen, „bis zu
+  drei Jahren“ in der italienischen Fassung), dazu 36 Fehler in noch nicht geltenden Konsolidierungen; von 100 zufällig gewählten
+  bestätigten Befunden hielten bei einer blinden Zweitbewertung 97 stand. Die substanziellen Befunde wurden laut Bericht der
+  Bundeskanzlei gemeldet. Der Autor betont, das Schweizer Recht sei nicht „kaputt“ und die Befunde seien keine Rechtsberatung.
+  **Unterschied:** Das Projekt sucht Fehler im Gesetzestext selbst, über die drei Sprachfassungen hinweg; wir modellieren den Inhalt
+  einzelner Bestimmungen und bemerken Fehler im Gesetz nur nebenbei (Seite „Fehler“, AP 207). Da Österreich nur eine
+  verbindliche Sprachfassung hat, fällt dieser Vergleich weg; übertragbar sind das Vorgehen (Befunde einzeln von einem zweiten
+  Prüfer bewerten, Stichprobe blind neu bewerten und die Quote nennen) und die Meldung der Funde an die zuständige Stelle.
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.
 - Im Paper zitiert, ohne eigenes Repository: das britische Staatsangehörigkeitsgesetz als Logikprogramm (Sergot u. a.,
