@@ -192,8 +192,9 @@ def Verstoss.ausEntnahme : Verstorbene.Ergebnis → Einordnung
     offenen Wertungen neben einer nachrangigen Hürde **nicht** monoton (eine Verfeinerung kann den
     erstgenannten Grund und damit die Einordnung wechseln lassen); Aufrufer mit einer `Spende` verwenden
     deshalb `Verstoss.ausSpende`. Z 9 nennt nur die fehlende Einwilligung und die fehlende Aufklärung,
-    nicht die Form der Einwilligung (**Lesart**). Die Verstoßarten zu Gewinn (`a2z1`, `a2z3`) trifft die
-    Geberin des Vorteils, nicht die Entnahme. -/
+    nicht die Form der Einwilligung (**Lesart**). Die Verstoßarten zu Gewinn (`a2z1`, `a2z3`) knüpfen
+    nicht an die Entnahme an: Z 1 trifft, wer den Vorteil zukommen lässt oder verspricht, Z 3, wer das auf
+    Gewinn gerichtete Rechtsgeschäft über Organe oder deren Vermittlung abschließt. -/
 def Verstoss.ausLebendspende : Lebendspende.Ergebnis → Einordnung
   | .unzulaessigMinderjaehrig => .verstoss .a2z8
   | .unzulaessigAufklaerung => .verstoss .a2z9

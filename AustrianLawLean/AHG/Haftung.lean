@@ -311,10 +311,12 @@ inductive Ergebnis where
 
 /-- § 2 Abs 2 mit OGH RS0052920, RS0027565: Ist der Geschädigte von den Rechtsfolgen der
     Rettungspflicht befreit (Rechtsmittel ergriffen, Maßnahme offenbar aussichtslos oder Unterlassen
-    nicht sorglos)? Verknüpfung nach Kleene (`Wertung.oder`, `Wertung.nicht`). Hinweis zur Spannung
-    zwischen den beiden Rechtssätzen: RS0052920 nennt „Nur“ die Unterlassung offenbar aussichtsloser
-    Maßnahmen als unschädlich, während RS0027565 für den Anspruchsausschluss Sorglosigkeit verlangt;
-    das Modell kombiniert beide Ausnahmen gleichrangig über `Wertung.oder`. -/
+    nicht sorglos)? Verknüpfung nach Kleene (`Wertung.oder`, `Wertung.nicht`). Hinweis zum Verhältnis
+    der beiden Rechtssätze: Dem Wortlaut nach nennt RS0052920 „Nur“ die Unterlassung offenbar
+    aussichtsloser Maßnahmen als unschädlich, während RS0027565 den Anspruchsausschluss an Sorglosigkeit
+    bindet; beide stehen in der Entscheidungsliste derselben Entscheidungen (etwa 1 Ob 241/97s,
+    1 Ob 123/15t), eine Spannung, die der OGH benennt, ist nicht belegt. Das Modell kombiniert beide
+    Ausnahmen gleichrangig über `Wertung.oder`. -/
 def rettungspflichtBefreit (s : Sachverhalt) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder
     (Grundlagen.Wertung.Wertung.ofBool s.rechtsmittelErgriffen)
