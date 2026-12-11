@@ -1342,3 +1342,13 @@ import AustrianLawLean.Faelle.HeiratMitSiebzehn
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 import AustrianLawLean.Praxisfaelle.EheMindestalter
+import AustrianLawLean.EMRK.Bildung
+import AustrianLawLean.EMRK.Religionsfreiheit
+import AustrianLawLean.Faelle.AbmeldungReligionsunterricht
+import AustrianLawLean.Fragen.GlaubeUndBildung
+import AustrianLawLean.Praxisfaelle.BegraebnisFuenfzigPersonen
+import AustrianLawLean.RUG.Religionsunterricht
+import AustrianLawLean.RelKEG.Kindererziehung
+import AustrianLawLean.StGG.Glaube
+import AustrianLawLean.StGG.Religionsgemeinschaften
+import AustrianLawLean.StGG.Unterricht

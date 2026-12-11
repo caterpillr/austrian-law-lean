@@ -47778,10 +47778,12 @@
       "nummer": "17",
       "dokumentnummer": "NOR12000056",
       "dateien": [
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
         "AustrianLawLean/Fragen/Meinung.lean",
-        "AustrianLawLean/StGG/Meinung.lean"
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
       ],
-      "notiz": "Wissenschaft und Lehre"
+      "notiz": "Wissenschaft und Lehre (Satz 1); Unterricht und Hausunterricht (Satz 2 bis 5) in StGG/Unterricht.lean"
     },
     {
       "kurz": "StGG",
@@ -48454,6 +48456,202 @@
         "AustrianLawLean/BVG/Kinderrechte.lean"
       ],
       "notiz": "Vollziehung (Bundesregierung), nicht modelliert"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "NOR12000054",
+      "dateien": [
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean",
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Glaubens- und Gewissensfreiheit; der RIS-Text hat keine Absätze, das Modul zählt „Satz n“ (der VfGH zählt Abs); Satz 2 nicht modelliert"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR12000055",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Rechte der gesetzlich anerkannten Kirche und Religionsgesellschaft; Anerkennung als Parameter (Wertung, offen)"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR12000860",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "häusliche Religionsübung nicht anerkannter Bekenntnisse; Spannung (Ergänzung) zu VfGH B72/50 und Art 63 Abs 2 StV St Germain"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12016940",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean"
+      ],
+      "notiz": "Gedanken-, Gewissens- und Religionsfreiheit; eigener Zielkatalog (Art9Ziel), Schablone aus EMRK/Eingriff.lean"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016951",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "Recht auf Bildung und Elternrecht; nur das, was G287/09 und G3494/2023 tragen; Satz 1 nicht modelliert"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "63",
+      "dokumentnummer": "NOR12000956",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "nur zitiert (Abs 2: Religionsübung aller Einwohner); Modellierung in AP 198"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11009762",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Titel (Bundesgesetz über die religiöse Kindererziehung 1985), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12121507",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "freie Einigung der Eltern, widerruflich, durch den Tod eines Ehegatten gelöst"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12121494",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Abs 1 ABGB-Regeln, Abs 2 Zustimmung des anderen Elternteils bei bestehender Ehe (auch zur Abmeldung vom Religionsunterricht), Abs 3 Anhörung ab dem 10. Jahr; Gericht nicht modelliert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12121495",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Vormund oder Sachwalter neben den Eltern: Vorrang des Elternteils, Genehmigung des Gerichts, Anhörung ab 10"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12121496",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Verträge über die religiöse Erziehung ohne bürgerliche Wirkung"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12121497",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsmündigkeit ab dem vollendeten 14. Lebensjahr, Umerziehungsschutz ab 12; Lesart „ab Geburtstag“"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12121498",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "entsprechende Anwendung auf nicht bekenntnismäßige Weltanschauungen"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12121499",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Zuständigkeit des Vormundschaftsgerichts; nur zitiert, nicht modelliert (Wortlaut verweist noch auf §§ 176, 177 ABGB)"
+    },
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40138480",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsunterricht als Pflichtgegenstand, Abmeldung durch Eltern bis zur Vollendung des 14. Lebensjahres, danach durch den Schüler; Freigegenstand an Berufsschulen (Abs 3)"
+    },
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12118062",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
+      ],
+      "notiz": "Religionsunterricht von der Kirche besorgt, geleitet und beaufsichtigt (Abs 1 Satz 1); nur zitiert"
     }
   ],
   "judikatur": [
@@ -59001,7 +59199,9 @@
       "norm": "StGG Art17",
       "gericht": "Vfgh",
       "dateien": [
-        "AustrianLawLean/StGG/Meinung.lean"
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
       ],
       "notiz": "VfGH B1400/92 (Wissenschaft und Lehre als Sonderfall der Meinungsfreiheit)"
     },
@@ -59304,6 +59504,77 @@
         "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
       ],
       "notiz": "VfGH G18/2014 (Aufhebung der Wortfolge „mindestens sechzehn Jahre“, Praxisfall 26)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B1168/2012 (negative Religionsfreiheit, Zwang zu religiösen Handlungen), G287/09 (Kreuz im Kindergarten; Ergänzung durch Art 63 Abs 2 StV St Germain), B460/86, B161/58, B41/31 (ältere Rechtssätze: nur religiöse Fragen, Individualrecht), B3028/97, B1487/98, V2/2021 (Begräbnis); Rechtssätze gelesen, nicht alle Volltexte"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH B1168/2012, G287/09, B3028/97, B1487/98, V2/2021 (Praxisfall 27); G4/2020 und G76/2026 gehören zu Lauf B; EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 1. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH G287/09 (Pflicht zur Achtung, keine Pflicht zur besonderen Erziehung in staatlichen Einrichtungen), G3494/2023 ua (kein Anspruch auf Schulpflichterfüllung durch häuslichen Unterricht); 8 Rechtssätze gesichtet, zwei gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B905/2013, B1408/02 (Unterscheidung anerkannt und nicht anerkannt durch Art 15 vorgegeben), G58/10 ua (BekGG § 11 Abs 1 Z 1, Wartefrist 20 Jahre aufgehoben), B714/83, B1168/2012 (Zugehörigkeit als innere Angelegenheit); Rechtssätze gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art16",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B72/50 (Art 63 Abs 2 StV St Germain ändert Art 15 und 16: öffentliche Religionsübung auch für nicht anerkannte Bekenntnisse); Rechtssatz gelesen, Volltext nicht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RelKEG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "OGH RS0048112 (über Suchworte gefunden, nicht unter den 10 Treffern), RS0048000 (zu § 5), RS0133346, RS0133347 (zu § 3 Abs 2), RS0048788 (zu § 2 Abs 2); weitere Rechtssätze (RS0056534, RS0086427, RS0087623, RS0072430, RS0072435, RS0048457) nur in der Normenzeile gesehen, nicht gelesen; 10 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Religionsunterrichtsgesetz §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean"
+      ],
+      "notiz": "0 Treffer bei Justiz, VfGH und VwGH in den Schreibweisen „Religionsunterrichtsgesetz §1“, „ReligionsunterrichtsG §1“, „RUG §1“ und „Religionsunterricht Abmeldung“ (nur VfGH und VwGH); heißt nur „nicht gefunden“"
     }
   ],
   "abdeckung": [
