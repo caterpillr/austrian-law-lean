@@ -1,0 +1,400 @@
+import AustrianLawLean.BPraesWG.Wahlvorschlag
+
+/-!
+# Bundespräsidentenwahl: absolute Mehrheit, engere Wahl und Anfechtung (§§ 11, 17 bis 21 BPräsWG)
+
+Fassung: RIS, geltende Fassungen am 11. Dezember 2026 (Bundespräsidentenwahlgesetz 1971, Gesetzesnummer
+10000494). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+Art 60 Abs 2 B-VG (`NOR40235171`): „Gewählt ist, wer mehr als die Hälfte aller gültigen Stimmen für sich
+hat. Ergibt sich keine solche Mehrheit, so findet ein zweiter Wahlgang statt. Bei diesem können
+gültigerweise nur für einen der beiden Wahlwerber, die im ersten Wahlgang die meisten Stimmen erhalten
+haben, Stimmen abgegeben werden.“
+
+§ 11 Abs 4 BPräsWG (`NOR40250963`): „Stellt die Bundeswahlbehörde am einunddreißigsten Tag vor dem Wahltag
+fest, daß sich nur ein Wahlwerber um das Amt des Bundespräsidenten bewirbt, so hat der amtliche
+Stimmzettel die Fragen „Soll NN das Amt des Bundespräsidenten bekleiden?“ […] und darunter die Worte „ja“
+und „nein“ […] zu enthalten.“
+
+§ 17 BPräsWG (`NOR12017072`): „Die Bundeswahlbehörde hat jenen Wahlwerber als gewählt zu erklären, der mehr
+als die Hälfte aller gültigen Stimmen auf sich vereinigt hat. Bei Verwendung von Stimmzetteln nach § 11
+Abs. 4 ist der Wahlwerber als gewählt zu erklären, wenn die Summe der abgegebenen gültigen auf „ja“
+lautenden Stimmen, die Summe der abgegebenen gültigen auf „nein“ lautenden Stimmen übersteigt.“
+
+§ 1 Abs 1 BPräsWG (`NOR40137005`): „Die Verordnung hat den Wahltag zu enthalten, der von der
+Bundesregierung im Einvernehmen mit dem Hauptausschuß des Nationalrates auf einen Sonntag oder einen
+gesetzlichen Feiertag festzusetzen ist.“
+
+§ 18 BPräsWG (`NOR40129389`): „Hat kein Wahlwerber eine Mehrheit im Sinn des § 17 erster Satz für sich, so
+findet am vierten Sonntag nach dem ersten Wahlgang, für den Fall, dass der erste Wahlgang nicht an einem
+Sonntag durchgeführt wurde, am fünften Sonntag nach dem ersten Wahlgang, ein zweiter Wahlgang zwischen
+jenen beiden Wahlwerbern statt, die im ersten Wahlgang die meisten gültigen Stimmen erhalten haben (engere
+Wahl). Bei gleicher Stimmenanzahl entscheidet das vom Bundeswahlleiter zu ziehende Los, wer in die engere
+Wahl einzubeziehen ist.“
+
+§ 19 Abs 1 BPräsWG (`NOR40250968`): „Die Bundeswahlbehörde hat die Vornahme einer engeren Wahl spätestens
+am achten Tag nach dem Wahltag durch Kundmachung auf der Amtstafel des Bundesministeriums für Inneres sowie
+im Internet anzuordnen.“
+
+§ 10 Abs 4 BPräsWG (`NOR40250961`): „Die Stimmabgabe mittels Briefwahl kann unmittelbar nach Erhalt der
+Wahlkarte, im Fall eines zweiten Wahlgangs aber frühestens am neunten Tag nach dem Wahltag des ersten
+Wahlgangs, erfolgen.“
+
+§ 20 BPräsWG (`NOR40116322`): „(2) Im Übrigen gelten für den zweiten Wahlgang die Bestimmungen der §§ 2 bis
+6 und 10 bis 17 sinngemäß; doch sind auch Stimmen, die für einen nicht in die engere Wahl gezogenen
+Wahlwerber abgegeben wurden, ungültig. (3) Haben in der engeren Wahl beide Wahlwerber die gleiche
+Stimmenanzahl erlangt, so ist die engere Wahl unter sinngemäßer Anwendung der Bestimmungen der §§ 18, 19 und
+20 Abs. 1 und 2 so lange zu wiederholen, bis sich eine Mehrheit gemäß § 17 erster Satz ergibt.“
+
+§ 21 BPräsWG (`NOR40116323`): „(2) Innerhalb einer Woche vom Tag der Verlautbarung kann die
+Wahlentscheidung der Bundeswahlbehörde (Abs. 1) beim Verfassungsgerichtshof wegen jeder behaupteten
+Rechtswidrigkeit des Wahlverfahrens vom zustellungsbevollmächtigten Vertreter eines dem Gesetz
+entsprechenden Wahlvorschlages (§ 9) angefochten werden. Die Anfechtung hat den begründeten Antrag auf
+Nichtigerklärung des Wahlverfahrens oder eines bestimmten Teiles desselben zu enthalten. Der
+Verfassungsgerichtshof hat über die Anfechtung längstens innerhalb von vier Wochen nach ihrer Einbringung
+zu entscheiden.“
+
+## Rechtsprechung
+
+Abgefragt: `ris.py judikatur "BPräsWG 1971 §17"` (ebenso §§ 10, 18, 21) beim VfGH ohne Treffer, dann die
+Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2026). Zur Mehrheit (§ 17) und
+zur engeren Wahl (§§ 18, 20) fand sich kein Rechtssatz.
+
+* **VfGH WI12/2016, 27. 7. 2016** (`ECLI:AT:VFGH:2016:WI12.2016`): „Mit Kundmachung der Bundeswahlbehörde
+  vom 01.06.2016 wurde das Ergebnis der Bundespräsidentenwahl gemäß §21 Abs1 BundespräsidentenwahlG 1971 -
+  BPräsWG verlautbart. Damit begann die einwöchige Anfechtungsfrist gemäß §21 Abs2 BPräsWG zu laufen […]; das
+  Ende der Anfechtungsfrist fiel somit […] für den ersten Wahlgang auf den 08.06.2016. Die vorliegende
+  Wahlanfechtung ist am 02.07.2016 - also verspätet - zur Post gegeben worden.“ Das Gesetz sagt nur
+  „Innerhalb einer Woche vom Tag der Verlautbarung“; dass die Woche am gleichen Wochentag der Folgewoche
+  endet, legt erst die Entscheidung fest (Rechtsprechungssatz `vfgh_wi12_2016`).
+* **VfGH WI-15/92, 10. 6. 1992** (`ECLI:AT:VFGH:1992:WI15.1992`), zur damaligen Fassung, die nur den
+  Vertreter eines „behördlich veröffentlichten Wahlvorschlags“ nannte: „§21 Abs2 BundespräsidentenwahlG 1971
+  ist dahin zu verstehen, daß der tatsächlichen Veröffentlichung die rechtlich gebotene Publizierung
+  gleichgehalten werden muß.“ Ebenso **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`): „§21
+  Abs2 BundespräsidentenwahlG 1971 ist dahin zu verstehen, dass den dem Gesetz entsprechenden
+  Wahlvorschlägen jene gleichzuhalten sind, die bei rechtskonformer Durchführung des Wahlverfahrens dem
+  Gesetz entsprochen hätten.“ Und **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Keine
+  Legitimation der Zweit- und Drittanfechtungswerber, die die Wahl im eigenen Namen bzw als politische
+  Partei des Wahlwerbers anfechten, aber keine zustellungsbevollmächtigten Vertreter eines Wahlvorschlags
+  sind“ (Rechtsprechungssatz `anfechtung_legitimation`).
+* **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs
+  2016 „zur Gänze“; „Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK.“
+  Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis „von Einfluss sein konnte“, ist nicht modelliert.
+
+## Befunde
+
+* Höchstens ein Wahlwerber kann die absolute Mehrheit haben, bei jeder Zahl von Wahlwerbern und jeder
+  Stimmenverteilung (`hoechstens_einer_gewaehlt`).
+* Bei genau zwei Wahlwerbern gibt es einen zweiten Wahlgang nur bei Stimmengleichheit
+  (`zwei_wahlwerber_mehrheit`); in der engeren Wahl ist Gleichstand der einzige Fall, in dem nach § 20 Abs 3
+  wiederholt wird (`wiederholen_genau_bei_gleichstand`). Genau die Hälfte der Stimmen reicht nie.
+* Der zweite Satz des § 17 („ja“ übersteigt „nein“) ist dieselbe Regel wie der erste Satz („mehr als die
+  Hälfte“), wenn die gültigen Stimmen genau die Ja- und Nein-Stimmen sind (`abstimmung_wie_mehrheit`).
+* Der zweite Wahlgang liegt immer auf einem Sonntag, 28 bis 34 Tage nach dem ersten
+  (`zweiter_wahlgang_sonntag`, für jede Tageszahl); die Briefwahl dafür ist frühestens am neunten Tag
+  möglich, nach der Anordnung (spätestens am achten Tag), und es bleiben mindestens 19 Tage
+  (`briefwahl_nach_anordnung`).
+* Die Anfechtungsfrist endet am gleichen Wochentag der folgenden Woche; das ergibt für die Verlautbarung am
+  1. Juni 2016 den 8. Juni 2016, wie im Rechtssatz des VfGH (`vfgh_wi12_2016`).
+
+## Nicht modelliert
+
+* Was folgt, wenn bei nur einem Wahlwerber die Nein-Stimmen überwiegen oder gleich viele sind; das Modell
+  sagt nur „nicht gewählt“ (`Abstimmung.nichtGewaehlt`).
+* Die Stimmenzählung und die Ungültigkeit einzelner Stimmzettel (§§ 13, 14), die Briefwahl im Einzelnen
+  (§ 10 Abs 3, 5 bis 8), Einsprüche gegen die Ermittlungen der Landeswahlbehörden (§ 16), die Kundmachung
+  durch den Bundeskanzler (§ 22).
+* Der Losentscheid selbst (§ 18 Satz 2): Das Modell sagt nur, für wen das Los entscheidet.
+* Ob für die Rechtzeitigkeit der Anfechtung die Postaufgabe oder das Einlangen zählt: Eingabe ist der Tag,
+  der zählt (im Fall WI12/2016 war die Anfechtung nach beiden Lesarten verspätet). Ob eine Rechtswidrigkeit
+  auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und nicht modelliert.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.BPraesWG.Ergebnis
+
+open Grundlagen
+
+/-! ## Absolute Mehrheit (§ 17 Satz 1, Art 60 Abs 2 B-VG) -/
+
+/-- § 17 Satz 1: „mehr als die Hälfte aller gültigen Stimmen“, ganzzahlig: `2 · stimmen > gültige`. -/
+def mehrheit (stimmen gueltige : Nat) : Bool := gueltige < 2 * stimmen
+
+/-- Grenze der absoluten Mehrheit: Bei 100 gültigen Stimmen reichen 50 nicht, 51 reichen; bei 101 gültigen
+    Stimmen reichen 50 nicht, 51 reichen. -/
+theorem mehrheit_grenze :
+    mehrheit 50 100 = false ∧ mehrheit 51 100 = true ∧
+    mehrheit 50 101 = false ∧ mehrheit 51 101 = true := by
+  decide
+
+/-- Eine Zahl einer Liste ist höchstens die Summe der Liste. -/
+theorem get_le_sum : ∀ (l : List Nat) (i : Nat) (hi : i < l.length), l[i] ≤ l.sum
+  | [], _, hi => absurd hi (by simp)
+  | a :: l, 0, _ => by simp [List.sum_cons]
+  | a :: l, i + 1, hi => by
+    have := get_le_sum l i (by simpa using hi)
+    simp [List.sum_cons]
+    omega
+
+/-- Zwei verschiedene Einträge einer Liste zusammen sind höchstens die Summe der Liste. -/
+theorem zwei_le_sum : ∀ (l : List Nat) (i j : Nat) (hi : i < l.length) (hj : j < l.length),
+    i ≠ j → l[i] + l[j] ≤ l.sum
+  | [], _, _, hi, _, _ => absurd hi (by simp)
+  | a :: l, 0, 0, _, _, h => absurd rfl h
+  | a :: l, 0, j + 1, _, hj, _ => by
+    have := get_le_sum l j (by simpa using hj)
+    simp [List.sum_cons]
+    omega
+  | a :: l, i + 1, 0, hi, _, _ => by
+    have := get_le_sum l i (by simpa using hi)
+    simp [List.sum_cons]
+    omega
+  | a :: l, i + 1, j + 1, hi, hj, h => by
+    have := zwei_le_sum l i j (by simpa using hi) (by simpa using hj) (by omega)
+    simp [List.sum_cons]
+    omega
+
+/-- Für jede Liste von Wahlwerbersummen (die gültigen Stimmen sind ihre Summe, § 14 Abs 1 lit c und d) hat
+    höchstens ein Wahlwerber die absolute Mehrheit: Zwei verschiedene können sie nicht beide haben. -/
+theorem hoechstens_einer_gewaehlt (l : List Nat) (i j : Nat) (hi : i < l.length) (hj : j < l.length)
+    (hij : i ≠ j) (h1 : mehrheit l[i] l.sum = true) (h2 : mehrheit l[j] l.sum = true) : False := by
+  have := zwei_le_sum l i j hi hj hij
+  simp only [mehrheit, decide_eq_true_eq] at h1 h2
+  omega
+
+/-- § 17 Satz 1 und § 18 Satz 1: Der Gewählte im ersten Wahlgang, falls einer die Mehrheit hat (Stelle in der
+    Liste der Wahlwerbersummen); `none` heißt: kein Wahlwerber hat sie, es folgt die engere Wahl. -/
+def gewaehlt (l : List Nat) : Option Nat := l.findIdx? (fun s => mehrheit s l.sum)
+
+/-- Beispiele: 51 von 100 Stimmen genügen, 50 von 100 nicht (zweiter Wahlgang). -/
+theorem gewaehlt_beispiele :
+    gewaehlt [51, 30, 19] = some 0 ∧ gewaehlt [50, 30, 20] = none ∧ gewaehlt [20, 30, 50] = none ∧
+    gewaehlt [20, 59, 21] = some 1 := by
+  decide
+
+/-- Bei genau zwei Wahlwerbern mit verschieden vielen Stimmen hat immer einer die Mehrheit; bei Gleichstand
+    keiner (für alle Stimmenzahlen). -/
+theorem zwei_wahlwerber_mehrheit (a b : Nat) :
+    (a ≠ b → mehrheit a (a + b) = true ∨ mehrheit b (a + b) = true) ∧
+    (a = b → mehrheit a (a + b) = false ∧ mehrheit b (a + b) = false) := by
+  constructor
+  · intro h
+    simp only [mehrheit, decide_eq_true_eq]
+    omega
+  · intro h
+    subst h
+    simp only [mehrheit, decide_eq_false_iff_not]
+    omega
+
+/-! ## Wer kommt in die engere Wahl? (§ 18) -/
+
+/-- Platz eines Wahlwerbers nach dem ersten Wahlgang ohne absolute Mehrheit. -/
+inductive Platz where
+  /-- Der Wahlwerber ist sicher in der engeren Wahl. -/
+  | sicher
+  /-- Das Los entscheidet, ob er in die engere Wahl kommt (§ 18 Satz 2). -/
+  | los
+  /-- Er kommt nicht in die engere Wahl. -/
+  | ausgeschieden
+  deriving DecidableEq, Repr
+
+/-- § 18: In die engere Wahl kommen die beiden mit den meisten Stimmen; bei gleicher Stimmenanzahl
+    entscheidet das Los. Gezählt werden die anderen Wahlwerber mit mehr Stimmen (`mehr`) und die anderen mit
+    gleich vielen (`gleich`): sicher, wenn beide zusammen höchstens einer sind; ausgeschieden, wenn mindestens
+    zwei mehr haben; sonst entscheidet das Los. Lesart: Das Gesetz zählt nicht so, das Modell übersetzt die beiden Wahlwerber
+    mit den meisten Stimmen (Art 60 Abs 2 B-VG, § 18 Satz 1) in diese Zählung. -/
+def platz (l : List Nat) (i : Nat) (hi : i < l.length) : Platz :=
+  let s := l[i]
+  let mehr := l.countP (fun x => s < x)
+  let gleich := l.countP (fun x => x == s) - 1
+  if mehr + gleich ≤ 1 then .sicher
+  else if 2 ≤ mehr then .ausgeschieden
+  else .los
+
+/-- Jeder Ausgang kommt vor: Bei 40, 30, 30 Prozent ist der Erste sicher und zwischen den beiden anderen
+    entscheidet das Los; bei 40, 40, 20 sind die beiden Ersten sicher und der Dritte scheidet aus. -/
+theorem platz_beispiele :
+    platz [40, 30, 30] 0 (by decide) = .sicher ∧ platz [40, 30, 30] 1 (by decide) = .los ∧
+    platz [40, 30, 30] 2 (by decide) = .los ∧
+    platz [40, 40, 20] 0 (by decide) = .sicher ∧ platz [40, 40, 20] 1 (by decide) = .sicher ∧
+    platz [40, 40, 20] 2 (by decide) = .ausgeschieden := by
+  decide
+
+/-- Grenze um eine Stimme: Bei 40, 31, 29 kommt der Zweite sicher in die engere Wahl, der Dritte nicht;
+    bei 40, 30, 30 entscheidet das Los. -/
+theorem platz_grenze :
+    platz [40, 31, 29] 1 (by decide) = .sicher ∧ platz [40, 31, 29] 2 (by decide) = .ausgeschieden := by
+  decide
+
+/-! ## Engere Wahl (§ 20) -/
+
+/-- Ausgang der engeren Wahl zwischen dem ersten und dem zweiten Wahlwerber. -/
+inductive Engere where
+  /-- Der erste Wahlwerber ist gewählt. -/
+  | ersterGewaehlt
+  /-- Der zweite Wahlwerber ist gewählt. -/
+  | zweiterGewaehlt
+  /-- § 20 Abs 3: gleiche Stimmenanzahl, die engere Wahl ist zu wiederholen. -/
+  | wiederholen
+  deriving DecidableEq, Repr
+
+/-- § 20 Abs 2 und 3 mit § 17 Satz 1: Gültig sind nur Stimmen für die beiden, gewählt ist, wer mehr als die
+    Hälfte hat; sonst wird wiederholt. -/
+def engereWahl (a b : Nat) : Engere :=
+  if mehrheit a (a + b) then .ersterGewaehlt
+  else if mehrheit b (a + b) then .zweiterGewaehlt
+  else .wiederholen
+
+/-- § 20 Abs 3 sagt „gleiche Stimmenanzahl“, § 17 verlangt „mehr als die Hälfte“: Beides fällt in der engeren
+    Wahl zusammen. Wiederholt wird genau dann, wenn beide gleich viele Stimmen haben (für alle Zahlen). -/
+theorem wiederholen_genau_bei_gleichstand (a b : Nat) : engereWahl a b = .wiederholen ↔ a = b := by
+  unfold engereWahl mehrheit
+  by_cases h1 : a + b < 2 * a
+  · simp [h1]; omega
+  · by_cases h2 : a + b < 2 * b
+    · simp [h1, h2]; omega
+    · simp [h1, h2]; omega
+
+/-- Grenze in der engeren Wahl um eine Stimme: 1 000 000 zu 1 000 000 wird wiederholt, 1 000 001 zu
+    1 000 000 ist entschieden, ebenso umgekehrt. -/
+theorem engere_grenze :
+    engereWahl 1000000 1000000 = .wiederholen ∧ engereWahl 1000001 1000000 = .ersterGewaehlt ∧
+    engereWahl 1000000 1000001 = .zweiterGewaehlt := by
+  decide
+
+/-! ## Abstimmung bei nur einem Wahlwerber (§ 11 Abs 4, § 17 Satz 2) -/
+
+/-- Ausgang der Abstimmung über einen einzigen Wahlwerber. -/
+inductive Abstimmung where
+  /-- Der Wahlwerber ist gewählt (§ 17 Satz 2). -/
+  | gewaehlt
+  /-- Der Wahlwerber ist nicht gewählt; was dann folgt, bildet das Modell nicht ab. -/
+  | nichtGewaehlt
+  deriving DecidableEq, Repr
+
+/-- § 17 Satz 2: gewählt, wenn die gültigen Ja-Stimmen die gültigen Nein-Stimmen übersteigen. -/
+def abstimmung (ja nein : Nat) : Abstimmung :=
+  if nein < ja then .gewaehlt else .nichtGewaehlt
+
+/-- Grenze: Gleichstand reicht nicht, eine Ja-Stimme mehr reicht. -/
+theorem abstimmung_grenze :
+    abstimmung 500 500 = .nichtGewaehlt ∧ abstimmung 501 500 = .gewaehlt := by
+  decide
+
+/-- Äquivalenz: § 17 Satz 2 („ja“ übersteigt „nein“) ist dieselbe Regel wie § 17 Satz 1 und Art 60 Abs 2
+    B-VG („mehr als die Hälfte aller gültigen Stimmen“), wenn die gültigen Stimmen die Ja- und Nein-Stimmen
+    sind (§ 14 Abs 2). -/
+theorem abstimmung_wie_mehrheit (ja nein : Nat) :
+    abstimmung ja nein = .gewaehlt ↔ mehrheit ja (ja + nein) = true := by
+  unfold abstimmung mehrheit
+  by_cases h : nein < ja
+  · simp [h]; omega
+  · simp [h]; omega
+
+/-! ## Termine des zweiten Wahlgangs (§ 18, § 19 Abs 1, § 10 Abs 4) -/
+
+/-- § 18 Satz 1: Tag des zweiten Wahlgangs als Tageszahl (`AVG.Fristen.tagNr`, Wochentag `(t + 5) % 7`,
+    6 ist Sonntag). Erster Wahlgang an einem Sonntag: der vierte Sonntag danach (28 Tage). Sonst der fünfte
+    Sonntag danach: bis zum nächsten Sonntag `6 - w` Tage, dann vier Wochen. -/
+def zweiterWahlgang (erster : Nat) : Nat :=
+  let w := AVG.Fristen.wtNr erster
+  if w = 6 then erster + 28 else erster + (6 - w) + 28
+
+/-- Für jeden Tag des ersten Wahlgangs liegt der zweite auf einem Sonntag, 28 bis 34 Tage später. -/
+theorem zweiter_wahlgang_sonntag (t : Nat) :
+    AVG.Fristen.wtNr (zweiterWahlgang t) = 6 ∧
+    t + 28 ≤ zweiterWahlgang t ∧ zweiterWahlgang t ≤ t + 34 := by
+  unfold zweiterWahlgang AVG.Fristen.wtNr
+  dsimp only
+  split
+  · rename_i h
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+  · rename_i h
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- Beispiele: Erster Wahlgang am Sonntag, 25. April 2027: zweiter am Sonntag, 23. Mai 2027 (vierter
+    Sonntag). Erster Wahlgang am Montag, 26. Oktober 2026 (Nationalfeiertag, ein gesetzlicher Feiertag, § 1
+    Abs 1): zweiter am Sonntag, 29. November 2026 (fünfter Sonntag, 34 Tage). -/
+theorem zweiter_wahlgang_beispiele :
+    zweiterWahlgang (AVG.Fristen.tagNr 2027 4 25) = AVG.Fristen.tagNr 2027 5 23 ∧
+    zweiterWahlgang (AVG.Fristen.tagNr 2026 10 26) = AVG.Fristen.tagNr 2026 11 29 := by
+  decide
+
+/-- § 19 Abs 1 und § 10 Abs 4: Die engere Wahl ist spätestens am achten Tag anzuordnen, die Briefwahl dafür
+    ist frühestens am neunten Tag möglich; bis zum zweiten Wahlgang bleiben dann mindestens 19 Tage (für
+    jeden Tag des ersten Wahlgangs). -/
+theorem briefwahl_nach_anordnung (t : Nat) :
+    t + 8 < t + 9 ∧ t + 9 + 19 ≤ zweiterWahlgang t := by
+  have h := (zweiter_wahlgang_sonntag t).2.1
+  exact ⟨by omega, by omega⟩
+
+/-! ## Anfechtung (§ 21 Abs 2) -/
+
+/-- § 21 Abs 2: Ende der Anfechtungsfrist „innerhalb einer Woche vom Tag der Verlautbarung“: der gleiche
+    Wochentag der folgenden Woche (Tageszahl), nach VfGH WI12/2016. § 123 Abs 1 NRWO (§ 24 Abs 1 BPräsWG):
+    keine Verschiebung durch Wochenende oder Feiertag. -/
+def anfechtungsfristEnde (verlautbarung : Nat) : Nat := verlautbarung + 7
+
+/-- Rechtzeitig ist eine Anfechtung, deren maßgeblicher Tag (Einlangen oder Postaufgabe, siehe „Nicht
+    modelliert“) spätestens am letzten Tag der Frist liegt. -/
+def anfechtungRechtzeitig (verlautbarung massgeblich : Nat) : Bool :=
+  massgeblich ≤ anfechtungsfristEnde verlautbarung
+
+/-- **Rechtsprechungssatz** (VfGH WI12/2016, `ECLI:AT:VFGH:2016:WI12.2016`): Verlautbarung am 1. Juni 2016,
+    Ende der Frist am 8. Juni 2016; eine am 2. Juli 2016 zur Post gegebene Anfechtung ist verspätet. Dazu die
+    Grenze: am 8. Juni rechtzeitig, am 9. Juni nicht. -/
+theorem vfgh_wi12_2016 :
+    anfechtungsfristEnde (AVG.Fristen.tagNr 2016 6 1) = AVG.Fristen.tagNr 2016 6 8 ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 7 2) = false ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 6 8) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 6 9) = false := by
+  decide
+
+/-- Wer die Wahl anfechten will (§ 21 Abs 2). -/
+inductive Anfechtender where
+  /-- Zustellungsbevollmächtigter Vertreter eines veröffentlichten Wahlvorschlags. -/
+  | vertreterVeroeffentlicht
+  /-- Vertreter eines Vorschlags, der dem Gesetz entsprach, aber nicht veröffentlicht wurde. -/
+  | vertreterZuUnrechtNichtVeroeffentlicht
+  /-- Vertreter eines Vorschlags, der zu Recht nicht veröffentlicht wurde (etwa ohne Kostenbeitrag). -/
+  | vertreterZuRechtNichtVeroeffentlicht
+  /-- Der Wahlwerber im eigenen Namen. -/
+  | wahlwerberSelbst
+  /-- Die politische Partei des Wahlwerbers. -/
+  | partei
+  /-- Jemand anderer, etwa ein Wähler. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH (WI-15/92, WI-6/04, WI5/2016): Anfechten kann nur der
+    Vertreter eines Vorschlags, der veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen
+    hätte. -/
+def legitimiert : Anfechtender → Bool
+  | .vertreterVeroeffentlicht => true
+  | .vertreterZuUnrechtNichtVeroeffentlicht => true
+  | _ => false
+
+/-- Die Rolle des Vertreters eines Vorschlags `v` (`Wahlvorschlag.entsprichtNachPruefung`; `behoben`:
+    Verbesserung binnen drei Tagen; `veroeffentlicht`: was die Bundeswahlbehörde getan hat). -/
+def rolleDesVertreters (v : Wahlvorschlag.Vorschlag) (behoben veroeffentlicht : Bool) : Anfechtender :=
+  if veroeffentlicht then .vertreterVeroeffentlicht
+  else if Wahlvorschlag.entsprichtNachPruefung v behoben then .vertreterZuUnrechtNichtVeroeffentlicht
+  else .vertreterZuRechtNichtVeroeffentlicht
+
+/-- **Rechtsprechungssatz** (VfGH WI-6/04, `ECLI:AT:VFGH:2004:WI6.2004`; WI5/2016,
+    `ECLI:AT:VFGH:2016:WI5.2016`): Der Wahlwerber selbst und seine Partei können nicht anfechten; der Vertreter
+    eines Vorschlags, der dem Gesetz entsprochen hätte, auch ohne Veröffentlichung schon. Anwendung von
+    WI-15/92 und WI-9/98: Ohne Kostenbeitrag und ohne Veröffentlichung fehlt die Legitimation, für jeden
+    Vorschlag. -/
+theorem anfechtung_legitimation :
+    legitimiert .wahlwerberSelbst = false ∧ legitimiert .partei = false ∧
+    legitimiert (rolleDesVertreters Wahlvorschlag.musterVorschlag false false) = true ∧
+    (∀ (v : Wahlvorschlag.Vorschlag) (behoben : Bool), v.kostenbeitragErlegt = false →
+      legitimiert (rolleDesVertreters v behoben false) = false) := by
+  refine ⟨rfl, rfl, by decide, ?_⟩
+  intro v behoben h
+  have := (Wahlvorschlag.kostenbeitrag_nicht_verbesserungsfaehig v behoben h).2
+  simp [rolleDesVertreters, this, legitimiert]
+
+end AustrianLawLean.BPraesWG.Ergebnis

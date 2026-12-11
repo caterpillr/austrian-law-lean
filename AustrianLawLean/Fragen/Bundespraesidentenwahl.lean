@@ -1,0 +1,77 @@
+import AustrianLawLean.BPraesWG.Ergebnis
+
+/-!
+# Fragen: Bundespräsidentenwahl
+
+Beispielfragen an die Module zum Bundespräsidentenwahlgesetz 1971 (`BPraesWG/Wahlvorschlag.lean`,
+`BPraesWG/Ergebnis.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft.
+Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Bundespraesidentenwahl
+
+/-! ## Kandidieren -/
+
+open BPraesWG.Wahlvorschlag in
+/-- **Frage:** Ich bin Österreicherin, am 15. Mai 1993 geboren und nicht vorbestraft. Kann ich bei einer
+    Bundespräsidentenwahl am 14. Mai 2028 gewählt werden?
+    **Antwort:** Nein, gewählt werden kann nur, wer am Tag der Wahl das 35. Lebensjahr vollendet hat (§ 6
+    Abs 1 BPräsWG, Art 60 Abs 3 B-VG); das ist bei Ihnen erst am 15. Mai 2028 der Fall. Wer am 14. Mai 1993
+    geboren ist, kann gewählt werden. -/
+theorem frage_35_jahre :
+    waehlbar (beispielWahlwerber ⟨1993, 5, 15⟩ 0) ⟨2028, 5, 14⟩ = false ∧
+    waehlbar (beispielWahlwerber ⟨1993, 5, 14⟩ 0) ⟨2028, 5, 14⟩ = true := by
+  decide
+
+open BPraesWG.Wahlvorschlag in
+/-- **Frage:** Unser Wahlvorschlag hat 5 999 gültige Unterstützungserklärungen statt 6 000, sonst ist alles in
+    Ordnung. Ist er damit gescheitert?
+    **Antwort:** Nein, nicht sofort: Die Bundeswahlbehörde muss uns auffordern, den Mangel binnen drei Tagen zu
+    beheben; erst wenn das fruchtlos bleibt, gilt der Vorschlag als nicht eingebracht (§ 8 Abs 3 BPräsWG). -/
+theorem frage_5999_unterschriften :
+    pruefen { musterVorschlag with unterstuetzungen := 5999 } =
+      .verbesserungsauftrag .zuWenigUnterstuetzungen ∧
+    entsprichtNachPruefung { musterVorschlag with unterstuetzungen := 5999 } true = true := by
+  decide
+
+open BPraesWG.Wahlvorschlag in
+/-- **Frage:** Wir haben alle 6 000 Unterschriften, aber den Kostenbeitrag von 3 600 Euro bei der Vorlage
+    nicht erlegt. Können wir ihn noch nachzahlen?
+    **Antwort:** Nein, ohne Kostenbeitrag gilt der Wahlvorschlag als nicht eingebracht (§ 7 Abs 9 BPräsWG),
+    und nach dem VfGH ist dieser Mangel nicht verbesserungsfähig (WI5/2016). -/
+theorem frage_kostenbeitrag_nachzahlen :
+    entsprichtNachPruefung { musterVorschlag with kostenbeitragErlegt := false } true = false := by
+  decide
+
+/-! ## Wahlgänge -/
+
+open BPraesWG.Ergebnis in
+/-- **Frage:** Bei drei Wahlwerbern bekommt die Erste genau die Hälfte der gültigen Stimmen (50 von 100,
+    die anderen 30 und 20). Ist sie gewählt?
+    **Antwort:** Nein, gewählt ist nur, wer mehr als die Hälfte aller gültigen Stimmen hat (§ 17 BPräsWG,
+    Art 60 Abs 2 B-VG); mit 50 von 100 gibt es einen zweiten Wahlgang, mit 51 von 100 wäre sie gewählt. -/
+theorem frage_genau_die_haelfte :
+    gewaehlt [50, 30, 20] = none ∧ gewaehlt [51, 30, 19] = some 0 := by
+  decide
+
+open BPraesWG.Ergebnis in
+/-- **Frage:** Der erste Wahlgang war an einem Sonntag. Wann ist der zweite, und kann ich für ihn schon
+    am Tag nach dem ersten Wahlgang per Brief wählen?
+    **Antwort:** Nein, die Briefwahl für den zweiten Wahlgang ist frühestens am neunten Tag nach dem ersten
+    Wahltag möglich (§ 10 Abs 4 BPräsWG); der zweite Wahlgang ist am vierten Sonntag danach (§ 18), also 28
+    Tage später, im Beispiel vom 25. April 2027 am 23. Mai 2027. -/
+theorem frage_termin_zweiter_wahlgang :
+    zweiterWahlgang (AVG.Fristen.tagNr 2027 4 25) = AVG.Fristen.tagNr 2027 5 23 ∧
+    AVG.Fristen.tagNr 2027 4 25 + 9 = AVG.Fristen.tagNr 2027 5 4 := by
+  decide
+
+open BPraesWG.Ergebnis in
+/-- **Frage:** Im zweiten Wahlgang haben beide Wahlwerber genau gleich viele Stimmen. Entscheidet dann das Los?
+    **Antwort:** Nein, das Los entscheidet nur, wer nach dem ersten Wahlgang in die engere Wahl kommt (§ 18);
+    bei Gleichstand in der engeren Wahl wird sie wiederholt, bis einer mehr als die Hälfte hat (§ 20 Abs 3
+    BPräsWG). -/
+theorem frage_gleichstand_stichwahl :
+    engereWahl 2000000 2000000 = .wiederholen ∧ engereWahl 2000001 2000000 = .ersterGewaehlt := by
+  decide
+
+end AustrianLawLean.Fragen.Bundespraesidentenwahl
