@@ -51544,7 +51544,8 @@
       "norm": "BSVG §30",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/BSVG/Beitrag.lean"
+        "AustrianLawLean/BSVG/Beitrag.lean",
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ]
     },
     {
