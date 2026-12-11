@@ -41,12 +41,13 @@ Richtlinie 2008/122/EG des Europäischen Parlaments und des Rates vom 14. Januar
 Abfragen im RIS am 11. 12. 2026 (`ris.py judikatur`, Justiz): Normen „TNG 2011 §8“, „TNG 2011 §10“, „TNG 2011 §11“,
 „TNG §8“, im Review nachgefragt „TNG 2011 §9“ und „TNG 2011 §12“; Suchworte „Teilzeitnutzungsgesetz 2011“, „TNG 2011“, „Nutzungsvergünstigungsvertrag“, „Teilzeitnutzung
 Rücktrittsfrist“: **kein Treffer**; beim VwGH Norm „TNG 2011 §18“ und Suchwort „Teilzeitnutzungsvertrag“: kein Treffer.
-Auf der Webseite des RIS (Justiz, 11. 12. 2026) kennt das Feld Norm „TNG 2011“ nicht (kein Treffer); die Abfrage mit
+Auf der Webseite des RIS (Justiz, 11. 12. 2026) ergibt die Norm „TNG 2011“ keinen Treffer (die Rechtssätze führen die
+Norm als „TNG §2“ oder „TNG allg“); die Abfrage mit
 Norm „TNG“ (alle Paragraphen beider Gesetze) ergibt zwei Rechtssätze, beide zum TNG 1997: RS0115410 (unten) und
 RS0111258 (OGH 8 Ob 286/98m, 26. 11. 1998, SZ 71/202, JJR_19981126_OGH0002_0080OB00286_98M0000_001; Normen § 102 KO,
 § 2 TNG: „Die Leistungen zum Erwerb eines mit der Vereinsmitgliedschaft verbundenen Teilzeitnutzungsrechts […] begründen
 im Konkurs des Vereins keine Konkursforderung.“; Insolvenz, nicht modelliert). Zu einem Vertrag nach dem TNG 2011 fand
-sich also keine höchstgerichtliche Entscheidung (nicht gefunden). Nebenbei sagt der OGH in 3 Ob 132/15f (siehe unten
+sich also keine höchstgerichtliche Entscheidung (nicht gefunden). Obiter sagt der OGH in 3 Ob 132/15f (siehe unten
 und Kopf von `TNG/Zahlung.lean`), das TNG 2011 enthalte wie das TNG 1997 keine Vorschriften über eine höchstzulässige
 Bindungsfrist (abgesehen von den Nutzungsvergünstigungsverträgen). Die Suchworte „Time-Sharing“ (19 Treffer),
 „Teilzeitnutzungsrecht“ und „Teilzeitnutzungsgesetz“ führen zu Rechtssätzen des OGH zum Time-Sharing aus der Zeit des
@@ -68,23 +69,25 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
   Teilzeitnutzungsrecht zu marktgerechten Bedingungen zu veräußern.“ Rechtsprechungssatz: `veraeusserbar_kein_wichtiger_grund`.
   Der Volltext der ersten Entscheidung (OGH 1 Ob 176/98h, 25. 8. 1998, SZ 71/141,
   JJT_19980825_OGH0002_0010OB00176_98H0000_000; Vereinsmodell, Grund aus der Sphäre der Nutzungsberechtigten: ein
-  Herzinfarkt) sagt, was gilt, wenn der Grund für sich vorläge: „Wären derartige Prämissen einer vorzeitigen Auflösung
+  Herzinfarkt; Aufhebung und Zurückverweisung) führt hypothetisch aus, was gilt, wenn der Grund für sich vorläge: „Wären derartige Prämissen einer vorzeitigen Auflösung
   des Dauerschuldverhältnisses verwirklicht, hätten die Kläger - wie bereits erwähnt - aber auch noch darzutun, daß es
   ihnen an einer zumutbaren Möglichkeit fehlte, ihre Teilzeitnutzungsrechte zu derzeit marktgerechten Bedingungen zu
   veräußern.“ Zugleich: „Einer Auflösung aus wichtigem Grund kann im konkreten Fall überdies der Umstand entgegenstehen,
-  daß die Teilzeitnutzungsrechte übertragbar sind.“ Für eine Vertragsverletzung des Unternehmers sagt die Entscheidung
-  das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: „Die vertrags- und statutenwidrigen Löschung des
+  daß die Teilzeitnutzungsrechte übertragbar sind.“ Für Gründe außerhalb der Sphäre der Nutzungsberechtigten sagt die
+  Entscheidung das nicht; der Beisatz T1 (OGH 2 Ob 122/05p, 1. 12. 2005) lautet: „Die vertrags- und statutenwidrigen Löschung des
   Fruchtgenussrechts führt zum Verlust der grundbücherlichen Absicherung der Ferienwohnrechte, was zur Auflösung des
-  Vertragsverhältnisses aus wichtigem Grund berechtigt.“ Das Modell beschränkt `Aufloesungslage` daher auf Gründe aus der
-  Sphäre des Nutzungsberechtigten. Die Kette des Rechtssatzes endet mit 3 Ob 132/15f (20. 1. 2016); eine spätere
+  Vertragsverhältnisses aus wichtigem Grund berechtigt.“ (Volltext von 2 Ob 122/05p nicht gelesen.) Das Modell wendet
+  den Vorbehalt der Veräußerung daher nur auf Gründe aus der Sphäre des Nutzungsberechtigten an (*Lesart*: der
+  Rechtssatz selbst nennt keine Einschränkung) und gibt sonst bei zumutbarer Veräußerung `offen` aus
+  (`fremde_sphaere_nie_nein`). Die Kette des Rechtssatzes endet mit 3 Ob 132/15f (20. 1. 2016); eine spätere
   Entscheidung ist dort nicht verzeichnet (RIS-Webseite, 11. 12. 2026).
 * **RS0110644** (OGH 1 Ob 176/98h, 8 Ob 147/08p, 3 Ob 132/15f; ECLI:AT:OGH0002:1998:RS0110644; Normen ABGB § 879, KSchG
   § 6 Abs 1 Z 1): „Wenn ein Teilzeitnutzungsrecht an einer Immobilie ("Time-Sharing") untrennbar an die Mitgliedschaft
   des Nutzungsberechtigten in einem ideellen Verein gebunden ist, ist eine übermäßig lange Bindung an die
   Vereinsmitgliedschaft sittenwidrig und widerspricht im Verhältnis zu Verbrauchern im besonderen § 6 Abs 1 Z 1 KSchG.
   Die zulässige Bindungsfrist wird - je nach den konkreten Bestimmungen des jeweiligen Vertrags - zehn bis fünfzehn
-  Jahre betragen.“ Beisatz T1 (OGH 8 Ob 147/08p, 23. 4. 2009, ECLI:AT:OGH0002:2009:0080OB00147.08P.0423.000, ein
-  Hotelmodell ohne Verein; ebenso 3 Ob 132/15f): „Nicht die lange Vertragsdauer an sich, sondern die überlange Bindung
+  Jahre betragen.“ 3 Ob 132/15f nennt diese Angabe aus 1 Ob 176/98h „letztlich obiter“. Beisatz T1 (OGH 8 Ob 147/08p,
+  23. 4. 2009, ECLI:AT:OGH0002:2009:0080OB00147.08P.0423.000, ein Hotelmodell ohne Verein; ebenso 3 Ob 132/15f): „Nicht die lange Vertragsdauer an sich, sondern die überlange Bindung
   des Verbrauchers an den Vertrag ohne die Möglichkeit, diesen aus anderen als wichtigen Gründen vor Ablauf der
   vereinbarten Vertragszeit auflösen oder die Teilnutzungsrechte effektiv veräußern zu können, ist teilnichtig.“
   OGH 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; Urlaubspunkte in Hotels, kein Verein)
@@ -109,12 +112,13 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
   Anwendungsbereich gilt: Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
 * **Übertragbar und zumutbar verkäuflich: kein wichtiger Grund (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645
   gibt es bei einem übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu
-  marktgerechten Bedingungen möglich ist, und zwar nach 1 Ob 176/98h auch dann, wenn ein Grund aus der Sphäre des
-  Nutzungsberechtigten (dort Krankheit) für sich vorläge. Das Modell gilt nur für solche Gründe; für eine
-  Vertragsverletzung des Unternehmers sagt die Rechtsprechung das nicht (Beisatz T1, oben). Ist die Verkaufsmöglichkeit
+  marktgerechten Bedingungen möglich ist, auch wenn ein Grund aus der Sphäre des Nutzungsberechtigten (in 1 Ob 176/98h
+  hypothetisch: Krankheit) für sich vorläge. Für andere Gründe (Beisatz T1, oben) gibt das Modell dann `offen` aus, nie
+  „nein“ (`fremde_sphaere_nie_nein`; die Beschränkung ist eine *Lesart*). Ist die Verkaufsmöglichkeit
   nicht entschieden, kann das Modell nur „nein“ oder „offen“ sagen, nie „ja“ (`wichtiger_grund_hoechstens_offen`).
 * **Lange Bindung: zehn Jahre halten, mehr als fünfzehn ohne Ausstieg nicht (`bindung_grenzen`):** Nach dem Wortlaut
-  von RS0110644 liegt die zulässige Bindungsfrist je nach Vertrag zwischen zehn und fünfzehn Jahren. Das Modell liest
+  von RS0110644 liegt die zulässige Bindungsfrist je nach Vertrag zwischen zehn und fünfzehn Jahren (nach 3 Ob 132/15f
+  in 1 Ob 176/98h „letztlich obiter“; dort 15 Jahre „jedenfalls zulässig“). Das Modell liest
   daraus (Anwendung): bis 120 Monate nicht übermäßig, über 180 Monate übermäßig, wenn feststeht, dass der Verbraucher
   weder anders als aus wichtigem Grund auflösen noch effektiv veräußern kann; sonst offen.
 * **Die Dauer allein entscheidet nie (`dauer_allein_nie_uebermaessig`):** Nach Beisatz T1 (8 Ob 147/08p) ist nicht die
@@ -129,10 +133,12 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 * Die Begriffe „Unternehmer“ und „Verbraucher“ (§ 1 KSchG; siehe `KSchG/Geltungsbereich.lean`), „wiederkehrend“ und
   „begrenzter Zeitraum“: Parameter.
 * Das TNG 1997 selbst (nur als Ergebnis von `fassung`).
-* Andere Auflösungsgründe als den wichtigen Grund aus der Sphäre des Nutzungsberechtigten nach RS0110645, insbesondere
-  die Auflösung wegen einer Vertragsverletzung des Unternehmers (RS0110645 T1), Irrtumsanfechtung (RS0110868), § 15
-  KSchG; die Folgen einer zu langen Bindung (Reduktion auf die höchstzulässige Dauer, 3 Ob 132/15f; Fälligkeit des
-  Rückforderungsanspruchs erst mit dem Kündigungstermin, 8 Ob 147/08p).
+* Ob ein Umstand einen wichtigen Grund ergibt (Vorhersehbarkeit bei Abschluss, Sphäre; 1 Ob 176/98h, RS0110645 T2):
+  nur als Wertung `wichtigerGrundSonst`. Gründe aus der Sphäre des Unternehmers (RS0110645 T1) nur bis `offen`.
+  Irrtumsanfechtung (RS0110868), § 15 KSchG. Die Folgen einer zu langen Bindung: geltungserhaltende Reduktion auf die
+  höchstzulässige Dauer (RS0110645 T3, 3 Ob 132/15f: „mangels Anwendbarkeit der Klausel‑RL“, zu einem Vertrag nach dem
+  TNG 1997; für Verträge nach dem TNG 2011 nicht entschieden) und Fälligkeit des Rückforderungsanspruchs erst mit dem
+  Kündigungstermin (8 Ob 147/08p).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -277,62 +283,92 @@ theorem ohne_verbraucher_nicht_erfasst :
 
 /-! ## Rechtsprechung: Auflösung aus wichtigem Grund (RS0110645) -/
 
-/-- Lage für die Auflösung eines Teilzeitnutzungsverhältnisses an einer Immobilie aus wichtigem Grund (RS0110645), für
-    einen Grund aus der Sphäre des Nutzungsberechtigten (wie in 1 Ob 176/98h: Krankheit). Die Auflösung wegen einer
-    Vertragsverletzung des Unternehmers (RS0110645 T1) ist nicht modelliert. -/
+/-- Lage für die Auflösung eines Teilzeitnutzungsverhältnisses an einer Immobilie aus wichtigem Grund (RS0110645). Den
+    Vorbehalt der zumutbaren Veräußerung wendet das Modell nur auf einen Grund aus der Sphäre des Nutzungsberechtigten an
+    (wie in 1 Ob 176/98h: Krankheit; *Lesart*, siehe Kopf). Für andere Gründe, etwa die vertrags- und statutenwidrige
+    Löschung des Fruchtgenussrechts (RS0110645 T1), gibt es bei zumutbarer Veräußerung `offen` aus. -/
 structure Aufloesungslage where
   /-- Ist das Teilzeitnutzungsrecht übertragbar (Feststellung aus dem Vertrag)? -/
   uebertragbar : Bool
   /-- Wertung: Steht dem Nutzungsberechtigten eine zumutbare Möglichkeit zur Verfügung, das Recht zu marktgerechten
       Bedingungen zu veräußern? -/
   zumutbareVeraeusserung : Wertung := .offen
-  /-- Wertung der übrigen Umstände: Liegt (abgesehen von der Veräußerungsmöglichkeit) ein wichtiger Grund aus der Sphäre
-      des Nutzungsberechtigten vor? -/
+  /-- Wertung: Liegt der geltend gemachte Grund in der Sphäre des Nutzungsberechtigten (etwa seine Gesundheit), nicht in
+      der des Unternehmers? -/
+  grundAusEigenerSphaere : Wertung := .offen
+  /-- Wertung der übrigen Umstände: Liegt (abgesehen von der Veräußerungsmöglichkeit) ein wichtiger Grund vor? Dazu
+      gehört nach 1 Ob 176/98h, dass mit dem Umstand nicht schon bei Abschluss gerechnet werden musste und er nicht in
+      Kauf genommen wurde; je vorhersehbarer und je mehr in der eigenen Sphäre, desto höher die Anforderungen. Diese
+      Abwägung trifft der Anwender, nicht das Modell. -/
   wichtigerGrundSonst : Wertung := .offen
   deriving DecidableEq, Repr
 
+/-- Was die Veräußerungsmöglichkeit zum wichtigen Grund beiträgt: Beim Grund aus der eigenen Sphäre steht ihm eine
+    zumutbare Veräußerung entgegen (RS0110645), also `nicht zumutbareVeraeusserung`. Steht diese Sphäre nicht fest, ist
+    eine zumutbare Veräußerung kein sicheres Hindernis (`offen`); ohne sie (`nein`) hindert nichts (`ja`). -/
+def ohneVeraeusserungshindernis (a : Aufloesungslage) : Wertung :=
+  if a.grundAusEigenerSphaere = .ja then Wertung.nicht a.zumutbareVeraeusserung
+  else if a.zumutbareVeraeusserung = .ja then .offen
+  else Wertung.nicht a.zumutbareVeraeusserung
+
 /-- RS0110645: Ein wichtiger Auflösungsgrund liegt bei einem übertragbaren Recht nicht vor, solange eine zumutbare
-    Veräußerung zu marktgerechten Bedingungen möglich ist. Sonst entscheidet die Wertung der übrigen Umstände. Als
-    Verknüpfung: übertragbar → `und wichtigerGrundSonst (nicht zumutbareVeraeusserung)`. -/
+    Veräußerung zu marktgerechten Bedingungen möglich ist (für Gründe aus der eigenen Sphäre, siehe
+    `ohneVeraeusserungshindernis`). Sonst entscheidet die Wertung der übrigen Umstände. Als Verknüpfung: übertragbar →
+    `und wichtigerGrundSonst (ohneVeraeusserungshindernis a)`. -/
 def wichtigerGrund (a : Aufloesungslage) : Wertung :=
-  if a.uebertragbar then Wertung.und a.wichtigerGrundSonst (Wertung.nicht a.zumutbareVeraeusserung)
+  if a.uebertragbar then Wertung.und a.wichtigerGrundSonst (ohneVeraeusserungshindernis a)
   else a.wichtigerGrundSonst
 
-/-- **Rechtsprechungssatz (RS0110645, 1 Ob 176/98h):** Ist das Recht übertragbar und ein zumutbarer Verkauf zu
-    marktgerechten Bedingungen möglich, gibt es keinen wichtigen Auflösungsgrund, auch wenn die übrigen Umstände aus der
-    Sphäre des Nutzungsberechtigten für sich einen ergäben (`sonst = .ja`): Die Nutzungsberechtigten hätten dann „aber
-    auch noch darzutun, daß es ihnen an einer zumutbaren Möglichkeit fehlte“, zu veräußern (1 Ob 176/98h, Volltext). Für
-    Vertragsverletzungen des Unternehmers gilt das Modell nicht (siehe `Aufloesungslage`). -/
+/-- **Rechtsprechungssatz (RS0110645):** Ist das Recht übertragbar, ein zumutbarer Verkauf zu marktgerechten Bedingungen
+    möglich und der Grund aus der Sphäre des Nutzungsberechtigten, gibt es keinen wichtigen Auflösungsgrund, auch wenn die
+    übrigen Umstände für sich einen ergäben (`sonst = .ja`). Das trägt der Rechtssatz („liegt ein wichtiger
+    Auflösungsgrund solange nicht vor“); 1 Ob 176/98h führt es für eine Krankheit hypothetisch aus (Aufhebung und
+    Zurückverweisung): Die Nutzungsberechtigten hätten „aber auch noch darzutun, daß es ihnen an einer zumutbaren
+    Möglichkeit fehlte“, zu veräußern. -/
 theorem veraeusserbar_kein_wichtiger_grund (sonst : Wertung) :
-    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, wichtigerGrundSonst := sonst } = .nein := by
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := .ja,
+                     wichtigerGrundSonst := sonst } = .nein := by
   cases sonst <;> rfl
 
-/-- **Satz:** Ist bei einem übertragbaren Recht die Verkaufsmöglichkeit nicht entschieden, ergibt das Modell nie „ja“. -/
-theorem wichtiger_grund_hoechstens_offen (sonst : Wertung) :
-    wichtigerGrund { uebertragbar := true, wichtigerGrundSonst := sonst } ≠ .ja := by
-  cases sonst <;> decide
+/-- **Satz:** Steht der Grund nicht in der eigenen Sphäre fest, sagt das Modell bei zumutbarer Veräußerung nie „nein“,
+    solange die übrigen Umstände nicht verneint sind: Für Gründe des Unternehmers trägt RS0110645 kein „nein“. -/
+theorem fremde_sphaere_nie_nein (sphaere sonst : Wertung) (hs : sphaere ≠ .ja) (hg : sonst ≠ .nein) :
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := sphaere,
+                     wichtigerGrundSonst := sonst } ≠ .nein := by
+  cases sphaere <;> cases sonst <;> simp_all <;> decide
+
+/-- **Satz:** Ist bei einem übertragbaren Recht die Verkaufsmöglichkeit nicht entschieden, ergibt das Modell nie „ja“,
+    gleich wie die Sphäre gewertet ist. -/
+theorem wichtiger_grund_hoechstens_offen (sphaere sonst : Wertung) :
+    wichtigerGrund { uebertragbar := true, grundAusEigenerSphaere := sphaere, wichtigerGrundSonst := sonst } ≠ .ja := by
+  cases sphaere <;> cases sonst <;> decide
 
 /-- Nicht-Leerheit: alle drei Ausgänge. Nicht übertragbar und wichtiger Grund: ja; übertragbar ohne Verkaufsmöglichkeit
     mit wichtigem Grund: ja; übertragbar, Verkaufsmöglichkeit offen, wichtiger Grund bejaht: offen; übertragbar mit
-    zumutbarer Verkaufsmöglichkeit: nein. -/
+    zumutbarer Verkaufsmöglichkeit, Grund aus der eigenen Sphäre: nein; derselbe Fall mit einem Grund aus der Sphäre des
+    Unternehmers (`grundAusEigenerSphaere := .nein`): offen. -/
 theorem wichtiger_grund_ausgaenge :
     wichtigerGrund { uebertragbar := false, wichtigerGrundSonst := .ja } = .ja ∧
     wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .nein, wichtigerGrundSonst := .ja } = .ja ∧
     wichtigerGrund { uebertragbar := true, wichtigerGrundSonst := .ja } = .offen ∧
     wichtigerGrund { uebertragbar := false } = .offen ∧
-    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja } = .nein := by decide
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := .ja } = .nein ∧
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := .nein,
+                     wichtigerGrundSonst := .ja } = .offen := by decide
 
 /-! ## Rechtsprechung: Dauer der Bindung (RS0110644 mit Beisatz T1) -/
 
 /-- RS0110644: Eine übermäßig lange Bindung des Verbrauchers ist sittenwidrig; die zulässige Bindungsfrist beträgt „je
-    nach den konkreten Bestimmungen des jeweiligen Vertrags - zehn bis fünfzehn Jahre“. Der Rechtssatz spricht vom
-    Vereinsmodell; 8 Ob 147/08p und 3 Ob 132/15f ziehen die Grenze auch bei Hotelmodellen ohne Verein heran. Nach Beisatz T1
+    nach den konkreten Bestimmungen des jeweiligen Vertrags - zehn bis fünfzehn Jahre“; 3 Ob 132/15f nennt diese Angabe
+    aus 1 Ob 176/98h „letztlich obiter“. Der Rechtssatz spricht vom Vereinsmodell; 3 Ob 132/15f prüft die Bindung auch
+    bei einem Hotelmodell ohne Verein (15 Jahre dort „jedenfalls zulässig“), 8 Ob 147/08p (ebenfalls ohne Verein)
+    nennt keine Zahl, aber den Beisatz T1. Nach Beisatz T1
     (8 Ob 147/08p) ist „nicht die lange Vertragsdauer an sich“ teilnichtig, sondern die Bindung „ohne die Möglichkeit,
     diesen aus anderen als wichtigen Gründen vor Ablauf der vereinbarten Vertragszeit auflösen oder die
     Teilnutzungsrechte effektiv veräußern zu können“. `ausstieg` ist die Wertung, ob der Verbraucher eine dieser beiden
     Möglichkeiten hat.
     *Anwendung:* bis 120 Monate liegt die Bindung in jedem Fall im Rahmen (`nein`, nicht übermäßig); über 180 Monate ohne
-    Ausstieg (`ausstieg = .nein`) in keinem (`ja`); sonst `offen` (zwischen zehn und fünfzehn Jahren hängt es vom Vertrag
+    Ausstieg (`ausstieg = .nein`) ist das Ergebnis `ja` (übermäßig); sonst `offen` (zwischen zehn und fünfzehn Jahren hängt es vom Vertrag
     ab; ob über fünfzehn Jahre bei einer realistischen Verwertungschance zulässig sind, ließ 3 Ob 132/15f offen). -/
 def bindungUebermaessig (ausstieg : Wertung) (bindungMonate : Nat) : Wertung :=
   if bindungMonate ≤ 120 then .nein
@@ -360,8 +396,8 @@ theorem dauer_allein_nie_uebermaessig (ausstieg : Wertung) (m : Nat) (h : aussti
     · exact absurd h2.2 h
     · simp [h1, h2]
 
-/-- **Satz:** Die Wertung ist in der Bindungsdauer monoton, bei jeder Wertung des Ausstiegs: Ist eine Bindung übermäßig,
-    ist es jede längere auch; ist sie nicht übermäßig, ist es jede kürzere auch nicht. -/
+/-- **Satz:** Die Wertung ist in der Bindungsdauer monoton, bei jeder Wertung des Ausstiegs: Ist eine Bindung übermäßig
+    (`ja`), ist es jede längere auch; ist sie nicht übermäßig (`nein`), ist es jede kürzere auch nicht. -/
 theorem bindung_monoton (ausstieg : Wertung) (a b : Nat) (hab : a ≤ b) :
     (bindungUebermaessig ausstieg a = .ja → bindungUebermaessig ausstieg b = .ja) ∧
     (bindungUebermaessig ausstieg b = .nein → bindungUebermaessig ausstieg a = .nein) := by
@@ -390,9 +426,15 @@ example : imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2030, 12, 31
 example : imAnwendungsbereich { jahresvertrag with art := .tauschsystem, letzterTag := ⟨2027, 1, 1⟩ } = true := by
   rw [tausch_vermittlung_ohne_dauer _ (Or.inl rfl)]; rfl
 
-/-- `veraeusserbar_kein_wichtiger_grund` mit sonst bejahtem wichtigem Grund. -/
-example : wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, wichtigerGrundSonst := .ja } = .nein :=
+/-- `veraeusserbar_kein_wichtiger_grund` mit sonst bejahtem wichtigem Grund (etwa einer schweren Krankheit). -/
+example : wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := .ja,
+                           wichtigerGrundSonst := .ja } = .nein :=
   veraeusserbar_kein_wichtiger_grund .ja
+
+/-- `fremde_sphaere_nie_nein` an einem bejahten Grund des Unternehmers: nicht „nein“. -/
+example : wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, grundAusEigenerSphaere := .nein,
+                           wichtigerGrundSonst := .ja } ≠ .nein :=
+  fremde_sphaere_nie_nein .nein .ja (by decide) (by decide)
 
 /-- `bindung_monoton` an 200 und 240 Monaten ohne Ausstieg: Ist die Bindung über 200 Monate übermäßig, dann auch die
     über 240. -/

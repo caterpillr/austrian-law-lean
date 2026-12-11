@@ -52,7 +52,7 @@ bis zu 7 260 Euro zu bestrafen.“
 * **Kündigung nur beim Nutzungsvergünstigungsvertrag (§ 16):** § 16 nennt selbst keine Vertragsart; er steht im
   5. Abschnitt „Besondere Bestimmungen für Nutzungsvergünstigungsverträge“ und knüpft an die Ratenzahlung des § 15 an.
   Das Modell wendet ihn nur auf Nutzungsvergünstigungsverträge an (*Lesart*, `kuendigungsrechtNachTNG`). Dieselbe
-  Einordnung trifft der OGH nebenbei in 3 Ob 132/15f (Rz 2.7, zu einem Vertrag nach dem TNG 1997; siehe Abschnitt
+  Einordnung trifft der OGH obiter (nicht entscheidungstragend) in 3 Ob 132/15f (Rz 2.7, zu einem Vertrag nach dem TNG 1997; siehe Abschnitt
   Rechtsprechung); eine Entscheidung zu einem Vertrag nach dem TNG 2011 gibt es dazu nicht.
 * **Basiszinssatz:** Parameter in Basispunkten (kann negativ sein), kein RIS-Wert; die Beispielwerte sind erfunden.
 
@@ -63,13 +63,13 @@ Entscheidung, das Suchwort „Nutzungsvergünstigungsvertrag“ ebenfalls nicht,
 nur zwei Rechtssätze zum TNG 1997 (Abfragen siehe Kopf von `TNG/Begriffe.lean`). Zum Vorgängergesetz RS0115410: Das
 TNG 1997 enthielt „nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG vorsieht“ (`kuendigungsrecht_novelle`).
 Zum TNG 2011 sagt der OGH in 3 Ob 132/15f (20. 1. 2016, ECLI:AT:OGH0002:2016:0030OB00132.15F.0120.000; der Fall selbst
-fiel unter das TNG 1997) nebenbei, das TNG 1997 enthalte „ebenso wie das in Umsetzung der neuen
+fiel unter das TNG 1997) obiter, das TNG 1997 enthalte „ebenso wie das in Umsetzung der neuen
 Time-Sharing-Richtlinie 2008/122/EG ergangene TNG 2011 - von hier nicht interessierenden Ausnahmen im TNG 2011 für
 „Nutzungsvergünstigungsverträge“ abgesehen - keine Vorschriften über eine höchstzulässige Bindungsfrist des Erwerbers
 von Teilzeitnutzungsrechten bzw über eine ihm einzuräumende Möglichkeit, ein auf bestimmte Zeit eingegangenes
 Teilzeitnutzungsverhältnis nach Ablauf einer bestimmten Frist ohne Angabe von Gründen ordentlich aufkündigen zu
 können“. Das stützt die Lesart, dass § 16 nur Nutzungsvergünstigungsverträge betrifft (Quelle, kein
-Rechtsprechungssatz: ein Satz nebenbei, keine Entscheidung zum TNG 2011).
+Rechtsprechungssatz: obiter, keine Entscheidung zum TNG 2011).
 
 ## Befunde
 
@@ -315,7 +315,7 @@ theorem spaete_aufforderung :
     rateForderbar true 95 100 = false := by decide
 
 /-- Gesetzliches Kündigungsrecht im TNG je Fassung und Vertragsart: TNG 1997 keines (OGH RS0115410); TNG 2011 nur beim
-    Nutzungsvergünstigungsvertrag (§ 16 im 5. Abschnitt, *Lesart*, ebenso nebenbei OGH 3 Ob 132/15f, siehe Kopf).
+    Nutzungsvergünstigungsvertrag (§ 16 im 5. Abschnitt, *Lesart*, ebenso obiter OGH 3 Ob 132/15f, siehe Kopf).
     `false` heißt nur: das TNG gibt keines; andere Kündigungs- und
     Auflösungsgründe (etwa RS0110645, `TNG.Begriffe.wichtigerGrund`) sind damit nicht ausgeschlossen. -/
 def kuendigungsrechtNachTNG : Fassung → Vertragsart → Bool
