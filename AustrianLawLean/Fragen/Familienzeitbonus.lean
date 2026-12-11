@@ -42,22 +42,26 @@ open FamZeitbG.Anspruch in
     Familienzeit und jeden Tag drei Stunden bei ihnen. Bekomme ich den Bonus auch für diese drei Tage?
     **Antwort:** Offen. Ist der Krankenhausaufenthalt meiner Partnerin medizinisch indiziert, ja: Bei
     durchschnittlich mindestens zwei Stunden Pflege und Betreuung täglich im Beisein des Kindes wird der gemeinsame
-    Haushalt angenommen (§ 2 Abs 3b FamZeitbG, Geburten nach dem 31. Oktober 2023). Ist er es nicht, nein: Dann fehlt
-    nach dem OGH (RS0132377) an diesen Tagen der gemeinsame Haushalt. Ob dann für die übrigen Tage ein anteiliger
-    Bonus gebührt (RS0133955) oder gar keiner, weil die übrigen Tage die gewählte Dauer nicht erreichen
-    (RS0133088), ist ebenfalls offen. Ob ein Aufenthalt nach einer Geburt medizinisch indiziert ist, entscheidet das
-    Modell nicht. -/
+    Haushalt angenommen (§ 2 Abs 3b FamZeitbG, Geburten nach dem 31. Oktober 2023; dass das auch gilt, wenn das Kind
+    mit aufgenommen ist, ist eine Lesart des Modells). Ist er es nicht, nein: Dann fehlt nach dem OGH (RS0132377,
+    vor Abs 3b ergangen; das Modell wendet ihn nur bei verneinter Indikation an) an diesen Tagen der gemeinsame
+    Haushalt. Ob dann für die übrigen 28 von 31 Tagen ein anteiliger Bonus gebührt (RS0133955) oder gar keiner,
+    wenn sie „die vom Kläger gewählte Mindestbezugsdauer nicht erreichen“ (RS0133088), ist ebenfalls offen. Ob ein
+    Aufenthalt nach einer Geburt medizinisch indiziert ist, entscheidet das Modell nicht. -/
 theorem frage_krankenhaus_nach_geburt :
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .ja, 540, 0⟩) = .ja ∧
     Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .nein, 540, 0⟩) = .nein ∧
-    Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .offen, 540, 0⟩) = .offen := by decide
+    Tageslage.haushalt (.mutterUndKindImKrankenhaus ⟨3, .offen, 540, 0⟩) = .offen ∧
+    pruefen (beispiel (List.replicate 3 (.mutterUndKindImKrankenhaus ⟨3, .nein, 540, 0⟩) ++
+      List.replicate 28 .gemeinsamerHaushalt)) = .anteiligOderKeiner 28 := by decide
 
 open FamZeitbG.Anspruch in
 /-- **Frage:** In den 182 Tagen vor dem Beginn des Bonus hatte ich zwischen zwei Dienstverhältnissen 14 Tage keine
     versicherungspflichtige Arbeit und kein Arbeitslosengeld. Schadet das? **Antwort:** Nein. Unterbrechungen von
     insgesamt nicht mehr als 14 Tagen schaden nicht (§ 2 Abs 1 Z 5 FamZeitbG); mit 15 Tagen wäre die Voraussetzung
     nicht mehr erfüllt. Anders, wenn die Lücke am Anfang der 182 Tage liegt: Dann ist sie nach dem OGH keine
-    „Unterbrechung“ (RS0129363, zum KBGG, im RIS auch zu dieser Bestimmung verschlagwortet; hier als Anwendung). -/
+    „Unterbrechung“ (RS0129363, zum KBGG, im RIS auch zu dieser Bestimmung verschlagwortet; hier als Anwendung),
+    die 14 Tage Toleranz gelten nicht, und die Voraussetzung ist nicht erfüllt. -/
 theorem frage_luecke_14_tage :
     Vorbeschaeftigung.erfuellt ⟨14, false, .keine⟩ = .ja ∧
     Vorbeschaeftigung.erfuellt ⟨15, false, .keine⟩ = .nein ∧

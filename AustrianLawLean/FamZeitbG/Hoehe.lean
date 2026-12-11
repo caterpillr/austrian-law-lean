@@ -57,9 +57,14 @@ Zitate:
   2026 bis 2028 ausgesetzt (§ 12 Abs 10); es bleibt bei 54,87 Euro. Dass bei ausgesetzter Anpassung der Betrag
   des Abs 1 gilt, ist eine **Lesart** (das Gesetz sagt nur, dass Abs 1a nicht anzuwenden ist), aber die einzige,
   die einen Betrag ergibt.
-* **Nicht im Modell:** Die angepassten Beträge für Bezugszeiträume in den Jahren 2023 und 2024 stehen in den
-  Verordnungen nach § 6 Abs 4 (im RIS als „Anm. 1“ zu den historischen Fassungen; nicht gelesen) und ab 2029
-  in einer künftigen Verordnung. `tagesbetrag` liefert für diese Jahre `none`, nie einen hochgerechneten Wert.
+* **Nicht im Modell:** Die angepassten Beträge für Bezugszeiträume in den Jahren 2023 und 2024. Die RIS-Anmerkungen
+  zu den historischen Fassungen nennen sie: `NOR40247544` „Anm. 1: gemäß BGBl. II Nr. 413/2022 für 2023: 23,91 €“,
+  `NOR40255880` „Anm. 1: gemäß BGBl. II Nr. 328/2023 für 2024: 52,46 € gemäß BGBl. II Nr. 314/2024 für 2025:
+  54,87 €“. Die Verordnungen selbst sind nicht gelesen, und für Geburten nach dem 31. 7. 2023 mit Bezugstagen im
+  Jahr 2023 gilt der Betrag des § 3 Abs 1 in der Fassung BGBl. I Nr. 115/2023 (§ 12 Abs 8); das Modell übernimmt
+  die Werte deshalb noch nicht. Ab 2029 steht der Betrag in einer künftigen Verordnung. `tagesbetrag` liefert für
+  diese Jahre `none`, nie einen hochgerechneten Wert. Den Betrag 54,87 Euro für 2025 nennt die Anmerkung auch als
+  Wert der Verordnung BGBl. II Nr. 314/2024; das Modell stützt ihn auf § 3 Abs 1 in der geltenden Fassung.
 
 ## Rechtsprechung
 
@@ -74,15 +79,17 @@ Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS013
   (`betrag_2025_bis_2028_gleich`, ausgewiesen), ab 2029 sagt das Modell nichts (`ab_2029_offen`, ausgewiesen). Die
   geltende Fassung verweist dabei auf § 3 Abs 1a und § 6 Abs 4 „in der Fassung des Bundesgesetzes BGBl. I
   Nr. 174/2022“, die vom Jänner 2026 auf die Fassung BGBl. I Nr. 115/2023.
-* **Ein voller Bonus 2025 bis 2028 beträgt 1 536,36 bis 1 700,97 Euro** (`gesamt_grenzen_2025_bis_2028`, für jedes dieser
-  Jahre): 28 mal 54,87 und 31 mal 54,87 Euro, vor Abzug vergleichbarer Leistungen.
+* **Ein voller Bonus 2025 bis 2028 beträgt 1 536,36 bis 1 700,97 Euro** (`gesamt_grenzen_2025_bis_2028`, für
+  jedes dieser Jahre): 28 mal 54,87 und 31 mal 54,87 Euro, vor Abzug vergleichbarer Leistungen.
 * **Mehr als das Doppelte der Stammfassung** (`mehr_als_verdoppelt`): 54,87 Euro sind mehr als zweimal 22,60
   Euro; 31 Tage brachten nach der Stammfassung (ohne Anpassung) 700,60 Euro.
 * **Vergleichbare Leistungen kürzen, aber nie unter null** (`kuerzung_hoechstens_betrag`, ausgewiesen;
   `kuerzung_grenze`).
 * **Rückforderung binnen sieben Jahren nach Jahresende** (`rueckforderung_grenze`): Für einen Bezug 2026 ist ein
   Bescheid im Jahr 2033 noch zulässig, 2034 nicht mehr (Ende des Kalenderjahres 2033 als Fristende).
-* **Der andere Elternteil haftet bis zur Hälfte, beim Ermöglichen voll** (`ersatz_grenzen`).
+* **Der andere Elternteil kann bis zur Hälfte, beim Ermöglichen bis zum vollen Betrag zum Ersatz verpflichtet
+  werden** (`ersatz_grenzen`): das Modell zeigt nur die Obergrenze; ob er verpflichtet wird, ist Ermessen
+  („kann“).
 
 ## Nicht modelliert
 
@@ -109,7 +116,8 @@ namespace AustrianLawLean.FamZeitbG.Hoehe
       § 3 Abs 1a).
     * 2025 bis 2028: 54,87 Euro (§ 3 Abs 1 in der Fassung BGBl. I Nr. 25/2025, § 12 Abs 9; Anpassung für 2026 bis
       2028 ausgesetzt, § 12 Abs 10).
-    * Sonst `none`: 2023 und 2024 stehen in Verordnungen nach § 6 Abs 4 (nicht gelesen), ab 2029 ist der Betrag
+    * Sonst `none`: 2023 und 2024 stehen in Verordnungen nach § 6 Abs 4 (nur aus der RIS-Anmerkung bekannt,
+      Dateikopf), ab 2029 ist der Betrag
       noch nicht festgestellt, vor 2017 gab es den Bonus nicht (§ 12 Abs 1, nur vereinfacht nach dem Jahr). -/
 def tagesbetrag (geburtNachJuli2023 : Bool) (jahr : Nat) : Option Nat :=
   if 2025 ≤ jahr && jahr ≤ 2028 then some 5487
@@ -137,11 +145,13 @@ def gekuerzt (betragCent vergleichbarCent : Nat) : Nat := betragCent - vergleich
 
 /-- § 7 Abs 4 Satz 1: Ein Rückforderungsbescheid im Jahr `bescheidjahr` für einen Bezug im Jahr `bezugsjahr` ist
     zulässig, wenn er binnen sieben Jahren ab Ende des Bezugsjahres ergeht, also spätestens im Jahr
-    `bezugsjahr + 7`. -/
+    `bezugsjahr + 7`. Das Bezugsjahr ist nach dem Wortlaut das Jahr, „in welchem diese Leistung zu Unrecht bezogen
+    wurde“; bei der Auszahlung im Nachhinein (§ 6 Abs 1) kann das das Jahr nach den Bezugstagen sein. -/
 def rueckforderungZulaessig (bezugsjahr bescheidjahr : Nat) : Bool := bescheidjahr ≤ bezugsjahr + 7
 
-/-- § 7 Abs 2 Satz 2 und 3: Ein Ersatz `ersatzCent` des anderen Elternteils für den unberechtigt bezogenen Betrag
-    `bezugCent` ist höchstens die Hälfte, bei Ermöglichen oder Verursachen höchstens der volle Betrag
+/-- § 7 Abs 2 Satz 2 und 3: Ein Ersatz `ersatzCent`, zu dem der andere Elternteil für den unberechtigt bezogenen
+    Betrag `bezugCent` verpflichtet werden „kann“ (Ermessen, nicht modelliert), ist höchstens die Hälfte, bei
+    Ermöglichen oder Verursachen höchstens der volle Betrag
     (Hälfte ohne Rundung: zweimal der Ersatz höchstens der Bezug; **Lesart**, ob die Rundung nach § 6 Abs 2 auf
     den Ersatz anzuwenden ist, ist offen). -/
 def ersatzZulaessig (bezugCent ersatzCent : Nat) (ermoeglicht : Bool) : Bool :=
@@ -154,14 +164,15 @@ theorem betrag_2025_bis_2028_gleich (g : Bool) (jahr : Nat) (h1 : 2025 ≤ jahr)
   simp [tagesbetrag, h1, h2]
 
 /-- Befund (ausgewiesen: folgt aus der Definition `tagesbetrag`): Ab 2029 liefert das Modell keinen Betrag
-    (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch nicht bekannt); ebenso 2023 und 2024. -/
+    (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch nicht bekannt). Für 2023 und 2024 siehe
+    `jahre_ohne_betrag`. -/
 theorem ab_2029_offen (g : Bool) (jahr : Nat) (h : 2029 ≤ jahr) : tagesbetrag g jahr = none := by
   have h1 : ¬ jahr ≤ 2028 := by omega
   have h2 : ¬ jahr ≤ 2022 := by omega
   simp [tagesbetrag, h1, h2]
 
-/-- 2023 und 2024 sind nicht im Modell, ebenso 2016 (vor dem Inkrafttreten, § 12 Abs 1); 2022 schon
-    (Stammfassung). -/
+/-- 2023 und 2024 sind nicht im Modell (die Werte kennt der Dateikopf nur aus der RIS-Anmerkung), ebenso 2016
+    (vor dem Inkrafttreten, § 12 Abs 1); 2022 schon (Stammfassung). -/
 theorem jahre_ohne_betrag :
     tagesbetrag true 2023 = none ∧ tagesbetrag false 2023 = none ∧ tagesbetrag true 2024 = none ∧
     tagesbetrag false 2022 = some 2260 ∧ tagesbetrag false 2016 = none := by decide
@@ -192,7 +203,8 @@ theorem jahreswechsel_2029 :
     gesamtCent true (List.replicate 20 2028 ++ List.replicate 10 2029) = none ∧
     gesamtCent true (List.replicate 20 2027 ++ List.replicate 10 2028) = some (30 * 5487) := by decide
 
-/-- Der Gesamtbetrag wächst mit jedem Tag um den Tagesbetrag (für jeden Tag und jede Liste). -/
+/-- Der Gesamtbetrag wächst mit jedem Tag um den Tagesbetrag (für jeden Tag und jede Liste; ausgewiesen:
+    Rekursionsgleichung von `gesamtCent`). -/
 theorem gesamt_ein_tag_mehr (g : Bool) (j : Nat) (js : List Nat) (b r : Nat)
     (hb : tagesbetrag g j = some b) (hr : gesamtCent g js = some r) :
     gesamtCent g (j :: js) = some (b + r) := by
@@ -202,8 +214,8 @@ theorem gesamt_ein_tag_mehr (g : Bool) (j : Nat) (js : List Nat) (b r : Nat)
 theorem mehr_als_verdoppelt :
     2 * 2260 < 5487 ∧ gesamtCent false (List.replicate 31 2020) = some 70060 := by decide
 
-/-- § 3 Abs 1 Satz 2 (ausgewiesen: Eigenschaft der Subtraktion natürlicher Zahlen): Die Kürzung führt nie über den
-    Betrag hinaus und nie unter null (für alle Beträge). -/
+/-- § 3 Abs 1 Satz 2 (ausgewiesen: Eigenschaft der Subtraktion natürlicher Zahlen): Die Kürzung ergibt nie mehr
+    als den Betrag (für alle Beträge); unter null fällt sie schon nach dem Typ `Nat` nicht. -/
 theorem kuerzung_hoechstens_betrag (b v : Nat) : gekuerzt b v ≤ b := by
   unfold gekuerzt; omega
 
