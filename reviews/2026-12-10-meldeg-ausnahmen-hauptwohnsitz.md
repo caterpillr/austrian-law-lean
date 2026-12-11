@@ -1,6 +1,6 @@
 # Semantisches Review vom 10. Dezember 2026: MeldeG Ausnahmen (§ 2), Beherbergung (§ 5), Hauptwohnsitz allgemein
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und `AGENTS.md` (Abschnitt 3): Commit `3a9e1cf` („MeldeG: Ausnahmen (§ 2), Beherbergung (§ 5), Hauptwohnsitz allgemein“), also `AustrianLawLean/MeldeG/Meldepflicht.lean` (Ausbau) und `AustrianLawLean/Fragen/Meldepflicht.lean` (neu), vollständig gelesen, beide Achsen. Der Integrationscommit `324882c` (`stand.json`, `site/module.md`, `AustrianLawLean.lean`) ändert die beiden Dateien nicht und ist nur insoweit angesehen, als § 2 und § 5 jetzt in `stand.json` stehen.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und `AGENTS.md` (Abschnitt 3): den Beitrag „MeldeG: Ausnahmen (§ 2), Beherbergung (§ 5), Hauptwohnsitz allgemein“, also `AustrianLawLean/MeldeG/Meldepflicht.lean` (Ausbau) und `AustrianLawLean/Fragen/Meldepflicht.lean` (neu), vollständig gelesen, beide Achsen. Die Integration (`stand.json`, `site/module.md`, `AustrianLawLean.lean`) ändert die beiden Dateien nicht und ist nur insoweit angesehen, als § 2 und § 5 jetzt in `stand.json` stehen.
 
 Dieses Review ändert keine Datei außer sich selbst; die Funde sind nicht eingearbeitet. Einteilung in Klassen nach dem Skill: 1 verdrehte Ungleichung oder Rundung, 2 direkter sachlicher Widerspruch, 3 überzogene Behauptung oder übersehener Fall, 4 kleinere Unschärfe.
 
@@ -14,7 +14,7 @@ Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 5, Klasse 4: 8.
 
 ## Werkzeuge und Quellen
 
-* **Normtexte** (über `fleet/bin/ris_gate.py`): `tools/ris.py "Meldegesetz 1991" § 2` (`NOR40231598`, Fassung vom 10. 12. 2026) und `§ 5` (`NOR40247580`). Die Zitate im Kopf stimmen Wort für Wort; die Auslassung „[…]“ in § 5 Abs 3 betrifft nur den Inhalt der Sammelliste. § 2 Abs 4 (Betreuungseinrichtung) ist richtig als nicht modelliert geführt. § 5 Abs 1 Satz 2 („Die Anmeldung ist erfolgt, sobald dem Beherbergungsbetrieb … bekannt gegeben wurden …“) ist für Klasse 4, Punkt 3 wichtig.
+* **Normtexte** : `tools/ris.py "Meldegesetz 1991" § 2` (`NOR40231598`, Fassung vom 10. 12. 2026) und `§ 5` (`NOR40247580`). Die Zitate im Kopf stimmen Wort für Wort; die Auslassung „[…]“ in § 5 Abs 3 betrifft nur den Inhalt der Sammelliste. § 2 Abs 4 (Betreuungseinrichtung) ist richtig als nicht modelliert geführt. § 5 Abs 1 Satz 2 („Die Anmeldung ist erfolgt, sobald dem Beherbergungsbetrieb … bekannt gegeben wurden …“) ist für Klasse 4, Punkt 3 wichtig.
 * **`tools/zitate.py AustrianLawLean/MeldeG/Meldepflicht.lean`:** alle Normzitate gefunden; die 11 Meldungen sind Rechtssatz-Zitate (Fehlalarme, siehe unten von Hand geprüft) und eigene Wendungen in Anführungszeichen (Zeile 163, 165: „überwiegendes Naheverhältnis“ ist gebeugt, das Gesetz sagt „das überwiegende Naheverhältnis“).
 * **Judikatur:** `ris.py judikatur "MeldeG §2 Abs3" --gericht Vwgh --text` (5 Treffer) und `"MeldeG §2 Abs2"` (7 Treffer). Geprüft:
   * VwGH 98/02/0449, `ECLI:AT:VWGH:2000:1998020449.X01`: beide Zitate („Der Umstand, dass er JEWEILS VOR ERREICHEN …“, „Es ist für die Beurteilung der Frage …“) wörtlich in X01, Normen § 2 Abs 3 Z 1, § 3 Abs 1, § 22 Abs 1 Z 1 stimmen. Der Rechtssatz geht über den Wortlaut hinaus; die Bezeichnung „Rechtsprechungssatz“ ist berechtigt.

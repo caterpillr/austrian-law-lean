@@ -16,7 +16,8 @@ open MeldeG.Meldepflicht in
 /-- **Frage:** Meine Schwester ist nirgends sonst in Österreich gemeldet und übernachtet von Freitag, 5. März, bis Montag,
     8. März 2027 in meiner Wohnung. Muss sie sich anmelden?
     **Antwort:** Nein, wer in einer Wohnung nicht länger als drei Tage Unterkunft bekommt, ist nicht zu melden (§ 2 Abs 2 Z 1
-    MeldeG). Bleibt sie bis Dienstag, 9. März, sind es vier Tage, und sie ist zu melden. -/
+    MeldeG). Das Modell zählt die Tage nach dem Tag der Unterkunftnahme (Lesart, das Gesetz gibt die Zählung nicht vor): bis
+    Montag sind es drei. Bleibt sie bis Dienstag, 9. März, sind es vier Tage, und sie ist zu melden. -/
 theorem frage_kurzbesuch :
     meldepflicht { gastfreund ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ .nein with anderswoGemeldet := false }
       = .ausgenommen .kurzaufenthalt ∧
@@ -55,18 +56,20 @@ open MeldeG.Meldepflicht in
 /-- **Frage:** Ich komme um 22 Uhr im Hotel an und gebe meine Daten für die Anmeldung erst am nächsten Abend um 23 Uhr an der
     Rezeption bekannt, also nach 25 Stunden. Ist das noch rechtzeitig?
     **Antwort:** Nein, der Gast hat sich unverzüglich, jedenfalls aber innerhalb von 24 Stunden nach dem Eintreffen anzumelden
-    (§ 5 Abs 1 MeldeG); nach mehr als 24 Stunden ist es immer zu spät, auch mit gutem Grund. -/
+    (§ 5 Abs 1 MeldeG); nach mehr als 24 Stunden ist die Frist verfehlt, auch mit gutem Grund (ob das strafbar ist, hängt am
+    Verschulden und ist nicht modelliert). -/
 theorem frage_hotel_24_stunden :
     gastAnmeldung (25 * 60) .ja = .verspaetet ∧ gastAnmeldung (24 * 60) .ja = .rechtzeitig := by
   decide
 
 open MeldeG.Meldepflicht in
-/-- **Frage:** Ich wohne ab 1. März 2027 für ein Jahr in einer Hotelpension. Reicht es, wenn ich mich am 4. Mai 2027 mit
-    Meldezettel bei der Meldebehörde anmelde?
-    **Antwort:** Ja, wer in einem Beherbergungsbetrieb länger als zwei Monate wohnt, unterliegt der Meldepflicht nach §§ 3 f
-    MeldeG spätestens am dritten Tag nach Ablauf der zwei Monate (§ 5 Abs 2); die zwei Monate enden am 1. Mai (Lesart der
-    Zählung), der dritte Tag danach ist der 4. Mai, der 5. Mai wäre zu spät. In einer Wohnung gäbe es diese Nachfrist nach dem
-    Wortlaut nicht: dort sind es drei Tage ab dem Einzug. -/
+/-- **Frage:** Ich wohne ab 1. März 2027 für ein Jahr in einer Hotelpension. Muss ich mich zusätzlich mit Meldezettel bei der
+    Meldebehörde anmelden, und bis wann?
+    **Antwort:** Ja, bis 4. Mai 2027. Wer in einem Beherbergungsbetrieb länger als zwei Monate wohnt, unterliegt
+    „ungeachtet des Abs. 1“ der Meldepflicht nach §§ 3 f MeldeG spätestens am dritten Tag nach Ablauf der zwei Monate
+    (§ 5 Abs 2); die zwei Monate enden am 1. Mai (Lesart der Zählung), der dritte Tag danach ist der 4. Mai, der 5. Mai wäre zu
+    spät. Die Anmeldung als Gast im Hotel binnen 24 Stunden (§ 5 Abs 1) bleibt davon unberührt. Wer in einer Wohnung von Anfang
+    an meldepflichtig ist, hat diese Nachfrist nicht: dort sind es drei Tage ab dem Einzug. -/
 theorem frage_langzeit_hotel :
     langzeitgast ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ = true ∧
     langzeitgastFrist ⟨2027, 3, 1⟩ = Grundlagen.Datum.toTag ⟨2027, 5, 4⟩ ∧

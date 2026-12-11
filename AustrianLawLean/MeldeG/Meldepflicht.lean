@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Meldegesetz 1991: Wohnung, Hauptwohnsitz, Ausnahmen, An- und Abmeldung, Beherbergung (§§ 1 bis 5, 11, 22 MeldeG)
@@ -93,7 +94,7 @@ Abgefragt für § 2 und § 5: `ris.py judikatur "MeldeG §2" --gericht Vwgh` (29
 `"MeldeG §2 Abs3"` (5) mit Text; `"MeldeG §5" --gericht Vwgh` (ein Treffer zum MeldeG 1972, nicht einschlägig; zu § 5 in
 der geltenden Fassung keine Rechtsprechung gefunden).
 * **Rechtsprechungssatz: VwGH 98/02/0449, 29. 9. 2000** (ECLI:AT:VWGH:2000:1998020449.X01; Normen MeldeG § 2 Abs 3 Z 1,
-  § 3 Abs 1, § 22 Abs 1 Z 1): Wer die Unterkunft immer wieder kurz verlässt, gibt sie damit für sich allein nicht auf. „Der Umstand, dass er
+  § 3 Abs 1, § 22 Abs 1 Z 1): Wer das Haus jeweils vor Erreichen der zwei Monate verlässt, gibt die Unterkunft damit für sich allein nicht auf (wie lange die Abwesenheit dauern darf, sagt der Rechtssatz nicht). „Der Umstand, dass er
   JEWEILS VOR ERREICHEN DER ZWEIMONATSFRIST das Haus verlassen habe, kann für sich allein im Sinn der angeführten Judikatur
   nicht als Aufgabe der Unterkunft gewertet werden. Eine Aufgabe der Unterkunft läge etwa dann vor, wenn aus den äußeren
   Umständen - etwa Entfernung der persönlichen Gegenstände des täglichen Gebrauches aus der Wohnung - hervorgekommen wäre,
@@ -125,7 +126,8 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   meldet die alte Wohnung nicht eigenständig innerhalb der Abmeldefrist ab, sondern gleichzeitig mit
   der Anmeldung (§ 3 Abs 3). Damit ist auch die Abmeldung spätestens drei Tage nach dem Einzug fällig.
 * **Zelt und Fahrzeug erst ab dem vierten Tag (`wohnwagen_vier_tage`):** Ein Wohnwagen in derselben
-  Gemeinde ist erst nach mehr als drei Tagen eine Wohnung (und damit meldepflichtig); ein Hotelzimmer
+  Gemeinde (nicht auf einem beaufsichtigten Camping- oder Wohnwagenplatz, der nach § 1 Abs 3 Satz 2 als
+  Beherbergungsbetrieb gilt; im Modell `Unterkunft.beherbergungsbetrieb`) ist erst nach mehr als drei Tagen eine Wohnung (und damit meldepflichtig); ein Hotelzimmer
   nie (Beherbergungsbetrieb: keine Wohnung, aber eine Anmeldung als Gast nach § 5 MeldeG binnen
   24 Stunden, modelliert in `gastAnmeldung`; das Gästeverzeichnis nach § 10 ist nicht modelliert).
 * **Hauptwohnsitz bei Gleichstand (`gleichstand_keine_eindeutige_antwort`):** Gibt es mehrere
@@ -146,22 +148,27 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   § 2 Abs 2 Z 2 bis 4 an (Staatsgast, Amtssitzausweis, Angehaltene), gilt für ihn in einer Wohnung allein die Grenze von drei
   Tagen.
 * **Hin und her hilft nicht (`unterbrechung_hilft_nicht`, `pendeln_vor_zwei_monaten`):** Wer jeweils vor Ablauf von zwei Monaten
-  kurz wegfährt, gibt die Unterkunft damit nach VwGH 98/02/0449 „für sich allein“ nicht auf. Ohne Aufgabe ist das Ergebnis für
+  wegfährt, gibt die Unterkunft damit nach VwGH 98/02/0449 „für sich allein“ nicht auf. Ohne Aufgabe ist das Ergebnis für
   alle Aufenthalte mit gültigen Tagen ab 2000 nie milder als bei getrennter Zählung: Ist ein Abschnitt für sich zu melden, ist es
   auch der ganze Aufenthalt (Abschnitte mit verschiedenen Angaben verbindet das Modell nicht); im Beispiel ist jeder
   Abschnitt kürzer als zwei Monate, der ganze Aufenthalt aber zu melden. Ob die Unterkunft aufgegeben wurde, ist eine Wertung
   (`aufgegeben`); bleibt sie offen, sagt das Modell `offen`.
 * **Hotel: unverzüglich, 24 Stunden sind die äußerste Grenze (`nach_24_stunden_verspaetet`, `rechtzeitig_nur_unverzueglich`,
   `gast_24_stunden_grenze`):** Nach mehr als 24 Stunden ist die Anmeldung immer verspätet; innerhalb davon nur rechtzeitig, wenn sie
-  unverzüglich war (Wertung).
-* **Langzeitgast im Hotel hat eine Nachfrist, der Gast in einer Wohnung nach dem Wortlaut nicht (`wohnung_ohne_nachfrist`,
-  `langzeitgast_grenze`):** Für jedes gültige Datum ab 2000 gilt (Lesart: § 3 Abs 1 läuft in der Wohnung ab der Unterkunftnahme): Wer sich an dem Tag meldet, den § 5 Abs 2 dem Hotelgast lässt
+  unverzüglich war (Wertung). **Lesart** von „unverzüglich, jedenfalls aber innerhalb von 24 Stunden“ (keine Rechtsprechung zu § 5
+  gefunden); ob eine verspätete Anmeldung strafbar ist (Verschulden, § 22), ist nicht modelliert.
+* **Die Nachfrist des § 5 Abs 2 reicht über die Frist des § 3 Abs 1 hinaus (`wohnung_ohne_nachfrist`,
+  `langzeitgast_grenze`):** Für jedes gültige Datum ab 2000 gilt (Rechnung; Lesart: § 3 Abs 1 läuft in der Wohnung ab der
+  Unterkunftnahme, das gilt sicher nur für den, der dort von Anfang an meldepflichtig ist): Wer sich an dem Tag meldet, den § 5 Abs 2 dem Hotelgast lässt
   (der dritte Tag nach Ablauf der zwei Monate), wäre in einer Wohnung nach § 3 Abs 1 verspätet. Ob § 5 Abs 2 sinngemäß gilt,
   wenn sich ein unentgeltlicher Aufenthalt in einer Wohnung erst nachträglich über zwei Monate verlängert, sagt das Gesetz nicht.
 * **Reisegruppe (`reisegruppe_grenzen`, `reiseleiter_meldet_sich`):** Ab acht Gästen, mit Sammelliste und höchstens zwei Wochen
   (14 Tage, Lesart) sind die Mitglieder von der Anmeldung nach § 5 Abs 1 ausgenommen; für den Reiseleiter gilt diese Ausnahme
   nie.
 * **Brücke (`fahrzeug_wie_istWohnung`):** `meldepflicht` und `istWohnung` zählen die drei Tage des § 1 Abs 4 gleich.
+* **Offen-Ausgänge (`meldepflicht_monoton_exakt`, `gastAnmeldung_monoton_exakt`, `mitUnterbrechung_monoton`):** Wer eine
+  offene Wertung entscheidet, ändert nie ein entschiedenes Ergebnis; bei „unentgeltlich“ und „unverzüglich“ ist ein offenes
+  Ergebnis genau dann offen, wenn die beiden Entscheidungen verschieden ausgehen (Schnittstelle `Grundlagen.WertungSchnittstelle`).
 
 **Annahmen:** (1) Zeitpunkte sind ganze Tage seit einem beliebigen Bezugstag; „innerhalb von drei
 Tagen danach“ heißt „höchstens 3 Tage nach dem Tag der Unterkunftnahme“, die Fristberechnung nach dem
@@ -476,7 +483,9 @@ theorem spitze_nicht_leer (ws : List Wohnsitz) (w : Wohnsitz) (hw : w ∈ kandid
 
 /-- Befund (für jede Liste von Wohnsitzen): Das Modell findet genau dann keinen Hauptwohnsitz, wenn an keinem Wohnsitz die
     sachliche Voraussetzung des § 1 Abs 7 (Mittelpunkt der Lebensbeziehungen) zutrifft. Ein hohes Naheverhältnis allein
-    macht keinen Hauptwohnsitz, und sobald ein Mittelpunkt besteht, kommt nie `keiner` heraus. -/
+    macht keinen Hauptwohnsitz, und sobald ein Mittelpunkt besteht, kommt nie `keiner` heraus. `mittelpunkt` ist ein
+    vorbestehender Parameter vom Typ `Bool`: `false` ist eine entschiedene Verneinung, kein „noch nicht entschieden“; das Modell
+    hat hier keinen Offen-Ausgang. -/
 theorem keiner_iff (ws : List Wohnsitz) :
     hauptwohnsitz ws = .keiner ↔ ∀ w ∈ ws, w.mittelpunkt = false := by
   rw [hauptwohnsitz_eq]
@@ -577,7 +586,9 @@ inductive Ausnahme where
   | angehalten
   /-- Abs 3 Z 1: schon anderswo gemeldet, in einer Wohnung nicht länger als zwei Monate unentgeltlich Unterkunft. -/
   | unentgeltlichZweiMonate
-  /-- Abs 3 Z 2. -/
+  /-- Abs 3 Z 2. Nach dem Wortlaut ohne Höchstdauer; nach VwGH 2002/05/0929 ist die Bestimmung auf bloß vorübergehende
+      Aufenthalte zugeschnitten (im Reklamationsverfahren). Das Modell prüft die Dauer nicht: Für einen langen Aufenthalt ist
+      dieser Ausgang nicht gesichert (siehe Kopf). -/
   | pflegling
   /-- Abs 3 Z 3. -/
   | heim
@@ -595,7 +606,8 @@ inductive Meldepflicht where
       Wohnung, § 2 Abs 1 ist nicht erfüllt. -/
   | keineWohnung
   /-- Das Ergebnis hängt an einer offenen Wertung: ob die Unterkunft unentgeltlich gewährt wird (Abs 3 Z 1), oder in
-      `mitUnterbrechung`, ob die Unterkunft aufgegeben wurde. -/
+      `mitUnterbrechung`, ob die Unterkunft aufgegeben wurde. In `mitUnterbrechung` auch dann, wenn zwei Abschnitte verschiedene
+      Angaben haben und keiner für sich zu melden ist: das ist eine Grenze des Modells, keine offene Wertung. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -949,7 +961,8 @@ def gastAnmeldung (minuten : Nat) (unverzueglich : Grundlagen.Wertung.Wertung) :
     | .nein => .verspaetet
     | .offen => .offen
 
-/-- Befund (für jede Wertung): Nach mehr als 24 Stunden ist die Anmeldung verspätet, auch wenn der Grund der Verzögerung
+/-- Befund (für jede Wertung; ausgewiesen: entfaltet den ersten Zweig von `gastAnmeldung`): Nach mehr als 24 Stunden ist die
+    Anmeldung verspätet, auch wenn der Grund der Verzögerung
     entschuldbar wäre; die Wertung „unverzüglich“ kann die Höchstfrist nur verkürzen, nie verlängern. -/
 theorem nach_24_stunden_verspaetet (m : Nat) (u : Grundlagen.Wertung.Wertung) (h : 24 * 60 < m) :
     gastAnmeldung m u = .verspaetet := by
@@ -998,8 +1011,8 @@ theorem lt_plusMonate (d : Grundlagen.Datum) (n : Nat) (hn : 1 ≤ n) (hd : d.gu
   simp only [Grundlagen.Datum.schluessel, Grundlagen.Datum.plusMonate] at k1 k2 k3 ⊢
   omega
 
-/-- Befund (für jedes gültige Datum ab 2000; Lesart des Wortlauts): Der Langzeitgast im Hotel hat eine Nachfrist, der
-    unentgeltliche Gast in einer Wohnung nach dem Wortlaut nicht. Bewiesen ist die Rechnung: der Tag, den § 5 Abs 2 lässt, liegt
+/-- Befund (für jedes gültige Datum ab 2000, eine Rechnung): Die Nachfrist des § 5 Abs 2 für den Langzeitgast im Hotel reicht
+    über die Frist des § 3 Abs 1 hinaus. Bewiesen ist die Rechnung: der Tag, den § 5 Abs 2 lässt, liegt
     nach dem letzten Tag der Frist des § 3 Abs 1. Dass für den Gast in einer Wohnung, der länger als zwei Monate bleibt, die
     Frist des § 3 Abs 1 ab der Unterkunftnahme gilt, ist die Lesart des Modells. Für den Gast in einer Wohnung, für den die Ausnahme des § 2 Abs 3 Z 1 nicht greift, gilt
     § 3 Abs 1: drei Tage nach der Unterkunftnahme. Wer sich erst an dem Tag anmeldet, den § 5 Abs 2 dem Hotelgast lässt, ist
@@ -1050,7 +1063,8 @@ structure Reisegruppe where
 def reisegruppeAusgenommen (g : Reisegruppe) (istReiseleiter : Bool) : Bool :=
   !istReiseleiter && 8 ≤ g.gaeste && g.sammelliste && g.tage ≤ 14
 
-/-- Befund (für jede Reisegruppe): Die Ausnahme für Reisegruppen gilt für den Reiseleiter nie. Andere Ausnahmen (etwa § 5
+/-- Befund (für jede Reisegruppe; ausgewiesen: entfaltet `reisegruppeAusgenommen`): Die Ausnahme für Reisegruppen gilt für den
+    Reiseleiter nie. Andere Ausnahmen (etwa § 5
     Abs 3 Satz 1 für den familiären Verbund oder § 2 Abs 2 Z 2) bleiben für ihn möglich. -/
 theorem reiseleiter_meldet_sich (g : Reisegruppe) : reisegruppeAusgenommen g true = false := by
   simp [reisegruppeAusgenommen]
@@ -1063,5 +1077,116 @@ theorem reisegruppe_grenzen :
     familieAusgenommen .ja true = .ja ∧ familieAusgenommen .ja false = .nein ∧
     familieAusgenommen .offen true = .offen ∧ familieAusgenommen .nein true = .nein := by
   decide
+
+/-! ## Schnittstelle für die Offen-Ausgänge (`Grundlagen.WertungSchnittstelle`) -/
+
+section Schnittstelle
+open Grundlagen.WertungSchnittstelle
+open Grundlagen.Wertung (Wertung)
+
+/-- Hilfssatz: Die Wertung „unentgeltlich“ wirkt nur im letzten Zweig von `meldepflicht`. Entweder hängt das Ergebnis nicht an
+    ihr und ist ohne sie entschieden, oder es ist bei offener Wertung `offen` und folgt sonst der Wertung (`ja`: ausgenommen
+    nach § 2 Abs 3 Z 1, `nein`: zu melden). -/
+theorem meldepflicht_wertung (a : Aufnahme) (u : Wertung) :
+    (meldepflicht { a with unentgeltlich := u } = meldepflicht { a with unentgeltlich := .offen } ∧
+        meldepflicht { a with unentgeltlich := .offen } ≠ .offen) ∨
+      (meldepflicht { a with unentgeltlich := .offen } = .offen ∧
+        meldepflicht { a with unentgeltlich := u } =
+          (match u with | .ja => .ausgenommen .unentgeltlichZweiMonate | .nein => .pflicht | .offen => .offen)) := by
+  simp only [meldepflicht, hoechstensDreiTage, hoechstensZweiMonate]
+  by_cases hc0 : (a.art == Unterkunft.fahrzeugOderZelt && decide (a.ende.toTag ≤ a.beginn.toTag + 3)) = true <;> (try simp only [Bool.not_eq_true] at hc0) <;> simp only [hc0, Bool.false_eq_true, ite_true, ite_false, true_and, ne_eq, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc1 : (a.art != Unterkunft.beherbergungsbetrieb && decide (a.ende.toTag ≤ a.beginn.toTag + 3)) = true <;> (try simp only [Bool.not_eq_true] at hc1) <;> simp only [hc1, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc2 : (a.gruppe == Personengruppe.staatsgast) = true <;> (try simp only [Bool.not_eq_true] at hc2) <;> simp only [hc2, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc3 : (a.art != Unterkunft.beherbergungsbetrieb && a.gruppe == Personengruppe.amtssitzausweis) = true <;> (try simp only [Bool.not_eq_true] at hc3) <;> simp only [hc3, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc4 : (a.gruppe == Personengruppe.angehalten) = true <;> (try simp only [Bool.not_eq_true] at hc4) <;> simp only [hc4, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc5 : (!a.anderswoGemeldet) = true <;> (try simp only [Bool.not_eq_true] at hc5) <;> simp only [hc5, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc6 : (a.gruppe == Personengruppe.pflegling) = true <;> (try simp only [Bool.not_eq_true] at hc6) <;> simp only [hc6, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc7 : (a.gruppe == Personengruppe.minderjaehrigImHeim) = true <;> (try simp only [Bool.not_eq_true] at hc7) <;> simp only [hc7, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc8 : (a.gruppe == Personengruppe.gemeinschaftsunterkunft) = true <;> (try simp only [Bool.not_eq_true] at hc8) <;> simp only [hc8, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  by_cases hc9 : (a.art != Unterkunft.beherbergungsbetrieb && decide (a.ende.toTag ≤ (a.beginn.plusMonate 2).toTag)) = true <;> (try simp only [Bool.not_eq_true] at hc9) <;> simp only [hc9, Bool.false_eq_true, ite_true, ite_false, true_and, reduceCtorEq, not_false_eq_true, true_or] <;>
+  cases u <;> simp
+
+/-- Hilfssatz: Ist die Wertung „unentgeltlich“ entschieden, ist `meldepflicht` nie `offen`. -/
+theorem meldepflicht_nie_offen (a : Aufnahme) (u : Wertung) (hu : u ≠ .offen) :
+    meldepflicht { a with unentgeltlich := u } ≠ .offen := by
+  rcases meldepflicht_wertung a u with ⟨h1, h2⟩ | ⟨_, h1⟩
+  · rw [h1]; exact h2
+  · rw [h1]; cases u <;> simp_all
+
+/-- `Meldepflicht` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `offen`. -/
+instance : Verfeinerbar Meldepflicht := Verfeinerbar.flach Meldepflicht.offen
+
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Für jede Unterkunftnahme ist `meldepflicht` als Funktion der Wertung
+    „unentgeltlich“ (§ 2 Abs 3 Z 1) monoton: Wer sie entscheidet, macht aus `offen` ein entschiedenes Ergebnis und ändert nie ein
+    entschiedenes. Der Offen-Ausgang ist exakt: Ist das Ergebnis offen, gehen `ja` (ausgenommen) und `nein` (zu melden)
+    verschieden aus. -/
+theorem meldepflicht_monoton_exakt (a : Aufnahme) :
+    Monoton (fun u => meldepflicht { a with unentgeltlich := u }) ∧
+      Exakt (fun u => meldepflicht { a with unentgeltlich := u }) := by
+  refine ⟨?_, ?_⟩
+  · intro v v' h
+    show meldepflicht { a with unentgeltlich := v } = .offen ∨
+      meldepflicht { a with unentgeltlich := v } = meldepflicht { a with unentgeltlich := v' }
+    rcases h with h | h
+    · subst h
+      rcases meldepflicht_wertung a v' with ⟨h', _⟩ | ⟨ho, _⟩
+      · exact Or.inr h'.symm
+      · exact Or.inl ho
+    · subst h; exact Or.inr rfl
+  · intro v ho
+    have ho' : meldepflicht { a with unentgeltlich := v } = .offen := Decidable.of_not_not ho
+    have hv : v = .offen := by
+      cases v
+      · exact absurd ho' (meldepflicht_nie_offen a .ja (by decide))
+      · exact absurd ho' (meldepflicht_nie_offen a .nein (by decide))
+      · rfl
+    subst hv
+    have hj := meldepflicht_nie_offen a .ja (by decide)
+    have hn := meldepflicht_nie_offen a .nein (by decide)
+    have hj' := meldepflicht_wertung a .ja
+    have hn' := meldepflicht_wertung a .nein
+    refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, hj, hn, ?_⟩
+    show ¬ (_ = Meldepflicht.offen ∨ _ = _)
+    rcases hj' with ⟨h1, _⟩ | ⟨_, h1⟩ <;> rcases hn' with ⟨h2, _⟩ | ⟨_, h2⟩ <;> simp_all
+
+/-- `GastAnmeldung` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `offen`. -/
+instance : Verfeinerbar GastAnmeldung := Verfeinerbar.flach GastAnmeldung.offen
+
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Für jede Zeit bis zur Anmeldung ist `gastAnmeldung` als Funktion der
+    Wertung „unverzüglich“ (§ 5 Abs 1) monoton, und ihr Offen-Ausgang ist exakt (`ja`: rechtzeitig, `nein`: verspätet). -/
+theorem gastAnmeldung_monoton_exakt (m : Nat) :
+    Monoton (gastAnmeldung m) ∧ Exakt (gastAnmeldung m) := by
+  refine ⟨?_, ?_⟩
+  · intro v v' h
+    show gastAnmeldung m v = .offen ∨ gastAnmeldung m v = gastAnmeldung m v'
+    rcases h with h | h
+    · subst h; by_cases hm : 24 * 60 < m <;> simp [gastAnmeldung, hm]
+    · subst h; exact Or.inr rfl
+  · intro v ho
+    have ho' : gastAnmeldung m v = .offen := Decidable.of_not_not ho
+    have hm : ¬ 24 * 60 < m := by
+      intro hm; simp [gastAnmeldung, hm] at ho'
+    have hv : v = .offen := by
+      cases v <;> simp only [gastAnmeldung, hm, ite_false, reduceCtorEq] at ho' ⊢
+    subst hv
+    refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩ <;>
+      simp [gastAnmeldung, hm, Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden]
+
+/-- **Satz (Monotonie, Schnittstelle):** Für alle zwei Abschnitte ist `mitUnterbrechung` als Funktion der Wertung „aufgegeben“
+    monoton. Exakt ist der Offen-Ausgang hier nicht immer: `offen` kann auch von der Wertung „unentgeltlich“ in einem Abschnitt
+    oder von verschiedenen Angaben der Abschnitte kommen (siehe `Meldepflicht.offen`); dann entscheidet „aufgegeben“ allein nicht. -/
+theorem mitUnterbrechung_monoton (vor nach : Aufnahme) : Monoton (mitUnterbrechung vor nach) := by
+  intro v v' h
+  show mitUnterbrechung vor nach v = .offen ∨ mitUnterbrechung vor nach v = mitUnterbrechung vor nach v'
+  rcases h with h | h
+  · subst h
+    simp only [mitUnterbrechung]
+    generalize zusammen (meldepflicht vor) (meldepflicht nach) = g
+    generalize (if gleicheAngaben vor nach = true then meldepflicht { vor with ende := nach.ende }
+      else if (g == Meldepflicht.pflicht) = true then Meldepflicht.pflicht else Meldepflicht.offen) = s
+    by_cases hs : s = g <;> cases v' <;> simp_all
+  · subst h; exact Or.inr rfl
+
+end Schnittstelle
 
 end AustrianLawLean.MeldeG.Meldepflicht
