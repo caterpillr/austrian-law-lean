@@ -169,9 +169,12 @@ theorem anna_entlassung_ueber_das_ende_hinaus :
 
 open ArbVG.Kuendigungsanfechtung in
 /-- Anna: sechs Jahre (72 Monate) im Betrieb, Betriebsrat widerspricht, wesentliche Interessen
-    beeinträchtigt (Krankenstand, Alter, Arbeitsmarkt). -/
+    beeinträchtigt (Krankenstand, Alter, Arbeitsmarkt). Annahme: Die Firma hat keine Rechtfertigung durch Person
+    oder Betrieb nachgewiesen (`personRechtfertigt` und `betriebRechtfertigt` `nein`; seit AP 209c Gruppe 7 sind
+    sie Wertungen, ohne Angabe `offen`). -/
 def annaKuendigung : Kuendigung :=
-  { monateImBetrieb := 72, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja }
+  { monateImBetrieb := 72, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja,
+    personRechtfertigt := .nein, betriebRechtfertigt := .nein }
 
 open ArbVG.Kuendigungsanfechtung in
 /-- Teil 3: Der Betriebsrat wurde am Tag 10 verständigt; die Kündigung am Tag 21 ist nach der
@@ -191,9 +194,9 @@ theorem anna_anfechtung :
     rechtzeitig .widerspruch .arbeitnehmer 0 22 = false ∧
     letzterTag .keineStellungnahme .arbeitnehmer 0 = some 14 ∧
     ausgang annaKuendigung = .unwirksamWegenSozialwidrigkeit ∧
-    ausgang { annaKuendigung with betriebRechtfertigt := true, sozialvergleichHaerter := true }
+    ausgang { annaKuendigung with betriebRechtfertigt := .ja, sozialvergleichHaerter := .ja }
       = .unwirksamWegenSozialwidrigkeit ∧
-    ausgang { annaKuendigung with betriebRechtfertigt := true }
+    ausgang { annaKuendigung with betriebRechtfertigt := .ja, sozialvergleichHaerter := .nein }
       = .ohneErfolgImModell .gerechtfertigtDurchBetrieb ∧
     ausgang { annaKuendigung with brStellung := .zustimmung }
       = .ohneErfolgImModell .ausgeschlossenDurchZustimmung := by
@@ -203,14 +206,18 @@ open ArbVG.Kuendigungsanfechtung in
 /-- Teil 3: Wegen eines verpönten Motivs (hier lit i, offene Ansprüche geltend gemacht) wäre die
     Kündigung auch bei Zustimmung des Betriebsrats und unter sechs Monaten anfechtbar, außer ein
     anderes Motiv ist wahrscheinlicher (in der zweiten Rechnung entscheidet dann die Sozialwidrigkeit; Annahme: die wesentlichen
-    Interessen sind beeinträchtigt, `wesentlicheInteressenBeeintraechtigt := ja`). -/
+    Interessen sind beeinträchtigt, `wesentlicheInteressenBeeintraechtigt := ja`; Annahme in der ersten Rechnung: kein
+    wahrscheinlicheres anderes Motiv, `anderesMotivWahrscheinlicher := nein`; bei den Wertungen der Sozialprüfung,
+    die in der zweiten Rechnung nicht vorkommen, ohne Rechtfertigung). -/
 theorem anna_motiv :
     ausgang { monateImBetrieb := 3, brStellung := .zustimmung,
-              motiv := some .anspruchsgeltendmachung, wesentlicheInteressenBeeintraechtigt := .ja }
+              motiv := some .anspruchsgeltendmachung, anderesMotivWahrscheinlicher := .nein,
+              wesentlicheInteressenBeeintraechtigt := .ja }
       = .unwirksamWegenMotiv .anspruchsgeltendmachung ∧
     ausgang { monateImBetrieb := 72, brStellung := .widerspruch,
-              motiv := some .anspruchsgeltendmachung, anderesMotivWahrscheinlicher := true,
-              wesentlicheInteressenBeeintraechtigt := .ja } = .unwirksamWegenSozialwidrigkeit := by
+              motiv := some .anspruchsgeltendmachung, anderesMotivWahrscheinlicher := .ja,
+              wesentlicheInteressenBeeintraechtigt := .ja, personRechtfertigt := .nein, betriebRechtfertigt := .nein }
+      = .unwirksamWegenSozialwidrigkeit := by
   decide
 
 /-- Teil 4: Beginn 2020: Abfertigung neu. Bei Kündigung durch die Firma (83 Beitragsmonate, der

@@ -142,10 +142,12 @@ def kuendigung : Kuendigungsschutz.Beendigung :=
   { tag := ⟨2027, 2, 20⟩, erlassung := ⟨2027, 2, 10⟩, mitteilungAnArbeitgeber := some ⟨2027, 2, 12⟩ }
 
 /-- Jonas' Kündigungsanfechtung nach ArbVG: 30 Monate im Betrieb, der Betriebsrat widerspricht, wesentliche
-    Interessen sind beeinträchtigt, der Betriebsinhaber weist nichts nach; kein verpöntes Motiv
+    Interessen sind beeinträchtigt, der Betriebsinhaber weist nichts nach (`personRechtfertigt` und
+    `betriebRechtfertigt` `nein`; seit AP 209c Gruppe 7 Wertungen, ohne Angabe `offen`); kein verpöntes Motiv
     behauptet. -/
 def anfechtung : ArbVG.Kuendigungsanfechtung.Kuendigung :=
-  { monateImBetrieb := 30, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja }
+  { monateImBetrieb := 30, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja,
+    personRechtfertigt := .nein, betriebRechtfertigt := .nein }
 
 /-- Teil 5: Die Kündigung vom 20. Februar 2027 ist ohne Zustimmung des Gerichts rechtsunwirksam; der
     Schutz endet am 4. Februar 2028 (ein Monat nach der Entlassung am 4. Jänner), die Kündigungsfrist

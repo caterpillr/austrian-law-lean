@@ -152,8 +152,11 @@ def behelfeW (mangel : Bool) (herstellung : Abhilfelage) (g : Sekundaergruende) 
       Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool herstellung.moeglich)
         (Grundlagen.Wertung.Wertung.nicht herstellung.unverhaeltnismaessigAbsolut)
     else .nein
-  | .preisminderung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden && gegenZahlung)
-  | .aufloesung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden && !(gegenZahlung && geringfuegigErwiesen))
+  | .preisminderung => if mangel && gegenZahlung then g.vorhanden else .nein
+  | .aufloesung =>
+    if mangel then
+      Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool (!(gegenZahlung && geringfuegigErwiesen))) g.vorhanden
+    else .nein
   | .verbesserung => .nein
   | .austausch => .nein
 
@@ -220,12 +223,12 @@ def aufloesungsfristEnde (aenderungTag : Nat) (informationZugangTag : Option Nat
     aber Auflösung auch bei geringfügigem Mangel; bei Zahlung Minderung, aber keine Auflösung bei erwiesener
     Geringfügigkeit. -/
 theorem unbezahlt_aufloesung_auch_bei_geringfuegigem_mangel (h : Abhilfelage) (g : Sekundaergruende)
-    (hg : g.vorhanden = true) :
+    (hg : g.vorhanden = .ja) :
     Behelf.preisminderung ∉ behelfeFeststehend true h g false true ∧
     Behelf.aufloesung ∈ behelfeFeststehend true h g false true ∧
     Behelf.preisminderung ∈ behelfeFeststehend true h g true true ∧
     Behelf.aufloesung ∉ behelfeFeststehend true h g true true := by
-  simp [behelfeFeststehend, behelfeW, hg, Grundlagen.Wertung.Wertung.ofBool]
+  simp [behelfeFeststehend, behelfeW, hg, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
 
 /-- Befund (§ 19 Abs 2): Bei einem laufenden Abo trägt der Unternehmer die Beweislast, solange es läuft. -/
 theorem abo_unternehmer_beweislast (n m : Nat) (h : m ≤ n) :
@@ -272,7 +275,7 @@ theorem beispiele_beweislage :
     kostenlosen App gegen Daten. Der Aufwand der Herstellung ist hier ausdrücklich nicht unverhältnismäßig
     (`Behelfe.beideMoeglich`). -/
 theorem beispiele_behelfe :
-    behelfeFeststehend true Behelfe.beideMoeglich {} true false = [.herstellung] ∧
+    behelfeFeststehend true Behelfe.beideMoeglich Behelfe.keineGruende true false = [.herstellung] ∧
     behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } true false =
       [.herstellung, .preisminderung, .aufloesung] ∧
     behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } false false =
@@ -288,8 +291,8 @@ theorem beispiele_behelfe :
 theorem behelfe_offen_beispiel :
     behelfeFeststehend true {} { unternehmerVerweigert := true } true false = [.preisminderung, .aufloesung] ∧
     behelfeOffen true {} { unternehmerVerweigert := true } true false = [.herstellung] ∧
-    behelfeOffen true Behelfe.unmoeglich {} true false = [] ∧
-    behelfeFeststehend true { moeglich := false } {} true false = [] := by
+    behelfeOffen true Behelfe.unmoeglich Behelfe.keineGruende true false = [] ∧
+    behelfeFeststehend true { moeglich := false } Behelfe.keineGruende true false = [] := by
   decide
 
 /-- **Satz (Monotonie, `behelfeW`):** Entscheidet man den Aufwand der Herstellung, verfeinert sich für jeden Behelf die

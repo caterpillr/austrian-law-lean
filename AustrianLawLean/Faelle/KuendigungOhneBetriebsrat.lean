@@ -100,9 +100,9 @@ theorem teil3_ohne_betriebsrat :
   decide +kernel
 
 /-- Teil 3, Sozialwidrigkeit: Frau Berger ist seit 72 Monaten im Betrieb; die Wartezeit von sechs Monaten steht der Anfechtung nicht entgegen, und der Betriebsrat hat nicht zugestimmt. Ob wesentliche Interessen
-beeinträchtigt sind und ob der Betriebsinhaber Gründe nachweist, entscheidet das Gericht; hier angenommen: beeinträchtigt, kein Nachweis (Annahme dieser Beispielrechnung). -/
+beeinträchtigt sind und ob der Betriebsinhaber Gründe nachweist, entscheidet das Gericht; hier angenommen: beeinträchtigt, kein Nachweis durch Person oder Betrieb (`personRechtfertigt` und `betriebRechtfertigt` `nein`; Annahme dieser Beispielrechnung). -/
 theorem teil3_sozial :
-    sozial { monateImBetrieb := 72, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := .ja } = .sozialwidrig := by
+    sozial { monateImBetrieb := 72, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := .ja, personRechtfertigt := .nein, betriebRechtfertigt := .nein } = .sozialwidrig := by
   decide
 
 /-- Teil 4 (Abwandlung mit Betriebsrat): am 2. März 2026 verständigt (Lage: Betriebsrat besteht): Kündigung am 9. März zu früh, am 10. März nicht wegen des Vorverfahrens; ohne Verständigung rechtsunwirksam (Lesart);

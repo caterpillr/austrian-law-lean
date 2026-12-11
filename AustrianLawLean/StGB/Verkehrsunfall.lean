@@ -217,13 +217,17 @@ def sorgfaltswidrig (v : Fahrverhalten) : Bool :=
     (`ofBool (sorgfaltswidrig v)`); die übrigen drei Wertungen (`vorhersehbar`, `zurechenbar`,
     `befaehigtUndZumutbar`, § 6 Abs 1 StGB) gibt der Aufrufer ausdrücklich an (ohne Voreinstellung;
     `offen` heißt: nicht entschieden); `rausch` bleibt `keiner` (daher ist `taetigkeitVorhersehbar := offen`
-    unerheblich), alle anderen Parameter bleiben bei ihren Voreinstellungen. -/
+    unerheblich), alle anderen Parameter bleiben bei ihren Voreinstellungen. **Annahme (AP 209c Gruppe 7):** Das Verhalten ist
+    nicht „ungewöhnlich und auffallend sorgfaltswidrig“ im Sinn des § 6 Abs 3 StGB (`auffallendSorgfaltswidrig := nein`, also
+    keine grobe Fahrlässigkeit); das stand früher still in der Voreinstellung `geradezuWahrscheinlich := false` und steht jetzt
+    sichtbar da. -/
 def zuSachverhalt (v : Fahrverhalten)
     (vorhersehbar zurechenbar befaehigt : Grundlagen.Wertung.Wertung) : Sachverhalt :=
   { sorgfaltswidrig := Grundlagen.Wertung.Wertung.ofBool (sorgfaltswidrig v),
     vorhersehbar := vorhersehbar,
     zurechenbar := zurechenbar,
-    befaehigtUndZumutbar := befaehigt }
+    befaehigtUndZumutbar := befaehigt,
+    auffallendSorgfaltswidrig := .nein }
 
 /-- Befund: Die Lesart des OGH ist enger als der Wortlaut: Wer nach der Rechtsprechung vertrauen darf, darf
     es auch nach dem Wortlaut allein. -/
@@ -391,13 +395,13 @@ theorem rausch_nach_stvo_beispiele :
 
 /-- Befund: Mit 1,3 ‰ und vorhersehbar bevorstehender Autofahrt (`taetigkeitVorhersehbar := ja`) führt eine
     leicht fahrlässige Tötung (angenommen als Wertungen `ja`: `sorgfaltswidrig`, `vorhersehbar`,
-    `zurechenbar`, `befaehigtUndZumutbar`) zu § 81 Abs 2 (bis 3 Jahre); bleibt `taetigkeitVorhersehbar`
+    `zurechenbar`, `befaehigtUndZumutbar`; ausdrücklich nicht grob: `auffallendSorgfaltswidrig := nein`) zu § 81 Abs 2 (bis 3 Jahre); bleibt `taetigkeitVorhersehbar`
     offen, ergibt sich `rauschQualifikationOffen .n80Abs1`. Mit 0,7 ‰ bei sonst gleichen Umständen gilt
     § 80 Abs 1 (bis 1 Jahr). -/
 theorem alkohol_hebt_strafrahmen :
     let sv (m : Messung) : Sachverhalt :=
       { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
-        rausch := rauschNachStVO {} m, taetigkeitVorhersehbar := .ja }
+        auffallendSorgfaltswidrig := .nein, rausch := rauschNachStVO {} m, taetigkeitVorhersehbar := .ja }
     beurteile .ab2016 (sv (.blut 130)) = .norm .n81Abs2 ∧
     beurteile .ab2016 { sv (.blut 130) with taetigkeitVorhersehbar := .offen }
       = .rauschQualifikationOffen .n80Abs1 ∧

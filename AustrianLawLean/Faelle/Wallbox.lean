@@ -158,9 +158,9 @@ theorem wesentliche_beeintraechtigung :
     Verkehrs und angenommener Schadlosigkeit (`keineSchaedigung := ja`) ist sie ersetzbar. -/
 theorem schnellladen_im_fall :
     fiktion (.ladestation false) verstaendigung none heute = .nichtAnwendbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
                  beeintraechtigungMoeglich := .ja } = .erforderlichVerweigerbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := true,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .ja,
                  beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
       = .erforderlichErsetzbar := by
   decide

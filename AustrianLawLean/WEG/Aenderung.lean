@@ -1,6 +1,7 @@
 import AustrianLawLean.WEG.Frist
 import AustrianLawLean.WEG.Beschluss
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Änderungen durch einen Wohnungseigentümer, Zustimmungsfiktion, Ladestationen (§ 16 WEG 2002)
@@ -124,9 +125,18 @@ Auch das wichtige Interesse (`wichtigesInteresse`, Abs 2 Z 2) ist seit AP 209c e
 (früher `Bool := false`); `z2Wertung` verknüpft es nach Kleene („oder“) mit der Tatsachenseite von Z 2 (keine allgemeinen Teile,
 Übung des Verkehrs, „jedenfalls“-Änderung): Steht die Tatsachenseite fest, ist Z 2 erfüllt, auch bei offenem wichtigem
 Interesse (`wichtiges_interesse_offen`); wo das wichtige Interesse entschieden ist, rechnet alles wie bisher (`z2Wertung_wie_bisher`).
-Die übrigen Felder von
-`Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen; `uebungDesVerkehrs`
-und `anschlussUnmoeglich` konservativ gegen Ersetzbarkeit). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
+Seit AP 209c Gruppe 7 sind auch „entspricht der Übung des Verkehrs“ (`uebungDesVerkehrs`, Abs 2 Z 2, unbestimmter
+Rechtsbegriff) und „Anschluss an eine bestehende Einrichtung nicht zumutbar“ (neues Feld `anschlussUnzumutbar`, Abs 2 Z 2 Satz 2
+zum Rundfunkempfang) Wertungen mit Voreinstellung `offen` (`uebungDesVerkehrs` früher `Bool := false`). Das frühere Feld
+`anschlussUnmoeglich` vermengte die Tatsache („nicht möglich“) mit der Wertung („nicht zumutbar“); es bleibt als Tatsache
+(`Bool := false`, nur für den Rundfunkempfang von Belang), die Zumutbarkeit ist das neue Feld `anschlussUnzumutbar`
+(Tat- und Rechtsfrage getrennt). `z2Wertung` ist ein Kleene-„oder“ der Tatsachenseite und der drei Wertungen
+`uebungDesVerkehrs`, `wichtigesInteresse` und (nur beim Rundfunkempfang) `anschlussUnzumutbar`; jede kommt genau einmal vor.
+Damit ist `ersetzbarW` ein read-once-Ausdruck von sechs Wertungen und exakt (`ersetzbarW_monoton_exakt`, Issue #807): Die
+Ersetzbarkeit ist genau dann offen, wenn zwei Verfeinerungen der Wertungen verschieden ausgehen (`Verfeinerbar`-Instanz auf
+`Aenderung`). Bei entschiedenen Wertungen rechnet `z2Wertung` wie die frühere Bool-Fassung (`z2Wertung_wie_bisher`). Die übrigen
+Felder von `Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen,
+`anschlussUnmoeglich` als Tatsache, konservativ gegen Ersetzbarkeit). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
 `uebersandt` und `rechtsfolgenGenannt` `Bool := true` (ohne gegenteilige Angabe in Richtung `zustimmungFingiert`), bei `Widerspruch`
 bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
 
@@ -197,7 +207,8 @@ def fiktionsfaehig : Art → Bool
 
 /-- § 16 Abs 2 Z 2 Satz 2: Für diese Änderungen darf die Zustimmung wegen der Inanspruchnahme
     allgemeiner Teile „jedenfalls“ nicht verweigert werden. Beim Rundfunkempfang nur, wenn der Anschluss
-    an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist (`anschlussUnmoeglich`).
+    an eine bestehende Einrichtung nicht möglich (`anschlussUnmoeglich`, Tatsache) oder nicht zumutbar ist; die
+    Unzumutbarkeit (Wertung, `Aenderung.anschlussUnzumutbar`) steht nicht in dieser Bool-Funktion, sondern in `z2Wertung`.
     Die steckerfertige Kleinsterzeugungsanlage am Balkon ist eine Photovoltaikanlage am Balkon im Sinn
     des Satzes; das ist Anwendung (Lehre), der Wortlaut nennt sie in Abs 2 nicht eigens. -/
 def jedenfallsNichtVerweigerbar (a : Art) (anschlussUnmoeglich : Bool) : Bool :=
@@ -213,8 +224,9 @@ def jedenfallsNichtVerweigerbar (a : Art) (anschlussUnmoeglich : Bool) : Bool :=
 /-! ## Zustimmung (Abs 2) -/
 
 /-- Eine geplante Änderung. Die Wertungen sind Parameter. `beeintraechtigungMoeglich`, `keineSchaedigung`,
-    `wesentlichUndDauernd` und `zumutbar` sind vom Typ `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`
-    (nicht entschieden; früher `Bool := true` beziehungsweise `Bool := false`). -/
+    `uebungDesVerkehrs`, `wichtigesInteresse`, `anschlussUnzumutbar`, `wesentlichUndDauernd` und `zumutbar` sind vom Typ
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen` (nicht entschieden; früher `Bool := true` beziehungsweise
+    `Bool := false`). -/
 structure Aenderung where
   art : Art
   /-- Abs 2 Satz 2: Eine Beeinträchtigung schutzwürdiger Interessen anderer Wohnungseigentümer ist
@@ -226,15 +238,20 @@ structure Aenderung where
   keineSchaedigung : Grundlagen.Wertung.Wertung := .offen
   /-- Abs 2 Satz 3 Z 2: Allgemeine Teile der Liegenschaft werden in Anspruch genommen. -/
   allgemeineTeile : Bool := false
-  /-- Z 2: Die Änderung entspricht der Übung des Verkehrs (konservative Voreinstellung `false`). -/
-  uebungDesVerkehrs : Bool := false
+  /-- Z 2: Die Änderung entspricht der Übung des Verkehrs (unbestimmter Rechtsbegriff, Wertung; Voreinstellung `offen`, nicht
+      entschieden; seit AP 209c Gruppe 7 `Wertung`, früher `Bool := false`; zählt nur bei allgemeinen Teilen). -/
+  uebungDesVerkehrs : Grundlagen.Wertung.Wertung := .offen
   /-- Z 2: Die Änderung dient einem wichtigen Interesse des Wohnungseigentümers (unbestimmter Rechtsbegriff, Wertung;
       Voreinstellung `offen`, nicht entschieden; seit AP 209c `Wertung`, früher `Bool := false`; zählt nur bei
       allgemeinen Teilen). -/
   wichtigesInteresse : Grundlagen.Wertung.Wertung := .offen
-  /-- Z 2 (Rundfunk): Der Anschluss an eine bestehende Einrichtung ist nicht möglich oder nicht
-      zumutbar (konservative Voreinstellung `false`). -/
+  /-- Z 2 (Rundfunk): Der Anschluss an eine bestehende Einrichtung ist technisch nicht möglich (Tatsache; konservative
+      Voreinstellung `false`; seit AP 209c Gruppe 7 ohne den Teil „nicht zumutbar“, siehe `anschlussUnzumutbar`). -/
   anschlussUnmoeglich : Bool := false
+  /-- Z 2 (Rundfunk): Der Anschluss an eine bestehende Einrichtung ist nicht zumutbar (unbestimmter Rechtsbegriff, Wertung;
+      Voreinstellung `offen`, nicht entschieden; zählt nur beim Rundfunkempfang; neu seit AP 209c Gruppe 7, früher mit dem Feld
+      `anschlussUnmoeglich` vermengt). -/
+  anschlussUnzumutbar : Grundlagen.Wertung.Wertung := .offen
   /-- Z 3: Wohnungseigentums- oder Zubehörobjekte anderer Wohnungseigentümer werden in Anspruch
       genommen. -/
   fremdeObjekte : Bool := false
@@ -246,45 +263,68 @@ structure Aenderung where
   zumutbar : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Verfeinerung einer `Aenderung`: alle Tatsachenfelder stimmen überein, und jede der fünf Wertungen
-    (`beeintraechtigungMoeglich`, `keineSchaedigung`, `wichtigesInteresse`, `wesentlichUndDauernd`, `zumutbar`) wird im Sinn von
+/-- Verfeinerung einer `Aenderung`: alle Tatsachenfelder stimmen überein, und jede der sieben Wertungen
+    (`beeintraechtigungMoeglich`, `keineSchaedigung`, `uebungDesVerkehrs`, `wichtigesInteresse`, `wesentlichUndDauernd`,
+    `zumutbar`, `anschlussUnzumutbar`) wird im Sinn von
     `Grundlagen.Wertung.Wertung.Verfeinert` verfeinert. -/
 def Aenderung.Verfeinert (a a' : Aenderung) : Prop :=
   a.art = a'.art ∧
   a.allgemeineTeile = a'.allgemeineTeile ∧
-  a.uebungDesVerkehrs = a'.uebungDesVerkehrs ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.uebungDesVerkehrs a'.uebungDesVerkehrs ∧
   Grundlagen.Wertung.Wertung.Verfeinert a.wichtigesInteresse a'.wichtigesInteresse ∧
   a.anschlussUnmoeglich = a'.anschlussUnmoeglich ∧
   a.fremdeObjekte = a'.fremdeObjekte ∧
   Grundlagen.Wertung.Wertung.Verfeinert a.beeintraechtigungMoeglich a'.beeintraechtigungMoeglich ∧
   Grundlagen.Wertung.Wertung.Verfeinert a.keineSchaedigung a'.keineSchaedigung ∧
   Grundlagen.Wertung.Wertung.Verfeinert a.wesentlichUndDauernd a'.wesentlichUndDauernd ∧
-  Grundlagen.Wertung.Wertung.Verfeinert a.zumutbar a'.zumutbar
+  Grundlagen.Wertung.Wertung.Verfeinert a.zumutbar a'.zumutbar ∧
+  Grundlagen.Wertung.Wertung.Verfeinert a.anschlussUnzumutbar a'.anschlussUnzumutbar
 
-/-- Z 2 als Wertung: Kleene-„oder“ aus der Tatsachenseite (ohne allgemeine Teile, Übung des Verkehrs oder eine der
-    „jedenfalls“-Änderungen: `ja`) und der Wertung `wichtigesInteresse`. Steht die Tatsachenseite fest (`ja`), ist Z 2 `ja`,
-    auch bei offenem wichtigem Interesse („feststehend schlägt offen“); sonst entscheidet `wichtigesInteresse`: `ja`, `nein`
-    oder `offen`. -/
+/-- Z 2, Rundfunkzweig: Beim Rundfunkempfang zählt die Unzumutbarkeit des Anschlusses an eine bestehende Einrichtung
+    (Wertung `anschlussUnzumutbar`), sonst nichts (`nein`). -/
+def Aenderung.rundfunkZweig (a : Aenderung) : Grundlagen.Wertung.Wertung :=
+  if a.art = .rundfunkEmpfang then a.anschlussUnzumutbar else .nein
+
+/-- Z 2 als Wertung: Kleene-„oder“ aus der Tatsachenseite (ohne allgemeine Teile oder eine der „jedenfalls“-Änderungen: `ja`)
+    und den drei Wertungen `uebungDesVerkehrs`, `wichtigesInteresse` und (beim Rundfunkempfang) `anschlussUnzumutbar`. Steht die
+    Tatsachenseite fest (`ja`), ist Z 2 `ja`, auch bei offenen Wertungen („feststehend schlägt offen“); sonst ist Z 2 `ja`, wenn
+    eine der Wertungen `ja` ist, `nein`, wenn alle `nein` sind, und sonst `offen`. -/
 def z2Wertung (a : Aenderung) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder
-    (Grundlagen.Wertung.Wertung.ofBool
-      (!a.allgemeineTeile || a.uebungDesVerkehrs ||
-        jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich))
-    a.wichtigesInteresse
+    (Grundlagen.Wertung.Wertung.ofBool (!a.allgemeineTeile || jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich))
+    (Grundlagen.Wertung.Wertung.oder a.uebungDesVerkehrs
+      (Grundlagen.Wertung.Wertung.oder a.wichtigesInteresse a.rundfunkZweig))
 
-/-- **Satz (Verhalten wie bisher, AP 209c):** Ist das wichtige Interesse entschieden, rechnet `z2Wertung` wie die frühere
-    Bool-Fassung (`!allgemeineTeile || uebungDesVerkehrs || wichtigesInteresse || jedenfalls`, mit `wichtigesInteresse = ja`
-    als `true`). Nur bei `offen` kommt etwas Neues dazu: Z 2 ist dann `offen`, außer die Tatsachenseite steht fest (`ja`). -/
-theorem z2Wertung_wie_bisher (a : Aenderung) (h : a.wichtigesInteresse ≠ .offen) :
+/-- **Satz (Verhalten wie bisher, AP 209c):** Sind Übung des Verkehrs, wichtiges Interesse und Zumutbarkeit des Anschlusses
+    entschieden, rechnet `z2Wertung` wie die frühere Bool-Fassung (`!allgemeineTeile || uebungDesVerkehrs || wichtigesInteresse ||
+    jedenfalls`, mit `ja` als `true` und dem früher vermengten Feld `anschlussUnmoeglich` als „unmöglich oder unzumutbar“). Nur
+    bei `offen` kommt etwas Neues dazu: Z 2 ist dann `offen`, außer die Tatsachenseite oder eine entschiedene Wertung steht
+    auf `ja` fest. -/
+theorem z2Wertung_wie_bisher (a : Aenderung) (h : a.wichtigesInteresse ≠ .offen) (hu : a.uebungDesVerkehrs ≠ .offen)
+    (hz : a.anschlussUnzumutbar ≠ .offen) :
     z2Wertung a = Grundlagen.Wertung.Wertung.ofBool
-      (!a.allgemeineTeile || a.uebungDesVerkehrs || decide (a.wichtigesInteresse = .ja) ||
-        jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich) := by
-  unfold z2Wertung
+      (!a.allgemeineTeile || decide (a.uebungDesVerkehrs = .ja) || decide (a.wichtigesInteresse = .ja) ||
+        jedenfallsNichtVerweigerbar a.art (a.anschlussUnmoeglich || decide (a.anschlussUnzumutbar = .ja))) := by
+  unfold z2Wertung Aenderung.rundfunkZweig
+  have hj : ∀ b : Bool, jedenfallsNichtVerweigerbar a.art b =
+      if a.art = .rundfunkEmpfang then b else jedenfallsNichtVerweigerbar a.art false := by
+    intro b
+    cases a.art <;> simp [jedenfallsNichtVerweigerbar]
+  rw [hj a.anschlussUnmoeglich, hj (a.anschlussUnmoeglich || decide (a.anschlussUnzumutbar = .ja))]
   have hw : a.wichtigesInteresse = .ja ∨ a.wichtigesInteresse = .nein := by
     cases hx : a.wichtigesInteresse <;> simp_all
-  rcases hw with hw | hw <;> rw [hw] <;>
-    cases hb : (!a.allgemeineTeile || a.uebungDesVerkehrs || jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich) <;>
-    simp [Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.ofBool, hb]
+  have hu' : a.uebungDesVerkehrs = .ja ∨ a.uebungDesVerkehrs = .nein := by
+    cases hx : a.uebungDesVerkehrs <;> simp_all
+  have hz' : a.anschlussUnzumutbar = .ja ∨ a.anschlussUnzumutbar = .nein := by
+    cases hx : a.anschlussUnzumutbar <;> simp_all
+  by_cases hr : a.art = .rundfunkEmpfang
+  · rcases hw with hw | hw <;> rcases hu' with hu' | hu' <;> rcases hz' with hz' | hz' <;>
+      cases a.allgemeineTeile <;> cases a.anschlussUnmoeglich <;>
+      simp [hr, hw, hu', hz', Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.ofBool]
+  · rcases hw with hw | hw <;> rcases hu' with hu' | hu' <;>
+      cases a.allgemeineTeile <;> cases hjf : jedenfallsNichtVerweigerbar a.art false <;>
+      simp [hr, hw, hu', Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Z 3 als Wertung: ohne fremde Objekte `ja`; sonst Kleene-„und“ aus `nicht wesentlichUndDauernd` und
     `zumutbar` (§ 16 Abs 2 Z 3: keine wesentliche und dauernde Beeinträchtigung und bei billiger Abwägung
@@ -312,13 +352,15 @@ def ersetzbarW (a : Aenderung) : Grundlagen.Wertung.Wertung :=
     `ersetzbarW a'` das Ergebnis `ersetzbarW a`. -/
 theorem ersetzbarW_mono {a a' : Aenderung} (hv : a.Verfeinert a') :
     Grundlagen.Wertung.Wertung.Verfeinert (ersetzbarW a) (ersetzbarW a') := by
-  rcases hv with ⟨hart, hallg, hueb, hwich, hans, hfremd, _, hks, hwes, hzum⟩
+  rcases hv with ⟨hart, hallg, hueb, hwich, hans, hfremd, _, hks, hwes, hzum, hunz⟩
   unfold ersetzbarW
   apply Grundlagen.Wertung.Wertung.und_mono hks
   apply Grundlagen.Wertung.Wertung.und_mono
-  · unfold z2Wertung
-    simp only [hart, hallg, hueb, hans]
-    exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hwich
+  · unfold z2Wertung Aenderung.rundfunkZweig
+    simp only [hart, hallg, hans]
+    exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+      (Grundlagen.Wertung.Wertung.oder_mono hueb
+        (Grundlagen.Wertung.Wertung.oder_mono hwich (by split <;> first | exact hunz | exact Grundlagen.Wertung.Wertung.verfeinert_refl _)))
   · unfold z3Wertung
     simp only [hfremd]
     split
@@ -336,11 +378,12 @@ theorem ersetzbarW_bestimmt_bleibt {a a' : Aenderung} (hv : a.Verfeinert a') (hb
 theorem ersetzbarW_bleibt (a : Aenderung) (w : Grundlagen.Wertung.Wertung) (h : a.zumutbar = .offen)
     (hb : ersetzbarW a ≠ .offen) : ersetzbarW { a with zumutbar := w } = ersetzbarW a :=
   ersetzbarW_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
-      by rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ hb
+      by rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ hb
 
 /-- Brauchen die anderen Wohnungseigentümer zuzustimmen? -/
 inductive Zustimmung where
@@ -381,7 +424,7 @@ theorem zustimmung_bestimmt_bleibt {a a' : Aenderung} (hv : a.Verfeinert a')
     (h1 : zustimmung a ≠ .erforderlichkeitOffen) (h2 : zustimmung a ≠ .erforderlichErsetzungOffen) :
     zustimmung a' = zustimmung a := by
   have hm := ersetzbarW_mono hv
-  rcases hv with ⟨_, _, _, _, _, _, hbm, _, _, _⟩
+  rcases hv with ⟨_, _, _, _, _, _, hbm, _, _, _, _⟩
   cases hbm0 : a.beeintraechtigungMoeglich with
   | offen =>
     exfalso; apply h1; simp [zustimmung, hbm0]
@@ -413,9 +456,9 @@ theorem zustimmung_bestimmt_bleibt {a a' : Aenderung} (hv : a.Verfeinert a')
 theorem wallbox_ersetzbar :
     zustimmung { art := .ladestation true, allgemeineTeile := true,
                  beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichErsetzbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
                  beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichVerweigerbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
                  beeintraechtigungMoeglich := .ja } = .erforderlichVerweigerbar ∧
     zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .ja,
                  beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } = .erforderlichErsetzbar ∧
@@ -455,7 +498,7 @@ theorem zumutbar_offen_bleibt_nein :
     ersetzbarW { a with keineSchaedigung := .nein, zumutbar := .nein } = .nein ∧
     zustimmung a = .erforderlichVerweigerbar ∧
     ersetzbarW { art := .sonstige, keineSchaedigung := .nein } = .nein ∧
-    ersetzbarW { art := .sonstige, allgemeineTeile := true, wichtigesInteresse := .nein } = .nein := by decide
+    ersetzbarW { art := .sonstige, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein } = .nein := by decide
 
 /-- **Beispiel (was bei offener Wertung feststeht, `ja`-Zweig, AP 177):** Betrifft die Änderung keine fremden
     Objekte und schädigt sie nicht (`keineSchaedigung := ja`), ist die Zustimmung ersetzbar, gleich wie die
@@ -474,7 +517,7 @@ theorem zumutbar_offen_bleibt_ja :
     eine „jedenfalls“-Änderung (Langsamladen) und eine Änderung ohne allgemeine Teile sind auch bei offenem wichtigem
     Interesse ersetzbar, eine Schädigung (Z 1) macht die Zustimmung auch dann unersetzbar. -/
 theorem wichtiges_interesse_offen :
-    let a : Aenderung := { art := .ladestation false, allgemeineTeile := true,
+    let a : Aenderung := { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein,
                            beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
     a.wichtigesInteresse = .offen ∧ z2Wertung a = .offen ∧ ersetzbarW a = .offen ∧
     zustimmung a = .erforderlichErsetzungOffen ∧
@@ -482,8 +525,101 @@ theorem wichtiges_interesse_offen :
     zustimmung { a with wichtigesInteresse := .nein } = .erforderlichVerweigerbar ∧
     zustimmung { a with art := .ladestation true } = .erforderlichErsetzbar ∧
     zustimmung { a with allgemeineTeile := false } = .erforderlichErsetzbar ∧
-    zustimmung { a with uebungDesVerkehrs := true } = .erforderlichErsetzbar ∧
+    zustimmung { a with uebungDesVerkehrs := .ja } = .erforderlichErsetzbar ∧
     zustimmung { a with keineSchaedigung := .nein } = .erforderlichVerweigerbar := by decide
+
+/-- Die Änderung als Eingabe (Schnittstelle `Grundlagen.WertungSchnittstelle`, AP 209c Gruppe 7, Issue #807): `a'` verfeinert `a`
+    im Sinn von `Aenderung.Verfeinert`; entschieden heißt: keine der sieben Wertungen (`beeintraechtigungMoeglich`,
+    `keineSchaedigung`, `uebungDesVerkehrs`, `wichtigesInteresse`, `wesentlichUndDauernd`, `zumutbar`, `anschlussUnzumutbar`) ist
+    `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Aenderung :=
+  ⟨Aenderung.Verfeinert,
+   fun a => a.beeintraechtigungMoeglich ≠ .offen ∧ a.keineSchaedigung ≠ .offen ∧ a.uebungDesVerkehrs ≠ .offen ∧
+     a.wichtigesInteresse ≠ .offen ∧ a.wesentlichUndDauernd ≠ .offen ∧ a.zumutbar ≠ .offen ∧
+     a.anschlussUnzumutbar ≠ .offen⟩
+
+/-- **Satz (Monotonie, `ersetzbarW`, Schnittstelle):** Entscheidet man offene Wertungen, verfeinert sich die Ersetzbarkeit. -/
+theorem ersetzbarW_monoton : Grundlagen.WertungSchnittstelle.Monoton ersetzbarW := fun _ _ h => ersetzbarW_mono h
+
+/-- Hilfssatz: `entscheideWertung` verteilt sich über eine Fallunterscheidung. -/
+private theorem entscheideWertung_ite (c : Prop) [Decidable c] (x y w : Grundlagen.Wertung.Wertung) :
+    Grundlagen.WertungSchnittstelle.entscheideWertung (if c then x else y) w =
+      if c then Grundlagen.WertungSchnittstelle.entscheideWertung x w
+      else Grundlagen.WertungSchnittstelle.entscheideWertung y w := by
+  split <;> rfl
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (Exaktheit, `ersetzbarW`, AP 209c Gruppe 7, Issue #807):** Ist die Ersetzbarkeit offen, gibt es zwei Verfeinerungen der
+    Wertungen, die sie zu `ja` und zu `nein` entscheiden: `keineSchaedigung`, `uebungDesVerkehrs`, `wichtigesInteresse`,
+    `anschlussUnzumutbar` und `zumutbar` werden in dieselbe Richtung entschieden, `wesentlichUndDauernd` (unter „nicht“) in die
+    Gegenrichtung. Jede dieser Wertungen kommt in `ersetzbarW` genau einmal vor (read-once: `Exakt.entscheide`). -/
+theorem ersetzbarW_exakt : Exakt ersetzbarW := by
+  refine Exakt.entscheide
+    (fun pos a => { a with
+      keineSchaedigung := entscheideWertung a.keineSchaedigung (Grundlagen.Wertung.Wertung.ofBool pos)
+      uebungDesVerkehrs := entscheideWertung a.uebungDesVerkehrs (Grundlagen.Wertung.Wertung.ofBool pos)
+      wichtigesInteresse := entscheideWertung a.wichtigesInteresse (Grundlagen.Wertung.Wertung.ofBool pos)
+      anschlussUnzumutbar := entscheideWertung a.anschlussUnzumutbar (Grundlagen.Wertung.Wertung.ofBool pos)
+      zumutbar := entscheideWertung a.zumutbar (Grundlagen.Wertung.Wertung.ofBool pos)
+      wesentlichUndDauernd := entscheideWertung a.wesentlichUndDauernd (Grundlagen.Wertung.Wertung.ofBool (!pos)) })
+    ?_ ?_
+  · intro pos a
+    exact ⟨rfl, rfl, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+  · intro pos a
+    unfold ersetzbarW z2Wertung z3Wertung Aenderung.rundfunkZweig
+    dsimp only
+    rw [entscheideWertung_und, entscheideWertung_und, entscheideWertung_oder, entscheideWertung_ofBool,
+      entscheideWertung_oder, entscheideWertung_oder, entscheideWertung_ite, entscheideWertung_ite,
+      entscheideWertung_und, entscheideWertung_nicht]
+    rfl
+
+/-- **Satz (Monotonie und Exaktheit, `ersetzbarW`, Schnittstelle):** Die Ersetzbarkeit der Zustimmung ist offen genau dann, wenn
+    zwei Verfeinerungen der Wertungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem ersetzbarW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton ersetzbarW ∧ Grundlagen.WertungSchnittstelle.Exakt ersetzbarW :=
+  ⟨ersetzbarW_monoton, ersetzbarW_exakt⟩
+
+/-- **Satz (Vollständigkeit, `ersetzbarW`):** Sind alle Wertungen der Änderung entschieden, ist die Ersetzbarkeit entschieden. -/
+theorem ersetzbarW_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig ersetzbarW := by
+  rintro a ⟨_, hks, hue, hwi, hwes, hzu, hun⟩
+  show ersetzbarW a ≠ .offen
+  unfold ersetzbarW z2Wertung z3Wertung Aenderung.rundfunkZweig
+  have hr : (if a.art = .rundfunkEmpfang then a.anschlussUnzumutbar else .nein) ≠ Grundlagen.Wertung.Wertung.offen := by
+    split <;> first | exact hun | decide
+  revert hks hue hwi hwes hzu hr
+  generalize (if a.art = .rundfunkEmpfang then a.anschlussUnzumutbar else .nein) = r
+  cases a.keineSchaedigung <;> cases a.uebungDesVerkehrs <;> cases a.wichtigesInteresse <;> cases r <;>
+    cases a.fremdeObjekte <;> cases a.wesentlichUndDauernd <;> cases a.zumutbar <;>
+    cases (!a.allgemeineTeile || jedenfallsNichtVerweigerbar a.art a.anschlussUnmoeglich) <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht,
+      Grundlagen.Wertung.Wertung.ofBool]
+
+/-- **Beispiel (offene Übung des Verkehrs und offene Zumutbarkeit des Anschlusses, AP 209c Gruppe 7):** Bei einer Schnellladestation
+    an allgemeinen Teilen hängt die Ersetzbarkeit an Übung des Verkehrs und wichtigem Interesse: Sind beide offen, ist sie offen;
+    ist eine `ja`, ist sie `ja`; sind beide `nein`, ist sie `nein`; die Tatsachenseite („jedenfalls“, keine allgemeinen Teile)
+    schlägt beide offenen Wertungen. Beim Rundfunkempfang kommt es auf die Zumutbarkeit des Anschlusses an: Ist der Anschluss
+    technisch nicht möglich (`anschlussUnmoeglich := true`), ist die Zustimmung ersetzbar, gleich wie die Zumutbarkeit
+    ausfällt; sonst hängt es an `anschlussUnzumutbar`. -/
+theorem uebung_anschluss_offen_beispiele :
+    let a : Aenderung := { art := .ladestation false, allgemeineTeile := true, beeintraechtigungMoeglich := .ja,
+                           keineSchaedigung := .ja }
+    let r : Aenderung := { art := .rundfunkEmpfang, allgemeineTeile := true, uebungDesVerkehrs := .nein,
+                           wichtigesInteresse := .nein, beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
+    ersetzbarW a = .offen ∧ ersetzbarW { a with uebungDesVerkehrs := .ja } = .ja ∧
+    ersetzbarW { a with wichtigesInteresse := .ja } = .ja ∧
+    ersetzbarW { a with uebungDesVerkehrs := .nein } = .offen ∧
+    ersetzbarW { a with wichtigesInteresse := .nein } = .offen ∧
+    ersetzbarW { a with uebungDesVerkehrs := .nein, wichtigesInteresse := .nein } = .nein ∧
+    ersetzbarW { a with uebungDesVerkehrs := .offen, art := .ladestation true } = .ja ∧
+    ersetzbarW { a with allgemeineTeile := false } = .ja ∧
+    ersetzbarW r = .offen ∧ ersetzbarW { r with anschlussUnzumutbar := .ja } = .ja ∧
+    ersetzbarW { r with anschlussUnzumutbar := .nein } = .nein ∧
+    ersetzbarW { r with anschlussUnmoeglich := true } = .ja ∧
+    ersetzbarW { r with art := .sonstige } = .nein ∧
+    zustimmung { a with beeintraechtigungMoeglich := .ja } = .erforderlichErsetzungOffen := by
+  decide
 
 /-- `ersetzbarW_bleibt`, `ersetzbarW_bestimmt_bleibt` und `zustimmung_bestimmt_bleibt` auf konkrete
     Beispiele angewendet (Nicht-Leerheit der Annahmen: offene Wertung wird echt verfeinert, Ergebnis steht
@@ -496,31 +632,34 @@ example : ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDau
                        keineSchaedigung := .ja, zumutbar := .ja } =
     ersetzbarW { art := .sonstige, fremdeObjekte := true, wesentlichUndDauernd := .ja } :=
   ersetzbarW_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
-      Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
+      Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
     (by decide)
 
 example : zustimmung { art := .sonstige, beeintraechtigungMoeglich := .nein, keineSchaedigung := .nein } =
     zustimmung { art := .sonstige, beeintraechtigungMoeglich := .nein } :=
   zustimmung_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
     (by decide) (by decide)
 
-example : zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+example : zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
                        beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja } =
-    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
                  beeintraechtigungMoeglich := .ja } :=
   zustimmung_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
     (by decide) (by decide)
@@ -543,7 +682,7 @@ theorem schaedigung_blockiert_immer (a : Aenderung) (h : a.keineSchaedigung = .n
     sind, immer ersetzbar: Übung oder wichtiges Interesse brauchen die Ladestation nicht. -/
 theorem langsamladen_immer_ersetzbar (a : Aenderung) (hart : a.art = .ladestation true)
     (hs : a.keineSchaedigung = .ja) (hf : a.fremdeObjekte = false) : ersetzbarW a = .ja := by
-  simp [ersetzbarW, z2Wertung, z3Wertung, hart, hs, hf, jedenfallsNichtVerweigerbar,
+  simp [ersetzbarW, z2Wertung, z3Wertung, Aenderung.rundfunkZweig, hart, hs, hf, jedenfallsNichtVerweigerbar,
     Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Mehrkosten für die Erhaltung allgemeiner Teile trägt der Änderer nur, wenn die Änderung allgemeine
@@ -927,7 +1066,7 @@ theorem wallbox_ausgang :
       = .gerichtlicheErsetzungMoeglich ∧
     ausgang { wallbox with keineSchaedigung := .nein } [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩
       = .zustimmungFehlt ∧
-    ausgang { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
+    ausgang { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := .nein, wichtigesInteresse := .nein,
               beeintraechtigungMoeglich := .ja }
       [(zugangJaenner, .widerspruch)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
 
@@ -940,7 +1079,8 @@ example :
     ausgang a [(zugangJaenner, .still)] ⟨2027, 3, 10⟩ =
     ausgang a [({ zugang := ⟨2027, 1, 10⟩ }, .still)] ⟨2027, 3, 10⟩ :=
   ausgang_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,

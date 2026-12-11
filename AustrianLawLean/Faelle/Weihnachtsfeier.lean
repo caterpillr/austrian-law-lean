@@ -95,7 +95,7 @@ theorem gerhard_strafrahmen :
     (beurteile .ab2016 { gerhard with rausch := rauschNachStVO {} (.atemluft 30) }).strafdrohung
       = some (.freiheitsstrafeMonate 0 12) ∧
     beurteile .ab2016 { gerhard with rausch := .keiner, auffallendSorgfaltswidrig := .ja,
-                                     geradezuWahrscheinlich := true }
+                                     geradezuWahrscheinlich := .ja }
       = .norm .n81Abs1 := by
   decide
 
