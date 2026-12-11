@@ -79,8 +79,10 @@ Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, s
 
 * **Vierzehn Tage, wenn alles da ist (`ohne_maengel_14_tage`):** Mit Informationen und Formblatt endet die Frist 14 Tage
   nach dem späteren von Abschluss und Erhalt des Vertragsdokuments.
-* **Jeder Mangel verlängert, aber begrenzt (`frist_zwischen_14_tagen_und_jahr`):** Für jede Lage endet die Frist
-  (in beiden Lesarten) frühestens 14 Tage nach dem Beginn und spätestens ein Jahr und 14 Tage danach.
+* **Jeder Mangel verlängert, aber begrenzt (`mangel_verlaengert`, `frist_zwischen_14_tagen_und_jahr`):** Für jede
+  geordnete Lage (Annahme `Lage.geordnet`: drei Monate nicht vor dem Beginn, ein Jahr nicht vor den drei Monaten) endet
+  die Frist in beiden Lesarten frühestens 14 Tage nach dem Beginn und spätestens ein Jahr und 14 Tage danach; liegt ein
+  Mangel vor, endet sie (bei mehr als null Tagen Nachholfrist) später als 14 Tage nach dem Beginn.
 * **Späteres Nachholen verschiebt nie nach vorn, außer in der Lesart `kumulativ` (`spaeteres_nachholen_nie_frueher`,
   `kumulativ_zusatzmangel_verkuerzt`):** Erhält der Verbraucher die Informationen später, endet die Frist nach der Lesart
   `getrennt` nie früher (für alle Tage). Nach der Lesart `kumulativ` kann ein zusätzlicher Informationsmangel die Frist
@@ -88,8 +90,8 @@ Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, s
   24. Oktober 2027. Das spricht gegen diese Lesart, entscheidet die Frage aber nicht (keine Quelle).
 * **Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ändert nichts (`nachholen_am_grenztag_gleich`):**
   Nachholen am letzten Tag der drei Monate und gar nicht nachholen ergeben dasselbe Fristende.
-* **Offen nur im Zusammentreffen (`offen_nur_bei_beiden_maengeln`):** Das Modell gibt nur dann kein festes Fristende,
-  wenn Informationen und Formblatt beide fehlten; `zusammentreffen_offen` zeigt, dass der Fall eintritt.
+* **Offen nur im Zusammentreffen (`offen_nur_bei_beiden_maengeln`):** Das Modell gibt für eine geordnete Lage nur dann
+  kein festes Fristende, wenn Informationen und Formblatt beide fehlten; `zusammentreffen_offen` zeigt, dass der Fall eintritt.
 * **Einheitliche Frist für den Tauschvertrag (`tausch_folgt_teilzeit`):** Wurde der Tauschsystemvertrag gleichzeitig
   angeboten, endet seine Rücktrittsfrist mit der des Teilzeitnutzungsvertrags, auch wenn er später unterschrieben wurde.
 * **Rücktritt nimmt Kredit und Nebenverträge mit, Vermittlung nicht (`erstreckung_ausgaenge`):** § 13 gilt nur für den
@@ -99,7 +101,7 @@ Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, s
 ## Nicht modelliert
 
 * Verschiebung des Fristendes auf den nächsten Werktag; Zugang und Beweis der Rücktrittserklärung; Form des Rücktritts
-  (§ 10 Abs 1 Satz 1, Abs 2) nur als Feststellung `formGewahrt`.
+  (§ 10 Abs 1 Satz 1, Abs 2) nur als Feststellung (Parameter von `rechtzeitig`).
 * Was „nicht vollständig“ zur Verfügung gestellte Informationen sind (§ 9 Abs 1): Feststellung, eingegeben als Tag des
   vollständigen Erhalts.
 * § 6 Abs 4 (Hinweis und gesonderte Unterschrift) hat im Gesetz keine eigene Fristfolge; Verletzung nur über § 18 Abs 1 Z 5
@@ -287,6 +289,34 @@ theorem frist_zwischen_14_tagen_und_jahr (l : Lage) (h : l.geordnet) :
   have a := beginnNach_zwischen l.beginn l.grenzeInfo l.info h1
   have c := beginnNach_zwischen l.beginn l.grenzeFormblatt l.formblatt (Nat.le_trans h1 h2)
   simp only [endeKumulativ, endeGetrennt]
+  split <;> omega
+
+/-- **Befund (ein Mangel verlängert):** Für jede geordnete Lage mit mehr als null Tagen Nachholfrist gilt: Fehlten die
+    Informationen oder das Rücktrittsformular bei Fristbeginn, endet die Frist in beiden Lesarten später als 14 Tage nach
+    dem Beginn. -/
+theorem mangel_verlaengert (l : Lage) (h : l.geordnet) (hb : l.beginn < l.grenzeInfo)
+    (hm : infoMangel l = true ∨ formMangel l = true) :
+    l.beginn + 14 < endeKumulativ l ∧ l.beginn + 14 < endeGetrennt l := by
+  obtain ⟨_, h2⟩ := h
+  have hi : infoMangel l = true → l.beginn < beginnNach l.beginn l.grenzeInfo l.info := by
+    intro hi
+    simp only [infoMangel] at hi
+    cases hio : l.info with
+    | none => simp only [beginnNach]; omega
+    | some e => simp [hio] at hi; simp only [beginnNach]; omega
+  have hf : formMangel l = true → l.beginn < beginnNach l.beginn l.grenzeFormblatt l.formblatt := by
+    intro hf
+    simp only [formMangel] at hf
+    cases hfo : l.formblatt with
+    | none => simp only [beginnNach]; omega
+    | some e => simp [hfo] at hf; simp only [beginnNach]; omega
+  have hg : l.beginn + 14 < endeGetrennt l := by
+    simp only [endeGetrennt]
+    rcases hm with hm | hm
+    · have := hi hm; omega
+    · have := hf hm; omega
+  refine ⟨?_, hg⟩
+  simp only [endeKumulativ]
   split <;> omega
 
 /-- **Satz (Monotonie):** Kommen die Informationen später, endet die Frist nach der Lesart `getrennt` nie früher, für alle

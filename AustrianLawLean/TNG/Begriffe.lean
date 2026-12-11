@@ -39,7 +39,7 @@ Richtlinie 2008/122/EG des Europäischen Parlaments und des Rates vom 14. Januar
 ## Rechtsprechung
 
 Abfragen im RIS am 11. 12. 2026 (`ris.py judikatur`, Justiz): Normen „TNG 2011 §8“, „TNG 2011 §10“, „TNG 2011 §11“,
-„TNG §8“; Suchworte „Teilzeitnutzungsgesetz 2011“, „TNG 2011“, „Nutzungsvergünstigungsvertrag“, „Teilzeitnutzung
+„TNG §8“, im Review nachgefragt „TNG 2011 §9“ und „TNG 2011 §12“; Suchworte „Teilzeitnutzungsgesetz 2011“, „TNG 2011“, „Nutzungsvergünstigungsvertrag“, „Teilzeitnutzung
 Rücktrittsfrist“: **kein Treffer**; beim VwGH Norm „TNG 2011 §18“ und Suchwort „Teilzeitnutzungsvertrag“: kein Treffer.
 Zum TNG 2011 selbst fand sich also keine höchstgerichtliche Entscheidung. Die Suchworte „Time-Sharing“ (19 Treffer),
 „Teilzeitnutzungsrecht“ und „Teilzeitnutzungsgesetz“ führen zu Rechtssätzen des OGH zum Time-Sharing aus der Zeit des
@@ -72,12 +72,13 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 
 ## Befunde
 
-* **Zwei Gesetze nach dem Abschlusstag (`fassung_grenze`):** Ein Vertrag vom 22. Februar 2011 fällt unter das TNG 1997,
-  einer vom 23. Februar 2011 unter das TNG 2011; maßgeblich ist der Abschluss, nicht die Nutzung (§ 19 Abs 1 und 2).
-* **„Mehr als ein Jahr“ zählt die Verlängerung mit (`verlaengerung_zaehlt`):** Ein Vertrag über genau ein Jahr ist kein
-  Teilzeitnutzungsvertrag; dasselbe Jahr mit einer vertraglichen Verlängerungsmöglichkeit ist einer (§ 2 Abs 2). Für
-  jeden Vertrag über eine Nutzung gilt: Wer die Verlängerung einrechnet, kommt nie aus dem Gesetz heraus
-  (`spaeteres_ende_bleibt_erfasst`).
+* **Zwei Gesetze nach dem Abschlusstag (`fassung_grenze`):** Ein Teilzeitnutzungsvertrag vom 22. Februar 2011 fällt unter
+  das TNG 1997, einer vom 23. Februar 2011 unter das TNG 2011; maßgeblich ist der Abschluss, nicht die Nutzung (§ 19 Abs 1
+  und 2). Für die anderen drei Vertragsarten vor dem 23. Februar 2011 ordnet § 19 keines der beiden Gesetze an (`none`).
+* **„Mehr als ein Jahr“ zählt die Verlängerung mit (`dauer_grenze`, `spaeteres_ende_bleibt_erfasst`):** Ein Vertrag über
+  genau ein Jahr ist kein Teilzeitnutzungsvertrag, einer über ein Jahr und einen Tag schon. Die Verlängerungsmöglichkeit
+  (§ 2 Abs 2) geht im Modell als späterer letzter Tag ein (Eingabe, siehe Feld `letzterTag`); für jeden Vertrag gilt:
+  Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
 * **Veräußerbar heißt nicht auflösbar (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645 gibt es bei einem
   übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu marktgerechten Bedingungen
   möglich ist, gleich wie die übrigen Umstände liegen. Ist die Verkaufsmöglichkeit nicht entschieden, kann das Modell nur
@@ -117,14 +118,6 @@ inductive Fassung where
 /-- Der Tag des Inkrafttretens, 23. Februar 2011 (§ 19 Abs 1 Satz 1). -/
 def inkrafttreten : Datum := ⟨2011, 2, 23⟩
 
-/-- § 19 Abs 1 Satz 2 und Abs 2 Satz 2: maßgeblich ist der Tag des Vertragsabschlusses. -/
-def fassung (abschluss : Datum) : Fassung :=
-  if inkrafttreten.toTag ≤ abschluss.toTag then .tng2011 else .tng1997
-
-/-- **Grenze beidseitig (§ 19):** Abschluss am 22. Februar 2011: TNG 1997; am 23. Februar 2011: TNG 2011. -/
-theorem fassung_grenze :
-    fassung ⟨2011, 2, 22⟩ = .tng1997 ∧ fassung ⟨2011, 2, 23⟩ = .tng2011 := by decide
-
 /-! ## Vertragsarten (§ 1, § 2) -/
 
 /-- Die vier Vertragsarten des § 1 Abs 1, bestimmt in § 2 Abs 1 Z 1 bis 4. -/
@@ -139,8 +132,26 @@ inductive Vertragsart where
   | vermittlung
   deriving DecidableEq, Repr
 
-/-- Ein Vertrag, wie ihn § 1 und § 2 Abs 1 beschreiben. Die Begriffe des KSchG und die Wertungen „wiederkehrend“ und
-    „begrenzter Zeitraum“ gehen als Feststellungen ein. -/
+/-- § 19 Abs 1 Satz 2 und Abs 2 Satz 2: maßgeblich ist der Tag des Vertragsabschlusses. Ab 23. Februar 2011 gilt das
+    TNG 2011 für alle vier Vertragsarten; davor das TNG 1997 nur für Teilzeitnutzungsverträge. `none`: § 19 ordnet für
+    diesen Vertrag keines der beiden Gesetze an (das TNG 1997 selbst ist nicht modelliert). -/
+def fassung (art : Vertragsart) (abschluss : Datum) : Option Fassung :=
+  if inkrafttreten.toTag ≤ abschluss.toTag then some .tng2011
+  else if art = .teilzeitnutzung then some .tng1997
+  else none
+
+/-- **Grenze beidseitig (§ 19):** Teilzeitnutzungsvertrag am 22. Februar 2011: TNG 1997; am 23. Februar 2011: TNG 2011.
+    Ein Nutzungsvergünstigungsvertrag vom 22. Februar 2011: keines der beiden (§ 19 Abs 2 nennt nur
+    Teilzeitnutzungsverträge). -/
+theorem fassung_grenze :
+    fassung .teilzeitnutzung ⟨2011, 2, 22⟩ = some .tng1997 ∧
+    fassung .teilzeitnutzung ⟨2011, 2, 23⟩ = some .tng2011 ∧
+    fassung .nutzungsverguenstigung ⟨2011, 2, 22⟩ = none ∧
+    fassung .nutzungsverguenstigung ⟨2011, 2, 23⟩ = some .tng2011 := by decide
+
+/-- Ein Vertrag, wie ihn § 1 und § 2 Abs 1 beschreiben. Die Begriffe des KSchG und die Vertragsinhalte „wiederkehrend“
+    und „begrenzter Zeitraum“ gehen als Feststellungen (Tatsachen aus dem Vertrag) ein; wer sie für zweifelhaft hält,
+    muss sie vorher entscheiden, das Modell hat dafür keinen Offen-Ausgang. -/
 structure Vertrag where
   /-- Art des Vertrags (§ 2 Abs 1 Z 1 bis 4). -/
   art : Vertragsart
@@ -184,8 +195,9 @@ theorem dauer_grenze :
     imAnwendungsbereich jahresvertrag = false ∧
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 1, 1⟩ } = true := by decide
 
-/-- **Befund (§ 2 Abs 2):** Derselbe Jahresvertrag mit einer vertraglichen Verlängerungsmöglichkeit um ein Jahr (letzter
-    möglicher Tag 31. Dezember 2028) ist ein Teilzeitnutzungsvertrag. -/
+/-- *Ausgewiesen* (Beispiel zur Eingabe nach § 2 Abs 2): Derselbe Jahresvertrag mit einer vertraglichen
+    Verlängerungsmöglichkeit um ein Jahr wird mit dem letzten möglichen Tag 31. Dezember 2028 eingegeben und ist dann ein
+    Teilzeitnutzungsvertrag; der Satz rechnet nur `dauerUeberEinJahr` mit diesem Datum aus. -/
 theorem verlaengerung_zaehlt :
     imAnwendungsbereich jahresvertrag = false ∧
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 12, 31⟩ } = true := by decide
@@ -240,12 +252,14 @@ theorem wichtiger_grund_hoechstens_offen (sonst : Wertung) :
   cases sonst <;> decide
 
 /-- Nicht-Leerheit: alle drei Ausgänge. Nicht übertragbar und wichtiger Grund: ja; übertragbar ohne Verkaufsmöglichkeit
-    mit wichtigem Grund: ja; übertragbar, Verkaufsmöglichkeit offen, wichtiger Grund bejaht: offen. -/
+    mit wichtigem Grund: ja; übertragbar, Verkaufsmöglichkeit offen, wichtiger Grund bejaht: offen; übertragbar mit
+    zumutbarer Verkaufsmöglichkeit: nein. -/
 theorem wichtiger_grund_ausgaenge :
     wichtigerGrund { uebertragbar := false, wichtigerGrundSonst := .ja } = .ja ∧
     wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .nein, wichtigerGrundSonst := .ja } = .ja ∧
     wichtigerGrund { uebertragbar := true, wichtigerGrundSonst := .ja } = .offen ∧
-    wichtigerGrund { uebertragbar := false } = .offen := by decide
+    wichtigerGrund { uebertragbar := false } = .offen ∧
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja } = .nein := by decide
 
 /-! ## Rechtsprechung: Bindung an eine Vereinsmitgliedschaft (RS0110644) -/
 

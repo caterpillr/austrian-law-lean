@@ -70,7 +70,7 @@ def lage : Fristlage :=
     ruecktrittsformular := some ⟨2027, 9, 1⟩ }
 
 /-- Der Vertrag fällt unter das TNG 2011 (§ 2 Abs 1 Z 1, § 19 Abs 1). -/
-theorem anwendbar : imAnwendungsbereich vertrag = true ∧ fassung lage.abschluss = .tng2011 := by decide
+theorem anwendbar : imAnwendungsbereich vertrag = true ∧ fassung vertrag.art lage.abschluss = some .tng2011 := by decide
 
 /-- § 9 Abs 2: Frist bis 15. September 2027; Absenden am 10. September rechtzeitig, am 16. September nicht mehr. Ohne den
     Mangel Ende 24. Juli 2027, ohne Nachholen 24. Juli 2028. -/
@@ -90,10 +90,11 @@ theorem nebenvertraege :
     erstreckungAngeordnet .teilzeitnutzung (.kredit true) = true ∧
     ersatzKreditgeber 15000 120000 0 = 15000 := by decide
 
-/-- § 12: Am 10. Juli 2027 war die Annahme gesperrt; der Zinssatz bei einem (erfundenen) Basiszinssatz von 1,50 % beträgt
+/-- § 12: Am 10. Juli 2027 war die Annahme gesperrt, die 2 000 € sind ganz zurückzufordern (§ 12 Abs 3); der Zinssatz bei einem (erfundenen) Basiszinssatz von 1,50 % beträgt
     7,50 %; Strafrahmen bis 7 260 €. -/
 theorem anzahlung :
     annahme .teilzeitnutzung lage.lage (tag 2027 7 10) false = .gesperrt ∧
+    rueckforderbarNach12 (annahme .teilzeitnutzung lage.lage (tag 2027 7 10) false) 200000 = some 200000 ∧
     rueckzahlungszinssatzBp 150 = 750 ∧
     hoechststrafeEuro .zahlungsverbot = 7260 := by decide
 
