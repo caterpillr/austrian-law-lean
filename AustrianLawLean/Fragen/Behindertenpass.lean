@@ -53,17 +53,23 @@ theorem frage_sperrfrist :
 open BBG.Verfahren AVG.Fristen in
 /-- **Frage:** Der Bescheid, der mir die Zusatzeintragung verweigert, wurde mir am Freitag, 4. Dezember 2026 zugestellt. Muss ich
     die Beschwerde wie sonst binnen vier Wochen einbringen, also bis 4. Jänner 2027? **Antwort:** Nein, § 46 BBG gibt sechs Wochen:
-    Die Frist endet am Freitag, 15. Jänner 2027. Neue Befunde darf ich in der Beschwerde noch vorlegen, nach der Vorlage an das
-    Bundesverwaltungsgericht nicht mehr (VwGH Ra 2023/11/0140). -/
+    Die Frist endet am Freitag, 15. Jänner 2027; die allgemeine Frist von vier Wochen (§ 7 Abs 4 VwGVG) endete am Montag,
+    4. Jänner 2027 (der 1. Jänner ist ein Feiertag). Neue Befunde darf ich in der Beschwerde noch vorlegen, nach der Vorlage an das
+    Bundesverwaltungsgericht nicht mehr (VwGH Ra 2023/11/0140). Auch nach der Vorlage darf ich allerdings auf ein vom
+    Bundesverwaltungsgericht eingeholtes Sachverständigengutachten noch erwidern, etwa mit einem eigenen Gutachten (VfGH G225/2021);
+    das Modell prüft diese Erwiderung nicht. -/
 theorem frage_beschwerdefrist :
+    VwGVG.Beschwerde.beschwerdefristEnde kalender2026 .bescheid (tagNr 2026 12 4) = tagNr 2027 1 4 ∧
     beschwerdefristEnde kalender2026 (tagNr 2026 12 4) = tagNr 2027 1 15 ∧
     neuerungenZulaessig .beschwerdeVorVorlage = true ∧ neuerungenZulaessig .nachVorlage = false := by decide
 
 open BBG.Zusatzeintragungen in
 /-- **Frage:** Unser Sohn ist acht Jahre alt; für sein Hörvermögen ist nach Position 12.02.01 der Einschätzungsverordnung ein Grad
     von 80 vH festgestellt. Wird „gehörlos“ eingetragen? **Antwort:** Offen. Die Verordnung verlangt bei Kindern bis zum vollendeten
-    10. Lebensjahr 90 vH, sagt aber nicht, ob für „gehörlos“, für „schwer hörbehindert“ oder für beide; je nach Lesart wird
-    „gehörlos“, „schwer hörbehindert“ oder nichts eingetragen. -/
+    10. Lebensjahr 90 vH, sagt aber nicht, ob für „gehörlos“, für „schwer hörbehindert“ oder für beide; je nach Lesart besteht
+    nach der Mindestliste des § 1 Abs 4 der Verordnung („jedenfalls einzutragen“) Anspruch auf „gehörlos“, auf „schwer
+    hörbehindert“ oder auf keine der beiden Eintragungen (ob eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG möglich ist, ist
+    nicht modelliert). -/
 theorem frage_hoeren_kind :
     hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 8 80 = .gehoerlos ∧
     hoereintragung .nurGehoerlos .einschaetzungsverordnung 8 80 = .schwerHoerbehindert ∧
@@ -71,8 +77,10 @@ theorem frage_hoeren_kind :
 
 open BBG.Verfahren in
 /-- **Frage:** Zur Untersuchung beim Sozialministeriumservice fahre ich genau 50 Straßenkilometer. Bekomme ich die Reisekosten
-    ersetzt? **Antwort:** Nein. Nach § 45 Abs 6 BBG entfällt der Ersatz, wenn die einfache Strecke 50 km nicht übersteigt; bei
-    51 km würde er gebühren. -/
+    ersetzt? **Antwort:** Nein. Nach § 45 Abs 6 Satz 2 BBG entfällt der Ersatz, wenn die Fahrtstrecke (Straßenkilometer) 50 km
+    (einfache Strecke) nicht übersteigt; bei 51 km greift dieser Ausschluss nicht. Ob und in welchem Umfang Ersatz zusteht, hängt
+    außerdem davon ab, dass ich einer Ladung des Sozialministeriumservice Folge leiste, und vom Umfang nach § 49 des
+    Kriegsopferversorgungsgesetzes 1957 (nicht modelliert; die Kilometer rechnet das Modell in ganzen Zahlen). -/
 theorem frage_reisekosten : reisekostenersatz 50 = false ∧ reisekostenersatz 51 = true := by decide
 
 end AustrianLawLean.Fragen.Behindertenpass

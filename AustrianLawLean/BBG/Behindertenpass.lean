@@ -51,42 +51,60 @@ betreffen das Verfahren (Gutachten, mündliche Verhandlung); gelesen und hier ve
   Erwerbsfähigkeit von mindestens 50 v.H. vorliegt, und zwar zusätzlich zu den in Z. 1 bis 5 genannten Voraussetzungen. Dies
   ergibt sich nicht nur aus dem insoweit klaren Wortlaut des § 40 Abs. 1 BBG 1990 […]. Der Umstand allein, dass der Bf nach
   bundesgesetzlichen Vorschriften eine Geldleistung iSd. § 40 Abs. 1 Z. 2 BBG 1990 bezieht, reicht für die Ausstellung eines
-  Behindertenpasses nicht aus.“ Der Rechtssatz bestätigt den Wortlaut (`geldleistung_allein_genuegt_nicht`); weiter geht er, wo
+  Behindertenpasses nicht aus.“ Der Rechtssatz bestätigt den Wortlaut (`geldleistung_allein_genuegt_nicht`, ausgewiesen); weiter geht er, wo
   er sagt, dass Invalidität nach § 255 Abs 3 ASVG „nicht zwingend dazu führt, dass ein Grad der Behinderung iSd. BBG 1990 von
-  wenigstens 50 % vorliegt“. Im Modell ist der Grad deshalb eine eigene Eingabe, die keine Grundlage der Z 1 bis 5 ersetzt.
+  wenigstens 50 % vorliegt“. Das Modell führt den Grad deshalb als eigene Eingabe, die keine Grundlage der Z 1 bis 5 ersetzt;
+  einen Satz über diese Aussage gibt es nicht.
 * **VwGH Ra 2020/11/0190, 8. 2. 2021 (`ECLI:AT:VWGH:2021:RA2020110190.L01`):** „Seit dem Ablauf der Befristung des
   Behindertenpasses (dem gemäß § 45 Abs. 2 BBG 1990 Bescheidcharakter zukam) vermag dieser in Bezug auf den darin festgestellten
-  Grad der Behinderung (§ 42 Abs. 1 BBG 1990) keine Rechtskraftwirkung mehr zu entfalten […]“. Im Modell: `gueltigAm`.
+  Grad der Behinderung (§ 42 Abs. 1 BBG 1990) keine Rechtskraftwirkung mehr zu entfalten […]“. Der Rechtssatz sagt, dass der abgelaufene Pass in Bezug auf den darin festgestellten
+  Grad der Behinderung nichts mehr bindet; er sagt nichts darüber, ob der Ausweis „gültig“ ist, und nennt den letzten Tag der
+  Befristung nicht. Dass das Modell einen abgelaufenen Pass in `gueltigAm` als ungültig führt, ist eine **Anwendung** davon
+  (der Grad bindet nicht mehr), der letzte Tag „einschließlich“ eine Lesart.
 * **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** „Aus § 42 Abs. 2 BBG 1990 kann eine Ermächtigung
   der Behörde zur Befristung eines Behindertenpasses abgeleitet werden, aber kein Rechtsanspruch - und folglich auch kein
   Antragsrecht - auf Änderung oder Streichung einer eingetragenen Befristung, wenn sich deren Voraussetzungen ändern oder
   wegfallen.“ Im Modell: `Befristung.befristungZulaessig` (Ermächtigung, keine Pflicht) und `BBG.Verfahren.antragsrecht`.
 * **VwGH 93/09/0377, 23. 3. 1994 (`ECLI:AT:VWGH:1994:1993090377.X08`, Stammrechtssatz 92/08/0035):** „Auch Alterspensionisten
-  können Behinderte iSd BBG 1990 sein; […]“. Das Modell kennt keinen Ausschluss wegen des Alters (`kein_altersausschluss`).
+  können Behinderte iSd BBG 1990 sein; […]“. Der Rechtssatz betrifft den Nachweis nach § 41 Abs 1 BBG, wenn aus Gründen des Bezugs einer Alterspension die
+  Nichtzugehörigkeit zum Kreis der begünstigten Personen nach § 2 und § 14 Abs 2 BEinstG festgestellt worden ist, nicht den Pass
+  nach § 40 Abs 1. Dass das Modell für § 40 kein Alter kennt, ist keine Aussage dieses Rechtssatzes; die Übertragung auf § 40 ist
+  eine **Analogie** (`alterspensionistin_beispiel` ist nur ein Beispiel).
 
 ## Befunde
 
-* **Ohne 50 vH kein Pass nach Abs 1, auch mit Pflegegeld oder Invaliditätspension (`abs1_braucht_fuenfzig`,
-  `geldleistung_allein_genuegt_nicht`):** Die Grundlagen der Z 1 bis 5 treten zur Schwelle hinzu und ersetzen sie nicht (VwGH
-  2007/11/0228). Umgekehrt genügen 50 vH ohne eine der Grundlagen nach Abs 1 nicht (`fuenfzig_ohne_grundlage`); dann bleibt nur
-  Abs 2. **Grenze beidseitig** (`grenze_fuenfzig`): 49 vH nicht, 50 vH schon.
-* **Wer nicht zum Kreis des Abs 1 gehört, hängt allein an der Ermächtigung des Abs 2 (`ausserhalb_abs1_entscheidet_abs2`):**
-  Was die Vereinbarungen mit den Ländern oder andere Rechtsvorschriften erlauben, steht nicht im BBG; das Modell lässt es offen
-  (Ergebnis `.offen`, nie „kein Pass“ ohne Entscheidung). Ob Abs 2 auch Menschen unter 50 vH erfasst, sagt der Wortlaut nicht.
-* **Begünstigte nach dem BEinstG haben stets einen Anspruch nach Abs 1, wenn sie im Inland wohnen (`beguenstigt_hat_anspruch`):**
-  § 2 Abs 1 BEinstG verlangt selbst schon 50 vH. Der Pass ist aber kein Nachweis der Begünstigung (§ 45 Abs 2 Satz 3; die
-  Richtung ist nicht umkehrbar, `pass_ohne_beguenstigung`).
-* **Befristung ist eine Ermächtigung, keine Pflicht (`befristung_nur_wenn_aenderung_moeglich`):** Unbefristet ist auszustellen,
-  wenn keine Änderung zu erwarten ist; ist eine zu erwarten, darf befristet werden (VwGH Ro 2021/11/0008). Die Prognose ist eine
-  Wertung, das Ergebnis monoton und exakt in ihr (`befristung_monoton_exakt`).
-* **Ein abgelaufener Pass gilt nicht mehr (`abgelaufen_ungueltig`):** am letzten Tag der Befristung noch, am Tag danach nicht
-  (Lesart „bis einschließlich“).
+* **Ohne 50 vH kein Pass nach Abs 1, auch mit Pflegegeld oder Invaliditätspension (Wortlaut des § 40 Abs 1, bestätigt durch VwGH
+  2007/11/0228):** Die Grundlagen der Z 1 bis 5 treten zur Schwelle hinzu und ersetzen sie nicht. Die Sätze
+  `abs1_braucht_fuenfzig` und `geldleistung_allein_genuegt_nicht` folgen aus der Definition `kreisAbs1`. Umgekehrt genügen 50 vH
+  ohne eine der Grundlagen nach Abs 1 nicht (`fuenfzig_ohne_grundlage`); dann bleibt nur Abs 2. **Grenze beidseitig**
+  (`grenze_fuenfzig`): 49 vH nicht, 50 vH schon.
+* **Wer nicht zum Kreis des Abs 1 gehört, hängt im Modell allein an der Ermächtigung des Abs 2
+  (`ausserhalb_abs1_entscheidet_abs2`):** Was die Vereinbarungen mit den Ländern oder andere Rechtsvorschriften erlauben, steht
+  nicht im BBG; das Modell lässt es offen (Ergebnis `.offen`, nie „kein Pass“ ohne Entscheidung). Ob Abs 2 auch Menschen unter
+  50 vH erfasst, sagt der Wortlaut nicht. **Lesart:** Eine Einschätzung des Grades im selben Passverfahren zählt im Modell nicht
+  selbst als Z 1. Das stützt sich auf § 41 Abs 1 Z 3 BBG: Das Bundesamt schätzt den Grad ein, „wenn […] 3. ein Fall des § 40
+  Abs. 2 vorliegt“, behandelt solche Personen also als Fälle des Abs 2. Ein früherer Bescheid über den Grad zählt dagegen nach
+  Z 1 (Eingabe `Grundlage.feststellung`).
+* **Begünstigte nach dem BEinstG haben stets einen Anspruch nach Abs 1, wenn sie im Inland wohnen (`beguenstigt_hat_anspruch`,
+  ausgewiesen):** § 2 Abs 1 BEinstG verlangt selbst schon 50 vH. Der Pass ist aber kein Nachweis der Begünstigung (§ 45 Abs 2
+  Satz 3; die Richtung ist nicht umkehrbar, `pass_ohne_beguenstigung`).
+* **Befristung ist eine Ermächtigung, keine Pflicht (§ 42 Abs 2, VwGH Ro 2021/11/0008):** Unbefristet ist auszustellen, wenn
+  keine Änderung zu erwarten ist; ist eine zu erwarten, darf befristet werden. Die Tabelle der Definition `befristung` steht in
+  `befristung_nur_wenn_aenderung_moeglich`, die Umkehrung in `befristung_unbefristet_iff` (beide ausgewiesen). Die Prognose ist
+  eine Wertung, das Ergebnis monoton und exakt in ihr (`befristung_monoton_exakt`).
+* **Ein abgelaufener Pass ist im Modell ungültig (`abgelaufen_ungueltig`):** am letzten Tag der Befristung noch, am Tag danach
+  nicht (Lesart „bis einschließlich“). Die Rechtsprechung (VwGH Ra 2020/11/0190) sagt nur, dass der abgelaufene Pass in Bezug auf
+  den festgestellten Grad keine Rechtskraftwirkung mehr entfaltet; das Modell wendet das auf die Gültigkeit an. Die Merkmale
+  `eingezogen` und `mangelAbs44` sind der Stand am Tag der Prüfung (Lesart: Stichtagsbetrachtung, nicht rückwirkend).
 
 ## Nicht modelliert
 
 * Was ein Behinderter Mensch ist (§ 1 Abs 2, nur die Dauer in `BBG.Einschaetzung.nichtNurVoruebergehend`), wie der Grad ermittelt
   wird (`BBG.Einschaetzung`), Nachweise nach § 41 Abs 1 und die Fälle, in denen das Bundesamt selbst einschätzt (§ 41 Abs 1 Z 1
   bis 3).
+* § 55 Abs 5 Satz 2 BBG (`NOR40263963`): „Im Falle einer von Amts wegen durchgeführten Nachuntersuchung bleibt – bei objektiv
+  unverändertem Gesundheitszustand – der festgestellte Grad der Behinderung unberührt.“ `einzuziehen` nimmt das neue Ergebnis
+  der Prüfung nach § 40 als gegeben; wer den Grad für die neue Lage bestimmt, hat diese Regel schon angewandt.
 * Inhalt der Vereinbarungen nach § 40 Abs 2 (Parameter `ermaechtigtAbs2`); Form, Muster und Lichtbild (§ 42 Abs 1, § 45 Abs 1a
   bis 1c, Verordnung BGBl. II Nr. 495/2013 §§ 1 Abs 1 bis 3, 2); wer was zu „berichtigen“ hat (§ 43 Abs 1 Satz 1).
 * Die Gleichwertigkeit der „gleichartigen Leistung“ (Z 3) und der Bezug „nach bundesgesetzlichen Vorschriften“; die Eingaben
@@ -157,7 +175,7 @@ def pruefe (a : Antragsteller) : Ergebnis :=
     | .nein => .keinPass
     | .offen => .offen
 
-/-- **Satz:** Ein Pass nach Abs 1 setzt alle drei Voraussetzungen voraus: Inland, mindestens 50 vH, eine der Grundlagen. -/
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `kreisAbs1`). Ein Pass nach Abs 1 setzt alle drei Voraussetzungen voraus: Inland, mindestens 50 vH, eine der Grundlagen. -/
 theorem abs1_braucht_fuenfzig (a : Antragsteller) (h : pruefe a = .ausstellenAbs1) :
     a.inland = true ∧ 50 ≤ a.grad ∧ a.grundlagen ≠ [] := by
   unfold pruefe at h
@@ -168,14 +186,15 @@ theorem abs1_braucht_fuenfzig (a : Antragsteller) (h : pruefe a = .ausstellenAbs
   · simp [hk] at h
     revert h; cases a.ermaechtigtAbs2 <;> simp
 
-/-- **Satz (VwGH 2007/11/0228, bestätigt den Wortlaut):** Eine Geldleistung wegen Invalidität (Z 2) oder jede andere Grundlage
+/-- **Satz (VwGH 2007/11/0228, bestätigt den Wortlaut):** Ausgewiesen (folgt aus der Definition `kreisAbs1`; kein Rechtsprechungssatz,
+    weil der Rechtssatz hier nur den Wortlaut bestätigt). Eine Geldleistung wegen Invalidität (Z 2) oder jede andere Grundlage
     genügt für Abs 1 nicht, wenn der Grad unter 50 vH liegt. -/
 theorem geldleistung_allein_genuegt_nicht (a : Antragsteller) (h : a.grad < 50) : pruefe a ≠ .ausstellenAbs1 := by
   intro hp
   have := (abs1_braucht_fuenfzig a hp).2.1
   omega
 
-/-- **Satz:** 50 vH ohne eine der Grundlagen der Z 1 bis 5 genügen für Abs 1 nicht. -/
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `kreisAbs1`). 50 vH ohne eine der Grundlagen der Z 1 bis 5 genügen für Abs 1 nicht. -/
 theorem fuenfzig_ohne_grundlage (a : Antragsteller) (h : a.grundlagen = []) : pruefe a ≠ .ausstellenAbs1 := by
   intro hp
   exact (abs1_braucht_fuenfzig a hp).2.2 h
@@ -187,7 +206,7 @@ def muster (grad : Nat) : Antragsteller :=
 /-- **Grenze beidseitig:** 49 vH mit Invaliditätspension: kein Pass nach Abs 1 (offen nach Abs 2); 50 vH: Pass nach Abs 1. -/
 theorem grenze_fuenfzig : pruefe (muster 49) = .offen ∧ pruefe (muster 50) = .ausstellenAbs1 := by decide
 
-/-- **Satz (Monotonie im Grad):** Wer mit einem Grad nach Abs 1 einen Pass bekommt, bekommt ihn mit jedem höheren Grad. -/
+/-- **Satz (Monotonie im Grad):** Ausgewiesen (folgt aus der Definition `kreisAbs1`). Wer mit einem Grad nach Abs 1 einen Pass bekommt, bekommt ihn mit jedem höheren Grad. -/
 theorem abs1_monoton_im_grad (a : Antragsteller) (g : Nat) (h : pruefe a = .ausstellenAbs1) (hg : a.grad ≤ g) :
     pruefe { a with grad := g } = .ausstellenAbs1 := by
   obtain ⟨h1, h2, h3⟩ := abs1_braucht_fuenfzig a h
@@ -195,13 +214,13 @@ theorem abs1_monoton_im_grad (a : Antragsteller) (g : Nat) (h : pruefe a = .auss
     simp [kreisAbs1, h1, h3]; omega
   simp [pruefe, this]
 
-/-- **Satz (Vorrang von Abs 1):** Im Kreis des Abs 1 spielt die Ermächtigung nach Abs 2 keine Rolle. -/
+/-- **Satz (Vorrang von Abs 1):** Ausgewiesen (folgt aus der Definition `pruefe`). Im Kreis des Abs 1 spielt die Ermächtigung nach Abs 2 keine Rolle. -/
 theorem abs1_vorrang (a : Antragsteller) (w : Wertung) (h : kreisAbs1 a = true) :
     pruefe { a with ermaechtigtAbs2 := w } = .ausstellenAbs1 := by
   have : kreisAbs1 { a with ermaechtigtAbs2 := w } = true := by simpa [kreisAbs1] using h
   simp [pruefe, this]
 
-/-- **Satz:** Außerhalb des Kreises des Abs 1 entscheidet allein die Ermächtigung nach Abs 2; ohne Entscheidung ist das Ergebnis
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `pruefe`). Außerhalb des Kreises des Abs 1 entscheidet allein die Ermächtigung nach Abs 2; ohne Entscheidung ist das Ergebnis
     offen, nie „kein Pass“. -/
 theorem ausserhalb_abs1_entscheidet_abs2 (a : Antragsteller) (h : kreisAbs1 a = false) :
     (a.ermaechtigtAbs2 = .ja → pruefe a = .ausstellenAbs2) ∧ (a.ermaechtigtAbs2 = .nein → pruefe a = .keinPass) ∧
@@ -235,7 +254,7 @@ theorem pruefe_monoton_exakt (inland : Bool) (grad : Nat) (gl : List Grundlage) 
 /-! ## Verhältnis zum Behinderteneinstellungsgesetz (§ 40 Abs 1 Z 5, § 45 Abs 2 Satz 3) -/
 
 open AustrianLawLean.BEinstG.Beschaeftigungspflicht in
-/-- **Satz:** Wer begünstigter Behinderter nach § 2 BEinstG ist (im Modell `Person.beguenstigt`) und im Inland wohnt, gehört zum
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `kreisAbs1`). Wer begünstigter Behinderter nach § 2 BEinstG ist (im Modell `Person.beguenstigt`) und im Inland wohnt, gehört zum
     Kreis des § 40 Abs 1 (Z 5), denn § 2 Abs 1 BEinstG verlangt selbst schon mindestens 50 vH. -/
 theorem beguenstigt_hat_anspruch (p : Person) (h : p.beguenstigt = true) (w : Wertung) :
     pruefe { inland := true, grad := p.grad, grundlagen := [.beguenstigt], ermaechtigtAbs2 := w } = .ausstellenAbs1 := by
@@ -255,9 +274,12 @@ theorem pass_ohne_beguenstigung :
     ({ grad := 70, ueber65 := true, inBeschaeftigung := false } : Person).beguenstigt = false := by
   decide
 
-/-- **Satz (VwGH 93/09/0377, Anwendung):** Das Alter schließt nicht aus: Eine Alterspensionistin mit 80 vH und Pflegegeld hat
-    einen Anspruch nach Abs 1 (das Modell kennt keine Altersgrenze). Ausgewiesen: folgt aus der Definition. -/
-theorem kein_altersausschluss :
+/-- **Beispiel:** Eine Alterspensionistin mit 80 vH und Pflegegeld hat einen Anspruch nach Abs 1. Das Modell kennt für § 40 kein
+    Alter (`Antragsteller` hat kein Altersfeld); das Beispiel zeigt nur das Ergebnis von `pruefe` und beweist keinen Ausschluss
+    wegen des Alters. Der Rechtssatz VwGH 93/09/0377 betrifft den Nachweis nach § 41 Abs 1 BBG bei festgestellter
+    Nichtzugehörigkeit zum Kreis der Begünstigten (§ 2 und § 14 Abs 2 BEinstG); die Übertragung auf § 40 Abs 1 ist eine Analogie.
+    Ausgewiesen: folgt aus der Definition. -/
+theorem alterspensionistin_beispiel :
     pruefe { inland := true, grad := 80, grundlagen := [.pflegegeld], ermaechtigtAbs2 := .nein } = .ausstellenAbs1 := by
   decide
 
@@ -289,10 +311,15 @@ theorem befristung_monoton_exakt : Monoton befristung ∧ Exakt befristung :=
     (fun w => by cases w <;> rfl) (fun _ _ h => h) exakt_wertung
     (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
 
-/-- Ausgewiesen (§ 42 Abs 2 und VwGH Ro 2021/11/0008): Befristen darf die Behörde nur, wenn eine Änderung zu erwarten ist; ist
-    keine zu erwarten, ist unbefristet auszustellen. -/
+/-- Ausgewiesen (folgt aus der Definition `befristung`, die § 42 Abs 2 und VwGH Ro 2021/11/0008 umsetzt): Tabelle der drei
+    Ausgänge; ist keine Änderung zu erwarten, ist unbefristet auszustellen, ist eine zu erwarten, ist die Befristung zulässig. -/
 theorem befristung_nur_wenn_aenderung_moeglich :
     befristung .nein = .unbefristet ∧ befristung .ja = .befristungZulaessig ∧ befristung .offen = .offen := by decide
+
+/-- Ausgewiesen (folgt aus der Definition `befristung`): Unbefristet auszustellen ist genau dann, wenn feststeht, dass keine
+    Änderung zu erwarten ist; bei zu erwartender oder offener Änderung ist es nicht der Ausgang. -/
+theorem befristung_unbefristet_iff (w : Wertung) : befristung w = .unbefristet ↔ w = .nein := by
+  cases w <;> simp [befristung]
 
 /-- Ein Pass mit Ausstellungstag und allenfalls letztem Gültigkeitstag. -/
 structure Pass where
@@ -308,8 +335,11 @@ structure Pass where
   deriving DecidableEq, Repr
 
 /-- Gültig am Tag `d`: ausgestellt, nicht eingezogen, kein Mangel nach § 44 Abs 1, und (befristet) `d` nicht nach dem letzten
-    Tag der Befristung. **Lesart:** Die Befristung gilt bis einschließlich zum eingetragenen Tag; nach ihrem Ablauf entfaltet der Pass
-    keine Rechtskraftwirkung mehr (VwGH Ra 2020/11/0190). -/
+    Tag der Befristung. **Lesart (Stichtagsbetrachtung):** `eingezogen` und `mangelAbs44` sind der Stand am Tag `d`; das Modell
+    sagt nichts darüber, ab wann sie gelten. **Lesart:** Die Befristung gilt bis einschließlich zum eingetragenen Tag.
+    **Anwendung** von VwGH Ra 2020/11/0190: Der Rechtssatz sagt, dass der Pass seit dem Ablauf der Befristung „in Bezug auf den
+    darin festgestellten Grad der Behinderung (§ 42 Abs. 1 BBG 1990) keine Rechtskraftwirkung mehr zu entfalten“ vermag; das
+    Modell führt den abgelaufenen Pass daher als ungültig. -/
 def gueltigAm (p : Pass) (d : Datum) : Bool :=
   Datum.le p.ausgestellt d && !p.eingezogen && !p.mangelAbs44 &&
     (match p.befristetBis with
@@ -322,6 +352,15 @@ theorem abgelaufen_ungueltig :
     let p : Pass := { ausgestellt := ⟨2025, 4, 1⟩, befristetBis := some ⟨2027, 3, 31⟩, mangelAbs44 := false, eingezogen := false }
     gueltigAm p ⟨2027, 3, 31⟩ = true ∧ gueltigAm p ⟨2027, 4, 1⟩ = false ∧
     gueltigAm { p with befristetBis := none } ⟨2040, 1, 1⟩ = true := by
+  decide
+
+/-- **Beispiele (jeder Zweig von `gueltigAm`):** Am Tag vor der Ausstellung ist der Pass nicht gültig, am Ausstellungstag schon;
+    ein eingezogener Pass und ein Pass mit Mangel nach § 44 Abs 1 sind nicht gültig, auch an einem Tag in der Befristung. -/
+theorem gueltigAm_zweige :
+    let p : Pass := { ausgestellt := ⟨2025, 4, 1⟩, befristetBis := some ⟨2027, 3, 31⟩, mangelAbs44 := false, eingezogen := false }
+    gueltigAm p ⟨2025, 3, 31⟩ = false ∧ gueltigAm p ⟨2025, 4, 1⟩ = true ∧
+    gueltigAm { p with eingezogen := true } ⟨2026, 1, 1⟩ = false ∧
+    gueltigAm { p with mangelAbs44 := true } ⟨2026, 1, 1⟩ = false ∧ gueltigAm p ⟨2026, 1, 1⟩ = true := by
   decide
 
 /-- § 44 Abs 2: Ein neuer Pass ist auszustellen, wenn der alte nach Abs 1 ungültig ist oder sein Verlust glaubhaft gemacht wurde
@@ -357,8 +396,8 @@ def eigenerBescheid : Erledigung → Bool
   | .stattgegeben => false
   | _ => true
 
-/-- **Satz:** Jede Erledigung hat die Wirkung eines Bescheids: als eigener Bescheid oder (beim Stattgeben) als Pass mit
-    Bescheidcharakter (§ 45 Abs 2 Satz 1 und 2). Ausgewiesen: Fallunterscheidung über die Definition. -/
+/-- **Satz:** Jede Erledigung außer dem Stattgeben ergeht als eigener Bescheid; dem Pass selbst kommt Bescheidcharakter zu
+    (§ 45 Abs 2 Satz 2, nicht modelliert). Ausgewiesen: Fallunterscheidung über die Definition. -/
 theorem jede_erledigung_bescheid (e : Erledigung) :
     eigenerBescheid e = true ∨ e = .stattgegeben := by
   cases e <;> simp [eigenerBescheid]
@@ -373,12 +412,23 @@ def einzuziehen (neu : Ergebnis) : Wertung :=
   | .offen => .offen
 
 /-- **Beispiel:** Sinkt der Grad einer Person ohne Ermächtigung nach Abs 2 von 50 auf 40 vH, ist der Pass einzuziehen; ist Abs 2
-    nicht geprüft, ist das offen. -/
+    nicht geprüft, ist das offen; deckt eine Ermächtigung nach Abs 2 den Fall (Ergebnis `.ausstellenAbs2`), ist nicht einzuziehen. -/
 theorem einziehung_beispiel :
     einzuziehen (pruefe { muster 50 with ermaechtigtAbs2 := .nein }) = .nein ∧
     einzuziehen (pruefe { muster 40 with ermaechtigtAbs2 := .nein }) = .ja ∧
     einzuziehen (pruefe (muster 40)) = .offen ∧
+    pruefe { muster 40 with ermaechtigtAbs2 := .ja } = .ausstellenAbs2 ∧
+    einzuziehen (pruefe { muster 40 with ermaechtigtAbs2 := .ja }) = .nein ∧
     eigenerBescheid .passEingezogen = true := by
   decide
+
+/-- **Satz (Schnittstelle, `einzuziehen`):** Ein entschiedenes Ergebnis der Prüfung nach § 40 bleibt bei der Einziehung bestimmt: Wer
+    ein offenes Ergebnis verfeinert, verfeinert auch das Ergebnis von `einzuziehen`. -/
+theorem einzuziehen_monoton : Monoton einzuziehen := by
+  intro a a' h
+  show Wertung.Verfeinert _ _
+  rcases (h : a = Ergebnis.offen ∨ a = a') with h | h
+  · subst h; exact Wertung.offen_verfeinert _
+  · subst h; exact Wertung.verfeinert_refl _
 
 end AustrianLawLean.BBG.Behindertenpass

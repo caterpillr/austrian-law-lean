@@ -46,31 +46,41 @@ teilbaren“ (1 Treffer, VwGH 93/09/0375 zum Heeresversorgungsgesetz, nicht eins
   maßgebend sind, geht der VwGH davon aus, dass eine entsprechende Beurteilung auch bei der Bewertung der einzelnen, in der
   Anlage zur Einschätzungsverordnung bei einem bestimmten Krankheitsbild genannten und für die Bemessung des GdB innerhalb einer
   Bandbreite entscheidenden Parameter erforderlich ist. Eine derartige Beurteilung ist gemäß § 4 Abs. 1 der EinschätzungsV 2010
-  von einem Sachverständigen vorzunehmen.“ Im Modell sind die Einzelwerte deshalb Eingaben (aus dem Gutachten), nicht Ergebnis
-  einer Rechnung.
+  von einem Sachverständigen vorzunehmen.“ Der Rechtssatz verlangt die Beurteilung durch einen Sachverständigen; dass das Modell
+  die Einzelwerte als Eingaben (aus dem Gutachten) führt und nicht rechnet, ist eine **Modellentscheidung**, die mit ihm
+  vereinbar ist, aber nicht aus ihm folgt.
 * **VwGH Ra 2017/11/0055, 26. 6. 2017 (`ECLI:AT:VWGH:2017:RA2017110055.L01`)**, wiederholt in Ra 2017/11/0256: Die mündliche
   Verhandlung sei erforderlich, um die Funktionsbeeinträchtigungen „und vor allem ihre wechselseitige Beeinflussung (von der
-  gemäß § 3 der EinschätzungsV 2010 der Gesamtgrad der Behinderung maßgebend abhängt)“ zu klären. Das stützt die Modellierung
-  der Erhöhung als Wertung des Sachverständigen (`mindestensFuenfzig`), nicht als Rechnung.
+  gemäß § 3 der EinschätzungsV 2010 der Gesamtgrad der Behinderung maßgebend abhängt)“ zu klären. Mehr sagt der Rechtssatz
+  nicht; dass das Modell die Erhöhung als Wertung des Sachverständigen (`mindestensFuenfzig`) und als Zahl (`gesamtgrad`) als
+  Eingabe führt und nicht rechnet, ist eine **Modellentscheidung**, die mit ihm vereinbar ist.
 * Zu § 2 Abs 3 Satz 2 („um fünf geringerer“) wurde keine Rechtsprechung gefunden; die Rundung ist eine **Lesart**.
 
 ## Befunde
 
-* **Ab 45 vH sind es 50 vH (`festgestellt_ab_fuenfzig`, Lesart):** Liest man § 2 Abs 3 als Rundung auf Zehner, bei der ein um
-  fünf geringerer Wert zum nächsten Zehner gehört, erreicht eine Einschätzung genau dann die Schwelle von 50 vH (§ 40 Abs 1 BBG,
-  § 2 Abs 1 BEinstG), wenn der rohe Wert mindestens 45 vH ist; 44 vH bleiben 40 vH (`rundung_grenze`). Die Anlage selbst nennt
-  Zehnersätze; der Satz betrifft Werte, die nicht in Zehnern vorliegen.
-* **Nicht addieren heißt nicht kleiner (`gesamtgrad_nie_unter_hoechstem`, Lesart):** Der Gesamtgrad ist nie kleiner als der
-  höchste Einzelwert, weil § 3 Abs 2 von ihm „auszugehen“ und nur eine Erhöhung zu prüfen anordnet. Zwei Beeinträchtigungen von
-  je 30 vH ergeben nicht von selbst 60 vH: ohne Erhöhung 30 vH; was darüber liegt, entscheidet das Gutachten
-  (`zweimal_dreissig_nicht_sechzig`).
+* **Ab 45 vH sind es 50 vH (Lesart zu § 2 Abs 3 Satz 2 der Verordnung, `festgestellt_ab_fuenfzig`):** Liest man „Ein um fünf
+  geringerer Grad der Behinderung wird von ihnen mit umfasst“ als Rundung auf Zehner, bei der ein um fünf geringerer Wert zum
+  nächsten Zehner gehört, erreicht ein roher Wert die Schwelle von 50 vH (§ 40 Abs 1 BBG, § 2 Abs 1 BEinstG) genau dann, wenn er
+  mindestens 45 vH ist; 44 vH bleiben 40 vH (`rundung_grenze`). Dieser Befund betrifft nur `festgestellterGrad`. Die Prüfung der
+  Schwelle (`mindestensFuenfzig`) und der Gesamtgrad (`gesamtgrad`) rechnen mit Werten, die schon festgestellte Zehnersätze
+  sind (§ 2 Abs 3 Satz 1); wer einen rohen Wert hat, rundet ihn zuerst mit `festgestellterGrad` (Beispiel nach
+  `mindestensFuenfzig_monoton_exakt`: 45 vH werden 50 vH und erreichen die Schwelle). Die Anlage selbst nennt Zehnersätze.
+* **Nicht addieren heißt nicht kleiner (§ 3 Abs 2 Satz 1 der Verordnung, `gesamtgrad_nie_unter_hoechstem`):** § 3 Abs 2 ordnet
+  an, vom höchsten Wert „auszugehen“ und nur eine Erhöhung zu prüfen; daraus folgt in der Definition `gesamtgrad`, dass der
+  Gesamtgrad, wenn der höchste Einzelwert höchstens 100 vH beträgt (Voraussetzung des Satzes), nie kleiner ist als dieser.
+  Zwei Beeinträchtigungen von je 30 vH ergeben nicht von selbst 60 vH: ohne Erhöhung 30 vH; was darüber liegt, entscheidet das
+  Gutachten (`zweimal_dreissig_nicht_sechzig`).
 * **Ob zwei mittlere Beeinträchtigungen die Schwelle von 50 vH erreichen, entscheidet nur das Gutachten
   (`zweimal_dreissig_offen`):** Bei zwei Werten unter 50 vH ist das Ergebnis offen, nicht „nein“; ist der höchste Wert schon 50 vH,
   steht die Schwelle fest (`hoechster_genuegt`), bei einer einzigen Beeinträchtigung unter 50 vH steht fest, dass sie nicht
-  erreicht ist (`einzelwert_unter_fuenfzig`). Die Wertung ist monoton und exakt (`mindestensFuenfzig_monoton_exakt`), und jede
-  zahlenmäßige Erhöhung verfeinert das offene Ergebnis (`zahl_verfeinert`).
+  erreicht ist (`einzelwert_unter_fuenfzig`); beides folgt aus der Definition `mindestensFuenfzig`. Die Wertung ist monoton und
+  exakt (`mindestensFuenfzig_monoton_exakt`). Stellt das Gutachten eine Erhöhung fest, verfeinert der Gesamtgrad das offene
+  Ergebnis (`zahl_verfeinert`), allerdings nur unter der Voraussetzung des Satzes: mindestens zwei Einzelwerte oder keine
+  Erhöhung (eine Erhöhung bei nur einer Beeinträchtigung ist nach § 3 Abs 1 Satz 1 nicht vorgesehen und vom Satz nicht erfasst).
 * **Mehr als sechs Monate (`sechs_monate_grenze`):** Endet die Beeinträchtigung voraussichtlich genau sechs Monate nach ihrem
-  Beginn, ist sie vorübergehend; einen Tag später nicht mehr (Lesart der Rechnung nach § 32 Abs 2 AVG).
+  Beginn, ist sie vorübergehend; einen Tag später nicht mehr. Das ist eine **Lesart**: Der Wortlaut nennt keine Rechnung; der
+  Maßstab des § 32 Abs 2 AVG gilt Fristen für Verfahrenshandlungen und regelt eine Prognosedauer nicht, die Tagesrechnung ist
+  eine Wahl des Modells.
 
 ## Nicht modelliert
 
@@ -94,8 +104,10 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- § 1 Abs 2 Satz 2 BBG: „Als nicht nur vorübergehend gilt ein Zeitraum von mehr als voraussichtlich sechs Monaten.“ `beginn`
     ist der Tag, ab dem die Funktionsbeeinträchtigung besteht, `ende` der Tag, an dem sie nach der Prognose nicht mehr besteht
-    (`none`: kein Ende absehbar). **Lesart:** Sechs Monate enden nach § 32 Abs 2 AVG am gleichnamigen Tag (`Datum.plusMonate`);
-    „mehr als“ verlangt ein späteres Ende. -/
+    (`none`: kein Ende absehbar). **Lesart:** Der Wortlaut nennt keine Rechnung für die sechs Monate. Das Modell übernimmt als
+    Maßstab § 32 Abs 2 AVG (Monatsfristen enden am gleichnamigen Tag, `Datum.plusMonate`), obwohl diese Bestimmung Fristen für
+    Verfahrenshandlungen regelt und nicht die Dauer einer Prognose; die Tagesrechnung ist also eine Wahl des Modells, nicht
+    Gesetzesinhalt. „mehr als“ verlangt ein späteres Ende. -/
 def nichtNurVoruebergehend (beginn : Datum) (ende : Option Datum) : Bool :=
   match ende with
   | none => true
@@ -120,15 +132,15 @@ theorem sechs_monate_grenze :
     zum niedrigeren, ist Teil der Lesart. -/
 def festgestellterGrad (roh : Nat) : Nat := (roh + 5) / 10 * 10
 
-/-- **Satz (Zehnersätze):** Der festgestellte Grad ist stets durch zehn teilbar (§ 2 Abs 3 Satz 1). -/
+/-- **Satz (Zehnersätze):** Ausgewiesen (folgt aus der Definition). Der festgestellte Grad ist stets durch zehn teilbar (§ 2 Abs 3 Satz 1). -/
 theorem festgestellt_zehner (roh : Nat) : festgestellterGrad roh % 10 = 0 := by
   unfold festgestellterGrad; omega
 
-/-- **Satz (Zehnersätze bleiben):** Ein Wert, der schon durch zehn teilbar ist, wird so festgestellt. -/
+/-- **Satz (Zehnersätze bleiben):** Ausgewiesen (folgt aus der Definition). Ein Wert, der schon durch zehn teilbar ist, wird so festgestellt. -/
 theorem festgestellt_fix (k : Nat) : festgestellterGrad (10 * k) = 10 * k := by
   unfold festgestellterGrad; omega
 
-/-- **Satz (um fünf geringer, scharf):** Der festgestellte Grad liegt höchstens fünf über und höchstens vier unter dem rohen
+/-- **Satz (um fünf geringer, scharf):** Ausgewiesen (folgt aus der Definition). Der festgestellte Grad liegt höchstens fünf über und höchstens vier unter dem rohen
     Wert. Beide Schranken werden erreicht (45 wird 50, 54 wird 50). -/
 theorem festgestellt_abstand (roh : Nat) :
     festgestellterGrad roh ≤ roh + 5 ∧ roh ≤ festgestellterGrad roh + 4 := by
@@ -137,7 +149,7 @@ theorem festgestellt_abstand (roh : Nat) :
 /-- Beispiele zu `festgestellt_abstand`: beide Schranken erreicht. -/
 example : festgestellterGrad 45 = 45 + 5 ∧ 54 = festgestellterGrad 54 + 4 := by decide
 
-/-- **Satz (Schwelle 50 vH, Lesart):** Für jeden rohen Wert gilt: Der festgestellte Grad erreicht 50 vH genau dann, wenn der rohe
+/-- **Satz (Schwelle 50 vH, Lesart):** Ausgewiesen (folgt aus der Definition `festgestellterGrad`, deren Rundung die Lesart ist). Für jeden rohen Wert gilt: Der festgestellte Grad erreicht 50 vH genau dann, wenn der rohe
     Wert mindestens 45 vH ist. -/
 theorem festgestellt_ab_fuenfzig (roh : Nat) : 50 ≤ festgestellterGrad roh ↔ 45 ≤ roh := by
   unfold festgestellterGrad; omega
@@ -145,7 +157,7 @@ theorem festgestellt_ab_fuenfzig (roh : Nat) : 50 ≤ festgestellterGrad roh ↔
 /-- **Grenze beidseitig:** 44 vH werden 40 vH, 45 vH werden 50 vH. -/
 theorem rundung_grenze : festgestellterGrad 44 = 40 ∧ festgestellterGrad 45 = 50 := by decide
 
-/-- **Satz (Monotonie):** Ein höherer roher Wert ergibt nie einen niedrigeren festgestellten Grad. -/
+/-- **Satz (Monotonie):** Ausgewiesen (folgt aus der Definition). Ein höherer roher Wert ergibt nie einen niedrigeren festgestellten Grad. -/
 theorem festgestellt_monoton (a b : Nat) (h : a ≤ b) : festgestellterGrad a ≤ festgestellterGrad b := by
   unfold festgestellterGrad
   exact Nat.mul_le_mul_right 10 (Nat.div_le_div_right (by omega))
@@ -159,17 +171,21 @@ def hoechster (werte : List Nat) : Nat := werte.foldr max 0
 def summe (werte : List Nat) : Nat := werte.foldr (· + ·) 0
 
 /-- § 3 Abs 2 Satz 1 und 2: Gesamtgrad aus dem höchsten Einzelwert und der Erhöhung `erhoehung` (in vH), die das Gutachten
-    für die weiteren Funktionsbeeinträchtigungen feststellt; höchstens 100 vH. **Lesart:** Die Erhöhung ist eine Eingabe aus
-    dem Gutachten (VwGH Ra 2017/11/0055); bei nur einer Beeinträchtigung ist sie 0 (§ 3 Abs 1 Satz 1). -/
+    für die weiteren Funktionsbeeinträchtigungen feststellt; höchstens 100 vH. **Modellentscheidung:** Die Erhöhung ist eine Eingabe
+    aus dem Gutachten (vereinbar mit VwGH Ra 2017/11/0055, das sie nicht vorschreibt); bei nur einer Beeinträchtigung ist sie 0
+    (§ 3 Abs 1 Satz 1). **Rundung:** `werte` und `erhoehung` sind schon festgestellte Zehnersätze (§ 2 Abs 3 Satz 1 der
+    Verordnung); rohe Werte werden vorher mit `festgestellterGrad` gerundet. Der Gesamtgrad wird nicht noch einmal gerundet; bei
+    Zehnersätzen als Eingaben ist er selbst ein Zehnersatz. -/
 def gesamtgrad (werte : List Nat) (erhoehung : Nat) : Nat := min 100 (hoechster werte + erhoehung)
 
-/-- **Satz (nie unter dem höchsten Wert, Lesart):** Ist der höchste Einzelwert höchstens 100 vH, ist der Gesamtgrad bei jeder
+/-- **Satz (nie unter dem höchsten Wert):** Ausgewiesen (folgt aus der Definition `gesamtgrad`, die § 3 Abs 2 Satz 1 „auszugehen“
+    so umsetzt). Ist der höchste Einzelwert höchstens 100 vH, ist der Gesamtgrad bei jeder
     Erhöhung mindestens so hoch wie er. -/
 theorem gesamtgrad_nie_unter_hoechstem (werte : List Nat) (e : Nat) (h : hoechster werte ≤ 100) :
     hoechster werte ≤ gesamtgrad werte e := by
   unfold gesamtgrad; omega
 
-/-- **Satz (höchstens 100 vH):** Der Gesamtgrad übersteigt 100 vH nie, die Summe der Einzelwerte schon (siehe Beispiel). -/
+/-- **Satz (höchstens 100 vH):** Ausgewiesen (folgt aus der Definition). Der Gesamtgrad übersteigt 100 vH nie, die Summe der Einzelwerte schon (siehe Beispiel). -/
 theorem gesamtgrad_hoechstens_hundert (werte : List Nat) (e : Nat) : gesamtgrad werte e ≤ 100 := by
   unfold gesamtgrad; omega
 
@@ -181,7 +197,9 @@ theorem zweimal_dreissig_nicht_sechzig :
 
 /-- Ob der Grad mindestens 50 vH erreicht (Schwelle des § 40 Abs 1 BBG). `erhoehtAufFuenfzig` ist die Wertung des Gutachtens,
     ob die weiteren Funktionsbeeinträchtigungen den höchsten Wert auf mindestens 50 vH erhöhen (§ 3 Abs 2 Satz 2, Abs 3 und 4).
-    Feststehendes geht vor (AGENTS.md 3.2): Ist der höchste Wert schon 50 vH, steht „ja“ fest (Lesart
+    Die Einzelwerte `werte` sind schon festgestellte Zehnersätze (§ 2 Abs 3 Satz 1); `festgestellterGrad` wird vorher angewandt,
+    hier nicht (45 vH roh sind 50 vH festgestellt, siehe das Beispiel nach `mindestensFuenfzig_monoton_exakt`).
+    Feststehendes geht vor (AGENTS.md 3.2): Ist der höchste Wert schon 50 vH, steht „ja“ fest (folgt aus
     `gesamtgrad_nie_unter_hoechstem`); bei höchstens einer Beeinträchtigung gibt es keinen Gesamtgrad (§ 3 Abs 1 Satz 1), dann steht
     das Ergebnis aus dem einen Wert fest. Nur sonst entscheidet die Wertung. -/
 def mindestensFuenfzig (werte : List Nat) (erhoehtAufFuenfzig : Wertung) : Wertung :=
@@ -189,12 +207,12 @@ def mindestensFuenfzig (werte : List Nat) (erhoehtAufFuenfzig : Wertung) : Wertu
   else if werte.length ≤ 1 then .nein
   else erhoehtAufFuenfzig
 
-/-- **Satz (feststehend):** Ist ein Einzelwert schon mindestens 50 vH, ist die Schwelle bei jeder Wertung erreicht. -/
+/-- **Satz (feststehend):** Ausgewiesen (folgt aus der Definition). Ist ein Einzelwert schon mindestens 50 vH, ist die Schwelle bei jeder Wertung erreicht. -/
 theorem hoechster_genuegt (werte : List Nat) (w : Wertung) (h : 50 ≤ hoechster werte) :
     mindestensFuenfzig werte w = .ja := by
   simp [mindestensFuenfzig, h]
 
-/-- **Satz (feststehend):** Eine einzige Beeinträchtigung unter 50 vH erreicht die Schwelle bei keiner Wertung. -/
+/-- **Satz (feststehend):** Ausgewiesen (folgt aus der Definition). Eine einzige Beeinträchtigung unter 50 vH erreicht die Schwelle bei keiner Wertung. -/
 theorem einzelwert_unter_fuenfzig (x : Nat) (w : Wertung) (h : x < 50) : mindestensFuenfzig [x] w = .nein := by
   have : ¬ 50 ≤ hoechster [x] := by simp [hoechster]; omega
   simp [mindestensFuenfzig, this]
@@ -239,9 +257,11 @@ theorem mindestensFuenfzig_monoton_exakt (werte : List Nat) :
             (if 50 ≤ hoechster werte then Wertung.ja else if werte.length ≤ 1 then .nein else .nein)
           simp [h1, h2, Wertung.Verfeinert]
 
-/-- **Satz (die Zahl verfeinert die Wertung):** Stellt das Gutachten eine Erhöhung `e` fest (bei einer einzigen Beeinträchtigung
-    `e = 0`, § 3 Abs 1), entscheidet der Gesamtgrad `gesamtgrad werte e` das offene Ergebnis, und zwar verträglich mit allem, was
-    schon feststeht. -/
+/-- **Satz (die Zahl verfeinert die Wertung):** Ausgewiesen (folgt aus den Definitionen). Stellt das Gutachten eine Erhöhung `e`
+    fest, entscheidet der Gesamtgrad `gesamtgrad werte e` das offene Ergebnis, und zwar verträglich mit allem, was schon feststeht.
+    Voraussetzung: mindestens zwei Einzelwerte oder keine Erhöhung (`e = 0`; bei einer einzigen Beeinträchtigung gibt es keine
+    Erhöhung, § 3 Abs 1 Satz 1). `werte` und `e` sind festgestellte Zehnersätze (§ 2 Abs 3 Satz 1), `festgestellterGrad` ist vorher
+    angewandt; das 45-vH-Ergebnis betrifft nur `festgestellterGrad`. -/
 theorem zahl_verfeinert (werte : List Nat) (e : Nat) (h : 2 ≤ werte.length ∨ e = 0) :
     Wertung.Verfeinert (mindestensFuenfzig werte .offen) (Wertung.ofBool (decide (50 ≤ gesamtgrad werte e))) := by
   unfold mindestensFuenfzig gesamtgrad
@@ -253,6 +273,11 @@ theorem zahl_verfeinert (werte : List Nat) (e : Nat) (h : 2 ≤ werte.length ∨
       have : ¬ 50 ≤ min 100 (hoechster werte + e) := by omega
       simp [h1, h2, this, Wertung.ofBool, Wertung.verfeinert_refl]
     · simp [h1, h2, Wertung.offen_verfeinert]
+
+/-- Beispiel (Kette Rundung, Schwelle): Ein roher Wert von 45 vH wird mit `festgestellterGrad` zu 50 vH, und dieser festgestellte
+    Wert erreicht bei jeder Wertung die Schwelle; 44 vH werden 40 vH und erreichen sie mit einer einzigen Beeinträchtigung nicht. -/
+example : festgestellterGrad 45 = 50 ∧ mindestensFuenfzig [festgestellterGrad 45] .nein = .ja ∧
+    festgestellterGrad 44 = 40 ∧ mindestensFuenfzig [festgestellterGrad 44] .ja = .nein := by decide
 
 /-- Beispiel zu `zahl_verfeinert`: Zwei mal 30 vH mit einer Erhöhung um 20 ergeben 50 vH (ja), mit einer Erhöhung um 10 nur
     40 vH (nein); beide verfeinern das offene Ergebnis. -/

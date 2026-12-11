@@ -11,6 +11,10 @@ Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bundesbehinderte
 § 41 (`NOR40278486`, seit 1. 9. 2026), § 43 (`NOR40263949`, seit 19. 7. 2024), § 45 (`NOR40263950`, seit 19. 7. 2024), § 46
 (`NOR40170149`, seit 1. 7. 2015). Verwaltungsgerichtsverfahrensgesetz (VwGVG) § 14 (`NOR40235308`).
 
+**Stand von § 41:** § 41 in dieser Fassung gilt seit 1. 9. 2026 (neuer Abs 1a; § 54 Abs 28 BBG: „§ 41 Abs. 1a in der Fassung des
+Bundesgesetzes BGBl. I Nr. 45/2026 tritt mit 1. September 2026 in Kraft.“). Abs 2 ist gegenüber der früheren Fassung
+(`NOR40163653`) unverändert; die Beispiele mit Tagen vor dem 1. 9. 2026 bleiben davon unberührt.
+
 Zitate:
 * **§ 41 Abs 2 BBG:** „Anträge auf Ausstellung eines Behindertenpasses, auf Vornahme von Zusatzeintragungen oder auf Einschätzung
   des Grades der Behinderung sind ohne Durchführung eines Ermittlungsverfahrens zurückzuweisen, wenn seit der letzten
@@ -38,7 +42,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 11. 12. 2026: `ris.py judikatur "BBG §41" --gericht Vwgh` (11 Treffer, alle gelesen), `"BBG §46"` (2 Treffer,
-beide gelesen).
+beide gelesen); `ris.py judikatur "Behindertenpass Neuerungsverbot" --gericht Vfgh` (1 Treffer, VfGH G225/2021, gelesen).
 * **VwGH Ro 2021/11/0008, 14. 3. 2024 (`ECLI:AT:VWGH:2024:RO2021110008.J01`):** „In §§ 41 Abs. 2 und 45 Abs. 1 BBG 1990 werden
   explizit nur Anträge auf Ausstellung eines Behindertenpasses, auf Vornahme von Zusatzeintragungen sowie auf Einschätzung (und
   damit auch auf Neueinschätzung) des Grades der Behinderung genannt. Weder der Gesetzestext noch die Erläuterungen lassen
@@ -54,32 +58,44 @@ beide gelesen).
 * **VwGH Ra 2023/11/0140, 25. 3. 2025 (`ECLI:AT:VWGH:2025:RA2023110140.L02`):** „Dabei ging der VfGH vor dem Hintergrund der
   Gesetzesmaterialien (AB 564 BlgNR 25. GP, 2) davon aus, dass das in § 46 BBG normierte Verbot, neue Tatsachen oder Beweismittel
   vorzubringen, erst ab der Vorlage der Beschwerde an das BVwG gilt (VfSlg. 20.515/2021). Dieser Auslegung schließt sich der VwGH
-  an.“ **Rechtsprechungssatz** `neuerungen_in_der_beschwerde`. Die Entscheidung des VfGH ist nur über diesen Rechtssatz gelesen.
+  an.“ **Rechtsprechungssatz** `neuerungen_in_der_beschwerde`. Die Entscheidung des VfGH, der der VwGH folgt, ist der nächste Punkt.
+* **VfGH G225/2021, 14. 12. 2021 (`ECLI:AT:VFGH:2021:G225.2021`, VfSlg. 20.515/2021):** Der VfGH geht „davon aus, dass das Verbot,
+  neue Tatsachen oder Beweismittel vorzubringen, erst ab der Vorlage der Beschwerde an das Bundesverwaltungsgericht (BVwG) gilt“;
+  zum Gutachten des BVwG: „[…] steht es dem Behindertenpasswerber im Rahmen des ihm seitens des BVwG einzuräumenden rechtlichen
+  Gehörs in der vom Behindertenpasswerber als zweckmäßig erachteten Art und Weise offen, diesem Gutachten, etwa auch durch
+  Beibringung eines Sachverständigengutachtens, entgegenzutreten.“ Das Modell folgt dem ersten Teil in `neuerungenZulaessig`; der
+  zweite Teil (Erwiderung auf ein vom BVwG eingeholtes Gutachten) ist nicht modelliert.
 * **VwGH Ra 2022/11/0204, 5. 9. 2023 (`ECLI:AT:VWGH:2023:RA2022110204.L02`):** Das Neuerungsverbot sei „im Sinne einer
   Strukturierung des Verfahrens und der Verfahrensökonomie“ gerechtfertigt; holt das BVwG ein eigenes Gutachten ein, könne der
-  Behindertenpasswerber ihm im Parteiengehör entgegentreten. Nicht weiter modelliert.
+  Behindertenpasswerber ihm im Parteiengehör entgegentreten. Wie in VfGH G225/2021 nicht weiter modelliert.
 
 ## Befunde
 
 * **Die Beschwerdefrist des BBG ist nie kürzer als die allgemeine (`bbg_frist_nie_kuerzer`):** Wer innerhalb der vier Wochen nach
-  § 7 Abs 4 VwGVG einbringt, ist bei jedem Feiertagskalender auch nach § 46 BBG rechtzeitig; die sechs Wochen enden am gleichen
-  Wochentag zwei Wochen später, verschoben nach § 33 Abs 2 AVG (`beschwerde_beispiel`).
+  § 7 Abs 4 VwGVG einbringt, ist bei jedem Feiertagskalender auch nach § 46 BBG rechtzeitig. Als Beispiel (nicht als Allsatz):
+  Bei Zustellung am Freitag, 4. Dezember 2026 enden die vier Wochen nach der Verschiebung nach § 33 Abs 2 AVG am Montag,
+  4. Jänner 2027, die sechs Wochen am Freitag, 15. Jänner 2027 (`beschwerde_beispiel`).
 * **Die Frist für die Beschwerdevorentscheidung ist im BBG immer länger als zwei Monate (`bve_laenger_als_zwei_monate`):** Zwölf
   Wochen sind 84 Tage, zwei Monate höchstens 62 Tage; auch nach der Verschiebung auf einen Werktag endet die Frist des BBG später
   als die des § 14 Abs 1 VwGVG (für Beginn ab dem Jahr 2000).
 * **Die Sperrfrist (`sperrfrist_grenze`, Lesart):** Ein Antrag am Jahrestag der letzten rechtskräftigen Entscheidung ist noch
   zurückzuweisen, am Tag danach nicht mehr; vom 29. Februar gerechnet endet das Jahr am 28. Februar. Eine offenkundige Änderung
   öffnet die Sperre nur, wenn sie ohne Prüfung der individuellen Lage erkennbar ist (VwGH 2008/11/0083).
-* **Neue Tatsachen in der Beschwerde sind erlaubt, nach der Vorlage nicht (`neuerungen_in_der_beschwerde`):** Eine Lesart, nach
-  der das Verbot schon mit der Erhebung der Beschwerde beginnt, geht im Abschnitt zwischen Erhebung und Vorlage anders aus und ist
-  mit dem Rechtssatz nicht vereinbar (`fruehe_lesart_weicht_ab`).
-* **Reisekosten ab 51 km (`reisekosten_grenze`):** 50 Straßenkilometer einfache Strecke ergeben keinen Ersatz, 51 schon.
+* **Neue Tatsachen in der Beschwerde sind erlaubt, nach der Vorlage nicht (`neuerungen_in_der_beschwerde`, VfGH G225/2021, VwGH
+  Ra 2023/11/0140):** Eine Lesart, nach der das Verbot schon mit der Erhebung der Beschwerde beginnt, geht im Abschnitt zwischen
+  Erhebung und Vorlage anders aus (`fruehe_lesart_weicht_ab` zeigt, dass sich die beiden Funktionen dort unterscheiden); dass sie
+  mit dem Rechtssatz nicht vereinbar ist, liegt in der Definition `neuerungenZulaessig`, die dem Rechtssatz folgt. Auch nach der
+  Vorlage darf der Antragsteller auf ein vom BVwG eingeholtes Gutachten noch erwidern, etwa mit einem eigenen Gutachten (VfGH
+  G225/2021); das Modell bildet das nicht ab.
+* **Reisekosten (`reisekosten_grenze`):** Der Ausschluss des § 45 Abs 6 Satz 2 greift bei 50 Straßenkilometern einfacher Strecke,
+  bei 51 nicht. Ob Ersatz zusteht und in welchem Umfang, hängt außerdem von Satz 1 ab (Ladung des Sozialministeriumservice,
+  Umfang nach § 49 KOVG 1957); das ist nicht modelliert.
 
 ## Nicht modelliert
 
 * § 41 Abs 1 (Nachweise, Einschätzung durch das Bundesamt), Abs 1a (Vertrauensperson), Abs 3 (Einstellung bei Verweigerung der
   Untersuchung), § 45 Abs 1a bis 1c (Lichtbilder), Abs 3 bis 5 (Senat, Laienrichter), der Umfang des Reisekostenersatzes nach § 49
-  KOVG 1957.
+  KOVG 1957 und die Ladung als Voraussetzung des Ersatzes (§ 45 Abs 6 Satz 1).
 * Wann eine Entscheidung rechtskräftig wird: Der Tag, ab dem das Jahr läuft, ist eine Eingabe. Ob er der Tag der Erlassung
   (Zustellung) oder der Tag der Rechtskraft der letzten Entscheidung ist, sagt § 41 Abs 2 nicht ausdrücklich („seit der letzten
   rechtskräftigen Entscheidung“); der Rechtssatz zu VwGH 2008/11/0083 nennt die Zustellung nur als Zeitangabe, entschieden hat er
@@ -223,17 +239,28 @@ theorem anzeige_beispiel : anzeigefristEnde kalender2026 (tagNr 2026 12 4) = tag
 
 /-! ## Reisekosten (§ 45 Abs 6) -/
 
-/-- § 45 Abs 6 Satz 2: Ersatz nur, wenn die Fahrtstrecke zwischen Wohnort und Untersuchungsort (Straßenkilometer, einfache Strecke)
-    50 km übersteigt. Kilometer als ganze Zahl. -/
+/-- § 45 Abs 6 Satz 2: „Der Ersatz der Reisekosten entfällt, wenn die Fahrtstrecke (Straßenkilometer) zwischen dem Wohnort und dem Ort
+    der Untersuchung 50 km (einfache Strecke) nicht übersteigt.“ `true` heißt nur: Dieser Ausschlussgrund greift nicht. Satz 1 verlangt
+    außerdem, dass dem behinderten Menschen die Reisekosten dadurch erwachsen, dass er im Zusammenhang mit einem Verfahren auf
+    Ausstellung eines Behindertenpasses einer Ladung des Sozialministeriumservice Folge leistet, und ersetzt sie „in dem im § 49 des
+    Kriegsopferversorgungsgesetzes 1957 angeführten Umfang“; beides ist nicht modelliert. Kilometer als ganze Zahl (Modellentscheidung,
+    der Wortlaut nennt keine Rundung). -/
 def reisekostenersatz (km : Nat) : Bool := decide (50 < km)
 
-/-- **Grenze beidseitig:** 50 km kein Ersatz, 51 km Ersatz. -/
+/-- **Grenze beidseitig:** Bei 50 km greift der Ausschluss, bei 51 km nicht. -/
 theorem reisekosten_grenze : reisekostenersatz 50 = false ∧ reisekostenersatz 51 = true := by decide
 
 /-! ## Beschwerde (§ 46) -/
 
 /-- § 46 Satz 1: Ende der Beschwerdefrist von sechs Wochen ab dem Tag `beginn` (Zustellung), §§ 32, 33 AVG über § 17 VwGVG. -/
 def beschwerdefristEnde (k : Kalender) (beginn : Tag) : Tag := fristEndeWochen k beginn 6
+
+/-- Beispiel ohne Verschiebung: Änderung am Montag, 2. März 2026: Die vier Wochen der Anzeigefrist enden am Montag, 30. März 2026,
+    einem Werktag; die sechs Wochen der Beschwerdefrist bei Zustellung am selben Tag enden am Montag, 13. April 2026, ebenfalls
+    ohne Verschiebung. -/
+theorem anzeige_ohne_verschiebung :
+    anzeigefristEnde kalender2026 (tagNr 2026 3 2) = tagNr 2026 3 30 ∧
+    beschwerdefristEnde kalender2026 (tagNr 2026 3 2) = tagNr 2026 4 13 := by decide
 
 /-- § 46 Satz 2: Ende der Frist für die Beschwerdevorentscheidung, zwölf Wochen ab dem Tag `einlangen` (Lesart: Einlangen der
     Beschwerde bei der Behörde). -/
@@ -306,8 +333,12 @@ inductive Abschnitt where
   | nachVorlage
   deriving DecidableEq, Repr
 
-/-- § 46 Satz 3 in der Auslegung von VfGH (VfSlg. 20.515/2021) und VwGH Ra 2023/11/0140: neue Tatsachen und Beweismittel sind erst
-    ab der Vorlage der Beschwerde an das Bundesverwaltungsgericht ausgeschlossen. -/
+/-- § 46 Satz 3 in der Auslegung von VfGH (G225/2021, VfSlg. 20.515/2021) und VwGH Ra 2023/11/0140: neue Tatsachen und Beweismittel sind
+    erst ab der Vorlage der Beschwerde an das Bundesverwaltungsgericht ausgeschlossen. **Einschränkung (VfGH G225/2021):** Auch nach der
+    Vorlage kann der Antragsteller auf ein vom Bundesverwaltungsgericht eingeholtes Sachverständigengutachten im Parteiengehör noch
+    erwidern, etwa mit einem eigenen Gutachten; das Verbot soll nur verhindern, dass er etwas vorbringt, „das nicht bereits Gegenstand
+    des verwaltungsbehördlichen Verfahrens war“. Das Modell unterscheidet diese Erwiderung nicht; `.nachVorlage = false` ist das Verbot für
+    Neuerungen im Übrigen. -/
 def neuerungenZulaessig : Abschnitt → Bool
   | .nachVorlage => false
   | _ => true
@@ -326,7 +357,9 @@ theorem neuerungen_in_der_beschwerde :
     neuerungenZulaessig .nachVorlage = false := by
   decide
 
-/-- **Satz:** Die frühe Lesart weicht genau im Abschnitt zwischen Erhebung und Vorlage ab. -/
+/-- **Satz:** Ausgewiesen (folgt aus den Definitionen). Die frühe Lesart weicht genau im Abschnitt zwischen Erhebung und Vorlage ab; der
+    Satz zeigt nur, dass sich die beiden Funktionen dort unterscheiden. Dass die frühe Lesart mit dem Rechtssatz nicht vereinbar ist,
+    liegt in der Definition `neuerungenZulaessig`, die dem Rechtssatz folgt. -/
 theorem fruehe_lesart_weicht_ab (a : Abschnitt) :
     neuerungenZulaessig a ≠ neuerungenZulaessigFrueheLesart a ↔ a = .beschwerdeVorVorlage := by
   cases a <;> decide

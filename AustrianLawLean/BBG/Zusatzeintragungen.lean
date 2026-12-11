@@ -76,16 +76,22 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
   bedürfe es eines Gutachtens, „sofern nicht die Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel auf Grund der Art und der
   Schwere der Gesundheitsschädigung auf der Hand liegt“; dem stehe die Verordnung „und die dort - demonstrative („insbesondere“) -
   Aufzählung solcher Fälle, in denen die Feststellung der genannten Unzumutbarkeit gerechtfertigt erscheint, nicht entgegen“.
-  **Rechtsprechungssatz** `aufzaehlung_demonstrativ`: Wer keinen der aufgezählten Fälle erfüllt, ist nicht schon deshalb
-  „zumutbar“; das Ergebnis hängt dann an der Wertung `andererGrund`.
+  Das bestätigt das Wort „insbesondere“ im Wortlaut (`aufzaehlung_demonstrativ`, ausgewiesen: folgt aus der Definition
+  `unzumutbarW`): Wer keinen der aufgezählten Fälle erfüllt, ist nicht schon deshalb „zumutbar“; das Ergebnis hängt dann an der
+  Wertung `andererGrund`. Über den Wortlaut hinaus geht der Gutachtenbedarf („sofern nicht […] auf der Hand liegt“), den das Modell
+  nicht abbildet.
 * **VwGH Ra 2016/11/0018, 21. 4. 2016 (`ECLI:AT:VWGH:2016:RA2016110018.L03`):** Bei einer Durchfallerkrankung „mit häufigem und
   imperativem Stuhlgang“ sei es „geradezu offenkundig und bedarf keiner weiteren Erörterung, dass die Benützung öffentlicher
-  Verkehrsmittel bei diesem Krankheitsbild unzumutbar ist“. Anwendung in `inkontinenz_ausserhalb_der_liste`.
+  Verkehrsmittel bei diesem Krankheitsbild unzumutbar ist“. Der Rechtssatz ist zur Fassung vor der Novelle BGBl. II Nr. 263/2016 ergangen (alter § 1 Abs 2 Z 3 der
+  Verordnung); `inkontinenz_ausserhalb_der_liste` ist deshalb eine **Anwendung**. Ob die Behörde einen solchen Fall der Aufzählung
+  (etwa den erheblichen Einschränkungen der körperlichen Belastbarkeit) oder einem anderen Grund zuordnet, ist Eingabe des Aufrufers.
 * **VwGH Ra 2017/11/0008, 17. 2. 2017 (`ECLI:AT:VWGH:2017:RA2017110008.L01`):** Aus Rollator und hinkendem Gangbild kurz nach einer
   Operation sei „nicht zwingend abzuleiten“, dass der Zusatzvermerk zu erteilen gewesen wäre, „weil es, wie sich schon aus der
-  Bezeichnung ergibt, auf die Dauerhaftigkeit der Mobilitätseinschränkung ankommt“. **Rechtsprechungssatz**
-  `nicht_dauerhaft_nie`: Steht fest, dass die Einschränkung nicht dauerhaft ist, ist die Eintragung ausgeschlossen, auch wenn ein
-  Fall der Aufzählung vorliegt.
+  Bezeichnung ergibt, auf die Dauerhaftigkeit der Mobilitätseinschränkung ankommt“. Das bestätigt den
+  Wortlaut („dauerhafter Mobilitätseinschränkung“): `nicht_dauerhaft_nie` (ausgewiesen: folgt aus der Definition `unzumutbarW`, in
+  der die Wertung `dauerhaft` Glied der Konjunktion ist) sagt, dass die Eintragung ausgeschlossen ist, wenn feststeht, dass die
+  Einschränkung nicht dauerhaft ist; dass das auch gilt, wenn ein Fall der Aufzählung vorliegt, folgt aus dem Aufbau von Z 3, nicht aus dem
+  Rechtssatz.
 * **VwGH Ra 2016/11/0158, 30. 11. 2016 (`ECLI:AT:VWGH:2016:RA2016110158.L01`):** Bei der Beurteilung sei „von üblicherweise und
   typischerweise zu erwartenden Beeinträchtigungen aufgrund des Gesundheitszustands des Betreffenden auszugehen“. Im Modell Teil
   der Wertungen.
@@ -93,27 +99,41 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
 
 ## Befunde
 
+* **Mindestliste:** § 1 Abs 4 der Verordnung beginnt „Auf Antrag des Menschen mit Behinderung ist jedenfalls einzutragen:“;
+  die aufgezählten Fälle sind eine Mindestliste, und § 42 Abs 1 Satz 2 BBG lässt „Zusätzliche Eintragungen, die dem Nachweis von
+  Rechten und Vergünstigungen dienen“ auf Antrag zu. Die Ausgänge `Hoereintragung.keine`, `none` (`diaet`), `.nein`
+  (`begleitperson`) und `false` (`fahrpreisEintragung`) bedeuten daher „kein Anspruch auf diese Eintragung nach § 1 Abs 4 der
+  Verordnung“, nicht „wird nicht eingetragen“; ob eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG möglich ist, ist nicht
+  modelliert.
 * **Die Kinderregel für Hörbehinderte sagt nicht, für welche Eintragung sie gilt (`kinderregel_drei_lesarten`):** Für ein
-  achtjähriges Kind mit 80 vH nach Position 12.02.01 ergeben die drei möglichen Lesarten drei verschiedene Eintragungen:
-  „gehörlos“ (Kinderregel nur für „schwer hörbehindert“), „schwer hörbehindert“ (nur für „gehörlos“) und keine (für beide). Ab dem
-  vollendeten 14. Lebensjahr gehen alle Lesarten gleich aus (`ab_vierzehn_gleich`). **Grenzen beidseitig**
-  (`hoeren_altersgrenzen`, `kinderschwelle_grenzen`): 9 und 10 Jahre, 13 und 14 Jahre; 89 und 90 vH, 79 und 80 vH.
-* **Die Verordnung deckt § 48 BBG bis auf eine Gruppe (`fahrpreis_luecke_genau`, `fahrpreis_luecke_umkehr`):** Wer zum Kreis des § 48 gehört, bekommt die
-  Eintragung „Fahrpreisermäßigung“, außer genau dann, wenn er erhöhte Familienbeihilfe wegen voraussichtlich dauernder
-  Selbsterhaltungsunfähigkeit bezieht, unter 70 vH liegt und kein Pflegegeld bezieht: § 48 Z 1 nennt die
-  Selbsterhaltungsunfähigkeit, die Verordnung nur 70 vH oder Pflegegeld (Befund nach dem Wortlaut; ob die Vereinbarungen mit den
-  Verkehrsunternehmen das ausgleichen, ist nicht modelliert).
-* **Unzumutbarkeit: Aufzählung genügt, ist aber nicht abschließend (`liste_genuegt`, `aufzaehlung_demonstrativ`):** Ein
-  aufgezählter Fall mit dauerhafter Einschränkung ab 36 Lebensmonaten ergibt „unzumutbar“; außerhalb der Aufzählung ist offen,
-  nicht „zumutbar“. Unter 36 Monaten greift die Aufzählung nicht, ein Kleinkind ist aber nicht ausgeschlossen
-  (`kleinkind_nicht_ausgeschlossen`). **Grenze beidseitig** (`blind_36_monate`): Ein blindes Kind mit 35 Monaten fällt nicht unter
-  die Aufzählung (offen), mit 36 Monaten schon (unzumutbar). Die Wertung ist monoton und exakt (`unzumutbar_monoton_exakt`).
-* **Parkausweis und Ablieferung schließen aneinander an (`parkausweis_oder_abliefern`, ausgewiesen):** Ein Parkausweis steht nach § 3 Abs 1
-  der Verordnung genau dann zu, wenn ein gültiger Pass mit der Eintragung nach Z 3 vorliegt; fehlt eines davon, ist er nach § 43
-  Abs 1a BBG abzuliefern (für den Inhaber eines Parkausweises).
+  achtjähriges Kind mit 80 vH nach Position 12.02.01 ergeben die drei möglichen Lesarten drei verschiedene Ergebnisse:
+  „gehörlos“ (Kinderregel nur für „schwer hörbehindert“), „schwer hörbehindert“ (nur für „gehörlos“) und keinen Anspruch nach
+  § 1 Abs 4 (für beide). Ab dem vollendeten 14. Lebensjahr gehen alle Lesarten gleich aus (`ab_vierzehn_gleich`). **Grenzen
+  beidseitig, nur für die Lesart `.beide`** (`hoeren_altersgrenzen`, `kinderschwelle_grenzen`): 9 und 10 Jahre, 13 und 14 Jahre;
+  89 und 90 vH, 79 und 80 vH; für Erwachsene und nach der Richtsatzverordnung gelten die Zahlen unabhängig von der Lesart.
+* **Die Verordnung deckt § 48 BBG bis auf eine Gruppe (`fahrpreis_luecke_genau`, `fahrpreis_luecke_umkehr`):** Wer zum Kreis des
+  § 48 gehört, hat Anspruch auf die Eintragung „Fahrpreisermäßigung“ nach § 1 Abs 4 Z 2 lit b der Verordnung, außer genau dann,
+  wenn er erhöhte Familienbeihilfe wegen voraussichtlich dauernder Selbsterhaltungsunfähigkeit bezieht, unter 70 vH liegt und kein
+  Pflegegeld bezieht: § 48 Z 1 nennt die Selbsterhaltungsunfähigkeit, die Verordnung nur 70 vH oder Pflegegeld (Befund nach dem
+  Wortlaut; die Pflichteintragung fehlt für diese Gruppe, ob die Vereinbarungen mit den Verkehrsunternehmen das ausgleichen und
+  ob eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG möglich ist, ist nicht modelliert).
+* **Unzumutbarkeit: Aufzählung genügt, ist aber nicht abschließend (`liste_genuegt`, `liste_genuegt_sehen`,
+  `aufzaehlung_demonstrativ`):** Ein aufgezählter Fall mit dauerhafter Einschränkung ab 36 Lebensmonaten ergibt „unzumutbar“
+  (ausgewiesen: folgt aus der Definition `unzumutbarW`, die Z 3 umsetzt); außerhalb der Aufzählung ist offen, nicht „zumutbar“
+  (Wortlaut „insbesondere“, bestätigt durch VwGH Ra 2016/11/0018). Unter 36 Monaten greift die Aufzählung nicht, ein Kleinkind
+  ist aber nicht ausgeschlossen (`kleinkind_nicht_ausgeschlossen`). **Grenze beidseitig** (`blind_36_monate`): Ein blindes Kind
+  mit 35 Monaten fällt nicht unter die Aufzählung (offen), mit 36 Monaten schon (unzumutbar). Die Wertung ist monoton und exakt
+  (`unzumutbar_monoton_exakt`).
+* **Parkausweis und Ablieferung schließen aneinander an (`parkausweis_oder_abliefern`, ausgewiesen):** § 3 Abs 1 der Verordnung
+  ordnet den Parkausweis beim gültigen Pass mit der Eintragung an („ist ihm/ihr ein Parkausweis auszustellen“). Dass es ohne
+  gültigen Pass und Eintragung keinen gibt, ist eine **Lesart**, die sich auf § 43 Abs 1a BBG stützt (Ablieferung, wenn die
+  Eintragung oder ein gültiger Pass nicht mehr vorliegt); § 29b StVO ist nicht modelliert. `eintragungZ3` ist die Tatsache, dass
+  der Pass die Eintragung trägt (die Behörde hat die Wertung `unzumutbar` zuvor entschieden), nicht die Wertung selbst.
 * **Begleitperson: die Altersgruppen schließen ohne Lücke an (`begleitperson_altersgrenze`):** Bis zum vollendeten 6. Lebensjahr
-  zählt nur die dauernde Überwachung schwerst behinderter Kinder, ab dann nur die ständige Hilfe einer zweiten Person (Lesart:
-  Die Aufzählung in Z 2 lit a ist abschließend, sie hat kein „insbesondere“).
+  zählt nur die dauernde Überwachung schwerst behinderter Kinder, ab dann nur die ständige Hilfe einer zweiten Person. Zwei
+  **Lesarten**: Die Aufzählung in Z 2 lit a ist abschließend (sie hat kein „insbesondere“), und für den Tag, an dem das
+  6. Lebensjahr vollendet wird, treffen „bis zum vollendeten 6. Lebensjahr“ und „ab dem vollendeten 6. Lebensjahr“ zusammen; das
+  Modell rechnet `alterJahre < 6` zur Überwachung und ab 6 vollendeten Jahren zur ständigen Hilfe.
 
 ## Nicht modelliert
 
@@ -121,6 +141,10 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
   Z 1 lit e, f, j bis l und Z 2 lit c (Cochlea-Implantat, Epilepsie, Osteosynthese, Orthese, Prothese, Assistenzhund).
 * Die Anlage der Einschätzungsverordnung: welche Erkrankung zu Abschnitt 07, 09 oder 13 gehört, gibt der Aufrufer an. Die Werte
   sind die festgestellten Grade der jeweiligen Position, nicht der Gesamtgrad.
+* Mehrfache Eintragungen nach lit g bis i: Eine Erkrankung kann unter mehrere Buchstaben fallen (etwa eine Stoffwechselerkrankung
+  im Sinne des Abschnittes 09.03, die nach lit g Satz 2 der Zöliakie gleichgehalten ist und zugleich unter die Abschnitte 07 und 09
+  der lit i fällt). `diaet` liefert eine Eintragung je Erkrankungsgruppe, nicht mehrere.
+* Zusätzliche Eintragungen nach § 42 Abs 1 Satz 2 BBG außerhalb der Mindestliste des § 1 Abs 4 der Verordnung.
 * § 1 Abs 5 (Gutachten), Abs 6 (Piktogramme); § 29b StVO selbst (Berechtigungen des Parkausweises), Form des Parkausweises
   (§ 3 Abs 2 und 3), Einziehung nach § 29b Abs 1a StVO; der Inhalt der Vereinbarungen nach § 48 BBG und das Bundesfinanzgesetz.
 * In § 48 Z 3 und 4 die Minderung der Erwerbsfähigkeit nach den jeweiligen Gesetzen: Das Modell führt nur einen Prozentsatz
@@ -148,6 +172,8 @@ inductive Hoergrundlage where
 inductive Hoereintragung where
   | gehoerlos
   | schwerHoerbehindert
+  /-- Kein Anspruch auf eine dieser beiden Eintragungen nach § 1 Abs 4 Z 1 lit c der Verordnung (Mindestliste, „jedenfalls“); keine
+      Aussage, dass nicht eingetragen wird. -/
   | keine
   deriving DecidableEq, Repr
 
@@ -191,15 +217,15 @@ def schwelleSchwer (l : KinderLesart) (g : Hoergrundlage) (alterJahre : Nat) : N
     | .beide, some k => k
     | _, _ => 50
 
-/-- lit c: die Eintragung nach dem Grad `grad` (in vH) der Position für das Hörvermögen. „gehörlos“ geht vor. -/
+/-- lit c: die Eintragung, auf die nach § 1 Abs 4 der Verordnung (Mindestliste) Anspruch besteht, nach dem Grad `grad` (in vH) der Position für das Hörvermögen. „gehörlos“ geht vor. -/
 def hoereintragung (l : KinderLesart) (g : Hoergrundlage) (alterJahre grad : Nat) : Hoereintragung :=
   if schwelleGehoerlos l g alterJahre ≤ grad then .gehoerlos
   else if schwelleSchwer l g alterJahre ≤ grad then .schwerHoerbehindert
   else .keine
 
 /-- **Befund (drei Lesarten, drei Ergebnisse):** Ein achtjähriges Kind mit 80 vH nach Position 12.02.01 ist „gehörlos“, wenn die
-    Kinderregel nur „schwer hörbehindert“ betrifft, „schwer hörbehindert“, wenn sie nur „gehörlos“ betrifft, und bekommt keine
-    Eintragung, wenn sie beide betrifft. -/
+    Kinderregel nur „schwer hörbehindert“ betrifft, „schwer hörbehindert“, wenn sie nur „gehörlos“ betrifft, und hat keinen
+    Anspruch auf eine der beiden Eintragungen nach § 1 Abs 4, wenn sie beide betrifft. -/
 theorem kinderregel_drei_lesarten :
     hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 8 80 = .gehoerlos ∧
     hoereintragung .nurGehoerlos .einschaetzungsverordnung 8 80 = .schwerHoerbehindert ∧
@@ -223,7 +249,7 @@ theorem ab_vierzehn_gleich (l l' : KinderLesart) (g : Hoergrundlage) (alterJahre
   simp only [hoereintragung, hg.1, hg.2]
 
 /-- **Grenzen beidseitig (Lesart „beide“):** Mit 85 vH ist ein Kind mit 9 Jahren noch unter der Schwelle (90), mit 10 Jahren
-    „gehörlos“ (80); mit 60 vH ist ein Jugendlicher mit 13 Jahren ohne Eintragung (80), mit 14 Jahren „schwer hörbehindert“ (50).
+    „gehörlos“ (80); mit 60 vH hat ein Jugendlicher mit 13 Jahren keinen Anspruch auf eine Eintragung (80), mit 14 Jahren „schwer hörbehindert“ (50).
     Für Erwachsene: 79 vH „schwer hörbehindert“, 80 vH „gehörlos“; 49 vH keine, 50 vH „schwer hörbehindert“; nach der
     Richtsatzverordnung 69 und 70 vH. -/
 theorem hoeren_altersgrenzen :
@@ -239,8 +265,8 @@ theorem hoeren_altersgrenzen :
     hoereintragung .beide .richtsatzverordnung 30 70 = .gehoerlos := by
   decide
 
-/-- **Grenzen beidseitig (Kinderschwellen, Lesart „beide“):** Mit 9 Jahren sind 89 vH keine Eintragung, 90 vH „gehörlos“; mit
-    13 Jahren 79 vH keine Eintragung, 80 vH „gehörlos“. -/
+/-- **Grenzen beidseitig (Kinderschwellen, Lesart „beide“):** Mit 9 Jahren geben 89 vH keinen Anspruch auf eine Eintragung,
+    90 vH „gehörlos“; mit 13 Jahren 79 vH keinen Anspruch, 80 vH „gehörlos“. -/
 theorem kinderschwelle_grenzen :
     hoereintragung .beide .einschaetzungsverordnung 9 89 = .keine ∧
     hoereintragung .beide .einschaetzungsverordnung 9 90 = .gehoerlos ∧
@@ -260,7 +286,7 @@ inductive Diaeterkrankung where
   | galleLeberNiere
   /-- lit i: Funktionsbeeinträchtigung nach Abschnitt 07 oder 09, Malignom des Verdauungstraktes nach Abschnitt 13. -/
   | abschnitt07_09_13
-  /-- Eine andere Erkrankung: keine der drei Eintragungen. -/
+  /-- Eine andere Erkrankung: kein Anspruch auf eine der drei Eintragungen nach der Mindestliste. -/
   | andere
   deriving DecidableEq, Repr
 
@@ -271,8 +297,11 @@ inductive Diaeteintragung where
   | litI
   deriving DecidableEq, Repr
 
-/-- lit g bis i: Eintragung ab einem für diese Erkrankung festgestellten Grad von mindestens 20 vH. Eine andere Erkrankung ergibt
-    keine dieser drei Eintragungen (`none`). Die Zuordnung zu `abschnitt07_09_13` ist eine Eingabe. -/
+/-- lit g bis i: Eintragung, auf die nach der Mindestliste des § 1 Abs 4 der Verordnung ab einem für diese Erkrankung
+    festgestellten Grad von mindestens 20 vH Anspruch besteht. `none` heißt: kein Anspruch auf eine dieser drei Eintragungen nach
+    der Verordnung (nicht: „wird nicht eingetragen“). Die Zuordnung zu `abschnitt07_09_13` ist eine Eingabe. **Nicht modelliert:**
+    Eine Erkrankung kann unter mehrere Buchstaben fallen (etwa Abschnitt 09.03: nach lit g Satz 2 der Zöliakie gleichgehalten und
+    zugleich unter Abschnitt 09 der lit i); das Modell liefert eine Eintragung je Gruppe, nicht mehrere. -/
 def diaet (e : Diaeterkrankung) (grad : Nat) : Option Diaeteintragung :=
   if grad < 20 then none
   else match e with
@@ -281,15 +310,16 @@ def diaet (e : Diaeterkrankung) (grad : Nat) : Option Diaeteintragung :=
     | .abschnitt07_09_13 => some .litI
     | .andere => none
 
-/-- **Grenze beidseitig:** Zuckerkrankheit mit 19 vH keine Eintragung, mit 20 vH lit g; Phenylketonurie wie Zöliakie; Leber mit
-    20 vH lit h; Malignom des Verdauungstraktes mit 20 vH lit i. -/
+/-- **Grenze beidseitig:** Zuckerkrankheit mit 19 vH kein Anspruch auf die Eintragung, mit 20 vH lit g; Phenylketonurie wie Zöliakie
+    (19 vH nein, 20 vH ja); Leber mit 19 vH nein, mit 20 vH lit h; Malignom des Verdauungstraktes mit 19 vH nein, mit 20 vH lit i. -/
 theorem diaet_grenze :
     diaet .tbcZuckerZoeliakieAids 19 = none ∧ diaet .tbcZuckerZoeliakieAids 20 = some .litG ∧
     diaet .stoffwechselGleichgehalten 20 = some .litG ∧ diaet .galleLeberNiere 20 = some .litH ∧
-    diaet .abschnitt07_09_13 20 = some .litI ∧ diaet .andere 100 = none := by
+    diaet .abschnitt07_09_13 20 = some .litI ∧ diaet .andere 100 = none ∧
+    diaet .stoffwechselGleichgehalten 19 = none ∧ diaet .galleLeberNiere 19 = none ∧ diaet .abschnitt07_09_13 19 = none := by
   decide
 
-/-- **Satz:** Jede der drei Eintragungen setzt mindestens 20 vH voraus. -/
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `diaet`). Jede der drei Eintragungen setzt mindestens 20 vH voraus. -/
 theorem diaet_ab_zwanzig (e : Diaeterkrankung) (grad : Nat) (d : Diaeteintragung) (h : diaet e grad = some d) : 20 ≤ grad := by
   unfold diaet at h
   by_cases hg : grad < 20
@@ -306,24 +336,28 @@ structure Begleitlage where
   eintragungRollstuhl : Bool
   /-- Zweiter Spiegelstrich: Eintragung nach Z 1 lit b oder d (blind, hochgradig sehbehindert, taubblind). -/
   eintragungSehenTaubblind : Bool
-  /-- Dritter bis fünfter Spiegelstrich (ab dem vollendeten 6. Lebensjahr): ständige Hilfe einer zweiten Person zur Fortbewegung,
+  /-- Dritter bis fünfter Spiegelstrich (ab dem vollendeten 6. Lebensjahr, Lesart der Altersgrenze siehe `begleitperson`): ständige Hilfe einer zweiten Person zur Fortbewegung,
       deutliche Entwicklungsverzögerung oder ausgeprägte Verhaltensveränderungen, kognitive Einschränkungen mit ständigem
       Hilfebedarf (Wertung). -/
   staendigeHilfe : Wertung
-  /-- Sechster Spiegelstrich (bis zum vollendeten 6. Lebensjahr): schwerst behindert, muss dauernd überwacht werden (Wertung). -/
+  /-- Sechster Spiegelstrich (bis zum vollendeten 6. Lebensjahr, Lesart der Altersgrenze siehe `begleitperson`): schwerst behindert, muss dauernd überwacht werden (Wertung). -/
   dauerndUeberwacht : Wertung
   deriving DecidableEq, Repr
 
 /-- Z 2 lit a. Die ersten beiden Spiegelstriche sind Tatsachen und gehen vor. Sonst zählt nach dem Alter genau eine der beiden
-    Wertungen. **Lesart:** Die Aufzählung ist abschließend (anders als Z 3 hat sie kein „insbesondere“). -/
+    Wertungen. **Lesart:** Die Aufzählung ist abschließend (anders als Z 3 hat sie kein „insbesondere“). **Lesart (Altersgrenze):**
+    „bis zum vollendeten 6. Lebensjahr“ (dauernde Überwachung) und „ab dem vollendeten 6. Lebensjahr“ (ständige Hilfe) treffen am Tag
+    zusammen, an dem das 6. Lebensjahr vollendet wird; das Modell rechnet `alterJahre < 6` zur Überwachung und `6 ≤ alterJahre` zur
+    ständigen Hilfe. Das Ergebnis `.nein` heißt: kein Anspruch auf die Eintragung nach § 1 Abs 4 Z 2 lit a der Verordnung
+    (Mindestliste), nicht „wird nicht eingetragen“. -/
 def begleitperson (l : Begleitlage) : Wertung :=
   if l.eintragungRollstuhl || l.eintragungSehenTaubblind then .ja
   else if 6 ≤ l.alterJahre then l.staendigeHilfe
   else l.dauerndUeberwacht
 
-/-- **Grenze beidseitig:** Ein Kind, das ständig Hilfe braucht, aber nicht dauernd überwacht werden muss, bekommt die Eintragung
+/-- **Grenze beidseitig:** Ein Kind, das ständig Hilfe braucht, aber nicht dauernd überwacht werden muss, hat Anspruch auf die Eintragung
     mit 5 Jahren nicht und mit 6 Jahren schon; umgekehrt ein dauernd zu überwachendes Kind ohne Hilfebedarf mit 5 Jahren schon und
-    mit 6 nicht. Mit einer Eintragung nach Z 1 lit b kommt es auf das Alter nicht an. -/
+    mit 6 nicht (Lesart der Grenze, siehe `begleitperson`). Mit einer Eintragung nach Z 1 lit b kommt es auf das Alter nicht an. -/
 theorem begleitperson_altersgrenze :
     begleitperson { alterJahre := 5, eintragungRollstuhl := false, eintragungSehenTaubblind := false,
                     staendigeHilfe := .ja, dauerndUeberwacht := .nein } = .nein ∧
@@ -336,6 +370,37 @@ theorem begleitperson_altersgrenze :
     begleitperson { alterJahre := 3, eintragungRollstuhl := false, eintragungSehenTaubblind := true,
                     staendigeHilfe := .offen, dauerndUeberwacht := .offen } = .ja := by
   decide
+
+/-- **Beispiele (offen und Rollstuhl):** Ein Siebenjähriger ohne Eintragung nach Z 1 lit a, b oder d, bei dem nicht entschieden ist,
+    ob er ständige Hilfe braucht, hat offen die Eintragung (nicht „nein“); ein Fünfjähriger, bei dem offen ist, ob er dauernd
+    überwacht werden muss, ebenso. Mit einer Eintragung nach Z 1 lit a (Rollstuhl) steht die Eintragung bei jedem Alter und jeder
+    Wertung fest. -/
+theorem begleitperson_offen_rollstuhl :
+    begleitperson { alterJahre := 7, eintragungRollstuhl := false, eintragungSehenTaubblind := false,
+                    staendigeHilfe := .offen, dauerndUeberwacht := .nein } = .offen ∧
+    begleitperson { alterJahre := 5, eintragungRollstuhl := false, eintragungSehenTaubblind := false,
+                    staendigeHilfe := .nein, dauerndUeberwacht := .offen } = .offen ∧
+    begleitperson { alterJahre := 10, eintragungRollstuhl := true, eintragungSehenTaubblind := false,
+                    staendigeHilfe := .nein, dauerndUeberwacht := .nein } = .ja ∧
+    begleitperson { alterJahre := 2, eintragungRollstuhl := true, eintragungSehenTaubblind := false,
+                    staendigeHilfe := .offen, dauerndUeberwacht := .offen } = .ja := by
+  decide
+
+/-- **Satz (Schnittstelle, `begleitperson`):** Bei festem Alter und fester Eintragung nach Z 1 lit a, b oder d ist das Ergebnis
+    monoton im Paar der Wertungen (ständige Hilfe, dauernde Überwachung). Ausgewiesen (folgt aus der Definition). Einen
+    Exaktheitssatz gibt es nicht. -/
+theorem begleitperson_monoton (alter : Nat) (r s : Bool) :
+    Monoton (fun p : Wertung × Wertung =>
+      begleitperson { alterJahre := alter, eintragungRollstuhl := r, eintragungSehenTaubblind := s,
+                      staendigeHilfe := p.1, dauerndUeberwacht := p.2 }) := by
+  rintro ⟨a, b⟩ ⟨a', b'⟩ ⟨ha, hb⟩
+  show Wertung.Verfeinert _ _
+  unfold begleitperson
+  by_cases h1 : (r || s) = true
+  · simp only [h1, ite_true]; exact Wertung.verfeinert_refl _
+  · by_cases h2 : 6 ≤ alter
+    · simp only [h1, h2, ite_true]; exact ha
+    · simp only [h1, h2, ite_false]; exact hb
 
 /-! ## Fahrpreisermäßigung (§ 1 Abs 4 Z 2 lit b, § 48 BBG) -/
 
@@ -363,11 +428,14 @@ def kreis48 (l : Fahrpreislage) : Bool :=
     (l.versehrtenrente && decide (70 ≤ l.grad)) || (l.versorgungsleistung && decide (70 ≤ l.grad)) ||
     (l.beguenstigt && decide (70 ≤ l.grad))
 
-/-- § 1 Abs 4 Z 2 lit b der Verordnung: Personenkreis des § 48 und mindestens 70 vH oder Pflegegeld bzw. vergleichbare Leistung. -/
+/-- § 1 Abs 4 Z 2 lit b der Verordnung: Personenkreis des § 48 und mindestens 70 vH oder Pflegegeld bzw. vergleichbare Leistung.
+    `true` heißt Anspruch auf die Eintragung nach der Mindestliste, `false` kein Anspruch nach § 1 Abs 4 (nicht: „wird nicht
+    eingetragen“; zusätzliche Eintragungen nach § 42 Abs 1 Satz 2 BBG sind nicht modelliert). -/
 def fahrpreisEintragung (l : Fahrpreislage) : Bool :=
   kreis48 l && (decide (70 ≤ l.grad) || l.pflegegeld)
 
-/-- **Satz (die Lücke, genau):** Wer zum Kreis des § 48 gehört und die Eintragung nicht bekommt, bezieht erhöhte Familienbeihilfe
+/-- **Satz (die Lücke, genau):** Ausgewiesen (folgt aus den Definitionen). Wer zum Kreis des § 48 gehört und keinen Anspruch auf die
+    Eintragung nach § 1 Abs 4 der Verordnung hat, bezieht erhöhte Familienbeihilfe
     mit festgestellter Selbsterhaltungsunfähigkeit, liegt unter 70 vH und bezieht kein Pflegegeld. -/
 theorem fahrpreis_luecke_genau (l : Fahrpreislage) (hk : kreis48 l = true) (he : fahrpreisEintragung l = false) :
     l.erhoehteFamilienbeihilfe = true ∧ l.selbsterhaltungsunfaehig = true ∧ l.grad < 70 ∧ l.pflegegeld = false := by
@@ -378,9 +446,10 @@ theorem fahrpreis_luecke_genau (l : Fahrpreislage) (hk : kreis48 l = true) (he :
     cases pg <;> simp_all
   · cases fb <;> cases se <;> cases pg <;> cases vr <;> cases vl <;> cases bg <;> simp_all <;> omega
 
-/-- **Satz (die Lücke, Umkehrung):** Wer erhöhte Familienbeihilfe mit festgestellter Selbsterhaltungsunfähigkeit bezieht, unter
-    70 vH liegt und kein Pflegegeld bezieht, gehört zum Kreis des § 48 und bekommt die Eintragung nicht. Mit
-    `fahrpreis_luecke_genau` zusammen: Die Lücke ist genau diese Gruppe. -/
+/-- **Satz (die Lücke, Umkehrung):** Ausgewiesen (folgt aus den Definitionen). Wer erhöhte Familienbeihilfe mit festgestellter
+    Selbsterhaltungsunfähigkeit bezieht, unter 70 vH liegt und kein Pflegegeld bezieht, gehört zum Kreis des § 48 und hat keinen
+    Anspruch auf die Eintragung nach § 1 Abs 4 der Verordnung (die Pflichteintragung fehlt; das heißt nicht, dass nicht eingetragen
+    wird). Mit `fahrpreis_luecke_genau` zusammen: Die Lücke ist genau diese Gruppe. -/
 theorem fahrpreis_luecke_umkehr (l : Fahrpreislage) (h1 : l.erhoehteFamilienbeihilfe = true)
     (h2 : l.selbsterhaltungsunfaehig = true) (h3 : l.grad < 70) (h4 : l.pflegegeld = false) :
     kreis48 l = true ∧ fahrpreisEintragung l = false := by
@@ -393,7 +462,7 @@ def lueckenlage : Fahrpreislage :=
     versehrtenrente := false, versorgungsleistung := false, beguenstigt := false }
 
 /-- Beispiel zu `fahrpreis_luecke_genau` (die Lücke ist nicht leer): erhöhte Familienbeihilfe wegen Selbsterhaltungsunfähigkeit,
-    50 vH, kein Pflegegeld: im Kreis des § 48, aber keine Eintragung; mit 70 vH oder mit Pflegegeld schon. Ein begünstigter
+    50 vH, kein Pflegegeld: im Kreis des § 48, aber kein Anspruch auf die Eintragung nach § 1 Abs 4; mit 70 vH oder mit Pflegegeld schon. Ein begünstigter
     Behinderter mit 60 vH gehört nicht zum Kreis. -/
 theorem fahrpreis_beispiele :
     let l := lueckenlage
@@ -403,15 +472,32 @@ theorem fahrpreis_beispiele :
     kreis48 { l with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 70 } = true := by
   decide
 
-/-- **Grenze beidseitig (70 vH):** Ein begünstigter Behinderter mit 69 vH gehört nicht zum Kreis des § 48, mit 70 vH bekommt er die
-    Eintragung; in der Lage der Lücke ergeben 69 vH keine Eintragung, 70 vH schon. -/
+/-- **Grenze beidseitig (70 vH):** Ein begünstigter Behinderter mit 69 vH gehört nicht zum Kreis des § 48, mit 70 vH hat er Anspruch auf die
+    Eintragung; in der Lage der Lücke geben 69 vH keinen Anspruch auf die Eintragung, 70 vH schon. -/
 theorem fahrpreis_grenze_siebzig :
     kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 69 } = false ∧
     fahrpreisEintragung { lueckenlage with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 70 } = true ∧
     fahrpreisEintragung { lueckenlage with grad := 69 } = false ∧ fahrpreisEintragung { lueckenlage with grad := 70 } = true := by
   decide
 
-/-- **Satz:** Die Eintragung setzt den Kreis des § 48 voraus; sie geht nie darüber hinaus. -/
+/-- **Grenzen beidseitig (Kreis des § 48, 70 vH und Pflegegeld):** Ohne erhöhte Familienbeihilfe und ohne Selbsterhaltungsunfähigkeit:
+    Versehrtenrente (Z 3) und wiederkehrende Geldleistung (Z 4) gehören mit 69 vH nicht zum Kreis, mit 70 vH schon; erhöhte
+    Familienbeihilfe (Z 1) ohne Selbsterhaltungsunfähigkeit mit 69 vH nicht, mit 70 vH schon; Pflegegeld (Z 2) hat keinen
+    Prozentsatz: mit 69 vH und sogar mit 0 vH im Kreis und mit Anspruch auf die Eintragung. -/
+theorem kreis48_grenzen :
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, versehrtenrente := true, grad := 69 } = false ∧
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, versehrtenrente := true, grad := 70 } = true ∧
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, versorgungsleistung := true, grad := 69 } = false ∧
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, versorgungsleistung := true, grad := 70 } = true ∧
+    kreis48 { lueckenlage with selbsterhaltungsunfaehig := false, grad := 69 } = false ∧
+    kreis48 { lueckenlage with selbsterhaltungsunfaehig := false, grad := 70 } = true ∧
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, pflegegeld := true, grad := 69 } = true ∧
+    fahrpreisEintragung { lueckenlage with erhoehteFamilienbeihilfe := false, pflegegeld := true, grad := 69 } = true ∧
+    fahrpreisEintragung { lueckenlage with erhoehteFamilienbeihilfe := false, pflegegeld := true, grad := 0 } = true := by
+  decide
+
+/-- **Satz:** Ausgewiesen (folgt aus der Definition `fahrpreisEintragung`). Der Anspruch auf die Eintragung setzt den Kreis des § 48
+    voraus; er geht nie darüber hinaus. -/
 theorem fahrpreis_nur_im_kreis (l : Fahrpreislage) (h : fahrpreisEintragung l = true) : kreis48 l = true := by
   simp only [fahrpreisEintragung, Bool.and_eq_true] at h
   exact h.1
@@ -448,20 +534,23 @@ def unzumutbarW (ab36 sehen : Bool) (p : Wertung × (Wertung × Wertung)) : Wert
 def unzumutbar (m : Mobilitaet) : Wertung :=
   unzumutbarW (decide (36 ≤ m.alterMonate)) m.sehenTaubblind (m.dauerhaft, m.erheblicheEinschraenkung, m.andererGrund)
 
-/-- **Satz (Aufzählung genügt):** Ab dem vollendeten 36. Lebensmonat ergibt eine dauerhafte, erhebliche Einschränkung „unzumutbar“,
-    gleich wie der andere Grund beurteilt ist. -/
+/-- **Satz (Aufzählung genügt):** Ausgewiesen (folgt aus der Definition `unzumutbarW`). Ab dem vollendeten 36. Lebensmonat ergibt eine
+    dauerhafte, erhebliche Einschränkung „unzumutbar“, gleich wie der andere Grund beurteilt ist. -/
 theorem liste_genuegt (m : Mobilitaet) (ha : 36 ≤ m.alterMonate) (hd : m.dauerhaft = .ja)
     (he : m.erheblicheEinschraenkung = .ja) : unzumutbar m = .ja := by
   have : decide (36 ≤ m.alterMonate) = true := by simpa using ha
   simp only [unzumutbar, unzumutbarW, this, hd, he]
   cases m.sehenTaubblind <;> cases m.andererGrund <;> rfl
 
-/-- **Rechtsprechungssatz (VwGH Ra 2017/11/0008):** Steht fest, dass die Einschränkung nicht dauerhaft ist, ist die Eintragung
-    ausgeschlossen, auch bei einem Fall der Aufzählung. -/
+/-- **Satz (Dauerhaftigkeit):** Ausgewiesen (folgt aus der Definition `unzumutbarW`, die den Wortlaut „dauerhafter
+    Mobilitätseinschränkung“ umsetzt; VwGH Ra 2017/11/0008 bestätigt ihn mit „nicht zwingend abzuleiten“, kein Rechtsprechungssatz).
+    Steht fest, dass die Einschränkung nicht dauerhaft ist, ist die Eintragung ausgeschlossen, auch bei einem Fall der Aufzählung
+    (das folgt aus dem Aufbau von Z 3). -/
 theorem nicht_dauerhaft_nie (m : Mobilitaet) (h : m.dauerhaft = .nein) : unzumutbar m = .nein := by
   simp [unzumutbar, unzumutbarW, h, Wertung.und]
 
-/-- **Rechtsprechungssatz (VwGH Ra 2016/11/0018, Aufzählung demonstrativ):** Liegt kein Fall der Aufzählung vor, ist die Benützung
+/-- **Satz (Aufzählung demonstrativ):** Ausgewiesen (folgt aus der Definition `unzumutbarW`, die das Wort „insbesondere“ umsetzt;
+    VwGH Ra 2016/11/0018 bestätigt es, kein Rechtsprechungssatz). Liegt kein Fall der Aufzählung vor, ist die Benützung
     nicht schon deshalb zumutbar: Bei dauerhafter Einschränkung entscheidet der andere Grund, und ohne Entscheidung ist das
     Ergebnis offen. -/
 theorem aufzaehlung_demonstrativ (m : Mobilitaet) (hd : m.dauerhaft = .ja) (hs : m.sehenTaubblind = false)
@@ -469,8 +558,10 @@ theorem aufzaehlung_demonstrativ (m : Mobilitaet) (hd : m.dauerhaft = .ja) (hs :
   simp only [unzumutbar, unzumutbarW, hd, hs, he]
   cases decide (36 ≤ m.alterMonate) <;> cases m.andererGrund <;> rfl
 
-/-- **Beispiel (Anwendung von VwGH Ra 2016/11/0018 L03):** Eine dauerhafte schwere Durchfallerkrankung fällt unter keinen
-    Spiegelstrich; wertet die Behörde sie als anderen Grund, ist die Benützung unzumutbar. -/
+/-- **Beispiel (Anwendung von VwGH Ra 2016/11/0018 L03, Rechtssatz zur Fassung vor BGBl. II Nr. 263/2016):** Eine dauerhafte schwere
+    Durchfallerkrankung: Die Zuordnung zu `erheblicheEinschraenkung` oder zu `andererGrund` trifft der Aufrufer (hier: keine
+    erhebliche Einschränkung der Aufzählung, anderer Grund `.ja` bzw. `.offen`). Der Rechtssatz entscheidet nur, dass die Unzumutbarkeit
+    bei diesem Krankheitsbild „geradezu offenkundig“ ist. -/
 theorem inkontinenz_ausserhalb_der_liste :
     unzumutbar { alterMonate := 600, dauerhaft := .ja, sehenTaubblind := false,
                  erheblicheEinschraenkung := .nein, andererGrund := .ja } = .ja ∧
@@ -478,13 +569,27 @@ theorem inkontinenz_ausserhalb_der_liste :
                  erheblicheEinschraenkung := .nein, andererGrund := .offen } = .offen := by
   decide
 
-/-- **Satz (Kleinkinder nicht ausgeschlossen):** Unter 36 Lebensmonaten greift die Aufzählung nicht; das Ergebnis hängt dann am
+/-- **Satz (Kleinkinder nicht ausgeschlossen):** Ausgewiesen (folgt aus der Definition `unzumutbarW`). Unter 36 Lebensmonaten greift die Aufzählung nicht; das Ergebnis hängt dann am
     anderen Grund und ist ohne Entscheidung offen, nie von vornherein „zumutbar“. -/
 theorem kleinkind_nicht_ausgeschlossen (m : Mobilitaet) (ha : m.alterMonate < 36) (hd : m.dauerhaft = .ja) :
     unzumutbar m = m.andererGrund := by
   have : decide (36 ≤ m.alterMonate) = false := by simp; omega
   simp only [unzumutbar, unzumutbarW, this, hd]
   cases m.sehenTaubblind <;> cases m.erheblicheEinschraenkung <;> cases m.andererGrund <;> rfl
+
+/-- **Satz (Aufzählung genügt, Sehbehinderung):** Ausgewiesen (folgt aus der Definition `unzumutbarW`). Ab dem vollendeten 36. Lebensmonat
+    ergibt eine dauerhafte Einschränkung mit hochgradiger Sehbehinderung, Blindheit oder Taubblindheit nach lit b oder d
+    „unzumutbar“, gleich wie die übrigen Wertungen beurteilt sind. -/
+theorem liste_genuegt_sehen (m : Mobilitaet) (ha : 36 ≤ m.alterMonate) (hd : m.dauerhaft = .ja)
+    (hs : m.sehenTaubblind = true) : unzumutbar m = .ja := by
+  have : decide (36 ≤ m.alterMonate) = true := by simpa using ha
+  simp only [unzumutbar, unzumutbarW, this, hd, hs]
+  cases m.erheblicheEinschraenkung <;> cases m.andererGrund <;> rfl
+
+/-- Beispiel zu `liste_genuegt_sehen`: Ein Blinder mit 600 Lebensmonaten und dauerhafter Einschränkung, bei dem die übrigen Wertungen
+    gegen die Unzumutbarkeit ausfallen (keine erhebliche Einschränkung, kein anderer Grund), erhält trotzdem „unzumutbar“. -/
+example : unzumutbar { alterMonate := 600, dauerhaft := .ja, sehenTaubblind := true,
+                       erheblicheEinschraenkung := .nein, andererGrund := .nein } = .ja := by decide
 
 /-- **Grenze beidseitig:** Ein blindes Kind mit dauerhafter Einschränkung: mit 35 Lebensmonaten offen (Aufzählung greift nicht,
     anderer Grund nicht entschieden), mit 36 Lebensmonaten unzumutbar. -/
@@ -516,11 +621,16 @@ theorem unzumutbar_monoton_exakt (ab36 sehen : Bool) :
 
 /-! ## Parkausweis (§ 3 der Verordnung, § 43 Abs 1a BBG) -/
 
-/-- § 3 Abs 1 der Verordnung: Parkausweis bei gültigem Pass mit der Eintragung nach Z 3 (`eintragungZ3`; die ältere Eintragung
-    „wegen dauernder Gesundheitsschädigung oder Blindheit“ ist ihr nach § 3 Abs 1 Satz 2 gleichgehalten, Eingabe). -/
+/-- § 3 Abs 1 der Verordnung: Der Parkausweis ist bei gültigem Pass mit der Eintragung nach Z 3 auszustellen („ist ihm/ihr ein
+    Parkausweis auszustellen“); `true` heißt: Ausstellung angeordnet. `eintragungZ3` ist die Tatsache, dass der Pass die Eintragung
+    trägt (die Behörde hat die Wertung `unzumutbar` zuvor entschieden; sie ist nicht die Wertung selbst und wird hier nicht aus
+    `unzumutbar` abgeleitet); die ältere Eintragung „wegen dauernder Gesundheitsschädigung oder Blindheit“ ist ihr nach § 3 Abs 1
+    Satz 2 gleichgehalten (Eingabe). `false` heißt nicht, dass es keinen Parkausweis gibt: Dass ohne Pass und Eintragung keiner
+    besteht, ist eine Lesart, die auf § 43 Abs 1a BBG beruht; § 29b StVO ist nicht modelliert. -/
 def parkausweis (passGueltig eintragungZ3 : Bool) : Bool := passGueltig && eintragungZ3
 
-/-- § 43 Abs 1a BBG: Der Inhaber eines Parkausweises hat ihn abzuliefern, wenn die Eintragung oder ein gültiger Pass nicht mehr vorliegt. **Lesart:**
+/-- § 43 Abs 1a BBG: Der Inhaber eines Parkausweises hat ihn abzuliefern, wenn die Eintragung oder ein gültiger Pass nicht mehr vorliegt.
+    `eintragungZ3` ist wie bei `parkausweis` die Tatsache, dass der Pass die Eintragung trägt. **Lesart:**
     Die gleichgehaltene ältere Eintragung zählt auch hier. -/
 def abzuliefern (passGueltig eintragungZ3 : Bool) : Bool := !passGueltig || !eintragungZ3
 
