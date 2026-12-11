@@ -111,6 +111,10 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
   genau ein Jahr ist kein Teilzeitnutzungsvertrag, einer über ein Jahr und einen Tag schon. Die Verlängerungsmöglichkeit
   (§ 2 Abs 2) geht im Modell als späterer letzter Tag ein (Eingabe, siehe Feld `letzterTag`); für jeden Vertrag im
   Anwendungsbereich gilt: Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
+* **Ohne passendes Nutzungsobjekt kein Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag (`nutzungsobjekt_noetig`,
+  `ohne_nutzungsobjekt_nicht_erfasst`):** Dient das Objekt nicht Wohn- oder Beherbergungszwecken oder wird es nicht
+  wiederkehrend für jeweils einen begrenzten Zeitraum genutzt, hilft auch eine lange Laufzeit nicht (§ 2 Abs 1 Z 1, 2
+  und 5; die Feststellung selbst ist ein Parameter).
 * **Übertragbar und zumutbar verkäuflich: kein wichtiger Grund (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645
   gibt es bei einem übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu
   marktgerechten Bedingungen möglich ist, auch wenn ein Grund aus der Sphäre des Nutzungsberechtigten (in 1 Ob 176/98h
@@ -286,6 +290,21 @@ theorem ohne_verbraucher_nicht_erfasst :
     imAnwendungsbereich { jahresvertrag with unternehmerUndVerbraucher := false, letzterTag := ⟨2037, 12, 31⟩ } = false := by
   decide
 
+/-- **Satz (§ 2 Abs 1 Z 1 und 2):** Ein Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag fällt nur dann unter das
+    Gesetz, wenn das Nutzungsobjekt passt (Wohn- oder Beherbergungszwecke, wiederkehrend für jeweils einen begrenzten
+    Zeitraum genutzt; Feld `nutzungsobjektPasst`), gleich wie lange er läuft. Für alle Verträge dieser beiden Arten. -/
+theorem nutzungsobjekt_noetig (v : Vertrag) (h : v.art = .teilzeitnutzung ∨ v.art = .nutzungsverguenstigung)
+    (hv : imAnwendungsbereich v = true) : v.nutzungsobjektPasst = true := by
+  rcases h with h | h <;> simp_all [imAnwendungsbereich]
+
+/-- Beispiel zu `nutzungsobjekt_noetig`, beidseitig: Derselbe Vertrag über elf Jahre (bis 31. Dezember 2037) fällt mit
+    passendem Nutzungsobjekt unter das Gesetz, ohne es nicht (`nutzungsobjektPasst := false`, etwa weil festgestellt
+    ist, dass die Sache keinen Wohn- oder Beherbergungszwecken dient). -/
+theorem ohne_nutzungsobjekt_nicht_erfasst :
+    imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2037, 12, 31⟩ } = true ∧
+    imAnwendungsbereich { jahresvertrag with nutzungsobjektPasst := false, letzterTag := ⟨2037, 12, 31⟩ } = false := by
+  decide
+
 /-! ## Rechtsprechung: Auflösung aus wichtigem Grund (RS0110645) -/
 
 /-- Lage für die Auflösung eines Teilzeitnutzungsverhältnisses an einer Immobilie aus wichtigem Grund (RS0110645). Den
@@ -345,8 +364,16 @@ theorem fremde_sphaere_nie_nein (sphaere sonst : Wertung) (hs : sphaere ≠ .ja)
 /-- **Satz:** Ist bei einem übertragbaren Recht die Verkaufsmöglichkeit nicht entschieden, ergibt das Modell nie „ja“,
     gleich wie die Sphäre gewertet ist. -/
 theorem wichtiger_grund_hoechstens_offen (sphaere sonst : Wertung) :
-    wichtigerGrund { uebertragbar := true, grundAusEigenerSphaere := sphaere, wichtigerGrundSonst := sonst } ≠ .ja := by
+    wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .offen, grundAusEigenerSphaere := sphaere,
+                     wichtigerGrundSonst := sonst } ≠ .ja := by
   cases sphaere <;> cases sonst <;> decide
+
+/-- *Ausgewiesen* (Test der Regel, dass eine Wertung als Voreinstellung nur `.offen` haben darf): Wer bei einer
+    `Aufloesungslage` nur die Übertragbarkeit angibt, lässt alle drei Wertungen offen. -/
+theorem aufloesungslage_voreinstellung_offen (u : Bool) :
+    ({ uebertragbar := u } : Aufloesungslage).zumutbareVeraeusserung = .offen ∧
+    ({ uebertragbar := u } : Aufloesungslage).grundAusEigenerSphaere = .offen ∧
+    ({ uebertragbar := u } : Aufloesungslage).wichtigerGrundSonst = .offen := ⟨rfl, rfl, rfl⟩
 
 /-- Nicht-Leerheit: alle drei Ausgänge. Nicht übertragbar und wichtiger Grund: ja; übertragbar ohne Verkaufsmöglichkeit
     mit wichtigem Grund: ja; übertragbar, Verkaufsmöglichkeit offen, wichtiger Grund bejaht: offen; übertragbar mit

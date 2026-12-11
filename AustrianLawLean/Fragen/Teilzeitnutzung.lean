@@ -31,6 +31,23 @@ theorem frage_ohne_formblatt :
     rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 3 15) true = some true ∧
     rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) true = some false := by decide
 
+open TNG.Ruecktritt in
+/-- **Frage:** Bei meinem Timesharing-Vertrag fehlten Unterlagen. Kann das Ende der Rücktrittsfrist dadurch mehr als
+    380 Tage nach dem Fristbeginn (Abschluss oder späterer Erhalt des Vertragsdokuments) liegen, vor einer Verschiebung
+    von einem Samstag, Sonntag oder Feiertag gerechnet?
+    **Antwort:** Nein, nach § 9 Abs 2 TNG 2011 kann der Rücktritt nach dem Ablauf von einem Jahr und 14 Tagen nicht mehr
+    erklärt werden, und ein Jahr hat höchstens 366 Tage. Im Modell gilt das für jeden Fristbeginn ab 2000 und für beide
+    Lesarten des Zusammentreffens zweier Mängel (`Fristlage.frist_grenzen`); erreicht werden die 380 Tage bei einem
+    Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende 24. Juli 2028, das Jahr enthält den 29. Februar 2028).
+    Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB),
+    sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
+theorem frage_hoechstens_380_tage :
+    (∀ f : Fristlage, f.beginnDatum.gueltig = true → 2000 ≤ f.beginnDatum.jahr →
+      endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧
+    endeGetrennt { sofort with ruecktrittsformular := none }.lage =
+      ({ sofort with ruecktrittsformular := none } : Fristlage).lage.beginn + 380 :=
+  ⟨fun f hd h2000 => (Fristlage.frist_grenzen f hd h2000).2.2, by decide⟩
+
 open TNG.Ruecktritt TNG.Zahlung in
 /-- **Frage:** Der Verkäufer will am Tag der Unterschrift 500 € Anzahlung in bar. Darf er das?
     **Antwort:** Nein, nach § 12 Abs 1 TNG 2011 wird bei einem Teilzeitnutzungsvertrag vor Ablauf der Rücktrittsfrist
