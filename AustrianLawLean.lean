@@ -152,6 +152,9 @@ import AustrianLawLean.FLAG.Familienbeihilfe
 import AustrianLawLean.Faelle.EinKindKommt
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
+import AustrianLawLean.FamZeitbG.Anspruch
+import AustrianLawLean.FamZeitbG.Hoehe
+import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.EO.Existenzminimum
@@ -647,6 +650,7 @@ import AustrianLawLean.Faelle.Bemessungsgrundlagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.ASVG.Wochengeld
 import AustrianLawLean.Faelle.Wochenbett
+import AustrianLawLean.Faelle.Papamonat
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.MSchG.Schutzfristen

@@ -46894,6 +46894,79 @@
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
       ],
       "notiz": "Abs 1 bis 3 gleichlautend mit § 10"
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40184770",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40255878",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40269660",
+      "historisch": [
+        "NOR40247544",
+        "NOR40255880"
+      ],
+      "notiz": "Altfassungen NOR40247544 (22,60 Euro) und NOR40255880 (47,82 Euro) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean",
+        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40247545",
+      "notiz": "nur Abs 2 und 4 zitiert",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40243564",
+      "notiz": "nur Abs 2 Satz 2 und 3 und Abs 4 Satz 1 zitiert",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "FamZeitbG",
+      "gesetzesnummer": "20009586",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40279694",
+      "historisch": [
+        "NOR40269661"
+      ],
+      "notiz": "Altfassung NOR40269661 (Aussetzung 2026 und 2027) in FamZeitbG/Hoehe.lean zum Vergleich zitiert.",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean",
+        "AustrianLawLean/FamZeitbG/Hoehe.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -56983,6 +57056,23 @@
         "AustrianLawLean/GlBG/Stellenausschreibung.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamZeitbG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Papamonat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamZeitbG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
     }
   ],
   "abdeckung": [
