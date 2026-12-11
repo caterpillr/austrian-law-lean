@@ -49839,6 +49839,177 @@
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
         "AustrianLawLean/FamZeitbG/Hoehe.lean"
       ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40120870",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40035675",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40278486",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40263948",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40263949",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12104729",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40263950",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1, 2 und 6 zitiert"
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40170149",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR12108190",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean"
+      ]
+    },
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40121289",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ]
+    },
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40121290",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "EinschätzungsV",
+      "gesetzesnummer": "20006879",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40121291",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1, 2 und 4 zitiert"
+    },
+    {
+      "kurz": "BehindertenpassV",
+      "gesetzesnummer": "20008748",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40186879",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 4 Z 1 lit c, g bis i, Z 2 lit a und b, Z 3 zitiert"
+    },
+    {
+      "kurz": "BehindertenpassV",
+      "gesetzesnummer": "20008748",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40160413",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
+        "AustrianLawLean/Faelle/Behindertenpass.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "VwGVG",
+      "gesetzesnummer": "20008255",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40235308",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
     }
   ],
   "judikatur": [
@@ -61166,6 +61337,55 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §40",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §41",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §42",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BBG §46",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EinschätzungsV 2010 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Einschaetzung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Behindertenpässe Ausstellung 2014 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean"
       ]
     }
   ],

@@ -1409,3 +1409,9 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.BBG.Behindertenpass
+import AustrianLawLean.BBG.Einschaetzung
+import AustrianLawLean.BBG.Verfahren
+import AustrianLawLean.BBG.Zusatzeintragungen
+import AustrianLawLean.Faelle.Behindertenpass
+import AustrianLawLean.Fragen.Behindertenpass
