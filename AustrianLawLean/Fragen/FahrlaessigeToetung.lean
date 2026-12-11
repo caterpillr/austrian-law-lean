@@ -24,7 +24,7 @@ open AustrianLawLean.StGB.FahrlaessigeToetung in
 theorem frage_155_statt_70 :
     (beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
                          befaehigtUndZumutbar := .ja,
-                         auffallendSorgfaltswidrig := .ja, geradezuWahrscheinlich := true }).strafdrohung
+                         auffallendSorgfaltswidrig := .ja, geradezuWahrscheinlich := .ja }).strafdrohung
       = some (.freiheitsstrafeMonate 0 36) := by
   decide
 
@@ -36,13 +36,15 @@ open AustrianLawLean.StGB.FahrlaessigeToetung in
     § 81 Abs 2 StGB wie bei grober Fahrlässigkeit, bis drei Jahre; auf den Zusammenhang von Rausch und Unfall
     kommt es nicht an. (Die fünf Wertungen `sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`,
     `befaehigtUndZumutbar` und `taetigkeitVorhersehbar` sind hier entsprechend der Frage als `ja` angenommen;
-    bliebe `taetigkeitVorhersehbar` offen, lieferte das Modell `rauschQualifikationOffen .n80Abs1`.) -/
+    ausdrücklich nicht grob fahrlässig: `auffallendSorgfaltswidrig := nein`, das stand früher still in der Voreinstellung
+    `geradezuWahrscheinlich := false`; bliebe `taetigkeitVorhersehbar` offen, lieferte das Modell
+    `rauschQualifikationOffen .n80Abs1`.) -/
 theorem frage_rausch :
     beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
-                        befaehigtUndZumutbar := .ja, rausch := .berauscht,
+                        befaehigtUndZumutbar := .ja, auffallendSorgfaltswidrig := .nein, rausch := .berauscht,
                         taetigkeitVorhersehbar := .ja } = .norm .n81Abs2 ∧
     beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
-                        befaehigtUndZumutbar := .ja, rausch := .berauscht }
+                        befaehigtUndZumutbar := .ja, auffallendSorgfaltswidrig := .nein, rausch := .berauscht }
       = .rauschQualifikationOffen .n80Abs1 := by
   decide
 

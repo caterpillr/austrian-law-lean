@@ -255,6 +255,7 @@
         "AustrianLawLean/ABGB/Testierfaehigkeit.lean",
         "AustrianLawLean/EheG/Ehefaehigkeit.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/GSchG/Berufung.lean",
         "AustrianLawLean/NOeFischG/Fischerkarte.lean",
         "AustrianLawLean/WrJSchG/Begriffe.lean"
       ]
@@ -47982,8 +47983,9 @@
       "nummer": "84",
       "dokumentnummer": "NOR40124598",
       "dateien": [
-        "AustrianLawLean/PersFrBVG/Festnahme.lean",
-        "AustrianLawLean/GRBG/Beschwerde.lean"
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/PersFrBVG/Festnahme.lean"
       ],
       "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
     },
@@ -48901,6 +48903,28 @@
         "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
       ],
       "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40279850",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Besetzung), in Kraft seit 1. 8. 2026"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40250146",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
     },
     {
       "kurz": "MRK",
@@ -50080,6 +50104,140 @@
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
         "AustrianLawLean/FamZeitbG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12035404",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40189482",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12037616",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40164067",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12037617",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean",
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 4, Abs 3 Satz 1, Abs 4 zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12035409",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ]
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40164069",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40095564",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ],
+      "notiz": "Abs 1, Abs 5 Satz 1, Abs 6 Satz 2 zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40095565",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean",
+        "AustrianLawLean/Faelle/Schoeffenbrief.lean"
+      ],
+      "notiz": "Abs 2 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12035418",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40059312",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ],
+      "notiz": "Abs 1 und Abs 2 (Auszug) zitiert"
+    },
+    {
+      "kurz": "GSchG",
+      "gesetzesnummer": "10002954",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12035422",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
       ]
     }
   ],
@@ -61441,6 +61599,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSchG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSchG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GSchG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
       ]
     }
   ],

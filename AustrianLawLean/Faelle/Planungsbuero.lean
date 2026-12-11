@@ -177,12 +177,13 @@ theorem lena_homeoffice :
 
 /-- Teil 6: Max wird nach 40 Monaten gekündigt, der Betriebsrat stimmt zu, Max macht glaubhaft, dass der
     Grund seine Tätigkeit als Sicherheitsvertrauensperson ist (§ 105 Abs 3 Z 1 lit g). Das Modell
-    kommt zu einer unwirksamen Kündigung wegen des Motivs. Fehlte die Glaubhaftmachung, bliebe die
+    kommt zu einer unwirksamen Kündigung wegen des Motivs (Annahme: kein wahrscheinlicheres anderes Motiv,
+    `anderesMotivWahrscheinlicher := nein`; ohne Angabe wäre es offen). Fehlte die Glaubhaftmachung, bliebe die
     Zustimmung des Betriebsrats für die Sozialwidrigkeit maßgeblich (§ 105 Abs 6). -/
 theorem max_kuendigung :
     ArbVG.Kuendigungsanfechtung.ausgang
       { monateImBetrieb := 40, brStellung := .zustimmung,
-        motiv := some .sicherheitsvertrauenspersonUndAehnliche }
+        motiv := some .sicherheitsvertrauenspersonUndAehnliche, anderesMotivWahrscheinlicher := .nein }
       = .unwirksamWegenMotiv .sicherheitsvertrauenspersonUndAehnliche ∧
     ArbVG.Kuendigungsanfechtung.ausgang
       { monateImBetrieb := 40, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja }
