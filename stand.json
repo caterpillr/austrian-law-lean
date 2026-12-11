@@ -2523,6 +2523,7 @@
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
@@ -2540,6 +2541,7 @@
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -2555,10 +2557,14 @@
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Ueberholen.lean"
+      ],
+      "historisch": [
+        "NOR40030439"
       ]
     },
     {
@@ -2582,6 +2588,7 @@
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
@@ -45872,6 +45879,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40276985",
       "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/Ueberholvorgang.lean"
       ]
@@ -56983,6 +56991,14 @@
         "AustrianLawLean/GlBG/Stellenausschreibung.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
     }
   ],
   "abdeckung": [
