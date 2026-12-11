@@ -134,11 +134,15 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Mängel über Verlangen, „wobei die Wiedervorlage des verbesserten Landeswahlvorschlages gleichfalls innerhalb
   der für die Einbringung von Landeswahlvorschlägen vorgeschriebenen Frist erfolgen muß“) und eine neue
   Vorlage vor Ablauf der Vorlagefrist. Das Modell prüft einen Vorschlag, wie er zuletzt vorliegt.
-* Die übrigen nach § 24 BPräsWG anzuwendenden Bestimmungen der NRWO: schriftliche Anbringen nach Maßgabe der
-  technischen Mittel (§ 122), Befreiung von Verwaltungsabgaben (§ 125), sprachliche Gleichbehandlung (§ 126)
-  und die Erlaubnis der Bundeswahlbehörde, Termine der NRWO zu überschreiten (§ 12 Abs 6 NRWO über § 24 Abs 2
-  BPräsWG). Keine davon ändert eine modellierte Frist: § 12 Abs 6 NRWO gilt nur für Termine, die in der NRWO
-  festgesetzt sind, und die Fristen der §§ 7, 8, 10, 19 und 21 BPräsWG stehen im BPräsWG selbst.
+* Neben § 123 NRWO (oben zitiert; nach ihm rechnet das Modell die Fristen) nennt § 24 Abs 1 BPräsWG die
+  §§ 122, 125 und 126 NRWO: schriftliche Anbringen nach Maßgabe der technischen Mittel, Befreiung von
+  Verwaltungsabgaben, sprachliche Gleichbehandlung. Keiner davon regelt eine Frist. § 24 Abs 2 BPräsWG verweist
+  für Termine, die in der NRWO festgesetzt sind, auf § 12 Abs 6 NRWO: Die Bundeswahlbehörde kann bei Störungen
+  des Verkehrs oder aus sonstigen unabweislichen Gründen die Überschreitung der Termine der §§ 13, 14, 16, 39,
+  47, 61, 106, 109, 111, 112 und 124 Abs 3 NRWO für zulässig erklären; andere Termine und Fristen darf eine
+  solche Verfügung nach seinem zweiten Satz nicht beeinträchtigen. Die modellierten Termine (§§ 7, 8, 10, 19
+  und 21 BPräsWG) sind nicht darunter. Nicht modelliert ist, ob und wie das bei der Bundespräsidentenwahl
+  angewendet wird.
 * Ob „bis 17 Uhr“ die Minute 17:00 einschließt, sagt das Gesetz nicht ausdrücklich; das Modell schließt sie
   ein (Lesart).
 

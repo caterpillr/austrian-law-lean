@@ -77,9 +77,10 @@ des Postlaufs werden in die Fristen nicht eingerechnet.“
 Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §21" --gericht Vfgh` (21 Treffer;
 das RIS führt das Gesetz unter dieser Bezeichnung, die Abfrage mit „BPräsWG 1971 §21“ ergibt 0 Treffer) und
 die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze). Zur Mehrheit (§ 17) und zur engeren
-Wahl (§§ 18, 20) fand sich kein Rechtssatz. Die Normsuche der VfGH-Judikatur im RIS (11. 12. 2026) nennt zu
-§ 17 nur WI12/2016 (Anfechtungsfrist, unten), zu §§ 18 und 20 nichts und zu § 21 keine Entscheidung nach
-dem 14. 11. 2022.
+Wahl (§§ 18, 20) fand sich kein Rechtssatz. Dazu die Normsuche der VfGH-Judikatur auf der Webseite des RIS
+(11. 12. 2026, Rechtssätze und Entscheidungstexte): zu § 17 nur WI12/2016 (Anfechtungsfrist, unten), zu §§ 18
+und 20 keine Treffer; zu § 21 23 Entscheidungen, nach Datum absteigend, die jüngsten vom 14. 11. 2022 (WI11/2022,
+WI6/2022, WI9/2022).
 
 * **VfGH WI11/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI11.2022`): „Die Berechnung der Frist für die
   Einbringung einer Anfechtung der Wahl des Bundespräsidenten wird nicht im BPräsWG geregelt; das BPräsWG
@@ -167,11 +168,15 @@ dem 14. 11. 2022.
 * Ob eine Rechtswidrigkeit auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und
   nicht modelliert; ebenso, ob eine Anfechtung hinreichend begründet ist (§ 21 Abs 2 Satz 2).
 * Die Fristen getrennt nach Wahlgängen (WI12/2016: Frist für den ersten Wahlgang ab dessen Verlautbarung).
-* Die Stimmabgabe im Wahllokal und die Wahlkuverts (§§ 10a, 10b), der Datenschutz (§ 25a), das Verbot, mit
-  der Wahl eine andere Wahl oder eine Volksabstimmung zu verbinden (§ 26), die Sonderbestimmungen nur für die
-  Wiederholung des zweiten Wahlgangs 2016 (§ 26b) und die Vollziehung (§ 27). § 23 ist aufgehoben (§ 28 Abs 4:
-  „§ 23 tritt mit Ablauf des 30. Juni 2007 außer Kraft.“). Die Inkrafttretensbestimmungen (§ 28 Abs 1 bis 17)
-  betreffen frühere Fassungen; die modellierten Bestimmungen gelten in den oben genannten Fassungen.
+* Die Stimmabgabe (§ 10a, auch der Wahlkartenwähler und das elektronische Abstimmungsverzeichnis) und die
+  Wahlkuverts (§ 10b), der Ausschluss des Widerspruchs- und des Einschränkungsrechts nach der DSGVO (§ 25a), das
+  Verbot, mit der Wahl eine andere Wahl oder eine Volksabstimmung zu verbinden (§ 26), § 26b (Überschrift:
+  Sonderbestimmungen für die Verschiebung der Wiederholung des zweiten Wahlganges 2016; Abs 7 und 8 regeln die
+  gleichzeitige Durchführung mit anderen Wahlen) und die Vollziehung (§ 27). § 23 ist mit Ablauf des 30. Juni
+  2007 außer Kraft getreten (§ 28 Abs 4: „§ 23 tritt mit Ablauf des 30. Juni 2007 außer Kraft.“). § 28 regelt
+  das Inkrafttreten der Novellen; nach Abs 16 traten die Änderungen durch BGBl. I Nr. 7/2023, unter anderem in
+  §§ 7, 9, 10, 11, 14 und 19, mit 1. Jänner 2024 in Kraft. Eine Übergangsregel, nach der für eine künftige Wahl
+  eine ältere Fassung gilt, enthält § 28 nicht.
 
 ## Spannungen
 
@@ -537,8 +542,8 @@ inductive Legitimation where
 
 /-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH: Anfechten kann nur der Vertreter eines Vorschlags, der
     veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen hätte (WI-15/92, WI-6/04,
-    WI9/2022); dieser nur wegen der Nichtzulassung (WI9/2022). Wahlwerber, Partei und andere nicht (WI5/2016,
-    WI6/2022; WI14/2016: „abschließende Regelung“). -/
+    WI9/2022); dieser nur wegen der Nichtzulassung (WI9/2022). Wahlwerber, Partei und andere nicht (WI5/2016:
+    Wahlwerber und Partei; WI6/2022: Anfechtung im eigenen Namen; WI14/2016: „abschließende Regelung“). -/
 def legitimation : Anfechtender → Legitimation
   | .vertreterVeroeffentlicht => .voll
   | .vertreterZuUnrechtNichtVeroeffentlicht => .nurNichtzulassung
