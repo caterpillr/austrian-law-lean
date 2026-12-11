@@ -42,9 +42,11 @@ zweites Mal operiert wurde?
   Extremitäten ist die Benützung öffentlicher Verkehrsmittel unzumutbar (§ 1 Abs 4 Z 3 der Verordnung); damit steht ihr ein
   Parkausweis zu, und die Eintragung erfüllt § 4 Abs 3 Z 9 lit b VersStG (`auer_parkausweis`). Die übrigen Voraussetzungen der
   Befreiung (Zulassung, Verwendung, ein Fahrzeug, Ansuchen) nimmt der Fall an.
-* **Ein neuer Antrag binnen eines Jahres.** Rechnet man das Jahr ab der Zustellung des Bescheids (wie VwGH 2008/11/0083, Anwendung),
-  wäre ein Antrag am 1. März 2027 zurückzuweisen gewesen: Die zweite Operation ist eine Änderung, die erst ein Gutachten feststellen
-  kann, also nicht offenkundig. Ab 5. Dezember 2027 wäre er inhaltlich zu prüfen (`auer_sperrfrist`).
+* **Ein neuer Antrag binnen eines Jahres.** Ein Antrag am 1. März 2027 wäre zurückzuweisen gewesen: Die zweite Operation ist eine
+  Änderung, die erst ein Gutachten feststellen kann, also nicht offenkundig (VwGH 2008/11/0083). Wann die Sperre endet, hängt an
+  einer **Lesart**: Rechnet man das Jahr ab der Zustellung des Bescheids (4. Dezember 2026), ist ein Antrag ab 5. Dezember 2027
+  inhaltlich zu prüfen; rechnet man ab dem Eintritt der Rechtskraft (Ablauf der Beschwerdefrist am 15. Jänner 2027), erst ab
+  16. Jänner 2028. Der Antrag vom 1. März 2027 ist nach beiden Rechnungen gesperrt (`auer_sperrfrist`).
 * **Reisekosten:** 64 km einfache Strecke übersteigen 50 km; die Reisekosten sind zu ersetzen (`auer_reisekosten`).
 
 ## Verwendete Normen
@@ -102,9 +104,9 @@ open BBG.Zusatzeintragungen in
     erheblich eingeschränkt: unzumutbar; Parkausweis; die Eintragung erfüllt lit b der Befreiung von der motorbezogenen
     Versicherungssteuer (übrige Voraussetzungen angenommen). -/
 theorem auer_parkausweis :
-    unzumutbar { alterMonate := 58 * 12, dauerhaft := .ja, eintragungSehenTaubblind := false,
+    unzumutbar { alterMonate := 58 * 12, dauerhaft := .ja, sehenTaubblind := false,
                  erheblicheEinschraenkung := .nein, andererGrund := .nein } = .nein ∧
-    unzumutbar { alterMonate := 58 * 12, dauerhaft := .ja, eintragungSehenTaubblind := false,
+    unzumutbar { alterMonate := 58 * 12, dauerhaft := .ja, sehenTaubblind := false,
                  erheblicheEinschraenkung := .ja, andererGrund := .nein } = .ja ∧
     parkausweis true true = true ∧
     ({ ausschliesslichZugelassen := true, eintragungBehindertenpass := true, vorwiegendPersoenlich := true,
@@ -112,12 +114,17 @@ theorem auer_parkausweis :
   decide
 
 open BBG.Verfahren in
-/-- Neuer Antrag am 1. März 2027 nach rechtskräftiger Abweisung (zugestellt 4. Dezember 2026): Die zweite Operation braucht ein
-    Gutachten, ist also nicht offenkundig: zurückzuweisen. Am 4. Dezember 2027 noch, ab 5. Dezember 2027 nicht mehr gesperrt. -/
+/-- Neuer Antrag am 1. März 2027 nach rechtskräftiger Abweisung: Die zweite Operation braucht ein Gutachten, ist also nicht
+    offenkundig: zurückzuweisen, ob das Jahr ab der Zustellung (4. Dezember 2026) oder ab der Rechtskraft (15. Jänner 2027) läuft.
+    Ab der Zustellung gerechnet am 4. Dezember 2027 noch gesperrt, am 5. Dezember 2027 nicht mehr; ab der Rechtskraft gerechnet
+    am 15. Jänner 2028 noch gesperrt, am 16. Jänner 2028 nicht mehr (Lesarten). -/
 theorem auer_sperrfrist :
     pruefeAntrag .zusatzeintragung (some ⟨2026, 12, 4⟩) ⟨2027, 3, 1⟩ .ja .ja = .zurueckzuweisen ∧
+    pruefeAntrag .zusatzeintragung (some ⟨2027, 1, 15⟩) ⟨2027, 3, 1⟩ .ja .ja = .zurueckzuweisen ∧
     pruefeAntrag .zusatzeintragung (some ⟨2026, 12, 4⟩) ⟨2027, 12, 4⟩ .ja .ja = .zurueckzuweisen ∧
-    pruefeAntrag .zusatzeintragung (some ⟨2026, 12, 4⟩) ⟨2027, 12, 5⟩ .ja .ja = .inhaltlichZuPruefen := by
+    pruefeAntrag .zusatzeintragung (some ⟨2026, 12, 4⟩) ⟨2027, 12, 5⟩ .ja .ja = .inhaltlichZuPruefen ∧
+    pruefeAntrag .zusatzeintragung (some ⟨2027, 1, 15⟩) ⟨2028, 1, 15⟩ .ja .ja = .zurueckzuweisen ∧
+    pruefeAntrag .zusatzeintragung (some ⟨2027, 1, 15⟩) ⟨2028, 1, 16⟩ .ja .ja = .inhaltlichZuPruefen := by
   decide
 
 open BBG.Verfahren in

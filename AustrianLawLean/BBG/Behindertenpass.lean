@@ -77,7 +77,8 @@ betreffen das Verfahren (Gutachten, mündliche Verhandlung); gelesen und hier ve
   § 2 Abs 1 BEinstG verlangt selbst schon 50 vH. Der Pass ist aber kein Nachweis der Begünstigung (§ 45 Abs 2 Satz 3; die
   Richtung ist nicht umkehrbar, `pass_ohne_beguenstigung`).
 * **Befristung ist eine Ermächtigung, keine Pflicht (`befristung_nur_wenn_aenderung_moeglich`):** Unbefristet ist auszustellen,
-  wenn keine Änderung zu erwarten ist; ist eine zu erwarten, darf befristet werden (VwGH Ro 2021/11/0008).
+  wenn keine Änderung zu erwarten ist; ist eine zu erwarten, darf befristet werden (VwGH Ro 2021/11/0008). Die Prognose ist eine
+  Wertung, das Ergebnis monoton und exakt in ihr (`befristung_monoton_exakt`).
 * **Ein abgelaufener Pass gilt nicht mehr (`abgelaufen_ungueltig`):** am letzten Tag der Befristung noch, am Tag danach nicht
   (Lesart „bis einschließlich“).
 
@@ -272,12 +273,21 @@ inductive Befristung where
   | offen
   deriving DecidableEq, Repr
 
+/-- Der Ergebnistyp als flacher Typ mit dem Offen-Ausgang `Befristung.offen` (Schnittstelle). -/
+instance : Verfeinerbar Befristung := Verfeinerbar.flach Befristung.offen
+
 /-- § 42 Abs 2: `aenderungZuErwarten` ist die Prognose des Gutachtens (Wertung). -/
 def befristung (aenderungZuErwarten : Wertung) : Befristung :=
   match aenderungZuErwarten with
   | .nein => .unbefristet
   | .ja => .befristungZulaessig
   | .offen => .offen
+
+/-- **Satz (Schnittstelle, `befristung`):** monoton und exakt in der Prognose. -/
+theorem befristung_monoton_exakt : Monoton befristung ∧ Exakt befristung :=
+  flach_monoton_exakt Befristung.offen (fun w => w) (fun _ => .befristungZulaessig) (fun _ => .unbefristet)
+    (fun w => by cases w <;> rfl) (fun _ _ h => h) exakt_wertung
+    (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by decide) (fun _ => by decide) (fun _ _ => by decide)
 
 /-- Ausgewiesen (§ 42 Abs 2 und VwGH Ro 2021/11/0008): Befristen darf die Behörde nur, wenn eine Änderung zu erwarten ist; ist
     keine zu erwarten, ist unbefristet auszustellen. -/

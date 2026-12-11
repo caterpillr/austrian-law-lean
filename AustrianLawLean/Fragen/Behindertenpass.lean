@@ -17,9 +17,10 @@ namespace AustrianLawLean.Fragen.Behindertenpass
 
 open BBG.Einschaetzung in
 /-- **Frage:** Im Gutachten stehen zwei Funktionsbeeinträchtigungen mit je 30 vH. Habe ich damit 60 vH?
-    **Antwort:** Nein. Nach § 3 Abs 1 der Einschätzungsverordnung werden die Werte nicht addiert; der Sachverständige geht vom
-    höchsten Wert (30 vH) aus und prüft, ob und wie weit die andere Beeinträchtigung ihn erhöht. Ob damit die 50 vH für den
-    Behindertenpass erreicht sind, ist offen, bis das Gutachten das entscheidet. -/
+    **Antwort:** Nein, nicht durch Zusammenzählen. Nach § 3 Abs 1 der Einschätzungsverordnung werden die Werte nicht addiert;
+    der Sachverständige geht vom höchsten Wert (30 vH) aus und prüft, ob und wie weit die andere Beeinträchtigung ihn erhöht.
+    Ohne Erhöhung bleibt es bei 30 vH. Ob die 50 vH für den Behindertenpass erreicht sind, ist offen, bis das Gutachten das
+    entscheidet. -/
 theorem frage_zweimal_dreissig :
     gesamtgrad [30, 30] 0 = 30 ∧ summe [30, 30] = 60 ∧ mindestensFuenfzig [30, 30] .offen = .offen := by decide
 
@@ -32,11 +33,19 @@ theorem frage_invaliditaetspension :
     pruefe { inland := true, grad := 40, grundlagen := [.geldleistung], ermaechtigtAbs2 := .offen } ≠ .ausstellenAbs1 ∧
     pruefe { inland := true, grad := 40, grundlagen := [.geldleistung], ermaechtigtAbs2 := .offen } = .offen := by decide
 
+open BBG.Behindertenpass in
+/-- **Frage:** Ich wohne in Österreich, mein Grad der Behinderung ist mit 60 vH festgestellt, und ich beziehe Pflegegeld. Bekomme
+    ich einen Behindertenpass? **Antwort:** Ja. Ich gehöre zum Personenkreis des § 40 Abs 1 BBG (Inland, mindestens 50 vH, Pflegegeld
+    nach Z 3); auf eine Vereinbarung nach Abs 2 kommt es dann nicht an. -/
+theorem frage_pflegegeld_sechzig :
+    pruefe { inland := true, grad := 60, grundlagen := [.pflegegeld], ermaechtigtAbs2 := .nein } = .ausstellenAbs1 ∧
+    pruefe { inland := true, grad := 60, grundlagen := [.pflegegeld], ermaechtigtAbs2 := .offen } = .ausstellenAbs1 := by decide
+
 open BBG.Verfahren in
 /-- **Frage:** Mein Antrag auf Neueinschätzung wurde mit einem Bescheid abgewiesen, der seit 10. März 2025 rechtskräftig ist. Wird ein
     neuer Antrag am 10. März 2026 inhaltlich geprüft? **Antwort:** Nein, im Modell ist er ohne Ermittlungsverfahren zurückzuweisen,
-    außer ich mache eine offenkundige Änderung glaubhaft (§ 41 Abs 2 BBG); ab 11. März 2026 wird er geprüft. Dass das Jahr mit dem
-    Ablauf des 10. März 2026 endet, ist eine Lesart (Rechnung nach § 32 Abs 2 AVG). -/
+    außer ich mache eine offenkundige Änderung glaubhaft (§ 41 Abs 2 BBG); ab 11. März 2026 wird er geprüft. Dass das Jahr ab dem Tag
+    der Rechtskraft läuft und mit dem Ablauf des 10. März 2026 endet, ist eine Lesart (Rechnung nach § 32 Abs 2 AVG). -/
 theorem frage_sperrfrist :
     pruefeAntrag .einschaetzung (some ⟨2025, 3, 10⟩) ⟨2026, 3, 10⟩ .offen .nein = .zurueckzuweisen ∧
     pruefeAntrag .einschaetzung (some ⟨2025, 3, 10⟩) ⟨2026, 3, 11⟩ .offen .nein = .inhaltlichZuPruefen := by decide

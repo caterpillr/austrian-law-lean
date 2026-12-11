@@ -80,8 +80,11 @@ beide gelesen).
 * § 41 Abs 1 (Nachweise, Einschätzung durch das Bundesamt), Abs 1a (Vertrauensperson), Abs 3 (Einstellung bei Verweigerung der
   Untersuchung), § 45 Abs 1a bis 1c (Lichtbilder), Abs 3 bis 5 (Senat, Laienrichter), der Umfang des Reisekostenersatzes nach § 49
   KOVG 1957.
-* Wann eine Entscheidung rechtskräftig wird: Der Tag, ab dem das Jahr läuft, ist eine Eingabe (im Fall des VwGH die Zustellung des
-  Bescheids). Die Rechnung des Jahres nach § 32 Abs 2 AVG ist eine **Lesart**, § 41 Abs 2 ordnet sie nicht an.
+* Wann eine Entscheidung rechtskräftig wird: Der Tag, ab dem das Jahr läuft, ist eine Eingabe. Ob er der Tag der Erlassung
+  (Zustellung) oder der Tag der Rechtskraft der letzten Entscheidung ist, sagt § 41 Abs 2 nicht ausdrücklich („seit der letzten
+  rechtskräftigen Entscheidung“); der Rechtssatz zu VwGH 2008/11/0083 nennt die Zustellung nur als Zeitangabe, entschieden hat er
+  die Frage nicht (dort lag der Antrag nach jeder Rechnung im Jahr). Die Rechnung des Jahres nach § 32 Abs 2 AVG ist eine
+  **Lesart**, § 41 Abs 2 ordnet sie nicht an.
 * Beginn der Anzeigefrist nach § 43 Abs 2 (Eintritt der Änderung oder Kenntnis davon: Eingabe) und Folgen einer verspäteten
   Anzeige; Beginn der Frist für die Beschwerdevorentscheidung (Einlangen der Beschwerde: Eingabe, Lesart).
 
@@ -132,7 +135,8 @@ theorem sperrfrist_grenze :
 def offenkundigeAenderung (p : Wertung × Wertung) : Wertung := Wertung.und (Wertung.nicht p.1) p.2
 
 /-- **Rechtsprechungssatz (VwGH 2008/11/0083):** Braucht die behauptete Änderung eine Prüfung der individuellen Situation (etwa ein
-    Gutachten), ist sie nicht offenkundig, gleich wie glaubhaft sie gemacht wird. -/
+    Gutachten), ist sie nicht offenkundig, gleich wie glaubhaft sie gemacht wird. Ausgewiesen: Die Rechtsprechung steht in der
+    Definition `offenkundigeAenderung`; der Satz hält sie fest. -/
 theorem pruefung_noetig_nicht_offenkundig (g : Wertung) : offenkundigeAenderung (.ja, g) = .nein := by
   cases g <;> rfl
 
@@ -168,22 +172,23 @@ def pruefeAntrag (art : Antragsart) (letzte : Option Datum) (antrag : Datum) (pr
   ausgang art (match letzte with | none => false | some e => innerhalbJahr e antrag) (pruefungNoetig, glaubhaft)
 
 /-- **Rechtsprechungssatz (VwGH Ro 2021/11/0008):** Ein Antrag auf Änderung oder Streichung der Befristung ist nie inhaltlich zu
-    prüfen, auch nicht nach Ablauf eines Jahres. -/
+    prüfen, auch nicht nach Ablauf eines Jahres. Ausgewiesen: Die Rechtsprechung steht in der Definition `antragsrecht`; der Satz
+    hält sie fest. -/
 theorem kein_antrag_auf_befristungsaenderung (letzte : Option Datum) (antrag : Datum) (p g : Wertung) :
     pruefeAntrag .befristungAendern letzte antrag p g = .keinAntragsrecht := by
   simp [pruefeAntrag, ausgang, antragsrecht]
 
-/-- **Beispiel (Sachverhalt von VwGH 2008/11/0083, Anwendung):** Bescheid zugestellt am 2. Juni 2008, neuer Antrag auf Neufestsetzung
-    knapp zwei Monate später: Ohne offenkundige Änderung ist zurückzuweisen; ist die behauptete Änderung nur durch Gutachten zu
+/-- **Beispiel (nach dem Muster von VwGH 2008/11/0083, Anwendung):** Bescheid zugestellt am 2. Juni 2007, neuer Antrag auf
+    Neufestsetzung knapp zwei Monate später: Ohne offenkundige Änderung ist zurückzuweisen; ist die behauptete Änderung nur durch Gutachten zu
     klären, ebenso. Ein Jahr und einen Tag später ist inhaltlich zu prüfen. (Die Tage sind erfunden; die Entscheidung nennt nur
     „nicht einmal zwei Monate“.) -/
 theorem zwei_monate_nach_zustellung :
-    pruefeAntrag .einschaetzung (some ⟨2008, 6, 2⟩) ⟨2008, 7, 30⟩ .offen .nein = .zurueckzuweisen ∧
-    pruefeAntrag .einschaetzung (some ⟨2008, 6, 2⟩) ⟨2008, 7, 30⟩ .ja .ja = .zurueckzuweisen ∧
-    pruefeAntrag .einschaetzung (some ⟨2008, 6, 2⟩) ⟨2008, 7, 30⟩ .nein .ja = .inhaltlichZuPruefen ∧
-    pruefeAntrag .einschaetzung (some ⟨2008, 6, 2⟩) ⟨2008, 7, 30⟩ .nein .offen = .offen ∧
-    pruefeAntrag .einschaetzung (some ⟨2008, 6, 2⟩) ⟨2009, 6, 3⟩ .offen .offen = .inhaltlichZuPruefen ∧
-    pruefeAntrag .ausstellung none ⟨2008, 7, 30⟩ .offen .offen = .inhaltlichZuPruefen := by
+    pruefeAntrag .einschaetzung (some ⟨2007, 6, 2⟩) ⟨2007, 7, 30⟩ .offen .nein = .zurueckzuweisen ∧
+    pruefeAntrag .einschaetzung (some ⟨2007, 6, 2⟩) ⟨2007, 7, 30⟩ .ja .ja = .zurueckzuweisen ∧
+    pruefeAntrag .einschaetzung (some ⟨2007, 6, 2⟩) ⟨2007, 7, 30⟩ .nein .ja = .inhaltlichZuPruefen ∧
+    pruefeAntrag .einschaetzung (some ⟨2007, 6, 2⟩) ⟨2007, 7, 30⟩ .nein .offen = .offen ∧
+    pruefeAntrag .einschaetzung (some ⟨2007, 6, 2⟩) ⟨2008, 6, 3⟩ .offen .offen = .inhaltlichZuPruefen ∧
+    pruefeAntrag .ausstellung none ⟨2007, 7, 30⟩ .offen .offen = .inhaltlichZuPruefen := by
   decide
 
 /-- **Satz (Schnittstelle, `ausgang`):** Bei festen Tatsachen ist die Prüfung monoton und exakt im Paar der Wertungen. -/
@@ -314,7 +319,8 @@ def neuerungenZulaessigFrueheLesart : Abschnitt → Bool
   | _ => false
 
 /-- **Rechtsprechungssatz (VwGH Ra 2023/11/0140):** In der Beschwerde selbst und bis zur Vorlage dürfen neue Tatsachen und
-    Beweismittel vorgebracht werden, danach nicht mehr. -/
+    Beweismittel vorgebracht werden, danach nicht mehr. Ausgewiesen: Die Rechtsprechung steht in der Definition
+    `neuerungenZulaessig`; der Satz hält sie fest. -/
 theorem neuerungen_in_der_beschwerde :
     neuerungenZulaessig .verwaltungsverfahren = true ∧ neuerungenZulaessig .beschwerdeVorVorlage = true ∧
     neuerungenZulaessig .nachVorlage = false := by

@@ -97,8 +97,8 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
   achtjähriges Kind mit 80 vH nach Position 12.02.01 ergeben die drei möglichen Lesarten drei verschiedene Eintragungen:
   „gehörlos“ (Kinderregel nur für „schwer hörbehindert“), „schwer hörbehindert“ (nur für „gehörlos“) und keine (für beide). Ab dem
   vollendeten 14. Lebensjahr gehen alle Lesarten gleich aus (`ab_vierzehn_gleich`). **Grenzen beidseitig**
-  (`hoeren_altersgrenzen`): 9 und 10 Jahre, 13 und 14 Jahre.
-* **Die Verordnung deckt § 48 BBG bis auf eine Gruppe (`fahrpreis_luecke_genau`):** Wer zum Kreis des § 48 gehört, bekommt die
+  (`hoeren_altersgrenzen`, `kinderschwelle_grenzen`): 9 und 10 Jahre, 13 und 14 Jahre; 89 und 90 vH, 79 und 80 vH.
+* **Die Verordnung deckt § 48 BBG bis auf eine Gruppe (`fahrpreis_luecke_genau`, `fahrpreis_luecke_umkehr`):** Wer zum Kreis des § 48 gehört, bekommt die
   Eintragung „Fahrpreisermäßigung“, außer genau dann, wenn er erhöhte Familienbeihilfe wegen voraussichtlich dauernder
   Selbsterhaltungsunfähigkeit bezieht, unter 70 vH liegt und kein Pflegegeld bezieht: § 48 Z 1 nennt die
   Selbsterhaltungsunfähigkeit, die Verordnung nur 70 vH oder Pflegegeld (Befund nach dem Wortlaut; ob die Vereinbarungen mit den
@@ -108,9 +108,9 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
   nicht „zumutbar“. Unter 36 Monaten greift die Aufzählung nicht, ein Kleinkind ist aber nicht ausgeschlossen
   (`kleinkind_nicht_ausgeschlossen`). **Grenze beidseitig** (`blind_36_monate`): Ein blindes Kind mit 35 Monaten fällt nicht unter
   die Aufzählung (offen), mit 36 Monaten schon (unzumutbar). Die Wertung ist monoton und exakt (`unzumutbar_monoton_exakt`).
-* **Parkausweis und Ablieferung sind genau komplementär (`parkausweis_oder_abliefern`):** Ein Parkausweis steht nach § 3 Abs 1
+* **Parkausweis und Ablieferung schließen aneinander an (`parkausweis_oder_abliefern`, ausgewiesen):** Ein Parkausweis steht nach § 3 Abs 1
   der Verordnung genau dann zu, wenn ein gültiger Pass mit der Eintragung nach Z 3 vorliegt; fehlt eines davon, ist er nach § 43
-  Abs 1a BBG abzuliefern.
+  Abs 1a BBG abzuliefern (für den Inhaber eines Parkausweises).
 * **Begleitperson: die Altersgruppen schließen ohne Lücke an (`begleitperson_altersgrenze`):** Bis zum vollendeten 6. Lebensjahr
   zählt nur die dauernde Überwachung schwerst behinderter Kinder, ab dann nur die ständige Hilfe einer zweiten Person (Lesart:
   Die Aufzählung in Z 2 lit a ist abschließend, sie hat kein „insbesondere“).
@@ -237,6 +237,15 @@ theorem hoeren_altersgrenzen :
     hoereintragung .beide .einschaetzungsverordnung 30 50 = .schwerHoerbehindert ∧
     hoereintragung .beide .richtsatzverordnung 30 69 = .schwerHoerbehindert ∧
     hoereintragung .beide .richtsatzverordnung 30 70 = .gehoerlos := by
+  decide
+
+/-- **Grenzen beidseitig (Kinderschwellen, Lesart „beide“):** Mit 9 Jahren sind 89 vH keine Eintragung, 90 vH „gehörlos“; mit
+    13 Jahren 79 vH keine Eintragung, 80 vH „gehörlos“. -/
+theorem kinderschwelle_grenzen :
+    hoereintragung .beide .einschaetzungsverordnung 9 89 = .keine ∧
+    hoereintragung .beide .einschaetzungsverordnung 9 90 = .gehoerlos ∧
+    hoereintragung .beide .einschaetzungsverordnung 13 79 = .keine ∧
+    hoereintragung .beide .einschaetzungsverordnung 13 80 = .gehoerlos := by
   decide
 
 /-! ## Diät (§ 1 Abs 4 Z 1 lit g bis i) -/
@@ -369,6 +378,15 @@ theorem fahrpreis_luecke_genau (l : Fahrpreislage) (hk : kreis48 l = true) (he :
     cases pg <;> simp_all
   · cases fb <;> cases se <;> cases pg <;> cases vr <;> cases vl <;> cases bg <;> simp_all <;> omega
 
+/-- **Satz (die Lücke, Umkehrung):** Wer erhöhte Familienbeihilfe mit festgestellter Selbsterhaltungsunfähigkeit bezieht, unter
+    70 vH liegt und kein Pflegegeld bezieht, gehört zum Kreis des § 48 und bekommt die Eintragung nicht. Mit
+    `fahrpreis_luecke_genau` zusammen: Die Lücke ist genau diese Gruppe. -/
+theorem fahrpreis_luecke_umkehr (l : Fahrpreislage) (h1 : l.erhoehteFamilienbeihilfe = true)
+    (h2 : l.selbsterhaltungsunfaehig = true) (h3 : l.grad < 70) (h4 : l.pflegegeld = false) :
+    kreis48 l = true ∧ fahrpreisEintragung l = false := by
+  have : ¬ 70 ≤ l.grad := by omega
+  simp [kreis48, fahrpreisEintragung, h1, h2, h4, this]
+
 /-- Die Lage der Lücke: erhöhte Familienbeihilfe wegen Selbsterhaltungsunfähigkeit, 50 vH, sonst nichts. -/
 def lueckenlage : Fahrpreislage :=
   { grad := 50, erhoehteFamilienbeihilfe := true, selbsterhaltungsunfaehig := true, pflegegeld := false,
@@ -385,6 +403,14 @@ theorem fahrpreis_beispiele :
     kreis48 { l with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 70 } = true := by
   decide
 
+/-- **Grenze beidseitig (70 vH):** Ein begünstigter Behinderter mit 69 vH gehört nicht zum Kreis des § 48, mit 70 vH bekommt er die
+    Eintragung; in der Lage der Lücke ergeben 69 vH keine Eintragung, 70 vH schon. -/
+theorem fahrpreis_grenze_siebzig :
+    kreis48 { lueckenlage with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 69 } = false ∧
+    fahrpreisEintragung { lueckenlage with erhoehteFamilienbeihilfe := false, beguenstigt := true, grad := 70 } = true ∧
+    fahrpreisEintragung { lueckenlage with grad := 69 } = false ∧ fahrpreisEintragung { lueckenlage with grad := 70 } = true := by
+  decide
+
 /-- **Satz:** Die Eintragung setzt den Kreis des § 48 voraus; sie geht nie darüber hinaus. -/
 theorem fahrpreis_nur_im_kreis (l : Fahrpreislage) (h : fahrpreisEintragung l = true) : kreis48 l = true := by
   simp only [fahrpreisEintragung, Bool.and_eq_true] at h
@@ -398,8 +424,10 @@ structure Mobilitaet where
   alterMonate : Nat
   /-- Die Mobilitätseinschränkung ist dauerhaft (Wertung; VwGH Ra 2017/11/0008). -/
   dauerhaft : Wertung
-  /-- Fünfter Spiegelstrich: Eintragung nach Abs 4 Z 1 lit b oder d (hochgradige Sehbehinderung, Blindheit, Taubblindheit). -/
-  eintragungSehenTaubblind : Bool
+  /-- Fünfter Spiegelstrich: Eine hochgradige Sehbehinderung, Blindheit oder Taubblindheit nach Abs 4 Z 1 lit b oder d liegt vor
+      (Tatsache: die Voraussetzungen jener Eintragungen sind erfüllt; anders als in Z 2 lit a verlangt Z 3 nicht, dass die
+      Eintragung schon besteht). -/
+  sehenTaubblind : Bool
   /-- Erster bis vierter Spiegelstrich: erhebliche Einschränkungen der unteren Extremitäten, der körperlichen Belastbarkeit, psychischer,
       neurologischer oder intellektueller Fähigkeiten, oder schwere anhaltende Erkrankung des Immunsystems (Wertung). -/
   erheblicheEinschraenkung : Wertung
@@ -407,16 +435,18 @@ structure Mobilitaet where
   andererGrund : Wertung
   deriving DecidableEq, Repr
 
-/-- Die Wertungen von Z 3 bei festen Tatsachen (`ab36`: 36. Lebensmonat vollendet, `sehen`: Eintragung nach lit b oder d), als
+/-- Die Wertungen von Z 3 bei festen Tatsachen (`ab36`: 36. Lebensmonat vollendet, `sehen`: Sehbehinderung, Blindheit
+    oder Taubblindheit nach lit b oder d liegt vor), als
     Funktion des Tripels (dauerhaft, erhebliche Einschränkung, anderer Grund). -/
 def unzumutbarW (ab36 sehen : Bool) (p : Wertung × (Wertung × Wertung)) : Wertung :=
   Wertung.und p.1 (Wertung.oder (Wertung.und (Wertung.ofBool ab36) (Wertung.oder (Wertung.ofBool sehen) p.2.1)) p.2.2)
 
 /-- Z 3: Die Benützung ist unzumutbar, wenn die Einschränkung dauerhaft ist und entweder ein Fall der Aufzählung (ab dem
-    vollendeten 36. Lebensmonat: Sehen oder Taubblindheit nach lit b oder d, oder eine erhebliche Einschränkung) oder ein anderer
+    vollendeten 36. Lebensmonat: hochgradige Sehbehinderung, Blindheit oder Taubblindheit nach lit b oder d, oder eine erhebliche
+    Einschränkung) oder ein anderer
     Grund vorliegt. -/
 def unzumutbar (m : Mobilitaet) : Wertung :=
-  unzumutbarW (decide (36 ≤ m.alterMonate)) m.eintragungSehenTaubblind (m.dauerhaft, m.erheblicheEinschraenkung, m.andererGrund)
+  unzumutbarW (decide (36 ≤ m.alterMonate)) m.sehenTaubblind (m.dauerhaft, m.erheblicheEinschraenkung, m.andererGrund)
 
 /-- **Satz (Aufzählung genügt):** Ab dem vollendeten 36. Lebensmonat ergibt eine dauerhafte, erhebliche Einschränkung „unzumutbar“,
     gleich wie der andere Grund beurteilt ist. -/
@@ -424,7 +454,7 @@ theorem liste_genuegt (m : Mobilitaet) (ha : 36 ≤ m.alterMonate) (hd : m.dauer
     (he : m.erheblicheEinschraenkung = .ja) : unzumutbar m = .ja := by
   have : decide (36 ≤ m.alterMonate) = true := by simpa using ha
   simp only [unzumutbar, unzumutbarW, this, hd, he]
-  cases m.eintragungSehenTaubblind <;> cases m.andererGrund <;> rfl
+  cases m.sehenTaubblind <;> cases m.andererGrund <;> rfl
 
 /-- **Rechtsprechungssatz (VwGH Ra 2017/11/0008):** Steht fest, dass die Einschränkung nicht dauerhaft ist, ist die Eintragung
     ausgeschlossen, auch bei einem Fall der Aufzählung. -/
@@ -434,7 +464,7 @@ theorem nicht_dauerhaft_nie (m : Mobilitaet) (h : m.dauerhaft = .nein) : unzumut
 /-- **Rechtsprechungssatz (VwGH Ra 2016/11/0018, Aufzählung demonstrativ):** Liegt kein Fall der Aufzählung vor, ist die Benützung
     nicht schon deshalb zumutbar: Bei dauerhafter Einschränkung entscheidet der andere Grund, und ohne Entscheidung ist das
     Ergebnis offen. -/
-theorem aufzaehlung_demonstrativ (m : Mobilitaet) (hd : m.dauerhaft = .ja) (hs : m.eintragungSehenTaubblind = false)
+theorem aufzaehlung_demonstrativ (m : Mobilitaet) (hd : m.dauerhaft = .ja) (hs : m.sehenTaubblind = false)
     (he : m.erheblicheEinschraenkung = .nein) : unzumutbar m = m.andererGrund := by
   simp only [unzumutbar, unzumutbarW, hd, hs, he]
   cases decide (36 ≤ m.alterMonate) <;> cases m.andererGrund <;> rfl
@@ -442,9 +472,9 @@ theorem aufzaehlung_demonstrativ (m : Mobilitaet) (hd : m.dauerhaft = .ja) (hs :
 /-- **Beispiel (Anwendung von VwGH Ra 2016/11/0018 L03):** Eine dauerhafte schwere Durchfallerkrankung fällt unter keinen
     Spiegelstrich; wertet die Behörde sie als anderen Grund, ist die Benützung unzumutbar. -/
 theorem inkontinenz_ausserhalb_der_liste :
-    unzumutbar { alterMonate := 600, dauerhaft := .ja, eintragungSehenTaubblind := false,
+    unzumutbar { alterMonate := 600, dauerhaft := .ja, sehenTaubblind := false,
                  erheblicheEinschraenkung := .nein, andererGrund := .ja } = .ja ∧
-    unzumutbar { alterMonate := 600, dauerhaft := .ja, eintragungSehenTaubblind := false,
+    unzumutbar { alterMonate := 600, dauerhaft := .ja, sehenTaubblind := false,
                  erheblicheEinschraenkung := .nein, andererGrund := .offen } = .offen := by
   decide
 
@@ -454,14 +484,14 @@ theorem kleinkind_nicht_ausgeschlossen (m : Mobilitaet) (ha : m.alterMonate < 36
     unzumutbar m = m.andererGrund := by
   have : decide (36 ≤ m.alterMonate) = false := by simp; omega
   simp only [unzumutbar, unzumutbarW, this, hd]
-  cases m.eintragungSehenTaubblind <;> cases m.erheblicheEinschraenkung <;> cases m.andererGrund <;> rfl
+  cases m.sehenTaubblind <;> cases m.erheblicheEinschraenkung <;> cases m.andererGrund <;> rfl
 
 /-- **Grenze beidseitig:** Ein blindes Kind mit dauerhafter Einschränkung: mit 35 Lebensmonaten offen (Aufzählung greift nicht,
     anderer Grund nicht entschieden), mit 36 Lebensmonaten unzumutbar. -/
 theorem blind_36_monate :
-    unzumutbar { alterMonate := 35, dauerhaft := .ja, eintragungSehenTaubblind := true,
+    unzumutbar { alterMonate := 35, dauerhaft := .ja, sehenTaubblind := true,
                  erheblicheEinschraenkung := .offen, andererGrund := .offen } = .offen ∧
-    unzumutbar { alterMonate := 36, dauerhaft := .ja, eintragungSehenTaubblind := true,
+    unzumutbar { alterMonate := 36, dauerhaft := .ja, sehenTaubblind := true,
                  erheblicheEinschraenkung := .offen, andererGrund := .offen } = .ja := by
   decide
 
@@ -490,12 +520,13 @@ theorem unzumutbar_monoton_exakt (ab36 sehen : Bool) :
     „wegen dauernder Gesundheitsschädigung oder Blindheit“ ist ihr nach § 3 Abs 1 Satz 2 gleichgehalten, Eingabe). -/
 def parkausweis (passGueltig eintragungZ3 : Bool) : Bool := passGueltig && eintragungZ3
 
-/-- § 43 Abs 1a BBG: Der Parkausweis ist abzuliefern, wenn die Eintragung oder ein gültiger Pass nicht mehr vorliegt. **Lesart:**
+/-- § 43 Abs 1a BBG: Der Inhaber eines Parkausweises hat ihn abzuliefern, wenn die Eintragung oder ein gültiger Pass nicht mehr vorliegt. **Lesart:**
     Die gleichgehaltene ältere Eintragung zählt auch hier. -/
 def abzuliefern (passGueltig eintragungZ3 : Bool) : Bool := !passGueltig || !eintragungZ3
 
-/-- **Satz (genau komplementär):** In jeder Lage steht entweder ein Parkausweis zu, oder er ist abzuliefern, nie beides und nie
-    keines. -/
+/-- Ausgewiesen (folgt aus den Definitionen): Für den Inhaber eines Parkausweises gilt in jeder Lage genau eines: Der Ausweis
+    steht ihm nach § 3 Abs 1 der Verordnung zu, oder er ist nach § 43 Abs 1a BBG abzuliefern. Die Pflicht zur Ablieferung trifft
+    nur den Inhaber; wer keinen Parkausweis hat, hat nichts abzuliefern (das Modell prüft das nicht). -/
 theorem parkausweis_oder_abliefern (p e : Bool) : abzuliefern p e = !parkausweis p e := by
   cases p <;> cases e <;> rfl
 
