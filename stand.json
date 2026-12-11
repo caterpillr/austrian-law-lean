@@ -36433,6 +36433,172 @@
       "notiz": "Abs 45: §§ 9b bis 9d ab 2026-10-01"
     },
     {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126614",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126615",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 5 gekürzt, Abs 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40182075",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126621",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40126622",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126623",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40126624",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40126625",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40126626",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40126627",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40126628",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40126629",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40126631",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40182076",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126634",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ],
+      "notiz": "gekürzt"
+    },
+    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -48376,6 +48542,17 @@
       "notiz": "Gewaltverbot in der Erziehung (Abs 2), nur als einfachgesetzliche Brücke zu Art 5 BVG Kinderrechte"
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "918",
+      "dokumentnummer": "NOR12018643",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
+    },
+    {
       "kurz": "BVG Kinderrechte",
       "gesetzesnummer": "20007136",
       "art": "§",
@@ -49171,17 +49348,6 @@
       "bekannt": [
         "NOR40279995"
       ]
-    },
-    {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "918",
-      "dokumentnummer": "NOR12018643",
-      "dateien": [
-        "AustrianLawLean/ABGB/Verzug.lean"
-      ],
-      "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
     }
   ],
   "judikatur": [
@@ -51206,7 +51372,8 @@
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/KSchG/Klauseln.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -53109,7 +53276,16 @@
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -60041,6 +60217,15 @@
     },
     {
       "gesichtet": [],
+      "norm": "ABGB §918",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "409 Treffer, mit Suchwort Nachfrist 41; Rechtssätze RS0018362, RS0018375, RS0018340 übernommen (Androhung des Rücktritts; Nachfrist als gewährte Frist); RS0018371, RS0018428, RS0018400, RS0018395 gelesen und nicht modelliert"
+    },
+    {
+      "gesichtet": [],
       "norm": "StGG Art14",
       "gericht": "Vfgh",
       "dateien": [
@@ -60400,15 +60585,6 @@
         "AustrianLawLean/StGG/Volksstaemme.lean"
       ],
       "notiz": "5 Treffer, alle als Rechtssatz gelesen"
-    },
-    {
-      "gesichtet": [],
-      "norm": "ABGB §918",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/ABGB/Verzug.lean"
-      ],
-      "notiz": "409 Treffer, mit Suchwort Nachfrist 41; Rechtssätze RS0018362, RS0018375, RS0018340 übernommen (Androhung des Rücktritts; Nachfrist als gewährte Frist); RS0018371, RS0018428, RS0018400, RS0018395 gelesen und nicht modelliert"
     }
   ],
   "abdeckung": [
