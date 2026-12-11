@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Bauträgervertrag: Geltungsbereich, Ratenplan A und B, Haftrücklass, Rückforderung (§§ 1, 4, 7, 9, 10, 14 BTVG)
@@ -130,7 +131,7 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   `vorsprung_a_hoechstens_zehn`): Nach dem Rohbau bis zur Fassade beträgt der Vorsprung genau 10 Punkte
   (`vorsprung_genau_zehn`), nach der Bezugsfertigstellung 5, ab der Gesamtanlage null. Die Zusatzsicherheit, die § 9 Abs 4 bei Plan A und dringendem
   Wohnbedürfnis verlangt, beträgt mindestens 10 % des Preises, also genau den größten Vorsprung
-  (`zusatzsicherheit_deckt_vorsprung`). Auch das ist ein Vergleich der Zahlen, keine Aussage des Gesetzes über den Zweck;
+  (`zusatzsicherheit_mindestens_vorsprung`). Auch das ist ein Vergleich der Zahlen, keine Aussage des Gesetzes über den Zweck;
   ausgewiesen: Diese Sätze rechnen die Tabelle des § 10 Abs 2 Abschnitt für Abschnitt nach.
 * **Wer Plan B einhält, hält Plan A ein** (`konform_b_dann_konform_a`), für jeden Preis, jeden Betrag und jeden Bauabschnitt,
   unter den Annahmen des Satzes: Die Sicherungen liegen vor (bei Plan A samt der Zusatzsicherheit des § 9 Abs 4, wo sie
@@ -141,6 +142,13 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   4 Ob 128/23m siehe Rechtsprechung). Für frühere
   Raten (RS0134756: „kann sich auch […] erstrecken“) und für Erwerber, die keine Verbraucher sind, bleibt es offen; wie viel
   zurückbehalten werden darf, ist nicht modelliert.
+* **Vor Baubeginn entscheidet die Wertung nur bis zur ersten Rate** (`vor_baubeginn_ueber_erster_rate`, Issue #777): Ist noch
+  kein Bauabschnitt erreicht, ist bei vorliegender Sicherung jeder Betrag über der ersten Rate (Plan A 15 %, Plan B 10 %)
+  überschritten, gleich, wie die Wertung des § 10 Abs 3 ausgeht; nur ein Betrag über null bis zur ersten Rate bleibt bei offener
+  Wertung offen (ohne Sicherung ist jeder Cent überschritten, null ist eingehalten; `vor_baubeginn_offen_dann`). Dort ist das Offen exakt: mit `ja`
+  eingehalten, mit `nein` überschritten (`pruefen_exakt_vor_baubeginn`); entscheidet man die Wertung, ändert sich kein
+  entschiedenes Ergebnis (`pruefen_monoton`). Bei Garantie zwischen 98 % und 100 % nach der Gesamtanlage kommt das Offen
+  dagegen aus der offenen Lesart zu lit g, keine Wertung entscheidet es (`garantie_rest_nicht_exakt`).
 * **Geltungsbereich mit Schwelle** (`anwendbar_grenze`): Bei 80 m² Nutzfläche sind 12 000 € Vorauszahlung noch außerhalb des
   BTVG, 12 000,01 € innerhalb; mehr Vorauszahlung macht nie aus einem erfassten Vertrag einen freien (`anwendbar_monoton`).
 
@@ -394,12 +402,12 @@ theorem zusatzsicherheit_ausgaenge :
 /-- **Befund (Vergleich der Zahlen, ausgewiesen):** Die Mindesthöhe der Zusatzsicherheit (10 %) ist in jedem Abschnitt
     mindestens so groß wie der Vorsprung, den Plan A gegenüber Plan B an fälligen Zahlungen hat. Der Satz ist
     `vorsprung_a_hoechstens_zehn` mit der Zahl `zusatzMindestProzent`; über die Wirkung der Sicherheit sagt er nichts. -/
-theorem zusatzsicherheit_deckt_vorsprung (k : Abschnitt) :
+theorem zusatzsicherheit_mindestens_vorsprung (k : Abschnitt) :
     kumuliert .a k ≤ kumuliert .b k + zusatzMindestProzent := vorsprung_a_hoechstens_zehn k
 
-/-- Beispiel zu `zusatzsicherheit_deckt_vorsprung`: nach Rohbau und Dach 50 % in Plan A, 40 % in Plan B plus 10 % Zusatzsicherheit. -/
+/-- Beispiel zu `zusatzsicherheit_mindestens_vorsprung`: nach Rohbau und Dach 50 % in Plan A, 40 % in Plan B plus 10 % Zusatzsicherheit. -/
 example : kumuliert .a .rohbauDach ≤ kumuliert .b .rohbauDach + zusatzMindestProzent :=
-  zusatzsicherheit_deckt_vorsprung .rohbauDach
+  zusatzsicherheit_mindestens_vorsprung .rohbauDach
 
 /-! ## Prüfung eines Zahlungsstands (§ 7 Abs 4, § 10 Abs 1 bis 3) -/
 
@@ -490,6 +498,145 @@ theorem vor_baubeginn :
     pruefen { muster .a 6000000 with erreicht := none, hoherWertReicht := .ja } = .eingehalten ∧
     pruefen { muster .a 6000001 with erreicht := none, hoherWertReicht := .ja } = .ueberschritten ∧
     pruefen { muster .a 1 with erreicht := none, hoherWertReicht := .nein } = .ueberschritten := by decide
+
+/-! ### Vor Baubeginn: Feststehendes geht der offenen Wertung vor (Issue #777) -/
+
+/-- **Satz (vor Baubeginn über der ersten Rate, Issue #777):** Liegt die Sicherung vor und ist noch kein Bauabschnitt erreicht,
+    ist jeder Betrag über der ersten Rate des vereinbarten Plans (§ 10 Abs 2 Z 1 lit a: 15 %, Z 2 lit a: 10 %)
+    `ueberschritten`, für jeden Plan, jeden Preis und jeden Betrag und gleich, wie die Wertung des § 10 Abs 3 ausgeht: Auch wenn
+    der hohe Wert der Liegenschaft ausreichende Sicherheit bietet, darf vor Baubeginn höchstens die erste Rate fällig sein
+    (§ 10 Abs 3: „Fälligkeit der ersten Rate vor Baubeginn“). Eine offene Wertung lässt dieses Ergebnis nicht offen. -/
+theorem vor_baubeginn_ueber_erster_rate (s : Stand) (hs : s.sicherungLiegtVor = true) (he : s.erreicht = none)
+    (hq : innerhalb s.preisCent s.gezahltCent (rate s.plan .baubeginn) = false) : pruefen s = .ueberschritten := by
+  have h0 : s.gezahltCent ≠ 0 := by
+    intro h0
+    simp [innerhalb, h0] at hq
+  have hq' : ¬ (100 * s.gezahltCent ≤ rate s.plan .baubeginn * s.preisCent) := by simpa [innerhalb] using hq
+  unfold pruefen
+  cases hw : s.hoherWertReicht <;> simp [hs, he, h0, hoechstProzentVorBaubeginn, innerhalb] <;> omega
+
+/-- Beispiel zu `vor_baubeginn_ueber_erster_rate` (der Satz, den das Review zu PR #762 vermisst hat): Plan A, 400 000 €, vor
+    Baubeginn, Wertung des § 10 Abs 3 offen: 60 000,01 € (ein Cent über 15 %) sind `ueberschritten`, 60 000 € bleiben offen. -/
+example : pruefen { muster .a 6000001 with erreicht := none } = .ueberschritten ∧
+    pruefen { muster .a 6000000 with erreicht := none } = .offen :=
+  ⟨vor_baubeginn_ueber_erster_rate _ rfl rfl (by decide), by decide⟩
+
+/-- Beispiel zu `vor_baubeginn_ueber_erster_rate` in Plan B: 300 000 €, vor Baubeginn, 30 000,01 € (ein Cent über 10 %) sind
+    `ueberschritten`, auch wenn der hohe Wert der Liegenschaft reicht (`ja`). -/
+example : pruefen { muster .b 3000001 with preisCent := 30000000, erreicht := none, hoherWertReicht := .ja } = .ueberschritten :=
+  vor_baubeginn_ueber_erster_rate _ rfl rfl (by decide)
+
+open Grundlagen.WertungSchnittstelle (Verfeinerbar) in
+/-- Das Ergebnis als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.offen` (Schnittstelle aus
+    `Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
+
+/-- Hilfssatz (ausgewiesen): Ist ein Zahlungsstand vor Baubeginn `offen`, dann liegt die Sicherung vor, ist etwas gezahlt, ist
+    die Wertung des § 10 Abs 3 offen und liegt der Betrag innerhalb der ersten Rate. -/
+theorem vor_baubeginn_offen_dann (s : Stand) (he : s.erreicht = none) (h : pruefen s = .offen) :
+    s.sicherungLiegtVor = true ∧ s.gezahltCent ≠ 0 ∧ s.hoherWertReicht = .offen ∧
+      innerhalb s.preisCent s.gezahltCent (rate s.plan .baubeginn) = true := by
+  unfold pruefen at h
+  rw [he] at h
+  cases hs : s.sicherungLiegtVor
+  · simp only [hs, Bool.not_false, ↓reduceIte] at h
+    split at h <;> cases h
+  · simp only [hs, Bool.not_true, Bool.false_eq_true, ↓reduceIte] at h
+    split at h
+    · cases h
+    · rename_i h0
+      cases hw : s.hoherWertReicht <;> simp only [hw, hoechstProzentVorBaubeginn] at h
+      · split at h <;> cases h
+      · split at h <;> cases h
+      · split at h
+        · rename_i hq
+          exact ⟨rfl, h0, rfl, hq⟩
+        · cases h
+
+/-- Hilfssatz (ausgewiesen): Liegt die Sicherung vor, ist vor Baubeginn etwas gezahlt und liegt der Betrag innerhalb der ersten
+    Rate, so ist der Stand mit `ja` `eingehalten` und mit `nein` `ueberschritten`. -/
+theorem vor_baubeginn_ja_nein (s : Stand) (hs : s.sicherungLiegtVor = true) (he : s.erreicht = none)
+    (h0 : s.gezahltCent ≠ 0) :
+    pruefen { s with hoherWertReicht := .nein } = .ueberschritten ∧
+      (innerhalb s.preisCent s.gezahltCent (rate s.plan .baubeginn) = true →
+        pruefen { s with hoherWertReicht := .ja } = .eingehalten) := by
+  have hn : innerhalb s.preisCent s.gezahltCent 0 = false := by simp [innerhalb]; omega
+  refine ⟨?_, fun hq => ?_⟩
+  · simp [pruefen, hs, he, h0, hoechstProzentVorBaubeginn, hn]
+  · simp [pruefen, hs, he, h0, hoechstProzentVorBaubeginn, hq]
+
+open Grundlagen.WertungSchnittstelle (Monoton) in
+/-- **Satz (Monotonie in der Wertung des § 10 Abs 3):** Für jeden Zahlungsstand gilt: Entscheidet man die Wertung
+    `hoherWertReicht`, bleibt ein schon entschiedenes Ergebnis, wie es ist; nur `offen` kann sich ändern. -/
+theorem pruefen_monoton (s : Stand) : Monoton (fun w : Wertung => pruefen { s with hoherWertReicht := w }) := by
+  intro w w' h
+  rcases h with h | h
+  · subst h
+    show pruefen { s with hoherWertReicht := .offen } = .offen ∨
+      pruefen { s with hoherWertReicht := .offen } = pruefen { s with hoherWertReicht := w' }
+    by_cases ho : pruefen { s with hoherWertReicht := .offen } = .offen
+    · exact Or.inl ho
+    · refine Or.inr ?_
+      cases he : s.erreicht with
+      | some k => simp [pruefen]
+      | none =>
+        cases hs : s.sicherungLiegtVor with
+        | false => simp [pruefen]
+        | true =>
+          by_cases h0 : s.gezahltCent = 0
+          · simp [pruefen, h0]
+          · cases hq : innerhalb s.preisCent s.gezahltCent (rate s.plan .baubeginn) with
+            | true => exact absurd (by simp [pruefen, hs, he, h0, hoechstProzentVorBaubeginn, hq]) ho
+            | false =>
+              exact (vor_baubeginn_ueber_erster_rate
+                  { s with erreicht := none, sicherungLiegtVor := true, hoherWertReicht := .offen } rfl rfl hq).trans
+                (vor_baubeginn_ueber_erster_rate
+                  { s with erreicht := none, sicherungLiegtVor := true, hoherWertReicht := w' } rfl rfl hq).symm
+  · subst h
+    exact Or.inr rfl
+
+open Grundlagen.WertungSchnittstelle (Exakt) in
+/-- **Satz (Exaktheit vor Baubeginn):** Ist noch kein Bauabschnitt erreicht und das Ergebnis `offen`, dann hängt es wirklich an
+    der Wertung des § 10 Abs 3: mit `ja` ist der Stand `eingehalten`, mit `nein` `ueberschritten`. Für jeden Zahlungsstand vor
+    Baubeginn. -/
+theorem pruefen_exakt_vor_baubeginn (s : Stand) (he : s.erreicht = none) :
+    Exakt (fun w : Wertung => pruefen { s with hoherWertReicht := w }) := by
+  intro w ho
+  have ho' : pruefen { s with hoherWertReicht := w } = .offen := Decidable.of_not_not ho
+  obtain ⟨hs, h0, hw, hq⟩ := vor_baubeginn_offen_dann { s with hoherWertReicht := w } he ho'
+  obtain ⟨hn, hj⟩ := vor_baubeginn_ja_nein s hs he h0
+  have hw' : w = .offen := hw
+  subst hw'
+  refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩
+  · show pruefen { s with hoherWertReicht := .ja } ≠ .offen
+    rw [hj hq]; decide
+  · show pruefen { s with hoherWertReicht := .nein } ≠ .offen
+    rw [hn]; decide
+  · show ¬ (pruefen { s with hoherWertReicht := .ja } = .offen ∨
+      pruefen { s with hoherWertReicht := .ja } = pruefen { s with hoherWertReicht := .nein })
+    rw [hj hq, hn]; decide
+
+/-- Beispiel zu `pruefen_exakt_vor_baubeginn`: Plan A, 400 000 €, vor Baubeginn, 60 000 €: offen; mit `ja` eingehalten, mit
+    `nein` überschritten. -/
+example : pruefen { muster .a 6000000 with erreicht := none } = .offen ∧
+    pruefen { muster .a 6000000 with erreicht := none, hoherWertReicht := .ja } = .eingehalten ∧
+    pruefen { muster .a 6000000 with erreicht := none, hoherWertReicht := .nein } = .ueberschritten := by decide
+
+open Grundlagen.WertungSchnittstelle (Exakt) in
+/-- **Grenze des Modells (Gegenbeispiel):** Der Offen-Ausgang bei Garantie zwischen 98 % und 100 % nach der Gesamtanlage
+    (`garantie_rest_offen`) kommt aus der offenen Lesart zu § 10 Abs 2 lit g, nicht aus einer Wertung. Dort ist `pruefen` in
+    der Wertung des § 10 Abs 3 nicht exakt, und keine Entscheidung der Wertung macht das Ergebnis bestimmt: Für `ja`, `nein`
+    und `offen` ist es `offen`. -/
+theorem garantie_rest_nicht_exakt :
+    (∀ w : Wertung,
+      pruefen { muster .b 39200001 with erreicht := some .gesamtanlage, garantie := true, hoherWertReicht := w } = .offen) ∧
+    ¬ Exakt (fun w : Wertung =>
+      pruefen { muster .b 39200001 with erreicht := some .gesamtanlage, garantie := true, hoherWertReicht := w }) := by
+  refine ⟨fun w => by cases w <;> decide, ?_⟩
+  intro h
+  have ho : pruefen { muster .b 39200001 with erreicht := some .gesamtanlage, garantie := true } = .offen := by decide
+  obtain ⟨a1, _, _, _, e1, _, _⟩ := h .offen (fun hn => hn ho)
+  exact e1 (by cases a1 <;> decide)
 
 /-- Lesart zu § 10 Abs 2 lit g bei Garantie: zwischen 98 % und 100 % nach der Gesamtanlage entscheidet das Modell nicht (beide
     Kanten); vor der Gesamtanlage gilt auch mit Garantie der Höchstsatz (nach Bezugsfertigstellung in Plan B 89 %). -/
