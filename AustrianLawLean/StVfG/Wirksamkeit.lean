@@ -45,8 +45,8 @@ Zitate:
   von einem Jahr nach der Errichtung das letale Präparat aus der Apotheke nicht mehr bezogen werden kann.“ Satz:
   `vfgh_vorgabe_erneuerung` (über den Wortlaut hinaus: die Vorgabe des VfGH an die Neuregelung, am Modell geprüft).
 * Abfragen: `ris.py judikatur --suchworte "Sterbeverfügungsgesetz" --gericht Vfgh` (ein Treffer, der obige),
-  `judikatur "StVfG §10" --gericht Vfgh` (kein Treffer unter dieser Normbezeichnung), `--suchworte "Sterbeverfügung" --gericht
-  Justiz` (kein Treffer, Stand 11. 12. 2026).
+  `judikatur "SterbeverfügungsG §10" --gericht Vfgh` (derselbe Treffer; unter „StVfG §10“ keiner), `--suchworte "Sterbeverfügung"
+  --gericht Justiz` (kein Treffer, Stand 11. 12. 2026).
 
 ## Materialien
 
@@ -57,19 +57,20 @@ nicht mit der Wirksamkeit“, sondern ab „dem Datum der Erneuerung“. Zur Fü
 Zeitraumes von fünf Jahren ab Errichtung der Sterbeverfügung zulässig.“ „Die Sterbeverfügung kann bis zum Ablauf des 5. Jänner 2031
 erneuert werden.“ „Wird die Sterbeverfügung am 4. Jänner 2031 noch – allenfalls sogar ein fünftes Mal – erneuert,“ „ist sie bis
 zum Ablauf des 4. Jänner 2032 wirksam.“ Der Ausschussbericht (AB 567 d.B. XXVIII. GP, „Zu § 8a Abs. 1“) stellt klar, „dass eine
-Sterbeverfügung auch kurz vor dem Ablauf ihrer Wirksamkeit erneuert werden kann“. Die Regierungsvorlage und der Ausschussbericht
-nennen für die Erneuerung vor einer ärztlichen Person den 1. Jänner 2027; das kundgemachte Gesetz (RIS) nennt den 1. Februar 2027.
+Sterbeverfügung auch kurz vor dem Ablauf ihrer Wirksamkeit erneuert werden kann“. Die Erläuterungen der Regierungsvorlage nennen
+für die Erneuerung vor einer ärztlichen Person den 1. Jänner 2027; das kundgemachte Gesetz (RIS) nennt den 1. Februar 2027.
 Das Modell folgt dem RIS. Die Materialien sind keine Rechtsquelle; das Modell folgt ihnen, wo der Wortlaut die Zählung offenlässt.
 
 ## Befunde
 
-* **Wer früh erneuert, gewinnt kein volles Jahr (`fruehe_erneuerung_nie_laenger`, `beispiel_materialien`):** Das Jahr der
-  Erneuerung läuft ab dem Tag der Erneuerung (Wortlaut „nach Ablauf eines Jahres nach […] ihrer Erneuerung“, so auch die
-  Materialien), gilt aber erst ab dem Ende der bisherigen Verfügung. Für jede Erneuerung vor dem Ablauf gilt daher: Ihr letzter Tag
-  liegt nie nach dem, den eine Erneuerung am letzten Tag ergäbe. Im Beispiel der Materialien gilt die Erneuerung vom 22. 12. 2026 nur
-  vom 6. 1. 2027 bis 22. 12. 2027.
-* **Lückenlos bei rechtzeitiger Erneuerung (`rechtzeitig_lueckenlos`):** Wird bis zum letzten Tag der Wirksamkeit erneuert, ist
-  die Sterbeverfügung an jedem Tag von der Errichtung bis zum Ende der erneuerten Wirksamkeit wirksam (ohne Widerruf). Wer später
+* **Früh erneuern bringt nichts (`fruehe_erneuerung_nie_laenger`, `beispiel_materialien`):** Das Jahr der Erneuerung läuft ab dem
+  Tag der Erneuerung (Wortlaut „nach Ablauf eines Jahres nach […] ihrer Erneuerung“, so auch die Materialien), sie gilt aber erst ab
+  dem Ende der bisherigen Verfügung. Für jede Erneuerung bis zum letzten Tag gilt daher: Ihr letzter Tag liegt nie nach dem, den eine
+  Erneuerung am letzten Tag ergäbe. Im Beispiel der Materialien endet die Erneuerung vom 22. 12. 2026 am 22. 12. 2027, 14 Tage vor
+  dem 5. 1. 2028; sie gilt also nur vom 6. 1. 2027 bis 22. 12. 2027, nicht ein volles Jahr.
+* **Lückenlos bei rechtzeitiger Erneuerung (`rechtzeitig_lueckenlos`):** Wird eine Sterbeverfügung einmal bis zum letzten Tag ihrer
+  Wirksamkeit erneuert, ist sie (ohne Widerruf) an jedem Tag von der Errichtung bis zum Ende der Erneuerung wirksam, an dem die
+  Novelle gilt (der Satz ist für eine Erneuerung und für Tage ab dem 30. 7. 2026 bewiesen). Wer später
   erneuert, hat eine Lücke (`spaete_erneuerung_luecke`).
 * **Höchstens bis ein Jahr nach dem fünften Jahrestag (`hoechstens_sechs_jahre`):** Für jede fristgerechte Erneuerung endet ihre
   Wirksamkeit spätestens ein Jahr nach dem Tag gleicher Benennung fünf Jahre nach der Errichtung; danach braucht es eine neue
@@ -77,7 +78,8 @@ Das Modell folgt dem RIS. Die Materialien sind keine Rechtsquelle; das Modell fo
 * **Drei Fassungen, ein abrupter Übergang (`altverfuegung_uebergang`):** Eine Sterbeverfügung, die am 29. 7. 2025 errichtet wurde,
   war im Juni 2026 ohne Frist wirksam (die Jahresfrist war aufgehoben) und verlor sie am 30. 7. 2026, dem ersten Tag der Novelle,
   weil § 10 Abs 2 nach § 14 Abs 2 auch für vor der Novelle errichtete Verfügungen gilt. Eine am 30. 7. 2025 errichtete war an diesem
-  Tag noch wirksam, am 31. 7. 2026 nicht mehr. Erneuerbar bleiben beide (fünf Jahre ab Errichtung).
+  Tag noch wirksam, am 31. 7. 2026 nicht mehr. Die erste ist bis 29. 7. 2030 erneuerbar, am 30. 7. 2030 nicht mehr (fünf Jahre ab
+  Errichtung).
 * **Die Vorgabe des VfGH (`vfgh_vorgabe_erneuerung`):** Unmittelbar nach dem Ablauf genügt seit der Novelle die Bestätigung einer
   ärztlichen Person, in der Stammfassung brauchte es zwei; ausgewiesen: Der Satz folgt aus der Definition `aerztlichePersonen` und
   hält nur fest, wie das Modell die Vorgabe umsetzt.
@@ -96,6 +98,11 @@ Liste führt, prüft der Aufrufer mit `pruefeErneuerung`.
 
 ## Nicht modelliert
 
+* Der Anlass der Erneuerung (§ 8a Abs 1: „wegen (drohenden) Ablaufs der Wirksamkeit oder nach Widerruf“): Ob ein Ablauf „droht“, ist
+  eine Wertung; `pruefeErneuerung` prüft nur die Fristen, auch eine Erneuerung einen Tag nach der Errichtung ist dort fristgerecht.
+* Ob eine vor dem 30. 7. 2026 ausgestellte Bestätigung für eine Erneuerung genügt: § 14 Abs 2 lässt den neuen dritten Satz von § 8
+  Abs 1 nur für später ausgestellte Bestätigungen gelten, die Erläuterungen sagen nur, ältere Bestätigungen sollen für die
+  Errichtung weiter hinreichen. Das Modell gibt dafür `bestaetigungVorNovelleOffen` aus.
 * Die Wertungen bei der Erneuerung (§ 6 Abs 1 und 2, Bestätigung der Entscheidungsfähigkeit), ihre Form und Dokumentation
   (§ 8a Abs 2 Satz 2 und 4, Abs 3 und 4), das Register (§ 9).
 * Die Unwirksamkeit nach § 10 Abs 1, die Aufbewahrung und Vernichtung der Abschrift (§ 10 Abs 3 bis 5).
@@ -209,6 +216,9 @@ inductive ErneuerungsErgebnis where
   | fuenfJahreVerstrichen
   /-- § 8a Abs 1 zweiter Satz: Die ärztliche Bestätigung ist älter als ein Jahr (oder später ausgestellt). -/
   | bestaetigungUngueltig
+  /-- § 14 Abs 2: Die Bestätigung wurde vor dem Inkrafttreten der Novelle ausgestellt; ob sie für eine Erneuerung genügt, entscheidet
+      das Modell nicht (siehe „Nicht modelliert“). -/
+  | bestaetigungVorNovelleOffen
   /-- § 14 Abs 2 letzter Satz: vor einer ärztlichen Person erst ab 1. 2. 2027. -/
   | vorAerztlicherPersonNochNicht
   /-- Die Fristen sind eingehalten. -/
@@ -224,6 +234,7 @@ def pruefeErneuerung (e r b : Datum) (vorAerztlicherPerson : Bool) : Erneuerungs
   if Datum.lt r inkrafttretenNovelle then .vorNovelle
   else if !Datum.le r (Datum.plusJahre e 5) then .fuenfJahreVerstrichen
   else if !bestaetigungGueltig b r then .bestaetigungUngueltig
+  else if Datum.lt b inkrafttretenNovelle then .bestaetigungVorNovelleOffen
   else if vorAerztlicherPerson && Datum.lt r erneuerungVorAerztinAb then .vorAerztlicherPersonNochNicht
   else .fristgerecht
 
@@ -240,7 +251,8 @@ theorem fristgerecht_fuenf_jahre (e r b : Datum) (v : Bool) (h : pruefeErneuerun
 /-! ## Allgemeine Sätze -/
 
 /-- § 8a Abs 2 mit § 10 Abs 2 (Annahme 1, Materialien): Eine Erneuerung am Tag `r`, solange die bisherige Wirksamkeit noch läuft
-    (`r` liegt nicht nach `ende`), endet nie später als eine Erneuerung am letzten Tag `ende`. Früh erneuern bringt kein volles Jahr. -/
+    (`r` liegt nicht nach `ende`), endet nie später als eine Erneuerung am letzten Tag `ende`. Dass sie echt früher endet, zeigt
+    `beispiel_materialien` an einem Fall (am 29. Februar kann die Klemmregel beide Enden zusammenfallen lassen). -/
 theorem fruehe_erneuerung_nie_laenger (r ende : Datum) (hr1 : 1 ≤ r.monat) (hr2 : r.monat ≤ 12)
     (he1 : 1 ≤ ende.monat) (he2 : ende.monat ≤ 12) (h : Datum.le r ende = true) :
     Datum.le (jahresende r) (jahresende ende) = true :=
@@ -342,14 +354,32 @@ theorem widerruf_und_erneuerung :
 
 /-- § 10 Abs 2 in drei Fassungen, § 14 Abs 2: Eine am 29. 7. 2025 errichtete Verfügung war am 15. 6. 2026 wirksam (keine
     Jahresfrist) und verlor die Wirksamkeit am 30. 7. 2026; eine am 30. 7. 2025 errichtete war am 30. 7. 2026 noch wirksam, am
-    31. 7. 2026 nicht mehr. Eine am 1. 3. 2025 errichtete war im Juni 2026 nicht wirksam (Annahme 4). -/
+    31. 7. 2026 nicht mehr. Eine am 1. 3. 2025 errichtete war im Juni 2026 nicht wirksam (Annahme 4). Die erste ist bis 29. 7. 2030
+    erneuerbar, am 30. 7. 2030 nicht mehr. -/
 theorem altverfuegung_uebergang :
     wirksamAm ⟨⟨2025, 7, 29⟩, [], none⟩ ⟨2026, 6, 15⟩ = true ∧
     wirksamAm ⟨⟨2025, 7, 29⟩, [], none⟩ ⟨2026, 7, 29⟩ = true ∧
     wirksamAm ⟨⟨2025, 7, 29⟩, [], none⟩ ⟨2026, 7, 30⟩ = false ∧
     wirksamAm ⟨⟨2025, 7, 30⟩, [], none⟩ ⟨2026, 7, 30⟩ = true ∧
     wirksamAm ⟨⟨2025, 7, 30⟩, [], none⟩ ⟨2026, 7, 31⟩ = false ∧
-    wirksamAm ⟨⟨2025, 3, 1⟩, [], none⟩ ⟨2026, 6, 15⟩ = false := by
+    wirksamAm ⟨⟨2025, 3, 1⟩, [], none⟩ ⟨2026, 6, 15⟩ = false ∧
+    pruefeErneuerung ⟨2025, 7, 29⟩ ⟨2030, 7, 29⟩ ⟨2030, 7, 1⟩ false = .fristgerecht ∧
+    pruefeErneuerung ⟨2025, 7, 29⟩ ⟨2030, 7, 30⟩ ⟨2030, 7, 1⟩ false = .fuenfJahreVerstrichen := by
+  decide +kernel
+
+/-- Annahme 4, Grenze: Eine am 31. 5. 2025 errichtete Verfügung war am 31. 5. 2026 noch wirksam und blieb es im Juni 2026; eine am
+    30. 5. 2025 errichtete war mit Ablauf des 30. 5. 2026 unwirksam und lebte im Juni 2026 nicht wieder auf. -/
+theorem aufhebung_grenze :
+    wirksamAm ⟨⟨2025, 5, 31⟩, [], none⟩ ⟨2026, 6, 15⟩ = true ∧
+    wirksamAm ⟨⟨2025, 5, 30⟩, [], none⟩ ⟨2026, 6, 15⟩ = false := by
+  decide +kernel
+
+/-- Jeder Ausgang von `aerztlichePersonen`: nach der Novelle bis zum Tag gleicher Benennung fünf Jahre nach der Errichtung eine
+    ärztliche Person, am Tag danach zwei; nach der Aufhebung kein Ablauf. -/
+theorem aerztliche_personen_beispiele :
+    aerztlichePersonen .novelle2026 ⟨2026, 1, 5⟩ ⟨2031, 1, 5⟩ = some 1 ∧
+    aerztlichePersonen .novelle2026 ⟨2026, 1, 5⟩ ⟨2031, 1, 6⟩ = some 2 ∧
+    aerztlichePersonen .nachAufhebung ⟨2026, 1, 5⟩ ⟨2026, 6, 15⟩ = none := by
   decide +kernel
 
 /-- Stammfassung: errichtet am 1. 3. 2025, am 1. 3. 2026 noch wirksam, am 2. 3. 2026 nicht mehr. -/
@@ -372,14 +402,16 @@ theorem fuenf_jahre_grenze :
   decide +kernel
 
 /-- § 8a Abs 1 zweiter Satz, Grenze: Bestätigung vom 1. 12. 2026, Erneuerung am 1. 12. 2027 noch, am 2. 12. 2027 nicht mehr;
-    § 14 Abs 2: vor einer ärztlichen Person am 31. 1. 2027 noch nicht, am 1. 2. 2027 schon; vor der Novelle keine Erneuerung. -/
+    § 14 Abs 2: vor einer ärztlichen Person am 31. 1. 2027 noch nicht, am 1. 2. 2027 schon; vor der Novelle keine Erneuerung; eine
+    Bestätigung vom 29. 7. 2026 lässt das Modell offen, eine vom 30. 7. 2026 genügt. -/
 theorem erneuerung_grenzen :
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2027, 12, 1⟩ ⟨2026, 12, 1⟩ false = .fristgerecht ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2027, 12, 2⟩ ⟨2026, 12, 1⟩ false = .bestaetigungUngueltig ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2027, 1, 31⟩ ⟨2026, 12, 1⟩ true = .vorAerztlicherPersonNochNicht ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2027, 2, 1⟩ ⟨2026, 12, 1⟩ true = .fristgerecht ∧
     pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 29⟩ ⟨2026, 7, 1⟩ false = .vorNovelle ∧
-    pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 1⟩ false = .fristgerecht := by
+    pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 29⟩ false = .bestaetigungVorNovelleOffen ∧
+    pruefeErneuerung ⟨2026, 1, 5⟩ ⟨2026, 7, 30⟩ ⟨2026, 7, 30⟩ false = .fristgerecht := by
   decide +kernel
 
 /-- Nicht-Leerheit von `hoechstens_sechs_jahre`: Die Erneuerung am 4. 1. 2031 ist fristgerecht. -/

@@ -55,8 +55,8 @@ Zitate:
   Palliativmedizin verfügt. Diese Auslegung geht über den Wortlaut hinaus; das Modell führt die Qualifikation als Tatsache
   (`Errichtungsfall.palliativ`), die der Aufrufer nach diesem Maßstab feststellt.
 * Abfragen: `ris.py judikatur --suchworte "Sterbeverfügungsgesetz" --gericht Vfgh` (ein Treffer, der obige),
-  `judikatur "StVfG §8" --gericht Vfgh` (kein Treffer unter dieser Normbezeichnung), `--suchworte "Sterbeverfügung" --gericht
-  Justiz` (kein Treffer, Stand 11. 12. 2026).
+  `judikatur "StVfG §8" --gericht Vfgh` (kein Treffer; das RIS führt die Norm als „SterbeverfügungsG“), `--suchworte
+  "Sterbeverfügung" --gericht Justiz` (kein Treffer, Stand 11. 12. 2026).
 
 ## Materialien
 
@@ -68,18 +68,20 @@ Voraussetzungen zusammenfallen müssen.“
 
 ## Befunde
 
-* **Terminale Phase verkürzt nur, verlängert nie (`terminal_nie_strenger`):** Für jede Lesart und alle Tage gilt: Ist die
-  Wartefrist von zwölf Wochen abgelaufen, dann auch die von zwei Wochen. Grenzen: `wartefrist_grenze_regel`,
+* **Terminale Phase verkürzt nur, verlängert nie (`terminal_nie_strenger`, ausgewiesen):** Für jede Lesart und alle Tage gilt:
+  Ist die Wartefrist von zwölf Wochen abgelaufen, dann auch die von zwei Wochen. Grenzen: `wartefrist_grenze_regel`,
   `wartefrist_grenze_terminal`.
-* **Die Lesarten der Wartefrist liegen genau einen Tag auseinander (`lesarten_ein_tag`, `lesarten_verschieden`):** Am Tag
-  gleicher Benennung zwölf Wochen nach der ersten Aufklärung ist die Errichtung nach der einen Lesart schon zulässig, nach der
-  anderen erst am Tag danach.
+* **Die Lesarten der Wartefrist liegen genau einen Tag auseinander (`lesarten_ein_tag`, ausgewiesen; `lesarten_verschieden`):**
+  Die Lesarten gehen genau an dem Tag verschieden aus, der zwölf (zwei) Wochen nach der ersten Aufklärung liegt: Nach der einen ist
+  die Errichtung dort schon zulässig, nach der anderen erst am Tag danach; an jedem anderen Tag gehen sie gleich aus.
 * **Nach fünf Jahren hilft keine Bestätigung (`fuenf_jahre_ohne_ausweg`):** Für jede Sterbeverfügung, die ab dem 30. Juli 2026
   mehr als fünf Jahre nach der Aufklärung über die Behandlungsalternativen errichtet werden soll, kommt das Modell nie zu
   `zulaessigImModell`, auch mit einer frischen Bestätigung nach dem dritten Satz nicht. Vorher errichtete Verfügungen trifft
   die Grenze nicht (`fuenf_jahre_nicht_rueckwirkend`).
 * **Nach einem Jahr braucht es die Bestätigung (`ohne_bestaetigung_nach_einem_jahr`):** Liegt die Errichtung später als ein Jahr
   nach der zweiten Aufklärung und fehlt eine gültige Bestätigung, ist das Ergebnis nie `zulaessigImModell`.
+* **Aufklärung vorher (`zulaessig_nur_nach_aufklaerung`):** Kommt das Modell zu `zulaessigImModell`, liegen beide Aufklärungen und
+  die Aufklärung über die Behandlungsalternativen spätestens am Tag der Errichtung (§ 7 Abs 1 „voranzugehen“).
 * **Offene Wertung ist nie zulässig (`offen_nie_zulaessig`):** Ist eine Wertung des § 6 (Entscheidungsfähigkeit, freier Entschluss,
   Krankheit) offen, liefert das Modell nie `zulaessigImModell`.
 
@@ -89,7 +91,12 @@ nach der Lesart `nachFristablauf` erst am Tag danach; ebenso für zwei Wochen (1
 Zählung: keine gefunden. (2) „Innerhalb eines Jahres nach“ und „innerhalb von fünf Jahren nach“ reichen bis einschließlich zum
 Tag gleicher Benennung ein bzw. fünf Jahre später (`Datum.plusJahre`, Vorbild § 902 Abs 2 ABGB, Analogie); ebenso gilt die
 Bestätigung bis einschließlich zum Tag gleicher Benennung ein Jahr nach der Ausstellung. Die Materialien zählen die einjährige
-Wirksamkeit der Sterbeverfügung ebenso (siehe `StVfG.Wirksamkeit`). (3) Die „erste“ Aufklärung ist die frühere der beiden.
+Wirksamkeit der Sterbeverfügung ebenso (siehe `StVfG.Wirksamkeit`). (3) Die „erste“ Aufklärung ist die frühere der beiden; beide und
+die Aufklärung über die Behandlungsalternativen gehen der Errichtung voran (§ 7 Abs 1 „voranzugehen“; am Tag der Errichtung selbst
+genügt im Modell). Klären beide ärztlichen Personen über die Behandlungsalternativen auf, ist offen, ab welcher Aufklärung die fünf
+Jahre laufen; der Aufrufer wählt das Datum (`Errichtungsfall.behandlungsaufklaerung`), die Materialien sagen dazu nichts. (4) Auch
+die zwei Wochen bei terminaler Phase laufen ab der ersten Aufklärung (Lesart; der zweite Satz sagt nur „nach zwei Wochen“, der VfGH
+spricht davon, dass die Wartefrist von zwölf Wochen „auf zwei Wochen verkürzt“ ist).
 
 ## Nicht modelliert
 
@@ -187,6 +194,9 @@ inductive Ergebnis where
   | nichtVolljaehrig
   /-- § 7 Abs 1: keine Aufklärung durch zwei ärztliche Personen, davon eine mit palliativmedizinischer Qualifikation. -/
   | aufklaerungUnvollstaendig
+  /-- § 7 Abs 1, § 8 Abs 1 (Annahme 3): Die Aufklärungen gehen der Errichtung nicht voran oder sind nicht in der Reihenfolge
+      erste, zweite; oder die Aufklärung über die Behandlungsalternativen liegt nach der Errichtung. -/
+  | aufklaerungNichtVorangegangen
   /-- § 8 Abs 1 erster und zweiter Satz: Die Wartefrist läuft noch. -/
   | wartefristLaeuft
   /-- § 8 Abs 1 fünfter Satz: mehr als fünf Jahre nach der Aufklärung über die Behandlungsalternativen. -/
@@ -213,12 +223,19 @@ def jahresregelEingehalten (f : Errichtungsfall) : Bool :=
 def wertungen (f : Errichtungsfall) : Wertung :=
   Wertung.und f.entscheidungsfaehig (Wertung.und f.freierEntschluss f.krankheit)
 
+/-- § 7 Abs 1 („voranzugehen“), Annahme 3: Die erste Aufklärung liegt nicht nach der zweiten, die zweite und die Aufklärung über die
+    Behandlungsalternativen nicht nach der Errichtung. -/
+def reihenfolgeEingehalten (f : Errichtungsfall) : Bool :=
+  Datum.le f.ersteAufklaerung f.zweiteAufklaerung && Datum.le f.zweiteAufklaerung f.errichtung &&
+    Datum.le f.behandlungsaufklaerung f.errichtung
+
 /-- Prüfung der Errichtung nach §§ 1, 6 bis 8 in der Reihenfolge: Anwendungsbereich (§ 1 Abs 2), Volljährigkeit (§ 6 Abs 1),
-    Aufklärung (§ 7 Abs 1), Fristen (§ 8 Abs 1 erster, zweiter, fünfter und dritter Satz), dann die Wertungen des § 6. -/
+    Aufklärung und ihre Reihenfolge (§ 7 Abs 1), Fristen (§ 8 Abs 1 erster, zweiter, fünfter und dritter Satz), dann die Wertungen des § 6. -/
 def pruefe (l : Lesart) (f : Errichtungsfall) : Ergebnis :=
   if !f.inlandsbezug then .keinInlandsbezug
   else if !f.volljaehrig then .nichtVolljaehrig
   else if !(f.zweiAerztlichePersonen && f.palliativ) then .aufklaerungUnvollstaendig
+  else if !reihenfolgeEingehalten f then .aufklaerungNichtVorangegangen
   else if !wartefristAbgelaufen l f.terminalBestaetigt f.ersteAufklaerung f.errichtung then .wartefristLaeuft
   else if !fuenfJahresgrenzeEingehalten f.behandlungsaufklaerung f.errichtung then .fuenfJahreVerstrichen
   else if !jahresregelEingehalten f then .bestaetigungFehlt
@@ -230,19 +247,18 @@ def pruefe (l : Lesart) (f : Errichtungsfall) : Ergebnis :=
 /-! ## Allgemeine Sätze -/
 
 /-- § 8 Abs 1 zweiter Satz: Die Bestätigung der terminalen Phase macht die Wartefrist nie länger: Für jede Lesart und alle Tage
-    gilt, ist die zwölfwöchige Frist abgelaufen, dann auch die zweiwöchige. -/
+    gilt, ist die zwölfwöchige Frist abgelaufen, dann auch die zweiwöchige. Ausgewiesen (folgt aus `wartetage`, 14 ≤ 84). -/
 theorem terminal_nie_strenger (l : Lesart) (a e : Datum) (h : wartefristAbgelaufen l false a e = true) :
     wartefristAbgelaufen l true a e = true := by
   cases l <;> simp only [wartefristAbgelaufen, wartetage, decide_eq_true_eq] at h ⊢ <;> simp at h ⊢ <;> omega
 
-/-- Annahme 1: Die Lesart `nachFristablauf` ist nie großzügiger: Ist die Frist nach ihr abgelaufen, dann auch nach
-    `tagGleicherBenennung`; und umgekehrt ist sie es nach `nachFristablauf` am Tag nach jedem Tag, an dem sie nach
-    `tagGleicherBenennung` abgelaufen ist (die Lesarten liegen genau einen Tag auseinander). -/
+/-- Annahme 1: Die Lesart `nachFristablauf` ist nie großzügiger als `tagGleicherBenennung`, und die beiden gehen genau an dem Tag
+    verschieden aus, dessen Tageszahl um die Wartezeit nach der ersten Aufklärung liegt. Ausgewiesen (Umformung der Definition). -/
 theorem lesarten_ein_tag (t : Bool) (a e : Datum) :
     (wartefristAbgelaufen .nachFristablauf t a e = true → wartefristAbgelaufen .tagGleicherBenennung t a e = true) ∧
-    (wartefristAbgelaufen .tagGleicherBenennung t a e = true ↔
-      (a.toTag + wartetage t < e.toTag + 1)) := by
-  simp only [wartefristAbgelaufen, decide_eq_true_eq]
+    ((wartefristAbgelaufen .tagGleicherBenennung t a e = true ∧ wartefristAbgelaufen .nachFristablauf t a e = false) ↔
+      a.toTag + wartetage t = e.toTag) := by
+  simp only [wartefristAbgelaufen, decide_eq_true_eq, decide_eq_false_iff_not]
   omega
 
 /-- § 8 Abs 1 fünfter Satz: Ist eine ab dem 30. Juli 2026 errichtete Sterbeverfügung später als fünf Jahre nach der Aufklärung
@@ -251,9 +267,10 @@ theorem lesarten_ein_tag (t : Bool) (a e : Datum) :
 theorem fuenf_jahre_ohne_ausweg (l : Lesart) (f : Errichtungsfall)
     (h : fuenfJahresgrenzeEingehalten f.behandlungsaufklaerung f.errichtung = false) :
     pruefe l f ≠ .zulaessigImModell := by
-  unfold pruefe
-  simp only [h, Bool.not_false, ↓reduceIte]
-  split <;> (try simp) <;> split <;> (try simp) <;> split <;> (try simp) <;> split <;> simp
+  intro hz
+  unfold pruefe at hz
+  simp only [h, Bool.not_false, ↓reduceIte] at hz
+  repeat (first | (split at hz <;> try cases hz) | cases hz)
 
 /-- § 8 Abs 1 dritter Satz: Liegt die Errichtung später als ein Jahr nach der zweiten Aufklärung und gibt es keine Bestätigung,
     ist das Ergebnis nie `zulaessigImModell`, für jede Lesart. -/
@@ -261,17 +278,30 @@ theorem ohne_bestaetigung_nach_einem_jahr (l : Lesart) (f : Errichtungsfall)
     (h1 : innerhalbEinesJahres f.zweiteAufklaerung f.errichtung = false) (h2 : f.bestaetigung = none) :
     pruefe l f ≠ .zulaessigImModell := by
   have hj : jahresregelEingehalten f = false := by simp [jahresregelEingehalten, h1, h2]
-  unfold pruefe
-  simp only [hj, Bool.not_false, ↓reduceIte]
-  split <;> (try simp) <;> split <;> (try simp) <;> split <;> (try simp) <;> split <;> (try simp) <;> split <;> simp
+  intro hz
+  unfold pruefe at hz
+  simp only [hj, Bool.not_false, ↓reduceIte] at hz
+  repeat (first | (split at hz <;> try cases hz) | cases hz)
+
+/-- § 7 Abs 1: Kommt das Modell zu `zulaessigImModell`, liegen die zweite Aufklärung und die Aufklärung über die
+    Behandlungsalternativen nicht nach der Errichtung, und die erste nicht nach der zweiten. -/
+theorem zulaessig_nur_nach_aufklaerung (l : Lesart) (f : Errichtungsfall) (h : pruefe l f = .zulaessigImModell) :
+    reihenfolgeEingehalten f = true := by
+  cases hr : reihenfolgeEingehalten f
+  · exfalso
+    unfold pruefe at h
+    simp only [hr, Bool.not_false, ↓reduceIte] at h
+    repeat (first | (split at h <;> try cases h) | cases h)
+  · rfl
 
 /-- § 6: Ist die Verknüpfung der Wertungen nicht `ja` (eine ist verneint oder offen), ist das Ergebnis nie
     `zulaessigImModell`. Insbesondere entscheidet das Modell keine offene Wertung zugunsten der Errichtung. -/
 theorem offen_nie_zulaessig (l : Lesart) (f : Errichtungsfall) (h : wertungen f ≠ .ja) :
     pruefe l f ≠ .zulaessigImModell := by
-  unfold pruefe
-  split <;> (try simp) <;> split <;> (try simp) <;> split <;> (try simp) <;> split <;> (try simp) <;>
-    split <;> (try simp) <;> split <;> (try simp) <;> split <;> simp_all
+  intro hz
+  unfold pruefe at hz
+  repeat (first | (split at hz <;> try cases hz) | cases hz)
+  all_goals simp_all
 
 /-! ## Grenzen und Beispiele -/
 
@@ -340,6 +370,16 @@ theorem fuenf_jahre_grenze :
 theorem fuenf_jahre_nicht_rueckwirkend :
     fuenfJahresgrenzeEingehalten ⟨2021, 7, 1⟩ ⟨2026, 7, 29⟩ = true ∧
     fuenfJahresgrenzeEingehalten ⟨2021, 7, 1⟩ ⟨2026, 7, 30⟩ = false := by
+  decide +kernel
+
+/-- § 7 Abs 1, Grenze: Die zweite Aufklärung am Tag der Errichtung (1. 2. 2027) genügt im Modell, am Tag danach nicht; ebenso eine
+    Aufklärung über die Behandlungsalternativen nach der Errichtung. -/
+theorem reihenfolge_grenze :
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with zweiteAufklaerung := ⟨2027, 2, 1⟩ } = .zulaessigImModell ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with zweiteAufklaerung := ⟨2027, 2, 2⟩ } =
+      .aufklaerungNichtVorangegangen ∧
+    pruefe .tagGleicherBenennung { beispiel ⟨2027, 2, 1⟩ with behandlungsaufklaerung := ⟨2027, 2, 2⟩ } =
+      .aufklaerungNichtVorangegangen := by
   decide +kernel
 
 /-- Jeder Ausgang der Prüfung wird erreicht (Nicht-Leerheit). -/

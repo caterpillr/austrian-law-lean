@@ -18,7 +18,8 @@ open StVfG.Errichtung in
     terminale Phase hat niemand bestätigt. Kann ich die Sterbeverfügung am 24. Jänner 2027 errichten? **Antwort:** Nein, die
     Wartefrist von zwölf Wochen (§ 8 Abs 1 StVfG) läuft noch. Frühestens am 25. Jänner 2027, dem Tag gleicher Benennung zwölf
     Wochen nach der ersten Aufklärung; liest man „nach“ als „nach Ablauf dieses Tages“, erst am 26. Jänner. Hat eine ärztliche Person
-    die terminale Phase bestätigt, genügen zwei Wochen (ab 16. November 2026). Angenommen ist, dass alle übrigen Voraussetzungen
+    die terminale Phase bestätigt, genügen zwei Wochen, im Modell ebenfalls ab der ersten Aufklärung gezählt (ab 16. November
+    2026). Angenommen ist, dass alle übrigen Voraussetzungen
     vorliegen. -/
 theorem frage_wartefrist :
     pruefe .tagGleicherBenennung (beispiel ⟨2027, 1, 24⟩) = .wartefristLaeuft ∧
