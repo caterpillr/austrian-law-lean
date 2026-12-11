@@ -68,13 +68,13 @@ Entschädigungen oder Zinsen.“
   TNG kein Wortlaut. Ein Satz dazu fehlt (Issue-Kandidat im Review zu PR 739).
 * **Ende an einem freien Tag (offen):** Fällt das Ende auf einen Sonntag oder anerkannten Feiertag, tritt nach § 903
   Satz 3 ABGB der nächstfolgende Werktag an seine Stelle (Wortlaut in `ABGB/VerjaehrungHemmung.lean`). Art 5 des
-  Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983, Wortlaut mit Art 1 Abs 1 und der
-  Erklärung Österreichs in `PStG/Anzeige.lean`) verlängert eine Frist, deren letzter Tag auf einen Samstag, Sonntag,
-  gesetzlichen Feiertag oder einen Tag fällt, „der wie ein gesetzlicher Feiertag behandelt wird“; als Feiertag hat
-  Österreich bei der Ratifikation auch den Karfreitag notifiziert. Samstag und Karfreitag nannte früher auch § 1 Abs 1 des
+  Europäischen Übereinkommens über die Berechnung von Fristen (BGBl. Nr. 254/1983, Art 5: `NOR12010626`; Wortlaut mit
+  Art 1 Abs 1 und der Erklärung Österreichs in `PStG/Anzeige.lean`) verlängert eine Frist, deren letzter Tag auf einen
+  Samstag, Sonntag, gesetzlichen Feiertag oder einen Tag fällt, „der wie ein gesetzlicher Feiertag behandelt wird“; als
+  Feiertag hat Österreich bei der Ratifikation auch den Karfreitag notifiziert. Samstag und Karfreitag nannte früher auch § 1 Abs 1 des
   Bundesgesetzes über die Hemmung des Fristenablaufes durch Samstage und den Karfreitag (BGBl. Nr. 37/1961, Wortlaut in
   `GlBG/Fristen.lean`); dieses ist nach BGBl. I Nr. 100/2011 Art 8 Abs 1 Z 2 und Abs 2 Z 2 mit Ablauf des 31. Dezember
-  2011 aufgehoben. Ob und wie eine Verlängerung für die Rücktrittsfrist und die Höchstgrenzen des § 9 gilt (und ob der
+  2011 aufgehoben (so auch `ABGB/VerjaehrungHemmung.lean`; `GlBG/Fristen.lean` stellt es noch als geltend dar). Ob und wie eine Verlängerung für die Rücktrittsfrist und die Höchstgrenzen des § 9 gilt (und ob der
   Karfreitag noch zählt, der seit BGBl. I Nr. 22/2019 kein Feiertag nach dem ARG ist,
   `ARG.Feiertage.karfreitag_kein_feiertag`), entscheidet das Modell nicht. Es gibt deshalb für ein Absenden nach dem
   Ende, aber spätestens am ersten Tag danach, der weder Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG noch Karfreitag ist
@@ -108,6 +108,13 @@ Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben kein
 (alle Paragraphen, auch §§ 13 und 14) nur zwei Rechtssätze zum TNG 1997, keinen zu diesen Bestimmungen (Abfragen am
 11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
 
+Zum Fristende an einem freien Tag (Punkt oben) gibt es keine Entscheidung zum TNG. Allgemein zu Art 5 des Fristenübereinkommens:
+OGH 6 Ob 138/18i (31. 8. 2018, Rekursfrist nach dem AußStrG, im Volltext gelesen am 11. 12. 2026) berechnet die Frist
+auch nach Art 5, den er als unmittelbar anwendbar und auch für zivilverfahrensrechtliche Fristen geltend bezeichnet (mit
+Verweis auf Literatur); ob das Übereinkommen regelungsgleiche nationale Vorschriften verdrängt, lässt er offen (mit
+Verweis auf 3 Ob 40/99z). Das stützt, dass Art 5 für Fristen des Zivilrechts in Betracht kommt, entscheidet aber weder
+die Rücktrittsfrist des TNG noch den Karfreitag (`ARG.Feiertage.karfreitag_kein_feiertag`).
+
 ## Befunde
 
 * **Vierzehn Tage, wenn alles da ist (`ohne_maengel_14_tage`):** Hat der Verbraucher Informationen und Formblatt
@@ -132,7 +139,7 @@ Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben kein
   `getrennt` nie früher (für alle Tage). Nach der Lesart `kumulativ` kann ein zusätzlicher Informationsmangel die Frist
   verkürzen: mit rechtzeitigen Informationen und spätem Formblatt bis 15. März 2028, ohne Informationen nur bis
   24. Oktober 2027. Das spricht gegen diese Lesart, entscheidet die Frage aber nicht (keine Quelle).
-* **Ende an einem freien Tag (`sofort_grenze`, `werktag_grenze`):** Endet die Frist an einem Samstag, Sonntag,
+* **Ende an einem freien Tag (`sofort_grenze`, `werktag_grenze`, `freitag_grenze`):** Endet die Frist an einem Samstag, Sonntag,
   Feiertag oder Karfreitag, gibt das Modell für die Tage bis zum nächsten Werktag kein Ergebnis aus, weil es die
   Verschiebung nach § 903 Satz 3 ABGB nicht entscheidet; an einem gewöhnlichen Werktag ist der Tag danach verspätet.
 * **Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ändert nichts (`nachholen_am_grenztag_gleich`):**
@@ -524,6 +531,20 @@ theorem werktag_grenze :
     rechtzeitig { sofort with dokument := ⟨2027, 7, 20⟩ }.lage (tag 2027 8 3) true = some true ∧
     rechtzeitig { sofort with dokument := ⟨2027, 7, 20⟩ }.lage (tag 2027 8 4) true = some false := by decide
 
+/-- Beispiel: Vertrag am Freitag, 9. Juli 2027, Dokument, Informationen und Rücktrittsformular sofort. -/
+def freitagVertrag : Fristlage :=
+  { abschluss := ⟨2027, 7, 9⟩, dokument := ⟨2027, 7, 9⟩, informationen := some ⟨2027, 7, 9⟩,
+    ruecktrittsformular := some ⟨2027, 7, 9⟩ }
+
+/-- **Grenze an einem Freitag (§ 8 Abs 1, § 10 Abs 1):** Abschluss am Freitag, 9. Juli 2027 mit allen Unterlagen: Die Frist
+    endet am Freitag, 23. Juli, der kein freier Tag ist (`moeglichFrei`): Absenden am 23. Juli ist rechtzeitig, am
+    Samstag, 24. Juli zu spät (anders als bei einem Ende an einem Samstag, `sofort_grenze`). -/
+theorem freitag_grenze :
+    fristende freitagVertrag.lage = .am (tag 2027 7 23) ∧ AVG.Fristen.wtNr (tag 2027 7 23) = 4 ∧
+    moeglichFrei (tag 2027 7 23) = false ∧
+    rechtzeitig freitagVertrag.lage (tag 2027 7 23) true = some true ∧
+    rechtzeitig freitagVertrag.lage (tag 2027 7 24) true = some false := by decide
+
 /-- Karfreitag bis Ostermontag (2027: 26. bis 29. März): Ein Ende am Karfreitag kann sich bis Dienstag, 30. März
     verschieben. -/
 theorem spaetestesEnde_ostern : spaetestesEnde (tag 2027 3 26) = tag 2027 3 30 := by decide
@@ -737,6 +758,17 @@ theorem frist_grenzen_erreicht :
     endeGetrennt { sofort with ruecktrittsformular := none }.lage =
       ({ sofort with ruecktrittsformular := none } : Fristlage).lage.beginn + 380 ∧
     endeGetrennt { sofort with ruecktrittsformular := none }.lage = tag 2028 7 24 := by decide
+
+/-- Die Zahlen aus `Fristlage.lage_abstaende` und `Fristlage.frist_grenzen` einzeln, so wie Prosa und Frage sie nennen
+    (89 und 92 Tage für die drei Monate, 365 und 366 für das Jahr, 14 bis 380 Tage für das Ende): Der Beweis dieser
+    Sätze trägt auch eine gelockerte Schranke (etwa 88 statt 89), die Prosa und `lage_abstaende_erreicht` nicht mehr
+    träfe; dieses Beispiel bricht dann. Die scharfe Seite (eine Schranke enger als nötig) bricht schon der Beweis. -/
+example (f : Fristlage) (hd : f.beginnDatum.gueltig = true) (h2000 : 2000 ≤ f.beginnDatum.jahr) :
+    (f.lage.beginn + 89 ≤ f.lage.grenzeInfo ∧ f.lage.grenzeInfo ≤ f.lage.beginn + 92 ∧
+      f.lage.beginn + 365 ≤ f.lage.grenzeFormblatt ∧ f.lage.grenzeFormblatt ≤ f.lage.beginn + 366) ∧
+    (f.lage.beginn + 14 ≤ endeKumulativ f.lage ∧ endeKumulativ f.lage ≤ endeGetrennt f.lage ∧
+      endeGetrennt f.lage ≤ f.lage.beginn + 380) :=
+  ⟨Fristlage.lage_abstaende f hd h2000, Fristlage.frist_grenzen f hd h2000⟩
 
 /-- **Satz (ein Mangel verlängert, Kalenderdaten):** Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges
     Datum ab 2000 ist: Fehlten bei Fristbeginn die Informationen oder das Rücktrittsformular, endet die Frist in beiden
