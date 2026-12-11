@@ -4,7 +4,7 @@ Reviewer: zweiter Reviewer, anderes Modell. Geprüft nach `.agents/skills/semant
 
 Gegenstand: der Beitrag nach dem ersten Review und der Neuaufsetzung auf den aktuellen `main` (10 Dateien, +1488/−2): `AustrianLawLean/BPraesWG/Wahlvorschlag.lean`, `BPraesWG/Ergebnis.lean`, `Fragen/Bundespraesidentenwahl.lean`, `Faelle/Bundespraesidentenwahl.lean`, die Integration (`stand.json`, `AustrianLawLean.lean`, `site/befunde.md`, `site/module.md`, `site/build.py`) und `reviews/2026-12-11-bpraeswg-wahlgang.md`.
 
-Quellen: nur offline. Statuten aus `audit/gesetz/` (p<N>.txt, bvg60.txt, nrwo41/42/123.txt, vfgg35.txt) und `.ris-cache/`; VfGH-Rechtssätze aus `audit/j7b.txt`, `js.txt`, `j21b.txt`; `audit/vfgh-volltexte.md`. RIS, `ris.py` und `zitate.py` wurden nicht aufgerufen, kein Web-Zugriff. Lean wurde nicht neu gebaut; die Beweise wurden nicht neu geprüft. Geprüft wurden Theorem-Aussagen gegen Docstrings und Befunde, Zahlen, Wochentage und Grenzen von Hand bzw. mit dem Python-Kalender. Geändert wurde nur diese Datei.
+Quellen: nur offline. Gesetzestexte aus dem RIS-Abruf vom 11. 12. 2026 und aus `.ris-cache/`; VfGH-Rechtssätze aus den RIS-Abfragen zu §§ 7 und 21 und der Volltextsuche „Bundespräsidentenwahl“; Volltexte von vfgh.gv.at. RIS, `ris.py` und `zitate.py` wurden nicht aufgerufen, kein Web-Zugriff. Lean wurde nicht neu gebaut; die Beweise wurden nicht neu geprüft. Geprüft wurden Theorem-Aussagen gegen Docstrings und Befunde, Zahlen, Wochentage und Grenzen von Hand bzw. mit dem Python-Kalender. Geändert wurde nur diese Datei.
 
 ## Gesamturteil: übernehmen mit Korrekturen
 
@@ -25,8 +25,8 @@ Ort: `Wahlvorschlag.lean` Z. 95–97 (Befund), Z. 346–354 (Docstring und Theor
 Behauptung: „Die drei Tage der Verbesserungsfrist … enden auch an einem Sonntag; nach § 33 Abs 2 AVG würde sich das Ende auf den Montag verschieben (`verbesserungsfrist_sonntag` …).“ Der Docstring sagt zusätzlich: „Die Frist endet am Sonntag, 6. Dezember 2026, und bleibt dort.“
 
 Beleg:
-* § 24 Abs 1 BPräsWG (`p24.txt`): „Die Bestimmungen der §§ 122, 123, 125 und 126 NRWO sind auf die Wahl des Bundespräsidenten anzuwenden.“
-* § 123 Abs 1 Satz 3 NRWO (`nrwo123.txt`): „Fällt das Ende einer Frist auf einen Samstag, auf einen Sonntag oder einen gesetzlichen Feiertag, so haben die mit dem Wahlverfahren befaßten Behörden entsprechend vorzusorgen, daß ihnen die befristeten Handlungen auch an diesen Tagen zur Kenntnis gelangen könnten.“ Die Regel setzt ein Fristende am Sonntag voraus. Sie ordnet keine Verschiebung an.
+* § 24 Abs 1 BPräsWG (RIS): „Die Bestimmungen der §§ 122, 123, 125 und 126 NRWO sind auf die Wahl des Bundespräsidenten anzuwenden.“
+* § 123 Abs 1 Satz 3 NRWO (RIS): „Fällt das Ende einer Frist auf einen Samstag, auf einen Sonntag oder einen gesetzlichen Feiertag, so haben die mit dem Wahlverfahren befaßten Behörden entsprechend vorzusorgen, daß ihnen die befristeten Handlungen auch an diesen Tagen zur Kenntnis gelangen könnten.“ Die Regel setzt ein Fristende am Sonntag voraus. Sie ordnet keine Verschiebung an.
 * Der Befund nennt keine Norm, die den AVG auf die Bundeswahlbehörde anwendbar macht. Der AVG-Text im Repo (`AVG/Fristen.lean`) zählt in § 33 Abs 3 Z 1 AVG den Postlauf nicht ein, also das Gegenteil von § 123 Abs 2 NRWO. Das zeigt, dass der AVG hier nicht die maßgebliche Regel ist.
 * Das Modell selbst rechnet das Ende als Sonntag (`verbesserungsfristEnde`, Z. 344), und der Fall sagt: die Nachreichung am Montag ist „nicht mehr“ rechtzeitig (`Faelle/` Z. 28–30). Befund und Fall widersprechen sich.
 
@@ -39,8 +39,8 @@ Vorschlag: Den AVG-Satz aus Befund (Z. 95–97) und Docstring (Z. 346–348) str
 Ort: `Ergebnis.lean` Z. 155 (Titel „… Der VfGH rechnet ihn ein, § 35 Abs 2 VfGG nicht“), Z. 162–165 (Rechtsprechung), Z. 167–171 (Modell); Z. 117–119 (WI6/2016 nur mit der Aufhebung zitiert). Dazu `site/befunde.md` Z. 238 („… zählt das Einlangen beim VfGH, nicht die Postaufgabe“) ohne Hinweis auf die Spannung.
 
 Beleg:
-* WI11/2022 (`j21b.txt`, Volltext `vfgh-volltexte.md` Rz 4 und 6): § 35 VfGG kommt nicht vor. Das belegt „nicht erwähnt“, nicht „nicht eingerechnet“.
-* WI6/2016 vom 1. 7. 2016 (VfSlg 20071; `j21b.txt`, Rechtssatz): „Daraus, dass es sich bei den in §21 Abs2 letzter Satz BPräsWG ausdrücklich für sinngemäß anwendbar erklärten §§68 Abs2, 69, 70 Abs1 und 4 VfGG um spezifische, die Anfechtung von Wahlen betreffende Verfahrensbestimmungen handelt, kann nicht geschlossen werden, dass die allgemeinen Bestimmungen betreffend das Verfahren vor dem VfGH nicht anwendbar wären. §21 Abs2 BPräsWG ist somit hinsichtlich des Zeitpunktes, in dem die einwöchige Anfechtungsfrist endet, hinreichend determiniert.“ Das ist die einzige Aussage des Höchstgerichts zum Verhältnis von § 21 Abs 2 zu den allgemeinen VfGG-Regeln für die Frist. Sie fehlt im Eintrag.
+* WI11/2022 (Rechtssatz im RIS, Volltext auf vfgh.gv.at, Rz 4 und 6): § 35 VfGG kommt nicht vor. Das belegt „nicht erwähnt“, nicht „nicht eingerechnet“.
+* WI6/2016 vom 1. 7. 2016 (VfSlg 20071; Rechtssatz im RIS): „Daraus, dass es sich bei den in §21 Abs2 letzter Satz BPräsWG ausdrücklich für sinngemäß anwendbar erklärten §§68 Abs2, 69, 70 Abs1 und 4 VfGG um spezifische, die Anfechtung von Wahlen betreffende Verfahrensbestimmungen handelt, kann nicht geschlossen werden, dass die allgemeinen Bestimmungen betreffend das Verfahren vor dem VfGH nicht anwendbar wären. §21 Abs2 BPräsWG ist somit hinsichtlich des Zeitpunktes, in dem die einwöchige Anfechtungsfrist endet, hinreichend determiniert.“ Das ist die einzige Aussage des Höchstgerichts zum Verhältnis von § 21 Abs 2 zu den allgemeinen VfGG-Regeln für die Frist. Sie fehlt im Eintrag.
 
 Vorschlag: Titel etwa „Postlauf bei der Anfechtung der Bundespräsidentenwahl: WI11/2022 rechnet ihn nach § 123 Abs 2 NRWO ein, § 35 Abs 2 VfGG wird nicht genannt“. WI6/2016 mit Zitat und Fundstelle in die Rechtsprechung aufnehmen, und im Modell: „WI6/2016 hält die allgemeinen VfGH-Regeln für nicht ausgeschlossen und die Frist des § 21 Abs 2 für bestimmt. Ob § 24 Abs 1 BPräsWG als besondere Regel vorgeht, ist Lesart des Modells.“ `site/befunde.md` Z. 238 um „nach WI11/2022“ ergänzen. Ein Code-Fix ist nicht nötig, die Lesart ist bereits als solche markiert.
 
@@ -48,7 +48,7 @@ Vorschlag: Titel etwa „Postlauf bei der Anfechtung der Bundespräsidentenwahl:
 
 Ort: `Ergebnis.lean` Z. 510–515 (Rechtsprechungssatz zu `anfechtung_legitimation`): „… (so entschieden in WI-15/92, WI-9/98 und WI5/2016: zu Recht nicht veröffentlicht, daher keine Legitimation)“.
 
-Beleg: Der Rechtssatz WI-15/92 (`j21b.txt`, Z. 129–136; im Modell Z. 102–104 zitiert) sagt: der Vorschlag gilt kraft Gesetzes als nicht eingebracht, die Nichtveröffentlichung war rechtmäßig. Eine Aussage zur Legitimation des Vertreters enthält er nicht. Leitsatz und Spruch fehlen offline (siehe „Braucht das RIS“, Nr. 3). Für WI5/2016 trägt der Rechtssatz (Zurückweisung der Vertreterin mangels Legitimation, Kostenbeitrag nicht verbesserungsfähig) die Zuordnung. WI-9/98 ist offline nicht prüfbar (Nr. 1).
+Beleg: Der Rechtssatz WI-15/92 (RIS-Abfrage zu § 21; im Kopf von `Ergebnis.lean` zitiert) sagt: der Vorschlag gilt kraft Gesetzes als nicht eingebracht, die Nichtveröffentlichung war rechtmäßig. Eine Aussage zur Legitimation des Vertreters enthält er nicht. Leitsatz und Spruch fehlen offline (siehe „Braucht das RIS“, Nr. 3). Für WI5/2016 trägt der Rechtssatz (Zurückweisung der Vertreterin mangels Legitimation, Kostenbeitrag nicht verbesserungsfähig) die Zuordnung. WI-9/98 ist offline nicht prüfbar (Nr. 1).
 
 Vorschlag: WI-15/92 und WI-9/98 aus dem Klammersatz streichen, bis Leitsatz und Text geprüft sind. Etwa: „(so entschieden in WI5/2016; WI-15/92 hält die Nichtveröffentlichung für rechtmäßig)“.
 
@@ -66,7 +66,7 @@ Vorschlag: Docstring `vfgh_wi11_2022` in zwei Teile trennen: „Rechtsprechungss
 
 Ort: `Ergebnis.lean` Z. 123–124 (Befund: „bei jeder Zahl von Wahlwerbern und jeder Stimmenverteilung“), Z. 226–227 (Docstring: „die gültigen Stimmen sind ihre Summe, § 14 Abs 1 lit c und d“). Ebenso Z. 357–362 (`abstimmung_wie_mehrheit`: „wenn die gültigen Stimmen die Ja- und Nein-Stimmen sind“, das ist dort gekennzeichnet).
 
-Beleg: § 14 Abs 1 BPräsWG (`p14.txt`) führt „c) die Summe der abgegebenen gültigen Stimmen“ und „d) die Summe der … Wahlwerbersummen“ als zwei getrennte Feststellungen. Eine Gleichsetzung steht dort nicht; sie folgt daraus, dass jede gültige Stimme einem Wahlwerber gilt. Der Satz nimmt `l.sum` als gültige Stimmen, also diese Annahme. Gleiches gilt für `zwei_wahlwerber_mehrheit` und die Befunde zum zweiten Wahlgang.
+Beleg: § 14 Abs 1 BPräsWG (RIS) führt „c) die Summe der abgegebenen gültigen Stimmen“ und „d) die Summe der … Wahlwerbersummen“ als zwei getrennte Feststellungen. Eine Gleichsetzung steht dort nicht; sie folgt daraus, dass jede gültige Stimme einem Wahlwerber gilt. Der Satz nimmt `l.sum` als gültige Stimmen, also diese Annahme. Gleiches gilt für `zwei_wahlwerber_mehrheit` und die Befunde zum zweiten Wahlgang.
 
 Vorschlag: Befund: „… bei jeder Zahl von Wahlwerbern und jeder Stimmenverteilung, wenn jede gültige Stimme einem Wahlwerber gilt (Annahme; § 14 Abs 1 lit c und d)“. Docstring Z. 226–227 entsprechend: „Annahme: jede gültige Stimme gilt einem Wahlwerber“.
 
@@ -74,7 +74,7 @@ Vorschlag: Befund: „… bei jeder Zahl von Wahlwerbern und jeder Stimmenvertei
 
 Ort: `Ergebnis.lean` Z. 56–62 (Zitat § 21 Abs 2), Z. 155–171 (Spannung).
 
-Beleg: § 21 Abs 2 letzter Satz (`p21.txt`): „Auf das Verfahren über solche Anfechtungen sind die Bestimmungen der §§ 68 Abs. 2, 69, 70 Abs. 1 und 4 des Verfassungsgerichtshofgesetzes 1953 sinngemäß anzuwenden.“ Das ist die Fundstelle für das Lesart-Argument aus Fund 2. Das Zitat endet vor diesem Satz, ohne Auslassungszeichen.
+Beleg: § 21 Abs 2 letzter Satz (RIS): „Auf das Verfahren über solche Anfechtungen sind die Bestimmungen der §§ 68 Abs. 2, 69, 70 Abs. 1 und 4 des Verfassungsgerichtshofgesetzes 1953 sinngemäß anzuwenden.“ Das ist die Fundstelle für das Lesart-Argument aus Fund 2. Das Zitat endet vor diesem Satz, ohne Auslassungszeichen.
 
 Vorschlag: Den Satz in das Zitat aufnehmen (oder mit „[…]“ kennzeichnen) und in der Spannung als Wortlaut-Argument nennen.
 
@@ -90,7 +90,7 @@ Vorschlag: Im Docstring nach dem Zitat „Schluss aus dem Rechtssatz: gleich wie
 
 Ort: `Wahlvorschlag.lean` Z. 103–118 (Nicht modelliert), Z. 101 (Befund), Z. 369–379 (`neuerTerminZulaessig`, `verschiebung_grenzen`).
 
-Beleg: § 8 Abs 4 (`p8.txt`): „Wenn ein Wahlwerber nach dem im § 7 Abs. 1 erster Satz genannten Zeitpunkt stirbt, ist die Wahl zu verschieben.“ Weiter: „Ein neuer Wahlvorschlag kann nur vom zustellungsbevollmächtigten Vertreter … vorgelegt werden … Auch der neue Wahlvorschlag muß von mindestens 6 000 Wahlberechtigten unterstützt sein.“ Die Liste nennt nur „§ 8 Abs 4 und 5“ bei der Wiederverwendung von Erklärungen. Das Modell prüft allein die Terminlage. Außerdem liest es „nach dem verschobenen Termin“ als „nach dem alten Termin“ (`alt`); das Gesetz lässt das offen.
+Beleg: § 8 Abs 4 (RIS): „Wenn ein Wahlwerber nach dem im § 7 Abs. 1 erster Satz genannten Zeitpunkt stirbt, ist die Wahl zu verschieben.“ Weiter: „Ein neuer Wahlvorschlag kann nur vom zustellungsbevollmächtigten Vertreter … vorgelegt werden … Auch der neue Wahlvorschlag muß von mindestens 6 000 Wahlberechtigten unterstützt sein.“ Die Liste nennt nur „§ 8 Abs 4 und 5“ bei der Wiederverwendung von Erklärungen. Das Modell prüft allein die Terminlage. Außerdem liest es „nach dem verschobenen Termin“ als „nach dem alten Termin“ (`alt`); das Gesetz lässt das offen.
 
 Vorschlag: In „Nicht modelliert“ ergänzen: Auslöser (Tod nach dem Zeitpunkt des § 7 Abs 1), neue Vorlage und 6 000-Erfordernis (§ 8 Abs 4 Satz 3 bis 5), Ergänzung nach § 8 Abs 5 Satz 2. Im Docstring von `verschiebung_grenzen`: „Lesart: der verschobene Termin ist der ursprüngliche Wahltag.“
 
@@ -119,8 +119,8 @@ Ort: `site/module.md`, Zeile für `BPraesWG/Wahlvorschlag.lean` (Normenspalte). 
 
 ## Braucht das RIS
 
-1. **VfGH WI-9/98** (9. 6. 1998, `ECLI:AT:VFGH:1998:WI9.1998`, VfSlg 15168): der Wortlaut der Zitate in `Wahlvorschlag.lean` Z. 65–68 („Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte daher …“), die Angabe „§ 7 Abs 4, Kostenbeitrag 50 000 Schilling“, und der Rechtssatz, der `kostenbeitrag_nicht_verbesserungsfaehig` und die Zuschreibung in Fund 3 trägt. Offline sind nur die Metadaten vorhanden (`j7b.txt`, `js.txt`).
-2. **VfGH WI-11/98** (9. 6. 1998, `ECLI:AT:VFGH:1998:WI11.1998`, VfSlg 15169): der Sachverhalt „einzige Unterstützung“ und das Zitat „oder von wenigstens fünf Mitgliedern des Nationalrates unterschrieben“ (`Wahlvorschlag.lean` Z. 82–86). Offline nur Metadaten (`j7b.txt`).
+1. **VfGH WI-9/98** (9. 6. 1998, `ECLI:AT:VFGH:1998:WI9.1998`, VfSlg 15168): der Wortlaut der Zitate in `Wahlvorschlag.lean` Z. 65–68 („Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte daher …“), die Angabe „§ 7 Abs 4, Kostenbeitrag 50 000 Schilling“, und der Rechtssatz, der `kostenbeitrag_nicht_verbesserungsfaehig` und die Zuschreibung in Fund 3 trägt. Offline waren nur die Metadaten der RIS-Abfragen vorhanden.
+2. **VfGH WI-11/98** (9. 6. 1998, `ECLI:AT:VFGH:1998:WI11.1998`, VfSlg 15169): der Sachverhalt „einzige Unterstützung“ und das Zitat „oder von wenigstens fünf Mitgliedern des Nationalrates unterschrieben“ (`Wahlvorschlag.lean` Z. 82–86). Offline nur Metadaten der RIS-Abfrage zu § 7.
 3. **VfGH WI-15/92** (10. 6. 1992, `ECLI:AT:VFGH:1992:WI15.1992`): Leitsatz und Spruch, ob die Anfechtung „mangels Legitimation“ zurückgewiesen wurde (für Fund 3).
 4. **VfGH WI6/2016** vom 1. 7. 2016 (VfSlg 20071, `JFR_20160701_16W_I00006_01`): die Begründung zu § 21 Abs 2 letzter Satz und zur Frist, über den offline vorhandenen Rechtssatz hinaus (für Fund 2; der frühere Review nennt dafür Rz 128).
 5. Optional für Fund 1: Judikatur, ob § 33 AVG in Wahlverfahren nach dem BPräsWG gilt (Suche „Bundespräsidentenwahl“ mit „AVG“ oder „§ 123 NRWO Sonntag“). Fund 1 ist auch ohne diese Entscheidung ein Textbefund.
@@ -132,7 +132,7 @@ Die Funde 1 bis 4 aus `reviews/2026-12-11-bpraeswg-wahlgang.md` sind im Stand di
 ## Geprüft ohne Befund
 
 * **Zitate Gesetz** (Wortlaut gegen die offline RIS-Texte): Art 60 Abs 2, 3, 5 und der letzte Satz des Abs 6 B-VG; BPräsWG §§ 1, 4, 6, 7 (Abs 1, 2 bis 9 gekürzt mit „[…]“), 8 (Abs 3 bis 5), 9 (Abs 1, 3), 10 Abs 4, 11 Abs 4, 14 Abs 1 und 2, 17, 18, 19 Abs 1, 20 Abs 2 und 3, 24 Abs 1; NRWO §§ 41 Abs 1, 42 Abs 1 (Teilsatz), 123 Abs 1 und 2; VfGG § 35 Abs 1 und 2. Alle stimmen wörtlich, gekürzte Stellen sind mit „[…]“ markiert. Die Gesetzesnummer 10000494 steht in den `.ris-cache`-Dateien.
-* **VfGH-Zitate gegen die Rechtssatztexte**: WI11/2022 (Rechtssatz und Volltext), WI9/2022, WI14/2016, WI6/2016 (Aufhebung „zur Gänze“, „Wahlen zu einem Staatsoberhaupt …“), WI12/2016 (Kundmachung, Frist, Post am 2. 7.), WI5/2016 (beide Zitate), WI-6/04 (Zitat und Klammer zu § 123 NRWO), WI-15/92 (drei Zitate). Die Zitate in diesen Texten stimmen. Die Abfragezahlen (13, 16, 21 Treffer) stimmen mit `j7b.txt`, `js.txt`, `j21b.txt`.
+* **VfGH-Zitate gegen die Rechtssatztexte**: WI11/2022 (Rechtssatz und Volltext), WI9/2022, WI14/2016, WI6/2016 (Aufhebung „zur Gänze“, „Wahlen zu einem Staatsoberhaupt …“), WI12/2016 (Kundmachung, Frist, Post am 2. 7.), WI5/2016 (beide Zitate), WI-6/04 (Zitat und Klammer zu § 123 NRWO), WI-15/92 (drei Zitate). Die Zitate in diesen Texten stimmen. Die Abfragezahlen (13, 16, 21 Treffer) stimmen mit den Ergebnissen der RIS-Abfragen.
 * **Ungleichungen und Grenzen**, je mit beiden Richtungen: `mehrheit` (`gueltige < 2 * stimmen`: 50/100 nein, 51/100 ja, 50/101 nein, 51/101 ja), `rechtzeitig` (17:00 ja, 17:01 nein, 36. Tag nein, 38. Tag 23:59 ja), `neuerTerminZulaessig` (41 nein, 42 und 70 ja, 71 nein), `anordnungRechtzeitig` und Briefwahl (8 und 9), `verbesserungsfristEnde` (+3), `abstimmung` (500/500 nein, 501/500 ja), `engereWahl` (1 000 000 gleich, 1 000 001 vorn), `anfechtungRechtzeitig` (24. und 25. Oktober 2022), `rueckerstattung`, `unterstuetzungen` (5 999 Auftrag, 6 000 ja).
 * **Rundung**: keine Division und keine Prozentsätze in den Definitionen; keine Rundungsfalle.
 * **`platz`** (§ 18): durchgerechnet für [40,30,30], [40,40,20], [40,40,40], [50,30,30], [40,30,25,25], [30,30,30,10], [40,30,20,10], [40,30,30,20]. Ergebnisse (sicher, los, ausgeschieden) stimmen. Die Lesart ist im Docstring markiert.
@@ -151,8 +151,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Erledigung
 
 Jeder Fund wurde zuerst an der Quelle geprüft. Offline lagen dafür vor: die Gesetzestexte der RIS-Abfrage vom
-11. 12. 2026, die vollständigen Rechtssatztexte derselben Abfrage einschließlich `jst.txt` (WI-9/98, WI-11/98 und der
-Leitsatz von WI-15/92 stehen dort im Wortlaut; der Reviewer hatte diese Datei nicht) und die Volltexte von
+11. 12. 2026, die vollständigen Rechtssatztexte derselben Abfrage einschließlich der Volltextsuche „Bundespräsidentenwahl“ (WI-9/98, WI-11/98 und der
+Leitsatz von WI-15/92 stehen dort im Wortlaut; der Reviewer hatte diese Texte nicht) und die Volltexte von
 WI11/2022, WI9/2022, WI10/2022 und WI6/2016 auf vfgh.gv.at. Die Zitate aus den Rechtssätzen stehen alle wörtlich in
 diesen Texten (Skriptvergleich).
 
@@ -173,7 +173,7 @@ diesen Texten (Skriptvergleich).
 | 13 | Übernommen: § 10 unter den Normen. Im Sachverhalt veröffentlicht die Behörde die Vorschläge für A, B und C; die Zeitpunkte für A (45. Tag, 10 Uhr) und D (40. Tag, 9 Uhr) stehen dort. Die Rolle des Vertreters von A wird aus `vorschlagA` berechnet. Die Briefwahl prüft der Fall beidseitig (1. und 2. Mai). |
 | 14 | Übernommen („wurde nicht (vollständig) erfüllt“). |
 | 15 | Übernommen (§ 42 Abs 1 NRWO in der Zeile von `site/module.md`). |
-| „Braucht das RIS“ 1 bis 3 | Erledigt aus `jst.txt` (siehe oben). Punkt 4 (WI6/2016) ist aus dem Volltext auf vfgh.gv.at erledigt. Punkt 5 bleibt offen: Rechtsprechung zu § 33 AVG im Verfahren nach dem BPräsWG wurde nicht gesucht. Das Modell wendet den AVG nicht an. |
+| „Braucht das RIS“ 1 bis 3 | Erledigt aus den Rechtssatztexten der Volltextsuche (siehe oben). Punkt 4 (WI6/2016) ist aus dem Volltext auf vfgh.gv.at erledigt. Punkt 5 bleibt offen: Rechtsprechung zu § 33 AVG im Verfahren nach dem BPräsWG wurde nicht gesucht. Das Modell wendet den AVG nicht an. |
 
 ### Lean-Review (dritter Reviewer, nur die Aussagen der Sätze)
 
@@ -196,3 +196,32 @@ Definitionsfolgen, Prosa über dem Satz). Er fand 0/9/12/6 Funde (Schwere 1 bis 
 | 3.3 | Übernommen: `.sonstige` und der veröffentlichte Vorschlag (für jeden Vorschlag) in `anfechtung_legitimation`. |
 | 3.4 bis 3.12 | Übernommen wie Funde 12, 13, 5, 8, 11 des zweiten Reviewers, dazu die Vorbedingungen im Befund zu 5 999 Erklärungen und der AVG als „zum Vergleich“. 3.6: Der Vorlagezeitpunkt von D steht im Sachverhalt. |
 | 4.1 bis 4.6 | Übernommen: `rueckerstattung_faelle` vollständig, Docstring `pruefung_ausgaenge`. `vfgh_wi12_2016` gilt jetzt für jedes Einlangen ab dem 2. Juli. Art 60 Abs 6 letzter Satz B-VG steht jetzt wörtlich im Kopf von `Wahlvorschlag.lean`. Mehrere Mängel: Der Docstring von `pruefen` nennt die Reihenfolge. Im Docstring von `waehlbar` steht der Hinweis zu § 41 NRWO. |
+
+## Nachtrag: Entscheidungstexte und Paragraphenliste aus dem RIS (11. 12. 2026)
+
+Offen waren noch (Abschnitt „Braucht das RIS“ und die Prüfung vor dem PR): die Liste aller Paragraphen des
+BPräsWG, die übrigen nach § 24 BPräsWG anzuwendenden Bestimmungen der NRWO, angekündigte künftige Fassungen und
+die Entscheidungstexte WI5/2016, WI12/2016, WI6/2022, WI14/2016 und WI-6/04. Gelesen auf der Webseite des RIS:
+das ganze BPräsWG und die ganze NRWO in der Fassung vom 11. 12. 2026 und zum 1. 1. 2029 (BPräsWG, Art 60 B-VG,
+§ 35 VfGG ohne Unterschied; in der NRWO nur § 52 Abs 6, nicht modelliert), die fünf Entscheidungstexte und die
+Normsuche der VfGH-Judikatur zu §§ 17, 18, 20 und 21 BPräsWG.
+
+Ergebnis: Ein Zitat war falsch zugeordnet. „Ausdrückliche und abschließende Regelung über die
+Anfechtungslegitimation in §21 Abs2 BPräsWG“ ist der Rechtssatz zu WI14/2016; im Text von WI6/2022 kommt
+„abschließend“ nicht vor. WI6/2022 steht jetzt mit seinem eigenen Text (Punkt 3.1: „allein auf Grund dieser –
+gegenüber §67 Abs2 VfGG speziellen – Regelung (lex specialis) des §21 Abs2 BPräsWG zu beurteilen“). Das Ergebnis
+des Modells ändert sich nicht. Alle anderen Zitate stehen wörtlich in den Texten. Die Köpfe nennen jetzt auch die
+nicht modellierten §§ 10a, 10b, 25a bis 28 (§ 23 ist mit Ablauf des 30. Juni 2007 außer Kraft getreten) und die
+§§ 12 Abs 6, 122, 125, 126 NRWO.
+
+Diese Ergänzungen hat ein weiteres Modell gegen dieselben RIS-Texte geprüft: 3/0/7/1 Funde (Klasse 1 bis 4).
+
+| Fund | Erledigung |
+|---|---|
+| 1, 2 (Klasse 1) | Übernommen. Der Satz über die NRWO-Bestimmungen ließ § 123 NRWO aus und behauptete, die Fristen „stehen im BPräsWG selbst“; nach WI11/2022 rechnet sie § 123 NRWO. Neu: § 123 NRWO ist die Rechenregel des Modells, §§ 122, 125, 126 NRWO regeln keine Frist. |
+| 3 (Klasse 1) | Übernommen. § 28 Abs 16 setzt die geltende Fassung (BGBl. I Nr. 7/2023) mit 1. 1. 2024 in Kraft; der Kopf sagt das jetzt und nur, dass § 28 keine Übergangsregel für eine künftige Wahl enthält. |
+| 4 | Übernommen: § 12 Abs 6 NRWO mit Liste der Termine, Bedingung und zweitem Satz wiedergegeben. |
+| 5, 6, 7 | Übernommen: § 26b mit Überschrift und Abs 7, 8; § 25a als Ausschluss der Rechte nach Art 18 und 21 DSGVO; § 10a mit Wahlkartenwähler und elektronischem Abstimmungsverzeichnis. |
+| 8, 9 | Übernommen: Die Normsuche der Webseite (Rechtssätze und Entscheidungstexte, 23 Entscheidungen zu § 21) steht getrennt von der Abfrage mit 21 Rechtssätzen; die jüngsten Entscheidungen sind genannt. |
+| 10 | Übernommen: Docstring von `legitimation` ordnet Wahlwerber und Partei WI5/2016 zu, die Anfechtung im eigenen Namen WI6/2022. |
+| 11 | Übernommen: „außer Kraft getreten“ statt „aufgehoben“. |
