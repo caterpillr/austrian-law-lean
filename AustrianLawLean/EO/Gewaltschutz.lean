@@ -167,7 +167,7 @@ Hängt das Ergebnis an einer offenen Wertung, liefern die Funktionen `offen`, ni
 
 * Die Unzumutbarkeit des Zusammenlebens oder Zusammentreffens, die Erheblichkeit der Beeinträchtigung
   der psychischen Gesundheit und die Frage, wann Interessen des Antragsgegners „schwerwiegend“ sind
-  (Parameter); Bescheinigung (§ 389 EO), Gefahrenbescheinigung und Sicherungszweck.
+  (Wertungsfelder, vom Aufrufer zu entscheiden); Bescheinigung (§ 389 EO), Gefahrenbescheinigung und Sicherungszweck.
 * Der Eingriff in die Privatsphäre nach § 382d als Voraussetzung (Anspruch auf Unterlassung): nur die
   Mittel sind aufgezählt.
 * Die zusätzliche Befristung mit dem Abschluss des Hauptverfahrens (§ 382e Abs 3: das Verhältnis zur

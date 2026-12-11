@@ -142,8 +142,9 @@ Wortlaut steht:
 * **RS0079371 (OGH,** `ECLI:AT:OGH0002:1973:RS0079371`**):** „Keine Klagslegitimation eines Verbandes, wenn
   ein Wettbewerbsverstoß außerhalb des satzungsgemäß festgelegten Aufgabenbereiches liegt.“
 * **RS0121487 (OGH,** `ECLI:AT:OGH0002:2006:RS0121487`**, Satz 1, Auszug):** „Die Unterlassungsklagen-Richtlinie
-  (innerstaatlich umgesetzt durch § 14 Abs 2 UWG) […] anerkennt die Klagebefugnis der Verbraucherverbände
-  des Schadensstaats im Handlungsstaat.“
+  (innerstaatlich umgesetzt durch § 14 Abs 2 UWG) erweitert nicht etwa die Klagebefugnis der
+  Verbraucherverbände des Schadenstaats auf Sachverhalte mit Auslandsberührung […], sondern anerkennt die
+  Klagebefugnis der Verbraucherverbände des Schadensstaats im Handlungsstaat.“
 
 ## Spannungen
 
