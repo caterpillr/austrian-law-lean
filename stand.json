@@ -369,6 +369,7 @@
       "dokumentnummer": "NOR12018626",
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
+        "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/EAVG/Rechtsfolge.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EisbBFG/Entschaedigung.lean",
@@ -20326,6 +20327,90 @@
       "dateien": [
         "AustrianLawLean/BStMG/Mautschuldner.lean",
         "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40097176",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12039316",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40097178",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40097180",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40097184",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40119940",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ],
+      "notiz": "nur Abs 4 zitiert"
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40097190",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "kurz": "BTVG",
+      "gesetzesnummer": "10003474",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40097196",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
       ]
     },
     {
@@ -53680,6 +53765,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/BStMG/Vignette.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §14",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ratenplan.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BTVG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
       ]
     },
     {
