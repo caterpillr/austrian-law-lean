@@ -1414,3 +1414,10 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.Faelle.Freiwilligenjahr
+import AustrianLawLean.Fragen.Freiwilligendienst
+import AustrianLawLean.FreiwG.Dienste
+import AustrianLawLean.FreiwG.Sozialjahr
+import AustrianLawLean.FreiwG.Traeger
+import AustrianLawLean.ZDG.Freiwilligendienst
