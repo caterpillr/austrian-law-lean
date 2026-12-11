@@ -49839,6 +49839,236 @@
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
         "AustrianLawLean/FamZeitbG/Hoehe.lean"
       ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "23a",
+      "dokumentnummer": "NOR40188239",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40251010",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40129432",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251011",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWEG",
+      "gesetzesnummer": "10001437",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40152908",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40137011",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40250899",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40245521",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40254293",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40250919",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40250920",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR12015686",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40087990",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40202831",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40129406",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40250921",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40129408",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12015692",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40190983",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12015727",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40161140",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40116112",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40137016",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -61166,6 +61396,22 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuropawahlO §80",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuropawahlO §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Mandatsverteilung.lean"
       ]
     }
   ],
