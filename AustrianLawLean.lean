@@ -99,6 +99,11 @@ import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.Faelle.Schulbeihilfe
+import AustrianLawLean.Fragen.Schuelerbeihilfe
+import AustrianLawLean.SchBG.Anspruch
+import AustrianLawLean.SchBG.Besondere
+import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium

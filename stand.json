@@ -47334,6 +47334,149 @@
         "AustrianLawLean/GRBG/Beschwerde.lean"
       ],
       "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12128485",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40202727",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40153546",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40173383",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "historisch": [
+        "NOR12125568"
+      ],
+      "notiz": "Abs 1 und Abs 6 Satz 1 zitiert; Altfassung NOR12125568 (BGBl. Nr. 640/1994) zum Vergleich mit VwGH 98/10/0380"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40247490",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40247491",
+      "dateien": [
+        "AustrianLawLean/SchBG/Besondere.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40247492",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40247493",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40247497",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "14",
+      "dokumentnummer": "NOR40153551",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "notiz": "nur Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "18",
+      "dokumentnummer": "NOR40136209",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 3 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2026",
+      "gesetzesnummer": "20013316",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281165",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Besondere.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2026 (BGBl. II Nr. 305/2026)"
+    },
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2025",
+      "gesetzesnummer": "20012951",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40271518",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2025 (BGBl. II Nr. 181/2025); im Modul nur § 9 Abs 1a zitiert, die übrigen als „statt“-Beträge der Verordnung 2026"
     }
   ],
   "judikatur": [
@@ -57697,6 +57840,22 @@
         "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
       ],
       "notiz": "RS0110492: Frist beginnt bei Vertretung erst mit Zustellung an den Verteidiger"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
     }
   ],
   "abdeckung": [
