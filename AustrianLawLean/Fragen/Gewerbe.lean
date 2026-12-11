@@ -83,10 +83,12 @@ open UGB.Maengelruege in
     nicht mehr geltend machen (Abs 2). Es genügt die rechtzeitige Absendung (Abs 4). Als Verbraucher
     müssen Sie nicht rügen, ebenso wenig, wenn der Verkäufer den Mangel vorsätzlich oder grob
     fahrlässig verursacht oder verschwiegen hat (Abs 5). Das Modell verwendet 14 Tage als angemessene
-    Frist; das ist im Zweifel nach dem OGH (RS0122080, zu Abs 3) eine angemessene Frist. -/
+    Frist; das ist im Zweifel nach dem OGH (RS0122080, zu Abs 3) eine angemessene Frist. Angenommen: Der Verkäufer hat den
+    Mangel weder vorsätzlich noch grob fahrlässig verursacht oder verschwiegen (Abs 5); das ist eine Wertung der Umstände.
+    Bleibt sie offen, ist auch die Antwort offen (`ruegeOffen`), nur beim Verbraucherkauf nicht. -/
 theorem frage_maengelruege :
-    folge { beideUnternehmer := true } 10 14 = .ansprueche_erhalten ∧
-    folge { beideUnternehmer := true } 20 14 = .ansprueche_verloren ∧
+    folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 10 14 = .ansprueche_erhalten ∧
+    folge { beideUnternehmer := true, verkaeuferVorsatzOderGrobFahrlaessig := .nein } 20 14 = .ansprueche_verloren ∧
     folge { beideUnternehmer := false } 20 14 = .keineRuegeobliegenheit := by
   decide
 

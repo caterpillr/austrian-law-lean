@@ -1,4 +1,5 @@
 import AustrianLawLean.StudFG.Beihilfe
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Studienwechsel und Rückzahlung der Studienbeihilfe (§§ 17, 48, 50, 51 StudFG)
@@ -94,6 +95,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Ausnahmen:** Wechsel in ein Master- oder Doktoratsstudium, unabwendbare Ereignisse, ein Wechsel
   mit voller Anerkennung der bisherigen Studienzeit und ein Wechsel unmittelbar nach der Matura sind
   nach Abs 2 keine Studienwechsel (`ausnahme_macht_unschaedlich`).
+* **Das unabwendbare Ereignis ist eine Wertung (`gruende_wie_bisher`, `gruende_monoton`, `gruende_exakt`,
+  `gruende_offen_beispiele`):** Ob ein Ereignis unabwendbar war und den Wechsel zwingend herbeigeführt hat,
+  beurteilt die Behörde aus den Umständen (VwGH Ra 2024/16/0076: Ereignis, das die erfolgreiche Fortsetzung des
+  Studiums unmöglich macht). Im Modell steht es auf `offen`, bis es jemand entscheidet. Liegen Gründe nach
+  Abs 1 vor und ist keine andere Ausnahme erfüllt, sind die Gründe dann offen (`gruende` ist `none`).
+  Gibt es keinen Grund oder greift eine feststehende Ausnahme, bleibt der Wechsel unschädlich, auch wenn das
+  Ereignis offen ist (`gruende_feststehend_schlaegt_offen`).
 
 **Annahmen:** (1) Die Semester des Vorstudiums sind die inskribierten Semester. (2) Die Umrechnung
 anerkannter Prüfungen in Semester nimmt 30 ECTS je Semester (§ 18 Abs 5, eigene Anwendung) und rundet
@@ -101,7 +109,8 @@ auf (die Summe, nicht jede Prüfung einzeln: eigene Lesart, vom VwGH nicht ausdr
 der VwGH hat bestätigt, dass auch eine einzige anerkannte Prüfung auf ein ganzes Semester aufgerundet
 wird. (3) Die „Hälfte“ des Nachweises nach § 48 Abs 2 wird in ECTS gerechnet (das Gesetz
 spricht vom „Stundenausmaß“; Anwendung). (4) Ob ein Ausnahmegrund nach Abs 2 vorliegt, entscheidet
-der Aufrufer; das Modell wertet nur die Folge.
+der Aufrufer; das Modell wertet nur die Folge. Ob ein Ereignis „unabwendbar“ ist und den Wechsel „zwingend“
+herbeigeführt hat (Z 2), ist eine Wertung der Umstände und im Modell offen, bis jemand entscheidet.
 
 ## Nicht modelliert
 
@@ -118,6 +127,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StudFG.Studienwechsel
 
 open Beihilfe
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Schädlicher Studienwechsel (§ 17) -/
 
@@ -126,8 +136,9 @@ structure Ausnahmen where
   /-- Z 1: gesamte Studienzeit des Vorstudiums wird für die Anspruchsdauer berücksichtigt
       (Gleichwertigkeit). -/
   gleichwertig : Bool := false
-  /-- Z 2: unabwendbares Ereignis ohne Verschulden, das den Wechsel zwingend herbeiführt. -/
-  unabwendbaresEreignis : Bool := false
+  /-- Z 2: unabwendbares Ereignis ohne Verschulden, das den Wechsel zwingend herbeiführt. Eine Wertung der Umstände;
+      Voreinstellung offen. -/
+  unabwendbaresEreignis : Wertung := .offen
   /-- Z 3: unmittelbar nach der Reifeprüfung, ohne Beihilfebezug im Vorstudium. -/
   nachReifepruefung : Bool := false
   /-- Z 4: Aufnahme eines Masterstudiums oder kombinierten Master- und Doktoratsstudiums. -/
@@ -136,9 +147,10 @@ structure Ausnahmen where
   doktorat : Bool := false
   deriving DecidableEq, Repr
 
-/-- Liegt eine Ausnahme nach Abs 2 vor? -/
-def Ausnahmen.liegtVor (a : Ausnahmen) : Bool :=
-  a.gleichwertig || a.unabwendbaresEreignis || a.nachReifepruefung || a.master || a.doktorat
+/-- Liegt eine Ausnahme nach Abs 2 vor? Die Ausnahmen Z 1, 3, 4 und 5 sind Tatsachen, Z 2 ist eine Wertung; verknüpft wird mit
+    dem Kleene-`oder`: Steht eine Tatsachen-Ausnahme fest, ist das Ergebnis `ja`, auch wenn Z 2 offen ist. -/
+def Ausnahmen.liegtVorW (a : Ausnahmen) : Wertung :=
+  Wertung.oder (Wertung.ofBool (a.gleichwertig || a.nachReifepruefung || a.master || a.doktorat)) a.unabwendbaresEreignis
 
 /-- Der Studienwechsel. -/
 structure Wechsel where
@@ -183,65 +195,79 @@ def zuSpaetBeachtlich (w : Wechsel) : Bool :=
   decide (3 ≤ w.semesterImVorstudium) &&
     decide (w.semesterSeitWechsel < wartezeit w.semesterImVorstudium w.anerkannteEcts)
 
-/-- § 17 Abs 1 und 2: Gründe, aus denen kein günstiger Studienerfolg vorliegt. Leer heißt: der
-    Studienwechsel steht einem günstigen Studienerfolg nicht entgegen (der Nachweis der ECTS nach § 20
-    ist davon unabhängig). -/
-def gruende (w : Wechsel) : List Grund :=
-  if w.ausnahmen.liegtVor then []
-  else
-    (if decide (2 ≤ w.fruehere) then [.zuOft] else []) ++
-    (if zuSpaetBeachtlich w then [.zuSpaet] else []) ++
-    (if !w.vorstudiumErfolg && !w.neuesStudiumErfolg then [.vorstudiumOhneErfolg] else [])
+/-- § 17 Abs 1: Gründe, aus denen kein günstiger Studienerfolg vorliegt, ohne die Ausnahmen des Abs 2 zu prüfen (nur Tatsachen). -/
+def gruendeOhneAusnahme (w : Wechsel) : List Grund :=
+  (if decide (2 ≤ w.fruehere) then [.zuOft] else []) ++
+  (if zuSpaetBeachtlich w then [.zuSpaet] else []) ++
+  (if !w.vorstudiumErfolg && !w.neuesStudiumErfolg then [.vorstudiumOhneErfolg] else [])
 
-/-- Beispiele: Wechsel nach zwei Semestern in Ordnung; nach drei Semestern zu spät; der dritte Wechsel
-    ist zu oft; ohne Erfolg im Vorstudium: Z 3; Ausnahme macht alles unschädlich; Wartezeit
+/-- § 17 Abs 1 und 2: Gründe, aus denen kein günstiger Studienerfolg vorliegt. `some []` heißt: der Studienwechsel steht
+    einem günstigen Studienerfolg nicht entgegen (der Nachweis der ECTS nach § 20 ist davon unabhängig); `none` heißt: offen,
+    denn es liegen Gründe nach Abs 1 vor, und ob die Ausnahme Z 2 (unabwendbares Ereignis, eine Wertung) sie aufhebt, ist offen.
+    Gibt es keinen Grund, ist der Wechsel unschädlich, gleich was die Ausnahmen sind. -/
+def gruende (w : Wechsel) : Option (List Grund) :=
+  if (gruendeOhneAusnahme w).isEmpty then some []
+  else match w.ausnahmen.liegtVorW with
+    | .ja => some []
+    | .nein => some (gruendeOhneAusnahme w)
+    | .offen => none
+
+/-- Beispiele: Wechsel nach zwei Semestern in Ordnung (auch bei offenem Ereignis); nach drei Semestern zu spät, sofern nichts
+    ausnimmt; der dritte Wechsel ist zu oft; ohne Erfolg im Vorstudium: Z 3; Ausnahme macht alles unschädlich; Wartezeit
     abgelaufen (drei Semester danach). -/
 example :
-    gruende { semesterImVorstudium := 2 } = [] ∧
-    gruende { semesterImVorstudium := 3 } = [.zuSpaet] ∧
-    gruende { semesterImVorstudium := 2, fruehere := 2 } = [.zuOft] ∧
-    gruende { semesterImVorstudium := 2, vorstudiumErfolg := false } = [.vorstudiumOhneErfolg] ∧
-    gruende { semesterImVorstudium := 2, vorstudiumErfolg := false, neuesStudiumErfolg := true } = [] ∧
-    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := true } } = [] ∧
-    gruende { semesterImVorstudium := 3, semesterSeitWechsel := 3 } = [] ∧
-    gruende { semesterImVorstudium := 3, semesterSeitWechsel := 2 } = [.zuSpaet] ∧
-    gruende { semesterImVorstudium := 3, fruehere := 2, vorstudiumErfolg := false } =
-      [.zuOft, .zuSpaet, .vorstudiumOhneErfolg] := by
+    gruende { semesterImVorstudium := 2 } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuSpaet] ∧
+    gruende { semesterImVorstudium := 2, fruehere := 2, ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuOft] ∧
+    gruende { semesterImVorstudium := 2, vorstudiumErfolg := false, ausnahmen := { unabwendbaresEreignis := .nein } } =
+      some [.vorstudiumOhneErfolg] ∧
+    gruende { semesterImVorstudium := 2, vorstudiumErfolg := false, neuesStudiumErfolg := true } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } = some [] ∧
+    gruende { semesterImVorstudium := 3, semesterSeitWechsel := 3 } = some [] ∧
+    gruende { semesterImVorstudium := 3, semesterSeitWechsel := 2, ausnahmen := { unabwendbaresEreignis := .nein } } =
+      some [.zuSpaet] ∧
+    gruende { semesterImVorstudium := 3, fruehere := 2, vorstudiumErfolg := false,
+              ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuOft, .zuSpaet, .vorstudiumOhneErfolg] := by
   decide
 
-/-- Befund (VwGH Ra 2022/16/0036): Ein Wechsel nach dem dritten Semester ist ohne Ausnahme sofort
-    schädlich. -/
+/-- Befund (VwGH Ra 2022/16/0036): Ein Wechsel nach dem dritten Semester ist, wenn keine Ausnahme nach Abs 2 vorliegt (alle
+    Ausnahmen entschieden und nicht erfüllt), sofort schädlich. -/
 theorem wechsel_nach_drittem_schaedlich (n : Nat) (h : 3 ≤ n) :
-    Grund.zuSpaet ∈ gruende { semesterImVorstudium := n } := by
-  have h1 : zuSpaetBeachtlich { semesterImVorstudium := n } = true := by
+    ∃ l, gruende { semesterImVorstudium := n, ausnahmen := { unabwendbaresEreignis := .nein } } = some l ∧
+      Grund.zuSpaet ∈ l := by
+  have h1 : zuSpaetBeachtlich { semesterImVorstudium := n, ausnahmen := { unabwendbaresEreignis := .nein } } = true := by
     simp [zuSpaetBeachtlich, wartezeit, anerkannteSemester]
     omega
-  simp [gruende, h1, Ausnahmen.liegtVor]
+  refine ⟨[.zuSpaet], ?_, by simp⟩
+  simp [gruende, gruendeOhneAusnahme, h1, Ausnahmen.liegtVorW, Wertung.oder, Wertung.ofBool]
 
 /-- Befund: Ein Wechsel nach höchstens zwei Semestern ist nicht schädlich, wenn es höchstens der
     zweite Wechsel ist (Abs 1 Z 1) und aus dem Vorstudium oder schon aus dem neuen Studium ein
-    günstiger Studienerfolg nachgewiesen ist (Abs 1 Z 3). Ohne diesen Nachweis bleibt der Grund
-    `.vorstudiumOhneErfolg` (siehe das Beispiel oben). -/
+    günstiger Studienerfolg nachgewiesen ist (Abs 1 Z 3). Das gilt unabhängig von den Ausnahmen (auch bei offenem
+    Ereignis). Ohne diesen Nachweis bleibt der Grund `.vorstudiumOhneErfolg` (siehe das Beispiel oben). -/
 theorem wechsel_nach_zweitem_unschaedlich (w : Wechsel) (h : w.semesterImVorstudium ≤ 2)
     (hf : w.fruehere < 2) (he : w.vorstudiumErfolg = true ∨ w.neuesStudiumErfolg = true) :
-    gruende w = [] := by
+    gruende w = some [] := by
   have h1 : zuSpaetBeachtlich w = false := by
     simp [zuSpaetBeachtlich]
     omega
   have h2 : ¬ (2 ≤ w.fruehere) := by omega
   have h3 : (!w.vorstudiumErfolg && !w.neuesStudiumErfolg) = false := by
     rcases he with he | he <;> simp [he]
-  simp [gruende, h1, h2, h3]
+  simp [gruende, gruendeOhneAusnahme, h1, h2, h3]
 
-/-- Befund: Ein dritter Wechsel ist ohne Ausnahme immer schädlich (Abs 1 Z 1). -/
-theorem dritter_wechsel_schaedlich (n k : Nat) (h : 2 ≤ k) :
-    Grund.zuOft ∈ gruende { semesterImVorstudium := n, fruehere := k } := by
-  simp [gruende, Ausnahmen.liegtVor, h]
+/-- Befund: Ein dritter Wechsel ist ohne Ausnahme (entschieden und nicht erfüllt) immer schädlich (Abs 1 Z 1). -/
+theorem dritter_wechsel_schaedlich (w : Wechsel) (h : 2 ≤ w.fruehere) (hn : w.ausnahmen.liegtVorW = .nein) :
+    ∃ l, gruende w = some l ∧ Grund.zuOft ∈ l := by
+  have hne : (gruendeOhneAusnahme w).isEmpty = false := by simp [gruendeOhneAusnahme, h]
+  refine ⟨gruendeOhneAusnahme w, ?_, by simp [gruendeOhneAusnahme, h]⟩
+  simp [gruende, hne, hn]
 
-/-- Befund: Liegt eine Ausnahme nach Abs 2 vor, ist der Wechsel nie schädlich. -/
-theorem ausnahme_macht_unschaedlich (w : Wechsel) (h : w.ausnahmen.liegtVor = true) :
-    gruende w = [] := by
-  simp [gruende, h]
+/-- Befund: Liegt eine Ausnahme nach Abs 2 vor (`ja`), ist der Wechsel nie schädlich. -/
+theorem ausnahme_macht_unschaedlich (w : Wechsel) (h : w.ausnahmen.liegtVorW = .ja) :
+    gruende w = some [] := by
+  unfold gruende
+  split <;> simp [h]
 
 /-- Befund: Die Wartezeit beträgt nach drei Semestern im Vorstudium und ohne Anerkennung genau
     drei Semester; mit 5 ECTS (eine Prüfung) zwei, mit 10 ECTS (zwei Prüfungen zu je 5 ECTS) ebenfalls
@@ -264,39 +290,40 @@ theorem eine_pruefung_verkuerzt (s e : Nat) (hs : 1 ≤ s) (he : 1 ≤ e) :
 
 /-- Wirkt der Studienwechsel auf die Studienbeihilfe? Die Voraussetzungen nach § 6 im neuen Studium:
     günstiger Studienerfolg nur, wenn `gruende` leer und der ECTS-Nachweis (hier als Parameter
-    `erfolgImNeuenStudium`, in den ersten beiden Semestern genügt die Zulassung) erbracht ist. -/
+    `erfolgImNeuenStudium`, in den ersten beiden Semestern genügt die Zulassung) erbracht ist. `none`, wenn `gruende` offen ist
+    (das unabwendbare Ereignis steht aus). -/
 def beihilfeAntragNachWechsel (w : Wechsel) (sozialBeduerftig altersgrenzeOk erfolgImNeuenStudium :
-    Bool) : Antrag :=
-  { sozialBeduerftig := sozialBeduerftig
-    guenstigerStudienerfolg := (gruende w).isEmpty && erfolgImNeuenStudium
-    altersgrenzeOk := altersgrenzeOk }
+    Bool) : Option Antrag :=
+  (gruende w).map fun g =>
+    { sozialBeduerftig := sozialBeduerftig
+      guenstigerStudienerfolg := g.isEmpty && erfolgImNeuenStudium
+      altersgrenzeOk := altersgrenzeOk }
 
 /-- § 50 Abs 2 Z 3: Der Anspruch auf Studienbeihilfe erlischt mit dem Ende des Semesters, nach dem
     ein anderes Studium aufgenommen wird, außer die Voraussetzungen für den Anspruch liegen zum
     Zeitpunkt des Studienwechsels vor. -/
 def erloeschenDurchWechsel (a : Antrag) : Bool := !demGrundeNachMoeglich a
 
-/-- Befund: Bei einem schädlichen Wechsel erlischt der Anspruch, es gibt auch bei sonst
-    erfüllten Voraussetzungen keine weitere Beihilfe. -/
-theorem erloeschen_bei_schaedlichem_wechsel (w : Wechsel) (s a e : Bool)
-    (h : gruende w ≠ []) :
-    erloeschenDurchWechsel (beihilfeAntragNachWechsel w s a e) = true := by
-  have : (gruende w).isEmpty = false := by
-    cases hg : gruende w with
-    | nil => exact absurd hg h
-    | cons _ _ => rfl
-  simp [erloeschenDurchWechsel, demGrundeNachMoeglich, fehlende, beihilfeAntragNachWechsel, this]
+/-- Befund: Bei einem schädlichen Wechsel (es liegt mindestens ein Grund vor, und keine Ausnahme greift) erlischt der Anspruch,
+    es gibt auch bei sonst erfüllten Voraussetzungen keine weitere Beihilfe. -/
+theorem erloeschen_bei_schaedlichem_wechsel (w : Wechsel) (s a e : Bool) (g : Grund) (gs : List Grund)
+    (h : gruende w = some (g :: gs)) :
+    (beihilfeAntragNachWechsel w s a e).map erloeschenDurchWechsel = some true := by
+  simp [beihilfeAntragNachWechsel, h, erloeschenDurchWechsel, demGrundeNachMoeglich, fehlende]
 
 /-- Beispiele: Wechsel nach zwei Semestern mit Erfolg im neuen Studium: Beihilfe bleibt
-    möglich; nach drei Semestern: erloschen; nach Ablauf der Wartezeit wieder möglich. -/
+    möglich (auch bei offenem Ereignis); nach drei Semestern: erloeschen, wenn das Ereignis verneint ist, und offen, solange
+    es offen ist; nach Ablauf der Wartezeit wieder möglich. -/
 example :
-    erloeschenDurchWechsel (beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true)
-      = false ∧
-    erloeschenDurchWechsel (beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true true)
-      = true ∧
-    erloeschenDurchWechsel
-      (beihilfeAntragNachWechsel { semesterImVorstudium := 3, semesterSeitWechsel := 3 }
-        true true true) = false := by
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true).map erloeschenDurchWechsel
+      = some false ∧
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } true true true).map
+      erloeschenDurchWechsel = some true ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true true = none ∧
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } true true true).map
+      erloeschenDurchWechsel = some false ∧
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 3, semesterSeitWechsel := 3 }
+        true true true).map erloeschenDurchWechsel = some false := by
   decide
 
 /-! ## Rückzahlung (§ 48 Abs 2, § 51 Abs 1 Z 5, Abs 3 Z 1) -/
@@ -333,5 +360,148 @@ theorem keine_rueckzahlung_ab_15 (n : Nat) (h : 15 ≤ n) (b : Bool) :
   have : ¬ (n < mindestNachweisRueckzahlung 30) := by
     unfold mindestNachweisRueckzahlung; omega
   simp [rueckzahlungErsteSemester, this]
+
+/-! ## Offenes unabwendbares Ereignis (Wertung) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist das Ereignis entschieden, rechnet `gruende` wie die frühere Bool-Fassung
+    (`unabwendbaresEreignis : Bool`, `ja` als `true`): Liegt eine Ausnahme vor, gibt es keine Gründe; sonst die Gründe nach
+    Abs 1. -/
+theorem gruende_wie_bisher (w : Wechsel) (h : w.ausnahmen.unabwendbaresEreignis ≠ .offen) :
+    gruende w = some (if (w.ausnahmen.gleichwertig || decide (w.ausnahmen.unabwendbaresEreignis = .ja) ||
+        w.ausnahmen.nachReifepruefung || w.ausnahmen.master || w.ausnahmen.doktorat) = true then []
+      else gruendeOhneAusnahme w) := by
+  unfold gruende Ausnahmen.liegtVorW
+  cases hu : w.ausnahmen.unabwendbaresEreignis <;> rw [hu] at h <;> try exact absurd rfl h
+  all_goals
+    cases hE : (gruendeOhneAusnahme w).isEmpty <;> cases hg : w.ausnahmen.gleichwertig <;>
+      cases hn : w.ausnahmen.nachReifepruefung <;> cases hm : w.ausnahmen.master <;>
+      cases hd : w.ausnahmen.doktorat <;> simp_all [Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen, § 17 Abs 1 und 2):** Gibt es keinen Grund nach Abs 1 oder greift eine Ausnahme aus einer
+    Tatsache (Z 1, 3, 4 oder 5), ist der Wechsel unschädlich, auch wenn das unabwendbare Ereignis (Z 2) offen ist. -/
+theorem gruende_feststehend_schlaegt_offen (w : Wechsel)
+    (h : gruendeOhneAusnahme w = [] ∨
+      (w.ausnahmen.gleichwertig || w.ausnahmen.nachReifepruefung || w.ausnahmen.master || w.ausnahmen.doktorat) = true) :
+    gruende w = some [] := by
+  rcases h with h | h
+  · simp [gruende, h]
+  · have : w.ausnahmen.liegtVorW = .ja := by simp [Ausnahmen.liegtVorW, h, Wertung.oder, Wertung.ofBool]
+    exact ausnahme_macht_unschaedlich w this
+
+/-- Der Wechsel als Eingabe: `w'` verfeinert `w`, wenn es sich nur im unabwendbaren Ereignis unterscheidet und dieses
+    verfeinert; entschieden heißt: das Ereignis ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Wechsel :=
+  ⟨fun w w' => ∃ c, w' = { w with ausnahmen := { w.ausnahmen with unabwendbaresEreignis := c } } ∧
+      Wertung.Verfeinert w.ausnahmen.unabwendbaresEreignis c,
+   fun w => w.ausnahmen.unabwendbaresEreignis ≠ .offen⟩
+
+/-- Die Gründe als flacher Ergebnistyp: `none` ist der Offen-Ausgang, jedes `some` ist entschieden. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar (Option (List Grund)) :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach none
+
+/-- Hilfssatz: Der Wechsel ist genau dann unschädlich oder entschieden, wenn die Gründe leer sind oder die Ausnahmen entscheiden:
+    als Wertung (`ja`: unschädlich, `nein`: die Gründe, `offen`: offen) zerlegt in eine Tatsache und das Ereignis. -/
+private theorem unschaedlich_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w : Wechsel =>
+      Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty) w.ausnahmen.liegtVorW) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun w : Wechsel =>
+      Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty) w.ausnahmen.liegtVorW) := by
+  have hfix : ∀ w w' : Wechsel, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert w w' →
+      (fun c => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w').isEmpty)
+        (Wertung.oder (Wertung.ofBool (w'.ausnahmen.gleichwertig || w'.ausnahmen.nachReifepruefung || w'.ausnahmen.master ||
+          w'.ausnahmen.doktorat)) c)) =
+      (fun c => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty)
+        (Wertung.oder (Wertung.ofBool (w.ausnahmen.gleichwertig || w.ausnahmen.nachReifepruefung || w.ausnahmen.master ||
+          w.ausnahmen.doktorat)) c)) := by
+    rintro w _ ⟨c, rfl, _⟩; rfl
+  refine ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (w : Wechsel) (c : Wertung) => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty)
+        (Wertung.oder (Wertung.ofBool (w.ausnahmen.gleichwertig || w.ausnahmen.nachReifepruefung || w.ausnahmen.master ||
+          w.ausnahmen.doktorat)) c))
+      (r := fun (w : Wechsel) => w.ausnahmen.unabwendbaresEreignis)
+      (fun w c c' h => Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono (Wertung.verfeinert_refl _) h))
+      hfix (by rintro w _ ⟨c, rfl, hc⟩; exact hc),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (w : Wechsel) (c : Wertung) => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty)
+        (Wertung.oder (Wertung.ofBool (w.ausnahmen.gleichwertig || w.ausnahmen.nachReifepruefung || w.ausnahmen.master ||
+          w.ausnahmen.doktorat)) c))
+      (r := fun (w : Wechsel) => w.ausnahmen.unabwendbaresEreignis)
+      (fun w => Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ Grundlagen.WertungSchnittstelle.exakt_wertung))
+      hfix (fun w c h => ⟨{ w with ausnahmen := { w.ausnahmen with unabwendbaresEreignis := c } }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `gruende`, Schnittstelle):** Entscheidet man das unabwendbare Ereignis, verfeinern sich die
+    Gründe: `none` darf sich entscheiden, Entschiedenes bleibt. Und sie sind genau dann offen, wenn zwei Verfeinerungen des
+    Ereignisses verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus
+    `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem gruende_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton gruende ∧ Grundlagen.WertungSchnittstelle.Exakt gruende := by
+  obtain ⟨hm, he⟩ := unschaedlich_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt (none : Option (List Grund))
+    (fun w : Wechsel => Wertung.oder (Wertung.ofBool (gruendeOhneAusnahme w).isEmpty) w.ausnahmen.liegtVorW)
+    (fun _ => some []) (fun w => some (gruendeOhneAusnahme w))
+    (fun w => by
+      unfold gruende
+      cases hE : (gruendeOhneAusnahme w).isEmpty <;> cases hl : w.ausnahmen.liegtVorW <;>
+        simp_all [Wertung.oder, Wertung.ofBool])
+    hm he (fun _ _ _ => rfl) (by rintro w _ ⟨c, rfl, _⟩; rfl)
+    (fun _ => by simp) (fun _ => by simp)
+    (fun w hw => by
+      have hE : (gruendeOhneAusnahme w).isEmpty = false := by
+        revert hw
+        cases hE : (gruendeOhneAusnahme w).isEmpty <;> simp [Wertung.oder, Wertung.ofBool]
+      have : gruendeOhneAusnahme w ≠ [] := by intro h; simp [h] at hE
+      simpa using this.symm)
+
+/-- **Satz (Monotonie, `gruende`):** Aus `gruende_monoton_exakt`. -/
+theorem gruende_monoton : Grundlagen.WertungSchnittstelle.Monoton gruende := gruende_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `gruende`):** Aus `gruende_monoton_exakt`. -/
+theorem gruende_exakt : Grundlagen.WertungSchnittstelle.Exakt gruende := gruende_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `gruende`, Schnittstelle):** Ist das Ereignis entschieden, sind die Gründe nie `none`. -/
+theorem gruende_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig gruende :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro w _ hw ⟨c, rfl, hc⟩
+        have := Wertung.gleich_wenn_bestimmt hc hw
+        rw [← this])
+    gruende_exakt
+
+/-- Der Beihilfe-Antrag als flacher Ergebnistyp: `none` ist der Offen-Ausgang. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar (Option Antrag) :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach none
+
+/-- **Satz (Monotonie der Beihilfe-Prüfung):** `beihilfeAntragNachWechsel` ist monoton: Ein offener Antrag darf sich entscheiden,
+    ein entschiedener bleibt. Sie ist nicht exakt: Ist `erfolgImNeuenStudium` falsch, ergeben beide Verfeinerungen denselben
+    Antrag (`guenstigerStudienerfolg` ist ohnehin falsch), obwohl das Ergebnis `none` ist (siehe das Beispiel unten). -/
+theorem beihilfeAntragNachWechsel_monoton (s a e : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun w => beihilfeAntragNachWechsel w s a e) := by
+  intro w w' h
+  show beihilfeAntragNachWechsel w s a e = none ∨ beihilfeAntragNachWechsel w s a e = beihilfeAntragNachWechsel w' s a e
+  rcases gruende_monoton w w' h with h' | h'
+  · left; simp [beihilfeAntragNachWechsel, h']
+  · right; simp [beihilfeAntragNachWechsel, h']
+
+/-- **Beispiel (offenes Ereignis, AP 209c):** Nach drei Semestern ohne weitere Ausnahme hängt der Studienerfolg am offenen
+    Ereignis: `gruende` ist `none` (voreingestellt), mit `ja` leer, mit `nein` der Grund `zuSpaet`. Eine Tatsachen-Ausnahme
+    (Master) oder fehlende Gründe schlagen das Offene. Fehlt der Nachweis im neuen Studium, ist der Antrag in beiden
+    Entscheidungen gleich (daher ist `beihilfeAntragNachWechsel` nicht exakt). -/
+theorem gruende_offen_beispiele :
+    ({ semesterImVorstudium := 3 } : Wechsel).ausnahmen.unabwendbaresEreignis = .offen ∧
+    gruende { semesterImVorstudium := 3 } = none ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuSpaet] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { master := true } } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { gleichwertig := true } } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { nachReifepruefung := true } } = some [] ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { doktorat := true } } = some [] ∧
+    gruende { semesterImVorstudium := 2 } = some [] ∧
+    gruende { semesterImVorstudium := 2, fruehere := 2 } = none ∧
+    gruende { semesterImVorstudium := 2, vorstudiumErfolg := false } = none ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true false = none ∧
+    beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .ja } } true true false
+      = beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } true true
+        false := by
+  decide
 
 end AustrianLawLean.StudFG.Studienwechsel

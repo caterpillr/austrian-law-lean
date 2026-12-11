@@ -23,7 +23,8 @@ open UWG.Geschaeftspraktik in
     Versandkosten dazukommen. Ist das unlauter? **Antwort:** Ja, im Modell ist das eine irreführende
     Geschäftspraktik: Bei einer Aufforderung zum Kauf zählen die Fracht-, Liefer- und Zustellkosten zu
     den wesentlichen Informationen (§ 2 Abs 6 Z 4 UWG), wenn die Auslassung Verbraucher zu einer
-    Entscheidung veranlasst, die sie sonst nicht getroffen hätten (im Modell ein Parameter). -/
+    Entscheidung veranlasst, die sie sonst nicht getroffen hätten (im Modell ein Parameter). Dass die Angabe der Versandkosten
+    fehlt, steht fest; ob darüber hinaus noch andere wesentliche Informationen fehlen (eine Wertung), ändert daran nichts. -/
 theorem frage_versandkosten :
     fehlendeInfos anzeigeOhneVersandkosten = [.zusatzkosten] ∧
     einordnung anzeigeOhneVersandkosten = .irrefuehrend := by
@@ -41,10 +42,11 @@ open UWG.Geschaeftspraktik UWG.Ansprueche in
     Gesamteindruck der Ankündigung ab; nach 4 Ob 102/21k Rn 25 sind gekoppelte Angebote mit einem als
     Gratisleistung beworbenen Teil nicht grundsätzlich verboten, verboten sind „im Gesamtangebot versteckte
     Kosten“ (Preisaufschlag auf die Hauptware ohne Kenntlichmachung). Für Speisen und Getränke ist das nicht
-    entschieden. -/
+    entschieden. Das gilt unabhängig davon, ob die Werbung die berufliche Sorgfalt verletzt (eine Wertung): Bei einer
+    Praktik des Anhangs steht der Anspruch fest. -/
 theorem frage_gratis :
     einordnung { anhangZiffer := some ⟨20, 0⟩ } = .schwarzeListeIrrefuehrend ∧
-    verbraucherersatz { anhangZiffer := some ⟨20, 0⟩ } true = true := by
+    verbraucherersatzW { anhangZiffer := some ⟨20, 0⟩ } true = .ja := by
   decide
 
 /-! ## Marken -/

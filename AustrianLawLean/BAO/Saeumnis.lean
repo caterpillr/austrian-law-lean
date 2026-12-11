@@ -1,4 +1,5 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Fälligkeit, Säumniszuschlag, Stundung und Raten (§§ 210, 212, 217 BAO)
@@ -64,8 +65,8 @@ Abfrage: `ris.py judikatur "BAO §217" --gericht Vwgh` (265 Treffer, die ersten 
 `ris.py judikatur "BAO §217 Abs7" --gericht Vwgh --text` (21 Treffer). Zu § 212 und § 210 wurde keine
 Rechtsprechung abgefragt.
 * **VwGH Ra 2025/13/0022** (ECLI:AT:VWGH:2025:RA2025130022.L01): „Grobes Verschulden fehlt, wenn überhaupt
-  kein Verschulden oder nur leichte Fahrlässigkeit vorliegt“ (Abs 7; im Modell ist die Beurteilung der
-  Parameter `keinGrobesVerschulden`).
+  kein Verschulden oder nur leichte Fahrlässigkeit vorliegt“ (Abs 7; im Modell ist die Beurteilung die
+  `Wertung` `keinGrobesVerschulden`, Voreinstellung `offen`).
 * **VwGH Ra 2025/13/0016** (ECLI:AT:VWGH:2025:RA2025130016.L05): „Das Vorliegen von Verschulden an der
   Säumnis ist keine Voraussetzung für die (amtswegige) Festsetzung von Säumniszuschlägen. Verschulden ist
   lediglich für die Frage der Berechtigung eines Antrages auf Herabsetzung bzw. Nichtfestsetzung von
@@ -86,6 +87,16 @@ Rechtsprechung abgefragt.
   betragen nominal höchstens 4 % des Abgabenbetrags (`sz_hoechstens_vier_prozent`, wenn der offene
   Betrag nie wächst).
 * **Zahlt man rechtzeitig, gibt es nie einen Zuschlag (`rechtzeitig_nie_sz`).**
+* **Grobes Verschulden ist eine Wertung (`erster_wie_bisher`, `erster_monoton`, `erster_exakt`, `erster_offen_beispiele`):** Ob den
+  Abgabepflichtigen an der Säumnis ein grobes Verschulden trifft (Abs 7), ist ein unbestimmter Rechtsbegriff (VwGH Ra 2025/13/0022);
+  das Modell führt es als `Wertung` mit der Voreinstellung `offen`, der Antrag auf Herabsetzung (VwGH Ra 2025/13/0016) bleibt eine
+  Tatsache. Was feststeht, schlägt das Offene: Wer rechtzeitig zahlt, bei Aussetzung der Einhebung oder bei fünf Tagen Säumnis mit
+  pünktlicher Vorgeschichte, hat nie einen Zuschlag, gleich was zum Verschulden gilt; ohne Antrag auf Herabsetzung ist das
+  Verschulden ohne Belang (`erster_ohne_antrag_unabhaengig`). Nur mit Antrag und offenem Verschulden ist der Ausgang offen
+  (`Sz.grobesVerschuldenOffen`): Bei `ja` entfällt der Zuschlag auf Antrag, bei `nein` gilt Abs 10 oder der Zuschlag wird
+  festgesetzt. Auch bei einem Rückstand unter 2 500 Euro (Bagatelle) bleibt der Ausgang offen, obwohl dort in beiden Fällen kein
+  Zuschlag festgesetzt wird: Er unterscheidet sich im Grund der Anzeige (`keinAufAntrag` oder `keinWegenBagatelle`), und die
+  Reihenfolge der Gründe bleibt wie bisher.
 * **Stundung ist Ermessen, aber an zwei Voraussetzungen gebunden (`zahlungserleichterung_beispiele`):** Ohne
   erhebliche Härte oder bei gefährdeter Einbringlichkeit (die nicht glaubhaft entkräftet wird) gibt es
   keine Stundung; sonst entscheidet die Behörde.
@@ -167,9 +178,10 @@ structure Zahlung where
   /-- Abs 7: Ein Antrag auf Herabsetzung bzw. Nichtfestsetzung wurde gestellt (die Beschwerde allein genügt
       nicht, VwGH Ra 2025/13/0016). -/
   antragHerabsetzung : Bool := false
-  /-- Abs 7: Den Abgabepflichtigen trifft an der Säumnis kein grobes Verschulden (Beurteilung des
-      Aufrufers). -/
-  keinGrobesVerschulden : Bool := false
+  /-- Abs 7: Den Abgabepflichtigen trifft an der Säumnis kein grobes Verschulden (Rechtsbegriff, VwGH Ra 2025/13/0022: grobes
+      Verschulden fehlt bei fehlendem Verschulden oder leichter Fahrlässigkeit; Wertung des Aufrufers). Voreinstellung `offen`:
+      nicht entschieden. Seit AP 209c `Wertung`, früher `Bool := false`. -/
+  keinGrobesVerschulden : Grundlagen.Wertung.Wertung := .offen
   deriving Repr
 
 /-- Ergebnis für den ersten Säumniszuschlag. „Kein Zuschlag“ hat einen eigenen Grund. -/
@@ -186,6 +198,10 @@ inductive Sz where
   | keinWegenBagatelle
   /-- Der erste Säumniszuschlag in Cent (2 Prozent, mindestens 50 Euro). -/
   | festgesetzt (cent : Nat)
+  /-- Offen: Es wurde ein Antrag auf Herabsetzung gestellt, und ob den Abgabepflichtigen ein grobes Verschulden trifft, ist nicht
+      entschieden (Abs 7). Entfällt der Zuschlag, wenn kein grobes Verschulden vorliegt, ist das Ergebnis `keinAufAntrag`, sonst
+      `keinWegenBagatelle` oder `festgesetzt`. Kein anderer Grund ist feststehend (sonst steht er an seiner Stelle). -/
+  | grobesVerschuldenOffen
   deriving DecidableEq, Repr
 
 /-- Die Säumnis in Tagen nach Abs 5 Satz 2: Tage nach dem Fälligkeitstag bis zur Entrichtung, ohne Samstage,
@@ -196,40 +212,61 @@ def saeumnisTage (k : Kalender) (faellig entrichtet : Tag) : Nat :=
 /-- 2 Prozent des Betrags in Cent (Abs 2), abgerundet. -/
 def zweiProzent (betragCent : Nat) : Nat := betragCent * 2 / 100
 
+/-- Abs 7: Der Zuschlag entfällt auf Antrag, wenn den Abgabepflichtigen kein grobes Verschulden trifft: Kleene-„und“ aus der
+    Tatsache des Antrags und der Wertung. Ohne Antrag ist das `nein`, auch bei offener Wertung (die Tatsache schlägt das
+    Offene). -/
+def Zahlung.herabsetzungW (z : Zahlung) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool z.antragHerabsetzung) z.keinGrobesVerschulden
+
+/-- Die Gründe, aus denen der erste Zuschlag aus den Tatsachen entfällt, in der Reihenfolge der Anzeige: Entrichtung spätestens am
+    Fälligkeitstag (Abs 1), Aussetzung der Einhebung (Abs 4 lit a), Säumnis von höchstens fünf Tagen bei pünktlicher Vorgeschichte
+    (Abs 5). `none`, wenn keiner vorliegt. Keiner dieser Gründe hängt an einer Wertung. -/
+def festerGrund (k : Kalender) (z : Zahlung) : Option Sz :=
+  if z.entrichtet ≤ z.faellig then some .keinWeilRechtzeitig
+  else if z.ausgesetzt then some .keinWegenAussetzung
+  else if saeumnisTage k z.faellig z.entrichtet ≤ 5 && z.puenktlichSechsMonate then some .keinWegenFuenfTagen
+  else none
+
 /-- § 217 Abs 1, 2, 4 lit a, 5, 7 und 10 Satz 1 BAO: der erste Säumniszuschlag. Die Reihenfolge der
     Gründe, aus denen kein Zuschlag entsteht, dient nur der Anzeige; jeder Grund für sich schließt den
-    Zuschlag aus. -/
+    Zuschlag aus. Die Gründe ohne Wertung (Fälligkeit, Aussetzung, fünf Tage) gehen vor: Was feststeht, schlägt das Offene. Erst
+    danach entscheidet die Herabsetzung nach Abs 7 (`Zahlung.herabsetzungW`): `ja` ergibt `keinAufAntrag`, `offen` ergibt
+    `grobesVerschuldenOffen`, `nein` führt zur Bagatellgrenze und zur Festsetzung. -/
 def erster (k : Kalender) (z : Zahlung) : Sz :=
-  if z.entrichtet ≤ z.faellig then .keinWeilRechtzeitig
-  else if z.ausgesetzt then .keinWegenAussetzung
-  else if saeumnisTage k z.faellig z.entrichtet ≤ 5 && z.puenktlichSechsMonate then .keinWegenFuenfTagen
-  else if z.antragHerabsetzung && z.keinGrobesVerschulden then .keinAufAntrag
-  else if zweiProzent z.betragCent < 5000 then .keinWegenBagatelle
-  else .festgesetzt (zweiProzent z.betragCent)
+  match festerGrund k z with
+  | some s => s
+  | none =>
+    match z.herabsetzungW with
+    | .ja => .keinAufAntrag
+    | .offen => .grobesVerschuldenOffen
+    | .nein =>
+      if zweiProzent z.betragCent < 5000 then .keinWegenBagatelle
+      else .festgesetzt (zweiProzent z.betragCent)
 
 /-- Befund: Wer spätestens am Fälligkeitstag zahlt, zahlt nie einen Säumniszuschlag. -/
 theorem rechtzeitig_nie_sz (k : Kalender) (z : Zahlung) (h : z.entrichtet ≤ z.faellig) :
     erster k z = .keinWeilRechtzeitig := by
-  simp [erster, h]
+  simp [erster, festerGrund, h]
 
 /-- Befund: Ein festgesetzter erster Zuschlag ist genau 2 Prozent und erreicht mindestens 50 Euro. -/
 theorem festgesetzt_ist_zwei_prozent (k : Kalender) (z : Zahlung) (c : Nat)
     (h : erster k z = .festgesetzt c) : c = zweiProzent z.betragCent ∧ 5000 ≤ c := by
   unfold erster at h
-  split at h
-  · simp at h
-  split at h
-  · simp at h
-  split at h
-  · simp at h
-  split at h
-  · simp at h
-  split at h
-  · simp at h
-  · rename_i hlt
-    injection h with h
-    subst h
-    exact ⟨rfl, by omega⟩
+  rcases hf : festerGrund k z with _ | g
+  · rw [hf] at h
+    simp only at h
+    split at h
+    · simp at h
+    · simp at h
+    · split at h
+      · simp at h
+      · rename_i hlt
+        injection h with h
+        subst h
+        exact ⟨rfl, by omega⟩
+  · rw [hf] at h
+    unfold festerGrund at hf
+    split at hf <;> (try split at hf) <;> (try split at hf) <;> simp_all
 
 /-- Befund: Bei einem Rückstand unter 2 500 Euro (250 000 Cent) wird nie ein Säumniszuschlag
     festgesetzt (2 Prozent wären unter 50 Euro). -/
@@ -244,8 +281,8 @@ theorem unter_2500_euro_nie_sz (k : Kalender) (z : Zahlung) (h : z.betragCent < 
 /-- Beispiele für jeden Ausgang. Fälligkeitstag Montag 4. Jänner 2027, Rückstand 6 000 Euro. Entrichtet am
     4. Jänner: kein Zuschlag. Am 8. Jänner (Werktage 5., 7., 8. Jänner, der 6. Jänner ist ein Feiertag,
     also drei Tage) und zuvor pünktlich: kein Zuschlag; sonst 120 Euro. Am 15. Jänner (acht Werktage): auch
-    bei pünktlicher Vorgeschichte 120 Euro. Bei Aussetzung: keiner. Mit Antrag und ohne grobes Verschulden:
-    keiner. Bei 1 000 Euro Rückstand: Zuschlag 20 Euro, nicht festgesetzt. -/
+    bei pünktlicher Vorgeschichte 120 Euro. Bei Aussetzung: keiner. Mit Antrag und entschiedenem „kein grobes Verschulden“
+    (`ja`): keiner; ohne Antrag nützt das nicht. Bei 1 000 Euro Rückstand: Zuschlag 20 Euro, nicht festgesetzt. -/
 theorem erster_sz_beispiele :
     let f := tagNr 2027 1 4
     let z : Zahlung := { betragCent := 600000, faellig := f, entrichtet := f }
@@ -260,11 +297,202 @@ theorem erster_sz_beispiele :
     erster kalender2026 { z with entrichtet := tagNr 2027 1 15, ausgesetzt := true }
       = .keinWegenAussetzung ∧
     erster kalender2026 { z with entrichtet := tagNr 2027 1 15, antragHerabsetzung := true,
-                                 keinGrobesVerschulden := true } = .keinAufAntrag ∧
+                                 keinGrobesVerschulden := .ja } = .keinAufAntrag ∧
     erster kalender2026 { z with entrichtet := tagNr 2027 1 15, antragHerabsetzung := false,
-                                 keinGrobesVerschulden := true } = .festgesetzt 12000 ∧
+                                 keinGrobesVerschulden := .ja } = .festgesetzt 12000 ∧
     erster kalender2026 { z with betragCent := 100000, entrichtet := tagNr 2027 1 15 }
       = .keinWegenBagatelle := by
+  decide
+
+/-! ## Offenes grobes Verschulden: Verhaltenserhalt, Monotonie, Exaktheit, Vollständigkeit (AP 209c) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung `keinGrobesVerschulden` entschieden (`ja` oder `nein`), rechnet `erster` wie die
+    frühere Bool-Fassung (`keinGrobesVerschulden : Bool`, `ja` als `true`): Fälligkeit, Aussetzung, fünf Tage, dann Antrag ohne
+    grobes Verschulden, dann Bagatelle, sonst festgesetzt. -/
+theorem erster_wie_bisher (k : Kalender) (z : Zahlung) (h : z.keinGrobesVerschulden ≠ .offen) :
+    erster k z =
+      if z.entrichtet ≤ z.faellig then .keinWeilRechtzeitig
+      else if z.ausgesetzt then .keinWegenAussetzung
+      else if saeumnisTage k z.faellig z.entrichtet ≤ 5 && z.puenktlichSechsMonate then .keinWegenFuenfTagen
+      else if z.antragHerabsetzung && decide (z.keinGrobesVerschulden = .ja) then .keinAufAntrag
+      else if zweiProzent z.betragCent < 5000 then .keinWegenBagatelle
+      else .festgesetzt (zweiProzent z.betragCent) := by
+  unfold erster festerGrund Zahlung.herabsetzungW
+  by_cases h1 : z.entrichtet ≤ z.faellig
+  · simp [h1]
+  by_cases h2 : z.ausgesetzt = true
+  · simp [h1, h2]
+  by_cases h3 : (decide (saeumnisTage k z.faellig z.entrichtet ≤ 5) && z.puenktlichSechsMonate) = true
+  · simp only [h1, h2, h3, ite_true, ite_false, Bool.false_eq_true]
+  · simp only [h1, h2, h3, ite_false, Bool.false_eq_true]
+    cases ha : z.antragHerabsetzung <;> cases hk : z.keinGrobesVerschulden <;>
+      simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Die Zahlung als Eingabe: `z'` verfeinert `z`, wenn es sich nur in der Wertung `keinGrobesVerschulden` unterscheidet und diese
+    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Zahlung :=
+  ⟨fun z z' => ∃ w, z' = { z with keinGrobesVerschulden := w } ∧
+      Grundlagen.Wertung.Wertung.Verfeinert z.keinGrobesVerschulden w,
+   fun z => z.keinGrobesVerschulden ≠ .offen⟩
+
+/-- Der erste Säumniszuschlag als flacher Ergebnistyp mit dem Offen-Ausgang `Sz.grobesVerschuldenOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Sz :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Sz.grobesVerschuldenOffen
+
+/-- Hilfssatz: Die Gründe aus den Tatsachen lesen das grobe Verschulden nicht. -/
+private theorem festerGrund_mit (k : Kalender) (z : Zahlung) (w : Grundlagen.Wertung.Wertung) :
+    festerGrund k { z with keinGrobesVerschulden := w } = festerGrund k z := rfl
+
+/-- Hilfssatz: Ohne Antrag auf Herabsetzung steht die Herabsetzung fest nicht an. -/
+private theorem herab_ohne_antrag (z : Zahlung) (h : z.antragHerabsetzung = false) : z.herabsetzungW = .nein := by
+  simp [Zahlung.herabsetzungW, h, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Hilfssatz: Mit Antrag hängt die Herabsetzung allein am groben Verschulden. -/
+private theorem herab_mit_antrag (z : Zahlung) (h : z.antragHerabsetzung = true) :
+    z.herabsetzungW = z.keinGrobesVerschulden := by
+  unfold Zahlung.herabsetzungW
+  rw [h]
+  cases z.keinGrobesVerschulden <;> rfl
+
+/-- Hilfssatz: Liegt ein fester Grund vor, ist er das Ergebnis. -/
+private theorem erster_some (k : Kalender) (z : Zahlung) (g : Sz) (h : festerGrund k z = some g) : erster k z = g := by
+  simp [erster, h]
+
+/-- Hilfssatz: Liegt kein fester Grund vor, entscheidet die Herabsetzung. -/
+private theorem erster_none (k : Kalender) (z : Zahlung) (h : festerGrund k z = none) :
+    erster k z =
+      match z.herabsetzungW with
+      | .ja => Sz.keinAufAntrag
+      | .offen => Sz.grobesVerschuldenOffen
+      | .nein =>
+        if zweiProzent z.betragCent < 5000 then Sz.keinWegenBagatelle
+        else Sz.festgesetzt (zweiProzent z.betragCent) := by
+  simp only [erster, h]
+
+/-- **Satz (Monotonie, `erster`, Schnittstelle):** Entscheidet man das grobe Verschulden, verfeinert sich das Ergebnis: Ein offenes
+    Ergebnis darf sich entscheiden, ein entschiedenes bleibt gleich (`Monoton.bestimmt_bleibt`). -/
+theorem erster_monoton (k : Kalender) : Grundlagen.WertungSchnittstelle.Monoton (erster k) := by
+  rintro z _ ⟨w, rfl, hw⟩
+  show erster k z = .grobesVerschuldenOffen ∨ erster k z = erster k { z with keinGrobesVerschulden := w }
+  rcases hfz : festerGrund k z with _ | g
+  · rw [erster_none k z hfz, erster_none k _ ((festerGrund_mit k z w).trans hfz)]
+    by_cases ha : z.antragHerabsetzung = true
+    · rw [herab_mit_antrag z ha, herab_mit_antrag { z with keinGrobesVerschulden := w } ha]
+      rcases hw with h | h
+      · left; simp [h]
+      · right; simp [h]
+    · have ha' : z.antragHerabsetzung = false := by simpa using ha
+      rw [herab_ohne_antrag z ha', herab_ohne_antrag { z with keinGrobesVerschulden := w } ha']
+      right; rfl
+  · rw [erster_some k z g hfz, erster_some k _ g ((festerGrund_mit k z w).trans hfz)]
+    right; rfl
+
+/-- Hilfssatz: Ein Grund aus den Tatsachen ist nie der Offen-Ausgang. -/
+private theorem festerGrund_ne_offen (k : Kalender) (z : Zahlung) (g : Sz) (h : festerGrund k z = some g) :
+    g ≠ .grobesVerschuldenOffen := by
+  unfold festerGrund at h
+  split at h
+  · injection h with h; subst h; simp
+  split at h
+  · injection h with h; subst h; simp
+  split at h
+  · injection h with h; subst h; simp
+  · simp at h
+
+/-- **Satz (Exaktheit, `erster`, Schnittstelle):** Ist das Ergebnis `grobesVerschuldenOffen`, gibt es zwei Verfeinerungen des groben
+    Verschuldens mit entschiedenen, verschiedenen Ergebnissen: `ja` ergibt `keinAufAntrag`, `nein` die Bagatelle oder die
+    Festsetzung. Die Wertung kommt im Ausdruck genau einmal vor (read-once). -/
+theorem erster_exakt (k : Kalender) : Grundlagen.WertungSchnittstelle.Exakt (erster k) := by
+  intro z ho
+  have ho' : erster k z = .grobesVerschuldenOffen := Decidable.of_not_not ho
+  have hf : festerGrund k z = none := by
+    rcases hfz : festerGrund k z with _ | g
+    · rfl
+    · exfalso
+      unfold erster at ho'
+      rw [hfz] at ho'
+      exact festerGrund_ne_offen k z g hfz ho'
+  have hz : z.keinGrobesVerschulden = .offen ∧ z.antragHerabsetzung = true := by
+    unfold erster at ho'
+    rw [hf] at ho'
+    simp only [] at ho'
+    cases ha : z.antragHerabsetzung <;> cases hk : z.keinGrobesVerschulden <;>
+      simp only [Zahlung.herabsetzungW, ha, hk, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool] at ho' <;>
+      first
+        | exact ⟨rfl, rfl⟩
+        | (split at ho' <;> cases ho')
+        | cases ho'
+  obtain ⟨hk, ha⟩ := hz
+  have hf1 : festerGrund k { z with keinGrobesVerschulden := .ja } = none := (festerGrund_mit k z _).trans hf
+  have hf2 : festerGrund k { z with keinGrobesVerschulden := .nein } = none := (festerGrund_mit k z _).trans hf
+  have e1 : erster k { z with keinGrobesVerschulden := .ja } = .keinAufAntrag := by
+    rw [erster_none k _ hf1, herab_mit_antrag { z with keinGrobesVerschulden := .ja } ha]
+  have e2 : erster k { z with keinGrobesVerschulden := .nein } = .keinWegenBagatelle ∨
+      ∃ c, erster k { z with keinGrobesVerschulden := .nein } = .festgesetzt c := by
+    rw [erster_none k _ hf2, herab_mit_antrag { z with keinGrobesVerschulden := .nein } ha]
+    by_cases hb : zweiProzent z.betragCent < 5000
+    · left
+      simp [hb]
+    · right
+      exact ⟨zweiProzent z.betragCent, by simp [hb]⟩
+  refine ⟨{ z with keinGrobesVerschulden := .ja }, { z with keinGrobesVerschulden := .nein },
+    ⟨.ja, rfl, hk ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩,
+    ⟨.nein, rfl, hk ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩, ?_, ?_, ?_⟩
+  · show erster k { z with keinGrobesVerschulden := .ja } ≠ .grobesVerschuldenOffen
+    rw [e1]; simp
+  · show erster k { z with keinGrobesVerschulden := .nein } ≠ .grobesVerschuldenOffen
+    rcases e2 with h | ⟨c, h⟩ <;> rw [h] <;> simp
+  · show ¬ (erster k { z with keinGrobesVerschulden := .ja } = .grobesVerschuldenOffen ∨
+      erster k { z with keinGrobesVerschulden := .ja } = erster k { z with keinGrobesVerschulden := .nein })
+    rw [e1]
+    rcases e2 with h | ⟨c, h⟩ <;> rw [h] <;> simp
+
+/-- **Satz (Vollständigkeit, `erster`, Schnittstelle):** Ist das grobe Verschulden entschieden, ist das Ergebnis nie
+    `grobesVerschuldenOffen`. -/
+theorem erster_vollstaendig (k : Kalender) : Grundlagen.WertungSchnittstelle.Vollstaendig (erster k) :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro z _ hz ⟨w, rfl, hw⟩
+        have := Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hw hz
+        rw [← this])
+    (erster_exakt k)
+
+/-- **Satz (Monotonie und Exaktheit, `erster`, Schnittstelle):** `erster_monoton` und `erster_exakt`; damit ist das Ergebnis
+    offen genau dann, wenn zwei Verfeinerungen des groben Verschuldens verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem erster_monoton_exakt (k : Kalender) :
+    Grundlagen.WertungSchnittstelle.Monoton (erster k) ∧ Grundlagen.WertungSchnittstelle.Exakt (erster k) :=
+  ⟨erster_monoton k, erster_exakt k⟩
+
+/-- **Satz (feststehend schlägt offen, § 217 Abs 7):** Ohne Antrag auf Herabsetzung ist das grobe Verschulden ohne Belang: Jede
+    Wertung ergibt dasselbe Ergebnis, auch `offen`. -/
+theorem erster_ohne_antrag_unabhaengig (k : Kalender) (z : Zahlung) (h : z.antragHerabsetzung = false)
+    (w : Grundlagen.Wertung.Wertung) :
+    erster k { z with keinGrobesVerschulden := w } = erster k z := by
+  rcases hfz : festerGrund k z with _ | g
+  · rw [erster_none k _ ((festerGrund_mit k z w).trans hfz), erster_none k z hfz,
+      herab_ohne_antrag { z with keinGrobesVerschulden := w } h, herab_ohne_antrag z h]
+  · rw [erster_some k z g hfz, erster_some k _ g ((festerGrund_mit k z w).trans hfz)]
+
+/-- **Beispiel (offenes grobes Verschulden, AP 209c):** Fälligkeitstag Montag 4. Jänner 2027, Rückstand 6 000 Euro, entrichtet am
+    15. Jänner (acht Werktage). Mit Antrag auf Herabsetzung und offenem Verschulden (die Voreinstellung) ist das Ergebnis offen;
+    mit `ja` entfällt der Zuschlag auf Antrag, mit `nein` werden 120 Euro festgesetzt. Ohne Antrag bleibt es bei 120 Euro, was
+    immer zum Verschulden gilt (die Tatsache schlägt das Offene). Bei 1 000 Euro Rückstand und `nein` greift die Bagatellgrenze,
+    bei offenem Verschulden bleibt der Ausgang offen. Was feststeht, schlägt das Offene: Rechtzeitige Zahlung, Aussetzung und
+    fünf Tage mit pünktlicher Vorgeschichte ergeben ihren Grund, auch mit Antrag und offenem Verschulden. -/
+theorem erster_offen_beispiele :
+    let f := tagNr 2027 1 4
+    let z : Zahlung := { betragCent := 600000, faellig := f, entrichtet := tagNr 2027 1 15, antragHerabsetzung := true }
+    z.keinGrobesVerschulden = .offen ∧
+    erster kalender2026 z = .grobesVerschuldenOffen ∧
+    erster kalender2026 { z with keinGrobesVerschulden := .ja } = .keinAufAntrag ∧
+    erster kalender2026 { z with keinGrobesVerschulden := .nein } = .festgesetzt 12000 ∧
+    erster kalender2026 { z with antragHerabsetzung := false } = .festgesetzt 12000 ∧
+    erster kalender2026 { z with betragCent := 100000 } = .grobesVerschuldenOffen ∧
+    erster kalender2026 { z with betragCent := 100000, keinGrobesVerschulden := .nein } = .keinWegenBagatelle ∧
+    erster kalender2026 { z with entrichtet := f } = .keinWeilRechtzeitig ∧
+    erster kalender2026 { z with ausgesetzt := true } = .keinWegenAussetzung ∧
+    erster kalender2026 { z with entrichtet := tagNr 2027 1 8, puenktlichSechsMonate := true } = .keinWegenFuenfTagen ∧
+    erster kalender2026 { z with entrichtet := tagNr 2027 1 8 } = .grobesVerschuldenOffen := by
   decide
 
 /-! ## Zweiter und dritter Säumniszuschlag (§ 217 Abs 3) -/

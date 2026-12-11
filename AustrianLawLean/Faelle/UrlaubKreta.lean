@@ -139,12 +139,16 @@ theorem ruecktritt_mit_pauschale :
     entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann beim
     Schadenersatz als Mitverschulden angerechnet werden. Bei der Preisminderung kann die unterlassene
     Mitteilung nach EuGH C-396/21 Rn 40 berücksichtigt werden; das Modell kürzt (Lesart) nur um die Tage, die eine Meldung erspart hätte: bei drei
-    vermeidbaren Tagen 9 000 Cent, wenn die Meldung nichts begrenzt hätte, bleiben es 36 000 Cent. -/
+    vermeidbaren Tagen 9 000 Cent, wenn die Meldung nichts begrenzt hätte, bleiben es 36 000 Cent. Angenommen: Der Mangel
+    war weder einem unbeteiligten Dritten noch unvermeidbaren, außergewöhnlichen Umständen zuzurechnen (§ 12 Abs 3 Z 2 und 3
+    PRG, beides Wertungen); bleiben sie offen, ist auch der Schadenersatz dem Grunde nach offen. -/
 theorem laerm_preisminderung :
     PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
     PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 3 = 9000 ∧
     PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 0 = 36000 ∧
-    PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
+    PRG.Gewaehrleistung.ersatz
+      { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .nein }
+      = .mitUrlaubsfreude ∧
     PRG.Gewaehrleistung.mitverschuldenAnrechenbar true = true := by
   decide
 

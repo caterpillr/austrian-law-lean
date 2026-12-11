@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Vertragswidrigkeit: Abhilfe, Preisminderung und Schadenersatz (§§ 11, 12 PRG)
 
@@ -126,6 +128,13 @@ nennt aber, anders als § 12 Abs 2 Satz 3 PRG, auch die Preisminderung (siehe Sp
 * **Ausschlussgründe nach Abs 3** (`ausschluss_z1_z2_z3`): Zurechnung an den Reisenden, an einen nicht
   beteiligten Dritten (nur wenn weder vorhersehbar noch vermeidbar) oder unvermeidbare und
   außergewöhnliche Umstände schließen Schadenersatz aus.
+* **Vorhersehbarkeit, Vermeidbarkeit und außergewöhnliche Umstände sind Wertungen** (`ersatz_wie_bisher`,
+  `ersatz_monoton`, `ersatz_exakt`, `ersatz_offen_beispiele`): „Weder vorhersehbar noch vermeidbar“ (Z 2) und
+  „unvermeidbare und außergewöhnliche Umstände“ (Z 3) beurteilt ein Gericht aus den Umständen; im Modell sind
+  es Wertungen mit der Voreinstellung offen. Bleibt eine offen und steht kein anderer Ausschluss fest, ist der
+  Schadenersatz dem Grunde nach offen (`ausschlussOffen`). Steht ein Ausschluss fest (Zurechnung an den
+  Reisenden, Z 1), schlägt das Feststehende das Offene (`ersatz_feststehend_schlaegt_offen`); ebenso, wenn die
+  Z 2 an der Tatsache scheitert, dass der Dritte an den Reiseleistungen beteiligt war.
 * **Selbstabhilfe** (`selbstabhilfe_nur_bei_pflicht`): Der Reisende kann sich nur dann selbst helfen,
   wenn der Veranstalter zur Abhilfe verpflichtet ist.
 * **Unterbringungskosten** (`unterbringung_drei_naechte`): Die Obergrenze der zu tragenden Nächte ist
@@ -136,8 +145,9 @@ nennt aber, anders als § 12 Abs 2 Satz 3 PRG, auch die Preisminderung (siehe Sp
 
 **Annahmen:** (1) Die Angemessenheit der Preisminderung ist Parameter `prozent` je betroffenem Tag
 (0 bis 100); gerechnet wird `preis * betroffeneTage * prozent / (dauer * 100)`, Rundung nach unten.
-(2) Erheblichkeit der Vertragswidrigkeit, Vorhersehbarkeit, Vermeidbarkeit und Zurechnung sind Parameter
-(Beweislast beim Veranstalter, nicht modelliert). (3) Verjährung in Monaten, „weniger als zwei Jahre“
+(2) Erheblichkeit der Vertragswidrigkeit, Zurechnung an den Reisenden und die Beteiligung des Dritten sind Parameter
+(Beweislast beim Veranstalter, nicht modelliert); Vorhersehbarkeit, Vermeidbarkeit und außergewöhnliche Umstände
+sind Wertungen (Voreinstellung offen), die der Aufrufer entscheidet. (3) Verjährung in Monaten, „weniger als zwei Jahre“
 heißt weniger als 24 Monate.
 
 ## Nicht modelliert
@@ -156,6 +166,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.PRG.Gewaehrleistung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Abhilfe und Rücktritt (§ 11) -/
 
@@ -217,9 +229,11 @@ inductive Ersatz where
   | ohneUrlaubsfreude
   /-- Schadenersatz einschließlich der entgangenen Urlaubsfreude (Abs 2 Satz 2). -/
   | mitUrlaubsfreude
+  /-- Ob ein Ausschlussgrund nach Abs 3 vorliegt, hängt an einer offenen Wertung (Z 2 oder Z 3): Das Ergebnis ist offen. -/
+  | ausschlussOffen
   deriving DecidableEq, Repr
 
-/-- Umstände der Vertragswidrigkeit (alles Wertungen oder Beweisergebnisse des Aufrufers). -/
+/-- Umstände der Vertragswidrigkeit (Wertungen oder Beweisergebnisse des Aufrufers). -/
 structure Vertragswidrigkeit where
   /-- Abs 2 Satz 2: erheblich. -/
   erheblich : Bool
@@ -228,21 +242,28 @@ structure Vertragswidrigkeit where
   /-- Abs 3 Z 2: einem Dritten zuzurechnen, der an der Erbringung der Reiseleistungen nicht beteiligt
       ist. -/
   dritterNichtBeteiligt : Bool := false
-  /-- Abs 3 Z 2: und weder vorhersehbar noch vermeidbar. -/
-  wederVorhersehbarNochVermeidbar : Bool := false
-  /-- Abs 3 Z 3: auf unvermeidbare und außergewöhnliche Umstände zurückzuführen. -/
-  unvermeidbarAussergewoehnlich : Bool := false
+  /-- Abs 3 Z 2: und weder vorhersehbar noch vermeidbar. Eine Wertung der Umstände; Voreinstellung offen. -/
+  wederVorhersehbarNochVermeidbar : Wertung := .offen
+  /-- Abs 3 Z 3: auf unvermeidbare und außergewöhnliche Umstände zurückzuführen. Eine Wertung der Umstände; Voreinstellung
+      offen. -/
+  unvermeidbarAussergewoehnlich : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 12 Abs 3: einer der Ausschlussgründe liegt vor. -/
-def schadenersatzAusgeschlossen (v : Vertragswidrigkeit) : Bool :=
-  v.reisendenZuzurechnen || (v.dritterNichtBeteiligt && v.wederVorhersehbarNochVermeidbar) ||
+/-- § 12 Abs 3: Liegt einer der Ausschlussgründe vor? Z 1 und die Beteiligung des Dritten (Z 2) sind Tatsachen, die beiden
+    übrigen Merkmale Wertungen; verknüpft wird mit den Kleene-Operatoren. Steht Z 1 fest, ist das Ergebnis `ja`, auch bei
+    offenen Wertungen; ist der Dritte beteiligt, fällt Z 2 fest weg. -/
+def schadenersatzAusgeschlossenW (v : Vertragswidrigkeit) : Wertung :=
+  Wertung.oder
+    (Wertung.oder (Wertung.ofBool v.reisendenZuzurechnen)
+      (Wertung.und (Wertung.ofBool v.dritterNichtBeteiligt) v.wederVorhersehbarNochVermeidbar))
     v.unvermeidbarAussergewoehnlich
 
-/-- § 12 Abs 2 und 3: Schadenersatz dem Grunde nach. -/
+/-- § 12 Abs 2 und 3: Schadenersatz dem Grunde nach. Bei offenem Ausschlussgrund ist das Ergebnis `ausschlussOffen`. -/
 def ersatz (v : Vertragswidrigkeit) : Ersatz :=
-  if schadenersatzAusgeschlossen v then .ausgeschlossen
-  else if v.erheblich then .mitUrlaubsfreude else .ohneUrlaubsfreude
+  match schadenersatzAusgeschlossenW v with
+  | .ja => .ausgeschlossen
+  | .nein => if v.erheblich then .mitUrlaubsfreude else .ohneUrlaubsfreude
+  | .offen => .ausschlussOffen
 
 /-- § 12 Abs 2 Satz 3: Die Unterlassung der gebotenen Mitteilung (§ 11 Abs 2) kann als Mitverschulden
     angerechnet werden (§ 1304 ABGB). Nur die Möglichkeit, nicht die Höhe. -/
@@ -262,12 +283,16 @@ def verjaehrungsklauselNichtJedenfallsUnwirksam (monate : Nat) : Bool := decide 
     360 Euro; dem Reisenden zuzurechnen: 0. Schadenersatz in allen drei Ausgängen. -/
 example :
     preisminderung 240000 8 4 30 false = 36000 ∧ preisminderung 240000 8 4 30 true = 0 ∧
-    ersatz { erheblich := true } = .mitUrlaubsfreude ∧
-    ersatz { erheblich := false } = .ohneUrlaubsfreude ∧
-    ersatz { erheblich := true, unvermeidbarAussergewoehnlich := true } = .ausgeschlossen ∧
-    ersatz { erheblich := true, dritterNichtBeteiligt := true } = .mitUrlaubsfreude ∧
-    ersatz { erheblich := true, dritterNichtBeteiligt := true,
-             wederVorhersehbarNochVermeidbar := true } = .ausgeschlossen := by
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .nein }
+      = .mitUrlaubsfreude ∧
+    ersatz { erheblich := false, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .nein }
+      = .ohneUrlaubsfreude ∧
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .ja }
+      = .ausgeschlossen ∧
+    ersatz { erheblich := true, dritterNichtBeteiligt := true, wederVorhersehbarNochVermeidbar := .nein,
+             unvermeidbarAussergewoehnlich := .nein } = .mitUrlaubsfreude ∧
+    ersatz { erheblich := true, dritterNichtBeteiligt := true, wederVorhersehbarNochVermeidbar := .ja,
+             unvermeidbarAussergewoehnlich := .nein } = .ausgeschlossen := by
   decide
 
 /-- Beispiele zur unterlassenen Mitteilung (EuGH C-396/21 Rn 40 und 41): Lärm an 4 von 8 Tagen, Preis
@@ -353,29 +378,28 @@ theorem preisminderungMitMitteilung_le (preis dauer betroffen prozent : Nat) (z 
   · exact Nat.le_refl _
 
 /-- Befund (§ 12 Abs 2 Satz 2): Entgangene Urlaubsfreude wird nur bei erheblicher Vertragswidrigkeit
-    ersetzt und nie, wenn ein Ausschlussgrund nach Abs 3 vorliegt. -/
+    ersetzt und nie, wenn ein Ausschlussgrund nach Abs 3 vorliegt oder offen ist: Es steht fest, dass keiner vorliegt. -/
 theorem ersatz_urlaubsfreude_nur_bei_erheblichkeit (v : Vertragswidrigkeit)
     (h : ersatz v = .mitUrlaubsfreude) :
-    v.erheblich = true ∧ schadenersatzAusgeschlossen v = false := by
+    v.erheblich = true ∧ schadenersatzAusgeschlossenW v = .nein := by
   unfold ersatz at h
-  split at h
-  · simp at h
-  · rename_i hn
-    split at h
-    · rename_i he
-      exact ⟨he, by simpa using hn⟩
-    · simp at h
+  cases hw : schadenersatzAusgeschlossenW v <;> rw [hw] at h <;> simp at h
+  exact ⟨by simpa using h, rfl⟩
 
-/-- Befund (§ 12 Abs 3): Jeder der drei Ausschlussgründe schließt den Schadenersatz aus. -/
+/-- Befund (§ 12 Abs 3): Jeder der drei Ausschlussgründe schließt den Schadenersatz aus (Wertungen mit `ja`). -/
 theorem ausschluss_z1_z2_z3 (v : Vertragswidrigkeit) :
     (v.reisendenZuzurechnen = true → ersatz v = .ausgeschlossen) ∧
-    (v.dritterNichtBeteiligt = true → v.wederVorhersehbarNochVermeidbar = true →
+    (v.dritterNichtBeteiligt = true → v.wederVorhersehbarNochVermeidbar = .ja →
       ersatz v = .ausgeschlossen) ∧
-    (v.unvermeidbarAussergewoehnlich = true → ersatz v = .ausgeschlossen) := by
+    (v.unvermeidbarAussergewoehnlich = .ja → ersatz v = .ausgeschlossen) := by
   refine ⟨?_, ?_, ?_⟩
-  · intro h; simp [ersatz, schadenersatzAusgeschlossen, h]
-  · intro h1 h2; simp [ersatz, schadenersatzAusgeschlossen, h1, h2]
-  · intro h; simp [ersatz, schadenersatzAusgeschlossen, h]
+  · intro h; simp [ersatz, schadenersatzAusgeschlossenW, h, Wertung.oder, Wertung.ofBool]
+  · intro h1 h2
+    simp only [ersatz, schadenersatzAusgeschlossenW, h1, h2, Wertung.ofBool, Wertung.und]
+    cases v.reisendenZuzurechnen <;> cases v.unvermeidbarAussergewoehnlich <;> simp [Wertung.oder]
+  · intro h; simp [ersatz, schadenersatzAusgeschlossenW, h, Wertung.oder]
+    cases v.reisendenZuzurechnen <;> cases v.dritterNichtBeteiligt <;> cases v.wederVorhersehbarNochVermeidbar <;>
+      simp [Wertung.und, Wertung.ofBool]
 
 /-- Befund (§ 11 Abs 4): Selbstabhilfe setzt die Abhilfepflicht des Veranstalters voraus. -/
 theorem selbstabhilfe_nur_bei_pflicht (a b c : Bool) : selbstabhilfe false a b c = false := by
@@ -400,5 +424,126 @@ theorem haftungsbeschraenkung_unwirksam : haftungsbeschraenkungWirksam = false :
 theorem verjaehrung_unter_zwei_jahren_unwirksam (m : Nat) (h : m < 24) :
     verjaehrungsklauselNichtJedenfallsUnwirksam m = false := by
   simp [verjaehrungsklauselNichtJedenfallsUnwirksam, Nat.not_le.2 h]
+
+/-! ## Offene Wertungen: Vorhersehbarkeit, Vermeidbarkeit, außergewöhnliche Umstände -/
+
+/-- **Satz (Verhalten wie bisher):** Sind beide Wertungen entschieden, rechnet `ersatz` wie die frühere Bool-Fassung
+    (`ja` als `true`): Ausgeschlossen bei Zurechnung an den Reisenden, bei einem nicht beteiligten Dritten und weder
+    vorhersehbar noch vermeidbar oder bei unvermeidbaren außergewöhnlichen Umständen; sonst mit oder ohne Urlaubsfreude
+    nach der Erheblichkeit. -/
+theorem ersatz_wie_bisher (v : Vertragswidrigkeit) (h1 : v.wederVorhersehbarNochVermeidbar ≠ .offen)
+    (h2 : v.unvermeidbarAussergewoehnlich ≠ .offen) :
+    ersatz v =
+      if v.reisendenZuzurechnen || (v.dritterNichtBeteiligt && decide (v.wederVorhersehbarNochVermeidbar = .ja)) ||
+          decide (v.unvermeidbarAussergewoehnlich = .ja) then .ausgeschlossen
+      else if v.erheblich then .mitUrlaubsfreude else .ohneUrlaubsfreude := by
+  unfold ersatz schadenersatzAusgeschlossenW
+  cases hw1 : v.wederVorhersehbarNochVermeidbar <;> cases hw2 : v.unvermeidbarAussergewoehnlich <;>
+    cases hz : v.reisendenZuzurechnen <;> cases hd : v.dritterNichtBeteiligt <;> cases hx : v.erheblich <;>
+    simp_all [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen, § 12 Abs 3 Z 1 und Z 2):** Ist der Schadenersatz wegen Zurechnung an den Reisenden
+    ausgeschlossen, ist er es, auch wenn Z 2 und Z 3 offen sind. Ebenso hängt Z 2 nicht an der offenen Wertung, wenn der
+    Dritte an den Reiseleistungen beteiligt war: Dann entscheidet allein Z 3. -/
+theorem ersatz_feststehend_schlaegt_offen (v : Vertragswidrigkeit) :
+    (v.reisendenZuzurechnen = true → ersatz v = .ausgeschlossen) ∧
+    (v.reisendenZuzurechnen = false → v.dritterNichtBeteiligt = false → v.unvermeidbarAussergewoehnlich = .nein →
+      ersatz v = if v.erheblich then .mitUrlaubsfreude else .ohneUrlaubsfreude) := by
+  refine ⟨(ausschluss_z1_z2_z3 v).1, ?_⟩
+  intro h1 h2 h3
+  simp [ersatz, schadenersatzAusgeschlossenW, h1, h2, h3, Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- Die Vertragswidrigkeit als Eingabe: `v'` verfeinert `v`, wenn es sich nur in den beiden Wertungen unterscheidet und diese
+    verfeinert; entschieden heißt: keine der beiden Wertungen ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Vertragswidrigkeit :=
+  ⟨fun v v' => ∃ a b, v' = { v with wederVorhersehbarNochVermeidbar := a, unvermeidbarAussergewoehnlich := b } ∧
+      Wertung.Verfeinert v.wederVorhersehbarNochVermeidbar a ∧ Wertung.Verfeinert v.unvermeidbarAussergewoehnlich b,
+   fun v => v.wederVorhersehbarNochVermeidbar ≠ .offen ∧ v.unvermeidbarAussergewoehnlich ≠ .offen⟩
+
+/-- Der Schadenersatz als flacher Ergebnistyp mit dem Offen-Ausgang `Ersatz.ausschlussOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ersatz :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ersatz.ausschlussOffen
+
+/-- Hilfssatz: Die Ausschlussprüfung ist exakt und monoton (aus den Kombinatoren: `Exakt.ofBool_oder`, `Exakt.ofBool_und`,
+    `Exakt.prod_oder`, `Exakt.zerlegt`). -/
+private theorem ausschluss_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton schadenersatzAusgeschlossenW ∧
+    Grundlagen.WertungSchnittstelle.Exakt schadenersatzAusgeschlossenW := by
+  have hfix : ∀ v v' : Vertragswidrigkeit, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert v v' →
+      (fun p : Wertung × Wertung => Wertung.oder (Wertung.oder (Wertung.ofBool v'.reisendenZuzurechnen)
+        (Wertung.und (Wertung.ofBool v'.dritterNichtBeteiligt) p.1)) p.2) =
+      (fun p : Wertung × Wertung => Wertung.oder (Wertung.oder (Wertung.ofBool v.reisendenZuzurechnen)
+        (Wertung.und (Wertung.ofBool v.dritterNichtBeteiligt) p.1)) p.2) := by
+    rintro v _ ⟨a, b, rfl, _, _⟩; rfl
+  refine ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (v : Vertragswidrigkeit) (p : Wertung × Wertung) => Wertung.oder (Wertung.oder
+        (Wertung.ofBool v.reisendenZuzurechnen) (Wertung.und (Wertung.ofBool v.dritterNichtBeteiligt) p.1)) p.2)
+      (r := fun (v : Vertragswidrigkeit) => (v.wederVorhersehbarNochVermeidbar, v.unvermeidbarAussergewoehnlich))
+      (fun v p p' h => Wertung.oder_mono (Wertung.oder_mono (Wertung.verfeinert_refl _)
+        (Wertung.und_mono (Wertung.verfeinert_refl _) h.1)) h.2)
+      hfix (by rintro v _ ⟨a, b, rfl, ha, hb⟩; exact ⟨ha, hb⟩),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (v : Vertragswidrigkeit) (p : Wertung × Wertung) => Wertung.oder (Wertung.oder
+        (Wertung.ofBool v.reisendenZuzurechnen) (Wertung.und (Wertung.ofBool v.dritterNichtBeteiligt) p.1)) p.2)
+      (r := fun (v : Vertragswidrigkeit) => (v.wederVorhersehbarNochVermeidbar, v.unvermeidbarAussergewoehnlich))
+      (fun v => Grundlagen.WertungSchnittstelle.Exakt.prod_oder Wertung.verfeinert_refl Wertung.verfeinert_refl
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung))
+        Grundlagen.WertungSchnittstelle.exakt_wertung)
+      hfix (fun v c h => ⟨{ v with wederVorhersehbarNochVermeidbar := c.1, unvermeidbarAussergewoehnlich := c.2 },
+        ⟨c.1, c.2, rfl, h.1, h.2⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `ersatz`, Schnittstelle):** Entscheidet man die beiden Wertungen, verfeinert sich der
+    Schadenersatz: `ausschlussOffen` darf sich entscheiden, Entschiedenes bleibt. Und er ist genau dann offen, wenn zwei
+    Verfeinerungen der Wertungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Der Beweis folgt aus
+    `Grundlagen.WertungSchnittstelle.flach_monoton_exakt` und der Zerlegung der Ausschlussprüfung. -/
+theorem ersatz_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton ersatz ∧ Grundlagen.WertungSchnittstelle.Exakt ersatz := by
+  obtain ⟨hm, he⟩ := ausschluss_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Ersatz.ausschlussOffen schadenersatzAusgeschlossenW
+    (fun _ => .ausgeschlossen) (fun v => if v.erheblich then .mitUrlaubsfreude else .ohneUrlaubsfreude)
+    (fun v => by unfold ersatz; cases schadenersatzAusgeschlossenW v <;> rfl) hm he
+    (fun _ _ _ => rfl) (by rintro v _ ⟨a, b, rfl, _, _⟩; rfl)
+    (fun _ => by simp) (fun v => by split <;> simp)
+    (fun v _ => by split <;> simp)
+
+/-- **Satz (Monotonie, `ersatz`):** Aus `ersatz_monoton_exakt`. -/
+theorem ersatz_monoton : Grundlagen.WertungSchnittstelle.Monoton ersatz := ersatz_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `ersatz`):** Aus `ersatz_monoton_exakt`. -/
+theorem ersatz_exakt : Grundlagen.WertungSchnittstelle.Exakt ersatz := ersatz_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `ersatz`, Schnittstelle):** Sind beide Wertungen entschieden, ist der Schadenersatz nie
+    `ausschlussOffen`. -/
+theorem ersatz_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig ersatz :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro v _ ⟨h1, h2⟩ ⟨a, b, rfl, ha, hb⟩
+        rw [← Wertung.gleich_wenn_bestimmt ha h1, ← Wertung.gleich_wenn_bestimmt hb h2])
+    ersatz_exakt
+
+/-- **Beispiel (offene Wertungen, AP 209c):** Bei der Voreinstellung (beide Wertungen offen) und ohne feststehenden Ausschluss
+    ist der Schadenersatz offen. Zurechnung an den Reisenden schließt aus, auch bei offenen Wertungen. Ist der Dritte beteiligt,
+    entscheidet allein Z 3. Ist er nicht beteiligt, entscheidet Z 2 (`ja`: ausgeschlossen; `nein`: Z 3 entscheidet). Jede
+    Wertung allein kann ausschließen (`ja`), oder offen halten (`offen`), oder nicht ausschließen (`nein`). -/
+theorem ersatz_offen_beispiele :
+    ({ erheblich := true } : Vertragswidrigkeit).wederVorhersehbarNochVermeidbar = .offen ∧
+    ({ erheblich := true } : Vertragswidrigkeit).unvermeidbarAussergewoehnlich = .offen ∧
+    ersatz { erheblich := true } = .ausschlussOffen ∧
+    ersatz { erheblich := true, reisendenZuzurechnen := true } = .ausgeschlossen ∧
+    ersatz { erheblich := true, dritterNichtBeteiligt := true, unvermeidbarAussergewoehnlich := .nein } = .ausschlussOffen ∧
+    ersatz { erheblich := true, dritterNichtBeteiligt := true, wederVorhersehbarNochVermeidbar := .ja } = .ausgeschlossen ∧
+    ersatz { erheblich := true, dritterNichtBeteiligt := true, wederVorhersehbarNochVermeidbar := .nein,
+             unvermeidbarAussergewoehnlich := .nein } = .mitUrlaubsfreude ∧
+    ersatz { erheblich := false, dritterNichtBeteiligt := true, wederVorhersehbarNochVermeidbar := .nein,
+             unvermeidbarAussergewoehnlich := .nein } = .ohneUrlaubsfreude ∧
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .offen, unvermeidbarAussergewoehnlich := .nein }
+      = .mitUrlaubsfreude ∧
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .offen }
+      = .ausschlussOffen ∧
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .offen, unvermeidbarAussergewoehnlich := .ja }
+      = .ausgeschlossen ∧
+    ersatz { erheblich := true, reisendenZuzurechnen := true, unvermeidbarAussergewoehnlich := .offen }
+      = .ausgeschlossen := by
+  decide
 
 end AustrianLawLean.PRG.Gewaehrleistung

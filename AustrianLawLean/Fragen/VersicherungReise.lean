@@ -98,13 +98,17 @@ open PRG.Gewaehrleistung in
     Preisminderung kann deshalb gekürzt werden, aber nur, wenn eine Meldung die Dauer begrenzt hätte (EuGH
     C-396/21, Rn 40); wie hoch die Kürzung ausfällt, sagt der EuGH nicht, das Modell zieht als Lesart die Tage ab, die die Meldung erspart hätte: Hätte der Reiseleiter den Strom nach einem Tag wieder eingeschaltet (drei Tage
     vermeidbar), blieben 90 Euro; hätte eine Meldung nichts geändert, bleiben die 360 Euro. Bei erheblichem
-    Mangel kommt beim Schadenersatz der Ersatz der entgangenen Urlaubsfreude dazu. -/
+    Mangel kommt beim Schadenersatz der Ersatz der entgangenen Urlaubsfreude dazu. Angenommen: Der Mangel war nicht auf einen
+    unbeteiligten Dritten zurückzuführen, den man weder vorhersehen noch vermeiden konnte, und nicht auf unvermeidbare,
+    außergewöhnliche Umstände (§ 12 Abs 3 Z 2 und 3 PRG; beides Wertungen). Bleiben sie offen, ist auch der Schadenersatz dem
+    Grunde nach offen. -/
 theorem frage_preisminderung_pauschalreise :
     preisminderung 240000 8 4 30 false = 36000 ∧
     preisminderungMitMitteilung 240000 8 4 30 false true 3 = 9000 ∧
     preisminderungMitMitteilung 240000 8 4 30 false true 0 = 36000 ∧
     mitverschuldenAnrechenbar true = true ∧
-    ersatz { erheblich := true } = .mitUrlaubsfreude := by
+    ersatz { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .nein }
+      = .mitUrlaubsfreude := by
   decide
 
 end AustrianLawLean.Fragen.VersicherungReise

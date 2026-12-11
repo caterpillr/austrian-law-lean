@@ -160,9 +160,11 @@ theorem eva_marke :
 
 /-- Der Gratis-Kaffee: Z 20 des Anhangs. Dass die Ankündigung unter Z 20 fällt (Gesamteindruck „gratis“
     trotz Kopplung an das Menü), ist hier Tatsache, nicht aus einer Entscheidung abgeleitet (siehe
-    Abschnitt „Nicht modelliert“, 4 Ob 76/24s Rn 27). -/
+    Abschnitt „Nicht modelliert“, 4 Ob 76/24s Rn 27). Angenommen (Wertung): Die Ankündigung verletzt die berufliche
+    Sorgfalt (`sorgfaltswidrig := .ja`); für die Ansprüche bei einer Praktik des Anhangs spielt sie keine Rolle, bei offener
+    Wertung bliebe das Ergebnis dasselbe. -/
 def gratisKaffee : Praktik :=
-  { anhangZiffer := some ⟨20, 0⟩, sorgfaltswidrig := true, beeinflusstVerbraucher := true,
+  { anhangZiffer := some ⟨20, 0⟩, sorgfaltswidrig := .ja, beeinflusstVerbraucher := true,
     beeintraechtigtWettbewerb := true }
 
 /-- Teil 2: Der Gratis-Kaffee ist jedenfalls irreführend (Z 20); Eva als Mitbewerberin, die
@@ -174,12 +176,13 @@ def gratisKaffee : Praktik :=
     Rolle). -/
 theorem leo_gratis_kaffee :
     einordnung gratisKaffee = .schwarzeListeIrrefuehrend ∧
-    unterlassungsanspruch gratisKaffee = true ∧
+    unterlassungsanspruchW gratisKaffee = .ja ∧
+    unterlassungsanspruchW { gratisKaffee with sorgfaltswidrig := .offen } = .ja ∧
     darfKlagen { gleichartig := .ja } .mitbewerber .p2 = some .ja ∧
     darfKlagen {} .mitbewerber .p2 = some .offen ∧
     darfKlagen {} .kammerOderBehoerde .p2 = some .ja ∧
     darfKlagen {} .vki .p2 = some .ja ∧
-    verbraucherersatz gratisKaffee true = true ∧
+    verbraucherersatzW gratisKaffee true = .ja ∧
     unternehmerersatz .p2 = true := by
   decide
 
