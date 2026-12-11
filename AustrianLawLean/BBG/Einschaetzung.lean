@@ -13,8 +13,9 @@ Zitate:
 * **§ 1 Abs 2 BBG:** „Unter Behinderung im Sinne dieses Bundesgesetzes ist die Auswirkung einer nicht nur vorübergehenden
   körperlichen, geistigen oder psychischen Funktionsbeeinträchtigung oder Beeinträchtigung der Sinnesfunktionen zu verstehen,
   die geeignet ist, die Teilhabe am Leben in der Gesellschaft zu erschweren. Als nicht nur vorübergehend gilt ein Zeitraum von
-  mehr als voraussichtlich sechs Monaten.“ § 1 der Einschätzungsverordnung sagt dasselbe für die Verordnung („[…] zu
-  erschweren. Als nicht nur vorübergehend gilt ein Zeitraum von mehr als voraussichtlich sechs Monaten.“).
+  mehr als voraussichtlich sechs Monaten.“ § 1 der Einschätzungsverordnung hat dieselbe Dauer und nennt zusätzlich die
+  Teilhabe „insbesondere am allgemeinen Erwerbsleben“ („[…] zu erschweren. Als nicht nur vorübergehend gilt ein Zeitraum von
+  mehr als voraussichtlich sechs Monaten.“).
 * **§ 2 Abs 1 Einschätzungsverordnung:** „Die Auswirkungen der Funktionsbeeinträchtigungen sind als Grad der Behinderung zu
   beurteilen. Der Grad der Behinderung wird nach Art und Schwere der Funktionsbeeinträchtigung in festen Sätzen oder
   Rahmensätzen in der Anlage dieser Verordnung festgelegt.“
@@ -61,7 +62,8 @@ teilbaren“ (1 Treffer, VwGH 93/09/0375 zum Heeresversorgungsgesetz, nicht eins
   Zehnersätze; der Satz betrifft Werte, die nicht in Zehnern vorliegen.
 * **Nicht addieren heißt nicht kleiner (`gesamtgrad_nie_unter_hoechstem`, Lesart):** Der Gesamtgrad ist nie kleiner als der
   höchste Einzelwert, weil § 3 Abs 2 von ihm „auszugehen“ und nur eine Erhöhung zu prüfen anordnet. Zwei Beeinträchtigungen von
-  je 30 vH ergeben nicht 60 vH (`zweimal_dreissig_nicht_sechzig`).
+  je 30 vH ergeben nicht von selbst 60 vH: ohne Erhöhung 30 vH; was darüber liegt, entscheidet das Gutachten
+  (`zweimal_dreissig_nicht_sechzig`).
 * **Ob zwei mittlere Beeinträchtigungen die Schwelle von 50 vH erreichen, entscheidet nur das Gutachten
   (`zweimal_dreissig_offen`):** Bei zwei Werten unter 50 vH ist das Ergebnis offen, nicht „nein“; ist der höchste Wert schon 50 vH,
   steht die Schwelle fest (`hoechster_genuegt`), bei einer einzigen Beeinträchtigung unter 50 vH steht fest, dass sie nicht
