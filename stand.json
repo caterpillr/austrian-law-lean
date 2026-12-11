@@ -16786,8 +16786,9 @@
       "nummer": "1",
       "dokumentnummer": "NOR40249159",
       "dateien": [
-        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean",
-        "AustrianLawLean/ZDG/Dauer.lean"
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/ZDG/Dauer.lean",
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
       ],
       "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert"
     },
@@ -19717,6 +19718,7 @@
       "nummer": "61",
       "dokumentnummer": "NOR12029604",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ],
       "notiz": "zitiert (Übergangsrecht)"
@@ -32634,6 +32636,7 @@
       "nummer": "50",
       "dokumentnummer": "NOR40278241",
       "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
         "AustrianLawLean/FPG/Abschiebung.lean"
       ],
       "notiz": "Verbot der Abschiebung in einen Staat (Zielstaat)"
@@ -32759,7 +32762,8 @@
       "dokumentnummer": "NOR40278255",
       "dateien": [
         "AustrianLawLean/FPG/Schubhaft.lean",
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Gelinderes Mittel; Abs 4 Unterkunft"
     },
@@ -32770,7 +32774,8 @@
       "nummer": "80",
       "dokumentnummer": "NOR40278258",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Dauer der Schubhaft"
     },
@@ -32781,7 +32786,8 @@
       "nummer": "81",
       "dokumentnummer": "NOR40278259",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Sonderbestimmungen für Minderjährige, Freilassung"
     },
@@ -36677,7 +36683,8 @@
       "nummer": "22",
       "dokumentnummer": "NOR40147707",
       "dateien": [
-        "AustrianLawLean/EAVG/Strafe.lean"
+        "AustrianLawLean/EAVG/Strafe.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
     },
@@ -44861,6 +44868,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR12029542",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Analogieverbot.lean"
       ],
       "notiz": "Abs 1 zitiert; Abs 2 (Rückwirkungsverbot) nicht modelliert"
@@ -44872,6 +44880,7 @@
       "nummer": "7",
       "dokumentnummer": "NOR12016938",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Analogieverbot.lean"
       ],
       "notiz": "Abs 1 zitiert"
@@ -46643,9 +46652,15 @@
       "nummer": "0",
       "dokumentnummer": "NOR40233921",
       "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
         "AustrianLawLean/EMRK/Diskriminierung.lean",
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
         "AustrianLawLean/EMRK/Freiheit.lean",
-        "AustrianLawLean/EMRK/Wahlen.lean"
+        "AustrianLawLean/EMRK/Leben.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
       ],
       "notiz": "Rang: Verfassungsbestimmung (BVG BGBl. Nr. 59/1964)"
     },
@@ -46678,7 +46693,10 @@
       "nummer": "0",
       "dokumentnummer": "NOR11000973",
       "dateien": [
-        "AustrianLawLean/EMRK/Ehegatten.lean"
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/EMRK/Ehegatten.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
       ],
       "notiz": "Verfassungsbestimmung; Erklärungen Österreichs betreffen Art 2 bis 4, nicht Art 5"
     },
@@ -47297,7 +47315,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR12016936",
       "dateien": [
-        "AustrianLawLean/EMRK/Freiheit.lean"
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Abs 1 bis 5; Recht auf Freiheit und Sicherheit"
     },
@@ -47319,6 +47338,7 @@
       "nummer": "0",
       "dokumentnummer": "NOR11000467",
       "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
         "AustrianLawLean/EMRK/Freiheit.lean"
       ],
       "notiz": "Gesetzesübersicht; Verfassungsbestimmung"
@@ -47334,6 +47354,253 @@
         "AustrianLawLean/GRBG/Beschwerde.lean"
       ],
       "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000795",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Erklärungen und Vorbehalte"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "85",
+      "dokumentnummer": "NOR12006853",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Todesstrafe ist abgeschafft"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016887",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verbot der Kollektivausweisung"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016933",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Recht auf Leben"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016934",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Verbot der Folter"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016935",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Verbot der Sklaverei und der Zwangsarbeit"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12016937",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean"
+      ],
+      "notiz": "Recht auf ein faires Verfahren"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR12016944",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Recht auf wirksame Beschwerde"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR12016946",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Abs 2: nicht außer Kraft zu setzende Rechte"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016956",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016957",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Todesstrafe in Kriegszeiten"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016965",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verfahrensrechtliche Garantien bei Ausweisung"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016966",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Rechtsmittel in Strafsachen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016967",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Entschädigung bei Fehlurteilen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016968",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Verbot der Doppelbestrafung"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062432",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062433",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verbot des Abweichens"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "144",
+      "dokumentnummer": "NOR40139706",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Beschwerde gegen Erkenntnisse der Verwaltungsgerichte"
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40189032",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Fristen der Beschwerde"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205632",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Zusammentreffen mehrerer strafbarer Handlungen"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "83",
+      "dokumentnummer": "NOR40211947",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Gesetzlicher Richter (Abs 2)"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40256924",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung"
     }
   ],
   "judikatur": [
@@ -53152,7 +53419,8 @@
       "norm": "FPG §80",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ]
     },
     {
@@ -57697,6 +57965,103 @@
         "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
       ],
       "notiz": "RS0110492: Frist beginnt bei Vertretung erst mit Zustellung an den Verteidiger"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH B711/94 (Art 3 nicht abwägbar, Abschiebung), U2131/2012 (Ergänzung zur Mindestschwere), E300/2022 (Abschiebung und Art 3); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "VfGH B1452/03 („unbedingt erforderlich“ als strenge Verhältnismäßigkeitsprüfung, Schusswaffengebrauch), B711/94 (Todesstrafe); G229/2023 nur als Verweis (Leitsatz gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "VfGH B967/2012 (notärztlicher Dienst auf vertraglicher Grundlage: Art 4 Abs 2 nicht anwendbar), G152/2024 (Analogie zu Art 4 Abs 3 lit a)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G1743/2023 (Verfahrensdauer, keine feste Zahl), B4/01, B304/04, G407/2016, G299/2022: Katalog der Garantien, Öffentlichkeit, Frist"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G94/2017 (lex mitior), G72/2014, G368/2020: Rückwirkungsverbot und Strafhöhe"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G1743/2023: wirksame Beschwerde bei überlanger Dauer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G235/2015 (Haft nach Freispruch ist kein Fehlurteil im Sinn des Art 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/Praxisfaelle/Doppelverfolgung.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH E3995/2024 (Praxisfall 21), E2917/2020 (endgültig), E507/2017, E1698/2017 (komplementäre Verfahren), G9/96 und G275/96 (Erklärung Österreichs ungültig), G45/2025 (zivilrechtlicher Charakter), G609/2023"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art83",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "VfGH B2300/95: Verletzung des Rechts auf den gesetzlichen Richter bei Verletzung der Vorlagepflicht (obiter, im Anlassfall keine Verletzung; acte clair)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art144",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "VfGH B711/94, E2917/2020: Beschwerde gegen Erkenntnisse der Verwaltungsgerichte; Abtretung an den VwGH"
     }
   ],
   "abdeckung": [
