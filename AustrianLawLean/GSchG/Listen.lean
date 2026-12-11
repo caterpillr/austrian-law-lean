@@ -121,6 +121,10 @@ erforderliche Personenzahl des § 13 Abs 5 wird als Bruch gerechnet (`lesarten_h
   Streichung durch den Präsidenten (§ 13 Abs 2 bis 4, 6 Satz 1), die Höhe der Ordnungsstrafe im Einzelfall, der Kostenersatz und die
   Entscheidung über den Einspruch (§ 16 Abs 1 Satz 2, Abs 2 und 3), die Gebühren (§ 17, Gebührenanspruchsgesetz), Jugendstrafsachen
   (§ 18).
+* Die Übersendung der Beschwerden und des Verzeichnisses und die Mitteilung der Entscheidungen an den Präsidenten des
+  Gerichtshofs (§ 10 Abs 1 und 3).
+* Inkrafttreten und Übergang (§ 20) und Vollziehung (§ 21): Die Stichtage des § 20 Abs 1 bis 1d liegen alle vor dem
+  1. Jänner 2017; die Beispiele rechnen ab 2026 und damit nur mit der geltenden Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 -/

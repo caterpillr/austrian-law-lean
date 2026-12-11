@@ -14,14 +14,14 @@ namespace AustrianLawLean.Fragen.Schoeffen
 
 open GSchG.Berufung in
 /-- **Frage:** Ich bin am 1. Jänner 2002 geboren und wurde 2026 für die Jahreslisten 2027 und 2028 ausgelost. Bin ich nicht zu jung? Mein Bruder ist am 2. Jänner 2002 geboren.
-    **Antwort:** Nein, Sie sind nicht zu jung: Maßgeblich ist, ob das 25. Lebensjahr „zu Beginn des ersten Jahres“ vollendet ist (§ 1 Abs 2 GSchG), und das ist es am 1. Jänner 2027 nach § 903 Satz 1 ABGB mit dem Anfang Ihres Geburtstags (Lesart des Moduls; rechnet man erst mit dem Ablauf des Geburtstags, wäre es anders, und nur Neujahrskinder trifft das, `lesart_nur_fuer_neujahr`). Ihr Bruder ist für 2027 zu jung. -/
+    **Antwort:** Nein, nicht zu jung: Maßgeblich ist, ob das 25. Lebensjahr „zu Beginn des ersten Jahres“ vollendet ist (§ 1 Abs 2 GSchG), und das ist es am 1. Jänner 2027 nach § 903 Satz 1 ABGB mit dem Anfang des Geburtstags (Lesart des Moduls; rechnet man erst mit dem Ablauf des Geburtstags, wäre es anders, und nur Neujahrskinder trifft das, `lesart_nur_fuer_neujahr`). Der Bruder ist für 2027 zu jung. -/
 theorem frage_neujahrskind :
     mindestalterErreicht ⟨2002, 1, 1⟩ 2027 = true ∧ mindestalterErreicht ⟨2002, 1, 2⟩ 2027 = false := by
   decide
 
 open GSchG.Berufung in
 /-- **Frage:** Ich werde im März 2027 65 Jahre alt und wurde für 2027 und 2028 ausgelost. Bin ich wegen meines Alters ausgeschlossen?
-    **Antwort:** Nein. Die Grenze von 65 Jahren gilt nur „zu Beginn des ersten Jahres“ (§ 1 Abs 2 GSchG); am 1. Jänner 2027 sind Sie noch 64. Ende 2028 sind Sie 66 (`alter_waehrend_der_dienstzeit`: während der zwei Jahre höchstens 66). Ob Sie einen Befreiungsgrund nach § 4 haben, ist eine eigene Frage. Annahme: geboren am 10. März 1962. -/
+    **Antwort:** Nein. Die Grenze von 65 Jahren gilt nur „zu Beginn des ersten Jahres“ (§ 1 Abs 2 GSchG); am 1. Jänner 2027 ist die Person noch 64, Ende 2028 ist sie 66 (`alter_waehrend_der_dienstzeit`: während der zwei Jahre höchstens 66). Ob ein Befreiungsgrund nach § 4 vorliegt, ist eine eigene Frage. Annahme: geboren am 10. März 1962. -/
 theorem frage_vierundsechzig :
     alterPasst ⟨1962, 3, 10⟩ 2027 = true ∧ Grundlagen.Datum.lebensalter ⟨1962, 3, 10⟩ ⟨2028, 12, 31⟩ = 66 := by
   decide
@@ -36,7 +36,7 @@ theorem frage_alleinerziehend :
 
 open GSchG.Berufung in
 /-- **Frage:** Ich bin Ärztin mit eigener Ordination. Werde ich deshalb befreit?
-    **Antwort:** Nein, nicht schon wegen des Berufs: Das GSchG hat die früheren Ausnahmen für Ärzte nicht übernommen, und auch einem Arzt ist das Amt grundsätzlich zuzumuten (VwGH 2000/19/0154). Befreit wird auf Antrag, wer in den vorangegangenen Jahreslisten gedient hat (§ 4 Z 1), oder bei einer unverhältnismäßigen Belastung im Einzelfall oder einer schwerwiegenden, nicht anders abwendbaren Gefährdung öffentlicher Interessen (§ 4 Z 2); das sind Wertungen. Annahmen für das „Nein“: nicht gedient, keine Gefährdung öffentlicher Interessen (`lageAus`). Ist offen, ob auf Ihre Mitarbeit aus besonders gelagerten Umständen nicht verzichtet werden kann, bleibt auch die Befreiung offen; ebenso, wenn die Gefährdung öffentlicher Interessen offen ist. -/
+    **Antwort:** Nein, nicht schon wegen des Berufs: Das GSchG hat die früheren Ausnahmen für Ärzte nicht übernommen, und auch einem Arzt ist das Amt grundsätzlich zuzumuten (VwGH 2000/19/0154). Befreit wird auf Antrag, wer in den vorangegangenen Jahreslisten gedient hat (§ 4 Z 1), oder bei einer unverhältnismäßigen Belastung im Einzelfall oder einer schwerwiegenden, nicht anders abwendbaren Gefährdung öffentlicher Interessen (§ 4 Z 2); das sind Wertungen. Annahmen für das „Nein“: nicht gedient, keine Gefährdung öffentlicher Interessen (`lageAus`). Ist offen, ob auf die Mitarbeit aus besonders gelagerten Umständen nicht verzichtet werden kann, bleibt auch die Befreiung offen; ebenso, wenn die Gefährdung öffentlicher Interessen offen ist. -/
 theorem frage_aerztin :
     befreiung (lageAus [.beruf]) = .nichtBefreit ∧ befreiung (lageAus [.beruf, .unverzichtbar .offen]) = .offen ∧
     befreiung { lageAus [.beruf] with gefaehrdung := .offen } = .offen := by
