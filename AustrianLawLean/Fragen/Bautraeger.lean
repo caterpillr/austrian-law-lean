@@ -33,10 +33,10 @@ theorem frage_ruecktritt_sechs_wochen :
     pruefen none (some 30) 42 = .rechtzeitig := by decide
 
 open BTVG.Ratenplan in
-/-- **Frage:** Die Gesamtanlage ist fertig, die Rate nach Fertigstellung der Gesamtanlage (§ 10 Abs 2 Z 2 lit f BTVG) ist nach Ratenplan B fällig. Der Bauträger behebt Mängel in meiner Wohnung aber nicht. Muss ich als Verbraucher die Rate trotzdem zahlen?
-    **Antwort:** Nein. Nach dem OGH (RS0129938) kann jedenfalls ein Verbraucher die letzte, bei Fertigstellung der Gesamtanlage fällige Kaufpreisrate nach § 1052 ABGB zurückhalten, solange der Bauträger vorhandene Mängel nicht behebt. Ob das auch für frühere Raten gilt, lässt das Modell offen (RS0134756: „kann sich auch […] erstrecken“); wie viel man bei welchen Mängeln zurückbehalten darf, rechnet es nicht. -/
+/-- **Frage:** Die Gesamtanlage ist fertig, die Rate nach Fertigstellung der Gesamtanlage (§ 10 Abs 2 Z 2 lit f BTVG) ist nach Ratenplan B fällig. Der Bauträger behebt erhebliche Mängel in meiner Wohnung nicht, obwohl ich ihn arbeiten lasse. Muss ich als Verbraucher die Rate trotzdem zahlen?
+    **Antwort:** Nein, unter der Annahme, dass die Mängel ins Gewicht fallen und das Zurückhalten keine Schikane ist (eine Wertung, die im Streit das Gericht trifft). Nach dem OGH (RS0129938, 1 Ob 121/14x) kann jedenfalls ein Verbraucher bei ins Gewicht fallenden Mängeln die letzte, bei Fertigstellung der Gesamtanlage fällige Kaufpreisrate nach § 1052 ABGB zurückhalten, bis der Bauträger sie behebt. Ob das auch für frühere Raten gilt, lässt das Modell offen (RS0134756: „kann sich auch […] erstrecken“); wie viel man zurückbehalten darf, rechnet es nicht. -/
 theorem frage_letzte_rate_maengel :
-    zahlungVerlangbar (pruefen (gesichert .b 30000000 29400000 .gesamtanlage)) true true true = .zurueckbehaltung ∧
-    zahlungVerlangbar (pruefen (gesichert .b 30000000 21600000 .fassadeFenster)) false true true = .offen := by decide
+    zahlungVerlangbar (pruefen (gesichert .b 30000000 29400000 .gesamtanlage)) true .ja true = .zurueckbehaltung ∧
+    zahlungVerlangbar (pruefen (gesichert .b 30000000 21600000 .fassadeFenster)) false .ja true = .offen := by decide
 
 end AustrianLawLean.Fragen.Bautraeger
