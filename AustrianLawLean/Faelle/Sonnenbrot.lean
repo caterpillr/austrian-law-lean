@@ -36,9 +36,11 @@ Drei Gesetze an einem Straßenzug: Markenschutzgesetz (MSchG), UWG und BVergG 20
   des angemessenen Entgelts verlangen (6 000 Euro, § 53 Abs 3 MSchG). Die Marke „Sonnenkorn“ ist dagegen
   löschbar, weil sie in fünf Jahren nie benutzt wurde, „Sonnenbrot“ nicht (`eva_marke`).
 * **Gratis-Kaffee:** „Gratis“ bei weitergehenden Kosten ist Z 20 des Anhangs zum UWG und gilt jedenfalls
-  als irreführend; Eva klagt als Mitbewerberin auf Unterlassung, der VKI und die Wirtschaftskammer
-  könnten es auch (§ 14 UWG); ein Kunde, der deshalb gekauft hat, hat Schadenersatz nach § 16 Abs 1;
-  Eva als Unternehmerin nach § 16 Abs 2 (`leo_gratis_kaffee`).
+  als irreführend; Eva klagt als Mitbewerberin auf Unterlassung (unter der Wertungsannahme
+  `gleichartig := .ja` nach § 14 Abs 1 Satz 1 UWG für Waren gleicher Art; bleibt `gleichartig` offen,
+  liefert `darfKlagen` `some .offen`), der VKI und die Wirtschaftskammer könnten es auch (§ 14 UWG); ein
+  Kunde, der deshalb gekauft hat, hat Schadenersatz nach § 16 Abs 1; Eva als Unternehmerin nach § 16 Abs 2
+  (`leo_gratis_kaffee`).
 * **Hygienebehauptung:** Weil Leo die Tatsachen nicht beweisen kann, stehen Eva nach dem Wortlaut des
   § 7 Abs 1 UWG Unterlassung, Widerruf und Schadenersatz zu. Nach OGH RS0078856 ist das beim
   Schadenersatz „eine Verschuldenshaftung mit umgekehrter Beweislast, also gegebenenfalls auch eine
@@ -165,13 +167,18 @@ def gratisKaffee : Praktik :=
 
 /-- Teil 2: Der Gratis-Kaffee ist jedenfalls irreführend (Z 20); Eva als Mitbewerberin, die
     Wirtschaftskammer und der VKI dürfen auf Unterlassung klagen (§ 14 Abs 1 UWG), ein Kunde, der
-    deshalb kaufte, hat Schadenersatz nach § 16 Abs 1, Eva als Unternehmerin nach § 16 Abs 2. -/
+    deshalb kaufte, hat Schadenersatz nach § 16 Abs 1, Eva als Unternehmerin nach § 16 Abs 2.
+    **Angenommen (Wertung):** `gleichartig := .ja` für Evas Mitbewerberstellung nach § 14 Abs 1 Satz 1
+    UWG (beide betreiben Bäckereien mit Brot und Gebäck); bleibt `gleichartig` offen, liefert `darfKlagen`
+    `some .offen` (die übrigen Wertungen in `KlContext` spielen für Mitbewerber, Kammer und VKI keine
+    Rolle). -/
 theorem leo_gratis_kaffee :
     einordnung gratisKaffee = .schwarzeListeIrrefuehrend ∧
     unterlassungsanspruch gratisKaffee = true ∧
-    darfKlagen {} .mitbewerber .p2 = some true ∧
-    darfKlagen {} .kammerOderBehoerde .p2 = some true ∧
-    darfKlagen {} .vki .p2 = some true ∧
+    darfKlagen { gleichartig := .ja } .mitbewerber .p2 = some .ja ∧
+    darfKlagen {} .mitbewerber .p2 = some .offen ∧
+    darfKlagen {} .kammerOderBehoerde .p2 = some .ja ∧
+    darfKlagen {} .vki .p2 = some .ja ∧
     verbraucherersatz gratisKaffee true = true ∧
     unternehmerersatz .p2 = true := by
   decide

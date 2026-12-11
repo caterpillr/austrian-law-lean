@@ -49,11 +49,18 @@ open MRG.Eintritt in
     seit meiner Geburt mit ihr in der Wohnung und habe ein dringendes Wohnbedürfnis. Trete ich in den
     Mietvertrag ein?
     **Antwort:** Ja, als Verwandte in absteigender Linie nach § 14 Abs 2 und 3 MRG, außer ich gebe dem
-    Vermieter binnen 14 Tagen nach ihrem Tod bekannt, das Mietverhältnis nicht fortsetzen zu wollen. -/
+    Vermieter binnen 14 Tagen nach ihrem Tod bekannt, das Mietverhältnis nicht fortsetzen zu wollen.
+    **Angenommen (Tatsachen/Voreinstellungen):** Gemeinsamer Haushalt (`gemeinsamerHaushalt := true`,
+    Voreinstellung), keine Seniorenwohnung (`Wohnung := {}`), kein Verzicht binnen 14 Tagen im ersten
+    Fall (`verzichtetBinnen14Tagen := false`).
+    **Angenommen (Wertung):** `dringendesWohnbeduerfnis := .ja`; bleibt das dringende Wohnbedürfnis
+    offen, liefert `trittEin` `offen` (nie `ja`). -/
 theorem eintritt_nach_tod_der_mutter :
-    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true } = true ∧
-    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true, verzichtetBinnen14Tagen := true }
-      = false := by
+    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true,
+                  dringendesWohnbeduerfnis := .ja } = .ja ∧
+    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true,
+                  dringendesWohnbeduerfnis := .ja, verzichtetBinnen14Tagen := true } = .nein ∧
+    trittEin {} { verhaeltnis := .verwandterAbsteigend, seitGeburt := true } = .offen := by
   decide
 
 /-! ## Kündigung wegen Eigenbedarf -/
@@ -105,7 +112,7 @@ theorem abloese_kueche :
     let v : Vereinbarung :=
       { art := .uebernahmeAbloese, leistung := 250000, gegenleistung := 150000
         uebersiedlungskosten := 20000 }
-    zulaessigerBetrag v = 170000 ∧ verbotenerBetrag v = 80000 ∧ verjaehrungJahre true = 10 := by
+    zulaessigerBetrag v = some 170000 ∧ verbotenerBetrag v = some 80000 ∧ verjaehrungJahre true = 10 := by
   decide
 
 /-! ## Wertsicherung -/
