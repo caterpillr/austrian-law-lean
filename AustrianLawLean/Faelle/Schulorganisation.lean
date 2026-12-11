@@ -11,7 +11,7 @@ import AustrianLawLean.SchOG.Mindestzahlen
 ## Sachverhalt
 
 Mia besucht die 4. Klasse einer Mittelschule und möchte im Herbst in eine allgemeinbildende höhere Schule (AHS) übertreten. Auf ihrem Jahreszeugnis stehen
-in den leistungsdifferenzierten Pflichtgegenständen Deutsch „Gut“, Mathematik „Befriedigend“ und Englisch „Sehr gut“; die Klasse hat sie erfolgreich abgeschlossen. Die AHS unterrichtet
+in den leistungsdifferenzierten Pflichtgegenständen, alle im niedrigeren Leistungsniveau „Standard“, Deutsch „Gut“, Mathematik „Befriedigend“ und Englisch „Sehr gut“; die Klasse hat sie erfolgreich abgeschlossen. Die AHS unterrichtet
 Französisch weiterführend, das Mia bisher nicht besucht hat. Mias kleiner Bruder Noah geht in die 4. Stufe der Volksschule und möchte in die 1. Klasse derselben AHS; er hat in Deutsch (mit Lesen und Schreiben) ein „Gut“ und in Mathematik
 ein „Befriedigend“. An der Volksschule haben sich 14 Kinder für die Tagesbetreuung angemeldet; sonst gibt es im Ort keine schulische Tagesbetreuung. Die AHS ist überfüllt, ein Schulsprengel ist für sie nicht vorgesehen.
 Mias Cousin Jonas, geboren am 12. Dezember 2006, will die Studienberechtigungsprüfung ablegen, mit zwei Pflichtfächern und zwei Wahlfächern.
@@ -21,7 +21,7 @@ Tagesbetreuung führen? Und ab wann wird Jonas zur Studienberechtigungsprüfung 
 
 ## Was der Fall zeigt
 
-* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung (*Lesart:* Der Wortlaut setzt für das höhere und das niedrigere Leistungsniveau dieselbe Schwelle an; das Modell rechnet mit der Note allein und lässt das Leistungsniveau außer Acht, der Fall nennt es nicht; Issue #189, teilweise: ErläutRV 373 BlgNR XXVI. GP, Zu Z 31, liest den Wortlaut ebenso, eine Entscheidung gibt es nicht). Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
+* **Übertritt aus der Mittelschule (`mia_uebertritt`):** Mit „Gut“ in allen leistungsdifferenzierten Fächern gibt es keine Prüfung (Mia hat in allen Fächern das niedrigere Leistungsniveau „Standard“; dafür ist die Schwelle „Gut“ eindeutig. Wäre Mathematik im höheren Niveau „Standard AHS“, hinge es an der Wertung `standardAHSGenuegtJedePositive`: Das Ergebnis ist dann `Folge.offen`, nicht still „Aufnahmsprüfung“; Issue #189, siehe `SchOG.Uebertritt`.) Mia verfehlt „Gut“ nur in Mathematik, ist aber auch in Französisch zu prüfen, weil es noch nicht besucht wurde
   (§ 40 Abs 2 und 3 SchOG). Mit „Gut“ in Mathematik und besuchtem Französisch wäre Mia berechtigt.
 * **Aufnahme in die 1. Klasse (`noah_aufnahme`):** Mit „Befriedigend“ in Mathematik gibt es die Aufnahme ohne Prüfung nur mit der Feststellung der Schulkonferenz (§ 40 Abs 1); ohne sie die Aufnahmsprüfung.
 * **Ablehnung (`ablehnung`):** Die Aufnahme darf nur aus den Gründen des § 4 Abs 2 abgelehnt werden: Aufnahmsbedingungen nicht erfüllt, Schulsprengel nicht angehörig oder Überfüllung bei einer Schule ohne Sprengel. Hier ist es die Überfüllung; hätte die
@@ -44,18 +44,22 @@ namespace AustrianLawLean.Faelle.Schulorganisation
 
 open AustrianLawLean.Grundlagen AustrianLawLean.SchOG
 
-/-- Mias Zeugnis (4. Klasse Mittelschule): Deutsch Gut, Mathematik Befriedigend, Englisch Sehr gut; Französisch bisher nicht besucht. -/
+/-- Mias Zeugnis (4. Klasse Mittelschule, alle Fächer im Niveau „Standard“): Deutsch Gut, Mathematik Befriedigend, Englisch Sehr gut; Französisch bisher nicht besucht. -/
 def miaZeugnis : Uebertritt.Zeugnis :=
   { erfolgreichAbgeschlossen := true,
-    relevanteFaecher := [("Deutsch", .gut), ("Mathematik", .befriedigend), ("Englisch", .sehrGut)],
+    relevanteFaecher := [.standardFach "Deutsch" .gut, .standardFach "Mathematik" .befriedigend, .standardFach "Englisch" .sehrGut],
     uebrigeFaecher := [], nichtBesuchtWeiterfuehrend := ["Französisch"] }
 
-/-- Teil 1: Mia prüft in Mathematik und Französisch. Wäre sie in Mathematik „Gut“ und hätte sie Französisch besucht, wäre sie berechtigt. -/
+/-- Teil 1: Mia prüft in Mathematik und Französisch. Wäre sie in Mathematik „Gut“ und hätte sie Französisch besucht, wäre sie berechtigt.
+    Wäre Mathematik im höheren Niveau „Standard AHS“ (mit „Befriedigend“), ist das Ergebnis bei offener Wertung `Folge.offen` (Prüfung in Französisch jedenfalls, in Mathematik je nach Lesart). -/
 theorem mia_uebertritt :
     Uebertritt.uebertritt (.mittelschule 4) miaZeugnis = .aufnahmsprueung ["Mathematik", "Französisch"] ∧
     Uebertritt.uebertritt (.mittelschule 4)
-      { miaZeugnis with relevanteFaecher := [("Deutsch", .gut), ("Mathematik", .gut), ("Englisch", .sehrGut)],
-                        nichtBesuchtWeiterfuehrend := [] } = .berechtigt := by
+      { miaZeugnis with relevanteFaecher := [.standardFach "Deutsch" .gut, .standardFach "Mathematik" .gut, .standardFach "Englisch" .sehrGut],
+                        nichtBesuchtWeiterfuehrend := [] } = .berechtigt ∧
+    Uebertritt.uebertritt (.mittelschule 4)
+      { miaZeugnis with relevanteFaecher := [.standardFach "Deutsch" .gut, .ahsFach "Mathematik" .befriedigend, .standardFach "Englisch" .sehrGut] } =
+        .offen ["Französisch"] ["Mathematik"] := by
   decide
 
 /-- Teil 2: Noah (4. Stufe Volksschule, Deutsch Gut, Mathematik Befriedigend): ohne Konferenz Aufnahmsprüfung, mit Konferenz erfüllt. -/

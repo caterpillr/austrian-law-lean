@@ -17,3 +17,4 @@ unmittelbareVoraussetzung  # Konstruktorargument von Partei.vollziehungstraeger 
 monateSeitGeburt  # Konstruktorargument von Befreiung.geburt (KGG), keine eigene Deklaration
 landOderGemeinde  # Parameter von anteilLandGemeinde (GebG.Reisedokumente), keine eigene Deklaration
 grundBestandBeiAmtshandlung  # Parameter von gebuehrenNachRechtsprechung (AbgEO.Gebuehren), im Text der Spannung zu § 26 Abs 6, keine eigene Deklaration
+standardAHSGenuegtJedePositive  # Parameter von uebertritt (SchOG.Uebertritt), im Text der Spannung zu § 40 Abs 2 und 3 und im Fall Mia, keine eigene Deklaration

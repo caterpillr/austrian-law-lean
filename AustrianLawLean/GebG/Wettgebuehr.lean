@@ -58,13 +58,13 @@ reinen Gesetzeswortlaut erfasst ist.
 **Modell:** folgt der Rechtsprechung (`schuldnerWette` mit `GSpG.Abgabenschuld.istVermittler`); der Wortlaut bleibt als `GSpG.Abgabenschuld.vermittlungWortlaut` daneben (`kreditinstitut_zahlt_nicht`).
 
 ### „Nicht dem GSpG unterliegen“: Wann ist eine Wette Glücksspiel im Sinn des GSpG?
-**Art:** Lesart
+**Art:** Ergänzung
 
 **Wortlaut:** § 33 TP 17 Abs 1 Z 1: „Im Inland abgeschlossene Wetten, die nicht dem GSpG unterliegen“ (`NOR40273691`). Das Gesetz sagt nicht, nach welchen Merkmalen eine Wette dem GSpG unterliegt.
 
 **Rechtsprechung:** VwGH Ro 2015/16/0019 (2. 7. 2015), `ECLI:AT:VWGH:2015:RO2015160019.J02`: Wetten unterliegen dem GebG, wenn sie nicht dem GSpG unterliegen; die Sportwette ist keine Glücksspielwette (so auch 2013/16/0239, `.X01`, zur früheren Fassung). Wie eine Mischform zu behandeln ist, sagen diese Rechtssätze nicht.
 
-**Modell:** Eine Wette unterliegt dem GSpG, wenn das zugrunde liegende Spiel nach § 1 Abs 1 und 2 ein Glücksspiel ist (`GSpG.Begriffe.Spiel.istGluecksspiel`). Das ist eine Lesart, die zu den beiden Rechtssätzen passt; die Abgrenzung bei Mischformen und die Landeswettgesetze sind nicht
+**Modell:** Die Rechtssätze ergänzen den Wortlaut für die Sportwette (keine Glücksspielwette); für die übrigen Wetten ist die Zuordnung eine Lesart des Modells. Eine Wette unterliegt dem GSpG, wenn das zugrunde liegende Spiel nach § 1 Abs 1 und 2 ein Glücksspiel ist (`GSpG.Begriffe.Spiel.istGluecksspiel`). Das ist eine Lesart, die zu den beiden Rechtssätzen passt; die Abgrenzung bei Mischformen und die Landeswettgesetze sind nicht
 ausgewertet.
 
 ## Befunde
