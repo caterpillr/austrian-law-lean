@@ -1,4 +1,5 @@
 import AustrianLawLean.HGG.Bezuege
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.ARG.Feiertage
 
 /-!
@@ -68,13 +69,18 @@ Zitate:
   Rahmen anderer vergleichbarer entgeltlicher Rechtsgeschäfte bewohnt, oder 2. die der Anspruchsberechtigte als Heimplatz zum
   Zweck der Absolvierung einer Ausbildung benötigt und deren Nutzung er für die Dauer seiner Anspruchsberechtigung nicht ruhend
   stellen kann.“
-* **§ 31 Abs 2 Z 1 bis 3 HGG 2001:** „1. Ein Anspruch besteht nur für jene Wohnung, in der der Anspruchsberechtigte bereits
+* **§ 31 Abs 2 HGG 2001 (Z 1 bis 5):** „1. Ein Anspruch besteht nur für jene Wohnung, in der der Anspruchsberechtigte bereits
   zum Zeitpunkt der Wirksamkeit der Einberufung gegen Entgelt gewohnt hat. 2. Kein Anspruch besteht, wenn das Mietverhältnis
   in jener Wohnung begründet wurde, in welcher der Anspruchsberechtigte zum Zeitpunkt der Vollendung seines 14. Lebensjahres
   gemeldet war, es sei denn es handelt sich hiebei um Räumlichkeiten, die eine abgeschlossene Einheit bilden, in denen der
   Anspruchsberechtigte einen selbständigen Haushalt führt. 3. Wurde der Erwerb einer Wohnung nachweislich bereits vor dem
   Zeitpunkt nach Z 1 eingeleitet, so besteht ein Anspruch auch dann, wenn die Wohnung erst nach diesem Zeitpunkt bezogen
-  wird.“
+  wird. 4. Hat der Anspruchsberechtigte nach dem Zeitpunkt nach Z 1 eine andere eigene Wohnung bezogen und sich in dieser
+  Wohnung gemeldet, so gebühren, sofern nicht Z 3 anzuwenden ist, an Stelle der Kosten für diese Wohnung die ehemaligen
+  Kosten jener eigenen Wohnung, in der der Anspruchsberechtigte zu diesem Zeitpunkt gewohnt hat. 5. Ein Anspruch besteht auch
+  dann, wenn das Nutzungsrecht des Anspruchsberechtigten an der Wohnung erst nach dem Zeitpunkt nach Z 1 durch Eintritt in den
+  Mietvertrag nach § 14 Abs. 2 des Mietrechtsgesetzes (MRG), BGBl. Nr. 520/1981, oder sonstigen Übergang von Todes wegen oder
+  auf Grund einer Ehescheidung oder Auflösung einer eingetragenen Partnerschaft entstanden ist.“
 * **§ 31 Abs 3 HGG 2001 (Z 4 und Schluss):** „4. ein Grundgebührenpauschbetrag in der Höhe von 0,7 vH des Bezugsansatzes pro
   Kalendermonat. In den Fällen des Abs. 1 Z 1 sind die Kosten nur anteilig abzugelten gemessen am Eigentumsanteil des
   Anspruchsberechtigten oder an der Anzahl der weiteren Mieter oder sonstigen Personen, die sich an den Haushaltskosten
@@ -106,8 +112,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt auf der RIS-Webseite (11. 12. 2026): VwGH, Norm „HGG 2001“ mit den Suchworten „Familienunterhalt oder
-Wohnkostenbeihilfe“ (31 Treffer); gelesen die Volltexte von Ra 2020/11/0191, 2013/11/0096, 2012/11/0150 und 2012/16/0052 sowie
+Abgefragt auf der RIS-Webseite (11. 12. 2026): VwGH, Norm HGG 2001 mit den Suchworten Familienunterhalt oder
+Wohnkostenbeihilfe (31 Treffer), Norm HGG 2001 § 23 (3 Treffer), § 30 (0 Treffer) und § 32 (1 Treffer); gelesen die Volltexte von Ra 2020/11/0191, 2013/11/0096, 2012/11/0150 und 2012/16/0052 sowie
 die Rechtssätze unten. Keine Entscheidung unter den Treffern legt die Rechnung des § 30 (Hundertsätze, Kürzung auf 80 vH)
 oder die Frist des § 23 Abs 2 aus.
 
@@ -118,9 +124,11 @@ oder die Frist des § 23 Abs 2 aus.
   entsprechende, seinen Bindungswillen zum Ausdruck bringende Offerte abgegeben hat, kann beurteilt werden, ob der Erwerb
   dieser Mietwohnung vor der Erlassung des Einberufungsbefehls eingeleitet wurde.“ Dass die Vermieter die Wohnung erst nach
   der Zustellung des Einberufungsbefehls kauften und der schriftliche Mietvertrag noch später geschlossen wurde, war danach
-  ohne Bedeutung. **Rechtsprechungssatz** im Modell: `vwgh_offerte_entscheidet` (der Tag des Vertragsabschlusses ändert das
-  Ergebnis nie). Der VwGH hob die Entscheidung auf, weil der Tag der Offerte nicht festgestellt war; das Beispiel
-  `vwgh_offerte_beide_varianten` rechnet beide möglichen Tage (**Anwendung**, keine Entscheidung des VwGH).
+  ohne Bedeutung (Rn 12). **Rechtsprechungssatz** im Modell: `vwgh_offerte_entscheidet` (liegt die Offerte vor der Einberufung,
+  ändert kein Vertragstag das Ergebnis). Ein Vertrag vor der Einberufung leitet den Erwerb ebenfalls ein (Lesart (7)). Der
+  VwGH hob die Entscheidung auf, weil der Tag der Offerte nicht festgestellt war; das Beispiel `vwgh_offerte_beide_varianten`
+  rechnet mögliche Tage (**Anwendung**, keine Entscheidung des VwGH). Die Entscheidung betrifft eine Mietwohnung; für den Kauf
+  ist die Regel eine **Analogie**.
 * **VwGH 9. 2. 2015, 2013/11/0096** (ECLI:AT:VWGH:2015:2013110096.X01): „Der Zweck der Wohnkostenbeihilfe liegt darin, dem
   Präsenzdienst(Zivildienst-)leistenden die Beibehaltung seiner Wohnung während der Dauer des Dienstes zu sichern“; ein
   mündlicher Mietvertrag kann den Anspruch tragen, „dies gilt sowohl für Haupt- als auch für Untermietverträge“ (Entscheidung,
@@ -136,8 +144,9 @@ oder die Frist des § 23 Abs 2 aus.
   Wohn- und Wirtschaftsgemeinschaft“ […] „voraus“. Ob ein gemeinsamer Haushalt besteht, ist im Modell keine Rechnung, sondern
   die Wahl des Falls in `Ausmass`.
 * **VwGH 29. 9. 2005, 2003/11/0164** (ECLI:AT:VWGH:2005:2003110164.X01): Familienunterhalt und Wohnkostenbeihilfe gebühren nur
-  Personen, die Präsenz- oder Ausbildungsdienst leisten (§ 23 Abs 1: „nur für die Dauer des dort näher bezeichneten
-  Wehrdienstes“). Bestätigt den Wortlaut; Quelle, kein eigener Satz.
+  Personen, die Präsenz- oder Ausbildungsdienst leisten; der Rechtssatz stützt das auf § 23 Abs 1, „der die Gewährung von
+  Familienunterhalt und Wohnkostenbeihilfe nur für die Dauer des dort näher bezeichneten Wehrdienstes vorsieht“ (der Wortlaut
+  des § 23 Abs 1: „für die Dauer eines solchen Wehrdienstes“). Bestätigt den Wortlaut; Quelle, kein eigener Satz.
 
 ## Spannungen
 
@@ -148,7 +157,10 @@ oder die Frist des § 23 Abs 2 aus.
 Anspruchsberechtigte als Eigentümer oder Miteigentümer oder Hauptmieter oder Untermieter oder im Rahmen anderer
 vergleichbarer entgeltlicher Rechtsgeschäfte bewohnt“ (`NOR40249194`); bis 30. 11. 2019: „Als eigene Wohnung gelten
 Räumlichkeiten, die eine abgeschlossene Einheit bilden und in denen der Anspruchsberechtigte einen selbständigen Haushalt
-führt.“ (`NOR40113026`)
+führt.“ (`NOR40113026`); dazwischen, vom 1. 12. 2019 bis 31. 12. 2022, galt ohne abgeschlossene Einheit nur als eigene
+Wohnung, was der Anspruchsberechtigte „als Eigentümer oder Miteigentümer oder Hauptmieter bewohnt, jeweils mit weiteren
+Personen als Miteigentümer oder Haupt- oder Untermieter oder sonstigen Personen, die sich an den Haushaltskosten beteiligen“
+(`NOR40218287`); der Untermieter einer Wohngemeinschaft ist erst seit 1. 1. 2023 genannt.
 
 **Rechtsprechung:** VwGH 23. 9. 2014, 2012/11/0150: „Diese Voraussetzungen fehlen jedenfalls dann, wenn Küche, Bad und WC von
 verschiedenen Personen (Mitbewohnern bzw. Haupt- und Untermieter) gemeinsam benützt werden, selbst wenn diese - nach ihrem
@@ -179,22 +191,32 @@ kommt im heutigen Wortlaut nur noch in der Ausnahme des Abs 2 Z 2 (Wohnung, in d
   507,22 € im Monat; Kosten von 507,21 € werden voll ersetzt, ab 507,23 € nur 507,22 €.
 * **Familienunterhalt und Wohnkostenbeihilfe zusammen höchstens die Bemessungsgrundlage (`wkb_mit_unterhalt_gedeckelt`):** Im
   Fall des § 32 Abs 3 kürzt die Wohnkostenbeihilfe, was der Familienunterhalt schon ausschöpft.
-* **Die Offerte entscheidet, nicht der Mietvertrag (`vwgh_offerte_entscheidet`, `vwgh_offerte_beide_varianten`):** siehe
-  Rechtsprechung.
+* **Die Offerte entscheidet, nicht der spätere Mietvertrag (`vwgh_offerte_entscheidet`, `vwgh_offerte_beide_varianten`):**
+  siehe Rechtsprechung.
+* **Der Offen-Ausgang ist ehrlich (`anspruch_monoton_exakt`, `feststehend_vor_offen`):** Für alle Tatsachen ist die Prüfung dem
+  Grunde nach monoton in der einen Wertung (abgeschlossene Einheit, § 31 Abs 2 Z 2), und „offen“ kommt genau dann heraus, wenn
+  die beiden Entscheidungen der Wertung verschieden ausgehen. Ein feststehender Mangel schlägt die offene Wertung.
 * **Auszahlung am 15., sonst davor (`auszahlungstag_beispiele`):** Der 15. 8. 2026 ist ein Samstag und Feiertag, ausgezahlt wird
   am 14. 8. 2026; der 15. 11. 2026 ist ein Sonntag, ausgezahlt wird am 13. 11. 2026.
 
 **Annahmen (Lesarten):** (1) „Später als drei Monate nach“ einem Tag: Die drei Monate enden an dem Tag, der durch seine Zahl dem
-Ausgangstag entspricht (Klemmregel im kürzeren Monat, `plusMonate`); ein Antrag an diesem Tag ist noch rechtzeitig. (2) Wer
+Ausgangstag entspricht (Klemmregel im kürzeren Monat, `plusMonate`); ein Antrag an diesem Tag ist noch rechtzeitig. Fällt das
+Fristende auf einen Samstag, Sonntag oder Feiertag, verschiebt es sich nicht (die Frist entscheidet über den Anspruch, § 33
+Abs 2 AVG wird nicht angewandt; `frist_ende_samstag`). (2) Wer
 rechtzeitig beantragt, hat den Anspruch ab dem Antritt (§ 23 Abs 1 „für die Dauer eines solchen Wehrdienstes“). (3) § 26 Abs 5:
 Die sonstigen Bezüge werden für ein Jahr mit dem Monatsbezug verglichen; ohne sonstige Bezüge gibt es keinen Zuschlag
-(„allfälligen Zuschlägen“ in Abs 1). (4) § 30 Abs 3: Die Grenze „jenes Betrages, der dem Ehegatten und den Kindern zusammen
+(„allfälligen Zuschlägen“ in Abs 1). (4) § 30 Abs 2 erhöht nur, wenn es Personen nach Abs 1 Z 2 gibt (es erhöht
+sich der „für Personen nach Abs. 1 Z 2 insgesamt gebührende Familienunterhalt“). § 30 Abs 3: Die Grenze „jenes Betrages, der dem Ehegatten und den Kindern zusammen
 zustehen würde“ ist 50 vH plus 10 vH je Kind; die Mehrkosten erhöhen also um höchstens 20 vH. (5) § 32 Abs 2: Vermindert wird
 der „Anspruch nach Abs. 1“, also die Beihilfe selbst (Kosten, höchstens 20 vH), nicht nur die Obergrenze
 (`lesart_verminderung`). (6) „Gesetzlicher Feiertag“ in § 54 Abs 1: die Feiertage des § 7 Abs 2 ARG (`ARG.Feiertage.istFeiertag`;
 **Analogie**, das HGG zählt sie nicht auf). (7) Der Erwerb ist „vor dem Zeitpunkt nach Z 1 eingeleitet“, wenn die Offerte vor
 dem Tag der Erlassung des Einberufungsbefehls liegt; eine Offerte am selben Tag genügt im Modell nicht (der Tag ist nicht
-geteilt). (8) Beträge in Cent, Zwischenwerte in Cent mal Prozent; gerundet wird am Ende kaufmännisch auf Cent (§ 54 Abs 3).
+geteilt). Ein Vertragsabschluss vor diesem Tag leitet den Erwerb ebenso ein (er setzt eine verbindliche Erklärung voraus). (8)
+Beträge in Cent, Zwischenwerte in Cent mal Prozent; gerundet wird am Ende kaufmännisch auf Cent (§ 54 Abs 3). (9) § 31 Abs 3
+vorletzter Satz: „die Kosten“ umfassen auch den Grundgebührenpauschbetrag (Z 4); auch er wird anteilig abgegolten. (10) Ein
+`Anspruch.ja` setzt voraus, dass die Beibehaltung „erforderlich“ ist und die Kosten „nachweislich“ entstehen; beides prüft das
+Modell nicht.
 
 ## Nicht modelliert
 
@@ -204,8 +226,8 @@ geteilt). (8) Beträge in Cent, Zwischenwerte in Cent mal Prozent; gerundet wird
   anschließendem Wehrdienst (§ 24 Abs 4), Zeiten außerhalb der Dienstzeit (§ 2 Abs 2 Z 3).
 * Der Mindestsatz nach § 26 Abs 5 PG 1965 und die Einkünfte des Ehegatten (§ 32 Abs 2): Der übersteigende Betrag ist eine
   Eingabe.
-* Der Wohnungswechsel und der Eintritt in den Mietvertrag (§ 31 Abs 2 Z 4 und 5), der Heimplatz im Einzelnen (Abs 1 Z 2), die
-  Frage, ob die Beibehaltung „erforderlich“ ist und Kosten „nachweislich“ entstehen (Beweisfragen).
+* Beim Wohnungswechsel (§ 31 Abs 2 Z 4) die Höhe nach den ehemaligen Kosten (dem Grunde nach modelliert), der Heimplatz im
+  Einzelnen (Abs 1 Z 2), die Frage, ob die Beibehaltung „erforderlich“ ist und Kosten „nachweislich“ entstehen (Lesart (10)).
 * Verfahren (§§ 33, 34), Auszahlung an wen (§ 35 Abs 1 bis 2), Dienstfreistellung (§ 54 Abs 1 Satz 2), Übergenuss (§ 55),
   Verjährung (§ 56a).
 
@@ -250,6 +272,13 @@ theorem antrag_grenze :
     anspruchsbeginn ⟨2026, 7, 6⟩ ⟨2026, 10, 7⟩ = ⟨2026, 11, 1⟩ ∧
     anspruchsbeginn ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = ⟨2026, 11, 30⟩ ∧
     anspruchsbeginn ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ := by decide
+
+/-- Lesart (1), Fristende am Wochenende: Antritt 7. 8. 2026, die drei Monate enden am Samstag 7. 11. 2026; ein Antrag am
+    Montag 9. 11. 2026 ist verspätet, der Anspruch beginnt am 1. 12. 2026. -/
+theorem frist_ende_samstag :
+    wochentag ⟨2026, 11, 7⟩ = 5 ∧
+    anspruchsbeginn ⟨2026, 8, 7⟩ ⟨2026, 11, 7⟩ = ⟨2026, 8, 7⟩ ∧
+    anspruchsbeginn ⟨2026, 8, 7⟩ ⟨2026, 11, 9⟩ = ⟨2026, 12, 1⟩ := by decide
 
 /-- Wer zu spät beantragt, hat den Anspruch immer erst ab einem Monatsersten. -/
 theorem verspaetet_monatserster (antritt antrag : Datum) (h : spaeterAlsDreiMonate antritt antrag = true) :
@@ -496,10 +525,17 @@ structure Wohnung where
   /-- § 31 Abs 2 Z 1: zum Zeitpunkt der Wirksamkeit der Einberufung gegen Entgelt bewohnt. -/
   bewohntBeiEinberufung : Bool
   /-- § 31 Abs 2 Z 3 mit VwGH Ra 2020/11/0191: Tag der ersten nachweislich verbindlichen Erklärung (Offerte), die Wohnung zu
-      erwerben oder zu mieten (`none`: keine). -/
+      mieten (`none`: keine); für den Kauf einer Wohnung angewandt (**Analogie**, die Entscheidungen betreffen Mietwohnungen). -/
   offerte : Option Datum
-  /-- Tag des späteren Vertragsabschlusses (`none`: keiner); nach dem VwGH ohne Bedeutung. -/
+  /-- Tag des Vertragsabschlusses (`none`: keiner). Ein Vertrag setzt eine verbindliche Erklärung voraus; zählt also, wenn er
+      vor der Einberufung liegt. -/
   vertrag : Option Datum
+  /-- § 31 Abs 2 Z 4: Bei der Einberufung bewohnte der Anspruchsberechtigte entgeltlich eine andere eigene Wohnung und ist
+      danach umgezogen (dann gebühren die ehemaligen Kosten jener Wohnung). -/
+  andereEigeneWohnungBeiEinberufung : Bool
+  /-- § 31 Abs 2 Z 5: Das Nutzungsrecht ist erst nach der Einberufung durch Eintritt in den Mietvertrag nach § 14 Abs 2 MRG,
+      von Todes wegen oder auf Grund einer Ehescheidung oder Auflösung einer eingetragenen Partnerschaft entstanden. -/
+  eintrittNachEinberufung : Bool
   /-- § 31 Abs 2 Z 2: Das Mietverhältnis wurde in der Wohnung begründet, in der der Anspruchsberechtigte mit 14 gemeldet war. -/
   wohnungMit14 : Bool
   /-- § 31 Abs 2 Z 2, Ausnahme: abgeschlossene Einheit mit selbständigem Haushalt (Wertung). -/
@@ -512,7 +548,7 @@ inductive Mangel where
   | keineEigeneWohnung
   /-- Nicht gemeldet (§ 31 Abs 1 Satz 1). -/
   | nichtGemeldet
-  /-- Weder bei der Einberufung bewohnt noch der Erwerb davor eingeleitet (§ 31 Abs 2 Z 1 und 3). -/
+  /-- Keiner der Zeitpunkte des § 31 Abs 2 Z 1, 3, 4 oder 5 trifft zu. -/
   | nichtRechtzeitig
   /-- Mietverhältnis in der Wohnung, in der man mit 14 gemeldet war, ohne abgeschlossene Einheit (§ 31 Abs 2 Z 2). -/
   | wohnungMit14
@@ -520,7 +556,8 @@ inductive Mangel where
 
 /-- Ergebnis der Prüfung dem Grunde nach. -/
 inductive Anspruch where
-  /-- Anspruch dem Grunde nach (die Höhe nach § 32). -/
+  /-- Die geprüften Voraussetzungen des § 31 Abs 1 und 2 liegen vor. *Nicht* geprüft: ob die Beibehaltung „erforderlich“ ist
+      und die Kosten „nachweislich“ entstehen (§ 31 Abs 1 Satz 1); sie sind Annahme jedes `ja`. Die Höhe nach § 32. -/
   | ja
   /-- Kein Anspruch, mit dem feststehenden Mangel. -/
   | nein (m : Mangel)
@@ -528,29 +565,42 @@ inductive Anspruch where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 31 Abs 2 Z 3: Der Erwerb ist vor der Einberufung (Tag der Erlassung des Einberufungsbefehls, § 23 Abs 3 Z 1) eingeleitet
-    (Lesart (7)). -/
-def erwerbVorEinberufung (einberufung : Datum) (offerte : Option Datum) : Bool :=
-  match offerte with
-  | some d => lt d einberufung
-  | none => false
+/-- § 31 Abs 2 Z 3: Der Erwerb ist vor der Einberufung (Tag der Erlassung des Einberufungsbefehls, § 23 Abs 3 Z 1) eingeleitet:
+    durch eine Offerte oder einen Vertrag vor diesem Tag (Lesart (7)). -/
+def erwerbVorEinberufung (einberufung : Datum) (offerte vertrag : Option Datum) : Bool :=
+  (match offerte with | some d => lt d einberufung | none => false) ||
+  (match vertrag with | some d => lt d einberufung | none => false)
+
+/-- Die feststehenden Mängel aus Tatsachen vor der Wertung des Abs 2 Z 2, in der Reihenfolge des § 31 Abs 1 und 2; `none`:
+    keiner. -/
+def mangelVorWertung (einberufung : Datum) (w : Wohnung) : Option Mangel :=
+  if w.titel = .keiner then some .keineEigeneWohnung
+  else if !w.gemeldet then some .nichtGemeldet
+  else if !(w.bewohntBeiEinberufung || erwerbVorEinberufung einberufung w.offerte w.vertrag ||
+      w.andereEigeneWohnungBeiEinberufung || w.eintrittNachEinberufung) then some .nichtRechtzeitig
+  else none
+
+/-- Der Kern der Prüfung: ein feststehender Mangel `o` schlägt die Wertung `v` des § 31 Abs 2 Z 2; diese zählt nur, wenn das
+    Mietverhältnis in der Wohnung begründet wurde, in der man mit 14 gemeldet war (`mit14`). -/
+def kern (o : Option Mangel) (mit14 : Bool) (v : Wertung) : Anspruch :=
+  match o with
+  | some m => .nein m
+  | none =>
+    if mit14 then
+      match v with
+      | .ja => .ja
+      | .nein => .nein .wohnungMit14
+      | .offen => .offen
+    else .ja
 
 /-- § 31 Abs 1 und 2: Anspruch auf Wohnkostenbeihilfe dem Grunde nach. Feststehende Mängel werden vor der offenen Wertung
     geprüft. -/
 def anspruch (einberufung : Datum) (w : Wohnung) : Anspruch :=
-  if w.titel = .keiner then .nein .keineEigeneWohnung
-  else if !w.gemeldet then .nein .nichtGemeldet
-  else if !(w.bewohntBeiEinberufung || erwerbVorEinberufung einberufung w.offerte) then .nein .nichtRechtzeitig
-  else if w.wohnungMit14 then
-    match w.abgeschlosseneEinheit with
-    | .ja => .ja
-    | .nein => .nein .wohnungMit14
-    | .offen => .offen
-  else .ja
+  kern (mangelVorWertung einberufung w) w.wohnungMit14 w.abgeschlosseneEinheit
 
 /-- Eine Mietwohnung, gemeldet und bei der Einberufung schon bewohnt. -/
 def musterWohnung : Wohnung :=
-  ⟨.hauptmiete, true, true, none, none, false, .offen⟩
+  ⟨.hauptmiete, true, true, none, none, false, false, false, .offen⟩
 
 /-- Alle Ausgänge. -/
 theorem anspruch_ausgaenge :
@@ -563,26 +613,71 @@ theorem anspruch_ausgaenge :
       .nein .wohnungMit14 ∧
     anspruch ⟨2026, 5, 4⟩ { musterWohnung with wohnungMit14 := true, abgeschlosseneEinheit := .ja } = .ja := by decide
 
+/-- § 31 Abs 2 Z 4 und 5: Wer bei der Einberufung eine andere eigene Wohnung bewohnte, oder wer erst danach durch Eintritt in
+    den Mietvertrag, von Todes wegen oder nach Scheidung das Nutzungsrecht bekam, hat den Anspruch dem Grunde nach. -/
+theorem anspruch_wechsel_und_eintritt :
+    anspruch ⟨2026, 5, 4⟩
+      { musterWohnung with bewohntBeiEinberufung := false, andereEigeneWohnungBeiEinberufung := true } = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with bewohntBeiEinberufung := false, eintrittNachEinberufung := true } = .ja := by
+  decide
+
 /-- Feststehend schlägt offen: Fehlt ein Rechtsgrund, ist das Ergebnis „nein“, gleich wie die Wertung des Abs 2 Z 2 ausfällt. -/
 theorem feststehend_vor_offen (e : Datum) (w : Wohnung) (h : w.titel = .keiner) :
     anspruch e w = .nein .keineEigeneWohnung := by
-  simp [anspruch, h]
+  simp [anspruch, mangelVorWertung, kern, h]
 
-/-- **Rechtsprechungssatz (VwGH Ra 2020/11/0191):** Für die Einleitung des Erwerbs zählt allein die verbindliche Offerte; der
-    Tag des späteren Vertragsabschlusses ändert das Ergebnis nie. *Strukturell:* `anspruch` liest `vertrag` nicht; der Satz
-    hält fest, dass das so bleiben muss. -/
-theorem vwgh_offerte_entscheidet (e : Datum) (w : Wohnung) (v : Option Datum) :
-    anspruch e { w with vertrag := v } = anspruch e w := rfl
+/-- **Rechtsprechungssatz (VwGH Ra 2020/11/0191, Rn 12 und 13):** Liegt die verbindliche Offerte vor der Einberufung, so ist
+    der Tag des Vertragsabschlusses gleichgültig: Für jeden Vertragstag, auch nach der Einberufung, und ohne Vertrag ist das
+    Ergebnis dasselbe. -/
+theorem vwgh_offerte_entscheidet (e d : Datum) (w : Wohnung) (h : lt d e = true) (v : Option Datum) :
+    anspruch e { w with offerte := some d, vertrag := v } = anspruch e { w with offerte := some d, vertrag := none } := by
+  simp [anspruch, mangelVorWertung, erwerbVorEinberufung, h]
 
-/-- **Anwendung von Ra 2020/11/0191:** Einberufungsbefehl am 27. 5. 2020, Mietvertrag am 7. 7. 2020, die Wohnung erst danach
-    bezogen. War die Offerte am 30. 4. 2020, besteht ein Anspruch; war sie am 27. 5. 2020 oder später, keiner. Der VwGH hat den
-    Tag nicht festgestellt, sondern zurückverwiesen. -/
+/-- **Anwendung von Ra 2020/11/0191:** Einberufungsbefehl zugestellt am 27. 5. 2020; die Wohnung wurde erst danach bezogen
+    (Mietbeginn 1. 7. 2020, Meldung 3. 7. 2020, schriftlicher Mietvertrag 7. 7. 2020). War die Offerte am 30. 4. 2020 oder
+    am 26. 5. 2020, besteht ein Anspruch; war sie am 27. 5. 2020 (Tag der Zustellung, Lesart (7)) oder später, keiner. Der VwGH
+    hat den Tag nicht festgestellt, sondern das Erkenntnis aufgehoben. -/
 theorem vwgh_offerte_beide_varianten :
-    anspruch ⟨2020, 5, 27⟩ ⟨.hauptmiete, true, false, some ⟨2020, 4, 30⟩, some ⟨2020, 7, 7⟩, false, .offen⟩ = .ja ∧
-    anspruch ⟨2020, 5, 27⟩ ⟨.hauptmiete, true, false, some ⟨2020, 5, 27⟩, some ⟨2020, 7, 7⟩, false, .offen⟩ =
-      .nein .nichtRechtzeitig ∧
-    anspruch ⟨2020, 5, 27⟩ ⟨.hauptmiete, true, false, some ⟨2020, 5, 26⟩, some ⟨2020, 7, 7⟩, false, .offen⟩ = .ja := by
-  decide
+    let w (d : Datum) : Wohnung :=
+      { musterWohnung with bewohntBeiEinberufung := false, offerte := some d, vertrag := some ⟨2020, 7, 7⟩ }
+    anspruch ⟨2020, 5, 27⟩ (w ⟨2020, 4, 30⟩) = .ja ∧ anspruch ⟨2020, 5, 27⟩ (w ⟨2020, 5, 26⟩) = .ja ∧
+    anspruch ⟨2020, 5, 27⟩ (w ⟨2020, 5, 27⟩) = .nein .nichtRechtzeitig := by decide
+
+/-! ### Schnittstelle für den Offen-Ausgang -/
+
+open Grundlagen.WertungSchnittstelle in
+/-- `Anspruch` ist ein flacher Ergebnistyp mit dem Offen-Ausgang `offen`. -/
+instance : Verfeinerbar Anspruch := Verfeinerbar.flach Anspruch.offen
+
+open Grundlagen.WertungSchnittstelle in
+/-- Der Kern ist monoton in der Wertung: Wer sie entscheidet, macht aus „offen“ ein „ja“ oder „nein“ und ändert nie ein
+    entschiedenes Ergebnis. -/
+theorem kern_monoton (o : Option Mangel) (b : Bool) : Monoton (kern o b) := by
+  intro v v' h
+  show kern o b v = .offen ∨ kern o b v = kern o b v'
+  rcases h with h | h
+  · subst h
+    cases o <;> cases b <;> cases v' <;> simp [kern]
+  · subst h
+    exact Or.inr rfl
+
+open Grundlagen.WertungSchnittstelle in
+/-- Der Offen-Ausgang des Kerns ist exakt: Ist das Ergebnis offen, führen die beiden Entscheidungen der Wertung zu
+    verschiedenen entschiedenen Ergebnissen (`ja` und `nein`). -/
+theorem kern_exakt (o : Option Mangel) (b : Bool) : Exakt (kern o b) := by
+  intro v ho
+  have ho' : kern o b v = .offen := Decidable.of_not_not ho
+  refine ⟨.ja, .nein, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    cases o <;> cases b <;> cases v <;>
+    simp_all [kern, Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert]
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (Monotonie und Exaktheit, Schnittstelle):** Für jede Einberufung und alle Tatsachen ist die Prüfung als Funktion
+    der Wertung des § 31 Abs 2 Z 2 monoton und ihr Offen-Ausgang exakt. -/
+theorem anspruch_monoton_exakt (e : Datum) (w : Wohnung) :
+    Monoton (fun v => anspruch e { w with abgeschlosseneEinheit := v }) ∧
+      Exakt (fun v => anspruch e { w with abgeschlosseneEinheit := v }) :=
+  ⟨kern_monoton (mangelVorWertung e w) w.wohnungMit14, kern_exakt (mangelVorWertung e w) w.wohnungMit14⟩
 
 /-! ## Spannung: eigene Wohnung vor 2019 und heute -/
 
@@ -595,7 +690,7 @@ def eigeneWohnungBis2019 (abgeschlossen kuecheBadWcGemeinsam : Bool) : Bool := a
     dem Grunde nach (bei der Einberufung schon bewohnt angenommen), und die Kosten sind zur Hälfte abzugelten. -/
 theorem spannung_untermiete_wohngemeinschaft :
     eigeneWohnungBis2019 false true = false ∧
-    anspruch ⟨2026, 5, 4⟩ ⟨.untermiete, true, true, none, none, false, .offen⟩ = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with titel := .untermiete } = .ja ∧
     kosten feststellung2026 102300 0 0 1 2 0 = 52383 := by decide
 
 /-! ## Auszahlungstag (§ 35 Abs 3, § 54 Abs 1) -/

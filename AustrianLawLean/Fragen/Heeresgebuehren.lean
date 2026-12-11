@@ -41,15 +41,15 @@ theorem frage_miete_ganz :
 
 open HGG.Familienunterhalt in
 /-- **Frage:** Meine Frau und drei Kinder leben mit mir im Haushalt. Bekommen wir mehr Familienunterhalt, wenn ein viertes Kind dazukommt?
-    **Antwort:** Nein. Ehegattin (50 vH) und drei Kinder (je 10 vH) ergeben schon die Obergrenze von 80 vH der Bemessungsgrundlage (§ 30 Abs 1 und 4 HGG 2001); das gilt für jede Bemessungsgrundlage. -/
+    **Antwort:** Nein. Ehegattin (50 vH) und drei Kinder (je 10 vH) ergeben schon die Obergrenze von 80 vH der Bemessungsgrundlage (§ 30 Abs 1 und 4 HGG 2001); das gilt für jede Bemessungsgrundlage. Annahmen: Die Ehegattin lebt nicht dauernd getrennt, für alle Kinder besteht ein Anspruch auf Familienunterhalt (Familienbeihilfe, § 25 Abs 1 Z 2), und sonst begründet niemand Familienunterhalt. -/
 theorem frage_viertes_kind (bg : Nat) :
     familienunterhalt bg (mitPartner 4) = familienunterhalt bg (mitPartner 3) := viertes_kind_bringt_nichts bg
 
 open HGG.Familienunterhalt in
 /-- **Frage:** Ich wohne als Untermieter in einer Wohngemeinschaft und teile Küche und Bad. Kann ich Wohnkostenbeihilfe bekommen?
-    **Antwort:** Ja, nach dem heutigen Wortlaut: Als eigene Wohnung gelten auch Räumlichkeiten, die man als Untermieter bewohnt (§ 31 Abs 1 Z 1 HGG 2001); die Kosten werden anteilig abgegolten. Nach der Fassung bis 2019 verlangte der VwGH eine abgeschlossene Einheit und verneinte bei gemeinsamer Küche, Bad und WC (VwGH 2012/11/0150); zur heutigen Fassung wurde keine Entscheidung gefunden. Annahme: gemeldet und bei der Einberufung schon bewohnt. -/
+    **Antwort:** Ja, nach dem heutigen Wortlaut: Als eigene Wohnung gelten auch Räumlichkeiten, die man als Untermieter bewohnt (§ 31 Abs 1 Z 1 HGG 2001); die Kosten werden anteilig abgegolten. Vor 2023 nannte das Gesetz den Untermieter nicht; zur Fassung bis 2019 verlangte der VwGH eine abgeschlossene Einheit und verneinte bei gemeinsamer Küche, Bad und WC (VwGH 2012/11/0150); zur heutigen Fassung wurde keine Entscheidung gefunden. Annahmen: gemeldet, bei der Einberufung schon entgeltlich bewohnt, die Beibehaltung ist erforderlich und die Kosten sind nachgewiesen. -/
 theorem frage_wohngemeinschaft :
-    anspruch ⟨2026, 5, 4⟩ ⟨.untermiete, true, true, none, none, false, .offen⟩ = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with titel := .untermiete } = .ja ∧
     eigeneWohnungBis2019 false true = false := by decide
 
 end AustrianLawLean.Fragen.Heeresgebuehren

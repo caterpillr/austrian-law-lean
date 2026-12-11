@@ -6,7 +6,7 @@ import AustrianLawLean.HGG.Familienunterhalt
 
 ## Sachverhalt
 
-Lukas hat im Mai 2026 die Lehrabschlussprüfung bestanden und arbeitet seither als Geselle. Seit 1. März 2026 ist er
+Lukas hat im Jänner 2026 die Lehrabschlussprüfung bestanden und arbeitet seither als Geselle. Seit 1. März 2026 ist er
 Hauptmieter einer kleinen Wohnung und dort mit Hauptwohnsitz gemeldet; Miete samt Betriebskosten 560 Euro im Monat. Sein
 monatliches Nettoeinkommen betrug im Februar, März und April 2026 1 850, 1 850 und 1 900 Euro; im Jahr bekommt er dazu
 Urlaubs- und Weihnachtsgeld von zusammen 5 200 Euro bei einem Monatsbezug von 2 600 Euro. Der Einberufungsbefehl zum
@@ -18,8 +18,10 @@ Grundwehrdienst wird ihm am 4. Mai 2026 zugestellt; er rückt am 6. Juli 2026 ei
 
 * **Bezüge (§§ 3, 5 HGG 2001, Verordnung BGBl. II Nr. 220/2026):** Für einen vollen Monat bekommt Lukas 625,57 Euro, für den
   Juli (26 von 31 Tagen, § 54 Abs 2) 249,93 Euro Monatsgeld und 274,74 Euro Grundvergütung (`lukas_bezuege`). Kommt er
-  für die Freiwilligenprämie in Betracht (Annahme: Wertung `ja`), bekommt er sie für Oktober bis Jänner, viermal 523,42 Euro
-  = 2 093,68 Euro; hätte er sich am 1. November gemeldet, nur dreimal (`lukas_praemie`).
+  für die Freiwilligenprämie in Betracht (Annahme: Wertung `ja`), bekommt er sie für Oktober bis Jänner: viermal 523,42 Euro
+  = 2 093,68 Euro, wenn der Rumpfmonat Jänner voll zählt, oder 1 654,68 Euro, wenn er nach § 54 Abs 2 anteilig zählt (fünf
+  von 31 Tagen; offene Lesart, siehe `HGG/Bezuege.lean`). Hätte er sich am 1. November gemeldet, wäre es ein Monat weniger
+  (`lukas_praemie`).
 * **Bemessungsgrundlage (§§ 26, 29):** Grundbetrag ist der Durchschnitt der drei Monate vor der Einberufung (Februar bis
   April; die Wirksamkeit der Einberufung ist die Zustellung am 4. Mai, § 23 Abs 3): 1 866,67 Euro. Urlaubs- und
   Weihnachtsgeld sind zwei Monatsbezüge, mehr als eineinhalb: Zuschlag 17 vH, Bemessungsgrundlage 2 184,00 Euro, innerhalb
@@ -40,6 +42,7 @@ RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 ## Nicht modelliert
 
 * Ob Lukas für die Freiwilligenprämie „in Betracht“ kommt (Wertung der Behörde; im Fall angenommen), Dienstgradzulage, Einsatz.
+* Ob die Beibehaltung der Wohnung „erforderlich“ ist und die Kosten „nachweislich“ entstehen (§ 31 Abs 1): angenommen.
 * Das Nettoeinkommen selbst (der Fall nimmt die drei Monatsbeträge als gegeben), die Kosten der Wohnung als Nachweis und ob
   die Beibehaltung „erforderlich“ ist; der Rumpfmonat Jänner 2027 (fünf Tage) bei der Wohnkostenbeihilfe.
 * Der Antrag auf den Durchschnitt von zwölf Monaten (§ 26 Abs 1 Satz 3): Er würde hier nichts ändern, weil die Grenze von
@@ -63,18 +66,20 @@ def ende : Datum := ⟨2027, 1, 5⟩
 def einberufung : Datum := ⟨2026, 5, 4⟩
 
 /-- Die Wohnung von Lukas. -/
-def wohnung : Wohnung := ⟨.hauptmiete, true, true, none, none, false, .offen⟩
+def wohnung : Wohnung := { musterWohnung with titel := .hauptmiete }
 
 /-- Monatsbezug 625,57 €; im Juli anteilig 249,93 € und 274,74 €. -/
 theorem lukas_bezuege :
     monatsbezug feststellung2026 false .keine = 62557 ∧
     anteil feststellung2026.monatsgeld 26 31 = 24993 ∧ anteil feststellung2026.grundverguetung 26 31 = 27474 := by decide
 
-/-- Freiwilligenprämie: bei Meldung am 31. 10. vier Monate (2 093,68 €), am 1. 11. drei. Annahme: Lukas kommt in Betracht. -/
+/-- Freiwilligenprämie: bei Meldung am 31. 10. vier berührte Monate, am 1. 11. drei; 2 093,68 € mit vollem Jänner, 1 654,68 €
+    mit anteiligem Jänner (offene Lesart). Annahme: Lukas kommt in Betracht. -/
 theorem lukas_praemie :
     freiwilligenpraemie true .ja = .ja ∧
     praemienMonate antritt ende ⟨2026, 10, 31⟩ = 4 ∧ praemienMonate antritt ende ⟨2026, 11, 1⟩ = 3 ∧
-    4 * feststellung2026.freiwilligenpraemie = 209368 := by decide
+    4 * feststellung2026.freiwilligenpraemie = 209368 ∧
+    3 * feststellung2026.freiwilligenpraemie + anteil feststellung2026.freiwilligenpraemie 5 31 = 165468 := by decide
 
 /-- Bemessungsgrundlage: Grundbetrag 1 866,67 €, Zuschlag 17 vH (zwei Monatsbezüge), 2 184,00 €; § 29 ändert nichts. -/
 theorem lukas_bemessungsgrundlage :
