@@ -65,12 +65,13 @@ namespace AustrianLawLean.Faelle.Geruest
 
 open VbVG StGB.Delikte
 
-/-- Pauls Tat: Mitarbeiter, rechtswidrig und grob fahrlässig (nicht notwendig schuldhaft);
+/-- Pauls Tat: Mitarbeiter, rechtswidrig und grob fahrlässig (nicht notwendig schuldhaft); angenommen (Wertungen, seit AP 209c
+    ausdrücklich): Paul hat rechtswidrig und sorgfaltswidrig gehandelt, die Voreinstellung wäre `offen`;
     zu Gunsten der GmbH (Aufwand erspart); die Unterlassungen des Geschäftsführers haben die Tat
     ermöglicht. -/
 def paulsTat : Verantwortlichkeit.Tat :=
-  { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := .nein,
-    mitarbeiterSorgfaltswidrig := true, organisationsmangel := true }
+  { taeter := .arbeitsverhaeltnis, zuGunsten := true, rechtswidrig := .ja, schuldhaft := .nein,
+    mitarbeiterSorgfaltswidrig := .ja, organisationsmangel := true }
 
 /-- Die Körperverletzung: grob fahrlässig, 40 Tage Gesundheitsschädigung (§ 88 Abs 4 StGB). -/
 def verletzung : Koerperverletzung :=
@@ -130,9 +131,9 @@ theorem geruest_nachsicht :
 /-- Variante: Der Prokurist betrügt die Firma (hier: zu Gunsten der GmbH) um 8 000 Euro Schaden.
     Strafdrohung bis zu drei Jahre, also 85 Tagessätze; Entscheidungsträger, daher kein
     Organisationsmangel nötig; über 70 Tagessätzen keine gänzliche Nachsicht. Angenommen (Wertung, seit AP 177 ausdrücklich): Der
-    Prokurist hat schuldhaft gehandelt; ohne diese Entscheidung wäre das Ergebnis `schuldOffen`. -/
+    Prokurist hat rechtswidrig und schuldhaft gehandelt; ohne diese Entscheidungen wäre das Ergebnis `anknuepfungstatOffen`. -/
 theorem variante_prokurist :
-    Verantwortlichkeit.ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, schuldhaft := .ja }
+    Verantwortlichkeit.ergebnis { taeter := .vertretungsbefugt, zuGunsten := true, rechtswidrig := .ja, schuldhaft := .ja }
       = .verantwortlichDurchEntscheidungstraeger ∧
     strafrahmenBetrug 800000 false = .freiheitsstrafeMonate 0 36 ∧
     Geldbusse.hoechstzahl (strafrahmenBetrug 800000 false) = some 85 ∧

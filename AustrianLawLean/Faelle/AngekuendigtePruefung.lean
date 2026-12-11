@@ -195,10 +195,10 @@ theorem karl_verjaehrung :
   decide
 
 /-- Karl als Geschäftsführer: Entscheidungsträger (Vertretungsbefugter), Tat zu Gunsten der GmbH; angenommen (Wertung, seit AP 177
-    ausdrücklich): Karl hat schuldhaft gehandelt. -/
+    ausdrücklich): Karl hat schuldhaft gehandelt; seit AP 209c ebenso ausdrücklich rechtswidrig (die Voreinstellung wäre `offen`). -/
 def karlTat : VbVG.Verantwortlichkeit.Tat :=
   { taeter := .vertretungsbefugt, zuGunsten := true, finanzvergehen := true, vorsatzdelikt := true,
-    schuldhaft := .ja }
+    rechtswidrig := .ja, schuldhaft := .ja }
 
 /-- Teil 7: Die GmbH ist verantwortlich. Verbandsgeldbuße: Höchstmaß vor dem Gericht 480 000 Euro
     (das 1,5-fache von 320 000 Euro, wenn die Freiheitsstrafe geboten wäre), sonst 320 000 Euro; vor dem

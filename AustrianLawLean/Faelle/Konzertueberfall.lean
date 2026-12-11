@@ -130,10 +130,13 @@ theorem nora_taeter_zahlt :
 
 /-- Teil 5 (Varianten): Mit Beteiligung an einer Rauferei ist Nora von allen Leistungen ausgeschlossen
     (§ 8 Abs 1 Z 3); bei bloß fahrlässiger Verletzung gibt es auch bei schwerer Folge keine VOG-Tat (und
-    daher keine Pauschale). -/
+    daher keine Pauschale). **Annahme:** Nora hat sich nicht grob fahrlässig der Gefahr ausgesetzt
+    (`grobAusgesetzt := .nein`); ohne diese Entscheidung bliebe der Ausschluss ohne Raufhandel `offen`
+    (nicht entschieden), nie „nicht ausgeschlossen“. Die Rauferei schließt auch bei offener Wertung aus. -/
 theorem nora_varianten :
-    Ausschluss.opferAusgeschlossen { raufhandel := true } .pauschalentschaedigung = true ∧
-    Ausschluss.opferAusgeschlossen {} .pauschalentschaedigung = false ∧
+    Ausschluss.opferAusgeschlossenW { raufhandel := true } .pauschalentschaedigung = .ja ∧
+    Ausschluss.opferAusgeschlossenW { grobAusgesetzt := .nein } .pauschalentschaedigung = .nein ∧
+    Ausschluss.opferAusgeschlossenW {} .pauschalentschaedigung = .offen ∧
     (handlungKv { verletzung with schuld := .grobeFahrlaessigkeit }).istVogTat = false ∧
     pauschaleCent { verletzung with schuld := .grobeFahrlaessigkeit } true false 0 = none := by
   decide

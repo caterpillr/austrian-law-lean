@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Passversagung, Passentziehung und Vorlagepflicht (§§ 10a, 14, 15, 19 PassG)
@@ -124,7 +125,14 @@ Vwgh` (192 und 143 Treffer, je die ersten zehn gesichtet).
   ebenfalls nur bis dahin; der Wortlaut des Abs 3 sagt das nicht, es ist die Auslegung des VwGH in Anlehnung an
   § 10a Abs 1 (Rechtssatz L08).
 
-**Annahmen:** (1) Alle Tatsachenfragen („Tatsachen die Annahme rechtfertigen“) sind Bool-Parameter;
+**Wertung Erforderlichkeit (AP 209c):** Ob die Versagung „zur Erreichung des Ziels dieser Beschränkung erforderlich ist“ (§ 14 Abs 1 Z 2),
+ist eine `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`), früher `Bool := false` (stillschweigend „nicht erforderlich“, also keine
+Versagung); die Voreinstellung ist `offen`. `versagungsgrundW` liefert dafür eine `Wertung` (`offen` heißt: hängt an der Erforderlichkeit, nie
+„nicht zu versagen“); ein feststehender anderer Grund (Z 1, 3, 4, 5) schlägt die offene Wertung, und ohne Freizügigkeitsbeschränkung
+spielt sie keine Rolle (`versagungsgrundW_wie_bisher`, `versagungsgrundW_monoton_exakt`, `versagungsgrund_offen_beispiele`).
+
+**Annahmen:** (1) Alle Tatsachenfragen („Tatsachen die Annahme rechtfertigen“) sind Bool-Parameter (die Erforderlichkeit der
+Versagung nach Z 2 ist eine Wertung, siehe oben);
 das Modell entscheidet nur, welche Folge aus den Gründen entsteht. (2) „Nicht länger als fünf Jahre
 abgelaufen“ heißt: bis zum fünften Jahrestag des letzten Gültigkeitstages einschließlich. (3) Für Abs 3 ist
 der Bezugstag der Tag der Entziehung (`stichtag`); der Rechtssatz sagt in der Gegenwart, länger als fünf Jahre
@@ -147,6 +155,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.PassG.Versagung
 
 open Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Art des Reisedokuments (§ 3 Abs 1 und § 19 PassG). -/
 inductive Art where
@@ -156,7 +165,8 @@ inductive Art where
   | personalausweis
   deriving DecidableEq, Repr
 
-/-- Die Tatsachen zu § 14 Abs 1 PassG. Voreinstellung: kein Versagungsgrund. -/
+/-- Die Tatsachen zu § 14 Abs 1 PassG. Voreinstellung: kein Versagungsgrund aus Tatsachen; die Erforderlichkeit der Versagung (Z 2) ist
+    eine Wertung und steht auf `offen`. -/
 structure Versagungsfakten where
   /-- Z 1: Der Passwerber weist seine Identität zweifelsfrei nach. -/
   identitaetNachgewiesen : Bool := true
@@ -164,8 +174,9 @@ structure Versagungsfakten where
   mitwirkungVerweigert : Bool := false
   /-- Z 2: Die Freizügigkeit ist auf Grund gesetzlicher Bestimmungen beschränkt. -/
   freizuegigkeitBeschraenkt : Bool := false
-  /-- Z 2: Die Versagung ist zur Erreichung des Ziels der Beschränkung erforderlich. -/
-  versagungErforderlich : Bool := false
+  /-- Z 2: Die Versagung ist zur Erreichung des Ziels der Beschränkung erforderlich. Eine Wertung (Verhältnismäßigkeit), kein Faktum;
+      Voreinstellung offen. -/
+  versagungErforderlich : Wertung := .offen
   /-- Z 3 lit a: Wegen einer gerichtlich strafbaren Handlung ist eine Strafverfolgung oder
       Strafvollstreckung im Inland eingeleitet. -/
   strafverfolgungEingeleitet : Bool := false
@@ -209,36 +220,44 @@ def z3LitA (f : Versagungsfakten) : Bool :=
 def z3Erfuellt (f : Versagungsfakten) : Bool :=
   (z3LitA f || f.z3Sonstige) && f.prognoseTragfaehig
 
-/-- Alle erfüllten Versagungsgründe des § 14 Abs 1 (Z 1 bis 5). -/
-def gruende (f : Versagungsfakten) : List Grund :=
+/-- Die erfüllten Versagungsgründe des § 14 Abs 1 aus Tatsachen (Z 1, 3, 4, 5), ohne Z 2 (Wertung, siehe `versagungZ2W`). -/
+def gruendeOhneZ2 (f : Versagungsfakten) : List Grund :=
   (if !f.identitaetNachgewiesen then [Grund.z1Identitaet] else []) ++
   (if f.mitwirkungVerweigert then [Grund.z1Mitwirkung] else []) ++
-  (if f.freizuegigkeitBeschraenkt && f.versagungErforderlich then [Grund.z2Freizuegigkeit] else []) ++
   (if z3Erfuellt f then [Grund.z3] else []) ++
   (if f.z4Sicherheit && f.prognoseTragfaehig then [Grund.z4] else []) ++
   (if f.z5Organisation && f.prognoseTragfaehig then [Grund.z5] else [])
 
-/-- § 14 Abs 1: Ist die Ausstellung zu versagen (mindestens ein Grund)? -/
-def versagungsgrund (f : Versagungsfakten) : Bool := !(gruende f).isEmpty
+/-- § 14 Abs 1 Z 2: Freizügigkeit beschränkt (Tatsache) und Versagung erforderlich (Wertung), Kleene-`und`. Ohne Freizügigkeitsbeschränkung
+    `nein`, auch bei offener Erforderlichkeit. -/
+def versagungZ2W (f : Versagungsfakten) : Wertung :=
+  Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) f.versagungErforderlich
+
+/-- § 14 Abs 1: Ist die Ausstellung zu versagen (mindestens ein Grund)? Ein Grund aus Tatsachen (Z 1, 3, 4, 5) oder Z 2 (Wertung),
+    Kleene-`oder`: `ja` zu versagen, `nein` nicht, `offen` hängt an der Erforderlichkeit (Z 2). Steht ein anderer Grund fest, ist das
+    Ergebnis `ja`, auch bei offener Wertung. -/
+def versagungsgrundW (f : Versagungsfakten) : Wertung :=
+  Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (versagungZ2W f)
 
 /-- § 14 Abs 2: Eine Ausnahme von den Versagungsgründen gibt es nur für den Reisepass, der nach § 4a
     Abs 1 Z 3 nur der Einreise in das Bundesgebiet dient (`nurEinreise`). -/
-def versagenMitAusnahme (f : Versagungsfakten) (nurEinreise : Bool) : Bool :=
-  versagungsgrund f && !nurEinreise
+def versagenMitAusnahmeW (f : Versagungsfakten) (nurEinreise : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool !nurEinreise) (versagungsgrundW f)
 
-/-- Ohne Versagungsfakten (Voreinstellung) wird nie versagt. -/
-example : versagungsgrund {} = false := by decide
+/-- Ohne Versagungsfakten (Voreinstellung) wird nie versagt: Ohne Freizügigkeitsbeschränkung ist Z 2 verneint, auch bei offener
+    Erforderlichkeit. -/
+example : versagungsgrundW {} = .nein := by decide
 
 /-- Befund: Ist die Identität nicht nachgewiesen, ist zu versagen (§ 14 Abs 1 Z 1). -/
 theorem identitaet_ungeklaert_versagt (f : Versagungsfakten) (h : f.identitaetNachgewiesen = false) :
-    versagungsgrund f = true := by
-  simp [versagungsgrund, gruende, h]
+    versagungsgrundW f = .ja := by
+  simp [versagungsgrundW, gruendeOhneZ2, h, Wertung.oder, Wertung.ofBool]
 
 /-- Befund (Rechtsprechung als Modellannahme): Trägt die Prognose nicht, ist weder Z 3 noch Z 4 noch
     Z 5 erfüllt (VwGH Ra 2025/01/0055: konkrete Feststellungen nötig). -/
 theorem ohne_prognose_kein_z3_bis_z5 (f : Versagungsfakten) (h : f.prognoseTragfaehig = false) :
-    Grund.z3 ∉ gruende f ∧ Grund.z4 ∉ gruende f ∧ Grund.z5 ∉ gruende f := by
-  simp [gruende, z3Erfuellt, h]
+    Grund.z3 ∉ gruendeOhneZ2 f ∧ Grund.z4 ∉ gruendeOhneZ2 f ∧ Grund.z5 ∉ gruendeOhneZ2 f := by
+  simp [gruendeOhneZ2, z3Erfuellt, h]
 
 /-- Befund: Bei genau drei Jahren Strafdrohung ist Z 3 lit a nicht erfüllt, bei vier Jahren schon. -/
 theorem z3_lit_a_genau_drei_jahre :
@@ -251,25 +270,27 @@ theorem z3_lit_a_genau_drei_jahre :
 /-- Beispiel: Z 3 lit a mit vier Jahren führt zur Versagung; ohne eingeleitete Strafverfolgung
     nicht. -/
 example :
-    versagungsgrund { strafverfolgungEingeleitet := true, strafdrohungJahre := 4,
-                      entziehungAbsicht := true } = true ∧
-    versagungsgrund { strafdrohungJahre := 4, entziehungAbsicht := true } = false := by
+    versagungsgrundW { strafverfolgungEingeleitet := true, strafdrohungJahre := 4,
+                       entziehungAbsicht := true } = .ja ∧
+    versagungsgrundW { strafdrohungJahre := 4, entziehungAbsicht := true } = .nein := by
   decide
 
 /-- Befund: Ein Hinderungsgrund für die Fingerabdrücke allein begründet keine Versagung
     (§ 14 Abs 3). -/
 theorem fingerabdruck_allein_kein_grund (b : Bool) :
-    versagungsgrund { fingerabdruckHindernis := b } = false := by
+    versagungsgrundW { fingerabdruckHindernis := b } = .nein := by
   cases b <;> decide
 
 /-- Befund: Mit der Ausnahme für den Einreisepass (§ 14 Abs 2, § 4a Abs 1 Z 3) wird nie versagt;
     ohne sie bleibt es beim Ergebnis des Abs 1. -/
 theorem ausnahme_nur_einreisepass (f : Versagungsfakten) :
-    versagenMitAusnahme f true = false ∧ versagenMitAusnahme f false = versagungsgrund f := by
-  simp [versagenMitAusnahme]
+    versagenMitAusnahmeW f true = .nein ∧ versagenMitAusnahmeW f false = versagungsgrundW f := by
+  unfold versagenMitAusnahmeW
+  refine ⟨by simp [Wertung.und, Wertung.ofBool], ?_⟩
+  cases versagungsgrundW f <;> simp [Wertung.und, Wertung.ofBool]
 
 /-- Beispiel: Auch mit Identitätsmangel wird der Einreisepass nicht versagt. -/
-example : versagenMitAusnahme { identitaetNachgewiesen := false } true = false := by decide
+example : versagenMitAusnahmeW { identitaetNachgewiesen := false } true = .nein := by decide
 
 /-! ## Entziehung (§ 15) -/
 
@@ -430,6 +451,90 @@ example :
       .gewoehnlicherReisepass false ⟨2026, 12, 5⟩ = true ∧
     vorlagepflicht { art := .gewoehnlicherReisepass, ablauf := ⟨2020, 12, 1⟩ }
       .gewoehnlicherReisepass false ⟨2026, 12, 5⟩ = false := by
+  decide
+
+/-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `versagungsgrundW` wie die frühere Bool-Fassung
+    (`versagungErforderlich : Bool`, `ja` als `true`): Ein Grund aus Tatsachen oder Z 2 (Freizügigkeit beschränkt und Versagung
+    erforderlich) führt zur Versagung. -/
+theorem versagungsgrundW_wie_bisher (f : Versagungsfakten) (h : f.versagungErforderlich ≠ .offen) :
+    versagungsgrundW f = Wertung.ofBool
+      (!(gruendeOhneZ2 f).isEmpty || (f.freizuegigkeitBeschraenkt && decide (f.versagungErforderlich = .ja))) := by
+  unfold versagungsgrundW versagungZ2W
+  cases hw : f.versagungErforderlich <;> rw [hw] at h <;> try exact absurd rfl h
+  all_goals
+    cases (!(gruendeOhneZ2 f).isEmpty) <;> cases f.freizuegigkeitBeschraenkt <;>
+      simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen, § 14 Abs 1):** Steht ein Grund aus Tatsachen fest (Z 1, 3, 4, 5), ist zu versagen, auch bei
+    offener Erforderlichkeit. Ohne Freizügigkeitsbeschränkung spielt Z 2 keine Rolle: Dann entscheiden allein die Tatsachen. -/
+theorem versagungsgrundW_feststehend_schlaegt_offen (f : Versagungsfakten) :
+    (gruendeOhneZ2 f ≠ [] → versagungsgrundW f = .ja) ∧
+    (f.freizuegigkeitBeschraenkt = false → versagungsgrundW f = Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · have : (!(gruendeOhneZ2 f).isEmpty) = true := by
+      cases hl : gruendeOhneZ2 f with
+      | nil => exact absurd hl h
+      | cons _ _ => rfl
+    simp [versagungsgrundW, this, Wertung.oder, Wertung.ofBool]
+  · simp [versagungsgrundW, versagungZ2W, h, Wertung.und, Wertung.ofBool, Wertung.oder]
+    cases (!(gruendeOhneZ2 f).isEmpty) <;> rfl
+
+/-- Die Tatsachen als Eingabe: `f'` verfeinert `f`, wenn es sich nur in der Wertung `versagungErforderlich` unterscheidet und diese
+    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Versagungsfakten :=
+  ⟨fun f f' => ∃ w, f' = { f with versagungErforderlich := w } ∧ Wertung.Verfeinert f.versagungErforderlich w,
+   fun f => f.versagungErforderlich ≠ .offen⟩
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `versagenMitAusnahmeW`, Schnittstelle):** Entscheidet man die Erforderlichkeit,
+    verfeinert sich das Ergebnis (`ja` und `nein` bleiben), ist es offen, gibt es zwei Verfeinerungen mit `ja` und `nein`
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`), und bei entschiedener Wertung ist es nie offen. Der Beweis zerlegt die Funktion in die
+    Tatsachen (`Exakt.ofBool_und`, `Exakt.ofBool_oder`) und die Wertung (`exakt_wertung`, `Exakt.zerlegt`). Gilt ebenso für
+    `versagungsgrundW` (`nurEinreise = false`). -/
+theorem versagenMitAusnahmeW_monoton_exakt (nurEinreise : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) := by
+  have hfix : ∀ f f' : Versagungsfakten, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert f f' →
+      (fun c => Wertung.und (Wertung.ofBool !nurEinreise) (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f').isEmpty)
+        (Wertung.und (Wertung.ofBool f'.freizuegigkeitBeschraenkt) c))) =
+      (fun c => Wertung.und (Wertung.ofBool !nurEinreise) (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty)
+        (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c))) := by
+    rintro f _ ⟨w, rfl, _⟩; rfl
+  have hex : Grundlagen.WertungSchnittstelle.Exakt (fun f : Versagungsfakten => versagenMitAusnahmeW f nurEinreise) :=
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (f : Versagungsfakten) (c : Wertung) => Wertung.und (Wertung.ofBool !nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c)))
+      (r := fun (f : Versagungsfakten) => f.versagungErforderlich)
+      (fun f => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)))
+      hfix (fun f c h => ⟨{ f with versagungErforderlich := c }, ⟨c, rfl, h⟩, rfl⟩)
+  refine ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (f : Versagungsfakten) (c : Wertung) => Wertung.und (Wertung.ofBool !nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 f).isEmpty) (Wertung.und (Wertung.ofBool f.freizuegigkeitBeschraenkt) c)))
+      (r := fun (f : Versagungsfakten) => f.versagungErforderlich)
+      (fun f c c' h => Wertung.und_mono (Wertung.verfeinert_refl _)
+        (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h)))
+      hfix (by rintro f _ ⟨w, rfl, hw⟩; exact hw),
+    hex,
+    Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+      (by rintro f _ hf ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hf]) hex⟩
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei beschränkter Freizügigkeit und der Voreinstellung (Erforderlichkeit offen) ist
+    die Versagung offen, weder „zu versagen“ noch „nicht zu versagen“. Mit `ja` ist zu versagen, mit `nein` nicht. Ein Grund aus
+    Tatsachen schlägt die offene Wertung (`ja`); ohne Beschränkung der Freizügigkeit spielt sie keine Rolle (`nein`). Für den
+    Einreisepass (Abs 2) bleibt es bei `nein`. -/
+theorem versagungsgrund_offen_beispiele :
+    ({} : Versagungsfakten).versagungErforderlich = .offen ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := true } = .offen ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := true, versagungErforderlich := .ja } = .ja ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein } = .nein ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := true, mitwirkungVerweigert := true } = .ja ∧
+    versagungsgrundW { freizuegigkeitBeschraenkt := false } = .nein ∧
+    versagenMitAusnahmeW { freizuegigkeitBeschraenkt := true } false = .offen ∧
+    versagenMitAusnahmeW { freizuegigkeitBeschraenkt := true } true = .nein := by
   decide
 
 end AustrianLawLean.PassG.Versagung

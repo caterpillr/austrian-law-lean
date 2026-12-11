@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Freie Werknutzung: Privatkopie, Schulgebrauch, Zitat und Parodie (§§ 42, 42f UrhG)
 
@@ -65,6 +67,13 @@ Treffer):
   Wer eine offensichtlich rechtswidrig öffentlich zugänglich gemachte Vorlage kopiert, kann sich weder
   auf Abs 1 noch auf Abs 4 berufen (Abs 5 Satz 1). Das Gleiche gilt, wenn die Kopie dazu dient, das Werk
   öffentlich zugänglich zu machen.
+* **„Offensichtlich rechtswidrig“ ist eine Wertung (`pruefePrivatkopie_wie_bisher`, `pruefePrivatkopie_monoton`,
+  `pruefePrivatkopie_exakt`, `privatkopie_offen_beispiele`):** Ob die Vorlage offensichtlich rechtswidrig hergestellt oder
+  öffentlich zugänglich gemacht wurde, ist kein Faktum, sondern eine Wertung der Umstände (Rechtswidrigkeit der Quelle, und
+  zwar „offensichtlich“); sie steht im Modell auf `offen`, bis jemand sie entscheidet (früher `Bool := false`, also stillschweigend
+  „rechtmäßige Vorlage“). Bei offener Wertung ist das Ergebnis `abs5Offen`, nie „zulässig“: mit `ja` greift Abs 5 Satz 1, mit `nein`
+  entscheiden Abs 1, 4 und 8. Steht schon das Zugänglichmachen fest, schlägt das Feststehende das Offene
+  (`zugaenglichmachen_keine_privatkopie`).
 * **Ganzes Buch: zum eigenen oder privaten Gebrauch nur mit Einwilligung, in der Schule schon
   (`ganzes_buch_privat_vs_schule`):** Das ganze Buch darf nach Abs 8 Z 1 (auf Papier, Abs 1, auch bei
   privatem Gebrauch) nur mit Einwilligung kopiert werden; die Schule darf ein
@@ -95,6 +104,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UrhG.Nutzung
 
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
 /-- Träger einer Vervielfältigung: Papier oder ähnlicher Träger (§ 42 Abs 1) oder ein anderer. -/
 inductive Traeger where
   | papier
@@ -121,8 +132,8 @@ structure Kopie where
   /-- Zweck, das Werk damit der Öffentlichkeit zugänglich zu machen (§ 42 Abs 5 Satz 1). -/
   zumZugaenglichmachen : Bool := false
   /-- Offensichtlich rechtswidrig hergestellte oder öffentlich zugänglich gemachte Vorlage
-      (§ 42 Abs 5 Satz 1). -/
-  vorlageOffensichtlichRechtswidrig : Bool := false
+      (§ 42 Abs 5 Satz 1). Eine Wertung der Umstände, kein Faktum; Voreinstellung offen. -/
+  vorlageOffensichtlichRechtswidrig : Wertung := .offen
   /-- Ganzes Buch, ganze Zeitschrift oder Musiknoten (§ 42 Abs 8 Z 1). -/
   ganzesBuchZeitschriftNoten : Bool := false
   /-- Vervielfältigung durch Abschreiben (§ 42 Abs 8 Z 1 Halbsatz 2). -/
@@ -146,6 +157,11 @@ inductive Privatkopie where
   /-- Weder Abs 1 noch Abs 4 treffen zu (zum Beispiel juristische Person auf Datenträger, kommerziell,
       mehr als einzelne Stücke). -/
   | keineSchrankeImModell
+  /-- Ob die Vorlage „offensichtlich rechtswidrig“ ist (Abs 5 Satz 1), ist nicht entschieden: Mit `ja` greift Abs 5 Satz 1
+      (`keineSchrankeAbs5`), mit `nein` entscheiden Abs 1, 4 und 8. Weder „zulässig“ noch „unzulässig“. Bewusst grob: Auch wo ohne Abs 5 ohnehin keine
+      Schranke greift (kommerziell, juristische Person), bleibt es bei `abs5Offen`, weil sich der Grund unterscheidet (`keineSchrankeAbs5` gegen
+      `keineSchrankeImModell`). -/
+  | abs5Offen
   deriving DecidableEq, Repr
 
 /-- § 42 Abs 1: Jedermann, einzelne Stücke, Papier, eigener Gebrauch. -/
@@ -158,9 +174,10 @@ def abs4 (k : Kopie) : Bool :=
   k.natuerlichePerson && k.einzelne && k.traeger == .andere && k.gebrauch == .privat &&
     !k.kommerziell
 
-/-- § 42 Abs 5 Satz 1: Zugänglichmachen oder offensichtlich rechtswidrige Vorlage. -/
-def abs5Ausschluss (k : Kopie) : Bool :=
-  k.zumZugaenglichmachen || k.vorlageOffensichtlichRechtswidrig
+/-- § 42 Abs 5 Satz 1: Zugänglichmachen (Tatsache) oder offensichtlich rechtswidrige Vorlage (Wertung), Kleene-`oder`. Steht das
+    Zugänglichmachen fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
+def abs5AusschlussW (k : Kopie) : Wertung :=
+  Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) k.vorlageOffensichtlichRechtswidrig
 
 /-- § 42 Abs 8: nur mit Einwilligung (ganzes Buch ohne die drei Ausnahmen; Nachbau von Baukunst).
     Die Ausnahme „Abs 7“ (Kulturerbe) ist nicht modelliert. -/
@@ -168,44 +185,52 @@ def abs8Einwilligung (k : Kopie) : Bool :=
   (k.ganzesBuchZeitschriftNoten && !k.abschreiben && !k.nichtErschienenOderVergriffen) ||
     k.baukunstNachbau
 
-/-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7). -/
+/-- Prüfung der Privatkopie nach § 42 Abs 1, 4, 5 und 8 (ohne Abs 2, 3, 6, 7). Zuerst Abs 5 Satz 1: `ja` schließt aus, bei `offen`
+    ist das Ergebnis `abs5Offen` (nie „zulässig“), bei `nein` entscheiden Abs 1, 4 und 8. -/
 def pruefePrivatkopie (k : Kopie) : Privatkopie :=
-  if abs5Ausschluss k then .keineSchrankeAbs5
-  else if abs1 k || abs4 k then
-    (if abs8Einwilligung k then .nurMitEinwilligungAbs8
-     else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
-  else .keineSchrankeImModell
+  match abs5AusschlussW k with
+  | .ja => .keineSchrankeAbs5
+  | .offen => .abs5Offen
+  | .nein =>
+    if abs1 k || abs4 k then
+      (if abs8Einwilligung k then .nurMitEinwilligungAbs8
+       else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
+    else .keineSchrankeImModell
 
 /-- Eine offensichtlich rechtswidrige Vorlage schließt Abs 1 und Abs 4 immer aus. -/
 theorem rechtswidrige_vorlage_keine_privatkopie (k : Kopie)
-    (h : k.vorlageOffensichtlichRechtswidrig = true) :
+    (h : k.vorlageOffensichtlichRechtswidrig = .ja) :
     pruefePrivatkopie k = .keineSchrankeAbs5 := by
-  simp [pruefePrivatkopie, abs5Ausschluss, h]
+  simp [pruefePrivatkopie, abs5AusschlussW, h]
+  cases k.zumZugaenglichmachen <;> simp [Wertung.oder, Wertung.ofBool]
 
-/-- Dasselbe gilt für Kopien, die das Werk öffentlich zugänglich machen sollen. -/
+/-- Dasselbe gilt für Kopien, die das Werk öffentlich zugänglich machen sollen, **auch wenn die Vorlage offen ist**
+    (feststehend schlägt offen). -/
 theorem zugaenglichmachen_keine_privatkopie (k : Kopie)
     (h : k.zumZugaenglichmachen = true) :
     pruefePrivatkopie k = .keineSchrankeAbs5 := by
-  simp [pruefePrivatkopie, abs5Ausschluss, h]
+  simp [pruefePrivatkopie, abs5AusschlussW, h, Wertung.oder, Wertung.ofBool]
 
-/-- Kopie einer Seite auf Papier zum eigenen Gebrauch. -/
-def seiteAufPapier : Kopie := { traeger := .papier, gebrauch := .beruflichEigen }
+/-- Kopie einer Seite auf Papier zum eigenen Gebrauch (Annahme: Vorlage nicht offensichtlich rechtswidrig). -/
+def seiteAufPapier : Kopie :=
+  { traeger := .papier, gebrauch := .beruflichEigen, vorlageOffensichtlichRechtswidrig := .nein }
 
-/-- Digitale Privatkopie einer Datei durch eine natürliche Person. -/
-def digitaleKopie : Kopie := { traeger := .andere, gebrauch := .privat }
+/-- Digitale Privatkopie einer Datei durch eine natürliche Person (Annahme: Vorlage nicht offensichtlich rechtswidrig). -/
+def digitaleKopie : Kopie := { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein }
 
 /-- Nicht-Leerheit: jeder Ausgang kommt vor. -/
 example :
     pruefePrivatkopie seiteAufPapier = .zulaessigAbs1 ∧
     pruefePrivatkopie digitaleKopie = .zulaessigAbs4 ∧
-    pruefePrivatkopie { digitaleKopie with vorlageOffensichtlichRechtswidrig := true }
+    pruefePrivatkopie { digitaleKopie with vorlageOffensichtlichRechtswidrig := .ja }
       = .keineSchrankeAbs5 ∧
     pruefePrivatkopie { digitaleKopie with ganzesBuchZeitschriftNoten := true }
       = .nurMitEinwilligungAbs8 ∧
     pruefePrivatkopie { digitaleKopie with ganzesBuchZeitschriftNoten := true, abschreiben := true }
       = .zulaessigAbs4 ∧
     pruefePrivatkopie { digitaleKopie with kommerziell := true } = .keineSchrankeImModell ∧
-    pruefePrivatkopie { digitaleKopie with natuerlichePerson := false } = .keineSchrankeImModell := by
+    pruefePrivatkopie { digitaleKopie with natuerlichePerson := false } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { digitaleKopie with vorlageOffensichtlichRechtswidrig := .offen } = .abs5Offen := by
   decide
 
 /-- Eine Kopie zu kommerziellen Zwecken auf anderen Trägern ist nie nach Abs 4 zulässig. -/
@@ -214,8 +239,8 @@ theorem kommerziell_nie_abs4 (k : Kopie) (h : k.kommerziell = true) :
   have h4 : abs4 k = false := by simp [abs4, h]
   unfold pruefePrivatkopie
   simp only [h4, Bool.or_false]
-  by_cases a5 : abs5Ausschluss k = true <;> by_cases a1 : abs1 k = true <;>
-    by_cases a8 : abs8Einwilligung k = true <;> simp [a5, a1, a8]
+  by_cases a1 : abs1 k = true <;> by_cases a8 : abs8Einwilligung k = true <;>
+    cases abs5AusschlussW k <;> simp [a1, a8]
 
 /-- Vervielfältigung für den Schulgebrauch nach § 42 Abs 6. -/
 structure Schulkopie where
@@ -359,6 +384,102 @@ def parodieAufPlattform (veroeffentlicht grosseOnlinePlattform zweckKarikaturPar
 example :
     alsErschienenGleichgehalten false true = true ∧ alsErschienenGleichgehalten false false = false ∧
     parodieAufPlattform true true true = true ∧ parodieAufPlattform false true true = false := by
+  decide
+
+/-! ## Offene Wertung: offensichtlich rechtswidrige Vorlage -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `pruefePrivatkopie` wie die frühere Bool-Fassung
+    (`vorlageOffensichtlichRechtswidrig : Bool`, `ja` als `true`): Abs 5 Satz 1 schließt aus, sonst entscheiden Abs 1, 4 und 8. -/
+theorem pruefePrivatkopie_wie_bisher (k : Kopie) (h : k.vorlageOffensichtlichRechtswidrig ≠ .offen) :
+    pruefePrivatkopie k =
+      if k.zumZugaenglichmachen || decide (k.vorlageOffensichtlichRechtswidrig = .ja) then .keineSchrankeAbs5
+      else if abs1 k || abs4 k then
+        (if abs8Einwilligung k then .nurMitEinwilligungAbs8
+         else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
+      else .keineSchrankeImModell := by
+  unfold pruefePrivatkopie abs5AusschlussW
+  cases hw : k.vorlageOffensichtlichRechtswidrig <;> rw [hw] at h <;> try exact absurd rfl h
+  all_goals cases hz : k.zumZugaenglichmachen <;> simp [Wertung.oder, Wertung.ofBool]
+
+/-- Die Kopie als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung `vorlageOffensichtlichRechtswidrig` unterscheidet
+    und diese verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Kopie :=
+  ⟨fun k k' => ∃ w, k' = { k with vorlageOffensichtlichRechtswidrig := w } ∧
+      Wertung.Verfeinert k.vorlageOffensichtlichRechtswidrig w,
+   fun k => k.vorlageOffensichtlichRechtswidrig ≠ .offen⟩
+
+/-- Die Privatkopie-Prüfung als flacher Ergebnistyp mit dem Offen-Ausgang `Privatkopie.abs5Offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Privatkopie :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Privatkopie.abs5Offen
+
+/-- Hilfssatz: Der Ausschluss nach Abs 5 Satz 1 ist monoton und exakt (aus den Kombinatoren: `Exakt.ofBool_oder`,
+    `exakt_wertung`, `Exakt.zerlegt`): eine feststehende Tatsache (Zugänglichmachen) links, die Wertung rechts, Kleene-`oder`. -/
+private theorem abs5_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton abs5AusschlussW ∧ Grundlagen.WertungSchnittstelle.Exakt abs5AusschlussW := by
+  have hfix : ∀ k k' : Kopie, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k k' →
+      (fun c => Wertung.oder (Wertung.ofBool k'.zumZugaenglichmachen) c) =
+      (fun c => Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) c) := by
+    rintro k _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (k : Kopie) (c : Wertung) => Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) c)
+      (r := fun (k : Kopie) => k.vorlageOffensichtlichRechtswidrig)
+      (fun k c c' h => Wertung.oder_mono (Wertung.verfeinert_refl _) h) hfix
+      (by rintro k _ ⟨w, rfl, hw⟩; exact hw),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (k : Kopie) (c : Wertung) => Wertung.oder (Wertung.ofBool k.zumZugaenglichmachen) c)
+      (r := fun (k : Kopie) => k.vorlageOffensichtlichRechtswidrig)
+      (fun k => Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ Grundlagen.WertungSchnittstelle.exakt_wertung)
+      hfix (fun k c h => ⟨{ k with vorlageOffensichtlichRechtswidrig := c }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `pruefePrivatkopie`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich das
+    Ergebnis: `abs5Offen` darf sich entscheiden, Entschiedenes bleibt. Und das Ergebnis ist genau dann `abs5Offen`, wenn zwei
+    Verfeinerungen der Wertung verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist es
+    `keineSchrankeAbs5`, mit `nein` nie. Der Beweis folgt aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem pruefePrivatkopie_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton pruefePrivatkopie ∧
+      Grundlagen.WertungSchnittstelle.Exakt pruefePrivatkopie := by
+  obtain ⟨hm, he⟩ := abs5_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Privatkopie.abs5Offen abs5AusschlussW
+    (fun _ => .keineSchrankeAbs5)
+    (fun k => if abs1 k || abs4 k then
+        (if abs8Einwilligung k then .nurMitEinwilligungAbs8 else if abs1 k then .zulaessigAbs1 else .zulaessigAbs4)
+      else .keineSchrankeImModell)
+    (fun k => by unfold pruefePrivatkopie; cases abs5AusschlussW k <;> rfl) hm he
+    (fun _ _ _ => rfl) (by rintro k _ ⟨w, rfl, _⟩; rfl)
+    (fun _ => by simp) (fun k => by split <;> (try split) <;> (try split) <;> simp)
+    (fun k _ => by split <;> (try split) <;> (try split) <;> simp)
+
+/-- **Satz (Monotonie, `pruefePrivatkopie`):** Aus `pruefePrivatkopie_monoton_exakt`. -/
+theorem pruefePrivatkopie_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefePrivatkopie :=
+  pruefePrivatkopie_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `pruefePrivatkopie`):** Aus `pruefePrivatkopie_monoton_exakt`. -/
+theorem pruefePrivatkopie_exakt : Grundlagen.WertungSchnittstelle.Exakt pruefePrivatkopie :=
+  pruefePrivatkopie_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `pruefePrivatkopie`, Schnittstelle):** Ist die Wertung entschieden, ist das Ergebnis nie `abs5Offen`. -/
+theorem pruefePrivatkopie_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruefePrivatkopie :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro k _ hk ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hk])
+    pruefePrivatkopie_exakt
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Vorlage offen) ist die Privatkopie weder zulässig noch
+    ausgeschlossen (`abs5Offen`), auf Papier wie digital. Mit `ja` greift Abs 5 Satz 1, mit `nein` entscheiden Abs 1, 4 und 8. Steht das
+    Zugänglichmachen fest, bleibt es bei `keineSchrankeAbs5`, auch bei offener Vorlage. Hängt es nicht an Abs 5 (kommerziell, juristische
+    Person), ist das Ergebnis dennoch `abs5Offen`: erst Abs 5, dann Abs 1 und 4. -/
+theorem privatkopie_offen_beispiele :
+    ({ traeger := .andere, gebrauch := .privat } : Kopie).vorlageOffensichtlichRechtswidrig = .offen ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat } = .abs5Offen ∧
+    pruefePrivatkopie { traeger := .papier, gebrauch := .beruflichEigen } = .abs5Offen ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .ja } = .keineSchrankeAbs5 ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } = .zulaessigAbs4 ∧
+    pruefePrivatkopie { traeger := .papier, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } = .zulaessigAbs1 ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, zumZugaenglichmachen := true } = .keineSchrankeAbs5 ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, kommerziell := true } = .abs5Offen ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, kommerziell := true,
+                        vorlageOffensichtlichRechtswidrig := .nein } = .keineSchrankeImModell ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, ganzesBuchZeitschriftNoten := true,
+                        vorlageOffensichtlichRechtswidrig := .nein } = .nurMitEinwilligungAbs8 := by
   decide
 
 end AustrianLawLean.UrhG.Nutzung

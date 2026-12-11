@@ -111,14 +111,17 @@ theorem fenstertausch :
 /-- Variante B: Der Abriss nimmt dem Denkmal die Bedeutung (Zerstörung); ohne Bewilligung verboten. Bewilligbar
     wäre er nur, wenn die Gründe überwiegen, einer der vier Gründe des § 5 Abs 5 vorliegt (hier: nicht
     wirtschaftlich unzumutbar, sondern etwa substanzielle Gründe) und der Denkmalbeirat gehört wurde. Bei
-    Vorsatz Landesgericht, bis 360 Tagessätze. -/
+    Vorsatz Landesgericht, bis 360 Tagessätze. **Annahme:** Die Erhaltung ist nicht wirtschaftlich unzumutbar
+    (`wirtschaftlichUnzumutbar := .nein`); ohne diese Entscheidung bliebe das Ergebnis ohne anderen Grund `offen`
+    (nicht entschieden), nie „nicht bewilligbar“. -/
 theorem abriss :
     let abriss : Massnahme := { beeinflusstBestand := true, nimmtBedeutung := true }
     eingriff abriss = .zerstoerung ∧
     beurteile (status hofMitBescheid) abriss false = .verboten ∧
-    bewilligbar .zerstoerung true { technischAusgeschlossen := true } true = true ∧
-    bewilligbar .zerstoerung true {} true = false ∧
-    bewilligbar .zerstoerung true { technischAusgeschlossen := true } false = false ∧
+    bewilligbarW .zerstoerung true { technischAusgeschlossen := true } true = .ja ∧
+    bewilligbarW .zerstoerung true { wirtschaftlichUnzumutbar := .nein } true = .nein ∧
+    bewilligbarW .zerstoerung true {} true = .offen ∧
+    bewilligbarW .zerstoerung true { technischAusgeschlossen := true } false = .nein ∧
     rahmen .zerstoerung true = some ⟨.landesgericht, .tagessaetze 360⟩ := by
   decide
 

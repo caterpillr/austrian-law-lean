@@ -1,4 +1,5 @@
 import AustrianLawLean.PassG.Versagung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.StbG.Verlust
 import AustrianLawLean.MeldeG.Meldepflicht
 import AustrianLawLean.ABGB.Obsorge
@@ -93,7 +94,12 @@ nur die Frist.
   Obsorge betraut, braucht der Passantrag für das Kind keine Genehmigung des Pflegschaftsgerichts
   (§ 8 Abs 2 Z 2); bei gemeinsamer Obsorge reicht schon der Widerspruch eines Elternteils.
 * **Volljährige brauchen keine Zustimmung (`volljaehrig_ohne_vertreter`):** Das Ergebnis eines
-  Volljährigen hängt nur von § 4 und § 14 ab.
+  Volljährigen hängt nur von § 4 und § 14 ab (oder bleibt offen, `versagungsgrundOffen`).
+* **Die Erforderlichkeit der Versagung ist eine Wertung (`pruefe_wie_bisher`, `pruefe_monoton`, `pruefe_exakt`,
+  `pruefe_offen_beispiele`):** Bei beschränkter Freizügigkeit hängt die Versagung nach § 14 Abs 1 Z 2 daran, ob sie zur Erreichung
+  des Ziels der Beschränkung erforderlich ist (`PassG/Versagung.lean`, Wertung, Voreinstellung `offen`). Bleibt sie offen und ist
+  kein anderer Versagungsgrund festgestellt, ist das Ergebnis `versagungsgrundOffen`, nie `ausgestellt`; steht schon ohne Z 2 ein
+  Versagungsgrund fest oder fehlt die Staatsbürgerschaft, schlägt das Feststehende das Offene.
 * **Zehn Jahre, bei Dienstpässen fünf (`gueltigkeit_hoechstens_zehn_jahre`,
   `dienstpass_hoechstens_fuenf_jahre`):** Keine Kürzung gibt zehn Jahre; jede Kürzung macht die Dauer
   nie länger. Eine Verlängerung gibt es nie (`verlaengerung_nie`).
@@ -131,6 +137,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.PassG.Ausstellung
 
 open PassG.Versagung ABGB.Obsorge ABGB.Geschaeftsfaehigkeit
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AVG.Fristen (Datum Datum.toTag plusMonate Tag tagNr fristEndeMonate kalender2026)
 
 /-! ## Staatsbürgerschaft (§ 4) -/
@@ -251,41 +258,52 @@ inductive Ergebnis where
   | versagtKeineStaatsbuergerschaft
   /-- § 14 Abs 1: ein Versagungsgrund (Abs 2 Ausnahme beachtet). -/
   | versagtNachParagraph14
+  /-- § 14 Abs 1 Z 2: Ob die Versagung wegen der beschränkten Freizügigkeit erforderlich ist, ist nicht entschieden (Wertung), und
+      kein anderer Versagungsgrund steht fest: Weder ausgestellt noch versagt. Mit `ja` ist es `versagtNachParagraph14`, mit `nein`
+      entscheiden §§ 8 weiter. -/
+  | versagungsgrundOffen
   /-- § 8 Abs 1: Zustimmung des gesetzlichen Vertreters fehlt (mündiger Minderjähriger). -/
   | zustimmungFehlt
   /-- § 8 Abs 2: Genehmigung des Pflegschaftsgerichts fehlt noch. -/
   | genehmigungFehlt
   deriving DecidableEq, Repr
 
-/-- Prüfung in der Reihenfolge § 4, § 14, § 8 Abs 1, § 8 Abs 2. -/
+/-- Prüfung in der Reihenfolge § 4, § 14, § 8 Abs 1, § 8 Abs 2. Bei offener Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) ist das
+    Ergebnis `versagungsgrundOffen` (nie `ausgestellt`), sofern nicht schon die Staatsbürgerschaft fehlt oder ein anderer Grund feststeht. -/
 def pruefe (a : Antrag) : Ergebnis :=
   if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
-  else if versagenMitAusnahme a.fakten a.nurEinreise then .versagtNachParagraph14
-  else if minderjaehrig a.alter && !unmuendig a.alter && !a.zustimmung then .zustimmungFehlt
-  else if minderjaehrig a.alter &&
-      genehmigungNoetig { alter := a.alter, obsorge := a.obsorge, widerspruch := a.widerspruch,
-                          wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
-    then .genehmigungFehlt
-  else .ausgestellt
+  else match versagenMitAusnahmeW a.fakten a.nurEinreise with
+    | .ja => .versagtNachParagraph14
+    | .offen => .versagungsgrundOffen
+    | .nein =>
+      if minderjaehrig a.alter && !unmuendig a.alter && !a.zustimmung then .zustimmungFehlt
+      else if minderjaehrig a.alter &&
+          genehmigungNoetig { alter := a.alter, obsorge := a.obsorge, widerspruch := a.widerspruch,
+                              wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
+        then .genehmigungFehlt
+      else .ausgestellt
 
 /-- Befund: Ausgestellt wird nur an Staatsbürger, und nur wenn kein Versagungsgrund (ohne Ausnahme
     für Einreisepässe) vorliegt. -/
 theorem ausgestellt_setzt_voraus (a : Antrag) (h : pruefe a = .ausgestellt) :
-    a.staatsbuerger = true ∧ versagenMitAusnahme a.fakten a.nurEinreise = false := by
+    a.staatsbuerger = true ∧ versagenMitAusnahmeW a.fakten a.nurEinreise = .nein := by
   unfold pruefe at h
-  by_cases hs : a.staatsbuerger = true <;> by_cases hv : versagenMitAusnahme a.fakten a.nurEinreise = true <;>
-    simp_all <;> split at h <;> simp_all
+  cases hs : a.staatsbuerger
+  · simp [hs] at h
+  · simp only [hs] at h ⊢
+    refine ⟨trivial, ?_⟩
+    cases hv : versagenMitAusnahmeW a.fakten a.nurEinreise <;> simp [hv] at h ⊢
 
 /-- Befund: Für Volljährige hängt das Ergebnis nur von § 4 und § 14 ab; es gibt weder Zustimmung noch
     Genehmigung. -/
 theorem volljaehrig_ohne_vertreter (a : Antrag) (h : 18 ≤ a.alter) :
     pruefe a = .ausgestellt ∨ pruefe a = .versagtKeineStaatsbuergerschaft ∨
-    pruefe a = .versagtNachParagraph14 := by
+    pruefe a = .versagtNachParagraph14 ∨ pruefe a = .versagungsgrundOffen := by
   have h1 : minderjaehrig a.alter = false := by simp [minderjaehrig]; omega
   unfold pruefe
   simp [h1]
-  by_cases hs : a.staatsbuerger = true <;> by_cases hv : versagenMitAusnahme a.fakten a.nurEinreise = true <;>
-    simp [hs, hv]
+  cases hs : a.staatsbuerger <;> simp
+  cases versagenMitAusnahmeW a.fakten a.nurEinreise <;> simp
 
 /-- Befund (Anschluss an die Staatsbürgerschaft, StbG § 27): Ein Erwachsener, der auf Antrag eine
     fremde Staatsangehörigkeit erwirbt, ohne dass die Beibehaltung bewilligt ist, bekommt keinen
@@ -483,6 +501,140 @@ theorem frist_ende_marz : fristEnde ⟨2026, 11, 30⟩ = tagNr 2027 3 1 := by de
 theorem saeumig_erst_nach_fristende :
     saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 1) = false ∧
     saeumig ⟨2026, 11, 30⟩ (tagNr 2027 3 2) = true := by
+  decide
+
+/-! ## Offene Wertung: Erforderlichkeit der Versagung (§ 14 Abs 1 Z 2) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `pruefe` wie die frühere Bool-Fassung
+    (`versagungErforderlich : Bool`, `ja` als `true`): zuerst § 4, dann § 14 (mit der Ausnahme des Abs 2), dann § 8. -/
+theorem pruefe_wie_bisher (a : Antrag) (h : a.fakten.versagungErforderlich ≠ .offen) :
+    pruefe a =
+      if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
+      else if (!(gruendeOhneZ2 a.fakten).isEmpty ||
+          (a.fakten.freizuegigkeitBeschraenkt && decide (a.fakten.versagungErforderlich = .ja))) && !a.nurEinreise
+        then .versagtNachParagraph14
+      else if minderjaehrig a.alter && !unmuendig a.alter && !a.zustimmung then .zustimmungFehlt
+      else if minderjaehrig a.alter &&
+          genehmigungNoetig { alter := a.alter, obsorge := a.obsorge, widerspruch := a.widerspruch,
+                              wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
+        then .genehmigungFehlt
+      else .ausgestellt := by
+  have hw := versagungsgrundW_wie_bisher a.fakten h
+  unfold pruefe versagenMitAusnahmeW
+  rw [hw]
+  cases a.staatsbuerger <;> cases a.nurEinreise <;>
+    cases (!(gruendeOhneZ2 a.fakten).isEmpty ||
+      (a.fakten.freizuegigkeitBeschraenkt && decide (a.fakten.versagungErforderlich = .ja))) <;>
+    simp [Wertung.und, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen):** Fehlt die Staatsbürgerschaft, ist das Ergebnis `versagtKeineStaatsbuergerschaft`, auch bei
+    offener Erforderlichkeit. Dient der Pass nur der Einreise (Abs 2), ist § 14 nie ein Grund und `versagungsgrundOffen` ausgeschlossen. -/
+theorem pruefe_feststehend_schlaegt_offen (a : Antrag) :
+    (a.staatsbuerger = false → pruefe a = .versagtKeineStaatsbuergerschaft) ∧
+    (a.nurEinreise = true → pruefe a ≠ .versagungsgrundOffen) := by
+  refine ⟨fun h => by simp [pruefe, h], fun h => ?_⟩
+  have h1 : versagenMitAusnahmeW a.fakten a.nurEinreise = .nein := (ausnahme_nur_einreisepass a.fakten).1 ▸ (by rw [h])
+  unfold pruefe
+  cases a.staatsbuerger <;> simp [h1]
+  split <;> (try split) <;> simp
+
+/-- Der Antrag als Eingabe: `a'` verfeinert `a`, wenn es sich nur in der Wertung `fakten.versagungErforderlich` unterscheidet und
+    diese verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Antrag :=
+  ⟨fun a a' => ∃ w, a' = { a with fakten := { a.fakten with versagungErforderlich := w } } ∧
+      Wertung.Verfeinert a.fakten.versagungErforderlich w,
+   fun a => a.fakten.versagungErforderlich ≠ .offen⟩
+
+/-- Das Ergebnis des Antrags als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.versagungsgrundOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.versagungsgrundOffen
+
+/-- Hilfssatz: Die Versagungsprüfung des Antrags (Staatsbürgerschaft, § 14 mit Ausnahme) ist monoton und exakt (aus den Kombinatoren:
+    `Exakt.ofBool_und`, `Exakt.ofBool_oder`, `exakt_wertung`, `Exakt.zerlegt`). -/
+private theorem versagung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton
+      (fun a : Antrag => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenMitAusnahmeW a.fakten a.nurEinreise)) ∧
+    Grundlagen.WertungSchnittstelle.Exakt
+      (fun a : Antrag => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenMitAusnahmeW a.fakten a.nurEinreise)) := by
+  have hfix : ∀ a a' : Antrag, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert a a' →
+      (fun c => Wertung.und (Wertung.ofBool a'.staatsbuerger) (Wertung.und (Wertung.ofBool !a'.nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a'.fakten).isEmpty)
+          (Wertung.und (Wertung.ofBool a'.fakten.freizuegigkeitBeschraenkt) c)))) =
+      (fun c => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
+          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c)))) := by
+    rintro a _ ⟨w, rfl, _⟩; rfl
+  exact ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (a : Antrag) (c : Wertung) => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
+          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c))))
+      (r := fun (a : Antrag) => a.fakten.versagungErforderlich)
+      (fun a c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
+        (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h))))
+      hfix (by rintro a _ ⟨w, rfl, hw⟩; exact hw),
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (a : Antrag) (c : Wertung) => Wertung.und (Wertung.ofBool a.staatsbuerger) (Wertung.und (Wertung.ofBool !a.nurEinreise)
+        (Wertung.oder (Wertung.ofBool !(gruendeOhneZ2 a.fakten).isEmpty)
+          (Wertung.und (Wertung.ofBool a.fakten.freizuegigkeitBeschraenkt) c))))
+      (r := fun (a : Antrag) => a.fakten.versagungErforderlich)
+      (fun a => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung))))
+      hfix (fun a c h => ⟨{ a with fakten := { a.fakten with versagungErforderlich := c } }, ⟨c, rfl, h⟩, rfl⟩)⟩
+
+/-- **Satz (Monotonie und Exaktheit, `pruefe`, Schnittstelle):** Entscheidet man die Erforderlichkeit der Versagung, verfeinert sich das
+    Ergebnis: `versagungsgrundOffen` darf sich entscheiden, Entschiedenes bleibt. Und es ist genau dann offen, wenn zwei Verfeinerungen
+    verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`): mit `ja` ist es `versagtNachParagraph14`, mit `nein` nie. Der
+    Beweis folgt aus `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
+theorem pruefe_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton pruefe ∧ Grundlagen.WertungSchnittstelle.Exakt pruefe := by
+  obtain ⟨hm, he⟩ := versagung_monoton_exakt
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Ergebnis.versagungsgrundOffen
+    (fun a : Antrag => Wertung.und (Wertung.ofBool a.staatsbuerger) (versagenMitAusnahmeW a.fakten a.nurEinreise))
+    (fun _ => .versagtNachParagraph14)
+    (fun a => if !a.staatsbuerger then .versagtKeineStaatsbuergerschaft
+      else if minderjaehrig a.alter && !unmuendig a.alter && !a.zustimmung then .zustimmungFehlt
+      else if minderjaehrig a.alter &&
+          genehmigungNoetig { alter := a.alter, obsorge := a.obsorge, widerspruch := a.widerspruch,
+                              wohlBeeintraechtigt := a.wohlBeeintraechtigt } && !a.genehmigt
+        then .genehmigungFehlt
+      else .ausgestellt)
+    (fun a => by
+      unfold pruefe
+      cases a.staatsbuerger <;> cases versagenMitAusnahmeW a.fakten a.nurEinreise <;> simp [Wertung.und, Wertung.ofBool])
+    hm he (fun _ _ _ => rfl) (by rintro a _ ⟨w, rfl, _⟩; rfl)
+    (fun _ => by simp) (fun a => by split <;> (try split) <;> (try split) <;> simp)
+    (fun a _ => by split <;> (try split) <;> (try split) <;> simp)
+
+/-- **Satz (Monotonie, `pruefe`):** Aus `pruefe_monoton_exakt`. -/
+theorem pruefe_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefe := pruefe_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `pruefe`):** Aus `pruefe_monoton_exakt`. -/
+theorem pruefe_exakt : Grundlagen.WertungSchnittstelle.Exakt pruefe := pruefe_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `pruefe`, Schnittstelle):** Ist die Erforderlichkeit entschieden, ist das Ergebnis nie
+    `versagungsgrundOffen`. -/
+theorem pruefe_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruefe :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro a _ ha ⟨w, rfl, hw⟩
+        rw [← Wertung.gleich_wenn_bestimmt hw ha])
+    pruefe_exakt
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei beschränkter Freizügigkeit und offener Erforderlichkeit ist das Ergebnis
+    `versagungsgrundOffen` (nicht `ausgestellt`), auch für ein Kind (die Genehmigungsfragen sind nachrangig). Mit `ja` wird
+    nach § 14 versagt, mit `nein` entscheiden §§ 8. Fehlende Staatsbürgerschaft, ein Grund aus Tatsachen und der Einreisepass
+    schlagen die offene Wertung. -/
+theorem pruefe_offen_beispiele :
+    pruefe { alter := 40, fakten := { freizuegigkeitBeschraenkt := true } } = .versagungsgrundOffen ∧
+    pruefe { alter := 9, fakten := { freizuegigkeitBeschraenkt := true }, widerspruch := some .vater } = .versagungsgrundOffen ∧
+    pruefe { alter := 40, fakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .ja } } = .versagtNachParagraph14 ∧
+    pruefe { alter := 40, fakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein } } = .ausgestellt ∧
+    pruefe { alter := 15, fakten := { freizuegigkeitBeschraenkt := true, versagungErforderlich := .nein } } = .zustimmungFehlt ∧
+    pruefe { alter := 40, staatsbuerger := false, fakten := { freizuegigkeitBeschraenkt := true } }
+      = .versagtKeineStaatsbuergerschaft ∧
+    pruefe { alter := 40, fakten := { freizuegigkeitBeschraenkt := true, identitaetNachgewiesen := false } }
+      = .versagtNachParagraph14 ∧
+    pruefe { alter := 40, nurEinreise := true, fakten := { freizuegigkeitBeschraenkt := true } } = .ausgestellt := by
   decide
 
 end AustrianLawLean.PassG.Ausstellung

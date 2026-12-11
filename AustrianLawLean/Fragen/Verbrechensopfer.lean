@@ -68,10 +68,10 @@ open VOG.Ausschluss VOG.Leistungen in
     abbekommen. Kann ich trotzdem Hilfe nach dem Verbrechensopfergesetz bekommen?
     **Antwort:** Nein, wer an einem Raufhandel teilgenommen und dabei die Körperverletzung erlitten hat, ist
     nach § 8 Abs 1 Z 3 VOG von allen Hilfeleistungen ausgeschlossen, auch von der Heilfürsorge und der
-    Pauschalentschädigung. -/
+    Pauschalentschädigung, gleich wie die grobe Fahrlässigkeit ausfällt (die Frage lässt sie offen). -/
 theorem rauferei_ausgeschlossen :
-    opferAusgeschlossen { raufhandel := true } .heilfuersorge = true ∧
-    opferAusgeschlossen { raufhandel := true } .pauschalentschaedigung = true := by
+    opferAusgeschlossenW { raufhandel := true } .heilfuersorge = .ja ∧
+    opferAusgeschlossenW { raufhandel := true } .pauschalentschaedigung = .ja := by
   decide
 
 open VOG.Antrag VOG.Leistungen in

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Namensänderung auf Antrag: Familienname (§§ 1 bis 3 NÄG)
 
@@ -101,6 +103,15 @@ Auslegungshilfen, keine Modellsätze.
   `mehrere_namen_wunsch_versagt`):** Ein zusammengesetzter Name wird nach Z 11 versagt, nach Z 5 und 7 bis 9a
   nicht (§ 3 Abs 2 Z 1).
 
+* **„Besonders gewichtige Gründe“ sind eine Wertung (`entscheide_wie_bisher`, `entscheide_monoton`, `entscheide_exakt`,
+  `entscheide_offen_beispiele`):** Ob der Antragsteller aus besonders gewichtigen Gründen einen bestimmten Familiennamen wünscht
+  (§ 3 Abs 2 Z 2), ist ein unbestimmter Rechtsbegriff, kein Faktum; die Wertung steht im Modell auf `offen`, bis jemand sie entscheidet
+  (früher `Bool := false`, also stillschweigend „keine gewichtigen Gründe“, damit Verwechslungsfähigkeit immer ein Hindernis).
+  `entscheide` rechnet bei offener Wertung beide Ausgänge (`entscheideBei … true` und `… false`): Sind sie gleich (die Wertung spielt keine
+  Rolle, etwa ohne Verwechslungsgefahr oder bei einem anderen Grund, der ohne Hindernis bewilligt), bleibt es dabei, sonst ist das Ergebnis
+  `gewichtigeGruendeOffen` (weder bewilligt noch versagt). Das ist die Supervaluation der früheren Bool-Fassung; sie ist hier grob in
+  dem Sinn, dass auch ein Unterschied nur in der Liste der Versagungsgründe (`versagt`) das Ergebnis offen lässt.
+
 **Annahmen:** (1) Nur der Familienname; Vornamen (§ 2 Abs 2, § 3 Abs 1 Z 7) sind nicht modelliert. (2) Die
 Tatsachen hinter einem Grund (etwa „lächerlich“) und die Hindernisse sind Parameter; „glaubhaft machen“ ist
 ein Wahrheitswert. (3) Mehrere geltend gemachte Gründe: bewilligt wird, wenn es für **einen** vorliegenden
@@ -124,6 +135,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.NAeG.Namensaenderung
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 1 Abs 1 NÄG: Wen die Namensänderung betrifft. -/
 inductive Zugehoerigkeit where
@@ -195,8 +208,9 @@ structure Hindernisse where
   mehrereNamen : Bool := false
   /-- Z 5: die Änderung führt zu Verwechslungsfähigkeit im Sinn von § 2 Abs 1 Z 6. -/
   verwechslung : Bool := false
-  /-- § 3 Abs 2 Z 2: der Antragsteller wünscht aus besonders gewichtigen Gründen einen bestimmten Namen. -/
-  gewichtigeGruende : Bool := false
+  /-- § 3 Abs 2 Z 2: der Antragsteller wünscht aus besonders gewichtigen Gründen einen bestimmten Namen. Ein unbestimmter
+      Rechtsbegriff (Wertung), kein Faktum; Voreinstellung offen. -/
+  gewichtigeGruende : Wertung := .offen
   /-- Z 6: die Änderung ist dem Wohl einer betroffenen minderjährigen oder nicht entscheidungsfähigen
       Person abträglich. -/
   kindeswohlAbtraeglich : Bool := false
@@ -229,17 +243,28 @@ def Grund.ohneZehnJahresSperre : Grund → Bool
   | .z5 | .z6 | .z7 | .z8 | .z9 | .z9a | .z10a _ => true
   | _ => false
 
-/-- § 3 Abs 1 und 2 NÄG: die Versagungsgründe, die dem Grund `g` bei den Hindernissen `h` entgegenstehen. -/
-def versagungen (g : Grund) (h : Hindernisse) : List Versagung :=
+/-- § 3 Abs 1 und 2 NÄG: die Versagungsgründe, die dem Grund `g` bei den Hindernissen `h` entgegenstehen, **unter der Annahme**
+    `gewichtig` für die Wertung der besonders gewichtigen Gründe (§ 3 Abs 2 Z 2). Das ist die frühere Bool-Fassung; `versagungen`
+    wertet beide Annahmen aus. -/
+def versagungenBei (g : Grund) (h : Hindernisse) (gewichtig : Bool) : List Versagung :=
   (if h.umgehung then [Versagung.z1] else []) ++
   (if h.beantragterNameUnzulaessig then [Versagung.z2] else []) ++
   (if h.fremdesInteresse && !g.ohneFremdesInteresse then [Versagung.z3] else []) ++
   (if h.mehrereNamen && !g.mehrereNamenErlaubt then [Versagung.z4] else []) ++
-  (if h.verwechslung && g.verwechslungRelevant && !h.gewichtigeGruende then [Versagung.z5] else []) ++
+  (if h.verwechslung && g.verwechslungRelevant && !gewichtig then [Versagung.z5] else []) ++
   (if h.kindeswohlAbtraeglich then [Versagung.z6] else []) ++
   (match h.monateSeitEigenerAenderung with
    | some m => if m < 120 && !g.ohneZehnJahresSperre then [Versagung.z8] else []
    | none => [])
+
+/-- § 3 Abs 1 und 2 NÄG: die Versagungsgründe des Grundes `g`, wenn sie feststehen. `none` heißt: Sie hängen an den nicht entschiedenen
+    besonders gewichtigen Gründen (§ 3 Abs 2 Z 2): `versagungenBei` mit `true` und `false` unterscheidet sich (nur Z 5). -/
+def versagungen (g : Grund) (h : Hindernisse) : Option (List Versagung) :=
+  match h.gewichtigeGruende with
+  | .ja => some (versagungenBei g h true)
+  | .nein => some (versagungenBei g h false)
+  | .offen =>
+    if versagungenBei g h true = versagungenBei g h false then some (versagungenBei g h true) else none
 
 /-- § 1 Abs 2 bis 4 NÄG: Der Antrag ist richtig eingebracht. Entscheidungsfähige stellen ihn selbst; für
     nicht entscheidungsfähige Minderjährige der Erziehungsberechtigte (Abs 3), für volljährige nicht
@@ -273,76 +298,108 @@ inductive Entscheidung where
   | versagt (gruende : List Versagung)
   /-- Zu bewilligen (§ 1 Abs 1). -/
   | bewilligen
+  /-- Ob die Verwechslungsfähigkeit (§ 3 Abs 1 Z 5) der Bewilligung entgegensteht, hängt an den nicht entschiedenen besonders
+      gewichtigen Gründen (§ 3 Abs 2 Z 2): Mit `ja` fällt das Hindernis weg, mit `nein` bleibt es. Weder bewilligt noch versagt. Bewusst
+      grob: Wird in beiden Verfeinerungen versagt und unterscheidet sich nur die Liste der Versagungsgründe (zusätzliches Hindernis, auch
+      das Kindeswohl, `kindeswohl_keine_bewilligung`), steht das Ergebnis ebenfalls auf `gewichtigeGruendeOffen`: Dass nicht bewilligt wird,
+      steht dort fest, die Liste der Gründe nicht. -/
+  | gewichtigeGruendeOffen
   deriving DecidableEq, Repr
 
-/-- § 1 Abs 1 NÄG: Entscheidung über den Antrag auf Änderung des Familiennamens. Bewilligt wird, wenn für
-    einen vorliegenden Grund kein Versagungsgrund besteht (Modellannahme 3 im Dateikopf). -/
-def entscheide (a : Antrag) : Entscheidung :=
+/-- § 1 Abs 1 NÄG: Entscheidung über den Antrag auf Änderung des Familiennamens unter der Annahme `gewichtig` für die Wertung der
+    besonders gewichtigen Gründe (§ 3 Abs 2 Z 2). Bewilligt wird, wenn für einen vorliegenden Grund kein Versagungsgrund besteht
+    (Modellannahme 3 im Dateikopf). Das ist die frühere Bool-Fassung; `entscheide` wertet beide Annahmen aus. -/
+def entscheideBei (a : Antrag) (gewichtig : Bool) : Entscheidung :=
   if !a.zugehoerigkeit.erfasst then .nichtErfasst
   else if !antragRichtig a.entscheidungsfaehig a.minderjaehrig a.vertreterBringtEin a.wohlErfordert then
     .antragFehlerhaft
   else
     let vorhanden := a.gruende.filter Grund.liegtVor
-    match vorhanden.find? (fun g => (versagungen g a.hindernisse).isEmpty) with
+    match vorhanden.find? (fun g => (versagungenBei g a.hindernisse gewichtig).isEmpty) with
     | some _ => .bewilligen
     | none =>
       match vorhanden with
       | [] => .keinGrund
-      | g :: _ => .versagt (versagungen g a.hindernisse)
+      | g :: _ => .versagt (versagungenBei g a.hindernisse gewichtig)
+
+/-- § 1 Abs 1 NÄG: Entscheidung über den Antrag auf Änderung des Familiennamens. Ist die Wertung der besonders gewichtigen Gründe
+    (§ 3 Abs 2 Z 2) entschieden, gilt `entscheideBei`; ist sie offen, gilt das gemeinsame Ergebnis beider Annahmen, wenn sie gleich
+    ausgehen, sonst `gewichtigeGruendeOffen`. Feststehendes schlägt Offenes: Bewilligt ein anderer Grund ohne Hindernis, oder fehlt es
+    an der Verwechslungsgefahr, hängt das Ergebnis nicht an der Wertung. -/
+def entscheide (a : Antrag) : Entscheidung :=
+  match a.hindernisse.gewichtigeGruende with
+  | .ja => entscheideBei a true
+  | .nein => entscheideBei a false
+  | .offen => if entscheideBei a true = entscheideBei a false then entscheideBei a true else .gewichtigeGruendeOffen
 
 /-! ## Sätze -/
 
-/-- § 3 Abs 1 Z 6 hat keine Ausnahme: Das Kindeswohl steht jedem Grund entgegen. -/
-theorem kindeswohl_versagt_immer (g : Grund) : Versagung.z6 ∈ versagungen g { kindeswohlAbtraeglich := true } := by
-  cases g <;> simp [versagungen]
+/-- § 3 Abs 1 Z 6 hat keine Ausnahme: Das Kindeswohl steht jedem Grund entgegen (bei jeder Annahme über die besonders gewichtigen
+    Gründe). -/
+theorem kindeswohl_versagt_immer (g : Grund) (b : Bool) :
+    Versagung.z6 ∈ versagungenBei g { kindeswohlAbtraeglich := true } b := by
+  cases g <;> simp [versagungenBei]
 
-/-- Ist die Änderung dem Wohl einer Betroffenen abträglich, wird nie bewilligt (bei einem einzelnen
-    geltend gemachten Grund, sonst gilt es für jeden Grund einzeln). -/
-theorem kindeswohl_keine_bewilligung (a : Antrag) (g : Grund) (hg : a.gruende = [g])
-    (hk : a.hindernisse.kindeswohlAbtraeglich = true) : entscheide a ≠ .bewilligen := by
-  have hv : Versagung.z6 ∈ versagungen g a.hindernisse := by
-    cases g <;> simp [versagungen, hk]
-  have hne : (versagungen g a.hindernisse).isEmpty = false := by
-    cases hl : versagungen g a.hindernisse with
+/-- Hilfssatz zu `kindeswohl_keine_bewilligung`: unter jeder Annahme über die besonders gewichtigen Gründe. -/
+private theorem kindeswohl_keine_bewilligung_bei (a : Antrag) (g : Grund) (hg : a.gruende = [g])
+    (hk : a.hindernisse.kindeswohlAbtraeglich = true) (b : Bool) : entscheideBei a b ≠ .bewilligen := by
+  have hv : Versagung.z6 ∈ versagungenBei g a.hindernisse b := by
+    cases g <;> simp [versagungenBei, hk]
+  have hne : (versagungenBei g a.hindernisse b).isEmpty = false := by
+    cases hl : versagungenBei g a.hindernisse b with
     | nil => rw [hl] at hv; cases hv
     | cons _ _ => rfl
-  have hne' : (versagungen g a.hindernisse) ≠ [] := by
+  have hne' : (versagungenBei g a.hindernisse b) ≠ [] := by
     intro h0; rw [h0] at hv; cases hv
   intro h
-  unfold entscheide at h
+  unfold entscheideBei at h
   simp only [hg, List.filter] at h
   cases hlv : g.liegtVor <;> simp only [hlv] at h <;>
     (repeat' split at h) <;> simp_all
 
+/-- Ist die Änderung dem Wohl einer Betroffenen abträglich, wird nie bewilligt (bei einem einzelnen
+    geltend gemachten Grund, sonst gilt es für jeden Grund einzeln), auch bei offenen besonders gewichtigen Gründen. -/
+theorem kindeswohl_keine_bewilligung (a : Antrag) (g : Grund) (hg : a.gruende = [g])
+    (hk : a.hindernisse.kindeswohlAbtraeglich = true) : entscheide a ≠ .bewilligen := by
+  have h1 := kindeswohl_keine_bewilligung_bei a g hg hk true
+  have h2 := kindeswohl_keine_bewilligung_bei a g hg hk false
+  cases hw : a.hindernisse.gewichtigeGruende <;> simp only [entscheide, hw]
+  · exact h1
+  · exact h2
+  · split
+    · exact h1
+    · simp
+
 /-- Ohne Hindernis ist jeder vorliegende Grund genug (Abs 1): richtig eingebrachter Antrag eines
-    erfassten Antragstellers mit einem vorliegenden Grund wird bewilligt. -/
+    erfassten Antragstellers mit einem vorliegenden Grund wird bewilligt (auch bei offenen besonders gewichtigen Gründen,
+    denn ohne Hindernis spielen sie keine Rolle). -/
 theorem ohne_hindernis_bewilligt (g : Grund) (z : Zugehoerigkeit) (hz : z.erfasst = true)
     (hg : g.liegtVor = true) :
     entscheide { zugehoerigkeit := z, gruende := [g] } = .bewilligen := by
   cases z <;> simp [Zugehoerigkeit.erfasst] at hz <;>
-    simp [entscheide, Zugehoerigkeit.erfasst, antragRichtig, hg, versagungen, List.filter]
+    simp [entscheide, entscheideBei, Zugehoerigkeit.erfasst, antragRichtig, hg, versagungenBei, List.filter]
 
 /-- § 3 Abs 1 Z 8 letzter Halbsatz: Die Zehn-Jahres-Sperre gilt nicht bei einem früher zu Recht geführten
     Namen (§ 2 Abs 1 Z 5). -/
 theorem sperre_nicht_bei_frueherem_namen (m : Nat) :
-    versagungen .z5 { monateSeitEigenerAenderung := some m } = [] := by
-  simp [versagungen, Grund.ohneZehnJahresSperre]
+    versagungen .z5 { monateSeitEigenerAenderung := some m } = some [] := by
+  simp [versagungen, versagungenBei, Grund.ohneZehnJahresSperre]
 
 /-- § 3 Abs 1 Z 8: Beim Wunschnamen (Z 11) sperrt eine eigene Änderung vor weniger als zehn Jahren. -/
 theorem sperre_bei_wunschname (m : Nat) (hm : m < 120) :
-    versagungen .z11 { monateSeitEigenerAenderung := some m } = [Versagung.z8] := by
-  simp [versagungen, Grund.ohneZehnJahresSperre, hm]
+    versagungen .z11 { monateSeitEigenerAenderung := some m } = some [Versagung.z8] := by
+  simp [versagungen, versagungenBei, Grund.ohneZehnJahresSperre, hm]
 
 /-- § 3 Abs 2 Z 1: Ein zusammengesetzter Name ist bei Rückkehr zum früheren Namen oder bei Ehe- und
     Kindesnamen kein Hindernis. -/
 theorem mehrere_namen_ausnahme (g : Grund) (hg : g.mehrereNamenErlaubt = true) :
-    versagungen g { mehrereNamen := true } = [] := by
-  cases g <;> simp [Grund.mehrereNamenErlaubt] at hg <;> simp [versagungen, Grund.mehrereNamenErlaubt]
+    versagungen g { mehrereNamen := true } = some [] := by
+  cases g <;> simp [Grund.mehrereNamenErlaubt] at hg <;> simp [versagungen, versagungenBei, Grund.mehrereNamenErlaubt]
 
 /-- § 3 Abs 1 Z 4: Beim Wunschnamen (Z 11) wird ein zusammengesetzter Name versagt. -/
 theorem mehrere_namen_wunsch_versagt :
-    versagungen .z11 { mehrereNamen := true } = [Versagung.z4] := by
-  simp [versagungen, Grund.mehrereNamenErlaubt]
+    versagungen .z11 { mehrereNamen := true } = some [Versagung.z4] := by
+  simp [versagungen, versagungenBei, Grund.mehrereNamenErlaubt]
 
 /-! ## Beispiele (Nicht-Leerheit: jeder Ausgang von `entscheide`) -/
 
@@ -376,8 +433,9 @@ example : entscheide { zugehoerigkeit := .staatsbuerger, minderjaehrig := true, 
     .versagt [Versagung.z6] := by decide
 
 /-- Verwechslung bei Z 11 versagt, mit besonders gewichtigen Gründen zulässig (§ 3 Abs 2 Z 2). -/
-example : versagungen .z11 { verwechslung := true } = [Versagung.z5] := by decide
-example : versagungen .z11 { verwechslung := true, gewichtigeGruende := true } = [] := by decide
+example : versagungen .z11 { verwechslung := true, gewichtigeGruende := .nein } = some [Versagung.z5] := by decide
+example : versagungen .z11 { verwechslung := true, gewichtigeGruende := .ja } = some [] := by decide
+example : versagungen .z11 { verwechslung := true } = none := by decide
 
 /-- Opfer: Z 10a mit Glaubhaftmachung liegt vor, ohne nicht. -/
 example : (Grund.z10a true).liegtVor = true ∧ (Grund.z10a false).liegtVor = false := by decide
@@ -386,5 +444,141 @@ example : (Grund.z10a true).liegtVor = true ∧ (Grund.z10a false).liegtVor = fa
 example : antragRichtig false false true true = true := by decide
 example : antragRichtig false false true false = false := by decide
 example : antragRichtig false true true false = true := by decide
+
+/-! ## Offene Wertung: besonders gewichtige Gründe (§ 3 Abs 2 Z 2) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `entscheide` wie die frühere Bool-Fassung
+    (`gewichtigeGruende : Bool`, `ja` als `true`). -/
+theorem entscheide_wie_bisher (a : Antrag) (h : a.hindernisse.gewichtigeGruende ≠ .offen) :
+    entscheide a = entscheideBei a (decide (a.hindernisse.gewichtigeGruende = .ja)) := by
+  cases hw : a.hindernisse.gewichtigeGruende <;> simp [entscheide, hw] at h ⊢
+
+/-- **Satz (feststehend schlägt offen):** Gehen beide Annahmen über die besonders gewichtigen Gründe gleich aus (ohne Verwechslungsgefahr,
+    oder ein anderer Grund bewilligt ohne Hindernis, oder ein anderes Hindernis versagt gleich), ist das Ergebnis dieses gemeinsame, auch
+    bei offener Wertung. Ohne Verwechslungsgefahr (`verwechslung = false`) spielt die Wertung nie eine Rolle. -/
+theorem entscheide_feststehend_schlaegt_offen (a : Antrag) :
+    (entscheideBei a true = entscheideBei a false → entscheide a = entscheideBei a true) ∧
+    (a.hindernisse.verwechslung = false → entscheideBei a true = entscheideBei a false) := by
+  refine ⟨fun heq => ?_, fun hv => ?_⟩
+  · cases hw : a.hindernisse.gewichtigeGruende <;> simp [entscheide, hw, heq]
+  · unfold entscheideBei
+    simp [versagungenBei, hv]
+
+/-- Der Antrag als Eingabe: `a'` verfeinert `a`, wenn es sich nur in der Wertung `hindernisse.gewichtigeGruende` unterscheidet und
+    diese verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Antrag :=
+  ⟨fun a a' => ∃ w, a' = { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } } ∧
+      Wertung.Verfeinert a.hindernisse.gewichtigeGruende w,
+   fun a => a.hindernisse.gewichtigeGruende ≠ .offen⟩
+
+/-- Die Entscheidung als flacher Ergebnistyp mit dem Offen-Ausgang `Entscheidung.gewichtigeGruendeOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Entscheidung :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Entscheidung.gewichtigeGruendeOffen
+
+/-- Hilfssatz: Unter jeder Annahme ist die Entscheidung nie offen. -/
+private theorem entscheideBei_ne_offen (a : Antrag) (b : Bool) : entscheideBei a b ≠ .gewichtigeGruendeOffen := by
+  unfold entscheideBei
+  split
+  · simp
+  · split
+    · simp
+    · dsimp only
+      generalize List.find? (fun g => (versagungenBei g a.hindernisse b).isEmpty) (a.gruende.filter Grund.liegtVor) = r
+      generalize a.gruende.filter Grund.liegtVor = l
+      cases r <;> cases l <;> simp
+
+/-- **Satz (Monotonie, `entscheide`, Schnittstelle):** Entscheidet man die besonders gewichtigen Gründe, verfeinert sich die
+    Entscheidung: `gewichtigeGruendeOffen` darf sich entscheiden, Entschiedenes bleibt (`Monoton.bestimmt_bleibt`). -/
+theorem entscheide_monoton : Grundlagen.WertungSchnittstelle.Monoton entscheide := by
+  rintro a _ ⟨w, rfl, hw⟩
+  have hP : ∀ b, entscheideBei { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } } b =
+      entscheideBei a b := fun b => rfl
+  show entscheide a = .gewichtigeGruendeOffen ∨
+    entscheide a = entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := w } }
+  rcases hw with h | h
+  · by_cases heq : entscheideBei a true = entscheideBei a false
+    · right
+      have e1 : entscheide a = entscheideBei a true := by simp [entscheide, h, heq]
+      rw [e1]
+      cases w <;> simp [entscheide, hP, heq]
+    · left
+      simp [entscheide, h, heq]
+  · right
+    simp [entscheide, h, hP]
+
+/-- **Satz (Exaktheit, `entscheide`, Schnittstelle):** Ist die Entscheidung `gewichtigeGruendeOffen`, gibt es zwei Verfeinerungen der
+    Wertung mit entschiedenen, verschiedenen Entscheidungen: mit `ja` gilt `entscheideBei … true`, mit `nein` `entscheideBei … false`, und
+    beide unterscheiden sich. -/
+theorem entscheide_exakt : Grundlagen.WertungSchnittstelle.Exakt entscheide := by
+  intro a ho
+  have ho' : entscheide a = .gewichtigeGruendeOffen := Decidable.of_not_not ho
+  have hG : a.hindernisse.gewichtigeGruende = .offen := by
+    cases hw : a.hindernisse.gewichtigeGruende
+    · simp [entscheide, hw] at ho'; exact absurd ho' (entscheideBei_ne_offen a true)
+    · simp [entscheide, hw] at ho'; exact absurd ho' (entscheideBei_ne_offen a false)
+    · rfl
+  have hne : entscheideBei a true ≠ entscheideBei a false := by
+    intro heq
+    simp [entscheide, hG, heq] at ho'
+    exact entscheideBei_ne_offen a false ho'
+  have e1 : entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .ja } } = entscheideBei a true := rfl
+  have e2 : entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .nein } } = entscheideBei a false := rfl
+  refine ⟨{ a with hindernisse := { a.hindernisse with gewichtigeGruende := .ja } },
+    { a with hindernisse := { a.hindernisse with gewichtigeGruende := .nein } },
+    ⟨.ja, rfl, hG ▸ Wertung.offen_verfeinert _⟩, ⟨.nein, rfl, hG ▸ Wertung.offen_verfeinert _⟩, ?_, ?_, ?_⟩
+  · show entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .ja } } ≠ .gewichtigeGruendeOffen
+    rw [e1]; exact entscheideBei_ne_offen a true
+  · show entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .nein } } ≠ .gewichtigeGruendeOffen
+    rw [e2]; exact entscheideBei_ne_offen a false
+  · show ¬ (entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .ja } } = .gewichtigeGruendeOffen ∨
+      entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .ja } } =
+        entscheide { a with hindernisse := { a.hindernisse with gewichtigeGruende := .nein } })
+    rw [e1, e2]
+    rintro (h | h)
+    · exact entscheideBei_ne_offen a true h
+    · exact hne h
+
+/-- **Satz (Monotonie und Exaktheit zusammen):** `entscheide` ist monoton und exakt; die Entscheidung ist also offen genau dann, wenn
+    zwei Verfeinerungen der Wertung verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem entscheide_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton entscheide ∧ Grundlagen.WertungSchnittstelle.Exakt entscheide :=
+  ⟨entscheide_monoton, entscheide_exakt⟩
+
+/-- **Satz (Vollständigkeit, `entscheide`, Schnittstelle):** Ist die Wertung entschieden, ist die Entscheidung nie
+    `gewichtigeGruendeOffen`. -/
+theorem entscheide_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig entscheide :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+    (by rintro a _ ha ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw ha])
+    entscheide_exakt
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei Verwechslungsgefahr (Z 11) und der Voreinstellung (besonders gewichtige Gründe
+    offen) ist die Entscheidung offen; mit `nein` wird versagt (Z 5), mit `ja` bewilligt. Ohne Verwechslungsgefahr spielt die Wertung
+    keine Rolle; ein anderer Grund, für den Z 5 nicht gilt (Z 5, früherer Name), bewilligt auch bei offener Wertung. Bei einem
+    zusätzlichen Hindernis (mehrere Namen) ist das Ergebnis offen, obwohl in beiden Fällen versagt wird: Die Liste der Versagungsgründe
+    unterscheidet sich (grobe Stelle, siehe Dateikopf). -/
+theorem entscheide_offen_beispiele :
+    ({} : Hindernisse).gewichtigeGruende = .offen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11], hindernisse := { verwechslung := true } }
+      = .gewichtigeGruendeOffen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, gewichtigeGruende := .nein } } = .versagt [Versagung.z5] ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, gewichtigeGruende := .ja } } = .bewilligen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11], hindernisse := {} } = .bewilligen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11, .z5], hindernisse := { verwechslung := true } }
+      = .bewilligen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z5], hindernisse := { verwechslung := true } }
+      = .bewilligen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, mehrereNamen := true } } = .gewichtigeGruendeOffen ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, mehrereNamen := true, gewichtigeGruende := .ja } }
+      = .versagt [Versagung.z4] ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, mehrereNamen := true, gewichtigeGruende := .nein } }
+      = .versagt [Versagung.z4, Versagung.z5] ∧
+    entscheide { zugehoerigkeit := .staatsbuerger, gruende := [.z11],
+                 hindernisse := { verwechslung := true, kindeswohlAbtraeglich := true } } = .gewichtigeGruendeOffen := by
+  decide
 
 end AustrianLawLean.NAeG.Namensaenderung

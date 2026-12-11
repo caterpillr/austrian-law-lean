@@ -44,10 +44,13 @@ open UrhG.Nutzung in
     kopieren? Und wenn ich sie von einer offensichtlich illegalen Tauschbörse lade?
     **Antwort:** Ja, die einzelne Privatkopie einer natürlichen Person auf einem anderen Träger als
     Papier ist nach § 42 Abs 4 UrhG zulässig; aus einer offensichtlich rechtswidrig öffentlich
-    zugänglich gemachten Vorlage aber nein (§ 42 Abs 5). -/
+    zugänglich gemachten Vorlage aber nein (§ 42 Abs 5). **Annahmen:** Bei der rechtmäßig gekauften Datei ist die Vorlage nicht
+    offensichtlich rechtswidrig (`vorlageOffensichtlichRechtswidrig := .nein`), bei der offensichtlich illegalen Tauschbörse ist
+    sie es (`.ja`); ohne diese Entscheidung bliebe das Ergebnis `abs5Offen` (nicht entschieden), weder „zulässig“ noch „unzulässig“. -/
 theorem privatkopie_handy :
-    pruefePrivatkopie { traeger := .andere, gebrauch := .privat } = .zulaessigAbs4 ∧
-    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := true } = .keineSchrankeAbs5 := by
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .nein } = .zulaessigAbs4 ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat, vorlageOffensichtlichRechtswidrig := .ja } = .keineSchrankeAbs5 ∧
+    pruefePrivatkopie { traeger := .andere, gebrauch := .privat } = .abs5Offen := by
   decide
 
 open UrhG.Nutzung in

@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.DMSG.Unterschutzstellung
 import AustrianLawLean.Bauordnung
 
@@ -70,6 +71,12 @@ vorgebrachten Gründe überwiegen, sind Parameter (Ermessen und Sachverständige
   kann, kann auch die Veränderung bewilligt werden (gleiche Gründe); umgekehrt nicht
   (`veraenderung_bewilligbar_zerstoerung_nicht`). Die Zerstörung braucht zusätzlich einen der vier Gründe
   des Abs 5 und die Anhörung des Denkmalbeirats.
+* **Wirtschaftliche Unzumutbarkeit ist eine Wertung (`bewilligbarW_wie_bisher`, `bewilligbarW_zerstoerung_monoton_exakt`,
+  `bewilligbar_offen_beispiele`):** Ob die weitere Erhaltung „wirtschaftlich unzumutbar“ ist (§ 5 Abs 5 Z 2), ist ein unbestimmter
+  Rechtsbegriff, kein Faktum; die Wertung steht im Modell auf `offen`, bis jemand sie entscheidet (früher `Bool := false`, also
+  stillschweigend „zumutbar“). `bewilligbarW` liefert dafür eine `Wertung`: `offen` heißt „hängt an der Wirtschaftlichkeit“, nie
+  „nicht bewilligbar“. Steht aus den Tatsachen schon fest, dass die Zerstörung nicht bewilligbar ist (kein überwiegender Grund,
+  kein Beirat), bleibt es bei `nein`; steht ein anderer Grund des Abs 5 fest, bei `ja`, jeweils auch bei offener Wirtschaftlichkeit.
 * **Höchstens fünf Jahre (`bewilligung_hoechstens_60_monate`):** Eine Bewilligung bleibt nie länger als 36 plus
   24 Monate, auch bei beliebiger Verlängerung; ohne Gebrauch erlischt sie nach 36 Monaten
   (`bewilligung_erlischt_nach_drei_jahren`).
@@ -95,6 +102,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.DMSG.Veraenderung
 
 open Unterschutzstellung Grundlagen Grundlagen.Bauen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Eingriff und Verbot (§ 4) -/
 
@@ -240,47 +248,52 @@ theorem wien_gartenhaus_denkmal :
 structure Zerstoerungsgrund where
   /-- Z 1: Erhaltung aus technischen, statischen oder sonstigen substanziellen Gründen ausgeschlossen. -/
   technischAusgeschlossen : Bool := false
-  /-- Z 2: weitere Erhaltung wirtschaftlich unzumutbar. -/
-  wirtschaftlichUnzumutbar : Bool := false
+  /-- Z 2: weitere Erhaltung wirtschaftlich unzumutbar. Ein unbestimmter Rechtsbegriff (Wertung der Wirtschaftlichkeit; sie ist im
+      Verfahren nach § 5 relevant, VwGH Ra 2023/09/0125), kein Faktum; Voreinstellung offen. -/
+  wirtschaftlichUnzumutbar : Wertung := .offen
   /-- Z 3: anders nicht abwendbare Gefahr für Leib und Leben. -/
   gefahrLeibLeben : Bool := false
   /-- Z 4: aus anderen, deutlich überwiegenden öffentlichen Interessen geboten. -/
   anderesInteresse : Bool := false
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 5 Satz 1: mindestens einer der vier Gründe. -/
-def Zerstoerungsgrund.liegtVor (z : Zerstoerungsgrund) : Bool :=
-  z.technischAusgeschlossen || z.wirtschaftlichUnzumutbar || z.gefahrLeibLeben || z.anderesInteresse
+/-- § 5 Abs 5 Satz 1: mindestens einer der vier Gründe. Z 1, 3 und 4 sind Tatsachen-Parameter (`ofBool`), Z 2 ist die Wertung
+    `wirtschaftlichUnzumutbar`; Kleene-`oder`: Steht ein anderer Grund fest, ist das Ergebnis `ja`, auch bei offener Wirtschaftlichkeit. -/
+def Zerstoerungsgrund.liegtVorW (z : Zerstoerungsgrund) : Wertung :=
+  Wertung.oder (Wertung.ofBool (z.technischAusgeschlossen || z.gefahrLeibLeben || z.anderesInteresse))
+    z.wirtschaftlichUnzumutbar
 
 /-- § 5 Abs 1 und 5: Darf das Bundesdenkmalamt bewilligen? `ueberwiegen`: Die nachgewiesenen Gründe des
     Antragstellers überwiegen das Interesse an der unveränderten Erhaltung (Abs 1). Für die Zerstörung
     zusätzlich einer der Gründe des Abs 5 und die Anhörung des Denkmalbeirats (Abs 5 Satz 2). Das Ergebnis
-    sagt nur, ob eine Bewilligung rechtlich möglich ist, nicht, dass sie erteilt wird. -/
-def bewilligbar (e : Eingriff) (ueberwiegen : Bool) (z : Zerstoerungsgrund) (beiratGehoert : Bool) : Bool :=
+    sagt nur, ob eine Bewilligung rechtlich möglich ist, nicht, dass sie erteilt wird. `offen` heißt: Es hängt an der nicht
+    entschiedenen Wirtschaftlichkeit (Abs 5 Z 2); Feststehendes (kein Beirat, kein Grund) schlägt das Offene. -/
+def bewilligbarW (e : Eingriff) (ueberwiegen : Bool) (z : Zerstoerungsgrund) (beiratGehoert : Bool) : Wertung :=
   match e with
-  | .keiner => true
-  | .veraenderung => ueberwiegen
-  | .zerstoerung => ueberwiegen && z.liegtVor && beiratGehoert
+  | .keiner => .ja
+  | .veraenderung => Wertung.ofBool ueberwiegen
+  | .zerstoerung => Wertung.und (Wertung.ofBool (ueberwiegen && beiratGehoert)) z.liegtVorW
 
 /-- Befund (§ 5 Abs 1 und 5): Wo die Zerstörung bewilligt werden kann, kann auch die Veränderung bewilligt
     werden; die Zerstörung ist strenger. -/
 theorem zerstoerung_strenger (u : Bool) (z : Zerstoerungsgrund) (b : Bool) :
-    bewilligbar .zerstoerung u z b = true → bewilligbar .veraenderung u z b = true := by
-  simp [bewilligbar]
-  intro h _ _
-  exact h
+    bewilligbarW .zerstoerung u z b = .ja → bewilligbarW .veraenderung u z b = .ja := by
+  cases u <;> cases b <;> cases hz : z.liegtVorW <;> simp [bewilligbarW, hz, Wertung.und, Wertung.ofBool]
 
-/-- Befund: Die Umkehrung gilt nicht. Überwiegen die Gründe, aber liegt kein Grund des Abs 5 vor, ist die
-    Veränderung bewilligbar, die Zerstörung nicht. -/
+/-- Befund: Die Umkehrung gilt nicht. Überwiegen die Gründe, aber liegt kein Grund des Abs 5 vor (Annahme: auch nicht
+    wirtschaftlich unzumutbar, `.nein`), ist die Veränderung bewilligbar, die Zerstörung nicht. Bei offener Wirtschaftlichkeit
+    (der Voreinstellung) bleibt die Zerstörung offen. -/
 theorem veraenderung_bewilligbar_zerstoerung_nicht :
-    bewilligbar .veraenderung true {} true = true ∧ bewilligbar .zerstoerung true {} true = false := by
+    bewilligbarW .veraenderung true {} true = .ja ∧
+    bewilligbarW .zerstoerung true { wirtschaftlichUnzumutbar := .nein } true = .nein ∧
+    bewilligbarW .zerstoerung true {} true = .offen := by
   decide
 
 /-- Befund (§ 5 Abs 5 Satz 2): Ohne Anhörung des Denkmalbeirats ist die Zerstörung nicht bewilligbar, auch
-    wenn die Gründe überwiegen und ein Grund vorliegt. -/
+    wenn die Gründe überwiegen und ein Grund vorliegt, und auch bei offener Wirtschaftlichkeit (feststehend schlägt offen). -/
 theorem zerstoerung_braucht_beirat (z : Zerstoerungsgrund) :
-    bewilligbar .zerstoerung true z false = false := by
-  simp [bewilligbar]
+    bewilligbarW .zerstoerung true z false = .nein := by
+  simp [bewilligbarW, Wertung.und, Wertung.ofBool]
 
 /-- § 5 Abs 6: Geltungsdauer in Monaten: drei Jahre, dazu auf Antrag Verlängerungen bis zu insgesamt
     weiteren zwei Jahren (`verlaengert` Monate bewilligt, höchstens 24 zählen). -/
@@ -352,6 +365,85 @@ theorem frist_beispiele :
     erloschen 40 0 none = true ∧ erloschen 40 12 none = false ∧ erloschen 100 0 (some 10) = false ∧
     erhaltungspflicht true true true = true ∧ erhaltungspflicht true false true = false ∧
     erhaltungspflicht false true true = false := by
+  decide
+
+/-! ## Offene Wertung: wirtschaftliche Unzumutbarkeit -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Wertung entschieden, rechnet `bewilligbarW` wie die frühere Bool-Fassung (`ja` als
+    `true`): Veränderung bei überwiegenden Gründen, Zerstörung zusätzlich mit einem der vier Gründe und Anhörung des Beirats. -/
+theorem bewilligbarW_wie_bisher (e : Eingriff) (u : Bool) (z : Zerstoerungsgrund) (b : Bool)
+    (h : z.wirtschaftlichUnzumutbar ≠ .offen) :
+    bewilligbarW e u z b = Wertung.ofBool
+      (match e with
+       | .keiner => true
+       | .veraenderung => u
+       | .zerstoerung =>
+         u && (z.technischAusgeschlossen || decide (z.wirtschaftlichUnzumutbar = .ja) || z.gefahrLeibLeben ||
+           z.anderesInteresse) && b) := by
+  cases e
+  · rfl
+  · rfl
+  · unfold bewilligbarW Zerstoerungsgrund.liegtVorW
+    cases hw : z.wirtschaftlichUnzumutbar <;> rw [hw] at h <;> try exact absurd rfl h
+    all_goals
+      cases u <;> cases b <;> cases z.technischAusgeschlossen <;> cases z.gefahrLeibLeben <;>
+        cases z.anderesInteresse <;> simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- Die Gründe als Eingabe: `z'` verfeinert `z`, wenn es sich nur in der Wertung `wirtschaftlichUnzumutbar` unterscheidet und diese
+    verfeinert; entschieden heißt: sie ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Zerstoerungsgrund :=
+  ⟨fun z z' => ∃ w, z' = { z with wirtschaftlichUnzumutbar := w } ∧ Wertung.Verfeinert z.wirtschaftlichUnzumutbar w,
+   fun z => z.wirtschaftlichUnzumutbar ≠ .offen⟩
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit der Zerstörung, Schnittstelle):** Für die Zerstörung ist `bewilligbarW` monoton
+    (Verfeinern der Wirtschaftlichkeit verfeinert das Ergebnis, Entschiedenes bleibt), exakt (ist das Ergebnis offen, gibt es zwei
+    Verfeinerungen mit `ja` und `nein`) und vollständig (bei entschiedener Wirtschaftlichkeit nie offen). Der Beweis zerlegt die
+    Funktion in die Tatsachen (`Exakt.ofBool_und`, `Exakt.ofBool_oder`) und die Wertung (`exakt_wertung`, `Exakt.zerlegt`). -/
+theorem bewilligbarW_zerstoerung_monoton_exakt (u b : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun z : Zerstoerungsgrund => bewilligbarW .zerstoerung u z b) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun z : Zerstoerungsgrund => bewilligbarW .zerstoerung u z b) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun z : Zerstoerungsgrund => bewilligbarW .zerstoerung u z b) := by
+  have hfix : ∀ z z' : Zerstoerungsgrund, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert z z' →
+      (fun c => Wertung.und (Wertung.ofBool (u && b))
+        (Wertung.oder (Wertung.ofBool (z'.technischAusgeschlossen || z'.gefahrLeibLeben || z'.anderesInteresse)) c)) =
+      (fun c => Wertung.und (Wertung.ofBool (u && b))
+        (Wertung.oder (Wertung.ofBool (z.technischAusgeschlossen || z.gefahrLeibLeben || z.anderesInteresse)) c)) := by
+    rintro z _ ⟨w, rfl, _⟩; rfl
+  have hex : Grundlagen.WertungSchnittstelle.Exakt (fun z : Zerstoerungsgrund => bewilligbarW .zerstoerung u z b) :=
+    Grundlagen.WertungSchnittstelle.Exakt.zerlegt
+      (g := fun (z : Zerstoerungsgrund) (c : Wertung) => Wertung.und (Wertung.ofBool (u && b))
+        (Wertung.oder (Wertung.ofBool (z.technischAusgeschlossen || z.gefahrLeibLeben || z.anderesInteresse)) c))
+      (r := fun (z : Zerstoerungsgrund) => z.wirtschaftlichUnzumutbar)
+      (fun z => Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ Grundlagen.WertungSchnittstelle.exakt_wertung))
+      hfix (fun z c h => ⟨{ z with wirtschaftlichUnzumutbar := c }, ⟨c, rfl, h⟩, rfl⟩)
+  refine ⟨Grundlagen.WertungSchnittstelle.Monoton.zerlegt
+      (g := fun (z : Zerstoerungsgrund) (c : Wertung) => Wertung.und (Wertung.ofBool (u && b))
+        (Wertung.oder (Wertung.ofBool (z.technischAusgeschlossen || z.gefahrLeibLeben || z.anderesInteresse)) c))
+      (r := fun (z : Zerstoerungsgrund) => z.wirtschaftlichUnzumutbar)
+      (fun z c c' h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono (Wertung.verfeinert_refl _) h))
+      hfix (by rintro z _ ⟨w, rfl, hw⟩; exact hw),
+    hex,
+    Grundlagen.WertungSchnittstelle.Exakt.vollstaendig
+      (by rintro z _ hz ⟨w, rfl, hw⟩; rw [← Wertung.gleich_wenn_bestimmt hw hz]) hex⟩
+
+/-- **Beispiel (offene Wertung, AP 209c):** Bei der Voreinstellung (Wirtschaftlichkeit offen) ist die Zerstörung ohne feststehenden
+    Grund offen, die Veränderung davon unabhängig bewilligbar. Mit `ja` liegt Z 2 vor, mit `nein` nicht. Ein anderer Grund
+    (hier Z 1) schlägt die offene Wirtschaftlichkeit (`ja`); ohne Beirat oder ohne überwiegende Gründe ist die Zerstörung
+    feststehend nicht bewilligbar (`nein`), auch bei offener Wirtschaftlichkeit. -/
+theorem bewilligbar_offen_beispiele :
+    ({} : Zerstoerungsgrund).wirtschaftlichUnzumutbar = .offen ∧
+    bewilligbarW .zerstoerung true {} true = .offen ∧
+    bewilligbarW .zerstoerung true { wirtschaftlichUnzumutbar := .ja } true = .ja ∧
+    bewilligbarW .zerstoerung true { wirtschaftlichUnzumutbar := .nein } true = .nein ∧
+    bewilligbarW .zerstoerung true { technischAusgeschlossen := true } true = .ja ∧
+    bewilligbarW .zerstoerung true { gefahrLeibLeben := true } true = .ja ∧
+    bewilligbarW .zerstoerung true { anderesInteresse := true } true = .ja ∧
+    bewilligbarW .zerstoerung true {} false = .nein ∧
+    bewilligbarW .zerstoerung false {} true = .nein ∧
+    bewilligbarW .veraenderung true {} true = .ja ∧
+    bewilligbarW .veraenderung false {} true = .nein ∧
+    bewilligbarW .keiner false {} false = .ja := by
   decide
 
 end AustrianLawLean.DMSG.Veraenderung

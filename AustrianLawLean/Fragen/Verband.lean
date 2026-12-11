@@ -21,12 +21,14 @@ open VbVG.Verantwortlichkeit in
     wenn die Tat zu ihren Gunsten begangen wurde (§ 3 Abs 1), der Mitarbeiter sie rechtswidrig und
     bei Fahrlässigkeitsdelikten sorgfaltswidrig verwirklicht hat und Entscheidungsträger durch
     Sorgfaltsverstöße die Tat ermöglicht oder erleichtert haben; die Schuld des Mitarbeiters ist nicht
-    verlangt. Fehlt der Organisationsmangel, ist die GmbH dagegen nicht verantwortlich. -/
+    verlangt. Fehlt der Organisationsmangel, ist die GmbH dagegen nicht verantwortlich.
+    Angenommen (Wertungen, seit AP 209c ausdrücklich): Die Tat war rechtswidrig und sorgfaltswidrig; ohne diese Entscheidungen
+    wäre die Antwort offen. -/
 theorem frage_gmbh_mitarbeiter :
-    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, schuldhaft := .nein,
-               mitarbeiterSorgfaltswidrig := true, organisationsmangel := true }
+    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, rechtswidrig := .ja, schuldhaft := .nein,
+               mitarbeiterSorgfaltswidrig := .ja, organisationsmangel := true }
       = .verantwortlichDurchMitarbeiter ∧
-    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, mitarbeiterSorgfaltswidrig := true }
+    ergebnis { taeter := .arbeitsverhaeltnis, zuGunsten := true, rechtswidrig := .ja, mitarbeiterSorgfaltswidrig := .ja }
       = .organisationsmangelFehlt := by
   decide
 
