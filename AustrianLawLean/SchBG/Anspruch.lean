@@ -1,0 +1,362 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Schülerbeihilfe: Anspruch dem Grunde nach (§§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG)
+
+Fassung: RIS, geltende Fassung am 11. Dezember 2026, Schülerbeihilfengesetz 1983, BGBl. Nr. 455/1983
+(Gesetzesnummer `10009531`). Art. II § 1 (`NOR12128485`), § 1a (`NOR40202727`), § 2 (`NOR40153546`), § 3
+(`NOR40173383`), § 9 (`NOR40247490`), § 11 (`NOR40247492`), § 11a (`NOR40247493`), § 14 (`NOR40153551`).
+Historisch zum Vergleich: § 3 in der Fassung BGBl. Nr. 640/1994 (`NOR12125568`, Fassung vom 1. Juni 1998).
+
+Zitate:
+* **§ 1 Abs 1 SchBG:** „Schülerbeihilfen im Sinne dieses Bundesgesetzes sind: 1. die Schulbeihilfe (§ 9), 2. die
+  besondere Schulbeihilfe (§ 10), 3. die Heimbeihilfe (§ 11), 4. die Fahrtkostenbeihilfe (§ 11a) und 5. die
+  außerordentliche Unterstützung (§ 20a).“
+* **§ 1a SchBG:** „Zur Gewährung von Schülerbeihilfen sind nach Maßgabe dieses Bundesgesetzes anspruchsberechtigt:
+  1. österreichische Staatsbürger, 2. Staatsbürger von Vertragsparteien des Übereinkommens zur Schaffung des
+  Europäischen Wirtschaftsraumes (EWR) und von Vertragsparteien des Vertrages zur Gründung der Europäischen
+  Gemeinschaft sowie Drittstaatsangehörige, soweit es sich aus diesen Übereinkommen ergibt, 3. nicht vom
+  Anwendungsbereich der Z 1 und 2 erfasste Schüler, wenn zumindest ein Elternteil in Österreich durch wenigstens
+  fünf Jahre einkommensteuerpflichtig war und in Österreich den Mittelpunkt seiner Lebensbeziehungen hatte, und 4.
+  Flüchtlinge im Sinne des Artikels 1 des Abkommens über die Rechtsstellung der Flüchtlinge“ […]
+* **§ 2 SchBG:** „Voraussetzung für die Gewährung von Schulbeihilfen und Heimbeihilfen (einschließlich
+  Fahrtkostenbeihilfen) ist außer den in §§ 1a, 9, 11 und 11a genannten Bedingungen, dass der Schüler 1. bedürftig
+  ist und 2. den Schulbesuch, für den Schülerbeihilfe beantragt wird, vor Vollendung des 35. Lebensjahres begonnen
+  hat; diese Altersgrenze erhöht sich für Selbsterhalter im Sinne des § 12 Abs. 2 Z 2 und 3 a) um ein weiteres Jahr
+  für jedes volle Jahr, in dem sie sich länger als vier Jahre zur Gänze selbst erhalten haben, sowie b) um die
+  Hälfte der Zeit, die sie Kinder auf Grund einer gesetzlichen Verpflichtung bis zum vollendeten zweiten Lebensjahr
+  gepflegt und erzogen haben, höchstens jedoch um insgesamt fünf Jahre.“
+* **§ 3 Abs 1 SchBG:** „Maßgebend für die Bedürftigkeit im Sinne dieses Bundesgesetzes sind 1. Einkommen 2.
+  Familienstand und 3. Familiengröße des Schülers, seiner Eltern und seines Ehegatten oder eingetragenen Partners.“
+* **§ 3 Abs 6 Satz 1 SchBG:** „Einkünfte aus Erwerbstätigkeit eines Schülers sowie seines Ehegatten oder
+  eingetragenen Partners sind zur Beurteilung der Bedürftigkeit nicht heranzuziehen, wenn vor der ersten
+  Zuerkennung von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe) die Berufstätigkeit zur Aufnahme
+  oder Intensivierung des Schulbesuches für mindestens ein Jahr aufgegeben wurde.“
+* **§ 3 Abs 6 Satz 1 SchBG, Fassung BGBl. Nr. 640/1994 (historisch):** „Einkünfte aus Erwerbstätigkeit eines
+  Schülers sowie seines Ehegatten sind zur Beurteilung der Bedürftigkeit nicht heranzuziehen, wenn vor der ersten
+  Zuerkennung von Schulbeihilfe die Berufstätigkeit zur Aufnahme oder Intensivierung des Schulbesuches für
+  mindestens ein Jahr aufgegeben wurde.“
+* **§ 9 Abs 1 SchBG:** „Schulbeihilfe gebührt nach Maßgabe dieses Bundesgesetzes für den Besuch einer mittleren
+  oder höheren Schule ab der 10. Schulstufe oder von in Semester gegliederten Sonderformen als ordentlicher Schüler
+  oder einer Schule für medizinische Assistenzberufe im Rahmen einer Ausbildung in der medizinischen
+  Fachassistenz.“
+* **§ 11 Abs 1 SchBG (Auszug):** „Heimbeihilfe gebührt nach Maßgabe dieses Bundesgesetzes für den Besuch einer
+  Polytechnischen Schule, einer Sonderschule oder einer mittleren oder höheren Schule ab der 9. Schulstufe als
+  ordentlicher Schüler sowie für den Besuch einer in § 9 Abs. 1 genannten Schule als ordentlicher Schüler, wenn der
+  Schulbesuch außerhalb des Wohnortes der Eltern erfolgt, weil 1. dieser Wohnort vom Schulort soweit entfernt ist,
+  daß der tägliche Hin- und Rückweg nicht zumutbar ist und die Aufnahme in eine gleichartige öffentliche Schule,
+  bei der der Hin- und Rückweg zumutbar wäre, nicht möglich war, oder“ […]
+* **§ 11a Abs 1 SchBG:** „Bezieher von Heimbeihilfen haben Anspruch auf eine Fahrtkostenbeihilfe von 142 Euro
+  (Anm. 1) .“ (ab 1. September 2026: 178 Euro, siehe `SchBG/Hoehe.lean`)
+* **§ 14 Abs 1 und 4 SchBG:** „Anträge auf Gewährung von Beihilfen können jederzeit eingebracht werden. Die
+  Fahrtkostenbeihilfe gemäß § 11a bedarf keines besonderen Antrages.“ […] „(4) Unvollständige Anträge sind zur
+  Ergänzung zurückzustellen; bis zum Ablauf des Unterrichtsjahres nicht ergänzte Anträge gelten als
+  zurückgezogen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+* **VwGH 18. 1. 1999, 98/10/0380** (ECLI:AT:VWGH:1999:1998100380.X01), zur Fassung BGBl. Nr. 640/1994: „Das
+  Erfordernis der Aufgabe der Berufstätigkeit als Voraussetzung für die Nichtheranziehung von Einkünften eines
+  Schülers sowie seines Ehegatten gemäß § 3 Abs 6 Schülerbeihilfengesetz idF der Nov BGBl 1994/640 ist nicht auf
+  eine Aufgabe der Berufstätigkeit des Schülers allein beschränkt. Vielmehr sind die Einkünfte aus der
+  Erwerbstätigkeit des Ehegatten nur dann nicht zur Beurteilung der Bedürftigkeit heranzuziehen, wenn (auch) der
+  Ehegatte die Berufstätigkeit aufgegeben hat“. Dazu X02: Ein Schüler, „der selbst nie über eigenes Einkommen
+  verfügt hat, dessen Ehegatte aber Einkünfte bezieht“, muss sich „diese Einkünfte des Ehegatten bei der Berechnung
+  des Anspruches auf Schülerbeihilfe anrechnen lassen“. Das geht über den Wortlaut hinaus, der offen lässt, wessen
+  Berufstätigkeit aufgegeben sein muss: **Rechtsprechungssatz** `vwgh_ehegatte_muss_selbst_aufgeben`. Der erste Satz
+  von § 3 Abs 6 ist seither nur um den eingetragenen Partner und die Heimbeihilfe ergänzt; dass der Rechtssatz für
+  die geltende Fassung weiter gilt, ist eine **Anwendung**.
+* **VwGH 18. 4. 1994, 92/10/0434** (ECLI:AT:VWGH:1994:1992100434.X02): „Es entspricht dem Konzept des SchBeihG -
+  insbesondere § 12 Abs 5 Z 1 SchBeihG -, als eines der Kriterien der Bedürftigkeit des Schülers - im Wege der
+  Berücksichtigung des zumutbaren Unterhaltes - das Einkommen der Eltern heranzuziehen.“ Quelle für die Lesart,
+  dass die Bedürftigkeit nach § 2 Z 1 an der Rechnung des § 12 hängt (siehe `SchBG/Hoehe.lean`).
+* **BVwG 24. 3. 2026, W277 2316443-1** (ECLI:AT:BVWG:2026:W277.2316443.1.00, Verwaltungsgericht): „Entscheidendes
+  Element hierbei ist, dass die Erwerbstätigkeit zur Aufnahme (oder Intensivierung) des Schulbesuchs aufgegeben
+  werden muss.“ Wer aus gesundheitlichen Gründen schon über ein Jahr vor dem Schulbesuch aufgehört hat, fällt nicht
+  unter § 3 Abs 6. Im Modell ist der Zweck der Aufgabe deshalb ein eigenes Merkmal (`zurAufnahmeDesSchulbesuchs`).
+* Abfragen: `ris.py judikatur "SchBeihG 1983 §2" --gericht Vwgh` (11 Treffer, alle zur Bedürftigkeit und zu
+  älteren Fassungen), `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §11"` beim VwGH (0 Treffer), Volltext
+  „Schülerbeihilfengesetz“ beim VwGH (2 Treffer, 98/10/0380).
+
+## Befunde
+
+* **Schulbeihilfe erst ab der 10. Schulstufe, Heimbeihilfe schon ab der 9. (`schulstufe_grenzen`):** Wer in der
+  9. Schulstufe (etwa im ersten Jahr einer HAK) auswärts wohnt, kann Heimbeihilfe, aber keine Schulbeihilfe
+  bekommen; in der Polytechnischen Schule gibt es nie Schulbeihilfe (`poly_nur_heim`).
+* **Altersgrenze 35, höchstens 40 (`altersgrenze_beidseitig`, `altersgrenze_hoechstens_vierzig`):** Für jeden
+  Selbsterhalter liegt die Grenze bei höchstens 40 Jahren, gleich wie lange er sich selbst erhalten und Kinder
+  betreut hat. Ohne Selbsterhalt bleibt sie bei 35 Jahren, auch mit Kindern (`kinder_ohne_selbsterhalt`).
+* **Der Ehegatte muss selbst aufgeben (`vwgh_ehegatte_muss_selbst_aufgeben`):** Gibt nur die Schülerin ihren Beruf
+  auf, zählen die Einkünfte ihres Ehemanns weiter (VwGH 98/10/0380, Rechtsprechungssatz).
+* **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`):** Für jeden Fall gilt: ohne
+  Heimbeihilfe keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
+
+**Annahmen (Lesarten):** (1) Alter und Zeiten in ganzen Monaten; die Altersgrenze gilt als eingehalten, wenn das
+Alter bei Beginn des Schulbesuchs in vollendeten Monaten unter der Grenze liegt. Die Hälfte der Pflegezeit nach
+§ 2 Z 2 lit. b wird in halben Monaten exakt gerechnet (Vergleich verdoppelt). (2) „Bedürftig“ (§ 2 Z 1) ist eine
+Eingabe aus der Rechnung in `SchBG/Hoehe.lean`, die Zumutbarkeit des Schulwegs (§ 11 Abs 1 Z 1) eine `Wertung`.
+
+## Nicht modelliert
+
+* § 1b (welche Schulen als mittlere und höhere Schulen gelten, Mindeststundenzahl, Privatschulen, Semester und
+  Module), außerordentliche Schüler (§ 1b Abs 4), § 11 Abs 1 Z 3 und 4 (Forstfachschule, Pflicht zum Schülerheim),
+  Halb- und Vollwaisen beim Wohnort (§ 11 Abs 1 letzter Satz).
+* Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
+  Zivildienst: Eingaben.
+* § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`.
+* Verfahren (§§ 13 bis 16), Rückzahlung (§ 21), Strafbestimmung (§ 23), außerordentliche Unterstützung (§ 20a,
+  Privatwirtschaftsverwaltung, kein Anspruch).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.SchBG.Anspruch
+
+open AustrianLawLean.Grundlagen.Wertung
+
+/-! ## Anspruchsberechtigte (§ 1a) -/
+
+/-- § 1a Z 1 bis 4: Staatsbürgerschaft und Stellung des Schülers. -/
+inductive Stellung where
+  /-- Z 1 -/
+  | oesterreicher
+  /-- Z 2: EWR- oder EU-Staatsbürger; ob „es sich aus diesen Übereinkommen ergibt“, ist eine Wertung. -/
+  | ewrOderEu (ergibtSichAusUebereinkommen : Wertung)
+  /-- Z 2: Drittstaatsangehöriger, soweit es sich aus den Übereinkommen ergibt (Wertung). -/
+  | drittstaatUebereinkommen (ergibtSich : Wertung)
+  /-- Z 3: sonst; elternteilFuenfJahre: ein Elternteil mindestens fünf Jahre in Österreich
+      einkommensteuerpflichtig mit Mittelpunkt der Lebensbeziehungen hier (Tatsache). -/
+  | sonst (elternteilFuenfJahre : Bool)
+  /-- Z 4: Flüchtling im Sinne der Genfer Flüchtlingskonvention. -/
+  | fluechtling
+  deriving DecidableEq, Repr
+
+/-- § 1a: anspruchsberechtigt (`ja`, `nein` oder `offen`, wo die Übereinkommen entscheiden). -/
+def anspruchsberechtigt : Stellung → Wertung
+  | .oesterreicher => .ja
+  | .ewrOderEu w => w
+  | .drittstaatUebereinkommen w => w
+  | .sonst b => if b then .ja else .nein
+  | .fluechtling => .ja
+
+/-- Jeder Ausgang von `anspruchsberechtigt`. -/
+theorem anspruchsberechtigt_ausgaenge :
+    anspruchsberechtigt .oesterreicher = .ja ∧ anspruchsberechtigt (.sonst false) = .nein ∧
+    anspruchsberechtigt (.ewrOderEu .offen) = .offen ∧ anspruchsberechtigt .fluechtling = .ja := by decide
+
+/-! ## Schulart und Schulstufe (§ 9 Abs 1, § 11 Abs 1) -/
+
+/-- Schulart nach §§ 9 und 11 (vereinfacht). -/
+inductive Schulart where
+  /-- Polytechnische Schule (9. Schulstufe) -/
+  | polytechnisch
+  /-- Sonderschule -/
+  | sonderschule
+  /-- mittlere oder höhere Schule (etwa AHS-Oberstufe, BHS, BMS) -/
+  | mittlereOderHoehere
+  /-- Schule für medizinische Assistenzberufe, Ausbildung in der medizinischen Fachassistenz (§ 9 Abs 1) -/
+  | medizinischeFachassistenz
+  /-- andere Schule (etwa Volksschule, Mittelschule) -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 9 Abs 1: Die Schule berechtigt dem Grunde nach zur Schulbeihilfe (ordentlicher Schüler vorausgesetzt;
+    Semester-Sonderformen nicht modelliert). -/
+def schuleFuerSchulbeihilfe (s : Schulart) (schulstufe : Nat) : Bool :=
+  match s with
+  | .mittlereOderHoehere => 10 ≤ schulstufe
+  | .medizinischeFachassistenz => true
+  | _ => false
+
+/-- § 11 Abs 1 Satz 1, erster Teil: Die Schule berechtigt dem Grunde nach zur Heimbeihilfe. -/
+def schuleFuerHeimbeihilfe (s : Schulart) (schulstufe : Nat) : Bool :=
+  match s with
+  | .polytechnisch | .sonderschule | .mittlereOderHoehere => 9 ≤ schulstufe
+  | .medizinischeFachassistenz => true
+  | .andere => false
+
+/-- **Befund, beidseitig:** In der 9. Schulstufe einer mittleren oder höheren Schule gibt es dem Grunde nach
+    Heimbeihilfe, aber keine Schulbeihilfe; ab der 10. Schulstufe beides; in der 8. keines. -/
+theorem schulstufe_grenzen :
+    schuleFuerSchulbeihilfe .mittlereOderHoehere 9 = false ∧
+    schuleFuerSchulbeihilfe .mittlereOderHoehere 10 = true ∧
+    schuleFuerHeimbeihilfe .mittlereOderHoehere 8 = false ∧
+    schuleFuerHeimbeihilfe .mittlereOderHoehere 9 = true := by decide
+
+/-- **Satz:** In der Polytechnischen Schule gibt es für jede Schulstufe keine Schulbeihilfe; Heimbeihilfe ist
+    möglich (9. Schulstufe). -/
+theorem poly_nur_heim (n : Nat) :
+    schuleFuerSchulbeihilfe .polytechnisch n = false ∧ schuleFuerHeimbeihilfe .polytechnisch 9 = true := by
+  simp [schuleFuerSchulbeihilfe, schuleFuerHeimbeihilfe]
+
+/-- **Satz:** Wer dem Grunde nach Schulbeihilfe bekommen kann, kann es auch bei der Heimbeihilfe (die Schule und
+    Schulstufe hindern nicht; auswärtiger Schulbesuch kommt hinzu). -/
+theorem schul_dann_heim (s : Schulart) (n : Nat) (h : schuleFuerSchulbeihilfe s n = true) :
+    schuleFuerHeimbeihilfe s n = true := by
+  cases s <;> simp_all [schuleFuerSchulbeihilfe, schuleFuerHeimbeihilfe] <;> omega
+
+/-- § 11 Abs 1 Z 1: auswärtiger Schulbesuch, weil der tägliche Weg nicht zumutbar ist (Wertung) und die Aufnahme
+    in eine gleichartige öffentliche Schule mit zumutbarem Weg nicht möglich war (Tatsache). -/
+def auswaertsNachZ1 (wegNichtZumutbar : Wertung) (naehereSchuleMoeglich : Bool) : Wertung :=
+  Wertung.und wegNichtZumutbar (if naehereSchuleMoeglich then .nein else .ja)
+
+/-- Jeder Ausgang von `auswaertsNachZ1`. -/
+theorem auswaerts_ausgaenge :
+    auswaertsNachZ1 .ja false = .ja ∧ auswaertsNachZ1 .ja true = .nein ∧
+    auswaertsNachZ1 .offen false = .offen ∧ auswaertsNachZ1 .offen true = .nein := by decide
+
+/-! ## Altersgrenze (§ 2 Z 2) -/
+
+/-- Angaben für die Altersgrenze, in vollendeten Monaten. -/
+structure Alter where
+  /-- Alter bei Beginn des Schulbesuchs, für den Beihilfe beantragt wird. -/
+  alterBeginnMonate : Nat
+  /-- Selbsterhalter im Sinne des § 12 Abs 2 Z 2 oder 3 (Tatsache). -/
+  selbsterhalter : Bool
+  /-- Volle Jahre, in denen sich der Schüler zur Gänze selbst erhalten hat. -/
+  jahreSelbsterhalt : Nat
+  /-- Monate, in denen er Kinder bis zum vollendeten zweiten Lebensjahr gepflegt und erzogen hat. -/
+  pflegeMonate : Nat
+  deriving Repr
+
+/-- § 2 Z 2: Erhöhung der Altersgrenze in **halben** Monaten: lit. a 12 Monate je volles Jahr über vier Jahre,
+    lit. b die Hälfte der Pflegezeit, zusammen höchstens fünf Jahre (120 halbe Monate); nur für Selbsterhalter. -/
+def erhoehungHalbmonate (a : Alter) : Nat :=
+  if a.selbsterhalter then min 120 (24 * (a.jahreSelbsterhalt - 4) + a.pflegeMonate) else 0
+
+/-- § 2 Z 2: Schulbesuch vor Vollendung des 35. Lebensjahres (plus Erhöhung) begonnen. -/
+def altersgrenzeEingehalten (a : Alter) : Bool :=
+  2 * a.alterBeginnMonate < 2 * (35 * 12) + erhoehungHalbmonate a
+
+/-- **Grenze, beidseitig:** Ohne Erhöhung: Beginn mit 34 Jahren und 11 Monaten noch, mit 35 Jahren nicht mehr. -/
+theorem altersgrenze_beidseitig :
+    altersgrenzeEingehalten ⟨35 * 12 - 1, false, 0, 0⟩ = true ∧
+    altersgrenzeEingehalten ⟨35 * 12, false, 0, 0⟩ = false := by decide
+
+/-- § 2 Z 2 lit. a, beidseitig: Sechs volle Jahre Selbsterhalt heben die Grenze um zwei Jahre (auf 37): Beginn mit
+    36 Jahren und 11 Monaten noch, mit 37 nicht mehr. Vier Jahre Selbsterhalt heben nichts. -/
+theorem altersgrenze_selbsterhalt :
+    altersgrenzeEingehalten ⟨37 * 12 - 1, true, 6, 0⟩ = true ∧
+    altersgrenzeEingehalten ⟨37 * 12, true, 6, 0⟩ = false ∧
+    altersgrenzeEingehalten ⟨35 * 12, true, 4, 0⟩ = false := by decide
+
+/-- § 2 Z 2 lit. b: 24 Monate Pflege eines Kleinkinds zählen zur Hälfte, ein Jahr mehr. -/
+theorem altersgrenze_pflege :
+    altersgrenzeEingehalten ⟨36 * 12 - 1, true, 4, 24⟩ = true ∧
+    altersgrenzeEingehalten ⟨36 * 12, true, 4, 24⟩ = false := by decide
+
+/-- **Satz:** Für jeden Schüler gilt: Wer mit 40 Jahren oder später beginnt, hält die Altersgrenze nie ein, gleich
+    wie lange er sich selbst erhalten und Kinder gepflegt hat (Höchstgrenze „insgesamt fünf Jahre“). -/
+theorem altersgrenze_hoechstens_vierzig (a : Alter) (h : 40 * 12 ≤ a.alterBeginnMonate) :
+    altersgrenzeEingehalten a = false := by
+  simp only [altersgrenzeEingehalten, erhoehungHalbmonate]
+  split <;> simp <;> omega
+
+/-- Nicht-Leerheit und Grenze zur Höchstgrenze: Mit zehn Jahren Selbsterhalt geht es bis 39 Jahre und 11 Monate. -/
+theorem altersgrenze_vierzig_knapp : altersgrenzeEingehalten ⟨40 * 12 - 1, true, 10, 0⟩ = true := by decide
+
+/-- **Satz:** Für jeden, der kein Selbsterhalter ist, bleibt die Grenze bei 35 Jahren, auch mit Kindern. -/
+theorem kinder_ohne_selbsterhalt (a : Alter) (h : a.selbsterhalter = false) :
+    altersgrenzeEingehalten a = decide (a.alterBeginnMonate < 35 * 12) := by
+  simp only [altersgrenzeEingehalten, erhoehungHalbmonate, h]
+  by_cases hl : a.alterBeginnMonate < 35 * 12 <;> simp [hl] <;> omega
+
+/-! ## Welche Einkünfte zählen (§ 3 Abs 6) -/
+
+/-- Berufsaufgabe einer Person (Schüler oder Ehegatte) im Sinne des § 3 Abs 6 Satz 1. -/
+structure Aufgabe where
+  /-- Die Berufstätigkeit wurde vor der ersten Zuerkennung aufgegeben. -/
+  aufgegeben : Bool
+  /-- … zur Aufnahme oder Intensivierung des Schulbesuchs (BVwG W277 2316443-1: Zweck entscheidet). -/
+  zurAufnahmeDesSchulbesuchs : Bool
+  /-- … für mindestens ein Jahr (Prognose; Tatsache). -/
+  mindestensEinJahr : Bool
+  deriving DecidableEq, Repr
+
+/-- § 3 Abs 6 Satz 1 für eine Person: Ihre Erwerbseinkünfte bleiben außer Betracht. -/
+def ausserBetracht (a : Aufgabe) : Bool :=
+  a.aufgegeben && a.zurAufnahmeDesSchulbesuchs && a.mindestensEinJahr
+
+/-- § 3 Abs 6 Satz 1 in der Lesart des VwGH 98/10/0380: Erwerbseinkünfte des Schülers und des Ehegatten werden je
+    für sich nach der Aufgabe **dieser** Person beurteilt. Ergebnis: (Schüler zählt, Ehegatte zählt). -/
+def einkuenfteZaehlen (schueler ehegatte : Aufgabe) : Bool × Bool :=
+  (!ausserBetracht schueler, !ausserBetracht ehegatte)
+
+/-- **Rechtsprechungssatz (VwGH 18. 1. 1999, 98/10/0380, ECLI:AT:VWGH:1999:1998100380.X01):** Für jede Aufgabe
+    durch die Schülerin gilt: Hat der Ehegatte seine Berufstätigkeit nicht aufgegeben, zählen seine Einkünfte. -/
+theorem vwgh_ehegatte_muss_selbst_aufgeben (schueler ehegatte : Aufgabe) (h : ehegatte.aufgegeben = false) :
+    (einkuenfteZaehlen schueler ehegatte).2 = true := by
+  simp [einkuenfteZaehlen, ausserBetracht, h]
+
+/-- Nicht-Leerheit: Die Schülerin gibt ihren Beruf für die Schule auf, ihre Einkünfte zählen nicht, die ihres
+    Ehemanns zählen. Geben beide auf, zählt keines. -/
+theorem ehegatte_beispiel :
+    einkuenfteZaehlen ⟨true, true, true⟩ ⟨false, false, false⟩ = (false, true) ∧
+    einkuenfteZaehlen ⟨true, true, true⟩ ⟨true, true, true⟩ = (false, false) := by decide
+
+/-- BVwG W277 2316443-1 (Anwendung): Aufgabe aus gesundheitlichen Gründen, nicht zur Aufnahme des Schulbesuchs: Die
+    eigenen Einkünfte zählen. -/
+theorem aufgabe_ohne_schulzweck : einkuenfteZaehlen ⟨true, false, true⟩ ⟨false, false, false⟩ = (true, true) := by
+  decide
+
+/-! ## Gesamtprüfung dem Grunde nach -/
+
+/-- Angaben für den Anspruch dem Grunde nach. -/
+structure Antrag where
+  stellung : Stellung
+  schulart : Schulart
+  schulstufe : Nat
+  ordentlicherSchueler : Bool
+  /-- § 11 Abs 1: auswärtiger Schulbesuch aus einem der Gründe der Z 1, 3 oder 4 (Wertung, siehe
+      `auswaertsNachZ1`). -/
+  auswaerts : Wertung
+  alter : Alter
+  /-- § 2 Z 1: bedürftig nach der Rechnung in `SchBG/Hoehe.lean` (dort `Ergebnis.beihilfe`). -/
+  beduerftig : Bool
+  deriving Repr
+
+/-- Ergebnis dem Grunde nach (Wertungen können offen bleiben). -/
+structure Grund where
+  schulbeihilfe : Wertung
+  heimbeihilfe : Wertung
+  /-- § 11a: folgt der Heimbeihilfe. -/
+  fahrtkostenbeihilfe : Wertung
+  deriving DecidableEq, Repr
+
+/-- Wahr wird `ja`, falsch `nein`. -/
+def ausBool (b : Bool) : Wertung := if b then .ja else .nein
+
+/-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. -/
+def grund (a : Antrag) : Grund :=
+  let gemeinsam := Wertung.und (anspruchsberechtigt a.stellung)
+    (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter && a.beduerftig))
+  let heim := Wertung.und gemeinsam (Wertung.und (ausBool (schuleFuerHeimbeihilfe a.schulart a.schulstufe)) a.auswaerts)
+  { schulbeihilfe := Wertung.und gemeinsam (ausBool (schuleFuerSchulbeihilfe a.schulart a.schulstufe))
+    heimbeihilfe := heim
+    fahrtkostenbeihilfe := heim }
+
+/-- **Satz:** Für jeden Antrag gilt: Die Fahrtkostenbeihilfe steht genau dann zu, wenn die Heimbeihilfe zusteht
+    (§ 11a Abs 1 „Bezieher von Heimbeihilfen“); ohne Heimbeihilfe keine Fahrtkostenbeihilfe. -/
+theorem fahrtkosten_nur_mit_heim (a : Antrag) : (grund a).fahrtkostenbeihilfe = (grund a).heimbeihilfe := rfl
+
+/-- Beispiel: Schülerin, 15 Jahre, 9. Schulstufe einer HAK, auswärts, bedürftig: Heimbeihilfe ja, Schulbeihilfe
+    nein. In der 10. Schulstufe beides. -/
+def hakSchuelerin (stufe : Nat) : Antrag :=
+  { stellung := .oesterreicher, schulart := .mittlereOderHoehere, schulstufe := stufe,
+    ordentlicherSchueler := true, auswaerts := .ja, alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := true }
+
+theorem hak_neunte_und_zehnte :
+    grund (hakSchuelerin 9) = ⟨.nein, .ja, .ja⟩ ∧ grund (hakSchuelerin 10) = ⟨.ja, .ja, .ja⟩ := by decide
+
+/-- Offene Wertung bleibt offen: Ist die Zumutbarkeit des Schulwegs nicht entschieden, ist die Heimbeihilfe
+    offen, die Schulbeihilfe nicht. -/
+theorem weg_offen :
+    grund { hakSchuelerin 10 with auswaerts := .offen } = ⟨.ja, .offen, .offen⟩ := by decide
+
+/-- Nicht bedürftig: nichts. -/
+theorem nicht_beduerftig :
+    grund { hakSchuelerin 10 with beduerftig := false } = ⟨.nein, .nein, .nein⟩ := by decide
+
+end AustrianLawLean.SchBG.Anspruch
