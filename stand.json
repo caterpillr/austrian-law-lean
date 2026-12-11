@@ -49764,6 +49764,17 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ratenplan.lean"
       ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "1b",
+      "dokumentnummer": "NOR40197035",
+      "notiz": "nur Abs 4 zitiert (Gleichstellung außerordentlicher Schüler)",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
     }
   ],
   "judikatur": [
