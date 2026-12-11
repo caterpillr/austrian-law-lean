@@ -48549,9 +48549,10 @@
       "nummer": "63",
       "dokumentnummer": "NOR12000956",
       "dateien": [
-        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
       ],
-      "notiz": "nur zitiert (Abs 2: Religionsübung aller Einwohner); Modellierung in AP 198"
+      "notiz": "Schutz von Leben und Freiheit aller Einwohner, freie Religionsübung mit Schranke; in StGG/Religionsgemeinschaften.lean zitiert, modelliert in StVStGermain/Gleichheit.lean (AP 198)"
     },
     {
       "kurz": "RelKEG",
@@ -48834,6 +48835,338 @@
         "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
       ],
       "notiz": "nur Abs 8 (Pensionssicherungsbeitrag, höchstens 20 vH) im Praxisfall 32 zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "62",
+      "dokumentnummer": "NOR12000955",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "Abschnitt V als Grundgesetze; kein Gesetz, keine Verordnung, keine amtliche Handlung im Widerspruch; VfGH B25/25, B101/26; späteres Verfassungsgesetz kann ändern (B39/48)"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "64",
+      "dokumentnummer": "NOR12000957",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut und Tatbestand modelliert; Fortgeltung nicht belegt (kein Rechtssatz gelesen), keine Rechtsfolge hergeleitet"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "65",
+      "dokumentnummer": "NOR12000958",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut und Tatbestand; RIS-Anmerkung: für Personen, die nach dem 16. 7. 1920 geboren wurden, vgl. Art 64; Fortgeltung nicht belegt"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "66",
+      "dokumentnummer": "NOR12000959",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
+      ],
+      "notiz": "Satz 1 (Gleichheit) mit gleichheit_pruefe, Satz 3 (Sprachgebrauch), Satz 4 (Sprache vor Gericht: angemessene Erleichterungen); RIS gliedert nicht in Absätze, der VfGH nennt Satz 4 „Abs 4“"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "67",
+      "dokumentnummer": "NOR40034348",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Gleichheit.lean"
+      ],
+      "notiz": "gleiche Behandlung rechtlich und faktisch, eigene Einrichtungen auf eigene Kosten; Fassung ab 7. 8. 2002 (nur Schreibung und Wortform geändert)",
+      "historisch": [
+        "NOR12000960"
+      ]
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "68",
+      "dokumentnummer": "NOR12000961",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Volksschule.lean"
+      ],
+      "notiz": "Volksschulunterricht in der Minderheitensprache, Schwelle „verhältnismäßig beträchtliche Zahl“ als Wertung, Anteil öffentlicher Mittel; keine Zahl in gelesener Rechtsprechung"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "69",
+      "dokumentnummer": "NOR40034440",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "nur Wortlaut; RIS-Anmerkung „infolge Auflösung des Völkerbundes unanwendbar“; keine Entscheidung gelesen, Modell sagt offen; Fassung ab 7. 8. 2002 (nur Schreibung)",
+      "historisch": [
+        "NOR12000962"
+      ]
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "19",
+      "dokumentnummer": "NOR12000058",
+      "dateien": [
+        "AustrianLawLean/StGG/Volksstaemme.lean"
+      ],
+      "notiz": "Gleichberechtigung der Volksstämme; RIS-Beachte „Geltung fraglich“; VfGH B160/52, B251/61 „derogiert“, B161/58 „dahingestellt“"
+    },
+    {
+      "kurz": "StV Wien",
+      "gesetzesnummer": "10000265",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12005177",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "Z 1 bis 5; Z 2, 3, 4 Verfassungsbestimmung nach RIS (BVG BGBl. Nr. 59/1964 Art II Z 3), von der Rechtsprechung für Z 2 und Z 3 bestätigt (G233/89, G55/87, G213/01); Modell StVWien/Minderheitenrechte, VoGrG/Topographie; V124/10, G213/01, V91/99, G55/87, G2/00, G233/89"
+    },
+    {
+      "kurz": "StV Wien",
+      "gesetzesnummer": "10000265",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR30002357",
+      "dateien": [
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung des Vertrags und der Änderung BGBl. Nr. 59/1964 zitiert"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "149",
+      "dokumentnummer": "NOR40197306",
+      "dateien": [
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean",
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean",
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean"
+      ],
+      "notiz": "Abs 1: „Abschnitt V des III. Teiles des Staatsvertrages von Saint-Germain“ als Verfassungsgesetz; der Staatsvertrag von Wien ist dort nicht genannt"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40129751",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean"
+      ],
+      "notiz": "Gesetzesübersicht, Hinweis auf Art 7 StV Wien und Abschnitt V St. Germain (Art 62 bis 69)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279990",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (BGBl. I Nr. 71/2026): Katalog der sechs autochthonen Volksgruppen (Verfassungsbestimmung)",
+      "historisch": [
+        "NOR12008764"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40279991",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026: Verordnung setzt die Zahl der Beiratsmitglieder für die Volksgruppen nach § 1 Abs 1 fest",
+      "historisch": [
+        "NOR40129752"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40279992",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (Abs 4: Reisekosten nach RGV 1955)",
+      "historisch": [
+        "NOR40150416"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40279993",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neue Fassung ab 30. 7. 2026 (Abs 7 aufgehoben)",
+      "historisch": [
+        "NOR12008772"
+      ]
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40279996",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "neu ab 30. 7. 2026: Volksgruppenbericht"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40129755",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "topographische Bezeichnungen; Abs 1 bis 3 Verfassungsbestimmung; Anlage 1 nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40129756",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Amtssprache kroatisch, slowenisch, ungarisch; Abs 1 Verfassungsbestimmung; Anlage 2 nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR12008777",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "nur Wortlaut zitiert (Übersetzung von Anbringen)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40129757",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Bekanntgabe, Verhandlung in beiden Sprachen, Dolmetscher (Abs 1 bis 3 modelliert; Abs 4 und 5 nur zitiert)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12008779",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Ausfertigung in beiden Sprachen; VfGH B610/12 (nicht erlassen)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40129758",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Abs 1 (rechtliches Gehör) modelliert; Abs 2 und 3 nur zitiert"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR40129760",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "nur zitiert (Anpassung der Anlagen bei Gebietsänderungen, Verfassungsbestimmung)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40279994",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean",
+        "AustrianLawLean/VoGrG/Volksgruppen.lean"
+      ],
+      "notiz": "Inkrafttreten: Abs 6 bis 12 für die Fassungen BGBl. I Nr. 46/2011 und Nr. 71/2026 (Stichtag 30. 7. 2026)"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40130397",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "Gebietsteile (Verfassungsbestimmung); Anfang des Wortlauts, Listen nicht nachgebildet"
+    },
+    {
+      "kurz": "VoGrG",
+      "gesetzesnummer": "10000602",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40130398",
+      "dateien": [
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean"
+      ],
+      "notiz": "Behörden und Dienststellen (Verfassungsbestimmung), gültig bis 31. 12. 2026; Listen nicht nachgebildet",
+      "bekannt": [
+        "NOR40279995"
+      ]
     }
   ],
   "judikatur": [
@@ -59943,6 +60276,114 @@
         "AustrianLawLean/StGG/Eigentum.lean"
       ],
       "notiz": "VfGH-Suche nach Art 7 StGG trifft nur Art 7 B-VG; Suchworte Hörigkeitsverband, unablösbare Leistung, todte Hand: 0 Treffer (auch bei der Justiz)"
+    },
+    {
+      "gesichtet": [
+        "JFR_10118788_88B00013_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11",
+        "JFR_10159080_78B00568_01@2026-12-11",
+        "JFR_19740607_74B00065_01@2026-12-11",
+        "JFR_19721208_70B00039_01@2026-12-11",
+        "JFR_19620622_61B00251_01@2026-12-11",
+        "JFR_19521217_52B00160_01@2026-12-11",
+        "JFR_19481213_48B00111_01@2026-12-11",
+        "JFR_19481213_48B00039_01@2026-12-11",
+        "JFR_19261011_26B00101_01@2026-12-11",
+        "JFR_19260621_26B00044_01@2026-12-11",
+        "JFR_19251019_25B00025_01@2026-12-11"
+      ],
+      "norm": "StV St. Germain Art66",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean",
+        "AustrianLawLean/StVStGermain/Gleichheit.lean",
+        "AustrianLawLean/StVStGermain/Volksschule.lean",
+        "AustrianLawLean/StGG/Volksstaemme.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "alle zwölf Rechtssätze gelesen; sie betreffen Art 62, 63, 66, 67 und 68 (nicht Art 64, 65, 69; für Art 65 siehe die Abfrage „StV St. Germain Art65“); B568/78 (Tiroler Flurverfassung) ohne Belang; B44/26 gelesen, im Modul nicht zitiert; für Art 64 und 69 keine Rechtsprechung gefunden"
+    },
+    {
+      "gesichtet": [
+        "JFR_19471022_47B00112_01@2026-12-11",
+        "JFR_19490324_48B00164_01@2026-12-11"
+      ],
+      "norm": "StV St. Germain Art65",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVStGermain/Grundsaetze.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "5 Treffer; B112/47 und B164/48 gelesen (Art 65 angewendet; B164/48 schränkt den Anwendungsbereich ein); B5/32, B23/31 und B51/26 nicht gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_09889775_10V00124_01@2026-12-11",
+        "JFR_09878989_12B00610_01@2026-12-11",
+        "JFR_09919382_08V00310_01@2026-12-11",
+        "JFR_09919388_07B01085_01@2026-12-11",
+        "JFR_09928788_06B01489_01@2026-12-11",
+        "JFR_09979373_01B01230_2_01@2026-12-11",
+        "JFR_09999691_00G00002_01@2026-12-11",
+        "JFR_10108785_89G00233_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11",
+        "JFR_10188995_79WI0009_01@2026-12-11",
+        "JFR_09988787_01G00213_01@2026-12-11",
+        "JFR_09998996_99V00091_01@2026-12-11",
+        "JFR_09888994_11V00104_01@2026-12-11",
+        "JFR_09879699_11B00867_01@2026-12-11",
+        "JFR_09988787_99B02075_01@2026-12-11"
+      ],
+      "norm": "StV Wien Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StVWien/Minderheitenrechte.lean",
+        "AustrianLawLean/VoGrG/Topographie.lean",
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/Praxisfaelle/OrtstafelEberndorf.lean",
+        "AustrianLawLean/Fragen/Minderheitenrechte.lean"
+      ],
+      "notiz": "37 Treffer, Liste gelesen; Rechtssätze gelesen (15): V124/10 (auch Volltext), G213/01 (VfSlg 16404/2001; 10-%-Marke „ist noch“ erfasst), V91/99 (Eberndorf 10,4 % Gemeinde), B2075/99, V104/11 (Zurückweisung), B867/11 (Art 7 Z 4, Rundfunk), B610/12, V310/08, B1085/07, B1489/06, B1230/01, G2/00, G233/89, G55/87 (auch Volltext teilweise), WI-9/79; übrige Treffer nicht gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_09889775_10V00124_01@2026-12-11"
+      ],
+      "norm": "VolksgruppenG §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Topographie.lean"
+      ],
+      "notiz": "6 Treffer; nur V124/10 gelesen (vor der Novelle BGBl. I Nr. 46/2011), die übrigen nicht"
+    },
+    {
+      "gesichtet": [
+        "JFR_20190313_18E00517_01@2026-12-11",
+        "JFR_09878989_12B00610_01@2026-12-11",
+        "JFR_10128788_87G00055_01@2026-12-11"
+      ],
+      "norm": "VolksgruppenG §13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VoGrG/Amtssprache.lean",
+        "AustrianLawLean/Faelle/MinderheitensprachVorAmt.lean"
+      ],
+      "notiz": "3 Treffer, alle gelesen: E517/2018 (Rechtssatz), B610/12, G55/87"
+    },
+    {
+      "gesichtet": [
+        "JFR_09919388_07B01085_01@2026-12-11",
+        "JFR_10188995_79WI0009_01@2026-12-11",
+        "JFR_19620622_61B00251_01@2026-12-11",
+        "JFR_19590312_58B00161_01@2026-12-11",
+        "JFR_19521217_52B00160_01@2026-12-11"
+      ],
+      "norm": "StGG Art19",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Volksstaemme.lean"
+      ],
+      "notiz": "5 Treffer, alle als Rechtssatz gelesen"
     }
   ],
   "abdeckung": [

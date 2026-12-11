@@ -1,0 +1,3405 @@
+{
+ "hinweis": "Einzige gepflegte Tabelle der Seite „Grundrechte“ (site/grundrechte.md). Geprüft und ausgewertet von tools/grundrechte_karte.py; die Zählung entsteht daraus. Jede Zeile verweist auf vorhandene Lean-Dateien, jede Aussage zu Rang, Lücke oder „nur Wortlaut“ nennt Datei und Textstelle (Feld beleg), die das Skript im Modulkopf sucht. Neue Grundrechte oder Module hier eintragen, nicht in der Seite.",
+ "stand": "2026-12-11",
+ "schablonen": {
+  "eingriff": {
+   "titel": "Eingriffsprüfung",
+   "text": "Freiheitsrecht mit Gesetzesvorbehalt: Schutzbereich, Eingriff, gesetzliche Grundlage, Ziel, Zielverfolgung, Verhältnismäßigkeit; jede Stufe eine Wertung mit Offen-Ausgang.",
+   "api": "EMRK.Eingriff.pruefe",
+   "datei": "EMRK/Eingriff.lean"
+  },
+  "gleichheit": {
+   "titel": "Gleichheitsprüfung",
+   "text": "Vergleich und Sachlichkeit (beziehungsweise Merkmal und Rechtfertigung), Wertungen mit Offen-Ausgang.",
+   "api": "StGG.Grundrechte.gleichheit_pruefe",
+   "datei": "StGG/Grundrechte.lean"
+  },
+  "katalog": {
+   "titel": "Prüfung gegen einen geschlossenen Katalog",
+   "text": "Zulässig nur, wenn eine der im Text genannten Voraussetzungen, Wege, Gründe oder Ausnahmen feststeht; sonst verletzt oder offen, nie „zulässig“ aus „nicht modelliert“.",
+   "api": "PersFrBVG.Katalog.pruefeEntzug",
+   "datei": "PersFrBVG/Katalog.lean"
+  },
+  "absolut": {
+   "titel": "Unabwägbares Recht",
+   "text": "Kein Feld für Ziel und Verhältnismäßigkeit: Das Ergebnis ist verboten, nicht betroffen oder offen, nie „erlaubt“ aus einer Abwägung.",
+   "api": "EMRK.Absolut.pruefe",
+   "datei": "EMRK/Absolut.lean"
+  },
+  "garantien": {
+   "titel": "Katalog von Garantien",
+   "text": "Verfahrens- und Rechtsschutzgarantien als Wertungen; die erste verletzte, sonst erste offene Garantie bestimmt das Ergebnis.",
+   "api": "EMRK.Garantien.pruefe",
+   "datei": "EMRK/Garantien.lean"
+  },
+  "anspruch": {
+   "titel": "Anspruch oder Zuordnung mit Wertungen",
+   "text": "Voraussetzungen des Wortlauts (und gelesener Rechtssätze) als Wertungen; die Ausgänge sind ja, nein oder offen. Kein Eingriffsschema.",
+   "api": "StVStGermain.Volksschule.pruefeUnterricht",
+   "datei": "StVStGermain/Volksschule.lean"
+  },
+  "rang": {
+   "titel": "Rang und Rahmen",
+   "text": "Geltung, Verfassungsrang und Vorrang einer Bestimmung; keine Rechtsfolge im Einzelfall.",
+   "api": "StVStGermain.Grundsaetze.pruefeVorrang",
+   "datei": "StVStGermain/Grundsaetze.lean"
+  },
+  "verfahren": {
+   "titel": "Rechtsschutzverfahren",
+   "text": "Zulässigkeit, Frist und Wirkung eines Rechtsbehelfs wegen Verletzung eines Grundrechts.",
+   "api": "BVG.Beschwerde.pruefeBeschwerde144",
+   "datei": "BVG/Beschwerde.lean"
+  }
+ },
+ "kein_grundrecht": {
+  "BVG/Bundesrat.lean": "Gesetzgebungsverfahren (Titel: Der Bundesrat im Gesetzgebungsverfahren, Art 42 und Art 44 Abs 2 B-VG)",
+  "BVG/Gesetzgebung.lean": "Gesetzgebungsverfahren (Titel: Der Weg der Bundesgesetzgebung, Art 31, 41 bis 49 B-VG)",
+  "BVG/Kompetenz.lean": "Kompetenzverteilung (Titel: Generalklausel, Art 15 Abs 1 B-VG)",
+  "BVG/Verfassungsgesetz.lean": "Beschluss eines Verfassungsgesetzes im Nationalrat (Titel: Art 44 Abs 1 B-VG)",
+  "EMRK/Garantien.lean": "Hilfsmodul für Kataloge von Garantien (Titel: Katalog von Garantien)"
+ },
+ "kataloge": [
+  {
+   "id": "stgg",
+   "titel": "Staatsgrundgesetz 1867 (StGG)",
+   "text": "Staatsgrundgesetz über die allgemeinen Rechte der Staatsbürger, RGBl. Nr. 142/1867 (Gesetzesnummer 10000006).",
+   "rang": {
+    "text": "Verfassungsgesetz (Art 149 Abs 1 B-VG)",
+    "ris": "NOR40197306",
+    "zitat": "Neben diesem Gesetz haben im Sinne des Art. 44 Abs. 1 unter Berücksichtigung der durch dieses Gesetz bedingten Änderungen als Verfassungsgesetze zu gelten: Staatsgrundgesetz vom 21. Dezember 1867, RGBl. Nr. 142, über die allgemeinen Rechte der Staatsbürger für die im Reichsrate vertretenen Königreiche und Länder",
+    "gelesen": "11. 12. 2026 (tools/ris.py, B-VG Art 149)"
+   },
+   "eintraege": [
+    {
+     "id": "stgg-1",
+     "artikel": "Art 1",
+     "titel": "Allgemeines Staatsbürgerrecht (im RIS: nicht Bestandteil des Bundesrechts)",
+     "stand": "ohne_geltung",
+     "norm": [],
+     "module": [],
+     "grund": {
+      "text": "RIS NOR12000858: „Artikel 1. (Anm.: nicht Bestandteil des Bundesrechts; vgl. Art. 6 iVm Art. 149 Abs. 1 B-VG)“",
+      "ris": "NOR12000858",
+      "gelesen": "11. 12. 2026 (tools/ris.py)"
+     }
+    },
+    {
+     "id": "stgg-2",
+     "artikel": "Art 2",
+     "titel": "Gleichheit vor dem Gesetz",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "StGG/Grundrechte.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "StGG.Grundrechte.gleichheit_pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Sachlichkeitsprüfung selbst (die Wertung „sachlich“ ist eine Eingabe); die Reichweite für Fremde",
+       "datei": "StGG/Grundrechte.lean",
+       "beleg": "die Sachlichkeitsprüfung selbst (die Wertung `sachlich` ist eine Eingabe)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-3",
+     "artikel": "Art 3",
+     "titel": "Zugang zu öffentlichen Ämtern",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "StGG/Aemter.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "StGG.Aemter.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Unionsrechtliche Ausnahmen, Landesrecht, die Abgrenzung „öffentliches Amt“ im Einzelnen (Wertung)",
+       "datei": "StGG/Aemter.lean",
+       "beleg": "Unionsrechtliche Ausnahmen, Landesrecht, die Abgrenzung „öffentliches Amt“ im Einzelnen (Wertung)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-4",
+     "artikel": "Art 4",
+     "titel": "Freizügigkeit der Person (Satz 1)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "StGG/Freizuegigkeit.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Freizuegigkeit.pruefeArt4"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Satz 2 und 3 (Auswanderung, Wehrpflicht, Abfahrtsgelder) sind laut RIS-Anmerkung (Abs 2) nicht Bestandteil des Bundesrechts; die Freizügigkeit des Vermögens: nicht modelliert",
+       "datei": "StGG/Freizuegigkeit.lean",
+       "beleg": "Abs 2 (nicht Bestandteil des Bundesrechts), die Freizügigkeit"
+      }
+     ]
+    },
+    {
+     "id": "stgg-5",
+     "artikel": "Art 5",
+     "titel": "Eigentum",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "5"
+      ]
+     ],
+     "module": [
+      "StGG/Eigentum.lean",
+      "StGG/Grundrechte.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Grundrechte.art5",
+       "StGG.Eigentum.pruefeEigentum"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Landesrecht (Raumordnung, Widmung, Grundverkehr), Entschädigung bei Enteignungen und die Zeitgrenze der „materiellen Enteignung“: nicht modelliert",
+       "datei": "StGG/Eigentum.lean",
+       "beleg": "Landesrecht (Raumordnung, Widmung, Straßenfluchtlinien, Einlösung, Grundverkehr)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-6",
+     "artikel": "Art 6",
+     "titel": "Aufenthalt und Wohnsitz, Liegenschaftserwerb, Erwerbsfreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "6"
+      ]
+     ],
+     "module": [
+      "StGG/Erwerbsfreiheit.lean",
+      "StGG/Freizuegigkeit.lean",
+      "StGG/Grundrechte.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Grundrechte.art6",
+       "StGG.Erwerbsfreiheit.pruefeArt6",
+       "StGG.Freizuegigkeit.pruefeArt6"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Abs 2 (tote Hand): nur Wortlaut",
+       "datei": "StGG/Erwerbsfreiheit.lean",
+       "beleg": "Art 6 Abs 2 (tote Hand; nur Wortlaut)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-7",
+     "artikel": "Art 7",
+     "titel": "Aufhebung des Untertänigkeits- und Hörigkeitsverbandes",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StGG/Eigentum.lean"
+     ],
+     "grund": {
+      "text": "Der Wortlaut steht im Kopf von „StGG/Eigentum.lean“; es gibt keine Prüfung dazu.",
+      "datei": "StGG/Eigentum.lean",
+      "beleg": "Art 7 StGG (nur Wortlaut)"
+     }
+    },
+    {
+     "id": "stgg-8",
+     "artikel": "Art 8",
+     "titel": "Persönliche Freiheit (im RIS nicht mehr als Bestimmung geführt)",
+     "stand": "ohne_geltung",
+     "norm": [],
+     "module": [],
+     "grund": {
+      "text": "Art 149 Abs 1 B-VG nennt das StGG mit der Anmerkung „Art. 8 aufgehoben durch Art. 8, BGBl. Nr. 684/1988“; eine RIS-Abfrage nach Art 8 des StGG fand am 11. 12. 2026 nichts. Zur persönlichen Freiheit siehe PersFrBVG.",
+      "ris": "NOR40197306",
+      "gelesen": "11. 12. 2026 (tools/ris.py)"
+     }
+    },
+    {
+     "id": "stgg-9",
+     "artikel": "Art 9",
+     "titel": "Hausrecht (mit Hausrechtsgesetz 1862)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "9"
+      ],
+      [
+       "HausrG"
+      ]
+     ],
+     "module": [
+      "StGG/Hausrecht.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "StGG.Hausrecht.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsgesetz (im RIS vermerkt)",
+      "datei": "StGG/Hausrecht.lean",
+      "beleg": "Gilt heute als Verfassungsgesetz (Art. 149 B-VG iVm Art. 9 StGG"
+     },
+     "luecken": [
+      {
+       "text": "Die Folge einer versäumten Zustellung, die Strafe nach § 4 und die Bestätigung nach § 6 des Hausrechtsgesetzes",
+       "datei": "StGG/Hausrecht.lean",
+       "beleg": "Die Folge einer versäumten Zustellung oder Bescheinigung und die Strafe nach § 4; die Bestätigung nach § 6"
+      }
+     ]
+    },
+    {
+     "id": "stgg-10",
+     "artikel": "Art 10",
+     "titel": "Briefgeheimnis",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "10"
+      ]
+     ],
+     "module": [
+      "StGG/Geheimnis.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "StGG.Geheimnis.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Postverkehr und Betrieb (PostG), Fernmeldegeheimnis nach dem TKG, Einwilligung des Betroffenen und Schutz zwischen Privaten: nicht modelliert",
+       "datei": "StGG/Geheimnis.lean",
+       "beleg": "Der Schutz der Sendungen im Postverkehr und im Betrieb (PostG)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-10a",
+     "artikel": "Art 10a",
+     "titel": "Fernmeldegeheimnis",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "10a"
+      ]
+     ],
+     "module": [
+      "StGG/Geheimnis.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "StGG.Geheimnis.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Ob eine bereits zugestellte oder gespeicherte E-Mail noch unter Art 10a fällt: nicht entschieden (Spannung)",
+       "datei": "StGG/Geheimnis.lean",
+       "beleg": "Die Frage, ob eine bereits zugestellte oder gespeicherte E-Mail"
+      }
+     ]
+    },
+    {
+     "id": "stgg-11",
+     "artikel": "Art 11",
+     "titel": "Petitionsrecht",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "11"
+      ]
+     ],
+     "module": [
+      "StGG/Meinung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StGG.Meinung.petitionPruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Rechtsprechung zu Art 11: nicht ausgewertet",
+       "datei": "StGG/Meinung.lean",
+       "beleg": "sie wurden **nicht ausgewertet**"
+      }
+     ]
+    },
+    {
+     "id": "stgg-12",
+     "artikel": "Art 12",
+     "titel": "Versammlungs- und Vereinsfreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "12"
+      ]
+     ],
+     "module": [
+      "StGG/Art12.lean",
+      "StGG/Grundrechte.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Grundrechte.art12",
+       "StGG.Art12.pruefeBeide"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Parteienrecht und besondere Vereinigungen (Gewerkschaften, Kammern, Religionsgesellschaften): nicht modelliert",
+       "datei": "StGG/Art12.lean",
+       "beleg": "das Parteienrecht und besondere Vereinigungen (Gewerkschaften, Kammern, Religionsgesellschaften)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-13",
+     "artikel": "Art 13",
+     "titel": "Freiheit der Meinungsäußerung, Pressefreiheit (Zensurverbot)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "13"
+      ]
+     ],
+     "module": [
+      "StGG/Grundrechte.lean",
+      "StGG/Meinung.lean",
+      "StGG/Schranken.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Grundrechte.art13",
+       "StGG.Meinung.gesamt",
+       "StGG.Schranken.pruefeAeusserung"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Der Begriff „Presse“ in der Gegenwart (Online-Medien, Plattformen): nicht modelliert",
+       "datei": "StGG/Meinung.lean",
+       "beleg": "Der Begriff „Presse“ in der Gegenwart (Online-Medien, Plattformen)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-14",
+     "artikel": "Art 14",
+     "titel": "Glaubens- und Gewissensfreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "14"
+      ]
+     ],
+     "module": [
+      "StGG/Glaube.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Glaube.pruefeBeide"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Satz 2 (Unabhängigkeit der bürgerlichen und politischen Rechte vom Religionsbekenntnis): nicht gerechnet",
+       "datei": "StGG/Glaube.lean",
+       "beleg": "Satz 2 (Unabhängigkeit der bürgerlichen und politischen Rechte vom Religionsbekenntnis"
+      }
+     ]
+    },
+    {
+     "id": "stgg-15",
+     "artikel": "Art 15",
+     "titel": "Anerkannte Kirchen und Religionsgesellschaften",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "15"
+      ]
+     ],
+     "module": [
+      "StGG/Religionsgemeinschaften.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StGG.Religionsgemeinschaften.art15"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Anerkennung als Rechtsakt (Voraussetzungen, Verfahren, Liste der anerkannten Gemeinschaften) und die Reichweite von „inneren Angelegenheiten“ und „allgemeinen Staatsgesetzen“: nicht modelliert",
+       "datei": "StGG/Religionsgemeinschaften.lean",
+       "beleg": "Die Anerkennung als Rechtsakt (Voraussetzungen, Verfahren, Liste der anerkannten Gemeinschaften)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-16",
+     "artikel": "Art 16",
+     "titel": "Nicht anerkannte Religionsgesellschaften, häusliche Religionsübung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "16"
+      ]
+     ],
+     "module": [
+      "StGG/Religionsgemeinschaften.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StGG.Religionsgemeinschaften.art16"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die öffentliche Religionsübung nicht anerkannter Bekenntnisse (Art 63 Abs 2 StV St. Germain) ist in diesem Modul nicht gerechnet; Ausgang „ergänzt durch Art 63“",
+       "datei": "StGG/Religionsgemeinschaften.lean",
+       "beleg": "Art 63 und Art 67 StV St Germain (AP 198)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-17",
+     "artikel": "Art 17",
+     "titel": "Wissenschaft und ihre Lehre, Unterricht, Schulen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "17"
+      ]
+     ],
+     "module": [
+      "StGG/Meinung.lean",
+      "StGG/Unterricht.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StGG.Meinung.art17",
+       "StGG.Unterricht.art17Satz3"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Befähigungsnachweis, Privatschulgesetz, Öffentlichkeitsrecht: nicht modelliert",
+       "datei": "StGG/Unterricht.lean",
+       "beleg": "Der Inhalt des Befähigungsnachweises und das Privatschulgesetz, das Öffentlichkeitsrecht"
+      }
+     ]
+    },
+    {
+     "id": "stgg-17a",
+     "artikel": "Art 17a",
+     "titel": "Freiheit der Kunst",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "17a"
+      ]
+     ],
+     "module": [
+      "StGG/Meinung.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Meinung.art17a"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Unterscheidung nach dem Kunstbegriff und der Schutz der Kunst gegen Private (Drittwirkung): nicht modelliert",
+       "datei": "StGG/Meinung.lean",
+       "beleg": "Die Unterscheidung nach dem Kunstbegriff, der Schutz der Kunst gegen Private (Drittwirkung)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-18",
+     "artikel": "Art 18",
+     "titel": "Berufswahl und Berufsausbildung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "18"
+      ]
+     ],
+     "module": [
+      "StGG/Erwerbsfreiheit.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Erwerbsfreiheit.pruefeArt18"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Der Grundrechtsschutz für Nicht-Staatsbürger sowie Kammerumlagen und Pflichtbeiträge: nicht modelliert",
+       "datei": "StGG/Erwerbsfreiheit.lean",
+       "beleg": "Der Grundrechtsschutz für Nicht-Staatsbürger (Unionsrecht, Staatsverträge, Art 2 StGG)"
+      }
+     ]
+    },
+    {
+     "id": "stgg-19",
+     "artikel": "Art 19",
+     "titel": "Gleichberechtigung der Volksstämme und ihrer Sprachen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StGG",
+       "Art",
+       "19"
+      ]
+     ],
+     "module": [
+      "StGG/Volksstaemme.lean"
+     ],
+     "schablone": {
+      "art": "rang",
+      "namen": [
+       "StGG.Volksstaemme.ableitbar"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Der Inhalt des Art 19 im Einzelnen (Satz 1 bis 3): Das Modell prüft nur die Anwendbarkeit",
+       "datei": "StGG/Volksstaemme.lean",
+       "beleg": "das Modell prüft nur die Anwendbarkeit"
+      }
+     ],
+     "siehe": "Minderheitenrechte"
+    },
+    {
+     "id": "stgg-20",
+     "artikel": "Art 20",
+     "titel": "Aufhebung (Ausnahmen von den Grundrechten)",
+     "stand": "ohne_geltung",
+     "norm": [],
+     "module": [],
+     "grund": {
+      "text": "RIS NOR12000705: „Artikel 20. (Anm.: aufgehoben durch Art. 149 Abs. 2 B-VG)“",
+      "ris": "NOR12000705",
+      "gelesen": "11. 12. 2026 (tools/ris.py)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "emrk",
+   "titel": "Europäische Menschenrechtskonvention (EMRK)",
+   "text": "Konvention zum Schutze der Menschenrechte und Grundfreiheiten, BGBl. Nr. 210/1958 (Gesetzesnummer 10000308): Verpflichtung zur Achtung der Menschenrechte (Art 1), Rechte (Art 2 bis 14) und Rahmenbestimmungen (Art 15 bis 18). Die Art 19 ff. betreffen den Gerichtshof und stehen nicht in der Tabelle.",
+   "rang": {
+    "text": "Verfassungsrang (§ 0 der Konvention)",
+    "datei": "EMRK/Absolut.lean",
+    "beleg": "mit Verfassungsrang ausgestattet"
+   },
+   "eintraege": [
+    {
+     "id": "emrk-1",
+     "artikel": "Art 1",
+     "titel": "Verpflichtung zur Achtung der Menschenrechte",
+     "stand": "nicht_modelliert",
+     "norm": [],
+     "module": [],
+     "grund": {
+      "text": "Im RIS steht „Artikel 1 – Verpflichtung zur Achtung der Menschenrechte“ (NOR12016932); kein Modul des Projekts nennt oder rechnet ihn.",
+      "ris": "NOR12016932",
+      "gelesen": "11. 12. 2026 (tools/ris.py gesetz)"
+     }
+    },
+    {
+     "id": "emrk-2",
+     "artikel": "Art 2",
+     "titel": "Recht auf Leben",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean",
+      "EMRK/Ausweisung.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "EMRK.Leben.pruefeToetung"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Schutzpflicht des Staates, die Pflicht zur wirksamen amtlichen Untersuchung, Sterbehilfe, Schwangerschaftsabbruch: nicht modelliert",
+       "datei": "EMRK/Leben.lean",
+       "beleg": "Die Schutzpflicht des Staates (Abs 1 Satz 1: „gesetzlich geschützt“)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-3",
+     "artikel": "Art 3",
+     "titel": "Verbot der Folter",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "EMRK/Absolut.lean",
+      "EMRK/Ausweisung.lean"
+     ],
+     "schablone": {
+      "art": "absolut",
+      "namen": [
+       "EMRK.Absolut.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Schwelle der „Mindestschwere“ und die Abgrenzung der drei Stufen; positive Pflichten und Beweislast: nicht modelliert",
+       "datei": "EMRK/Absolut.lean",
+       "beleg": "Die Schwelle der „Mindestschwere“"
+      }
+     ]
+    },
+    {
+     "id": "emrk-4",
+     "artikel": "Art 4",
+     "titel": "Verbot der Sklaverei und der Zwangsarbeit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "EMRK/Zwangsarbeit.lean"
+     ],
+     "schablone": {
+      "art": "absolut",
+      "namen": [
+       "EMRK.Zwangsarbeit.pruefeHaltung",
+       "EMRK.Zwangsarbeit.pruefeArbeit"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Die Abgrenzung „Zwang“ gegen freiwillige Arbeit, Menschenhandel und Schutzpflichten: nicht modelliert",
+       "datei": "EMRK/Zwangsarbeit.lean",
+       "beleg": "Die Abgrenzung „Zwang“ gegen freiwillige Arbeit"
+      }
+     ]
+    },
+    {
+     "id": "emrk-5",
+     "artikel": "Art 5",
+     "titel": "Recht auf Freiheit und Sicherheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "5"
+      ]
+     ],
+     "module": [
+      "EMRK/Freiheit.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "EMRK.Freiheit.art5",
+       "EMRK.Freiheit.beideMassstaebe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Art 5 Abs 2 bis 4 als eigene Prüfung (Unterrichtung, Vorführung, Haftprüfung): nicht modelliert; das Modell nimmt die Rechte des PersFrBVG",
+       "datei": "EMRK/Freiheit.lean",
+       "beleg": "Art 5 Abs 2 bis 4 EMRK als eigene Prüfung (Unterrichtung, Vorführung, Haftprüfung)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-6",
+     "artikel": "Art 6",
+     "titel": "Recht auf ein faires Verfahren",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "6"
+      ]
+     ],
+     "module": [
+      "EMRK/FairesVerfahren.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "EMRK.FairesVerfahren.pruefeVerfahren"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Das Recht, sich nicht selbst zu belasten, Waffengleichheit, rechtliches Gehör, Begründungspflicht: nicht in der Liste der Garantien",
+       "datei": "EMRK/FairesVerfahren.lean",
+       "beleg": "Das Recht, sich nicht selbst zu belasten, Waffengleichheit, rechtliches Gehör, Begründungspflicht"
+      }
+     ]
+    },
+    {
+     "id": "emrk-7",
+     "artikel": "Art 7",
+     "titel": "Keine Strafe ohne Gesetz",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "EMRK/StrafeOhneGesetz.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.StrafeOhneGesetz.pruefeArt7"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Das Klarheits- und Bestimmtheitsgebot (Vorhersehbarkeit der Strafbarkeit): nicht modelliert",
+       "datei": "EMRK/StrafeOhneGesetz.lean",
+       "beleg": "Das Klarheits- und Bestimmtheitsgebot (Vorhersehbarkeit der Strafbarkeit)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-8",
+     "artikel": "Art 8",
+     "titel": "Achtung des Privat- und Familienlebens, der Wohnung und des Briefverkehrs",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "8"
+      ]
+     ],
+     "module": [
+      "EMRK/Eingriff.lean",
+      "EMRK/Schutzgueter.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "EMRK.Eingriff.art8",
+       "EMRK.Eingriff.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Was im Einzelnen zum Privatleben zählt, positive Schutzpflichten, Drittwirkung: nicht modelliert",
+       "datei": "EMRK/Schutzgueter.lean",
+       "beleg": "Was im Einzelnen zum Privatleben zählt"
+      }
+     ]
+    },
+    {
+     "id": "emrk-9",
+     "artikel": "Art 9",
+     "titel": "Gedanken-, Gewissens- und Religionsfreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "9"
+      ]
+     ],
+     "module": [
+      "EMRK/Religionsfreiheit.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "EMRK.Religionsfreiheit.art9",
+       "EMRK.Religionsfreiheit.pruefeArt9"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Schrankenlosigkeit der Gedanken- und Gewissensfreiheit, Schutzpflichten, Drittwirkung, Beurteilungsspielraum und Rechtsprechung des EGMR: nicht modelliert",
+       "datei": "EMRK/Religionsfreiheit.lean",
+       "beleg": "Ob die Gedanken- und Gewissensfreiheit schrankenlos ist, positive Schutzpflichten, Drittwirkung"
+      }
+     ]
+    },
+    {
+     "id": "emrk-10",
+     "artikel": "Art 10",
+     "titel": "Freiheit der Meinungsäußerung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "10"
+      ]
+     ],
+     "module": [
+      "EMRK/Eingriff.lean",
+      "StGG/Schranken.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "EMRK.Eingriff.art10",
+       "EMRK.Eingriff.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Art 10 Abs 1 Satz 3 (Genehmigungsverfahren für Rundfunk): nicht modelliert",
+       "datei": "EMRK/Eingriff.lean",
+       "beleg": "Art 10 Abs 1 Satz 3 (Genehmigungsverfahren für Rundfunk)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-11",
+     "artikel": "Art 11",
+     "titel": "Versammlungs- und Vereinigungsfreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "11"
+      ]
+     ],
+     "module": [
+      "EMRK/Eingriff.lean",
+      "StGG/Art12.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "EMRK.Eingriff.art11",
+       "EMRK.Eingriff.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Art 11 Abs 2 Satz 2 (Einschränkungen für Mitglieder der Streitkräfte, der Polizei oder der Staatsverwaltung): nicht modelliert",
+       "datei": "EMRK/Eingriff.lean",
+       "beleg": "Art 11 Abs 2 Satz 2 (Einschränkungen für Mitglieder der Streitkräfte, der Polizei oder der Staatsverwaltung)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-12",
+     "artikel": "Art 12",
+     "titel": "Recht auf Eheschließung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "12"
+      ]
+     ],
+     "module": [
+      "EMRK/Eheschliessung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Eheschliessung.pruefeRegelung"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Das Recht, „eine Familie zu gründen“ (Art 12 zweiter Teil): nicht modelliert",
+       "datei": "EMRK/Eheschliessung.lean",
+       "beleg": "Das Recht, „eine Familie zu gründen“ (Art 12 zweiter Teil)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-13",
+     "artikel": "Art 13",
+     "titel": "Recht auf wirksame Beschwerde",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "13"
+      ]
+     ],
+     "module": [
+      "EMRK/Rechtsbehelfe.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "EMRK.Rechtsbehelfe.pruefeBeschwerde"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Maßstab der vertretbaren Behauptung, Verhältnis zu Art 6 und Art 35 EMRK, Rechtsmittel gegen Entscheidungen der obersten Gerichte und Staatshaftung: nicht modelliert",
+       "datei": "EMRK/Rechtsbehelfe.lean",
+       "beleg": "Der Maßstab der vertretbaren Behauptung (nach der Rechtsprechung des EGMR Voraussetzung des Art 13)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-14",
+     "artikel": "Art 14",
+     "titel": "Verbot der Benachteiligung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "14"
+      ]
+     ],
+     "module": [
+      "EMRK/Diskriminierung.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "EMRK.Diskriminierung.pruefe"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Mittelbare Diskriminierung, Beweislast, positive Maßnahmen: nicht modelliert",
+       "datei": "EMRK/Diskriminierung.lean",
+       "beleg": "mittelbare Diskriminierung, Beweislast, positive Maßnahmen"
+      }
+     ]
+    },
+    {
+     "id": "emrk-15",
+     "artikel": "Art 15",
+     "titel": "Abweichen im Notstand",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "15"
+      ]
+     ],
+     "module": [
+      "EMRK/Absolut.lean"
+     ],
+     "schablone": {
+      "art": "absolut",
+      "namen": [
+       "EMRK.Absolut.durchAbs2Gesperrt"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Art 15 Abs 1 (Voraussetzungen des Abweichens): nicht modelliert; nur Abs 2 (nicht abweichungsfeste Rechte)",
+       "datei": "EMRK/Absolut.lean",
+       "beleg": "Art 15 Abs 1 EMRK (Voraussetzungen des Abweichens im Notstand"
+      }
+     ]
+    },
+    {
+     "id": "emrk-16",
+     "artikel": "Art 16",
+     "titel": "Beschränkungen der politischen Tätigkeit von Ausländern",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "16"
+      ]
+     ],
+     "module": [
+      "StGG/Art12.lean"
+     ],
+     "grund": {
+      "text": "Der Wortlaut steht im Kopf von „StGG/Art12.lean“; der Kopf nennt Art 16 EMRK unter „Nicht modelliert“.",
+      "datei": "StGG/Art12.lean",
+      "beleg": "* Art 16 EMRK, Art 11 Abs 2 Satz 2"
+     }
+    },
+    {
+     "id": "emrk-17",
+     "artikel": "Art 17",
+     "titel": "Verbot des Missbrauchs der Rechte",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK",
+       "Art",
+       "17"
+      ]
+     ],
+     "module": [
+      "EMRK/Missbrauch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Missbrauch.mitArt17"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Reichweite der Norm (nur gegenüber Personen und Gruppen, die sich auf die Konvention berufen) und Verbindung zu den Zielkatalogen der Art 8 bis 11 Abs 2: nicht modelliert",
+       "datei": "EMRK/Missbrauch.lean",
+       "beleg": "Die Reichweite der Norm (nur gegenüber Personen und Gruppen, die sich auf die Konvention berufen)"
+      }
+     ]
+    },
+    {
+     "id": "emrk-18",
+     "artikel": "Art 18",
+     "titel": "Begrenzung der Rechtseinschränkungen",
+     "stand": "nicht_modelliert",
+     "norm": [],
+     "module": [],
+     "grund": {
+      "text": "Im RIS steht „Artikel 18 – Begrenzung der Rechtseinschränkungen“ (NOR12016949); die Köpfe von „EMRK/Eingriff.lean“ und „EMRK/Religionsfreiheit.lean“ nennen ihn unter „Nicht modelliert“, ein Modul dazu gibt es nicht.",
+      "datei": "EMRK/Eingriff.lean",
+      "beleg": "Art 17 und Art 18 EMRK",
+      "ris": "NOR12016949",
+      "gelesen": "11. 12. 2026 (tools/ris.py gesetz)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "zp",
+   "titel": "Zusatzprotokolle zur EMRK",
+   "text": "Das 1., 4., 6., 7. und 13. Zusatzprotokoll, soweit das RIS sie als geltend führt. Aufgenommen sind die Bestimmungen über Rechte und ihre Absicherung; nicht aufgenommen sind die Schlussbestimmungen (räumlicher Geltungsbereich, Verhältnis zur Konvention, Unterzeichnung, Inkrafttreten, Verwahrer) und das Verbot von Vorbehalten (6. ZP Art 4, 13. ZP Art 3). Protokoll Nr. 12 steht unter „Hinweise“.",
+   "eintraege": [
+    {
+     "id": "zp1-1",
+     "artikel": "1. ZP Art 1",
+     "titel": "Schutz des Eigentums",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 1. ZP",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "StGG/Eigentum.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Eigentum.pruefeEigentum"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsrang (§ 0 des 1. ZP)",
+      "datei": "StGG/Eigentum.lean",
+      "beleg": "Das 1. Zusatzprotokoll ist gemäß BVG, BGBl. Nr. 59/1964, mit Verfassungsrang ausgestattet"
+     },
+     "luecken": [
+      {
+       "text": "Der Vorbehalt Österreichs (Staatsvertrag 1955) und die „allgemeinen Grundsätze des Völkerrechts“: nicht modelliert",
+       "datei": "StGG/Eigentum.lean",
+       "beleg": "der Vorbehalt Österreichs zu Art 1 des 1. ZP (Staatsvertrag 1955)"
+      }
+     ]
+    },
+    {
+     "id": "zp1-2",
+     "artikel": "1. ZP Art 2",
+     "titel": "Recht auf Bildung und Elternrecht",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 1. ZP",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "EMRK/Bildung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Bildung.pflichtBesondereErziehung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsrang (§ 0 des 1. ZP)",
+      "datei": "StGG/Eigentum.lean",
+      "beleg": "Das 1. Zusatzprotokoll ist gemäß BVG, BGBl. Nr. 59/1964, mit Verfassungsrang ausgestattet"
+     },
+     "luecken": [
+      {
+       "text": "Satz 1 (Recht auf Bildung): nicht modelliert; modelliert ist der Satz über die Achtung des Elternrechts",
+       "datei": "EMRK/Bildung.lean",
+       "beleg": "Satz 1 (Recht auf Bildung"
+      }
+     ]
+    },
+    {
+     "id": "zp1-3",
+     "artikel": "1. ZP Art 3",
+     "titel": "Recht auf freie Wahlen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 1. ZP",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "EMRK/Wahlen.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Wahlen.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsrang (§ 0 des 1. ZP)",
+      "datei": "StGG/Eigentum.lean",
+      "beleg": "Das 1. Zusatzprotokoll ist gemäß BVG, BGBl. Nr. 59/1964, mit Verfassungsrang ausgestattet"
+     },
+     "luecken": [
+      {
+       "text": "Die Wahlgrundsätze („frei und geheim“, „in angemessenen Zeitabständen“) und Landtags- und Gemeinderatswahlen: nicht modelliert",
+       "datei": "EMRK/Wahlen.lean",
+       "beleg": "„In angemessenen Zeitabständen“, „frei und geheim“"
+      }
+     ]
+    },
+    {
+     "id": "zp4-1",
+     "artikel": "4. ZP Art 1",
+     "titel": "Verbot der Freiheitsentziehung wegen vertraglicher Schuld",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 4. ZP",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "EMRK/Freiheit.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "EMRK.Freiheit.zp4_art1_gleichwertig"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (RIS-Kopf des 4. ZP)",
+      "datei": "EMRK/Freiheit.lean",
+      "beleg": "das 4. Zusatzprotokoll trägt im RIS-Kopf (`NOR11000467`) die Angabe „Verfassungsbestimmung“"
+     }
+    },
+    {
+     "id": "zp4-2",
+     "artikel": "4. ZP Art 2",
+     "titel": "Freizügigkeit und Ausreisefreiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 4. ZP",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "StGG/Freizuegigkeit.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "StGG.Freizuegigkeit.pruefeZP"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (RIS-Kopf des 4. ZP)",
+      "datei": "EMRK/Freiheit.lean",
+      "beleg": "das 4. Zusatzprotokoll trägt im RIS-Kopf (`NOR11000467`) die Angabe „Verfassungsbestimmung“"
+     },
+     "luecken": [
+      {
+       "text": "Art 2 Abs 4 über den Wortlaut hinaus: nicht modelliert",
+       "datei": "StGG/Freizuegigkeit.lean",
+       "beleg": "Art 2 Abs 4 des 4. ZP über den Wortlaut hinaus"
+      }
+     ]
+    },
+    {
+     "id": "zp4-3",
+     "artikel": "4. ZP Art 3",
+     "titel": "Verbot der Ausweisung eigener Staatsangehöriger",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 4. ZP",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "StGG/Freizuegigkeit.lean"
+     ],
+     "schablone": {
+      "art": "absolut",
+      "namen": [
+       "StGG.Freizuegigkeit.art3"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (RIS-Kopf des 4. ZP)",
+      "datei": "EMRK/Freiheit.lean",
+      "beleg": "das 4. Zusatzprotokoll trägt im RIS-Kopf (`NOR11000467`) die Angabe „Verfassungsbestimmung“"
+     },
+     "luecken": [
+      {
+       "text": "Was der Vorbehalt Österreichs zu Art 3 im Einzelnen erfasst (Habsburg-Gesetz und Folgegesetze): nicht modelliert",
+       "datei": "StGG/Freizuegigkeit.lean",
+       "beleg": "Was der Vorbehalt Österreichs zu Art 3 im Einzelnen erfasst (Habsburg-Gesetz und Folgegesetze)"
+      }
+     ]
+    },
+    {
+     "id": "zp4-4",
+     "artikel": "4. ZP Art 4",
+     "titel": "Verbot der Kollektivausweisung von Fremden",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 4. ZP",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "EMRK/Ausweisung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Ausweisung.pruefeKollektiv"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (RIS-Kopf des 4. ZP)",
+      "datei": "EMRK/Freiheit.lean",
+      "beleg": "das 4. Zusatzprotokoll trägt im RIS-Kopf (`NOR11000467`) die Angabe „Verfassungsbestimmung“"
+     },
+     "luecken": [
+      {
+       "text": "Der Begriff der Kollektivausweisung: nicht definiert, nicht modelliert",
+       "datei": "EMRK/Ausweisung.lean",
+       "beleg": "Der Begriff der Kollektivausweisung"
+      }
+     ]
+    },
+    {
+     "id": "zp6-1",
+     "artikel": "6. ZP Art 1",
+     "titel": "Abschaffung der Todesstrafe",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 6. ZP",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Leben.zp6Laesst"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 6. ZP)",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "§ 0 (`NOR11000795`, Verfassungsbestimmung)"
+     }
+    },
+    {
+     "id": "zp6-2",
+     "artikel": "6. ZP Art 2",
+     "titel": "Todesstrafe in Kriegszeiten",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 6. ZP",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Leben.zp6Laesst"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 6. ZP)",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "§ 0 (`NOR11000795`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Der Begriff der „Kriegszeiten“ und die Mitteilungspflicht: nicht modelliert",
+       "datei": "EMRK/Leben.lean",
+       "beleg": "Der Begriff der „Kriegszeiten“"
+      }
+     ]
+    },
+    {
+     "id": "zp6-3",
+     "artikel": "6. ZP Art 3",
+     "titel": "Verbot des Außerkraftsetzens nach Art 15 der Konvention",
+     "stand": "nicht_modelliert",
+     "norm": [],
+     "module": [],
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 6. ZP)",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "§ 0 (`NOR11000795`, Verfassungsbestimmung)"
+     },
+     "grund": {
+      "text": "Im RIS steht „Artikel 3 – Verbot des Außerkraftsetzens“ (NOR12016958); „EMRK/Leben.lean“ zitiert nur Art 1 und Art 2 des 6. ZP.",
+      "ris": "NOR12016958",
+      "gelesen": "11. 12. 2026 (tools/ris.py gesetz)"
+     }
+    },
+    {
+     "id": "zp7-1",
+     "artikel": "7. ZP Art 1",
+     "titel": "Verfahrensrechtliche Schutzvorschriften bei der Ausweisung von Fremden",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 7. ZP",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "EMRK/Ausweisung.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "EMRK.Ausweisung.pruefeAusweisung7"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 7. ZP)",
+      "datei": "EMRK/Doppelbestrafung.lean",
+      "beleg": "§ 0 (`NOR11000973`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Wann der Aufenthalt „rechtmäßig“ ist (Wertung des Aufrufers) und die Zeit nach der Ausweisung: nicht modelliert",
+       "datei": "EMRK/Ausweisung.lean",
+       "beleg": "Der Aufenthalt in Österreich, der „rechtmäßig“ ist"
+      }
+     ]
+    },
+    {
+     "id": "zp7-2",
+     "artikel": "7. ZP Art 2",
+     "titel": "Rechtsmittel in Strafsachen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 7. ZP",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "EMRK/Rechtsbehelfe.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "EMRK.Rechtsbehelfe.pruefeNachpruefung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 7. ZP)",
+      "datei": "EMRK/Doppelbestrafung.lean",
+      "beleg": "§ 0 (`NOR11000973`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Die Gründe des Rechtsmittels in Strafsachen („richtet sich nach dem Gesetz“) und die Vorschriften der StPO im Einzelnen: nicht modelliert",
+       "datei": "EMRK/Rechtsbehelfe.lean",
+       "beleg": "Die Gründe, aus denen das Rechtsmittel in Strafsachen ausgeübt werden kann"
+      }
+     ]
+    },
+    {
+     "id": "zp7-3",
+     "artikel": "7. ZP Art 3",
+     "titel": "Entschädigung bei Fehlurteilen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 7. ZP",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "EMRK/Rechtsbehelfe.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "EMRK.Rechtsbehelfe.pruefeEntschaedigung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 7. ZP)",
+      "datei": "EMRK/Doppelbestrafung.lean",
+      "beleg": "§ 0 (`NOR11000973`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Die Höhe der Entschädigung, die Frist und das StEG im Einzelnen: nicht modelliert",
+       "datei": "EMRK/Rechtsbehelfe.lean",
+       "beleg": "Die Höhe der Entschädigung nach Art 3 des 7. ZP"
+      }
+     ]
+    },
+    {
+     "id": "zp7-4",
+     "artikel": "7. ZP Art 4",
+     "titel": "Verbot der Doppelbestrafung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 7. ZP",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "EMRK/Doppelbestrafung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "EMRK.Doppelbestrafung.pruefeVerfolgung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 7. ZP)",
+      "datei": "EMRK/Doppelbestrafung.lean",
+      "beleg": "§ 0 (`NOR11000973`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Der Begriff derselben Tat im Einzelnen und die Frage der „Strafe“: nicht modelliert",
+       "datei": "EMRK/Doppelbestrafung.lean",
+       "beleg": "Der Begriff derselben Tat im Einzelnen"
+      }
+     ]
+    },
+    {
+     "id": "zp7-5",
+     "artikel": "7. ZP Art 5",
+     "titel": "Gleichberechtigung der Ehegatten",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "MRK 7. ZP",
+       "Art",
+       "5"
+      ]
+     ],
+     "module": [
+      "EMRK/Ehegatten.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "EMRK.Ehegatten.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 7. ZP)",
+      "datei": "EMRK/Doppelbestrafung.lean",
+      "beleg": "§ 0 (`NOR11000973`, Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "Abgrenzung „privatrechtlicher Art“, Verhältnisse zu den Kindern im Einzelnen und eingetragene Partnerschaften: nicht modelliert",
+       "datei": "EMRK/Ehegatten.lean",
+       "beleg": "Die Abgrenzung „privatrechtlicher Art“"
+      }
+     ]
+    },
+    {
+     "id": "zp13-1",
+     "artikel": "13. ZP Art 1",
+     "titel": "Abschaffung der Todesstrafe",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "MRK 13. ZP",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean"
+     ],
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 13. ZP)",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "§ 0 (`NOR40256924`, Verfassungsbestimmung)"
+     },
+     "grund": {
+      "text": "Der Wortlaut steht im Kopf von „EMRK/Leben.lean“; „oesterreichTodesstrafe“ gibt für Österreich „nein“ für jede Eingabe zurück, laut Modul eine Setzung und kein Rechenergebnis.",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "Das ist eine Setzung nach diesen Normen, kein Rechenergebnis"
+     }
+    },
+    {
+     "id": "zp13-2",
+     "artikel": "13. ZP Art 2",
+     "titel": "Verbot des Abweichens nach Art 15 der Konvention",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "MRK 13. ZP",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean"
+     ],
+     "rang": {
+      "text": "Verfassungsbestimmung (§ 0 des 13. ZP)",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "§ 0 (`NOR40256924`, Verfassungsbestimmung)"
+     },
+     "grund": {
+      "text": "Der Wortlaut steht im Kopf von „EMRK/Leben.lean“; das Modul sagt dazu nur, für das 13. ZP gelte Art 2 des 13. ZP (kein Abweichen nach Art 15).",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "für das 13. ZP gilt Art 2 des 13. ZP (kein Abweichen nach Art 15)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bvg",
+   "titel": "B-VG und Bundesverfassungsgesetze",
+   "text": "Gleichheit, Kinderrechte, persönliche Freiheit, gesetzlicher Richter und die Wege zum Verfassungsgerichtshof. Das Grundrechtsbeschwerde-Gesetz ist ein einfaches Bundesgesetz und steht hier, weil es die persönliche Freiheit schützt.",
+   "eintraege": [
+    {
+     "id": "bvg-7-1",
+     "artikel": "Art 7 Abs 1 B-VG",
+     "titel": "Gleichheit vor dem Gesetz, Diskriminierungsverbote",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "BVG/Gleichheit.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "BVG.Gleichheit.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Gleichheit.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 7"
+     },
+     "luecken": [
+      {
+       "text": "Satz 4 (Bekenntnis zur Gleichbehandlung von behinderten und nichtbehinderten Menschen, ein Staatsziel): nicht modelliert",
+       "datei": "BVG/Gleichheit.lean",
+       "beleg": "Ebenso fehlt Art 7 Abs 1 Satz 4 B-VG"
+      }
+     ]
+    },
+    {
+     "id": "bvg-7-2",
+     "artikel": "Art 7 Abs 2 B-VG",
+     "titel": "Gleichstellung von Frauen und Männern",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "BVG/Gleichstellung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.Gleichstellung.abs2_pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Gleichheit.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 7"
+     },
+     "wie": "bvg-7-1",
+     "luecken": [
+      {
+       "text": "Der Maßstab der Verhältnismäßigkeit einer Fördermaßnahme: nicht modelliert",
+       "datei": "BVG/Gleichstellung.lean",
+       "beleg": "Der Maßstab der Verhältnismäßigkeit einer Fördermaßnahme"
+      }
+     ]
+    },
+    {
+     "id": "bvg-7-3",
+     "artikel": "Art 7 Abs 3 B-VG",
+     "titel": "Amts-, Berufs- und Titelbezeichnungen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "BVG/Gleichstellung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.Gleichstellung.abs3_zulaessig"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Gleichheit.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 7"
+     },
+     "wie": "bvg-7-1",
+     "luecken": [
+      {
+       "text": "Abs 3 für sonstige Titel im Einzelnen: nicht modelliert",
+       "datei": "BVG/Gleichstellung.lean",
+       "beleg": "Abs 3 für sonstige Titel im Einzelnen"
+      }
+     ]
+    },
+    {
+     "id": "bvg-7-4",
+     "artikel": "Art 7 Abs 4 B-VG",
+     "titel": "Politische Rechte öffentlich Bediensteter",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "BVG/Gleichstellung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.Gleichstellung.abs4_pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Gleichheit.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 7"
+     },
+     "wie": "bvg-7-1",
+     "luecken": [
+      {
+       "text": "Die Abgrenzung des Personenkreises „öffentlich Bedienstete“: nicht modelliert",
+       "datei": "BVG/Gleichstellung.lean",
+       "beleg": "die Abgrenzung des Personenkreises"
+      }
+     ]
+    },
+    {
+     "id": "bvg-rassdisk",
+     "artikel": "BVG gegen rassische Diskriminierung, Art I bis III",
+     "titel": "Verbot rassischer Diskriminierung (BGBl. Nr. 390/1973)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Rassendiskriminierung",
+       "Art",
+       "I"
+      ],
+      [
+       "BVG Rassendiskriminierung",
+       "Art",
+       "II"
+      ],
+      [
+       "BVG Rassendiskriminierung",
+       "Art",
+       "III"
+      ]
+     ],
+     "module": [
+      "BVG/Gleichheit.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "BVG.Gleichheit.kernBvg"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Gleichheit.lean",
+      "beleg": "Bundesverfassungsgesetz zur Durchführung des Internationalen"
+     },
+     "luecken": [
+      {
+       "text": "Art II und III: nicht modelliert; Art I Abs 1 Satz 1 weiter gefasst als das, was das Modell prüft (nur Satz 2)",
+       "datei": "BVG/Gleichheit.lean",
+       "beleg": "Rechtsfolgen (Aufhebung der Norm), Art II und III BVG"
+      }
+     ]
+    },
+    {
+     "id": "bvg-alter",
+     "artikel": "BVG Altersgrenzen, § 1 bis § 5",
+     "titel": "Unterschiedliche Altersgrenzen von Männern und Frauen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Altersgrenzen",
+       "§",
+       "1"
+      ],
+      [
+       "BVG Altersgrenzen",
+       "§",
+       "2"
+      ],
+      [
+       "BVG Altersgrenzen",
+       "§",
+       "3"
+      ],
+      [
+       "BVG Altersgrenzen",
+       "§",
+       "4"
+      ],
+      [
+       "BVG Altersgrenzen",
+       "§",
+       "5"
+      ]
+     ],
+     "module": [
+      "BVG/Altersgrenzen.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "BVG.Altersgrenzen.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Altersgrenzen.lean",
+      "beleg": "Bundesverfassungsgesetz über unterschiedliche Altersgrenzen"
+     },
+     "luecken": [
+      {
+       "text": "§ 2 (vorzeitige Alterspension, bis 2028): nicht modelliert",
+       "datei": "BVG/Altersgrenzen.lean",
+       "beleg": "§ 2 (vorzeitige Alterspension, bis 2028)"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-1",
+     "artikel": "BVG Kinderrechte Art 1",
+     "titel": "Kindeswohl",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "BVG/Kinderrechte.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "BVG.Kinderrechte.Massnahme.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "luecken": [
+      {
+       "text": "Was ein Kind braucht (Schutz, Fürsorge, bestmögliche Entwicklung): nicht modelliert; das Modell prüft nur, ob eine Beschränkung gerechtfertigt ist",
+       "datei": "BVG/Kinderrechte.lean",
+       "beleg": "Art 1 Satz 1 im Einzelnen"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-2",
+     "artikel": "BVG Kinderrechte Art 2",
+     "titel": "Kontakt zu den Eltern; Schutz herausgelöster Kinder",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "BVG/KinderrechteAnspruch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.KinderrechteAnspruch.kontaktAnspruch"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "luecken": [
+      {
+       "text": "Abs 2 (besonderer Schutz und Beistand des Staates für herausgelöste Kinder): nicht modelliert",
+       "datei": "BVG/KinderrechteAnspruch.lean",
+       "beleg": "Art 2 Abs 2 (besonderer Schutz und Beistand des Staates"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-3",
+     "artikel": "BVG Kinderrechte Art 3",
+     "titel": "Verbot der Kinderarbeit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "BVG/KinderrechteAnspruch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.KinderrechteAnspruch.kinderarbeit"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "luecken": [
+      {
+       "text": "Art 3 Satz 1 im Einzelnen (Begriff „Kinderarbeit“): nicht modelliert",
+       "datei": "BVG/KinderrechteAnspruch.lean",
+       "beleg": "Art 3 Satz 1 im Einzelnen (Begriff „Kinderarbeit“)"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-4",
+     "artikel": "BVG Kinderrechte Art 4",
+     "titel": "Beteiligung und Berücksichtigung der Meinung des Kindes",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "BVG/KinderrechteAnspruch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.KinderrechteAnspruch.widerspruchsrecht"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     }
+    },
+    {
+     "id": "bvg-kinder-5",
+     "artikel": "BVG Kinderrechte Art 5",
+     "titel": "Verbot der Gewalt (körperliche Bestrafung, Missbrauch)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "5"
+      ]
+     ],
+     "module": [
+      "BVG/KinderrechteAnspruch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.KinderrechteAnspruch.Handlung.wirkung"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "luecken": [
+      {
+       "text": "Abs 2 (Entschädigung, Rehabilitation): nicht modelliert",
+       "datei": "BVG/KinderrechteAnspruch.lean",
+       "beleg": "Art 5 Abs 2 (Entschädigung, Rehabilitation"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-6",
+     "artikel": "BVG Kinderrechte Art 6",
+     "titel": "Kinder mit Behinderung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "6"
+      ]
+     ],
+     "module": [
+      "BVG/KinderrechteAnspruch.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.KinderrechteAnspruch.gleichbehandlung"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "luecken": [
+      {
+       "text": "Art 6 Satz 1: nicht modelliert",
+       "datei": "BVG/KinderrechteAnspruch.lean",
+       "beleg": "Art 6 Satz 1"
+      }
+     ]
+    },
+    {
+     "id": "bvg-kinder-7",
+     "artikel": "BVG Kinderrechte Art 7",
+     "titel": "Schranke: Beschränkung der Rechte der Art 1, 2, 4 und 6",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "BVG/Kinderrechte.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "BVG.Kinderrechte.art7"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     }
+    },
+    {
+     "id": "bvg-kinder-8",
+     "artikel": "BVG Kinderrechte Art 8",
+     "titel": "Vollziehung",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "BVG Kinderrechte",
+       "Art",
+       "8"
+      ]
+     ],
+     "module": [
+      "BVG/Kinderrechte.lean"
+     ],
+     "rang": {
+      "text": "Bundesverfassungsgesetz",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "Bundesverfassungsgesetz über die Rechte von Kindern"
+     },
+     "grund": {
+      "text": "Der Kopf von „BVG/Kinderrechte.lean“ nennt Art 8 (Vollziehung) im Titel; es gibt keine Prüfung dazu.",
+      "datei": "BVG/Kinderrechte.lean",
+      "beleg": "(Art 8: Vollziehung)"
+     }
+    },
+    {
+     "id": "bvg-85",
+     "artikel": "Art 85 B-VG",
+     "titel": "Verbot der Todesstrafe",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "85"
+      ]
+     ],
+     "module": [
+      "EMRK/Leben.lean"
+     ],
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "B-VG (Gesetzesnummer 10000138): Art 85"
+     },
+     "grund": {
+      "text": "Der Kopf von „EMRK/Leben.lean“ zitiert Art 85 B-VG und VfGH B711/94; „oesterreichTodesstrafe“ setzt für Österreich „nein“, das ist laut Modul eine Setzung und kein Rechenergebnis.",
+      "datei": "EMRK/Leben.lean",
+      "beleg": "Das ist eine Setzung nach diesen Normen, kein Rechenergebnis"
+     }
+    },
+    {
+     "id": "bvg-83",
+     "artikel": "Art 83 Abs 2 B-VG",
+     "titel": "Gesetzlicher Richter",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "83"
+      ]
+     ],
+     "module": [
+      "BVG/Beschwerde.lean"
+     ],
+     "schablone": {
+      "art": "garantien",
+      "namen": [
+       "BVG.Beschwerde.pruefeRichter"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Beschwerde.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 83"
+     },
+     "luecken": [
+      {
+       "text": "Der gesetzliche Richter im Einzelnen (Geschäftsverteilung, Besetzung): nicht modelliert",
+       "datei": "BVG/Beschwerde.lean",
+       "beleg": "Der gesetzliche Richter im Einzelnen"
+      }
+     ]
+    },
+    {
+     "id": "bvg-144",
+     "artikel": "Art 144 B-VG",
+     "titel": "Beschwerde an den Verfassungsgerichtshof gegen Erkenntnisse der Verwaltungsgerichte",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "144"
+      ]
+     ],
+     "module": [
+      "BVG/Beschwerde.lean"
+     ],
+     "schablone": {
+      "art": "verfahren",
+      "namen": [
+       "BVG.Beschwerde.pruefeBeschwerde144"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Beschwerde.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 83"
+     },
+     "luecken": [
+      {
+       "text": "Die Berechnung der Beschwerdefrist (§ 82 VfGG) und die Formvorschriften: nicht modelliert; das Feld „fristGewahrt“ nimmt der Aufrufer aus dem Fall",
+       "datei": "BVG/Beschwerde.lean",
+       "beleg": "Die Berechnung der Beschwerdefrist des § 82 Abs 1 VfGG"
+      }
+     ]
+    },
+    {
+     "id": "bvg-140",
+     "artikel": "Art 140 Abs 1 Z 1 lit c B-VG",
+     "titel": "Individualantrag auf Gesetzesprüfung (Zulässigkeit)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "140"
+      ]
+     ],
+     "module": [
+      "BVG/Individualantrag.lean"
+     ],
+     "schablone": {
+      "art": "verfahren",
+      "namen": [
+       "BVG.Individualantrag.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/Individualantrag.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 140"
+     },
+     "luecken": [
+      {
+       "text": "Form- und Fristvorschriften des VfGG, Ablehnung der Behandlung (Art 140 Abs 1b), Rechtsfolgen der Aufhebung: nicht modelliert",
+       "datei": "BVG/Individualantrag.lean",
+       "beleg": "Die Form- und Fristvorschriften des Individualantrags nach dem VfGG"
+      }
+     ]
+    },
+    {
+     "id": "bvg-14-5a",
+     "artikel": "Art 14 Abs 5a B-VG",
+     "titel": "Grundwerte der Schule, Neutralität (Maßstab des VfGH in G4/2020)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "B-VG",
+       "Art",
+       "14"
+      ]
+     ],
+     "module": [
+      "BVG/SchuleNeutralitaet.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "BVG.SchuleNeutralitaet.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bestimmung des Bundes-Verfassungsgesetzes",
+      "datei": "BVG/SchuleNeutralitaet.lean",
+      "beleg": "Bundes-Verfassungsgesetz (Gesetzesnummer 10000138): Art 14"
+     },
+     "luecken": [
+      {
+       "text": "Der Maßstab ist der des Rechtssatzes; ob eine bestimmte Regelung verfassungsgemäß ist, sagt das Modul nie",
+       "datei": "BVG/SchuleNeutralitaet.lean",
+       "beleg": "Es sagt **nie**, ob eine bestimmte Regelung"
+      }
+     ]
+    },
+    {
+     "id": "persfr-1",
+     "artikel": "PersFrBVG Art 1",
+     "titel": "Recht auf Freiheit und Sicherheit (persönliche Freiheit)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "1"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Katalog.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "PersFrBVG.Katalog.pruefeEntzug"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Art 1 Abs 4 (Behandlung unter Achtung der Menschenwürde): nicht modelliert",
+       "datei": "PersFrBVG/Festnahme.lean",
+       "beleg": "Art 1 Abs 4 (Behandlung unter Achtung der Menschenwürde): keine Rechenregel"
+      }
+     ]
+    },
+    {
+     "id": "persfr-2",
+     "artikel": "PersFrBVG Art 2",
+     "titel": "Die zulässigen Gründe des Freiheitsentzugs (Katalog)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "2"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Katalog.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "PersFrBVG.Katalog.pruefeEntzug"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Die Gründe im Einzelnen („Verdacht“, „beträchtliche Strafe“, Gefährdung bei psychischer Erkrankung, Sicherung der Ausweisung) sind Parameter, keine Rechnung",
+       "datei": "PersFrBVG/Katalog.lean",
+       "beleg": "Die Gründe im Einzelnen"
+      }
+     ]
+    },
+    {
+     "id": "persfr-3",
+     "artikel": "PersFrBVG Art 3",
+     "titel": "Strafen der Verwaltung: Freiheitsstrafe nur durch Gericht oder in bestimmten Grenzen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "3"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Verfahren.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "PersFrBVG.Verfahren.artikel3"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     }
+    },
+    {
+     "id": "persfr-4",
+     "artikel": "PersFrBVG Art 4",
+     "titel": "Festnahme: Befehl, Fristen, Rechte des Festgenommenen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "4"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Festnahme.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "PersFrBVG.Festnahme.pruefeBefehl",
+       "PersFrBVG.Festnahme.pruefeFrist"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Zustellung des Befehls im Einzelnen, Begründung, Zuständigkeit des Richters, Verfall des Befehls und Folgen einer rechtswidrigen Festnahme: nicht modelliert",
+       "datei": "PersFrBVG/Festnahme.lean",
+       "beleg": "Die Zustellung des Befehls im Einzelnen, die Begründung, die Zuständigkeit des Richters"
+      }
+     ]
+    },
+    {
+     "id": "persfr-5",
+     "artikel": "PersFrBVG Art 5",
+     "titel": "Freilassung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "5"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Verfahren.lean"
+     ],
+     "schablone": {
+      "art": "katalog",
+      "namen": [
+       "PersFrBVG.Verfahren.pruefeSicherheit"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Art 5 Abs 1 nur als Wertung über die Dauer des Verfahrens (keine Rechenregel zur „angemessenen Frist“): nicht modelliert",
+       "datei": "PersFrBVG/Verfahren.lean",
+       "beleg": "Art 5 Abs 1 nur als Wertung über die Dauer des Verfahrens"
+      }
+     ]
+    },
+    {
+     "id": "persfr-6",
+     "artikel": "PersFrBVG Art 6",
+     "titel": "Überprüfung der Anhaltung binnen einer Woche",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "6"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Verfahren.lean"
+     ],
+     "schablone": {
+      "art": "verfahren",
+      "namen": [
+       "PersFrBVG.Verfahren.pruefeArt6"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Die Hemmung der Frist durch einen Mängelbehebungsauftrag nach § 22a Abs 2 Satz 2 BFA-VG ist nicht Teil von Art 6",
+       "datei": "PersFrBVG/Verfahren.lean",
+       "beleg": "Die Hemmung der Frist durch einen Mängelbehebungsauftrag"
+      }
+     ]
+    },
+    {
+     "id": "persfr-7",
+     "artikel": "PersFrBVG Art 7",
+     "titel": "Genugtuung bei rechtswidriger Festnahme oder Anhaltung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Genugtuung.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "PersFrBVG.Genugtuung.pruefe"
+      ]
+     },
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "luecken": [
+      {
+       "text": "Die Höhe der Genugtuung, das Verfahren und der Anspruch nach dem StEG: nicht modelliert",
+       "datei": "PersFrBVG/Genugtuung.lean",
+       "beleg": "Die Höhe der Genugtuung (Dauer und Intensität"
+      }
+     ]
+    },
+    {
+     "id": "persfr-8",
+     "artikel": "PersFrBVG Art 8",
+     "titel": "Schlussbestimmung (Inkrafttreten, Verhältnis zur EMRK)",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "PersFrBVG",
+       "Art",
+       "8"
+      ]
+     ],
+     "module": [
+      "PersFrBVG/Katalog.lean"
+     ],
+     "rang": {
+      "text": "Bundesverfassungsgesetz (Verfassungsrang)",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "**Rang:** Bundesverfassungsgesetz (Verfassungsrang)"
+     },
+     "grund": {
+      "text": "Der Kopf von „PersFrBVG/Katalog.lean“ zitiert Art 8 Abs 3 (Verhältnis zur EMRK); die Verknüpfung beider Maßstäbe steht in „EMRK/Freiheit.lean“, eine eigene Prüfung zu Art 8 gibt es nicht.",
+      "datei": "PersFrBVG/Katalog.lean",
+      "beleg": "Das Verhältnis zur EMRK regelt Art 8 Abs 3"
+     }
+    },
+    {
+     "id": "grbg",
+     "artikel": "Grundrechtsbeschwerde-Gesetz (GRBG), § 1 bis § 13",
+     "titel": "Grundrechtsbeschwerde an den Obersten Gerichtshof wegen Verletzung der persönlichen Freiheit",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "GRBG"
+      ]
+     ],
+     "module": [
+      "GRBG/Beschwerde.lean"
+     ],
+     "schablone": {
+      "art": "verfahren",
+      "namen": [
+       "GRBG.Beschwerde.pruefeZulaessigkeit"
+      ]
+     },
+     "rang": {
+      "text": "einfaches Bundesgesetz",
+      "datei": "GRBG/Beschwerde.lean",
+      "beleg": "**Rang:** einfaches Bundesgesetz"
+     },
+     "luecken": [
+      {
+       "text": "Zuständigkeit im Instanzenzug, Verfahrenshilfe, Vorlagepflicht der Akten, Höhe der Kosten: nicht modelliert",
+       "datei": "GRBG/Beschwerde.lean",
+       "beleg": "Die Zuständigkeit im Instanzenzug, die Verfahrenshilfe"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "minderheiten",
+   "titel": "Minderheitenrechte",
+   "text": "Staatsvertrag von St. Germain (Abschnitt V, Art 62 bis 69), Staatsvertrag von Wien (Art 7) und Volksgruppengesetz. Art 19 StGG steht im Katalog des StGG.",
+   "eintraege": [
+    {
+     "id": "sg-62",
+     "artikel": "St. Germain Art 62",
+     "titel": "Grundgesetze: Vorrang des Abschnitts V über den Schutz der Minderheiten",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "62"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Grundsaetze.lean"
+     ],
+     "schablone": {
+      "art": "rang",
+      "namen": [
+       "StVStGermain.Grundsaetze.pruefeVorrang"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Reichweite der Derogation älteren Rechts und Verhältnis zu den späteren Staatsverträgen: nicht modelliert",
+       "datei": "StVStGermain/Grundsaetze.lean",
+       "beleg": "Die Reichweite der Derogation älteren Rechts"
+      }
+     ]
+    },
+    {
+     "id": "sg-63",
+     "artikel": "St. Germain Art 63",
+     "titel": "Schutz von Leben und Freiheit und freie Religionsübung der Einwohner",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "63"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Gleichheit.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "StVStGermain.Gleichheit.pruefeSchutz",
+       "StVStGermain.Gleichheit.pruefeReligionsuebung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Art 63 Abs 2: nur zitiert, nicht modelliert",
+       "datei": "StGG/Religionsgemeinschaften.lean",
+       "beleg": "**Art 63 Abs 2 StV St Germain** (nur zitiert; nicht modelliert"
+      }
+     ]
+    },
+    {
+     "id": "sg-64",
+     "artikel": "St. Germain Art 64",
+     "titel": "Österreichische Staatsangehörigkeit der Heimatberechtigten",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "64"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Grundsaetze.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StVStGermain.Grundsaetze.art64Tatbestand"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Die Rechtsfolge (Staatsangehörigkeit) ist nicht modelliert; modelliert ist der Tatbestand als Wertung",
+       "datei": "StVStGermain/Grundsaetze.lean",
+       "beleg": "Die Rechtsfolge der Art 64 und 65 (Staatsangehörigkeit)"
+      }
+     ]
+    },
+    {
+     "id": "sg-65",
+     "artikel": "St. Germain Art 65",
+     "titel": "Staatsangehörigkeit durch Geburt auf österreichischem Staatsgebiet",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "65"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Grundsaetze.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StVStGermain.Grundsaetze.art65Tatbestand"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Die Rechtsfolge (Staatsangehörigkeit) ist nicht modelliert; modelliert ist der Tatbestand als Wertung",
+       "datei": "StVStGermain/Grundsaetze.lean",
+       "beleg": "Die Rechtsfolge der Art 64 und 65 (Staatsangehörigkeit)"
+      }
+     ]
+    },
+    {
+     "id": "sg-66",
+     "artikel": "St. Germain Art 66",
+     "titel": "Gleichheit ohne Unterschied der Rasse, Sprache oder Religion; Sprachgebrauch",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "66"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Gleichheit.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "StVStGermain.Gleichheit.pruefeSatz1",
+       "StVStGermain.Gleichheit.pruefeGerichtssprache"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Satz 2 (Religionsunterschiede bei Zulassung zu Stellungen und Berufen): nur als Merkmal Religion in Satz 1 erfasst",
+       "datei": "StVStGermain/Gleichheit.lean",
+       "beleg": "Satz 2 ist nur als Merkmal Religion in Satz 1 erfasst"
+      }
+     ]
+    },
+    {
+     "id": "sg-67",
+     "artikel": "St. Germain Art 67",
+     "titel": "Gleiche Behandlung und Sicherheit der Minderheiten, eigene Einrichtungen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "67"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Gleichheit.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "StVStGermain.Gleichheit.pruefeMinderheitengleichheit",
+       "StVStGermain.Gleichheit.pruefeEinrichtung"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Der Maßstab der Rechtfertigung bei Art 66 und Art 67: nicht gelesen, nicht modelliert",
+       "datei": "StVStGermain/Gleichheit.lean",
+       "beleg": "Der Maßstab der Rechtfertigung bei Art 66 und Art 67"
+      }
+     ]
+    },
+    {
+     "id": "sg-68",
+     "artikel": "St. Germain Art 68",
+     "titel": "Volksschulunterricht in der Minderheitensprache, öffentliche Mittel",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "68"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Volksschule.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StVStGermain.Volksschule.pruefeUnterricht",
+       "StVStGermain.Volksschule.pruefeMittel"
+      ]
+     },
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "luecken": [
+      {
+       "text": "Satz 2 (Deutsch als Pflichtgegenstand): nur Wortlaut, nicht modelliert",
+       "datei": "StVStGermain/Volksschule.lean",
+       "beleg": "**Satz 2 (nur Wortlaut, nicht modelliert):**"
+      }
+     ]
+    },
+    {
+     "id": "sg-69",
+     "artikel": "St. Germain Art 69",
+     "titel": "Verpflichtungen von internationalem Interesse (Völkerbund)",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "StV St. Germain",
+       "Art",
+       "69"
+      ]
+     ],
+     "module": [
+      "StVStGermain/Grundsaetze.lean"
+     ],
+     "rang": {
+      "text": "Verfassungsbestimmung (Art 149 Abs 1 B-VG)",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Verfassungsbestimmung (gem. Art. 149 Abs. 1 B-VG)"
+     },
+     "grund": {
+      "text": "Der Kopf zitiert Art 69 samt RIS-Anmerkung („infolge Auflösung des Völkerbundes unanwendbar“); die Tabelle der Artikel führt Rang und Beleg, eine Rechtsfolge gibt es nicht.",
+      "datei": "StVStGermain/Grundsaetze.lean",
+      "beleg": "Art. 69 ist infolge Auflösung des Völkerbundes unanwendbar"
+     }
+    },
+    {
+     "id": "wien-7-1",
+     "artikel": "StV Wien Art 7 Z 1",
+     "titel": "Gleiche Rechte der slowenischen und kroatischen Minderheiten, eigene Organisationen, Versammlungen und Presse",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "StV Wien",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StVWien/Minderheitenrechte.lean"
+     ],
+     "rang": {
+      "text": "Z 2, 3 und 4: Verfassungsbestimmung (Hinweis des RIS); Z 1 und 5: kein Hinweis des RIS",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 2, 3 und 4: Verfassungsbestimmung (gem. Art. II Z 3 BVG, BGBl. Nr. 59/1964)"
+     },
+     "grund": {
+      "text": "Der Kopf zitiert Z 1; das Modell prüft nur den Personenkreis, nicht die Gleichheit „auf Grund gleicher Bedingungen“.",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "das Modell prüft nur den Personenkreis (`personenkreis`)"
+     }
+    },
+    {
+     "id": "wien-7-2",
+     "artikel": "StV Wien Art 7 Z 2",
+     "titel": "Elementarunterricht in der Minderheitensprache, eigene Mittelschulen",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV Wien",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StVWien/Minderheitenrechte.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StVWien.Minderheitenrechte.pruefeElementarunterricht"
+      ]
+     },
+     "rang": {
+      "text": "Z 2, 3 und 4: Verfassungsbestimmung (Hinweis des RIS); Z 1 und 5: kein Hinweis des RIS",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 2, 3 und 4: Verfassungsbestimmung (gem. Art. II Z 3 BVG, BGBl. Nr. 59/1964)"
+     },
+     "luecken": [
+      {
+       "text": "Die „verhältnismäßige Anzahl eigener Mittelschulen“, die Überprüfung der Lehrpläne und die Abteilung der Schulaufsichtsbehörde: nicht modelliert",
+       "datei": "StVWien/Minderheitenrechte.lean",
+       "beleg": "Z 2: die „verhältnismäßige Anzahl eigener Mittelschulen“"
+      }
+     ]
+    },
+    {
+     "id": "wien-7-3",
+     "artikel": "StV Wien Art 7 Z 3",
+     "titel": "Amtssprache und zweisprachige topographische Aufschriften",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "StV Wien",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StVWien/Minderheitenrechte.lean",
+      "VoGrG/Topographie.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "StVWien.Minderheitenrechte.pruefeAmtssprache",
+       "StVWien.Minderheitenrechte.pruefeTopographie"
+      ]
+     },
+     "rang": {
+      "text": "Z 2, 3 und 4: Verfassungsbestimmung (Hinweis des RIS); Z 1 und 5: kein Hinweis des RIS",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 2, 3 und 4: Verfassungsbestimmung (gem. Art. II Z 3 BVG, BGBl. Nr. 59/1964)"
+     },
+     "luecken": [
+      {
+       "text": "Anlagen des Volksgruppengesetzes (welche Gebiete und Behörden im Einzelnen), Einzelfälle der Topographieverordnungen: nicht modelliert",
+       "datei": "StVWien/Minderheitenrechte.lean",
+       "beleg": "Anlagen des Volksgruppengesetzes (welche Gebiete und Behörden im Einzelnen)"
+      }
+     ]
+    },
+    {
+     "id": "wien-7-4",
+     "artikel": "StV Wien Art 7 Z 4",
+     "titel": "Teilnahme an kulturellen, Verwaltungs- und Gerichtseinrichtungen auf Grund gleicher Bedingungen",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "StV Wien",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StVWien/Minderheitenrechte.lean"
+     ],
+     "rang": {
+      "text": "Z 2, 3 und 4: Verfassungsbestimmung (Hinweis des RIS); Z 1 und 5: kein Hinweis des RIS",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 2, 3 und 4: Verfassungsbestimmung (gem. Art. II Z 3 BVG, BGBl. Nr. 59/1964)"
+     },
+     "grund": {
+      "text": "Der Kopf zitiert Z 4; das Modell prüft nur den Personenkreis.",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 1, Z 4 (Gleichheit der Staatsangehörigen der Minderheiten"
+     }
+    },
+    {
+     "id": "wien-7-5",
+     "artikel": "StV Wien Art 7 Z 5",
+     "titel": "Verbot minderheitsfeindlicher Organisationen",
+     "stand": "nur_wortlaut",
+     "norm": [
+      [
+       "StV Wien",
+       "Art",
+       "7"
+      ]
+     ],
+     "module": [
+      "StVWien/Minderheitenrechte.lean"
+     ],
+     "rang": {
+      "text": "Z 2, 3 und 4: Verfassungsbestimmung (Hinweis des RIS); Z 1 und 5: kein Hinweis des RIS",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 2, 3 und 4: Verfassungsbestimmung (gem. Art. II Z 3 BVG, BGBl. Nr. 59/1964)"
+     },
+     "grund": {
+      "text": "Der Kopf zitiert Z 5; es gibt keine Prüfung dazu.",
+      "datei": "StVWien/Minderheitenrechte.lean",
+      "beleg": "Z 5 (Verbot minderheitsfeindlicher Organisationen)"
+     }
+    },
+    {
+     "id": "vogrg-1",
+     "artikel": "VoGrG §§ 1, 2, 4, 9, 9a",
+     "titel": "Volksgruppen: Bestand und Bekenntnisfreiheit, Beiräte, Förderung",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "VoGrG",
+       "§",
+       "1"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "2"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "4"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "9"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "9a"
+      ]
+     ],
+     "module": [
+      "VoGrG/Volksgruppen.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "VoGrG.Volksgruppen.istVolksgruppe",
+       "VoGrG.Volksgruppen.pruefeFoerderung"
+      ]
+     },
+     "rang": {
+      "text": "§ 1 Abs 1: Verfassungsbestimmung; übrige Absätze: im Modulkopf nicht genannt",
+      "datei": "VoGrG/Volksgruppen.lean",
+      "beleg": "§ 1 Abs 1 (Verfassungsbestimmung)"
+     },
+     "luecken": [
+      {
+       "text": "§§ 3, 5 bis 8, 10, 11, 18 bis 23 (Beiratsverfahren, Fonds, Strafbestimmungen): nicht modelliert",
+       "datei": "VoGrG/Volksgruppen.lean",
+       "beleg": "§§ 3, 5 bis 8, 10, 11 (Beiratsverfahren, Förderungsziele, Fonds)"
+      }
+     ]
+    },
+    {
+     "id": "vogrg-12",
+     "artikel": "VoGrG § 12 und Anlage 1",
+     "titel": "Zweisprachige topographische Bezeichnungen (Ortstafeln)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "VoGrG",
+       "§",
+       "12"
+      ],
+      [
+       "VoGrG",
+       "Anl.",
+       "1"
+      ]
+     ],
+     "module": [
+      "VoGrG/Topographie.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "VoGrG.Topographie.pruefeParagraph12"
+      ]
+     },
+     "rang": {
+      "text": "§ 12 Abs 1 bis 3: Verfassungsbestimmung",
+      "datei": "VoGrG/Topographie.lean",
+      "beleg": "§ 12 Abs 1 bis 3 VoGrG, Verfassungsbestimmung"
+     },
+     "luecken": [
+      {
+       "text": "Der Inhalt der Anlage 1 (nur der Anfang gelesen), die Form und Größe der Aufschriften: nicht modelliert",
+       "datei": "VoGrG/Topographie.lean",
+       "beleg": "Der Inhalt der Anlage 1 (die Gebietsteile und ihre Namen"
+      }
+     ]
+    },
+    {
+     "id": "vogrg-13",
+     "artikel": "VoGrG §§ 13 bis 17 und Anlage 2",
+     "titel": "Gebrauch der Volksgruppensprache als zusätzliche Amtssprache",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "VoGrG",
+       "§",
+       "13"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "14"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "15"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "16"
+      ],
+      [
+       "VoGrG",
+       "§",
+       "17"
+      ],
+      [
+       "VoGrG",
+       "Anl.",
+       "2"
+      ]
+     ],
+     "module": [
+      "VoGrG/Amtssprache.lean"
+     ],
+     "schablone": {
+      "art": "anspruch",
+      "namen": [
+       "VoGrG.Amtssprache.pruefeParagraph13"
+      ]
+     },
+     "rang": {
+      "text": "§ 13 Abs 1: Verfassungsbestimmung",
+      "datei": "VoGrG/Amtssprache.lean",
+      "beleg": "(1) (Verfassungsbestimmung) Die Träger der in der Anlage 2"
+     },
+     "luecken": [
+      {
+       "text": "Die Listen der Anlage 2 und § 14 (Übersetzung von Anbringen), § 15 Abs 4 und 5, § 17 Abs 2 und 3: nicht nachgebildet",
+       "datei": "VoGrG/Amtssprache.lean",
+       "beleg": "Die Listen der Anlage 2 (Gemeinden, Gerichte, Behörden)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "datenschutz",
+   "titel": "Datenschutz und Gleichbehandlung",
+   "text": "Das Grundrecht auf Datenschutz (§ 1 DSG) und das Gleichbehandlungsgesetz als Einfachgesetz zu den Gleichheitsrechten.",
+   "eintraege": [
+    {
+     "id": "dsg-1",
+     "artikel": "DSG § 1",
+     "titel": "Grundrecht auf Datenschutz (Geheimhaltung personenbezogener Daten)",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "DSG",
+       "§",
+       "1"
+      ]
+     ],
+     "module": [
+      "DSG/Grundrecht.lean",
+      "DSG/Beschraenkung.lean"
+     ],
+     "schablone": {
+      "art": "eingriff",
+      "namen": [
+       "DSG.Beschraenkung.pruefeAbs4",
+       "DSG.Grundrecht.beurteile"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Welche Daten „besonders schutzwürdig“ sind (Art 9 DSGVO) und die Abwägung selbst: nicht modelliert",
+       "datei": "DSG/Grundrecht.lean",
+       "beleg": "Welche Daten „besonders schutzwürdig“ sind (Art 9 DSGVO)"
+      }
+     ],
+     "verzeichnisse": [
+      "DSGVO"
+     ]
+    },
+    {
+     "id": "dsg-24",
+     "artikel": "DSG § 24",
+     "titel": "Beschwerde an die Datenschutzbehörde",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "DSG",
+       "§",
+       "24"
+      ]
+     ],
+     "module": [
+      "DSG/Grundrecht.lean"
+     ],
+     "schablone": {
+      "art": "verfahren",
+      "namen": [
+       "DSG.Grundrecht.beschwerdeRechtzeitig"
+      ]
+     },
+     "luecken": [
+      {
+       "text": "Der Inhalt der Beschwerde (Abs 2 und 3), die Entscheidung (Abs 5), die Entscheidungsfrist (Abs 10): nicht modelliert",
+       "datei": "DSG/Grundrecht.lean",
+       "beleg": "Der Inhalt der Beschwerde (§ 24 Abs 2 und 3)"
+      }
+     ]
+    },
+    {
+     "id": "glbg",
+     "artikel": "GlBG (Einfachgesetz zu den Gleichheitsrechten)",
+     "titel": "Gleichbehandlungsgesetz: Merkmale und Rechtsfolgen; Brücke zu Art 7 B-VG, dem BVG gegen rassische Diskriminierung und Art 14 EMRK",
+     "stand": "modelliert",
+     "norm": [
+      [
+       "GlBG"
+      ]
+     ],
+     "module": [
+      "GlBG/Verfassung.lean"
+     ],
+     "schablone": {
+      "art": "gleichheit",
+      "namen": [
+       "GlBG.Verfassung.bvgMerkmal",
+       "GlBG.Verfassung.emrkAnknuepfung"
+      ]
+     },
+     "norm_modul": [
+      [
+       "B-VG",
+       "Art",
+       "7"
+      ],
+      [
+       "MRK",
+       "Art",
+       "14"
+      ]
+     ],
+     "rang": {
+      "text": "Rang im Modul nicht angegeben; das GlBG bindet Private (Arbeitgeber, Anbieter)",
+      "datei": "GlBG/Verfassung.lean",
+      "beleg": "das GlBG bindet **Private** (Arbeitgeber, Anbieter)"
+     },
+     "luecken": [
+      {
+       "text": "Ob und wie die Grundrechte zwischen Privaten wirken (Drittwirkung), das Unionsrecht und der Rang: nicht modelliert",
+       "datei": "GlBG/Verfassung.lean",
+       "beleg": "Ob und wie die Grundrechte zwischen Privaten wirken (Drittwirkung)"
+      }
+     ],
+     "verzeichnisse": [
+      "GlBG"
+     ]
+    }
+   ]
+  }
+ ],
+ "hinweise": [
+  {
+   "id": "hw-p12",
+   "titel": "Protokoll Nr. 12 zur EMRK (allgemeines Diskriminierungsverbot)",
+   "stand": "nicht_modelliert",
+   "grund": {
+    "text": "Im RIS bei der Titelsuche nicht gefunden; ob Österreich es ratifiziert hat, ist nicht geprüft.",
+    "datei": "EMRK/Diskriminierung.lean",
+    "beleg": "Protokoll Nr. 12 (allgemeines Diskriminierungsverbot): im RIS nicht gefunden"
+   }
+  },
+  {
+   "id": "hw-charta",
+   "titel": "Charta der Grundrechte der Europäischen Union",
+   "stand": "nicht_modelliert",
+   "grund": {
+    "text": "Die Charta kommt nur als Teil des Unionsprimärrechts vor („Grundlagen.Unionsrecht.Primaerrecht“, gleichrangig mit den Verträgen); kein Artikel der Charta ist modelliert.",
+    "datei": "Grundlagen/Unionsrecht.lean",
+    "beleg": "Charta der Grundrechte der Europäischen Union (Art 6 Abs 1 EUV: den Verträgen rechtlich"
+   },
+   "module": [
+    "Grundlagen/Unionsrecht.lean"
+   ]
+  },
+  {
+   "id": "hw-dsgvo",
+   "titel": "Datenschutz-Grundverordnung (Unionsrecht)",
+   "stand": "hinweis",
+   "grund": {
+    "text": "Die Rechte der Betroffenen stehen im Verzeichnis „DSGVO/“; das Grundrecht nach § 1 DSG ist der Katalog „Datenschutz“.",
+    "datei": "DSG/Grundrecht.lean",
+    "beleg": "siehe `DSGVO/Betroffenenrechte.lean`"
+   },
+   "verzeichnisse": [
+    "DSGVO"
+   ]
+  }
+ ]
+}

@@ -22,6 +22,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
+* `<!-- GRUNDRECHTE_ZAEHLUNG -->`, `<!-- GRUNDRECHTE_SCHABLONEN -->`, `<!-- GRUNDRECHTE_KATALOGE -->`: Zählung und
+  Lückenliste, Prüfschablonen und die Tabellen je Katalog der Seite „Grundrechte“ aus `site/grundrechte.json`
+  (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
@@ -66,6 +69,7 @@ SEITEN = [
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
+    ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
@@ -77,7 +81,7 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -178,7 +182,7 @@ THEMA_GESETZ = {
     6: "AVG VStG VwGVG ZustG StGB StPO JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG",
     7: "BVG EMRK StGG DSG DSGVO NRWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG "
-       "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG",
+       "AHG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
     8: "Grundlagen Befunde Faelle Praxisfaelle Fragen Pruefungen Literatur Vermoegen Aenderungen Altersgrenzen Abgaben",
 }
 THEMA_DATEI = {
@@ -796,7 +800,7 @@ FRAGEN_GRUPPE = {
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean
     # AustrianLawLean/Fragen/<Datei>.lean
-    "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "EigentumErwerbFreizuegigkeit": 7,
+    "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsvereinbarung": 2,
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "Umweltinformation": 7,
@@ -856,7 +860,8 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
         kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
-                          "rel_url": rel_url, "md": md})
+                          "rel_url": rel_url, "md": md,
+                          "quellen_dateien": [q.relative_to(ROOT).as_posix() for q in e["quellen"]]})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
@@ -1186,6 +1191,44 @@ def ausprobieren_ersetzen(text: str, ausgaben: Path | None) -> str:
     return text.replace("<!-- AUSPROBIEREN_MEIN_AUSGABE -->", code_block(mein, "text"))
 
 
+def grundrechte_bloecke(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> dict[str, str]:
+    """Die drei Blöcke der Seite „Grundrechte“ (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`).
+    Links auf Fragen, Fälle und Praxisfälle zeigen auf die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es
+    nicht gibt, bricht den Bau ab."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import grundrechte_karte as gk
+    ziele = {"fragen": {}, "faelle": {}, "praxisfaelle": {}}
+    for e in fragen:
+        for q in e.get("quellen_dateien", []):
+            ziele["fragen"].setdefault(q.removeprefix("AustrianLawLean/"), e["rel_url"])
+    for art, liste in (("faelle", faelle), ("praxisfaelle", praxisfaelle)):
+        for e in liste:
+            ziele[art][e["quelle_datei"].removeprefix("AustrianLawLean/")] = e["rel_url"]
+
+    class BauUrls(gk.Urls):
+        def _ziel(self, art: str, datei: str, standard: str) -> str:
+            return ziele[art].get(datei, standard)
+
+        def fall(self, datei: str) -> str:
+            return self._ziel("faelle", datei, super().fall(datei))
+
+        def praxisfall(self, datei: str) -> str:
+            return self._ziel("praxisfaelle", datei, super().praxisfall(datei))
+
+        def fragen(self, datei: str) -> str:
+            return self._ziel("fragen", datei, super().fragen(datei))
+
+    urls = BauUrls()
+    bloecke = {"ZAEHLUNG": gk.seite_zaehlung(urls), "SCHABLONEN": gk.seite_schablonen(urls),
+               "KATALOGE": gk.seite_kataloge(urls)}
+    vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
+    for text in bloecke.values():
+        for h in re.findall(r'href="((?:fragen|faelle|praxisfaelle)/[^"#]+)', text):
+            if h not in vorhanden:
+                API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
+    return bloecke
+
+
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
@@ -1264,6 +1307,9 @@ def main() -> None:
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
         text = text.replace("<!-- STEUERN -->", steuern_tabellen)
+        if "<!-- GRUNDRECHTE_" in text:
+            for name, block in grundrechte_bloecke(fragen, faelle, praxisfaelle).items():
+                text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         text = ausprobieren_ersetzen(text, a.ausprobieren)

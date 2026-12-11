@@ -192,3 +192,29 @@ a.apiref code { color: var(--accent); }
 a.apiref:hover code { text-decoration: underline; }
 .highlight a.apiref { color: inherit; }
 .highlight a.apiref:hover { text-decoration: underline dotted; }
+
+/* Seite „Grundrechte“ */
+table.grundrechte td, table.gr-zahlen td, table.gr-luecken td, table.gr-schablonen td { min-width: 8rem; font-size: 0.92rem; }
+table.grundrechte td:first-child { min-width: 11rem; }
+table.grundrechte .nr, table.gr-luecken .nr { display: inline-block; font-size: 0.8rem; color: var(--muted); }
+table.grundrechte .leer { color: var(--muted); font-style: italic; }
+table.grundrechte .grund { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--muted); }
+table.grundrechte details { margin-top: 0.3rem; font-size: 0.85rem; }
+table.grundrechte details summary { cursor: pointer; color: var(--muted); }
+table.grundrechte details ul { margin: 0.3rem 0; padding-left: 1.1rem; }
+table.gr-zahlen td:not(:first-child), table.gr-zahlen th:not(:first-child) { text-align: right; }
+.stand { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; border: 1px solid var(--muted);
+  font-size: 0.82rem; white-space: nowrap; color: var(--muted); }
+.stand.modelliert { color: var(--ja); border-color: var(--ja); }
+.stand.nur_wortlaut { color: var(--offen); border-color: var(--offen); }
+.stand.nicht_modelliert { color: var(--nein); border-color: var(--nein); }
+tr:target { background: rgba(154, 103, 0, 0.12); }
+@media (max-width: 700px) {
+  table.grundrechte, table.grundrechte tbody, table.grundrechte tr, table.grundrechte td { display: block; width: 100%; }
+  table.grundrechte thead { display: none; }
+  table.grundrechte tr { border: 1px solid var(--rule); border-radius: 4px; margin: 0.8rem 0; padding: 0.3rem 0.5rem; }
+  table.grundrechte td { border-bottom: none; padding: 0.25rem 0; min-width: 0; }
+  table.grundrechte td::before { content: attr(data-label); display: block; font-size: 0.75rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.03em; }
+  table.grundrechte td:first-child::before { display: none; }
+}

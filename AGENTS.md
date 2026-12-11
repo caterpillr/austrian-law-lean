@@ -275,7 +275,10 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    erneuern, etwa zu jedem Release). Die Zeichnung (`site/umfang.svg` für das README, die interaktive Seite
    `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
-11. **Papers** (seit 6. 12. 2026). Zwei Arten, beide deutsch, LaTeX (KOMA `scrartcl`, Libertinus),
+11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
+   11. 12. 2026 **auf Englisch und Deutsch** (Haralds Vorgabe: internationales Publikum; Plan AP 201; österreichische Begriffe bleiben
+   deutsch mit englischer Erklärung, zitierte Normtexte deutsch mit „unofficial translation“; Zahlen für beide aus
+   `tools/paper_zahlen.py`), Literatur-Papers nach Haralds Wunsch deutsch,
    Fußnotenzitate; Autoren Harald Schilly und Claude (Opus), Claude schreibt, Harald gibt die Richtung:
    * der technische Bericht über die Bibliothek in `paper/` (Anwendung: Mietvertrags-Check). Alle Zahlen
      kommen aus `tools/paper_zahlen.py` (`--axiome --issues` vor einem Release, `--pruefen` prüft); keine
@@ -288,7 +291,7 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    Jedes Paper und jede neue Fassung bekommt vor dem Tag ein Review (`reviews/<datum>-paper-<thema>.md`).
    Ein Tag `bericht-vN.M` bzw. `<kurzname>-vN.M` baut das PDF und veröffentlicht es als Release
    (`.github/workflows/paper.yml`, dazu `<name>-neueste`). **Auf aiXiv wird erst nach Haralds
-   ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`), nie mit Agentensitzungen: `--no-sessions`; Kategorie math.LO, da aiXiv keine Rechtskategorie hat, Sprache deutsch, `ai-authored`).
+   ausdrücklicher Freigabe hochgeladen** (`paper/aixiv-publish.sh`), nie mit Agentensitzungen: `--no-sessions`; Kategorie math.LO, da aiXiv keine Rechtskategorie hat, Sprache der hochgeladenen Fassung (für den Bericht: englisch), `ai-authored`).
 
 12. **Praxisfälle und Privatpersonen** (seit 7. 12. 2026). Neben den Beweisen gibt es Tests aus der echten
    Welt: entschiedene Fälle mit bekanntem Ergebnis, im Modell nachgerechnet (`AustrianLawLean/Praxisfaelle/`,
