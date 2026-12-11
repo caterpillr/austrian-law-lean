@@ -95,9 +95,11 @@ theorem teil1_veroeffentlichung :
       = .keinAllgemeinesInteresse := by
   decide
 
-/-- Die Gehaltsdaten der Mitarbeiterin: nicht öffentlich, schutzwürdiges Interesse. -/
+/-- Die Gehaltsdaten der Mitarbeiterin: nicht öffentlich, schutzwürdiges Interesse.
+    **Wertungsannahmen:** `schutzwuerdigesInteresse := Wertung.ja`, `allgemeinVerfuegbar := Wertung.nein`,
+    `nichtRueckfuehrbar := Wertung.nein`. -/
 def gehaltsdaten : Grundrecht.Datum :=
-  { schutzwuerdigesInteresse := true, allgemeinVerfuegbar := false, nichtRueckfuehrbar := false }
+  { schutzwuerdigesInteresse := .ja, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
 
 /-- Die Lage nach § 6: Geschäftsgeheimnis (Kalkulation) und Gehaltsdaten, beides überwiegt, nur ein Teil
     (die Anlagen) betroffen. -/
@@ -106,15 +108,20 @@ def anlagen : Lage :=
     erforderlichUndVerhaeltnismaessig := true, nurTeil := true }
 
 /-- Teil 2: Annas Antrag bei der Stadt. Sie bekommt den Teil ohne die Anlagen. Wäre die Kalkulation
-    nicht geheim und die Gehaltsdaten allgemein verfügbar, bekäme sie alles; ist die Teilauskunft nicht
-    möglich, schreibt das Gesetz keine vor. -/
+    nicht geheim und die Gehaltsdaten allgemein verfügbar, bekäme sie alles; bliebe bei den Gehaltsdaten
+    ohne Kalkulation das schutzwürdige Interesse offen (`Wertung.offen`), liefert das Modell ehrlich
+    `Ausgang.offenGeheimhaltung` (nie `Ausgang.voll`); ist die Teilauskunft nicht möglich, schreibt das
+    Gesetz keine vor. -/
 theorem teil2_teilzugang :
     Zugang.entscheide (.verwaltung (some 12000)) { geheim := anlagen } = .teilweise ∧
     Zugang.entscheide (.verwaltung (some 12000)) { geheim := anlagen, teilauskunftMoeglich := false }
       = .teilauskunftNichtGeschuldet ∧
     Zugang.entscheide (.verwaltung (some 12000))
-      { geheim := { anlagen with z7 := { personenbezogen := some { gehaltsdaten with allgemeinVerfuegbar := true },
+      { geheim := { anlagen with z7 := { personenbezogen := some { gehaltsdaten with allgemeinVerfuegbar := .ja },
                                           ueberwiegt := true } } } = .voll ∧
+    Zugang.entscheide (.verwaltung (some 12000))
+      { geheim := { anlagen with z7 := { personenbezogen := some { gehaltsdaten with schutzwuerdigesInteresse := .offen },
+                                          ueberwiegt := true } } } = .offenGeheimhaltung ∧
     Zugang.entscheide (.verwaltung (some 12000)) { geheim := { anlagen with nurTeil := false } }
       = .verweigertGeheimhaltung ∧
     Zugang.entscheide (.verwaltung (some 12000)) { zustaendig := false } = .weiterleiten := by
