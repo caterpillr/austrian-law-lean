@@ -17210,6 +17210,248 @@
       "notiz": "Abs 1 und 2 zitiert; Vorfassungen NOR12064605 (Fassung 1. 1. 1996) und NOR12065686 (Fassung 1. 1. 1997) und NOR40122076 (Fassung 1. 11. 2010) zum Abs 2 zitiert"
     },
     {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "NOR40249161",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 2 Z 1 zitiert"
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40021220",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40249190",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40249191",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40218277",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "Satz 2 und 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40249193",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40218279",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40109877",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40155495",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40155501",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40155502",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ],
+      "notiz": "Abs 1 und 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40262481",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40262482",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "Abs 1 Satz 2 und 3, Abs 5 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40113024",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ]
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40155503",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40249194",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "historisch": [
+        "NOR40113026",
+        "NOR40218287"
+      ],
+      "notiz": "Abs 1, Abs 2 Z 1 bis 5, Abs 3 Z 4 und Schluss zitiert; Altfassungen bis 30. 11. 2019 (NOR40113026) und bis 31. 12. 2022 (NOR40218287) für die Spannung zu VwGH 2012/11/0150"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40155504",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "Abs 1, Abs 2 Satz 1, Abs 3 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40218289",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 1 zitiert"
+    },
+    {
+      "kurz": "HGG 2001",
+      "gesetzesnummer": "20001214",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40262484",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 und 3 zitiert"
+    },
+    {
+      "kurz": "Finanzielle Ansprüche der Anspruchsberechtigten 2026",
+      "gesetzesnummer": "20013253",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40280188",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean",
+        "AustrianLawLean/HGG/Familienunterhalt.lean",
+        "AustrianLawLean/Faelle/Einrueckung.lean"
+      ],
+      "notiz": "Beträge ab 1. 7. 2026 (BGBl. II Nr. 220/2026); Vorgängerin BGBl. II Nr. 84/2025 (nur als BGBl. im RIS) im Modul als feststellung2025"
+    },
+    {
+      "kurz": "Finanzielle Ansprüche der Anspruchsberechtigten 2026",
+      "gesetzesnummer": "20013253",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280189",
+      "dateien": [
+        "AustrianLawLean/HGG/Bezuege.lean"
+      ]
+    },
+    {
       "kurz": "APSG",
       "gesetzesnummer": "10008788",
       "art": "§",
@@ -52693,6 +52935,30 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ZDG/Dauer.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §32",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HGG 2001 §23",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HGG/Familienunterhalt.lean"
       ]
     },
     {
