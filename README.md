@@ -65,6 +65,7 @@ Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen geg
 - [Was bisher erfasst ist](https://dev.harald.schil.ly/austrian-law-lean/inhalt.html): alle Module, je Gesetz eine Seite mit Bestimmungen und Sätzen
 - [Befunde](https://dev.harald.schil.ly/austrian-law-lean/befunde.html): was die Formalisierung über das Recht zeigt
 - [Spannungen](https://dev.harald.schil.ly/austrian-law-lean/spannungen.html): wo Wortlaut, Rechtsprechung und Materialien auseinandergehen
+- [Abläufe als Diagramme](https://dev.harald.schil.ly/austrian-law-lean/dot.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
 - [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
 - [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
 

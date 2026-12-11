@@ -70,6 +70,7 @@ SEITEN = [
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
     ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
+    ("site/dot.md", "dot.html", "Abläufe als Diagramme"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
@@ -81,7 +82,7 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "dot.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -92,6 +93,8 @@ def link(href: str, basis: str = "") -> str:
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
+    if re.fullmatch(r"dot/[a-z0-9-]+\.(?:dot|svg)", pfad):  # Ausgaben von tools/dot_export.sh, der Bau kopiert sie
+        return basis + pfad
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
         return (basis + href) if not href.startswith("../") else href
     for quelle, ausgabe, _ in SEITEN:
@@ -805,6 +808,7 @@ FRAGEN_GRUPPE = {
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "Lenkberechtigung": 6, "Gleichheit": 7,
+    "Pflichten": 4,
 }
 
 
@@ -1241,6 +1245,57 @@ def umfang_karte_block() -> str:
     return umfang_karte.interaktiv(umfang, stand)
 
 
+
+# --- Seite „Abläufe als Diagramme“ (AP 200): DOT-Texte und Lean-Auszüge aus den Dateien -----------
+
+DOT_DATEI = re.compile(r"[a-z0-9-]+")
+DEKLARATION = r"(?:(?:private|protected|noncomputable)\s+)*(?:def|theorem|structure|inductive|abbrev|instance|example|lemma)\s+"
+
+
+def dot_text(name: str) -> str:
+    """Der DOT-Text `site/dot/<name>.dot` als einfacher Codeblock (ohne Hervorhebung). Eine fehlende Datei ist ein Fehler."""
+    datei = ROOT / "site" / "dot" / f"{name}.dot"
+    if not DOT_DATEI.fullmatch(name) or not datei.exists():
+        API_FEHLER.append(f"dot.md: DOT-Datei site/dot/{name}.dot fehlt (tools/dot_export.sh)")
+        return ""
+    return f'<div class="highlight"><pre>{html.escape(datei.read_text(encoding="utf-8").rstrip())}</pre></div>'
+
+
+def lean_auszug(spec: str) -> str:
+    """Auszug aus einer Lean-Datei: `Datei#name1,name2@` liefert die Deklarationen `name1`, `name2` (ab der Zeile mit
+    `def`/`theorem`/… bis zur nächsten Leerzeile, ohne Docstring; `@`: nur die Aussage ohne Beweis) als hervorgehobenen Code. Eine Deklaration, die es nicht
+    gibt, ist ein Fehler, damit die Seite nicht veraltet."""
+    datei, _, namen = spec.partition("#")
+    pfad = ROOT / datei
+    if not pfad.exists():
+        API_FEHLER.append(f"dot.md: Lean-Datei {datei} fehlt")
+        return ""
+    zeilen = pfad.read_text(encoding="utf-8").splitlines()
+    teile: list[str] = []
+    for name in namen.split(","):
+        nur_aussage = name.strip().endswith("@")  # `name@`: nur die Aussage, der Beweis wird durch „…“ ersetzt
+        name = name.strip().rstrip("@")
+        muster = re.compile(DEKLARATION + re.escape(name.strip()) + r"(?![A-Za-z0-9_'.])")
+        start = next((i for i, z in enumerate(zeilen) if muster.match(z)), None)
+        if start is None:
+            API_FEHLER.append(f"dot.md: Deklaration {name.strip()} nicht in {datei}")
+            continue
+        ende = start + 1
+        while ende < len(zeilen) and zeilen[ende].strip():
+            ende += 1
+        auszug = "\n".join(zeilen[start:ende])
+        if nur_aussage and ":=" in auszug:
+            auszug = auszug.split(":=", 1)[0].rstrip() + " := …"
+        teile.append(auszug)
+    return lean_html("\n\n".join(teile))
+
+
+def dot_platzhalter(text: str) -> str:
+    """Ersetzt `<!-- DOT:name -->` durch den DOT-Text und `<!-- LEAN:Datei#namen -->` durch den Lean-Auszug."""
+    text = re.sub(r"<!-- DOT:([^ ]+) -->", lambda m: dot_text(m.group(1)), text)
+    return re.sub(r"<!-- LEAN:([^ ]+) -->", lambda m: lean_auszug(m.group(1)), text)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("ausgabe", type=Path, nargs="?")
@@ -1276,6 +1331,8 @@ def main() -> None:
         shutil.copy(ROOT / "stand.json", aus / "stand.json")
         if (ROOT / "site" / "umfang.svg").exists():
             shutil.copy(ROOT / "site" / "umfang.svg", aus / "umfang.svg")
+        if (ROOT / "site" / "dot").is_dir():  # Diagramme der Seite dot.html (tools/dot_export.sh)
+            shutil.copytree(ROOT / "site" / "dot", aus / "dot", dirs_exist_ok=True)
 
     fragen = fragen_seiten(hat_docs)
     faelle = sammlung_eintraege(hat_docs, "Faelle", "faelle", "Sachverhalt", "faelle.html", "Fälle")
@@ -1303,6 +1360,8 @@ def main() -> None:
         text = text.replace("<!-- FRAGEN -->", themen_karten_md(fragen, ("Fragenseite", "Fragenseiten")))
         text = text.replace("<!-- FAELLE -->", themen_karten_md(faelle, ("Fall", "Fälle")))
         text = text.replace("<!-- PRAXISFAELLE -->", themen_karten_md(praxisfaelle, ("Praxisfall", "Praxisfälle")))
+        if "<!-- DOT:" in text or "<!-- LEAN:" in text:
+            text = dot_platzhalter(text)
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))

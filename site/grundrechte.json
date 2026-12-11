@@ -56,6 +56,7 @@
   "BVG/Gesetzgebung.lean": "Gesetzgebungsverfahren (Titel: Der Weg der Bundesgesetzgebung, Art 31, 41 bis 49 B-VG)",
   "BVG/Kompetenz.lean": "Kompetenzverteilung (Titel: Generalklausel, Art 15 Abs 1 B-VG)",
   "BVG/Verfassungsgesetz.lean": "Beschluss eines Verfassungsgesetzes im Nationalrat (Titel: Art 44 Abs 1 B-VG)",
+  "EMRK/EingriffAblauf.lean": "Darstellung der Eingriffsprüfung von EMRK/Eingriff.lean als Diagramm, ohne eigene Bestimmung (Titel: Die Eingriffsprüfung als Diagramm)",
   "EMRK/Garantien.lean": "Hilfsmodul für Kataloge von Garantien (Titel: Katalog von Garantien)"
  },
  "kataloge": [

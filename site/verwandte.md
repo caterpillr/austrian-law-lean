@@ -299,7 +299,7 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   dem RIS kommen nur hier vor. Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den
   Lean-Code, und Lean lässt sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone
   (Partei, Handlung, Frist, Folge, Ausgang erfüllt, verletzt oder offen) bauen wir in Lean selbst, mit Beweisen über Eindeutigkeit
-  und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen wird eine eigene Seite. Der Solver-Ansatz zeigt, was wir
+  und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen ist umgesetzt (AP 200, Seite [Abläufe als Diagramme](dot.md), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung). Der Solver-Ansatz zeigt, was wir
   zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa durch Prüfen über endliche Bereiche mit decide).
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.

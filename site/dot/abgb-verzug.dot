@@ -1,0 +1,17 @@
+digraph "§ 918 Abs 1 ABGB: Erfüllung, Nachfrist, Rücktritt" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="§ 918 Abs 1 ABGB: Erfüllung, Nachfrist, Rücktritt"; labelloc=t; fontname="Helvetica";
+  "leistungOffen" [label="Leistung offen\nFrist bis 31. 3. 2027", fillcolor="#dbe9f7"];
+  "rechtzeitig" [label="zur gehörigen Zeit erfüllt\n(Abs 1 nicht anwendbar)", fillcolor="#c7e9c0", peripheries=2];
+  "nachfristFehlt" [label="nicht zur gehörigen Zeit erfüllt\n(Abs 1), keine Nachfrist", fillcolor="#f2f2f2"];
+  "nachfristLaeuft" [label="Nachfrist läuft\nvom 6. 4. 2027 bis 20. 4. 2027", fillcolor="#f2f2f2"];
+  "nachgeholt" [label="in der Nachfrist nachgeholt\n(kein Rücktritt)", fillcolor="#c7e9c0", peripheries=2];
+  "fruchtlos" [label="Nachfrist fruchtlos abgelaufen\nRücktritt, wenn entgeltlich,\nangemessen und angedroht (Wertungen)", fillcolor="#f4b6b6", peripheries=2, penwidth=3];
+  "leistungOffen" -> "rechtzeitig" [label="Erfüllung bis 31. 3. 2027"];
+  "leistungOffen" -> "nachfristFehlt" [label="Fristablauf 31. 3. 2027\nohne Erfüllung, kein Hinderungsgrund", style=dashed];
+  "nachfristFehlt" -> "nachfristLaeuft" [label="Nachfrist gesetzt und Rücktritt\nangedroht (6. 4. 2027)"];
+  "nachfristLaeuft" -> "nachgeholt" [label="Erfüllung bis 20. 4. 2027"];
+  "nachfristLaeuft" -> "fruchtlos" [label="Fristablauf 20. 4. 2027\nohne Erfüllung, kein Hinderungsgrund", style=dashed];
+}
