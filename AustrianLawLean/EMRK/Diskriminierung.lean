@@ -1,0 +1,302 @@
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Verbot der Benachteiligung (Art 14 EMRK)
+
+Fassung: RIS, 10. Dezember 2026 (AP 191, Lauf 2), CC BY 4.0. Europäische Menschenrechtskonvention (Gesetzesnummer 10000308): Art 14
+`NOR12016945`; zum Rang (§ 0 der Konvention, `NOR40233921`): „1. Verfassungsbestimmung: Die Europäische Menschenrechtskonvention und das
+1. Zusatzprotokoll sind gemäß BVG BGBl. Nr. 59/1964 mit Verfassungsrang ausgestattet.“
+
+* **Art 14 EMRK:** „Artikel 14 – Verbot der Benachteiligung Der Genuß der in der vorliegenden Konvention festgelegten Rechte und Freiheiten
+  ist ohne Benachteiligung zu gewährleisten, die insbesondere im Geschlecht, in der Rasse, Hautfarbe, Sprache, Religion, in den politischen
+  oder sonstigen Anschauungen, in nationaler oder sozialer Herkunft, in der Zugehörigkeit zu einer nationalen Minderheit, im Vermögen, in
+  der Geburt oder im sonstigen Status begründet ist.“
+
+Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+VfGH (abgefragt: `ris.py judikatur "EMRK Art14" --gericht Vfgh`, 49 Treffer, die ersten zehn Rechtssätze im Volltext gelesen):
+
+* **VfGH G230/2021** (ECLI:AT:VFGH:2022:G230.2021, 30. 6. 2022), im Wortlaut: „Nur besonders schwerwiegende Gründe vermögen eine gesetzliche
+  Ungleichbehandlung zu rechtfertigen, die an diskriminierungsverdächtigen Merkmalen anknüpft, wie sie in Art7 Abs1 Satz 2 B-VG oder auch in
+  Art14 EMRK enthalten sind. Ebenso müssen nach der Rsp des EGMR und des VfGH besonders schwerwiegende Gründe vorliegen, um eine am Geschlecht
+  oder an der sexuellen Orientierung anknüpfende Differenzierung nicht als Diskriminierung und damit Verletzung des Art14 EMRK iVm einem
+  einschlägigen Konventionsrecht, insbesondere Art8 EMRK, zu erweisen.“ Das trägt im Modell zweierlei: den strengeren Maßstab bei den
+  genannten Merkmalen (`Massstab.besondersSchwerwiegend`) und die Verbindung mit einem Konventionsrecht (`Sachverhalt.konventionsrecht`).
+* **VfGH E4248/2017 ua** (ECLI:AT:VFGH:2018:E4248.2017, 10. 10. 2018, zu § 35 Abs 2 AsylG): „Keine Bedenken im Hinblick auf Art14 iVm Art8
+  EMRK sowie das Recht auf Gleichbehandlung von Fremden untereinander: Der VfGH kann in der Differenzierung zwischen Asylberechtigten und
+  subsidiär Schutzberechtigten keine unsachliche Ungleichbehandlung erblicken, zumal zwischen diesen Gruppen im ausreichenden Maße
+  Unterschiede bestehen, die eine Differenzierung zu rechtfertigen vermögen.“ Der Rechtssatz prüft zuerst, ob sich beide Gruppen „in im
+  Wesentlichen vergleichbaren Lebenssituationen befinden“, und dann, ob Unterschiede die Differenzierung rechtfertigen: das ist die Folge
+  Vergleichbarkeit, Differenzierung, Rechtfertigung des Modells (`Sachverhalt.vergleichbar`, `Sachverhalt.rechtfertigung`).
+* **VfGH G229/2023 ua** (ECLI:AT:VFGH:2024:G229.2023, 12. 12. 2024): „Die antragstellenden Parteien lassen offen, in Bezug auf welches
+  Konventionsrecht die von ihnen behauptete Diskriminierung vorliegen soll.“ (zur Rüge nach Art 14 EMRK und Art 21 GRC; die Rüge ging ins
+  Leere). Das stützt nur, dass der VfGH nach dem Konventionsrecht fragt, mit dem Art 14 zusammen geprüft wird. **Lehre**, nicht Inhalt dieser
+  Rechtssätze: Art 14 hat keinen eigenen Anwendungsbereich (akzessorisch). Der Wortlaut „Der Genuß der in der vorliegenden Konvention
+  festgelegten Rechte und Freiheiten“ trägt das, ob das Konventionsrecht dabei verletzt sein muss (die Lehre sagt: nein, es genügt, dass die
+  Sache in seinen Anwendungsbereich fällt), ist hier **nicht gelesen** und steht als Wertung `konventionsrecht`.
+
+EGMR-Entscheidungen sind über `ris.py` nicht abrufbar und nicht vorausgesetzt.
+
+## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
+
+Alle Stufen, die eine Auslegung verlangen, sind `Wertung` mit der Voreinstellung `offen`: ob ein Konventionsrecht betroffen ist
+(`konventionsrecht`), ob ein nicht genanntes Merkmal ein „sonstiger Status“ ist (`Anknuepfung.sonstigerStatus`), ob die Sachverhalte vergleichbar
+sind (`vergleichbar`) und ob die Differenzierung gerechtfertigt ist (`rechtfertigung`). Tatsache ist nur, **ob** der Staat unterscheidet
+(`differenziert`). Das Ergebnis hat den Ausgang `Ergebnis.offen` mit der Stufe, an der es hängt.
+
+**Geschlossene und offene Liste:** Art 14 EMRK zählt Merkmale „insbesondere“ auf; die Liste ist offen („oder im sonstigen Status“). Das Modell
+führt die genannten Merkmale als geschlossene Aufzählung (`Merkmal`) und alles andere als `Anknuepfung.sonstigerStatus` mit einer Wertung, ob es ein
+Status ist. **Aus „nicht in der Liste“ folgt nie „erlaubt“:** Ein nicht genanntes Merkmal, dessen Statuseigenschaft offen ist, ergibt `offen`;
+ist sie verneint, ist Art 14 nicht einschlägig (`nichtBetroffen`), was nichts über andere Normen sagt; und `erlaubt` gibt es nur bei einer
+bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
+
+## Befunde
+
+* **Ohne Konventionsrecht kein Art 14 (`ohne_konventionsrecht_nichtBetroffen`):** Ist kein Konventionsrecht betroffen, ist Art 14 nicht
+  einschlägig; das Ergebnis `nichtBetroffen` ist weder „erlaubt“ noch „verboten“.
+* **Die offene Liste verhält sich wie die geschlossene (`sonstiger_status_wie_genannt`):** Ist ein nicht genanntes Merkmal ein Status (`ja`),
+  ergibt sich dasselbe Verbot, dieselbe Offenheit und dieselbe Unanwendbarkeit wie bei einem genannten Merkmal; verschieden ist nur der
+  Maßstab bei „erlaubt“: Für die genannten Merkmale stützt G230/2021 die besonders schwerwiegenden Gründe, für den sonstigen Status ist der
+  Maßstab hier nicht gelesen (`Massstab.ungeklaert`).
+* **Erlaubt nur mit Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`):** `erlaubt` setzt eine bejahte Rechtfertigung voraus; weder ein
+  fehlendes Merkmal noch eine offene Wertung macht eine Differenzierung „erlaubt“.
+* **Eine getroffene Entscheidung kippt nicht (`pruefe_bestimmt_bleibt`):** Ist das Ergebnis bei offenen Wertungen schon entschieden, bleibt
+  es bei jeder Entscheidung der offenen Wertungen gleich, bis auf den Grund (welche Stufe zuerst scheitert).
+
+## Nicht modelliert
+
+* Die Lehre des EGMR zu den Merkmalen im Einzelnen (unterschiedlich strenge Maßstäbe je Merkmal, „Status“ als persönliches Merkmal), mittelbare
+  Diskriminierung, Beweislast, positive Maßnahmen. Protokoll Nr. 12 (allgemeines Diskriminierungsverbot): im RIS nicht gefunden, ob Österreich
+  es ratifiziert hat, ist nicht geprüft.
+* Das Verhältnis zu Art 7 B-VG und zum BVG gegen rassische Diskriminierung steht in `BVG/Gleichheit.lean` (dort ist Art 14 die
+  Schranke der Staatsbürger-Vorrechte).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EMRK.Diskriminierung
+
+open Grundlagen.Wertung
+
+/-- Die in Art 14 EMRK ausdrücklich genannten Merkmale (geschlossene Aufzählung des Wortlauts „im Geschlecht, in der Rasse, Hautfarbe,
+    Sprache, Religion, in den politischen oder sonstigen Anschauungen, in nationaler oder sozialer Herkunft, in der Zugehörigkeit zu einer
+    nationalen Minderheit, im Vermögen, in der Geburt“). Der „sonstige Status“ steht in `Anknuepfung.sonstigerStatus`. -/
+inductive Merkmal where
+  | geschlecht
+  | rasse
+  | hautfarbe
+  | sprache
+  | religion
+  | politischeAnschauung
+  | sonstigeAnschauung
+  | nationaleHerkunft
+  | sozialeHerkunft
+  | nationaleMinderheit
+  | vermoegen
+  | geburt
+  deriving DecidableEq, Repr
+
+/-- Woran die Differenzierung anknüpft: an ein genanntes Merkmal oder an ein anderes Merkmal, dessen Statuseigenschaft eine Wertung ist.
+    Art 14 ist offen formuliert („insbesondere“, „oder im sonstigen Status“): Ein Merkmal außerhalb der Liste ist nicht „erlaubt“, sondern
+    es hängt an der Wertung, ob es ein „Status“ ist. -/
+inductive Anknuepfung where
+  /-- Ein in Art 14 genanntes Merkmal. -/
+  | genannt (m : Merkmal)
+  /-- Ein nicht genanntes Merkmal; die Wertung sagt, ob es ein „sonstiger Status“ im Sinn des Art 14 ist. -/
+  | sonstigerStatus (istStatus : Wertung)
+  deriving DecidableEq, Repr
+
+/-- Die Statuseigenschaft der Anknüpfung: ein genanntes Merkmal ist ein Status (`ja`), sonst entscheidet die Wertung. -/
+def Anknuepfung.statusWertung : Anknuepfung → Wertung
+  | .genannt _ => .ja
+  | .sonstigerStatus w => w
+
+/-- Maßstab der Rechtfertigung. -/
+inductive Massstab where
+  /-- „Nur besonders schwerwiegende Gründe“ (VfGH G230/2021 für die Merkmale des Art 7 Abs 1 Satz 2 B-VG und des Art 14 EMRK). -/
+  | besondersSchwerwiegend
+  /-- Der Maßstab ist für diese Anknüpfung nicht gelesen (nicht genanntes Merkmal). -/
+  | ungeklaert
+  deriving DecidableEq, Repr
+
+/-- Der Maßstab nach der Anknüpfung: besonders schwerwiegende Gründe für die genannten Merkmale (G230/2021), sonst ungeklärt. -/
+def Anknuepfung.massstab : Anknuepfung → Massstab
+  | .genannt _ => .besondersSchwerwiegend
+  | .sonstigerStatus _ => .ungeklaert
+
+/-- Ein Sachverhalt für Art 14 EMRK. -/
+structure Sachverhalt where
+  /-- Ist der „Genuß“ eines Konventionsrechts betroffen (Anwendungsbereich eines Rechts der Konvention, etwa Art 8 EMRK)? -/
+  konventionsrecht : Wertung := .offen
+  /-- Woran die Differenzierung anknüpft. Keine Voreinstellung: Wer sie nicht kennt, gibt `sonstigerStatus .offen` an. -/
+  anknuepfung : Anknuepfung
+  /-- Unterscheidet die Maßnahme zwischen Personen (Tatsache, vom Aufrufer dem Fall entnommen)? -/
+  differenziert : Bool
+  /-- Befinden sich die Gruppen in vergleichbaren Lagen (Vergleichsgruppe; „im Wesentlichen vergleichbaren Lebenssituationen“, E4248/2017)? -/
+  vergleichbar : Wertung := .offen
+  /-- Ist die Differenzierung gerechtfertigt (bei genannten Merkmalen: durch besonders schwerwiegende Gründe)? -/
+  rechtfertigung : Wertung := .offen
+  deriving DecidableEq, Repr
+
+/-- Die Stufen der Prüfung. -/
+inductive Stufe where
+  | konventionsrecht
+  | status
+  | vergleichbarkeit
+  | rechtfertigung
+  deriving DecidableEq, Repr
+
+/-- Warum Art 14 nicht einschlägig ist. -/
+inductive KeinFall where
+  /-- Kein Konventionsrecht betroffen. -/
+  | keinKonventionsrecht
+  /-- Das Merkmal ist kein „Status“. -/
+  | keinStatus
+  /-- Es wird nicht unterschieden. -/
+  | keineDifferenzierung
+  /-- Die Gruppen sind nicht vergleichbar. -/
+  | nichtVergleichbar
+  deriving DecidableEq, Repr
+
+/-- Ergebnis der Prüfung nach Art 14 EMRK. -/
+inductive Ergebnis where
+  /-- Art 14 ist nicht einschlägig; das heißt weder „verboten“ noch „erlaubt“ (andere Normen bleiben). -/
+  | nichtBetroffen (grund : KeinFall)
+  /-- Benachteiligung ohne ausreichende Rechtfertigung: verboten. -/
+  | verboten
+  /-- Die Differenzierung ist gerechtfertigt (nach dem genannten Maßstab); die Rechtfertigung ist die bejahte Wertung. -/
+  | erlaubt (massstab : Massstab)
+  /-- Nicht entschieden; die Stufe, an der es hängt. Weder „verboten“ noch „erlaubt“. -/
+  | offen (stufe : Stufe)
+  deriving DecidableEq, Repr
+
+/-- Kern der Prüfung: die Wertungen (Konventionsrecht `k`, Status `st`, Vergleichbarkeit `v`, Rechtfertigung `r`), die Tatsache `d`
+    (Differenzierung) und der Maßstab `m` der Anknüpfung. Getrennt von `pruefe`, damit die Monotonie über wenige Größen bewiesen werden kann. -/
+def kern (k st v r : Wertung) (d : Bool) (m : Massstab) : Ergebnis :=
+  if k = .nein then .nichtBetroffen .keinKonventionsrecht
+  else if st = .nein then .nichtBetroffen .keinStatus
+  else if d = false then .nichtBetroffen .keineDifferenzierung
+  else if v = .nein then .nichtBetroffen .nichtVergleichbar
+  else if k = .offen then .offen .konventionsrecht
+  else if st = .offen then .offen .status
+  else if v = .offen then .offen .vergleichbarkeit
+  else match r with
+    | .ja => .erlaubt m
+    | .nein => .verboten
+    | .offen => .offen .rechtfertigung
+
+/-- Art 14 EMRK. **Reihenfolge:** Ein feststehendes `nein` einer Stufe (kein Konventionsrecht, kein Status, keine Differenzierung, nicht
+    vergleichbar) macht Art 14 unanwendbar, auch wenn andere Stufen offen sind. Sonst ist das Ergebnis offen an der ersten offenen Stufe
+    (Konventionsrecht, Status, Vergleichbarkeit). Erst wenn alle Anwendungsvoraussetzungen `ja` sind, entscheidet die Rechtfertigung (`ja`: erlaubt
+    mit dem Maßstab der Anknüpfung; `nein`: verboten; `offen`: offen). Bei entschiedenen Wertungen gibt es nie `offen`. -/
+def pruefe (s : Sachverhalt) : Ergebnis :=
+  kern s.konventionsrecht s.anknuepfung.statusWertung s.vergleichbar s.rechtfertigung s.differenziert s.anknuepfung.massstab
+
+/-! ## Sätze -/
+
+/-- Ein Beispielsachverhalt: Art 8 EMRK betroffen, Unterscheidung nach dem Geschlecht, vergleichbare Lagen (alle Wertungen entschieden, die
+    Rechtfertigung noch nicht). -/
+def beispiel : Sachverhalt :=
+  { konventionsrecht := .ja, anknuepfung := .genannt .geschlecht, differenziert := true, vergleichbar := .ja }
+
+/-- **Akzessorietät (Wortlaut „Genuß der in der vorliegenden Konvention festgelegten Rechte und Freiheiten“):** Ist kein Konventionsrecht
+    betroffen (`nein`), ist Art 14 nicht einschlägig, was auch immer sonst feststeht oder offen ist. -/
+theorem ohne_konventionsrecht_nichtBetroffen (s : Sachverhalt) (h : s.konventionsrecht = .nein) :
+    pruefe s = .nichtBetroffen .keinKonventionsrecht := by
+  simp [pruefe, kern, h]
+
+/-- **Erlaubt nur mit Rechtfertigung:** Ein Ergebnis `erlaubt` gibt es nur, wenn die Rechtfertigung bejaht ist; nicht aus einem fehlenden oder
+    unbekannten Merkmal, nicht aus einer offenen Wertung. -/
+theorem erlaubt_nur_mit_rechtfertigung (s : Sachverhalt) (m : Massstab) (h : pruefe s = .erlaubt m) :
+    s.rechtfertigung = .ja := by
+  obtain ⟨k, a, d, v, r⟩ := s
+  simp only [pruefe] at h ⊢
+  generalize a.statusWertung = st at h
+  generalize a.massstab = ms at h
+  cases k <;> cases st <;> cases v <;> cases r <;> cases d <;> simp_all [kern]
+
+/-- **Die offene Liste verhält sich wie die geschlossene:** Ist ein nicht genanntes Merkmal ein „Status“ (`ja`), kommt dasselbe Ergebnis heraus
+    wie bei einem genannten Merkmal, bis auf den Maßstab bei `erlaubt`. Es gibt also keine Lücke, durch die ein Merkmal „nicht in der Liste“
+    zu einem anderen Ausgang führt als ein genanntes. -/
+theorem sonstiger_status_wie_genannt (s : Sachverhalt) (m : Merkmal) :
+    (pruefe { s with anknuepfung := .sonstigerStatus .ja } = .verboten ↔ pruefe { s with anknuepfung := .genannt m } = .verboten) ∧
+    (∀ st, pruefe { s with anknuepfung := .sonstigerStatus .ja } = .offen st ↔
+      pruefe { s with anknuepfung := .genannt m } = .offen st) ∧
+    (∀ g, pruefe { s with anknuepfung := .sonstigerStatus .ja } = .nichtBetroffen g ↔
+      pruefe { s with anknuepfung := .genannt m } = .nichtBetroffen g) := by
+  obtain ⟨k, a, d, v, r⟩ := s
+  simp only [pruefe, Anknuepfung.statusWertung, Anknuepfung.massstab]
+  refine ⟨?_, fun st => ?_, fun g => ?_⟩ <;>
+    cases k <;> cases v <;> cases r <;> cases d <;> simp [kern]
+
+/-- Nicht-Leerheit: `erlaubt` mit dem strengen Maßstab (genanntes Merkmal), mit dem ungeklärten (sonstiger Status), `verboten`, jede
+    Unanwendbarkeit und jedes `offen` sind erreichbar. -/
+example :
+    pruefe { beispiel with rechtfertigung := .ja } = .erlaubt .besondersSchwerwiegend ∧
+    pruefe { beispiel with anknuepfung := .sonstigerStatus .ja, rechtfertigung := .ja } = .erlaubt .ungeklaert ∧
+    pruefe { beispiel with rechtfertigung := .nein } = .verboten ∧
+    pruefe { beispiel with rechtfertigung := .offen } = .offen .rechtfertigung ∧
+    pruefe { beispiel with konventionsrecht := .nein } = .nichtBetroffen .keinKonventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .sonstigerStatus .nein } = .nichtBetroffen .keinStatus ∧
+    pruefe { beispiel with differenziert := false } = .nichtBetroffen .keineDifferenzierung ∧
+    pruefe { beispiel with vergleichbar := .nein } = .nichtBetroffen .nichtVergleichbar ∧
+    pruefe { beispiel with konventionsrecht := .offen } = .offen .konventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .sonstigerStatus .offen } = .offen .status ∧
+    pruefe { beispiel with vergleichbar := .offen } = .offen .vergleichbarkeit := by
+  decide
+
+/-- Ein feststehendes `nein` schlägt eine offene Stufe: Ohne Differenzierung ist Art 14 nicht einschlägig, auch wenn das Konventionsrecht
+    offen ist. -/
+example : pruefe { beispiel with konventionsrecht := .offen, differenziert := false } = .nichtBetroffen .keineDifferenzierung := by
+  decide
+
+/-- **Nicht aus der Liste:** Ein nicht genanntes Merkmal mit offener Statuseigenschaft und offener Rechtfertigung ist offen, nie „erlaubt“;
+    selbst mit bejahter Rechtfertigung bleibt die Statusfrage offen. -/
+example :
+    pruefe { beispiel with anknuepfung := .sonstigerStatus .offen, rechtfertigung := .offen } = .offen .status ∧
+    pruefe { beispiel with anknuepfung := .sonstigerStatus .offen, rechtfertigung := .ja } = .offen .status := by
+  decide
+
+/-- Eine Verfeinerung der Wertungen eines Sachverhalts (die Tatsache `differenziert` ist gleich, jede Wertung bleibt oder wird entschieden). -/
+def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
+  Wertung.Verfeinert s.konventionsrecht s'.konventionsrecht ∧ s.differenziert = s'.differenziert ∧ Wertung.Verfeinert s.vergleichbar s'.vergleichbar ∧
+  Wertung.Verfeinert s.rechtfertigung s'.rechtfertigung ∧
+  (match s.anknuepfung, s'.anknuepfung with
+   | .genannt m, .genannt m' => m = m'
+   | .sonstigerStatus w, .sonstigerStatus w' => Wertung.Verfeinert w w'
+   | _, _ => False)
+
+/-- Gleich bis auf den Grund: Dasselbe Ergebnis, bei `nichtBetroffen` auch mit anderem Grund; `verboten` und `erlaubt` müssen übereinstimmen.
+    `offen` ist hier nie gleich (die Voraussetzung der Sätze, dass das erste Ergebnis nicht `offen` ist, schließt es aus, und ein `offen` als zweites Ergebnis zählt nicht als gleich). -/
+def Ergebnis.GleichBisAufGrund (e e' : Ergebnis) : Prop :=
+  match e, e' with
+  | .nichtBetroffen _, .nichtBetroffen _ => True
+  | .verboten, .verboten => True
+  | .erlaubt m, .erlaubt m' => m = m'
+  | _, _ => False
+
+/-- Monotonie des Kerns: Entscheidet man offene Wertungen, bleibt ein entschiedenes Ergebnis gleich (bis auf den Grund). -/
+theorem kern_bestimmt_bleibt {k k' st st' v v' r r' : Wertung} {d : Bool} {m : Massstab}
+    (hk : Wertung.Verfeinert k k') (hs : Wertung.Verfeinert st st') (hv : Wertung.Verfeinert v v') (hr : Wertung.Verfeinert r r')
+    (hb : ∀ x, kern k st v r d m ≠ .offen x) : (kern k st v r d m).GleichBisAufGrund (kern k' st' v' r' d m) := by
+  unfold Wertung.Verfeinert at hk hs hv hr
+  cases k <;> cases k' <;> simp at hk <;> cases st <;> cases st' <;> simp at hs <;> cases v <;> cases v' <;> simp at hv <;>
+    cases r <;> cases r' <;> simp at hr <;> cases d <;> simp_all [kern, Ergebnis.GleichBisAufGrund]
+
+/-- **Monotonie (eine getroffene Entscheidung kippt nie):** Ist das Ergebnis bei offenen Wertungen schon entschieden (nicht `offen`),
+    ergibt jede Entscheidung der offenen Wertungen dasselbe Ergebnis, bis auf den Grund einer Unanwendbarkeit. -/
+theorem pruefe_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s') (hb : ∀ st, pruefe s ≠ .offen st) :
+    (pruefe s).GleichBisAufGrund (pruefe s') := by
+  obtain ⟨k, a, d, v, r⟩ := s
+  obtain ⟨k', a', d', v', r'⟩ := s'
+  obtain ⟨h1, h2, h3, h4, h5⟩ := h
+  simp only at h1 h2 h3 h4 h5
+  subst h2
+  rcases a with m | w <;> rcases a' with m' | w' <;> simp only [] at h5
+  · subst h5
+    exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
+  · exact kern_bestimmt_bleibt h1 h5 h3 h4 hb
+
+end AustrianLawLean.EMRK.Diskriminierung
