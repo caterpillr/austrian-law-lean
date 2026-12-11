@@ -74,7 +74,7 @@ Keine Funde.
 * **Datei:** `AustrianLawLean/GSchG/Berufung.lean`, Z. 96–102 (Kopf), Z. 412–414 (`fehlenFestgestellt`), Z. 755–767.
 * **Behauptung:** „Zweifel (Ergebnis `offen`) tragen den Antrag, nicht den Nichtigkeitsgrund (Lesart: der Nichtigkeitsgrund
   braucht das feststehende Fehlen).“ `rs0119077_beispiel` zeigt dazu: „bei der Richterin steht es fest“.
-* **Rechtsprechung:** Derselbe Rechtssatz trägt den Beisatz T1 (13 Os 61/09h), im Volltext (`R3-ogh-13Os61_09h-text`):
+* **Rechtsprechung:** Derselbe Rechtssatz trägt den Beisatz T1 (13 Os 61/09h), im Volltext:
   „Der konkreten Bestellung (§ 14 Abs 1 erster Satz GSchG) ist die Dienstliste … zu Grunde zu legen, womit eine Rüge nach § 345
   Abs 1 Z 1 StPO nicht auf die Behauptung gegründet werden kann, ein in Entsprechung der Dienstliste herangezogener
   Geschworener sei, zu Unrecht in diese aufgenommen worden“; mangelnde persönliche Voraussetzungen sind im besonderen Verfahren

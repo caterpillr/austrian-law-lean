@@ -13,7 +13,8 @@ Verzeichnis vom 1. bis 8. Juni 2026 im Gemeindeamt auf. Unter den Ausgelosten si
 * eine Pflegerin, geboren am 12. April 1990, Staatsbürgerin mit Hauptwohnsitz in der Gemeinde, ohne Verurteilung und
   Strafverfahren, die ihren Sohn (geboren am 3. Februar 2017) allein erzieht und niemanden hat, der ihn an Verhandlungstagen
   betreuen kann. Sie stellt am 5. Juni 2026 im Gemeindeamt einen Befreiungsantrag;
-* ein Bankangestellter, geboren am 2. Jänner 1962, der meint, er sei mit 65 zu alt, und am 9. Juni 2026 Einspruch erhebt;
+* ein Bankangestellter, geboren am 2. Jänner 1962, Staatsbürger mit Hauptwohnsitz in der Gemeinde, ohne Verurteilung und
+  Strafverfahren, der meint, er sei mit 65 zu alt, und am 9. Juni 2026 Einspruch erhebt;
 * eine Richterin des Bezirksgerichts, die in der Gemeinde wohnt.
 
 Der Bürgermeister legt das Verzeichnis am 28. September 2026 der Bezirkshauptmannschaft vor. Eine Beschwerde an das
@@ -31,9 +32,10 @@ muss das Verwaltungsgericht entscheiden? Und muss der Bankangestellte sieben Tag
   dauert die acht Tage des § 5 Abs 3; der Befreiungsantrag am 5. Juni ist rechtzeitig, der Einspruch am 9. Juni nicht mehr
   (§ 5 Abs 4: „innerhalb der Auflegungsfrist“). Die Vorlage am 28. September ist rechtzeitig (§ 6).
 * **Die Pflegerin wird befreit (`fall_pflegerin`):** Sie erfüllt die persönlichen Voraussetzungen (Annahme: die Wertungen des
-  § 2 Z 1 und 2 sind `nein`), ist aber als allein erziehende Mutter eines am 1. Jänner 2027 neunjährigen, also unmündigen Sohnes
-  ohne Unterstützung auf Antrag zu befreien (§ 4 Z 2 mit VwGH 99/10/0048, Anwendung; Annahmen: Unterstützung `nein`, in
-  vorangegangenen Jahreslisten nicht gedient, keine Gefährdung öffentlicher Interessen).
+  § 2 Z 1 und 2 sind `nein`), ist aber als allein erziehende Mutter eines Sohnes, der am 1. Jänner 2027 neun Jahre alt und bis
+  zum Ende der zwei Jahre unmündig ist, ohne Unterstützung im Modell auf Antrag zu befreien (§ 4 Z 2 nach den Materialien, die
+  VwGH 99/10/0048 wiedergibt, Anwendung; Annahmen: Unterstützung `nein`, in vorangegangenen Jahreslisten nicht gedient, keine
+  Gefährdung öffentlicher Interessen).
 * **Der Bankangestellte ist nicht zu alt (`fall_bankangestellter`):** Am 1. Jänner 2027 ist er 64; die Grenze von 65 Jahren gilt
   nur zu Beginn des ersten Jahres (§ 1 Abs 2). Ende 2028 ist er 66. Sein Einspruch wäre ohnehin verspätet gewesen.
 * **Die Richterin wird ausgelost, aber nicht berufen (`fall_richterin`):** § 5 Abs 1 Satz 4 sortiert bei der Auslosung nur nach
@@ -84,7 +86,7 @@ theorem fall_auslosung :
 /-- Die Pflegerin ist berufbar, aber auf Antrag zu befreien. -/
 theorem fall_pflegerin :
     Berufung.ergebnis pflegerin 2027 = .berufbar ∧
-    Berufung.befreiung (Berufung.lageAus [.alleinerziehend ⟨2017, 2, 3⟩ .nein]) = .befreit := by
+    Berufung.befreiung (Berufung.beispielLage [.alleinerziehend ⟨2017, 2, 3⟩ .nein]) = .befreit := by
   decide
 
 /-- Der Bankangestellte ist berufbar; am 1. Jänner 2027 ist er 64, am 31. Dezember 2028 66 Jahre alt. -/
@@ -96,7 +98,7 @@ theorem fall_bankangestellter :
 
 /-- Die Richterin wird ausgelost, ist aber nach § 3 Z 5 nicht zu berufen. -/
 theorem fall_richterin :
-    Berufung.inAuslosung Berufung.richterin 2027 = true ∧ Berufung.ergebnis Berufung.richterin 2027 = .nichtBerufbar :=
+    Berufung.inAuslosung Berufung.beispielRichterin 2027 = true ∧ Berufung.ergebnis Berufung.beispielRichterin 2027 = .nichtBerufbar :=
   ⟨Berufung.auslosung_nicht_hinreichend.1, Berufung.auslosung_nicht_hinreichend.2.1⟩
 
 /-- Das Verwaltungsgericht entscheidet bis Freitag, 13. November 2026. -/
@@ -106,7 +108,7 @@ theorem fall_frist : Listen.entscheidungsfristEnde 2026 = ⟨2026, 11, 13⟩ := 
 theorem fall_verhandlung :
     Listen.ladungTunlichstRechtzeitig (tagNr 2026 12 23) (tagNr 2027 1 11) = true ∧
     Listen.heranziehungZulaessig false [⟨3, 7⟩] = true ∧ Listen.diensttage [⟨3, 7⟩] = 7 ∧
-    Listen.mussFortsetzen true false false 5 = true ∧
+    Listen.mussFortsetzen true false false 7 = true ∧
     Listen.massgeblicheDienstliste ⟨2026, 12, 23⟩ ⟨2027, 1, 11⟩ = (2027, 1) := by
   decide
 

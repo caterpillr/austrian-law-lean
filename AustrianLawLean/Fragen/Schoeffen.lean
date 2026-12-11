@@ -23,23 +23,24 @@ open GSchG.Berufung in
 /-- **Frage:** Ich werde im März 2027 65 Jahre alt und wurde für 2027 und 2028 ausgelost. Bin ich wegen meines Alters ausgeschlossen?
     **Antwort:** Nein. Die Grenze von 65 Jahren gilt nur „zu Beginn des ersten Jahres“ (§ 1 Abs 2 GSchG); am 1. Jänner 2027 ist die Person noch 64, Ende 2028 ist sie 66 (`alter_waehrend_der_dienstzeit`: während der zwei Jahre höchstens 66). Ob ein Befreiungsgrund nach § 4 vorliegt, ist eine eigene Frage. Annahme: geboren am 10. März 1962. -/
 theorem frage_vierundsechzig :
-    alterPasst ⟨1962, 3, 10⟩ 2027 = true ∧ Grundlagen.Datum.lebensalter ⟨1962, 3, 10⟩ ⟨2028, 12, 31⟩ = 66 := by
+    alterPasst ⟨1962, 3, 10⟩ 2027 = true ∧ Grundlagen.Datum.lebensalter ⟨1962, 3, 10⟩ ⟨2027, 1, 1⟩ = 64 ∧
+    Grundlagen.Datum.lebensalter ⟨1962, 3, 10⟩ ⟨2028, 12, 31⟩ = 66 := by
   decide
 
 open GSchG.Berufung in
 /-- **Frage:** Ich ziehe meine neunjährige Tochter allein groß und habe niemanden, der sie an Verhandlungstagen betreuen kann. Werde ich befreit?
-    **Antwort:** Ja, auf Antrag (§ 4 Z 2 GSchG): Allein erziehende Elternteile, die unmündige Kinder ohne ausreichende Unterstützung von dritter Seite zu betreuen haben, können sich nach den Materialien und VwGH 99/10/0048 auf die unverhältnismäßige Belastung berufen (Anwendung). Bloße Kosten einer Kinderbetreuung reichen dagegen nach VwGH 2000/19/0154 nicht. Annahmen: Tochter geboren am 1. Juni 2017, Stichtag 1. Jänner 2027, keine ausreichende Unterstützung (Wertung `nein`); für den Vergleichsfall mit den Betreuungskosten: in den vorangegangenen Jahreslisten nicht gedient und keine Gefährdung öffentlicher Interessen (`lageAus`). -/
+    **Antwort:** Ja, im Modell auf Antrag (§ 4 Z 2 GSchG): Allein erziehende Elternteile, die unmündige Kinder ohne ausreichende Unterstützung von dritter Seite zu betreuen haben, können sich nach den Materialien, die VwGH 99/10/0048 wiedergibt, auf die unverhältnismäßige Belastung berufen; das Modell liest das als Befreiungsgrund (Anwendung), ob die Unterstützung ausreicht, ist im Einzelfall zu werten. Bloße Kosten einer Kinderbetreuung reichen dagegen nach VwGH 2000/19/0154 nicht. Annahmen: Tochter geboren am 1. Juni 2017, also bis zum Ende der zwei Jahre (31. Dezember 2028) unmündig, keine ausreichende Unterstützung (Wertung `nein`); für den Vergleichsfall mit den Betreuungskosten: in den vorangegangenen Jahreslisten nicht gedient und keine Gefährdung öffentlicher Interessen (`beispielLage`). -/
 theorem frage_alleinerziehend :
-    befreiung (lageAus [.alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit ∧
-    befreiung (lageAus [.betreuungskosten]) = .nichtBefreit := by
+    befreiung (beispielLage [.alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit ∧
+    befreiung (beispielLage [.betreuungskosten]) = .nichtBefreit := by
   decide
 
 open GSchG.Berufung in
 /-- **Frage:** Ich bin Ärztin mit eigener Ordination. Werde ich deshalb befreit?
-    **Antwort:** Nein, nicht schon wegen des Berufs: Das GSchG hat die früheren Ausnahmen für Ärzte nicht übernommen, und auch einem Arzt ist das Amt grundsätzlich zuzumuten (VwGH 2000/19/0154). Befreit wird auf Antrag, wer in den vorangegangenen Jahreslisten gedient hat (§ 4 Z 1), oder bei einer unverhältnismäßigen Belastung im Einzelfall oder einer schwerwiegenden, nicht anders abwendbaren Gefährdung öffentlicher Interessen (§ 4 Z 2); das sind Wertungen. Annahmen für das „Nein“: nicht gedient, keine Gefährdung öffentlicher Interessen (`lageAus`). Ist offen, ob auf die Mitarbeit aus besonders gelagerten Umständen nicht verzichtet werden kann, bleibt auch die Befreiung offen; ebenso, wenn die Gefährdung öffentlicher Interessen offen ist. -/
+    **Antwort:** Nein, nicht schon wegen des Berufs: Das GSchG hat die früheren Ausnahmen für Ärzte nicht übernommen, und auch einem Arzt ist das Amt grundsätzlich zuzumuten (VwGH 2000/19/0154). Befreit wird auf Antrag, wer in den vorangegangenen Jahreslisten gedient hat (§ 4 Z 1), oder bei einer unverhältnismäßigen Belastung im Einzelfall oder einer schwerwiegenden, nicht anders abwendbaren Gefährdung öffentlicher Interessen (§ 4 Z 2); das sind Wertungen. Annahmen für das „Nein“: nicht gedient, keine Gefährdung öffentlicher Interessen (`beispielLage`). Ist offen, ob auf die Mitarbeit aus besonders gelagerten Umständen nicht verzichtet werden kann, bleibt auch die Befreiung offen; ebenso, wenn die Gefährdung öffentlicher Interessen offen ist. -/
 theorem frage_aerztin :
-    befreiung (lageAus [.beruf]) = .nichtBefreit ∧ befreiung (lageAus [.beruf, .unverzichtbar .offen]) = .offen ∧
-    befreiung { lageAus [.beruf] with gefaehrdung := .offen } = .offen := by
+    befreiung (beispielLage [.beruf]) = .nichtBefreit ∧ befreiung (beispielLage [.beruf, .unverzichtbar .offen]) = .offen ∧
+    befreiung { beispielLage [.beruf] with gefaehrdung := .offen } = .offen := by
   decide
 
 open GSchG.Berufung in
@@ -58,7 +59,7 @@ theorem frage_neun_tage :
 
 open GSchG.Listen in
 /-- **Frage:** Ich habe eine Verhandlung versäumt und bekam am Donnerstag, 10. Dezember 2026 eine Ordnungsstrafe von 1 000 Euro zugestellt. Droht mir Haft, wenn ich nicht zahlen kann, und bis wann kann ich Einspruch erheben?
-    **Antwort:** Nein, eine Ersatzfreiheitsstrafe gibt es nicht (§ 16 Abs 1 Satz 3 GSchG); 1 000 Euro sind der Höchstbetrag. Der Einspruch ist „binnen vierzehn Tagen“ zu erheben (§ 16 Abs 2), hier bis Donnerstag, 24. Dezember 2026 (Lesart: Frist ab Zustellung, Berechnung nach § 19 GSchG mit § 84 StPO; der 24. Dezember ist dort kein freier Tag). Ob das Fernbleiben durch ein unabwendbares Hindernis entschuldigt war, entscheidet der Vorsitzende; das Modell wertet es nicht. -/
+    **Antwort:** Nein, nicht als Ersatz für die Geldstrafe: „Eine Umwandlung der Geldstrafe in eine Ersatzfreiheitsstrafe im Falle der Uneinbringlichkeit findet nicht statt“ (§ 16 Abs 1 Satz 3 GSchG; im Modell die Konstante `GSchG.Listen.beiUneinbringlichkeit`); welche anderen Folgen eine nicht bezahlte Ordnungsstrafe hat, ist nicht modelliert. 1 000 Euro sind der Höchstbetrag. Der Einspruch ist „binnen vierzehn Tagen“ zu erheben (§ 16 Abs 2), hier bis Donnerstag, 24. Dezember 2026 (Lesart: Frist ab Zustellung, Berechnung nach § 19 GSchG mit § 84 StPO; der 24. Dezember ist dort kein freier Tag). Ob das Fernbleiben durch ein unabwendbares Hindernis entschuldigt war, entscheidet der Vorsitzende; das Modell wertet es nicht. -/
 theorem frage_ordnungsstrafe :
     einspruchsfristEnde (AVG.Fristen.tagNr 2026 12 10) = AVG.Fristen.tagNr 2026 12 24 ∧
     beiUneinbringlichkeit = .keineUmwandlung ∧ ordnungsstrafeZulaessig 100000 = true := by

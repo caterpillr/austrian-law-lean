@@ -7,7 +7,7 @@ import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 # Geschworene und Schöffen: persönliche Voraussetzungen, Ausschluss und Befreiung (§§ 1 bis 4, 15 Abs 2 GSchG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026 (gelesen auf der RIS-Webseite; die Fassung vom 1. Jänner 2028 hat
-denselben Text, eine künftige Fassung ist nicht kundgemacht), CC BY 4.0. Geschworenen- und Schöffengesetz 1990 – GSchG,
+denselben Text; eine abweichende künftige Fassung war im RIS am 11. Dezember 2026 nicht zu sehen), CC BY 4.0. Geschworenen- und Schöffengesetz 1990 – GSchG,
 BGBl. Nr. 256/1990, zuletzt geändert durch BGBl. I Nr. 121/2016 (Gesetzesnummer `10002954`): § 1 (`NOR12035404`), § 2
 (`NOR40189482`), § 3 (`NOR12037616`), § 4 (`NOR40164067`), § 5 (`NOR12037617`), § 15 (`NOR12035418`). Strafprozeßordnung 1975
 § 48 (`NOR40250146`). ABGB § 21 (`NOR40192976`, zitiert nach `ABGB/Geschaeftsfaehigkeit.lean`).
@@ -78,9 +78,11 @@ gelesen.
   wesentlichen, nicht bestimmbaren Teil des Jahres aus privaten Gründen im Ausland zu verbringen, wobei eine Rückreise nach
   Österreich jedenfalls mit einer unverhältnismäßigen wirtschaftlichen Belastung verbunden sei“, ist „keine geeignete Grundlage für
   eine generelle Befreiung iSd § 4 Z 2 GSchG“. X02: „§ 3 Z 7 GSchG stellt nach dem Willen des Gesetzgebers auf Auslandsösterreicher
-  ab, die gar keinen Wohnsitz in Österreich haben.“ **Rechtsprechungssätze** `vwgh_99_10_0048_alleinerziehend` (Anwendung: dass
-  sich allein Erziehende ohne Unterstützung darauf „berufen“ können, liest das Modell als Bejahung der Belastung; Unmündigkeit
-  nach § 21 Abs 2 ABGB) und `vwgh_99_10_0048_ausland`.
+  ab, die gar keinen Wohnsitz in Österreich haben.“ **Anwendung** `vwgh_99_10_0048_alleinerziehend` (kein Rechtsprechungssatz: Der VwGH gibt die Materialien wieder und hatte
+  keinen allein erziehenden Elternteil zu beurteilen; dass sich allein Erziehende ohne Unterstützung darauf „berufen“ können,
+  liest das Modell als Bejahung der Belastung; Unmündigkeit nach § 21 Abs 2 ABGB) und **Rechtsprechungssatz**
+  `vwgh_99_10_0048_ausland`. Im Volltext verweist der VwGH für den Einzelfall auf § 16 Abs 1: „Einer sofortigen Rückreise aus dem
+  Ausland mag im Einzelfall ein unabwendbares Hindernis im Sinne des § 16 Abs. 1 GSchG entgegenstehen“; die Befreiung verneint er.
 * **VwGH 19. 12. 2000, 2000/19/0154** (ECLI:AT:VWGH:2000:2000190154.X01 bis X07; Befreiungsantrag der Ordinationsmanagerin in der
   Zahnarztordination ihres Ehegatten, Mutter zweier minderjähriger Kinder, nicht allein erziehend): X01: Das Amt soll
   „grundsätzlich von den Angehörigen aller Berufsgruppen ausgeübt werden“; die Befreiungsvoraussetzungen des § 4 stellen „nicht auf
@@ -93,8 +95,8 @@ gelesen.
   Hinsicht nur in geringerem Ausmaß zu befürchten wäre.“ X07: Es gibt keinen Grund anzunehmen, dass sich ein Staatsbürger der Bürgerpflicht
   „allein dadurch entziehen könnte, dass er im vorangehenden Verwaltungsverfahren seine mangelnde Motivation für den Fall der
   Heranziehung als Geschworener oder Schöffe herausstreicht.“ Im Volltext: „Da sie nicht allein erziehend ist, kann sie sich auf die wiedergegebenen Gesetzesmaterialien
-  jedenfalls nicht berufen“. **Rechtsprechungssätze** `verworfen_keine_belastung` (die fünf verworfenen Vorbringen) und
-  `vwgh_2000_19_0154`.
+  jedenfalls nicht berufen“. **Rechtsprechungssatz** `vwgh_2000_19_0154`; dazu `verworfen_keine_belastung` (die
+  fünf Vorbringen je für sich nach der Rechtsprechung, mehrere zusammen als Lesart).
 * **OGH RS0119077** (15 Os 45/04, 27. 5. 2004; 13 Os 61/09h; 11 Os 151/16i; ECLI:AT:OGH0002:2004:RS0119077): „Zwar räumt § 15
   Abs 2 GSchG dem Angeklagten und dem Staatsanwalt das Recht ein, bis zum Beginn der Vernehmung über den Inhalt der Anklage bei
   substantiierten Zweifeln an der Befähigung eines Laienrichters erfolgreich dessen Enthebung durch den Vorsitzenden zu beantragen.
@@ -115,30 +117,56 @@ gelesen.
   besorgt“ handelt (Nachweis im Docstring von `Stellung.innenOderJustiz`; der Rechtssatz ist im RIS nur zu § 15 Abs 2
   verschlagwortet, daher ergab die Abfrage „GSchG §3“ keinen Treffer).
 
+* **Landesverwaltungsgerichte** (Abfrage am 11. Dezember 2026 im RIS mit der Norm „GSchG“, 26 Entscheidungstexte von 2015 bis
+  2026, gelesen; keine Entscheidung des BVwG zur Befreiung). Sie binden nicht und sind hier Quelle, kein Rechtsprechungssatz:
+  * LVwG Steiermark 13. 11. 2024, LVwG 41.39-4300/2024 (ECLI:AT:LVWGST:2024:LVwG.41.39.4300.2024), gibt die Materialien zu § 8
+    wieder (RV 1193 BlgNR XVII. GP, S 10; die Materialien selbst sind hier nicht gelesen): Befreiungsgründen werde „in diesem
+    Verfahrensstadium allerdings nur dann Rechnung getragen werden können, wenn es sich um solche Befreiungsgründe handelt, die
+    unabhängig von einzelnen Terminen im wesentlichen während der gesamten Amtsperiode Berücksichtigung beanspruchen.“ Grundlage
+    des Stichtags in `beispielLage`.
+  * LVwG Tirol 6. 11. 2026, LVwG-2026/20/2144-1 (ECLI:AT:LVWGTI:2026:LVwG.2026.20.2144.1), zum Geschäftsführer eines
+    Unternehmens mit 19 Mitarbeitern: „Eine generelle Befreiung vom Amt eines Geschorenen [sic] und Schöffen gemäß § 4 GSchG kommt aber
+    wegen theoretisch denkbarer Terminkollisionen nicht in Betracht.“ Für den einzelnen Termin verweist es auf § 16 Abs 1. Die
+    Entscheidung zählt die Landesverwaltungsgerichte auf, die eine Befreiung verneint haben, und nennt als Ausnahmen eine
+    stillende Mutter und eine depressive Symptomatik.
+  * LVwG Niederösterreich 23. 6. 2026, LVwG-AV-836/001-2026 (ECLI:AT:LVWGNI:2026:LVwG.AV.836.001.2026), und 31. 8. 2026,
+    LVwG-AV-1406/001-2026 (ECLI:AT:LVWGNI:2026:LVwG.AV.1406.001.2026): Ein Befreiungsantrag nach dem Ende der Auflage ist
+    verspätet; „Eine Befreiung durch die Bezirksverwaltungsbehörde ist daher nicht mehr möglich, jene durch den Präsidenten des
+    zuständigen Landesgerichts nach § 13 Abs. 2 GSchG bzw. durch den Vorsitzenden des Schwurgerichtshofes oder Schöffengerichtes
+    nach § 15 Abs. 1 GSchG bleiben hievon unberührt.“ (zum Modell `GSchG.Listen.einspruchRechtzeitig`).
+
 ## Befunde
 
 * **Die Altersgrenzen gelten nur am 1. Jänner des ersten Jahres (`alter_grenzen`, `alter_waehrend_der_dienstzeit`,
-  `alter_grenzen_scharf`):** Wer am 1. Jänner 2002 geboren ist, kann ab 2027 Laienrichter sein, wer am 2. Jänner 2002 geboren ist,
-  nicht. Während der zwei Jahre der Jahreslisten ist jede berufbare Person mindestens 25 und höchstens 66 Jahre alt; beide Grenzen
+  `alter_grenzen_scharf`):** Wer am 1. Jänner 2002 geboren ist, kann schon für die Jahreslisten 2027 und 2028 Laienrichter sein,
+  wer am 2. Jänner 2002 geboren ist, erst für die Listen ab 2029. Während der zwei Jahre der Jahreslisten ist jede berufbare Person mindestens 25 und höchstens 66 Jahre alt; beide Grenzen
   werden erreicht.
 * **Die Lesart zählt nur für Neujahrskinder (`lesart_nur_fuer_neujahr`, `lesart_beispiel`):** Ob das Lebensjahr mit dem Anfang
   oder dem Ablauf des Geburtstags vollendet ist, ändert die Prüfung „zu Beginn des ersten Jahres“ nur für Personen, die am
   1. Jänner geboren sind.
-* **Feststehend schlägt offen (`feststehend_schlaegt_offen`, `berufbar_iff`, `bewerte_monoton_exakt`):** Steht ein Hindernis aus
-  den Tatsachen fest, ist die Person nicht berufbar, gleich wie die Wertungen des § 2 Z 1 und 2 ausgehen; sonst entscheiden die
-  Wertungen, monoton und exakt.
+* **Feststehend schlägt offen (`feststehend_schlaegt_offen`, `berufbar_iff`, `bewerte_monoton_exakt`; ausgewiesen: Aufbau des
+  Modells und Sätze der Schnittstelle `Verfeinerbar`, keine Aussage über das Gesetz):** Steht ein Hindernis aus den Tatsachen
+  fest, ist die Person nicht berufbar, gleich wie die Wertungen des § 2 Z 1 und 2 ausgehen; sonst entscheiden die Wertungen,
+  monoton und exakt.
 * **Die Auslosung ist nur eine Vorprüfung (`berufbar_dann_in_auslosung`, `auslosung_nicht_hinreichend`):** Wer berufbar ist, kommt
   in die Auslosung; aber eine Richterin wird ausgelost und ist doch nicht zu berufen.
 * **Kurze Strafen schließen nicht aus (`kurze_strafe_schliesst_nicht_aus`, `bedingte_strafe_grenze`):** Eine einzige Verurteilung
   bis zu drei Monaten (nicht lebenslang) schließt ab der Rechtskraft nie aus (§ 2 Z 3 mit § 6 Abs 2 Z 1 TilgG); vier Monate bedingt schließen drei
-  Jahre lang aus.
-* **Verdächtige sind nach § 2 Z 4 nie ausgeschlossen (`strafverfahren_grenzen`, `verdaechtiger_nie_ausgeschlossen`):** § 2 Z 4
+  Jahre lang aus, eine lebenslange Freiheitsstrafe immer (§ 5 Abs 1 TilgG, `lebenslang_schliesst_aus`). Das gilt für die
+  Funktion `verurteilungSchliesstAus`; in der `Person` ist die Verurteilung eine Tatsache (Annahme 3).
+* **Verdächtige sind nach § 2 Z 4 nie ausgeschlossen (`strafverfahren_grenzen`, `verdaechtiger_nie_ausgeschlossen`, dieser
+  ausgewiesen: folgt aus der Definition):** § 2 Z 4
   erfasst nur Beschuldigte und Angeklagte, nur Offizialdelikte und nur Strafdrohungen über sechs Monate.
-* **Beruf, Betreuungskosten, Ausland und fehlende Lust befreien nicht (`verworfen_keine_belastung`, `vwgh_2000_19_0154`,
-  `vwgh_99_10_0048_ausland`), allein Erziehen mit einem unmündigen Kind ohne Hilfe schon (`vwgh_99_10_0048_alleinerziehend`):**
-  Die Grenze liegt am 14. Geburtstag des Kindes. Die Sätze nehmen an, dass keine Gefährdung öffentlicher Interessen vorliegt und
-  die Person in den vorangegangenen Jahreslisten nicht gedient hat (sonst Befreiung nach § 4 Z 1 oder Z 2 zweiter Fall).
-* **Zweifel tragen den Enthebungsantrag, nicht die Nichtigkeit (`rs0119077_ruege`, `enthebungsantrag_frist`):** Auch wenn eine
+* **Beruf, Betreuungskosten, Ausland und fehlende Lust tragen für sich allein keine Befreiung (`verworfen_keine_belastung`,
+  `vwgh_2000_19_0154`, `vwgh_99_10_0048_ausland`), allein Erziehen mit einem unmündigen Kind ohne Hilfe im Modell schon
+  (`vwgh_99_10_0048_alleinerziehend`, Anwendung der Materialien):** Beim Auslandsaufenthalt verneint der VwGH eine „generelle
+  Befreiung“; ein Hindernis im Einzelfall bleibt nach § 16 Abs 1 zu prüfen. Dass mehrere solche Gründe zusammen nichts ändern,
+  ist eine Lesart. Die Grenze liegt am 14. Geburtstag des Kindes am Stichtag; das Modell prüft nur diesen Tag, obwohl die
+  Befreiung für die zwei Jahre der Jahreslisten gilt. Die Sätze nehmen an, dass keine Gefährdung öffentlicher Interessen
+  vorliegt und die Person in den vorangegangenen Jahreslisten nicht gedient hat (sonst Befreiung nach § 4 Z 1 oder Z 2 zweiter
+  Fall).
+* **Zweifel tragen den Enthebungsantrag, nicht die Nichtigkeit (`rs0119077_ruege`, `enthebungsantrag_frist`; beide
+  ausgewiesen: sie rechnen die Definitionen aus, der Inhalt ist die Rechtsprechung):** Auch wenn eine
   persönliche Voraussetzung feststehend fehlt, trägt die Rüge, der Laienrichter sei zu Unrecht in der Dienstliste gestanden, den
   Nichtigkeitsgrund nicht; das Fehlen ist bis zum Beginn der Vernehmung des Angeklagten geltend zu machen.
 
@@ -146,12 +174,39 @@ gelesen.
 der Geburtstag spätestens auf diesen Tag fällt (§ 903 Satz 1 ABGB, `Datum.vollendetAmAnfang`). (2) Die Strafdrohung des § 2 Z 4
 wird in Monaten angegeben; „mehr als sechs Monate“ ist eine strenge Grenze. (3) § 2 Z 3 rechnet mit dem Modell `TilgG.Auskunft`
 (Zeit in Monaten, beschränkte Auskunft nach § 6 TilgG samt Abs 6); in der `Person` ist es eine Tatsache. (4) Die Vorbringen zu
-§ 4 Z 2 sind nach der Rechtsprechung eingeteilt: zwei tragen die Belastung (allein erziehend mit unmündigem Kind ohne
-Unterstützung, unverzichtbar aus besonders gelagerten Umständen), fünf nicht; alles andere ist eine `Wertung`. Mit einem Kind ab
-14 Jahren oder mit (oder offener) Unterstützung sagt die Rechtsprechung nichts (`offen`, kein Umkehrschluss). Der Stichtag für die Unmündigkeit ist ein Parameter (in den Beispielen der
-1. Jänner des ersten Jahres). (5) § 15 Abs 2: Ob die dargelegten Umstände geeignet sind, eine
+§ 4 Z 2 sind nach Materialien und Rechtsprechung eingeteilt: allein erziehend mit unmündigem Kind ohne Unterstützung trägt die
+Belastung (Anwendung der Materialien), bei unverzichtbarer Mitarbeit entscheidet die Wertung der besonders gelagerten Umstände,
+fünf Gründe tragen sie je für sich nicht; alles andere ist eine `Wertung`. Mit einem Kind ab 14 Jahren oder mit (oder offener)
+Unterstützung sagt die höchstgerichtliche Rechtsprechung nichts (`offen`, kein Umkehrschluss); ob ein berufstätiger Elternteil im
+Haushalt „ausreichende Unterstützung“ ist, sehen Landesverwaltungsgerichte verschieden (siehe Spannungen), das Modell lässt es als
+Wertung. Der Stichtag für die Unmündigkeit ist ein Parameter; in den Beispielen ist es das Ende der zwei Jahre (31. 12. 2028),
+weil Befreiungsgründe nach den Materialien zu § 8 „im wesentlichen während der gesamten Amtsperiode“ bestehen müssen. (5) § 15 Abs 2: Ob die dargelegten Umstände geeignet sind, eine
 Voraussetzung in Zweifel zu ziehen, ist eine eigene `Wertung` des Antrags (`Enthebungsantrag.umstaendeGeeignet`), nicht das
 Ergebnis der Prüfung der Person.
+
+## Spannungen
+
+### Ob ein berufstätiger Elternteil im Haushalt ausreichende Unterstützung ist, entscheiden Landesverwaltungsgerichte verschieden
+**Art:** Gerichte
+
+**Wortlaut:** § 4 Z 2 GSchG „mit einer unverhältnismäßigen persönlichen oder wirtschaftlichen Belastung für sie selbst oder Dritte“
+(`NOR40164067`); Materialien nach VwGH 99/10/0048 X01: „allein erziehende Elternteile …, die unmündige Kinder zu betreuen haben,
+ohne auf ausreichende Unterstützung von dritter Seite zurückgreifen zu können“.
+
+**Rechtsprechung:** LVwG Wien 6. 11. 2018, VGW-101/056/14460/2018 (ECLI:AT:LVWGWI:2018:VGW.101.056.14460.2018), Mutter eines
+Kleinkinds, Kindesvater berufstätig und oft im Ausland: „Dass sie alleinerziehend sei, geht daraus nicht hervor.“ „Es steht daher
+nicht fest, dass sie nicht auf die Unterstützung Dritter zurückgreifen kann.“ Ebenso LVwG Niederösterreich 23. 8. 2016,
+LVwG-AV-822/001-2016 (ECLI:AT:LVWGNI:2016:LVwG.AV.822.001.2016), zu einem zehnjährigen Sohn: Es sei der Mutter „möglich und
+zumutbar, die Betreuung des Sohnes außerhalb der Hortzeiten mit ihrem Gatten zu akkordieren.“ Dagegen LVwG Steiermark
+11. 11. 2024, LVwG 41.39-4150/2024 (ECLI:AT:LVWGST:2024:LVwG.41.39.4150.2024), Befreiung gewährt: „Aus diesen Materialien ergibt
+sich nicht, dass die Betreuung unmündiger Kinder durch nicht alleinerziehende Elternteile per se nicht geeignet wäre, eine
+Befreiung zu rechtfertigen.“ „Denn ihre Situation ähnelt als Hauptbetreuungsperson zweier minderjähriger Kinder, wovon eines Ende
+des Jahres 2024 zur Welt kommen wird, mit einem vollzeitbeschäftigten und vielfach auswärts arbeitenden Kindesvater ohne sonstige
+familiäre Betreuungsmöglichkeit entgegen der Ansicht der belangten Behörde der einer alleinerziehenden Mutter.“
+
+**Modell:** Das Modell entscheidet die Frage nicht. Wer nicht allein erziehend ist, bringt ein `Vorbringen.sonstiges` mit
+eigener Wertung vor; für allein Erziehende ist die Unterstützung eine Wertung, und nur `nein` trägt die Befreiung
+(`vwgh_99_10_0048_alleinerziehend`, `vorbringen_wertungen`).
 
 ## Nicht modelliert
 
@@ -179,8 +234,8 @@ open Grundlagen.Wertung (Wertung)
 def jahresbeginn (jahr : Nat) : Datum := ⟨jahr, 1, 1⟩
 
 /-- § 1 Abs 2: Das 25. Lebensjahr ist „zu Beginn des ersten Jahres“ vollendet. Lesart: am Anfang des 1. Jänner nach § 903
-    Satz 1 ABGB (`Datum.vollendetAmAnfang`, wie VwGH 95/08/0240: das Lebensjahr ist mit Ablauf des Vortags des Geburtstags
-    vollendet). -/
+    Satz 1 ABGB (`Datum.vollendetAmAnfang`, wie VwGH 95/08/0240 nach `Grundlagen.Lebensalter`: das Lebensjahr ist mit Ablauf
+    des Vortags des Geburtstags vollendet; die Entscheidung ist hier nicht eigens gelesen). -/
 def mindestalterErreicht (geb : Datum) (jahr : Nat) : Bool :=
   Datum.vollendetAmAnfang geb (jahresbeginn jahr) 25
 
@@ -222,9 +277,12 @@ def Strafverfahren.schliesstAus (v : Strafverfahren) : Bool :=
 
 /-- § 2 Z 3 mit § 6 TilgG: Ausgeschlossen sind Personen, „die gerichtliche Verurteilungen aufweisen, die nicht der
     beschränkten Auskunft aus dem Strafregister unterliegen“. Im Modell: Im Monat `jetzt` gibt es eine noch nicht getilgte Verurteilung, über die die Auskunft nach
-    § 6 TilgG (samt Abs 6 bei mehreren Verurteilungen) nicht beschränkt ist. Rechnet mit dem Modell `TilgG.Auskunft`. -/
+    § 6 TilgG (samt Abs 6 bei mehreren Verurteilungen) nicht beschränkt ist. Rechnet mit dem Modell `TilgG.Auskunft`. Eine
+    lebenslange Freiheitsstrafe wird nie getilgt (§ 5 Abs 1 TilgG) und fällt unter keinen Fall der beschränkten Auskunft; weil
+    `TilgG.Auskunft.beschraenktBei` sie nicht eigens abfängt, schließt sie hier ausdrücklich aus. -/
 def verurteilungSchliesstAus (jetzt : Nat) (vs : List TilgG.Tilgungsfrist.Verurteilung) : Bool :=
-  (TilgG.Auskunft.imRegister jetzt vs).any (fun v => !TilgG.Auskunft.beschraenktImRegister jetzt vs v)
+  (TilgG.Auskunft.imRegister jetzt vs).any
+    (fun v => v.lebenslang || !TilgG.Auskunft.beschraenktImRegister jetzt vs v)
 
 /-! ## § 3: nicht zu berufen -/
 
@@ -244,7 +302,8 @@ inductive Stellung where
   | rechtspflege
   /-- Z 6: Bedienstete der Bundesministerien für Inneres und für Justiz sowie deren nachgeordneter Bundesdienststellen und
       Angehörige eines Gemeindewachkörpers. Eine Bezirkshauptmannschaft ist keine solche Dienststelle (OGH 13 Os 61/09h, siehe
-      Dateikopf); ihre Bediensteten fallen nicht unter Z 6. -/
+      Dateikopf); dass ihre Bediensteten deshalb nicht unter Z 6 fallen, ist ein Schluss daraus (der Aufrufer gibt die
+      `Stellung` an). -/
   | innenOderJustiz
   deriving DecidableEq, Repr
 
@@ -468,16 +527,18 @@ def ruegeTraegt : Ruege → Wertung
 /-! ## Sätze: Alter -/
 
 /-- **Grenzen beidseitig (§ 1 Abs 2), für das erste Jahr 2027:** Wer am 1. 1. 2002 geboren ist, hat das 25. Lebensjahr zu
-    Beginn des Jahres 2027 vollendet, wer am 2. 1. 2002 geboren ist, nicht. Wer am 1. 1. 1962 geboren ist, hat das 65.
+    Beginn des Jahres 2027 vollendet, wer am 2. 1. 2002 geboren ist, nicht (für die Listen mit dem ersten Jahr 2029 erfüllt er
+    § 1 Abs 2). Wer am 1. 1. 1962 geboren ist, hat das 65.
     Lebensjahr zu Beginn des Jahres 2027 vollendet und ist nicht zu berufen, wer am 2. 1. 1962 geboren ist, nicht. -/
 theorem alter_grenzen :
     mindestalterErreicht ⟨2002, 1, 1⟩ 2027 = true ∧ mindestalterErreicht ⟨2002, 1, 2⟩ 2027 = false ∧
     hoechstalterErreicht ⟨1962, 1, 1⟩ 2027 = true ∧ hoechstalterErreicht ⟨1962, 1, 2⟩ 2027 = false ∧
-    alterPasst ⟨2002, 1, 1⟩ 2027 = true ∧ alterPasst ⟨1962, 1, 1⟩ 2027 = false ∧ alterPasst ⟨1962, 1, 2⟩ 2027 = true := by
+    alterPasst ⟨2002, 1, 1⟩ 2027 = true ∧ alterPasst ⟨1962, 1, 1⟩ 2027 = false ∧ alterPasst ⟨1962, 1, 2⟩ 2027 = true ∧
+    alterPasst ⟨2002, 1, 2⟩ 2029 = true := by
   decide
 
 /-- **Satz (die Lesart zählt nur für Neujahrskinder):** Rechnet man die Vollendung des Lebensjahres statt am Anfang des
-    Geburtstags erst mit seinem Ablauf (`Datum.vollendetNachAblauf`, die Regel des OGH zum JGG, RS0103987), ändert sich die
+    Geburtstags erst mit seinem Ablauf (`Datum.vollendetNachAblauf`, die Regel des OGH zum JGG, RS0103987, siehe `JGG/Strafmuendigkeit.lean`), ändert sich die
     Prüfung zu Beginn eines Jahres nur für Personen, die an einem 1. Jänner geboren sind. -/
 theorem lesart_nur_fuer_neujahr (geb : Datum) (jahr n : Nat) (hg : geb.gueltig = true)
     (h : Datum.vollendetAmAnfang geb (jahresbeginn jahr) n ≠ Datum.vollendetNachAblauf geb (jahresbeginn jahr) n) :
@@ -582,7 +643,7 @@ theorem verdaechtiger_nie_ausgeschlossen (a : Bool) (m : Nat) :
     Strafverfahren.schliesstAus ⟨.verdaechtiger, a, m⟩ = false := by
   simp [Strafverfahren.schliesstAus]
 
-/-- **Satz (feststehend schlägt offen):** Steht aus den Tatsachen ein Hindernis fest, ist die Person nicht berufbar, gleich
+/-- **Satz (feststehend schlägt offen; ausgewiesen: folgt aus `bewerte`):** Steht aus den Tatsachen ein Hindernis fest, ist die Person nicht berufbar, gleich
     wie die Wertungen des § 2 Z 1 und 2 ausgehen. -/
 theorem feststehend_schlaegt_offen (p : Person) (jahr : Nat) (h : hindernisse p jahr ≠ []) :
     ergebnis p jahr = .nichtBerufbar := by
@@ -592,7 +653,7 @@ theorem feststehend_schlaegt_offen (p : Person) (jahr : Nat) (h : hindernisse p 
     | cons _ _ => rfl
   simp [ergebnis, bewerte, this]
 
-/-- **Satz:** Berufbar ist eine Person genau dann, wenn kein Hindernis feststeht und beide Wertungen `nein` sind. -/
+/-- **Satz (ausgewiesen: folgt aus `bewerte`):** Berufbar ist eine Person genau dann, wenn kein Hindernis feststeht und beide Wertungen `nein` sind. -/
 theorem berufbar_iff (p : Person) (jahr : Nat) :
     ergebnis p jahr = .berufbar ↔
       hindernisse p jahr = [] ∧ p.zustandHindert = .nein ∧ p.spracheHindert = .nein := by
@@ -617,15 +678,15 @@ theorem berufbar_dann_in_auslosung (p : Person) (jahr : Nat) (h : ergebnis p jah
   · cases hs : p.hauptwohnsitzInland <;> simp_all
 
 /-- Eine Richterin, 40 Jahre alt, Staatsbürgerin mit Hauptwohnsitz in Österreich, ohne Verurteilung und Verfahren. -/
-def richterin : Person :=
+def beispielRichterin : Person :=
   { geburt := ⟨1986, 5, 10⟩, staatsbuerger := true, hauptwohnsitzInland := true, stellungen := [.rechtspflege],
     unbeschraenkteVerurteilung := false, strafverfahren := [], zustandHindert := .nein, spracheHindert := .nein }
 
 /-- **Gegenbeispiel:** Die Richterin wird ausgelost (§ 5 Abs 1 prüft nur § 1 Abs 2 und den Hauptwohnsitz), ist aber nach
     § 3 Z 5 nicht zu berufen. -/
 theorem auslosung_nicht_hinreichend :
-    inAuslosung richterin 2027 = true ∧ ergebnis richterin 2027 = .nichtBerufbar ∧
-    hindernisse richterin 2027 = [.stellung .rechtspflege] := by
+    inAuslosung beispielRichterin 2027 = true ∧ ergebnis beispielRichterin 2027 = .nichtBerufbar ∧
+    hindernisse beispielRichterin 2027 = [.stellung .rechtspflege] := by
   decide
 
 /-- Eine Musterperson ohne Hindernis (für Beispiele), mit offenen Wertungen. -/
@@ -634,14 +695,22 @@ def muster : Person :=
     unbeschraenkteVerurteilung := false, strafverfahren := [] }
 
 /-- **Jeder Ausgang wird erreicht:** offen (beide Wertungen offen), berufbar (beide `nein`), nicht berufbar wegen einer
-    Wertung (`ja` zu § 2 Z 2) und wegen Tatsachen (kein Hauptwohnsitz, ein Strafverfahren als Angeklagte wegen einer mit
-    einem Jahr bedrohten Tat). -/
+    Wertung (`ja` zu § 2 Z 1 oder Z 2) und wegen Tatsachen (kein Hauptwohnsitz, ein Strafverfahren als Angeklagte wegen einer
+    mit einem Jahr bedrohten Tat, zu jung, zu alt, keine Staatsbürgerschaft, eine Verurteilung). Wer zu jung ist oder keinen
+    Hauptwohnsitz im Inland hat, kommt auch nicht in die Auslosung. -/
 theorem ergebnis_beispiele :
     ergebnis muster 2027 = .offen ∧
     ergebnis { muster with zustandHindert := .nein, spracheHindert := .nein } 2027 = .berufbar ∧
     ergebnis { muster with zustandHindert := .nein, spracheHindert := .ja } 2027 = .nichtBerufbar ∧
     hindernisse { muster with hauptwohnsitzInland := false } 2027 = [.keinHauptwohnsitz] ∧
-    hindernisse { muster with strafverfahren := [⟨.angeklagter, true, 12⟩] } 2027 = [.strafverfahren] := by
+    hindernisse { muster with strafverfahren := [⟨.angeklagter, true, 12⟩] } 2027 = [.strafverfahren] ∧
+    ergebnis { muster with zustandHindert := .ja, spracheHindert := .nein } 2027 = .nichtBerufbar ∧
+    hindernisse { muster with geburt := ⟨2002, 1, 2⟩ } 2027 = [.zuJung] ∧
+    hindernisse { muster with geburt := ⟨1961, 12, 31⟩ } 2027 = [.zuAlt] ∧
+    hindernisse { muster with staatsbuerger := false } 2027 = [.keinStaatsbuerger] ∧
+    hindernisse { muster with unbeschraenkteVerurteilung := true } 2027 = [.verurteilung] ∧
+    inAuslosung { muster with hauptwohnsitzInland := false } 2027 = false ∧
+    inAuslosung { muster with geburt := ⟨2002, 1, 2⟩ } 2027 = false := by
   decide
 
 /-- Verfeinerungsordnung des Ergebnisses: flach mit dem einen offenen Ausgang `Ergebnis.offen`. -/
@@ -680,13 +749,12 @@ theorem bewerte_monoton_exakt (mangel : Bool) :
 /-! ## Sätze: Verurteilung (§ 2 Z 3 mit § 6 TilgG) -/
 
 /-- **Satz:** Eine einzige Verurteilung zu höchstens drei Monaten (90 Tagen) Freiheits- und Ersatzfreiheitsstrafe schließt ab
-    ihrer Rechtskraft nie nach § 2 Z 3 aus: Die Auskunft über sie ist nach § 6 Abs 2 Z 1 TilgG sofort beschränkt. Die Annahme
-    `v.lebenslang = false` ist nötig, weil `TilgG.Tilgungsfrist.Verurteilung` die lebenslange Strafe als eigenes Feld führt und
-    `TilgG.Auskunft.abs2` sie nicht abfängt: Ohne die Annahme ergäbe das Modell auch bei lebenslanger Strafe: nicht
-    ausgeschlossen (ein offener Punkt des TilgG-Moduls). Die Annahme beschränkt den Satz auf das, was rechtlich zutrifft; der
-    Beweis braucht sie nicht. -/
+    ihrer Rechtskraft nie nach § 2 Z 3 aus: Die Auskunft über sie ist nach § 6 Abs 2 Z 1 TilgG sofort beschränkt. Eine
+    lebenslange Freiheitsstrafe ist keine solche Verurteilung (`TilgG.Tilgungsfrist.Verurteilung` führt sie als eigenes Feld,
+    `freiheitTage` ist dann 0); die Annahme `v.lebenslang = false` schließt sie aus, `lebenslang_schliesst_aus` zeigt die
+    Gegenseite. -/
 theorem kurze_strafe_schliesst_nicht_aus (v : TilgG.Tilgungsfrist.Verurteilung) (jetzt : Nat)
-    (h : TilgG.Tilgungsfrist.freiheitUndErsatz v ≤ 90) (_hl : v.lebenslang = false) (hj : v.rechtskraft ≤ jetzt) :
+    (h : TilgG.Tilgungsfrist.freiheitUndErsatz v ≤ 90) (hl : v.lebenslang = false) (hj : v.rechtskraft ≤ jetzt) :
     verurteilungSchliesstAus jetzt [v] = false := by
   have hb := TilgG.Auskunft.kleine_strafe_sofort_beschraenkt v jetzt h hj
   have hr : TilgG.Auskunft.beschraenktImRegister jetzt [v] v = true := by
@@ -699,11 +767,30 @@ theorem kurze_strafe_schliesst_nicht_aus (v : TilgG.Tilgungsfrist.Verurteilung) 
       exact hb
     · simp [hb]
   unfold verurteilungSchliesstAus
-  simp only [List.any_eq_false, Bool.not_eq_true', Bool.not_eq_false]
+  simp only [List.any_eq_false]
   intro x hx
   have hxv : x = v := List.mem_singleton.mp (List.mem_filter.mp hx).1
   subst hxv
-  simp [hr]
+  simp [hr, hl]
+
+/-- Beispiele zu `kurze_strafe_schliesst_nicht_aus` und zur Gegenseite der Grenze von drei Monaten: 30 Tage unbedingt schließen
+    ab der Rechtskraft nicht aus, 120 Tage unbedingt schon. -/
+theorem kurze_strafe_beispiele :
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, freiheitTage := 30, unbedingt := true }] = false ∧
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, freiheitTage := 120, unbedingt := true }] = true := by
+  decide
+
+/-- **Satz (lebenslang schließt immer aus, § 2 Z 3 mit § 5 Abs 1 TilgG):** Eine lebenslange Freiheitsstrafe wird nie getilgt und
+    unterliegt nie der beschränkten Auskunft; sie schließt in jedem Monat ab ihrer Rechtskraft aus. -/
+theorem lebenslang_schliesst_aus (jetzt : Nat) :
+    verurteilungSchliesstAus jetzt [{ rechtskraft := 0, lebenslang := true }] = true := by
+  have he : TilgG.Tilgungsfrist.tilgungsende [{ rechtskraft := 0, lebenslang := true }]
+      { rechtskraft := 0, lebenslang := true } = .nie := by decide
+  simp [verurteilungSchliesstAus, TilgG.Auskunft.imRegister, TilgG.Tilgungsfrist.getilgt, he]
+
+/-- Beispiel zu `lebenslang_schliesst_aus`: auch 50 Jahre (600 Monate) nach der Rechtskraft. -/
+example : verurteilungSchliesstAus 600 [{ rechtskraft := 0, lebenslang := true }] = true :=
+  lebenslang_schliesst_aus 600
 
 /-- **Grenze beidseitig (§ 2 Z 3 mit § 6 Abs 3 Z 1 TilgG):** Vier Monate (120 Tage) Freiheitsstrafe, bedingt nachgesehen
     ab Monat 0 (`TilgG.Auskunft.a1`), schließen bis zum Monat 35 aus; ab Monat 36 ist die Auskunft beschränkt und die Person
@@ -731,18 +818,23 @@ theorem gedient_befreit (b : Befreiungslage) (ha : b.antrag = true) (hg : b.vori
     befreiung b = .befreit := by
   simp [befreiung, ha, hg]
 
-/-- Grenze beidseitig (§ 4 Einleitung): 24 Monate sind zulässig, 25 nicht. -/
+/-- Grenze beidseitig (§ 4 Einleitung): 24 Monate sind zulässig, 25 nicht. Ausgewiesen: `befreiungsdauerZulaessig` ist eine
+    Hilfsfunktion; `befreiung` gibt keine Dauer aus. -/
 theorem befreiungsdauer_grenze : befreiungsdauerZulaessig 24 = true ∧ befreiungsdauerZulaessig 25 = false := by decide
 
-/-- Befreiungslage aus Vorbringen: Antrag gestellt, in der vorangegangenen Geltungsdauer nicht gedient, keine Gefährdung
-    öffentlicher Interessen; die Belastung aus den Vorbringen am Stichtag 1. 1. 2027. -/
-def lageAus (vs : List Vorbringen) : Befreiungslage :=
-  { antrag := true, vorigeListenGedient := false, belastung := belastung ⟨2027, 1, 1⟩ vs, gefaehrdung := .nein }
+/-- Befreiungslage für Beispiele (Jahreslisten 2027 und 2028): Antrag gestellt, in der vorangegangenen Geltungsdauer nicht
+    gedient, keine Gefährdung öffentlicher Interessen (Annahmen der Beispiele, keine Voreinstellung); die Belastung aus den
+    Vorbringen am Stichtag 31. 12. 2028, dem Ende der Geltungsdauer. Lesart nach den Materialien zu § 8 (Befreiungsgründe
+    müssen „im wesentlichen während der gesamten Amtsperiode“ bestehen, siehe Dateikopf): Ein Kind, das am Ende der zwei
+    Jahre noch unmündig ist, war es während der ganzen Zeit. -/
+def beispielLage (vs : List Vorbringen) : Befreiungslage :=
+  { antrag := true, vorigeListenGedient := false, belastung := belastung ⟨2028, 12, 31⟩ vs, gefaehrdung := .nein }
 
-/-- **Rechtsprechungssatz (VwGH 2000/19/0154 X01, X03 bis X07, 99/10/0048 X03; ausgewiesen: die `nein` stehen in
-    `Vorbringen.beitrag`, der Satz verallgemeinert sie auf Listen):** Besteht das Vorbringen nur aus Gründen, die der VwGH
-    verworfen hat (Betreuungskosten, Beruf, Auslandsaufenthalt, andere wären weniger belastet, mangelnde Motivation), ist die
-    Belastung `nein`, gleich wie viele es sind. -/
+/-- **Satz (Lesart; je Grund VwGH 2000/19/0154 X01, X03 bis X07, 99/10/0048 X03; ausgewiesen: die `nein` stehen in
+    `Vorbringen.beitrag`):** Besteht das Vorbringen nur aus Gründen, die der VwGH je für sich nicht als Belastung genügen ließ
+    (Betreuungskosten, Beruf, Auslandsaufenthalt, andere wären weniger belastet, mangelnde Motivation), ist die Belastung
+    `nein`, gleich wie viele es sind. Dass mehrere solche Gründe zusammen nicht doch genügen, sagt der VwGH nicht allgemein; in
+    2000/19/0154 waren Beruf und Betreuungskosten zusammen vorgebracht und genügten nicht. -/
 theorem verworfen_keine_belastung (stichtag : Datum) (vs : List Vorbringen) (h : ∀ v ∈ vs, v.verworfen = true) :
     belastung stichtag vs = .nein := by
   induction vs with
@@ -754,31 +846,49 @@ theorem verworfen_keine_belastung (stichtag : Datum) (vs : List Vorbringen) (h :
     rw [hrest]
     cases v <;> simp_all [Vorbringen.verworfen, Vorbringen.beitrag, Wertung.oder]
 
+/-- Beispiel zu `verworfen_keine_belastung`: Beruf, Betreuungskosten und mangelnde Motivation zusammen. -/
+example : belastung ⟨2028, 12, 31⟩ [.beruf, .betreuungskosten, .mangelndeMotivation] = .nein :=
+  verworfen_keine_belastung _ _ (by decide)
+
 /-- **Rechtsprechungssatz (VwGH 19. 12. 2000, 2000/19/0154):** Die Ordinationsmanagerin eines Zahnarztes (Einbußen des
     Dienstgebers: Beruf) mit zwei Kindern, die nicht allein erziehend ist (Betreuungskosten), ist nicht zu befreien. Annahmen
-    aus `lageAus`: Antrag gestellt, in den vorangegangenen Jahreslisten nicht gedient, keine Gefährdung öffentlicher Interessen
+    aus `beispielLage`: Antrag gestellt, in den vorangegangenen Jahreslisten nicht gedient, keine Gefährdung öffentlicher Interessen
     (der VwGH: dieser Fall „kann hier außer Betracht bleiben“). -/
-theorem vwgh_2000_19_0154 : befreiung (lageAus [.beruf, .betreuungskosten]) = .nichtBefreit := by decide
+theorem vwgh_2000_19_0154 : befreiung (beispielLage [.beruf, .betreuungskosten]) = .nichtBefreit := by decide
 
-/-- **Rechtsprechungssatz (VwGH 31. 5. 1999, 99/10/0048 X03):** Wer einen nicht bestimmbaren Teil des Jahres privat im
-    Ausland verbringt, ist deshalb nicht zu befreien. Annahmen aus `lageAus`: Antrag gestellt, vorher nicht gedient, keine
-    Gefährdung öffentlicher Interessen. -/
-theorem vwgh_99_10_0048_ausland : befreiung (lageAus [.auslandsaufenthalt]) = .nichtBefreit := by decide
+/-- **Rechtsprechungssatz (VwGH 31. 5. 1999, 99/10/0048 X03):** Dass jemand einen nicht bestimmbaren Teil des Jahres privat im
+    Ausland verbringt, ist „keine geeignete Grundlage für eine generelle Befreiung“; ein Hindernis im Einzelfall ist nach § 16
+    Abs 1 zu prüfen (nicht modelliert). Annahmen aus `beispielLage`: Antrag gestellt, vorher nicht gedient, keine Gefährdung
+    öffentlicher Interessen. -/
+theorem vwgh_99_10_0048_ausland : befreiung (beispielLage [.auslandsaufenthalt]) = .nichtBefreit := by decide
 
-/-- **Rechtsprechungssatz (VwGH 99/10/0048 X01 nach den Materialien, Anwendung):** Eine allein erziehende Mutter einer
-    Neunjährigen ohne ausreichende Unterstützung ist auf Antrag zu befreien. Grenze beidseitig an der Unmündigkeit (§ 21 Abs 2
-    ABGB): Ein am 2. 1. 2013 geborenes Kind ist am 1. 1. 2027 noch unmündig (befreit); ein am 1. 1. 2013 geborenes hat das 14.
-    Lebensjahr vollendet, dann trägt der Rechtssatz nicht, und die Belastung bleibt offen. Steht ausreichende Unterstützung zur
-    Verfügung oder ist das offen, trägt er ebenfalls nicht, und die Befreiung bleibt offen (kein Umkehrschluss). Kommt ein
-    verworfener Grund hinzu, ändert das nichts. Annahmen aus `lageAus`: Antrag gestellt, vorher nicht gedient, keine Gefährdung
-    öffentlicher Interessen, Stichtag 1. 1. 2027. -/
+/-- **Anwendung (Materialien, wiedergegeben in VwGH 99/10/0048 X01; kein Rechtsprechungssatz):** Nach den Materialien „können
+    sich“ allein erziehende Elternteile, die unmündige Kinder ohne ausreichende Unterstützung von dritter Seite zu betreuen
+    haben, auf § 4 Z 2 berufen; das Modell liest das als Bejahung der Belastung. Eine allein erziehende Mutter einer
+    Neunjährigen ohne ausreichende Unterstützung ist im Modell auf Antrag zu befreien. Grenze beidseitig an der Unmündigkeit
+    (§ 21 Abs 2 ABGB) am Ende der Geltungsdauer (Stichtag 31. 12. 2028, siehe `beispielLage`): Ein am 1. 1. 2015 geborenes Kind
+    ist dann noch unmündig (befreit); ein am 31. 12. 2014 geborenes hat das 14. Lebensjahr vollendet, dann trägt die Stelle
+    nicht, und die Belastung bleibt offen. Steht ausreichende Unterstützung zur Verfügung oder ist das offen, trägt sie
+    ebenfalls nicht, und die Befreiung bleibt offen (kein Umkehrschluss). Kommt ein verworfener Grund hinzu, ändert das nichts.
+    Annahmen aus `beispielLage`: Antrag gestellt, vorher nicht gedient, keine Gefährdung öffentlicher Interessen. -/
 theorem vwgh_99_10_0048_alleinerziehend :
-    befreiung (lageAus [.alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit ∧
-    befreiung (lageAus [.alleinerziehend ⟨2013, 1, 2⟩ .nein]) = .befreit ∧
-    befreiung (lageAus [.alleinerziehend ⟨2013, 1, 1⟩ .nein]) = .offen ∧
-    befreiung (lageAus [.alleinerziehend ⟨2017, 6, 1⟩ .ja]) = .offen ∧
-    befreiung (lageAus [.alleinerziehend ⟨2017, 6, 1⟩ .offen]) = .offen ∧
-    befreiung (lageAus [.mangelndeMotivation, .alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit := by
+    befreiung (beispielLage [.alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit ∧
+    befreiung (beispielLage [.alleinerziehend ⟨2015, 1, 1⟩ .nein]) = .befreit ∧
+    befreiung (beispielLage [.alleinerziehend ⟨2014, 12, 31⟩ .nein]) = .offen ∧
+    befreiung (beispielLage [.alleinerziehend ⟨2017, 6, 1⟩ .ja]) = .offen ∧
+    befreiung (beispielLage [.alleinerziehend ⟨2017, 6, 1⟩ .offen]) = .offen ∧
+    befreiung (beispielLage [.mangelndeMotivation, .alleinerziehend ⟨2017, 6, 1⟩ .nein]) = .befreit := by
+  decide
+
+/-- **Beispiele (unverzichtbare Mitarbeit und sonstige Vorbringen):** Ob auf die Mitarbeit aus besonders gelagerten Umständen
+    nicht verzichtet werden kann, ist eine Wertung; sie entscheidet die Befreiung in beide Richtungen. Ebenso ein sonstiges
+    Vorbringen. Annahmen aus `beispielLage`. -/
+theorem vorbringen_wertungen :
+    befreiung (beispielLage [.unverzichtbar .ja]) = .befreit ∧
+    befreiung (beispielLage [.unverzichtbar .nein]) = .nichtBefreit ∧
+    befreiung (beispielLage [.unverzichtbar .offen]) = .offen ∧
+    befreiung (beispielLage [.sonstiges .ja]) = .befreit ∧
+    befreiung (beispielLage [.beruf, .sonstiges .nein]) = .nichtBefreit := by
   decide
 
 /-- Verfeinerungsordnung der Befreiung: flach mit dem offenen Ausgang `Befreiung.offen`. -/
@@ -813,22 +923,24 @@ theorem befreiung_monoton_exakt (antrag gedient : Bool) :
 
 /-! ## Sätze: Enthebungsantrag und Besetzungsrüge (§ 15 Abs 2, OGH RS0119077) -/
 
-/-- **Grenze (§ 15 Abs 2):** Ein Antrag nach Beginn der Vernehmung des Angeklagten ist nie begründet, gleich wie gewichtig die
-    Umstände sind (feststehend schlägt offen); davor entscheidet die Wertung. -/
+/-- **Grenze (§ 15 Abs 2; ausgewiesen: folgt aus der Definition):** Ein Antrag nach Beginn der Vernehmung des Angeklagten ist
+    nie begründet, gleich wie gewichtig die Umstände sind (die Frist ist eine Tatsache und wird vor der Wertung geprüft);
+    davor entscheidet die Wertung. -/
 theorem enthebungsantrag_frist (w : Wertung) :
     enthebungsantrag ⟨false, w⟩ = .nein ∧ enthebungsantrag ⟨true, w⟩ = w := by
   cases w <;> decide
 
 /-- **Rechtsprechungssatz (OGH RS0119077, 15 Os 45/04; Beisatz T1, 13 Os 61/09h; ausgewiesen: die Lean-Aussage entfaltet die
     Definition `ruegeTraegt`, der Inhalt ist die Rechtsprechung):** Zweifel an der Befähigung können einen Enthebungsantrag
-    tragen, wenn er rechtzeitig ist, aber nicht den Nichtigkeitsgrund des § 345 Abs 1 Z 1 StPO. Auch das feststehende Fehlen
-    einer persönlichen Voraussetzung trägt ihn nicht, wenn der Laienrichter nach der Dienstliste herangezogen wurde: Die
-    Richterin ist nach § 3 Z 5 nicht zu berufen, aber eine Rüge, sie sei zu Unrecht in der Liste gestanden, trägt den
-    Nichtigkeitsgrund nicht; das Fehlen ist im Verfahren nach §§ 5 bis 9, 12 f und 15 geltend zu machen. -/
+    tragen, wenn er rechtzeitig ist, aber nicht den Nichtigkeitsgrund des § 345 Abs 1 Z 1 StPO. Nach Beisatz T1 trägt ihn auch
+    die Rüge nicht, ein nach der Dienstliste herangezogener Laienrichter sei zu Unrecht in die Liste aufgenommen worden; der
+    Satz stellt das neben ein Beispiel, in dem eine Voraussetzung feststehend fehlt (die Richterin, § 3 Z 5). Das Fehlen ist im
+    Verfahren nach §§ 5 bis 9, 12 f und 15 geltend zu machen. Eine willkürliche Abweichung von der Dienstliste trägt den
+    Nichtigkeitsgrund, eine nicht willkürliche nicht. -/
 theorem rs0119077_ruege :
     enthebungsantrag ⟨true, .ja⟩ = .ja ∧ ruegeTraegt .zweifel = .nein ∧
-    ergebnis richterin 2027 = .nichtBerufbar ∧ ruegeTraegt .zuUnrechtInDerListe = .nein ∧
-    ruegeTraegt (.abweichung .ja) = .ja := by
+    ergebnis beispielRichterin 2027 = .nichtBerufbar ∧ ruegeTraegt .zuUnrechtInDerListe = .nein ∧
+    ruegeTraegt (.abweichung .ja) = .ja ∧ ruegeTraegt (.abweichung .nein) = .nein := by
   decide
 
 end AustrianLawLean.GSchG.Berufung

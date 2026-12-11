@@ -5,7 +5,7 @@ import AustrianLawLean.GRBG.Beschwerde
 # Geschworene und Schöffen: Auslosung, Fristen, Dienstlisten, fünf Verhandlungstage und Ordnungsstrafe (§§ 5, 6, 10, 13, 14, 16 GSchG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026 (gelesen auf der RIS-Webseite; die Fassung vom 1. Jänner 2028 hat
-denselben Text), CC BY 4.0. Geschworenen- und Schöffengesetz 1990 – GSchG, BGBl. Nr. 256/1990 (Gesetzesnummer `10002954`): § 5
+denselben Text; eine abweichende künftige Fassung war am 11. Dezember 2026 nicht zu sehen), CC BY 4.0. Geschworenen- und Schöffengesetz 1990 – GSchG, BGBl. Nr. 256/1990 (Gesetzesnummer `10002954`): § 5
 (`NOR12037617`), § 6 (`NOR12035409`), § 10 (`NOR40164069`), § 13 (`NOR40095564`), § 14 (`NOR40095565`), § 16 (`NOR40059312`),
 § 19 (`NOR12035422`). Strafprozeßordnung 1975 § 32 (`NOR40279850`, in Kraft seit 1. August 2026) und § 84 (`NOR40124598`,
 zitiert nach `GRBG/Beschwerde.lean`). Personen und Befreiung stehen in `GSchG/Berufung.lean`.
@@ -87,20 +87,23 @@ Abfragen wie in `GSchG/Berufung.lean` (Justiz, VwGH und VfGH nach der Norm „GS
   einem Werktag zwischen dem 13. und 15. November; 2026 ist es Freitag, der 13. Eine Frist der Partei, die auf den 15. November
   2026 fiele, endete nach § 33 Abs 2 AVG erst am 16.
 * **Fünf Tage begrenzen die Heranziehung, nicht die Verhandlung (`hoechstens_fuenf_verhandlungen`, `fuenf_tage_grenzen`,
-  `fortsetzung_ohne_obergrenze`, `jahreswechsel`):** Ist die Jahresliste nicht erschöpft und jede Verhandlung auf mindestens einen
-  Tag geladen, sind es höchstens fünf Verhandlungen im Jahr; aber eine begonnene Verhandlung ist bis zum Urteil fortzusetzen, auch
-  über den Jahreswechsel und mit der Dienstliste ihres Beginns (RS0122934).
+  `fortsetzung_ohne_obergrenze` und `jahreswechsel`, diese ausgewiesen):** Ist die Jahresliste nicht erschöpft und jede
+  Verhandlung auf mindestens einen Tag geladen, sind es höchstens fünf Verhandlungen im Jahr; aber eine begonnene Verhandlung ist
+  bis zum Urteil fortzusetzen, auch über den Jahreswechsel (§ 14 Abs 3 Satz 2); die Dienstliste ist die des Beginns der
+  Hauptverhandlung (RS0122934). Dass die fünf Tage überschritten werden können, sagt auch LVwG Steiermark 9. 9. 2024,
+  LVwG 41.40-3291/2024 (ECLI:AT:LVWGST:2024:LVwG.41.40.3291.2024): „von höchstens fünf Tagen im Jahr, die nur bei der äußerst
+  seltenen Heranziehung bei besonderen Prozessen überschritten wird“; wie gezählt wird, entscheidet es nicht.
 * **Wien lost doppelt so viele aus, bis auf eine Person (`wien_doppelt`, `auszulosen_grenzen`):** Fünf bzw. zehn von tausend;
   erst ab 200 (in Wien 100) Personen in der Wählerevidenz wird überhaupt jemand ausgelost (Lesart: abgerundet).
-* **Beim Geschworenengericht genügt das Vierfache (`geschworene_viermal`, `viermal_nicht_minimal`, `hauptdienstliste_grenzen`,
+* **Beim Geschworenengericht genügt das Vierfache (`geschworene_viermal`, ausgewiesen: folgt aus 8 gegen 2, `viermal_nicht_minimal`, `hauptdienstliste_grenzen`,
   `lesarten_hauptdienstliste`):** acht Geschworene gegen zwei Schöffen je Verhandlungstag (§ 32 Abs 1 StPO); was beim
   Schöffengericht genügt, genügt vervierfacht beim Geschworenengericht, die kleinste Zahl ist aber nicht immer das Vierfache.
   30 Verhandlungstage verlangen mindestens 72 bzw. 18 Personen in der Hauptdienstliste; ob man die erforderliche Zahl aufrundet,
   ändert das nur, wenn die Laienrichtertage nicht durch fünf teilbar sind.
 * **Fristen beidseitig (`auflage_grenzen`, `vorlage_grenze`, `sitzung_grenzen`, `ladung_grenze`, `ordnungsstrafe_grenze`,
   `einspruchsfrist_beispiele`):** acht Tage Auflage, Vorlage bis Ende September, Sitzungen vier Wochen vor dem Jahresviertel,
-  Ladung 14 Tage vorher, Ordnungsstrafe bis 1 000 Euro, Einspruch binnen 14 Tagen (der 24. Dezember ist dabei nach der StPO kein
-  freier Tag).
+  Ladung 14 Tage vorher, Ordnungsstrafe bis 1 000 Euro; der Einspruch binnen 14 Tagen endet nie früher als am 14. Tag
+  (`einspruchsfrist_mindestens`), das Ende zeigen Beispiele (der 24. Dezember ist dabei nach der StPO kein freier Tag).
 
 **Annahmen (Lesarten):** (1) Bruchteile bei der Auslosung werden abgerundet. (2) Tagesfristen zählen ganze Kalendertage:
 „mindestens acht Tage“ Auflage heißt erster bis achter Tag; „spätestens vier Wochen vor“ heißt 28 Tage; „nicht später als vierzehn
@@ -158,8 +161,10 @@ theorem wien_doppelt (n : Nat) :
   show 2 * (n * 5 / 1000) ≤ n * 10 / 1000 ∧ n * 10 / 1000 ≤ 2 * (n * 5 / 1000) + 1
   omega
 
-/-- Beispiel zu `wien_doppelt`: Bei 300 Personen lost eine Gemeinde außerhalb Wiens eine Person aus, Wien drei. -/
-theorem wien_doppelt_beispiel : auszulosen false 300 = 1 ∧ auszulosen true 300 = 3 := by decide
+/-- Beispiel zu `wien_doppelt`, beide Schranken erreicht: Bei 200 Personen lost eine Gemeinde außerhalb Wiens eine Person
+    aus, Wien zwei; bei 300 eine gegen drei. -/
+theorem wien_doppelt_beispiel :
+    auszulosen false 200 = 1 ∧ auszulosen true 200 = 2 ∧ auszulosen false 300 = 1 ∧ auszulosen true 300 = 3 := by decide
 
 /-- § 5 Abs 3 Satz 1: Das Verzeichnis liegt „mindestens acht Tage lang“ auf, vom Tag `beginn` bis zum Tag `ende` (Tageszahlen).
     Lesart: Erster und letzter Tag zählen mit, acht Tage sind also `beginn` bis `beginn + 7`. -/
@@ -169,22 +174,24 @@ def auflageGenuegt (beginn ende : Tag) : Bool := decide (beginn + 7 ≤ ende)
 def einspruchRechtzeitig (beginn ende einspruch : Tag) : Bool := decide (beginn ≤ einspruch) && decide (einspruch ≤ ende)
 
 /-- **Grenzen beidseitig (§ 5 Abs 3 und 4):** Eine Auflage vom 1. bis 8. Juni 2026 genügt, vom 1. bis 7. Juni nicht; bei einer
-    Auflage vom 1. bis 8. Juni ist ein Einspruch am 8. Juni rechtzeitig, am 9. Juni nicht. -/
+    Auflage vom 1. bis 8. Juni ist ein Einspruch am 1. und am 8. Juni rechtzeitig, am 9. Juni nicht. -/
 theorem auflage_grenzen :
     auflageGenuegt (tagNr 2026 6 1) (tagNr 2026 6 8) = true ∧ auflageGenuegt (tagNr 2026 6 1) (tagNr 2026 6 7) = false ∧
+    einspruchRechtzeitig (tagNr 2026 6 1) (tagNr 2026 6 8) (tagNr 2026 6 1) = true ∧
     einspruchRechtzeitig (tagNr 2026 6 1) (tagNr 2026 6 8) (tagNr 2026 6 8) = true ∧
     einspruchRechtzeitig (tagNr 2026 6 1) (tagNr 2026 6 8) (tagNr 2026 6 9) = false := by
   decide
 
-/-- § 6: Der Bürgermeister legt das Verzeichnis spätestens im September des Jahres der Auslosung vor („Spätestens im September des Jahres der
-    Auslosung“). `d` ist der Tag der
-    Vorlage. -/
+/-- § 6: Der Bürgermeister legt das Verzeichnis „Spätestens im September des Jahres der Auslosung“ vor. `d` ist der Tag der
+    Vorlage; eine Vorlage in einem früheren Jahr ist rechtzeitig. -/
 def vorlageRechtzeitig (jahrDerAuslosung : Nat) (d : Datum) : Bool :=
   decide (d.jahr < jahrDerAuslosung) || (d.jahr == jahrDerAuslosung && decide (d.monat ≤ 9))
 
-/-- **Grenze beidseitig (§ 6):** Vorlage am 30. September 2026 rechtzeitig, am 1. Oktober 2026 nicht. -/
+/-- **Grenze beidseitig (§ 6):** Vorlage am 30. September 2026 rechtzeitig, am 1. Oktober 2026 nicht; im Jahr davor
+    rechtzeitig, im Jahr danach nicht. -/
 theorem vorlage_grenze :
-    vorlageRechtzeitig 2026 ⟨2026, 9, 30⟩ = true ∧ vorlageRechtzeitig 2026 ⟨2026, 10, 1⟩ = false := by
+    vorlageRechtzeitig 2026 ⟨2026, 9, 30⟩ = true ∧ vorlageRechtzeitig 2026 ⟨2026, 10, 1⟩ = false ∧
+    vorlageRechtzeitig 2026 ⟨2025, 12, 1⟩ = true ∧ vorlageRechtzeitig 2026 ⟨2027, 1, 1⟩ = false := by
   decide
 
 /-! ## § 10 Abs 2: Entscheidungsfrist des Verwaltungsgerichts -/
@@ -205,7 +212,7 @@ theorem toTag_november (jahr : Nat) : Datum.toTag ⟨jahr, 11, 15⟩ = Datum.toT
 
 /-- **Satz (die Frist endet nie am Wochenende):** In jedem Jahr endet die Entscheidungsfrist an einem Tag von Montag bis Freitag;
     fällt der 15. November auf einen Samstag oder Sonntag, ist es ein Freitag. Feiertage verschieben sie nicht (das Gesetz nennt
-    nur Samstag und Sonntag). Kalendarisch gilt die Tageszählung für Jahre ab 2000. -/
+    nur Samstag und Sonntag). Der Satz gilt für die Tageszählung des Modells in jedem Jahr; kalendarisch belegt ist sie für Jahre ab 2000. -/
 theorem entscheidungsfrist_werktag (jahr : Nat) :
     Datum.wochentag (entscheidungsfristEnde jahr) ≤ 4 ∧
     (Datum.wochentag ⟨jahr, 11, 15⟩ ≥ 5 → Datum.wochentag (entscheidungsfristEnde jahr) = 4) := by
@@ -326,7 +333,8 @@ theorem hauptdienstliste_grenzen :
     hauptdienstlisteSollErfuellt .schoeffengericht 30 17 = false := by
   decide
 
-/-- **Satz:** Bei gleich vielen Verhandlungstagen genügt beim Geschworenengericht das Vierfache einer Liste, die beim
+/-- **Satz (ausgewiesen: folgt aus den Zahlen 8 und 2 in `laienrichter`):** Bei gleich vielen Verhandlungstagen genügt beim
+    Geschworenengericht das Vierfache einer Liste, die beim
     Schöffengericht genügt, und umgekehrt: `p` genügt beim Schöffengericht genau dann, wenn `4 · p` beim Geschworenengericht
     genügt. Die kleinste genügende Zahl ist wegen der Ganzzahligkeit nicht immer das Vierfache (`viermal_nicht_minimal`). -/
 theorem geschworene_viermal (tage p : Nat) :
@@ -447,11 +455,13 @@ def jahresviertel (d : Datum) : Nat × Nat := (d.jahr, (d.monat + 2) / 3)
     nach dem Rechtssatz ohne Bedeutung. -/
 def massgeblicheDienstliste (_anfall beginn : Datum) : Nat × Nat := jahresviertel beginn
 
-/-- **Rechtsprechungssatz (OGH 22. 11. 2007, 15 Os 95/07w, RS0122934):** Das Gesetz sagt nicht, welche von mehreren
-    Dienstlisten gilt, wenn ein Verfahren in einem Jahresviertel anfällt und die Hauptverhandlung in einem späteren beginnt. Der
-    OGH nimmt die Liste des Beginns der Hauptverhandlung. Im Fall: Anfall beim Vorsitzenden im Dezember 2006, Beginn der
-    Hauptverhandlung im April 2007: Liste des zweiten Viertels 2007, nicht des vierten Viertels 2006. Allgemein hängt die
-    Liste nicht vom Anfall ab (ausgewiesen: folgt aus der Definition). -/
+/-- **Rechtsprechungssatz (OGH 22. 11. 2007, 15 Os 95/07w, RS0122934):** Fällt ein Verfahren in einem Jahresviertel an und
+    beginnt die Hauptverhandlung in einem späteren, gilt die Liste des Beginns der Hauptverhandlung. Der Beschwerdeführer hatte
+    geltend gemacht, dem GSchG sei nicht zu entnehmen, welche Dienstliste heranzuziehen sei; der OGH leitet aus § 13 Abs 5
+    Satz 1 und § 14 Abs 3 Satz 2 ab, dass die Geltungsdauer der Dienstliste „stets mit der Tätigkeit des Laienrichters
+    korreliert“. Im Fall: Anfall beim Vorsitzenden im Dezember 2006, Beginn der
+    Hauptverhandlung im April 2007: Liste des zweiten Viertels 2007, nicht des vierten Viertels 2006. Das dritte Glied (die
+    Liste hängt nie vom Anfall ab) ist ausgewiesen: Es folgt aus der Definition, die das „stets“ des Rechtssatzes umsetzt. -/
 theorem rs0122934_beginn_entscheidet :
     massgeblicheDienstliste ⟨2006, 12, 15⟩ ⟨2007, 4, 16⟩ = (2007, 2) ∧
     massgeblicheDienstliste ⟨2006, 12, 15⟩ ⟨2007, 4, 16⟩ ≠ jahresviertel ⟨2006, 12, 15⟩ ∧
@@ -460,8 +470,9 @@ theorem rs0122934_beginn_entscheidet :
 
 /-- **Satz (eine Verhandlung über den Jahreswechsel):** Beginnt eine Hauptverhandlung am 14. Dezember 2026 und dauert sie bis in
     den Jänner 2027, gilt die Dienstliste des vierten Viertels 2026 (RS0122934), und die Laienrichter setzen die Verhandlung nach
-    § 14 Abs 3 Satz 2 fort, obwohl ab 1. Jänner 2027 neue Listen gelten. Die Fortsetzung zählt nicht zu den fünf geplanten
-    Tagen (Lesart, `fuenf_tage_grenzen`). -/
+    § 14 Abs 3 Satz 2 fort, obwohl ab 1. Jänner 2027 neue Listen gelten. Ausgewiesen: Der Satz rechnet die Definitionen an
+    einem Beispiel aus (eine Heranziehung zu drei geplanten von acht tatsächlichen Tagen ist zulässig, die Fortsetzung Pflicht);
+    dass Fortsetzungstage nicht zu den fünf Tagen zählen, ist die Lesart in `heranziehungZulaessig`. -/
 theorem jahreswechsel :
     massgeblicheDienstliste ⟨2026, 12, 1⟩ ⟨2026, 12, 14⟩ = (2026, 4) ∧
     jahresviertel ⟨2027, 1, 12⟩ = (2027, 1) ∧
@@ -496,7 +507,7 @@ def beiUneinbringlichkeit : Uneinbringlich := .keineUmwandlung
 def einspruchsfristEnde (zustellung : Tag) : Tag :=
   verschiebe GRBG.Beschwerde.kalenderStPO maxVerschiebung (zustellung + 14)
 
-/-- **Satz (nie kürzer als 14 Tage):** Die Einspruchsfrist endet nie vor dem 14. Tag nach der Zustellung. -/
+/-- **Satz (nie kürzer als 14 Tage; ausgewiesen: folgt aus `AVG.Fristen.verschiebe_nie_frueher`):** Die Einspruchsfrist endet nie vor dem 14. Tag nach der Zustellung. -/
 theorem einspruchsfrist_mindestens (zustellung : Tag) : zustellung + 14 ≤ einspruchsfristEnde zustellung :=
   AVG.Fristen.verschiebe_nie_frueher _ _ _
 
