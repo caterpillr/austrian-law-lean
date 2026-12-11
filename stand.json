@@ -48905,6 +48905,28 @@
       "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
     },
     {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40279850",
+      "dateien": [
+        "AustrianLawLean/GSchG/Listen.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Besetzung), in Kraft seit 1. 8. 2026"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40250146",
+      "dateien": [
+        "AustrianLawLean/GSchG/Berufung.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
+    },
+    {
       "kurz": "MRK",
       "gesetzesnummer": "10000308",
       "art": "Art",
@@ -50217,28 +50239,6 @@
       "dateien": [
         "AustrianLawLean/GSchG/Listen.lean"
       ]
-    },
-    {
-      "kurz": "StPO",
-      "gesetzesnummer": "10002326",
-      "art": "§",
-      "nummer": "32",
-      "dokumentnummer": "NOR40279850",
-      "dateien": [
-        "AustrianLawLean/GSchG/Listen.lean"
-      ],
-      "notiz": "nur Abs 1 zitiert (Besetzung), in Kraft seit 1. 8. 2026"
-    },
-    {
-      "kurz": "StPO",
-      "gesetzesnummer": "10002326",
-      "art": "§",
-      "nummer": "48",
-      "dokumentnummer": "NOR40250146",
-      "dateien": [
-        "AustrianLawLean/GSchG/Berufung.lean"
-      ],
-      "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
     }
   ],
   "judikatur": [
@@ -54955,7 +54955,8 @@
       "norm": "BSVG §30",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/BSVG/Beitrag.lean"
+        "AustrianLawLean/BSVG/Beitrag.lean",
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ]
     },
     {
@@ -61590,6 +61591,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
       ]
     },
     {
