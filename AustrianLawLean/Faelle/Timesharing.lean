@@ -1,7 +1,7 @@
 import AustrianLawLean.TNG.Zahlung
 
 /-!
-# Fall 4.16: Die Ferienwoche am See (fiktiver Fall)
+# Fall: Die Ferienwoche am See (fiktiver Fall)
 
 ## Sachverhalt
 
@@ -25,9 +25,9 @@ zurück?
 * **Anwendungsbereich:** Zwanzig Jahre sind „mehr als ein Jahr“; der Vertrag ist ein Teilzeitnutzungsvertrag, und weil
   er nach dem 23. Februar 2011 geschlossen wurde, gilt das TNG 2011 (`anwendbar`).
 * **Frist:** Ohne Formblatt beginnt die Frist erst mit dessen Erhalt am 1. September 2027 und endet am 15. September
-  2027. Der Brief vom 10. September ist rechtzeitig, denn es zählt das Absenden (§ 10 Abs 1). Ohne den Mangel wäre die
-  Frist am 24. Juli 2027 abgelaufen gewesen; hätte der Club das Formblatt nie geschickt, liefe sie bis 24. Juli 2028
-  (`frist`).
+  2027. Der Brief vom 10. September ist rechtzeitig, denn es zählt das Absenden (§ 10 Abs 1). Ohne den Mangel hätte die
+  Frist am Samstag, 24. Juli 2027 geendet (ob sie sich auf den Montag verschiebt, entscheidet das Modell nicht); hätte
+  der Club das Formblatt nie geschickt, liefe sie bis Montag, 24. Juli 2028 (`frist`).
 * **Tauschbörse und Kredit:** Die Tauschbörse wurde gleichzeitig angeboten, ihre Frist richtet sich allein nach dem
   Teilzeitnutzungsvertrag (§ 8 Abs 3); der Rücktritt gilt für sie mit (§ 13) und für den Kredit der verbundenen Bank
   (§ 14), die nur nicht rückforderbare Zahlungen an öffentliche Stellen ersetzt bekommt (`nebenvertraege`).

@@ -42,8 +42,9 @@ bis zu 7 260 Euro zu bestrafen.“
 ## Lesarten
 
 * **Fälligkeit „vor Ablauf der Rücktrittsfrist“:** Der Unternehmer darf frühestens am Tag nach dem letzten Tag der Frist
-  (siehe `TNG.Ruecktritt.fristende`) fordern oder annehmen. Geht das Fristende nach den Lesarten auseinander, ist die
-  Annahme in der Zwischenzeit offen.
+  (siehe `TNG.Ruecktritt.fristende`) fordern oder annehmen. Geht das Fristende nach den Lesarten auseinander oder fällt
+  es auf einen freien Tag (Verschiebung nach § 903 Satz 3 ABGB nicht entschieden, siehe `TNG.Ruecktritt.stand`), ist
+  die Annahme in der Zwischenzeit offen.
 * **„Spätestens 14 Tage vor jedem Fälligkeitstermin“:** Übermittlung am Tag `F - 14` ist noch rechtzeitig, am Tag `F - 13`
   nicht mehr. Ob es auf das Absenden oder den Zugang ankommt, sagt Abs 2 nicht („zu übermitteln“); das Modell nimmt den
   Tag, an dem der Verbraucher die Aufforderung erhält.
@@ -105,7 +106,8 @@ inductive Annahme where
   | gesperrt
   /-- § 12 steht nicht mehr entgegen. Andere Schranken (etwa § 15 Abs 3) bleiben. -/
   | freigegeben
-  /-- Je nach Lesart des Fristendes (siehe `TNG.Ruecktritt.Fristende.offen`). -/
+  /-- Je nach Lesart des Fristendes (siehe `TNG.Ruecktritt.Fristende.offen`) oder weil das Ende auf einen freien Tag
+      fällt (siehe `TNG.Ruecktritt.stand`). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -137,12 +139,13 @@ theorem ruecktritt_oder_zahlung (art : Vertragsart) (hart : art ≠ .vermittlung
     simp only [rechtzeitig, annahme, Bool.not_true, Bool.false_eq_true, ite_false]
     cases stand l t <;> simp
 
-/-- **Grenze beidseitig (§ 12 Abs 1):** Vertrag vom 10. Juli 2027 ohne Mängel: am 24. Juli (letzter Tag der Frist) ist die
-    Annahme einer Anzahlung gesperrt, am 25. Juli freigegeben. Bei einem Vermittlungsvertrag kommt es auf die Frist nicht
-    an. -/
+/-- **Grenze (§ 12 Abs 1):** Vertrag vom 10. Juli 2027 ohne Mängel: am Samstag, 24. Juli (letzter Tag der Frist) ist die
+    Annahme einer Anzahlung gesperrt, am 25. und 26. Juli offen (das Ende könnte sich auf den Montag verschieben), am
+    27. Juli freigegeben. Bei einem Vermittlungsvertrag kommt es auf die Frist nicht an. -/
 theorem anzahlung_grenze :
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 24) false = .gesperrt ∧
-    annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false = .freigegeben ∧
+    annahme .teilzeitnutzung sofort.lage (tag 2027 7 26) false = .offen ∧
+    annahme .teilzeitnutzung sofort.lage (tag 2027 7 27) false = .freigegeben ∧
     annahme .vermittlung sofort.lage (tag 2027 12 1) false = .gesperrt ∧
     annahme .vermittlung sofort.lage (tag 2027 7 11) true = .freigegeben := by decide
 
@@ -163,11 +166,11 @@ def rueckforderbarNach12 (a : Annahme) (betragCent : Nat) : Option Nat :=
   | .freigegeben => some 0
   | .offen => none
 
-/-- Nicht-Leerheit: 2 000 € am Tag des Abschlusses angenommen: ganz zurückzufordern; am Tag nach Fristende: nicht nach
-    § 12 Abs 3; im Zusammentreffen offen. -/
+/-- Nicht-Leerheit: 2 000 € am Tag des Abschlusses angenommen: ganz zurückzufordern; am 27. Juli, nach dem spätesten
+    möglichen Fristende: nicht nach § 12 Abs 3; im Zusammentreffen offen. -/
 theorem rueckforderung_beispiele :
     rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false) 200000 = some 200000 ∧
-    rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false) 200000 = some 0 ∧
+    rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 27) false) 200000 = some 0 ∧
     rueckforderbarNach12 (annahme .tauschsystem
       { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage (tag 2027 12 1) false)
       200000 = none := by decide

@@ -15,10 +15,12 @@ open TNG.Ruecktritt in
 /-- **Frage:** Ich habe am 10. Juli 2027 im Urlaub einen Timesharing-Vertrag unterschrieben und alle Unterlagen samt
     Rücktrittsformular sofort bekommen. Kann ich am 24. Juli noch per Brief zurücktreten?
     **Antwort:** Ja, nach § 8 TNG 2011 läuft die Frist 14 Tage ab dem Abschluss, und nach § 10 Abs 1 genügt es, den Brief
-    am letzten Tag abzusenden. Am 25. Juli wäre es zu spät. -/
+    am letzten Tag abzusenden. Der 24. Juli 2027 ist ein Samstag; ob man auch noch am Montag, 26. Juli absenden kann
+    (§ 903 Satz 3 ABGB mit dem Fristenablauf-Hemmungsgesetz), sagt das Modell nicht. Am 27. Juli wäre es zu spät. -/
 theorem frage_ruecktritt_14_tage :
     rechtzeitig sofort.lage (tag 2027 7 24) true = some true ∧
-    rechtzeitig sofort.lage (tag 2027 7 25) true = some false := by decide
+    rechtzeitig sofort.lage (tag 2027 7 26) true = none ∧
+    rechtzeitig sofort.lage (tag 2027 7 27) true = some false := by decide
 
 open TNG.Ruecktritt in
 /-- **Frage:** Im Vertrag fehlte das Formblatt für den Rücktritt, und es kam auch später nie. Kann ich im März 2028 noch
