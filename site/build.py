@@ -1066,8 +1066,16 @@ def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dic
 
 
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
-    karten = ['<a class="entry-card" href="inhalt.html"><b>Was bisher erfasst ist</b>'
+    karten = ['<a class="entry-card" href="inhalt.html"><b>Inhalt</b>'
               '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
+              '<a class="entry-card" href="karte.html"><b>Karte</b>'
+              '<span>Umfangskarte der Bibliothek nach Rechtsgebieten: was abgedeckt ist und was noch fehlt</span></a>',
+              '<a class="entry-card" href="grundrechte.html"><b>Grundrechte</b>'
+              '<span>Karte der österreichischen Grundrechte (StGG, EMRK, B-VG, Minderheiten, Datenschutz) mit '
+              'Prüfschablonen und Lücken</span></a>',
+              '<a class="entry-card" href="diagramme.html"><b>Diagramme</b>'
+              '<span>grafische Abläufe aus Lean-Modulen (Graphviz DOT): Pflichten-Schablone, Fristen und '
+              'Eingriffsprüfung</span></a>',
               '<a class="entry-card" href="befunde.html"><b>Befunde</b>'
               '<span>was beim Formalisieren sichtbar wird: Stichtage, Rundungen, Grenzfälle, nach Themen '
               'geordnet</span></a>',
@@ -1083,11 +1091,17 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
               'dem Spruch verglichen</span></a>',
               '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
-              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, und ob sie im Modell '
-              'nachgerechnet sind</span></a>',
+              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, nach Gruppen aufgeteilt</span></a>',
               '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
-              '<span>ein Dokument (etwa Vereinsstatuten) als Datenstruktur auf Vollständigkeit und '
-              'Rechtskonformität geprüft</span></a>']
+              '<span>ein Dokument (etwa Mietvertrag, Arbeitsvertrag oder Vereinsstatuten) auf Vollständigkeit und '
+              'Rechtskonformität geprüft</span></a>',
+              '<a class="entry-card" href="ausprobieren.html"><b>Ausprobieren</b>'
+              '<span>Beispiele direkt im Browser in Lean 4 ausführen und verändern</span></a>',
+              '<a class="entry-card" href="plan.html"><b>Plan</b>'
+              '<span>Arbeitsplan, Ringe, offene Pakete und Stand der Reviews</span></a>',
+              '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
+              '<span>Vergleich mit anderen Formalisierungen (USA, Kanada, Italien, Indien, Offenes Recht, Catala, '
+              'L4)</span></a>']
     if hat_docs:
         karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
                       '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
