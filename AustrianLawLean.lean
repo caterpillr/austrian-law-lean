@@ -1413,3 +1413,7 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.Faelle.Kleingarten
+import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.WKlG.Bebauung
+import AustrianLawLean.WKlG.Verfahren
