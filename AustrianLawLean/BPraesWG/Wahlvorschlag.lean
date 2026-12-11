@@ -59,8 +59,8 @@ gilt für Samstage und den Karfreitag.“
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "BPräsWG 1971 §7"` (und §§ 8, 10, 17, 18, 21) beim VfGH, dazu die
-Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2026).
+Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §7" --gericht Vfgh` (13 Treffer;
+mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze).
 
 * **VfGH WI-9/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI9.1998`, VfSlg 15168), zur damaligen Fassung (§ 7
   Abs 4, Kostenbeitrag 50 000 Schilling): „Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte
@@ -70,9 +70,11 @@ Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2
   Fassung (§ 7 Abs 9) **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Kein Erlag eines
   Beitrags zu den Kosten des Wahlverfahrens (§7 Abs9 BPräsWG). §7 Abs9 letzter Satz BPräsWG bestimmt für
   diesen Fall, dass der Wahlvorschlag als nicht eingebracht gilt. Ein derartiger Mangel ist nicht
-  verbesserungsfähig.“ Das geht über den Wortlaut hinaus, der die Verbesserung nur für fehlende
-  Unterstützungserklärungen und die fehlende Zustimmung anordnet und zum Kostenbeitrag schweigt
-  (Rechtsprechungssatz `kostenbeitrag_nicht_verbesserungsfaehig`).
+  verbesserungsfähig.“ § 7 Abs 9 letzter Satz ordnet die Rechtsfolge an („gilt der Wahlvorschlag als nicht
+  eingebracht“), sagt aber nicht, ob der Mangel nach Aufforderung behoben werden kann; § 8 Abs 3 ordnet die
+  Aufforderung nur für Unterstützungserklärungen und Zustimmung an. Dass beim Kostenbeitrag kein
+  Verbesserungsauftrag ergeht, entscheidet der VfGH (Rechtsprechungssatz
+  `kostenbeitrag_nicht_verbesserungsfaehig`).
 * **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`, VfSlg 17192): Die Aufforderung nach § 8
   Abs 3, binnen drei Tagen fehlende Unterstützungserklärungen nachzureichen, blieb unerfüllt („gemäß §24
   Abs1 BundespräsidentenwahlG 1971 iVm §123 Abs1 NRWO 1992 wird der Beginn und Lauf der Frist durch Sonntage
@@ -86,8 +88,9 @@ Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2
 ## Befunde
 
 * Ein fehlender Kostenbeitrag wiegt schwerer als fehlende Unterschriften: Wer nur 5 999 der 6 000
-  Unterstützungserklärungen hat, bekommt eine Frist von drei Tagen (§ 8 Abs 3); wer die 3 600 Euro nicht
-  erlegt, ist sofort draußen, auch mit allen Unterschriften (`kostenbeitrag_nicht_verbesserungsfaehig`,
+  Unterstützungserklärungen hat, bekommt eine Frist von drei Tagen (§ 8 Abs 3); wessen Vorschlag ohne die
+  3 600 Euro vorgelegt wurde, bekommt keinen Verbesserungsauftrag, auch mit allen Unterschriften (ob er vor
+  Ablauf der Vorlagefrist neu vorlegen kann, ist nicht modelliert) (`kostenbeitrag_nicht_verbesserungsfaehig`,
   `unterstuetzungen_verbesserungsfaehig`; VfGH WI5/2016).
 * Die drei Tage der Verbesserungsfrist laufen über das Wochenende durch und enden auch an einem Sonntag;
   nach § 33 Abs 2 AVG würde sich das Ende auf den Montag verschieben (`verbesserungsfrist_sonntag`, für den
@@ -107,6 +110,10 @@ Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2
   und 5). Das Modell zählt nur gültige Erklärungen.
 * Wahlausschreibung und Stichtag (§ 1), Wählerverzeichnis und Wahlkarten (§§ 5, 5a), die Reihenfolge auf
   dem Stimmzettel (§ 9 Abs 1), mehrere Wahlvorschläge für denselben Wahlwerber.
+* Die sinngemäße Anwendung des § 42 Abs 1 NRWO (§ 7 Abs 1 BPräsWG; `NOR40250836`: Verbesserung offensichtlicher
+  Mängel über Verlangen, „wobei die Wiedervorlage des verbesserten Landeswahlvorschlages gleichfalls innerhalb
+  der für die Einbringung von Landeswahlvorschlägen vorgeschriebenen Frist erfolgen muß“) und eine neue
+  Vorlage vor Ablauf der Vorlagefrist. Das Modell prüft einen Vorschlag, wie er zuletzt vorliegt.
 * Ob „bis 17 Uhr“ die Minute 17:00 einschließt, sagt das Gesetz nicht ausdrücklich; das Modell schließt sie
   ein (Lesart).
 
@@ -180,7 +187,8 @@ theorem waehlbar_dann_achtzehn (w : Wahlwerber) (wahltag : Datum)
     beq_iff_eq] at h35 hm ⊢
   omega
 
-/-- Art 60 Abs 5 B-VG (sechs Jahre) mit § 6 Abs 2 BPräsWG: Wer wählbar ist, ist mit der neuen Periode
+/-- Ausgewiesen (folgt unmittelbar aus `wiederwahlZulaessig`): Art 60 Abs 5 B-VG (sechs Jahre) mit § 6 Abs 2
+    BPräsWG: Wer wählbar ist, ist mit der neuen Periode
     höchstens zwölf Jahre ohne Unterbrechung im Amt (für jeden Wahlwerber; Lesart des § 6 Abs 2 wie in
     `wiederwahlZulaessig`). Art 60 Abs 6 letzter Satz B-VG nennt dieselbe Grenze für den Fall einer
     abgelehnten Absetzung („nicht mehr als zwölf Jahre“). -/
