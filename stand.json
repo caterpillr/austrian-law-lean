@@ -8660,7 +8660,9 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
-        "AustrianLawLean/Faelle/Wasserschaden.lean"
+        "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
       ]
     },
     {
@@ -46572,9 +46574,10 @@
       "dateien": [
         "AustrianLawLean/BVG/Gleichheit.lean",
         "AustrianLawLean/BVG/Gleichstellung.lean",
+        "AustrianLawLean/EMRK/Diskriminierung.lean",
         "AustrianLawLean/Faelle/ZugangZumAmt.lean",
         "AustrianLawLean/Fragen/Gleichheit.lean",
-        "AustrianLawLean/EMRK/Diskriminierung.lean"
+        "AustrianLawLean/GlBG/Verfassung.lean"
       ]
     },
     {
@@ -46628,8 +46631,9 @@
       "nummer": "14",
       "dokumentnummer": "NOR12016945",
       "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean",
         "AustrianLawLean/EMRK/Diskriminierung.lean",
-        "AustrianLawLean/BVG/Gleichheit.lean"
+        "AustrianLawLean/GlBG/Verfassung.lean"
       ]
     },
     {
@@ -46894,6 +46898,146 @@
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
       ],
       "notiz": "Abs 1 bis 3 gleichlautend mit § 10"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40168772",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; in Kraft seit 1. 1. 2016"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40151383",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert; seit 1. 8. 2013"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40126093",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; seit 1. 3. 2011"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40126094",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ausnahme für ein Geschlecht (Verhältnismäßigkeit)"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40126095",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "Maßnahmen zur Förderung der Gleichstellung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40126096",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Belästigung, Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40126097",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Inserieren von Wohnraum"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40151396",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ermahnung, Geldstrafe bis 360 Euro, Antrag; seit 1. 1. 2014"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40151385",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; keine Klagefrist im Wortlaut"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40052941",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Begründungspflicht des Gerichts"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40151389",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Klagsverband als Nebenintervenient"
     }
   ],
   "judikatur": [
@@ -56983,6 +57127,170 @@
         "AustrianLawLean/GlBG/Stellenausschreibung.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ],
+      "notiz": "1 Treffer: Rechtssatz RWZ0000227 des LG für ZRS Wien (Instanzgericht)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0124660 (500 Euro bei der Bewerbung, § 12 Abs 1 Z 2; Normenkette nennt auch § 35); Analogie, siehe Spannungen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RWZ0000227 des LG für ZRS Wien (36R45/22t; der Entscheidungstext hält die Ansprüche für nicht höchstpersönlich; spätere Entscheidungen 36R238/23a und 34R217/23y verneinen den GlBG-Anspruch); kein Höchstgericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0134383 (nachfolgendes abweichendes Gutachten kein Beweismittel iSd § 530 Abs 1 Z 7 ZPO); keine Zahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "3 Treffer: LVwG Vorarlberg LVwG-1-388/R4-2014 und LVwG Wien VGW-001/010/12949/2015 (Inserat „nur Inländer“, Ermahnung); Instanzgerichte, nicht bindend"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ],
+      "notiz": "RWZ0000235 des LG für ZRS Wien (34R217/23y, 18. 3. 2025; Preisgestaltung nach Hauptwohnsitz, Art 7 B-VG); Instanzgericht"
     }
   ],
   "abdeckung": [

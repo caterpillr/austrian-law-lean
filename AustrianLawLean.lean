@@ -1279,3 +1279,7 @@ import AustrianLawLean.GlBG.Rechtsfolgen
 import AustrianLawLean.GlBG.Stellenausschreibung
 import AustrianLawLean.GlBG.Tatbestaende
 import AustrianLawLean.Praxisfaelle.GlBGAlter55
+import AustrianLawLean.Faelle.WohnungLokalBelaestigung
+import AustrianLawLean.GlBG.GueterRechtsfolgen
+import AustrianLawLean.GlBG.Guetter
+import AustrianLawLean.GlBG.Verfassung
