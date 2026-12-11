@@ -101,7 +101,10 @@ def reise : PRG.Begriff.Kombination :=
   { arten := [.befoerderung, .unterbringung], gesamtpreis := true }
 
 /-- Teil 1: Flug und Hotel zu einem Gesamtpreis sind eine Pauschalreise; getrennt und ohne
-    Zusammenstellung gebucht keines von beiden. -/
+    Zusammenstellung gebucht keines von beiden. Annahme am Ergebnis: Die Wertungen `erheblicherAnteil` und
+    `wesentlichesMerkmal` (offen, Voreinstellung) spielen hier keine Rolle, weil keine touristische Leistung dabei ist und die
+    Ausnahme des § 2 Abs 2 Z 2 PRG deshalb sicher nicht vorliegt (`einordnung_offen_beispiele`: Was feststeht, schlägt die
+    offene Wertung). -/
 theorem reise_ist_pauschalreise :
     PRG.Begriff.einordnung reise = .pauschalreise ∧
     PRG.Begriff.einordnung { arten := [.befoerderung, .unterbringung], separateVertraege := true }

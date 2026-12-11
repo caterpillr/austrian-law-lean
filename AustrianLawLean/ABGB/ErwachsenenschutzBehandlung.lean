@@ -81,7 +81,9 @@ fand sich kein Rechtssatz; die Rechtsprechung zum früheren Recht wird hier nich
   Verzögerung gefunden; nach § 12 PatVG bleibt die medizinische Notfallversorgung unberührt, wenn der mit
   der Suche nach einer Patientenverfügung verbundene Zeitaufwand das Leben oder die Gesundheit ernstlich
   gefährdet (nicht modelliert). Eine nur „beachtliche“ Verfügung (etwa nach acht Jahren, § 7 PatVG) hat
-  diese Wirkung nicht (`beachtliche_verfuegung_bindet_nicht`).
+  diese Wirkung nicht (`beachtliche_verfuegung_bindet_nicht`). Steht die Unwirksamkeit nach § 10 Abs 1 Z 3 PatVG nicht fest
+  (Status `unwirksamkeitOffen`), steht auch die Verbindlichkeit nicht fest; `verbindlicheAblehnungFeststehend` ist dann
+  `false`, und das Modell lässt die Verfügung unberücksichtigt, ohne die Zustimmung offen zu lassen (Lücke, siehe `reviews/2026-12-11-ap209c2-wertungen.md`, Entscheidungen für Harald).
 * **Ablehnung durch die Person braucht das Gericht (`ablehnung_braucht_gericht`):** Gibt die nicht
   entscheidungsfähige Person zu erkennen, dass sie die Behandlung ablehnt, genügt die Zustimmung des
   Vertreters nicht; es braucht die gerichtliche Genehmigung (§ 254 Abs 1), außer im Notfall (Abs 3).
@@ -172,9 +174,11 @@ def Behandlung.zustimmung (b : Behandlung) : Zustimmung :=
   else if b.lehntAb then .vertreterMitGericht
   else .vertreter
 
-/-- Ob die Ablehnung in einer Patientenverfügung eine verbindliche ist, bestimmt `PatVG`: Nur der
-    Status `verbindlich` zählt, nicht `beachtlich`. -/
-def verbindlicheAblehnung (s : PatVG.Patientenverfuegung.Status) : Bool :=
+/-- Es steht fest, dass die Ablehnung in einer Patientenverfügung eine verbindliche ist; das bestimmt `PatVG`: Nur der
+    Status `verbindlich` zählt, nicht `beachtlich`. `false` heißt **nicht** „nicht verbindlich“: Beim Status
+    `unwirksamkeitOffen` (die Wertung nach § 10 Abs 1 Z 3 PatVG ist offen, AP 209c) ist es auch `false`, obwohl weder
+    Verbindlichkeit noch Unverbindlichkeit feststeht; einen Offen-Ausgang der Zustimmung kennt dieses Modul nicht. -/
+def verbindlicheAblehnungFeststehend (s : PatVG.Patientenverfuegung.Status) : Bool :=
   decide (s = .verbindlich)
 
 /-- Befund (§ 252 Abs 1): Wer entscheidungsfähig ist, willigt nur selbst ein; ein Vertreter, eine
@@ -193,8 +197,8 @@ theorem patientenverfuegung_geht_vor (b : Behandlung) (hf : b.entscheidungsfaehi
 /-- Befund (Verbindung zu § 7 PatVG): Eine nach acht Jahren nur noch beachtliche Verfügung ist keine
     verbindliche Ablehnung; sie bindet den Vertreter nicht nach § 253 Abs 4. -/
 theorem beachtliche_verfuegung_bindet_nicht :
-    verbindlicheAblehnung .beachtlich = false ∧ verbindlicheAblehnung .verbindlich = true ∧
-    verbindlicheAblehnung .unwirksam = false := by
+    verbindlicheAblehnungFeststehend .beachtlich = false ∧ verbindlicheAblehnungFeststehend .verbindlich = true ∧
+    verbindlicheAblehnungFeststehend .unwirksam = false ∧ verbindlicheAblehnungFeststehend .unwirksamkeitOffen = false := by
   decide
 
 /-- Befund (§ 254 Abs 1): Lehnt die nicht entscheidungsfähige Person die Behandlung ab, genügt die

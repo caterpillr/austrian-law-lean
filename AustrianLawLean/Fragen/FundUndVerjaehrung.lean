@@ -16,10 +16,12 @@ open ABGB.Fund in
 /-- **Frage:** Ich habe in der Straßenbahn eine liegen gelassene Geldbörse mit 300 Euro gefunden und beim
     Fundservice abgegeben. Bekomme ich Finderlohn, wenn die Besitzerin sie abholt?
     **Antwort:** Ja, nach § 393 ABGB 5 vH des gemeinen Wertes bei vergessenen Sachen, also 15 Euro. Hätte
-    die Börse auf dem Gehsteig gelegen, wäre sie verloren und es wären 10 vH, also 30 Euro. -/
+    die Börse auf dem Gehsteig gelegen, wäre sie verloren und es wären 10 vH, also 30 Euro. **Annahme:** Sie haben die
+    Anzeigepflichten nicht schuldhaft verletzt (§ 394 Z 2 ABGB) und die Börse wäre nicht auch sonst ohne Gefährdung
+    wiedererlangt worden (Z 3); sonst wäre der Anspruch ausgeschlossen, und bei offener Frage bleibt er offen. -/
 theorem frage_finderlohn :
-    finderlohn { art := einordnung ⟨true, true, true⟩, wert := 30000 } = .betrag 1500 ∧
-    finderlohn { art := einordnung ⟨true, true, false⟩, wert := 30000 } = .betrag 3000 := by
+    finderlohn (Fund.ohneAusschluss (einordnung ⟨true, true, true⟩) 30000) = .betrag 1500 ∧
+    finderlohn (Fund.ohneAusschluss (einordnung ⟨true, true, false⟩) 30000) = .betrag 3000 := by
   decide
 
 open ABGB.Fund in

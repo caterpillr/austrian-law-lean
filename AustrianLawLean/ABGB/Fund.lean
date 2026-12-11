@@ -1,4 +1,5 @@
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Fund: verlorene und vergessene Sachen, Finderlohn, Schatz (§§ 388 bis 400 ABGB)
@@ -98,6 +99,13 @@ ob sie zur heutigen Fassung noch passen, ist nicht geprüft.
   Eigentum (`erwerb_ohne_pflichtbezug`: die Funktion `eigentum` kennt keine Pflichtverletzung); wer nie
   anzeigt, bei dem beginnt die Frist nie, und es gibt keinen Eigentumserwerb nach § 395. Ob die
   Rechtsprechung dennoch einschränkt, ist hier nicht abgefragt.
+* **Die Ausschlussgründe Z 2 und Z 3 sind Wertungen (`finderlohn_wertung_monoton`, `finderlohn_offen_beispiele`):** Ob der Finder
+  die Anordnungen der §§ 390 und 391 „schuldhaft“ verletzt hat (§ 394 Z 2; Verschulden, auch „unverzüglich“) und ob die
+  vergessene Sache „auch sonst ohne deren Gefährdung wiedererlangt worden wäre“ (§ 394 Z 3, § 396, § 397 Abs 2; hypothetischer
+  Verlauf und Gefährdung), sind unbestimmte Rechtsbegriffe und daher `Wertung`en (`ja`, `nein`, `offen`; Voreinstellung `offen`,
+  seit AP 209c, früher stillschweigend `false`). Sind sie offen und steht kein anderer Ausschluss fest, ist der Finderlohn
+  `ausschlussOffen`: weder ein Betrag noch Ermessen noch „keiner“. Was feststeht, schlägt die offene Wertung: kein Fund ergibt
+  `keiner`, eine Rettungspflicht (Z 1) oder ein feststehender anderer Grund ebenso.
 * **Zehn Euro und die Anzeigepflicht (`anzeigepflicht_beispiele`):** Bis 10 Euro (1 000 Cent) besteht
   keine Pflicht, außer es ist erkennbar, dass die Wiedererlangung für den Verlustträger von erheblicher
   Bedeutung ist; bei 10,01 Euro besteht sie.
@@ -111,7 +119,9 @@ ob sie zur heutigen Fassung noch passen, ist nicht geprüft.
 **Annahmen:** (1) Beträge in Cent, der gemeine Wert ist Parameter. Der Finderlohn wird je Teil (bis
 2 000 Euro und Übermaß) auf ganze Cent abgerundet; das Gesetz sagt nichts zur Rundung. (2) „Unverzüglich“
 (§ 390) wird als Frage nach der Erstattung der Anzeige, nicht nach der Dauer, modelliert (der Aufrufer
-setzt `schuldhaftPflichtverletzung`). (3) Fristen rechnen mit der Datumsarithmetik des Repos
+setzt `schuldhaftPflichtverletzung`, eine `Wertung`). Die Beispiele und Fälle, die einen Finderlohn nennen, nehmen an, dass
+kein Ausschlussgrund nach § 394 Z 2 und Z 3 vorliegt (`Fund.ohneAusschluss`: beide Wertungen `nein`, ausdrücklich gesetzt); bei
+offener Wertung ist das Ergebnis `ausschlussOffen`. (3) Fristen rechnen mit der Datumsarithmetik des Repos
 (`AVG.Fristen.plusMonate`); dass § 902 Abs 2 ABGB gleich rechnet, ist in `ABGB.Verjaehrung` ausgeführt.
 (4) Der „Nutzungseigenthümer“ des § 400 wird als Eigentümer des Grundes gelesen (**Lehre/Anwendung**).
 
@@ -189,6 +199,10 @@ inductive Finderlohn where
   | ermessen
   /-- § 394 oder § 397 Abs 2: kein Anspruch auf Finderlohn (oder kein Fund). -/
   | keiner
+  /-- Offen (AP 209c): Es liegt ein Fund vor, und kein Ausschlussgrund steht fest, aber ob der Finder die Anordnungen der
+      §§ 390 und 391 schuldhaft verletzt hat (§ 394 Z 2) oder die Sache auch sonst ohne ihre Gefährdung wiedererlangt worden
+      wäre (§ 394 Z 3, § 396, § 397 Abs 2), ist offen: weder ein Betrag noch Ermessen noch „keiner“. -/
+  | ausschlussOffen
   deriving DecidableEq, Repr
 
 /-- Der Fund, für den Finderlohn verlangt wird. -/
@@ -202,11 +216,19 @@ structure Fund where
   /-- § 394 Z 1: Gefunden im Rahmen einer die Rettung der Sache umfassenden Pflicht (privat- oder
       öffentlich-rechtlich). -/
   rettungspflicht : Bool := false
-  /-- § 394 Z 2: Der Finder hat die Anordnungen der §§ 390 und 391 schuldhaft verletzt. -/
-  schuldhaftPflichtverletzung : Bool := false
-  /-- § 394 Z 3, § 397 Abs 2: Die Sache wäre auch sonst ohne ihre Gefährdung wiedererlangt worden. -/
-  ohneGefaehrdungSonstWiedererlangt : Bool := false
+  /-- § 394 Z 2: Der Finder hat die Anordnungen der §§ 390 und 391 schuldhaft verletzt (Wertung: Verschulden; Voreinstellung
+      `offen`, nicht entschieden; seit AP 209c `Wertung`, früher `Bool := false`). -/
+  schuldhaftPflichtverletzung : Grundlagen.Wertung.Wertung := .offen
+  /-- § 394 Z 3, § 397 Abs 2: Die Sache wäre auch sonst ohne ihre Gefährdung wiedererlangt worden (Wertung: hypothetischer
+      Verlauf und Gefährdung; Voreinstellung `offen`; seit AP 209c `Wertung`, früher `Bool := false`). -/
+  ohneGefaehrdungSonstWiedererlangt : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Ein Fund ohne Ausschlussgrund nach § 394 Z 2 und Z 3: **Annahme**, dass der Finder die Anzeigepflichten nicht schuldhaft
+    verletzt hat und die Sache nicht auch sonst ohne Gefährdung wiedererlangt worden wäre (beide Wertungen ausdrücklich
+    `nein`); die übrigen Felder haben ihre Voreinstellung (`unschaetzbarOderBedeutend` und `rettungspflicht` `false`). -/
+def Fund.ohneAusschluss (art : Fundart) (wert : Nat) : Fund :=
+  { art := art, wert := wert, schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .nein }
 
 /-- Zwei Tausend Euro in Cent (§ 393 Abs 1 Satz 2). -/
 def zweitausendEuro : Nat := 200000
@@ -224,29 +246,49 @@ def hundertersatz : Fundart → Nat
 def grundbetrag (art : Fundart) (wert : Nat) : Nat :=
   hundertersatz art * min wert zweitausendEuro / 100 + hundertersatz art * (wert - zweitausendEuro) / 200
 
-/-- § 394 und § 397 Abs 2: Ausschluss des Finderlohns. Z 3 gilt nur für vergessene Sachen, für
-    verborgene Sachen nach § 397 Abs 2 ebenso; bei verlorenen Sachen schadet das Wiedererlangen auf
-    anderem Weg nicht. -/
-def ausgeschlossen (f : Fund) : Bool :=
-  f.rettungspflicht || f.schuldhaftPflichtverletzung ||
-    ((decide (f.art = .vergessen) || decide (f.art = .verborgen)) && f.ohneGefaehrdungSonstWiedererlangt)
+/-- § 394 und § 397 Abs 2: Ausschluss des Finderlohns, als `Wertung`: Kleene-„oder“ aus der Rettungspflicht (Z 1; Tatsache), der
+    schuldhaften Verletzung (Z 2; Wertung) und, nur bei vergessenen und verborgenen Sachen, dem Wiedererlangen ohne
+    Gefährdung (Z 3, § 397 Abs 2; Wertung). Bei verlorenen Sachen schadet das Wiedererlangen auf anderem Weg nicht. Steht
+    ein Grund fest, ist das Ergebnis `ja`, auch wenn der andere offen ist; sonst `nein` oder `offen`. -/
+def ausschlussW (f : Fund) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder
+    (Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool f.rettungspflicht) f.schuldhaftPflichtverletzung)
+    (Grundlagen.Wertung.Wertung.und
+      (Grundlagen.Wertung.Wertung.ofBool (decide (f.art = .vergessen) || decide (f.art = .verborgen)))
+      f.ohneGefaehrdungSonstWiedererlangt)
 
-/-- Finderlohn des Finders (§§ 392 bis 394, 397). Ob die Sache dem Verlustträger ausgefolgt wird
-    (§ 392), setzt die Funktion voraus. -/
+/-- Finderlohn des Finders (§§ 392 bis 394, 397). Kein Fund ergibt `keiner` (auch bei offenen Wertungen), sonst entscheidet
+    `ausschlussW`: `ja` ergibt `keiner`, `offen` den Ausgang `ausschlussOffen`, `nein` Ermessen oder den Betrag. Ob die Sache
+    dem Verlustträger ausgefolgt wird (§ 392), setzt die Funktion voraus. -/
 def finderlohn (f : Fund) : Finderlohn :=
   if f.art = .keinFund then .keiner
-  else if ausgeschlossen f then .keiner
-  else if f.unschaetzbarOderBedeutend then .ermessen
-  else .betrag (grundbetrag f.art f.wert)
+  else match ausschlussW f with
+    | .ja => .keiner
+    | .offen => .ausschlussOffen
+    | .nein =>
+      if f.unschaetzbarOderBedeutend then .ermessen
+      else .betrag (grundbetrag f.art f.wert)
+
+/-- § 396 mit § 394 Z 1: Ausschluss des Entdeckerlohns, als `Wertung`: Kleene-„oder“ aus den Tatsachen (kein Fund, nicht
+    angezeigt, nicht wiedererlangt, Rettungspflicht) und der Wertung `ohneGefaehrdungSonstWiedererlangt` (auch sonst ohne
+    Gefährdung wiedererlangt, bei jeder Art). Steht eine Tatsache fest, ist das Ergebnis `ja`, auch bei offener Wertung. -/
+def entdeckerAusschlussW (f : Fund) (angezeigt wiedererlangt : Bool) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder
+    (Grundlagen.Wertung.Wertung.ofBool
+      (decide (f.art = .keinFund) || !angezeigt || !wiedererlangt || f.rettungspflicht))
+    f.ohneGefaehrdungSonstWiedererlangt
 
 /-- § 396: Der Entdecker, der die Sache nicht an sich nehmen kann, erhält die Hälfte des Finderlohns,
     wenn er die Entdeckung anzeigt und der Verlustträger die Sache dadurch wiedererlangt, außer die
-    Sache wäre auch sonst ohne Gefährdung wiedererlangt worden; § 394 Z 1 gilt auch hier. -/
+    Sache wäre auch sonst ohne Gefährdung wiedererlangt worden; § 394 Z 1 gilt auch hier. `entdeckerAusschlussW`: `ja` ergibt
+    `keiner`, `offen` den Ausgang `ausschlussOffen`, `nein` Ermessen oder die Hälfte des Betrags. -/
 def entdeckerlohn (f : Fund) (angezeigt wiedererlangt : Bool) : Finderlohn :=
-  if f.art = .keinFund || !angezeigt || !wiedererlangt || f.rettungspflicht ||
-      f.ohneGefaehrdungSonstWiedererlangt then .keiner
-  else if f.unschaetzbarOderBedeutend then .ermessen
-  else .betrag (grundbetrag f.art f.wert / 2)
+  match entdeckerAusschlussW f angezeigt wiedererlangt with
+  | .ja => .keiner
+  | .offen => .ausschlussOffen
+  | .nein =>
+    if f.unschaetzbarOderBedeutend then .ermessen
+    else .betrag (grundbetrag f.art f.wert / 2)
 
 /-- Befund: Bei gleichem Wert ist der Finderlohn für eine vergessene Sache höchstens halb so hoch wie
     für eine verlorene. -/
@@ -262,52 +304,64 @@ theorem finderlohn_monoton (art : Fundart) (w w' : Nat) (h : w ≤ w') :
 
 /-- Befund (§ 394 Z 2): Wer die Anzeigepflicht schuldhaft verletzt hat, hat keinen Anspruch auf
     Finderlohn, was immer die Sache wert ist, außer es liegt kein Fund vor (dann ebenso keiner). -/
-theorem schuldhafte_verletzung_kein_lohn (f : Fund) (h : f.schuldhaftPflichtverletzung = true) :
+theorem schuldhafte_verletzung_kein_lohn (f : Fund) (h : f.schuldhaftPflichtverletzung = .ja) :
     finderlohn f = .keiner := by
-  simp [finderlohn, ausgeschlossen, h]
+  have h1 : ∀ x : Grundlagen.Wertung.Wertung, Grundlagen.Wertung.Wertung.oder x .ja = .ja := by
+    intro x; cases x <;> rfl
+  have h2 : ausschlussW f = .ja := by
+    unfold ausschlussW
+    rw [h, h1]
+    rfl
+  unfold finderlohn
+  by_cases hk : f.art = .keinFund
+  · simp [hk]
+  · simp [hk, h2]
 
-/-- Befund: Ein Betrag kommt nur vor, wenn kein Ausschlussgrund und kein Ermessen vorliegt. -/
+/-- Befund: Ein Betrag kommt nur vor, wenn feststeht, dass kein Ausschlussgrund vorliegt (`ausschlussW = nein`), und kein Ermessen. -/
 theorem betrag_nur_ohne_ausschluss (f : Fund) (c : Nat) (h : finderlohn f = .betrag c) :
-    ausgeschlossen f = false ∧ f.unschaetzbarOderBedeutend = false := by
+    ausschlussW f = .nein ∧ f.unschaetzbarOderBedeutend = false := by
   unfold finderlohn at h
   by_cases h1 : f.art = .keinFund
   · simp [h1] at h
-  · by_cases h2 : ausgeschlossen f = true
-    · simp [h1, h2] at h
+  · simp only [h1, ↓reduceIte] at h
+    cases h2 : ausschlussW f <;> simp only [h2] at h
+    · simp at h
     · by_cases h3 : f.unschaetzbarOderBedeutend = true
-      · simp [h1, h2, h3] at h
-      · simp at h2 h3
-        exact ⟨h2, h3⟩
+      · simp [h3] at h
+      · simp at h3
+        exact ⟨rfl, h3⟩
+    · simp at h
 
 /-- Befund (§ 396): Der Entdeckerlohn ist nie höher als der Finderlohn nach § 393 Abs 1 (die Hälfte). -/
 theorem entdeckerlohn_halb (f : Fund) (a w : Bool) (c : Nat)
     (h : entdeckerlohn f a w = .betrag c) : 2 * c ≤ grundbetrag f.art f.wert := by
   unfold entdeckerlohn at h
-  split at h
+  cases h2 : entdeckerAusschlussW f a w <;> simp only [h2] at h
   · simp at h
-  · split at h
-    · simp at h
-    · simp only [Finderlohn.betrag.injEq] at h
+  · by_cases h3 : f.unschaetzbarOderBedeutend = true
+    · simp [h3] at h
+    · simp only [h3, Bool.false_eq_true, ↓reduceIte, Finderlohn.betrag.injEq] at h
       omega
+  · simp at h
 
 /-- Beispiele (Fall 4.13): Geldbörse mit 300 Euro. Vergessen 15 Euro, verloren 30 Euro. Bei 3 000 Euro
     (Übermaß 1 000 Euro zur Hälfte): verloren 200 + 50 = 250 Euro, vergessen 100 + 25 = 125 Euro.
     Ausschluss: Rettungspflicht, schuldhafte Verletzung, vergessene Sache ohne Gefährdung ohnehin
     wiedererlangt; bei verlorener Sache schadet Letzteres nicht. Ermessen bei erheblicher Bedeutung. -/
 theorem finderlohn_beispiele :
-    finderlohn { art := .vergessen, wert := 30000 } = .betrag 1500 ∧
-    finderlohn { art := .verloren, wert := 30000 } = .betrag 3000 ∧
-    finderlohn { art := .verloren, wert := 300000 } = .betrag 25000 ∧
-    finderlohn { art := .vergessen, wert := 300000 } = .betrag 12500 ∧
-    finderlohn { art := .verloren, wert := 30000, rettungspflicht := true } = .keiner ∧
-    finderlohn { art := .verloren, wert := 30000, schuldhaftPflichtverletzung := true } = .keiner ∧
-    finderlohn { art := .vergessen, wert := 30000, ohneGefaehrdungSonstWiedererlangt := true } = .keiner ∧
-    finderlohn { art := .verloren, wert := 30000, ohneGefaehrdungSonstWiedererlangt := true }
+    finderlohn (Fund.ohneAusschluss .vergessen 30000) = .betrag 1500 ∧
+    finderlohn (Fund.ohneAusschluss .verloren 30000) = .betrag 3000 ∧
+    finderlohn (Fund.ohneAusschluss .verloren 300000) = .betrag 25000 ∧
+    finderlohn (Fund.ohneAusschluss .vergessen 300000) = .betrag 12500 ∧
+    finderlohn { Fund.ohneAusschluss .verloren 30000 with rettungspflicht := true } = .keiner ∧
+    finderlohn { Fund.ohneAusschluss .verloren 30000 with schuldhaftPflichtverletzung := .ja } = .keiner ∧
+    finderlohn { Fund.ohneAusschluss .vergessen 30000 with ohneGefaehrdungSonstWiedererlangt := .ja } = .keiner ∧
+    finderlohn { Fund.ohneAusschluss .verloren 30000 with ohneGefaehrdungSonstWiedererlangt := .ja }
       = .betrag 3000 ∧
-    finderlohn { art := .verloren, wert := 30000, unschaetzbarOderBedeutend := true } = .ermessen ∧
-    finderlohn { art := .keinFund, wert := 30000 } = .keiner ∧
-    entdeckerlohn { art := .verloren, wert := 30000 } true true = .betrag 1500 ∧
-    entdeckerlohn { art := .verloren, wert := 30000 } true false = .keiner := by
+    finderlohn { Fund.ohneAusschluss .verloren 30000 with unschaetzbarOderBedeutend := true } = .ermessen ∧
+    finderlohn (Fund.ohneAusschluss .keinFund 30000) = .keiner ∧
+    entdeckerlohn (Fund.ohneAusschluss .verloren 30000) true true = .betrag 1500 ∧
+    entdeckerlohn (Fund.ohneAusschluss .verloren 30000) true false = .keiner := by
   decide
 
 /-- Beispiele zu § 388: Eine in der Straßenbahn liegen gelassene Börse ist vergessen, auf der Straße
@@ -403,7 +457,7 @@ theorem kein_erwerb_vor_ablauf (b : Datum) (w : Nat) (angespr : Option Tag) (heu
     ausgeschlossen ist. Beispiel: Anzeige erst am 1. März 2026 (verspätet, schuldhafte Verletzung), der
     Finderlohn entfällt, das Eigentum fällt mit Ablauf der Jahresfrist (1. März 2027) trotzdem zu. -/
 theorem erwerb_ohne_pflichtbezug :
-    finderlohn { art := .verloren, wert := 30000, schuldhaftPflichtverletzung := true } = .keiner ∧
+    finderlohn { Fund.ohneAusschluss .verloren 30000 with schuldhaftPflichtverletzung := .ja } = .keiner ∧
     eigentum (some ⟨2026, 3, 1⟩) 30000 none (tagNr 2027 3 2) false false = .eigentumMitAblauf := by
   decide
 
@@ -434,6 +488,217 @@ theorem eigentum_beispiele :
     fristBeginn ⟨2026, 1, 5⟩ none 500 false = some ⟨2026, 1, 5⟩ ∧
     fristBeginn ⟨2026, 1, 5⟩ none 500 true = none ∧
     fristBeginn ⟨2026, 1, 5⟩ (some ⟨2026, 1, 6⟩) 30000 false = some ⟨2026, 1, 6⟩ := by
+  decide
+
+/-! ## Offene Ausschlussgründe: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
+
+/-- **Satz (Verhalten wie bisher):** Sind die beiden Wertungen der Ausschlussgründe entschieden (`ja` oder `nein`), rechnet
+    `finderlohn` wie die frühere Bool-Fassung (`schuldhaftPflichtverletzung`, `ohneGefaehrdungSonstWiedererlangt` als `Bool`,
+    `ja` als `true`): kein Fund ergibt `keiner`, ein Ausschlussgrund (Z 1, Z 2, bei vergessenen oder verborgenen Sachen Z 3)
+    ergibt `keiner`, sonst Ermessen oder der Betrag. -/
+theorem finderlohn_wie_bisher (f : Fund) (h1 : f.schuldhaftPflichtverletzung ≠ .offen)
+    (h2 : f.ohneGefaehrdungSonstWiedererlangt ≠ .offen) :
+    finderlohn f =
+      if f.art = .keinFund then .keiner
+      else if (f.rettungspflicht || decide (f.schuldhaftPflichtverletzung = .ja) ||
+        ((decide (f.art = .vergessen) || decide (f.art = .verborgen)) &&
+          decide (f.ohneGefaehrdungSonstWiedererlangt = .ja))) = true then .keiner
+      else if f.unschaetzbarOderBedeutend then .ermessen
+      else .betrag (grundbetrag f.art f.wert) := by
+  unfold finderlohn ausschlussW
+  by_cases hk : f.art = .keinFund
+  · simp [hk]
+  · simp only [hk, ↓reduceIte]
+    cases f.art <;> cases f.rettungspflicht <;> cases hs : f.schuldhaftPflichtverletzung <;>
+      cases hw : f.ohneGefaehrdungSonstWiedererlangt <;>
+      simp_all [Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- **Satz (Verhalten wie bisher, Entdeckerlohn):** Ist `ohneGefaehrdungSonstWiedererlangt` entschieden, rechnet
+    `entdeckerlohn` wie die frühere Bool-Fassung: kein Fund, nicht angezeigt, nicht wiedererlangt, Rettungspflicht oder sonst
+    ohne Gefährdung wiedererlangt ergibt `keiner`, sonst Ermessen oder die Hälfte des Betrags. -/
+theorem entdeckerlohn_wie_bisher (f : Fund) (a w : Bool) (h : f.ohneGefaehrdungSonstWiedererlangt ≠ .offen) :
+    entdeckerlohn f a w =
+      if (decide (f.art = .keinFund) || !a || !w || f.rettungspflicht ||
+        decide (f.ohneGefaehrdungSonstWiedererlangt = .ja)) = true then .keiner
+      else if f.unschaetzbarOderBedeutend then .ermessen
+      else .betrag (grundbetrag f.art f.wert / 2) := by
+  unfold entdeckerlohn entdeckerAusschlussW
+  cases hb : (decide (f.art = .keinFund) || !a || !w || f.rettungspflicht) <;>
+    cases hx : f.ohneGefaehrdungSonstWiedererlangt <;>
+    simp_all [Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Der Fund als Eingabe: `f'` verfeinert `f`, wenn es sich nur in den beiden Wertungen unterscheidet und diese verfeinert;
+    entschieden heißt: keine der beiden ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Fund :=
+  ⟨fun f f' => ∃ s w, f' = { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := w } ∧
+      Grundlagen.Wertung.Wertung.Verfeinert f.schuldhaftPflichtverletzung s ∧
+      Grundlagen.Wertung.Wertung.Verfeinert f.ohneGefaehrdungSonstWiedererlangt w,
+   fun f => f.schuldhaftPflichtverletzung ≠ .offen ∧ f.ohneGefaehrdungSonstWiedererlangt ≠ .offen⟩
+
+/-- Der Finderlohn als flacher Ergebnistyp mit dem Offen-Ausgang `Finderlohn.ausschlussOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Finderlohn :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Finderlohn.ausschlussOffen
+
+/-- **Satz (Monotonie, `ausschlussW`):** Entscheidet man die beiden Wertungen, verfeinert sich die Wertung des Ausschlusses. -/
+theorem ausschlussW_mono (f : Fund) (s w : Grundlagen.Wertung.Wertung)
+    (hs : Grundlagen.Wertung.Wertung.Verfeinert f.schuldhaftPflichtverletzung s)
+    (hw : Grundlagen.Wertung.Wertung.Verfeinert f.ohneGefaehrdungSonstWiedererlangt w) :
+    Grundlagen.Wertung.Wertung.Verfeinert (ausschlussW f)
+      (ausschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := w }) :=
+  Grundlagen.Wertung.Wertung.oder_mono
+    (Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hs)
+    (Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hw)
+
+/-- **Satz (Monotonie, `entdeckerAusschlussW`):** Entscheidet man `ohneGefaehrdungSonstWiedererlangt`, verfeinert sich die
+    Wertung des Ausschlusses. -/
+theorem entdeckerAusschlussW_mono (f : Fund) (a w : Bool) (s v : Grundlagen.Wertung.Wertung)
+    (hv : Grundlagen.Wertung.Wertung.Verfeinert f.ohneGefaehrdungSonstWiedererlangt v) :
+    Grundlagen.Wertung.Wertung.Verfeinert (entdeckerAusschlussW f a w)
+      (entdeckerAusschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := v } a w) :=
+  Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hv
+
+/-- **Satz (Monotonie, `finderlohn`, Schnittstelle):** Entscheidet man die Wertungen der Ausschlussgründe, verfeinert sich der
+    Finderlohn: Ein offener Ausgang darf sich entscheiden, ein entschiedener bleibt gleich (`Monoton.bestimmt_bleibt`). -/
+theorem finderlohn_wertung_monoton : Grundlagen.WertungSchnittstelle.Monoton finderlohn := by
+  rintro f _ ⟨s, w, rfl, hs, hw⟩
+  show finderlohn f = .ausschlussOffen ∨
+    finderlohn f = finderlohn { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := w }
+  have hm := ausschlussW_mono f s w hs hw
+  unfold finderlohn
+  by_cases hk : f.art = .keinFund
+  · right; simp [hk]
+  · simp only [hk, ↓reduceIte]
+    cases hu : ausschlussW f with
+    | offen => left; simp
+    | ja =>
+      have hu' : ausschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := w } = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hu] using hm) (by decide)).symm
+      right; simp [hu']
+    | nein =>
+      have hu' : ausschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := w } = .nein :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hu] using hm) (by decide)).symm
+      right; simp [hu']
+
+/-- **Satz (Monotonie, `entdeckerlohn`, Schnittstelle):** Wie `finderlohn_wertung_monoton` für den Entdeckerlohn (§ 396). -/
+theorem entdeckerlohn_wertung_monoton (a w : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun f => entdeckerlohn f a w) := by
+  rintro f _ ⟨s, v, rfl, hs, hv⟩
+  show entdeckerlohn f a w = .ausschlussOffen ∨
+    entdeckerlohn f a w = entdeckerlohn { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := v } a w
+  have hm := entdeckerAusschlussW_mono f a w s v hv
+  unfold entdeckerlohn
+  cases hu : entdeckerAusschlussW f a w with
+  | offen => left; simp
+  | ja =>
+    have hu' : entdeckerAusschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := v } a w
+        = .ja :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hu] using hm) (by decide)).symm
+    right; simp [hu']
+  | nein =>
+    have hu' : entdeckerAusschlussW { f with schuldhaftPflichtverletzung := s, ohneGefaehrdungSonstWiedererlangt := v } a w
+        = .nein :=
+      (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hu] using hm) (by decide)).symm
+    right; simp [hu']
+
+/-- **Satz (Exaktheit, `finderlohn`, Schnittstelle):** Ist der Finderlohn `ausschlussOffen`, gibt es zwei Verfeinerungen der
+    Wertungen mit entschiedenen, verschiedenen Ergebnissen: Das Entscheiden der offenen Wertungen auf `ja` ergibt `keiner`, auf
+    `nein` Ermessen oder einen Betrag. Jede Wertung kommt im Ausdruck genau einmal vor (read-once). -/
+theorem finderlohn_wertung_exakt : Grundlagen.WertungSchnittstelle.Exakt finderlohn := by
+  intro f ho
+  have ho' : finderlohn f = .ausschlussOffen := Decidable.of_not_not ho
+  have hk : f.art ≠ .keinFund := by
+    intro h; simp [finderlohn, h] at ho'
+  have hx : ausschlussW f = .offen := by
+    unfold finderlohn at ho'
+    simp only [hk, ↓reduceIte] at ho'
+    cases h : ausschlussW f with
+    | offen => rfl
+    | ja => simp [h] at ho'
+    | nein =>
+      simp only [h] at ho'
+      split at ho' <;> simp at ho'
+  let f1 : Fund := { f with
+    schuldhaftPflichtverletzung := Grundlagen.WertungSchnittstelle.entscheideWertung f.schuldhaftPflichtverletzung .ja,
+    ohneGefaehrdungSonstWiedererlangt := Grundlagen.WertungSchnittstelle.entscheideWertung f.ohneGefaehrdungSonstWiedererlangt .ja }
+  let f2 : Fund := { f with
+    schuldhaftPflichtverletzung := Grundlagen.WertungSchnittstelle.entscheideWertung f.schuldhaftPflichtverletzung .nein,
+    ohneGefaehrdungSonstWiedererlangt := Grundlagen.WertungSchnittstelle.entscheideWertung f.ohneGefaehrdungSonstWiedererlangt .nein }
+  have e1 : ausschlussW f1 = .ja := by
+    unfold ausschlussW at hx ⊢
+    cases hr : f.rettungspflicht <;> cases hs : f.schuldhaftPflichtverletzung <;>
+      cases hw : f.ohneGefaehrdungSonstWiedererlangt <;> cases ha : decide (f.art = .vergessen) <;>
+      cases hv : decide (f.art = .verborgen) <;>
+      simp_all [f1, Grundlagen.WertungSchnittstelle.entscheideWertung, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  have e2 : ausschlussW f2 = .nein := by
+    unfold ausschlussW at hx ⊢
+    cases hr : f.rettungspflicht <;> cases hs : f.schuldhaftPflichtverletzung <;>
+      cases hw : f.ohneGefaehrdungSonstWiedererlangt <;> cases ha : decide (f.art = .vergessen) <;>
+      cases hv : decide (f.art = .verborgen) <;>
+      simp_all [f2, Grundlagen.WertungSchnittstelle.entscheideWertung, Grundlagen.Wertung.Wertung.oder,
+        Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  have p1 : finderlohn f1 = .keiner := by
+    have hk1 : f1.art ≠ .keinFund := hk
+    simp [finderlohn, hk1, e1]
+  have p2 : finderlohn f2 = .ermessen ∨ ∃ c, finderlohn f2 = .betrag c := by
+    have hk2 : f2.art ≠ .keinFund := hk
+    unfold finderlohn
+    simp only [hk2, ↓reduceIte, e2]
+    by_cases hu : f2.unschaetzbarOderBedeutend = true
+    · left; simp [hu]
+    · right; exact ⟨grundbetrag f2.art f2.wert, by simp [hu]⟩
+  refine ⟨f1, f2,
+    ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩,
+    ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩, ?_, ?_, ?_⟩
+  · show finderlohn f1 ≠ .ausschlussOffen
+    rw [p1]; simp
+  · show finderlohn f2 ≠ .ausschlussOffen
+    rcases p2 with h | ⟨c, h⟩ <;> rw [h] <;> simp
+  · show ¬ (finderlohn f1 = .ausschlussOffen ∨ finderlohn f1 = finderlohn f2)
+    rw [p1]
+    rcases p2 with h | ⟨c, h⟩ <;> rw [h] <;> simp
+
+/-- **Satz (Monotonie und Exaktheit, `finderlohn`, Schnittstelle):** `finderlohn_wertung_monoton` und
+    `finderlohn_wertung_exakt`; damit ist der Finderlohn offen genau dann, wenn zwei Verfeinerungen der Wertungen verschieden
+    ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem finderlohn_wertung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton finderlohn ∧ Grundlagen.WertungSchnittstelle.Exakt finderlohn :=
+  ⟨finderlohn_wertung_monoton, finderlohn_wertung_exakt⟩
+
+/-- **Beispiel (offene Ausschlussgründe, AP 209c):** Bei einem Fund mit offener schuldhafter Verletzung (die Voreinstellung)
+    ist der Finderlohn `ausschlussOffen`, solange kein anderer Ausschluss feststeht; mit `ja` ist er `keiner`, mit `nein` bei
+    einer verlorenen Sache ein Betrag (Z 3 gilt dort nicht, die offene Gefährdungsfrage ist ohne Belang). Bei einer
+    vergessenen Sache bleibt er auch mit `nein` offen, solange die Gefährdungsfrage (Z 3) offen ist. Was feststeht, schlägt die offene Wertung: kein Fund und Rettungspflicht ergeben `keiner`. Der
+    Entdeckerlohn (§ 396) kennt nur die Frage des Wiedererlangens ohne Gefährdung. -/
+theorem finderlohn_offen_beispiele :
+    let verloren : Fund := { art := .verloren, wert := 30000 }
+    let vergessen : Fund := { art := .vergessen, wert := 30000 }
+    verloren.schuldhaftPflichtverletzung = .offen ∧
+    finderlohn verloren = .ausschlussOffen ∧
+    finderlohn { verloren with schuldhaftPflichtverletzung := .ja } = .keiner ∧
+    finderlohn { verloren with schuldhaftPflichtverletzung := .nein } = .betrag 3000 ∧
+    finderlohn { verloren with schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .nein } = .betrag 3000 ∧
+    finderlohn { verloren with schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .ja } = .betrag 3000 ∧
+    finderlohn { vergessen with schuldhaftPflichtverletzung := .nein } = .ausschlussOffen ∧
+    finderlohn { vergessen with schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .ja } = .keiner ∧
+    finderlohn { vergessen with schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .nein } = .betrag 1500 ∧
+    finderlohn { vergessen with schuldhaftPflichtverletzung := .ja } = .keiner ∧
+    finderlohn { verloren with schuldhaftPflichtverletzung := .nein, ohneGefaehrdungSonstWiedererlangt := .nein,
+                               unschaetzbarOderBedeutend := true } = .ermessen ∧
+    finderlohn { verloren with unschaetzbarOderBedeutend := true } = .ausschlussOffen ∧
+    finderlohn { verloren with art := .keinFund } = .keiner ∧
+    finderlohn { verloren with rettungspflicht := true } = .keiner ∧
+    entdeckerlohn verloren true true = .ausschlussOffen ∧
+    entdeckerlohn { verloren with ohneGefaehrdungSonstWiedererlangt := .nein } true true = .betrag 1500 ∧
+    entdeckerlohn { verloren with ohneGefaehrdungSonstWiedererlangt := .nein, unschaetzbarOderBedeutend := true } true true
+      = .ermessen ∧
+    entdeckerlohn { verloren with ohneGefaehrdungSonstWiedererlangt := .ja } true true = .keiner ∧
+    entdeckerlohn verloren false true = .keiner ∧
+    entdeckerlohn verloren true false = .keiner ∧
+    entdeckerlohn { verloren with rettungspflicht := true } true true = .keiner ∧
+    entdeckerlohn { verloren with art := .keinFund } true true = .keiner := by
   decide
 
 /-! ## Schatz (§§ 398 bis 400) -/
