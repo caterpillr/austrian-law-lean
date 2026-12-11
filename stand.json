@@ -1150,6 +1150,158 @@
       ]
     },
     {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40137005",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40245544",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40129381",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40250959",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40180735",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40250960",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40250961",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40250963",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12017072",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40129389",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40250968",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40116322",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40116323",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40042613",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "60",
+      "dokumentnummer": "NOR40235171",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ]
+    },
+    {
       "kurz": "NRWO",
       "gesetzesnummer": "10001199",
       "art": "§",
@@ -1160,6 +1312,17 @@
         "AustrianLawLean/BPraesWG/Ergebnis.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BPräsWG",
+      "gesetzesnummer": "10000494",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40250966",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
     },
     {
       "kurz": "NRWO",
@@ -4068,6 +4231,149 @@
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/StudFG/Studienwechsel.lean"
       ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR12128485",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40202727",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40153546",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40173383",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "historisch": [
+        "NOR12125568"
+      ],
+      "notiz": "Abs 1 und Abs 6 Satz 1 zitiert; Altfassung NOR12125568 (BGBl. Nr. 640/1994) zum Vergleich mit VwGH 98/10/0380"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40247490",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "10",
+      "dokumentnummer": "NOR40247491",
+      "dateien": [
+        "AustrianLawLean/SchBG/Besondere.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "11",
+      "dokumentnummer": "NOR40247492",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40247493",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean",
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "12",
+      "dokumentnummer": "NOR40247497",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "14",
+      "dokumentnummer": "NOR40153551",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
+      ],
+      "notiz": "nur Abs 1 und 4 zitiert"
+    },
+    {
+      "kurz": "SchBG",
+      "gesetzesnummer": "10009531",
+      "art": "Art. 2 §",
+      "nummer": "18",
+      "dokumentnummer": "NOR40136209",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 3 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2026",
+      "gesetzesnummer": "20013316",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281165",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean",
+        "AustrianLawLean/SchBG/Besondere.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2026 (BGBl. II Nr. 305/2026)"
+    },
+    {
+      "kurz": "Schülerbeihilfen-ValorisierungsV 2025",
+      "gesetzesnummer": "20012951",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40271518",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ],
+      "notiz": "Beträge ab 1. 9. 2025 (BGBl. II Nr. 181/2025); im Modul nur § 9 Abs 1a zitiert, die übrigen als „statt“-Beträge der Verordnung 2026"
     },
     {
       "kurz": "HSG 2014",
@@ -36459,172 +36765,6 @@
       "notiz": "Abs 45: §§ 9b bis 9d ab 2026-10-01"
     },
     {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "1",
-      "dokumentnummer": "NOR40126614",
-      "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "2",
-      "dokumentnummer": "NOR40126615",
-      "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ],
-      "notiz": "Abs 1 Z 1 bis 5 gekürzt, Abs 2"
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "6",
-      "dokumentnummer": "NOR40182075",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean"
-      ],
-      "notiz": "nur Abs 4 und 5 zitiert"
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "8",
-      "dokumentnummer": "NOR40126621",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "9",
-      "dokumentnummer": "NOR40126622",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "10",
-      "dokumentnummer": "NOR40126623",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ],
-      "notiz": "nur Abs 1 zitiert"
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "11",
-      "dokumentnummer": "NOR40126624",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "12",
-      "dokumentnummer": "NOR40126625",
-      "dateien": [
-        "AustrianLawLean/TNG/Zahlung.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "13",
-      "dokumentnummer": "NOR40126626",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "14",
-      "dokumentnummer": "NOR40126627",
-      "dateien": [
-        "AustrianLawLean/TNG/Ruecktritt.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "15",
-      "dokumentnummer": "NOR40126628",
-      "dateien": [
-        "AustrianLawLean/TNG/Zahlung.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "16",
-      "dokumentnummer": "NOR40126629",
-      "dateien": [
-        "AustrianLawLean/TNG/Zahlung.lean"
-      ]
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "18",
-      "dokumentnummer": "NOR40126631",
-      "dateien": [
-        "AustrianLawLean/TNG/Zahlung.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ],
-      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "19",
-      "dokumentnummer": "NOR40182076",
-      "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
-      ],
-      "notiz": "Abs 1 und 2"
-    },
-    {
-      "kurz": "TNG 2011",
-      "gesetzesnummer": "20007145",
-      "art": "§",
-      "nummer": "21",
-      "dokumentnummer": "NOR40126634",
-      "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean"
-      ],
-      "notiz": "gekürzt"
-    },
-    {
       "kurz": "ABGB",
       "gesetzesnummer": "10001622",
       "art": "§",
@@ -48568,17 +48708,6 @@
       "notiz": "Gewaltverbot in der Erziehung (Abs 2), nur als einfachgesetzliche Brücke zu Art 5 BVG Kinderrechte"
     },
     {
-      "kurz": "ABGB",
-      "gesetzesnummer": "10001622",
-      "art": "§",
-      "nummer": "918",
-      "dokumentnummer": "NOR12018643",
-      "dateien": [
-        "AustrianLawLean/ABGB/Verzug.lean"
-      ],
-      "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
-    },
-    {
       "kurz": "BVG Kinderrechte",
       "gesetzesnummer": "20007136",
       "art": "§",
@@ -49176,17 +49305,6 @@
       "notiz": "Abs 1: „Abschnitt V des III. Teiles des Staatsvertrages von Saint-Germain“ als Verfassungsgesetz; der Staatsvertrag von Wien ist dort nicht genannt"
     },
     {
-      "kurz": "B-VG",
-      "gesetzesnummer": "10000138",
-      "art": "Art",
-      "nummer": "60",
-      "dokumentnummer": "NOR40235171",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
       "kurz": "VoGrG",
       "gesetzesnummer": "10000602",
       "art": "§",
@@ -49387,6 +49505,183 @@
       ]
     },
     {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "918",
+      "dokumentnummer": "NOR12018643",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "Abs 1 und 2 wörtlich im Kopf; modelliert nur der Zeitfall des Abs 1 (Nachfrist, Rücktritt); Abs 2 (Teilleistung) nicht"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126614",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126615",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 5 gekürzt, Abs 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40182075",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126621",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40126622",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126623",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40126624",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40126625",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40126626",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40126627",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40126628",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40126629",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40126631",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40182076",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126634",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ],
+      "notiz": "gekürzt"
+    },
+    {
       "kurz": "BTVG",
       "gesetzesnummer": "10003474",
       "art": "§",
@@ -49469,158 +49764,6 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ratenplan.lean"
       ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "1",
-      "dokumentnummer": "NOR40137005",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "4",
-      "dokumentnummer": "NOR40245544",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "6",
-      "dokumentnummer": "NOR40129381",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "7",
-      "dokumentnummer": "NOR40250959",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "8",
-      "dokumentnummer": "NOR40180735",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "9",
-      "dokumentnummer": "NOR40250960",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "10",
-      "dokumentnummer": "NOR40250961",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "11",
-      "dokumentnummer": "NOR40250963",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "17",
-      "dokumentnummer": "NOR12017072",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "18",
-      "dokumentnummer": "NOR40129389",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "19",
-      "dokumentnummer": "NOR40250968",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "20",
-      "dokumentnummer": "NOR40116322",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "21",
-      "dokumentnummer": "NOR40116323",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "24",
-      "dokumentnummer": "NOR40042613",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean",
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ]
-    },
-    {
-      "kurz": "BPräsWG",
-      "gesetzesnummer": "10000494",
-      "art": "§",
-      "nummer": "14",
-      "dokumentnummer": "NOR40250966",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ],
-      "notiz": "nur Abs 1 lit c und d, Abs 2 lit c bis e zitiert"
     }
   ],
   "judikatur": [
@@ -49766,6 +49909,24 @@
         "AustrianLawLean/NRWO/Mandatsverteilung.lean"
       ],
       "gesichtet": []
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
+      ],
+      "notiz": "WI-9/98, WI-15/92, WI-6/04, WI-11/98, WI5/2016, WI10/2022"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BundespräsidentenwahlG 1971 §21",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BPraesWG/Ergebnis.lean"
+      ],
+      "notiz": "WI11/2022, WI9/2022, WI6/2022, WI14/2016, WI12/2016, WI6/2016, WI5/2016, WI-6/04, WI-15/92"
     },
     {
       "norm": "EStG 1988 §33",
@@ -50066,6 +50227,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Hoehe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchBeihG 1983 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchBG/Anspruch.lean"
       ]
     },
     {
@@ -53550,14 +53727,6 @@
         "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
         "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
-        "AustrianLawLean/TNG/Begriffe.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "ABGB §1118",
-      "gericht": "Justiz",
-      "dateien": [
         "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
@@ -60490,15 +60659,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "ABGB §918",
-      "gericht": "Justiz",
-      "dateien": [
-        "AustrianLawLean/ABGB/Verzug.lean"
-      ],
-      "notiz": "409 Treffer, mit Suchwort Nachfrist 41; Rechtssätze RS0018362, RS0018375, RS0018340 übernommen (Androhung des Rücktritts; Nachfrist als gewährte Frist); RS0018371, RS0018428, RS0018400, RS0018395 gelesen und nicht modelliert"
-    },
-    {
-      "gesichtet": [],
       "norm": "StGG Art14",
       "gericht": "Vfgh",
       "dateien": [
@@ -60861,6 +61021,23 @@
     },
     {
       "gesichtet": [],
+      "norm": "ABGB §918",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Verzug.lean"
+      ],
+      "notiz": "409 Treffer, mit Suchwort Nachfrist 41; Rechtssätze RS0018362, RS0018375, RS0018340 übernommen (Androhung des Rücktritts; Nachfrist als gewährte Frist); RS0018371, RS0018428, RS0018400, RS0018395 gelesen und nicht modelliert"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "BTVG §10",
       "gericht": "Justiz",
       "dateien": [
@@ -60890,24 +61067,6 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ruecktritt.lean"
       ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "BundespräsidentenwahlG 1971 §7",
-      "gericht": "Vfgh",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Wahlvorschlag.lean"
-      ],
-      "notiz": "WI-9/98, WI-15/92, WI-6/04, WI-11/98, WI5/2016, WI10/2022"
-    },
-    {
-      "gesichtet": [],
-      "norm": "BundespräsidentenwahlG 1971 §21",
-      "gericht": "Vfgh",
-      "dateien": [
-        "AustrianLawLean/BPraesWG/Ergebnis.lean"
-      ],
-      "notiz": "WI11/2022, WI9/2022, WI6/2022, WI14/2016, WI12/2016, WI6/2016, WI5/2016, WI-6/04, WI-15/92"
     }
   ],
   "abdeckung": [
