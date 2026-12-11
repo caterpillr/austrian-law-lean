@@ -309,9 +309,10 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
-   11. 12. 2026 **auf Englisch und Deutsch** (Haralds Vorgabe: internationales Publikum; Plan AP 201; österreichische Begriffe bleiben
-   deutsch mit englischer Erklärung, zitierte Normtexte deutsch mit „unofficial translation“; Zahlen für beide aus
-   `tools/paper_zahlen.py`), Literatur-Papers nach Haralds Wunsch deutsch,
+   11. 12. 2026 **nur auf Englisch** (Haralds Vorgabe: internationales Publikum, die deutsche Fassung ist entfallen;
+   `paper/austrian-law-in-lean4.tex`; österreichische Begriffe bleiben deutsch mit englischer Erklärung, zitierte Normtexte
+   deutsch mit „unofficial translation“; Zahlen aus `tools/paper_zahlen.py` nach `paper/zahlen-en.tex`), Literatur-Papers
+   und Vignette nach Haralds Wunsch deutsch; Webseite, README und alles Übrige bleiben deutsch,
    Fußnotenzitate; Autoren Harald Schilly und Claude (Opus), Claude schreibt, Harald gibt die Richtung:
    * der technische Bericht über die Bibliothek in `paper/` (Anwendung: Mietvertrags-Check). Alle Zahlen
      kommen aus `tools/paper_zahlen.py` (`--axiome --issues` vor einem Release, `--pruefen` prüft); keine

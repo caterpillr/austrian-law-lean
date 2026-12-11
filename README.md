@@ -23,6 +23,17 @@
 >
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Haftung (siehe auch [LICENSE](LICENSE), §§ 7 und 8).
 
+**In English:** This is a private hobby project that formalises Austrian law in [Lean 4](https://lean-lang.org), a
+programming language and proof assistant. Statutes are written down as precise rules, and theorems about those rules
+are proved and machine-checked. A proof shows that a statement holds *in the model*, not that the model reproduces the
+law correctly; where the law leaves a legal question open, the model says "open" instead of guessing. The project is
+**unofficial, not legal advice**, and has no connection to the Republic of Austria or any authority; only the texts
+published in the Federal Law Gazette (Bundesgesetzblatt) are binding. The repository, the website and all
+documentation are in German, because the target audience is the German-speaking community. A technical report in
+English (*Austrian Law in Lean 4*, Harald Schilly, Claude Opus / Gemini) describes the library, the methods and the
+results: [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
+Austrian legal terms stay in German with an English explanation at first use.
+
 **Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit Einführung, allen Modulen, Befunden und Fragen
 (Übersicht unter [Inhalt](#inhalt)).
 
@@ -77,11 +88,11 @@ Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/paper.yml`). Der Link auf
 `<paper>-neueste` zeigt immer auf die neueste Version (stabiler Link auf das PDF); jede Version hat außerdem ein eigenes Release.
 
-* **Technischer Bericht:** *Österreichisches Recht in Lean 4. Eine formale Bibliothek und ihre Anwendung auf die
-  Prüfung von Wohnungsmietverträgen* (Harald Schilly, Claude). Quelle: [`paper/`](paper/), neueste Version:
-  [oesterreichisches-recht-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
+* **Technischer Bericht (nur Englisch):** *Austrian Law in Lean 4* (Harald Schilly, Claude Opus / Gemini). Quelle:
+  [`paper/`](paper/), neueste Version:
+  [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf)
   (Tag `bericht-vN.M`). Die Zahlen über die Bibliothek erzeugt `tools/paper_zahlen.py` aus den Quellen
-  (`paper/zahlen.tex`); die CI zählt vor dem Build nach.
+  (`paper/zahlen-en.tex`); die CI zählt vor dem Build nach.
 * **Huber 2018 formalisiert:** *Dual-Use-Verträge formalisiert* (Formalisierung des Aufsatzes von Katharina Huber
   zu Dual-Use-Verträgen, ALJ 2018). Quelle: [`Literatur/huber-2018/`](Literatur/huber-2018/), neueste Version:
   [dual-use-vertraege-formalisiert.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)

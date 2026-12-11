@@ -10,6 +10,17 @@ kundgemachten Texte. Für rechtliche Fragen: eine Rechtsanwältin, ein Rechtsanw
 
 <!-- EINSTIEG -->
 
+## In English
+
+A private hobby project that formalises Austrian law in [Lean 4](https://lean-lang.org), a programming language and
+proof assistant: statutes become precise rules, and theorems about them are machine-checked. A proof shows that a
+statement holds *in the model*, not that the model reproduces the law correctly; where the law leaves a legal question
+open, the model says "open" instead of guessing. **Unofficial, not legal advice**; only the texts published in the
+Federal Law Gazette (Bundesgesetzblatt) are binding. This website is in German (target audience: the German-speaking
+community); the technical report is in English:
+[Austrian Law in Lean 4 (PDF)](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
+The source code is on [GitHub](https://github.com/haraldschilly/austrian-law-lean).
+
 ## Worum es geht
 
 Gesetze bestehen zum großen Teil aus Definitionen und Regeln, die aufeinander verweisen. Dieses Projekt schreibt
@@ -103,7 +114,7 @@ vollständiger Ausgabe, zeigt die Seite [Ausprobieren](ausprobieren.html).
 
 Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der neuesten Version):
 
-- [Technischer Bericht: Österreichisches Recht in Lean 4](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
+- [Technical report: Austrian Law in Lean 4 (nur Englisch)](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf)
 - [Vergessene Übergangsregel oder eingebaute Formel? Die Klebevignette nach dem 1. Dezember 2026](https://github.com/haraldschilly/austrian-law-lean/releases/download/vignette-neueste/vergessene-uebergangsregel.pdf)
 - [Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)
 
