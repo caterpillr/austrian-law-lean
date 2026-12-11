@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Nachbarrecht, Bäume und Gebäudehaftung (§§ 353, 354, 364, 364a, 422, 1319 ABGB)
 
@@ -94,11 +96,49 @@ Eigentumsklage (§ 366) steht in `ABGB/Eigentum.lean`, die Eigentumsfreiheitskla
   der Beeinträchtigte die Kosten; ist ein Schaden entstanden oder droht offenbar, zahlt der
   Baumeigentümer die Hälfte, nie mehr, und beide Anteile ergeben genau die Kosten.
 * **Das Schneiden steht unter Vorbehalt des Baumschutzes (`schnitt_baumschutz_geht_vor`):** § 422
-  Abs 1 Satz 3 lässt öffentlich-rechtliche Schutzvorschriften unberührt; das Modell gibt dann
-  „Baumschutz prüfen“ aus, nie „erlaubt“.
+  Abs 1 Satz 3 lässt öffentlich-rechtliche Schutzvorschriften unberührt; bei `baumschutzvorschrift = true`
+  (und Eingriff in den Grund) gibt das Modell „Baumschutz prüfen“ aus (bei der Voreinstellung
+  `baumschutzvorschrift = false` wird angenommen, es greife keine Schutzvorschrift).
 
-**Annahmen:** Die Tatbestandsmerkmale (örtliches Maß, wesentliche Beeinträchtigung,
-Unzumutbarkeit, mangelhafte Beschaffenheit, Sorgfalt) sind Parameter; das Modell entscheidet sie nicht.
+**Annahmen:** Die Tatbestandsmerkmale (örtliches Maß, wesentliche Beeinträchtigung, Maß des Abs 2,
+Unzumutbarkeit) sind Wertungsparameter (`Grundlagen.Wertung.Wertung`, Voreinstellung `offen`); mangelhafte
+Beschaffenheit und Sorgfalt bei § 1319 sind Pflichtparameter ohne Voreinstellung. Das Modell entscheidet sie
+nicht.
+
+## Wertungen (AP 177)
+
+Die vier Wertungsfelder zu § 364 Abs 2 und 3 ABGB sind `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`)
+mit Voreinstellung `offen`: `Immission.ueberOertlichemMass`, `Immission.wesentlicheBeeintraechtigung`,
+`Baum.ueberMassDesAbs2` und `Baum.unzumutbar`.
+
+`ueberMassUndWesentlich` und `lichtUntersagbar` rechnen nach Kleene (`Wertung.und`). Fehlt eine
+Voraussetzung (`nein`), steht `dulden` (ohne unzulässige Zuleitung) bzw. `lichtUntersagbar = nein` auch
+bei offener anderer Wertung fest (Abs 2: RS0010587; Abs 3: schon nach dem Wortlaut „und“); ebenso erzwingt
+eine unzulässige unmittelbare Zuleitung `unterlassung` unabhängig von den Wertungen des § 364 Abs 2 Satz 1
+(`zuleitung_immer_unterlassung`). Hängt das Ergebnis von einer noch nicht entschiedenen Wertung ab, liefert
+`anspruchBeiImmission` den eigenen Offen-Ausgang `Anspruch.immissionOffen` und `lichtUntersagbar` liefert
+`offen`, nie `dulden`, `unterlassung`, `nurSchadenersatz` oder `ja` (`anspruchBeiImmission_bestimmt_bleibt`,
+`anspruchBeiImmission_offen`, `lichtUntersagbar_mono`, `lichtUntersagbar_bestimmt_bleibt`).
+
+**Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
+* `Immission.unmittelbareZuleitung : Bool := false` (Tatsachenparameter zu § 364 Abs 2 Satz 2, RS0010635;
+  Voreinstellung `false` = permissiv für den Einwirkenden, es wird keine unmittelbare Zuleitung angenommen).
+* `Immission.besondererRechtstitel : Bool := false` (Tatsachenparameter zu § 364 Abs 2 Satz 2;
+  Voreinstellung `false` = streng gegen den Zuleitenden, es wird kein besonderer Rechtstitel angenommen).
+* `Immission.genehmigteAnlage : Bool := false` (Tatsachen- und Wertungsparameter zu § 364a, einschließlich
+  analoger Fälle nach RS0010668 und RS0130587; Voreinstellung `false` = streng gegen den Einwirkenden, keine
+  Anwendung des § 364a angenommen).
+* `Baum.entzugVonLichtOderLuft : Bool := false` (Tatsachenparameter zu § 364 Abs 3; Voreinstellung `false`
+  = permissiv für den Baumeigentümer, es wird kein Entzug von Licht oder Luft angenommen).
+* `Baum.wurzelnDringenEin : Bool := false` und `Baum.aesteHaengenUeber : Bool := false` (Tatsachenparameter
+  zu § 422 Abs 1; Voreinstellung `false` = streng gegen den Nachbarn, kein Eingriff und daher kein
+  Schnittrecht angenommen).
+* `Baum.baumschutzvorschrift : Bool := false` (Rechtslagenparameter zu § 422 Abs 1 Satz 3; Voreinstellung
+  `false` = permissiv für das Abschneiden, keine entgegenstehende Baumschutzvorschrift angenommen).
+* Pflichtparameter ohne Voreinstellung: `Bauwerksschaden` (`einsturzOderAbloesung`,
+  `folgeMangelhafterBeschaffenheit`, `sorgfaltBewiesen`), `kostenAnteilBaumeigentuemer` /
+  `kostenAnteilBeeintraechtigter` (`schadenEntstandenOderDroht`), `eigentumsausuebungZulaessig`
+  (`greiftInRechteDritterEin`, `uebertrittGesetzlicheSchranke`).
 
 ## Nicht modelliert
 
@@ -128,38 +168,80 @@ inductive Einwirkung where
   | aehnliche
   deriving DecidableEq, Repr
 
-/-- Der Sachverhalt einer Einwirkung vom Nachbargrund (§ 364 Abs 2 und § 364a). -/
+/-- Der Sachverhalt einer Einwirkung vom Nachbargrund (§ 364 Abs 2 und § 364a). Die beiden
+    Wertungsmerkmale des § 364 Abs 2 Satz 1 sind `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. -/
 structure Immission where
   /-- Art der Einwirkung (§ 364 Abs 2 Satz 1). -/
   art : Einwirkung := .geraeusch
-  /-- „das nach den örtlichen Verhältnissen gewöhnliche Maß überschreiten“ (Parameter). -/
-  ueberOertlichemMass : Bool := false
-  /-- „die ortsübliche Benutzung des Grundstückes wesentlich beeinträchtigen“ (Parameter). -/
-  wesentlicheBeeintraechtigung : Bool := false
+  /-- „das nach den örtlichen Verhältnissen gewöhnliche Maß überschreiten“ (Wertung, Voreinstellung
+      `offen`). -/
+  ueberOertlichemMass : Grundlagen.Wertung.Wertung := .offen
+  /-- „die ortsübliche Benutzung des Grundstückes wesentlich beeinträchtigen“ (Wertung, Voreinstellung
+      `offen`). -/
+  wesentlicheBeeintraechtigung : Grundlagen.Wertung.Wertung := .offen
   /-- „Unmittelbare Zuleitung“ (§ 364 Abs 2 Satz 2); nach RS0010635 eine Einwirkung durch eine
-      Veranstaltung, die gerade in Richtung auf das Nachbargrundstück ursächlich ist. -/
+      Veranstaltung, die gerade in Richtung auf das Nachbargrundstück ursächlich ist (Tatsachenparameter,
+      Voreinstellung `false` = permissiv für den Einwirkenden). -/
   unmittelbareZuleitung : Bool := false
-  /-- „besonderer Rechtstitel“ für die Zuleitung (etwa eine Dienstbarkeit). -/
+  /-- „besonderer Rechtstitel“ für die Zuleitung (etwa eine Dienstbarkeit; Tatsachenparameter,
+      Voreinstellung `false` = streng gegen den Zuleitenden). -/
   besondererRechtstitel : Bool := false
-  /-- Verursacht durch eine Bergwerksanlage oder behördlich genehmigte Anlage (§ 364a). -/
+  /-- Verursacht durch eine Bergwerksanlage, eine behördlich genehmigte Anlage oder eine analoge Lage
+      (§ 364a, RS0010668, RS0130587; Tatsachen- und Wertungsparameter, Voreinstellung `false` = streng gegen
+      den Einwirkenden). -/
   genehmigteAnlage : Bool := false
   deriving DecidableEq, Repr
 
+/-- Informationsordnung auf `Immission`: `i'` verfeinert `i`, wenn die beiden Wertungen verfeinert werden
+    und alle Tatsachenfelder gleich bleiben. -/
+def Immission.Verfeinert (i i' : Immission) : Prop :=
+  i.art = i'.art ∧
+  Grundlagen.Wertung.Wertung.Verfeinert i.ueberOertlichemMass i'.ueberOertlichemMass ∧
+  Grundlagen.Wertung.Wertung.Verfeinert i.wesentlicheBeeintraechtigung i'.wesentlicheBeeintraechtigung ∧
+  i.unmittelbareZuleitung = i'.unmittelbareZuleitung ∧
+  i.besondererRechtstitel = i'.besondererRechtstitel ∧
+  i.genehmigteAnlage = i'.genehmigteAnlage
+
 /-- Was der Gestörte verlangen kann. -/
 inductive Anspruch where
-  /-- Untersagung (Unterlassung) der Einwirkung (§ 364 Abs 2 oder 3). -/
+  /-- Untersagung (Unterlassung) der Einwirkung (§ 364 Abs 2 oder 3). In `anspruchBeiImmission` wirken
+      die `Bool`-Voreinstellungen `unmittelbareZuleitung := false` (keine Zuleitung),
+      `besondererRechtstitel := false` (kein Rechtstitel bei Zuleitung) und `genehmigteAnlage := false`
+      (kein Fall des § 364a) mit. -/
   | unterlassung
-  /-- Nur Ersatz des zugefügten Schadens in Geld, keine Untersagung (§ 364a). -/
+  /-- Nur Ersatz des zugefügten Schadens in Geld, keine Untersagung (§ 364a). Setzt voraus, dass
+      `genehmigteAnlage := true` gesetzt ist (Voreinstellung `false` nimmt keinen § 364a an) und keine
+      unzulässige unmittelbare Zuleitung vorliegt (Voreinstellungen `unmittelbareZuleitung := false`,
+      `besondererRechtstitel := false`). -/
   | nurSchadenersatz
   /-- Kein Anspruch nach § 364 Abs 2 oder 3: die Einwirkung ist zu dulden (andere Ansprüche,
-      etwa Schadenersatz nach den §§ 1293 ff, sind damit nicht ausgeschlossen). -/
+      etwa Schadenersatz nach den §§ 1293 ff, sind damit nicht ausgeschlossen). Hängt in
+      `anspruchBeiImmission` an den `Bool`-Voreinstellungen `unmittelbareZuleitung := false` (keine
+      unmittelbare Zuleitung), `besondererRechtstitel := false` und `genehmigteAnlage := false`. -/
   | dulden
+  /-- Keine unzulässige unmittelbare Zuleitung, aber ob die Einwirkung das örtlich gewöhnliche Maß
+      überschreitet und die ortsübliche Benutzung wesentlich beeinträchtigt (`ueberMassUndWesentlich`), ist
+      offen (AP 177). -/
+  | immissionOffen
   deriving DecidableEq, Repr
 
+/-- Ist das Ergebnis von `anspruchBeiImmission` offen? -/
+def Anspruch.istOffen : Anspruch → Prop
+  | .immissionOffen => True
+  | _ => False
+
+instance (a : Anspruch) : Decidable a.istOffen := by
+  cases a <;> unfold Anspruch.istOffen <;> infer_instance
+
 /-- § 364 Abs 2 Satz 1 ABGB: Das Maß ist überschritten und die ortsübliche Benutzung wesentlich
-    beeinträchtigt. -/
-def ueberMassUndWesentlich (i : Immission) : Bool :=
-  i.ueberOertlichemMass && i.wesentlicheBeeintraechtigung
+    beeinträchtigt (Kleene-„und“). -/
+def ueberMassUndWesentlich (i : Immission) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und i.ueberOertlichemMass i.wesentlicheBeeintraechtigung
+
+/-- **Satz (Monotonie von `ueberMassUndWesentlich`, AP 177).** -/
+theorem ueberMassUndWesentlich_mono {i i' : Immission} (h : i.Verfeinert i') :
+    Grundlagen.Wertung.Wertung.Verfeinert (ueberMassUndWesentlich i) (ueberMassUndWesentlich i') :=
+  Grundlagen.Wertung.Wertung.und_mono h.2.1 h.2.2.1
 
 /-- § 364 Abs 2 Satz 2 ABGB: „Unmittelbare Zuleitung ist ohne besonderen Rechtstitel unter allen
     Umständen unzulässig.“ -/
@@ -168,40 +250,116 @@ def zuleitungUnzulaessig (i : Immission) : Bool :=
 
 /-- §§ 364 Abs 2, 364a ABGB: Anspruch des Nachbarn bei einer Einwirkung. Unmittelbare Zuleitung
     ohne Rechtstitel ist nach dem Wortlaut („unter allen Umständen“) immer zu untersagen. Sonst
-    gilt: Überschreitet die Einwirkung das Maß und beeinträchtigt wesentlich, so gibt es bei einer
-    genehmigten Anlage nur Schadenersatz (§ 364a), sonst Unterlassung. -/
+    gilt: Überschreitet die Einwirkung das Maß und beeinträchtigt wesentlich (`ja`), so gibt es bei einer
+    genehmigten Anlage nur Schadenersatz (§ 364a), sonst Unterlassung; ist mindestens eine der beiden
+    Wertungen `nein`, ist die Einwirkung zu dulden; ist `ueberMassUndWesentlich` offen, folgt
+    `Anspruch.immissionOffen`. Die drei `Bool`-Felder von `Immission` haben entscheidende Voreinstellungen:
+    `unmittelbareZuleitung := false` (keine unmittelbare Zuleitung), `besondererRechtstitel := false` (kein
+    besonderer Rechtstitel) und `genehmigteAnlage := false` (kein Fall des § 364a). -/
 def anspruchBeiImmission (i : Immission) : Anspruch :=
   if zuleitungUnzulaessig i then .unterlassung
-  else if ueberMassUndWesentlich i then
-    (if i.genehmigteAnlage then .nurSchadenersatz else .unterlassung)
-  else .dulden
+  else match ueberMassUndWesentlich i with
+  | .ja => if i.genehmigteAnlage then .nurSchadenersatz else .unterlassung
+  | .nein => .dulden
+  | .offen => .immissionOffen
 
-/-- Sachverhalt eines Baums oder einer anderen Pflanze auf dem Nachbargrund. -/
+/-- **Satz (bestimmt bleibt bestimmt, `anspruchBeiImmission`, AP 177):** Steht der Anspruch bei einer
+    Immission schon fest (kein `immissionOffen`), so bleibt er bei jeder Verfeinerung der Wertungen
+    gleich. -/
+theorem anspruchBeiImmission_bestimmt_bleibt {i i' : Immission} (h : i.Verfeinert i')
+    (hb : ¬ (anspruchBeiImmission i).istOffen) : anspruchBeiImmission i' = anspruchBeiImmission i := by
+  have hm := ueberMassUndWesentlich_mono h
+  obtain ⟨_, _, _, hz, ht, hg⟩ := h
+  unfold anspruchBeiImmission zuleitungUnzulaessig at hb ⊢
+  rw [← hz, ← ht, ← hg]
+  generalize (i.unmittelbareZuleitung && !i.besondererRechtstitel) = zul at hb ⊢
+  generalize h1 : ueberMassUndWesentlich i = w1 at hm hb ⊢
+  generalize h2 : ueberMassUndWesentlich i' = w2 at hm ⊢
+  cases zul <;> cases w1 <;> cases w2 <;> cases i.genehmigteAnlage <;>
+    simp_all [Grundlagen.Wertung.Wertung.Verfeinert, Anspruch.istOffen]
+
+/-- **Satz (offene Immissionswertung ohne Zuleitung ergibt `immissionOffen`, AP 177):** Ohne unzulässige
+    unmittelbare Zuleitung liefert ein offenes `ueberMassUndWesentlich` zwingend `immissionOffen` (nie
+    `dulden`, `unterlassung` oder `nurSchadenersatz`). -/
+theorem anspruchBeiImmission_offen (i : Immission) (hz : zuleitungUnzulaessig i = false)
+    (ho : ueberMassUndWesentlich i = .offen) : anspruchBeiImmission i = .immissionOffen := by
+  simp [anspruchBeiImmission, hz, ho]
+
+/-- Sachverhalt eines Baums oder einer anderen Pflanze auf dem Nachbargrund. Die beiden Wertungsmerkmale
+    des § 364 Abs 3 (`ueberMassDesAbs2` und `unzumutbar`) sind `Grundlagen.Wertung.Wertung` mit
+    Voreinstellung `offen`. -/
 structure Baum where
-  /-- Entzieht Licht oder Luft. -/
+  /-- Entzieht Licht oder Luft (Tatsachenparameter, Voreinstellung `false` = permissiv für den
+      Baumeigentümer). -/
   entzugVonLichtOderLuft : Bool := false
-  /-- „das Maß des Abs. 2 überschreiten“ (Parameter). -/
-  ueberMassDesAbs2 : Bool := false
-  /-- Unzumutbare Beeinträchtigung der Benutzung des Grundstücks (Parameter). -/
-  unzumutbar : Bool := false
-  /-- Wurzeln dringen in den Boden ein. -/
+  /-- „das Maß des Abs. 2 überschreiten“ (Wertung, Voreinstellung `offen`). -/
+  ueberMassDesAbs2 : Grundlagen.Wertung.Wertung := .offen
+  /-- Unzumutbare Beeinträchtigung der Benutzung des Grundstücks (Wertung, Voreinstellung `offen`). -/
+  unzumutbar : Grundlagen.Wertung.Wertung := .offen
+  /-- Wurzeln dringen in den Boden ein (Tatsachenparameter, Voreinstellung `false` = streng gegen den
+      Nachbarn). -/
   wurzelnDringenEin : Bool := false
-  /-- Äste hängen über den Luftraum. -/
+  /-- Äste hängen über den Luftraum (Tatsachenparameter, Voreinstellung `false` = streng gegen den
+      Nachbarn). -/
   aesteHaengenUeber : Bool := false
-  /-- Es gibt eine Baumschutz- oder ähnliche Vorschrift (Bund oder Land), die den Baum erfasst. -/
+  /-- Es gibt eine Baumschutz- oder ähnliche Vorschrift (Bund oder Land), die den Baum erfasst
+      (Rechtslagenparameter, Voreinstellung `false` = permissiv für das Abschneiden). -/
   baumschutzvorschrift : Bool := false
   deriving DecidableEq, Repr
 
+/-- Informationsordnung auf `Baum`: `b'` verfeinert `b`, wenn die beiden Wertungen verfeinert werden und
+    alle Tatsachenfelder gleich bleiben. -/
+def Baum.Verfeinert (b b' : Baum) : Prop :=
+  b.entzugVonLichtOderLuft = b'.entzugVonLichtOderLuft ∧
+  Grundlagen.Wertung.Wertung.Verfeinert b.ueberMassDesAbs2 b'.ueberMassDesAbs2 ∧
+  Grundlagen.Wertung.Wertung.Verfeinert b.unzumutbar b'.unzumutbar ∧
+  b.wurzelnDringenEin = b'.wurzelnDringenEin ∧
+  b.aesteHaengenUeber = b'.aesteHaengenUeber ∧
+  b.baumschutzvorschrift = b'.baumschutzvorschrift
+
 /-- § 364 Abs 3 ABGB: Der Entzug von Licht oder Luft durch Bäume kann untersagt werden, wenn er das
-    Maß des Abs 2 überschreitet und zu einer unzumutbaren Beeinträchtigung führt. -/
-def lichtUntersagbar (b : Baum) : Bool :=
-  b.entzugVonLichtOderLuft && b.ueberMassDesAbs2 && b.unzumutbar
+    Maß des Abs 2 überschreitet und zu einer unzumutbaren Beeinträchtigung führt (Kleene-„und“). Die
+    Tatsachen-Voreinstellung `entzugVonLichtOderLuft := false` nimmt keinen Entzug an und führt dann auch
+    bei offenen Wertungen zu `.nein`; öffentlich-rechtliche Schutzvorschriften nach § 364 Abs 3 Satz 2
+    bleiben unberührt und werden hier nicht geprüft (anders als bei `anspruchBeiImmission` gehen die
+    `Immission`-Annahmen `unmittelbareZuleitung := false`, `besondererRechtstitel := false` und
+    `genehmigteAnlage := false` hier nicht ein). -/
+def lichtUntersagbar (b : Baum) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool b.entzugVonLichtOderLuft)
+    (Grundlagen.Wertung.Wertung.und b.ueberMassDesAbs2 b.unzumutbar)
+
+/-- **Satz (Monotonie von `lichtUntersagbar`, AP 177).** -/
+theorem lichtUntersagbar_mono {b b' : Baum} (h : b.Verfeinert b') :
+    Grundlagen.Wertung.Wertung.Verfeinert (lichtUntersagbar b) (lichtUntersagbar b') := by
+  obtain ⟨he, hm, hu, _, _, _⟩ := h
+  unfold lichtUntersagbar
+  rw [he]
+  exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.und_mono hm hu)
+
+/-- **Satz (bestimmt bleibt bestimmt, `lichtUntersagbar`, AP 177):** Steht `lichtUntersagbar b` schon als
+    `ja` oder `nein` fest, bleibt es bei jeder Verfeinerung der Wertungen gleich. -/
+theorem lichtUntersagbar_bestimmt_bleibt {b b' : Baum} (h : b.Verfeinert b')
+    (hb : lichtUntersagbar b ≠ .offen) : lichtUntersagbar b' = lichtUntersagbar b :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (lichtUntersagbar_mono h) hb).symm
+
+/-- **Satz (offene §-364-Abs-3-Wertung erlaubt nie `ja`, AP 177):** Ist `ueberMassDesAbs2` oder
+    `unzumutbar` offen, liefert `lichtUntersagbar` nie `ja`. -/
+theorem lichtUntersagbar_offen_nie_ja (b : Baum)
+    (ho : b.ueberMassDesAbs2 = .offen ∨ b.unzumutbar = .offen) :
+    lichtUntersagbar b ≠ .ja := by
+  unfold lichtUntersagbar
+  cases he : b.entzugVonLichtOderLuft <;> cases hm : b.ueberMassDesAbs2 <;> cases hu : b.unzumutbar <;>
+    simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Ergebnis des Schneidens nach § 422 Abs 1 ABGB. -/
 inductive Schnitt where
   /-- Weder Wurzeln dringen ein noch hängen Äste über: § 422 Abs 1 gibt hier kein Recht. -/
   | keinEingriffInDenGrund
-  /-- Die Selbsthilfe ist möglich, aber nur fachgerecht und die Pflanze möglichst schonend. -/
+  /-- Die Selbsthilfe ist möglich, aber nur fachgerecht und die Pflanze möglichst schonend. Bei
+      `baumschutzvorschrift = false` (Voreinstellung) wird dabei angenommen, es greife keine
+      Baumschutzvorschrift von Bund oder Land (§ 422 Abs 1 Satz 3; das ist nicht geprüft). -/
   | erlaubtFachgerechtUndSchonend
   /-- Eine Baumschutzvorschrift bleibt „unberührt“ (§ 422 Abs 1 Satz 3): ob geschnitten werden darf,
       ist nach diesem öffentlichen Recht zu prüfen, nicht modelliert. -/
@@ -209,7 +367,9 @@ inductive Schnitt where
   deriving DecidableEq, Repr
 
 /-- § 422 Abs 1 ABGB: Darf der Nachbar die eindringenden Wurzeln entfernen und überhängende Äste
-    abschneiden? -/
+    abschneiden? Bei `baumschutzvorschrift = false` (Voreinstellung) wird angenommen, es greife keine
+    Baumschutzvorschrift von Bund oder Land (§ 422 Abs 1 Satz 3; das ist nicht geprüft);
+    `wurzelnDringenEin` und `aesteHaengenUeber` stehen voreingestellt auf `false` (kein Eingriff). -/
 def schnittErlaubnis (b : Baum) : Schnitt :=
   if !(b.wurzelnDringenEin || b.aesteHaengenUeber) then .keinEingriffInDenGrund
   else if b.baumschutzvorschrift then .baumschutzPruefen
@@ -261,31 +421,33 @@ def eigentumsausuebungZulaessig (greiftInRechteDritterEin uebertrittGesetzlicheS
 
 /-! ### Sätze -/
 
-/-- § 364 Abs 3 ABGB: Wo Bäume untersagt werden können, ist das Maß des Abs 2 überschritten. -/
-theorem baum_untersagbar_impliziert_ueber_mass (b : Baum) (h : lichtUntersagbar b = true) :
-    b.ueberMassDesAbs2 = true := by
-  simp_all [lichtUntersagbar]
+/-- § 364 Abs 3 ABGB: Wo Bäume untersagt werden können (`ja`), ist das Maß des Abs 2 überschritten (`ja`). -/
+theorem baum_untersagbar_impliziert_ueber_mass (b : Baum) (h : lichtUntersagbar b = .ja) :
+    b.ueberMassDesAbs2 = .ja := by
+  unfold lichtUntersagbar at h
+  cases he : b.entzugVonLichtOderLuft <;> cases hm : b.ueberMassDesAbs2 <;> cases hu : b.unzumutbar <;>
+    simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- § 364 Abs 3 mit Abs 2 ABGB: Abs 3 verlangt mehr als Abs 2 (zusätzlich Unzumutbarkeit). Ist ein
-    Baum nicht unzumutbar, ist der Entzug nicht untersagbar, auch wenn Maß und Wesentlichkeit nach
-    Abs 2 für eine gleich starke Einwirkung vorlägen. -/
+    Baum nicht unzumutbar (`nein`), ist der Entzug nicht untersagbar (`nein`), auch wenn Maß und
+    Wesentlichkeit nach Abs 2 für eine gleich starke Einwirkung vorlägen (`ja`). -/
 theorem baum_licht_enger_als_immission :
-    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := true,
-                       unzumutbar := false } = false ∧
-    anspruchBeiImmission { ueberOertlichemMass := true, wesentlicheBeeintraechtigung := true }
+    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := .ja,
+                       unzumutbar := .nein } = .nein ∧
+    anspruchBeiImmission { ueberOertlichemMass := .ja, wesentlicheBeeintraechtigung := .ja }
       = .unterlassung := by
   decide
 
-/-- § 364a ABGB: Bei einer genehmigten Anlage, die das Maß überschreitet, gibt es nie
-    Unterlassung (außer bei unmittelbarer Zuleitung ohne Rechtstitel, siehe `anspruchBeiImmission`),
-    sondern nur Schadenersatz. -/
+/-- § 364a ABGB: Bei einer genehmigten Anlage, die das Maß überschreitet und wesentlich beeinträchtigt
+    (`ja`), gibt es nie Unterlassung (außer bei unmittelbarer Zuleitung ohne Rechtstitel, siehe
+    `anspruchBeiImmission`), sondern nur Schadenersatz. -/
 theorem genehmigte_anlage_nur_schaden (i : Immission) (h1 : i.genehmigteAnlage = true)
-    (h2 : ueberMassUndWesentlich i = true) (h3 : zuleitungUnzulaessig i = false) :
+    (h2 : ueberMassUndWesentlich i = .ja) (h3 : zuleitungUnzulaessig i = false) :
     anspruchBeiImmission i = .nurSchadenersatz := by
   simp [anspruchBeiImmission, h1, h2, h3]
 
 /-- § 364 Abs 2 Satz 2 ABGB: Unmittelbare Zuleitung ohne Rechtstitel ist immer zu untersagen,
-    auch bei einer genehmigten Anlage und auch unterhalb des gewöhnlichen Maßes. -/
+    auch bei einer genehmigten Anlage, unterhalb des gewöhnlichen Maßes und bei offenen Wertungen. -/
 theorem zuleitung_immer_unterlassung (i : Immission) (h : zuleitungUnzulaessig i = true) :
     anspruchBeiImmission i = .unterlassung := by
   simp [anspruchBeiImmission, h]
@@ -319,30 +481,67 @@ theorem sorgfaltsbeweis_entlastet (s : Bauwerksschaden) (h : s.sorgfaltBewiesen 
 
 /-! ### Beispiele (Nicht-Leerheit) -/
 
-/-- Alle drei Ausgänge von `Anspruch`: Lärm über dem Maß und wesentlich (Unterlassung), ebenso von
-    einer genehmigten Anlage (nur Schadenersatz), und gewöhnlicher Lärm (dulden); dazu Zuleitung
-    ohne und mit Rechtstitel. -/
+/-- Alle vier Ausgänge von `Anspruch`: Lärm über dem Maß und wesentlich (`unterlassung`), ebenso von
+    einer genehmigten Anlage (`nurSchadenersatz`), Lärm nicht wesentlich beeinträchtigend (`dulden`, auch
+    bei offenem örtlichem Maß), offene Wertungen (`immissionOffen`); dazu Zuleitung ohne und mit
+    Rechtstitel. -/
 theorem anspruch_ausgaenge :
-    anspruchBeiImmission { ueberOertlichemMass := true, wesentlicheBeeintraechtigung := true }
+    anspruchBeiImmission { ueberOertlichemMass := .ja, wesentlicheBeeintraechtigung := .ja }
       = .unterlassung ∧
-    anspruchBeiImmission { ueberOertlichemMass := true, wesentlicheBeeintraechtigung := true,
+    anspruchBeiImmission { ueberOertlichemMass := .ja, wesentlicheBeeintraechtigung := .ja,
                            genehmigteAnlage := true } = .nurSchadenersatz ∧
-    anspruchBeiImmission { ueberOertlichemMass := true } = .dulden ∧
+    anspruchBeiImmission { ueberOertlichemMass := .ja, wesentlicheBeeintraechtigung := .nein }
+      = .dulden ∧
+    anspruchBeiImmission { wesentlicheBeeintraechtigung := .nein } = .dulden ∧
+    anspruchBeiImmission {} = .immissionOffen ∧
+    anspruchBeiImmission { ueberOertlichemMass := .ja } = .immissionOffen ∧
     anspruchBeiImmission { art := .abwaesser, unmittelbareZuleitung := true } = .unterlassung ∧
     anspruchBeiImmission { art := .abwaesser, unmittelbareZuleitung := true,
-                           besondererRechtstitel := true } = .dulden := by
+                           besondererRechtstitel := true, ueberOertlichemMass := .nein } = .dulden ∧
+    anspruchBeiImmission { art := .abwaesser, unmittelbareZuleitung := true,
+                           besondererRechtstitel := true } = .immissionOffen := by
   decide
 
-/-- Alle Ausgänge von `Schnitt`, beide Bool-Ausgänge von `lichtUntersagbar`. -/
+/-- Alle Ausgänge von `Schnitt` und alle drei `Wertung`-Ausgänge von `lichtUntersagbar`. -/
 theorem schnitt_ausgaenge :
     schnittErlaubnis { aesteHaengenUeber := true } = .erlaubtFachgerechtUndSchonend ∧
     schnittErlaubnis { wurzelnDringenEin := true } = .erlaubtFachgerechtUndSchonend ∧
     schnittErlaubnis { aesteHaengenUeber := true, baumschutzvorschrift := true } = .baumschutzPruefen ∧
     schnittErlaubnis {} = .keinEingriffInDenGrund ∧
-    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := true,
-                       unzumutbar := true } = true ∧
-    lichtUntersagbar {} = false := by
+    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := .ja,
+                       unzumutbar := .ja } = .ja ∧
+    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := .ja } = .offen ∧
+    lichtUntersagbar { entzugVonLichtOderLuft := true, unzumutbar := .nein } = .nein ∧
+    lichtUntersagbar {} = .nein := by
   decide
+
+/-- `anspruchBeiImmission_bestimmt_bleibt` angewendet — Zweige `unterlassung` (unmittelbare Zuleitung bei
+    offenen Wertungen) und `dulden` (`ueberOertlichemMass = nein` bei offener Wesentlichkeit). -/
+example :
+    let i1 : Immission := { art := .abwaesser, unmittelbareZuleitung := true }
+    anspruchBeiImmission { i1 with ueberOertlichemMass := .nein } = anspruchBeiImmission i1 ∧
+    anspruchBeiImmission { ueberOertlichemMass := .nein, wesentlicheBeeintraechtigung := .ja } =
+    anspruchBeiImmission { ueberOertlichemMass := .nein } :=
+  ⟨anspruchBeiImmission_bestimmt_bleibt
+    ⟨rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl⟩ (by decide),
+   anspruchBeiImmission_bestimmt_bleibt
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl⟩ (by decide)⟩
+
+/-- `lichtUntersagbar_bestimmt_bleibt` angewendet (Nicht-Leerheit: `unzumutbar = nein` entscheidet bei
+    offenem `ueberMassDesAbs2`, ebenso fehlender Entzug bei beiden offenen Wertungen). -/
+example :
+    lichtUntersagbar { entzugVonLichtOderLuft := true, ueberMassDesAbs2 := .ja, unzumutbar := .nein } =
+    lichtUntersagbar { entzugVonLichtOderLuft := true, unzumutbar := .nein } ∧
+    lichtUntersagbar { entzugVonLichtOderLuft := false, ueberMassDesAbs2 := .ja, unzumutbar := .ja } =
+    lichtUntersagbar { entzugVonLichtOderLuft := false } :=
+  ⟨lichtUntersagbar_bestimmt_bleibt
+    ⟨rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl⟩ (by decide),
+   lichtUntersagbar_bestimmt_bleibt
+    ⟨rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl⟩ (by decide)⟩
 
 /-- 600 Euro für den Schnitt: ohne Schaden trägt sie der Beeinträchtigte (60 000 Cent), mit
     Schaden (oder offenbar drohendem) zahlt der Baumeigentümer 300 Euro. -/
