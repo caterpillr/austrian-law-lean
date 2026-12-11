@@ -249,7 +249,8 @@ Nach Nutzen geordnet.
    Statt eine globale Schlüssel-Tabelle als großes Array auszurollen (was bei langen Verweislisten den Speicher sprengt und
    dort zu native_decide zwang), bildet refOkAt jedes Gesetz als Funktion des Bestimmungs-Index ab (String → Nat → Option String),
    sodass die Reduktion eines Index die übrigen Bestimmungen nicht mit ausrollt — damit lässt sich eine künftige RIS-Verweisprüfung
-   auch im echten Lean-Kernel ohne native_decide bauen. Das wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
+   auch im echten Lean-Kernel ohne native_decide bauen (als Vorarbeit und Brücke zu `Grundlagen.Befund.VerweisInsLeere` samt
+   EPG-Übergangsrechts-Beispiel umgesetzt in `Grundlagen.Verweispruefung`). Das wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
    Ergebnis als Liste und je Fehler einem Satz.
 2. **Präzision messen und ausweisen.** Für jede maschinelle Prüfung eine geschichtete Zufallsstichprobe mit festem
    Startwert, von Hand beurteilt, Urteile mit Begründung im Repo; erst ab einer gesetzten Schwelle wird eine Klasse
