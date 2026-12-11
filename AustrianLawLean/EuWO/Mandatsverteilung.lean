@@ -47,52 +47,56 @@ Unionsrecht. Das Modell rechnet deshalb mit jeder Zahl `k` von Mandaten; die Bei
 ## Rechtsprechung
 
 Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchfeld Norm „EuWO“ (keine Treffer) und Suchworte
-„Europawahlordnung“ (13 Treffer, darunter sieben Wahlanfechtungen). Zur Sperrklausel und zu den Vorzugsstimmen der
+„Europawahlordnung“ (13 Treffer: neun Entscheidungen über Wahlanfechtungen, zwei Rechtssätze dazu, B598/97 und
+G144/96). Zur Sperrklausel und zu den Vorzugsstimmen der
 EuWO hat keiner der Treffer in der Sache entschieden.
 
-* **VfGH WI-8/04, 18. 8. 2004** (`ECLI:AT:VFGH:2004:WI8.2004`, VfSlg 17269): Der Listenerste einer Partei focht
-  die Europawahl 2004 an, weil das einzige Mandat seiner Partei nach § 77 Abs 7 einem Bewerber mit Vorzugsstimmen
-  zugewiesen worden war, und begehrte, § 77 Abs 7 als verfassungswidrig aufzuheben. Der VfGH wies die Anfechtung
-  als verspätet zurück, „ohne dass der Verfassungsgerichtshof auf die Frage der Legitimation des
-  Anfechtungswerbers und die von ihm geltend gemachten Anfechtungsgründe eingehen konnte“. Über § 77 Abs 7 ist
-  damit nicht entschieden; zur Frist siehe `EuWO.Wahlvorschlag.anfechtung_wi8_04`.
-* Zur Sperrklausel der NRWO (4 %) siehe VfGH WI-5/06 im Kopf von `NRWO.Mandatsverteilung`; eine Entscheidung zu
-  § 77 Abs 2 EuWO wurde nicht gefunden.
+* **VfGH WI-8/04, 18. 8. 2004** (`ECLI:AT:VFGH:2004:WI8.2004`, VfSlg 17269): Der Listenerste einer Partei focht die
+  Europawahl 2004 an, weil das einzige Mandat seiner Partei nach § 77 Abs 7 einem Bewerber mit Vorzugsstimmen
+  zugewiesen worden war, und begehrte, § 77 Abs 7 als verfassungswidrig aufzuheben. Der VfGH wies die Anfechtung als
+  verspätet zurück, „ohne dass der Verfassungsgerichtshof auf die Frage der Legitimation des Anfechtungswerbers und
+  die von ihm geltend gemachten Anfechtungsgründe eingehen konnte“. Über § 77 Abs 7 ist damit nicht entschieden; zur
+  Frist siehe `EuWO.Wahlvorschlag.anfechtung_wi8_04`.
+* Zur Sperrklausel der NRWO (4 %) siehe VfGH WI-5/06 im Kopf von `NRWO.Mandatsverteilung`; eine Entscheidung zu § 77
+  Abs 2 EuWO wurde nicht gefunden.
 
 ## Befunde
 
-* **Mehr als ein Einundzwanzigstel sichert ein Mandat, vier Prozent nicht (`mandat_sicher`,
-  `vier_prozent_ohne_mandat`):** Hat eine Partei mehr als den `(k+1)`-ten Teil der Stimmen der Parteien über der
-  Sperrklausel, erhält sie nach § 77 Abs 4 bis 6 sicher ein Mandat (für jede Parteienzahl, jede Mandatszahl `k` und
-  jede Stimmenverteilung). Bei 20 Mandaten ist das ein Einundzwanzigstel, rund 4,76 %; die 4 % des § 77 Abs 2
-  liegen darunter. Eine Partei mit 4,76 % aller gültigen Stimmen kann daher über der Sperrklausel liegen und
-  trotzdem kein Mandat erhalten (100 von 2 101 Stimmen gegen eine Partei mit 2 001), mit einer Stimme mehr erhält
-  sie eines; die Grenze ist scharf.
-* **Mehr Stimmen kosten nie ein Mandat, auch nicht über die Sperrklausel hinweg (`verteilung_monoton`):** Erhält
-  eine Partei zusätzliche Stimmen, während alle anderen gleich bleiben, sinkt ihre Mandatszahl nie, für jede
+* **Mehr als ein Einundzwanzigstel sichert ein Mandat, vier Prozent nicht (`mandat_sicher_europawahl`,
+  `vier_prozent_ohne_mandat`):** Hat eine Partei über der Sperrklausel mehr als den `(k+1)`-ten Teil der Stimmen der
+  Parteien über der Sperrklausel, erhält sie nach § 77 Abs 4 bis 6 sicher ein Mandat (für jede Parteienzahl, jede
+  Mandatszahl `k` und jede Stimmenverteilung; allgemein für D'Hondt `mandat_sicher`). Bei 20 Mandaten ist das ein
+  Einundzwanzigstel, rund 4,76 %; die 4 % des § 77 Abs 2 liegen darunter. Eine Partei mit 4,76 % aller gültigen
+  Stimmen kann daher über der Sperrklausel liegen und trotzdem kein Mandat erhalten (100 von 2 101 Stimmen gegen eine
+  Partei mit 2 001), mit einer Stimme mehr erhält sie eines; die Grenze ist scharf.
+* **Mehr Stimmen kosten nie ein Mandat, auch nicht über die Sperrklausel hinweg (`verteilung_monoton`):** Erhält eine
+  Partei zusätzliche Stimmen, während alle anderen gleich bleiben, sinkt ihre Mandatszahl nie, für jede
   Stimmenverteilung. Das ist nicht selbstverständlich: Die zusätzlichen Stimmen heben die Gesamtzahl, sodass andere
-  Parteien unter die 4 % fallen können; das schadet der Partei nicht (`dhondt_monoton_allgemein`: D'Hondt ist
-  monoton in den eigenen Stimmen und in den Verlusten der anderen). Anders das erste und zweite
-  Ermittlungsverfahren der NRWO (`NRWO.Mandatsverteilung.wahlzahl_nicht_monoton`).
+  Parteien unter die 4 % fallen können; das schadet der Partei nicht (`dhondt_monoton_allgemein`: D'Hondt ist monoton
+  in den eigenen Stimmen und in den Verlusten der anderen). Anders das erste und zweite Ermittlungsverfahren der NRWO
+  (`NRWO.Mandatsverteilung.wahlzahl_nicht_monoton`).
 * **Unter der Sperrklausel kein Mandat (`unter_sperrklausel_kein_mandat`):** Eine Partei unter 4 % erhält nie ein
-  Mandat, sobald eine Partei die Sperrklausel überwindet. Gleichwertigkeit mit dem Wortlaut des § 77 Abs 4 bis 6
-  (Wahlzahl als `k`-größte Teilzahl): `wahlzahl_gleich_dhondt`, ohne Gleichstand (Losentscheid nicht modelliert).
+  Mandat, sobald eine Partei die Sperrklausel überwindet. Überwindet keine Partei die Sperrklausel (erst ab 26 Listen
+  möglich), regelt § 77 nicht, was gilt; das Modell sagt dann `none` (`mandate`, `keine_partei_ueber_vier`).
+  Gleichwertigkeit mit dem Wortlaut des § 77 Abs 4 bis 6 (Wahlzahl als `k`-größte Teilzahl): `wahlzahl_gleich_dhondt`,
+  ohne Gleichstand (Losentscheid nicht modelliert).
 * **Vorzugsstimmen schaden nie (`vorzug_schadet_nie`):** Erreicht ein Bewerber 5 % der Stimmen seiner Partei als
   Vorzugsstimmen, steht er in der Reihenfolge der Zuweisung nie hinter dem Platz, den er ohne diese Schwelle hätte,
-  für jede Liste. Wer die Schwelle erreicht und mehr Vorzugsstimmen als alle anderen hat, erhält das erste Mandat
-  der Partei, gleich auf welchem Listenplatz (`meiste_vorzugsstimmen_erstes_mandat`); der Listenerste ohne 5 % kann
-  dann leer ausgehen (`listenerster_kann_leer_ausgehen`, der Fall der Anfechtung VfGH WI-8/04, dort nicht in der
-  Sache entschieden).
+  für jede Liste. Wer die Schwelle erreicht und mehr Vorzugsstimmen als alle anderen hat, erhält das erste Mandat der
+  Partei, gleich auf welchem Listenplatz (`meiste_vorzugsstimmen_erstes_mandat`); der Listenerste ohne 5 % kann dann
+  leer ausgehen (`listenerster_kann_leer_ausgehen`, der Fall der Anfechtung VfGH WI-8/04, dort nicht in der Sache
+  entschieden).
 
 ## Nicht modelliert
 
 * Der Losentscheid bei gleichem Anspruch (§ 77 Abs 6 Satz 2): Das Modell gibt bei Gleichstand das Mandat der Partei
   mit dem kleineren Index (`NRWO.Mandatsverteilung.besser`); der Gleichwertigkeitssatz schließt Gleichstand aus.
 * Was eine gültige Stimme und eine gültige Vorzugsstimme ist (§§ 62 bis 65, § 63 Abs 2 und 3); das Modell nimmt die
-  Parteisummen und die Vorzugsstimmen je Bewerber als Eingabe. „Abgegebene gültige Stimmen“ (§ 77 Abs 2) liest es
-  als Summe aller Parteisummen (Lesart).
-* Die Ermittlung in Stimmbezirken und Ländern (§§ 66 bis 76), Einsprüche (§ 79), die Berufung auf ein frei
-  gewordenes Mandat (§ 77 Abs 9, § 81) und die gemeinsame Durchführung mit anderen Wahlen (§ 82).
+  Parteisummen und die Vorzugsstimmen je Bewerber als Eingabe. „Abgegebene gültige Stimmen“ (§ 77 Abs 2) liest es als
+  Summe aller Parteisummen (Lesart).
+* Was gilt, wenn keine Partei die Sperrklausel überwindet (siehe `mandate`).
+* Die Ermittlung in Stimmbezirken und Ländern (§§ 66 bis 76), Einsprüche (§ 79), die Berufung auf ein frei gewordenes
+  Mandat (§ 77 Abs 9, § 81) und die gemeinsame Durchführung mit anderen Wahlen (§ 82).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -120,12 +124,19 @@ def teilnehmend (n : Nat) (stimmen : Nat → Nat) (i : Nat) : Nat :=
   if ueberVierProzent (stimmen i) (summe n stimmen) then stimmen i else 0
 
 /-- § 77 Abs 3 bis 6: Mandate jeder Partei bei `k` zu vergebenden Mandaten, schrittweise nach D'Hondt
-    (`NRWO.Mandatsverteilung.dhondt`; gleichwertig mit der Wahlzahl des Gesetzes, `wahlzahl_gleich_dhondt`). -/
+    (`NRWO.Mandatsverteilung.dhondt`; gleichwertig mit der Wahlzahl des Gesetzes, `wahlzahl_gleich_dhondt`).
+    Nur sinnvoll, wenn mindestens eine Partei die Sperrklausel überwindet; sonst gäbe die Gleichstandsregel alle
+    Mandate der Partei 0. Das Ergebnis mit dieser Unterscheidung ist `mandate`. -/
 def verteilung (n k : Nat) (stimmen : Nat → Nat) : Nat → Nat :=
   dhondt n k (teilnehmend n stimmen)
 
-/-- Ausgewiesen (Anwendung von `NRWO.Mandatsverteilung.dhondt_summe`): Es werden immer genau `k` Mandate
-    verteilt. -/
+/-- § 77 Abs 2 bis 6 mit ehrlichem Ergebnis: `none`, wenn keine Partei die Sperrklausel überwindet (dann regelt
+    § 77 nicht, wer die Mandate erhält), sonst die Verteilung. -/
+def mandate (n k : Nat) (stimmen : Nat → Nat) : Option (Nat → Nat) :=
+  if summe n (teilnehmend n stimmen) = 0 then none else some (verteilung n k stimmen)
+
+/-- Ausgewiesen (Anwendung von `NRWO.Mandatsverteilung.dhondt_summe`): `verteilung` vergibt immer genau `k`
+    Mandate; bedeutsam nur, wenn eine Partei die Sperrklausel überwindet (siehe `mandate`). -/
 theorem verteilung_summe (n k : Nat) (hn : 0 < n) (stimmen : Nat → Nat) :
     summe n (verteilung n k stimmen) = k :=
   dhondt_summe n k hn _
@@ -331,6 +342,11 @@ theorem mandat_sicher_europawahl (n k : Nat) (hn : 0 < n) (s : Nat → Nat) {q :
   apply mandat_sicher n k hn _ hq
   simpa [teilnehmend, hs] using h
 
+/-- 26 Parteien mit je 100 Stimmen: Jede hat 3,85 %, keine überwindet die Sperrklausel, `mandate` sagt `none`. -/
+theorem keine_partei_ueber_vier :
+    ueberVierProzent 100 2600 = false ∧ (mandate 26 20 (fun i => if i < 26 then 100 else 0)).isNone = true := by
+  decide
+
 /-! ### Beispiele mit 20 Mandaten -/
 
 /-- Zwei Parteien: 2 001 und 100 Stimmen. -/
@@ -370,6 +386,15 @@ theorem beispiel_sieben :
     dhondtListe 7 20 (teilnehmend 7 siebenParteien) = [6, 5, 5, 2, 2, 0, 0] ∧
     dhondtListe 7 20 siebenParteien = [6, 5, 5, 2, 2, 0, 0] := by
   decide
+
+/-- Gesetzesformulierung des § 77 Abs 4 bis 6 am Beispiel der sieben Parteien: Die 20. größte Teilzahl ist
+    2 536/6 (unabhängige Zählbedingung `istKGroessteTeilzahl`: weniger als 20 Teilzahlen echt größer, mindestens 20
+    größer oder gleich), und die Division der Parteisummen durch diese Wahlzahl ergibt dieselben Mandate wie das
+    schrittweise Verfahren. -/
+theorem beispiel_sieben_wahlzahl :
+    istKGroessteTeilzahl 7 20 (teilnehmend 7 siebenParteien) 2536 6 ∧
+    (List.range 7).map (mandateNachWahlzahl (teilnehmend 7 siebenParteien) 2536 6) = [6, 5, 5, 2, 2, 0, 0] := by
+  refine ⟨⟨⟨0, 6, by omega, by omega, by omega, by decide, rfl⟩, by decide, by decide⟩, by decide⟩
 
 /-- Wo die Sperrklausel bindet: Zehn Parteien, neun mit 1 000 bis 1 008 Stimmen und eine mit 370 (3,93 % von
     9 406). -/
