@@ -166,6 +166,9 @@ theorem anwendbar_monoton (z z' f : Nat) (h : z ≤ z') (ha : anwendbar z f = tr
   simp only [anwendbar, decide_eq_true_eq] at *
   omega
 
+/-- Beispiel zu `anwendbar_monoton`: 80 m², aus 12 000,01 € werden 20 000 € Vorauszahlung; das BTVG gilt weiter. -/
+example : anwendbar 2000000 8000 = true := anwendbar_monoton 1200001 2000000 8000 (by decide) (by decide)
+
 /-! ## Die Ratenpläne (§ 10 Abs 2) -/
 
 /-- § 9 Abs 4 Satz 1 mit § 10 Abs 2 Z 1 und 2: die beiden Ratenpläne. -/
@@ -254,13 +257,23 @@ theorem mem_alleAbschnitte (k : Abschnitt) : k ∈ alleAbschnitte := by cases k 
 theorem kumuliert_monoton (p : Plan) (k k' : Abschnitt) (h : k.rang ≤ k'.rang) : kumuliert p k ≤ kumuliert p k' := by
   cases p <;> cases k <;> cases k' <;> simp [Abschnitt.rang] at h <;> decide
 
+/-- Beispiel zu `kumuliert_monoton`: Plan A, nach Rohbau und Dach (50 %) höchstens so viel wie nach der Fassade (82 %). -/
+example : kumuliert .a .rohbauDach ≤ kumuliert .a .fassadeFenster := kumuliert_monoton .a .rohbauDach .fassadeFenster (by decide)
+
 /-- **Befund:** Ratenplan B verlangt in keinem Abschnitt mehr als Ratenplan A. -/
 theorem b_nie_mehr_als_a (k : Abschnitt) : kumuliert .b k ≤ kumuliert .a k := by
   cases k <;> decide
 
+/-- Beispiel zu `b_nie_mehr_als_a`: nach Bezugsfertigstellung 89 % in Plan B, 94 % in Plan A. -/
+example : kumuliert .b .bezugsfertig ≤ kumuliert .a .bezugsfertig := b_nie_mehr_als_a .bezugsfertig
+
 /-- **Befund:** Ratenplan A ist Ratenplan B in keinem Abschnitt mehr als 10 Prozentpunkte voraus. -/
 theorem vorsprung_a_hoechstens_zehn (k : Abschnitt) : kumuliert .a k ≤ kumuliert .b k + 10 := by
   cases k <;> decide
+
+/-- Beispiel zu `vorsprung_a_hoechstens_zehn`: nach den Rohinstallationen 70 % in Plan A, 60 % + 10 in Plan B. -/
+example : kumuliert .a .rohinstallationen ≤ kumuliert .b .rohinstallationen + 10 :=
+  vorsprung_a_hoechstens_zehn .rohinstallationen
 
 /-- Der Vorsprung von 10 Punkten wird erreicht (nach Rohbau, Rohinstallationen und Fassade) und verschwindet ab der
     Gesamtanlage; nach Baubeginn sind es 5 Punkte. -/
@@ -321,6 +334,10 @@ theorem zusatzsicherheit_ausgaenge :
     Plan A gegenüber Plan B an fälligen Zahlungen hat. -/
 theorem zusatzsicherheit_deckt_vorsprung (k : Abschnitt) :
     kumuliert .a k ≤ kumuliert .b k + zusatzMindestProzent := vorsprung_a_hoechstens_zehn k
+
+/-- Beispiel zu `zusatzsicherheit_deckt_vorsprung`: nach Rohbau und Dach 50 % in Plan A, 40 % in Plan B plus 10 % Zusatzsicherheit. -/
+example : kumuliert .a .rohbauDach ≤ kumuliert .b .rohbauDach + zusatzMindestProzent :=
+  zusatzsicherheit_deckt_vorsprung .rohbauDach
 
 /-! ## Prüfung eines Zahlungsstands (§ 7 Abs 4, § 10 Abs 1 bis 3) -/
 
@@ -437,6 +454,10 @@ theorem konform_b_dann_konform_a (preis gezahlt : Nat) (k : Abschnitt)
     simp [this]
   · exact absurd h (by decide)
 
+/-- Beispiel zu `konform_b_dann_konform_a`: Preis 300 000 €, 120 000 € nach Rohbau und Dach halten Plan B ein, also auch Plan A. -/
+example : pruefen (gesichert .a 30000000 12000000 .rohbauDach) = .eingehalten :=
+  konform_b_dann_konform_a 30000000 12000000 .rohbauDach (by decide)
+
 /-! ## Zurückbehaltung trotz Fälligkeit (OGH RS0129938, RS0134756) -/
 
 /-- Kann der Bauträger die Zahlung einer nach dem Ratenplan fälligen Rate jetzt verlangen? -/
@@ -512,6 +533,10 @@ theorem rechtsprechung_nach_faelligkeit_nur_zinsen (zahlungTag heute f : Nat) (h
     rueckforderung zahlungTag heute (some f) = { kapital := false, zinsTage := f - zahlungTag } := by
   simp [rueckforderung, hf]
 
+/-- Beispiel zu `rechtsprechung_nach_faelligkeit_nur_zinsen`: Zahlung an Tag 10, fällig an Tag 70, gefordert an Tag 300. -/
+example : rueckforderung 10 300 (some 70) = { kapital := false, zinsTage := 60 } :=
+  rechtsprechung_nach_faelligkeit_nur_zinsen 10 300 70 (by decide)
+
 /-- Beispiel: am Tag 0 verfrüht gezahlt, am Tag 60 fällig geworden, am Tag 200 gefordert: nur 60 Zinstage; vor Fälligkeit
     (Tag 59 gefordert) Kapital und 59 Zinstage; am Tag der Fälligkeit selbst (Tag 60) kein Kapital mehr. -/
 theorem rueckforderung_beispiel :
@@ -528,5 +553,10 @@ theorem zinsen_enden_mit_faelligkeit (zahlungTag heute f : Nat) :
   by_cases hf : f ≤ heute
   · simp [hf]
   · simp [hf]; omega
+
+/-- Beispiel zu `zinsen_enden_mit_faelligkeit`: Zahlung an Tag 0, fällig an Tag 50; ob an Tag 30 oder an Tag 400 gefordert,
+    höchstens 50 Zinstage. -/
+example : (rueckforderung 0 30 (some 50)).zinsTage ≤ 50 ∧ (rueckforderung 0 400 (some 50)).zinsTage ≤ 50 :=
+  ⟨zinsen_enden_mit_faelligkeit 0 30 50, zinsen_enden_mit_faelligkeit 0 400 50⟩
 
 end AustrianLawLean.BTVG.Ratenplan

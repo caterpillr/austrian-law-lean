@@ -40,10 +40,17 @@ bildet die Beweislast nicht ab. Zu den Fristen selbst fand die Abfrage keinen Re
 
 * **Fristberechnung:** Das BTVG sagt nicht, wie die 14 Tage und sechs Wochen zu zählen sind. Das Modell wendet § 902 ABGB an:
   der Tag des Ereignisses zählt nicht, die 14-Tage-Frist endet am Tag `Beginn + 14`, die Sechs-Wochen-Frist am Tag 42 (gleicher
-  Wochentag sechs Wochen später, § 902 Abs 2 ABGB). Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt § 903
-  ABGB es; das ist nicht modelliert. Gegenlesart: „beginnt mit dem Tag, an dem“ könnte eine Festsetzung im Sinn von „vorbehaltlich anderer Festsetzung“ in
+  Wochentag sechs Wochen später, § 902 Abs 2 ABGB). Gegenlesart: „beginnt mit dem Tag, an dem“ könnte eine Festsetzung im Sinn von „vorbehaltlich anderer Festsetzung“ in
   § 902 Abs 1 ABGB sein, dann zählte der Tag des Erhalts mit und die Frist endete einen Tag früher (`Beginn + 13`). Das Modell
   folgt der für den Erwerber günstigeren Zählung nach § 902 ABGB; Rechtsprechung dazu fand die Abfrage nicht.
+* **Fristende an einem freien Tag:** Fällt das Ende auf einen Sonntag oder Feiertag, tritt nach § 903 Satz 3 ABGB der nächste
+  Werktag an seine Stelle; nach dem Fristenablauf-Hemmungsgesetz gilt das auch für Samstag und Karfreitag (Wortlaut und
+  Rechtsprechung dazu in `GlBG/Fristen.lean`). Ob und wie das für die 14 Tage und für das Erlöschen nach sechs Wochen gilt, entscheidet
+  das Modell nicht, und es kennt keine Wochentage (die Tage zählen ab dem Vertragsschluss). Es gibt deshalb für die ersten vier
+  Tage nach dem rechnerischen Ende kein Ergebnis aus (`Ergebnis.offen`) und erst danach `verspaetet` (`verschiebungHoechstens`).
+  Vier Tage sind die längste Folge von Tagen, die Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG oder Karfreitag sind
+  (Karfreitag bis Ostermontag; 25. bis 28. Dezember, wenn der 25. ein Donnerstag ist); das ist nachgerechnet für die Jahre
+  2000 bis 2399, nicht in Lean bewiesen. Wer den Kalender kennt, kann im offenen Band selbst entscheiden.
 * **„eine Woche vor Abgabe“ (Abs 1):** Eine Information, die genau sieben Tage vor der Vertragserklärung einlangt, gilt als
   rechtzeitig (`vorlauf_grenze`).
 * **Erklärungstag:** Nach § 5 Abs 4 gilt § 3 Abs 4 KSchG sinngemäß (nicht zitiert, nicht modelliert); das Modell nimmt den Tag,
@@ -52,7 +59,9 @@ bildet die Beweislast nicht ab. Zu den Fristen selbst fand die Abfrage keinen Re
 ## Befunde
 
 * **Spätestens nach sechs Wochen ist Schluss** (`nie_nach_sechs_wochen`): Für jede Lage der Information ist ein Rücktritt nach
-  Abs 1 und 2 nach Tag 42 verspätet, auch wenn der Erwerber nie belehrt wurde (`ohne_info_sechs_wochen`).
+  Abs 1 und 2 nach Tag 42 nie sicher rechtzeitig, auch wenn der Erwerber nie belehrt wurde (`ohne_info_sechs_wochen`); nach
+  Tag 46 ist er in jedem Fall verspätet (`nie_nach_tag_46`). Dazwischen hängt es davon ab, ob sich das Ende von einem freien Tag
+  verschiebt (siehe Lesarten).
 * **Die 14 Tage laufen frühestens ab Vertragsschluss** (`info_vor_vertrag_wie_bei_vertrag`): Ist die Information zwar vor dem
   Vertrag, aber zu spät (weniger als eine Woche vor der Erklärung) gekommen, endet die Frist an Tag 14 (`frist_grenze`).
 * **Ab Tag 29 schneidet die Sechs-Wochen-Grenze die 14 Tage ab** (`kappe_ab_tag_28`, `kappe_grenze`): Ab einer Information an
@@ -69,7 +78,7 @@ bildet die Beweislast nicht ab. Zu den Fristen selbst fand die Abfrage keinen Re
   `zugrundeGelegt`; wie sie festzustellen ist, ist nicht modelliert.
 * Welche Angaben vollständig sein müssen (§ 5 Abs 1 Z 1 bis 5, § 4): Eingabe ist nur, wann die vollständige Information
   einlangte.
-* § 903 ABGB (Fristende am Wochenende oder Feiertag), § 3 Abs 4 KSchG, die Form der Erklärung und ihr Adressat (Abs 4).
+* Der Kalender (welcher Tag ein Samstag, Sonntag oder Feiertag ist, siehe Lesarten), § 3 Abs 4 KSchG, die Form der Erklärung und ihr Adressat (Abs 4).
 * Folgen des Rücktritts, der Rücktritt vom Vertrag mit dem Dritten (Abs 5), andere Aufhebungsrechte (Abs 4 Satz 3).
 * Das vertragliche Rücktrittsrecht des Bauträgers (§ 6).
 
@@ -88,7 +97,8 @@ inductive Ergebnis where
   | rechtzeitig
   /-- Das Rücktrittsrecht bestand, ist aber erloschen oder die Frist ist abgelaufen. -/
   | verspaetet
-  /-- Das Modell entscheidet nicht (eine Wertung ist offen). -/
+  /-- Das Modell entscheidet nicht: eine Wertung ist offen, oder der Tag liegt bis zu vier Tage nach dem rechnerischen Ende,
+      das sich von einem freien Tag verschoben haben könnte (siehe Kopf, Lesarten). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -116,15 +126,24 @@ def letzterTag : Option Int → Int
   | none => 42
   | some i => min (fristbeginn i + 14) 42
 
+/-- Lesart (siehe Kopf): Um höchstens so viele Tage kann sich ein Fristende verschieben, das auf einen Samstag, Sonntag,
+    Feiertag oder Karfreitag fällt (längste Folge solcher Tage: vier). -/
+def verschiebungHoechstens : Nat := 4
+
 /-- § 5 Abs 1 und 2: Prüfung eines Rücktritts am Tag `tag` (negativ: vor dem Zustandekommen, dann „bis zum Zustandekommen“
-    jedenfalls möglich). -/
+    jedenfalls möglich). Bis zum rechnerischen Ende `rechtzeitig`, in den vier Tagen danach `offen` (Verschiebung von einem
+    freien Tag, Lesart), danach `verspaetet`. -/
 def pruefen (vorlaufTage : Option Nat) (infoTag : Option Int) (tag : Int) : Ergebnis :=
   if !rechtEntsteht vorlaufTage then .keinRecht
   else if tag ≤ letzterTag infoTag then .rechtzeitig
+  else if tag ≤ letzterTag infoTag + verschiebungHoechstens then .offen
   else .verspaetet
 
-/-- § 5 Abs 2: Information und Belehrung bei Vertragsschluss: Tag 14 ist rechtzeitig, Tag 15 verspätet. -/
-theorem frist_grenze : pruefen (some 2) (some 0) 14 = .rechtzeitig ∧ pruefen (some 2) (some 0) 15 = .verspaetet := by decide
+/-- § 5 Abs 2: Information und Belehrung bei Vertragsschluss: Tag 14 ist rechtzeitig; Tag 15 bis 18 hängt davon ab, ob Tag 14
+    ein freier Tag ist (`offen`); Tag 19 ist verspätet. -/
+theorem frist_grenze :
+    pruefen (some 2) (some 0) 14 = .rechtzeitig ∧ pruefen (some 2) (some 0) 15 = .offen ∧
+    pruefen (some 2) (some 0) 18 = .offen ∧ pruefen (some 2) (some 0) 19 = .verspaetet := by decide
 
 /-- § 5 Abs 1: Lag die Information eine Woche vorher vor, gibt es kein Rücktrittsrecht nach § 5 Abs 1. -/
 theorem kein_recht_bei_rechtzeitiger_information : pruefen (some 7) (some (-7)) 3 = .keinRecht := by decide
@@ -138,10 +157,17 @@ theorem vor_zustandekommen_rechtzeitig (v : Option Nat) (i : Option Int) (t : In
     | some i => simp [letzterTag, fristbeginn]; omega
   simp [pruefen, hv, this]
 
+/-- Beispiel zu `vor_zustandekommen_rechtzeitig`: vier Tage Vorlauf, Information nie, Rücktritt am Tag des Vertragsschlusses. -/
+example : pruefen (some 4) none 0 = .rechtzeitig := vor_zustandekommen_rechtzeitig (some 4) none 0 (by decide) (by decide)
+
 /-- § 5 Abs 2 Satz 2 („frühestens jedoch“): Eine Information vor dem Vertrag wirkt wie eine bei Vertragsschluss, für alle
     Tage davor. -/
 theorem info_vor_vertrag_wie_bei_vertrag (i : Int) (h : i ≤ 0) : letzterTag (some i) = letzterTag (some 0) := by
   simp [letzterTag, fristbeginn]; omega
+
+/-- Beispiel zu `info_vor_vertrag_wie_bei_vertrag`: Information drei Tage vor dem Vertrag, Ende wie bei Information am Tag des
+    Vertrags (Tag 14). -/
+example : letzterTag (some (-3)) = letzterTag (some 0) := info_vor_vertrag_wie_bei_vertrag (-3) (by decide)
 
 /-- **Befund:** § 5 Abs 2 Satz 3: Nach Tag 42 ist jeder Rücktritt nach Abs 1 und 2 verspätet oder es gab kein Recht, für alle
     Eingaben. -/
@@ -155,27 +181,59 @@ theorem nie_nach_sechs_wochen (v : Option Nat) (i : Option Int) (t : Int) (h : p
   · cases h
   · split at h
     · omega
-    · cases h
+    · split at h <;> cases h
 
-/-- § 5 Abs 2 Satz 3: Ohne Information und Belehrung bleibt das Recht bis Tag 42, an Tag 43 ist es erloschen. -/
-theorem ohne_info_sechs_wochen : pruefen none none 42 = .rechtzeitig ∧ pruefen none none 43 = .verspaetet := by decide
+/-- Beispiel zu `nie_nach_sechs_wochen`: Information an Tag 30, Rücktritt an Tag 42 rechtzeitig; also liegt Tag 42 nicht nach
+    Tag 42. -/
+example : (42 : Int) ≤ 42 := nie_nach_sechs_wochen none (some 30) 42 (by decide)
+
+/-- **Befund:** Nach Tag 46 (sechs Wochen und die längste mögliche Verschiebung) ist ein Rücktritt nach Abs 1 und 2 nie
+    rechtzeitig und nie offen, für alle Eingaben: Entweder gab es kein Recht, oder er ist verspätet. -/
+theorem nie_nach_tag_46 (v : Option Nat) (i : Option Int) (t : Int) (ht : 46 < t) :
+    pruefen v i t = .keinRecht ∨ pruefen v i t = .verspaetet := by
+  have hl : letzterTag i ≤ 42 := by
+    cases i with
+    | none => simp [letzterTag]
+    | some i => simp [letzterTag]; omega
+  unfold pruefen
+  split
+  · exact Or.inl rfl
+  · have h1 : ¬ t ≤ letzterTag i := by omega
+    have h2 : ¬ t ≤ letzterTag i + (verschiebungHoechstens : Int) := by simp [verschiebungHoechstens]; omega
+    simp [h1, h2]
+
+/-- Beispiel zu `nie_nach_tag_46`: ohne Information, Rücktritt an Tag 47. -/
+example : pruefen none none 47 = .keinRecht ∨ pruefen none none 47 = .verspaetet := nie_nach_tag_46 none none 47 (by decide)
+
+/-- § 5 Abs 2 Satz 3: Ohne Information und Belehrung bleibt das Recht bis Tag 42; Tag 43 bis 46 hängt vom Kalender ab, an
+    Tag 47 ist es jedenfalls erloschen. -/
+theorem ohne_info_sechs_wochen :
+    pruefen none none 42 = .rechtzeitig ∧ pruefen none none 43 = .offen ∧ pruefen none none 46 = .offen ∧
+    pruefen none none 47 = .verspaetet := by decide
 
 /-- **Befund:** Ab einer Information an Tag 28 endet die Frist immer an Tag 42 (für alle späteren Tage); an Tag 28 sind das
     noch genau 14 Tage, ab Tag 29 werden sie gekürzt. -/
 theorem kappe_ab_tag_28 (i : Int) (h : 28 ≤ i) : letzterTag (some i) = 42 := by
   simp [letzterTag, fristbeginn]; omega
 
+/-- Beispiel zu `kappe_ab_tag_28`: Information an Tag 40, das rechnerische Ende bleibt Tag 42. -/
+example : letzterTag (some 40) = 42 := kappe_ab_tag_28 40 (by decide)
+
 /-- Grenzen an Tag 27 und 28: An Tag 27 informiert, endet die Frist an Tag 41 (volle 14 Tage), an Tag 28 an Tag 42. -/
 theorem kappe_grenze : letzterTag (some 27) = 41 ∧ letzterTag (some 28) = 42 ∧ letzterTag (some 29) = 42 := by decide
 
-/-- An Tag 35 informiert: noch sieben Tage, Tag 42 rechtzeitig, Tag 43 verspätet. -/
+/-- An Tag 35 informiert: noch sieben Tage, Tag 42 rechtzeitig, Tag 43 offen (Kalender), Tag 47 verspätet. -/
 theorem spaete_info_sieben_tage :
-    pruefen none (some 35) 42 = .rechtzeitig ∧ pruefen none (some 35) 43 = .verspaetet := by decide
+    pruefen none (some 35) 42 = .rechtzeitig ∧ pruefen none (some 35) 43 = .offen ∧
+    pruefen none (some 35) 47 = .verspaetet := by decide
 
 /-- **Befund:** Das Ende der Frist rückt durch eine spätere Information nie nach vorn (für alle Tage). Die verbleibende Dauer ab
     der Information kann trotzdem kürzer werden (`spaete_info_sieben_tage`). -/
 theorem spaetere_info_nie_kuerzer (i i' : Int) (h : i ≤ i') : letzterTag (some i) ≤ letzterTag (some i') := by
   simp [letzterTag, fristbeginn]; omega
+
+/-- Beispiel zu `spaetere_info_nie_kuerzer`: Information an Tag 20 (Ende Tag 34) und an Tag 35 (Ende Tag 42). -/
+example : letzterTag (some 20) ≤ letzterTag (some 35) := spaetere_info_nie_kuerzer 20 35 (by decide)
 
 /-! ## § 5 Abs 3: Wohnbauförderung bleibt aus -/
 
@@ -194,13 +252,18 @@ def pruefenFoerderung (zugrundeGelegt : Bool) (erheblich nichtBeimErwerber : Wer
   match Grundlagen.Wertung.Wertung.und erheblich nichtBeimErwerber with
   | .nein => .keinRecht
   | .offen => .offen
-  | .ja => if tag ≤ letzterTagFoerderung belehrungTag then .rechtzeitig else .verspaetet
+  | .ja =>
+    if tag ≤ letzterTagFoerderung belehrungTag then .rechtzeitig
+    else if tag ≤ letzterTagFoerderung belehrungTag + verschiebungHoechstens then .offen
+    else .verspaetet
 
-/-- § 5 Abs 3: Belehrung mit der Information (Tag 0): Tag 14 rechtzeitig, Tag 15 verspätet; Belehrung an Tag 30: Tag 42
-    rechtzeitig, Tag 43 verspätet; die übrigen Ausgänge. -/
+/-- § 5 Abs 3: Belehrung mit der Information (Tag 0): Tag 14 rechtzeitig, Tag 15 offen (Kalender), Tag 19 verspätet;
+    Belehrung an Tag 30: Tag 42 rechtzeitig, Tag 46 offen, Tag 47 verspätet; die übrigen Ausgänge. -/
 theorem foerderung_grenze :
-    pruefenFoerderung true .ja .ja (some 0) 14 = .rechtzeitig ∧ pruefenFoerderung true .ja .ja (some 0) 15 = .verspaetet ∧
-    pruefenFoerderung true .ja .ja (some 30) 42 = .rechtzeitig ∧ pruefenFoerderung true .ja .ja (some 30) 43 = .verspaetet ∧
+    pruefenFoerderung true .ja .ja (some 0) 14 = .rechtzeitig ∧ pruefenFoerderung true .ja .ja (some 0) 15 = .offen ∧
+    pruefenFoerderung true .ja .ja (some 0) 19 = .verspaetet ∧
+    pruefenFoerderung true .ja .ja (some 30) 42 = .rechtzeitig ∧ pruefenFoerderung true .ja .ja (some 30) 46 = .offen ∧
+    pruefenFoerderung true .ja .ja (some 30) 47 = .verspaetet ∧
     pruefenFoerderung true .ja .nein (some 0) 3 = .keinRecht ∧ pruefenFoerderung true .offen .ja (some 0) 3 = .offen ∧
     pruefenFoerderung false .ja .ja (some 0) 3 = .keinRecht := by decide
 
@@ -219,6 +282,9 @@ theorem foerderung_nie_nach_sechs_wochen (z : Bool) (e n : Wertung) (b : Option 
   · cases h
   · split at h
     · omega
-    · cases h
+    · split at h <;> cases h
+
+/-- Beispiel zu `foerderung_nie_nach_sechs_wochen`: Belehrung an Tag 30, Rücktritt an Tag 42. -/
+example : 42 ≤ 42 := foerderung_nie_nach_sechs_wochen true .ja .ja (some 30) 42 (by decide)
 
 end AustrianLawLean.BTVG.Ruecktritt

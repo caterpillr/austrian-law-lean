@@ -1,7 +1,7 @@
-# Semantisches Review vom 11. Dezember 2026: BTVG, Ratenplan und Rücktritt (Fall 3.11, Fragen „Bautraeger“)
+# Semantisches Review vom 11. Dezember 2026: BTVG, Ratenplan und Rücktritt (Fall „Neubauwohnung“, Fragen „Bautraeger“)
 
 Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 und `PAKET.md` („Was du lieferst“,
-„Häufige Fehler“). Gegenstand: das **nicht committete Paket** auf dem Zweig `fleet/btvg-ratenplan-ruecktritt`, also die vier neuen
+„Häufige Fehler“). Gegenstand: das **noch nicht committete Paket**, also die vier neuen
 Dateien `AustrianLawLean/BTVG/Ratenplan.lean`, `AustrianLawLean/BTVG/Ruecktritt.lean`, `AustrianLawLean/Fragen/Bautraeger.lean`,
 `AustrianLawLean/Faelle/Neubauwohnung.lean` und die Integration im `git diff` (`AustrianLawLean.lean`, `stand.json`,
 `site/module.md`, `site/befunde.md`, `site/build.py`). Ein reines Review: Ich habe keine Datei des Pakets geändert. Angelegt
@@ -41,7 +41,7 @@ Funde: **Klasse 1: 0. Klasse 2: 1** (Fund 1). **Klasse 3: 5** (Funde 2 bis 6). *
   parlament.gv.at, `XXIII/I/432`), aber keine Stelle dazu. Nicht gelesen; Wegweiser für Fund 2.
 * **Nicht nachprüfbar** ohne RIS: die Fassungsdaten „ab 1. 7. 2008“ und „ab 1. 8. 2010“ in den Köpfen. Die Dateien in
   `paket/tmp-btvg/` nennen sie nicht.
-* **Integration:** Fall 3.11 ist frei (zuletzt 3.10). `THEMA_GESETZ[3]` enthält `BTVG`, und `FRAGEN_GRUPPE["Bautraeger"] = 3`.
+* **Integration:** `THEMA_GESETZ[3]` enthält `BTVG`, und `FRAGEN_GRUPPE["Bautraeger"] = 3`.
   `stand.json` hat für jede `NOR…` der Köpfe einen Eintrag (BTVG §§ 1, 2, 4, 5, 7, 9, 10, 14; ABGB § 902 um `Ruecktritt.lean`
   ergänzt), dazu die Judikatur-Einträge zu §§ 5, 10, 14 (`gesichtet: []` wie bei fast allen Einträgen). `verify/check_links.sh`
   konnte ich nicht laufen lassen, weil er die ganze Bibliothek braucht. Mehrdeutige Kurznamen wie `Ergebnis.offen` im Kopf von
@@ -70,7 +70,7 @@ Funde: **Klasse 1: 0. Klasse 2: 1** (Fund 1). **Klasse 3: 5** (Funde 2 bis 6). *
   `Wertung.und` lässt `nein` vor `offen` gehen, also gibt es bei feststehendem „nicht beim Erwerber“ = `nein` kein Recht.
 * **Fragen:** Es sind vier Fragen (Rahmen 3 bis 6). Jede Antwort beginnt mit „Nein“. Zwischen den Fragen steht genau eine
   Leerzeile. Die Zahlen stimmen: 40 % von 300 000 € = 120 000 €, 98 % = 294 000 €, 72 % = 216 000 €, Tag 30 + 14 = 44 > 42.
-* **Fall 3.11:** 40 % von 420 000 € = 168 000 €, 60 % = 252 000 €, 98 % = 411 600 €. Belehrung an Tag 20 ergibt Fristende an
+* **Fall „Neubauwohnung“:** 40 % von 420 000 € = 168 000 €, 60 % = 252 000 €, 98 % = 411 600 €. Belehrung an Tag 20 ergibt Fristende an
   Tag 34; Tag 30 ist rechtzeitig, Tag 35 verspätet. Fälligkeit an Tag 50 vor Tag 120 heißt kein Kapital und 50 Zinstage. Der
   Fall enthält keine Namen.
 
@@ -181,7 +181,7 @@ Keine.
     und geht damit über ihn hinaus. Den Rechtssatz besser als Auslegung kennzeichnen (das Modell folgt ihm schon). (ii) RS0134751
     schreibt „Abs 2 Z 1 bzw 3 lit a“; gemeint ist Z 2. Den Wortlaut belassen und „(so im Rechtssatz; gemeint Z 2)“ ergänzen.
 
-11. **Fachbegriff „letzte Rate“.** Frage `frage_letzte_rate_maengel` („die letzte Rate nach Ratenplan B ist fällig“) und Fall 3.11,
+11. **Fachbegriff „letzte Rate“.** Frage `frage_letzte_rate_maengel` („die letzte Rate nach Ratenplan B ist fällig“) und Fall „Neubauwohnung“,
     Frage 3 („die letzte Rate“) meinen die Rate nach lit f. Nach § 10 Abs 2 ist die letzte Rate ohne Garantie aber der Rest nach
     lit g. Die Sachverhaltsangabe des Falls sagt ausdrücklich „nicht durch Garantie … gesichert“. *Vorschlag:* „die bei
     Fertigstellung der Gesamtanlage fällige Rate (lit f)“, wie im Wortlaut von RS0129938 („der letzten, bei Fertigstellung der
@@ -254,6 +254,6 @@ Keine Rechtsauskunft. Siehe README.
 | 13 | Fall rechnet § 1 mit den Zahlungen vor der Bezugsfertigstellung (373 800 €, Grenze 12 810 € beidseitig); Frage sagt „kaufe … insgesamt nur 10 000 Euro“; RS0134870 im Kopf als gesichtet. |
 | 14 | Obere Kante des Garantie-Bands und Fälligkeit genau am Tag `heute` als Beispiele ergänzt; Fall und Frage nennen den verfrühten Teil (12 000 € bzw. 30 000 €) und RS0129152; unter „Nicht modelliert“ die Höhe des rückforderbaren Betrags. |
 | 15 | Ergänzt: „soweit“ in § 7 Abs 4, „jeweilige“ Basiszinssatz, Baubewilligung bei lit a, Docstring von `hoherWertReicht` (Vereinbarung vorausgesetzt), Gegenlesart zu „beginnt mit dem Tag“. |
-| 16 | „[b]ei“ im Zitat. Die Lage der Importe bleibt (die Integration wird beim Öffnen des PR neu erzeugt). |
+| 16 | „[b]ei“ im Zitat. Die Importe stehen jetzt neben verwandten Gesetzen (Integration neu erzeugt). |
 
 Die beiden Issue-Kandidaten (Termin des Rests bei Garantie; Zählung des Erhaltstags in § 5 Abs 2) sind im Code als `offen` bzw. Lesart vermerkt und stehen im PR-Text als offene Punkte; ein Issue legt der Beitragende nicht selbst an.
