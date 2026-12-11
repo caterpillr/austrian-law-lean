@@ -44,7 +44,7 @@ Der Fall führt durch die Module `StbG/Verleihung.lean`, `StbG/Lebensunterhalt.l
   36-Monats-Zeitraum der letzten sechs Jahre geltend machen (hier: die letzten sechs Monate und
   die 30 Monate vor dem Arbeitslosengeld), in dem es reicht, solange die letzten sechs Monate dabei
   sind (`dilara_lebensunterhalt`, `dilara_lebensunterhalt_luecke`). Der Betrag nach Satz 4 zählt: Mit
-  650 Euro Aufwendungen (Fassung des Falls bis 11. 12. 2026) hätte auch der Zeitraum mit dem
+  650 Euro Aufwendungen hätte auch der Zeitraum mit dem
   Arbeitslosengeld gereicht (`luecke_bei_650_euro`).
 * **Deutschnachweis und Prüfung:** Ohne bestandene Prüfung und ohne Schulabschluss in Geschichte und
   Sozialkunde fehlen die Nachweise nach § 10a, auch wenn alles andere stimmt
@@ -183,7 +183,7 @@ theorem dilara_lebensunterhalt :
 
 /-- Befund: Mit 650 statt 950 Euro Aufwendungen reicht nach § 10 Abs 5 Satz 4 StbG (freie Station 2026)
     auch der Zeitraum der letzten 36 Monate mit dem Arbeitslosengeld; ohne Satz 4 (`schwelleErreicht`)
-    reichte er nicht. Die Fassung des Falls bis 11. 12. 2026 rechnete ohne Satz 4. -/
+    reichte er nicht. -/
 theorem luecke_bei_650_euro :
     let ms := (List.range 36).map fun i => verlaufLueckeMit 65000 (i + 1)
     lebensunterhalt ms = true ∧ schwelleErreicht richtsaetze2024bis2026 ms = false := by

@@ -1,5 +1,6 @@
 import AustrianLawLean.EO.Existenzminimum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Staatsbürgerschaft: hinreichend gesicherter Lebensunterhalt (§ 10 Abs 1 Z 7, Abs 1b und 5 StbG)
@@ -107,15 +108,21 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
   gemäß § 10 Abs. 5 StbG hinreichend gesichert, wenn in der geltend gemachten Zeit der letzten sechs Jahre
   vor Antragstellung sein Einkommen durchgehend dem Durchschnitt der Richtsätze des § 293 ASVG der letzten
   drei Jahre vor Antragstellung erreicht hat, ohne dass dabei Sozialhilfeleistungen der
-  Gebietskörperschaften in Anspruch genommen wurden.“ Der Rechtssatz handelt dem Zusammenhang nach davon, in
-  welchem Zeitraum keine Sozialhilfe bezogen sein darf. Die Formel stammt aus der Rechtslage vor der Novelle
-  BGBl. I Nr. 136/2013 (VwGH 2006/01/0888, 16. 12. 2009, ECLI:AT:VWGH:2009:2006010888.X02: „deren Einkommen
-  durchgehend den "Haushaltsrichtsatz" gemäß § 293 Abs. 1 ASVG erreicht hat“, für den „maßgeblichen Zeitraum
-  der letzten drei Jahre vor dem Entscheidungszeitpunkt“); damals lehnte der VwGH eine Durchrechnung ab
-  (VwGH 2008/01/0494, 4. 9. 2008, ECLI:AT:VWGH:2008:2008010494.X05: „Diese Rechtsansicht wird vom
-  Verwaltungsgerichtshof nicht geteilt.“). Eine Entscheidung nach 2013, die trotz erreichten Durchschnitts
-  auf einzelne Monate abstellt, fand sich unter den Rechtssätzen nicht (Suchwort „durchgehend“: sieben
-  Treffer mit derselben Formel). Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
+  Gebietskörperschaften in Anspruch genommen wurden.“ Der Rechtssatz steht gleichlautend in mehreren
+  Entscheidungen von 2018 bis 2022, die selbst auf die Novelle BGBl. I Nr. 136/2013 und ihre Materialien
+  verweisen; er ist also kein Überbleibsel der früheren Rechtslage. Dass er dem Zusammenhang nach nur regelt,
+  in welchem Zeitraum keine Sozialhilfe bezogen sein darf, ist eine **Lesart** des Moduls (siehe Spannungen).
+  Die Formel findet sich schon früher (VwGH 2006/01/0888, 16. 12. 2009, ECLI:AT:VWGH:2009:2006010888.X02: „deren
+  Einkommen durchgehend den "Haushaltsrichtsatz" gemäß § 293 Abs. 1 ASVG erreicht hat“, für den „maßgeblichen
+  Zeitraum der letzten drei Jahre vor dem Entscheidungszeitpunkt“). Daneben stand schon damals eine
+  Durchrechnung: VwGH 2008/01/0494 (4. 9. 2008, ECLI:AT:VWGH:2008:2008010494.X05: „Diese Rechtsansicht wird vom
+  Verwaltungsgerichtshof nicht geteilt.“) ließ nach VwGH 2010/01/0001 (20. 9. 2011,
+  ECLI:AT:VWGH:2011:2010010001.X01) zu, „dass bei der Einkommensermittlung eine Durchrechnung über das
+  Kalenderjahr stattfindet“; nach der Novelle BGBl. I Nr. 122/2009 ist „nunmehr bei der Ermittlung des
+  Einkommens der Durchschnitt der letzten drei Jahre zum Entscheidungszeitpunkt heranzuziehen“ (VwGH
+  2010/01/0057, 19. 10. 2011, ECLI:AT:VWGH:2011:2010010057.X01). Eine Entscheidung nach 2013, die trotz
+  erreichten Durchschnitts auf einzelne Monate abstellt, fand sich unter den Rechtssätzen nicht (Suchwort
+  „durchgehend“: sieben Treffer mit derselben Formel). Das Modell folgt dem Wortlaut und Ra 2017/01/0127 („durchschnittlichen
   Einkommens“); die strengere **Lesart** „jeder Monat“ (nicht der Wortlaut eines Rechtssatzes) ist zum
   Vergleich `jederMonatErreicht` (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`).
 * **Unterhalt im gemeinsamen Haushalt** (VwGH 2006/01/0888, X02, wie oben): „ist bei einem gemeinsamen
@@ -147,13 +154,16 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
   gemachten 36 Monaten einer der letzten sechs vor dem Antrag, ist der Zeitraum unzulässig, auch bei
   hohem Einkommen.
 * **Miete bis 386,43 Euro zählt nicht (`aufwendungen_bis_f_zaehlen_nicht`, `miete_bis_freie_station_genau`):**
-  Nach Satz 4 bleiben regelmäßige Aufwendungen bis zum Wert der vollen freien Station (2026: 386,43 Euro)
+  Nach Satz 4 in der **Lesart** des Moduls (Annahme 5: der Betrag je Monat einmal von der Summe der
+  regelmäßigen Aufwendungen) bleiben regelmäßige Aufwendungen bis zum Wert der vollen freien Station (2026: 386,43 Euro)
   unberücksichtigt, darüber zählt jeder Cent (`ueber_f_cent_fuer_cent`). 2026 reichen bei 36 gleichen
   Monaten mit 386,43 Euro Miete 1 266,78 Euro, mit 386,44 Euro einen Cent mehr.
 * **Das nötige Einkommen in einer Formel (`gleichmaessig_genau`, `miete600_genau`):** Bei 36 gleichen
   Monaten ist die Schwelle genau dann erreicht, wenn das Monatseinkommen mindestens den aufgerundeten
   Durchschnitt der Richtsätze plus die Aufwendungen über dem Betrag nach Satz 4 erreicht (für alle Werte).
-  Mit 600 Euro Miete sind das 2026 1 480,35 Euro; ohne Satz 4 wären es 1 866,78 Euro.
+  Mit 600 Euro Miete sind das 2026 1 480,35 Euro; ohne Satz 4 wären es 1 866,78 Euro. Die Zahlen hängen an
+  Annahme 2 und 5 (Richtsätze 2024 bis 2026, Wert der freien Station 2026 für alle Monate); mit anderen Jahren
+  ergeben sich andere Grenzen.
 * **Ohne Satz 4 zu streng (`satz4_hilft_nur`, `satz4_entscheidet`):** `schwelleErreicht` zieht die
   Aufwendungen voll ab; wer danach die Schwelle erreicht, erreicht sie mit Satz 4 immer, nicht umgekehrt
   (1 500 Euro bei 600 Euro Miete).
@@ -172,6 +182,10 @@ gelesen die neuesten 20 sowie die Treffer zu den Suchworten „292“, „Richts
 * **Die strengere Lesart „jeder Monat“ (`jeder_monat_dann_durchschnitt`, `durchschnitt_ohne_jeden_monat`):**
   Erreicht jeder Monat den Durchschnitt der Richtsätze, dann auch der Durchschnitt, nicht umgekehrt (18 Monate
   mit 1 600 Euro und 18 mit 1 000 Euro). Zur Formel „durchgehend“ in Rechtssätzen siehe oben.
+
+* **Offen-Ausgänge (`pruefen_monoton`):** Wer die Wertung nach Abs 1b entscheidet, ändert nie ein entschiedenes Ergebnis
+  (Schnittstelle `Grundlagen.WertungSchnittstelle`); der Ausgang zu Satz 6 hängt an der Lesart, nicht an der Wertung, und
+  bleibt bei „nein“ offen.
 
 **Annahmen:** (1) „Im Durchschnitt von 36 Monaten“: genau 36 verschiedene Monate aus den letzten
 72 vor dem Antragszeitpunkt, darunter die letzten sechs; der Antragsteller wählt den Zeitraum (Materialien
@@ -192,9 +206,32 @@ außerhalb des gemeinsamen Haushalts (im gemeinsamen Haushalt rechnet der VwGH m
 siehe oben, nicht modelliert). Die Zahl `n` der Unterhaltsberechtigten des Verpflichteten zählt den
 Fremden selbst mit (§ 291a Abs 2 Z 2 EO: „für jede Person, der der Verpflichtete gesetzlichen Unterhalt
 gewährt“). (7) Satz 6 (**Lesarten A und B**, siehe Befunde): Privilegiert sind nur Monate mit
-Kinderbetreuungsgeld unter den letzten sechs vor dem Antrag. **Lesart:** `ohneSozialhilfe` gilt für den
+Kinderbetreuungsgeld unter den letzten sechs vor dem Antrag; jeder solche Monat für sich (**Lesart**: ob schon ein
+Monat mit Bezug genügt oder der Bezug die sechs Monate abdecken muss, sagen Gesetz und Materialien nicht).
+**Lesart:** `ohneSozialhilfe` gilt für den
 ganzen Zeitraum, auch für die privilegierten Monate; der Wortlaut („gilt … der Lebensunterhalt jedenfalls
 als hinreichend gesichert“) ließe auch zu, dass Sozialhilfe in diesen Monaten nicht schadet.
+
+## Spannungen
+
+### „Im Durchschnitt“ im Gesetz, „durchgehend erreicht“ in den Rechtssätzen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 10 Abs 5 Satz 1 und 2 StbG (`NOR40278073`): „feste und regelmäßige eigene Einkünfte … im Durchschnitt
+von 36 Monaten“ und „der Höhe nach dem Durchschnitt der Richtsätze des § 293 … der letzten drei Jahre entsprechen“.
+
+**Rechtsprechung:** VwGH Ra 2017/01/0013, 6. 11. 2018 (ECLI:AT:VWGH:2018:RA2017010013.L04; gleichlautend Ro
+2020/01/0003, Ra 2019/01/0085): „Vielmehr ist der Lebensunterhalt des Fremden dann gemäß § 10 Abs. 5 StbG hinreichend
+gesichert, wenn in der geltend gemachten Zeit der letzten sechs Jahre vor Antragstellung sein Einkommen durchgehend dem
+Durchschnitt der Richtsätze des § 293 ASVG der letzten drei Jahre vor Antragstellung erreicht hat, ohne dass dabei
+Sozialhilfeleistungen der Gebietskörperschaften in Anspruch genommen wurden.“ Dagegen VwGH Ra 2017/01/0127
+(ECLI:AT:VWGH:2017:RA2017010127.L03): „die "einkommensstärksten" Monate … für die Ermittlung des durchschnittlichen
+Einkommens“.
+
+**Modell:** Das Modell folgt dem Wortlaut („im Durchschnitt“, `schwelleErreichtMit`) und liest „durchgehend“ als
+Aussage über den Sozialhilfebezug (Lesart). Die strengere Lesart ist `jederMonatErreicht`; bei 18 Monaten mit 1 600 und
+18 mit 1 000 Euro gehen beide auseinander (`durchschnitt_ohne_jeden_monat`). Eine Entscheidung, die nach 2013 trotz
+erreichten Durchschnitts auf einzelne Monate abstellt, wurde unter den Rechtssätzen nicht gefunden.
 
 ## Nicht modelliert
 
@@ -286,7 +323,7 @@ theorem summe_aufwendungen_mono (ms : List Monat) (x : Nat) :
     simp only [List.map, summe, Monat.netto] at ih ⊢
     omega
 
-/-- Befund: Steigen die Aufwendungen aller Monate um `x` Cent und wird die Einkommensschwelle
+/-- Befund (ausgewiesen: folgt aus der Definition): Steigen die Aufwendungen aller Monate um `x` Cent und wird die Einkommensschwelle
     trotzdem erreicht, dann wurde sie auch vorher erreicht; höhere Aufwendungen helfen nie. -/
 theorem hoehere_aufwendungen_nie_besser (r : Richtsaetze) (ms : List Monat) (x : Nat)
     (h : schwelleErreicht r (ms.map fun m => { m with aufwendungen := m.aufwendungen + x }) = true) :
@@ -430,7 +467,7 @@ theorem summeMit_einkuenfte_mono (f : Nat) (ms : List Monat) (x : Nat) :
     simp only [List.map, summeMit, Monat.nettoMit] at ih ⊢
     omega
 
-/-- Befund: Mehr Einkommen in jedem Monat macht aus „erreicht“ nie „nicht erreicht“. -/
+/-- Befund (ausgewiesen: folgt aus der Definition): Mehr Einkommen in jedem Monat macht aus „erreicht“ nie „nicht erreicht“. -/
 theorem mehr_einkommen_nie_schlechter (r : Richtsaetze) (f : Nat) (ms : List Monat) (x : Nat)
     (h : schwelleErreichtMit r f ms = true) :
     schwelleErreichtMit r f (ms.map fun m => { m with einkuenfte := m.einkuenfte + x }) = true := by
@@ -438,7 +475,7 @@ theorem mehr_einkommen_nie_schlechter (r : Richtsaetze) (f : Nat) (ms : List Mon
   simp only [schwelleErreichtMit, decide_eq_true_eq] at h ⊢
   omega
 
-/-- Befund (Wahl der Monate, VwGH Ra 2017/01/0127): Ersetzt der Fremde einen geltend gemachten Monat
+/-- Befund (Wahl der Monate, Folgerung aus VwGH Ra 2017/01/0127; ausgewiesen: folgt aus der Definition): Ersetzt der Fremde einen geltend gemachten Monat
     durch einen mit mindestens gleich hohem Nettobetrag, bleibt die Schwelle erreicht. Ob der neue
     Zeitraum zulässig ist (Satz 1), prüft `zeitraumZulaessig` getrennt. -/
 theorem besserer_monat_nie_schlechter (r : Richtsaetze) (f : Nat) (m m' : Monat) (ms : List Monat)
@@ -690,7 +727,8 @@ theorem lesartB_dann_lesartA (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : 
   simp only [erreichtA, erreichtB, durchschnittAlle, Bool.or_eq_true, decide_eq_true_eq] at h ⊢
   omega
 
-/-- Befund: Kinderbetreuungsgeld schadet in beiden Lesarten nie: Wer ohne Satz 6 die Schwelle erreicht
+/-- Befund (ausgewiesen: Lesart B enthält den Durchschnitt aller Monate als Alternative): Kinderbetreuungsgeld schadet in
+    beiden Lesarten nie: Wer ohne Satz 6 die Schwelle erreicht
     (Durchschnitt aller Monate), erreicht sie mit jeder Liste privilegierter Monate nach A und nach B. -/
 theorem kbg_schadet_nie (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat)
     (h : durchschnittAlle r f ms = true) :
@@ -840,5 +878,43 @@ theorem pruefen_ausgaenge :
     pruefen richtsaetze2024bis2026 freieStation2026 [] (monate36 150000 60000) false .nein
       = .nichtGesichert := by
   decide
+
+/-! ## Schnittstelle für die Offen-Ausgänge (`Grundlagen.WertungSchnittstelle`) -/
+
+section Schnittstelle
+open Grundlagen.WertungSchnittstelle
+open Grundlagen.Wertung (Wertung)
+
+/-- Verfeinerung für `Ergebnis`: `offenAbs1b` (offene Wertung nach Abs 1b) kann zu jedem Ausgang werden; `offenLesartSatz6`
+    (offen, weil die Lesarten des Satzes 6 auseinandergehen) wird durch die Wertung nach Abs 1b nur zu `unverschuldet`, sonst
+    bleibt es; alle übrigen Ausgänge sind entschieden. -/
+instance : Verfeinerbar Ergebnis :=
+  ⟨fun a b => a = .offenAbs1b ∨ (a = .offenLesartSatz6 ∧ b = .unverschuldet) ∨ a = b,
+   fun a => a ≠ .offenAbs1b ∧ a ≠ .offenLesartSatz6⟩
+
+/-- **Satz (Monotonie, Schnittstelle):** Für alle Tatsachen ist `pruefen` als Funktion der Wertung nach Abs 1b monoton: Wer sie
+    entscheidet, ändert kein entschiedenes Ergebnis. Exakt ist der Offen-Ausgang nicht: `offenLesartSatz6` bleibt bei der Wertung
+    `nein` offen, denn er hängt an der Lesart des Satzes 6, nicht an der Wertung (Beispiel unten). -/
+theorem pruefen_monoton (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List Monat) (o : Bool) :
+    Monoton (pruefen r f kbg ms o) := by
+  intro v v' h
+  show pruefen r f kbg ms o v = .offenAbs1b ∨
+    (pruefen r f kbg ms o v = .offenLesartSatz6 ∧ pruefen r f kbg ms o v' = .unverschuldet) ∨
+    pruefen r f kbg ms o v = pruefen r f kbg ms o v'
+  rcases h with h | h
+  · subst h
+    unfold pruefen
+    cases zeitraumZulaessig ms <;> cases o <;> cases erreichtB r f kbg ms <;> cases erreichtA r f kbg ms <;>
+      cases v' <;> simp
+  · subst h; exact Or.inr (Or.inr rfl)
+
+/-- `pruefen_monoton` an einem Zeitraum, in dem die Lesarten des Satzes 6 auseinandergehen: mit der Wertung `ja` unverschuldet,
+    mit `nein` bleibt es bei `offenLesartSatz6`. -/
+example : pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt true .offen = .offenLesartSatz6 ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt true .ja = .unverschuldet ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt true .nein = .offenLesartSatz6 := by
+  decide
+
+end Schnittstelle
 
 end AustrianLawLean.StbG.Lebensunterhalt

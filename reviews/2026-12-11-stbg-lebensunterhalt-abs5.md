@@ -1,6 +1,6 @@
 # Semantisches Review vom 11. Dezember 2026: StbG § 10 Abs 5 Satz 4 bis 6 (Lebensunterhalt, freie Station, Unterhalt, Kinderbetreuungsgeld)
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und `AGENTS.md` Abschnitt 3 (besonders 3.2: ehrliche Ergebnistypen, Wortlauttreue bei Rechtssätzen, Lesarten). Gegenstand: der Commit-Bereich `a8fc5f3..HEAD` (zwei Commits: `f7fe52d` „StbG § 10 Abs 5: Freibetrag, Unterhalt, Kinderbetreuungsgeld, VwGH“ und `1d3f596` „Integration: stbg-lebensunterhalt-abs5“). Dateien: `AustrianLawLean/StbG/Lebensunterhalt.lean` (rund 600 Zeilen dazu), `AustrianLawLean/Fragen/Staatsbuergerschaft.lean` (neu), `AustrianLawLean/Faelle/Einbuergerung.lean` (Aufwendungen 650 → 950 Euro, `lebensunterhalt` über `pruefen`), dazu `stand.json`, `site/befunde.md`, `site/module.md`, `site/build.py`, `AustrianLawLean.lean`. Kein `sorry`, kein `axiom`, kein `native_decide`.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und `AGENTS.md` Abschnitt 3 (besonders 3.2: ehrliche Ergebnistypen, Wortlauttreue bei Rechtssätzen, Lesarten). Gegenstand: der Beitrag „StbG § 10 Abs 5: Freibetrag, Unterhalt, Kinderbetreuungsgeld, VwGH“ mit seiner Integration. Dateien: `AustrianLawLean/StbG/Lebensunterhalt.lean` (rund 600 Zeilen dazu), `AustrianLawLean/Fragen/Staatsbuergerschaft.lean` (neu), `AustrianLawLean/Faelle/Einbuergerung.lean` (Aufwendungen 650 → 950 Euro, `lebensunterhalt` über `pruefen`), dazu `stand.json`, `site/befunde.md`, `site/module.md`, `site/build.py`, `AustrianLawLean.lean`. Kein `sorry`, kein `axiom`, kein `native_decide`.
 
 Dieses Review ändert keine Datei außer sich selbst; die Funde sind **nicht** behoben.
 
@@ -14,7 +14,7 @@ Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5.
 
 ## Werkzeuge und Quellen
 
-* **Diff** (`git diff a8fc5f3..HEAD`) Datei für Datei gelesen; `StbG/Lebensunterhalt.lean`, `Fragen/Staatsbuergerschaft.lean` und die geänderten Teile von `Faelle/Einbuergerung.lean` vollständig.
+* **Änderungen** Datei für Datei gelesen; `StbG/Lebensunterhalt.lean`, `Fragen/Staatsbuergerschaft.lean` und die geänderten Teile von `Faelle/Einbuergerung.lean` vollständig.
 * **Build:** `BEGRENZT_MAX=4G tools/begrenzt.sh lake build AustrianLawLean.StbG.Lebensunterhalt AustrianLawLean.Fragen.Staatsbuergerschaft AustrianLawLean.Faelle.Einbuergerung`: grün (16 Jobs). Den ganzen Gate (`--wfail`, `check_sources`, `Axioms`, `check_links`) habe ich nicht laufen lassen.
 * **Testdatei** `/tmp/rv-stbg/Test.lean` (nicht im Repo, `lake env lean -M 2048`): `pruefen … [] monateKbg true .nein = .gesichert` und `pruefen … [1,2,3] monateKbg true .nein = .offenLesartSatz6` (beides mit `decide` bewiesen); `schwelleErreichtMit … monateKbg = true`; ein echtes Auseinanderfallen der Lesarten (siehe Fund 1); die Summe von `monateLuecke` mit 950 Euro: 3 811 148 gegen 4 560 408 (12 · Summe der Richtsätze).
 * **Normtexte** (über das RIS-Gate, Fassung vom 11. 12. 2026): StbG § 10 (`NOR40278073`) und ASVG § 292 (`NOR40270819`). Alle Zitate im Kopf stimmen wörtlich, auch Anm. 1 zu § 292 („für 2026: 386,43 €“).
