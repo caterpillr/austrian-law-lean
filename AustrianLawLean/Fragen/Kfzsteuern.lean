@@ -69,7 +69,8 @@ theorem frage_elektrokraftrad_vertragstag :
     Monat, gleich ob der Versicherungsvertrag vor oder ab dem 1. Jänner 2027 geschlossen wird und gleich wie schwer das Kraftrad ist:
     Nach § 6 Abs 1 Z 1 lit a sind mindestens 4 Kilowatt anzusetzen (ab 2027 zusätzlich mindestens 10 Kilogramm), nach der Lesart
     des Modells von der um 5 Kilowatt verringerten Leistung. Einen gleitenden
-    Übergang gibt es nicht. Beim Verbrennungsmotor liegt die Grenze bei 100 Kubikzentimetern (§ 4 Abs 3 Z 7). -/
+    Übergang gibt es nicht. Dass die Grenze von 100 Kubikzentimetern (Z 7) ein elektrisches Kraftrad nicht befreit, ist
+    ebenfalls eine Lesart (Z 7 nennt keinen Antrieb; sonst wäre Z 6 ohne Wirkung). Beim Verbrennungsmotor liegt die Grenze bei 100 Kubikzentimetern (§ 4 Abs 3 Z 7). -/
 theorem frage_elektromoped_4_oder_5_kw (abschluss : Grundlagen.Datum) (kg : Nat) :
     VersStG.Kraftraeder.elektroMitAusnahme abschluss 4 kg = 0 ∧
     2000 ≤ VersStG.Kraftraeder.elektroMitAusnahme abschluss 5 kg :=
@@ -78,8 +79,9 @@ theorem frage_elektromoped_4_oder_5_kw (abschluss : Grundlagen.Datum) (kg : Nat)
 /-- **Frage:** Mein Elektro-Motorrad hat 10 kW und wiegt 400 kg. Wird die motorbezogene Versicherungssteuer mit einem neuen Vertrag ab
     1. Jänner 2027 billiger?
     **Antwort:** Nein, sie steigt von 2,50 Euro auf 9,00 Euro im Monat. Die Fassung ab 2027 verlangt 0,40 statt 0,50 Euro je Kilowatt über 5,
-    dazu aber 0,04 Euro je Kilogramm über 225 (hier 175 kg, 7,00 Euro). Billiger wird sie nur, wenn das Zweifache der angesetzten
-    Kilogramm höchstens das Fünffache der angesetzten Kilowatt ist oder die alte Steuer schon 40 Euro erreicht. -/
+    dazu aber 0,04 Euro je Kilogramm über 225 (hier 175 kg, 7,00 Euro). Nicht teurer wird sie nur, wenn das Zweifache der
+    angesetzten Kilogramm höchstens das Fünffache der angesetzten Kilowatt ist oder die alte Steuer schon 40 Euro erreicht
+    (`VersStG.Kraftraeder.krad_fassungsvergleich`). -/
 theorem frage_elektromotorrad_schwer_2027 :
     VersStG.Kraftraeder.elektro ⟨2026, 12, 31⟩ 10 400 = 2500 ∧
     VersStG.Kraftraeder.elektro ⟨2027, 1, 1⟩ 10 400 = 9000 := by

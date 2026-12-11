@@ -1,8 +1,8 @@
 # Semantisches Review vom 10. Dezember 2026: VersStG § 6, Grenzen, Monotonie, Fassungsvergleich, Z 3 lit b/c, Abs 4
 
 Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 und `PAKET.md` („Was du lieferst“,
-„Häufige Fehler“). Gegenstand: `upstream/main..HEAD~1` (Commit a9ba7a3, Inhalt) und kurz der Integrationscommit HEAD (36bfee6:
-`stand.json`, `site/module.md`, `site/befunde.md`). Geänderte Dateien:
+„Häufige Fehler“). Gegenstand: der Inhalt des Beitrags und kurz die Integration (`stand.json`, `site/module.md`,
+`site/befunde.md`). Geänderte Dateien:
 
 * `AustrianLawLean/VersStG/Motorbezogen.lean` (Kopf; neue Abschnitte ab Zeile 542: Abzugsbeträge als Regel, Hybrid/Verbrenner nach
   Jahr, Grenzbeträge Elektro-Pkw, Mindestbeträge, Z 3 lit b und c, Abs 4, Abs 10 Satz 4)
@@ -16,7 +16,7 @@ Funde: Klasse 1: 1, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5 (insgesamt 10), dazu e
 
 ## Werkzeuge und Quellen
 
-* **RIS (über das Gate der Flotte):** `ris.py "Versicherungssteuergesetz 1953" § 6` (geltend, `NOR40268817`, Fassung vom
+* **RIS:** `ris.py "Versicherungssteuergesetz 1953" § 6` (geltend, `NOR40268817`, Fassung vom
   10. 12. 2026), `§ 4` (geltend, `NOR40268815`) und `§ 4 --datum 2028-01-02` (`NOR40280862`), `judikatur "VersStG 1953 §6 Abs4"
   --gericht Vwgh` mit und ohne `--text`. Alle wörtlichen Zitate in den Köpfen beider Module wurden maschinell (Leerraum
   normalisiert, Auslassungen „[…]“ getrennt) gegen den RIS-Text gehalten: § 6 Abs 1 Satz 1 und 2, Z 2 lit a bis d, Z 2 lit c
@@ -26,7 +26,7 @@ Funde: Klasse 1: 1, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5 (insgesamt 10), dazu e
   wörtlich auch in `NOR40280862`). VwGH 20. 3. 1970, 583/68 (`ECLI:AT:VWGH:1970:1968000583.X01`) ist der einzige Treffer zu
   „§6 Abs4“; der Rechtssatz betrifft die Zuständigkeit für eine „Herabsetzung der Versicherungssteuer gemäß § 6 Abs 4 erster
   Satz“ (alte Fassung), wie im Kopf angegeben.
-* **Lean:** Testdatei unter `/tmp` mit `tools/begrenzt.sh lake env lean -M 2048` (Gegenbeispiele unten mit `decide`/`#eval`).
+* **Lean:** eigene Testdatei (nicht im Beitrag) mit `tools/begrenzt.sh lake env lean -M 2048` (Gegenbeispiele unten mit `decide`/`#eval`).
 * **Nachgerechnet (alle stimmen):** sämtliche Zahlen in den neuen Docstrings und Fragen, u. a. 71,37/72,12 Euro (133/134 kW,
   sublit bb), 75,86/76,65 Euro (134/135 kW, lit c; 126/127 kW, Z 3 lit a), 6,20/6,82 und 6,50/7,15 Euro (34/35 kW), 5,50/5,75/5,515
   Euro (Sockel), 7,92 Euro (= 8,64 − 0,72) samt den Schwellen 65 kW/29 g/km und 63 kW/41 g/km, 38,16/30,24/27,36 Euro,
@@ -187,4 +187,4 @@ Funde: Klasse 1: 1, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5 (insgesamt 10), dazu e
 | 8 | Befund „Kastenwagen und Pkw“ auf dieselbe Tarifzeile (lit b bzw. lit d) beschränkt, mit dem Hinweis, dass ein Pkw nach lit c weniger zahlen kann. |
 | 9 | Neue Sätze `elektro_pkw_ueber_sockel` und `krad_elektro_alt_ueber_sockel` (für alle Werte). |
 | 10 | `frage_plugin_hybrid_2028` enthält jetzt die allgemeine Aussage über `verbrenner_spaeter_nie_billiger`. |
-| Hinweis Issue | Die Fork-Flotte legt keine Issues an; die offenen Lesarten zu Abs 4 und Annahme (5) stehen im PR-Text unter den offenen Punkten. |
+| Hinweis Issue | Der Beitrag legt keine Issues an; die offenen Lesarten zu Abs 4 und Annahme (5) stehen im PR-Text unter den offenen Punkten. |

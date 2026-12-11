@@ -25,19 +25,19 @@ Abgefragt: `ris.py judikatur "VersStG 1953 §6" --gericht Vwgh`. Zur motorbezoge
 
 ## Befunde
 
-* **Welche Fassung gilt, hängt vom Tag des Vertragsabschlusses ab (`fassung_nach_abschluss`), nicht vom Tag der Zahlung:** Ein Elektro-Kraftrad-Vertrag vom 31. Dezember 2026 zahlt bis zum Ende des Vertrags nach der Fassung 2026
+* **Welche Fassung gilt, hängt vom Tag des Vertragsabschlusses ab (`fassung_nach_abschluss`), nicht vom Tag der Zahlung:** Ein Elektro-Kraftrad-Vertrag vom 31. Dezember 2026 zahlt nach der Fassung 2026 (Lesart 6: ohne Neuabschluss)
   (0,50 Euro je Kilowatt), einer vom 1. Jänner 2027 nach der Fassung 2027 (zusätzlich Gewichtsanteil, Deckel 40 Euro). Das KfzStG kennt keine solche Übergangsregel: die Kraftfahrzeugsteuer für Krafträder gilt ab 1. Jänner 2027 für alle, die sie überhaupt trifft (ein Kraftrad mit Haftpflichtversicherung zahlt nur die motorbezogene Versicherungssteuer; die Kraftfahrzeugsteuer trifft es ohne diese Versicherung, bei ausländischer Zulassung oder widerrechtlicher Verwendung; `KfzStG.Berechnung`, `krad_versst_kfzst_verhaeltnis`).
-* **Der Deckel 40 Euro und der Mindestwert von 10 Kilogramm gelten nur ab 2027 (`krad_elektro_neu_deckel`, `krad_elektro_neu_mindestens`):** Bis 2026 gibt es keinen Deckel (`krad_elektro_alt_ohne_deckel`); der Mindestwert von 4 Kilowatt gilt in beiden Fassungen.
+* **Der Deckel 40 Euro und der Mindestwert von 10 Kilogramm gelten nur ab 2027 (`krad_elektro_neu_deckel`, `krad_elektro_neu_mindestens`; die Untergrenze von 2,00 Euro unter Lesart 4):** Bis 2026 gibt es keinen Deckel (`krad_elektro_alt_ohne_deckel`); der Mindestwert von 4 Kilowatt gilt in beiden Fassungen.
 * **Ein Kraftrad mit Verbrennungsmotor zahlt je nach Erstzulassung verschieden (`krad_verbrenner_alt_neu`):** vor dem 1. Oktober 2020 0,025 Euro je Kubikzentimeter, danach 0,014 Euro je Kubikzentimeter über 52 plus 0,20 Euro je Gramm CO2 über 52 (mindestens 10 Gramm).
 * **Der Zuschlag für unterjährige Zahlung trifft nur Krafträder, die vor dem 1. Oktober 2020 erstmals zugelassen wurden (`krad_zuschlag`),** nicht die neueren und nicht die elektrischen.
 
 * **Die Fassung 2027 ist nicht für alle günstiger (`krad_fassungsvergleich`, `krad_fassungen_beide_richtungen`):** Für alle Werte bewiesen: Die neue Fassung ist genau dann nicht teurer, wenn die alte Steuer schon 40 Euro erreicht oder das Zweifache der angesetzten Kilogramm (über 225) höchstens das Fünffache der angesetzten Kilowatt (über 5) ist. Ein schweres Kraftrad mit kleinem Motor (10 kW, 400 kg) zahlt ab 2027 9,00 statt 2,50 Euro im Monat, ein starkes (200 kW) 40 statt 97,50 Euro.
 * **Der Höchstbetrag 2027 genau (`krad_elektro_neu_deckel_genau`):** 40 Euro sind erreicht, wenn zehnmal die angesetzten Kilowatt plus die angesetzten Kilogramm mindestens 1 000 ergeben.
 * **Sockel bis 9 kW (`krad_elektro_alt_sockel`, `krad_elektro_alt_ueber_sockel`; hängt an Lesart 4):** Nach der Fassung 2026 zahlen alle elektrischen Krafträder von 5 bis 9 kW 2,00 Euro; erst ab 10 kW mehr.
-* **Nach der Ausnahme ein Sprung (`krad_elektro_ausnahme_sprung`, `krad_verbrenner_ausnahme_sprung`; beim Elektroantrieb unter Lesart 4):** Bis 4 kW bzw. 100 cm³ ist ein Kraftrad nach § 4 Abs 3 Z 6 und 7 ausgenommen; mit 5 kW zahlt es in beiden Fassungen mindestens 2,00 Euro im Monat, mit 101 cm³ mindestens 2,525 Euro. Es gibt keinen gleitenden Übergang.
+* **Nach der Ausnahme ein Sprung (`krad_elektro_ausnahme_sprung`, `krad_verbrenner_ausnahme_sprung`; beim Elektroantrieb unter den Lesarten 4 und 5, beim Verbrennungsmotor nach dem 30. September 2020 unter Lesart 4):** Bis 4 kW bzw. 100 cm³ ist ein Kraftrad nach § 4 Abs 3 Z 6 und 7 ausgenommen; mit 5 kW zahlt es in beiden Fassungen mindestens 2,00 Euro im Monat, mit 101 cm³ mindestens 2,525 Euro. Es gibt keinen gleitenden Übergang.
 * **Mehr kostet nie weniger (`krad_elektro_neu_monoton`, `krad_verbrenner_neu_monoton`).**
 
-**Annahmen und Lesarten:** (1) § 6 Abs 10 ab 2027 „eine Leistung des Elektromotors von 10 Kilowatt oder ein Eigengewicht von 200 Kilogramm“: das Modell liest „oder“ so, dass bei fehlender Leistung 10 Kilowatt und bei fehlendem Gewicht 200 Kilogramm anzusetzen sind (jede Eingabe `Option`; `none` ist die fehlende Eintragung). Für die Fassung bis 2026 gilt nur die Leistung. (2) Fehlen bei Krafträdern mit anderem Antrieb Hubraum oder CO2-Wert, setzt das Modell nach § 6 Abs 10 Satz 4 Z 2 und 3 350 Kubikzentimeter bzw. 85 Gramm an, jeden fehlenden Wert für sich (`verbrennerNeuKradMitEintragung`; Lesart wie (1)); die Hauptfunktionen setzen die Werte als vorhanden voraus. (3) Die Rundung auf Cent ist nicht geregelt; `Motorbezogen.inCent` (kaufmännisch). (4) Der Zusatz, dass mindestens 4 Kilowatt (und 10 Kilogramm, 10 Gramm pro Kilometer) anzusetzen sind, gilt wie in `VersStG.Motorbezogen` als Untergrenze des verringerten Wertes (Lesart; Rechtsprechung: keine).
+**Annahmen und Lesarten:** (1) § 6 Abs 10 ab 2027 „eine Leistung des Elektromotors von 10 Kilowatt oder ein Eigengewicht von 200 Kilogramm“: das Modell liest „oder“ so, dass bei fehlender Leistung 10 Kilowatt und bei fehlendem Gewicht 200 Kilogramm anzusetzen sind (jede Eingabe `Option`; `none` ist die fehlende Eintragung). Für die Fassung bis 2026 gilt nur die Leistung. (2) Fehlen bei Krafträdern mit anderem Antrieb Hubraum oder CO2-Wert, setzt das Modell nach § 6 Abs 10 Satz 4 Z 2 und 3 350 Kubikzentimeter bzw. 85 Gramm an, jeden fehlenden Wert für sich (`verbrennerNeuKradMitEintragung`; Lesart wie (1)); die Hauptfunktionen setzen die Werte als vorhanden voraus. (3) Die Rundung auf Cent ist nicht geregelt; `Motorbezogen.inCent` (kaufmännisch). (4) Der Zusatz, dass mindestens 4 Kilowatt (und 10 Kilogramm, 10 Gramm pro Kilometer) anzusetzen sind, gilt wie in `VersStG.Motorbezogen` als Untergrenze des verringerten Wertes (Lesart; Rechtsprechung: keine). (5) § 4 Abs 3 Z 7 („deren Hubraum 100 Kubikzentimeter nicht übersteigt“) wendet das Modell nur auf Krafträder mit anderem als elektrischem Antrieb an (`Motorbezogen.kraftradAusgenommen`); für elektrische gilt allein Z 6 (bis 4 Kilowatt). Der Wortlaut von Z 7 nennt keinen Antrieb; ein elektrisches Kraftrad hat keinen Hubraum. Läse man Z 7 auch für sie, wäre jedes elektrische Kraftrad ausgenommen und Z 6 ohne Wirkung; darum diese Lesart (Rechtsprechung: keine gefunden). (6) Maßgeblich für die Fassung ist der Tag, an dem das Versicherungsverhältnis abgeschlossen wurde (§ 12 Abs 3 Z 36). Ob die stillschweigende Verlängerung eines Vertrags nach dem 31. Dezember 2026 ein neu „abgeschlossenes“ Versicherungsverhältnis ist, sagt der Wortlaut nicht; das Modell kennt nur den einen Abschlusstag (Lesart).
 
 **Definitionssätze (ausgewiesen):** `fassung_nach_abschluss`, `krad_elektro_neu_deckel`, `krad_elektro_alt_ohne_deckel`, `elektro_vertragstag`, `krad_verbrenner_alt_neu`, `krad_zuschlag` sowie die Grenzbeispiele `krad_elektro_alt_sockel_grenze`, `krad_elektro_neu_deckel_grenze` und `krad_verbrenner_neu_co2_grenze` entfalten die Definitionen und prüfen den Wortlaut an Zahlen; die Aussage steckt im Wortlaut des Gesetzes, nicht im Beweis. Die übrigen Sätze (Obergrenzen, Monotonie, Summen, Unterschiede der Fassungen) sind eigene Aussagen über die Rechenregeln.
 
@@ -99,7 +99,7 @@ theorem fassung_nach_abschluss :
 /-- Befund: Ab 2027 ist die Steuer für das elektrische Kraftrad höchstens 40 Euro. -/
 theorem krad_elektro_neu_deckel (kw kg : Nat) : elektroNeu kw kg ≤ 40000 := Nat.min_le_left _ _
 
-/-- Befund: Auch die kleinste Eingabe zahlt: mindestens 4 Kilowatt und 10 Kilogramm angesetzt (1,60 plus 0,40 Euro). -/
+/-- Befund: Auch die kleinste Eingabe zahlt: mindestens 4 Kilowatt und 10 Kilogramm angesetzt (1,60 plus 0,40 Euro; Lesart 4: die Mindestwerte gelten für die verringerten Werte). -/
 theorem krad_elektro_neu_mindestens (kw kg : Nat) : 2000 ≤ elektroNeu kw kg := by
   unfold elektroNeu
   have h1 : 4 ≤ max (kw - 5) 4 := Nat.le_max_right _ _
@@ -188,7 +188,16 @@ theorem krad_verbrenner_neu_monoton {c c' g g' : Nat} (h1 : c ≤ c') (h2 : g �
   unfold verbrennerNeuKrad
   omega
 
-/-- Die Untergrenze von 10 g/km beidseitig: bis 62 g/km zahlt man für das CO2 2,00 Euro, ab 63 g/km
+/-- Beispiele zu `krad_elektro_neu_monoton` und `krad_verbrenner_neu_monoton` (Fassung 2027 bzw. nach dem
+    30. September 2020): 20 kW und 180 kg 6,40 Euro, 30 kW und 300 kg 13,00 Euro; 125 cm³ und 80 g/km
+    6,622 Euro, 125 cm³ und 90 g/km 8,622 Euro, 300 cm³ und 90 g/km 11,072 Euro. -/
+example : elektroNeu 20 180 ≤ elektroNeu 30 300 ∧ elektroNeu 20 180 = 6400 ∧ elektroNeu 30 300 = 13000 ∧
+    verbrennerNeuKrad 125 80 ≤ verbrennerNeuKrad 300 90 ∧ verbrennerNeuKrad 125 80 = 6622 ∧
+    verbrennerNeuKrad 125 90 = 8622 ∧ verbrennerNeuKrad 300 90 = 11072 :=
+  ⟨krad_elektro_neu_monoton (by decide) (by decide), by decide, by decide,
+    krad_verbrenner_neu_monoton (by decide) (by decide), by decide, by decide, by decide⟩
+
+/-- Die Untergrenze von 10 g/km beidseitig (Lesart 4): bis 62 g/km zahlt man für das CO2 2,00 Euro, ab 63 g/km
     mehr (bei 52 cm³ Hubraum ist der Hubraumteil null). -/
 theorem krad_verbrenner_neu_co2_grenze :
     verbrennerNeuKrad 52 62 = 2000 ∧ verbrennerNeuKrad 52 63 = 2200 := by decide
@@ -209,7 +218,8 @@ def verbrennerMitAusnahme (vorOkt2020 : Bool) (ccm co2 : Nat) : Nat :=
 
 /-- Befund: Die Ausnahme endet mit einem Sprung, in beiden Fassungen und für jedes Gewicht: 4 kW zahlen
     nichts, 5 kW mindestens 2,00 Euro im Monat (Mindestwert 4 kW zu 0,50 bzw. 0,40 Euro, ab 2027 dazu
-    mindestens 10 kg zu 0,04 Euro). -/
+    mindestens 10 kg zu 0,04 Euro). Unter Lesart 4 und Lesart 5 (Z 7 nur für Krafträder ohne
+    Elektroantrieb). -/
 theorem krad_elektro_ausnahme_sprung (abschluss : Datum) (kg : Nat) :
     elektroMitAusnahme abschluss 4 kg = 0 ∧ 2000 ≤ elektroMitAusnahme abschluss 5 kg := by
   refine ⟨by simp [elektroMitAusnahme, kraftradAusgenommen], ?_⟩
