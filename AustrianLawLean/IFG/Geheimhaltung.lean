@@ -85,8 +85,8 @@ Beim Bundesverwaltungsgericht gibt es schon viele Erkenntnisse zu § 6 (Abfrage 
 
 **Annahmen:** Die Tatbestände des § 6 Abs 1 Z 1 bis 6 und Z 7 lit b bis e sowie `ueberwiegt`,
 `erforderlichUndVerhaeltnismaessig`, `gesetzlichAnderes`, `nurTeil` und `wettbewerb` (§ 13 Abs 2) sind
-`Bool`-Parameter; ob sie vorliegen und ob die Interessenabwägung (§ 6 Abs 1 letzter Satz, „überwiegend“
-in Z 7) zugunsten der Geheimhaltung ausgeht, entscheidet der Aufrufer (das Modell rechnet die Abwägung
+`Bool`-Parameter; ob sie vorliegen und ob die Interessenabwägung (§ 6 Abs 1 letzter Satz; „im überwiegenden
+berechtigten Interesse eines anderen“ in Z 7) zugunsten der Geheimhaltung ausgeht, entscheidet der Aufrufer (das Modell rechnet die Abwägung
 nicht). Nur Z 7 lit a (`Z7.personenbezogen`) trägt mit `DSG.Grundrecht.Datum` dreiwertige Wertungen
 (`Grundlagen.Wertung.Wertung`, Voreinstellung `offen`) und wird über `Z7.interesseBetroffen`,
 `Z7.erfuellt` und `Lage.grundVorhanden` dreiwertig nach Kleene bis zum Ausgang `Ergebnis.offen`
