@@ -27,10 +27,12 @@ open AVG.Fristen IFG.Pflicht in
 /-- **Frage:** Die Stadt mit 12 000 Einwohnern hat am 1. Oktober 2026 einen Vertrag über 120 000 Euro
     geschlossen. Muss sie ihn von sich aus veröffentlichen? **Antwort:** Ja, Verträge ab 100 000 Euro sind
     jedenfalls von allgemeinem Interesse (§ 2 Abs 2 IFG) und nach dem 1. September 2025 entstanden
-    (§ 20 Abs 3 IFG), sofern kein Geheimhaltungsgrund besteht (§ 4 Abs 1 IFG). -/
+    (§ 20 Abs 3 IFG), sofern kein Geheimhaltungsgrund besteht und ein allgemeines Interesse (noch) angenommen werden kann (§ 4 Abs 1 IFG).
+    **Wertungsannahme:** `interesseAngenommen := Wertung.ja`; ohne diese Entscheidung bleibt das Modell offen
+    (`Pflicht.offenInteresse`). -/
 theorem frage_stadt_vertrag :
     pflicht (.verwaltung (some 12000))
-      { entstehung := tagNr 2026 10 1, vertragswertCent := some 12000000 } = .pflicht := by
+      { entstehung := tagNr 2026 10 1, vertragswertCent := some 12000000, interesseAngenommen := .ja } = .pflicht := by
   decide
 
 /-! ## Informationsfreiheit: Antrag und Frist -/

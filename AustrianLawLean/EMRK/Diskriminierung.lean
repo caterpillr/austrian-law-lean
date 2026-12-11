@@ -42,9 +42,17 @@ VfGH (abgefragt: `ris.py judikatur "EMRK Art14" --gericht Vfgh`, 49 Treffer, die
   festgelegten Rechte und Freiheiten“ trägt das, ob das Konventionsrecht dabei verletzt sein muss (die Lehre sagt: nein, es genügt, dass die
   Sache in seinen Anwendungsbereich fällt), ist hier **nicht gelesen** und steht als Wertung `konventionsrecht`.
 
-EGMR-Entscheidungen sind über `ris.py` nicht abrufbar und nicht vorausgesetzt. Dass der EGMR für die sexuelle Orientierung selbst „besonders
-schwerwiegende Gründe“ verlangt, steht hier nur als Aussage im VfGH-Rechtssatz („nach der Rsp des EGMR und des VfGH“); die EGMR-Originale wurden
-**nicht gelesen** (HUDOC war bei der Prüfung nicht abrufbar).
+* **VfGH E2977/2021** (ECLI:AT:VFGH:2022:E2977.2021, Rechtssatz `JFR_20220623_21E02977_01`, RIS-Datum 23. 6. 2022; abgefragt mit `ris.py judikatur … --gericht Vfgh --suchworte E2977/2021 --text`), zum Diskriminierungsverbot für audiovisuelle kommerzielle Kommunikation
+  (§ 31 Abs 3 Z 2 AMD-G), im Wortlaut: „Ähnlich versteht der EGMR im Zusammenhang mit Art14 EMRK die ethnische Herkunft, wenn er davon ausgeht, dass "[d]iscrimination on account of, inter alia, a person's ethnic origin is a form of racial discrimination".“
+  Der Rechtssatz nennt dazu keine Entscheidung des EGMR, sagt nichts über einen Maßstab der Rechtfertigung bei Art 14 EMRK und stützt die Auslegung des § 31 Abs 3 Z 2 AMD-G „im Einklang mit einschlägigen grundrechtlichen Diskriminierungsverboten (insb ArtI Abs1 Bundesverfassungsgesetz BGBl 390/1973 oder Art21 GRC)“; Art 7 B-VG steht in den Normen des Rechtssatzes, im Text trägt er die ethnische Herkunft nicht. Der Wortlaut des EGMR-Zitats enthält „inter alia,“, das in den beiden unten gelesenen Urteilen (Rn 56 und Rn 43) **nicht** steht; die Quelle ist ein anderes Urteil: Die Große Kammer sagt „Discrimination on account of, inter alia, a person's ethnic origin is a form of racial discrimination.“ im Urteil der Großen Kammer gegen Tschechien (Nr. 57325/00, 13. 11. 2007, Rn 176; HUDOC 001-83256, am 11. 12. 2026 im Original gelesen); das Urteil des zweiten Falls (Rn 44) verweist darauf.
+
+**EGMR** (im Original gelesen am 11. 12. 2026 in HUDOC, `https://hudoc.echr.coe.int`, Volltext des Urteils; Entscheidungen nach Aktenzeichen und Randnummer zitiert, nicht nach den Namen der Beschwerdeführer, AGENTS.md 4.12):
+
+* **EGMR 13. 12. 2005, Nr. 55762/00 und 55974/00** (HUDOC 001-71627), Rn 55: „Ethnicity and race are related and overlapping concepts. Whereas the notion of race is rooted in the idea of biological classification of human beings into subspecies according to morphological features such as skin colour or facial characteristics, ethnicity has its origin in the idea of societal groups marked by common nationality, tribal affiliation, religious faith, shared language, or cultural and traditional origins and backgrounds.“ Rn 56: „Discrimination on account of one's actual or perceived ethnicity is a form of racial discrimination (see the definitions adopted by the United Nations and the European Commission against Racism and Intolerance – paragraphs 33 and 34 above). Racial discrimination is a particularly invidious kind of discrimination and, in view of its perilous consequences, requires from the authorities special vigilance and a vigorous reaction.“
+* **EGMR (Große Kammer) 22. 12. 2009, Nr. 27996/06 und 34836/06** (HUDOC 001-96491), Rn 43: „Ethnicity and race are related concepts. Whereas the notion of race is rooted in the idea of biological classification of human beings into subspecies on the basis of morphological features such as skin colour or facial characteristics, ethnicity has its origin in the idea of societal groups marked in particular by common nationality, religious faith, shared language, or cultural and traditional origins and backgrounds. Discrimination on account of a person’s ethnic origin is a form of racial discrimination (see the definition adopted by the International Convention on the Elimination of All Forms of Racial Discrimination in paragraph 19 above and that adopted by the European Commission against Racism and Intolerance in paragraph 23 above). Racial discrimination is a particularly egregious kind of discrimination and, in view of its perilous consequences, requires from the authorities special vigilance and a vigorous reaction.“ Rn 44: „In this context, where a difference in treatment is based on race or ethnicity, the notion of objective and reasonable justification must be interpreted as strictly as possible“ und „The Court has also held that no difference in treatment which is based exclusively or to a decisive extent on a person’s ethnic origin is capable of being objectively justified in a contemporary democratic society built on the principles of pluralism and respect for different cultures“.
+  Das erste Urteil stellt eine Verletzung des Art 14 EMRK in Verbindung mit Art 2 des Protokolls Nr. 4 fest, das zweite eine des Art 14 in Verbindung mit Art 3 des Protokolls Nr. 1 (Wahl zum Haus der Völker) und eine des Art 1 des Protokolls Nr. 12 (Präsidentschaft). Das Modell übernimmt daraus nur den Begriff (ethnische Herkunft als Form der Rassendiskriminierung) und die Strenge der Rechtfertigung im Sinn von `Massstab.besondersSchwerwiegend`, nicht die weitergehende Aussage von Rn 44 (siehe Nicht modelliert).
+
+Dass der EGMR für die sexuelle Orientierung selbst „besonders schwerwiegende Gründe“ verlangt, steht hier nur als Aussage im VfGH-Rechtssatz G230/2021 („nach der Rsp des EGMR und des VfGH“); die EGMR-Originale dazu wurden **nicht gelesen**.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -55,7 +63,7 @@ sind (`vergleichbar`) und ob die Differenzierung gerechtfertigt ist (`rechtferti
 
 **Geschlossene und offene Liste:** Art 14 EMRK zählt Merkmale „insbesondere“ auf; die Liste ist offen („oder im sonstigen Status“). Das Modell
 führt die genannten Merkmale als geschlossene Aufzählung (`Merkmal`), die sexuelle Orientierung als eigene Anknüpfung (`Anknuepfung.sexuelleOrientierung`, nur
-auf Grund von G230/2021, nicht auf Grund des Wortlauts) und alles andere als `Anknuepfung.sonstigerStatus` mit einer Wertung, ob es ein Status ist. **Aus „nicht in der Liste“ folgt nie „erlaubt“:** Ein nicht genanntes Merkmal, dessen Statuseigenschaft offen ist, ergibt `offen`;
+auf Grund von G230/2021, nicht auf Grund des Wortlauts), die ethnische Herkunft als eigene Anknüpfung (`Anknuepfung.ethnischeHerkunft`, auf Grund der gelesenen EGMR-Urteile und von VfGH E2977/2021, nicht auf Grund des Wortlauts) und alles andere als `Anknuepfung.sonstigerStatus` mit einer Wertung, ob es ein Status ist. **Aus „nicht in der Liste“ folgt nie „erlaubt“:** Ein nicht genanntes Merkmal, dessen Statuseigenschaft offen ist, ergibt `offen`;
 ist sie verneint, ist Art 14 nicht einschlägig (`nichtBetroffen`), was nichts über andere Normen sagt; und `erlaubt` gibt es nur bei einer
 bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
 
@@ -69,6 +77,15 @@ bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
 **Rechtsprechung:** VfGH G230/2021, 30. 6. 2022 (Rechtssatz `JFR_20220630_21G00230_01`, `ECLI:AT:VFGH:2022:G230.2021`): „Ebenso müssen nach der Rsp des EGMR und des VfGH besonders schwerwiegende Gründe vorliegen, um eine am Geschlecht oder an der sexuellen Orientierung anknüpfende Differenzierung nicht als Diskriminierung und damit Verletzung des Art14 EMRK iVm einem einschlägigen Konventionsrecht, insbesondere Art8 EMRK, zu erweisen.“ Die EGMR-Rechtsprechung, auf die der VfGH verweist, wurde nicht im Original gelesen.
 
 **Modell:** Das Modell folgt dem VfGH: `Anknuepfung.sexuelleOrientierung` ist ein Status (`ja`) mit dem Maßstab `besondersSchwerwiegend`, wie ein genanntes Merkmal (`sexuelle_orientierung_wie_genannt`). Vor dem 11. 12. 2026 stand die sexuelle Orientierung als `sonstigerStatus .offen` mit dem Maßstab `ungeklaert`; das war vorsichtiger als der Rechtssatz, den dieses Modul selbst zitiert. Für Art 7 Abs 1 B-VG übernimmt das Modell das nicht (siehe `GlBG.Verfassung`).
+
+### Art 14 EMRK nennt die „ethnische Herkunft“ nicht; der EGMR behandelt die Diskriminierung wegen der ethnischen Herkunft als Form der Rassendiskriminierung
+**Art:** Ergänzung
+
+**Wortlaut:** Art 14 EMRK (`NOR12016945`): „… insbesondere im Geschlecht, in der Rasse, Hautfarbe, Sprache, Religion, in den politischen oder sonstigen Anschauungen, in nationaler oder sozialer Herkunft, in der Zugehörigkeit zu einer nationalen Minderheit, im Vermögen, in der Geburt oder im sonstigen Status“. „Rasse“ und „nationaler Herkunft“ stehen darin, die „ethnische Herkunft“ steht nicht darin.
+
+**Rechtsprechung:** EGMR 13. 12. 2005, Nr. 55762/00 und 55974/00, Rn 56: „Discrimination on account of one's actual or perceived ethnicity is a form of racial discrimination“; EGMR (Große Kammer) 22. 12. 2009, Nr. 27996/06 und 34836/06, Rn 43: „Discrimination on account of a person’s ethnic origin is a form of racial discrimination“ (Originale gelesen, Wortlaut im Modulkopf). VfGH E2977/2021 (23. 6. 2022, Rechtssatz `JFR_20220623_21E02977_01`): „Ähnlich versteht der EGMR im Zusammenhang mit Art14 EMRK die ethnische Herkunft, wenn er davon ausgeht, dass "[d]iscrimination on account of, inter alia, a person's ethnic origin is a form of racial discrimination".“
+
+**Modell:** Das Modell folgt dem EGMR: `Anknuepfung.ethnischeHerkunft` ist ein Status (`ja`) mit dem Maßstab `besondersSchwerwiegend`, wie ein genanntes Merkmal, genauer wie die „Rasse“ (`ethnische_herkunft_wie_rasse`). Bis 11. 12. 2026 führte `GlBG.Verfassung.emrkAnknuepfung` die ethnische Zugehörigkeit als `sonstigerStatus .offen`. **Annahme:** Die Rechtfertigung (`rechtfertigung`) bleibt eine Wertung des Aufrufers; der EGMR sagt in Rn 44 des zweiten Urteils mehr als „besonders schwerwiegende Gründe“: Eine Ungleichbehandlung, die „exclusively or to a decisive extent“ auf der ethnischen Herkunft beruht, könne in einer demokratischen Gesellschaft nicht objektiv gerechtfertigt werden. Das Modell bildet das nicht als eigenen Maßstab ab (siehe Nicht modelliert und offene Fragen); ein Aufrufer, der „ausschließlich oder entscheidend auf die ethnische Herkunft gestützt“ vorträgt, setzt nach dieser Rechtsprechung `rechtfertigung := Wertung.nein`.
 
 ## Befunde
 
@@ -85,6 +102,8 @@ bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
   `erlaubt .besondersSchwerwiegend`; bei verneinter Rechtfertigung `verboten` statt `offen .status`; bei offener Rechtfertigung `offen .rechtfertigung`
   statt `offen .status`; bei offener Vergleichbarkeit (jede Rechtfertigung) `offen .vergleichbarkeit` statt `offen .status`. In den beiden letzten Fällen bleibt das Ergebnis
   offen, nur die Stufe ändert sich.
+* **Die ethnische Herkunft hat denselben Maßstab wie die Rasse (`ethnische_herkunft_wie_rasse`, `ethnische_herkunft_erlaubt_streng`):** Sie ist ein Status (`ja`) und verlangt besonders schwerwiegende Gründe; das Ergebnis ist in jedem Fall dasselbe wie bei der „Rasse“ (genanntes Merkmal). **Verhaltensänderung gegenüber dem Stand vom 11. 12. 2026
+  für `GlBG.Verfassung.emrkAnknuepfung .ethnischeZugehoerigkeit`** (bei bejahtem Konventionsrecht und bejahter Differenzierung; wie bei der sexuellen Orientierung): bei bejahter Vergleichbarkeit und Rechtfertigung `erlaubt .besondersSchwerwiegend` statt `offen .status`; bei verneinter Rechtfertigung `verboten` statt `offen .status`; bei offener Rechtfertigung `offen .rechtfertigung` statt `offen .status`; bei offener Vergleichbarkeit `offen .vergleichbarkeit` statt `offen .status`. Alle anderen Ergebnisse sind gleich geblieben (Konventionsrecht `nein`, keine Differenzierung, nicht vergleichbar: `nichtBetroffen`; Konventionsrecht offen: `offen .konventionsrecht`).
 * **Erlaubt nur mit Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`):** `erlaubt` setzt eine bejahte Rechtfertigung voraus; weder ein
   fehlendes Merkmal noch eine offene Wertung macht eine Differenzierung „erlaubt“.
 * **Eine getroffene Entscheidung kippt nicht (`pruefe_bestimmt_bleibt`):** Ist das Ergebnis bei offenen Wertungen schon entschieden, bleibt
@@ -92,6 +111,7 @@ bejahten Rechtfertigung (`erlaubt_nur_mit_rechtfertigung`).
 
 ## Nicht modelliert
 
+* Die Aussage des EGMR (zweites gelesenes Urteil, Rn 44), bei einer Ungleichbehandlung, die ausschließlich oder in entscheidendem Maß auf der ethnischen Herkunft beruht, sei eine objektive Rechtfertigung in einer demokratischen Gesellschaft nicht möglich, und die Pflicht, die Rechtfertigung bei Rasse und Ethnie „as strictly as possible“ zu prüfen: Das Modell kennt für die ethnische Herkunft nur `Massstab.besondersSchwerwiegend`; ein eigener, noch strengerer Maßstab ist nicht modelliert (Frage an die Projektleitung, ob er dazukommen soll).
 * Die Lehre des EGMR zu den Merkmalen im Einzelnen (unterschiedlich strenge Maßstäbe je Merkmal, „Status“ als persönliches Merkmal), mittelbare
   Diskriminierung, Beweislast, positive Maßnahmen. Protokoll Nr. 12 (allgemeines Diskriminierungsverbot): im RIS nicht gefunden, ob Österreich
   es ratifiziert hat, ist nicht geprüft.
@@ -133,14 +153,18 @@ inductive Anknuepfung where
       Differenzierung nicht als Verletzung des Art 14 EMRK zu erweisen (G230/2021: „eine am Geschlecht oder an der sexuellen Orientierung anknüpfende Differenzierung“). Eigene Anknüpfung
       statt `Merkmal`, weil `Merkmal` die geschlossene Aufzählung des Wortlauts ist. -/
   | sexuelleOrientierung
+  /-- Die ethnische Herkunft: nicht im Wortlaut des Art 14 genannt, aber nach dem EGMR eine Form der Rassendiskriminierung („Discrimination on account of a person’s ethnic origin is a form of racial discrimination“, Nr. 27996/06 und 34836/06, Rn 43; ebenso
+      Nr. 55762/00 und 55974/00, Rn 56) und so vom VfGH verstanden (E2977/2021). Eigene Anknüpfung statt `Merkmal`, weil `Merkmal` die geschlossene Aufzählung des Wortlauts ist; Status und Maßstab wie die „Rasse“. -/
+  | ethnischeHerkunft
   /-- Ein nicht genanntes Merkmal; die Wertung sagt, ob es ein „sonstiger Status“ im Sinn des Art 14 ist. -/
   | sonstigerStatus (istStatus : Wertung)
   deriving DecidableEq, Repr
 
-/-- Die Statuseigenschaft der Anknüpfung: ein genanntes Merkmal und die sexuelle Orientierung (G230/2021) sind ein Status (`ja`), sonst entscheidet die Wertung. -/
+/-- Die Statuseigenschaft der Anknüpfung: ein genanntes Merkmal, die sexuelle Orientierung (G230/2021) und die ethnische Herkunft (EGMR) sind ein Status (`ja`), sonst entscheidet die Wertung. -/
 def Anknuepfung.statusWertung : Anknuepfung → Wertung
   | .genannt _ => .ja
   | .sexuelleOrientierung => .ja
+  | .ethnischeHerkunft => .ja
   | .sonstigerStatus w => w
 
 /-- Maßstab der Rechtfertigung. -/
@@ -151,10 +175,11 @@ inductive Massstab where
   | ungeklaert
   deriving DecidableEq, Repr
 
-/-- Der Maßstab nach der Anknüpfung: besonders schwerwiegende Gründe für die genannten Merkmale und die sexuelle Orientierung (G230/2021), sonst ungeklärt. -/
+/-- Der Maßstab nach der Anknüpfung: besonders schwerwiegende Gründe für die genannten Merkmale, die sexuelle Orientierung (G230/2021) und die ethnische Herkunft (wie die Rasse), sonst ungeklärt. -/
 def Anknuepfung.massstab : Anknuepfung → Massstab
   | .genannt _ => .besondersSchwerwiegend
   | .sexuelleOrientierung => .besondersSchwerwiegend
+  | .ethnischeHerkunft => .besondersSchwerwiegend
   | .sonstigerStatus _ => .ungeklaert
 
 /-- Ein Sachverhalt für Art 14 EMRK. -/
@@ -281,6 +306,25 @@ theorem sexuelle_orientierung_erlaubt_streng :
     pruefe { beispiel with anknuepfung := .sexuelleOrientierung, vergleichbar := .offen } = .offen .vergleichbarkeit := by
   decide
 
+/-- **Die ethnische Herkunft verhält sich wie die „Rasse“ (EGMR, VfGH E2977/2021):** Sie ist ein Status und hat den strengen Maßstab; das Ergebnis ist bei jedem Sachverhalt dasselbe wie bei der Rasse. -/
+theorem ethnische_herkunft_wie_rasse (s : Sachverhalt) :
+    pruefe { s with anknuepfung := .ethnischeHerkunft } = pruefe { s with anknuepfung := .genannt .rasse } := by
+  obtain ⟨k, a, d, v, r⟩ := s
+  simp [pruefe, Anknuepfung.statusWertung, Anknuepfung.massstab]
+
+/-- Die ethnische Herkunft an den Grenzen: bejahte Rechtfertigung ist `erlaubt` mit dem strengen Maßstab, verneinte `verboten`, offene `offen`; ohne Konventionsrecht `nichtBetroffen`; ohne Differenzierung `nichtBetroffen`;
+    offenes Konventionsrecht oder offene Vergleichbarkeit `offen` (nie `offen .status`, denn der Status steht fest). Die Strenge der Rn 44 des EGMR (keine Rechtfertigung bei ausschließlicher oder entscheidender Anknüpfung) liegt in der Wertung `rechtfertigung`,
+    die der Aufrufer setzt, nicht im Modell. -/
+theorem ethnische_herkunft_erlaubt_streng :
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, rechtfertigung := .ja } = .erlaubt .besondersSchwerwiegend ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, rechtfertigung := .nein } = .verboten ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, rechtfertigung := .offen } = .offen .rechtfertigung ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, konventionsrecht := .nein } = .nichtBetroffen .keinKonventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, differenziert := false } = .nichtBetroffen .keineDifferenzierung ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, konventionsrecht := .offen } = .offen .konventionsrecht ∧
+    pruefe { beispiel with anknuepfung := .ethnischeHerkunft, vergleichbar := .offen } = .offen .vergleichbarkeit := by
+  decide
+
 /-- Nicht-Leerheit: `erlaubt` mit dem strengen Maßstab (genanntes Merkmal), mit dem ungeklärten (sonstiger Status), `verboten`, jede
     Unanwendbarkeit und jedes `offen` sind erreichbar. -/
 example :
@@ -316,6 +360,7 @@ def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
   (match s.anknuepfung, s'.anknuepfung with
    | .genannt m, .genannt m' => m = m'
    | .sexuelleOrientierung, .sexuelleOrientierung => True
+   | .ethnischeHerkunft, .ethnischeHerkunft => True
    | .sonstigerStatus w, .sonstigerStatus w' => Wertung.Verfeinert w w'
    | _, _ => False)
 
@@ -345,9 +390,10 @@ theorem pruefe_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s') (hb : 
   obtain ⟨h1, h2, h3, h4, h5⟩ := h
   simp only at h1 h2 h3 h4 h5
   subst h2
-  rcases a with m | _ | w <;> rcases a' with m' | _ | w' <;> simp only [] at h5
+  rcases a with m | _ | _ | w <;> rcases a' with m' | _ | _ | w' <;> simp only [] at h5
   · subst h5
     exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
+  · exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
   · exact kern_bestimmt_bleibt h1 (Wertung.verfeinert_refl _) h3 h4 hb
   · exact kern_bestimmt_bleibt h1 h5 h3 h4 hb
 

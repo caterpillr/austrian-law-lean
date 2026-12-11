@@ -120,11 +120,11 @@ theorem jovan_klagsverband :
   decide
 
 /-- Brücke: Die ethnische Zugehörigkeit des GlBG entspricht (Lesart) der ethnischen Herkunft des BVG; der übertragene Sachverhalt trägt nur das Merkmal und die Unterscheidung und bleibt beim „alleinigen Grund“ offen,
-    nach Art 14 EMRK beim Status; nie „erlaubt“ oder „verboten“. -/
+    nach Art 14 EMRK bei der Rechtfertigung (der Status steht seit AP 208 fest: ethnische Herkunft als Form der Rassendiskriminierung, `EMRK.Diskriminierung.Anknuepfung.ethnischeHerkunft`); nie „erlaubt“ oder „verboten“. -/
 theorem brueckenfall :
     GlBG.Verfassung.bvgMerkmal .ethnischeZugehoerigkeit = some .ethnischeHerkunft ∧
     BVG.Gleichheit.pruefe (GlBG.Verfassung.bvgSachverhalt .ethnischeZugehoerigkeit true true .ja) = .offen .alleinigerGrund ∧
-    EMRK.Diskriminierung.pruefe (GlBG.Verfassung.emrkSachverhalt .ethnischeZugehoerigkeit .ja true .ja) = .offen .status := by
+    EMRK.Diskriminierung.pruefe (GlBG.Verfassung.emrkSachverhalt .ethnischeZugehoerigkeit .ja true .ja) = .offen .rechtfertigung := by
   decide
 
 end AustrianLawLean.Faelle.WohnungLokalBelaestigung

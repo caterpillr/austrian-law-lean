@@ -83,14 +83,21 @@ Beim Bundesverwaltungsgericht gibt es schon viele Erkenntnisse zu § 6 (Abfrage 
   Exaktheit sind bewiesen (`geheim_entschieden`, `geheim_monoton`, `geheim_bestimmt_bleibt`,
   `geheim_exakt`).
 
-**Annahmen:** Die Tatbestände des § 6 Abs 1 Z 1 bis 6 und Z 7 lit b bis e sowie `ueberwiegt`,
-`erforderlichUndVerhaeltnismaessig`, `gesetzlichAnderes`, `nurTeil` und `wettbewerb` (§ 13 Abs 2) sind
-`Bool`-Parameter; ob sie vorliegen und ob die Interessenabwägung (§ 6 Abs 1 letzter Satz; „im überwiegenden
-berechtigten Interesse eines anderen“ in Z 7) zugunsten der Geheimhaltung ausgeht, entscheidet der Aufrufer (das Modell rechnet die Abwägung
-nicht). Nur Z 7 lit a (`Z7.personenbezogen`) trägt mit `DSG.Grundrecht.Datum` dreiwertige Wertungen
-(`Grundlagen.Wertung.Wertung`, Voreinstellung `offen`) und wird über `Z7.interesseBetroffen`,
-`Z7.erfuellt` und `Lage.grundVorhanden` dreiwertig nach Kleene bis zum Ausgang `Ergebnis.offen`
-durchgereicht.
+* **Offene Abwägung (AP 208, Issue #750; `erforderlichkeit_offen_nie_frei`, `beispiele_abwaegung_offen`, `geheim_monoton`):** Die Abwägung
+  nach § 6 Abs 1 Z 7 („im überwiegenden berechtigten Interesse“, `Z7.ueberwiegt`), die Erforderlichkeit und
+  Verhältnismäßigkeit (`Lage.erforderlichUndVerhaeltnismaessig`) und der Wettbewerbsschutz (`geheimPrivat`, § 13 Abs 2)
+  sind dreiwertige Wertungen (`Grundlagen.Wertung.Wertung`, Voreinstellung `offen`) statt `Bool`. Ist ein Grund
+  erfüllt und eine dieser Wertungen offen (ohne `gesetzlichAnderes`), liefert `geheim` `Ergebnis.offen`, nie
+  `Ergebnis.frei` und nie `Ergebnis.geheim`; ein feststehender Mangel (kein Grund, `nein` bei `ueberwiegt` oder
+  Erforderlichkeit, `gesetzlichAnderes`) schlägt `offen`. Bei `ja` und `nein` rechnet das Modell wie mit dem früheren
+  `true` und `false`.
+
+**Annahmen:** Die Tatbestände des § 6 Abs 1 Z 1 bis 6 und Z 7 lit b bis e sowie `gesetzlichAnderes` und `nurTeil` sind
+`Bool`-Parameter; ob sie vorliegen, entscheidet der Aufrufer. Die Interessenabwägung (§ 6 Abs 1 letzter Satz; „im überwiegenden
+berechtigten Interesse eines anderen“ in Z 7), die Erforderlichkeit und Verhältnismäßigkeit und der Wettbewerbsschutz
+(§ 13 Abs 2) sind dreiwertige Wertungen als Eingabe des Aufrufers (das Modell rechnet die Abwägung nicht). Z 7 lit a
+(`Z7.personenbezogen`) trägt mit `DSG.Grundrecht.Datum` dreiwertige Wertungen und wird über `Z7.interesseBetroffen`,
+`Z7.erfuellt` und `Lage.grundVorhanden` dreiwertig nach Kleene bis zum Ausgang `Ergebnis.offen` durchgereicht.
 
 ## Nicht modelliert
 
@@ -121,9 +128,9 @@ structure Z7 where
   redaktionsgeheimnis : Bool := false
   /-- Lit e: Rechte am geistigen Eigentum betroffener Personen. -/
   geistigesEigentum : Bool := false
-  /-- Ergebnis der Abwägung (§ 6 Abs 1 letzter Satz): das Geheimhaltungsinteresse des anderen
-      überwiegt. Parameter. -/
-  ueberwiegt : Bool := false
+  /-- Ergebnis der Abwägung (§ 6 Abs 1 Z 7 „im überwiegenden berechtigten Interesse eines anderen“ und letzter Satz): Das Geheimhaltungsinteresse
+      des anderen überwiegt. Wertung (unbestimmter Rechtsbegriff), Voreinstellung `Wertung.offen`; `offen` heißt: nicht entschieden (AP 208, Issue #750). -/
+  ueberwiegt : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Informationsordnung auf `Z7`: verfeinert `personenbezogen` (bei `some d` / `some d'` über
@@ -137,13 +144,14 @@ def Z7.Verfeinert (z z' : Z7) : Prop :=
   z.bankgeheimnis = z'.bankgeheimnis ∧
   z.redaktionsgeheimnis = z'.redaktionsgeheimnis ∧
   z.geistigesEigentum = z'.geistigesEigentum ∧
-  z.ueberwiegt = z'.ueberwiegt
+  Wertung.Verfeinert z.ueberwiegt z'.ueberwiegt
 
-/-- Alle Wertungsfelder in `Z7` (nämlich das optionale `Grundrecht.Datum`) sind entschieden. -/
+/-- Alle Wertungsfelder in `Z7` (das optionale `Grundrecht.Datum` und die Abwägung `ueberwiegt`) sind entschieden. -/
 def Z7.entschieden (z : Z7) : Prop :=
-  match z.personenbezogen with
-  | none => True
-  | some d => d.entschieden
+  (match z.personenbezogen with
+    | none => True
+    | some d => d.entschieden) ∧
+  z.ueberwiegt ≠ .offen
 
 /-- § 6 Abs 1 Z 7: Ein Interesse im Sinn der lit a bis e ist betroffen (Kleene-Verknüpfung). Lit a
     richtet sich nach `Grundrecht.interesseBesteht` (§ 1 Abs 1 DSG): besteht ein schutzwürdiges Interesse
@@ -158,9 +166,9 @@ def Z7.interesseBetroffen (z : Z7) : Wertung :=
     (Wertung.ofBool (z.geschaeftsgeheimnis || z.bankgeheimnis || z.redaktionsgeheimnis || z.geistigesEigentum))
 
 /-- § 6 Abs 1 Z 7: Der Tatbestand liegt vor, wenn ein Interesse betroffen ist und es überwiegt
-    (Kleene-„und“). -/
+    (Kleene-„und“; ist die Abwägung `ueberwiegt` offen, bleibt der Tatbestand offen, außer kein Interesse ist betroffen). -/
 def Z7.erfuellt (z : Z7) : Wertung :=
-  Wertung.und z.interesseBetroffen (Wertung.ofBool z.ueberwiegt)
+  Wertung.und z.interesseBetroffen z.ueberwiegt
 
 /-- Die Lage zu § 6 IFG. -/
 structure Lage where
@@ -178,8 +186,9 @@ structure Lage where
   wirtschaftlicherSchaden : Bool := false
   /-- Z 7: überwiegendes berechtigtes Interesse eines anderen. -/
   z7 : Z7 := {}
-  /-- Abs 1 am Ende: Die Geheimhaltung ist erforderlich und verhältnismäßig. -/
-  erforderlichUndVerhaeltnismaessig : Bool := false
+  /-- Abs 1 am Ende: Die Geheimhaltung ist erforderlich und verhältnismäßig. Wertung (unbestimmter Rechtsbegriff, Verhältnismäßigkeitsprüfung),
+      Voreinstellung `Wertung.offen` (AP 208, Issue #750). -/
+  erforderlichUndVerhaeltnismaessig : Wertung := .offen
   /-- Abs 1 am Ende: Gesetzlich ist anderes bestimmt (etwa eine Veröffentlichungs- oder
       Auskunftspflicht). -/
   gesetzlichAnderes : Bool := false
@@ -197,12 +206,12 @@ def Lage.Verfeinert (l l' : Lage) : Prop :=
   l.entscheidungsvorbereitung = l'.entscheidungsvorbereitung ∧
   l.wirtschaftlicherSchaden = l'.wirtschaftlicherSchaden ∧
   l.z7.Verfeinert l'.z7 ∧
-  l.erforderlichUndVerhaeltnismaessig = l'.erforderlichUndVerhaeltnismaessig ∧
+  Wertung.Verfeinert l.erforderlichUndVerhaeltnismaessig l'.erforderlichUndVerhaeltnismaessig ∧
   l.gesetzlichAnderes = l'.gesetzlichAnderes ∧
   l.nurTeil = l'.nurTeil
 
-/-- Alle Wertungsfelder einer `Lage` sind entschieden. -/
-def Lage.entschieden (l : Lage) : Prop := l.z7.entschieden
+/-- Alle Wertungsfelder einer `Lage` sind entschieden (`z7` samt Abwägung und `erforderlichUndVerhaeltnismaessig`). -/
+def Lage.entschieden (l : Lage) : Prop := l.z7.entschieden ∧ l.erforderlichUndVerhaeltnismaessig ≠ .offen
 
 /-- Der Ausgang der Prüfung nach § 6. -/
 inductive Ergebnis where
@@ -212,8 +221,8 @@ inductive Ergebnis where
   | geheim
   /-- Nur ein Teil unterliegt der Geheimhaltung (§ 6 Abs 2). -/
   | teilweise
-  /-- Eine entscheidungserhebliche Wertung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG ist offen;
-      weder Freigabe noch Geheimhaltung steht fest. -/
+  /-- Eine entscheidungserhebliche Wertung ist offen (Datenschutz nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG, die Abwägung nach Z 7 und die Erforderlichkeit und Verhältnismäßigkeit
+      nach dem letzten Satz des Abs 1, bei Privaten der Wettbewerbsschutz nach § 13 Abs 2); weder Freigabe noch Geheimhaltung steht fest. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -230,21 +239,30 @@ def Lage.grundVorhanden (l : Lage) : Wertung :=
 
 /-- § 6 Abs 1 und 2 IFG: Geheimhaltung, wenn ein Tatbestand vorliegt, die Geheimhaltung erforderlich und
     verhältnismäßig ist und gesetzlich nichts anderes bestimmt ist; trifft das nur auf einen Teil zu,
-    ist nur dieser geheim (`teilweise`). Ist `l.grundVorhanden = Wertung.offen` (wegen offener Wertung in
-    `DSG.Grundrecht.Datum`), bleibt das Ergebnis `Ergebnis.offen`, nie `Ergebnis.frei`. -/
+    ist nur dieser geheim (`teilweise`). Tatbestand (`l.grundVorhanden`) und Erforderlichkeit
+    (`erforderlichUndVerhaeltnismaessig`) verknüpft die Kleene-„und“: Ein feststehendes `nein` auf einer Seite gibt `frei`, auch wenn die andere offen
+    ist (ein feststehender Mangel schlägt Offen); ist keine Seite `nein` und eine offen, bleibt das Ergebnis `Ergebnis.offen`, nie `Ergebnis.frei`. -/
 def geheim (l : Lage) : Ergebnis :=
-  if !l.erforderlichUndVerhaeltnismaessig || l.gesetzlichAnderes then .frei
-  else match l.grundVorhanden with
+  if l.gesetzlichAnderes then .frei
+  else match Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig with
     | .ja => if l.nurTeil then .teilweise else .geheim
     | .nein => .frei
     | .offen => .offen
 
 /-- § 13 Abs 2 IFG: Für Private zusätzlich Geheimhaltung zur Abwehr einer Beeinträchtigung der
-    Wettbewerbsfähigkeit (`wettbewerb`, Parameter: erforderlich). Ob der Wettbewerbsschutz nur einen Teil
-    trifft, bestimmt wieder `nurTeil`. Bei `wettbewerb = true` steht die Geheimhaltung auch bei offenem
-    §-6-Tatbestand fest. -/
-def geheimPrivat (l : Lage) (wettbewerb : Bool) : Ergebnis :=
-  if wettbewerb then (if l.nurTeil then .teilweise else .geheim) else geheim l
+    Wettbewerbsfähigkeit (`wettbewerb`, Wertung: ist die Geheimhaltung dazu erforderlich?). Ob der Wettbewerbsschutz nur einen Teil
+    trifft, bestimmt wieder `nurTeil`. Bei `wettbewerb = .ja` steht die Geheimhaltung auch bei offenem §-6-Tatbestand fest; bei `.nein` entscheidet allein
+    `geheim`; bei `.offen` steht sie fest, wenn schon `geheim` sie ergibt (`geheim` oder `teilweise`, derselbe Ausgang wie bei `.ja`), sonst ist das Ergebnis `offen`
+    (auch bei `geheim l = frei`: der Wettbewerbsschutz könnte sie noch begründen). -/
+def geheimPrivat (l : Lage) (wettbewerb : Wertung) : Ergebnis :=
+  match wettbewerb with
+  | .ja => if l.nurTeil then .teilweise else .geheim
+  | .nein => geheim l
+  | .offen =>
+    match geheim l with
+    | .geheim => .geheim
+    | .teilweise => .teilweise
+    | _ => .offen
 
 /-- Befund: Ohne einen Tatbestand (`grundVorhanden = Wertung.nein`) ist die Information frei
     (VwGH Ra 2026/09/0019). -/
@@ -253,13 +271,16 @@ theorem ohne_grund_keine_geheimhaltung (l : Lage) (h : l.grundVorhanden = .nein)
   unfold geheim
   split
   · rfl
-  · simp [h]
+  · simp [h, Wertung.und]
 
-/-- Befund: Ein Tatbestand allein genügt nicht; fehlt „erforderlich und verhältnismäßig“, ist die
-    Information frei. -/
-theorem grund_ohne_erforderlichkeit_frei (l : Lage) (h : l.erforderlichUndVerhaeltnismaessig = false) :
+/-- Befund: Ein Tatbestand allein genügt nicht; ist die Geheimhaltung nicht erforderlich und verhältnismäßig (`nein`), ist die
+    Information frei, auch wenn der Tatbestand offen ist. -/
+theorem grund_ohne_erforderlichkeit_frei (l : Lage) (h : l.erforderlichUndVerhaeltnismaessig = .nein) :
     geheim l = .frei := by
-  simp [geheim, h]
+  unfold geheim
+  split
+  · rfl
+  · cases l.grundVorhanden <;> simp [h, Wertung.und]
 
 /-- Befund: Bestimmt ein Gesetz etwas anderes, ist die Information frei. -/
 theorem gesetzlich_anderes_frei (l : Lage) (h : l.gesetzlichAnderes = true) : geheim l = .frei := by
@@ -271,34 +292,48 @@ theorem teil_nie_ganz (l : Lage) (h : l.nurTeil = true) : geheim l ≠ .geheim :
   rw [h]
   split
   · decide
-  · cases l.grundVorhanden <;> decide
+  · cases Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig <;> decide
+
+/-- Hilfssatz: Ein ganz geheimes Ergebnis gibt es nur ohne `nurTeil`. -/
+theorem geheim_geheim_nurTeil (l : Lage) (h : geheim l = .geheim) : l.nurTeil = false := by
+  unfold geheim at h
+  split at h
+  · cases h
+  · cases hu : Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig <;> simp_all
+
+/-- Hilfssatz: Ein teilweise geheimes Ergebnis gibt es nur mit `nurTeil`. -/
+theorem geheim_teilweise_nurTeil (l : Lage) (h : geheim l = .teilweise) : l.nurTeil = true := by
+  unfold geheim at h
+  split at h
+  · cases h
+  · cases hu : Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig <;> simp_all
 
 /-- Befund: Allgemein verfügbare personenbezogene Daten tragen allein keinen Geheimhaltungsgrund nach
-    Z 7 lit a (§ 1 Abs 1 Satz 2 DSG), auch wenn die übrigen Felder von `Grundrecht.Datum` offen sind. -/
-theorem allgemein_verfuegbare_daten_kein_grund (d : Grundrecht.Datum) (h : d.allgemeinVerfuegbar = .ja) :
-    ({ personenbezogen := some d, ueberwiegt := true } : Z7).erfuellt = .nein := by
+    Z 7 lit a (§ 1 Abs 1 Satz 2 DSG), auch wenn die übrigen Felder von `Grundrecht.Datum` offen sind und gleichgültig, wie die Abwägung ausgeht. -/
+theorem allgemein_verfuegbare_daten_kein_grund (d : Grundrecht.Datum) (h : d.allgemeinVerfuegbar = .ja) (w : Wertung) :
+    ({ personenbezogen := some d, ueberwiegt := w } : Z7).erfuellt = .nein := by
   have hi : Grundrecht.interesseBesteht d = .nein := by
     unfold Grundrecht.interesseBesteht
     rw [h]
     cases d.schutzwuerdigesInteresse <;> cases d.nichtRueckfuehrbar <;> rfl
   simp [Z7.erfuellt, Z7.interesseBetroffen, hi, Wertung.ofBool, Wertung.oder, Wertung.und]
 
-/-- Befund: Wer nach § 6 geheim hält (oder eine offene Datenschutz-Wertung hat), ist als Privater
+/-- Befund: Wer nach § 6 geheim hält (oder eine offene Wertung hat), ist als Privater
     (§ 13 Abs 2) nie `frei`. -/
-theorem private_nie_weniger_geheim (l : Lage) (w : Bool) (h : geheim l ≠ .frei) :
+theorem private_nie_weniger_geheim (l : Lage) (w : Wertung) (h : geheim l ≠ .frei) :
     geheimPrivat l w ≠ .frei := by
   unfold geheimPrivat
-  split
-  · split <;> simp
+  cases w
+  · cases l.nurTeil <;> simp
   · exact h
+  · cases hg : geheim l <;> simp_all
 
 /-- Befund: Der Wettbewerbsschutz macht die Information stets zumindest teilweise geheim. -/
-theorem wettbewerb_macht_geheim (l : Lage) : geheimPrivat l true ≠ .frei := by
+theorem wettbewerb_macht_geheim (l : Lage) : geheimPrivat l .ja ≠ .frei := by
   unfold geheimPrivat
-  simp
-  split <;> simp
+  cases l.nurTeil <;> simp
 
-/-! ### Verhaltenserhalt, Monotonie und Exaktheit (AP 177) -/
+/-! ### Verhaltenserhalt, Monotonie und Exaktheit (AP 177, AP 208) -/
 
 /-- **Satz (Monotonie, `Z7.interesseBetroffen`).** -/
 theorem Z7.interesseBetroffen_monoton {z z' : Z7} (h : z.Verfeinert z') :
@@ -317,8 +352,7 @@ theorem Z7.erfuellt_monoton {z z' : Z7} (h : z.Verfeinert z') :
   have hi := Z7.interesseBetroffen_monoton h
   obtain ⟨_, _, _, _, _, hu⟩ := h
   unfold Z7.erfuellt
-  rw [← hu]
-  exact Wertung.und_mono hi (Wertung.verfeinert_refl _)
+  exact Wertung.und_mono hi hu
 
 /-- **Satz (Monotonie, `Lage.grundVorhanden`).** -/
 theorem Lage.grundVorhanden_monoton {l l' : Lage} (h : l.Verfeinert l') :
@@ -328,8 +362,9 @@ theorem Lage.grundVorhanden_monoton {l l' : Lage} (h : l.Verfeinert l') :
   rw [← h1, ← h2, ← h3, ← h4, ← h5, ← h6]
   exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Z7.erfuellt_monoton hz7)
 
-/-- **Satz (Verhaltenserhalt, `geheim`):** Bei entschiedenen Wertungsfeldern in `Lage` liefert `geheim`
-    nie `Ergebnis.offen` und stimmt exakt mit der Bool-Logik (`interesseBesteht d == .ja`) überein. -/
+/-- **Satz (Verhaltenserhalt, `geheim`):** Bei entschiedenen Wertungsfeldern in `Lage` (auch `ueberwiegt` und `erforderlichUndVerhaeltnismaessig`)
+    liefert `geheim` nie `Ergebnis.offen` und stimmt exakt mit der früheren Bool-Logik überein (`ja` wie `true`, `nein` wie `false`;
+    `interesseBesteht d == .ja`). -/
 theorem geheim_entschieden (l : Lage) (he : l.entschieden) :
     geheim l ≠ .offen ∧
     geheim l =
@@ -339,28 +374,39 @@ theorem geheim_entschieden (l : Lage) (he : l.entschieden) :
                 | none => false
                 | some d => Grundrecht.interesseBesteht d == .ja)
                || l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
-               || l.z7.geistigesEigentum) && l.z7.ueberwiegt))
-          && l.erforderlichUndVerhaeltnismaessig && !l.gesetzlichAnderes
+               || l.z7.geistigesEigentum) && (l.z7.ueberwiegt == .ja)))
+          && (l.erforderlichUndVerhaeltnismaessig == .ja) && !l.gesetzlichAnderes
        then (if l.nurTeil then .teilweise else .geheim)
        else .frei) := by
+  unfold Lage.entschieden Z7.entschieden at he
+  obtain ⟨⟨hd, hue⟩, hef⟩ := he
   have hp : (match l.z7.personenbezogen with
       | none => Wertung.nein
       | some d => Grundrecht.interesseBesteht d) =
       Wertung.ofBool (match l.z7.personenbezogen with
         | none => false
         | some d => Grundrecht.interesseBesteht d == .ja) := by
-    unfold Lage.entschieden Z7.entschieden at he
     cases hpb : l.z7.personenbezogen with
     | none => rfl
     | some d =>
-        rw [hpb] at he
-        obtain ⟨hs, ha, hn⟩ := he
+        rw [hpb] at hd
+        obtain ⟨hs, ha, hn⟩ := hd
         unfold Grundrecht.interesseBesteht
         dsimp only
         cases h1 : d.schutzwuerdigesInteresse <;> cases h2 : d.allgemeinVerfuegbar <;>
           cases h3 : d.nichtRueckfuehrbar
         all_goals (try (simp_all; done))
         all_goals rfl
+  have hu : l.z7.ueberwiegt = Wertung.ofBool (l.z7.ueberwiegt == .ja) := by
+    cases h : l.z7.ueberwiegt
+    · rfl
+    · rfl
+    · exact absurd h hue
+  have hr : l.erforderlichUndVerhaeltnismaessig = Wertung.ofBool (l.erforderlichUndVerhaeltnismaessig == .ja) := by
+    cases h : l.erforderlichUndVerhaeltnismaessig
+    · rfl
+    · rfl
+    · exact absurd h hef
   have hgv : l.grundVorhanden =
       Wertung.ofBool (l.aussenpolitik || l.nationaleSicherheit || l.landesverteidigung
         || l.oeffentlicheOrdnung || l.entscheidungsvorbereitung || l.wirtschaftlicherSchaden
@@ -368,22 +414,36 @@ theorem geheim_entschieden (l : Lage) (he : l.entschieden) :
               | none => false
               | some d => Grundrecht.interesseBesteht d == .ja)
              || l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
-             || l.z7.geistigesEigentum) && l.z7.ueberwiegt)) := by
+             || l.z7.geistigesEigentum) && (l.z7.ueberwiegt == .ja))) := by
     unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
-    rw [hp, (Wertung.bool_vertraeglich _ _).2.1, (Wertung.bool_vertraeglich _ _).1,
+    rw [hp]
+    conv => lhs; rw [hu]
+    rw [(Wertung.bool_vertraeglich _ _).2.1, (Wertung.bool_vertraeglich _ _).1,
         (Wertung.bool_vertraeglich _ _).2.1]
     simp only [Bool.or_assoc]
+  obtain ⟨B, hB, hBeq⟩ : ∃ B : Bool, l.grundVorhanden = Wertung.ofBool B ∧
+      B = (l.aussenpolitik || l.nationaleSicherheit || l.landesverteidigung || l.oeffentlicheOrdnung
+        || l.entscheidungsvorbereitung || l.wirtschaftlicherSchaden
+        || (((match l.z7.personenbezogen with
+              | none => false
+              | some d => Grundrecht.interesseBesteht d == .ja)
+             || l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
+             || l.z7.geistigesEigentum) && (l.z7.ueberwiegt == .ja))) := ⟨_, hgv, rfl⟩
+  obtain ⟨R, hRr, hReq⟩ : ∃ R : Bool, l.erforderlichUndVerhaeltnismaessig = Wertung.ofBool R ∧
+      R = (l.erforderlichUndVerhaeltnismaessig == .ja) := ⟨_, hr, rfl⟩
+  rw [← hBeq, ← hReq]
   unfold geheim
-  rw [hgv]
-  cases l.erforderlichUndVerhaeltnismaessig <;> cases l.gesetzlichAnderes <;>
-    cases (l.aussenpolitik || l.nationaleSicherheit || l.landesverteidigung || l.oeffentlicheOrdnung
-      || l.entscheidungsvorbereitung || l.wirtschaftlicherSchaden
-      || (((match l.z7.personenbezogen with
-            | none => false
-            | some d => Grundrecht.interesseBesteht d == .ja)
-           || l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
-           || l.z7.geistigesEigentum) && l.z7.ueberwiegt)) <;>
-    cases l.nurTeil <;> simp [Wertung.ofBool]
+  rw [hB, hRr, (Wertung.bool_vertraeglich _ _).1]
+  cases l.gesetzlichAnderes <;> cases B <;> cases R <;> cases l.nurTeil <;> simp [Wertung.ofBool]
+
+/-- Befund (AP 208, Issue #750): Ist die Erforderlichkeit und Verhältnismäßigkeit offen, ohne dass der Grund fehlt oder gesetzlich anderes bestimmt ist,
+    ist die Information nie `frei` (und nie sicher geheim): das Ergebnis ist `Ergebnis.offen`. -/
+theorem erforderlichkeit_offen_nie_frei (l : Lage) (hg : l.gesetzlichAnderes = false)
+    (hv : l.grundVorhanden ≠ .nein) (he : l.erforderlichUndVerhaeltnismaessig = .offen) :
+    geheim l = .offen := by
+  unfold geheim
+  rw [hg, he]
+  cases h : l.grundVorhanden <;> simp_all [Wertung.und]
 
 /-- **Satz (Monotonie, `geheim`):** Verfeinert `l'` die Lage `l`, verfeinert `geheim l'` das Ergebnis
     `geheim l`. -/
@@ -391,21 +451,81 @@ theorem geheim_monoton {l l' : Lage} (h : l.Verfeinert l') :
     Ergebnis.Verfeinert (geheim l) (geheim l') := by
   have hgv := Lage.grundVorhanden_monoton h
   obtain ⟨_, _, _, _, _, _, _, herf, hges, hteil⟩ := h
+  have hu := Wertung.und_mono hgv herf
   unfold geheim
-  rw [← herf, ← hges, ← hteil]
-  cases (!l.erforderlichUndVerhaeltnismaessig || l.gesetzlichAnderes)
+  rw [← hges, ← hteil]
+  cases l.gesetzlichAnderes
   · simp only [Bool.false_eq_true, ↓reduceIte]
-    cases h1 : l.grundVorhanden <;> cases h2 : l'.grundVorhanden <;>
+    cases h1 : Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig <;>
+      cases h2 : Wertung.und l'.grundVorhanden l'.erforderlichUndVerhaeltnismaessig <;>
       simp_all [Ergebnis.Verfeinert, Wertung.Verfeinert]
   · simp [Ergebnis.Verfeinert]
 
 /-- **Satz (bestimmt bleibt bestimmt, `geheim`):** Steht `geheim l` fest (`≠ Ergebnis.offen`), ändert
-    keine Verfeinerung der DSG-Wertungen das Ergebnis. -/
+    keine Verfeinerung der Wertungen das Ergebnis. -/
 theorem geheim_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l') (hb : geheim l ≠ .offen) :
     geheim l' = geheim l := by
   rcases geheim_monoton h with ho | heq
   · exact absurd ho hb
   · exact heq.symm
+
+/-! #### Konstruktive Verfeinerung (Hilfsmittel der Exaktheit) -/
+
+/-- Hilfssatz: Eine Wertung aus einem `Bool` ist nie offen, `entscheideWertung` lässt sie also unverändert. -/
+theorem entscheideWertung_ofBool (b : Bool) (w : Wertung) :
+    Grundrecht.entscheideWertung (Wertung.ofBool b) w = Wertung.ofBool b := by
+  cases b <;> rfl
+
+/-- Entscheidet jede offene Wertung der Lage (das `Grundrecht.Datum`, die Abwägung `ueberwiegt` und `erforderlichUndVerhaeltnismaessig`) für `pos = true`
+    zugunsten der Geheimhaltung (`ja`, beim `Datum` so, dass das schutzwürdige Interesse besteht) und für `pos = false` dagegen (`nein`); entschiedene Wertungen bleiben. -/
+def Lage.verfeinere (l : Lage) (pos : Bool) : Lage :=
+  { l with
+    z7 := { l.z7 with
+      personenbezogen := l.z7.personenbezogen.map (fun d => d.verfeinere pos)
+      ueberwiegt := Grundrecht.entscheideWertung l.z7.ueberwiegt (if pos then .ja else .nein) }
+    erforderlichUndVerhaeltnismaessig :=
+      Grundrecht.entscheideWertung l.erforderlichUndVerhaeltnismaessig (if pos then .ja else .nein) }
+
+/-- `Lage.verfeinere` verfeinert die Lage. -/
+theorem Lage.verfeinere_verfeinert (l : Lage) (pos : Bool) : l.Verfeinert (l.verfeinere pos) := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨?_, rfl, rfl, rfl, rfl, ?_⟩, ?_, rfl, rfl⟩
+  · simp only [Lage.verfeinere]
+    cases h : l.z7.personenbezogen with
+    | none => simp
+    | some d => simpa using Grundrecht.Datum.verfeinere_verfeinert d pos
+  · exact Grundrecht.entscheideWertung_verfeinert _ _
+  · exact Grundrecht.entscheideWertung_verfeinert _ _
+
+/-- `Lage.verfeinere` entscheidet alle Wertungsfelder. -/
+theorem Lage.verfeinere_entschieden (l : Lage) (pos : Bool) : (l.verfeinere pos).entschieden := by
+  have hPos : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
+  refine ⟨⟨?_, Grundrecht.entscheideWertung_ne_offen _ _ hPos⟩, Grundrecht.entscheideWertung_ne_offen _ _ hPos⟩
+  simp only [Lage.verfeinere]
+  cases h : l.z7.personenbezogen with
+  | none => simp
+  | some d => simpa using Grundrecht.Datum.verfeinere_entschieden d pos
+
+/-- Der Tatbestand nach `Lage.verfeinere true` ist die zugunsten entschiedene Wertung des ursprünglichen. -/
+theorem Lage.grundVorhanden_verfeinere_ja (l : Lage) :
+    (l.verfeinere true).grundVorhanden = Grundrecht.entscheideWertung l.grundVorhanden .ja := by
+  unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
+  simp only [Lage.verfeinere, ↓reduceIte]
+  rw [Grundrecht.entscheideWertung_oder_ja, Grundrecht.entscheideWertung_und_ja, Grundrecht.entscheideWertung_oder_ja,
+    entscheideWertung_ofBool, entscheideWertung_ofBool]
+  cases hp : l.z7.personenbezogen with
+  | none => simp [Grundrecht.entscheideWertung]
+  | some d => simp [Grundrecht.interesseBesteht_verfeinere_ja]
+
+/-- Der Tatbestand nach `Lage.verfeinere false` ist die zulasten entschiedene Wertung des ursprünglichen. -/
+theorem Lage.grundVorhanden_verfeinere_nein (l : Lage) :
+    (l.verfeinere false).grundVorhanden = Grundrecht.entscheideWertung l.grundVorhanden .nein := by
+  unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
+  simp only [Lage.verfeinere, Bool.false_eq_true, ↓reduceIte]
+  rw [Grundrecht.entscheideWertung_oder_nein, Grundrecht.entscheideWertung_und_nein, Grundrecht.entscheideWertung_oder_nein,
+    entscheideWertung_ofBool, entscheideWertung_ofBool]
+  cases hp : l.z7.personenbezogen with
+  | none => simp [Grundrecht.entscheideWertung]
+  | some d => simp [Grundrecht.interesseBesteht_verfeinere_nein]
 
 /-- **Satz (Exaktheit, `geheim`):** Liefert `geheim l` den Ausgang `Ergebnis.offen`, existieren zwei
     vollständig entschiedene Verfeinerungen `l1` und `l2` mit verschiedenen bestimmten Ergebnissen
@@ -413,122 +533,152 @@ theorem geheim_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l') (hb : geheim 
 theorem geheim_exakt (l : Lage) (ho : geheim l = .offen) :
     ∃ l1 l2 : Lage, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧ l1.entschieden ∧ l2.entschieden ∧
       geheim l1 = (if l.nurTeil then .teilweise else .geheim) ∧ geheim l2 = .frei := by
-  have hcond : l.erforderlichUndVerhaeltnismaessig = true ∧ l.gesetzlichAnderes = false ∧
-      l.grundVorhanden = .offen := by
+  have hu : l.gesetzlichAnderes = false ∧
+      Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig = .offen := by
     unfold geheim at ho
-    cases herf : l.erforderlichUndVerhaeltnismaessig <;> cases hges : l.gesetzlichAnderes <;>
-      simp_all
-    cases hgv : l.grundVorhanden <;> simp_all
-    cases hnt : l.nurTeil <;> simp [hnt] at ho
-  obtain ⟨herf, hges, hgv⟩ := hcond
-  have hparts : (l.aussenpolitik || l.nationaleSicherheit || l.landesverteidigung || l.oeffentlicheOrdnung
-        || l.entscheidungsvorbereitung || l.wirtschaftlicherSchaden) = false ∧
-      l.z7.ueberwiegt = true ∧
-      (l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
-        || l.z7.geistigesEigentum) = false ∧
-      (match l.z7.personenbezogen with
-        | none => Wertung.nein
-        | some d => Grundrecht.interesseBesteht d) = .offen := by
-    unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen at hgv
-    cases hb1 : (l.aussenpolitik || l.nationaleSicherheit || l.landesverteidigung || l.oeffentlicheOrdnung
-        || l.entscheidungsvorbereitung || l.wirtschaftlicherSchaden) <;>
-      cases hu : l.z7.ueberwiegt <;>
-      cases hb2 : (l.z7.geschaeftsgeheimnis || l.z7.bankgeheimnis || l.z7.redaktionsgeheimnis
-        || l.z7.geistigesEigentum) <;>
-      cases hp : (match l.z7.personenbezogen with
-        | none => Wertung.nein
-        | some d => Grundrecht.interesseBesteht d) <;>
-      simp_all [Wertung.ofBool, Wertung.oder, Wertung.und]
-  obtain ⟨hb1, hu, hb2, hp⟩ := hparts
-  cases hpb : l.z7.personenbezogen with
-  | none => rw [hpb] at hp; cases hp
-  | some d =>
-      rw [hpb] at hp
-      obtain ⟨d1, d2, hd1, hd2, he1, he2, hi1, hi2⟩ := Grundrecht.interesseBesteht_exakt d hp
-      let l1 : Lage := { l with z7 := { l.z7 with personenbezogen := some d1 } }
-      let l2 : Lage := { l with z7 := { l.z7 with personenbezogen := some d2 } }
-      refine ⟨l1, l2,
-        ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨by simp [l1, hpb]; exact hd1, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩,
-        ⟨rfl, rfl, rfl, rfl, rfl, rfl, ⟨by simp [l2, hpb]; exact hd2, rfl, rfl, rfl, rfl, rfl⟩, rfl, rfl, rfl⟩,
-        he1, he2, ?_, ?_⟩
-      · have hgv1 : l1.grundVorhanden = .ja := by
-          unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
-          simp [l1, hb1, hu, hb2, hi1, Wertung.ofBool, Wertung.oder, Wertung.und]
-        unfold geheim
-        rw [hgv1]
-        simp [l1, herf, hges]
-      · have hgv2 : l2.grundVorhanden = .nein := by
-          unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
-          simp [l2, hb1, hu, hb2, hi2, Wertung.ofBool, Wertung.oder, Wertung.und]
-        unfold geheim
-        rw [hgv2]
-        simp [l2, herf, hges]
+    cases hg : l.gesetzlichAnderes
+    · refine ⟨rfl, ?_⟩
+      simp only [hg, Bool.false_eq_true, ↓reduceIte] at ho
+      cases hw : Wertung.und l.grundVorhanden l.erforderlichUndVerhaeltnismaessig with
+      | ja => rw [hw] at ho; cases hn : l.nurTeil <;> simp [hn] at ho
+      | nein => rw [hw] at ho; simp at ho
+      | offen => rfl
+    · simp [hg] at ho
+  refine ⟨l.verfeinere true, l.verfeinere false, l.verfeinere_verfeinert true, l.verfeinere_verfeinert false,
+    l.verfeinere_entschieden true, l.verfeinere_entschieden false, ?_, ?_⟩
+  · have e : Wertung.und (l.verfeinere true).grundVorhanden (l.verfeinere true).erforderlichUndVerhaeltnismaessig = .ja := by
+      rw [Lage.grundVorhanden_verfeinere_ja]
+      show Wertung.und _ (Grundrecht.entscheideWertung _ Wertung.ja) = _
+      rw [← Grundrecht.entscheideWertung_und_ja, hu.2]
+      rfl
+    unfold geheim
+    have hga : (l.verfeinere true).gesetzlichAnderes = false := hu.1
+    have hnt : (l.verfeinere true).nurTeil = l.nurTeil := rfl
+    rw [hga, e, hnt]
+    simp
+  · have e : Wertung.und (l.verfeinere false).grundVorhanden (l.verfeinere false).erforderlichUndVerhaeltnismaessig = .nein := by
+      rw [Lage.grundVorhanden_verfeinere_nein]
+      show Wertung.und _ (Grundrecht.entscheideWertung _ Wertung.nein) = _
+      rw [← Grundrecht.entscheideWertung_und_nein, hu.2]
+      rfl
+    unfold geheim
+    have hga : (l.verfeinere false).gesetzlichAnderes = false := hu.1
+    rw [hga, e]
+    simp
 
-/-- **Satz (Monotonie, `geheimPrivat`).** -/
-theorem geheimPrivat_monoton {l l' : Lage} (h : l.Verfeinert l') (w : Bool) :
-    Ergebnis.Verfeinert (geheimPrivat l w) (geheimPrivat l' w) := by
+/-- **Satz (Monotonie, `geheimPrivat`):** Verfeinern der Lage und der Wettbewerbs-Wertung verfeinert das Ergebnis. -/
+theorem geheimPrivat_monoton {l l' : Lage} (h : l.Verfeinert l') {w w' : Wertung} (hw : Wertung.Verfeinert w w') :
+    Ergebnis.Verfeinert (geheimPrivat l w) (geheimPrivat l' w') := by
+  have hm := geheim_monoton h
+  have hnt : l.nurTeil = l'.nurTeil := h.2.2.2.2.2.2.2.2.2
+  have h1 : geheim l = .geheim → l'.nurTeil = false := fun hg => hnt ▸ geheim_geheim_nurTeil l hg
+  have h2 : geheim l = .teilweise → l'.nurTeil = true := fun hg => hnt ▸ geheim_teilweise_nurTeil l hg
+  unfold Wertung.Verfeinert at hw
+  unfold Ergebnis.Verfeinert at hm ⊢
   unfold geheimPrivat
-  cases w
-  · exact geheim_monoton h
-  · obtain ⟨_, _, _, _, _, _, _, _, _, hteil⟩ := h
-    simp [hteil, Ergebnis.Verfeinert]
+  rcases hw with rfl | rfl
+  · cases w' <;> simp only [] <;>
+      (generalize geheim l = g at *; generalize geheim l' = g' at *
+       cases g <;> cases g' <;> simp_all)
+  · cases w
+    · simp [hnt]
+    · exact hm
+    · generalize geheim l = g at *; generalize geheim l' = g' at *
+      cases g <;> cases g' <;> simp_all
 
 /-- **Satz (bestimmt bleibt bestimmt, `geheimPrivat`).** -/
-theorem geheimPrivat_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l') (w : Bool)
-    (hb : geheimPrivat l w ≠ .offen) : geheimPrivat l' w = geheimPrivat l w := by
-  rcases geheimPrivat_monoton h w with ho | heq
+theorem geheimPrivat_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l') {w w' : Wertung} (hw : Wertung.Verfeinert w w')
+    (hb : geheimPrivat l w ≠ .offen) : geheimPrivat l' w' = geheimPrivat l w := by
+  rcases geheimPrivat_monoton h hw with ho | heq
   · exact absurd ho hb
   · exact heq.symm
 
-/-- **Satz (Exaktheit, `geheimPrivat`).** -/
-theorem geheimPrivat_exakt (l : Lage) (w : Bool) (ho : geheimPrivat l w = .offen) :
-    ∃ l1 l2 : Lage, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧ l1.entschieden ∧ l2.entschieden ∧
-      geheimPrivat l1 w = (if l.nurTeil then .teilweise else .geheim) ∧ geheimPrivat l2 w = .frei := by
-  cases w
-  · exact geheim_exakt l ho
-  · unfold geheimPrivat at ho
-    cases h : l.nurTeil <;> simp [h] at ho
+/-- **Satz (Exaktheit, `geheimPrivat`):** Liefert `geheimPrivat l w` den Ausgang `Ergebnis.offen`, existieren zwei vollständig entschiedene Verfeinerungen
+    der Lage und der Wettbewerbs-Wertung mit verschiedenen bestimmten Ergebnissen (`geheim`/`teilweise` einerseits und `frei` andererseits). -/
+theorem geheimPrivat_exakt (l : Lage) (w : Wertung) (ho : geheimPrivat l w = .offen) :
+    ∃ l1 l2 : Lage, ∃ w1 w2 : Wertung, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧ Wertung.Verfeinert w w1 ∧ Wertung.Verfeinert w w2 ∧
+      l1.entschieden ∧ l2.entschieden ∧ w1 ≠ .offen ∧ w2 ≠ .offen ∧
+      geheimPrivat l1 w1 = (if l.nurTeil then .teilweise else .geheim) ∧ geheimPrivat l2 w2 = .frei := by
+  cases w with
+  | ja => simp only [geheimPrivat] at ho; cases hn : l.nurTeil <;> simp [hn] at ho
+  | nein =>
+      obtain ⟨l1, l2, h1, h2, e1, e2, r1, r2⟩ := geheim_exakt l (by simpa [geheimPrivat] using ho)
+      exact ⟨l1, l2, .nein, .nein, h1, h2, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, e1, e2, by decide, by decide,
+        by simpa [geheimPrivat] using r1, by simpa [geheimPrivat] using r2⟩
+  | offen =>
+      have hg : geheim l = .offen ∨ geheim l = .frei := by
+        cases h : geheim l <;> simp_all [geheimPrivat]
+      rcases hg with hg | hg
+      · obtain ⟨l1, l2, h1, h2, e1, e2, r1, r2⟩ := geheim_exakt l hg
+        refine ⟨l1, l2, .ja, .nein, h1, h2, Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, e1, e2, by decide, by decide, ?_, ?_⟩
+        · have : l1.nurTeil = l.nurTeil := by
+            have := (h1 : l.Verfeinert l1); exact this.2.2.2.2.2.2.2.2.2.symm
+          simp [geheimPrivat, this]
+        · simpa [geheimPrivat] using r2
+      · refine ⟨l.verfeinere true, l.verfeinere false, .ja, .nein, l.verfeinere_verfeinert true, l.verfeinere_verfeinert false,
+          Wertung.offen_verfeinert _, Wertung.offen_verfeinert _, l.verfeinere_entschieden true, l.verfeinere_entschieden false,
+          by decide, by decide, ?_, ?_⟩
+        · simp [geheimPrivat, Lage.verfeinere]
+        · have := geheim_bestimmt_bleibt (l.verfeinere_verfeinert false) (by rw [hg]; decide)
+          simpa [geheimPrivat, hg] using this
 
 /-! ### Beispiele (alle Ausgänge) -/
 
 /-- Eine Information mit Geschäftsgeheimnis (Z 7 lit b), das überwiegt, ist geheim; mit dem
-    Zusatz „nur ein Teil“ teilweise; ohne Überwiegen frei; ohne Erforderlichkeit frei. -/
+    Zusatz „nur ein Teil“ teilweise; ohne Überwiegen frei; ohne Erforderlichkeit frei. Die Wertungen sind hier ausdrücklich entschieden. -/
 theorem beispiele_geheim :
-    let z : Z7 := { geschaeftsgeheimnis := true, ueberwiegt := true }
-    geheim { z7 := z, erforderlichUndVerhaeltnismaessig := true } = .geheim ∧
-    geheim { z7 := z, erforderlichUndVerhaeltnismaessig := true, nurTeil := true } = .teilweise ∧
-    geheim { z7 := { geschaeftsgeheimnis := true }, erforderlichUndVerhaeltnismaessig := true }
+    let z : Z7 := { geschaeftsgeheimnis := true, ueberwiegt := .ja }
+    geheim { z7 := z, erforderlichUndVerhaeltnismaessig := .ja } = .geheim ∧
+    geheim { z7 := z, erforderlichUndVerhaeltnismaessig := .ja, nurTeil := true } = .teilweise ∧
+    geheim { z7 := { geschaeftsgeheimnis := true, ueberwiegt := .nein }, erforderlichUndVerhaeltnismaessig := .ja }
       = .frei ∧
-    geheim { z7 := z } = .frei ∧
-    geheim { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := true } = .geheim ∧
-    geheim { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := true,
+    geheim { z7 := z, erforderlichUndVerhaeltnismaessig := .nein } = .frei ∧
+    geheim { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := .ja } = .geheim ∧
+    geheim { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := .ja,
              gesetzlichAnderes := true } = .frei := by
+  decide
+
+/-- Beispiel (offene Abwägung, Issue #750): Ein Geschäftsgeheimnis ohne entschiedene Abwägung und ohne entschiedene Erforderlichkeit ist weder geheim noch frei, sondern `Ergebnis.offen`;
+    ein feststehender Mangel schlägt das Offene: Überwiegt das Geheimhaltungsinteresse nicht (`nein`) oder ist die Geheimhaltung nicht erforderlich (`nein`), ist die Information `frei`,
+    auch wenn die andere Wertung offen ist; fehlt jeder Tatbestand, ist sie `frei`, auch bei offener Erforderlichkeit (Voreinstellung). -/
+theorem beispiele_abwaegung_offen :
+    geheim { z7 := { geschaeftsgeheimnis := true } } = .offen ∧
+    geheim { z7 := { geschaeftsgeheimnis := true, ueberwiegt := .ja } } = .offen ∧
+    geheim { z7 := { geschaeftsgeheimnis := true }, erforderlichUndVerhaeltnismaessig := .ja } = .offen ∧
+    geheim { z7 := { geschaeftsgeheimnis := true, ueberwiegt := .nein } } = .frei ∧
+    geheim { z7 := { geschaeftsgeheimnis := true }, erforderlichUndVerhaeltnismaessig := .nein } = .frei ∧
+    geheim { z7 := { geschaeftsgeheimnis := true, ueberwiegt := .ja }, erforderlichUndVerhaeltnismaessig := .nein } = .frei ∧
+    geheim {} = .frei ∧
+    geheim { gesetzlichAnderes := true, nationaleSicherheit := true } = .frei ∧
+    geheim { nationaleSicherheit := true } = .offen := by
   decide
 
 /-- Beispiel (Datenschutz, alle Ausgänge einschließlich `Ergebnis.offen`): Nicht öffentliche Daten mit
     schutzwürdigem Interesse tragen Z 7 lit a; sind sie allgemein verfügbar (etwa im Firmenbuch), nicht;
     bleiben alle Felder von `Grundrecht.Datum` offen (`some {}`) oder nur `schutzwuerdigesInteresse` offen
-    (sonst `nein`), liefert `geheim` ehrlich `Ergebnis.offen`, nie `Ergebnis.frei`. -/
+    (sonst `nein`), liefert `geheim` ehrlich `Ergebnis.offen`, nie `Ergebnis.frei`. Abwägung und Erforderlichkeit sind hier entschieden (`ja`). -/
 theorem beispiele_datenschutz :
     let privat : Grundrecht.Datum :=
       { schutzwuerdigesInteresse := .ja, allgemeinVerfuegbar := .nein, nichtRueckfuehrbar := .nein }
     let oeffentlich : Grundrecht.Datum := { privat with allgemeinVerfuegbar := .ja }
     let offenInteresse : Grundrecht.Datum := { privat with schutzwuerdigesInteresse := .offen }
-    geheim { z7 := { personenbezogen := some privat, ueberwiegt := true },
-             erforderlichUndVerhaeltnismaessig := true } = .geheim ∧
-    geheim { z7 := { personenbezogen := some oeffentlich, ueberwiegt := true },
-             erforderlichUndVerhaeltnismaessig := true } = .frei ∧
-    geheim { z7 := { personenbezogen := some {}, ueberwiegt := true },
-             erforderlichUndVerhaeltnismaessig := true } = .offen ∧
-    geheim { z7 := { personenbezogen := some offenInteresse, ueberwiegt := true },
-             erforderlichUndVerhaeltnismaessig := true } = .offen := by
+    geheim { z7 := { personenbezogen := some privat, ueberwiegt := .ja },
+             erforderlichUndVerhaeltnismaessig := .ja } = .geheim ∧
+    geheim { z7 := { personenbezogen := some oeffentlich, ueberwiegt := .ja },
+             erforderlichUndVerhaeltnismaessig := .ja } = .frei ∧
+    geheim { z7 := { personenbezogen := some {}, ueberwiegt := .ja },
+             erforderlichUndVerhaeltnismaessig := .ja } = .offen ∧
+    geheim { z7 := { personenbezogen := some offenInteresse, ueberwiegt := .ja },
+             erforderlichUndVerhaeltnismaessig := .ja } = .offen := by
   decide
 
-/-- Beispiel (Private): Ohne Grund nach § 6 ist die Information bei Gefahr für die Wettbewerbsfähigkeit
-    trotzdem geheim (§ 13 Abs 2); ohne diese Gefahr frei. -/
+/-- Beispiel (Private, alle Wertungen des Wettbewerbsschutzes): Ohne Grund nach § 6 ist die Information bei bejahter Gefahr für die Wettbewerbsfähigkeit
+    trotzdem geheim (§ 13 Abs 2), bei verneinter frei, bei offener Wertung offen; steht die Geheimhaltung nach § 6 schon fest, ändert die offene Wertung nichts. -/
 theorem beispiele_privat :
-    geheimPrivat {} true = .geheim ∧ geheimPrivat { nurTeil := true } true = .teilweise ∧
-    geheimPrivat {} false = .frei := by
+    geheimPrivat {} .ja = .geheim ∧ geheimPrivat { nurTeil := true } .ja = .teilweise ∧
+    geheimPrivat {} .nein = .frei ∧ geheimPrivat {} .offen = .offen ∧
+    geheimPrivat { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := .ja } .offen = .geheim ∧
+    geheimPrivat { nationaleSicherheit := true, erforderlichUndVerhaeltnismaessig := .ja, nurTeil := true } .offen = .teilweise := by
   decide
 
 end AustrianLawLean.IFG.Geheimhaltung
