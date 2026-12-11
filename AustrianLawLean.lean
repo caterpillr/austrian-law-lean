@@ -1259,6 +1259,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Grundlagen.Befund
+import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.ZustG.Uebersendung
 import AustrianLawLean.UIG.Begriff
 import AustrianLawLean.UIG.Schranken

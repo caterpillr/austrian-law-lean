@@ -144,6 +144,17 @@ Jede Datei beginnt mit dem zitierten Wortlaut aus dem [RIS](https://www.ris.bka.
   Ein Abgleich mit dem RIS meldet neue und schon angekündigte Fassungen sowie neue Rechtsprechung.
   Rechtsstand: <!-- STAND -->.
 
+### Was dieses Projekt behauptet — und was nicht
+
+| Ebene | Behauptet | Ausdrücklich nicht behauptet |
+| --- | --- | --- |
+| **Quelle und Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder Geltung nach späteren Novellen ohne RIS-Abgleich. |
+| **Wortlaut und Modell** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit tools/zitate.py gegen das RIS prüfbar; Normmodule nennen „Nicht modelliert“; dokumentierte Korrekturen in [CORRECTIONS.md](https://github.com/haraldschilly/austrian-law-lean/blob/main/CORRECTIONS.md). | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code. |
+| **Beweise (Kernel)** | Vom Lean-Kernel geprüft: kein `sorry`, kein zusätzliches Axiom, kein `native_decide`. | Dass ein Satz über das echte Gesetz gilt — ein Beweis gilt immer nur *im Modell*. |
+| **Wertungen und Ermessen** | Dreiwertige Wertungen (ja, nein, offen) über `Grundlagen.Wertung` und `Grundlagen.WertungSchnittstelle`. | Dass das Modell Abwägungen trifft; Altbestands-Module werden schrittweise umgestellt. |
+| **Rechtsprechung und Fälle** | Ausgewählte OGH-, VwGH-, VfGH- und EGMR-Entscheidungen mit Fundstelle sowie Praxisfälle und Spannungen. | Vollständige Judikatur-Datenbank, verbindliche Auslegung oder Rechtsauskunft. |
+| **Struktur und Verweise** | Typkorrektheit aller Module (Build); einzelne Verweisbefunde als Lean-Sätze (`Befunde.Register`, `Grundlagen.Verweispruefung`). | Eine RIS-weite Verweisprüfung über das gesamte Bundes- und Landesrecht. |
+
 ## Quellen und Lizenz
 
 Code: Apache License 2.0. Gesetzestexte und Rechtsprechung: Rechtsinformationssystem des Bundes (RIS),

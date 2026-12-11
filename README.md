@@ -55,8 +55,19 @@ Grenzen, die bewusst in Kauf genommen werden: Unbestimmte Rechtsbegriffe („ang
 Ermessen und Auslegung durch Gerichte lassen sich nicht ausdefinieren. Sie werden, wo nötig, als Parameter
 modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung angewiesen ist.
 
+### Was dieses Projekt behauptet — und was nicht
+
+| Ebene | Behauptet | Ausdrücklich nicht behauptet |
+| --- | --- | --- |
+| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
+| **Wortlaut & Übersetzung** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit `tools/zitate.py` gegen das RIS prüfbar und werden bei jedem Arbeitspaket geprüft; jedes Normmodul nennt `## Nicht modelliert`. | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code; Abweichungen und Korrekturen stehen in [`CORRECTIONS.md`](CORRECTIONS.md) und [`reviews/`](reviews/). |
+| **Beweise (Lean-Kernel)** | Jeder Satz ist vom Lean-Kernel geprüft: kein `sorry`, kein eigenes `axiom`, kein `native_decide`, nur die drei Standardaxiome. | Dass eine bewiesene Eigenschaft über das echte Recht gilt — ein Beweis gilt immer nur *im Modell*. |
+| **Wertungen & Ermessen** | Dreiwertige `Grundlagen.Wertung` (`ja`, `nein`, `offen`) mit `Monoton`/`Exakt` über `Grundlagen.WertungSchnittstelle`; neue Module ohne stille `Bool`-Defaults. | Dass das Modell Abwägungen trifft; ein Teil der Altbestands-Module wird erst schrittweise umgestellt (Kernlogik-Audit, AP 209). |
+| **Rechtsprechung & Fälle** | Ausgewählte OGH-, VwGH-, VfGH- und EGMR-Entscheidungen mit Fundstelle (RS-Nummer/ECLI bzw. Beschwerdenummer/HUDOC) sowie Praxisfälle und Spannungen. | Vollständige Rechtsprechungs-Datenbank, verbindliche Auslegung oder Rechtsberatung. |
+| **Struktur & Verweise** | Typkorrektheit aller Module (Build); einzelne Verweisbefunde als Lean-Sätze (`Befunde.Register`, `Grundlagen.Verweispruefung`). | Eine RIS-weite Struktur- oder Verweisprüfung über das gesamte Bundes- und Landesrecht. |
+
 Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweise für Agenten in
-[AGENTS.md](AGENTS.md).
+[AGENTS.md](AGENTS.md), dokumentierte Korrekturen in [CORRECTIONS.md](CORRECTIONS.md).
 
 ## Wie weit ist das Projekt?
 
