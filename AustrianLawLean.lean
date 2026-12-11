@@ -171,6 +171,10 @@ import AustrianLawLean.WEG.Frist
 import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.Partnerschaft
 import AustrianLawLean.WEG.Verwaltung
+import AustrianLawLean.BTVG.Ratenplan
+import AustrianLawLean.BTVG.Ruecktritt
+import AustrianLawLean.Faelle.Neubauwohnung
+import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Faelle.Altbauwohnung
 import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Betriebsrat
