@@ -115,7 +115,7 @@ open Grundlagen.Datum in
     Beide Längen kommen vor: vom 1. Jänner 2029 bis 1. Jänner 2032 sind es 1095 Tage (kein 29. Februar dazwischen), vom
     1. März 2027 bis 1. März 2030 sind es 1096 (mit dem 29. Februar 2028). Gemeint ist das rechnerische Ende, vor der
     Verschiebung über freie Tage. -/
-theorem frage_drei_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_frist_drei_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     (toTag d + 1095 ≤ toTag (plusJahre d 3) ∧ toTag (plusJahre d 3) ≤ toTag d + 1096) ∧
     toTag (plusJahre ⟨2029, 1, 1⟩ 3) = toTag ⟨2029, 1, 1⟩ + 1095 ∧
     toTag (plusJahre ⟨2027, 3, 1⟩ 3) = toTag ⟨2027, 3, 1⟩ + 1096 := by
@@ -132,16 +132,18 @@ open Grundlagen.Datum in
     nur der 29. Februar 2104 in der Frist, weil 2100 kein Schaltjahr ist (durch 100, aber nicht durch 400 teilbar). Kürzer als
     3651 und länger als 3653 Tage ist eine Frist von zehn Jahren für keinen Beginn ab 2000 (`monate_laenge_scharf`,
     `monate_scharf_jahre`); 3653 Tage sind es etwa vom 1. Jänner 2027 bis 1. Jänner 2037 (29. Februar 2028, 2032 und 2036).
-    Gemeint ist das rechnerische Ende, vor der Verschiebung über freie Tage; das Modell schreibt den gregorianischen Kalender
+    Für einen Beginn in den Jahren 2000 bis 2089 sind es dagegen immer mindestens 3652 Tage (`jahre_vor_2100`): So kurz ist
+    nur eine Frist, die bis in das Jahr 2100 oder später reicht. Gemeint ist das rechnerische Ende, vor der Verschiebung über freie Tage; das Modell schreibt den gregorianischen Kalender
     fort. -/
-theorem frage_zehn_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+theorem frage_frist_zehn_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     (toTag d + 3651 ≤ toTag (plusJahre d 10) ∧ toTag (plusJahre d 10) ≤ toTag d + 3653) ∧
     plusJahre ⟨2097, 1, 31⟩ 10 = ⟨2107, 1, 31⟩ ∧ toTag (plusJahre ⟨2097, 1, 31⟩ 10) = toTag ⟨2097, 1, 31⟩ + 3651 ∧
-    toTag (plusJahre ⟨2027, 1, 1⟩ 10) = toTag ⟨2027, 1, 1⟩ + 3653 := by
+    toTag (plusJahre ⟨2027, 1, 1⟩ 10) = toTag ⟨2027, 1, 1⟩ + 3653 ∧
+    (d.jahr ≤ 2089 → toTag d + 3652 ≤ toTag (plusJahre d 10)) := by
   have h := monate_laenge_scharf d 120 hd h2000
   have hk : monateKuerzeste 120 = 3651 := by decide
   have hl : monateLaengste 120 = 3653 := by decide
   rw [hk, hl] at h
-  exact ⟨h, by decide, by decide, by decide⟩
+  exact ⟨h, by decide, by decide, by decide, fun hj => jahre_vor_2100 d 10 hd h2000 (by omega)⟩
 
 end AustrianLawLean.Fragen.Monatsfrist
