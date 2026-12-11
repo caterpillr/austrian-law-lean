@@ -258,6 +258,8 @@ import AustrianLawLean.ABGB.ErwachsenenschutzBehandlung
 import AustrianLawLean.Faelle.Vorsorge
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.PatVG.Patientenverfuegung
+import AustrianLawLean.StVfG.Errichtung
+import AustrianLawLean.StVfG.Wirksamkeit
 import AustrianLawLean.Faelle.RaufereiDiversion
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.StPO.Beendigung
@@ -868,6 +870,7 @@ import AustrianLawLean.AerzteG.Heilbehandlung
 import AustrianLawLean.AerzteG.Verschwiegenheit
 import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Fragen.Patientenrechte
+import AustrianLawLean.Fragen.Sterbeverfuegung
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.KAKuG.Aufnahme
