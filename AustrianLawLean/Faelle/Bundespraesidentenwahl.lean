@@ -9,13 +9,14 @@ Die Bundesregierung setzt den Wahltag auf Sonntag, 23. April 2034 fest. Vier Wah
 vorgelegt (alle Personen sind erfunden, sie heißen hier Wahlwerberin A bis Wahlwerber D):
 
 * A und B legen je 7 000 Unterstützungserklärungen vor, mit Zustimmungserklärung und Kostenbeitrag,
-  rechtzeitig.
+  rechtzeitig (A am 45. Tag vor dem Wahltag um 10 Uhr).
 * Der Vorschlag für C kommt am Mittwoch, 15. März 2034 (39 Tage vor dem Wahltag) mit 5 990
   Unterstützungserklärungen. Die Bundeswahlbehörde fordert den Vertreter am Donnerstag, 16. März 2034 auf,
   den Mangel binnen drei Tagen zu beheben. Er reicht die fehlenden Erklärungen am Sonntag, 19. März 2034 nach.
   Variante: erst am Montag, 20. März 2034.
-* Der Vorschlag für D hat 8 000 Unterstützungserklärungen, aber der Vertreter erlegt den Kostenbeitrag
-  von 3 600 Euro nicht.
+* Der Vorschlag für D kommt am 40. Tag vor dem Wahltag um 9 Uhr mit 8 000 Unterstützungserklärungen, aber der
+  Vertreter erlegt den Kostenbeitrag von 3 600 Euro nicht.
+* Die Bundeswahlbehörde veröffentlicht die Wahlvorschläge für A, B und C (§ 9 Abs 1), den für D nicht.
 
 Im ersten Wahlgang erhält A 1 500 000 gültige Stimmen, B und C je 1 050 000. Der Bundeswahlleiter zieht das
 Los, es fällt auf B. Im zweiten Wahlgang erhält A 1 900 000 und B 1 900 001 gültige Stimmen. Die
@@ -37,12 +38,12 @@ ebenso. Variante: Der Vertreter von A gibt die Anfechtung am 31. Mai zur Post, s
   dafür ist ab dem 2. Mai 2034 möglich; die Anfechtungsfrist endet am 31. Mai 2034.
 * **Eine Stimme entscheidet, die Anfechtung des Vertreters von A ist zulässig und rechtzeitig, die des
   Vertreters von D nicht zulässig (`zweiter_wahlgang_und_anfechtung`).** In der Variante ist sie verspätet:
-  Es zählt das Einlangen (§ 123 Abs 2 NRWO, VfGH WI11/2022). Ob die Anfechtung Erfolg hätte, sagt das Modell
+  Nach § 123 Abs 2 NRWO zählt der Postlauf mit, nach VfGH WI11/2022 also das Einlangen. Ob die Anfechtung Erfolg hätte, sagt das Modell
   nicht.
 
 ## Verwendete Normen
 
-§§ 6 bis 9, 17 bis 21, 24 BPräsWG; Art 60 B-VG; §§ 41, 123 NRWO (`BPraesWG/Wahlvorschlag.lean`,
+§§ 6 bis 10, 17 bis 21, 24 BPräsWG; Art 60 B-VG; §§ 41, 123 NRWO (`BPraesWG/Wahlvorschlag.lean`,
 `BPraesWG/Ergebnis.lean`).
 
 ## Nicht modelliert
@@ -59,6 +60,11 @@ open BPraesWG Wahlvorschlag Ergebnis
 
 /-- Tageszahl eines Datums (`AVG.Fristen.tagNr`). -/
 abbrev tag (j m t : Nat) : Nat := AVG.Fristen.tagNr j m t
+
+/-- Der Vorschlag für A: 45 Tage vor dem Wahltag, 7 000 Unterstützungserklärungen, ohne Mangel. -/
+def vorschlagA : Vorschlag :=
+  { tageVorWahltag := 45, minute := 10 * 60, unterstuetzungen := 7000, zustimmung := true,
+    kostenbeitragErlegt := true, wahlwerberWaehlbar := true }
 
 /-- Der Vorschlag für C: 39 Tage vor dem Wahltag, 5 990 Unterstützungserklärungen. -/
 def vorschlagC : Vorschlag :=
@@ -97,23 +103,26 @@ theorem erster_wahlgang :
     platz [1500000, 1050000, 1050000] 2 (by decide) = .los := by
   decide
 
-/-- Die Termine: Wahltag Sonntag; zweiter Wahlgang Sonntag, 21. Mai 2034; Briefwahl ab 2. Mai 2034
-    (§ 10 Abs 4: frühestens am neunten Tag nach dem 23. April); Ende der Anfechtungsfrist 31. Mai 2034. -/
+/-- Die Termine: Wahltag Sonntag; zweiter Wahlgang Sonntag, 21. Mai 2034; Briefwahl ab 2. Mai 2034, am 1. Mai
+    noch nicht (§ 10 Abs 4: frühestens am neunten Tag nach dem 23. April); Ende der Anfechtungsfrist 31. Mai
+    2034. -/
 theorem termine :
     AVG.Fristen.wtNr (tag 2034 4 23) = 6 ∧
     zweiterWahlgang (tag 2034 4 23) = tag 2034 5 21 ∧
-    tag 2034 4 23 + 9 = tag 2034 5 2 ∧
+    briefwahlZweiterWahlgangMoeglich (tag 2034 4 23) (tag 2034 5 1) = false ∧
+    briefwahlZweiterWahlgangMoeglich (tag 2034 4 23) (tag 2034 5 2) = true ∧
     anfechtungsfristEnde (tag 2034 5 24) = tag 2034 5 31 := by
   decide
 
 /-- Der zweite Wahlgang: B ist mit einer Stimme Vorsprung gewählt. Die am 31. Mai eingelangte Anfechtung des
-    Vertreters von A ist rechtzeitig und voll zulässig, in der Variante (Einlangen am 2. Juni) verspätet; der
-    Vertreter von D ist nicht legitimiert. -/
+    Vertreters von A (veröffentlichter Vorschlag) ist rechtzeitig und voll zulässig, in der Variante (Einlangen
+    am 2. Juni) verspätet; der Vertreter von D (zu Recht nicht veröffentlicht) ist nicht legitimiert. -/
 theorem zweiter_wahlgang_und_anfechtung :
     engereWahl 1900000 1900001 = .zweiterGewaehlt ∧
     anfechtungRechtzeitig (tag 2034 5 24) (tag 2034 5 31) = true ∧
     anfechtungRechtzeitig (tag 2034 5 24) (tag 2034 6 2) = false ∧
-    legitimation .vertreterVeroeffentlicht = .voll ∧
+    pruefen vorschlagA = .entspricht ∧
+    legitimation (rolleDesVertreters vorschlagA false true) = .voll ∧
     legitimation (rolleDesVertreters vorschlagD true false) = .keine := by
   decide
 

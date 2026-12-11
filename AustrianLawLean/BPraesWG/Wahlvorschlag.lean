@@ -11,7 +11,9 @@ CC BY 4.0.
 
 Art 60 Abs 3 B-VG (`NOR40235171`): „Zum Bundespräsidenten kann nur gewählt werden, wer zum Nationalrat
 wählbar ist und am Wahltag das 35. Lebensjahr vollendet hat.“ Abs 5: „Das Amt des Bundespräsidenten dauert
-sechs Jahre. Eine Wiederwahl für die unmittelbar folgende Funktionsperiode ist nur einmal zulässig.“
+sechs Jahre. Eine Wiederwahl für die unmittelbar folgende Funktionsperiode ist nur einmal zulässig.“ Abs 6 letzter
+Satz (nach der Ablehnung einer Absetzung durch Volksabstimmung): „Auch in diesem Fall darf die gesamte
+Funktionsperiode des Bundespräsidenten nicht mehr als zwölf Jahre dauern.“
 
 § 4 BPräsWG (`NOR40245544`): „Wahlberechtigt sind alle Personen, die am Tag der Wahl das Wahlrecht zum
 Nationalrat besitzen.“
@@ -55,7 +57,9 @@ veröffentlicht, so ist der Kostenbeitrag (§ 7 Abs. 9) zurückzuerstatten.“
 § 24 Abs 1 BPräsWG (`NOR40042613`): „Die Bestimmungen der §§ 122, 123, 125 und 126 NRWO sind auf die Wahl
 des Bundespräsidenten anzuwenden.“ § 123 Abs 1 NRWO (`NOR40137000`): „Der Beginn und Lauf einer in diesem
 Bundesgesetz vorgesehenen Frist wird durch Sonntage oder gesetzliche Feiertage nicht behindert. Das gleiche
-gilt für Samstage und den Karfreitag.“
+gilt für Samstage und den Karfreitag. Fällt das Ende einer Frist auf einen Samstag, auf einen Sonntag oder einen
+gesetzlichen Feiertag, so haben die mit dem Wahlverfahren befaßten Behörden entsprechend vorzusorgen, daß ihnen
+die befristeten Handlungen auch an diesen Tagen zur Kenntnis gelangen könnten.“
 
 ## Rechtsprechung
 
@@ -66,8 +70,8 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Abs 4, Kostenbeitrag 50 000 Schilling): „Ein derartiger Mangel ist nicht verbesserungsfähig. Es hatte
   daher auch kein entsprechender (Verbesserungs-)Auftrag (etwa iSd §8 Abs3 letzter Satz
   BundespräsidentenwahlG 1971) zu ergehen“. Ebenso **VfGH WI-15/92, 10. 6. 1992**
-  (`ECLI:AT:VFGH:1992:WI15.1992`): „Dieser Mangel ist einer Verbesserung nicht zugänglich.“ Zur geltenden
-  Fassung (§ 7 Abs 9) **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Kein Erlag eines
+  (`ECLI:AT:VFGH:1992:WI15.1992`): „Dieser Mangel ist einer Verbesserung nicht zugänglich.“ Zu § 7 Abs 9 in
+  der Fassung von 2016 (mit demselben letzten Satz) **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Kein Erlag eines
   Beitrags zu den Kosten des Wahlverfahrens (§7 Abs9 BPräsWG). §7 Abs9 letzter Satz BPräsWG bestimmt für
   diesen Fall, dass der Wahlvorschlag als nicht eingebracht gilt. Ein derartiger Mangel ist nicht
   verbesserungsfähig.“ § 7 Abs 9 letzter Satz ordnet die Rechtsfolge an („gilt der Wahlvorschlag als nicht
@@ -75,8 +79,15 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Aufforderung nur für Unterstützungserklärungen und Zustimmung an. Dass beim Kostenbeitrag kein
   Verbesserungsauftrag ergeht, entscheidet der VfGH (Rechtsprechungssatz
   `kostenbeitrag_nicht_verbesserungsfaehig`).
+* **VfGH WI10/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI10.2022`, im Ergebnis der Abfrage zu § 7), zur geltenden
+  Fassung, Volltext (Beschluss W I 10/2022-11 auf vfgh.gv.at, Rz 12): „Der Anfechtungswerber hat bei der
+  Bundeswahlbehörde einen Wahlvorschlag für die Wahl des Bundespräsidenten vorgelegt, jedoch den gemäß § 7 Abs. 9
+  BPräsWG erforderlichen Beitrag zu den Kosten des Wahlverfahrens in der Höhe von € 3.600,– nicht erlegt. § 7
+  Abs. 9 letzter Satz BPräsWG bestimmt aber für diesen Fall, dass der Wahlvorschlag als nicht eingebracht gilt.
+  Ein derartiger Mangel ist nicht verbesserungsfähig.“ Die Rechtsprechung gilt also auch für den geltenden
+  Betrag; die Anfechtung wurde mangels Legitimation zurückgewiesen (Rz 14).
 * **VfGH WI-6/04, 8. 6. 2004** (`ECLI:AT:VFGH:2004:WI6.2004`, VfSlg 17192): Die Aufforderung nach § 8
-  Abs 3, binnen drei Tagen fehlende Unterstützungserklärungen nachzureichen, blieb unerfüllt („gemäß §24
+  Abs 3, binnen drei Tagen fehlende Unterstützungserklärungen nachzureichen, wurde nicht (vollständig) erfüllt („gemäß §24
   Abs1 BundespräsidentenwahlG 1971 iVm §123 Abs1 NRWO 1992 wird der Beginn und Lauf der Frist durch Sonntage
   nicht behindert“). Das wiederholt den Wortlaut und ist hier Quelle für `verbesserungsfristEnde`.
 * **VfGH WI-11/98, 9. 6. 1998** (`ECLI:AT:VFGH:1998:WI11.1998`, VfSlg 15169): ein Wahlvorschlag mit einer
@@ -88,17 +99,20 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
 ## Befunde
 
 * Ein fehlender Kostenbeitrag wiegt schwerer als fehlende Unterschriften: Wer nur 5 999 der 6 000
-  Unterstützungserklärungen hat, bekommt eine Frist von drei Tagen (§ 8 Abs 3); wessen Vorschlag ohne die
+  Unterstützungserklärungen hat, bekommt eine Frist von drei Tagen (§ 8 Abs 3), sofern der Vorschlag rechtzeitig,
+  mit Kostenbeitrag und für einen wählbaren Wahlwerber vorgelegt wurde; wessen Vorschlag ohne die
   3 600 Euro vorgelegt wurde, bekommt keinen Verbesserungsauftrag, auch mit allen Unterschriften (ob er vor
   Ablauf der Vorlagefrist neu vorlegen kann, ist nicht modelliert) (`kostenbeitrag_nicht_verbesserungsfaehig`,
-  `unterstuetzungen_verbesserungsfaehig`; VfGH WI5/2016).
-* Die drei Tage der Verbesserungsfrist laufen über das Wochenende durch und enden auch an einem Sonntag;
-  nach § 33 Abs 2 AVG würde sich das Ende auf den Montag verschieben (`verbesserungsfrist_sonntag`, für den
-  Beispielkalender 2026).
+  `unterstuetzungen_verbesserungsfaehig`; VfGH WI5/2016, WI10/2022).
+* Die drei Tage der Verbesserungsfrist laufen über das Wochenende durch und enden auch an einem Sonntag
+  (§ 123 Abs 1 NRWO über § 24 Abs 1 BPräsWG); nach Satz 3 muss die Behörde dafür sorgen, dass sie die Behebung
+  auch an diesem Tag erreicht. Zum Vergleich mit dem AVG, das hier nicht gilt: Nach § 33 Abs 2 AVG verschöbe
+  sich das Ende auf den Montag (`verbesserungsfrist_sonntag`, für den Beispielkalender 2026).
 * Wählbar ist frühestens, wer am Wahltag 35 ist; daraus folgt die Grenze von 18 Jahren des § 41 NRWO
   (`waehlbar_dann_achtzehn`). Mit der Grenze für die Wiederwahl folgt: Wer wählbar ist, kommt mit der neuen
   Periode auf höchstens zwölf Jahre ohne Unterbrechung (`hoechstens_zwoelf_jahre`; Lesart des § 6 Abs 2).
-* Eine wegen Tod verschobene Wahl liegt 42 bis 70 Tage nach dem alten Termin (`verschiebung_grenzen`).
+* Eine wegen Tod verschobene Wahl liegt 42 bis 70 Tage nach dem alten Termin (`verschiebung_grenzen`; Lesart:
+  „der verschobene Termin“ ist der ursprünglich angesetzte Wahltag).
 
 ## Nicht modelliert
 
@@ -108,6 +122,12 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   der Gemeinde, Auslands-Unterstützungserklärung), der Inhalt des Wahlvorschlags (§ 7 Abs 7 und 8), die
   Gültigkeit einzelner Erklärungen und die Verwendung derselben Erklärungen bei der Ergänzung (§ 8 Abs 4
   und 5). Das Modell zählt nur gültige Erklärungen.
+* Bei Tod eines Wahlwerbers (§ 8 Abs 4) nur die Lage des neuen Wahltags; nicht der Auslöser (Tod nach dem
+  Zeitpunkt des § 7 Abs 1 erster Satz), die neue Vorlage durch den Vertreter oder einen Stellvertreter und ihre
+  6 000 Unterstützungen (Satz 3 bis 6); bei Verzicht oder Verlust der Wählbarkeit (§ 8 Abs 5) nur die Frist
+  des 34. Tages, nicht die Ergänzung selbst.
+* Der Stellvertreter des zustellungsbevollmächtigten Vertreters (§ 8 Abs 2), die Wahlbehörden und Wahlkreise
+  (§§ 2, 3), die Wahlwerbungskosten und Spenden (§ 24a), die Kosten der Wahl (§ 25).
 * Wahlausschreibung und Stichtag (§ 1), Wählerverzeichnis und Wahlkarten (§§ 5, 5a), die Reihenfolge auf
   dem Stimmzettel (§ 9 Abs 1), mehrere Wahlvorschläge für denselben Wahlwerber.
 * Die sinngemäße Anwendung des § 42 Abs 1 NRWO (§ 7 Abs 1 BPräsWG; `NOR40250836`: Verbesserung offensichtlicher
@@ -151,7 +171,9 @@ def wiederwahlZulaessig (w : Wahlwerber) : Bool := w.unmittelbarVorherigePeriode
 
 /-- § 6 Abs 1 BPräsWG mit § 41 Abs 1 NRWO und § 6 Abs 2: Staatsbürgerschaft am Stichtag, 35. Lebensjahr am
     Tag der Wahl vollendet (zivilrechtlich mit dem Anfang des Geburtstags, `vollendetAmAnfang`, Lesart wie im
-    übrigen Modell), kein Ausschluss, Wiederwahl zulässig. -/
+    übrigen Modell), kein Ausschluss, Wiederwahl zulässig. Die Altersgrenze des § 41 Abs 1 Satz 1 NRWO
+    (18 Jahre) ist mit dem 35. Lebensjahr miterfüllt (`waehlbar_dann_achtzehn`); der Ausschluss nach Satz 2 bis 4
+    ist ein Feld. -/
 def waehlbar (w : Wahlwerber) (wahltag : Datum) : Bool :=
   w.staatsbuergerAmStichtag && vollendetAmAnfang w.geburt wahltag 35 &&
     !w.vonWaehlbarkeitAusgeschlossen && wiederwahlZulaessig w
@@ -173,6 +195,15 @@ theorem altersgrenze_35 :
 theorem wiederwahl_grenze :
     waehlbar (beispielWahlwerber ⟨1960, 1, 1⟩ 1) ⟨2028, 5, 14⟩ = true ∧
     waehlbar (beispielWahlwerber ⟨1960, 1, 1⟩ 2) ⟨2028, 5, 14⟩ = false := by
+  decide
+
+/-- Die anderen Bedingungen des § 41 Abs 1 NRWO: Ohne Staatsbürgerschaft am Stichtag oder bei Ausschluss wegen
+    einer Verurteilung ist auch eine 68-jährige Person nicht wählbar. -/
+theorem waehlbar_staatsbuergerschaft_ausschluss :
+    waehlbar { beispielWahlwerber ⟨1960, 1, 1⟩ 0 with staatsbuergerAmStichtag := false } ⟨2028, 5, 14⟩ = false ∧
+    waehlbar { beispielWahlwerber ⟨1960, 1, 1⟩ 0 with vonWaehlbarkeitAusgeschlossen := true } ⟨2028, 5, 14⟩ =
+      false ∧
+    waehlbar (beispielWahlwerber ⟨1960, 1, 1⟩ 0) ⟨2028, 5, 14⟩ = true := by
   decide
 
 /-- Wer zum Bundespräsidenten wählbar ist, hat am Wahltag auch das 18. Lebensjahr vollendet, die
@@ -212,6 +243,12 @@ theorem rechtzeitig_grenze :
     rechtzeitig 36 0 = false ∧ rechtzeitig 38 (23 * 60 + 59) = true := by
   decide
 
+/-- Nach dem 37. Tag vor dem Wahltag (36. Tag und später) ist jede Vorlage verspätet, zu jeder Uhrzeit; ab dem
+    38. Tag ist sie zu jeder Uhrzeit rechtzeitig (für alle Tage und Minuten). -/
+theorem rechtzeitig_jede_uhrzeit (t minute : Nat) :
+    (t < 37 → rechtzeitig t minute = false) ∧ (37 < t → rechtzeitig t minute = true) := by
+  constructor <;> intro h <;> simp [rechtzeitig] <;> omega
+
 /-- Die Termine vor dem Wahltag: Vorlage (§ 7 Abs 1), Ergänzung nach Verzicht (§ 8 Abs 5), Abschluss
     (§ 9 Abs 1), in Tagen vor dem Wahltag. -/
 def vorlageFrist : Nat := 37
@@ -224,7 +261,7 @@ def abschlussTag : Nat := 31
     Tage, drei davon bleiben für die Ergänzung nach einem Verzicht. Ergeht die Aufforderung nach § 8 Abs 3
     am Tag der Vorlage am 37. Tag vor dem Wahltag, endet die Frist von drei Tagen am 34. Tag, also vor dem
     Abschluss (Anwendung; wann die Aufforderung ergeht, sagt das Gesetz nur mit „unverzüglich“ in § 8 Abs 1
-    für die Prüfung). -/
+    für die Prüfung; in Tageszahlen siehe `verbesserungsfrist_am_34_tag`). -/
 theorem termine_geordnet :
     abschlussTag < ergaenzungFrist ∧ ergaenzungFrist < vorlageFrist ∧
     vorlageFrist - 3 = ergaenzungFrist ∧ abschlussTag + 6 = vorlageFrist := by
@@ -292,7 +329,8 @@ def pruefen (v : Vorschlag) : Pruefung :=
 
 /-- § 8 Abs 3 Satz 3: Ein Vorschlag mit verbesserungsfähigem Mangel gilt nur dann als nicht eingebracht,
     wenn die Aufforderung fruchtlos bleibt. `behoben`: Die Mängel wurden binnen drei Tagen behoben
-    (Tatsache). Ergebnis: Der Vorschlag entspricht dem Gesetz (Grundlage der Veröffentlichung nach § 9). -/
+    (Tatsache, festgestellt nach Ablauf der drei Tage; solange die Frist läuft, ist die Funktion nicht
+    anzuwenden). Ergebnis: Der Vorschlag entspricht dem Gesetz (Grundlage der Veröffentlichung nach § 9). -/
 def entsprichtNachPruefung (v : Vorschlag) (behoben : Bool) : Bool :=
   match pruefen v with
   | .entspricht => true
@@ -312,7 +350,8 @@ theorem unterstuetzungen_grenze :
       .verbesserungsauftrag .zuWenigUnterstuetzungen := by
   decide
 
-/-- Jeder Ausgang der Prüfung kommt vor: verspätet, nicht wählbar, ohne Zustimmung. -/
+/-- Die übrigen Ausgänge der Prüfung kommen vor: verspätet, nicht wählbar, ohne Zustimmung, ohne Kostenbeitrag
+    (`entspricht` und zu wenige Unterstützungserklärungen in `unterstuetzungen_grenze`). -/
 theorem pruefung_ausgaenge :
     pruefen { musterVorschlag with minute := 17 * 60 + 1 } = .nichtEingebracht .verspaetet ∧
     pruefen { musterVorschlag with wahlwerberWaehlbar := false } = .nichtEingebracht .nichtWaehlbar ∧
@@ -322,9 +361,12 @@ theorem pruefung_ausgaenge :
   decide
 
 /-- **Rechtsprechungssatz** (VfGH WI-9/98, `ECLI:AT:VFGH:1998:WI9.1998`; WI-15/92,
-    `ECLI:AT:VFGH:1992:WI15.1992`; WI5/2016, `ECLI:AT:VFGH:2016:WI5.2016`): Ohne Kostenbeitrag gilt jeder
-    Vorschlag als nicht eingebracht, gleich wie viele Unterstützungserklärungen er hat, und eine Behebung
-    binnen drei Tagen ändert daran nichts („Ein derartiger Mangel ist nicht verbesserungsfähig.“). -/
+    `ECLI:AT:VFGH:1992:WI15.1992`; WI5/2016, `ECLI:AT:VFGH:2016:WI5.2016`; WI10/2022,
+    `ECLI:AT:VFGH:2022:WI10.2022`): Ohne Kostenbeitrag gilt der Vorschlag als nicht eingebracht, und eine
+    Behebung binnen drei Tagen ändert daran nichts („Ein derartiger Mangel ist nicht verbesserungsfähig.“).
+    Schluss aus dem Rechtssatz: Das gilt für jeden Vorschlag, gleich wie viele Unterstützungserklärungen er hat.
+    Ausgewiesen: Die Rechtsprechung steckt in der Reihenfolge der Prüfung in `pruefen` (Kostenbeitrag zuerst,
+    ohne Verbesserungsauftrag); der Satz zeigt, dass das für alle Vorschläge so herauskommt. -/
 theorem kostenbeitrag_nicht_verbesserungsfaehig (v : Vorschlag) (behoben : Bool)
     (h : v.kostenbeitragErlegt = false) :
     pruefen v = .nichtEingebracht .keinKostenbeitrag ∧ entsprichtNachPruefung v behoben = false := by
@@ -337,6 +379,13 @@ theorem unterstuetzungen_verbesserungsfaehig (n : Nat) (hn : n < 6000) :
     entsprichtNachPruefung { musterVorschlag with unterstuetzungen := n } false = false := by
   simp [entsprichtNachPruefung, pruefen, musterVorschlag, rechtzeitig, mindestUnterstuetzungen, hn]
 
+/-- § 8 Abs 3 Satz 3, zweiter Mangel: Fehlt die Zustimmungserklärung des Wahlwerbers, entscheidet ebenso die
+    Behebung binnen drei Tagen. -/
+theorem zustimmung_verbesserungsfaehig :
+    entsprichtNachPruefung { musterVorschlag with zustimmung := false } true = true ∧
+    entsprichtNachPruefung { musterVorschlag with zustimmung := false } false = false := by
+  decide
+
 /-- § 8 Abs 3 Satz 3 mit § 24 Abs 1 BPräsWG und § 123 Abs 1 NRWO: Die drei Tage der Verbesserungsfrist laufen
     ab dem Tag der Aufforderung (Tageszahl, siehe `AVG.Fristen.tagNr`) ohne Verschiebung durch Samstage,
     Sonntage oder Feiertage. Lesart: Der Tag der Aufforderung zählt nicht mit (wie § 32 Abs 1 AVG); das
@@ -344,14 +393,25 @@ theorem unterstuetzungen_verbesserungsfaehig (n : Nat) (hn : n < 6000) :
 def verbesserungsfristEnde (aufforderung : Nat) : Nat := aufforderung + 3
 
 /-- Aufforderung am Donnerstag, 3. Dezember 2026: Die Frist endet am Sonntag, 6. Dezember 2026, und bleibt
-    dort. Nach § 33 Abs 2 AVG verschöbe sich das Ende eines Sonntags auf den nächsten Werktag, hier den
-    Montag, 7. Dezember 2026 (`AVG.Fristen.fristEndeTage` mit dem Beispielkalender 2026). -/
+    dort (§ 123 Abs 1 NRWO; nach dessen Satz 3 hat die Behörde vorzusorgen, dass ihr die Behebung auch an diesem
+    Tag zur Kenntnis gelangen kann). Nur zum Vergleich, der AVG gilt für diese Frist nicht: Nach § 33 Abs 2 AVG
+    verschöbe sich das Ende eines Sonntags auf den nächsten Werktag, hier den Montag, 7. Dezember 2026
+    (`AVG.Fristen.fristEndeTage` mit dem Beispielkalender 2026). -/
 theorem verbesserungsfrist_sonntag :
     verbesserungsfristEnde (AVG.Fristen.tagNr 2026 12 3) = AVG.Fristen.tagNr 2026 12 6 ∧
     AVG.Fristen.wtNr (AVG.Fristen.tagNr 2026 12 6) = 6 ∧
     AVG.Fristen.fristEndeTage AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 3) 3 =
       AVG.Fristen.tagNr 2026 12 7 := by
   decide
+
+/-- Ausgewiesen (Rechnung in Tageszahlen): Ergeht die Aufforderung am 37. Tag vor dem Wahltag, endet die Frist
+    von drei Tagen (`verbesserungsfristEnde`) genau am 34. Tag vor dem Wahltag, dem letzten Tag für eine
+    Ergänzung nach § 8 Abs 5, und vor dem Abschluss am 31. Tag (für jeden Wahltag). -/
+theorem verbesserungsfrist_am_34_tag (wahltag : Nat) (h : vorlageFrist ≤ wahltag) :
+    verbesserungsfristEnde (wahltag - vorlageFrist) = wahltag - ergaenzungFrist ∧
+    verbesserungsfristEnde (wahltag - vorlageFrist) < wahltag - abschlussTag := by
+  simp only [verbesserungsfristEnde, vorlageFrist, ergaenzungFrist, abschlussTag] at h ⊢
+  omega
 
 /-- § 9 Abs 3: Wird ein Vorschlag nicht veröffentlicht, ist der erlegte Kostenbeitrag zurückzuerstatten.
     Ohne Erlag gibt es nichts zurück. Betrag in Cent. -/
@@ -361,13 +421,14 @@ def rueckerstattung (kostenbeitragErlegt veroeffentlicht : Bool) : Nat :=
 /-- § 9 Abs 3: Rückerstattung von 3 600 Euro, wenn erlegt und nicht veröffentlicht; sonst nichts. -/
 theorem rueckerstattung_faelle :
     rueckerstattung true false = 360000 ∧ rueckerstattung true true = 0 ∧
-    rueckerstattung false false = 0 := by
+    rueckerstattung false false = 0 ∧ rueckerstattung false true = 0 := by
   decide
 
 /-! ## Verschiebung bei Tod eines Wahlwerbers (§ 8 Abs 4) -/
 
 /-- § 8 Abs 4 Satz 2: Der neue Wahltag liegt mindestens sechs und höchstens zehn Wochen nach dem verschobenen
-    Termin, in Tagen 42 bis 70 (Tageszahlen). -/
+    Termin, in Tagen 42 bis 70 (Tageszahlen). Lesart: `alt` ist der ursprünglich angesetzte Wahltag, „nach dem
+    verschobenen Termin“ heißt nach diesem Tag. -/
 def neuerTerminZulaessig (alt neu : Nat) : Bool :=
   alt + 42 ≤ neu && neu ≤ alt + 70
 

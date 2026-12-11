@@ -17,7 +17,8 @@ open BPraesWG.Wahlvorschlag in
     Bundespräsidentenwahl am 14. Mai 2028 gewählt werden?
     **Antwort:** Nein, gewählt werden kann nur, wer am Tag der Wahl das 35. Lebensjahr vollendet hat (§ 6
     Abs 1 BPräsWG, Art 60 Abs 3 B-VG); das ist bei Ihnen erst am 15. Mai 2028 der Fall. Wer am 14. Mai 1993
-    geboren ist, kann gewählt werden. -/
+    geboren ist, kann gewählt werden (Lesart des Modells: das Lebensjahr ist mit dem Beginn des Geburtstags
+    vollendet). Angenommen: österreichische Staatsbürgerschaft am Stichtag, kein Ausschluss nach § 41 NRWO. -/
 theorem frage_35_jahre :
     waehlbar (beispielWahlwerber ⟨1993, 5, 15⟩ 0) ⟨2028, 5, 14⟩ = false ∧
     waehlbar (beispielWahlwerber ⟨1993, 5, 14⟩ 0) ⟨2028, 5, 14⟩ = true := by
@@ -43,6 +44,7 @@ open BPraesWG.Wahlvorschlag in
     und nach dem VfGH ist dieser Mangel nicht verbesserungsfähig (WI5/2016); anders als bei fehlenden
     Unterschriften gibt es keinen Auftrag, ihn binnen drei Tagen zu beheben. -/
 theorem frage_kostenbeitrag_nachzahlen :
+    pruefen { musterVorschlag with kostenbeitragErlegt := false } = .nichtEingebracht .keinKostenbeitrag ∧
     entsprichtNachPruefung { musterVorschlag with kostenbeitragErlegt := false } true = false := by
   decide
 
