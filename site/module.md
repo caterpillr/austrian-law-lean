@@ -252,6 +252,7 @@
 | [`WMG/Mindeststandards.lean`](AustrianLawLean/WMG/Mindeststandards.lean) | §§ 4, 8 WMG, WMG-VO 2026 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts` |
 | [`WMG/Anrechnung.lean`](AustrianLawLean/WMG/Anrechnung.lean) | §§ 4, 10, 12 WMG, WMG-VO 2026 (Einkommen, Vermögensfreibetrag) | `vermoegensfreibetrag_sechsfach`, `partner_anrechnung`, `ohne_voraussetzung_kein_anspruch` |
 | [`WMG/Mietbeihilfe.lean`](AustrianLawLean/WMG/Mietbeihilfe.lean) | § 9 WMG, WMG-VO 2026 (Mietbeihilfe, Obergrenzen) | `mietbeihilfe_le_obergrenze_minus_grundbetrag`, `mietbeihilfe_mono`, `erhoeht_nie_niedriger` |
+| [`WMG/Gesamtleistung.lean`](AustrianLawLean/WMG/Gesamtleistung.lean) | §§ 4 Abs 2, 9 Abs 1 und 2 WMG, LVwG Wien VGW-141/086/2746/2026 | `gesamt_sinkt_gdw`, `sprung_mietbeihilfe`, `offen_gdw`, `ergebnis_exakt` |
 | [`SOHAG/Richtsaetze.lean`](AustrianLawLean/SOHAG/Richtsaetze.lean) | §§ 5, 7, 8 Oö. SOHAG (Richtsätze Oberösterreich) | `erwachsene_wie_grundsatz`, `kinder_summe_mono`, `je_kind_degressiv` |
 | [`SOHAG/Anrechnung.lean`](AustrianLawLean/SOHAG/Anrechnung.lean) | §§ 15, 16 Oö. SOHAG (Freibetrag, Schonvermögen) | `freibetrag_nie_ueber_grundsatz`, `freibetrag_gedeckelt`, `wiederholung_nach_36_monaten` |
 | [`WWBG/Wohnbeihilfe.lean`](AustrianLawLean/WWBG/Wohnbeihilfe.lean) | §§ 3 bis 8 Wiener Wohnbeihilfegesetz | `mehr_einkommen_nie_mehr_beihilfe`, `zumutbar_le_ueberschuss`, `mindestsicherung_schliesst_aus` |

@@ -353,6 +353,7 @@ import AustrianLawLean.SOHAG.Anrechnung
 import AustrianLawLean.SOHAG.Richtsaetze
 import AustrianLawLean.Sozialhilfe
 import AustrianLawLean.WMG.Anrechnung
+import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WWBG.Wohnbeihilfe
