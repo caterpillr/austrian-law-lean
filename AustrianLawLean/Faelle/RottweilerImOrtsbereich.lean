@@ -1,6 +1,7 @@
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
 import AustrianLawLean.ABGB.HaftungDritte
+import AustrianLawLean.WrTHG.HundefuehrscheinFristen
 
 /-!
 # Fall 6.7: Der Rottweiler im Ortsbereich
@@ -16,8 +17,8 @@ beißt Lena schwer, ohne gereizt worden zu sein. Clemens kann nicht beweisen, da
 Verwahrung und Beaufsichtigung gesorgt hat.
 
 Was gilt in Niederösterreich für Rocco, was droht Clemens, und haftet er für den Biss? Wie wäre es in Wien,
-wenn Rocco dort in der Verordnung als hundeführscheinpflichtiger Hund geführt wird (das nehmen wir hier
-an)? Und was gilt, wenn Clemens zum Training ein Stachelhalsband verwendet?
+wo der Rottweiler in der Verordnung über die hundeführscheinpflichtigen Hunde steht? Und was gilt, wenn Clemens
+zum Training ein Stachelhalsband verwendet?
 
 ## Was der Fall zeigt
 
@@ -39,7 +40,8 @@ an)? Und was gilt, wenn Clemens zum Training ein Stachelhalsband verwendet?
 * **Haftung des Halters:** Nach § 1320 Abs 1 Satz 2 ABGB haftet Clemens, weil er die erforderliche Verwahrung
   nicht beweisen kann; mit Beweis entfiele die Haftung (`clemens_haftung`). Der Fall 4.3 behandelt den
   Hund und das Fahrrad, hier steht die verwaltungsrechtliche Seite im Vordergrund.
-* **Wien (Variante):** Als Hund nach der Verordnung braucht Rocco den Hundeführschein binnen drei Monaten
+* **Wien (Variante):** Der Rottweiler steht in der Verordnung LGBl. Nr. 33/2010 (`WrTHG.Pflichthunde`). Als Hund
+  nach der Verordnung braucht Rocco den Hundeführschein binnen drei Monaten
   nach Aufnahme der Haltung; am 4. Dezember 2026 ist die Frist (bis Mitte November) vorbei. Maulkorb und
   Leine sind an öffentlichen Orten Pflicht (§ 5a Abs 12); der Verstoß kostet mindestens 100 Euro, das Halten
   ohne Hundeführschein mindestens 1 000 Euro, jeweils bis höchstens 20 000 Euro. Die Hundeabgabe darf 2026
@@ -64,8 +66,7 @@ Wiener Tierhaltegesetz § 2 (`LWI40007197`), § 5 (`LWI40016667`), § 5a (`LWI40
 * Die Ermittlung des Sachverhalts (Gewicht der Verletzung, ob Lena Rocco provoziert hat), die Strafbemessung im
   Rahmen, die gerichtliche Strafbarkeit des Bisses (fahrlässige Körperverletzung, § 88 StGB), Schmerzengeld
   und Schadenshöhe (siehe Fall 4.3 und `ABGB/Schadenersatz`).
-* Ob die Verordnung des Magistrats Rocco als hundeführscheinpflichtigen Hund erfasst (Annahme der Variante);
-  die Hundeabgabe der Gemeinde Mödling; die Datenbank-Registrierung nach § 24a und die Sachkunde nach § 4 NÖ
+* Die Hundeabgabe der Gemeinde Mödling; die Datenbank-Registrierung nach § 24a und die Sachkunde nach § 4 NÖ
   Hundehaltegesetz im Einzelnen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -124,7 +125,7 @@ theorem clemens_haftung :
     haftungTier ⟨true, false, false, false⟩ = .keinTatbestand := by
   decide
 
-/-- Teil 5 (Variante Wien, Rocco als hundeführscheinpflichtiger Hund angenommen): Der Hund ist ab sechs Monaten
+/-- Teil 5 (Variante Wien; der Rottweiler steht in der Verordnung, siehe das Beispiel danach): Der Hund ist ab sechs Monaten
     führscheinpflichtig; Aufnahme im August (Monat 8), jetzt Dezember (Monat 12): die Dreimonatsfrist (bis
     Monat 11) ist verfehlt. Maulkorb und Leine sind Pflicht; Mindeststrafen 100 Euro (Maulkorb) und 1 000
     Euro (ohne Hundeführschein), Höchststrafe je 20 000 Euro. Versicherungspflicht besteht für Hunde, die nach
@@ -142,6 +143,15 @@ theorem clemens_wien :
     Hundeabgabe.hoechstbetrag .bis2026 1 true = 7267 ∧ Hundeabgabe.hoechstbetrag .ab2027 1 true = 24000 ∧
     Hundehaltung.listenhundVerstoss .wien false true = some true ∧
     Hundehaltung.listenhundVerstoss .niederoesterreich false true = some true := by
+  decide
+
+/-- Teil 5 im Kalender (Variante Wien): Der Rottweiler steht in der Verordnung (`WrTHG.Pflichthunde`). Rocco ist bei der Aufnahme am
+    15. August 2026 schon sechs Monate alt (hier mit dem Geburtstag 15. Dezember 2025 gerechnet, acht Monate vor der Aufnahme), die Frist
+    beginnt also mit der Aufnahme und endet am 15. November 2026; am 4. Dezember 2026 ist der Hundeführschein „erforderlich“. -/
+example :
+    WrTHG.Pflichthunde.nachVerordnung (.rein .rottweiler) = .ja ∧
+    HundefuehrscheinFristen.halterFristEnde ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ = ⟨2026, 11, 15⟩ ∧
+    HundefuehrscheinFristen.erforderlichAm ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 12, 4⟩ = true := by
   decide
 
 /-- Teil 6 (Variante Stachelhalsband): Ohne Verletzung verstößt Clemens nach § 5 Abs 2 Z 3 lit a TSchG und

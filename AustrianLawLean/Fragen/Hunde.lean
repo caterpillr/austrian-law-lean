@@ -1,5 +1,8 @@
 import AustrianLawLean.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
+import AustrianLawLean.WrTHG.Pflichthunde
+import AustrianLawLean.WrTHG.Pruefung
+import AustrianLawLean.WrTHG.HundefuehrscheinFristen
 
 /-!
 # Fragen: Hunde und Tierhaltung
@@ -23,6 +26,70 @@ theorem frage_wien_park_ohne_leine :
     verletzt {} { oeffentlicherOrt := true, parkOderLagerwiese := true } ⟨false, true⟩ = [] ∧
     verletzt {} { oeffentlicherOrt := true, parkOderLagerwiese := true, hundezone := true }
       ⟨false, false⟩ = [] := by
+  decide
+
+/-! ## Hundeführschein in Wien -/
+
+open WrTHG.Pflichthunde in
+/-- **Frage:** Mein Hund in Wien ist ein Mischling aus einer Labrador-Mutter und einem reinrassigen Rottweiler-Vater. Er ist ein Jahr
+    alt. Ist er hundeführscheinpflichtig?
+    **Antwort:** Ja. Die Verordnung der Wiener Landesregierung (LGBl. Nr. 33/2010) nennt den Rottweiler und erfasst „Kreuzungen dieser
+    Hunde untereinander bzw. mit anderen Hunden“; das Verwaltungsgericht Wien wendet das auf Kreuzungen an (VGW-001/016/11933/2021). Ist
+    der Rottweiler erst bei den Großeltern, sagt der Wortlaut es nicht sicher: Das Modell antwortet dann „offen“. -/
+theorem frage_wien_rottweiler_mischling :
+    nachVerordnung (.kreuzung (.rein .rottweiler) (.rein .sonstige)) = .ja ∧
+    WrTHG.Hundefuehrschein.pflichtig
+      (nachAbs2Festgestellt (nachVerordnung (.kreuzung (.rein .rottweiler) (.rein .sonstige)))) 12 false = true ∧
+    nachVerordnung (.kreuzung (.kreuzung (.rein .rottweiler) (.rein .sonstige)) (.rein .sonstige)) = .offen := by
+  decide
+
+open WrTHG.Pflichthunde in
+/-- **Frage:** Mein Hund ist ein Miniature Bullterrier. Die Behörde meint, er sehe aus wie ein Bullterrier, und ich habe kein
+    fachtierärztliches Gutachten. Gilt er als hundeführscheinpflichtig?
+    **Antwort:** Ja, solange kein Gutachten vorliegt, wenn die Behörde Anhaltspunkte bejaht (Annahme). Der Miniature Bullterrier selbst
+    steht nicht in der Verordnung (so das Verwaltungsgericht Wien, VGW-001/042/1418/2021; dort stellte das Gericht die Rasse nach Urkunden
+    und der Anmeldung zur Hundesteuer fest, ohne Gutachten und ohne Abs 10, und der Hund war nicht hundeführscheinpflichtig). Ergibt aber
+    das äußere Erscheinungsbild Anhaltspunkte für einen gelisteten Hund, gilt er als hundeführscheinpflichtig, „sofern nicht“ der Halter
+    durch eine fachtierärztliche Begutachtung das Gegenteil nachweist (§ 5a Abs 10 Wiener Tierhaltegesetz, VGW-001/004/4420/2018). -/
+theorem frage_wien_miniatur_bullterrier :
+    nachVerordnung (.rein .miniaturBullterrier) = .nein ∧
+    einstufung (nachVerordnung (.rein .miniaturBullterrier)) .ja false = .ja ∧
+    einstufung (nachVerordnung (.rein .miniaturBullterrier)) .ja true = .nein := by
+  decide
+
+open WrTHG.HundefuehrscheinFristen in
+/-- **Frage:** Ich habe am 15. Mai 2026 in Wien einen Staffordshire-Bullterrier-Welpen aufgenommen, geboren am 1. März 2026. Muss ich die
+    Hundeführscheinprüfung bis 15. August 2026 bestanden haben?
+    **Antwort:** Nein. Die Pflicht trifft nur einen „mindestens 6 Monate alten Hund“ (§ 5a Abs 1); am 15. August 2026 ist der Welpe das
+    noch nicht. Wann die Frist von drei Monaten endet, ist eine Lesart: Das Modell lässt sie ab dem Tag laufen, an dem der Hund sechs
+    Monate alt ist (hier 1. September 2026), wie es das Verwaltungsgericht Wien in einer Nebenbemerkung zu einem erwachsenen Hund sagt
+    (VGW-001/042/9497/2025). Mit der Monatsrechnung des Modells (Tag gleicher Benennung) endet sie dann am 1. Dezember 2026: Eine Prüfung
+    an diesem Tag ist rechtzeitig, am 2. Dezember 2026 nicht mehr. -/
+theorem frage_wien_welpe_frist :
+    halterFristEnde ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ = ⟨2026, 12, 1⟩ ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 8, 16⟩ = true ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = true ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = false := by
+  decide
+
+open WrTHG.HundefuehrscheinFristen in
+/-- **Frage:** Ich habe die Hundeführscheinprüfung mit meinem Rottweiler am 31. Mai 2026 zum ersten Mal bestanden. Zählt eine
+    Wiederholung am 28. Februar 2028 schon als die vorgeschriebene Wiederholung?
+    **Antwort:** Nein, die vorgeschriebene Wiederholung liegt im Zeitraum von 21 bis 24 Monaten nach der ersten Prüfung (§ 5a Abs 8 Wiener
+    Tierhaltegesetz). Nach der Monatsrechnung des Modells (Tag gleicher Benennung, beide Enden eingeschlossen, Lesart) ist das vom
+    29. Februar 2028 bis 31. Mai 2028.
+    Das gilt ohne Auflage der Prüferin, die die 21 Monate verkürzen oder verlängern kann. -/
+theorem frage_wien_wiederholung_fenster :
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 28⟩ = false ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 29⟩ = true ∧
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 5, 31⟩ = true ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 6, 1⟩ = false := by
+  decide
+
+open WrTHG.Pruefung in
+/-- **Frage:** Bei der Theorieprüfung für den Wiener Hundeführschein bekomme ich 30 Fragen und beantworte 7 falsch. Habe ich bestanden?
+    **Antwort:** Nein. Bestanden ist, wer „mindestens 80% der gestellten Fragen richtig“ beantwortet (§ 2 Abs 3 Wiener
+    Hundeführscheinverordnung): Bei 30 Fragen sind das 24 richtige, also höchstens 6 Fehler. Mit 6 Fehlern wäre die Prüfung bestanden. -/
+theorem frage_wien_theorie_fehler :
+    theorieBestanden 30 23 = false ∧ theorieBestanden 30 24 = true := by
   decide
 
 /-! ## Rottweiler in Niederösterreich -/

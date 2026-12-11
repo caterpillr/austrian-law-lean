@@ -76,9 +76,10 @@ beim VwGH: jeweils 0 Treffer. Keine Rechtsprechung zitiert.
   gelten als „jedenfalls“ beeinträchtigt; der Vortest löst ab 0,22 mg/l die Atemluftuntersuchung aus.
 
 **Annahmen:** Monate sind ganze Monate seit einem Bezugspunkt („innerhalb von drei Monaten“ heißt
-höchstens drei Monate später). Ob der Hund in der Verordnung steht, ist ein Parameter (die Verordnung
-ist nicht im RIS-Abruf dieses Pakets). Eine nicht abgezäunte Hundeauslaufzone ist ein öffentlicher Ort
-im Sinn des Satz 1 (nach Satz 3 gilt dort jedenfalls Maulkorbpflicht); ob dort die Leinenpflicht gilt,
+höchstens drei Monate später). Ob der Hund in der Verordnung steht, ist ein Parameter; die Verordnung selbst
+(LGBl. Nr. 33/2010, zwölf Rassen) und die Einstufung nach Abs 10 rechnet `Pflichthunde`, dieselben Fristen mit
+Kalenderdaten `HundefuehrscheinFristen`, die Prüfung nach der Wiener Hundeführscheinverordnung
+`WrTHG.Pruefung`. Eine nicht abgezäunte Hundeauslaufzone ist ein öffentlicher Ort im Sinn des Satz 1 (nach Satz 3 gilt dort jedenfalls Maulkorbpflicht); ob dort die Leinenpflicht gilt,
 folgt im Modell aus Satz 1.
 
 ## Nicht modelliert
@@ -87,8 +88,9 @@ folgt im Modell aus Satz 1.
   für § 5a Abs 12); der Einsatz von Rettungs-, Therapie-, Assistenz- und Diensthunden ist nur über den
   Parameter `einsatz` von `pflicht` erfasst.
 * Verlässlichkeit nach Abs 6 (Parameter), Voraussetzungen der Zulassung (Abs 7), Auflagen des Prüfers
-  (Abs 8 Satz 2 und 3), Abnahme ohne Führerschein bei erschwerenden Umständen (Abs 9), Beurteilung nach
-  dem äußeren Erscheinungsbild (Abs 10), Mitführpflicht (Abs 11), Zuchtverbot (Abs 13), Verfahren der
+  (Abs 8 Satz 2 und 3; die Verkürzung oder Verlängerung der 21 Monate als Parameter in `HundefuehrscheinFristen`),
+  Abnahme ohne Führerschein bei erschwerenden Umständen (Abs 9), Beurteilung nach dem äußeren Erscheinungsbild
+  (Abs 10, siehe `Pflichthunde`), Mitführpflicht (Abs 11), Zuchtverbot (Abs 13), Verfahren der
   Alkoholkontrolle (Abs 15 bis 19, nur die Zahlenwerte).
 * Strafen: siehe `Strafen`.
 

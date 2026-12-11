@@ -3,6 +3,7 @@ import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrTHG.Pflichthunde
 import AustrianLawLean.HAG.Hundeabgabe
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
 import AustrianLawLean.NOeHHG.Fuehren
@@ -27,7 +28,17 @@ der Dateiköpfe der Module.
 * **Listenhunde brauchen beides (`beide_verlangen_beides`):** An öffentlichen Orten (Niederösterreich: im
   Ortsbereich) verletzt ein Listenhund mit nur Leine oder nur Maulkorb in beiden Ländern die Pflicht;
   entscheidend ist aber, wer „Listenhund“ ist: Wien bestimmt die hundeführscheinpflichtigen Hunde durch
-  Verordnung des Magistrats (im Modell ein Parameter), Niederösterreich nennt acht Rassen im Gesetz.
+  Verordnung (§ 5a Abs 2 nennt heute den Magistrat; die geltende Verordnung LGBl. Nr. 33/2010 stammt von der
+  Landesregierung und nennt zwölf Rassen, `WrTHG.Pflichthunde`), Niederösterreich nennt acht Rassen im Gesetz.
+* **Verschiedene Listen (`listen_wien_noe`):** Sieben Rassen stehen in beiden Listen (Bullterrier, Staffordshire
+  Bullterrier, American Staffordshire Terrier, Pit Bull, Rottweiler, Dogo Argentino, Tosa Inu). Nur in Wien stehen
+  Mastino Napoletano, Mastin Espanol, Fila Brasileiro, Mastiff und Bullmastiff; nur in Niederösterreich der Bandog.
+  Ein reinrassiger Mastiff ist in Wien hundeführscheinpflichtig und löst in Niederösterreich nach der Liste des
+  Gesetzes keine Vermutung aus (eine Verordnung nach § 2 Abs 3 NÖ Hundehaltegesetz ist ein Parameter). Dass „Pit
+  Bull Terrier“ (Wien) und „Pit-Bull“ (Niederösterreich) dieselbe Rasse meinen, ist eine Lesart. Bei den Kreuzungen
+  nennt Niederösterreich ausdrücklich auch „deren Kreuzungen untereinander oder mit anderen Hunden“, die Wiener
+  Verordnung nur „Kreuzungen dieser Hunde untereinander bzw. mit anderen Hunden“; das Wiener Modell lässt eine spätere
+  Generation mit nicht gelisteten Vorfahren offen (`WrTHG.Pflichthunde.offen_nur_spaetere_generation`).
 * **Strafrahmen verschieden (`wien_leinenstrafe_hoeher`):** Für den Verstoß gegen die allgemeine
   Leinen- oder Maulkorbpflicht droht in Wien bis zu 20 000 Euro (mindestens 100 Euro), in Niederösterreich
   bis zu 7 000 Euro (ohne Mindeststrafe).
@@ -95,7 +106,7 @@ def mindeststrafeLeine (land : Bundesland) : Option Nat :=
 
 /-- Der Nachweis, den das Landesrecht für Listenhunde zusätzlich verlangt. -/
 inductive Nachweis where
-  /-- Wien § 5a: Hundeführscheinprüfung (für Hunde nach der Verordnung des Magistrats). -/
+  /-- Wien § 5a: Hundeführscheinprüfung (für Hunde nach der Verordnung nach § 5a Abs 2). -/
   | hundefuehrscheinPruefung
   /-- Niederösterreich § 4 Abs 6: erweiterte Sachkunde von zehn Stunden mit dem Hund. -/
   | erweiterteSachkunde
@@ -177,5 +188,34 @@ theorem hundeabgabe_wien_2027 :
     ∃ a b, hundeabgabeErsterHund .wien .bis2026 = some a ∧ hundeabgabeErsterHund .wien .ab2027 = some b ∧
       a < b := by
   exact ⟨_, _, rfl, rfl, by decide⟩
+
+/-- Die Rasse der Wiener Verordnung (LGBl. Nr. 33/2010, § 1) in der Aufzählung des § 2 Abs 2 NÖ Hundehaltegesetz: gleiche Namen,
+    „Pit Bull Terrier“ als „Pit-Bull“ (Lesart); alle übrigen Wiener Rassen kommen in der NÖ-Liste nicht vor (`andere`). -/
+def rasseNoe : WrTHG.Pflichthunde.Rasse → NOeHHG.Gefaehrlichkeit.Rasse
+  | .bullterrier => .bullterrier
+  | .staffordshireBullterrier => .staffordshireBullterrier
+  | .americanStaffordshireTerrier => .americanStaffordshireTerrier
+  | .pitBullTerrier => .pitBull
+  | .rottweiler => .rottweiler
+  | .dogoArgentino => .dogoArgentino
+  | .tosaInu => .tosaInu
+  | _ => .andere
+
+/-- **Befund: Die Listen der beiden Länder sind verschieden.** Sieben Rassen der Wiener Verordnung stehen auch in § 2 Abs 2 NÖ
+    Hundehaltegesetz; fünf stehen nur in Wien und lösen in Niederösterreich nach der Liste keine Rassevermutung aus (ohne Verordnung nach
+    § 2 Abs 3, ohne Zweifel und Gutachten); der Bandog steht nur in Niederösterreich (in Wien `sonstige`, `nein`). Welche Rassen beide
+    Listen gemeinsam haben, hängt an der Zuordnung `rasseNoe`. -/
+theorem listen_wien_noe :
+    (∀ r ∈ [WrTHG.Pflichthunde.Rasse.bullterrier, .staffordshireBullterrier, .americanStaffordshireTerrier, .pitBullTerrier,
+        .rottweiler, .dogoArgentino, .tosaInu],
+      WrTHG.Pflichthunde.nachVerordnung (.rein r) = .ja ∧
+      NOeHHG.Gefaehrlichkeit.einstufen [rasseNoe r] false false false = .vermutet) ∧
+    (∀ r ∈ [WrTHG.Pflichthunde.Rasse.mastinoNapoletano, .mastinEspanol, .filaBrasileiro, .mastiff, .bullmastiff],
+      WrTHG.Pflichthunde.nachVerordnung (.rein r) = .ja ∧
+      NOeHHG.Gefaehrlichkeit.einstufen [rasseNoe r] false false false = .keineRassevermutung) ∧
+    NOeHHG.Gefaehrlichkeit.einstufen [.bandog] false false false = .vermutet ∧
+    WrTHG.Pflichthunde.nachVerordnung (.rein .sonstige) = .nein ∧
+    (WrTHG.Pflichthunde.liste.filter (fun r => rasseNoe r != .andere)).length = 7 := by
+  decide
 
 end AustrianLawLean.Hundehaltung
