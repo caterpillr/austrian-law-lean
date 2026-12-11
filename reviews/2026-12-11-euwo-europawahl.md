@@ -296,6 +296,93 @@ beide ab. Gemeint ist, dass Abs 2 gegenüber dem Wahltag nur eine Spätestgrenze
 | 4.5 Postlauf | Fall: „(§ 84 Abs 2; zum Fristende VfGH WI-8/04)“; Kopf von `EuWO/Wahlvorschlag.lean` verweist auf die Spannung im BPräsWG-Modul und sagt, dass für die Europawahl keine Entscheidung gefunden wurde. |
 | 4.6 Beispiel zu `wahlzahl_gleich_dhondt` | Neuer Satz `beispiel_sieben_wahlzahl`: die 20. größte Teilzahl 2 536/6 erfüllt `istKGroessteTeilzahl`, und die Division ergibt dieselben Mandate 6, 5, 5, 2, 2, 0, 0 wie das schrittweise Verfahren. Die Annahmen des allgemeinen Satzes selbst werden nicht an einem Beispiel instanziert (sie enthalten `dhondt` direkt, das mit `decide` nicht auswertbar ist). |
 | 4.7 § 2 Abs 2 | Formulierung: gegenüber dem Wahltag nur eine Spätestgrenze, die andere Grenze ist die Ausschreibung. |
-| Hinweis `judikatur` in `stand.json` | Siehe Übergabe; die Norm des VfGH-Suchfelds für die EuWO wird bei der nächsten Abfrage der Schnittstelle bestimmt. |
+| Hinweis `judikatur` in `stand.json` | Einträge „EuropawahlO §80“ und „EuropawahlO §77“ (VfGH) über die Übergabe. |
+
+## Nachprüfung
+
+Geprüft am 11. 12. 2026: die Erledigung der Funde im committeten Stand (`EuWO/Wahlrecht.lean`, `EuWO/Wahlvorschlag.lean`,
+`EuWO/Mandatsverteilung.lean`, `Fragen/Europawahl.lean`, `Faelle/Europawahl.lean`, `site/befunde.md`) und die danach noch nicht
+committete Änderung an `EuWO/Wahlvorschlag.lean` und `EuWO/Mandatsverteilung.lean` (VfGH WI2/2024, ECLI zu WI-4/96, Notizen zu den
+Abfragen über die Schnittstelle). `EuWO/Wahlvorschlag.lean` im Arbeitsbaum wurde einzeln mit `lean -M 2048` übersetzt: ohne Fehler.
+
+### Erledigung der Funde
+
+Alle Funde sind im Code erledigt, wie die Tabelle sagt:
+
+* **2.1:** Kopf zitiert WI-4/96 (Punkte 2.2.1, 2.2.2 wörtlich gegen den RIS-Volltext), Analogie gestrichen, Reihenfolge in `pruefen`
+  als Lesart benannt; `anfechtung_wi4_96` beweist für jeden Vorschlag ohne Kostenbeitrag `pruefen = .nichtEingebracht` und
+  `legitimation false v = .keine`.
+* **2.2:** Feld `Vorschlag.parteiliste` (nur § 31 Abs 1 Z 2), Docstring nennt § 32 Abs 2 und § 33 Abs 1; „Nicht modelliert“ angepasst.
+* **3.1:** `Legitimation` mit `voll`, `nurNichtzulassung`, `keine`; `legitimation` und `anfechtung_wi4_2024` zeigen alle drei
+  Ausgänge; der Docstring sagt, dass „rechtlich geboten“ nur die modellierten Voraussetzungen prüft.
+* **3.2:** `mandate : Option (Nat → Nat)` mit `none` bei `summe n (teilnehmend n stimmen) = 0`; `keine_partei_ueber_vier` (26 Parteien)
+  mit `decide`; Docstrings von `verteilung` und `verteilung_summe` nennen die Annahme. „Erst ab 26 Listen möglich“ stimmt (25 Listen
+  zu je unter 4 % ergeben weniger als 100 %).
+* **3.3, 4.4:** `site/befunde.md:306` „Vier Prozent sichern kein Mandat“, mit „über der Sperrklausel“ und `mandat_sicher_europawahl`;
+  ebenso Befund im Kopf und `frage_vier_prozent`.
+* **3.4:** Feld `weitergefuehrtNachAbs3` als vierter Weg (als Lesart gekennzeichnet), § 2 Abs 3 EuWEG im Kopf zitiert,
+  `weitergefuehrt_wahlberechtigt`, `ohne_weg_kein_wahlrecht` mit vierter Annahme; Auslegungsfrage unter „Nicht modelliert“.
+* **3.5:** `frage_unionsbuergerin`, Fall und Befund nennen die förmliche Erklärung nach § 31 Abs 3 als nicht geprüfte Voraussetzung.
+* **4.1, 4.2, 4.3, 4.5, 4.7:** wie in der Tabelle umgesetzt (Punkte III.x; neun Entscheidungen; `w ≥ 73`; „zum Fristende VfGH
+  WI-8/04“ und Verweis auf die Spannung im BPräsWG-Modul; zwei Grenzen des § 2 Abs 2).
+* **4.6:** `beispiel_sieben_wahlzahl` rechnet die Wahlzahl 2 536/6 mit der unabhängigen Zählbedingung und der Division nach;
+  die Annahmen von `wahlzahl_gleich_dhondt` selbst werden nicht instanziert, das sagt die Tabelle offen. Das genügt dem Zweck
+  (Gegenprobe der Formulierung des Gesetzes an einem Beispiel).
+
+### Prüfung der neuen Änderung
+
+* **Zitat WI2/2024** (Rechtssatz, RIS-Schnittstelle, abgefragt 11. 12. 2026, `ECLI:AT:VFGH:2024:WI2.2024`, 17. 6. 2024): „Nach §80
+  EuWO muss die Anfechtung innerhalb einer Woche vom Tag der Verlautbarung der Feststellung der Bundeswahlbehörde (§78 EuWO) erhoben
+  werden. Da diese Verlautbarung noch nicht erfolgt ist und sich die vorliegende Anfechtung daher gegen eine künftige Wahl richtet,
+  steht ihrer Behandlung ein Prozesshindernis entgegen.“ steht wörtlich so im Rechtssatz. Der Befund „richtet sich … gegen eine
+  künftige Wahl und ist unzulässig“ gibt ihn richtig wieder. Dass es auf das *Einlangen* vor der Verlautbarung ankommt (so
+  `anfechtung_wi2_2024`, „für alle Tage“), sagt der Leitsatz derselben Entscheidung: „Einlangen der Wahlanfechtung am VfGH vor
+  Verlautbarung der Feststellung der Bundeswahlbehörde“; der Satz geht über den Wortlaut des § 80 hinaus und heißt zu Recht
+  Rechtsprechungssatz. *Hinweis:* den Leitsatz im Kopf mitzitieren, weil erst er das Einlangen nennt.
+* **Zitate WI-4/96 und WI4/2024:** Punkt 2.2.2 („Aus diesen Erwägungen war die Wahlanfechtung mangels Legitimation zurückzuweisen
+  (§80 EuWO).“) jetzt als ganzer Satz, wörtlich; die übrigen Zitate aus 2.2.1 und WI4/2024 (I.1 „Kundmachung der Bundeswahlbehörde vom
+  26. Juni 2024“) wörtlich.
+* **Neue Grenze beidseitig:** `anfechtungRechtzeitig` ist jetzt `verlautbarung ≤ einlangen && einlangen ≤ verlautbarung + 7`.
+  `anfechtung_2024_grenzen`: 25. 6. 2024 nein, 26. 6. ja, 3. 7. ja, 4. 7. nein; beide Grenzen auf beiden Seiten. 26. 6. 2024 und
+  3. 7. 2024 sind Mittwoche (Python). `anfechtung_wi2_2024` ist für alle Tageszahlen bewiesen (`einlangen < verlautbarung`). Die
+  bestehenden Sätze `anfechtung_wi8_04`, `frage_anfechtung` und `anfechtungen` (Fall) bleiben richtig: dort liegt jedes Einlangen am
+  oder nach dem Tag der Verlautbarung.
+* **Prosa gegen Sätze:** Docstrings von `anfechtungRechtzeitig`, `anfechtung_wi2_2024` und Befund passen zur Ungleichung (`<` heißt
+  „vor dem Tag“, der Tag selbst ist zulässig).
+
+### Funde der Nachprüfung
+
+**Klasse 1:** keine. **Klasse 2:** keine. **Klasse 3:** keine.
+
+**Klasse 4 (1):**
+
+**N.1 Am Tag der Verlautbarung, aber vor ihr: der Docstring sagt „nicht modelliert“, die Funktion sagt „rechtzeitig“.**
+`EuWO/Wahlvorschlag.lean`, Docstring von `anfechtungRechtzeitig`: „ob sie am Tag der Verlautbarung selbst, aber vor ihr, einlangen
+kann, ist nicht modelliert (Tageszahlen)“; die Funktion gibt für `einlangen = verlautbarung` aber `true`, und
+`anfechtung_2024_grenzen` nennt den 26. Juni ohne Vorbehalt „rechtzeitig“. Eine Anfechtung, die am 26. 6. 2024 morgens einlangt und
+damit vor einer Kundmachung am selben Tag, wäre nach WI2/2024 („Da diese Verlautbarung noch nicht erfolgt ist“) unzulässig, im
+Modell rechtzeitig. Die Grenze ist eine Lesart (Auflösung in Tagen), sie ist richtig benannt, wirkt aber im Ergebnis als „ja“.
+*Vorschlag:* im Docstring von `anfechtung_2024_grenzen` „26. Juni rechtzeitig (Lesart: Einlangen nach der Verlautbarung am selben
+Tag)“ und im Docstring der Funktion „gilt im Modell als rechtzeitig“ statt „nicht modelliert“.
+
+### Hinweise (keine Funde)
+
+* Nicht nachprüfbar mit den gespeicherten Quellen: die Treffer der Schnittstelle für „EuropawahlO §80“ (fünf Rechtssätze), §77 (keine)
+  und § 31 (G144/96) sowie der ECLI `ECLI:AT:VFGH:1996:WI4.1996`. Gespeichert ist nur die Abfrage zu „EuropawahlO §78“ (zwei Treffer:
+  WI2/2024 und WI2/2014); der gespeicherte RIS-Volltext von WI-4/96 nennt keinen ECLI. Der ECLI folgt dem Schema der übrigen
+  Entscheidungen (etwa `ECLI:AT:VFGH:2004:WI8.2004` für WI-8/04); vor dem Push einmal im RIS bestätigen.
+* `anfechtung_wi2_2024` und `anfechtung_2024_grenzen` stehen zwischen `inductive Legitimation` und `legitimation`; besser bei
+  `anfechtung_wi8_04`, wo `anfechtungRechtzeitig` steht.
+* `stand.json` hat weiter keinen `judikatur`-Eintrag; die Normbezeichnung des RIS ist jetzt bekannt (der gespeicherte Rechtssatz von WI2/2024 nennt „EuropawahlO §78, §80“), ein Eintrag etwa für „EuropawahlO §80“ ist damit möglich.
+
+### Erledigung der Nachprüfung
+
+| Punkt | Erledigung |
+|---|---|
+| N.1 Tag der Verlautbarung | Docstring von `anfechtungRechtzeitig` sagt jetzt, dass das Modell in Tagen rechnet und ein Einlangen am Tag der Verlautbarung als rechtzeitig gilt (Lesart); `anfechtung_2024_grenzen` nennt die Lesart beim 26. Juni. |
+| ECLI WI-4/96 und Treffer der Schnittstelle | Abfrage `ris.py judikatur "EuropawahlO §80" --gericht Vfgh` am 11. 12. 2026 wiederholt und aufbewahrt: fünf Rechtssätze, darunter WI-4/96 - WI-6/96 mit `ECLI:AT:VFGH:1996:WI4.1996`. |
+| Leitsatz WI2/2024 | Im Kopf von `EuWO/Wahlvorschlag.lean` mitzitiert. |
+| Stelle der Sätze zu WI2/2024 | Verschoben, sie stehen jetzt unmittelbar nach `anfechtung_wi8_04`. |
+| `judikatur` in `stand.json` | Einträge „EuropawahlO §80“ und „EuropawahlO §77“ (beide VfGH) in der Übergabe. |
 
 Inoffiziell, keine Rechtsauskunft.

@@ -85,8 +85,9 @@ Tage des Postlaufes werden in die Frist eingerechnet.“
 
 ## Rechtsprechung
 
-Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchworte „Europawahlordnung“ (13 Treffer), Volltexte der
-Wahlanfechtungen gelesen.
+Abgefragt (11. 12. 2026): RIS-Website, VfGH, Suchworte „Europawahlordnung“ (13 Treffer), Volltexte der
+Wahlanfechtungen gelesen; `ris.py judikatur "EuropawahlO §80" --gericht Vfgh` (5 Rechtssätze: WI4/2024, WI2/2024,
+WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individualantrag).
 
 * **VfGH WI4/2024, 30. 7. 2024** (`ECLI:AT:VFGH:2024:WI4.2024`), Europawahl 2024: Eine Wählergruppe hatte einen
   Wahlvorschlag „mit sechs Unterstützungserklärungen“ vorgelegt; die Bundeswahlbehörde wies ihn nach § 34 Abs 3
@@ -106,15 +107,22 @@ Wahlanfechtungen gelesen.
   2004. Die Anfechtung wurde jedoch erst am 23. Juli 2004 - also verspätet - beim Verfassungsgerichtshof eingebracht.“
   Die Frist sei „allein auf Grund dieser - speziellen - Regelung (lex specialis) des §80 erster Satz EuWO zu
   beurteilen“; die vier Wochen des § 68 Abs 1 VfGG seien „ohne Relevanz“ (Rechtsprechungssatz `anfechtung_wi8_04`).
-* **VfGH WI-4/96 - WI-6/96, 26. 11. 1996** (VfSlg 14.678/1996), Europawahl 1996, zum Kostenbeitrag (damals 50 000
-  Schilling): Die Bundeswahlbehörde sah einen Wahlvorschlag „mangels der Voraussetzungen des §31 Abs5 der
-  Europawahlordnung … als nicht eingebracht“ an. Der VfGH (Punkt 2.2.1): „Die Bundeswahlbehörde handelte rechtmäßig,
-  wenn sie den Wahlvorschlag des Anfechtungswerbers nicht veröffentlichte (§36 EuWO), weil dieser Vorschlag nicht den
-  gesetzlichen Anforderungen genügte“; „§31 Abs5 EuWO bestimmt aber für diesen - vom Anfechtungswerber gar nicht
-  bestrittenen - Fall, daß der Wahlvorschlag als nicht eingebracht gilt.“ Punkt 2.2.2: Zurückweisung „mangels
-  Legitimation (§80 EuWO)“. Punkt 2.1 ist auch die Stelle, die WI4/2024 für die Gleichstellung der rechtlich gebotenen
-  Veröffentlichung anführt. Ob der fehlende Kostenbeitrag vor anderen Mängeln zu prüfen ist, sagt die Entscheidung
-  nicht; die Reihenfolge in `pruefen` ist eine Lesart (Rechtsprechungssatz `anfechtung_wi4_96`).
+* **VfGH WI-4/96 - WI-6/96, 26. 11. 1996** (`ECLI:AT:VFGH:1996:WI4.1996`, VfSlg 14.678/1996), Europawahl 1996, zum
+  Kostenbeitrag (damals 50 000 Schilling): Die Bundeswahlbehörde sah einen Wahlvorschlag „mangels der Voraussetzungen
+  des §31 Abs5 der Europawahlordnung … als nicht eingebracht“ an. Der VfGH (Punkt 2.2.1): „Die Bundeswahlbehörde
+  handelte rechtmäßig, wenn sie den Wahlvorschlag des Anfechtungswerbers nicht veröffentlichte (§36 EuWO), weil dieser
+  Vorschlag nicht den gesetzlichen Anforderungen genügte“; „§31 Abs5 EuWO bestimmt aber für diesen - vom
+  Anfechtungswerber gar nicht bestrittenen - Fall, daß der Wahlvorschlag als nicht eingebracht gilt.“ Punkt 2.2.2:
+  „Aus diesen Erwägungen war die Wahlanfechtung mangels Legitimation zurückzuweisen (§80 EuWO).“ Punkt 2.1 ist auch
+  die Stelle, die WI4/2024 für die Gleichstellung der rechtlich gebotenen Veröffentlichung anführt. Ob der fehlende
+  Kostenbeitrag vor anderen Mängeln zu prüfen ist, sagt die Entscheidung nicht; die Reihenfolge in `pruefen` ist eine
+  Lesart (Rechtsprechungssatz `anfechtung_wi4_96`).
+* **VfGH WI2/2024, 17. 6. 2024** (`ECLI:AT:VFGH:2024:WI2.2024`), Leitsatz: „Zurückweisung einer Anfechtung der Wahl
+  zum Europäischen Parlament mangels Vorliegens eines abgeschlossenen Wahlverfahren; Einlangen der Wahlanfechtung am
+  VfGH vor Verlautbarung der Feststellung der Bundeswahlbehörde“; Rechtssatz: „Nach §80 EuWO muss die Anfechtung
+  innerhalb einer Woche vom Tag der Verlautbarung der Feststellung der Bundeswahlbehörde (§78 EuWO) erhoben werden. Da
+  diese Verlautbarung noch nicht erfolgt ist und sich die vorliegende Anfechtung daher gegen eine künftige Wahl
+  richtet, steht ihrer Behandlung ein Prozesshindernis entgegen.“ (Rechtsprechungssatz `anfechtung_wi2_2024`.)
 * Zur Frage, ob bei der Anfechtung der Europawahl der Postlauf eingerechnet wird, wurde keine Entscheidung gefunden;
   das Modell folgt § 84 Abs 2 EuWO. Für die gleich gebaute Anfechtung der Bundespräsidentenwahl hält der Kopf von
   `BPraesWG.Ergebnis` unter „Spannungen“ fest, dass § 35 Abs 2 VfGG den Postlauf nicht einrechnet und der VfGH
@@ -135,6 +143,8 @@ Wahlanfechtungen gelesen.
   Wahltag liegt (§ 2 Abs 2) und der Wahlvorschlag spätestens am 44. Tag vorzulegen ist (§ 30 Abs 1), liegen zwischen
   Stichtag und Ende der Vorlagefrist für jeden zulässigen Stichtag mindestens 28 Tage. Dass erst ab dem Stichtag
   gesammelt werden kann, ist eine **Lesart** (die Gemeinde bestätigt nach § 30 Abs 3 die Eintragung „am Stichtag“).
+* **Nicht vor der Verlautbarung (`anfechtung_wi2_2024`):** Eine Anfechtung vor der Verlautbarung des Ergebnisses
+  richtet sich nach VfGH WI2/2024 gegen eine künftige Wahl und ist unzulässig.
 * **Eine Woche, nicht vier (`anfechtung_wi8_04`):** Die Anfechtung muss binnen einer Woche nach der Verlautbarung beim
   VfGH einlangen (§ 80 Satz 1, § 84 Abs 2); bei Verlautbarung am Mittwoch, 30. Juni 2004, war der 7. Juli der letzte
   Tag, der 23. Juli zu spät, obwohl er innerhalb von vier Wochen lag.
@@ -174,8 +184,8 @@ namespace AustrianLawLean.EuWO.Wahlvorschlag
 /-! ## Stichtag und Termine (§ 2 Abs 2, §§ 30, 31, 34, 35, 36, 37) -/
 
 /-- § 2 Abs 2: Der Stichtag liegt nicht vor dem Tag der Ausschreibung und nicht nach dem 72. Tag vor dem
-    Wahltag. Alle drei Tage als Tageszahlen (fortlaufend gezählte Tage); „nicht nach dem 72. Tag vor dem Wahltag“
-    heißt `stichtag ≤ wahltag - 72`, ganzzahlig `stichtag + 72 ≤ wahltag`. -/
+    Wahltag. Alle drei Tage als Tageszahlen (fortlaufend gezählte Tage); „nicht nach dem zweiundsiebzigsten Tag vor
+    dem Wahltag“ heißt `stichtag ≤ wahltag - 72`, ganzzahlig `stichtag + 72 ≤ wahltag`. -/
 def stichtagZulaessig (ausschreibung stichtag wahltag : Nat) : Bool :=
   ausschreibung ≤ stichtag && stichtag + 72 ≤ wahltag
 
@@ -186,7 +196,7 @@ theorem stichtag_grenzen (w : Nat) (hw : 73 ≤ w) :
     stichtagZulaessig (w - 72) (w - 73) w = false := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [stichtagZulaessig] <;> omega
 
-/-- Eine Handlung „spätestens am `frist`-ten Tag vor dem Wahltag bis 17 Uhr“ (§ 30 Abs 1: 44, § 31 Abs 3: 44,
+/-- Eine Handlung spätestens am `frist`-ten Tag vor dem Wahltag bis 17 Uhr (§ 30 Abs 1: 44, § 31 Abs 3: 44,
     § 35: 41, § 37 Abs 1: 34). `tageVorWahltag` zählt vom Wahltag zurück, `minute` ist die Uhrzeit in Minuten
     nach Mitternacht. Lesart wie in `BPraesWG.Wahlvorschlag.rechtzeitig`: 17:00 ist noch rechtzeitig, 17:01
     nicht. -/
@@ -404,9 +414,11 @@ theorem streichung_reihenfolge :
 /-- § 80 Satz 1 mit § 84 Abs 2: Die Anfechtung muss „innerhalb einer Woche vom Tag der Verlautbarung“ beim VfGH
     einlangen (Tage des Postlaufs zählen mit). Tageszahlen (`AVG.Fristen.tagNr`). Lesart nach VfGH WI-8/04
     (Verlautbarung am 30. Juni, Fristende am 7. Juli): Die Frist endet an dem Tag, der eine Woche nach dem Tag der
-    Verlautbarung dieselbe Benennung trägt. -/
+    Verlautbarung dieselbe Benennung trägt. Vor der Verlautbarung ist eine Anfechtung unzulässig (VfGH WI2/2024).
+    Lesart: Das Modell rechnet in Tagen; eine Anfechtung, die am Tag der Verlautbarung einlangt, gilt als
+    rechtzeitig, auch wenn sie an diesem Tag vor der Verlautbarung einlangen sollte (Uhrzeit nicht modelliert). -/
 def anfechtungRechtzeitig (verlautbarung einlangen : Nat) : Bool :=
-  einlangen ≤ verlautbarung + 7
+  verlautbarung ≤ einlangen && einlangen ≤ verlautbarung + 7
 
 /-- **Rechtsprechungssatz** (VfGH WI-8/04, `ECLI:AT:VFGH:2004:WI8.2004`): Verlautbarung am 30. Juni 2004; eine
     Anfechtung, die am 7. Juli 2004 einlangt, ist rechtzeitig, eine am 8. Juli nicht, die am 23. Juli eingebrachte
@@ -417,6 +429,22 @@ theorem anfechtung_wi8_04 :
     anfechtungRechtzeitig (AVG.Fristen.tagNr 2004 6 30) (AVG.Fristen.tagNr 2004 7 8) = false ∧
     anfechtungRechtzeitig (AVG.Fristen.tagNr 2004 6 30) (AVG.Fristen.tagNr 2004 7 23) = false ∧
     AVG.Fristen.tagNr 2004 7 23 - AVG.Fristen.tagNr 2004 6 30 = 23 := by
+  decide
+
+/-- **Rechtsprechungssatz** (VfGH WI2/2024, `ECLI:AT:VFGH:2024:WI2.2024`): Eine Anfechtung, die vor dem Tag der
+    Verlautbarung einlangt, ist unzulässig, für alle Tage. -/
+theorem anfechtung_wi2_2024 (verlautbarung einlangen : Nat) (h : einlangen < verlautbarung) :
+    anfechtungRechtzeitig verlautbarung einlangen = false := by
+  simp [anfechtungRechtzeitig]; omega
+
+/-- Grenzen beidseitig an einem Beispiel (Anwendung: Verlautbarung am Mittwoch, 26. Juni 2024, dem Datum der
+    Kundmachung des Ergebnisses der Europawahl 2024 nach VfGH WI4/2024): 25. Juni zu früh, 26. Juni (Lesart: am Tag
+    der Verlautbarung, siehe `anfechtungRechtzeitig`) und 3. Juli rechtzeitig, 4. Juli zu spät. -/
+theorem anfechtung_2024_grenzen :
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 6 25) = false ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 6 26) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 7 3) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 7 4) = false := by
   decide
 
 /-- Wozu der Vertreter eines Wahlvorschlags die Wahl anfechten kann (§ 80 Satz 1 in der Auslegung des VfGH). -/

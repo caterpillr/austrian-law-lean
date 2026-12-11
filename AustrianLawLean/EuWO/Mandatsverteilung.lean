@@ -48,7 +48,8 @@ Unionsrecht. Das Modell rechnet deshalb mit jeder Zahl `k` von Mandaten; die Bei
 
 Abgefragt (RIS-Website, 11. 12. 2026): VfGH, Suchfeld Norm „EuWO“ (keine Treffer) und Suchworte
 „Europawahlordnung“ (13 Treffer: neun Entscheidungen über Wahlanfechtungen, zwei Rechtssätze dazu, B598/97 und
-G144/96). Zur Sperrklausel und zu den Vorzugsstimmen der
+G144/96). Über die Schnittstelle (`ris.py judikatur`, VfGH): Norm „EuropawahlO §77“ keine Treffer, „EuropawahlO
+§80“ fünf (siehe `EuWO.Wahlvorschlag`). Zur Sperrklausel und zu den Vorzugsstimmen der
 EuWO hat keiner der Treffer in der Sache entschieden.
 
 * **VfGH WI-8/04, 18. 8. 2004** (`ECLI:AT:VFGH:2004:WI8.2004`, VfSlg 17269): Der Listenerste einer Partei focht die
@@ -92,8 +93,8 @@ EuWO hat keiner der Treffer in der Sache entschieden.
 * Der Losentscheid bei gleichem Anspruch (§ 77 Abs 6 Satz 2): Das Modell gibt bei Gleichstand das Mandat der Partei
   mit dem kleineren Index (`NRWO.Mandatsverteilung.besser`); der Gleichwertigkeitssatz schließt Gleichstand aus.
 * Was eine gültige Stimme und eine gültige Vorzugsstimme ist (§§ 62 bis 65, § 63 Abs 2 und 3); das Modell nimmt die
-  Parteisummen und die Vorzugsstimmen je Bewerber als Eingabe. „Abgegebene gültige Stimmen“ (§ 77 Abs 2) liest es als
-  Summe aller Parteisummen (Lesart).
+  Parteisummen und die Vorzugsstimmen je Bewerber als Eingabe. Die „abgegebenen gültigen Stimmen“ (§ 77 Abs 2) liest
+  es als Summe aller Parteisummen (Lesart).
 * Was gilt, wenn keine Partei die Sperrklausel überwindet (siehe `mandate`).
 * Die Ermittlung in Stimmbezirken und Ländern (§§ 66 bis 76), Einsprüche (§ 79), die Berufung auf ein frei gewordenes
   Mandat (§ 77 Abs 9, § 81) und die gemeinsame Durchführung mit anderen Wahlen (§ 82).
