@@ -39,6 +39,13 @@ monatsgenau verwendet.
   Frist eines späteren Beginns rechnerisch nicht früher; wegen der Klemmregel nicht streng
   (`plusMonate_nicht_streng`: 30. und 31. Jänner 2023 plus ein Monat sind beide der 28. Februar 2023).
   Ebenso in der Zahl der Monate (`plusMonate_mono_monate`): Mehr Monate enden rechnerisch nicht früher.
+* **Frist von `n` Monaten, scharf (`monate_laenge`):** Für jedes gültige Datum ab 2000 und jedes `n` liegt das
+  rechnerische Ende von `n` Monaten zwischen `monateUntergrenze n` und `monateObergrenze n` Tagen nach dem Beginn:
+  zwei Monate 59 bis 62 Tage (nicht 56 bis 62, wie die einfache Schranke `28 · n` bis `31 · n` sagen würde), drei Monate
+  89 bis 92, sechs Monate 181 bis 184. Die untere Schranke wird für jedes `n` bis 24 erreicht, die obere für jedes `n`
+  bis 23 (`monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`). Zwölf Monate mehr sind immer 365 oder 366 Tage
+  mehr (`plusMonate_zwoelf_mehr`), zwei Jahre 730 oder 731 Tage (`zwei_jahre_laenge`, scharf; die allgemeine obere
+  Schranke sagt dort 732). Für mehr als 24 Monate sind die Schranken richtig, aber nicht als scharf bewiesen.
 
 ## Prüfung der Zählung
 
@@ -607,6 +614,40 @@ theorem ofTag_toTag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr
   obtain ⟨h1, h2, h3⟩ := ofTag_spec (toTag d)
   exact toTag_inj _ _ h1 hd h2 h2000 h3
 
+/-- **Gegenrichtung von `toTag_lt`:** Hat `a` eine kleinere Tageszahl als `b` (beide gültig, `b` ab 2000), so liegt
+    `a` kalendarisch vor `b`. Damit lassen sich Aussagen über Tageszahlen (etwa die Länge von Fristen) in Aussagen
+    über `lt` übersetzen (verwendet in `LAG.Urlaub.verjaehrt_iff`). -/
+theorem lt_of_toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
+    (h : toTag a < toTag b) : lt a b = true := by
+  rcases Nat.lt_trichotomy a.schluessel b.schluessel with hlt | heq | hgt
+  · exact (lt_iff_schluessel a b ha hb).2 hlt
+  · exfalso
+    have hab : a = b := by
+      have hta := tag_le_31 a ha
+      have htb := tag_le_31 b hb
+      have ha' := ha
+      have hb' := hb
+      simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at ha' hb'
+      simp only [schluessel] at heq
+      obtain ⟨ja, ma, ta⟩ := a
+      obtain ⟨jb, mb, tb⟩ := b
+      simp only at ha' hb' hta htb heq ⊢
+      simp only [mk.injEq]
+      have hj : ja = jb := by omega
+      subst hj
+      have hm : ma = mb := by omega
+      subst hm
+      exact ⟨rfl, rfl, by omega⟩
+    rw [hab] at h
+    exact Nat.lt_irrefl _ h
+  · have := toTag_lt b a hb ha hb2 ((lt_iff_schluessel b a hb ha).2 hgt)
+    omega
+
+/-- Beispiel zu `lt_of_toTag_lt`: Der 28. Februar 2026 hat eine kleinere Tageszahl als der 1. März 2026, also liegt er
+    davor. -/
+example : lt ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ = true :=
+  lt_of_toTag_lt _ _ (by decide) (by decide) (by decide) (by decide)
+
 /-- Eine Frist von `n` Tagen ab `d` endet genau `n` Tageszahlen später (auch über Monats-, Jahres- und
     Jahrhundertgrenzen). Als Aussage über Tageszahlen gilt das für jedes Datum `d`; kalendarisch sinnvoll ist es
     nur für Daten ab 2000, weil `toTag` vorher nur den Tag im Jahr zählt (Kopf, „Vor dem Jahr 2000“): etwa ist
@@ -740,6 +781,16 @@ theorem plusMonate_nicht_streng :
     plusMonate ⟨2023, 1, 30⟩ 1 = plusMonate ⟨2023, 1, 31⟩ 1 ∧ plusMonate ⟨2023, 1, 31⟩ 1 = ⟨2023, 2, 28⟩ := by
   decide
 
+/-- Beispiel zu `plusMonate_mono`: Wer am 30. Jänner 2023 beginnt, dessen Monatsfrist endet rechnerisch nicht später als
+    die eines Beginns am 31. Jänner 2023 (beide enden am 28. Februar 2023, `plusMonate_nicht_streng`). -/
+example : toTag (plusMonate ⟨2023, 1, 30⟩ 1) ≤ toTag (plusMonate ⟨2023, 1, 31⟩ 1) :=
+  plusMonate_mono _ _ 1 (by decide) (by decide) (by decide) (by decide)
+
+/-- Beispiel zu `plusMonate_mono_monate`: Ab dem 31. Dezember 2026 enden 24 Monate (31. 12. 2028) rechnerisch nicht
+    später als 30 Monate (30. 6. 2029). -/
+example : toTag (plusMonate ⟨2026, 12, 31⟩ 24) ≤ toTag (plusMonate ⟨2026, 12, 31⟩ 30) :=
+  plusMonate_mono_monate _ _ _ (by decide) (by decide) (by decide)
+
 /-- Außer im Februar hängt die Länge eines Monats nicht vom Jahr ab. -/
 theorem tageImMonat_nicht_februar (j j' m : Nat) (h : m ≠ 2) : tageImMonat j m = tageImMonat j' m := by
   match m, h with
@@ -785,6 +836,204 @@ theorem jahresfrist_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤
 theorem jahresfrist_grenzen :
     toTag (plusJahre ⟨2024, 2, 29⟩ 1) = toTag ⟨2024, 2, 29⟩ + 365 ∧
     toTag (plusJahre ⟨2023, 3, 1⟩ 1) = toTag ⟨2023, 3, 1⟩ + 366 := by
+  decide
+
+/-! ## Länge einer Frist von `n` Monaten (scharfe Schranken)
+
+`monatsfrist_laenge` und `jahresfrist_laenge` behandeln einen Monat und ein Jahr. Für `n` Monate ist die Schranke
+`28 · n` bis `31 · n` zwar richtig, aber ab zwei Monaten nicht scharf (zwei Monate sind 59 bis 62 Tage, nicht 56 bis 62).
+Die scharfen Schranken stehen in `monateUntergrenze` und `monateObergrenze`; `monate_laenge` beweist sie für jedes
+gültige Datum ab 2000 und jedes `n`, `monate_untergrenze_erreicht` und `monate_obergrenze_erreicht` zeigen, für welche
+`n` sie erreicht werden. -/
+
+/-- Ein Jahr weiter im selben Monat (Tag `t`, mit Klemmregel in beiden Jahren) sind es 365 oder 366 Tage, auch im Februar
+    (29. Februar 2024 zum 28. Februar 2025: 365 Tage; 28. Februar 2023 mit `t = 29` zum 29. Februar 2024: 366 Tage). -/
+theorem jahr_weiter (j m t : Nat) (hj : 2000 ≤ j) (h1 : 1 ≤ m) (h2 : m ≤ 12) (ht : 1 ≤ t) :
+    toTag ⟨j, m, min t (tageImMonat j m)⟩ + 365 ≤ toTag ⟨j + 1, m, min t (tageImMonat (j + 1) m)⟩ ∧
+    toTag ⟨j + 1, m, min t (tageImMonat (j + 1) m)⟩ ≤ toTag ⟨j, m, min t (tageImMonat j m)⟩ + 366 := by
+  have hs := tageVorJahr_succ j hj
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+      m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨ m = 12 := by
+    omega
+  all_goals
+    simp only [toTag, tageVorMonat, tageImMonat]
+    generalize schaltjahr j = s1 at *
+    generalize schaltjahr (j + 1) = s2 at *
+    cases s1 <;> cases s2 <;> simp at hs ⊢ <;> omega
+
+/-- **Zwölf Monate mehr sind 365 oder 366 Tage mehr.** Für jedes gültige Datum `d` ab 2000 und jedes `n` endet
+    `plusMonate d (n + 12)` rechnerisch 365 oder 366 Tage nach `plusMonate d n`. Das gilt auch, wenn die Klemmregel in den
+    beiden Zielmonaten verschieden greift (Beginn 29. Jänner 2023: plus ein Monat 28. Februar 2023, plus 13 Monate
+    29. Februar 2024, 366 Tage später). -/
+theorem plusMonate_zwoelf_mehr (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    toTag (plusMonate d n) + 365 ≤ toTag (plusMonate d (n + 12)) ∧
+    toTag (plusMonate d (n + 12)) ≤ toTag (plusMonate d n) + 366 := by
+  have hd' := hd
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
+  have hp : plusMonate d (n + 12) =
+      ⟨d.jahr + (d.monat - 1 + n) / 12 + 1, (d.monat - 1 + n) % 12 + 1,
+        min d.tag (tageImMonat (d.jahr + (d.monat - 1 + n) / 12 + 1) ((d.monat - 1 + n) % 12 + 1))⟩ := by
+    simp only [plusMonate, mk.injEq]
+    refine ⟨by omega, by omega, ?_⟩
+    rw [show d.jahr + (d.monat - 1 + (n + 12)) / 12 = d.jahr + (d.monat - 1 + n) / 12 + 1 by omega,
+      show (d.monat - 1 + (n + 12)) % 12 + 1 = (d.monat - 1 + n) % 12 + 1 by omega]
+  rw [hp]
+  exact jahr_weiter _ _ _ (by omega) (by omega) (by omega) h3
+
+/-- Beispiel zu `plusMonate_zwoelf_mehr` (Klemmregel verschieden): Beginn 29. Jänner 2023, plus ein Monat ist der
+    28. Februar 2023, plus 13 Monate der 29. Februar 2024, 366 Tage später. -/
+example : plusMonate ⟨2023, 1, 29⟩ 1 = ⟨2023, 2, 28⟩ ∧ plusMonate ⟨2023, 1, 29⟩ 13 = ⟨2024, 2, 29⟩ ∧
+    toTag (plusMonate ⟨2023, 1, 29⟩ 13) = toTag (plusMonate ⟨2023, 1, 29⟩ 1) + 366 := by
+  decide
+
+/-- Kürzeste Länge in Tagen einer Frist von `r` Monaten, `r` von 0 bis 11 (für größere `r` der Wert von 11). -/
+def monateUntergrenzeRest (r : Nat) : Nat :=
+  match r with
+  | 0 => 0 | 1 => 28 | 2 => 59 | 3 => 89 | 4 => 120 | 5 => 150 | 6 => 181 | 7 => 212 | 8 => 242
+  | 9 => 273 | 10 => 303 | _ => 334
+
+/-- Längste Länge in Tagen einer Frist von `r` Monaten, `r` von 0 bis 11 (für größere `r` der Wert von 11). -/
+def monateObergrenzeRest (r : Nat) : Nat :=
+  match r with
+  | 0 => 0 | 1 => 31 | 2 => 62 | 3 => 92 | 4 => 123 | 5 => 153 | 6 => 184 | 7 => 215 | 8 => 245
+  | 9 => 276 | 10 => 306 | _ => 337
+
+/-- Untere Schranke in Tagen für eine Frist von `n` Monaten: 365 Tage je volle zwölf Monate und für den Rest
+    `monateUntergrenzeRest` (zwei Monate 59, drei Monate 89, sechs Monate 181, zwölf Monate 365). Scharf für `n` bis 24
+    (`monate_untergrenze_erreicht`). -/
+def monateUntergrenze (n : Nat) : Nat := 365 * (n / 12) + monateUntergrenzeRest (n % 12)
+
+/-- Obere Schranke in Tagen für eine Frist von `n` Monaten: 366 Tage je volle zwölf Monate und für den Rest
+    `monateObergrenzeRest` (zwei Monate 62, drei Monate 92, sechs Monate 184, zwölf Monate 366). Scharf für `n` bis 23
+    (`monate_obergrenze_erreicht`); ab 24 Monaten nicht mehr, weil nicht zwei aufeinanderfolgende Jahre Schaltjahre sein
+    können (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). -/
+def monateObergrenze (n : Nat) : Nat := 366 * (n / 12) + monateObergrenzeRest (n % 12)
+
+/-- Die Schranken für weniger als zwölf Monate (Hilfssatz zu `monate_laenge`). Der Beweis geht alle Paare aus Monat des
+    Beginns und Zahl der Monate durch, jeweils mit und ohne Schaltjahr im Beginn- und im Folgejahr. -/
+theorem monate_laenge_unter_zwoelf (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr)
+    (hn : n < 12) :
+    toTag d + monateUntergrenzeRest n ≤ toTag (plusMonate d n) ∧
+    toTag (plusMonate d n) ≤ toTag d + monateObergrenzeRest n := by
+  obtain ⟨j, m, t⟩ := d
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
+  simp only at h1 h2 h3 h4 h2000
+  have hs := tageVorJahr_succ j h2000
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+      m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨ m = 12 := by
+    omega
+  all_goals
+    obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 ∨ n = 6 ∨ n = 7 ∨ n = 8 ∨ n = 9 ∨ n = 10 ∨ n = 11 := by
+      omega
+  all_goals
+    simp only [plusMonate, Nat.reduceAdd, Nat.reduceSub, Nat.reduceDiv, Nat.reduceMod, Nat.add_zero] at h4 ⊢
+    simp only [toTag, tageVorMonat, tageImMonat, monateUntergrenzeRest, monateObergrenzeRest] at h4 ⊢
+    generalize schaltjahr j = s1 at *
+    generalize schaltjahr (j + 1) = s2 at *
+    cases s1 <;> cases s2 <;> simp at hs h4 ⊢ <;> omega
+
+/-- **Eine Frist von `n` Monaten ist `monateUntergrenze n` bis `monateObergrenze n` Tage lang.** Für jedes gültige
+    Datum `d` ab 2000 und jede Zahl `n` von Monaten liegt das rechnerische Ende `plusMonate d n` (Klemmregel, siehe
+    `monatsfrist_laenge`; vor der Verschiebung über freie Tage) mindestens `monateUntergrenze n` und höchstens
+    `monateObergrenze n` Tage nach `d`: zwei Monate 59 bis 62 Tage, drei Monate 89 bis 92, sechs Monate 181 bis 184,
+    18 Monate 546 bis 550. Für `n = 1` und `n = 12` sind das die Schranken von `monatsfrist_laenge` und
+    `jahresfrist_laenge`. Erreicht werden die Schranken für `n` bis 24 (untere) bzw. bis 23 (obere), siehe
+    `monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`; für 24 Monate scharf: `zwei_jahre_laenge`. -/
+theorem monate_laenge (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    toTag d + monateUntergrenze n ≤ toTag (plusMonate d n) ∧
+    toTag (plusMonate d n) ≤ toTag d + monateObergrenze n := by
+  induction n using Nat.strongRecOn with
+  | ind n ih =>
+    by_cases hn : n < 12
+    · have h := monate_laenge_unter_zwoelf d n hd h2000 hn
+      simp only [monateUntergrenze, monateObergrenze, Nat.div_eq_of_lt hn, Nat.mod_eq_of_lt hn]
+      omega
+    · have h := ih (n - 12) (by omega)
+      have hz := plusMonate_zwoelf_mehr d (n - 12) hd h2000
+      rw [show n - 12 + 12 = n by omega] at hz
+      have hu : monateUntergrenze n = monateUntergrenze (n - 12) + 365 := by
+        simp only [monateUntergrenze]
+        rw [show n / 12 = (n - 12) / 12 + 1 by omega, show n % 12 = (n - 12) % 12 by omega]
+        omega
+      have ho : monateObergrenze n = monateObergrenze (n - 12) + 366 := by
+        simp only [monateObergrenze]
+        rw [show n / 12 = (n - 12) / 12 + 1 by omega, show n % 12 = (n - 12) % 12 by omega]
+        omega
+      omega
+
+/-- Beispiel zu `monate_laenge`: Eine Frist von zwei Monaten ab dem 31. Jänner 2026 endet rechnerisch 59 bis 62 Tage
+    später (tatsächlich am 31. März 2026, nach 59 Tagen). -/
+example : toTag ⟨2026, 1, 31⟩ + 59 ≤ toTag (plusMonate ⟨2026, 1, 31⟩ 2) ∧
+    toTag (plusMonate ⟨2026, 1, 31⟩ 2) ≤ toTag ⟨2026, 1, 31⟩ + 62 :=
+  monate_laenge _ 2 (by decide) (by decide)
+
+/-- **Die untere Schranke wird für jedes `n` von 0 bis 24 erreicht**, und zwar immer beim Beginn am 31. Jänner 2026
+    (der Tag 31 wird in jedem kürzeren Zielmonat geklemmt): etwa zwei Monate bis 31. März 2026 (59 Tage), sechs Monate bis
+    31. Juli 2026 (181 Tage). Geprüft an diesem Datum für jedes `n` (Kernel-`decide`, 25 Fälle). -/
+theorem monate_untergrenze_erreicht :
+    ∀ n, n < 25 → toTag (plusMonate ⟨2026, 1, 31⟩ n) = toTag ⟨2026, 1, 31⟩ + monateUntergrenze n := by
+  decide
+
+/-- **Die obere Schranke wird für jedes `n` von 1 bis 23 erreicht**, je nach `n` beim Beginn am 1. März, 1. Juli oder
+    1. Mai 2027 (ohne Klemmung, mit dem Schalttag 29. Februar 2028 in der Frist, sobald sie über ihn reicht): etwa zwei
+    Monate ab 1. Juli 2027 (Juli und August, 62 Tage), sechs Monate ab 1. März 2027 (184 Tage). Für `n = 0` ist sie 0
+    (`plusMonate d 0 = d`). Geprüft an diesen Daten (Kernel-`decide`). -/
+theorem monate_obergrenze_erreicht :
+    (∀ n ∈ [1, 3, 5, 6, 8, 10, 11, 12, 13, 15, 17, 18, 20, 22, 23],
+      toTag (plusMonate ⟨2027, 3, 1⟩ n) = toTag ⟨2027, 3, 1⟩ + monateObergrenze n) ∧
+    (∀ n ∈ [2, 4, 7, 14, 16, 19], toTag (plusMonate ⟨2027, 7, 1⟩ n) = toTag ⟨2027, 7, 1⟩ + monateObergrenze n) ∧
+    (∀ n ∈ [9, 21], toTag (plusMonate ⟨2027, 5, 1⟩ n) = toTag ⟨2027, 5, 1⟩ + monateObergrenze n) := by
+  decide
+
+/-- Von drei aufeinanderfolgenden Jahren auf ein Schaltjahr ist keines ein Schaltjahr (die Schaltjahre liegen mindestens
+    vier Jahre auseinander). -/
+theorem schaltjahre_abstand (j : Nat) (h : schaltjahr j = true) :
+    schaltjahr (j + 1) = false ∧ schaltjahr (j + 2) = false ∧ schaltjahr (j + 3) = false := by
+  simp only [schaltjahr, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, ne_eq] at h
+  simp only [schaltjahr, Bool.or_eq_false_iff, Bool.and_eq_false_iff, beq_eq_false_iff_ne, ne_eq,
+    bne_eq_false_iff_eq]
+  omega
+
+/-- **Eine Frist von zwei Jahren (24 Monaten) ist 730 oder 731 Tage lang**, scharf (die allgemeine Schranke
+    `monateObergrenze 24` sagt 732): Für jedes gültige Datum `d` ab 2000 liegt `plusMonate d 24` (rechnerisches Ende,
+    Klemmregel) mindestens 730 und höchstens 731 Tage nach `d`, weil zwei aufeinanderfolgende Jahre nie beide
+    Schaltjahre sind (`schaltjahre_abstand`). Beide Grenzen werden erreicht (`zwei_jahre_grenzen`). -/
+theorem zwei_jahre_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    toTag d + 730 ≤ toTag (plusMonate d 24) ∧ toTag (plusMonate d 24) ≤ toTag d + 731 := by
+  obtain ⟨j, m, t⟩ := d
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
+  simp only at h1 h2 h3 h4 h2000
+  have hs1 := tageVorJahr_succ j h2000
+  have hs2 := tageVorJahr_succ (j + 1) (by omega)
+  have hp : plusMonate ⟨j, m, t⟩ 24 = ⟨j + 1 + 1, m, min t (tageImMonat (j + 1 + 1) m)⟩ := by
+    simp only [plusMonate, mk.injEq]
+    refine ⟨by omega, by omega, ?_⟩
+    rw [show j + (m - 1 + 24) / 12 = j + 1 + 1 by omega, show (m - 1 + 24) % 12 + 1 = m by omega]
+  rw [hp]
+  have a0 := schaltjahre_abstand j
+  have a1 := schaltjahre_abstand (j + 1)
+  rw [show j + 1 + 2 = j + 3 by omega, show j + 1 + 1 = j + 2 by omega] at a1
+  rw [show j + 1 + 1 = j + 2 by omega] at hs2 ⊢
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+      m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 ∨ m = 12 := by
+    omega
+  all_goals
+    simp only [toTag, tageVorMonat, tageImMonat] at h4 ⊢
+    generalize schaltjahr j = s0 at *
+    generalize schaltjahr (j + 1) = s1 at *
+    generalize schaltjahr (j + 2) = s2 at *
+    cases s0 <;> cases s1 <;> cases s2 <;> simp at hs1 hs2 h4 a0 a1 ⊢ <;> omega
+
+/-- Beide Grenzen von `zwei_jahre_laenge` werden erreicht: Vom 31. Jänner 2026 zum 31. Jänner 2028 sind es 730 Tage,
+    vom 1. März 2027 zum 1. März 2029 sind es 731 (mit dem 29. Februar 2028); die allgemeine Schranke
+    `monateObergrenze 24` ist 732 und wird nie erreicht. -/
+theorem zwei_jahre_grenzen :
+    toTag (plusMonate ⟨2026, 1, 31⟩ 24) = toTag ⟨2026, 1, 31⟩ + 730 ∧
+    toTag (plusMonate ⟨2027, 3, 1⟩ 24) = toTag ⟨2027, 3, 1⟩ + 731 ∧ monateObergrenze 24 = 732 := by
   decide
 
 /-! ## Randfälle -/

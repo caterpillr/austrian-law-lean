@@ -76,4 +76,32 @@ theorem frage_29_februar :
     toTag (plusJahre ⟨2024, 2, 29⟩ 1) = toTag ⟨2024, 2, 29⟩ + 365 := by
   decide
 
+/-! ## Fristen von mehreren Monaten -/
+
+open Grundlagen.Datum in
+/-- **Frage:** Kann eine Frist von zwei Monaten rechnerisch kürzer als 59 oder länger als 62 Tage sein, gleich an welchem
+    Tag (ab dem Jahr 2000) sie beginnt?
+    **Antwort:** Nein. Für jedes gültige Datum ab 2000 liegt das rechnerische Ende von zwei Monaten mindestens 59 und
+    höchstens 62 Tage nach dem Beginn (`monate_laenge`); acht Wochen (56 Tage) sind also immer kürzer. Beide Grenzen
+    kommen vor: vom 31. Jänner 2026 bis 31. März 2026 sind es 59 Tage (die Frist endet am Tag gleicher Zahl, § 32 Abs 2
+    AVG, § 108 Abs 2 BAO, und umfasst den kurzen Februar), vom 1. Juli 2027 bis 1. September 2027 sind es 62 (Juli und
+    August).
+    Gemeint ist das rechnerische Ende, vor der Verschiebung über freie Tage. -/
+theorem frage_zwei_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    (toTag d + 59 ≤ toTag (plusMonate d 2) ∧ toTag (plusMonate d 2) ≤ toTag d + 62) ∧
+    toTag (plusMonate ⟨2026, 1, 31⟩ 2) = toTag ⟨2026, 1, 31⟩ + 59 ∧
+    toTag (plusMonate ⟨2027, 7, 1⟩ 2) = toTag ⟨2027, 7, 1⟩ + 62 :=
+  ⟨monate_laenge d 2 hd h2000, by decide, by decide⟩
+
+open Grundlagen.Datum in
+/-- **Frage:** Ist eine Frist von sechs Monaten rechnerisch immer mindestens 26 Wochen (182 Tage) lang?
+    **Antwort:** Nein. Beginnt sie am 31. Jänner 2026, endet sie am 31. Juli 2026, nach 181 Tagen, einen Tag vor Ablauf
+    von 26 Wochen. Allgemein ist eine Frist von sechs Monaten rechnerisch 181 bis 184 Tage lang (`monate_laenge`, für
+    gültige Daten ab 2000); 184 Tage sind es etwa vom 1. März 2027 bis 1. September 2027. -/
+theorem frage_sechs_monate :
+    plusMonate ⟨2026, 1, 31⟩ 6 = ⟨2026, 7, 31⟩ ∧ toTag (plusMonate ⟨2026, 1, 31⟩ 6) = toTag ⟨2026, 1, 31⟩ + 181 ∧
+    toTag (plusMonate ⟨2027, 3, 1⟩ 6) = toTag ⟨2027, 3, 1⟩ + 184 ∧
+    monateUntergrenze 6 = 181 ∧ monateObergrenze 6 = 184 := by
+  decide
+
 end AustrianLawLean.Fragen.Monatsfrist

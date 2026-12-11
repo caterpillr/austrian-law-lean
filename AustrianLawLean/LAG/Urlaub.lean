@@ -78,6 +78,11 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
   Vorhinein“, siehe Annahmen). Verzichtet die Arbeitnehmerin auf Ersuchen der Arbeitgeberin, ist der Tag doppelt zu bezahlen (`verzicht_doppelt`).
 * **Verjährung nach zwei Jahren (`verjaehrung_grenzen`):** Für ein Urlaubsjahr, das am 31. 12. 2026 endet, läuft die Frist bis 31. 12. 2028 einschließlich; am
   1. 1. 2029 ist der Anspruch verjährt; eine Karenz verlängert die Frist um ihre Dauer (Lesart: Tag gleicher Benennung, Annahme 3).
+* **Verjährung allgemein (`karenz_nie_frueher`, `verjaehrt_bleibt`, `verjaehrung_tage`):** Für jedes Ende des Urlaubsjahres ab 2000 und jeden Stichtag
+  im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren; verjährt bleibt verjährt; ohne Karenz ist der Anspruch bis 730 Tage nach dem
+  Ende des Urlaubsjahres nie verjährt und ab dem 732. Tag immer, am 731. Tag je nachdem, ob ein 29. Februar in der Frist liegt (`verjaehrung_tag_731`).
+  Das folgt aus der Monatsrechnung in `Grundlagen.Datum` (`Grundlagen.Datum.plusMonate_mono_monate`, `Grundlagen.Datum.zwei_jahre_laenge`) und gilt mit der
+  Lesart der Fristberechnung (Annahme 3).
 * **Der Ablöseverbot-Satz sagt nur „unwirksam“ (`abloese_unwirksam`):** § 103 macht Vereinbarungen unwirksam, die Geld für den Nichtverbrauch vorsehen; für
   andere Vereinbarungen sagt er nichts.
 * **Krankheit im Urlaub (`krankheit_grenze`):** drei Kalendertage unschädlich, ab dem vierten werden die Werktage der Erkrankung nicht angerechnet (Wortlaut
@@ -214,10 +219,93 @@ theorem verjaehrung_grenzen :
     verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ 0 = false ∧ verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ 0 = true := by decide
 
 /-- Befund (§ 100 Abs 7): Eine Karenz verlängert die Frist, kürzt sie nie: am Tag nach Ablauf der Zweijahresfrist ist der Anspruch ohne Karenz verjährt,
-    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; die Monotonie von `Datum.plusMonate` in der Zahl der Monate ist allgemein bewiesen,
-    `Grundlagen.Datum.plusMonate_mono_monate`, für `verjaehrt` selbst steht hier nur das Beispiel). -/
+    mit sechs Monaten Karenz nicht (Beispiel 31. 12. 2026; allgemein für jedes Ende des Urlaubsjahres ab 2000 und jeden Stichtag:
+    `karenz_nie_frueher`). -/
 theorem karenz_verlaengert :
     verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 6 = false := by decide
+
+/-- Hilfssatz (ausgewiesen: Übersetzung von `verjaehrt` in Tageszahlen): Für ein gültiges Ende des Urlaubsjahres und einen gültigen
+    Stichtag, beide ab 2000, ist der Anspruch genau dann verjährt, wenn der Stichtag eine größere Tageszahl hat als das rechnerische
+    Ende der Frist (`Grundlagen.Datum.toTag_lt` und `Grundlagen.Datum.lt_of_toTag_lt`). -/
+theorem verjaehrt_iff (ende stichtag : Datum) (k : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
+    (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+    verjaehrt ende stichtag k = true ↔ Datum.toTag (ende.plusMonate (24 + k)) < Datum.toTag stichtag := by
+  have hk := (Datum.plusMonate_klemmt ende (24 + k) he).1
+  have hj : 2000 ≤ (ende.plusMonate (24 + k)).jahr := by simp only [Datum.plusMonate]; omega
+  constructor
+  · intro h
+    exact Datum.toTag_lt _ _ hk hs hj h
+  · intro h
+    exact Datum.lt_of_toTag_lt _ _ hk hs hs2 h
+
+/-- **Befund (§ 100 Abs 7, allgemein): Eine Karenz lässt die Verjährung nie früher eintreten.** Für jedes gültige Ende des Urlaubsjahres ab
+    2000, jeden gültigen Stichtag und jede Zahl von Karenzmonaten `k ≤ k'`: Ist der Anspruch mit `k'` Monaten Karenz am Stichtag verjährt,
+    dann auch mit `k` Monaten. Umgekehrt gelesen: Wer mit kürzerer Karenz noch nicht verjährt ist, ist es mit längerer auch nicht. Der Satz
+    folgt aus der Monotonie der Monatsrechnung (`Grundlagen.Datum.plusMonate_mono_monate`) und gilt im Modell, also mit der Lesart der
+    Fristberechnung (Annahme 3: Karenz in ganzen Monaten, Tag gleicher Benennung). -/
+theorem karenz_nie_frueher (ende stichtag : Datum) (k k' : Nat) (hk : k ≤ k') (he : ende.gueltig = true)
+    (he2 : 2000 ≤ ende.jahr) (hs : stichtag.gueltig = true) (h : verjaehrt ende stichtag k' = true) :
+    verjaehrt ende stichtag k = true := by
+  have hj : 2000 ≤ (ende.plusMonate (24 + k')).jahr := by simp only [Datum.plusMonate]; omega
+  have hs2 : 2000 ≤ stichtag.jahr := by
+    unfold verjaehrt Datum.lt at h
+    simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+    omega
+  have h1 := (verjaehrt_iff ende stichtag k' he he2 hs hs2).1 h
+  have h2 := Datum.plusMonate_mono_monate ende (24 + k) (24 + k') he he2 (by omega)
+  exact (verjaehrt_iff ende stichtag k he he2 hs hs2).2 (Nat.lt_of_le_of_lt h2 h1)
+
+/-- Beispiel zu `karenz_nie_frueher`: Ende des Urlaubsjahres 31. 12. 2026, Stichtag 1. 7. 2029: mit sechs Monaten Karenz verjährt (die Frist
+    endete am 30. 6. 2029), also auch ohne Karenz. -/
+example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 7, 1⟩ 0 = true :=
+  karenz_nie_frueher _ _ 0 6 (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- **Befund (§ 100 Abs 7, allgemein): Verjährt bleibt verjährt.** Ist der Anspruch an einem Stichtag verjährt, dann auch an jedem späteren
+    Tag (für beliebige Werte; reine Ordnung der Daten, ausgewiesen: entfaltet `verjaehrt`, `Datum.lt` und `Datum.le`). -/
+theorem verjaehrt_bleibt (ende stichtag spaeter : Datum) (k : Nat) (hle : Datum.le stichtag spaeter = true)
+    (h : verjaehrt ende stichtag k = true) : verjaehrt ende spaeter k = true := by
+  unfold verjaehrt Datum.lt at *
+  unfold Datum.le at hle
+  simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
+  omega
+
+/-- Beispiel zu `verjaehrt_bleibt`: Ende des Urlaubsjahres 31. 12. 2026, ohne Karenz am 1. 1. 2029 verjährt, also auch am 15. 3. 2030. -/
+example : verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 3, 15⟩ 0 = true :=
+  verjaehrt_bleibt _ ⟨2029, 1, 1⟩ _ 0 (by decide) (by decide)
+
+/-- **Befund (§ 100 Abs 7, allgemein, ohne Karenz): Die Verjährung tritt am 731. oder 732. Tag nach dem Ende des Urlaubsjahres ein.** Für jedes
+    gültige Ende des Urlaubsjahres und jeden gültigen Stichtag, beide ab 2000: Liegt der Stichtag höchstens 730 Tage nach dem Ende, ist der
+    Anspruch nicht verjährt; liegt er 732 Tage oder mehr danach, ist er verjährt. Grund: Zwei Jahre sind rechnerisch 730 oder 731 Tage
+    (`Grundlagen.Datum.zwei_jahre_laenge`). Am 731. Tag hängt es davon ab, ob ein 29. Februar in der Frist liegt (`verjaehrung_tag_731`).
+    Gilt im Modell (Lesart der Fristberechnung, Annahme 3). -/
+theorem verjaehrung_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
+    (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+    (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → verjaehrt ende stichtag 0 = false) ∧
+    (Datum.toTag ende + 732 ≤ Datum.toTag stichtag → verjaehrt ende stichtag 0 = true) := by
+  have hz := Datum.zwei_jahre_laenge ende he he2
+  have hi := verjaehrt_iff ende stichtag 0 he he2 hs hs2
+  rw [show 24 + 0 = 24 by rfl] at hi
+  constructor
+  · intro h
+    cases hv : verjaehrt ende stichtag 0 with
+    | false => rfl
+    | true => have := hi.1 hv; omega
+  · intro h
+    exact hi.2 (by omega)
+
+/-- Beispiel zu `verjaehrung_tage`: Ende des Urlaubsjahres 31. 12. 2026, Stichtag 31. 12. 2028 (731 Tage danach, unter 732): Die Aussage für
+    730 Tage greift nicht, die für 732 Tage auch nicht; `verjaehrung_tag_731` rechnet den Fall aus. Hier angewendet auf den Stichtag
+    1. 1. 2029, 732 Tage danach: verjährt. -/
+example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true :=
+  (verjaehrung_tage _ _ (by decide) (by decide) (by decide) (by decide)).2 (by decide)
+
+/-- Befund (§ 100 Abs 7, beidseitig zu `verjaehrung_tage`): Der 731. Tag nach dem Ende des Urlaubsjahres entscheidet sich am Schalttag. Ende
+    31. 12. 2025: die Frist endet am 31. 12. 2027 (730 Tage), am 1. 1. 2028 (731 Tage danach) ist der Anspruch verjährt. Ende 31. 12. 2026: die
+    Frist umfasst den 29. 2. 2028 und endet am 31. 12. 2028 (731 Tage), an diesem 731. Tag ist er noch nicht verjährt. Ohne Karenz. -/
+theorem verjaehrung_tag_731 :
+    Datum.toTag ⟨2028, 1, 1⟩ = Datum.toTag ⟨2025, 12, 31⟩ + 731 ∧ verjaehrt ⟨2025, 12, 31⟩ ⟨2028, 1, 1⟩ 0 = true ∧
+    Datum.toTag ⟨2028, 12, 31⟩ = Datum.toTag ⟨2026, 12, 31⟩ + 731 ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2028, 12, 31⟩ 0 = false := by
+  decide
 
 /-- § 101 Abs 1 LAG: Von `urlaubWerktage` Urlaub gelten nach einer Erkrankung während des Urlaubs so viele als verbraucht; die Krankheitswerktage
     werden nicht angerechnet, wenn die Erkrankung länger als drei Kalendertage dauerte und die Voraussetzungen der Absätze 1 bis 3 vorliegen. Der Wortlaut
