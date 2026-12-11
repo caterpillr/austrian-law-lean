@@ -94,6 +94,15 @@ prüfbar und aussagekräftig** ist:
      `AustrianLawLean/Pruefungen/`.
    * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
      `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
+3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
+   * Sobald ein ganzer Ring oder ein abgeschlossener Themenblock vollständig erledigt ist (keine offenen
+     `AP nn` mehr darin), wird er aus `PLAN.md` in eine eigene, überschaubare Datei unter `plan-archiv/`
+     ausgelagert (z. B. `plan-archiv/ringe-16-20.md` oder `plan-archiv/ring-16.md`, ca. 200–400 Zeilen je
+     Datei — keine einzelne endlos wachsende Archivdatei).
+   * In `PLAN.md` bleibt unter „Erledigte Ringe (Archiv)“ ein einzeiliger Link auf die neue Archivdatei,
+     damit `PLAN.md` und `plan.html` kurz und auf offene Arbeiten fokussiert bleiben.
+   * Die historische Änderungsgeschichte bleibt zusätzlich über `git log` nachvollziehbar; die Auslagerung
+     bewahrt insbesondere die „Offen:“-Notizen der erledigten Arbeitspakete.
 
 ## 3. Verbindliche Arbeitsweise pro Arbeitspaket
 
