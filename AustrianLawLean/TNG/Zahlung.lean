@@ -350,6 +350,11 @@ def hoechststrafeEuro : Uebertretung → Nat
   | .informationspflicht => 1450
   | .zahlungsverbot => 7260
 
+/-- *Ausgewiesen* (Abgleich mit dem Wortlaut): Die Höchstbeträge sind die des § 18, Abs 1 „bis zu 1 450 Euro“, Abs 2
+    „bis zu 7 260 Euro“. -/
+theorem hoechststrafe_wortlaut :
+    hoechststrafeEuro .informationspflicht = 1450 ∧ hoechststrafeEuro .zahlungsverbot = 7260 := ⟨rfl, rfl⟩
+
 /-- **Befund (§ 18):** Der Strafrahmen für verbotene Zahlungen ist mehr als fünfmal so hoch wie der für
     Informationspflichten, aber weniger als sechsmal. -/
 theorem strafrahmen_vergleich :
