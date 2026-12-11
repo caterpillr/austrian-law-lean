@@ -35,21 +35,22 @@ theorem frage_eltern_dreissigtausend :
 
 open SchBG.Anspruch in
 /-- **Frage:** Ich habe meinen Job aufgegeben, um die Abendschule (HAK für Berufstätige) zu machen. Mein Mann arbeitet weiter. Zählt sein Einkommen bei der Schulbeihilfe?
-    **Antwort:** Ja. Nach VwGH 98/10/0380 bleiben die Einkünfte des Ehegatten nur außer Betracht, wenn auch er seine Berufstätigkeit aufgegeben hat (§ 3 Abs 6 SchBG); deine eigenen Erwerbseinkünfte zählen nicht, wenn du für mindestens ein Jahr zur Aufnahme des Schulbesuchs aufgehört hast. -/
+    **Antwort:** Ja. Nach VwGH 98/10/0380 (zur Fassung 1994, für die geltende Fassung Anwendung) bleiben die Einkünfte des Ehegatten nur außer Betracht, wenn auch er seine Berufstätigkeit aufgegeben hat (§ 3 Abs 6 SchBG); deine eigenen Erwerbseinkünfte zählen nicht, wenn du vor der ersten Zuerkennung von Schul- oder Heimbeihilfe für mindestens ein Jahr zur Aufnahme des Schulbesuchs aufgehört hast (Annahme: so war es, Zweck als Wertung `ja`). -/
 theorem frage_ehegatte_arbeitet_weiter :
-    einkuenfteZaehlen ⟨true, true, true⟩ ⟨false, false, false⟩ = (false, true) := by decide
+    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ = (.nein, .ja) := by decide
 
 open SchBG.Anspruch in
 /-- **Frage:** Ich habe mich acht volle Jahre selbst erhalten (Selbsterhalter nach § 12 Abs 2 Z 2 SchBG) und beginne mit 38 Jahren und 6 Monaten eine Schule. Bin ich zu alt für Schülerbeihilfe?
-    **Antwort:** Nein. Die Altersgrenze von 35 Jahren erhöht sich für jedes volle Jahr Selbsterhalt über vier Jahre um ein Jahr, hier auf 39 Jahre (§ 2 Z 2 lit. a); mit 39 wäre es zu spät. Höchstens steigt sie auf 40 Jahre. -/
+    **Antwort:** Nein. Die Altersgrenze von 35 Jahren erhöht sich für jedes volle Jahr Selbsterhalt über vier Jahre um ein Jahr, hier auf 39 Jahre (§ 2 Z 2 lit. a); mit 39 wäre es zu spät. Höchstens steigt sie auf 40 Jahre: die fünf Jahre gelten für Selbsterhalt und Kinderbetreuung zusammen (Lesart, gestützt auf die Erläuterungen, 2411 d.B. XXIV. GP: „35 bzw. max. 40 Jahre“). -/
 theorem frage_altersgrenze_selbsterhalter :
     altersgrenzeEingehalten ⟨38 * 12 + 6, true, 8, 0⟩ = true ∧
     altersgrenzeEingehalten ⟨39 * 12, true, 8, 0⟩ = false := by decide
 
 open SchBG.Besondere in
-/-- **Frage:** Ich bereite mich ohne Bezüge auf die Reifeprüfung an einer Schule für Berufstätige vor und bekomme 900 Euro Leistung vom AMS. Die besondere Schulbeihilfe wäre 1 200 Euro im Monat. Was bleibt mir insgesamt?
-    **Antwort:** 1 800 Euro im Monat. Die besondere Schulbeihilfe sinkt um das, was die AMS-Leistung die Hälfte der Beihilfe (600 Euro) übersteigt, also um 300 Euro auf 900 Euro (§ 10 Abs 5 SchBG). Mehr AMS-Leistung bis 1 800 Euro ändert an der Summe nichts. -/
+/-- **Frage:** Ich bereite mich ohne Bezüge auf die Reifeprüfung an einer höheren Schule für Berufstätige vor und bekomme 900 Euro Leistung vom AMS. Die besondere Schulbeihilfe wäre 1 200 Euro im Monat. Bekomme ich sie neben der AMS-Leistung in voller Höhe?
+    **Antwort:** Nein. Die besondere Schulbeihilfe sinkt um das, was die AMS-Leistung die Hälfte der Beihilfe (600 Euro) übersteigt, also um 300 Euro auf 900 Euro (§ 10 Abs 5 SchBG); zusammen bleiben 1 800 Euro im Monat. Für jede AMS-Leistung zwischen 600 und 1 800 Euro bleibt die Summe bei 1 800 Euro (`ams_ueber_der_haelfte`). Annahme: Die Voraussetzungen des § 10 Abs 1 liegen vor (höhere Schule für Berufstätige, Beurlaubung ohne Bezüge oder Einstellung der Berufstätigkeit zur Vorbereitung auf die abschließende Prüfung, mindestens ein Jahr Selbsterhalt durch Berufstätigkeit). -/
 theorem frage_besondere_ams :
+    voraussetzungenAbs1 true true true = true ∧
     nachAms 120000 90000 = 90000 ∧ nachAms 120000 90000 + 90000 = 180000 ∧
     nachAms 120000 150000 + 150000 = 180000 := by decide
 

@@ -24,7 +24,9 @@ Zitate:
   1 576 Euro (Anm. 1) , wenn 1. die leiblichen Eltern (Wahleltern) des Schülers verstorben sind oder 2. der
   Schüler eine unter § 9 Abs. 1 bzw. unter § 11 Abs. 1 fallende Schule besucht und sich vor der ersten
   Zuerkennung einer Schul- oder Heimbeihilfe durch eigene Einkünfte im Sinne dieses Bundesgesetzes vier Jahre zur
-  Gänze selbst erhalten hat, oder 3. […] 4. der Schüler verheiratet ist oder in eingetragener Partnerschaft lebt
+  Gänze selbst erhalten hat, oder 3. der Studierende eine in Semester gegliederte Sonderform besucht und sich
+  durch eigene Einkünfte im Sinne dieses Bundesgesetzes zur Gänze selbst erhält oder einen Präsenz-, Ausbildungs-
+  oder Zivildienst leistet oder 4. der Schüler verheiratet ist oder in eingetragener Partnerschaft lebt
   und weder mit einem leiblichen Elternteil (Wahlelternteil) noch mit einem leiblichen Elternteil
   (Wahlelternteil) seines Ehepartners oder eingetragenen Partners im gemeinsamen Haushalt lebt.“
 * **§ 12 Abs 3 SchBG (Auszug):** „Die Grundbeträge für die Schul- und Heimbeihilfe erhöhen sich weiters um
@@ -56,7 +58,12 @@ Zitate:
   einer seiner leiblichen Elternteile (Wahlelternteile) oder sein Ehegatte oder eingetragener Partner kraft
   Gesetzes Unterhalt leistet, anzusehen: 1. für jede noch nicht schulpflichtige Person 3 282 Euro (Anm. 11) ; 2.
   für jede schulpflichtige Person bis einschließlich zur 8.Schulstufe 4 010 Euro (Anm. 12) ; 3. für jede Person
-  nach Absolvierung der 8. Schulstufe mit Ausnahme der in Z 4 genannten 5 336 Euro (Anm. 13) ;“ […] „5. für jedes
+  nach Absolvierung der 8. Schulstufe mit Ausnahme der in Z 4 genannten 5 336 Euro (Anm. 13) ; 4. für jede Person,
+  die nach Absolvierung der 8. Schulstufe eine der im § 9 Abs. 1 bzw. im § 11 Abs. 1 genannten Schulen besucht,
+  wenn die Voraussetzungen des § 11 Abs. 1 zutreffen, sowie für jede Person, die eine der im § 3 des
+  Studienförderungsgesetzes 1992 genannten Anstalten als ordentlicher Hörer (Studierender) besucht oder einem
+  solchen gemäß §§ 4 und 5 des Studienförderungsgesetzes 1992 gleichgestellt ist, 6 676 Euro (Anm. 14) ; 5. für
+  jedes
   erheblich behinderte Kind im Sinne des Familienlastenausgleichsgesetzes 1967 weitere 2 700 Euro (Anm. 15) . Die
   Absetzbeträge vermindern sich um das 1 944 Euro (Anm. 16) übersteigende Einkommen dieser Person. Für den
   Schüler selbst steht kein Absetzbetrag zu. Für den zweiten Elternteil ist jedenfalls ein Absetzbetrag in der
@@ -126,11 +133,13 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   je zur Hälfte auf die beiden Beihilfen auf und rechnet jede für sich: „Der Gesamtgrundbetrag der Schulbeihilfe
   beträgt 1.716,-- Euro (1.130 Euro Schulbeihilfe und 586,-- Erhöhungsbetrag)“ und „Der Gesamtgrundbetrag der
   Heimbeihilfe beträgt 1.966,-- Euro (1.380 Euro Heimbeihilfe und 586,-- Erhöhungsbetrag)“. Das Modell folgt dem
-  (`verdoppelt`, `betragEuro`) und überträgt die hälftige Aufteilung auf die Verminderungen (Lesart, siehe
-  Annahmen). Zu § 18 Abs 3: Bei einem Antrag im Juni für das Sommersemester entfielen „die vor der Einbringung
-  liegenden Monate Februar bis einschließlich Mai“ (so der Bescheid; das Gericht weist die Beschwerde ab und rechnet
-  selbst „4 Monate Kürzung wg. verspäteter Einreichung“ bei einem Antrag vom 19. Juni). Der Antragsmonat zählt also
-  mit (Stütze für `gebuehrendeZehntel`).
+  (`verdoppelt`, `betragEuro`); für die Verminderungen rechnet es beide Lesarten (`LesartBeide`, siehe Annahmen).
+  Zu § 18 Abs 3, für das Halbjahr einer Sonderform in Semestern: „Gegenständlich hat die Beschwerdeführerin ihren
+  Antrag am 19.06.2020 gestellt, weshalb gemäß § 18 Abs. 3 SchBG 1983 der Anspruch für die Monate Februar bis Mai
+  2020 entfällt.“ und in der Rechnung „4 Monate Kürzung wg. verspäteter Einreichung“ (die Wiedergabe des Bescheids
+  in derselben Entscheidung nennt den 19.07.2020; maßgeblich ist die Feststellung des Gerichts). Der Antragsmonat
+  zählt dort mit. Für das Unterrichtsjahr (`gebuehrendeZehntel`) ist das eine **Analogie**: derselbe Satz 2 des
+  § 18 Abs 3 („die vor der Einbringung des Antrages liegenden Monate“) gilt für beide.
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §12" --gericht Vwgh` (4 Treffer, alle 92/10/0434),
   `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §18"` beim VwGH (0 Treffer), Volltext „Schülerbeihilfe zweiten
   Elternteil Absetzbetrag“ beim BVwG (4 Treffer). Zum Absetzbetrag für den zweiten Elternteil (§ 12 Abs 9: „Für
@@ -138,26 +147,33 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 
 ## Befunde
 
-* **Ein Tag zu spät kostet vier Zehntel (`antrag_ende_dezember_voll`, `antrag_jaenner_sechs_zehntel`):** Ein
-  Antrag bis Ende Dezember bringt die volle Jahresbeihilfe, ein Antrag im Jänner nur sechs Zehntel (Jänner bis
-  Juni), § 18 Abs 3. Lesart: der Monat des Antrags zählt noch mit (so auch BVwG W128 2235160-2), das
-  Unterrichtsjahr hat die zehn Monate September bis Juni.
+* **Der Antrag im Jänner statt im Dezember kostet vier Zehntel (`antrag_ende_dezember_voll`,
+  `antrag_jaenner_sechs_zehntel`, `spaeter_nie_mehr`):** Ein Antrag bis Ende Dezember bringt die volle
+  Jahresbeihilfe, ein Antrag im Jänner nur sechs Zehntel (Jänner bis Juni), § 18 Abs 3; das gilt für Schul-, Heim-
+  und Fahrtkostenbeihilfe (§ 18 Abs 3 nennt §§ 9, 11 und 11a). Lesart: der Monat des Antrags zählt noch mit (er
+  liegt nicht „vor der Einbringung“; für das Halbjahr so BVwG W128 2235160-2, für das Unterrichtsjahr Analogie),
+  das Unterrichtsjahr hat die zehn Monate September bis Juni.
 * **Keine Sprungstelle bei den Eltern (`elternstaffel_grenzrate`, `elternstaffel_monoton`):** Für jede geordnete
   Tabelle und jede Bemessungsgrundlage gilt: Ein Euro mehr Bemessungsgrundlage der Eltern erhöht die zumutbare
   Unterhaltsleistung um höchstens 25 Cent und senkt sie nie. Mit den Beträgen 2026/27 und wenn nur Elterneinkommen
-  zählt (`elternFall`) sinkt damit jede Beihilfe vor der Rundung um höchstens 12,5 Cent je Euro, beide zusammen um
-  höchstens 25 Cent (`verdoppelt_grenzrate`), und mehr Elterneinkommen gibt nie mehr Beihilfe
-  (`betrag_monoton_eltern`).
+  zählt (`elternFall`) sinkt damit eine Beihilfe vor der Rundung um höchstens 12,5 Cent je Euro
+  (`verdoppelt_grenzrate`), Schul- und Heimbeihilfe zusammen nach der Lesart `jeZurHaelfte` um höchstens 25 Cent
+  (`verdoppelt_grenzrate_beide`; nach `jeVoll` jede um bis zu 25 Cent), und mehr Elterneinkommen gibt nie mehr
+  Beihilfe (`betrag_monoton_eltern`).
 * **Wo die Schulbeihilfe endet (`schulbeihilfe_letzter_euro`, `schulbeihilfe_null`):** Für eine Schülerin ohne
   eigenes Einkommen, ohne Erhöhung, deren Eltern zusammenleben, gibt es im Schuljahr 2026/27 bei einer
   Bemessungsgrundlage der Eltern von 28 604,40 Euro noch 1 Euro Schulbeihilfe (0,50 Euro, aufgerundet), ab
-  28 604,41 Euro keine mehr. Die Heimbeihilfe endet erst bei 31 964,40 Euro, mit ihr die
-  Fahrtkostenbeihilfe (`heimbeihilfe_letzter_euro`, `heimbeihilfe_null`).
-* **Beide Beihilfen nie weniger als eine (`beide_nie_weniger`):** Weil jede Beihilfe für sich gerechnet wird,
-  bekommt, wem beide zustehen, nie weniger als mit einer allein (ausgewiesen: folgt aus der Definition).
+  28 604,41 Euro keine mehr (und mit `betrag_monoton_eltern` für jede höhere nicht). Die Heimbeihilfe allein endet
+  erst nach 31 964,40 Euro, mit ihr die Fahrtkostenbeihilfe (`heimbeihilfe_letzter_euro`, `heimbeihilfe_null`).
+* **Stehen beide Beihilfen zu, hängt die Höhe an einer offenen Lesart (`LesartBeide`, `jeVoll_beide_weniger`,
+  `heimbeihilfe_grenze_jeVoll`):** Bei 20 000 Euro Bemessungsgrundlage der Eltern (2026/27) sind es nach
+  `jeZurHaelfte` 1 076 + 1 496 Euro, nach `jeVoll` 257 + 677 Euro (`Faelle/Schulbeihilfe.lean`). Nach `jeVoll`
+  bekäme, wem beide zustehen, bei 30 000 Euro nichts, mit der Heimbeihilfe allein 246 Euro; nach `jeZurHaelfte`
+  nie weniger als mit einer allein (`beide_nie_weniger`, ausgewiesen).
 * **Halbe Erhöhung, kaufmännisch gerundet (`halbe_erhoehung_gerundet`):** Steht nur die Schulbeihilfe zu,
   zählt die Erhöhung nach § 12 Abs 2 (1 965 Euro) zur Hälfte, 982,50 Euro; der Grundbetrag 1 895 Euro wird zu
-  2 877,50 Euro, gerundet 2 878 Euro. Stehen beide zu, bekommt jede die Hälfte: zusammen 6 176 Euro.
+  2 877,50 Euro, gerundet 2 878 Euro. Stehen beide zu, bekommt jede die Hälfte der Erhöhung „insgesamt“ (so BVwG
+  W128 2235160-2): zusammen 6 176 Euro.
 * **Selbsterhalter: das Einkommen der Eltern zählt nicht (`selbsterhalter_eltern_egal`):** In den Fällen des
   § 12 Abs 2 Z 2 bis 4 ändert keine Bemessungsgrundlage der Eltern das Ergebnis (der Satz entfaltet die
   Ausnahme „sofern nicht Abs. 2 Z 2, 3 oder 4 anzuwenden ist“ und ist insoweit *ausgewiesen*).
@@ -169,12 +185,19 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   Freibetrag nach Abs 10 ist durch die Einkünfte aus nichtselbständiger Arbeit gedeckelt.
 
 **Annahmen (Lesarten):** (1) Stehen Schul- und Heimbeihilfe zu, wird jede für sich gerechnet und gerundet, und
-jede trägt die Hälfte der Erhöhungen und der Verminderungen. Für die Erhöhung nach Abs 2 rechnet BVwG
-W128 2235160-2 so; für die Verminderungen (Abs 5) ist es eine Lesart (das Gesetz sagt „insgesamt“ nur bei den
-Erhöhungen, eine Entscheidung zur Aufteilung der Verminderung wurde nicht gefunden). Rechnete man stattdessen
-einen Gesamtbetrag, bekäme ab etwa 28 600 Euro Bemessungsgrundlage der Eltern, wem beide zustehen, weniger als
-mit der Heimbeihilfe allein. Ebenso Lesart: Eine rechnerisch negative Beihilfe wird bei 0 abgeschnitten und
-mindert die andere nicht. (2) Ist der gerundete Betrag 0 Euro oder weniger, gibt es keine Beihilfe; das Modell liest das
+jede trägt die Hälfte der Erhöhungen „insgesamt“ (Abs 2, 3; so rechnet BVwG W128 2235160-2). Wie die
+Verminderungen (Abs 5) die beiden Grundbeträge treffen, ist **offen**: Abs 5 sagt „Die Grundbeträge … vermindern
+sich um“ einen Betrag, ohne „insgesamt“, und Abs 1 Halbsatz 2 halbiert nur, wenn eine Beihilfe allein zusteht.
+Nach der Lesart `jeVoll` vermindert sich jeder Grundbetrag um den vollen Betrag, nach `jeZurHaelfte` trägt jeder die
+Hälfte. Das Modell rechnet beide (`LesartBeide` im Konstruktor `Art.beide`); Hauptlesart ist `jeZurHaelfte`, weil
+sonst, wem beide Beihilfen zustehen, weniger bekommen kann als mit der Heimbeihilfe allein
+(`jeVoll_beide_weniger`). Eine Entscheidung oder Materialien dazu wurden nicht gefunden (gesucht:
+`ris.py judikatur "SchBeihG 1983 §12"` beim VwGH, nur 92/10/0434; die vier BVwG-Entscheidungen, die die Abfragen
+oben liefern, rechnen keinen Fall mit beiden Beihilfen und Elterneinkommen; Erläuterungen in RV 192 d.B. XVI. GP
+und RV 1593 d.B. XVIII. GP ohne Aussage dazu). Rechnete man stattdessen einen
+Gesamtbetrag (Summe der Grundbeträge minus Verminderung, einmal gerundet), bekäme ab etwa 28 608 Euro
+Bemessungsgrundlage der Eltern, wem beide zustehen, weniger als mit der Heimbeihilfe allein. Ebenso Lesart: Eine
+rechnerisch negative Beihilfe wird bei 0 abgeschnitten und mindert die andere nicht. (2) Ist der gerundete Betrag 0 Euro oder weniger, gibt es keine Beihilfe; das Modell liest das
 als fehlende Bedürftigkeit nach § 2 Z 1 (`Ergebnis.keineBeihilfe`). Eine Mindestgrenze wie in § 32 Abs 2 StudFG
 hat das SchBG nicht. (3) In § 12 Abs 5 Z 2 werden lit. a und b zusammengezählt, bevor die Hälfte genommen wird
 (Parameter `eigeneBemessungsgrundlage`). (4) Die Bemessungsgrundlagen nach Abs 9 und 10 sind Eingaben in Cent;
@@ -187,8 +210,11 @@ hat das SchBG nicht. (3) In § 12 Abs 5 Z 2 werden lit. a und b zusammengezählt
 * Der Exekutionstitel und die tatsächliche Unterhaltsleistung (§ 12 Abs 5 Z 2 lit. b, Abs 7) und die Halbierung
   der Absetzbeträge bei getrennt lebenden Eltern (Abs 9 vorletzter Satz); der Absetzbetrag für den „zweiten
   Elternteil“ (Abs 9) ist ein Baustein, wie er in die gemeinsame Bemessungsgrundlage eingeht, bleibt offen.
-* Kürzung bei weniger als zehn Unterrichtsmonaten (§ 9 Abs 5, § 11 Abs 6), Semester-Sonderformen, Erhöhung
-  während des Jahres (§ 17), Wegfall (§ 18 Abs 2 Satz 1 und 2), Rückzahlung (§ 21).
+* Kürzung bei weniger als zehn Unterrichtsmonaten (§ 9 Abs 5, § 11 Abs 6, für die Fahrtkostenbeihilfe § 11a Abs 2),
+  Semester-Sonderformen, Erhöhung während des Jahres (§ 17), Wegfall (§ 18 Abs 2 Satz 1 und 2), Rückzahlung (§ 21),
+  Auszahlung (§ 18 Abs 1 und 5). Ob der Zehntelbetrag nach § 18 Abs 2 und 3 nochmals auf volle Euro gerundet wird
+  (§ 9 Abs 3 rundet die Beihilfe): im Modell nicht (Lesart).
+* Was nicht als Einkunft gilt (§ 23a: sonstige Bezüge bis 620 Euro, Zulagen und Zuschläge nach § 68 EStG 1988).
 * Besondere Schulbeihilfe siehe `SchBG/Besondere.lean`; Anspruch dem Grunde nach siehe `SchBG/Anspruch.lean`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -317,7 +343,7 @@ def betraege2026 : Betraege where
   freiNichtselbstAllein := 4273
   freiNurNichtselbst := 2733
 
-/-- § 12 Abs 4: Beträge für das Schuljahr, das am 1. September des Jahres jahr beginnt. Nur die Schuljahre
+/-- § 12 Abs 4: Beträge für das Schuljahr, das am 1. September des angegebenen Jahres beginnt. Nur die Schuljahre
     2025/26 und 2026/27 sind modelliert (`none`: nicht modelliert, nicht „keine Beträge“). -/
 def betraegeFuerSchuljahr : Nat → Option Betraege
   | 2025 => some betraege2025
@@ -430,21 +456,30 @@ def absetzbetrag (b : Betraege) (k : Kategorie) (behindert : Bool) (eink : Nat) 
     | .auswaertsOderStudium => b.absetzAuswaertsOderStudium
   (basis + (if behindert then b.absetzBehindert else 0)) * 100 - (eink - b.absetzEinkommensgrenze * 100)
 
+/-- Die vier Kategorien des § 12 Abs 9 Z 1 bis 4 ohne eigenes Einkommen (2026/27). -/
+theorem absetzbetrag_kategorien :
+    absetzbetrag betraege2026 .vorschule false 0 = 409200 ∧ absetzbetrag betraege2026 .bis8 false 0 = 500000 ∧
+    absetzbetrag betraege2026 .nach8 false 0 = 665300 ∧
+    absetzbetrag betraege2026 .auswaertsOderStudium false 0 = 832300 := by decide +kernel
+
 /-- § 12 Abs 9: Grenze des eigenen Einkommens, beidseitig: Ein Kind nach der 8. Schulstufe mit 2 425,00 Euro
     eigenem Einkommen behält den vollen Absetzbetrag (6 653 Euro), mit 2 425,01 Euro fehlt ein Cent. -/
 theorem absetzbetrag_grenze :
     absetzbetrag betraege2026 .nach8 false 242500 = 665300 ∧
     absetzbetrag betraege2026 .nach8 false 242501 = 665299 := by decide +kernel
 
-/-- § 12 Abs 9 Z 5: Ein erheblich behindertes Kind unter sechs, das noch nicht schulpflichtig ist, zählt
+/-- § 12 Abs 9 Z 5: Ein erheblich behindertes Kind, das noch nicht schulpflichtig ist (Kategorie Z 1), zählt
     4 092 + 3 367 = 7 459 Euro. -/
 theorem absetzbetrag_behindert : absetzbetrag betraege2026 .vorschule true 0 = 745900 := by decide +kernel
 
-/-- § 12 Abs 10: Freibetrag (Cent) einer Person. nichtselbst: Einkünfte aus nichtselbständiger Arbeit (Cent);
-    nurEinElternteilNichtselbst: lit. b; ausschliesslich: Z 2 (nur nichtselbständige Einkünfte und
-    steuerfreie Bezüge nach § 5 Z 1 und 3). Gedeckelt durch nichtselbst (letzter Satz). -/
-def freibetrag (b : Betraege) (nichtselbst : Nat) (nurEinElternteilNichtselbst ausschliesslich : Bool) : Nat :=
-  let z1 := if nichtselbst = 0 then 0
+/-- § 12 Abs 10: Freibetrag (Cent) einer Person. schueler: die Person ist der Schüler selbst (Z 1 gilt nur „bei
+    den Eltern sowie dem Ehegatten oder eingetragenen Partner“, Z 2 auch beim Schüler); nichtselbst: Einkünfte aus
+    nichtselbständiger Arbeit (Cent); nurEinElternteilNichtselbst: lit. b; ausschliesslich: Z 2 (nur
+    nichtselbständige Einkünfte und steuerfreie Bezüge nach § 5 Z 1 und 3). Gedeckelt durch nichtselbst (letzter
+    Satz). -/
+def freibetrag (b : Betraege) (schueler : Bool) (nichtselbst : Nat)
+    (nurEinElternteilNichtselbst ausschliesslich : Bool) : Nat :=
+  let z1 := if schueler || nichtselbst = 0 then 0
     else if nurEinElternteilNichtselbst then b.freiNichtselbstAllein else b.freiNichtselbst
   let z2 := if ausschliesslich then b.freiNurNichtselbst else 0
   min ((z1 + z2) * 100) nichtselbst
@@ -452,16 +487,34 @@ def freibetrag (b : Betraege) (nichtselbst : Nat) (nurEinElternteilNichtselbst a
 /-- § 12 Abs 10 letzter Satz, beidseitig: Ein Elternteil mit 5 744 Euro Lohn (beide Freibeträge 3 011 + 2 733)
     bekommt den vollen Freibetrag, mit 5 743 Euro Lohn nur 5 743 Euro. -/
 theorem freibetrag_gedeckelt :
-    freibetrag betraege2026 574400 false true = 574400 ∧
-    freibetrag betraege2026 574300 false true = 574300 ∧
-    freibetrag betraege2026 4000000 false true = 574400 := by decide +kernel
+    freibetrag betraege2026 false 574400 false true = 574400 ∧
+    freibetrag betraege2026 false 574300 false true = 574300 ∧
+    freibetrag betraege2026 false 4000000 false true = 574400 := by decide +kernel
+
+/-- § 12 Abs 10 Z 2: Der Schüler selbst bekommt nur den Freibetrag der Z 2 (2 733 Euro), nicht den der Z 1. -/
+theorem freibetrag_schueler :
+    freibetrag betraege2026 true 300000 false true = 273300 ∧
+    freibetrag betraege2026 true 300000 false false = 0 := by decide +kernel
 
 /-- § 12 Abs 10 Z 1 lit. b: Hat nur ein Elternteil Lohn, bekommt er 4 273 statt 3 011 Euro. -/
 theorem freibetrag_allein :
-    freibetrag betraege2026 4000000 true false = 427300 ∧
-    freibetrag betraege2026 4000000 false false = 301100 := by decide +kernel
+    freibetrag betraege2026 false 4000000 true false = 427300 ∧
+    freibetrag betraege2026 false 4000000 false false = 301100 := by decide +kernel
 
 /-! ## Schul- und Heimbeihilfe -/
+
+/-- § 12 Abs 1, wenn Schul- und Heimbeihilfe zustehen: wie die Verminderungen nach Abs 5 die beiden Grundbeträge
+    treffen. Das Gesetz sagt es nicht ausdrücklich, eine Entscheidung oder Materialien dazu wurden nicht gefunden
+    (Kopf, Annahme 1). Das Modell rechnet beide Lesarten; wer einen Betrag für beide Beihilfen will, muss eine
+    nennen. -/
+inductive LesartBeide where
+  /-- Die Verminderung ist ein Betrag für beide Grundbeträge, jeder trägt die Hälfte (so wie die Erhöhung
+      „insgesamt“, die BVwG W128 2235160-2 je zur Hälfte aufteilt). Hauptlesart des Moduls. -/
+  | jeZurHaelfte
+  /-- Jeder Grundbetrag vermindert sich um den vollen Betrag; halbiert wird nach Halbsatz 2 nur, wenn eine Beihilfe
+      allein zusteht. -/
+  | jeVoll
+  deriving DecidableEq, Repr
 
 /-- Welche Beihilfe dem Grunde nach zusteht (§ 12 Abs 1). -/
 inductive Art where
@@ -469,9 +522,15 @@ inductive Art where
   | schul
   /-- nur Heimbeihilfe (§ 11) -/
   | heim
-  /-- Schul- und Heimbeihilfe -/
-  | beide
+  /-- Schul- und Heimbeihilfe, mit der Lesart, wie sich die Verminderungen verteilen. -/
+  | beide (l : LesartBeide)
   deriving DecidableEq, Repr
+
+/-- Wie oft die halbe Verminderung einen Grundbetrag trifft: einmal, außer bei beiden Beihilfen nach der Lesart
+    `jeVoll` (dann der volle Betrag, also zweimal die Hälfte). -/
+def verminderungsFaktor : Art → Int
+  | .beide .jeVoll => 2
+  | _ => 1
 
 /-- Eine der beiden Beihilfen, für die das Modell einen Betrag rechnet. -/
 inductive Teil where
@@ -503,13 +562,15 @@ inductive Eltern where
   | getrennt (bg1 bg2 : Nat)
   deriving DecidableEq, Repr
 
-/-- Der Fall eines Schülers für die Höhe. Bemessungsgrundlagen in Cent, ohne Voreinstellung (ein nicht angegebenes
-    Einkommen soll nicht still als 0 zählen). -/
+/-- Der Fall eines Schülers für die Höhe. Alle Felder ohne Voreinstellung (ein nicht angegebenes Einkommen oder
+    ein nicht angegebener Erhöhungsgrund soll nicht still als 0 oder „keiner“ zählen); Bemessungsgrundlagen in
+    Cent. -/
 structure Fall where
   art : Art
-  erhoehung : Option Erhoehungsgrund := none
+  /-- § 12 Abs 2: Erhöhungsgrund (`none`: es liegt keiner vor). -/
+  erhoehung : Option Erhoehungsgrund
   /-- § 12 Abs 3: erheblich behindertes Kind im Sinne des FLAG (Tatsache aus dem FLAG-Verfahren). -/
-  behindert : Bool := false
+  behindert : Bool
   eltern : Eltern
   /-- § 12 Abs 5 Z 2 lit. a und b zusammen (Lesart, siehe Kopf). -/
   eigeneBemessungsgrundlage : Nat
@@ -544,13 +605,14 @@ def grundEuro (b : Betraege) : Teil → Nat
 
 /-- Das Doppelte einer Beihilfe vor der Rundung, in Hundertstel-Cent (also in Zwanzigtausendstel-Euro): Grundbetrag
     plus die **Hälfte** der Erhöhungen minus die Hälfte der Verminderungen. Bei nur einer Beihilfe ist das § 12 Abs 1
-    Halbsatz 2; bei beiden ist es die Aufteilung „insgesamt“ je zur Hälfte (Lesart, siehe Kopf). Das Verdoppeln hält
-    die Hälfte exakt. -/
+    Halbsatz 2. Bei beiden trägt jede die Hälfte der Erhöhung „insgesamt“ (BVwG W128 2235160-2) und, je nach
+    `LesartBeide`, die Hälfte oder den vollen Betrag der Verminderungen (`verminderungsFaktor`). Das Verdoppeln
+    hält die Hälfte exakt. -/
 def verdoppelt (b : Betraege) (f : Fall) (t : Teil) : Int :=
   2 * ((grundEuro b t : Int) * 10000) +
-    ((erhoehungEuro b f : Int) * 10000 - (elternVerminderung b f : Int) -
-      (eigeneVerminderung b f.eigeneBemessungsgrundlage : Int) -
-      (ehegattenVerminderung b f.ehegattenBemessungsgrundlage : Int))
+    ((erhoehungEuro b f : Int) * 10000 - verminderungsFaktor f.art * ((elternVerminderung b f : Int) +
+      (eigeneVerminderung b f.eigeneBemessungsgrundlage : Int) +
+      (ehegattenVerminderung b f.ehegattenBemessungsgrundlage : Int)))
 
 /-- § 9 Abs 3, § 11 Abs 4: eine Beihilfe auf volle Euro gerundet, ab 50 Cent aufgerundet; nicht positiv ergibt 0. -/
 def teilEuro (b : Betraege) (f : Fall) (t : Teil) : Nat :=
@@ -562,13 +624,19 @@ def betragEuro (b : Betraege) (f : Fall) : Nat :=
   match f.art with
   | .schul => teilEuro b f .schul
   | .heim => teilEuro b f .heim
-  | .beide => teilEuro b f .schul + teilEuro b f .heim
+  | .beide _ => teilEuro b f .schul + teilEuro b f .heim
 
 /-- Ergebnis: keine Beihilfe (Lesart: mangels Bedürftigkeit, § 2 Z 1) oder ein Jahresbetrag in Euro. -/
 inductive Ergebnis where
   | keineBeihilfe
   | beihilfe (euro : Nat)
   deriving DecidableEq, Repr
+
+/-- § 2 Z 1 (Lesart, Annahme 2): bedürftig, wenn die Rechnung eine Beihilfe ergibt. Verwendet in
+    `Anspruch.beduerftigNachRechnung`. -/
+def Ergebnis.beduerftig : Ergebnis → Bool
+  | .keineBeihilfe => false
+  | .beihilfe _ => true
 
 /-- Jahresbeihilfe nach §§ 9, 11, 12 (ohne Fahrtkostenbeihilfe). -/
 def ergebnis (b : Betraege) (f : Fall) : Ergebnis :=
@@ -579,16 +647,18 @@ def ergebnis (b : Betraege) (f : Fall) : Ergebnis :=
 def fahrtkostenbeihilfe (b : Betraege) (f : Fall) : Nat :=
   match f.art with
   | .schul => 0
-  | .heim | .beide => if teilEuro b f .heim = 0 then 0 else b.fahrtkosten
+  | .heim | .beide _ => if teilEuro b f .heim = 0 then 0 else b.fahrtkosten
 
-/-- **Satz (ausgewiesen):** Für jeden Fall gilt: Mit beiden Beihilfen bekommt man nie weniger als mit der
-    Heimbeihilfe allein oder der Schulbeihilfe allein. (Folgt aus der getrennten Rechnung; die frühere
-    Gesamtrechnung des Modells verletzte das.) -/
+/-- **Satz (ausgewiesen, Lesart `jeZurHaelfte`):** Für jeden Fall gilt: Mit beiden Beihilfen bekommt man nie
+    weniger als mit der Heimbeihilfe allein oder der Schulbeihilfe allein (folgt aus der getrennten Rechnung). Nach
+    der Lesart `jeVoll` gilt das nicht: `jeVoll_beide_weniger`. -/
 theorem beide_nie_weniger (b : Betraege) (f : Fall) :
-    betragEuro b { f with art := .heim } ≤ betragEuro b { f with art := .beide } ∧
-    betragEuro b { f with art := .schul } ≤ betragEuro b { f with art := .beide } := by
-  have hs : teilEuro b { f with art := .schul } .schul = teilEuro b { f with art := .beide } .schul := rfl
-  have hh : teilEuro b { f with art := .heim } .heim = teilEuro b { f with art := .beide } .heim := rfl
+    betragEuro b { f with art := .heim } ≤ betragEuro b { f with art := .beide .jeZurHaelfte } ∧
+    betragEuro b { f with art := .schul } ≤ betragEuro b { f with art := .beide .jeZurHaelfte } := by
+  have hs : teilEuro b { f with art := .schul } .schul = teilEuro b { f with art := .beide .jeZurHaelfte } .schul :=
+    rfl
+  have hh : teilEuro b { f with art := .heim } .heim = teilEuro b { f with art := .beide .jeZurHaelfte } .heim :=
+    rfl
   simp only [betragEuro]
   constructor <;> omega
 
@@ -596,15 +666,18 @@ theorem beide_nie_weniger (b : Betraege) (f : Fall) :
 
 /-- Fall ohne Einkommen und ohne Eltern, mit einem Erhöhungsgrund. -/
 def ohneEinkommen (a : Art) (e : Option Erhoehungsgrund) : Fall :=
-  { art := a, erhoehung := e, eltern := .keine, eigeneBemessungsgrundlage := 0, ehegattenBemessungsgrundlage := 0 }
+  { art := a, erhoehung := e, behindert := false, eltern := .keine, eigeneBemessungsgrundlage := 0,
+    ehegattenBemessungsgrundlage := 0 }
 
-/-- **Befund (Halbierung und Rundung):** Steht nur die Schulbeihilfe zu und liegt ein Erhöhungsgrund nach
-    § 12 Abs 2 vor (hier Waise, keine Einkommen), zählt die Erhöhung zur Hälfte: 1 895 + 982,50 = 2 877,50 Euro,
-    gerundet 2 878 Euro (§ 9 Abs 3: 50 Cent werden aufgerundet). Mit beiden Beihilfen bekommt jede die Hälfte:
-    2 878 + 3 298 (2 315 + 982,50, gerundet) = 6 176 Euro. -/
+/-- **Halbierung und Rundung (ausgewiesen: Rechnung im Modell):** Steht nur die Schulbeihilfe zu und liegt ein
+    Erhöhungsgrund nach § 12 Abs 2 vor (hier Waise, keine Einkommen), zählt die Erhöhung zur Hälfte: 1 895 + 982,50
+    = 2 877,50 Euro, gerundet 2 878 Euro (§ 9 Abs 3: 50 Cent werden aufgerundet). Mit beiden Beihilfen bekommt jede
+    die Hälfte der Erhöhung „insgesamt“ (so rechnet BVwG W128 2235160-2): 2 878 + 3 298 (2 315 + 982,50, gerundet)
+    = 6 176 Euro; ohne Verminderung gleich nach beiden Lesarten. -/
 theorem halbe_erhoehung_gerundet :
     betragEuro betraege2026 (ohneEinkommen .schul (some .elternVerstorben)) = 2878 ∧
-    betragEuro betraege2026 (ohneEinkommen .beide (some .elternVerstorben)) = 6176 := by
+    betragEuro betraege2026 (ohneEinkommen (.beide .jeZurHaelfte) (some .elternVerstorben)) = 6176 ∧
+    betragEuro betraege2026 (ohneEinkommen (.beide .jeVoll) (some .elternVerstorben)) = 6176 := by
   decide +kernel
 
 /-- Rundung beidseitig an 50 Cent (nur Schulbeihilfe, keine Eltern, eigene Bemessungsgrundlage): Mit 7 008,00 Euro
@@ -628,26 +701,51 @@ theorem ehegatten_freigrenze :
 
 /-- Fall mit Eltern in Wohngemeinschaft und sonst nichts. -/
 def elternFall (a : Art) (bg : Nat) : Fall :=
-  { art := a, eltern := .gemeinsam bg, eigeneBemessungsgrundlage := 0, ehegattenBemessungsgrundlage := 0 }
+  { art := a, erhoehung := none, behindert := false, eltern := .gemeinsam bg, eigeneBemessungsgrundlage := 0,
+    ehegattenBemessungsgrundlage := 0 }
 
 /-- Hilfssatz: Im `elternFall` hängt das Doppelte einer Beihilfe nur über die Staffel von den Eltern ab. -/
 theorem verdoppelt_elternFall (a : Art) (t : Teil) (bg : Nat) :
     verdoppelt betraege2026 (elternFall a bg) t =
-      2 * ((grundEuro betraege2026 t : Int) * 10000) - (elternstaffel betraege2026 bg : Int) := by
+      2 * ((grundEuro betraege2026 t : Int) * 10000) -
+        verminderungsFaktor a * (elternstaffel betraege2026 bg : Int) := by
   simp only [verdoppelt, elternFall, elternVerminderung, erhoehungEuro, eigeneVerminderung,
     ehegattenVerminderung]
   simp
   omega
 
+/-- Hilfssatz: Der Faktor ist 1 oder 2. -/
+theorem verminderungsFaktor_werte (a : Art) : verminderungsFaktor a = 1 ∨ verminderungsFaktor a = 2 := by
+  rcases a with _ | _ | l
+  · exact Or.inl rfl
+  · exact Or.inl rfl
+  · cases l
+    · exact Or.inl rfl
+    · exact Or.inr rfl
+
 /-- **Satz (Grenzrate einer Beihilfe, Beträge 2026/27, nur Elterneinkommen):** Für jede Beihilfe und jede
     Bemessungsgrundlage der Eltern gilt: d Cent mehr senken das Doppelte der Beihilfe vor der Rundung um höchstens
-    25 · d Hundertstel-Cent, also die Beihilfe um höchstens 12,5 % von d; bei beiden Beihilfen zusammen um höchstens
-    25 %. -/
+    25 · d Hundertstel-Cent, also die Beihilfe um höchstens 12,5 % von d; nur nach der Lesart `jeVoll` bei beiden
+    Beihilfen um höchstens das Doppelte (Faktor 2). -/
 theorem verdoppelt_grenzrate (a : Art) (t : Teil) (bg d : Nat) :
-    verdoppelt betraege2026 (elternFall a bg) t - verdoppelt betraege2026 (elternFall a (bg + d)) t ≤ 25 * d := by
+    verdoppelt betraege2026 (elternFall a bg) t - verdoppelt betraege2026 (elternFall a (bg + d)) t ≤
+      verminderungsFaktor a * (25 * d) := by
   have h := elternstaffel_grenzrate betraege2026 (by decide) (by decide) (by decide) bg d
   have hm := elternstaffel_monoton betraege2026 bg d
   rw [verdoppelt_elternFall, verdoppelt_elternFall]
+  rcases verminderungsFaktor_werte a with hf | hf <;> rw [hf] <;> omega
+
+/-- **Satz (Grenzrate beider Beihilfen zusammen, Lesart `jeZurHaelfte`, Beträge 2026/27, nur
+    Elterneinkommen):** d Cent mehr Bemessungsgrundlage der Eltern senken Schul- und Heimbeihilfe zusammen vor der
+    Rundung um höchstens 25 % von d (50 · d Hundertstel-Cent im Doppelten). -/
+theorem verdoppelt_grenzrate_beide (bg d : Nat) :
+    (verdoppelt betraege2026 (elternFall (.beide .jeZurHaelfte) bg) .schul -
+        verdoppelt betraege2026 (elternFall (.beide .jeZurHaelfte) (bg + d)) .schul) +
+      (verdoppelt betraege2026 (elternFall (.beide .jeZurHaelfte) bg) .heim -
+        verdoppelt betraege2026 (elternFall (.beide .jeZurHaelfte) (bg + d)) .heim) ≤ 50 * d := by
+  have h1 := verdoppelt_grenzrate (.beide .jeZurHaelfte) .schul bg d
+  have h2 := verdoppelt_grenzrate (.beide .jeZurHaelfte) .heim bg d
+  simp only [verminderungsFaktor] at h1 h2
   omega
 
 /-- Hilfssatz: Mehr Bemessungsgrundlage der Eltern gibt bei keiner Beihilfe mehr (nach der Rundung). -/
@@ -656,43 +754,68 @@ theorem teil_monoton_eltern (a : Art) (t : Teil) (bg d : Nat) :
   have hm := elternstaffel_monoton betraege2026 bg d
   have hv : verdoppelt betraege2026 (elternFall a (bg + d)) t ≤ verdoppelt betraege2026 (elternFall a bg) t := by
     rw [verdoppelt_elternFall, verdoppelt_elternFall]
-    omega
+    rcases verminderungsFaktor_werte a with hf | hf <;> rw [hf] <;> omega
   unfold teilEuro
   have : (verdoppelt betraege2026 (elternFall a (bg + d)) t + 10000) / 20000 ≤
       (verdoppelt betraege2026 (elternFall a bg) t + 10000) / 20000 := Int.ediv_le_ediv (by decide) (by omega)
   omega
 
-/-- **Satz (Monotonie, Beträge 2026/27, nur Elterneinkommen):** Für jede Art und jede Bemessungsgrundlage der
-    Eltern gilt: Mehr Bemessungsgrundlage der Eltern gibt nie mehr Beihilfe (nach der Rundung). -/
+/-- **Satz (Monotonie, Beträge 2026/27, nur Elterneinkommen):** Für jede Art (bei beiden Beihilfen nach jeder
+    Lesart) und jede Bemessungsgrundlage der Eltern gilt: Mehr Bemessungsgrundlage der Eltern gibt nie mehr Beihilfe
+    (nach der Rundung). Bewiesen für `elternFall` (Eltern zusammen, kein eigenes Einkommen, kein Ehegatte, keine
+    Erhöhung). -/
 theorem betrag_monoton_eltern (a : Art) (bg d : Nat) :
     betragEuro betraege2026 (elternFall a (bg + d)) ≤ betragEuro betraege2026 (elternFall a bg) := by
   have hs := teil_monoton_eltern a .schul bg d
   have hh := teil_monoton_eltern a .heim bg d
   cases a <;> simp only [betragEuro, elternFall] at hs hh ⊢ <;> omega
 
-/-- **Befund:** Nur Schulbeihilfe, Eltern zusammen, sonst nichts (Schuljahr 2026/27): Bei 28 604,40 Euro
-    Bemessungsgrundlage der Eltern bleiben 0,50 Euro, aufgerundet 1 Euro. Die zumutbare Unterhaltsleistung ist dann
+/-- **Grenze (Rechnung im Modell, ausgewiesen):** Nur Schulbeihilfe, Eltern zusammen, sonst nichts (Schuljahr
+    2026/27): Bei 28 604,40 Euro Bemessungsgrundlage der Eltern bleiben 0,50 Euro, aufgerundet 1 Euro; mit
+    `schulbeihilfe_null` und `betrag_monoton_eltern` gibt es für jede höhere Bemessungsgrundlage nichts mehr. Die zumutbare Unterhaltsleistung ist dann
     1 190,90 + 25 % von 10 392,40 = 3 789 Euro, die Hälfte davon mindert den Grundbetrag von 1 895 Euro. -/
 theorem schulbeihilfe_letzter_euro : ergebnis betraege2026 (elternFall .schul 2860440) = .beihilfe 1 := by decide +kernel
 
-/-- Ein Cent mehr (28 604,41 Euro): weniger als 50 Cent, keine Schulbeihilfe. -/
+/-- Ein Cent mehr (28 604,41 Euro): weniger als 50 Cent, keine Schulbeihilfe (für jede höhere Bemessungsgrundlage
+    ebenso, `betrag_monoton_eltern`). -/
 theorem schulbeihilfe_null : ergebnis betraege2026 (elternFall .schul 2860441) = .keineBeihilfe := by decide +kernel
 
-/-- **Befund:** Heimbeihilfe (allein oder neben der Schulbeihilfe), Eltern zusammen: bei 31 964,40 Euro noch
-    1 Euro, ein Cent mehr nichts; damit entfällt auch die Fahrtkostenbeihilfe. -/
+/-- **Grenze (Rechnung im Modell, ausgewiesen):** Heimbeihilfe allein, Eltern zusammen: bei 31 964,40 Euro noch
+    1 Euro, ein Cent mehr nichts; damit entfällt auch die Fahrtkostenbeihilfe. Neben der Schulbeihilfe gilt dieselbe
+    Grenze nur nach der Lesart `jeZurHaelfte`; nach `jeVoll` endet die Heimbeihilfe schon nach 22 706,40 Euro
+    (`heimbeihilfe_grenze_jeVoll`). -/
 theorem heimbeihilfe_letzter_euro :
-    ergebnis betraege2026 (elternFall .beide 3196440) = .beihilfe 1 ∧
-    fahrtkostenbeihilfe betraege2026 (elternFall .beide 3196440) = 178 := by decide +kernel
+    ergebnis betraege2026 (elternFall .heim 3196440) = .beihilfe 1 ∧
+    fahrtkostenbeihilfe betraege2026 (elternFall .heim 3196440) = 178 := by decide +kernel
 
 theorem heimbeihilfe_null :
-    ergebnis betraege2026 (elternFall .beide 3196441) = .keineBeihilfe ∧
-    fahrtkostenbeihilfe betraege2026 (elternFall .beide 3196441) = 0 := by decide +kernel
+    ergebnis betraege2026 (elternFall .heim 3196441) = .keineBeihilfe ∧
+    fahrtkostenbeihilfe betraege2026 (elternFall .heim 3196441) = 0 := by decide +kernel
+
+/-- Die Grenze der Heimbeihilfe neben der Schulbeihilfe nach den beiden Lesarten, beidseitig: `jeZurHaelfte` wie
+    allein (31 964,40 Euro), `jeVoll` bei 22 706,40 Euro. -/
+theorem heimbeihilfe_grenze_jeVoll :
+    teilEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 3196440) .heim = 1 ∧
+    teilEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 3196441) .heim = 0 ∧
+    teilEuro betraege2026 (elternFall (.beide .jeVoll) 2270640) .heim = 1 ∧
+    teilEuro betraege2026 (elternFall (.beide .jeVoll) 2270641) .heim = 0 := by decide +kernel
+
+/-- **Gegenbeispiel zur Lesart `jeVoll`:** Bei 30 000 Euro Bemessungsgrundlage der Eltern (2026/27) bekäme, wem
+    Schul- und Heimbeihilfe zustehen, nach `jeVoll` nichts, wem nur die Heimbeihilfe zusteht, 246 Euro. Nach
+    `jeZurHaelfte` bekommt, wem beide zustehen, auch 246 Euro. Das ist das Argument des Moduls für
+    `jeZurHaelfte` (Kopf, Annahme 1), keine Quelle. -/
+theorem jeVoll_beide_weniger :
+    betragEuro betraege2026 (elternFall (.beide .jeVoll) 3000000) = 0 ∧
+    betragEuro betraege2026 (elternFall .heim 3000000) = 246 ∧
+    betragEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 3000000) = 246 := by decide +kernel
 
 /-- Bis zur 0-%-Stufe (10 506 Euro) gibt es den vollen Grundbetrag; ein Euro darüber (10 507 Euro) kostet bei der
-    Schulbeihilfe 5 Cent und ändert den gerundeten Betrag noch nicht. -/
+    Schulbeihilfe 5 Cent (das Doppelte sinkt um 1 000 Hundertstel-Cent) und ändert den gerundeten Betrag noch
+    nicht. -/
 theorem voller_grundbetrag :
     ergebnis betraege2026 (elternFall .schul 1050600) = .beihilfe 1895 ∧
-    ergebnis betraege2026 (elternFall .beide 1050600) = .beihilfe 4210 ∧
+    ergebnis betraege2026 (elternFall (.beide .jeZurHaelfte) 1050600) = .beihilfe 4210 ∧
+    verdoppelt betraege2026 (elternFall .schul 1050700) .schul = 2 * 18950000 - 1000 ∧
     ergebnis betraege2026 (elternFall .schul 1050700) = .beihilfe 1895 := by decide +kernel
 
 /-- **Satz (Selbsterhalter, ausgewiesen):** In den Fällen des § 12 Abs 2 Z 2 bis 4 ändert keine Bemessungsgrundlage
@@ -719,11 +842,22 @@ theorem selbsterhalter_beispiel :
     ergebnis betraege2026 { elternFall .schul 6000000 with erhoehung := some .selbsterhalt } = .beihilfe 2878 := by
   decide +kernel
 
+/-- Ebenso für die anderen Gründe des Abs 5 Z 1 (verheiratet, Semester-Sonderform). Bei verstorbenen Eltern
+    (Abs 2 Z 1) entfällt die Unterhaltsleistung nicht durch Abs 5 Z 1, sondern weil es kein Elterneinkommen gibt
+    (`halbe_erhoehung_gerundet`). -/
+theorem andere_gruende_beispiel :
+    ergebnis betraege2026 { elternFall .schul 6000000 with erhoehung := some .verheiratet } = .beihilfe 2878 ∧
+    ergebnis betraege2026 { elternFall .schul 6000000 with erhoehung := some .semesterSelbsterhalt } =
+      .beihilfe 2878 ∧
+    ergebnis betraege2026 { elternFall .schul 6000000 with erhoehung := some .elternVerstorben } =
+      .keineBeihilfe := by
+  decide +kernel
+
 /-- Getrennt lebende Eltern, Beispiele (gleiche Bemessungsgrundlagen, nicht allgemein bewiesen): Je 15 000 Euro
     getrennt (2 × 569 Euro zumutbare Unterhaltsleistung, Schulbeihilfe 1 895 − 569 = 1 326 Euro) gegen 30 000 Euro
     gemeinsam (4 137,90 Euro, keine Schulbeihilfe): getrennt günstiger, weil jeder Elternteil seine eigene
     0-%-Stufe hat. Bei je 5 000 gegen 10 000 Euro gemeinsam liegt beides in der 0-%-Stufe, kein Unterschied. -/
-theorem getrennt_guenstiger :
+theorem getrennt_beispiele :
     ergebnis betraege2026 { elternFall .schul 0 with eltern := .getrennt 1500000 1500000 } = .beihilfe 1326 ∧
     ergebnis betraege2026 (elternFall .schul 3000000) = .keineBeihilfe ∧
     ergebnis betraege2026 { elternFall .schul 0 with eltern := .getrennt 500000 500000 } =
@@ -734,7 +868,7 @@ theorem fahrtkosten_ausgaenge :
     fahrtkostenbeihilfe betraege2026 (elternFall .heim 0) = 178 ∧
     fahrtkostenbeihilfe betraege2026 (elternFall .heim 5000000) = 0 ∧
     fahrtkostenbeihilfe betraege2026 (elternFall .schul 0) = 0 ∧
-    fahrtkostenbeihilfe betraege2026 (elternFall .beide 0) = 178 := by decide +kernel
+    fahrtkostenbeihilfe betraege2026 (elternFall (.beide .jeZurHaelfte) 0) = 178 := by decide +kernel
 
 /-! ## Antrag nach dem Dezember (§ 18 Abs 3) -/
 
@@ -743,7 +877,7 @@ inductive Antrag where
   /-- vor Beginn des Unterrichtsjahres -/
   | vorBeginn
   /-- im `k`-ten Monat des Unterrichtsjahres (1 = September, 4 = Dezember, 5 = Jänner, 10 = Juni); `k > 10`:
-      nach dem Juni -/
+      nach dem Juni; `k = 0` kommt nicht vor (zählt wie ein Antrag bis Dezember) -/
   | imMonat (k : Nat)
   deriving DecidableEq, Repr
 
@@ -756,7 +890,8 @@ def gebuehrendeZehntel : Antrag → Nat
 /-- Gebührender Betrag in Cent für einen Jahresbetrag in Euro (§ 18 Abs 2 Satz 3: je Monat ein Zehntel). -/
 def gebuehrendCent (jahresEuro : Nat) (a : Antrag) : Nat := jahresEuro * 10 * gebuehrendeZehntel a
 
-/-- **Befund, beidseitig:** Ein Antrag im Dezember bringt die volle Beihilfe, ein Antrag im Jänner sechs Zehntel. -/
+/-- **Grenze, beidseitig (ausgewiesen: Auswertung der Definition):** Ein Antrag im Dezember bringt die volle
+    Beihilfe, ein Antrag im Jänner sechs Zehntel. -/
 theorem antrag_ende_dezember_voll : gebuehrendeZehntel (.imMonat 4) = 10 := by decide +kernel
 
 theorem antrag_jaenner_sechs_zehntel : gebuehrendeZehntel (.imMonat 5) = 6 := by decide +kernel

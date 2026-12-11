@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.SchBG.Hoehe
 
 /-!
 # Schülerbeihilfe: Anspruch dem Grunde nach (§§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG)
@@ -55,6 +56,14 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+## Materialien
+
+* **2411 d.B. XXIV. GP** (Regierungsvorlage zu BGBl. I Nr. 154/2013, die § 2 neu fasste), Erläuterungen „Zu Z 3
+  (§ 2)“: „Hinaufsetzen der Altersgrenze von 30 bzw. max. 35 auf 35 bzw. max. 40 Jahre.“ Im Gesetzestext der
+  Vorlage steht „höchstens jedoch um insgesamt fünf Jahre“ nach lit. b auf der Ebene der Z 2, nicht in lit. b. Beides
+  trägt die Lesart, dass die fünf Jahre für lit. a und b zusammen gelten (`erhoehungHalbmonate`,
+  `altersgrenze_hoechstens_vierzig`). Quelle: parlament.gv.at.
+
 ## Rechtsprechung
 
 * **VwGH 18. 1. 1999, 98/10/0380** (ECLI:AT:VWGH:1999:1998100380.X01), zur Fassung BGBl. Nr. 640/1994: „Das
@@ -89,7 +98,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Selbsterhalter liegt die Grenze bei höchstens 40 Jahren, gleich wie lange er sich selbst erhalten und Kinder
   betreut hat. Ohne Selbsterhalt bleibt sie bei 35 Jahren, auch mit Kindern (`kinder_ohne_selbsterhalt`).
 * **Der Ehegatte muss selbst aufgeben (`vwgh_ehegatte_muss_selbst_aufgeben`):** Gibt nur die Schülerin ihren Beruf
-  auf, zählen die Einkünfte ihres Ehemanns weiter (VwGH 98/10/0380, Rechtsprechungssatz).
+  auf, zählen die Einkünfte ihres Ehemanns weiter (VwGH 98/10/0380 zur Fassung 1994, Rechtsprechungssatz; für die
+  geltende Fassung Anwendung). Der Lean-Satz entfaltet nur die Umsetzung in `einkuenfteZaehlen` (ausgewiesen).
 * **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`, ausgewiesen):** ohne Heimbeihilfe
   keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
 * **§ 1a Z 3 fängt auf (`z3_faengt_auf`):** Wer nach Z 2 nicht berechtigt ist, kann es über einen Elternteil sein,
@@ -97,8 +107,18 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Annahmen (Lesarten):** (1) Alter und Zeiten in ganzen Monaten; die Altersgrenze gilt als eingehalten, wenn das
 Alter bei Beginn des Schulbesuchs in vollendeten Monaten unter der Grenze liegt. Die Hälfte der Pflegezeit nach
-§ 2 Z 2 lit. b wird in halben Monaten exakt gerechnet (Vergleich verdoppelt). (2) „Bedürftig“ (§ 2 Z 1) ist eine
-Eingabe aus der Rechnung in `SchBG/Hoehe.lean`, die Zumutbarkeit des Schulwegs (§ 11 Abs 1 Z 1) eine `Wertung`.
+§ 2 Z 2 lit. b wird in halben Monaten exakt gerechnet (Vergleich verdoppelt). Die fünf Jahre gelten für lit. a und
+b zusammen (Materialien oben). (2) „Bedürftig“ (§ 2 Z 1) ist eine `Wertung`; aus der Rechnung in
+`SchBG/Hoehe.lean` folgt sie mit `beduerftigNachRechnung`. Die Zumutbarkeit des Schulwegs (§ 11 Abs 1 Z 1) und der
+Zweck der Berufsaufgabe (§ 3 Abs 6) sind `Wertung`en. (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
+Schularten des ersten Satzteils (auch die Sonderschule), und die Bedingung „wenn der Schulbesuch außerhalb des
+Wohnortes der Eltern erfolgt“ gilt für beide Satzteile. Der Satzbau lässt auch zu, sie nur auf die Schulen nach § 9
+Abs 1 zu beziehen; das Modell folgt dem Zweck der Heimbeihilfe und § 12 Abs 9 Z 4 („wenn die Voraussetzungen des
+§ 11 Abs. 1 zutreffen“ meint dort den auswärtigen Schulbesuch). (4) § 1a Z 2: Der Vorbehalt „soweit es sich aus
+diesen Übereinkommen ergibt“ gilt im Modell auch für EWR- und EU-Staatsbürger (eine `Wertung`); der Satzbau lässt
+auch zu, ihn nur auf Drittstaatsangehörige zu beziehen. § 24a nennt als durch § 1a Z 2 umgesetzt auch die
+Richtlinie 2004/38/EG über das Recht der Unionsbürger, sich im Hoheitsgebiet der Mitgliedstaaten frei zu bewegen und
+aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden).
 
 ## Nicht modelliert
 
@@ -108,8 +128,12 @@ Eingabe aus der Rechnung in `SchBG/Hoehe.lean`, die Zumutbarkeit des Schulwegs (
 * Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
   Zivildienst: Eingaben.
 * § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3 als Tatsache.
-* Verfahren (§§ 13 bis 16), Rückzahlung (§ 21), Strafbestimmung (§ 23), außerordentliche Unterstützung (§ 20a,
-  Privatwirtschaftsverwaltung, kein Anspruch).
+* Verfahren (§§ 13 bis 16), Meldungen (§ 19), Minderung nach Schätzung (§ 20), Rückzahlung (§ 21), Gebührenfreiheit
+  (§ 22), Strafbestimmung (§ 23), Schulversuche zur neuen Oberstufe (§ 23b), Schlussbestimmungen (§§ 24 bis 26),
+  außerordentliche Unterstützung (§ 20a, Privatwirtschaftsverwaltung, kein Anspruch).
+* § 1 Abs 2 (die Beihilfe berührt den Unterhaltsanspruch nicht), § 3 Abs 2 (maßgeblich ist der Zeitpunkt der
+  Antragstellung: die Eingaben gelten für diesen Zeitpunkt), § 3 Abs 6 Satz 2 (steuerfreie Bezüge nach § 5 Z 1
+  und 3), § 12 Abs 2 letzter Satz (Präsenz-, Ausbildungs- und Zivildienst zählen zum Selbsterhalt: Eingabe).
 
 ## Spannungen
 
@@ -122,13 +146,15 @@ von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe) die Berufstä
 Intensivierung des Schulbesuches für mindestens ein Jahr aufgegeben wurde.“ (`NOR40173383`); der Satz sagt nicht,
 wessen Berufstätigkeit aufgegeben sein muss.
 
-**Rechtsprechung:** VwGH 18. 1. 1999, 98/10/0380 (zur gleichlautenden Fassung BGBl. Nr. 640/1994): „Vielmehr sind
+**Rechtsprechung:** VwGH 18. 1. 1999, 98/10/0380 (zur Fassung BGBl. Nr. 640/1994, die in der Frage, wessen
+Berufstätigkeit aufgegeben sein muss, gleich lautet; seither kamen der eingetragene Partner und die Heimbeihilfe
+dazu): „Vielmehr sind
 die Einkünfte aus der Erwerbstätigkeit des Ehegatten nur dann nicht zur Beurteilung der Bedürftigkeit
 heranzuziehen, wenn (auch) der Ehegatte die Berufstätigkeit aufgegeben hat“.
 
 **Modell:** folgt dem VwGH (`einkuenfteZaehlen`). Die Lesart, nach der die Aufgabe durch die Schülerin beide
 Einkünfte ausnimmt (`einkuenfteNachSchuelerAufgabe`), gibt im Beispiel ein anderes Ergebnis:
-`wortlautlesart_und_vwgh_verschieden`.
+`andere_lesart_und_vwgh_verschieden`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,7 +165,8 @@ open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Anspruchsberechtigte (§ 1a) -/
 
-/-- § 1a Z 1 bis 4: Staatsbürgerschaft und Stellung des Schülers. -/
+/-- § 1a Z 1 bis 4: Staatsbürgerschaft und Stellung des Schülers. Lesart (Kopf, Annahme 4): der Vorbehalt der Z 2
+    gilt auch für EWR- und EU-Staatsbürger. -/
 inductive Stellung where
   /-- Z 1 -/
   | oesterreicher
@@ -206,20 +233,24 @@ def schuleFuerSchulbeihilfe (s : Schulart) (schulstufe : Nat) : Bool :=
   | .medizinischeFachassistenz => true
   | _ => false
 
-/-- § 11 Abs 1 Satz 1, erster Teil: Die Schule berechtigt dem Grunde nach zur Heimbeihilfe. -/
+/-- § 11 Abs 1 Satz 1, erster Teil: Die Schule berechtigt dem Grunde nach zur Heimbeihilfe. Lesart (Kopf,
+    Annahme 3): „ab der 9. Schulstufe“ gilt auch für Polytechnische Schule und Sonderschule. -/
 def schuleFuerHeimbeihilfe (s : Schulart) (schulstufe : Nat) : Bool :=
   match s with
   | .polytechnisch | .sonderschule | .mittlereOderHoehere => 9 ≤ schulstufe
   | .medizinischeFachassistenz => true
   | .andere => false
 
-/-- **Befund, beidseitig:** In der 9. Schulstufe einer mittleren oder höheren Schule gibt es dem Grunde nach
-    Heimbeihilfe, aber keine Schulbeihilfe; ab der 10. Schulstufe beides; in der 8. keines. -/
+/-- **Grenzen, beidseitig (ausgewiesen: Auswertung der Definitionen):** In der 9. Schulstufe einer mittleren oder
+    höheren Schule gibt es dem Grunde nach Heimbeihilfe, aber keine Schulbeihilfe; ab der 10. Schulstufe beides; in
+    der 8. keines. -/
 theorem schulstufe_grenzen :
+    schuleFuerSchulbeihilfe .mittlereOderHoehere 8 = false ∧
     schuleFuerSchulbeihilfe .mittlereOderHoehere 9 = false ∧
     schuleFuerSchulbeihilfe .mittlereOderHoehere 10 = true ∧
     schuleFuerHeimbeihilfe .mittlereOderHoehere 8 = false ∧
-    schuleFuerHeimbeihilfe .mittlereOderHoehere 9 = true := by decide
+    schuleFuerHeimbeihilfe .mittlereOderHoehere 9 = true ∧
+    schuleFuerHeimbeihilfe .mittlereOderHoehere 10 = true := by decide
 
 /-- **Satz:** In der Polytechnischen Schule gibt es für jede Schulstufe keine Schulbeihilfe; Heimbeihilfe ist
     möglich (9. Schulstufe). -/
@@ -305,50 +336,53 @@ theorem kinder_ohne_selbsterhalt (a : Alter) (h : a.selbsterhalter = false) :
 structure Aufgabe where
   /-- Die Berufstätigkeit wurde vor der ersten Zuerkennung aufgegeben. -/
   aufgegeben : Bool
-  /-- … zur Aufnahme oder Intensivierung des Schulbesuchs (BVwG W277 2316443-1: Zweck entscheidet). -/
-  zurAufnahmeDesSchulbesuchs : Bool
+  /-- … zur Aufnahme oder Intensivierung des Schulbesuchs (BVwG W277 2316443-1: Zweck entscheidet; Wertung). -/
+  zurAufnahmeDesSchulbesuchs : Wertung
   /-- … für mindestens ein Jahr (Prognose; Tatsache). -/
   mindestensEinJahr : Bool
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 6 Satz 1 für eine Person: Ihre Erwerbseinkünfte bleiben außer Betracht. -/
-def ausserBetracht (a : Aufgabe) : Bool :=
-  a.aufgegeben && a.zurAufnahmeDesSchulbesuchs && a.mindestensEinJahr
+/-- § 3 Abs 6 Satz 1 für eine Person: Ihre Erwerbseinkünfte bleiben außer Betracht (`offen`, solange der Zweck
+    nicht gewertet ist). -/
+def ausserBetracht (a : Aufgabe) : Wertung :=
+  Wertung.und (ausBool a.aufgegeben) (Wertung.und a.zurAufnahmeDesSchulbesuchs (ausBool a.mindestensEinJahr))
 
 /-- § 3 Abs 6 Satz 1: Ergebnis (Einkünfte des Schülers zählen, Einkünfte des Ehegatten zählen). Für den Ehegatten
     folgt das Modell VwGH 98/10/0380: seine Einkünfte bleiben „nur dann“ außer Betracht, wenn „(auch) der Ehegatte“
     aufgegeben hat. Dass dafür seine eigene Aufgabe auch genügt und dass beim Schüler nur seine eigene Aufgabe
     zählt (je für sich), ist eine **Lesart**; der Rechtssatz nennt nur die notwendige Bedingung. -/
-def einkuenfteZaehlen (schueler ehegatte : Aufgabe) : Bool × Bool :=
-  (!ausserBetracht schueler, !ausserBetracht ehegatte)
+def einkuenfteZaehlen (schueler ehegatte : Aufgabe) : Wertung × Wertung :=
+  (Wertung.nicht (ausserBetracht schueler), Wertung.nicht (ausserBetracht ehegatte))
 
 /-- **Rechtsprechungssatz (VwGH 18. 1. 1999, 98/10/0380, ECLI:AT:VWGH:1999:1998100380.X01):** Für jede Aufgabe
     durch die Schülerin gilt: Hat der Ehegatte seine Berufstätigkeit nicht aufgegeben, zählen seine Einkünfte. Der
     Beweis entfaltet nur `einkuenfteZaehlen` (*ausgewiesen*); die Aussage selbst stammt aus dem Rechtssatz. -/
 theorem vwgh_ehegatte_muss_selbst_aufgeben (schueler ehegatte : Aufgabe) (h : ehegatte.aufgegeben = false) :
-    (einkuenfteZaehlen schueler ehegatte).2 = true := by
-  simp [einkuenfteZaehlen, ausserBetracht, h]
+    (einkuenfteZaehlen schueler ehegatte).2 = .ja := by
+  simp [einkuenfteZaehlen, ausserBetracht, ausBool, h, Wertung.und, Wertung.nicht]
 
 /-- Nicht-Leerheit: Die Schülerin gibt ihren Beruf für die Schule auf, ihre Einkünfte zählen nicht, die ihres
-    Ehemanns zählen. Geben beide auf, zählt keines. -/
+    Ehemanns zählen. Geben beide auf, zählt keines. Ist der Zweck nicht gewertet, bleibt es offen. -/
 theorem ehegatte_beispiel :
-    einkuenfteZaehlen ⟨true, true, true⟩ ⟨false, false, false⟩ = (false, true) ∧
-    einkuenfteZaehlen ⟨true, true, true⟩ ⟨true, true, true⟩ = (false, false) := by decide
+    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ = (.nein, .ja) ∧
+    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨true, .ja, true⟩ = (.nein, .nein) ∧
+    einkuenfteZaehlen ⟨true, .offen, true⟩ ⟨false, .nein, false⟩ = (.offen, .ja) := by decide
 
-/-- BVwG W277 2316443-1 (Anwendung): Aufgabe aus gesundheitlichen Gründen, nicht zur Aufnahme des Schulbesuchs: Die
-    eigenen Einkünfte zählen. -/
-theorem aufgabe_ohne_schulzweck : einkuenfteZaehlen ⟨true, false, true⟩ ⟨false, false, false⟩ = (true, true) := by
+/-- BVwG W277 2316443-1 (Anwendung): Aufgabe aus gesundheitlichen Gründen, nicht zur Aufnahme des Schulbesuchs
+    (Wertung `nein`): Die eigenen Einkünfte zählen. -/
+theorem aufgabe_ohne_schulzweck :
+    einkuenfteZaehlen ⟨true, .nein, true⟩ ⟨false, .nein, false⟩ = (.ja, .ja) := by
   decide
 
-/-- Die vom VwGH verworfene Lesart des § 3 Abs 6 Satz 1: Die Aufgabe durch den Schüler nimmt die Erwerbseinkünfte
-    beider aus. -/
-def einkuenfteNachSchuelerAufgabe (schueler : Aufgabe) : Bool × Bool :=
-  (!ausserBetracht schueler, !ausserBetracht schueler)
+/-- Die vom VwGH verworfene Lesart des § 3 Abs 6 Satz 1 (der Wortlaut sagt nicht, wessen Berufstätigkeit aufgegeben
+    sein muss): Die Aufgabe durch den Schüler nimmt die Erwerbseinkünfte beider aus. -/
+def einkuenfteNachSchuelerAufgabe (schueler : Aufgabe) : Wertung × Wertung :=
+  (Wertung.nicht (ausserBetracht schueler), Wertung.nicht (ausserBetracht schueler))
 
 /-- Spannung: Gibt nur die Schülerin auf, zählt der Ehemann nach dem VwGH, nach der anderen Lesart nicht. -/
-theorem wortlautlesart_und_vwgh_verschieden :
-    einkuenfteZaehlen ⟨true, true, true⟩ ⟨false, false, false⟩ ≠
-      einkuenfteNachSchuelerAufgabe ⟨true, true, true⟩ := by decide
+theorem andere_lesart_und_vwgh_verschieden :
+    einkuenfteZaehlen ⟨true, .ja, true⟩ ⟨false, .nein, false⟩ ≠
+      einkuenfteNachSchuelerAufgabe ⟨true, .ja, true⟩ := by decide
 
 /-! ## Gesamtprüfung dem Grunde nach -/
 
@@ -364,8 +398,8 @@ structure Antrag where
       `auswaertsNachZ1`). -/
   auswaerts : Wertung
   alter : Alter
-  /-- § 2 Z 1: bedürftig nach der Rechnung in `SchBG/Hoehe.lean` (dort `Ergebnis.beihilfe`). -/
-  beduerftig : Bool
+  /-- § 2 Z 1: bedürftig (Wertung; aus der Rechnung in `SchBG/Hoehe.lean` mit `beduerftigNachRechnung`). -/
+  beduerftig : Wertung
   deriving Repr
 
 /-- Ergebnis dem Grunde nach (Wertungen können offen bleiben). -/
@@ -376,10 +410,19 @@ structure Grund where
   fahrtkostenbeihilfe : Wertung
   deriving DecidableEq, Repr
 
+/-- § 2 Z 1 (Lesart, `SchBG/Hoehe.lean` Annahme 2): bedürftig, wenn die Rechnung des § 12 eine Beihilfe ergibt. -/
+def beduerftigNachRechnung (e : Hoehe.Ergebnis) : Wertung := ausBool e.beduerftig
+
+/-- Beide Ausgänge von `beduerftigNachRechnung` (Schulbeihilfe allein, Eltern zusammen, 2026/27). -/
+theorem beduerftig_ausgaenge :
+    beduerftigNachRechnung (Hoehe.ergebnis Hoehe.betraege2026 (Hoehe.elternFall .schul 2000000)) = .ja ∧
+    beduerftigNachRechnung (Hoehe.ergebnis Hoehe.betraege2026 (Hoehe.elternFall .schul 3000000)) = .nein := by
+  decide +kernel
+
 /-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. -/
 def grund (a : Antrag) : Grund :=
   let gemeinsam := Wertung.und (anspruchsberechtigt a.stellung a.elternteilFuenfJahre)
-    (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter && a.beduerftig))
+    (Wertung.und (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter)) a.beduerftig)
   let heim := Wertung.und gemeinsam (Wertung.und (ausBool (schuleFuerHeimbeihilfe a.schulart a.schulstufe)) a.auswaerts)
   { schulbeihilfe := Wertung.und gemeinsam (ausBool (schuleFuerSchulbeihilfe a.schulart a.schulstufe))
     heimbeihilfe := heim
@@ -393,7 +436,7 @@ theorem fahrtkosten_nur_mit_heim (a : Antrag) : (grund a).fahrtkostenbeihilfe = 
     nein. In der 10. Schulstufe beides. -/
 def hakSchuelerin (stufe : Nat) : Antrag :=
   { stellung := .oesterreicher, elternteilFuenfJahre := false, schulart := .mittlereOderHoehere, schulstufe := stufe,
-    ordentlicherSchueler := true, auswaerts := .ja, alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := true }
+    ordentlicherSchueler := true, auswaerts := .ja, alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := .ja }
 
 theorem hak_neunte_und_zehnte :
     grund (hakSchuelerin 9) = ⟨.nein, .ja, .ja⟩ ∧ grund (hakSchuelerin 10) = ⟨.ja, .ja, .ja⟩ := by decide
@@ -405,6 +448,11 @@ theorem weg_offen :
 
 /-- Nicht bedürftig: nichts. -/
 theorem nicht_beduerftig :
-    grund { hakSchuelerin 10 with beduerftig := false } = ⟨.nein, .nein, .nein⟩ := by decide
+    grund { hakSchuelerin 10 with beduerftig := .nein } = ⟨.nein, .nein, .nein⟩ := by decide
+
+/-- Offene Anspruchsberechtigung (§ 1a Z 2 nicht gewertet, kein Elternteil nach Z 3): alles offen, auch die
+    Schulbeihilfe. -/
+theorem stellung_offen :
+    grund { hakSchuelerin 10 with stellung := .ewrOderEu .offen } = ⟨.offen, .offen, .offen⟩ := by decide
 
 end AustrianLawLean.SchBG.Anspruch

@@ -56,7 +56,9 @@ Abs 4. Nach unten wird bei 0 abgeschnitten. (2) Beträge monatlich in Cent.
 ## Nicht modelliert
 
 Berechnung nach Wochen (Abs 2), Teilbeträge bei der Reifeprüfung in Teilen (Abs 3), Auszahlung (§ 18 Abs 4), was
-„Einkünfte im Sinne dieses Bundesgesetzes“ sind (§§ 4 bis 6).
+„Einkünfte im Sinne dieses Bundesgesetzes“ sind (§§ 4 bis 6). § 1a (Anspruchsberechtigte) ist in
+`SchBG/Anspruch.lean` modelliert, hier nicht angeschlossen; ob § 2 (Bedürftigkeit, Altersgrenze) mit
+„Schulbeihilfen“ auch die besondere Schulbeihilfe meint, ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,12 +83,15 @@ def betraege2026 : Betraege := ⟨1200, 561, 212⟩
 
 /-- § 10 Abs 1 (Tatsachen): höhere Schule für Berufstätige, Beurlaubung ohne Bezüge oder Einstellung jeder
     Berufstätigkeit zur Vorbereitung auf die abschließende Prüfung, mindestens ein Jahr Selbsterhalt durch
-    Berufstätigkeit. -/
-def anspruch (hoehereSchuleFuerBerufstaetige ohneBezuegeOderEingestellt einJahrSelbsterhalt : Bool) : Bool :=
+    Berufstätigkeit. `true` heißt nur: die Voraussetzungen des Abs 1 sind erfüllt; § 1a (wer anspruchsberechtigt
+    ist) prüft diese Funktion nicht (siehe `Anspruch.anspruchsberechtigt`). -/
+def voraussetzungenAbs1 (hoehereSchuleFuerBerufstaetige ohneBezuegeOderEingestellt einJahrSelbsterhalt : Bool) :
+    Bool :=
   hoehereSchuleFuerBerufstaetige && ohneBezuegeOderEingestellt && einJahrSelbsterhalt
 
-/-- Jeder Ausgang von `anspruch`. -/
-theorem anspruch_ausgaenge : anspruch true true true = true ∧ anspruch true true false = false := by decide
+/-- Jeder Ausgang von `voraussetzungenAbs1`. -/
+theorem voraussetzungen_ausgaenge :
+    voraussetzungenAbs1 true true true = true ∧ voraussetzungenAbs1 true true false = false := by decide
 
 /-- § 10 Abs 1a: Monatsbetrag in Cent. -/
 def monatsbetrag (b : Betraege) (ehepartnerOhneEinkuenfte : Bool) (kinder : Nat) : Nat :=
@@ -96,7 +101,9 @@ def monatsbetrag (b : Betraege) (ehepartnerOhneEinkuenfte : Bool) (kinder : Nat)
 theorem monatsbetrag_beispiel :
     monatsbetrag betraege2026 true 2 = 218500 ∧ monatsbetrag betraege2026 false 0 = 120000 := by decide
 
-/-- § 10 Abs 5: Kürzung um die AMS-Leistung minus die Hälfte der Beihilfe (nach unten bei 0 abgeschnitten). -/
+/-- § 10 Abs 5: Kürzung um die AMS-Leistung minus die Hälfte der Beihilfe (nach unten bei 0 abgeschnitten). Lesart:
+    Die Hälfte eines ungeraden Cent-Betrags wird abgerundet; die Monatsbeträge nach Abs 1a sind volle Euro, der Fall
+    tritt bei ihnen nicht auf. -/
 def nachAms (s ams : Nat) : Nat := s - (ams - s / 2)
 
 /-- § 10 Abs 4 bis 6 (Reihenfolge Lesart): gebührender Monatsbetrag in Cent. -/
