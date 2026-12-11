@@ -31,14 +31,17 @@ open BPraesWG.Wahlvorschlag in
 theorem frage_5999_unterschriften :
     pruefen { musterVorschlag with unterstuetzungen := 5999 } =
       .verbesserungsauftrag .zuWenigUnterstuetzungen ∧
-    entsprichtNachPruefung { musterVorschlag with unterstuetzungen := 5999 } true = true := by
+    entsprichtNachPruefung { musterVorschlag with unterstuetzungen := 5999 } true = true ∧
+    entsprichtNachPruefung { musterVorschlag with unterstuetzungen := 5999 } false = false := by
   decide
 
 open BPraesWG.Wahlvorschlag in
-/-- **Frage:** Wir haben alle 6 000 Unterschriften, aber den Kostenbeitrag von 3 600 Euro bei der Vorlage
-    nicht erlegt. Können wir ihn noch nachzahlen?
+/-- **Frage:** Wir haben unseren Wahlvorschlag mit allen 6 000 Unterschriften vorgelegt, aber den
+    Kostenbeitrag von 3 600 Euro nicht erlegt; die Vorlagefrist (37. Tag vor dem Wahltag, 17 Uhr) ist
+    inzwischen abgelaufen. Muss uns die Bundeswahlbehörde eine Frist zum Nachzahlen geben?
     **Antwort:** Nein, ohne Kostenbeitrag gilt der Wahlvorschlag als nicht eingebracht (§ 7 Abs 9 BPräsWG),
-    und nach dem VfGH ist dieser Mangel nicht verbesserungsfähig (WI5/2016). -/
+    und nach dem VfGH ist dieser Mangel nicht verbesserungsfähig (WI5/2016); anders als bei fehlenden
+    Unterschriften gibt es keinen Auftrag, ihn binnen drei Tagen zu beheben. -/
 theorem frage_kostenbeitrag_nachzahlen :
     entsprichtNachPruefung { musterVorschlag with kostenbeitragErlegt := false } true = false := by
   decide
@@ -55,14 +58,15 @@ theorem frage_genau_die_haelfte :
   decide
 
 open BPraesWG.Ergebnis in
-/-- **Frage:** Der erste Wahlgang war an einem Sonntag. Wann ist der zweite, und kann ich für ihn schon
-    am Tag nach dem ersten Wahlgang per Brief wählen?
+/-- **Frage:** Der erste Wahlgang war am Sonntag, 25. April 2027. Kann ich für den zweiten Wahlgang schon am
+    3. Mai 2027 per Brief wählen?
     **Antwort:** Nein, die Briefwahl für den zweiten Wahlgang ist frühestens am neunten Tag nach dem ersten
-    Wahltag möglich (§ 10 Abs 4 BPräsWG); der zweite Wahlgang ist am vierten Sonntag danach (§ 18), also 28
-    Tage später, im Beispiel vom 25. April 2027 am 23. Mai 2027. -/
+    Wahltag möglich (§ 10 Abs 4 BPräsWG), hier ab dem 4. Mai 2027; der zweite Wahlgang ist am vierten Sonntag
+    danach (§ 18), am 23. Mai 2027. -/
 theorem frage_termin_zweiter_wahlgang :
-    zweiterWahlgang (AVG.Fristen.tagNr 2027 4 25) = AVG.Fristen.tagNr 2027 5 23 ∧
-    AVG.Fristen.tagNr 2027 4 25 + 9 = AVG.Fristen.tagNr 2027 5 4 := by
+    briefwahlZweiterWahlgangMoeglich (AVG.Fristen.tagNr 2027 4 25) (AVG.Fristen.tagNr 2027 5 3) = false ∧
+    briefwahlZweiterWahlgangMoeglich (AVG.Fristen.tagNr 2027 4 25) (AVG.Fristen.tagNr 2027 5 4) = true ∧
+    zweiterWahlgang (AVG.Fristen.tagNr 2027 4 25) = AVG.Fristen.tagNr 2027 5 23 := by
   decide
 
 open BPraesWG.Ergebnis in

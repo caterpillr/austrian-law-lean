@@ -19,8 +19,9 @@ vorgelegt (alle Personen sind erfunden, sie heißen hier Wahlwerberin A bis Wahl
 
 Im ersten Wahlgang erhält A 1 500 000 gültige Stimmen, B und C je 1 050 000. Der Bundeswahlleiter zieht das
 Los, es fällt auf B. Im zweiten Wahlgang erhält A 1 900 000 und B 1 900 001 gültige Stimmen. Die
-Bundeswahlbehörde verlautbart das Ergebnis am Mittwoch, 24. Mai 2034. Der Vertreter des Vorschlags für A
-ficht am Mittwoch, 31. Mai 2034 an, der Vertreter des Vorschlags für D ebenso.
+Bundeswahlbehörde verlautbart das Ergebnis am Mittwoch, 24. Mai 2034. Die Anfechtung des Vertreters des
+Vorschlags für A langt am Mittwoch, 31. Mai 2034 beim VfGH ein, die des Vertreters des Vorschlags für D
+ebenso. Variante: Der Vertreter von A gibt die Anfechtung am 31. Mai zur Post, sie langt am 2. Juni ein.
 
 ## Was der Fall zeigt
 
@@ -35,8 +36,9 @@ ficht am Mittwoch, 31. Mai 2034 an, der Vertreter des Vorschlags für D ebenso.
 * **Termine (`termine`):** Der zweite Wahlgang ist am vierten Sonntag, dem 21. Mai 2034; die Briefwahl
   dafür ist ab dem 2. Mai 2034 möglich; die Anfechtungsfrist endet am 31. Mai 2034.
 * **Eine Stimme entscheidet, die Anfechtung des Vertreters von A ist zulässig und rechtzeitig, die des
-  Vertreters von D nicht zulässig (`zweiter_wahlgang_und_anfechtung`).** Ob die Anfechtung Erfolg hätte,
-  sagt das Modell nicht.
+  Vertreters von D nicht zulässig (`zweiter_wahlgang_und_anfechtung`).** In der Variante ist sie verspätet:
+  Es zählt das Einlangen (§ 123 Abs 2 NRWO, VfGH WI11/2022). Ob die Anfechtung Erfolg hätte, sagt das Modell
+  nicht.
 
 ## Verwendete Normen
 
@@ -104,13 +106,15 @@ theorem termine :
     anfechtungsfristEnde (tag 2034 5 24) = tag 2034 5 31 := by
   decide
 
-/-- Der zweite Wahlgang: B ist mit einer Stimme Vorsprung gewählt. Die Anfechtung des Vertreters von A am
-    31. Mai ist rechtzeitig und zulässig; der Vertreter von D ist nicht legitimiert. -/
+/-- Der zweite Wahlgang: B ist mit einer Stimme Vorsprung gewählt. Die am 31. Mai eingelangte Anfechtung des
+    Vertreters von A ist rechtzeitig und voll zulässig, in der Variante (Einlangen am 2. Juni) verspätet; der
+    Vertreter von D ist nicht legitimiert. -/
 theorem zweiter_wahlgang_und_anfechtung :
     engereWahl 1900000 1900001 = .zweiterGewaehlt ∧
     anfechtungRechtzeitig (tag 2034 5 24) (tag 2034 5 31) = true ∧
-    legitimiert .vertreterVeroeffentlicht = true ∧
-    legitimiert (rolleDesVertreters vorschlagD true false) = false := by
+    anfechtungRechtzeitig (tag 2034 5 24) (tag 2034 6 2) = false ∧
+    legitimation .vertreterVeroeffentlicht = .voll ∧
+    legitimation (rolleDesVertreters vorschlagD true false) = .keine := by
   decide
 
 end AustrianLawLean.Faelle.Bundespraesidentenwahl

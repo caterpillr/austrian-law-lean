@@ -25,6 +25,13 @@ lautenden Stimmen, die Summe der abgegebenen gültigen auf „nein“ lautenden 
 Bundesregierung im Einvernehmen mit dem Hauptausschuß des Nationalrates auf einen Sonntag oder einen
 gesetzlichen Feiertag festzusetzen ist.“
 
+§ 14 BPräsWG (`NOR40250966`): „(1) Bei der Verwendung von Stimmzetteln nach § 11 Abs. 2 oder 3 ist bei der
+Stimmenzählung […] c) die Summe der abgegebenen gültigen Stimmen und d) die Summe der auf die verschiedenen
+Wahlwerber der behördlich veröffentlichten Wahlvorschläge (§ 9) entfallenen abgegebenen gültigen Stimmen
+(Wahlwerbersummen) festzustellen. (2) Bei der Verwendung von Stimmzetteln nach § 11 Abs. 4 ist bei der
+Stimmenzählung […] c) die Summe der abgegebenen gültigen Stimmen, d) die Summe der abgegebenen gültigen auf
+„ja“ lautenden Stimmen und e) die Summe der abgegebenen gültigen auf „nein“ lautenden Stimmen festzustellen.“
+
 § 18 BPräsWG (`NOR40129389`): „Hat kein Wahlwerber eine Mehrheit im Sinn des § 17 erster Satz für sich, so
 findet am vierten Sonntag nach dem ersten Wahlgang, für den Fall, dass der erste Wahlgang nicht an einem
 Sonntag durchgeführt wurde, am fünften Sonntag nach dem ersten Wahlgang, ein zweiter Wahlgang zwischen
@@ -54,19 +61,44 @@ Nichtigerklärung des Wahlverfahrens oder eines bestimmten Teiles desselben zu e
 Verfassungsgerichtshof hat über die Anfechtung längstens innerhalb von vier Wochen nach ihrer Einbringung
 zu entscheiden.“
 
+§ 24 Abs 1 BPräsWG (`NOR40042613`): „Die Bestimmungen der §§ 122, 123, 125 und 126 NRWO sind auf die Wahl
+des Bundespräsidenten anzuwenden.“ § 123 NRWO (`NOR40137000`): „(1) Der Beginn und Lauf einer in diesem
+Bundesgesetz vorgesehenen Frist wird durch Sonntage oder gesetzliche Feiertage nicht behindert. […] (2) Die
+Tage des Postlaufes werden in die Frist eingerechnet.“
+
+§ 35 VfGG (`NOR40166292`): „(1) Soweit in diesem Gesetz nicht anderes bestimmt ist, ist auf das Verfahren
+vor dem Verfassungsgerichtshof die Zivilprozessordnung – ZPO, RGBl. Nr. 113/1895, sinngemäß anzuwenden. (2)
+Insbesondere finden die Bestimmungen dieses Gesetzes auch auf die Berechnung von Fristen Anwendung; die Tage
+des Postlaufs werden in die Fristen nicht eingerechnet.“
+
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "BPräsWG 1971 §17"` (ebenso §§ 10, 18, 21) beim VfGH ohne Treffer, dann die
-Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze, 11. 12. 2026). Zur Mehrheit (§ 17) und
-zur engeren Wahl (§§ 18, 20) fand sich kein Rechtssatz.
+Abgefragt (11. 12. 2026): `ris.py judikatur "BundespräsidentenwahlG 1971 §21" --gericht Vfgh` (21 Treffer;
+das RIS führt das Gesetz unter dieser Bezeichnung, die Abfrage mit „BPräsWG 1971 §21“ ergibt 0 Treffer) und
+die Volltextsuche „Bundespräsidentenwahl“ beim VfGH (16 Rechtssätze). Zur Mehrheit (§ 17) und zur engeren
+Wahl (§§ 18, 20) fand sich kein Rechtssatz.
+
+* **VfGH WI11/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI11.2022`): „Die Berechnung der Frist für die
+  Einbringung einer Anfechtung der Wahl des Bundespräsidenten wird nicht im BPräsWG geregelt; das BPräsWG
+  verweist in §24 Abs1 auf §123 NRWO. Nach dieser Bestimmung haben Samstage, Sonntage, gesetzliche Feiertage
+  und der Karfreitag keinen Einfluss auf den Lauf sowie den Ablauf von Fristen (Abs1), zudem sind die Tage
+  des Postlaufes gemäß §123 Abs2 NRWO in die Frist einzurechnen. […] Im vorliegenden Fall ist die einwöchige
+  Anfechtungsfrist gem §21 Abs2 BPräsWG am Montag, 24.10.2022, abgelaufen (die Verlautbarung der
+  Bundeswahlbehörde betreffend das Ergebnis der Wahl gemäß §21 Abs1 iVm §17 BPräsWG erfolgte am 17.10.2022).
+  Obwohl das als Wahlanfechtung bezeichnete Anbringen bereits an diesem Tag zur Post gegeben wurde, ist die
+  Frist damit nicht gewahrt, weil das Anbringen erst am Freitag, 28.10.2022, und damit verspätet beim VfGH
+  einlangte.“ Die Entscheidung wählt § 123 NRWO statt § 35 Abs 2 VfGG (Rechtsprechungssatz `vfgh_wi11_2022`,
+  Spannung unten).
 
 * **VfGH WI12/2016, 27. 7. 2016** (`ECLI:AT:VFGH:2016:WI12.2016`): „Mit Kundmachung der Bundeswahlbehörde
   vom 01.06.2016 wurde das Ergebnis der Bundespräsidentenwahl gemäß §21 Abs1 BundespräsidentenwahlG 1971 -
   BPräsWG verlautbart. Damit begann die einwöchige Anfechtungsfrist gemäß §21 Abs2 BPräsWG zu laufen […]; das
   Ende der Anfechtungsfrist fiel somit […] für den ersten Wahlgang auf den 08.06.2016. Die vorliegende
-  Wahlanfechtung ist am 02.07.2016 - also verspätet - zur Post gegeben worden.“ Das Gesetz sagt nur
-  „Innerhalb einer Woche vom Tag der Verlautbarung“; dass die Woche am gleichen Wochentag der Folgewoche
-  endet, legt erst die Entscheidung fest (Rechtsprechungssatz `vfgh_wi12_2016`).
+  Wahlanfechtung ist am 02.07.2016 - also verspätet - zur Post gegeben worden.“ Die Rechnung (Ende am
+  gleichen Wochentag der folgenden Woche) ist hier eine Anwendung (`vfgh_wi12_2016`); was die Entscheidung
+  über den Wortlaut hinaus sagt, steht in den ausgelassenen Stellen: „(§17 iVm §21 BPräsWG)“ und „auch unter
+  Bedachtnahme auf den Spruch des E v 01.07.2016, WI6/2016“; dass die Frist für den ersten Wahlgang mit der
+  Verlautbarung nach dem ersten Wahlgang lief, ist nicht modelliert.
 * **VfGH WI-15/92, 10. 6. 1992** (`ECLI:AT:VFGH:1992:WI15.1992`), zur damaligen Fassung, die nur den
   Vertreter eines „behördlich veröffentlichten Wahlvorschlags“ nannte: „§21 Abs2 BundespräsidentenwahlG 1971
   ist dahin zu verstehen, daß der tatsächlichen Veröffentlichung die rechtlich gebotene Publizierung
@@ -76,7 +108,12 @@ zur engeren Wahl (§§ 18, 20) fand sich kein Rechtssatz.
   Gesetz entsprochen hätten.“ Und **VfGH WI5/2016, 28. 6. 2016** (`ECLI:AT:VFGH:2016:WI5.2016`): „Keine
   Legitimation der Zweit- und Drittanfechtungswerber, die die Wahl im eigenen Namen bzw als politische
   Partei des Wahlwerbers anfechten, aber keine zustellungsbevollmächtigten Vertreter eines Wahlvorschlags
-  sind“ (Rechtsprechungssatz `anfechtung_legitimation`).
+  sind“. Ebenso **VfGH WI6/2022, 14. 11. 2022** (`ECLI:AT:VFGH:2022:WI6.2022`) und **VfGH WI14/2016,
+  9. 1. 2017** (`ECLI:AT:VFGH:2017:WI14.2016`): „Ausdrückliche und abschließende Regelung über die
+  Anfechtungslegitimation in §21 Abs2 BPräsWG“. Eingeschränkt durch **VfGH WI9/2022, 14. 11. 2022**
+  (`ECLI:AT:VFGH:2022:WI9.2022`): „Die Anfechtungslegitimation des zustellungsbevollmächtigten Vertreters eines
+  nicht veröffentlichten Wahlvorschlages betrifft lediglich die Überprüfung der Entscheidung, den
+  Wahlvorschlag nicht zuzulassen und zu veröffentlichen.“ (Rechtsprechungssatz `anfechtung_legitimation`).
 * **VfGH WI6/2016, 1. 7. 2016** (`ECLI:AT:VFGH:2016:WI6.2016`, VfSlg 20071): Aufhebung des zweiten Wahlgangs
   2016 „zur Gänze“; „Wahlen zu einem Staatsoberhaupt fallen von vornherein nicht unter Art3 des 1. ZPEMRK.“
   Die Prüfung, ob eine Rechtswidrigkeit auf das Ergebnis „von Einfluss sein konnte“, ist nicht modelliert.
@@ -87,15 +124,19 @@ zur engeren Wahl (§§ 18, 20) fand sich kein Rechtssatz.
   Stimmenverteilung (`hoechstens_einer_gewaehlt`).
 * Bei genau zwei Wahlwerbern gibt es einen zweiten Wahlgang nur bei Stimmengleichheit
   (`zwei_wahlwerber_mehrheit`); in der engeren Wahl ist Gleichstand der einzige Fall, in dem nach § 20 Abs 3
-  wiederholt wird (`wiederholen_genau_bei_gleichstand`). Genau die Hälfte der Stimmen reicht nie.
+  wiederholt wird (`wiederholen_genau_bei_gleichstand`). Genau die Hälfte der Stimmen reicht nie
+  (`haelfte_reicht_nie`).
 * Der zweite Satz des § 17 („ja“ übersteigt „nein“) ist dieselbe Regel wie der erste Satz („mehr als die
   Hälfte“), wenn die gültigen Stimmen genau die Ja- und Nein-Stimmen sind (`abstimmung_wie_mehrheit`).
 * Der zweite Wahlgang liegt immer auf einem Sonntag, 28 bis 34 Tage nach dem ersten
   (`zweiter_wahlgang_sonntag`, für jede Tageszahl); die Briefwahl dafür ist frühestens am neunten Tag
   möglich, nach der Anordnung (spätestens am achten Tag), und es bleiben mindestens 19 Tage
-  (`briefwahl_nach_anordnung`).
-* Die Anfechtungsfrist endet am gleichen Wochentag der folgenden Woche; das ergibt für die Verlautbarung am
-  1. Juni 2016 den 8. Juni 2016, wie im Rechtssatz des VfGH (`vfgh_wi12_2016`).
+  (`briefwahl_grenzen`, `briefwahl_nach_anordnung`).
+* Die Anfechtungsfrist endet am gleichen Wochentag der folgenden Woche, und es zählt das Einlangen beim VfGH:
+  Wer am letzten Tag zur Post gibt, ist zu spät, wenn die Anfechtung erst danach einlangt (`vfgh_wi11_2022`).
+  Nach dem Wortlaut des § 35 Abs 2 VfGG wäre dieselbe Anfechtung rechtzeitig (`vfgg_wortlaut_anders`).
+* Der Vertreter eines zu Unrecht nicht veröffentlichten Wahlvorschlags kann anfechten, aber nur die
+  Nichtzulassung (`anfechtung_legitimation`, VfGH WI9/2022).
 
 ## Nicht modelliert
 
@@ -105,9 +146,29 @@ zur engeren Wahl (§§ 18, 20) fand sich kein Rechtssatz.
   (§ 10 Abs 3, 5 bis 8), Einsprüche gegen die Ermittlungen der Landeswahlbehörden (§ 16), die Kundmachung
   durch den Bundeskanzler (§ 22).
 * Der Losentscheid selbst (§ 18 Satz 2): Das Modell sagt nur, für wen das Los entscheidet.
-* Ob für die Rechtzeitigkeit der Anfechtung die Postaufgabe oder das Einlangen zählt: Eingabe ist der Tag,
-  der zählt (im Fall WI12/2016 war die Anfechtung nach beiden Lesarten verspätet). Ob eine Rechtswidrigkeit
-  auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und nicht modelliert.
+* Ob eine Rechtswidrigkeit auf das Ergebnis von Einfluss sein konnte (VfGH WI6/2016), ist eine Wertung und
+  nicht modelliert; ebenso, ob eine Anfechtung hinreichend begründet ist (§ 21 Abs 2 Satz 2).
+* Die Fristen getrennt nach Wahlgängen (WI12/2016: Frist für den ersten Wahlgang ab dessen Verlautbarung).
+
+## Spannungen
+
+### Postlauf bei der Anfechtung der Bundespräsidentenwahl: Der VfGH rechnet ihn ein, § 35 Abs 2 VfGG nicht
+**Art:** Höchstgericht
+
+**Wortlaut:** § 35 Abs 2 VfGG: „die Tage des Postlaufs werden in die Fristen nicht eingerechnet.“
+(`NOR40166292`). § 123 Abs 2 NRWO: „Die Tage des Postlaufes werden in die Frist eingerechnet.“
+(`NOR40137000`), anzuwenden nach § 24 Abs 1 BPräsWG (`NOR40042613`).
+
+**Rechtsprechung:** VfGH WI11/2022, 14. 11. 2022 (`ECLI:AT:VFGH:2022:WI11.2022`): „das BPräsWG verweist in
+§24 Abs1 auf §123 NRWO. […] zudem sind die Tage des Postlaufes gemäß §123 Abs2 NRWO in die Frist
+einzurechnen.“ Die am letzten Tag zur Post gegebene, am Freitag, 28.10.2022 eingelangte Anfechtung war
+verspätet.
+
+**Modell:** Das Modell folgt WI11/2022 (`anfechtungRechtzeitig` mit dem Tag des Einlangens). Der Unterschied
+am Beispiel: `vfgg_wortlaut_anders` (Postaufgabe am 24. 10. 2022, Einlangen am 28. 10. 2022: nach der
+Rechtsprechung verspätet, nach dem Wortlaut des § 35 Abs 2 VfGG rechtzeitig). Dass § 24 Abs 1 BPräsWG als
+besondere Regel § 35 Abs 2 VfGG vorgeht, ist eine Lesart des Modells; die Entscheidung nennt § 35 VfGG im
+Rechtssatz nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,6 +188,13 @@ theorem mehrheit_grenze :
     mehrheit 50 100 = false ∧ mehrheit 51 100 = true ∧
     mehrheit 50 101 = false ∧ mehrheit 51 101 = true := by
   decide
+
+/-- Genau die Hälfte reicht nie: Wer höchstens die Hälfte der gültigen Stimmen hat, hat keine Mehrheit (für
+    alle Zahlen). -/
+theorem haelfte_reicht_nie (stimmen gueltige : Nat) (h : 2 * stimmen ≤ gueltige) :
+    mehrheit stimmen gueltige = false := by
+  simp only [mehrheit, decide_eq_false_iff_not]
+  omega
 
 /-- Eine Zahl einer Liste ist höchstens die Summe der Liste. -/
 theorem get_le_sum : ∀ (l : List Nat) (i : Nat) (hi : i < l.length), l[i] ≤ l.sum
@@ -224,7 +292,8 @@ theorem platz_beispiele :
 /-- Grenze um eine Stimme: Bei 40, 31, 29 kommt der Zweite sicher in die engere Wahl, der Dritte nicht;
     bei 40, 30, 30 entscheidet das Los. -/
 theorem platz_grenze :
-    platz [40, 31, 29] 1 (by decide) = .sicher ∧ platz [40, 31, 29] 2 (by decide) = .ausgeschieden := by
+    platz [40, 31, 29] 1 (by decide) = .sicher ∧ platz [40, 31, 29] 2 (by decide) = .ausgeschieden ∧
+    platz [40, 30, 30] 1 (by decide) = .los ∧ platz [40, 30, 30] 2 (by decide) = .los := by
   decide
 
 /-! ## Engere Wahl (§ 20) -/
@@ -321,34 +390,78 @@ theorem zweiter_wahlgang_beispiele :
     zweiterWahlgang (AVG.Fristen.tagNr 2026 10 26) = AVG.Fristen.tagNr 2026 11 29 := by
   decide
 
-/-- § 19 Abs 1 und § 10 Abs 4: Die engere Wahl ist spätestens am achten Tag anzuordnen, die Briefwahl dafür
-    ist frühestens am neunten Tag möglich; bis zum zweiten Wahlgang bleiben dann mindestens 19 Tage (für
-    jeden Tag des ersten Wahlgangs). -/
-theorem briefwahl_nach_anordnung (t : Nat) :
-    t + 8 < t + 9 ∧ t + 9 + 19 ≤ zweiterWahlgang t := by
+/-- § 19 Abs 1: Die Anordnung der engeren Wahl ist rechtzeitig, wenn sie spätestens am achten Tag nach dem
+    Wahltag des ersten Wahlgangs kundgemacht wird (Tageszahlen). -/
+def anordnungRechtzeitig (erster anordnung : Nat) : Bool := anordnung ≤ erster + 8
+
+/-- § 10 Abs 4: Die Briefwahl für den zweiten Wahlgang ist frühestens am neunten Tag nach dem Wahltag des
+    ersten Wahlgangs möglich (und, Lesart, längstens bis zum Tag des zweiten Wahlgangs). -/
+def briefwahlZweiterWahlgangMoeglich (erster tag : Nat) : Bool :=
+  erster + 9 ≤ tag && tag ≤ zweiterWahlgang erster
+
+/-- Grenzen beidseitig: Anordnung am achten Tag rechtzeitig, am neunten nicht; Briefwahl am achten Tag noch
+    nicht, am neunten schon (für jeden Tag des ersten Wahlgangs). -/
+theorem briefwahl_grenzen (t : Nat) :
+    anordnungRechtzeitig t (t + 8) = true ∧ anordnungRechtzeitig t (t + 9) = false ∧
+    briefwahlZweiterWahlgangMoeglich t (t + 8) = false ∧
+    briefwahlZweiterWahlgangMoeglich t (t + 9) = true := by
   have h := (zweiter_wahlgang_sonntag t).2.1
-  exact ⟨by omega, by omega⟩
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [anordnungRechtzeitig, briefwahlZweiterWahlgangMoeglich] <;> omega
+
+/-- § 19 Abs 1 und § 10 Abs 4 zusammen: An keinem Tag ist die Briefwahl für den zweiten Wahlgang schon möglich,
+    an dem die Anordnung noch nicht spätestens hätte ergehen müssen; bis zum zweiten Wahlgang bleiben ab dem
+    ersten Tag der Briefwahl mindestens 19 Tage (für jeden Tag des ersten Wahlgangs). -/
+theorem briefwahl_nach_anordnung (t tag : Nat) (h : briefwahlZweiterWahlgangMoeglich t tag = true) :
+    anordnungRechtzeitig t tag = false ∧ t + 9 + 19 ≤ zweiterWahlgang t := by
+  have h2 := (zweiter_wahlgang_sonntag t).2.1
+  simp only [briefwahlZweiterWahlgangMoeglich, Bool.and_eq_true, decide_eq_true_eq] at h
+  refine ⟨?_, by omega⟩
+  simp only [anordnungRechtzeitig, decide_eq_false_iff_not]
+  omega
 
 /-! ## Anfechtung (§ 21 Abs 2) -/
 
 /-- § 21 Abs 2: Ende der Anfechtungsfrist „innerhalb einer Woche vom Tag der Verlautbarung“: der gleiche
-    Wochentag der folgenden Woche (Tageszahl), nach VfGH WI12/2016. § 123 Abs 1 NRWO (§ 24 Abs 1 BPräsWG):
-    keine Verschiebung durch Wochenende oder Feiertag. -/
+    Wochentag der folgenden Woche (Tageszahl); § 123 Abs 1 NRWO (über § 24 Abs 1 BPräsWG): keine Verschiebung
+    durch Wochenende oder Feiertag (VfGH WI11/2022). Lesart für die Rechnung der Woche; die Entscheidungen
+    WI11/2022 und WI12/2016 rechnen ebenso. -/
 def anfechtungsfristEnde (verlautbarung : Nat) : Nat := verlautbarung + 7
 
-/-- Rechtzeitig ist eine Anfechtung, deren maßgeblicher Tag (Einlangen oder Postaufgabe, siehe „Nicht
-    modelliert“) spätestens am letzten Tag der Frist liegt. -/
-def anfechtungRechtzeitig (verlautbarung massgeblich : Nat) : Bool :=
-  massgeblich ≤ anfechtungsfristEnde verlautbarung
+/-- § 123 Abs 2 NRWO mit § 24 Abs 1 BPräsWG und VfGH WI11/2022: Die Tage des Postlaufs zählen mit, rechtzeitig
+    ist eine Anfechtung, die spätestens am letzten Tag der Frist beim VfGH einlangt. -/
+def anfechtungRechtzeitig (verlautbarung einlangen : Nat) : Bool :=
+  einlangen ≤ anfechtungsfristEnde verlautbarung
 
-/-- **Rechtsprechungssatz** (VfGH WI12/2016, `ECLI:AT:VFGH:2016:WI12.2016`): Verlautbarung am 1. Juni 2016,
-    Ende der Frist am 8. Juni 2016; eine am 2. Juli 2016 zur Post gegebene Anfechtung ist verspätet. Dazu die
-    Grenze: am 8. Juni rechtzeitig, am 9. Juni nicht. -/
+/-- Der Wortlaut des § 35 Abs 2 VfGG für sich genommen („die Tage des Postlaufs werden in die Fristen nicht
+    eingerechnet“): Es zählt die Übergabe an die Post. Nur zum Vergleich (Spannung im Kopf); das Modell folgt
+    `anfechtungRechtzeitig`. -/
+def rechtzeitigNachVfGGWortlaut (verlautbarung postaufgabe : Nat) : Bool :=
+  postaufgabe ≤ anfechtungsfristEnde verlautbarung
+
+/-- **Rechtsprechungssatz** (VfGH WI11/2022, `ECLI:AT:VFGH:2022:WI11.2022`): Verlautbarung am Montag,
+    17. Oktober 2022, Ende der Frist am Montag, 24. Oktober 2022; die am 24. Oktober zur Post gegebene, am
+    28. Oktober 2022 eingelangte Anfechtung ist verspätet. Dazu die Grenze: Einlangen am 24. Oktober
+    rechtzeitig, am 25. Oktober nicht. -/
+theorem vfgh_wi11_2022 :
+    anfechtungsfristEnde (AVG.Fristen.tagNr 2022 10 17) = AVG.Fristen.tagNr 2022 10 24 ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2022 10 17) (AVG.Fristen.tagNr 2022 10 28) = false ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2022 10 17) (AVG.Fristen.tagNr 2022 10 24) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2022 10 17) (AVG.Fristen.tagNr 2022 10 25) = false := by
+  decide
+
+/-- Spannung: Im Fall WI11/2022 (Postaufgabe am 24. Oktober, Einlangen am 28. Oktober 2022) wäre die
+    Anfechtung nach dem Wortlaut des § 35 Abs 2 VfGG rechtzeitig, nach der Rechtsprechung ist sie verspätet. -/
+theorem vfgg_wortlaut_anders :
+    rechtzeitigNachVfGGWortlaut (AVG.Fristen.tagNr 2022 10 17) (AVG.Fristen.tagNr 2022 10 24) = true ∧
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2022 10 17) (AVG.Fristen.tagNr 2022 10 28) = false := by
+  decide
+
+/-- Anwendung auf VfGH WI12/2016 (`ECLI:AT:VFGH:2016:WI12.2016`): Verlautbarung am 1. Juni 2016, Ende der
+    Frist am 8. Juni 2016, wie im Rechtssatz; die am 2. Juli 2016 zur Post gegebene Anfechtung langte
+    frühestens an diesem Tag ein und ist verspätet. -/
 theorem vfgh_wi12_2016 :
     anfechtungsfristEnde (AVG.Fristen.tagNr 2016 6 1) = AVG.Fristen.tagNr 2016 6 8 ∧
-    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 7 2) = false ∧
-    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 6 8) = true ∧
-    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 6 9) = false := by
+    anfechtungRechtzeitig (AVG.Fristen.tagNr 2016 6 1) (AVG.Fristen.tagNr 2016 7 2) = false := by
   decide
 
 /-- Wer die Wahl anfechten will (§ 21 Abs 2). -/
@@ -367,13 +480,25 @@ inductive Anfechtender where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH (WI-15/92, WI-6/04, WI5/2016): Anfechten kann nur der
-    Vertreter eines Vorschlags, der veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen
-    hätte. -/
-def legitimiert : Anfechtender → Bool
-  | .vertreterVeroeffentlicht => true
-  | .vertreterZuUnrechtNichtVeroeffentlicht => true
-  | _ => false
+/-- Umfang der Anfechtungsbefugnis. -/
+inductive Legitimation where
+  /-- Anfechtung wegen jeder behaupteten Rechtswidrigkeit des Wahlverfahrens (§ 21 Abs 2 Satz 1). -/
+  | voll
+  /-- Nur die Überprüfung der Entscheidung, den Wahlvorschlag nicht zuzulassen und zu veröffentlichen
+      (VfGH WI9/2022). -/
+  | nurNichtzulassung
+  /-- Keine Befugnis zur Anfechtung. -/
+  | keine
+  deriving DecidableEq, Repr
+
+/-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH: Anfechten kann nur der Vertreter eines Vorschlags, der
+    veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen hätte (WI-15/92, WI-6/04,
+    WI9/2022); dieser nur wegen der Nichtzulassung (WI9/2022). Wahlwerber, Partei und andere nicht (WI5/2016,
+    WI6/2022, WI14/2016: „abschließende Regelung“). -/
+def legitimation : Anfechtender → Legitimation
+  | .vertreterVeroeffentlicht => .voll
+  | .vertreterZuUnrechtNichtVeroeffentlicht => .nurNichtzulassung
+  | _ => .keine
 
 /-- Die Rolle des Vertreters eines Vorschlags `v` (`Wahlvorschlag.entsprichtNachPruefung`; `behoben`:
     Verbesserung binnen drei Tagen; `veroeffentlicht`: was die Bundeswahlbehörde getan hat). -/
@@ -383,18 +508,25 @@ def rolleDesVertreters (v : Wahlvorschlag.Vorschlag) (behoben veroeffentlicht : 
   else .vertreterZuRechtNichtVeroeffentlicht
 
 /-- **Rechtsprechungssatz** (VfGH WI-6/04, `ECLI:AT:VFGH:2004:WI6.2004`; WI5/2016,
-    `ECLI:AT:VFGH:2016:WI5.2016`): Der Wahlwerber selbst und seine Partei können nicht anfechten; der Vertreter
-    eines Vorschlags, der dem Gesetz entsprochen hätte, auch ohne Veröffentlichung schon. Anwendung von
-    WI-15/92 und WI-9/98: Ohne Kostenbeitrag und ohne Veröffentlichung fehlt die Legitimation, für jeden
-    Vorschlag. -/
+    `ECLI:AT:VFGH:2016:WI5.2016`; WI9/2022, `ECLI:AT:VFGH:2022:WI9.2022`): Der Wahlwerber selbst und seine
+    Partei können nicht anfechten; der Vertreter eines Vorschlags, der dem Gesetz entsprochen hätte, auch ohne
+    Veröffentlichung, aber nur die Nichtzulassung, für jeden Vorschlag nie voll. Ohne Kostenbeitrag und ohne
+    Veröffentlichung fehlt die Legitimation für jeden Vorschlag (so entschieden in WI-15/92, WI-9/98 und
+    WI5/2016: zu Recht nicht veröffentlicht, daher keine Legitimation). -/
 theorem anfechtung_legitimation :
-    legitimiert .wahlwerberSelbst = false ∧ legitimiert .partei = false ∧
-    legitimiert (rolleDesVertreters Wahlvorschlag.musterVorschlag false false) = true ∧
+    legitimation .wahlwerberSelbst = .keine ∧ legitimation .partei = .keine ∧
+    legitimation .vertreterVeroeffentlicht = .voll ∧
+    legitimation (rolleDesVertreters Wahlvorschlag.musterVorschlag false false) = .nurNichtzulassung ∧
+    (∀ (v : Wahlvorschlag.Vorschlag) (behoben : Bool),
+      legitimation (rolleDesVertreters v behoben false) ≠ .voll) ∧
     (∀ (v : Wahlvorschlag.Vorschlag) (behoben : Bool), v.kostenbeitragErlegt = false →
-      legitimiert (rolleDesVertreters v behoben false) = false) := by
-  refine ⟨rfl, rfl, by decide, ?_⟩
-  intro v behoben h
-  have := (Wahlvorschlag.kostenbeitrag_nicht_verbesserungsfaehig v behoben h).2
-  simp [rolleDesVertreters, this, legitimiert]
+      legitimation (rolleDesVertreters v behoben false) = .keine) := by
+  refine ⟨rfl, rfl, rfl, by decide, ?_, ?_⟩
+  · intro v behoben
+    unfold rolleDesVertreters
+    cases Wahlvorschlag.entsprichtNachPruefung v behoben <;> simp [legitimation]
+  · intro v behoben h
+    have := (Wahlvorschlag.kostenbeitrag_nicht_verbesserungsfaehig v behoben h).2
+    simp [rolleDesVertreters, this, legitimation]
 
 end AustrianLawLean.BPraesWG.Ergebnis
