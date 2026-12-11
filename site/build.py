@@ -950,7 +950,8 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
     for gruppe in STEUER_GRUPPEN:
         drin = [z for z in zeilen if z["gruppe"] == gruppe]
         if drin:
-            teile.append(f"| {gruppe} | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
+            url = f"steuern/{slugify(gruppe)}.html"
+            teile.append(f"| [{gruppe}]({url}) | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
     alle, _, modelliert = steuern_zahlen(zeilen)
     teile.append(f"| **Zusammen** | **{alle}** | **{modelliert}** |")
     return "\n".join(teile)
@@ -958,16 +959,36 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
 
 def steuern_laender(zeilen: list[dict]) -> str:
     """Landes- und Gemeindeabgaben je Land (Tabelle für `steuern.md`)."""
-    teile = ["| Land | Landesabgaben | Gemeindeabgaben | Zusammen |", "|---|---|---|---|"]
+    url_la = f"steuern/{slugify('Landesabgaben')}.html"
+    url_ge = f"steuern/{slugify('Gemeindeabgaben')}.html"
+    teile = [f"| Land | [Landesabgaben]({url_la}) | [Gemeindeabgaben]({url_ge}) | Zusammen |", "|---|---|---|---|"]
     summen = [0, 0]
     for land in STEUER_LAENDER:
         la = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Landesabgaben")
         ge = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Gemeindeabgaben")
         summen[0] += la
         summen[1] += ge
-        teile.append(f"| {land} | {la} | {ge} | {la + ge} |")
+        la_cell = f"[{la}]({url_la}#{slugify(land)})" if la else "0"
+        ge_cell = f"[{ge}]({url_ge}#{slugify(land)})" if ge else "0"
+        teile.append(f"| {land} | {la_cell} | {ge_cell} | {la + ge} |")
     teile.append(f"| **Zusammen** | **{summen[0]}** | **{summen[1]}** | **{sum(summen)}** |")
     return "\n".join(teile)
+
+
+def kuerze_satz(text: str, grenze: int = 60) -> str:
+    """Zeigt bei langen Satz-/Betragsangaben nur ~2 Zeilen Vorschau und klappt den Rest per „mehr …“ auf."""
+    e = html.escape
+    if not text:
+        return '<span class="leer">nicht angegeben</span>'
+    if len(text) <= grenze:
+        return e(text)
+    schnitt = max(text.rfind(" ", 30, grenze), text.rfind(";", 30, grenze), text.rfind(",", 30, grenze))
+    if schnitt < 30:
+        schnitt = grenze
+    kurz = text[:schnitt].rstrip(" ,;:")
+    rest = text[schnitt:].lstrip()
+    return (f'{e(kurz)} …'
+            f'<details class="satz-mehr"><summary>mehr …</summary><p>{e(rest)}</p></details>')
 
 
 def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
@@ -978,7 +999,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
     for z in sorted(drin, key=lambda x: x["name"]):
         grundlage = "<br>".join(
             f'<a class="ris" href="{e(g["url"])}">{e(g["kurz"])} {e(g["norm"])}</a>' for g in z["grundlage"])
-        satz = e(z["satz"]) if z["satz"] else '<span class="leer">nicht angegeben</span>'
+        satz = kuerze_satz(z["satz"])
         erhebung = e(z["erhebung"]) if z["erhebung"] else '<span class="leer">nicht angegeben</span>'
         if z["module"]:
             links = []
@@ -1013,27 +1034,32 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
             + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
 
 
-def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
-    """Je Gruppe eine Überschrift und eine Tabelle; die Landes- und Gemeindeabgaben je Land mit eigener
-    Unterüberschrift und Tabelle."""
+def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict]:
+    """Je Steuergruppe eine eigene Unterseite unter `steuern/<slug>.html`."""
     e = html.escape
-    teile = []
+    seiten: list[dict] = []
     for gruppe in STEUER_GRUPPEN:
         drin = [z for z in zeilen if z["gruppe"] == gruppe]
         if not drin:
             continue
         modelliert = sum(1 for z in drin if z["module"])
-        teile.append(f"\n## {e(gruppe)}\n\n{len(drin)} Einträge, davon {modelliert} im Modell.\n")
+        teile = [
+            f"# {e(gruppe)}\n",
+            "[← Alle Steuern und Abgaben](steuern.md)\n",
+            f"**{len(drin)} Einträge**, davon **{modelliert} im Modell**. Stand der Beträge: 7. Dezember 2026 "
+            f"(inoffiziell, keine Rechtsauskunft).\n",
+        ]
         if gruppe in STEUER_LAND_GRUPPEN:
             for land in STEUER_LAENDER:
                 im_land = [z for z in drin if z["land"] == land]
                 if im_land:
                     kopf = "Bundesweit, Bundesgesetze" if land == "Bundesweit" else land
-                    teile.append(f"\n### {e(kopf)}: {e(gruppe)}\n\n{len(im_land)} Einträge.\n")
+                    teile.append(f'\n<h2 id="{slugify(land)}">{e(kopf)}</h2>\n\n{len(im_land)} Einträge.\n')
                     teile.append(steuern_tabelle(im_land, modul_seiten))
         else:
             teile.append(steuern_tabelle(drin, modul_seiten))
-    return "\n".join(teile)
+        seiten.append({"rel_url": f"steuern/{slugify(gruppe)}.html", "md": "\n".join(teile)})
+    return seiten
 
 
 # --- Gerüst ----------------------------------------------------------------------------------------
@@ -1362,7 +1388,7 @@ def main() -> None:
     befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
-    steuern_tabellen = steuern_html(steuer_zeilen, modul_seiten)
+    steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
 
     for quelle, ausgabe, _ in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
@@ -1376,7 +1402,6 @@ def main() -> None:
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
-        text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         if "<!-- GRUNDRECHTE_" in text:
             for name, block in grundrechte_bloecke(fragen, faelle, praxisfaelle).items():
                 text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
@@ -1398,7 +1423,8 @@ def main() -> None:
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (befunde_liste, "befunde.html"),
-                              (inhalt_liste, "inhalt.html")):
+                              (inhalt_liste, "inhalt.html"),
+                              (steuer_liste, "steuern.html")):
         for e in sammlung:
             titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
                                      eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
