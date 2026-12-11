@@ -1113,7 +1113,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="244.9" y="613.5" width="8.8" height="9.1" fill="var(--zelle)"><title>COFAG-Neuordnungs- und Abwicklungsgesetz (28 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="622.7" width="8.8" height="9.1" fill="var(--zelle)"><title>Übereinkommen der Konvention über die polizeiliche Zusammenarbeit in S (28 Dokumente)</title></rect>
 <rect class="k" x="244.9" y="631.8" width="8.8" height="9.1" fill="var(--zelle)"><title>Verteilernetzentwicklungsplanverordnung (28 Dokumente)</title></rect>
-<rect class="m" x="6.0" y="69.0" width="46.9" height="84.5" fill="#70ae78"><title>ABGB: 252 von 1380 Dokumenten im Modell (18%); Allgemeines bürgerliches Gesetzbuch</title></rect>
+<rect class="m" x="6.0" y="69.0" width="46.9" height="84.5" fill="#6fae78"><title>ABGB: 254 von 1380 Dokumenten im Modell (18%); Allgemeines bürgerliches Gesetzbuch</title></rect>
 <rect class="m" x="6.0" y="153.5" width="46.9" height="68.6" fill="#8bc290"><title>ASVG: 49 von 1121 Dokumenten im Modell (4%); Allgemeines Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="222.2" width="46.9" height="47.4" fill="#90c694"><title>UGB: 22 von 774 Dokumenten im Modell (3%); Unternehmensgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="269.5" width="46.9" height="38.9" fill="#8ec593"><title>ZPO: 21 von 636 Dokumenten im Modell (3%); Zivilprozessordnung</title></rect>
@@ -1181,7 +1181,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="647.8" width="19.5" height="18.2" fill="#7bb682"><title>WAG: 14 von 124 Dokumenten im Modell (11%); Wertpapieraufsichtsgesetz 2018</title></rect>
 <rect class="m" x="82.8" y="666.0" width="19.5" height="18.1" fill="#91c796"><title>ASGG: 3 von 123 Dokumenten im Modell (2%); Arbeits- und Sozialgerichtsgesetz</title></rect>
 <rect class="m" x="82.8" y="702.1" width="19.5" height="17.9" fill="#599d64"><title>SchOG: 45 von 122 Dokumenten im Modell (37%); Schulorganisationsgesetz</title></rect>
-<rect class="m" x="102.4" y="175.0" width="17.7" height="19.4" fill="#7cb783"><title>EheG: 13 von 120 Dokumenten im Modell (11%); Ehegesetz</title></rect>
+<rect class="m" x="102.4" y="175.0" width="17.7" height="19.4" fill="#7ab681"><title>EheG: 14 von 120 Dokumenten im Modell (12%); Ehegesetz</title></rect>
 <rect class="m" x="102.4" y="194.4" width="17.7" height="19.3" fill="#85be8a"><title>FLAG 1967: 8 von 119 Dokumenten im Modell (7%); Familienlastenausgleichsgesetz 1967</title></rect>
 <rect class="m" x="102.4" y="213.7" width="17.7" height="19.3" fill="#72af7a"><title>KartG: 20 von 119 Dokumenten im Modell (17%); Kartellgesetz 2005</title></rect>
 <rect class="m" x="102.4" y="232.9" width="17.7" height="18.9" fill="#82bc88"><title>EisbKrV 2012: 9 von 117 Dokumenten im Modell (8%); Eisenbahnkreuzungsverordnung 2012</title></rect>
@@ -1236,7 +1236,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="571.0" y="148.0" width="13.6" height="14.2" fill="#6aaa73"><title>UbG: 15 von 67 Dokumenten im Modell (22%); Unterbringungsgesetz</title></rect>
 <rect class="m" x="611.8" y="148.0" width="13.6" height="14.2" fill="#7ab681"><title>AuslBG: 8 von 67 Dokumenten im Modell (12%); Ausländerbeschäftigungsgesetz</title></rect>
 <rect class="m" x="666.0" y="148.0" width="13.6" height="14.2" fill="#83bc89"><title>TSchG: 5 von 67 Dokumenten im Modell (7%); Tierschutzgesetz</title></rect>
-<rect class="m" x="134.9" y="371.5" width="13.5" height="13.6" fill="#68a872"><title>MRK: 15 von 64 Dokumenten im Modell (23%); Europäische Menschenrechtskonvention</title></rect>
+<rect class="m" x="134.9" y="371.5" width="13.5" height="13.6" fill="#66a770"><title>MRK: 16 von 64 Dokumenten im Modell (25%); Europäische Menschenrechtskonvention</title></rect>
 <rect class="m" x="134.9" y="385.1" width="13.5" height="13.6" fill="#6fad77"><title>MinStG 2022: 12 von 64 Dokumenten im Modell (19%); Mineralölsteuergesetz 2022</title></rect>
 <rect class="m" x="134.9" y="466.5" width="13.5" height="13.6" fill="#86be8c"><title>BFA-VG: 4 von 64 Dokumenten im Modell (6%); BFA-Verfahrensgesetz</title></rect>
 <rect class="m" x="134.9" y="480.1" width="13.5" height="13.6" fill="#86be8c"><title>VwGVG: 4 von 64 Dokumenten im Modell (6%); Verwaltungsgerichtsverfahrensgesetz</title></rect>
@@ -1382,6 +1382,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="651.2" y="462.4" width="5.0" height="5.1" fill="#489055"><title>BVwAbgV 1983: 5 von 9 Dokumenten im Modell (56%); Bundesverwaltungsabgabenverordnung 1983</title></rect>
 <rect class="m" x="676.5" y="467.5" width="5.0" height="5.1" fill="#5da067"><title>MRK 13. ZP: 3 von 9 Dokumenten im Modell (33%); Europäische Menschenrechtskonvention (Protokoll Nr. 13)</title></rect>
 <rect class="m" x="454.4" y="472.7" width="5.1" height="5.0" fill="#52975e"><title>HBeG: 4 von 9 Dokumenten im Modell (44%); Hausbetreuungsgesetz</title></rect>
+<rect class="m" x="454.4" y="563.5" width="5.1" height="5.0" fill="#287839"><title>BVG Kinderrechte: 9 von 9 Dokumenten im Modell (100%); Rechte von Kindern</title></rect>
 <rect class="m" x="535.2" y="472.7" width="5.0" height="5.1" fill="#489055"><title>DiStG 2020: 5 von 9 Dokumenten im Modell (56%); Digitalsteuergesetz 2020</title></rect>
 <rect class="m" x="550.3" y="472.7" width="5.0" height="5.1" fill="#7bb782"><title>Verordnung zur Umsetzung des DiStG 2020: 1 von 9 Dokumenten im Modell (11%); Nähere Regelung der Umsetzung des Digitalsteuergesetzes 2020</title></rect>
 <rect class="m" x="459.5" y="549.3" width="5.0" height="4.6" fill="#589c64"><title>MRK 4. ZP: 3 von 8 Dokumenten im Modell (38%); Europäische Menschenrechtskonvention (Protokoll Nr. 4)</title></rect>
@@ -2464,6 +2465,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 4 148 von 269 513 Dokumenten (1.54%) in 575 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 4 161 von 269 513 Dokumenten (1.54%) in 576 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 41 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

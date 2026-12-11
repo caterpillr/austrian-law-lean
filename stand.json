@@ -421,9 +421,13 @@
       ],
       "notiz": "Altfassung NOR40192558 (bis 2025-07-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
         "AustrianLawLean/EheG/Ehefaehigkeit.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
       ]
     },
     {
@@ -7164,7 +7168,10 @@
       "nummer": "8",
       "dokumentnummer": "NOR12016939",
       "dateien": [
-        "AustrianLawLean/EMRK/Eingriff.lean"
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
       ]
     },
     {
@@ -48291,6 +48298,162 @@
         "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
       ],
       "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR12016943",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "Recht auf Eheschließung; Anschluss an EheG und EPG über das heiratsfähige Alter"
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40270604",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40199479",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean"
+      ],
+      "notiz": "Ehevertrag: „zwey Personen“ (Spannung zu Art 12 EMRK, Art Novelle)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40146724",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Gewaltverbot in der Erziehung (Abs 2), nur als einfachgesetzliche Brücke zu Art 5 BVG Kinderrechte"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40126413",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Titel und Eingang (BGBl. I Nr. 4/2011), nicht modelliert"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126405",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Wohl des Kindes als vorrangige Erwägung; VfGH G18/2014: kein absoluter Vorrang"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126406",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Kontakt zu beiden Elternteilen, es sei denn, dies steht dem Wohl entgegen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR40126407",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kinderarbeit verboten; Mindestalter nicht unter Ende der Schulpflicht, begrenzte gesetzliche Ausnahmen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR40126408",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Beteiligung; VfGH E1993/2014: kein Widerspruchsrecht gegen zwingendes, konformes Recht"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126409",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Gewaltfreie Erziehung; Verbote und Schutzrecht vor Ausbeutung"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40126410",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kind mit Behinderung; Gleichbehandlung (Art 7 Abs 1 B-VG), geprüft mit BVG/Gleichheit.lean"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126411",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "Schranke für Art 1, 2, 4 und 6, Zielkatalog ohne „Moral“"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126412",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Vollziehung (Bundesregierung), nicht modelliert"
     }
   ],
   "judikatur": [
@@ -59065,6 +59228,82 @@
         "AustrianLawLean/StPO/Sicherstellung.lean"
       ],
       "notiz": "OGH RS0143683 (nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "VfGH G16/2013 ua, G230/2021, B1405/10 (Familienleben der Lebensgemeinschaft im gemeinsamen Haushalt), G91/98;G116/98 (Kinderwunsch, Schutzbereich); G81/2026 (Verweis auf Art 12); nur Rechtssätze gelesen, EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "VfGH G81/2026 (7. 10. 2026, Volljährigkeit als heiratsfähiges Alter; Praxisfall 25), B311/77, G91/98;G116/98, B777/03, B121/11 ua und G258/2017 ua (zur Spannung Art 12 und § 44 ABGB); 9 Treffer, alle gelesen; G81/2026: „nicht anwendbar“ für Minderjährige ist ein Schluss des Modells, nicht Wortlaut des Rechtssatzes"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EheG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "VfGH G81/2026 (Volltext ganz gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
+      ],
+      "notiz": "VfGH G18/2014 (kein absoluter Vorrang, Rechtssatz und Volltext; Praxisfall 26), G308/2018, G152/2015 (VfSlg 20018); G223/2022 und G164/2019 nur Normenzeile und Leitsatz gelesen (G223/2022 auch der Rechtssatz); 8 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "VfGH G494/2015 (Kontakt, Art 8 EMRK; 2 Treffer, gelesen); VfGH G114/11 nennt Art 2 Abs 1 nur nebenbei"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "VfGH E1993/2014 (1 Treffer, gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §193",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
+      ],
+      "notiz": "VfGH G18/2014 (Aufhebung der Wortfolge „mindestens sechzehn Jahre“, Praxisfall 26)"
     }
   ],
   "abdeckung": [
