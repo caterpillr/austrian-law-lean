@@ -1,6 +1,6 @@
 # Semantisches Review vom 11. Dezember 2026: Bundespräsidentenwahlgesetz 1971 (Wahlvorschlag, Mehrheit, engere Wahl, Anfechtung)
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` (Abschnitte 3 und 4) und `PAKET.md`. Gegenstand sind die Commits `b93a686..HEAD`: `b6eacfb` (Inhalt: `BPraesWG/Wahlvorschlag.lean`, `BPraesWG/Ergebnis.lean`, `Fragen/Bundespraesidentenwahl.lean`, `Faelle/Bundespraesidentenwahl.lean`, Fall 7.15) und `5aac234` (Integration: `stand.json`, `AustrianLawLean.lean`, `site/befunde.md`, `site/module.md`, `site/build.py`). Der Reviewer hat keine Datei außer diesem Bericht verändert.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` (Abschnitte 3 und 4) und `PAKET.md`. Gegenstand ist der erste Stand des Beitrags: die Module `BPraesWG/Wahlvorschlag.lean` und `BPraesWG/Ergebnis.lean`, `Fragen/Bundespraesidentenwahl.lean`, `Faelle/Bundespraesidentenwahl.lean` (damals Fall 7.15) und die Integration (`stand.json`, `AustrianLawLean.lean`, `site/befunde.md`, `site/module.md`, `site/build.py`). Der Reviewer hat keine Datei außer diesem Bericht verändert.
 
 ## Gesamturteil: übernehmen mit Korrekturen
 
@@ -153,6 +153,6 @@ Jeder Fund wurde zuerst an der Quelle geprüft: WI11/2022, WI9/2022, WI6/2022 un
 | 10 | Übernommen. Docstring „Ausgewiesen (folgt unmittelbar aus `wiederwahlZulaessig`)“. |
 | 11 | Übernommen. Übergabe: § 123 NRWO mit beiden Dateien und Notiz „Abs 1 und 2 zitiert“; § 14 BPräsWG (`NOR40250966`) im Kopf zitiert und eingetragen; dazu § 42 NRWO und § 35 VfGG. |
 
-Nachtrag (Neuaufsetzung auf `081a512`): `CONTRIBUTING.md` verlangt Fälle „ohne selbst vergebene Fallnummer“,
+Nachtrag (Neuaufsetzung auf den aktuellen `main`): `CONTRIBUTING.md` verlangt Fälle „ohne selbst vergebene Fallnummer“,
 und 7.15 ist inzwischen an `Faelle/KritikAmDienstgeber.lean` vergeben. Der Fall trägt deshalb keine Nummer mehr
 („Fall: Die Bundespräsidentenwahl 2034“); die Verweise auf „Fall 7.15“ oben betreffen denselben Fall.
