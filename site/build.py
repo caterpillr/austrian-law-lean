@@ -1169,6 +1169,7 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
   Inoffiziell, keine Rechtsauskunft. Rechtsstand {rechtsstand()}. Erzeugt aus dem Repository
   <a href="{REPO}">haraldschilly/austrian-law-lean</a>, Apache-2.0.
   Gesetzestexte: RIS, CC BY 4.0.
+  · <a href="https://harald.schil.ly/impressum/">Impressum</a>
 </footer>
 </body>
 </html>
