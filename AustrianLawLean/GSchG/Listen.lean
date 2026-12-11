@@ -323,7 +323,13 @@ def laienrichter : Gericht → Nat
 def hauptdienstlisteSollErfuellt (g : Gericht) (tage personen : Nat) : Bool :=
   decide (3 * (laienrichter g * tage) ≤ 10 * personen)
 
-/-- **Grenzen beidseitig (§ 13 Abs 5 mit § 32 Abs 1 StPO):** 30 Verhandlungstage eines Geschworenengerichts brauchen 240
+/-- **Bezugszeitraum (Klarstellung aus dem Review zu PR 845):** § 13 Abs 5 spricht von den „Hauptdienstlisten“ im Plural (je
+    Jahresviertel eine Liste, jede Person nur in einer Liste). `tage` und `personen` müssen sich daher auf dieselben Listen
+    beziehen: die Verhandlungstage im Jahr und alle Personen der Hauptdienstlisten des Jahres, oder die Verhandlungstage eines
+    Jahresviertels und die Personen seiner Liste. Die Formel gilt für beide Zuschnitte gleich, rechnet aber nicht aus der
+    Verteilung der Tage auf die Viertel.
+
+    **Grenzen beidseitig (§ 13 Abs 5 mit § 32 Abs 1 StPO):** 30 Verhandlungstage eines Geschworenengerichts brauchen 240
     Laienrichtertage, also 48 Personen bei fünf Tagen je Person, und die Hauptdienstliste soll mindestens 72 Personen haben (71
     sind zu wenig); 30 Tage eines Schöffengerichts brauchen 12 Personen, die Liste mindestens 18 (17 sind zu wenig). -/
 theorem hauptdienstliste_grenzen :
@@ -372,6 +378,15 @@ theorem lesarten_beispiel :
     hauptdienstlisteSollErfuelltGerundet .geschworenengericht 30 72 = true ∧
     hauptdienstlisteSollErfuelltGerundet .geschworenengericht 30 71 = false ∧
     hauptdienstlisteSollErfuellt .schoeffengericht 1 1 = true ∧ hauptdienstlisteSollErfuelltGerundet .schoeffengericht 1 1 = false := by
+  decide
+
+/-- Zweite Seite des Aufrundens (Ergänzung aus dem Review zu PR 845): Zwei Verhandlungstage eines Geschworenengerichts brauchen
+    16 Laienrichtertage, das sind 3,2 Personen; die Bruch-Lesart verlangt 1,5 mal 3,2 = 4,8, also fünf Personen, die Aufrundung auf
+    vier Personen verlangt sechs. Fünf Personen genügen daher nur nach der Bruch-Lesart, sechs nach beiden, vier nach keiner. -/
+theorem lesarten_aufrunden_beispiel :
+    hauptdienstlisteSollErfuellt .geschworenengericht 2 5 = true ∧ hauptdienstlisteSollErfuelltGerundet .geschworenengericht 2 5 = false ∧
+    hauptdienstlisteSollErfuellt .geschworenengericht 2 6 = true ∧ hauptdienstlisteSollErfuelltGerundet .geschworenengericht 2 6 = true ∧
+    hauptdienstlisteSollErfuellt .geschworenengericht 2 4 = false ∧ hauptdienstlisteSollErfuelltGerundet .geschworenengericht 2 4 = false := by
   decide
 
 /-! ## § 14: Ladung und höchstens fünf Verhandlungstage -/

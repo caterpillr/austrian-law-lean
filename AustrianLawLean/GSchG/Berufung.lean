@@ -534,7 +534,8 @@ def ruegeTraegt : Ruege → Wertung
 /-- **Grenzen beidseitig (§ 1 Abs 2), für das erste Jahr 2027:** Wer am 1. 1. 2002 geboren ist, hat das 25. Lebensjahr zu
     Beginn des Jahres 2027 vollendet, wer am 2. 1. 2002 geboren ist, nicht (für die Listen mit dem ersten Jahr 2029 erfüllt er
     § 1 Abs 2). Wer am 1. 1. 1962 geboren ist, hat das 65.
-    Lebensjahr zu Beginn des Jahres 2027 vollendet und ist nicht zu berufen, wer am 2. 1. 1962 geboren ist, nicht. -/
+    Lebensjahr zu Beginn des Jahres 2027 vollendet und ist nicht zu berufen; wer am 2. 1. 1962 geboren ist, hat es noch nicht
+    vollendet und ist (beim Alter) zu berufen. -/
 theorem alter_grenzen :
     mindestalterErreicht ⟨2002, 1, 1⟩ 2027 = true ∧ mindestalterErreicht ⟨2002, 1, 2⟩ 2027 = false ∧
     hoechstalterErreicht ⟨1962, 1, 1⟩ 2027 = true ∧ hoechstalterErreicht ⟨1962, 1, 2⟩ 2027 = false ∧
@@ -940,12 +941,40 @@ theorem enthebungsantrag_frist (w : Wertung) :
     tragen, wenn er rechtzeitig ist, aber nicht den Nichtigkeitsgrund des § 345 Abs 1 Z 1 StPO. Nach Beisatz T1 trägt ihn auch
     die Rüge nicht, ein nach der Dienstliste herangezogener Laienrichter sei zu Unrecht in die Liste aufgenommen worden; der
     Satz stellt das neben ein Beispiel, in dem eine Voraussetzung feststehend fehlt (die Richterin, § 3 Z 5). Das Fehlen ist im
-    Verfahren nach §§ 5 bis 9, 12 f und 15 geltend zu machen. Eine willkürliche Abweichung von der Dienstliste trägt den
-    Nichtigkeitsgrund, eine nicht willkürliche nicht. -/
+    Verfahren nach §§ 5 bis 9, 12 f und 15 geltend zu machen. Die beiden letzten Glieder (Abweichung von der Dienstliste in `ruegeTraegt`) stammen
+    nicht aus RS0119077 und nicht aus dem Beisatz T1, sondern aus dem Volltext von 13 Os 61/09h und aus OGH RS0121700 (Nichtigkeit, „wenn
+    vom gesetzlich determinierten Prinzip … willkürlich, mithin in sachlich unvertretbarer Weise abgewichen wird“): Eine willkürliche Abweichung von der
+    Dienstliste trägt den Nichtigkeitsgrund, aber nur, soweit der Rügeobliegenheit nach § 345 Abs 2 StPO entsprochen worden ist
+    (das Modell setzt das voraus); eine nicht willkürliche nicht. -/
 theorem rs0119077_ruege :
     enthebungsantrag ⟨true, .ja⟩ = .ja ∧ ruegeTraegt .zweifel = .nein ∧
     ergebnis beispielRichterin 2027 = .nichtBerufbar ∧ ruegeTraegt .zuUnrechtInDerListe = .nein ∧
     ruegeTraegt (.abweichung .ja) = .ja ∧ ruegeTraegt (.abweichung .nein) = .nein := by
+  decide
+
+/-! ## Sätze: sichtbare Voreinstellungen und die Grenze von drei Monaten (Ergänzung aus dem Review zu PR 845) -/
+
+/-- **Voreinstellungen (ausgewiesen):** Die Voreinstellung der Wertungen ist `.offen`, und jede für sich entscheidet nichts: Ist
+    nur eine der beiden Wertungen des § 2 Z 1 und 2 `nein`, bleibt die Person offen; ohne Angabe zur Belastung oder zur
+    Gefährdung öffentlicher Interessen bleibt die Befreiung offen (auch wenn die jeweils andere Wertung `nein` ist); ein
+    rechtzeitiger Antrag ohne Angabe zu den Umständen bleibt offen. -/
+theorem voreinstellungen_offen :
+    ergebnis { muster with zustandHindert := .nein } 2027 = .offen ∧
+    ergebnis { muster with spracheHindert := .nein } 2027 = .offen ∧
+    befreiung { antrag := true, vorigeListenGedient := false } = .offen ∧
+    befreiung { antrag := true, vorigeListenGedient := false, belastung := .nein } = .offen ∧
+    befreiung { antrag := true, vorigeListenGedient := false, gefaehrdung := .nein } = .offen ∧
+    enthebungsantrag { vorBeginnDerVernehmung := true } = .offen := by
+  decide
+
+/-- **Grenze beidseitig (§ 2 Z 3 mit § 6 Abs 2 Z 1 TilgG, Monat 30 Tage):** Eine unbedingte Freiheitsstrafe von 90 Tagen
+    (drei Monaten) oder eine Geldstrafe mit 90 Tagen Ersatzfreiheitsstrafe schließt ab der Rechtskraft nicht aus, 91 Tage
+    schließen aus (die Beschränkung tritt hier erst später ein, § 6 Abs 3 TilgG). -/
+theorem drei_monate_grenze :
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, freiheitTage := 90, unbedingt := true }] = false ∧
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, freiheitTage := 91, unbedingt := true }] = true ∧
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, tagessaetze := 180, ersatzTage := 90 }] = false ∧
+    verurteilungSchliesstAus 0 [{ rechtskraft := 0, tagessaetze := 180, ersatzTage := 91 }] = true := by
   decide
 
 end AustrianLawLean.GSchG.Berufung
