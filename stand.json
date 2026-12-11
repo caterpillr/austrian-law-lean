@@ -397,6 +397,7 @@
       "dateien": [
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
@@ -9947,10 +9948,11 @@
       "nummer": "5",
       "dokumentnummer": "NOR12010626",
       "dateien": [
-        "AustrianLawLean/WaffG/Waffenverbot.lean",
-        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/BTVG/Ruecktritt.lean",
+        "AustrianLawLean/LDG/Ernennung.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
-        "AustrianLawLean/LDG/Ernennung.lean"
+        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/WaffG/Waffenverbot.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
     },
@@ -9961,6 +9963,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR12010622",
       "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/PStG/Anzeige.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Verwaltungsrechts, durch Gesetz festgesetzt); Issue #181"
@@ -49764,6 +49767,28 @@
       "dateien": [
         "AustrianLawLean/BTVG/Ratenplan.lean"
       ]
+    },
+    {
+      "kurz": "Feiertagsruhegesetz 1957",
+      "gesetzesnummer": "10008168",
+      "art": "Art. 1 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40213432",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "Hemmung des Fristenablaufes durch Samstage und den Karfreitag",
+      "gesetzesnummer": "10002008",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12026753",
+      "ausser_kraft": "2011-12-31",
+      "notiz": "aufgehoben durch BGBl. I Nr. 100/2011 Art 8 Abs 1 Z 2, außer Kraft mit Ablauf des 31.12.2011 (Abs 2 Z 2); als historische Fassung zitiert, im RIS nur mit Fassung vom 2011-12-31 abrufbar",
+      "dateien": [
+        "AustrianLawLean/BTVG/Ruecktritt.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -53525,6 +53550,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/BTVG/Ruecktritt.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
