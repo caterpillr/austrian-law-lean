@@ -327,4 +327,22 @@ theorem vereinsbindung_monoton (a b : Nat) (hab : a ≤ b) :
 /-- Ohne Vereinsmodell sagt RS0110644 nichts: offen, auch bei 30 Jahren. -/
 theorem ohne_verein_offen : bindungUebermaessig false 360 = .offen := by decide
 
+/-! ## Die allgemeinen Sätze an Beispielen -/
+
+/-- `spaeteres_ende_bleibt_erfasst` am Vertrag über ein Jahr und einen Tag: auch mit letztem Tag 31. Dezember 2030 im
+    Anwendungsbereich. -/
+example : imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2030, 12, 31⟩ } = true :=
+  spaeteres_ende_bleibt_erfasst { jahresvertrag with letzterTag := ⟨2028, 1, 1⟩ } ⟨2030, 12, 31⟩ (by decide) (by decide)
+
+/-- `tausch_vermittlung_ohne_dauer` an einem Tauschsystemvertrag, der nur einen Tag läuft. -/
+example : imAnwendungsbereich { jahresvertrag with art := .tauschsystem, letzterTag := ⟨2027, 1, 1⟩ } = true := by
+  rw [tausch_vermittlung_ohne_dauer _ (Or.inl rfl)]; rfl
+
+/-- `veraeusserbar_kein_wichtiger_grund` mit sonst bejahtem wichtigem Grund. -/
+example : wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, wichtigerGrundSonst := .ja } = .nein :=
+  veraeusserbar_kein_wichtiger_grund .ja
+
+/-- `vereinsbindung_monoton` an 200 und 240 Monaten: Ist die Bindung über 200 Monate übermäßig, dann auch die über 240. -/
+example : bindungUebermaessig true 240 = .ja := (vereinsbindung_monoton 200 240 (by decide)).1 (by decide)
+
 end AustrianLawLean.TNG.Begriffe

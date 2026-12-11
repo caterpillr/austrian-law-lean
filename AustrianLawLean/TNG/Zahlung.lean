@@ -343,4 +343,18 @@ theorem strafrahmen_vergleich :
     5 * hoechststrafeEuro .informationspflicht < hoechststrafeEuro .zahlungsverbot ∧
     hoechststrafeEuro .zahlungsverbot < 6 * hoechststrafeEuro .informationspflicht := by decide
 
+
+/-! ## Die allgemeinen Sätze an Beispielen -/
+
+/-- `ruecktritt_oder_zahlung` am 27. Juli 2027 (Vertrag `sofort`): Die Annahme ist freigegeben, also ist ein Rücktritt
+    an diesem Tag verspätet. -/
+example : rechtzeitig sofort.lage (tag 2027 7 27) true = some false :=
+  (ruecktritt_oder_zahlung .teilzeitnutzung (by decide) sofort.lage (tag 2027 7 27) false).2.1 (by decide)
+
+/-- `gleiche_raten_gdw_teilbar`: 1 200 € auf vier Jahre geht in gleichen Cent-Raten auf. -/
+example : ∃ r, ratenplanPasst 120000 (List.replicate 4 r) = true := (gleiche_raten_gdw_teilbar 120000 4).2 rfl
+
+/-- `kuendigung_vor_faelligkeit`: Aufforderung am Tag 80 für die Fälligkeit am Tag 100, letzter Kündigungstag 94. -/
+example : letzterKuendigungstag 80 ≤ 100 := kuendigung_vor_faelligkeit 80 100 rfl
+
 end AustrianLawLean.TNG.Zahlung

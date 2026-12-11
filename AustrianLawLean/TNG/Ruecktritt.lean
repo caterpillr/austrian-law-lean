@@ -623,4 +623,47 @@ theorem kreditgeber_keine_zinsen (a z z' s s' : Nat) :
     ersatzKreditgeber a z s = ersatzKreditgeber a z' s' ∧ ersatzKreditgeber 12000 90000 30000 = 12000 :=
   ⟨rfl, rfl⟩
 
+
+/-! ## Die allgemeinen Sätze an Beispielen -/
+
+/-- Die Lage ohne Rücktrittsformular ist geordnet (drei Monate vor einem Jahr). -/
+theorem ohne_formblatt_geordnet : ({ sofort with ruecktrittsformular := none }.lage).geordnet := by
+  unfold Lage.geordnet; decide
+
+/-- `frist_zwischen_14_tagen_und_jahr` und `mangel_verlaengert` an der Lage ohne Rücktrittsformular (Abschluss
+    10. Juli 2027): Das Ende liegt nach dem 24. Juli 2027 und nicht nach dem 24. Juli 2028. -/
+example : tag 2027 7 24 < endeGetrennt { sofort with ruecktrittsformular := none }.lage ∧
+    endeGetrennt { sofort with ruecktrittsformular := none }.lage ≤ tag 2028 7 24 := by
+  have h1 := (mangel_verlaengert _ ohne_formblatt_geordnet (by decide) (Or.inr (by decide))).2
+  have h2 := (frist_zwischen_14_tagen_und_jahr _ ohne_formblatt_geordnet).2.2
+  have hb : ({ sofort with ruecktrittsformular := none }.lage).beginn + 14 = tag 2027 7 24 := by decide
+  have hg : ({ sofort with ruecktrittsformular := none }.lage).grenzeFormblatt + 14 = tag 2028 7 24 := by decide
+  omega
+
+/-- `ohne_maengel_14_tage` am Beispiel `sofort`: Ende 24. Juli 2027. -/
+example : fristende sofort.lage = .am (tag 2027 7 24) :=
+  (by decide : tag 2027 7 24 = sofort.lage.beginn + 14) ▸
+    ohne_maengel_14_tage sofort.lage (tag 2027 7 10) (tag 2027 7 10) rfl rfl (by decide) (by decide)
+
+/-- `spaeteres_nachholen_nie_frueher` (Lesart `getrennt`): Informationen am 1. September statt am 1. August 2027
+    nachgeholt, das Ende kommt nicht früher. -/
+example : endeGetrennt { sofort.lage with info := some (tag 2027 8 1) } ≤
+    endeGetrennt { sofort.lage with info := some (tag 2027 9 1) } :=
+  (spaeteres_nachholen_nie_frueher sofort.lage (tag 2027 8 1) (tag 2027 9 1) (by decide)).1
+
+/-- `nachholen_am_grenztag_gleich` an der Lage `sofort`: Informationen am 10. Oktober 2027 (letzter Tag der drei Monate)
+    oder nie, dasselbe Ende. -/
+example : endeGetrennt { sofort.lage with info := some sofort.lage.grenzeInfo } =
+    endeGetrennt { sofort.lage with info := none } :=
+  (nachholen_am_grenztag_gleich sofort.lage (by decide)).1
+
+/-- `offen_nur_bei_beiden_maengeln` an der Lage aus `zusammentreffen_offen`: beide Mängel, Formblatt nach den drei
+    Monaten. -/
+example : formMangel { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage = true :=
+  (offen_nur_bei_beiden_maengeln _ (by unfold Lage.geordnet; decide) _ _ zusammentreffen_offen.1).2.1
+
+/-- `erstreckung_vollstaendig` für den Kredit einer nicht verbundenen Bank beim Nutzungsvergünstigungsvertrag. -/
+example : erstreckungAngeordnet .nutzungsverguenstigung (.kredit false) = false :=
+  (erstreckung_vollstaendig .nutzungsverguenstigung false).2.2
+
 end AustrianLawLean.TNG.Ruecktritt
