@@ -108,10 +108,12 @@ offenlässt; umgekehrt steht `hatVerbotsrecht = nein` bei verschiedenem Zeichen 
 Verfeinerung (`verbot_bestimmt_bleibt`, `hatVerbotsrecht_mono`, `hatVerbotsrecht_bestimmt_bleibt`).
 
 **Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
-* `Benutzung.geschaeftlichInland : Bool := true` (Tatsachen- und Wertungsparameter zu § 10 Abs 1: der
-  Inlandsbezug ist bei Werbung im Internet eine Wertung i. S. d. RS0127999 — „über die bloße Abrufbarkeit
-  einer Website hinausgehenden Inlandsbezug“; Voreinstellung `true` = streng gegen den Dritten, die
-  Verletzungsprüfung im geschäftlichen Verkehr im Inland wird ausgelöst).
+* `Benutzung.geschaeftlichInland : Bool := true` (Parameter zu § 10 Abs 1: geschäftlicher Verkehr im Inland.
+  RS0127999 verlangt bei Werbung im Internet einen „über die bloße Abrufbarkeit einer Website
+  hinausgehenden Inlandsbezug“; ob ein solcher Bezug vorliegt, ist nach dieser Lesart eine Wertung
+  (Auslegung, nicht Wortlaut des Rechtssatzes) und gehört auf `Grundlagen.Wertung.Wertung`, hier aber noch
+  nicht umgestellt. Voreinstellung `true` = streng gegen den Dritten, die Verletzungsprüfung im
+  geschäftlichen Verkehr im Inland wird ausgelöst).
 * `Benutzung.zugestimmt : Bool := false` (Tatsachenparameter zu § 10 Abs 1; Voreinstellung `false` = streng
   gegen den Dritten, es wird keine Zustimmung des Markeninhabers angenommen).
 * `Benutzung.imEwrInVerkehrGebracht : Bool := false` (Tatsachenparameter zu § 10b Abs 1; Voreinstellung
@@ -147,9 +149,10 @@ inductive Grad where
     `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`; die drei Tatsachen-`Bool` haben benannte
     Voreinstellungen (siehe Modulkopf). -/
 structure Benutzung where
-  /-- Im geschäftlichen Verkehr, im Inland (Tatsachen- und Wertungsparameter: der Inlandsbezug ist nach
-      RS0127999 bei Werbung im Internet als „über die bloße Abrufbarkeit einer Website hinausgehenden
-      Inlandsbezug“ zu werten; Voreinstellung `true` = streng gegen den Dritten). -/
+  /-- Im geschäftlichen Verkehr, im Inland (RS0127999 verlangt bei Werbung im Internet einen „über die
+      bloße Abrufbarkeit einer Website hinausgehenden Inlandsbezug“; die Einordnung dieses Bezugs als
+      Wertung ist Auslegung, hier steht noch ein `Bool`; Voreinstellung `true` = streng gegen den
+      Dritten). -/
   geschaeftlichInland : Bool := true
   /-- Mit Zustimmung des Markeninhabers (Tatsachenparameter, Voreinstellung `false` = streng gegen den
       Dritten). -/
@@ -209,7 +212,8 @@ inductive Verbot where
   /-- Erschöpfung nach § 10b Abs 1: die Marke gewährt nicht das Recht zu verbieten. -/
   | erschoepft
   /-- § 10b Abs 2: Waren wurden im EWR in Verkehr gebracht, aber ob berechtigte Gründe gegen den weiteren
-      Vertrieb sprechen (`berechtigteGruende`), ist offen (AP 177). Hinweis: In 126 Fällen steht
+      Vertrieb sprechen (`berechtigteGruende`), ist offen (AP 177). Hinweis: In 126 von 243 Kombinationen
+      aus `zeichen`, `waren` und den drei Tatbestandswertungen (bei `berechtigteGruende = offen`) steht
       `hatVerbotsrecht = .nein` bereits fest (z. B. verschiedenes Zeichen), dennoch liefert `verbot`
       `erschoepfungOffen`, weil ein festes Etikett (`erschoepft` gegenüber
       `keinVerbotNachDiesenTatbestaenden`) gegen die Verfeinerungs-Monotonie verstieße — offen ist dort nur
@@ -219,10 +223,10 @@ inductive Verbot where
       Waren ohne Doppelidentität), während § 10 Abs 2 bereits entschieden ist (AP 177). -/
   | verwechslungsgefahrOffen
   /-- § 10 Abs 2: `bekannt` oder `ausnutzungOderBeeintraechtigung` ist offen, während § 10 Abs 1 Z 1 und Z 2
-      nicht greifen (AP 177). Auslegung/Rechtsprechung (nicht modelliert): Nach OGH RS0120365 ist bei
-      identischer oder ähnlicher Verwendung einer bekannten Marke die Unlauterkeit häufig zu vermuten und
-      trifft den Verletzer die Behauptungs- und Beweislast für besondere Umstände, die sein Verhalten
-      rechtfertigen. -/
+      nicht greifen (AP 177). Rechtsprechung (Beweisverteilung nicht modelliert): Nach RS0120365 ist bei
+      identischer Verwendung des bekannten Kennzeichens die Unlauterkeit „häufig zu vermuten“, bei einem
+      ähnlichen Zeichen liege es „nahe, unlautere Motive zu vermuten“; die Rechtswidrigkeit entfalle „nur,
+      wenn der Verletzer besondere Umstände geltend macht, die sein Verhalten rechtfertigen“. -/
   | bekannteMarkeOffen
   /-- Sowohl § 10 Abs 1 Z 2 (`verwechslungsgefahr`) als auch § 10 Abs 2 (`bekannt` /
       `ausnutzungOderBeeintraechtigung`) hängen an offenen Wertungen (AP 177). -/
@@ -259,7 +263,8 @@ def Benutzung.tatbestandW (b : Benutzung) : Grundlagen.Wertung.Wertung :=
     (`geschaeftlichInland := true`, `zugestimmt := false`, `imEwrInVerkehrGebracht := false`) wirken streng
     gegen den Dritten. `verbot` liefert erst dann einen Offen-Ausgang, wenn eine offene Wertung auf dem
     Prüfpfad liegt; bei `imEwrInVerkehrGebracht = true` und offenem `berechtigteGruende` folgt
-    `erschoepfungOffen` auch in den 126 Fällen mit `hatVerbotsrecht = .nein`, weil ein festes Etikett
+    `erschoepfungOffen` auch in den 126 (von 243) Kombinationen mit `hatVerbotsrecht = .nein`, weil ein
+    festes Etikett
     (`erschoepft` oder `keinVerbotNachDiesenTatbestaenden`) gegen die Verfeinerungs-Monotonie verstieße —
     offen ist dort nur der Konstruktor/das Etikett. -/
 def verbot (b : Benutzung) : Verbot :=

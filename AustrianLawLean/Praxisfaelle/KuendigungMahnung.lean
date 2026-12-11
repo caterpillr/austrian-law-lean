@@ -22,6 +22,7 @@ Die Vermieterin kündigte der Mieterin gerichtlich auf, ausschließlich aus dem 
 * Die Mahnung ist Tatbestandsmerkmal (Punkte 2 und 3 der Begründung) und hier kein bloßer Formalakt: Das Gericht verneint, dass sie entbehrlich war. Im Modell ist das der Parameter `mahnungNachFaelligkeit := false`.
 * **Unterschied zwischen „nicht gemahnt“ und „Mahnung nicht behauptet“:** Das Gericht stellt nicht fest, dass nie gemahnt wurde. Es beurteilt, dass die Vermieterin die Mahnung nach § 33 Abs 1 Satz 4 MRG als Teil des Kündigungstatbestands hätte behaupten und beweisen müssen und das nicht getan hat (Punkt 1 bis 3). Das Modell setzt deshalb `mahnungNachFaelligkeit := false` für „Tatbestandsmerkmal nicht dargetan“; die Behauptungs- und Beweislast selbst ist nicht modelliert.
 * Die Höhe des Rückstands, seine Fälligkeitsdauer und die übliche Zahlungsfrist stellt die Entscheidung nicht in Zahlen fest. Der Satz gilt deshalb für alle Werte dieser Parameter.
+* Zum groben Verschulden am Rückstand (§ 33 Abs 2 MRG) und zur Zahlung vor Schluss der Verhandlung sagt die Entscheidung nichts. Das Modell lässt das grobe Verschulden `offen` und setzt `zahltVorSchluss := false`; beides ist ohne Mahnung unerheblich, weil Z 1 gar nicht vorliegt und die Kündigung deshalb nicht begründet ist.
 
 ## Ergebnis
 
