@@ -1359,3 +1359,11 @@ import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
 import AustrianLawLean.Praxisfaelle.KopftuchverbotVolksschule
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.Faelle.WidmungUndEigentum
+import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
+import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
+import AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
+import AustrianLawLean.Praxisfaelle.PensionssicherungsbeitragAerzte
+import AustrianLawLean.StGG.Eigentum
+import AustrianLawLean.StGG.Erwerbsfreiheit
+import AustrianLawLean.StGG.Freizuegigkeit

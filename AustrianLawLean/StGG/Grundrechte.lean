@@ -75,9 +75,10 @@ Werten ist das Ergebnis das der früheren Fassung mit `Bool`-Parametern (verglic
 * Art 2 StGG und Art 7 B-VG, Art 14 EMRK (Diskriminierungsverbot) und die Reichweite für Fremde
   (Art I Abs 1 BVG gegen rassische Diskriminierung); die Sachlichkeitsprüfung selbst (die Wertung `sachlich` ist eine Eingabe).
 * Enteignung und Eigentumsbeschränkung (Art 5): die Unterscheidung und die Entschädigung; Art 1
-  1. ZP EMRK (Eigentum).
-* Art 6: Erwerbsfreiheit gegenüber der Freizügigkeit (Abs 1 enthält beides) und die „todte Hand“
-  (Abs 2); Art 13 Abs 2 und 3 (Zensurverbot, Konzessionssystem); die besonderen Gesetze zu Art 12
+  1. ZP EMRK (Eigentum): siehe `StGG/Eigentum.lean` (dort auch Art 7 StGG als Wortlaut).
+* Art 6: Erwerbsfreiheit gegenüber der Freizügigkeit (Abs 1 enthält beides; siehe `StGG/Erwerbsfreiheit.lean`
+  und `StGG/Freizuegigkeit.lean`, dort auch Art 4 StGG und Art 2 und 3 des 4. ZP) und die „todte Hand“
+  (Abs 2: Wortlaut in `StGG/Erwerbsfreiheit.lean`, keine Rechtsprechung gelesen); Art 13 Abs 2 und 3 (Zensurverbot, Konzessionssystem); die besonderen Gesetze zu Art 12
   (Versammlungsgesetz, Vereinsgesetz).
 
 Keine Rechtsauskunft. Siehe README.

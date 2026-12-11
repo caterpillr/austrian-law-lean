@@ -7219,6 +7219,11 @@
       "nummer": "5",
       "dokumentnummer": "NOR12000061",
       "dateien": [
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean",
+        "AustrianLawLean/StGG/Eigentum.lean",
         "AustrianLawLean/StGG/Grundrechte.lean"
       ]
     },
@@ -7229,6 +7234,9 @@
       "nummer": "6",
       "dokumentnummer": "NOR12000062",
       "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
         "AustrianLawLean/StGG/Grundrechte.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
@@ -46701,7 +46709,8 @@
         "AustrianLawLean/EMRK/Rechtsbehelfe.lean",
         "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/EMRK/Wahlen.lean",
-        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
       ],
       "notiz": "Rang: Verfassungsbestimmung (BVG BGBl. Nr. 59/1964)"
     },
@@ -46712,7 +46721,8 @@
       "nummer": "0",
       "dokumentnummer": "NOR11000310",
       "dateien": [
-        "AustrianLawLean/EMRK/Wahlen.lean"
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
       ],
       "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
     },
@@ -47380,7 +47390,8 @@
       "dokumentnummer": "NOR11000467",
       "dateien": [
         "AustrianLawLean/EMRK/Ausweisung.lean",
-        "AustrianLawLean/EMRK/Freiheit.lean"
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
       ],
       "notiz": "Gesetzesübersicht; Verfassungsbestimmung"
     },
@@ -48737,6 +48748,92 @@
         "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
       "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12000859",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Freizügigkeit der Person und des Vermögens; Abs 2 nicht Bestandteil des Bundesrechts (Anm. im RIS); VfGH V90/2021: nicht schrankenlos, Gesetz, legitimes öffentliches Interesse, Verhältnismäßigkeit; Personenkreis im Wortlaut nicht genannt (Modell: jedermann, Lesart)"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12000063",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "nur Wortlaut (Unterthänigkeits- und Hörigkeitsverband, Ablösbarkeit); kein Rechtssatz im RIS"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "NOR12000057",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean"
+      ],
+      "notiz": "Berufswahl und Ausbildung (Jedermann); VfGH G79/87: wechselseitiger Bezug mit Art 6"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016950",
+      "dateien": [
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "Schutz des Eigentums (Wortlaut vollständig); Vorbehalt Österreichs steht im § 0 der Konvention (NOR40233921)"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016885",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Freizügigkeit, Abs 1 bis 4; ordre public als eigenes Ziel; Abs 4 nur für Rechte nach Abs 1"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016886",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Verbot der Ausweisung eigener Staatsangehöriger, Einreiserecht; Vorbehalt Österreichs nur zu Art 3 (§ 0)"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40250637",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
+      ],
+      "notiz": "nur Abs 8 (Pensionssicherungsbeitrag, höchstens 20 vH) im Praxisfall 32 zitiert, nicht modelliert"
     }
   ],
   "judikatur": [
@@ -59727,6 +59824,125 @@
         "AustrianLawLean/BVG/Individualantrag.lean"
       ],
       "notiz": "1 Treffer (G76/2026 ua, Normen laut RIS: § 80b Abs 2 Z 3 und Z 4)"
+    },
+    {
+      "gesichtet": [
+        "JFR_20260930_26G00086_01@2026-12-11",
+        "JFR_20260930_25E00396_01@2026-12-11",
+        "JFR_20200714_20G00202_01@2026-12-11",
+        "JFR_10039774_95B00221_01@2026-12-11",
+        "JFR_09978998_99B01653_01@2026-12-11",
+        "JFR_20130917_13V00041_01@2026-12-11",
+        "JFR_09899071_09B00312_01@2026-12-11",
+        "JFR_09968797_01V00007_01@2026-12-11",
+        "JFR_20260929_25E03591_01@2026-12-11"
+      ],
+      "norm": "StGG Art5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
+      ],
+      "notiz": "Rechtssätze gelesen; G86/2026 und E3591/2025 im Volltext; G202/2020 Rechtssatz (Enteignung formell/materiell, Beschränkung, Entschädigung nur bei Sonderopfer oder gravierender Beschränkung); B221/95 (keine Entschädigungspflicht aus Art 5); B1653/99 (Abtretung ist Enteignung); V41/2013 (Rückwidmung, Interessenabwägung); B312/09 und V7/01 (Straßenfluchtlinien, Landesrecht, nur Rechtssatz); G77/99, V29/99 (Salzburger Vertragsraumordnung) nur Leitsatz gesehen. E3591/2025 ist eine Ablehnung der Behandlung."
+    },
+    {
+      "gesichtet": [
+        "JFR_20260930_26G00086_01@2026-12-11",
+        "JFR_20200714_20G00202_01@2026-12-11"
+      ],
+      "norm": "EMRK 1. ZP Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean"
+      ],
+      "notiz": "dieselben Rechtssätze wie bei StGG Art5; Rechtsprechung des EGMR nicht gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_10119699_87G00079_01@2026-12-11",
+        "JFR_20131127_13G00049_01@2026-12-11",
+        "JFR_20210303_19V00075_01@2026-12-11",
+        "JFR_19790629_77B00076_01@2026-12-11",
+        "JFR_10059772_93B01293_01@2026-12-11"
+      ],
+      "norm": "StGG Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "G79/87 und G49/2013 Rechtssatz gelesen (Erwerbsantritt, Konkurrenzschutz); V75/2019 Rechtssatz-Ausschnitt; B76/77 (Staatsbürger); B1293/93 nur Kurzfassung (Freizügigkeit des Vermögens, Ausländergrunderwerb, Landesrecht). B870/90 und B237/10 nur als Rechtssatz gelesen (Art 4 StGG und Liegenschaften); B1116/12 nicht gelesen."
+    },
+    {
+      "gesichtet": [
+        "JFR_10119699_87G00079_01@2026-12-11"
+      ],
+      "norm": "StGG Art18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean"
+      ],
+      "notiz": "nur G79/87 gelesen; weitere Rechtssätze zu Art 18 nicht systematisch gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_20210624_21V00090_01@2026-12-11",
+        "JFR_10059772_93B01293_01@2026-12-11",
+        "JFR_09898994_10B00237_01@2026-12-11",
+        "JFR_10089390_90B00870_01@2026-12-11",
+        "JFR_10199372_78B00576_01@2026-12-11",
+        "JFR_19751128_75B00144_01@2026-12-11",
+        "JFR_20200714_20V00363_01@2026-12-11",
+        "JFR_10129374_86B00794_01@2026-12-11"
+      ],
+      "norm": "StGG Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean"
+      ],
+      "notiz": "V90/2021 ua im Volltext gelesen (Ausreiseverordnung Schwaz, abgewiesen); B237/10, B870/90, B576/78 (Art 4 bezieht sich nur auf die örtliche Bewegung, nicht auf Liegenschaften), B794/86 (Ausländern kein Aufenthaltsrecht), B144/75 (Freizügigkeit im Rahmen der Rechtsordnung) und V363/2020 (Maßstab) nur als Rechtssatz gelesen; V131/2021, V87/2021 und V91/2021 nur als Leitsatz gesehen"
+    },
+    {
+      "gesichtet": [
+        "JFR_20210624_21V00090_01@2026-12-11",
+        "JFR_20230616_22E03489_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean"
+      ],
+      "notiz": "V90/2021 Volltext; E3489/2022 ua nur Rechtssatz (Ausreisefreiheit, Fremdenpass; EGMR-Verweise nur wie im Rechtssatz wiedergegeben)"
+    },
+    {
+      "gesichtet": [
+        "JFR_19790629_77B00076_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "nur B76/77 gefunden (Art 3 schützt ausschließlich österreichische Staatsbürger)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "VfGH-Suche nach Art 7 StGG trifft nur Art 7 B-VG; Suchworte Hörigkeitsverband, unablösbare Leistung, todte Hand: 0 Treffer (auch bei der Justiz)"
     }
   ],
   "abdeckung": [
