@@ -179,14 +179,18 @@ theorem nina_wochengeld :
 
 /-- Ninas Entlassung ohne Zustimmung des Gerichts, der Chef wusste nichts: rechtsunwirksam, wenn Nina die
     Schwangerschaft binnen fünf Arbeitstagen mitteilt, sonst wirksam (wie die Kündigung). Bei Tätlichkeit
-    mit rechtzeitiger Klage wäre sie schwebend, bei verspäteter Klage unwirksam. -/
+    mit rechtzeitiger Klage (Annahme: `klageUnverzueglich := .ja`) wäre sie schwebend, bei offener
+    Unverzüglichkeit `unverzueglichkeitOffen`, bei verspäteter Klage (`klageUnverzueglich := .nein`)
+    unwirksam. -/
 theorem nina_entlassung :
     Entlassungsschutz.entlassung .schwanger .pflichtverletzung { kenntnis := false } = .rechtsunwirksam ∧
     Entlassungsschutz.entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false }
       = .wirksamOhneKenntnis ∧
     Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis ∧
-    Entlassungsschutz.entlassung .schwanger .taetlichkeit {} = .schwebend ∧
-    Entlassungsschutz.entlassung .schwanger .taetlichkeit { klageUnverzueglich := false } = .rechtsunwirksam := by
+    Entlassungsschutz.entlassung .schwanger .taetlichkeit { klageUnverzueglich := .ja } = .schwebend ∧
+    Entlassungsschutz.entlassung .schwanger .taetlichkeit {} = .unverzueglichkeitOffen ∧
+    Entlassungsschutz.entlassung .schwanger .taetlichkeit { klageUnverzueglich := .nein }
+      = .rechtsunwirksam := by
   decide
 
 end AustrianLawLean.Faelle.Wochenbett
