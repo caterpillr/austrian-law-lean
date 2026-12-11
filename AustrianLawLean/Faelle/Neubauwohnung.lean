@@ -8,7 +8,9 @@ import AustrianLawLean.BTVG.Ruecktritt
 
 Eine Käuferin (Verbraucherin) kauft 2026 von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
 Nutzfläche um 420 000 Euro. Vereinbart sind die Zahlung nach Ratenplan B und die grundbücherliche Sicherstellung durch
-Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Den
+Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Der
+Fall nimmt an, dass die Sicherung vollständig vorliegt (auch die Lastenfreiheit nach § 9 Abs 3 BTVG und die übrigen
+Voraussetzungen: die Anmerkung allein genügt nach OGH RS0132311 nicht); ohne sie wäre nach § 7 Abs 4 BTVG nichts fällig. Den
 vollständigen Vertragsinhalt hatte die Käuferin vier Tage vor ihrer Unterschrift bekommen, die schriftliche Belehrung über das
 Rücktrittsrecht aber erst 20 Tage nach dem Zustandekommen des Vertrags.
 
@@ -32,9 +34,11 @@ Drei Fragen stellen sich nacheinander:
   rechtzeitig. An Tag 35 bis 38 hängt es davon ab, ob Tag 34 ein freier Tag ist und sich das Ende verschiebt (das Modell
   entscheidet es nicht); an Tag 39 wäre er jedenfalls verspätet (`kaeuferin_ruecktritt`).
 * **Verfrühte Zahlung:** Nach Rohbau und Dach sind nach Plan B höchstens 40 vom Hundert fällig, also 168 000 Euro; 180 000 Euro
-  sind verfrüht (`kaeuferin_verfrueht`, OGH RS0132450); verfrüht ist der Teil über dem Höchstbetrag, 12 000 Euro. Weil die nächste Rate inzwischen (nach 50 Tagen) fällig geworden ist,
-  bleibt nach OGH RS0129152 kein Kapitalanspruch, aber Zinsen (Basiszinssatz plus acht Prozentpunkte, § 14 Abs 1) auf die
-  12 000 Euro für die 50 Tage bis zur Fälligkeit (`kaeuferin_rueckforderung`). Nach den Rohinstallationen wären 60 vom Hundert, 252 000 Euro,
+  sind verfrüht (`kaeuferin_verfrueht`, OGH RS0132450). Dass nur der Teil über dem Höchstbetrag, 12 000 Euro, verfrüht ist, ist die
+  Rechnung des Modells (Anwendung, nicht Aussage des Rechtssatzes; die Höhe des zurückzufordernden Betrags ist nicht modelliert).
+  Weil die nächste Rate inzwischen (nach 50 Tagen) fällig geworden ist,
+  bleibt nach OGH RS0129152 kein Kapitalanspruch, aber Zinsen (Basiszinssatz plus acht Prozentpunkte, § 14 Abs 1) auf diesen
+  Teil für die 50 Tage bis zur Fälligkeit (`kaeuferin_rueckforderung`, rechnet nur die Tage und das Kapital, nicht den Betrag). Nach den Rohinstallationen wären 60 vom Hundert, 252 000 Euro,
   fällig; die 180 000 Euro liegen dann darunter.
 * **Mängel:** Die bei Fertigstellung der Gesamtanlage fällige Rate (lit f) ist fällig, die Käuferin darf sie als
   Verbraucherin nach OGH RS0129938 trotzdem zurückhalten (`kaeuferin_maengel`). Angenommen ist die Wertung, dass die Mängel
@@ -42,8 +46,8 @@ Drei Fragen stellen sich nacheinander:
 
 ## Verwendete Normen
 
-§§ 1, 5, 10, 14 BTVG; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938 mit 1 Ob 121/14x und 4 Ob 128/23m, RS0129152,
-RS0132450. Wortlaut und Quellen in
+§§ 1, 5, 7, 9, 10, 14 BTVG; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938 mit 1 Ob 121/14x und 4 Ob 128/23m, RS0129152,
+RS0132450, RS0132311. Wortlaut und Quellen in
 `BTVG/Ratenplan.lean` und `BTVG/Ruecktritt.lean`.
 
 ## Nicht modelliert

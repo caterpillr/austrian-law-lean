@@ -96,7 +96,8 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   3 Ob 123/13d (29. 10. 2013, ECLI:AT:OGH0002:2013:0030OB00123.13D.1029.000) stützt das auf den Wortlaut des § 14
   Abs 1, die Materialien (RV 312 BlgNR 20. GP 26), die Lehre und die Generalprävention und rechnet den Zinsenlauf vom Zahlungstag
   bis zum „Tag vor Eintritt der Fälligkeit“. Anwendung: Zählt man beide Endtage mit, sind das so viele Tage, wie `rueckforderung`
-  zählt (Fälligkeitstag minus Zahlungstag); das stimmt mit der Tabelle der Entscheidung überein. 7 Ob 177/25t (17. 12. 2025,
+  zählt (Fälligkeitstag minus Zahlungstag); die Tabelle der Entscheidung nennt je Teilzahlung nur den Zahlungstag und den „Tag vor
+  Fälligkeit“, die Zählung der Tage ist die des Modells. 7 Ob 177/25t (17. 12. 2025,
   ECLI:AT:OGH0002:2025:0070OB00177.25T.1217.000) bestätigt: Der Rückforderungsanspruch ist von einem Rücktritt unabhängig
   (RS0129152 [T1]).
 * **OGH RS0132450** (8 Ob 121/18d, ECLI:AT:OGH0002:2018:RS0132450): „Eine gegen das BTVG verstoßende Zahlung iSd § 14 Abs 1
@@ -178,7 +179,7 @@ Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und M
   RS0135237; die Bezugsfertigstellung ohne vollständige Fertigstellungsanzeige nach der NÖ Bauordnung, OGH 7 Ob 177/25t), ist
   Eingabe: der erreichte Abschnitt. Nach § 13 Abs 1 BTVG ist der Abschluss eines Bauabschnitts nach dem Fertigstellungsgrad der
   Hauptanlage zu beurteilen (bei mehreren selbständigen Bauwerken nach dem Bauwerk, auf das sich der Anspruch bezieht); auch
-  das steckt in der Eingabe. Gewöhnliche Mängel hindern den Abschluss eines Abschnitts nicht (3 Ob 123/13d Rz 10.3 mit
+  das steckt in der Eingabe. Gewöhnliche Mängel hindern den Abschluss eines Abschnitts nicht (3 Ob 123/13d Punkt 10.3 mit
   RS0119706: Gewährleistungsansprüche „also der Annahme der Fertigstellung einzelner Bauabschnitte nicht
   entgegenstehen“); ob gravierende Mängel ihn
   hindern, lassen 3 Ob 123/13d und 7 Ob 177/25t (Rz 19) offen. Das Modell behandelt Mängel nur über die Zurückbehaltung

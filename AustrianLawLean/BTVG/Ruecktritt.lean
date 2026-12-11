@@ -63,7 +63,8 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
   das Modell nicht, und es kennt keine Wochentage (die Tage zählen ab dem Vertragsschluss). Es gibt deshalb für die ersten vier
   Tage nach dem rechnerischen Ende kein Ergebnis aus (`Ergebnis.offen`) und erst danach `verspaetet` (`verschiebungHoechstens`).
   Vier Tage sind die längste Folge von Tagen, die Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG oder Karfreitag sind
-  (Karfreitag bis Ostermontag; 25. bis 28. Dezember, wenn der 25. ein Donnerstag ist); das ist nachgerechnet für die Jahre
+  (Karfreitag bis Ostermontag; 25. bis 28. Dezember, wenn der 25. ein Donnerstag ist; 23. bis 26. Dezember, wenn der 25. ein
+  Montag ist); das ist nachgerechnet für die Jahre
   2000 bis 2399, nicht in Lean bewiesen. Wer den Kalender kennt, kann im offenen Band selbst entscheiden. Ob § 903 Satz 3 ABGB
   auch für Ausschlussfristen gilt, beurteilen die Rechtssätze des OGH verschieden (RS0017546 gegen RS0017550, siehe die
   Spannung in `GlBG/Fristen.lean`); für das Erlöschen nach sechs Wochen fand sich keine Entscheidung.
