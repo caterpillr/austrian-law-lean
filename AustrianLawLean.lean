@@ -1255,6 +1255,7 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Grundlagen.Befund

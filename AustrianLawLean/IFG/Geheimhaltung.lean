@@ -1,4 +1,5 @@
 import AustrianLawLean.DSG.Grundrecht
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Geheimhaltung nach dem Informationsfreiheitsgesetz (§ 6, § 9 Abs 2 und 3, § 13 Abs 2 IFG)
@@ -81,7 +82,7 @@ Beim Bundesverwaltungsgericht gibt es schon viele Erkenntnisse zu § 6 (Abfrage 
   bejaht (ohne `gesetzlichAnderes`), liefert `geheim` den eigenen Offen-Ausgang `Ergebnis.offen`, nie
   `Ergebnis.frei`. Verhaltenserhalt auf entschiedenen Eingaben, Monotonie, Bestimmtheitserhalt und
   Exaktheit sind bewiesen (`geheim_entschieden`, `geheim_monoton`, `geheim_bestimmt_bleibt`,
-  `geheim_exakt`).
+  `geheim_exakt`; in der Sprache von `Grundlagen.WertungSchnittstelle`: `geheim_monoton_exakt`, `geheim_offen_gdw`).
 
 * **Offene Abwägung (AP 208, Issue #750; `erforderlichkeit_offen_nie_frei`, `beispiele_abwaegung_offen`, `geheim_monoton`):** Die Abwägung
   nach § 6 Abs 1 Z 7 („im überwiegenden berechtigten Interesse“, `Z7.ueberwiegt`), die Erforderlichkeit und
@@ -114,6 +115,7 @@ namespace AustrianLawLean.IFG.Geheimhaltung
 
 open AustrianLawLean.DSG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_ne_offen entscheideWertung_oder_ja entscheideWertung_oder_nein entscheideWertung_und_ja entscheideWertung_und_nein entscheideWertung_verfeinert)
 
 /-- Die Gründe des § 6 Abs 1 Z 7 lit a bis e IFG (überwiegendes berechtigtes Interesse eines anderen). -/
 structure Z7 where
@@ -473,7 +475,7 @@ theorem geheim_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l') (hb : geheim 
 
 /-- Hilfssatz: Eine Wertung aus einem `Bool` ist nie offen, `entscheideWertung` lässt sie also unverändert. -/
 theorem entscheideWertung_ofBool (b : Bool) (w : Wertung) :
-    Grundrecht.entscheideWertung (Wertung.ofBool b) w = Wertung.ofBool b := by
+    entscheideWertung (Wertung.ofBool b) w = Wertung.ofBool b := by
   cases b <;> rfl
 
 /-- Entscheidet jede offene Wertung der Lage (das `Grundrecht.Datum`, die Abwägung `ueberwiegt` und `erforderlichUndVerhaeltnismaessig`) für `pos = true`
@@ -482,9 +484,9 @@ def Lage.verfeinere (l : Lage) (pos : Bool) : Lage :=
   { l with
     z7 := { l.z7 with
       personenbezogen := l.z7.personenbezogen.map (fun d => d.verfeinere pos)
-      ueberwiegt := Grundrecht.entscheideWertung l.z7.ueberwiegt (if pos then .ja else .nein) }
+      ueberwiegt := entscheideWertung l.z7.ueberwiegt (if pos then .ja else .nein) }
     erforderlichUndVerhaeltnismaessig :=
-      Grundrecht.entscheideWertung l.erforderlichUndVerhaeltnismaessig (if pos then .ja else .nein) }
+      entscheideWertung l.erforderlichUndVerhaeltnismaessig (if pos then .ja else .nein) }
 
 /-- `Lage.verfeinere` verfeinert die Lage. -/
 theorem Lage.verfeinere_verfeinert (l : Lage) (pos : Bool) : l.Verfeinert (l.verfeinere pos) := by
@@ -493,13 +495,13 @@ theorem Lage.verfeinere_verfeinert (l : Lage) (pos : Bool) : l.Verfeinert (l.ver
     cases h : l.z7.personenbezogen with
     | none => simp
     | some d => simpa using Grundrecht.Datum.verfeinere_verfeinert d pos
-  · exact Grundrecht.entscheideWertung_verfeinert _ _
-  · exact Grundrecht.entscheideWertung_verfeinert _ _
+  · exact entscheideWertung_verfeinert _ _
+  · exact entscheideWertung_verfeinert _ _
 
 /-- `Lage.verfeinere` entscheidet alle Wertungsfelder. -/
 theorem Lage.verfeinere_entschieden (l : Lage) (pos : Bool) : (l.verfeinere pos).entschieden := by
   have hPos : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
-  refine ⟨⟨?_, Grundrecht.entscheideWertung_ne_offen _ _ hPos⟩, Grundrecht.entscheideWertung_ne_offen _ _ hPos⟩
+  refine ⟨⟨?_, entscheideWertung_ne_offen _ _ hPos⟩, entscheideWertung_ne_offen _ _ hPos⟩
   simp only [Lage.verfeinere]
   cases h : l.z7.personenbezogen with
   | none => simp
@@ -507,24 +509,24 @@ theorem Lage.verfeinere_entschieden (l : Lage) (pos : Bool) : (l.verfeinere pos)
 
 /-- Der Tatbestand nach `Lage.verfeinere true` ist die zugunsten entschiedene Wertung des ursprünglichen. -/
 theorem Lage.grundVorhanden_verfeinere_ja (l : Lage) :
-    (l.verfeinere true).grundVorhanden = Grundrecht.entscheideWertung l.grundVorhanden .ja := by
+    (l.verfeinere true).grundVorhanden = entscheideWertung l.grundVorhanden .ja := by
   unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
   simp only [Lage.verfeinere, ↓reduceIte]
-  rw [Grundrecht.entscheideWertung_oder_ja, Grundrecht.entscheideWertung_und_ja, Grundrecht.entscheideWertung_oder_ja,
+  rw [entscheideWertung_oder_ja, entscheideWertung_und_ja, entscheideWertung_oder_ja,
     entscheideWertung_ofBool, entscheideWertung_ofBool]
   cases hp : l.z7.personenbezogen with
-  | none => simp [Grundrecht.entscheideWertung]
+  | none => simp [entscheideWertung]
   | some d => simp [Grundrecht.interesseBesteht_verfeinere_ja]
 
 /-- Der Tatbestand nach `Lage.verfeinere false` ist die zulasten entschiedene Wertung des ursprünglichen. -/
 theorem Lage.grundVorhanden_verfeinere_nein (l : Lage) :
-    (l.verfeinere false).grundVorhanden = Grundrecht.entscheideWertung l.grundVorhanden .nein := by
+    (l.verfeinere false).grundVorhanden = entscheideWertung l.grundVorhanden .nein := by
   unfold Lage.grundVorhanden Z7.erfuellt Z7.interesseBetroffen
   simp only [Lage.verfeinere, Bool.false_eq_true, ↓reduceIte]
-  rw [Grundrecht.entscheideWertung_oder_nein, Grundrecht.entscheideWertung_und_nein, Grundrecht.entscheideWertung_oder_nein,
+  rw [entscheideWertung_oder_nein, entscheideWertung_und_nein, entscheideWertung_oder_nein,
     entscheideWertung_ofBool, entscheideWertung_ofBool]
   cases hp : l.z7.personenbezogen with
-  | none => simp [Grundrecht.entscheideWertung]
+  | none => simp [entscheideWertung]
   | some d => simp [Grundrecht.interesseBesteht_verfeinere_nein]
 
 /-- **Satz (Exaktheit, `geheim`):** Liefert `geheim l` den Ausgang `Ergebnis.offen`, existieren zwei
@@ -548,8 +550,8 @@ theorem geheim_exakt (l : Lage) (ho : geheim l = .offen) :
     l.verfeinere_entschieden true, l.verfeinere_entschieden false, ?_, ?_⟩
   · have e : Wertung.und (l.verfeinere true).grundVorhanden (l.verfeinere true).erforderlichUndVerhaeltnismaessig = .ja := by
       rw [Lage.grundVorhanden_verfeinere_ja]
-      show Wertung.und _ (Grundrecht.entscheideWertung _ Wertung.ja) = _
-      rw [← Grundrecht.entscheideWertung_und_ja, hu.2]
+      show Wertung.und _ (entscheideWertung _ Wertung.ja) = _
+      rw [← entscheideWertung_und_ja, hu.2]
       rfl
     unfold geheim
     have hga : (l.verfeinere true).gesetzlichAnderes = false := hu.1
@@ -558,8 +560,8 @@ theorem geheim_exakt (l : Lage) (ho : geheim l = .offen) :
     simp
   · have e : Wertung.und (l.verfeinere false).grundVorhanden (l.verfeinere false).erforderlichUndVerhaeltnismaessig = .nein := by
       rw [Lage.grundVorhanden_verfeinere_nein]
-      show Wertung.und _ (Grundrecht.entscheideWertung _ Wertung.nein) = _
-      rw [← Grundrecht.entscheideWertung_und_nein, hu.2]
+      show Wertung.und _ (entscheideWertung _ Wertung.nein) = _
+      rw [← entscheideWertung_und_nein, hu.2]
       rfl
     unfold geheim
     have hga : (l.verfeinere false).gesetzlichAnderes = false := hu.1
@@ -621,6 +623,56 @@ theorem geheimPrivat_exakt (l : Lage) (w : Wertung) (ho : geheimPrivat l w = .of
         · simp [geheimPrivat, Lage.verfeinere]
         · have := geheim_bestimmt_bleibt (l.verfeinere_verfeinert false) (by rw [hg]; decide)
           simpa [geheimPrivat, hg] using this
+
+/-! ### Anschluss an die Schnittstelle `Grundlagen.WertungSchnittstelle` (AP 209b)
+
+Die Sätze `geheim_monoton`, `geheim_exakt`, `geheimPrivat_monoton` und `geheimPrivat_exakt` in der Sprache der Schnittstelle;
+daraus folgt mit `Grundlagen.WertungSchnittstelle.offen_gdw` die Gleichwertigkeit aus Issue #675 (`geheim_offen_gdw`). -/
+
+/-- Die Lage als Eingabe: verfeinert nach `Lage.Verfeinert`, entschieden nach `Lage.entschieden`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Lage := ⟨Lage.Verfeinert, Lage.entschieden⟩
+
+/-- Das Ergebnis als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.offen` (die Ordnung ist `Ergebnis.Verfeinert`). -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis := Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
+
+/-- **Satz (Monotonie und Exaktheit, `geheim`, Schnittstelle):** aus `geheim_monoton` und `geheim_exakt`. -/
+theorem geheim_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton geheim ∧ Grundlagen.WertungSchnittstelle.Exakt geheim := by
+  refine ⟨fun _ _ h => geheim_monoton h, fun l ho => ?_⟩
+  obtain ⟨l1, l2, h1, h2, _, _, r1, r2⟩ := geheim_exakt l (Decidable.of_not_not ho)
+  refine ⟨l1, l2, h1, h2, ?_, ?_, ?_⟩
+  · show geheim l1 ≠ .offen
+    rw [r1]; cases l.nurTeil <;> decide
+  · show geheim l2 ≠ .offen
+    rw [r2]; decide
+  · show ¬ (geheim l1 = .offen ∨ geheim l1 = geheim l2)
+    rw [r1, r2]; cases l.nurTeil <;> decide
+
+/-- **Satz (offen genau bei zwei verschiedenen Verfeinerungen, `geheim`, Issue #675):** `geheim l` ist genau dann offen, wenn
+    zwei Verfeinerungen der Lage entschiedene, verschiedene Ergebnisse haben. Die Richtung „⇐“ ist neu gegenüber
+    `geheim_exakt`; sie folgt aus der Monotonie. -/
+theorem geheim_offen_gdw (l : Lage) :
+    geheim l = .offen ↔
+      ∃ l1 l2 : Lage, l.Verfeinert l1 ∧ l.Verfeinert l2 ∧ geheim l1 ≠ .offen ∧ geheim l2 ≠ .offen ∧
+        geheim l1 ≠ geheim l2 :=
+  Decidable.not_not.symm.trans
+    (Grundlagen.WertungSchnittstelle.offen_gdw (Grundlagen.WertungSchnittstelle.Verfeinerbar.flach_maximal Ergebnis.offen)
+      geheim_monoton_exakt.1 geheim_monoton_exakt.2 l)
+
+/-- **Satz (Monotonie und Exaktheit, `geheimPrivat`, Schnittstelle):** Eingabe ist das Paar aus Lage und Wettbewerbs-Wertung
+    (komponentenweise verfeinert); aus `geheimPrivat_monoton` und `geheimPrivat_exakt`. -/
+theorem geheimPrivat_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton (fun p : Lage × Wertung => geheimPrivat p.1 p.2) ∧
+      Grundlagen.WertungSchnittstelle.Exakt (fun p : Lage × Wertung => geheimPrivat p.1 p.2) := by
+  refine ⟨fun _ _ h => geheimPrivat_monoton h.1 h.2, fun ⟨l, w⟩ ho => ?_⟩
+  obtain ⟨l1, l2, w1, w2, h1, h2, hw1, hw2, _, _, _, _, r1, r2⟩ := geheimPrivat_exakt l w (Decidable.of_not_not ho)
+  refine ⟨(l1, w1), (l2, w2), ⟨h1, hw1⟩, ⟨h2, hw2⟩, ?_, ?_, ?_⟩
+  · show geheimPrivat l1 w1 ≠ .offen
+    rw [r1]; cases l.nurTeil <;> decide
+  · show geheimPrivat l2 w2 ≠ .offen
+    rw [r2]; decide
+  · show ¬ (geheimPrivat l1 w1 = .offen ∨ geheimPrivat l1 w1 = geheimPrivat l2 w2)
+    rw [r1, r2]; cases l.nurTeil <;> decide
 
 /-! ### Beispiele (alle Ausgänge) -/
 

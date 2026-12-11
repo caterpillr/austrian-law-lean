@@ -127,6 +127,7 @@ namespace AustrianLawLean.IFG.Pflicht
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.DSG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_ne_offen entscheideWertung_verfeinert)
 
 /-- § 20 Abs 3 IFG: Stichtag 1. September 2025. -/
 def stichtag : Tag := tagNr 2025 9 1
@@ -396,14 +397,14 @@ theorem pflicht_exakt (s : Stelle) (i : Information) (ho : pflicht s i = .offenG
     cases h : Geheimhaltung.geheim i.geheim <;> simp [Pflicht.nachGeheimhaltung, Pflicht.nachInteresse] <;>
       (cases i.allgemeinesInteresse <;> cases i.interesseAngenommen <;> simp)
   obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := Geheimhaltung.geheim_exakt i.geheim hgo
-  have hia := Grundrecht.entscheideWertung_verfeinert i.interesseAngenommen .ja
-  have hia2 : Grundrecht.entscheideWertung i.interesseAngenommen .ja ≠ .offen :=
-    Grundrecht.entscheideWertung_ne_offen _ _ (by decide)
-  refine ⟨{ i with geheim := g1, interesseAngenommen := Grundrecht.entscheideWertung i.interesseAngenommen .ja },
-    { i with geheim := g2, interesseAngenommen := Grundrecht.entscheideWertung i.interesseAngenommen .ja },
+  have hia := entscheideWertung_verfeinert i.interesseAngenommen .ja
+  have hia2 : entscheideWertung i.interesseAngenommen .ja ≠ .offen :=
+    entscheideWertung_ne_offen _ _ (by decide)
+  refine ⟨{ i with geheim := g1, interesseAngenommen := entscheideWertung i.interesseAngenommen .ja },
+    { i with geheim := g2, interesseAngenommen := entscheideWertung i.interesseAngenommen .ja },
     ⟨rfl, rfl, rfl, hia, hg1⟩, ⟨rfl, rfl, rfl, hia, hg2⟩, ⟨he1, hia2⟩, ⟨he2, hia2⟩, ?_⟩
   rw [h1, h1, hres1, hres2]
-  generalize Grundrecht.entscheideWertung i.interesseAngenommen .ja = x
+  generalize entscheideWertung i.interesseAngenommen .ja = x
   cases i.geheim.nurTeil <;> cases i.allgemeinesInteresse <;> cases x <;> simp [Pflicht.nachGeheimhaltung, Pflicht.nachInteresse]
 
 /-- **Satz (Exaktheit, `pflicht`, offenes allgemeines Interesse):** Liefert `pflicht s i` den Ausgang `Pflicht.offenInteresse`, existieren zwei entschiedene Verfeinerungen `i1` und `i2`

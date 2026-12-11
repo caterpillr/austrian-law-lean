@@ -151,6 +151,7 @@ namespace AustrianLawLean.IFG.Zugang
 open Pflicht Geheimhaltung
 open AustrianLawLean.DSG
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_ne_offen entscheideWertung_verfeinert)
 
 /-- Das Informationsbegehren und seine Umstände. -/
 structure Begehren where
@@ -410,13 +411,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
-          let b2 : Begehren := { b with geheim := g2, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg2⟩,
-            ⟨he1, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩,
-            ⟨he2, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht (.verwaltung n) b1 = .besteht := hr
           have hr2 : recht (.verwaltung n) b2 = .besteht := hr
           unfold entscheide
@@ -431,13 +432,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
-          let b2 : Begehren := { b with geheim := g2, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg2⟩,
-            ⟨he1, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩,
-            ⟨he2, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht .gericht b1 = .besteht := hr
           have hr2 : recht .gericht b2 = .besteht := hr
           unfold entscheide
@@ -452,13 +453,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
-          let b2 : Begehren := { b with geheim := g2, wettbewerb := Grundrecht.entscheideWertung b.wettbewerb .nein }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundrecht.entscheideWertung_verfeinert _ _, hg2⟩,
-            ⟨he1, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩,
-            ⟨he2, Grundrecht.entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht .selbstverwaltung b1 = .besteht := hr
           have hr2 : recht .selbstverwaltung b2 = .besteht := hr
           unfold entscheide

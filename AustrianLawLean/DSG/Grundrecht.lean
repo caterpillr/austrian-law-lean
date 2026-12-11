@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Datenschutzgesetz: Grundrecht auf Datenschutz und Beschwerde (§ 1 und § 24 DSG)
@@ -147,48 +147,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.DSG.Grundrecht
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-
-/-- Hilfsfunktion: Ersetzt `Wertung.offen` durch `w`, lässt entschiedene Wertungen unverändert. -/
-def entscheideWertung (v w : Wertung) : Wertung :=
-  match v with
-  | .offen => w
-  | _ => v
-
-theorem entscheideWertung_verfeinert (v w : Wertung) :
-    Wertung.Verfeinert v (entscheideWertung v w) := by
-  cases v <;> simp [entscheideWertung, Wertung.Verfeinert]
-
-theorem entscheideWertung_ne_offen (v w : Wertung) (hw : w ≠ .offen) :
-    entscheideWertung v w ≠ .offen := by
-  cases v <;> simp [entscheideWertung, hw]
-
-theorem entscheideWertung_und_ja (a b : Wertung) :
-    entscheideWertung (Wertung.und a b) .ja =
-      Wertung.und (entscheideWertung a .ja) (entscheideWertung b .ja) := by
-  cases a <;> cases b <;> rfl
-
-theorem entscheideWertung_und_nein (a b : Wertung) :
-    entscheideWertung (Wertung.und a b) .nein =
-      Wertung.und (entscheideWertung a .nein) (entscheideWertung b .nein) := by
-  cases a <;> cases b <;> rfl
-
-theorem entscheideWertung_oder_ja (a b : Wertung) :
-    entscheideWertung (Wertung.oder a b) .ja =
-      Wertung.oder (entscheideWertung a .ja) (entscheideWertung b .ja) := by
-  cases a <;> cases b <;> rfl
-
-theorem entscheideWertung_oder_nein (a b : Wertung) :
-    entscheideWertung (Wertung.oder a b) .nein =
-      Wertung.oder (entscheideWertung a .nein) (entscheideWertung b .nein) := by
-  cases a <;> cases b <;> rfl
-
-theorem entscheideWertung_nicht_ja (a : Wertung) :
-    entscheideWertung (Wertung.nicht a) .ja = Wertung.nicht (entscheideWertung a .nein) := by
-  cases a <;> rfl
-
-theorem entscheideWertung_nicht_nein (a : Wertung) :
-    entscheideWertung (Wertung.nicht a) .nein = Wertung.nicht (entscheideWertung a .ja) := by
-  cases a <;> rfl
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_verfeinert
+  entscheideWertung_ne_offen entscheideWertung_und_ja entscheideWertung_und_nein entscheideWertung_oder_ja
+  entscheideWertung_oder_nein entscheideWertung_nicht_ja entscheideWertung_nicht_nein)
 
 /-! ## § 1 Abs 1 und 2: Geheimhaltungsanspruch und Beschränkung -/
 
@@ -363,7 +324,9 @@ theorem interesseBesteht_bestimmt_bleibt {d d' : Datum} (h : d.Verfeinert d')
     (hb : interesseBesteht d ≠ .offen) : interesseBesteht d' = interesseBesteht d :=
   (Wertung.gleich_wenn_bestimmt (interesseBesteht_monoton h) hb).symm
 
-/-- Hilfsfunktion zur konstruktiven Verfeinerung eines `Datum`. -/
+/-- Hilfsfunktion zur konstruktiven Verfeinerung eines `Datum`: entscheidet jede offene Wertung so, dass für `pos = true` das
+    schutzwürdige Interesse besteht (Interesse `ja`, Ausschlussgründe `nein`) und für `pos = false` nicht; entschiedene Wertungen
+    bleiben (mit `Grundlagen.WertungSchnittstelle.entscheideWertung`). Auch `IFG.Geheimhaltung.Lage.verfeinere` benutzt sie. -/
 def Datum.verfeinere (d : Datum) (pos : Bool) : Datum :=
   let wPos : Wertung := if pos then .ja else .nein
   let wNeg : Wertung := if pos then .nein else .ja
@@ -371,10 +334,12 @@ def Datum.verfeinere (d : Datum) (pos : Bool) : Datum :=
     allgemeinVerfuegbar := entscheideWertung d.allgemeinVerfuegbar wNeg
     nichtRueckfuehrbar := entscheideWertung d.nichtRueckfuehrbar wNeg }
 
+/-- `Datum.verfeinere` verfeinert das `Datum`. -/
 theorem Datum.verfeinere_verfeinert (d : Datum) (pos : Bool) :
     d.Verfeinert (d.verfeinere pos) :=
   ⟨entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
 
+/-- `Datum.verfeinere` entscheidet alle drei Wertungsfelder. -/
 theorem Datum.verfeinere_entschieden (d : Datum) (pos : Bool) :
     (d.verfeinere pos).entschieden := by
   have hPos : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
@@ -382,6 +347,7 @@ theorem Datum.verfeinere_entschieden (d : Datum) (pos : Bool) :
   exact ⟨entscheideWertung_ne_offen _ _ hPos, entscheideWertung_ne_offen _ _ hNeg,
     entscheideWertung_ne_offen _ _ hNeg⟩
 
+/-- Nach `Datum.verfeinere true` ist `interesseBesteht` die in Richtung `ja` entschiedene Wertung des ursprünglichen `Datum`. -/
 theorem interesseBesteht_verfeinere_ja (d : Datum) :
     interesseBesteht (d.verfeinere true) = entscheideWertung (interesseBesteht d) .ja := by
   unfold interesseBesteht Datum.verfeinere
@@ -389,6 +355,7 @@ theorem interesseBesteht_verfeinere_ja (d : Datum) :
   rw [entscheideWertung_und_ja, entscheideWertung_und_ja,
       entscheideWertung_nicht_ja, entscheideWertung_nicht_ja]
 
+/-- Nach `Datum.verfeinere false` ist `interesseBesteht` die in Richtung `nein` entschiedene Wertung. -/
 theorem interesseBesteht_verfeinere_nein (d : Datum) :
     interesseBesteht (d.verfeinere false) = entscheideWertung (interesseBesteht d) .nein := by
   unfold interesseBesteht Datum.verfeinere

@@ -132,6 +132,14 @@ prüfbar und aussagekräftig** ist:
        Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
        schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
        Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
+     * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang
+       bekommen eine Instanz `Verfeinerbar` und einen Satz `… : Monoton …` aus `Grundlagen.WertungSchnittstelle` (ein Typ mit genau
+       einem Konstruktor `offen` über `Verfeinerbar.flach`); wo der Offen-Ausgang exakt ist, dazu `… : Exakt …`, und
+       `WertungSchnittstelle.offen_gdw` liefert „offen genau dann, wenn zwei Verfeinerungen verschieden ausgehen“ (Vorbild:
+       `IFG.Geheimhaltung.geheim_monoton_exakt`). Exaktheit ist für read-once-Ausdrücke bewiesen (jede Wertung höchstens einmal,
+       keine Konstante `offen`: `einmalig_exakt`); sonst kann sie fehlen, denn Kleene ist nicht Supervaluation (`x ∨ ¬x` ist bei
+       offenem `x` offen: `tertium_nicht_exakt`). Offene Wertungen entscheidet ein Beweis mit `entscheideWertung` aus diesem
+       Modul, nicht mit einer eigenen Kopie. Bestehende Module ziehen bei Berührung nach; rückwirkender Zwang ist das nicht.
    * Gesetzesverweise sind Lean-Imports.
    * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
      oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.
