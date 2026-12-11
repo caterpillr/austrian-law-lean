@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Familienbeihilfe nach dem Kalender: Altersstufen und Altersgrenzen im Monat (§§ 8 Abs 2, 10 Abs 2 FLAG 1967)
 
 Fassung: RIS, geltende Fassung am 12. Dezember 2026 (§ 8 ist am 1. Jänner 2027 unverändert: Abfrage mit
-Stichtag 1. Jänner 2027 liefert dieselbe Dokumentnummer), CC BY 4.0. FLAG 1967 § 2 (`NOR40280887`), § 8
-(`NOR40269646`), § 10 (`NOR40169865`).
+Stichtag 1. Jänner 2027 liefert dieselbe Dokumentnummer), CC BY 4.0. FLAG 1967 § 2 (`NOR40280887`), § 5
+(`NOR40269644`), § 8 (`NOR40269646`), § 10 (`NOR40169865`).
 
 `FLAG.Familienbeihilfe` rechnet mit vollendeten Lebensjahren als ganzer Zahl. Das Gesetz knüpft aber an
 Kalendermonate an: Die höhere Altersstufe gilt „ab Beginn des Kalendermonats, in dem“ das Kind das Lebensjahr
@@ -21,6 +21,9 @@ Zitate:
 * **§ 10 Abs 2 FLAG:** „Die Familienbeihilfe wird vom Beginn des Monats gewährt, in dem die Voraussetzungen für
   den Anspruch erfüllt werden. Der Anspruch auf Familienbeihilfe erlischt mit Ablauf des Monats, in dem eine
   Anspruchsvoraussetzung wegfällt oder ein Ausschließungsgrund hinzukommt.“
+* **§ 5 Abs 1 Satz 2 FLAG (Auszug):** „Übersteigt das zu versteuernde Einkommen (§ 33 Abs. 1 EStG 1988) eines
+  Kindes in einem Kalenderjahr, das nach dem Kalenderjahr liegt, in dem das Kind das 19. Lebensjahr vollendet hat,
+  den Betrag von 17 212 €, so verringert sich die Familienbeihilfe“.
 * **§ 2 Abs 1 lit b FLAG (Auszug):** „für volljährige Kinder, die das 24. Lebensjahr noch nicht vollendet haben
   und die für einen Beruf ausgebildet […] werden“; lit h (Auszug): „für volljährige Kinder, die erheblich
   behindert sind (§ 8 Abs. 5), das 25 Lebensjahr noch nicht vollendet haben“.
@@ -49,32 +52,26 @@ Abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vw
   rechnen, ist eine **Anwendung**.
 * **VwGH 95/08/0240, 19. 3. 1996** (`ECLI:AT:VWGH:1996:1995080240.X02`, zu Karenzurlaubserweiterungsgesetz und
   AlVG; Wortlaut in `Grundlagen.Lebensalter`): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem
-  zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Er nennt 2601/77 („ergangen zu § 5 Abs 1 FamLAG“)
-  ausdrücklich als abweichend. Das ist die Lesart `Vollendung.mitAblaufVortag`; sie auf das FLAG zu übertragen,
-  ist eine **Analogie**.
+  zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Derselbe Rechtssatz lässt die Frist „um 0,00 Uhr des nach
+  § 902 Abs 2 ABGB errechneten letzten Tages“ enden, also zu Beginn des Geburtstags, und nennt 2601/77
+  („ergangen zu § 5 Abs 1 FamLAG“) als abweichend. Abweichend ist nur der Tageszeitpunkt (Beginn oder Ende des
+  Geburtstags); beide Zeitpunkte liegen im Monat des Geburtstags.
 
-## Spannungen
+## Lesarten
 
-### Altersstufe und Altersgrenze der Familienbeihilfe: Für Kinder, die am Ersten eines Monats geboren sind, verschiebt die Vollendung mit Ablauf des Vortags alles um einen Monat
-**Art:** Gerichte
-
-**Wortlaut:** § 8 Abs 2 FLAG: „ab Beginn des Kalendermonats, in dem es das 3. Lebensjahr vollendet“; § 10 Abs 2
-FLAG: „Der Anspruch auf Familienbeihilfe erlischt mit Ablauf des Monats, in dem eine Anspruchsvoraussetzung
-wegfällt“ (`NOR40269646`, `NOR40169865`).
-
-**Rechtsprechung:** VwGH 2601/77, 29. 9. 1978 (`ECLI:AT:VWGH:1978:1977002601.X01`, zum FamLAG): „Ein
-Lebensjahr wird am Geburtstag vollendet, sodaß der an die Vollendung des Geburtsjahres anknüpfende
-Rechtsverlust erst mit Ende dieses Tages (24 Uhr) eintritt“. VwGH 95/08/0240, 19. 3. 1996
-(`ECLI:AT:VWGH:1996:1995080240.X02`, zum AlVG): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem
-zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Für einen Geburtstag am Ersten eines Monats liegt dieser
-Vortag im Vormonat.
-
-**Modell:** Beide Lesarten sind als `Vollendung` modelliert; die Befunde und Fragen nennen, welcher sie folgen.
-`lesarten_genau_am_ersten` zeigt für jedes gültige Geburtsdatum: Die Monate stimmen überein, außer bei Geburt am
-Ersten eines Monats, dann liegt der Monat nach `mitAblaufVortag` genau einen Monat früher.
-`spannung_erster_maerz`: Ein Kind, geboren am 1. März 2023, bekommt die zweite Altersstufe (148 €) nach
-`amGeburtstag` ab März 2026, nach `mitAblaufVortag` schon ab Februar 2026; ein am 1. März 2002 geborenes
-studierendes Kind hat nach `amGeburtstag` für März 2026 noch Anspruch, nach `mitAblaufVortag` nicht mehr.
+**Zuordnung der Vollendung zu einem Monat.** Bei Geburt am Ersten eines Monats ist der Zeitpunkt „mit Ablauf des
+Vortags“ derselbe wie „0,00 Uhr“ des Geburtstags, aber der Vortag liegt im Vormonat. Ob das Lebensjahr dann „in“
+dem Vormonat oder „in“ dem Monat des Geburtstags vollendet wird (§ 8 Abs 2, § 10 Abs 2), entscheidet keine der
+gelesenen Entscheidungen; eine Entscheidung zum FLAG, die die Frage für am Monatsersten geborene Kinder
+beantwortet, wurde nicht gefunden (RIS-Abfragen oben; eine Websuche nach den Durchführungsrichtlinien zum FLAG
+ergab keinen Text). Das Modell rechnet nach `Vollendung.amGeburtstag` (Monat des Geburtstags); das trägt
+2601/77 (zum FamLAG, Anwendung) und ebenso das „0,00 Uhr“ in 95/08/0240. Die Gegenlesart
+`Vollendung.mitAblaufVortag` ordnet den Zeitpunkt dem Monat des Vortags zu; sie ist eine **Lesart** des Modells,
+keine Aussage eines Gerichts. `lesarten_genau_am_ersten` zeigt für jedes gültige Geburtsdatum: Beide Lesarten
+ergeben denselben Monat, außer bei Geburt am Ersten eines Monats, dann liegt der Monat nach `mitAblaufVortag`
+genau einen Monat früher (`lesarten_erster_maerz`). Bei Geburt am 1. Jänner verschiebt die Gegenlesart auch das
+Kalenderjahr, in dem das 19. Lebensjahr vollendet wird, und damit das erste Jahr der Kürzung nach § 5 Abs 1 um
+ein ganzes Jahr (`kuerzungsjahr_erster_jaenner`).
 
 ## Befunde
 
@@ -87,7 +84,8 @@ studierendes Kind hat nach `amGeburtstag` für März 2026 noch Anspruch, nach `m
   Monats, für jedes gültige Geburtsdatum und jeden Monat ab dem Geburtsmonat. Das Lebensalter am Monatsersten
   reicht dafür nicht (`erster_des_monats_reicht_nicht`).
 * **Die zwei Lesarten der Vollendung trennen genau die am Ersten Geborenen (`lesarten_genau_am_ersten`):** siehe
-  „Spannungen“. Für ein am 29. Februar geborenes Kind fallen die Lesarten zusammen: Sein Geburtstag ist in
+  „Lesarten“. Für das Kalenderjahr der Vollendung (§ 5 Abs 1) trennen sie genau die am 1. Jänner Geborenen
+  (`vollendungsjahr_formel`). Für ein am 29. Februar geborenes Kind fallen die Lesarten zusammen: Sein Geburtstag ist in
   Nicht-Schaltjahren der 28. Februar (§ 902 Abs 2 ABGB), nie ein Monatserster (`neunundzwanzigster_februar`).
 * **Letzter Monat der Altersgrenze (`altersgrenze_letzter_monat`, `altersgrenze_monate`):** Die Altersgrenze von
   24 Jahren (§ 2 Abs 1 lit b) lässt den Anspruch bis einschließlich des Monats der Vollendung zu, nicht länger.
@@ -102,8 +100,9 @@ studierendes Kind hat nach `amGeburtstag` für März 2026 noch Anspruch, nach `m
 * Beginn und Ende des Anspruchs aus anderen Gründen als dem Alter (Beginn und Ende einer Berufsausbildung,
   Haushaltszugehörigkeit, Ausschließungsgründe); § 10 Abs 2 gilt für sie ebenso, das Modul rechnet nur die
   Altersgrenzen.
-* Die Kürzung nach § 5 Abs 1 (dort ist § 10 Abs 2 ausdrücklich nicht anzuwenden; siehe
-  `FLAG.Familienbeihilfe.jahresbeihilfeNachKuerzungCent`).
+* Die Rechnung der Kürzung nach § 5 Abs 1 (dort ist § 10 Abs 2 ausdrücklich nicht anzuwenden; siehe
+  `FLAG.Familienbeihilfe.jahresbeihilfeNachKuerzungCent`); dieses Modul rechnet nur, ab welchem Kalenderjahr sie
+  greift (`nachJahrDerVollendung`).
 * Monate vor dem Jahr 1 und Geburtsdaten, die keine Kalendertage sind (`Datum.gueltig`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -121,13 +120,14 @@ def monatsnummer (jahr monat : Nat) : Nat := jahr * 12 + monat
 /-- Der Kalendermonat, in den ein Tag fällt, als `monatsnummer`. -/
 def monatVon (d : Datum) : Nat := monatsnummer d.jahr d.monat
 
-/-- Wann ist ein Lebensjahr vollendet? Zwei Lesarten des VwGH (siehe „Rechtsprechung“ und „Spannungen“ im Kopf). -/
+/-- In welchen Kalendermonat fällt die Vollendung eines Lebensjahres? Zwei Lesarten (siehe „Lesarten“ im Kopf). -/
 inductive Vollendung where
-  /-- VwGH 2601/77 (zum FamLAG): „Ein Lebensjahr wird am Geburtstag vollendet“. Maßgeblich ist der Monat des
-      Geburtstags. -/
+  /-- Lesart des Modells: der Monat des Geburtstags. VwGH 2601/77 (zum FamLAG): „Ein Lebensjahr wird am Geburtstag
+      vollendet“; auch nach VwGH 95/08/0240 endet die Frist „um 0,00 Uhr“ des Geburtstags. -/
   | amGeburtstag
-  /-- VwGH 95/08/0240 (zum AlVG): vollendet „mit Ablauf des dem […] Geburtstag VORANGEHENDEN Tages“.
-      Maßgeblich ist der Monat des Vortags. -/
+  /-- Gegenlesart: der Monat des Vortags. Lesart: Der Zeitpunkt „mit Ablauf des dem […] Geburtstag VORANGEHENDEN
+      Tages“ (VwGH 95/08/0240, zum AlVG) wird dem Monat des Vortags zugeordnet; kein Gericht hat das für das FLAG
+      entschieden. -/
   | mitAblaufVortag
   deriving DecidableEq, Repr
 
@@ -196,7 +196,7 @@ theorem vollendungsmonat_formel (r : Vollendung) (geb : Datum) (n : Nat) (hg : g
     · have : ¬ (geburtstag geb n).tag = 1 := fun h => h1 (ht.mp h)
       simp [h1, this]
 
-/-- **Befund (Spannung):** Die zwei Lesarten ergeben denselben Vollendungsmonat, außer bei Geburt am Ersten
+/-- **Befund (Lesarten):** Die zwei Lesarten ergeben denselben Vollendungsmonat, außer bei Geburt am Ersten
     eines Monats; dann liegt er nach `mitAblaufVortag` genau einen Monat früher. Für jedes gültige
     Geburtsdatum und jedes Lebensjahr. -/
 theorem lesarten_genau_am_ersten (geb : Datum) (n : Nat) (hg : geb.gueltig = true) (hj : 1 ≤ geb.jahr) :
@@ -375,12 +375,12 @@ example :
     altersgrenzeImMonat .mitAblaufVortag ⟨2002, 5, 15⟩ 24 (monatsnummer 2026 6) = false := by
   decide
 
-/-- **Spannung am Beispiel:** Geboren am 1. März 2023: die Stufe ab 3 (148 €) gilt nach `amGeburtstag` ab
+/-- **Die Lesarten am Beispiel:** Geboren am 1. März 2023: die Stufe ab 3 (148 €) gilt nach `amGeburtstag` ab
     März 2026, nach `mitAblaufVortag` schon ab Februar 2026. Geboren am 1. März 2002 (in Berufsausbildung, nicht
     erheblich behindert): Die Altersgrenze von 24 Jahren lässt den Anspruch für März 2026 nach `amGeburtstag`
     noch zu, nach `mitAblaufVortag` nicht mehr (letzter Monat Februar 2026). Bei erheblicher Behinderung
     (lit h, Grenze 25) dasselbe ein Jahr später. -/
-theorem spannung_erster_maerz :
+theorem lesarten_erster_maerz :
     grundbetragImMonat .amGeburtstag ⟨2023, 3, 1⟩ (monatsnummer 2026 2) = 13840 ∧
     grundbetragImMonat .amGeburtstag ⟨2023, 3, 1⟩ (monatsnummer 2026 3) = 14800 ∧
     grundbetragImMonat .mitAblaufVortag ⟨2023, 3, 1⟩ (monatsnummer 2026 2) = 14800 ∧
@@ -397,6 +397,69 @@ example :
     vollendungstag .mitAblaufVortag ⟨2004, 1, 1⟩ 24 = ⟨2027, 12, 31⟩ ∧
     vollendungsmonat .mitAblaufVortag ⟨2004, 1, 1⟩ 24 = monatsnummer 2027 12 ∧
     vollendungsmonat .amGeburtstag ⟨2004, 1, 1⟩ 24 = monatsnummer 2028 1 := by
+  decide
+
+/-! ## Das Kalenderjahr der Vollendung (§ 5 Abs 1) -/
+
+/-- Um wie viele Jahre die Lesart `r` das Kalenderjahr der Vollendung gegenüber dem Jahr des Geburtstags
+    vorverlegt: nur nach `mitAblaufVortag` und nur bei Geburt am 1. Jänner um eines. -/
+def jahresverlegung (r : Vollendung) (geb : Datum) : Nat :=
+  match r with
+  | .amGeburtstag => 0
+  | .mitAblaufVortag => if geb.tag = 1 ∧ geb.monat = 1 then 1 else 0
+
+/-- Hilfssatz: Der Vortag liegt nur beim 1. Jänner im Vorjahr. -/
+theorem jahr_vortag (d : Datum) (h1 : 1 ≤ d.monat) (ht : 1 ≤ d.tag) :
+    (vortag d).jahr = d.jahr - (if d.tag = 1 ∧ d.monat = 1 then 1 else 0) := by
+  obtain ⟨j, m, t⟩ := d
+  simp only at h1 ht ⊢
+  unfold vortag
+  by_cases ht1 : t = 1
+  · subst ht1
+    by_cases hm : 1 < m
+    · have : m ≠ 1 := by omega
+      simp [hm, this]
+    · have : m = 1 := by omega
+      subst this
+      simp
+  · have : 1 < t := by omega
+    simp [this, ht1]
+
+/-- **Geschlossene Formel** für das Kalenderjahr, in dem das `n`-te Lebensjahr vollendet wird: Geburtsjahr plus
+    `n`, nach `mitAblaufVortag` bei Geburt am 1. Jänner eines weniger. Für jedes gültige Geburtsdatum. -/
+theorem vollendungsjahr_formel (r : Vollendung) (geb : Datum) (n : Nat) (hg : geb.gueltig = true) :
+    (vollendungstag r geb n).jahr = geb.jahr + n - jahresverlegung r geb := by
+  have ht := geburtstag_tag_eins geb n hg
+  have hgv := geburtstag_gueltig geb n hg
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hgv
+  cases r with
+  | amGeburtstag => simp [vollendungstag, jahresverlegung, geburtstag]
+  | mitAblaufVortag =>
+    simp only [vollendungstag, jahresverlegung]
+    rw [jahr_vortag _ hgv.1.1.1 hgv.1.2]
+    have hm : (geburtstag geb n).monat = geb.monat := rfl
+    have hj : (geburtstag geb n).jahr = geb.jahr + n := rfl
+    rw [hm, hj]
+    by_cases h1 : geb.tag = 1
+    · simp [h1, ht.mpr h1]
+    · have : ¬ (geburtstag geb n).tag = 1 := fun h => h1 (ht.mp h)
+      simp [h1, this]
+
+/-- § 5 Abs 1 Satz 2 FLAG: Liegt das Kalenderjahr `jahr` „nach dem Kalenderjahr, in dem das Kind das
+    19. Lebensjahr vollendet hat“ (allgemein: das `n`-te)? Das ist der Parameter `jahrNachNeunzehntem` von
+    `FLAG.Familienbeihilfe.kuerzungEuro`, aus dem Geburtsdatum gerechnet. -/
+def nachJahrDerVollendung (r : Vollendung) (geb : Datum) (n jahr : Nat) : Bool :=
+  decide ((vollendungstag r geb n).jahr < jahr)
+
+/-- **Die Lesarten am Beispiel der Kürzung:** Ein Kind, geboren am 1. Jänner 2007, mit 18 000 € zu versteuerndem
+    Einkommen 2026: Nach `amGeburtstag` vollendet es das 19. Lebensjahr 2026, also wird 2026 nicht gekürzt (erst ab
+    2027); nach `mitAblaufVortag` mit Ablauf des 31. Dezember 2025, also wird 2026 schon um 788 € gekürzt. Ein am
+    2. Jänner 2007 geborenes Kind wird 2026 nach beiden Lesarten nicht gekürzt. -/
+theorem kuerzungsjahr_erster_jaenner :
+    kuerzungEuro 18000 (nachJahrDerVollendung .amGeburtstag ⟨2007, 1, 1⟩ 19 2026) = 0 ∧
+    kuerzungEuro 18000 (nachJahrDerVollendung .amGeburtstag ⟨2007, 1, 1⟩ 19 2027) = 788 ∧
+    kuerzungEuro 18000 (nachJahrDerVollendung .mitAblaufVortag ⟨2007, 1, 1⟩ 19 2026) = 788 ∧
+    kuerzungEuro 18000 (nachJahrDerVollendung .mitAblaufVortag ⟨2007, 1, 2⟩ 19 2026) = 0 := by
   decide
 
 end AustrianLawLean.FLAG.Kalender
