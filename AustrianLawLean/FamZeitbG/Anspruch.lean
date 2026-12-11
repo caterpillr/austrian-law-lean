@@ -287,6 +287,14 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 * `Fall.ungeplant` ist eine einzige Wertung für alle Tage ohne Haushalt; fehlen einige Tage geplant und andere
   ungeplant (etwa ein vorhersehbarer Krankenhausaufenthalt, der sich um einen Tag verlängert, wie in
   10 ObS 60/25h), kann das Modell das nicht ausdrücken.
+* **Der Offen-Ausgang von `pruefen` ist nicht exakt, und `Ergebnis` hat keine Schnittstelle** (Befund der
+  Prüfung des PR, Issue-Kandidat): `hindernis` wertet die offenen Wertungen (`mittelpunkt`, `Vorbeschaeftigung.erfuellt`,
+  `Familienzeit.pruefen`) aus, bevor `pruefen` die Tage mit Haushalt zählt. Steht an allen Tagen fest, dass kein Haushalt
+  besteht (`Tageslage.keinHaushalt`), und ist zugleich `mittelpunkt` offen, liefert `pruefen` `offen`, obwohl bei jeder
+  Entscheidung der Wertung kein Anspruch besteht (`keinTagMitHaushalt` oder `keinMittelpunkt`); ebenso bei
+  `AlvLeistung.andere` und bei einer offenen Familienzeit. Dasselbe gilt für einen festen Tag ohne Haushalt, `ungeplant`
+  gleich `nein` und einen weiteren Tag mit offener Wertung (jede Entscheidung gibt `keinAnspruch`). `Ergebnis` hat keine
+  Instanz `Verfeinerbar` und keinen Satz `Monoton` aus `Grundlagen.WertungSchnittstelle` (AGENTS.md 3.2).
 * Die Tatbestände „Mittelpunkt der Lebensinteressen“ (Z 2) und „rechtmäßiger Aufenthalt“ (Z 6) im Einzelnen; Z 2
   ist eine Wertung (`Wertung`), Z 6 eine festgestellte Tatsache; § 2 Abs 1 letzter Satz (Verweis auf § 2 Abs 1
   letzter Absatz KBGG).
@@ -519,6 +527,13 @@ theorem geringer_ueberhang_schadet_nicht :
     Familienzeit.pruefen ⟨0, 33, false, .offen, .rueckkehr⟩ 0 31 = .offen ∧
     Familienzeit.pruefen ⟨0, 30, false, .offen, .rueckkehr⟩ 0 31 = .ja ∧
     Familienzeit.pruefen ⟨0, 30, false, .ja, .rueckkehr⟩ 3 28 = .offen := by decide
+
+/-- § 2 Abs 4: Schädliche Einkünfte in der Unterbrechung (andere Erwerbstätigkeit, Leistungen aus der
+    Arbeitslosenversicherung, Entgeltfortzahlung wegen Krankheit) schließen die Familienzeit aus, auch wenn die
+    Unterbrechung den ganzen Bezug deckt. -/
+theorem schaedliche_einkuenfte_schliessen_aus :
+    Familienzeit.pruefen ⟨0, 30, true, .ja, .rueckkehr⟩ 0 31 = .nein ∧
+    Familienzeit.pruefen ⟨0, 30, false, .ja, .rueckkehr⟩ 0 31 = .ja := by decide
 
 /-- RS0133930, RS0134454 (ausgewiesen: das Ergebnis hängt nach der Definition nicht vom Anschluss ab): Karenz
     nach dem VKG oder ein neuer Dienstgeber im Anschluss ändern nichts. -/
@@ -821,6 +836,12 @@ theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) :
 def nachWortlaut (tage : List Bool) : Nat :=
   if tage.all id && dauerZulaessig tage.length then tage.length else 0
 
+/-- Auch wenn an jedem Tag alle Voraussetzungen bestehen, gibt der Wortlaut nichts für eine Dauer außerhalb von 28
+    bis 31 Tagen (27 und 32 Tage), wohl für 28. -/
+theorem nachWortlaut_dauer_grenzen :
+    nachWortlaut (List.replicate 27 true) = 0 ∧ nachWortlaut (List.replicate 28 true) = 28 ∧
+    nachWortlaut (List.replicate 32 true) = 0 := by decide
+
 /-- Nach RS0133955: für die Tage, an denen alle Voraussetzungen erfüllt sind. -/
 def nachRS0133955 (tage : List Bool) : Nat := tage.count true
 
@@ -921,5 +942,13 @@ theorem pruefen_gruende :
     pruefen { v with vorbeschaeftigung := ⟨15, false, .keine⟩ } = .keinAnspruch .keineVorbeschaeftigung ∧
     pruefen { v with mittelpunkt := .offen } = .offen ∧
     pruefen { v with familienzeit := ⟨5, 37, false, .offen, .rueckkehr⟩ } = .offen := by decide
+
+/-- Eine offene Einordnung der Leistung aus der Arbeitslosenversicherung (`andere`) macht das Ergebnis offen; steht
+    schon fest, dass die Lücke über 14 Tage liegt, ist es nein, nicht offen (feststehend schlägt offen). -/
+theorem pruefen_offen_vorbeschaeftigung :
+    let v := beispiel (List.replicate 31 .gemeinsamerHaushalt)
+    pruefen { v with vorbeschaeftigung := ⟨0, false, .andere⟩ } = .offen ∧
+    pruefen { v with vorbeschaeftigung := ⟨15, false, .andere⟩ } = .keinAnspruch .keineVorbeschaeftigung := by
+  decide
 
 end AustrianLawLean.FamZeitbG.Anspruch

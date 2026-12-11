@@ -264,4 +264,8 @@ theorem ersatz_grenzen :
     ersatzZulaessig 170097 85048 false = true ∧ ersatzZulaessig 170097 85049 false = false ∧
     ersatzZulaessig 170097 170097 true = true ∧ ersatzZulaessig 170097 170098 true = false := by decide
 
+/-- § 7 Abs 2 bei geradem Bezug (1 700,96 Euro): genau die Hälfte, 850,48 Euro, ist zulässig, 850,49 Euro nicht. -/
+theorem ersatz_grenze_gerade :
+    ersatzZulaessig 170096 85048 false = true ∧ ersatzZulaessig 170096 85049 false = false := by decide
+
 end AustrianLawLean.FamZeitbG.Hoehe
