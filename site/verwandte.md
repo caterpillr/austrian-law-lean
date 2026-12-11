@@ -333,4 +333,5 @@ Teil aus der README von eu-law-lean.
   [Schweiz](https://github.com/swissspidy/lean-ch-law),
   [Schweden](https://github.com/GustavFredrikson/lean-swedish-law),
   [Polen](https://github.com/tajo48/lean-pl-konstytucja) (Verfassung),
-  [Spanien](https://github.com/alektebel/boe2lean).
+  [Spanien](https://github.com/alektebel/boe2lean),
+  [Ungarn](https://github.com/szilagyipal/lean-hungarian-law) (2 048 Gesetze, reine Struktur- und Verweisprüfung nach dem Vorbild von Kanada, mit native_decide und ohne Normtexte oder Semantik; README und HuLaw/Basic.lean gelesen, Stand 11. 12. 2026).
