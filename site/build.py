@@ -22,6 +22,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
+* `<!-- GRUNDRECHTE_ZAEHLUNG -->`, `<!-- GRUNDRECHTE_SCHABLONEN -->`, `<!-- GRUNDRECHTE_KATALOGE -->`: Zählung und
+  Lückenliste, Prüfschablonen und die Tabellen je Katalog der Seite „Grundrechte“ aus `site/grundrechte.json`
+  (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`),
 * `<!-- STAND -->`: der Rechtsstand aus `stand.json`.
 
 Verweise auf die API: Jeder Name einer Lean-Deklaration oder eines Moduls, der im Text in Code-Schrift steht
@@ -66,6 +69,7 @@ SEITEN = [
     ("site/start.md", "index.html", "Start"),
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
+    ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
@@ -77,7 +81,7 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -856,7 +860,8 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
         kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
-                          "rel_url": rel_url, "md": md})
+                          "rel_url": rel_url, "md": md,
+                          "quellen_dateien": [q.relative_to(ROOT).as_posix() for q in e["quellen"]]})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
@@ -1186,6 +1191,44 @@ def ausprobieren_ersetzen(text: str, ausgaben: Path | None) -> str:
     return text.replace("<!-- AUSPROBIEREN_MEIN_AUSGABE -->", code_block(mein, "text"))
 
 
+def grundrechte_bloecke(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> dict[str, str]:
+    """Die drei Blöcke der Seite „Grundrechte“ (`site/grundrechte.json`, Erzeugung in `tools/grundrechte_karte.py`).
+    Links auf Fragen, Fälle und Praxisfälle zeigen auf die Unterseiten, die dieser Bau erzeugt; ein Ziel, das es
+    nicht gibt, bricht den Bau ab."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import grundrechte_karte as gk
+    ziele = {"fragen": {}, "faelle": {}, "praxisfaelle": {}}
+    for e in fragen:
+        for q in e.get("quellen_dateien", []):
+            ziele["fragen"].setdefault(q.removeprefix("AustrianLawLean/"), e["rel_url"])
+    for art, liste in (("faelle", faelle), ("praxisfaelle", praxisfaelle)):
+        for e in liste:
+            ziele[art][e["quelle_datei"].removeprefix("AustrianLawLean/")] = e["rel_url"]
+
+    class BauUrls(gk.Urls):
+        def _ziel(self, art: str, datei: str, standard: str) -> str:
+            return ziele[art].get(datei, standard)
+
+        def fall(self, datei: str) -> str:
+            return self._ziel("faelle", datei, super().fall(datei))
+
+        def praxisfall(self, datei: str) -> str:
+            return self._ziel("praxisfaelle", datei, super().praxisfall(datei))
+
+        def fragen(self, datei: str) -> str:
+            return self._ziel("fragen", datei, super().fragen(datei))
+
+    urls = BauUrls()
+    bloecke = {"ZAEHLUNG": gk.seite_zaehlung(urls), "SCHABLONEN": gk.seite_schablonen(urls),
+               "KATALOGE": gk.seite_kataloge(urls)}
+    vorhanden = {e["rel_url"] for liste in (fragen, faelle, praxisfaelle) for e in liste}
+    for text in bloecke.values():
+        for h in re.findall(r'href="((?:fragen|faelle|praxisfaelle)/[^"#]+)', text):
+            if h not in vorhanden:
+                API_FEHLER.append(f"grundrechte.md: Link auf eine Seite, die es nicht gibt: {h}")
+    return bloecke
+
+
 def umfang_karte_block() -> str:
     """Interaktive Karte (Treemap) aller geltenden RIS-Dokumente je Gesetz; Daten aus `site/umfang.json`
     (`tools/ris_umfang.py`) und `stand.json`; Zeichnung in `tools/umfang_karte.py`."""
@@ -1264,6 +1307,9 @@ def main() -> None:
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
         text = text.replace("<!-- STEUERN -->", steuern_tabellen)
+        if "<!-- GRUNDRECHTE_" in text:
+            for name, block in grundrechte_bloecke(fragen, faelle, praxisfaelle).items():
+                text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         text = ausprobieren_ersetzen(text, a.ausprobieren)

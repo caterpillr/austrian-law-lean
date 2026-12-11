@@ -135,6 +135,21 @@ def fehlende_nummern(dateien: list[str]) -> list[str]:
     return sorted(n for n in nummern if f'"{n}"' not in stand)
 
 
+def grundrechte_hinweis(dateien: list[str]) -> None:
+    """Nur ein Hinweis (ändert nichts, beeinflusst den Rückgabewert nicht): neue Dateien in den Grundrechte-Verzeichnissen,
+    die die Karte `site/grundrechte.json` noch nicht kennt."""
+    try:
+        sys.path.insert(0, str(ROOT / "tools"))
+        import grundrechte_karte
+        fehlen = grundrechte_karte.unbekannte_dateien(dateien)
+    except Exception as e:  # die Karte ist optional
+        print("HINWEIS: Karte Grundrechte nicht geprüft:", e)
+        return
+    for f in fehlen:
+        print(f"HINWEIS: {f} steht nicht in site/grundrechte.json (Karte Grundrechte; Zeile ergänzen, "
+              "dann python3 tools/grundrechte_karte.py --pruefen)")
+
+
 def main(argv: list[str]) -> int:
     if not argv:
         print(__doc__)
@@ -154,6 +169,7 @@ def main(argv: list[str]) -> int:
     fehlt = fehlende_nummern(dateien)
     for n in fehlt:
         print("FEHLT in stand.json:", n)
+    grundrechte_hinweis(dateien)
     return 1 if fehlt else 0
 
 
