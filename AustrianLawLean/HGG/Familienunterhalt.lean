@@ -129,10 +129,10 @@ oder die Frist des § 23 Abs 2 aus.
   VwGH hob die Entscheidung auf, weil der Tag der Offerte nicht festgestellt war; das Beispiel `vwgh_offerte_beide_varianten`
   rechnet mögliche Tage (**Anwendung**, keine Entscheidung des VwGH). Die Entscheidung betrifft eine Mietwohnung; für den Kauf
   ist die Regel eine **Analogie**.
-* **VwGH 9. 2. 2015, 2013/11/0096** (ECLI:AT:VWGH:2015:2013110096.X01): „Der Zweck der Wohnkostenbeihilfe liegt darin, dem
+* **VwGH 9. 2. 2015, 2013/11/0096** (Entscheidung ECLI:AT:VWGH:2015:2013110096.X00, Rechtssatz .X01): Rechtssatz: „Der Zweck der Wohnkostenbeihilfe liegt darin, dem
   Präsenzdienst(Zivildienst-)leistenden die Beibehaltung seiner Wohnung während der Dauer des Dienstes zu sichern“; ein
-  mündlicher Mietvertrag kann den Anspruch tragen, „dies gilt sowohl für Haupt- als auch für Untermietverträge“ (Entscheidung,
-  Punkt 2.1). Die heutige Fassung nennt den Untermieter ausdrücklich (§ 31 Abs 1 Z 1); im Modell `Titel.untermiete`.
+  mündlicher Mietvertrag kann den Anspruch tragen, „dies gilt sowohl für Haupt- als auch für Untermietverträge“ (Entscheidung
+  .X00, Punkt 2.1). Die heutige Fassung nennt den Untermieter ausdrücklich (§ 31 Abs 1 Z 1); im Modell `Titel.untermiete`.
 * **VwGH 23. 9. 2014, 2012/11/0150** (ECLI:AT:VWGH:2014:2012110150.X01), zur Fassung bis 2019: „Die für die Erlangung der
   Wohnkostenbeihilfe erforderliche "eigene Wohnung" im Sinne des § 31 Abs. 1 erster Satz und Abs. 2 HGG 2001 setzt eine
   abgeschlossene Einheit von Räumlichkeiten, in denen ein selbständiger Haushalt geführt wird, voraus“ […] „Diese
@@ -144,7 +144,8 @@ oder die Frist des § 23 Abs 2 aus.
   Wohn- und Wirtschaftsgemeinschaft“ […] „voraus“. Ob ein gemeinsamer Haushalt besteht, ist im Modell keine Rechnung, sondern
   die Wahl des Falls in `Ausmass`.
 * **VwGH 29. 9. 2005, 2003/11/0164** (ECLI:AT:VWGH:2005:2003110164.X01): Familienunterhalt und Wohnkostenbeihilfe gebühren nur
-  Personen, die Präsenz- oder Ausbildungsdienst leisten; der Rechtssatz stützt das auf § 23 Abs 1, „der die Gewährung von
+  Personen, die Präsenz- oder Ausbildungsdienst leisten; der Rechtssatz stützt das auf § 1 Abs 1 und § 2 Abs 2 Z 3 und
+  ergänzend auf § 23 Abs 1, „der die Gewährung von
   Familienunterhalt und Wohnkostenbeihilfe nur für die Dauer des dort näher bezeichneten Wehrdienstes vorsieht“ (der Wortlaut
   des § 23 Abs 1: „für die Dauer eines solchen Wehrdienstes“). Bestätigt den Wortlaut; Quelle, kein eigener Satz.
 
@@ -160,7 +161,8 @@ Räumlichkeiten, die eine abgeschlossene Einheit bilden und in denen der Anspruc
 führt.“ (`NOR40113026`); dazwischen, vom 1. 12. 2019 bis 31. 12. 2022, galt ohne abgeschlossene Einheit nur als eigene
 Wohnung, was der Anspruchsberechtigte „als Eigentümer oder Miteigentümer oder Hauptmieter bewohnt, jeweils mit weiteren
 Personen als Miteigentümer oder Haupt- oder Untermieter oder sonstigen Personen, die sich an den Haushaltskosten beteiligen“
-(`NOR40218287`); der Untermieter einer Wohngemeinschaft ist erst seit 1. 1. 2023 genannt.
+(`NOR40218287`); diese Fassung nennt Untermieter nur als Mitbewohner eines Eigentümers oder Hauptmieters, als Rechtsgrund des
+Anspruchsberechtigten selbst ist die Untermiete erst seit 1. 1. 2023 genannt.
 
 **Rechtsprechung:** VwGH 23. 9. 2014, 2012/11/0150: „Diese Voraussetzungen fehlen jedenfalls dann, wenn Küche, Bad und WC von
 verschiedenen Personen (Mitbewohnern bzw. Haupt- und Untermieter) gemeinsam benützt werden, selbst wenn diese - nach ihrem
@@ -169,7 +171,8 @@ Wohnkostenbeihilfe). Eine Entscheidung zur Fassung ab 2023 wurde unter den 31 Tr
 
 **Modell:** folgt dem heutigen Wortlaut: Wer als Untermieter in einer gemeinsam genutzten Wohnung wohnt, hat eine eigene Wohnung,
 die Kosten werden anteilig abgegolten (§ 31 Abs 3 vorletzter Satz). `spannung_untermiete_wohngemeinschaft` zeigt den
-Sachverhalt von 2012/11/0150 nach beiden Fassungen: früher keine eigene Wohnung, heute Anspruch. Die abgeschlossene Einheit
+Sachverhalt von 2012/11/0150 nach beiden Fassungen: früher keine eigene Wohnung, heute Anspruch (unter der Annahme, dass es
+nicht die Wohnung ist, in der er mit 14 gemeldet war; der Sachverhalt sagt das nicht). Die abgeschlossene Einheit
 kommt im heutigen Wortlaut nur noch in der Ausnahme des Abs 2 Z 2 (Wohnung, in der man mit 14 gemeldet war) vor.
 
 ## Befunde
@@ -177,25 +180,32 @@ kommt im heutigen Wortlaut nur noch in der Ausnahme des Abs 2 Z 2 (Wohnung, in d
 * **Ein Tag zu spät kostet fast vier Monate (`antrag_grenze`, `verspaetet_monatserster`, `verspaetet_nach_antrag`):** Wer am
   6. 7. 2026 einrückt und den Antrag am 6. 10. 2026 stellt, bekommt Familienunterhalt oder Wohnkostenbeihilfe ab dem 6. 7. 2026;
   wer ihn am 7. 10. 2026 stellt, erst ab 1. 11. 2026 (§ 23 Abs 2). Bei einem Grundwehrdienst bis 5. 1. 2027 bleiben dann zwei
-  Monate und fünf Tage. Dieselbe Regel gilt für Änderungen während des Dienstes (§ 24 Abs 3, `gleiche_regel_bei_aenderung`).
+  Monate und fünf Tage. Die beiden allgemeinen Sätze sind *ausgewiesen*: Sie folgen unmittelbar aus `folgemonatserster`
+  (der Befund ist die Grenze an einem Tag, die von Lesart (1) abhängt). Dieselbe Regel gilt nach dem Wortlaut des § 24 Abs 3
+  für Änderungen während des Dienstes (`gleiche_regel_bei_aenderung` zeigt nur, dass beide Definitionen gleich gebaut sind).
 * **Partner und drei Kinder sind genau die Obergrenze (`partner_drei_kinder_genau_achtzig`, `viertes_kind_bringt_nichts`,
   `hoechstens_achtzig`):** Für jede Bemessungsgrundlage ergeben Ehegatte (50 vH) und drei Kinder im Haushalt (je 10 vH) genau
-  80 vH; ein viertes Kind ändert den Familienunterhalt nicht mehr, weil § 30 Abs 4 auf 80 vH kürzt. Der Familienunterhalt
+  80 vH (*ausgewiesen*: die Rechnung 50 + 3 · 10 = 80 aus § 30 Abs 1); ein viertes Kind ändert den Familienunterhalt nicht mehr, weil § 30 Abs 4 auf 80 vH kürzt. Der Familienunterhalt
   übersteigt nie 80 vH (kaufmännisch auf Cent gerundet).
 * **Mehr Angehörige im Haushalt geben nie weniger (`mehr_im_haushalt_nie_weniger`):** für jede Bemessungsgrundlage und jede
   Zusammensetzung der übrigen Angehörigen.
-* **Ohne Partner: 40 vH für das erste Kind, mit Mehrkosten bis 60 vH (`alleinerziehend_grenze`):** § 30 Abs 2 erhöht um 30 vH,
-  Abs 3 um die nachgewiesenen Mehrkosten bis zu dem Betrag, der Ehegatte und Kind zustünde.
-* **Wohnkostenbeihilfe ohne Familie: höchstens 507,22 € (`wkb_mindestbemessungsgrundlage_2026`, `wkb_hoechstens_dreissig`):**
-  Wer vor dem Dienst kein Einkommen hatte (Mindestbemessungsgrundlage 1 690,73 €), bekommt ab 1. 7. 2026 höchstens 30 vH,
+* **Ohne Partner: 40 vH für das erste Kind, mit Mehrkosten nach Lesart (4) bis 60 vH (`alleinerziehend_grenze`,
+  `mehrkosten_lesarten`):** § 30 Abs 2 erhöht um 30 vH, Abs 3 um die nachgewiesenen Mehrkosten „bis zur Höhe jenes Betrages,
+  der dem Ehegatten und den Kindern zusammen zustehen würde“. Das Modell begrenzt den erhöhten Anspruch auf diesen Betrag
+  (60 vH bei einem Kind); nach der Gegenlesart sind die Mehrkosten selbst bis zu diesem Betrag zu ersetzen (dann bis zur Grenze
+  von 80 vH des Abs 4). Bei 1 000 € Bemessungsgrundlage, einem Kind und 300 € Mehrkosten: 600 € gegen 700 €.
+* **Wohnkostenbeihilfe ohne Familie: höchstens 30 vH der Bemessungsgrundlage, ohne Einkommen also 507,22 €
+  (`wkb_mindestbemessungsgrundlage_2026`, `wkb_hoechstens_dreissig`):** Wer vor dem Dienst kein Einkommen hatte (Mindestbemessungsgrundlage 1 690,73 €), bekommt ab 1. 7. 2026 höchstens 30 vH,
   507,22 € im Monat; Kosten von 507,21 € werden voll ersetzt, ab 507,23 € nur 507,22 €.
-* **Familienunterhalt und Wohnkostenbeihilfe zusammen höchstens die Bemessungsgrundlage (`wkb_mit_unterhalt_gedeckelt`):** Im
-  Fall des § 32 Abs 3 kürzt die Wohnkostenbeihilfe, was der Familienunterhalt schon ausschöpft.
-* **Die Offerte entscheidet, nicht der spätere Mietvertrag (`vwgh_offerte_entscheidet`, `vwgh_offerte_beide_varianten`):**
-  siehe Rechtsprechung.
+* **Familienunterhalt und Wohnkostenbeihilfe zusammen höchstens die Bemessungsgrundlage (`wkb_mit_unterhalt_gedeckelt`,
+  `wkb_und_familienunterhalt`):** Im Fall des § 32 Abs 3 kürzt die Wohnkostenbeihilfe, was der Familienunterhalt schon
+  ausschöpft; für jede Bemessungsgrundlage, alle Kosten und alle Angehörigen auch nach dem Runden.
+* **Liegt die Offerte vor der Einberufung, entscheidet sie, nicht der spätere Mietvertrag (`vwgh_offerte_entscheidet`,
+  `vwgh_offerte_beide_varianten`):** siehe Rechtsprechung. Ein Vertrag vor der Einberufung genügt im Modell ebenso (Lesart (7));
+  eine Eingabe mit einer Offerte nach einem früheren Vertrag ist widersprüchlich und wird nicht abgefangen.
 * **Der Offen-Ausgang ist ehrlich (`anspruch_monoton_exakt`, `feststehend_vor_offen`):** Für alle Tatsachen ist die Prüfung dem
   Grunde nach monoton in der einen Wertung (abgeschlossene Einheit, § 31 Abs 2 Z 2), und „offen“ kommt genau dann heraus, wenn
-  die beiden Entscheidungen der Wertung verschieden ausgehen. Ein feststehender Mangel schlägt die offene Wertung.
+  zwei Entscheidungen der Wertung verschieden ausgehen (`anspruch_offen_gdw`). Ein feststehender Mangel schlägt die offene Wertung.
 * **Auszahlung am 15., sonst davor (`auszahlungstag_beispiele`):** Der 15. 8. 2026 ist ein Samstag und Feiertag, ausgezahlt wird
   am 14. 8. 2026; der 15. 11. 2026 ist ein Sonntag, ausgezahlt wird am 13. 11. 2026.
 
@@ -207,14 +217,19 @@ rechtzeitig beantragt, hat den Anspruch ab dem Antritt (§ 23 Abs 1 „für die 
 Die sonstigen Bezüge werden für ein Jahr mit dem Monatsbezug verglichen; ohne sonstige Bezüge gibt es keinen Zuschlag
 („allfälligen Zuschlägen“ in Abs 1). (4) § 30 Abs 2 erhöht nur, wenn es Personen nach Abs 1 Z 2 gibt (es erhöht
 sich der „für Personen nach Abs. 1 Z 2 insgesamt gebührende Familienunterhalt“). § 30 Abs 3: Die Grenze „jenes Betrages, der dem Ehegatten und den Kindern zusammen
-zustehen würde“ ist 50 vH plus 10 vH je Kind; die Mehrkosten erhöhen also um höchstens 20 vH. (5) § 32 Abs 2: Vermindert wird
+zustehen würde“ ist 50 vH plus 10 vH je Kind, und sie begrenzt den erhöhten Anspruch; die Mehrkosten erhöhen also um
+höchstens 20 vH. Gegenlesart: Sie begrenzt die Mehrkosten selbst (`rohGegenlesart`, `mehrkosten_lesarten`); Materialien
+wurden dazu nicht gelesen. (5) § 32 Abs 2: Vermindert wird
 der „Anspruch nach Abs. 1“, also die Beihilfe selbst (Kosten, höchstens 20 vH), nicht nur die Obergrenze
 (`lesart_verminderung`). (6) „Gesetzlicher Feiertag“ in § 54 Abs 1: die Feiertage des § 7 Abs 2 ARG (`ARG.Feiertage.istFeiertag`;
 **Analogie**, das HGG zählt sie nicht auf). (7) Der Erwerb ist „vor dem Zeitpunkt nach Z 1 eingeleitet“, wenn die Offerte vor
 dem Tag der Erlassung des Einberufungsbefehls liegt; eine Offerte am selben Tag genügt im Modell nicht (der Tag ist nicht
-geteilt). Ein Vertragsabschluss vor diesem Tag leitet den Erwerb ebenso ein (er setzt eine verbindliche Erklärung voraus). (8)
+geteilt). Ist der Bescheid zugestellt worden, rechnen die Beispiele mit dem Tag der Zustellung als Tag der Erlassung. Ein
+Vertragsabschluss vor diesem Tag leitet den Erwerb ebenso ein (er setzt eine verbindliche Erklärung voraus). (8)
 Beträge in Cent, Zwischenwerte in Cent mal Prozent; gerundet wird am Ende kaufmännisch auf Cent (§ 54 Abs 3). (9) § 31 Abs 3
-vorletzter Satz: „die Kosten“ umfassen auch den Grundgebührenpauschbetrag (Z 4); auch er wird anteilig abgegolten. (10) Ein
+vorletzter Satz: „die Kosten“ umfassen auch den Grundgebührenpauschbetrag (Z 4); auch er wird anteilig abgegolten.
+„Allfällige Mieteinnahmen … sind entsprechend abzuziehen“: Das Modell zieht die Mieteinnahmen des Anspruchsberechtigten
+voll vom anteiligen Betrag ab (`kosten`). (10) Ein
 `Anspruch.ja` setzt voraus, dass die Beibehaltung „erforderlich“ ist und die Kosten „nachweislich“ entstehen; beides prüft das
 Modell nicht.
 
@@ -370,20 +385,21 @@ def roh (bg : Nat) (a : Angehoerige) : Nat :=
     Cent gerundet. -/
 def familienunterhalt (bg : Nat) (a : Angehoerige) : Nat := rundeKaufm (min (roh bg a) (80 * bg)) 100
 
-/-- Haushalt mit Ehegatten (oder eingetragenem Partner) und `n` Kindern, sonst niemand. -/
-def mitPartner (n : Nat) : Angehoerige := ⟨true, n, [], false, 0⟩
+/-- Beispiel: Haushalt mit Ehegatten (oder eingetragenem Partner) und `n` Kindern, sonst niemand (keine Person außerhalb, kein
+    Fall des § 30 Abs 3, keine Mehrkosten). -/
+def beispielMitPartner (n : Nat) : Angehoerige := ⟨true, n, [], false, 0⟩
 
 /-- **Befund:** Für jede Bemessungsgrundlage ergeben Ehegatte und drei Kinder im Haushalt genau 80 vH. -/
-theorem partner_drei_kinder_genau_achtzig (bg : Nat) : roh bg (mitPartner 3) = 80 * bg := by
-  simp [roh, mitPartner]
+theorem partner_drei_kinder_genau_achtzig (bg : Nat) : roh bg (beispielMitPartner 3) = 80 * bg := by
+  simp [roh, beispielMitPartner]
   omega
 
 /-- **Befund:** Ein viertes Kind ändert den Familienunterhalt nicht mehr (für jede Bemessungsgrundlage). -/
 theorem viertes_kind_bringt_nichts (bg : Nat) :
-    familienunterhalt bg (mitPartner 4) = familienunterhalt bg (mitPartner 3) := by
+    familienunterhalt bg (beispielMitPartner 4) = familienunterhalt bg (beispielMitPartner 3) := by
   simp only [familienunterhalt]
   have h3 := partner_drei_kinder_genau_achtzig bg
-  have h4 : roh bg (mitPartner 4) = 90 * bg := by simp [roh, mitPartner]; omega
+  have h4 : roh bg (beispielMitPartner 4) = 90 * bg := by simp [roh, beispielMitPartner]; omega
   rw [h3, h4]
   congr 1
   omega
@@ -403,11 +419,34 @@ theorem mehr_im_haushalt_nie_weniger (bg : Nat) (a : Angehoerige) :
       simp [roh, hn, Nat.mul_add] <;> omega
   omega
 
+/-- Die Gegenlesart zu § 30 Abs 3 (Lesart (4)): Die nachgewiesenen Mehrkosten sind selbst bis zu dem Betrag zu ersetzen, der
+    dem Ehegatten und den Kindern zusammen zustünde (50 vH plus 10 vH je Kind); die Grenze von 80 vH des Abs 4 bleibt. Nicht das
+    Modell. -/
+def rohGegenlesart (bg : Nat) (a : Angehoerige) : Nat :=
+  (if a.partner then 50 * bg else 0) +
+  10 * bg * a.imHaushalt +
+  (if !a.partner && 0 < a.imHaushalt then 30 * bg else 0) +
+  (if !a.partner && 0 < a.imHaushalt && a.nurKinderAlleinVerpflichtet then
+    min (100 * a.mehrkosten) ((50 + 10 * a.imHaushalt) * bg) else 0) +
+  (a.ausserhalb.map fun u => min (100 * u) (20 * bg)).sum
+
+/-- Familienunterhalt nach der Gegenlesart (Vergleich, nicht das Modell). -/
+def familienunterhaltGegenlesart (bg : Nat) (a : Angehoerige) : Nat :=
+  rundeKaufm (min (rohGegenlesart bg a) (80 * bg)) 100
+
+/-- Lesart (4) macht einen Unterschied: Bemessungsgrundlage 1 000 €, ein Kind im Haushalt, kein Partner, 300 € Mehrkosten:
+    nach dem Modell 600 €, nach der Gegenlesart 700 €; bei 200 € Mehrkosten gehen beide gleich aus (600 €). -/
+theorem mehrkosten_lesarten :
+    familienunterhalt 100000 ⟨false, 1, [], true, 30000⟩ = 60000 ∧
+    familienunterhaltGegenlesart 100000 ⟨false, 1, [], true, 30000⟩ = 70000 ∧
+    familienunterhalt 100000 ⟨false, 1, [], true, 20000⟩ =
+      familienunterhaltGegenlesart 100000 ⟨false, 1, [], true, 20000⟩ := by decide
+
 /-- Beispiele mit der Mindestbemessungsgrundlage 2026 (1 690,73 €): Ehegatte und ein Kind 60 vH = 1 014,44 €; drei Kinder mit
     Ehegatten 80 vH = 1 352,58 €. -/
 theorem familienunterhalt_beispiele :
-    familienunterhalt 169073 (mitPartner 1) = 101444 ∧ familienunterhalt 169073 (mitPartner 3) = 135258 ∧
-    familienunterhalt 169073 (mitPartner 4) = 135258 := by decide
+    familienunterhalt 169073 (beispielMitPartner 1) = 101444 ∧ familienunterhalt 169073 (beispielMitPartner 3) = 135258 ∧
+    familienunterhalt 169073 (beispielMitPartner 4) = 135258 := by decide
 
 /-- **Befund, Grenze beidseitig (§ 30 Abs 2 und 3):** Ohne Partner, ein Kind im Haushalt, Bemessungsgrundlage 1 000 €: 40 vH =
     400 €; mit 200 € Mehrkosten 600 € (= Ehegatte und Kind, 60 vH); mit 200,01 € Mehrkosten weiter 600 €. Ohne die
@@ -484,6 +523,17 @@ theorem wkb_mindestbemessungsgrundlage_2026 :
     Bemessungsgrundlage. -/
 theorem wkb_mit_unterhalt_gedeckelt (bg k fu : Nat) (h : fu ≤ bg) :
     min (min (100 * k) (30 * bg)) (100 * bg - 100 * fu) + 100 * fu ≤ 100 * bg := by
+  omega
+
+/-- **Befund (§ 32 Abs 3 Satz 2), nach dem Runden:** Für jede Bemessungsgrundlage, alle Kosten und alle Angehörigen ergeben
+    der Familienunterhalt und die Wohnkostenbeihilfe ohne Familie im Haushalt zusammen höchstens die Bemessungsgrundlage. -/
+theorem wkb_und_familienunterhalt (bg k : Nat) (a : Angehoerige) :
+    familienunterhalt bg a + wohnkostenbeihilfe bg k (.ohneHaushalt (familienunterhalt bg a)) ≤ bg := by
+  have h1 := hoechstens_achtzig bg a
+  have h2 := rundeKaufm_mono (min (min (100 * k) (30 * bg)) (100 * bg - 100 * familienunterhalt bg a))
+    (100 * bg - 100 * familienunterhalt bg a) 100 (Nat.min_le_right _ _)
+  simp only [wohnkostenbeihilfe]
+  unfold rundeKaufm at h1 h2 ⊢
   omega
 
 /-- Beispiel: Vier Kinder außerhalb des Haushalts mit je 20 vH Unterhalt (Bemessungsgrundlage 1 000 €) schöpfen 80 vH aus; von
@@ -635,7 +685,8 @@ theorem vwgh_offerte_entscheidet (e d : Datum) (w : Wohnung) (h : lt d e = true)
 
 /-- **Anwendung von Ra 2020/11/0191:** Einberufungsbefehl zugestellt am 27. 5. 2020; die Wohnung wurde erst danach bezogen
     (Mietbeginn 1. 7. 2020, Meldung 3. 7. 2020, schriftlicher Mietvertrag 7. 7. 2020). War die Offerte am 30. 4. 2020 oder
-    am 26. 5. 2020, besteht ein Anspruch; war sie am 27. 5. 2020 (Tag der Zustellung, Lesart (7)) oder später, keiner. Der VwGH
+    am 26. 5. 2020, besteht ein Anspruch; war sie am 27. 5. 2020 (Tag der Zustellung, als Tag der Erlassung gerechnet,
+    Lesart (7)) oder später, keiner. Der VwGH
     hat den Tag nicht festgestellt, sondern das Erkenntnis aufgehoben. -/
 theorem vwgh_offerte_beide_varianten :
     let w (d : Datum) : Wohnung :=
@@ -678,6 +729,75 @@ theorem anspruch_monoton_exakt (e : Datum) (w : Wohnung) :
     Monoton (fun v => anspruch e { w with abgeschlosseneEinheit := v }) ∧
       Exakt (fun v => anspruch e { w with abgeschlosseneEinheit := v }) :=
   ⟨kern_monoton (mangelVorWertung e w) w.wohnungMit14, kern_exakt (mangelVorWertung e w) w.wohnungMit14⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- **Satz (offen genau bei zwei verschiedenen Entscheidungen):** Die Prüfung dem Grunde nach ist genau dann offen, wenn zwei
+    Entscheidungen der Wertung des § 31 Abs 2 Z 2 zu verschiedenen entschiedenen Ergebnissen führen (aus
+    `anspruch_monoton_exakt` mit `WertungSchnittstelle.offen_gdw`). -/
+theorem anspruch_offen_gdw (e : Datum) (w : Wohnung) (v : Wertung) :
+    anspruch e { w with abgeschlosseneEinheit := v } = .offen ↔
+      ∃ v1 v2 : Wertung, Verfeinerbar.Verfeinert v v1 ∧ Verfeinerbar.Verfeinert v v2 ∧
+        anspruch e { w with abgeschlosseneEinheit := v1 } ≠ .offen ∧
+        anspruch e { w with abgeschlosseneEinheit := v2 } ≠ .offen ∧
+        anspruch e { w with abgeschlosseneEinheit := v1 } ≠ anspruch e { w with abgeschlosseneEinheit := v2 } :=
+  Decidable.not_not.symm.trans
+    (offen_gdw (Verfeinerbar.flach_maximal Anspruch.offen) (anspruch_monoton_exakt e w).1 (anspruch_monoton_exakt e w).2 v)
+
+/-- `anspruch_offen_gdw` an einer Wohnung, in der der Anspruchsberechtigte mit 14 gemeldet war: Bei offener Wertung ist das
+    Ergebnis offen, weil `ja` und `nein` verschieden ausgehen; ohne diesen Umstand ist es auch bei offener Wertung `ja`. -/
+example : anspruch ⟨2026, 5, 4⟩ { musterWohnung with wohnungMit14 := true, abgeschlosseneEinheit := .offen } = .offen ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with wohnungMit14 := true, abgeschlosseneEinheit := .ja } = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with wohnungMit14 := true, abgeschlosseneEinheit := .nein } =
+      .nein .wohnungMit14 ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with abgeschlosseneEinheit := .offen } = .ja := by decide
+
+/-- Die übrigen Rechtsgründe des § 31 Abs 1 Satz 2: Eigentum, ein vergleichbares entgeltliches Rechtsgeschäft und der Heimplatz
+    (Z 2) tragen den Anspruch wie die Hauptmiete. -/
+example : anspruch ⟨2026, 5, 4⟩ { musterWohnung with titel := .eigentum } = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with titel := .vergleichbar } = .ja ∧
+    anspruch ⟨2026, 5, 4⟩ { musterWohnung with titel := .heimplatz } = .ja := by decide
+
+/-- `vwgh_offerte_entscheidet` an der Wohnung aus Ra 2020/11/0191 mit einer Offerte am 26. 5. 2020: Ob der Vertrag am
+    7. 7. 2020 oder gar nicht geschlossen wurde, ändert nichts. -/
+example :
+    anspruch ⟨2020, 5, 27⟩
+        { { musterWohnung with bewohntBeiEinberufung := false } with
+          offerte := some ⟨2020, 5, 26⟩, vertrag := some ⟨2020, 7, 7⟩ } =
+      anspruch ⟨2020, 5, 27⟩
+        { { musterWohnung with bewohntBeiEinberufung := false } with
+          offerte := some ⟨2020, 5, 26⟩, vertrag := none } :=
+  vwgh_offerte_entscheidet _ _ _ (by decide) _
+
+/-! ## Die allgemeinen Sätze an konkreten Zahlen -/
+
+/-- `verspaetet_monatserster` und `verspaetet_nach_antrag`: Antritt 6. 7. 2026, Antrag 7. 10. 2026 (verspätet): Beginn an einem
+    Monatsersten und nach dem Antrag. -/
+example : (anspruchsbeginn ⟨2026, 7, 6⟩ ⟨2026, 10, 7⟩).tag = 1 ∧
+    lt ⟨2026, 10, 7⟩ (anspruchsbeginn ⟨2026, 7, 6⟩ ⟨2026, 10, 7⟩) = true :=
+  ⟨verspaetet_monatserster _ _ (by decide), verspaetet_nach_antrag _ _ (by decide)⟩
+
+/-- `bemessungsgrundlage_im_rahmen` mit der Verordnung 2026 und einem Grundbetrag von 9 000 €. -/
+example : feststellung2026.mindestbemessungsgrundlage ≤ bemessungsgrundlage feststellung2026 (some 900000) ∧
+    bemessungsgrundlage feststellung2026 (some 900000) ≤ feststellung2026.hoechstbemessungsgrundlage :=
+  bemessungsgrundlage_im_rahmen feststellung2026 (by decide) _
+
+/-- `mehr_im_haushalt_nie_weniger` und `hoechstens_achtzig` bei 1 690,73 €: Ehegatte und ein Kind 1 014,44 €, mit einem
+    zweiten Kind 1 183,51 €; höchstens 1 352,58 €. -/
+example : familienunterhalt 169073 (beispielMitPartner 1) ≤ familienunterhalt 169073 (beispielMitPartner 2) ∧
+    familienunterhalt 169073 (beispielMitPartner 2) = 118351 ∧
+    familienunterhalt 169073 (beispielMitPartner 2) ≤ rundeKaufm (80 * 169073) 100 :=
+  ⟨mehr_im_haushalt_nie_weniger _ _, by decide, hoechstens_achtzig _ _⟩
+
+/-- `wkb_hoechstens_zwanzig`, `wkb_hoechstens_dreissig` und `wkb_und_familienunterhalt` bei 2 184,00 € und 700 € Kosten: mit
+    Familie im Haushalt höchstens 436,80 €, ohne Familie höchstens 655,20 €; Ehegatte und ein Kind (1 310,40 €) und die
+    Wohnkostenbeihilfe ohne Familie im Haushalt zusammen nie über 2 184,00 €. -/
+example : wohnkostenbeihilfe 218400 70000 (.mitHaushalt 0) = 43680 ∧
+    wohnkostenbeihilfe 218400 70000 (.mitHaushalt 0) ≤ rundeKaufm (20 * 218400) 100 ∧
+    wohnkostenbeihilfe 218400 70000 (.ohneHaushalt 0) = 65520 ∧
+    wohnkostenbeihilfe 218400 70000 (.ohneHaushalt 0) ≤ rundeKaufm (30 * 218400) 100 ∧
+    familienunterhalt 218400 (beispielMitPartner 1) +
+      wohnkostenbeihilfe 218400 70000 (.ohneHaushalt (familienunterhalt 218400 (beispielMitPartner 1))) ≤ 218400 :=
+  ⟨by decide, wkb_hoechstens_zwanzig _ _ _, by decide, wkb_hoechstens_dreissig _ _ _, wkb_und_familienunterhalt _ _ _⟩
 
 /-! ## Spannung: eigene Wohnung vor 2019 und heute -/
 

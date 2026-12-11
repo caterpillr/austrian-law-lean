@@ -82,8 +82,7 @@ festgestellten Beträge (`feststellung2025`, `feststellung2026`) mit ihrem Stich
 `verordnungen_nachgerechnet` zeigt, dass beide übereinstimmen.
 
 **Beschlossene, nicht kundgemachte Novelle.** Der Nationalrat hat das Wehrdienstreformgesetz (WDRG) beschlossen (740 d.B.
-XXVIII. GP, Beschluss des Nationalrates 236/BNR, nach der Seite des Parlaments am 9. 12. 2026; Text gelesen auf
-parlament.gv.at am 11. 12. 2026); es ist im RIS noch nicht
+XXVIII. GP, Beschluss des Nationalrates; Text gelesen auf parlament.gv.at am 11. 12. 2026); es ist im RIS noch nicht
 kundgemacht (die Fassung vom 1. 1. 2027 ist unverändert). Nach dem Beschluss lautete § 5 Abs 1 neu: „Anspruchsberechtigten,
 die den Grundwehrdienst oder den Wehrdienst als Zeitsoldat leisten, gebührt 1. für jeden Kalendermonat eine Grundvergütung in
 der Höhe von 19,94 vH des Bezugsansatzes und“ […], in Kraft „mit 1. Jänner 2027“ (§ 60 Abs 2y), aber nach dem neuen § 61
@@ -94,23 +93,26 @@ ab; die Novelle ist nicht modelliert (siehe unten).
 ## Rechtsprechung
 
 Abgefragt auf der RIS-Webseite (11. 12. 2026): VwGH, Norm HGG 2001 (89 Treffer, Liste gelesen), eingeschränkt mit den Suchworten
-Familienunterhalt oder Wohnkostenbeihilfe (31 Treffer), und Norm HGG 2001 § 5 (0 Treffer). Unter den Treffern ist keine Entscheidung, die die Hundertsätze der
-§§ 3 und 5 oder die Rundung des § 54 Abs 3 auslegt; die Entscheidungen betreffen den Familienunterhalt und die
-Wohnkostenbeihilfe (siehe `HGG/Familienunterhalt.lean`) und die Entschädigung nach dem 6. Hauptstück (nicht modelliert).
+Familienunterhalt oder Wohnkostenbeihilfe (31 Treffer), und Norm HGG 2001 § 5 (0 Treffer). Zu § 5 gibt es danach keine
+Entscheidung; zu § 3 und § 54 wurde nicht eigens nach Norm gesucht, und die Trefferliste zu HGG 2001 nennt nur Geschäftszahlen
+und Daten (gelesen wurden die Entscheidungen zum Familienunterhalt und zur Wohnkostenbeihilfe, siehe
+`HGG/Familienunterhalt.lean`). Ob eine Entscheidung die Hundertsätze oder die Rundung des § 54 Abs 3 auslegt, ist also nicht
+gefunden, aber nicht ausgeschlossen.
 
 ## Befunde
 
 * **Die Verordnung rechnet das Gesetz exakt nach (`verordnungen_nachgerechnet`, `abrunden_traefe_nicht`):** Die acht im
   Modell geführten Beträge jeder der Verordnungen 2025 und 2026 sind der Hundertsatz des Gesetzes vom jeweiligen Referenzbetrag
-  (dem neunten Feld),
+  (dem ersten Feld, `bezugsansatz`),
   kaufmännisch auf Cent gerundet (§ 54 Abs 3). Mit Abrunden statt Runden käme 2026 bei der Grundvergütung 327,57 € statt
   327,58 € heraus. Der Referenzbetrag 2026 selbst folgt aus der Gehaltstabelle des GehG
   (`bezugsansatz_2026_aus_gehaltstabelle`).
-* **Grundwehrdiener und Zivildiener: derselbe Hundertsatz, verschieden gerundet (`gleicher_hundertsatz_wie_zivildienst`,
+* **Grundwehrdiener und Zivildiener: zusammen derselbe Hundertsatz, verschieden gerundet (`gleicher_hundertsatz_wie_zivildienst`, ausgewiesen als Rechnung,
   `zivildienst_verordnungen`, `zivildiener_hoechstens_zehn_cent_mehr`, `zivildiener_schranken_scharf`):** Monatsgeld
   (8,46 vH) und Grundvergütung (9,3 vH) ergeben zusammen genau die 17,76 vH, die § 25a Abs 2 Z 1 ZDG dem Zivildiener als
   Grundvergütung gibt. Der Grundwehrdiener bekommt jeden Teil kaufmännisch auf Cent gerundet (§ 54 Abs 3 HGG 2001), der
-  Zivildiener den ganzen Betrag auf volle 10 Cent aufgerundet (§ 26 Abs 2 ZDG). Für jeden Referenzbetrag bekommt der
+  Zivildiener den ganzen Betrag auf volle 10 Cent aufgerundet (§ 26 Abs 2 ZDG; Lesart (6): die Verordnung zum ZDG rechnet 17,76 vH
+  vom Referenzbetrag und rundet so auf, belegt an den Verordnungen 2025 und 2026). Für jeden Referenzbetrag bekommt der
   Zivildiener daher zwischen einem Cent weniger und zehn Cent mehr; ab 1. 7. 2026 sind es 625,60 € gegen 625,57 €, 2025 waren
   es 605,60 € gegen 605,58 €. Nach dem beschlossenen, noch nicht kundgemachten Wehrdienstreformgesetz (siehe oben) gälte das
   ab 2027 nur noch für Wehrpflichtige, die vor dem 1. 1. 2027 erstmals für tauglich befunden wurden.
@@ -124,8 +126,8 @@ Wohnkostenbeihilfe (siehe `HGG/Familienunterhalt.lean`) und die Entschädigung n
   Bei einem Grundwehrdienst bis 5. Jänner 2027 berührt die Prämie nach einer Meldung am 31. Oktober 2026 vier Kalendermonate,
   nach einer Meldung am 1. November drei; eine spätere Meldung bringt nie mehr Monate. Ob der Rumpfmonat Jänner voll
   (2 093,68 € für vier Monate) oder nach § 54 Abs 2 anteilig (1 654,68 €) zählt, ist offen (Lesart (5)).
-* **Die Dienstgradzulagen halten den Rahmen des § 4 ein (`dienstgradzulage_im_rahmen`):** In beiden Verordnungen liegt die
-  Zulage des Gefreiten über 2 vH, die des Generals unter 17 vH des Bezugsansatzes, und sie steigt mit dem Dienstgrad.
+* **Die Dienstgradzulagen halten den Rahmen des § 4 ein (`dienstgradzulage_im_rahmen`):** In beiden Verordnungen beträgt die
+  Zulage des Gefreiten mindestens 2 vH, die des Generals höchstens 17 vH des Bezugsansatzes, und sie steigt mit dem Dienstgrad.
 * **Ein Rumpfmonat wird tageweise gerechnet (`anteil_voller_monat`, `anteil_monoton`, `juli_2026_ab_sechstem`):** Nach § 54
   Abs 2 gebührt für jeden Kalendertag der verhältnismäßige Teil; für den ganzen Monat ist das genau der Monatsbetrag, und mehr
   Tage geben nie weniger. Wer am 6. Juli 2026 einrückt, bekommt für Juli 249,93 € Monatsgeld und 274,74 € Grundvergütung.
@@ -136,7 +138,8 @@ Wohnkostenbeihilfe (siehe `HGG/Familienunterhalt.lean`) und die Entschädigung n
 **Annahmen (Lesarten):** (1) Die vier Wochen des § 7 Abs 3 enden am 28. Tag nach dem Tag, an dem die Fahrt beendet wurde; da
 der Anspruch erlischt, wird eine materielle Frist angenommen, die sich nicht nach § 33 Abs 2 AVG auf den nächsten Werktag
 verschiebt. (2) Der Stichtag der Beträge: Die Verordnung 2025 gilt im Modell vom 1. 1. 2025 bis 30. 6. 2026, die Verordnung
-2026 vom 1. 7. 2026 bis 31. 7. 2027 (ihr § 2). Die Verordnung 2026 hebt die Verordnung 2025 nicht ausdrücklich auf; da sie
+2026 vom 1. 7. 2026 bis 31. 7. 2027 (ihr § 2). Die Verordnung 2026 hebt die Verordnung 2025 nicht ausdrücklich auf (anders
+als diese ihre Vorgängerin, BGBl. II Nr. 71/2024, in ihrem § 2 Abs 2); da sie
 die Beträge nur feststellt und die Beträge aus dem Referenzbetrag des GehG folgen, der sich am 1. 7. 2026 änderte
 (Anmerkung zu § 3 Abs 4 GehG, siehe `GehG/Gehaltsschema.lean`), ist das die Lesart. Vor 2025 und nach dem 31. 7. 2027 liefert
 `feststellungAm` `none` (nicht modelliert, nicht „kein Betrag“). (3) § 54 Abs 2 wird je Leistung angewandt und das Ergebnis
@@ -146,7 +149,13 @@ Freiwilligenprämie für Monate vor dem Antritt gebührt nicht („während des 
 Antritts- und Meldemonat. (5) Ob § 54 Abs 2 auch für die Freiwilligen- und die Kaderausbildungsprämie gilt, ist offen: § 5
 Abs 2 gibt sie „für jeden Kalendermonat bis zum Ende des Grundwehrdienstes“ und rechnet nur den Meldemonat ausdrücklich ein,
 und § 11 Abs 1 nennt die Prämien nicht unter den am 15. auszuzahlenden Bezügen. `praemienMonate` zählt die berührten
-Kalendermonate; die anteilige Rechnung des letzten Monats steht daneben (`praemie_rumpfmonat_lesarten`).
+Kalendermonate, Rumpfmonate am Anfang (Antrittsmonat, wenn die Meldung früher war) und am Ende voll; die anteilige Rechnung
+steht daneben (`praemie_rumpfmonat_lesarten`, für den Jänner und den Juli). (6) § 26 Abs 2 ZDG rundet „bei der Berechnung nach
+Abs. 1“, also bei der Feststellung durch Verordnung; dass diese Berechnung 17,76 vH des Referenzbetrags ist und das Ergebnis
+auf volle 10 Cent aufrundet (`zivildienstGrundverguetung`), ist eine Lesart, die beide gelesenen Verordnungen trifft
+(`zivildienst_verordnungen`). (7) Wo der Monatsbezug beide Prämien enthält (`monatsbezug` mit `.freiwilligenUndKader`), ist
+angenommen, dass der Monat in die vorbereitende Milizausbildung fällt; die Kaderausbildungsprämie gebührt nur „für jeden
+Kalendermonat dieser Ausbildung“ (§ 5 Abs 3), nicht für jeden Monat der Freiwilligenprämie.
 
 ## Nicht modelliert
 
@@ -155,6 +164,11 @@ Kalendermonate; die anteilige Rechnung des letzten Monats steht daneben (`praemi
   Dienstgradzulage (sie stehen in einer eigenen Verordnung, die hier nicht gelesen wurde; nur ihre Eurobeträge aus der
   Feststellungsverordnung), Sachleistungen und Entschädigung (3., 4. und 6. Hauptstück).
 * Wann jemand „in Betracht kommt“ (§ 5 Abs 2 und 3): eine Wertung der Behörde, im Modell `Wertung`.
+* Vorausgesetzt und nicht geprüft: der Anwendungsbereich (§ 1: Soldaten im Präsenz- oder Ausbildungsdienst) und § 2 Abs 1
+  und 2 (Ansprüche nur für Zeiten, die in die Dienstzeit einzurechnen sind, mit Maßgaben etwa bei Desertion); die Beispiele
+  rechnen mit einem Grundwehrdienst ohne Unterbrechung. Übergenuss (§ 55), Härteausgleich (§ 56), Verjährung in drei Jahren
+  (§ 56a), In- und Außerkrafttreten (§ 60) und die Übergangsbestimmungen (§ 61, etwa Abs 18: kein rückwirkender Anspruch auf
+  die Freiwilligenprämie nach § 5 Abs 2 in der Fassung ab 1. 1. 2023); alle Beispiele liegen nach dem 1. 1. 2023.
 * Die Höhe der Fahrtkostenvergütung nach der Reisegebührenvorschrift (§ 7 Abs 1 letzter Satz), die Gebiete ohne
   Massenbeförderungsmittel (§ 7 Abs 1 Z 2, § 8 Abs 5), die Netzkarte (§ 8a), der Ersatz nach § 8 Abs 4.
 * Die Novelle durch das Wehrdienstreformgesetz (beschlossen, nicht kundgemacht; siehe oben) und der Wehrdienst als Zeitsoldat.
@@ -370,8 +384,8 @@ inductive Praemien where
   deriving DecidableEq, Repr
 
 /-- Der Monatsbezug eines Grundwehrdieners für einen vollen Kalendermonat (Cent): Monatsgeld (§ 3 Abs 1), Grundvergütung
-    oder im Einsatz die erhöhte Grundvergütung (§ 5 Abs 1 Z 1 und 2), dazu die Prämien (§ 5 Abs 2 und 3). Ohne
-    Dienstgradzulage (§ 4). -/
+    oder im Einsatz die erhöhte Grundvergütung (§ 5 Abs 1 Z 1 und 2), dazu die Prämien (§ 5 Abs 2 und 3; mit
+    `.freiwilligenUndKader` ein Monat der vorbereitenden Milizausbildung, Lesart (7)). Ohne Dienstgradzulage (§ 4). -/
 def monatsbezug (f : Feststellung) (einsatz : Bool) (p : Praemien) : Nat :=
   f.monatsgeld + (if einsatz then f.erhoehteGrundverguetung else f.grundverguetung) +
     (match p with
@@ -388,8 +402,8 @@ theorem monatsbezug_2026 :
     monatsbezug feststellung2026 true .keine = 101338 ∧
     6 * monatsbezug feststellung2026 false .keine = 375342 := by decide
 
-/-- Der Einsatz bringt nie weniger, wenn die erhöhte Grundvergütung nicht kleiner ist als die Grundvergütung (in beiden
-    Verordnungen und nach dem Gesetz für jeden Bezugsansatz, weil 20,31 vH mehr ist als 9,3 vH). -/
+/-- Nach dem Gesetz bringt der Einsatz für jeden Bezugsansatz nie weniger, weil 20,31 vH mehr ist als 9,3 vH (für die
+    Beträge der Verordnungen folgt das mit `verordnungen_nachgerechnet`, siehe das Beispiel unten). -/
 theorem einsatz_nie_weniger (r : Nat) (p : Praemien) :
     monatsbezug (ausGesetz r) false p ≤ monatsbezug (ausGesetz r) true p := by
   simp only [monatsbezug, ausGesetz, betrag, rundeKaufm, satzGrundverguetung, satzErhoehteGrundverguetung,
@@ -428,12 +442,14 @@ def monatsNr (d : Datum) : Nat := d.jahr * 12 + d.monat
 
 /-- § 5 Abs 2 Satz 1 und 2: Zahl der Kalendermonate, die die Freiwilligenprämie berührt, Grundwehrdienst von `antritt` bis
     `ende`, Meldung am Tag `meldung`. Gezählt wird ab dem späteren von Antritts- und Meldemonat (der Monat der Meldung zählt
-    mit, Lesart (4)) bis zum Monat des Endes. Ob ein Rumpfmonat voll zählt, ist offen (Lesart (5)). -/
+    mit, § 5 Abs 2 Satz 2; Monate vor dem Antritt nicht, Lesart (4)) bis zum Monat des Endes. Ob ein Rumpfmonat voll zählt,
+    ist offen (Lesart (5)). -/
 def praemienMonate (antritt ende meldung : Datum) : Nat :=
   monatsNr ende + 1 - max (monatsNr antritt) (monatsNr meldung)
 
 /-- **Befund:** Grundwehrdienst vom 6. 7. 2026 bis 5. 1. 2027. Meldung am 31. 10. 2026: vier berührte Monate (Oktober bis
-    Jänner); Meldung am 1. 11. 2026: drei. Meldung vor dem Antritt: sieben (Juli bis Jänner, Juli und Jänner nur zum Teil). -/
+    Jänner); Meldung am 1. 11. 2026: drei. Meldung vor dem Antritt: sieben berührte Monate (Juli bis Jänner; Juli und Jänner
+    nur zum Teil, beide voll gezählt, Lesart (5)). -/
 theorem praemie_meldung_monatsende :
     praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 10, 31⟩ = 4 ∧
     praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 11, 1⟩ = 3 ∧
@@ -470,15 +486,19 @@ def steigend : List Nat → Bool
   | a :: b :: rest => decide (a < b) && steigend (b :: rest)
   | _ => true
 
-/-- **Befund:** Beide Verordnungen halten den Rahmen des § 4 ein (Gefreiter 80,31 € ≥ 70,45 €, General 587,53 € ≤ 598,80 € im
+/-- **Befund:** Beide Verordnungen halten den Rahmen des § 4 ein (Gefreiter 80,31 € ≥ 70,45 €, General 587,53 € ≤ 17 vH = 598,7995 € im
     Jahr 2026), und die Zulagen steigen mit dem Dienstgrad (das verlangt § 4 nicht ausdrücklich). -/
 theorem dienstgradzulage_im_rahmen :
     imRahmen 352235 dienstgradzulagen2026 = true ∧ imRahmen 340983 dienstgradzulagen2025 = true ∧
     steigend dienstgradzulagen2026 = true ∧ steigend dienstgradzulagen2025 = true := by decide
 
-/-- Gegenprobe: Läge die Zulage des Gefreiten 2026 einen Cent unter 2 vH (70,44 €), wäre der Rahmen verletzt. -/
+/-- Gegenprobe an beiden Grenzen: Läge die Zulage des Gefreiten 2026 einen Cent unter 2 vH (70,44 €), wäre der Rahmen
+    verletzt, mit 70,45 € nicht; läge die des Generals bei 598,80 € (über 17 vH = 598,7995 €), wäre er verletzt, mit
+    598,79 € nicht. -/
 example : imRahmen 352235 (7044 :: dienstgradzulagen2026.tail) = false ∧
-    imRahmen 352235 (7045 :: dienstgradzulagen2026.tail) = true := by decide
+    imRahmen 352235 (7045 :: dienstgradzulagen2026.tail) = true ∧
+    imRahmen 352235 (dienstgradzulagen2026.dropLast ++ [59880]) = false ∧
+    imRahmen 352235 (dienstgradzulagen2026.dropLast ++ [59879]) = true := by decide
 
 /-! ## Rumpfmonate (§ 54 Abs 2 und 3) -/
 
@@ -507,11 +527,14 @@ theorem juli_2026_ab_sechstem :
     anteil feststellung2026.monatsgeld 27 31 = 25954 := by decide
 
 /-- Lesart (5) in Zahlen (2026): Meldung am 31. 10. 2026, Ende am 5. 1. 2027. Zählt der Jänner voll, sind es viermal 523,42 €
-    = 2 093,68 €; zählt er nach § 54 Abs 2 mit 5 von 31 Tagen, sind es dreimal 523,42 € und 84,42 €, zusammen 1 654,68 €. -/
+    = 2 093,68 €; zählt er nach § 54 Abs 2 mit 5 von 31 Tagen, sind es dreimal 523,42 € und 84,42 €, zusammen 1 654,68 €.
+    Ebenso der Antrittsmonat bei einer Meldung vor dem Antritt am 6. 7. 2026: voll 523,42 €, anteilig (26 von 31 Tagen)
+    439,00 €. -/
 theorem praemie_rumpfmonat_lesarten :
     praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 10, 31⟩ * feststellung2026.freiwilligenpraemie = 209368 ∧
     anteil feststellung2026.freiwilligenpraemie 5 31 = 8442 ∧
-    3 * feststellung2026.freiwilligenpraemie + anteil feststellung2026.freiwilligenpraemie 5 31 = 165468 := by decide
+    3 * feststellung2026.freiwilligenpraemie + anteil feststellung2026.freiwilligenpraemie 5 31 = 165468 ∧
+    anteil feststellung2026.freiwilligenpraemie 26 31 = 43900 := by decide
 
 /-! ## Fahrtkosten und Freifahrt (§ 7 Abs 3, § 8 Abs 1 und 2) -/
 
@@ -536,5 +559,35 @@ def vergueteteKilometer (km : Nat) : Nat := min km 320
 /-- Grenze beidseitig: 320 km voll, der 321. km nicht mehr. -/
 theorem vergueteteKilometer_grenze : vergueteteKilometer 320 = 320 ∧ vergueteteKilometer 321 = 320 ∧
     vergueteteKilometer 319 = 319 := by decide
+
+/-! ## Die allgemeinen Sätze an konkreten Zahlen -/
+
+/-- `einsatz_nie_weniger` mit dem Bezugsansatz 2026: Mit `verordnungen_nachgerechnet` gilt es auch für die Beträge der
+    Verordnung (625,57 € ohne, 1 013,38 € mit Einsatz). -/
+example : monatsbezug feststellung2026 false .keine ≤ monatsbezug feststellung2026 true .keine := by
+  rw [← (verordnungen_nachgerechnet).1]
+  exact einsatz_nie_weniger 352235 .keine
+
+/-- `getrennt_gerundet_hoechstens_ein_cent` in beide Richtungen: 2025 ein Cent weniger (`getrennt_gerundet_weicht_ab`); ein
+    Cent mehr etwa bei einem Bezugsansatz von 6 Cent (Rechenbeispiel ohne praktische Bedeutung: 1 + 1 gegen 1 Cent). -/
+example : betrag satzMonatsgeld 6 + betrag satzGrundverguetung 6 = betrag 1776 6 + 1 ∧
+    betrag satzMonatsgeld 340983 + betrag satzGrundverguetung 340983 + 1 = betrag 1776 340983 :=
+  ⟨by decide, by decide⟩
+
+/-- `ohne_meldung_keine_praemie` und `kader_nur_mit_freiwilligen` an einem Grundwehrdiener, der sich nicht meldet, und an einem,
+    dessen Eignung offen ist. -/
+example : freiwilligenpraemie false .ja = .nein ∧ kaderausbildungspraemie (freiwilligenpraemie false .ja) true = .nein ∧
+    kaderausbildungspraemie (freiwilligenpraemie true .offen) true ≠ .ja :=
+  ⟨(ohne_meldung_keine_praemie .ja true).1, (ohne_meldung_keine_praemie .ja true).2, by decide⟩
+
+/-- `praemie_spaeter_nie_mehr` am Grundwehrdienst vom 6. 7. 2026 bis 5. 1. 2027: Meldung am 31. 10. gegen 1. 11. 2026. -/
+example : praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 11, 1⟩ ≤ praemienMonate ⟨2026, 7, 6⟩ ⟨2027, 1, 5⟩ ⟨2026, 10, 31⟩ :=
+  praemie_spaeter_nie_mehr _ _ _ _ (by decide)
+
+/-- `anteil_voller_monat` und `anteil_monoton` mit dem Monatsgeld 2026 im Juli: 31 von 31 Tagen sind 297,99 €, 26 Tage nie
+    mehr als 27. -/
+example : anteil feststellung2026.monatsgeld 31 31 = 29799 ∧
+    anteil feststellung2026.monatsgeld 26 31 ≤ anteil feststellung2026.monatsgeld 27 31 :=
+  ⟨anteil_voller_monat _ _ (by decide), anteil_monoton _ _ _ _ (by decide)⟩
 
 end AustrianLawLean.HGG.Bezuege
