@@ -245,12 +245,11 @@ Nach Nutzen geordnet.
    die geltende Fassung kennt, meldet ihn ohne diese Einschränkung; Übergangsrecht sieht sie nicht. Die Funde einer
    solchen Prüfung sind deshalb Kandidaten, die erst am Übergangsrecht gemessen werden. Anders als in Kanada sind die Verweise im RIS nicht ausgezeichnet; sie müssen aus dem Text
    gelesen werden wie in Italien und in der kanadischen Prüfung des Fließtexts („§ 5 Abs 1 Z 3 des …“, „dieses
-   Bundesgesetzes“, „der vorstehende Absatz“). **Technischer Hinweis für die Umsetzung (aus lean-hungarian-law, HuLaw/Basic.lean):**
-   Statt eine globale Schlüssel-Tabelle als großes Array auszurollen (was bei langen Verweislisten den Speicher sprengt und
-   dort zu native_decide zwang), bildet refOkAt jedes Gesetz als Funktion des Bestimmungs-Index ab (String → Nat → Option String),
-   sodass die Reduktion eines Index die übrigen Bestimmungen nicht mit ausrollt — damit lässt sich eine künftige RIS-Verweisprüfung
-   auch im echten Lean-Kernel ohne native_decide bauen (als Vorarbeit und Brücke zu `Grundlagen.Befund.VerweisInsLeere` samt
-   EPG-Übergangsrechts-Beispiel umgesetzt in `Grundlagen.Verweispruefung`). Das wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
+   Bundesgesetzes“, „der vorstehende Absatz“). **Technischer Hinweis für die Umsetzung (Anregung aus lean-hungarian-law, HuLaw/Basic.lean):**
+   Dort existiert neben der Array-Prüfung auch refOkAt, das jedes Gesetz als Indexfunktion abbildet (String → Nat → Option String),
+   um das Ausrollen unbeteiligter Bestimmungen zu vermeiden (eine Messung an großen RIS-Beständen steht noch aus). Eine erste
+   Vorarbeit mit ehrlichem Ergebnistyp und Brücke zu `Grundlagen.Befund.VerweisInsLeere` samt EPG-Übergangsrechts-Beispiel steht
+   in `Grundlagen.Verweispruefung`. Die RIS-weite Prüfung selbst wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
    Ergebnis als Liste und je Fehler einem Satz.
 2. **Präzision messen und ausweisen.** Für jede maschinelle Prüfung eine geschichtete Zufallsstichprobe mit festem
    Startwert, von Hand beurteilt, Urteile mit Begründung im Repo; erst ab einer gesetzten Schwelle wird eine Klasse
