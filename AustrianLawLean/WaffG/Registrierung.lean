@@ -67,7 +67,9 @@ Abfragen: `ris.py judikatur "WaffG §33" --gericht Vwgh --text` (zwei Treffer) u
   der Erwerb durch Menschen einerseits und der Erwerb durch eine juristische Person andererseits“. Das
   Modell betrifft nur den Erwerb durch einen Menschen; die juristische Person (Registrierung auf einen
   waffenrechtlichen Verantwortlichen, § 33 Abs 1 Satz 2) ist nicht modelliert.
-* Zu § 31 und § 16 Abs 1 wurde nicht abgefragt; das Modell setzt nur den Wortlaut um.
+* Zu § 31 (AP 209c, Gruppe 6): `ris.py judikatur "WaffG §31" --gericht Vwgh --text` (drei Treffer, alle zu § 31 WaffG 1967 und 1986,
+  Ausnahmen für Gewerbetreibende und Sachverständige; keiner zur Eignung der Munition). Zu § 16 Abs 1 wurde nicht abgefragt; das Modell
+  setzt nur den Wortlaut um.
 
 ## Befunde
 
@@ -91,7 +93,10 @@ zählt nicht mit; „nach Ablauf“ heißt, dass die Überlassung ab dem Tag nac
 Ob die Fristregeln des AVG hier gelten, ist nicht entschieden. (2) „Verdoppelt“ in § 16 Abs 1 Satz 2
 heißt: mindestens das Doppelte der zuletzt gemeldeten Anzahl. (3) Ob eine „entsprechende Bewilligung
 zum Besitz“ (§ 33 Abs 5 Z 2) vorliegt, ist ein Parameter; für Kategorie C genügt nach § 11 Abs 1
-regelmäßig die Volljährigkeit (nicht modelliert).
+regelmäßig die Volljährigkeit (nicht modelliert). (4) „Geeignet“ in § 31 Abs 2 (Munition für die
+entsprechende Schusswaffe) wird als technische Passung gelesen (Tatsache, `munitionGeeignet : Bool`), nicht als Wertung; eine
+einschlägige Rechtsprechung des VwGH dazu gibt es nach der Abfrage oben nicht. Wer „geeignet“ als Wertung lesen will, stellt das
+Feld wie die Felder der Gruppe 6 in `WaffG.Dokumente` auf `Wertung` um.
 
 ## Nicht modelliert
 
@@ -198,7 +203,9 @@ structure MunitionErwerber where
   /-- Waffenbesitzkarte oder Waffenpass für Kategorie A oder B, Bewilligung nach § 18 Abs 2 oder
       Registrierungsbestätigung für eine Schusswaffe der Kategorie C (§ 31 Abs 2). -/
   andereUrkunde : Bool := false
-  /-- Die Munition ist für die entsprechende Schusswaffe geeignet (§ 31 Abs 2). -/
+  /-- Die Munition ist für die entsprechende Schusswaffe geeignet (§ 31 Abs 2). Eine technische Tatsache (Kaliber und Bauart passen),
+      keine Wertung: Es gibt weder Ermessen noch Prognose noch Abwägung, die Passung ist am Gegenstand festzustellen. Darum bleibt das Feld
+      ein `Bool` (AP 209c, Gruppe 6, geprüft). Die Voreinstellung `false` heißt nur „nicht festgestellt“; `munitionCErlaubt` ist dann `false`. -/
   munitionGeeignet : Bool := false
   deriving DecidableEq, Repr
 

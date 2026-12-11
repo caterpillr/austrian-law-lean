@@ -58,9 +58,9 @@ open AustrianLawLean.ArbVG.Kuendigungsanfechtung in
 /-- **Frage:** Ich bin seit drei Monaten im Betrieb und wurde gekündigt, weil ich in der Gewerkschaft aktiv bin. Kann ich anfechten, obwohl ich noch keine sechs Monate da bin?
     **Antwort:** Ja. Die Wartezeit von sechs Monaten gilt nur für die Anfechtung wegen Sozialwidrigkeit (§ 105 Abs 3 Z 2 ArbVG); die Anfechtung wegen eines verpönten Motivs (Z 1) hat sie nicht.
     Ich muss das Motiv glaubhaft machen, und die Klage wird abgewiesen, wenn ein anderes, vom Arbeitgeber glaubhaft gemachtes Motiv wahrscheinlicher ist (Abs 5). Das Modell nimmt an, dass das
-    Motiv glaubhaft gemacht ist und kein anderes überwiegt. -/
+    Motiv glaubhaft gemacht ist und kein anderes überwiegt (`anderesMotivWahrscheinlicher := nein`; ohne Angabe wäre es offen). -/
 theorem frage_gewerkschaftsmotiv :
-    ausgang { monateImBetrieb := 3, brStellung := .keineStellungnahme, motiv := some .gewerkschaftTaetigkeit } = .unwirksamWegenMotiv .gewerkschaftTaetigkeit ∧
+    ausgang { monateImBetrieb := 3, brStellung := .keineStellungnahme, motiv := some .gewerkschaftTaetigkeit, anderesMotivWahrscheinlicher := .nein } = .unwirksamWegenMotiv .gewerkschaftTaetigkeit ∧
     sozial { monateImBetrieb := 3, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := .ja } = .wartezeitNichtErfuellt := by
   decide
 

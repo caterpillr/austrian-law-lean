@@ -510,6 +510,27 @@ theorem Monoton.zerlegt {α β γ : Type} [Verfeinerbar α] [Verfeinerbar β] [V
   rw [hfix a a' h]
   exact hg a _ _ (hr a a' h)
 
+/-- **Satz (Exaktheit durch Entscheiden in beide Richtungen, AP 209c Gruppe 7):** Gibt es zu jeder Richtung `pos` eine
+    Verfeinerung `e pos a` der Eingabe, deren Ergebnis das in Richtung `pos` entschiedene Ergebnis von `a` ist
+    (`entscheideWertung (f a) (ofBool pos)`: offen wird `ja` beziehungsweise `nein`, Entschiedenes bleibt), ist `f` exakt.
+    Das ist der Weg für Funktionen, die mehrere Wertungen derselben Eingabe als read-once-Ausdruck verknüpfen (Kleene-„und“,
+    „oder“ und „nicht“ über Tatsachen): `e pos` entscheidet alle offenen Wertungen der Eingabe mit `entscheideWertung`, und
+    `he` folgt aus den Verteilungssätzen `entscheideWertung_und`, `entscheideWertung_oder`, `entscheideWertung_nicht` und
+    `entscheideWertung_ofBool`. Kein Ersatz für Supervaluation: Kommt eine Wertung zweimal vor, gilt `he` nicht
+    (`tertium_nicht_exakt`). -/
+theorem Exakt.entscheide {α : Type} [Verfeinerbar α] {f : α → Wertung} (e : Bool → α → α)
+    (hv : ∀ pos a, Verfeinert a (e pos a))
+    (he : ∀ pos a, f (e pos a) = entscheideWertung (f a) (Wertung.ofBool pos)) : Exakt f := by
+  intro a ho
+  have ho' : f a = .offen := Decidable.of_not_not ho
+  refine ⟨e true a, e false a, hv true a, hv false a, ?_, ?_, ?_⟩
+  · show f (e true a) ≠ .offen
+    rw [he, ho']; decide
+  · show f (e false a) ≠ .offen
+    rw [he, ho']; decide
+  · show ¬ Wertung.Verfeinert (f (e true a)) (f (e false a))
+    rw [he, he, ho']; decide
+
 /-- **Satz (flacher Ergebnistyp aus einer Wertung, monoton und exakt):** Entscheidet ein flacher Ergebnistyp mit Offen-Ausgang `o`
     nach einer Wertung `W a` (`ja`: `X a`, `nein`: `Y a`, `offen`: `o`), ist die Funktion monoton und exakt, sobald
 
