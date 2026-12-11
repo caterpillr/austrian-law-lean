@@ -107,27 +107,33 @@ open FLAG.Kalender FLAG.Familienbeihilfe in
 theorem frage_beihilfe_dritter_geburtstag_ende_mai :
     grundbetragImMonat .amGeburtstag ⟨2023, 5, 31⟩ (monatsnummer 2026 5) = 14800 ∧
     grundbetragImMonat .mitAblaufVortag ⟨2023, 5, 31⟩ (monatsnummer 2026 5) = 14800 ∧
-    grundbetragImMonat .amGeburtstag ⟨2023, 5, 31⟩ (monatsnummer 2026 4) = 13840 := by
+    grundbetragImMonat .amGeburtstag ⟨2023, 5, 31⟩ (monatsnummer 2026 4) = 13840 ∧
+    grundbetragImMonat .mitAblaufVortag ⟨2023, 5, 31⟩ (monatsnummer 2026 4) = 13840 := by
   decide
 
 open FLAG.Kalender in
 /-- **Frage:** Unsere Tochter studiert und ist am 1. März 2002 geboren; am 1. März 2026 wird sie 24. Die
-    übrigen Voraussetzungen sind erfüllt, sie ist nicht erheblich behindert. Bekommen wir für März 2026 noch
-    Familienbeihilfe? **Antwort:** Offen. Nach § 2 Abs 1 lit b FLAG endet der Anspruch mit dem Monat, in dem sie
-    das 24. Lebensjahr vollendet (§ 10 Abs 2). Wird das Lebensjahr am Geburtstag vollendet (VwGH 2601/77, zum
-    FamLAG), ist das der März, und März 2026 zählt noch. Wird es mit Ablauf des Vortags vollendet (VwGH 95/08/0240,
-    zum AlVG), ist das der Februar, und März 2026 zählt nicht mehr. Für Februar 2026 ja nach beiden Lesarten.
-    Wäre sie am 2. März geboren, wäre die Antwort für März 2026 nach beiden Lesarten ja. -/
+    übrigen Voraussetzungen des § 2 Abs 1 lit b sind erfüllt, sie ist nicht erheblich behindert, und keine
+    Verlängerung nach § 2 Abs 1 lit g, i, j oder k greift. Bekommen wir für März 2026 noch Familienbeihilfe?
+    **Antwort:** Offen. Nach § 2 Abs 1 lit b FLAG endet der Anspruch mit dem Monat, in dem sie das 24. Lebensjahr
+    vollendet (§ 10 Abs 2). Ordnet man die Vollendung dem Geburtstag zu (VwGH 2601/77, zum FamLAG: „Ein Lebensjahr
+    wird am Geburtstag vollendet“), ist das der März, und März 2026 zählt noch; das ist die Lesart des Modells.
+    Ordnet man den Zeitpunkt „mit Ablauf des Vortags“ (VwGH 95/08/0240, zum AlVG) dem Vortag zu, ist das der
+    Februar, und März 2026 zählt nicht mehr; diese Zuordnung ist eine Lesart, keine Entscheidung. Eine Entscheidung
+    zum FLAG für am Monatsersten Geborene wurde nicht gefunden. Für Februar 2026 ja nach beiden Lesarten. Wäre sie
+    am 2. März geboren, wäre die Antwort für März 2026 nach beiden Lesarten ja. -/
 theorem frage_beihilfe_vierundzwanzig_am_ersten :
     altersgrenzeImMonat .amGeburtstag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 3) = true ∧
     altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 3) = false ∧
     altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 2) = true ∧
-    altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 2⟩ 24 (monatsnummer 2026 3) = true := by
+    altersgrenzeImMonat .amGeburtstag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 2) = true ∧
+    altersgrenzeImMonat .mitAblaufVortag ⟨2002, 3, 2⟩ 24 (monatsnummer 2026 3) = true ∧
+    altersgrenzeImMonat .amGeburtstag ⟨2002, 3, 2⟩ 24 (monatsnummer 2026 3) = true := by
   decide
 
 open FLAG.Familienbeihilfe in
-/-- **Frage:** Unser Sohn ist 21, in Berufsausbildung, und wir bekommen für ihn das ganze Jahr 2026
-    Familienbeihilfe (12 mal 200,40 Euro, keine erhöhte Beihilfe). Er verdient nebenbei und hat 2026 ein zu
+/-- **Frage:** Unser Sohn ist 21, in Berufsausbildung, er ist unser einziges Kind, und wir bekommen für ihn das
+    ganze Jahr 2026 Familienbeihilfe (12 mal 200,40 Euro, keine erhöhte Beihilfe). Er verdient nebenbei und hat 2026 ein zu
     versteuerndes Einkommen von 19 616 Euro. Bleibt uns noch etwas von der Beihilfe für 2026? **Antwort:** Ja, aber
     nur 80 Cent. Nach § 5 Abs 1 FLAG verringert sich die Beihilfe um den 17 212 Euro übersteigenden Betrag, hier um
     2 404 Euro von 2 404,80 Euro. Ab 19 617 Euro Einkommen bliebe nichts. -/

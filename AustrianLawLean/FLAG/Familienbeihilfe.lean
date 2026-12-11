@@ -99,16 +99,20 @@ Die Monate, in denen die Altersstufen des § 8 Abs 2 wechseln und die Altersgren
   Mehr Einkommen bringt nie mehr Beihilfe; über der Grenze kostet jeder weitere Euro genau einen Euro Beihilfe,
   solange noch Beihilfe übrig ist; die gekürzte Beihilfe ist genau ab `wegfallsgrenzeEuro` null (17 212 € plus
   die Jahresbeihilfe nach § 8 Abs 2 und 4, auf ganze Euro aufgerundet; Lesart: Einkommen in ganzen Euro). Für ein
-  Kind ab 19 mit Beihilfe das ganze Jahr 2026 (2 404,80 €) bleiben bei 19 616 € Einkommen 80 Cent, ab 19 617 €
-  nichts. Ein Sprung („Fallbeil“), bei dem ein Euro mehr Einkommen mehr als einen Euro Beihilfe kostet, kommt im
-  Modell nicht vor.
+  Kind mit Beihilfe von 200,40 € das ganze Jahr 2026 (2 404,80 €) bleiben bei 19 616 € Einkommen 80 Cent, ab 19 617 €
+  nichts (für ein Kind, das das 19. Lebensjahr spätestens 2025 vollendet hat). Ein Sprung („Fallbeil“), bei dem ein
+  Euro mehr Einkommen mehr als einen Euro Beihilfe kostet, kommt im Modell (§ 5 Abs 1) nicht vor. Das Gesetz kennt
+  einen außerhalb des Modells: Nach § 8 Abs 6a entfällt für ein Kind mit festgestellter dauernder
+  Erwerbsunfähigkeit (§ 2 Abs 1 lit c) die erhöhte Familienbeihilfe ganz, sobald sein Einkommen die Grenze des § 5
+  Abs 1 übersteigt (nicht modelliert).
 * **Was ein weiteres Kind bringt (`monatsbetrag_weiteres_kind`, `weiteres_kind_mindestens`, `zuwachs_tabelle`,
   `zuwachs_ab_sieben`, `zuwachs_nicht_gleichmaessig`):** Ein weiteres Kind erhöht den Monatsbetrag genau um
   seinen eigenen Betrag und den Zuwachs der Geschwisterzuschläge, also um mindestens 138,40 €. Der Zuwachs der
   Zuschläge (die Erhöhung für die schon vorhandenen Kinder eingerechnet) ist beim zweiten Kind 17,20 €, beim
   dritten 46,10 €, beim vierten 65,10 €, beim fünften 66,10 €, beim sechsten nur 65,90 €, beim siebenten 181,30 €
   und ab dem achten je 63,10 €. Die Staffel steigt also nicht gleichmäßig: Das sechste Kind bringt weniger
-  Zuschlag als das fünfte, und kein Kind bringt mehr als das siebente.
+  Zuschlag als das fünfte, und kein Kind bringt mehr Zuschlag als das siebente (mit dem Betrag für das Kind
+  selbst kann ein früheres Kind mehr bringen, etwa ein erheblich behindertes).
 
 Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 
@@ -125,6 +129,10 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 * Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
   Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei
   Kindern, die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3).
+* § 8 Abs 6a: „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
+  wurde, besteht kein Anspruch auf die erhöhte Familienbeihilfe, wenn sie in einem Kalenderjahr ein Einkommen
+  bezieht, das die in § 5 Abs. 1 festgelegte Grenze übersteigt.“ Für diese Kinder fällt die Erhöhung nach § 8
+  Abs 4 schon beim ersten Euro über der Grenze ganz weg; die Sätze zu § 5 Abs 1 gelten nur ohne diese Regel.
 * Kinderabsetzbetrag und Familienbonus Plus; letzterer steht in `EStG.Absetzbetraege`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -167,7 +175,7 @@ def Kind.basis (k : Kind) : Nat :=
 def monatsbetrag (kinder : List Kind) : Nat :=
   (kinder.map Kind.basis).sum + kinder.length * geschwisterzuschlagCent kinder.length
 
-/-- Hilfssatz: Der Geschwisterzuschlag steigt mit der Kinderzahl nie nicht. -/
+/-- Hilfssatz: Der Geschwisterzuschlag sinkt mit steigender Kinderzahl nie. -/
 theorem zuschlag_monoton (n m : Nat) (h : n ≤ m) : geschwisterzuschlagCent n ≤ geschwisterzuschlagCent m := by
   unfold geschwisterzuschlagCent
   repeat' split
@@ -475,8 +483,9 @@ theorem euro_fuer_euro (jahresbeihilfe e : Nat) (h1 : 17212 ≤ e)
   simp only [ite_true]
   omega
 
-/-- Befund (kein Fallbeil): Ein Euro mehr Einkommen kostet nie mehr als einen Euro Familienbeihilfe; für jede
-    Jahresbeihilfe, jedes Einkommen und jedes Jahr. -/
+/-- Befund (kein Fallbeil im Modell): Ein Euro mehr Einkommen kostet nach § 5 Abs 1 nie mehr als einen Euro
+    Familienbeihilfe; für jede Jahresbeihilfe, jedes Einkommen und jedes Jahr. Ohne § 8 Abs 6a (dauernde
+    Erwerbsunfähigkeit nach lit c: die erhöhte Beihilfe entfällt dort ganz; nicht modelliert). -/
 theorem hoechstens_ein_euro_je_euro (jahresbeihilfe e : Nat) (b : Bool) :
     jahresbeihilfeNachKuerzungCent jahresbeihilfe e b
       ≤ jahresbeihilfeNachKuerzungCent jahresbeihilfe (e + 1) b + 100 := by
@@ -496,10 +505,11 @@ theorem wegfall_genau_ab_grenze (jahresbeihilfe e : Nat) (hj : 0 < jahresbeihilf
   simp only [ite_true]
   omega
 
-/-- Beispiele an der Grenze (Beträge 2026): Für ein Kind ab 19 Jahren, das das ganze Jahr Beihilfe bezieht
-    (12 mal 200,40 € = 2 404,80 €), bleiben bei 19 616 € Einkommen 80 Cent, ab 19 617 € nichts. Ist es
-    erheblich behindert (12 mal 389,60 € = 4 675,20 €), bleiben bei 21 887 € Einkommen 20 Cent, ab 21 888 €
-    nichts. -/
+/-- Beispiele an der Grenze (Beträge 2026): Für ein Kind, das das 19. Lebensjahr spätestens 2025 vollendet hat
+    und das ganze Jahr 2026 Beihilfe bezieht (12 mal 200,40 € = 2 404,80 €), bleiben bei 19 616 € Einkommen
+    80 Cent, ab 19 617 € nichts. Ist es erheblich behindert, in Berufsausbildung und unter 25 (lit h; 12 mal
+    389,60 € = 4 675,20 €), bleiben bei 21 887 € Einkommen 20 Cent, ab 21 888 € nichts. Für ein Kind nach lit c
+    gälte § 8 Abs 6a (nicht modelliert). -/
 example :
     wegfallsgrenzeEuro 240480 = 19617 ∧
     jahresbeihilfeNachKuerzungCent 240480 19616 true = 80 ∧
