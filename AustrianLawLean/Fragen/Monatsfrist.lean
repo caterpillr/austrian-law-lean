@@ -104,4 +104,44 @@ theorem frage_sechs_monate (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000
     toTag (plusMonate ⟨2027, 3, 1⟩ 6) = toTag ⟨2027, 3, 1⟩ + 184 :=
   ⟨monate_laenge d 6 hd h2000, by decide, by decide, by decide⟩
 
+/-! ## Fristen von mehreren Jahren -/
+
+open Grundlagen.Datum in
+/-- **Frage:** Ist eine Frist von drei Jahren rechnerisch immer 1095 oder 1096 Tage lang, gleich an welchem Tag (ab dem Jahr
+    2000) sie beginnt?
+    **Antwort:** Ja. Drei aufeinanderfolgende Jahre umfassen höchstens einen 29. Februar, und das rechnerische Ende von drei
+    Jahren (am Tag gleicher Zahl, sonst am letzten Tag des Monats, § 32 Abs 2 AVG, § 108 Abs 2 BAO) liegt für jedes gültige
+    Datum ab 2000 mindestens 1095 und höchstens 1096 Tage nach dem Beginn (`monate_laenge_scharf`, `monate_scharf_jahre`).
+    Beide Längen kommen vor: vom 1. Jänner 2029 bis 1. Jänner 2032 sind es 1095 Tage (kein 29. Februar dazwischen), vom
+    1. März 2027 bis 1. März 2030 sind es 1096 (mit dem 29. Februar 2028). Gemeint ist das rechnerische Ende, vor der
+    Verschiebung über freie Tage. -/
+theorem frage_drei_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    (toTag d + 1095 ≤ toTag (plusJahre d 3) ∧ toTag (plusJahre d 3) ≤ toTag d + 1096) ∧
+    toTag (plusJahre ⟨2029, 1, 1⟩ 3) = toTag ⟨2029, 1, 1⟩ + 1095 ∧
+    toTag (plusJahre ⟨2027, 3, 1⟩ 3) = toTag ⟨2027, 3, 1⟩ + 1096 := by
+  have h := monate_laenge_scharf d 36 hd h2000
+  have hk : monateKuerzeste 36 = 1095 := by decide
+  have hl : monateLaengste 36 = 1096 := by decide
+  rw [hk, hl] at h
+  exact ⟨h, by decide, by decide⟩
+
+open Grundlagen.Datum in
+/-- **Frage:** Kann eine Frist von zehn Jahren rechnerisch nur 3651 Tage lang sein, also zehn mal 365 Tage und nur ein
+    29. Februar?
+    **Antwort:** Ja, etwa bei einem Beginn am 31. Jänner 2097: Vom 31. Jänner 2097 bis 31. Jänner 2107 liegt
+    nur der 29. Februar 2104 in der Frist, weil 2100 kein Schaltjahr ist (durch 100, aber nicht durch 400 teilbar). Kürzer als
+    3651 und länger als 3653 Tage ist eine Frist von zehn Jahren für keinen Beginn ab 2000 (`monate_laenge_scharf`,
+    `monate_scharf_jahre`); 3653 Tage sind es etwa vom 1. Jänner 2027 bis 1. Jänner 2037 (29. Februar 2028, 2032 und 2036).
+    Gemeint ist das rechnerische Ende, vor der Verschiebung über freie Tage; das Modell schreibt den gregorianischen Kalender
+    fort. -/
+theorem frage_zehn_jahre (d : Grundlagen.Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    (toTag d + 3651 ≤ toTag (plusJahre d 10) ∧ toTag (plusJahre d 10) ≤ toTag d + 3653) ∧
+    plusJahre ⟨2097, 1, 31⟩ 10 = ⟨2107, 1, 31⟩ ∧ toTag (plusJahre ⟨2097, 1, 31⟩ 10) = toTag ⟨2097, 1, 31⟩ + 3651 ∧
+    toTag (plusJahre ⟨2027, 1, 1⟩ 10) = toTag ⟨2027, 1, 1⟩ + 3653 := by
+  have h := monate_laenge_scharf d 120 hd h2000
+  have hk : monateKuerzeste 120 = 3651 := by decide
+  have hl : monateLaengste 120 = 3653 := by decide
+  rw [hk, hl] at h
+  exact ⟨h, by decide, by decide, by decide⟩
+
 end AustrianLawLean.Fragen.Monatsfrist

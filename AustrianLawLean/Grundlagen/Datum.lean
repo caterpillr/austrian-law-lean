@@ -45,8 +45,17 @@ monatsgenau verwendet.
   89 bis 92, sechs Monate 181 bis 184. Die untere Schranke wird für jedes `n` bis 24 erreicht, die obere für jedes `n`
   bis 23 (`monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`). Zwölf Monate mehr sind immer 365 oder 366 Tage
   mehr (`plusMonate_zwoelf_mehr`), zwei Jahre 730 oder 731 Tage (`zwei_jahre_laenge`, scharf; die allgemeine obere
-  Schranke sagt dort 732). Für mehr als 24 Monate sind die Schranken richtig; die untere ist dort nicht als scharf
-  bewiesen, die obere ist es schon bei 24 Monaten nicht.
+  Schranke sagt dort 732). Für mehr als 24 Monate sind diese Schranken richtig, aber nicht mehr scharf: die untere genau ab
+  85 Monaten, die obere schon ab 24 Monaten (`scharf_gegen_einfach`).
+* **Frist von `n` Monaten, scharf für jedes `n` (`monate_laenge_scharf`):** Für jedes gültige Datum ab 2000 und jedes `n` liegt das
+  rechnerische Ende von `n` Monaten zwischen `monateKuerzeste n` und `monateLaengste n` Tagen nach dem Beginn, und beide
+  Schranken werden für jedes `n` erreicht: die untere immer beim Beginn am 31. Jänner 2097 (`monate_kuerzeste_erreicht`), die
+  obere beim Beginn am 1. März, 1. Mai oder 1. Juli 2303 (`monate_laengste_erreicht`). Die Schranken zählen die Schaltjahre im
+  Fenster der Frist: unter `q` aufeinanderfolgenden Jahren ab 2000 sind es mindestens `schaltjahreMindestens q` und höchstens
+  `schaltjahreHoechstens q` (`schaltjahre_fenster`); weil 2100, 2200 und 2300 keine Schaltjahre sind, können sieben Jahre
+  hintereinander ohne 29. Februar sein (2097 bis 2103). Drei Jahre sind 1095 oder 1096 Tage, fünf Jahre 1825 bis 1827, zehn
+  Jahre 3651 bis 3653, dreißig Jahre 10 956 bis 10 958 (`monate_scharf_jahre`). Rechnerisch, vor der Verschiebung über freie
+  Tage; der gregorianische Kalender wird ohne Ende fortgeschrieben (die Sätze gelten für jedes Jahr ab 2000).
 
 ## Prüfung der Zählung
 
@@ -901,15 +910,17 @@ def monateObergrenzeRest (r : Nat) : Nat :=
   | 9 => 276 | 10 => 306 | _ => 337
 
 /-- Untere Schranke in Tagen für eine Frist von `n` Monaten: 365 Tage je volle zwölf Monate und für den Rest
-    `monateUntergrenzeRest` (zwei Monate 59, drei Monate 89, sechs Monate 181, zwölf Monate 365). Scharf für `n` bis 24
-    (`monate_untergrenze_erreicht`). -/
+    `monateUntergrenzeRest` (zwei Monate 59, drei Monate 89, sechs Monate 181, zwölf Monate 365). Erreicht für `n` bis 24 an
+    einem Datum (`monate_untergrenze_erreicht`) und überhaupt genau für `n` bis 84 (`scharf_gegen_einfach`); die für jedes `n`
+    scharfe untere Schranke ist `monateKuerzeste`. -/
 def monateUntergrenze (n : Nat) : Nat := 365 * (n / 12) + monateUntergrenzeRest (n % 12)
 
 /-- Obere Schranke in Tagen für eine Frist von `n` Monaten: 366 Tage je volle zwölf Monate und für den Rest
     `monateObergrenzeRest` (zwei Monate 62, drei Monate 92, sechs Monate 184, zwölf Monate 366). Scharf für `n` bis 23
     (`monate_obergrenze_erreicht`); bei 24 Monaten nicht mehr, weil Schaltjahre mindestens vier Jahre auseinander liegen
     und 24 Monate daher höchstens einen 29. Februar umfassen (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). Für mehr als 24 Monate ist
-    die Schranke richtig (`monate_laenge`), ob sie erreicht wird, ist nicht bewiesen. -/
+    die Schranke richtig (`monate_laenge`), wird aber ab 24 Monaten nie erreicht (`scharf_gegen_einfach`); die für jedes `n`
+    scharfe obere Schranke ist `monateLaengste`. -/
 def monateObergrenze (n : Nat) : Nat := 366 * (n / 12) + monateObergrenzeRest (n % 12)
 
 /-- Die Schranken für weniger als zwölf Monate (Hilfssatz zu `monate_laenge`). Der Beweis geht alle Paare aus Monat des
@@ -943,7 +954,8 @@ theorem monate_laenge_unter_zwoelf (d : Datum) (n : Nat) (hd : d.gueltig = true)
     `monateObergrenze n` Tage nach `d`: zwei Monate 59 bis 62 Tage, drei Monate 89 bis 92, sechs Monate 181 bis 184,
     18 Monate 546 bis 550. Für `n = 1` und `n = 12` sind das die Schranken von `monatsfrist_laenge` und
     `jahresfrist_laenge`. Erreicht werden die Schranken für `n` bis 24 (untere) bzw. bis 23 (obere), siehe
-    `monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`; für 24 Monate scharf: `zwei_jahre_laenge`. -/
+    `monate_untergrenze_erreicht`, `monate_obergrenze_erreicht`; für 24 Monate scharf: `zwei_jahre_laenge`; für jedes `n`
+    scharf: `monate_laenge_scharf`. -/
 theorem monate_laenge (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag d + monateUntergrenze n ≤ toTag (plusMonate d n) ∧
     toTag (plusMonate d n) ≤ toTag d + monateObergrenze n := by
@@ -1038,6 +1050,467 @@ theorem zwei_jahre_grenzen :
     toTag (plusMonate ⟨2026, 1, 31⟩ 24) = toTag ⟨2026, 1, 31⟩ + 730 ∧
     toTag (plusMonate ⟨2027, 3, 1⟩ 24) = toTag ⟨2027, 3, 1⟩ + 731 ∧ monateObergrenze 24 = 732 := by
   decide
+
+/-! ## Länge einer Frist von beliebig vielen Monaten (scharf für jedes `n`)
+
+`monateUntergrenze` und `monateObergrenze` rechnen für je zwölf Monate 365 bzw. 366 Tage. Über mehrere Jahre ist das nicht
+mehr scharf: Schaltjahre liegen mindestens vier Jahre auseinander, und weil 2100, 2200 und 2300 keine Schaltjahre sind, gibt es
+sieben Jahre hintereinander ohne Schaltjahr (2097 bis 2103). Die scharfen Schranken zählen darum die Schaltjahre im Fenster der
+Frist: unter `q` aufeinanderfolgenden Jahren ab 2000 liegen mindestens `schaltjahreMindestens q` und höchstens
+`schaltjahreHoechstens q` Schaltjahre (`schaltjahre_fenster`). `monate_laenge_scharf` beweist die Schranken `monateKuerzeste n`
+und `monateLaengste n` für jedes gültige Datum ab 2000 und jedes `n`; `monate_kuerzeste_erreicht` und
+`monate_laengste_erreicht` zeigen, dass beide für jedes `n` erreicht werden. -/
+
+/-- Zahl der Schaltjahre unter den Jahren 2000 bis `2000 + y - 1` (gregorianische Regel; der Anteil der Schalttage in
+    `tageVorJahr`, siehe `tageVorJahr_schaltjahre`). -/
+def schaltjahreAb2000 (y : Nat) : Nat := (y + 3) / 4 - (y + 99) / 100 + (y + 399) / 400
+
+/-- Höchstzahl der Schaltjahre unter `q` aufeinanderfolgenden Jahren ab 2000 (`schaltjahre_fenster`): `q / 4` aufgerundet,
+    weniger die Jahrhundertjahre ohne Schalttag, die das günstigste Fenster nicht vermeiden kann (erstmals ab 197 Jahren: das
+    Fenster ab 2304 erreicht 2500). Erreicht im Fenster ab 2304 (`tageVorJahr_ab_2304`). -/
+def schaltjahreHoechstens (q : Nat) : Nat := (q + 3) / 4 - (q + 3) / 100 + (q + 303) / 400
+
+/-- Mindestzahl der Schaltjahre unter `q` aufeinanderfolgenden Jahren ab 2000 (`schaltjahre_fenster`): `q / 4` abgerundet,
+    weniger die Jahrhundertjahre ohne Schalttag, die das ungünstigste Fenster enthält (erstmals ab vier Jahren: 2097 bis 2100).
+    Erreicht im Fenster ab 2097 (`tageVorJahr_ab_2097`): Sieben Jahre können ohne Schaltjahr sein (2097 bis 2103). -/
+def schaltjahreMindestens (q : Nat) : Nat := q / 4 - (q + 96) / 100 + (q + 96) / 400
+
+/-- Hilfsfunktion: Zahl der nicht durch vier teilbaren Zahlen von 0 bis `k - 1`; zugleich die Mindestzahl solcher Zahlen unter
+    `k` aufeinanderfolgenden (`nichtVier_fenster`). -/
+def nichtVier (k : Nat) : Nat := k - (k + 3) / 4
+
+/-- Hilfsfunktion: Höchstzahl der nicht durch vier teilbaren Zahlen unter `k` aufeinanderfolgenden (`nichtVier_fenster_oben`). -/
+def nichtVierHoechstens (k : Nat) : Nat := k - k / 4
+
+/-- Hilfsfunktion: Zahl der Schaltjahre unter den ersten `u` durch vier teilbaren Jahren ab 2000 (2000, 2004, …): ohne die
+    Jahrhundertjahre, die nicht durch 400 teilbar sind (das 25., 50. und 75. Vielfache von vier, dann alle 100). -/
+def schaltIndex (u : Nat) : Nat := u - nichtVier ((u + 24) / 25)
+
+/-- Ausgewiesen (Umformung): Die Tage vor dem 1. 1. des Jahres `j` sind 365 je Jahr ab 2000 und ein Tag je Schaltjahr. -/
+theorem tageVorJahr_schaltjahre (j : Nat) : tageVorJahr j = 365 * (j - 2000) + schaltjahreAb2000 (j - 2000) := by
+  simp only [tageVorJahr, schaltjahreAb2000]
+  generalize j - 2000 = y
+  have : (y + 99) / 100 ≤ (y + 3) / 4 := by omega
+  omega
+
+theorem nichtVier_le (k : Nat) : nichtVier k ≤ k := by simp only [nichtVier]; omega
+
+theorem nichtVier_mono (a b : Nat) (h : a ≤ b) : nichtVier a ≤ nichtVier b := by simp only [nichtVier]; omega
+
+/-- Unter `k` aufeinanderfolgenden Zahlen ab `v` sind mindestens `nichtVier k` nicht durch vier teilbar. -/
+theorem nichtVier_fenster (v k : Nat) : nichtVier k ≤ nichtVier (v + k) - nichtVier v ∧ nichtVier v ≤ nichtVier (v + k) := by
+  simp only [nichtVier]; omega
+
+/-- Unter `k` aufeinanderfolgenden Zahlen ab `v` sind höchstens `nichtVierHoechstens k` nicht durch vier teilbar. -/
+theorem nichtVier_fenster_oben (v k : Nat) : nichtVier (v + k) - nichtVier v ≤ nichtVierHoechstens k := by
+  simp only [nichtVier, nichtVierHoechstens]; omega
+
+theorem nichtVierHoechstens_mono (a b : Nat) (h : a ≤ b) : nichtVierHoechstens a ≤ nichtVierHoechstens b := by
+  simp only [nichtVierHoechstens]; omega
+
+/-- Ausgewiesen (Umformung): Die Schaltjahre vor `2000 + y` gezählt über die durch vier teilbaren Jahre. -/
+theorem schaltjahreAb2000_index (y : Nat) : schaltjahreAb2000 y = schaltIndex ((y + 3) / 4) := by
+  have h1 : (y + 99) / 100 = ((y + 3) / 4 + 24) / 25 := by omega
+  have h2 : (y + 399) / 400 = ((y + 3) / 4 + 99) / 100 := by omega
+  have h3 : ((y + 3) / 4 + 99) / 100 = (((y + 3) / 4 + 24) / 25 + 3) / 4 := by omega
+  simp only [schaltjahreAb2000, schaltIndex, nichtVier]
+  rw [h1, h2, h3]
+  generalize (y + 3) / 4 = u
+  have : (u + 24) / 25 ≤ u + 1 := by omega
+  generalize hv : (u + 24) / 25 = v at *
+  have hv2 : v ≤ u ∨ u = 0 := by omega
+  omega
+
+/-- Obere Schranke für den Zuwachs von `schaltIndex` über `N` aufeinanderfolgende Vielfache von vier. -/
+theorem schaltIndex_oben (u N : Nat) : schaltIndex (u + N) ≤ schaltIndex u + (N - nichtVier (N / 25)) := by
+  simp only [schaltIndex]
+  have hk : (u + 24) / 25 + N / 25 ≤ (u + N + 24) / 25 := by omega
+  have hu : nichtVier ((u + 24) / 25) ≤ u := by
+    have := nichtVier_le ((u + 24) / 25); simp only [nichtVier] at this ⊢; omega
+  generalize hv : (u + 24) / 25 = v at *
+  generalize hv' : (u + N + 24) / 25 = v' at *
+  generalize hk0 : N / 25 = k0 at *
+  obtain ⟨d, rfl⟩ : ∃ d, v' = v + k0 + d := ⟨v' - v - k0, by omega⟩
+  have f1 := nichtVier_fenster v (k0 + d)
+  have f2 := nichtVier_mono k0 (k0 + d) (by omega)
+  rw [← Nat.add_assoc] at f1
+  have f3 := nichtVier_le k0
+  omega
+
+/-- Untere Schranke für den Zuwachs von `schaltIndex` über `N` aufeinanderfolgende Vielfache von vier. -/
+theorem schaltIndex_unten (u N : Nat) :
+    schaltIndex u + (N - nichtVierHoechstens ((N + 24) / 25)) ≤ schaltIndex (u + N) := by
+  simp only [schaltIndex]
+  have hk : (u + N + 24) / 25 ≤ (u + 24) / 25 + (N + 24) / 25 := by omega
+  have hk' : (u + 24) / 25 ≤ (u + N + 24) / 25 := by omega
+  have hu : nichtVier ((u + N + 24) / 25) ≤ u + N := by
+    have := nichtVier_le ((u + N + 24) / 25); simp only [nichtVier] at this ⊢; omega
+  have hpsi : nichtVierHoechstens ((N + 24) / 25) ≤ N := by simp only [nichtVierHoechstens]; omega
+  have hu0 : nichtVier ((u + 24) / 25) ≤ u := by
+    have := nichtVier_le ((u + 24) / 25); simp only [nichtVier] at this ⊢; omega
+  generalize hv : (u + 24) / 25 = v at *
+  generalize hv' : (u + N + 24) / 25 = v' at *
+  generalize hk0 : (N + 24) / 25 = k0 at *
+  obtain ⟨d, rfl⟩ : ∃ d, v' = v + d := ⟨v' - v, by omega⟩
+  have f1 := nichtVier_fenster_oben v d
+  have f2 := nichtVierHoechstens_mono d k0 (by omega)
+  have f3 := (nichtVier_fenster v d).2
+  omega
+
+/-- **Schaltjahre in einem Fenster von `q` Jahren.** Für jedes `y` und jedes `q` liegen unter den Jahren `2000 + y` bis
+    `2000 + y + q - 1` mindestens `schaltjahreMindestens q` und höchstens `schaltjahreHoechstens q` Schaltjahre. Beweis über die
+    durch vier teilbaren Jahre im Fenster (mindestens `q / 4`, höchstens `q / 4` aufgerundet) und die Jahrhundertjahre unter ihnen.
+    Beide Schranken werden erreicht (`tageVorJahr_ab_2097`, `tageVorJahr_ab_2304`). -/
+theorem schaltjahre_fenster (y q : Nat) :
+    schaltjahreAb2000 y + schaltjahreMindestens q ≤ schaltjahreAb2000 (y + q) ∧
+    schaltjahreAb2000 (y + q) ≤ schaltjahreAb2000 y + schaltjahreHoechstens q := by
+  rw [schaltjahreAb2000_index, schaltjahreAb2000_index]
+  have hN1 : q / 4 ≤ (y + q + 3) / 4 - (y + 3) / 4 := by omega
+  have hN2 : (y + q + 3) / 4 - (y + 3) / 4 ≤ (q + 3) / 4 := by omega
+  have hle : (y + 3) / 4 ≤ (y + q + 3) / 4 := by omega
+  have hmin : schaltjahreMindestens q = q / 4 - nichtVierHoechstens ((q / 4 + 24) / 25) := by
+    simp only [schaltjahreMindestens, nichtVierHoechstens]
+    have : (q / 4 + 24) / 25 = (q + 96) / 100 := by omega
+    rw [this]
+    have : (q + 96) / 100 / 4 = (q + 96) / 400 := by omega
+    rw [this]; omega
+  have hmax : schaltjahreHoechstens q = (q + 3) / 4 - nichtVier ((q + 3) / 4 / 25) := by
+    simp only [schaltjahreHoechstens, nichtVier]
+    have : (q + 3) / 4 / 25 = (q + 3) / 100 := by omega
+    rw [this]
+    have : ((q + 3) / 100 + 3) / 4 = (q + 303) / 400 := by omega
+    rw [this]; omega
+  rw [hmin, hmax]
+  generalize hu : (y + 3) / 4 = u at *
+  obtain ⟨N, hN⟩ : ∃ N, (y + q + 3) / 4 = u + N := ⟨(y + q + 3) / 4 - u, by omega⟩
+  rw [hN] at hN1 hN2 ⊢
+  constructor
+  · have h := schaltIndex_unten u N
+    have hm : q / 4 - nichtVierHoechstens ((q / 4 + 24) / 25) ≤ N - nichtVierHoechstens ((N + 24) / 25) := by
+      obtain ⟨e, he⟩ : ∃ e, N = q / 4 + e := ⟨N - q / 4, by omega⟩
+      rw [he]
+      generalize q / 4 = a
+      simp only [nichtVierHoechstens]; omega
+    omega
+  · have h := schaltIndex_oben u N
+    have hm : N - nichtVier (N / 25) ≤ (q + 3) / 4 - nichtVier ((q + 3) / 4 / 25) := by
+      obtain ⟨e, he⟩ : ∃ e, (q + 3) / 4 = N + e := ⟨(q + 3) / 4 - N, by omega⟩
+      rw [he]
+      simp only [nichtVier]; omega
+    omega
+
+/-- **Tage in `q` aufeinanderfolgenden Jahren.** Für jedes Jahr `a` ab 2000 liegen zwischen dem 1. 1. `a` und dem 1. 1. `a + q`
+    mindestens `365 · q + schaltjahreMindestens q` und höchstens `365 · q + schaltjahreHoechstens q` Tage. -/
+theorem tageVorJahr_fenster (a q : Nat) (ha : 2000 ≤ a) :
+    tageVorJahr a + 365 * q + schaltjahreMindestens q ≤ tageVorJahr (a + q) ∧
+    tageVorJahr (a + q) ≤ tageVorJahr a + 365 * q + schaltjahreHoechstens q := by
+  rw [tageVorJahr_schaltjahre, tageVorJahr_schaltjahre, show a + q - 2000 = (a - 2000) + q by omega]
+  have := schaltjahre_fenster (a - 2000) q
+  omega
+
+/-- Das Fenster ab 2097 hat die wenigsten Schaltjahre: Vom 1. 1. 2097 bis zum 1. 1. `2097 + q` sind es genau
+    `365 · q + schaltjahreMindestens q` Tage (2100, 2200 und 2300 sind keine Schaltjahre). -/
+theorem tageVorJahr_ab_2097 (q : Nat) :
+    tageVorJahr (2097 + q) = tageVorJahr 2097 + 365 * q + schaltjahreMindestens q := by
+  rw [tageVorJahr_schaltjahre, tageVorJahr_schaltjahre, show 2097 + q - 2000 = q + 97 by omega]
+  simp only [schaltjahreAb2000, schaltjahreMindestens, Nat.reduceSub, Nat.reduceAdd, Nat.reduceDiv]
+  have e1 : (q + 97 + 3) / 4 = q / 4 + 25 := by omega
+  have e2 : (q + 97 + 99) / 100 = (q + 96) / 100 + 1 := by omega
+  have e3 : (q + 97 + 399) / 400 = (q + 96) / 400 + 1 := by omega
+  have e4 : (q + 96) / 100 ≤ q / 4 := by omega
+  rw [e1, e2, e3]
+  omega
+
+/-- Das Fenster ab 2304 hat die meisten Schaltjahre: Vom 1. 1. 2304 bis zum 1. 1. `2304 + q` sind es genau
+    `365 · q + schaltjahreHoechstens q` Tage (2400 ist ein Schaltjahr, 2500 als erstes Jahrhundertjahr nicht). -/
+theorem tageVorJahr_ab_2304 (q : Nat) :
+    tageVorJahr (2304 + q) = tageVorJahr 2304 + 365 * q + schaltjahreHoechstens q := by
+  rw [tageVorJahr_schaltjahre, tageVorJahr_schaltjahre, show 2304 + q - 2000 = q + 304 by omega]
+  simp only [schaltjahreAb2000, schaltjahreHoechstens, Nat.reduceSub, Nat.reduceAdd, Nat.reduceDiv]
+  have e1 : (q + 304 + 3) / 4 = (q + 3) / 4 + 76 := by omega
+  have e2 : (q + 304 + 99) / 100 = (q + 3) / 100 + 4 := by omega
+  have e3 : (q + 304 + 399) / 400 = (q + 303) / 400 + 1 := by omega
+  have e4 : (q + 3) / 100 ≤ (q + 3) / 4 := by omega
+  rw [e1, e2, e3]
+  omega
+
+/-- Das erste Jahr, dessen 29. Februar zwischen dem Ende von `n` Monaten und dem Ende von `n + 12 · q` Monaten ab `d` zählt: das
+    Jahr des Endes `plusMonate d n`, wenn dieses im Jänner liegt oder im Februar mit einem Tag des Beginns bis 28 (dann liegt
+    der 29. Februar desselben Jahres noch vor dem nächsten Ende), sonst das Folgejahr (`plusMonate_jahre`). -/
+def fensterJahr (d : Datum) (n : Nat) : Nat :=
+  if (plusMonate d n).monat = 1 ∨ ((plusMonate d n).monat = 2 ∧ d.tag ≤ 28) then (plusMonate d n).jahr
+  else (plusMonate d n).jahr + 1
+
+theorem fensterJahr_ab_2000 (d : Datum) (n : Nat) (h2000 : 2000 ≤ d.jahr) : 2000 ≤ fensterJahr d n := by
+  have hj : 2000 ≤ (plusMonate d n).jahr := by simp only [plusMonate]; omega
+  unfold fensterJahr
+  by_cases hc : (plusMonate d n).monat = 1 ∨ ((plusMonate d n).monat = 2 ∧ d.tag ≤ 28)
+  · simp only [hc, ↓reduceIte]; exact hj
+  · simp only [hc, ↓reduceIte]; omega
+
+/-- Hilfssatz zu `plusMonate_jahre`: `q` Jahre weiter im selben Monat (Tag `t`, mit Klemmregel in beiden Jahren). -/
+theorem jahre_weiter (J M t q : Nat) (hJ : 2000 ≤ J) (h1 : 1 ≤ M) (h2 : M ≤ 12) (ht : 1 ≤ t) :
+    toTag ⟨J + q, M, min t (tageImMonat (J + q) M)⟩ +
+        tageVorJahr (if M = 1 ∨ (M = 2 ∧ t ≤ 28) then J else J + 1) =
+      toTag ⟨J, M, min t (tageImMonat J M)⟩ +
+        tageVorJahr ((if M = 1 ∨ (M = 2 ∧ t ≤ 28) then J else J + 1) + q) := by
+  have hs1 := tageVorJahr_succ J hJ
+  have hs2 := tageVorJahr_succ (J + q) (by omega)
+  rw [show J + q + 1 = J + 1 + q by omega] at hs2
+  by_cases ht28 : t ≤ 28
+  · obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        M = 1 ∨ M = 2 ∨ M = 3 ∨ M = 4 ∨ M = 5 ∨ M = 6 ∨ M = 7 ∨ M = 8 ∨ M = 9 ∨ M = 10 ∨ M = 11 ∨ M = 12 := by
+      omega
+    all_goals
+      simp only [toTag, tageVorMonat, tageImMonat, ht28]
+      generalize schaltjahr J = s1 at *
+      generalize schaltjahr (J + q) = s2 at *
+      cases s1 <;> cases s2 <;> simp at hs1 hs2 ⊢ <;> omega
+  · obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        M = 1 ∨ M = 2 ∨ M = 3 ∨ M = 4 ∨ M = 5 ∨ M = 6 ∨ M = 7 ∨ M = 8 ∨ M = 9 ∨ M = 10 ∨ M = 11 ∨ M = 12 := by
+      omega
+    all_goals
+      simp only [toTag, tageVorMonat, tageImMonat, ht28]
+      generalize schaltjahr J = s1 at *
+      generalize schaltjahr (J + q) = s2 at *
+      cases s1 <;> cases s2 <;> simp at hs1 hs2 ⊢ <;> omega
+
+/-- **Zwölf mal `q` Monate mehr, genau.** Für jedes gültige Datum `d` ab 2000 und alle `n`, `q` endet `plusMonate d (n + 12 · q)`
+    genau so viele Tage nach `plusMonate d n`, wie vom 1. 1. `fensterJahr d n` bis zum 1. 1. `fensterJahr d n + q` vergehen:
+    365 je Jahr und ein Tag je Schaltjahr im Fenster. Die Gleichung ist ohne Subtraktion geschrieben. -/
+theorem plusMonate_jahre (d : Datum) (n q : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    toTag (plusMonate d (n + 12 * q)) + tageVorJahr (fensterJahr d n) =
+      toTag (plusMonate d n) + tageVorJahr (fensterJahr d n + q) := by
+  have hd' := hd
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
+  have hp : plusMonate d (n + 12 * q) =
+      ⟨d.jahr + (d.monat - 1 + n) / 12 + q, (d.monat - 1 + n) % 12 + 1,
+        min d.tag (tageImMonat (d.jahr + (d.monat - 1 + n) / 12 + q) ((d.monat - 1 + n) % 12 + 1))⟩ := by
+    simp only [plusMonate, mk.injEq]
+    refine ⟨by omega, by omega, ?_⟩
+    rw [show d.jahr + (d.monat - 1 + (n + 12 * q)) / 12 = d.jahr + (d.monat - 1 + n) / 12 + q by omega,
+      show (d.monat - 1 + (n + 12 * q)) % 12 + 1 = (d.monat - 1 + n) % 12 + 1 by omega]
+  rw [hp]
+  simp only [fensterJahr, plusMonate]
+  exact jahre_weiter _ _ _ _ (by omega) (by omega) (by omega) h3
+
+/-- Hilfssatz: Von einem Ende `plusMonate d n` aus sind weitere `k` Monate (`k` unter zwölf) höchstens
+    `monateObergrenzeRest k` Tage, auch wenn das erste Ende geklemmt ist (31. Jänner plus ein Monat ist der 28. Februar,
+    plus zwei Monate der 31. März: 31 Tage, nicht mehr als `monateObergrenzeRest 1`). Der Beweis geht alle Paare aus Monat und
+    `k` durch, jeweils mit und ohne Schaltjahr. -/
+theorem plusMonate_rest_oben (d : Datum) (n k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) (hk : k < 12) :
+    toTag (plusMonate d (n + k)) ≤ toTag (plusMonate d n) + monateObergrenzeRest k := by
+  have hd' := hd
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd'
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd'
+  have hp : plusMonate d (n + k) =
+      ⟨d.jahr + (d.monat - 1 + n) / 12 + ((d.monat - 1 + n) % 12 + k) / 12, ((d.monat - 1 + n) % 12 + k) % 12 + 1,
+        min d.tag (tageImMonat (d.jahr + (d.monat - 1 + n) / 12 + ((d.monat - 1 + n) % 12 + k) / 12)
+          (((d.monat - 1 + n) % 12 + k) % 12 + 1))⟩ := by
+    simp only [plusMonate, mk.injEq]
+    refine ⟨by omega, by omega, ?_⟩
+    rw [show d.jahr + (d.monat - 1 + (n + k)) / 12 =
+        d.jahr + (d.monat - 1 + n) / 12 + ((d.monat - 1 + n) % 12 + k) / 12 by omega,
+      show (d.monat - 1 + (n + k)) % 12 + 1 = ((d.monat - 1 + n) % 12 + k) % 12 + 1 by omega]
+  rw [hp]
+  simp only [plusMonate]
+  have hJ : 2000 ≤ d.jahr + (d.monat - 1 + n) / 12 := by omega
+  have hr : (d.monat - 1 + n) % 12 < 12 := Nat.mod_lt _ (by omega)
+  generalize d.jahr + (d.monat - 1 + n) / 12 = J at *
+  generalize (d.monat - 1 + n) % 12 = m at *
+  generalize d.tag = t at *
+  have hs := tageVorJahr_succ J hJ
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+      m = 0 ∨ m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 4 ∨ m = 5 ∨ m = 6 ∨ m = 7 ∨ m = 8 ∨ m = 9 ∨ m = 10 ∨ m = 11 := by
+    omega
+  all_goals
+    obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+        k = 0 ∨ k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨ k = 10 ∨ k = 11 := by
+      omega
+  all_goals
+    simp only [Nat.reduceAdd, Nat.reduceDiv, Nat.reduceMod, Nat.add_zero]
+    simp only [toTag, tageVorMonat, tageImMonat, monateObergrenzeRest]
+    generalize schaltjahr J = s1 at *
+    generalize schaltjahr (J + 1) = s2 at *
+    cases s1 <;> cases s2 <;> simp at hs ⊢ <;> omega
+
+/-- Kürzeste Länge in Tagen einer Frist von `n` Monaten (für jedes `n` scharf, `monate_laenge_scharf`,
+    `monate_kuerzeste_erreicht`): 365 Tage je volle zwölf Monate, für den Rest `monateUntergrenzeRest` und dazu die Mindestzahl
+    der Schaltjahre unter so vielen Jahren, wie die Frist angefangene Jahre hat (`(n + 11) / 12`). -/
+def monateKuerzeste (n : Nat) : Nat :=
+  365 * (n / 12) + schaltjahreMindestens ((n + 11) / 12) + monateUntergrenzeRest (n % 12)
+
+/-- Längste Länge in Tagen einer Frist von `n` Monaten (für jedes `n` scharf, `monate_laenge_scharf`,
+    `monate_laengste_erreicht`): 365 Tage je volle zwölf Monate und die Höchstzahl der Schaltjahre unter so vielen Jahren, für den
+    Rest `monateObergrenzeRest`. -/
+def monateLaengste (n : Nat) : Nat :=
+  365 * (n / 12) + schaltjahreHoechstens (n / 12) + monateObergrenzeRest (n % 12)
+
+theorem untergrenzeRest_obergrenzeRest (r : Nat) (h1 : 1 ≤ r) (h2 : r ≤ 11) :
+    monateUntergrenzeRest r + monateObergrenzeRest (12 - r) = 365 := by
+  obtain rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl :
+      r = 1 ∨ r = 2 ∨ r = 3 ∨ r = 4 ∨ r = 5 ∨ r = 6 ∨ r = 7 ∨ r = 8 ∨ r = 9 ∨ r = 10 ∨ r = 11 := by omega
+  all_goals rfl
+
+/-- **Eine Frist von `n` Monaten ist `monateKuerzeste n` bis `monateLaengste n` Tage lang, scharf für jedes `n`.** Für jedes
+    gültige Datum `d` ab 2000 und jede Zahl `n` von Monaten liegt das rechnerische Ende `plusMonate d n` (Klemmregel, vor der
+    Verschiebung über freie Tage) mindestens `monateKuerzeste n` und höchstens `monateLaengste n` Tage nach `d`; beide Schranken
+    werden für jedes `n` erreicht (`monate_kuerzeste_erreicht`, `monate_laengste_erreicht`). Etwa drei Jahre 1095 oder 1096 Tage,
+    fünf Jahre 1825 bis 1827, zehn Jahre 3651 bis 3653, dreißig Jahre 10 956 bis 10 958 (`monate_scharf_jahre`). Beweis: die
+    Frist zerfällt in den Rest unter zwölf Monaten und `n / 12` volle Jahre (`plusMonate_jahre`), deren Schalttage
+    `tageVorJahr_fenster` zählt; für die untere Schranke mit Rest wird von `n / 12 + 1` vollen Jahren der fehlende Rest
+    abgezogen (`plusMonate_rest_oben`). -/
+theorem monate_laenge_scharf (d : Datum) (n : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    toTag d + monateKuerzeste n ≤ toTag (plusMonate d n) ∧ toTag (plusMonate d n) ≤ toTag d + monateLaengste n := by
+  have hr12 : n % 12 < 12 := Nat.mod_lt _ (by omega)
+  constructor
+  · have h0 := monate_laenge_unter_zwoelf d 0 hd h2000 (by omega)
+    simp only [monateUntergrenzeRest, monateObergrenzeRest] at h0
+    by_cases hr : n % 12 = 0
+    · have hj := plusMonate_jahre d 0 (n / 12) hd h2000
+      rw [show 0 + 12 * (n / 12) = n by omega] at hj
+      have hf := tageVorJahr_fenster (fensterJahr d 0) (n / 12) (fensterJahr_ab_2000 d 0 h2000)
+      simp only [monateKuerzeste, hr, show (n + 11) / 12 = n / 12 by omega, monateUntergrenzeRest]
+      omega
+    · have hj := plusMonate_jahre d 0 (n / 12 + 1) hd h2000
+      have hf := tageVorJahr_fenster (fensterJahr d 0) (n / 12 + 1) (fensterJahr_ab_2000 d 0 h2000)
+      have hrest := plusMonate_rest_oben d n (12 - n % 12) hd h2000 (by omega)
+      rw [show n + (12 - n % 12) = 0 + 12 * (n / 12 + 1) by omega] at hrest
+      have hc := untergrenzeRest_obergrenzeRest (n % 12) (by omega) (by omega)
+      simp only [monateKuerzeste, show (n + 11) / 12 = n / 12 + 1 by omega]
+      omega
+  · have hj := plusMonate_jahre d (n % 12) (n / 12) hd h2000
+    rw [show n % 12 + 12 * (n / 12) = n by omega] at hj
+    have hf := tageVorJahr_fenster (fensterJahr d (n % 12)) (n / 12) (fensterJahr_ab_2000 d (n % 12) h2000)
+    have hu := (monate_laenge_unter_zwoelf d (n % 12) hd h2000 hr12).2
+    simp only [monateLaengste]
+    omega
+
+/-- **Die kürzeste Länge wird für jedes `n` erreicht**, und zwar immer beim Beginn am 31. Jänner 2097: Der Tag 31 wird in jedem
+    kürzeren Zielmonat geklemmt, und die Frist liegt im Fenster ab 2097 mit den wenigsten Schaltjahren (2100 ist keines). Etwa
+    84 Monate bis 31. Jänner 2104 (2555 Tage, kein 29. Februar), 120 Monate bis 31. Jänner 2107 (3651 Tage, nur der 29. Februar
+    2104). Für alle `n` bewiesen (`plusMonate_jahre`, `tageVorJahr_ab_2097`), nicht nur an Beispielen. -/
+theorem monate_kuerzeste_erreicht (n : Nat) :
+    toTag (plusMonate ⟨2097, 1, 31⟩ n) = toTag ⟨2097, 1, 31⟩ + monateKuerzeste n := by
+  have hr12 : n % 12 < 12 := Nat.mod_lt _ (by omega)
+  have hj := plusMonate_jahre ⟨2097, 1, 31⟩ (n % 12) (n / 12) (by decide) (by decide)
+  rw [show n % 12 + 12 * (n / 12) = n by omega] at hj
+  have key : ∀ r, r < 12 → fensterJahr ⟨2097, 1, 31⟩ r = (if r = 0 then 2097 else 2098) ∧
+      toTag (plusMonate ⟨2097, 1, 31⟩ r) = toTag ⟨2097, 1, 31⟩ + monateUntergrenzeRest r := by
+    decide
+  obtain ⟨hfj, hl⟩ := key (n % 12) hr12
+  rw [hfj] at hj
+  simp only [monateKuerzeste]
+  by_cases h0 : n % 12 = 0
+  · simp only [h0, ↓reduceIte] at hj hl
+    have ha := tageVorJahr_ab_2097 (n / 12)
+    simp only [h0, show (n + 11) / 12 = n / 12 by omega, monateUntergrenzeRest] at hl ⊢
+    omega
+  · simp only [h0, ↓reduceIte] at hj
+    have ha := tageVorJahr_ab_2097 (n / 12 + 1)
+    have hb := tageVorJahr_ab_2097 1
+    rw [show 2097 + (n / 12 + 1) = 2098 + n / 12 by omega] at ha
+    rw [show 2097 + 1 = 2098 by omega] at hb
+    have hm : schaltjahreMindestens 1 = 0 := by decide
+    simp only [show (n + 11) / 12 = n / 12 + 1 by omega]
+    omega
+
+/-- Ein Beginn, an dem eine Frist von `n` Monaten die längste Länge `monateLaengste n` hat: der 1. Mai 2303, wenn `n` bei Teilung
+    durch zwölf den Rest 9 lässt, der 1. Juli 2303 bei Rest 2, 4 oder 7, sonst der 1. März 2303 (so liegen die Monate des Rests
+    ohne Februar und die vollen Jahre im Fenster ab 2304 mit den meisten Schaltjahren). -/
+def beginnLaengste (n : Nat) : Datum :=
+  if n % 12 = 9 then ⟨2303, 5, 1⟩ else if n % 12 = 2 ∨ n % 12 = 4 ∨ n % 12 = 7 then ⟨2303, 7, 1⟩ else ⟨2303, 3, 1⟩
+
+/-- **Die längste Länge wird für jedes `n` erreicht**, beim Beginn `beginnLaengste n` (1. März, 1. Mai oder 1. Juli 2303): etwa
+    zwölf Monate ab 1. März 2303 (366 Tage, mit dem 29. Februar 2304), 60 Monate ab 1. März 2303 (1827 Tage, mit den
+    29. Februaren 2304 und 2308). Für alle `n` bewiesen (`plusMonate_jahre`, `tageVorJahr_ab_2304`). -/
+theorem monate_laengste_erreicht (n : Nat) :
+    toTag (plusMonate (beginnLaengste n) n) = toTag (beginnLaengste n) + monateLaengste n := by
+  have hr12 : n % 12 < 12 := Nat.mod_lt _ (by omega)
+  have hb : beginnLaengste n = beginnLaengste (n % 12) := by
+    simp only [beginnLaengste, Nat.mod_mod]
+  have key : ∀ r, r < 12 → (beginnLaengste r).gueltig = true ∧ 2000 ≤ (beginnLaengste r).jahr ∧
+      fensterJahr (beginnLaengste r) r = 2304 ∧
+      toTag (plusMonate (beginnLaengste r) r) = toTag (beginnLaengste r) + monateObergrenzeRest r := by
+    decide
+  obtain ⟨hg, h2000, hfj, hl⟩ := key (n % 12) hr12
+  rw [hb]
+  have hj := plusMonate_jahre (beginnLaengste (n % 12)) (n % 12) (n / 12) hg h2000
+  rw [show n % 12 + 12 * (n / 12) = n by omega, hfj] at hj
+  have ha := tageVorJahr_ab_2304 (n / 12)
+  simp only [monateLaengste]
+  omega
+
+/-- Beispiel zu `monate_laenge_scharf` an einem konkreten Datum: Eine Frist von zehn Jahren (120 Monaten) ab dem 1. Jänner 2027
+    endet rechnerisch 3651 bis 3653 Tage später; tatsächlich am 1. Jänner 2037, nach 3653 Tagen (die Frist umfasst die
+    29. Februare 2028, 2032 und 2036). -/
+example : (toTag ⟨2027, 1, 1⟩ + 3651 ≤ toTag (plusMonate ⟨2027, 1, 1⟩ 120) ∧
+    toTag (plusMonate ⟨2027, 1, 1⟩ 120) ≤ toTag ⟨2027, 1, 1⟩ + 3653) ∧
+    plusMonate ⟨2027, 1, 1⟩ 120 = ⟨2037, 1, 1⟩ ∧ toTag ⟨2037, 1, 1⟩ = toTag ⟨2027, 1, 1⟩ + 3653 := by
+  have h := monate_laenge_scharf ⟨2027, 1, 1⟩ 120 (by decide) (by decide)
+  have hk : monateKuerzeste 120 = 3651 := by decide
+  have hl : monateLaengste 120 = 3653 := by decide
+  rw [hk, hl] at h
+  exact ⟨h, by decide, by decide⟩
+
+/-- Beispiele zu den Fenstern: Sieben Jahre hintereinander können ohne Schaltjahr sein (2097 bis 2103), acht nicht; ein Fenster
+    von 196 Jahren kann 49 Schaltjahre haben (so viele, wie durch vier teilbare Jahre hineinpassen), eines von 197 Jahren nicht
+    mehr als 49. Dazu die Beispiele an den Daten aus den Dateiköpfen von `monate_kuerzeste_erreicht` und
+    `monate_laengste_erreicht`. -/
+example : schaltjahreMindestens 7 = 0 ∧ schaltjahreMindestens 8 = 1 ∧ schaltjahreHoechstens 196 = 49 ∧
+    schaltjahreHoechstens 197 = 49 ∧
+    plusMonate ⟨2097, 1, 31⟩ 84 = ⟨2104, 1, 31⟩ ∧ toTag (plusMonate ⟨2097, 1, 31⟩ 84) = toTag ⟨2097, 1, 31⟩ + 2555 ∧
+    toTag (plusMonate ⟨2303, 3, 1⟩ 12) = toTag ⟨2303, 3, 1⟩ + 366 ∧
+    toTag (plusMonate ⟨2303, 3, 1⟩ 60) = toTag ⟨2303, 3, 1⟩ + 1827 := by
+  decide
+
+/-- Beispiel zu `monate_kuerzeste_erreicht` und `monate_laengste_erreicht`: 120 Monate ab dem 31. Jänner 2097 sind 3651 Tage (bis
+    31. Jänner 2107, nur der 29. Februar 2104 liegt dazwischen), 120 Monate ab dem 1. März 2303 sind 3653 Tage (bis 1. März 2313,
+    mit den 29. Februaren 2304, 2308 und 2312). -/
+example : toTag (plusMonate ⟨2097, 1, 31⟩ 120) = toTag ⟨2097, 1, 31⟩ + 3651 ∧ plusMonate ⟨2097, 1, 31⟩ 120 = ⟨2107, 1, 31⟩ ∧
+    toTag (plusMonate ⟨2303, 3, 1⟩ 120) = toTag ⟨2303, 3, 1⟩ + 3653 ∧ beginnLaengste 120 = ⟨2303, 3, 1⟩ := by
+  refine ⟨?_, by decide, ?_, by decide⟩
+  · rw [monate_kuerzeste_erreicht]; decide
+  · have h := monate_laengste_erreicht 120
+    have hb : beginnLaengste 120 = ⟨2303, 3, 1⟩ := by decide
+    rw [hb] at h
+    rw [h]; decide
+
+/-- **Häufige Fristen in Jahren, scharf:** zwei Jahre 730 bis 731 Tage (wie `zwei_jahre_laenge`), drei Jahre 1095 bis 1096,
+    vier Jahre 1460 bis 1461, fünf Jahre 1825 bis 1827, sieben Jahre 2555 bis 2557, zehn Jahre 3651 bis 3653, dreißig Jahre
+    10 956 bis 10 958 Tage (jeweils `monateKuerzeste` und `monateLaengste`, nach `monate_laenge_scharf` und den beiden Sätzen zur
+    Erreichbarkeit für jeden Beginn ab 2000 die genauen Grenzen). Rechnerisches Ende, vor der Verschiebung über freie Tage. -/
+theorem monate_scharf_jahre :
+    (monateKuerzeste 24, monateLaengste 24) = (730, 731) ∧ (monateKuerzeste 36, monateLaengste 36) = (1095, 1096) ∧
+    (monateKuerzeste 48, monateLaengste 48) = (1460, 1461) ∧ (monateKuerzeste 60, monateLaengste 60) = (1825, 1827) ∧
+    (monateKuerzeste 84, monateLaengste 84) = (2555, 2557) ∧ (monateKuerzeste 120, monateLaengste 120) = (3651, 3653) ∧
+    (monateKuerzeste 360, monateLaengste 360) = (10956, 10958) := by
+  decide
+
+/-- **Die einfachen Schranken sind genau bis 84 bzw. 23 Monate scharf.** Die kürzeste Länge ist nie kleiner als
+    `monateUntergrenze n` und gleich ihr genau für `n` bis 84 (sieben Jahre können ohne 29. Februar sein, 2097 bis 2103, acht
+    angefangene Jahre nicht); die längste Länge ist nie größer als `monateObergrenze n` und gleich ihr genau für `n` bis 23
+    (zwei Jahre umfassen höchstens einen 29. Februar). Für jedes `n` bewiesen. -/
+theorem scharf_gegen_einfach (n : Nat) :
+    monateUntergrenze n ≤ monateKuerzeste n ∧ (monateKuerzeste n = monateUntergrenze n ↔ n ≤ 84) ∧
+    monateLaengste n ≤ monateObergrenze n ∧ (monateLaengste n = monateObergrenze n ↔ n ≤ 23) := by
+  simp only [monateKuerzeste, monateUntergrenze, monateLaengste, monateObergrenze, schaltjahreMindestens,
+    schaltjahreHoechstens]
+  have hq : (n + 11) / 12 ≤ 7 ↔ n ≤ 84 := by omega
+  have hq2 : n / 12 ≤ 1 ↔ n ≤ 23 := by omega
+  generalize hk : (n + 11) / 12 = k at *
+  generalize hq' : n / 12 = q at *
+  have hb : k / 4 - (k + 96) / 100 + (k + 96) / 400 = 0 ↔ k ≤ 7 := by omega
+  have ha : (q + 3) / 4 - (q + 3) / 100 + (q + 303) / 400 ≤ q := by omega
+  have ha2 : (q + 3) / 4 - (q + 3) / 100 + (q + 303) / 400 = q ↔ q ≤ 1 := by omega
+  omega
+
+/-- Beispiel zu `scharf_gegen_einfach` an den Grenzen: 84 Monate kürzestens 2555 Tage (gleich der einfachen Schranke), 85 Monate
+    kürzestens 2584 statt 2583; 23 Monate längstens 703 Tage (gleich), 24 Monate längstens 731 statt 732. -/
+example : monateKuerzeste 84 = monateUntergrenze 84 ∧ (monateKuerzeste 85, monateUntergrenze 85) = (2584, 2583) ∧
+    monateLaengste 23 = monateObergrenze 23 ∧ (monateLaengste 24, monateObergrenze 24) = (731, 732) :=
+  ⟨((scharf_gegen_einfach 84).2.1).2 (by decide), by decide, ((scharf_gegen_einfach 23).2.2.2).2 (by decide), by decide⟩
 
 /-! ## Randfälle -/
 
