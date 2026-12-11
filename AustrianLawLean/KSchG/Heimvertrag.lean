@@ -1,4 +1,5 @@
 import AustrianLawLean.KSchG.Geltungsbereich
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Heimvertrag (§§ 27b bis 27i KSchG)
@@ -89,7 +90,8 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   Kündigungstatbeständen.“ Im Modell: `Grund.sonstiger` mit dem Parameter `gleichwertig`.
 * **RS0130861** (ECLI:AT:OGH0002:2016:RS0130861): Der Grad der Zumutbarkeit ist bei der Kündigung nach
   § 27i Abs 1 Z 3 KSchG stark angehoben (Normzweck: auch dementen, depressiven, verwirrten oder an
-  starken Schmerzen leidenden Bewohnern den Platz zu erhalten). Im Modell: `unzumutbar` ist Parameter.
+  starken Schmerzen leidenden Bewohnern den Platz zu erhalten). Im Modell: `unzumutbar` ist Parameter (seit AP 209c eine
+  `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`).
 * **RS0124627, RS0124628** (OGH 8 Ob 119/08w; 7 Ob 91/09x, ECLI:AT:OGH0002:2009:RS0124627,
   ECLI:AT:OGH0002:2009:RS0124628): Beide Rechtssätze betreffen je eine bestimmte AGB-Klausel: „Der
   Heimträger ist weiters berechtigt, den Vertrag bei besonders schwerwiegenden Verstößen des
@@ -173,6 +175,16 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
 vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner werden mit
 `Geltungsbereich.Partei` beschrieben; ob ein Heimträger Unternehmer ist, entscheidet der Aufrufer.
 
+* **Die Zumutbarkeit ist eine Wertung, `offen` ist nicht „nein“ (AP 209c, `grundLiegtVorW`, `pruefeKuendigung_wie_bisher`,
+  `pruefeKuendigung_monoton_exakt`):** Ob dem Träger oder den anderen Bewohnern der weitere Aufenthalt nicht mehr zugemutet
+  werden kann (§ 27i Abs 1 Z 3), war ein `Bool := false`; ohne Angabe lieferte die Prüfung still „kein wichtiger Grund“. Jetzt ist
+  `unzumutbar` eine `Wertung` (Voreinstellung `offen`), und `grundLiegtVorW` verknüpft sie nach Kleene mit den Tatsachen
+  (ordnungsgemäße Ermahnung und ergriffene Abhilfe): Fehlt eine Tatsache, steht „kein Grund“ auch bei offener Zumutbarkeit fest
+  (`keinWichtigerGrund`, feststehend schlägt offen); sind die Tatsachen erfüllt und die Zumutbarkeit offen, ist der Ausgang der
+  eigene `Ergebnis.wichtigerGrundOffen` (weder zulässig noch unzulässig, kein Ende berechnet). Mit entschiedener
+  Zumutbarkeit rechnet alles wie bisher. Monotonie und Exaktheit sind in der Sprache von `Grundlagen.WertungSchnittstelle`
+  bewiesen.
+
 ## Nicht modelliert
 
 * § 27b Abs 2 (Gebührenfreiheit), § 27c (Informationspflicht), § 27e Abs 1 (Vertrauensperson, nur als
@@ -182,7 +194,7 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
   (Verständigung des Sozialhilfeträgers).
 * Das Heimaufenthaltsgesetz (Freiheitsbeschränkungen) und die Landesheimgesetze; die Klauselkontrolle
   nach § 6 KSchG; das Verhältnis zum Pflegegeld (Taschengeld bei Heimaufenthalt, § 13 BPGG).
-* Die Zumutbarkeit nach § 27i Abs 1 Z 3 (Wertung, Parameter), die Prüfung, ob die Einrichtung die
+* Die Zumutbarkeit nach § 27i Abs 1 Z 3 (Wertung, Parameter `unzumutbar`; das Modell entscheidet sie nicht), die Prüfung, ob die Einrichtung die
   Leistungen im Sinn von § 27d Abs 2 erbringt (der Aufrufer meldet nur, ob die Angabe oder der Hinweis
   im Vertrag steht).
 
@@ -384,8 +396,9 @@ structure Kuendigung where
   /-- Z 3: Der Träger hat zumutbare Maßnahmen zur Abhilfe ergriffen. -/
   abhilfeErgriffen : Bool := false
   /-- Z 3: Der Heimbewohner stört weiter derart schwer, dass die Fortsetzung nicht mehr zugemutet
-      werden kann (Wertung; Grad der Zumutbarkeit stark angehoben, RS0130861). -/
-  unzumutbar : Bool := false
+      werden kann (Wertung; Grad der Zumutbarkeit stark angehoben, RS0130861; Voreinstellung `offen`, nicht entschieden;
+      seit AP 209c `Wertung`, früher `Bool := false`). -/
+  unzumutbar : Grundlagen.Wertung.Wertung := .offen
   /-- Z 4: Monate des Zahlungsverzugs. -/
   verzugMonate : Nat := 0
   /-- `sonstiger`: Das Gericht wertet den Grund als gleich bedeutsam (RS0130860). -/
@@ -394,17 +407,32 @@ structure Kuendigung where
   kuendigungsMonat : Nat
   deriving DecidableEq, Repr
 
-/-- Der Grund liegt nach den Tatbeständen des § 27i Abs 1 vor. -/
-def grundLiegtVor (k : Kuendigung) : Bool :=
+/-- Der Grund liegt nach den Tatbeständen des § 27i Abs 1 vor, als `Wertung`: Bei Z 3 Kleene-„und“ aus den Tatsachen
+    (ordnungsgemäße Ermahnung, ergriffene Abhilfe) und der Wertung `unzumutbar`: Fehlt eine Tatsache, ist das Ergebnis `nein`,
+    auch bei offener Zumutbarkeit; sonst entscheidet `unzumutbar` (`ja`, `nein` oder `offen`). Die übrigen Tatbestände sind
+    entschieden (`sonstiger` nach dem Parameter `gleichwertig`). -/
+def grundLiegtVorW (k : Kuendigung) : Grundlagen.Wertung.Wertung :=
   match k.grund with
-  | .betriebEingestellt => true
-  | .gesundheit => true
+  | .betriebEingestellt => .ja
+  | .gesundheit => .ja
   | .stoerung =>
-      (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen && k.unzumutbar
+      Grundlagen.Wertung.Wertung.und
+        (Grundlagen.Wertung.Wertung.ofBool
+          ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen))
+        k.unzumutbar
   | .zahlungsverzug =>
-      (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate)
-  | .sonstiger => k.gleichwertig
-  | .keiner => false
+      Grundlagen.Wertung.Wertung.ofBool
+        ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate))
+  | .sonstiger => Grundlagen.Wertung.Wertung.ofBool k.gleichwertig
+  | .keiner => .nein
+
+/-- Es steht fest, dass der Grund nach § 27i Abs 1 vorliegt (`grundLiegtVorW = ja`). `false` heißt **nicht** „liegt nicht vor“:
+    bei offener Zumutbarkeit (Z 3) ist es auch `false`; ob der Grund fehlt oder nur nicht feststeht, sagt `grundLiegtVorW`. -/
+def grundFeststehend (k : Kuendigung) : Bool := decide (grundLiegtVorW k = .ja)
+
+/-- **Satz:** `grundFeststehend` ist genau dann wahr, wenn `grundLiegtVorW` `ja` ist (nicht bei `nein` und nicht bei `offen`). -/
+theorem grundFeststehend_iff (k : Kuendigung) : grundFeststehend k = true ↔ grundLiegtVorW k = .ja := by
+  simp [grundFeststehend]
 
 /-- § 27i Abs 1: Kündigungsfrist in Monaten: drei bei Z 1, sonst einer. -/
 def frist (g : Grund) : Nat :=
@@ -418,15 +446,23 @@ inductive Ergebnis where
   | formMangel
   /-- Es liegt kein wichtiger Grund vor; die Kündigung ist nach § 27i Abs 1 nicht zulässig. -/
   | keinWichtigerGrund
+  /-- Schriftform und Angabe der Gründe sind gewahrt, die Tatsachen der Z 3 (ordnungsgemäße Ermahnung, ergriffene Abhilfe)
+      stehen fest, aber ob dem Träger oder den anderen Bewohnern der weitere Aufenthalt nicht mehr zugemutet werden kann
+      (`unzumutbar`), ist `offen` (AP 209c): weder zulässig noch unzulässig, kein Ende berechnet. -/
+  | wichtigerGrundOffen
   /-- Zulässig; das Vertragsverhältnis endet zum Ende dieses Monats (Monatsnummer). -/
   | zulaessigZumEnde (monat : Nat)
   deriving DecidableEq, Repr
 
-/-- § 27i Abs 1: Prüfung der Kündigung durch den Heimträger. -/
+/-- § 27i Abs 1: Prüfung der Kündigung durch den Heimträger. Zuerst die Form (Schriftform, Gründe angegeben: `formMangel`),
+    dann der Grund (`grundLiegtVorW`): `nein` ergibt `keinWichtigerGrund` (auch wenn eine Wertung offen ist, aber eine Tatsache
+    fehlt), `ja` das Ende `zulaessigZumEnde`, `offen` den Ausgang `wichtigerGrundOffen`. -/
 def pruefeKuendigung (k : Kuendigung) : Ergebnis :=
   if !k.schriftlich || !k.gruendeAngegeben then .formMangel
-  else if !grundLiegtVor k then .keinWichtigerGrund
-  else .zulaessigZumEnde (k.kuendigungsMonat + frist k.grund)
+  else match grundLiegtVorW k with
+    | .nein => .keinWichtigerGrund
+    | .offen => .wichtigerGrundOffen
+    | .ja => .zulaessigZumEnde (k.kuendigungsMonat + frist k.grund)
 
 /-- § 27i Abs 2 Satz 2: Eine auf Z 4 gestützte Kündigung ist unwirksam, wenn der Rückstand binnen 14
     Tagen nach Rechtskraft des Beschlusses über die Höhe entrichtet wird. -/
@@ -488,29 +524,31 @@ theorem genehmigung_entfaellt_nur_bei_gedecktem_entgelt (i : Inhalt) (e : Errich
   · cases h
 
 /-- Eine Kündigung des Trägers ohne Grund, ohne Schriftform oder ohne Angabe der Gründe ist nie
-    zulässig. -/
+    zulässig: `zulaessigZumEnde` gibt es nur bei Schriftform, angegebenen Gründen und feststehendem Grund
+    (`grundLiegtVorW = ja`). -/
 theorem zulaessig_braucht_form_und_grund (k : Kuendigung) (m : Nat)
     (h : pruefeKuendigung k = .zulaessigZumEnde m) :
-    k.schriftlich = true ∧ k.gruendeAngegeben = true ∧ grundLiegtVor k = true := by
+    k.schriftlich = true ∧ k.gruendeAngegeben = true ∧ grundLiegtVorW k = .ja := by
   unfold pruefeKuendigung at h
   by_cases h1 : (!k.schriftlich || !k.gruendeAngegeben) = true
   · simp [h1] at h
-  by_cases h2 : (!grundLiegtVor k) = true
-  · simp [h1, h2] at h
+  simp only [h1, Bool.false_eq_true, ↓reduceIte] at h
   simp only [Bool.or_eq_true, Bool.not_eq_true', not_or] at h1
-  exact ⟨by simpa using h1.1, by simpa using h1.2, by simpa using h2⟩
+  refine ⟨by simpa using h1.1, by simpa using h1.2, ?_⟩
+  cases hg : grundLiegtVorW k <;> simp [hg] at h
+  rfl
 
 /-- Z 4: Zulässig nur mit ordnungsgemäßer Ermahnung und mindestens zwei Monaten Rückstand. -/
 theorem z4_braucht_ermahnung_und_zwei_monate (k : Kuendigung) (m : Nat) (hg : k.grund = .zahlungsverzug)
     (h : pruefeKuendigung k = .zulaessigZumEnde m) :
     2 ≤ k.verzugMonate ∧ ∃ e, k.ermahnung = some e ∧ e.ordnungsgemaess = true := by
   have hv := (zulaessig_braucht_form_und_grund k m h).2.2
-  simp only [grundLiegtVor, hg] at hv
+  simp only [grundLiegtVorW, hg] at hv
   cases hm : k.ermahnung with
-  | none => simp [hm] at hv
+  | none => simp [hm, Grundlagen.Wertung.Wertung.ofBool] at hv
   | some e =>
-    simp only [hm, Bool.and_eq_true, decide_eq_true_eq] at hv
-    exact ⟨hv.2, e, rfl, hv.1⟩
+    cases hq : (e.ordnungsgemaess && decide (2 ≤ k.verzugMonate)) <;>
+      simp_all [Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Die Frist beträgt nur bei Betriebseinstellung drei Monate, sonst einen Monat; sie ist nie kürzer
     als einen Monat. -/
@@ -523,11 +561,11 @@ theorem ende_mindestens_einen_monat_spaeter (k : Kuendigung) (m : Nat)
   unfold pruefeKuendigung at h
   split at h
   · cases h
-  split at h
-  · cases h
+  cases hg : grundLiegtVorW k <;> simp only [hg] at h
   · simp only [Ergebnis.zulaessigZumEnde.injEq] at h
     have := (frist_drei_monate_nur_z1 k.grund).2
     omega
+  all_goals cases h
 
 /-- Abwesenheit bis zu drei Tage mindert nichts. -/
 theorem bis_drei_tage_keine_minderung (t e : Nat) (h : t ≤ 3) : abwesenheitsMinderung t e = 0 := by
@@ -662,10 +700,10 @@ theorem kuendigung_alle_ausgaenge :
     pruefeKuendigung { grund := .zahlungsverzug, verzugMonate := 3, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
     -- Z 3: Störung mit Ermahnung, Abhilfe und Unzumutbarkeit
     pruefeKuendigung { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true,
-                       unzumutbar := true, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
+                       unzumutbar := .ja, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
     -- Störung, aber nicht unzumutbar
     pruefeKuendigung { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true,
-                       kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
+                       unzumutbar := .nein, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
     -- sonstiger Grund nur, wenn das Gericht ihn als gleichwertig wertet
     pruefeKuendigung { grund := .sonstiger, gleichwertig := true, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
     pruefeKuendigung { grund := .sonstiger, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
@@ -712,5 +750,154 @@ theorem heimvertrag_verbrauchergeschaeft_beispiele :
     heimvertragIstVerbrauchergeschaeft { oeffentlichRechtlich := true } {} = true ∧
     heimvertragIstVerbrauchergeschaeft {} {} = false := by
   decide
+
+/-! ## Offene Zumutbarkeit: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
+
+/-- **Satz (Verhalten wie bisher):** Ist die Zumutbarkeit entschieden (`ja` oder `nein`), rechnet `pruefeKuendigung` wie die
+    frühere Bool-Fassung (`unzumutbar : Bool`, `ja` als `true`): Form, dann Grund (bei Z 3 Ermahnung, Abhilfe und
+    Unzumutbarkeit), dann das Ende. -/
+theorem pruefeKuendigung_wie_bisher (k : Kuendigung) (h : k.unzumutbar ≠ .offen) :
+    pruefeKuendigung k =
+      if !k.schriftlich || !k.gruendeAngegeben then .formMangel
+      else if !(match k.grund with
+          | .betriebEingestellt => true
+          | .gesundheit => true
+          | .stoerung =>
+              (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen &&
+                decide (k.unzumutbar = .ja)
+          | .zahlungsverzug =>
+              (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate)
+          | .sonstiger => k.gleichwertig
+          | .keiner => false) then .keinWichtigerGrund
+      else .zulaessigZumEnde (k.kuendigungsMonat + frist k.grund) := by
+  unfold pruefeKuendigung grundLiegtVorW
+  by_cases hf : (!k.schriftlich || !k.gruendeAngegeben) = true
+  · simp [hf]
+  · simp only [hf, Bool.false_eq_true, ↓reduceIte]
+    cases hg : k.grund <;> cases hu : k.unzumutbar <;>
+      first
+      | exact absurd hu h
+      | (cases hq : (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) <;>
+          cases ha : k.abhilfeErgriffen <;> cases hv : decide (2 ≤ k.verzugMonate) <;> cases hgl : k.gleichwertig <;>
+          simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und])
+
+/-- Die Kündigung als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung `unzumutbar` unterscheidet und diese
+    verfeinert; entschieden heißt: `unzumutbar` ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Kuendigung :=
+  ⟨fun k k' => ∃ u, k' = { k with unzumutbar := u } ∧ Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u,
+   fun k => k.unzumutbar ≠ .offen⟩
+
+/-- Das Ergebnis als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.wichtigerGrundOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.wichtigerGrundOffen
+
+/-- Hilfssatz: Eine aus einem `Bool` gebildete Wertung ist entschieden. -/
+private theorem ofBool_ne_offen (b : Bool) : Grundlagen.Wertung.Wertung.ofBool b ≠ .offen := by
+  cases b <;> simp [Grundlagen.Wertung.Wertung.ofBool]
+
+/-- **Satz (Monotonie, `grundLiegtVorW`):** Entscheidet man die Zumutbarkeit, verfeinert sich die Wertung des Grundes. -/
+theorem grundLiegtVorW_mono (k : Kuendigung) (u : Grundlagen.Wertung.Wertung)
+    (hu : Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u) :
+    Grundlagen.Wertung.Wertung.Verfeinert (grundLiegtVorW k) (grundLiegtVorW { k with unzumutbar := u }) := by
+  unfold grundLiegtVorW
+  cases k.grund <;> simp only [] <;>
+    first
+    | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hu
+
+/-- **Satz (Monotonie, `pruefeKuendigung`, Schnittstelle):** Entscheidet man die Zumutbarkeit, verfeinert sich das Ergebnis:
+    Ein offenes Ergebnis darf sich entscheiden, ein entschiedenes bleibt gleich (`Monoton.bestimmt_bleibt`). -/
+theorem pruefeKuendigung_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefeKuendigung := by
+  rintro k _ ⟨u, rfl, hu⟩
+  show pruefeKuendigung k = .wichtigerGrundOffen ∨ pruefeKuendigung k = pruefeKuendigung { k with unzumutbar := u }
+  have hm := grundLiegtVorW_mono k u hu
+  unfold pruefeKuendigung
+  by_cases hf : (!k.schriftlich || !k.gruendeAngegeben) = true
+  · right; simp [hf]
+  · simp only [hf, Bool.false_eq_true, ↓reduceIte]
+    cases hg : grundLiegtVorW k with
+    | offen => left; simp
+    | ja =>
+      have hg' : grundLiegtVorW { k with unzumutbar := u } = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hg] using hm) (by decide)).symm
+      right; simp [hg']
+    | nein =>
+      have hg' : grundLiegtVorW { k with unzumutbar := u } = .nein :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hg] using hm) (by decide)).symm
+      right; simp [hg']
+
+/-- **Satz (Exaktheit, `pruefeKuendigung`, Schnittstelle):** Ist der Ausgang `wichtigerGrundOffen`, gibt es zwei Verfeinerungen
+    der Zumutbarkeit mit entschiedenen, verschiedenen Ergebnissen: `ja` ergibt `zulaessigZumEnde`, `nein`
+    `keinWichtigerGrund`. Die Zumutbarkeit kommt im Ausdruck genau einmal vor (read-once). -/
+theorem pruefeKuendigung_exakt : Grundlagen.WertungSchnittstelle.Exakt pruefeKuendigung := by
+  intro k ho
+  have ho' : pruefeKuendigung k = .wichtigerGrundOffen := Decidable.of_not_not ho
+  unfold pruefeKuendigung at ho'
+  by_cases hf : (!k.schriftlich || !k.gruendeAngegeben) = true
+  · simp [hf] at ho'
+  simp only [hf, Bool.false_eq_true, ↓reduceIte] at ho'
+  have hg : grundLiegtVorW k = .offen := by
+    cases hgw : grundLiegtVorW k <;> simp [hgw] at ho'
+    rfl
+  have hform : (!k.schriftlich || !k.gruendeAngegeben) = false := by simpa using hf
+  -- nur Z 3 kann offen sein: Tatsachen erfüllt, Zumutbarkeit offen
+  have hstoer : k.grund = .stoerung ∧ k.unzumutbar = .offen ∧
+      ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen) = true := by
+    unfold grundLiegtVorW at hg
+    cases hgr : k.grund <;> simp only [hgr] at hg <;>
+      first
+      | exact absurd hg (by decide)
+      | exact absurd hg (ofBool_ne_offen _)
+      | (refine ⟨rfl, ?_, ?_⟩ <;>
+          cases hu : k.unzumutbar <;>
+          cases hb : ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen) <;>
+          simp_all [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und])
+  obtain ⟨hgr, hu, hb⟩ := hstoer
+  have e1 : grundLiegtVorW { k with unzumutbar := .ja } = .ja := by
+    simp [grundLiegtVorW, hgr, hb, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+  have e2 : grundLiegtVorW { k with unzumutbar := .nein } = .nein := by
+    simp [grundLiegtVorW, hgr, hb, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+  have p1 : pruefeKuendigung { k with unzumutbar := .ja } = .zulaessigZumEnde (k.kuendigungsMonat + frist k.grund) := by
+    unfold pruefeKuendigung
+    simp [hform, e1]
+  have p2 : pruefeKuendigung { k with unzumutbar := .nein } = .keinWichtigerGrund := by
+    unfold pruefeKuendigung
+    simp [hform, e2]
+  refine ⟨{ k with unzumutbar := .ja }, { k with unzumutbar := .nein },
+    ⟨.ja, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _ |> fun h => hu ▸ h⟩,
+    ⟨.nein, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _ |> fun h => hu ▸ h⟩, ?_, ?_, ?_⟩
+  · show pruefeKuendigung { k with unzumutbar := .ja } ≠ .wichtigerGrundOffen
+    rw [p1]; simp
+  · show pruefeKuendigung { k with unzumutbar := .nein } ≠ .wichtigerGrundOffen
+    rw [p2]; simp
+  · show ¬ (pruefeKuendigung { k with unzumutbar := .ja } = .wichtigerGrundOffen ∨
+      pruefeKuendigung { k with unzumutbar := .ja } = pruefeKuendigung { k with unzumutbar := .nein })
+    rw [p1, p2]; simp
+
+/-- **Satz (Monotonie und Exaktheit, `pruefeKuendigung`, Schnittstelle):** `pruefeKuendigung_monoton` und
+    `pruefeKuendigung_exakt`; damit ist der Ausgang offen genau dann, wenn zwei Verfeinerungen der Zumutbarkeit verschieden
+    ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem pruefeKuendigung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton pruefeKuendigung ∧ Grundlagen.WertungSchnittstelle.Exakt pruefeKuendigung :=
+  ⟨pruefeKuendigung_monoton, pruefeKuendigung_exakt⟩
+
+/-- **Beispiel (offene Zumutbarkeit, AP 209c):** Bei einer Störung mit ordnungsgemäßer Ermahnung und ergriffener Abhilfe ist
+    der Ausgang `wichtigerGrundOffen`, solange `unzumutbar` offen ist (auch ohne Angabe: Voreinstellung `offen`); mit `ja` ist
+    die Kündigung zulässig, mit `nein` nicht. Was feststeht, schlägt die offene Zumutbarkeit: ohne Abhilfe oder ohne Ermahnung
+    ist es `keinWichtigerGrund`, bei fehlender Form `formMangel`. `grundFeststehend` ist nur mit `ja` wahr. -/
+theorem zumutbarkeit_offen_beispiele :
+    let stoerung : Kuendigung :=
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, kuendigungsMonat := 5 }
+    stoerung.unzumutbar = .offen ∧
+    pruefeKuendigung stoerung = .wichtigerGrundOffen ∧
+    pruefeKuendigung { stoerung with unzumutbar := .ja } = .zulaessigZumEnde 6 ∧
+    pruefeKuendigung { stoerung with unzumutbar := .nein } = .keinWichtigerGrund ∧
+    pruefeKuendigung { stoerung with abhilfeErgriffen := false } = .keinWichtigerGrund ∧
+    pruefeKuendigung { stoerung with ermahnung := none } = .keinWichtigerGrund ∧
+    pruefeKuendigung { stoerung with schriftlich := false } = .formMangel ∧
+    grundFeststehend stoerung = false ∧ grundFeststehend { stoerung with unzumutbar := .ja } = true ∧
+    grundFeststehend { stoerung with unzumutbar := .nein } = false := by
+  decide
+
 
 end AustrianLawLean.KSchG.Heimvertrag

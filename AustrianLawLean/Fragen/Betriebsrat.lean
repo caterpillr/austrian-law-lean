@@ -61,7 +61,7 @@ open AustrianLawLean.ArbVG.Kuendigungsanfechtung in
     Motiv glaubhaft gemacht ist und kein anderes überwiegt. -/
 theorem frage_gewerkschaftsmotiv :
     ausgang { monateImBetrieb := 3, brStellung := .keineStellungnahme, motiv := some .gewerkschaftTaetigkeit } = .unwirksamWegenMotiv .gewerkschaftTaetigkeit ∧
-    sozial { monateImBetrieb := 3, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := true } = .wartezeitNichtErfuellt := by
+    sozial { monateImBetrieb := 3, brStellung := .keineStellungnahme, wesentlicheInteressenBeeintraechtigt := .ja } = .wartezeitNichtErfuellt := by
   decide
 
 open AustrianLawLean.ArbVG.Betriebsratsschutz AustrianLawLean.Grundlagen.Wertung.Wertung in

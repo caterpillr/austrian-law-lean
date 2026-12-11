@@ -114,10 +114,11 @@ theorem sabine_pension :
     Betriebsuebergang.widerspruchMoeglich true true 0 = false := by
   decide
 
-/-- Daniels Klausel: Arbeiter (§ 2c AVRAG), volljährig, 6 Monate, im Geschäftszweig, 4 300 Euro. -/
+/-- Daniels Klausel: Arbeiter (§ 2c AVRAG), volljährig, 6 Monate, im Geschäftszweig, 4 300 Euro; die Unbilligkeit ist
+    ausdrücklich verneint (Annahme dieses Falls, eine Wertung). -/
 def danielKlausel : Konkurrenzklausel.Klausel :=
   { grundlage := .avrag, minderjaehrigBeiAbschluss := false, dauerMonate := 6,
-    imGeschaeftszweig := true, unbilligeErschwerung := false, entgeltLetzterMonat := 430000 }
+    imGeschaeftszweig := true, unbilligeErschwerung := .nein, entgeltLetzterMonat := 430000 }
 
 /-- Sabines Klausel: Angestellte (§ 36 AngG), sonst gleich, 5 200 Euro. -/
 def sabineKlausel : Konkurrenzklausel.Klausel :=

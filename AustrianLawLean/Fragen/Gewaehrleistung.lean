@@ -47,10 +47,12 @@ open VGG.Behelfe in
     Kann ich den Kauf rückgängig machen? Und den Preis mindern?
     **Antwort:** Nein, den Kauf nicht, wenn der Mangel nur geringfügig ist (§ 12 Abs 5 VGG). Ja, den Preis mindern: Weil der Händler
     die Herstellung verweigert, darf man auf Preisminderung umsteigen (§ 12 Abs 4 Z 2 VGG). Zweifel über die Geringfügigkeit
-    gehen aber zu Lasten des Händlers: Kann er sie nicht beweisen, kann man auch auflösen. -/
+    gehen aber zu Lasten des Händlers: Kann er sie nicht beweisen, kann man auch auflösen. Annahme der Antwort: Der Aufwand von
+    Verbesserung und Austausch ist nicht unverhältnismäßig (`beideMoeglich`); andernfalls ist offen, ob man sie verlangen kann. -/
 theorem frage_display_flackert :
-    behelfe true {} {} { unternehmerVerweigert := true } true = [.verbesserung, .austausch, .preisminderung] ∧
-    behelfe true {} {} { unternehmerVerweigert := true } false =
+    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } true =
+      [.verbesserung, .austausch, .preisminderung] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] := by
   decide
 

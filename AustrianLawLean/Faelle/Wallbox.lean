@@ -152,12 +152,13 @@ theorem wesentliche_beeintraechtigung :
   decide
 
 /-- Eine Vorrichtung zum Schnellladen: keine Fiktion. Bei angenommener Beeinträchtigungsmöglichkeit
-    (`beeintraechtigungMoeglich := ja`) ist die Zustimmung ohne Übung des Verkehrs oder wichtiges Interesse
+    (`beeintraechtigungMoeglich := ja`) ist die Zustimmung ohne Übung des Verkehrs und ohne wichtiges Interesse
+    (Annahme der Wertung: `wichtigesInteresse := nein`; bei offenem wichtigem Interesse bliebe die Ersetzbarkeit offen)
     schon bei offener Schädigungswertung (`keineSchaedigung := offen`) nicht ersetzbar; mit Übung des
     Verkehrs und angenommener Schadlosigkeit (`keineSchaedigung := ja`) ist sie ersetzbar. -/
 theorem schnellladen_im_fall :
     fiktion (.ladestation false) verstaendigung none heute = .nichtAnwendbar ∧
-    zustimmung { art := .ladestation false, allgemeineTeile := true,
+    zustimmung { art := .ladestation false, allgemeineTeile := true, wichtigesInteresse := .nein,
                  beeintraechtigungMoeglich := .ja } = .erforderlichVerweigerbar ∧
     zustimmung { art := .ladestation false, allgemeineTeile := true, uebungDesVerkehrs := true,
                  beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }

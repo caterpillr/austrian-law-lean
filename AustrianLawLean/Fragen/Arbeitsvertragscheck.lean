@@ -21,11 +21,13 @@ open Pruefungen.Arbeitsvertragscheck
     RS0029953: im Übrigen teilnichtig), und die Konventionalstrafe ist nur bis zum Sechsfachen des
     Nettomonatsentgelts wirksam (§ 37 Abs 3 AngG), hier also bis 20 400 Euro. Das Entgelt liegt über dem
     Zwanzigfachen der Höchstbeitragsgrundlage (4 620 Euro), die Entgeltgrenze steht der Klausel also nicht
-    entgegen. Der Prüfer meldet genau diese zwei Mängel. -/
+    entgegen. Der Prüfer meldet genau diese zwei Mängel (Annahme: Die Klausel erschwert das Fortkommen nicht unbillig,
+    `unbilligeErschwerung := nein`; das ist eine Wertung, bei `offen` bliebe die Wirksamkeit offen und die Strafe
+    ungeprüft). -/
 theorem konkurrenz_zwei_jahre :
     let vertrag : Vertrag :=
       { musterVertrag with
-        konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000 } }
+        konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein } }
     maengel vertrag = [.konkurrenzUeberEinJahr, .konkurrenzStrafe] := by
   decide
 

@@ -102,7 +102,7 @@ theorem frage_anfechtungsfrist :
     ArbVG.Kuendigungsanfechtung.arbeitnehmerLetzterTag .widerspruch true 0 = some 21 ∧
     ArbVG.Kuendigungsanfechtung.arbeitnehmerLetzterTag .widerspruch false 0 = none ∧
     ArbVG.Kuendigungsanfechtung.sozial
-      { monateImBetrieb := 48, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := true }
+      { monateImBetrieb := 48, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja }
       = .ausgeschlossenDurchZustimmung := by
   decide
 

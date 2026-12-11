@@ -341,8 +341,9 @@ structure Konkurrenz where
   dauerMonate : Nat
   /-- Die Beschränkung bleibt im Geschäftszweig des Arbeitgebers (Abs 1 Z 2; Wertung, Parameter). -/
   imGeschaeftszweig : Bool := true
-  /-- Die Beschränkung erschwert das Fortkommen unbillig (Abs 1 Z 3; Wertung, Parameter). -/
-  unbilligeErschwerung : Bool := false
+  /-- Die Beschränkung erschwert das Fortkommen unbillig (Abs 1 Z 3; Wertung: ja, nein oder offen, Voreinstellung
+      `offen`). -/
+  unbilligeErschwerung : Grundlagen.Wertung.Wertung := .offen
   /-- Konventionalstrafe für den Verstoß in Cent, falls vereinbart (Abs 5). -/
   strafeCent : Option Nat := none
   deriving DecidableEq, Repr
@@ -460,9 +461,11 @@ def konkErgebnis (faktor hbgTag : Nat) (k : Konkurrenzklausel.Klausel) : Konkurr
   if k.minderjaehrigBeiAbschluss then .unwirksamMinderjaehrig
   else if k.entgeltLetzterMonat ≤ faktor * hbgTag then .unwirksamEntgeltgrenze
   else if !k.imGeschaeftszweig then .unwirksamGeschaeftszweig
-  else if k.unbilligeErschwerung then .unwirksamUnbilligeErschwerung
-  else if 12 < k.dauerMonate then .nurBisZumHoechstmass
-  else .wirksam
+  else
+    match k.unbilligeErschwerung with
+    | .ja => .unwirksamUnbilligeErschwerung
+    | .offen => .offen
+    | .nein => if 12 < k.dauerMonate then .nurBisZumHoechstmass else .wirksam
 
 /-- Mit dem Faktor zwanzig ist `konkErgebnis` die Prüfung des Moduls `AVRAG.Konkurrenzklausel`. -/
 theorem konkErgebnis_zwanzig (hbgTag : Nat) (k : Konkurrenzklausel.Klausel) :
@@ -556,9 +559,11 @@ def kettenMaengel (v : Vertrag) : List Mangel :=
   if kettenarbeitsvertragZulaessig v.anzahlBefristungen v.wertungen.kettenGruende then []
   else [.kettenbefristung]
 
-/-- Der Mangel zum Ergebnis der Konkurrenzprüfung (`wirksam` hat keinen). -/
+/-- Der Mangel zum Ergebnis der Konkurrenzprüfung (`wirksam` hat keinen; `offen` hat keinen **feststehenden**: Ob die
+    Klausel unbillig ist, ist nicht entschieden, die Prüfung meldet es als `Hinweis.konkurrenzUnbilligOffen`). -/
 def konkMangel : Konkurrenzklausel.Ergebnis → List Mangel
   | .wirksam => []
+  | .offen => []
   | .unwirksamMinderjaehrig => [.konkurrenzMinderjaehrig]
   | .unwirksamEntgeltgrenze => [.konkurrenzEntgeltgrenze]
   | .unwirksamGeschaeftszweig => [.konkurrenzGeschaeftszweig]
@@ -571,8 +576,16 @@ def konkMangel : Konkurrenzklausel.Ergebnis → List Mangel
 def konkErgebnisV (v : Vertrag) (k : Konkurrenz) : Konkurrenzklausel.Ergebnis :=
   konkErgebnis (entgeltFaktor v.abschluss) ((hbgFuer v).getD 0) (klauselVon v k)
 
+/-- Ist die Wirksamkeit der Konkurrenzklausel offen, weil nur die Unbilligkeit (Abs 1 Z 3) nicht entschieden ist? Ein
+    feststehender Mangel (Minderjährigkeit, Entgeltgrenze, Geschäftszweig) schlägt die offene Wertung: Dann ist es `false`. -/
+def konkurrenzOffen (v : Vertrag) : Bool :=
+  match v.konkurrenz with
+  | some k => decide (konkErgebnisV v k = .offen)
+  | none => false
+
 /-- Ist die Konventionalstrafe höher als das Sechsfache des Nettomonatsentgelts (§ 2c Abs 5, § 37 Abs 3 AngG, nur
-    für Vereinbarungen ab dem 29. 12. 2015, und nur bei einer Klausel, die sonst wirkt)? -/
+    für Vereinbarungen ab dem 29. 12. 2015, und nur bei einer Klausel, die sonst wirkt)? Bei offener Unbilligkeit ist die
+    Frage offen und wird nicht gestellt (`Hinweis.konkurrenzUnbilligOffen`). -/
 def strafeZuHoch (v : Vertrag) (k : Konkurrenz) : Bool :=
   ab2015 v.abschluss &&
   (konkErgebnisV v k == .wirksam || konkErgebnisV v k == .nurBisZumHoechstmass) &&
@@ -652,8 +665,10 @@ theorem mem_maengel (v : Vertrag) (m : Mangel) :
       m ∈ arbeitszeitMaengel v ∨ m ∈ verfallMaengel v ∨ m ∈ dienstzettelMaengelV v := by
   simp only [maengel, List.mem_append, or_assoc]
 
-/-- Ein Vertrag ist zulässig, wenn die Gesamtprüfung keinen Mangel findet. -/
-def zulaessig (v : Vertrag) : Bool := (maengel v).isEmpty
+/-- Steht fest, dass der Vertrag zulässig ist? Ja, wenn die Gesamtprüfung keinen Mangel findet **und** keine Wertung offen
+    ist (die Wirksamkeit der Konkurrenzklausel, `konkurrenzOffen`). `maengel` enthält nur feststehende Mängel; bei offener
+    Unbilligkeit ist der Vertrag weder als zulässig noch als mangelhaft festgestellt. -/
+def zulaessigFeststehend (v : Vertrag) : Bool := (maengel v).isEmpty && !konkurrenzOffen v
 
 /-! ## Befunde: Norm, Rechtssatz, Rechtsfolge, Frist -/
 
@@ -924,6 +939,9 @@ inductive Hinweis
   | teilzeit
   /-- Arbeiter: § 1158 Abs 2 ABGB nennt keine Höchstdauer der Probezeit; das Modell wendet den Gedanken an. -/
   | probezeitArbeiter
+  /-- Die Konkurrenzklausel: Ob sie das Fortkommen unbillig erschwert (Abs 1 Z 3), ist offen; die Prüfung meldet weder einen
+      Mangel noch die Wirksamkeit und prüft die Konventionalstrafe nicht. -/
+  | konkurrenzUnbilligOffen
   deriving DecidableEq, Repr
 
 /-- Die Hinweise zum Vertrag. -/
@@ -937,7 +955,8 @@ def hinweise (v : Vertrag) : List Hinweis :=
   (if Datum.le v.abschluss ⟨2015, 12, 27⟩ then [.fassungVor2015] else []) ++
   (if Datum.le v.abschluss ⟨2018, 8, 31⟩ then [.arbeitszeitHoechstgrenzeAlt] else []) ++
   (if v.wochenstunden < 40 then [.teilzeit] else []) ++
-  (if v.art == .arbeiter && v.probezeitMonate.any (1 < ·) then [.probezeitArbeiter] else [])
+  (if v.art == .arbeiter && v.probezeitMonate.any (1 < ·) then [.probezeitArbeiter] else []) ++
+  (if konkurrenzOffen v then [.konkurrenzUnbilligOffen] else [])
 
 /-! ## Der Prüfbericht als Text -/
 
@@ -1105,6 +1124,7 @@ def Hinweis.text : Hinweis → String
   | .fassungVor2015 => "Der Vertrag wurde vor dem 28. 12. 2015 geschlossen: Die Dokumentnummern sind die der Fassung vom 28. 12. 2015; ältere Fassungen wurden nicht gelesen."
   | .arbeitszeitHoechstgrenzeAlt => "Der Vertrag wurde vor dem 1. 9. 2018 geschlossen: Nach § 9 Abs 1 AZG in der damaligen Fassung (NOR40090338, NOR40188868, NOR40196088) galten zehn Stunden täglich und 50 Stunden wöchentlich. Die Prüfung rechnet mit den Grenzen von heute (zwölf und 60 Stunden), meldet eine Tagesarbeitszeit von 11 bis 12 Stunden also nicht."
   | .teilzeit => "Teilzeit: Regeln zur Mehrarbeit und zu Zuschlägen bei Teilzeit sind nicht geprüft."
+  | .konkurrenzUnbilligOffen => "Ob die Konkurrenzklausel das Fortkommen unbillig erschwert (§ 36 Abs 1 Z 3 AngG, § 2c Abs 1 Z 3 AVRAG), ist eine Wertung und offen: Die Prüfung meldet weder einen Mangel noch die Wirksamkeit der Klausel und prüft die Konventionalstrafe (Abs 5) nicht; wird die Klausel als unbillig beurteilt, ist sie unwirksam, sonst gelten Dauer und Strafe."
   | .probezeitArbeiter => "Für Arbeiter sagt § 1158 Abs 2 ABGB nur, dass das Dienstverhältnis im ersten Monat jederzeit gelöst werden kann; eine ausdrückliche Höchstdauer wie in § 19 Abs 2 AngG steht dort nicht (Wortlaut)."
 
 /-- Eine Befristung als Text. -/
@@ -1203,7 +1223,7 @@ theorem abwaerts_p4_dienstzettel (v : Vertrag) (h : ab2024 v.abschluss = true) :
   cases ha : v.art <;> simp only [Art.zuP4] <;> exact key _
 
 /-- Ohne Klausel mit Mangel gibt es keinen Mangel der Konkurrenzgruppe: Hilfssatz zu `konkMangel`. -/
-theorem konkMangel_leer (r : Konkurrenzklausel.Ergebnis) : konkMangel r = [] ↔ r = .wirksam := by
+theorem konkMangel_leer (r : Konkurrenzklausel.Ergebnis) : konkMangel r = [] ↔ r = .wirksam ∨ r = .offen := by
   cases r <;> simp [konkMangel]
 
 /-- **Abwärtsverträglichkeit zu `AVRAG.Konkurrenzklausel`:** Für Vereinbarungen ab dem 29. 12. 2015 ist die
@@ -1215,13 +1235,26 @@ theorem abwaerts_konkurrenz_ergebnis (v : Vertrag) (k : Konkurrenz) (h : ab2015 
   rfl
 
 /-- Findet die Gesamtprüfung bei der Konkurrenzklausel keinen Mangel, so ist sie nach `AVRAG.Konkurrenzklausel`
-    wirksam (Vereinbarung ab dem 29. 12. 2015). -/
+    wirksam oder, wenn die Unbilligkeit offen ist, `offen` (Vereinbarung ab dem 29. 12. 2015); ist die Wirksamkeit nicht
+    offen (`konkurrenzOffen`), ist sie wirksam (`abwaerts_konkurrenz_wirksam`). -/
 theorem abwaerts_konkurrenz (v : Vertrag) (k : Konkurrenz) (h : ab2015 v.abschluss = true)
     (hk : v.konkurrenz = some k) (hm : konkurrenzMaengel v = []) :
-    Konkurrenzklausel.pruefe ((hbgFuer v).getD 0) (klauselVon v k) = .wirksam := by
+    Konkurrenzklausel.pruefe ((hbgFuer v).getD 0) (klauselVon v k) = .wirksam ∨
+    Konkurrenzklausel.pruefe ((hbgFuer v).getD 0) (klauselVon v k) = .offen := by
   rw [← abwaerts_konkurrenz_ergebnis v k h]
   simp only [konkurrenzMaengel, hk, List.append_eq_nil_iff] at hm
   exact (konkMangel_leer _).1 hm.1
+
+/-- Findet die Gesamtprüfung keinen Mangel und ist die Wirksamkeit nicht offen, so ist die Klausel nach
+    `AVRAG.Konkurrenzklausel` wirksam (Vereinbarung ab dem 29. 12. 2015). -/
+theorem abwaerts_konkurrenz_wirksam (v : Vertrag) (k : Konkurrenz) (h : ab2015 v.abschluss = true)
+    (hk : v.konkurrenz = some k) (hm : konkurrenzMaengel v = []) (ho : konkurrenzOffen v = false) :
+    Konkurrenzklausel.pruefe ((hbgFuer v).getD 0) (klauselVon v k) = .wirksam := by
+  rcases abwaerts_konkurrenz v k h hk hm with hw | hw
+  · exact hw
+  · exfalso
+    rw [← abwaerts_konkurrenz_ergebnis v k h] at hw
+    simp [konkurrenzOffen, hk, hw] at ho
 
 /-- **Abwärtsverträglichkeit zu `AVRAG.Ausbildungskosten`:** Für Vereinbarungen ab dem 29. 12. 2015 hat die
     Vereinbarung genau dann keinen Grund der Unwirksamkeit, wenn das Modul bei einer Kündigung des Arbeitnehmers
@@ -1486,7 +1519,7 @@ def beispielVertrag : Vertrag :=
     anFrist := .monate 3
     agTermin := .fuenfzehnterOderLetzter
     erschwerungAnKuendigung := true
-    konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000 }
+    konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein }
     ausbildung := some ausbildungFormular
     urlaubWerktage := 25
     urlaubVerfall := true
@@ -1528,7 +1561,7 @@ def musterVertrag : Vertrag :=
     agFrist := .wochen 6
     anFrist := .monate 1
     agTermin := .monatsletzter
-    konkurrenz := some { dauerMonate := 12, strafeCent := some 2000000 }
+    konkurrenz := some { dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := .nein }
     ausbildung := some { ausbildungFormular with aliquotVereinbart := true, bindungMonate := 36 }
     urlaubWerktage := 30
     arbeitszeit := Pruefungen.Arbeitsvertrag.musterArbeitszeit
@@ -1542,9 +1575,39 @@ def beispielAlt : Vertrag :=
 
 /-! ## Sätze an den Beispielen -/
 
-/-- Ein Vertrag ist zulässig genau dann, wenn die Gesamtprüfung keinen Mangel findet. -/
-theorem zulaessig_iff (v : Vertrag) : zulaessig v = true ↔ maengel v = [] := by
-  simp [zulaessig]
+/-- Ein Vertrag steht als zulässig fest genau dann, wenn die Gesamtprüfung keinen Mangel findet und die Wirksamkeit der
+    Konkurrenzklausel nicht offen ist. -/
+theorem zulaessig_iff (v : Vertrag) : zulaessigFeststehend v = true ↔ maengel v = [] ∧ konkurrenzOffen v = false := by
+  simp [zulaessigFeststehend]
+
+/-- **Beispiel (offene Unbilligkeit, AP 209c):** Ist die Unbilligkeit der Konkurrenzklausel offen, meldet die Prüfung keinen
+    Mangel, aber den Hinweis `konkurrenzUnbilligOffen`, und der Vertrag steht nicht als zulässig fest. Mit `nein` steht
+    er als zulässig fest (ohne Hinweis), mit `ja` meldet die Prüfung den Mangel `konkurrenzUnbillig`; ein feststehender
+    Mangel (Entgeltgrenze) schlägt die offene Wertung (kein Hinweis). Bei offener Unbilligkeit wird die Konventionalstrafe nicht
+    geprüft (auch eine zu hohe Strafe ergibt keinen Mangel, nur den Hinweis); mit `nein` ergibt dieselbe Strafe den Mangel
+    `konkurrenzStrafe`. Ein Vertrag ohne Konkurrenzklausel steht als zulässig fest, ohne den Hinweis. -/
+theorem konkurrenz_unbilligkeit_offen :
+    let mitWertung (w : Grundlagen.Wertung.Wertung) : Vertrag :=
+      { musterVertrag with
+        konkurrenz := some { dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := w } }
+    maengel (mitWertung .offen) = [] ∧ Hinweis.konkurrenzUnbilligOffen ∈ hinweise (mitWertung .offen) ∧
+    zulaessigFeststehend (mitWertung .offen) = false ∧
+    maengel (mitWertung .nein) = [] ∧ Hinweis.konkurrenzUnbilligOffen ∉ hinweise (mitWertung .nein) ∧
+    zulaessigFeststehend (mitWertung .nein) = true ∧
+    maengel (mitWertung .ja) = [.konkurrenzUnbillig] ∧ Hinweis.konkurrenzUnbilligOffen ∉ hinweise (mitWertung .ja) ∧
+    zulaessigFeststehend (mitWertung .ja) = false ∧
+    Hinweis.konkurrenzUnbilligOffen ∉ hinweise { mitWertung .offen with entgeltCent := 400000 } ∧
+    maengel { mitWertung .offen with entgeltCent := 400000 } = [.konkurrenzEntgeltgrenze] ∧
+    maengel { musterVertrag with
+      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } = [] ∧
+    Hinweis.konkurrenzUnbilligOffen ∈ hinweise { musterVertrag with
+      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } ∧
+    maengel { musterVertrag with
+      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .nein } } =
+        [.konkurrenzStrafe] ∧
+    zulaessigFeststehend { musterVertrag with konkurrenz := none } = true ∧
+    Hinweis.konkurrenzUnbilligOffen ∉ hinweise { musterVertrag with konkurrenz := none } := by
+  decide
 
 /-- **Frage:** Besteht der Mustervertrag die Prüfung ohne Befund?
     **Antwort:** Ja; auch bei einem Arbeiter statt einer Angestellten (die Normen wechseln, die Zahlen nicht). -/
@@ -1612,7 +1675,7 @@ theorem stichtage_nicht_leer :
         abschluss := tag
         beginn := tag
         entgeltCent := 300000
-        konkurrenz := some { dauerMonate := 12 } }
+        konkurrenz := some { dauerMonate := 12, unbilligeErschwerung := .nein } }
     Mangel.konkurrenzEntgeltgrenze ∉ konkurrenzMaengel (v ⟨2015, 12, 28⟩) ∧
     Mangel.konkurrenzEntgeltgrenze ∈ konkurrenzMaengel (v ⟨2015, 12, 29⟩) ∧
     ausbildungGrund ⟨2015, 12, 28⟩ { ausbildungFormular with aliquotVereinbart := true } = none ∧

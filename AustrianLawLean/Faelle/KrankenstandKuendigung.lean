@@ -171,7 +171,7 @@ open ArbVG.Kuendigungsanfechtung in
 /-- Anna: sechs Jahre (72 Monate) im Betrieb, Betriebsrat widerspricht, wesentliche Interessen
     beeinträchtigt (Krankenstand, Alter, Arbeitsmarkt). -/
 def annaKuendigung : Kuendigung :=
-  { monateImBetrieb := 72, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := true }
+  { monateImBetrieb := 72, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja }
 
 open ArbVG.Kuendigungsanfechtung in
 /-- Teil 3: Der Betriebsrat wurde am Tag 10 verständigt; die Kündigung am Tag 21 ist nach der
@@ -202,14 +202,15 @@ theorem anna_anfechtung :
 open ArbVG.Kuendigungsanfechtung in
 /-- Teil 3: Wegen eines verpönten Motivs (hier lit i, offene Ansprüche geltend gemacht) wäre die
     Kündigung auch bei Zustimmung des Betriebsrats und unter sechs Monaten anfechtbar, außer ein
-    anderes Motiv ist wahrscheinlicher. -/
+    anderes Motiv ist wahrscheinlicher (in der zweiten Rechnung entscheidet dann die Sozialwidrigkeit; Annahme: die wesentlichen
+    Interessen sind beeinträchtigt, `wesentlicheInteressenBeeintraechtigt := ja`). -/
 theorem anna_motiv :
     ausgang { monateImBetrieb := 3, brStellung := .zustimmung,
-              motiv := some .anspruchsgeltendmachung, wesentlicheInteressenBeeintraechtigt := true }
+              motiv := some .anspruchsgeltendmachung, wesentlicheInteressenBeeintraechtigt := .ja }
       = .unwirksamWegenMotiv .anspruchsgeltendmachung ∧
     ausgang { monateImBetrieb := 72, brStellung := .widerspruch,
               motiv := some .anspruchsgeltendmachung, anderesMotivWahrscheinlicher := true,
-              wesentlicheInteressenBeeintraechtigt := true } = .unwirksamWegenSozialwidrigkeit := by
+              wesentlicheInteressenBeeintraechtigt := .ja } = .unwirksamWegenSozialwidrigkeit := by
   decide
 
 /-- Teil 4: Beginn 2020: Abfertigung neu. Bei Kündigung durch die Firma (83 Beitragsmonate, der

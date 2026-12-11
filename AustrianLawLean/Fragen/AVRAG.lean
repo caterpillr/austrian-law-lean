@@ -19,11 +19,12 @@ open AustrianLawLean.AVRAG.Konkurrenzklausel in
     4 300 Euro brutto (ohne Sonderzahlungen). Bin ich nach dem Ausscheiden 2026 an die Klausel gebunden?
     **Antwort:** Nein, die Klausel ist unwirksam, weil das Entgelt des letzten Monats das Zwanzigfache der
     täglichen Höchstbeitragsgrundlage (2026: 20 mal 231 Euro, also 4 620 Euro) nicht übersteigt (§ 2c Abs 2
-    AVRAG; für Angestellte gleich nach § 36 Abs 2 AngG). -/
+    AVRAG; für Angestellte gleich nach § 36 Abs 2 AngG). Ob die Klausel das Fortkommen unbillig erschwert (eine Wertung,
+    im Beispiel `nein`), ist ohne Belang: Der feststehende Mangel schlägt auch eine offene Unbilligkeit. -/
 theorem frage_konkurrenzklausel_unter_grenze :
     pruefe AustrianLawLean.ASVG.Beitragsgrundlage.hbgTag2026
       { grundlage := .avrag, minderjaehrigBeiAbschluss := false, dauerMonate := 6,
-        imGeschaeftszweig := true, unbilligeErschwerung := false, entgeltLetzterMonat := 430000 }
+        imGeschaeftszweig := true, unbilligeErschwerung := .nein, entgeltLetzterMonat := 430000 }
       = .unwirksamEntgeltgrenze := by
   decide
 
