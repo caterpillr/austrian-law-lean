@@ -46644,6 +46644,7 @@
       "dokumentnummer": "NOR40233921",
       "dateien": [
         "AustrianLawLean/EMRK/Diskriminierung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
         "AustrianLawLean/EMRK/Wahlen.lean"
       ],
       "notiz": "Rang: Verfassungsbestimmung (BVG BGBl. Nr. 59/1964)"
@@ -47038,6 +47039,301 @@
         "AustrianLawLean/Fragen/GlBG.lean"
       ],
       "notiz": "Klagsverband als Nebenintervenient"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12012284",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12012285",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Katalog der Freiheitsentziehungsgründe (Abs 1 Z 1 bis 7), Abs 2 Vertragsschuld"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12012286",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Freiheitsstrafe durch Verwaltungsbehörden: sechs Wochen, drei Monate bei unabhängiger Behörde"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12012287",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; Fristen 24 Stunden, 48 Stunden, 24 Stunden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12012289",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12012291",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Wochenfrist der gerichtlichen Überprüfung, Abs 2 angemessene Abstände"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12012292",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Genugtuung, ohne Verschulden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40093298",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Nur Abs 3 (EMRK bleibt unberührt) in Kraft zitiert; Abs 1, 2, 4 als nicht mehr geltend festgestellt"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11001161",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12013739",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Grundrechtsbeschwerde an den OGH, Abs 2 Ausnahme für Strafvollzug"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12013740",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Verletzung, insbesondere Verhältnismäßigkeit; Abs 2 Verspätungsrüge"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12013741",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inhalt der Beschwerde, Unterschrift des Verteidigers"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12013742",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Frist 14 Tage, nicht vor Ablauf von 14 Tagen ab Zustellung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12013743",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "keine aufschiebende Wirkung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12013744",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Senat von drei Richtern"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12013745",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Erkenntnis, Herstellung des Rechtszustandes"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12013746",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Kostenersatz durch den Bund"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12013747",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Pauschbetrag (Verordnung), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12013748",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "sinngemäße Anwendung von OGH- und Strafverfahrensvorschriften"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12013749",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "StEG: kein Antrag bei festgestellter Verletzung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12013750",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inkrafttreten, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12013751",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Vollziehung, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016936",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Abs 1 bis 5; Recht auf Freiheit und Sicherheit"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016884",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Verbot der Freiheitsentziehung wegen Vertragsschuld"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000467",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Gesetzesübersicht; Verfassungsbestimmung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40124598",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
     }
   ],
   "judikatur": [
@@ -57291,6 +57587,116 @@
         "AustrianLawLean/GlBG/Verfassung.lean"
       ],
       "notiz": "RWZ0000235 des LG für ZRS Wien (34R217/23y, 18. 3. 2025; Preisgestaltung nach Hauptwohnsitz, Art 7 B-VG); Instanzgericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "VfGH G53/2022, G164/2020, G187/2023: Rechtssätze zu Art 1 und 2 (Notwendigkeit, Verhältnismäßigkeit, bedingt obligatorische Festnahme); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Praxisfaelle/HeeresdisziplinarHoechstdauer.lean"
+      ],
+      "notiz": "VfGH G155/91 (Heeresdisziplinarrecht, Höchstdauer, Praxisfall 19), B260/96 (Abs 5: höchstens 24 Stunden), B46/94 (Abs 6, Dolmetscher), G187/2023; E3843/2019 und E4257/2024 gesichtet, nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean",
+        "AustrianLawLean/Praxisfaelle/SchubhaftWochenfrist.lean"
+      ],
+      "notiz": "VfGH E4272/2019 (Wochenfrist, Tag des Zugehens, Praxisfall 20) und G164/2020"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean"
+      ],
+      "notiz": "VfGH G235/2015: aus Art 5 Abs 5 EMRK kein Anspruch bei zunächst gesetzmäßiger, nachträglich als ungerechtfertigt erkannter Untersuchungshaft"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Zu Art 7 selbst 0 Treffer; RS0037896, RS0050017, RS0022442, RS0027498 betreffen Art 5 Abs 5 EMRK (Analogie, siehe Spannungen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "OGH RS0112353: Wochenfrist nur für die erstmalige Überprüfung, später angemessene Abstände"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "RS0037896, RS0050017 (Art 5 Abs 5 EMRK: Anspruch auf Schadenersatz ohne Verschulden)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "RS0122464: Beschwerdegegenstand setzt strafgerichtlich angeordnete Freiheitsentziehung voraus"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0121605: nur unrichtige Gesetzesanwendung, kein Ermessen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0061460 (nicht verbesserungsfähige Formmängel), RS0114092 (fehlender Tag allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "RS0110492: Frist beginnt bei Vertretung erst mit Zustellung an den Verteidiger"
     }
   ],
   "abdeckung": [
