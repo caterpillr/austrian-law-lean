@@ -7294,11 +7294,16 @@
       "nummer": "1",
       "dokumentnummer": "NOR40139563",
       "dateien": [
+        "AustrianLawLean/DSG/Beschraenkung.lean",
         "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/UIG/Schranken.lean"
       ],
-      "notiz": "Art. 1 § 1"
+      "notiz": "Art. 1 § 1",
+      "historisch": [
+        "NOR12017601"
+      ]
     },
     {
       "kurz": "DSG",
@@ -48015,6 +48020,277 @@
         "AustrianLawLean/VerG/Gruendung.lean"
       ],
       "notiz": "Errichtungsanzeige"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12000065",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Hausrecht unverletzlich; erklärt das HausrG zum Bestandteil"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12000050",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean"
+      ],
+      "notiz": "Briefgeheimnis; Beschlagnahme nur auf richterlichen Befehl, bei Verhaftung und Hausdurchsuchung nach dem Gesetz"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "10a",
+      "dokumentnummer": "NOR12007934",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Fernmeldegeheimnis; Ausnahme nur auf Grund eines richterlichen Befehls"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12000045",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Hausdurchsuchung in der Regel nur kraft begründeten richterlichen Befehls; Zustellung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12000046",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Gefahr im Verzug und eigene Macht der Sicherheitsorgane; schriftliche Ermächtigung; Bescheinigung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12000047",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "polizeiliche und finanzielle Aufsicht nur in den gesetzlich bestimmten Fällen"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12007813",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Strafe; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12000049",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Vornahme nach den Vorschriften der Strafprozessordnung"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12000048",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Bestätigung bei erfolgloser Hausdurchsuchung; keine Frist, nicht modelliert"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40267174",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Sicherstellung: Gründe und Anordnung; alte Fassung (Kontrolle nur durch die Staatsanwaltschaft) und seit 1. 1. 2025"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40267176",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Herausgabepflicht und Durchführung der Sicherstellung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115f",
+      "dokumentnummer": "NOR40267211",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Voraussetzungen, gerichtliche Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115g",
+      "dokumentnummer": "NOR40267212",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Durchführung (Zugang, Herausgabe von Daten)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "516",
+      "dokumentnummer": "NOR40272235",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean"
+      ],
+      "notiz": "Abs 13: Übergangsbestimmung zu §§ 115f bis 115l; zwei einzeln hinreichende Fälle (Lesart)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40202492",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Begriffsbestimmung (Z 2 Durchsuchung von Orten und Gegenständen)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40050578",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchsuchung von Orten und Gegenständen: Voraussetzungen, Wohnung, Anordnung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40092930",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Anordnung und Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40050580",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchführung der Durchsuchung, Aufforderung und Bestätigung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40092931",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Bericht der Kriminalpolizei an die Staatsanwaltschaft und nachträgliche Bewilligung (Durchsuchung bei Gefahr im Verzug)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40258330",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Begriffsbestimmungen der Überwachung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40258331",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Briefen, Auskunft über Stamm-, Zugangs- und Nachrichtendaten, Überwachung von Nachrichten: Voraussetzungen, Schwelle mehr als ein Jahr"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40258333",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean"
+      ],
+      "notiz": "Gemeinsame Bestimmungen (Zuständigkeit: Kriminalpolizei von sich aus, auf Ersuchen, mit Anordnung und Bewilligung)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40258337",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
     }
   ],
   "judikatur": [
@@ -58701,6 +58977,94 @@
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ],
       "notiz": "OGH RS0080399, RS0022285, RS0080402, RS0038953: Ausschluss eines Mitglieds nur aus wichtigem Grund, Statutengrundlage, Nachprüfung durch das Gericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH G72/2019: Hausdurchsuchung; Betroffener soll „sogleich oder doch binnen der nächsten 24 Stunden“ Kenntnis erlangen (Fristbeginn nennt die Entscheidung nicht; Modell: ab der Maßnahme, Lesart; nur soweit im Rechtssatz oder Volltext wörtlich zitiert); B619/12 (§ 12 WettbG lässt verfassungskonform Hausdurchsuchung nur auf Grund richterlichen Befehls zu; sagt nicht ausdrücklich, dass Art 9 Geschäftsräume schützt; Modell: offen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HausrG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "VfGH G72/2019, B619/12 (siehe StGG Art9)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH B1031/11 und G223/2016: Art 10a schützt den Inhalt der Nachrichten, nicht die Verkehrs-, Zugangs- und Stammdaten (nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean"
+      ],
+      "notiz": "OGH RS0075214 (nennt § 149a ff StPO alter Nummerierung, heute §§ 134 ff), RS0075294, RS0120087"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "OGH RS0116695: Kontrolle durch den Arbeitgeber als Konflikt von Grundrechten mit Drittwirkung; nennt Art 10a nicht im Text"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH G352/2021 vom 14. 12. 2023 (ECLI:AT:VFGH:2023:G352.2021): § 110 Abs 1 Z 1 StPO verfassungswidrig, Aufhebung mit Ablauf 31. 12. 2024; G167/2026 vom 7. 10. 2026 (Antrag zu § 516 Abs 13 StPO abgelehnt)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "OGH RS0125171, RS0131252 (Durchsuchung, nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §115f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "OGH RS0143683 (nur soweit im Rechtssatz wörtlich)"
     }
   ],
   "abdeckung": [
