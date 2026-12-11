@@ -399,6 +399,11 @@ import AustrianLawLean.KSchG.Gerichtsstand
 import AustrianLawLean.KSchG.Klauseln
 import AustrianLawLean.KSchG.Ruecktritt
 import AustrianLawLean.KSchG.Wiederkehrend
+import AustrianLawLean.TNG.Begriffe
+import AustrianLawLean.TNG.Ruecktritt
+import AustrianLawLean.TNG.Zahlung
+import AustrianLawLean.Faelle.Timesharing
+import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.Faelle.OrfBeitragWG
 import AustrianLawLean.Fragen.ORFBeitrag
