@@ -5,7 +5,8 @@ import AustrianLawLean.BTVG.Ruecktritt
 # Fragen: Wohnung vom Bauträger
 
 Beispielfragen an die Module zum Bauträgervertragsgesetz (`BTVG.Ratenplan`, `BTVG.Ruecktritt`). Die Antworten gelten im
-Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+Modell (siehe Dateikopf der Module) und für Verträge, die nach dem 31. Juli 2010 geschlossen wurden. Keine Rechtsauskunft.
+Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Bautraeger

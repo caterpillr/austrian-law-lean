@@ -6,7 +6,7 @@ import AustrianLawLean.BTVG.Ruecktritt
 
 ## Sachverhalt
 
-Eine Käuferin (Verbraucherin) kauft von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
+Eine Käuferin (Verbraucherin) kauft 2026 von einer Bauträgerin eine noch zu errichtende Eigentumswohnung mit 85,40 m²
 Nutzfläche um 420 000 Euro. Vereinbart sind die Zahlung nach Ratenplan B und die grundbücherliche Sicherstellung durch
 Anmerkung der Einräumung von Wohnungseigentum; die Gewährleistung ist nicht durch Garantie oder Versicherung gesichert. Den
 vollständigen Vertragsinhalt hatte die Käuferin vier Tage vor ihrer Unterschrift bekommen, die schriftliche Belehrung über das
@@ -42,13 +42,15 @@ Drei Fragen stellen sich nacheinander:
 
 ## Verwendete Normen
 
-§§ 1, 5, 10, 14 BTVG; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938, RS0129152, RS0132450. Wortlaut und Quellen in
+§§ 1, 5, 10, 14 BTVG; § 902 ABGB (Lesart zur Fristberechnung); OGH RS0129938 mit 1 Ob 121/14x und 4 Ob 128/23m, RS0129152,
+RS0132450. Wortlaut und Quellen in
 `BTVG/Ratenplan.lean` und `BTVG/Ruecktritt.lean`.
 
 ## Nicht modelliert
 
-Die Höhe der Zinsen in Euro (der Basiszinssatz ist Eingabe), ob die Mängel wesentlich sind und wie viel zurückbehalten werden
-darf, ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB; das Modell lässt die vier
+Die Höhe der Zinsen in Euro (der Basiszinssatz ist Eingabe); ob die Mängel ins Gewicht fallen und ob die Zurückbehaltung zur
+Schikane ausartet, ist die Wertung, die der Fall mit `ja` annimmt; wie viel zurückbehalten werden darf,
+ob sich ein Fristende von einem Samstag, Sonntag oder Feiertag verschiebt (§ 903 Satz 3 ABGB; das Modell lässt die vier
 Tage danach offen), die Folgen eines Rücktritts.
 
 Keine Rechtsauskunft. Siehe README.

@@ -10,8 +10,9 @@ ab 1. 7. 2008), § 7 (`NOR40097184`, ab 1. 7. 2008), § 9 (`NOR40119940`, ab 1. 
 
 Zeitlicher Geltungsbereich (§ 18 BTVG, in der Gesamten Rechtsvorschrift im RIS am 11. 12. 2026 gelesen, nicht zitiert): Die
 Fassung der §§ 1, 4 bis 10, 12 bis 14 nach BGBl. I Nr. 56/2008 gilt nach § 18 Abs 6 für Bauträgerverträge, die nach dem
-30. Juni 2008 abgeschlossen werden; § 9 Abs 4 gilt in der Fassung BGBl. I Nr. 58/2010 ab 1. August 2010 (§ 18 Abs 7). Das Modell
-setzt einen Vertrag voraus, der nach dem 31. Juli 2010 geschlossen wurde. Eine künftige Fassung ist nicht angekündigt (die
+30. Juni 2008 abgeschlossen werden; § 9 Abs 4 tritt in der Fassung BGBl. I Nr. 58/2010 mit 1. August 2010 in Kraft (§ 18 Abs 7,
+ohne eigene Übergangsregel). Das Modell setzt einen Vertrag voraus, der nach dem 31. Juli 2010 geschlossen wurde, damit diese
+Fassung sicher gilt (Annahme). Eine künftige Fassung ist nicht angekündigt (die
 Gesamte Rechtsvorschrift zum 1. 1. 2028 ist im RIS am 11. 12. 2026 gleichlautend).
 
 Zitate:
@@ -69,8 +70,8 @@ Abgefragt: `ris.py judikatur "BTVG §10"`, `"BTVG §14"`, `"BTVG §1"` (0 Treffe
 Suche der RIS-Webseite (Justiz, Norm `BTVG §10`, `§14`, `§7`, Rechtssätze und Entscheidungstexte) am 11. 12. 2026: 7, 4 und 5
 Treffer. Die Entscheidungen hinter den unten verwendeten Rechtssätzen sind im Volltext gelesen. Nicht verwendet, weil sie
 nicht Modelliertes betreffen: RS0119705 (sinngemäße Anwendung des § 10 auf Altbausanierungen, § 10 Abs 4), RS0134749 und
-RS0134750 (Freistellungsverpflichtung, § 9 Abs 3), RS0132311 (§ 9 Abs 2), RS0119706 (Gewährleistungsansprüche sind nicht
-Gegenstand der Sicherungspflicht).
+RS0134750 (Freistellungsverpflichtung, § 9 Abs 3), RS0132311 (§ 9 Abs 2). RS0119706 („Gewährleistungsansprüche sind nicht
+Gegenstand der Sicherungspflicht.“) stützt die Trennung von Fälligkeit und Mängeln, siehe „Nicht modelliert“.
 * **OGH RS0129938** (1 Ob 121/14x, ECLI:AT:OGH0002:2014:RS0129938; zuletzt 4 Ob 128/23m): „Auch bei Vereinbarung der Zahlung
   nach Ratenplan gemäß § 10 BTVG kann jedenfalls ein Verbraucher die Zahlung der letzten, bei Fertigstellung der Gesamtanlage
   fälligen, Kaufpreisrate nach § 1052 ABGB verweigern, wenn der Bauträger die vorhandenen Mängel nicht behebt.“ Satz
@@ -79,19 +80,23 @@ Gegenstand der Sicherungspflicht).
   Berufung auf § 1052 ABGB jedenfalls die - abgesehen vom Haftrücklassbetrag - (bei vollständiger Fertigstellung fällige) letzte
   Rate bis zu deren Behebung ‚zurückbehalten‘“; das Recht besteht nicht, „wenn der Übernehmer die vom Übergeber angebotene
   Verbesserung verweigert oder aus unsachlichen Gründen unzumutbar verzögert“. 4 Ob 128/23m (4. 4. 2024,
-  ECLI:AT:OGH0002:2024:0040OB00128.23M.0404.000) nennt den Rechtssatz deshalb „insoweit etwas verkürzend“ (Rz 9) und begrenzt die
+  ECLI:AT:OGH0002:2024:0040OB00128.23M.0404.000) gibt 1 Ob 121/14x so wieder und nennt den Rechtssatz „insoweit etwas
+  verkürzend“ (Rz 9) und begrenzt die
   Zurückbehaltung durch das Schikaneverbot (Rz 17) und durch die nötige Mitwirkung des Erwerbers an der Behebung (Rz 21). Das
   Modell fasst diese Voraussetzungen in eine Wertung (`maengelTragenZurueckbehaltung`).
 * **OGH RS0134756** (4 Ob 128/23m, ECLI:AT:OGH0002:2024:RS0134756): „Das Zurückbehaltungsrecht des Erwerbers nach § 1052 ABGB in
   Hinblick auf einen Ratenplan nach § 10 BTVG kann sich auch auf frühere als die letzte der Raten erstrecken.“ Das „kann“
   entscheidet nicht, wann; das Modell lässt frühere Raten bei unbehobenen Mängeln offen (`Verlangbar.offen`). Im Fall selbst
-  (4 Ob 128/23m) ging es um einen Teil der Rate nach Bezugsfertigstellung (lit e), die nach der Übergabe noch offen war.
+  (4 Ob 128/23m) ging es um einen Teil der Rate nach Bezugsfertigstellung (lit e), die nach der Übergabe noch offen war; der OGH
+  bejahte dort „das grundsätzliche Zurückbehaltungsrecht“ (Rz 15). Diese Lage ist also entschieden; das Modell lässt sie nur
+  offen, weil es nicht sagen kann, unter welchen Umständen eine frühere Rate allgemein erfasst ist.
 * **OGH RS0129152** (3 Ob 123/13d, ECLI:AT:OGH0002:2013:RS0129152; zuletzt 7 Ob 177/25t): „Der Erwerber kann zwar das Kapital
   nicht mehr zurückverlangen, wenn die Fälligkeit inzwischen eingetreten ist, dann aber noch immer die bis zum Zeitpunkt der
   Fälligkeit aufgelaufenen Zinsen.“ Satz `rechtsprechung_nach_faelligkeit_nur_zinsen` (`rueckforderung`). Der Volltext von
-  3 Ob 123/13d (29. 10. 2013, ECLI:AT:OGH0002:2013:0030OB00123.13D.1029.000) stützt das auf die Materialien
-  (RV 312 BlgNR 20. GP 26) und rechnet den Zinsenlauf vom Zahlungstag bis zum „Tag vor Eintritt der Fälligkeit“; das sind so
-  viele Tage, wie `rueckforderung` zählt (Fälligkeitstag minus Zahlungstag). 7 Ob 177/25t (17. 12. 2025,
+  3 Ob 123/13d (29. 10. 2013, ECLI:AT:OGH0002:2013:0030OB00123.13D.1029.000) stützt das auf den Wortlaut des § 14
+  Abs 1, die Materialien (RV 312 BlgNR 20. GP 26), die Lehre und die Generalprävention und rechnet den Zinsenlauf vom Zahlungstag
+  bis zum „Tag vor Eintritt der Fälligkeit“. Anwendung: Zählt man beide Endtage mit, sind das so viele Tage, wie `rueckforderung`
+  zählt (Fälligkeitstag minus Zahlungstag); das stimmt mit der Tabelle der Entscheidung überein. 7 Ob 177/25t (17. 12. 2025,
   ECLI:AT:OGH0002:2025:0070OB00177.25T.1217.000) bestätigt: Der Rückforderungsanspruch ist von einem Rücktritt unabhängig
   (RS0129152 [T1]).
 * **OGH RS0132450** (8 Ob 121/18d, ECLI:AT:OGH0002:2018:RS0132450): „Eine gegen das BTVG verstoßende Zahlung iSd § 14 Abs 1
@@ -101,7 +106,8 @@ Gegenstand der Sicherungspflicht).
 * **OGH RS0119704** (8 Ob 113/04g, ECLI:AT:OGH0002:2005:RS0119704): „Für die Fälligkeit im Sinne des § 10 Abs 3 BTVG ist das
   Vorliegen einer Baubewilligung nicht erforderlich.“ Das geht über den Wortlaut hinaus (lit a spricht von „Baubeginn auf Grund
   einer rechtskräftigen Baubewilligung“); `hoechstProzentVorBaubeginn` fragt deshalb keine Baubewilligung ab. Die Entscheidung
-  (8 Ob 113/04g, 17. 2. 2005) erging zur Stammfassung 1997 (erste Rate damals 30 % bei Eigentum); der Rechtssatz ist im RIS
+  (8 Ob 113/04g, 17. 2. 2005) erging zur damals geltenden Fassung (erste Rate 30 % bei Übertragung von Wohnungseigentum); der
+  Rechtssatz ist im RIS
   zuletzt mit 25. 10. 2018 verzeichnet.
 * **OGH RS0134870** (10 Ob 29/24y, ECLI:AT:OGH0002:2024:RS0134870): „Das Optionsentgelt ist nach § 7 Abs 1 BTVG zu sichern und
   diese Sicherungspflicht endet bis zur Sicherung der Erlangung der vereinbarten Rechtsstellung auch nicht.“ Gesichtet; Options-
@@ -129,8 +135,9 @@ Gegenstand der Sicherungspflicht).
   unter den Annahmen des Satzes: Die Sicherungen liegen vor (bei Plan A samt der Zusatzsicherheit des § 9 Abs 4, wo sie
   erforderlich ist; sie steckt in der Eingabe `sicherungLiegtVor`), keine Garantie nach lit g, Abschnitte der Reihe nach.
 * **Fällig heißt nicht: jetzt zu zahlen** (`rechtsprechung_faellig_heisst_nicht_zahlen`): Die bei Fertigstellung der
-  Gesamtanlage fällige Rate darf ein Verbraucher nach OGH RS0129938 trotzdem zurückhalten, wenn ins Gewicht fallende Mängel
-  unbehoben sind (Wertung, Voraussetzungen nach 1 Ob 121/14x und 4 Ob 128/23m siehe Rechtsprechung). Für frühere
+  Gesamtanlage fällige Rate darf ein Verbraucher nach OGH RS0129938 trotzdem zurückhalten, nach 1 Ob 121/14x (vom Rechtssatz
+  verkürzt wiedergegeben) bei ins Gewicht fallenden, unbehobenen Mängeln (Wertung, Voraussetzungen nach 1 Ob 121/14x und
+  4 Ob 128/23m siehe Rechtsprechung). Für frühere
   Raten (RS0134756: „kann sich auch […] erstrecken“) und für Erwerber, die keine Verbraucher sind, bleibt es offen; wie viel
   zurückbehalten werden darf, ist nicht modelliert.
 * **Geltungsbereich mit Schwelle** (`anwendbar_grenze`): Bei 80 m² Nutzfläche sind 12 000 € Vorauszahlung noch außerhalb des
@@ -171,11 +178,18 @@ Gegenstand der Sicherungspflicht).
   RS0135237; die Bezugsfertigstellung ohne vollständige Fertigstellungsanzeige nach der NÖ Bauordnung, OGH 7 Ob 177/25t), ist
   Eingabe: der erreichte Abschnitt. Nach § 13 Abs 1 BTVG ist der Abschluss eines Bauabschnitts nach dem Fertigstellungsgrad der
   Hauptanlage zu beurteilen (bei mehreren selbständigen Bauwerken nach dem Bauwerk, auf das sich der Anspruch bezieht); auch
-  das steckt in der Eingabe.
+  das steckt in der Eingabe. Gewöhnliche Mängel hindern den Abschluss eines Abschnitts nicht (3 Ob 123/13d Rz 10.3 mit
+  RS0119706: Gewährleistungsansprüche „also der Annahme der Fertigstellung einzelner Bauabschnitte nicht
+  entgegenstehen“); ob gravierende Mängel ihn
+  hindern, lassen 3 Ob 123/13d und 7 Ob 177/25t (Rz 19) offen. Das Modell behandelt Mängel nur über die Zurückbehaltung
+  (`zahlungVerlangbar`); wer meint, ein gravierender Mangel hindere den Abschnitt, gibt einen früheren Abschnitt ein.
+* Der Ratenplan setzt nach § 9 Abs 1 einen Vertrag über den Erwerb des Eigentums, des Wohnungseigentums oder des Baurechts voraus;
+  für Bestand- und sonstige Nutzungsrechte (§ 2 Abs 1) ist er so nicht vorgesehen. `pruefen` fragt die Vertragsart nicht ab.
 * Welche Zahlungen für die Schwelle des § 1 Abs 1 zählen (Satz 2: auch Sonder- und Zusatzleistungen): Eingabe
   `zahlungenCent`. Ob der Erwerber Verbraucher ist und § 1 Abs 2 eine abweichende Vereinbarung ausschließt, prüft das Modell
   nicht; es rechnet mit den Regeln des Gesetzes.
-* § 7 Abs 1 bis 3 und 5 (Umfang, Arten und Ende der Sicherungspflicht), § 4 Abs 1 und 2 (Vertragsinhalt), §§ 15 bis 17
+* § 7 Abs 1 bis 3 und 5 (Umfang, Arten und Ende der Sicherungspflicht), § 4 Abs 1 (Vertragsinhalt) und Abs 2 (Verzögerung
+  wegen fehlender Baubewilligung), §§ 15 bis 17
   (Haftung bei Zahlungen an Dritte, Abtretung von Gewährleistungsansprüchen, Verwaltungsstrafen bis 14 000 bzw. 28 000 Euro).
 * Durchgreifende Erneuerung von Altbauten (§ 10 Abs 4) und Geldlasten (§ 10 Abs 5): sinngemäß, nicht eigens modelliert.
 * Höhe des Basiszinssatzes (Eingabe in Basispunkten, kein Wert aus einer Kundmachung), Zinseszinsen und Tageszählung der
@@ -523,8 +537,8 @@ inductive Verlangbar where
   /-- Fällig, aber der Erwerber darf sie nach § 1052 ABGB zurückhalten (RS0129938 mit 1 Ob 121/14x: die bei Fertigstellung der
       Gesamtanlage fällige Rate nach lit f, Verbraucher, die Mängel tragen nach der Wertung die Zurückbehaltung). -/
   | zurueckbehaltung
-  /-- Fällig, aber das Modell entscheidet die Zurückbehaltung nicht: Wertung offen, oder die Mängel tragen sie, aber es geht um
-      eine frühere Rate (RS0134756) oder der Erwerber ist kein Verbraucher. -/
+  /-- Das Modell entscheidet nicht: schon die Fälligkeit ist offen (`Ergebnis.offen`), die Wertung ist offen, oder die Mängel
+      tragen die Zurückbehaltung, aber es geht um eine frühere Rate (RS0134756) oder der Erwerber ist kein Verbraucher. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -554,13 +568,14 @@ theorem rechtsprechung_faellig_heisst_nicht_zahlen :
     pruefen s = .eingehalten ∧ zahlungVerlangbar (pruefen s) true .ja true = .zurueckbehaltung := by decide
 
 /-- Die übrigen Ausgänge von `zahlungVerlangbar`: ohne tragende Mängel zu zahlen, über dem Ratenplan nicht fällig, offen bei
-    einer früheren Rate, bei einem Erwerber, der kein Verbraucher ist, und bei offener Wertung. -/
+    einer früheren Rate, bei einem Erwerber, der kein Verbraucher ist, bei offener Wertung und bei offener Fälligkeit. -/
 theorem verlangbar_ausgaenge :
     zahlungVerlangbar .eingehalten true .nein true = .ja ∧
     zahlungVerlangbar .ueberschritten false .nein true = .nichtFaellig ∧
     zahlungVerlangbar .eingehalten false .ja true = .offen ∧
     zahlungVerlangbar .eingehalten true .ja false = .offen ∧
-    zahlungVerlangbar .eingehalten true .offen true = .offen := by decide
+    zahlungVerlangbar .eingehalten true .offen true = .offen ∧
+    zahlungVerlangbar .offen true .nein true = .offen := by decide
 
 /-! ## Rückforderung und Zinsen (§ 14 mit OGH RS0129152) -/
 

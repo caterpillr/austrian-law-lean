@@ -4,7 +4,9 @@ import AustrianLawLean.Grundlagen.Wertung
 # Bauträgervertrag: gesetzliche Rücktrittsrechte des Erwerbers (§ 5 BTVG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bauträgervertragsgesetz (BTVG, Gesetzesnummer 10003474):
-§ 5 (`NOR40097180`, ab 1. 7. 2008); zur Fristberechnung ABGB § 902 (`NOR12018626`).
+§ 5 (`NOR40097180`, ab 1. 7. 2008); zur Fristberechnung ABGB § 902 (`NOR12018626`). Diese Fassung des § 5 gilt nach § 18 Abs 6
+BTVG (in der Gesamten Rechtsvorschrift im RIS am 11. 12. 2026 gelesen) für Bauträgerverträge, die nach dem 30. Juni 2008
+abgeschlossen werden; eine künftige Fassung ist nicht angekündigt.
 
 Zitate:
 * **§ 5 Abs 1 BTVG** (Einleitung): „Der Erwerber kann von seiner Vertragserklärung oder vom Vertrag zurücktreten, wenn ihm der
@@ -45,6 +47,8 @@ gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlich
 einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne gesetzlich nicht anderes bestimmt ist, für alle
 materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“
 Dass das auch für die gesetzliche Frist des § 5 Abs 2 und 3 gilt, ist eine Anwendung; eine Entscheidung zum BTVG fand sich nicht.
+Auch RS0017546 (in `GlBG/Fristen.lean`: § 903 Satz 3 ABGB gelte „nur für rechtsgeschäftliche Fristen oder Termine“) entscheidet
+nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
 
 ## Lesarten
 
