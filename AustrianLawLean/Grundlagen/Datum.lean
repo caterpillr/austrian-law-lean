@@ -907,8 +907,8 @@ def monateUntergrenze (n : Nat) : Nat := 365 * (n / 12) + monateUntergrenzeRest 
 
 /-- Obere Schranke in Tagen für eine Frist von `n` Monaten: 366 Tage je volle zwölf Monate und für den Rest
     `monateObergrenzeRest` (zwei Monate 62, drei Monate 92, sechs Monate 184, zwölf Monate 366). Scharf für `n` bis 23
-    (`monate_obergrenze_erreicht`); bei 24 Monaten nicht mehr, weil nicht zwei aufeinanderfolgende Jahre Schaltjahre sein
-    können (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). Für mehr als 24 Monate ist
+    (`monate_obergrenze_erreicht`); bei 24 Monaten nicht mehr, weil Schaltjahre mindestens vier Jahre auseinander liegen
+    und 24 Monate daher höchstens einen 29. Februar umfassen (24 Monate sind höchstens 731 Tage, `zwei_jahre_laenge`, die Schranke sagt 732). Für mehr als 24 Monate ist
     die Schranke richtig (`monate_laenge`), ob sie erreicht wird, ist nicht bewiesen. -/
 def monateObergrenze (n : Nat) : Nat := 366 * (n / 12) + monateObergrenzeRest (n % 12)
 
@@ -990,8 +990,8 @@ theorem monate_obergrenze_erreicht :
     (∀ n ∈ [9, 21], toTag (plusMonate ⟨2027, 5, 1⟩ n) = toTag ⟨2027, 5, 1⟩ + monateObergrenze n) := by
   decide
 
-/-- Von drei aufeinanderfolgenden Jahren auf ein Schaltjahr ist keines ein Schaltjahr (die Schaltjahre liegen mindestens
-    vier Jahre auseinander). -/
+/-- Auf ein Schaltjahr folgen drei Jahre, die keine Schaltjahre sind (die Schaltjahre liegen mindestens vier Jahre
+    auseinander). -/
 theorem schaltjahre_abstand (j : Nat) (h : schaltjahr j = true) :
     schaltjahr (j + 1) = false ∧ schaltjahr (j + 2) = false ∧ schaltjahr (j + 3) = false := by
   simp only [schaltjahr, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq, bne_iff_ne, ne_eq] at h
@@ -1001,8 +1001,9 @@ theorem schaltjahre_abstand (j : Nat) (h : schaltjahr j = true) :
 
 /-- **Eine Frist von zwei Jahren (24 Monaten) ist 730 oder 731 Tage lang**, scharf (die allgemeine Schranke
     `monateObergrenze 24` sagt 732): Für jedes gültige Datum `d` ab 2000 liegt `plusMonate d 24` (rechnerisches Ende,
-    Klemmregel) mindestens 730 und höchstens 731 Tage nach `d`, weil zwei aufeinanderfolgende Jahre nie beide
-    Schaltjahre sind (`schaltjahre_abstand`). Beide Grenzen werden erreicht (`zwei_jahre_grenzen`). -/
+    Klemmregel) mindestens 730 und höchstens 731 Tage nach `d`, weil Schaltjahre mindestens vier Jahre auseinander
+    liegen (`schaltjahre_abstand`) und die Frist daher höchstens einen 29. Februar umfasst. Beide Grenzen werden
+    erreicht (`zwei_jahre_grenzen`). -/
 theorem zwei_jahre_laenge (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     toTag d + 730 ≤ toTag (plusMonate d 24) ∧ toTag (plusMonate d 24) ≤ toTag d + 731 := by
   obtain ⟨j, m, t⟩ := d
