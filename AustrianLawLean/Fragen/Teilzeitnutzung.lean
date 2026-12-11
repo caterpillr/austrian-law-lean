@@ -16,7 +16,8 @@ open TNG.Ruecktritt in
     Rücktrittsformular sofort bekommen. Kann ich am 24. Juli noch per Brief zurücktreten?
     **Antwort:** Ja, nach § 8 TNG 2011 läuft die Frist 14 Tage ab dem Abschluss, und nach § 10 Abs 1 genügt es, den Brief
     am letzten Tag abzusenden. Der 24. Juli 2027 ist ein Samstag; ob man auch noch am Montag, 26. Juli absenden kann
-    (§ 903 Satz 3 ABGB mit dem Fristenablauf-Hemmungsgesetz), sagt das Modell nicht. Am 27. Juli wäre es zu spät. -/
+    (§ 903 Satz 3 ABGB, Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen), sagt das Modell nicht.
+    Am 27. Juli wäre es zu spät. -/
 theorem frage_ruecktritt_14_tage :
     rechtzeitig sofort.lage (tag 2027 7 24) true = some true ∧
     rechtzeitig sofort.lage (tag 2027 7 26) true = none ∧
@@ -30,6 +31,28 @@ open TNG.Ruecktritt in
 theorem frage_ohne_formblatt :
     rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 3 15) true = some true ∧
     rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) true = some false := by decide
+
+open TNG.Ruecktritt in
+/-- **Frage:** Bei meinem Timesharing-Vertrag (abgeschlossen ab dem 23. Februar 2011, also nach dem TNG 2011) habe ich
+    das Vertragsdokument bekommen, aber die Informationen oder das Rücktrittsformular fehlten. Kann das Ende der
+    Rücktrittsfrist dadurch mehr als 380 Tage nach dem Zeitpunkt nach § 8 Abs 2 (Abschluss oder späterer Erhalt des
+    Vertragsdokuments) liegen, vor einer Verschiebung von einem Samstag, Sonntag oder Feiertag gerechnet?
+    **Antwort:** Nein. Nach § 9 Abs 1 TNG 2011 kann der Rücktritt nach dem Ablauf von drei Monaten und 14 Tagen, nach
+    § 9 Abs 2 nach dem Ablauf von einem Jahr und 14 Tagen ab diesem Zeitpunkt nicht mehr ausgeübt werden, und ein Jahr
+    hat höchstens 366 Tage. Im Modell gilt das in beiden Lesarten des Zusammentreffens zweier Mängel
+    (`Fristlage.frist_grenzen`; Annahme: der Zeitpunkt nach § 8 Abs 2 ist ein gültiges Datum ab 2000, die Grenze der
+    Kalenderrechnung). Erreicht werden die 380 Tage bei einem Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende
+    24. Juli 2028, das Jahr enthält den 29. Februar 2028). Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag auf
+    den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB nennt Sonntag und anerkannten Feiertag, Art 5 des Europäischen
+    Übereinkommens über die Berechnung von Fristen auch den Samstag), sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
+theorem frage_hoechstens_380_tage :
+    (∀ f : Fristlage, f.beginnDatum.gueltig = true → 2000 ≤ f.beginnDatum.jahr →
+      endeKumulativ f.lage ≤ f.lage.beginn + 380 ∧ endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧
+    endeGetrennt { sofort with ruecktrittsformular := none }.lage =
+      ({ sofort with ruecktrittsformular := none } : Fristlage).lage.beginn + 380 :=
+  ⟨fun f hd h2000 =>
+    let h := Fristlage.frist_grenzen f hd h2000
+    ⟨Nat.le_trans h.2.1 h.2.2, h.2.2⟩, by decide⟩
 
 open TNG.Ruecktritt TNG.Zahlung in
 /-- **Frage:** Der Verkäufer will am Tag der Unterschrift 500 € Anzahlung in bar. Darf er das?
