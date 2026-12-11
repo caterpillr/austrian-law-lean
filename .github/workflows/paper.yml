@@ -42,8 +42,8 @@ jobs:
           fi
           case "$name" in
             bericht)
-              dir=paper; tex=oesterreichisches-recht-in-lean4.tex
-              titel="Österreichisches Recht in Lean 4 (technischer Bericht)" ;;
+              dir=paper; tex=austrian-law-in-lean4.tex
+              titel="Austrian Law in Lean 4 (Technical Report)" ;;
             huber-2018)
               dir=Literatur/huber-2018; tex=dual-use-vertraege-formalisiert.tex
               titel="Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)" ;;
