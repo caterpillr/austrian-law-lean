@@ -32,21 +32,25 @@ theorem frage_ohne_formblatt :
     rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) true = some false := by decide
 
 open TNG.Ruecktritt in
-/-- **Frage:** Bei meinem Timesharing-Vertrag fehlten Unterlagen. Kann das Ende der Rücktrittsfrist dadurch mehr als
-    380 Tage nach dem Fristbeginn (Abschluss oder späterer Erhalt des Vertragsdokuments) liegen, vor einer Verschiebung
-    von einem Samstag, Sonntag oder Feiertag gerechnet?
-    **Antwort:** Nein, nach § 9 Abs 2 TNG 2011 kann der Rücktritt nach dem Ablauf von einem Jahr und 14 Tagen nicht mehr
-    erklärt werden, und ein Jahr hat höchstens 366 Tage. Im Modell gilt das für jeden Fristbeginn ab 2000 und für beide
-    Lesarten des Zusammentreffens zweier Mängel (`Fristlage.frist_grenzen`); erreicht werden die 380 Tage bei einem
-    Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende 24. Juli 2028, das Jahr enthält den 29. Februar 2028).
-    Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB),
-    sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
+/-- **Frage:** Bei meinem Timesharing-Vertrag (abgeschlossen ab dem 23. Februar 2011, also nach dem TNG 2011) habe ich
+    das Vertragsdokument bekommen, aber die Informationen oder das Rücktrittsformular fehlten. Kann das Ende der
+    Rücktrittsfrist dadurch mehr als 380 Tage nach dem Zeitpunkt nach § 8 Abs 2 (Abschluss oder späterer Erhalt des
+    Vertragsdokuments) liegen, vor einer Verschiebung von einem Samstag, Sonntag oder Feiertag gerechnet?
+    **Antwort:** Nein. Nach § 9 Abs 1 TNG 2011 kann der Rücktritt nach dem Ablauf von drei Monaten und 14 Tagen, nach
+    § 9 Abs 2 nach dem Ablauf von einem Jahr und 14 Tagen ab diesem Zeitpunkt nicht mehr ausgeübt werden, und ein Jahr
+    hat höchstens 366 Tage. Im Modell gilt das in beiden Lesarten des Zusammentreffens zweier Mängel
+    (`Fristlage.frist_grenzen`; Annahme: der Zeitpunkt nach § 8 Abs 2 ist ein gültiges Datum ab 2000, die Grenze der
+    Kalenderrechnung). Erreicht werden die 380 Tage bei einem Abschluss am 10. Juli 2027 ohne Rücktrittsformular (Ende
+    24. Juli 2028, das Jahr enthält den 29. Februar 2028). Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag auf
+    den nächsten Werktag verschiebt (§ 903 Satz 3 ABGB), sagt das Modell nicht, siehe `TNG/Ruecktritt.lean`. -/
 theorem frage_hoechstens_380_tage :
     (∀ f : Fristlage, f.beginnDatum.gueltig = true → 2000 ≤ f.beginnDatum.jahr →
-      endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧
+      endeKumulativ f.lage ≤ f.lage.beginn + 380 ∧ endeGetrennt f.lage ≤ f.lage.beginn + 380) ∧
     endeGetrennt { sofort with ruecktrittsformular := none }.lage =
       ({ sofort with ruecktrittsformular := none } : Fristlage).lage.beginn + 380 :=
-  ⟨fun f hd h2000 => (Fristlage.frist_grenzen f hd h2000).2.2, by decide⟩
+  ⟨fun f hd h2000 =>
+    let h := Fristlage.frist_grenzen f hd h2000
+    ⟨Nat.le_trans h.2.1 h.2.2, h.2.2⟩, by decide⟩
 
 open TNG.Ruecktritt TNG.Zahlung in
 /-- **Frage:** Der Verkäufer will am Tag der Unterschrift 500 € Anzahlung in bar. Darf er das?
