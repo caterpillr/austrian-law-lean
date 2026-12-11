@@ -111,7 +111,7 @@ Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben kein
   die Frist in beiden Lesarten frühestens 14 Tage nach dem Beginn und spätestens 14 Tage nach der Grenze des § 9 Abs 2
   (`grenzeFormblatt`, in Kalenderdaten ein Jahr nach dem Beginn, `Fristlage.lage`); liegt ein
   Mangel vor, endet sie (bei mehr als null Tagen Nachholfrist) später als 14 Tage nach dem Beginn.
-* **In Kalenderdaten ist jede Lage geordnet (`Fristlage.lage_geordnet`, `Fristlage.lage_abstaende`; Issue #758):**
+* **In Kalenderdaten ist jede Lage ab 2000 geordnet (`Fristlage.lage_geordnet`, `Fristlage.lage_abstaende`; Issue #758):**
   Für jede Fristlage, deren Zeitpunkt nach § 8 Abs 2 ein gültiges Datum ab 2000 ist, liegen die drei Monate 89 bis 92
   und das Jahr 365 bis 366 Tage nach dem Beginn (alle vier Schranken erreicht, `lage_abstaende_erreicht`). Die Sätze
   über geordnete Lagen gelten damit für jede solche Fristlage: Die Frist endet in beiden Lesarten frühestens 14 und
@@ -683,9 +683,9 @@ theorem Fristlage.lage_abstaende (f : Fristlage) (hd : f.beginnDatum.gueltig = t
   simp only [Fristlage.lage]
   omega
 
-/-- Die vier Schranken von `Fristlage.lage_abstaende` werden erreicht: Beginn 1. Jänner 2027 (drei Monate bis
-    1. April: 90 Tage; ein Jahr: 365 Tage), 31. Jänner 2027 (bis 30. April: 89 Tage), 1. März 2027 (bis 1. Juni: 92 Tage;
-    ein Jahr bis 1. März 2028 über den 29. Februar 2028: 366 Tage). -/
+/-- Die vier Schranken von `Fristlage.lage_abstaende` werden erreicht: Beginn 31. Jänner 2027 (drei Monate bis
+    30. April: 89 Tage), 1. März 2027 (bis 1. Juni: 92 Tage; ein Jahr bis 1. März 2028 über den 29. Februar 2028:
+    366 Tage), 1. Jänner 2027 (ein Jahr: 365 Tage). -/
 theorem lage_abstaende_erreicht :
     ({ sofort with abschluss := ⟨2027, 1, 31⟩, dokument := ⟨2027, 1, 31⟩ } : Fristlage).lage.grenzeInfo =
       tag 2027 1 31 + 89 ∧

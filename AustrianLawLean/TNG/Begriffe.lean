@@ -112,9 +112,9 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
   (§ 2 Abs 2) geht im Modell als späterer letzter Tag ein (Eingabe, siehe Feld `letzterTag`); für jeden Vertrag im
   Anwendungsbereich gilt: Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
 * **Ohne passendes Nutzungsobjekt kein Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag (`nutzungsobjekt_noetig`,
-  `ohne_nutzungsobjekt_nicht_erfasst`):** Dient das Objekt nicht Wohn- oder Beherbergungszwecken oder wird es nicht
-  wiederkehrend für jeweils einen begrenzten Zeitraum genutzt, hilft auch eine lange Laufzeit nicht (§ 2 Abs 1 Z 1, 2
-  und 5; die Feststellung selbst ist ein Parameter).
+  `ohne_nutzungsobjekt_nicht_erfasst`):** Dient die Sache nicht Wohn- oder Beherbergungszwecken (§ 2 Abs 1 Z 5), oder
+  wird sie beim Teilzeitnutzungsvertrag nicht wiederkehrend für jeweils einen begrenzten Zeitraum genutzt (Z 1), hilft
+  auch eine lange Laufzeit nicht (die Feststellung selbst ist ein Parameter).
 * **Übertragbar und zumutbar verkäuflich: kein wichtiger Grund (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645
   gibt es bei einem übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu
   marktgerechten Bedingungen möglich ist, auch wenn ein Grund aus der Sphäre des Nutzungsberechtigten (in 1 Ob 176/98h
@@ -290,9 +290,11 @@ theorem ohne_verbraucher_nicht_erfasst :
     imAnwendungsbereich { jahresvertrag with unternehmerUndVerbraucher := false, letzterTag := ⟨2037, 12, 31⟩ } = false := by
   decide
 
-/-- **Satz (§ 2 Abs 1 Z 1 und 2):** Ein Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag fällt nur dann unter das
-    Gesetz, wenn das Nutzungsobjekt passt (Wohn- oder Beherbergungszwecke, wiederkehrend für jeweils einen begrenzten
-    Zeitraum genutzt; Feld `nutzungsobjektPasst`), gleich wie lange er läuft. Für alle Verträge dieser beiden Arten. -/
+/-- *Ausgewiesen* (folgt unmittelbar aus `imAnwendungsbereich`; § 2 Abs 1 Z 1, 2 und 5): Ein Teilzeitnutzungs- oder
+    Nutzungsvergünstigungsvertrag fällt nur dann unter das Gesetz, wenn das Nutzungsobjekt passt (Feld
+    `nutzungsobjektPasst`: eine Sache zu Wohn- oder Beherbergungszwecken nach Z 5; bei Z 1 wiederkehrend für jeweils
+    einen begrenzten Zeitraum genutzt, bei Z 2 Vergünstigungen in Bezug auf solche Objekte), gleich wie lange er läuft.
+    Für alle Verträge dieser beiden Arten. -/
 theorem nutzungsobjekt_noetig (v : Vertrag) (h : v.art = .teilzeitnutzung ∨ v.art = .nutzungsverguenstigung)
     (hv : imAnwendungsbereich v = true) : v.nutzungsobjektPasst = true := by
   rcases h with h | h <;> simp_all [imAnwendungsbereich]
