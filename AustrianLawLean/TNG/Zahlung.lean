@@ -58,22 +58,27 @@ vorsieht“ (`kuendigungsrecht_novelle`).
 
 ## Befunde
 
-* **Rücktritt oder Zahlung, nie beides (`ruecktritt_oder_zahlung`):** Bei Teilzeitnutzungs-, Nutzungsvergünstigungs- und
-  Tauschsystemverträgen gilt an jedem Tag: Ist ein Rücktritt noch rechtzeitig, darf der Unternehmer nichts annehmen; darf
-  er annehmen, ist die Frist abgelaufen. Das gilt für alle Lagen und Tage, auch wenn ein Informationsmangel die Frist auf
-  ein Jahr und 14 Tage verlängert.
+* **Rücktritt oder Zahlung, nie beides (`ruecktritt_oder_zahlung`, *ausgewiesen*):** Bei Teilzeitnutzungs-,
+  Nutzungsvergünstigungs- und Tauschsystemverträgen gilt an jedem Tag: Ist ein Rücktritt noch rechtzeitig, darf der
+  Unternehmer nichts annehmen; darf er annehmen, ist der Rücktritt verspätet; ist der Rücktritt verspätet, darf er
+  annehmen. Das gilt für alle Lagen und Tage, auch wenn ein fehlendes Rücktrittsformular die Frist auf ein Jahr und 14
+  Tage verlängert. Im Modell folgt das aus der Bauart von `annahme` (beide hängen am selben Fristende), so wie § 12 Abs 1
+  die Fälligkeit an den „Ablauf der Rücktrittsfrist (§§ 8, 9)“ knüpft.
 * **Gleiche Raten auf den Cent gibt es nicht immer (`gleiche_raten_gdw_teilbar`):** Ein Ratenplan aus `n` gleich hohen
   Jahresraten über das Gesamtentgelt existiert genau dann, wenn `n` das Gesamtentgelt in Cent teilt. 1 000 € auf drei
   Jahre lassen sich nicht in gleiche Cent-Beträge teilen (`tausend_euro_drei_jahre`); § 15 Abs 1 sagt nicht, wie dann zu
   runden ist, das Modell antwortet `none`.
-* **Aufforderung und Kündigung passen zusammen (`kuendigung_vor_faelligkeit`):** Hält der Unternehmer die 14 Tage des
+* **Aufforderung und Kündigung passen zusammen (`kuendigung_vor_faelligkeit`, *ausgewiesen*):** Hält der Unternehmer die 14 Tage des
   § 15 Abs 2 ein, endet die Kündigungsfrist des § 16 spätestens am Fälligkeitstermin, für alle Tage. Kommt die
   Aufforderung zu spät, reicht sie darüber hinaus (`spaete_aufforderung`); dann darf der Unternehmer aber nach § 15 Abs 3
   ohnehin nicht fordern.
 * **Zwei Jahresraten sind das Mindeste (`kuendigung_ab_zweiter_rate`):** Wer nicht zurücktritt, kann frühestens nach der
   zweiten Rate kündigen.
 * **Kündigungsrecht neu im TNG 2011 (`kuendigungsrecht_novelle`):** Nach RS0115410 kannte das TNG 1997 kein
-  Kündigungsrecht; das TNG 2011 gibt eines, aber nur beim Nutzungsvergünstigungsvertrag.
+  Kündigungsrecht; das TNG 2011 gibt eines, aber nur beim Nutzungsvergünstigungsvertrag (der vor dem 23. Februar 2011 unter
+  keines der beiden Gesetze fiel).
+* **Rückforderung (`rueckforderung_beispiele`):** Was entgegen § 12 angenommen wurde, ist nach § 12 Abs 3 ganz
+  zurückzufordern; ist das Fristende offen, ist es auch die Rückforderung.
 * **Strafrahmen (`strafrahmen_vergleich`):** Wer entgegen § 12 eine Anzahlung annimmt, riskiert bis 7 260 €, mehr als
   das Fünffache der 1 450 € für fehlende Informationen.
 
@@ -107,7 +112,7 @@ inductive Annahme where
 /-- § 12 Abs 1 und 2: Darf der Unternehmer am Tag `tag` eine vereinbarte Gegenleistung fordern oder annehmen? Bei
     Teilzeitnutzungs-, Nutzungsvergünstigungs- und Tauschsystemverträgen erst nach Ablauf der Rücktrittsfrist (Abs 1);
     bei Vermittlungsverträgen erst, wenn Veräußerung oder Erwerb tatsächlich stattgefunden hat oder der Vertrag
-    anderweitig beendet ist (`vermittlungErledigt`, Abs 2). -/
+    anderweitig beendet ist (Parameter `vermittlungErledigt`, Abs 2). -/
 def annahme (art : Vertragsart) (l : Lage) (tag : Nat) (vermittlungErledigt : Bool) : Annahme :=
   match art with
   | .vermittlung => if vermittlungErledigt then .freigegeben else .gesperrt
@@ -117,11 +122,14 @@ def annahme (art : Vertragsart) (l : Lage) (tag : Nat) (vermittlungErledigt : Bo
     | .abgelaufen => .freigegeben
     | .offen => .offen
 
-/-- **Befund (§ 12 Abs 1 mit § 10 Abs 1):** Bei Teilzeitnutzungs-, Nutzungsvergünstigungs- und Tauschsystemverträgen ist
-    an keinem Tag zugleich ein formgerechter Rücktritt rechtzeitig und die Annahme einer Zahlung freigegeben; und an jedem
-    Tag, an dem der Rücktritt verspätet ist, ist die Annahme freigegeben. Für alle Lagen und Tage. -/
+/-- **Satz (§ 12 Abs 1 mit § 10 Abs 1), *ausgewiesen*:** Bei Teilzeitnutzungs-, Nutzungsvergünstigungs- und
+    Tauschsystemverträgen ist an keinem Tag zugleich ein formgerechter Rücktritt rechtzeitig und die Annahme einer Zahlung
+    freigegeben; ist die Annahme freigegeben, ist der Rücktritt verspätet; und an jedem Tag, an dem der Rücktritt verspätet
+    ist, ist die Annahme freigegeben. Für alle Lagen und Tage. Der Beweis ist eine Fallunterscheidung über
+    `TNG.Ruecktritt.stand`: Das Modell koppelt beide an dasselbe Fristende, wie § 12 Abs 1 es anordnet. -/
 theorem ruecktritt_oder_zahlung (art : Vertragsart) (hart : art ≠ .vermittlung) (l : Lage) (t : Nat) (v : Bool) :
     ¬ (rechtzeitig l t true = some true ∧ annahme art l t v = .freigegeben) ∧
+    (annahme art l t v = .freigegeben → rechtzeitig l t true = some false) ∧
     (rechtzeitig l t true = some false → annahme art l t v = .freigegeben) := by
   cases art with
   | vermittlung => exact absurd rfl hart
@@ -145,6 +153,24 @@ theorem anzahlung_lange_gesperrt :
     annahme .nutzungsverguenstigung { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) false = .freigegeben ∧
     annahme .tauschsystem { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage
       (tag 2027 12 1) false = .offen := by decide
+
+/-- § 12 Abs 3 Satz 1: Was kann der Verbraucher von einer angenommenen Zahlung (`betragCent`) nach § 12 Abs 3 zurückfordern?
+    Alles, wenn die Annahme gesperrt war; nach § 12 Abs 3 nichts, wenn sie freigegeben war (andere Rückforderungsgründe,
+    etwa nach einem Rücktritt, sind nicht modelliert); `none`, wenn die Annahme je nach Lesart offen ist. -/
+def rueckforderbarNach12 (a : Annahme) (betragCent : Nat) : Option Nat :=
+  match a with
+  | .gesperrt => some betragCent
+  | .freigegeben => some 0
+  | .offen => none
+
+/-- Nicht-Leerheit: 2 000 € am Tag des Abschlusses angenommen: ganz zurückzufordern; am Tag nach Fristende: nicht nach
+    § 12 Abs 3; im Zusammentreffen offen. -/
+theorem rueckforderung_beispiele :
+    rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false) 200000 = some 200000 ∧
+    rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false) 200000 = some 0 ∧
+    rueckforderbarNach12 (annahme .tauschsystem
+      { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage (tag 2027 12 1) false)
+      200000 = none := by decide
 
 /-- § 12 Abs 3 Satz 2: Zinssatz für zurückzuzahlende Beträge in Basispunkten pro Jahr: Basiszinssatz plus 6 vH (600
     Basispunkte). Der Basiszinssatz ist ein Parameter und kann negativ sein. -/
@@ -249,8 +275,10 @@ theorem kuendigung_ab_zweiter_rate :
 theorem kuendigung_frist_grenze :
     kuendigungRechtzeitig 2 (some 86) 100 = true ∧ kuendigungRechtzeitig 2 (some 86) 101 = false := by decide
 
-/-- **Befund (§ 15 Abs 2 mit § 16):** Erhält der Verbraucher die Aufforderung rechtzeitig nach § 15 Abs 2, endet seine
-    Kündigungsfrist spätestens am Fälligkeitstermin: Er kann kündigen, bevor er zahlen muss. Für alle Tage. -/
+/-- **Satz (§ 15 Abs 2 mit § 16), *ausgewiesen*:** Erhält der Verbraucher die Aufforderung rechtzeitig nach § 15 Abs 2,
+    endet seine Kündigungsfrist spätestens am Fälligkeitstermin: Er kann kündigen, bevor er zahlen muss. Für alle Tage.
+    Nach dem Entfalten ist die Annahme (`erhalt + 14 ≤ faellig`) schon die Behauptung: Die beiden 14 Tage des Gesetzes
+    passen genau aufeinander. -/
 theorem kuendigung_vor_faelligkeit (erhalt faellig : Nat) (h : aufforderungRechtzeitig erhalt faellig = true) :
     letzterKuendigungstag erhalt ≤ faellig := by
   simp only [aufforderungRechtzeitig, decide_eq_true_eq] at h
@@ -269,12 +297,15 @@ def kuendigungsrechtNachTNG : Fassung → Vertragsart → Bool
   | .tng1997, _ => false
   | .tng2011, art => art == .nutzungsverguenstigung
 
-/-- **Befund (Novelle):** Ein Nutzungsvergünstigungsvertrag vom 23. Februar 2011 ist nach § 16 kündbar, einer vom Vortag hat
-    nach dem TNG kein Kündigungsrecht; ein Teilzeitnutzungsvertrag hat nach keiner Fassung eines. -/
+/-- **Befund (Novelle):** Ein Nutzungsvergünstigungsvertrag vom 23. Februar 2011 ist nach § 16 kündbar; einer vom Vortag
+    fällt unter keines der beiden Gesetze (`TNG.Begriffe.fassung` gibt `none`). Ein Teilzeitnutzungsvertrag hat nach keiner
+    der beiden Fassungen ein Kündigungsrecht aus dem TNG, weder vom 22. noch vom 23. Februar 2011. -/
 theorem kuendigungsrecht_novelle :
-    kuendigungsrechtNachTNG (fassung ⟨2011, 2, 23⟩) .nutzungsverguenstigung = true ∧
-    kuendigungsrechtNachTNG (fassung ⟨2011, 2, 22⟩) .nutzungsverguenstigung = false ∧
-    kuendigungsrechtNachTNG (fassung ⟨2011, 2, 23⟩) .teilzeitnutzung = false := by decide
+    (fassung .nutzungsverguenstigung ⟨2011, 2, 23⟩).map (kuendigungsrechtNachTNG · .nutzungsverguenstigung) = some true ∧
+    fassung .nutzungsverguenstigung ⟨2011, 2, 22⟩ = none ∧
+    (fassung .teilzeitnutzung ⟨2011, 2, 22⟩).map (kuendigungsrechtNachTNG · .teilzeitnutzung) = some false ∧
+    (fassung .teilzeitnutzung ⟨2011, 2, 23⟩).map (kuendigungsrechtNachTNG · .teilzeitnutzung) = some false ∧
+    (∀ art, kuendigungsrechtNachTNG .tng1997 art = false) := ⟨by decide, by decide, by decide, by decide, fun _ => rfl⟩
 
 /-! ## Strafen (§ 18) -/
 

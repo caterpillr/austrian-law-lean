@@ -36,7 +36,8 @@ open TNG.Ruecktritt TNG.Zahlung in
     6 Prozentpunkten über dem Basiszinssatz (§ 12 Abs 3). -/
 theorem frage_anzahlung :
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false = .gesperrt ∧
-    (∀ b : Int, rueckzahlungszinssatzBp b = b + 600) := ⟨by decide, fun _ => rfl⟩
+    rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false) 50000 = some 50000 ∧
+    (∀ b : Int, rueckzahlungszinssatzBp b = b + 600) := ⟨by decide, by decide, fun _ => rfl⟩
 
 open TNG.Zahlung in
 /-- **Frage:** Ich bin in einem Urlaubsclub mit Rabatten (Vertrag über ein langfristiges Urlaubsprodukt) und habe die
