@@ -23,8 +23,8 @@ Nora hat selbst eine offene Rechnung. Der Installateur Ingo hat ihre Therme repa
 Variante F: Nora hat am 15. September 2026 eine Rate von 300 Euro überwiesen („Rate auf Ihre
 Rechnung“). Variante G: Ingo hat schon am 10. November 2026 geklagt und das Verfahren gehörig
 fortgesetzt. Variante H: Ingo hat zwar am 10. November 2026 geklagt, lässt das Verfahren dann aber
-so lange liegen, dass die Klage nicht als gehörig fortgesetzt gilt (dem Modell als Parameter
-vorgegeben). Variante I: Nora wendet die Verjährung nicht ein. Variante J: Nora schreibt am
+so lange liegen, dass die Klage nicht als gehörig fortgesetzt gilt (im Modell das Wertungsfeld
+`klageGehoerigFortgesetzt`, hier ausdrücklich auf `.nein` gesetzt). Variante I: Nora wendet die Verjährung nicht ein. Variante J: Nora schreibt am
 1. Dezember 2026 („ich zahle, sobald ich kann“), nach dem Fristende, und wendet danach Verjährung ein.
 Variante K: Im Vertrag stand, die Ansprüche verjährten erst in zehn Jahren.
 
@@ -168,11 +168,15 @@ theorem variante_f :
     ausgang v heute true false = .nichtVerjaehrt := by
   decide
 
-/-- Varianten G und H: Die Klage vom 10. November 2026, gehörig fortgesetzt, unterbricht die Verjährung;
-    nicht gehörig fortgesetzt, nicht; auch eine rechtskräftig für unstatthaft erklärte Klage nicht. -/
+/-- Varianten G und H: Die Klage vom 10. November 2026, gehörig fortgesetzt (Annahme:
+    `klageGehoerigFortgesetzt := .ja`), unterbricht die Verjährung; bleibt die gehörige Fortsetzung
+    offen, meldet das Modell `klageFortsetzungOffen`; nicht gehörig fortgesetzt (`.nein`), unterbricht
+    sie nicht; auch eine rechtskräftig für unstatthaft erklärte Klage nicht. -/
 theorem variante_g_h :
-    stand { ingo with klage := some (tagNr 2026 11 10) } heute = .durchKlageUnterbrochen ∧
-    stand { ingo with klage := some (tagNr 2026 11 10), klageGehoerigFortgesetzt := false } heute
+    stand { ingo with klage := some (tagNr 2026 11 10), klageGehoerigFortgesetzt := .ja } heute
+      = .durchKlageUnterbrochen ∧
+    stand { ingo with klage := some (tagNr 2026 11 10) } heute = .klageFortsetzungOffen ∧
+    stand { ingo with klage := some (tagNr 2026 11 10), klageGehoerigFortgesetzt := .nein } heute
       = .verjaehrt ∧
     stand { ingo with klage := some (tagNr 2026 11 10), klageUnstatthaft := true } heute
       = .verjaehrt := by

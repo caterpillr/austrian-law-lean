@@ -35,9 +35,11 @@ mit der Verjährung?
 * **Die versäumte Beschwerde kostet den ganzen Schaden (A):** Ein rechtswidriger, schuldhaft
   erlassener Bescheid reicht für die Amtshaftung nicht. Die Beschwerdefrist von vier Wochen
   (`VwGVG/Beschwerde.lean`) endete am 6. November 2026; Hofer hat sie nicht genützt, obwohl die
-  Beschwerde den Schaden hätte abwenden können (§ 2 Abs 2 AHG). Das setzt nach OGH RS0027565 eine
-  Sorglosigkeit der Geschädigten voraus; sie ist hier angenommen (`sorglos`, Vorgabe ja, ohne Sorglosigkeit
-  bliebe der Ersatz voll: `ohne_sorglosigkeit_voller_ersatz`). Es gibt keinen Ersatz
+  Beschwerde den Schaden hätte abwenden können (§ 2 Abs 2 AHG). Das setzt nach OGH RS0027565 und RS0052920
+  voraus, dass die Beschwerde nicht offenbar aussichtslos war und das Unterlassen sorglos war; beides ist
+  hier ausdrücklich angenommen (`offenbarAussichtslos := .nein`, `sorglos := .ja`; ohne Sorglosigkeit bliebe
+  der Ersatz voll: `ohne_sorglosigkeit_voller_ersatz`, bei offener Wertung meldet das Modell
+  `rettungspflichtOffen`). Es gibt keinen Ersatz
   (`variante_a_versaeumte_beschwerde`). Wäre nur ein Teil des Schadens abwendbar gewesen, bliebe der
   Rest ersatzfähig (`teilweise_abwendbar` im Modul).
 * **Mit Beschwerde ist der unvermeidbare Schaden ersetzbar (B):** Der Schaden bis zur Aufhebung
@@ -66,8 +68,10 @@ AHG §§ 1, 2, 3, 6, 8 und 9 (`NOR40148282`, `NOR40148283`, `NOR40148284`, `NOR4
 ## Nicht modelliert
 
 * Ob die Behörde in Vollziehung der Gesetze handelte, rechtswidrig und schuldhaft (Vertretbarkeit der
-  Rechtsansicht), ob das Unterlassen der Beschwerde sorglos war (RS0027565), ob der Verdienstentgang ein ersatzfähiger Schaden ist und in welcher Höhe, und welcher
-  Teil des Schadens vermeidbar war (alles Eingaben, hier angenommen).
+  Rechtsansicht), ob der Verdienstentgang ein ersatzfähiger Schaden ist und in welcher Höhe, und welcher
+  Teil des Schadens vermeidbar war (Eingaben, hier angenommen) sowie ob die Beschwerde offenbar aussichtslos
+  (`offenbarAussichtslos`, RS0052920) und ihr Unterlassen sorglos (`sorglos`, RS0027565) war (Wertungen,
+  hier ausdrücklich angenommen).
 * Die aufschiebende Wirkung der Beschwerde und die Frage, ob die Beschwerde den Schaden früher beendet
   hätte, die Revision an den VwGH, die Bindung des Amtshaftungsgerichts an die Entscheidung des VwGH
   (RS0050218).
@@ -87,19 +91,24 @@ open AustrianLawLean.VwGVG.Beschwerde
 def zustellung : Tag := tagNr 2026 10 9
 
 /-- Der Sachverhalt von Variante A: Vollziehung, rechtswidrig, leicht fahrlässig, Schaden 8 000 Euro,
-    der ganze Schaden war durch die Beschwerde abwendbar (Annahme), keine Beschwerde, Unterlassen sorglos
-    (Annahme, Vorgabe von `sorglos`). -/
+    der ganze Schaden war durch die Beschwerde abwendbar (Annahme), keine Beschwerde. Annahmen zu den
+    Wertungen des § 2 Abs 2 AHG (RS0052920, RS0027565): die Beschwerde war nicht offenbar aussichtslos
+    (`offenbarAussichtslos := .nein`), das Unterlassen war sorglos (`sorglos := .ja`). -/
 def a : Sachverhalt :=
   { vollziehung := true, rechtswidrig := true, verschulden := .leicht, schadenCent := 800000,
-    abwendbarCent := 800000, rechtsmittelErgriffen := false }
+    abwendbarCent := 800000, rechtsmittelErgriffen := false,
+    offenbarAussichtslos := .nein, sorglos := .ja }
 
 /-- Variante A: Die Beschwerdefrist von vier Wochen endete am Freitag, 6. November 2026; am 7. Dezember
     wäre die Beschwerde verspätet (VwGVG § 7 Abs 4). Weil Hofer die mögliche Beschwerde nicht ergriffen
-    hat und der Schaden dadurch abwendbar war, besteht kein Amtshaftungsanspruch (§ 2 Abs 2 AHG). -/
+    hat und der Schaden dadurch abwendbar war, besteht unter den genannten Annahmen (`offenbarAussichtslos
+    := .nein`, `sorglos := .ja`) kein Amtshaftungsanspruch (§ 2 Abs 2 AHG); blieben diese Wertungen offen,
+    meldet das Modell `rettungspflichtOffen`. -/
 theorem variante_a_versaeumte_beschwerde :
     beschwerdefristEnde kalender2026 .bescheid zustellung = tagNr 2026 11 6 ∧
     zulaessigkeit kalender2026 .bescheid false (some zustellung) (tagNr 2026 12 7) = .verspaetet ∧
-    pruefe a = .rettungspflichtVerletzt := by
+    pruefe a = .rettungspflichtVerletzt ∧
+    pruefe { a with offenbarAussichtslos := .offen, sorglos := .offen } = .rettungspflichtOffen := by
   decide
 
 /-- Variante B: Beschwerde am 2. November 2026 rechtzeitig; Schaden 6 000 Euro, nichts mehr

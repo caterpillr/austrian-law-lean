@@ -57,9 +57,12 @@ open OTPG.Lebendspende in
 /-- **Frage:** Meine Nichte ist 17 und will mir eine Niere spenden; ihre Eltern sind einverstanden, sie
     ist gut aufgeklärt und hat schriftlich eingewilligt. Geht das?
     **Antwort:** Nein, eine Organspende von Personen, die das 18. Lebensjahr noch nicht vollendet haben,
-    ist unzulässig (§ 8 Abs 1 OTPG); eine Zustimmung der Eltern ändert daran nichts. -/
+    ist unzulässig (§ 8 Abs 1 OTPG); eine Zustimmung der Eltern ändert daran nichts. Die Altersgrenze
+    greift auch dann feststehend, wenn die Wertungsfelder (`freiwillig`, `aufklaerungUmfassend`,
+    `ernstesRisiko`) offen bleiben. -/
 theorem nichte_17 :
-    { vollstaendig with lebensalter := 17 }.ergebnis = .unzulaessigMinderjaehrig := by
+    { vollstaendig with lebensalter := 17 }.ergebnis = .unzulaessigMinderjaehrig ∧
+    ({ lebensalter := 17 } : Spende).ergebnis = .unzulaessigMinderjaehrig := by
   decide
 
 /-! ## Geld und Strafen -/

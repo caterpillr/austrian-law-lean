@@ -1,12 +1,13 @@
 import AustrianLawLean.MSchG.Mutterschutz
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Entlassungsschutz (§ 12 MSchG)
 
-Fassung: RIS, geltende Fassung am 6. Dezember 2026, CC BY 4.0. Mutterschutzgesetz 1979 (MSchG,
-Gesetzesnummer 10008464) § 12 (`NOR40178134`); zum Vergleich § 10 (`NOR40178133`, siehe
-`MSchG/Mutterschutz`). Dieses Modul baut auf `MSchG/Mutterschutz` auf (`Lage`, `inSchutzfrist`,
-`kuendigung`).
+Fassung: RIS, geltende Fassung am 6. Dezember 2026 (Wortlaut § 12 sowie RS0111954 und RS0122552 erneut
+geprüft am 11. Dezember 2026), CC BY 4.0. Mutterschutzgesetz 1979 (MSchG, Gesetzesnummer 10008464) § 12
+(`NOR40178134`); zum Vergleich § 10 (`NOR40178133`, siehe `MSchG/Mutterschutz`). Dieses Modul baut auf
+`MSchG/Mutterschutz` auf (`Lage`, `inSchutzfrist`, `kuendigung`).
 
 Zitate:
 * **§ 12 Abs 1 MSchG:** „Dienstnehmerinnen können während der Schwangerschaft und bis zum Ablauf von vier
@@ -74,10 +75,11 @@ werden (Frist von 14 Tagen zu lang).“ Im Entscheidungstext 8ObA19/25i vom 30. 
 bloßes Ersuchen um Rechtsauskunft „kann die nach § 12 Abs 4 MSchG geforderte unverzügliche Klageerhebung
 nicht ersetzen“; die Zustimmungsklage vom 11. 11. 2024 war nach der Entlassung vom 3. 10. 2024 verspätet.
 
-**Modell:** Das Modell folgt der Rechtsprechung: `Verfahren.klageUnverzueglich = false` macht die Entlassung
-rechtsunwirksam. Nach dem bloßen Wortlaut wäre die Zustimmung noch möglich (`entlassungWortlaut`). Der
+**Modell:** Das Modell folgt der Rechtsprechung: `Verfahren.klageUnverzueglich = .nein` macht die Entlassung
+rechtsunwirksam (bei `.offen` meldet `entlassung` `unverzueglichkeitOffen`, wenn das Gericht nicht ohnehin
+abgewiesen hat). Nach dem bloßen Wortlaut wäre die Zustimmung noch möglich (`entlassungWortlaut`). Der
 Unterschied: `verspaetete_klage_ne_wortlaut`. Eine Tagesgrenze nennt der OGH nicht (nur: 14 Tage sind zu
-lang), daher ist „unverzüglich“ ein Parameter.
+lang), daher ist „unverzüglich“ ein Wertungsfeld (`Wertung`, Voreinstellung `offen`).
 
 ### Entlassungsschutz ohne Kenntnis des Dienstgebers, aber mit Mitteilungsobliegenheit
 **Art:** Analogie
@@ -128,8 +130,41 @@ Parameter (`Grund`). Die Entscheidung des Gerichts (`vorherZustimmung`, `nachtra
 Modell sagt nicht, wie das Gericht entscheidet. Die Schutzfrist rechnet wie `Mutterschutz.inSchutzfrist`
 (abgelaufene Monatsfristen nach § 902 Abs 2 ABGB); zum letzten Tag siehe `Schutzfristen.grenztag_stimmt`.
 
+## Wertungen (AP 177)
+
+Die beiden Unverzüglichkeitsfelder in `Verfahren` (früher beide `Bool := true`, eine stille Annahme der
+Rechtzeitigkeit) sind jetzt `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung
+`offen`:
+* `Verfahren.klageUnverzueglich` (OGH RS0111954: „Die Klage auf nachträgliche Zustimmung zur Entlassung
+  einer schwangeren Dienstnehmerin ist ehebaldigst einzubringen“).
+* `Verfahren.entlassungUnverzueglich` (OGH RS0122552: „Nach gerichtlicher Genehmigung ist die Entlassung
+  unverzüglich auszusprechen“).
+
+Die festen gesetzlichen Hürden (außerhalb der Schutzfrist, fehlende Kenntnis ohne fristgerechte
+Nachmeldung außer nach Fehlgeburt, kein Grund nach Abs 2, fehlende vorherige Zustimmung bei Z 1 bis 3)
+schlagen offene Wertungen; im Zweig der nachträglichen Zustimmung schlägt eine Klageabweisung nach Abs 4
+Satz 2 ein offenes `klageUnverzueglich` (nicht aber ein offenes `entlassungUnverzueglich` im Zweig der
+vorherigen Zustimmung). Hängt die Wirksamkeit an
+einer offenen Unverzüglichkeitswertung, liefert `entlassung` den eigenen Offen-Ausgang
+`unverzueglichkeitOffen` (`entlassung_mono`, `entlassung_bestimmt_bleibt`,
+`entlassungWortlaut_bestimmt_bleibt`, `vorherige_zustimmung_offen_nie_wirksam`,
+`klage_offen_nie_nachtraeglich_wirksam_oder_schwebend`).
+
+**Verbleibende `Bool`-Felder und ihre Einordnung:**
+* `Verfahren.vorherZustimmung : Bool := false` (Verfahrensparameter zu § 12 Abs 1; Voreinstellung `false`
+  = streng gegen den Dienstgeber, keine vorherige gerichtliche Zustimmung angenommen).
+* `Verfahren.kenntnis : Bool := true` (Tatsachenparameter zu OGH RS0101984; Voreinstellung `true` = streng
+  zugunsten des Entlassungsschutzes, Kenntnis des Dienstgebers angenommen).
+* `Verfahren.nachgemeldet : Bool := true` (Tatsachen- und Fristparameter zu OGH RS0101984 analog § 10 Abs 2,
+  fünf Arbeitstage; Voreinstellung `true` = streng zugunsten des Entlassungsschutzes, fristgerechte
+  Mitteilung angenommen).
+* Ferner `Verfahren.nachtraeglich : Option Bool := none` (Verfahrensparameter zu § 12 Abs 4; `none` = Klage
+  anhängig).
+
 ## Nicht modelliert
 
+* Die inhaltliche Beurteilung, ob Zustimmungsklage („ehebaldigst“, RS0111954) oder Entlassungsausspruch
+  („unverzüglich“, RS0122552) rechtzeitig waren (Wertungsfelder, vom Aufrufer zu entscheiden).
 * Die Prüfung der Gründe im Einzelnen (OGH RS0070871: Z 1 wie § 27 Z 4 AngG; RS0070869: Untreue ohne
   Schaden; RS0070888: keine „Vertrauensunwürdigkeit“), der Gemütszustand nach Abs 3 (RS0070918: keine
   Prüfung von Amts wegen).
@@ -175,23 +210,40 @@ def nachtraeglichMoeglich : Grund → Bool
   | .straftat => true
   | _ => false
 
-/-- Wie das gerichtliche Verfahren steht (Eingabe). -/
+/-- Wie das gerichtliche Verfahren steht (Eingabe). Die beiden Unverzüglichkeitswertungen
+    (`klageUnverzueglich`, `entlassungUnverzueglich`) haben den Typ `Grundlagen.Wertung.Wertung` mit
+    Voreinstellung `offen`. -/
 structure Verfahren where
-  /-- Das Gericht hat der Entlassung vorher zugestimmt (Abs 1). -/
+  /-- Das Gericht hat der Entlassung vorher zugestimmt (Abs 1; Verfahrensparameter, Voreinstellung
+      `false` = streng gegen den Dienstgeber). -/
   vorherZustimmung : Bool := false
   /-- Nach Abs 4: `none` die Klage auf nachträgliche Zustimmung ist anhängig, `some true` das Gericht hat
-      zugestimmt, `some false` es hat die Klage abgewiesen. -/
+      zugestimmt, `some false` es hat die Klage abgewiesen (Verfahrensparameter). -/
   nachtraeglich : Option Bool := none
-  /-- Die Zustimmungsklage wurde unverzüglich („ehebaldigst“) erhoben (OGH RS0111954). -/
-  klageUnverzueglich : Bool := true
-  /-- Nach vorheriger Zustimmung wurde die Entlassung unverzüglich ausgesprochen (OGH RS0122552). -/
-  entlassungUnverzueglich : Bool := true
-  /-- Dem Dienstgeber ist die Schwangerschaft bzw. Entbindung bekannt (OGH RS0101984). -/
+  /-- Die Zustimmungsklage wurde unverzüglich („ehebaldigst“) erhoben (OGH RS0111954; Wertung,
+      Voreinstellung `offen`). -/
+  klageUnverzueglich : Grundlagen.Wertung.Wertung := .offen
+  /-- Nach vorheriger Zustimmung wurde die Entlassung unverzüglich ausgesprochen (OGH RS0122552; Wertung,
+      Voreinstellung `offen`). -/
+  entlassungUnverzueglich : Grundlagen.Wertung.Wertung := .offen
+  /-- Dem Dienstgeber ist die Schwangerschaft bzw. Entbindung bekannt (OGH RS0101984; Tatsachenparameter,
+      Voreinstellung `true` = streng zugunsten des Entlassungsschutzes). -/
   kenntnis : Bool := true
   /-- Die Schwangerschaft bzw. Entbindung wurde binnen fünf Arbeitstagen nach Ausspruch der Entlassung
-      mitgeteilt (OGH RS0101984, analog § 10 Abs 2). -/
+      mitgeteilt (OGH RS0101984, analog § 10 Abs 2; Tatsachen- und Fristparameter, Voreinstellung `true` =
+      streng zugunsten des Entlassungsschutzes). -/
   nachgemeldet : Bool := true
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Verfahren`: `v'` verfeinert `v`, wenn `klageUnverzueglich` und
+    `entlassungUnverzueglich` verfeinert werden und alle übrigen Felder gleich bleiben. -/
+def Verfahren.Verfeinert (v v' : Verfahren) : Prop :=
+  v.vorherZustimmung = v'.vorherZustimmung ∧
+  v.nachtraeglich = v'.nachtraeglich ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.klageUnverzueglich v'.klageUnverzueglich ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.entlassungUnverzueglich v'.entlassungUnverzueglich ∧
+  v.kenntnis = v'.kenntnis ∧
+  v.nachgemeldet = v'.nachgemeldet
 
 /-- Ob die Lage eine Fehlgeburt ist (dann ohne die Kenntnis-Ausnahme, wie § 10 Abs 1a). -/
 def istFehlgeburt : Lage → Bool
@@ -215,68 +267,197 @@ inductive Entlassung where
   | schwebend
   /-- Rechtswirksam, weil das Gericht nachträglich zugestimmt hat (Abs 4). -/
   | wirksamMitNachtraeglicherZustimmung
+  /-- OGH RS0122552, RS0111954: Keine feste gesetzliche Hürde greift, aber die maßgebliche
+      Unverzüglichkeitswertung (`entlassungUnverzueglich` oder `klageUnverzueglich`) ist offen; die
+      Wirksamkeit ist nicht entschieden (AP 177). -/
+  | unverzueglichkeitOffen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Entlassung`: `unverzueglichkeitOffen` liegt unterhalb jedes Ergebnisses. -/
+def Entlassung.Verfeinert (e e' : Entlassung) : Prop :=
+  e = .unverzueglichkeitOffen ∨ e = e'
+
+/-- Hilfsfunktion für den Zweig der nachträglichen Zustimmung (§ 12 Abs 4 mit OGH RS0111954). Eine
+    Klageabweisung (`some false`) schlägt ein offenes `klageUnverzueglich`. -/
+private def entlassungNachtraeglich (grund : Grund) (v : Verfahren) : Entlassung :=
+  if nachtraeglichMoeglich grund then
+    match v.nachtraeglich with
+    | some false => .rechtsunwirksam
+    | none =>
+        match v.klageUnverzueglich with
+        | .ja => .schwebend
+        | .nein => .rechtsunwirksam
+        | .offen => .unverzueglichkeitOffen
+    | some true =>
+        match v.klageUnverzueglich with
+        | .ja => .wirksamMitNachtraeglicherZustimmung
+        | .nein => .rechtsunwirksam
+        | .offen => .unverzueglichkeitOffen
+  else .rechtsunwirksam
 
 /-- § 12 Abs 1 bis 4 MSchG mit OGH RS0111954 (Klage ehebaldigst) und RS0122552 (Entlassung nach der
     Zustimmung unverzüglich). `lage` wie bei der Kündigung (`Mutterschutz.Lage`); ohne Kenntnis des
     Dienstgebers und ohne Meldung binnen fünf Arbeitstagen gilt kein Schutz (OGH RS0101984); nach einer
-    Fehlgeburt zählt die Kenntnis nicht. -/
+    Fehlgeburt zählt die Kenntnis nicht. Die vorgelagerten festen Hürden (Schutzfrist, Kenntnis/Nachmeldung,
+    Entlassungsgrund, fehlende vorherige Zustimmung bei Z 1 bis 3) schlagen offene Unverzüglichkeitswertungen;
+    im Zweig der nachträglichen Zustimmung schlägt zudem die Klageabweisung (`nachtraeglich = some false`,
+    Abs 4 Satz 2) ein offenes `klageUnverzueglich` (nicht aber ein offenes `entlassungUnverzueglich` bei
+    erteilter vorheriger Zustimmung). -/
 def entlassung (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
   if !inSchutzfrist lage then .keinSonderschutz
   else if !(istFehlgeburt lage || v.kenntnis || v.nachgemeldet) then .wirksamOhneKenntnis
-  else if v.vorherZustimmung && zustimmungErteilbar grund && v.entlassungUnverzueglich then
-    .wirksamMitVorherigerZustimmung
-  else if nachtraeglichMoeglich grund && v.klageUnverzueglich then
-    match v.nachtraeglich with
-    | none => .schwebend
-    | some true => .wirksamMitNachtraeglicherZustimmung
-    | some false => .rechtsunwirksam
-  else .rechtsunwirksam
+  else if v.vorherZustimmung && zustimmungErteilbar grund then
+    match v.entlassungUnverzueglich with
+    | .ja => .wirksamMitVorherigerZustimmung
+    | .offen => .unverzueglichkeitOffen
+    | .nein => entlassungNachtraeglich grund v
+  else entlassungNachtraeglich grund v
 
-/-- Dasselbe nach dem bloßen Wortlaut: ohne das Erfordernis, die Klage ehebaldigst zu erheben, und ohne
-    die Mitteilungsobliegenheit. -/
+/-- Dasselbe nach dem bloßen Wortlaut ohne das Erfordernis, die Klage ehebaldigst zu erheben (RS0111954),
+    und ohne die Mitteilungsobliegenheit (RS0101984). Das Erfordernis der unverzüglichen Entlassung nach
+    vorheriger Zustimmung (`entlassungUnverzueglich`, OGH RS0122552 — nicht im Wortlaut des § 12) bleibt
+    hier unverändert erhalten; bleibt dieses Feld auf der Voreinstellung `.offen` (etwa bei
+    `{ vorherZustimmung := true }`), liefert auch `entlassungWortlaut` `unverzueglichkeitOffen`. -/
 def entlassungWortlaut (lage : Lage) (grund : Grund) (v : Verfahren) : Entlassung :=
-  entlassung lage grund { v with klageUnverzueglich := true, kenntnis := true }
+  entlassung lage grund { v with klageUnverzueglich := .ja, kenntnis := true }
 
 /-! ## Sätze -/
+
+/-- **Satz (Monotonie von `entlassung`, AP 177):** Verfeinerung der Unverzüglichkeitswertungen verfeinert
+    das Ergebnis von `entlassung`. -/
+theorem entlassung_mono (l : Lage) (g : Grund) {v v' : Verfahren} (h : v.Verfeinert v') :
+    (entlassung l g v).Verfeinert (entlassung l g v') := by
+  obtain ⟨hvz, hn, hk, he, hke, hnm⟩ := h
+  have hnach : (entlassungNachtraeglich g v).Verfeinert (entlassungNachtraeglich g v') := by
+    unfold entlassungNachtraeglich Entlassung.Verfeinert
+    rw [← hn]
+    by_cases hm : nachtraeglichMoeglich g = true
+    · simp only [hm, ↓reduceIte]
+      cases v.nachtraeglich with
+      | none =>
+        cases hk with
+        | inl ho => simp [ho]
+        | inr heq => simp [heq]
+      | some b =>
+        cases b with
+        | false => simp
+        | true =>
+          cases hk with
+          | inl ho => simp [ho]
+          | inr heq => simp [heq]
+    · simp [hm]
+  unfold entlassung Entlassung.Verfeinert
+  rw [← hvz, ← hke, ← hnm]
+  cases h1 : inSchutzfrist l
+  · simp
+  · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+    cases h2 : (istFehlgeburt l || v.kenntnis || v.nachgemeldet)
+    · simp
+    · simp only [Bool.not_true, Bool.false_eq_true, ↓reduceIte]
+      cases h3 : (v.vorherZustimmung && zustimmungErteilbar g)
+      · simp only [Bool.false_eq_true, ↓reduceIte]
+        exact hnach
+      · simp only [↓reduceIte]
+        cases he with
+        | inl ho => simp [ho]
+        | inr heq =>
+          rw [← heq]
+          cases v.entlassungUnverzueglich with
+          | ja => simp
+          | offen => simp
+          | nein => exact hnach
+
+/-- **Satz (bestimmt bleibt bestimmt, `entlassung`, AP 177):** Steht das Ergebnis fest (nicht
+    `unverzueglichkeitOffen`), bleibt es bei jeder Verfeinerung der Wertungen gleich. -/
+theorem entlassung_bestimmt_bleibt (l : Lage) (g : Grund) {v v' : Verfahren} (h : v.Verfeinert v')
+    (hb : entlassung l g v ≠ .unverzueglichkeitOffen) : entlassung l g v' = entlassung l g v := by
+  rcases entlassung_mono l g h with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+/-- **Satz (bestimmt bleibt bestimmt, `entlassungWortlaut`, AP 177).** -/
+theorem entlassungWortlaut_bestimmt_bleibt (l : Lage) (g : Grund) {v v' : Verfahren}
+    (h : v.Verfeinert v') (hb : entlassungWortlaut l g v ≠ .unverzueglichkeitOffen) :
+    entlassungWortlaut l g v' = entlassungWortlaut l g v := by
+  obtain ⟨hvz, hn, _, he, _, hnm⟩ := h
+  exact entlassung_bestimmt_bleibt l g
+    ⟨hvz, hn, Grundlagen.Wertung.Wertung.verfeinert_refl _, he, rfl, hnm⟩ hb
+
+/-- **Satz (offene Entlassungsunverzüglichkeit ergibt nie `wirksamMitVorherigerZustimmung`, AP 177).** -/
+theorem vorherige_zustimmung_offen_nie_wirksam (l : Lage) (g : Grund) (v : Verfahren)
+    (ho : v.entlassungUnverzueglich = .offen) :
+    entlassung l g v ≠ .wirksamMitVorherigerZustimmung := by
+  unfold entlassung entlassungNachtraeglich
+  rw [ho]
+  split; · simp
+  split; · simp
+  split; · simp
+  split
+  · cases v.nachtraeglich with
+    | none => cases v.klageUnverzueglich <;> simp
+    | some b => cases b <;> cases v.klageUnverzueglich <;> simp
+  · simp
+
+/-- **Satz (offene Klageunverzüglichkeit ergibt nie `wirksamMitNachtraeglicherZustimmung` oder
+    `schwebend`, AP 177).** -/
+theorem klage_offen_nie_nachtraeglich_wirksam_oder_schwebend (l : Lage) (g : Grund) (v : Verfahren)
+    (ho : v.klageUnverzueglich = .offen) :
+    entlassung l g v ≠ .wirksamMitNachtraeglicherZustimmung ∧ entlassung l g v ≠ .schwebend := by
+  have hnach : entlassungNachtraeglich g v ≠ .wirksamMitNachtraeglicherZustimmung ∧
+      entlassungNachtraeglich g v ≠ .schwebend := by
+    unfold entlassungNachtraeglich
+    rw [ho]
+    split
+    · cases v.nachtraeglich with
+      | none => simp
+      | some b => cases b <;> simp
+    · simp
+  unfold entlassung
+  split; · simp
+  split; · simp
+  split
+  · cases v.entlassungUnverzueglich <;> simp [hnach]
+  · exact hnach
 
 /-- Befund (Abs 1, 4): In der Schutzfrist ist eine Entlassung wegen Z 1, 2 oder 3 ohne vorherige
     Zustimmung des Gerichts rechtsunwirksam. -/
 theorem entlassung_ohne_zustimmung_z1_3_unwirksam (l : Lage) (g : Grund) (v : Verfahren)
     (hl : inSchutzfrist l = true) (hg : g = .pflichtverletzung ∨ g = .untreue ∨ g = .geheimnisverrat)
     (hv : v.vorherZustimmung = false) (hk : v.kenntnis = true) : entlassung l g v = .rechtsunwirksam := by
-  rcases hg with rfl | rfl | rfl <;> simp [entlassung, nachtraeglichMoeglich, hl, hv, hk]
+  rcases hg with rfl | rfl | rfl <;>
+    simp [entlassung, entlassungNachtraeglich, nachtraeglichMoeglich, hl, hv, hk]
 
 /-- Befund (Abs 2): Ohne einen der Gründe des Abs 2 ist die Entlassung in der Schutzfrist rechtsunwirksam,
     auch wenn eine „Zustimmung“ behauptet wird (das Gericht darf sie nicht erteilen). -/
 theorem ohne_grund_nie_wirksam (l : Lage) (v : Verfahren) (hl : inSchutzfrist l = true)
     (hk : v.kenntnis = true) : entlassung l .keiner v = .rechtsunwirksam := by
-  simp [entlassung, zustimmungErteilbar, nachtraeglichMoeglich, hl, hk]
+  simp [entlassung, entlassungNachtraeglich, zustimmungErteilbar, nachtraeglichMoeglich, hl, hk]
 
-/-- Befund (Abs 4): Entlassung wegen Tätlichkeit mit rechtzeitiger Klage auf nachträgliche Zustimmung ist
-    in der Schwebe, solange nicht entschieden ist. -/
+/-- Befund (Abs 4): Entlassung wegen Tätlichkeit mit rechtzeitiger Klage auf nachträgliche Zustimmung
+    (Annahme: `klageUnverzueglich := .ja`) ist in der Schwebe, solange nicht entschieden ist. -/
 theorem schwebend_bei_z4 (l : Lage) (hl : inSchutzfrist l = true) :
-    entlassung l .taetlichkeit { nachtraeglich := none } = .schwebend := by
-  simp [entlassung, nachtraeglichMoeglich, zustimmungErteilbar, hl]
+    entlassung l .taetlichkeit { nachtraeglich := none, klageUnverzueglich := .ja } = .schwebend := by
+  simp [entlassung, entlassungNachtraeglich, nachtraeglichMoeglich, zustimmungErteilbar, hl]
 
-/-- Befund (Abs 4 Satz 2): Weist das Gericht die Klage ab, ist die Entlassung rechtsunwirksam. -/
+/-- Befund (Abs 4 Satz 2): Weist das Gericht die Klage ab, ist die Entlassung rechtsunwirksam (auch bei
+    offener Klageunverzüglichkeit). -/
 theorem abweisung_macht_unwirksam (l : Lage) (g : Grund) (hl : inSchutzfrist l = true) :
     entlassung l g { nachtraeglich := some false } = .rechtsunwirksam := by
-  cases g <;> simp [entlassung, nachtraeglichMoeglich, zustimmungErteilbar, hl]
+  cases g <;> simp [entlassung, entlassungNachtraeglich, nachtraeglichMoeglich, zustimmungErteilbar, hl]
 
-/-- Befund (OGH RS0111954): Wird die Zustimmungsklage nicht unverzüglich erhoben, ist die Entlassung
-    rechtsunwirksam, auch wenn das Gericht später zustimmen würde. -/
+/-- Befund (OGH RS0111954): Wird die Zustimmungsklage nicht unverzüglich erhoben (`nein`), ist die
+    Entlassung rechtsunwirksam, auch wenn das Gericht später zustimmen würde. -/
 theorem verspaetete_klage_unwirksam (l : Lage) (g : Grund) (hl : inSchutzfrist l = true) :
-    entlassung l g { klageUnverzueglich := false } = .rechtsunwirksam := by
-  cases g <;> simp [entlassung, nachtraeglichMoeglich, hl]
+    entlassung l g { klageUnverzueglich := .nein } = .rechtsunwirksam := by
+  cases g <;> simp [entlassung, entlassungNachtraeglich, nachtraeglichMoeglich, hl]
 
-/-- Befund (Wortlaut gegen Rechtsprechung): Zustimmungsklage verspätet, Gericht stimmt zu. Nach dem
-    bloßen Wortlaut wäre die Entlassung wirksam, nach OGH RS0111954 ist sie unwirksam. -/
+/-- Befund (Wortlaut gegen Rechtsprechung): Zustimmungsklage verspätet (`nein`), Gericht stimmt zu. Nach
+    dem bloßen Wortlaut wäre die Entlassung wirksam, nach OGH RS0111954 ist sie unwirksam. -/
 theorem verspaetete_klage_ne_wortlaut :
     entlassungWortlaut .schwanger .taetlichkeit
-        { nachtraeglich := some true, klageUnverzueglich := false } = .wirksamMitNachtraeglicherZustimmung ∧
+        { nachtraeglich := some true, klageUnverzueglich := .nein } = .wirksamMitNachtraeglicherZustimmung ∧
     entlassung .schwanger .taetlichkeit
-        { nachtraeglich := some true, klageUnverzueglich := false } = .rechtsunwirksam := by
+        { nachtraeglich := some true, klageUnverzueglich := .nein } = .rechtsunwirksam := by
   decide
 
 /-- Befund (OGH RS0101984, RS0070716): Ein Dienstgeber, der von der Schwangerschaft nichts weiß, kann
@@ -297,13 +478,14 @@ theorem unwissender_dienstgeber :
 theorem fehlgeburt_ohne_kenntnis_geschuetzt (n : Nat) (h : n < 4) :
     entlassung (.nachFehlgeburt n) .pflichtverletzung { kenntnis := false, nachgemeldet := false }
       = .rechtsunwirksam := by
-  simp [entlassung, istFehlgeburt, inSchutzfrist, h, nachtraeglichMoeglich]
+  simp [entlassung, entlassungNachtraeglich, istFehlgeburt, inSchutzfrist, h, nachtraeglichMoeglich]
 
 /-- Befund: Der Entlassungsschutz gilt in denselben Lagen wie der Kündigungsschutz: schwanger, unter
     vier Monate nach der Entbindung, unter vier Wochen nach der Fehlgeburt. -/
 theorem gleiche_schutzfrist (l : Lage) :
     (entlassung l .keiner {} = .keinSonderschutz ↔ inSchutzfrist l = false) := by
-  cases h : inSchutzfrist l <;> simp [entlassung, nachtraeglichMoeglich, zustimmungErteilbar, h]
+  cases h : inSchutzfrist l <;>
+    simp [entlassung, entlassungNachtraeglich, nachtraeglichMoeglich, zustimmungErteilbar, h]
 
 /-! ## Beispiele (Nicht-Leerheit): jeder Ausgang kommt vor -/
 
@@ -311,16 +493,40 @@ example :
     entlassung .sonst .pflichtverletzung {} = .keinSonderschutz ∧
     entlassung (.nachEntbindung 4) .straftat {} = .keinSonderschutz ∧
     entlassung (.nachEntbindung 3) .pflichtverletzung {} = .rechtsunwirksam ∧
-    entlassung (.nachEntbindung 3) .untreue { vorherZustimmung := true } = .wirksamMitVorherigerZustimmung ∧
-    entlassung (.nachEntbindung 3) .untreue { vorherZustimmung := true, entlassungUnverzueglich := false }
-      = .rechtsunwirksam ∧
-    entlassung .schwanger .taetlichkeit {} = .schwebend ∧
-    entlassung .schwanger .straftat { nachtraeglich := some true } = .wirksamMitNachtraeglicherZustimmung ∧
+    entlassung (.nachEntbindung 3) .untreue
+      { vorherZustimmung := true, entlassungUnverzueglich := .ja } = .wirksamMitVorherigerZustimmung ∧
+    entlassung (.nachEntbindung 3) .untreue
+      { vorherZustimmung := true } = .unverzueglichkeitOffen ∧
+    entlassung (.nachEntbindung 3) .untreue
+      { vorherZustimmung := true, entlassungUnverzueglich := .nein } = .rechtsunwirksam ∧
+    entlassung .schwanger .taetlichkeit { klageUnverzueglich := .ja } = .schwebend ∧
+    entlassung .schwanger .taetlichkeit {} = .unverzueglichkeitOffen ∧
+    entlassung .schwanger .straftat
+      { nachtraeglich := some true, klageUnverzueglich := .ja } = .wirksamMitNachtraeglicherZustimmung ∧
+    entlassung .schwanger .straftat
+      { nachtraeglich := some true } = .unverzueglichkeitOffen ∧
     entlassung .schwanger .straftat { nachtraeglich := some false } = .rechtsunwirksam ∧
     entlassung (.nachFehlgeburt 3) .geheimnisverrat {} = .rechtsunwirksam ∧
     entlassung (.nachFehlgeburt 4) .geheimnisverrat {} = .keinSonderschutz ∧
     zustimmungErteilbar .keiner = false ∧ zustimmungErteilbar .taetlichkeit = true ∧
     nachtraeglichMoeglich .taetlichkeit = true ∧ nachtraeglichMoeglich .pflichtverletzung = false := by
   decide
+
+/-- Nicht-Leerheit von `entlassung_bestimmt_bleibt`, `entlassungWortlaut_bestimmt_bleibt`,
+    `vorherige_zustimmung_offen_nie_wirksam` und `klage_offen_nie_nachtraeglich_wirksam_oder_schwebend`. -/
+example :
+    let v : Verfahren := { nachtraeglich := some false }
+    let v' : Verfahren := { v with klageUnverzueglich := .ja, entlassungUnverzueglich := .ja }
+    entlassung .schwanger .taetlichkeit v' = entlassung .schwanger .taetlichkeit v :=
+  entlassung_bestimmt_bleibt .schwanger .taetlichkeit
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl⟩ (by decide)
+
+example :
+    entlassung .schwanger .untreue { vorherZustimmung := true } ≠ .wirksamMitVorherigerZustimmung ∧
+    (entlassung .schwanger .taetlichkeit {} ≠ .wirksamMitNachtraeglicherZustimmung ∧
+     entlassung .schwanger .taetlichkeit {} ≠ .schwebend) :=
+  ⟨vorherige_zustimmung_offen_nie_wirksam .schwanger .untreue _ rfl,
+   klage_offen_nie_nachtraeglich_wirksam_oder_schwebend .schwanger .taetlichkeit _ rfl⟩
 
 end AustrianLawLean.MSchG.Entlassungsschutz

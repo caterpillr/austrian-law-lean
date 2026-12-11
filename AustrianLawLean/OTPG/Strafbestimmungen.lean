@@ -62,9 +62,17 @@ Abgefragt am 5. Dezember 2026 mit `ris.py judikatur "Organtransplantationsgesetz
 * **Nicht im Katalog (`todesfeststellung_nicht_in_18`, `formfehler_nicht_in_18`):** § 18 nennt die
   Verletzung des § 5 Abs 2 (Todesfeststellung, unbeteiligter Arzt) nicht und bei der Lebendspende nur
   die fehlende Einwilligung und die fehlende Aufklärung (Z 9), nicht die Formmängel nach § 8 Abs 4.
-  Das Modell sagt dafür `nichtErfasst` (bei der Lebendspende `none`): nach § 18 nicht ausdrücklich erfasst. Das heißt **nicht** „straflos“;
+  Das Modell sagt dafür `nichtErfasst`: nach § 18 nicht ausdrücklich erfasst. Das heißt **nicht** „straflos“;
   andere Gesetze (etwa das Strafgesetzbuch) sind nicht modelliert. Ob ein formmangelhaft erklärtes
   Einverständnis noch eine „Einwilligung“ im Sinn der Z 9 ist, ist eine **Lesart** ohne Rechtsprechung.
+  Bei Verstorbenen meldet `Verstoss.ausEntnahme` bei `entnahmeeinheitOffen` `offen`, nie `keinVerstoss`
+  (`ausEntnahme_entnahmeeinheit`). Bei der Lebendspende ordnet `Verstoss.ausLebendspende` nur den
+  erstgenannten Grund von `Spende.ergebnis` zu (bei `wertungOffen` ergibt das `offen`,
+  `ausLebendspende_wertung_offen`, ist aber bei offenen Wertungen neben einer nachrangigen Hürde nicht
+  monoton, weil der erstgenannte Grund bei Verfeinerung wechseln kann). `Verstoss.ausSpende` prüft deshalb
+  alle höchstens acht entschiedenen Verfeinerungen der drei Wertungen und meldet genau dann eine feste
+  Einordnung, wenn alle übereinstimmen, sonst `offen` (`ausSpende_entschieden`,
+  `ausSpende_bestimmt_bleibt`, `ausSpende_minderjaehrige_spenderin`, `ausSpende_verdeckte_verstoesse_offen`).
 * **Versuch (`versuch_nur_abs2`):** Strafbar ist der Versuch nur bei den Fällen des Abs 2. Ob das auch
   für eine nach Abs 2 Satz 2 hochgestufte Tat des Abs 1 gilt, sagt das Gesetz nicht (`none`).
 
@@ -142,8 +150,9 @@ def Verstoss.hoechststrafe (v : Verstoss) (gefahrOderZweimal : Bool) : Nat :=
 def Verstoss.versuchStrafbar (v : Verstoss) : Option Bool :=
   if v.istAbs2 then some true else none
 
-/-- Einordnung eines Ausgangs der Entnahmeprüfung nach § 18: ein Verstoß, kein Verstoß, im Katalog nicht erfasst oder **offen**
-    (der Verstoß hängt an einer nicht entschiedenen Wertung; AP 177). -/
+/-- Einordnung eines Ausgangs der Entnahme- oder Lebendspendeprüfung nach § 18: ein Verstoß, kein
+    Verstoß, im Katalog nicht erfasst oder **offen** (der Verstoß hängt an einer nicht entschiedenen
+    Wertung; AP 177). -/
 inductive Einordnung where
   /-- Der Ausgang ist der Verstoß `v`. -/
   | verstoss (v : Verstoss)
@@ -151,8 +160,11 @@ inductive Einordnung where
   | keinVerstoss
   /-- Der Ausgang ist unzulässig, steht aber nicht im Katalog des § 18 (nicht: straflos). -/
   | nichtErfasst
-  /-- Ob ein Verstoß vorliegt, ist nicht entschieden (die Wertung `entnahmeeinheitGeeignet` ist offen). Das ist **nicht**
-      „kein Verstoß“: Entschiede die Wertung mit `nein`, läge `a2z6` vor. -/
+  /-- Die Einordnung nach § 18 ist wegen mindestens einer offenen Wertung nicht entschieden (entweder
+      ist schon unklar, ob überhaupt ein Verstoß vorliegt, oder es hängt von der offenen Wertung ab,
+      welcher Verstoß bzw. ob `nichtErfasst` greift, vgl. `Verstoss.ausSpende`). Das ist **nicht**
+      „kein Verstoß“: Bei Entscheidung der offenen Wertung könnte ein Verstoß (etwa `a2z6`, `a2z9` oder
+      `a2z10`) vorliegen. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -172,20 +184,54 @@ def Verstoss.ausEntnahme : Verstorbene.Ergebnis → Einordnung
   | .unzulaessigKeinZweck => .nichtErfasst
   | .entnahmeeinheitOffen => .offen
 
-/-- Anwendung auf die Lebendspende: Verstoßart des unzulässigen Ausgangs. `none`: nicht ausdrücklich
-    erfasst (nicht: straflos) oder kein Verstoß. Z 9 nennt nur die fehlende Einwilligung und die
-    fehlende Aufklärung, nicht die Form der Einwilligung (**Lesart**). Die Verstoßarten zu Gewinn
-    (`a2z1`, `a2z3`) trifft die Geberin des Vorteils, nicht die Entnahme. -/
-def Verstoss.ausLebendspende : Lebendspende.Ergebnis → Option Verstoss
-  | .unzulaessigMinderjaehrig => some .a2z8
-  | .unzulaessigAufklaerung => some .a2z9
-  | .unzulaessigKeineEinwilligung => some .a2z9
-  | .unzulaessigErnstesRisiko => some .a2z10
-  | .zulaessig => none
-  | .unzulaessigNichtFreiwilligOderEntgeltlich => none
-  | .unzulaessigNichtEntscheidungsfaehig => none
-  | .unzulaessigEinwilligungsform => none
-  | .unzulaessigNichtUntersucht => none
+/-- Anwendung auf ein einzelnes `Lebendspende.Ergebnis`: ordnet ausschließlich den erstgenannten Grund
+    von `Spende.ergebnis` nach § 18 ein (`Einordnung`, wie `ausEntnahme`). `nichtErfasst`: nicht
+    ausdrücklich im Katalog des § 18 (nicht: straflos); `keinVerstoss`: die Lebendspende ist zulässig;
+    `offen`: bei `wertungOffen` (`ausLebendspende_wertung_offen`). **Hinweis zur Monotonie:** Weil
+    `Spende.ergebnis` nur den erstgenannten Unzulässigkeitsgrund zurückgibt, ist `ausLebendspende` bei
+    offenen Wertungen neben einer nachrangigen Hürde **nicht** monoton (eine Verfeinerung kann den
+    erstgenannten Grund und damit die Einordnung wechseln lassen); Aufrufer mit einer `Spende` verwenden
+    deshalb `Verstoss.ausSpende`. Z 9 nennt nur die fehlende Einwilligung und die fehlende Aufklärung,
+    nicht die Form der Einwilligung (**Lesart**). Die Verstoßarten zu Gewinn (`a2z1`, `a2z3`) knüpfen
+    nicht an die Entnahme an: Z 1 trifft, wer den Vorteil zukommen lässt oder verspricht, Z 3, wer das auf
+    Gewinn gerichtete Rechtsgeschäft über Organe oder deren Vermittlung abschließt. -/
+def Verstoss.ausLebendspende : Lebendspende.Ergebnis → Einordnung
+  | .unzulaessigMinderjaehrig => .verstoss .a2z8
+  | .unzulaessigAufklaerung => .verstoss .a2z9
+  | .unzulaessigKeineEinwilligung => .verstoss .a2z9
+  | .unzulaessigErnstesRisiko => .verstoss .a2z10
+  | .zulaessig => .keinVerstoss
+  | .unzulaessigNichtFreiwilligOderEntgeltlich => .nichtErfasst
+  | .unzulaessigNichtEntscheidungsfaehig => .nichtErfasst
+  | .unzulaessigEinwilligungsform => .nichtErfasst
+  | .unzulaessigNichtUntersucht => .nichtErfasst
+  | .wertungOffen => .offen
+
+/-- Entschiedene Verfeinerungen einer einzelnen Wertung (`≤ 2` Einträge). -/
+private def wertungEntschieden : Grundlagen.Wertung.Wertung → List Grundlagen.Wertung.Wertung
+  | .ja => [.ja]
+  | .nein => [.nein]
+  | .offen => [.ja, .nein]
+
+/-- Die höchstens acht entschiedenen Verfeinerungen der drei Wertungsfelder (`freiwillig`,
+    `aufklaerungUmfassend`, `ernstesRisiko`) einer `Spende`. -/
+private def spendeVerfeinerungen (s : Spende) : List Spende :=
+  (wertungEntschieden s.freiwillig).flatMap fun f =>
+    (wertungEntschieden s.aufklaerungUmfassend).flatMap fun a =>
+      (wertungEntschieden s.ernstesRisiko).map fun r =>
+        { s with freiwillig := f, aufklaerungUmfassend := a, ernstesRisiko := r }
+
+/-- Anwendung auf die Lebendspende mit offenen Wertungen (`Spende → Einordnung`, AP 177): Prüft alle
+    höchstens acht entschiedenen Verfeinerungen von `freiwillig`, `aufklaerungUmfassend` und
+    `ernstesRisiko` über `Verstoss.ausLebendspende`; stimmen alle überein, liefert `ausSpende` diese
+    Einordnung, sonst `offen`. Dadurch ist `ausSpende` per Konstruktion monoton und exakt
+    (`ausSpende_entschieden`, `ausSpende_bestimmt_bleibt`). Alle übrigen Felder von `s` (insbesondere
+    die Voreinstellung `entscheidungsfaehig := true` nach der Zweifelsvermutung bei Volljährigen gemäß
+    § 24 Abs 2 Satz 2 ABGB) bleiben unverändert. -/
+def Verstoss.ausSpende (s : Lebendspende.Spende) : Einordnung :=
+  match (spendeVerfeinerungen s).map (fun s' => Verstoss.ausLebendspende s'.ergebnis) with
+  | [] => .offen
+  | e :: es => if es.all (· == e) then e else .offen
 
 /-- Anwendung auf § 4: Wer einen Gewinn oder Vorteil zukommen lässt, begeht Z 1. Bei den übrigen
     Ausgängen sagt das Modell nichts (`none`), weder „erlaubt“ noch „straflos“. -/
@@ -227,7 +273,7 @@ theorem widerspruch_missachtet (e : Entnahme) (h : e.widerspruch.wirksam = true)
 /-- Befund: Die Entnahme bei einer minderjährigen Person (§ 8 Abs 1) ist Abs 2 Z 8. -/
 theorem minderjaehrige_spenderin (s : Spende)
     (h : ABGB.Geschaeftsfaehigkeit.minderjaehrig s.lebensalter = true) :
-    Verstoss.ausLebendspende s.ergebnis = some .a2z8 := by
+    Verstoss.ausLebendspende s.ergebnis = .verstoss .a2z8 := by
   rw [minderjaehrig_nie s h]
   rfl
 
@@ -256,10 +302,146 @@ theorem ausEntnahme_entnahmeeinheit :
   decide
 
 /-- Befund (Lesart): Ein Formmangel der Einwilligung (§ 8 Abs 4) steht nicht in Z 9; das Modell sagt
-    `none`, nicht „straflos“. -/
+    `nichtErfasst`, nicht „straflos“. -/
 theorem formfehler_nicht_in_18 :
     Verstoss.ausLebendspende
-        ({ vollstaendig with einwilligungDatiert := false } : Spende).ergebnis = none := by
+        ({ vollstaendig with einwilligungDatiert := false } : Spende).ergebnis = .nichtErfasst := by
+  decide
+
+/-- **Befund (AP 177):** Besteht ein ernstes Risiko (`ja`), ist die Entnahme ein Verstoß nach Abs 2
+    Z 10; ist das Risiko oder die umfassende Aufklärung nicht entschieden (`offen`) und besteht keine
+    andere Hürde, melden sowohl `ausLebendspende` als auch `ausSpende` `offen`, nicht `keinVerstoss`;
+    bei `vollstaendig` (einschließlich der Annahme `entscheidungsfaehig := true` nach der
+    Zweifelsvermutung bei Volljährigen gemäß § 24 Abs 2 Satz 2 ABGB sowie der entschiedenen Wertungen)
+    liegt kein Verstoß vor. -/
+theorem ausLebendspende_wertung_offen :
+    Verstoss.ausLebendspende ({ vollstaendig with ernstesRisiko := .ja } : Spende).ergebnis = .verstoss .a2z10 ∧
+    Verstoss.ausLebendspende ({ vollstaendig with ernstesRisiko := .offen } : Spende).ergebnis = .offen ∧
+    Verstoss.ausLebendspende ({ vollstaendig with aufklaerungUmfassend := .offen } : Spende).ergebnis = .offen ∧
+    Verstoss.ausLebendspende vollstaendig.ergebnis = .keinVerstoss ∧
+    Verstoss.ausSpende { vollstaendig with ernstesRisiko := .ja } = .verstoss .a2z10 ∧
+    Verstoss.ausSpende { vollstaendig with ernstesRisiko := .offen } = .offen ∧
+    Verstoss.ausSpende { vollstaendig with aufklaerungUmfassend := .offen } = .offen ∧
+    Verstoss.ausSpende vollstaendig = .keinVerstoss := by
+  decide
+
+private theorem wertungEntschieden_subset {w w' : Grundlagen.Wertung.Wertung}
+    (h : Grundlagen.Wertung.Wertung.Verfeinert w w') :
+    ∀ x ∈ wertungEntschieden w', x ∈ wertungEntschieden w := by
+  cases w <;> cases w' <;> simp_all [Grundlagen.Wertung.Wertung.Verfeinert, wertungEntschieden]
+
+private theorem spendeVerfeinerungen_ne_nil (s : Spende) : spendeVerfeinerungen s ≠ [] := by
+  unfold spendeVerfeinerungen
+  cases s.freiwillig <;> cases s.aufklaerungUmfassend <;> cases s.ernstesRisiko <;>
+    simp [wertungEntschieden]
+
+private theorem spende_with_eq_of_verfeinert {s s' : Spende} (h : s.Verfeinert s')
+    (f a r : Grundlagen.Wertung.Wertung) :
+    { s' with freiwillig := f, aufklaerungUmfassend := a, ernstesRisiko := r } =
+      { s with freiwillig := f, aufklaerungUmfassend := a, ernstesRisiko := r } := by
+  cases s; cases s'
+  rcases h with ⟨h1, _, h3, h4, h5, _, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, _⟩
+  simp_all
+
+private theorem spendeVerfeinerungen_subset {s s' : Spende} (h : s.Verfeinert s') :
+    ∀ t ∈ spendeVerfeinerungen s', t ∈ spendeVerfeinerungen s := by
+  intro t ht
+  simp only [spendeVerfeinerungen, List.mem_flatMap, List.mem_map] at ht ⊢
+  rcases ht with ⟨f, hf, a, ha, r, hr, rfl⟩
+  refine ⟨f, wertungEntschieden_subset h.2.1 f hf, a,
+          wertungEntschieden_subset h.2.2.2.2.2.1 a ha, r,
+          wertungEntschieden_subset h.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2 r hr, ?_⟩
+  exact (spende_with_eq_of_verfeinert h f a r).symm
+
+private theorem ausSpende_eq_of_forall (s : Spende) (e : Einordnung)
+    (h : ∀ t ∈ spendeVerfeinerungen s, Verstoss.ausLebendspende t.ergebnis = e) :
+    Verstoss.ausSpende s = e := by
+  unfold Verstoss.ausSpende
+  have hne := spendeVerfeinerungen_ne_nil s
+  cases hl : spendeVerfeinerungen s with
+  | nil => exact absurd hl hne
+  | cons t ts =>
+    have ht : Verstoss.ausLebendspende t.ergebnis = e := h t (by simp [hl])
+    have hts : ∀ t' ∈ ts, Verstoss.ausLebendspende t'.ergebnis = e :=
+      fun t' ht' => h t' (by simp [hl, ht'])
+    simp only [List.map_cons, ht]
+    have hall : (ts.map (fun s' => Verstoss.ausLebendspende s'.ergebnis)).all (· == e) = true := by
+      rw [List.all_eq_true]
+      intro x hx
+      simp only [List.mem_map] at hx
+      rcases hx with ⟨t', ht', rfl⟩
+      simp [hts t' ht']
+    simp [hall]
+
+private theorem forall_of_ausSpende_ne_offen (s : Spende) (hb : Verstoss.ausSpende s ≠ .offen) :
+    ∀ t ∈ spendeVerfeinerungen s, Verstoss.ausLebendspende t.ergebnis = Verstoss.ausSpende s := by
+  unfold Verstoss.ausSpende at hb ⊢
+  cases hl : spendeVerfeinerungen s with
+  | nil =>
+    intro t ht
+    simp at ht
+  | cons t0 ts =>
+    simp only [hl, List.map_cons] at hb ⊢
+    split at hb
+    · rename_i hall
+      simp only [hall, ↓reduceIte]
+      rw [List.all_eq_true] at hall
+      intro t ht
+      simp only [List.mem_cons] at ht
+      rcases ht with rfl | ht'
+      · rfl
+      · have hmem : Verstoss.ausLebendspende t.ergebnis ∈
+            ts.map (fun s' => Verstoss.ausLebendspende s'.ergebnis) := List.mem_map_of_mem ht'
+        simpa using hall _ hmem
+    · exact absurd rfl hb
+
+/-- **Satz (Parität bei entschiedenen Wertungen, `Verstoss.ausSpende`, AP 177):** Sind alle drei
+    Wertungen der Spende entschieden, stimmt `Verstoss.ausSpende` exakt mit `Verstoss.ausLebendspende`
+    überein. -/
+theorem ausSpende_entschieden (s : Spende)
+    (hf : s.freiwillig ≠ .offen) (ha : s.aufklaerungUmfassend ≠ .offen)
+    (hr : s.ernstesRisiko ≠ .offen) :
+    Verstoss.ausSpende s = Verstoss.ausLebendspende s.ergebnis := by
+  apply ausSpende_eq_of_forall
+  intro t ht
+  simp only [spendeVerfeinerungen, List.mem_flatMap, List.mem_map] at ht
+  rcases ht with ⟨f, hfm, a, ham, r, hrm, rfl⟩
+  have h1 : f = s.freiwillig := by cases hs : s.freiwillig <;> simp_all [wertungEntschieden]
+  have h2 : a = s.aufklaerungUmfassend := by cases hs : s.aufklaerungUmfassend <;> simp_all [wertungEntschieden]
+  have h3 : r = s.ernstesRisiko := by cases hs : s.ernstesRisiko <;> simp_all [wertungEntschieden]
+  rw [h1, h2, h3]
+
+/-- **Satz (bestimmt bleibt bestimmt, `Verstoss.ausSpende`, AP 177):** Steht die § 18-Einordnung einer
+    Spende fest (nicht `offen`), bleibt sie bei jeder Verfeinerung der drei Wertungsfelder exakt gleich. -/
+theorem ausSpende_bestimmt_bleibt {s s' : Spende} (h : s.Verfeinert s')
+    (hb : Verstoss.ausSpende s ≠ .offen) :
+    Verstoss.ausSpende s' = Verstoss.ausSpende s :=
+  ausSpende_eq_of_forall s' (Verstoss.ausSpende s) fun t ht =>
+    forall_of_ausSpende_ne_offen s hb t (spendeVerfeinerungen_subset h t ht)
+
+/-- **Satz (`Verstoss.ausSpende`, § 8 Abs 1 / § 18 Abs 2 Z 8, AP 177):** Bei einer minderjährigen
+    Spenderin steht der Verstoß Abs 2 Z 8 auch bei offenen Wertungen fest. -/
+theorem ausSpende_minderjaehrige_spenderin (s : Spende)
+    (h : ABGB.Geschaeftsfaehigkeit.minderjaehrig s.lebensalter = true) :
+    Verstoss.ausSpende s = .verstoss .a2z8 := by
+  apply ausSpende_eq_of_forall
+  intro t ht
+  simp only [spendeVerfeinerungen, List.mem_flatMap, List.mem_map] at ht
+  rcases ht with ⟨f, _, a, _, r, _, rfl⟩
+  exact minderjaehrige_spenderin _ h
+
+/-- **Befund (verdeckte Verstöße bleiben `offen`, AP 177):** Wenn neben einer nachrangigen Hürde eine
+    vorgelagerte Wertung offen ist, kann eine Verfeinerung die § 18-Einordnung ändern (etwa `nichtErfasst`
+    gegen `a2z9`, `a2z9` gegen `nichtErfasst` oder `a2z10` gegen `a2z9`). `Verstoss.ausSpende` meldet in
+    allen drei Fällen `offen` (Basis `vollstaendig` mit `entscheidungsfaehig := true` nach der
+    Zweifelsvermutung des § 24 Abs 2 Satz 2 ABGB). -/
+theorem ausSpende_verdeckte_verstoesse_offen :
+    Verstoss.ausSpende { vollstaendig with aufklaerungUmfassend := .offen, einwilligungDatiert := false }
+      = .offen ∧
+    Verstoss.ausSpende { vollstaendig with freiwillig := .offen, eingewilligt := false }
+      = .offen ∧
+    Verstoss.ausSpende { vollstaendig with aufklaerungUmfassend := .offen, ernstesRisiko := .ja }
+      = .offen := by
   decide
 
 /-- Nicht-Leerheit: Beide Stufen und alle Ausgänge der Zuordnung kommen vor: Abs 1 und Abs 2;
@@ -270,9 +452,26 @@ example :
     Verstoss.a2z4.versuchStrafbar = some true ∧ Verstoss.a1z4.versuchStrafbar = none ∧
     Verstoss.ausLeistung .gewinnOderVorteil = some .a2z1 ∧
     Verstoss.ausLeistung (.entschaedigung true) = none ∧
-    Verstoss.ausLebendspende vollstaendig.ergebnis = none ∧
+    Verstoss.ausLebendspende vollstaendig.ergebnis = .keinVerstoss ∧
     Verstoss.ausLebendspende ({ vollstaendig with lebensalter := 17 } : Spende).ergebnis
-      = some .a2z8 := by
+      = .verstoss .a2z8 ∧
+    Verstoss.ausSpende vollstaendig = .keinVerstoss ∧
+    Verstoss.ausSpende ({ lebensalter := 17 } : Spende) = .verstoss .a2z8 := by
   decide
+
+/-- Nicht-Leerheit von `ausSpende_bestimmt_bleibt`, `ausSpende_entschieden` und
+    `ausSpende_minderjaehrige_spenderin`. -/
+example :
+    let s : Spende := { vollstaendig with aufklaerungSchriftlich := false, aufklaerungUmfassend := .offen }
+    let s' : Spende := { s with aufklaerungUmfassend := .ja }
+    Verstoss.ausSpende s' = Verstoss.ausSpende s ∧
+    Verstoss.ausSpende vollstaendig = Verstoss.ausLebendspende vollstaendig.ergebnis ∧
+    Verstoss.ausSpende ({ lebensalter := 17 } : Spende) = .verstoss .a2z8 :=
+  ⟨ausSpende_bestimmt_bleibt
+     ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+      rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide),
+   ausSpende_entschieden vollstaendig (by decide) (by decide) (by decide),
+   ausSpende_minderjaehrige_spenderin ({ lebensalter := 17 } : Spende) (by decide)⟩
 
 end AustrianLawLean.OTPG.Strafbestimmungen
