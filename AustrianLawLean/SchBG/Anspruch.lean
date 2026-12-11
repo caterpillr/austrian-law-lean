@@ -85,6 +85,24 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Element hierbei ist, dass die Erwerbstätigkeit zur Aufnahme (oder Intensivierung) des Schulbesuchs aufgegeben
   werden muss.“ Wer aus gesundheitlichen Gründen schon über ein Jahr vor dem Schulbesuch aufgehört hat, fällt nicht
   unter § 3 Abs 6. Im Modell ist der Zweck der Aufgabe deshalb ein eigenes Merkmal (`zurAufnahmeDesSchulbesuchs`).
+* **BVwG 14. 10. 2025, W203 2309164-1** (ECLI:AT:BVWG:2025:W203.2309164.1.00, Verwaltungsgericht) zu § 11 Abs 1:
+  Seit BGBl. I 54/1999 gebührt Heimbeihilfe, „wenn der Schulbesuch außerhalb des Wohnortes der Eltern erfolgt“;
+  früher musste die Schülerin außerhalb des Wohnortes der Eltern wohnen. „Damit wurde der Normtext nach Ansicht
+  des Bundesverwaltungsgerichts inhaltlich (und nicht nur sprachlich) verändert.“ Das Gericht ließ die Revision
+  zu, weil Rechtsprechung des VwGH zur geltenden Fassung fehlt. Im fortgesetzten Verfahren (**BVwG 21. 5. 2026,
+  W203 2309164-2**, ECLI:AT:BVWG:2026:W203.2309164.2.00) war der Weg zumutbar; abgestellt wurde auf die
+  öffentlichen Verkehrsmittel; nach den Durchführungsrichtlinien des Ministeriums von 2014 (S. 15, so zitiert in
+  der Entscheidung; ein Erlass, der Gerichte nicht bindet) gilt eine Dauer von „durchschnittlich mehr als zwei
+  Stunden“ als nicht zumutbar, und „für die Zumutbarkeitsprüfung“ sei „ausschließlich die reine Fahrtzeit
+  maßgeblich“. Dafür zieht das Gericht, weil höchstgerichtliche Entscheidungen fehlen, „als Auslegungshilfe die
+  Judikatur zur Frage der Auswärtigkeit von Studierenden nach dem Studienförderungsgesetz“ heran (eine Analogie
+  des Gerichts). Das Modell fragt ebenfalls nicht danach, wo die Schülerin wohnt: Der auswärtige Schulbesuch ist
+  eine `Wertung` (Feld `auswaerts`), für Z 1 gebildet mit `auswaertsNachZ1` aus der Wertung, ob der Weg
+  unzumutbar ist, und der Tatsache, ob eine nähere Schule möglich war; Zwei-Stunden-Grenze und reine Fahrtzeit sind nicht
+  modelliert. Zur Frage, ob „ab der 9. Schulstufe“ auch für die Sonderschule gilt (Annahme 3), sagt keine der
+  sechs Entscheidungen des BVwG, die die Abfrage nach der Norm § 11 liefert, etwas (die vier hier nicht
+  zitierten gelesen auf der RIS-Webseite am 11. 12. 2026; W277 2316443-1 oben, W128 2235160-2 in
+  `SchBG/Hoehe.lean`).
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §2" --gericht Vwgh` (11 Treffer zu älteren Fassungen, zehn zur
   Bedürftigkeit nach § 2 Abs 1 Z 1, einer, 96/10/0108, zu § 2 Abs 1 Z 3 alter Fassung), `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §11"` beim VwGH (0 Treffer), Volltext
   „Schülerbeihilfengesetz“ beim VwGH (2 Treffer, 98/10/0380).
@@ -113,7 +131,8 @@ b zusammen (Materialien oben). (2) „Bedürftig“ (§ 2 Z 1) ist eine `Wertung
 Zweck der Berufsaufgabe (§ 3 Abs 6) sind `Wertung`en. (3) § 11 Abs 1: „ab der 9. Schulstufe“ gilt für alle drei
 Schularten des ersten Satzteils (auch die Sonderschule), und die Bedingung „wenn der Schulbesuch außerhalb des
 Wohnortes der Eltern erfolgt“ gilt für beide Satzteile. Der Satzbau lässt auch zu, sie nur auf die Schulen nach § 9
-Abs 1 zu beziehen; das Modell folgt dem Zweck der Heimbeihilfe und § 12 Abs 9 Z 4 („wenn die Voraussetzungen des
+Abs 1 zu beziehen; das Modell folgt (eigene Lesart; Materialien zur Novelle BGBl. I 54/1999 gibt es nach BVwG
+W203 2309164-1 nicht) dem Zweck der Heimbeihilfe und § 12 Abs 9 Z 4 („wenn die Voraussetzungen des
 § 11 Abs. 1 zutreffen“ meint dort den auswärtigen Schulbesuch). (4) § 1a Z 2: Der Vorbehalt „soweit es sich aus
 diesen Übereinkommen ergibt“ gilt im Modell auch für EWR- und EU-Staatsbürger (eine `Wertung`); der Satzbau lässt
 auch zu, ihn nur auf Drittstaatsangehörige zu beziehen. § 24a nennt als durch § 1a Z 2 umgesetzt auch die

@@ -120,7 +120,13 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   aufgestellten Richtlinien zu ermittelnde Größe.“ Dazu (X03): Die Bemessungsgrundlage ist „eine fiktive
   Berechnungsgröße, die bereits unter Berücksichtigung von Absetzbeträgen ausgehend vom tatsächlichen Einkommen
   zu ermitteln ist“. Das trägt den Aufbau des Modells: erst Bemessungsgrundlage (Abs 9, 10), dann Staffel
-  (Abs 6), dann Verminderung (Abs 5). Die Entscheidung erging zur Fassung vor 1994 (andere Beträge).
+  (Abs 6), dann Verminderung (Abs 5). Die Entscheidung erging zur Fassung BGBl. Nr. 468/1990 (andere Beträge;
+  § 12 Abs 1 lautete schon gleich). Im Volltext rechnet der VwGH für einen Schüler, für den nach dem Bescheid
+  „nur die Heimbeihilfe in Betracht käme“, selbst nach: „Gemäß § 12 Abs. 5 in Verbindung mit § 12 Abs. 1
+  zweiter Halbsatz SchBG vermindert er sich um die Hälfte der gemäß Abs. 6 zu errechnenden zumutbaren
+  Unterhaltsleistung der Eltern“; da dieser Betrag den erhöhten Grundbetrag übersteigt, „gebührt daher keine
+  Heimbeihilfe“. Das trägt die halbe Verminderung bei einer Beihilfe und Annahme (2) unten
+  (`Ergebnis.keineBeihilfe`); den Fall beider Beihilfen behandelt die Entscheidung nicht.
 * **BVwG 24. 3. 2026, W277 2316443-1** (ECLI:AT:BVWG:2026:W277.2316443.1.00, Verwaltungsgericht, kein
   Höchstgericht): rechnet für eine Schülerin, der nur Schulbeihilfe zusteht, in dieser Reihenfolge: Erhöhung nach
   § 12 Abs 2 Z 2 zur Hälfte, eigenes Einkommen abzüglich der Freibeträge nach § 12 Abs 10 Z 2, davon die die
@@ -143,7 +149,22 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §12" --gericht Vwgh` (4 Treffer, alle 92/10/0434),
   `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §18"` beim VwGH (0 Treffer), Volltext „Schülerbeihilfe zweiten
   Elternteil Absetzbetrag“ beim BVwG (4 Treffer). Zum Absetzbetrag für den zweiten Elternteil (§ 12 Abs 9: „Für
-  den zweiten Elternteil ist jedenfalls …“) wurde keine Entscheidung gefunden, die ihn ausrechnet.
+  den zweiten Elternteil ist jedenfalls …“) wurde zur geltenden Fassung keine Entscheidung gefunden, die ihn
+  ausrechnet. VwGH 92/10/0434 zieht nach der Fassung von 1990 „dem Ehegatten (Z. 3)“ einen Absetzbetrag ab,
+  also dem anderen Elternteil (Lesart des Zusammenhangs: die Eltern leisten ihm Unterhalt), obwohl beide Eltern
+  Einkommen bezogen (ob jene Fassung den Satz über den zweiten Elternteil schon hatte, zeigt
+  die gekürzte Wiedergabe in der Entscheidung nicht).
+* Weitere Entscheidungen des BVwG zu § 12 (W129 2240878-2 vom 9. 12. 2021, W129 2221246-2 vom 29. 8. 2019; Abfrage
+  nach der Norm § 12 und Volltext „Schulbeihilfe Heimbeihilfe zumutbare Unterhaltsleistung“, gelesen auf der
+  RIS-Webseite am 11. 12. 2026) rechnen nur mit einer Beihilfe oder ohne Verminderung; keine teilt eine
+  Verminderung auf beide Beihilfen auf.
+* **BVwG 10. 8. 2026, W129 2345433-1** (ECLI:AT:BVWG:2026:W129.2345433.1.00, Verwaltungsgericht) zu § 18 Abs 3:
+  Die Frist ist eine „materiell-rechtliche Fallfrist“ (das BVwG beruft sich auf VwGH 25. 1. 1993, 92/10/0386,
+  hier nicht selbst gelesen), für die Rechtzeitigkeit zählt
+  das Einlangen bei der Behörde; verspätete Anträge können „nur für Zeiträume ab Antragseinbringung
+  anspruchsbegründend sein“. Eine Ausnahme für Minderjährige oder fremduntergebrachte Kinder sieht das Gericht
+  nicht, und „Bei einer materiell-rechtlichen Fallfrist kommt eine Wiedereinsetzung in den vorigen Stand
+  grundsätzlich nicht in Betracht.“ (Verfahren, nicht modelliert) Ob der Monat des Antrags noch zählt, entscheidet es nicht (im Fall lag der ganze Zeitraum Jahre davor).
 
 ## Befunde
 
@@ -151,7 +172,8 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   `antrag_jaenner_sechs_zehntel`, `spaeter_nie_mehr`):** Ein Antrag bis Ende Dezember bringt die volle
   Jahresbeihilfe, ein Antrag im Jänner nur sechs Zehntel (Jänner bis Juni), § 18 Abs 3; das gilt für Schul-, Heim-
   und Fahrtkostenbeihilfe (§ 18 Abs 3 nennt §§ 9, 11 und 11a). Lesart: der Monat des Antrags zählt noch mit (er
-  liegt nicht „vor der Einbringung“; für das Halbjahr so BVwG W128 2235160-2, für das Unterrichtsjahr Analogie),
+  liegt nicht „vor der Einbringung“; für das Halbjahr so BVwG W128 2235160-2, für das Unterrichtsjahr Analogie;
+  BVwG W129 2345433-1 lässt die Frage offen),
   das Unterrichtsjahr hat die zehn Monate September bis Juni.
 * **Keine Sprungstelle bei den Eltern (`elternstaffel_grenzrate`, `elternstaffel_monoton`):** Für jede geordnete
   Tabelle und jede Bemessungsgrundlage gilt: Ein Euro mehr Bemessungsgrundlage der Eltern erhöht die zumutbare

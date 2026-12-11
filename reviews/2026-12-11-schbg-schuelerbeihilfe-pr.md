@@ -2,7 +2,7 @@
 
 **Datum:** 2026-12-11
 **Reviewer:** ein zweites Modell (GPT-5.5), frische Gegenprüfung, nicht auf den Autorenreview gestützt)
-**Gegenstand:** `git diff upstream/main..HEAD` des Branches `pr/schbg-schuelerbeihilfe` (Commits 433ab31, 9c1e059, b7e596c): Schülerbeihilfengesetz 1983.
+**Gegenstand:** der ganze Beitrag zum Schülerbeihilfengesetz 1983 gegenüber dem damaligen Stand von `main` (Module, Fragen, Fall und die beiden ersten Review-Berichte).
 **Dateien:** `AustrianLawLean/SchBG/Anspruch.lean`, `SchBG/Hoehe.lean`, `SchBG/Besondere.lean`, `Fragen/Schuelerbeihilfe.lean`, `Faelle/Schulbeihilfe.lean`; geteilte Einträge in `stand.json`, `site/befunde.md`, `site/module.md`, `site/build.py`, `AustrianLawLean.lean`.
 **Methode:** `.agents/skills/semantische-pruefung/SKILL.md`, dazu `AGENTS.md` Abschnitt 3 und `CONTRIBUTING.md`.
 
