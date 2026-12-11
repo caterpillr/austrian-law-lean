@@ -192,8 +192,9 @@ Verfassungsgerichtshofgesetzes 1953“ für sinngemäß anwendbar, § 35 VfGG ne
 **Rechtsprechung:** VfGH WI11/2022, 14. 11. 2022 (`ECLI:AT:VFGH:2022:WI11.2022`): „das BPräsWG verweist in
 §24 Abs1 auf §123 NRWO. […] zudem sind die Tage des Postlaufes gemäß §123 Abs2 NRWO in die Frist
 einzurechnen.“ Die am letzten Tag zur Post gegebene, am Freitag, 28.10.2022 eingelangte Anfechtung war
-verspätet; § 35 VfGG erwähnt die Entscheidung auch im Volltext nicht (vfgh.gv.at, Rz 2 bis 6). Dagegen VfGH
-WI6/2016, 1. 7. 2016 (`ECLI:AT:VFGH:2016:WI6.2016`): Aus der Aufzählung in § 21 Abs 2 letzter Satz „kann nicht
+verspätet; § 35 VfGG erwähnt die Entscheidung auch im Volltext nicht (vfgh.gv.at, Rz 2 bis 6). Zum Verhältnis
+zu den allgemeinen Bestimmungen des VfGG, nicht zum Postlauf, VfGH WI6/2016, 1. 7. 2016
+(`ECLI:AT:VFGH:2016:WI6.2016`): Aus der Aufzählung in § 21 Abs 2 letzter Satz „kann nicht
 geschlossen werden, dass die allgemeinen Bestimmungen betreffend das Verfahren vor dem VfGH nicht anwendbar
 wären. §21 Abs2 BPräsWG ist somit hinsichtlich des Zeitpunktes, in dem die einwöchige Anfechtungsfrist endet,
 hinreichend determiniert.“ Im Volltext (Rz 128) wendet WI6/2016 über § 35 Abs 1 VfGG § 125 Abs 2 ZPO auf das
@@ -431,7 +432,9 @@ theorem zweiter_wahlgang_beispiele :
 def anordnungRechtzeitig (erster anordnung : Nat) : Bool := anordnung ≤ erster + 8
 
 /-- § 10 Abs 4: Die Briefwahl für den zweiten Wahlgang ist frühestens am neunten Tag nach dem Wahltag des
-    ersten Wahlgangs möglich (und, Lesart, längstens bis zum Tag des zweiten Wahlgangs). -/
+    ersten Wahlgangs möglich (und, Lesart, längstens bis zum Tag des zweiten Wahlgangs). `true` heißt nur: zeitlich
+    nicht ausgeschlossen. Das Gesetz nennt nur die Untergrenze; den Erhalt der Wahlkarte und die übrigen
+    Voraussetzungen bildet das Modell nicht ab, und die Obergrenze (Lesart) ist in keinem Satz festgelegt. -/
 def briefwahlZweiterWahlgangMoeglich (erster tag : Nat) : Bool :=
   erster + 9 ≤ tag && tag ≤ zweiterWahlgang erster
 
@@ -543,7 +546,11 @@ inductive Legitimation where
 /-- § 21 Abs 2 Satz 1 in der Auslegung des VfGH: Anfechten kann nur der Vertreter eines Vorschlags, der
     veröffentlicht wurde oder bei rechtmäßigem Vorgehen dem Gesetz entsprochen hätte (WI-15/92, WI-6/04,
     WI9/2022); dieser nur wegen der Nichtzulassung (WI9/2022). Wahlwerber, Partei und andere nicht (WI5/2016:
-    Wahlwerber und Partei; WI6/2022: Anfechtung im eigenen Namen; WI14/2016: „abschließende Regelung“). -/
+    Wahlwerber und Partei; WI6/2022: Anfechtung im eigenen Namen; WI14/2016: „abschließende Regelung“).
+    Lesart: Ein tatsächlich veröffentlichter Vorschlag zählt als dem Gesetz entsprechend (volle Legitimation), auch wenn
+    die Veröffentlichung selbst gesetzwidrig gewesen wäre. WI-15/92 sagt das zur früheren Fassung („behördlich
+    veröffentlicht“); zur geltenden Fassung („dem Gesetz entsprechenden Wahlvorschlages“) fand sich keine
+    Entscheidung. -/
 def legitimation : Anfechtender → Legitimation
   | .vertreterVeroeffentlicht => .voll
   | .vertreterZuUnrechtNichtVeroeffentlicht => .nurNichtzulassung

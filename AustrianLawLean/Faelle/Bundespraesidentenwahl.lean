@@ -28,14 +28,17 @@ ebenso. Variante: Der Vertreter von A gibt die Anfechtung am 31. Mai zur Post, s
 
 * **Die Verbesserungsfrist endet am Sonntag (`c_rechtzeitig_verbessert`):** Die drei Tage laufen nach
   § 123 Abs 1 NRWO (über § 24 Abs 1 BPräsWG) über das Wochenende durch; die Nachreichung am Sonntag ist
-  rechtzeitig, die am Montag nicht mehr.
+  rechtzeitig, die am Montag nicht mehr. Das gilt nach der Lesart des Modells, dass der Tag der Aufforderung
+  (Donnerstag, 16. März, im Modell der Tag des Zugangs) nicht mitzählt; zählte er mit, endete die Frist schon am
+  Samstag, 18. März. Das BPräsWG sagt dazu nichts, auch die gefundenen Entscheidungen nicht.
 * **Ohne Kostenbeitrag hilft keine Unterschrift (`d_nicht_eingebracht`):** Der Vorschlag für D gilt als
   nicht eingebracht (§ 7 Abs 9), ohne Verbesserungsauftrag (VfGH WI5/2016).
 * **Niemand hat im ersten Wahlgang die Mehrheit, das Los entscheidet über den zweiten Platz
   (`erster_wahlgang`):** A hat 1 500 000 von 3 600 000 Stimmen, weniger als die Hälfte; B und C haben
   gleich viele Stimmen (§ 18 Satz 2).
 * **Termine (`termine`):** Der zweite Wahlgang ist am vierten Sonntag, dem 21. Mai 2034; die Briefwahl
-  dafür ist ab dem 2. Mai 2034 möglich; die Anfechtungsfrist endet am 31. Mai 2034.
+  dafür ist frühestens ab dem 2. Mai 2034 möglich (den Erhalt der Wahlkarte bildet das Modell nicht ab); die
+  Anfechtungsfrist endet am 31. Mai 2034.
 * **Eine Stimme entscheidet, die Anfechtung des Vertreters von A ist zulässig und rechtzeitig, die des
   Vertreters von D nicht zulässig (`zweiter_wahlgang_und_anfechtung`).** In der Variante ist sie verspätet:
   Nach § 123 Abs 2 NRWO zählt der Postlauf mit, nach VfGH WI11/2022 also das Einlangen. Ob die Anfechtung Erfolg hätte, sagt das Modell

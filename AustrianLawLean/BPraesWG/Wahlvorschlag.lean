@@ -105,7 +105,8 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   Ablauf der Vorlagefrist neu vorlegen kann, ist nicht modelliert) (`kostenbeitrag_nicht_verbesserungsfaehig`,
   `unterstuetzungen_verbesserungsfaehig`; VfGH WI5/2016, WI10/2022).
 * Die drei Tage der Verbesserungsfrist laufen über das Wochenende durch und enden auch an einem Sonntag
-  (§ 123 Abs 1 NRWO über § 24 Abs 1 BPräsWG); nach Satz 3 muss die Behörde dafür sorgen, dass sie die Behebung
+  (§ 123 Abs 1 NRWO über § 24 Abs 1 BPräsWG; Lesart: der Tag der Aufforderung, im Modell der Tag ihres
+  Zugangs, zählt nicht mit); nach Satz 3 muss die Behörde dafür sorgen, dass sie die Behebung
   auch an diesem Tag erreicht. Zum Vergleich mit dem AVG, das hier nicht gilt: Nach § 33 Abs 2 AVG verschöbe
   sich das Ende auf den Montag (`verbesserungsfrist_sonntag`, für den Beispielkalender 2026).
 * Wählbar ist frühestens, wer am Wahltag 35 ist; daraus folgt die Grenze von 18 Jahren des § 41 NRWO
@@ -145,6 +146,9 @@ mit „BPräsWG 1971 §7“ nur 2), dazu die Volltextsuche „Bundespräsidenten
   angewendet wird.
 * Ob „bis 17 Uhr“ die Minute 17:00 einschließt, sagt das Gesetz nicht ausdrücklich; das Modell schließt sie
   ein (Lesart).
+* Art 60 Abs 6 B-VG: Wird die Absetzung durch die Volksabstimmung abgelehnt, gilt das als neue Wahl, die gesamte
+  Funktionsperiode darf aber nicht mehr als zwölf Jahre dauern. Das Modell zählt dafür keine Perioden; seine
+  Grenze von höchstens zwölf Jahren folgt nur aus § 6 Abs 2 (Lesart, siehe `hoechstens_zwoelf_jahre`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -372,7 +376,8 @@ theorem pruefung_ausgaenge :
 /-- **Rechtsprechungssatz** (VfGH WI-9/98, `ECLI:AT:VFGH:1998:WI9.1998`; WI-15/92,
     `ECLI:AT:VFGH:1992:WI15.1992`; WI5/2016, `ECLI:AT:VFGH:2016:WI5.2016`; WI10/2022,
     `ECLI:AT:VFGH:2022:WI10.2022`): Ohne Kostenbeitrag gilt der Vorschlag als nicht eingebracht, und eine
-    Behebung binnen drei Tagen ändert daran nichts („Ein derartiger Mangel ist nicht verbesserungsfähig.“).
+    Behebung binnen drei Tagen ändert daran nichts (WI-9/98, WI5/2016 und WI10/2022: „Ein derartiger Mangel ist
+    nicht verbesserungsfähig.“; WI-15/92: „Dieser Mangel ist einer Verbesserung nicht zugänglich.“).
     Schluss aus dem Rechtssatz: Das gilt für jeden Vorschlag, gleich wie viele Unterstützungserklärungen er hat.
     Ausgewiesen: Die Rechtsprechung steckt in der Reihenfolge der Prüfung in `pruefen` (Kostenbeitrag zuerst,
     ohne Verbesserungsauftrag); der Satz zeigt, dass das für alle Vorschläge so herauskommt. -/
@@ -398,7 +403,9 @@ theorem zustimmung_verbesserungsfaehig :
 /-- § 8 Abs 3 Satz 3 mit § 24 Abs 1 BPräsWG und § 123 Abs 1 NRWO: Die drei Tage der Verbesserungsfrist laufen
     ab dem Tag der Aufforderung (Tageszahl, siehe `AVG.Fristen.tagNr`) ohne Verschiebung durch Samstage,
     Sonntage oder Feiertage. Lesart: Der Tag der Aufforderung zählt nicht mit (wie § 32 Abs 1 AVG); das
-    BPräsWG sagt das nicht ausdrücklich. -/
+    BPräsWG sagt das nicht ausdrücklich, und die Entscheidungen (VfGH WI-6/04) nennen den Fristbeginn nicht. Das
+    Gesetz sagt auch nicht, ob der Tag der Absendung oder des Zugangs der Aufforderung zählt; im Modell ist
+    `aufforderung` der Tag, an dem sie dem Vertreter zugeht. -/
 def verbesserungsfristEnde (aufforderung : Nat) : Nat := aufforderung + 3
 
 /-- Aufforderung am Donnerstag, 3. Dezember 2026: Die Frist endet am Sonntag, 6. Dezember 2026, und bleibt
