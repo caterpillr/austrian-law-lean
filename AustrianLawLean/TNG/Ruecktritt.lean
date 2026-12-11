@@ -1,0 +1,499 @@
+import AustrianLawLean.TNG.Begriffe
+
+/-!
+# Teilzeitnutzungsgesetz 2011: Rücktrittsfrist, Informationsmängel und Erstreckung des Rücktritts
+
+Quelle: RIS, Teilzeitnutzungsgesetz 2011 (TNG 2011), BGBl. I Nr. 8/2011, Gesetzesnummer 20007145, Fassung vom
+11. Dezember 2026, CC BY 4.0. Die §§ 6 Abs 4 und 5, 8 bis 11, 13 und 14 gelten in dieser Form seit 23. Februar 2011
+(§ 6 in der Fassung BGBl. I Nr. 50/2016 seit 1. Juli 2016; die Novelle betraf nur Abs 1).
+
+**§ 6 Abs 4 und 5 TNG 2011** (NOR40182075): Abs 4: „Vor Abschluss des Vertrags hat der Unternehmer den Verbraucher
+ausdrücklich auf das Rücktrittsrecht und auf die Rücktrittsfrist nach § 8 sowie auf das während der Rücktrittsfrist
+geltende Anzahlungsverbot nach § 12 aufmerksam zu machen. Die entsprechenden Vertragsbestimmungen sind vom Verbraucher
+gesondert zu unterzeichnen.“ Abs 5: „Das Vertragsdokument muss ein gesondertes Formblatt für den Rücktritt gemäß Anhang V
+der Teilzeitnutzungs-Richtlinie 2008/122/EG enthalten, das der Unternehmer entsprechend der im Formblatt gegebenen
+Anleitung ausgefüllt hat.“
+
+**§ 8 TNG 2011** (NOR40126621): Abs 1: „Der Verbraucher kann binnen 14 Tagen ohne Angabe von Gründen von einem in § 1
+genannten Vertrag oder von einem auf den Abschluss eines dieser Verträge gerichteten Vorvertrag zurücktreten.“ Abs 2:
+„Die Frist zum Rücktritt beginnt 1. mit dem Tag des Abschlusses des Vertrags oder des verbindlichen Vorvertrags oder 2.
+mit dem Tag, an dem der Verbraucher das Dokument über den Vertrag oder den verbindlichen Vorvertrag erhält, sofern dieser
+nach dem in Z 1 genannten Zeitpunkt liegt.“ Abs 3: „Hat der Verbraucher nicht nur einen Teilzeitnutzungsvertrag, sondern
+auch einen Tauschsystemvertrag, der ihm gleichzeitig mit dem Teilzeitnutzungsvertrag angeboten wurde, oder darauf
+gerichtete Vorverträge abgeschlossen, so gilt für beide Verträge nur eine einheitliche Rücktrittsfrist, für deren
+Berechnung allein der Teilzeitnutzungsvertrag maßgeblich ist.“
+
+**§ 9 TNG 2011** (NOR40126622): Abs 1: „Wenn der Unternehmer dem Verbraucher die in § 5 Abs. 1 genannten Informationen,
+einschließlich des nach § 5 Abs. 2 für den jeweiligen Vertrag maßgeblichen Formblatts, nicht oder nicht vollständig in
+Papierform oder auf einem anderen dauerhaften Datenträger zur Verfügung gestellt hat, dies aber innerhalb von drei
+Monaten ab dem in § 8 Abs. 2 genannten Zeitpunkt nachholt, so beginnt die Rücktrittsfrist erst an dem Tag zu laufen, an
+dem der Verbraucher diese Informationen erhält. Nach dem Ablauf von drei Monaten und 14 Tagen ab dem in § 8 Abs. 2
+genannten Zeitpunkt kann das Rücktrittsrecht jedoch nicht mehr ausgeübt werden.“ Abs 2: „Wenn der Unternehmer dem
+Verbraucher entgegen § 6 Abs. 5 kein ausgefülltes Formblatt für den Rücktritt zur Verfügung gestellt hat, dies aber
+innerhalb eines Jahres ab dem in § 8 Abs. 2 genannten Zeitpunkt nachholt, so beginnt die Rücktrittsfrist erst an dem Tag
+zu laufen, an dem der Verbraucher dieses Formblatt erhält. Nach dem Ablauf von einem Jahr und 14 Tagen ab dem in § 8
+Abs. 2 genannten Zeitpunkt kann das Rücktrittsrecht jedoch nicht mehr ausgeübt werden.“
+
+**§ 10 Abs 1 TNG 2011** (NOR40126623): „Der Rücktritt muss in Papierform oder auf einem dauerhaften Datenträger
+mitgeteilt werden. Die Frist ist gewahrt, wenn die Erklärung innerhalb der Rücktrittsfrist abgesendet wird.“
+
+**§ 11 TNG 2011** (NOR40126624): „Tritt der Verbraucher gemäß §§ 8 ff vom Vertrag zurück, so dürfen ihm keine Kosten
+auferlegt werden. Wurde vor dem Rücktritt bereits eine Leistung an ihn erbracht, so muss er dafür kein Entgelt
+entrichten.“
+
+**§ 13 TNG 2011** (NOR40126626): „Tritt der Verbraucher gemäß §§ 8 ff von einem Teilzeitnutzungs- oder
+Nutzungsvergünstigungsvertrag zurück, so gilt der Rücktritt auch für einen von ihm abgeschlossenen Tauschsystemvertrag
+oder sonstigen akzessorischen Vertrag.“
+
+**§ 14 TNG 2011** (NOR40126627): „Tritt der Verbraucher gemäß §§ 8 ff von einem in § 1 genannten Vertrag zurück, bei dem
+das Entgelt auch nur teilweise durch einen Kredit finanziert wird, der dem Verbraucher vom Unternehmer oder einem
+Dritten, der mit dem Unternehmer diesbezüglich in vertraglicher Beziehung oder ständiger Geschäftsverbindung steht,
+gewährt wird, so gilt der Rücktritt auch für den Kreditvertrag. Der Kreditgeber hat in diesem Fall Anspruch auf Ersatz
+der Zahlungen, die er an öffentliche Stellen entrichtet hat und nicht zurückfordern kann, nicht aber auf sonstige
+Entschädigungen oder Zinsen.“
+
+## Rechnung der Fristen (Lesarten)
+
+* **Tageszählung:** Tage sind Tageszahlen nach `Grundlagen.Datum.toTag`. „Binnen 14 Tagen“ ab dem Tag `b` endet am Tag
+  `b + 14` (der Tag des Ereignisses zählt nicht mit, wie in `KSchG/Ruecktritt.lean`); *Lesart*, § 8 sagt nur, mit
+  welchem Tag die Frist „beginnt“. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, verschiebt das Modell nichts.
+* **Drei Monate und 14 Tage, ein Jahr und 14 Tage:** erst die Monate (`Grundlagen.Datum.plusMonate`, fehlender Tag:
+  Monatsletzter), dann die 14 Tage (*Lesart* wie `KSchG.Ruecktritt.LesartReihenfolge.monateZuerst`).
+* **Nie nachgeholt:** Holt der Unternehmer die Informationen nicht innerhalb der drei Monate (bzw. das Formblatt nicht
+  innerhalb des Jahres) nach, beginnt nach dem Wortlaut keine Frist; das Recht erlischt nach Satz 2 mit dem Ablauf der
+  drei Monate und 14 Tage (bzw. des Jahres und 14 Tage). Das Modell setzt dafür den Beginn auf den letzten Tag der
+  Nachholfrist; das Ende ist dann genau die Höchstgrenze (`beginnNach_faelle`, `nie_nachgeholt_hoechstgrenze`).
+* **Beide Mängel zugleich (offen):** § 9 sagt nicht, was gilt, wenn Informationen **und** Rücktrittsformular fehlen. Die
+  Lesart `getrennt` lässt jeden Mangel den Beginn verschieben und jede Höchstgrenze nur für ihren Mangel gelten; die
+  Lesart `kumulativ` wendet bei einem Informationsmangel zusätzlich die Höchstgrenze von drei Monaten und 14 Tagen an
+  (Satz 2 von Abs 1 steht ohne Einschränkung). Nur wenn beide Mängel vorliegen und das Formblatt erst nach den drei
+  Monaten kommt, gehen die Lesarten auseinander; dann gibt das Modell `Fristende.offen` aus
+  (`offen_nur_bei_beiden_maengeln`, `zusammentreffen_offen`). Eine Entscheidung dazu fand sich nicht (Abfragen siehe
+  `TNG/Begriffe.lean`, Abschnitt Rechtsprechung).
+
+## Rechtsprechung
+
+Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
+
+## Befunde
+
+* **Vierzehn Tage, wenn alles da ist (`ohne_maengel_14_tage`):** Mit Informationen und Formblatt endet die Frist 14 Tage
+  nach dem späteren von Abschluss und Erhalt des Vertragsdokuments.
+* **Jeder Mangel verlängert, aber begrenzt (`frist_zwischen_14_tagen_und_jahr`):** Für jede Lage endet die Frist
+  (in beiden Lesarten) frühestens 14 Tage nach dem Beginn und spätestens ein Jahr und 14 Tage danach.
+* **Späteres Nachholen verschiebt nie nach vorn, außer in der Lesart `kumulativ` (`spaeteres_nachholen_nie_frueher`,
+  `kumulativ_zusatzmangel_verkuerzt`):** Erhält der Verbraucher die Informationen später, endet die Frist nach der Lesart
+  `getrennt` nie früher (für alle Tage). Nach der Lesart `kumulativ` kann ein zusätzlicher Informationsmangel die Frist
+  verkürzen: mit rechtzeitigen Informationen und spätem Formblatt bis 15. März 2028, ohne Informationen nur bis
+  24. Oktober 2027. Das spricht gegen diese Lesart, entscheidet die Frage aber nicht (keine Quelle).
+* **Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ändert nichts (`nachholen_am_grenztag_gleich`):**
+  Nachholen am letzten Tag der drei Monate und gar nicht nachholen ergeben dasselbe Fristende.
+* **Offen nur im Zusammentreffen (`offen_nur_bei_beiden_maengeln`):** Das Modell gibt nur dann kein festes Fristende,
+  wenn Informationen und Formblatt beide fehlten; `zusammentreffen_offen` zeigt, dass der Fall eintritt.
+* **Einheitliche Frist für den Tauschvertrag (`tausch_folgt_teilzeit`):** Wurde der Tauschsystemvertrag gleichzeitig
+  angeboten, endet seine Rücktrittsfrist mit der des Teilzeitnutzungsvertrags, auch wenn er später unterschrieben wurde.
+* **Rücktritt nimmt Kredit und Nebenverträge mit, Vermittlung nicht (`erstreckung_ausgaenge`):** § 13 gilt nur für den
+  Rücktritt vom Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag, § 14 für jeden Vertrag nach § 1 mit verbundenem
+  Kredit. Der Kreditgeber erhält nur nicht rückforderbare Zahlungen an öffentliche Stellen (`kreditgeber_keine_zinsen`).
+
+## Nicht modelliert
+
+* Verschiebung des Fristendes auf den nächsten Werktag; Zugang und Beweis der Rücktrittserklärung; Form des Rücktritts
+  (§ 10 Abs 1 Satz 1, Abs 2) nur als Feststellung `formGewahrt`.
+* Was „nicht vollständig“ zur Verfügung gestellte Informationen sind (§ 9 Abs 1): Feststellung, eingegeben als Tag des
+  vollständigen Erhalts.
+* § 6 Abs 4 (Hinweis und gesonderte Unterschrift) hat im Gesetz keine eigene Fristfolge; Verletzung nur über § 18 Abs 1 Z 5
+  (`TNG/Zahlung.lean`).
+* Rückabwicklung im Einzelnen (Rückgabe von Leistungen, Wertersatz außerhalb von § 11).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.TNG.Ruecktritt
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.TNG.Begriffe
+
+/-! ## Fristbeginn (§ 8 Abs 2) und Nachholen (§ 9) in Tageszahlen -/
+
+/-- § 8 Abs 2: Die Frist beginnt mit dem Tag des Abschlusses (Z 1) oder mit dem späteren Tag, an dem der Verbraucher das
+    Vertragsdokument erhält (Z 2). -/
+def beginn (abschluss dokument : Nat) : Nat := max abschluss dokument
+
+/-- Beginn der Rücktrittsfrist bei einem Mangel nach § 9 Abs 1 oder Abs 2. `b`: Zeitpunkt nach § 8 Abs 2; `grenze`: letzter
+    Tag der Nachholfrist (drei Monate bzw. ein Jahr ab `b`); `erhalt`: Tag, an dem der Verbraucher die vollständigen
+    Informationen bzw. das ausgefüllte Rücktrittsformular erhält (`none`: nie). Formel: `max b (min erhalt grenze)`,
+    ohne Erhalt `grenze`. Was die Formel in den Fällen des Gesetzes ergibt, zeigt `beginnNach_faelle`. -/
+def beginnNach (b grenze : Nat) (erhalt : Option Nat) : Nat :=
+  match erhalt with
+  | none => grenze
+  | some e => max b (min e grenze)
+
+/-- **Äquivalenz zum Wortlaut von § 9 (für `b ≤ grenze`):** (1) Erhalt spätestens bei Fristbeginn (kein Mangel): Beginn
+    `b` (§ 8 Abs 2). (2) Nachgeholt innerhalb der Nachholfrist: Beginn am Tag des Erhalts (Satz 1). (3) Später oder nie
+    nachgeholt: Beginn `grenze`, also Ende genau an der Höchstgrenze „und 14 Tagen“ (Satz 2; Lesart, siehe Kopf). -/
+theorem beginnNach_faelle (b grenze e : Nat) (hbg : b ≤ grenze) :
+    (e ≤ b → beginnNach b grenze (some e) = b) ∧
+    (b < e → e ≤ grenze → beginnNach b grenze (some e) = e) ∧
+    (grenze < e → beginnNach b grenze (some e) = grenze) ∧
+    beginnNach b grenze none = grenze := by
+  refine ⟨?_, ?_, ?_, rfl⟩ <;> intros <;> simp only [beginnNach] <;> omega
+
+/-- Hilfssatz: Der Beginn nach einem Mangel liegt zwischen `b` und `grenze`. -/
+theorem beginnNach_zwischen (b grenze : Nat) (o : Option Nat) (h : b ≤ grenze) :
+    b ≤ beginnNach b grenze o ∧ beginnNach b grenze o ≤ grenze := by
+  cases o <;> simp only [beginnNach] <;> omega
+
+/-- Eine Rücktrittslage in Tageszahlen (§§ 8, 9). -/
+structure Lage where
+  /-- Zeitpunkt nach § 8 Abs 2 (siehe `beginn`). -/
+  beginn : Nat
+  /-- Letzter Tag der drei Monate ab `beginn` (§ 9 Abs 1). -/
+  grenzeInfo : Nat
+  /-- Letzter Tag des Jahres ab `beginn` (§ 9 Abs 2). -/
+  grenzeFormblatt : Nat
+  /-- Tag, an dem der Verbraucher die Informationen nach § 5 Abs 1 samt Formblatt vollständig auf Papier oder dauerhaftem
+      Datenträger erhält (`none`: nie). -/
+  info : Option Nat
+  /-- Tag, an dem der Verbraucher das ausgefüllte Rücktrittsformular nach § 6 Abs 5 erhält (`none`: nie). -/
+  formblatt : Option Nat
+  deriving DecidableEq, Repr
+
+/-- Die Grenzen liegen in der richtigen Reihenfolge (drei Monate vor einem Jahr). -/
+def Lage.geordnet (l : Lage) : Prop := l.beginn ≤ l.grenzeInfo ∧ l.grenzeInfo ≤ l.grenzeFormblatt
+
+/-- Lag ein Informationsmangel nach § 9 Abs 1 vor (Informationen nicht spätestens bei Fristbeginn erhalten)? -/
+def infoMangel (l : Lage) : Bool :=
+  match l.info with
+  | none => true
+  | some e => decide (l.beginn < e)
+
+/-- Lag ein Mangel nach § 9 Abs 2 vor (Rücktrittsformular nicht spätestens bei Fristbeginn erhalten)? -/
+def formMangel (l : Lage) : Bool :=
+  match l.formblatt with
+  | none => true
+  | some e => decide (l.beginn < e)
+
+/-- Lesart `getrennt`: Jeder Mangel verschiebt den Beginn (§ 9 Abs 1 und 2 je Satz 1), die Frist beginnt mit dem
+    späteren der beiden Tage; jede Höchstgrenze wirkt nur über ihren eigenen Mangel. Ende = Beginn + 14 (§ 8 Abs 1). -/
+def endeGetrennt (l : Lage) : Nat :=
+  max (beginnNach l.beginn l.grenzeInfo l.info) (beginnNach l.beginn l.grenzeFormblatt l.formblatt) + 14
+
+/-- Lesart `kumulativ`: wie `endeGetrennt`, bei einem Informationsmangel aber höchstens bis zum Ablauf von drei Monaten
+    und 14 Tagen (§ 9 Abs 1 Satz 2 ohne Einschränkung angewandt). -/
+def endeKumulativ (l : Lage) : Nat :=
+  if infoMangel l then min (endeGetrennt l) (l.grenzeInfo + 14) else endeGetrennt l
+
+/-- Ende der Rücktrittsfrist: ein bestimmter letzter Tag, oder offen zwischen den Lesarten. -/
+inductive Fristende where
+  /-- Letzter Tag, an dem die Erklärung abgesendet werden kann (§ 10 Abs 1 Satz 2). -/
+  | am (tag : Nat)
+  /-- Beide Mängel trafen zusammen, und die Lesarten ergeben verschiedene letzte Tage (`kumulativ` vor `getrennt`). -/
+  | offen (kumulativ getrennt : Nat)
+  deriving DecidableEq, Repr
+
+/-- §§ 8, 9: Ende der Rücktrittsfrist; `offen`, wo die Lesarten auseinandergehen. -/
+def fristende (l : Lage) : Fristende :=
+  if endeKumulativ l = endeGetrennt l then .am (endeGetrennt l) else .offen (endeKumulativ l) (endeGetrennt l)
+
+/-- Stand der Rücktrittsfrist an einem Tag. -/
+inductive Stand where
+  /-- Die Frist läuft noch (der Tag liegt nicht nach dem Fristende). -/
+  | laeuft
+  /-- Die Frist ist abgelaufen. -/
+  | abgelaufen
+  /-- Je nach Lesart läuft sie noch oder ist abgelaufen. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Stand der Rücktrittsfrist am Tag `tag`. -/
+def stand (l : Lage) (tag : Nat) : Stand :=
+  match fristende l with
+  | .am e => if tag ≤ e then .laeuft else .abgelaufen
+  | .offen k g => if tag ≤ min k g then .laeuft else if max k g < tag then .abgelaufen else .offen
+
+/-- § 10 Abs 1: Der Rücktritt ist rechtzeitig, wenn die Erklärung in Papierform oder auf dauerhaftem Datenträger
+    (`formGewahrt`) innerhalb der Frist abgesendet wird. `none`: je nach Lesart; bei nicht gewahrter Form `some false`
+    (kein Rücktritt nach § 10). -/
+def rechtzeitig (l : Lage) (absendetag : Nat) (formGewahrt : Bool) : Option Bool :=
+  if !formGewahrt then some false
+  else match stand l absendetag with
+    | .laeuft => some true
+    | .abgelaufen => some false
+    | .offen => none
+
+/-! ## Sätze zur Frist -/
+
+/-- **Befund (§ 8):** Ohne Mangel (Informationen und Rücktrittsformular spätestens bei Fristbeginn erhalten) endet die
+    Frist 14 Tage nach dem Beginn. Für alle Lagen. -/
+theorem ohne_maengel_14_tage (l : Lage) (i f : Nat) (hi : l.info = some i) (hf : l.formblatt = some f)
+    (hib : i ≤ l.beginn) (hfb : f ≤ l.beginn) :
+    fristende l = .am (l.beginn + 14) := by
+  have hg : endeGetrennt l = l.beginn + 14 := by
+    simp only [endeGetrennt, beginnNach, hi, hf]; omega
+  have hk : endeKumulativ l = endeGetrennt l := by
+    simp only [endeKumulativ, infoMangel, hi]
+    simp [Nat.not_lt.mpr hib]
+  simp [fristende, hk, hg]
+
+/-- **Satz (§ 9 Abs 1 Satz 1):** Holt der Unternehmer die Informationen am Tag `e` innerhalb der drei Monate nach und war
+    das Formblatt rechtzeitig da, endet die Frist am Tag `e + 14`. -/
+theorem info_nachgeholt (l : Lage) (e f : Nat) (hi : l.info = some e) (hf : l.formblatt = some f)
+    (hbe : l.beginn < e) (heg : e ≤ l.grenzeInfo) (hfb : f ≤ l.beginn) :
+    fristende l = .am (e + 14) := by
+  have hg : endeGetrennt l = e + 14 := by
+    simp only [endeGetrennt, beginnNach, hi, hf]; omega
+  have hk : endeKumulativ l = endeGetrennt l := by
+    simp only [endeKumulativ, infoMangel, hi, hg]
+    simp; omega
+  simp [fristende, hk, hg]
+
+/-- **Satz (§ 9 Abs 1 Satz 2):** Kommen die Informationen nie, war das Formblatt aber da, endet das Rücktrittsrecht genau
+    mit dem Ablauf von drei Monaten und 14 Tagen. -/
+theorem nie_nachgeholt_hoechstgrenze (l : Lage) (f : Nat) (hi : l.info = none) (hf : l.formblatt = some f)
+    (hfb : f ≤ l.beginn) (hg : l.beginn ≤ l.grenzeInfo) :
+    fristende l = .am (l.grenzeInfo + 14) := by
+  have h1 : endeGetrennt l = l.grenzeInfo + 14 := by
+    simp only [endeGetrennt, beginnNach, hi, hf]; omega
+  have hk : endeKumulativ l = endeGetrennt l := by
+    simp only [endeKumulativ, infoMangel, hi, h1]; simp
+  simp [fristende, hk, h1]
+
+/-- **Satz (§ 9 Abs 2):** Fehlte nur das Rücktrittsformular und kommt es am Tag `e` innerhalb des Jahres, endet die Frist
+    am Tag `e + 14`; kommt es nie, mit dem Ablauf von einem Jahr und 14 Tagen. -/
+theorem formblatt_nachgeholt_oder_nie (l : Lage) (i e : Nat) (hi : l.info = some i) (hib : i ≤ l.beginn)
+    (hbe : l.beginn < e) (heg : e ≤ l.grenzeFormblatt) (hg : l.beginn ≤ l.grenzeFormblatt) :
+    fristende { l with formblatt := some e } = .am (e + 14) ∧
+    fristende { l with formblatt := none } = .am (l.grenzeFormblatt + 14) := by
+  have hm : infoMangel l = false := by simp [infoMangel, hi]; omega
+  constructor
+  · have hg' : endeGetrennt { l with formblatt := some e } = e + 14 := by
+      simp only [endeGetrennt, beginnNach, hi]; omega
+    have hk : endeKumulativ { l with formblatt := some e } = endeGetrennt { l with formblatt := some e } := by
+      simp only [endeKumulativ]; simp [infoMangel, hi]; omega
+    simp [fristende, hk, hg']
+  · have hg' : endeGetrennt { l with formblatt := none } = l.grenzeFormblatt + 14 := by
+      simp only [endeGetrennt, beginnNach, hi]; omega
+    have hk : endeKumulativ { l with formblatt := none } = endeGetrennt { l with formblatt := none } := by
+      simp only [endeKumulativ]; simp [infoMangel, hi]; omega
+    simp [fristende, hk, hg']
+
+/-- **Befund (Grenzen der Frist):** Für jede geordnete Lage enden beide Lesarten frühestens 14 Tage nach dem Beginn und
+    spätestens ein Jahr und 14 Tage danach; `kumulativ` endet nie nach `getrennt`. -/
+theorem frist_zwischen_14_tagen_und_jahr (l : Lage) (h : l.geordnet) :
+    l.beginn + 14 ≤ endeKumulativ l ∧ endeKumulativ l ≤ endeGetrennt l ∧
+    endeGetrennt l ≤ l.grenzeFormblatt + 14 := by
+  obtain ⟨h1, h2⟩ := h
+  have a := beginnNach_zwischen l.beginn l.grenzeInfo l.info h1
+  have c := beginnNach_zwischen l.beginn l.grenzeFormblatt l.formblatt (Nat.le_trans h1 h2)
+  simp only [endeKumulativ, endeGetrennt]
+  split <;> omega
+
+/-- **Satz (Monotonie):** Kommen die Informationen später, endet die Frist nach der Lesart `getrennt` nie früher, für alle
+    Lagen und alle Tage `e ≤ e'`. Nach der Lesart `kumulativ` gilt das, solange schon `e` ein Mangel war (`beginn < e`);
+    ohne diese Annahme nicht (`kumulativ_zusatzmangel_verkuerzt`). -/
+theorem spaeteres_nachholen_nie_frueher (l : Lage) (e e' : Nat) (hee : e ≤ e') :
+    endeGetrennt { l with info := some e } ≤ endeGetrennt { l with info := some e' } ∧
+    (l.beginn < e →
+      endeKumulativ { l with info := some e } ≤ endeKumulativ { l with info := some e' }) := by
+  have hg : endeGetrennt { l with info := some e } ≤ endeGetrennt { l with info := some e' } := by
+    simp only [endeGetrennt, beginnNach]; omega
+  refine ⟨hg, fun h1 => ?_⟩
+  have h2 : l.beginn < e' := by omega
+  simp only [endeKumulativ, infoMangel]
+  simp [h1, h2]
+  omega
+
+/-- **Befund (Grenztag gleichgültig):** Holt der Unternehmer die Informationen am letzten Tag der drei Monate nach oder nie,
+    ergibt sich in beiden Lesarten dasselbe Ende. Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ist für das
+    Fristende ohne Bedeutung. -/
+theorem nachholen_am_grenztag_gleich (l : Lage) (h : l.beginn < l.grenzeInfo) :
+    endeGetrennt { l with info := some l.grenzeInfo } = endeGetrennt { l with info := none } ∧
+    endeKumulativ { l with info := some l.grenzeInfo } = endeKumulativ { l with info := none } := by
+  have hg : endeGetrennt { l with info := some l.grenzeInfo } = endeGetrennt { l with info := none } := by
+    simp only [endeGetrennt, beginnNach]; omega
+  refine ⟨hg, ?_⟩
+  simp only [endeKumulativ, infoMangel]
+  simp [h, hg]
+
+/-- **Satz (offen nur im Zusammentreffen):** Gibt das Modell kein festes Fristende aus, fehlten Informationen und
+    Rücktrittsformular beide. -/
+theorem offen_nur_bei_beiden_maengeln (l : Lage) (h : l.geordnet) (k g : Nat) (ho : fristende l = .offen k g) :
+    infoMangel l = true ∧ formMangel l = true := by
+  obtain ⟨h1, h2⟩ := h
+  have hne : endeKumulativ l ≠ endeGetrennt l := by
+    intro heq; simp [fristende, heq] at ho
+  have hi : infoMangel l = true := by
+    cases hm : infoMangel l
+    · exact absurd (by simp [endeKumulativ, hm]) hne
+    · rfl
+  refine ⟨hi, ?_⟩
+  cases hf : formMangel l
+  · exfalso; apply hne
+    have a := beginnNach_zwischen l.beginn l.grenzeInfo l.info h1
+    have hb : beginnNach l.beginn l.grenzeFormblatt l.formblatt = l.beginn := by
+      simp only [formMangel] at hf
+      cases hfo : l.formblatt with
+      | none => simp [hfo] at hf
+      | some f => simp [hfo] at hf; simp only [beginnNach]; omega
+    simp only [endeKumulativ, hi, endeGetrennt, hb]
+    simp; omega
+  · rfl
+
+/-! ## Kalenderdaten -/
+
+/-- Eine Rücktrittslage in Kalenderdaten (§§ 8, 9). -/
+structure Fristlage where
+  /-- § 8 Abs 2 Z 1: Tag des Abschlusses des Vertrags oder verbindlichen Vorvertrags. -/
+  abschluss : Datum
+  /-- § 8 Abs 2 Z 2: Tag, an dem der Verbraucher das Vertragsdokument erhält. -/
+  dokument : Datum
+  /-- § 9 Abs 1: Tag des vollständigen Erhalts der Informationen samt Formblatt (`none`: nie). -/
+  informationen : Option Datum
+  /-- § 9 Abs 2: Tag des Erhalts des ausgefüllten Rücktrittsformulars (`none`: nie). -/
+  ruecktrittsformular : Option Datum
+  deriving DecidableEq, Repr
+
+/-- Der Zeitpunkt nach § 8 Abs 2 als Datum: der Abschluss, oder der spätere Erhalt des Dokuments. -/
+def Fristlage.beginnDatum (f : Fristlage) : Datum :=
+  if f.abschluss.toTag < f.dokument.toTag then f.dokument else f.abschluss
+
+/-- Die Lage in Tageszahlen: drei Monate und ein Jahr ab dem Zeitpunkt nach § 8 Abs 2 mit `plusMonate` (Lesart siehe
+    Kopf). -/
+def Fristlage.lage (f : Fristlage) : Lage :=
+  { beginn := f.beginnDatum.toTag
+    grenzeInfo := (Datum.plusMonate f.beginnDatum 3).toTag
+    grenzeFormblatt := (Datum.plusMonate f.beginnDatum 12).toTag
+    info := f.informationen.map Datum.toTag
+    formblatt := f.ruecktrittsformular.map Datum.toTag }
+
+/-- Tageszahl eines Datums (Kurzform für die Beispiele). -/
+def tag (j m t : Nat) : Nat := Datum.toTag ⟨j, m, t⟩
+
+/-- Beispiel: Vertrag am 10. Juli 2027 auf einer Verkaufsveranstaltung, Dokument und Informationen sofort. -/
+def sofort : Fristlage :=
+  { abschluss := ⟨2027, 7, 10⟩, dokument := ⟨2027, 7, 10⟩, informationen := some ⟨2027, 7, 10⟩,
+    ruecktrittsformular := some ⟨2027, 7, 10⟩ }
+
+/-- **Grenze beidseitig (§ 8 Abs 1, § 10 Abs 1):** Abschluss am 10. Juli 2027: Absenden am 24. Juli rechtzeitig, am 25. Juli
+    nicht mehr. -/
+theorem sofort_grenze :
+    fristende sofort.lage = .am (tag 2027 7 24) ∧
+    rechtzeitig sofort.lage (tag 2027 7 24) true = some true ∧
+    rechtzeitig sofort.lage (tag 2027 7 25) true = some false := by decide
+
+/-- § 8 Abs 2 Z 2: Kommt das Vertragsdokument erst am 20. Juli, beginnt die Frist erst dann (Ende 3. August). -/
+theorem dokument_spaeter :
+    fristende { sofort with dokument := ⟨2027, 7, 20⟩ }.lage = .am (tag 2027 8 3) := by decide
+
+/-- § 9 Abs 1, Grenzen beidseitig: Informationen nie erhalten, Rücktritt bis 24. Oktober 2027 (drei Monate bis
+    10. Oktober, dazu 14 Tage), am 25. Oktober nicht mehr. Nachgeholt am 1. September: Ende 15. September. -/
+theorem info_beispiele :
+    fristende { sofort with informationen := none }.lage = .am (tag 2027 10 24) ∧
+    rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 24) true = some true ∧
+    rechtzeitig { sofort with informationen := none }.lage (tag 2027 10 25) true = some false ∧
+    fristende { sofort with informationen := some ⟨2027, 9, 1⟩ }.lage = .am (tag 2027 9 15) := by decide
+
+/-- § 9 Abs 2, Grenzen beidseitig: Rücktrittsformular nie erhalten, Rücktritt bis 24. Juli 2028, am 25. Juli nicht mehr. -/
+theorem formblatt_beispiele :
+    fristende { sofort with ruecktrittsformular := none }.lage = .am (tag 2028 7 24) ∧
+    rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 7 24) true = some true ∧
+    rechtzeitig { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) true = some false := by decide
+
+/-- **Befund (Zusammentreffen offen):** Fehlen Informationen und Rücktrittsformular, und kommt das Formblatt am 1. März
+    2028, endet die Frist nach der Lesart `kumulativ` am 24. Oktober 2027, nach `getrennt` am 15. März 2028. Ein Rücktritt
+    am 1. Dezember 2027 ist dann offen; am 1. Oktober 2027 nach beiden Lesarten rechtzeitig. -/
+theorem zusammentreffen_offen :
+    fristende { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage =
+      .offen (tag 2027 10 24) (tag 2028 3 15) ∧
+    rechtzeitig { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage
+      (tag 2027 12 1) true = none ∧
+    rechtzeitig { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage
+      (tag 2027 10 1) true = some true := by decide
+
+/-- **Befund (Lesart `kumulativ` nicht monoton):** Kommt das Rücktrittsformular erst am 1. März 2028, endet die Frist mit
+    rechtzeitig erteilten Informationen am 15. März 2028 (beide Lesarten). Fehlen zusätzlich die Informationen, endet sie
+    nach `kumulativ` schon am 24. Oktober 2027: Ein weiterer Mangel des Unternehmers verkürzt nach dieser Lesart die
+    Frist des Verbrauchers. Nach `getrennt` bleibt es beim 15. März 2028. -/
+theorem kumulativ_zusatzmangel_verkuerzt :
+    endeKumulativ { sofort with ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage = tag 2028 3 15 ∧
+    endeKumulativ { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage =
+      tag 2027 10 24 ∧
+    endeGetrennt { sofort with informationen := none, ruecktrittsformular := some ⟨2028, 3, 1⟩ }.lage =
+      tag 2028 3 15 := by decide
+
+/-- Beide Mängel, aber beides innerhalb der drei Monate nachgeholt: die Lesarten stimmen überein (Ende 14 Tage nach dem
+    späteren Erhalt, hier dem Formblatt am 20. September 2027). -/
+theorem zusammentreffen_innerhalb_gleich :
+    fristende { sofort with informationen := some ⟨2027, 8, 1⟩, ruecktrittsformular := some ⟨2027, 9, 20⟩ }.lage =
+      .am (tag 2027 10 4) := by decide
+
+/-- § 10 Abs 1 Satz 1: Ein bloß mündlicher Rücktritt wahrt die Form nicht. -/
+theorem muendlich_nicht : rechtzeitig sofort.lage (tag 2027 7 12) false = some false := by decide
+
+/-! ## Einheitliche Frist für den Tauschsystemvertrag (§ 8 Abs 3) -/
+
+/-- § 8 Abs 3: Für einen gleichzeitig mit dem Teilzeitnutzungsvertrag angebotenen Tauschsystemvertrag ist allein der
+    Teilzeitnutzungsvertrag maßgeblich; sonst hat der Tauschsystemvertrag seine eigene Frist. -/
+def lageTausch (teilzeit tausch : Fristlage) (gleichzeitigAngeboten : Bool) : Fristlage :=
+  if gleichzeitigAngeboten then teilzeit else tausch
+
+/-- **Satz (§ 8 Abs 3):** Bei gleichzeitigem Angebot endet die Frist für den Tauschsystemvertrag immer mit der des
+    Teilzeitnutzungsvertrags (*ausgewiesen*: folgt unmittelbar aus `lageTausch`). Am Beispiel: Tauschvertrag erst am
+    15. Juli unterschrieben, Ende trotzdem 24. Juli; ohne gleichzeitiges Angebot 29. Juli. -/
+theorem tausch_folgt_teilzeit (tz ts : Fristlage) :
+    fristende (lageTausch tz ts true).lage = fristende tz.lage ∧
+    fristende (lageTausch sofort { sofort with abschluss := ⟨2027, 7, 15⟩, dokument := ⟨2027, 7, 15⟩ } true).lage =
+      .am (tag 2027 7 24) ∧
+    fristende (lageTausch sofort { sofort with abschluss := ⟨2027, 7, 15⟩, dokument := ⟨2027, 7, 15⟩ } false).lage =
+      .am (tag 2027 7 29) := by
+  refine ⟨rfl, ?_, ?_⟩ <;> decide
+
+/-! ## Folgen des Rücktritts (§§ 11, 13, 14) -/
+
+/-- § 11 Satz 2: Entgelt für vor dem Rücktritt erbrachte Leistungen nach einem Rücktritt gemäß §§ 8 ff: null, gleich welchen
+    Wert die Leistung hatte (*ausgewiesen*). -/
+def entgeltNachRuecktritt (_wertErbrachterLeistungenCent : Nat) : Nat := 0
+
+/-- *Ausgewiesen:* § 11 Satz 2, Entfaltung der Definition. -/
+theorem kein_entgelt_nach_ruecktritt (w : Nat) : entgeltNachRuecktritt w = 0 := rfl
+
+/-- Ein Vertrag neben dem Hauptvertrag (§§ 13, 14). -/
+inductive Nebenvertrag where
+  /-- § 13: Tauschsystemvertrag. -/
+  | tauschsystem
+  /-- § 13 mit § 2 Abs 1 Z 6: sonstiger akzessorischer Vertrag. -/
+  | akzessorisch
+  /-- § 14: Kreditvertrag, der das Entgelt ganz oder teilweise finanziert. `verbunden`: gewährt vom Unternehmer oder einem
+      Dritten in vertraglicher Beziehung oder ständiger Geschäftsverbindung mit ihm. -/
+  | kredit (verbunden : Bool)
+  deriving DecidableEq, Repr
+
+/-- §§ 13, 14: Ordnet das TNG an, dass der Rücktritt vom Hauptvertrag `haupt` auch für den Nebenvertrag gilt? `false`
+    heißt nur: das TNG ordnet es nicht an; ob der Nebenvertrag aus anderen Gründen fällt, ist nicht modelliert. -/
+def erstreckungAngeordnet (haupt : Vertragsart) : Nebenvertrag → Bool
+  | .tauschsystem | .akzessorisch => haupt == .teilzeitnutzung || haupt == .nutzungsverguenstigung
+  | .kredit verbunden => verbunden
+
+/-- **Befund (§§ 13, 14):** Der Rücktritt vom Teilzeitnutzungsvertrag erfasst Tauschsystemvertrag und verbundenen Kredit;
+    der Rücktritt von einem Vermittlungsvertrag erfasst nach § 13 keinen akzessorischen Vertrag, nach § 14 aber einen
+    verbundenen Kredit; ein Kredit einer Bank ohne Verbindung zum Unternehmer ist nicht erfasst. -/
+theorem erstreckung_ausgaenge :
+    erstreckungAngeordnet .teilzeitnutzung .tauschsystem = true ∧
+    erstreckungAngeordnet .nutzungsverguenstigung .akzessorisch = true ∧
+    erstreckungAngeordnet .vermittlung .akzessorisch = false ∧
+    erstreckungAngeordnet .tauschsystem .tauschsystem = false ∧
+    erstreckungAngeordnet .vermittlung (.kredit true) = true ∧
+    erstreckungAngeordnet .teilzeitnutzung (.kredit false) = false := by decide
+
+/-- § 14 Satz 2: Ersatz an den Kreditgeber nach dem Rücktritt: nur Zahlungen an öffentliche Stellen, die er nicht
+    zurückfordern kann; keine Zinsen und keine sonstigen Entschädigungen. -/
+def ersatzKreditgeber (oeffentlicheAbgabenCent _zinsenCent _entschaedigungCent : Nat) : Nat := oeffentlicheAbgabenCent
+
+/-- **Satz (§ 14 Satz 2):** Der Ersatz hängt weder von den vereinbarten Zinsen noch von einer Entschädigung ab
+    (*ausgewiesen*: folgt aus der Definition); Beispiel: 120 € Gebühren, 900 € Zinsen, 300 € Bearbeitungsentgelt: 120 €. -/
+theorem kreditgeber_keine_zinsen (a z z' s s' : Nat) :
+    ersatzKreditgeber a z s = ersatzKreditgeber a z' s' ∧ ersatzKreditgeber 12000 90000 30000 = 12000 :=
+  ⟨rfl, rfl⟩
+
+end AustrianLawLean.TNG.Ruecktritt
