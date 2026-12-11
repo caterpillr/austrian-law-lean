@@ -152,3 +152,7 @@ Jeder Fund wurde zuerst an der Quelle geprüft: WI11/2022, WI9/2022, WI6/2022 un
 | 9 | Übernommen. `platz_grenze` enthält den Fall 40, 30, 30; `frage_5999_unterschriften` auch den fruchtlosen Zweig. |
 | 10 | Übernommen. Docstring „Ausgewiesen (folgt unmittelbar aus `wiederwahlZulaessig`)“. |
 | 11 | Übernommen. Übergabe: § 123 NRWO mit beiden Dateien und Notiz „Abs 1 und 2 zitiert“; § 14 BPräsWG (`NOR40250966`) im Kopf zitiert und eingetragen; dazu § 42 NRWO und § 35 VfGG. |
+
+Nachtrag (Neuaufsetzung auf `081a512`): `CONTRIBUTING.md` verlangt Fälle „ohne selbst vergebene Fallnummer“,
+und 7.15 ist inzwischen an `Faelle/KritikAmDienstgeber.lean` vergeben. Der Fall trägt deshalb keine Nummer mehr
+(„Fall: Die Bundespräsidentenwahl 2034“); die Verweise auf „Fall 7.15“ oben betreffen denselben Fall.

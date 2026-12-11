@@ -1,7 +1,7 @@
 import AustrianLawLean.BPraesWG.Ergebnis
 
 /-!
-# Fall 7.15: Die Bundespräsidentenwahl 2034 (fiktiver Fall)
+# Fall: Die Bundespräsidentenwahl 2034 (fiktiver Fall)
 
 ## Sachverhalt
 
