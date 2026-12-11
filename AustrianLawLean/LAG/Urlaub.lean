@@ -79,11 +79,11 @@ Wortlaut von § 100 Abs 7 LAG keine Hinweis-Ausnahme (Satz 1 ist wortgleich; Sat
 * **Verjährung nach zwei Jahren (`verjaehrung_grenzen`):** Für ein Urlaubsjahr, das am 31. 12. 2026 endet, läuft die Frist bis 31. 12. 2028 einschließlich; am
   1. 1. 2029 ist der Anspruch verjährt; eine Karenz verlängert die Frist um ihre Dauer (Lesart: Tag gleicher Benennung, Annahme 3).
 * **Verjährung allgemein (`karenz_nie_frueher`, `verjaehrung_tage`):** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden
-  gültigen Stichtag (für `verjaehrung_tage` ab 2000) im Modell, also nach dem Wortlaut: Eine längere Karenz lässt den Anspruch nie früher verjähren;
+  gültigen Stichtag (für `verjaehrung_tage` ab 2000) im Modell: Eine längere Karenz lässt den Anspruch nie früher verjähren (das sagt schon der Wortlaut: die Frist „verlängert sich“);
   ohne Karenz ist der Anspruch bis 730 Tage nach dem Ende des Urlaubsjahres nie verjährt und ab dem 732. Tag immer; am 731. Tag kommen beide Ausgänge
   vor (`verjaehrung_tag_731`: verjährt bei Ende 31. 12. 2025, nicht verjährt bei Ende 31. 12. 2026, dessen Frist den 29. 2. 2028 umfasst). Verjährt
   bleibt verjährt (`verjaehrt_bleibt`, Hilfssatz). Das folgt aus der Monatsrechnung in `Grundlagen.Datum` (`Grundlagen.Datum.plusMonate_mono_monate`,
-  `Grundlagen.Datum.zwei_jahre_laenge`) und gilt mit der Lesart der Fristberechnung (Annahme 3). Ob die Verjährung ohne Hinweis des Betriebs
+  `Grundlagen.Datum.zwei_jahre_laenge`). Die Tageszahlen 730, 731 und 732 hängen an der Lesart der Fristberechnung (Annahme 3), die der Wortlaut nicht vorgibt. Ob die Verjährung ohne Hinweis des Betriebs
   überhaupt eintritt, sagt das Modell nicht (Abschnitt „Rechtsprechung“: OGH 8 ObA 23/23z zum UrlG, Übertragung auf das LAG wäre eine Analogie).
 * **Der Ablöseverbot-Satz sagt nur „unwirksam“ (`abloese_unwirksam`):** § 103 macht Vereinbarungen unwirksam, die Geld für den Nichtverbrauch vorsehen; für
   andere Vereinbarungen sagt er nichts.
@@ -282,8 +282,8 @@ example : verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 3, 15⟩ 0 = true :=
     gültige Ende des Urlaubsjahres und jeden gültigen Stichtag, beide ab 2000: Liegt der Stichtag höchstens 730 Tage nach dem Ende, ist der
     Anspruch nicht verjährt; liegt er 732 Tage oder mehr danach, ist er verjährt. Grund: Zwei Jahre sind rechnerisch 730 oder 731 Tage
     (`Grundlagen.Datum.zwei_jahre_laenge`). Am 731. Tag kommen beide Ausgänge vor (`verjaehrung_tag_731`).
-    Gilt im Modell, also nach dem Wortlaut (Lesart der Fristberechnung, Annahme 3; ob die Verjährung ohne Hinweis des Betriebs eintritt, sagt
-    das Modell nicht, siehe Kopf). -/
+    Gilt im Modell, also mit der Lesart der Fristberechnung (Annahme 3), die der Wortlaut nicht vorgibt; ob die Verjährung ohne Hinweis des
+    Betriebs eintritt, sagt das Modell nicht, siehe Kopf. -/
 theorem verjaehrung_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
     (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
     (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → verjaehrt ende stichtag 0 = false) ∧
