@@ -1,0 +1,33 @@
+digraph "Eingriffsprüfung (Art 8, 10, 11 EMRK)" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Eingriffsprüfung (Art 8, 10, 11 EMRK)"; labelloc=t; fontname="Helvetica";
+  "start" [label="Schutzbereich\neröffnet? (Abs 1)", fillcolor="#dbe9f7", penwidth=3];
+  "eingriff" [label="Eingriff\nin die Ausübung?", fillcolor="#f2f2f2", penwidth=3];
+  "mangel" [label="Mangel steht fest?\n(Grundlage, Ziel, Abwägung)", fillcolor="#f2f2f2", penwidth=3];
+  "offenStufe" [label="Stufe offen?", fillcolor="#f2f2f2", penwidth=3];
+  "nichtBetroffen" [label="nicht betroffen", fillcolor="#d0d0d0", peripheries=2];
+  "keinEingriff" [label="kein Eingriff", fillcolor="#d0d0d0", peripheries=2];
+  "verletztGrundlage" [label="verletzt:\nkeine gesetzliche Grundlage", fillcolor="#f4b6b6", peripheries=2];
+  "verletztZiel" [label="verletzt:\nkein legitimes Ziel", fillcolor="#f4b6b6", peripheries=2];
+  "verletztVerhaeltnis" [label="verletzt:\nunverhältnismäßig", fillcolor="#f4b6b6", peripheries=2];
+  "offenSchutzbereich" [label="offen:\nSchutzbereich", fillcolor="#ffe9a8", peripheries=2];
+  "offenGrundlage" [label="offen:\ngesetzliche Grundlage", fillcolor="#ffe9a8", peripheries=2];
+  "offenZiel" [label="offen:\nZielverfolgung", fillcolor="#ffe9a8", peripheries=2];
+  "offenVerhaeltnis" [label="offen:\nVerhältnismäßigkeit", fillcolor="#ffe9a8", peripheries=2, penwidth=3];
+  "gerechtfertigt" [label="gerechtfertigt", fillcolor="#c7e9c0", peripheries=2];
+  "start" -> "nichtBetroffen" [label="nein"];
+  "start" -> "offenSchutzbereich" [label="offen"];
+  "start" -> "eingriff" [label="ja"];
+  "eingriff" -> "keinEingriff" [label="nein"];
+  "eingriff" -> "mangel" [label="ja"];
+  "mangel" -> "verletztGrundlage" [label="Grundlage nein"];
+  "mangel" -> "verletztZiel" [label="Ziel nicht im Katalog\noder nicht verfolgt"];
+  "mangel" -> "verletztVerhaeltnis" [label="Abwägung nein"];
+  "mangel" -> "offenStufe" [label="kein Mangel"];
+  "offenStufe" -> "offenGrundlage" [label="Grundlage offen"];
+  "offenStufe" -> "offenZiel" [label="Zielverfolgung offen"];
+  "offenStufe" -> "offenVerhaeltnis" [label="Abwägung offen"];
+  "offenStufe" -> "gerechtfertigt" [label="alle ja"];
+}

@@ -1,0 +1,12 @@
+digraph "Pflicht: Schuldnerin, Zahlung" {
+  rankdir=LR;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10];
+  label="Pflicht: Schuldnerin, Zahlung"; labelloc=t; fontname="Helvetica";
+  "offen" [label="offen\nSchuldnerin: Zahlung\nFrist 1. 3. 2027 bis 31. 3. 2027", fillcolor="#dbe9f7"];
+  "erfuellt" [label="erfüllt\nPflicht getilgt", fillcolor="#c7e9c0", peripheries=2, penwidth=3];
+  "verletzt" [label="verletzt\nFolge der Verletzung", fillcolor="#f4b6b6", peripheries=2];
+  "offen" -> "erfuellt" [label="Handlung bis 31. 3. 2027"];
+  "offen" -> "verletzt" [label="Fristablauf 31. 3. 2027 ohne Handlung, kein Hinderungsgrund", style=dashed];
+  "offen" -> "offen" [label="Fristablauf, Hinderungsgrund ja oder offen", style=dashed];
+}
