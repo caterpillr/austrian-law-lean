@@ -383,7 +383,8 @@
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ]
     },
     {
@@ -405,6 +406,7 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/VerG/Mitgliedschaft.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
@@ -7185,7 +7187,8 @@
       "dokumentnummer": "NOR12016942",
       "dateien": [
         "AustrianLawLean/EMRK/Eingriff.lean",
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/StGG/Art12.lean"
       ]
     },
     {
@@ -7226,8 +7229,9 @@
       "nummer": "12",
       "dokumentnummer": "NOR12000052",
       "dateien": [
-        "AustrianLawLean/StGG/Grundrechte.lean",
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/StGG/Grundrechte.lean"
       ]
     },
     {
@@ -7266,7 +7270,8 @@
       "nummer": "6",
       "dokumentnummer": "NOR40193088",
       "dateien": [
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -7663,6 +7668,7 @@
       "nummer": "12",
       "dokumentnummer": "NOR40154777",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -7673,6 +7679,7 @@
       "nummer": "13",
       "dokumentnummer": "NOR40154778",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -7723,6 +7730,7 @@
       "nummer": "29",
       "dokumentnummer": "NOR40029840",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -20157,8 +20165,9 @@
       "nummer": "19",
       "dokumentnummer": "NOR40139171",
       "dateien": [
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/VersG/Ordnung.lean"
       ],
       "notiz": "Fassung ab 1. 9. 2012: Geldstrafe bis 720 Euro, Arrest bis sechs Wochen"
     },
@@ -47786,6 +47795,226 @@
         "AustrianLawLean/StGG/Schranken.lean"
       ],
       "notiz": "Verbot des Missbrauchs der Rechte"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12004658",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Teilnahmeverbot für Ausländer in leitender Funktion; Unionsbürger offen"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12004659",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Adressen und Petitionen: höchstens zehn Überbringer"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12004660",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Pflichten des Leiters und der Ordner; Auflösung durch den Leiter"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12004663",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "Anordnungen der §§ 13 und 14 gelten auch für Aufzüge"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12004665",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "dringende Gefahr: jede Behörde darf untersagen oder auflösen, Verständigung der nach § 16 zuständigen Behörde"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12006856",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Bannmeile (300 m um Gesetzgebungsorgane)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12006858",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Entsendung von Vertretern der Behörde"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR12016947",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean"
+      ],
+      "notiz": "Beschränkungen der politischen Tätigkeit von Ausländern; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40029818",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "nichtige und anfechtbare Vereinsbeschlüsse (Jahresfrist)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40029821",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "Vereinsversammlungen, Zugang"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029825",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Statutenänderungen; Meldung binnen vier Wochen"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40034322",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Vermummungsverbot"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40034323",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Waffenverbot (Bewaffnete, gefährliche Gegenstände)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40154784",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "Beschwerde an das Verwaltungsgericht"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40154785",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Strafbestimmung (Strafrahmen als Rechenregel)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1210",
+      "dokumentnummer": "NOR40165256",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "Auflösung der Gesellschaft aus wichtigem Grund; als Maßstab für den Ausschluss aus dem Verein zitiert (OGH)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40193090",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "zuständige Behörde; Abs 2 Bundesregierung bei § 6 Abs 2"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40193093",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Schutzbereich um Versammlungen (50 m, Festlegung bis 150 m)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202722",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Strafbestimmung (Höchstbeträge in Cent als Rechenregel)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239112",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Errichtungsanzeige"
     }
   ],
   "judikatur": [
@@ -51602,9 +51831,10 @@
       "norm": "VersG §2",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/VersG/Begriff.lean"
       ]
     },
     {
@@ -51620,6 +51850,7 @@
       "norm": "VersG §14",
       "gericht": "Vfgh",
       "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
         "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
@@ -58353,6 +58584,123 @@
         "AustrianLawLean/StGG/Schranken.lean"
       ],
       "notiz": "VfGH B20/02, V183/2021, V20/2019 (Plakatierungsverbot, Praxisfall 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH E1446/2025 ua (JFR_20251127_25E01446_01: Untersagung nur als ultima ratio; ebenso E118/2025 im Volltext), B1443/2012 (JFR_20130913_12B01443_01: das VersG kennt weder Auflagen noch Teiluntersagung), B2229/94 (Spontanversammlung; Anzeigemangel allein trägt Auflösung nicht), B333/99 (JFR_09989691_99B00333_01: Art 12 StGG nur für Staatsbürger); nur wörtlich übernommen, was im RIS-Rechtssatz steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH E3224/2018 (JFR_20190307_18E03224_01): Beschwerde gegen die Untersagung bleibt nach dem Termin der Versammlung zulässig"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/Praxisfaelle/Bannmeile.lean",
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH B1495/94 (JFR_10048870_94B01495_01: Bannmeile unmittelbar kraft Gesetzes, 300 m vom Gebäude); E102/2025 vom 4. 3. 2026 (ECLI:AT:VFGH:2026:E102.2025, Rechtssatz JFR_20260304_25E00102_01) mit Zahlen im Praxisfall 23"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §7a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH G271/2018 (JFR_20190617_18G00271_01) und G19/2018 (JFR_20180614_18G00019_01): Schutzbereich von null bis 150 m; ob eine Spontanversammlung einen Schutzbereich hat, sagen sie nicht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Ordnung.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH B333/99 (JFR_09989691_99B00333_01): ausländischer Veranstalter; Unionsbürger nicht untersucht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean"
+      ],
+      "notiz": "VwGH 97/01/1065 (JWR_1997011065_19980923X05 und X06: Ausübungsvorbehalt), Ra 2021/01/0181 (Kernbereich der Versammlungsfreiheit, Zuständigkeit); Ra 2017/01/0105 (JWR_2017010105_20180227L02: Erklärung nach § 12 VerG)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH B1495/94, B333/99 (siehe VersG §7 und §6)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02) und Ra 2020/01/0370 (JWR_2020010370_20201109L01): behördliche Auflösung und Erklärung nach Errichtungsanzeige, wörtlich nach dem Rechtssatz"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH 2003/01/0611 (JWR_2003010611_20040120X01): kein Rechtsanspruch auf Untersagung der Gründung eines anderen Vereins; Ra 2017/01/0105"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02): behördliche Auflösung nur mit den Voraussetzungen des Art 11 Abs 2 EMRK"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "OGH RS0121262, RS0123632 (nichtig/anfechtbar), RS0134422, RS0039040 (Rechtsschutzinteresse), RS0122426; RS0134378 nur unter „Nicht modelliert“ erwähnt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1210",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "OGH RS0080399, RS0022285, RS0080402, RS0038953: Ausschluss eines Mitglieds nur aus wichtigem Grund, Statutengrundlage, Nachprüfung durch das Gericht"
     }
   ],
   "abdeckung": [
