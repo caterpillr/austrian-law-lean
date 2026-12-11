@@ -34,7 +34,17 @@ die Tage ab dem Tag, an dem der Erwerber vom Unterbleiben der Förderung erfähr
 Abgefragt: `ris.py judikatur "BTVG §5"` beim OGH (`Justiz`), 11. 12. 2026, ein Treffer: **OGH RS0119293** (6 Ob 85/04z,
 ECLI:AT:OGH0002:2004:RS0119293): „Das Vorliegen der Rücktrittsvoraussetzungen hat der Erwerber zu behaupten und zu beweisen.“
 Das ist eine Beweislastregel; das Modell nimmt die Tatsachen (Tag der Information, Tag der Erklärung) als festgestellt und
-bildet die Beweislast nicht ab. Zu den Fristen selbst fand die Abfrage keinen Rechtssatz.
+bildet die Beweislast nicht ab. Der Volltext (26. 8. 2004) begründet sie mit dem Vergleich zu § 3 KSchG: „Anders als § 3 KSchG
+normiert § 5 BTVG in seinem Abs 1 nur einen Grundtatbestand für das Rücktrittsrecht und sieht keine Ausnahme für den Ausschluss
+des Rücktrittsrechtes vor.“ Zu den Fristen selbst fand die Abfrage keinen Rechtssatz; die Suche der RIS-Webseite (Justiz, Norm
+`BTVG §5`, Rechtssätze und Entscheidungstexte, 11. 12. 2026) ergab ebenfalls nur RS0119293.
+
+Zu § 903 Satz 3 ABGB (Fristende an einem freien Tag, siehe Lesarten): **OGH RS0017537** (4 Ob 546/92 u. a.,
+ECLI:AT:OGH0002:1992:RS0017537): „§ 903 Satz 3 ABGB (in Verbindung mit Fristenablauf - HemmungsG BGBl 1961/37) bezieht sich
+gleichermaßen auf Erklärungsfristen und Erklärungstermine (materiellrechtlicher Art).“ Beisatz T1 (9 ObA 44/08y): „Nach
+einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne gesetzlich nicht anderes bestimmt ist, für alle
+materiellrechtlichen Fristen, somit auch für einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“
+Dass das auch für die gesetzliche Frist des § 5 Abs 2 und 3 gilt, ist eine Anwendung; eine Entscheidung zum BTVG fand sich nicht.
 
 ## Lesarten
 

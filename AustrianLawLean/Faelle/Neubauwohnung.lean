@@ -18,7 +18,8 @@ Drei Fragen stellen sich nacheinander:
 2. Sie bleibt beim Vertrag. Nach Fertigstellung von Rohbau und Dach verlangt die Bauträgerin, dass insgesamt 180 000 Euro
    gezahlt sind, und die Käuferin zahlt. Erst 50 Tage später sind auch die Rohinstallationen fertig. Was kann sie
    zurückfordern, wenn sie das nach 120 Tagen merkt?
-3. Nach Fertigstellung der Gesamtanlage sind 98 vom Hundert fällig, die Bauträgerin behebt aber Mängel in der Wohnung nicht.
+3. Nach Fertigstellung der Gesamtanlage sind 98 vom Hundert fällig, die Bauträgerin behebt aber erhebliche Mängel in der
+   Wohnung nicht, obwohl die Käuferin die Behebung zulässt.
    Muss die Käuferin die bei Fertigstellung der Gesamtanlage fällige Rate (lit f) jetzt zahlen?
 
 ## Was der Fall zeigt
@@ -36,8 +37,8 @@ Drei Fragen stellen sich nacheinander:
   12 000 Euro für die 50 Tage bis zur Fälligkeit (`kaeuferin_rueckforderung`). Nach den Rohinstallationen wären 60 vom Hundert, 252 000 Euro,
   fällig; die 180 000 Euro liegen dann darunter.
 * **Mängel:** Die bei Fertigstellung der Gesamtanlage fällige Rate (lit f) ist fällig, die Käuferin darf sie als
-  Verbraucherin nach OGH RS0129938 trotzdem zurückhalten
-  (`kaeuferin_maengel`).
+  Verbraucherin nach OGH RS0129938 trotzdem zurückhalten (`kaeuferin_maengel`). Angenommen ist die Wertung, dass die Mängel
+  ins Gewicht fallen und das Zurückhalten keine Schikane ist (OGH 1 Ob 121/14x, 4 Ob 128/23m).
 
 ## Verwendete Normen
 
@@ -84,9 +85,9 @@ theorem kaeuferin_verfrueht :
 theorem kaeuferin_rueckforderung : rueckforderung 0 120 (some 50) = { kapital := false, zinsTage := 50 } := by decide
 
 /-- OGH RS0129938: Die Rate nach lit f (98 vom Hundert erreicht) ist fällig, aber zurückzuhalten, solange die Mängel nicht behoben
-    sind. -/
+    sind (Wertung `ja`: ins Gewicht fallende Mängel, keine Schikane). -/
 theorem kaeuferin_maengel :
     pruefen (gesichert .b preis 41160000 .gesamtanlage) = .eingehalten ∧
-    zahlungVerlangbar (pruefen (gesichert .b preis 41160000 .gesamtanlage)) true true true = .zurueckbehaltung := by decide
+    zahlungVerlangbar (pruefen (gesichert .b preis 41160000 .gesamtanlage)) true .ja true = .zurueckbehaltung := by decide
 
 end AustrianLawLean.Faelle.Neubauwohnung
