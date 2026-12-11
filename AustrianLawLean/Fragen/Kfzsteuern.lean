@@ -1,6 +1,7 @@
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Steuerschuld
+import AustrianLawLean.VersStG.Motorbezogen
 
 /-!
 # Fragen: Kraftfahrzeugsteuer und Versicherungssteuer
@@ -61,6 +62,59 @@ theorem frage_ueberzaehlige_anhaenger :
 theorem frage_elektrokraftrad_vertragstag :
     VersStG.Kraftraeder.elektro ⟨2026, 12, 31⟩ 20 180 = 7500 ∧ VersStG.Kraftraeder.elektro ⟨2027, 1, 1⟩ 20 180 = 6400 ∧
     Steuersatz.kradElektro .ab2027 20 180 = 64000 := by
+  decide
+
+/-- **Frage:** Mein Elektro-Moped hat 4 kW. Zahle ich motorbezogene Versicherungssteuer? Und wenn ich eines mit 5 kW nehme?
+    **Antwort:** Nein, mit 4 kW ist es nach § 4 Abs 3 Z 6 VersStG ausgenommen. Mit 5 kW zahlen Sie dagegen mindestens 2,00 Euro im
+    Monat, gleich ob der Versicherungsvertrag vor oder ab dem 1. Jänner 2027 geschlossen wird und gleich wie schwer das Kraftrad ist:
+    Nach § 6 Abs 1 Z 1 lit a sind mindestens 4 Kilowatt anzusetzen (ab 2027 zusätzlich mindestens 10 Kilogramm), nach der Lesart
+    des Modells von der um 5 Kilowatt verringerten Leistung. Einen gleitenden
+    Übergang gibt es nicht. Dass die Grenze von 100 Kubikzentimetern (Z 7) ein elektrisches Kraftrad nicht befreit, ist
+    ebenfalls eine Lesart (Z 7 nennt keinen Antrieb; sonst wäre Z 6 ohne Wirkung). Beim Verbrennungsmotor liegt die Grenze bei 100 Kubikzentimetern (§ 4 Abs 3 Z 7). -/
+theorem frage_elektromoped_4_oder_5_kw (abschluss : Grundlagen.Datum) (kg : Nat) :
+    VersStG.Kraftraeder.elektroMitAusnahme abschluss 4 kg = 0 ∧
+    2000 ≤ VersStG.Kraftraeder.elektroMitAusnahme abschluss 5 kg :=
+  VersStG.Kraftraeder.krad_elektro_ausnahme_sprung abschluss kg
+
+/-- **Frage:** Mein Elektro-Motorrad hat 10 kW und wiegt 400 kg. Wird die motorbezogene Versicherungssteuer mit einem neuen Vertrag ab
+    1. Jänner 2027 billiger?
+    **Antwort:** Nein, sie steigt von 2,50 Euro auf 9,00 Euro im Monat. Die Fassung ab 2027 verlangt 0,40 statt 0,50 Euro je Kilowatt über 5,
+    dazu aber 0,04 Euro je Kilogramm über 225 (hier 175 kg, 7,00 Euro). Nicht teurer wird sie nur, wenn das Zweifache der
+    angesetzten Kilogramm höchstens das Fünffache der angesetzten Kilowatt ist oder die alte Steuer schon 40 Euro erreicht
+    (`VersStG.Kraftraeder.krad_fassungsvergleich`). -/
+theorem frage_elektromotorrad_schwer_2027 :
+    VersStG.Kraftraeder.elektro ⟨2026, 12, 31⟩ 10 400 = 2500 ∧
+    VersStG.Kraftraeder.elektro ⟨2027, 1, 1⟩ 10 400 = 9000 := by
+  decide
+
+/-- **Frage:** Ich kaufe einen Plug-in-Hybrid mit 90 kW Verbrennungsmotor und 45 g/km (gewichtet kombiniert). Zahle ich mehr, wenn ich
+    ihn erst im Jänner 2028 statt im Dezember 2027 erstmals zulasse?
+    **Antwort:** Nein, weniger: 30,24 statt 38,16 Euro im Monat. Der Abzugsbetrag vom gewichtet kombinierten CO2-Wert steigt nach § 6
+    Abs 1 Z 2 lit c sublit cc von 24 (2027) auf 36 g/km (2028), der Abzug von der Leistung sinkt nur um 1 kW. Bei einem Benziner ohne
+    externe Aufladung ist es umgekehrt: Dasselbe Fahrzeug wird bei späterer Erstzulassung nie billiger. -/
+theorem frage_plugin_hybrid_2028 :
+    VersStG.Motorbezogen.hybrid 2027 90 45 = 38160 ∧ VersStG.Motorbezogen.hybrid 2028 90 45 = 30240 ∧
+    (∀ kw co2, VersStG.Motorbezogen.verbrenner 2027 kw co2 ≤ VersStG.Motorbezogen.verbrenner 2028 kw co2) :=
+  ⟨by decide, by decide, fun kw co2 => VersStG.Motorbezogen.verbrenner_spaeter_nie_billiger (by decide) kw co2⟩
+
+/-- **Frage:** Mein Elektroauto hat 50 kW und wiegt 1 050 kg. Zahle ich weniger als mein Nachbar mit 55 kW und 1 100 kg?
+    **Antwort:** Nein, beide zahlen 5,50 Euro im Monat. Nach § 6 Abs 1 Z 2 lit a sind mindestens 10 Kilowatt über 45 und 200 Kilogramm
+    über 900 anzusetzen (Lesart des Modells: die Mindestwerte gelten für die verringerten Werte); bis 55 kW und 1 100 kg zahlt also
+    jedes Elektroauto denselben Betrag, darüber mehr. -/
+theorem frage_elektroauto_sockel :
+    VersStG.Motorbezogen.elektroPkw 50 1050 = 5500 ∧ VersStG.Motorbezogen.elektroPkw 55 1100 = 5500 := by
+  decide
+
+/-- **Frage:** Mein Benziner wurde 1985 erstmals zugelassen, ich kann nicht nachweisen, dass er die Schadstoffgrenzwerte einhält, und
+    ich zahle die Versicherung monatlich. Erhöht sich die motorbezogene Versicherungssteuer um 30 % oder um 32 %?
+    **Antwort:** Offen. § 6 Abs 3 VersStG verlangt bei monatlicher Zahlung 10 % mehr, Abs 4 „zusätzlich zu Abs. 3“ 20 %. Ob die beiden
+    Prozentsätze zusammengezählt werden (30 %) oder die 20 % auf die schon erhöhte Steuer kommen (32 %), sagt der Wortlaut nicht; bei 70 kW
+    sind das 37,076 oder 37,646 Euro statt 28,52 Euro. Bei jährlicher Zahlung sind es nach beiden Lesarten 20 %. -/
+theorem frage_oldtimer_zuschlag :
+    VersStG.Motorbezogen.mitZuschlaegen .zusammengezaehlt true .monatlich (VersStG.Motorbezogen.verbrennerAlt 70) = 37076 ∧
+    VersStG.Motorbezogen.mitZuschlaegen .nacheinander true .monatlich (VersStG.Motorbezogen.verbrennerAlt 70) = 37646 ∧
+    VersStG.Motorbezogen.mitZuschlaegen .zusammengezaehlt true .jaehrlich 28520 =
+      VersStG.Motorbezogen.mitZuschlaegen .nacheinander true .jaehrlich 28520 := by
   decide
 
 end AustrianLawLean.Fragen.Kfzsteuern

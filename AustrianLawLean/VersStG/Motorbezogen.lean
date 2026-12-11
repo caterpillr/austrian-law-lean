@@ -1,9 +1,10 @@
 /-!
 # Motorbezogene Versicherungssteuer für Pkw (§ 6 VersStG, § 4 Abs 3 VersStG)
 
-Fassung: RIS, geltende Fassung vom 5. Dezember 2026, CC BY 4.0. VersStG § 6 (`NOR40268817`, bis
+Fassung: RIS, geltende Fassung vom 5. Dezember 2026 (Z 3 lit b und c, Abs 4 und Abs 10 Satz 4 abgefragt
+am 10. Dezember 2026, unverändert `NOR40268817`), CC BY 4.0. VersStG § 6 (`NOR40268817`, bis
 31. Dezember 2026; ab 1. Jänner 2027 `NOR40273612`, nur für Krafträder anders), § 4
-(`NOR40268815`, bis 31. Dezember 2027; ab 1. Jänner 2028 `NOR40280862`, nicht verglichen).
+(`NOR40268815`, bis 31. Dezember 2027; ab 1. Jänner 2028 `NOR40280862`; verglichen nur Abs 3 Z 6 und 7, gleichlautend, siehe `VersStG.Kraftraeder`).
 
 Zitate:
 * **§ 6 Abs 1 Satz 1 und 2 VersStG:** „Bei der Kraftfahrzeug-Haftpflichtversicherung für im Inland
@@ -64,10 +65,30 @@ Zitate:
   Kilowatt – für die ersten 66 Kilowatt 0,65 Euro, – für die weiteren 20 Kilowatt 0,70 Euro, – und
   für die darüber hinausgehenden Kilowatt 0,79 Euro, aber mindestens 6,50 Euro, höchstens aber
   76 Euro;“
+* **§ 6 Abs 1 Z 3 lit b und c VersStG** (übrige Kraftfahrzeuge bis 3,5 t, anderer Antrieb): „b)
+  anderem Antrieb, die vor dem 1. Oktober 2020 erstmalig zugelassen wurden, je Kilowatt der um 24
+  Kilowatt verringerten Leistung des Verbrennungsmotors in Kilowatt aa) für Wohnmobile der Klasse M1
+  und Aufbauart „SA“, bei denen das Basisfahrzeug ein Kraftfahrzeug der Klasse N ist, – für die
+  ersten 66 Kilowatt 0,62 Euro, – für die weiteren 20 Kilowatt 0,66 Euro – und für die darüber
+  hinausgehenden Kilowatt 0,75 Euro, aber mindestens 6,20 Euro; bb) für alle übrigen
+  Kraftfahrzeuge mit einem höchsten zulässigen Gesamtgewicht bis 3,5 Tonnen, ausgenommen
+  Zugmaschinen und Motorkarren, – für die ersten 66 Kilowatt 0,62 Euro, – für die weiteren 20
+  Kilowatt 0,66 Euro, – und für die darüber hinausgehenden Kilowatt 0,75 Euro, aber mindestens 6,20
+  Euro, höchstens aber 72 Euro; c) anderem Antrieb, die nach dem 30. September 2020 erstmalig
+  zugelassen werden, je Kilowatt der um 24 Kilowatt verringerten Leistung des Verbrennungsmotors in
+  Kilowatt – für die ersten 66 Kilowatt 0,65 Euro, – für die weiteren 20 Kilowatt 0,70 Euro, – und
+  für die darüber hinausgehenden Kilowatt 0,79 Euro, aber mindestens 6,50 Euro, höchstens aber 76
+  Euro.“
 * **§ 6 Abs 3 VersStG:** „Die motorbezogene Versicherungssteuer für Kraftfahrzeuge gemäß Abs. 1 Z 1
   lit. b sublit. aa, Abs. 1 Z 2 lit. b, Abs. 1 Z 3 lit. b sublit. aa und bb erhöht sich, wenn das
   Versicherungsentgelt 1. halbjährlich zu entrichten ist, um 6%, 2. vierteljährlich zu entrichten
   ist, um 8%, 3. monatlich zu entrichten ist, um 10%.“
+* **§ 6 Abs 4 VersStG:** „Die motorbezogene Versicherungssteuer gemäß Abs. 1 Z 2 lit. b sowie Abs. 1
+  Z 3 lit. b sublit. aa erhöht sich zusätzlich zu Abs. 3 für Kraftfahrzeuge, die mit einem
+  Fremdzündungsmotor ausgestattet sind und vor dem 1. Jänner 1987 erstmals im Inland zum Verkehr
+  zugelassen wurden, um 20%, sofern nicht nachgewiesen wird, dass das Kraftfahrzeug die gemäß § 1d
+  Abs. 1 Z 3 Kategorie A oder B der Kraftfahrgesetz-Durchführungsverordnung 1967, BGBl. Nr.
+  399/1967, in der Fassung BGBl. Nr. 579/1991, vorgeschriebenen Schadstoffgrenzwerte einhält.“
 * **§ 6 Abs 5 VersStG:** „Für Zeiträume, die kürzer sind als ein Monat, ist die motorbezogene
   Versicherungssteuer für den von einem vollen Monat abweichenden Zeitraum anteilig zu entrichten.
   Hiebei ist der Monat mit 30 Tagen anzusetzen.“
@@ -78,6 +99,13 @@ Zitate:
   der motorbezogenen Versicherungssteuer nicht unterliegen, unberücksichtigt.“
 * **§ 6 Abs 10 Satz 3 VersStG:** „Bruchteile von Kilogramm, Kilowatt oder Gramm pro Kilometer sind
   auf volle Kilogramm, Kilowatt oder Gramm pro Kilometer aufzurunden.“
+* **§ 6 Abs 10 Satz 4 VersStG** (Auszug, Z 4 bis 8): „Fehlt eine entsprechende Eintragung, ist bei
+  Kraftfahrzeugen gemäß Abs. 1 […] 4. Z 2 lit. a eine Leistung des Elektromotors von 85 Kilowatt oder
+  ein Eigengewicht von 1.700 Kilogramm, 5. Z 2 lit. b, Z 2 lit. d, Z 3 lit. b sublit. aa und bb und Z 3
+  lit. c eine Leistung des Verbrennungsmotors von 50 Kilowatt, 6. Z 2 lit. c sublit. aa eine Leistung
+  des Verbrennungsmotors von 85 Kilowatt oder ein CO 2 -Ausstoß von 60 Gramm pro Kilometer, 7. Z 2
+  lit. c sublit. bb eine Leistung des Verbrennungsmotors von 85 Kilowatt oder ein CO 2 -Ausstoß von
+  125 Gramm pro Kilometer, 8. Z 3 lit. a eine Leistung des Elektromotors von 40 Kilowatt anzusetzen.“
 * **§ 4 Abs 3 VersStG** (Auszug): „Von der Steuer gemäß § 6 sind ausgenommen: […] 4. Kraftfahrzeuge
   der Klassen M2 und M3 (Omnibusse) sowie Kraftfahrzeuge, die ausschließlich oder vorwiegend im
   Mietwagen- oder Taxigewerbe verwendet werden; 5. Invalidenkraftfahrzeuge; 6. Elektrisch
@@ -97,19 +125,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "VersStG 1953 §6" --gericht Vwgh` (11 Treffer, zehn gesichtet). Die
 Rechtssätze betreffen die Lebensversicherung (Altfassung § 6 Abs 1 und 1a, VwGH Ro 2017/16/0016,
 `ECLI:AT:VWGH:2017:RO2017160016.J01`), nicht die motorbezogene Versicherungssteuer. Zu dieser steht
-in den gesichteten Treffern nichts. Das Modell setzt den Wortlaut um.
+in den gesichteten Treffern nichts. Das Modell setzt den Wortlaut um. Am 10. Dezember 2026 erneut
+abgefragt (dieselben 11 Treffer) und zusätzlich `ris.py judikatur "VersStG 1953 §6 Abs4" --gericht
+Vwgh --text`: ein Treffer, VwGH 20. 3. 1970, 583/68 (`ECLI:AT:VWGH:1970:1968000583.X01`), zu einer
+„Herabsetzung der Versicherungssteuer gemäß § 6 Abs 4 erster Satz“ einer alten Fassung; zum
+heutigen Zuschlag von 20 % nichts.
 
 ## Befunde
 
 * **Elektro-Pkw sind nicht befreit (`elektro_pkw_zahlt_immer`):** Ein rein elektrischer Pkw
   zahlt nach Z 2 lit a stets mehr als null, mindestens 5,50 Euro im Monat (Mindestwerte 10 kW und
-  200 kg). Eine Ausnahme wegen des Elektroantriebs gibt es nach § 4 Abs 3 Z 6 nur für elektrische
+  200 kg, Lesart 1). Eine Ausnahme wegen des Elektroantriebs gibt es nach § 4 Abs 3 Z 6 nur für elektrische
   Krafträder bis 4 kW (`motorrad_e_befreit`); andere Ausnahmen (Taxi, Invalidenfahrzeug,
   Hinterlegung) hängen nicht vom Antrieb ab.
-* **Unter den modellierten Fällen nur ein Deckel (Transporter):** Bei den übrigen Kraftfahrzeugen bis
+* **Höchstbeträge bei den übrigen Kraftfahrzeugen (Z 3), nicht bei Pkw:** (Bei elektrischen
+  Krafträdern gilt ab 2027 ein Höchstbetrag von 40 Euro, `VersStG.Kraftraeder.krad_elektro_neu_deckel`.)
+  Bei den übrigen Kraftfahrzeugen bis
   3,5 t mit rein elektrischem Antrieb (Z 3 lit a) beträgt die Steuer höchstens 76 Euro im Monat
-  (`z3_elektro_deckel`); für Pkw nach Z 2 gibt es keinen Höchstbetrag. Die nicht modellierten Fälle
-  Z 3 lit b und c haben ebenfalls Höchstbeträge (72 bzw. 76 Euro).
+  (`z3_elektro_deckel`), mit anderem Antrieb höchstens 72 Euro (vor Oktober 2020, außer Wohnmobilen
+  „SA“) bzw. 76 Euro (danach; `uebrige_deckel_grenzen`); für Pkw nach Z 2 gibt es keinen
+  Höchstbetrag.
 * **Elektro-Pkw: mehr kW und mehr kg kosten nie weniger (`elektro_pkw_monoton`).**
 * **Wechselkennzeichen: höchstens die höchste Steuer (`wechsel_hoechstens_summe`,
   `wechsel_mindestens_jede`):** Die Steuer für zwei oder drei Fahrzeuge mit Wechselkennzeichen ist
@@ -122,21 +157,75 @@ in den gesichteten Treffern nichts. Das Modell setzt den Wortlaut um.
 * **Die Zuschläge für unterjährige Zahlung gelten nur für ältere Fahrzeuge (`zuschlag_nur_lit_b`):**
   Der Zuschlag nach Abs 3 gilt nicht für Pkw mit der neuen Berechnung (lit a, c, d).
 
+* **Die Abzugsbeträge folgen einer Regel für alle Jahre (`abzugKw_formel`, `abzugCo2_formel`):**
+  Tabelle und Fortschreibung ab 2033 ergeben 65 kW minus ein Kilowatt je Jahr seit 2020 und 115 g/km
+  minus drei je Jahr; die Fortschreibung setzt die Tabelle ohne Sprung fort (beim kW-Abzug unter
+  Lesart 8: der Wortlaut sagt dort „53 Gramm pro Kilometer“). Beim CO2 ist der
+  Abzug 2058 bei 1 g/km angekommen; was danach gilt, sagt der Wortlaut nicht (`abzugCo2_null_grenze`).
+* **Ein Verbrenner wird bei späterer Erstzulassung nie billiger, ein Plug-in-Hybrid schon
+  (`verbrenner_spaeter_nie_billiger`, `hybrid_spaeter_billiger`):** Für lit c sublit bb zahlt
+  dasselbe Fahrzeug bei späterer Erstzulassung nie weniger (für alle Jahre und Werte). Für extern
+  aufladbare Hybride ist dasselbe Fahrzeug bei Erstzulassung 2026 statt 2025 und 2028 statt 2027 je
+  7,92 Euro im Monat billiger, solange kein Mindestwert greift (mindestens 65 kW und 29 g/km bzw.
+  63 kW und 41 g/km).
+* **Elektro-Pkw: Sockel und Grenzbeträge (`elektro_pkw_sockel`, `kwTeil_schritt`, `kgTeil_schritt`; Lesart 1):**
+  Bis 55 kW und 1 100 kg zahlen alle Elektro-Pkw dieselben 5,50 Euro; vom 56. bis zum 80. Kilowatt
+  kostet jedes 0,25 Euro, vom 81. bis zum 105. 0,35 Euro, jedes weitere 0,45 Euro; vom 1 101. bis zum
+  1 400. Kilogramm jedes 0,015 Euro, bis zum 2 100. 0,030 Euro, jedes weitere 0,045 Euro.
+  `kwTeil_schritt` und `kgTeil_schritt` formen dafür die Stufenrechnung des Modells in Grenzbeträge
+  um (ausgewiesen: Umformung der Definition, für jeden Wert); die Zahlen am Gesetz prüfen
+  `elektro_pkw_sockel_grenze` und die Beispiele.
+* **Mindestbeträge bis 34 kW (`verbrenner_alt_mindest`, `verbrenner_ohne_co2_mindest`):** Die
+  Mindestbeträge von 6,20 Euro (lit b) und 6,50 Euro (lit d) greifen genau bis 34 kW.
+* **Übrige Kraftfahrzeuge bis 3,5 t und Pkw rechnen gleich bis zum Höchstbetrag (`uebrige_alt_wie_pkw`,
+  `uebrige_neu_wie_pkw_lit_d`, `wohnmobil_wie_pkw_alt`):** Die übrigen Kraftfahrzeuge bis 3,5 t
+  (Z 3 lit b sublit bb und lit c) haben die Sätze von Z 2 lit b bzw. lit d, aber einen Höchstbetrag;
+  sie zahlen nie mehr als ein Pkw mit gleicher Leistung nach derselben Tarifzeile (lit b bzw. lit d)
+  und genau gleich viel bis 133 kW (vor Oktober 2020) bzw. 134 kW (danach). Mit einem Pkw nach lit c
+  (Leistung und CO2) vergleichen die Sätze nicht; ein solcher Pkw kann weniger zahlen. Das alte Wohnmobil „SA“ rechnet wörtlich wie der alte Pkw, ohne
+  Höchstbetrag.
+* **Abs 4 hat zwei Lesarten (`abs4_jaehrlich_gleich`, `abs4_nacheinander_nie_niedriger`,
+  `abs4_lesarten_verschieden`):** Bei jährlicher Zahlung ergeben beide 20 %; bei monatlicher Zahlung
+  30 % (zusammengezählt) oder 32 % (nacheinander), im Beispiel 37,076 gegen 37,646 Euro.
+
 **Annahmen und Lesarten:** (1) „Es sind aber mindestens 10 Kilowatt anzusetzen“ (und die
 übrigen Mindestwerte bei Kilowatt, Kilogramm, Gramm pro Kilometer) liest das Modell als Untergrenze
 des *verringerten* Wertes; der Wortlaut sagt nur „anzusetzen“ und lässt das offen. Rechtsprechung
-dazu wurde in den gesichteten VwGH-Treffern nicht gefunden.
+dazu wurde in den gesichteten VwGH-Treffern nicht gefunden. Für die Lesart spricht: Bezöge sich der
+Mindestwert auf die unverringerte Leistung, bliebe er wirkungslos: 10 kW weniger 45 kW ergeben
+ohnehin null. Unter der anderen Lesart zahlte ein
+Elektro-Pkw mit 50 kW und 1 050 kg 3,50 statt 5,50 Euro (`elektro_pkw_sockel` hängt an der Lesart).
 (2) Beträge rechnet das Modell in Tausendstel Euro (0,015 Euro sind 15); das Gesetz regelt nicht,
-wie der Monatsbetrag zu runden ist. `inCent` rundet kaufmännisch (Annahme). (3) Die Werte der
-Zulassung vor dem 1. Oktober 2020 (lit b) gelten für alle Zulassungen davor.
+wie der Monatsbetrag zu runden ist. `inCent` rundet kaufmännisch (Annahme). Die Eingaben (Kilowatt,
+Kilogramm, Gramm pro Kilometer) sind ganze Zahlen, nach Abs 10 Satz 3 schon aufgerundet; `anteilig`
+rundet in Tausendstel Euro ab (Annahme). (3) Die Werte der
+Zulassung vor dem 1. Oktober 2020 (lit b) gelten für alle Zulassungen davor. (4) Abs 4 „zusätzlich zu Abs. 3
+[…] um 20%“: ob die 20 % zu den Prozenten des Abs 3 hinzugezählt oder auf die schon erhöhte Steuer
+gerechnet werden, ist offen (`Abs4Lesart`); Stand der Suche: VwGH-Abfrage oben, eine Websuche fand
+keine Fundstelle zur Reihenfolge. (5) Der Zuschlag nach Abs 3 wird auch auf den Höchstbetrag von
+72 Euro (Z 3 lit b sublit bb) aufgeschlagen (`uebrige_zuschlag`); der Wortlaut „erhöht sich“ legt
+das nahe, Rechtsprechung dazu wurde nicht gefunden. (6) Abs 10 Satz 4 „… oder …“: jeder fehlende
+Wert wird für sich ersetzt (wie in `VersStG.Kraftraeder`). (7) Die Fortschreibung der Abzugsbeträge
+bleibt bei null stehen, wenn sie rechnerisch negativ würde (beim CO2 ab 2059). (8) Beim kW-Abzug
+sagt der Wortlaut „ausgehend von einem Abzugsbetrag von 53 Gramm pro Kilometer“, obwohl die Reihe in
+Kilowatt steht; das Modell liest 53 Kilowatt (Lesart: die Einheit der Reihe, der der Satz folgt).
+
+**Definitionssätze (ausgewiesen):** `wohnmobil_wie_pkw_alt` (gleiche Sätze im Wortlaut) und die
+Zahlenbeispiele `uebrige_deckel_grenzen`, `uebrige_mindest_grenzen`, `mindest_grenze`,
+`elektro_pkw_sockel_grenze`, `abzugCo2_null_grenze`, `uebrige_alt_mit_zuschlag_grenze` und
+`eintragung_fehlt_beispiele` rechnen die
+Definitionen an Grenzwerten aus.
 
 ## Nicht modelliert
 
-* Krafträder (Z 1), Wohnmobile der Aufbauart „SA“ und übrige Kraftfahrzeuge bis 3,5 t mit
-  Verbrennungsmotor (Z 3 lit b und c; nur Z 3 lit a, rein elektrisch, ist modelliert),
-  Zugmaschinen, Fahrzeuge über 3,5 t.
-* Zuschlag für Altfahrzeuge vor 1987 (Abs 4), Berichtigung (Abs 8), Ausweis im Versicherungsschein
-  (Abs 7), Ersatzwerte bei fehlender Eintragung (Abs 10 Satz 4), die Fassung ab 1. Jänner 2027
+* Krafträder (Z 1, siehe `VersStG.Kraftraeder`), Zugmaschinen und Motorkarren, Fahrzeuge über 3,5 t.
+  Die Steuer nach Z 3 (`Uebrige`) ist nicht mit den Ausnahmen (`steuerMonat`) verbunden.
+* Der Zuschlag nach Abs 4 steht nur in `mitZuschlaegen`; `steuerMonat` und
+  `Pkw.monatlichMitZuschlag` rechnen ohne ihn (für einen Benziner von 1985 ohne Nachweis also zu
+  wenig: 70 kW monatlich 31,372 statt 37,076 bzw. 37,646 Euro, `abs4_lesarten_verschieden`).
+* Ob ein Fahrzeug die Schadstoffgrenzwerte nach Abs 4 einhält (nur als Eingabe von `abs4Zuschlag`), Berichtigung
+  (Abs 8), Ausweis im Versicherungsschein (Abs 7), die Ersatzwerte für Z 2 lit d und Z 3 lit b und c
+  (dort ebenfalls 50 kW; nur für lit b als Funktion), die Fassung ab 1. Jänner 2027
   (`NOR40273612`: andere Berechnung für elektrische Krafträder) und die Fassung des § 4 ab 1. Jänner
   2028 (`NOR40280862`).
 * § 4 Abs 3 Z 1 bis 3, 9 und 10 im Einzelnen (Befreiungsverfahren für Menschen mit Behinderungen) und
@@ -300,7 +389,9 @@ structure Ausnahmen where
 def Ausnahmen.ausgenommen (a : Ausnahmen) : Bool :=
   a.omnibusOderTaxi || a.invalidenfahrzeug || a.hinterlegt45Tage || a.behinderung
 
-/-- Z 6 und Z 7 des § 4 Abs 3: elektrisches Kraftrad bis 4 kW bzw. Kraftrad bis 100 ccm. -/
+/-- Z 6 und Z 7 des § 4 Abs 3: elektrisches Kraftrad bis 4 kW bzw. Kraftrad bis 100 ccm. Z 7 nennt keinen
+    Antrieb; das Modell wendet sie nur auf Krafträder ohne Elektroantrieb an (Lesart 5 in
+    `VersStG.Kraftraeder`: sonst wäre jedes elektrische Kraftrad ausgenommen und Z 6 ohne Wirkung). -/
 def kraftradAusgenommen (elektrisch : Bool) (kw hubraum : Nat) : Bool :=
   (elektrisch && decide (kw ≤ 4)) || (!elektrisch && decide (hubraum ≤ 100))
 
@@ -467,5 +558,346 @@ theorem zuschlag_steigt :
     Zahlweise.halbjaehrlich.zuschlag ≤ Zahlweise.vierteljaehrlich.zuschlag ∧
     Zahlweise.vierteljaehrlich.zuschlag ≤ Zahlweise.monatlich.zuschlag := by
   decide
+
+/-! ## Die Abzugsbeträge als Regel über alle Jahre (Abs 1 Z 2 lit c sublit cc) -/
+
+/-- Hilfssatz: Die Tabelle der kW-Abzüge sinkt je Jahr um 1 (65 bis 53). -/
+private theorem reiheKw_formel : ∀ k, k < 13 → reiheKw.getD k 0 = 65 - k := by decide
+
+/-- Hilfssatz: Die Tabelle der Abzüge vom kombinierten CO2-Wert sinkt je Jahr um 3 (115 bis 79). -/
+private theorem reiheCo2_formel : ∀ k, k < 13 → reiheCo2.getD k 0 = 115 - 3 * k := by decide
+
+/-- Befund: Tabelle (2020 bis 2032) und Fortschreibung („ab 1. Jänner 2033 weiter jährlich um den
+    Wert 1 abgesenkt“) ergeben für den kW-Abzug eine einzige Regel für jedes Jahr: 65 kW weniger
+    die Zahl der Jahre seit 2020. Die Fortschreibung setzt die Tabelle also ohne Sprung fort. Für
+    Jahre vor 2020 nimmt das Modell den Wert 2020; ab 2085 wäre der Abzug null (Lesart: `Nat` bleibt
+    bei null stehen, der Wortlaut sagt nicht, was nach null geschieht). -/
+theorem abzugKw_formel (jahr : Nat) : abzugKw jahr = 65 - (jahr - 2020) := by
+  unfold abzugKw abzug
+  split
+  · exact reiheKw_formel (jahr - 2020) (by omega)
+  · have : reiheKw.getD 12 0 = 53 := by decide
+    rw [this]
+    omega
+
+/-- Befund: Ebenso der Abzug vom kombinierten CO2-Wert: 115 g/km weniger dreimal die Zahl der Jahre
+    seit 2020, für jedes Jahr. Im Jahr 2058 ist er 1 g/km; ab 2059 wäre er rechnerisch negativ, das
+    Modell setzt null (Lesart wie bei `abzugKw_formel`). -/
+theorem abzugCo2_formel (jahr : Nat) : abzugCo2 jahr = 115 - 3 * (jahr - 2020) := by
+  unfold abzugCo2 abzug
+  split
+  · exact reiheCo2_formel (jahr - 2020) (by omega)
+  · have : reiheCo2.getD 12 0 = 79 := by decide
+    rw [this]
+    omega
+
+/-- Die Grenze der Fortschreibung beim CO2-Abzug, beidseitig: 2058 noch 1 g/km, 2059 null. -/
+theorem abzugCo2_null_grenze : abzugCo2 2058 = 1 ∧ abzugCo2 2059 = 0 := by decide
+
+/-- Beispiel zu `abzugKw_formel` und `abzugCo2_formel` an einem Jahr der Fortschreibung: Bei Erstzulassung
+    im Jahr 2040 beträgt der Abzug 65 − 20 = 45 kW (Lesart 8) und 115 − 3 · 20 = 55 g/km. -/
+example : abzugKw 2040 = 45 ∧ abzugCo2 2040 = 55 := by
+  rw [abzugKw_formel, abzugCo2_formel]
+  decide
+
+/-- Befund: Für Pkw nach lit c sublit bb (Verbrennungsmotor, nicht extern aufladbarer Hybrid) zahlt
+    dasselbe Fahrzeug (gleiche Leistung, gleicher CO2-Wert) bei späterer Erstzulassung nie weniger,
+    für alle Jahre und alle Werte: Beide Abzugsbeträge werden von Jahr zu Jahr nie größer, der Rest
+    nach dem Abzug also nie kleiner. -/
+theorem verbrenner_spaeter_nie_billiger {j j' : Nat} (h : j ≤ j') (kw co2 : Nat) :
+    verbrenner j kw co2 ≤ verbrenner j' kw co2 := by
+  unfold verbrenner verbrennerNeu
+  rw [abzugKw_formel, abzugKw_formel, abzugCo2_formel, abzugCo2_formel]
+  omega
+
+/-- Beispiel zu `verbrenner_spaeter_nie_billiger`: Ein Benziner mit 100 kW und 150 g/km zahlt bei
+    Erstzulassung 2030 nicht weniger als bei Erstzulassung 2026: (41 + 53) mal 0,72 = 67,68 Euro
+    gegen (45 + 65) mal 0,72 = 79,20 Euro im Monat. -/
+example : verbrenner 2026 100 150 ≤ verbrenner 2030 100 150 ∧
+    verbrenner 2026 100 150 = 67680 ∧ verbrenner 2030 100 150 = 79200 :=
+  ⟨verbrenner_spaeter_nie_billiger (by decide) 100 150, by decide, by decide⟩
+
+/-- Befund: Für extern aufladbare Hybride (lit c sublit aa) gilt das nicht. Wegen der Sprünge der
+    Tabelle (`abzug_gewichtet_springt`) zahlt dasselbe Fahrzeug bei Erstzulassung 2026 statt 2025
+    und 2028 statt 2027 je 7,92 Euro im Monat weniger: Der kW-Abzug sinkt um 1 (0,72 Euro mehr), der
+    Abzug vom gewichtet kombinierten CO2 steigt um 12 (8,64 Euro weniger). Unter der Annahme, dass
+    kein Mindestwert (5 kW, 5 g/km) greift: mindestens 65 kW und 29 g/km (2025/2026) bzw. 63 kW und
+    41 g/km (2027/2028). -/
+theorem hybrid_spaeter_billiger (kw c : Nat) :
+    (65 ≤ kw → 29 ≤ c → hybrid 2026 kw c + 7920 = hybrid 2025 kw c) ∧
+    (63 ≤ kw → 41 ≤ c → hybrid 2028 kw c + 7920 = hybrid 2027 kw c) := by
+  unfold hybrid verbrennerNeu
+  rw [abzugKw_formel, abzugKw_formel, abzugKw_formel, abzugKw_formel]
+  have h25 : abzugGewichtet 2025 = 12 := by decide
+  have h26 : abzugGewichtet 2026 = 24 := by decide
+  have h27 : abzugGewichtet 2027 = 24 := by decide
+  have h28 : abzugGewichtet 2028 = 36 := by decide
+  rw [h25, h26, h27, h28]
+  omega
+
+/-- Nicht-Leerheit: 90 kW, 45 g/km gewichtet: 2027 (32 + 21) mal 0,72 = 38,16 Euro, 2028 (33 + 9)
+    mal 0,72 = 30,24 Euro. Ohne die Annahme wirkt der Mindestwert: mit 30 g/km sind es 2027
+    (32 + 6) mal 0,72 = 27,36 Euro, 2028 (33 + 5) mal 0,72 ebenfalls 27,36 Euro. -/
+theorem hybrid_spaeter_billiger_beispiel :
+    hybrid 2027 90 45 = 38160 ∧ hybrid 2028 90 45 = 30240 ∧
+    hybrid 2027 90 30 = 27360 ∧ hybrid 2028 90 30 = 27360 := by decide
+
+/-! ## Elektro-Pkw: der Betrag je weiteres Kilowatt und Kilogramm (Z 2 lit a) -/
+
+/-- Was das Kilowatt nach `kw` beim Elektro-Pkw kostet (Tausendstel Euro je Monat), abgeleitet aus
+    Z 2 lit a: bis 55 kW nichts (der Mindestwert von 10 kW über 45 kW greift, Lesart 1), das 56. bis
+    80. Kilowatt 0,25 Euro (verringerte Leistung bis 35 kW), das 81. bis 105. 0,35 Euro (nächste 25 kW),
+    jedes weitere 0,45 Euro. -/
+def grenzKwElektroPkw (kw : Nat) : Nat :=
+  if kw < 55 then 0 else if kw < 80 then 250 else if kw < 105 then 350 else 450
+
+/-- Was ein weiteres Kilogramm beim Elektro-Pkw kostet: bis 1 100 kg nichts (Mindestwert 200 kg über
+    900 kg), bis 1 400 kg 0,015 Euro, bis 2 100 kg 0,030 Euro, darüber 0,045 Euro. -/
+def grenzKgElektroPkw (kg : Nat) : Nat :=
+  if kg < 1100 then 0 else if kg < 1400 then 15 else if kg < 2100 then 30 else 45
+
+/-- Ausgewiesen (Umformung der Stufenrechnung): Für jede Leistung kostet das nächste Kilowatt genau
+    `grenzKwElektroPkw`; die Stufengrenzen (55, 80, 105 kW) liegen damit für alle Werte fest. Dass sie
+    dem Gesetz entsprechen, zeigen die Zahlenbeispiele, nicht dieser Satz. -/
+theorem kwTeil_schritt (kw : Nat) :
+    kwTeilElektroPkw (kw + 1) = kwTeilElektroPkw kw + grenzKwElektroPkw kw := by
+  unfold kwTeilElektroPkw grenzKwElektroPkw stufen
+  split <;> (try split) <;> (try split) <;> omega
+
+/-- Ausgewiesen (Umformung der Stufenrechnung): ebenso für jedes Gewicht das nächste Kilogramm
+    (Grenzen 1 100, 1 400, 2 100 kg). -/
+theorem kgTeil_schritt (kg : Nat) :
+    kgTeilElektroPkw (kg + 1) = kgTeilElektroPkw kg + grenzKgElektroPkw kg := by
+  unfold kgTeilElektroPkw grenzKgElektroPkw stufen
+  split <;> (try split) <;> (try split) <;> omega
+
+/-- Befund: Jeder Elektro-Pkw bis 55 kW und bis 1 100 kg zahlt denselben Sockel von 5,50 Euro im
+    Monat; wer mehr Leistung oder Gewicht hat, zahlt mehr. -/
+theorem elektro_pkw_sockel {kw kg : Nat} (h1 : kw ≤ 55) (h2 : kg ≤ 1100) : elektroPkw kw kg = 5500 := by
+  unfold elektroPkw kwTeilElektroPkw kgTeilElektroPkw stufen
+  omega
+
+/-- Befund (zweite Hälfte des Sockels): Wer mehr als 55 kW oder mehr als 1 100 kg hat, zahlt mehr als
+    5,50 Euro, für alle Werte. -/
+theorem elektro_pkw_ueber_sockel {kw kg : Nat} (h : 55 < kw ∨ 1100 < kg) : 5500 < elektroPkw kw kg := by
+  unfold elektroPkw kwTeilElektroPkw kgTeilElektroPkw stufen
+  omega
+
+/-- Die Grenze des Sockels beidseitig: 55 kW und 1 100 kg zahlen 5,50 Euro, 56 kW 5,75 Euro,
+    1 101 kg 5,515 Euro. -/
+theorem elektro_pkw_sockel_grenze :
+    elektroPkw 55 1100 = 5500 ∧ elektroPkw 56 1100 = 5750 ∧ elektroPkw 55 1101 = 5515 := by decide
+
+/-! ## Mindestbeträge der Altberechnung und von lit d -/
+
+/-- Befund: Der Mindestbetrag von 6,20 Euro (lit b) greift genau bis 34 kW (bei 34 kW ergibt die Stufe
+    10 mal 0,62 = 6,20 Euro selbst); ab 35 kW zahlt man mehr. -/
+theorem verbrenner_alt_mindest (kw : Nat) : verbrennerAlt kw = 6200 ↔ kw ≤ 34 := by
+  unfold verbrennerAlt stufen
+  omega
+
+/-- Befund: Ebenso der Mindestbetrag von 6,50 Euro nach lit d: genau bis 34 kW. -/
+theorem verbrenner_ohne_co2_mindest (kw : Nat) : verbrennerOhneCo2 kw = 6500 ↔ kw ≤ 34 := by
+  unfold verbrennerOhneCo2 stufen
+  omega
+
+/-- Die Grenze beidseitig: 34 kW 6,20 bzw. 6,50 Euro, 35 kW 6,82 bzw. 7,15 Euro. -/
+theorem mindest_grenze :
+    verbrennerAlt 34 = 6200 ∧ verbrennerAlt 35 = 6820 ∧
+    verbrennerOhneCo2 34 = 6500 ∧ verbrennerOhneCo2 35 = 7150 := by decide
+
+/-! ## Übrige Kraftfahrzeuge bis 3,5 t mit anderem Antrieb (Z 3 lit b und c) -/
+
+/-- Z 3 lit b sublit aa: Wohnmobile der Klasse M1 und Aufbauart „SA“ auf einem Basisfahrzeug der
+    Klasse N, erstmals vor dem 1. Oktober 2020 zugelassen: Leistung minus 24 kW, Stufen 66/20 kW zu
+    0,62/0,66/0,75 Euro, mindestens 6,20 Euro, kein Höchstbetrag (Tausendstel Euro). -/
+def wohnmobilAlt (kw : Nat) : Nat := max 6200 (stufen (kw - 24) 66 20 620 660 750)
+
+/-- Z 3 lit b sublit bb: alle übrigen Kraftfahrzeuge bis 3,5 t (ohne Zugmaschinen und Motorkarren),
+    erstmals vor dem 1. Oktober 2020 zugelassen: wie sublit aa, aber „höchstens aber 72 Euro“. -/
+def uebrigeAlt (kw : Nat) : Nat := min 72000 (max 6200 (stufen (kw - 24) 66 20 620 660 750))
+
+/-- Z 3 lit c: Wohnmobile „SA“ und übrige Kraftfahrzeuge bis 3,5 t, erstmals nach dem
+    30. September 2020 zugelassen: Leistung minus 24 kW, Stufen 66/20 kW zu 0,65/0,70/0,79 Euro,
+    mindestens 6,50 Euro, „höchstens aber 76 Euro“. -/
+def uebrigeNeu (kw : Nat) : Nat := min 76000 (max 6500 (stufen (kw - 24) 66 20 650 700 790))
+
+/-- Die Berechnungsarten für Wohnmobile „SA“ und übrige Kraftfahrzeuge bis 3,5 t (Z 3). -/
+inductive Uebrige where
+  /-- Z 3 lit a: rein elektrischer Antrieb, Leistung des Elektromotors (kW). -/
+  | elektro (kw : Nat)
+  /-- Z 3 lit b sublit aa: Wohnmobil „SA“, erstmals vor dem 1. Oktober 2020 zugelassen. -/
+  | wohnmobilVor2020 (kw : Nat)
+  /-- Z 3 lit b sublit bb: übriges Kraftfahrzeug, erstmals vor dem 1. Oktober 2020 zugelassen. -/
+  | uebrigeVor2020 (kw : Nat)
+  /-- Z 3 lit c: Wohnmobil „SA“ oder übriges Kraftfahrzeug, erstmals nach dem 30. September 2020. -/
+  | nach2020 (kw : Nat)
+  deriving DecidableEq, Repr
+
+/-- Die Steuer je Monat nach Z 3 in Tausendstel Euro vor den Zuschlägen. -/
+def Uebrige.monatlich : Uebrige → Nat
+  | .elektro kw => elektroUebrige kw
+  | .wohnmobilVor2020 kw => wohnmobilAlt kw
+  | .uebrigeVor2020 kw => uebrigeAlt kw
+  | .nach2020 kw => uebrigeNeu kw
+
+/-- Abs 3 nennt „Abs. 1 Z 3 lit. b sublit. aa und bb“: Zuschlag der Zahlweise nur für die Fahrzeuge
+    vor dem 1. Oktober 2020, nicht für lit a und c. -/
+def Uebrige.zuschlagsfaehig : Uebrige → Bool
+  | .wohnmobilVor2020 _ => true
+  | .uebrigeVor2020 _ => true
+  | _ => false
+
+/-- Ausgewiesen: Das alte Wohnmobil „SA“ rechnet wörtlich wie der alte Pkw nach Z 2 lit b (gleiche
+    Sätze, gleicher Mindestbetrag, kein Höchstbetrag). -/
+theorem wohnmobil_wie_pkw_alt (kw : Nat) : wohnmobilAlt kw = verbrennerAlt kw := rfl
+
+/-- Befund: Das übrige alte Kraftfahrzeug (sublit bb) zahlt nie mehr als der Pkw mit gleicher
+    Leistung nach Z 2 lit b und genau gleich viel bis 133 kW; ab 134 kW greift der Höchstbetrag von
+    72 Euro, den der Pkw nicht hat. -/
+theorem uebrige_alt_wie_pkw (kw : Nat) :
+    uebrigeAlt kw ≤ verbrennerAlt kw ∧ (uebrigeAlt kw = verbrennerAlt kw ↔ kw ≤ 133) := by
+  unfold uebrigeAlt verbrennerAlt stufen
+  omega
+
+/-- Befund: Ebenso zahlt das Fahrzeug nach Z 3 lit c nie mehr als der Pkw nach Z 2 lit d (gleiche
+    Sätze, 0,65/0,70/0,79 Euro) und genau gleich viel bis 134 kW; ab 135 kW greift der Höchstbetrag
+    von 76 Euro. -/
+theorem uebrige_neu_wie_pkw_lit_d (kw : Nat) :
+    uebrigeNeu kw ≤ verbrennerOhneCo2 kw ∧ (uebrigeNeu kw = verbrennerOhneCo2 kw ↔ kw ≤ 134) := by
+  unfold uebrigeNeu verbrennerOhneCo2 stufen
+  omega
+
+/-- Die Höchstbeträge beidseitig: sublit bb 133 kW 71,37 Euro, 134 kW 72 Euro (rechnerisch 72,12);
+    lit c 134 kW 75,86 Euro, 135 kW 76 Euro (rechnerisch 76,65); lit a (elektrisch, Leistung minus
+    16 kW) 126 kW 75,86 Euro, 127 kW 76 Euro. -/
+theorem uebrige_deckel_grenzen :
+    uebrigeAlt 133 = 71370 ∧ uebrigeAlt 134 = 72000 ∧ verbrennerAlt 134 = 72120 ∧
+    uebrigeNeu 134 = 75860 ∧ uebrigeNeu 135 = 76000 ∧ verbrennerOhneCo2 135 = 76650 ∧
+    elektroUebrige 126 = 75860 ∧ elektroUebrige 127 = 76000 := by decide
+
+/-- Die Mindestbeträge nach Z 3 beidseitig: bis 34 kW 6,20 bzw. 6,50 Euro, ab 35 kW mehr. -/
+theorem uebrige_mindest_grenzen :
+    uebrigeAlt 34 = 6200 ∧ uebrigeAlt 35 = 6820 ∧ uebrigeNeu 34 = 6500 ∧ uebrigeNeu 35 = 7150 := by
+  decide
+
+/-- Befund: Der Zuschlag nach Abs 3 trifft unter Z 3 genau die beiden Fälle vor Oktober 2020 (lit b
+    sublit aa und bb). Er wird auf die Steuer nach Abs 1 aufgeschlagen, auch auf den Höchstbetrag
+    (Lesart 5 im Kopf, umgesetzt in `Uebrige.monatlichMitZuschlag`). Ausgewiesen: Die Zuordnung
+    entfaltet nur die Definition. -/
+theorem uebrige_zuschlag :
+    (Uebrige.uebrigeVor2020 200).zuschlagsfaehig = true ∧
+    (Uebrige.wohnmobilVor2020 200).zuschlagsfaehig = true ∧
+    (Uebrige.nach2020 200).zuschlagsfaehig = false ∧ (Uebrige.elektro 200).zuschlagsfaehig = false := by
+  decide
+
+/-- Abs 3 für Z 3: die Steuer je Monat samt Zuschlag der Zahlweise (abgerundet), nur für die Fälle
+    vor Oktober 2020; der Zuschlag wird auf die Steuer nach Abs 1 samt Höchstbetrag gerechnet
+    (Lesart 5). -/
+def Uebrige.monatlichMitZuschlag (u : Uebrige) (z : Zahlweise) : Nat :=
+  if u.zuschlagsfaehig then u.monatlich * (100 + z.zuschlag) / 100 else u.monatlich
+
+/-- Befund: Ein übriges Kraftfahrzeug nach Z 3 lit b sublit bb zahlt in jeder Zahlweise und bei jeder
+    Leistung höchstens 79,20 Euro im Monat (72 Euro plus 10 %, Lesart 5); bei 134 kW und monatlicher
+    Zahlung genau 79,20 Euro, bei 133 kW 78,507 Euro. -/
+theorem uebrige_alt_mit_zuschlag_hoechstens (kw : Nat) (z : Zahlweise) :
+    (Uebrige.uebrigeVor2020 kw).monatlichMitZuschlag z ≤ 79200 := by
+  cases z <;> simp only [Uebrige.monatlichMitZuschlag, Uebrige.zuschlagsfaehig, Uebrige.monatlich,
+    uebrigeAlt, Zahlweise.zuschlag, ↓reduceIte] <;> omega
+
+/-- Die Grenze des Höchstbetrags samt Zuschlag beidseitig. -/
+theorem uebrige_alt_mit_zuschlag_grenze :
+    (Uebrige.uebrigeVor2020 134).monatlichMitZuschlag .monatlich = 79200 ∧
+    (Uebrige.uebrigeVor2020 133).monatlichMitZuschlag .monatlich = 78507 := by decide
+
+/-! ## Zuschlag für Fahrzeuge mit Fremdzündungsmotor vor 1987 (Abs 4) -/
+
+/-- Abs 4: „erhöht sich zusätzlich zu Abs. 3 […] um 20%“. Wie die 20 % zu den Prozenten nach Abs 3
+    hinzutreten, sagt der Wortlaut nicht: entweder beide Prozentsätze auf die Steuer nach Abs 1
+    (zusammengezählt) oder die 20 % auf die schon nach Abs 3 erhöhte Steuer (nacheinander). Beide
+    Lesarten sind hier Parameter; Rechtsprechung dazu wurde nicht gefunden. -/
+inductive Abs4Lesart where
+  | zusammengezaehlt
+  | nacheinander
+  deriving DecidableEq, Repr
+
+/-- Abs 4: Die Steuer (Tausendstel Euro, vor Abs 3) mit dem Zuschlag nach Abs 3 und, wenn
+    `abs4` gilt, dem Zuschlag von 20 % nach der gewählten Lesart (abgerundet). -/
+def mitZuschlaegen (l : Abs4Lesart) (abs4 : Bool) (z : Zahlweise) (betrag : Nat) : Nat :=
+  if abs4 then
+    match l with
+    | .zusammengezaehlt => betrag * (100 + z.zuschlag + 20) / 100
+    | .nacheinander => betrag * (100 + z.zuschlag) * 120 / 10000
+  else betrag * (100 + z.zuschlag) / 100
+
+/-- Abs 4: Der Zuschlag von 20 % gilt für Pkw nach Z 2 lit b und Wohnmobile nach Z 3 lit b sublit aa
+    mit Fremdzündungsmotor, die vor dem 1. Jänner 1987 erstmals im Inland zugelassen wurden, „sofern
+    nicht nachgewiesen wird“, dass sie die Schadstoffgrenzwerte der Kategorie A oder B einhalten.
+    `erfasst` heißt: Pkw nach lit b oder Wohnmobil nach Z 3 lit b sublit aa (nicht das übrige
+    Kraftfahrzeug nach sublit bb und kein Kraftrad). -/
+def abs4Zuschlag (erfasst fremdzuendung vor1987 nachweis : Bool) : Bool :=
+  erfasst && fremdzuendung && vor1987 && !nachweis
+
+/-- Befund: Bei jährlicher Zahlung (kein Zuschlag nach Abs 3) ergeben beide Lesarten dasselbe (20 %),
+    für jeden Betrag. -/
+theorem abs4_jaehrlich_gleich (betrag : Nat) :
+    mitZuschlaegen .zusammengezaehlt true .jaehrlich betrag =
+      mitZuschlaegen .nacheinander true .jaehrlich betrag := by
+  simp only [mitZuschlaegen, Zahlweise.zuschlag, ↓reduceIte, Nat.mul_assoc]
+  omega
+
+/-- Befund: Die Lesart „nacheinander“ ist nie niedriger als „zusammengezählt“, für jede Zahlweise und
+    jeden Betrag. -/
+theorem abs4_nacheinander_nie_niedriger (z : Zahlweise) (betrag : Nat) :
+    mitZuschlaegen .zusammengezaehlt true z betrag ≤ mitZuschlaegen .nacheinander true z betrag := by
+  cases z <;> simp only [mitZuschlaegen, Zahlweise.zuschlag, ↓reduceIte, Nat.mul_assoc] <;> omega
+
+/-- Befund: Bei unterjähriger Zahlung gehen die Lesarten auseinander: Pkw nach lit b mit 70 kW
+    (28,52 Euro), monatlich: zusammengezählt 30 % (37,076 Euro), nacheinander 1,10 mal 1,20 = 32 %
+    (37,6464 Euro, abgerundet 37,646). Ohne Abs 4 (Nachweis erbracht) 31,372 Euro. -/
+theorem abs4_lesarten_verschieden :
+    mitZuschlaegen .zusammengezaehlt true .monatlich (verbrennerAlt 70) = 37076 ∧
+    mitZuschlaegen .nacheinander true .monatlich (verbrennerAlt 70) = 37646 ∧
+    mitZuschlaegen .zusammengezaehlt false .monatlich (verbrennerAlt 70) = 31372 := by decide
+
+/-- Alle Ausgänge von `abs4Zuschlag`: der Benziner von 1985 ohne Nachweis ja; mit Nachweis, mit
+    Selbstzündung (Diesel), von 1987 oder als übriges Kraftfahrzeug (sublit bb) nein. -/
+example :
+    abs4Zuschlag true true true false = true ∧ abs4Zuschlag true true true true = false ∧
+    abs4Zuschlag true false true false = false ∧ abs4Zuschlag true true false false = false ∧
+    abs4Zuschlag false true true false = false := by decide
+
+/-! ## Fehlende Eintragung (Abs 10 Satz 4 Z 4 bis 8) -/
+
+/-- Abs 10 Satz 4 Z 4: Fehlt beim Elektro-Pkw (Z 2 lit a) die Eintragung, gelten 85 kW bzw.
+    1 700 kg (Lesart wie in `VersStG.Kraftraeder`: „oder“ heißt, jeder fehlende Wert für sich wird
+    ersetzt; `none` ist die fehlende Eintragung). -/
+def elektroPkwMitEintragung (kw kg : Option Nat) : Nat := elektroPkw (kw.getD 85) (kg.getD 1700)
+
+/-- Abs 10 Satz 4 Z 5: Z 2 lit b, Z 2 lit d, Z 3 lit b sublit aa und bb, Z 3 lit c: 50 kW. Hier
+    für lit b. -/
+def verbrennerAltMitEintragung (kw : Option Nat) : Nat := verbrennerAlt (kw.getD 50)
+
+/-- Abs 10 Satz 4 Z 7: Z 2 lit c sublit bb: 85 kW bzw. 125 g/km (Lesart wie oben). -/
+def verbrennerMitEintragung (jahr : Nat) (kw co2 : Option Nat) : Nat :=
+  verbrenner jahr (kw.getD 85) (co2.getD 125)
+
+/-- Abs 10 Satz 4 Z 6: Z 2 lit c sublit aa: 85 kW bzw. 60 g/km gewichtet (Lesart wie oben). -/
+def hybridMitEintragung (jahr : Nat) (kw co2 : Option Nat) : Nat :=
+  hybrid jahr (kw.getD 85) (co2.getD 60)
+
+/-- Abs 10 Satz 4 Z 8: Z 3 lit a: 40 kW. -/
+def elektroUebrigeMitEintragung (kw : Option Nat) : Nat := elektroUebrige (kw.getD 40)
+
+/-- Beispiele zu Abs 10 Satz 4: Elektro-Pkw ohne Eintragung (85 kW, 1 700 kg): 40 kW zu 8,75 + 1,75
+    und 800 kg zu 7,50 + 9,00, zusammen 27,00 Euro; lit b mit 50 kW (26 kW zu 0,62): 16,12 Euro;
+    Verbrenner 2026 ohne Werte: (85 − 59 + 125 − 97) mal 0,72 = 38,88 Euro; Hybrid 2026 ohne Werte:
+    (26 + 36) mal 0,72 = 44,64 Euro; Z 3 lit a mit 40 kW: 24 kW zu 0,65 = 15,60 Euro; eine
+    vorhandene Eintragung geht vor. -/
+theorem eintragung_fehlt_beispiele :
+    elektroPkwMitEintragung none none = 27000 ∧ verbrennerAltMitEintragung none = 16120 ∧
+    verbrennerMitEintragung 2026 none none = 38880 ∧ hybridMitEintragung 2026 none none = 44640 ∧
+    elektroUebrigeMitEintragung none = 15600 ∧
+    elektroPkwMitEintragung (some 100) (some 1800) = elektroPkw 100 1800 := by decide
 
 end AustrianLawLean.VersStG.Motorbezogen
