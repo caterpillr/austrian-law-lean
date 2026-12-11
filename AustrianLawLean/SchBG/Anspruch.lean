@@ -151,7 +151,8 @@ Richtlinie 2004/38/EG über das Recht der Unionsbürger, sich im Hoheitsgebiet d
 aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen`, wo nicht entschieden). (5) Der
 Besuch „als ordentlicher Schüler“ (oder nach § 1b Abs 4 gleichgestellt) ist für jede Schulart verlangt, auch für die
 Schule für medizinische Assistenzberufe, bei der § 9 Abs 1 die Worte nach dem Satzbau nicht ausdrücklich wiederholt;
-§ 11 Abs 1 sagt für „eine in § 9 Abs. 1 genannte Schule“ „als ordentlicher Schüler“ (`grund_feststehender_mangel`).
+§ 11 Abs 1 sagt „für den Besuch einer in § 9 Abs. 1 genannten Schule als ordentlicher Schüler“
+(`grund_feststehender_mangel`).
 
 ## Nicht modelliert
 
@@ -500,8 +501,8 @@ Einzelwerten und zeigen, dass ein feststehender Mangel jede offene Wertung schl�
     gleichgestellt) oder hat er den Schulbesuch nach der Altersgrenze des § 2 Z 2 begonnen, steht keine der drei Beihilfen zu, gleich wie Anspruchsberechtigung (§ 1a),
     auswärtiger Schulbesuch und Bedürftigkeit gewertet sind, auch wenn sie offen sind. Das Modell verlangt den
     ordentlichen Schüler für jede Schulart, auch für die Schule für medizinische Assistenzberufe, bei der § 9 Abs 1
-    „als ordentlicher Schüler“ nach dem Satzbau nicht ausdrücklich wiederholt (Lesart; § 11 Abs 1 sagt für
-    „eine in § 9 Abs. 1 genannte Schule“ „als ordentlicher Schüler“). -/
+    „als ordentlicher Schüler“ nach dem Satzbau nicht ausdrücklich wiederholt (Lesart; § 11 Abs 1 sagt „für den
+    Besuch einer in § 9 Abs. 1 genannten Schule als ordentlicher Schüler“). -/
 theorem grund_feststehender_mangel (a : Antrag)
     (h : a.ordentlicherSchueler = false ∨ altersgrenzeEingehalten a.alter = false) :
     grund a = ⟨.nein, .nein, .nein⟩ := by
