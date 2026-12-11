@@ -55189,7 +55189,8 @@
       "norm": "BSVG §30",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/BSVG/Beitrag.lean"
+        "AustrianLawLean/BSVG/Beitrag.lean",
+        "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ]
     },
     {
@@ -55227,6 +55228,14 @@
     {
       "gesichtet": [],
       "norm": "AMPFG §2a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "AMPFG §11",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean"

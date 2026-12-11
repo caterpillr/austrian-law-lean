@@ -814,6 +814,8 @@ import AustrianLawLean.BSVG.Beitrag
 import AustrianLawLean.BSVG.Beitragsgrundlage
 import AustrianLawLean.Faelle.Tischlerei
 import AustrianLawLean.Fragen.Sozialbeitraege
+import AustrianLawLean.Fragen.Bauernbeitraege
+import AustrianLawLean.Fragen.Arbeitslosenversicherung
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
 import AustrianLawLean.IESG.Zuschlag
