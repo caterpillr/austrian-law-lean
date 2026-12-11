@@ -371,17 +371,19 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/EAVG/Rechtsfolge.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
+        "AustrianLawLean/Faelle/Bahnverspaetung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
         "AustrianLawLean/Faelle/Wochenbett.lean",
+        "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
-        "AustrianLawLean/EisbBFG/Entschaedigung.lean",
-        "AustrianLawLean/Faelle/Bahnverspaetung.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean"
       ]
     },
     {
@@ -394,14 +396,16 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
-        "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean",
-        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/Faelle/Wanderblog.lean",
-        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+        "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/GlBG/Fristen.lean",
+        "AustrianLawLean/Grundlagen/Lebensalter.lean",
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
     {
@@ -4509,8 +4513,10 @@
       "nummer": "3",
       "dokumentnummer": "NOR40151372",
       "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/GlBG/Beendigung.lean",
-        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
       ]
     },
     {
@@ -4520,8 +4526,10 @@
       "nummer": "12",
       "dokumentnummer": "NOR40151376",
       "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/GlBG/Beendigung.lean",
-        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
       ],
       "notiz": "Abs 7 und 12 zitiert"
     },
@@ -4532,8 +4540,10 @@
       "nummer": "15",
       "dokumentnummer": "NOR40151377",
       "dateien": [
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/GlBG/Beendigung.lean",
-        "AustrianLawLean/Faelle/KrankenstandKuendigung.lean"
+        "AustrianLawLean/GlBG/Fristen.lean"
       ],
       "notiz": "Abs 1a, 2, 3 zitiert"
     },
@@ -4544,7 +4554,9 @@
       "nummer": "17",
       "dokumentnummer": "NOR40100140",
       "dateien": [
-        "AustrianLawLean/GlBG/Beendigung.lean"
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -4555,7 +4567,9 @@
       "nummer": "26",
       "dokumentnummer": "NOR40151382",
       "dateien": [
-        "AustrianLawLean/GlBG/Beendigung.lean"
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
       ],
       "notiz": "nur Abs 7 Satz 1 zitiert"
     },
@@ -4566,7 +4580,9 @@
       "nummer": "29",
       "dokumentnummer": "NOR40100145",
       "dateien": [
-        "AustrianLawLean/GlBG/Beendigung.lean"
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
+        "AustrianLawLean/GlBG/Beendigung.lean",
+        "AustrianLawLean/GlBG/Fristen.lean"
       ],
       "notiz": "nur als inhaltsgleich mit § 15 Abs 1a erwähnt"
     },
@@ -10009,6 +10025,7 @@
       "dateien": [
         "AustrianLawLean/EO/Gewaltschutz.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
@@ -46747,6 +46764,136 @@
         "AustrianLawLean/BVG/Altersgrenzen.lean"
       ],
       "notiz": "Vollziehung; nicht modelliert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126080",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "unmittelbare und mittelbare Diskriminierung (Abs 1 bis 4)"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40255852",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ],
+      "notiz": "Rechte aus Karenz und Pflegefreistellung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40126081",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "sexuelle Belästigung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126082",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ],
+      "notiz": "geschlechtsbezogene Belästigung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40151374",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40151394",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40126086",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40052900",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126087",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40151380",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40151395",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean",
+        "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
+      ],
+      "notiz": "Abs 1 bis 3 gleichlautend mit § 10"
     }
   ],
   "judikatur": [
@@ -56693,6 +56840,149 @@
       "dateien": [
         "AustrianLawLean/Praxisfaelle/StaatsbuergerschaftBehinderung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §5a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §12",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §15",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §17",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Praxisfaelle/GlBGAlter55.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §19",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §21",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Belaestigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Rechtsfolgen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §29",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Tatbestaende.lean",
+        "AustrianLawLean/Praxisfaelle/GlBGAlter55.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §23",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §24",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Stellenausschreibung.lean"
+      ],
+      "notiz": "0 Treffer"
     }
   ],
   "abdeckung": [

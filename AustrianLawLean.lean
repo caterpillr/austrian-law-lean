@@ -1271,3 +1271,11 @@ import AustrianLawLean.Faelle.ZugangZumAmt
 import AustrianLawLean.Fragen.Gleichheit
 import AustrianLawLean.Praxisfaelle.StaatsbuergerschaftBehinderung
 import AustrianLawLean.StGG.Aemter
+import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
+import AustrianLawLean.Fragen.GlBG
+import AustrianLawLean.GlBG.Belaestigung
+import AustrianLawLean.GlBG.Fristen
+import AustrianLawLean.GlBG.Rechtsfolgen
+import AustrianLawLean.GlBG.Stellenausschreibung
+import AustrianLawLean.GlBG.Tatbestaende
+import AustrianLawLean.Praxisfaelle.GlBGAlter55
