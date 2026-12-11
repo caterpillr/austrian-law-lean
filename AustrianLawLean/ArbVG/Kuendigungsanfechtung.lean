@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Kündigungsanfechtung im Betrieb mit Betriebsrat (§§ 105, 107 ArbVG)
 
@@ -62,7 +64,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (Review 6. 12. 2026): OGH zu § 105 ArbVG (Rechtssätze). „Wesentliche Interessen“ und der
 Vergleich sozialer Gesichtspunkte sind unbestimmte Rechtsbegriffe, die das Gericht im Einzelfall
-füllt; sie sind hier Parameter. Die Rechtssätze zeigen, wie das Gericht sie füllt.
+füllt; sie sind hier Parameter (die Wertung „wesentliche Interessen beeinträchtigt“ seit AP 209c vom Typ
+`Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`). Die Rechtssätze zeigen, wie das Gericht sie füllt.
 
 * **OGH RS0109390** (ECLI:AT:OGH0002:1998:RS0109390, zuletzt 2013-11-29): „Als "keine Stellungnahme"
   ist jede Stellungnahme des Betriebsrates anzusehen, die weder als ausdrücklicher Widerspruch, noch
@@ -122,6 +125,20 @@ füllt; sie sind hier Parameter. Die Rechtssätze zeigen, wie das Gericht sie f�
 Woche“ oder „zwei Wochen“ endet mit dem Ablauf des 7. bzw. 14. Tages; die Berechnung nach
 Kalender, Wochenenden und Feiertagen ist nicht modelliert. Der Betriebsrat wird am Tag der
 Verständigung vom Ausspruch (`verstaendigung`) informiert; der Normalfall ist Tag 0.
+
+* **Wesentliche Interessen sind eine Wertung, `offen` ist nicht „nein“ (AP 209c, `sozial`, `ausgang`, `sozial_wie_bisher`,
+  `ausgang_wie_bisher`, `sozial_monoton_exakt`, `ausgang_monoton_exakt`):** Ob die Kündigung wesentliche Interessen des
+  Arbeitnehmers beeinträchtigt (§ 105 Abs 3 Z 2 Satz 2), war ein `Bool := false`; ohne Angabe lieferte die Prüfung still
+  „keine wesentliche Beeinträchtigung“, also keine Sozialwidrigkeit. Jetzt ist es eine `Wertung` (Voreinstellung `offen`). Was
+  aus den Tatsachen feststeht, geht vor: Wartezeit nicht erfüllt und Zustimmung des Betriebsrats (Abs 6) entscheiden auch bei
+  offener Wertung. Sonst ist `sozial` bei offener Wertung `Sozial.wesentlicheInteressenOffen`, und `ausgang` hat den
+  Offen-Ausgang `Ausgang.sozialwidrigkeitOffen`; steht aber schon fest, dass der Betriebsinhaber die Kündigung rechtfertigt
+  (Person oder Betrieb, ohne den Härtevergleich des Abs 3c), ist die Kündigung bei jeder Entscheidung der Wertung nicht
+  sozialwidrig: `ohneErfolgImModell` mit dem Grund `wesentlicheInteressenOffen`. Mit entschiedener Wertung rechnet alles wie
+  bisher. Monotonie und Exaktheit sind in der Sprache von `Grundlagen.WertungSchnittstelle` bewiesen (bei `ausgang` bis auf den
+  Grund einer Erfolglosigkeit, `Ausgang.GleichBisAufGrund`). Die übrigen Felder (`personRechtfertigt`, `betriebRechtfertigt`,
+  `sozialvergleichHaerter`, `anderesMotivWahrscheinlicher`) sind weiter `Bool` mit Voreinstellung `false` (Nachweise und
+  Würdigungen des Verfahrens, nicht in diesem Paket umgestellt).
 
 ## Nicht modelliert
 
@@ -188,8 +205,9 @@ structure Kuendigung where
   motiv : Option Motiv := none
   /-- Abs 5 Satz 2: Ein anderes, vom Arbeitgeber glaubhaft gemachtes Motiv ist wahrscheinlicher. -/
   anderesMotivWahrscheinlicher : Bool := false
-  /-- Abs 3 Z 2: Die Kündigung beeinträchtigt wesentliche Interessen des Arbeitnehmers. -/
-  wesentlicheInteressenBeeintraechtigt : Bool := false
+  /-- Abs 3 Z 2: Die Kündigung beeinträchtigt wesentliche Interessen des Arbeitnehmers (unbestimmter Rechtsbegriff, Wertung;
+      Voreinstellung `offen`, nicht entschieden; seit AP 209c `Wertung`, früher `Bool := false`). -/
+  wesentlicheInteressenBeeintraechtigt : Grundlagen.Wertung.Wertung := .offen
   /-- Abs 3 Z 2 lit a: Der Betriebsinhaber hat Umstände in der Person nachgewiesen. -/
   personRechtfertigt : Bool := false
   /-- Abs 3 Z 2 lit b: Der Betriebsinhaber hat betriebliche Erfordernisse nachgewiesen. -/
@@ -206,22 +224,35 @@ inductive Sozial where
   | gerechtfertigtDurchPerson
   | gerechtfertigtDurchBetrieb
   | sozialwidrig
+  /-- Wartezeit erfüllt, keine Zustimmung des Betriebsrats, aber ob die Kündigung wesentliche Interessen beeinträchtigt, ist
+      `offen` (AP 209c): Ob sie sozialwidrig ist, steht nicht fest. -/
+  | wesentlicheInteressenOffen
   deriving DecidableEq, Repr
+
+/-- § 105 Abs 3 Z 2 lit a und b, Abs 3c: Der Ausgang, **wenn** die Kündigung wesentliche Interessen beeinträchtigt:
+    gerechtfertigt durch Umstände in der Person (lit a), gerechtfertigt durch betriebliche Erfordernisse (lit b; bei
+    Widerspruch des Betriebsrats und größerer Härte nach Abs 3c nicht), sonst sozialwidrig. -/
+def sozialBeiBeeintraechtigung (k : Kuendigung) : Sozial :=
+  if k.personRechtfertigt then .gerechtfertigtDurchPerson
+  else if k.betriebRechtfertigt && !(decide (k.brStellung = .widerspruch) && k.sozialvergleichHaerter)
+  then .gerechtfertigtDurchBetrieb
+  else .sozialwidrig
 
 /-- § 105 Abs 3 Z 2, 3c und 6: Sozialwidrig ist die Kündigung, wenn der Arbeitnehmer mindestens
     sechs Monate im Betrieb ist, der Betriebsrat nicht zugestimmt hat, wesentliche Interessen
     beeinträchtigt sind und der Betriebsinhaber weder Umstände in der Person (lit a) noch betriebliche
     Erfordernisse (lit b) nachweist. Hat der Betriebsrat widersprochen und ergibt der Vergleich
     sozialer Gesichtspunkte größere Härte, rechtfertigen betriebliche Erfordernisse nicht (Abs 3c;
-    hier nach dem Wortlaut so ausgelegt, dass die Härte die Rechtfertigung nach lit b beseitigt). -/
+    hier nach dem Wortlaut so ausgelegt, dass die Härte die Rechtfertigung nach lit b beseitigt).
+    Die Wartezeit und die Zustimmung des Betriebsrats gehen vor (feststehend schlägt offen); ist erst dann
+    `wesentlicheInteressenBeeintraechtigt` offen, ist das Ergebnis `wesentlicheInteressenOffen`. -/
 def sozial (k : Kuendigung) : Sozial :=
   if k.monateImBetrieb < 6 then .wartezeitNichtErfuellt
   else if k.brStellung = .zustimmung then .ausgeschlossenDurchZustimmung
-  else if !k.wesentlicheInteressenBeeintraechtigt then .keineWesentlicheBeeintraechtigung
-  else if k.personRechtfertigt then .gerechtfertigtDurchPerson
-  else if k.betriebRechtfertigt && !(decide (k.brStellung = .widerspruch) && k.sozialvergleichHaerter)
-  then .gerechtfertigtDurchBetrieb
-  else .sozialwidrig
+  else match k.wesentlicheInteressenBeeintraechtigt with
+    | .nein => .keineWesentlicheBeeintraechtigung
+    | .ja => sozialBeiBeeintraechtigung k
+    | .offen => .wesentlicheInteressenOffen
 
 /-- § 105 Abs 3 Z 1 und Abs 5: Ein verpöntes Motiv führt zum Erfolg, wenn es glaubhaft gemacht ist
     (Parameter `motiv`) und nicht ein anderes Motiv wahrscheinlicher ist. -/
@@ -234,14 +265,29 @@ inductive Ausgang where
   | unwirksamWegenMotiv (m : Motiv)
   | unwirksamWegenSozialwidrigkeit
   | ohneErfolgImModell (grund : Sozial)
+  /-- Kein verpöntes Motiv steht fest, und ob die Kündigung sozialwidrig ist, hängt allein an der offenen Wertung
+      `wesentlicheInteressenBeeintraechtigt` (AP 209c): mit `ja` wäre sie unwirksam, mit `nein` ohne Erfolg. -/
+  | sozialwidrigkeitOffen
   deriving DecidableEq, Repr
 
-/-- § 105 Abs 3 und 7: Ausgang der Anfechtungsklage. -/
+/-- § 105 Abs 3 Z 2 und Abs 7: Der Ausgang, wenn kein verpöntes Motiv feststeht. Sozialwidrig heißt unwirksam; ist die
+    Wertung der wesentlichen Interessen offen, ist der Ausgang `sozialwidrigkeitOffen`, außer es steht schon fest, dass die
+    Kündigung gerechtfertigt wäre (`sozialBeiBeeintraechtigung` nicht sozialwidrig): dann ohne Erfolg, gleich wie die Wertung
+    ausfällt. -/
+def sozialAusgang (k : Kuendigung) : Ausgang :=
+  match sozial k with
+  | .sozialwidrig => .unwirksamWegenSozialwidrigkeit
+  | .wesentlicheInteressenOffen =>
+      if sozialBeiBeeintraechtigung k = .sozialwidrig then .sozialwidrigkeitOffen
+      else .ohneErfolgImModell .wesentlicheInteressenOffen
+  | g => .ohneErfolgImModell g
+
+/-- § 105 Abs 3 und 7: Ausgang der Anfechtungsklage. Ein glaubhaft gemachtes verpöntes Motiv geht vor (Abs 3 Z 1, Abs 5);
+    sonst gilt `sozialAusgang`. -/
 def ausgang (k : Kuendigung) : Ausgang :=
   match motivErfolgreich k with
   | some m => .unwirksamWegenMotiv m
-  | none => if sozial k = .sozialwidrig then .unwirksamWegenSozialwidrigkeit
-            else .ohneErfolgImModell (sozial k)
+  | none => sozialAusgang k
 
 /-- Wer ficht an: der Betriebsrat auf Verlangen des Arbeitnehmers oder der Arbeitnehmer selbst. -/
 inductive Anfechtender where
@@ -290,27 +336,28 @@ def kuendigungAusgesprochenWirksam (tagKuendigung verstaendigung : Nat)
 /-- Beispiele: jeder Ausgang der Sozialprüfung und der Anfechtung, und die Fristen. -/
 example :
     sozial { monateImBetrieb := 5, brStellung := .keineStellungnahme } = .wartezeitNichtErfuellt ∧
-    sozial { monateImBetrieb := 72, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := true }
+    sozial { monateImBetrieb := 72, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja }
       = .ausgeschlossenDurchZustimmung ∧
-    sozial { monateImBetrieb := 72, brStellung := .widerspruch } = .keineWesentlicheBeeintraechtigung ∧
+    sozial { monateImBetrieb := 72, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .nein }
+      = .keineWesentlicheBeeintraechtigung ∧
     sozial { monateImBetrieb := 72, brStellung := .widerspruch,
-             wesentlicheInteressenBeeintraechtigt := true, personRechtfertigt := true }
+             wesentlicheInteressenBeeintraechtigt := .ja, personRechtfertigt := true }
       = .gerechtfertigtDurchPerson ∧
     sozial { monateImBetrieb := 72, brStellung := .widerspruch,
-             wesentlicheInteressenBeeintraechtigt := true, betriebRechtfertigt := true }
+             wesentlicheInteressenBeeintraechtigt := .ja, betriebRechtfertigt := true }
       = .gerechtfertigtDurchBetrieb ∧
     sozial { monateImBetrieb := 72, brStellung := .widerspruch,
-             wesentlicheInteressenBeeintraechtigt := true, betriebRechtfertigt := true,
+             wesentlicheInteressenBeeintraechtigt := .ja, betriebRechtfertigt := true,
              sozialvergleichHaerter := true } = .sozialwidrig ∧
     sozial { monateImBetrieb := 72, brStellung := .keineStellungnahme,
-             wesentlicheInteressenBeeintraechtigt := true } = .sozialwidrig ∧
+             wesentlicheInteressenBeeintraechtigt := .ja } = .sozialwidrig ∧
     ausgang { monateImBetrieb := 72, brStellung := .zustimmung,
               motiv := some .gewerkschaftTaetigkeit } = .unwirksamWegenMotiv .gewerkschaftTaetigkeit ∧
     ausgang { monateImBetrieb := 72, brStellung := .zustimmung,
               motiv := some .gewerkschaftTaetigkeit, anderesMotivWahrscheinlicher := true }
       = .ohneErfolgImModell .ausgeschlossenDurchZustimmung ∧
     ausgang { monateImBetrieb := 72, brStellung := .keineStellungnahme,
-              wesentlicheInteressenBeeintraechtigt := true } = .unwirksamWegenSozialwidrigkeit ∧
+              wesentlicheInteressenBeeintraechtigt := .ja } = .unwirksamWegenSozialwidrigkeit ∧
     letzterTag .widerspruch .betriebsrat 0 = some 7 ∧
     letzterTag .widerspruch .arbeitnehmer 0 = some 21 ∧
     letzterTag .keineStellungnahme .arbeitnehmer 0 = some 14 ∧
@@ -328,10 +375,11 @@ example :
 theorem zustimmung_schliesst_sozialwidrigkeit_aus (k : Kuendigung) (h : k.brStellung = .zustimmung) :
     ausgang k ≠ .unwirksamWegenSozialwidrigkeit := by
   unfold ausgang
-  have : sozial k ≠ .sozialwidrig := by
-    unfold sozial
-    split <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> simp_all
-  cases hm : motivErfolgreich k <;> simp [this]
+  have hs : sozial k = .wartezeitNichtErfuellt ∨ sozial k = .ausgeschlossenDurchZustimmung := by
+    by_cases h1 : k.monateImBetrieb < 6 <;> simp [sozial, h1, h]
+  cases hm : motivErfolgreich k with
+  | some m => simp
+  | none => rcases hs with hs | hs <;> simp [sozialAusgang, hs]
 
 /-- Befund (§ 105 Abs 3 Z 1): Ein glaubhaft gemachtes, nicht überwogenes verpöntes Motiv führt bei
     jeder Haltung des Betriebsrats und unabhängig von der Dauer zum Erfolg. -/
@@ -344,15 +392,17 @@ theorem motiv_unabhaengig_vom_betriebsrat (k : Kuendigung) (m : Motiv) (hm : k.m
 theorem wartezeit_sechs_monate (k : Kuendigung) (h : k.monateImBetrieb < 6) :
     ausgang k ≠ .unwirksamWegenSozialwidrigkeit := by
   unfold ausgang
-  have : sozial k ≠ .sozialwidrig := by simp [sozial, h]
-  cases hm : motivErfolgreich k <;> simp [this]
+  have hs : sozial k = .wartezeitNichtErfuellt := by simp [sozial, h]
+  cases hm : motivErfolgreich k with
+  | some m => simp
+  | none => simp [sozialAusgang, hs]
 
 /-- Befund (§ 105 Abs 4 Satz 4): Hat der Betriebsrat nicht widersprochen, ist der Sozialvergleich für
     das Ergebnis ohne Bedeutung. -/
 theorem sozialvergleich_nur_nach_widerspruch (k : Kuendigung) (b : Bool)
     (h : k.brStellung ≠ .widerspruch) :
     sozial { k with sozialvergleichHaerter := b } = sozial k := by
-  simp [sozial, h]
+  simp [sozial, sozialBeiBeeintraechtigung, h]
 
 /-- Befund (§ 105 Abs 4): Ohne Widerspruch (Schweigen oder Zustimmung) hat der Arbeitnehmer zwei
     Wochen ab Zugang. -/
@@ -381,5 +431,367 @@ theorem kuendigung_vor_ablauf_unwirksam (t v : Nat) (h : t ≤ v + 7) :
     kuendigungAusgesprochenWirksam t v false = false := by
   simp [kuendigungAusgesprochenWirksam]
   omega
+
+/-! ## Offene Wertung der wesentlichen Interessen: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
+
+/-- Hilfssatz: `sozial` bei nicht erfüllter Wartezeit. -/
+theorem sozial_wartezeit (k : Kuendigung) (h : k.monateImBetrieb < 6) : sozial k = .wartezeitNichtErfuellt := by
+  simp [sozial, h]
+
+/-- Hilfssatz: `sozial` bei Zustimmung des Betriebsrats. -/
+theorem sozial_zustimmung (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : k.brStellung = .zustimmung) :
+    sozial k = .ausgeschlossenDurchZustimmung := by
+  simp [sozial, h1, h2]
+
+/-- Hilfssatz: `sozial` bei verneinter Wertung. -/
+theorem sozial_nein (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .nein) : sozial k = .keineWesentlicheBeeintraechtigung := by
+  simp [sozial, h1, h2, hw]
+
+/-- Hilfssatz: `sozial` bei bejahter Wertung. -/
+theorem sozial_ja (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .ja) : sozial k = sozialBeiBeeintraechtigung k := by
+  simp [sozial, h1, h2, hw]
+
+/-- Hilfssatz: `sozial` bei offener Wertung. -/
+theorem sozial_offen (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .offen) : sozial k = .wesentlicheInteressenOffen := by
+  simp [sozial, h1, h2, hw]
+
+/-- **Satz (Verhalten wie bisher, `sozial`):** Ist die Wertung der wesentlichen Interessen entschieden (`ja` oder `nein`),
+    rechnet `sozial` wie die frühere Bool-Fassung (`wesentlicheInteressenBeeintraechtigt : Bool`, `ja` als `true`). -/
+theorem sozial_wie_bisher (k : Kuendigung) (h : k.wesentlicheInteressenBeeintraechtigt ≠ .offen) :
+    sozial k =
+      if k.monateImBetrieb < 6 then .wartezeitNichtErfuellt
+      else if k.brStellung = .zustimmung then .ausgeschlossenDurchZustimmung
+      else if !decide (k.wesentlicheInteressenBeeintraechtigt = .ja) then .keineWesentlicheBeeintraechtigung
+      else if k.personRechtfertigt then .gerechtfertigtDurchPerson
+      else if k.betriebRechtfertigt && !(decide (k.brStellung = .widerspruch) && k.sozialvergleichHaerter)
+      then .gerechtfertigtDurchBetrieb
+      else .sozialwidrig := by
+  unfold sozial sozialBeiBeeintraechtigung
+  by_cases h1 : k.monateImBetrieb < 6
+  · simp [h1]
+  by_cases h2 : k.brStellung = .zustimmung
+  · simp [h1, h2]
+  cases hw : k.wesentlicheInteressenBeeintraechtigt <;> simp_all
+
+/-- Hilfssatz: Die Prüfung bei Beeinträchtigung ist nie `keineWesentlicheBeeintraechtigung` und nie
+    `wesentlicheInteressenOffen`. -/
+theorem sozialBeiBeeintraechtigung_ne (k : Kuendigung) :
+    sozialBeiBeeintraechtigung k ≠ .keineWesentlicheBeeintraechtigung ∧
+      sozialBeiBeeintraechtigung k ≠ .wesentlicheInteressenOffen := by
+  unfold sozialBeiBeeintraechtigung
+  split <;> (try split) <;> simp
+
+/-- Hilfssatz: `sozialBeiBeeintraechtigung` hängt nicht von der Wertung der wesentlichen Interessen ab. -/
+theorem sozialBeiBeeintraechtigung_update (k : Kuendigung) (u : Grundlagen.Wertung.Wertung) :
+    sozialBeiBeeintraechtigung { k with wesentlicheInteressenBeeintraechtigt := u } = sozialBeiBeeintraechtigung k := rfl
+
+/-- Hilfssatz: `motivErfolgreich` hängt nicht von der Wertung der wesentlichen Interessen ab. -/
+theorem motivErfolgreich_update (k : Kuendigung) (u : Grundlagen.Wertung.Wertung) :
+    motivErfolgreich { k with wesentlicheInteressenBeeintraechtigt := u } = motivErfolgreich k := rfl
+
+/-- Hilfssatz: Bei entschiedener Wertung ist `sozial` nie `wesentlicheInteressenOffen`. -/
+theorem sozial_ne_offen (k : Kuendigung) (h : k.wesentlicheInteressenBeeintraechtigt ≠ .offen) :
+    sozial k ≠ .wesentlicheInteressenOffen := by
+  by_cases h1 : k.monateImBetrieb < 6
+  · rw [sozial_wartezeit k h1]; simp
+  by_cases h2 : k.brStellung = .zustimmung
+  · rw [sozial_zustimmung k h1 h2]; simp
+  cases hw : k.wesentlicheInteressenBeeintraechtigt with
+  | nein => rw [sozial_nein k h1 h2 hw]; simp
+  | ja => rw [sozial_ja k h1 h2 hw]; exact (sozialBeiBeeintraechtigung_ne k).2
+  | offen => exact absurd hw h
+
+/-- **Satz (Verhalten wie bisher, `ausgang`):** Ist die Wertung der wesentlichen Interessen entschieden, rechnet `ausgang`
+    wie die frühere Fassung: Motiv, sonst `sozialwidrig` ist unwirksam, alles andere ist ohne Erfolg (mit dem Grund
+    `sozial k`). -/
+theorem ausgang_wie_bisher (k : Kuendigung) (h : k.wesentlicheInteressenBeeintraechtigt ≠ .offen) :
+    ausgang k =
+      match motivErfolgreich k with
+      | some m => .unwirksamWegenMotiv m
+      | none => if sozial k = .sozialwidrig then .unwirksamWegenSozialwidrigkeit
+                else .ohneErfolgImModell (sozial k) := by
+  have hn := sozial_ne_offen k h
+  unfold ausgang
+  cases hm : motivErfolgreich k with
+  | some m => rfl
+  | none =>
+    unfold sozialAusgang
+    cases hs : sozial k <;> simp_all
+
+/-- Die Kündigung als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung der wesentlichen Interessen unterscheidet
+    und diese verfeinert; entschieden heißt: die Wertung ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Kuendigung :=
+  ⟨fun k k' => ∃ u, k' = { k with wesentlicheInteressenBeeintraechtigt := u } ∧
+      Grundlagen.Wertung.Wertung.Verfeinert k.wesentlicheInteressenBeeintraechtigt u,
+   fun k => k.wesentlicheInteressenBeeintraechtigt ≠ .offen⟩
+
+/-- `Sozial` als flacher Ergebnistyp mit dem Offen-Ausgang `Sozial.wesentlicheInteressenOffen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Sozial :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Sozial.wesentlicheInteressenOffen
+
+/-- Zwei Ausgänge sind gleich bis auf den Grund einer Erfolglosigkeit: gleicher Konstruktor, bei `unwirksamWegenMotiv`
+    gleiches Motiv, bei `ohneErfolgImModell` beliebiger Grund. -/
+def Ausgang.GleichBisAufGrund : Ausgang → Ausgang → Prop
+  | .unwirksamWegenMotiv m, .unwirksamWegenMotiv m' => m = m'
+  | .unwirksamWegenSozialwidrigkeit, .unwirksamWegenSozialwidrigkeit => True
+  | .ohneErfolgImModell _, .ohneErfolgImModell _ => True
+  | .sozialwidrigkeitOffen, .sozialwidrigkeitOffen => True
+  | _, _ => False
+
+/-- **Satz:** `Ausgang.GleichBisAufGrund` ist reflexiv. -/
+theorem Ausgang.gleichBisAufGrund_refl (a : Ausgang) : a.GleichBisAufGrund a := by
+  cases a <;> simp [Ausgang.GleichBisAufGrund]
+
+/-- Der Ausgang: offen ist `sozialwidrigkeitOffen`; ein offener Ausgang wird durch jeden verfeinert, ein entschiedener nur
+    durch einen gleichen bis auf den Grund einer Erfolglosigkeit (`Ausgang.GleichBisAufGrund`): Steht fest, dass die
+    Kündigung gerechtfertigt wäre, ändert die Entscheidung der Wertung nur den Grund (`wesentlicheInteressenOffen`,
+    `keineWesentlicheBeeintraechtigung`, `gerechtfertigtDurchPerson`, `gerechtfertigtDurchBetrieb`). -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ausgang :=
+  ⟨fun a b => a = .sozialwidrigkeitOffen ∨ a.GleichBisAufGrund b, fun a => a ≠ .sozialwidrigkeitOffen⟩
+
+/-- **Satz (Monotonie, `sozial`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich das Ergebnis. -/
+theorem sozial_monoton : Grundlagen.WertungSchnittstelle.Monoton sozial := by
+  rintro k _ ⟨u, rfl, hu⟩
+  show sozial k = .wesentlicheInteressenOffen ∨
+    sozial k = sozial { k with wesentlicheInteressenBeeintraechtigt := u }
+  unfold sozial
+  by_cases h1 : k.monateImBetrieb < 6
+  · right; simp [h1]
+  by_cases h2 : k.brStellung = .zustimmung
+  · right; simp [h1, h2]
+  cases hw : k.wesentlicheInteressenBeeintraechtigt with
+  | offen => left; simp [h1, h2]
+  | ja =>
+    have hu' : u = .ja := (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by rw [hw] at hu; exact hu) (by decide)).symm
+    subst hu'
+    right; simp [h1, h2, sozialBeiBeeintraechtigung_update]
+  | nein =>
+    have hu' : u = .nein := (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by rw [hw] at hu; exact hu) (by decide)).symm
+    subst hu'
+    right; simp [h1, h2]
+
+/-- **Satz (Exaktheit, `sozial`, Schnittstelle):** Ist `sozial` offen, gibt es zwei Verfeinerungen der Wertung mit
+    entschiedenen, verschiedenen Ergebnissen: `ja` ergibt `sozialBeiBeeintraechtigung`, `nein`
+    `keineWesentlicheBeeintraechtigung`. Die Wertung kommt genau einmal vor (read-once). -/
+theorem sozial_exakt : Grundlagen.WertungSchnittstelle.Exakt sozial := by
+  intro k ho
+  have ho' : sozial k = .wesentlicheInteressenOffen := Decidable.of_not_not ho
+  have h1 : ¬ k.monateImBetrieb < 6 := by intro h; simp [sozial, h] at ho'
+  have h2 : ¬ k.brStellung = .zustimmung := by intro h; simp [sozial, h1, h] at ho'
+  have hw : k.wesentlicheInteressenBeeintraechtigt = .offen := by
+    cases hx : k.wesentlicheInteressenBeeintraechtigt <;> simp [sozial, h1, h2, hx] at ho'
+    · exact absurd ho' (sozialBeiBeeintraechtigung_ne k).2
+    · rfl
+  have e1 : sozial { k with wesentlicheInteressenBeeintraechtigt := .ja } = sozialBeiBeeintraechtigung k := by
+    simp [sozial, h1, h2, sozialBeiBeeintraechtigung]
+  have e2 : sozial { k with wesentlicheInteressenBeeintraechtigt := .nein } = .keineWesentlicheBeeintraechtigung := by
+    simp [sozial, h1, h2]
+  refine ⟨{ k with wesentlicheInteressenBeeintraechtigt := .ja }, { k with wesentlicheInteressenBeeintraechtigt := .nein },
+    ⟨.ja, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩,
+    ⟨.nein, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩, ?_, ?_, ?_⟩
+  · show sozial { k with wesentlicheInteressenBeeintraechtigt := .ja } ≠ .wesentlicheInteressenOffen
+    rw [e1]; exact (sozialBeiBeeintraechtigung_ne k).2
+  · show sozial { k with wesentlicheInteressenBeeintraechtigt := .nein } ≠ .wesentlicheInteressenOffen
+    rw [e2]; simp
+  · show ¬ (sozial { k with wesentlicheInteressenBeeintraechtigt := .ja } = .wesentlicheInteressenOffen ∨
+      sozial { k with wesentlicheInteressenBeeintraechtigt := .ja } =
+        sozial { k with wesentlicheInteressenBeeintraechtigt := .nein })
+    rw [e1, e2]
+    intro h
+    rcases h with h | h
+    · exact (sozialBeiBeeintraechtigung_ne k).2 h
+    · exact (sozialBeiBeeintraechtigung_ne k).1 h
+
+/-- **Satz (Monotonie und Exaktheit, `sozial`, Schnittstelle).** -/
+theorem sozial_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton sozial ∧ Grundlagen.WertungSchnittstelle.Exakt sozial :=
+  ⟨sozial_monoton, sozial_exakt⟩
+
+/-- Beispiele zu `Ausgang.GleichBisAufGrund` (Nicht-Leerheit): gleiche Konstruktoren sind gleich bis auf den Grund,
+    verschiedene nicht. -/
+example : (Ausgang.ohneErfolgImModell .gerechtfertigtDurchPerson).GleichBisAufGrund
+      (.ohneErfolgImModell .keineWesentlicheBeeintraechtigung) ∧
+    ¬ (Ausgang.unwirksamWegenSozialwidrigkeit).GleichBisAufGrund (.ohneErfolgImModell .sozialwidrig) :=
+  ⟨trivial, fun h => h⟩
+
+/-- Hilfssatz: Bei bejahter Wertung ist der Ausgang `unwirksamWegenSozialwidrigkeit`, wenn die Prüfung bei Beeinträchtigung
+    sozialwidrig ist, sonst ohne Erfolg mit diesem Grund. -/
+theorem sozialAusgang_ja (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .ja) :
+    sozialAusgang k = if sozialBeiBeeintraechtigung k = .sozialwidrig then .unwirksamWegenSozialwidrigkeit
+      else .ohneErfolgImModell (sozialBeiBeeintraechtigung k) := by
+  unfold sozialAusgang
+  rw [sozial_ja k h1 h2 hw]
+  have hne := sozialBeiBeeintraechtigung_ne k
+  cases hs : sozialBeiBeeintraechtigung k <;> simp_all
+
+/-- Hilfssatz: Bei offener Wertung ist der Ausgang `sozialwidrigkeitOffen`, wenn die Prüfung bei Beeinträchtigung
+    sozialwidrig ist, sonst ohne Erfolg mit dem Grund `wesentlicheInteressenOffen`. -/
+theorem sozialAusgang_offen (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .offen) :
+    sozialAusgang k = if sozialBeiBeeintraechtigung k = .sozialwidrig then .sozialwidrigkeitOffen
+      else .ohneErfolgImModell .wesentlicheInteressenOffen := by
+  unfold sozialAusgang
+  rw [sozial_offen k h1 h2 hw]
+
+/-- Hilfssatz: Bei verneinter Wertung ist der Ausgang ohne Erfolg (`keineWesentlicheBeeintraechtigung`). -/
+theorem sozialAusgang_nein (k : Kuendigung) (h1 : ¬ k.monateImBetrieb < 6) (h2 : ¬ k.brStellung = .zustimmung)
+    (hw : k.wesentlicheInteressenBeeintraechtigt = .nein) :
+    sozialAusgang k = .ohneErfolgImModell .keineWesentlicheBeeintraechtigung := by
+  unfold sozialAusgang
+  rw [sozial_nein k h1 h2 hw]
+
+/-- Hilfssatz: Ist die Wartezeit nicht erfüllt oder stimmt der Betriebsrat zu, ist der Ausgang ohne Erfolg. -/
+theorem sozialAusgang_vorrang (k : Kuendigung) (h : k.monateImBetrieb < 6 ∨ k.brStellung = .zustimmung) :
+    ∃ g, sozialAusgang k = .ohneErfolgImModell g := by
+  unfold sozialAusgang
+  by_cases h1 : k.monateImBetrieb < 6
+  · rw [sozial_wartezeit k h1]; exact ⟨_, rfl⟩
+  · rw [sozial_zustimmung k h1 (h.resolve_left h1)]; exact ⟨_, rfl⟩
+
+/-- Hilfssatz: Steht ein verpöntes Motiv fest, ist der Ausgang `unwirksamWegenMotiv`. -/
+theorem ausgang_some (k : Kuendigung) (m : Motiv) (hm : motivErfolgreich k = some m) :
+    ausgang k = .unwirksamWegenMotiv m := by
+  unfold ausgang; rw [hm]
+
+/-- Hilfssatz: Steht kein verpöntes Motiv fest, gilt `sozialAusgang`. -/
+theorem ausgang_none (k : Kuendigung) (hm : motivErfolgreich k = none) : ausgang k = sozialAusgang k := by
+  unfold ausgang; rw [hm]
+
+/-- **Satz (Monotonie, `ausgang`, Schnittstelle):** Entscheidet man die Wertung, verfeinert sich der Ausgang: ein offener
+    Ausgang darf sich entscheiden, ein entschiedener bleibt gleich bis auf den Grund einer Erfolglosigkeit. -/
+theorem ausgang_monoton : Grundlagen.WertungSchnittstelle.Monoton ausgang := by
+  rintro k _ ⟨u, rfl, hu⟩
+  show ausgang k = .sozialwidrigkeitOffen ∨
+    (ausgang k).GleichBisAufGrund (ausgang { k with wesentlicheInteressenBeeintraechtigt := u })
+  cases hm : motivErfolgreich k with
+  | some m =>
+    rw [ausgang_some k m hm, ausgang_some { k with wesentlicheInteressenBeeintraechtigt := u } m hm]
+    exact Or.inr rfl
+  | none =>
+    rw [ausgang_none k hm, ausgang_none { k with wesentlicheInteressenBeeintraechtigt := u } hm]
+    by_cases h1 : k.monateImBetrieb < 6
+    · obtain ⟨g, hg⟩ := sozialAusgang_vorrang k (Or.inl h1)
+      obtain ⟨g', hg'⟩ := sozialAusgang_vorrang { k with wesentlicheInteressenBeeintraechtigt := u } (Or.inl h1)
+      right; rw [hg, hg']; trivial
+    by_cases h2 : k.brStellung = .zustimmung
+    · obtain ⟨g, hg⟩ := sozialAusgang_vorrang k (Or.inr h2)
+      obtain ⟨g', hg'⟩ := sozialAusgang_vorrang { k with wesentlicheInteressenBeeintraechtigt := u } (Or.inr h2)
+      right; rw [hg, hg']; trivial
+    cases hw : k.wesentlicheInteressenBeeintraechtigt with
+    | nein =>
+      have hu' : u = .nein :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by rw [hw] at hu; exact hu) (by decide)).symm
+      subst hu'
+      right
+      rw [sozialAusgang_nein k h1 h2 hw,
+        sozialAusgang_nein { k with wesentlicheInteressenBeeintraechtigt := .nein } h1 h2 rfl]
+      trivial
+    | ja =>
+      have hu' : u = .ja :=
+        (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by rw [hw] at hu; exact hu) (by decide)).symm
+      subst hu'
+      right
+      show (sozialAusgang k).GleichBisAufGrund (sozialAusgang { k with wesentlicheInteressenBeeintraechtigt := .ja })
+      rw [sozialAusgang_ja k h1 h2 hw, sozialAusgang_ja { k with wesentlicheInteressenBeeintraechtigt := .ja } h1 h2 rfl,
+        sozialBeiBeeintraechtigung_update k .ja]
+      exact Ausgang.gleichBisAufGrund_refl _
+    | offen =>
+      by_cases hb : sozialBeiBeeintraechtigung k = .sozialwidrig
+      · left; rw [sozialAusgang_offen k h1 h2 hw]; simp only [hb, ↓reduceIte]
+      · right
+        rw [sozialAusgang_offen k h1 h2 hw]; simp only [hb, ↓reduceIte]
+        cases u with
+        | ja =>
+          rw [sozialAusgang_ja { k with wesentlicheInteressenBeeintraechtigt := .ja } h1 h2 rfl,
+            sozialBeiBeeintraechtigung_update k .ja]; simp only [hb, ↓reduceIte]; trivial
+        | nein =>
+          rw [sozialAusgang_nein { k with wesentlicheInteressenBeeintraechtigt := .nein } h1 h2 rfl]; trivial
+        | offen =>
+          rw [sozialAusgang_offen { k with wesentlicheInteressenBeeintraechtigt := .offen } h1 h2 rfl,
+            sozialBeiBeeintraechtigung_update k .offen]; simp only [hb, ↓reduceIte]; trivial
+
+/-- **Satz (Exaktheit, `ausgang`, Schnittstelle):** Ist der Ausgang `sozialwidrigkeitOffen`, gibt es zwei Verfeinerungen der
+    Wertung mit entschiedenen, verschiedenen Ausgängen: `ja` ergibt `unwirksamWegenSozialwidrigkeit`, `nein` ist ohne
+    Erfolg (`ohneErfolgImModell`). -/
+theorem ausgang_exakt : Grundlagen.WertungSchnittstelle.Exakt ausgang := by
+  intro k ho
+  have ho' : ausgang k = .sozialwidrigkeitOffen := Decidable.of_not_not ho
+  have hm : motivErfolgreich k = none := by
+    cases hmo : motivErfolgreich k with
+    | none => rfl
+    | some m => rw [ausgang_some k m hmo] at ho'; cases ho'
+  have ho2 : sozialAusgang k = .sozialwidrigkeitOffen := by
+    rw [ausgang_none k hm] at ho'; exact ho'
+  have h1 : ¬ k.monateImBetrieb < 6 := fun h => by
+    obtain ⟨g, hg⟩ := sozialAusgang_vorrang k (Or.inl h); rw [hg] at ho2; cases ho2
+  have h2 : ¬ k.brStellung = .zustimmung := fun h => by
+    obtain ⟨g, hg⟩ := sozialAusgang_vorrang k (Or.inr h); rw [hg] at ho2; cases ho2
+  have hw : k.wesentlicheInteressenBeeintraechtigt = .offen := by
+    cases hx : k.wesentlicheInteressenBeeintraechtigt with
+    | offen => rfl
+    | nein => rw [sozialAusgang_nein k h1 h2 hx] at ho2; cases ho2
+    | ja =>
+      rw [sozialAusgang_ja k h1 h2 hx] at ho2
+      split at ho2 <;> cases ho2
+  have hb : sozialBeiBeeintraechtigung k = .sozialwidrig := by
+    refine Decidable.byContradiction fun hb => ?_
+    rw [sozialAusgang_offen k h1 h2 hw] at ho2
+    simp only [hb, ↓reduceIte] at ho2
+    cases ho2
+  have a1 : ausgang { k with wesentlicheInteressenBeeintraechtigt := .ja } = .unwirksamWegenSozialwidrigkeit := by
+    rw [ausgang_none { k with wesentlicheInteressenBeeintraechtigt := .ja } hm]
+    rw [sozialAusgang_ja { k with wesentlicheInteressenBeeintraechtigt := .ja } h1 h2 rfl,
+      sozialBeiBeeintraechtigung_update k .ja]
+    simp only [hb, ↓reduceIte]
+  have a2 : ausgang { k with wesentlicheInteressenBeeintraechtigt := .nein } =
+      .ohneErfolgImModell .keineWesentlicheBeeintraechtigung := by
+    rw [ausgang_none { k with wesentlicheInteressenBeeintraechtigt := .nein } hm]
+    rw [sozialAusgang_nein { k with wesentlicheInteressenBeeintraechtigt := .nein } h1 h2 rfl]
+  refine ⟨{ k with wesentlicheInteressenBeeintraechtigt := .ja }, { k with wesentlicheInteressenBeeintraechtigt := .nein },
+    ⟨.ja, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩,
+    ⟨.nein, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩, ?_, ?_, ?_⟩
+  · show ausgang { k with wesentlicheInteressenBeeintraechtigt := .ja } ≠ .sozialwidrigkeitOffen
+    rw [a1]; simp
+  · show ausgang { k with wesentlicheInteressenBeeintraechtigt := .nein } ≠ .sozialwidrigkeitOffen
+    rw [a2]; simp
+  · show ¬ (ausgang { k with wesentlicheInteressenBeeintraechtigt := .ja } = .sozialwidrigkeitOffen ∨
+      (ausgang { k with wesentlicheInteressenBeeintraechtigt := .ja }).GleichBisAufGrund
+        (ausgang { k with wesentlicheInteressenBeeintraechtigt := .nein }))
+    rw [a1, a2]
+    intro h
+    rcases h with h | h
+    · cases h
+    · exact h
+
+/-- **Satz (Monotonie und Exaktheit, `ausgang`, Schnittstelle).** -/
+theorem ausgang_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton ausgang ∧ Grundlagen.WertungSchnittstelle.Exakt ausgang :=
+  ⟨ausgang_monoton, ausgang_exakt⟩
+
+/-- **Beispiel (offene Wertung, AP 209c):** Ohne Angabe der Wertung (Voreinstellung `offen`) ist bei einem Arbeitnehmer mit
+    72 Monaten im Betrieb und ohne Zustimmung des Betriebsrats die Sozialwidrigkeit offen (`wesentlicheInteressenOffen`,
+    `sozialwidrigkeitOffen`); mit `ja` ist die Kündigung unwirksam, mit `nein` ohne Erfolg. Was feststeht, schlägt die offene
+    Wertung: Wartezeit nicht erfüllt, Zustimmung des Betriebsrats, ein glaubhaft gemachtes verpöntes Motiv und eine feststehende
+    Rechtfertigung durch den Betrieb (ohne Härtevergleich) entscheiden auch bei offener Wertung; mit Härtevergleich nach
+    Abs 3c bleibt es offen. -/
+theorem wesentliche_interessen_offen_beispiele :
+    let k : Kuendigung := { monateImBetrieb := 72, brStellung := .keineStellungnahme }
+    k.wesentlicheInteressenBeeintraechtigt = .offen ∧
+    sozial k = .wesentlicheInteressenOffen ∧ ausgang k = .sozialwidrigkeitOffen ∧
+    ausgang { k with wesentlicheInteressenBeeintraechtigt := .ja } = .unwirksamWegenSozialwidrigkeit ∧
+    ausgang { k with wesentlicheInteressenBeeintraechtigt := .nein } =
+      .ohneErfolgImModell .keineWesentlicheBeeintraechtigung ∧
+    sozial { k with monateImBetrieb := 5 } = .wartezeitNichtErfuellt ∧
+    sozial { k with brStellung := .zustimmung } = .ausgeschlossenDurchZustimmung ∧
+    ausgang { k with motiv := some .gewerkschaftTaetigkeit } = .unwirksamWegenMotiv .gewerkschaftTaetigkeit ∧
+    ausgang { k with betriebRechtfertigt := true } = .ohneErfolgImModell .wesentlicheInteressenOffen ∧
+    ausgang { k with personRechtfertigt := true } = .ohneErfolgImModell .wesentlicheInteressenOffen ∧
+    ausgang { k with betriebRechtfertigt := true, brStellung := .widerspruch, sozialvergleichHaerter := true } =
+      .sozialwidrigkeitOffen := by
+  decide
 
 end AustrianLawLean.ArbVG.Kuendigungsanfechtung

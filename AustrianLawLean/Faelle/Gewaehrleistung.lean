@@ -123,11 +123,12 @@ theorem rueckgriff_verjaehrung :
   decide
 
 /-- Teil 7: Preisminderung bei Weigerung der Händler GmbH: 799 Euro mal 680 durch 850 gleich 639,20 Euro, Minderung 159,80 Euro;
-    Martina hätte außerdem Verbesserung oder Austausch verlangen können, solange sie nicht umgestiegen ist. -/
+    Martina hätte außerdem Verbesserung oder Austausch verlangen können, solange sie nicht umgestiegen ist (Annahme: Der Aufwand
+    der beiden Abhilfen ist nicht unverhältnismäßig; ohne diese Annahme wäre es eine offene Wertung, `Behelfe.behelfeOffen`). -/
 theorem preisminderung :
     Behelfe.geminderterPreisCent 79900 68000 85000 = 63920 ∧
     Behelfe.minderungCent 79900 68000 85000 = 15980 ∧
-    Behelfe.behelfe true {} {} { unternehmerVerweigert := true } false =
+    Behelfe.behelfeFeststehend true Behelfe.beideMoeglich Behelfe.beideMoeglich { unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] := by
   decide
 

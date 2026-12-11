@@ -35,9 +35,9 @@ neue Arbeitspakete (Milestones) definieren, Gesetzesänderungen erkennen und jed
 1. **Offene PRs:** `gh pr list --state open`. Beiträge von außen haben Vorrang, damit sie nicht veralten
    oder sich überlappen; jedes PR wird reviewt, bevor es gepusht wird (Ablauf und Wünsche an Beitragende in
    `CONTRIBUTING.md`).
-   **Neue Committer:** Wer noch keinen gemergten PR hat (vertraut sind bisher `pzauner`, `mnoebauer` und seit dem Merge von #577 am 11. 12. 2026 `caterpillr`), bekommt vor dem Merge eine
+   **Neue Committer:** Wer noch keinen gemergten PR hat, bekommt vor dem Merge eine
    genaue Durchsicht des Diffs (Änderungen an `.github/`, `tools/`, `verify/`, Skripten, Abhängigkeiten, Netzzugriffen) und wird
-   nur nach Rückfrage beim Maintainer gemergt. Der stündliche Check (CronCreate, nur in der laufenden Sitzung) folgt dieser Liste.
+   nur nach Rückfrage beim Maintainer gemergt. Der stündliche Check (CronCreate, nur in der laufenden Sitzung) folgt dieser Regel.
 2. **Issues und Kommentare von anderen:** `gh issue list --state open` (Autor nicht der Maintainer) und neue
    Kommentare fremder Konten
    (`gh api --paginate "repos/haraldschilly/austrian-law-lean/issues/comments?since=<Datum>&per_page=100"`, ohne `--paginate` fehlen Kommentare).
@@ -94,6 +94,15 @@ prüfbar und aussagekräftig** ist:
      `AustrianLawLean/Pruefungen/`.
    * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
      `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
+3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
+   * Sobald ein ganzer Ring oder ein abgeschlossener Themenblock vollständig erledigt ist (keine offenen
+     `AP nn` mehr darin), wird er aus `PLAN.md` in eine eigene, überschaubare Datei unter `plan-archiv/`
+     ausgelagert (z. B. `plan-archiv/ringe-16-20.md` oder `plan-archiv/ring-16.md`, ca. 200–400 Zeilen je
+     Datei — keine einzelne endlos wachsende Archivdatei).
+   * In `PLAN.md` bleibt unter „Erledigte Ringe (Archiv)“ ein einzeiliger Link auf die neue Archivdatei,
+     damit `PLAN.md` und `plan.html` kurz und auf offene Arbeiten fokussiert bleiben.
+   * Die historische Änderungsgeschichte bleibt zusätzlich über `git log` nachvollziehbar; die Auslagerung
+     bewahrt insbesondere die „Offen:“-Notizen der erledigten Arbeitspakete.
 
 ## 3. Verbindliche Arbeitsweise pro Arbeitspaket
 
@@ -114,6 +123,32 @@ prüfbar und aussagekräftig** ist:
      erlaubt (sichtbar im Feld), nie `.ja` oder `.nein`. Der Ergebnistyp hat dafür einen eigenen Offen-Ausgang, und eine Bool-Funktion
      „steht fest“ heißt `…Festgestellt` oder `…Feststehend` (ihr `false` darf nicht wie „nein“ wirken). Wer eine Wertung entscheidet,
      nennt die Annahme dort, wo der Leser das Ergebnis liest (Näheres im Kopf von `Grundlagen/Wertung.lean`).
+   * **Kernlogik-Regeln (seit 11. 12. 2026, Audit `reviews/2026-12-11-kernlogik-audit.md`, AP 209):**
+     * **Keine stillen Tatsachen-Defaults.** Eingabe-Strukturen für Rechtsprüfungen tragen in **neuen** Modulen keine stillen
+       `Bool := true`- oder `Bool := false`-Voreinstellungen (#618, #605, #637). Tatsachen sind Pflichtfelder, Wertungen haben die
+       Voreinstellung `.offen`; Voreinstellungen für Beispiele und Tests stehen in ausdrücklichen `muster`-/`beispiel`-Definitionen.
+       Für bestehende Module gilt der Ratchet unten: kein Anstieg, bei jeder Berührung abbauen.
+     * **Feststehend schlägt offen; Tat- und Rechtsfrage getrennt.** Feststehende Tatbestandsausschlüsse und Mängel werden **vor**
+       offenen Wertungen ausgewertet: Steht aus den Tatsachen fest, dass ein Tatbestand ausscheidet oder eine Voraussetzung fehlt,
+       ist das Ergebnis „nein“ bzw. der Mangel, nie „offen“ (#780, #601, #777). Eine Tatfrage (aus den Eingaben berechenbar) und
+       eine Rechtsfrage (Wertung) werden nicht in einer einzigen `Wertung` vermischt, sondern in getrennten Feldern oder Schritten geführt.
+     * **Keine stille Projektion einer Wertung auf `Bool`.** Eine `Wertung` wird nie über `== .ja`, `= .nein`, `| .ja => true` o. ä.
+       in ein `Bool` gepresst, wenn `.offen` ein anderes Ergebnis verlangt als `.nein` (#752, #629); dort bleibt der dreiwertige
+       Ergebnistyp. Ausgenommen sind Funktionen, die ausdrücklich `…Festgestellt`, `…Feststehend` oder `…Entschieden` heißen.
+     * **Das Gate prüft das (Ratchet).** `verify/check_sources.sh` ruft `verify/kernlogik.py` auf: `: Wertung := .ja/.nein` und
+       `: Wertung := true/false` in `structure`-Feldern und Funktionsparametern sind ein harter Fehler; `Bool := true/false` in
+       `structure`-Feldern darf je Datei nicht über den Bestand in `verify/bool_defaults.json` steigen (eine neue Datei darf keinen
+       Treffer haben). Sinkt ein Zähler, meldet das Gate „Bestand kann gesenkt werden“, und `python3 verify/kernlogik.py --aktualisieren`
+       schreibt die Liste neu (nur Senken, die Datei gehört in denselben Commit). Eine Warnung (kein Fehler) nennt `def … : Bool`, die eine
+       Wertung mit `.ja`/`.nein` vergleichen, ohne `…Festgestellt`/`…Feststehend`/`…Entschieden` im Namen.
+     * **Schnittstelle für Offen-Ausgänge (seit 11. 12. 2026, AP 209b und AP 203).** Neue Fach-Ergebnistypen mit offenem Ausgang
+       bekommen eine Instanz `Verfeinerbar` und einen Satz `… : Monoton …` aus `Grundlagen.WertungSchnittstelle` (ein Typ mit genau
+       einem Konstruktor `offen` über `Verfeinerbar.flach`); wo der Offen-Ausgang exakt ist, dazu `… : Exakt …`, und
+       `WertungSchnittstelle.offen_gdw` liefert „offen genau dann, wenn zwei Verfeinerungen verschieden ausgehen“ (Vorbild:
+       `IFG.Geheimhaltung.geheim_monoton_exakt`). Exaktheit ist für read-once-Ausdrücke bewiesen (jede Wertung höchstens einmal,
+       keine Konstante `offen`: `einmalig_exakt`); sonst kann sie fehlen, denn Kleene ist nicht Supervaluation (`x ∨ ¬x` ist bei
+       offenem `x` offen: `tertium_nicht_exakt`). Offene Wertungen entscheidet ein Beweis mit `entscheideWertung` aus diesem
+       Modul, nicht mit einer eigenen Kopie. Bestehende Module ziehen bei Berührung nach; rückwirkender Zwang ist das nicht.
    * Gesetzesverweise sind Lean-Imports.
    * **Äquivalenz zum Gesetzestext:** Jede Definition nennt im Docstring den konkreten Satz, Absatz
      oder die Ziffer, die sie umsetzt. Rechnet das Modell anders als der Gesetzestext (z. B.
@@ -158,7 +193,7 @@ prüfbar und aussagekräftig** ist:
    ```sh
    source ~/scratch/lean/env.sh
    tools/begrenzt.sh lake build AustrianLawLean --wfail
-   verify/check_sources.sh
+   verify/check_sources.sh   # auch das Kernlogik-Gate (3.2); nach einem Abbau: python3 verify/kernlogik.py --aktualisieren
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
@@ -183,6 +218,12 @@ prüfbar und aussagekräftig** ist:
      reviewten Commit pushen. Offene Reviews stehen in `PLAN.md` unter „Review-Stand“.
    * Keine Systempakete oder Dotfiles auf dem Rechner ändern; für Python-Abhängigkeiten wie
      `markdown` ausschließlich `uv run --no-project --with …` verwenden.
+   * **Korrekturenliste (seit 11. 12. 2026):** Bei inhaltlichen Korrekturen an bereits veröffentlichten Modellen oder
+     Befunden (Klasse 1 und 2 aus Reviews, externe PRs, geschärfte Lesarten) und bei bewusst dokumentierten
+     Abgrenzungen gegen vermeintliche Modellfehler kommt eine kurze Zeile in `CORRECTIONS.md` (alt gegen neu,
+     Commit, Issue oder Review, keine Parteinamen). Reine Prosa-Korrekturen (Klasse 4) gehören nicht hinein. Bei
+     künftigen Verweisprüfungen gegen das RIS wird auf `Grundlagen.Verweispruefung` aufgesetzt, und jeder Treffer
+     wird als Kandidat zuerst gegen das Übergangsrecht geprüft, bevor ein Befund gemeldet wird.
 
 ## 4. Breite vor Tiefe: Arbeitspakete mit Subagenten (seit 4. 12. 2026)
 
@@ -283,9 +324,10 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
    `site/karte.md`) nimmt die Zahl der Dokumente im Modell aus `stand.json`; nach größeren Ergänzungen
    `python3 tools/umfang_karte.py` laufen lassen und `site/umfang.svg` mitcommitten.
 11. **Papers** (seit 6. 12. 2026). Zwei Arten, LaTeX (KOMA `scrartcl`, Libertinus); der technische Bericht erscheint seit
-   11. 12. 2026 **auf Englisch und Deutsch** (Haralds Vorgabe: internationales Publikum; Plan AP 201; österreichische Begriffe bleiben
-   deutsch mit englischer Erklärung, zitierte Normtexte deutsch mit „unofficial translation“; Zahlen für beide aus
-   `tools/paper_zahlen.py`), Literatur-Papers nach Haralds Wunsch deutsch,
+   11. 12. 2026 **nur auf Englisch** (Haralds Vorgabe: internationales Publikum, die deutsche Fassung ist entfallen;
+   `paper/austrian-law-in-lean4.tex`; österreichische Begriffe bleiben deutsch mit englischer Erklärung, zitierte Normtexte
+   deutsch mit „unofficial translation“; Zahlen aus `tools/paper_zahlen.py` nach `paper/zahlen-en.tex`), Literatur-Papers
+   und Vignette nach Haralds Wunsch deutsch; Webseite, README und alles Übrige bleiben deutsch,
    Fußnotenzitate; Autoren Harald Schilly und Claude (Opus), Claude schreibt, Harald gibt die Richtung:
    * der technische Bericht über die Bibliothek in `paper/` (Anwendung: Mietvertrags-Check). Alle Zahlen
      kommen aus `tools/paper_zahlen.py` (`--axiome --issues` vor einem Release, `--pruefen` prüft); keine

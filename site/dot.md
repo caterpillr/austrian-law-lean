@@ -1,4 +1,6 @@
-# Abläufe als Diagramme
+# Abläufe
+
+[← Alle Diagramme](diagramme.md)
 
 Viele Rechtsfragen sind **Abläufe**: Eine Partei muss etwas tun, bis zu einem Tag; sie tut es oder nicht; daraus folgt etwas. Diese Seite zeigt
 die **Pflichten-Schablone** des Projekts und einen **Export dieser Abläufe als Diagramm** (DOT, gerendert mit Graphviz). Drei Beispiele: die

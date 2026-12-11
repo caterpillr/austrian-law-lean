@@ -47,7 +47,7 @@ Waren die Durchsuchung und die Beschlagnahme zulässig, und was gilt für die Na
   gerichtlicher Bewilligung (§ 516 Abs 13 StPO). Der VfGH hat die alte Fassung wegen fehlender richterlicher Kontrolle aufgehoben (G352/2021, siehe Praxisfall 24).
 * **Gespeicherte Chatnachrichten (`nachrichten`):** Ob Art 10a StGG auf dem Gerät gespeicherte Nachrichten schützt, ist offen (die gelesenen Rechtssätze nennen nur Nachrichten, die im Wege des Fernmeldeverkehrs übermittelt werden):
   Ergebnis `offen`, auch mit Befehl. Die Auslesung unterliegt jedenfalls Art 8 EMRK und § 1 Abs 2 DSG (`datenschutz`).
-* **Verkehrsdaten beim Anbieter (`variante_f`):** Nicht von Art 10a geschützt (`nichtBetroffen`), aber die StPO verlangt Anordnung und gerichtliche Bewilligung (§ 135 Abs 2, § 137 Abs 1): ohne Bewilligung unzulässig.
+* **Verkehrsdaten beim Anbieter (`variante_f`):** Nicht von Art 10a geschützt (`Geheimnis.Ergebnis.nichtBetroffen`), aber die StPO verlangt Anordnung und gerichtliche Bewilligung (§ 135 Abs 2, § 137 Abs 1): ohne Bewilligung unzulässig.
 * **Datenschutz (`datenschutz`):** Die Beschlagnahme des Handys ist eine Beschränkung des Geheimhaltungsanspruchs durch eine Behörde (§ 1 Abs 2 DSG): mit Gesetz, Ziel und gelindestem Mittel `ja` gerechtfertigt;
   ist das gelindeste Mittel offen (etwa eine Datenspiegelung statt der Wegnahme), bleibt das Ergebnis `offen`; fehlt es feststehend, ist der Eingriff verletzt.
 

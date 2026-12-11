@@ -111,6 +111,11 @@ Abgefragt: `ris.py judikatur` zu `"IFG §6"`, `"IFG §11"`, `"IFG §4"` bei VwGH
   Bleibt die Geheimhaltungsprüfung nach § 6 Abs 1 Z 7 lit a IFG iVm § 1 Abs 1 DSG offen
   (`Geheimhaltung.Ergebnis.offen`), gibt `entscheide` den eigenen Offen-Ausgang `Ausgang.offenGeheimhaltung`
   zurück, nie `Ausgang.voll`.
+* **Offene Abwägung und offener Wettbewerbsschutz (AP 208, Issue #750):** Die Abwägung (`Z7.ueberwiegt`), die
+  Erforderlichkeit (`Lage.erforderlichUndVerhaeltnismaessig`) und für Private der Wettbewerbsschutz
+  (`Begehren.wettbewerb`, § 13 Abs 2) sind dreiwertige Wertungen mit der Voreinstellung `Wertung.offen`. Ist eine davon offen und
+  nichts anderes entschieden, liefert `entscheide` `Ausgang.offenGeheimhaltung`, nie `Ausgang.voll`; bei `ja` und `nein`
+  rechnet das Modell wie mit dem früheren `true` und `false`. Beispiele: `beispiele_entscheide`, `beispiele_privat`.
 
 **Annahmen:** § 9 Abs 3 (Missbrauch, wesentliche Beeinträchtigung) wird als ganze Verweigerung
 modelliert. Ob eine Teilauskunft möglich ist und einen unverhältnismäßig hohen Aufwand verursacht, ist ein
@@ -144,6 +149,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.IFG.Zugang
 
 open Pflicht Geheimhaltung
+open AustrianLawLean.DSG
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_ne_offen entscheideWertung_verfeinert)
 
 /-- Das Informationsbegehren und seine Umstände. -/
 structure Begehren where
@@ -171,8 +179,8 @@ structure Begehren where
   /-- § 9 Abs 2: Eine Teilauskunft ist möglich und ohne unverhältnismäßigen Aufwand. -/
   teilauskunftMoeglich : Bool := true
   /-- § 13 Abs 2: Geheimhaltung zur Abwehr einer Beeinträchtigung der Wettbewerbsfähigkeit (nur für
-      Private). -/
-  wettbewerb : Bool := false
+      Private). Wertung (unbestimmter Rechtsbegriff), Voreinstellung `Wertung.offen` (AP 208, Issue #750; vorher `Bool := false`). -/
+  wettbewerb : Wertung := .offen
   /-- Lage nach § 6 IFG. -/
   geheim : Lage := {}
   deriving DecidableEq, Repr
@@ -250,11 +258,11 @@ def Begehren.Verfeinert (b b' : Begehren) : Prop :=
   b.missbraeuchlich = b'.missbraeuchlich ∧
   b.beeintraechtigt = b'.beeintraechtigt ∧
   b.teilauskunftMoeglich = b'.teilauskunftMoeglich ∧
-  b.wettbewerb = b'.wettbewerb ∧
+  Wertung.Verfeinert b.wettbewerb b'.wettbewerb ∧
   b.geheim.Verfeinert b'.geheim
 
-/-- Alle Wertungsfelder eines `Begehren` (im Feld `geheim`) sind entschieden. -/
-def Begehren.entschieden (b : Begehren) : Prop := b.geheim.entschieden
+/-- Alle Wertungsfelder eines `Begehren` (im Feld `geheim` und `wettbewerb`) sind entschieden. -/
+def Begehren.entschieden (b : Begehren) : Prop := b.geheim.entschieden ∧ b.wettbewerb ≠ .offen
 
 /-- § 13 Abs 4 IFG: Die Form des Antrags an einen privaten Informationspflichtigen. -/
 def privatFormErfuellt (b : Begehren) : Bool :=
@@ -324,9 +332,9 @@ theorem entscheide_monoton (s : Stelle) {b b' : Begehren} (h : b.Verfeinert b') 
   cases s with
   | privat p =>
       unfold entscheide
-      rw [hrecht, ← hz, hpf, ← hm, ← hbe, ← htm, ← hw]
+      rw [hrecht, ← hz, hpf, ← hm, ← hbe, ← htm]
       cases recht (.privat p) b with
-      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheimPrivat_monoton hge b.wettbewerb)
+      | besteht => dsimp only; exact entscheide_kern_monoton _ _ _ _ (geheimPrivat_monoton hge hw)
       | _ => exact Or.inr rfl
   | verwaltung n =>
       unfold entscheide
@@ -379,13 +387,14 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
       | besteht =>
           rw [hr] at ho
           obtain ⟨hz, hfm, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
-          obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheimPrivat_exakt b.geheim b.wettbewerb hgo
-          let b1 : Begehren := { b with geheim := g1 }
-          let b2 : Begehren := { b with geheim := g2 }
+          obtain ⟨g1, g2, w1, w2, hg1, hg2, hw1, hw2, he1, he2, hn1, hn2, hres1, hres2⟩ :=
+            geheimPrivat_exakt b.geheim b.wettbewerb hgo
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := w1 }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := w2 }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
-            he1, he2, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hw1, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hw2, hg2⟩,
+            ⟨he1, hn1⟩, ⟨he2, hn2⟩, ?_⟩
           have hr1 : recht (.privat p) b1 = .besteht := hr
           have hr2 : recht (.privat p) b2 = .besteht := hr
           have hfm1 : (!privatFormErfuellt b1) = false := hfm
@@ -402,12 +411,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1 }
-          let b2 : Begehren := { b with geheim := g2 }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
-            he1, he2, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht (.verwaltung n) b1 = .besteht := hr
           have hr2 : recht (.verwaltung n) b2 = .besteht := hr
           unfold entscheide
@@ -422,12 +432,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1 }
-          let b2 : Begehren := { b with geheim := g2 }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
-            he1, he2, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht .gericht b1 = .besteht := hr
           have hr2 : recht .gericht b2 = .besteht := hr
           unfold entscheide
@@ -442,12 +453,13 @@ theorem entscheide_exakt (s : Stelle) (b : Begehren) (ho : entscheide s b = .off
           rw [hr] at ho
           obtain ⟨hz, _, hmb, hgo⟩ := entscheide_kern_eq_offen _ _ _ _ _ ho
           obtain ⟨g1, g2, hg1, hg2, he1, he2, hres1, hres2⟩ := geheim_exakt b.geheim hgo
-          let b1 : Begehren := { b with geheim := g1 }
-          let b2 : Begehren := { b with geheim := g2 }
+          let b1 : Begehren := { b with geheim := g1, wettbewerb := entscheideWertung b.wettbewerb .nein }
+          let b2 : Begehren := { b with geheim := g2, wettbewerb := entscheideWertung b.wettbewerb .nein }
           refine ⟨b1, b2,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg1⟩,
-            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, hg2⟩,
-            he1, he2, ?_⟩
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg1⟩,
+            ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, hg2⟩,
+            ⟨he1, entscheideWertung_ne_offen _ _ (by decide)⟩,
+            ⟨he2, entscheideWertung_ne_offen _ _ (by decide)⟩, ?_⟩
           have hr1 : recht .selbstverwaltung b1 = .besteht := hr
           have hr2 : recht .selbstverwaltung b2 = .besteht := hr
           unfold entscheide
@@ -515,7 +527,7 @@ theorem sonderregelung_geht_vor (s : Stelle) (b : Begehren) (h : b.sonderregelun
 
 /-- Ein Geschäftsgeheimnis, das überwiegt, mit Erforderlichkeit. -/
 def geheimLage : Lage :=
-  { z7 := { geschaeftsgeheimnis := true, ueberwiegt := true }, erforderlichUndVerhaeltnismaessig := true }
+  { z7 := { geschaeftsgeheimnis := true, ueberwiegt := .ja }, erforderlichUndVerhaeltnismaessig := .ja }
 
 /-- Beispiele für alle Ausgänge (einschließlich `offenGeheimhaltung`) bei einem Verwaltungsorgan (hier eine
     Gemeinde mit 4 200 Einwohnern; die Einwohnergrenze betrifft nur die Veröffentlichung, nicht den Antrag).
@@ -530,10 +542,10 @@ theorem beispiele_entscheide :
     entscheide g { geheim := { geheimLage with nurTeil := true } } = .teilweise ∧
     entscheide g { geheim := { geheimLage with nurTeil := true }, teilauskunftMoeglich := false }
       = .teilauskunftNichtGeschuldet ∧
-    entscheide g { geheim := { z7 := { personenbezogen := some {}, ueberwiegt := true },
-                               erforderlichUndVerhaeltnismaessig := true } } = .offenGeheimhaltung ∧
-    entscheide g { geheim := { z7 := { personenbezogen := some offenDatum, ueberwiegt := true },
-                               erforderlichUndVerhaeltnismaessig := true } } = .offenGeheimhaltung ∧
+    entscheide g { geheim := { z7 := { personenbezogen := some {}, ueberwiegt := .ja },
+                               erforderlichUndVerhaeltnismaessig := .ja } } = .offenGeheimhaltung ∧
+    entscheide g { geheim := { z7 := { personenbezogen := some offenDatum, ueberwiegt := .ja },
+                               erforderlichUndVerhaeltnismaessig := .ja } } = .offenGeheimhaltung ∧
     entscheide g { missbraeuchlich := true } = .verweigertAbs3 ∧
     entscheide g { beeintraechtigt := true } = .verweigertAbs3 ∧
     entscheide g { zustaendig := false } = .weiterleiten ∧
@@ -547,9 +559,10 @@ theorem beispiele_privat :
                                     beteiligungVH := 100 }
     let boerse : Stelle := .privat { stiftungFondsAnstalt := false, rechnungshofKontrolle := true,
                                       beteiligungVH := 100, boersennotiertOderAbhaengig := true }
-    entscheide gmbh {} = .voll ∧
-    entscheide gmbh { schriftlich := false } = .formmangelPrivat ∧
-    entscheide gmbh { wettbewerb := true } = .verweigertGeheimhaltung ∧
+    entscheide gmbh { wettbewerb := .nein } = .voll ∧
+    entscheide gmbh {} = .offenGeheimhaltung ∧
+    entscheide gmbh { schriftlich := false, wettbewerb := .nein } = .formmangelPrivat ∧
+    entscheide gmbh { wettbewerb := .ja } = .verweigertGeheimhaltung ∧
     entscheide boerse {} = .keinRecht .keinRechtNichtInformationspflichtig ∧
     entscheide .selbstverwaltung { eigenerWirkungsbereich := true } = .keinRecht .keinRechtNurMitglieder ∧
     entscheide .selbstverwaltung { eigenerWirkungsbereich := true, antragstellerMitglied := true } = .voll ∧

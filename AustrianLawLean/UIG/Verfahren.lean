@@ -634,7 +634,7 @@ theorem keine_umweltinfo_oeffnet_ifg (lage : SubsidiaritaetLage)
     `unterAufsicht := Wertung.nein`, `sonstBeherrschenderEinfluss := Wertung.nein`) und besteht keine andere
     Sonderregelung (`andereSonderregelung := Wertung.nein`, Gegenstand als Umweltinformation gewertet mit
     `blossAbstrakteRechtsfrage := Wertung.nein`), sperrt das Bundes-UIG das IFG nicht (`uigSperrtNicht`), und
-    das IFG greift über Art 22a Abs 3 Z 1 B-VG (`IFG.Zugang.entscheide`). Bleiben Aufsicht und sonstiger
+    das IFG greift über Art 22a Abs 3 Z 1 B-VG (`IFG.Zugang.entscheide`, mit der Wertungsannahme `wettbewerb := Wertung.nein`). Bleiben Aufsicht und sonstiger
     beherrschender Einfluss offen, meldet das Modell ehrlich `offenVerhaeltnis`. -/
 theorem uig_stelle_nicht_erfasst_oeffnet_ifg :
     let g : Gegenstand := { kategorie := some .z3Massnahmen, blossAbstrakteRechtsfrage := .nein }
@@ -649,7 +649,7 @@ theorem uig_stelle_nicht_erfasst_oeffnet_ifg :
                               andereSonderregelung := .nein } = .uigSperrtNicht ∧
     pruefeVerhaeltnisUigIfg { gegenstand := g, uigStelle := .privat uig50Offen,
                               andereSonderregelung := .nein } = .offenVerhaeltnis ∧
-    IFG.Zugang.entscheide (.privat ifg50) {} = .voll := by
+    IFG.Zugang.entscheide (.privat ifg50) { wettbewerb := .nein } = .voll := by
   decide
 
 /-- Definitionssatz (§ 3 Abs 1 UIG, § 16 IFG): Fehlt bei einer Umweltinformation (`Wertung.ja`) die

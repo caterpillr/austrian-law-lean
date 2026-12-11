@@ -1,5 +1,6 @@
 import AustrianLawLean.UWG.Geschaeftspraktik
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Ansprüche nach dem UWG (§§ 7, 7a, 9, 14, 15, 16 UWG)
@@ -181,7 +182,9 @@ der Mitteilende diesen Beweis, gibt nur der Wortlaut Schadenersatz (`herabsetzun
   `verbraucherersatz_faelle`):** § 16 Abs 1 nennt die Ziffern 1 bis 31 des Anhangs sowie die sonst nach
   § 1 Abs 1 Z 2, § 1a Abs 1 bis 3, § 2 oder § 2a unlauteren Praktiken. Die Z 32 (Preisparität der
   Buchungsplattform) allein begründet im Modell keinen Verbraucherschadenersatz, wohl aber, wenn die
-  Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a ist nicht modelliert.
+  Praktik zugleich aggressiv nach § 1a Abs 1 oder irreführend nach § 2 ist. § 2a ist nicht modelliert. Das Ergebnis
+  `verbraucherersatzW` ist eine Wertung, weil die Irreführung an `sonstWesentlichesFehlt` und die Sorgfaltswidrigkeit an
+  `sorgfaltswidrig` hängen können (`verbraucherersatz_wie_bisher`, `verbraucherersatzW_monoton_exakt_vollstaendig`).
 * **Herabsetzung: Schadenersatz bei nicht erweislich wahren Tatsachen (`herabsetzung_unbewiesen_alles`,
   `herabsetzung_wortlaut_ne_rechtsprechung`):** Nach dem Wortlaut des § 7 Abs 1 genügt, dass die
   Tatsachen nicht erweislich wahr sind. Nach **OGH RS0078856** ist das aber „eine
@@ -230,7 +233,7 @@ Klagebefugnis bereits wegen der Vorschrift oder wegen `ursprungInOesterreich = f
   des Verstoßes […] in Österreich“, Handlungsstaat nach RS0121487; Voreinstellung `true` = permissiv für
   ausländische Stellen, da das Modell den Regelfall eines Verstoßes mit Ursprung in Österreich ansetzt;
   bei mehrteiligen grenzüberschreitenden Handlungen können Abgrenzungsfragen auftreten).
-* Pflichtparameter ohne Voreinstellung: `verbraucherersatz` (`verbraucherEntschieden`), `herabsetzung` und
+* Pflichtparameter ohne Voreinstellung: `verbraucherersatzW` (`verbraucherEntschieden`), `herabsetzung` und
   `schadenersatzRechtsprechung` (`tatbestand`, `vertraulich`, `kannteOderMusste`),
   `missbraeuchlicheAbmahnung` (`vieleAehnliche`, `wenigKlagenBeiAblehnung`, `vorwiegendEinnahmen`,
   `klageberechtigteEinrichtung`), `abmahnkosten` (`missbraeuchlich`), `kennzeichenmissbrauch`
@@ -252,6 +255,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UWG.Ansprueche
 
 open Geschaeftspraktik
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die Vorschriften des UWG, auf die sich Ansprüche stützen können (soweit hier modelliert). -/
 inductive Vorschrift where
@@ -490,15 +494,19 @@ theorem verbraucherersatz_nicht_z32 :
     allgemeinen Tatbeständen; das gilt auch für eine Praktik der Z 32, die zugleich § 1a Abs 1 oder § 2
     erfüllt), (c) eine sonst nach § 1 Abs 1 Z 2 unlautere Praktik (sorgfaltswidrig und geeignet, das
     Verhalten des Durchschnittsverbrauchers wesentlich zu beeinflussen). Die Z 32 allein genügt nicht,
-    und eine Ziffer, die es im Anhang nicht gibt, zählt nicht als Anhang (wie in `einordnung`). -/
-def verbraucherersatz (p : Praktik) (verbraucherEntschieden : Bool) : Bool :=
-  verbraucherEntschieden &&
-    (match einordnung p with
-     | .schwarzeListeIrrefuehrend | .schwarzeListeAggressiv => true
-     | .schwarzeListeBuchungsplattform => aggressivNachAbs1 p || irrefuehrendNachAbs1Oder4 p
-     | .irrefuehrend | .aggressiv => true
-     | .sonstUnlauter => p.sorgfaltswidrig && p.beeinflusstVerbraucher
-     | .keinTatbestandErfuellt => false)
+    und eine Ziffer, die es im Anhang nicht gibt, zählt nicht als Anhang (wie in `einordnung`). Das Ergebnis ist eine Wertung:
+    Die Irreführung hängt an `sonstWesentlichesFehlt` und die Sorgfaltswidrigkeit der Gruppe (c) an `sorgfaltswidrig`; steht
+    eine der Gruppen aus Tatsachen fest, ist das Ergebnis `ja`, auch wenn die andere offen ist. -/
+def verbraucherersatzW (p : Praktik) (verbraucherEntschieden : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool verbraucherEntschieden)
+    (match p.anhangZiffer.bind anhangArt with
+     | some .irrefuehrend | some .aggressiv => .ja
+     | some .aggressivUndNichtig =>
+       Wertung.oder (Wertung.ofBool (aggressivNachAbs1 p)) (irrefuehrendNachAbs1Oder4W p)
+     | none =>
+       Wertung.oder (irrefuehrendNachAbs1Oder4W p)
+         (Wertung.oder (Wertung.ofBool (aggressivNachAbs1 p))
+           (Wertung.und (Wertung.ofBool p.sonstUnlauter) (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) p.sorgfaltswidrig))))
 
 /-- Eine Praktik der Z 32 (Preisparität der Buchungsplattform). -/
 def z32 : Praktik := { anhangZiffer := some ⟨32, 0⟩ }
@@ -511,16 +519,129 @@ def z99 : Praktik := { anhangZiffer := some ⟨99, 0⟩ }
     eine nur sonst unlautere ohne Sorgfaltswidrigkeit nicht; eine nicht vorhandene Ziffer ist
     unbeachtlich. -/
 theorem verbraucherersatz_faelle :
-    verbraucherersatz z32 true = false ∧
-    verbraucherersatz { z32 with veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } true
-      = true ∧
-    verbraucherersatz
-      { sonstUnlauter := true, sorgfaltswidrig := true, beeinflusstVerbraucher := true,
-        veranlasstEntscheidung := true } true = true ∧
-    verbraucherersatz { sonstUnlauter := true } true = false ∧
-    verbraucherersatz { z99 with unrichtigeAngabe := true, veranlasstEntscheidung := true } true
-      = true := by
+    verbraucherersatzW z32 true = .nein ∧
+    verbraucherersatzW { z32 with veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } true
+      = .ja ∧
+    verbraucherersatzW
+      { sonstUnlauter := true, sorgfaltswidrig := .ja, beeinflusstVerbraucher := true,
+        veranlasstEntscheidung := true } true = .ja ∧
+    verbraucherersatzW { sonstUnlauter := true } true = .nein ∧
+    verbraucherersatzW { z99 with unrichtigeAngabe := true, veranlasstEntscheidung := true } true
+      = .ja := by
   decide
+
+/-- Beispiele mit offenen Wertungen (`sonstWesentlichesFehlt` und `sorgfaltswidrig` stehen von selbst auf `offen`): Bei einer
+    Praktik der Z 32 und bei einer Praktik ohne Ziffer hängt das Ergebnis an der Irreführung, solange nichts anderes feststeht;
+    steht Aggressivität oder eine unrichtige Angabe fest, ist es `ja`. Eine sonst unlautere Praktik ohne Entscheidung veranlasst
+    ist nur dann ersatzfähig, wenn die Sorgfaltswidrigkeit zutrifft, also offen. Ohne Veranlassung der Entscheidung durch den
+    Verbraucher ist das Ergebnis immer `nein`. -/
+theorem verbraucherersatz_offen_beispiele :
+    verbraucherersatzW { z32 with veranlasstEntscheidung := true } true = .offen ∧
+    verbraucherersatzW { z32 with veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } true = .ja ∧
+    verbraucherersatzW { veranlasstEntscheidung := true } true = .offen ∧
+    verbraucherersatzW { veranlasstEntscheidung := true, unrichtigeAngabe := true } true = .ja ∧
+    verbraucherersatzW { veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } true = .ja ∧
+    verbraucherersatzW { sonstUnlauter := true, beeinflusstVerbraucher := true } true = .offen ∧
+    verbraucherersatzW { sonstUnlauter := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .nein } true = .nein ∧
+    verbraucherersatzW { veranlasstEntscheidung := true } false = .nein := by
+  decide
+
+/-- **Satz (Verhalten wie bisher):** Sind beide Wertungen entschieden, rechnet `verbraucherersatzW` wie die frühere
+    Bool-Fassung (`ja` als `true`): Ziffern 1 bis 31 immer, die Z 32 nur bei aggressiv oder irreführend, sonst irreführend,
+    aggressiv oder sonst unlauter mit Sorgfaltswidrigkeit und wesentlicher Beeinflussung. -/
+theorem verbraucherersatz_wie_bisher (p : Praktik) (e : Bool) (h1 : p.sonstWesentlichesFehlt ≠ .offen)
+    (h2 : p.sorgfaltswidrig ≠ .offen) :
+    verbraucherersatzW p e =
+      Wertung.ofBool (e &&
+        (match p.anhangZiffer.bind anhangArt with
+         | some .irrefuehrend | some .aggressiv => true
+         | some .aggressivUndNichtig =>
+           aggressivNachAbs1 p || (p.veranlasstEntscheidung &&
+             (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja))))
+         | none =>
+           (p.veranlasstEntscheidung &&
+             (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) ||
+             aggressivNachAbs1 p || (p.sonstUnlauter && p.beeinflusstVerbraucher && decide (p.sorgfaltswidrig = .ja)))) := by
+  have hi := irrefuehrend_wie_bisher p h1
+  unfold verbraucherersatzW
+  generalize irrefuehrendNachAbs1Oder4W p = i at hi
+  rw [hi]
+  revert h2
+  generalize p.sorgfaltswidrig = s
+  cases hh : p.anhangZiffer.bind anhangArt with
+  | some a =>
+    cases a <;> cases e <;> cases aggressivNachAbs1 p <;>
+      cases (p.veranlasstEntscheidung &&
+        (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) <;>
+      intro _ <;> simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+  | none =>
+    generalize (p.veranlasstEntscheidung &&
+        (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) = b
+    cases e <;> cases aggressivNachAbs1 p <;> cases b <;> cases p.sonstUnlauter <;> cases p.beeinflusstVerbraucher <;>
+      cases s <;> intro hs <;> simp_all [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `verbraucherersatzW`, Schnittstelle):** Entscheidet man die beiden
+    Wertungen, verfeinert sich das Ergebnis, und es ist genau dann offen, wenn zwei Verfeinerungen verschieden ausgehen. Die
+    Irreführung (an `sonstWesentlichesFehlt`) und die Sorgfaltswidrigkeit (an `sorgfaltswidrig`) kommen je höchstens einmal
+    vor; bei der Z 32 hängt das Ergebnis nur an der Irreführung (`Exakt.fst`). -/
+theorem verbraucherersatzW_monoton_exakt_vollstaendig (e : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun p => verbraucherersatzW p e) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun p => verbraucherersatzW p e) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun p => verbraucherersatzW p e) := by
+  let g : Praktik → Wertung × Wertung → Wertung := fun p c =>
+    match p.anhangZiffer.bind anhangArt with
+    | some .irrefuehrend | some .aggressiv => .ja
+    | some .aggressivUndNichtig => Wertung.oder (Wertung.ofBool (aggressivNachAbs1 p)) (irrefuehrendG p c.1)
+    | none =>
+      Wertung.oder (irrefuehrendG p c.1)
+        (Wertung.oder (Wertung.ofBool (aggressivNachAbs1 p))
+          (Wertung.und (Wertung.ofBool p.sonstUnlauter) (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) c.2)))
+  have hfix : ∀ p p' : Praktik, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p' → g p' = g p := by
+    rintro p _ ⟨a, b, rfl, _, _⟩; rfl
+  have hr : Grundlagen.WertungSchnittstelle.Monoton (fun p : Praktik => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig)) := by
+    rintro p _ ⟨a, b, rfl, ha, hb⟩; exact ⟨ha, hb⟩
+  have hgm : ∀ p, Grundlagen.WertungSchnittstelle.Monoton (g p) := by
+    intro p c c' h
+    show Wertung.Verfeinert (g p c) (g p c')
+    simp only [g]
+    cases p.anhangZiffer.bind anhangArt with
+    | none =>
+      exact Wertung.oder_mono ((irrefuehrendG_monoton_exakt p).1 _ _ h.1)
+        (Wertung.oder_mono (Wertung.verfeinert_refl _)
+          (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h.2)))
+    | some a =>
+      cases a
+      · exact Wertung.verfeinert_refl _
+      · exact Wertung.verfeinert_refl _
+      · exact Wertung.oder_mono (Wertung.verfeinert_refl _) ((irrefuehrendG_monoton_exakt p).1 _ _ h.1)
+  have hge : ∀ p, Grundlagen.WertungSchnittstelle.Exakt (g p) := by
+    intro p
+    simp only [g]
+    cases p.anhangZiffer.bind anhangArt with
+    | none =>
+      exact Grundlagen.WertungSchnittstelle.Exakt.prod_oder Wertung.verfeinert_refl Wertung.verfeinert_refl
+        (irrefuehrendG_monoton_exakt p).2
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung)))
+    | some a =>
+      cases a
+      · exact fun c ho => (ho (show Wertung.ja ≠ Wertung.offen by decide)).elim
+      · exact fun c ho => (ho (show Wertung.ja ≠ Wertung.offen by decide)).elim
+      · exact Grundlagen.WertungSchnittstelle.Exakt.fst Wertung.verfeinert_refl
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ (irrefuehrendG_monoton_exakt p).2)
+  have heq : (fun p => verbraucherersatzW p e) =
+      fun p => Wertung.und (Wertung.ofBool e) (g p (p.sonstWesentlichesFehlt, p.sorgfaltswidrig)) := rfl
+  have hex : Grundlagen.WertungSchnittstelle.Exakt (fun p => verbraucherersatzW p e) := by
+    rw [heq]
+    exact Grundlagen.WertungSchnittstelle.Exakt.ofBool_und e
+      (Grundlagen.WertungSchnittstelle.Exakt.zerlegt (g := g) (r := fun p => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig))
+        hge hfix (fun p c h => ⟨{ p with sonstWesentlichesFehlt := c.1, sorgfaltswidrig := c.2 }, ⟨c.1, c.2, rfl, h.1, h.2⟩, rfl⟩))
+  refine ⟨?_, hex, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig praktik_entschieden_stabil hex⟩
+  rw [heq]
+  intro p p' h
+  exact Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Grundlagen.WertungSchnittstelle.Monoton.zerlegt (g := g) (r := fun p => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig))
+      hgm hfix hr p p' h)
 
 /-- § 16 Abs 2: Welche Zuwiderhandlungen einen Unternehmer berechtigen, Schadenersatz und den
     entgangenen Gewinn zu verlangen: §§ 1 bis 2a, 7, 9, 13 (§§ 21 Abs 3, 34 Abs 3 nicht modelliert). -/
@@ -739,10 +860,10 @@ def beseitigung (unterlassungsanspruch verfuegungsgewalt : Bool) : Bool :=
 
 /-- Beispiele zu § 16 Abs 1 und § 15 (Nicht-Leerheit, `true` und `false`). -/
 example :
-    verbraucherersatz { anhangZiffer := some ⟨20, 0⟩ } true = true ∧
-    verbraucherersatz { anhangZiffer := some ⟨32, 0⟩ } true = false ∧
-    verbraucherersatz { unrichtigeAngabe := true, veranlasstEntscheidung := true } true = true ∧
-    verbraucherersatz { unrichtigeAngabe := true, veranlasstEntscheidung := true } false = false ∧
+    verbraucherersatzW { anhangZiffer := some ⟨20, 0⟩ } true = .ja ∧
+    verbraucherersatzW { anhangZiffer := some ⟨32, 0⟩ } true = .nein ∧
+    verbraucherersatzW { unrichtigeAngabe := true, veranlasstEntscheidung := true } true = .ja ∧
+    verbraucherersatzW { unrichtigeAngabe := true, veranlasstEntscheidung := true } false = .nein ∧
     beseitigung true true = true ∧ beseitigung true false = false := by
   decide
 

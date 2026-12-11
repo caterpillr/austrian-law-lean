@@ -101,7 +101,10 @@ def reise : PRG.Begriff.Kombination :=
   { arten := [.befoerderung, .unterbringung], gesamtpreis := true }
 
 /-- Teil 1: Flug und Hotel zu einem Gesamtpreis sind eine Pauschalreise; getrennt und ohne
-    Zusammenstellung gebucht keines von beiden. -/
+    Zusammenstellung gebucht keines von beiden. Annahme am Ergebnis: Die Wertungen `erheblicherAnteil` und
+    `wesentlichesMerkmal` (offen, Voreinstellung) spielen hier keine Rolle, weil keine touristische Leistung dabei ist und die
+    Ausnahme des § 2 Abs 2 Z 2 PRG deshalb sicher nicht vorliegt (`einordnung_offen_beispiele`: Was feststeht, schlägt die
+    offene Wertung). -/
 theorem reise_ist_pauschalreise :
     PRG.Begriff.einordnung reise = .pauschalreise ∧
     PRG.Begriff.einordnung { arten := [.befoerderung, .unterbringung], separateVertraege := true }
@@ -136,12 +139,16 @@ theorem ruecktritt_mit_pauschale :
     entgangener Urlaubsfreude (erheblich, kein Ausschlussgrund); die unterlassene Mitteilung kann beim
     Schadenersatz als Mitverschulden angerechnet werden. Bei der Preisminderung kann die unterlassene
     Mitteilung nach EuGH C-396/21 Rn 40 berücksichtigt werden; das Modell kürzt (Lesart) nur um die Tage, die eine Meldung erspart hätte: bei drei
-    vermeidbaren Tagen 9 000 Cent, wenn die Meldung nichts begrenzt hätte, bleiben es 36 000 Cent. -/
+    vermeidbaren Tagen 9 000 Cent, wenn die Meldung nichts begrenzt hätte, bleiben es 36 000 Cent. Angenommen: Der Mangel
+    war weder einem unbeteiligten Dritten noch unvermeidbaren, außergewöhnlichen Umständen zuzurechnen (§ 12 Abs 3 Z 2 und 3
+    PRG, beides Wertungen); bleiben sie offen, ist auch der Schadenersatz dem Grunde nach offen. -/
 theorem laerm_preisminderung :
     PRG.Gewaehrleistung.preisminderung 240000 8 4 30 false = 36000 ∧
     PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 3 = 9000 ∧
     PRG.Gewaehrleistung.preisminderungMitMitteilung 240000 8 4 30 false true 0 = 36000 ∧
-    PRG.Gewaehrleistung.ersatz { erheblich := true } = .mitUrlaubsfreude ∧
+    PRG.Gewaehrleistung.ersatz
+      { erheblich := true, wederVorhersehbarNochVermeidbar := .nein, unvermeidbarAussergewoehnlich := .nein }
+      = .mitUrlaubsfreude ∧
     PRG.Gewaehrleistung.mitverschuldenAnrechenbar true = true := by
   decide
 

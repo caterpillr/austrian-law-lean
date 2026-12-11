@@ -59,6 +59,17 @@ header nav { display: flex; flex-wrap: wrap; gap: 0.3rem 1.1rem; font-size: 0.95
 header nav a { opacity: 0.82; }
 header nav a:hover, header nav a.current { opacity: 1; text-decoration: underline; }
 
+@media (min-width: 720px) {
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  :target {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
 main {
   max-width: 62rem;
   margin: 0 auto;
@@ -71,6 +82,20 @@ h2 { font-size: 1.45rem; margin-top: 2.2rem; padding-bottom: 0.2rem; border-bott
 h3 { font-size: 1.15rem; }
 
 a { color: var(--accent); }
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+main img[src$=".svg"] {
+  margin: 1rem auto;
+  background: #ffffff;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.6rem;
+}
 
 code {
   font-family: "JuliaMono", "DejaVu Sans Mono", "Menlo", "Consolas", monospace;
@@ -175,6 +200,8 @@ table.steuern .satzname { font-size: 0.85rem; }
 table.steuern .volksmund { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.15rem; }
 table.steuern details { margin-top: 0.3rem; font-size: 0.85rem; font-weight: normal; }
 table.steuern details summary { cursor: pointer; color: var(--muted); }
+table.steuern details.satz-mehr { margin-top: 0.2rem; }
+table.steuern details.satz-mehr summary { color: var(--accent); }
 table.steuern details p { margin: 0.3rem 0; }
 @media (max-width: 720px) {
   table.steuern, table.steuern tbody, table.steuern tr, table.steuern td { display: block; width: 100%; }
@@ -194,8 +221,27 @@ a.apiref:hover code { text-decoration: underline; }
 .highlight a.apiref:hover { text-decoration: underline dotted; }
 
 /* Seite „Grundrechte“ */
-table.grundrechte td, table.gr-zahlen td, table.gr-luecken td, table.gr-schablonen td { min-width: 8rem; font-size: 0.92rem; }
-table.grundrechte td:first-child { min-width: 11rem; }
+table.grundrechte, table.gr-zahlen, table.gr-luecken, table.gr-schablonen { table-layout: auto; width: 100%; }
+table.grundrechte td, table.gr-zahlen td, table.gr-luecken td, table.gr-schablonen td {
+  min-width: 0;
+  font-size: 0.92rem;
+  overflow-wrap: break-word;
+}
+table.grundrechte td:first-child, table.gr-zahlen td:first-child,
+table.gr-luecken td:first-child, table.gr-schablonen td:first-child {
+  white-space: normal;
+}
+table.gr-luecken td:first-child { width: 26%; }
+table.gr-luecken td:nth-child(2) { width: 16%; }
+table.grundrechte th, table.gr-zahlen th, table.gr-luecken th, table.gr-schablonen th {
+  white-space: normal;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+table.grundrechte td code, table.gr-luecken td code, table.gr-schablonen td code,
+table.grundrechte td a, table.gr-luecken td a, table.gr-schablonen td a {
+  overflow-wrap: anywhere;
+}
 table.grundrechte .nr, table.gr-luecken .nr { display: inline-block; font-size: 0.8rem; color: var(--muted); }
 table.grundrechte .leer { color: var(--muted); font-style: italic; }
 table.grundrechte .grund { display: block; margin-top: 0.3rem; font-size: 0.85rem; color: var(--muted); }

@@ -78,9 +78,9 @@ open AustrianLawLean.IFG.Zugang (Begehren Ausgang)
 open AustrianLawLean.IFG.Verfahren (Bescheidantrag)
 
 /-- Der Bauvertrag der Stadt: 120 000 Euro, 1. Oktober 2026; kein Geheimhaltungsgrund für den
-    Vertragstext. -/
+    Vertragstext. **Wertungsannahme:** `interesseAngenommen := Wertung.ja` (ein allgemeines Interesse kann angenommen werden). -/
 def bauvertrag : Information :=
-  { entstehung := tagNr 2026 10 1, vertragswertCent := some 12000000 }
+  { entstehung := tagNr 2026 10 1, vertragswertCent := some 12000000, interesseAngenommen := .ja }
 
 /-- Teil 1: Der Vertrag der Stadt (12 000 Einwohner) ist zu veröffentlichen; ein Vertrag mit 150 000 Euro
     in der Gemeinde Kleinhausen (4 200) nur freiwillig; das Gutachten von 2024 in der Stadt ebenfalls
@@ -104,8 +104,8 @@ def gehaltsdaten : Grundrecht.Datum :=
 /-- Die Lage nach § 6: Geschäftsgeheimnis (Kalkulation) und Gehaltsdaten, beides überwiegt, nur ein Teil
     (die Anlagen) betroffen. -/
 def anlagen : Lage :=
-  { z7 := { personenbezogen := some gehaltsdaten, geschaeftsgeheimnis := true, ueberwiegt := true },
-    erforderlichUndVerhaeltnismaessig := true, nurTeil := true }
+  { z7 := { personenbezogen := some gehaltsdaten, geschaeftsgeheimnis := true, ueberwiegt := .ja },
+    erforderlichUndVerhaeltnismaessig := .ja, nurTeil := true }
 
 /-- Teil 2: Annas Antrag bei der Stadt. Sie bekommt den Teil ohne die Anlagen. Wäre die Kalkulation
     nicht geheim und die Gehaltsdaten allgemein verfügbar, bekäme sie alles; bliebe bei den Gehaltsdaten
@@ -118,10 +118,10 @@ theorem teil2_teilzugang :
       = .teilauskunftNichtGeschuldet ∧
     Zugang.entscheide (.verwaltung (some 12000))
       { geheim := { anlagen with z7 := { personenbezogen := some { gehaltsdaten with allgemeinVerfuegbar := .ja },
-                                          ueberwiegt := true } } } = .voll ∧
+                                          ueberwiegt := .ja } } } = .voll ∧
     Zugang.entscheide (.verwaltung (some 12000))
       { geheim := { anlagen with z7 := { personenbezogen := some { gehaltsdaten with schutzwuerdigesInteresse := .offen },
-                                          ueberwiegt := true } } } = .offenGeheimhaltung ∧
+                                          ueberwiegt := .ja } } } = .offenGeheimhaltung ∧
     Zugang.entscheide (.verwaltung (some 12000)) { geheim := { anlagen with nurTeil := false } }
       = .verweigertGeheimhaltung ∧
     Zugang.entscheide (.verwaltung (some 12000)) { zustaendig := false } = .weiterleiten := by
@@ -165,14 +165,16 @@ def energieAG : Stelle :=
             boersennotiertOderAbhaengig := true }
 
 /-- Teil 5: Die Bäder GmbH ist informationspflichtig; ein Anruf genügt nicht (§ 13 Abs 4), schriftlich und
-    als Antrag nach dem IFG bezeichnet schon; beruft sich die GmbH auf ihre Wettbewerbsfähigkeit, ist
-    die Information geheim (§ 13 Abs 2). Die börsennotierte AG ist ausgenommen. Gegen die Nichterteilung:
+    als Antrag nach dem IFG bezeichnet schon (bei `wettbewerb := Wertung.nein`); beruft sich die GmbH auf ihre Wettbewerbsfähigkeit
+    (`Wertung.ja`), ist die Information geheim (§ 13 Abs 2); ohne Entscheidung über den Wettbewerbsschutz bleibt das Modell
+    offen (`Ausgang.offenGeheimhaltung`). Die börsennotierte AG ist ausgenommen. Gegen die Nichterteilung:
     Antrag an das Verwaltungsgericht Steiermark (Landes-GmbH, Sitz in Graz) binnen vier Wochen nach dem
     Ende der Frist (hier Montag 4. Jänner 2027 bis Montag 1. Februar 2027). -/
 theorem teil5_private :
     Zugang.entscheide baeder { schriftlich := false } = .formmangelPrivat ∧
-    Zugang.entscheide baeder {} = .voll ∧
-    Zugang.entscheide baeder { wettbewerb := true } = .verweigertGeheimhaltung ∧
+    Zugang.entscheide baeder { wettbewerb := .nein } = .voll ∧
+    Zugang.entscheide baeder {} = .offenGeheimhaltung ∧
+    Zugang.entscheide baeder { wettbewerb := .ja } = .verweigertGeheimhaltung ∧
     Zugang.entscheide energieAG {} = .keinRecht .keinRechtNichtInformationspflichtig ∧
     Verfahren.zustaendigesGericht false (some .steiermark) = .lvwg .steiermark ∧
     Verfahren.privatAntragZulaessig kalender2026 (tagNr 2027 1 4) false (tagNr 2027 2 1) = true ∧

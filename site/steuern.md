@@ -20,15 +20,21 @@ Steuerberaterin oder einen Steuerberater.
 
 ## Wie viele Steuern gibt es?
 
-Immer wieder heißt es, Österreich habe „über 100 Steuern“. **Eine Quelle für diese Zahl haben wir nicht gefunden**: Bei der
-Recherche für diese Seite (BMF, Statistik Austria, Budgetdienst des Parlaments, Websuche) nennt keine geprüfte Veröffentlichung
-eine solche Gesamtzahl, und sie hängt davon ab, was man mitzählt: Steuern im engeren Sinn, Gebühren, Beiträge,
-Umlagen, jede Landes- oder Gemeindeabgabe einzeln oder je Art nur einmal. Die Zahl auf dieser Seite ist darum **nur die Zahl
-der Zeilen dieser Liste**, nicht eine amtliche Zählung. Dabei zählt jede Zeile eine Abgabe in einem Land: Dieselbe Abgabenart
-(etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte Landesrecht im RIS sie regelt, in einer eigenen Zeile. Die
-Liste ist auch nicht vollständig: Aufgenommen ist, was für diese Seite im RIS als geltendes Landesrecht (und für Linz als
-Gemeinderecht) gelesen wurde; Abgaben, die eine Gemeinde allein durch Verordnung und ohne Landesgesetz regelt, sind nur beispielhaft
-erfasst (Linz), und was in einem Land nicht gefunden wurde, fehlt. Die **Mautabgaben** für Höhenstraßen (FAG 2024 § 16 Abs 1 Z 8) sind nur für Tirol aufgenommen (Zillertaler Höhenstraße, Hinterriß-Eng, Kaiserbachtalweg); in anderen Ländern wurde keine solche Landesabgabe gelesen. Jagd- und Fischereiabgaben (Z 7) und die Wohnbauförderungsbeiträge (Z 3) sind für die Länder aufgenommen, deren Landesrecht im RIS sie regelt. Zu den Abgaben von freiwilligen Feilbietungen (Z 13) und den Eingabengebühren im Vergabe-Nachprüfungsverfahren (Z 18) wurde kein Landesgesetz gelesen. Kammerumlagen und Beiträge gibt es in jeder Kammer in eigener Form.
+Immer wieder heißt es, Österreich habe „über 100 Steuern“. **Einen amtlichen Beleg für diese Zahl haben wir nicht gefunden**
+(BMF, Statistik Austria, Budgetdienst des Parlaments): Welche Zahl herauskommt, hängt davon ab, ob Gebühren, Beiträge,
+Umlagen und die Abgaben der neun Länder jeweils einzeln mitgezählt werden.
+
+Die Kennzahl oben ist darum **nur die Zahl der Zeilen dieser Liste**, keine amtliche Zählung:
+
+* **Eine Zeile je Land:** Dieselbe Abgabenart (etwa die Hundeabgabe) steht für jedes Land, in dem das konsolidierte
+  Landesrecht im RIS sie regelt, in einer eigenen Zeile.
+* **Unvollständig im Landes- und Gemeinderecht:** Erfasst ist, was im RIS als geltendes Landesrecht (sowie beispielhaft
+  für Linz als Gemeinderecht) gelesen wurde. Reine Gemeindeverordnungen ohne Landesgesetz fehlen ebenso wie Abgaben, zu
+  denen kein Landesgesetz gelesen wurde (etwa freiwillige Feilbietungen, § 16 Abs 1 Z 13 FAG 2024, oder
+  Vergabe-Eingabengebühren, Z 18).
+* **Einzelne Ausnahmen:** Höhenstraßen-Mauten (Z 8) sind nur für Tirol erfasst (Zillertaler Höhenstraße, Hinterriß-Eng,
+  Kaiserbachtalweg); Jagd- und Fischereiabgaben (Z 7) sowie Wohnbauförderungsbeiträge (Z 3) für jene Länder, deren
+  Landesrecht im RIS sie regelt; Kammerumlagen gibt es in jeder Kammer in eigener Form.
 
 ## Wie die Liste aufgebaut ist
 
@@ -140,7 +146,9 @@ Quellen im Einzelnen, Stand 7. Dezember 2026:
 Die Liste ist offen für Ergänzungen: Fehlt eine Abgabe oder stimmt ein Eintrag nicht, bitte als
 [Issue](https://github.com/haraldschilly/austrian-law-lean/issues) melden.
 
-## Die Liste
+## Die Liste nach Gruppen
+
+Jede Gruppe hat eine eigene Unterseite mit allen Einträgen, Rechtsgrundlagen, Sätzen und Modell-Links:
 
 <!-- STEUERN_UEBERSICHT -->
 
@@ -148,5 +156,3 @@ Die Landes- und Gemeindeabgaben je Land (die Zeile „Bundesweit“ sind Bundesg
 die dem Land oder der Gemeinde zufließen):
 
 <!-- STEUERN_LAENDER -->
-
-<!-- STEUERN -->

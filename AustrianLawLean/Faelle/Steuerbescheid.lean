@@ -115,7 +115,8 @@ theorem anna_hinterlegung :
 
 /-- Teil 4: Fälligkeit und Säumniszuschlag. Fällig am 4. Jänner 2027; Zahlung am 8. Jänner (drei Werktage
     Säumnis): ohne pünktliche Vorgeschichte 120 Euro, mit ihr keiner; bei Aussetzung keiner; bei 1 000 Euro
-    Rückstand unter 50 Euro, nicht festgesetzt. -/
+    Rückstand unter 50 Euro, nicht festgesetzt. Angenommen: Es liegt kein Antrag auf Herabsetzung vor (§ 217 Abs 7 BAO);
+    dann kommt es auf das grobe Verschulden, eine Wertung, nicht an. -/
 theorem anna_saeumnis :
     let f := Saeumnis.faelligkeitstag kalender2026 ⟨2026, 12, 3⟩
     let z : Saeumnis.Zahlung := { betragCent := 600000, faellig := f, entrichtet := tagNr 2027 1 8 }

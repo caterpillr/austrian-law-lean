@@ -75,9 +75,11 @@ namespace AustrianLawLean.Faelle.Studienwechsel
 open UG StudFG
 
 /-- Der Wechsel nach dem dritten Semester, 12 ECTS anerkannt, kein früherer Wechsel, Erfolg im
-    Vorstudium nachgewiesen (62 ECTS). -/
+    Vorstudium nachgewiesen (62 ECTS). Angenommen: Es gab kein unabwendbares Ereignis, das den Wechsel zwingend herbeigeführt
+    hätte (§ 17 Abs 2 Z 2 StudFG, eine Wertung): Jonas wechselte aus freien Stücken. Bliebe sie offen, wären die Gründe
+    nach Abs 1 offen (`none`). -/
 def wechsel : Studienwechsel.Wechsel :=
-  { semesterImVorstudium := 3, anerkannteEcts := 12 }
+  { semesterImVorstudium := 3, anerkannteEcts := 12, ausnahmen := { unabwendbaresEreignis := .nein } }
 
 /-- Jonas’ Beihilfe-Verhältnisse: 20 Jahre, auswärtig, kein Kind. -/
 def jonas : Beihilfe.Person := { alter := 20, auswaertig := true }
@@ -90,15 +92,14 @@ def jonas : Beihilfe.Person := { alter := 20, auswaertig := true }
 theorem jonas_beihilfe :
     Beihilfe.hoechstbetrag Beihilfe.betraege2026 jonas = 787 ∧
     Beihilfe.studienerfolgNachgewiesen .bachelorOderDiplom 3 62 = some true ∧
-    Studienwechsel.gruende wechsel = [.zuSpaet] ∧
-    Studienwechsel.erloeschenDurchWechsel
-      (Studienwechsel.beihilfeAntragNachWechsel wechsel true true true) = true ∧
+    Studienwechsel.gruende wechsel = some [.zuSpaet] ∧
+    (Studienwechsel.beihilfeAntragNachWechsel wechsel true true true).map
+      Studienwechsel.erloeschenDurchWechsel = some true ∧
     Studienwechsel.wartezeit 3 12 = 2 ∧
-    Studienwechsel.gruende { wechsel with semesterSeitWechsel := 1 } = [.zuSpaet] ∧
-    Studienwechsel.gruende { wechsel with semesterSeitWechsel := 2 } = [] ∧
-    Studienwechsel.erloeschenDurchWechsel
-      (Studienwechsel.beihilfeAntragNachWechsel { wechsel with semesterSeitWechsel := 2 }
-        true true true) = false := by
+    Studienwechsel.gruende { wechsel with semesterSeitWechsel := 1 } = some [.zuSpaet] ∧
+    Studienwechsel.gruende { wechsel with semesterSeitWechsel := 2 } = some [] ∧
+    (Studienwechsel.beihilfeAntragNachWechsel { wechsel with semesterSeitWechsel := 2 }
+        true true true).map Studienwechsel.erloeschenDurchWechsel = some false := by
   decide
 
 /-- Teil 2: Keine Rückzahlung der bisherigen Beihilfe: Mit 62 ECTS sind es mehr als die
@@ -168,13 +169,15 @@ theorem jonas_mindeststudienleistung :
 /-- Variante: Wechsel nach dem zweiten Semester ohne Anerkennung: kein schädlicher Studienwechsel,
     Beihilfe bleibt bei sonst erfüllten Voraussetzungen möglich (die 30 ECTS aus den zwei Semestern
     genügen als Nachweis nach § 20 Abs 1 Z 2). Wäre es schon sein dritter Wechsel, wäre er
-    dagegen immer schädlich (§ 17 Abs 1 Z 1). -/
+    dagegen immer schädlich (§ 17 Abs 1 Z 1), sofern kein unabwendbares Ereignis den Wechsel erzwang (angenommen: nein; bliebe
+    es offen, wäre das Ergebnis des dritten Wechsels offen). Beim Wechsel nach zwei Semestern spielt das Ereignis keine Rolle:
+    es gibt keinen Grund, und feststehend schlägt offen. -/
 theorem jonas_variante_zwei_semester :
-    Studienwechsel.gruende { semesterImVorstudium := 2 } = [] ∧
-    Studienwechsel.erloeschenDurchWechsel
-      (Studienwechsel.beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true)
-      = false ∧
-    Studienwechsel.gruende { semesterImVorstudium := 2, fruehere := 2 } = [.zuOft] ∧
+    Studienwechsel.gruende { semesterImVorstudium := 2 } = some [] ∧
+    (Studienwechsel.beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true).map
+      Studienwechsel.erloeschenDurchWechsel = some false ∧
+    Studienwechsel.gruende
+      { semesterImVorstudium := 2, fruehere := 2, ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuOft] ∧
     Beihilfe.studienerfolgNachgewiesen .bachelorOderDiplom 2 30 = some true := by
   decide
 

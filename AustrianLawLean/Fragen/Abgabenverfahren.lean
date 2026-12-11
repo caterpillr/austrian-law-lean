@@ -41,7 +41,7 @@ open AVG.Fristen BAO.Saeumnis in
     8. Jänner, war aber die letzten sechs Monate immer pünktlich. Muss ich einen Säumniszuschlag zahlen?
     **Antwort:** Nein, die Säumnis beträgt nur drei Werktage (der 6. Jänner ist ein Feiertag) und damit
     nicht mehr als fünf Tage (§ 217 Abs 5 BAO). Ohne pünktliche Vorgeschichte wären es 2 % von 6 000 Euro,
-    also 120 Euro. -/
+    also 120 Euro. Angenommen: kein Antrag auf Herabsetzung (§ 217 Abs 7 BAO), sonst käme es auf das grobe Verschulden an. -/
 theorem frage_saeumniszuschlag_fuenf_tage :
     erster kalender2026
       { betragCent := 600000, faellig := tagNr 2027 1 4, entrichtet := tagNr 2027 1 8,
@@ -52,7 +52,8 @@ open AVG.Fristen BAO.Saeumnis in
 /-- **Frage:** Ich zahle eine Steuernachforderung von 1 000 Euro um drei Wochen zu spät und war schon
     öfter säumig. Wird ein Säumniszuschlag festgesetzt?
     **Antwort:** Nein, der Säumniszuschlag wäre 2 % von 1 000 Euro, also 20 Euro, und Säumniszuschläge unter
-    50 Euro werden nicht festgesetzt (§ 217 Abs 10 BAO). Bei 6 000 Euro wären es 120 Euro. -/
+    50 Euro werden nicht festgesetzt (§ 217 Abs 10 BAO). Bei 6 000 Euro wären es 120 Euro. Angenommen: kein Antrag auf
+    Herabsetzung (§ 217 Abs 7 BAO), sonst käme es auf das grobe Verschulden an. -/
 theorem frage_saeumniszuschlag_bagatelle :
     erster kalender2026
       { betragCent := 100000, faellig := tagNr 2027 1 4, entrichtet := tagNr 2027 1 25 }

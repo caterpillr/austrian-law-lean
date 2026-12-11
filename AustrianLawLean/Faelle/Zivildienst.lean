@@ -145,7 +145,7 @@ def kuendigung : Kuendigungsschutz.Beendigung :=
     Interessen sind beeinträchtigt, der Betriebsinhaber weist nichts nach; kein verpöntes Motiv
     behauptet. -/
 def anfechtung : ArbVG.Kuendigungsanfechtung.Kuendigung :=
-  { monateImBetrieb := 30, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := true }
+  { monateImBetrieb := 30, brStellung := .widerspruch, wesentlicheInteressenBeeintraechtigt := .ja }
 
 /-- Teil 5: Die Kündigung vom 20. Februar 2027 ist ohne Zustimmung des Gerichts rechtsunwirksam; der
     Schutz endet am 4. Februar 2028 (ein Monat nach der Entlassung am 4. Jänner), die Kündigungsfrist

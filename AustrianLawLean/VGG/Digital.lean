@@ -79,10 +79,12 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §20" --gericht Justiz` und `"VG
   Information beginnt die Frist erst mit dem Zugang der Information; wird gar nicht informiert, beginnt sie nicht zu
   laufen (`none`; Lesart: Der Wortlaut nennt für die Frist nur den Zeitpunkt der Änderung und den Zugang der Information).
 * **Ausgewiesen:** `unbezahlt_aufloesung_auch_bei_geringfuegigem_mangel`, `abo_unternehmer_beweislast`,
-  `download_nach_einem_jahr_verbraucher` und `umgebung_nimmt_beweislast` entfalten nur `behelfe` und `beweislage`;
+  `download_nach_einem_jahr_verbraucher` und `umgebung_nimmt_beweislast` entfalten nur `behelfeFeststehend` und `beweislage`;
   `minderung_fortlaufend_monate` und `aufloesungsfrist_mindestens_30_tage` haben etwas Gehalt (Null bei null Monaten,
   schwache Monotonie in den Monaten; Fristende nie vor Änderung plus 30). Bei zwei unmöglichen Abhilfen gilt dasselbe wie
-  in `VGG.Behelfe` (Modellannahmen).
+  in `VGG.Behelfe` (Modellannahmen). Ob die Herstellung unverhältnismäßig aufwendig ist, ist wie beim Warenkauf eine
+  Wertung (AP 209c): `behelfeW` gibt ja, nein oder offen; `behelfeFeststehend` listet, was feststeht (Beispiel
+  `behelfe_offen_beispiel`).
 
 ## Modellannahmen
 
@@ -143,13 +145,30 @@ def beweislage (b : Bereitstellung) (m : Nat) (umgebungUngeeignetBewiesenUndVora
     solange sie nicht unmöglich oder unverhältnismäßig aufwendig ist; Preisminderung nur bei einem Grund des Abs 4 und
     nur bei Zahlung (Abs 5); Auflösung bei einem Grund des Abs 4, aber bei gegen Zahlung bereitgestellter Leistung nicht,
     wenn der Mangel erwiesenermaßen geringfügig ist (Abs 6). -/
-def behelfe (mangel : Bool) (herstellung : Abhilfelage) (g : Sekundaergruende) (gegenZahlung : Bool)
+def behelfeW (mangel : Bool) (herstellung : Abhilfelage) (g : Sekundaergruende) (gegenZahlung : Bool)
+    (geringfuegigErwiesen : Bool) : Behelf → Grundlagen.Wertung.Wertung
+  | .herstellung =>
+    if mangel then
+      Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool herstellung.moeglich)
+        (Grundlagen.Wertung.Wertung.nicht herstellung.unverhaeltnismaessigAbsolut)
+    else .nein
+  | .preisminderung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden && gegenZahlung)
+  | .aufloesung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden && !(gegenZahlung && geringfuegigErwiesen))
+  | .verbesserung => .nein
+  | .austausch => .nein
+
+/-- Die Behelfe bei einer mangelhaften digitalen Leistung, die **feststehen** (`behelfeW` ist `ja`), in der Reihenfolge
+    Herstellung, Preisminderung, Auflösung. Was von der offenen Wertung des Aufwands abhängt, steht in `behelfeOffen`. -/
+def behelfeFeststehend (mangel : Bool) (herstellung : Abhilfelage) (g : Sekundaergruende) (gegenZahlung : Bool)
     (geringfuegigErwiesen : Bool) : List Behelf :=
-  if !mangel then []
-  else
-    (if herstellung.moeglich && !herstellung.unverhaeltnismaessigAbsolut then [.herstellung] else []) ++
-    (if g.vorhanden && gegenZahlung then [.preisminderung] else []) ++
-    (if g.vorhanden && !(gegenZahlung && geringfuegigErwiesen) then [.aufloesung] else [])
+  [Behelf.herstellung, .preisminderung, .aufloesung].filter
+    (fun b => decide (behelfeW mangel herstellung g gegenZahlung geringfuegigErwiesen b = .ja))
+
+/-- Die Behelfe bei einer mangelhaften digitalen Leistung, die **offen** sind (`behelfeW` ist `offen`). -/
+def behelfeOffen (mangel : Bool) (herstellung : Abhilfelage) (g : Sekundaergruende) (gegenZahlung : Bool)
+    (geringfuegigErwiesen : Bool) : List Behelf :=
+  [Behelf.herstellung, .preisminderung, .aufloesung].filter
+    (fun b => decide (behelfeW mangel herstellung g gegenZahlung geringfuegigErwiesen b = .offen))
 
 /-- § 22 Abs 2 und 3: Preisminderung bei fortlaufender Leistung in Cent: nur für die Monate des Mangels (Monatsentgelt
     mal Monate mal Minderungsquote nach `Behelfe.minderungCent`). -/
@@ -202,9 +221,11 @@ def aufloesungsfristEnde (aenderungTag : Nat) (informationZugangTag : Option Nat
     Geringfügigkeit. -/
 theorem unbezahlt_aufloesung_auch_bei_geringfuegigem_mangel (h : Abhilfelage) (g : Sekundaergruende)
     (hg : g.vorhanden = true) :
-    Behelf.preisminderung ∉ behelfe true h g false true ∧ Behelf.aufloesung ∈ behelfe true h g false true ∧
-    Behelf.preisminderung ∈ behelfe true h g true true ∧ Behelf.aufloesung ∉ behelfe true h g true true := by
-  simp [behelfe, hg]
+    Behelf.preisminderung ∉ behelfeFeststehend true h g false true ∧
+    Behelf.aufloesung ∈ behelfeFeststehend true h g false true ∧
+    Behelf.preisminderung ∈ behelfeFeststehend true h g true true ∧
+    Behelf.aufloesung ∉ behelfeFeststehend true h g true true := by
+  simp [behelfeFeststehend, behelfeW, hg, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 19 Abs 2): Bei einem laufenden Abo trägt der Unternehmer die Beweislast, solange es läuft. -/
 theorem abo_unternehmer_beweislast (n m : Nat) (h : m ≤ n) :
@@ -248,14 +269,44 @@ theorem beispiele_beweislage :
   decide
 
 /-- Behelfe: Herstellung allein, Herstellung und Minderung und Auflösung beim bezahlten Abo, nur Auflösung bei der
-    kostenlosen App gegen Daten. -/
+    kostenlosen App gegen Daten. Der Aufwand der Herstellung ist hier ausdrücklich nicht unverhältnismäßig
+    (`Behelfe.beideMoeglich`). -/
 theorem beispiele_behelfe :
-    behelfe true {} {} true false = [.herstellung] ∧
-    behelfe true {} { unternehmerVerweigert := true } true false = [.herstellung, .preisminderung, .aufloesung] ∧
-    behelfe true {} { unternehmerVerweigert := true } false false = [.herstellung, .aufloesung] ∧
-    behelfe true {} { unternehmerVerweigert := true } true true = [.herstellung, .preisminderung] ∧
-    behelfe false {} { unternehmerVerweigert := true } true true = [] := by
+    behelfeFeststehend true Behelfe.beideMoeglich {} true false = [.herstellung] ∧
+    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } true false =
+      [.herstellung, .preisminderung, .aufloesung] ∧
+    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } false false =
+      [.herstellung, .aufloesung] ∧
+    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } true true =
+      [.herstellung, .preisminderung] ∧
+    behelfeFeststehend false Behelfe.beideMoeglich { unternehmerVerweigert := true } true true = [] := by
   decide
+
+/-- **Beispiel (offener Aufwand, AP 209c):** Ist der Aufwand der Herstellung offen (Voreinstellung), steht die
+    Herstellung nicht fest und ist offen (`behelfeOffen`); Minderung und Auflösung hängen nicht an ihm. Ist die
+    Herstellung unmöglich, schlägt das den offenen Aufwand: Sie steht nicht zur Verfügung, nichts ist offen. -/
+theorem behelfe_offen_beispiel :
+    behelfeFeststehend true {} { unternehmerVerweigert := true } true false = [.preisminderung, .aufloesung] ∧
+    behelfeOffen true {} { unternehmerVerweigert := true } true false = [.herstellung] ∧
+    behelfeOffen true Behelfe.unmoeglich {} true false = [] ∧
+    behelfeFeststehend true { moeglich := false } {} true false = [] := by
+  decide
+
+/-- **Satz (Monotonie, `behelfeW`):** Entscheidet man den Aufwand der Herstellung, verfeinert sich für jeden Behelf die
+    Wertung, ob er besteht (Was feststeht, bleibt). -/
+theorem behelfeW_monoton (mangel : Bool) (g : Sekundaergruende) (zahl gf : Bool) (h h' : Abhilfelage)
+    (hv : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert h h') (b : Behelf) :
+    Grundlagen.Wertung.Wertung.Verfeinert (behelfeW mangel h g zahl gf b) (behelfeW mangel h' g zahl gf b) := by
+  obtain ⟨hm, _, h2⟩ := hv
+  cases b <;> simp only [behelfeW] <;>
+    first
+    | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | (cases mangel <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
+        first
+        | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+        | (rw [hm]
+           exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+             (Grundlagen.Wertung.Wertung.nicht_mono h2)))
 
 /-- Preisminderung beim Abo: 12,90 Euro im Monat, zwei Monate lang halber Wert: 2 mal 6,45 Euro = 12,90 Euro; Erstattung
     bei Auflösung: 3 Monate mangelhaft und 2 Monate im Voraus bezahlt: 5 mal 12,90 Euro = 64,50 Euro. -/

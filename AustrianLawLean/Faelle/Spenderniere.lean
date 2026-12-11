@@ -41,7 +41,8 @@ Vier Module des OTPG und zwei Anschlüsse an vorhandene Module:
   Wer 15 000 Euro verspricht, begeht eine Verwaltungsübertretung nach § 18 Abs 2 Z 1 (bis zu 36 340
   Euro; `clara`).
 * **Josef: Angehörige können nicht widersprechen (`josef`):** Weder die Patientenverfügung (sie
-  lehnt Behandlung ab, nicht Organspende; Status nach `PatVG` nur beachtlich) noch der Wunsch der
+  lehnt Behandlung ab, nicht Organspende; Status nach `PatVG` nur beachtlich, Annahme: die Wissenschaft hat sich nicht
+  wesentlich geändert) noch der Wunsch der
   Kinder ist eine Erklärung im Sinn des § 5 Abs 1 Satz 3. Die Entnahme ist nach dem Wortlaut nicht
   unzulässig. Hätte die Patientenverfügung die Organspende **ausdrücklich** abgelehnt und läge sie den
   Ärzten vor, wäre sie dagegen eine Erklärung (Anwendung des Wortlauts, nicht Rechtsprechung; das
@@ -118,8 +119,11 @@ theorem clara :
   decide
 
 /-- Josefs Patientenverfügung: höchstpersönlich und entscheidungsfähig errichtet, aber ohne
-    dokumentierte Aufklärung und Form (§§ 5, 6 PatVG): nur beachtlich. -/
-def josefsVerfuegung : PatVG.Patientenverfuegung.Verfuegung := {}
+    dokumentierte Aufklärung und Form (§§ 5, 6 PatVG): nur beachtlich. **Annahme:** Die medizinische Wissenschaft
+    hat sich im Hinblick auf den Inhalt nicht wesentlich geändert (§ 10 Abs 1 Z 3 PatVG, ausdrücklich `.nein`);
+    bei offener Wertung wäre der Status `unwirksamkeitOffen`. -/
+def josefsVerfuegung : PatVG.Patientenverfuegung.Verfuegung :=
+  { wissenschaftWesentlichGeaendert := .nein }
 
 /-- Teil 3: Josef. Die Patientenverfügung ist nur beachtlich, und weder sie noch der Wunsch der
     Kinder ist eine Erklärung nach § 5 Abs 1 Satz 3 OTPG. Mit festgestelltem Tod und

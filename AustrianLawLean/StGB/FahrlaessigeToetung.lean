@@ -1,5 +1,6 @@
 import AustrianLawLean.StGB.Koerperverletzung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Strafgesetzbuch: Fahrlässige und grob fahrlässige Tötung (§§ 80, 81 StGB)
@@ -82,8 +83,11 @@ Abgefragt mit `ris.py judikatur` beim OGH (Justiz): „StGB §80“ (78 Treffer)
   ergeben.“ Im Entscheidungstext (Randnummer 13): „Die bloße Überschreitung der im Straßenverkehr zulässigen
   Höchstgeschwindigkeit begründet (für sich) zwar in der Regel noch keine grobe Fahrlässigkeit“; dort bejaht
   der OGH grobe Fahrlässigkeit bei 155 km/h statt der konkret einzuhaltenden 70 km/h (Randnummer 13 und 14).
-  Das Modell trägt beide Elemente als Parameter (`auffallendSorgfaltswidrig`, `geradezuWahrscheinlich`);
-  grob fahrlässig ist nur, wer beide erfüllt (`grobe_fahrlaessigkeit_braucht_beide_elemente`). 
+  Das Modell trägt beide Elemente als Parameter: `auffallendSorgfaltswidrig` ist eine Wertung (`ja`, `nein`, `offen`,
+  Voreinstellung `offen`; „ungewöhnlich und auffallend“ ist ein unbestimmter Rechtsbegriff), `geradezuWahrscheinlich` bleibt
+  vorerst ein Wahrheitswert. Grob fahrlässig ist nur, wer beide erfüllt (`grobe_fahrlaessigkeit_braucht_beide_elemente`);
+  ist das erste Element offen und das zweite erfüllt, hängt der Strafrahmen daran (`Ergebnis.grobeFahrlaessigkeitOffen`,
+  `grobW_monoton_exakt`). 
   Das Oberlandesgericht Linz (8 Bs 173/24h, 17. 9. 2024) hatte die Schuldspruchänderung auf § 81 Abs 1
   abgelehnt, weil „trotz der massiven Geschwindigkeitsüberschreitung“ nicht von einem „derart massiv gesteigerten
   Handlungsunwert auszugehen“ sei, „der grobe Fahrlässigkeit im Sinne des § 6 Abs 3 StGB begründe“; der OGH hob
@@ -155,6 +159,9 @@ Urteil (AGENTS.md 4.8).
 * **Zwei Elemente für grobe Fahrlässigkeit (`grobe_fahrlaessigkeit_braucht_beide_elemente`):** Nach dem
   Modell führt nur dann § 81 Abs 1 zum Strafrahmen, wenn das Verhalten auffallend sorgfaltswidrig ist und
   der Tod geradezu wahrscheinlich vorhersehbar war (OGH RS0135382); ohne Rausch genügt eines der beiden nicht.
+* **Ob „auffallend sorgfaltswidrig“, ist eine Wertung (`grobe_fahrlaessigkeit_offen_beispiele`, `grobW_monoton_exakt`):** Das
+  Modell entscheidet sie nicht. Bleibt sie offen und liegt die Wahrscheinlichkeit des Erfolgseintritts vor, ist der Ausgang
+  `grobeFahrlaessigkeitOffen` (kein Strafrahmen, keine Straflosigkeit), außer beide Wege führen zum selben Ergebnis.
 * **Alkohol macht leichte Fahrlässigkeit wie grobe strafbar (`rausch_wie_grob`, `rausch_hebt_strafrahmen`):**
   Wer fahrlässig tötet, nachdem er sich fahrlässig in einen Rausch versetzt und die gefährliche Tätigkeit
   vorhersehen konnte, hat dieselbe Strafdrohung wie der grob Fahrlässige (bis 3 Jahre statt bis 1 Jahr);
@@ -189,9 +196,13 @@ Urteil (AGENTS.md 4.8).
   liefert `beurteile` `Ergebnis.rauschQualifikationOffen` mit der feststehenden Grundnorm (`n80Abs1`, `n80Abs2` oder `alt81Z3`) und
   `strafdrohung = none`. Steht bei offenen Wertungen schon ein bestimmtes Ergebnis fest (weder `fahrlaessigkeitOffen` noch
   `rauschQualifikationOffen`), bleibt es bei jeder Verfeinerung gleich (`beurteile_bestimmt_bleibt`, `beurteile_offen_bleibt`,
-  `Sachverhalt.fahrlaessigW_bestimmt_bleibt`, `Sachverhalt.rauschFall81Abs2_bestimmt_bleibt`). Die übrigen Wertungsfelder
-  (`auffallendSorgfaltswidrig`, `geradezuWahrscheinlich`, `groessereZahl`, `besondersGefaehrlich`, alle mit Voreinstellung `false`)
-  bleiben vorerst `Bool` und sind Kandidaten für eine spätere Umstellung.
+  `Sachverhalt.fahrlaessigW_bestimmt_bleibt`, `Sachverhalt.rauschFall81Abs2_bestimmt_bleibt`). Seit AP 209c ist auch
+  `auffallendSorgfaltswidrig` (§ 6 Abs 3, „ungewöhnlich und auffallend sorgfaltswidrig“) eine Wertung mit Voreinstellung `offen`
+  (früher `Bool := false`): `Sachverhalt.grobW` verknüpft sie nach Kleene mit `geradezuWahrscheinlich` (`nein` bei
+  `geradezuWahrscheinlich = false`, auch wenn die Sorgfaltswidrigkeit offen ist). Bei `grobW = offen` berechnet `beurteile` beide
+  Ausgänge (grob und nicht grob): Sind sie gleich (etwa § 81 Abs 3), steht das Ergebnis fest; sonst `grobeFahrlaessigkeitOffen`
+  (`strafdrohung = none`). Die übrigen Felder `geradezuWahrscheinlich`, `groessereZahl` und `besondersGefaehrlich` (alle mit
+  Voreinstellung `false`) bleiben vorerst `Bool` und sind Kandidaten für eine spätere Umstellung.
 * Kausalität, objektive Zurechnung und Risikozusammenhang (Parameter `zurechenbar`), die Beurteilung der
   Sorgfaltswidrigkeit, der Vorhersehbarkeit und der Befähigung (Parameter), die Zahl der Menschen, die eine
   „größere Zahl“ ausmacht (kein Rechtssatz zu § 81 Abs 3; Richtwert etwa zehn nur aus Entscheidungen zu anderen
@@ -236,7 +247,8 @@ inductive Rausch where
 /-- Sachverhalt einer Tötung aus Sicht der §§ 80, 81 StGB. Sorgfaltswidrigkeit, Vorhersehbarkeit,
     Zurechnung, Befähigung samt Zumutbarkeit sowie die Vorhersehbarkeit der gefährlichen Tätigkeit im
     Rausch (`taetigkeitVorhersehbar`, § 81 Abs 2) sind Wertungen vom Typ `Grundlagen.Wertung.Wertung` mit
-    Voreinstellung `offen` (früher `Bool := true`); die übrigen Merkmale sind Parameter. -/
+    Voreinstellung `offen` (früher `Bool := true`); ebenso `auffallendSorgfaltswidrig` (§ 6 Abs 3, grobe
+    Fahrlässigkeit; seit AP 209c, früher `Bool := false`). Die übrigen Merkmale sind Parameter. -/
 structure Sachverhalt where
   /-- Zahl der getöteten Menschen (§ 80 Abs 1: einer; Abs 2: mehrere, zumindest zwei). -/
   tote : Nat := 1
@@ -252,8 +264,9 @@ structure Sachverhalt where
   /-- § 6 Abs 1: Der Täter war nach seinen geistigen und körperlichen Verhältnissen befähigt und die
       Sorgfalt war ihm zuzumuten (Schuld; Wertung als Parameter, Voreinstellung `offen`, seit AP 177 `Wertung`, früher `Bool := true`). -/
   befaehigtUndZumutbar : Grundlagen.Wertung.Wertung := .offen
-  /-- § 6 Abs 3, erstes Element: „ungewöhnlich und auffallend sorgfaltswidrig“ (OGH RS0135382). -/
-  auffallendSorgfaltswidrig : Bool := false
+  /-- § 6 Abs 3, erstes Element: „ungewöhnlich und auffallend sorgfaltswidrig“ (OGH RS0135382; unbestimmter
+      Rechtsbegriff: Wertung ja, nein oder offen, Voreinstellung `offen`, seit AP 209c, früher `Bool := false`). -/
+  auffallendSorgfaltswidrig : Grundlagen.Wertung.Wertung := .offen
   /-- § 6 Abs 3, zweites Element: Erfolgseintritt „als geradezu wahrscheinlich vorhersehbar“
       (OGH RS0135382). -/
   geradezuWahrscheinlich : Bool := false
@@ -275,12 +288,13 @@ structure Sachverhalt where
   gefaehrlichesTier : Bool := false
   deriving DecidableEq, Repr
 
-/-- Verfeinerung eines `Sachverhalt`: alle übrigen Felder stimmen überein, und die fünf Wertungen
-    (`sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`, `befaehigtUndZumutbar`, `taetigkeitVorhersehbar`)
+/-- Verfeinerung eines `Sachverhalt`: alle übrigen Felder stimmen überein, und die sechs Wertungen
+    (`sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`, `befaehigtUndZumutbar`, `taetigkeitVorhersehbar`,
+    `auffallendSorgfaltswidrig`)
     werden im Sinn von `Grundlagen.Wertung.Wertung.Verfeinert` verfeinert. -/
 def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
   s.tote = s'.tote ∧
-  s.auffallendSorgfaltswidrig = s'.auffallendSorgfaltswidrig ∧
+  Grundlagen.Wertung.Wertung.Verfeinert s.auffallendSorgfaltswidrig s'.auffallendSorgfaltswidrig ∧
   s.geradezuWahrscheinlich = s'.geradezuWahrscheinlich ∧
   s.rausch = s'.rausch ∧
   s.rauschUrsaechlich = s'.rauschUrsaechlich ∧
@@ -293,10 +307,20 @@ def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
   Grundlagen.Wertung.Wertung.Verfeinert s.befaehigtUndZumutbar s'.befaehigtUndZumutbar ∧
   Grundlagen.Wertung.Wertung.Verfeinert s.taetigkeitVorhersehbar s'.taetigkeitVorhersehbar
 
-/-- § 6 Abs 3 StGB: grob fahrlässig ist, wer ungewöhnlich und auffallend sorgfaltswidrig handelt, sodass der
-    Erfolg als geradezu wahrscheinlich vorhersehbar war; beide Elemente sind nötig (OGH RS0135382). -/
-def Sachverhalt.grob (s : Sachverhalt) : Bool :=
-  s.auffallendSorgfaltswidrig && s.geradezuWahrscheinlich
+/-- § 6 Abs 3 StGB als `Wertung`: grob fahrlässig ist, wer ungewöhnlich und auffallend sorgfaltswidrig handelt, sodass
+    der Erfolg als geradezu wahrscheinlich vorhersehbar war; beide Elemente sind nötig (OGH RS0135382). Kleene-„und“ von
+    `auffallendSorgfaltswidrig` (Wertung) und `geradezuWahrscheinlich` (Tatsache): Fehlt die Wahrscheinlichkeit, ist es `nein`,
+    auch wenn die Sorgfaltswidrigkeit offen ist. -/
+def Sachverhalt.grobW (s : Sachverhalt) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und s.auffallendSorgfaltswidrig (Grundlagen.Wertung.Wertung.ofBool s.geradezuWahrscheinlich)
+
+/-- **Satz (Monotonie von `grobW`):** Entscheidet man die Sorgfaltswidrigkeit des § 6 Abs 3, verfeinert sich `grobW`. -/
+theorem Sachverhalt.grobW_mono {s s' : Sachverhalt} (hv : s.Verfeinert s') :
+    Grundlagen.Wertung.Wertung.Verfeinert s.grobW s'.grobW := by
+  rcases hv with ⟨_, hauf, hger, _, _, _, _, _, _, _, _, _, _⟩
+  unfold Sachverhalt.grobW
+  rw [hger]
+  exact Grundlagen.Wertung.Wertung.und_mono hauf (Grundlagen.Wertung.Wertung.verfeinert_refl _)
 
 /-- Die Fahrlässigkeit als `Wertung`: Kleene-„und“ der vier Wertungen `sorgfaltswidrig`, `vorhersehbar`,
     `zurechenbar` und `befaehigtUndZumutbar`. Ein einzelnes `nein` ergibt `nein`, auch wenn die übrigen
@@ -309,20 +333,22 @@ def Sachverhalt.fahrlaessigW (s : Sachverhalt) : Grundlagen.Wertung.Wertung :=
 /-- Fahrlässigkeit im Sinn des § 6 Abs 1 und „herbeiführt“: objektive Sorgfaltswidrigkeit, Vorhersehbarkeit,
     Zurechnung und Befähigung samt Zumutbarkeit. `true` heißt „steht fest“ (`fahrlaessigW = ja`). `false`
     heißt **nicht** „fehlt“: Bei mindestens einer offenen Wertung ist es auch `false`; ob die Fahrlässigkeit
-    fehlt oder nur nicht feststeht, sagt `Sachverhalt.fahrlaessigNein` beziehungsweise
+    fehlt oder nur nicht feststeht, sagt `Sachverhalt.fahrlaessigFehltFeststehend` beziehungsweise
     `Sachverhalt.fahrlaessigW`. -/
 def Sachverhalt.fahrlaessigFeststehend (s : Sachverhalt) : Bool :=
   decide (s.fahrlaessigW = .ja)
 
 /-- Es steht fest, dass die Fahrlässigkeit fehlt (`fahrlaessigW = nein`): mindestens eines der vier Elemente
     ist verneint (`nein`). -/
-def Sachverhalt.fahrlaessigNein (s : Sachverhalt) : Bool :=
+def Sachverhalt.fahrlaessigFehltFeststehend (s : Sachverhalt) : Bool :=
   decide (s.fahrlaessigW = .nein)
 
-/-- **Satz:** `fahrlaessigFeststehend` (`ja`) und `fahrlaessigNein` (`nein`) sind die beiden entschiedenen Fälle von `fahrlaessigW`. -/
+/-- **Satz:** `fahrlaessigFeststehend` (`ja`) und `fahrlaessigFehltFeststehend` (`nein`) sind die beiden entschiedenen Fälle von
+    `fahrlaessigW`. -/
 theorem Sachverhalt.fahrlaessigW_eq (s : Sachverhalt) :
-    (s.fahrlaessigFeststehend = true ↔ s.fahrlaessigW = .ja) ∧ (s.fahrlaessigNein = true ↔ s.fahrlaessigW = .nein) := by
-  simp [Sachverhalt.fahrlaessigFeststehend, Sachverhalt.fahrlaessigNein]
+    (s.fahrlaessigFeststehend = true ↔ s.fahrlaessigW = .ja) ∧
+      (s.fahrlaessigFehltFeststehend = true ↔ s.fahrlaessigW = .nein) := by
+  simp [Sachverhalt.fahrlaessigFeststehend, Sachverhalt.fahrlaessigFehltFeststehend]
 
 /-- **Satz (Monotonie von `fahrlaessigW`):** Verfeinert `s'` die offenen Wertungen von `s`, so verfeinert
     `s'.fahrlaessigW` das Ergebnis `s.fahrlaessigW`. -/
@@ -407,6 +433,11 @@ inductive Ergebnis where
   /-- Rauschzustand, der die Zurechnungsfähigkeit ausschließt, ohne sonstige Fahrlässigkeit: § 81 Abs 2
       passt nicht; § 287 StGB und die Vorverlagerung der Fahrlässigkeit sind nicht modelliert. -/
   | vollrauschOffen
+  /-- Seit 2016: Die Fahrlässigkeit steht fest und die Wahrscheinlichkeit des Erfolgseintritts liegt vor, aber ob das
+      Verhalten „ungewöhnlich und auffallend sorgfaltswidrig“ ist (§ 6 Abs 3, `auffallendSorgfaltswidrig`), ist `offen`
+      (AP 209c), und die Ausgänge „grob fahrlässig“ und „nicht grob fahrlässig“ unterscheiden sich: kein Strafrahmen,
+      keine Straflosigkeit (`strafdrohung = none`). -/
+  | grobeFahrlaessigkeitOffen
   deriving DecidableEq, Repr
 
 /-- Strafdrohung eines Ergebnisses (`none`: die §§ 80, 81 liefern keine entschiedene Strafdrohung). -/
@@ -417,6 +448,31 @@ def Ergebnis.strafdrohung : Ergebnis → Option Strafdrohung
   | .fahrlaessigkeitOffen => none
   | .rauschQualifikationOffen _ => none
   | .vollrauschOffen => none
+  | .grobeFahrlaessigkeitOffen => none
+
+/-- Seit 2016, grob fahrlässig (`grobW = ja`): § 81 Abs 1, bei einer größeren Zahl von Menschen (zumindest zwei Tote) § 81
+    Abs 3. -/
+def Sachverhalt.ergebnisGrob2016 (s : Sachverhalt) : Ergebnis :=
+  let mehrere := decide (2 ≤ s.tote)
+  let gross := s.groessereZahl && mehrere
+  if gross then .norm .n81Abs3 else .norm .n81Abs1
+
+/-- Seit 2016, nicht grob fahrlässig (`grobW = nein`): § 81 Abs 2 bei dem Rausch-Fall (bei einer größeren Zahl Abs 3), bei
+    offener Rauschqualifikation die feststehende Grundnorm mit `rauschQualifikationOffen`, sonst § 80 Abs 2 oder Abs 1 und
+    bei Vollrausch `vollrauschOffen`. -/
+def Sachverhalt.ergebnisOhneGrob2016 (s : Sachverhalt) : Ergebnis :=
+  let mehrere := decide (2 ≤ s.tote)
+  let gross := s.groessereZahl && mehrere
+  match s.rauschFall81Abs2 with
+  | .ja =>
+    if gross then .norm .n81Abs3 else .norm .n81Abs2
+  | .offen =>
+    if mehrere then .rauschQualifikationOffen .n80Abs2
+    else .rauschQualifikationOffen .n80Abs1
+  | .nein =>
+    if s.rausch = .vollrausch then .vollrauschOffen
+    else if mehrere then .norm .n80Abs2
+    else .norm .n80Abs1
 
 /-- Prüfung einer Tötung nach §§ 80, 81 StGB in der Fassung `f`.
 
@@ -428,7 +484,9 @@ def Ergebnis.strafdrohung : Ergebnis → Option Strafdrohung
     sonst Abs 1. Bei Rausch ohne Zurechnungsfähigkeit und ohne grobe Fahrlässigkeit: `vollrauschOffen`.
     Ist mindestens eine der vier Fahrlässigkeitswertungen (`sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`,
     `befaehigtUndZumutbar`) `nein`, ist das Ergebnis `fahrlaessigkeitFehlt`; ist keine `nein`, aber
-    mindestens eine `offen`, ist das Ergebnis `fahrlaessigkeitOffen` (AP 177).
+    mindestens eine `offen`, ist das Ergebnis `fahrlaessigkeitOffen` (AP 177). Ist `grobW` offen (AP 209c), berechnet die
+    Prüfung beide Ausgänge (`Sachverhalt.ergebnisGrob2016` und `Sachverhalt.ergebnisOhneGrob2016`): Sind sie gleich, steht das
+    Ergebnis fest; sonst `grobeFahrlaessigkeitOffen`.
 
     Bis 2015: § 81 Abs 1 Z 1 (besonders gefährliche Verhältnisse), Z 2 (Rausch; bei offenem
     `taetigkeitVorhersehbar` `rauschQualifikationOffen` mit Grundnorm `alt81Z3` oder `n80Abs1`), Z 3
@@ -451,20 +509,12 @@ def beurteile (f : Fassung) (s : Sachverhalt) : Ergebnis :=
             if s.gefaehrlichesTier then .norm .alt81Z3
             else .norm .n80Abs1
       | .ab2016 =>
-        let mehrere := decide (2 ≤ s.tote)
-        let gross := s.groessereZahl && mehrere
-        if s.grob then
-          (if gross then .norm .n81Abs3 else .norm .n81Abs1)
-        else match s.rauschFall81Abs2 with
-          | .ja =>
-            if gross then .norm .n81Abs3 else .norm .n81Abs2
-          | .offen =>
-            if mehrere then .rauschQualifikationOffen .n80Abs2
-            else .rauschQualifikationOffen .n80Abs1
-          | .nein =>
-            if s.rausch = .vollrausch then .vollrauschOffen
-            else if mehrere then .norm .n80Abs2
-            else .norm .n80Abs1
+        match s.grobW with
+        | .ja => s.ergebnisGrob2016
+        | .nein => s.ergebnisOhneGrob2016
+        | .offen =>
+          if s.ergebnisGrob2016 = s.ergebnisOhneGrob2016 then s.ergebnisGrob2016
+          else .grobeFahrlaessigkeitOffen
 
 /-- Höchstmaß der Freiheitsstrafe in Monaten (0 ohne Freiheitsstrafe). -/
 def hoechstmonate : Strafdrohung → Nat
@@ -484,44 +534,52 @@ def fassungNach61 (tatVor2016 altGuenstiger : Bool) : Fassung :=
 
 /-! ## Sätze -/
 
+/-- Hilfssatz: Der Ausgang ohne grobe Fahrlässigkeit ist nie § 81 Abs 1. -/
+theorem Sachverhalt.ergebnisOhneGrob2016_ne_81Abs1 (s : Sachverhalt) :
+    s.ergebnisOhneGrob2016 ≠ .norm .n81Abs1 := by
+  unfold Sachverhalt.ergebnisOhneGrob2016
+  cases s.rauschFall81Abs2 <;> dsimp only <;> split <;> intro h <;> first | cases h | (split at h <;> cases h)
+
+/-- Hilfssatz: `grobW` ist `ja` genau dann, wenn beide Elemente vorliegen. -/
+theorem Sachverhalt.grobW_ja_iff (s : Sachverhalt) :
+    s.grobW = .ja ↔ s.auffallendSorgfaltswidrig = .ja ∧ s.geradezuWahrscheinlich = true := by
+  unfold Sachverhalt.grobW
+  cases s.auffallendSorgfaltswidrig <;> cases s.geradezuWahrscheinlich <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
 /-- Befund: Nur wer ungewöhnlich und auffallend sorgfaltswidrig handelt und dessen Erfolg geradezu
     wahrscheinlich vorhersehbar war, ist grob fahrlässig (OGH RS0135382): führt die Prüfung zu § 81 Abs 1,
-    liegen beide Elemente vor. -/
+    liegen beide Elemente vor (die Sorgfaltswidrigkeit entschieden als `ja`). -/
 theorem grobe_fahrlaessigkeit_braucht_beide_elemente (s : Sachverhalt)
     (h : beurteile .ab2016 s = .norm .n81Abs1) :
-    s.auffallendSorgfaltswidrig = true ∧ s.geradezuWahrscheinlich = true := by
-  have hg : s.grob = true := by
-    cases hgb : s.grob with
-    | true => rfl
-    | false =>
-      unfold beurteile at h
-      by_cases h0 : s.tote = 0
-      · simp [h0] at h
-      · cases hfw : s.fahrlaessigW with
-        | nein => simp [h0, hfw] at h
-        | offen => simp [h0, hfw] at h
-        | ja =>
-          cases hrf : s.rauschFall81Abs2 with
-          | ja =>
-            simp [h0, hfw, hgb, hrf] at h
-            split at h <;> simp at h
-          | offen =>
-            simp [h0, hfw, hgb, hrf] at h
-            split at h <;> simp at h
-          | nein =>
-            simp [h0, hfw, hgb, hrf] at h
-            split at h
-            · simp at h
-            · split at h <;> simp at h
-  simpa [Sachverhalt.grob] using hg
+    s.auffallendSorgfaltswidrig = .ja ∧ s.geradezuWahrscheinlich = true := by
+  refine (Sachverhalt.grobW_ja_iff s).1 ?_
+  unfold beurteile at h
+  by_cases h0 : s.tote = 0
+  · simp [h0] at h
+  · cases hfw : s.fahrlaessigW with
+    | nein => simp [h0, hfw] at h
+    | offen => simp [h0, hfw] at h
+    | ja =>
+      cases hgw : s.grobW with
+      | ja => rfl
+      | nein =>
+        simp [h0, hfw, hgw] at h
+        exact absurd h (Sachverhalt.ergebnisOhneGrob2016_ne_81Abs1 s)
+      | offen =>
+        simp only [h0, hfw, hgw] at h
+        by_cases heq : s.ergebnisGrob2016 = s.ergebnisOhneGrob2016
+        · simp only [heq, ↓reduceIte] at h
+          exact absurd h (Sachverhalt.ergebnisOhneGrob2016_ne_81Abs1 s)
+        · simp [heq] at h
 
 /-- Hilfssatz: Ohne grobe Fahrlässigkeit, ohne Rausch-Fall, ohne Vollrausch und mit höchstens einem Toten
     ist es seit 2016 § 80 Abs 1. -/
 theorem ab2016_einfach (t : Sachverhalt) (h0 : t.tote ≠ 0) (hf : t.fahrlaessigFeststehend = true)
-    (hg : t.grob = false) (hr : t.rauschFall81Abs2 = .nein) (hv : t.rausch ≠ .vollrausch)
+    (hg : t.grobW = .nein) (hr : t.rauschFall81Abs2 = .nein) (hv : t.rausch ≠ .vollrausch)
     (hm : ¬ 2 ≤ t.tote) : beurteile .ab2016 t = .norm .n80Abs1 := by
   have hfw : t.fahrlaessigW = .ja := (t.fahrlaessigW_eq.1).mp hf
-  simp [beurteile, h0, hfw, hg, hr, hv, hm]
+  simp [beurteile, Sachverhalt.ergebnisOhneGrob2016, h0, hfw, hg, hr, hv, hm]
 
 /-- Befund: Der Rausch-Fall hat dieselbe Strafdrohung wie die grobe Fahrlässigkeit („Ebenso“, § 81 Abs 2). -/
 theorem rausch_wie_grob : rahmen .n81Abs2 = rahmen .n81Abs1 := rfl
@@ -530,7 +588,7 @@ theorem rausch_wie_grob : rahmen .n81Abs2 = rahmen .n81Abs1 := rfl
     mindestens das Dreifache der Höchststrafe des § 80 Abs 1 zu erwarten (36 statt 12 Monate), wenn die
     gefährliche Tätigkeit vorhersehbar war (`taetigkeitVorhersehbar = ja`). -/
 theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahrlaessigFeststehend = true)
-    (hr : s.rausch = .berauscht) (ht : s.taetigkeitVorhersehbar = .ja) (hg : s.grob = false) :
+    (hr : s.rausch = .berauscht) (ht : s.taetigkeitVorhersehbar = .ja) (hg : s.grobW = .nein) :
     (beurteile .ab2016 s).hoechst = 3 * (beurteile .ab2016 { s with rausch := .keiner }).hoechst := by
   have hfw : s.fahrlaessigW = .ja := (s.fahrlaessigW_eq.1).mp hf
   have hrf : s.rauschFall81Abs2 = .ja := by
@@ -542,7 +600,7 @@ theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahr
   have hm : ¬ 2 ≤ s.tote := by omega
   have h0 : s.tote ≠ 0 := by omega
   have e1 : beurteile .ab2016 s = .norm .n81Abs2 := by
-    simp [beurteile, h0, hfw, hg, hrf, hm]
+    simp [beurteile, Sachverhalt.ergebnisOhneGrob2016, h0, hfw, hg, hrf, hm]
   have e2 := ab2016_einfach ({ s with rausch := .keiner } : Sachverhalt) h0 hf hg hrf0 (by simp) hm
   rw [e1, e2]
   decide
@@ -551,7 +609,8 @@ theorem rausch_hebt_strafrahmen (s : Sachverhalt) (h1 : s.tote = 1) (hf : s.fahr
     (OGH RS0092367, Anwendung auf § 81 Abs 2). -/
 theorem rausch_ursaechlichkeit_unerheblich (f : Fassung) (s : Sachverhalt) (b : Bool) :
     beurteile f { s with rauschUrsaechlich := b } = beurteile f s := by
-  simp [beurteile, Sachverhalt.fahrlaessigW, Sachverhalt.grob, Sachverhalt.rauschFall81Abs2]
+  simp [beurteile, Sachverhalt.fahrlaessigW, Sachverhalt.grobW, Sachverhalt.ergebnisGrob2016,
+    Sachverhalt.ergebnisOhneGrob2016, Sachverhalt.rauschFall81Abs2]
 
 /-- Befund: Die Zahl der Strafrahmen steigt mit der Schwere: § 81 Abs 1 ist nie milder als § 80 Abs 1
     und § 81 Abs 3 ist nie milder als § 81 Abs 1 (Höchstmaß und Mindestmaß). -/
@@ -573,10 +632,11 @@ theorem staffelung :
 def zuToetung (t : Koerperverletzung.Tat) : Option Sachverhalt :=
   match t.schuld with
   | .leichteFahrlaessigkeit =>
-    some { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja }
+    some { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
+           auffallendSorgfaltswidrig := .nein }
   | .grobeFahrlaessigkeit =>
     some { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
-           auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }
+           auffallendSorgfaltswidrig := .ja, geradezuWahrscheinlich := true }
   | _ => none
 
 /-- Befund: Stirbt das Opfer einer fahrlässigen Körperverletzung, gilt nicht § 88, sondern bei leichter
@@ -612,13 +672,16 @@ theorem rausch_88_abs3 :
 
 /-- Fahrlässige Tötung eines Menschen ohne weitere Merkmale. Die vier Wertungen `sorgfaltswidrig`,
     `vorhersehbar`, `zurechenbar` und `befaehigtUndZumutbar` sind hier mit `ja` entschieden (Annahme des
-    Beispiels; ohne Angabe `{}` wären alle vier `offen`, siehe `einfach_offen`); mangels Rausch
+    Beispiels; ohne Angabe `{}` wären alle vier `offen`, siehe `einfach_offen`); die Sorgfaltswidrigkeit des § 6 Abs 3 ist
+    ausdrücklich verneint (`auffallendSorgfaltswidrig := nein`, früher `false`); mangels Rausch
     (`rausch := keiner`) bleibt `taetigkeitVorhersehbar := offen` unerheblich. -/
 def einfach : Sachverhalt :=
-  { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja }
+  { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
+    auffallendSorgfaltswidrig := .nein }
 
-/-- Grob fahrlässige Tötung eines Menschen: beide Elemente des § 6 Abs 3 liegen vor. -/
-def grobSv : Sachverhalt := { einfach with auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }
+/-- Grob fahrlässige Tötung eines Menschen: beide Elemente des § 6 Abs 3 liegen vor (die Sorgfaltswidrigkeit ist
+    ausdrücklich als `ja` angenommen). -/
+def grobSv : Sachverhalt := { einfach with auffallendSorgfaltswidrig := .ja, geradezuWahrscheinlich := true }
 
 /-- **Beispiel (offene Wertungen, AP 177):** Ohne Entscheidung der vier Fahrlässigkeitswertungen (`{}`) oder
     sobald mindestens eine dieser vier Wertungen `offen` und keine `nein` ist, liefert `beurteile` den
@@ -646,17 +709,19 @@ theorem einfach_offen :
     beurteile .bis2015 { einfach with rausch := .berauscht, gefaehrlichesTier := true }
       = .rauschQualifikationOffen .alt81Z3 := by decide
 
-/-- **Satz (bestimmt bleibt bestimmt, AP 177):** Ist `beurteile f s` schon bei offenen Wertungen weder
-    `fahrlaessigkeitOffen` noch `rauschQualifikationOffen` (`keinTod`, `fahrlaessigkeitFehlt`,
-    `vollrauschOffen` oder eine Norm), so bleibt das Ergebnis bei jeder Verfeinerung `s'`
+/-- **Satz (bestimmt bleibt bestimmt, AP 177, AP 209c):** Ist `beurteile f s` schon bei offenen Wertungen weder
+    `fahrlaessigkeitOffen` noch `rauschQualifikationOffen` noch `grobeFahrlaessigkeitOffen` (`keinTod`,
+    `fahrlaessigkeitFehlt`, `vollrauschOffen` oder eine Norm), so bleibt das Ergebnis bei jeder Verfeinerung `s'`
     (`Sachverhalt.Verfeinert`) gleich. -/
 theorem beurteile_bestimmt_bleibt (f : Fassung) {s s' : Sachverhalt} (hv : s.Verfeinert s')
     (hb : beurteile f s ≠ .fahrlaessigkeitOffen)
+    (hg : beurteile f s ≠ .grobeFahrlaessigkeitOffen)
     (hr : ∀ b, beurteile f s ≠ .rauschQualifikationOffen b) :
     beurteile f s' = beurteile f s := by
   have hm := Sachverhalt.fahrlaessigW_mono hv
   have hrm := Sachverhalt.rauschFall81Abs2_mono hv
-  rcases hv with ⟨htote, hauf, hger, hrausch, _, hgross, hbes, htier, _, _, _, _, _⟩
+  have hgm := Sachverhalt.grobW_mono hv
+  rcases hv with ⟨htote, _, _, hrausch, _, hgross, hbes, htier, _, _, _, _, _⟩
   by_cases h0 : s.tote = 0
   · simp [beurteile, ← htote, h0]
   · cases hfw : s.fahrlaessigW with
@@ -688,23 +753,54 @@ theorem beurteile_bestimmt_bleibt (f : Fassung) {s s' : Sachverhalt} (hv : s.Ver
               (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hrf] using hrm) (by decide)).symm
             simp [beurteile, ← htote, h0, hfw, hfw', ← hbes, hbg, hrf, hrf', htier]
       | ab2016 =>
-        have hg : s'.grob = s.grob := by simp [Sachverhalt.grob, hauf, hger]
-        by_cases hgb : s.grob = true
-        · simp [beurteile, ← htote, h0, hfw, hfw', hg, hgb, hgross]
-        · cases hrf : s.rauschFall81Abs2 with
-          | offen =>
-            exfalso
+        have hmit : s'.ergebnisGrob2016 = s.ergebnisGrob2016 := by
+          simp [Sachverhalt.ergebnisGrob2016, ← hgross, ← htote]
+        have hohne : s.rauschFall81Abs2 ≠ .offen → s'.ergebnisOhneGrob2016 = s.ergebnisOhneGrob2016 := by
+          intro hrf
+          have hrf' : s'.rauschFall81Abs2 = s.rauschFall81Abs2 :=
+            (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hrm hrf).symm
+          simp [Sachverhalt.ergebnisOhneGrob2016, hrf', ← hgross, ← htote, ← hrausch]
+        cases hgw : s.grobW with
+        | ja =>
+          have hgw' : s'.grobW = .ja :=
+            (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hgw] using hgm) (by decide)).symm
+          simp [beurteile, ← htote, h0, hfw, hfw', hgw, hgw', hmit]
+        | nein =>
+          have hgw' : s'.grobW = .nein :=
+            (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hgw] using hgm) (by decide)).symm
+          have hrf : s.rauschFall81Abs2 ≠ .offen := by
+            intro hrf
             by_cases hme : 2 ≤ s.tote
-            · apply hr .n80Abs2; simp [beurteile, h0, hfw, hgb, hrf, hme]
-            · apply hr .n80Abs1; simp [beurteile, h0, hfw, hgb, hrf, hme]
-          | ja =>
-            have hrf' : s'.rauschFall81Abs2 = .ja :=
-              (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hrf] using hrm) (by decide)).symm
-            simp [beurteile, ← htote, h0, hfw, hfw', hg, hgb, hrf, hrf', hgross]
-          | nein =>
-            have hrf' : s'.rauschFall81Abs2 = .nein :=
-              (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hrf] using hrm) (by decide)).symm
-            simp [beurteile, ← htote, h0, hfw, hfw', hg, hgb, hrf, hrf', hrausch]
+            · apply hr .n80Abs2; simp [beurteile, Sachverhalt.ergebnisOhneGrob2016, h0, hfw, hgw, hrf, hme]
+            · apply hr .n80Abs1; simp [beurteile, Sachverhalt.ergebnisOhneGrob2016, h0, hfw, hgw, hrf, hme]
+          simp [beurteile, ← htote, h0, hfw, hfw', hgw, hgw', hohne hrf]
+        | offen =>
+          have heq : s.ergebnisGrob2016 = s.ergebnisOhneGrob2016 := by
+            apply Decidable.byContradiction
+            intro hne
+            apply hg
+            simp [beurteile, h0, hfw, hgw, hne]
+          have hbeu : beurteile .ab2016 s = s.ergebnisGrob2016 := by
+            simp [beurteile, h0, hfw, hgw, heq]
+          have hrf : s.rauschFall81Abs2 ≠ .offen := by
+            intro hrf
+            have : s.ergebnisOhneGrob2016 = .rauschQualifikationOffen .n80Abs2 ∨
+                s.ergebnisOhneGrob2016 = .rauschQualifikationOffen .n80Abs1 := by
+              unfold Sachverhalt.ergebnisOhneGrob2016
+              rw [hrf]
+              by_cases hme : decide (2 ≤ s.tote) = true <;> simp [hme]
+            have hgn : ∀ b, s.ergebnisGrob2016 ≠ .rauschQualifikationOffen b := by
+              intro b
+              unfold Sachverhalt.ergebnisGrob2016
+              dsimp only
+              split <;> intro h <;> cases h
+            rcases this with h1 | h1 <;> exact hgn _ (heq.trans h1)
+          have hoh := hohne hrf
+          rw [hbeu]
+          cases hgw' : s'.grobW with
+          | ja => simp [beurteile, ← htote, h0, hfw', hgw', hmit]
+          | nein => simp [beurteile, ← htote, h0, hfw', hgw', hoh, ← heq]
+          | offen => simp [beurteile, ← htote, h0, hfw', hgw', hmit, hoh, ← heq]
 
 /-- **Satz (bestimmt bleibt bestimmt, `befaehigtUndZumutbar`, AP 177):** Ist die Wertung `befaehigtUndZumutbar` offen und das Ergebnis dennoch nicht
     `fahrlaessigkeitOffen` (kein Toter, oder ein Element der Fahrlässigkeit fehlt), so bleibt es bei jeder Entscheidung der Wertung
@@ -725,13 +821,21 @@ theorem beurteile_offen_bleibt (f : Fassung) (s : Sachverhalt) (w : Grundlagen.W
       | ja => exact absurd hfw hnotJa
       | nein => simp [h0]
       | offen => simp [h0]
+  have hgO : beurteile f s ≠ .grobeFahrlaessigkeitOffen := by
+    unfold beurteile
+    by_cases h0 : s.tote = 0
+    · simp [h0]
+    · cases hfw : s.fahrlaessigW with
+      | ja => exact absurd hfw hnotJa
+      | nein => simp [h0]
+      | offen => simp [h0]
   exact beurteile_bestimmt_bleibt f
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       by rw [h]; exact Grundlagen.Wertung.Wertung.offen_verfeinert _,
-      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ hb hr
+      Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ hb hgO hr
 
 /-- Anwendung auf konkrete Beispiele (Nicht-Leerheit der Annahmen: offene Wertungen werden echt verfeinert,
     Ergebnis steht schon fest): `beurteile_offen_bleibt`, `beurteile_bestimmt_bleibt`,
@@ -745,30 +849,30 @@ example : beurteile .ab2016 { sorgfaltswidrig := .nein, vorhersehbar := .ja, zur
                               befaehigtUndZumutbar := .ja, taetigkeitVorhersehbar := .ja } =
     beurteile .ab2016 { sorgfaltswidrig := .nein } :=
   beurteile_bestimmt_bleibt .ab2016
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
-    (by decide) (by intro b; simp [beurteile, Sachverhalt.fahrlaessigW, Grundlagen.Wertung.Wertung.und])
+    (by decide) (by decide) (by intro b; simp [beurteile, Sachverhalt.fahrlaessigW, Grundlagen.Wertung.Wertung.und])
 
 example : beurteile .ab2016 { einfach with tote := 0, taetigkeitVorhersehbar := .ja } =
     beurteile .ab2016 { tote := 0 } :=
   beurteile_bestimmt_bleibt .ab2016
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
-    (by decide) (by intro b; simp [beurteile])
+    (by decide) (by decide) (by intro b; simp [beurteile])
 
 example : ({ sorgfaltswidrig := .nein, vorhersehbar := .ja, zurechenbar := .ja,
              befaehigtUndZumutbar := .ja } : Sachverhalt).fahrlaessigW =
     ({ sorgfaltswidrig := .nein } : Sachverhalt).fahrlaessigW :=
   Sachverhalt.fahrlaessigW_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _,
@@ -779,7 +883,7 @@ example : ({ sorgfaltswidrig := .nein, vorhersehbar := .ja, zurechenbar := .ja,
 example : ({ einfach with taetigkeitVorhersehbar := .ja } : Sachverhalt).rauschFall81Abs2 =
     einfach.rauschFall81Abs2 :=
   Sachverhalt.rauschFall81Abs2_bestimmt_bleibt
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
@@ -790,15 +894,76 @@ example : ({ einfach with taetigkeitVorhersehbar := .ja } : Sachverhalt).rauschF
 example : beurteile .ab2016 { grobSv with rausch := .berauscht, taetigkeitVorhersehbar := .ja } =
     beurteile .ab2016 { grobSv with rausch := .berauscht } :=
   beurteile_bestimmt_bleibt .ab2016
-    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
+    ⟨rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl, rfl, rfl, rfl, rfl, rfl,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.verfeinert_refl _,
       Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
-    (by decide)
-    (by intro b; simp [beurteile, grobSv, einfach, Sachverhalt.fahrlaessigW, Sachverhalt.grob,
-      Grundlagen.Wertung.Wertung.und])
+    (by decide) (by decide)
+    (by intro b; simp [beurteile, grobSv, einfach, Sachverhalt.fahrlaessigW, Sachverhalt.grobW,
+      Sachverhalt.ergebnisGrob2016, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool])
+
+/-- Der Sachverhalt als Eingabe: `s'` verfeinert `s` im Sinn von `Sachverhalt.Verfeinert`; entschieden heißt: keine der
+    sechs Wertungen (`sorgfaltswidrig`, `vorhersehbar`, `zurechenbar`, `befaehigtUndZumutbar`,
+    `auffallendSorgfaltswidrig`, `taetigkeitVorhersehbar`) ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Sachverhalt :=
+  ⟨Sachverhalt.Verfeinert,
+   fun s => s.sorgfaltswidrig ≠ .offen ∧ s.vorhersehbar ≠ .offen ∧ s.zurechenbar ≠ .offen ∧
+     s.befaehigtUndZumutbar ≠ .offen ∧ s.auffallendSorgfaltswidrig ≠ .offen ∧ s.taetigkeitVorhersehbar ≠ .offen⟩
+
+/-- **Satz (Monotonie, `grobW`, Schnittstelle):** Entscheidet man die Sorgfaltswidrigkeit des § 6 Abs 3, verfeinert sich
+    `grobW`. -/
+theorem grobW_monoton : Grundlagen.WertungSchnittstelle.Monoton Sachverhalt.grobW := fun _ _ h => Sachverhalt.grobW_mono h
+
+/-- **Satz (Exaktheit, `grobW`, Schnittstelle):** Ist `grobW` offen, ist die Sorgfaltswidrigkeit offen und die Wahrscheinlichkeit
+    erfüllt; `ja` ergibt `ja`, `nein` ergibt `nein`. Die Wertung kommt in `grobW` genau einmal vor (read-once). -/
+theorem grobW_exakt : Grundlagen.WertungSchnittstelle.Exakt Sachverhalt.grobW := by
+  intro s ho
+  have ho' : s.grobW = .offen := Decidable.of_not_not ho
+  have hk : s.auffallendSorgfaltswidrig = .offen ∧ s.geradezuWahrscheinlich = true := by
+    unfold Sachverhalt.grobW at ho'
+    cases hw : s.auffallendSorgfaltswidrig <;> cases hg : s.geradezuWahrscheinlich <;>
+      simp [hw, hg, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool] at ho' ⊢
+  obtain ⟨ha, hg⟩ := hk
+  refine ⟨{ s with auffallendSorgfaltswidrig := .ja }, { s with auffallendSorgfaltswidrig := .nein },
+    ⟨rfl, ha ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩,
+    ⟨rfl, ha ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩, ?_, ?_, ?_⟩
+  · show Sachverhalt.grobW { s with auffallendSorgfaltswidrig := .ja } ≠ .offen
+    simp [Sachverhalt.grobW, hg, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  · show Sachverhalt.grobW { s with auffallendSorgfaltswidrig := .nein } ≠ .offen
+    simp [Sachverhalt.grobW, Grundlagen.Wertung.Wertung.und]
+  · show ¬ Grundlagen.Wertung.Wertung.Verfeinert (Sachverhalt.grobW { s with auffallendSorgfaltswidrig := .ja })
+      (Sachverhalt.grobW { s with auffallendSorgfaltswidrig := .nein })
+    simp [Sachverhalt.grobW, hg, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (Monotonie und Exaktheit, `grobW`, Schnittstelle):** `grobW_monoton` und `grobW_exakt`; damit ist `grobW` offen
+    genau dann, wenn zwei Verfeinerungen der Sorgfaltswidrigkeit verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem grobW_monoton_exakt : Grundlagen.WertungSchnittstelle.Monoton Sachverhalt.grobW ∧ Grundlagen.WertungSchnittstelle.Exakt Sachverhalt.grobW :=
+  ⟨grobW_monoton, grobW_exakt⟩
+
+/-- **Beispiel (offene Sorgfaltswidrigkeit, AP 209c):** Ist „ungewöhnlich und auffallend sorgfaltswidrig“ offen und der
+    Erfolgseintritt geradezu wahrscheinlich, hängt der Strafrahmen daran (`grobeFahrlaessigkeitOffen`, `strafdrohung = none`);
+    mit `ja` gilt § 81 Abs 1, mit `nein` § 80 Abs 1. Fehlt die Wahrscheinlichkeit, ist die Sache entschieden (`nein`), auch
+    bei offener Sorgfaltswidrigkeit. Im Rausch-Fall bleibt es offen, ob § 81 Abs 1 oder Abs 2 gilt (verschiedene Normen mit
+    demselben Rahmen); bei einer größeren Zahl von Toten führen beide Wege zu § 81 Abs 3, dann steht das Ergebnis fest.
+    Eine „größere Zahl“ ohne mindestens zwei Tote ändert bei grober Fahrlässigkeit nichts (§ 81 Abs 1, nicht Abs 3).
+    Die Fassung bis 2015 kennt § 6 Abs 3 an dieser Stelle nicht. -/
+theorem grobe_fahrlaessigkeit_offen_beispiele :
+    let off : Sachverhalt := { einfach with auffallendSorgfaltswidrig := .offen, geradezuWahrscheinlich := true }
+    beurteile .ab2016 off = .grobeFahrlaessigkeitOffen ∧ (beurteile .ab2016 off).strafdrohung = none ∧
+    beurteile .ab2016 { off with auffallendSorgfaltswidrig := .ja } = .norm .n81Abs1 ∧
+    beurteile .ab2016 { off with auffallendSorgfaltswidrig := .nein } = .norm .n80Abs1 ∧
+    beurteile .ab2016 { off with auffallendSorgfaltswidrig := .ja, groessereZahl := true } = .norm .n81Abs1 ∧
+    beurteile .ab2016 { off with geradezuWahrscheinlich := false } = .norm .n80Abs1 ∧
+    beurteile .ab2016 { off with rausch := .berauscht, taetigkeitVorhersehbar := .ja } = .grobeFahrlaessigkeitOffen ∧
+    beurteile .ab2016 { off with tote := 12, groessereZahl := true, rausch := .berauscht, taetigkeitVorhersehbar := .ja } =
+      .norm .n81Abs3 ∧
+    beurteile .bis2015 off = .norm .n80Abs1 := by
+  decide
 
 /-- **Beispiel (was bei offenen Wertungen feststeht, AP 177):** Ein einzelnes verneintes Element
     (`sorgfaltswidrig := nein` oder `zurechenbar := nein`) erzwingt `fahrlaessigkeitFehlt`, auch wenn alle
@@ -814,7 +979,7 @@ theorem offene_befaehigung_feststehend :
     beurteile .ab2016 { grobSv with rausch := .berauscht } = .norm .n81Abs1 := by decide
 
 /-- Alle Ausgänge und alle Normen der neuen Fassung: kein Tod, fehlende Fahrlässigkeit, Fahrlässigkeit
-    offen, Rauschqualifikation offen, Vollrausch, § 80 Abs 1 und 2, § 81 Abs 1, 2 und 3. In den
+    offen, Rauschqualifikation offen, grobe Fahrlässigkeit offen, Vollrausch, § 80 Abs 1 und 2, § 81 Abs 1, 2 und 3. In den
     Rausch-Beispielen für § 81 Abs 2 und 3 ist `taetigkeitVorhersehbar := ja` ausdrücklich angenommen. -/
 theorem alle_ausgaenge_ab2016 :
     beurteile .ab2016 { einfach with tote := 0 } = .keinTod ∧
@@ -828,7 +993,8 @@ theorem alle_ausgaenge_ab2016 :
     beurteile .ab2016 { einfach with rausch := .berauscht, taetigkeitVorhersehbar := .ja } = .norm .n81Abs2 ∧
     beurteile .ab2016 { grobSv with tote := 12, groessereZahl := true } = .norm .n81Abs3 ∧
     beurteile .ab2016 { einfach with tote := 12, groessereZahl := true, rausch := .berauscht,
-                                     taetigkeitVorhersehbar := .ja } = .norm .n81Abs3 := by
+                                     taetigkeitVorhersehbar := .ja } = .norm .n81Abs3 ∧
+    beurteile .ab2016 { grobSv with auffallendSorgfaltswidrig := .offen } = .grobeFahrlaessigkeitOffen := by
   decide
 
 /-- Alle Ausgänge der alten Fassung: § 80 mit Rahmen bis 1 Jahr, § 81 Abs 1 Z 1, Z 2 (mit ausdrücklich
@@ -885,7 +1051,7 @@ theorem vollrausch_ist_offen :
     Element) verneint und kam so nur zu § 80 Abs 1 (bis 1 Jahr). -/
 theorem ogh_gegen_olg_linz :
     let ogh : Sachverhalt := grobSv
-    let olg : Sachverhalt := { ogh with auffallendSorgfaltswidrig := false }
+    let olg : Sachverhalt := { ogh with auffallendSorgfaltswidrig := .nein }
     beurteile .ab2016 ogh = .norm .n81Abs1 ∧ beurteile .ab2016 olg = .norm .n80Abs1 ∧
     (beurteile .ab2016 ogh).hoechst = 36 ∧ (beurteile .ab2016 olg).hoechst = 12 := by
   decide

@@ -1,0 +1,308 @@
+# Plan-Archiv: Basis und Ringe 1 bis 5
+
+Ausgelagerte, vollständig erledigte Abschnitte aus [`PLAN.md`](../PLAN.md) (Stand der Auslagerung: 11. Dezember 2026).
+Keine Rechtsauskunft. Siehe [README](../README.md).
+
+### Bisher erledigt (Basis)
+
+1. ~~**Werkzeuge & Änderungs-Check:**~~ `tools/ris.py` (`bestimmung`, `gesetz`, `judikatur`, `stand`,
+   `aenderungen` über `BgblAuth`), Offline-Tests `verify/test_ris.py`, Änderungstests `Aenderungen.lean`,
+   Agenten-Leitfaden `AGENTS.md`.
+2. ~~**EStG (§ 33 Abs 1, 2, 3a, 4–8, § 39 Abs 3):**~~ Tarif (`EStG/Tarif.lean`) und Absetzbeträge /
+   Familienbonus Plus 2026 & 2027 (`EStG/Absetzbetraege.lean`) samt VO 2027. *(Offen: Progressionsvorbehalt
+   als Mathlib-Prüfstein.)*
+3. ~~**Altersgrenzen im Bundesrecht:**~~ `Grundlagen/Lebensalter`, `ABGB/Geschaeftsfaehigkeit` inkl. § 171,
+   `ABGB/Testierfaehigkeit`, `EheG/Ehefaehigkeit`, `JGG/Strafmuendigkeit`, `FSG/Mindestalter`,
+   `KJBG/Altersgrenzen`, Übersicht `Altersgrenzen.lean`, Fall 2.3 `Faelle/Lehrling.lean`.
+4. ~~**Jugendschutz (alle neun Bundesländer):**~~ Wien vollständig (`WrJSchG`), übrige acht Länder im
+   Querschnitt (Ausgehzeiten, Alkohol, Tabak), Ländervergleich `Jugendschutz.lean`.
+5. ~~**Vereinsgesetz 2002 & Prüfung 1 (Vereinsstatuten):**~~ `VerG/Statuten.lean`, `Pruefungen/Vereinsstatuten.lean`,
+   Webseite `pruefungen.html`.
+6. ~~**Mietrecht & Prüfung 2 (Wohnungsmietvertrag):**~~ `MRG/Mietvertrag.lean`, `Pruefungen/Mietvertrag.lean`.
+7. ~~**NRWO (Wahlrecht & Mandatsverteilung):**~~ `NRWO/Wahlrecht.lean`, `NRWO/Mandatsverteilung.lean`
+   (inkl. Verlagerung von `mitglieder := 183` aus `BVG/Verfassungsgesetz.lean`).
+8. ~~**Eigentum & Wohnungseigentum (Einstieg):**~~ `ABGB/Eigentum.lean`, `WEG/Beschluss.lean`, Fall 4.1 `Faelle/EBike.lean`.
+
+### Ring 1 — Alltag natürlicher Personen (erledigte Arbeitspakete 1–5)
+
+- ~~**AP 1 — Strafrecht (StGB: Allgemeiner Teil & Alltagsdelikte):**~~ Erledigt (`StGB/AllgemeinerTeil.lean`
+  für §§ 3, 7, 10, 15, 16, 17, 57 StGB, `StGB/Delikte.lean` für §§ 83, 84, 88, 105, 107, 125–129, 141, 142,
+  146, 147 StGB samt neun OGH-Rechtssätzen, Fall 6.1 `Faelle/EinbruchUndNotwehr.lean` im Zusammenspiel mit
+  `JGG/Strafmuendigkeit` und vier neuen Fragen).
+- ~~**AP 2 — Verbraucherrecht, Fernabsatz & Gewährleistung (FAGG, ABGB §§ 922–933b, VGG, KSchG):**~~
+  Erledigt (`FAGG/Verbraucherkauf.lean` für FAGG §§ 11, 12, 14, 15, 18, VGG §§ 3, 10–12 inkl. „Recht auf
+  Reparatur“ 2026 § 10 Abs 2a, ABGB §§ 922, 924, 932, 933, KSchG § 9 samt sechs OGH-Rechtssätzen,
+  **Prüfung 3** `Pruefungen/OnlineShopAGB.lean`, Änderungstest 6 in `Aenderungen.lean` und vier Fragen).
+- ~~**AP 3 — Gesetzliche Erbfolge, Pflichtteil, Erbunwürdigkeit, grober Undank & Schenkungsanrechnung
+  (ABGB §§ 539–542, 730–789, 948–949; StGB § 166):**~~ Erledigt (`ABGB/Erbrecht.lean`,
+  `ABGB/Erbunwuerdigkeit.lean`, `ABGB/Schenkungsanrechnung.lean` samt siebzehn OGH-Rechtssätzen;
+  **Fall 1.2** `Faelle/ErbfallPatchwork.lean`, **Fall 1.3** `Faelle/GroberUndankUndEnterbung.lean`,
+  **Fall 1.4** `Faelle/SchenkungVorDemTod.lean` und neun Fragen; Fall 6.2 `Faelle/Prothese.lean`
+  ebenfalls umgesetzt).
+- ~~**AP 4 — Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG):**~~ Erledigt
+  (`AngG/Arbeitsvertrag.lean` für AngG §§ 20, 22, 25–27, ABGB § 1159 inkl. Abs 6 für freie
+  Dienstnehmer ab 1. 1. 2026, UrlG §§ 2, 4, 5, 7, 12, AZG §§ 3, 9–12, AVRAG § 2 i. d. F. 2024
+  samt acht OGH-Rechtssätzen und expliziten Kollektivvertrags-Parametern; **Prüfung 4**
+  `Pruefungen/Arbeitsvertrag.lean`, Änderungstest 7 in `Aenderungen.lean` und vier Fragen).
+- ~~**AP 5 — Straßenverkehr & Kfz (StVO, FSG, KFG):**~~ Erledigt (`StVO/Alkohol.lean` für StVO §§ 5,
+  99 Abs 1–1b und FSG §§ 4 Abs 7, 14 Abs 8, 20 Abs 4, 26, 37a; `StVO/Geschwindigkeit.lean` für StVO
+  §§ 20, 99 Abs 2d–2f und FSG §§ 4 Abs 6, 7 Abs 3, 26 Abs 2a–4; `StVO/Vorrang.lean` für § 19 StVO;
+  `FSG/Vormerksystem.lean` für §§ 30a, 30b FSG; `FSG/Entziehung.lean` samt VwGH Ra 2025/11/0054 und
+  Ra 2025/11/0097; `KFG/Begutachtung.lean` für § 57a Abs 3 KFG in der Fassung bis und ab 19. Mai 2027
+  samt § 132 Abs 37; **Fall 6.3** `Faelle/Verkehrskontrolle.lean`, Änderungstest 8 in `Aenderungen.lean`
+  und fünf Fragen). Offen: **KHVG** (Mindestversicherungssummen, Direktanspruch) und § 99 Abs 2 lit c
+  StVO, wiederholte Z-3-Übertretungen, Beschlagnahme und Verfall von Fahrzeugen.
+- Offene kleinere Reste aus Ring 1 (je bei passender Gelegenheit, kein eigenes AP): Meldegesetz
+  (39), Patientenverfügungs-Gesetz (25), Erwachsenenschutz (ABGB §§ 239 ff), Schadenersatz-Grundstruktur
+  (§§ 1295 ff ABGB über die vorhandenen §§ 1295, 1323, 1325 hinaus), VerG-Rest, LVwG-Wien-Testfälle zum
+  WrJSchG, KHVG 1994 (53) aus AP 5.
+
+### Wo wir stehen (RIS-Zählung vom 4. Dezember 2026)
+
+Im RIS gelten 158 977 konsolidierte Dokumente im Bundesrecht (57 607 in Bundesgesetzen, 38 985 in
+Verordnungen, 617 in Verfassungsgesetzen) und 110 533 im Landesrecht (Wien 8 809). Ein Dokument ist
+meist ein Paragraph oder Artikel. Mit 220 Bestimmungen in 32 Gesetzen deckt das Projekt also rund
+0,1 % des Ganzen ab, rund 0,4 % der Bundesgesetze.
+
+Die Paragraphenquote ist für das Projekt aber die falsche Messgröße: Wenige hundert Bestimmungen
+entscheiden die Fragen, die Menschen tatsächlich stellen (Wie lange Karenz? Darf mein Kind mit einem
+Fünfer aufsteigen? Was kostet der Wohnungskauf neben dem Kaufpreis?). Die Arbeitspakete unten
+nehmen aus jedem Gesetz die 10 bis 30 Bestimmungen, die solche Antworten rechnen, nicht das ganze
+Gesetz. Die Zahl in Klammern nach einem Gesetz ist sein Umfang in RIS-Dokumenten am 4. 12. 2026;
+sie zeigt, wie viel für spätere Vollständigkeit übrig bleibt.
+
+**Wichtig:** Die Paragraphenlisten unten sind Kandidaten aus der Planung, nicht geprüftes Recht. Zu
+Beginn jedes Arbeitspakets wird mit `tools/ris.py gesetz` und `bestimmung` geprüft, welche
+Bestimmungen gelten, wie sie nummeriert sind und welche Novellen anstehen (`ris.py aenderungen`).
+Ein AP ist so groß wie eine Sitzung; ist es zu groß, wird es geteilt (a/b), nicht verdichtet.
+
+**Arbeitsweise ab 4. 12. 2026 (Entscheidung Harald): Breite vor Tiefe.** Alle Pakete unten werden
+formalisiert, schlicht und ehrlich statt vollständig im Detail; Reviews und Vertiefung folgen später,
+die fachliche Kontrolle ist Sache von Fachleuten. Die Pakete bearbeiten Subagenten nach `PAKET.md`,
+mehrere gleichzeitig; jeder legt nur eigene Dateien an und übergibt das Gemeinsame in
+`paket/APnn.json`. Der Hauptagent pflegt es mit `tools/integrieren.py` ein, prüft mit dem ganzen
+Gate und committet je Paket. Pflicht bleiben RIS-Zitate (`tools/zitate.py`), Nicht-Leerheit und
+Fragen (`AustrianLawLean/Fragen/<Thema>.lean`).
+
+### Ring 1 — Menschen: Wohnen, Eigentum, Schule, Studium, Arbeit, Familie, Schulden (nächste Arbeitspakete)
+
+- ~~**AP 6 — Eigentum, Miteigentum & Nachbarn (ABGB):**~~ Erledigt (`ABGB/Dienstbarkeiten.lean`, `ABGB/Miteigentum.lean`, `ABGB/Nachbarrecht.lean`, `Faelle/GeerbtesHaus.lean`, `Fragen/Nachbarn.lean`). Offen: Eigentumsklage und Besitzschutz im Detail, Ersitzung, Grundbuch (AP 7), Fruchtgenuss und Gebrauchsrecht im Einzelnen, Erlöschen von Dienstbarkeiten, Vorkaufsrechte unter Miteigentümern, Kündigung durch die Mehrheit (RS0013440), Verwalter und Rechnungslegung (§ 837), Realteilung nach § 841, Wegehalterhaftung § 1319a, Baumschutzrecht der Länder, Wohnungseigentum (WEG). *Ursprünglicher Plan:* Eigentum und Eigentumsfreiheitsklage (§§ 353 ff,
+  § 523), Nachbarrecht (§ 364 Abs 2 Immissionen, § 364 Abs 3 Entzug von Licht und Luft, § 422 Äste und
+  Wurzeln), Miteigentum und Gemeinschaft (§§ 825 ff; Mehrheit nach Anteilen § 833, wichtige
+  Veränderungen § 834, Teilungsanspruch § 830, Zivilteilung § 843), Dienstbarkeiten (§§ 472 ff,
+  Wohnungsrecht § 521), Gebäudehaftung § 1319. *Lieferung:* `ABGB/Miteigentum.lean`,
+  `ABGB/Nachbarrecht.lean`, **Fall „Das geerbte Haus zu dritt“** (anschließend an Fall 1.2), Fragen zum
+  Nachbarbaum und zum Vermieten durch einen Miteigentümer.
+- ~~**AP 7 — Immobilienkauf, Grundbuch & Nebenkosten:**~~ Erledigt (`ABGB/Kauf.lean`, `ABGB/Pfandrecht.lean`, `EStG/Immobilienertragsteuer.lean`, `Faelle/ErsteWohnung.lean`, `Fragen/Wohnungskauf.lean`, `GBG/Eintragung.lean`, `GBG/Rangordnung.lean`, `GGG/Eintragungsgebuehr.lean`, `GrEStG/Steuer.lean`, `MaklerG/Provision.lean`, `Pruefungen/Wohnungskaufvertrag.lean`). Offen: GrEStG: Zusammentreffen vertikaler und horizontaler Zusammenrechnung (Aufteilung der Stufen nach Grundstückswerten, VwGH Ro 2023/16/0008), land- und forstwirtschaftliche Grundstücke (Einheitswert), Betriebsübergabe-Freibetrag (§ 3 Abs 1 Z 2), Umgründungen, Anteilsvereinigung, Stiftungen, Wertermittlung (§ 6 Abs 4), Gegenleistung im Einzelnen (§ 5 Abs 2, 3). GGG: Eingabengebühr (TP 9 lit a), Vormerkung (Z 2), Anmerkungen und Ermäßigungen, Rundung. GBG: Verfahren (§§ 94 ff), Vormerkung und Rechtfertigung, Löschung, Aufsandungserklärung in besonderer Urkunde (§ 32 Abs 2), Rangordnungserklärung (§ 53 Abs 4). EStG: Verluste (§ 30 Abs 7), Regelbesteuerungsoption, betriebliche Veräußerung, Umwidmungszuschlag, § 30c. MaklerG: Höchstsätze der Immobilienmaklerverordnung, Doppelmakler (§ 6 Abs 5), Verwaltungsstrafen. Lastenfreistellung, Treuhand und Wohnungseigentum (WEG) im Kaufvertrag. *Ursprünglicher Plan:* ABGB Kauf (§§ 1053 ff), Titel und Erwerbsart
+  (§§ 425, 431), Hypothek (§§ 447 ff); Allgemeines Grundbuchsgesetz 1955 (147: Eintragungsgrundsatz
+  § 4, Arten der Eintragung §§ 8 ff, Urkunden §§ 26 ff mit Aufsandungserklärung § 32, Rangordnung
+  §§ 53 ff); Grunderwerbsteuergesetz 1987 (21: §§ 1, 3, 4, 7 samt Stufentarif in der Familie);
+  Gerichtsgebührengesetz (68: Eintragungsgebühr TP 9); EStG § 30 (Immobilienertragsteuer,
+  Hauptwohnsitzbefreiung); Maklergesetz (46: §§ 6, 7, 17a Erstauftraggeberprinzip). *Lieferung:*
+  `GBG/Eintragung.lean`, `GrEStG/Steuer.lean`, **Prüfung „Kaufvertrag über eine
+  Eigentumswohnung“** (Aufsandungserklärung, Beglaubigung, Lastenfreistellung, Treuhand),
+  **Fall „Die erste Wohnung“** mit berechneten Nebenkosten (GrESt, Eintragungsgebühr, Provision).
+  Grundverkehrsgesetze der Länder als späterer Ländervergleich.
+- ~~**AP 8 — Wohnungseigentum vertiefen (WEG 2002, 70):**~~ Erledigt (`Faelle/Wallbox.lean`, `Fragen/Wohnungseigentum.lean`, `Pruefungen/Umlaufbeschluss.lean`, `WEG/Aenderung.lean`, `WEG/Ausschluss.lean`, `WEG/Begruendung.lean`, `WEG/Beschluss.lean`, `WEG/Frist.lean`, `WEG/Minderheit.lean`, `WEG/Partnerschaft.lean`, `WEG/Verwaltung.lean`). Offen: AP 8 bleibt offen bei: Verwaltervertrag und Bestellung (§§ 19, 21 bis 23), Abrechnung und Rücklagenverwaltung (§§ 31 Abs 2 bis 4, 34), Gemeinschaftsordnung und Vereinbarungen (§§ 17, 26, 38), Wohnungseigentum an Zubehör (§ 2 Abs 3, § 5 Abs 3 und 4), Wohnungseigentumsorganisator (§§ 37 ff), vorläufiges Wohnungseigentum (§§ 40 ff), gerichtliches Verfahren (§§ 52 ff), Heizkosten (HeizKG), Erhaltung und Verbesserung (§ 28 Abs 1 Z 1, § 3 MRG), Änderungen im Bestand aneinandergrenzender Objekte (§ 16 Abs 4), Zusammentreffen von Verbrauchsbeschluss, Vereinbarung und Altmieter bei § 32, Stimmrechtsausschluss und Mehrheitsberechnung (§ 24 Abs 3), Zustimmungsfiktion in anderen Gesetzen (MRG). *Ursprünglicher Plan:* Begriffe und Begründung (§§ 2, 3, 5),
+  Nutzwert (§ 9), Eigentümerpartnerschaft und Tod eines Partners (§§ 13, 14), Änderungen durch einen
+  Eigentümer (§ 16), Verwalter (§ 20), Willensbildung und Minderheitsrechte (§§ 24–30, an das
+  vorhandene `WEG/Beschluss.lean` anschließend), Rücklage (§ 31), Aufteilungsschlüssel (§ 32),
+  Ausschluss (§ 36). *Lieferung:* **Prüfung „Umlaufbeschluss der Eigentümergemeinschaft“**,
+  Fall „Wallbox in der Tiefgarage“, Fragen zur Betriebskostenaufteilung.
+- ~~**AP 9 — Miete vertiefen & Makler (MRG, Richtwertgesetz):**~~ Erledigt (`Faelle/Altbauwohnung.lean`, `Fragen/Miete.lean`, `MRG/Abloese.lean`, `MRG/Anwendungsbereich.lean`, `MRG/Eintritt.lean`, `MRG/Kuendigung.lean`, `MRG/Mietzins.lean`, `MRG/Wertsicherung.lean`, `Pruefungen/Mietzins.lean`, `RichtWG/Richtwert.lean`). Offen: MRG: §§ 2 bis 11 (Haupt- und Untermiete, Erhaltung, Verbesserung), §§ 12a (Unternehmensveräußerung), 13 (Wohnungstausch), 15 bis 26 (Mietzins, Betriebskosten), 16b (Kaution: nur in Prüfung 2), 29 (Befristung: nur in Prüfung 2), 31 bis 37, Erhöhungen nach §§ 18 ff, Übergangsrecht vor 1994. Richtwerte ab 1.4.2024 und deren Kundmachung (nicht im RIS, Statistik Österreich), Kategoriebeträge nach Valorisierung, Mietrechtsgesetz-Verfahren (AußStrG), Kündigungsgründe Z 2, 7, 10 bis 16, WGG § 20. Wertsicherung: Altverträge (§ 4 MieWeG), Betragsklauseln. *Ursprünglicher Plan:* Anwendungsbereich Voll-, Teil- und
+  Ausnahme (§ 1 Abs 2–5), Hauptmietzins (§ 16: Richtwert, Kategorie, Befristungsabschlag), Eintritt
+  nach dem Tod (§ 14), Abtretung (§ 12), verbotene Ablösen (§ 27), Kündigungsgründe (§ 30) und
+  Verfahren (§ 33); Richtwertgesetz (13); Wertsicherung nach den Mietrechtsnovellen 2025/2026 (vorher mit
+  `ris.py aenderungen` prüfen). *Lieferung:* `MRG/Mietzins.lean`, Erweiterung von Prüfung 2, Fall
+  „Altbauwohnung in Wien, befristet“.
+- ~~**AP 10 — Schule:**~~ Erledigt (`APflG/Ausbildungspflicht.lean`, `Faelle/ZweiFuenfer.lean`, `Fragen/Schule.lean`, `SchPflG/Schulpflicht.lean`, `SchUG/Aufsteigen.lean`, `SchUG/Fernbleiben.lean`, `SchUG/Widerspruch.lean`, `SchZG/Schuljahr.lean`). Offen: Semestrierte Oberstufe (§ 25 Abs 10 und 11, § 23 ab 10. Schulstufe), 1. und 2. Schulstufe, Sonderschulen, leistungsdifferenzierte Gegenstände, Wiederholungsprüfung beim Schulartwechsel (§ 23 Abs 2 und 3), Notenbildung (§ 18, § 20), Berufsschulpflicht (SchPflG §§ 20 ff), Schulorganisationsgesetz als Parameter, Strafverfahren, Höchstdauer des Schulbesuchs (§ 32). Neue Fassungen ab 1. September 2027 von SchUG §§ 18, 20, 45, 71 sind kundgemacht und noch nicht modelliert. *Ursprünglicher Plan:* Schulpflichtgesetz 1985 (34: §§ 1–3, 5, 9 Fernbleiben, 11 häuslicher Unterricht,
+  24 Strafen), Ausbildungspflichtgesetz (22: Ausbildungspflicht bis 18), Schulunterrichtsgesetz (212:
+  Leistungsbeurteilung § 18, Frühwarnung § 19, Zeugnis § 22, Wiederholungsprüfung § 23, Aufsteigen
+  § 25, Wiederholen § 27, Fernbleiben § 45, Widerspruch §§ 70, 71), Schulorganisationsgesetz (122)
+  nur als Parameter (Schularten, Dauer), Schulzeitgesetz (Ferien). Pädagogisches Ermessen bleibt
+  Parameter. *Lieferung:* `SchUG/Aufsteigen.lean`, `SchPflG/Schulpflicht.lean`, **Fall „Zwei Fünfer im
+  Juni“**, Fragen: Aufsteigen mit einem Nicht genügend, Dauer der Schulpflicht, häuslicher Unterricht.
+- ~~**AP 11 — Universität & Studienförderung:**~~ Erledigt (`Faelle/Studienwechsel.lean`, `Fragen/Studium.lean`, `HSG/Beitrag.lean`, `StudFG/Beihilfe.lean`, `StudFG/Studienwechsel.lean`, `UG/Pruefungen.lean`, `UG/Studienbeitrag.lean`, `UG/Studium.lean`). Offen: UG § 51 (Begriffe), §§ 63, 64 (Zulassung), § 67 (Beurlaubung), §§ 59b, 78, 79; Studienbeitragsverordnung (Semesterzählung bei Wechsel, Erweiterungsstudien); StudFG §§ 8 bis 15, 19, 21 bis 25, 27 bis 29 (Einkommen, Bemessung, Eltern), § 26 Abs 8, Fahrtkostenzuschuss; Familienbeihilfe nach § 17 StudFG (FLAG); Studiengebühren der Fachhochschulen und Pädagogischen Hochschulen; Höhe des ÖH-Beitrags 2026/27 (nicht im Gesetzestext). *Ursprünglicher Plan:* Universitätsgesetz 2002 (198: Begriffe § 51, ECTS § 54,
+  Mindeststudienleistung § 59a, Zulassung §§ 61–64, StEOP § 66, Erlöschen § 68, Prüfungen und
+  Wiederholungen §§ 76–79, Studienbeitrag und Erlass §§ 91, 92), Studienförderungsgesetz 1992 (88:
+  Voraussetzungen §§ 6, 7, Studienwechsel § 17, Studienerfolg §§ 18, 20, Höhe §§ 30–32, Rückforderung),
+  Hochschülerinnen- und Hochschülerschaftsgesetz 2014 (72) nur für den ÖH-Beitrag. *Lieferung:*
+  `UG/Studium.lean`, `StudFG/Beihilfe.lean`, **Fall „Studienwechsel nach drei Semestern“**, Fragen:
+  wie oft eine Prüfung wiederholt werden darf, wann Studienbeitrag fällig ist.
+- ~~**AP 12 — Arbeit II: Krankenstand, Kündigungsschutz & Abfertigung:**~~ Erledigt (`AngG/AbfertigungAlt.lean`, `AngG/Entgeltfortzahlung.lean`, `ArbVG/Kuendigungsanfechtung.lean`, `BAG/Aufloesung.lean`, `BMSVG/Abfertigung.lean`, `EFZG/Krankenstand.lean`, `Faelle/KrankenstandKuendigung.lean`, `Fragen/Krankenstand.lean`, `GlBG/Beendigung.lean`). Offen: EFZG: Kur- und Rehabilitationsaufenthalte, Betriebsübergang, Kalenderjahr-Umstellung, Krankengeld (ASVG). AngG § 23a: Pension, Invalidität, Väter. BMSVG: Selbständigenvorsorge, Übertritt nach § 47, Kleinstanwartschaften. ArbVG: Entlassungsanfechtung (§ 106), ältere Arbeitnehmer (§ 105 Abs 3a, 3b), Klagsrücknahme, Rechtsfolgen der Anfechtung. GlBG: Behinderung (Schlichtung), Höhe des Schadenersatzes, Verhältnis zu ArbVG. BAG: Entlassungsfristen, Rechtsfolgen unberechtigter Auflösung, § 15a Abs 8, Behaltefrist (§ 18). Rechtsprechung des OGH zu §§ 8, 9 AngG und § 105 ArbVG nicht aufgenommen. *Ursprünglicher Plan:* Entgeltfortzahlungsgesetz (13:
+  §§ 2, 4, 5) und AngG §§ 8, 9 (Angestellte), Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz
+  (94: Beitrag § 6, Anspruch § 14, Verfügung § 17), Abfertigung alt (AngG § 23) für Altverträge,
+  Arbeitsverfassungsgesetz (285: Kündigungsanfechtung §§ 105–107), Gleichbehandlungsgesetz
+  (Privatwirtschaft: Diskriminierungsverbot, Fristen), Berufsausbildungsgesetz (143: Auflösung des
+  Lehrverhältnisses §§ 15, 15a). *Lieferung:* `EFZG/Krankenstand.lean`, `BMSVG/Abfertigung.lean`,
+  **Fall „Krankenstand, dann Kündigung“** an Prüfung 4 anschließend.
+- ~~**AP 13 — Familie & Familienleistungen:**~~ Erledigt (`ABGB/Obsorge.lean`, `ABGB/Unterhalt.lean`, `EheG/Aufteilung.lean`, `EheG/Scheidung.lean`, `FLAG/Familienbeihilfe.lean`, `Faelle/EinKindKommt.lean`, `Fragen/Familie.lean`, `KBGG/Kinderbetreuungsgeld.lean`, `MSchG/Mutterschutz.lean`, `VKG/Karenz.lean`). Offen: Ehegesetz: Verschuldensgründe §§ 47, 48 im Einzelnen, Ehewohnung § 87, Unterhalt nach Scheidung (§§ 66 ff); ABGB: Doppelresidenz, Großeltern- und Elternunterhalt (§§ 232, 234), Unterhaltsvorschuss; MSchG: Entlassungsschutz § 12, Wochengeld, Karenz-Meldefristen, aufgeschobene Karenz § 15b, Teilzeit im Einzelnen; VKG: Vater ohne Anspruch der Mutter, Elternteilzeit § 8; KBGG: Einkünfte § 8 mit 30-Prozent-Zuschlag, § 8b, Z 5 der Höhe (Selbständige), Härtefälle, jährliche Anpassung nach § 108f ASVG; FLAG: weitere Gründe der Verlängerung (lit c bis e, g bis l), Studienbehinderung, § 2a, Waisen; Kinderabsetzbetrag. *Ursprünglicher Plan:* Ehegesetz (142: Scheidungsgründe §§ 49, 55, einvernehmlich
+  § 55a, Aufteilung mit Ehewohnung §§ 81 ff), ABGB Unterhalt (§ 94 Ehegatten, § 231 Kinder; die
+  Prozentsatzmethode der Rechtsprechung als Lehre/Parameter), Obsorge und Kontaktrecht (§§ 177–187),
+  Mutterschutzgesetz 1979 (63: Beschäftigungsverbot § 3, Kündigungsschutz § 10, Karenz § 15,
+  Elternteilzeit § 15h), Väter-Karenzgesetz (34), Kinderbetreuungsgeldgesetz (rund 60: Konto- und
+  einkommensabhängiges Modell, Partnerschaftsbonus), Familienlastenausgleichsgesetz 1967 (119:
+  Familienbeihilfe §§ 2, 8, 10). *Lieferung:* **Fall „Ein Kind kommt“** (Mutterschutz, Karenzteilung,
+  Kinderbetreuungsgeld, Familienbeihilfe, mit dem vorhandenen Familienbonus Plus), Fragen zur
+  einvernehmlichen Scheidung.
+- ~~**AP 14 — Schulden, Pfändung & Privatkonkurs:**~~ Erledigt (`EO/Existenzminimum.lean`, `EO/Unterhaltsexekution.lean`, `Faelle/Lohnpfaendung.lean`, `Fragen/Schulden.lean`, `IO/Abschoepfung.lean`, `IO/Schuldenregulierung.lean`, `VKrG/Verbraucherkredit.lean`). Offen: Abgleich der Rundungsannahmen mit der amtlichen Existenzminimum-Tabelle des Justizministeriums (je Person abgerundeter Unterhaltsgrundbetrag, Steigerungsbetrag gemeinsam gerundet). § 292 ff EO (Zusammenrechnung, Herabsetzung nach § 292b), § 206 IO (Exekutionssperre), Insolvenzverfahren selbst, § 214 ff IO (Wirkung der Restschuldbefreiung), Fristberechnung nach § 902 ABGB im VKrG, verbundene Kreditverträge (§ 26 VKrG), § 20 Informationspflichten. *Ursprünglicher Plan:* Exekutionsordnung (631: unpfändbarer Freibetrag
+  §§ 290 ff, insbesondere § 291a, und die Besonderheiten bei Unterhaltsexekution), Insolvenzordnung (399:
+  Schuldenregulierungsverfahren §§ 181 ff, Zahlungsplan §§ 193 ff, Abschöpfungsverfahren
+  §§ 199 ff), Verbraucherkreditgesetz 2026 (50: Rücktritt, vorzeitige Rückzahlung). *Lieferung:*
+  `EO/Existenzminimum.lean` (Tabellen als Parameter samt Kundmachung), **Fall „Lohnpfändung mit zwei
+  Unterhaltspflichten“**.
+
+### Ring 2 — Bürger gegenüber Verwaltung, Staat und Sozialsystem
+
+- ~~**AP 15 — Bauen am eigenen Grund (Landesrecht, Ländervergleich):**~~ Erledigt (`Bauordnung.lean`, `BgldBauG/Querschnitt.lean`, `Faelle/Gartenhaus.lean`, `Fragen/Bauen.lean`, `Grundlagen/Bauen.lean`, `KBO/Querschnitt.lean`, `NOeBO/Querschnitt.lean`, `OoeBauO/Querschnitt.lean`, `SbgBauPolG/Querschnitt.lean`, `StmkBauG/Querschnitt.lean`, `TBO/Querschnitt.lean`, `VbgBauG/Querschnitt.lean`, `WrBO/Querschnitt.lean`). Offen: Schutzzonen und Ortsbild sind nur für Wien, NÖ und Salzburg modelliert, in den übrigen Ländern ergibt Schutzzone none. Schwimmbecken (Salzburg, Tirol), Photovoltaik (Tirol, Burgenland), Carport (NÖ, Salzburg, Tirol, Vorarlberg) none. Weitere Vorhaben (Zu- und Umbauten, Abbruch, Wärmepumpen, Terrassen, Pergolen), Gartenhäuser außerhalb des Baulands, mehrere Vorhaben je Wohnung, Bauvorschriften (Abstände, Höhen), Strafen bei Schwarzbau, Bauführerpflicht. Kurzbezeichnungen für Judikaturabfrage in Wien und Kärnten ergaben keine Treffer: händisch nachprüfen. *Ursprünglicher Plan:* Bewilligungspflicht,
+  Bauanzeige und bewilligungsfreie Vorhaben (Gartenhaus, Pool, Photovoltaik, Carport) in allen neun
+  Bauordnungen, Wien vollständig, die übrigen Länder im Querschnitt wie beim Jugendschutz.
+  *Lieferung:* `Bauordnung.lean` (Ländervergleich), Fragen „Brauche ich für das Gartenhaus eine
+  Bewilligung?“.
+- ~~**AP 16 — Verwaltungsverfahren & Rechtsschutz (AVG 108, VStG 89, VwGVG):**~~ Erledigt (`AVG/Bescheid.lean`, `AVG/Fristen.lean`, `Faelle/Strafverfuegung.lean`, `Fragen/Verwaltungsverfahren.lean`, `VStG/Strafverfahren.lean`, `VStG/Verjaehrung.lean`, `VwGVG/Beschwerde.lean`, `ZustG/Zustellung.lean`). Offen: Ermessen nach § 19 VStG, Dauerdelikte, Ersatzzustellung (§§ 13 bis 16 ZustG), Beschwerdevorentscheidung und Entscheidung des Verwaltungsgerichts (§§ 14, 28 VwGVG), Vollstreckung (§ 54b VStG), Feiertagsruhegesetz statt Feiertagsliste, Anwendung von § 33 Abs 2 AVG auf die Verjährungsfrist (nicht durch Rechtsprechung geklärt gefunden), Samstag als Werktag bei § 26 ZustG. *Ursprünglicher Plan:* Fristen (§§ 32, 33 AVG),
+  Zustellung, Beschwerdefrist (4 Wochen), Säumnisbeschwerde, Rechtsmittelbelehrung, Strafbemessung und
+  Verjährung im VStG (schließt die Lücken aus AP 5).
+- ~~**AP 17 — Sozialversicherung, Pension & Pflege:**~~ Erledigt (`APG/Pension.lean`, `APG/Pensionskonto.lean`, `ASVG/Beitragsgrundlage.lean`, `ASVG/Pflichtversicherung.lean`, `AlVG/Arbeitslosengeld.lean`, `AlVG/Notstandshilfe.lean`, `BPGG/Pflegegeld.lean`, `Faelle/Pflegegeld.lean`, `Fragen/Sozialversicherung.lean`). Offen: Rahmenfristerstreckung (§ 15 AlVG), Anrechnung von Einkommen bei der Notstandshilfe, Einstufungsverordnung und Erschwerniszuschlag (BPGG), Ausgleichszulage (§ 292 ASVG), Kontoerstgutschrift und Parallelrechnung (APG), Sonderzahlungen (§ 54 ASVG), GSVG/BSVG, Krankenversicherungsleistungen, Beitragsgrundlage der Selbstversicherung nach § 18b, Judikatur zu § 12 APG (keine im RIS) und § 18 AlVG. Geringfügigkeitsgrenze 2026 ist mit § 810 Abs 3 ASVG belegt (Review ap16-ap17); 2027 (§ 824 Abs 2a ASVG) nicht modelliert. Korridorpension: Übergangsrecht nach § 38 Abs 2 APG modelliert (`korridor_tabelle`); § 38 Abs 3 und 4 (Altersteilzeit, BUAG) offen. Judikatur zu § 18 AlVG. *Ursprünglicher Plan:* ASVG (1121: Pflichtversicherung § 4,
+  Geringfügigkeit § 5 Abs 2, Beitragsgrundlage § 49), Allgemeines Pensionsgesetz (49: Regelpension,
+  Korridor, Pensionskonto), Arbeitslosenversicherungsgesetz 1977 (rund 90: Anwartschaft § 14, Höhe
+  § 21, Notstandshilfe), Bundespflegegeldgesetz (79: Stufen nach Stundenwerten).
+- ~~**AP 18 — Staatsorganisation & Grundrechte (B-VG Art 42 ff, StGG, EMRK):**~~ Erledigt (`BVG/Bundesrat.lean`, `BVG/Gesetzgebung.lean`, `BVG/Verfassungsgesetz.lean`, `EMRK/Eingriff.lean`, `Faelle/Versammlung.lean`, `Fragen.lean`, `Fragen/Grundrechte.lean`, `StGG/Grundrechte.lean`). Offen: Art 42a (Zustimmung der Länder), Geschäftsordnung von Nationalrat und Bundesrat, Staatsverträge (Art 50), Art 49 Abs 2 bis 4, Mehrheitserfordernis beim Beharrungsbeschluss, Wechselwirkung Art 42 Abs 5 und Art 44 Abs 2; Grundrechte: Art 3, 4, 7, 9, 10, 10a, 14 bis 20 StGG, 1. ZP EMRK, Art 6 und 14 EMRK, Art 2 StGG mit Art 7 B-VG und Sachlichkeitsprüfung, Versammlungsgesetz im Ganzen (§§ 7, 13 Abs 2, 14 ff), Vereinsgesetz. *Ursprünglicher Plan:* Gesetzgebungsweg,
+  Einspruchs- und Zustimmungsrechte des Bundesrats, Grundrechts-Eingriffsprüfung als Schema.
+- ~~**AP 19 — Datenschutz, Meldung & Staatsbürgerschaft:**~~ Erledigt (`DSG/Grundrecht.lean`, `DSGVO/Betroffenenrechte.lean`, `Faelle/Einbuergerung.lean`, `Fragen/Datenschutz.lean`, `MeldeG/Meldepflicht.lean`, `StbG/Lebensunterhalt.lean`, `StbG/Verleihung.lean`, `StbG/Verlust.lean`). Offen: DSGVO: Art 13, 16, 18 bis 22, 82, 83; DSG § 24 Abs 5, 6; MeldeG §§ 5, 6, 7, 17; StbG §§ 13, 16 bis 20, 28, 32 bis 37, Erstreckung auf Kinder, Fristberechnung tagesgenau, Richtsätze für Ehepaare und Kinder, Kinderbetreuungsgeld und Freibetrag nach § 292 Abs 3 ASVG; Ermessen nach § 11 StbG. *Ursprünglicher Plan:* Datenschutzgesetz (77) und DSGVO (EU-Recht,
+  Quelle EUR-Lex statt RIS: Auskunft Art 15, Löschung Art 17, Fristen Art 12),
+  Staatsbürgerschaftsgesetz 1985 (77: Verleihung §§ 10, 11a, 12).
+
+### Ring 3 — Juristische Personen: Firmen, die Menschen gehören
+
+- ~~**AP 20 — GmbH & FlexCo gründen und führen:**~~ Erledigt (`Faelle/FlexCo.lean`, `FlexKapGG/Anteile.lean`, `Fragen/GmbH.lean`, `GmbHG/Gesellschafter.lean`, `GmbHG/GesellschafterGeschaeftsfuehrer.lean`, `GmbHG/Gruendung.lean`, `GmbHG/Organe.lean`, `Pruefungen/Gesellschaftsvertrag.lean`, `WiEReG/Eigentuemer.lean`). Offen: FlexKapGG §§ 13 bis 26 (Stückanteile, eigene Anteile, Optionen, genehmigtes Kapital, Einziehung, Umwandlung), GmbHG Kapitalerhöhung und -herabsetzung, Nachschüsse, Auflösung, §§ 70 ff Haftung, §§ 16, 17 Abberufung; WiEReG §§ 2a, 6, 10 ff und mehrstufige Beteiligungsketten; Kommunalsteuer und Dienstgeberbeitrag bei Gesellschafter-Geschäftsführern; Fassung des WiEReG ab 10. Juli 2027. *Ursprünglicher Plan:* GmbH-Gesetz (154: Errichtung §§ 3, 4,
+  Stammkapital und Einlagen §§ 6, 6a, 10, Geschäftsführer §§ 15, 18, 20, Haftung § 25,
+  Gesellschafterbeschlüsse §§ 34–36, 39, Abtretung mit Notariatsakt § 76, Kapitalerhaltung § 82),
+  Flexible-Kapitalgesellschafts-Gesetz (30: Unternehmenswert-Anteile, Übertragung, Beschlüsse in
+  Textform), Wirtschaftliche Eigentümer Registergesetz (33: wer wirtschaftlicher Eigentümer ist).
+  *Lieferung:* `GmbHG/Gesellschaft.lean`, `FlexKapGG/Anteile.lean`, **Prüfung
+  „Gesellschaftsvertrag einer GmbH“**, **Fall „Zwei Freundinnen gründen eine FlexCo“** mit
+  Unternehmenswert-Anteilen für die erste Mitarbeiterin.
+- ~~**AP 21 — Unternehmer, Gewerbe & Kleinunternehmer:**~~ Erledigt (`EStG/Gewinnermittlung.lean`, `EStG/Pauschalierung.lean`, `Faelle/Nebenberuflich.lean`, `Fragen/Gewerbe.lean`, `GewO/Gewerbe.lean`, `UGB/Maengelruege.lean`, `UGB/Rechnungslegung.lean`, `UGB/Unternehmer.lean`, `UStG/Kleinunternehmer.lean`). Offen: Kleinunternehmer mit Betrieb in einem anderen Mitgliedstaat (100 000 Euro unionsweit), Teilgewerbe und die Ausnahmen des § 2 GewO im Einzelnen, Anbieten an einen größeren Kreis (§ 1 Abs 4 Satz 2), Wirtschaftsjahr und Sperrfristen bei der Pauschalierung, Basispauschalierung für Jahre vor 2026 und Pauschalierungsverordnungen, investitionsbedingter Gewinnfreibetrag, GSVG-Beiträge, Rechnungsangaben des Kleinunternehmers (AP 22), Mängelrüge im Einzelnen (Untersuchung, Beweislast). *Ursprünglicher Plan:* UGB (775: Unternehmer §§ 1–4,
+  Rechnungslegungspflicht § 189, Größenklassen § 221, Mängelrüge § 377), Gewerbeordnung 1994 (364:
+  Gewerbsmäßigkeit § 1, Ausnahmen § 2, freie und reglementierte Gewerbe §§ 5, 94, Ausschlussgründe
+  § 13), UStG Kleinunternehmerbefreiung (§ 6 Abs 1 Z 27), EStG Einnahmen-Ausgaben-Rechnung (§ 4
+  Abs 3) und Pauschalierung (§ 17). *Lieferung:* **Fall „Nebenberuflich selbständig“** (Gewerbe,
+  Umsatzsteuer, Einkommensteuer mit dem vorhandenen Tarif).
+- ~~**AP 22 — Unternehmenssteuern & Rechnung:**~~ Erledigt (`EStG/Kapitalertraege.lean`, `FLAG/Dienstgeberbeitrag.lean`, `Fragen/Unternehmenssteuern.lean`, `KStG/Koerperschaftsteuer.lean`, `KStG/Vergleich.lean`, `KommStG/Kommunalsteuer.lean`, `Pruefungen/Rechnung.lean`, `UStG/Rechnung.lean`, `UStG/Steuersatz.lean`, `UStG/Vorsteuer.lean`). Offen: UStG: Anlagen 1 bis 3 (Satzzuordnung der Gegenstände), Steuerbefreiungen § 6, Bemessungsgrundlage §§ 4 und 5, Ort der Leistung, Istbesteuerung § 17, Berichtigung von Rechnung und Vorsteuer (§ 12 Abs 10 bis 12, § 16), Gutschriften, Anzahlungen. KStG: Verlustvortrag § 8 Abs 4, Gruppenbesteuerung, Beteiligungserträge § 10, Privatstiftung, Umgründungen. KESt: Veräußerungsgewinne, Verlustausgleich, Missbrauchsvorbehalt § 94 Z 2. Vergleich GmbH/Einzelunternehmen ohne Sozialversicherung, Gewinnfreibetrag, Geschäftsführerbezug; Folgearbeit: Geschäftsführerbezug (Lohnsteuer, KommSt, DB) in den Vergleich aufnehmen. KommStG: Betriebsstätte und Gemeinde, Ausnahmen der Bemessungsgrundlage. FLAG: die übrigen Ausnahmen des Abs 4. *Ursprünglicher Plan:* Körperschaftsteuergesetz 1988 (52: Steuerpflicht § 1,
+  Einkommen § 7, Steuersatz § 22, Mindestkörperschaftsteuer § 24), KESt auf Ausschüttungen (EStG
+  §§ 27, 27a), Umsatzsteuergesetz 1994 (rund 70: Steuersätze § 10, Rechnung § 11, Vorsteuer § 12,
+  Reverse Charge § 19), Kommunalsteuergesetz 1993 (23), Dienstgeberbeitrag (FLAG § 41). *Lieferung:*
+  **Prüfung „Rechnung nach § 11 UStG“**, Satz „GmbH oder Einzelunternehmen: was bleibt vom Gewinn“
+  als bewiesener Vergleich KöSt + KESt gegen den EStG-Tarif.
+- ~~**AP 23 — Immobilien in Gesellschaften & Privatstiftungen:**~~ Erledigt (`EStG/Vermietung.lean`, `Faelle/Zinshaus.lean`, `Fragen/Immobiliengesellschaft.lean`, `GrEStG/Anteile.lean`, `PSG/Grunderwerb.lean`, `PSG/Privatstiftung.lean`, `UStG/Vermietung.lean`). Offen: Umgründungen nach dem UmgrStG (Einbringung des Zinshauses in die GmbH, § 4 Abs 3 Z 2 und Abs 4, § 7 Abs 1 Z 2 lit c); Zuschlag nach § 7 Abs 2 GrEStG bei Widmung von Anteilen an eine Stiftung (Bemessung unklar); Erwerbergruppe und Personenkreis des § 26a GGG als Einzelfallbegriffe; Liebhaberei bei der Vermietung; Stiftungs-Körperschaftsteuer (Zwischenbesteuerung); gemischt genutzte Gebäude bei AfA und Immobiliengesellschaft; Landesrecht und Grundbuchseintragung beim Share Deal. *Ursprünglicher Plan:* GrEStG § 1 Abs 2a, 3 (Share Deal,
+  Anteilsvereinigung), Vermietung (EStG § 28, Umsatzsteuer-Option § 6 Abs 2 UStG),
+  Privatstiftungsgesetz (47: Errichtung, Begünstigte, Widerruf). *Lieferung:* Fall „Das Zinshaus in
+  der Familien-GmbH“ (anschließend an AP 7 und AP 20).
+- ~~**AP 24 — Krise & Insolvenz der Gesellschaft:**~~ Erledigt (`EKEG/Eigenkapitalersatz.lean`, `Faelle/Insolvenzantrag.lean`, `Fragen/Insolvenz.lean`, `IO/InsolvenzGmbH.lean`, `IO/Insolvenzgruende.lean`, `IO/Sanierung.lean`, `URG/Reorganisation.lean`). Offen: Prüfpflicht (§ 268 UGB) und Bewertung der Aktiva; Sanierungsplan im Einzelnen (§§ 142, 149 bis 156), Stimmrechte (§ 93); Eigenverwaltung im Vierten Teil (§§ 171 ff); EKEG §§ 6 bis 13, 15 ff (Konzern, Treuhand, stille Gesellschaft, Sanierungsprivileg, Sicherheiten); URG Reorganisationsverfahren (§§ 4 ff); Haftung der Geschäftsführer gegenüber Gläubigern wegen Insolvenzverschleppung (OGH RS0122035) und die Lesart zum Beginn des Zahlungsverbots an einem Tag; Insolvenzverfahren natürlicher Personen siehe AP 14. *Ursprünglicher Plan:* Insolvenzordnung (Zahlungsunfähigkeit § 66,
+  Überschuldung § 67, Antragspflicht § 69, Sanierungsplan §§ 140 ff, Sanierungsverfahren mit
+  Eigenverwaltung §§ 169 ff), GmbHG § 25 Abs 3, Unternehmensreorganisationsgesetz (Eigenmittelquote und
+  fiktive Schuldentilgungsdauer), Eigenkapitalersatz-Gesetz. *Lieferung:* Fall „Wann muss die
+  Geschäftsführerin zum Gericht?“.
+- ~~**AP 25 — Personengesellschaften, Verein, Genossenschaft, AG:**~~ Erledigt (`ABGB/Gesellschaft.lean`, `AktG/Grundzuege.lean`, `Faelle/Kommanditgesellschaft.lean`, `Fragen/Gesellschaften.lean`, `GenG/Genossenschaft.lean`, `UGB/Personengesellschaften.lean`, `VerG/Organe.lean`). Offen: Vorstand und Aufsichtsrat der Genossenschaft, Gründung der AG im Einzelnen, Kapitalmaßnahmen, Hauptversammlungsablauf und Anfechtung, GmbH & Co KG, stille Gesellschaft, Auseinandersetzung der GesbR (§§ 1200 ff), Sondervertreter im Verein (§ 25). *Ursprünglicher Plan:* ABGB-Gesellschaft (§§ 1175 ff),
+  OG und KG (UGB §§ 105 ff, 161 ff: Haftung des Kommanditisten), Vereinsgesetz-Rest, Kernstücke des
+  Aktiengesetzes (318) und des Genossenschaftsgesetzes.
+
+### Ring 4 — Weitere Gebiete (seit 4. 12. 2026)
+
+Harald will nach AP 25 weitere neue Gebiete in die Breite aufmachen, wieder je Paket ein
+Sonnet-Subagent nach `PAKET.md`, seriell: ein Paket nach dem anderen, nach jedem Paket Commit. Die Paragraphenlisten sind Kandidaten aus dem
+Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket prüfen, was schon modelliert ist (`grep -rl`), und
+nur Neues anlegen.
+
+- ~~**AP 26 — Schadenersatz & Haftung (ABGB, EKHG):**~~ Erledigt (`ABGB/HaftungDritte.lean`, `ABGB/Schadenersatz.lean`, `EKHG/Haftung.lean`, `Faelle/HundUndFahrrad.lean`, `Fragen/Schadenersatz.lean`). Offen: Nicht modelliert: § 1295 Abs 2, § 1323, § 1327 (Tötung), Schmerzengeldbemessung, Verjährungsunterbrechung (§§ 1494 ff), mehrere Schädiger (§ 1302), Deliktsfähigkeit (§ 1308), Dienstnehmerhaftung (DHG), Produkthaftung (PHG), EKHG §§ 6, 9a, 10 bis 14, § 11, Höchstbeträge für Busse, LKW und Gefahrgut (§ 15 Abs 3 Z 2 und 3, § 16 Abs 1 Z 2), Eisenbahn im Einzelnen, Reihenfolge Mitverschulden und Höchstbetrag (offen, Issue-Entwurf), § 1489 Höchstfrist bei später Kenntnis (offen, Issue-Entwurf), § 9 Abs 2 EKHG Ausweichen vor Tieren (jähes Verreißen: Anwendung von Materialien und OGH, Issue #13; Bremsen, Anhalten und andere Verläufe Einzelfall), § 3 EKHG (beförderte Personen). *Ursprünglicher Plan:* Verschulden und Rechtswidrigkeit (§§ 1293 bis
+  1297), Beweislast (§ 1296, § 1298), Mitverschulden (§ 1304), Gehilfenhaftung (§§ 1313a, 1315),
+  Tierhalter (§ 1320), Wegehalter (§ 1319a), Gebäude (§ 1319), Schmerzengeld (§ 1325), Verjährung
+  (§ 1489). EKHG: Gefährdungshaftung (§§ 1, 5), Ausschluss bei unabwendbarem Ereignis (§ 9),
+  Mitverschulden (§ 7), Haftungshöchstbeträge (§ 15). *Lieferung:* Fall 4.3 „Der Hund und das Fahrrad“
+  oder ähnlich (Gruppe 4).
+- ~~**AP 27 — Erwachsenenschutz & Patientenverfügung (ABGB, PatVG):**~~ Erledigt (`ABGB/Erwachsenenschutz.lean`, `ABGB/ErwachsenenschutzBehandlung.lean`, `Faelle/Vorsorge.lean`, `Fragen/Erwachsenenschutz.lean`, `PatVG/Patientenverfuegung.lean`). Offen: Nicht modelliert: Erwachsenenvertreter-Verfügung (§ 244), Gerichtsverfahren, Berichts- und Rechnungslegung (§ 259), Entschädigung (§ 276), Kuratel (§§ 277 ff), Vertretung vor Gericht bei gewählter Vertretung (§ 265), Registrierung im ÖZVV im Einzelnen (ErwSchVG), Ersetzung der Zustimmung durch das Gericht (§ 254 Abs 2), Übergangsrecht § 1503 Abs 27, PatVG §§ 12 bis 14d (Behandlungssituation, Register, ELGA), § 7 Abs 5 PatVG Zeitpunkt des Verlusts der Entscheidungsfähigkeit (offen, Issue-Entwurf). *Ursprünglicher Plan:* Vorsorgevollmacht (§§ 260 ff),
+  gewählte, gesetzliche und gerichtliche Erwachsenenvertretung (§§ 264 ff, 268 ff, 271 ff),
+  Entscheidungsfähigkeit (§ 24), Wirkungsbereich und Dauer (§ 246, Erneuerung), medizinische Behandlung
+  (§§ 252 ff), Registrierung im ÖZVV. PatVG: verbindliche und andere Patientenverfügung (§§ 4 ff,
+  8), Errichtung, Geltungsdauer (§ 7). *Lieferung:* Fall 1.6 (Gruppe 1).
+- ~~**AP 28 — Strafprozess für Beschuldigte und Opfer (StPO):**~~ Erledigt (`Faelle/RaufereiDiversion.lean`, `Fragen/Strafprozess.lean`, `StPO/Beendigung.lean`, `StPO/Diversion.lean`, `StPO/Haft.lean`, `StPO/Rechte.lean`). Offen: Haftverhandlung und Höchstdauer der Untersuchungshaft (§§ 176, 178), Hausarrest (§ 173a), gelindere Mittel im Einzelnen, Tatbegehungs-Haftgründe lit a bis d, §§ 206 bis 209 im Einzelnen, Ermittlungsverfahren (§§ 193 bis 195), Nichtigkeitsbeschwerde und Berufung am Bezirksgericht im Übrigen, Fristberechnung der StPO (§ 84), Prozessbegleitung (§ 66b), Verfahrenshilfe (§§ 61 bis 63), Zuständigkeit nach Deliktskatalog (§§ 30, 31 Abs 2, Abs 3 Z 2 bis 7, Abs 4 Z 2, 3), Jugendstrafsachen, Einstellung nach § 192 (nur als Parameter gemeldet), Rechtsmittel gegen Urteile des Bezirksgerichts bei abwesendem Angeklagten (§ 463). Review vom 4. 12. 2026 eingearbeitet (`reviews/2026-12-04-ap28-ap29.md`); der Haftantrag (`Haftlage.antrag`) hat weiterhin den Default `true`. *Ursprünglicher Plan:* Beschuldigtenrechte (§§ 49, 50, 58, 59),
+  Opferrechte und Privatbeteiligung (§§ 65 bis 67), Diversion (§§ 198 bis 209: Voraussetzungen,
+  Geldbetrag, gemeinnützige Leistungen, Probezeit), Festnahme und Untersuchungshaft (§§ 170, 173, 174,
+  175: Haftgründe, Fristen), Einstellung (§§ 190, 191), Rechtsmittelfristen (§§ 284, 294, 466).
+  *Lieferung:* Fall 6.5 (Gruppe 6).
+- ~~**AP 29 — Gewaltschutz & Polizei (SPG, EO, WaffG):**~~ Erledigt (`EO/Gewaltschutz.lean`, `Faelle/StreitInDerWohnung.lean`, `Fragen/Gewaltschutz.lean`, `SPG/Betretungsverbot.lean`, `SPG/Normverdeutlichung.lean`, `WaffG/Vorlaeufig.lean`, `WaffG/Waffenverbot.lean`). Offen: Voraussetzungen im Einzelnen (gefährlicher Angriff § 16 SPG, bestimmte Tatsachen, Unzumutbarkeit) sind Parameter; nicht modelliert: Pflichten bei der Anordnung (§ 38a Abs 2 Z 1 bis 5, Abs 4, 6), Aufhebung nach Abs 7 Satz 2, Rechtsschutz (§ 88 SPG), § 382e Abs 3 EO (zusätzliche Befristung), § 382a, § 382g bis § 382i EO, § 391 EO, § 12 Abs 2, 6 und 8 WaffG, § 13 Abs 1 Z 1 und 2, Abs 3. Offene Rechtsfragen (Issue-Entwürfe in `paket/tmp-review-ap28-ap29/issues.md`): Ende des vorläufigen Waffenverbots bei vorzeitiger Aufhebung des Betretungsverbots (§ 13 Abs 4 WaffG, § 38a Abs 7 SPG), § 33 Abs 2 AVG bei § 12 Abs 4 und 5 WaffG, Berechnung der Fünftagefrist des § 382f Abs 4 EO, Obergrenze bei Zurückziehung des Antrags (§ 38a Abs 10 Satz 2 SPG). Weitere Gewaltschutzbereiche (§ 107a StGB, § 38 SPG Wegweisung, § 49e SPG, Sicherheitsgebühren) fehlen. *Ursprünglicher Plan:* Betretungs- und Annäherungsverbot (§ 38a SPG:
+  Dauer, Verlängerung, Gewaltpräventionsberatung), einstweilige Verfügungen zum Schutz vor Gewalt
+  (§§ 382b bis 382e EO), vorläufiges Waffenverbot (§ 13 WaffG), Wegweisung, Meldepflichten.
+- ~~**AP 30 — Urheber-, Bild- und Medienrecht (UrhG, MedienG, ECG):**~~ Erledigt (`ECG/Informationspflichten.lean`, `Faelle/Wanderblog.lean`, `Fragen/Urheberrecht.lean`, `MedienG/Entschaedigung.lean`, `MedienG/Gegendarstellung.lean`, `MedienG/Impressum.lean`, `UrhG/Bildnis.lean`, `UrhG/Nutzung.lean`, `UrhG/Schutzdauer.lean`, `UrhG/Werk.lean`). Offen: Nicht modelliert: Verwertungsrechte und Urheberpersönlichkeitsrecht (§§ 14 ff, 19 ff UrhG), Werke zweiter Hand und Miturheber (§§ 5, 11), Film- und Lieferungswerke (§§ 62, 63), Übergangsrecht der Schutzfristen (§ 66), Vergütungen (§ 42b), freie Werknutzungen für Forschung, Kulturerbe und weitere Unterrichtszwecke (§ 42 Abs 2, 3, 7, § 42g), Regelbeispiele und Parodie in § 42f, Rechtsfolgen und Ansprüche (§§ 81 ff UrhG), Impressum Art und Weise der Veröffentlichung (§ 24 Abs 2 bis 5, § 25 Abs 1), Form der Gegendarstellung (§ 13 Abs 2 bis 8) und gerichtliches Verfahren (§§ 14 ff MedienG), weitere Entschädigungstatbestände (§§ 7 bis 7c), ECG §§ 6 ff, §§ 13 ff (Verantwortlichkeit), DSGVO beim Bildnis. Offene Rechtsfrage: Fristende der Zweimonatsfrist des § 11 Abs 1 Z 10 MedienG nach § 902 ABGB (Annahme, kein Rechtssatz gesucht). *Ursprünglicher Plan:* Werk und Urheber (§§ 1, 10), Dauer
+  (§§ 60 ff), Lichtbild (§ 74), Bildnisschutz (§ 78), Privatkopie (§ 42), Zitat (§ 42f), freie
+  Werknutzungen im Unterricht; Impressum und Offenlegung (§§ 24, 25 MedienG), Informationspflichten des
+  Diensteanbieters (§ 5 ECG), Gegendarstellung (§§ 9 ff MedienG).
+- ~~**AP 31 — Zivilprozess & Gerichtskosten (JN, ZPO, GGG):**~~ Erledigt (`Faelle/Werklohnklage.lean`, `Fragen/Zivilprozess.lean`, `GGG/Pauschalgebuehr.lean`, `JN/Zustaendigkeit.lean`, `ZPO/Kosten.lean`, `ZPO/Verfahrensgang.lean`, `ZPO/Verfahrenshilfe.lean`). Offen: Nicht modelliert: Tarifpost 2 und 3 (Rechtsmittelgebühren), relative Anwaltspflicht (§ 29 ZPO), Fristende an Samstag, Sonntag, Feiertag (§ 126 Abs 2 ZPO) und Hemmung der Notfristen (§ 222 ZPO), Handelsgerichte (§ 51 JN), Zahlungsauftrag, Gerichtsstandsklauseln mit Verbrauchern (KSchG § 14), § 55 JN Zusammenrechnung, Kostentarife (RATG, AHK), Verfahrenshilfe im Einzelnen (§§ 66 bis 70). Offene Rechtsfragen (Issue-Entwürfe): Kostenteilung nach § 43 Abs 1 ZPO (Saldierung oder Kompensation), § 43 Abs 2 ZPO zweiter Fall, § 27 Abs 2 ZPO im Rechtsmittelverfahren, Zuschlag der Anm. 13 zu Tarifpost 1 GGG. *Ursprünglicher Plan:* Zuständigkeit des Bezirksgerichts
+  (§ 49 JN, Wertgrenze), Gerichtsstand (§§ 65 ff, 87 ff), Anwaltspflicht (§ 27 ZPO), Mahnverfahren
+  (§§ 244 ff ZPO), Kostenersatz (§§ 41, 43 ZPO), Verfahrenshilfe (§§ 63 ff ZPO), Berufungsfrist und
+  Bagatellberufung (§§ 464, 501 ZPO), Pauschalgebühr (GGG TP 1). *Lieferung:* Fall 7.4 (Gruppe 7).
+- ~~**AP 32 — Versicherungsvertrag & Pauschalreise (VersVG, PRG):**~~ Erledigt (`Faelle/UrlaubKreta.lean`, `Fragen/VersicherungReise.lean`, `PRG/Begriff.lean`, `PRG/Gewaehrleistung.lean`, `PRG/Preis.lean`, `PRG/Ruecktritt.lean`, `VersVG/Beendigung.lean`, `VersVG/Obliegenheit.lean`, `VersVG/Praemienverzug.lean`). Offen: Nicht modelliert: § 9 PRG (Rechte bei Preiserhöhung über 8 vH und erheblicher Änderung), § 11 Abs 5 und 6 Satz 2 und 3 (andere Vorkehrungen, Rückbeförderung), § 12 Abs 4 Satz 1 und Abs 5 (Haftungsgrenzen, Fluggastrechte-VO), Höhe des Schadenersatzes und der entgangenen Urlaubsfreude, Insolvenzabsicherung und Verbundene Reiseleistungen (§§ 15 ff PRG), VersVG: Anzeigepflicht und Gefahrerhöhung, Verjährung (§ 12 VersVG, ab 1. Juni 2027 neue Fassung), Fernabsatz-Versicherungen (FAGG §§ 13a, 18b, 18c), Sparten (Haftpflicht, Kfz, Rechtsschutz), Beweislast; § 902/903 ABGB (Fristende) nur als Rechenregel. Offene Rechtsfragen (Issue-Entwürfe, Review 4. 12. 2026): Kündigungszwang des § 6 Abs 1 VersVG bei Kenntnis erst nach dem Versicherungsfall (RS0080523, Reichweite über die Führerscheinklausel hinaus), Mitverschulden und Preisminderung (§ 12 Abs 2 Satz 3 PRG), Wirkung der Rücktrittsfiktion des § 38 Abs 1 Satz 2 VersVG bei späterer Zahlung, Zulässigkeitsvoraussetzung des § 8 Abs 1 Satz 2 PRG. *Ursprünglicher Plan:* Obliegenheiten (§ 6 VersVG),
+  Prämienverzug (§§ 38, 39), Kündigung (§ 8, § 96), Rücktritt (§ 5c); PRG: Begriff (§ 2), Preisänderung
+  (§ 8), Rücktritt vor Reisebeginn (§ 10), Gewährleistung und Preisminderung (§§ 11, 12).
+- ~~**AP 33 — Unlauterer Wettbewerb, Marken & Vergabe (UWG, MSchG, BVergG):**~~ Erledigt (`BVergG/Direktvergabe.lean`, `BVergG/Schwellenwerte.lean`, `BVergG/Zuschlag.lean`, `Faelle/Sonnenbrot.lean`, `Fragen/Wettbewerb.lean`, `MarkSchG/Schutz.lean`, `MarkSchG/Verletzung.lean`, `UWG/Ansprueche.lean`, `UWG/Geschaeftspraktik.lean`). Offen: UWG: §§ 2a, 3, 4, 10, 13, 21 ff., Abs 3 und 5 des § 2 (Verwechslungsgefahr, Verhaltenskodex, Umweltaussagen), Inhalt der einzelnen Anhangsziffern. MSchG: Registrierungsverfahren, Widerspruch, § 10 Abs 2a bis 6, Lizenzen, Unionsmarke. BVergG: Verfahrenswahl im Ober- und Unterschwellenbereich (§§ 31 ff.), Eignung und Zuschlagskriterien, Rechtsschutz, Wettbewerbe, Sektoren- und Konzessionsvergabe, Verhältnis der Anhang-XVI-Schwelle zu § 12 Abs 1 Z 1, Lose bei Dienstleistungen (§ 16 BVergG). Offene Rechtsfragen (Issue-Entwürfe, Review 4. 12. 2026): Reichweite des Entlastungsbeweises bei § 7 UWG (RS0078856), schwarze Liste und § 1 Abs 1 Z 2 UWG (Relevanzprüfung), Gratis-Kaffee-Kopplung als Z 20 des Anhangs, Verhältnis von § 13 Abs 5 zu §§ 14, 15 BVergG bei Teilung von Aufträgen. *Ursprünglicher Plan:* Generalklausel und
+  irreführende Geschäftspraktiken (§§ 1, 2 UWG), schwarze Liste (Anhang), Markenschutz und
+  Verletzung (§§ 10, 10a MSchG), Schwellenwerte und Direktvergabe (§§ 12, 46 BVergG 2018).
+  *Lieferung:* Fall 5.6 (Gruppe 5).
+
+### Ring 5 — Weitere Alltagsgebiete (seit 4. 12. 2026)
+
+Harald hat nach Ring 4 zehn weitere Gebiete genannt. Ablauf wie bei Ring 4: je Paket ein
+Sonnet-Subagent nach `PAKET.md`, seriell, nach jedem Paket Commit; danach Review aller Pakete.
+Die Paragraphenlisten sind Kandidaten aus dem Gedächtnis; maßgeblich ist das RIS. Vor jedem Paket
+prüfen, was schon modelliert ist, und nur Neues anlegen.
+
+- ~~**AP 34 — Testament & Verlassenschaftsverfahren (ABGB, AußStrG):**~~ Erledigt (`ABGB/Erbantritt.lean`, `ABGB/TestamentForm.lean`, `ABGB/TestamentVermaechtnis.lean`, `ABGB/TestamentWiderruf.lean`, `AussStrG/Verlassenschaftsverfahren.lean`, `Faelle/HermannsTestament.lean`, `Fragen/Testament.lean`). Offen: Nicht modelliert: § 713 Abs 1 Satz 2 und 3 und § 715 ABGB (Teilverfügung, unklare Reihenfolge), §§ 581, 582 gibt es im RIS nicht; Notariatsordnung (§§ 67, 70 bis 75 NO) nur als Parameter; AußStrG §§ 146 bis 152, 155, 156, 159, 160, 162, 163, 166 bis 176, 179 bis 189 (Gläubigerkonvokation, Erbteilungsübereinkommen, Absonderung, Rechtsmittel); Erbvertrag und Vermächtnisse jenseits §§ 647 bis 653; Kürzung von Vermächtnissen bei Überschuldung. *Ursprünglicher Plan:* Formen der letztwilligen
+  Verfügung (§§ 577 bis 583 ABGB: eigenhändig, fremdhändig mit drei Zeugen, Nottestament, Zeugen),
+  Widerruf (§§ 713 ff), Vermächtnis (§§ 647 ff), Erbantrittserklärung bedingt/unbedingt (§§ 799 ff),
+  Einantwortung (§ 797), Verlassenschaftsverfahren (AußStrG §§ 143 ff: Todesfallaufnahme,
+  Verlassenschaft ohne Abhandlung bei geringem Wert § 153, Überlassung an Zahlungs statt § 154,
+  Inventar § 165). Nicht doppelt: `ABGB/Erbrecht`, `ABGB/Testierfaehigkeit`, `ABGB/Erbunwuerdigkeit`.
+  *Lieferung:* Fall 1.7.
+- ~~**AP 35 — Lohnsteuer & Arbeitnehmerveranlagung (EStG):**~~ Erledigt (`EStG/Belastung.lean`, `EStG/Lohnsteuer.lean`, `EStG/Sonderausgaben.lean`, `EStG/Sonderzahlungen.lean`, `EStG/Veranlagung.lean`, `EStG/Werbungskosten.lean`, `Faelle/Arbeitnehmerveranlagung.lean`, `Fragen/Lohnsteuer.lean`). Offen: Lohnsteuertarif des Arbeitgebers (§ 66) und Lohnzettel; Verlustausgleich; Abs 4 bis 8 des § 67 im Einzelnen (BUAG, Vergleichssummen, Nachzahlungen); § 18 Abs 1 Z 1 bis 4 und Z 8 bis 11 im Einzelnen; Pendlerverordnung (Zumutbarkeit, Entfernung); Telearbeitspauschale (§ 26 Z 9); Durchschnittssätze (§ 17); Behinderung: Grad und Bescheinigung; Fristberechnung nach der BAO. *Ursprünglicher Plan:* Pflicht- und Antragsveranlagung (§ 41),
+  Sonderzahlungen und Jahressechstel (§ 67 Abs 1 und 2), Werbungskosten und Pauschale (§ 16, § 16
+  Abs 3), Pendlerpauschale und Pendlereuro (§ 16 Abs 1 Z 6, § 33 Abs 5 Z 4), Sonderausgaben (§ 18),
+  außergewöhnliche Belastung und Selbstbehalt (§§ 34, 35), Frist für die Antragsveranlagung (fünf
+  Jahre). Nicht doppelt: `EStG/Tarif`, `EStG/Absetzbetraege`. *Lieferung:* Fall 2.6.
+- ~~**AP 36 — Aufenthalt & Rot-Weiß-Rot-Karte (NAG, AuslBG):**~~ Erledigt (`AuslBG/Punkte.lean`, `Faelle/Elektrikerin.lean`, `Fragen/Aufenthalt.lean`, `NAG/DauerFamilie.lean`, `NAG/RWRKarte.lean`, `NAG/Titel.lean`, `NAG/Voraussetzungen.lean`). Offen: NAG: §§ 42 (Blaue Karte EU), 43, 43c, 47 ff., 58 ff. (Aufenthaltsbewilligungen), Quote (Niederlassungsverordnung), Integrationsvereinbarung (IntG Module 1 und 2), Rückstufung (§ 28), Erlöschen. AuslBG: Fachkräfteverordnung (Mangelberufe), §§ 4, 4b (Arbeitsmarktprüfung, § 4 Abs 1), § 20d/20e Verfahren, §§ 12d, 12e (Stammmitarbeiter, Grenzgänger), Beschäftigungsbewilligung, Kollektivvertrags-Mindestentgelte. Zu prüfen durch Fachleute: Auslegung der Anlage A (Berufserfahrung in Österreich 10 Punkte je Halbjahr; B1 bei Deutsch/Englisch), Altersgrenzen als vollendete Lebensjahre, Rundung der halben Anrechnung bei § 45 Abs 2. *Ursprünglicher Plan:* Aufenthaltstitel (§ 8 NAG), allgemeine
+  Voraussetzungen (§ 11 NAG, Unterhaltsmittel nach ASVG-Richtsatz), Gültigkeitsdauer und Verlängerung
+  (§§ 20, 24), Rot-Weiß-Rot-Karte und RWR-Karte plus (§§ 41, 41a NAG), Daueraufenthalt EU (§ 45),
+  Familienzusammenführung (§ 46); AuslBG: Punktesystem für besonders Hochqualifizierte, Fachkräfte in
+  Mangelberufen und sonstige Schlüsselkräfte (§§ 12 bis 12c, Anlagen A bis C), Mindestentgelt.
+  *Lieferung:* Fall 7.5.
+- ~~**AP 37 — Sozialhilfe & Wohnbeihilfe (SH-GG, Landesrecht):**~~ Erledigt (`Faelle/Alleinerziehend.lean`, `Fragen/Sozialhilfe.lean`, `SHGG/Anrechnung.lean`, `SHGG/Bezugsberechtigung.lean`, `SHGG/Hoechstsaetze.lean`, `SOHAG/Anrechnung.lean`, `SOHAG/Richtsaetze.lean`, `Sozialhilfe.lean`, `WMG/Anrechnung.lean`, `WMG/Mietbeihilfe.lean`, `WMG/Mindeststandards.lean`, `WWBG/Wohnbeihilfe.lean`). Offen: Sieben Länder (Bgld, Ktn, NÖ, Sbg, Stmk, Tirol, Vbg) und Wohnbeihilfe in anderen Ländern; Netto-Ausgleichszulagenrichtsatz als Basiswert des SH-GG aus der Kundmachung; Haushaltsgemeinschaft und Bedarfsgemeinschaft im Einzelnen; Einsatz der Arbeitskraft, Sanktionen (§ 9 SH-GG); Ausnahme von der Deckelung (20 Prozent je Person); Wohnbeihilfe bei Wohnungen über der angemessenen Fläche und der aktuelle Wiener Richtwert; Anrechnung von Vermögen über dem Freibetrag. *Ursprünglicher Plan:* Sozialhilfe-Grundsatzgesetz
+  (Höchstsätze § 5, Anrechnung von Einkommen und Vermögen § 7, Schonvermögen), Ausführung in zwei
+  Ländern (etwa Wien: WMG; Steiermark oder Oberösterreich: Sozialhilfegesetz), Wohnbeihilfe in Wien
+  (WWFSG: zumutbarer Wohnungsaufwand, anrechenbare Fläche). Länderauswahl nach Muster
+  `Jugendschutz.lean` (`none`, wo nicht modelliert). *Lieferung:* Fall 2.7.
+- ~~**AP 38 — Tierhaltung & Hunde (TSchG, Landesrecht):**~~ Erledigt (`Faelle/RottweilerImOrtsbereich.lean`, `Fragen/Hunde.lean`, `HAG/Hundeabgabe.lean`, `Hundehaltung.lean`, `NOeHHG/Fuehren.lean`, `NOeHHG/Gefaehrlichkeit.lean`, `TSchG/Hundehaltung.lean`, `TSchG/Tierquaelerei.lean`, `WrTHG/Hundefuehrschein.lean`, `WrTHG/Leinenpflicht.lean`, `WrTHG/Strafen.lean`). Offen: Weitere sieben Länder (Hundehaltung, Listenhunde); Wiener Hundeführschein-Verordnung (welche Hunde), Hundezonen-Verordnungen, Wiener Hundeabgabe-Verordnung (tatsächliche Beträge) und Valorisierung ab 2027 (§ 3 Abs 2 HAG); NÖ Hundehalte-Sachkundeverordnung und die authentischen Interpretationen; TSchG Verordnung zu § 13 Abs 4 (Ausnahmen, Anerkennung), §§ 6, 7, 39 (Tötung, Eingriffe, Tierhalteverbot), Zuchtkatzen; Auslegung der Verdoppelung der Hundeabgabe für Hunde nach § 5a (je Hund oder für alle, kein Beleg gefunden). *Ursprünglicher Plan:* Tierquälerei und Haltungspflichten (§§ 5, 13
+  TSchG), Kennzeichnung und Registrierung von Hunden (§ 24a TSchG), Hundehaltung im Landesrecht
+  (Wien: Tierhaltegesetz mit Hundeführschein für Listenhunde, Leinen- und Maulkorbpflicht;
+  Niederösterreich: Hundehaltegesetz, auffällige Hunde), Hundeabgabe (Wien). Nicht doppelt:
+  § 1320 ABGB in `ABGB/HaftungDritte`. *Lieferung:* Fall 6.7.
+- ~~**AP 39 — Arbeitskräfteüberlassung (AÜG):**~~ Erledigt (`AUeG/Begriff.lean`, `AUeG/Entgelt.lean`, `AUeG/Grenzueberschreitend.lean`, `AUeG/Haftung.lean`, `AUeG/Pflichten.lean`, `AUeG/Vereinbarung.lean`, `Faelle/Leiharbeit.lean`, `Fragen/Leiharbeit.lean`). Offen: Verwaltungsstrafen (§ 22 AÜG), Gewerbe und Meldepflichten (§ 17), Aufzeichnungen (§ 13), Verordnungen nach § 15 (Höchstanteile, Höchstdauer, Staaten), Überlasserverpflichtungen zur Weiterbildung (§ 12 Abs 5), Arbeitnehmerschutz im Einzelnen (§ 6a), Betriebspensionen im Einzelnen (§ 10 Abs 1a Satz 2 bis 5), Vergleichbarkeit nach § 10 Abs 4, Subüberlassung, Konzernprivileg (§ 1), Entsendung (LSD-BG), kollektivvertragliche Entgelte der Zeitarbeit. *Ursprünglicher Plan:* Begriff (§ 3), Entgelt und Vergleichbarkeit mit dem
+  Beschäftigerbetrieb (§ 10), Vereinbarungen (§ 11), Mitteilungspflichten (§ 12), Fürsorgepflichten
+  des Beschäftigers (§ 6), Haftung des Beschäftigers (§ 14), grenzüberschreitende Überlassung im
+  Überblick. *Lieferung:* Fall 2.8.
+- ~~**AP 40 — Verbandsverantwortlichkeit (VbVG):**~~ Erledigt (`Faelle/Geruest.lean`, `Fragen/Verband.lean`, `VbVG/Geldbusse.lean`, `VbVG/Ruecktritt.lean`, `VbVG/Verantwortlichkeit.lean`). Offen: Finanzvergehen (§ 28a FinStrG, eigene Bemessung der Geldbuße), Rechtsnachfolge und Verjährung (§§ 10, 11 VbVG), Verfahren (§§ 12 ff, 22 VbVG), Weisungen und Maßnahmen (§ 8), Widerruf der Nachsicht (§ 9), Vorgehen nach § 18, Zusammenspiel mit Haftung der GmbH-Organe und mit Verwaltungsstrafen. *Ursprünglicher Plan:* Verband (§ 1), Entscheidungsträger und Mitarbeiter
+  (§ 2), Zurechnung (§ 3 Abs 2 und 3), Verbandsgeldbuße in Tagessätzen (§ 4: Zahl nach Strafdrohung,
+  Höhe nach Ertragslage, Höchstbetrag), Milderung und Erschwerung (§ 5), bedingte Nachsicht (§§ 6, 7),
+  Diversion (§ 19). *Lieferung:* Fall 5.7.
+- ~~**AP 41 — Energie & Strom (ElWOG bzw. ElWG, ggf. EAG):**~~ Erledigt (`ElWG/Eigenerzeugung.lean`, `ElWG/Lieferung.lean`, `ElWG/Versorgung.lean`, `Faelle/Stromvertrag.lean`, `Fragen/Strom.lean`). Offen: ElWG: § 21 Abs 1 Satz 2, Abs 4, 7 und 8 (Preisgleitklauseln, Vertragsende nach Widerspruch, Berichte), §§ 22, 23 (dynamische Preise, Aggregierung), 27 (Vergleichsinstrument), 29 (Prepayment), 32, 33 (Auffangversorgung nach Lieferantenausfall), 35 bis 40 (Beratungsstellen, gestützter Preis), 49 bis 60 (intelligente Messgeräte, Daten), 67, 69, 71, 72 (Bürgerenergiegemeinschaft, Lieferantenverpflichtungen, Messung), 75a (Versorgungsinfrastrukturbeitrag), Netzzugang und Netzanschluss (§§ 84 ff), Netzentgelte; EAG: Förderungen (Marktprämie, Investitionszuschuss), Bürgerenergie im Einzelnen; ElWOG 2010 nicht mehr geltend, Übergangsrecht nicht modelliert. *Ursprünglicher Plan:* im RIS prüfen, welches Gesetz gilt (das
+  neue Elektrizitätswirtschaftsgesetz löst das ElWOG 2010 ab); Grundversorgung, Abschaltung bei
+  Zahlungsverzug (Mahnung, Fristen), Preisänderung und Kündigungsrecht, Wechsel des Lieferanten,
+  Energiegemeinschaften, Netzbereitstellung und Eigenerzeugung (PV). *Lieferung:* Fall 3.5.
+- ~~**AP 42 — Waffenbesitzkarte & Waffenpass (WaffG):**~~ Erledigt (`Faelle/Jungjaeger.lean`, `Fragen/Waffen.lean`, `WaffG/Anzahl.lean`, `WaffG/Dokumente.lean`, `WaffG/Kategorien.lean`, `WaffG/Registrierung.lean`, `WaffG/Verlaesslichkeit.lean`). Offen: Prognose nach § 8 Abs 1 und Rechtfertigung/Bedarf sind Parameter; nicht modelliert: § 17 Abs 3a bis 3c, § 21 Abs 1a Satz 2 und Abs 3 Satz 2 (Vermerk bis 25), § 20 Abs 3 bis 5 (EU-Wohnsitz, Feuerwaffenpass), § 23 Abs 2c, § 41 (Gutachten), § 41b bis 41e, § 33 für juristische Personen, Munition in großem Umfang (§ 16), § 12 Abs 2, 6, 8 und § 13 (andere Pakete) und das Strafrecht der §§ 50 ff. *Ursprünglicher Plan:* Kategorien (§§ 17 bis 19, 30 ff), Verlässlichkeit
+  (§ 8), Mindestalter (§ 11), Waffenbesitzkarte und Waffenpass (§§ 20, 21), Rechtfertigung und Bedarf
+  (§ 22), Anzahl der Waffen (§ 23), Überprüfung der Verlässlichkeit (§ 41a; ein § 25 gibt es nicht mehr), Registrierung Kategorie C
+  (§ 33), Führen und Verwahren (§§ 7, 15, 16; ein § 16b gibt es nicht). Nicht doppelt: `WaffG/Waffenverbot`, `WaffG/Vorlaeufig`.
+  *Lieferung:* Fall 6.8.
+- ~~**AP 43 — Fischerei (Landesrecht):**~~ Erledigt (`Faelle/Angelurlaub.lean`, `Fischerei.lean`, `Fragen/Fischerei.lean`, `NOeFischG/Fischereirecht.lean`, `NOeFischG/Fischerkarte.lean`, `OoeFischG/Legitimation.lean`, `OoeFischG/Schonzeit.lean`). Offen: Kärnten (K-FG) und die übrigen sieben Länder; Verordnungen zu Schonzeiten und Brittelmaßen (NÖ: Verordnung der Landesregierung, OÖ: Fischereiordnungen/Verordnung nach § 30); Abgabenhöhen; Pacht und Reviere (NÖ §§ 19 bis 24, OÖ §§ 5 bis 9); Fischereischutzorgane. Mindestalter der NÖ-Fischerkarte ist im Gesetz nicht geregelt (Frage an Fachleute: Unmündige und eigene Fischerkarte, § 9 Abs 4 mit § 11 Abs 1). *Ursprünglicher Plan:* Fischereigesetze zweier bis dreier Länder (etwa Niederösterreich,
+  Oberösterreich, Kärnten): Fischerkarte und Gastfischerkarte, Prüfung, Fischereirecht und
+  Fischereiberechtigter, Schonzeiten und Brittelmaße (meist Verordnung), Mindestalter. Länderauswahl
+  nach Muster `Jugendschutz.lean`. *Lieferung:* Fall 4.5.
+

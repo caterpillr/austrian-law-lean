@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.ABGB.Geschaeftsfaehigkeit
 import AustrianLawLean.ABGB.Name
 
@@ -730,51 +731,10 @@ def Lage.bewilligbar (l : Lage) : Wertung :=
 
 /-! ## Sätze: Monotonie, Verhaltenserhalt und Exaktheit (AP 177) -/
 
-/-- Hilfsfunktion: Ersetzt `Wertung.offen` durch `w`, lässt entschiedene Wertungen unverändert. -/
-private def entscheideWertung (v w : Wertung) : Wertung :=
-  match v with
-  | .offen => w
-  | _ => v
-
-private theorem entscheideWertung_verfeinert (v w : Wertung) :
-    Wertung.Verfeinert v (entscheideWertung v w) := by
-  cases v <;> simp [entscheideWertung, Wertung.Verfeinert]
-
-private theorem entscheideWertung_ne_offen (v w : Wertung) (hw : w ≠ .offen) :
-    entscheideWertung v w ≠ .offen := by
-  cases v <;> simp [entscheideWertung, hw]
-
-private theorem entscheideWertung_ofBool (b : Bool) (w : Wertung) :
-    entscheideWertung (Wertung.ofBool b) w = Wertung.ofBool b := by
-  cases b <;> rfl
-
-private theorem entscheideWertung_und_ja (a b : Wertung) :
-    entscheideWertung (Wertung.und a b) .ja =
-      Wertung.und (entscheideWertung a .ja) (entscheideWertung b .ja) := by
-  cases a <;> cases b <;> rfl
-
-private theorem entscheideWertung_und_nein (a b : Wertung) :
-    entscheideWertung (Wertung.und a b) .nein =
-      Wertung.und (entscheideWertung a .nein) (entscheideWertung b .nein) := by
-  cases a <;> cases b <;> rfl
-
-private theorem entscheideWertung_oder_ja (a b : Wertung) :
-    entscheideWertung (Wertung.oder a b) .ja =
-      Wertung.oder (entscheideWertung a .ja) (entscheideWertung b .ja) := by
-  cases a <;> cases b <;> rfl
-
-private theorem entscheideWertung_oder_nein (a b : Wertung) :
-    entscheideWertung (Wertung.oder a b) .nein =
-      Wertung.oder (entscheideWertung a .nein) (entscheideWertung b .nein) := by
-  cases a <;> cases b <;> rfl
-
-private theorem entscheideWertung_nicht_ja (a : Wertung) :
-    entscheideWertung (Wertung.nicht a) .ja = Wertung.nicht (entscheideWertung a .nein) := by
-  cases a <;> rfl
-
-private theorem entscheideWertung_nicht_nein (a : Wertung) :
-    entscheideWertung (Wertung.nicht a) .nein = Wertung.nicht (entscheideWertung a .ja) := by
-  cases a <;> rfl
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
+  (entscheideWertung entscheideWertung_verfeinert entscheideWertung_ne_offen entscheideWertung_ofBool
+   entscheideWertung_und_ja entscheideWertung_und_nein entscheideWertung_oder_ja entscheideWertung_oder_nein
+   entscheideWertung_nicht_ja entscheideWertung_nicht_nein)
 
 private theorem isEmpty_append {α : Type} (xs ys : List α) :
     (xs ++ ys).isEmpty = (xs.isEmpty && ys.isEmpty) := by

@@ -31,15 +31,6 @@ Abgefragt mit `ris.py judikatur "StVO 1960 §99"` und gezielt zu Abs 6 am 10. De
 
 **Nicht übertragen** wurden die Rechtssätze zu § 99 Abs 2 lit c in der Fassung vor der Einführung des Abs 2c Z 3 (Behinderung auf dem Schutzweg): Sie betreffen eine überholte Fassung; ebenso nicht die Rechtssätze zu § 35 Abs 4 StVO (der heutige § 35 hat nur drei Absätze).
 
-## Spannungen
-
-### Abs 2c Z 1 bis 4 und Abs 2 lit c: welcher Rahmen, wenn beide passen?
-**Art:** Lesart
-
-**Wortlaut:** Abs 2 lit c nennt „zB beim Überholen, als Wartepflichtiger“ und schließt nur Abs 2d und 2e aus („sofern nicht eine Übertretung nach Abs. 2d oder 2e vorliegt“); Abs 2c nennt Gefährden und Behindern auf Schutzwegen und den zu geringen zeitlichen Sicherheitsabstand. Die Rahmen unterscheiden sich in der Untergrenze (36 gegen 72 Euro). Der Wortlaut sagt nicht, welche Bestimmung vorgeht, wenn ein Verhalten beide erfüllt.
-
-**Modell:** **Lesart:** Die Ziffern des Abs 2c gehen als besondere Regeln dem Abs 2 lit c vor (`zuordnungSchutzweg`, `zuordnungSicherheitsabstand`: es entscheidet zuerst die Ziffer). Eine Rechtsprechung dazu wurde nicht gefunden; die Frage steht im Bericht als offene Frage.
-
 ## Befunde
 
 * **Alle Rahmen sind zweiseitig und geordnet (`rahmen_wohlgeformt`, `abs2_strenger_als_abs3`):** In jedem Rahmen ist die Untergrenze höchstens die Obergrenze, in Geld und in Ersatzfreiheitsstrafe. Abs 2c (72 bis 2 180 Euro, 24 Stunden bis sechs Wochen) hat eine höhere Untergrenze als Abs 2 (36 Euro); Abs 3 (bis 726 Euro, bis zwei Wochen) hat keine Untergrenze und eine niedrigere Obergrenze.
@@ -54,6 +45,7 @@ Abgefragt mit `ris.py judikatur "StVO 1960 §99"` und gezielt zu Abs 6 am 10. De
 
 **Annahmen:** (1) Das Modul setzt voraus, dass ein Verstoß gegen die jeweilige Vorschrift vorliegt (zum Beispiel nach `Schutzweg.verstoss`, `Kurzparkzone.pruefe` oder `HaltenParken.pruefe`); es berechnet den **Rahmen**, nicht die Strafe: Die Bemessung (§ 19 VStG), das Verschulden (§ 5 VStG; Fahrlässigkeit genügt, Vorsatz ist nicht gefordert) und die Verjährung werden nicht geprüft. (2) Beträge in Cent, Ersatzfreiheitsstrafen
 in Stunden (eine Woche sind 168 Stunden). (3) Die Wertungen `besondersGefaehrlich`, `kuppeOderKurve`, `vorschriftsmaessig`, `gefaehrdet`, `behindert` und alle Felder des `Abs6` entscheidet der Aufrufer; Voreinstellung der Felder ist `offen` (keine stillen Bool-Voreinstellungen), nur `Abs6.alleNein` ist als Ausgangspunkt ausdrücklich „keiner trifft zu“. (4) Abs 5 (Versuch) ist nicht modelliert; der Rahmen gilt für die vollendete Übertretung.
+(5) *Abs 2c Z 1 bis 4 und Abs 2 lit c: welcher Rahmen, wenn beide passen?* Wortlaut: Abs 2 lit c nennt „zB beim Überholen, als Wartepflichtiger“ und schließt nur Abs 2d und 2e aus („sofern nicht eine Übertretung nach Abs. 2d oder 2e vorliegt“); Abs 2c nennt Gefährden und Behindern auf Schutzwegen und den zu geringen zeitlichen Sicherheitsabstand. Die Rahmen unterscheiden sich in der Untergrenze (36 gegen 72 Euro). Der Wortlaut sagt nicht, welche Bestimmung vorgeht, wenn ein Verhalten beide erfüllt. Das Modell nimmt an (**Lesart**): Die Ziffern des Abs 2c gehen als besondere Regeln dem Abs 2 lit c vor (`zuordnungSchutzweg`, `zuordnungSicherheitsabstand`: es entscheidet zuerst die Ziffer). Eine Rechtsprechung dazu wurde nicht gefunden; die Frage steht im Bericht als offene Frage.
 
 ## Nicht modelliert
 

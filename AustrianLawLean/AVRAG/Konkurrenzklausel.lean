@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.ASVG.Beitragsgrundlage
 
 /-!
@@ -125,7 +126,8 @@ Ob eine Klausel überhaupt eine Konkurrenzklausel ist, entscheidet der Inhalt, n
 für den „letzten Monat“ gilt (Jahr der Beendigung), ist Sache des Aufrufers. (3) Die Dauer wird in
 ganzen Monaten gerechnet; „ein Jahr“ sind 12 Monate. (4) Ob die Beschränkung im Geschäftszweig bleibt
 und ob sie das Fortkommen unbillig erschwert (Abs 1 Z 2 und 3), sind unbestimmte Begriffe und daher
-Parameter (Bool), nicht entschieden. (5) Das Ergebnis `nurBisZumHoechstmass` sagt nur, dass die
+Parameter, nicht entschieden. Die unbillige Erschwerung ist eine Wertung (`Wertung`, AP 209c: ja, nein, offen, Voreinstellung
+`offen`); der Geschäftszweig bleibt vorerst ein Wahrheitswert (offener Befund zur Kernlogik, siehe Bericht zu AP 209c). (5) Das Ergebnis `nurBisZumHoechstmass` sagt nur, dass die
 Klausel über das Jahr hinaus teilnichtig ist (RS0029953); ob die anderen Hürden erfüllt sind, prüft
 das Modell zuerst und gibt dann gegebenenfalls ihre Unwirksamkeit aus.
 
@@ -171,8 +173,8 @@ structure Klausel where
       des Arbeitgebers (unbestimmter Begriff, Parameter). -/
   imGeschaeftszweig : Bool
   /-- Abs 1 Z 3: Die Beschränkung enthält nach Gegenstand, Zeit oder Ort eine unbillige Erschwerung
-      des Fortkommens (unbestimmter Begriff, Parameter). -/
-  unbilligeErschwerung : Bool
+      des Fortkommens (unbestimmter Rechtsbegriff: Wertung ja, nein oder offen). -/
+  unbilligeErschwerung : Grundlagen.Wertung.Wertung
   /-- Abs 2: Entgelt des letzten Monats in Cent, ohne Sonderzahlungen. -/
   entgeltLetzterMonat : Nat
   deriving DecidableEq, Repr
@@ -192,6 +194,11 @@ inductive Ergebnis where
   /-- Abs 1 Z 2: Dauer über einem Jahr; nach RS0029953 teilnichtig, soweit sie ein Jahr übersteigt
       („nur insoweit wirksam“). -/
   | nurBisZumHoechstmass
+  /-- Offen: Die harten Hürden (Minderjährigkeit, Entgeltgrenze, Geschäftszweig) sind genommen, aber ob die
+      Beschränkung das Fortkommen unbillig erschwert (Abs 1 Z 3), ist nicht entschieden. Entschieden `ja` ergibt
+      `unwirksamUnbilligeErschwerung`, `nein` die Dauerprüfung (`wirksam` oder `nurBisZumHoechstmass`): Beide
+      Ausgänge sind verschieden. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Die Entgeltgrenze des Abs 2 in Cent: das Zwanzigfache der Höchstbeitragsgrundlage je Kalendertag
@@ -205,14 +212,17 @@ def entgeltgrenze2026 : Nat := entgeltgrenze ASVG.Beitragsgrundlage.hbgTag2026
 
 /-- Prüfung nach § 2c Abs 1 und 2 AVRAG, gleichlautend § 36 Abs 1 und 2 AngG. Die Reihenfolge der
     Hürden ist nur für die Meldung des ersten Mangels wichtig: Minderjährigkeit, Entgeltgrenze,
-    Geschäftszweig, unbillige Erschwerung; erst dann die Dauer. -/
+    Geschäftszweig, unbillige Erschwerung; erst dann die Dauer. Die harten Hürden (Tatsachen) kommen vor der Wertung:
+    Was feststeht, schlägt eine offene Unbilligkeit. Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`. -/
 def pruefe (hbgTag : Nat) (k : Klausel) : Ergebnis :=
   if k.minderjaehrigBeiAbschluss then .unwirksamMinderjaehrig
   else if k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag then .unwirksamEntgeltgrenze
   else if !k.imGeschaeftszweig then .unwirksamGeschaeftszweig
-  else if k.unbilligeErschwerung then .unwirksamUnbilligeErschwerung
-  else if 12 < k.dauerMonate then .nurBisZumHoechstmass
-  else .wirksam
+  else
+    match k.unbilligeErschwerung with
+    | .ja => .unwirksamUnbilligeErschwerung
+    | .offen => .offen
+    | .nein => if 12 < k.dauerMonate then .nurBisZumHoechstmass else .wirksam
 
 /-- Die Gleichheit von § 36 AngG und § 2c AVRAG im Modell: Die Grundlage ändert das Ergebnis nicht. -/
 theorem pruefe_gleich_fuer_beide_grundlagen (hbgTag : Nat) (k : Klausel) (g : Grundlage) :
@@ -223,7 +233,7 @@ theorem pruefe_gleich_fuer_beide_grundlagen (hbgTag : Nat) (k : Klausel) (g : Gr
 theorem wirksam_nur_wenn_alle_huerden (hbgTag : Nat) (k : Klausel)
     (h : pruefe hbgTag k = .wirksam) :
     k.minderjaehrigBeiAbschluss = false ∧ entgeltgrenze hbgTag < k.entgeltLetzterMonat ∧
-    k.imGeschaeftszweig = true ∧ k.unbilligeErschwerung = false ∧ k.dauerMonate ≤ 12 := by
+    k.imGeschaeftszweig = true ∧ k.unbilligeErschwerung = .nein ∧ k.dauerMonate ≤ 12 := by
   rcases k with ⟨g, a, d, i, u, e⟩
   cases a <;> cases i <;> cases u <;> by_cases h1 : e ≤ entgeltgrenze hbgTag <;>
     by_cases h2 : 12 < d <;> simp [pruefe, h1, h2] at h ⊢ <;> omega
@@ -245,6 +255,91 @@ theorem mehr_entgelt_bleibt_wirksam (hbgTag : Nat) (k : Klausel) (mehr : Nat)
   obtain ⟨h1, h2, h3, h4, h5⟩ := wirksam_nur_wenn_alle_huerden hbgTag k h
   have : ¬ (k.entgeltLetzterMonat + mehr ≤ entgeltgrenze hbgTag) := by omega
   simp [pruefe, h1, h3, h4, this, show ¬ 12 < k.dauerMonate by omega]
+
+/-- **Satz (Verhaltenserhalt, AP 209c):** Ist die Unbilligkeit entschieden (`ofBool b`), liefert `pruefe` genau die frühere
+    Kette von Verzweigungen mit dem Wahrheitswert `b`. -/
+theorem pruefe_wie_bisher (hbgTag : Nat) (k : Klausel) (b : Bool)
+    (h : k.unbilligeErschwerung = Grundlagen.Wertung.Wertung.ofBool b) :
+    pruefe hbgTag k =
+      (if k.minderjaehrigBeiAbschluss then .unwirksamMinderjaehrig
+       else if k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag then .unwirksamEntgeltgrenze
+       else if !k.imGeschaeftszweig then .unwirksamGeschaeftszweig
+       else if b then .unwirksamUnbilligeErschwerung
+       else if 12 < k.dauerMonate then .nurBisZumHoechstmass
+       else .wirksam) := by
+  cases b <;> simp [pruefe, h, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Die Klausel als Eingabe: `k'` verfeinert `k`, wenn es sich nur in der Wertung `unbilligeErschwerung` unterscheidet und
+    diese verfeinert; entschieden heißt: `unbilligeErschwerung` ist nicht `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Klausel :=
+  ⟨fun k k' => ∃ u, k' = { k with unbilligeErschwerung := u } ∧ Grundlagen.Wertung.Wertung.Verfeinert k.unbilligeErschwerung u,
+   fun k => k.unbilligeErschwerung ≠ .offen⟩
+
+/-- Das Ergebnis als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Ergebnis.offen
+
+/-- **Satz (Monotonie, `pruefe`, Schnittstelle):** Entscheidet man die Unbilligkeit, verfeinert sich das Ergebnis: Ein
+    offenes Ergebnis darf sich entscheiden, ein entschiedenes bleibt gleich (`Monoton.bestimmt_bleibt`). -/
+theorem pruefe_monoton (hbgTag : Nat) : Grundlagen.WertungSchnittstelle.Monoton (pruefe hbgTag) := by
+  rintro ⟨g, a, d, i, w, e⟩ _ ⟨u, rfl, hu⟩
+  show pruefe hbgTag _ = .offen ∨ pruefe hbgTag _ = pruefe hbgTag _
+  cases a <;> cases i <;> cases w <;> cases u <;> by_cases h1 : e ≤ entgeltgrenze hbgTag <;>
+    by_cases h2 : 12 < d <;> simp_all [pruefe, Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (Exaktheit, `pruefe`, Schnittstelle):** Ist das Ergebnis `offen`, gibt es zwei Verfeinerungen der Unbilligkeit
+    mit entschiedenen, verschiedenen Ergebnissen: `ja` ergibt `unwirksamUnbilligeErschwerung`, `nein` die Dauerprüfung
+    (`wirksam` oder `nurBisZumHoechstmass`). Die Wertung kommt im Ausdruck genau einmal vor (read-once). -/
+theorem pruefe_exakt (hbgTag : Nat) : Grundlagen.WertungSchnittstelle.Exakt (pruefe hbgTag) := by
+  intro k ho
+  have ho' : pruefe hbgTag k = .offen := Decidable.of_not_not ho
+  have hk : k.minderjaehrigBeiAbschluss = false ∧ ¬ k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag ∧
+      k.imGeschaeftszweig = true ∧ k.unbilligeErschwerung = .offen := by
+    rcases k with ⟨g, a, d, i, w, e⟩
+    cases a <;> cases i <;> cases w <;> by_cases h1 : e ≤ entgeltgrenze hbgTag <;>
+      by_cases h2 : 12 < d <;> simp_all [pruefe]
+  obtain ⟨hm, he, hg, hw⟩ := hk
+  have p1 : pruefe hbgTag { k with unbilligeErschwerung := .ja } = .unwirksamUnbilligeErschwerung := by
+    simp [pruefe, hm, he, hg]
+  have p2 : pruefe hbgTag { k with unbilligeErschwerung := .nein } ≠ .unwirksamUnbilligeErschwerung ∧
+      pruefe hbgTag { k with unbilligeErschwerung := .nein } ≠ .offen := by
+    by_cases h : 12 < k.dauerMonate <;> simp [pruefe, hm, he, hg, h]
+  refine ⟨{ k with unbilligeErschwerung := .ja }, { k with unbilligeErschwerung := .nein },
+    ⟨.ja, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩, ⟨.nein, rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _⟩, ?_, ?_, ?_⟩
+  · show pruefe hbgTag { k with unbilligeErschwerung := .ja } ≠ .offen
+    rw [p1]; simp
+  · exact p2.2
+  · show ¬ (pruefe hbgTag { k with unbilligeErschwerung := .ja } = .offen ∨
+      pruefe hbgTag { k with unbilligeErschwerung := .ja } = pruefe hbgTag { k with unbilligeErschwerung := .nein })
+    rw [p1]
+    intro hcon
+    rcases hcon with hcon | hcon
+    · exact absurd hcon (by simp)
+    · exact p2.1 hcon.symm
+
+/-- **Satz (Monotonie und Exaktheit, `pruefe`, Schnittstelle):** `pruefe_monoton` und `pruefe_exakt`; damit ist das Ergebnis
+    `offen` genau dann, wenn zwei Verfeinerungen der Unbilligkeit verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem pruefe_monoton_exakt (hbgTag : Nat) :
+    Grundlagen.WertungSchnittstelle.Monoton (pruefe hbgTag) ∧ Grundlagen.WertungSchnittstelle.Exakt (pruefe hbgTag) :=
+  ⟨pruefe_monoton hbgTag, pruefe_exakt hbgTag⟩
+
+/-- **Satz (feststehend schlägt offen):** Steht ein harter Mangel fest (Minderjährigkeit, Entgeltgrenze oder Geschäftszweig),
+    ist das Ergebnis nicht `offen`, auch wenn die Unbilligkeit offen ist. -/
+theorem harter_mangel_schlaegt_offen (hbgTag : Nat) (k : Klausel)
+    (h : k.minderjaehrigBeiAbschluss = true ∨ k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag ∨
+      k.imGeschaeftszweig = false) :
+    pruefe hbgTag k ≠ .offen := by
+  by_cases h1 : k.minderjaehrigBeiAbschluss = true
+  · simp [pruefe, h1]
+  by_cases h2 : k.entgeltLetzterMonat ≤ entgeltgrenze hbgTag
+  · simp [pruefe, h1, h2]
+  have h3 : k.imGeschaeftszweig = false := by
+    rcases h with h | h | h
+    · exact absurd h h1
+    · exact absurd h h2
+    · exact h
+  simp [pruefe, h1, h2, h3]
 
 /-! ## Geltendmachung (§ 2c Abs 3 und 4, § 37 Abs 1 und 2 AngG) -/
 
@@ -305,7 +400,7 @@ theorem strafe_unter_grenze_bleibt (nettoMonat vereinbart : Nat) (h : vereinbart
     Erschwerung, 5 000 Euro Entgelt. -/
 def beispielKlausel : Klausel :=
   { grundlage := .angG, minderjaehrigBeiAbschluss := false, dauerMonate := 6,
-    imGeschaeftszweig := true, unbilligeErschwerung := false, entgeltLetzterMonat := 500000 }
+    imGeschaeftszweig := true, unbilligeErschwerung := .nein, entgeltLetzterMonat := 500000 }
 
 /-- Alle fünf Ergebnisse und beide Grundlagen kommen vor (2026, 231 Euro je Kalendertag). -/
 example : pruefe ASVG.Beitragsgrundlage.hbgTag2026 beispielKlausel = .wirksam := by decide
@@ -321,7 +416,25 @@ example : pruefe ASVG.Beitragsgrundlage.hbgTag2026
     { beispielKlausel with imGeschaeftszweig := false } = .unwirksamGeschaeftszweig := by decide
 
 example : pruefe ASVG.Beitragsgrundlage.hbgTag2026
-    { beispielKlausel with unbilligeErschwerung := true } = .unwirksamUnbilligeErschwerung := by
+    { beispielKlausel with unbilligeErschwerung := .ja } = .unwirksamUnbilligeErschwerung := by
+  decide
+
+/-- **Beispiel (offene Unbilligkeit, AP 209c):** Ist nur die Unbilligkeit offen, ist das Ergebnis `offen`; ein feststehender
+    harter Mangel schlägt die offene Wertung (Minderjährigkeit, Entgeltgrenze, Geschäftszweig). Die Dauer über einem Jahr
+    ändert am offenen Ergebnis nichts (beide Ausgänge der Wertung bleiben verschieden). -/
+theorem unbilligkeit_offen_beispiele :
+    pruefe ASVG.Beitragsgrundlage.hbgTag2026 { beispielKlausel with unbilligeErschwerung := .offen } = .offen ∧
+    pruefe ASVG.Beitragsgrundlage.hbgTag2026
+      { beispielKlausel with unbilligeErschwerung := .offen, dauerMonate := 24 } = .offen ∧
+    pruefe ASVG.Beitragsgrundlage.hbgTag2026
+      { beispielKlausel with unbilligeErschwerung := .offen, minderjaehrigBeiAbschluss := true } =
+      .unwirksamMinderjaehrig ∧
+    pruefe ASVG.Beitragsgrundlage.hbgTag2026
+      { beispielKlausel with unbilligeErschwerung := .offen, entgeltLetzterMonat := 450000 } =
+      .unwirksamEntgeltgrenze ∧
+    pruefe ASVG.Beitragsgrundlage.hbgTag2026
+      { beispielKlausel with unbilligeErschwerung := .offen, imGeschaeftszweig := false } =
+      .unwirksamGeschaeftszweig := by
   decide
 
 example : pruefe ASVG.Beitragsgrundlage.hbgTag2026

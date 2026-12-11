@@ -245,7 +245,11 @@ Nach Nutzen geordnet.
    die geltende Fassung kennt, meldet ihn ohne diese Einschränkung; Übergangsrecht sieht sie nicht. Die Funde einer
    solchen Prüfung sind deshalb Kandidaten, die erst am Übergangsrecht gemessen werden. Anders als in Kanada sind die Verweise im RIS nicht ausgezeichnet; sie müssen aus dem Text
    gelesen werden wie in Italien und in der kanadischen Prüfung des Fließtexts („§ 5 Abs 1 Z 3 des …“, „dieses
-   Bundesgesetzes“, „der vorstehende Absatz“). Das wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
+   Bundesgesetzes“, „der vorstehende Absatz“). **Technischer Hinweis für die Umsetzung (Anregung aus lean-hungarian-law, HuLaw/Basic.lean):**
+   Dort existiert neben der Array-Prüfung auch refOkAt, das jedes Gesetz als Indexfunktion abbildet (String → Nat → Option String),
+   um das Ausrollen unbeteiligter Bestimmungen zu vermeiden (eine Messung an großen RIS-Beständen steht noch aus). Eine erste
+   Vorarbeit mit ehrlichem Ergebnistyp und Brücke zu `Grundlagen.Befund.VerweisInsLeere` samt EPG-Übergangsrechts-Beispiel steht
+   in `Grundlagen.Verweispruefung`. Die RIS-weite Prüfung selbst wäre ein eigenes Arbeitspaket, getrennt von den Modulen, mit einem
    Ergebnis als Liste und je Fehler einem Satz.
 2. **Präzision messen und ausweisen.** Für jede maschinelle Prüfung eine geschichtete Zufallsstichprobe mit festem
    Startwert, von Hand beurteilt, Urteile mit Begründung im Repo; erst ab einer gesetzten Schwelle wird eine Klasse
@@ -266,9 +270,9 @@ Nach Nutzen geordnet.
    überholt) passen gut zu dem, was hier unter Befunde steht, das bisher nur nach Themen geordnet ist. Eine Art je
    Befund (etwa Verweis ins Leere, Redaktionsversehen, Widerspruch, Lücke, unerfüllbare Bedingung, überholt) macht
    sie international vergleichbar. Die Spannungen haben schon Arten.
-6. **Korrekturen öffentlich nebeneinander stellen.** Die Reviews hier halten fest, was korrigiert wurde. Eine kurze
-   öffentliche Liste „Was in veröffentlichten Befunden falsch war“, alt neben neu, mit Dank an den Finder, wie in
-   Kanada, wäre billig und schafft Vertrauen.
+6. **Korrekturen öffentlich nebeneinander stellen (umgesetzt).** Die Reviews hier halten fest, was korrigiert wurde.
+   Eine kurze öffentliche Liste „alt neben neu“ samt Abgrenzung gegen Hinweise, die kein Modellfehler waren (wie in Kanada
+   und Ungarn), steht jetzt in [CORRECTIONS.md](https://github.com/haraldschilly/austrian-law-lean/blob/main/CORRECTIONS.md).
 
 Nicht übernehmen sollten wir: Inhaltsfehler aus einer einzigen Lesung durch ein Sprachmodell als Zählung zu
 veröffentlichen, und Hochrechnungen aus Doppellesungen desselben Agenten. Beides steht im Widerspruch zur Regel hier,
@@ -333,4 +337,5 @@ Teil aus der README von eu-law-lean.
   [Schweiz](https://github.com/swissspidy/lean-ch-law),
   [Schweden](https://github.com/GustavFredrikson/lean-swedish-law),
   [Polen](https://github.com/tajo48/lean-pl-konstytucja) (Verfassung),
-  [Spanien](https://github.com/alektebel/boe2lean).
+  [Spanien](https://github.com/alektebel/boe2lean),
+  [Ungarn](https://github.com/szilagyipal/lean-hungarian-law) (2 048 Gesetze, reine Struktur- und Verweisprüfung nach dem Vorbild von Kanada, mit native_decide und ohne Normtexte oder Semantik; README und HuLaw/Basic.lean gelesen, Stand 11. 12. 2026).

@@ -90,14 +90,15 @@ open StudFG.Studienwechsel in
     zweiten Semester verliert man die Beihilfe dadurch nicht, wenn es höchstens der zweite Wechsel ist und
     man im alten Studium einen günstigen Studienerfolg nachgewiesen hat (§ 17 Abs 1 Z 1 und 3 StudFG). Das
     bisher Ausgezahlte muss man nicht zurückzahlen, wenn in den ersten beiden Semestern wenigstens die
-    Hälfte der Nachweise (15 ECTS im Bachelor) erbracht wurde. -/
+    Hälfte der Nachweise (15 ECTS im Bachelor) erbracht wurde. Angenommen: Der Wechsel nach drei Semestern wurde nicht durch ein
+    unabwendbares Ereignis ohne Ihr Verschulden erzwungen (§ 17 Abs 2 Z 2 StudFG; das ist eine Wertung der Umstände). Bleibt
+    das offen, ist auch die Antwort offen. Nach zwei Semestern spielt es keine Rolle. -/
 theorem frage_beihilfe_wechsel :
-    gruende { semesterImVorstudium := 3 } = [.zuSpaet] ∧
-    erloeschenDurchWechsel
-      (beihilfeAntragNachWechsel { semesterImVorstudium := 3 } true true true) = true ∧
-    gruende { semesterImVorstudium := 2 } = [] ∧
-    erloeschenDurchWechsel
-      (beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true) = false ∧
+    gruende { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } = some [.zuSpaet] ∧
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 3, ausnahmen := { unabwendbaresEreignis := .nein } } true true true).map
+      erloeschenDurchWechsel = some true ∧
+    gruende { semesterImVorstudium := 2 } = some [] ∧
+    (beihilfeAntragNachWechsel { semesterImVorstudium := 2 } true true true).map erloeschenDurchWechsel = some false ∧
     wartezeit 3 0 = 3 ∧ wartezeit 3 5 = 2 ∧ wartezeit 3 10 = 2 ∧
     rueckzahlungErsteSemester 30 15 false = false := by
   decide

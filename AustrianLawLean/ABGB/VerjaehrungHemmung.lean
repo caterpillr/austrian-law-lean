@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Verjaehrung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Verjährung: Hemmung, Vergleichsgespräche, gehörige Fortsetzung, Feiertag, Judikatsschuld, Gewährleistung (§§ 903, 933, 1478, 1495, 1496, 1497 ABGB; §§ 10, 28 VGG)
@@ -131,7 +132,9 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   durch die Einbringung der Klage grundsätzlich bewirkte Unterbrechung der Verjährung ist“. **RS0034525**:
   „Die Abweisung einer negativen Feststellungsklage des Schuldners unterbricht nicht den Lauf der
   Verjährungsfrist.“ Ob die Untätigkeit „ungewöhnlich“ war und ob die Gründe „triftig“ sind, ist Wertung: im
-  Modell die Parameter `ungewoehnlicheUntaetigkeit` und `triftigerGrundBewiesen`.
+  Modell die `Wertung`en `ungewoehnlicheUntaetigkeit` und `grundTriftig` (seit AP 209c, früher `Bool`, Voreinstellung `false`);
+  ob der Kläger Gründe vorgebracht und bewiesen hat (RS0034805), ist dagegen eine Tatsache des Verfahrens
+  (`grundVorgebrachtUndBewiesen`, ein Pflichtfeld).
 * **Judikatsschuld:** **RS0085090**: „Durch jede rechtskräftige Exekutionsbewilligung wird die Verjährung
   unterbrochen. Sie beginnt mit dem letzten Exekutionsschritt beziehungsweise mit der Beendigung der
   Exekution neu zu laufen.“ Entscheidungstext **OGH 3 Ob 107/95, 11. Oktober 1995**: „Der dreijährigen
@@ -184,8 +187,12 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 903, § 933, § 1478,
   Das Fristende ist von den Verhandlungen unabhängig; nach Fristende hilft nur die Klage in angemessener Frist
   nach dem Abbruch von Verhandlungen, die bis zum Fristende geführt wurden (Ablaufhemmung der Rechtsprechung,
   RS0034518, RS0034501).
-* **Gehörige Fortsetzung (`triftiger_grund_rettet_klage`):** Eine rechtzeitige Klage unterbricht nur, wenn
-  keine ungewöhnliche Untätigkeit vorliegt oder triftige Gründe bewiesen sind.
+* **Gehörige Fortsetzung (`triftiger_grund_rettet_klage`, `gehoerig_offen_beispiele`):** Eine rechtzeitige Klage unterbricht nur,
+  wenn keine ungewöhnliche Untätigkeit vorliegt oder triftige Gründe vorgebracht und bewiesen sind. Das Ergebnis ist eine
+  `Wertung` (`gehoerigW`): Ob die Untätigkeit ungewöhnlich war und ob die Gründe triftig sind, sind Rechtsfragen (Voreinstellung
+  `offen`), ob Gründe vorgebracht und bewiesen sind, eine Tatsache. Was feststeht, schlägt das Offene: Hat der Kläger keine
+  Gründe bewiesen, entscheidet allein die Untätigkeit; steht ein triftiger Grund fest oder keine ungewöhnliche Untätigkeit,
+  ist die Fortsetzung gehörig, auch wenn die andere Wertung offen ist.
 * **Judikatsschuld (`exekution_rechtzeitig`, `exekution_nach_ablauf`):** Ein Exekutionsschritt vor dem
   Fristende lässt die Frist neu beginnen, einer danach nicht; im Urteil zugesprochene Zinsen für die Zukunft
   bleiben bei drei Jahren.
@@ -282,16 +289,26 @@ def klageFolge (ende klage : Tag) (verhandlungen angemessen : Bool) : KlageFolge
   else .verjaehrtEinwandGreift
 
 /-- Verlauf eines Prozesses für § 1497: ob die Klage „gehörig fortgesetzt“ wird, ist Wertung (RS0034849,
-    RS0034805). -/
+    RS0034805). Seit AP 209c trennt die Struktur die Rechtsfragen (`Wertung`) von der Tatsache, ob Gründe bewiesen sind. -/
 structure Prozess where
-  /-- Der Kläger hat eine ungewöhnliche Untätigkeit an den Tag gelegt (Wertung des Gerichts). -/
-  ungewoehnlicheUntaetigkeit : Bool := false
-  /-- Der Kläger hat triftige Gründe für das Zögern vorgebracht und bewiesen (RS0034805, RS0034648). -/
-  triftigerGrundBewiesen : Bool := false
+  /-- Der Kläger hat eine ungewöhnliche Untätigkeit an den Tag gelegt (Wertung des Gerichts, RS0034849; Voreinstellung `offen`,
+      nicht entschieden; seit AP 209c `Wertung`, früher `Bool := false`). -/
+  ungewoehnlicheUntaetigkeit : Grundlagen.Wertung.Wertung := .offen
+  /-- Der Kläger hat Gründe für das Zögern vorgebracht und bewiesen (Tatsache des Verfahrens, RS0034805: Aufgabe des Klägers;
+      Pflichtfeld; früher Teil von triftigerGrundBewiesen (Bool, Voreinstellung false)). -/
+  grundVorgebrachtUndBewiesen : Bool
+  /-- Die vorgebrachten und bewiesenen Gründe sind triftig (Wertung, RS0034648: „triftige Gründe“, RS0034867: nur Gründe im
+      Verhältnis zwischen den Prozessparteien; Voreinstellung `offen`; früher Teil von triftigerGrundBewiesen). -/
+  grundTriftig : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- „Gehörig fortgesetzt“ (§ 1497): keine ungewöhnliche Untätigkeit oder ein bewiesener triftiger Grund. -/
-def Prozess.gehoerig (p : Prozess) : Bool := !p.ungewoehnlicheUntaetigkeit || p.triftigerGrundBewiesen
+/-- „Gehörig fortgesetzt“ (§ 1497), als `Wertung`: keine ungewöhnliche Untätigkeit (Kleene-Verneinung) oder ein triftiger
+    Grund, der vorgebracht und bewiesen ist (Kleene-„und“ aus der Tatsache und der Wertung). Fehlt der Beweis, ist der zweite
+    Zweig `nein`, auch bei offener Triftigkeit; dann entscheidet allein die Untätigkeit. Steht ein Zweig fest, ist das Ergebnis
+    `ja`, auch wenn der andere offen ist. -/
+def Prozess.gehoerigW (p : Prozess) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.nicht p.ungewoehnlicheUntaetigkeit)
+    (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool p.grundVorgebrachtUndBewiesen) p.grundTriftig)
 
 /-! ## § 903 Satz 3: Sonntag und Feiertag -/
 
@@ -442,15 +459,17 @@ theorem vergleich_einrede_unwirksam (ende klage : Tag) (v a : Bool)
       exact ⟨Nat.lt_of_not_le hn, hv.1, hv.2⟩
     · simp at h
 
-/-- Befund (§ 1497, RS0034849): Ein bewiesener triftiger Grund macht eine Untätigkeit unschädlich. -/
-theorem triftiger_grund_rettet_klage (p : Prozess) (h : p.triftigerGrundBewiesen = true) :
-    p.gehoerig = true := by
-  simp [Prozess.gehoerig, h]
+/-- Befund (§ 1497, RS0034849): Ein bewiesener triftiger Grund macht eine Untätigkeit unschädlich: Sind die Gründe
+    vorgebracht und bewiesen und triftig, ist die Fortsetzung gehörig, auch wenn die Untätigkeit offen ist. -/
+theorem triftiger_grund_rettet_klage (p : Prozess) (h : p.grundVorgebrachtUndBewiesen = true)
+    (ht : p.grundTriftig = .ja) : p.gehoerigW = .ja := by
+  simp [Prozess.gehoerigW, h, ht, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  cases p.ungewoehnlicheUntaetigkeit <;> rfl
 
 /-- Befund (§ 1497): Ohne ungewöhnliche Untätigkeit ist die Fortsetzung gehörig. -/
-theorem ohne_untaetigkeit_gehoerig (p : Prozess) (h : p.ungewoehnlicheUntaetigkeit = false) :
-    p.gehoerig = true := by
-  simp [Prozess.gehoerig, h]
+theorem ohne_untaetigkeit_gehoerig (p : Prozess) (h : p.ungewoehnlicheUntaetigkeit = .nein) :
+    p.gehoerigW = .ja := by
+  simp [Prozess.gehoerigW, h, Grundlagen.Wertung.Wertung.nicht, Grundlagen.Wertung.Wertung.oder]
 
 theorem naechsterWerktag_nie_frueher (k : Kalender) : ∀ (n t : Tag), t ≤ naechsterWerktag k n t := by
   intro n
@@ -531,12 +550,15 @@ theorem vergleich_beispiele :
     klageFolge (tagNr 2026 12 6) (tagNr 2027 5 20) true false = .verjaehrtEinwandGreift := by
   decide
 
-/-- Beispiele zur gehörigen Fortsetzung: Ungewöhnliche Untätigkeit ohne Grund ist nicht gehörig, mit bewiesenem
-    triftigem Grund oder ohne Untätigkeit schon. -/
+/-- Beispiele zur gehörigen Fortsetzung (alle Wertungen entschieden): Ungewöhnliche Untätigkeit ohne bewiesenen Grund ist nicht
+    gehörig, mit bewiesenem triftigem Grund oder ohne Untätigkeit schon; ein bewiesener, aber nicht triftiger Grund hilft nicht. -/
 theorem gehoerig_beispiele :
-    ({ ungewoehnlicheUntaetigkeit := true } : Prozess).gehoerig = false ∧
-    ({ ungewoehnlicheUntaetigkeit := true, triftigerGrundBewiesen := true } : Prozess).gehoerig = true ∧
-    ({} : Prozess).gehoerig = true := by
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := false } : Prozess).gehoerigW = .nein ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := true, grundTriftig := .ja } : Prozess).gehoerigW
+      = .ja ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := true, grundTriftig := .nein } : Prozess).gehoerigW
+      = .nein ∧
+    ({ ungewoehnlicheUntaetigkeit := .nein, grundVorgebrachtUndBewiesen := false } : Prozess).gehoerigW = .ja := by
   decide
 
 /-- Beispiele zu § 903 Satz 3: Das Fristende am Sonntag, 6. Dezember 2026, geht auf Montag, den 7. Dezember. Nach
@@ -585,6 +607,98 @@ theorem gewaehrleistung_beispiele :
     vggEnde ⟨2026, 10, 1⟩ ⟨2027, 1, 10⟩ true = tagNr 2030 1 10 ∧
     vggVerjaehrungEnde ⟨2026, 10, 1⟩ ⟨2027, 1, 10⟩ true = tagNr 2030 4 10 ∧
     einredeMoeglich true = true ∧ einredeMoeglich false = false := by
+  decide
+
+/-! ## Offene Wertungen der gehörigen Fortsetzung: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
+
+/-- **Satz (Verhalten wie bisher):** Sind die beiden Wertungen entschieden (`ja` oder `nein`), rechnet `gehoerigW` wie die frühere
+    Bool-Fassung (`!ungewoehnlicheUntaetigkeit || triftigerGrundBewiesen`, wobei triftigerGrundBewiesen jetzt aus der
+    Tatsache `grundVorgebrachtUndBewiesen` und der Wertung `grundTriftig` besteht): keine ungewöhnliche Untätigkeit oder ein
+    bewiesener triftiger Grund. -/
+theorem gehoerigW_wie_bisher (p : Prozess) (h1 : p.ungewoehnlicheUntaetigkeit ≠ .offen) (h2 : p.grundTriftig ≠ .offen) :
+    p.gehoerigW = Grundlagen.Wertung.Wertung.ofBool
+      (!decide (p.ungewoehnlicheUntaetigkeit = .ja) || (p.grundVorgebrachtUndBewiesen && decide (p.grundTriftig = .ja))) := by
+  unfold Prozess.gehoerigW
+  cases hu : p.ungewoehnlicheUntaetigkeit <;> cases ht : p.grundTriftig <;> cases hb : p.grundVorgebrachtUndBewiesen <;>
+    simp_all [Grundlagen.Wertung.Wertung.nicht, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und,
+      Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Der Prozess als Eingabe: `p'` verfeinert `p`, wenn es sich nur in den beiden Wertungen unterscheidet und diese verfeinert;
+    entschieden heißt: keine der beiden ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Prozess :=
+  ⟨fun p p' => ∃ u t, p' = { p with ungewoehnlicheUntaetigkeit := u, grundTriftig := t } ∧
+      Grundlagen.Wertung.Wertung.Verfeinert p.ungewoehnlicheUntaetigkeit u ∧
+      Grundlagen.Wertung.Wertung.Verfeinert p.grundTriftig t,
+   fun p => p.ungewoehnlicheUntaetigkeit ≠ .offen ∧ p.grundTriftig ≠ .offen⟩
+
+/-- **Satz (Monotonie, `gehoerigW`, Schnittstelle):** Entscheidet man die Untätigkeit oder die Triftigkeit, verfeinert sich die
+    Wertung der gehörigen Fortsetzung (`Monoton.bestimmt_bleibt`: eine entschiedene bleibt gleich). -/
+theorem gehoerigW_monoton : Grundlagen.WertungSchnittstelle.Monoton Prozess.gehoerigW := by
+  rintro p _ ⟨u, t, rfl, hu, ht⟩
+  exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.nicht_mono hu)
+    (Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) ht)
+
+/-- **Satz (Exaktheit, `gehoerigW`, Schnittstelle):** Ist `gehoerigW` offen, gibt es zwei Verfeinerungen der Wertungen mit
+    entschiedenen, verschiedenen Ergebnissen: Die Untätigkeit als `nein` und die Triftigkeit als `ja` ergeben `ja`, die
+    Untätigkeit als `ja` und die Triftigkeit als `nein` ergeben `nein`. Jede Wertung kommt im Ausdruck genau einmal vor
+    (read-once). -/
+theorem gehoerigW_exakt : Grundlagen.WertungSchnittstelle.Exakt Prozess.gehoerigW := by
+  intro p ho
+  have ho' : p.gehoerigW = .offen := Decidable.of_not_not ho
+  let p1 : Prozess := { p with
+    ungewoehnlicheUntaetigkeit := Grundlagen.WertungSchnittstelle.entscheideWertung p.ungewoehnlicheUntaetigkeit .nein,
+    grundTriftig := Grundlagen.WertungSchnittstelle.entscheideWertung p.grundTriftig .ja }
+  let p2 : Prozess := { p with
+    ungewoehnlicheUntaetigkeit := Grundlagen.WertungSchnittstelle.entscheideWertung p.ungewoehnlicheUntaetigkeit .ja,
+    grundTriftig := Grundlagen.WertungSchnittstelle.entscheideWertung p.grundTriftig .nein }
+  have e1 : p1.gehoerigW = .ja := by
+    unfold Prozess.gehoerigW at ho' ⊢
+    cases hu : p.ungewoehnlicheUntaetigkeit <;> cases ht : p.grundTriftig <;> cases hb : p.grundVorgebrachtUndBewiesen <;>
+      simp_all [p1, Grundlagen.WertungSchnittstelle.entscheideWertung, Grundlagen.Wertung.Wertung.nicht,
+        Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  have e2 : p2.gehoerigW = .nein := by
+    unfold Prozess.gehoerigW at ho' ⊢
+    cases hu : p.ungewoehnlicheUntaetigkeit <;> cases ht : p.grundTriftig <;> cases hb : p.grundVorgebrachtUndBewiesen <;>
+      simp_all [p2, Grundlagen.WertungSchnittstelle.entscheideWertung, Grundlagen.Wertung.Wertung.nicht,
+        Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+  refine ⟨p1, p2,
+    ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩,
+    ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩, ?_, ?_, ?_⟩
+  · show p1.gehoerigW ≠ .offen
+    rw [e1]; decide
+  · show p2.gehoerigW ≠ .offen
+    rw [e2]; decide
+  · show ¬ Grundlagen.Wertung.Wertung.Verfeinert p1.gehoerigW p2.gehoerigW
+    rw [e1, e2]; decide
+
+/-- **Satz (Monotonie und Exaktheit, `gehoerigW`, Schnittstelle):** `gehoerigW_monoton` und `gehoerigW_exakt`; damit ist das
+    Ergebnis offen genau dann, wenn zwei Verfeinerungen der Wertungen verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem gehoerigW_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton Prozess.gehoerigW ∧ Grundlagen.WertungSchnittstelle.Exakt Prozess.gehoerigW :=
+  ⟨gehoerigW_monoton, gehoerigW_exakt⟩
+
+/-- **Beispiel (offene Wertungen, AP 209c):** Ist die Untätigkeit oder die Triftigkeit offen (die Voreinstellung), kann die
+    Fortsetzung offen sein: Ungewöhnliche Untätigkeit ohne bewiesenen Grund ist nicht gehörig, auch bei offener Triftigkeit (die
+    Tatsache schlägt das Offene); mit bewiesenem Grund und offener Triftigkeit bleibt es offen, mit `ja` ist es gehörig, mit
+    `nein` nicht. Ist die Untätigkeit offen, der bewiesene Grund aber triftig, ist die Fortsetzung gehörig (das Feststehende
+    schlägt das Offene); ohne bewiesenen Grund bleibt sie offen. Ohne ungewöhnliche Untätigkeit ist sie gehörig, was immer
+    die Triftigkeit ist. -/
+theorem gehoerig_offen_beispiele :
+    ({ grundVorgebrachtUndBewiesen := true } : Prozess).ungewoehnlicheUntaetigkeit = .offen ∧
+    ({ grundVorgebrachtUndBewiesen := true } : Prozess).grundTriftig = .offen ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := false } : Prozess).gehoerigW = .nein ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := true } : Prozess).gehoerigW = .offen ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := true, grundTriftig := .ja } : Prozess).gehoerigW
+      = .ja ∧
+    ({ ungewoehnlicheUntaetigkeit := .ja, grundVorgebrachtUndBewiesen := true, grundTriftig := .nein } : Prozess).gehoerigW
+      = .nein ∧
+    ({ grundVorgebrachtUndBewiesen := true, grundTriftig := .ja } : Prozess).gehoerigW = .ja ∧
+    ({ grundVorgebrachtUndBewiesen := false } : Prozess).gehoerigW = .offen ∧
+    ({ grundVorgebrachtUndBewiesen := true, grundTriftig := .nein } : Prozess).gehoerigW = .offen ∧
+    ({ ungewoehnlicheUntaetigkeit := .nein, grundVorgebrachtUndBewiesen := false } : Prozess).gehoerigW = .ja := by
   decide
 
 end AustrianLawLean.ABGB.VerjaehrungHemmung

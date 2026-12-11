@@ -1,7 +1,7 @@
 name: Papers
 
 # Baut ein Paper, wenn ein Tag `<paper>-vN.M` gepusht wird, und veröffentlicht das PDF zweimal:
-#   * als Release des Tags (feste Version), z. B. .../releases/download/bericht-v1.0/oesterreichisches-recht-in-lean4.pdf
+#   * als Release des Tags (feste Version), z. B. .../releases/download/bericht-v1.0/austrian-law-in-lean4.pdf
 #   * als Release `<paper>-neueste`, das bei jedem Tag ersetzt wird; das ist der stabile Link auf die
 #     neueste Version: .../releases/download/<paper>-neueste/<datei>.pdf
 # Ein manueller Lauf baut das gewählte Paper und hebt das PDF nur als Workflow-Artefakt auf.
@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0   # zahlen.tex wird am Commit nachgezählt, den es nennt
+          fetch-depth: 0   # zahlen-en.tex wird am Commit nachgezählt, den es nennt
       - name: Paper bestimmen
         id: p
         run: |
@@ -42,8 +42,8 @@ jobs:
           fi
           case "$name" in
             bericht)
-              dir=paper; tex=oesterreichisches-recht-in-lean4.tex
-              titel="Österreichisches Recht in Lean 4 (technischer Bericht)" ;;
+              dir=paper; tex=austrian-law-in-lean4.tex
+              titel="Austrian Law in Lean 4 (Technical Report)" ;;
             huber-2018)
               dir=Literatur/huber-2018; tex=dual-use-vertraege-formalisiert.tex
               titel="Dual-Use-Verträge, formalisiert (zu Huber, ALJ 2018)" ;;

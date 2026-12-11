@@ -185,7 +185,7 @@ theorem max_kuendigung :
         motiv := some .sicherheitsvertrauenspersonUndAehnliche }
       = .unwirksamWegenMotiv .sicherheitsvertrauenspersonUndAehnliche ∧
     ArbVG.Kuendigungsanfechtung.ausgang
-      { monateImBetrieb := 40, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := true }
+      { monateImBetrieb := 40, brStellung := .zustimmung, wesentlicheInteressenBeeintraechtigt := .ja }
       = .ohneErfolgImModell .ausgeschlossenDurchZustimmung := by
   decide
 

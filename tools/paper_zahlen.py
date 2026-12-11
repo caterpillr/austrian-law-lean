@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
 """Zahlen für die Papers aus den Quellen erzeugen.
 
-Schreibt `paper/zahlen.tex` mit LaTeX-Makros (`\\ZahlDateien` usw.), alle gezählt an einem Commit
-(Standard: HEAD) aus dem Git-Baum, nicht aus dem Arbeitsverzeichnis. Das Paper bindet die Datei mit
-`\\input{zahlen}` ein und schreibt keine dieser Zahlen von Hand.
+Schreibt `paper/zahlen-en.tex` (englisches Zahlenformat) mit LaTeX-Makros (`\\ZahlDateien` usw.),
+alle gezählt an einem Commit (Standard: HEAD) aus dem Git-Baum, nicht aus dem Arbeitsverzeichnis. Das Paper bindet die
+Datei mit `\\input{zahlen-en}` ein und schreibt keine dieser Zahlen von Hand. (Die deutsche Fassung des Berichts ist seit
+11. 12. 2026 entfallen, Haralds Entscheidung; das Paper gibt es nur noch auf Englisch.)
 
-    python3 tools/paper_zahlen.py                    # an HEAD zählen, paper/zahlen.tex schreiben
+    python3 tools/paper_zahlen.py                    # an HEAD zählen, paper/zahlen-en.tex schreiben
     python3 tools/paper_zahlen.py --rev 390c159      # an einem bestimmten Commit
     python3 tools/paper_zahlen.py --axiome           # zusätzlich verify/Axioms.lean laufen lassen (Lean, lokal)
     python3 tools/paper_zahlen.py --issues           # zusätzlich Issues zählen (gh, braucht Netz)
-    python3 tools/paper_zahlen.py --pruefen          # nur prüfen, ob paper/zahlen.tex zu seinem Commit passt (CI)
+    python3 tools/paper_zahlen.py --pruefen          # nur prüfen, ob paper/zahlen-en.tex zu seinem Commit passt (CI)
 
 Ohne `--axiome` bzw. `--issues` übernimmt das Skript die bisherigen Werte dieser beiden Gruppen aus
-`paper/zahlen.tex`, denn sie lassen sich nicht aus dem Git-Baum allein zählen (`--axiome` zählt im
+`paper/zahlen-en.tex`, denn sie lassen sich nicht aus dem Git-Baum allein zählen (`--axiome` zählt im
 Arbeitsverzeichnis, also nur sinnvoll, wenn es auf dem gezählten Commit steht). `--pruefen` zählt am Commit,
-den zahlen.tex nennt, alle Zahlen aus dem Git-Baum nach und schlägt fehl, wenn eine abweicht. Neuer Stand für
+den zahlen-en.tex nennt, alle Zahlen aus dem Git-Baum nach und schlägt fehl, wenn eine abweicht. Neuer Stand für
 das Paper: `python3 tools/paper_zahlen.py --axiome --issues` auf dem gewünschten Commit, dann committen.
 """
 from __future__ import annotations
@@ -27,7 +28,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-AUS = ROOT / "paper" / "zahlen.tex"
+AUS = ROOT / "paper" / "zahlen-en.tex"
 # Praxisfaelle (Tests an entschiedenen Fällen) und Abgaben (Zusammenstellung der Lebenslage) sind keine Gesetze.
 KEINE_GESETZE = {"Faelle", "Fragen", "Pruefungen", "Praxisfaelle", "Grundlagen", "Vermoegen", "Abgaben", "Literatur"}
 SATZ = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected)\s+)*(?:theorem|lemma)\s", re.M)
@@ -102,7 +103,7 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
 
-def zaehlen(rev: str) -> dict[str, str]:
+def zaehlen_basis(rev: str) -> tuple[dict[str, str], str, int]:
     dateien = [f for f in git("ls-tree", "-r", "--name-only", rev).splitlines()]
     lean = [f for f in dateien if f.startswith("AustrianLawLean/") and f.endswith(".lean")]
     zeilen = saetze = beispiele = defs = 0
@@ -146,19 +147,15 @@ def zaehlen(rev: str) -> dict[str, str]:
     datum = git("log", "-1", "--format=%cs", rev).strip()
     kurz = git("rev-parse", "--short", rev).strip()
     j, m, t = (int(x) for x in datum.split("-"))
-    monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
-              "Oktober", "November", "Dezember"]
     from datetime import date
     tage = (date(j, m, t) - date.fromisoformat(erster)).days + 1
-    worte = ["null", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
-             "elf", "zwölf"]
     toolchain = git("show", f"{rev}:lean-toolchain").strip().split(":")[-1]
-    return {
+    basis = {
         "Commit": kurz,
-        "CommitDatum": f"{t}.~{monate[m - 1]} {j}",
+        "CommitDatum": "",
         "ErsterCommit": erster,
         "Commits": str(commits),
-        "Tage": worte[tage] if tage < len(worte) else str(tage),
+        "Tage": "",
         "Lean": toolchain,
         "Dateien": str(len(lean) + 1),  # dazu AustrianLawLean.lean
         "Zeilen": str(zeilen),
@@ -186,12 +183,33 @@ def zaehlen(rev: str) -> dict[str, str]:
         "KlassenAngegeben": str(angegeben),
         "KlassenStimmt": str(stimmt),
     }
+    return basis, datum, tage
 
 
-def bisherige() -> dict[str, str]:
-    if not AUS.exists():
+def lokalisiere(basis: dict[str, str], datum: str, tage: int, sprache: str) -> dict[str, str]:
+    j, m, t = (int(x) for x in datum.split("-"))
+    if sprache == "en":
+        monate = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+                  "October", "November", "December"]
+        worte = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                 "eleven", "twelve"]
+        commit_datum = f"{t}~{monate[m - 1]} {j}"
+    else:
+        monate = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+                  "Oktober", "November", "Dezember"]
+        worte = ["null", "einem", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn",
+                 "elf", "zwölf"]
+        commit_datum = f"{t}.~{monate[m - 1]} {j}"
+    z = dict(basis)
+    z["CommitDatum"] = commit_datum
+    z["Tage"] = worte[tage] if tage < len(worte) else str(tage)
+    return z
+
+
+def bisherige(pfad: Path = AUS) -> dict[str, str]:
+    if not pfad.exists():
         return {}
-    return dict(re.findall(r"\\newcommand\{\\Zahl(\w+)\}\{([^}]*)\}", AUS.read_text(encoding="utf-8")))
+    return dict(re.findall(r"\\newcommand\{\\Zahl(\w+)\}\{([^}]*)\}", pfad.read_text(encoding="utf-8")))
 
 
 def axiome() -> dict[str, str]:
@@ -211,13 +229,18 @@ def issues() -> dict[str, str]:
     return {"IssuesOffen": str(st.count("OPEN")), "IssuesGeschlossen": str(st.count("CLOSED"))}
 
 
-def tex(z: dict[str, str]) -> str:
+def tex(z: dict[str, str], sprache: str = "de") -> str:
     def fmt(k: str, v: str) -> str:
-        if v.isdigit() and len(v) >= 4 and k not in ("Commits",):
-            v = f"{int(v):,}".replace(",", "\\,")
+        if v.isdigit() and len(v) >= 4:
+            sep = "," if sprache == "en" else "\\,"
+            v = f"{int(v):,}".replace(",", sep)
         return f"\\newcommand{{\\Zahl{k}}}{{{v}}}"
-    kopf = ("% Erzeugt von tools/paper_zahlen.py. Nicht von Hand ändern.\n"
-            f"% Gezählt am Commit {z['Commit']}.\n")
+    if sprache == "en":
+        kopf = ("% Generated by tools/paper_zahlen.py. Do not edit by hand.\n"
+                f"% Counted at commit {z['Commit']}.\n")
+    else:
+        kopf = ("% Erzeugt von tools/paper_zahlen.py. Nicht von Hand ändern.\n"
+                f"% Gezählt am Commit {z['Commit']}.\n")
     return kopf + "\n".join(fmt(k, v) for k, v in z.items()) + "\n"
 
 
@@ -228,32 +251,38 @@ def main() -> int:
     ap.add_argument("--issues", action="store_true")
     ap.add_argument("--pruefen", action="store_true")
     a = ap.parse_args()
-    alt = bisherige()
+    alt = bisherige(AUS)
     if a.pruefen:
-        # Das Paper beschreibt den Commit, der in zahlen.tex steht; an ihm wird nachgezählt.
+        # Das Paper beschreibt den Commit, der in zahlen-en.tex steht; an ihm wird nachgezählt.
         rev = a.rev or alt.get("Commit")
         if not rev:
-            print("paper/zahlen.tex fehlt oder nennt keinen Commit")
+            print("paper/zahlen-en.tex fehlt oder nennt keinen Commit")
             return 1
-        z = zaehlen(rev)
-        falsch = [k for k, v in z.items() if alt.get(k, "").replace("\\,", "") != v]
+        basis, datum, tage = zaehlen_basis(rev)
+        z = lokalisiere(basis, datum, tage, "en")
+        vorhanden = bisherige(AUS)
+        falsch = [k for k, v in z.items() if vorhanden.get(k, "").replace(",", "") != v]
         for k in falsch:
-            print(f"paper/zahlen.tex: \\Zahl{k} = {alt.get(k)!r}, an {rev} gezählt: {z[k]!r}")
+            print(f"{AUS.relative_to(ROOT)}: \\Zahl{k} = {vorhanden.get(k)!r}, an {rev} gezählt: {z[k]!r}")
         if falsch:
-            print("Bitte `python3 tools/paper_zahlen.py` laufen lassen und paper/zahlen.tex committen.")
+            print("Bitte `python3 tools/paper_zahlen.py` laufen lassen und paper/zahlen-en.tex committen.")
             return 1
-        print(f"OK: paper/zahlen.tex passt zu den Quellen am Commit {rev}")
+        print(f"OK: paper/zahlen-en.tex passt zu den Quellen am Commit {rev}")
         return 0
-    z = zaehlen(a.rev or "HEAD")
+    rev = a.rev or "HEAD"
+    basis, datum, tage = zaehlen_basis(rev)
+    z_en = lokalisiere(basis, datum, tage, "en")
+    extra: dict[str, str] = {}
     for k in ("Deklarationen", "IssuesOffen", "IssuesGeschlossen"):
         if k in alt:
-            z[k] = alt[k].replace("\\,", "")
+            extra[k] = alt[k].replace(",", "")
     if a.axiome:
-        z.update(axiome())
+        extra.update(axiome())
     if a.issues:
-        z.update(issues())
-    AUS.write_text(tex(z), encoding="utf-8")
-    print(f"{AUS.relative_to(ROOT)} geschrieben ({len(z)} Zahlen, Commit {z['Commit']})")
+        extra.update(issues())
+    z_en.update(extra)
+    AUS.write_text(tex(z_en, "en"), encoding="utf-8")
+    print(f"{AUS.relative_to(ROOT)} geschrieben ({len(z_en)} Zahlen, Commit {z_en['Commit']})")
     return 0
 
 

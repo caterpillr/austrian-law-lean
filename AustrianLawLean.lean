@@ -103,6 +103,11 @@ import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.HSG.Beitrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.Faelle.Schulbeihilfe
+import AustrianLawLean.Fragen.Schuelerbeihilfe
+import AustrianLawLean.SchBG.Anspruch
+import AustrianLawLean.SchBG.Besondere
+import AustrianLawLean.SchBG.Hoehe
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
@@ -1254,9 +1259,11 @@ import AustrianLawLean.StGB.Analogieverbot
 import AustrianLawLean.Grundlagen.Abwaegung
 import AustrianLawLean.Fragen.Wertung
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Befunde.Register
 import AustrianLawLean.Fragen.Befunde
 import AustrianLawLean.Grundlagen.Befund
+import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.ZustG.Uebersendung
 import AustrianLawLean.UIG.Begriff
 import AustrianLawLean.UIG.Schranken

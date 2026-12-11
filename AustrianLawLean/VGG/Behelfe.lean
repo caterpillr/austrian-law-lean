@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Verbrauchergewährleistung: Behelfe beim Warenkauf, Preisminderung und Rückzahlung (§§ 12 bis 15, 26 VGG)
 
@@ -79,8 +81,15 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   also der Abzug auf ganze Cent aufgerundet), und die Minderung wächst, je weniger die Ware wert ist.
 * **Beim eingebauten Gerät zahlt der Händler auch den Aus- und Einbau (`montage_kosten_unternehmer`).**
 * **Rückzahlung binnen 14 Tagen nach Zugang der Erklärung (`rueckzahlung_frist`).**
+* **Der Aufwand ist eine Wertung, kein Wahrheitswert (AP 209c; `waehlbar_monoton_exakt`, `behelfe_offen_beispiel`):**
+  Ob die gewählte Abhilfe „unverhältnismäßig“ aufwendig ist (§ 12 Abs 2 Satz 2 im Vergleich, Abs 3 absolut), ist ein
+  unbestimmter Rechtsbegriff. Die beiden Felder von `Abhilfelage` sind `Wertung` mit Voreinstellung `offen`; was
+  nicht entschieden ist, behauptet das Modell nicht. `behelfeW` gibt je Behelf ja, nein oder offen, `behelfeFeststehend`
+  die Behelfe, die feststehen, `behelfeOffen` die, die von der Wertung abhängen. Die Unmöglichkeit bleibt eine Tatsache
+  (`Bool`), und sie schlägt eine offene Unverhältnismäßigkeit: Eine unmögliche Abhilfe ist nicht wählbar,
+  gleichgültig wie die Aufwandsfrage ausgeht.
 * **Ausgewiesen:** `ohne_mangel_kein_behelf`, `zunaechst_nur_herstellung`, `geringfuegig_nur_minderung`,
-  `zweifel_zu_lasten_unternehmer` und `wahl_nur_wenn_beide_moeglich` entfalten nur `behelfe`; `rueckzahlung_frist` und
+  `zweifel_zu_lasten_unternehmer` und `wahl_nur_wenn_beide_moeglich` entfalten nur `behelfeFeststehend`; `rueckzahlung_frist` und
   `montage_kosten_unternehmer` sind Zahlenbeispiele. Inhalt haben `minderung_hoechstens_preis`,
   `minderung_bei_gleichem_wert_null` und `minderung_monoton` (Richtung: kleinerer Wert der Ware, größere oder gleiche
   Minderung).
@@ -88,7 +97,7 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
 ## Modellannahmen
 
 * **Beide Abhilfen unmöglich:** Sind Verbesserung und Austausch beide unmöglich und hat der Unternehmer nicht ausdrücklich
-  verweigert, liefert `behelfe` `[]` (Beispiel in `beispiele_behelfe`). Das heißt ›aus den Eingaben nicht abgeleitet‹, nicht
+  verweigert, liefert `behelfeFeststehend` `[]` (Beispiel in `beispiele_behelfe`). Das heißt ›aus den Eingaben nicht abgeleitet‹, nicht
   „kein Behelf“: Ist keine Abhilfe möglich, liegt regelmäßig § 12 Abs 4 Z 3 vor („nach den Umständen offensichtlich …
   gar nicht“ herstellen wird), das ist im Modell die Eingabe `offensichtlichErfolglos` und wird nicht aus `moeglich`
   abgeleitet (Lesart).
@@ -98,7 +107,8 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   Rechnung (Lesart).
 * **Fristen in Tagen:** „binnen 14 Tagen ab Zugang“ (§ 26 Abs 1): Der Tag des Zugangs zählt nicht mit, die Frist endet mit
   Ablauf des 14. Tages (§ 902 Abs 1 ABGB); ein Feiertag oder Sonntag am Ende verschiebt (§ 903 ABGB), nicht modelliert.
-* **Aufwand:** Unmöglichkeit, Unverhältnismäßigkeit, angemessene Frist, Geringfügigkeit und Schwere sind Eingaben.
+* **Aufwand:** Unmöglichkeit, angemessene Frist, Geringfügigkeit und Schwere sind Eingaben; die Unverhältnismäßigkeit des
+  Aufwands ist eine Wertung (Voreinstellung `offen`, siehe Befunde).
 
 ## Nicht modelliert
 
@@ -132,17 +142,24 @@ inductive Behelf where
 structure Abhilfelage where
   /-- Die Abhilfe ist möglich. -/
   moeglich : Bool := true
-  /-- § 12 Abs 2: Die Abhilfe wäre, verglichen mit der anderen, mit unverhältnismäßig hohem Aufwand verbunden. -/
-  unverhaeltnismaessigImVergleich : Bool := false
-  /-- § 12 Abs 3: Die Abhilfe wäre für den Unternehmer mit unverhältnismäßig hohem Aufwand verbunden (absolut). -/
-  unverhaeltnismaessigAbsolut : Bool := false
+  /-- § 12 Abs 2: Die Abhilfe wäre, verglichen mit der anderen, mit unverhältnismäßig hohem Aufwand verbunden
+      (Wertung, Voreinstellung `offen`). -/
+  unverhaeltnismaessigImVergleich : Grundlagen.Wertung.Wertung := .offen
+  /-- § 12 Abs 3: Die Abhilfe wäre für den Unternehmer mit unverhältnismäßig hohem Aufwand verbunden (absolut;
+      Wertung, Voreinstellung `offen`). -/
+  unverhaeltnismaessigAbsolut : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Kann der Verbraucher diese Abhilfe wählen (§ 12 Abs 2 Satz 2)? -/
-def Abhilfelage.waehlbar (a : Abhilfelage) : Bool := a.moeglich && !a.unverhaeltnismaessigImVergleich
+/-- Kann der Verbraucher diese Abhilfe wählen (§ 12 Abs 2 Satz 2)? Möglich und nicht im Vergleich unverhältnismäßig
+    aufwendig: Kleene-Verknüpfung, die Unmöglichkeit (Tatsache) schlägt eine offene Unverhältnismäßigkeit. -/
+def Abhilfelage.waehlbar (a : Abhilfelage) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool a.moeglich)
+    (Grundlagen.Wertung.Wertung.nicht a.unverhaeltnismaessigImVergleich)
 
-/-- Ist diese Abhilfe für den Unternehmer unmöglich oder unverhältnismäßig aufwendig (§ 12 Abs 3)? -/
-def Abhilfelage.verweigerbar (a : Abhilfelage) : Bool := !a.moeglich || a.unverhaeltnismaessigAbsolut
+/-- Ist diese Abhilfe für den Unternehmer unmöglich oder unverhältnismäßig aufwendig (§ 12 Abs 3)? Kleene-Verknüpfung:
+    Ist sie unmöglich, steht es fest, auch wenn der Aufwand offen ist. -/
+def Abhilfelage.verweigerbar (a : Abhilfelage) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool (!a.moeglich)) a.unverhaeltnismaessigAbsolut
 
 /-- Gründe für den Umstieg auf Preisminderung oder Auflösung (§ 12 Abs 4 Z 1 bis 5 VGG). -/
 structure Sekundaergruende where
@@ -165,23 +182,38 @@ def Sekundaergruende.vorhanden (g : Sekundaergruende) : Bool :=
   g.sofortWegenSchwere || g.unternehmerVerweigert || g.offensichtlichErfolglos ||
     g.nichtOderNichtRechtzeitigHergestellt || g.mangelTrotzHerstellungsversuch
 
-/-- Die Behelfe, die der Verbraucher beim Warenkauf hat (§ 12 Abs 1 bis 5 VGG), in der Reihenfolge Verbesserung,
-    Austausch, Preisminderung, Auflösung. Ohne Mangel: keiner. Preisminderung und Auflösung nur mit einem Grund des
-    Abs 4; die Auflösung nicht, wenn der Mangel geringfügig ist (Abs 5). geringfuegigErwiesen: Der Unternehmer hat
-    die Geringfügigkeit bewiesen; Zweifel gehen zu seinen Lasten. -/
-def behelfe (mangel : Bool) (verbesserung austausch : Abhilfelage) (g : Sekundaergruende)
+/-- Ob der Verbraucher einen Behelf beim Warenkauf hat (§ 12 Abs 1 bis 5 VGG): ja, nein oder offen. Ohne Mangel keiner.
+    Verbesserung und Austausch, wenn sie wählbar sind (Wertung, `Abhilfelage.waehlbar`); Preisminderung und Auflösung
+    nur mit einem Grund des Abs 4, die Auflösung nicht, wenn der Mangel geringfügig ist (Abs 5). geringfuegigErwiesen:
+    Der Unternehmer hat die Geringfügigkeit bewiesen; Zweifel gehen zu seinen Lasten. Die Herstellung (§ 20 Abs 2, digital)
+    gehört nicht zu den Behelfen beim Warenkauf. -/
+def behelfeW (mangel : Bool) (verbesserung austausch : Abhilfelage) (g : Sekundaergruende)
+    (geringfuegigErwiesen : Bool) : Behelf → Grundlagen.Wertung.Wertung
+  | .verbesserung => if mangel then verbesserung.waehlbar else .nein
+  | .austausch => if mangel then austausch.waehlbar else .nein
+  | .herstellung => .nein
+  | .preisminderung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden)
+  | .aufloesung => Grundlagen.Wertung.Wertung.ofBool (mangel && g.vorhanden && !geringfuegigErwiesen)
+
+/-- Die Behelfe, die beim Warenkauf **feststehen** (`behelfeW` ist `ja`), in der Reihenfolge Verbesserung, Austausch,
+    Preisminderung, Auflösung. Ohne Mangel: keiner. Was von einer offenen Wertung abhängt, steht in `behelfeOffen`, nicht
+    hier: Die Liste sagt nicht „kein Behelf“ über das, was offen ist. -/
+def behelfeFeststehend (mangel : Bool) (verbesserung austausch : Abhilfelage) (g : Sekundaergruende)
     (geringfuegigErwiesen : Bool) : List Behelf :=
-  if !mangel then []
-  else
-    (if verbesserung.waehlbar then [.verbesserung] else []) ++
-    (if austausch.waehlbar then [.austausch] else []) ++
-    (if g.vorhanden then [.preisminderung] else []) ++
-    (if g.vorhanden && !geringfuegigErwiesen then [.aufloesung] else [])
+  [Behelf.verbesserung, .austausch, .preisminderung, .aufloesung].filter
+    (fun b => decide (behelfeW mangel verbesserung austausch g geringfuegigErwiesen b = .ja))
+
+/-- Die Behelfe beim Warenkauf, die **offen** sind (`behelfeW` ist `offen`): Sie hängen an einer offenen Wertung des
+    Aufwands (§ 12 Abs 2 Satz 2). -/
+def behelfeOffen (mangel : Bool) (verbesserung austausch : Abhilfelage) (g : Sekundaergruende)
+    (geringfuegigErwiesen : Bool) : List Behelf :=
+  [Behelf.verbesserung, .austausch, .preisminderung, .aufloesung].filter
+    (fun b => decide (behelfeW mangel verbesserung austausch g geringfuegigErwiesen b = .offen))
 
 /-- Hat der Unternehmer das Recht, die Herstellung zu verweigern (§ 12 Abs 3)? Nur wenn beides unmöglich oder
-    unverhältnismäßig aufwendig ist. -/
-def herstellungVerweigerbar (verbesserung austausch : Abhilfelage) : Bool :=
-  verbesserung.verweigerbar && austausch.verweigerbar
+    unverhältnismäßig aufwendig ist (Kleene-Verknüpfung; steht eine Unmöglichkeit fest, schlägt sie einen offenen Aufwand). -/
+def herstellungVerweigerbar (verbesserung austausch : Abhilfelage) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und verbesserung.verweigerbar austausch.verweigerbar
 
 /-- § 12 Abs 2a (seit 1. Oktober 2026): Muss der Unternehmer vor der Abhilfe informieren? Ja, über das Wahlrecht
     zwischen Verbesserung und Austausch und über die mögliche Fristverlängerung; die Pflicht besteht nur bei Verträgen
@@ -233,33 +265,33 @@ def rueckzahlungFristEnde (zugangTag : Nat) : Nat := zugangTag + 14
 
 /-- Befund (§ 12 Abs 1): Ohne Mangel hat der Verbraucher keinen Behelf. -/
 theorem ohne_mangel_kein_behelf (v a : Abhilfelage) (g : Sekundaergruende) (b : Bool) :
-    behelfe false v a g b = [] := by
-  simp [behelfe]
+    behelfeFeststehend false v a g b = [] ∧ behelfeOffen false v a g b = [] := by
+  simp [behelfeFeststehend, behelfeOffen, behelfeW, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 12 Abs 2, 4): Ohne einen Grund des Abs 4 gibt es weder Preisminderung noch Auflösung: zunächst nur
     Herstellung. -/
 theorem zunaechst_nur_herstellung (v a : Abhilfelage) (b : Bool) :
-    Behelf.preisminderung ∉ behelfe true v a {} b ∧ Behelf.aufloesung ∉ behelfe true v a {} b := by
-  simp [behelfe, Sekundaergruende.vorhanden]
+    Behelf.preisminderung ∉ behelfeFeststehend true v a {} b ∧ Behelf.aufloesung ∉ behelfeFeststehend true v a {} b := by
+  simp [behelfeFeststehend, behelfeW, Sekundaergruende.vorhanden, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 12 Abs 5): Bei erwiesen geringfügigem Mangel ist die Auflösung nie dabei, die Preisminderung bei einem
     Grund des Abs 4 aber schon. -/
 theorem geringfuegig_nur_minderung (v a : Abhilfelage) (g : Sekundaergruende) (hg : g.vorhanden = true) :
-    Behelf.aufloesung ∉ behelfe true v a g true ∧ Behelf.preisminderung ∈ behelfe true v a g true := by
-  simp [behelfe, hg]
+    Behelf.aufloesung ∉ behelfeFeststehend true v a g true ∧ Behelf.preisminderung ∈ behelfeFeststehend true v a g true := by
+  simp [behelfeFeststehend, behelfeW, hg, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 12 Abs 5 Satz 2): Bei Zweifeln (nicht erwiesen geringfügig) ist die Auflösung bei einem Grund des Abs 4
     möglich. -/
 theorem zweifel_zu_lasten_unternehmer (v a : Abhilfelage) (g : Sekundaergruende) (hg : g.vorhanden = true) :
-    Behelf.aufloesung ∈ behelfe true v a g false := by
-  simp [behelfe, hg]
+    Behelf.aufloesung ∈ behelfeFeststehend true v a g false := by
+  simp [behelfeFeststehend, behelfeW, hg, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund (§ 12 Abs 2): Der Verbraucher kann nur dann zwischen Verbesserung und Austausch wählen, wenn beide
     wählbar sind; ist eine unmöglich, bleibt nur die andere. -/
 theorem wahl_nur_wenn_beide_moeglich (v a : Abhilfelage) (g : Sekundaergruende) (b : Bool) :
-    (Behelf.verbesserung ∈ behelfe true v a g b ∧ Behelf.austausch ∈ behelfe true v a g b) ↔
-      (v.waehlbar = true ∧ a.waehlbar = true) := by
-  cases hv : v.waehlbar <;> cases ha : a.waehlbar <;> simp [behelfe, hv, ha]
+    (Behelf.verbesserung ∈ behelfeFeststehend true v a g b ∧ Behelf.austausch ∈ behelfeFeststehend true v a g b) ↔
+      (v.waehlbar = .ja ∧ a.waehlbar = .ja) := by
+  simp [behelfeFeststehend, behelfeW]
 
 /-- Befund (§ 14 Abs 2): Die Minderung übersteigt nie den Preis. -/
 theorem minderung_hoechstens_preis (p w f : Nat) : minderungCent p w f ≤ p := by
@@ -298,28 +330,159 @@ theorem montage_kosten_unternehmer :
 theorem rueckzahlung_frist : rueckzahlungFristEnde 100 = 114 ∧ rueckzahlungFristEnde 0 = 14 := by
   decide
 
+/-- **Satz (Verhaltenserhalt, AP 209c):** Sind beide Wertungen der beiden Lagen entschieden (`ja` oder `nein`), liefert
+    `waehlbar` genau das, was die frühere Wahrheitswert-Fassung lieferte: `moeglich && !unverhaeltnismaessigImVergleich`. -/
+theorem waehlbar_wie_bisher (a : Abhilfelage) (b : Bool)
+    (h : a.unverhaeltnismaessigImVergleich = Grundlagen.Wertung.Wertung.ofBool b) :
+    a.waehlbar = Grundlagen.Wertung.Wertung.ofBool (a.moeglich && !b) := by
+  unfold Abhilfelage.waehlbar
+  rw [h]
+  cases a.moeglich <;> cases b <;> simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und,
+    Grundlagen.Wertung.Wertung.nicht]
+
+/-- **Satz (Verhaltenserhalt, AP 209c):** wie `waehlbar_wie_bisher` für `verweigerbar`
+    (`!moeglich || unverhaeltnismaessigAbsolut`). -/
+theorem verweigerbar_wie_bisher (a : Abhilfelage) (b : Bool)
+    (h : a.unverhaeltnismaessigAbsolut = Grundlagen.Wertung.Wertung.ofBool b) :
+    a.verweigerbar = Grundlagen.Wertung.Wertung.ofBool (!a.moeglich || b) := by
+  unfold Abhilfelage.verweigerbar
+  rw [h]
+  cases a.moeglich <;> cases b <;> simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
+
+/-- **Satz (feststehend schlägt offen):** Eine unmögliche Abhilfe ist nicht wählbar und für den Unternehmer verweigerbar,
+    gleichgültig, wie die Aufwandsfragen ausgehen (auch wenn sie offen sind). -/
+theorem unmoeglich_schlaegt_offen (a : Abhilfelage) (h : a.moeglich = false) :
+    a.waehlbar = .nein ∧ a.verweigerbar = .ja := by
+  unfold Abhilfelage.waehlbar Abhilfelage.verweigerbar
+  rw [h]
+  cases a.unverhaeltnismaessigImVergleich <;> cases a.unverhaeltnismaessigAbsolut <;>
+    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.oder,
+      Grundlagen.Wertung.Wertung.nicht]
+
+/-- Die Lage einer Abhilfe als Eingabe: `a'` verfeinert `a`, wenn `moeglich` gleich bleibt und die beiden Wertungen
+    verfeinert werden; entschieden heißt: keine der beiden ist offen. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Abhilfelage :=
+  ⟨fun a a' => a'.moeglich = a.moeglich ∧
+      Grundlagen.Wertung.Wertung.Verfeinert a.unverhaeltnismaessigImVergleich a'.unverhaeltnismaessigImVergleich ∧
+      Grundlagen.Wertung.Wertung.Verfeinert a.unverhaeltnismaessigAbsolut a'.unverhaeltnismaessigAbsolut,
+   fun a => a.unverhaeltnismaessigImVergleich ≠ .offen ∧ a.unverhaeltnismaessigAbsolut ≠ .offen⟩
+
+/-- **Satz (Monotonie, `waehlbar`):** Wer den Aufwand entscheidet, verfeinert die Wählbarkeit. -/
+theorem waehlbar_monoton : Grundlagen.WertungSchnittstelle.Monoton Abhilfelage.waehlbar := by
+  rintro a a' ⟨hm, h1, _⟩
+  show Grundlagen.Wertung.Wertung.Verfeinert a.waehlbar a'.waehlbar
+  unfold Abhilfelage.waehlbar
+  rw [hm]
+  exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.nicht_mono h1)
+
+/-- **Satz (Monotonie, `verweigerbar`).** -/
+theorem verweigerbar_monoton : Grundlagen.WertungSchnittstelle.Monoton Abhilfelage.verweigerbar := by
+  rintro a a' ⟨hm, _, h2⟩
+  show Grundlagen.Wertung.Wertung.Verfeinert a.verweigerbar a'.verweigerbar
+  unfold Abhilfelage.verweigerbar
+  rw [hm]
+  exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) h2
+
+/-- **Satz (Exaktheit, `waehlbar`):** Ist die Wählbarkeit offen, ist die Abhilfe möglich und der Aufwand im Vergleich
+    offen; mit `nein` wird sie `ja`, mit `ja` wird sie `nein`. Die Wertung kommt genau einmal vor (read-once). -/
+theorem waehlbar_exakt : Grundlagen.WertungSchnittstelle.Exakt Abhilfelage.waehlbar := by
+  intro a ho
+  have ho' : a.waehlbar = .offen := Decidable.of_not_not ho
+  have hm : a.moeglich = true := by
+    cases hm : a.moeglich
+    · have := (unmoeglich_schlaegt_offen a hm).1
+      rw [this] at ho'; exact absurd ho' (by decide)
+    · rfl
+  have hw : a.unverhaeltnismaessigImVergleich = .offen := by
+    unfold Abhilfelage.waehlbar at ho'
+    rw [hm] at ho'
+    cases hw : a.unverhaeltnismaessigImVergleich <;>
+      simp [hw, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und,
+        Grundlagen.Wertung.Wertung.nicht] at ho'
+    rfl
+  refine ⟨{ a with unverhaeltnismaessigImVergleich := .nein }, { a with unverhaeltnismaessigImVergleich := .ja },
+    ⟨rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩,
+    ⟨rfl, hw ▸ Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩, ?_, ?_, ?_⟩
+  · show Abhilfelage.waehlbar { a with unverhaeltnismaessigImVergleich := .nein } ≠ .offen
+    simp [Abhilfelage.waehlbar, hm, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und,
+      Grundlagen.Wertung.Wertung.nicht]
+  · show Abhilfelage.waehlbar { a with unverhaeltnismaessigImVergleich := .ja } ≠ .offen
+    simp [Abhilfelage.waehlbar, hm, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und,
+      Grundlagen.Wertung.Wertung.nicht]
+  · show ¬ Grundlagen.Wertung.Wertung.Verfeinert (Abhilfelage.waehlbar { a with unverhaeltnismaessigImVergleich := .nein })
+      (Abhilfelage.waehlbar { a with unverhaeltnismaessigImVergleich := .ja })
+    simp [Abhilfelage.waehlbar, hm, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und,
+      Grundlagen.Wertung.Wertung.nicht, Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (Monotonie und Exaktheit, `waehlbar`, Schnittstelle):** `waehlbar_monoton` und `waehlbar_exakt`; damit ist die
+    Wählbarkeit offen genau dann, wenn zwei Verfeinerungen des Aufwands verschieden ausgehen
+    (`Grundlagen.WertungSchnittstelle.offen_gdw`). -/
+theorem waehlbar_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton Abhilfelage.waehlbar ∧
+      Grundlagen.WertungSchnittstelle.Exakt Abhilfelage.waehlbar :=
+  ⟨waehlbar_monoton, waehlbar_exakt⟩
+
+/-- **Satz (Monotonie, `behelfeW`, Schnittstelle):** Entscheidet man den Aufwand beider Abhilfen, verfeinert sich für jeden
+    Behelf die Wertung, ob er besteht (`Monoton.bestimmt_bleibt`: Was feststeht, bleibt). -/
+theorem behelfeW_monoton (mangel : Bool) (g : Sekundaergruende) (gf : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton
+      (fun p : Abhilfelage × Abhilfelage => behelfeW mangel p.1 p.2 g gf) := by
+  rintro p p' ⟨h1, h2⟩ b
+  show Grundlagen.Wertung.Wertung.Verfeinert (behelfeW mangel p.1 p.2 g gf b) (behelfeW mangel p'.1 p'.2 g gf b)
+  cases b <;> simp only [behelfeW] <;>
+    first
+    | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | (cases mangel <;> simp only [Bool.false_eq_true, ↓reduceIte] <;>
+        first
+        | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+        | exact waehlbar_monoton _ _ h1
+        | exact waehlbar_monoton _ _ h2)
+
 /-! ## Beispiele (Nicht-Leerheit) -/
 
-/-- Beide Abhilfen möglich. -/
-def beideMoeglich : Abhilfelage := {}
+/-- Beide Abhilfen möglich, der Aufwand ausdrücklich nicht unverhältnismäßig (Annahme dieser Beispiele). -/
+def beideMoeglich : Abhilfelage := { unverhaeltnismaessigImVergleich := .nein, unverhaeltnismaessigAbsolut := .nein }
 
-/-- Eine unmögliche Abhilfe. -/
-def unmoeglich : Abhilfelage := { moeglich := false }
+/-- Eine unmögliche Abhilfe (der Aufwand ist dann gleichgültig). -/
+def unmoeglich : Abhilfelage :=
+  { moeglich := false, unverhaeltnismaessigImVergleich := .nein, unverhaeltnismaessigAbsolut := .nein }
 
-/-- Jeder Ausgang von `behelfe` kommt vor: mangelfrei, nur Herstellung nach Wahl, nur Austausch, Herstellung nach Wahl
+/-- Eine mögliche Abhilfe, deren Aufwand offen ist (Voreinstellung: weder als verhältnismäßig noch als
+    unverhältnismäßig angenommen). -/
+def offenerAufwand : Abhilfelage := {}
+
+/-- Jeder Ausgang von `behelfeFeststehend` kommt vor: mangelfrei, nur Herstellung nach Wahl, nur Austausch, Herstellung nach Wahl
     mit Minderung und Auflösung, Minderung ohne Auflösung (geringfügig). Das Beispiel mit zwei unmöglichen Abhilfen
     und ohne Grund des Abs 4 (`[]`) zeigt nur, dass das Modell Z 3 nicht aus der Unmöglichkeit ableitet (siehe
     Modellannahmen), nicht dass der Verbraucher dann rechtlos wäre. -/
 theorem beispiele_behelfe :
-    behelfe false beideMoeglich beideMoeglich {} false = [] ∧
-    behelfe true beideMoeglich beideMoeglich {} false = [.verbesserung, .austausch] ∧
-    behelfe true unmoeglich beideMoeglich {} false = [.austausch] ∧
-    behelfe true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
+    behelfeFeststehend false beideMoeglich beideMoeglich {} false = [] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich {} false = [.verbesserung, .austausch] ∧
+    behelfeFeststehend true unmoeglich beideMoeglich {} false = [.austausch] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
-    behelfe true unmoeglich unmoeglich { unternehmerVerweigert := true } true = [.preisminderung] ∧
-    behelfe true unmoeglich unmoeglich {} false = [] ∧
-    herstellungVerweigerbar unmoeglich { unverhaeltnismaessigAbsolut := true } = true ∧
-    herstellungVerweigerbar unmoeglich beideMoeglich = false := by
+    behelfeFeststehend true unmoeglich unmoeglich { unternehmerVerweigert := true } true = [.preisminderung] ∧
+    behelfeFeststehend true unmoeglich unmoeglich {} false = [] ∧
+    herstellungVerweigerbar unmoeglich { unverhaeltnismaessigAbsolut := .ja } = .ja ∧
+    herstellungVerweigerbar unmoeglich beideMoeglich = .nein := by
+  decide
+
+/-- **Beispiel (offener Aufwand, AP 209c):** Ist der Aufwand der Verbesserung im Vergleich offen, steht der Behelf
+    „Verbesserung“ nicht fest und ist nicht ausgeschlossen: Er ist offen (`behelfeOffen`), der Austausch bleibt
+    feststehend. Ist die Verbesserung unmöglich, schlägt das den offenen Aufwand: Sie ist nicht wählbar, nichts ist offen.
+    Die Verweigerung der Herstellung ist offen, wenn eine Abhilfe unmöglich und die andere im Aufwand offen ist. Die
+    Herstellung (§ 20 Abs 2, digital) gehört nicht zu den Behelfen beim Warenkauf (`nein`). -/
+theorem behelfe_offen_beispiel :
+    behelfeFeststehend true offenerAufwand beideMoeglich {} false = [.austausch] ∧
+    behelfeOffen true offenerAufwand beideMoeglich {} false = [.verbesserung] ∧
+    behelfeFeststehend true unmoeglich offenerAufwand {} false = [] ∧
+    behelfeOffen true unmoeglich offenerAufwand {} false = [.austausch] ∧
+    behelfeOffen true unmoeglich unmoeglich {} false = [] ∧
+    behelfeW true offenerAufwand offenerAufwand {} false .verbesserung = .offen ∧
+    herstellungVerweigerbar unmoeglich offenerAufwand = .offen ∧
+    herstellungVerweigerbar unmoeglich { moeglich := false, unverhaeltnismaessigAbsolut := .ja } = .ja ∧
+    behelfeW true offenerAufwand offenerAufwand {} false .herstellung = .nein := by
   decide
 
 /-- Preisminderung: Kaufpreis 799 Euro, Wert der übergebenen Ware 680 Euro, Wert der mangelfreien Ware 850 Euro:

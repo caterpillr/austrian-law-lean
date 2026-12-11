@@ -57,10 +57,12 @@ open ABGB.ErwachsenenschutzBehandlung PatVG.Patientenverfuegung in
     **Antwort:** Nein, eine verbindliche Patientenverfügung ist nach acht Jahren (96 Monaten) nicht
     mehr verbindlich, hier sind es erst 72. Die Behandlung muss ohne Befassung des Vertreters
     unterbleiben (§ 253 Abs 4 ABGB, § 7 Abs 1 PatVG), wenn es keine Hinweise auf ihre Unwirksamkeit
-    gibt. -/
+    gibt. **Annahme:** Die medizinische Wissenschaft hat sich im Hinblick auf den Inhalt nicht wesentlich geändert
+    (§ 10 Abs 1 Z 3 PatVG, `wissenschaftWesentlichGeaendert := .nein`); bei offener Wertung wäre der Status
+    `unwirksamkeitOffen`. -/
 theorem beatmung_nach_sechs_jahren :
     ({ entscheidungsfaehig := false, vertreterBereiche := [.medizin],
-       verbindlichAbgelehnt := verbindlicheAblehnung (status vollstaendig 72) } : Behandlung).zustimmung
+       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status vollstaendig 72) } : Behandlung).zustimmung
       = .unterbleibt := by
   decide
 
@@ -69,7 +71,8 @@ open PatVG.Patientenverfuegung in
     nie erneuert, bin aber heute noch voll entscheidungsfähig. Ist sie noch verbindlich?
     **Antwort:** Nein, nach Ablauf von acht Jahren verliert sie die Verbindlichkeit (§ 7 Abs 1 PatVG),
     sie ist aber der Ermittlung Ihres Willens weiter zu Grunde zu legen (§ 8 PatVG). Nach der
-    Erneuerung mit ärztlicher Aufklärung läuft die Frist neu. -/
+    Erneuerung mit ärztlicher Aufklärung läuft die Frist neu. (Annahme: Die medizinische Wissenschaft hat sich nicht
+    wesentlich geändert, § 10 Abs 1 Z 3 PatVG, `.nein`; bei offener Wertung wäre der Status `unwirksamkeitOffen`.) -/
 theorem zehn_jahre_alt :
     status vollstaendig 120 = .beachtlich := by
   decide
@@ -78,7 +81,8 @@ open PatVG.Patientenverfuegung in
 /-- **Frage:** Ich habe meine Patientenverfügung beim Rechtsanwalt unterschrieben, aber keine
     ärztliche Aufklärung gehabt. Ist sie verbindlich?
     **Antwort:** Nein, die ärztliche Aufklärung gehört zur verbindlichen Patientenverfügung (§ 5 PatVG).
-    Sie bleibt als Willensäußerung beachtlich (§ 8 PatVG). -/
+    Sie bleibt als Willensäußerung beachtlich (§ 8 PatVG). (Annahme: Die medizinische Wissenschaft hat sich nicht
+    wesentlich geändert, § 10 Abs 1 Z 3 PatVG, `.nein`.) -/
 theorem ohne_aufklaerung :
     status { vollstaendig with aufklaerungDokumentiert := false } 1 = .beachtlich := by
   decide

@@ -61,7 +61,8 @@ ABGB § 242 (`NOR40193048`), § 245 (`NOR40193051`), § 246 (`NOR40269688`), § 
 
 * Ob Anton entscheidungsfähig ist (hier angenommen: nein), ob die Verfügung die Lungenentzündung und die
   Beatmung konkret erfasst und die Folgen zutreffend einschätzt (angenommen), ob es Hinweise auf ihre
-  Unwirksamkeit gibt (angenommen: nein).
+  Unwirksamkeit gibt (angenommen: nein), ob sich die medizinische Wissenschaft im Hinblick auf den Inhalt wesentlich
+  geändert hat (§ 10 Abs 1 Z 3 PatVG, angenommen: nein; bei offener Wertung wäre der Status `unwirksamkeitOffen`).
 * Das Verfahren der Eintragung, die Erwachsenenvertreter-Verfügung, Gerichtsverfahren, Pflichten des
   Vertreters, Entschädigung. Die Abfolge nach dem Notfall (§ 253 Abs 3 Satz 2) nur als Pflicht.
 
@@ -104,11 +105,12 @@ theorem vorsorgevollmacht_und_alltag :
   decide
 
 /-- Teil 2: Nach 91 Monaten ist die Verfügung verbindlich; die Beatmung unterbleibt, obwohl die
-    zustimmungsbefugte Berta zustimmen würde. -/
+    zustimmungsbefugte Berta zustimmen würde. (Annahme: Die Wissenschaft hat sich nicht wesentlich geändert,
+    § 10 Abs 1 Z 3 PatVG; `vollstaendig` setzt `wissenschaftWesentlichGeaendert := .nein`.) -/
 theorem beatmung_unterbleibt :
     status antonsVerfuegung 91 = .verbindlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
-       verbindlichAbgelehnt := verbindlicheAblehnung (status antonsVerfuegung 91) } : Behandlung).zustimmung
+       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status antonsVerfuegung 91) } : Behandlung).zustimmung
       = .unterbleibt := by
   decide
 
@@ -119,13 +121,13 @@ theorem beatmung_unterbleibt :
 theorem verfuegung_nach_neun_jahren :
     status antonsVerfuegung 110 = .beachtlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
-       verbindlichAbgelehnt := verbindlicheAblehnung (status antonsVerfuegung 110) } : Behandlung).zustimmung
+       verbindlichAbgelehnt := verbindlicheAblehnungFeststehend (status antonsVerfuegung 110) } : Behandlung).zustimmung
       = .vertreter ∧
     status { antonsVerfuegung with verlustMonat := some 80 } 110 = .verbindlich ∧
     status { antonsVerfuegung with verlustMonat := some 100 } 110 = .beachtlich ∧
     ({ entscheidungsfaehig := false, vertreterBereiche := bertaBereiche,
        verbindlichAbgelehnt :=
-         verbindlicheAblehnung (status { antonsVerfuegung with verlustMonat := some 80 } 110) } :
+         verbindlicheAblehnungFeststehend (status { antonsVerfuegung with verlustMonat := some 80 } 110) } :
         Behandlung).zustimmung = .unterbleibt := by
   decide
 

@@ -70,7 +70,7 @@ SEITEN = [
     ("site/inhalt.md", "inhalt.html", "Inhalt"),
     ("site/karte.md", "karte.html", "Karte"),
     ("site/grundrechte.md", "grundrechte.html", "Grundrechte"),
-    ("site/dot.md", "dot.html", "Abläufe als Diagramme"),
+    ("site/diagramme.md", "diagramme.html", "Diagramme"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
     ("site/fragen.md", "fragen.html", "Fragen"),
@@ -82,7 +82,7 @@ SEITEN = [
     ("PLAN.md", "plan.html", "Plan"),
     ("site/verwandte.md", "verwandte.html", "Verwandte Projekte"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "dot.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -93,8 +93,10 @@ def link(href: str, basis: str = "") -> str:
         return href
     pfad, _, anker = href.partition("#")
     anker = f"#{anker}" if anker else ""
-    if re.fullmatch(r"dot/[a-z0-9-]+\.(?:dot|svg)", pfad):  # Ausgaben von tools/dot_export.sh, der Bau kopiert sie
+    if re.fullmatch(r"(?:dot/[a-z0-9-]+\.(?:dot|svg)|umfang\.svg)", pfad):  # Ausgaben von tools/dot_export.sh / umfang.svg
         return basis + pfad
+    if pfad in ("site/dot.md", "dot.md", "dot.html"):
+        return basis + "diagramme/ablaeufe.html" + anker
     if pfad.endswith(".html"):  # schon eine Seite der Webseite (oder docs/, leanviz/)
         return (basis + href) if not href.startswith("../") else href
     for quelle, ausgabe, _ in SEITEN:
@@ -157,6 +159,12 @@ def spannungen() -> list[dict]:
                 titel, _, rest = teil.partition("\n")
                 art = re.search(r"\*\*Art:\*\*\s*([^\n.,;—–-]+)", rest)
                 art = art.group(1).strip() if art else ""
+                zeile = re.search(r"\*\*Art:\*\*([^\n]*)", rest)
+                gefunden = [k for k in SPANNUNG_ARTEN if zeile and k in zeile.group(1)]
+                if art not in SPANNUNG_ARTEN or len(gefunden) != 1:
+                    print(f"WARNUNG: Spannung „{titel.strip()}“ ({datei.relative_to(ROOT)}): "
+                          f"„**Art:**“ ist {('„' + zeile.group(1).strip() + '“') if zeile else 'nicht vorhanden'}, "
+                          f"verlangt ist genau ein Schlüssel aus {', '.join(SPANNUNG_ARTEN)}", file=sys.stderr)
                 eintraege.append({"titel": titel.strip(), "text": rest.strip(), "art": art,
                                   "datei": str(datei.relative_to(ROOT))})
     return eintraege
@@ -172,7 +180,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
 THEMA_GESETZ = {
     1: "EheG EPG KBGG FamZeitbG FLAG PatVG OTPG NAeG UVG VKG AussStrG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BEinstG BMSVG BPGG BSVG "
-       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG UG HSG UrlG SHGG WMG SOHAG NOeKGG "
+       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG HSG UrlG SHGG WMG SOHAG NOeKGG "
        "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG",
     3: "MRG RichtWG WEG BTVG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
@@ -635,7 +643,8 @@ def md_zu_html(text: str, toc: bool = False, basis: str = "", seite: str = "",
     if toc and md.toc_tokens:
         body = re.sub(r"(</h1>)", r'\1<nav class="toc"><p>Auf dieser Seite</p>' + md.toc + "</nav>",
                       body, count=1)
-    body = re.sub(r'href="([^"]*)"', lambda m: f'href="{html.escape(link(html.unescape(m.group(1)), basis))}"', body)
+    body = re.sub(r'(href|src)="([^"]*)"',
+                  lambda m: f'{m.group(1)}="{html.escape(link(html.unescape(m.group(2)), basis))}"', body)
     body = re.sub(r"<table( [^>]*)?>", r'<div class="table-wrap"><table\1>', body).replace("</table>", "</table></div>")
     body = ris_links(body)
     body = api_links(body, basis, seite, eigenes_modul, importe)
@@ -808,7 +817,7 @@ FRAGEN_GRUPPE = {
     # AustrianLawLean/Fragen/<Datei>.lean
     "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "Datenschutz": 7, "Testament": 1, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Behinderung": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "Aufenthalt": 7, "Lohnsteuer": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Erwachsenenschutz": 1, "Familie": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsvereinbarung": 2,
-    "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2,
+    "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Schuelerbeihilfe": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "Lenkberechtigung": 6, "Gleichheit": 7,
     "Pflichten": 4,
@@ -942,7 +951,8 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
     for gruppe in STEUER_GRUPPEN:
         drin = [z for z in zeilen if z["gruppe"] == gruppe]
         if drin:
-            teile.append(f"| {gruppe} | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
+            url = f"steuern/{slugify(gruppe)}.html"
+            teile.append(f"| [{gruppe}]({url}) | {len(drin)} | {sum(1 for z in drin if z['module'])} |")
     alle, _, modelliert = steuern_zahlen(zeilen)
     teile.append(f"| **Zusammen** | **{alle}** | **{modelliert}** |")
     return "\n".join(teile)
@@ -950,16 +960,36 @@ def steuern_uebersicht(zeilen: list[dict]) -> str:
 
 def steuern_laender(zeilen: list[dict]) -> str:
     """Landes- und Gemeindeabgaben je Land (Tabelle für `steuern.md`)."""
-    teile = ["| Land | Landesabgaben | Gemeindeabgaben | Zusammen |", "|---|---|---|---|"]
+    url_la = f"steuern/{slugify('Landesabgaben')}.html"
+    url_ge = f"steuern/{slugify('Gemeindeabgaben')}.html"
+    teile = [f"| Land | [Landesabgaben]({url_la}) | [Gemeindeabgaben]({url_ge}) | Zusammen |", "|---|---|---|---|"]
     summen = [0, 0]
     for land in STEUER_LAENDER:
         la = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Landesabgaben")
         ge = sum(1 for z in zeilen if z.get("land") == land and z["gruppe"] == "Gemeindeabgaben")
         summen[0] += la
         summen[1] += ge
-        teile.append(f"| {land} | {la} | {ge} | {la + ge} |")
+        la_cell = f"[{la}]({url_la}#{slugify(land)})" if la else "0"
+        ge_cell = f"[{ge}]({url_ge}#{slugify(land)})" if ge else "0"
+        teile.append(f"| {land} | {la_cell} | {ge_cell} | {la + ge} |")
     teile.append(f"| **Zusammen** | **{summen[0]}** | **{summen[1]}** | **{sum(summen)}** |")
     return "\n".join(teile)
+
+
+def kuerze_satz(text: str, grenze: int = 60) -> str:
+    """Zeigt bei langen Satz-/Betragsangaben nur ~2 Zeilen Vorschau und klappt den Rest per „mehr …“ auf."""
+    e = html.escape
+    if not text:
+        return '<span class="leer">nicht angegeben</span>'
+    if len(text) <= grenze:
+        return e(text)
+    schnitt = max(text.rfind(" ", 30, grenze), text.rfind(";", 30, grenze), text.rfind(",", 30, grenze))
+    if schnitt < 30:
+        schnitt = grenze
+    kurz = text[:schnitt].rstrip(" ,;:")
+    rest = text[schnitt:].lstrip()
+    return (f'{e(kurz)} …'
+            f'<details class="satz-mehr"><summary>mehr …</summary><p>{e(rest)}</p></details>')
 
 
 def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
@@ -970,7 +1000,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
     for z in sorted(drin, key=lambda x: x["name"]):
         grundlage = "<br>".join(
             f'<a class="ris" href="{e(g["url"])}">{e(g["kurz"])} {e(g["norm"])}</a>' for g in z["grundlage"])
-        satz = e(z["satz"]) if z["satz"] else '<span class="leer">nicht angegeben</span>'
+        satz = kuerze_satz(z["satz"])
         erhebung = e(z["erhebung"]) if z["erhebung"] else '<span class="leer">nicht angegeben</span>'
         if z["module"]:
             links = []
@@ -1005,35 +1035,48 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
             + "".join(reihen) + "</tbody></table>\n")  # den Rahmen `table-wrap` setzt md_zu_html
 
 
-def steuern_html(zeilen: list[dict], modul_seiten: dict[str, str]) -> str:
-    """Je Gruppe eine Überschrift und eine Tabelle; die Landes- und Gemeindeabgaben je Land mit eigener
-    Unterüberschrift und Tabelle."""
+def steuern_seiten(zeilen: list[dict], modul_seiten: dict[str, str]) -> list[dict]:
+    """Je Steuergruppe eine eigene Unterseite unter `steuern/<slug>.html`."""
     e = html.escape
-    teile = []
+    seiten: list[dict] = []
     for gruppe in STEUER_GRUPPEN:
         drin = [z for z in zeilen if z["gruppe"] == gruppe]
         if not drin:
             continue
         modelliert = sum(1 for z in drin if z["module"])
-        teile.append(f"\n## {e(gruppe)}\n\n{len(drin)} Einträge, davon {modelliert} im Modell.\n")
+        teile = [
+            f"# {e(gruppe)}\n",
+            "[← Alle Steuern und Abgaben](steuern.md)\n",
+            f"**{len(drin)} Einträge**, davon **{modelliert} im Modell**. Stand der Beträge: 7. Dezember 2026 "
+            f"(inoffiziell, keine Rechtsauskunft).\n",
+        ]
         if gruppe in STEUER_LAND_GRUPPEN:
             for land in STEUER_LAENDER:
                 im_land = [z for z in drin if z["land"] == land]
                 if im_land:
                     kopf = "Bundesweit, Bundesgesetze" if land == "Bundesweit" else land
-                    teile.append(f"\n### {e(kopf)}: {e(gruppe)}\n\n{len(im_land)} Einträge.\n")
+                    teile.append(f'\n<h2 id="{slugify(land)}">{e(kopf)}</h2>\n\n{len(im_land)} Einträge.\n')
                     teile.append(steuern_tabelle(im_land, modul_seiten))
         else:
             teile.append(steuern_tabelle(drin, modul_seiten))
-    return "\n".join(teile)
+        seiten.append({"rel_url": f"steuern/{slugify(gruppe)}.html", "md": "\n".join(teile)})
+    return seiten
 
 
 # --- Gerüst ----------------------------------------------------------------------------------------
 
 
 def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
-    karten = ['<a class="entry-card" href="inhalt.html"><b>Was bisher erfasst ist</b>'
+    karten = ['<a class="entry-card" href="inhalt.html"><b>Inhalt</b>'
               '<span>vollständige Tabelle aller formalisierten Gesetze, Bestimmungen und wichtigsten Sätze</span></a>',
+              '<a class="entry-card" href="karte.html"><b>Karte</b>'
+              '<span>Umfangskarte der Bibliothek nach Rechtsgebieten: was abgedeckt ist und was noch fehlt</span></a>',
+              '<a class="entry-card" href="grundrechte.html"><b>Grundrechte</b>'
+              '<span>Karte der österreichischen Grundrechte (StGG, EMRK, B-VG, Minderheiten, Datenschutz) mit '
+              'Prüfschablonen und Lücken</span></a>',
+              '<a class="entry-card" href="diagramme.html"><b>Diagramme</b>'
+              '<span>grafische Abläufe aus Lean-Modulen (Graphviz DOT): Pflichten-Schablone, Fristen und '
+              'Eingriffsprüfung</span></a>',
               '<a class="entry-card" href="befunde.html"><b>Befunde</b>'
               '<span>was beim Formalisieren sichtbar wird: Stichtage, Rundungen, Grenzfälle, nach Themen '
               'geordnet</span></a>',
@@ -1049,11 +1092,17 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>entschiedene Fälle aus der echten Welt (OGH, VwGH, VfGH), im Modell nachgerechnet und mit '
               'dem Spruch verglichen</span></a>',
               '<a class="entry-card" href="steuern.html"><b>Steuern und Abgaben</b>'
-              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, und ob sie im Modell '
-              'nachgerechnet sind</span></a>',
+              '<span>alle Steuern, Abgaben und Gebühren mit Gesetz, Paragraph und Link, nach Gruppen aufgeteilt</span></a>',
               '<a class="entry-card" href="pruefungen.html"><b>Prüfungen</b>'
-              '<span>ein Dokument (etwa Vereinsstatuten) als Datenstruktur auf Vollständigkeit und '
-              'Rechtskonformität geprüft</span></a>']
+              '<span>ein Dokument (etwa Mietvertrag, Arbeitsvertrag oder Vereinsstatuten) auf Vollständigkeit und '
+              'Rechtskonformität geprüft</span></a>',
+              '<a class="entry-card" href="ausprobieren.html"><b>Ausprobieren</b>'
+              '<span>Beispiele direkt im Browser in Lean 4 ausführen und verändern</span></a>',
+              '<a class="entry-card" href="plan.html"><b>Plan</b>'
+              '<span>Arbeitsplan, Ringe, offene Pakete und Stand der Reviews</span></a>',
+              '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
+              '<span>Vergleich mit anderen Formalisierungen (USA, Kanada, Italien, Indien, Offenes Recht, Catala, '
+              'L4)</span></a>']
     if hat_docs:
         karten.append('<a class="entry-card" href="docs/AustrianLawLean.html"><b>API-Dokumentation</b>'
                       '<span>jede Datei, Definition und jeder Satz mit Aussage und Erläuterung, '
@@ -1121,6 +1170,7 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
   Inoffiziell, keine Rechtsauskunft. Rechtsstand {rechtsstand()}. Erzeugt aus dem Repository
   <a href="{REPO}">haraldschilly/austrian-law-lean</a>, Apache-2.0.
   Gesetzestexte: RIS, CC BY 4.0.
+  · <a href="https://harald.schil.ly/impressum/">Impressum</a>
 </footer>
 </body>
 </html>
@@ -1354,7 +1404,7 @@ def main() -> None:
     befunde_text, befunde_liste = befunde_seiten((ROOT / "site" / "befunde.md").read_text(encoding="utf-8"))
     steuer_zeilen = steuern_laden()
     modul_seiten = {d: s["rel_url"] for s in inhalt_liste for d in s["dateien"]}
-    steuern_tabellen = steuern_html(steuer_zeilen, modul_seiten)
+    steuer_liste = steuern_seiten(steuer_zeilen, modul_seiten)
 
     for quelle, ausgabe, _ in SEITEN:
         text = befunde_text if quelle == "site/befunde.md" else (ROOT / quelle).read_text(encoding="utf-8")
@@ -1368,7 +1418,6 @@ def main() -> None:
         text = text.replace("<!-- STEUERN_KENNZAHL -->", steuern_kennzahl(steuer_zeilen))
         text = text.replace("<!-- STEUERN_UEBERSICHT -->", steuern_uebersicht(steuer_zeilen))
         text = text.replace("<!-- STEUERN_LAENDER -->", steuern_laender(steuer_zeilen))
-        text = text.replace("<!-- STEUERN -->", steuern_tabellen)
         if "<!-- GRUNDRECHTE_" in text:
             for name, block in grundrechte_bloecke(fragen, faelle, praxisfaelle).items():
                 text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
@@ -1390,7 +1439,8 @@ def main() -> None:
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (befunde_liste, "befunde.html"),
-                              (inhalt_liste, "inhalt.html")):
+                              (inhalt_liste, "inhalt.html"),
+                              (steuer_liste, "steuern.html")):
         for e in sammlung:
             titel, body = md_zu_html(e["md"], toc=True, basis="../", seite=e["rel_url"],
                                      eigenes_modul=modul_aus_datei(e.get("quelle_datei", "")),
@@ -1400,6 +1450,23 @@ def main() -> None:
                 ziel = aus / e["rel_url"]
                 ziel.parent.mkdir(parents=True, exist_ok=True)
                 ziel.write_text(seite(titel, body, aktuell, hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+
+    # Unterseiten unter Diagramme (derzeit: Abläufe aus site/dot.md)
+    ablaeufe_text = dot_platzhalter((ROOT / "site" / "dot.md").read_text(encoding="utf-8"))
+    ab_titel, ab_body = md_zu_html(ablaeufe_text, toc=True, basis="../", seite="diagramme/ablaeufe.html")
+    if not CHECK_ONLY:
+        assert aus is not None
+        ziel = aus / "diagramme" / "ablaeufe.html"
+        ziel.parent.mkdir(parents=True, exist_ok=True)
+        ziel.write_text(seite(ab_titel, ab_body, "diagramme.html", hat_docs, hat_leanviz, basis="../"), encoding="utf-8")
+        # Weiterleitung für bisherige Links auf dot.html
+        (aus / "dot.html").write_text(
+            '<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
+            '<meta http-equiv="refresh" content="0; url=diagramme/ablaeufe.html">'
+            '<title>Weiterleitung</title></head><body>'
+            '<p>Weiterleitung nach <a href="diagramme/ablaeufe.html">Diagramme / Abläufe</a>.</p></body></html>\n',
+            encoding="utf-8",
+        )
 
     if API_FEHLER:
         print(f"FEHLER: {len(API_FEHLER)} Verweise auf die API sind nicht auflösbar:", file=sys.stderr)

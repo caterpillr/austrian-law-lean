@@ -18,11 +18,13 @@ open AustrianLawLean.StGB.FahrlaessigeToetung in
     **Antwort:** Nein, nach dem OGH (12 Os 19/25y) war das grob fahrlässig, wenn Sorgfaltsverstoß und
     Vorhersehbarkeit zusammentreffen: Dann gilt § 81 Abs 1 StGB, bis drei Jahre. (Die vier Wertungen
     `sorgfaltswidrig`, `vorhersehbar`, `zurechenbar` und `befaehigtUndZumutbar` nimmt das Modell hier
-    entsprechend der Frage als `ja` an.) -/
+    entsprechend der Frage als `ja` an; ebenso `auffallendSorgfaltswidrig`, ob das Verhalten „ungewöhnlich und auffallend
+    sorgfaltswidrig“ ist (§ 6 Abs 3): Der OGH hat es bei 155 statt 70 km/h bejaht. Bliebe sie `offen`, wäre der
+    Strafrahmen offen, `grobeFahrlaessigkeitOffen`.) -/
 theorem frage_155_statt_70 :
     (beurteile .ab2016 { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja,
                          befaehigtUndZumutbar := .ja,
-                         auffallendSorgfaltswidrig := true, geradezuWahrscheinlich := true }).strafdrohung
+                         auffallendSorgfaltswidrig := .ja, geradezuWahrscheinlich := true }).strafdrohung
       = some (.freiheitsstrafeMonate 0 36) := by
   decide
 

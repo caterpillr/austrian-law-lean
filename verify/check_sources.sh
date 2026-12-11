@@ -4,6 +4,15 @@
 #    sie übersetzt und verify/Axioms.lean sie prüft.
 # 2. Keine Optionen oder Befehle, die einen Beweis am Kernel vorbeischleusen oder Teile einer Datei
 #    verstecken. (Übernommen aus math-convex-analysis.)
+# 3. Kernlogik, hart (AGENTS.md 3.2, Issue #744): Keine stille Wertung als Voreinstellung. In `structure`-Feldern und
+#    Funktionsparametern sind `: Wertung := .ja`, `: Wertung := .nein` und `: Wertung := true/false` ein Fehler;
+#    erlaubt ist nur `.offen` (und eine konstante `def x : Wertung := .nein` ohne Parameter).
+# 4. Kernlogik, Ratchet (AGENTS.md 3.2, Audit reviews/2026-12-11-kernlogik-audit.md): Stille `Bool := true/false`-Defaults in
+#    `structure`-Feldern dürfen nur sinken. Der Bestand je Datei steht in verify/bool_defaults.json; mehr Treffer in einer
+#    Datei oder ein Treffer in einer ungelisteten (neuen) Datei ist ein Fehler. Sinkt ein Zähler, meldet das Gate
+#    „Bestand kann gesenkt werden“ (kein Fehler); dann `python3 verify/kernlogik.py --aktualisieren` und die Liste mitcommitten.
+#    Dazu eine Warnung (kein Fehler) für `def … : Bool`, die eine Wertung mit `.ja`/`.nein` vergleichen, ohne
+#    `Festgestellt`/`Feststehend`/`Entschieden` im Namen. Gezählt wird in verify/kernlogik.py (Kommentare vorher entfernt).
 set -euo pipefail
 fail=0
 python3 - <<'PY' || fail=1
@@ -167,5 +176,7 @@ for f in fehler:
     print(f)
 sys.exit(1 if fehler else 0)
 PY
+# 7. Kernlogik-Gate (Regeln 3 und 4 im Kopf dieser Datei): verify/kernlogik.py, gleiche Fehlerausgabe und Exit-Konvention
+python3 verify/kernlogik.py || fail=1
 [ "$fail" = 0 ] && echo "OK: Quellen"
 exit "$fail"

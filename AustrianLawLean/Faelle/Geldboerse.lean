@@ -38,7 +38,8 @@ Rechnung noch durchsetzen?
   (`einordnung_boerse`; Anwendung des OGH RS0012100 auf die Straßenbahn).
 * **Finderlohn (§ 393):** Für die vergessene Börse 5 vH von 300 Euro, also 15 Euro; wäre sie verloren
   gewesen (Variante B), 10 vH, also 30 Euro. Bei 3 000 Euro (Variante A) die Hälfte der Hundertersätze für
-  das Übermaß: vergessen 125 Euro, verloren 250 Euro (`finderlohn_boerse`).
+  das Übermaß: vergessen 125 Euro, verloren 250 Euro (`finderlohn_boerse`; Annahme: kein Ausschlussgrund nach § 394 Z 2 und
+  Z 3, beides Wertungen, ausdrücklich `nein`).
 * **Nur mit Anzeige (§§ 390, 394 Z 2):** Wer die Börse behält und nichts anzeigt (Variante C), hat bei
   300 Euro (über 10 Euro) die Anzeigepflicht verletzt und keinen Finderlohn
   (`ohne_anzeige_kein_lohn`); weil die Frist des § 395 erst mit der Anzeige beginnt, erwirbt er auch kein
@@ -113,13 +114,16 @@ theorem einordnung_boerse :
   decide
 
 /-- Teil 2: Finderlohn. 300 Euro: vergessen 15 Euro, verloren 30 Euro. 3 000 Euro (Variante A): vergessen
-    125 Euro, verloren 250 Euro. Nora hat die Anzeigepflicht erfüllt; die Sache wird Eva ausgefolgt. -/
+    125 Euro, verloren 250 Euro. Nora hat die Anzeigepflicht erfüllt; die Sache wird Eva ausgefolgt. **Annahme** (ausdrücklich
+    gesetzt, `Fund.ohneAusschluss`): Nora hat die Anzeigepflichten nicht schuldhaft verletzt (§ 394 Z 2 ABGB), und die
+    Börse wäre nicht auch sonst ohne Gefährdung wiedererlangt worden (Z 3); beides sind Wertungen, bei offener Frage wäre der
+    Finderlohn `ausschlussOffen`. -/
 theorem finderlohn_boerse :
     anzeigepflicht 30000 false false = true ∧
-    finderlohn { art := einordnung lageTram, wert := 30000 } = .betrag 1500 ∧
-    finderlohn { art := einordnung lageGehsteig, wert := 30000 } = .betrag 3000 ∧
-    finderlohn { art := einordnung lageTram, wert := 300000 } = .betrag 12500 ∧
-    finderlohn { art := einordnung lageGehsteig, wert := 300000 } = .betrag 25000 := by
+    finderlohn (Fund.ohneAusschluss (einordnung lageTram) 30000) = .betrag 1500 ∧
+    finderlohn (Fund.ohneAusschluss (einordnung lageGehsteig) 30000) = .betrag 3000 ∧
+    finderlohn (Fund.ohneAusschluss (einordnung lageTram) 300000) = .betrag 12500 ∧
+    finderlohn (Fund.ohneAusschluss (einordnung lageGehsteig) 300000) = .betrag 25000 := by
   decide
 
 /-- Variante C und E: Wer 300 Euro findet, muss anzeigen; zeigt er nicht an, verliert er den Finderlohn
@@ -127,7 +131,7 @@ theorem finderlohn_boerse :
     (§ 391 Z 2). -/
 theorem ohne_anzeige_kein_lohn :
     anzeigepflicht 30000 false false = true ∧
-    finderlohn { art := einordnung lageTram, wert := 30000, schuldhaftPflichtverletzung := true }
+    finderlohn { Fund.ohneAusschluss (einordnung lageTram) 30000 with schuldhaftPflichtverletzung := .ja }
       = .keiner ∧
     anzeigepflicht 500 false false = false := by
   decide

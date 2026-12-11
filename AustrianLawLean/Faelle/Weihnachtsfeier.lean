@@ -76,10 +76,11 @@ def messung : Messung := .atemluft 65
     Gerhard war befähigt, und die Sorgfalt war ihm zuzumuten (`befaehigtUndZumutbar`), und die bevorstehende
     gefährliche Tätigkeit (Heimfahrt mit dem Pkw) war vorhersehbar (`taetigkeitVorhersehbar`); bleibt eine
     der ersten vier Wertungen `offen`, wäre das Ergebnis `fahrlaessigkeitOffen`, bei offenem
-    `taetigkeitVorhersehbar` `rauschQualifikationOffen .n80Abs1`. -/
+    `taetigkeitVorhersehbar` `rauschQualifikationOffen .n80Abs1`. Das Verhalten ist nicht „ungewöhnlich und auffallend
+    sorgfaltswidrig“ im Sinn des § 6 Abs 3 (`auffallendSorgfaltswidrig := nein`, Annahme des Falls). -/
 def gerhard : Sachverhalt :=
   { sorgfaltswidrig := .ja, vorhersehbar := .ja, zurechenbar := .ja, befaehigtUndZumutbar := .ja,
-    rausch := rauschNachStVO {} messung, taetigkeitVorhersehbar := .ja }
+    auffallendSorgfaltswidrig := .nein, rausch := rauschNachStVO {} messung, taetigkeitVorhersehbar := .ja }
 
 /-- Teil 1: § 81 Abs 2 StGB, bis 3 Jahre. Bleibt `taetigkeitVorhersehbar` offen, bleibt die
     Rauschqualifikation offen (`rauschQualifikationOffen .n80Abs1`). Ohne Alkohol (0,30 mg/l) bliebe es bei
@@ -93,7 +94,7 @@ theorem gerhard_strafrahmen :
     beurteile .ab2016 { gerhard with rausch := rauschNachStVO {} (.atemluft 30) } = .norm .n80Abs1 ∧
     (beurteile .ab2016 { gerhard with rausch := rauschNachStVO {} (.atemluft 30) }).strafdrohung
       = some (.freiheitsstrafeMonate 0 12) ∧
-    beurteile .ab2016 { gerhard with rausch := .keiner, auffallendSorgfaltswidrig := true,
+    beurteile .ab2016 { gerhard with rausch := .keiner, auffallendSorgfaltswidrig := .ja,
                                      geradezuWahrscheinlich := true }
       = .norm .n81Abs1 := by
   decide

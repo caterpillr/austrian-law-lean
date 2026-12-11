@@ -91,7 +91,10 @@ zehn gelesen).
 
 ### Spannung 1: Verfall im Verwaltungsstrafverfahren
 
-**Art:** Widerspruch zwischen Wortlaut (setzt Verfall voraus) und Rechtsprechung (keine Rechtsgrundlage).
+**Art:** Höchstgericht
+
+Der Wortlaut setzt den Verfall voraus, die Aussage des VwGH sieht keine (ausdrückliche) Rechtsgrundlage dafür.
+
 **Wortlaut:** § 92 Abs 1 und 3 („für verfallen erklärten Waren“, „Erlös der Verwertung“); § 36 Abs 10 („auf den Verfall der betreffenden Ware erkannt worden ist“) und § 86 Abs 1 (der dort genannte Verfall ist der nach § 20 Abs 3 StGB) nennen den Verfall ebenfalls; § 90 Abs 8 verweist für das
 Verwaltungsstrafverfahren auf §§ 83 und 85 (Einziehung, Urteilsveröffentlichung).
 **Rechtsprechung:** VwGH Ra 2017/10/0121 (27. 2. 2019), Rechtssatz `ECLI:AT:VWGH:2019:RA2017100121.L02`: „keine ausdrückliche Grundlage für eine Verfallserklärung“. Der Rechtssatz sagt nicht, die Verfallserklärung sei unzulässig; er schließt

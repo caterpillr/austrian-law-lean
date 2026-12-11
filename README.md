@@ -23,6 +23,17 @@
 >
 > Nutzung auf eigene Verantwortung, ohne Gewähr und ohne Haftung (siehe auch [LICENSE](LICENSE), §§ 7 und 8).
 
+**In English:** This is a private hobby project that formalises Austrian law in [Lean 4](https://lean-lang.org), a
+programming language and proof assistant. Statutes are written down as precise rules, and theorems about those rules
+are proved and machine-checked. A proof shows that a statement holds *in the model*, not that the model reproduces the
+law correctly; where the law leaves a legal question open, the model says "open" instead of guessing. The project is
+**unofficial, not legal advice**, and has no connection to the Republic of Austria or any authority; only the texts
+published in the Federal Law Gazette (Bundesgesetzblatt) are binding. The repository, the website and all
+documentation are in German, because the target audience is the German-speaking community. A technical report in
+English (*Austrian Law in Lean 4*, Harald Schilly, Claude Opus / Gemini) describes the library, the methods and the
+results: [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
+Austrian legal terms stay in German with an English explanation at first use.
+
 **Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit Einführung, allen Modulen, Befunden und Fragen
 (Übersicht unter [Inhalt](#inhalt)).
 
@@ -44,8 +55,19 @@ Grenzen, die bewusst in Kauf genommen werden: Unbestimmte Rechtsbegriffe („ang
 Ermessen und Auslegung durch Gerichte lassen sich nicht ausdefinieren. Sie werden, wo nötig, als Parameter
 modelliert. Gerade das macht sichtbar, wo das Recht auf menschliche Wertung angewiesen ist.
 
+### Was dieses Projekt behauptet — und was nicht
+
+| Ebene | Behauptet | Ausdrücklich nicht behauptet |
+| --- | --- | --- |
+| **Quelle & Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder tagesaktuelle Geltung ohne erneuten RIS-Abgleich. |
+| **Wortlaut & Übersetzung** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit `tools/zitate.py` gegen das RIS prüfbar und werden bei jedem Arbeitspaket geprüft; jedes Normmodul nennt `## Nicht modelliert`. | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code; Abweichungen und Korrekturen stehen in [`CORRECTIONS.md`](CORRECTIONS.md) und [`reviews/`](reviews/). |
+| **Beweise (Lean-Kernel)** | Jeder Satz ist vom Lean-Kernel geprüft: kein `sorry`, kein eigenes `axiom`, kein `native_decide`, nur die drei Standardaxiome. | Dass eine bewiesene Eigenschaft über das echte Recht gilt — ein Beweis gilt immer nur *im Modell*. |
+| **Wertungen & Ermessen** | Dreiwertige `Grundlagen.Wertung` (`ja`, `nein`, `offen`) mit `Monoton`/`Exakt` über `Grundlagen.WertungSchnittstelle`; neue Module ohne stille `Bool`-Defaults. | Dass das Modell Abwägungen trifft; ein Teil der Altbestands-Module wird erst schrittweise umgestellt (Kernlogik-Audit, AP 209). |
+| **Rechtsprechung & Fälle** | Ausgewählte OGH-, VwGH-, VfGH- und EGMR-Entscheidungen mit Fundstelle (RS-Nummer/ECLI bzw. Beschwerdenummer/HUDOC) sowie Praxisfälle und Spannungen. | Vollständige Rechtsprechungs-Datenbank, verbindliche Auslegung oder Rechtsberatung. |
+| **Struktur & Verweise** | Typkorrektheit aller Module (Build); einzelne Verweisbefunde als Lean-Sätze (`Befunde.Register`, `Grundlagen.Verweispruefung`). | Eine RIS-weite Struktur- oder Verweisprüfung über das gesamte Bundes- und Landesrecht. |
+
 Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweise für Agenten in
-[AGENTS.md](AGENTS.md).
+[AGENTS.md](AGENTS.md), dokumentierte Korrekturen in [CORRECTIONS.md](CORRECTIONS.md).
 
 ## Wie weit ist das Projekt?
 
@@ -65,7 +87,7 @@ Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen geg
 - [Was bisher erfasst ist](https://dev.harald.schil.ly/austrian-law-lean/inhalt.html): alle Module, je Gesetz eine Seite mit Bestimmungen und Sätzen
 - [Befunde](https://dev.harald.schil.ly/austrian-law-lean/befunde.html): was die Formalisierung über das Recht zeigt
 - [Spannungen](https://dev.harald.schil.ly/austrian-law-lean/spannungen.html): wo Wortlaut, Rechtsprechung und Materialien auseinandergehen
-- [Abläufe als Diagramme](https://dev.harald.schil.ly/austrian-law-lean/dot.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
+- [Diagramme / Abläufe](https://dev.harald.schil.ly/austrian-law-lean/diagramme/ablaeufe.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
 - [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
 - [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
 
@@ -77,11 +99,11 @@ Wortlaut und einer Liste dessen, was **nicht** modelliert ist.
 Die PDFs baut GitHub Actions bei jedem Tag `<paper>-vN.M` (`.github/workflows/paper.yml`). Der Link auf
 `<paper>-neueste` zeigt immer auf die neueste Version (stabiler Link auf das PDF); jede Version hat außerdem ein eigenes Release.
 
-* **Technischer Bericht:** *Österreichisches Recht in Lean 4. Eine formale Bibliothek und ihre Anwendung auf die
-  Prüfung von Wohnungsmietverträgen* (Harald Schilly, Claude). Quelle: [`paper/`](paper/), neueste Version:
-  [oesterreichisches-recht-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/oesterreichisches-recht-in-lean4.pdf)
+* **Technischer Bericht (nur Englisch):** *Austrian Law in Lean 4* (Harald Schilly, Claude Opus / Gemini). Quelle:
+  [`paper/`](paper/), neueste Version:
+  [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf)
   (Tag `bericht-vN.M`). Die Zahlen über die Bibliothek erzeugt `tools/paper_zahlen.py` aus den Quellen
-  (`paper/zahlen.tex`); die CI zählt vor dem Build nach.
+  (`paper/zahlen-en.tex`); die CI zählt vor dem Build nach.
 * **Huber 2018 formalisiert:** *Dual-Use-Verträge formalisiert* (Formalisierung des Aufsatzes von Katharina Huber
   zu Dual-Use-Verträgen, ALJ 2018). Quelle: [`Literatur/huber-2018/`](Literatur/huber-2018/), neueste Version:
   [dual-use-vertraege-formalisiert.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/huber-2018-neueste/dual-use-vertraege-formalisiert.pdf)

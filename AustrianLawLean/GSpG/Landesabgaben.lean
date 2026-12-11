@@ -50,15 +50,6 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "GSpG §57" --gericht Vwgh --text` (siehe `GSpG.Gluecksspielabgabe`): keine Entscheidung zur Höhe der Landeszuschläge oder der Pauschalabgaben gelesen; zu den Landesabgaben selbst wurde die Rechtsprechung der Landesverwaltungsgerichte
 und des VfGH nicht abgefragt.
 
-## Spannungen
-
-### Tirol: Die Steuer „ab drei Geräten“ gilt für alle Geräte oder erst für die ab dem dritten
-**Art:** Lesart
-
-**Wortlaut:** § 2 Abs 4 Tiroler Vergnügungssteuergesetz 2017: „Die Steuer ist erst ab drei Geräten in der selben Betriebsstätte zu entrichten.“ (`LTI40044611`). Der Satz sagt nicht, ob bei drei Geräten die Steuer für alle drei oder nur für das dritte anfällt.
-
-**Modell:** Hauptlesart: ab drei Geräten sind alle Geräte der Betriebsstätte steuerpflichtig (`tirolWettterminalSteuer`); Gegenlesart: nur die Geräte ab dem dritten (`tirolWettterminalAbDrittem`). Die Gegenlesart ist nie höher (`tirol_lesarten_unterschied`). Keine Rechtsprechung gelesen.
-
 ## Befunde
 
 * **Alle Länder mit gefundenem Gesetz verlangen den Höchstsatz von 150 %, keines mehr (`zuschlag_hoechstens_150`):** Wien, Burgenland, Kärnten, Steiermark, Tirol, Niederösterreich, Oberösterreich und Salzburg erheben 150 % der Bundesautomaten- und VLT-Abgabe (Salzburg in zwei Gesetzen, für Automaten in Automatensalons und für Video-Lotterie-Terminals; im Wortlaut bezieht sich Salzburg auf das auf Salzburg entfallende Aufkommen aus der Stammabgabe); das FAG 2024 erlaubt höchstens 150 % (§ 15 Abs 2). Das Land legt einen
@@ -75,6 +66,7 @@ und des VfGH nicht abgefragt.
 **Annahmen:** (1) Der Zuschlag ist ein Prozentsatz der (gerundeten) Stammabgabe, auf volle Cent abgerundet (`Grundlagen.Abgabenarten.zuschlagCent`; das Landesgesetz regelt die Rundung nicht, Annahme aus dem Modul der Zuschläge). (2) Die Stammabgabe ist die Bundesautomaten- und VLT-Abgabe nach § 57 Abs 4 GSpG
 für den Abrechnungszeitraum (`GSpG.Gluecksspielabgabe.ergebnis`). (3) Die Pauschalabgaben rechnen je Gerät und begonnenem Kalendermonat; die Zahl der begonnenen Monate ist Eingabe. (4) Die Höchstsätze der Gemeinden sind Obergrenzen; die tatsächlichen Sätze setzen die Gemeinden
 durch Verordnung oder Beschluss (Eingabe). (5) Die Steiermark hat zum 1. September 2026 die Fassung gewechselt (Monat 202609); `satzStmk` prüft den Monat.
+(6) *Tirol: Die Steuer „ab drei Geräten“ gilt für alle Geräte oder erst für die ab dem dritten.* Wortlaut: § 2 Abs 4 Tiroler Vergnügungssteuergesetz 2017: „Die Steuer ist erst ab drei Geräten in der selben Betriebsstätte zu entrichten.“ (`LTI40044611`). Der Satz sagt nicht, ob bei drei Geräten die Steuer für alle drei oder nur für das dritte anfällt. Das Modell nimmt als Hauptlesart an: Ab drei Geräten sind alle Geräte der Betriebsstätte steuerpflichtig (`tirolWettterminalSteuer`); Gegenlesart: nur die Geräte ab dem dritten (`tirolWettterminalAbDrittem`). Die Gegenlesart ist nie höher (`tirol_lesarten_unterschied`). Keine Rechtsprechung gelesen.
 
 ## Nicht modelliert
 

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Unlautere Geschäftspraktiken (§§ 1, 1a, 2, 39 UWG samt Anhang)
 
@@ -152,7 +154,7 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
 
 **Rechtsprechung:** EuGH C-435/11 (CHS Tour Services), Rn 38: Die Geschäftspraktiken des Anhangs I könnten „ohne eine Beurteilung des Einzelfalls anhand der Bestimmungen der Art. 5 bis 9 der Richtlinie als unlauter gelten“; ebenso EuGH C-515/12 (4finance), Rn 31. Inländisch: OGH 4 Ob 68/18f: Anhangpraktiken „gelten … jedenfalls als unlauter, ohne dass eine weitere Beurteilung nach den allgemeinen Verbotsnormen erforderlich wäre“ (ebenso 4 Ob 121/15w: es „entfällt auch die Prüfung der Spürbarkeit gemäß § 1 Abs 1 UWG“); § 1 Abs 1 Z 2 UWG nennen sie nicht ausdrücklich.
 
-**Modell:** Folgt dem Unionsrecht: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (Z 1 bis 31 mit allen Buchstabenziffern; EUR-Lex, konsolidierte Fassung vom 27. 9. 2026), verlangt `anspruchZ2` weder Sorgfaltswidrigkeit noch wesentliche Beeinflussung (`anhang_ohne_relevanzpruefung`). Die Z 31a (Finanzdienstleistungen, Online-Schnittstelle) und die Z 32 (Buchungsplattform) stehen nicht im Anhang I der Richtlinie; für sie gilt der Wortlaut (`anspruchZ2Wortlaut`), ob die Lesart auch dort gilt, ist offen. Der Wortlaut allein ergäbe das Ergebnis für die übrigen Ziffern nicht; der Unterschied zeigt sich an der Z 20 ohne Sorgfaltswidrigkeit (`anspruchZ2_anders_als_wortlaut`). Dass der OGH die Anhangpraktiken ohne weitere Prüfung nach den allgemeinen Verbotsnormen als unlauter behandelt, steht in 4 Ob 68/18f (Issue 29, teilweise: die Z 2 nennt der OGH nicht ausdrücklich; die Z 31a und Z 32 bleiben offen). Stütze im Gesetz: § 16 Abs 1 UWG trennt die „nach Z 1 bis 31 des Anhangs“ aggressive oder irreführende Praktik von der „sonst nach § 1 Abs 1 Z 2 … unlauteren“.
+**Modell:** Folgt dem Unionsrecht: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (Z 1 bis 31 mit allen Buchstabenziffern; EUR-Lex, konsolidierte Fassung vom 27. 9. 2026), verlangt `anspruchZ2W` weder Sorgfaltswidrigkeit noch wesentliche Beeinflussung (`anhang_ohne_relevanzpruefung`). Die Z 31a (Finanzdienstleistungen, Online-Schnittstelle) und die Z 32 (Buchungsplattform) stehen nicht im Anhang I der Richtlinie; für sie gilt der Wortlaut (`anspruchZ2WortlautW`), ob die Lesart auch dort gilt, ist offen. Der Wortlaut allein ergäbe das Ergebnis für die übrigen Ziffern nicht; der Unterschied zeigt sich an der Z 20 ohne Sorgfaltswidrigkeit (`anspruchZ2_anders_als_wortlaut`). Dass der OGH die Anhangpraktiken ohne weitere Prüfung nach den allgemeinen Verbotsnormen als unlauter behandelt, steht in 4 Ob 68/18f (Issue 29, teilweise: die Z 2 nennt der OGH nicht ausdrücklich; die Z 31a und Z 32 bleiben offen). Stütze im Gesetz: § 16 Abs 1 UWG trennt die „nach Z 1 bis 31 des Anhangs“ aggressive oder irreführende Praktik von der „sonst nach § 1 Abs 1 Z 2 … unlauteren“.
 
 ## Befunde
 
@@ -168,12 +170,22 @@ die Richtlinie (EUR-Lex, CELEX 32005L0029). Im Wortlaut:
   (`vollstaendig_keine_auslassung`).
 * **Anspruch setzt Unlauterkeit voraus (`anspruch_setzt_unlauterkeit_voraus`):** Ohne unlautere
   Geschäftspraktik gibt es im Modell nie einen Unterlassungsanspruch nach § 1 Abs 1.
+* **Wesentliche Informationen und berufliche Sorgfalt sind Wertungen (`irrefuehrend_wie_bisher`,
+  `unlauter_wie_bisher`, `einordnung_monoton_exakt`, `unterlassungsanspruchW_monoton_exakt_vollstaendig`,
+  `einordnung_offen_beispiele`):** Ob über die Pflichtangaben des § 2 Abs 6 hinaus „wesentliche Informationen“ fehlen
+  (§ 2 Abs 4 Z 1), und ob eine Praktik der beruflichen Sorgfalt widerspricht (§ 1 Abs 1 Z 2), beurteilt ein Gericht aus
+  den Umständen; im Modell sind es Wertungen (`sonstWesentlichesFehlt`, `sorgfaltswidrig`) mit der Voreinstellung offen. Sie
+  werden mit den Kleene-Operatoren verknüpft; die Ergebnisse (`unlauterW`, `unterlassungsanspruchW`, `schadenersatzanspruchW`)
+  sind Wertungen, die `einordnung` hat den Offen-Ausgang `offen`. Steht aus Tatsachen etwas fest (eine Ziffer des Anhangs,
+  eine fehlende Pflichtangabe nach Abs 6, eine unrichtige Angabe, Aggressivität, keine wesentliche Beeinflussung), schlägt das
+  Feststehende das Offene (`unlauter_feststehend_schlaegt_offen`, `anhang_ohne_relevanzpruefung`).
 * **Der Anhang hat 49 Ziffern (`anhang_anzahl`):** 39 irreführende (Z 1 bis 23j), 9 aggressive
   (Z 24 bis 31a) und die Z 32 (Buchungsplattform, Vereinbarung absolut nichtig).
 
 **Annahmen:** (1) Ob eine Praktik „unlauter“ im Sinn der Generalklausel, „geeignet zu täuschen“,
 „Belästigung, Nötigung oder unzulässige Beeinflussung“ ist, geben die Parameter vor; das Modell
-rechnet nur die Verknüpfung nach dem Wortlaut. (2) Die Voraussetzung „geeignet, … zu einer
+rechnet nur die Verknüpfung nach dem Wortlaut. Ob wesentliche Informationen fehlen und ob die berufliche Sorgfalt verletzt
+ist, sind Wertungen, die offen bleiben, bis der Aufrufer sie entscheidet. (2) Die Voraussetzung „geeignet, … zu einer
 geschäftlichen Entscheidung zu veranlassen“ wird auch für § 2 Abs 4 Z 1 verlangt (der Wortlaut ordnet
 sie syntaktisch der Z 2 zu). (3) Ob die schwarze Liste die Voraussetzungen des § 1 Abs 1 Z 2 (berufliche
 Sorgfalt, wesentliche Beeinflussung) ersetzt, sagt der Wortlaut nicht. Das Modell folgt der Richtlinie in
@@ -195,6 +207,8 @@ Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.UWG.Geschaeftspraktik
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Eine ausgewählte Ziffer des Anhangs zum UWG: Nummer und Buchstabenzusatz (0 = keiner, 1 = a, 2 = b,
     …; Z 23j hat die Nummer 23 und den Zusatz 10). -/
@@ -292,8 +306,8 @@ structure Praktik where
       (§ 2 Abs 6 „sofern … nicht unmittelbar aus den Umständen“, „gegebenenfalls“; Parameter). -/
   entbehrlich : List Info := []
   /-- § 2 Abs 4 Z 1, soweit nicht von Abs 6 erfasst: sonst werden wesentliche Informationen
-      vorenthalten (Parameter). -/
-  sonstWesentlichesFehlt : Bool := false
+      vorenthalten. Eine Wertung (was „wesentlich“ ist, bestimmt der Einzelfall); Voreinstellung offen. -/
+  sonstWesentlichesFehlt : Wertung := .offen
   /-- § 1a Abs 1: geeignet, die Entscheidungsfreiheit durch Belästigung, Nötigung oder unzulässige
       Beeinflussung wesentlich zu beeinträchtigen (Parameter). -/
   beeintraechtigtFreiheit : Bool := false
@@ -302,8 +316,9 @@ structure Praktik where
   /-- § 1 Abs 1 Z 1: geeignet, den Wettbewerb zum Nachteil von Unternehmen nicht nur unerheblich zu
       beeinflussen (Parameter). -/
   beeintraechtigtWettbewerb : Bool := false
-  /-- § 1 Abs 1 Z 2: widerspricht den Erfordernissen der beruflichen Sorgfalt (Parameter). -/
-  sorgfaltswidrig : Bool := false
+  /-- § 1 Abs 1 Z 2: widerspricht den Erfordernissen der beruflichen Sorgfalt. Eine Wertung (der Maßstab ist
+      unbestimmt); Voreinstellung offen. -/
+  sorgfaltswidrig : Wertung := .offen
   /-- § 1 Abs 1 Z 2: geeignet, das wirtschaftliche Verhalten des Durchschnittsverbrauchers wesentlich
       zu beeinflussen (Parameter). -/
   beeinflusstVerbraucher : Bool := false
@@ -316,15 +331,22 @@ def fehlendeInfos (p : Praktik) : List Info :=
     alleInfos.filter fun i => !(p.angegeben.contains i) && !(p.entbehrlich.contains i)
   else []
 
-/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst). -/
-def informationenVorenthalten (p : Praktik) : Bool :=
-  !(fehlendeInfos p).isEmpty || p.sonstWesentlichesFehlt
+/-- § 2 Abs 4: wesentliche Informationen werden vorenthalten (§ 2 Abs 6 oder sonst). Die Auslassung nach Abs 6 ist eine Tatsache,
+    das sonstige Fehlen wesentlicher Informationen eine Wertung (Kleene-`oder`): Fehlt nach Abs 6 etwas, steht das Ergebnis fest. -/
+def informationenVorenthaltenW (p : Praktik) : Wertung :=
+  Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) p.sonstWesentlichesFehlt
 
 /-- § 2: irreführend im Sinn von Abs 1 (unrichtige oder täuschende Angabe, die zu einer Entscheidung
     veranlasst) oder Abs 4 (wesentliche Informationen vorenthalten, die zu einer Entscheidung
-    veranlassen). Der Anhang (Abs 2) steht in `einordnung` davor. -/
-def irrefuehrendNachAbs1Oder4 (p : Praktik) : Bool :=
-  p.veranlasstEntscheidung && (p.unrichtigeAngabe || p.taeuscht || informationenVorenthalten p)
+    veranlassen), mit `w` anstelle der Wertung `sonstWesentlichesFehlt`. Der Anhang (Abs 2) steht in `einordnung` davor. -/
+def irrefuehrendG (p : Praktik) (w : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool p.veranlasstEntscheidung)
+    (Wertung.oder (Wertung.ofBool (p.unrichtigeAngabe || p.taeuscht))
+      (Wertung.oder (Wertung.ofBool (!(fehlendeInfos p).isEmpty)) w))
+
+/-- § 2: irreführend im Sinn von Abs 1 oder 4 (`irrefuehrendG` mit der Wertung der Praktik). `offen`, wenn es an
+    `sonstWesentlichesFehlt` hängt. -/
+def irrefuehrendNachAbs1Oder4W (p : Praktik) : Wertung := irrefuehrendG p p.sonstWesentlichesFehlt
 
 /-- § 1a Abs 1: aggressiv. -/
 def aggressivNachAbs1 (p : Praktik) : Bool :=
@@ -347,30 +369,48 @@ inductive Einordnung where
   /-- Weder Anhang noch § 2 noch § 1a noch Generalklausel erfüllt: nicht „erlaubt“, sondern: diese
       Tatbestände greifen nicht. -/
   | keinTatbestandErfuellt
+  /-- Ob die Praktik irreführend ist, hängt an der offenen Wertung `sonstWesentlichesFehlt`, und die übrigen Prüfungsschritte
+      ergäben je nach Entscheidung etwas anderes: Die Einordnung ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- Einordnung nach §§ 1, 1a, 2 samt Anhang: zuerst der Anhang (§ 2 Abs 2, § 1a Abs 3 und 4), dann
-    § 2 Abs 1 und 4, dann § 1a Abs 1, dann die Generalklausel. -/
-def einordnung (p : Praktik) : Einordnung :=
+/-- Einordnung nach §§ 1, 1a, 2 samt Anhang, mit `w` anstelle der Wertung `sonstWesentlichesFehlt`: zuerst der Anhang (§ 2 Abs 2,
+    § 1a Abs 3 und 4), dann § 2 Abs 1 und 4, dann § 1a Abs 1, dann die Generalklausel. -/
+def einordnungG (p : Praktik) (w : Wertung) : Einordnung :=
   match p.anhangZiffer.bind anhangArt with
   | some .irrefuehrend => .schwarzeListeIrrefuehrend
   | some .aggressiv => .schwarzeListeAggressiv
   | some .aggressivUndNichtig => .schwarzeListeBuchungsplattform
   | none =>
-    if irrefuehrendNachAbs1Oder4 p then .irrefuehrend
-    else if aggressivNachAbs1 p then .aggressiv
-    else if p.sonstUnlauter then .sonstUnlauter
-    else .keinTatbestandErfuellt
+    match irrefuehrendG p w with
+    | .ja => .irrefuehrend
+    | .offen => .offen
+    | .nein =>
+      if aggressivNachAbs1 p then .aggressiv
+      else if p.sonstUnlauter then .sonstUnlauter
+      else .keinTatbestandErfuellt
 
-/-- § 1 Abs 1: unlautere Geschäftspraktik oder sonstige unlautere Handlung. -/
-def unlauter (p : Praktik) : Bool := einordnung p != .keinTatbestandErfuellt
+/-- Einordnung nach §§ 1, 1a, 2 samt Anhang. `offen`, wenn die Wertung `sonstWesentlichesFehlt` sie bestimmt. -/
+def einordnung (p : Praktik) : Einordnung := einordnungG p p.sonstWesentlichesFehlt
+
+/-- § 1 Abs 1: unlautere Geschäftspraktik oder sonstige unlautere Handlung, mit `w` anstelle der Wertung `sonstWesentlichesFehlt`.
+    Eine Praktik des Anhangs ist unlauter; sonst ist sie es, wenn sie aggressiv oder sonst unlauter ist (Tatsachen) oder irreführend
+    (Wertung, Kleene-`oder`): Steht eine Tatsache fest, ist das Ergebnis `ja`, auch wenn die Irreführung offen ist. -/
+def unlauterG (p : Praktik) (w : Wertung) : Wertung :=
+  match p.anhangZiffer.bind anhangArt with
+  | some _ => .ja
+  | none => Wertung.oder (Wertung.ofBool (aggressivNachAbs1 p || p.sonstUnlauter)) (irrefuehrendG p w)
+
+/-- § 1 Abs 1: unlautere Geschäftspraktik oder sonstige unlautere Handlung (`unlauterG` mit der Wertung der Praktik). -/
+def unlauterW (p : Praktik) : Wertung := unlauterG p p.sonstWesentlichesFehlt
 
 /-- § 1 Abs 1 Z 1: Anspruch wegen Beeinträchtigung des Wettbewerbs. -/
-def anspruchZ1 (p : Praktik) : Bool := unlauter p && p.beeintraechtigtWettbewerb
+def anspruchZ1W (p : Praktik) : Wertung := Wertung.und (unlauterW p) (Wertung.ofBool p.beeintraechtigtWettbewerb)
 
 /-- § 1 Abs 1 Z 2 nach dem Wortlaut allein: Anspruch wegen Verstoßes gegen die berufliche Sorgfalt und
     wesentlicher Beeinflussung des Durchschnittsverbrauchers, stets mit beiden Voraussetzungen. -/
-def anspruchZ2Wortlaut (p : Praktik) : Bool := unlauter p && p.sorgfaltswidrig && p.beeinflusstVerbraucher
+def anspruchZ2WortlautW (p : Praktik) : Wertung :=
+  Wertung.und (Wertung.und (unlauterW p) p.sorgfaltswidrig) (Wertung.ofBool p.beeinflusstVerbraucher)
 
 /-- Die Ziffer des Anhangs steht auch im Anhang I der Richtlinie 2005/29/EG (Art 5 Abs 5; Fassung 27. 9. 2026,
     EUR-Lex 02005L0029-20260927): irreführend oder aggressiv, ohne die Z 31a (Finanzdienstleistungen,
@@ -386,16 +426,18 @@ def istAnhangPraktik (p : Praktik) : Bool :=
 
 /-- § 1 Abs 1 Z 2 in der Lesart des Unionsrechts (EuGH C-435/11 Rn 38, C-515/12 Rn 31, siehe
     Spannungen): Eine Praktik des Anhangs ist ohne Prüfung nach Art 5 bis 9 der Richtlinie unlauter, also
-    auch ohne Sorgfaltswidrigkeit und wesentliche Beeinflussung; sonst gilt der Wortlaut. -/
-def anspruchZ2 (p : Praktik) : Bool :=
-  unlauter p && (istAnhangPraktik p || (p.sorgfaltswidrig && p.beeinflusstVerbraucher))
+    auch ohne Sorgfaltswidrigkeit und wesentliche Beeinflussung; sonst gilt der Wortlaut. Die Sorgfaltswidrigkeit ist eine
+    Wertung (Kleene), die Beeinflussung eine Tatsache: Ohne wesentliche Beeinflussung steht fest, dass die Z 2 ausscheidet. -/
+def anspruchZ2W (p : Praktik) : Wertung :=
+  Wertung.und (unlauterW p)
+    (Wertung.oder (Wertung.ofBool (istAnhangPraktik p)) (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) p.sorgfaltswidrig))
 
 /-- § 1 Abs 1: Anspruch auf Unterlassung (Z 1 oder Z 2). -/
-def unterlassungsanspruch (p : Praktik) : Bool := anspruchZ1 p || anspruchZ2 p
+def unterlassungsanspruchW (p : Praktik) : Wertung := Wertung.oder (anspruchZ1W p) (anspruchZ2W p)
 
 /-- § 1 Abs 1: Schadenersatz im Sinne des § 16 nur „bei Verschulden“. -/
-def schadenersatzanspruch (p : Praktik) (verschulden : Bool) : Bool :=
-  unterlassungsanspruch p && verschulden
+def schadenersatzanspruchW (p : Praktik) (verschulden : Bool) : Wertung :=
+  Wertung.und (Wertung.ofBool verschulden) (unterlassungsanspruchW p)
 
 /-- § 1 Abs 5: Der Unternehmer muss die Richtigkeit seiner Tatsachenbehauptungen beweisen, wenn das
     Verlangen im Einzelfall angemessen erscheint (Parameter `angemessen`). -/
@@ -420,46 +462,59 @@ theorem schwarze_liste_geht_vor (p : Praktik) (z : Ziffer) (h : p.anhangZiffer =
     (anhangArt z = some .irrefuehrend → einordnung p = .schwarzeListeIrrefuehrend) ∧
     (anhangArt z = some .aggressiv → einordnung p = .schwarzeListeAggressiv) ∧
     (anhangArt z = some .aggressivUndNichtig → einordnung p = .schwarzeListeBuchungsplattform) := by
-  refine ⟨fun hz => ?_, fun hz => ?_, fun hz => ?_⟩ <;> simp [einordnung, h, hz]
+  refine ⟨fun hz => ?_, fun hz => ?_, fun hz => ?_⟩ <;> simp [einordnung, einordnungG, h, hz]
 
-/-- Befund: Ohne unlautere Geschäftspraktik gibt es keinen Unterlassungsanspruch nach § 1 Abs 1. -/
-theorem anspruch_setzt_unlauterkeit_voraus (p : Praktik) (h : unterlassungsanspruch p = true) :
-    unlauter p = true := by
-  simp only [unterlassungsanspruch, anspruchZ1, anspruchZ2, Bool.or_eq_true, Bool.and_eq_true] at h
-  rcases h with ⟨h, _⟩ | ⟨h, _⟩ <;> exact h
+/-- Befund: Ohne unlautere Geschäftspraktik gibt es keinen Unterlassungsanspruch nach § 1 Abs 1: Steht der Anspruch fest (`ja`),
+    steht die Unlauterkeit fest. -/
+theorem anspruch_setzt_unlauterkeit_voraus (p : Praktik) (h : unterlassungsanspruchW p = .ja) :
+    unlauterW p = .ja := by
+  unfold unterlassungsanspruchW anspruchZ1W anspruchZ2W at h
+  revert h
+  generalize unlauterW p = u
+  generalize p.sorgfaltswidrig = s
+  cases u <;> cases s <;> cases p.beeintraechtigtWettbewerb <;> cases istAnhangPraktik p <;> cases p.beeinflusstVerbraucher <;>
+    simp_all [Wertung.und, Wertung.oder, Wertung.ofBool]
 
 /-- Befund: Bei einer Ziffer des Anhangs, die auch im Anhang I der Richtlinie steht (nicht Z 31a und Z 32),
-    braucht der Anspruch nach Z 2 keine Sorgfaltswidrigkeit und keine wesentliche Beeinflussung (Unionsrecht, siehe Spannungen). -/
+    braucht der Anspruch nach Z 2 keine Sorgfaltswidrigkeit und keine wesentliche Beeinflussung (Unionsrecht, siehe Spannungen):
+    er steht fest, auch bei offener Sorgfaltswidrigkeit. -/
 theorem anhang_ohne_relevanzpruefung (p : Praktik) (h : istAnhangPraktik p = true) :
-    anspruchZ2 p = true := by
-  have hu : unlauter p = true := by
+    anspruchZ2W p = .ja := by
+  have hu : unlauterW p = .ja := by
     cases hp : p.anhangZiffer with
     | none => simp [istAnhangPraktik, hp] at h
     | some z =>
       simp only [istAnhangPraktik, hp, richtlinienZiffer, Bool.and_eq_true, Bool.or_eq_true] at h
-      unfold unlauter einordnung
+      unfold unlauterW unlauterG
       rw [hp]
       cases ha : anhangArt z with
       | none => simp [ha] at h
       | some a => cases a <;> simp [ha] at h ⊢
-  simp [anspruchZ2, hu, h]
+  simp [anspruchZ2W, hu, h, Wertung.und, Wertung.oder, Wertung.ofBool]
 
 /-- Befund: Der Wortlaut allein und die Lesart des Unionsrechts gehen bei der Z 20 ohne Sorgfaltswidrigkeit
-    und ohne wesentliche Beeinflussung auseinander (Spannung). -/
+    und ohne wesentliche Beeinflussung auseinander (Spannung). Ohne wesentliche Beeinflussung steht fest, dass der Wortlaut
+    keinen Anspruch gibt, auch bei offener Sorgfaltswidrigkeit. Mit sonstiger Unlauterkeit und wesentlicher Beeinflussung hängt
+    der Wortlaut allein an der Sorgfaltswidrigkeit: `ja`, `nein` oder (ohne Angabe) `offen`. -/
 theorem anspruchZ2_anders_als_wortlaut :
-    anspruchZ2Wortlaut { anhangZiffer := some ⟨20, 0⟩ } = false ∧
-    anspruchZ2 { anhangZiffer := some ⟨20, 0⟩ } = true ∧
-    anspruchZ2 { sonstUnlauter := true } = false ∧
-    anspruchZ2 { sonstUnlauter := true, sorgfaltswidrig := true, beeinflusstVerbraucher := true } = true ∧
-    anspruchZ2 { anhangZiffer := some ⟨31, 1⟩ } = false ∧
-    anspruchZ2 { anhangZiffer := some ⟨32, 0⟩ } = false := by
+    anspruchZ2WortlautW { anhangZiffer := some ⟨20, 0⟩ } = .nein ∧
+    anspruchZ2W { anhangZiffer := some ⟨20, 0⟩ } = .ja ∧
+    anspruchZ2W { sonstUnlauter := true } = .nein ∧
+    anspruchZ2W { sonstUnlauter := true, sorgfaltswidrig := .ja, beeinflusstVerbraucher := true } = .ja ∧
+    anspruchZ2W { anhangZiffer := some ⟨31, 1⟩ } = .nein ∧
+    anspruchZ2W { anhangZiffer := some ⟨32, 0⟩ } = .nein ∧
+    anspruchZ2WortlautW { sonstUnlauter := true, sorgfaltswidrig := .ja, beeinflusstVerbraucher := true } = .ja ∧
+    anspruchZ2WortlautW { sonstUnlauter := true, sorgfaltswidrig := .nein, beeinflusstVerbraucher := true } = .nein ∧
+    anspruchZ2WortlautW { sonstUnlauter := true, beeinflusstVerbraucher := true } = .offen := by
   decide
 
 /-- Befund: Ohne Anspruch kein Schadenersatz: Schadenersatz setzt den Unterlassungsanspruch voraus. -/
 theorem schadenersatz_setzt_unterlassung_voraus (p : Praktik) (v : Bool)
-    (h : schadenersatzanspruch p v = true) : unterlassungsanspruch p = true := by
-  simp only [schadenersatzanspruch, Bool.and_eq_true] at h
-  exact h.1
+    (h : schadenersatzanspruchW p v = .ja) : unterlassungsanspruchW p = .ja := by
+  unfold schadenersatzanspruchW at h
+  revert h
+  generalize unterlassungsanspruchW p = u
+  cases v <;> cases u <;> simp [Wertung.und, Wertung.ofBool]
 
 /-- Befund: Werden alle Informationen des § 2 Abs 6 angegeben, fehlt keine. -/
 theorem vollstaendig_keine_auslassung (p : Praktik) (h : p.angegeben = alleInfos) :
@@ -491,10 +546,10 @@ def anzeigeOhneVersandkosten : Praktik :=
 theorem fehlende_pflichtangabe_irrefuehrend :
     fehlendeInfos anzeigeOhneVersandkosten = [.zusatzkosten] ∧
     einordnung anzeigeOhneVersandkosten = .irrefuehrend ∧
-    unterlassungsanspruch anzeigeOhneVersandkosten = false ∧
-    unterlassungsanspruch
-      { anzeigeOhneVersandkosten with sorgfaltswidrig := true, beeinflusstVerbraucher := true }
-      = true := by
+    unterlassungsanspruchW anzeigeOhneVersandkosten = .nein ∧
+    unterlassungsanspruchW
+      { anzeigeOhneVersandkosten with sorgfaltswidrig := .ja, beeinflusstVerbraucher := true }
+      = .ja := by
   decide
 
 /-- Beispiele für jeden Ausgang der Einordnung (Nicht-Leerheit). -/
@@ -503,7 +558,7 @@ example :
     einordnung { anhangZiffer := some ⟨29, 0⟩ } = .schwarzeListeAggressiv ∧
     einordnung { anhangZiffer := some ⟨32, 0⟩ } = .schwarzeListeBuchungsplattform ∧
     einordnung { unrichtigeAngabe := true, veranlasstEntscheidung := true } = .irrefuehrend ∧
-    einordnung { beeintraechtigtFreiheit := true, veranlasstEntscheidung := true } = .aggressiv ∧
+    einordnung { beeintraechtigtFreiheit := true, veranlasstEntscheidung := true, sonstWesentlichesFehlt := .nein } = .aggressiv ∧
     einordnung { sonstUnlauter := true } = .sonstUnlauter ∧
     einordnung {} = .keinTatbestandErfuellt ∧
     einordnung { anhangZiffer := some ⟨99, 0⟩ } = .keinTatbestandErfuellt := by
@@ -515,6 +570,320 @@ example :
     massstab true false = .durchschnittlichesGruppenmitglied ∧
     massstab true true = .schutzbeduerftigeGruppe ∧
     unternehmerBeweistRichtigkeit true = true ∧ unternehmerBeweistRichtigkeit false = false := by
+  decide
+
+/-! ## Offene Wertungen: wesentliche Informationen und berufliche Sorgfalt -/
+
+/-- **Satz (Verhalten wie bisher, Irreführung):** Ist die Wertung `sonstWesentlichesFehlt` entschieden, rechnet
+    `irrefuehrendNachAbs1Oder4W` wie die frühere Bool-Fassung (`ja` als `true`). -/
+theorem irrefuehrend_wie_bisher (p : Praktik) (h : p.sonstWesentlichesFehlt ≠ .offen) :
+    irrefuehrendNachAbs1Oder4W p =
+      Wertung.ofBool (p.veranlasstEntscheidung &&
+        (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) := by
+  unfold irrefuehrendNachAbs1Oder4W irrefuehrendG
+  revert h
+  generalize p.sonstWesentlichesFehlt = w
+  cases w <;> cases p.veranlasstEntscheidung <;> cases p.unrichtigeAngabe <;> cases p.taeuscht <;>
+    cases (fehlendeInfos p).isEmpty <;> simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (Verhalten wie bisher, Unlauterkeit):** Ist die Wertung entschieden, ist `unlauterW` der frühere Wahrheitswert
+    „Anhang erfüllt oder aggressiv oder sonst unlauter oder irreführend“ (`einordnung ≠ keinTatbestandErfuellt`). -/
+theorem unlauter_wie_bisher (p : Praktik) (h : p.sonstWesentlichesFehlt ≠ .offen) :
+    unlauterW p =
+      Wertung.ofBool ((p.anhangZiffer.bind anhangArt).isSome || aggressivNachAbs1 p || p.sonstUnlauter ||
+        (p.veranlasstEntscheidung &&
+          (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja))))) := by
+  have h1 := irrefuehrend_wie_bisher p h
+  unfold unlauterW unlauterG
+  unfold irrefuehrendNachAbs1Oder4W at h1
+  rw [h1]
+  generalize (p.veranlasstEntscheidung &&
+    (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) = b
+  cases (p.anhangZiffer.bind anhangArt) <;> cases aggressivNachAbs1 p <;> cases p.sonstUnlauter <;> cases b <;>
+    simp [Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (Verhalten wie bisher, Einordnung):** Ist die Wertung entschieden, ist die Einordnung die frühere: Anhang zuerst,
+    dann irreführend, dann aggressiv, dann sonst unlauter, sonst kein Tatbestand. -/
+theorem einordnung_wie_bisher (p : Praktik) (h : p.sonstWesentlichesFehlt ≠ .offen) :
+    einordnung p =
+      match p.anhangZiffer.bind anhangArt with
+      | some .irrefuehrend => .schwarzeListeIrrefuehrend
+      | some .aggressiv => .schwarzeListeAggressiv
+      | some .aggressivUndNichtig => .schwarzeListeBuchungsplattform
+      | none =>
+        if p.veranlasstEntscheidung &&
+            (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))
+        then .irrefuehrend
+        else if aggressivNachAbs1 p then .aggressiv
+        else if p.sonstUnlauter then .sonstUnlauter
+        else .keinTatbestandErfuellt := by
+  have h1 := irrefuehrend_wie_bisher p h
+  unfold einordnung einordnungG
+  unfold irrefuehrendNachAbs1Oder4W at h1
+  cases (p.anhangZiffer.bind anhangArt) with
+  | some a => cases a <;> rfl
+  | none =>
+    simp only [h1]
+    cases (p.veranlasstEntscheidung &&
+      (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja)))) <;> rfl
+
+/-- **Satz (Verhalten wie bisher, Unterlassungsanspruch):** Sind beide Wertungen entschieden, ist `unterlassungsanspruchW` der
+    frühere Wahrheitswert: unlauter, und (wettbewerbsbeeinträchtigend oder (Anhangpraktik oder (sorgfaltswidrig und wesentlich
+    beeinflussend))). -/
+theorem unterlassungsanspruch_wie_bisher (p : Praktik) (h1 : p.sonstWesentlichesFehlt ≠ .offen)
+    (h2 : p.sorgfaltswidrig ≠ .offen) :
+    unterlassungsanspruchW p =
+      Wertung.ofBool
+        (let unl := (p.anhangZiffer.bind anhangArt).isSome || aggressivNachAbs1 p || p.sonstUnlauter ||
+          (p.veranlasstEntscheidung &&
+            (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja))))
+         (unl && p.beeintraechtigtWettbewerb) ||
+          (unl && (istAnhangPraktik p || (decide (p.sorgfaltswidrig = .ja) && p.beeinflusstVerbraucher)))) := by
+  unfold unterlassungsanspruchW anspruchZ1W anspruchZ2W
+  rw [unlauter_wie_bisher p h1]
+  revert h2
+  generalize p.sorgfaltswidrig = s
+  generalize ((p.anhangZiffer.bind anhangArt).isSome || aggressivNachAbs1 p || p.sonstUnlauter ||
+    (p.veranlasstEntscheidung &&
+      (p.unrichtigeAngabe || p.taeuscht || (!(fehlendeInfos p).isEmpty || decide (p.sonstWesentlichesFehlt = .ja))))) = u
+  cases s <;> cases u <;> cases p.beeintraechtigtWettbewerb <;> cases istAnhangPraktik p <;> cases p.beeinflusstVerbraucher <;>
+    simp [Wertung.und, Wertung.oder, Wertung.ofBool]
+
+/-- **Satz (feststehend schlägt offen):** Steht eine Tatsache fest, die die Unlauterkeit begründet (Anhang, aggressiv oder sonst
+    unlauter) oder die Irreführung nach Abs 6 oder Abs 1 (unrichtige oder täuschende Angabe, die veranlasst), ist die
+    Praktik unlauter, auch wenn `sonstWesentlichesFehlt` offen ist. Ohne Entscheidung veranlasst oder ohne weitere Auslassung
+    ist sie nicht irreführend; offen ist das Ergebnis nur, wenn die Auslassung allein die Entscheidung trägt. -/
+theorem unlauter_feststehend_schlaegt_offen (p : Praktik)
+    (h : (p.anhangZiffer.bind anhangArt).isSome = true ∨ aggressivNachAbs1 p = true ∨ p.sonstUnlauter = true ∨
+      (p.veranlasstEntscheidung = true ∧ (p.unrichtigeAngabe = true ∨ p.taeuscht = true ∨ (fehlendeInfos p).isEmpty = false))) :
+    unlauterW p = .ja := by
+  have hsome : (p.anhangZiffer.bind anhangArt).isSome = true → unlauterW p = .ja := by
+    intro h
+    unfold unlauterW unlauterG
+    cases hh : p.anhangZiffer.bind anhangArt <;> simp_all
+  have hc : (aggressivNachAbs1 p || p.sonstUnlauter) = true → unlauterW p = .ja := by
+    intro h
+    unfold unlauterW unlauterG
+    cases hh : p.anhangZiffer.bind anhangArt <;> simp [h, Wertung.oder, Wertung.ofBool]
+  rcases h with h | h | h | ⟨hv, h⟩
+  · exact hsome h
+  · exact hc (by simp [h])
+  · exact hc (by simp [h])
+  · have hi : irrefuehrendG p p.sonstWesentlichesFehlt = .ja := by
+      unfold irrefuehrendG
+      rcases h with h | h | h
+      · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]
+      · simp [hv, h, Wertung.und, Wertung.oder, Wertung.ofBool]
+      · simp only [hv, h, Wertung.ofBool, Bool.not_false]
+        generalize (p.unrichtigeAngabe || p.taeuscht) = c
+        cases c <;> rfl
+    unfold unlauterW unlauterG
+    rw [hi]
+    cases hh : p.anhangZiffer.bind anhangArt
+    · generalize (aggressivNachAbs1 p || p.sonstUnlauter) = c
+      cases c <;> rfl
+    · rfl
+
+/-- Die Praktik als Eingabe: `p'` verfeinert `p`, wenn es sich nur in den beiden Wertungen unterscheidet und diese verfeinert;
+    entschieden heißt: keine der beiden Wertungen ist `offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Praktik :=
+  ⟨fun p p' => ∃ a b, p' = { p with sonstWesentlichesFehlt := a, sorgfaltswidrig := b } ∧
+      Wertung.Verfeinert p.sonstWesentlichesFehlt a ∧ Wertung.Verfeinert p.sorgfaltswidrig b,
+   fun p => p.sonstWesentlichesFehlt ≠ .offen ∧ p.sorgfaltswidrig ≠ .offen⟩
+
+/-- Die Einordnung als flacher Ergebnistyp mit dem Offen-Ausgang `Einordnung.offen`. -/
+instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Einordnung :=
+  Grundlagen.WertungSchnittstelle.Verfeinerbar.flach Einordnung.offen
+
+/-- Hilfssatz: Eine entschiedene Praktik wird von keiner Verfeinerung geändert. -/
+theorem praktik_entschieden_stabil (p p' : Praktik)
+    (hp : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden p)
+    (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p') : p' = p := by
+  obtain ⟨a, b, rfl, ha, hb⟩ := h
+  rw [← Wertung.gleich_wenn_bestimmt ha hp.1, ← Wertung.gleich_wenn_bestimmt hb hp.2]
+
+/-- Hilfssatz: `irrefuehrendG` ist exakt und monoton in der Wertung (Kombinatoren `Exakt.ofBool_und`, `Exakt.ofBool_oder`). -/
+theorem irrefuehrendG_monoton_exakt (p : Praktik) :
+    (∀ w w' : Wertung, Wertung.Verfeinert w w' → Wertung.Verfeinert (irrefuehrendG p w) (irrefuehrendG p w')) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (irrefuehrendG p) :=
+  ⟨fun _ _ h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono (Wertung.verfeinert_refl _)
+      (Wertung.oder_mono (Wertung.verfeinert_refl _) h)),
+   Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+      (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ Grundlagen.WertungSchnittstelle.exakt_wertung))⟩
+
+/-- Hilfssatz: `unlauterG` ist exakt und monoton in der Wertung. Bei einer Ziffer des Anhangs ist es die Konstante `ja`
+    (nie offen, also trivial exakt). -/
+private theorem unlauterG_monoton_exakt (p : Praktik) :
+    (∀ w w' : Wertung, Wertung.Verfeinert w w' → Wertung.Verfeinert (unlauterG p w) (unlauterG p w')) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (unlauterG p) := by
+  obtain ⟨hm, he⟩ := irrefuehrendG_monoton_exakt p
+  unfold unlauterG
+  cases p.anhangZiffer.bind anhangArt with
+  | some _ =>
+    exact ⟨fun _ _ _ => Wertung.verfeinert_refl _, fun w ho => (ho (show Wertung.ja ≠ Wertung.offen by decide)).elim⟩
+  | none =>
+    exact ⟨fun w w' h => Wertung.oder_mono (Wertung.verfeinert_refl _) (hm w w' h),
+      Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ he⟩
+
+/-- **Satz (Monotonie und Exaktheit, `einordnung`, Schnittstelle):** Entscheidet man die Wertung `sonstWesentlichesFehlt`, verfeinert
+    sich die Einordnung: `offen` darf sich entscheiden, Entschiedenes bleibt. Und sie ist genau dann offen, wenn zwei
+    Verfeinerungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus
+    `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`; die Sorgfaltswidrigkeit geht in die Einordnung nicht ein. -/
+theorem einordnung_monoton_exakt :
+    Grundlagen.WertungSchnittstelle.Monoton einordnung ∧ Grundlagen.WertungSchnittstelle.Exakt einordnung := by
+  let g : Praktik → Wertung → Wertung := fun p w =>
+    match p.anhangZiffer.bind anhangArt with
+    | some _ => .ja
+    | none => irrefuehrendG p w
+  have hgm : ∀ p, Grundlagen.WertungSchnittstelle.Monoton (g p) := by
+    intro p w w' h
+    show Wertung.Verfeinert (g p w) (g p w')
+    simp only [g]
+    cases p.anhangZiffer.bind anhangArt with
+    | some _ => exact Wertung.verfeinert_refl _
+    | none => exact (irrefuehrendG_monoton_exakt p).1 w w' h
+  have hge : ∀ p, Grundlagen.WertungSchnittstelle.Exakt (g p) := by
+    intro p
+    simp only [g]
+    cases p.anhangZiffer.bind anhangArt with
+    | some _ => exact fun w ho => (ho (show Wertung.ja ≠ Wertung.offen by decide)).elim
+    | none => exact (irrefuehrendG_monoton_exakt p).2
+  have hfix : ∀ p p' : Praktik, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p' → g p' = g p := by
+    rintro p _ ⟨a, b, rfl, _, _⟩; rfl
+  have hr : Grundlagen.WertungSchnittstelle.Monoton (fun p : Praktik => p.sonstWesentlichesFehlt) := by
+    rintro p _ ⟨a, b, rfl, ha, _⟩; exact ha
+  exact Grundlagen.WertungSchnittstelle.flach_monoton_exakt Einordnung.offen (F := einordnung)
+    (fun p : Praktik => g p p.sonstWesentlichesFehlt)
+    (fun p => match p.anhangZiffer.bind anhangArt with
+      | some .irrefuehrend => .schwarzeListeIrrefuehrend
+      | some .aggressiv => .schwarzeListeAggressiv
+      | some .aggressivUndNichtig => .schwarzeListeBuchungsplattform
+      | none => .irrefuehrend)
+    (fun p => if aggressivNachAbs1 p then .aggressiv else if p.sonstUnlauter then .sonstUnlauter
+      else .keinTatbestandErfuellt)
+    (fun p => by
+      unfold einordnung einordnungG
+      simp only [g]
+      cases p.anhangZiffer.bind anhangArt with
+      | some a => cases a <;> rfl
+      | none => cases irrefuehrendG p p.sonstWesentlichesFehlt <;> rfl)
+    (Grundlagen.WertungSchnittstelle.Monoton.zerlegt hgm hfix hr)
+    (Grundlagen.WertungSchnittstelle.Exakt.zerlegt hge hfix
+      (fun p c h => ⟨{ p with sonstWesentlichesFehlt := c }, ⟨c, p.sorgfaltswidrig, rfl, h, Wertung.verfeinert_refl _⟩, rfl⟩))
+    (fun p p' h => by
+      obtain ⟨a, b, rfl, _, _⟩ := h; rfl)
+    (fun p p' h => by
+      obtain ⟨a, b, rfl, _, _⟩ := h; rfl)
+    (fun p => by split <;> simp)
+    (fun p => by split <;> (try split) <;> simp)
+    (fun p hw => by
+      have hne : p.anhangZiffer.bind anhangArt = none := by
+        revert hw
+        simp only [g]
+        cases p.anhangZiffer.bind anhangArt <;> simp
+      simp only [hne]
+      split <;> (try split) <;> simp)
+
+/-- **Satz (Monotonie, `einordnung`):** Aus `einordnung_monoton_exakt`. -/
+theorem einordnung_monoton : Grundlagen.WertungSchnittstelle.Monoton einordnung := einordnung_monoton_exakt.1
+
+/-- **Satz (Exaktheit, `einordnung`):** Aus `einordnung_monoton_exakt`. -/
+theorem einordnung_exakt : Grundlagen.WertungSchnittstelle.Exakt einordnung := einordnung_monoton_exakt.2
+
+/-- **Satz (Vollständigkeit, `einordnung`, Schnittstelle):** Sind beide Wertungen entschieden, ist die Einordnung nie `offen`. -/
+theorem einordnung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig einordnung :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig praktik_entschieden_stabil einordnung_exakt
+
+/-- Hilfssatz: Der Unterlassungsanspruch als Produkt aus der Unlauterkeit (hängt an `sonstWesentlichesFehlt`) und dem übrigen Teil
+    (hängt an `sorgfaltswidrig`): `(u ∧ a) ∨ (u ∧ b) = u ∧ (a ∨ b)` gilt für Kleene (distributiv). -/
+private theorem unterlassung_faktor (p : Praktik) :
+    unterlassungsanspruchW p =
+      Wertung.und (unlauterG p p.sonstWesentlichesFehlt)
+        (Wertung.oder (Wertung.ofBool p.beeintraechtigtWettbewerb)
+          (Wertung.oder (Wertung.ofBool (istAnhangPraktik p))
+            (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) p.sorgfaltswidrig))) := by
+  unfold unterlassungsanspruchW anspruchZ1W anspruchZ2W unlauterW
+  generalize unlauterG p p.sonstWesentlichesFehlt = u
+  generalize p.sorgfaltswidrig = s
+  cases u <;> cases s <;> cases p.beeintraechtigtWettbewerb <;> cases istAnhangPraktik p <;> cases p.beeinflusstVerbraucher <;>
+    rfl
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `unterlassungsanspruchW`, Schnittstelle):** Entscheidet man die beiden
+    Wertungen, verfeinert sich der Unterlassungsanspruch, und er ist genau dann offen, wenn zwei Verfeinerungen verschieden
+    ausgehen. Trotz zweier Vorkommen der Unlauterkeit (in Z 1 und Z 2) ist der Ausdruck exakt, weil er sich zu
+    `Unlauterkeit ∧ (…)` zusammenfassen lässt (`Exakt.prod_und`, `Exakt.zerlegt`). -/
+theorem unterlassungsanspruchW_monoton_exakt_vollstaendig :
+    Grundlagen.WertungSchnittstelle.Monoton unterlassungsanspruchW ∧
+    Grundlagen.WertungSchnittstelle.Exakt unterlassungsanspruchW ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig unterlassungsanspruchW := by
+  let g : Praktik → Wertung × Wertung → Wertung := fun p c =>
+    Wertung.und (unlauterG p c.1)
+      (Wertung.oder (Wertung.ofBool p.beeintraechtigtWettbewerb)
+        (Wertung.oder (Wertung.ofBool (istAnhangPraktik p)) (Wertung.und (Wertung.ofBool p.beeinflusstVerbraucher) c.2)))
+  have hfix : ∀ p p' : Praktik, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert p p' → g p' = g p := by
+    rintro p _ ⟨a, b, rfl, _, _⟩; rfl
+  have heq : unterlassungsanspruchW = fun p => g p (p.sonstWesentlichesFehlt, p.sorgfaltswidrig) :=
+    funext fun p => unterlassung_faktor p
+  have hex : Grundlagen.WertungSchnittstelle.Exakt unterlassungsanspruchW := by
+    rw [heq]
+    exact Grundlagen.WertungSchnittstelle.Exakt.zerlegt (g := g) (r := fun p => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig))
+      (fun p => Grundlagen.WertungSchnittstelle.Exakt.prod_und Wertung.verfeinert_refl Wertung.verfeinert_refl
+        (unlauterG_monoton_exakt p).2
+        (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _ (Grundlagen.WertungSchnittstelle.Exakt.ofBool_oder _
+          (Grundlagen.WertungSchnittstelle.Exakt.ofBool_und _ Grundlagen.WertungSchnittstelle.exakt_wertung))))
+      hfix (fun p c h => ⟨{ p with sonstWesentlichesFehlt := c.1, sorgfaltswidrig := c.2 }, ⟨c.1, c.2, rfl, h.1, h.2⟩, rfl⟩)
+  refine ⟨?_, hex, Grundlagen.WertungSchnittstelle.Exakt.vollstaendig praktik_entschieden_stabil hex⟩
+  rw [heq]
+  exact Grundlagen.WertungSchnittstelle.Monoton.zerlegt (g := g) (r := fun p => (p.sonstWesentlichesFehlt, p.sorgfaltswidrig))
+    (fun p c c' h => Wertung.und_mono ((unlauterG_monoton_exakt p).1 _ _ h.1)
+      (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono (Wertung.verfeinert_refl _)
+        (Wertung.und_mono (Wertung.verfeinert_refl _) h.2))))
+    hfix (by rintro p _ ⟨a, b, rfl, ha, hb⟩; exact ⟨ha, hb⟩)
+
+/-- **Satz (Monotonie, Exaktheit und Vollständigkeit, `schadenersatzanspruchW`):** wie `unterlassungsanspruchW`, mit dem
+    Verschulden als Tatsache (`Exakt.ofBool_und`). -/
+theorem schadenersatzanspruchW_monoton_exakt_vollstaendig (v : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun p => schadenersatzanspruchW p v) ∧
+    Grundlagen.WertungSchnittstelle.Exakt (fun p => schadenersatzanspruchW p v) ∧
+    Grundlagen.WertungSchnittstelle.Vollstaendig (fun p => schadenersatzanspruchW p v) := by
+  obtain ⟨hm, he, _⟩ := unterlassungsanspruchW_monoton_exakt_vollstaendig
+  have hex : Grundlagen.WertungSchnittstelle.Exakt (fun p => schadenersatzanspruchW p v) :=
+    Grundlagen.WertungSchnittstelle.Exakt.ofBool_und v he
+  exact ⟨fun p p' h => Wertung.und_mono (Wertung.verfeinert_refl _) (hm p p' h), hex,
+    Grundlagen.WertungSchnittstelle.Exakt.vollstaendig praktik_entschieden_stabil hex⟩
+
+/-- **Beispiel (offene Wertungen, AP 209c):** Eine Aufforderung zum Kauf ohne Versandkosten ist irreführend, auch bei offenem
+    `sonstWesentlichesFehlt` (feststehend schlägt offen). Eine Praktik, die veranlasst und sonst nichts auslässt, hängt an der
+    offenen Wertung: die Einordnung ist offen, die Unlauterkeit ist `ja`, wenn sie aggressiv ist, und sonst offen. Die
+    Sorgfaltswidrigkeit entscheidet nur den Anspruch nach Z 2. -/
+theorem einordnung_offen_beispiele :
+    ({} : Praktik).sonstWesentlichesFehlt = .offen ∧ ({} : Praktik).sorgfaltswidrig = .offen ∧
+    einordnung { veranlasstEntscheidung := true } = .offen ∧
+    einordnung { veranlasstEntscheidung := true, sonstWesentlichesFehlt := .ja } = .irrefuehrend ∧
+    einordnung { veranlasstEntscheidung := true, sonstWesentlichesFehlt := .nein } = .keinTatbestandErfuellt ∧
+    einordnung { veranlasstEntscheidung := true, sonstWesentlichesFehlt := .nein, sonstUnlauter := true } = .sonstUnlauter ∧
+    einordnung { veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } = .offen ∧
+    unlauterW { veranlasstEntscheidung := true } = .offen ∧
+    unlauterW { veranlasstEntscheidung := true, beeintraechtigtFreiheit := true } = .ja ∧
+    unlauterW { veranlasstEntscheidung := true, sonstUnlauter := true } = .ja ∧
+    unlauterW { veranlasstEntscheidung := true, sonstWesentlichesFehlt := .nein } = .nein ∧
+    unlauterW { anhangZiffer := some ⟨20, 0⟩ } = .ja ∧
+    unlauterW { unrichtigeAngabe := true, veranlasstEntscheidung := true } = .ja ∧
+    einordnung anzeigeOhneVersandkosten = .irrefuehrend ∧
+    anspruchZ1W { veranlasstEntscheidung := true, beeintraechtigtWettbewerb := true } = .offen ∧
+    anspruchZ1W { veranlasstEntscheidung := true, sonstUnlauter := true, beeintraechtigtWettbewerb := true } = .ja ∧
+    anspruchZ1W { veranlasstEntscheidung := true, sonstUnlauter := true } = .nein ∧
+    unterlassungsanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true } = .offen ∧
+    unterlassungsanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .ja } = .ja ∧
+    unterlassungsanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .nein } = .nein ∧
+    unterlassungsanspruchW { sonstUnlauter := true, sorgfaltswidrig := .ja } = .nein ∧
+    unterlassungsanspruchW { sonstUnlauter := true, beeintraechtigtWettbewerb := true } = .ja ∧
+    unterlassungsanspruchW { anhangZiffer := some ⟨20, 0⟩ } = .ja ∧
+    unterlassungsanspruchW { anhangZiffer := some ⟨32, 0⟩, beeinflusstVerbraucher := true } = .offen ∧
+    unterlassungsanspruchW { veranlasstEntscheidung := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .ja } = .offen ∧
+    schadenersatzanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .ja } true = .ja ∧
+    schadenersatzanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true, sorgfaltswidrig := .ja } false = .nein ∧
+    schadenersatzanspruchW { sonstUnlauter := true, beeinflusstVerbraucher := true } true = .offen := by
   decide
 
 end AustrianLawLean.UWG.Geschaeftspraktik
