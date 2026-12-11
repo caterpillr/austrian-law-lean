@@ -294,13 +294,13 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   **Unterschied:** L4 ist eine eigene Sprache, deren Aussagen ein Solver automatisch prüft; das ist für Juristen bequem, weil kein
   Beweis geschrieben werden muss. Dieses Projekt schreibt in Lean 4 und lässt den Kernel prüfen: Das Ergebnis hängt an einer
   kleinen, unabhängig geprüften Basis statt am Solver, und es reicht über das Fragment hinaus (Daten und Fristen, Listen,
-  Rekursion, Induktion). Dafür schreibt hier ein Agent oder Mensch den Beweis; Lean hat Automatik (`decide`, `omega`), aber keine
+  Rekursion, Induktion). Dafür schreibt hier ein Agent oder Mensch den Beweis; Lean hat Automatik (decide, omega), aber keine
   vollautomatische Prüfung wie ein SMT-Solver. Dreiwertigkeit (ja, nein, offen) für Wertungen und Normtexte und Rechtssätze aus
   dem RIS kommen nur hier vor. Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den
   Lean-Code, und Lean lässt sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone
   (Partei, Handlung, Frist, Folge, Ausgang erfüllt, verletzt oder offen) bauen wir in Lean selbst, mit Beweisen über Eindeutigkeit
   und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen wird eine eigene Seite. Der Solver-Ansatz zeigt, was wir
-  zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa `plausible` oder `decide` über endliche Bereiche).
+  zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa durch Prüfen über endliche Bereiche mit decide).
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.
 - Im Paper zitiert, ohne eigenes Repository: das britische Staatsangehörigkeitsgesetz als Logikprogramm (Sergot u. a.,
