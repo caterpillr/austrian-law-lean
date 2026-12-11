@@ -47786,6 +47786,172 @@
         "AustrianLawLean/StGG/Schranken.lean"
       ],
       "notiz": "Verbot des Missbrauchs der Rechte"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126614",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126615",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 5 gekürzt, Abs 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40182075",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ],
+      "notiz": "nur Abs 4 und 5 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126621",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40126622",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40126623",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40126624",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40126625",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40126626",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40126627",
+      "dateien": [
+        "AustrianLawLean/TNG/Ruecktritt.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40126628",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40126629",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40126631",
+      "dateien": [
+        "AustrianLawLean/TNG/Zahlung.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 nur Z 5 und Strafdrohung, Abs 2 ganz"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40182076",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean",
+        "AustrianLawLean/Faelle/Timesharing.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40126634",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ],
+      "notiz": "gekürzt"
     }
   ],
   "judikatur": [
@@ -49809,7 +49975,8 @@
       "dateien": [
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/KSchG/Klauseln.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -51710,7 +51877,8 @@
         "AustrianLawLean/Fragen/Mietvertragscheck.lean",
         "AustrianLawLean/Grundlagen/Abwaegung.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean"
+        "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -58353,6 +58521,14 @@
         "AustrianLawLean/StGG/Schranken.lean"
       ],
       "notiz": "VfGH B20/02, V183/2021, V20/2019 (Plakatierungsverbot, Praxisfall 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1118",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/TNG/Begriffe.lean"
+      ]
     }
   ],
   "abdeckung": [
