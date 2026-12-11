@@ -71,6 +71,13 @@ Entschädigungen oder Zinsen.“
   innerhalb des Jahres) nach, beginnt nach dem Wortlaut keine Frist; das Recht erlischt nach Satz 2 mit dem Ablauf der
   drei Monate und 14 Tage (bzw. des Jahres und 14 Tage). Das Modell setzt dafür den Beginn auf den letzten Tag der
   Nachholfrist; das Ende ist dann genau die Höchstgrenze (`beginnNach_faelle`, `nie_nachgeholt_hoechstgrenze`).
+* **Verspätet ist ein Mangel:** Erhält der Verbraucher die Informationen (oder das Rücktrittsformular) erst nach dem
+  Zeitpunkt des § 8 Abs 2, behandelt das Modell das als Mangel nach § 9 (`infoMangel`, `formMangel`): Die Frist beginnt
+  mit dem Erhalt (Informationen einen Tag nach Abschluss: Ende einen Tag später). *Lesart*: § 9 Abs 1 sagt „nicht oder
+  nicht vollständig … zur Verfügung gestellt“; dass die Informationen rechtzeitig vor dem Abschluss kommen müssen,
+  steht in § 5 Abs 1, der nicht modelliert ist.
+* **Nur für das TNG 2011:** Die Fristen dieses Moduls sind die des TNG 2011; ob es auf einen Vertrag anzuwenden ist,
+  sagt `TNG.Begriffe.fassung` (die Funktionen hier prüfen es nicht).
 * **Beide Mängel zugleich (offen):** § 9 sagt nicht, was gilt, wenn Informationen **und** Rücktrittsformular fehlen. Die
   Lesart `getrennt` lässt jeden Mangel den Beginn verschieben und jede Höchstgrenze nur für ihren Mangel gelten; die
   Lesart `kumulativ` wendet bei einem Informationsmangel zusätzlich die Höchstgrenze von drei Monaten und 14 Tagen an
@@ -81,15 +88,18 @@ Entschädigungen oder Zinsen.“
 
 ## Rechtsprechung
 
-Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
+Nicht gefunden: Die Normabfragen zu §§ 8 bis 12 TNG 2011 beim OGH ergaben keine Entscheidung; §§ 13 und 14 sind nicht
+als Norm abgefragt (Abfragen am 11. 12. 2026, siehe Kopf von `TNG/Begriffe.lean`).
 
 ## Befunde
 
-* **Vierzehn Tage, wenn alles da ist (`ohne_maengel_14_tage`):** Mit Informationen und Formblatt endet die Frist 14 Tage
-  nach dem späteren von Abschluss und Erhalt des Vertragsdokuments.
+* **Vierzehn Tage, wenn alles da ist (`ohne_maengel_14_tage`):** Hat der Verbraucher Informationen und Formblatt
+  spätestens bei Fristbeginn, endet die Frist 14 Tage nach dem Fristbeginn (in Kalenderdaten: dem späteren von
+  Abschluss und Erhalt des Vertragsdokuments, `Fristlage.beginnDatum`, Beispiel `dokument_spaeter`).
 * **Jeder Mangel verlängert, aber begrenzt (`mangel_verlaengert`, `frist_zwischen_14_tagen_und_jahr`):** Für jede
   geordnete Lage (Annahme `Lage.geordnet`: drei Monate nicht vor dem Beginn, ein Jahr nicht vor den drei Monaten) endet
-  die Frist in beiden Lesarten frühestens 14 Tage nach dem Beginn und spätestens ein Jahr und 14 Tage danach; liegt ein
+  die Frist in beiden Lesarten frühestens 14 Tage nach dem Beginn und spätestens 14 Tage nach der Grenze des § 9 Abs 2
+  (`grenzeFormblatt`, in Kalenderdaten ein Jahr nach dem Beginn, `Fristlage.lage`); liegt ein
   Mangel vor, endet sie (bei mehr als null Tagen Nachholfrist) später als 14 Tage nach dem Beginn.
 * **Späteres Nachholen verschiebt nie nach vorn, außer in der Lesart `kumulativ` (`spaeteres_nachholen_nie_frueher`,
   `kumulativ_zusatzmangel_verkuerzt`):** Erhält der Verbraucher die Informationen später, endet die Frist nach der Lesart
@@ -102,10 +112,12 @@ Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, s
 * **Ob „innerhalb von drei Monaten“ den letzten Tag einschließt, ändert nichts (`nachholen_am_grenztag_gleich`):**
   Nachholen am letzten Tag der drei Monate und gar nicht nachholen ergeben dasselbe Fristende.
 * **Offen nur im Zusammentreffen (`offen_nur_bei_beiden_maengeln`):** Das Modell gibt für eine geordnete Lage nur dann
-  kein festes Fristende, wenn Informationen und Formblatt beide fehlten; `zusammentreffen_offen` zeigt, dass der Fall eintritt.
+  kein festes Fristende, wenn beide Mängel vorlagen (Informationen und Formblatt fehlten oder kamen verspätet) und das
+  Formblatt erst nach der Grenze der drei Monate kam; `zusammentreffen_offen` zeigt, dass der Fall eintritt,
+  `zusammentreffen_innerhalb_gleich`, dass er bei einem Formblatt innerhalb der drei Monate ausbleibt.
 * **Einheitliche Frist für den Tauschvertrag (`tausch_folgt_teilzeit`):** Wurde der Tauschsystemvertrag gleichzeitig
   angeboten, endet seine Rücktrittsfrist mit der des Teilzeitnutzungsvertrags, auch wenn er später unterschrieben wurde.
-* **Rücktritt nimmt Kredit und Nebenverträge mit, Vermittlung nicht (`erstreckung_ausgaenge`):** § 13 gilt nur für den
+* **Rücktritt nimmt Kredit und Nebenverträge mit, Vermittlung nicht (`erstreckung_ausgaenge`, `erstreckung_vollstaendig`):** § 13 gilt nur für den
   Rücktritt vom Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag, § 14 für jeden Vertrag nach § 1 mit verbundenem
   Kredit. Der Kreditgeber erhält nur nicht rückforderbare Zahlungen an öffentliche Stellen (`kreditgeber_keine_zinsen`).
 
@@ -118,7 +130,8 @@ Zu §§ 8 bis 14 TNG 2011 keine Entscheidung im RIS (Abfragen am 11. 12. 2026, s
   vollständigen Erhalts.
 * § 6 Abs 4 (Hinweis und gesonderte Unterschrift) hat im Gesetz keine eigene Fristfolge; Verletzung nur über § 18 Abs 1 Z 5
   (`TNG/Zahlung.lean`).
-* Rückabwicklung im Einzelnen (Rückgabe von Leistungen, Wertersatz außerhalb von § 11).
+* Rückabwicklung im Einzelnen (Rückgabe von Leistungen, Wertersatz außerhalb von § 11); § 11 Satz 1 (keine Kosten)
+  nur als Text, modelliert ist Satz 2 (`entgeltNachRuecktritt`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -390,10 +403,21 @@ theorem nachholen_am_grenztag_gleich (l : Lage) (h : l.beginn < l.grenzeInfo) :
   simp only [endeKumulativ, infoMangel]
   simp [h, hg]
 
-/-- **Satz (offen nur im Zusammentreffen):** Gibt das Modell kein festes Fristende aus, fehlten Informationen und
-    Rücktrittsformular beide. -/
+/-- **Satz (offen nur im Zusammentreffen):** Gibt das Modell für eine geordnete Lage kein festes Fristende aus, lagen
+    beide Mängel vor (Informationen und Rücktrittsformular fehlten oder kamen nach dem Fristbeginn), und der Beginn nach
+    § 9 Abs 2 liegt nach der Grenze der drei Monate (das Formblatt kam erst danach oder nie). -/
 theorem offen_nur_bei_beiden_maengeln (l : Lage) (h : l.geordnet) (k g : Nat) (ho : fristende l = .offen k g) :
-    infoMangel l = true ∧ formMangel l = true := by
+    infoMangel l = true ∧ formMangel l = true ∧
+    l.grenzeInfo < beginnNach l.beginn l.grenzeFormblatt l.formblatt := by
+  have hdrei : infoMangel l = true → endeKumulativ l ≠ endeGetrennt l →
+      l.grenzeInfo < beginnNach l.beginn l.grenzeFormblatt l.formblatt := by
+    intro hi hne
+    have a := beginnNach_zwischen l.beginn l.grenzeInfo l.info h.1
+    simp only [endeKumulativ, hi, endeGetrennt, ite_true] at hne
+    omega
+  have hne0 : endeKumulativ l ≠ endeGetrennt l := by
+    intro heq; simp [fristende, heq] at ho
+  refine (fun hz : infoMangel l = true ∧ formMangel l = true => ⟨hz.1, hz.2, hdrei hz.1 hne0⟩) ?_
   obtain ⟨h1, h2⟩ := h
   have hne : endeKumulativ l ≠ endeGetrennt l := by
     intro heq; simp [fristende, heq] at ho
@@ -577,8 +601,20 @@ theorem erstreckung_ausgaenge :
     erstreckungAngeordnet .vermittlung (.kredit true) = true ∧
     erstreckungAngeordnet .teilzeitnutzung (.kredit false) = false := by decide
 
+/-- **Satz (§§ 13, 14), für alle Vertragsarten:** Tauschsystem- und sonstige akzessorische Verträge fallen genau dann
+    mit, wenn vom Teilzeitnutzungs- oder Nutzungsvergünstigungsvertrag zurückgetreten wird; ein Kredit genau dann, wenn
+    er verbunden ist, gleich bei welcher Vertragsart. -/
+theorem erstreckung_vollstaendig (haupt : Vertragsart) (verbunden : Bool) :
+    (erstreckungAngeordnet haupt .tauschsystem = true ↔
+      (haupt = .teilzeitnutzung ∨ haupt = .nutzungsverguenstigung)) ∧
+    (erstreckungAngeordnet haupt .akzessorisch = true ↔
+      (haupt = .teilzeitnutzung ∨ haupt = .nutzungsverguenstigung)) ∧
+    erstreckungAngeordnet haupt (.kredit verbunden) = verbunden := by
+  cases haupt <;> cases verbunden <;> decide
+
 /-- § 14 Satz 2: Ersatz an den Kreditgeber nach dem Rücktritt: nur Zahlungen an öffentliche Stellen, die er nicht
-    zurückfordern kann; keine Zinsen und keine sonstigen Entschädigungen. -/
+    zurückfordern kann; keine Zinsen und keine sonstigen Entschädigungen. Der erste Parameter ist schon dieser Betrag:
+    Welche Zahlungen nicht rückforderbar sind, entscheidet der Aufrufer (Feststellung). -/
 def ersatzKreditgeber (oeffentlicheAbgabenCent _zinsenCent _entschaedigungCent : Nat) : Nat := oeffentlicheAbgabenCent
 
 /-- **Satz (§ 14 Satz 2):** Der Ersatz hängt weder von den vereinbarten Zinsen noch von einer Entschädigung ab

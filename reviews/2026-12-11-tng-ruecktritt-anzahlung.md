@@ -1,6 +1,6 @@
 # Review: TNG 2011 – Rücktrittsfrist, Informationsmängel, Anzahlungsverbot, Ratenplan
 
-**Geprüft:** Commit `444b83b` („TNG 2011: Rücktrittsfrist, Informationsmängel, Anzahlungsverbot, Ratenplan“), alle fünf
+**Geprüft:** der erste Stand des Pakets („TNG 2011: Rücktrittsfrist, Informationsmängel, Anzahlungsverbot, Ratenplan“), alle fünf
 neuen Dateien: `AustrianLawLean/TNG/Begriffe.lean`, `AustrianLawLean/TNG/Ruecktritt.lean`,
 `AustrianLawLean/TNG/Zahlung.lean`, `AustrianLawLean/Fragen/Teilzeitnutzung.lean`, `AustrianLawLean/Faelle/Timesharing.lean`.
 
@@ -165,7 +165,7 @@ PAKET.md verlangt dafür das Wort *ausgewiesen*. Betroffen:
   (Tageszählung, Monate zuerst, „nie nachgeholt“, Zugang der Zahlungsaufforderung, Dauer „mehr als ein Jahr“);
   `Wertung.und`/`nicht` in `wichtigerGrund` (RS0110645), Monotonie und Grenzen von `bindungUebermaessig` (RS0110644);
   `erstreckungAngeordnet` gegen §§ 13, 14; `gleiche_raten_gdw_teilbar` einschließlich `n = 0`; Inkrafttretensdaten
-  (§ 6: 1. 7. 2016, § 19: 9. 7. 2016, übrige 23. 2. 2011); Fallnummer 4.16 ist die nächste freie in Gruppe 4; alle in den
+  (§ 6: 1. 7. 2016, § 19: 9. 7. 2016, übrige 23. 2. 2011); alle in den
   Befunden genannten Satznamen existieren.
 
 **Zählung:** Klasse 1: 1, Klasse 2: 2, Klasse 3: 1, Klasse 4: 6.
@@ -187,4 +187,5 @@ PAKET.md verlangt dafür das Wort *ausgewiesen*. Betroffen:
 | 4.5 | „wiederkehrend“ und „begrenzter Zeitraum“ sind als Feststellungen (Vertragsinhalt) bezeichnet, mit dem Hinweis, dass das Modell dafür keinen Offen-Ausgang hat. Keine Umstellung auf `Wertung`: Es sind Vertragsinhalte, keine Ermessensbegriffe. |
 | 4.6 | Neue Definition `rueckforderbarNach12` (§ 12 Abs 3 Satz 1, `none` bei offenem Fristende) mit `rueckforderung_beispiele`; Frage `frage_anzahlung` und Fall `anzahlung` verwenden sie. |
 | Hinweis Abfragen | Kopf von `TNG/Begriffe.lean` nennt die Nachabfragen „TNG 2011 §9“ und „TNG 2011 §12“. |
-| Hinweis Integration | Im letzten Commit `Integration: tng-ruecktritt-anzahlung` (stand.json, Importe, `site/module.md`, `THEMA_GESETZ`, `FRAGEN_GRUPPE`). |
+| Hinweis Integration | Beim Einpflegen erledigt (stand.json, Importe, `site/module.md`, `THEMA_GESETZ`, `FRAGEN_GRUPPE`). |
+| Nachtrag | Bei der Durchsicht vor dem PR geändert: Die Grenzen „24./25. 7. 2027“ und „24./25. 10. 2027“ enden an einem Samstag bzw. Sonntag. Der Folgetag ist jetzt `offen` (Verschiebung nach § 903 Satz 3 ABGB nicht entschieden), verspätet erst nach `spaetestesEnde`; siehe `reviews/2026-12-11-tng-ruecktritt-anzahlung-pr.md`. |

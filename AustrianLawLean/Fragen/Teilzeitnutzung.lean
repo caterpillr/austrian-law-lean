@@ -35,7 +35,8 @@ open TNG.Ruecktritt TNG.Zahlung in
 /-- **Frage:** Der Verkäufer will am Tag der Unterschrift 500 € Anzahlung in bar. Darf er das?
     **Antwort:** Nein, nach § 12 Abs 1 TNG 2011 wird bei einem Teilzeitnutzungsvertrag vor Ablauf der Rücktrittsfrist
     nichts fällig, der Unternehmer darf nichts fordern oder annehmen. Bezahltes kann man zurückfordern, verzinst mit
-    6 Prozentpunkten über dem Basiszinssatz (§ 12 Abs 3). -/
+    6 Prozentpunkten über dem Basiszinssatz (§ 12 Abs 3; der dritte Teil des Satzes entfaltet nur die Definition des
+    Zinssatzes, *ausgewiesen*). -/
 theorem frage_anzahlung :
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false = .gesperrt ∧
     rueckforderbarNach12 (annahme .teilzeitnutzung sofort.lage (tag 2027 7 10) false) 50000 = some 50000 ∧

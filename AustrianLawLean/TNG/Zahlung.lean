@@ -49,11 +49,16 @@ bis zu 7 260 Euro zu bestrafen.“
   nicht mehr. Ob es auf das Absenden oder den Zugang ankommt, sagt Abs 2 nicht („zu übermitteln“); das Modell nimmt den
   Tag, an dem der Verbraucher die Aufforderung erhält.
 * **„Innerhalb von 14 Tagen ab jenem Tag“ (§ 16):** letzter Tag ist der Tag des Erhalts plus 14.
+* **Kündigung nur beim Nutzungsvergünstigungsvertrag (§ 16):** § 16 nennt selbst keine Vertragsart; er steht im
+  5. Abschnitt „Besondere Bestimmungen für Nutzungsvergünstigungsverträge“ und knüpft an die Ratenzahlung des § 15 an.
+  Das Modell wendet ihn nur auf Nutzungsvergünstigungsverträge an (*Lesart*, `kuendigungsrechtNachTNG`).
 * **Basiszinssatz:** Parameter in Basispunkten (kann negativ sein), kein RIS-Wert; die Beispielwerte sind erfunden.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu §§ 12, 15, 16 und 18 TNG 2011 im RIS (Abfragen siehe Kopf von `TNG/Begriffe.lean`). Zum
+Nicht gefunden: Die Normabfrage zu § 12 TNG 2011 (OGH) und zu § 18 (VwGH) ergab keine Entscheidung, das Suchwort
+„Nutzungsvergünstigungsvertrag“ ebenfalls nicht; §§ 15 und 16 sind nicht als Norm abgefragt (Abfragen siehe Kopf von
+`TNG/Begriffe.lean`). Zum
 Vorgängergesetz RS0115410: Das TNG 1997 enthielt „nicht aber ein gesetzliches Kündigungsrecht, wie es § 15 KSchG
 vorsieht“ (`kuendigungsrecht_novelle`).
 
@@ -70,14 +75,15 @@ vorsieht“ (`kuendigungsrecht_novelle`).
   Jahre lassen sich nicht in gleiche Cent-Beträge teilen (`tausend_euro_drei_jahre`); § 15 Abs 1 sagt nicht, wie dann zu
   runden ist, das Modell antwortet `none`.
 * **Aufforderung und Kündigung passen zusammen (`kuendigung_vor_faelligkeit`, *ausgewiesen*):** Hält der Unternehmer die 14 Tage des
-  § 15 Abs 2 ein, endet die Kündigungsfrist des § 16 spätestens am Fälligkeitstermin, für alle Tage. Kommt die
+  § 15 Abs 2 ein, endet die Kündigungsfrist des § 16 spätestens am Fälligkeitstermin (einschließlich), für alle Tage
+  des Erhalts und der Fälligkeit. Kommt die
   Aufforderung zu spät, reicht sie darüber hinaus (`spaete_aufforderung`); dann darf der Unternehmer aber nach § 15 Abs 3
   ohnehin nicht fordern.
-* **Zwei Jahresraten sind das Mindeste (`kuendigung_ab_zweiter_rate`):** Wer nicht zurücktritt, kann frühestens nach der
-  zweiten Rate kündigen.
+* **Zwei Jahresraten sind das Mindeste (`kuendigung_ab_zweiter_rate`):** Beim Nutzungsvergünstigungsvertrag kann der
+  Verbraucher nach § 16 erst nach der zweiten Rate kündigen (null oder eine Rate: nein, zwei: ja).
 * **Kündigungsrecht neu im TNG 2011 (`kuendigungsrecht_novelle`):** Nach RS0115410 kannte das TNG 1997 kein
-  Kündigungsrecht; das TNG 2011 gibt eines, aber nur beim Nutzungsvergünstigungsvertrag (der vor dem 23. Februar 2011 unter
-  keines der beiden Gesetze fiel).
+  Kündigungsrecht; das TNG 2011 gibt eines, nach der Lesart oben nur beim Nutzungsvergünstigungsvertrag (für den § 19
+  vor dem 23. Februar 2011 keines der beiden Gesetze anordnet).
 * **Rückforderung (`rueckforderung_beispiele`):** Was entgegen § 12 angenommen wurde, ist nach § 12 Abs 3 ganz
   zurückzufordern; ist das Fristende offen, ist es auch die Rückforderung.
 * **Strafrahmen (`strafrahmen_vergleich`):** Wer entgegen § 12 eine Anzahlung annimmt, riskiert bis 7 260 €, mehr als
@@ -144,13 +150,15 @@ theorem ruecktritt_oder_zahlung (art : Vertragsart) (hart : art ≠ .vermittlung
     27. Juli freigegeben. Bei einem Vermittlungsvertrag kommt es auf die Frist nicht an. -/
 theorem anzahlung_grenze :
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 24) false = .gesperrt ∧
+    annahme .teilzeitnutzung sofort.lage (tag 2027 7 25) false = .offen ∧
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 26) false = .offen ∧
     annahme .teilzeitnutzung sofort.lage (tag 2027 7 27) false = .freigegeben ∧
     annahme .vermittlung sofort.lage (tag 2027 12 1) false = .gesperrt ∧
     annahme .vermittlung sofort.lage (tag 2027 7 11) true = .freigegeben := by decide
 
-/-- Fehlt das Rücktrittsformular, bleibt die Anzahlung ein Jahr und 14 Tage gesperrt (bis 24. Juli 2028). Treffen beide
-    Mängel zusammen, ist die Annahme dazwischen offen. -/
+/-- Beispiele: Fehlt das Rücktrittsformular, ist die Anzahlung am 24. Juli 2028 (ein Jahr und 14 Tage nach dem Abschluss,
+    ein Montag) noch gesperrt und am 25. Juli freigegeben. Treffen beide Mängel zusammen (Formblatt am 1. März 2028), ist
+    die Annahme am 1. Dezember 2027 offen. -/
 theorem anzahlung_lange_gesperrt :
     annahme .nutzungsverguenstigung { sofort with ruecktrittsformular := none }.lage (tag 2028 7 24) false = .gesperrt ∧
     annahme .nutzungsverguenstigung { sofort with ruecktrittsformular := none }.lage (tag 2028 7 25) false = .freigegeben ∧
@@ -258,9 +266,11 @@ theorem rate_forderbar_beispiele :
 
 /-! ## Kündigung (§ 16) -/
 
-/-- § 16: Ist eine Kündigung zum nächsten Fälligkeitstermin rechtzeitig? Voraussetzung: mindestens zwei Raten entrichtet
-    (Satz 1). Hat der Verbraucher die Aufforderung zur nächsten Rate schon erhalten (Tag `erhalt`), muss er spätestens 14
-    Tage danach kündigen (Satz 2); vorher ist die Kündigung jederzeit möglich (`none`). -/
+/-- § 16 beim Nutzungsvergünstigungsvertrag (*Lesart*, siehe Kopf; die Vertragsart prüft die Funktion nicht, siehe
+    `kuendigungsrechtNachTNG`): Ist eine Kündigung zum nächsten Fälligkeitstermin rechtzeitig? Geprüft werden nur die
+    Mindestzahl der Raten und die Frist des Satzes 2, nicht der Fälligkeitstermin selbst. Voraussetzung: mindestens zwei
+    Raten entrichtet (Satz 1). Hat der Verbraucher die Aufforderung zur nächsten Rate schon erhalten (Tag `erhalt`), muss
+    er spätestens 14 Tage danach kündigen (Satz 2); vorher ist die Kündigung jederzeit möglich (`none`). -/
 def kuendigungRechtzeitig (bezahlteRaten : Nat) (erhalt : Option Nat) (erklaerung : Nat) : Bool :=
   decide (2 ≤ bezahlteRaten) &&
   match erhalt with
@@ -270,16 +280,18 @@ def kuendigungRechtzeitig (bezahlteRaten : Nat) (erhalt : Option Nat) (erklaerun
 /-- Letzter Tag der Kündigung nach Erhalt der Aufforderung am Tag `e` (§ 16 Satz 2). -/
 def letzterKuendigungstag (e : Nat) : Nat := e + 14
 
-/-- **Grenze beidseitig (§ 16 Satz 1):** Nach einer Rate keine Kündigung, nach zwei Raten schon. -/
+/-- **Grenze beidseitig (§ 16 Satz 1):** Ohne oder nach einer Rate keine Kündigung, nach zwei Raten schon. -/
 theorem kuendigung_ab_zweiter_rate :
-    kuendigungRechtzeitig 1 none 50 = false ∧ kuendigungRechtzeitig 2 none 50 = true := by decide
+    kuendigungRechtzeitig 0 none 50 = false ∧ kuendigungRechtzeitig 1 none 50 = false ∧
+    kuendigungRechtzeitig 2 none 50 = true := by decide
 
 /-- **Grenze beidseitig (§ 16 Satz 2):** Aufforderung am Tag 86 erhalten: Kündigung am Tag 100 rechtzeitig, am Tag 101 nicht. -/
 theorem kuendigung_frist_grenze :
     kuendigungRechtzeitig 2 (some 86) 100 = true ∧ kuendigungRechtzeitig 2 (some 86) 101 = false := by decide
 
 /-- **Satz (§ 15 Abs 2 mit § 16), *ausgewiesen*:** Erhält der Verbraucher die Aufforderung rechtzeitig nach § 15 Abs 2,
-    endet seine Kündigungsfrist spätestens am Fälligkeitstermin: Er kann kündigen, bevor er zahlen muss. Für alle Tage.
+    endet seine Kündigungsfrist spätestens am Fälligkeitstermin (einschließlich). Für alle Tage des Erhalts und der
+    Fälligkeit.
     Nach dem Entfalten ist die Annahme (`erhalt + 14 ≤ faellig`) schon die Behauptung: Die beiden 14 Tage des Gesetzes
     passen genau aufeinander. -/
 theorem kuendigung_vor_faelligkeit (erhalt faellig : Nat) (h : aufforderungRechtzeitig erhalt faellig = true) :
@@ -294,14 +306,14 @@ theorem spaete_aufforderung :
     rateForderbar true 95 100 = false := by decide
 
 /-- Gesetzliches Kündigungsrecht im TNG je Fassung und Vertragsart: TNG 1997 keines (OGH RS0115410); TNG 2011 nur beim
-    Nutzungsvergünstigungsvertrag (§ 16). `false` heißt nur: das TNG gibt keines; andere Kündigungs- und
+    Nutzungsvergünstigungsvertrag (§ 16 im 5. Abschnitt, *Lesart*, siehe Kopf). `false` heißt nur: das TNG gibt keines; andere Kündigungs- und
     Auflösungsgründe (etwa RS0110645, `TNG.Begriffe.wichtigerGrund`) sind damit nicht ausgeschlossen. -/
 def kuendigungsrechtNachTNG : Fassung → Vertragsart → Bool
   | .tng1997, _ => false
   | .tng2011, art => art == .nutzungsverguenstigung
 
 /-- **Befund (Novelle):** Ein Nutzungsvergünstigungsvertrag vom 23. Februar 2011 ist nach § 16 kündbar; einer vom Vortag
-    fällt unter keines der beiden Gesetze (`TNG.Begriffe.fassung` gibt `none`). Ein Teilzeitnutzungsvertrag hat nach keiner
+    § 19 ordnet keines der beiden Gesetze an (`TNG.Begriffe.fassung` gibt `none`). Ein Teilzeitnutzungsvertrag hat nach keiner
     der beiden Fassungen ein Kündigungsrecht aus dem TNG, weder vom 22. noch vom 23. Februar 2011. -/
 theorem kuendigungsrecht_novelle :
     (fassung .nutzungsverguenstigung ⟨2011, 2, 23⟩).map (kuendigungsrechtNachTNG · .nutzungsverguenstigung) = some true ∧

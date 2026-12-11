@@ -31,9 +31,11 @@ zurück?
 * **Tauschbörse und Kredit:** Die Tauschbörse wurde gleichzeitig angeboten, ihre Frist richtet sich allein nach dem
   Teilzeitnutzungsvertrag (§ 8 Abs 3); der Rücktritt gilt für sie mit (§ 13) und für den Kredit der verbundenen Bank
   (§ 14), die nur nicht rückforderbare Zahlungen an öffentliche Stellen ersetzt bekommt (`nebenvertraege`).
-* **Die 2 000 €:** Am 10. Juli lief die Rücktrittsfrist; der Club durfte nichts annehmen (§ 12 Abs 1). Das Paar kann
-  die 2 000 € zurückfordern, verzinst ab dem Zahlungstag mit 6 Prozentpunkten über dem Basiszinssatz (§ 12 Abs 3); die
-  Annahme ist eine Verwaltungsübertretung mit Geldstrafe bis 7 260 € (§ 18 Abs 2 Z 2) (`anzahlung`).
+* **Die 2 000 €:** Am 10. Juli lief die Rücktrittsfrist; der Club durfte nichts annehmen (§ 12 Abs 1). Unter der
+  Annahme des Falls, dass die „Reservierungsgebühr“ eine vereinbarte Gegenleistung im Sinn des § 12 Abs 1 ist, kann das
+  Paar die 2 000 € zurückfordern, verzinst ab dem Zahlungstag mit 6 Prozentpunkten über dem Basiszinssatz (§ 12 Abs 3);
+  die Annahme ist eine Verwaltungsübertretung mit Geldstrafe bis 7 260 € (§ 18 Abs 2 Z 2), sofern die Tat nicht
+  gerichtlich strafbar oder mit strengerer Strafe bedroht ist (`anzahlung`).
 
 ## Verwendete Normen
 
@@ -82,7 +84,8 @@ theorem frist :
     fristende { lage with ruecktrittsformular := none }.lage = .am (tag 2028 7 24) := by decide
 
 /-- §§ 8 Abs 3, 13, 14: Die Tauschbörse (unterschrieben am 15. Juli) hat dieselbe Frist und fällt mit; der verbundene
-    Kredit fällt mit; die Bank bekommt etwa 150 € Gebühren ersetzt, aber keine Zinsen. -/
+    Kredit fällt mit; die Bank bekommt Zahlungen an öffentliche Stellen ersetzt, aber keine Zinsen (Zahlen frei gewählt:
+    150 € Gebühren, 1 200 € Zinsen). -/
 theorem nebenvertraege :
     fristende (lageTausch lage { lage with abschluss := ⟨2027, 7, 15⟩, dokument := ⟨2027, 7, 15⟩ } true).lage =
       .am (tag 2027 9 15) ∧

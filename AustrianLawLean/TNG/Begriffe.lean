@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Quelle: RIS, Teilzeitnutzungsgesetz 2011 (TNG 2011), BGBl. I Nr. 8/2011, Gesetzesnummer 20007145, Fassung vom
 11. Dezember 2026, CC BY 4.0. Die zitierten Bestimmungen gelten unverändert seit 23. Februar 2011 (§ 19 in der Fassung
-seit 9. Juli 2016).
+BGBl. I Nr. 50/2016 seit 9. Juli 2016, nach dem Kopf des RIS-Dokuments).
 
 **§ 1 TNG 2011** (NOR40126614): Abs 1: „Dieses Bundesgesetz regelt bestimmte Aspekte von Teilzeitnutzungs-,
 Nutzungsvergünstigungs-, Tauschsystem- und Vermittlungsverträgen, die zwischen einem Unternehmer und einem Verbraucher
@@ -41,7 +41,8 @@ Richtlinie 2008/122/EG des Europäischen Parlaments und des Rates vom 14. Januar
 Abfragen im RIS am 11. 12. 2026 (`ris.py judikatur`, Justiz): Normen „TNG 2011 §8“, „TNG 2011 §10“, „TNG 2011 §11“,
 „TNG §8“, im Review nachgefragt „TNG 2011 §9“ und „TNG 2011 §12“; Suchworte „Teilzeitnutzungsgesetz 2011“, „TNG 2011“, „Nutzungsvergünstigungsvertrag“, „Teilzeitnutzung
 Rücktrittsfrist“: **kein Treffer**; beim VwGH Norm „TNG 2011 §18“ und Suchwort „Teilzeitnutzungsvertrag“: kein Treffer.
-Zum TNG 2011 selbst fand sich also keine höchstgerichtliche Entscheidung. Die Suchworte „Time-Sharing“ (19 Treffer),
+Zum TNG 2011 selbst fand sich also keine höchstgerichtliche Entscheidung (nicht gefunden; als Norm nicht abgefragt
+sind §§ 1, 2, 13 bis 16 und 19). Die Suchworte „Time-Sharing“ (19 Treffer),
 „Teilzeitnutzungsrecht“ und „Teilzeitnutzungsgesetz“ führen zu Rechtssätzen des OGH zum Time-Sharing aus der Zeit des
 Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
 
@@ -64,7 +65,7 @@ Vorgängergesetzes (TNG 1997) und zum allgemeinen Zivilrecht:
   des Nutzungsberechtigten in einem ideellen Verein gebunden ist, ist eine übermäßig lange Bindung an die
   Vereinsmitgliedschaft sittenwidrig und widerspricht im Verhältnis zu Verbrauchern im besonderen § 6 Abs 1 Z 1 KSchG.
   Die zulässige Bindungsfrist wird - je nach den konkreten Bestimmungen des jeweiligen Vertrags - zehn bis fünfzehn
-  Jahre betragen.“ Rechtsprechungssatz: `vereinsbindung_grenzen`.
+  Jahre betragen.“ Anwendung (Grenzen als Lesart): `vereinsbindung_grenzen`.
 
 Die beiden Rechtssätze RS0110645 und RS0110644 stammen aus Entscheidungen zu Verträgen vor 2011 und stützen sich auf
 ABGB und KSchG, nicht auf das TNG. Sie auf Verträge nach dem TNG 2011 anzuwenden ist eine **Anwendung** (das allgemeine
@@ -74,15 +75,18 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
 
 * **Zwei Gesetze nach dem Abschlusstag (`fassung_grenze`):** Ein Teilzeitnutzungsvertrag vom 22. Februar 2011 fällt unter
   das TNG 1997, einer vom 23. Februar 2011 unter das TNG 2011; maßgeblich ist der Abschluss, nicht die Nutzung (§ 19 Abs 1
-  und 2). Für die anderen drei Vertragsarten vor dem 23. Februar 2011 ordnet § 19 keines der beiden Gesetze an (`none`).
+  und 2). Für die anderen drei Vertragsarten vor dem 23. Februar 2011 ordnet § 19 keines der beiden Gesetze an (`none`);
+  ob das TNG 1997 selbst sie erfasste, ist nicht geprüft (sein Wortlaut ist nicht modelliert).
 * **„Mehr als ein Jahr“ zählt die Verlängerung mit (`dauer_grenze`, `spaeteres_ende_bleibt_erfasst`):** Ein Vertrag über
   genau ein Jahr ist kein Teilzeitnutzungsvertrag, einer über ein Jahr und einen Tag schon. Die Verlängerungsmöglichkeit
-  (§ 2 Abs 2) geht im Modell als späterer letzter Tag ein (Eingabe, siehe Feld `letzterTag`); für jeden Vertrag gilt:
-  Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
-* **Veräußerbar heißt nicht auflösbar (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645 gibt es bei einem
-  übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu marktgerechten Bedingungen
-  möglich ist, gleich wie die übrigen Umstände liegen. Ist die Verkaufsmöglichkeit nicht entschieden, kann das Modell nur
-  „nein“ oder „offen“ sagen, nie „ja“ (`wichtiger_grund_hoechstens_offen`).
+  (§ 2 Abs 2) geht im Modell als späterer letzter Tag ein (Eingabe, siehe Feld `letzterTag`); für jeden Vertrag im
+  Anwendungsbereich gilt: Ein späterer letzter Tag führt nie aus dem Gesetz heraus.
+* **Übertragbar und zumutbar verkäuflich: kein wichtiger Grund (`veraeusserbar_kein_wichtiger_grund`):** Nach RS0110645
+  gibt es bei einem übertragbaren Recht keinen wichtigen Auflösungsgrund, solange ein zumutbarer Verkauf zu
+  marktgerechten Bedingungen möglich ist. Der Rechtssatz nennt keine Ausnahme; dass das auch gilt, wenn die übrigen
+  Umstände für sich einen wichtigen Grund ergäben, ist eine *Lesart* des Modells (die Sachverhalte der Entscheidungen
+  sind nicht ausgewertet). Ist die Verkaufsmöglichkeit nicht entschieden, kann das Modell nur „nein“ oder „offen“
+  sagen, nie „ja“ (`wichtiger_grund_hoechstens_offen`).
 * **Vereinsbindung: zehn Jahre halten, mehr als fünfzehn nicht (`vereinsbindung_grenzen`):** Nach dem Wortlaut von
   RS0110644 liegt die zulässige Bindungsfrist je nach Vertrag zwischen zehn und fünfzehn Jahren. Das Modell liest daraus
   (Anwendung): bis 120 Monate nicht übermäßig, über 180 Monate übermäßig, dazwischen offen.
@@ -133,20 +137,23 @@ inductive Vertragsart where
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 Satz 2 und Abs 2 Satz 2: maßgeblich ist der Tag des Vertragsabschlusses. Ab 23. Februar 2011 gilt das
-    TNG 2011 für alle vier Vertragsarten; davor das TNG 1997 nur für Teilzeitnutzungsverträge. `none`: § 19 ordnet für
-    diesen Vertrag keines der beiden Gesetze an (das TNG 1997 selbst ist nicht modelliert). -/
+    TNG 2011 für alle vier Vertragsarten; davor ordnet § 19 Abs 2 das TNG 1997 nur für Teilzeitnutzungsverträge an.
+    `none`: § 19 ordnet für diesen Vertrag keines der beiden Gesetze an; ob das TNG 1997 ihn nach seinem eigenen
+    Anwendungsbereich erfasste, ist nicht geprüft (das TNG 1997 ist nicht modelliert). -/
 def fassung (art : Vertragsart) (abschluss : Datum) : Option Fassung :=
   if inkrafttreten.toTag ≤ abschluss.toTag then some .tng2011
   else if art = .teilzeitnutzung then some .tng1997
   else none
 
 /-- **Grenze beidseitig (§ 19):** Teilzeitnutzungsvertrag am 22. Februar 2011: TNG 1997; am 23. Februar 2011: TNG 2011.
-    Ein Nutzungsvergünstigungsvertrag vom 22. Februar 2011: keines der beiden (§ 19 Abs 2 nennt nur
-    Teilzeitnutzungsverträge). -/
+    Nutzungsvergünstigungs-, Tauschsystem- und Vermittlungsvertrag vom 22. Februar 2011: § 19 ordnet keines der beiden
+    an (§ 19 Abs 2 nennt nur Teilzeitnutzungsverträge). -/
 theorem fassung_grenze :
     fassung .teilzeitnutzung ⟨2011, 2, 22⟩ = some .tng1997 ∧
     fassung .teilzeitnutzung ⟨2011, 2, 23⟩ = some .tng2011 ∧
     fassung .nutzungsverguenstigung ⟨2011, 2, 22⟩ = none ∧
+    fassung .tauschsystem ⟨2011, 2, 22⟩ = none ∧
+    fassung .vermittlung ⟨2011, 2, 22⟩ = none ∧
     fassung .nutzungsverguenstigung ⟨2011, 2, 23⟩ = some .tng2011 := by decide
 
 /-- Ein Vertrag, wie ihn § 1 und § 2 Abs 1 beschreiben. Die Begriffe des KSchG und die Vertragsinhalte „wiederkehrend“
@@ -173,7 +180,9 @@ structure Vertrag where
 /-- § 2 Abs 1 Z 1 und 2 mit Abs 2: „für eine Dauer von mehr als einem Jahr“. *Lesart:* Der letzte Tag zählt mit; die
     Dauer übersteigt ein Jahr, wenn der letzte Tag nicht vor dem Jahrestag des Beginns liegt (Beginn 1. Jänner 2027:
     letzter Tag 31. Dezember 2027 ist genau ein Jahr, letzter Tag 1. Jänner 2028 ein Jahr und ein Tag). Jahre nach
-    `Grundlagen.Datum.plusJahre`. -/
+    `Grundlagen.Datum.plusJahre`, der den 29. Februar im Folgejahr auf den 28. Februar setzt: Bei Beginn am 29. Februar
+    2028 ist der Jahrestag der 28. Februar 2029, ein letzter Tag 28. Februar 2029 ergibt also schon „mehr als ein Jahr“,
+    27. Februar 2029 nicht (*Lesart*, `schaltjahr_beginn`). -/
 def dauerUeberEinJahr (beginn letzterTag : Datum) : Bool :=
   decide ((Datum.plusJahre beginn 1).toTag ≤ letzterTag.toTag)
 
@@ -195,6 +204,12 @@ theorem dauer_grenze :
     imAnwendungsbereich jahresvertrag = false ∧
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 1, 1⟩ } = true := by decide
 
+/-- Beispiel zur Lesart am 29. Februar: Beginn 29. Februar 2028, letzter Tag 27. Februar 2029: nicht mehr als ein Jahr;
+    letzter Tag 28. Februar 2029: mehr als ein Jahr. -/
+theorem schaltjahr_beginn :
+    dauerUeberEinJahr ⟨2028, 2, 29⟩ ⟨2029, 2, 27⟩ = false ∧ dauerUeberEinJahr ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ = true := by
+  decide
+
 /-- *Ausgewiesen* (Beispiel zur Eingabe nach § 2 Abs 2): Derselbe Jahresvertrag mit einer vertraglichen
     Verlängerungsmöglichkeit um ein Jahr wird mit dem letzten möglichen Tag 31. Dezember 2028 eingegeben und ist dann ein
     Teilzeitnutzungsvertrag; der Satz rechnet nur `dauerUeberEinJahr` mit diesem Datum aus. -/
@@ -210,8 +225,15 @@ theorem spaeteres_ende_bleibt_erfasst (v : Vertrag) (spaeter : Datum)
   cases hart : v.art <;>
     simp_all [imAnwendungsbereich, dauerUeberEinJahr] <;> omega
 
-/-- Tauschsystem- und Vermittlungsverträge brauchen keine Mindestdauer: ein entgeltlicher Vermittlungsvertrag über drei
-    Monate fällt unter das Gesetz (§ 2 Abs 1 Z 4 nennt keine Dauer). -/
+/-- **Satz (§ 2 Abs 1 Z 3 und 4):** Tauschsystem- und Vermittlungsverträge brauchen keine Mindestdauer: Für jeden
+    solchen Vertrag hängt der Anwendungsbereich nur an Unternehmer und Verbraucher und an der Entgeltlichkeit, nicht an
+    Beginn, Ende oder Nutzungsobjekt. -/
+theorem tausch_vermittlung_ohne_dauer (v : Vertrag) (h : v.art = .tauschsystem ∨ v.art = .vermittlung) :
+    imAnwendungsbereich v = (v.unternehmerUndVerbraucher && v.entgeltlich) := by
+  rcases h with h | h <;> simp [imAnwendungsbereich, h]
+
+/-- Beispiel: ein entgeltlicher Vermittlungsvertrag über drei Monate fällt unter das Gesetz (§ 2 Abs 1 Z 4 nennt keine
+    Dauer). -/
 theorem vermittlung_ohne_mindestdauer :
     imAnwendungsbereich { jahresvertrag with art := .vermittlung, letzterTag := ⟨2027, 3, 31⟩ } = true := by decide
 
@@ -241,7 +263,9 @@ def wichtigerGrund (a : Aufloesungslage) : Wertung :=
   else a.wichtigerGrundSonst
 
 /-- **Rechtsprechungssatz (RS0110645):** Ist das Recht übertragbar und ein zumutbarer Verkauf zu marktgerechten
-    Bedingungen möglich, gibt es keinen wichtigen Auflösungsgrund, gleich wie die übrigen Umstände gewertet sind. -/
+    Bedingungen möglich, gibt es keinen wichtigen Auflösungsgrund. Dass das auch gilt, wenn die übrigen Umstände für sich
+    einen wichtigen Grund ergäben (`sonst = .ja`), ist eine *Lesart*: Der Rechtssatz nennt keine Ausnahme, die
+    Sachverhalte der Entscheidungen sind nicht ausgewertet. -/
 theorem veraeusserbar_kein_wichtiger_grund (sonst : Wertung) :
     wichtigerGrund { uebertragbar := true, zumutbareVeraeusserung := .ja, wichtigerGrundSonst := sonst } = .nein := by
   cases sonst <;> rfl
@@ -274,7 +298,8 @@ def bindungUebermaessig (vereinsmodell : Bool) (bindungMonate : Nat) : Wertung :
   else if 180 < bindungMonate then .ja
   else .offen
 
-/-- **Rechtsprechungssatz (RS0110644), Grenzen beidseitig:** 120 Monate: nicht übermäßig; 121 Monate: offen; 180
+/-- **Anwendung von RS0110644, Grenzen beidseitig** (die Grenzen bei zehn und fünfzehn Jahren liest das Modell aus dem
+    Rahmen „zehn bis fünfzehn Jahre“, *Anwendung*, siehe `bindungUebermaessig`): 120 Monate: nicht übermäßig; 121 Monate: offen; 180
     Monate: offen; 181 Monate: übermäßig. -/
 theorem vereinsbindung_grenzen :
     bindungUebermaessig true 120 = .nein ∧ bindungUebermaessig true 121 = .offen ∧
