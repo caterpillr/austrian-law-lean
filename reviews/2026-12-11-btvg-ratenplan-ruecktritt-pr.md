@@ -303,3 +303,25 @@ sollte im RIS bestätigt werden, bevor die Korrekturen eingearbeitet werden; die
 | 17 | Nicht geändert: `gesichtet` ist leer, weil die gelesenen Rechtssätze im Kopf mit Nummer stehen; die Liste wird beim nächsten Abgleich mit dem RIS gefüllt. |
 | 18 | Nicht geändert: Fragen-Dateien haben in `site/module.md` nicht immer eine Zeile (etwa `Fragen/Wohnungskauf.lean`); die Seite „Fragen“ entsteht über `FRAGEN_GRUPPE`. Ein Befund je Paket auf `site/befunde.md`; `PLAN.md` nennt das BTVG nicht. |
 | 19 | Docstring von `zusatzsicherheit_deckt_vorsprung`: „ausgewiesen“, ein Zahlenvergleich ohne Aussage über die Wirkung der Sicherheit. |
+
+## Nachtrag zur Erledigung: Nachprüfung im RIS (11. 12. 2026)
+
+Die Punkte unter „Nicht nachprüfbar ohne RIS“ und Fund 8 sind an den Seiten der RIS-Webseite vom 11. 12. 2026 nachgeprüft
+(Gesamte Rechtsvorschrift des BTVG, Fassung zum 1. 1. 2028, Normabfragen beim OGH zu §§ 5, 7, 10, 14 BTVG, die Volltexte der
+zitierten Entscheidungen, RS0017537):
+
+* Die Satznummern („§ 9 Abs 4 Satz 4“, „§ 5 Abs 4 Satz 1 und 2“), die Auslassungen in § 9 Abs 4 und § 10 Abs 2, die Schreibung
+  „Gewährungsleistungs-“ in lit g und die Fassungsdaten stimmen; eine künftige Fassung ist nicht angekündigt. `tools/zitate.py`
+  findet jedes Gesetzeszitat.
+* Der Wortlaut aller zitierten Rechtssätze stimmt, ebenso Geschäftszahlen und ECLI; RS0134751 lautet im RIS wirklich
+  „Abs 2 Z 1 bzw 3 lit a“.
+* Fund 1 geht weiter als gedacht: Nach den Volltexten von 1 Ob 121/14x und 4 Ob 128/23m gilt RS0129938 nur bei „ins Gewicht
+  fallender Mängel“ und ist durch das Schikaneverbot und die Mitwirkung des Erwerbers begrenzt; der OGH nennt den Rechtssatz
+  „insoweit etwas verkürzend“. `zahlungVerlangbar` nimmt deshalb jetzt eine Wertung (`maengelTragenZurueckbehaltung`) statt der
+  Tatsache „Mängel unbehoben“.
+* Fund 8: Die Normabfrage zu § 5 BTVG (Rechtssätze und Entscheidungstexte) ergibt nur RS0119293; zu Fristbeginn und Zählung
+  gibt es keine Entscheidung. RS0017537 (Beisatz T1: § 903 Satz 3 ABGB „für alle materiellrechtlichen Fristen, somit auch für
+  einseitige Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist“) steht jetzt im Kopf von
+  `BTVG/Ruecktritt.lean`; die Anwendung auf die gesetzliche Frist ist als Anwendung gekennzeichnet, das Band bleibt offen.
+
+Diese Ergänzungen hat ein weiteres Review geprüft: `reviews/2026-12-11-btvg-ratenplan-ruecktritt-volltexte.md`.
