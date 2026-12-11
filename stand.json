@@ -12253,7 +12253,13 @@
       "land": "Wien",
       "dateien": [
         "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
-        "AustrianLawLean/WrTHG/Hundefuehrschein.lean"
+        "AustrianLawLean/WrTHG/Hundefuehrschein.lean",
+        "AustrianLawLean/WrTHG/HundefuehrscheinFristen.lean",
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ],
+      "historisch": [
+        "LWI40010416",
+        "LWI40013313"
       ]
     },
     {
@@ -50081,6 +50087,73 @@
         "AustrianLawLean/FamZeitbG/Anspruch.lean",
         "AustrianLawLean/FamZeitbG/Hoehe.lean"
       ]
+    },
+    {
+      "kurz": "Festlegung von hundeführscheinpflichtigen Hunden",
+      "gesetzesnummer": "20000217",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40004144",
+      "land": "Wien",
+      "notiz": "Promulgationsklausel: Verordnung der Wiener Landesregierung, LGBl. Nr. 33/2010",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ]
+    },
+    {
+      "kurz": "Festlegung von hundeführscheinpflichtigen Hunden",
+      "gesetzesnummer": "20000217",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40004142",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40003947",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016052",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40003951",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40003953",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -61433,6 +61506,16 @@
       "dateien": [
         "AustrianLawLean/FamZeitbG/Anspruch.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TierhalteG Wr §5a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pflichthunde.lean",
+        "AustrianLawLean/WrTHG/HundefuehrscheinFristen.lean"
+      ],
+      "notiz": "Suchworte 'hundeführscheinpflichtig': 28 Treffer (alle Verwaltungsgericht Wien), VwGH 0; im Volltext gelesen VGW-001/042/9497/2025 (Fristbeginn beim Welpen), VGW-001/004/4420/2018 (Abs 10 ohne Gutachten), VGW-001/016/11933/2021 (Kreuzungen), VGW-001/042/1418/2021 (Miniature Bullterrier), Rechtssatz VGW-001/019/10957/2019"
     }
   ],
   "abdeckung": [

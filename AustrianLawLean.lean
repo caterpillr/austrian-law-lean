@@ -1414,3 +1414,6 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.WrTHG.HundefuehrscheinFristen
+import AustrianLawLean.WrTHG.Pflichthunde
+import AustrianLawLean.WrTHG.Pruefung
