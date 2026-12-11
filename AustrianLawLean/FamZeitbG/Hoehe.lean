@@ -57,19 +57,30 @@ Zitate:
   2026 bis 2028 ausgesetzt (§ 12 Abs 10); es bleibt bei 54,87 Euro. Dass bei ausgesetzter Anpassung der Betrag
   des Abs 1 gilt, ist eine **Lesart** (das Gesetz sagt nur, dass Abs 1a nicht anzuwenden ist), aber die einzige,
   die einen Betrag ergibt.
-* **Nicht im Modell:** Die angepassten Beträge für Bezugszeiträume in den Jahren 2023 und 2024. Die RIS-Anmerkungen
-  zu den historischen Fassungen nennen sie: `NOR40247544` „Anm. 1: gemäß BGBl. II Nr. 413/2022 für 2023: 23,91 €“,
-  `NOR40255880` „Anm. 1: gemäß BGBl. II Nr. 328/2023 für 2024: 52,46 € gemäß BGBl. II Nr. 314/2024 für 2025:
-  54,87 €“. Die Verordnungen selbst sind nicht gelesen, und für Geburten nach dem 31. 7. 2023 mit Bezugstagen im
-  Jahr 2023 gilt der Betrag des § 3 Abs 1 in der Fassung BGBl. I Nr. 115/2023 (§ 12 Abs 8); das Modell übernimmt
-  die Werte deshalb noch nicht. Ab 2029 steht der Betrag in einer künftigen Verordnung. `tagesbetrag` liefert für
-  diese Jahre `none`, nie einen hochgerechneten Wert. Den Betrag 54,87 Euro für 2025 nennt die Anmerkung auch als
-  Wert der Verordnung BGBl. II Nr. 314/2024; das Modell stützt ihn auf § 3 Abs 1 in der geltenden Fassung.
+* **Angepasste Beträge 2023 bis 2025** (Verordnungen nach § 6 Abs 4, im RIS gelesen):
+  * BGBl. II Nr. 413/2022: „Für das Kalenderjahr 2023 wird der Betrag nach § 3 Abs. 1 FamZeitbG auf Grund des
+    § 108f ASVG statt 22,60 € mit 23,91 € festgestellt.“
+  * BGBl. II Nr. 328/2023: „Für das Kalenderjahr 2024 wird der Betrag nach § 3 Abs. 1 FamZeitbG auf Grund des
+    § 108f ASVG statt 47,82 € mit 52,46 € festgestellt.“
+  * BGBl. II Nr. 314/2024: „Für das Kalenderjahr 2025 wird der Betrag nach § 3 Abs. 1 FamZeitbG auf Grund des
+    § 108f ASVG statt 52,46 € mit 54,87 € festgestellt.“
+
+  Das Modell nimmt daraus: 23,91 Euro für Bezugstage 2023 bei Geburten vor dem 1. 8. 2023, 52,46 Euro für
+  Bezugstage 2024. Für Geburten nach dem 31. 7. 2023 gilt im Jahr 2023 der Betrag des § 3 Abs 1 in der Fassung
+  BGBl. I Nr. 115/2023, 47,82 Euro (§ 12 Abs 8); angepasst wird er erst ab 1. 1. 2024 (§ 3 Abs 1a Satz 2: der Betrag,
+  „der am 31. Dezember des vorangegangenen Jahres in Geltung steht“; die Verordnung für 2024 geht von 47,82 Euro
+  aus). Dass § 12 Abs 8 auch Bezugstage vor der Kundmachung der Novelle erfasst, ist eine **Lesart** (die Bestimmung
+  knüpft an die Geburt an, nicht an den Bezugstag). Für 2025 deckt sich die Verordnung mit § 3 Abs 1 in der
+  geltenden Fassung (`verordnungen_passen_zusammen`). Ab 2029 steht der Betrag in einer künftigen Verordnung;
+  `tagesbetrag` liefert dafür `none`, nie einen hochgerechneten Wert. Das Modell rechnet die Anpassung selbst nicht
+  nach (der Anpassungsfaktor steht in Verordnungen nach § 108f ASVG); es nimmt die festgestellten Beträge.
 
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS0132835 (Antragsfrist, siehe
-`FamZeitbG/Anspruch.lean`); zur Höhe und zur Anpassung keine Rechtsprechung. § 7 nicht eigens abgefragt.
+`FamZeitbG/Anspruch.lean`); zur Höhe und zur Anpassung keine Rechtsprechung. § 7 nicht eigens abgefragt. Nach OGH
+10 ObS 60/25h (Rz 7) setzte das Berufungsgericht für einen Bezug im April und Mai 2024 „die Leistungshöhe mit
+52,46 EUR täglich“ fest; vor dem OGH war die Höhe nicht strittig.
 
 ## Befunde
 
@@ -93,8 +104,8 @@ Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS013
 
 ## Nicht modelliert
 
-* Die Beträge 2023 und 2024 (Verordnungen nach § 6 Abs 4, nicht gelesen) und die Anpassung ab 2029 (der
-  Anpassungsfaktor des § 108f ASVG für 2029 ist noch nicht bekannt).
+* Die Anpassung ab 2029 (der Anpassungsfaktor des § 108f ASVG für 2029 ist noch nicht bekannt) und die Rechnung
+  der Anpassung selbst (das Modell nimmt die festgestellten Beträge der Verordnungen).
 * Ob ein Bezugszeitraum über den Jahreswechsel mit dem Betrag jedes Kalendertags gerechnet wird: Das Modell
   rechnet je Tag mit dem Betrag seines Kalenderjahres (`gesamtCent`); das ist eine **Lesart** von „für
   Bezugszeiträume ab 1. Jänner 2025“.
@@ -114,13 +125,18 @@ namespace AustrianLawLean.FamZeitbG.Hoehe
     dem 31. Juli 2023 geboren ist (§ 12 Abs 8).
     * Jahre bis 2022, Geburt vor dem 1. 8. 2023: 22,60 Euro (§ 3 Abs 1 Stammfassung; Anpassung erst ab 2023 nach
       § 3 Abs 1a).
-    * 2025 bis 2028: 54,87 Euro (§ 3 Abs 1 in der Fassung BGBl. I Nr. 25/2025, § 12 Abs 9; Anpassung für 2026 bis
-      2028 ausgesetzt, § 12 Abs 10).
-    * Sonst `none`: 2023 und 2024 stehen in Verordnungen nach § 6 Abs 4 (nur aus der RIS-Anmerkung bekannt,
-      Dateikopf), ab 2029 ist der Betrag
-      noch nicht festgestellt, vor 2017 gab es den Bonus nicht (§ 12 Abs 1, nur vereinfacht nach dem Jahr). -/
+    * 2023: Geburt vor dem 1. 8. 2023 23,91 Euro (BGBl. II Nr. 413/2022), Geburt danach 47,82 Euro (§ 3 Abs 1 in
+      der Fassung BGBl. I Nr. 115/2023, § 12 Abs 8; **Lesart**, Dateikopf).
+    * 2024, Geburt nach dem 31. 7. 2023: 52,46 Euro (BGBl. II Nr. 328/2023). Ein früher geborenes Kind kann keine
+      Bezugstage 2024 haben (91 Tage ab der Geburt, § 3 Abs 2): `none`.
+    * 2025 bis 2028: 54,87 Euro (§ 3 Abs 1 in der Fassung BGBl. I Nr. 25/2025, § 12 Abs 9; für 2025 ebenso
+      BGBl. II Nr. 314/2024; Anpassung für 2026 bis 2028 ausgesetzt, § 12 Abs 10).
+    * Sonst `none`: ab 2029 ist der Betrag noch nicht festgestellt, vor 2017 gab es den Bonus nicht (§ 12 Abs 1,
+      nur vereinfacht nach dem Jahr). -/
 def tagesbetrag (geburtNachJuli2023 : Bool) (jahr : Nat) : Option Nat :=
   if 2025 ≤ jahr && jahr ≤ 2028 then some 5487
+  else if jahr = 2024 then (if geburtNachJuli2023 then some 5246 else none)
+  else if jahr = 2023 then some (if geburtNachJuli2023 then 4782 else 2391)
   else if 2017 ≤ jahr && jahr ≤ 2022 && !geburtNachJuli2023 then some 2260
   else none
 
@@ -164,18 +180,33 @@ theorem betrag_2025_bis_2028_gleich (g : Bool) (jahr : Nat) (h1 : 2025 ≤ jahr)
   simp [tagesbetrag, h1, h2]
 
 /-- Befund (ausgewiesen: folgt aus der Definition `tagesbetrag`): Ab 2029 liefert das Modell keinen Betrag
-    (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch nicht bekannt). Für 2023 und 2024 siehe
-    `jahre_ohne_betrag`. -/
+    (Anpassung nach § 3 Abs 1a wieder anzuwenden, Faktor noch nicht bekannt). -/
 theorem ab_2029_offen (g : Bool) (jahr : Nat) (h : 2029 ≤ jahr) : tagesbetrag g jahr = none := by
   have h1 : ¬ jahr ≤ 2028 := by omega
   have h2 : ¬ jahr ≤ 2022 := by omega
-  simp [tagesbetrag, h1, h2]
+  have h3 : jahr ≠ 2023 := by omega
+  have h4 : jahr ≠ 2024 := by omega
+  simp [tagesbetrag, h1, h2, h3, h4]
 
-/-- 2023 und 2024 sind nicht im Modell (die Werte kennt der Dateikopf nur aus der RIS-Anmerkung), ebenso 2016
-    (vor dem Inkrafttreten, § 12 Abs 1); 2022 schon (Stammfassung). -/
+/-- Die Beträge 2023 und 2024 (Dateikopf): 23,91 und 47,82 Euro im Jahr 2023 je nach Geburtsdatum, 52,46 Euro im
+    Jahr 2024; kein Betrag vor dem Inkrafttreten (2016, § 12 Abs 1) und für die Fälle, die es nicht geben kann
+    (Bezugstage 2024 bei Geburt vor dem 1. 8. 2023, Bezugstage 2022 bei Geburt danach). -/
 theorem jahre_ohne_betrag :
-    tagesbetrag true 2023 = none ∧ tagesbetrag false 2023 = none ∧ tagesbetrag true 2024 = none ∧
+    tagesbetrag false 2023 = some 2391 ∧ tagesbetrag true 2023 = some 4782 ∧ tagesbetrag true 2024 = some 5246 ∧
+    tagesbetrag false 2024 = none ∧ tagesbetrag true 2022 = none ∧
     tagesbetrag false 2022 = some 2260 ∧ tagesbetrag false 2016 = none := by decide
+
+/-- Die Verordnungen passen zum Modell (ausgewiesen: Vergleich von Zahlen): Was eine Verordnung „statt“ nennt, ist der
+    Betrag des Vorjahres im Modell (22,60 Euro 2022, 47,82 Euro 2023 bei Geburt nach dem 31. 7. 2023, 52,46 Euro
+    2024), und was sie feststellt, der Betrag ihres Jahres; für 2025 deckt sich BGBl. II Nr. 314/2024 mit § 3 Abs 1
+    in der geltenden Fassung. -/
+theorem verordnungen_passen_zusammen :
+    tagesbetrag false 2022 = some 2260 ∧ tagesbetrag false 2023 = some 2391 ∧
+    tagesbetrag true 2023 = some 4782 ∧ tagesbetrag true 2024 = some 5246 ∧
+    tagesbetrag true 2025 = some 5487 := by decide
+
+/-- Ein voller Bonus von 31 Tagen im Jahr 2024 (Geburt nach dem 31. 7. 2023): 1 626,26 Euro. -/
+example : gesamtCent true (List.replicate 31 2024) = some 162626 := by decide
 
 /-- Befund (Novelle durch BGBl. I Nr. 62/2026): Die Aussetzung der Anpassung wurde um 2028 verlängert; die beiden
     Fassungen des § 12 Abs 10 unterscheiden sich genau im Jahr 2028. -/

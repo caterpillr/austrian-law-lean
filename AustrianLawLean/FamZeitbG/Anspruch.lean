@@ -57,21 +57,36 @@ Zitate:
   BGBl. I Nr. 115/2023 treten mit 1. November 2023 in Kraft und sind auf Geburten nach dem 31. Oktober 2023
   anzuwenden.“
 
-## Zählung der Tage (Lesart)
+## Zählung der Tage
 
-Das Modell zählt jeden Tag als Abstand zum Tag der Geburt: Tag 0 ist der Tag der Geburt. Das Gesetz sagt
-„innerhalb eines Zeitraumes von 91 Tagen ab dem Tag der Geburt“ und „frühestens ab dem Tag der Geburt“; der
-Bonus kann also schon am Tag der Geburt gebühren, und dieser Tag liegt im Zeitraum. Das Modell liest den
-Zeitraum deshalb als die Tage 0 bis 90 (der Tag der Geburt ist der erste von 91 Tagen) und die Antragsfrist
-ebenso als die Tage 0 bis 120 (`antragRechtzeitig`). Das ist eine **Lesart**: Das Gesetz ordnet die Zählung
-nicht selbst an, und eine Rechtsprechung dazu fand die Suche nicht (`ris.py judikatur` mit den Suchworten
-„Familienzeitbonus Tag der Geburt“, „Familienzeitbonus 91 Tagen“, „Familienzeitbonus 121 Tagen“ und
-„91-Tage-Frist“ bei der Justiz: jeweils 0 Treffer). Eine Zählung wie in § 902 ABGB (der Tag des Ereignisses
-zählt nicht mit) ergäbe je einen Tag mehr; `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121` zeigt,
-dass sich die beiden Lesarten bei der Antragsfrist nur an einem Tag unterscheiden; beim Rahmen von 91 Tagen
-liegt der Unterschied ebenso an einem Tag (`rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag`). Die Frist für
-die Änderung der Dauer heißt im Gesetz „binnen 182 Tagen ab der Geburt“ (nicht „ab dem Tag der Geburt“); das
-Modell zählt sie gleich (Tage 0 bis 181), auch das ist eine **Lesart**.
+Das Modell gibt jeden Tag als Abstand zum Tag der Geburt an: Tag 0 ist der Tag der Geburt, Tag 1 der Tag danach.
+
+* **Die Antragsfrist** („spätestens binnen 121 Tagen ab dem Tag der Geburt“) ist nach dem OGH eine
+  materiell-rechtliche Frist (RS0132835), also eine durch Gesetz bestimmte Frist im Sinn des § 902 Abs 1 ABGB
+  (`NOR12018626`): „Eine durch Vertrag oder Gesetz bestimmte Frist ist vorbehaltlich anderer Festsetzung so zu
+  berechnen, daß bei einer nach Tagen bestimmten Frist der Tag nicht mitgezählt wird, in welchen das Ereignis
+  fällt, von dem der Fristenlauf beginnt.“ Der Tag der Geburt zählt danach nicht mit, der letzte Tag ist Tag 121
+  (`antragRechtzeitig`). Ebenso die Materialien zur ursprünglichen Frist von 91 Tagen, wie sie OGH 10 ObS 125/19h
+  (13. 9. 2019, ECLI:AT:OGH0002:2019:0100OBS00125.19.0913.000) wiedergibt: Der Antrag muss „am 91. Tag nach der
+  Geburt beim Krankenversicherungsträger einlangen“ (ErläutRV 1110 BlgNR 25. GP 3). Eine Entscheidung, die über
+  den letzten Tag entscheidet, ist nicht bekannt: Die Suche nach Rechtssätzen („Familienzeitbonus Tag der
+  Geburt“, „Familienzeitbonus 91 Tagen“, „Familienzeitbonus 121 Tagen“, „91-Tage-Frist“) ergab nichts, und in den
+  gelesenen Entscheidungstexten (die hier zitierten und die zehn OGH-Entscheidungen seit 8. 10. 2024 unter den
+  66 Treffern der Volltextsuche „Familienzeitbonus“) kommt es auf den letzten Tag nicht an; in 10 ObS 125/19h war der Antrag nach jeder
+  Zählung verspätet. Zum Vergleich rechnet `antragRechtzeitigMitGeburtstag` mit dem Tag der Geburt als erstem
+  Tag; `antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121` zeigt, dass sich die beiden nur am Tag 121
+  unterscheiden.
+* **Die Frist für die Änderung der Dauer** („binnen 182 Tagen ab der Geburt“) zählt das Modell ebenso nach § 902
+  Abs 1 ABGB (letzter Tag: Tag 182; **Anwendung**, keine Entscheidung dazu gelesen).
+* **Der Rahmen von 91 Tagen** („innerhalb eines Zeitraumes von 91 Tagen ab dem Tag der Geburt“) ist keine Frist
+  für eine Handlung, sondern der Zeitraum, in dem der Bonus gebührt, und der Bonus gebührt „frühestens ab dem Tag
+  der Geburt“ (§ 3 Abs 3 Satz 1); dieser Tag liegt also im Zeitraum. Das Modell liest den Zeitraum als die Tage
+  0 bis 90 (der Tag der Geburt ist der erste von 91 Tagen; **Lesart**). So rechnete auch der Kläger in OGH
+  10 ObS 118/25p (9. 12. 2025, ECLI:AT:OGH0002:2025:010OBS00118.25P.1209.000, Rz 1 und 3): Geburt am 2. 4. 2024,
+  begehrt war der Bonus bis 1. 7. 2024, „somit insoweit, als der bei Antragstellung gewählte Zeitraum innerhalb
+  des Rahmenzeitraums von 91 Tagen ab der Geburt des Kindes liegt“; der 1. 7. 2024 ist Tag 90. Der OGH hat diese
+  Zählung nicht geprüft. Die andere Zählung (Tage 0 bis 91, `imRahmenOhneGeburtstag`) weicht nur an einem Tag ab
+  (`rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag`).
 
 ## Rechtsprechung
 
@@ -106,7 +121,9 @@ Rechtssätze gelesen). Verwendet:
   Mutter und Kind nach der Geburt hat der Vater wegen Fehlens eines gemeinsamen Haushalts mit dem Kind keinen
   Anspruch auf Familienzeitbonus.“ Der Rechtssatz stammt von vor Abs 3b (in Kraft für Geburten nach dem
   31. 10. 2023); das Modell wendet ihn nur an, wo die medizinische Indikation des Aufenthalts verneint ist, Abs 3b
-  also nicht greifen kann (`Tageslage.mutterUndKindImKrankenhaus`; **Lesart**).
+  also nicht greifen kann (`Tageslage.mutterUndKindImKrankenhaus`; **Lesart**). Dass dann an diesen Tagen der
+  Haushalt fehlt, legt auch 10 ObS 60/25h (Rz 17) zugrunde; dass deshalb der ganze Bonus entfällt, ist überholt
+  (10 ObS 44/26g Rz 8: „anders noch RS0133088, RS0132377“).
 * **RS0133896** (OGH 10 ObS 82/21p, ECLI:AT:OGH0002:2022:RS0133896): „§ 2 Abs 3a FamZeitbG ist nur auf medizinisch
   indizierte Krankenhausaufenthalte des Kindes anzuwenden. Wurde das gesunde Kind gemeinsam mit dem erkrankten
   Elternteil aufgenommen, ist das Vorliegen eines gemeinsamen Haushalts nach der generellen Regel des § 2 Abs 3
@@ -121,24 +138,40 @@ Rechtssätze gelesen). Verwendet:
   aus Anlass der Geburt eines Kindes seiner Familie zu widmen (Familienzeit), und fehlt es während des
   Antragszeitraums nur an einzelnen Tagen an der Erfüllung einer der sonstigen Anspruchsvoraussetzungen des § 2
   FamZeitbG, so besteht (nur) für die Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein
-  anteiliger Anspruch auf Familienzeitbonus.“ → `Ergebnis.anteiligOderKeiner`, `anteilig_hoechstens_dauer`.
+  anteiliger Anspruch auf Familienzeitbonus.“ Beisatz T3 (10 ObS 118/25p, wie T3 auch 10 ObS 44/26g): „Die
+  Aliquotierung setzt voraus, dass sich die Familienzeit aufgrund eines nachträglichen Ereignisses ungeplant
+  verkürzte.“ OGH 10 ObS 60/25h (18. 11. 2025, ECLI:AT:OGH0002:2025:010OBS00060.25H.1118.000, Rz 13) nennt den
+  anteiligen Anspruch „nach mittlerweile gefestigter Rechtsprechung“ und fügt hinzu (Rz 15): „Wesentlich ist
+  jedoch, dass zum Zeitpunkt der Antragstellung eine Familienzeit und damit ein Bezugszeitraum von zumindest 28
+  Tagen geplant war und nur aufgrund eines ungeplanten Ereignisses sich sodann dieser Zeitraum verkürzt.“ Dort
+  kamen Mutter und Kind nach einem Kaiserschnitt einen Tag später als geplant aus dem Krankenhaus; für die
+  übrigen 27 von 28 Tagen gebührte der Bonus (Rz 17). OGH 10 ObS 118/25p (Rz 11) zählt als solche Ereignisse auf:
+  „zB verspätete Hauptwohnsitzmeldung [10 ObS 161/21f; 10 ObS 65/25v] oder stationärer Aufenthalt des Kindes
+  unmittelbar nach der Geburt [10 ObS 60/22d; 10 ObS 109/22k; 10 ObS 60/25h] bzw ein späterer
+  Krankenhausaufenthalt des Kindes, der die Familienzeit unterbricht [10 ObS 130/24a]“. → `Fall.ungeplant`,
+  `Ergebnis.anteilig`, `anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`.
 * **RS0133088** (OGH 10 ObS 113/19v, ECLI:AT:OGH0002:2020:RS0133088): „Wenn während des
   Krankenhausaufenthalts von Mutter und Kind kein Anspruch auf Familienzeitbonus besteht und die verbleibenden
   Tage, in der Familienzeit beansprucht wird, die vom Kläger gewählte Mindestbezugsdauer nicht erreichen,
-  besteht kein Anspruch auf Familienzeitbonus.“ Dieser Rechtssatz und RS0133955 werden beide (auch) von
-  10 ObS 161/21f, 10 ObS 60/22d, 10 ObS 109/22k und 10 ObS 44/26g getragen; die Entscheidungstexte sind nicht
-  gelesen (`ris.py judikatur` liefert bei der Justiz nur Rechtssätze). Wie die beiden Rechtssätze abzugrenzen
-  sind (etwa nach der Zahl der fehlenden Tage oder danach, ob der Krankenhausaufenthalt bei der Antragstellung
-  schon feststand), entscheidet das Modell nicht: Fehlt bei sonst erfüllten Voraussetzungen an einem Teil der
-  Tage der Haushalt, liefert `pruefen` `anteiligOderKeiner n` (anteilig `n` Tage nach RS0133955 oder kein
-  Anspruch nach RS0133088), siehe `## Spannungen`. Ob die „vom Kläger gewählte Mindestbezugsdauer“ die gewählte
-  Dauer oder das Mindestmaß von 28 Tagen meint, sagt der Rechtssatz nicht; das Modell liefert in beiden Fällen
-  `anteiligOderKeiner`.
+  besteht kein Anspruch auf Familienzeitbonus.“ Überholt: Im RIS ist 10 ObS 161/21f bei diesem Rechtssatz als
+  „Gegenteilig“ eingetragen (Beisatz T4, mit dem Wortlaut von RS0133955), und OGH 10 ObS 44/26g (30. 6. 2026,
+  ECLI:AT:OGH0002:2026:010OBS00044.26G.0630.000, Rz 8) sagt: „Richtig ist, dass nach der nunmehrigen
+  Rechtsprechung auch ein anteiliger Anspruch auf Familienzeitbonus bestehen kann (RS0133955; anders noch
+  RS0133088, RS0132377). Dies setzt aber voraus, dass sich die Familienzeit aufgrund eines nachträglichen
+  Ereignisses ungeplant verkürzte (RS0133955 [T3]).“ Das Modell wendet RS0133088 nicht an.
+* **Kein anteiliger Bonus bei geplant kürzerem Zeitraum:** OGH 10 ObS 118/25p (Rz 12): Der Kläger wählte „schon
+  im Zeitpunkt der Antragstellung einen Bezugszeitraum […], der den Vorgaben des § 3 Abs 2 FamZeitbG widerspricht“;
+  die Ablehnung eines anteiligen Bonus für die Tage innerhalb der 91 Tage warf „wegen der klaren und eindeutigen
+  Regelung des Gesetzes keine Rechtsfrage von erheblicher Bedeutung auf“ (Rz 13). In 10 ObS 44/26g fehlte die
+  Familienzeit an Tagen eines schon vor der Geburt beantragten Sonderurlaubs mit Bezügen; auch dort kein
+  anteiliger Bonus (Rz 8). Dass ein von vornherein geplantes Fehlen des Haushalts an einzelnen Tagen ebenso den
+  ganzen Bonus kostet, ist eine **Anwendung** dieser Entscheidungen (`Grund.haushaltGeplantLueckenhaft`).
 * **RWE0000083** (LG Wels 18 Cgs 259/23h, ECLI:AT:LG00519:2024:RWE0000083, Rechtssatz eines Landesgerichts, nicht
   höchstgerichtlich): Die „unverschuldete Nichteinhaltung der in § 2 Abs 3a FamZeitbG genannten
   Mindestbetreuungszeit“ führt „zu keinem gänzlichen Entfall des Familienzeitbonus sondern zu dessen
   Aliquotierung“. Das Modell übernimmt das nicht eigens: Ein Tag mit verfehltem Schnitt ist ein Tag ohne Haushalt,
-  `pruefen` liefert dann ohnehin `anteiligOderKeiner`.
+  und `pruefen` behandelt ihn wie jeden anderen (anteilig, wenn das Fehlen auf einem ungeplanten Ereignis
+  beruht).
 
 ## Spannungen
 
@@ -150,19 +183,23 @@ von 28, 29, 30 oder 31 aufeinanderfolgenden Kalendertagen innerhalb eines Zeitra
 Geburt des Kindes.“ (`NOR40269660`)
 
 **Rechtsprechung:** OGH 10 ObS 161/21f, RS0133955 (ECLI:AT:OGH0002:2022:RS0133955): „so besteht (nur) für die
-Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein anteiliger Anspruch auf Familienzeitbonus.“ Daneben
-OGH 10 ObS 113/19v, RS0133088 (ECLI:AT:OGH0002:2020:RS0133088): „Wenn während des Krankenhausaufenthalts von
-Mutter und Kind kein Anspruch auf Familienzeitbonus besteht und die verbleibenden Tage, in der Familienzeit
-beansprucht wird, die vom Kläger gewählte Mindestbezugsdauer nicht erreichen, besteht kein Anspruch auf
-Familienzeitbonus.“
+Tage, an denen alle Anspruchsvoraussetzungen erfüllt sind, ein anteiliger Anspruch auf Familienzeitbonus.“ OGH
+10 ObS 60/25h (ECLI:AT:OGH0002:2025:010OBS00060.25H.1118.000, Rz 15): „Wesentlich ist jedoch, dass zum Zeitpunkt
+der Antragstellung eine Familienzeit und damit ein Bezugszeitraum von zumindest 28 Tagen geplant war und nur
+aufgrund eines ungeplanten Ereignisses sich sodann dieser Zeitraum verkürzt.“ Die ältere Linie (RS0133088, kein
+Anspruch) ist nach OGH 10 ObS 44/26g (ECLI:AT:OGH0002:2026:010OBS00044.26G.0630.000, Rz 8) überholt: „anders noch
+RS0133088, RS0132377“.
 
 **Modell:** Nach dem Wortlaut gebührt der Bonus nur für die gewählte Dauer als ununterbrochene Reihe
 aufeinanderfolgender Tage, also nur, wenn an jedem Tag der gewählten Dauer alle Voraussetzungen bestehen
 (`nachWortlaut`, **Lesart**; die einmalige Änderung der Dauer nach § 3 Abs 3 ist dabei nicht berücksichtigt), nach
 RS0133955 für die Tage mit allen Voraussetzungen (`nachRS0133955`). `wortlaut_und_rs0133955_verschieden` zeigt es an
 27 von 31 Tagen (0 gegen 27 Tage) und an 30 von 31 Tagen mit einer Lücke in der Mitte (0 gegen 30 Tage).
-`pruefen` folgt keiner der beiden Lesarten allein, sondern liefert `anteiligOderKeiner`, solange die Abgrenzung zu
-RS0133088 nicht aus den Entscheidungstexten belegt ist.
+`pruefen` folgt der Rechtsprechung mit ihrer Schranke: Fehlt der Haushalt an einem Teil der Tage, gebührt der
+Bonus anteilig, wenn das auf einem nachträglichen, ungeplanten Ereignis beruht (`Fall.ungeplant` ist `ja`), sonst
+nicht (`nein`; **Anwendung** von 10 ObS 118/25p und 10 ObS 44/26g auf den Haushalt); ob das Ereignis ungeplant war,
+ist eine Wertung, und bleibt sie offen, liefert `pruefen` `anteiligOderKeiner`
+(`anteilig_nur_bei_ungeplantem_ereignis`).
 
 ### Haushalt im Krankenhaus: Abs 3b neben den älteren Rechtssätzen
 **Art:** Novelle
@@ -180,18 +217,22 @@ das Vorliegen eines gemeinsamen Haushalts nach der generellen Regel des § 2 Abs
 ergingen vor Abs 3b.
 
 **Modell:** Für Geburten nach dem 31. 10. 2023 wendet das Modell Abs 3b auch an, wenn das gesunde Kind mit der
-Mutter aufgenommen ist (**Lesart** des Wortlauts „im Beisein des Kindes“, keine Entscheidung dazu gelesen), und
+Mutter aufgenommen ist (**Lesart** des Wortlauts „im Beisein des Kindes“; keine Entscheidung dazu bekannt: Von den
+OGH-Entscheidungen der Volltextsuche „Familienzeitbonus“ seit Juni 2024 sind alle außer 10 ObS 82/23s und
+10 ObS 13/24w gelesen, keine wendet Abs 3b an; in 10 ObS 60/25h, Geburt am 19. 4. 2024 per Kaiserschnitt, war
+der Bonus nur für die Tage nach dem Krankenhaus begehrt), und
 RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.haushalt`, Fall
 `mutterUndKindImKrankenhaus`; `frage_krankenhaus_nach_geburt` zeigt die drei Ausgänge `ja`, `nein`, `offen`).
 
 ## Befunde
 
-* **Fehlen einzelne Haushaltstage, entscheidet das Modell nicht zwischen anteilig und nichts**
-  (`ein_tag_ohne_haushalt`, `anteilig_hoechstens_dauer`): Fehlt bei sonst erfüllten Voraussetzungen an einem Tag
-  der gemeinsame Haushalt, gebühren nach RS0133955 die übrigen Tage; ob RS0133088 dann „kein Anspruch“ verlangt,
-  ist offen (`anteiligOderKeiner`). Die Zahl der anteiligen Tage ist nie größer als die gewählte Dauer, für jeden
-  Fall. Ein fester Anspruch umfasst immer genau die gewählte Dauer (`anteilig_hoechstens_dauer`), etwa wenn an
-  allen 31 Tagen alle Voraussetzungen erfüllt sind (`beispiel_voll`).
+* **Fehlen einzelne Haushaltstage, hängt alles daran, ob das geplant war**
+  (`anteilig_nur_bei_ungeplantem_ereignis`, `anteilig_hoechstens_dauer`): Fehlt bei sonst erfüllten
+  Voraussetzungen an einem Tag der gemeinsame Haushalt, gebühren die übrigen Tage, wenn ein nachträgliches,
+  ungeplantes Ereignis den Tag gekostet hat (RS0133955 mit Beisatz T3, 10 ObS 60/25h); stand das schon bei der
+  Antragstellung fest, gebührt nichts (Anwendung von 10 ObS 118/25p und 10 ObS 44/26g). Die Zahl der anteiligen
+  Tage ist immer kleiner als die gewählte Dauer, für jeden Fall; ein voller Anspruch umfasst immer genau die gewählte
+  Dauer, etwa wenn an allen 31 Tagen alle Voraussetzungen erfüllt sind (`beispiel_voll`).
 * **„durchschnittlich zwei Stunden täglich“ heißt im Schnitt** (`durchschnitt_gleicht_aus`): Ein Besuch von
   einer Stunde an einem Tag und drei Stunden am nächsten reicht nach Abs 3a, obwohl der erste Tag allein die zwei
   Stunden nicht erreicht. Dass der Schnitt über den ganzen Aufenthalt gebildet wird, ist eine **Lesart** (das
@@ -205,6 +246,7 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
   spätestens am Tag 63 nach der Geburt beginnen, wer 31 Tage nimmt, am Tag 60 (Lesart der Zählung oben).
 * **Die Post zählt nicht** (`postlauf_zaehlt_nicht`): Ein am letzten Tag aufgegebener Antrag, der zwei Tage
   später einlangt, ist verspätet (RS0132835), anders als bei verfahrensrechtlichen Fristen nach § 33 Abs 3 AVG.
+  Letzter Tag ist Tag 121 nach der Geburt (§ 902 Abs 1 ABGB, `antragsfrist_grenze`).
 * **Höchstens 14 Tage Lücke vor dem Bezug** (`vorbeschaeftigung_grenze`): 14 Tage ohne Erwerbstätigkeit in den
   182 Tagen schaden nicht, 15 schon; eine Lücke am Anfang schadet immer (`luecke_am_anfang_schadet`, ausgewiesen;
   **Anwendung** von RS0129363, der vom KBGG spricht).
@@ -220,6 +262,10 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
 * Das tageweise Fehlen anderer Voraussetzungen als des Haushalts (etwa Familienbeihilfe erst ab dem zweiten Tag):
   RS0133955 spricht von „einer der sonstigen Anspruchsvoraussetzungen“, das Modell prüft Z 1, Z 2, Z 5, Z 6 und
   § 2 Abs 2 nur für den ganzen Bezug (`hindernis`, **Lesart**).
+  Auch die Familienzeit (Z 3) prüft das Modell nur für den ganzen Bezug; der OGH gab einen anteiligen Bonus auch,
+  als ein akuter Krankenhausaufenthalt des Vaters die Familienzeit für sechs Tage unterbrach (OGH 10 ObS 130/24a,
+  14. 1. 2025, ECLI:AT:OGH0002:2025:010OBS00130.24A.0114.000, Rz 2 und 3). Für einen solchen Verlauf hat `Familienzeit`
+  keine Eingabe.
 * Die Tatbestände „Mittelpunkt der Lebensinteressen“ (Z 2) und „rechtmäßiger Aufenthalt“ (Z 6) im Einzelnen; Z 2
   ist eine Wertung (`Wertung`), Z 6 eine festgestellte Tatsache; § 2 Abs 1 letzter Satz (Verweis auf § 2 Abs 1
   letzter Absatz KBGG).
@@ -229,7 +275,8 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
   `meldungUnschaedlich` gesondert; `pruefen` verwendet sie nicht (wer den Haushalt an einem Tag eingibt, hat die
   Meldung schon gewertet).
 * Ob die Tage mit Haushalt aufeinanderfolgen: `pruefen` zählt nur die Tage (`tageMitHaushalt`); eine Lücke in der
-  Mitte führt wie eine am Anfang zu `anteiligOderKeiner` (zum Wortlaut siehe `nachWortlaut`).
+  Mitte wirkt wie eine am Anfang (zum Wortlaut siehe `nachWortlaut`). Was ein nachträgliches, ungeplantes
+  Ereignis ist, entscheidet das Modell nicht (`Fall.ungeplant`).
 * Ob ein Überhang der Unterbrechung schadet, der nicht mehr „wenige Tage“ ist oder vor dem Bezug liegt: RS0132552
   entscheidet nur wenige Tage über das Ende des Bezugs hinaus; das Modell liefert sonst `offen` (ein Überhang vor
   dem Bezug fällt zudem in die 182 Tage des § 2 Abs 1 Z 5, die Verbindung zu `Vorbeschaeftigung` ist nicht
@@ -238,7 +285,11 @@ RS0132377 nur, wo die Indikation des Aufenthalts verneint ist (`Tageslage.hausha
   Weiterbildungszeitgeld (`AlvLeistung.andere` liefert `offen`).
 * Die Änderung der Anspruchsdauer (§ 3 Abs 3 letzter Satz) nur als Frist (`aenderungRechtzeitig`); ihr Verhältnis
   zu schon ausgezahlten Beträgen nicht.
-* Zuständigkeit, Verfahren, Auszahlung, Datenverarbeitung (§§ 4 bis 6, 8 bis 11).
+* § 4 (Zuständigkeit, Teilversicherung in der Krankenversicherung), § 5 (Antragsformular, Bestätigung des
+  Einlangens, Mitteilung, Bescheid), § 8 (sinngemäß anzuwendende Bestimmungen des KBGG), § 9 (Datenverarbeitung),
+  § 10 (Verweise in der jeweils geltenden Fassung), § 11 (Vollziehung), § 12 Abs 2 bis 6 (Inkrafttreten
+  einzelner Bestimmungen vor dem 1. 11. 2023); §§ 3, 6, 7 und 12 Abs 8 bis 11 zur Höhe in
+  `FamZeitbG/Hoehe.lean`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -258,19 +309,22 @@ def dauerZulaessig (dauer : Nat) : Bool := 28 ≤ dauer && dauer ≤ 31
     (Tage 0 bis 90), wenn `beginn + dauer ≤ 91`. -/
 def imRahmen (beginn dauer : Nat) : Bool := beginn + dauer ≤ 91
 
-/-- § 3 Abs 3 Satz 2 FamZeitbG, Lesart der Zählung (Dateikopf): Der Antrag, der am Tag `einlangen` (Tage nach
-    der Geburt) beim Krankenversicherungsträger einlangt, ist rechtzeitig, wenn er spätestens am Tag 120
-    einlangt (der Tag der Geburt ist der erste der 121 Tage). -/
-def antragRechtzeitig (einlangen : Nat) : Bool := einlangen ≤ 120
+/-- § 3 Abs 3 Satz 2 FamZeitbG mit § 902 Abs 1 ABGB (Dateikopf, „Zählung der Tage“): Der Antrag, der am Tag
+    `einlangen` (Tage nach der Geburt) beim Krankenversicherungsträger einlangt, ist rechtzeitig, wenn er
+    spätestens am Tag 121 einlangt; der Tag der Geburt zählt nicht mit (ebenso die Materialien: „am 91. Tag nach
+    der Geburt“ für die ursprüngliche Frist von 91 Tagen). -/
+def antragRechtzeitig (einlangen : Nat) : Bool := einlangen ≤ 121
 
-/-- Die andere denkbare Zählung (wie § 902 ABGB: der Tag der Geburt zählt nicht mit), nur zum Vergleich. -/
-def antragRechtzeitigOhneGeburtstag (einlangen : Nat) : Bool := einlangen ≤ 121
+/-- Die andere denkbare Zählung (der Tag der Geburt als erster der 121 Tage, letzter Tag Tag 120), nur zum
+    Vergleich. -/
+def antragRechtzeitigMitGeburtstag (einlangen : Nat) : Bool := einlangen ≤ 120
 
 /-- § 3 Abs 3 Satz 3 FamZeitbG: Die Anspruchsdauer „kann binnen 182 Tagen ab der Geburt einmalig geändert
-    werden“; Tag der Änderung `tag` (Tage nach der Geburt, gleiche Lesart der Zählung), `schonGeaendert` sagt,
-    ob die Dauer schon einmal geändert wurde, `neueDauer` ist die neue Dauer. -/
+    werden“; Tag der Änderung `tag` (Tage nach der Geburt; gezählt nach § 902 Abs 1 ABGB, der Tag der Geburt
+    zählt nicht mit, letzter Tag Tag 182, **Anwendung**), `schonGeaendert` sagt, ob die Dauer schon einmal
+    geändert wurde, `neueDauer` ist die neue Dauer. -/
 def aenderungRechtzeitig (tag : Nat) (schonGeaendert : Bool) (neueDauer : Nat) : Bool :=
-  tag ≤ 181 && !schonGeaendert && dauerZulaessig neueDauer
+  tag ≤ 182 && !schonGeaendert && dauerZulaessig neueDauer
 
 /-- Ein Antrag nach RS0132835: Für die Frist zählt das Einlangen beim Krankenversicherungsträger, nicht die
     Aufgabe zur Post. Beide Tage nach der Geburt gezählt. -/
@@ -314,29 +368,29 @@ theorem rahmen_lesarten_unterscheiden_sich_nur_an_einem_tag (beginn dauer : Nat)
   unfold imRahmen imRahmenOhneGeburtstag
   by_cases h1 : beginn + dauer ≤ 91 <;> by_cases h2 : beginn + dauer ≤ 92 <;> simp [h1, h2] <;> omega
 
-/-- Antragsfrist (Lesart): am Tag 120 rechtzeitig, am Tag 121 nicht mehr. -/
-theorem antragsfrist_grenze : antragRechtzeitig 120 = true ∧ antragRechtzeitig 121 = false := by decide
+/-- Antragsfrist (§ 902 Abs 1 ABGB): am Tag 121 nach der Geburt rechtzeitig, am Tag 122 nicht mehr. -/
+theorem antragsfrist_grenze : antragRechtzeitig 121 = true ∧ antragRechtzeitig 122 = false := by decide
 
 /-- Die beiden Zählungen der Antragsfrist unterscheiden sich an genau einem Tag, dem Tag 121. -/
 theorem antragsfrist_lesarten_unterscheiden_sich_nur_am_tag_121 (t : Nat) :
-    antragRechtzeitig t ≠ antragRechtzeitigOhneGeburtstag t ↔ t = 121 := by
-  unfold antragRechtzeitig antragRechtzeitigOhneGeburtstag
+    antragRechtzeitig t ≠ antragRechtzeitigMitGeburtstag t ↔ t = 121 := by
+  unfold antragRechtzeitig antragRechtzeitigMitGeburtstag
   by_cases h1 : t ≤ 120 <;> by_cases h2 : t ≤ 121 <;> simp [h1, h2] <;> omega
 
-/-- Befund (RS0132835): Die Aufgabe zur Post spielt keine Rolle. Ein am Tag 120 aufgegebener Antrag, der am
-    Tag 122 einlangt, ist verspätet; ein am Tag 115 aufgegebener, am Tag 120 eingelangter ist rechtzeitig.
+/-- Befund (RS0132835): Die Aufgabe zur Post spielt keine Rolle. Ein am Tag 121 aufgegebener Antrag, der am
+    Tag 123 einlangt, ist verspätet; ein am Tag 115 aufgegebener, am Tag 121 eingelangter ist rechtzeitig.
     Für jeden Antrag hängt die Rechtzeitigkeit nur am Einlangen (ausgewiesen: folgt aus der Definition). -/
 theorem postlauf_zaehlt_nicht :
     (∀ a b : Antrag, a.einlangen = b.einlangen → a.rechtzeitig = b.rechtzeitig) ∧
-    Antrag.rechtzeitig ⟨120, 122⟩ = false ∧ Antrag.rechtzeitig ⟨115, 120⟩ = true := by
+    Antrag.rechtzeitig ⟨121, 123⟩ = false ∧ Antrag.rechtzeitig ⟨115, 121⟩ = true := by
   refine ⟨?_, by decide, by decide⟩
   intro a b h
   simp [Antrag.rechtzeitig, h]
 
-/-- § 3 Abs 3 Satz 3 (Lesart der Zählung): Die Änderung der Dauer ist am Tag 181 noch möglich, am Tag 182 nicht
-    mehr, und nur einmal. -/
+/-- § 3 Abs 3 Satz 3 (mit § 902 Abs 1 ABGB): Die Änderung der Dauer ist am Tag 182 nach der Geburt noch möglich,
+    am Tag 183 nicht mehr, und nur einmal. -/
 theorem aenderung_grenzen :
-    aenderungRechtzeitig 181 false 28 = true ∧ aenderungRechtzeitig 182 false 28 = false ∧
+    aenderungRechtzeitig 182 false 28 = true ∧ aenderungRechtzeitig 183 false 28 = false ∧
     aenderungRechtzeitig 100 true 28 = false ∧ aenderungRechtzeitig 100 false 32 = false := by decide
 
 /-! ## § 2 Abs 1 Z 5: Erwerbstätigkeit in den 182 Tagen vor Bezugsbeginn -/
@@ -599,6 +653,10 @@ structure Fall where
   schonBezogen : Bool
   /-- § 2 Abs 2 Satz 2: Kinderbetreuungsgeld derselben Person im selben Zeitraum. -/
   kinderbetreuungsgeld : Bool
+  /-- Fehlt der Haushalt an einem Teil der Tage: Beruht das auf einem nachträglichen Ereignis, das bei der
+      Antragstellung nicht geplant war (RS0133955 Beisatz T3; OGH 10 ObS 60/25h Rz 15)? Wertung; nur von Belang,
+      wenn an einem Teil der Tage der Haushalt fehlt. -/
+  ungeplant : Wertung
   deriving Repr
 
 /-- Gründe, aus denen kein Anspruch besteht. -/
@@ -609,14 +667,21 @@ inductive Grund where
   | tageNichtPassend
   /-- An keinem Tag des Bezugs besteht ein gemeinsamer Haushalt. -/
   | keinTagMitHaushalt
+  /-- An einem Teil der Tage fehlt der Haushalt, und das stand schon bei der Antragstellung fest (kein
+      nachträgliches, ungeplantes Ereignis): kein anteiliger Anspruch (**Anwendung** von OGH 10 ObS 118/25p und
+      10 ObS 44/26g). -/
+  | haushaltGeplantLueckenhaft
   deriving DecidableEq, Repr
 
 /-- Ergebnis der Prüfung. -/
 inductive Ergebnis where
   /-- Anspruch für alle `tage` Tage der gewählten Dauer. -/
   | anspruch (tage : Nat)
-  /-- An einem Teil der Tage fehlt der Haushalt: anteiliger Anspruch für `tage` Tage nach RS0133955 oder kein
-      Anspruch nach RS0133088; das Modell entscheidet nicht (`## Spannungen`). -/
+  /-- An einem Teil der Tage fehlt der Haushalt, wegen eines nachträglichen, ungeplanten Ereignisses: anteiliger
+      Anspruch für die `tage` Tage mit Haushalt (RS0133955 mit Beisatz T3). -/
+  | anteilig (tage : Nat)
+  /-- An einem Teil der Tage fehlt der Haushalt, und offen ist, ob das auf einem ungeplanten Ereignis beruht:
+      anteilig für `tage` Tage, wenn ja, sonst kein Anspruch (`## Spannungen`). -/
   | anteiligOderKeiner (tage : Nat)
   /-- Kein Anspruch. -/
   | keinAnspruch (grund : Grund)
@@ -669,7 +734,9 @@ def hindernis (f : Fall) : Option Hindernis :=
 
 /-- Gesamtprüfung nach §§ 2 und 3 FamZeitbG für Geburten nach dem 31. 10. 2023. Die festen Voraussetzungen
     (`hindernis`) müssen ganz erfüllt sein; der Haushalt (Z 4) wird je Tag geprüft. An allen Tagen erfüllt:
-    Anspruch; an einem Teil: `anteiligOderKeiner` (RS0133955 gegen RS0133088, `## Spannungen`). -/
+    Anspruch; an einem Teil: anteilig, wenn ein nachträgliches, ungeplantes Ereignis die Tage gekostet hat
+    (RS0133955 mit Beisatz T3), kein Anspruch, wenn nicht, `anteiligOderKeiner`, wenn die Wertung offen ist
+    (`## Spannungen`). -/
 def pruefen (f : Fall) : Ergebnis :=
   match hindernis f with
   | some .nichtModelliert => .nichtModelliert
@@ -679,7 +746,12 @@ def pruefen (f : Fall) : Ergebnis :=
     match tageMitHaushalt f.tage with
     | none => .offen
     | some 0 => .keinAnspruch .keinTagMitHaushalt
-    | some (n + 1) => if n + 1 = f.dauer then .anspruch (n + 1) else .anteiligOderKeiner (n + 1)
+    | some (n + 1) =>
+      if n + 1 = f.dauer then .anspruch (n + 1)
+      else match f.ungeplant with
+        | .ja => .anteilig (n + 1)
+        | .nein => .keinAnspruch .haushaltGeplantLueckenhaft
+        | .offen => .anteiligOderKeiner (n + 1)
 
 /-- Die Tage mit Haushalt sind nie mehr als die Tage der Liste. -/
 theorem tageMitHaushalt_le (ts : List Tageslage) (n : Nat) (h : tageMitHaushalt ts = some n) :
@@ -699,10 +771,11 @@ theorem hindernis_none_laenge (f : Fall) (h : hindernis f = none) : f.tage.lengt
   · rw [hindernis, ite_eq_left hl] at h
     cases h
 
-/-- Befund (RS0133955): Ein anteiliger Anspruch umfasst nie mehr Tage als die gewählte Dauer, ein fester Anspruch
+/-- Befund (RS0133955): Ein anteiliger Anspruch umfasst weniger Tage als die gewählte Dauer, ein voller Anspruch
     genau die gewählte Dauer, für jeden Fall. -/
 theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) :
-    (pruefen f = .anteiligOderKeiner n → n ≤ f.dauer) ∧ (pruefen f = .anspruch n → n = f.dauer) := by
+    (pruefen f = .anteilig n → n < f.dauer) ∧ (pruefen f = .anteiligOderKeiner n → n < f.dauer) ∧
+    (pruefen f = .anspruch n → n = f.dauer) := by
   unfold pruefen
   cases hh : hindernis f with
   | some x => cases x <;> simp
@@ -717,7 +790,7 @@ theorem anteilig_hoechstens_dauer (f : Fall) (n : Nat) :
       | succ k =>
         by_cases he : k + 1 = f.dauer
         · simp [he]; omega
-        · simp [he]; omega
+        · cases f.ungeplant <;> simp [he] <;> omega
 
 /-- Nach dem Wortlaut des § 3 Abs 2 (Vergleich für `## Spannungen`, **Lesart**): Der Bonus gebührt
     „ausschließlich für eine ununterbrochene Dauer von 28, 29, 30 oder 31 aufeinanderfolgenden Kalendertagen“, also
@@ -753,20 +826,36 @@ def beispiel (tage : List Tageslage) : Fall where
   tage := tage
   schonBezogen := false
   kinderbetreuungsgeld := false
+  ungeplant := .offen
 
 /-- Alle Tage mit Haushalt: Anspruch auf 31 Tage. -/
 theorem beispiel_voll : pruefen (beispiel (List.replicate 31 .gemeinsamerHaushalt)) = .anspruch 31 := by decide
 
-/-- Befund: Fehlt am ersten Tag der Haushalt, bleibt offen, ob nach RS0133955 die übrigen 30 Tage gebühren oder
-    nach RS0133088 keiner. -/
+/-- Fehlt am ersten Tag der Haushalt und ist offen, ob das geplant war, bleibt offen, ob die übrigen 30 Tage
+    gebühren oder keiner. -/
 theorem ein_tag_ohne_haushalt :
     pruefen (beispiel (.keinHaushalt :: List.replicate 30 .gemeinsamerHaushalt)) = .anteiligOderKeiner 30 := by
+  decide
+
+/-- Befund (RS0133955 mit Beisatz T3, OGH 10 ObS 60/25h; für `nein` Anwendung von 10 ObS 118/25p und 10 ObS 44/26g):
+    Fehlt bei sonst erfüllten Voraussetzungen an einem Tag der Haushalt, gebühren die übrigen 30 Tage, wenn ein
+    nachträgliches, ungeplantes Ereignis den Tag gekostet hat, und gar nichts, wenn das Fehlen schon bei der
+    Antragstellung feststand. Ebenso bei einer Lücke in der Mitte; ein voller Anspruch hängt nicht an der
+    Wertung. -/
+theorem anteilig_nur_bei_ungeplantem_ereignis :
+    let tage := Tageslage.keinHaushalt :: List.replicate 30 .gemeinsamerHaushalt
+    let mitte := List.replicate 15 Tageslage.gemeinsamerHaushalt ++ .keinHaushalt ::
+      List.replicate 15 .gemeinsamerHaushalt
+    pruefen { beispiel tage with ungeplant := .ja } = .anteilig 30 ∧
+    pruefen { beispiel tage with ungeplant := .nein } = .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen { beispiel mitte with ungeplant := .ja } = .anteilig 30 ∧
+    pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with ungeplant := .nein } = .anspruch 31 := by
   decide
 
 /-- Ausgänge der Gesamtprüfung: verspäteter Antrag, Unterbrechung zu kurz, offene Indikation, kein Tag mit
     Haushalt, alte Geburt; dazu jeder weitere Grund und ein offenes Hindernis (`pruefen_gruende`). -/
 theorem pruefen_ausgaenge :
-    pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with einlangen := 121 } =
+    pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with einlangen := 122 } =
       .keinAnspruch .antragVerspaetet ∧
     pruefen { beispiel (List.replicate 31 .gemeinsamerHaushalt) with
       familienzeit := ⟨5, 30, false, .offen, .rueckkehr⟩ } = .keinAnspruch .keineFamilienzeit ∧

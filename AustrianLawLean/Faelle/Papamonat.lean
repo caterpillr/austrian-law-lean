@@ -30,28 +30,32 @@ erst am Tag 122 einlangt, oder wenn er den Bonus erst ab dem 62. Tag nach der Ge
   täglich im Beisein des Kindes da ist: 31 Tage, 1 700,97 Euro (`lukas_indiziert`; dass Abs 3b auch gilt, wenn das
   gesunde Kind mit der Mutter aufgenommen ist, ist eine **Lesart** des Wortlauts, siehe `## Spannungen` in
   `FamZeitbG/Anspruch.lean`). Ist er nicht indiziert,
-  fehlt nach RS0132377 (Lesart: Abs 3b kann dann nicht greifen) an den vier Tagen der Haushalt. Dann stehen zwei
-  Rechtssätze gegeneinander: Nach RS0133955 gebühren die übrigen 27 Tage anteilig, 1 481,49 Euro; nach RS0133088
-  besteht kein Anspruch, wenn die verbleibenden Tage „die vom Kläger gewählte Mindestbezugsdauer nicht
-  erreichen“, und 27 Tage erreichen weder die gewählte Dauer von 31 Tagen noch das Mindestmaß von 28 Tagen. Das Modell entscheidet das nicht (`lukas_nicht_indiziert`: `anteiligOderKeiner 27`,
-  siehe `## Spannungen` in `FamZeitbG/Anspruch.lean`). Bleibt die Wertung offen, ist das Ergebnis offen
-  (`lukas_offen`).
+  fehlt nach RS0132377 (Lesart: Abs 3b kann dann nicht greifen) an den vier Tagen der Haushalt. Dann gebühren
+  die übrigen 27 Tage anteilig, 1 481,49 Euro, wenn der Aufenthalt bei der Antragstellung nicht geplant war,
+  sondern sich nachträglich ergab (RS0133955 mit Beisatz T3; ähnlich OGH 10 ObS 60/25h, Kaiserschnitt, Entlassung
+  einen Tag später als geplant, 27 von 28 Tagen); stand er schon bei der Planung fest, gebührt nichts (Anwendung
+  von OGH 10 ObS 118/25p und 10 ObS 44/26g). Den Antrag stellt Lukas erst nach dem Krankenhausaufenthalt (er langt am
+  Tag 40 ein), und 10 ObS 60/25h stellt auf den „Zeitpunkt der Antragstellung“ ab; ob der Aufenthalt in diesem
+  Sinn ungeplant war, ist eine zweite Wertung, die der Fall in allen drei Ausgängen durchrechnet (`lukas_nicht_indiziert`). Bleibt die Wertung zur Indikation offen,
+  ist das Ergebnis offen (`lukas_offen`).
 * **Die späte Anmeldung schadet nicht.** Die Tochter ist elf Tage nach der Unterkunftnahme angemeldet: nach § 3
   Abs 1 MeldeG verspätet, nach § 2 Abs 3 Satz 2 FamZeitbG mit RS0132533 (13 Tage) unschädlich
   (`lukas_meldung`). Der Fall gibt den Haushalt ab Tag 4 deshalb als Eingabe an; `pruefen` prüft die Meldung
   nicht selbst.
 * **Der Jahreswechsel kostet nichts.** 22 Tage liegen im Jahr 2026, 9 im Jahr 2027; der Tagesbetrag ist in beiden
   Jahren 54,87 Euro, weil die Anpassung für 2026 bis 2028 ausgesetzt ist (`lukas_betrag`).
-* **Verspätet oder zu spät begonnen.** Langt der Antrag erst am Tag 122 ein, ist er nach beiden Zählungen der Frist
-  verspätet, und der Anspruch geht verloren; 31 Tage ab Tag 62 reichen über den 91-Tage-Zeitraum hinaus, ebenfalls
-  nach beiden Zählungen (`lukas_varianten`). Das Modell gibt dann auch für die Tage innerhalb des Zeitraums nichts
-  (`ausserhalbRahmen`), weil der Bonus nach § 3 Abs 2 „ausschließlich“ für einen Zeitraum innerhalb der 91 Tage
-  gebührt; das ist eine **Lesart** (ob RS0133955 hier einen anteiligen Anspruch gibt, ist nicht geprüft).
+* **Verspätet oder zu spät begonnen.** Langt der Antrag erst am Tag 122 ein, ist er verspätet (letzter Tag ist
+  Tag 121, § 902 Abs 1 ABGB), und der Anspruch geht verloren; 31 Tage ab Tag 62 reichen über den 91-Tage-Zeitraum
+  hinaus, nach beiden Zählungen des Zeitraums (`lukas_varianten`). Das Modell gibt dann auch für die Tage innerhalb
+  des Zeitraums nichts (`ausserhalbRahmen`), weil der Bonus nach § 3 Abs 2 „ausschließlich“ für einen Zeitraum
+  innerhalb der 91 Tage gebührt; so auch OGH 10 ObS 118/25p, wo der Vater schon bei der Antragstellung einen
+  Zeitraum über die 91 Tage hinaus gewählt hatte (kein anteiliger Bonus für die Tage innerhalb).
 
 ## Verwendete Normen
 
 §§ 2, 3, 12 FamZeitbG (`FamZeitbG/Anspruch.lean`, `FamZeitbG/Hoehe.lean`), § 3 Abs 1 MeldeG
-(`MeldeG/Meldepflicht.lean`); OGH RS0132377, RS0133955, RS0133088, RS0132533, RS0132835.
+(`MeldeG/Meldepflicht.lean`), § 902 Abs 1 ABGB; OGH RS0132377, RS0133955, RS0132533, RS0132835, 10 ObS 60/25h,
+10 ObS 118/25p, 10 ObS 44/26g.
 
 ## Nicht modelliert
 
@@ -72,8 +76,9 @@ open FamZeitbG.Anspruch
 /-- Die vier Tage im Krankenhaus mit der Wertung `w` zur medizinischen Indikation: 4 mal 180 Minuten. -/
 def krankenhaus (w : Wertung) : Tageslage := .mutterUndKindImKrankenhaus ⟨4, w, 720, 0⟩
 
-/-- Lukas' Antrag; `w` ist die Wertung zur Indikation, `einlangen` der Tag des Einlangens, `beginn` der erste Tag. -/
-def lukas (w : Wertung) (einlangen beginn : Nat := 40) : Fall where
+/-- Lukas' Antrag; `w` ist die Wertung zur Indikation, `einlangen` der Tag des Einlangens, `beginn` der erste Tag,
+    `u` die Wertung, ob der Aufenthalt ungeplant war (nur von Belang, wenn er nicht indiziert ist). -/
+def lukas (w : Wertung) (einlangen beginn : Nat := 40) (u : Wertung := .offen) : Fall where
   geburtNachOktober2023 := true
   beginn := beginn
   dauer := 31
@@ -86,13 +91,18 @@ def lukas (w : Wertung) (einlangen beginn : Nat := 40) : Fall where
   tage := List.replicate 4 (krankenhaus w) ++ List.replicate 27 .gemeinsamerHaushalt
   schonBezogen := false
   kinderbetreuungsgeld := false
+  ungeplant := u
 
 /-- Ist Miras Aufenthalt medizinisch indiziert (Annahme), gebührt der Bonus für alle 31 Tage (Lesart: Abs 3b gilt
     auch mit dem Kind im Krankenhaus). -/
 theorem lukas_indiziert : pruefen (lukas .ja 40 0) = .anspruch 31 := by decide
 
-/-- Ist er nicht indiziert (Annahme), bleibt offen: 27 Tage nach RS0133955 oder keiner nach RS0133088. -/
-theorem lukas_nicht_indiziert : pruefen (lukas .nein 40 0) = .anteiligOderKeiner 27 := by decide
+/-- Ist er nicht indiziert (Annahme): 27 Tage, wenn der Aufenthalt ungeplant war (RS0133955 mit Beisatz T3),
+    keiner, wenn er geplant war, und offen zwischen beiden, wenn diese Wertung offen bleibt. -/
+theorem lukas_nicht_indiziert :
+    pruefen (lukas .nein 40 0 .ja) = .anteilig 27 ∧
+    pruefen (lukas .nein 40 0 .nein) = .keinAnspruch .haushaltGeplantLueckenhaft ∧
+    pruefen (lukas .nein 40 0) = .anteiligOderKeiner 27 := by decide
 
 /-- Ohne Wertung bleibt das Ergebnis offen. -/
 theorem lukas_offen : pruefen (lukas .offen 40 0) = .offen := by decide
@@ -109,10 +119,10 @@ theorem lukas_betrag :
     FamZeitbG.Hoehe.gesamtCent true (List.replicate 18 2026 ++ List.replicate 9 2027) = some 148149 := by
   decide
 
-/-- Varianten: Antrag erst am Tag 122 eingelangt, oder Beginn am Tag 62 mit 31 Tagen; beides nach beiden Zählungen
-    zu spät. -/
+/-- Varianten: Antrag erst am Tag 122 eingelangt (am Tag 121 wäre er noch rechtzeitig), oder Beginn am Tag 62
+    mit 31 Tagen (nach beiden Zählungen des Zeitraums zu spät). -/
 theorem lukas_varianten :
-    pruefen (lukas .ja 122 0) = .keinAnspruch .antragVerspaetet ∧ antragRechtzeitigOhneGeburtstag 122 = false ∧
+    pruefen (lukas .ja 122 0) = .keinAnspruch .antragVerspaetet ∧ pruefen (lukas .ja 121 0) = .anspruch 31 ∧
     pruefen (lukas .ja 40 62) = .keinAnspruch .ausserhalbRahmen ∧ imRahmenOhneGeburtstag 62 31 = false := by decide
 
 end AustrianLawLean.Faelle.Papamonat
