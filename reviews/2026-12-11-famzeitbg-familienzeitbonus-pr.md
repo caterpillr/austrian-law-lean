@@ -1,4 +1,4 @@
-# Review: FamZeitbG, Familienzeitbonus (PR-Diff gegen `upstream/main`)
+# Review: FamZeitbG, Familienzeitbonus (Stand vor dem PR)
 
 Gegenstand: `AustrianLawLean/FamZeitbG/Anspruch.lean`, `AustrianLawLean/FamZeitbG/Hoehe.lean`,
 `AustrianLawLean/Fragen/Familienzeitbonus.lean`, `AustrianLawLean/Faelle/Papamonat.lean` sowie die Einträge in

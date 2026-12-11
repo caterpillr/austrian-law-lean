@@ -80,7 +80,7 @@ Zitate:
 Abgefragt: `ris.py judikatur "FamZeitbG §3"` bei der Justiz: ein Treffer, RS0132835 (Antragsfrist, siehe
 `FamZeitbG/Anspruch.lean`); zur Höhe und zur Anpassung keine Rechtsprechung. § 7 nicht eigens abgefragt. Nach OGH
 10 ObS 60/25h (Rz 7) setzte das Berufungsgericht für einen Bezug im April und Mai 2024 „die Leistungshöhe mit
-52,46 EUR täglich“ fest; vor dem OGH war die Höhe nicht strittig.
+52,46 EUR täglich“ fest; der OGH hat die Höhe nicht erörtert.
 
 ## Befunde
 
@@ -191,7 +191,7 @@ theorem ab_2029_offen (g : Bool) (jahr : Nat) (h : 2029 ≤ jahr) : tagesbetrag 
 /-- Die Beträge 2023 und 2024 (Dateikopf): 23,91 und 47,82 Euro im Jahr 2023 je nach Geburtsdatum, 52,46 Euro im
     Jahr 2024; kein Betrag vor dem Inkrafttreten (2016, § 12 Abs 1) und für die Fälle, die es nicht geben kann
     (Bezugstage 2024 bei Geburt vor dem 1. 8. 2023, Bezugstage 2022 bei Geburt danach). -/
-theorem jahre_ohne_betrag :
+theorem jahre_mit_und_ohne_betrag :
     tagesbetrag false 2023 = some 2391 ∧ tagesbetrag true 2023 = some 4782 ∧ tagesbetrag true 2024 = some 5246 ∧
     tagesbetrag false 2024 = none ∧ tagesbetrag true 2022 = none ∧
     tagesbetrag false 2022 = some 2260 ∧ tagesbetrag false 2016 = none := by decide

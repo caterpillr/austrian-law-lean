@@ -32,8 +32,9 @@ erst am Tag 122 einlangt, oder wenn er den Bonus erst ab dem 62. Tag nach der Ge
   `FamZeitbG/Anspruch.lean`). Ist er nicht indiziert,
   fehlt nach RS0132377 (Lesart: Abs 3b kann dann nicht greifen) an den vier Tagen der Haushalt. Dann gebühren
   die übrigen 27 Tage anteilig, 1 481,49 Euro, wenn der Aufenthalt bei der Antragstellung nicht geplant war,
-  sondern sich nachträglich ergab (RS0133955 mit Beisatz T3; ähnlich OGH 10 ObS 60/25h, Kaiserschnitt, Entlassung
-  einen Tag später als geplant, 27 von 28 Tagen); stand er schon bei der Planung fest, gebührt nichts (Anwendung
+  sondern sich nachträglich ergab (RS0133955 mit Beisatz T3). In OGH 10 ObS 60/25h war nur ein Tag ungeplant: Die
+  Familienzeit begann am geplanten Entlassungstag, und Mutter und Kind kamen einen Tag später heim (27 von 28 Tagen);
+  bei Lukas dagegen dauert der ganze Aufenthalt vom Tag der Geburt an vier Tage; stand er schon bei der Planung fest, gebührt nichts (Anwendung
   von OGH 10 ObS 118/25p und 10 ObS 44/26g). Den Antrag stellt Lukas erst nach dem Krankenhausaufenthalt (er langt am
   Tag 40 ein), und 10 ObS 60/25h stellt auf den „Zeitpunkt der Antragstellung“ ab; ob der Aufenthalt in diesem
   Sinn ungeplant war, ist eine zweite Wertung, die der Fall in allen drei Ausgängen durchrechnet (`lukas_nicht_indiziert`). Bleibt die Wertung zur Indikation offen,

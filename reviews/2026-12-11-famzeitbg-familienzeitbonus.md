@@ -1,6 +1,6 @@
-# Semantisches Review vom 11. Dezember 2026: FamZeitbG (Familienzeitbonus), Commit `2e1ce46`
+# Semantisches Review vom 11. Dezember 2026: FamZeitbG (Familienzeitbonus), erste Fassung
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` (Abschnitt 3, dazu 4.7 und 4.8) und `PAKET.md` („Was du lieferst“, „Häufige Fehler“); Muster in Gliederung und Strenge: `reviews/2026-12-11-pr578-wertungen-teil3.md` und `reviews/2026-12-11-ap192a.md`. Gegenstand: Commit `2e1ce46` (`2e1ce46~1..2e1ce46`) mit vier neuen Dateien (1034 Zeilen): `AustrianLawLean/FamZeitbG/Anspruch.lean`, `AustrianLawLean/FamZeitbG/Hoehe.lean`, `AustrianLawLean/Fragen/Familienzeitbonus.lean`, `AustrianLawLean/Faelle/Papamonat.lean`. Kein `sorry`, kein `axiom`, kein `native_decide`. Die Integration (`AustrianLawLean.lean`, `stand.json`, `site/*`) liegt nicht im Commit, sondern ungetrackt im Arbeitsbaum, und ist hier nur unter „Hinweise“ gestreift.
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` (Abschnitt 3, dazu 4.7 und 4.8) und `PAKET.md` („Was du lieferst“, „Häufige Fehler“); Muster in Gliederung und Strenge: `reviews/2026-12-11-pr578-wertungen-teil3.md` und `reviews/2026-12-11-ap192a.md`. Gegenstand: die erste Fassung des Pakets mit vier neuen Dateien (1034 Zeilen): `AustrianLawLean/FamZeitbG/Anspruch.lean`, `AustrianLawLean/FamZeitbG/Hoehe.lean`, `AustrianLawLean/Fragen/Familienzeitbonus.lean`, `AustrianLawLean/Faelle/Papamonat.lean`. Kein `sorry`, kein `axiom`, kein `native_decide`. Die Integration (`AustrianLawLean.lean`, `stand.json`, `site/*`) gehörte nicht zum geprüften Stand und ist hier nur unter „Hinweise“ gestreift.
 
 Dieses Review ändert keine Datei außer sich selbst: kein Code, keine Texte, keine git- oder gh-Aktion. Die Funde sind **nicht** behoben.
 
@@ -15,9 +15,9 @@ Funde: Klasse 1: 0, Klasse 2: 2, Klasse 3: 3, Klasse 4: 11.
 ## Werkzeuge und Quellen
 
 * **Diff Datei für Datei gelesen** (alle vier Dateien, jede Definition, jeder Satz, jeder Docstring, Kopf, Fragen und Fall).
-* **Normtexte** (über `fleet/bin/ris_gate.py tools/ris.py`, Fassung 11. 12. 2026): FamZeitbG § 2 (`NOR40255878`), § 3 (`NOR40269660`), § 6 (`NOR40247545`), § 7 (`NOR40243564`), § 12 (`NOR40279694`), § 12 in der Fassung am 15. 1. 2026 (Abs 10: „2026 und 2027“, wie zitiert) und § 3 in der Fassung am 1. 6. 2024 (`NOR40255880`, 47,82 Euro, wie zitiert). Alle Zitate in den Köpfen stimmen wörtlich. Ausnahme: § 2 Abs 3b ist ohne „[…]“ gekürzt (Fund 15).
+* **Normtexte** (über `tools/ris.py`, Fassung 11. 12. 2026): FamZeitbG § 2 (`NOR40255878`), § 3 (`NOR40269660`), § 6 (`NOR40247545`), § 7 (`NOR40243564`), § 12 (`NOR40279694`), § 12 in der Fassung am 15. 1. 2026 (Abs 10: „2026 und 2027“, wie zitiert) und § 3 in der Fassung am 1. 6. 2024 (`NOR40255880`, 47,82 Euro, wie zitiert). Alle Zitate in den Köpfen stimmen wörtlich. Ausnahme: § 2 Abs 3b ist ohne „[…]“ gekürzt (Fund 15).
 * **Rechtsprechung:** `ris.py judikatur "FamZeitbG §2" --gericht Justiz --anzahl 50 --text` (21 Rechtssätze, alle gelesen), dazu zwei Volltextsuchen („anteiliger Anspruch auf Familienzeitbonus“: 3 Treffer; „Familienzeitbonus Mindestbezugsdauer“: 1 Treffer, RS0133088). Die Zitate aus RS0132552, RS0133930, RS0134454, RS0129363, RS0133594, RS0132533, RS0132377, RS0133896, RS0133955 und RS0133088 stimmen wörtlich. RS0129363 ist im RIS tatsächlich auch zu FamZeitbG § 2 Abs 1 Z 5 verschlagwortet. **Entscheidungstexte** liefert `ris.py judikatur` nicht, die Abfragen geben nur Rechtssätze zurück. 10 ObS 113/19v, 10 ObS 161/21f und 10 ObS 44/26g sind daher auch von mir nicht gelesen (siehe Funde 1 und 3).
-* **Lean:** alle vier Module mit `BEGRENZT_MAX=4G tools/begrenzt.sh lake build AustrianLawLean.<Modul> --wfail` gebaut, grün. Gegenbeispiele in `/tmp/fzb/T.lean` (`#eval`, außerhalb des Repos), Ergebnisse bei den Funden.
+* **Lean:** alle vier Module mit `BEGRENZT_MAX=4G tools/begrenzt.sh lake build AustrianLawLean.<Modul> --wfail` gebaut, grün. Gegenbeispiele in einer Testdatei außerhalb des Repos (`#eval`), Ergebnisse bei den Funden.
 * Nicht gelaufen (außerhalb des Auftrags): `verify/check_sources.sh`, `verify/Axioms.lean`, `verify/check_links.sh`, `ris.py stand`.
 
 ## Funde
@@ -110,7 +110,7 @@ Beispiel: Die Mutter erkrankt am Tag 20 und wird mit dem Kind aufgenommen, der V
 
 ## Erledigung
 
-Alle Funde gegen Code und Rechtssätze nachgeprüft; alle 16 trafen zu. Umgesetzt im Commit nach `2e1ce46`:
+Alle Funde gegen Code und Rechtssätze nachgeprüft; alle 16 trafen zu. Umgesetzt in der folgenden Fassung:
 
 | Fund | Erledigung |
 |---|---|
