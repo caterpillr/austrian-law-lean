@@ -24,7 +24,7 @@ theorem frage_ortsgebiet_90 :
   decide
 
 open StVO.Geschwindigkeit in
-/-- **Frage:** In einer Zone mit 30 km/h (verordnet, im Ortsgebiet) bin ich mit 71 km/h gemessen worden. Was droht?
+/-- **Frage:** In einer Zone mit 30 km/h (verordnet, im Ortsgebiet) bin ich mit 71 km/h gemessen worden, zum ersten Mal und nüchtern. Ist der Führerschein weg?
     **Antwort:** Ja, die Lenkberechtigung ist für einen Monat zu entziehen, wenn keine besonderen Umstände nach § 7 Abs 3 Z 3 FSG dazukommen: Maßgeblich ist die jeweils zulässige Höchstgeschwindigkeit, hier 30 km/h, also 41 km/h zu schnell, § 99 Abs 2e StVO und § 7 Abs 3 Z 4 FSG. Mit 70 km/h (40 zu schnell) wäre es nur § 99 Abs 2d StVO ohne Entziehung. -/
 theorem frage_dreissiger_zone :
     zulaessig .ortsgebiet (some 30) = 30 ∧
@@ -47,7 +47,7 @@ theorem frage_autobahn_180 :
 
 open StVO.Geschwindigkeit in
 /-- **Frage:** Die Polizei hat mich nicht gemessen, sondern nur geschätzt: im Ortsgebiet etwa 100 km/h statt 50 km/h, in einer Straße mit vielen Hauseinfahrten und parkenden Autos. Ist der Führerschein weg?
-    **Antwort:** Offen: Ohne technisches Hilfsmittel greift § 7 Abs 3 Z 4 FSG nicht. Es kommt darauf an, ob die Behörde die Umstände als geeignet wertet, besonders gefährliche Verhältnisse herbeizuführen (§ 7 Abs 3 Z 3 FSG); dann sind es mindestens sechs Monate (§ 26 Abs 2a FSG). In einem solchen Fall (rund doppelte Geschwindigkeit im Ortsgebiet, Hauseinfahrten, abgestellte Fahrzeuge) hat der VwGH das bejaht (2002/11/0135, zur Fassung von 2004); die Messung ist für Z 3 nicht wesentlich. Ob die geschätzte Geschwindigkeit erwiesen ist, sagt das Modell nicht. -/
+    **Antwort:** Offen: Ohne technisches Hilfsmittel greift § 7 Abs 3 Z 4 FSG nicht. Es kommt darauf an, ob die Behörde die Umstände als geeignet wertet, besonders gefährliche Verhältnisse herbeizuführen (§ 7 Abs 3 Z 3 FSG); dann sind es mindestens sechs Monate (§ 26 Abs 2a FSG). In einem solchen Fall (rund doppelte Geschwindigkeit im Ortsgebiet, Hauseinfahrten, abgestellte Fahrzeuge) hat der VwGH das bejaht (2002/11/0135, aus dem Jahr 2004, als Z 3 noch keine „jedenfalls“-Schwelle hatte); die Messung ist für Z 3 nicht wesentlich. Ob die geschätzte Geschwindigkeit erwiesen ist, sagt das Modell nicht. -/
 theorem frage_geschaetzt_hauseinfahrten :
     entziehungMitWertung .ortsgebiet 50 { technischGemessen := false } .offen =
       .offen .keineBestimmteTatsache (.dauer (.mindestens 6)) ∧

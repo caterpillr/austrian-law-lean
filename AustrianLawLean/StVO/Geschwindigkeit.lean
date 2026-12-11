@@ -8,8 +8,8 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026; § 2 StVO und die Zitate aus
 11. Dezember 2026 abgefragt (die übrigen Zitate am selben Tag unverändert wiedergefunden).
 * StVO 1960 § 2 (`NOR40276985`), § 20 (`NOR40276968`), § 99 (`NOR40280099`)
 * FSG § 4 (`NOR40277333`), § 7 (`NOR40236370`), § 26 (`NOR40277412`)
-* Historisch, nur zum Vergleich: FSG § 7 in der Fassung vom 23. März 2004 (`NOR40030439`), auf die sich
-  VwGH 2002/11/0135 bezieht (siehe Rechtsprechung).
+* Historisch, nur zum Vergleich: FSG § 7 in der Fassung vom 23. März 2004 (`NOR40030439`), dem Tag von
+  VwGH 2002/11/0135 (siehe Rechtsprechung).
 
 Zitate:
 * **StVO § 20 Abs 1 Satz 1:** „Der Lenker eines Fahrzeuges hat die Fahrgeschwindigkeit den gegebenen
@@ -89,7 +89,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Tachometer, somit unter Verwendung technischer Hilfsmittel festgestellt“ (Quelle für das Feld
   `technischGemessen`). Im Modell: `geschwindigkeit_allein_entscheidet_nicht`,
   `anwendung_vwgh_2005_11_0023`.
-* **VwGH 2002/11/0135** (23. März 2004, `ECLI:AT:VWGH:2004:2002110135.X01`, zur Fassung `NOR40030439`):
+* **VwGH 2002/11/0135** (23. März 2004, `ECLI:AT:VWGH:2004:2002110135.X01`; welche Fassung am Tag des angefochtenen Bescheids
+  galt, ist nicht abgefragt, die am Tag der Entscheidung geltende ist `NOR40030439`):
   Für Z 3 ist es „im Gegensatz zu der in § 7 Abs. 3 Z 4 FSG 1997 geregelten - auch nicht wesentlich, ob
   die Überschreitung der Geschwindigkeit mit einem technischen Hilfsmittel gemessen wurde“; ein solches
   Verhalten „wird verwirklicht, wenn im Ortsgebiet auf einer Straße mit einer Mehrzahl von
@@ -137,22 +138,26 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   bzw. 50/51, 60/61 bzw. 70/71, 80/81 bzw. 90/91 km/h und für die Probezeit 20/21 bzw. 40/41 km/h; für jede
   Überschreitung beschreiben `strafstufe_abs2f_gdw`, `mindestens_abs2e_gdw`, `mindestens_abs2d_gdw` und
   `keine_strafstufe_gdw` die Stufen vollständig.
-* **Führerschein weg nur mit § 99 Abs 2e oder 2f StVO (`entziehung_nur_mit_abs2e`,
-  `gemessen_entziehung_gdw`):** Jede Entziehung, die das Modell aus der Geschwindigkeit ableitet, trifft
-  mit der Strafstufe des § 99 Abs 2e oder 2f StVO zusammen, nie mit Abs 2d oder 3 lit a. Ist technisch
-  gemessen, gilt auch die Umkehrung. Bei der ersten Übertretung ohne Alkohol bedeutet Abs 2e genau einen
-  Monat, Abs 2f bis zur „jedenfalls“-Schwelle mindestens drei Monate, darüber mindestens sechs
-  (`erstmalig_dauer_gdw`, `z3_immer_abs2f`).
-* **Mehr Tempo, nie kürzer (`schneller_nie_kuerzer`):** Ohne Alkoholdelikt und ohne frühere Übertretung
-  nach § 7 Abs 3 Z 3 macht eine größere Überschreitung die ausgesprochene Entziehung bei gleicher Prognose
+* **Ohne besondere Umstände Führerschein weg nur mit § 99 Abs 2e oder 2f StVO (`entziehung_nur_mit_abs2e`,
+  `gemessen_entziehung_gdw`):** Jede Entziehung, die `entziehung` aus der Geschwindigkeit ableitet, trifft
+  mit der Strafstufe des § 99 Abs 2e oder 2f StVO zusammen, nie mit Abs 2d oder 3 lit a. Das gilt unter
+  Annahme 4 (keine Umstände nach § 7 Abs 3 Z 3 FSG unterhalb der „jedenfalls“-Schwelle); mit solchen
+  Umständen, etwa einer erheblichen Überschreitung vor einer Schule, kann es auch bei Abs 2d mindestens sechs
+  Monate geben (`entziehungMitWertung`). Ist technisch gemessen, gilt auch die Umkehrung. Bei der ersten
+  Übertretung ohne Alkohol, technisch gemessen und unter Annahme 4, bedeutet Abs 2e genau einen Monat, Abs 2f
+  bis zur „jedenfalls“-Schwelle mindestens drei Monate, darüber mindestens sechs (`erstmalig_dauer_gdw`,
+  `z3_immer_abs2f`).
+* **Mehr Tempo, nie kürzer (`schneller_nie_kuerzer`):** Unter Annahme 4, ohne Alkoholdelikt und ohne
+  frühere Übertretung nach § 7 Abs 3 Z 3 macht eine größere Überschreitung die ausgesprochene Entziehung bei gleicher Prognose
   nie kürzer; ebenso eine Vorgeschichte nach Z 4 (`vorgeschichte_nie_kuerzer`) und die technische Messung
   (`messung_nie_kuerzer`). Mit früherer Übertretung nach Z 3 lässt sich der Vergleich im Modell nicht
   ziehen, weil § 26 die Wiederholung nicht regelt (`wiederholung_z3_grenze_des_modells`).
 * **Unter 81 bzw. 91 km/h entscheiden die Umstände (`geschwindigkeit_allein_entscheidet_nicht`):** Die
   „jedenfalls“-Schwelle der Z 3 lit a ist keine Untergrenze (Lesart nach dem „insbesondere“ im Wortlaut,
   VwGH 2005/11/0023, Ra 2018/11/0187 und Ra 2024/11/0062, siehe Rechtsprechung). Bei erstmaliger
-  Übertretung ohne Alkohol bleibt für jede Überschreitung bis dorthin offen, ob es einen Monat (oder keine Entziehung) oder mindestens
-  sechs Monate gibt; die Geschwindigkeit allein entscheidet es nicht. 50 km/h zu schnell im Ortsgebiet
+  Übertretung ohne Alkohol bleibt für jede Überschreitung von mindestens 1 km/h bis dorthin offen, ob es
+  keine Entziehung, einen Monat oder mindestens drei Monate (ohne Umstände nach Z 3) oder mindestens sechs
+  Monate (mit ihnen) gibt; die Geschwindigkeit allein entscheidet es nicht. 50 km/h zu schnell im Ortsgebiet
   bei Hauseinfahrten und parkenden Autos ergab beim VwGH Z 3 (`anwendung_vwgh_2002_11_0135`).
 
 **Annahmen:** (1) Zwischen § 99 Abs 2d, 2e und 2f StVO verdrängt im Modell die höhere Stufe die
@@ -379,7 +384,9 @@ theorem strafstufe_grenzen_ausserhalb (s : Strassenart) (h : s.imOrtsgebiet = fa
 
 /-- § 7 Abs 3 Z 4, § 26 Abs 3 Z 1 und 2, § 7 Abs 3 Z 3 lit a mit § 26 Abs 2a FSG im Ortsgebiet, erstmalig und
     technisch gemessen: 40 und 41 km/h (keine Entziehung, ein Monat), 60 und 61 (ein Monat, mindestens drei),
-    80 und 81 (mindestens drei, mindestens sechs). Ohne technisches Hilfsmittel erst ab 81 km/h. -/
+    80 und 81 (mindestens drei, mindestens sechs). Ohne technisches Hilfsmittel nach `entziehung` (Annahme 4:
+    keine Umstände nach § 7 Abs 3 Z 3) erst ab 81 km/h; mit solchen Umständen auch darunter, siehe
+    `anwendung_vwgh_2002_11_0135`. -/
 theorem entziehung_grenzen_ortsgebiet :
     entziehung .ortsgebiet 40 {} = .keineBestimmteTatsache ∧
     entziehung .ortsgebiet 41 {} = .dauer (.fix 1) ∧
@@ -392,7 +399,7 @@ theorem entziehung_grenzen_ortsgebiet :
   decide
 
 /-- Dieselben Grenzen außerhalb des Ortsgebiets (Autobahn und übrige Freilandstraße): 50 und 51, 70 und 71,
-    90 und 91 km/h; ohne technisches Hilfsmittel erst ab 91 km/h. -/
+    90 und 91 km/h; ohne technisches Hilfsmittel nach `entziehung` (Annahme 4) erst ab 91 km/h. -/
 theorem entziehung_grenzen_ausserhalb (s : Strassenart) (h : s.imOrtsgebiet = false) :
     entziehung s 50 {} = .keineBestimmteTatsache ∧
     entziehung s 51 {} = .dauer (.fix 1) ∧
@@ -450,7 +457,9 @@ theorem keine_strafstufe_gdw (s : Strassenart) (u : Nat) :
 
 /-- **Satz (Gleichlauf):** Leitet das Modell aus der Geschwindigkeit eine Entziehung ab (oder verweist es auf die
     Alkoholregel), so liegt immer zugleich eine Übertretung nach § 99 Abs 2e oder 2f StVO vor, für jede
-    Überschreitung und alle Umstände. Grund: Die Schwellen des § 7 Abs 3 Z 4 FSG sind die des § 99 Abs 2e StVO,
+    Überschreitung und alle Felder von `Umstaende`. Das gilt für `entziehung`, also unter Annahme 4 (keine
+    Umstände nach § 7 Abs 3 Z 3 FSG unterhalb der „jedenfalls“-Schwelle); mit der Wertung `ja` gibt
+    `entziehungMitWertung` auch bei § 99 Abs 2d StVO eine Entziehung. Grund: Die Schwellen des § 7 Abs 3 Z 4 FSG sind die des § 99 Abs 2e StVO,
     die „jedenfalls“-Schwellen der Z 3 lit a (80 und 90 km/h) liegen darüber. -/
 theorem entziehung_nur_mit_abs2e (s : Strassenart) (u : Nat) (umst : Umstaende)
     (h : entziehung s u umst ≠ .keineBestimmteTatsache) : 3 ≤ (strafstufe s u).rang := by
@@ -460,8 +469,8 @@ theorem entziehung_nur_mit_abs2e (s : Strassenart) (u : Nat) (umst : Umstaende)
   exact h (unter_schwelle_keine_entziehung s u umst (by omega))
 
 /-- **Satz (Gleichlauf, technisch gemessen):** Ist die Überschreitung mit einem technischen Hilfsmittel
-    festgestellt, folgt aus der Geschwindigkeit genau dann eine Entziehung (oder der Verweis auf die
-    Alkoholregel), wenn die Strafe nach § 99 Abs 2e oder 2f StVO zu bemessen ist. -/
+    festgestellt, folgt aus der Geschwindigkeit nach `entziehung` (Annahme 4) genau dann eine Entziehung (oder
+    der Verweis auf die Alkoholregel), wenn die Strafe nach § 99 Abs 2e oder 2f StVO zu bemessen ist. -/
 theorem gemessen_entziehung_gdw (s : Strassenart) (u : Nat) (umst : Umstaende)
     (ht : umst.technischGemessen = true) :
     entziehung s u umst ≠ .keineBestimmteTatsache ↔ 3 ≤ (strafstufe s u).rang := by
@@ -482,7 +491,7 @@ theorem z3_immer_abs2f (s : Strassenart) (u : Nat) (h : schwelleZ3 s < u) : stra
   rw [strafstufe_abs2f_gdw]
   cases s <;> simp [schwelleZ3, schwelle2f, Strassenart.imOrtsgebiet] at h ⊢ <;> omega
 
-/-- **Satz (erstmalig, technisch gemessen, ohne Alkohol):** Ein Monat Entziehung (§ 26 Abs 3 Z 1 FSG) genau dann,
+/-- **Satz (erstmalig, technisch gemessen, ohne Alkohol, unter Annahme 4):** Ein Monat Entziehung (§ 26 Abs 3 Z 1 FSG) genau dann,
     wenn die Strafe nach § 99 Abs 2e StVO zu bemessen ist; mindestens drei Monate (§ 26 Abs 3 Z 2) genau dann,
     wenn § 99 Abs 2f StVO gilt und die „jedenfalls“-Schwelle der Z 3 lit a nicht überschritten ist; mindestens
     sechs Monate (§ 26 Abs 2a) genau oberhalb dieser Schwelle. -/
@@ -526,7 +535,8 @@ private theorem monate_eq (s : Strassenart) (u : Nat) (umst : Umstaende) (p : Na
     cases t <;> rcases f4 with _ | ⟨_ | _⟩ <;>
     simp [entziehung, stufenMonate, ausgesprocheneMonate, ausgesprocheneDauer, h1, h2, h3]
 
-/-- **Satz (mehr Tempo, nie kürzer):** Ohne Alkoholdelikt und ohne frühere Übertretung nach § 7 Abs 3 Z 3 FSG
+/-- **Satz (mehr Tempo, nie kürzer):** Für `entziehung`, also unter Annahme 4 (keine Umstände nach § 7 Abs 3 Z 3
+    unterhalb der „jedenfalls“-Schwelle): Ohne Alkoholdelikt und ohne frühere Übertretung nach § 7 Abs 3 Z 3 FSG
     binnen vier Jahren führt eine größere Überschreitung bei gleicher Straßenart, gleichen Umständen und gleicher
     Prognose der Behörde nie zu einer kürzeren ausgesprochenen Entziehung, für jede Überschreitung und jede
     Prognose. Beide Ergebnisse sind bestimmt (`some`). Die Voraussetzungen sind nötig: siehe
@@ -554,7 +564,7 @@ theorem wiederholung_z3_grenze_des_modells :
     ausgesprocheneMonate (entziehung .ortsgebiet 81 { fruehereZ3BinnenVierJahren := true }) 0 = none := by
   decide
 
-/-- **Satz (Vorgeschichte, nie kürzer):** Eine frühere Übertretung nach § 7 Abs 3 Z 4 FSG binnen vier Jahren
+/-- **Satz (Vorgeschichte, nie kürzer, unter Annahme 4):** Eine frühere Übertretung nach § 7 Abs 3 Z 4 FSG binnen vier Jahren
     (§ 26 Abs 3 Satz 2) verlängert die ausgesprochene Entziehung oder lässt sie gleich, eine frühere qualifizierte
     (Z 2) noch einmal; für jede Straßenart, Überschreitung, Messung und Prognose, ohne Alkoholdelikt und ohne
     frühere Übertretung nach Z 3. -/
@@ -569,7 +579,7 @@ theorem vorgeschichte_nie_kuerzer (s : Strassenart) (u p : Nat) (t : Bool) :
   refine ⟨_, _, _, monate_eq _ _ _ p rfl rfl, monate_eq _ _ _ p rfl rfl, monate_eq _ _ _ p rfl rfl, ?_⟩
   cases t <;> simp only [stufenMonate] <;> (repeat' split) <;> simp_all <;> omega
 
-/-- **Satz (Messung):** Eine Messung mit technischem Hilfsmittel macht die ausgesprochene Entziehung nie kürzer als
+/-- **Satz (Messung, unter Annahme 4):** Eine Messung mit technischem Hilfsmittel macht die ausgesprochene Entziehung nie kürzer als
     ohne; für jede Straßenart, Überschreitung, Vorgeschichte nach Z 4 und Prognose, ohne Alkoholdelikt und ohne
     frühere Übertretung nach Z 3. -/
 theorem messung_nie_kuerzer (s : Strassenart) (u p : Nat) (f : Option Bool) :
@@ -612,7 +622,9 @@ inductive ErgebnisMitWertung where
     samt ihren Umständen) eine Übertretung nach § 7 Abs 3 Z 3 FSG (besonders gefährliche Verhältnisse oder
     besondere Rücksichtslosigkeit)? Über der „jedenfalls“-Schwelle der Z 3 lit a ist das Gesetz selbst
     entschieden und die Wertung ohne Bedeutung; darunter gilt bei `ja` § 26 Abs 2a, bei `nein` das Modell
-    `entziehung`, bei `offen` beides als `ErgebnisMitWertung.offen`, wenn es sich unterscheidet. -/
+    `entziehung`, bei `offen` beides als `ErgebnisMitWertung.offen`, wenn es sich unterscheidet. Ohne
+    Überschreitung (`u = 0`) kann die Wertung nur ein anderes Verhalten betreffen (etwa § 20 Abs 1 StVO, nicht
+    modelliert); `geschwindigkeit_allein_entscheidet_nicht` setzt daher `0 < u` voraus. -/
 def entziehungMitWertung (s : Strassenart) (u : Nat) (umst : Umstaende) (z3 : Wertung) :
     ErgebnisMitWertung :=
   if schwelleZ3 s < u then .fest (entziehung s u umst)
@@ -628,7 +640,8 @@ theorem ueber_jedenfalls_wie_z3 (s : Strassenart) (u : Nat) (umst : Umstaende) (
     entziehung s u umst = entziehungZ3 umst := by
   simp [entziehung, entziehungZ3, h]
 
-/-- **Satz:** Über der „jedenfalls“-Schwelle ist die Wertung gleichgültig („jedenfalls“), für jede Wertung. -/
+/-- Ausgewiesen (folgt aus der Definition): Über der „jedenfalls“-Schwelle ist die Wertung gleichgültig
+    („jedenfalls“), für jede Wertung. -/
 theorem wertung_gleichgueltig_ueber_jedenfalls (s : Strassenart) (u : Nat) (umst : Umstaende) (w : Wertung)
     (h : schwelleZ3 s < u) : entziehungMitWertung s u umst w = .fest (entziehung s u umst) := by
   simp [entziehungMitWertung, h]
@@ -656,10 +669,10 @@ theorem offen_fest_bleibt (s : Strassenart) (u : Nat) (umst : Umstaende) (e : En
     Der Rechtssatz betrifft die Fassung vor der Novelle 2010, nach VwGH Ra 2018/11/0187 gilt er weiter; dass
     er auch unter der heutigen „jedenfalls“-Schwelle gilt, ist Lesart (VwGH Ra 2024/11/0062: Aufzählung
     „bloß demonstrativ“, siehe Dateikopf). Im Modell: Bei erstmaliger
-    Übertretung ohne Alkohol bleibt das Ergebnis für jede Überschreitung bis 80 km/h (Ortsgebiet) bzw. 90 km/h
-    (außerhalb) offen, gleich wie gemessen wurde; die Geschwindigkeit allein entscheidet es nicht. -/
+    Übertretung ohne Alkohol bleibt das Ergebnis für jede Überschreitung von 1 bis 80 km/h (Ortsgebiet) bzw. 90
+    km/h (außerhalb) offen, gleich wie gemessen wurde; die Geschwindigkeit allein entscheidet es nicht. -/
 theorem geschwindigkeit_allein_entscheidet_nicht (s : Strassenart) (u : Nat) (t : Bool)
-    (h : u ≤ schwelleZ3 s) :
+    (_hu : 0 < u) (h : u ≤ schwelleZ3 s) :
     entziehungMitWertung s u { technischGemessen := t } .offen =
       .offen (entziehung s u { technischGemessen := t }) (.dauer (.mindestens 6)) := by
   have hz : ¬ schwelleZ3 s < u := by omega
@@ -676,7 +689,7 @@ theorem geschwindigkeit_allein_entscheidet_nicht (s : Strassenart) (u : Nat) (t 
   simp only [entziehungMitWertung, hz, ↓reduceIte, entziehungZ3, Bool.false_eq_true]
   simp [hne]
 
-/-- Anwendung von VwGH 2002/11/0135 (23. März 2004, zur Fassung `NOR40030439`, historisch): Im Ortsgebiet „rund
+/-- Anwendung von VwGH 2002/11/0135 (23. März 2004; am Tag der Entscheidung hatte Z 3 noch keine „jedenfalls“-Schwelle, siehe Dateikopf): Im Ortsgebiet „rund
     die doppelte der im Ortsgebiet zulässigen“ Geschwindigkeit, also etwa 50 km/h zu schnell, mit gefährlichen
     Umständen (Hauseinfahrten, abgestellte Fahrzeuge, verminderte Aufmerksamkeit). Nach heutigem Recht: mit der
     Wertung `ja` mindestens sechs Monate (§ 26 Abs 2a), mit `nein` und technischer Messung ein Monat (§ 26 Abs 3
@@ -690,9 +703,11 @@ theorem anwendung_vwgh_2002_11_0135 :
   decide
 
 /-- Anwendung von VwGH 2005/11/0023 (23. Jänner 2007): 53 km/h zu schnell, durch Nachfahren mit geeichtem
-    Tachometer „somit unter Verwendung technischer Hilfsmittel festgestellt“, Dämmerung allein kein Umstand nach
-    Z 3 (Wertung `nein`). Nach heutigem § 26 Abs 3 Z 1 FSG ein Monat, im Ortsgebiet wie außerhalb (die
-    Rechtssatzfassung nennt die Straßenart nicht). Mit einer früheren Übertretung nach Z 3 binnen vier Jahren
+    Tachometer „somit unter Verwendung technischer Hilfsmittel festgestellt“. Die Behörde hatte für Z 3 nur die
+    Dämmerung angeführt; der Rechtssatz entscheidet die Wertung nicht, sondern rechnet bedingt: Wären die
+    Voraussetzungen der Z 3 nicht erfüllt, wäre das Verhalten „gegebenenfalls nur unter § 7 Abs. 3 Z. 4 FSG
+    1997 zu subsumieren“. Diese Bedingung ist hier die Wertung `nein`. Nach heutigem § 26 Abs 3 Z 1 FSG dann
+    ein Monat, im Ortsgebiet wie außerhalb (die Rechtssatzfassung nennt die Straßenart nicht). Mit einer früheren Übertretung nach Z 3 binnen vier Jahren
     bleibt es bei der Wertung `nein` beim Monat, mit Alkoholdelikt gilt die Alkoholregel. -/
 theorem anwendung_vwgh_2005_11_0023 (s : Strassenart) :
     entziehungMitWertung s 53 {} .nein = .fest (.dauer (.fix 1)) ∧
