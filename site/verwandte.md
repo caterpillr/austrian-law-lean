@@ -283,15 +283,24 @@ dass jede Aussage am Wortlaut oder an einer Entscheidung belegt ist.
   Typen und Regeln in klassischer Logik (`DECIDE … MEANS … UNLESS`), Pflichten und Rechte mit Fristen und Folgen
   (`PARTY … MUST/MAY/SHANT … WITHIN … HENCE/LEST`, Endzustände erfüllt oder verletzt, `#TRACE` über eine Ereignisliste),
   Direktiven (`#EVAL`, `#CHECK`, `#ASSERT`), Bibliotheken für Datum, Währung und Verträge sowie Werkzeuge (Web-IDE, VS Code,
-  Bereitstellung als API oder MCP-Server, eine KI, die Prosa in L4 übersetzt). Gelesen wurden nur die Referenzseiten
-  (als Zusammenfassung abgerufen), nicht der Quellcode. Ein Beweis- oder Solver-Verfahren, eine Behandlung von Wertungen und
-  Ermessen, kodierte Gesetze und der Sprachraum stehen auf den gelesenen Seiten nicht; ob es sie gibt, haben wir nicht geprüft.
-  **Unterschied:** L4 ist eine eigene Sprache mit Auswertung; dieses Projekt schreibt in Lean 4 und lässt den Kernel Sätze über
-  alle Eingaben beweisen, mit Dreiwertigkeit (ja, nein, offen) für Wertungen und mit Normtexten und Rechtssätzen aus dem RIS.
-  Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den Lean-Code, und Lean lässt
-  sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone (Partei, Handlung,
-  Frist, Folge, Ausgang erfüllt, verletzt oder offen) können wir in Lean selbst bauen, mit Beweisen über Eindeutigkeit und
-  Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen wäre eine eigene Seite.
+  Bereitstellung als API oder MCP-Server, eine KI, die Prosa in L4 übersetzt). Gelesen wurden die Referenzseiten (als
+  Zusammenfassung abgerufen) und die Anleitung [Proving assertions](https://legalese.com/l4/tutorials/getting-started/proving-assertions),
+  nicht der Quellcode. **Beweisen:** `l4 prove` übergibt jede `#ASSERT` an einen SMT-Solver (z3, bei Zeitüberschreitung cvc5) und
+  prüft sie „at every input there is“; bei einer Widerlegung gibt es ein Gegenbeispiel, das der Auswerter bestätigt, bei einem
+  Beweis läuft der Auswerter an bis zu 64 Stichproben mit („the solver's answer … proves“). Im Umfang sind Wahrheitswerte, Zahlen (exakt),
+  Records, Auswahltypen und Fallunterscheidungen; **nicht** unterstützt sind Datumsangaben, Listen, Text, Rekursion und die
+  Pflichten-Schicht (Ergebnis „undecided, out of fragment“). Wertungen und Ermessen sind auf den gelesenen Seiten nicht behandelt,
+  kodierte Gesetze und der Sprachraum stehen dort nicht.
+  **Unterschied:** L4 ist eine eigene Sprache, deren Aussagen ein Solver automatisch prüft; das ist für Juristen bequem, weil kein
+  Beweis geschrieben werden muss. Dieses Projekt schreibt in Lean 4 und lässt den Kernel prüfen: Das Ergebnis hängt an einer
+  kleinen, unabhängig geprüften Basis statt am Solver, und es reicht über das Fragment hinaus (Daten und Fristen, Listen,
+  Rekursion, Induktion). Dafür schreibt hier ein Agent oder Mensch den Beweis; Lean hat Automatik (`decide`, `omega`), aber keine
+  vollautomatische Prüfung wie ein SMT-Solver. Dreiwertigkeit (ja, nein, offen) für Wertungen und Normtexte und Rechtssätze aus
+  dem RIS kommen nur hier vor. Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den
+  Lean-Code, und Lean lässt sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone
+  (Partei, Handlung, Frist, Folge, Ausgang erfüllt, verletzt oder offen) bauen wir in Lean selbst, mit Beweisen über Eindeutigkeit
+  und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen wird eine eigene Seite. Der Solver-Ansatz zeigt, was wir
+  zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa `plausible` oder `decide` über endliche Bereiche).
 - [lexifina/global-law](https://github.com/lexifina/global-law): Dach der US-Arbeit, mit einem Lean-Modell für
   Gesetzesänderungen über die Zeit und Beweisen zu toten Verweisen.
 - Im Paper zitiert, ohne eigenes Repository: das britische Staatsangehörigkeitsgesetz als Logikprogramm (Sergot u. a.,
