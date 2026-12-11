@@ -76,8 +76,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Element hierbei ist, dass die Erwerbstätigkeit zur Aufnahme (oder Intensivierung) des Schulbesuchs aufgegeben
   werden muss.“ Wer aus gesundheitlichen Gründen schon über ein Jahr vor dem Schulbesuch aufgehört hat, fällt nicht
   unter § 3 Abs 6. Im Modell ist der Zweck der Aufgabe deshalb ein eigenes Merkmal (`zurAufnahmeDesSchulbesuchs`).
-* Abfragen: `ris.py judikatur "SchBeihG 1983 §2" --gericht Vwgh` (11 Treffer, alle zur Bedürftigkeit und zu
-  älteren Fassungen), `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §11"` beim VwGH (0 Treffer), Volltext
+* Abfragen: `ris.py judikatur "SchBeihG 1983 §2" --gericht Vwgh` (11 Treffer zu älteren Fassungen, zehn zur
+  Bedürftigkeit nach § 2 Abs 1 Z 1, einer, 96/10/0108, zu § 2 Abs 1 Z 3 alter Fassung), `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §11"` beim VwGH (0 Treffer), Volltext
   „Schülerbeihilfengesetz“ beim VwGH (2 Treffer, 98/10/0380).
 
 ## Befunde
@@ -90,8 +90,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   betreut hat. Ohne Selbsterhalt bleibt sie bei 35 Jahren, auch mit Kindern (`kinder_ohne_selbsterhalt`).
 * **Der Ehegatte muss selbst aufgeben (`vwgh_ehegatte_muss_selbst_aufgeben`):** Gibt nur die Schülerin ihren Beruf
   auf, zählen die Einkünfte ihres Ehemanns weiter (VwGH 98/10/0380, Rechtsprechungssatz).
-* **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`):** Für jeden Fall gilt: ohne
-  Heimbeihilfe keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
+* **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`, ausgewiesen):** ohne Heimbeihilfe
+  keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
+* **§ 1a Z 3 fängt auf (`z3_faengt_auf`):** Wer nach Z 2 nicht berechtigt ist, kann es über einen Elternteil sein,
+  der fünf Jahre in Österreich einkommensteuerpflichtig war.
 
 **Annahmen (Lesarten):** (1) Alter und Zeiten in ganzen Monaten; die Altersgrenze gilt als eingehalten, wenn das
 Alter bei Beginn des Schulbesuchs in vollendeten Monaten unter der Grenze liegt. Die Hälfte der Pflegezeit nach
@@ -105,9 +107,28 @@ Eingabe aus der Rechnung in `SchBG/Hoehe.lean`, die Zumutbarkeit des Schulwegs (
   Halb- und Vollwaisen beim Wohnort (§ 11 Abs 1 letzter Satz).
 * Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
   Zivildienst: Eingaben.
-* § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`.
+* § 1a Z 2 („soweit es sich aus diesen Übereinkommen ergibt“): Eingabe als `Wertung`; Z 3 als Tatsache.
 * Verfahren (§§ 13 bis 16), Rückzahlung (§ 21), Strafbestimmung (§ 23), außerordentliche Unterstützung (§ 20a,
   Privatwirtschaftsverwaltung, kein Anspruch).
+
+## Spannungen
+
+### Einkünfte des Ehegatten zählen, solange nur die Schülerin den Beruf aufgibt
+**Art:** Höchstgericht
+
+**Wortlaut:** § 3 Abs 6 Satz 1 SchBG „Einkünfte aus Erwerbstätigkeit eines Schülers sowie seines Ehegatten oder
+eingetragenen Partners sind zur Beurteilung der Bedürftigkeit nicht heranzuziehen, wenn vor der ersten Zuerkennung
+von Schul- oder Heimbeihilfe (einschließlich Fahrtkostenbeihilfe) die Berufstätigkeit zur Aufnahme oder
+Intensivierung des Schulbesuches für mindestens ein Jahr aufgegeben wurde.“ (`NOR40173383`); der Satz sagt nicht,
+wessen Berufstätigkeit aufgegeben sein muss.
+
+**Rechtsprechung:** VwGH 18. 1. 1999, 98/10/0380 (zur gleichlautenden Fassung BGBl. Nr. 640/1994): „Vielmehr sind
+die Einkünfte aus der Erwerbstätigkeit des Ehegatten nur dann nicht zur Beurteilung der Bedürftigkeit
+heranzuziehen, wenn (auch) der Ehegatte die Berufstätigkeit aufgegeben hat“.
+
+**Modell:** folgt dem VwGH (`einkuenfteZaehlen`). Die Lesart, nach der die Aufgabe durch die Schülerin beide
+Einkünfte ausnimmt (`einkuenfteNachSchuelerAufgabe`), gibt im Beispiel ein anderes Ergebnis:
+`wortlautlesart_und_vwgh_verschieden`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -126,25 +147,40 @@ inductive Stellung where
   | ewrOderEu (ergibtSichAusUebereinkommen : Wertung)
   /-- Z 2: Drittstaatsangehöriger, soweit es sich aus den Übereinkommen ergibt (Wertung). -/
   | drittstaatUebereinkommen (ergibtSich : Wertung)
-  /-- Z 3: sonst; elternteilFuenfJahre: ein Elternteil mindestens fünf Jahre in Österreich
-      einkommensteuerpflichtig mit Mittelpunkt der Lebensbeziehungen hier (Tatsache). -/
-  | sonst (elternteilFuenfJahre : Bool)
+  /-- weder Z 1 noch Z 2 noch Z 4 (für Z 3 siehe `anspruchsberechtigt`) -/
+  | sonst
   /-- Z 4: Flüchtling im Sinne der Genfer Flüchtlingskonvention. -/
   | fluechtling
   deriving DecidableEq, Repr
 
-/-- § 1a: anspruchsberechtigt (`ja`, `nein` oder `offen`, wo die Übereinkommen entscheiden). -/
-def anspruchsberechtigt : Stellung → Wertung
+/-- Wahr wird `ja`, falsch `nein`. -/
+def ausBool (b : Bool) : Wertung := if b then .ja else .nein
+
+/-- § 1a: anspruchsberechtigt (`ja`, `nein` oder `offen`, wo die Übereinkommen entscheiden). Z 3 gilt für jeden,
+    den Z 1 und 2 nicht erfassen: Ergibt sich nach Z 2 nichts, entscheidet elternteilFuenfJahre (ein Elternteil
+    mindestens fünf Jahre in Österreich einkommensteuerpflichtig, mit Mittelpunkt der Lebensbeziehungen hier;
+    Tatsache). Lesart: Flüchtlinge (Z 4) brauchen Z 3 nicht. -/
+def anspruchsberechtigt (s : Stellung) (elternteilFuenfJahre : Bool) : Wertung :=
+  match s with
   | .oesterreicher => .ja
-  | .ewrOderEu w => w
-  | .drittstaatUebereinkommen w => w
-  | .sonst b => if b then .ja else .nein
+  | .ewrOderEu w => Wertung.oder w (ausBool elternteilFuenfJahre)
+  | .drittstaatUebereinkommen w => Wertung.oder w (ausBool elternteilFuenfJahre)
+  | .sonst => ausBool elternteilFuenfJahre
   | .fluechtling => .ja
 
 /-- Jeder Ausgang von `anspruchsberechtigt`. -/
 theorem anspruchsberechtigt_ausgaenge :
-    anspruchsberechtigt .oesterreicher = .ja ∧ anspruchsberechtigt (.sonst false) = .nein ∧
-    anspruchsberechtigt (.ewrOderEu .offen) = .offen ∧ anspruchsberechtigt .fluechtling = .ja := by decide
+    anspruchsberechtigt .oesterreicher false = .ja ∧ anspruchsberechtigt .sonst false = .nein ∧
+    anspruchsberechtigt (.ewrOderEu .offen) false = .offen ∧ anspruchsberechtigt .fluechtling false = .ja := by
+  decide
+
+/-- § 1a Z 3 fängt auf, was Z 2 nicht trägt: Ein Drittstaatsangehöriger, für den sich aus den Übereinkommen nichts
+    ergibt, ist anspruchsberechtigt, wenn ein Elternteil fünf Jahre hier einkommensteuerpflichtig war; sonst nicht.
+    Bleibt Z 2 offen, entscheidet Z 3 mit `ja` schon allein. -/
+theorem z3_faengt_auf :
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) true = .ja ∧
+    anspruchsberechtigt (.drittstaatUebereinkommen .nein) false = .nein ∧
+    anspruchsberechtigt (.ewrOderEu .offen) true = .ja := by decide
 
 /-! ## Schulart und Schulstufe (§ 9 Abs 1, § 11 Abs 1) -/
 
@@ -279,13 +315,16 @@ structure Aufgabe where
 def ausserBetracht (a : Aufgabe) : Bool :=
   a.aufgegeben && a.zurAufnahmeDesSchulbesuchs && a.mindestensEinJahr
 
-/-- § 3 Abs 6 Satz 1 in der Lesart des VwGH 98/10/0380: Erwerbseinkünfte des Schülers und des Ehegatten werden je
-    für sich nach der Aufgabe **dieser** Person beurteilt. Ergebnis: (Schüler zählt, Ehegatte zählt). -/
+/-- § 3 Abs 6 Satz 1: Ergebnis (Einkünfte des Schülers zählen, Einkünfte des Ehegatten zählen). Für den Ehegatten
+    folgt das Modell VwGH 98/10/0380: seine Einkünfte bleiben „nur dann“ außer Betracht, wenn „(auch) der Ehegatte“
+    aufgegeben hat. Dass dafür seine eigene Aufgabe auch genügt und dass beim Schüler nur seine eigene Aufgabe
+    zählt (je für sich), ist eine **Lesart**; der Rechtssatz nennt nur die notwendige Bedingung. -/
 def einkuenfteZaehlen (schueler ehegatte : Aufgabe) : Bool × Bool :=
   (!ausserBetracht schueler, !ausserBetracht ehegatte)
 
 /-- **Rechtsprechungssatz (VwGH 18. 1. 1999, 98/10/0380, ECLI:AT:VWGH:1999:1998100380.X01):** Für jede Aufgabe
-    durch die Schülerin gilt: Hat der Ehegatte seine Berufstätigkeit nicht aufgegeben, zählen seine Einkünfte. -/
+    durch die Schülerin gilt: Hat der Ehegatte seine Berufstätigkeit nicht aufgegeben, zählen seine Einkünfte. Der
+    Beweis entfaltet nur `einkuenfteZaehlen` (*ausgewiesen*); die Aussage selbst stammt aus dem Rechtssatz. -/
 theorem vwgh_ehegatte_muss_selbst_aufgeben (schueler ehegatte : Aufgabe) (h : ehegatte.aufgegeben = false) :
     (einkuenfteZaehlen schueler ehegatte).2 = true := by
   simp [einkuenfteZaehlen, ausserBetracht, h]
@@ -301,11 +340,23 @@ theorem ehegatte_beispiel :
 theorem aufgabe_ohne_schulzweck : einkuenfteZaehlen ⟨true, false, true⟩ ⟨false, false, false⟩ = (true, true) := by
   decide
 
+/-- Die vom VwGH verworfene Lesart des § 3 Abs 6 Satz 1: Die Aufgabe durch den Schüler nimmt die Erwerbseinkünfte
+    beider aus. -/
+def einkuenfteNachSchuelerAufgabe (schueler : Aufgabe) : Bool × Bool :=
+  (!ausserBetracht schueler, !ausserBetracht schueler)
+
+/-- Spannung: Gibt nur die Schülerin auf, zählt der Ehemann nach dem VwGH, nach der anderen Lesart nicht. -/
+theorem wortlautlesart_und_vwgh_verschieden :
+    einkuenfteZaehlen ⟨true, true, true⟩ ⟨false, false, false⟩ ≠
+      einkuenfteNachSchuelerAufgabe ⟨true, true, true⟩ := by decide
+
 /-! ## Gesamtprüfung dem Grunde nach -/
 
 /-- Angaben für den Anspruch dem Grunde nach. -/
 structure Antrag where
   stellung : Stellung
+  /-- § 1a Z 3: ein Elternteil fünf Jahre in Österreich einkommensteuerpflichtig (Tatsache). -/
+  elternteilFuenfJahre : Bool
   schulart : Schulart
   schulstufe : Nat
   ordentlicherSchueler : Bool
@@ -325,26 +376,23 @@ structure Grund where
   fahrtkostenbeihilfe : Wertung
   deriving DecidableEq, Repr
 
-/-- Wahr wird `ja`, falsch `nein`. -/
-def ausBool (b : Bool) : Wertung := if b then .ja else .nein
-
 /-- §§ 1a, 2, 9 Abs 1, 11 Abs 1, 11a Abs 1: Anspruch dem Grunde nach. -/
 def grund (a : Antrag) : Grund :=
-  let gemeinsam := Wertung.und (anspruchsberechtigt a.stellung)
+  let gemeinsam := Wertung.und (anspruchsberechtigt a.stellung a.elternteilFuenfJahre)
     (ausBool (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter && a.beduerftig))
   let heim := Wertung.und gemeinsam (Wertung.und (ausBool (schuleFuerHeimbeihilfe a.schulart a.schulstufe)) a.auswaerts)
   { schulbeihilfe := Wertung.und gemeinsam (ausBool (schuleFuerSchulbeihilfe a.schulart a.schulstufe))
     heimbeihilfe := heim
     fahrtkostenbeihilfe := heim }
 
-/-- **Satz:** Für jeden Antrag gilt: Die Fahrtkostenbeihilfe steht genau dann zu, wenn die Heimbeihilfe zusteht
-    (§ 11a Abs 1 „Bezieher von Heimbeihilfen“); ohne Heimbeihilfe keine Fahrtkostenbeihilfe. -/
+/-- **Satz (ausgewiesen, entfaltet `grund`):** Für jeden Antrag gilt: Die Fahrtkostenbeihilfe steht dem Grunde
+    nach genau dann zu, wenn die Heimbeihilfe zusteht (§ 11a Abs 1 „Bezieher von Heimbeihilfen“). -/
 theorem fahrtkosten_nur_mit_heim (a : Antrag) : (grund a).fahrtkostenbeihilfe = (grund a).heimbeihilfe := rfl
 
 /-- Beispiel: Schülerin, 15 Jahre, 9. Schulstufe einer HAK, auswärts, bedürftig: Heimbeihilfe ja, Schulbeihilfe
     nein. In der 10. Schulstufe beides. -/
 def hakSchuelerin (stufe : Nat) : Antrag :=
-  { stellung := .oesterreicher, schulart := .mittlereOderHoehere, schulstufe := stufe,
+  { stellung := .oesterreicher, elternteilFuenfJahre := false, schulart := .mittlereOderHoehere, schulstufe := stufe,
     ordentlicherSchueler := true, auswaerts := .ja, alter := ⟨15 * 12, false, 0, 0⟩, beduerftig := true }
 
 theorem hak_neunte_und_zehnte :
