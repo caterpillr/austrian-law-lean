@@ -5,7 +5,7 @@ import AustrianLawLean.SchBG.Hoehe
 # Schülerbeihilfe: Anspruch dem Grunde nach (§§ 1, 1a, 2, 3, 9, 11, 11a, 14 SchBG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, Schülerbeihilfengesetz 1983, BGBl. Nr. 455/1983
-(Gesetzesnummer `10009531`). Art. II § 1 (`NOR12128485`), § 1a (`NOR40202727`), § 2 (`NOR40153546`), § 3
+(Gesetzesnummer `10009531`). Art. II § 1 (`NOR12128485`), § 1a (`NOR40202727`), § 1b (`NOR40197035`), § 2 (`NOR40153546`), § 3
 (`NOR40173383`), § 9 (`NOR40247490`), § 11 (`NOR40247492`), § 11a (`NOR40247493`), § 14 (`NOR40153551`).
 Historisch zum Vergleich: § 3 in der Fassung BGBl. Nr. 640/1994 (`NOR12125568`, Fassung vom 1. Juni 1998).
 
@@ -20,6 +20,12 @@ Zitate:
   Anwendungsbereich der Z 1 und 2 erfasste Schüler, wenn zumindest ein Elternteil in Österreich durch wenigstens
   fünf Jahre einkommensteuerpflichtig war und in Österreich den Mittelpunkt seiner Lebensbeziehungen hatte, und 4.
   Flüchtlinge im Sinne des Artikels 1 des Abkommens über die Rechtsstellung der Flüchtlinge“ […]
+* **§ 1b Abs 4 SchBG:** „Schüler, die nur wegen mangelnder Kenntnis der Unterrichtssprache (§ 3 Abs. 1 lit. b
+  des Schulunterrichtsgesetzes, BGBl. Nr. 472/1986, oder gleichartige Bestimmung) oder wegen Zulassung zur
+  Ablegung einer Einstufungsprüfung (§ 3 Abs. 6 des Schulunterrichtsgesetzes oder gleichartige Bestimmung) oder
+  wegen der Zulassung zur Ablegung einer Aufnahmsprüfung (§ 29 Abs. 5 des Schulunterrichtsgesetzes oder
+  gleichartige Bestimmung) als außerordentliche Schüler aufgenommen wurden, sind ordentlichen Schülern
+  gleichgestellt.“
 * **§ 2 SchBG:** „Voraussetzung für die Gewährung von Schulbeihilfen und Heimbeihilfen (einschließlich
   Fahrtkostenbeihilfen) ist außer den in §§ 1a, 9, 11 und 11a genannten Bedingungen, dass der Schüler 1. bedürftig
   ist und 2. den Schulbesuch, für den Schülerbeihilfe beantragt wird, vor Vollendung des 35. Lebensjahres begonnen
@@ -120,6 +126,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   geltende Fassung Anwendung). Der Lean-Satz entfaltet nur die Umsetzung in `einkuenfteZaehlen` (ausgewiesen).
 * **Fahrtkostenbeihilfe nur mit Heimbeihilfe (`fahrtkosten_nur_mit_heim`, ausgewiesen):** ohne Heimbeihilfe
   keine Fahrtkostenbeihilfe; sie braucht keinen eigenen Antrag (§ 14 Abs 1 Satz 2).
+* **Ein feststehender Mangel schlägt jede offene Wertung (`grund_feststehender_mangel`,
+  `grund_heim_ohne_schule`):** Für jeden Antrag gilt: Ist der Schüler weder ordentlicher Schüler noch nach § 1b
+  Abs 4 gleichgestellt oder hat er den Schulbesuch nach der Altersgrenze begonnen, steht keine Beihilfe zu, auch
+  wenn Anspruchsberechtigung, auswärtiger Schulbesuch und Bedürftigkeit offen sind; berechtigt die Schule nicht zur
+  Heimbeihilfe, gibt es weder Heim- noch Fahrtkostenbeihilfe.
 * **§ 1a Z 3 fängt auf (`z3_faengt_auf`):** Wer nach Z 2 nicht berechtigt ist, kann es über einen Elternteil sein,
   der fünf Jahre in Österreich einkommensteuerpflichtig war.
 
@@ -142,7 +153,8 @@ aufzuhalten; was daraus für die Frage folgt, ist nicht geprüft (Wertung `offen
 ## Nicht modelliert
 
 * § 1b (welche Schulen als mittlere und höhere Schulen gelten, Mindeststundenzahl, Privatschulen, Semester und
-  Module), außerordentliche Schüler (§ 1b Abs 4), § 11 Abs 1 Z 3 und 4 (Forstfachschule, Pflicht zum Schülerheim),
+  Module); die Gleichstellung außerordentlicher Schüler nach § 1b Abs 4 ist kein eigenes Merkmal (das Feld
+  `ordentlicherSchueler` ist für sie mit `true` zu belegen), § 11 Abs 1 Z 3 und 4 (Forstfachschule, Pflicht zum Schülerheim),
   Halb- und Vollwaisen beim Wohnort (§ 11 Abs 1 letzter Satz).
 * Was „zur Gänze selbst erhalten“ heißt (§ 12 Abs 2 Z 2 und 3) und die Anrechnung von Präsenz-, Ausbildungs- und
   Zivildienst: Eingaben.
@@ -412,6 +424,8 @@ structure Antrag where
   elternteilFuenfJahre : Bool
   schulart : Schulart
   schulstufe : Nat
+  /-- § 9 Abs 1, § 11 Abs 1: Besuch „als ordentlicher Schüler“ (Tatsache); `true` auch für außerordentliche
+      Schüler, die nach § 1b Abs 4 ordentlichen gleichgestellt sind. -/
   ordentlicherSchueler : Bool
   /-- § 11 Abs 1: auswärtiger Schulbesuch aus einem der Gründe der Z 1, 3 oder 4 (Wertung, siehe
       `auswaertsNachZ1`). -/
@@ -473,5 +487,75 @@ theorem nicht_beduerftig :
     Schulbeihilfe. -/
 theorem stellung_offen :
     grund { hakSchuelerin 10 with stellung := .ewrOderEu .offen } = ⟨.offen, .offen, .offen⟩ := by decide
+
+/-! ## Einzelwerte von `grund` und Grenzfälle (Issue #791)
+
+Die Teile von `grund` sind oben einzeln bewiesen; die folgenden Sätze prüfen `grund` selbst mit abweichenden
+Einzelwerten und zeigen, dass ein feststehender Mangel jede offene Wertung schlägt (AGENTS.md 3.2). -/
+
+/-- **Satz:** Für jeden Antrag gilt: Ist der Schüler kein ordentlicher Schüler (und ihnen nicht nach § 1b Abs 4
+    gleichgestellt) oder hat er den Schulbesuch nach der Altersgrenze des § 2 Z 2 begonnen, steht keine der drei Beihilfen zu, gleich wie Anspruchsberechtigung (§ 1a),
+    auswärtiger Schulbesuch und Bedürftigkeit gewertet sind, auch wenn sie offen sind. Das Modell verlangt den
+    ordentlichen Schüler für jede Schulart, auch für die Schule für medizinische Assistenzberufe, bei der § 9 Abs 1
+    „als ordentlicher Schüler“ nach dem Satzbau nicht ausdrücklich wiederholt (Lesart; § 11 Abs 1 sagt für
+    „eine in § 9 Abs. 1 genannte Schule“ „als ordentlicher Schüler“). -/
+theorem grund_feststehender_mangel (a : Antrag)
+    (h : a.ordentlicherSchueler = false ∨ altersgrenzeEingehalten a.alter = false) :
+    grund a = ⟨.nein, .nein, .nein⟩ := by
+  have hb : (a.ordentlicherSchueler && altersgrenzeEingehalten a.alter) = false := by
+    rcases h with h | h <;> simp [h]
+  have hu : ∀ w : Wertung, Wertung.und w .nein = .nein := by intro w; cases w <;> rfl
+  have hn : ∀ w : Wertung, Wertung.und .nein w = .nein := by intro w; cases w <;> rfl
+  simp only [grund, hb, ausBool, Bool.false_eq_true, ite_false, hu, hn]
+
+/-- **Satz:** Für jeden Antrag gilt: Berechtigt Schulart und Schulstufe nicht zur Heimbeihilfe (§ 11 Abs 1), steht
+    weder Heim- noch Fahrtkostenbeihilfe zu, auch wenn der auswärtige Schulbesuch bejaht oder offen ist. -/
+theorem grund_heim_ohne_schule (a : Antrag) (h : schuleFuerHeimbeihilfe a.schulart a.schulstufe = false) :
+    (grund a).heimbeihilfe = .nein ∧ (grund a).fahrtkostenbeihilfe = .nein := by
+  have hu : ∀ w : Wertung, Wertung.und w .nein = .nein := by intro w; cases w <;> rfl
+  have hn : ∀ w : Wertung, Wertung.und .nein w = .nein := by intro w; cases w <;> rfl
+  simp only [grund, h, ausBool, Bool.false_eq_true, ite_false, hu, hn, and_self]
+
+/-- Nicht-Leerheit zu `grund_feststehender_mangel` und `grund_heim_ohne_schule`, jeweils von `hakSchuelerin 10`
+    aus, bei der sonst alles zusteht: Beginn mit 35 Jahren (ohne Selbsterhalt) bei offener Bedürftigkeit: nichts;
+    außerordentliche Schülerin: nichts; Mittelschule (Schulart `andere`, 8. Schulstufe) trotz auswärtigen
+    Schulbesuchs: nichts; Beginn mit 34 Jahren und 11 Monaten: alles. -/
+theorem grund_einzelwerte :
+    grund { hakSchuelerin 10 with alter := ⟨35 * 12, false, 0, 0⟩, beduerftig := .offen } =
+      ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with ordentlicherSchueler := false } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with schulart := .andere, schulstufe := 8 } = ⟨.nein, .nein, .nein⟩ ∧
+    grund { hakSchuelerin 10 with alter := ⟨35 * 12 - 1, false, 0, 0⟩ } = ⟨.ja, .ja, .ja⟩ := by decide
+
+/-- § 1a Z 3 für einen Schüler, den weder Z 1 noch Z 2 noch Z 4 erfasst (`Stellung.sonst`): mit einem Elternteil,
+    der fünf Jahre in Österreich einkommensteuerpflichtig war und hier den Mittelpunkt seiner Lebensbeziehungen
+    hatte, anspruchsberechtigt; sonst nicht. In `grund` reicht das bis zur Schulbeihilfe durch. -/
+theorem sonst_mit_elternteil :
+    anspruchsberechtigt .sonst true = .ja ∧ anspruchsberechtigt .sonst false = .nein ∧
+    grund { hakSchuelerin 10 with stellung := .sonst, elternteilFuenfJahre := true } = ⟨.ja, .ja, .ja⟩ ∧
+    grund { hakSchuelerin 10 with stellung := .sonst } = ⟨.nein, .nein, .nein⟩ := by decide
+
+/-- **Satz:** § 9 Abs 1 nennt für die Schule für medizinische Assistenzberufe (Ausbildung in der medizinischen
+    Fachassistenz) keine Schulstufe: Für jede Schulstufe berechtigt sie dem Grunde nach zur Schul- und zur
+    Heimbeihilfe. -/
+theorem fachassistenz_jede_stufe (n : Nat) :
+    schuleFuerSchulbeihilfe .medizinischeFachassistenz n = true ∧
+    schuleFuerHeimbeihilfe .medizinischeFachassistenz n = true := ⟨rfl, rfl⟩
+
+/-- § 3 Abs 6 Satz 1 „für mindestens ein Jahr“: Wer den Beruf zur Aufnahme des Schulbesuchs aufgibt, aber nicht
+    für mindestens ein Jahr, dessen Erwerbseinkünfte zählen. -/
+theorem aufgabe_kuerzer_als_ein_jahr :
+    einkuenfteZaehlen ⟨true, .ja, false⟩ ⟨false, .nein, false⟩ = (.ja, .ja) := by decide
+
+/-- Die Höchstgrenze „insgesamt fünf Jahre“ (§ 2 Z 2) in halben Monaten, beidseitig: Zehn Jahre Selbsterhalt oder
+    neun Jahre und ein Monat Pflege erreichen den Deckel von 120 halben Monaten; acht Jahre und 23 Monate Pflege
+    bleiben mit 119 halben Monaten darunter. Weil das Alter in ganzen Monaten verglichen wird, gibt
+    `altersgrenzeEingehalten` mit 119 und 120 halben Monaten dasselbe Ergebnis (Beginn spätestens mit 39 Jahren und
+    11 Monaten); der Deckel selbst ist deshalb nur hier beobachtbar. -/
+theorem erhoehung_deckel :
+    erhoehungHalbmonate ⟨0, true, 10, 0⟩ = 120 ∧ erhoehungHalbmonate ⟨0, true, 9, 1⟩ = 120 ∧
+    erhoehungHalbmonate ⟨0, true, 8, 23⟩ = 119 ∧
+    altersgrenzeEingehalten ⟨40 * 12 - 1, true, 8, 23⟩ = true ∧
+    altersgrenzeEingehalten ⟨40 * 12, true, 10, 0⟩ = false := by decide
 
 end AustrianLawLean.SchBG.Anspruch

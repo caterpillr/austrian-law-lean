@@ -54,4 +54,19 @@ theorem frage_besondere_ams :
     nachAms 120000 90000 = 90000 ∧ nachAms 120000 90000 + 90000 = 180000 ∧
     nachAms 120000 150000 + 150000 = 180000 := by decide
 
+open SchBG.Hoehe in
+/-- **Frage:** Unser Sohn (10. Schulstufe, nur Schulbeihilfe, kein eigenes Einkommen) ist ein erheblich behindertes Kind im Sinne des Familienlastenausgleichsgesetzes 1967. Wir leben zusammen, unsere gemeinsame Bemessungsgrundlage beträgt 30 000 Euro. Bekommt er Schulbeihilfe?
+    **Antwort:** Ja, 914 Euro im Schuljahr 2026/27. Ohne die Behinderung bekäme er bei 30 000 Euro nichts. Die Erhöhung nach § 12 Abs 3 SchBG (2 176 Euro „insgesamt“) zählt bei der Schulbeihilfe allein zur Hälfte (§ 12 Abs 1): 1 895 + 1 088 Euro, davon geht die Hälfte der zumutbaren Unterhaltsleistung der Eltern ab (4 137,90 Euro nach § 12 Abs 6), es bleiben 914,05 Euro, gerundet 914 Euro. Die Schulbeihilfe endet für ihn erst bei einer Bemessungsgrundlage über 37 308,40 Euro statt über 28 604,40 Euro. -/
+theorem frage_behindertes_kind :
+    ergebnis betraege2026 { elternFall .schul 3000000 with behindert := true } = .beihilfe 914 ∧
+    ergebnis betraege2026 (elternFall .schul 3000000) = .keineBeihilfe ∧
+    ergebnis betraege2026 { elternFall .schul 3730841 with behindert := true } = .keineBeihilfe := by
+  decide +kernel
+
+open SchBG.Anspruch in
+/-- **Frage:** Unsere Tochter besucht die 10. Schulstufe einer Handelsakademie als außerordentliche Schülerin, wohnt auswärts und wir sind bedürftig. Bekommt sie Schul- oder Heimbeihilfe?
+    **Antwort:** Nein, wenn sie nicht nur wegen mangelnder Kenntnis der Unterrichtssprache oder wegen der Zulassung zu einer Einstufungs- oder Aufnahmsprüfung außerordentliche Schülerin ist: Schulbeihilfe und Heimbeihilfe gebühren für den Besuch „als ordentlicher Schüler“ (§ 9 Abs 1, § 11 Abs 1 SchBG), und nur in diesen drei Fällen sind außerordentliche Schüler ordentlichen gleichgestellt (§ 1b Abs 4). Ohne Heimbeihilfe gibt es auch keine Fahrtkostenbeihilfe (§ 11a). Das gilt auch, wenn die übrigen Voraussetzungen noch nicht gewertet sind (`grund_feststehender_mangel`). Annahme: Keiner der drei Fälle des § 1b Abs 4 liegt vor. -/
+theorem frage_ausserordentliche_schuelerin :
+    grund { hakSchuelerin 10 with ordentlicherSchueler := false } = ⟨.nein, .nein, .nein⟩ := by decide
+
 end AustrianLawLean.Fragen.Schuelerbeihilfe

@@ -1,3 +1,5 @@
+import AustrianLawLean.ASVG.BemessungUnfall
+
 /-!
 # Schülerbeihilfe: Höhe der Schul- und Heimbeihilfe (§§ 4, 9, 11, 11a, 12, 18 SchBG)
 
@@ -6,7 +8,8 @@ Fassung: RIS, geltende Fassung am 11. Dezember 2026, Schülerbeihilfengesetz 198
 § 11a (`NOR40247493`), § 12 (`NOR40247497`), § 18 (`NOR40136209`). Beträge: Schülerbeihilfen-
 Valorisierungsverordnung 2026, BGBl. II Nr. 305/2026, Art. 1 (`NOR40281165`, Gesetzesnummer `20013316`) und
 Schülerbeihilfen-Valorisierungsverordnung 2025, BGBl. II Nr. 181/2025, Art. 1 (`NOR40271518`, Gesetzesnummer
-`20012951`).
+`20012951`). Anpassungsfaktor 2026: 1,027 (Verordnung BGBl. II Nr. 226/2025, übernommen aus
+`ASVG.BemessungUnfall.anpassungsfaktor2026`).
 
 Zitate:
 * **§ 9 Abs 1a bis 3 SchBG:** „(1a) Bei der Berechnung der Höhe der Schulbeihilfe ist von einem jährlichen
@@ -36,6 +39,9 @@ Zitate:
   § 11 Abs. 2, § 11a Abs. 1, § 12 Abs. 2, 3, 5, 6, 8, 9 und 10 sowie § 20a treten ab 1. September eines jeden
   Jahres, erstmals mit 1. September 2023, die mit dem für dieses Jahr geltenden Anpassungsfaktor des § 108f ASVG
   vervielfachten und auf Euro gerundeten Beträge.“
+* **§ 12 Abs 4 Satz 2 und 3 SchBG:** „Die vervielfachten Beträge sind für jedes Schuljahr durch Verordnung
+  festzustellen. Der Vervielfachung sind die für das jeweils vorangegangene Schuljahr festgestellten Beträge
+  zugrunde zu legen.“
 * **§ 12 Abs 5 SchBG (Auszug):** „Die Grundbeträge für die Schul- und Heimbeihilfe vermindern sich um 1. die
   gemäß Abs. 6 zu errechnende zumutbare Unterhaltsleistung der leiblichen Eltern (Wahleltern), sofern nicht
   Abs. 2 Z 2, 3 oder 4 anzuwenden ist; 2. die 2 810 Euro (Anm. 3) übersteigende Hälfte a) der
@@ -203,6 +209,18 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
 * **Die Staffel ist in sich stimmig (`staffel_stimmig`):** In Gesetz, Verordnung 2025 und Verordnung 2026 ergibt
   „bis“-Grenze plus „für die nächsten“-Betrag jeweils die nächste „bis“-Grenze, obwohl die Verordnung jeden Betrag
   für sich rundet. Geprüft an diesen drei Tabellen, nicht allgemein.
+* **Die Verordnung 2026 ist aus der Verordnung 2025 richtig gerechnet (`verordnung2026_aus_2025`,
+  `verordnung2026_rundet_kaufmaennisch`):** Alle 22 Beträge, die das Modell führt, sind die Beträge 2025 mal dem
+  Anpassungsfaktor 2026 von 1,027, auf Euro gerundet, so wie es § 12 Abs 4 anordnet (Ausgangsbetrag: die Beträge des
+  vorangegangenen Schuljahres, Satz 3). Gerundet ist kaufmännisch: Abgeschnitten wäre der Grundbetrag der
+  Schulbeihilfe 1 894 statt 1 895 Euro, aufgerundet die Erhöhung nach Abs 3 2 177 statt 2 176 Euro. Geprüft an
+  diesen beiden Tabellen; ebenso die drei Beträge der besonderen Schulbeihilfe (`Besondere.verordnung2026_aus_2025`).
+* **Ein erheblich behindertes Kind bekommt bis zu einem um 8 704 Euro höheren Elterneinkommen Schulbeihilfe
+  (`behindert_nie_weniger`, `behindert_letzter_euro`):** Für jeden Fall gilt: Die Erhöhung nach § 12 Abs 3
+  (2 176 Euro „insgesamt“, bei einer Beihilfe die Hälfte) kommt ungekürzt dazu, nie gibt es weniger. Mit der
+  Schulbeihilfe allein, Eltern zusammen und sonst nichts endet sie im Schuljahr 2026/27 erst nach 37 308,40 statt
+  nach 28 604,40 Euro Bemessungsgrundlage der Eltern. Ebenso gibt ein Erhöhungsgrund nach Abs 2 nie weniger
+  (`erhoehungsgrund_nie_weniger`).
 * **Absetzbetrag und Freibetrag an ihren Grenzen (`absetzbetrag_grenze`, `freibetrag_gedeckelt`):** Ein Kind
   mit 2 425 Euro eigenem Einkommen behält den vollen Absetzbetrag, jeder Cent darüber mindert ihn; der
   Freibetrag nach Abs 10 ist durch die Einkünfte aus nichtselbständiger Arbeit gedeckelt.
@@ -932,5 +950,173 @@ theorem spaeter_nie_mehr (k l : Nat) (h : k ≤ l) :
 
 /-- Beispiel: 1 895 Euro Schulbeihilfe, Antrag im Jänner: 1 137 Euro. -/
 theorem jaenner_beispiel : gebuehrendCent 1895 (.imMonat 5) = 113700 := by decide +kernel
+
+/-! ## Beträge, Erhöhungen und Rundung im Einzelnen (Issue #791)
+
+Die folgenden Sätze binden jeden Betrag der beiden Verordnungen und die Erhöhungen nach § 12 Abs 2 und 3 an
+Ergebnisse, die ein Leser nachrechnen kann; vorher waren mehrere davon nur in einzelnen Beispielen oder gar nicht
+beobachtbar (Mutationstest im Review zu PR #771). -/
+
+/-- § 12 Abs 4 SchBG: jeden Betrag einer Tabelle mit dem Anpassungsfaktor (in Promille) vervielfachen und auf Euro
+    runden (Satz 1); Ausgangsbetrag sind „die für das jeweils vorangegangene Schuljahr festgestellten Beträge“
+    (Satz 3). Dass kaufmännisch gerundet wird (`ASVG.BemessungUnfall.aufwerten`), ist eine **Lesart**: Satz 1 sagt
+    nur „auf Euro gerundeten“; `verordnung2026_rundet_kaufmaennisch` zeigt, dass die Verordnung 2026 so rundet. -/
+def Betraege.aufgewertet (promille : Nat) (b : Betraege) : Betraege where
+  grundSchul := ASVG.BemessungUnfall.aufwerten promille b.grundSchul
+  grundHeim := ASVG.BemessungUnfall.aufwerten promille b.grundHeim
+  fahrtkosten := ASVG.BemessungUnfall.aufwerten promille b.fahrtkosten
+  erhoehungAbs2 := ASVG.BemessungUnfall.aufwerten promille b.erhoehungAbs2
+  erhoehungAbs3 := ASVG.BemessungUnfall.aufwerten promille b.erhoehungAbs3
+  eigenFreigrenze := ASVG.BemessungUnfall.aufwerten promille b.eigenFreigrenze
+  bis0 := ASVG.BemessungUnfall.aufwerten promille b.bis0
+  breite10 := ASVG.BemessungUnfall.aufwerten promille b.breite10
+  bis10 := ASVG.BemessungUnfall.aufwerten promille b.bis10
+  breite15und20 := ASVG.BemessungUnfall.aufwerten promille b.breite15und20
+  bis15 := ASVG.BemessungUnfall.aufwerten promille b.bis15
+  bis20 := ASVG.BemessungUnfall.aufwerten promille b.bis20
+  ehegattenFreigrenze := ASVG.BemessungUnfall.aufwerten promille b.ehegattenFreigrenze
+  absetzVorschule := ASVG.BemessungUnfall.aufwerten promille b.absetzVorschule
+  absetzBis8 := ASVG.BemessungUnfall.aufwerten promille b.absetzBis8
+  absetzNach8 := ASVG.BemessungUnfall.aufwerten promille b.absetzNach8
+  absetzAuswaertsOderStudium := ASVG.BemessungUnfall.aufwerten promille b.absetzAuswaertsOderStudium
+  absetzBehindert := ASVG.BemessungUnfall.aufwerten promille b.absetzBehindert
+  absetzEinkommensgrenze := ASVG.BemessungUnfall.aufwerten promille b.absetzEinkommensgrenze
+  freiNichtselbst := ASVG.BemessungUnfall.aufwerten promille b.freiNichtselbst
+  freiNichtselbstAllein := ASVG.BemessungUnfall.aufwerten promille b.freiNichtselbstAllein
+  freiNurNichtselbst := ASVG.BemessungUnfall.aufwerten promille b.freiNurNichtselbst
+
+/-- **Befund (Verordnung gegen Gesetz):** Alle 22 Beträge der Verordnung 2026, die das Modell führt, sind die
+    Beträge 2025 mal dem Anpassungsfaktor 2026 von 1,027 (`ASVG.BemessungUnfall.anpassungsfaktor2026`, Verordnung
+    BGBl. II Nr. 226/2025), kaufmännisch auf Euro gerundet. Die Verordnung 2026 hält also § 12 Abs 4 ein (mit
+    kaufmännischer Rundung, `Betraege.aufgewertet`). Geprüft an diesen beiden Tabellen. Weil 1,027 größer als 1 ist, ändert jede
+    Änderung eines einzelnen Betrags um einen Euro, in `betraege2025` oder in `betraege2026`, eine Seite dieser
+    Gleichung. -/
+theorem verordnung2026_aus_2025 :
+    betraege2025.aufgewertet ASVG.BemessungUnfall.anpassungsfaktor2026 = betraege2026 := rfl
+
+/-- Die Verordnung rundet kaufmännisch, nicht ab und nicht auf: Abgeschnitten wäre der Grundbetrag der Schulbeihilfe
+    1 894 statt 1 895 Euro (1 845 · 1,027 = 1 894,815), aufgerundet die Erhöhung nach § 12 Abs 3 2 177 statt
+    2 176 Euro (2 119 · 1,027 = 2 176,213). -/
+theorem verordnung2026_rundet_kaufmaennisch :
+    1845 * 1027 / 1000 = 1894 ∧ ASVG.BemessungUnfall.aufwerten 1027 1845 = 1895 ∧
+    (2119 * 1027 + 999) / 1000 = 2177 ∧ ASVG.BemessungUnfall.aufwerten 1027 2119 = 2176 := by decide
+
+/-- Die Beträge der Verordnung 2025, an den Grenzen des Moduls (2025/26), beidseitig: Freigrenze des eigenen
+    Einkommens 2 · 3 411 Euro (§ 12 Abs 5 Z 2), Freigrenze beim Ehegatten 6 956 Euro (Abs 8), Absetzbeträge
+    3 984, 4 869, 6 478 und 8 104 Euro sowie 3 278 Euro für ein erheblich behindertes Kind (Abs 9 Z 1 bis 5),
+    Einkommensgrenze des Absetzbetrags 2 361 Euro, Freibeträge 2 932, 4 161 und 2 661 Euro (Abs 10). -/
+theorem betraege2025_grenzen :
+    eigeneVerminderung betraege2025 682200 = 0 ∧ eigeneVerminderung betraege2025 682201 = 50 ∧
+    ehegattenVerminderung betraege2025 695600 = 0 ∧ ehegattenVerminderung betraege2025 695601 = 30 ∧
+    absetzbetrag betraege2025 .vorschule false 0 = 398400 ∧ absetzbetrag betraege2025 .bis8 false 0 = 486900 ∧
+    absetzbetrag betraege2025 .nach8 false 236100 = 647800 ∧
+    absetzbetrag betraege2025 .nach8 false 236101 = 647799 ∧
+    absetzbetrag betraege2025 .auswaertsOderStudium true 0 = 810400 + 327800 ∧
+    freibetrag betraege2025 false 4000000 false true = 293200 + 266100 ∧
+    freibetrag betraege2025 false 4000000 true false = 416100 := by decide +kernel
+
+/-- **Grenzen 2025/26 (Rechnung im Modell, ausgewiesen):** Eltern zusammen, sonst nichts: Die Schulbeihilfe allein
+    endet im Schuljahr 2025/26 nach 27 851,00 Euro Bemessungsgrundlage der Eltern (noch 1 Euro, ein Cent mehr
+    nichts), die Heimbeihilfe allein nach 31 123,00 Euro; im Schuljahr 2026/27 sind es 28 604,40 und 31 964,40 Euro
+    (`schulbeihilfe_letzter_euro`, `heimbeihilfe_letzter_euro`). -/
+theorem grenzen_2025 :
+    ergebnis betraege2025 (elternFall .schul 2785100) = .beihilfe 1 ∧
+    ergebnis betraege2025 (elternFall .schul 2785101) = .keineBeihilfe ∧
+    ergebnis betraege2025 (elternFall .heim 3112300) = .beihilfe 1 ∧
+    ergebnis betraege2025 (elternFall .heim 3112301) = .keineBeihilfe := by decide +kernel
+
+/-- **Satz:** Für jede Tabelle, jeden Fall und jede Beihilfe gilt: Ein erheblich behindertes Kind (§ 12 Abs 3)
+    bekommt nie weniger als sonst unter gleichen Umständen; vor der Rundung genau die Hälfte der Erhöhung mehr (im
+    Doppelten der volle Betrag). -/
+theorem behindert_nie_weniger (b : Betraege) (f : Fall) (t : Teil) :
+    verdoppelt b { f with behindert := true } t =
+      verdoppelt b { f with behindert := false } t + (b.erhoehungAbs3 : Int) * 10000 ∧
+    teilEuro b { f with behindert := false } t ≤ teilEuro b { f with behindert := true } t := by
+  have hv : verdoppelt b { f with behindert := true } t =
+      verdoppelt b { f with behindert := false } t + (b.erhoehungAbs3 : Int) * 10000 := by
+    simp only [verdoppelt, erhoehungEuro, elternVerminderung]
+    simp
+    omega
+  refine ⟨hv, ?_⟩
+  unfold teilEuro
+  rw [hv]
+  have : (verdoppelt b { f with behindert := false } t + 10000) / 20000 ≤
+      (verdoppelt b { f with behindert := false } t + (b.erhoehungAbs3 : Int) * 10000 + 10000) / 20000 :=
+    Int.ediv_le_ediv (by decide) (by omega)
+  omega
+
+/-- **Satz:** Für jede Tabelle, jeden Fall ohne Erhöhungsgrund, jeden Erhöhungsgrund des § 12 Abs 2 und jede
+    Beihilfe gilt: Mit dem Erhöhungsgrund gibt es nie weniger. In den Fällen der Z 2 bis 4 entfällt zusätzlich die
+    Unterhaltsleistung der Eltern (Abs 5 Z 1), bei Z 1 bleibt sie (im Modell) stehen. -/
+theorem erhoehungsgrund_nie_weniger (b : Betraege) (f : Fall) (e : Erhoehungsgrund) (t : Teil)
+    (h : f.erhoehung = none) :
+    teilEuro b f t ≤ teilEuro b { f with erhoehung := some e } t := by
+  have hm : 0 ≤ verminderungsFaktor f.art := by
+    rcases verminderungsFaktor_werte f.art with hf | hf <;> rw [hf] <;> decide
+  have he : elternVerminderung b { f with erhoehung := some e } ≤ elternVerminderung b f := by
+    cases e <;> simp [elternVerminderung, h]
+  have hv : verdoppelt b f t ≤ verdoppelt b { f with erhoehung := some e } t := by
+    simp only [verdoppelt, erhoehungEuro, h]
+    simp only [Option.isSome_none, Option.isSome_some, Bool.false_eq_true, ite_false, ite_true]
+    have hm' : verminderungsFaktor f.art * ((elternVerminderung b { f with erhoehung := some e } : Int) +
+          (eigeneVerminderung b f.eigeneBemessungsgrundlage : Int) +
+          (ehegattenVerminderung b f.ehegattenBemessungsgrundlage : Int)) ≤
+        verminderungsFaktor f.art * ((elternVerminderung b f : Int) +
+          (eigeneVerminderung b f.eigeneBemessungsgrundlage : Int) +
+          (ehegattenVerminderung b f.ehegattenBemessungsgrundlage : Int)) :=
+      Int.mul_le_mul_of_nonneg_left (by omega) hm
+    omega
+  unfold teilEuro
+  have : (verdoppelt b f t + 10000) / 20000 ≤ (verdoppelt b { f with erhoehung := some e } t + 10000) / 20000 :=
+    Int.ediv_le_ediv (by decide) (by omega)
+  omega
+
+/-- Nicht-Leerheit zu `behindert_nie_weniger`, Beträge 2026/27, kein Einkommen: Ein erheblich behindertes Kind
+    bekommt mit der Schulbeihilfe allein 1 895 + 2 176 / 2 = 2 983 Euro, mit der Heimbeihilfe allein
+    2 315 + 1 088 = 3 403 Euro; ist es außerdem Waise (§ 12 Abs 2 Z 1), kommt die halbe Erhöhung von 1 965 Euro
+    dazu: 1 895 + 2 070,50, gerundet 3 966 Euro, und mit beiden Beihilfen 3 966 + 4 386 = 8 352 Euro. -/
+theorem behindert_beispiel :
+    betragEuro betraege2026 { ohneEinkommen .schul none with behindert := true } = 2983 ∧
+    betragEuro betraege2026 { ohneEinkommen .heim none with behindert := true } = 3403 ∧
+    betragEuro betraege2026 { ohneEinkommen .schul (some .elternVerstorben) with behindert := true } = 3966 ∧
+    betragEuro betraege2026
+      { ohneEinkommen (.beide .jeZurHaelfte) (some .elternVerstorben) with behindert := true } = 8352 := by
+  decide +kernel
+
+/-- **Grenze (Rechnung im Modell, ausgewiesen), beidseitig:** Für ein erheblich behindertes Kind endet die
+    Schulbeihilfe allein (Eltern zusammen, sonst nichts, 2026/27) erst nach 37 308,40 Euro Bemessungsgrundlage der
+    Eltern statt nach 28 604,40 Euro (`schulbeihilfe_letzter_euro`): Die halbe Erhöhung von 1 088 Euro trägt eine
+    halbe Unterhaltsleistung, die in der 25-%-Stufe 8 704 Euro mehr Bemessungsgrundlage braucht (4 · 2 176). Der Satz
+    bindet die Erhöhung genau: mit 2 175 Euro gäbe es schon bei 37 308,40 Euro nichts, mit 2 177 Euro auch einen Cent
+    darüber noch 1 Euro. -/
+theorem behindert_letzter_euro :
+    ergebnis betraege2026 { elternFall .schul 3730840 with behindert := true } = .beihilfe 1 ∧
+    ergebnis betraege2026 { elternFall .schul 3730841 with behindert := true } = .keineBeihilfe := by decide +kernel
+
+/-- **Grenze (Rechnung im Modell, ausgewiesen), beidseitig:** Ein verheirateter Schüler, der nicht im Haushalt
+    der Eltern oder Schwiegereltern lebt (§ 12 Abs 2 Z 4), mit Schulbeihilfe allein: Die Eltern zählen nicht (Abs 5
+    Z 1), die halbe Erhöhung (982,50 Euro) kommt dazu, und die Unterhaltsleistung des Ehegatten (30 % über
+    7 144 Euro, Abs 8) zählt zur Hälfte. Die Schulbeihilfe endet nach 26 324,00 Euro Bemessungsgrundlage des
+    Ehegatten (15 % von 19 180 Euro sind 2 877 Euro, es bleiben 0,50 Euro, aufgerundet 1 Euro). Der Satz bindet die
+    Erhöhung nach Abs 2 genau (mit 1 964 oder 1 966 Euro fiele eine der beiden Seiten anders aus). -/
+theorem verheiratet_letzter_euro :
+    ergebnis betraege2026 { ohneEinkommen .schul (some .verheiratet) with
+      ehegattenBemessungsgrundlage := 2632400 } = .beihilfe 1 ∧
+    ergebnis betraege2026 { ohneEinkommen .schul (some .verheiratet) with
+      ehegattenBemessungsgrundlage := 2632401 } = .keineBeihilfe := by decide +kernel
+
+/-- Verheiratet, aber im Haushalt der Eltern (kein Erhöhungsgrund nach § 12 Abs 2 Z 4): Dann zählen Eltern und
+    Ehegatte zugleich (Abs 5 Z 1 und 3). Eltern 15 000 Euro (569 Euro Unterhaltsleistung), Ehegatte 10 000 Euro
+    (30 % von 2 856 Euro, 856,80 Euro): Schulbeihilfe 1 895 − (569 + 856,80) / 2 = 1 182,10 Euro, gerundet 1 182. -/
+theorem eltern_und_ehegatte :
+    ergebnis betraege2026 { elternFall .schul 1500000 with ehegattenBemessungsgrundlage := 1000000 } =
+      .beihilfe 1182 := by decide +kernel
+
+/-- **Satz:** Für jede Tabelle, jede Stellung und jede Art der Einkünfte gilt: Wer keine Einkünfte aus
+    nichtselbständiger Arbeit hat, bekommt keinen Freibetrag nach § 12 Abs 10 (Deckel des letzten Satzes). Daraus
+    folgt, dass die Bedingung `nichtselbst = 0` in `freibetrag` neben dem Deckel nichts ändert. -/
+theorem freibetrag_ohne_lohn (b : Betraege) (schueler nurEin ausschl : Bool) :
+    freibetrag b schueler 0 nurEin ausschl = 0 := by
+  simp [freibetrag]
 
 end AustrianLawLean.SchBG.Hoehe

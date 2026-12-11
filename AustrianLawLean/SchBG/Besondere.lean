@@ -1,9 +1,12 @@
+import AustrianLawLean.ASVG.BemessungUnfall
+
 /-!
 # Besondere Schulbeihilfe für Berufstätige im Prüfungsstadium (§ 10 SchBG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, Schülerbeihilfengesetz 1983 (Gesetzesnummer `10009531`),
 Art. II § 10 (`NOR40247491`). Beträge ab 1. September 2026: Schülerbeihilfen-Valorisierungsverordnung 2026,
-BGBl. II Nr. 305/2026, Art. 1 Z 3 bis 5 (`NOR40281165`).
+BGBl. II Nr. 305/2026, Art. 1 Z 3 bis 5 (`NOR40281165`). Anpassungsfaktor 2026: 1,027 (Verordnung BGBl. II
+Nr. 226/2025, übernommen aus `ASVG.BemessungUnfall.anpassungsfaktor2026`).
 
 Zitate:
 * **§ 10 Abs 1 SchBG:** „Besondere Schulbeihilfe gebührt Studierenden an höheren Schulen (einschließlich deren
@@ -46,6 +49,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   zur Hälfte von `s` kommt die AMS-Leistung voll dazu, darüber bleibt das Gesamte beim Eineinhalbfachen stehen,
   bis die AMS-Leistung allein mehr ist.
 * **Nie schlechter als ohne Beihilfe (`nie_weniger_als_ams`):** Die Kürzung nimmt nie mehr als die Beihilfe.
+* **Die Verordnung 2026 ist aus der Verordnung 2025 richtig gerechnet (`verordnung2026_aus_2025`):** 1 168, 546 und
+  206 Euro mal 1,027 (Anpassungsfaktor 2026, `ASVG.BemessungUnfall.anpassungsfaktor2026`), auf Euro gerundet, geben
+  1 200, 561 und 212 Euro (§ 12 Abs 4 SchBG).
 * **Betrag 2026/27 (`monatsbetrag_beispiel`):** verheiratet, Partner ohne Einkünfte, zwei Kinder: 1 200 + 561 +
   2 × 212 = 2 185 Euro monatlich, sechs Monate.
 
@@ -141,5 +147,26 @@ theorem ams_grenzen :
 /-- § 10 Abs 6 und 4: Waisenpension von 300 Euro und eine Schulbeihilfe von 150 Euro im selben Monat mindern
     1 200 Euro auf 750 Euro. -/
 theorem waise_und_schulbeihilfe : gebuehrt 120000 0 30000 15000 = 75000 := by decide
+
+/-! ## Beträge 2025 und Valorisierung (Issue #791) -/
+
+/-- Beispiel 2025/26 (Beträge ab 1. September 2025): verheiratet, Partner ohne Einkünfte, zwei Kinder:
+    1 168 + 546 + 2 · 206 = 2 126 Euro im Monat; allein ohne Kinder 1 168 Euro; mit einem Kind, Partner mit
+    Einkünften, 1 374 Euro. -/
+theorem monatsbetrag_2025 :
+    monatsbetrag betraege2025 true 2 = 212600 ∧ monatsbetrag betraege2025 false 0 = 116800 ∧
+    monatsbetrag betraege2025 false 1 = 137400 := by decide
+
+/-- **Befund (Verordnung gegen Gesetz):** Die drei Beträge der Verordnung 2026 (Art. 1 Z 3 bis 5) sind die
+    Beträge 2025 mal dem Anpassungsfaktor 2026 von 1,027 (`ASVG.BemessungUnfall.anpassungsfaktor2026`), kaufmännisch
+    auf Euro gerundet (§ 12 Abs 4 SchBG nennt § 10 Abs 1a; Ausgangsbetrag sind nach Satz 3 die Beträge des
+    vorangegangenen Schuljahres, die kaufmännische Rundung ist Lesart, siehe `Hoehe.Betraege.aufgewertet`): 1 199,536, 560,742 und 211,562 Euro. Geprüft an diesen beiden Tabellen. -/
+theorem verordnung2026_aus_2025 :
+    ASVG.BemessungUnfall.aufwerten ASVG.BemessungUnfall.anpassungsfaktor2026 betraege2025.grund =
+      betraege2026.grund ∧
+    ASVG.BemessungUnfall.aufwerten ASVG.BemessungUnfall.anpassungsfaktor2026 betraege2025.ehepartner =
+      betraege2026.ehepartner ∧
+    ASVG.BemessungUnfall.aufwerten ASVG.BemessungUnfall.anpassungsfaktor2026 betraege2025.kind =
+      betraege2026.kind := by decide
 
 end AustrianLawLean.SchBG.Besondere
