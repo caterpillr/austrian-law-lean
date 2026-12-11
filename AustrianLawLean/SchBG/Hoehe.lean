@@ -134,8 +134,9 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   ist“, und am Ende Rundung nach § 9 Abs 3. Das Modell rechnet ebenso (`verdoppelt`, `teilEuro`). Die
   Entscheidung zählt außerdem lehrplanmäßige Pflichtpraktika zum Unterricht im Sinne des § 9 Abs 5 (nicht
   modelliert).
-* **BVwG 10. 11. 2020, W128 2235160-2** (ECLI:AT:BVWG:2020:W128.2235160.2.00, Verwaltungsgericht): Einer
-  Selbsterhalterin stehen Schul- und Heimbeihilfe zu; das Gericht teilt die Erhöhung „insgesamt“ nach § 12 Abs 2
+* **BVwG 10. 11. 2020, W128 2235160-2** (ECLI:AT:BVWG:2020:W128.2235160.2.00, Verwaltungsgericht): Der
+  Schülerin stehen Schul- und Heimbeihilfe zu (dass sie Selbsterhalterin ist, nennt das Gericht in den
+  Feststellungen nicht; es wendet die Erhöhung nach § 12 Abs 2 an); das Gericht teilt die Erhöhung „insgesamt“
   je zur Hälfte auf die beiden Beihilfen auf und rechnet jede für sich: „Der Gesamtgrundbetrag der Schulbeihilfe
   beträgt 1.716,-- Euro (1.130 Euro Schulbeihilfe und 586,-- Erhöhungsbetrag)“ und „Der Gesamtgrundbetrag der
   Heimbeihilfe beträgt 1.966,-- Euro (1.380 Euro Heimbeihilfe und 586,-- Erhöhungsbetrag)“. Das Modell folgt dem
