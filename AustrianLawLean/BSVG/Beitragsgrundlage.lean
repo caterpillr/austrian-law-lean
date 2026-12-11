@@ -103,9 +103,9 @@ Liste gesehen; Suchworte „Versicherungswert Hundertsatz“: 0 Treffer) und `"B
 Rechtssatz, wörtlich: „Es ist das Wesen der Mindestbeitragsgrundlage nach § 23 Abs. 10 BSVG (der gemäß § 30 Abs. 1 BSVG
 auch bei der Ermittlung der Beiträge zur Unfallversicherung anzuwenden ist), dass sie gerade dann heranzuziehen ist,
 wenn sich aus dem Versicherungswert (bzw. - insbesondere im Fall einer Beitragsgrundlagenoption nach § 23 Abs. 1a BSVG -
-den Einkünften) eine niedrigere Beitragsgrundlage ergeben würde.“ Das trägt `bgl` (Maximum aus Mindestgrundlage und
-Versicherungswert) und die Sätze `mindest_genau` und `uv_mindest_genau` (Anwendung: die Einheitswerte, bei denen der
-Versicherungswert 2026 unter der Mindestgrundlage liegt). Welche Mindestgrundlage bei Option für die Unfallversicherung
+den Einkünften) eine niedrigere Beitragsgrundlage ergeben würde.“ Der Rechtssatz gibt den Wortlaut des § 23 Abs 10 wieder (Quelle, kein
+Rechtsprechungssatz); `bgl` (Maximum aus Mindestgrundlage und Versicherungswert) rechnet so, und `mindest_genau` und
+`uv_mindest_genau` nennen die Einheitswerte, bei denen der Versicherungswert 2026 unter der Mindestgrundlage liegt. Welche Mindestgrundlage bei Option für die Unfallversicherung
 gilt (`BSVG.Beitrag`, Annahme 4), sagt der Rechtssatz nicht. Zur Rechnung der Stufen des Hundertsatzes (Annahme 2)
 wurde keine Entscheidung gefunden.
 
@@ -129,8 +129,9 @@ ausgewiesen.
   mehr (`grenzbetrag_satz`, über `summe_schritt`).
 * **Die Grenzen genau, für jeden Einheitswert (`mindest_genau`, `uv_mindest_genau`, `hoechst_genau`):** 2026 gilt in der
   Kranken- und Pensionsversicherung die Mindestbeitragsgrundlage genau bei einem Einheitswert unter 2 100 Euro, in der
-  Unfallversicherung (und bei Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung) genau unter
-  4 100 Euro; die Höchstbeitragsgrundlage genau ab 87 900 Euro. Beide Seiten jeder Grenze sind bewiesen.
+  Unfallversicherung ohne Option (und bei Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung) genau
+  unter 4 100 Euro (bei Option gilt für den Betriebsbeitrag nach Annahme 4 von `BSVG.Beitrag` die Mindestgrundlage der
+  Krankenversicherung, `uv_option_mindest`); die Höchstbeitragsgrundlage genau ab 87 900 Euro. Beide Seiten jeder Grenze sind bewiesen.
 * **Unter einem Einheitswert von 2 100 Euro gilt die Mindestbeitragsgrundlage (`bgl_ew2000`, `bgl_ew2100`):** 2 000
   Euro Einheitswert ergeben 532,66 Euro, also die Mindestbeitragsgrundlage von 551,10 Euro in der Kranken- und
   Pensionsversicherung; 2 100 Euro ergeben 559,29 Euro.
@@ -455,7 +456,7 @@ theorem satzBei_2026 (x : Nat) :
       if x < 14500 then 1664569 else if x < 21800 then 1350148 else if x < 29000 then 998743 else
       if x < 36300 then 739809 else if x < 43600 then 554858 else 425390 := rfl
 
-/-- Befund: Der Grenzbetrag 2026 je Stufe, für jeden Einheitswert. Weitere 100 Euro Einheitswert erhöhen die
+/-- Befund: Der Grenzbetrag 2026 je Stufe, für jeden Einheitswert. Weitere 100 Euro Einheitswert erhöhen den
     monatlichen Versicherungswert (die Beitragsgrundlage vor Mindest- und Höchstgrenze) um 26,63 bis 26,64 Euro (unter
     5 000 Euro), 29,59 bis 29,60 Euro (ab 5 000 und unter 8 700 Euro), 24,04 bis 24,05 Euro (unter 10 900), 16,64 bis
     16,65 Euro (unter 14 500), 13,50 bis 13,51 Euro (unter 21 800), 9,98 bis 9,99 Euro (unter 29 000), 7,39 bis 7,40 Euro
@@ -530,8 +531,8 @@ theorem bgl_monoton (hs : Hundertsaetze) (mind hoechst a b : Nat) (h : a ≤ b) 
 
 /-- Befund (für jeden Einheitswert, beide Seiten der Grenze): 2026 gilt in der Kranken- und Pensionsversicherung die
     Mindestbeitragsgrundlage (551,10 Euro) genau bei einem Einheitswert unter 2 100 Euro; ab 2 100 Euro liegt die
-    Beitragsgrundlage darüber. Anwendung von VwGH Ro 2014/08/0036 (siehe Kopf): Die Mindestbeitragsgrundlage greift
-    gerade dann, wenn der Versicherungswert niedriger wäre. -/
+    Beitragsgrundlage darüber. Vgl. den Rechtssatz VwGH Ro 2014/08/0036 im Kopf, der den Wortlaut des § 23 Abs 10
+    wiedergibt: Die Mindestbeitragsgrundlage greift gerade dann, wenn der Versicherungswert niedriger wäre. -/
 theorem mindest_genau (ew : Nat) :
     (ew < 2100 → bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 = mindestKvPv2026) ∧
     (2100 ≤ ew → mindestKvPv2026 < bgl hundertsaetze2026 ew mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026) := by
@@ -547,8 +548,9 @@ theorem mindest_genau (ew : Nat) :
     have := vw_monoton hundertsaetze2026 2100 ew h
     simp only [bgl, m, hb]; omega
 
-/-- Befund (für jeden Einheitswert, beide Seiten der Grenze): In der Unfallversicherung (Mindestgrundlage
-    1 091,21 Euro, sublit ab) und bei der Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung
+/-- Befund (für jeden Einheitswert, beide Seiten der Grenze): In der Unfallversicherung ohne Option (Mindestgrundlage
+    1 091,21 Euro, sublit ab; bei Option nimmt `BSVG.Beitrag` für den Betriebsbeitrag die Mindestgrundlage der
+    Krankenversicherung an, Annahme 4, `uv_option_mindest`) und bei der Option bis zum ersten Einkommensteuerbescheid in der Pensionsversicherung
     (ebenfalls 1 091,21 Euro, sublit ba mit Abs 4a Z 2 lit a) greift die Mindestgrundlage 2026 genau bei einem
     Einheitswert unter 4 100 Euro, fast doppelt so weit hinauf wie in der Kranken- und Pensionsversicherung ohne
     Option (2 100 Euro, `mindest_genau`). -/
@@ -590,5 +592,22 @@ theorem hoechst_genau (ew : Nat) :
   · intro h
     have := vw_monoton hundertsaetze2026 87900 ew h
     simp only [bgl, m, hb]; omega
+
+/-- Beispiele (die allgemeinen Sätze an konkreten Einheitswerten 2026): `grenzbetrag_satz` bei 6 000 Euro (Hundertsatz
+    der Z 2, 29,59 Euro abgerundet, der Schritt bringt 29,60 Euro), `bgl_monoton` für 5 000 und 10 000 Euro (1 331,65 und
+    2 739,13 Euro), `hoechst_genau` auf beiden Seiten der Grenze (87 800 Euro darunter, 87 900 Euro genau die
+    Höchstbeitragsgrundlage). -/
+example :
+    satzBei hundertsaetze2026 6000 / 1000 ≤ grenzbetrag hundertsaetze2026 6000 ∧
+    grenzbetrag hundertsaetze2026 6000 ≤ satzBei hundertsaetze2026 6000 / 1000 + 1 ∧
+    satzBei hundertsaetze2026 6000 / 1000 = 2959 ∧ grenzbetrag hundertsaetze2026 6000 = 2960 ∧
+    bgl hundertsaetze2026 5000 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 ≤
+      bgl hundertsaetze2026 10000 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 ∧
+    bgl hundertsaetze2026 87800 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 <
+      GSVG.Beitragsgrundlage.hbgMonat2026 ∧
+    bgl hundertsaetze2026 87900 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 =
+      GSVG.Beitragsgrundlage.hbgMonat2026 :=
+  ⟨(grenzbetrag_satz hundertsaetze2026 6000).1, (grenzbetrag_satz hundertsaetze2026 6000).2, by decide, by decide,
+    bgl_monoton _ _ _ 5000 10000 (by decide), (hoechst_genau 87800).1 (by decide), (hoechst_genau 87900).2 (by decide)⟩
 
 end AustrianLawLean.BSVG.Beitragsgrundlage

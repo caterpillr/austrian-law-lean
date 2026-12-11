@@ -1,6 +1,6 @@
 # Semantisches Review vom 11. Dezember 2026: BSVG, Sprungstellen des Versicherungswertes und Gesetzesbeschluss zu § 24 Abs 6
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 und `PAKET.md` („Was du lieferst“, „Häufige Fehler“). Gegenstand: Commit `d065cbc` („BSVG: Sprungstellen für jeden Einheitswert, Gesetzesbeschluss Abs 6“), also `git diff upstream/main..d065cbc`, mit drei Dateien, die vollständig gelesen wurden, nicht nur im Diff:
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md`, `AGENTS.md` Abschnitt 3 und `PAKET.md` („Was du lieferst“, „Häufige Fehler“). Gegenstand: der Beitrag „BSVG: Sprungstellen für jeden Einheitswert, Gesetzesbeschluss Abs 6“ (Inhalt ohne die gemeinsamen Dateien), mit drei Dateien, die vollständig gelesen wurden, nicht nur im Diff:
 
 * `AustrianLawLean/BSVG/Beitragsgrundlage.lean` (+225/−10: Rechtsprechung Ro 2014/08/0036, `vwSumme`, `satzBei`, `summe_schritt`, `grenzbetrag`, `grenzbetrag_satz`, `grenzbetrag_2026`, `grenzbetrag_hoechst_in_stufe2`, `bgl_monoton`, `mindest_genau`, `uv_mindest_genau`, `hoechst_genau`)
 * `AustrianLawLean/BSVG/Beitrag.lean` (+166: Spannung mit Materialien, `eigenleistung2026_grenzen`, `anhebung2027_allgemein`, `aufschub2026_haelfte_allgemein`, `aufschub2027_luecke_allgemein`, `entfall`, `entfall_materialien`, `pvPerson2027Beschluss`, `beschluss_schliesst_luecke`)
@@ -18,7 +18,7 @@ Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 2, Klasse 4: 4.
 
 ## Werkzeuge und Quellen
 
-* **RIS über das Fleet-Gate** (`ris_gate.py tools/ris.py …`), sechs Abfragen:
+* **RIS** (`tools/ris.py …`), sechs Abfragen:
   * § 24 BSVG mit Stichtag 2. 1. 2027 (`NOR40280824`): Abs 1, 2, 3, 5 und 6 (Z 1 und 2, 9,36 % und 7,64 %) stimmen wörtlich mit dem Kopf von `Beitrag.lean` überein. Die Angabe „§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent“ ist bestätigt.
   * § 23 BSVG (geltend): Abs 2 (Hundertsätze, „auf Cent zu runden“), Abs 3 (einschließlich der Verdoppelung „land(forst)land(forst)wirtschaftlichen“, die so im RIS steht), Abs 4a Z 2 und Abs 10 lit a stimmen wörtlich.
   * `judikatur "BSVG §30" --gericht Vwgh --suchworte "Beitragsgrundlagenoption" --text`: 1 Treffer, Ro 2014/08/0036 J01. Das Zitat im Kopf von `Beitragsgrundlage.lean` ist wörtlich richtig, auch das ECLI.
@@ -65,7 +65,7 @@ Betroffene Stellen:
 * `AustrianLawLean/BSVG/Beitrag.lean:121–123` (Befund „Die Anhebung 2027 kostet höchstens 32,34 Euro im Monat (`anhebung2027_allgemein`)“, mit dem Zusatz „die von 2027 ist nicht kundgemacht“)
 * Docstring `anhebung2027_allgemein`, Zeile 344–347
 * Docstring `aufschub2027_luecke_allgemein`, Zeile 367–370 („An der Höchstbeitragsgrundlage 2026 … bleiben 32,34 Euro im Monat ungedeckt“)
-* außerhalb des Commits im Arbeitsbaum `site/befunde.md` (neue Zeile: „`aufschub2027_luecke_allgemein`, bis 32,34 Euro im Monat“)
+* in der Integration `site/befunde.md` (neue Zeile: „`aufschub2027_luecke_allgemein`, bis 32,34 Euro im Monat“)
 
 Was der Satz beweist: `b ≤ GSVG.Beitragsgrundlage.hbgMonat2026 → beitrag b pvSelbst2027 - beitrag b pvSelbst2026 ≤ 3234`. Die Annahme `b ≤ 8 085 Euro` ist die Höchstbeitragsgrundlage **2026**. Die Erhöhung auf 17,4 % gilt aber erst **2027**, und für 2027 beweist `GSVG.Beitragsgrundlage.hbgMonat2027_mindestens`: `1000 ≤ az → 826000 ≤ hbgMonat2027 az`. Bei jeder Aufwertungszahl ab 1,000 darf die Beitragsgrundlage 2027 also mindestens 8 260 Euro erreichen.
 
@@ -99,7 +99,7 @@ Vorschlag: Frage und Befund ausdrücklich auf „ohne Zusatzbeitrag für Angehö
 
 ## Hinweise (keine Funde)
 
-* **Integration nicht im Commit.** Im Commit `d065cbc` importiert `AustrianLawLean.lean` die neue Datei `Fragen/Bauernbeitraege.lean` nicht. Auch der Eintrag `"Bauernbeitraege": 2` in `FRAGEN_GRUPPE` (`site/build.py`) und die Zeilen in `site/module.md`, `site/befunde.md` und `stand.json` fehlen dort. Sie liegen nur unversioniert im Arbeitsbaum. Ohne sie baut `lake build AustrianLawLean` die Fragen nicht, und die Webseite zeigt sie nicht. Beim Commit mitnehmen (und `site/befunde.md` nach Fund 1 anpassen).
+* **Integration nicht im Inhaltsteil.** Im Inhaltsteil importiert `AustrianLawLean.lean` die neue Datei `Fragen/Bauernbeitraege.lean` nicht. Auch der Eintrag `"Bauernbeitraege": 2` in `FRAGEN_GRUPPE` (`site/build.py`) und die Zeilen in `site/module.md`, `site/befunde.md` und `stand.json` fehlen dort. Sie lagen zum Zeitpunkt des Reviews noch nicht im Beitrag. Ohne sie baut `lake build AustrianLawLean` die Fragen nicht, und die Webseite zeigt sie nicht. Beim Commit mitnehmen (und `site/befunde.md` nach Fund 1 anpassen).
 * **Entscheidungstext Ro 2014/08/0036 nicht gelesen.** Der Rechtssatz führt als Normen „BSVG §23 Abs10; §23 Abs1a; §30 Abs1“. Das ist genau die Frage der Annahme 4 in `Beitrag.lean`: welche Mindestgrundlage bei Option für den Betriebsbeitrag gilt. Der Kopf sagt richtig: „sagt der Rechtssatz nicht“. Nach `AGENTS.md` 4.7 sollte vor einem Issue zu Annahme 4 aber der Entscheidungstext gelesen werden; der Sachverhalt steht oft nur dort. Meine zwei Suchen über `ris.py` fanden ihn nicht (siehe Werkzeuge).
 * **Gesetzesbeschluss.** Laut Parlamentsseite ist der Beschluss gefasst, im Plenum ist kein Abänderungsantrag vermerkt. Der Bundesrat und die Kundmachung stehen aus. Das Modell trennt richtig zwischen `pvPerson2027` (Wortlaut im RIS) und `pvPerson2027Beschluss`, und Frage 4 nennt den offenen Stand.
 * **Lesart der Stufen (Annahme 2).** Sie ist im Kopf, in `satzBei`, in `summe_schritt`, im Befund und in Frage 2 als Lesart ausgewiesen. `vwRoh_summe` und `satzBei_2026` sind als „ausgewiesen“ markiert. Die Stufengrenzen sind beidseitig abgesichert: `grenzbetrag_2026` nennt die Grenzen als Zahlen, eine verschobene Grenze in `vwSumme` würde den Satz brechen.

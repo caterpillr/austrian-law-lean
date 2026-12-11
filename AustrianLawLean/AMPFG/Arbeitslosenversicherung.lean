@@ -708,6 +708,13 @@ example :
   ⟨(falle_eins_2026 grundbetraege .bestehend 164900).1 (by decide) (by decide) (by decide),
     (falle_eins_2026 grundbetraege .bestehend 168096).2 (by decide) (by decide)⟩
 
+/-- Beispiel (`beitragDn_monoton` über eine Sprungstelle): Grundbeträge als Grenzen, bestehendes Dienstverhältnis, 2026:
+    Auf der ersten Grenze (1 648 Euro) ist der Beitrag 0, einen Cent darüber 16,48 Euro; der Beitrag sinkt nicht. -/
+example :
+    beitragDn grundbetraege .bestehend 2026 164800 ≤ beitragDn grundbetraege .bestehend 2026 164801 ∧
+    beitragDn grundbetraege .bestehend 2026 164800 = 0 ∧ beitragDn grundbetraege .bestehend 2026 164801 = 1648 :=
+  ⟨beitragDn_monoton grundbetraege .bestehend 2026 (by decide), by decide, by decide⟩
+
 /-- Beispiel (Nicht-Leerheit von `keine_sprungstelle_spaet`): 2032, bestehendes Dienstverhältnis, Grundbeträge als Grenzen:
     über die frühere erste Grenze hinweg bleibt mit einem Cent mehr nicht weniger übrig. -/
 example : nachAlv grundbetraege .bestehend 2032 164800 ≤ nachAlv grundbetraege .bestehend 2032 164801 :=

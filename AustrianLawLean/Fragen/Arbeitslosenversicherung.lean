@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Arbeitslosenversicherung
 open AMPFG.Arbeitslosenversicherung in
 /-- **Frage:** Meine monatliche Beitragsgrundlage liegt 2026 genau auf der ersten Grenze der Staffel nach § 2a AMPFG. Bleibt mir
     nach dem Arbeitslosenversicherungsbeitrag mehr, wenn die Beitragsgrundlage um einen Cent steigt?
-    **Antwort:** Nein, weniger: Auf der Grenze zahle ich 0 Prozent, einen Cent darüber 1 Prozent der ganzen Beitragsgrundlage.
+    **Antwort:** Nein, weniger: Auf der Grenze beträgt der Anteil 0 Prozent, einen Cent darüber 1 Prozent der ganzen Beitragsgrundlage.
     Das gilt für alle (streng geordneten) Grenzen ab 5 Euro, also auch für die aufgewerteten Beträge des Jahres, die das Modell
     nicht kennt; bei den Grundbeträgen des Gesetzes (1 648 Euro) kostet der Cent 16,48 Euro. -/
 theorem frage_ein_cent_mehr (g : Grenzen) (h0 : 5 ≤ g.g1) (h1 : g.g1 < g.g2) (h2 : g.g2 < g.g3) :
@@ -38,7 +38,7 @@ open AMPFG.Arbeitslosenversicherung in
     noch weniger als den normalen Anteil von 2,95 Prozent?
     **Antwort:** Ja, 1,5 Prozent (§ 11 Abs 6 Z 1 AMPFG für am 31. Dezember 2026 aufrechte Dienstverhältnisse). 2031 sind es
     2,5 Prozent, ab 2032 nennt das Gesetz keinen Satz mehr, dann gilt nach der Lesart des Modells der normale Anteil. Vorausgesetzt
-    ist, dass meine Beitragsgrundlage in dem Jahr nicht über der aufgewerteten ersten Grenze liegt. -/
+    ist, dass die Beitragsgrundlage in dem Jahr nicht über der aufgewerteten ersten Grenze liegt. -/
 theorem frage_teilzeit_2029 :
     anteilDnJahr .bestehend 2029 .eins = 150 ∧ anteilDnJahr .bestehend 2031 .eins = 250 ∧
     anteilDnJahr .bestehend 2032 .eins = 295 := by
@@ -48,7 +48,7 @@ open AMPFG.Arbeitslosenversicherung in
 /-- **Frage:** Ich beginne im März 2027 eine neue Stelle mit 1 600 Euro Beitragsgrundlage im Monat, die in der ersten Stufe liegt.
     Zahle ich so wenig wie eine Kollegin mit gleicher Beitragsgrundlage, deren Dienstverhältnis schon am 31. Dezember 2026 bestand?
     **Antwort:** Nein: Für neue Dienstverhältnisse beträgt der Satz 2027 in der ersten Stufe 1,0 Prozent, für bestehende 0,5 Prozent
-    (§ 11 Abs 6 AMPFG); ich zahle 16 Euro im Monat, sie 8 Euro. -/
+    (§ 11 Abs 6 AMPFG); bei 1 600 Euro sind das 16 Euro im Monat für die neue Stelle und 8 Euro für die bestehende. -/
 theorem frage_neue_stelle_2027 :
     beitrag 160000 (anteilDnJahr .neu 2027 .eins) = 1600 ∧ beitrag 160000 (anteilDnJahr .bestehend 2027 .eins) = 800 := by
   decide
@@ -58,7 +58,7 @@ open AMPFG.Arbeitslosenversicherung in
     Viertel der Höchstbeitragsgrundlage nach § 48 GSVG (2026: 2 021,25 Euro). Angenommen, sie liegt nicht über der ersten Grenze
     der Staffel: Zahle ich 2027 so wenig wie 2026?
     **Antwort:** Nein, nach der Lesart des Modells: § 11 Abs 6 AMPFG lässt § 2a nur in Abs 1 bis 4 und 7 und nur für
-    Dienstverhältnisse weiter gelten, nicht die Regel für Selbständige in Abs 5. 2026 zahle ich 59,62 Euro (2,95 Prozent), 2027
+    Dienstverhältnisse weiter gelten, nicht die Regel für Selbständige in Abs 5. 2026 sind es 59,62 Euro (2,95 Prozent), 2027
     119,25 Euro (5,9 Prozent, mit der Höchstbeitragsgrundlage 2026 gerechnet). Eine Entscheidung dazu fand die Abfrage im RIS
     nicht. Ob die Annahme stimmt, hängt von den aufgewerteten Grenzen ab, die das Modell nicht kennt. -/
 theorem frage_selbstaendig_2027 (g : Grenzen) (h : bglSelbst .viertel GSVG.Beitragsgrundlage.hbgMonat2026 ≤ 100 * g.g1) :

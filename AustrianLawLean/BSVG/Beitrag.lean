@@ -90,7 +90,9 @@ XXVIII. GP (https://www.parlament.gv.at/dokument/XXVIII/I/815/fname_1794029.pdf)
 Anführungszeichen hier einfach gesetzt) und „§ 424. § 24 Abs. 6
 in der Fassung des Bundesgesetzes BGBI. I Nr. xxx/2026 tritt mit 1. Jänner 2027 in Kraft.“ Der Nationalrat hat ihn laut
 Parlamentsseite zu 1166/A am 10. 12. 2026 beschlossen (110. Sitzung); kundgemacht ist er am 11. 12. 2026 nicht (RIS,
-§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent).
+§ 24 mit Stichtag 2. 1. 2027: noch 9,36 und 7,64 Prozent). Der Text des Beschlusses ist der des Ausschussberichts; ob das
+Plenum ihn geändert hat, ist nicht geprüft (der Abänderungsantrag im Plenum liegt nur als Scan vor und wurde nicht
+gelesen). Maßgeblich wird erst die Kundmachung.
 
 **Modell:** Das Modell folgt dem Wortlaut im RIS: 9,36 Prozent selbst, 7,64 Prozent aus Mitteln der
 Pensionsversicherung, zusammen 17,00 Prozent (`aufschub2027_luecke`, für jede Beitragsgrundlage
@@ -435,5 +437,23 @@ example :
     (pvPerson2027Beschluss true 400000).selbst - (pvPerson2027 true 400000).selbst = 880 ∧
     pvPerson2027Beschluss true 808500 = ⟨77454, 63225⟩ ∧ 77454 + 63225 = beitrag 808500 pvSelbst2027 := by
   decide
+
+/-- Beispiele (die allgemeinen Sätze bei 4 000 Euro Beitragsgrundlage): Die Anhebung 2027 kostet 16 Euro im Monat
+    (`anhebung2027_allgemein`); bei Aufschub zahlt die Person 2026 340 Euro und die Pensionsversicherung 340 Euro
+    (`aufschub2026_haelfte_allgemein`); 2027 nach dem Wortlaut im RIS 374,40 und 305,60 Euro, 16 Euro weniger als der volle
+    Eigenanteil von 696 Euro (`aufschub2027_luecke_allgemein`); nach dem Gesetzesbeschluss decken die Teile den Eigenanteil
+    (`beschluss_schliesst_luecke`). -/
+example :
+    beitrag 400000 pvSelbst2027 - beitrag 400000 pvSelbst2026 ≤ 3234 ∧
+    beitrag 400000 pvSelbst2027 - beitrag 400000 pvSelbst2026 = 1600 ∧
+    (pvPerson2026 true 400000).selbst + (pvPerson2026 true 400000).ausMitteln ≤ (pvPerson2026 false 400000).selbst + 1 ∧
+    (pvPerson2026 true 400000) = ⟨34000, 34000⟩ ∧
+    (pvPerson2027 true 400000).selbst + (pvPerson2027 true 400000).ausMitteln + beitrag 400000 40 ≤
+      (pvPerson2027 false 400000).selbst + 2 ∧
+    (pvPerson2027 true 400000) = ⟨37440, 30560⟩ ∧ (pvPerson2027 false 400000).selbst = 69600 ∧
+    (pvPerson2027Beschluss true 400000).selbst + (pvPerson2027Beschluss true 400000).ausMitteln ≤
+      (pvPerson2027Beschluss false 400000).selbst + 1 :=
+  ⟨(anhebung2027_allgemein 400000).1 (by decide), by decide, (aufschub2026_haelfte_allgemein 400000).2.1, by decide,
+    (aufschub2027_luecke_allgemein 400000).1, by decide, by decide, (beschluss_schliesst_luecke 400000).1⟩
 
 end AustrianLawLean.BSVG.Beitrag

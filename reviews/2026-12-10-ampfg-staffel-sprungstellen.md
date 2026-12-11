@@ -1,7 +1,7 @@
-# Semantisches Review vom 10. Dezember 2026: AMPFG, Sprungstellen der Staffel und Übergang (Commit `5d45461`)
+# Semantisches Review vom 10. Dezember 2026: AMPFG, Sprungstellen der Staffel und Übergang
 
 Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und `AGENTS.md` (Abschnitt 3, dazu `PAKET.md` „Häufige Fehler“).
-Gegenstand: `git diff HEAD~1 HEAD` auf Branch `fleet/ampfg-staffel-sprungstellen`, zwei Dateien:
+Gegenstand: der Beitrag „AMPFG: Sprungstellen der Staffel und Übergang allgemein bewiesen“, zwei Dateien:
 `AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean` (Kopf ergänzt, neue Abschnitte „Sprungstellen der Staffel“ und
 „Selbständige nach dem 31. Dezember 2026“) und `AustrianLawLean/Fragen/Arbeitslosenversicherung.lean` (neu, fünf Fragen).
 Kein `sorry`, kein `axiom`, kein `native_decide` im Diff. Keine Datei außer diesem Bericht geändert.
@@ -25,7 +25,7 @@ Funde: blockierend (Gate) 1, Klasse 1: 0, Klasse 2: 0, Klasse 3: 2, Klasse 4: 7.
 
 * **Diff** Zeile für Zeile gelesen, dazu der unveränderte Teil des Moduls (Definitionen `stufe`, `anteilDnUebergang`,
   `beitragSelbstStaffel`, `bglSelbst`).
-* **Normtexte** über `ris_gate.py tools/ris.py`: AMPFG § 2a (`NOR40227682`) und § 11 (`NOR40280212`), Fassung vom
+* **Normtexte** über `tools/ris.py`: AMPFG § 2a (`NOR40227682`) und § 11 (`NOR40280212`), Fassung vom
   10. 12. 2026. Der zitierte Wortlaut von § 2a Abs 1 bis 3 und 5 und von § 11 Abs 6 stimmt Zeichen für Zeichen. Der
   letzte Satz von § 11 Abs 6 („Für Lehrlinge … höchstens 1,15 Prozent“) ist richtig unter „Nicht modelliert“ eingetragen.
 * **Rechtsprechung:** `judikatur "AMPFG §11" --gericht Vwgh` ergab 0 Treffer, wie im Kopf angegeben.
@@ -186,6 +186,8 @@ erwünscht: eine Auskunft des Dachverbands oder der ÖGK zu den Beitragsgruppen 
 | 7 | Docstrings von `anteilDnJahr`, `beitragSelbstJahr`, `anteilDnJahr_monoton`, `beitragDn_monoton` und der Frage sagen „ab 2026“ bzw. „für Jahre vor 2026 gilt das Modell nicht“. Die Sätze bleiben für alle `jahr` formuliert (sie sind über das Modell wahr). |
 | 8 | Art auf „Novelle“ gesetzt; Gegenlesart und Suche nach Materialien (Websuche ohne Treffer) und Rechtsprechung (0 Treffer) im Eintrag. Ein Beleg, der die Lesart trägt, fehlt weiter; der Eintrag stellt die Lücke fest. |
 | 9 | `sprung_beispiel_2027` wendet jetzt `sprung_weniger_uebrig` an; je ein `example` für beide Teile von `falle_eins_2026` und für `keine_sprungstelle_spaet`; Zeile in `site/module.md` im Integrations-Commit nachgezogen. |
+
+**Nachtrag bei der Übernahme auf den aktuellen Stand (11. 12. 2026):** Der Hauptstrang hat am selben Tag Spannungen ohne Rechtsprechung in die Annahmen verschoben (keine neuen Spannungsarten; #655, #783), auch die zum AMPFG. Der in Fund 1 und 8 ergänzte Text (Gegenlesart, Beispiel 2030, Liste der Sätze unter der Lesart, Suche nach Materialien und Rechtsprechung) steht deshalb jetzt in Annahme (7) des Kopfes von `AustrianLawLean/AMPFG/Arbeitslosenversicherung.lean`; die Docstrings verweisen auf Annahme (7) statt auf die Spannung. Die bisherigen Annahmen (7) bis (9) des Beitrags heißen jetzt (8) bis (10).
 
 ## Rückmeldung an den Autor
 

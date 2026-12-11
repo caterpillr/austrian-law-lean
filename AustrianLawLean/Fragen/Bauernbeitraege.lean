@@ -19,7 +19,7 @@ open BSVG.Beitragsgrundlage in
     der Mindestbeitragsgrundlage?
     **Antwort:** Ja: Unter 2 100 Euro Einheitswert liegt der Versicherungswert 2026 unter 551,10 Euro, und es gilt die
     Mindestbeitragsgrundlage (§ 23 Abs 10 lit a sublit aa BSVG). Ab 2 100 Euro liegt die Beitragsgrundlage darüber.
-    In der Unfallversicherung reicht die Mindestgrundlage (1 091,21 Euro) bis unter 4 100 Euro Einheitswert. -/
+    In der Unfallversicherung ohne Option reicht die Mindestgrundlage (1 091,21 Euro) bis unter 4 100 Euro Einheitswert. -/
 theorem frage_mindest_2050 :
     bgl hundertsaetze2026 2050 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 = mindestKvPv2026 ∧
     mindestKvPv2026 < bgl hundertsaetze2026 2100 mindestKvPv2026 GSVG.Beitragsgrundlage.hbgMonat2026 ∧
