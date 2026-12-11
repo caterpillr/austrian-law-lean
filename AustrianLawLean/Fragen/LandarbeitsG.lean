@@ -35,6 +35,20 @@ theorem frage_urlaub_nach_25_jahren :
     LAG.Urlaub.ausmass 300 = 36 ∧ LAG.Urlaub.ausmass 299 = 30 := by
   decide
 
+/-- **Frage:** Mein Urlaubsjahr in einem Landwirtschaftsbetrieb endete am 31. Dezember 2026, danach war ich zwölf Monate in Karenz. Kann
+    mein restlicher Urlaub wegen der Karenz früher verjähren als ohne sie?
+    **Antwort:** Nein. Die Frist von zwei Jahren ab dem Ende des Urlaubsjahres „verlängert sich bei Inanspruchnahme einer Karenz gemäß den §§ 35
+    bis 39 um den Zeitraum der Karenz“ (§ 100 Abs 7 LAG). Im Modell gilt für jedes Ende des Urlaubsjahres ab 2000 und jeden Stichtag: Ist der
+    Anspruch mit Karenz verjährt, dann auch ohne (`LAG.Urlaub.karenz_nie_frueher`). Hier: ohne Karenz am 1. Jänner 2029 verjährt, mit zwölf
+    Monaten Karenz erst am 1. Jänner 2030. Annahme: Karenz in ganzen Monaten, Frist bis zum Tag gleicher Benennung (Lesart des Moduls); ob die
+    Verjährung bei fehlendem Hinweis des Betriebs überhaupt eintritt, sagt das Modell nicht (Kopf von `LAG.Urlaub`). -/
+theorem frage_urlaub_verjaehrung_karenz (stichtag : Datum) (hs : stichtag.gueltig = true)
+    (h : LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ stichtag 12 = true) :
+    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ stichtag 0 = true ∧
+    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true ∧ LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 12 = false ∧
+    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 1, 1⟩ 12 = true :=
+  ⟨LAG.Urlaub.karenz_nie_frueher _ _ 0 12 (by decide) (by decide) (by decide) hs h, by decide, by decide, by decide⟩
+
 /-! ## Kündigung -/
 
 /-- **Frage:** Ich arbeite seit zwölf Jahren in einem Forstbetrieb und bekomme am 20. November 2026 die Kündigung des Betriebs. Endet mein Arbeitsverhältnis erst am 31. März 2027?
