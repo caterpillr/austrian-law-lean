@@ -122,7 +122,7 @@ theorem mia_abloese :
     let v : Vereinbarung :=
       { art := .uebernahmeAbloese, leistung := 300000, gegenleistung := 120000
         uebersiedlungskosten := 20000 }
-    zulaessigerBetrag v = 140000 ∧ verbotenerBetrag v = 160000 ∧ verboten v = true ∧
+    zulaessigerBetrag v = some 140000 ∧ verbotenerBetrag v = some 160000 ∧ verboten v = .ja ∧
     MRG.Abloese.verjaehrungJahre true = 10 ∧ strafeObergrenze 160000 false = 1500000 := by
   decide
 

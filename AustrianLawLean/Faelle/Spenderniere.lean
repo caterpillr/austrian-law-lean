@@ -32,8 +32,10 @@ Vier Module des OTPG und zwei Anschlüsse an vorhandene Module:
 
 * **Der Geburtstag entscheidet (`jonas_am_5_und_6_dezember`):** Am 5. Dezember ist Jonas 17 (nach
   `Grundlagen/Lebensalter.lean`), die Entnahme unzulässig nach § 8 Abs 1 OTPG, auch wenn die Eltern
-  zustimmen. Am 6. Dezember ist er 18 und, weil sonst alles erfüllt ist, kommt das Modell auf
-  `zulaessig`. Das ist ein Ergebnis über die modellierten Hürden, kein ärztliches Urteil.
+  zustimmen. Am 6. Dezember ist er 18 und, weil sonst alles erfüllt ist (einschließlich der
+  vermuteten Entscheidungsfähigkeit nach § 24 Abs 2 Satz 2 ABGB, `entscheidungsfaehig := true`, und
+  der im Sachverhalt gesetzten Wertungen), kommt das Modell auf `zulaessig`. Das ist ein Ergebnis
+  über die modellierten Hürden, kein ärztliches Urteil.
 * **Geld:** Die 15 000 Euro für die Niere sind verboten und das Geschäft ist nichtig (§ 4 Abs 2, 5);
   der Verdienstentgang ist als angemessene Entschädigung eines lebenden Spenders ausgenommen (§ 4 Abs 3).
   Wer 15 000 Euro verspricht, begeht eine Verwaltungsübertretung nach § 18 Abs 2 Z 1 (bis zu 36 340
@@ -77,20 +79,29 @@ open Grundlagen OTPG
 /-- Jonas, geboren am 6. Dezember 2008. -/
 def jonasGeburt : Datum := ⟨2008, 12, 6⟩
 
-/-- Jonas’ Spende, vollständig und unterschrieben: Alter ist eine Frage des Stichtags. -/
+/-- Jonas’ Spende, vollständig und unterschrieben (Annahmen: entscheidungsfähig über
+    `entscheidungsfaehig := true` nach der Zweifelsvermutung bei Volljährigen gemäß § 24 Abs 2 Satz 2
+    ABGB sowie die Wertungen wie im Sachverhalt: freiwillig `.ja`, umfassend aufgeklärt `.ja`, kein
+    ernstes Risiko `.nein`): Alter ist eine Frage des Stichtags. -/
 def jonas (stichtag : Datum) : Lebendspende.Spende :=
   { Lebendspende.vollstaendig with lebensalter := Datum.lebensalter jonasGeburt stichtag }
 
 /-- Teil 1: Am 5. Dezember 2026 ist Jonas 17 und die Entnahme unzulässig (§ 8 Abs 1), am 6. Dezember
-    18 und sie ist nach den modellierten Hürden zulässig. Der Verstoß einer Entnahme am 5. wäre Abs 2
-    Z 8 mit bis zu 36 340 Euro. -/
+    18 und sie ist nach den modellierten Hürden unter den genannten Annahmen (`entscheidungsfaehig := true`
+    nach der Zweifelsvermutung bei Volljährigen gemäß § 24 Abs 2 Satz 2 ABGB sowie die gesetzten Wertungen)
+    zulässig (bliebe etwa das Risiko offen, meldet das Modell `wertungOffen` bzw. bei `Verstoss.ausSpende`
+    `offen`). Der Verstoß einer Entnahme am 5. wäre Abs 2 Z 8 mit bis zu 36 340 Euro (`Verstoss.ausSpende`). -/
 theorem jonas_am_5_und_6_dezember :
     Datum.lebensalter jonasGeburt ⟨2026, 12, 5⟩ = 17 ∧
     (jonas ⟨2026, 12, 5⟩).ergebnis = .unzulaessigMinderjaehrig ∧
-    Strafbestimmungen.Verstoss.ausLebendspende (jonas ⟨2026, 12, 5⟩).ergebnis = some .a2z8 ∧
+    Strafbestimmungen.Verstoss.ausSpende (jonas ⟨2026, 12, 5⟩) = .verstoss .a2z8 ∧
     Datum.lebensalter jonasGeburt ⟨2026, 12, 6⟩ = 18 ∧
     (jonas ⟨2026, 12, 6⟩).ergebnis = .zulaessig ∧
-    (jonas ⟨2026, 12, 7⟩).ergebnis = .zulaessig := by
+    (jonas ⟨2026, 12, 7⟩).ergebnis = .zulaessig ∧
+    ({ jonas ⟨2026, 12, 6⟩ with ernstesRisiko := .offen } : Lebendspende.Spende).ergebnis
+      = .wertungOffen ∧
+    Strafbestimmungen.Verstoss.ausSpende { jonas ⟨2026, 12, 6⟩ with ernstesRisiko := .offen }
+      = .offen := by
   decide
 
 /-- Teil 2: Clara. 15 000 Euro für die Niere sind verboten und nichtig und, wenn versprochen, Abs 2

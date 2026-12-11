@@ -1,12 +1,14 @@
 import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.AVG.Fristen
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Amtshaftung (§§ 1, 2, 3, 6, 8, 9 AHG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026 (für § 8 auch mit `--datum 2027-06-01` abgefragt,
-unverändert), CC BY 4.0. Amtshaftungsgesetz (Gesetzesnummer 10000227): § 1 (`NOR40148282`), § 2
-(`NOR40148283`), § 3 (`NOR40148284`), § 6 (`NOR40153328`), § 8 (`NOR40270761`), § 9 (`NOR12014359`).
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (Wortlaut § 2 erneut geprüft am 11. Dezember 2026;
+für § 8 auch mit `--datum 2027-06-01` abgefragt, unverändert), CC BY 4.0. Amtshaftungsgesetz
+(Gesetzesnummer 10000227): § 1 (`NOR40148282`), § 2 (`NOR40148283`), § 3 (`NOR40148284`), § 6
+(`NOR40153328`), § 8 (`NOR40270761`), § 9 (`NOR12014359`).
 
 Zitate:
 * **§ 1 Abs 1 AHG:** „Der Bund, die Länder, die Gemeinden, sonstige Körperschaften des öffentlichen
@@ -84,12 +86,16 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 * **OGH RS0043435** (§ 2 Abs 2): „Die tatsächliche Vornahme des Versuches einer Schadensabwendung
   nach § 2 Abs 2 AHG und seine Erfolglosigkeit oder aber der Nachweis bzw die Offenkundigkeit der
   Unmöglichkeit, den Schaden noch rechtzeitig abzuwenden, sind Voraussetzungen des Klagsanspruches.“
-* **OGH RS0027565** (§ 2 Abs 2): „Nach den allgemeinen Regeln des Schadenersatzrechtes (§ 1304 ABGB) setzt
-  auch der Ausschluss des Ersatzanspruches nach § 2 Abs 2 AHG ein Verschulden oder besser eine
-  Sorglosigkeit des Amtshaftungsklägers im Umgang mit seinen eigenen Rechtsgütern voraus.“ Das Modell
-  führt das als Eingabe `sorglos` (Vorgabe: ja).
-* **OGH RS0052920** (§ 2 Abs 2): „Nur die Unterlassung offenbar aussichtsloser Abhilfemaßnahmen
-  lässt die Rechtsfolgen des § 2 Abs 2 AHG nicht eintreten […]“
+* **OGH RS0027565** (`ECLI:AT:OGH0002:1982:RS0027565`, § 2 Abs 2): „Nach den allgemeinen Regeln des
+  Schadenersatzrechtes (§ 1304 ABGB) setzt auch der Ausschluss des Ersatzanspruches nach § 2 Abs 2 AHG ein
+  Verschulden oder besser eine Sorglosigkeit des Amtshaftungsklägers im Umgang mit seinen eigenen
+  Rechtsgütern voraus.“ Das Modell führt das als Wertungsfeld `Sachverhalt.sorglos` (`Wertung`,
+  Voreinstellung `offen`).
+* **OGH RS0052920** (`ECLI:AT:OGH0002:1995:RS0052920`, § 2 Abs 2): „Nur die Unterlassung offenbar
+  aussichtsloser Abhilfemaßnahmen lässt die Rechtsfolgen des § 2 Abs 2 AHG nicht eintreten, was vor allem
+  dann der Fall ist, wenn ein bestimmter Rechtsbehelf schon nach seiner abstrakten Wirkungsmöglichkeit zur
+  Schadensabwehr ungeeignet ist (vgl JBl 1993,788; JBl 1992,249).“ Das Modell führt das als Wertungsfeld
+  `Sachverhalt.offenbarAussichtslos` (`Wertung`, Voreinstellung `offen`).
 * **OGH RS0114221** (§ 2 Abs 2, § 6 Abs 1): „§ 6 Abs 1 AHG ist daher nicht so zu verstehen, dass
   die Verjährung erst ein Jahr nach Rechtskraft der rechtsverletzenden Entscheidung oder Verfügung
   beginnen kann, sondern sieht ähnlich wie die Vorschrift des § 1494 ABGB bloß eine Ablaufhemmung
@@ -125,9 +131,11 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   Schaden durch Rechtsmittel oder Beschwerde abwendbar und wurde nichts ergriffen (und war es nicht
   offenbar aussichtslos), ist der Ersatz null, auch bei rechtswidrigem und schuldhaftem Verhalten
   des Organs (§ 2 Abs 2); das setzt nach RS0027565 voraus, dass die Unterlassung dem Geschädigten als
-  Sorglosigkeit vorzuwerfen ist (Eingabe `sorglos`, Vorgabe ja; ohne Sorglosigkeit bleibt der Ersatz
-  voll, `ohne_sorglosigkeit_voller_ersatz`). Ein Teil des Schadens, der trotz Rechtsmittel entstanden wäre, bleibt
-  ersatzfähig (`teilweise_abwendbar`).
+  Sorglosigkeit vorzuwerfen ist (`sorglos = .ja`, `offenbarAussichtslos = .nein`; ohne Sorglosigkeit bleibt
+  der Ersatz voll, `ohne_sorglosigkeit_voller_ersatz`). Ein Teil des Schadens, der trotz Rechtsmittel
+  entstanden wäre, bleibt ersatzfähig (`teilweise_abwendbar`). Bleibt eine Wertung offen, meldet `pruefe`
+  bei positivem abwendbarem Schaden und unterlassenem Rechtsmittel `rettungspflichtOffen`, nie `haftet`
+  und nie `rettungspflichtVerletzt`.
 * **Das Ergreifen des Rechtsmittels schadet nie (`ergreifen_nie_schlechter`):** Mit Rechtsmittel
   ist der Ersatz nie niedriger als ohne (bei sonst gleichem Sachverhalt).
 * **Nie mehr als der Schaden (`ersatz_hoechstens_schaden`), nie ohne Verschulden
@@ -156,9 +164,51 @@ anerkannter Feiertag, nicht Samstag; wörtlich nur für die Abgabe einer Erklär
 Gegenstand der abgefragten Rechtssätze). (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
 im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich ist, ob das Verhalten
 rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens
-vermeidbar gewesen wäre und ob die Unterlassung des Rechtsmittels sorglos war (RS0027565), sind Eingaben.
+vermeidbar gewesen wäre, sind Eingaben; ob das Rechtsmittel offenbar aussichtslos und das Unterlassen
+sorglos war (RS0052920, RS0027565), sind Wertungsfelder (`Wertung`, Voreinstellung `offen`).
 (5) Die Hemmung nach § 6 Abs 1 Satz 3 wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist
 ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m, siehe Rechtsprechung).
+
+## Wertungen (AP 177)
+
+Die beiden Wertungsfelder zur Rettungspflicht in `Sachverhalt` (früher `offenbarAussichtslos : Bool := false`
+und `sorglos : Bool := true`) sind jetzt `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit
+Voreinstellung `offen`:
+* `Sachverhalt.offenbarAussichtslos` (§ 2 Abs 2 mit OGH RS0052920: „Nur die Unterlassung offenbar
+  aussichtsloser Abhilfemaßnahmen lässt die Rechtsfolgen des § 2 Abs 2 AHG nicht eintreten“).
+* `Sachverhalt.sorglos` (§ 2 Abs 2 mit OGH RS0027565: „Verschulden oder besser eine Sorglosigkeit des
+  Amtshaftungsklägers im Umgang mit seinen eigenen Rechtsgütern“).
+
+`rettungspflichtBefreit` verknüpft `rechtsmittelErgriffen`, `offenbarAussichtslos` und `nicht sorglos` nach
+Kleene (`Wertung.oder`, `Wertung.nicht`). `vermeidbar` liefert `Option Nat`: Bei `min abwendbarCent
+schadenCent = 0` steht `some 0` unabhängig von offenen Wertungen fest; sonst liefert es `some 0` bei
+Befreiung (`ja`), `some (min abwendbarCent schadenCent)` bei `nein` und `none` bei `offen`. In `pruefe`
+schlagen alle festen gesetzlichen Hürden (`vollziehung`, `ausHoechstgerichtlichemErkenntnis`, `rechtswidrig`,
+`verschulden`) und ein ergriffenes Rechtsmittel (`rechtsmittelErgriffen = true`) offene Wertungen. Hängt das
+Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `rettungspflichtOffen`, nie
+`haftet` und nie `rettungspflichtVerletzt` (`rettungspflichtBefreit_mono`,
+`rettungspflichtBefreit_bestimmt_bleibt`, `vermeidbar_bestimmt_bleibt`, `pruefe_bestimmt_bleibt`,
+`rettungspflicht_offen_nie_haftet_oder_verletzt`).
+
+**Verbleibende `Bool`-Parameter und ihre Einordnung:**
+* `Sachverhalt.vollziehung : Bool` (Pflichtparameter ohne Voreinstellung; Tatbestands- und
+  Einordnungsparameter zu § 1 Abs 1 „in Vollziehung der Gesetze“, vgl. RS0049948 — enthält einen
+  abgrenzenden Wertungsanteil, im Modell als Pflicht-`Bool` belassen).
+* `Sachverhalt.rechtswidrig : Bool` (Pflichtparameter ohne Voreinstellung; rechtliche Vorfrage zu § 1 Abs 1,
+  im Modell als Pflicht-`Bool` belassen).
+* `Sachverhalt.rechtsmittelErgriffen : Bool` (Pflichtparameter ohne Voreinstellung; Tatsachen- und
+  Verfahrensparameter zu § 2 Abs 2).
+* `Sachverhalt.ausHoechstgerichtlichemErkenntnis : Bool := false` (Tatsachen- und Verfahrensparameter zu § 2
+  Abs 3; Voreinstellung `false` = permissiv für den Geschädigten, kein Höchstgerichtserkenntnis angenommen).
+* `Verjaehrung.zehnJahre : Bool := false` (Tatsachenparameter zu § 6 Abs 1 Satz 2; Voreinstellung `false` =
+  zehnjährige Frist nicht angenommen).
+* `Gericht.landesgerichtZivil : Bool` (Pflichtparameter ohne Voreinstellung; Tatsachen- und
+  Zuständigkeitsparameter zu § 9 Abs 1).
+* Funktionsparameter ohne Voreinstellung: `stimmfuehrerHaftet` (`dafuerGestimmt`, `unrichtigeDarstellung` als
+  Tatsachenparameter; `sorgfaltGrobVernachlaessigt` enthält zu § 3 Abs 3 „grobfahrlässig“ einen
+  Wertungsanteil, als Pflicht-`Bool` belassen), `kostenersatzNachParagraf45` (`klageVorFrist`, `erstImStreit`,
+  `anerkanntOderErfuellt` als Verfahrensparameter; `hinreichendAufgefordert` enthält zu § 8 Abs 2 „hinreichend
+  deutlich“ einen Wertungsanteil, als Pflicht-`Bool` belassen).
 
 ## Nicht modelliert
 
@@ -166,9 +216,10 @@ ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m, sie
   (RS0124590, nur zitiert), der Umfang des Ersatzes (§ 1293 ff ABGB, nur Geld), Amtshaftung für
   Gesetzgebung, Rechtswidrigkeit von Verordnungen, Mitverschulden (§ 1304 ABGB, siehe
   `ABGB/Schadenersatz.lean`).
-* Zu § 2: Beweislast des Klägers im Einzelnen (nur als Eingabe), die Bindung des Amtshaftungsgerichts
-  an den VwGH (RS0050218), Feststellung einer Rechtswidrigkeit durch das Höchstgericht, § 2 Abs 1
-  (kein bestimmtes Organ nötig) als Beweisfrage.
+* Zu § 2: die inhaltliche Beurteilung, wann eine Abhilfemaßnahme offenbar aussichtslos oder ihr Unterlassen
+  sorglos war (Wertungsfelder, vom Aufrufer zu entscheiden), Beweislast des Klägers im Einzelnen (nur als
+  Eingabe), die Bindung des Amtshaftungsgerichts an den VwGH (RS0050218), Feststellung einer
+  Rechtswidrigkeit durch das Höchstgericht, § 2 Abs 1 (kein bestimmtes Organ nötig) als Beweisfrage.
 * Zu § 3: Höhe der Mäßigung (§ 2 Abs 2 DHG), Ausgleich unter mehreren Organen, Regress gegen
   Kollegialorgane außer der Haftungsfrage des Stimmführers.
 * Zu § 8 Abs 2: die zeitliche Begrenzung des Kostenersatzes („für die Dauer von drei Monaten ab
@@ -191,12 +242,13 @@ open AustrianLawLean.AVG.Fristen
 /-! ## Haftung des Rechtsträgers (§ 1, § 2 Abs 2 und 3) -/
 
 /-- Sachverhalt eines Amtshaftungsanspruchs (§ 1 Abs 1, § 2 Abs 2 und 3 AHG). Die Beträge sind in
-    Cent. -/
+    Cent. Die Wertungsfelder `offenbarAussichtslos` und `sorglos` haben den Typ
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. -/
 structure Sachverhalt where
   /-- § 1 Abs 1 und 2: Eine physische Person handelt als Organ „in Vollziehung der Gesetze“
-      (Gerichtsbarkeit oder Verwaltung); unbestimmter Begriff, Eingabe. -/
+      (Gerichtsbarkeit oder Verwaltung); Pflichtparameter ohne Voreinstellung. -/
   vollziehung : Bool
-  /-- § 1 Abs 1: Das Verhalten war rechtswidrig. -/
+  /-- § 1 Abs 1: Das Verhalten war rechtswidrig (Pflichtparameter ohne Voreinstellung). -/
   rechtswidrig : Bool
   /-- § 1 Abs 1: Verschulden des Organs („schuldhaft“); Grad nach `ABGB/Schadenersatz.lean`. -/
   verschulden : Verschuldensgrad
@@ -207,19 +259,36 @@ structure Sachverhalt where
       vermeidbar war). -/
   abwendbarCent : Nat
   /-- § 2 Abs 2: Der Geschädigte hat das Rechtsmittel (die Beschwerde an das Verwaltungsgericht,
-      die Revision) ergriffen. -/
+      die Revision) ergriffen (Tatsachen- und Verfahrensparameter). -/
   rechtsmittelErgriffen : Bool
-  /-- § 2 Abs 2 mit OGH RS0052920: Die Abhilfemaßnahme war offenbar aussichtslos. -/
-  offenbarAussichtslos : Bool := false
+  /-- § 2 Abs 2 mit OGH RS0052920: Die Abhilfemaßnahme war offenbar aussichtslos (Wertung,
+      Voreinstellung `offen`). -/
+  offenbarAussichtslos : Grundlagen.Wertung.Wertung := .offen
   /-- § 2 Abs 2 mit OGH RS0027565: Das Unterlassen des Rechtsmittels war Sorglosigkeit des Geschädigten
-      im Umgang mit seinen eigenen Rechtsgütern (Verschulden im Sinn des § 1304 ABGB). -/
-  sorglos : Bool := true
-  /-- § 2 Abs 3: Der Anspruch wird aus einem Erkenntnis des VfGH, OGH oder VwGH abgeleitet. -/
+      im Umgang mit seinen eigenen Rechtsgütern (Verschulden im Sinn des § 1304 ABGB; Wertung,
+      Voreinstellung `offen`). -/
+  sorglos : Grundlagen.Wertung.Wertung := .offen
+  /-- § 2 Abs 3: Der Anspruch wird aus einem Erkenntnis des VfGH, OGH oder VwGH abgeleitet
+      (Tatsachen- und Verfahrensparameter, Voreinstellung `false` = permissiv für den Geschädigten). -/
   ausHoechstgerichtlichemErkenntnis : Bool := false
   deriving DecidableEq, Repr
 
+/-- Informationsordnung auf `Sachverhalt`: `s'` verfeinert `s`, wenn `offenbarAussichtslos` und
+    `sorglos` verfeinert werden und alle übrigen Felder gleich bleiben. -/
+def Sachverhalt.Verfeinert (s s' : Sachverhalt) : Prop :=
+  s.vollziehung = s'.vollziehung ∧
+  s.rechtswidrig = s'.rechtswidrig ∧
+  s.verschulden = s'.verschulden ∧
+  s.schadenCent = s'.schadenCent ∧
+  s.abwendbarCent = s'.abwendbarCent ∧
+  s.rechtsmittelErgriffen = s'.rechtsmittelErgriffen ∧
+  Grundlagen.Wertung.Wertung.Verfeinert s.offenbarAussichtslos s'.offenbarAussichtslos ∧
+  Grundlagen.Wertung.Wertung.Verfeinert s.sorglos s'.sorglos ∧
+  s.ausHoechstgerichtlichemErkenntnis = s'.ausHoechstgerichtlichemErkenntnis
+
 /-- Ausgang der Prüfung. Alle Fälle, in denen der Anspruch nicht besteht, haben einen eigenen
-    Konstruktor; „kein Anspruch“ ist nie ein Ersatz von null. -/
+    Konstruktor; „kein Anspruch“ ist nie ein Ersatz von null, und eine offene Wertung bei der
+    Rettungspflicht führt zu `rettungspflichtOffen`. -/
 inductive Ergebnis where
   /-- Der Rechtsträger haftet; Ersatz in Cent (§ 1 Abs 1). -/
   | haftet (cent : Nat)
@@ -234,50 +303,160 @@ inductive Ergebnis where
   /-- Der Schaden war durch Rechtsmittel oder Beschwerde abwendbar und wurde nicht abgewendet
       (§ 2 Abs 2, „Rettungspflicht“). -/
   | rettungspflichtVerletzt
+  /-- § 2 Abs 2 mit OGH RS0052920, RS0027565: Ein positiver Schadensteil wäre abwendbar gewesen und es
+      wurde kein Rechtsmittel ergriffen, aber mindestens eine der Wertungen `offenbarAussichtslos` oder
+      `sorglos` ist offen; ob und in welcher Höhe gehaftet wird, ist nicht entschieden (AP 177). -/
+  | rettungspflichtOffen
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2 mit OGH RS0108081, RS0052920: Der vermeidbare Teil des Schadens, den die Geschädigte
-    hätte abwenden können. Ergriff sie das Rechtsmittel, oder war es offenbar aussichtslos, oder
-    war das Unterlassen nicht sorglos (RS0027565), ist nichts vermeidbar (RS0052920 nennt nur die
-    Unterlassung offenbar aussichtsloser Maßnahmen als unschädlich). -/
-def vermeidbar (s : Sachverhalt) : Nat :=
-  if s.rechtsmittelErgriffen || s.offenbarAussichtslos || !s.sorglos then 0
-  else min s.abwendbarCent s.schadenCent
+/-- § 2 Abs 2 mit OGH RS0052920, RS0027565: Ist der Geschädigte von den Rechtsfolgen der
+    Rettungspflicht befreit (Rechtsmittel ergriffen, Maßnahme offenbar aussichtslos oder Unterlassen
+    nicht sorglos)? Verknüpfung nach Kleene (`Wertung.oder`, `Wertung.nicht`). Hinweis zum Verhältnis
+    der beiden Rechtssätze: Dem Wortlaut nach nennt RS0052920 „Nur“ die Unterlassung offenbar
+    aussichtsloser Maßnahmen als unschädlich, während RS0027565 den Anspruchsausschluss an Sorglosigkeit
+    bindet; beide stehen in der Entscheidungsliste derselben Entscheidungen (etwa 1 Ob 241/97s,
+    1 Ob 123/15t), eine Spannung, die der OGH benennt, ist nicht belegt. Das Modell kombiniert beide
+    Ausnahmen gleichrangig über `Wertung.oder`. -/
+def rettungspflichtBefreit (s : Sachverhalt) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder
+    (Grundlagen.Wertung.Wertung.ofBool s.rechtsmittelErgriffen)
+    (Grundlagen.Wertung.Wertung.oder s.offenbarAussichtslos
+      (Grundlagen.Wertung.Wertung.nicht s.sorglos))
+
+/-- § 2 Abs 2 mit OGH RS0108081, RS0052920, RS0027565: Der vermeidbare Teil des Schadens, den die
+    Geschädigte hätte abwenden können (`Option Nat`, `none` bei offener Rettungspflicht-Wertung und
+    positivem abwendbarem Schaden). Ist `min abwendbarCent schadenCent = 0`, steht `some 0` unabhängig
+    von offenen Wertungen fest. Ergriff sie das Rechtsmittel, war es offenbar aussichtslos (`ja`) oder
+    war das Unterlassen nicht sorglos (`sorglos = nein`), ist nichts vermeidbar (`some 0`; RS0052920
+    nennt nur die Unterlassung offenbar aussichtsloser Maßnahmen als unschädlich, vgl. den Hinweis bei
+    `rettungspflichtBefreit`). -/
+def vermeidbar (s : Sachverhalt) : Option Nat :=
+  let m := min s.abwendbarCent s.schadenCent
+  if m == 0 then some 0
+  else match rettungspflichtBefreit s with
+  | .ja => some 0
+  | .nein => some m
+  | .offen => none
 
 /-- Prüfung des Amtshaftungsanspruchs nach § 1 Abs 1 und § 2 Abs 2 und 3 AHG. Reihenfolge der
     Prüfung: Vollziehung, Höchstgericht (§ 2 Abs 3), Rechtswidrigkeit, Verschulden, Rettungspflicht
-    (§ 2 Abs 2, mit Sorglosigkeit nach RS0027565). Ersetzt wird der Schaden ohne den vermeidbaren Teil; bleibt nichts übrig, obwohl
-    ein Teil vermeidbar war, ist es `rettungspflichtVerletzt`. -/
+    (§ 2 Abs 2, mit RS0052920 und RS0027565). Die festen Hürden und ein ergriffenes Rechtsmittel
+    schlagen offene Wertungen. Hängt der vermeidbare Teil an offenen Wertungen, liefert `pruefe`
+    `rettungspflichtOffen`. Ersetzt wird der Schaden ohne den vermeidbaren Teil; bleibt nichts übrig,
+    obwohl ein Teil vermeidbar war, ist es `rettungspflichtVerletzt`. -/
 def pruefe (s : Sachverhalt) : Ergebnis :=
   if !s.vollziehung then .keineVollziehung
   else if s.ausHoechstgerichtlichemErkenntnis then .hoechstgerichtlichesErkenntnis
   else if !s.rechtswidrig then .nichtRechtswidrig
   else if !s.verschulden.istVerschulden then .keinVerschulden
-  else if s.schadenCent - vermeidbar s = 0 && 0 < vermeidbar s then .rettungspflichtVerletzt
-  else .haftet (s.schadenCent - vermeidbar s)
+  else match vermeidbar s with
+  | none => .rettungspflichtOffen
+  | some v =>
+      if s.schadenCent - v = 0 && 0 < v then .rettungspflichtVerletzt
+      else .haftet (s.schadenCent - v)
 
-/-- Hilfssatz: Der vermeidbare Teil ist höchstens der Schaden. -/
-theorem vermeidbar_le (s : Sachverhalt) : vermeidbar s ≤ s.schadenCent := by
-  unfold vermeidbar
-  split <;> omega
+/-- **Satz (Monotonie von `rettungspflichtBefreit`, AP 177).** -/
+theorem rettungspflichtBefreit_mono {s s' : Sachverhalt} (h : s.Verfeinert s') :
+    Grundlagen.Wertung.Wertung.Verfeinert (rettungspflichtBefreit s) (rettungspflichtBefreit s') := by
+  obtain ⟨_, _, _, _, _, hr, ha, hso, _⟩ := h
+  unfold rettungspflichtBefreit
+  rw [← hr]
+  exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.oder_mono ha (Grundlagen.Wertung.Wertung.nicht_mono hso))
+
+/-- **Satz (bestimmt bleibt bestimmt, `rettungspflichtBefreit`, AP 177).** -/
+theorem rettungspflichtBefreit_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s')
+    (hb : rettungspflichtBefreit s ≠ .offen) : rettungspflichtBefreit s' = rettungspflichtBefreit s :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (rettungspflichtBefreit_mono h) hb).symm
+
+/-- **Satz (bestimmt bleibt bestimmt, `vermeidbar`, AP 177):** Steht der vermeidbare Schaden fest
+    (`some _`), bleibt er bei jeder Verfeinerung der Wertungen gleich. -/
+theorem vermeidbar_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s')
+    (hb : (vermeidbar s).isSome) : vermeidbar s' = vermeidbar s := by
+  have hm : min s.abwendbarCent s.schadenCent = min s'.abwendbarCent s'.schadenCent := by
+    rw [h.2.2.2.1, h.2.2.2.2.1]
+  unfold vermeidbar at hb ⊢
+  rw [← hm]
+  cases h0 : (min s.abwendbarCent s.schadenCent == 0)
+  · simp only [h0, Bool.false_eq_true, ↓reduceIte] at hb ⊢
+    cases hr : rettungspflichtBefreit s with
+    | offen => simp [hr] at hb
+    | ja =>
+      have heq := rettungspflichtBefreit_bestimmt_bleibt h (by simp [hr])
+      rw [heq, hr]
+    | nein =>
+      have heq := rettungspflichtBefreit_bestimmt_bleibt h (by simp [hr])
+      rw [heq, hr]
+  · simp [h0]
+
+/-- **Satz (bestimmt bleibt bestimmt, `pruefe`, AP 177):** Steht das Ergebnis von `pruefe` fest (nicht
+    `rettungspflichtOffen`), bleibt es bei jeder Verfeinerung der Wertungen gleich. -/
+theorem pruefe_bestimmt_bleibt {s s' : Sachverhalt} (h : s.Verfeinert s')
+    (hb : pruefe s ≠ .rettungspflichtOffen) : pruefe s' = pruefe s := by
+  obtain ⟨hv, hrw, hvs, hsc, hab, hre, ha, hso, hhg⟩ := h
+  have hfull : s.Verfeinert s' := ⟨hv, hrw, hvs, hsc, hab, hre, ha, hso, hhg⟩
+  unfold pruefe at hb ⊢
+  rw [← hv, ← hhg, ← hrw, ← hvs, ← hsc]
+  by_cases h1 : s.vollziehung = true <;> simp [h1] at hb ⊢
+  by_cases h2 : s.ausHoechstgerichtlichemErkenntnis = true <;> simp [h2] at hb ⊢
+  by_cases h3 : s.rechtswidrig = true <;> simp [h3] at hb ⊢
+  by_cases h4 : s.verschulden.istVerschulden = true <;> simp [h4] at hb ⊢
+  cases hvm : vermeidbar s with
+  | none => simp [hvm] at hb
+  | some v =>
+    have heq : vermeidbar s' = some v := by
+      rw [vermeidbar_bestimmt_bleibt hfull (by simp [hvm]), hvm]
+    simp [heq]
+
+/-- **Satz (offene Rettungspflicht gewährt nie Ersatz und versagt ihn nie, AP 177):** Ist bei positivem
+    abwendbarem Schaden die Befreiung von der Rettungspflicht offen, liefert `pruefe` weder `haftet`
+    noch `rettungspflichtVerletzt` (entweder greift eine frühere feste Hürde oder `rettungspflichtOffen`). -/
+theorem rettungspflicht_offen_nie_haftet_oder_verletzt (s : Sachverhalt)
+    (hpos : 0 < min s.abwendbarCent s.schadenCent) (ho : rettungspflichtBefreit s = .offen) :
+    (∀ x, pruefe s ≠ .haftet x) ∧ pruefe s ≠ .rettungspflichtVerletzt := by
+  have hm0 : (min s.abwendbarCent s.schadenCent == 0) = false := by
+    apply beq_false_of_ne
+    omega
+  have hvm : vermeidbar s = none := by
+    unfold vermeidbar
+    simp [hm0, ho]
+  unfold pruefe
+  rw [hvm]
+  cases s.vollziehung <;> cases s.ausHoechstgerichtlichemErkenntnis <;>
+    cases s.rechtswidrig <;> cases s.verschulden.istVerschulden <;> simp
+
+/-- Hilfssatz: Ein feststehender vermeidbarer Teil ist höchstens der Schaden. -/
+theorem vermeidbar_le (s : Sachverhalt) (v : Nat) (h : vermeidbar s = some v) :
+    v ≤ s.schadenCent := by
+  unfold vermeidbar at h
+  dsimp only at h
+  by_cases h0 : (min s.abwendbarCent s.schadenCent == 0) = true
+  · simp [h0] at h; omega
+  · simp [h0] at h
+    cases hr : rettungspflichtBefreit s <;> simp [hr] at h <;> omega
 
 /-- Hilfssatz: Die Bedingungen, unter denen `pruefe` auf `haftet` erkennt. -/
 theorem haftet_bedingungen (s : Sachverhalt) (x : Nat) (h : pruefe s = .haftet x) :
     s.vollziehung = true ∧ s.ausHoechstgerichtlichemErkenntnis = false ∧ s.rechtswidrig = true ∧
-      s.verschulden.istVerschulden = true ∧ x = s.schadenCent - vermeidbar s := by
+      s.verschulden.istVerschulden = true ∧
+      ∃ v, vermeidbar s = some v ∧ x = s.schadenCent - v := by
   unfold pruefe at h
   by_cases h1 : s.vollziehung = true <;> simp [h1] at h
   by_cases h2 : s.ausHoechstgerichtlichemErkenntnis = true <;> simp [h2] at h
   by_cases h3 : s.rechtswidrig = true <;> simp [h3] at h
   by_cases h4 : s.verschulden.istVerschulden = true <;> simp [h4] at h
-  by_cases h5 : s.schadenCent - vermeidbar s = 0 ∧ 0 < vermeidbar s <;> simp [h5] at h
-  refine ⟨h1, by simpa using h2, h3, h4, ?_⟩
-  omega
+  cases hvm : vermeidbar s with
+  | none => simp [hvm] at h
+  | some v =>
+    simp [hvm] at h
+    by_cases h5 : s.schadenCent - v = 0 ∧ 0 < v <;> simp [h5] at h
+    refine ⟨h1, by simpa using h2, h3, h4, v, rfl, ?_⟩
+    omega
 
 /-- Befund: Haftet der Rechtsträger, so höchstens für den Schaden. -/
 theorem ersatz_hoechstens_schaden (s : Sachverhalt) (x : Nat) (h : pruefe s = .haftet x) :
     x ≤ s.schadenCent := by
-  obtain ⟨-, -, -, -, hx⟩ := haftet_bedingungen s x h
+  obtain ⟨-, -, -, -, v, -, hx⟩ := haftet_bedingungen s x h
   omega
 
 /-- Befund: Ohne Verschulden im Sinn des ABGB haftet der Rechtsträger nie. -/
@@ -286,42 +465,69 @@ theorem haftung_setzt_verschulden_voraus (s : Sachverhalt) (x : Nat) (h : pruefe
   (haftet_bedingungen s x h).2.2.2.1
 
 /-- Befund (Rettungspflicht, § 2 Abs 2): War der ganze Schaden (mehr als null) durch das Rechtsmittel
-    abwendbar und wurde es weder ergriffen noch war es offenbar aussichtslos, und war das Unterlassen
-    sorglos, besteht trotz Vollziehung, Rechtswidrigkeit und Verschulden kein Anspruch. -/
+    abwendbar und wurde es weder ergriffen noch war es offenbar aussichtslos (`nein`), und war das
+    Unterlassen sorglos (`ja`), besteht trotz Vollziehung, Rechtswidrigkeit und Verschulden kein Anspruch. -/
 theorem rettungspflicht_verletzt (s : Sachverhalt) (hv : s.vollziehung = true)
     (hh : s.ausHoechstgerichtlichemErkenntnis = false) (hr : s.rechtswidrig = true)
     (hs : s.verschulden.istVerschulden = true) (hpos : 0 < s.schadenCent)
     (hab : s.schadenCent ≤ s.abwendbarCent) (he : s.rechtsmittelErgriffen = false)
-    (ha : s.offenbarAussichtslos = false) (hso : s.sorglos = true) :
+    (ha : s.offenbarAussichtslos = .nein) (hso : s.sorglos = .ja) :
     pruefe s = .rettungspflichtVerletzt := by
-  have hm : vermeidbar s = s.schadenCent := by
-    simp [vermeidbar, he, ha, hso]
-    omega
+  have hmin : min s.abwendbarCent s.schadenCent = s.schadenCent := by omega
+  have hb : rettungspflichtBefreit s = .nein := by
+    simp [rettungspflichtBefreit, he, ha, hso, Grundlagen.Wertung.Wertung.ofBool,
+          Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.nicht]
+  have hm : vermeidbar s = some s.schadenCent := by
+    unfold vermeidbar
+    dsimp only
+    rw [hmin, hb]
+    have hne : (s.schadenCent == 0) = false := beq_false_of_ne (by omega)
+    simp [hne]
   simp [pruefe, hv, hh, hr, hs, hm, hpos]
 
-/-- Befund (§ 2 Abs 2, RS0027565): War das Unterlassen des Rechtsmittels keine Sorglosigkeit, so schadet
-    es dem Ersatz nicht: Der volle Schaden wird ersetzt (bei sonst gleichen Voraussetzungen). -/
+/-- Befund (§ 2 Abs 2, RS0027565): War das Unterlassen des Rechtsmittels keine Sorglosigkeit (`nein`),
+    so schadet es dem Ersatz nicht: Der volle Schaden wird ersetzt (bei sonst gleichen Voraussetzungen),
+    unabhängig davon, ob `offenbarAussichtslos` entschieden oder offen ist. -/
 theorem ohne_sorglosigkeit_voller_ersatz (s : Sachverhalt) (hv : s.vollziehung = true)
     (hh : s.ausHoechstgerichtlichemErkenntnis = false) (hr : s.rechtswidrig = true)
-    (hs : s.verschulden.istVerschulden = true) (hso : s.sorglos = false) :
+    (hs : s.verschulden.istVerschulden = true) (hso : s.sorglos = .nein) :
     pruefe s = .haftet s.schadenCent := by
-  have hm : vermeidbar s = 0 := by simp [vermeidbar, hso]
+  have hb : rettungspflichtBefreit s = .ja := by
+    unfold rettungspflichtBefreit
+    rw [hso]
+    cases s.rechtsmittelErgriffen <;> cases s.offenbarAussichtslos <;>
+      simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder,
+            Grundlagen.Wertung.Wertung.nicht]
+  have hm : vermeidbar s = some 0 := by
+    unfold vermeidbar
+    rw [hb]
+    by_cases h0 : (min s.abwendbarCent s.schadenCent == 0) = true <;> simp [h0]
   simp [pruefe, hv, hh, hr, hs, hm]
 
-/-- Befund (§ 2 Abs 2, RS0108081): Ist nur ein Teil des Schadens abwendbar gewesen, besteht der
-    Anspruch auf den übrigen Teil (Schaden 10 000, davon abwendbar 4 000: Ersatz 6 000). -/
+/-- Befund (§ 2 Abs 2, RS0108081): Ist nur ein Teil des Schadens abwendbar gewesen (Annahme: das
+    Rechtsmittel war nicht offenbar aussichtslos, `.nein`, und das Unterlassen war sorglos, `.ja`),
+    besteht der Anspruch auf den übrigen Teil (Schaden 10 000, davon abwendbar 4 000: Ersatz 6 000). -/
 theorem teilweise_abwendbar :
     pruefe { vollziehung := true, rechtswidrig := true, verschulden := .leicht, schadenCent := 1000000,
-             abwendbarCent := 400000, rechtsmittelErgriffen := false } = .haftet 600000 := by
+             abwendbarCent := 400000, rechtsmittelErgriffen := false,
+             offenbarAussichtslos := .nein, sorglos := .ja } = .haftet 600000 := by
   decide
 
 /-- Befund: Das Ergreifen des Rechtsmittels schadet nie. Haftet der Rechtsträger bei unterlassenem
     Rechtsmittel mit `x`, so haftet er bei sonst gleichem, aber ergriffenem Rechtsmittel mit `y ≥ x`. -/
 theorem ergreifen_nie_schlechter (s : Sachverhalt) (x : Nat) (h : pruefe s = .haftet x) :
     ∃ y, pruefe { s with rechtsmittelErgriffen := true } = .haftet y ∧ x ≤ y := by
-  obtain ⟨h1, h2, h3, h4, hx⟩ := haftet_bedingungen s x h
+  obtain ⟨h1, h2, h3, h4, v, -, hx⟩ := haftet_bedingungen s x h
+  have hb : rettungspflichtBefreit { s with rechtsmittelErgriffen := true } = .ja := by
+    simp [rettungspflichtBefreit, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
+  have hm : vermeidbar { s with rechtsmittelErgriffen := true } = some 0 := by
+    unfold vermeidbar
+    rw [hb]
+    by_cases h0 : (min s.abwendbarCent s.schadenCent == 0) = true <;> simp [h0]
   refine ⟨s.schadenCent, ?_, ?_⟩
-  · simp [pruefe, vermeidbar, h1, h2, h3, h4]
+  · unfold pruefe
+    rw [hm]
+    simp [h1, h2, h3, h4]
   · omega
 
 /-! ## Haftende Rechtsträger und das Organ (§ 1 Abs 1 und 3, § 9 Abs 5) -/
@@ -535,21 +741,51 @@ def grundfall : Sachverhalt :=
   { vollziehung := true, rechtswidrig := true, verschulden := .leicht, schadenCent := 1000000,
     abwendbarCent := 0, rechtsmittelErgriffen := true }
 
-/-- Alle Ausgänge von `pruefe`. Der Schaden war durch das Rechtsmittel abwendbar und wurde nicht
-    abgewendet: kein Anspruch. -/
+/-- Alle Ausgänge von `pruefe` (einschließlich `rettungspflichtOffen` bei offenen Wertungen). Der
+    Schaden war durch das Rechtsmittel abwendbar und wurde nicht abgewendet: bei entschiedenen
+    Wertungen (`offenbarAussichtslos := .nein`, `sorglos := .ja`) kein Anspruch, bei offenen Wertungen
+    `rettungspflichtOffen`. -/
 theorem pruefe_beispiele :
     pruefe grundfall = .haftet 1000000 ∧
     pruefe { grundfall with vollziehung := false } = .keineVollziehung ∧
     pruefe { grundfall with ausHoechstgerichtlichemErkenntnis := true } = .hoechstgerichtlichesErkenntnis ∧
     pruefe { grundfall with rechtswidrig := false } = .nichtRechtswidrig ∧
     pruefe { grundfall with verschulden := .keines } = .keinVerschulden ∧
-    pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000 }
+    pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
+                            offenbarAussichtslos := .nein, sorglos := .ja }
       = .rettungspflichtVerletzt ∧
+    pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000 }
+      = .rettungspflichtOffen ∧
     pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
-                            offenbarAussichtslos := true } = .haftet 1000000 ∧
+                            offenbarAussichtslos := .ja } = .haftet 1000000 ∧
     pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
-                            sorglos := false } = .haftet 1000000 := by
+                            sorglos := .nein } = .haftet 1000000 ∧
+    pruefe { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 0 }
+      = .haftet 1000000 := by
   decide
+
+/-- Nicht-Leerheit von `pruefe_bestimmt_bleibt`, `vermeidbar_bestimmt_bleibt`,
+    `rettungspflichtBefreit_bestimmt_bleibt` und `rettungspflicht_offen_nie_haftet_oder_verletzt`. -/
+example :
+    let s : Sachverhalt := { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000,
+                                            offenbarAussichtslos := .ja }
+    let s' : Sachverhalt := { s with sorglos := .ja }
+    pruefe s' = pruefe s ∧ vermeidbar s' = vermeidbar s ∧
+    rettungspflichtBefreit s' = rettungspflichtBefreit s :=
+  ⟨pruefe_bestimmt_bleibt
+     ⟨rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl⟩ (by decide),
+   vermeidbar_bestimmt_bleibt
+     ⟨rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl⟩ (by decide),
+   rettungspflichtBefreit_bestimmt_bleibt
+     ⟨rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl⟩ (by decide)⟩
+
+example :
+    let s : Sachverhalt := { grundfall with rechtsmittelErgriffen := false, abwendbarCent := 1000000 }
+    (∀ x, pruefe s ≠ .haftet x) ∧ pruefe s ≠ .rettungspflichtVerletzt :=
+  rettungspflicht_offen_nie_haftet_oder_verletzt _ (by decide) (by decide)
 
 /-- Regress, Mäßigung, Kollegialorgan, Beklagte, Gerichtsstand, Haftende (beide Werte jeder Bool-Funktion). -/
 theorem organ_beispiele :

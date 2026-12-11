@@ -40,9 +40,13 @@ passieren können, wenn Tom sich am 11. Dezember (erst am siebenten Tag) gemelde
   `waffenverbot`). Hätte das Gericht den Antrag abgewiesen, gäbe es diese Folge nicht. Ob das erste
   Waffenverbot mit einer vorzeitigen Aufhebung des Betretungsverbots endet, ist offen.
 * **Einstweilige Verfügung:** § 382b EO (Wohnung, sechs Monate) und § 382c EO (Kontakt, ein Jahr) sind
-  hier erfüllt; Hauptverfahren wäre bei Verheirateten etwa die Scheidung (§ 382e Abs 4 EO;
-  `einstweilige_verfuegung`). Für Lebensgefährten käme nur das Verfahren zur Klärung der
-  Benützungsberechtigung an der Wohnung in Betracht.
+  hier unter den vier im Fall entschiedenen Wertungsannahmen erfüllt (`zusammenlebenUnzumutbar := .ja`,
+  `zusammentreffenUnzumutbar := .ja`, `dringendesWohnbeduerfnis := .ja` und
+  `schwerwiegendeInteressenGegenMittel := .nein`, also keine entgegenstehenden schwerwiegenden Interessen
+  Toms; bleibt `schwerwiegendeInteressenGegenMittel` offen, liefert `kann382c` `offen`); Hauptverfahren
+  wäre bei Verheirateten etwa die Scheidung (§ 382e Abs 4 EO; `einstweilige_verfuegung`). Für
+  Lebensgefährten käme nur das Verfahren zur Klärung der Benützungsberechtigung an der Wohnung in
+  Betracht.
 * **Beratung:** Kontakt am vierten Tag erfüllt die Pflicht; am siebenten Tag ist die Frist versäumt,
   der Wortlaut nennt hier keine ausdrückliche Folge; ohne jeden Kontakt folgt die Ladung
   (`gewaltpraeventionsberatung`).
@@ -117,23 +121,34 @@ theorem waffenverbot :
     Vorlaeufig.vorpruefung false = .verfahrenNach12 := by
   decide
 
-/-- Lisas Lage nach § 382b und § 382c EO: Angriff, Zusammenleben und Zusammentreffen unzumutbar
-    (Parameter), dringendes Wohnbedürfnis. -/
+/-- Lisas Lage nach § 382b und § 382c EO.
+    **Angenommen (Tatsachen/Voreinstellungen):** Körperlicher Angriff (`koerperlicherAngriff := true`),
+    Antrag liegt vor (`antrag := true`, Voreinstellung).
+    **Angenommen (Wertungen):** `zusammenlebenUnzumutbar := .ja`, `zusammentreffenUnzumutbar := .ja`,
+    `dringendesWohnbeduerfnis := .ja` und `schwerwiegendeInteressenGegenMittel := .nein` (keine
+    entgegenstehenden schwerwiegenden Interessen Toms nach § 382c EO); `psychischBeeintraechtigend`
+    bleibt wegen des körperlichen Angriffs `offen`. -/
 def lage : EO.Gewaltschutz.Lage :=
-  { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := true,
-    zusammentreffenUnzumutbar := true, dringendesWohnbeduerfnis := true }
+  { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := .ja,
+    zusammentreffenUnzumutbar := .ja, dringendesWohnbeduerfnis := .ja,
+    schwerwiegendeInteressenGegenMittel := .nein }
 
 /-- Teil 3: § 382b und § 382c sind möglich; sechs Monate Wohnung, ein Jahr allgemein; sieben Monate
     nach § 382b wären zu lang. Die Scheidung wäre ein Hauptverfahren nach § 382e Abs 4. Ohne
-    Wohnbedürfnis ginge nur § 382c. -/
+    Wohnbedürfnis (`dringendesWohnbeduerfnis := .nein`) ginge nur § 382c; ohne Entscheidung über
+    entgegenstehende schwerwiegende Interessen bleibt `kann382c` `offen`.
+    **Angenommen (Wertungen):** Wie in `lage` (`zusammenlebenUnzumutbar := .ja`,
+    `zusammentreffenUnzumutbar := .ja`, `dringendesWohnbeduerfnis := .ja`,
+    `schwerwiegendeInteressenGegenMittel := .nein`). -/
 theorem einstweilige_verfuegung :
-    EO.Gewaltschutz.kann382b lage = true ∧ EO.Gewaltschutz.kann382c lage = true ∧
+    EO.Gewaltschutz.kann382b lage = .ja ∧ EO.Gewaltschutz.kann382c lage = .ja ∧
     EO.Gewaltschutz.dauerZulaessig .wohnung 6 = true ∧
     EO.Gewaltschutz.dauerZulaessig .wohnung 7 = false ∧
     EO.Gewaltschutz.dauerZulaessig .allgemein 12 = true ∧
     EO.Gewaltschutz.istHauptsache382b .scheidung = true ∧
-    EO.Gewaltschutz.kann382b { lage with dringendesWohnbeduerfnis := false } = false ∧
-    EO.Gewaltschutz.kann382c { lage with dringendesWohnbeduerfnis := false } = true := by
+    EO.Gewaltschutz.kann382b { lage with dringendesWohnbeduerfnis := .nein } = .nein ∧
+    EO.Gewaltschutz.kann382c { lage with dringendesWohnbeduerfnis := .nein } = .ja ∧
+    EO.Gewaltschutz.kann382c { lage with schwerwiegendeInteressenGegenMittel := .offen } = .offen := by
   decide
 
 /-- Teil 4: Kontakt am 8. Dezember (vierter Tag) erfüllt die Pflicht nach § 38a Abs 8 SPG; Kontakt am

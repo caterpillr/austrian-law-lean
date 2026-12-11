@@ -1,11 +1,13 @@
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Verjährung: Fristen, Anerkenntnis, Klage, Hemmung (§§ 1451, 1478 bis 1480, 1486, 1487, 1489, 1494, 1497, 1501, 1502 ABGB)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026. ABGB § 1451 (`NOR12019197`), § 1478
+Fassung: RIS, geltende Fassung am 5. Dezember 2026 (Wortlaut § 1497 und RS0034849 erneut geprüft am
+11. Dezember 2026). ABGB § 1451 (`NOR12019197`), § 1478
 (`NOR12019224`), § 1479 (`NOR12019225`), § 1480 (`NOR12019226`), § 1486 (`NOR40108842`), § 1487
 (`NOR40173066`), § 1489 (`NOR12019236`), § 1494 (`NOR40217803`), § 1497 (`NOR12019245`), § 1501
 (`NOR12019253`), § 1502 (`NOR12019255`), § 902 (`NOR12018626`), § 903 (`NOR12018627`). Eine Abfrage mit
@@ -87,11 +89,11 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
   bezahlen, wenn sie noch offen sein sollte, ist zwar nicht Anerkenntnis, wohl aber Verzicht auf
   Verjährungseinrede. Sie ist nach Eintritt der Verjährung abgegeben wirksam […]“ (Parameter
   `verzichtNachEintritt`).
-* **OGH RS0034849** (Normen § 1497 IVF, IVG): „Eine gehörige Fortsetzung ist nicht anzunehmen, wenn der
-  Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum Ausdruck bringt, dass ihm an der
-  Erreichung seines Prozesszieles nichts gelegen ist. Dabei ist nicht nur auf die Dauer der
-  Untätigkeit, sondern vor allem auf die Gründe Bedacht zu nehmen.“ Im Modell Parameter
-  `klageGehoerigFortgesetzt`.
+* **OGH RS0034849** (`ECLI:AT:OGH0002:1984:RS0034849`, Normen § 1497 IVF, IVG): „Eine gehörige Fortsetzung
+  ist nicht anzunehmen, wenn der Kläger eine ungewöhnliche Untätigkeit an den Tag legt und damit zum
+  Ausdruck bringt, dass ihm an der Erreichung seines Prozesszieles nichts gelegen ist. Dabei ist nicht nur
+  auf die Dauer der Untätigkeit, sondern vor allem auf die Gründe Bedacht zu nehmen.“ Im Modell
+  Wertungsfeld `Sachverhalt.klageGehoerigFortgesetzt` (`Wertung`, Voreinstellung `offen`).
 * **OGH RS0034911** (Norm § 1497 IVG): Eine in der mündlichen Streitverhandlung erklärte Einschränkung
   des Klagebegehrens scheidet das Begehren aus dem Prozessrechtsverhältnis aus; eine spätere
   Wiederausdehnung ist eine neue Geltendmachung. Nicht modelliert.
@@ -143,8 +145,39 @@ zeitlicher Reihenfolge angegeben. (5) § 1494 Abs 3 wird als Untergrenze für da
 (Wegfalltag plus zwei Jahre) modelliert; der verschobene Beginn nach Abs 1 und 2 ist Sache des Aufrufers
 (Datum des Wegfalls als `beginn`).
 
+## Wertungen (AP 177)
+
+Das Wertungsfeld `Sachverhalt.klageGehoerigFortgesetzt` (§ 1497 ABGB: „die Klage gehörig fortgesetzt
+wird“; nach OGH RS0034849 ist eine gehörige Fortsetzung „nicht anzunehmen, wenn der Kläger eine
+ungewöhnliche Untätigkeit an den Tag legt“, wobei „vor allem auf die Gründe Bedacht zu nehmen“ ist;
+früher `Bool := true`, eine stille Annahme der
+gehörigen Fortsetzung) hat jetzt den Typ `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit
+Voreinstellung `offen`.
+
+`klageWirkt` liefert `Grundlagen.Wertung.Wertung`: Ohne Klage (`klage = none`), nach Fristende
+(`ende v < k`) oder bei rechtskräftiger Unstatthaftigkeit (`klageUnstatthaft = true`) steht `nein` auch bei
+offenem `klageGehoerigFortgesetzt` fest; sonst entscheidet `klageGehoerigFortgesetzt` (Kleene-„und“).
+`Stand` und `Ausgang` tragen jeweils den eigenen Offen-Ausgang `klageFortsetzungOffen`: In `stand` liefert
+ein offenes `klageWirkt` stets `klageFortsetzungOffen` (da `durchKlageUnterbrochen` gegen `laeuft` bzw.
+`verjaehrt` steht); in `ausgang` steht bei noch laufender Frist (`heute ≤ ende v`) `nichtVerjaehrt` bereits
+fest, und nach Fristende (`ende v < heute`) ergibt ein offenes `klageWirkt` `klageFortsetzungOffen`, nie
+`nichtVerjaehrt` und nie `verjaehrtUndEingewendet` (`klageWirkt_mono`, `klageWirkt_bestimmt_bleibt`,
+`klageWirkt_offen_nie_ja`, `stand_mono`, `stand_bestimmt_bleibt`, `stand_offen_nie_unterbrochen`,
+`ausgang_mono`, `ausgang_bestimmt_bleibt`).
+
+**Verbleibende `Bool`-Parameter und ihre Einordnung:**
+* `Sachverhalt.klageUnstatthaft : Bool := false` (Verfahrensparameter zu § 1497 Satz 2: „durch einen
+  rechtskräftigen Spruch für unstatthaft erklärt“; Voreinstellung `false` = permissiv für die Unterbrechung,
+  keine rechtskräftige Unstatthaftigkeit angenommen).
+* Funktionsparameter ohne Voreinstellung: `ausgang` (`eingewendet` als Verfahrensparameter zu § 1501;
+  `verzichtNachEintritt` als Tatbestands- und Auslegungsparameter zu RS0032386 und RS0032401 — enthält bei
+  stillschweigendem Verzicht einen wertenden Anteil, als Pflicht-`Bool` belassen), `vereinbarung`
+  (`verzichtImVoraus` als Tatsachen- und Vertragsparameter zu § 1502).
+
 ## Nicht modelliert
 
+* Die inhaltliche Beurteilung, ob eine Klage gehörig fortgesetzt wurde (§ 1497, OGH RS0034849:
+  Wertungsfeld, vom Aufrufer zu entscheiden).
 * § 1495 (Ehegatten, gesetzliche Vertreter), § 1496 (Stillstand der Rechtspflege) und die Hemmung durch
   Vergleichsgespräche stehen in `ABGB.VerjaehrungHemmung`; hier: Verjährung bei Ratenvereinbarung mit Terminverlust, Ersitzung (§§ 1452 ff).
 * Welche Forderungen unter § 1486 Z 1 bis 7 fallen (nur Z 1 im Fall, Parameter über `Frist`),
@@ -200,7 +233,8 @@ theorem fristende_beispiele :
 
 /-! ## Der Lauf der Frist: Anerkenntnis, Hemmung, Klage -/
 
-/-- Sachverhalt einer Verjährung. -/
+/-- Sachverhalt einer Verjährung. Das Wertungsfeld `klageGehoerigFortgesetzt` hat den Typ
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. -/
 structure Sachverhalt where
   /-- Die anwendbare Frist. -/
   frist : Frist
@@ -215,11 +249,24 @@ structure Sachverhalt where
   hindernisWegfall : Option Datum := none
   /-- Tag der Klage des Berechtigten (§ 1497 Satz 1 zweiter Teil). -/
   klage : Option Tag := none
-  /-- § 1497: „die Klage gehörig fortgesetzt wird“ (RS0034849: keine ungewöhnliche Untätigkeit). -/
-  klageGehoerigFortgesetzt : Bool := true
-  /-- § 1497 Satz 2: Die Klage wurde rechtskräftig für unstatthaft erklärt. -/
+  /-- § 1497: „die Klage gehörig fortgesetzt wird“ (RS0034849: keine ungewöhnliche Untätigkeit;
+      Wertung, Voreinstellung `offen`). -/
+  klageGehoerigFortgesetzt : Grundlagen.Wertung.Wertung := .offen
+  /-- § 1497 Satz 2: Die Klage wurde rechtskräftig für unstatthaft erklärt (Verfahrensparameter,
+      Voreinstellung `false` = permissiv für die Unterbrechung). -/
   klageUnstatthaft : Bool := false
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Sachverhalt`: `v'` verfeinert `v`, wenn `klageGehoerigFortgesetzt`
+    verfeinert wird und alle übrigen Felder gleich bleiben. -/
+def Sachverhalt.Verfeinert (v v' : Sachverhalt) : Prop :=
+  v.frist = v'.frist ∧
+  v.beginn = v'.beginn ∧
+  v.anerkenntnisse = v'.anerkenntnisse ∧
+  v.hindernisWegfall = v'.hindernisWegfall ∧
+  v.klage = v'.klage ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.klageGehoerigFortgesetzt v'.klageGehoerigFortgesetzt ∧
+  v.klageUnstatthaft = v'.klageUnstatthaft
 
 /-- Fristende nach den Anerkenntnissen: Ein Anerkenntnis vor dem Ende der gerade laufenden Frist
     unterbricht sie (§ 1497 Satz 1): Es beginnt eine Frist derselben Länge neu (Anwendung von
@@ -239,11 +286,16 @@ def ende (v : Sachverhalt) : Tag :=
 
 /-- § 1497 Satz 1 zweiter Teil und Satz 2: Die Klage unterbricht die Verjährung, wenn sie vor dem
     Verlauf der Frist erhoben und gehörig fortgesetzt wird und nicht rechtskräftig für unstatthaft
-    erklärt wird. -/
-def klageWirkt (v : Sachverhalt) : Bool :=
+    erklärt wird (`Grundlagen.Wertung.Wertung`). Fehlt eine Klage, war sie verspätet oder rechtskräftig
+    unstatthaft, steht `nein` auch bei offenem `klageGehoerigFortgesetzt` fest; sonst entscheidet die
+    Wertung. -/
+def klageWirkt (v : Sachverhalt) : Grundlagen.Wertung.Wertung :=
   match v.klage with
-  | some k => decide (k ≤ ende v) && v.klageGehoerigFortgesetzt && !v.klageUnstatthaft
-  | none => false
+  | none => .nein
+  | some k =>
+      Grundlagen.Wertung.Wertung.und
+        (Grundlagen.Wertung.Wertung.ofBool (decide (k ≤ ende v) && !v.klageUnstatthaft))
+        v.klageGehoerigFortgesetzt
 
 /-- Stand der Verjährung am Tag `heute`. -/
 inductive Stand where
@@ -254,13 +306,22 @@ inductive Stand where
   /-- Die Frist ist abgelaufen (§ 1451: Verlust des Rechtes, soweit sich der Schuldner darauf beruft,
       § 1501). -/
   | verjaehrt
+  /-- § 1497 (OGH RS0034849): Rechtzeitige, nicht unstatthafte Klage liegt vor, aber die gehörige
+      Fortsetzung (`klageGehoerigFortgesetzt`) ist offen; ob die Klage unterbricht, ist nicht
+      entschieden (AP 177). -/
+  | klageFortsetzungOffen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Stand`: `klageFortsetzungOffen` liegt unterhalb jedes Standes. -/
+def Stand.Verfeinert (s s' : Stand) : Prop :=
+  s = .klageFortsetzungOffen ∨ s = s'
 
 /-- Stand der Verjährung am Tag `heute`. -/
 def stand (v : Sachverhalt) (heute : Tag) : Stand :=
-  if klageWirkt v then .durchKlageUnterbrochen
-  else if heute ≤ ende v then .laeuft
-  else .verjaehrt
+  match klageWirkt v with
+  | .ja => .durchKlageUnterbrochen
+  | .offen => .klageFortsetzungOffen
+  | .nein => if heute ≤ ende v then .laeuft else .verjaehrt
 
 /-- Ausgang eines Verfahrens über die Forderung. -/
 inductive Ausgang where
@@ -271,14 +332,26 @@ inductive Ausgang where
   /-- Verjährt, aber nicht eingewendet (oder auf die Einrede verzichtet): Das Gericht nimmt nach
       § 1501 keinen Bedacht darauf. -/
   | verjaehrtNichtEingewendet
+  /-- § 1497 (OGH RS0034849): Das Fristende ist überschritten, eine rechtzeitige, nicht unstatthafte
+      Klage wurde erhoben, aber die gehörige Fortsetzung (`klageGehoerigFortgesetzt`) ist offen; ob die
+      Forderung verjährt ist oder durch Klage unterbrochen wurde, ist nicht entschieden (AP 177). -/
+  | klageFortsetzungOffen
   deriving DecidableEq, Repr
 
-/-- § 1501 mit § 1451: Verjährung wirkt nur auf Einwendung. `verzichtNachEintritt`: Der Schuldner hat
-    nach Eintritt der Verjährung auf die Einrede verzichtet (RS0032386, RS0032401). -/
+/-- Informationsordnung auf `Ausgang`: `klageFortsetzungOffen` liegt unterhalb jedes Ausgangs. -/
+def Ausgang.Verfeinert (a a' : Ausgang) : Prop :=
+  a = .klageFortsetzungOffen ∨ a = a'
+
+/-- § 1501 mit § 1451 und § 1497: Verjährung wirkt nur auf Einwendung. `verzichtNachEintritt`: Der
+    Schuldner hat nach Eintritt der Verjährung auf die Einrede verzichtet (RS0032386, RS0032401). Läuft
+    die Frist am Tag `heute` noch (`heute ≤ ende v`), steht `nichtVerjaehrt` unabhängig von einer offenen
+    Klagefortsetzung fest; nach Fristende ergibt eine offene Klagefortsetzung `klageFortsetzungOffen`. -/
 def ausgang (v : Sachverhalt) (heute : Tag) (eingewendet verzichtNachEintritt : Bool) : Ausgang :=
   match stand v heute with
   | .verjaehrt => if eingewendet && !verzichtNachEintritt then .verjaehrtUndEingewendet
                   else .verjaehrtNichtEingewendet
+  | .klageFortsetzungOffen =>
+      if heute ≤ ende v then .nichtVerjaehrt else .klageFortsetzungOffen
   | _ => .nichtVerjaehrt
 
 /-! ## § 1502: Verzicht im Voraus und längere Fristen -/
@@ -326,27 +399,130 @@ theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (h10 : v.zehnJah
     AHG.Haftung.fristEndeOhneHemmung v = endeNach Frist.schadenersatz.jahre v.kenntnis := by
   simp [AHG.Haftung.fristEndeOhneHemmung, h10, hr, endeNach, Frist.jahre]
 
+/-- **Satz (Monotonie von `klageWirkt`, AP 177).** -/
+theorem klageWirkt_mono {v v' : Sachverhalt} (h : v.Verfeinert v') :
+    Grundlagen.Wertung.Wertung.Verfeinert (klageWirkt v) (klageWirkt v') := by
+  obtain ⟨hf, hb, ha, hw, hk, hgf, hu⟩ := h
+  have hende : ende v = ende v' := by
+    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+  unfold klageWirkt
+  rw [← hk, ← hende, ← hu]
+  cases v.klage with
+  | none => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+  | some k =>
+    exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hgf
+
+/-- **Satz (bestimmt bleibt bestimmt, `klageWirkt`, AP 177).** -/
+theorem klageWirkt_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v')
+    (hb : klageWirkt v ≠ .offen) : klageWirkt v' = klageWirkt v :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (klageWirkt_mono h) hb).symm
+
+/-- **Satz (offene Klagefortsetzung wirkt nie unterbrechend, AP 177):** Bleibt
+    `klageGehoerigFortgesetzt` offen, liefert `klageWirkt` nie `ja`. -/
+theorem klageWirkt_offen_nie_ja (v : Sachverhalt) (ho : v.klageGehoerigFortgesetzt = .offen) :
+    klageWirkt v ≠ .ja := by
+  unfold klageWirkt
+  cases v.klage with
+  | none => simp
+  | some k =>
+    rw [ho]
+    cases h : (decide (k ≤ ende v) && !v.klageUnstatthaft) <;>
+      simp [h, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und]
+
+/-- **Satz (Monotonie von `stand`, AP 177).** -/
+theorem stand_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag) :
+    (stand v heute).Verfeinert (stand v' heute) := by
+  have hkw := klageWirkt_mono h
+  obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
+  have hende : ende v = ende v' := by
+    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+  unfold stand Stand.Verfeinert
+  rw [← hende]
+  rcases hkw with ho | heq
+  · simp [ho]
+  · simp [← heq]
+
+/-- **Satz (bestimmt bleibt bestimmt, `stand`, AP 177).** -/
+theorem stand_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
+    (hb : stand v heute ≠ .klageFortsetzungOffen) : stand v' heute = stand v heute := by
+  rcases stand_mono h heute with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
+/-- **Satz (offene Klagefortsetzung unterbricht in `stand` nie, AP 177).** -/
+theorem stand_offen_nie_unterbrochen (v : Sachverhalt) (heute : Tag)
+    (ho : v.klageGehoerigFortgesetzt = .offen) :
+    stand v heute ≠ .durchKlageUnterbrochen := by
+  have hnja := klageWirkt_offen_nie_ja v ho
+  unfold stand
+  cases hkw : klageWirkt v with
+  | ja => exact absurd hkw hnja
+  | offen => simp
+  | nein =>
+    dsimp only
+    split <;> simp
+
+/-- **Satz (Monotonie von `ausgang`, AP 177).** -/
+theorem ausgang_mono {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
+    (eingewendet verzichtNachEintritt : Bool) :
+    (ausgang v heute eingewendet verzichtNachEintritt).Verfeinert
+      (ausgang v' heute eingewendet verzichtNachEintritt) := by
+  have hs := stand_mono h heute
+  obtain ⟨hf, hb, ha, hw, _, _, _⟩ := h
+  have hende : ende v = ende v' := by
+    simp [ende, endeNachAnerkenntnis, hf, hb, ha, hw]
+  unfold ausgang Ausgang.Verfeinert
+  rw [← hende]
+  rcases hs with ho | heq
+  · simp only [ho]
+    by_cases hle : heute ≤ ende v
+    · simp only [hle, ↓reduceIte]
+      have hnv : stand v' heute ≠ .verjaehrt := by
+        unfold stand
+        cases klageWirkt v' <;> simp [← hende, hle]
+      cases hst' : stand v' heute with
+      | verjaehrt => exact absurd hst' hnv
+      | klageFortsetzungOffen => simp
+      | laeuft => simp
+      | durchKlageUnterbrochen => simp
+    · simp [hle]
+  · simp [← heq]
+
+/-- **Satz (bestimmt bleibt bestimmt, `ausgang`, AP 177).** -/
+theorem ausgang_bestimmt_bleibt {v v' : Sachverhalt} (h : v.Verfeinert v') (heute : Tag)
+    (eingewendet verzichtNachEintritt : Bool)
+    (hb : ausgang v heute eingewendet verzichtNachEintritt ≠ .klageFortsetzungOffen) :
+    ausgang v' heute eingewendet verzichtNachEintritt =
+      ausgang v heute eingewendet verzichtNachEintritt := by
+  rcases ausgang_mono h heute eingewendet verzichtNachEintritt with ho | heq
+  · exact absurd ho hb
+  · exact heq.symm
+
 /-- Befund (§ 1497): Eine Klage wirkt nur, wenn sie spätestens am Ende der Frist erhoben wurde. -/
-theorem klage_wirkt_nur_rechtzeitig (v : Sachverhalt) (h : klageWirkt v = true) :
+theorem klage_wirkt_nur_rechtzeitig (v : Sachverhalt) (h : klageWirkt v = .ja) :
     ∃ k, v.klage = some k ∧ k ≤ ende v := by
   unfold klageWirkt at h
   cases hk : v.klage with
   | none => simp [hk] at h
   | some k =>
-    simp only [hk, Bool.and_eq_true, decide_eq_true_eq] at h
-    exact ⟨k, rfl, h.1.1⟩
+    simp only [hk] at h
+    by_cases hle : k ≤ ende v
+    · exact ⟨k, rfl, hle⟩
+    · simp [hle, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und] at h
 
-/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt und das Ende der Frist
-    überschritten ist. -/
+/-- Befund (§ 1497 Satz 1): Verjährt ist nur, wenn keine wirksame Klage vorliegt (`klageWirkt v = .nein`)
+    und das Ende der Frist überschritten ist. -/
 theorem verjaehrt_nur_ohne_klage (v : Sachverhalt) (heute : Tag) (h : stand v heute = .verjaehrt) :
-    klageWirkt v = false ∧ ende v < heute := by
+    klageWirkt v = .nein ∧ ende v < heute := by
   unfold stand at h
-  by_cases h1 : klageWirkt v = true
-  · simp [h1] at h
-  · by_cases h2 : heute ≤ ende v
-    · simp [h1, h2] at h
-    · simp at h1
-      exact ⟨h1, Nat.lt_of_not_le h2⟩
+  cases hkw : klageWirkt v with
+  | ja => simp [hkw] at h
+  | offen => simp [hkw] at h
+  | nein =>
+    simp only [hkw] at h
+    by_cases h2 : heute ≤ ende v
+    · simp [h2] at h
+    · exact ⟨rfl, Nat.lt_of_not_le h2⟩
 
 /-- Befund: Ist die Forderung am Tag `heute` verjährt, ist sie es an jedem späteren Tag (ohne dass sich
     der Sachverhalt ändert). -/
@@ -354,14 +530,16 @@ theorem verjaehrt_bleibt (v : Sachverhalt) (heute heute' : Tag) (h : heute ≤ h
     (hv : stand v heute = .verjaehrt) : stand v heute' = .verjaehrt := by
   obtain ⟨h1, h2⟩ := verjaehrt_nur_ohne_klage v heute hv
   have h3 : ¬ heute' ≤ ende v := Nat.not_le.mpr (Nat.lt_of_lt_of_le h2 h)
-  simp [stand, h1]
-  exact Nat.lt_of_not_le h3
+  simp [stand, h1, h3]
 
 /-- Befund (§ 1501): Ohne Einwendung des Schuldners wird die Forderung nie wegen Verjährung abgewiesen. -/
 theorem ohne_einwendung_nie_abgewiesen (v : Sachverhalt) (heute : Tag) (verzicht : Bool) :
     ausgang v heute false verzicht ≠ .verjaehrtUndEingewendet := by
   unfold ausgang
-  split <;> simp
+  split
+  · simp
+  · split <;> simp
+  · simp
 
 /-- Befund (§ 1501): Eine Abweisung wegen Verjährung setzt voraus, dass die Forderung verjährt ist und
     der Schuldner sich ohne Verzicht auf sie beruft. -/
@@ -373,6 +551,7 @@ theorem abweisung_braucht_einwendung (v : Sachverhalt) (heute : Tag) (e z : Bool
   · rename_i hs
     refine ⟨hs, ?_⟩
     cases e <;> cases z <;> simp at h ⊢
+  · split at h <;> simp at h
   · simp at h
 
 /-- Befund (§ 1494 Abs 3): Die Hemmung (Ablaufhemmung) verkürzt die Frist nie. -/
@@ -418,15 +597,24 @@ theorem verzicht_im_voraus_nie_wirksam (g n : Nat) :
 /-! ## Beispiele (Nicht-Leerheit) -/
 
 /-- Beispiel: Werkleistung in einem Gewerbebetrieb, vollendet am 20. November 2023. Ohne Anerkenntnis und
-    Klage läuft die Frist am 20. November 2026 ab (Klage am Endtag noch rechtzeitig); am 5. Dezember 2026
-    ist verjährt. Wendet der Schuldner nicht ein, spricht das Gericht trotzdem zu (§ 1501). -/
+    Klage läuft die Frist am 20. November 2026 ab (Klage am Endtag noch rechtzeitig, wenn gehörig
+    fortgesetzt, `klageGehoerigFortgesetzt := .ja`; bleibt die Fortsetzung offen, meldet das Modell
+    `klageFortsetzungOffen`, während bei noch laufender Frist `ausgang` bereits `nichtVerjaehrt` liefert);
+    am 5. Dezember 2026 ist verjährt. Wendet der Schuldner nicht ein, spricht das Gericht trotzdem zu
+    (§ 1501). -/
 theorem werk_beispiele :
     let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩ }
     ende v = tagNr 2026 11 20 ∧
     stand v (tagNr 2026 11 20) = .laeuft ∧ stand v (tagNr 2026 11 21) = .verjaehrt ∧
-    stand { v with klage := some (tagNr 2026 11 20) } (tagNr 2026 12 5) = .durchKlageUnterbrochen ∧
+    stand { v with klage := some (tagNr 2026 11 20), klageGehoerigFortgesetzt := .ja }
+      (tagNr 2026 12 5) = .durchKlageUnterbrochen ∧
+    stand { v with klage := some (tagNr 2026 11 20) } (tagNr 2026 12 5) = .klageFortsetzungOffen ∧
+    ausgang { v with klage := some (tagNr 2026 11 20) } (tagNr 2026 12 5) true false
+      = .klageFortsetzungOffen ∧
+    ausgang { v with klage := some (tagNr 2026 11 20) } (tagNr 2026 11 20) true false
+      = .nichtVerjaehrt ∧
     stand { v with klage := some (tagNr 2026 11 21) } (tagNr 2026 12 5) = .verjaehrt ∧
-    stand { v with klage := some (tagNr 2026 11 10), klageGehoerigFortgesetzt := false }
+    stand { v with klage := some (tagNr 2026 11 10), klageGehoerigFortgesetzt := .nein }
       (tagNr 2026 12 5) = .verjaehrt ∧
     stand { v with klage := some (tagNr 2026 11 10), klageUnstatthaft := true }
       (tagNr 2026 12 5) = .verjaehrt ∧
@@ -435,6 +623,29 @@ theorem werk_beispiele :
     ausgang v (tagNr 2026 12 5) true true = .verjaehrtNichtEingewendet ∧
     ausgang v (tagNr 2026 11 20) true false = .nichtVerjaehrt := by
   decide
+
+/-- Nicht-Leerheit von `klageWirkt_bestimmt_bleibt`, `stand_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`,
+    `klageWirkt_offen_nie_ja` und `stand_offen_nie_unterbrochen`. -/
+example :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩,
+                             klage := some (tagNr 2026 11 21) }
+    let v' : Sachverhalt := { v with klageGehoerigFortgesetzt := .ja }
+    klageWirkt v' = klageWirkt v ∧
+    stand v' (tagNr 2026 12 5) = stand v (tagNr 2026 12 5) ∧
+    ausgang v' (tagNr 2026 12 5) true false = ausgang v (tagNr 2026 12 5) true false := by
+  intro v v'
+  have hv : v.Verfeinert v' :=
+    ⟨rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl⟩
+  exact ⟨klageWirkt_bestimmt_bleibt hv (by decide),
+         stand_bestimmt_bleibt hv _ (by decide),
+         ausgang_bestimmt_bleibt hv _ _ _ (by decide)⟩
+
+example :
+    let v : Sachverhalt := { frist := .geschaeftlicheForderung, beginn := ⟨2023, 11, 20⟩,
+                             klage := some (tagNr 2026 11 10) }
+    klageWirkt v ≠ .ja ∧ stand v (tagNr 2026 12 5) ≠ .durchKlageUnterbrochen := by
+  intro v
+  exact ⟨klageWirkt_offen_nie_ja v rfl, stand_offen_nie_unterbrochen v _ rfl⟩
 
 /-- Beispiele: Anerkenntnis (etwa Ratenzahlung) am 15. September 2026, also vor dem Ende der Frist am
     20. November 2026, verlängert das Ende auf den 15. September 2029; ein Anerkenntnis am

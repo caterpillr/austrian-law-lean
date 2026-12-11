@@ -383,7 +383,8 @@
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
-        "AustrianLawLean/MedienG/Gegendarstellung.lean"
+        "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ]
     },
     {
@@ -405,6 +406,7 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
+        "AustrianLawLean/VerG/Mitgliedschaft.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
@@ -419,9 +421,13 @@
       ],
       "notiz": "Altfassung NOR40192558 (bis 2025-07-31) als Vorher-Vergleich in Aenderungen.lean zitiert.",
       "dateien": [
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
         "AustrianLawLean/EheG/Ehefaehigkeit.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
       ]
     },
     {
@@ -2225,7 +2231,11 @@
       "dokumentnummer": "NOR12092396",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
-        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ]
     },
     {
@@ -4314,9 +4324,12 @@
       "dokumentnummer": "NOR40282004",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
-        "AustrianLawLean/SchUG/Fernbleiben.lean"
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/SchUG/Fernbleiben.lean",
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
-      "notiz": "nur Abs 31 (Inkrafttreten der Änderungen durch BGBl. I Nr. 105/2026: Z 1 mit Ablauf des Tages der Kundmachung, Z 3 mit 1. September 2027, u. a. § 45 Abs 5)"
+      "notiz": "Abs 29 Z 1 (§ 43a samt Überschrift, „der ab Beginn des Schuljahres 2026/27 anzuwenden ist“ (Zusatz durch BGBl. I Nr. 76/2026), und § 80b sowie § 44 Abs 5 bis 9, § 47 Abs 2, §§ 48, 49, § 58 Abs 2, § 61 Abs 2 Z 1 und 2, § 73 Abs 3a treten mit 1. September 2026 in Kraft; modelliert nur § 43a und § 80b, SchUG/Kopftuchverbot.lean) und Abs 31 (Inkrafttreten der Änderungen durch BGBl. I Nr. 105/2026: Z 1 mit Ablauf des Tages der Kundmachung, Z 3 mit 1. September 2027, u. a. § 45 Abs 5)"
     },
     {
       "kurz": "SchZG",
@@ -4325,6 +4338,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40244978",
       "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
         "AustrianLawLean/SchZG/Schuljahr.lean"
       ]
     },
@@ -7158,7 +7172,10 @@
       "nummer": "8",
       "dokumentnummer": "NOR12016939",
       "dateien": [
-        "AustrianLawLean/EMRK/Eingriff.lean"
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
       ]
     },
     {
@@ -7168,7 +7185,9 @@
       "nummer": "10",
       "dokumentnummer": "NOR12016941",
       "dateien": [
-        "AustrianLawLean/EMRK/Eingriff.lean"
+        "AustrianLawLean/EMRK/Eingriff.lean",
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ]
     },
     {
@@ -7179,7 +7198,8 @@
       "dokumentnummer": "NOR12016942",
       "dateien": [
         "AustrianLawLean/EMRK/Eingriff.lean",
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/StGG/Art12.lean"
       ]
     },
     {
@@ -7199,6 +7219,11 @@
       "nummer": "5",
       "dokumentnummer": "NOR12000061",
       "dateien": [
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean",
+        "AustrianLawLean/StGG/Eigentum.lean",
         "AustrianLawLean/StGG/Grundrechte.lean"
       ]
     },
@@ -7209,6 +7234,9 @@
       "nummer": "6",
       "dokumentnummer": "NOR12000062",
       "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
         "AustrianLawLean/StGG/Grundrechte.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
@@ -7220,8 +7248,9 @@
       "nummer": "12",
       "dokumentnummer": "NOR12000052",
       "dateien": [
-        "AustrianLawLean/StGG/Grundrechte.lean",
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/StGG/Grundrechte.lean"
       ]
     },
     {
@@ -7231,9 +7260,13 @@
       "nummer": "13",
       "dokumentnummer": "NOR12000053",
       "dateien": [
-        "AustrianLawLean/StGG/Grundrechte.lean"
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Grundrechte.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "Satz 1 (Meinungsfreiheit) in StGG/Grundrechte.lean, Satz 2 und 3 (Zensur, Konzession, Postverbot) in StGG/Meinung.lean zitiert; der RIS-Text hat keine Absätze, die Zählung „Abs 2“ für das Zensurverbot stammt aus der Rechtsprechung des VfGH"
     },
     {
       "kurz": "VersG",
@@ -7256,7 +7289,8 @@
       "nummer": "6",
       "dokumentnummer": "NOR40193088",
       "dateien": [
-        "AustrianLawLean/Faelle/Versammlung.lean"
+        "AustrianLawLean/Faelle/Versammlung.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
     },
@@ -7279,11 +7313,16 @@
       "nummer": "1",
       "dokumentnummer": "NOR40139563",
       "dateien": [
+        "AustrianLawLean/DSG/Beschraenkung.lean",
         "AustrianLawLean/DSG/Grundrecht.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
         "AustrianLawLean/Faelle/Informationsbegehren.lean",
         "AustrianLawLean/UIG/Schranken.lean"
       ],
-      "notiz": "Art. 1 § 1"
+      "notiz": "Art. 1 § 1",
+      "historisch": [
+        "NOR12017601"
+      ]
     },
     {
       "kurz": "DSG",
@@ -7653,6 +7692,7 @@
       "nummer": "12",
       "dokumentnummer": "NOR40154777",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -7663,6 +7703,7 @@
       "nummer": "13",
       "dokumentnummer": "NOR40154778",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -7713,6 +7754,7 @@
       "nummer": "29",
       "dokumentnummer": "NOR40029840",
       "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean",
         "AustrianLawLean/VerG/Organe.lean"
       ]
     },
@@ -8660,7 +8702,9 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
-        "AustrianLawLean/Faelle/Wasserschaden.lean"
+        "AustrianLawLean/Faelle/Wasserschaden.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
       ]
     },
     {
@@ -16784,8 +16828,9 @@
       "nummer": "1",
       "dokumentnummer": "NOR40249159",
       "dateien": [
-        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean",
-        "AustrianLawLean/ZDG/Dauer.lean"
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/ZDG/Dauer.lean",
+        "AustrianLawLean/ZDG/Zivildiensterklaerung.lean"
       ],
       "notiz": "Abs 1 bis 5; künftige Fassung (datum 2028-01-01) unverändert"
     },
@@ -19715,6 +19760,7 @@
       "nummer": "61",
       "dokumentnummer": "NOR12029604",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Koerperverletzung.lean"
       ],
       "notiz": "zitiert (Übergangsrecht)"
@@ -20143,8 +20189,9 @@
       "nummer": "19",
       "dokumentnummer": "NOR40139171",
       "dateien": [
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/VersG/Ordnung.lean"
       ],
       "notiz": "Fassung ab 1. 9. 2012: Geldstrafe bis 720 Euro, Arrest bis sechs Wochen"
     },
@@ -20318,9 +20365,14 @@
       "nummer": "140",
       "dokumentnummer": "NOR40152548",
       "dateien": [
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
         "AustrianLawLean/Fragen/Stufenbau.lean",
         "AustrianLawLean/Grundlagen/Auslegungsquellen.lean",
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
       ]
     },
     {
@@ -32632,6 +32684,7 @@
       "nummer": "50",
       "dokumentnummer": "NOR40278241",
       "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
         "AustrianLawLean/FPG/Abschiebung.lean"
       ],
       "notiz": "Verbot der Abschiebung in einen Staat (Zielstaat)"
@@ -32757,7 +32810,8 @@
       "dokumentnummer": "NOR40278255",
       "dateien": [
         "AustrianLawLean/FPG/Schubhaft.lean",
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Gelinderes Mittel; Abs 4 Unterkunft"
     },
@@ -32768,7 +32822,8 @@
       "nummer": "80",
       "dokumentnummer": "NOR40278258",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Dauer der Schubhaft"
     },
@@ -32779,7 +32834,8 @@
       "nummer": "81",
       "dokumentnummer": "NOR40278259",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ],
       "notiz": "Sonderbestimmungen für Minderjährige, Freilassung"
     },
@@ -36675,7 +36731,8 @@
       "nummer": "22",
       "dokumentnummer": "NOR40147707",
       "dateien": [
-        "AustrianLawLean/EAVG/Strafe.lean"
+        "AustrianLawLean/EAVG/Strafe.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
     },
@@ -43242,6 +43299,7 @@
       "nummer": "14",
       "dokumentnummer": "NOR40197291",
       "dateien": [
+        "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
         "AustrianLawLean/LDG/Ernennung.lean"
       ]
     },
@@ -44859,6 +44917,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR12029542",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Analogieverbot.lean"
       ],
       "notiz": "Abs 1 zitiert; Abs 2 (Rückwirkungsverbot) nicht modelliert"
@@ -44870,6 +44929,7 @@
       "nummer": "7",
       "dokumentnummer": "NOR12016938",
       "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
         "AustrianLawLean/StGB/Analogieverbot.lean"
       ],
       "notiz": "Abs 1 zitiert"
@@ -46572,9 +46632,10 @@
       "dateien": [
         "AustrianLawLean/BVG/Gleichheit.lean",
         "AustrianLawLean/BVG/Gleichstellung.lean",
+        "AustrianLawLean/EMRK/Diskriminierung.lean",
         "AustrianLawLean/Faelle/ZugangZumAmt.lean",
         "AustrianLawLean/Fragen/Gleichheit.lean",
-        "AustrianLawLean/EMRK/Diskriminierung.lean"
+        "AustrianLawLean/GlBG/Verfassung.lean"
       ]
     },
     {
@@ -46628,8 +46689,9 @@
       "nummer": "14",
       "dokumentnummer": "NOR12016945",
       "dateien": [
+        "AustrianLawLean/BVG/Gleichheit.lean",
         "AustrianLawLean/EMRK/Diskriminierung.lean",
-        "AustrianLawLean/BVG/Gleichheit.lean"
+        "AustrianLawLean/GlBG/Verfassung.lean"
       ]
     },
     {
@@ -46639,8 +46701,16 @@
       "nummer": "0",
       "dokumentnummer": "NOR40233921",
       "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
         "AustrianLawLean/EMRK/Diskriminierung.lean",
-        "AustrianLawLean/EMRK/Wahlen.lean"
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/EMRK/Leben.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
       ],
       "notiz": "Rang: Verfassungsbestimmung (BVG BGBl. Nr. 59/1964)"
     },
@@ -46651,7 +46721,8 @@
       "nummer": "0",
       "dokumentnummer": "NOR11000310",
       "dateien": [
-        "AustrianLawLean/EMRK/Wahlen.lean"
+        "AustrianLawLean/EMRK/Wahlen.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
       ],
       "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
     },
@@ -46673,7 +46744,10 @@
       "nummer": "0",
       "dokumentnummer": "NOR11000973",
       "dateien": [
-        "AustrianLawLean/EMRK/Ehegatten.lean"
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/EMRK/Ehegatten.lean",
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
       ],
       "notiz": "Verfassungsbestimmung; Erklärungen Österreichs betreffen Art 2 bis 4, nicht Art 5"
     },
@@ -46894,6 +46968,1872 @@
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean"
       ],
       "notiz": "Abs 1 bis 3 gleichlautend mit § 10"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40168772",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; in Kraft seit 1. 1. 2016"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40151383",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 zitiert; seit 1. 8. 2013"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40126093",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert; seit 1. 3. 2011"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40126094",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ausnahme für ein Geschlecht (Verhältnismäßigkeit)"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR40126095",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "Maßnahmen zur Förderung der Gleichstellung"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40126096",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Belästigung, Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40126097",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Inserieren von Wohnraum"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40151396",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Ermahnung, Geldstrafe bis 360 Euro, Antrag; seit 1. 1. 2014"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40151385",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; keine Klagefrist im Wortlaut"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40052941",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Begründungspflicht des Gerichts"
+    },
+    {
+      "kurz": "GlBG",
+      "gesetzesnummer": "20003395",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40151389",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean",
+        "AustrianLawLean/Faelle/WohnungLokalBelaestigung.lean",
+        "AustrianLawLean/Fragen/GlBG.lean"
+      ],
+      "notiz": "Klagsverband als Nebenintervenient"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12012284",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 4 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12012285",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Katalog der Freiheitsentziehungsgründe (Abs 1 Z 1 bis 7), Abs 2 Vertragsschuld"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12012286",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Freiheitsstrafe durch Verwaltungsbehörden: sechs Wochen, drei Monate bei unabhängiger Behörde"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12012287",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Abs 1 bis 7 zitiert; Fristen 24 Stunden, 48 Stunden, 24 Stunden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12012289",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12012291",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "Wochenfrist der gerichtlichen Überprüfung, Abs 2 angemessene Abstände"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12012292",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Genugtuung, ohne Verschulden"
+    },
+    {
+      "kurz": "PersFrBVG",
+      "gesetzesnummer": "10000950",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40093298",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Nur Abs 3 (EMRK bleibt unberührt) in Kraft zitiert; Abs 1, 2, 4 als nicht mehr geltend festgestellt"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11001161",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Gesetzesübersicht, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12013739",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Grundrechtsbeschwerde an den OGH, Abs 2 Ausnahme für Strafvollzug"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12013740",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Verletzung, insbesondere Verhältnismäßigkeit; Abs 2 Verspätungsrüge"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12013741",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inhalt der Beschwerde, Unterschrift des Verteidigers"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12013742",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Frist 14 Tage, nicht vor Ablauf von 14 Tagen ab Zustellung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12013743",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "keine aufschiebende Wirkung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12013744",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Senat von drei Richtern"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12013745",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Erkenntnis, Herstellung des Rechtszustandes"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12013746",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Kostenersatz durch den Bund"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12013747",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Pauschbetrag (Verordnung), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12013748",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "sinngemäße Anwendung von OGH- und Strafverfahrensvorschriften"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12013749",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "StEG: kein Antrag bei festgestellter Verletzung"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12013750",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Inkrafttreten, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "GRBG",
+      "gesetzesnummer": "10001156",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12013751",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Vollziehung, nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR12016936",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Abs 1 bis 5; Recht auf Freiheit und Sicherheit"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016884",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "Verbot der Freiheitsentziehung wegen Vertragsschuld"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000467",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Gesetzesübersicht; Verfassungsbestimmung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40124598",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "Nur Abs 1 Z 3 bis 5 zitiert (Berechnung von Fristen); gilt im Modell für GRBG und, als Lesart, für die Stundenfristen"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11000795",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Erklärungen und Vorbehalte"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "85",
+      "dokumentnummer": "NOR12006853",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Todesstrafe ist abgeschafft"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016887",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verbot der Kollektivausweisung"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016933",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Recht auf Leben"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016934",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
+      ],
+      "notiz": "Verbot der Folter"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016935",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Verbot der Sklaverei und der Zwangsarbeit"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR12016937",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean"
+      ],
+      "notiz": "Recht auf ein faires Verfahren"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR12016944",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Recht auf wirksame Beschwerde"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR12016946",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "Abs 2: nicht außer Kraft zu setzende Rechte"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016956",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 6. ZP",
+      "gesetzesnummer": "10000793",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016957",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Todesstrafe in Kriegszeiten"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016965",
+      "dateien": [
+        "AustrianLawLean/EMRK/Ausweisung.lean"
+      ],
+      "notiz": "Verfahrensrechtliche Garantien bei Ausweisung"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016966",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Rechtsmittel in Strafsachen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016967",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "Entschädigung bei Fehlurteilen"
+    },
+    {
+      "kurz": "MRK 7. ZP",
+      "gesetzesnummer": "10000970",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12016968",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Verbot der Doppelbestrafung"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40062432",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Abschaffung der Todesstrafe"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40062433",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verbot des Abweichens"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "144",
+      "dokumentnummer": "NOR40139706",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Beschwerde gegen Erkenntnisse der Verwaltungsgerichte"
+    },
+    {
+      "kurz": "VfGG",
+      "gesetzesnummer": "10000245",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40189032",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Fristen der Beschwerde"
+    },
+    {
+      "kurz": "VStG",
+      "gesetzesnummer": "10005770",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40205632",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+      ],
+      "notiz": "Zusammentreffen mehrerer strafbarer Handlungen"
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "83",
+      "dokumentnummer": "NOR40211947",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "Gesetzlicher Richter (Abs 2)"
+    },
+    {
+      "kurz": "MRK 13. ZP",
+      "gesetzesnummer": "20003941",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40256924",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "Verfassungsbestimmung"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40173633",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Üble Nachrede; Strafrahmen Abs 1 und 2 als Rechenregel"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12029655",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Wahrheitsbeweis, Ausschluss des Beweises"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12029657",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Entschuldigung, Verhältnis zum Recht"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR40194044",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Beleidigung; vor mehreren Leuten ab drei Dritten"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40194045",
+      "dateien": [
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "Ermächtigungs- und Privatanklagedelikte"
+    },
+    {
+      "kurz": "StGB",
+      "gesetzesnummer": "10002296",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40229320",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Verhetzung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Verhetzung; Richtwerte 10 und 30"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1330",
+      "dokumentnummer": "NOR12019074",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ehre.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Ehrenbeleidigung und Kreditschädigung"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26b",
+      "dokumentnummer": "NOR40212408",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Geschäftsgeheimnis"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26c",
+      "dokumentnummer": "NOR40212409",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Rechtswidrigkeit"
+    },
+    {
+      "kurz": "UWG",
+      "gesetzesnummer": "10002665",
+      "art": "§",
+      "nummer": "26d",
+      "dokumentnummer": "NOR40212410",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean",
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "Ausnahmen, Meinungsfreiheit und Aufdeckung"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR12000051",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "Petitionsrecht"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "NOR12000056",
+      "dateien": [
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
+      ],
+      "notiz": "Wissenschaft und Lehre (Satz 1); Unterricht und Hausunterricht (Satz 2 bis 5) in StGG/Unterricht.lean"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "17a",
+      "dokumentnummer": "NOR12010327",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Kunst"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "17",
+      "dokumentnummer": "NOR12016948",
+      "dateien": [
+        "AustrianLawLean/EMRK/Missbrauch.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "Verbot des Missbrauchs der Rechte"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12004658",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Teilnahmeverbot für Ausländer in leitender Funktion; Unionsbürger offen"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12004659",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Adressen und Petitionen: höchstens zehn Überbringer"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12004660",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Pflichten des Leiters und der Ordner; Auflösung durch den Leiter"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12004663",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "Anordnungen der §§ 13 und 14 gelten auch für Aufzüge"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12004665",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "dringende Gefahr: jede Behörde darf untersagen oder auflösen, Verständigung der nach § 16 zuständigen Behörde"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12006856",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Bannmeile (300 m um Gesetzgebungsorgane)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12006858",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Entsendung von Vertretern der Behörde"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR12016947",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean"
+      ],
+      "notiz": "Beschränkungen der politischen Tätigkeit von Ausländern; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40029818",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "nichtige und anfechtbare Vereinsbeschlüsse (Jahresfrist)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40029821",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "Vereinsversammlungen, Zugang"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40029825",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Statutenänderungen; Meldung binnen vier Wochen"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40034322",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Vermummungsverbot"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "NOR40034323",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Waffenverbot (Bewaffnete, gefährliche Gegenstände)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40154784",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "Beschwerde an das Verwaltungsgericht"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40154785",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Strafbestimmung (Strafrahmen als Rechenregel)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1210",
+      "dokumentnummer": "NOR40165256",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "Auflösung der Gesellschaft aus wichtigem Grund; als Maßstab für den Ausschluss aus dem Verein zitiert (OGH)"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40193090",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "zuständige Behörde; Abs 2 Bundesregierung bei § 6 Abs 2"
+    },
+    {
+      "kurz": "VersG",
+      "gesetzesnummer": "10000249",
+      "art": "§",
+      "nummer": "7a",
+      "dokumentnummer": "NOR40193093",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "Schutzbereich um Versammlungen (50 m, Festlegung bis 150 m)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202722",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Strafbestimmung (Höchstbeträge in Cent als Rechenregel)"
+    },
+    {
+      "kurz": "VerG 2002",
+      "gesetzesnummer": "20001917",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40239112",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "Errichtungsanzeige"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12000065",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Hausrecht unverletzlich; erklärt das HausrG zum Bestandteil"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12000050",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean"
+      ],
+      "notiz": "Briefgeheimnis; Beschlagnahme nur auf richterlichen Befehl, bei Verhaftung und Hausdurchsuchung nach dem Gesetz"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "10a",
+      "dokumentnummer": "NOR12007934",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Fernmeldegeheimnis; Ausnahme nur auf Grund eines richterlichen Befehls"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12000045",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Hausdurchsuchung in der Regel nur kraft begründeten richterlichen Befehls; Zustellung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12000046",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Gefahr im Verzug und eigene Macht der Sicherheitsorgane; schriftliche Ermächtigung; Bescheinigung binnen 24 Stunden"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12000047",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "polizeiliche und finanzielle Aufsicht nur in den gesetzlich bestimmten Fällen"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12007813",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Strafe; nur zitiert, nicht modelliert"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12000049",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Vornahme nach den Vorschriften der Strafprozessordnung"
+    },
+    {
+      "kurz": "HausrG",
+      "gesetzesnummer": "10000005",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12000048",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean"
+      ],
+      "notiz": "Bestätigung bei erfolgloser Hausdurchsuchung; keine Frist, nicht modelliert"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR40267174",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Sicherstellung: Gründe und Anordnung; alte Fassung (Kontrolle nur durch die Staatsanwaltschaft) und seit 1. 1. 2025"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40267176",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Herausgabepflicht und Durchführung der Sicherstellung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115f",
+      "dokumentnummer": "NOR40267211",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Voraussetzungen, gerichtliche Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "115g",
+      "dokumentnummer": "NOR40267212",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "Beschlagnahme von Datenträgern und Daten: Durchführung (Zugang, Herausgabe von Daten)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "516",
+      "dokumentnummer": "NOR40272235",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean"
+      ],
+      "notiz": "Abs 13: Übergangsbestimmung zu §§ 115f bis 115l; zwei einzeln hinreichende Fälle (Lesart)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR40202492",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Begriffsbestimmung (Z 2 Durchsuchung von Orten und Gegenständen)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR40050578",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchsuchung von Orten und Gegenständen: Voraussetzungen, Wohnung, Anordnung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40092930",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Anordnung und Bewilligung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40050580",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Durchführung der Durchsuchung, Aufforderung und Bestätigung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40092931",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean"
+      ],
+      "notiz": "Bericht der Kriminalpolizei an die Staatsanwaltschaft und nachträgliche Bewilligung (Durchsuchung bei Gefahr im Verzug)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "134",
+      "dokumentnummer": "NOR40258330",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Begriffsbestimmungen der Überwachung"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40258331",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Beschlagnahme von Briefen, Auskunft über Stamm-, Zugangs- und Nachrichtendaten, Überwachung von Nachrichten: Voraussetzungen, Schwelle mehr als ein Jahr"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40258333",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean"
+      ],
+      "notiz": "Gemeinsame Bestimmungen (Zuständigkeit: Kriminalpolizei von sich aus, auf Ersuchen, mit Anordnung und Bewilligung)"
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "138",
+      "dokumentnummer": "NOR40258337",
+      "dateien": [
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "Inhalt von Anordnung und Bewilligung, Zustellung"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR12016943",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "Recht auf Eheschließung; Anschluss an EheG und EPG über das heiratsfähige Alter"
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40270604",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "Nichtigkeit bei mangelnder Ehefähigkeit (Abs 1)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40199479",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean"
+      ],
+      "notiz": "Ehevertrag: „zwey Personen“ (Spannung zu Art 12 EMRK, Art Novelle)"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "137",
+      "dokumentnummer": "NOR40146724",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Gewaltverbot in der Erziehung (Abs 2), nur als einfachgesetzliche Brücke zu Art 5 BVG Kinderrechte"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40126413",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Titel und Eingang (BGBl. I Nr. 4/2011), nicht modelliert"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40126405",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Wohl des Kindes als vorrangige Erwägung; VfGH G18/2014: kein absoluter Vorrang"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR40126406",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Kontakt zu beiden Elternteilen, es sei denn, dies steht dem Wohl entgegen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR40126407",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kinderarbeit verboten; Mindestalter nicht unter Ende der Schulpflicht, begrenzte gesetzliche Ausnahmen"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR40126408",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Beteiligung; VfGH E1993/2014: kein Widerspruchsrecht gegen zwingendes, konformes Recht"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "5",
+      "dokumentnummer": "NOR40126409",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "Gewaltfreie Erziehung; Verbote und Schutzrecht vor Ausbeutung"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "6",
+      "dokumentnummer": "NOR40126410",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "Kind mit Behinderung; Gleichbehandlung (Art 7 Abs 1 B-VG), geprüft mit BVG/Gleichheit.lean"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40126411",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "Schranke für Art 1, 2, 4 und 6, Zielkatalog ohne „Moral“"
+    },
+    {
+      "kurz": "BVG Kinderrechte",
+      "gesetzesnummer": "20007136",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40126412",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean"
+      ],
+      "notiz": "Vollziehung (Bundesregierung), nicht modelliert"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "14",
+      "dokumentnummer": "NOR12000054",
+      "dateien": [
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean",
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Glaubens- und Gewissensfreiheit; der RIS-Text hat keine Absätze, das Modul zählt „Satz n“ (der VfGH zählt Abs); Satz 2 nicht modelliert"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "15",
+      "dokumentnummer": "NOR12000055",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Rechte der gesetzlich anerkannten Kirche und Religionsgesellschaft; Anerkennung als Parameter (Wertung, offen)"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "16",
+      "dokumentnummer": "NOR12000860",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "häusliche Religionsübung nicht anerkannter Bekenntnisse; Spannung (Ergänzung) zu VfGH B72/50 und Art 63 Abs 2 StV St Germain"
+    },
+    {
+      "kurz": "MRK",
+      "gesetzesnummer": "10000308",
+      "art": "Art",
+      "nummer": "9",
+      "dokumentnummer": "NOR12016940",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean"
+      ],
+      "notiz": "Gedanken-, Gewissens- und Religionsfreiheit; eigener Zielkatalog (Art9Ziel), Schablone aus EMRK/Eingriff.lean"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016951",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "Recht auf Bildung und Elternrecht; nur das, was G287/09 und G3494/2023 tragen; Satz 1 nicht modelliert"
+    },
+    {
+      "kurz": "StV St. Germain",
+      "gesetzesnummer": "10000044",
+      "art": "Art",
+      "nummer": "63",
+      "dokumentnummer": "NOR12000956",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "nur zitiert (Abs 2: Religionsübung aller Einwohner); Modellierung in AP 198"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11009762",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Titel (Bundesgesetz über die religiöse Kindererziehung 1985), nur zur Bezeichnung zitiert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12121507",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "freie Einigung der Eltern, widerruflich, durch den Tod eines Ehegatten gelöst"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12121494",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Abs 1 ABGB-Regeln, Abs 2 Zustimmung des anderen Elternteils bei bestehender Ehe (auch zur Abmeldung vom Religionsunterricht), Abs 3 Anhörung ab dem 10. Jahr; Gericht nicht modelliert"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12121495",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Vormund oder Sachwalter neben den Eltern: Vorrang des Elternteils, Genehmigung des Gerichts, Anhörung ab 10"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12121496",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Verträge über die religiöse Erziehung ohne bürgerliche Wirkung"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12121497",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsmündigkeit ab dem vollendeten 14. Lebensjahr, Umerziehungsschutz ab 12; Lesart „ab Geburtstag“"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12121498",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "entsprechende Anwendung auf nicht bekenntnismäßige Weltanschauungen"
+    },
+    {
+      "kurz": "RelKEG",
+      "gesetzesnummer": "10009571",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12121499",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean"
+      ],
+      "notiz": "Zuständigkeit des Vormundschaftsgerichts; nur zitiert, nicht modelliert (Wortlaut verweist noch auf §§ 176, 177 ABGB)"
+    },
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40138480",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/Faelle/AbmeldungReligionsunterricht.lean"
+      ],
+      "notiz": "Religionsunterricht als Pflichtgegenstand, Abmeldung durch Eltern bis zur Vollendung des 14. Lebensjahres, danach durch den Schüler; Freigegenstand an Berufsschulen (Abs 3)"
+    },
+    {
+      "kurz": "RUG",
+      "gesetzesnummer": "10009217",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12118062",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
+      ],
+      "notiz": "Religionsunterricht von der Kirche besorgt, geleitet und beaufsichtigt (Abs 1 Satz 1); nur zitiert"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40136221",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 1 (Geltungsbereich: öffentliche Schulen und Schulen mit Öffentlichkeitsrecht)"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "43a",
+      "dokumentnummer": "NOR40273735",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+      ],
+      "notiz": "Kopftuchverbot für Schülerinnen bis zur Vollendung des 14. Lebensjahrs (Abs 1 bis 4 vollständig), BGBl. I Nr. 117/2025, in Kraft 1. 9. 2026, anzuwenden ab Beginn des Schuljahres 2026/27; Verfassungsmäßigkeit offen, der VfGH hat sie nicht geprüft (G76/2026 ua: Zurückweisung); der frühere § 43a (BGBl. I Nr. 54/2019) wurde mit G4/2020 aufgehoben (andere Fassung)"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40273727",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 1, Begriffsbestimmung „dislozierter Unterricht“ (Unterricht außerhalb einer für schulische Zwecke gewidmeten Liegenschaft); Abs 5 bis 9 (BGBl. I Nr. 117/2025) nicht modelliert"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "80b",
+      "dokumentnummer": "NOR40273736",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/Fragen/Kopftuchverbot.lean",
+        "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean"
+      ],
+      "notiz": "Strafbestimmungen: Abs 1 (150 € bis 800 €, Ersatzfreiheitsstrafe bis zu zwei Wochen), Abs 2 Z 3 und Z 4 (Erziehungsberechtigte); Z 1 und Z 2 (§ 44) nicht modelliert; in Kraft 1. 9. 2026"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40273750",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "„§ 43a des Schulunterrichtsgesetzes … ist auf Privatschulen anzuwenden“; ob alle Privatschulen erfasst sind: Ausgang offen bei sonstiger Einrichtung"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40273748",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "4",
+      "dokumentnummer": "NOR12000859",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Freizügigkeit der Person und des Vermögens; Abs 2 nicht Bestandteil des Bundesrechts (Anm. im RIS); VfGH V90/2021: nicht schrankenlos, Gesetz, legitimes öffentliches Interesse, Verhältnismäßigkeit; Personenkreis im Wortlaut nicht genannt (Modell: jedermann, Lesart)"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR12000063",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "nur Wortlaut (Unterthänigkeits- und Hörigkeitsverband, Ablösbarkeit); kein Rechtssatz im RIS"
+    },
+    {
+      "kurz": "StGG",
+      "gesetzesnummer": "10000006",
+      "art": "Art",
+      "nummer": "18",
+      "dokumentnummer": "NOR12000057",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean"
+      ],
+      "notiz": "Berufswahl und Ausbildung (Jedermann); VfGH G79/87: wechselseitiger Bezug mit Art 6"
+    },
+    {
+      "kurz": "MRK 1. ZP",
+      "gesetzesnummer": "10000309",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR12016950",
+      "dateien": [
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean",
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "Schutz des Eigentums (Wortlaut vollständig); Vorbehalt Österreichs steht im § 0 der Konvention (NOR40233921)"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "2",
+      "dokumentnummer": "NOR12016885",
+      "dateien": [
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Freizügigkeit, Abs 1 bis 4; ordre public als eigenes Ziel; Abs 4 nur für Rechte nach Abs 1"
+    },
+    {
+      "kurz": "MRK 4. ZP",
+      "gesetzesnummer": "10000465",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12016886",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "Verbot der Ausweisung eigener Staatsangehöriger, Einreiserecht; Vorbehalt Österreichs nur zu Art 3 (§ 0)"
+    },
+    {
+      "kurz": "ÄrzteG 1998",
+      "gesetzesnummer": "10011138",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR40250637",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
+      ],
+      "notiz": "nur Abs 8 (Pensionssicherungsbeitrag, höchstens 20 vH) im Praxisfall 32 zitiert, nicht modelliert"
     }
   ],
   "judikatur": [
@@ -50710,9 +52650,10 @@
       "norm": "VersG §2",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/VersG/Begriff.lean",
+        "AustrianLawLean/Faelle/Einzelkundgebung.lean",
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
-        "AustrianLawLean/Faelle/Einzelkundgebung.lean"
+        "AustrianLawLean/VersG/Begriff.lean"
       ]
     },
     {
@@ -50728,6 +52669,7 @@
       "norm": "VersG §14",
       "gericht": "Vfgh",
       "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
         "AustrianLawLean/VersG/Anzeige.lean"
       ]
     },
@@ -50838,7 +52780,10 @@
       "norm": "B-VG Art140",
       "gericht": "Vfgh",
       "dateien": [
-        "AustrianLawLean/Grundlagen/Stufenbau.lean"
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/Grundlagen/Stufenbau.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
       ]
     },
     {
@@ -52712,7 +54657,8 @@
       "norm": "FPG §80",
       "gericht": "Vwgh",
       "dateien": [
-        "AustrianLawLean/FPG/SchubhaftDauer.lean"
+        "AustrianLawLean/FPG/SchubhaftDauer.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean"
       ]
     },
     {
@@ -56983,6 +58929,1020 @@
         "AustrianLawLean/GlBG/Stellenausschreibung.lean"
       ],
       "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §30",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ],
+      "notiz": "1 Treffer: Rechtssatz RWZ0000227 des LG für ZRS Wien (Instanzgericht)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §32",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §33",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0124660 (500 Euro bei der Bewerbung, § 12 Abs 1 Z 2; Normenkette nennt auch § 35); Analogie, siehe Spannungen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RWZ0000227 des LG für ZRS Wien (36R45/22t; der Entscheidungstext hält die Ansprüche für nicht höchstpersönlich; spätere Entscheidungen 36R238/23a und 34R217/23y verneinen den GlBG-Anspruch); kein Höchstgericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §61",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "1 Treffer: RS0134383 (nachfolgendes abweichendes Gutachten kein Beweismittel iSd § 530 Abs 1 Z 7 ZPO); keine Zahl"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §62",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §31",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GlBG §36",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/GlBG/Guetter.lean",
+        "AustrianLawLean/GlBG/GueterRechtsfolgen.lean"
+      ],
+      "notiz": "3 Treffer: LVwG Vorarlberg LVwG-1-388/R4-2014 und LVwG Wien VGW-001/010/12949/2015 (Inserat „nur Inländer“, Ermahnung); Instanzgerichte, nicht bindend"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GlBG/Verfassung.lean"
+      ],
+      "notiz": "RWZ0000235 des LG für ZRS Wien (34R217/23y, 18. 3. 2025; Preisgestaltung nach Hauptwohnsitz, Art 7 B-VG); Instanzgericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "VfGH G53/2022, G164/2020, G187/2023: Rechtssätze zu Art 1 und 2 (Notwendigkeit, Verhältnismäßigkeit, bedingt obligatorische Festnahme); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Festnahme.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Praxisfaelle/HeeresdisziplinarHoechstdauer.lean"
+      ],
+      "notiz": "VfGH G155/91 (Heeresdisziplinarrecht, Höchstdauer, Praxisfall 19), B260/96 (Abs 5: höchstens 24 Stunden), B46/94 (Abs 6, Dolmetscher), G187/2023; E3843/2019 und E4257/2024 gesichtet, nicht verwendet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean",
+        "AustrianLawLean/Praxisfaelle/SchubhaftWochenfrist.lean"
+      ],
+      "notiz": "VfGH E4272/2019 (Wochenfrist, Tag des Zugehens, Praxisfall 20) und G164/2020"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean"
+      ],
+      "notiz": "VfGH G235/2015: aus Art 5 Abs 5 EMRK kein Anspruch bei zunächst gesetzmäßiger, nachträglich als ungerechtfertigt erkannter Untersuchungshaft"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Genugtuung.lean",
+        "AustrianLawLean/EMRK/Freiheit.lean",
+        "AustrianLawLean/Fragen/Freiheit.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "Zu Art 7 selbst 0 Treffer; RS0037896, RS0050017, RS0022442, RS0027498 betreffen Art 5 Abs 5 EMRK (Analogie, siehe Spannungen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "PersFrBVG Art6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PersFrBVG/Verfahren.lean"
+      ],
+      "notiz": "OGH RS0112353: Wochenfrist nur für die erstmalige Überprüfung, später angemessene Abstände"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EMRK/Freiheit.lean"
+      ],
+      "notiz": "RS0037896, RS0050017 (Art 5 Abs 5 EMRK: Anspruch auf Schadenersatz ohne Verschulden)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/PersFrBVG/Katalog.lean"
+      ],
+      "notiz": "RS0122464: Beschwerdegegenstand setzt strafgerichtlich angeordnete Freiheitsentziehung voraus"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0121605: nur unrichtige Gesetzesanwendung, kein Ermessen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean"
+      ],
+      "notiz": "RS0061460 (nicht verbesserungsfähige Formmängel), RS0114092 (fehlender Tag allein)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GRBG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GRBG/Beschwerde.lean",
+        "AustrianLawLean/Faelle/FestnahmeUndHaft.lean"
+      ],
+      "notiz": "RS0110492: Frist beginnt bei Vertretung erst mit Zustellung an den Verteidiger"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Absolut.lean",
+        "AustrianLawLean/EMRK/Ausweisung.lean",
+        "AustrianLawLean/Faelle/SchubhaftUndFolterverbot.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH B711/94 (Art 3 nicht abwägbar, Abschiebung), U2131/2012 (Ergänzung zur Mindestschwere), E300/2022 (Abschiebung und Art 3); nur wörtlich übernommen, was im Volltext steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Leben.lean"
+      ],
+      "notiz": "VfGH B1452/03 („unbedingt erforderlich“ als strenge Verhältnismäßigkeitsprüfung, Schusswaffengebrauch), B711/94 (Todesstrafe); G229/2023 nur als Verweis (Leitsatz gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Zwangsarbeit.lean"
+      ],
+      "notiz": "VfGH B967/2012 (notärztlicher Dienst auf vertraglicher Grundlage: Art 4 Abs 2 nicht anwendbar), G152/2024 (Analogie zu Art 4 Abs 3 lit a)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/FairesVerfahren.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G1743/2023 (Verfahrensdauer, keine feste Zahl), B4/01, B304/04, G407/2016, G299/2022: Katalog der Garantien, Öffentlichkeit, Frist"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/StrafeOhneGesetz.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH G94/2017 (lex mitior), G72/2014, G368/2020: Rückwirkungsverbot und Strafhöhe"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G1743/2023: wirksame Beschwerde bei überlanger Dauer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Rechtsbehelfe.lean"
+      ],
+      "notiz": "VfGH G235/2015 (Haft nach Freispruch ist kein Fehlurteil im Sinn des Art 3)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 7. ZP Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/Praxisfaelle/Doppelverfolgung.lean",
+        "AustrianLawLean/Fragen/FairesVerfahren.lean"
+      ],
+      "notiz": "VfGH E3995/2024 (Praxisfall 21), E2917/2020 (endgültig), E507/2017, E1698/2017 (komplementäre Verfahren), G9/96 und G275/96 (Erklärung Österreichs ungültig), G45/2025 (zivilrechtlicher Charakter), G609/2023"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art83",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "VfGH B2300/95: Verletzung des Rechts auf den gesetzlichen Richter bei Verletzung der Vorlagepflicht (obiter, im Anlassfall keine Verletzung; acte clair)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art144",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Beschwerde.lean"
+      ],
+      "notiz": "VfGH B711/94, E2917/2020: Beschwerde gegen Erkenntnisse der Verwaltungsgerichte; Abtretung an den VwGH"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §111",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "OGH RS0114454, RS0075702, RS0075690, RS0075706, RS0093181, RS0127026, RS0093188, RS0093201, RS0123503, RS0093233: Tatsachenbehauptung und Werturteil, Wahrheitsbeweis, breite Öffentlichkeit; nur wörtlich übernommen, was im RIS-Rechtssatz steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §115",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Ehre.lean"
+      ],
+      "notiz": "OGH RS0093430, RS0093419 (Entrüstung; Legaldefinition); vor mehreren Leuten: mehr als zwei Dritte"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGB §283",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/Fragen/Meinung.lean",
+        "AustrianLawLean/StGB/Verhetzung.lean"
+      ],
+      "notiz": "OGH RS0131087, RS0132087, RS0131994, RS0118413 (Aufstacheln, Menschenwürde, Richtwerte)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1330",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ABGB/Ehre.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean"
+      ],
+      "notiz": "OGH RS0032212, RS0031883, RS0115694, RS0079693 (Tatsachen, Unwahrheit, Wahrheitsbeweis)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "AngG §27",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AngG/Entlassung.lean",
+        "AustrianLawLean/Faelle/KritikAmDienstgeber.lean",
+        "AustrianLawLean/Fragen/Meinung.lean"
+      ],
+      "notiz": "OGH RS0029845, RS0029827, RS0029876, RS0029630, RS0029646, RS0029754, RS0060938, RS0029868, RS0029870 (erhebliche Ehrverletzung; Z 1 ohne Rechtssatz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "UWG §26b",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/UWG/Geschaeftsgeheimnis.lean"
+      ],
+      "notiz": "OGH RS0133480, RS0133481, RS0133483, RS0135255, RS0133484 (Geschäftsgeheimnis); zu § 26d keine Rechtssätze gefunden"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art13",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "VfGH E1042/2021 (Pressefreiheit, Konzessionssystem), G31/71, G1/90 und G70/90 (Vorzensur, Bewilligungspflicht), B934/87 (Postverbot, letzter Satz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art17a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Meinung.lean"
+      ],
+      "notiz": "VfGH B1218/86, G97/88, B1883/94, B1519/04, G110/2024 (Kunstfreiheit, immanente Schranken, Abwägung)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean",
+        "AustrianLawLean/StGG/Meinung.lean",
+        "AustrianLawLean/StGG/Unterricht.lean"
+      ],
+      "notiz": "VfGH B1400/92 (Wissenschaft und Lehre als Sonderfall der Meinungsfreiheit)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "OGH RS0075696, RS0115541, RS0123667 (Schutz auch der Form; Politiker; public watchdog)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/Plakatierungsverbot.lean",
+        "AustrianLawLean/StGG/Schranken.lean"
+      ],
+      "notiz": "VfGH B20/02, V183/2021, V20/2019 (Plakatierungsverbot, Praxisfall 22)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH E1446/2025 ua (JFR_20251127_25E01446_01: Untersagung nur als ultima ratio; ebenso E118/2025 im Volltext), B1443/2012 (JFR_20130913_12B01443_01: das VersG kennt weder Auflagen noch Teiluntersagung), B2229/94 (Spontanversammlung; Anzeigemangel allein trägt Auflösung nicht), B333/99 (JFR_09989691_99B00333_01: Art 12 StGG nur für Staatsbürger); nur wörtlich übernommen, was im RIS-Rechtssatz steht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH E3224/2018 (JFR_20190307_18E03224_01): Beschwerde gegen die Untersagung bleibt nach dem Termin der Versammlung zulässig"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/Praxisfaelle/Bannmeile.lean",
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH B1495/94 (JFR_10048870_94B01495_01: Bannmeile unmittelbar kraft Gesetzes, 300 m vom Gebäude); E102/2025 vom 4. 3. 2026 (ECLI:AT:VFGH:2026:E102.2025, Rechtssatz JFR_20260304_25E00102_01) mit Zahlen im Praxisfall 23"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §7a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH G271/2018 (JFR_20190617_18G00271_01) und G19/2018 (JFR_20180614_18G00019_01): Schutzbereich von null bis 150 m; ob eine Spontanversammlung einen Schutzbereich hat, sagen sie nicht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VersG §8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Ordnung.lean",
+        "AustrianLawLean/VersG/Untersagung.lean"
+      ],
+      "notiz": "VfGH B333/99 (JFR_09989691_99B00333_01): ausländischer Veranstalter; Unionsbürger nicht untersucht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean"
+      ],
+      "notiz": "VwGH 97/01/1065 (JWR_1997011065_19980923X05 und X06: Ausübungsvorbehalt), Ra 2021/01/0181 (Kernbereich der Versammlungsfreiheit, Zuständigkeit); Ra 2017/01/0105 (JWR_2017010105_20180227L02: Erklärung nach § 12 VerG)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/Faelle/KundgebungOhneAnmeldung.lean",
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VersG/Ordnung.lean"
+      ],
+      "notiz": "VfGH B1495/94, B333/99 (siehe VersG §7 und §6)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02) und Ra 2020/01/0370 (JWR_2020010370_20201109L01): behördliche Auflösung und Erklärung nach Errichtungsanzeige, wörtlich nach dem Rechtssatz"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Art12.lean",
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH 2003/01/0611 (JWR_2003010611_20040120X01): kein Rechtsanspruch auf Untersagung der Gründung eines anderen Vereins; Ra 2017/01/0105"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §29",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VerG/Gruendung.lean"
+      ],
+      "notiz": "VwGH Ra 2017/01/0105 (JWR_2017010105_20180227L02): behördliche Auflösung nur mit den Voraussetzungen des Art 11 Abs 2 EMRK"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VerG 2002 §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "OGH RS0121262, RS0123632 (nichtig/anfechtbar), RS0134422, RS0039040 (Rechtsschutzinteresse), RS0122426; RS0134378 nur unter „Nicht modelliert“ erwähnt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §1210",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VerG/Mitgliedschaft.lean"
+      ],
+      "notiz": "OGH RS0080399, RS0022285, RS0080402, RS0038953: Ausschluss eines Mitglieds nur aus wichtigem Grund, Statutengrundlage, Nachprüfung durch das Gericht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH G72/2019: Hausdurchsuchung; Betroffener soll „sogleich oder doch binnen der nächsten 24 Stunden“ Kenntnis erlangen (Fristbeginn nennt die Entscheidung nicht; Modell: ab der Maßnahme, Lesart; nur soweit im Rechtssatz oder Volltext wörtlich zitiert); B619/12 (§ 12 WettbG lässt verfassungskonform Hausdurchsuchung nur auf Grund richterlichen Befehls zu; sagt nicht ausdrücklich, dass Art 9 Geschäftsräume schützt; Modell: offen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HausrG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Hausrecht.lean",
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "VfGH G72/2019, B619/12 (siehe StGG Art9)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH B1031/11 und G223/2016: Art 10a schützt den Inhalt der Nachrichten, nicht die Verkehrs-, Zugangs- und Stammdaten (nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/StPO/Ueberwachung.lean"
+      ],
+      "notiz": "OGH RS0075214 (nennt § 149a ff StPO alter Nummerierung, heute §§ 134 ff), RS0075294, RS0120087"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art10",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StGG/Geheimnis.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "OGH RS0116695: Kontrolle durch den Arbeitgeber als Konflikt von Grundrechten mit Drittwirkung; nennt Art 10a nicht im Text"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §110",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean",
+        "AustrianLawLean/DSG/Beschraenkung.lean",
+        "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean",
+        "AustrianLawLean/Fragen/WohnungUndGeheimnis.lean"
+      ],
+      "notiz": "VfGH G352/2021 vom 14. 12. 2023 (ECLI:AT:VFGH:2023:G352.2021): § 110 Abs 1 Z 1 StPO verfassungswidrig, Aufhebung mit Ablauf 31. 12. 2024; G167/2026 vom 7. 10. 2026 (Antrag zu § 516 Abs 13 StPO abgelehnt)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §119",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Durchsuchung.lean",
+        "AustrianLawLean/Faelle/HausdurchsuchungMitHandy.lean"
+      ],
+      "notiz": "OGH RS0125171, RS0131252 (Durchsuchung, nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StPO §115f",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/StPO/Sicherstellung.lean"
+      ],
+      "notiz": "OGH RS0143683 (nur soweit im Rechtssatz wörtlich)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art8",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Schutzgueter.lean",
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean"
+      ],
+      "notiz": "VfGH G16/2013 ua, G230/2021, B1405/10 (Familienleben der Lebensgemeinschaft im gemeinsamen Haushalt), G91/98;G116/98 (Kinderwunsch, Schutzbereich); G81/2026 (Verweis auf Art 12); nur Rechtssätze gelesen, EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "VfGH G81/2026 (7. 10. 2026, Volljährigkeit als heiratsfähiges Alter; Praxisfall 25), B311/77, G91/98;G116/98, B777/03, B121/11 ua und G258/2017 ua (zur Spannung Art 12 und § 44 ABGB); 9 Treffer, alle gelesen; G81/2026: „nicht anwendbar“ für Minderjährige ist ein Schluss des Modells, nicht Wortlaut des Rechtssatzes"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EheG §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Eheschliessung.lean",
+        "AustrianLawLean/Praxisfaelle/EheMindestalter.lean"
+      ],
+      "notiz": "VfGH G81/2026 (Volltext ganz gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean",
+        "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
+      ],
+      "notiz": "VfGH G18/2014 (kein absoluter Vorrang, Rechtssatz und Volltext; Praxisfall 26), G308/2018, G152/2015 (VfSlg 20018); G223/2022 und G164/2019 nur Normenzeile und Leitsatz gelesen (G223/2022 auch der Rechtssatz); 8 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean",
+        "AustrianLawLean/Fragen/FamilieUndEhe.lean",
+        "AustrianLawLean/Faelle/HeiratMitSiebzehn.lean"
+      ],
+      "notiz": "VfGH G494/2015 (Kontakt, Art 8 EMRK; 2 Treffer, gelesen); VfGH G114/11 nennt Art 2 Abs 1 nur nebenbei"
+    },
+    {
+      "gesichtet": [],
+      "norm": "BVG über die Rechte von Kindern Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/KinderrechteAnspruch.lean"
+      ],
+      "notiz": "VfGH E1993/2014 (1 Treffer, gelesen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ABGB §193",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BVG/Kinderrechte.lean",
+        "AustrianLawLean/Praxisfaelle/AdoptionAltersabstand.lean"
+      ],
+      "notiz": "VfGH G18/2014 (Aufhebung der Wortfolge „mindestens sechzehn Jahre“, Praxisfall 26)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B1168/2012 (negative Religionsfreiheit, Zwang zu religiösen Handlungen), G287/09 (Kreuz im Kindergarten; Ergänzung durch Art 63 Abs 2 StV St Germain), B460/86, B161/58, B41/31 (ältere Rechtssätze: nur religiöse Fragen, Individualrecht), B3028/97, B1487/98, V2/2021 (Begräbnis); Rechtssätze gelesen, nicht alle Volltexte"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK Art9",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Religionsfreiheit.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Praxisfaelle/BegraebnisFuenfzigPersonen.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH B1168/2012, G287/09, B3028/97, B1487/98, V2/2021 (Praxisfall 27); G4/2020 und G76/2026 gehören zu Lauf B; EGMR nur soweit im Rechtssatz genannt"
+    },
+    {
+      "gesichtet": [],
+      "norm": "EMRK 1. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EMRK/Bildung.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "VfGH G287/09 (Pflicht zur Achtung, keine Pflicht zur besonderen Erziehung in staatlichen Einrichtungen), G3494/2023 ua (kein Anspruch auf Schulpflichterfüllung durch häuslichen Unterricht); 8 Rechtssätze gesichtet, zwei gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art15",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B905/2013, B1408/02 (Unterscheidung anerkannt und nicht anerkannt durch Art 15 vorgegeben), G58/10 ua (BekGG § 11 Abs 1 Z 1, Wartefrist 20 Jahre aufgehoben), B714/83, B1168/2012 (Zugehörigkeit als innere Angelegenheit); Rechtssätze gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art16",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Religionsgemeinschaften.lean"
+      ],
+      "notiz": "VfGH B72/50 (Art 63 Abs 2 StV St Germain ändert Art 15 und 16: öffentliche Religionsübung auch für nicht anerkannte Bekenntnisse); Rechtssatz gelesen, Volltext nicht"
+    },
+    {
+      "gesichtet": [],
+      "norm": "RelKEG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RelKEG/Kindererziehung.lean",
+        "AustrianLawLean/StGG/Glaube.lean",
+        "AustrianLawLean/Fragen/GlaubeUndBildung.lean"
+      ],
+      "notiz": "OGH RS0048112 (über Suchworte gefunden, nicht unter den 10 Treffern), RS0048000 (zu § 5), RS0133346, RS0133347 (zu § 3 Abs 2), RS0048788 (zu § 2 Abs 2); weitere Rechtssätze (RS0056534, RS0086427, RS0087623, RS0072430, RS0072435, RS0048457) nur in der Normenzeile gesehen, nicht gelesen; 10 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Religionsunterrichtsgesetz §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/RUG/Religionsunterricht.lean"
+      ],
+      "notiz": "0 Treffer bei Justiz, VfGH und VwGH in den Schreibweisen „Religionsunterrichtsgesetz §1“, „ReligionsunterrichtsG §1“, „RUG §1“ und „Religionsunterricht Abmeldung“ (nur VfGH und VwGH); heißt nur „nicht gefunden“"
+    },
+    {
+      "gesichtet": [
+        "JFR_20201211_20G00004_01@2026-12-11",
+        "JFR_20260625_26G00076_01@2026-12-11"
+      ],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean",
+        "AustrianLawLean/BVG/SchuleNeutralitaet.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean"
+      ],
+      "notiz": "2 Treffer (G76/2026 ua, 25. 6. 2026: Zurückweisung mangels aktueller Betroffenheit, Rechtssatz und Volltext gelesen; G4/2020, 11. 12. 2020: früherer § 43a in der Fassung BGBl. I Nr. 54/2019 aufgehoben, Rechtssatz und Volltext gelesen). Keine Sachentscheidung zum geltenden § 43a."
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026); Suchworte „Kopftuch“ beim VwGH: 1 Treffer, ein Asyl-Rechtssatz (Ra 2016/18/0388), nicht einschlägig"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer in der Normensuche (11. 12. 2026); Suchworte „Kopftuchverbot“: 64 Treffer, nicht gelesen (Asyl, ORF und anderes)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchulunterrichtsG §43a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean"
+      ],
+      "notiz": "0 Treffer (11. 12. 2026); die Schreibweise „SchUG §43a“ ergab bei allen fünf Gerichten 0 Treffer, die RIS-Schreibweise ist „SchulunterrichtsG“"
+    },
+    {
+      "gesichtet": [
+        "JFR_20260625_26G00076_01@2026-12-11"
+      ],
+      "norm": "SchulunterrichtsG §80b",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/SchUG/Kopftuchverbot.lean",
+        "AustrianLawLean/BVG/Individualantrag.lean"
+      ],
+      "notiz": "1 Treffer (G76/2026 ua, Normen laut RIS: § 80b Abs 2 Z 3 und Z 4)"
+    },
+    {
+      "gesichtet": [
+        "JFR_20260930_26G00086_01@2026-12-11",
+        "JFR_20260930_25E00396_01@2026-12-11",
+        "JFR_20200714_20G00202_01@2026-12-11",
+        "JFR_10039774_95B00221_01@2026-12-11",
+        "JFR_09978998_99B01653_01@2026-12-11",
+        "JFR_20130917_13V00041_01@2026-12-11",
+        "JFR_09899071_09B00312_01@2026-12-11",
+        "JFR_09968797_01V00007_01@2026-12-11",
+        "JFR_20260929_25E03591_01@2026-12-11"
+      ],
+      "norm": "StGG Art5",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Faelle/WidmungUndEigentum.lean",
+        "AustrianLawLean/Praxisfaelle/AbbruchfreigabeVorarlberg.lean",
+        "AustrianLawLean/Praxisfaelle/PensionssicherungsbeitragAerzte.lean"
+      ],
+      "notiz": "Rechtssätze gelesen; G86/2026 und E3591/2025 im Volltext; G202/2020 Rechtssatz (Enteignung formell/materiell, Beschränkung, Entschädigung nur bei Sonderopfer oder gravierender Beschränkung); B221/95 (keine Entschädigungspflicht aus Art 5); B1653/99 (Abtretung ist Enteignung); V41/2013 (Rückwidmung, Interessenabwägung); B312/09 und V7/01 (Straßenfluchtlinien, Landesrecht, nur Rechtssatz); G77/99, V29/99 (Salzburger Vertragsraumordnung) nur Leitsatz gesehen. E3591/2025 ist eine Ablehnung der Behandlung."
+    },
+    {
+      "gesichtet": [
+        "JFR_20260930_26G00086_01@2026-12-11",
+        "JFR_20200714_20G00202_01@2026-12-11"
+      ],
+      "norm": "EMRK 1. ZP Art1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean"
+      ],
+      "notiz": "dieselben Rechtssätze wie bei StGG Art5; Rechtsprechung des EGMR nicht gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_10119699_87G00079_01@2026-12-11",
+        "JFR_20131127_13G00049_01@2026-12-11",
+        "JFR_20210303_19V00075_01@2026-12-11",
+        "JFR_19790629_77B00076_01@2026-12-11",
+        "JFR_10059772_93B01293_01@2026-12-11"
+      ],
+      "norm": "StGG Art6",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "G79/87 und G49/2013 Rechtssatz gelesen (Erwerbsantritt, Konkurrenzschutz); V75/2019 Rechtssatz-Ausschnitt; B76/77 (Staatsbürger); B1293/93 nur Kurzfassung (Freizügigkeit des Vermögens, Ausländergrunderwerb, Landesrecht). B870/90 und B237/10 nur als Rechtssatz gelesen (Art 4 StGG und Liegenschaften); B1116/12 nicht gelesen."
+    },
+    {
+      "gesichtet": [
+        "JFR_10119699_87G00079_01@2026-12-11"
+      ],
+      "norm": "StGG Art18",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Erwerbsfreiheit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean"
+      ],
+      "notiz": "nur G79/87 gelesen; weitere Rechtssätze zu Art 18 nicht systematisch gelesen"
+    },
+    {
+      "gesichtet": [
+        "JFR_20210624_21V00090_01@2026-12-11",
+        "JFR_10059772_93B01293_01@2026-12-11",
+        "JFR_09898994_10B00237_01@2026-12-11",
+        "JFR_10089390_90B00870_01@2026-12-11",
+        "JFR_10199372_78B00576_01@2026-12-11",
+        "JFR_19751128_75B00144_01@2026-12-11",
+        "JFR_20200714_20V00363_01@2026-12-11",
+        "JFR_10129374_86B00794_01@2026-12-11"
+      ],
+      "norm": "StGG Art4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean"
+      ],
+      "notiz": "V90/2021 ua im Volltext gelesen (Ausreiseverordnung Schwaz, abgewiesen); B237/10, B870/90, B576/78 (Art 4 bezieht sich nur auf die örtliche Bewegung, nicht auf Liegenschaften), B794/86 (Ausländern kein Aufenthaltsrecht), B144/75 (Freizügigkeit im Rahmen der Rechtsordnung) und V363/2020 (Maßstab) nur als Rechtssatz gelesen; V131/2021, V87/2021 und V91/2021 nur als Leitsatz gesehen"
+    },
+    {
+      "gesichtet": [
+        "JFR_20210624_21V00090_01@2026-12-11",
+        "JFR_20230616_22E03489_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art2",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean",
+        "AustrianLawLean/Fragen/EigentumErwerbFreizuegigkeit.lean",
+        "AustrianLawLean/Praxisfaelle/AusreiseverordnungSchwaz.lean"
+      ],
+      "notiz": "V90/2021 Volltext; E3489/2022 ua nur Rechtssatz (Ausreisefreiheit, Fremdenpass; EGMR-Verweise nur wie im Rechtssatz wiedergegeben)"
+    },
+    {
+      "gesichtet": [
+        "JFR_19790629_77B00076_01@2026-12-11"
+      ],
+      "norm": "EMRK 4. ZP Art3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Freizuegigkeit.lean"
+      ],
+      "notiz": "nur B76/77 gefunden (Art 3 schützt ausschließlich österreichische Staatsbürger)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "StGG Art7",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/StGG/Eigentum.lean"
+      ],
+      "notiz": "VfGH-Suche nach Art 7 StGG trifft nur Art 7 B-VG; Suchworte Hörigkeitsverband, unablösbare Leistung, todte Hand: 0 Treffer (auch bei der Justiz)"
     }
   ],
   "abdeckung": [
