@@ -702,7 +702,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="287.1" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Vorübergehende Verwendung (35 Dokumente)</title></rect>
 <rect class="k" x="307.4" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Diplomatische Akademie-Gesetz (35 Dokumente)</title></rect>
 <rect class="k" x="317.5" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Internationales Institut für Kältetechnik (35 Dokumente)</title></rect>
-<rect class="k" x="327.6" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Privatschulgesetz (35 Dokumente)</title></rect>
 <rect class="k" x="337.7" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Fachhochschulgesetz (35 Dokumente)</title></rect>
 <rect class="k" x="347.8" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Veterinärabkommen (Ungarn) (35 Dokumente)</title></rect>
 <rect class="k" x="357.9" y="219.6" width="10.1" height="9.9" fill="var(--zelle)"><title>Hebammen-Gremialwahlordnung (35 Dokumente)</title></rect>
@@ -1173,7 +1172,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="82.8" y="220.4" width="19.5" height="20.6" fill="#85be8b"><title>ZollR-DG: 9 von 140 Dokumenten im Modell (6%); Zollrechts-Durchführungsgesetz</title></rect>
 <rect class="m" x="82.8" y="241.0" width="19.5" height="20.1" fill="#93c897"><title>SPG: 3 von 137 Dokumenten im Modell (2%); Sicherheitspolizeigesetz</title></rect>
 <rect class="m" x="82.8" y="261.1" width="19.5" height="20.1" fill="#83bd89"><title>ASchG: 10 von 137 Dokumenten im Modell (7%); ArbeitnehmerInnenschutzgesetz</title></rect>
-<rect class="m" x="82.8" y="341.1" width="19.5" height="19.8" fill="#81bb88"><title>SchUG: 11 von 135 Dokumenten im Modell (8%); Schulunterrichtsgesetz</title></rect>
+<rect class="m" x="82.8" y="341.1" width="19.5" height="19.8" fill="#7bb782"><title>SchUG: 15 von 135 Dokumenten im Modell (11%); Schulunterrichtsgesetz</title></rect>
 <rect class="m" x="82.8" y="458.8" width="19.5" height="19.4" fill="#96ca99"><title>BewG 1955: 2 von 132 Dokumenten im Modell (2%); Bewertungsgesetz 1955</title></rect>
 <rect class="m" x="82.8" y="535.9" width="19.5" height="19.1" fill="#75b27d"><title>FPG: 19 von 130 Dokumenten im Modell (15%); Fremdenpolizeigesetz 2005</title></rect>
 <rect class="m" x="82.8" y="574.1" width="19.5" height="18.6" fill="#7fb985"><title>MSchG: 12 von 127 Dokumenten im Modell (9%); Markenschutzgesetz 1970</title></rect>
@@ -1293,6 +1292,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="206.2" y="579.2" width="10.1" height="10.2" fill="#6aaa73"><title>AStG: 8 von 36 Dokumenten im Modell (22%); Alternative-Streitbeilegung-Gesetz</title></rect>
 <rect class="m" x="246.7" y="219.6" width="10.1" height="9.9" fill="#76b27d"><title>URG: 5 von 35 Dokumenten im Modell (14%); Unternehmensreorganisationsgesetz</title></rect>
 <rect class="m" x="297.2" y="219.6" width="10.1" height="9.9" fill="#448d52"><title>GelverkG: 21 von 35 Dokumenten im Modell (60%); Gelegenheitsverkehrs-Gesetz 1996</title></rect>
+<rect class="m" x="327.6" y="219.6" width="10.1" height="9.9" fill="#87c08d"><title>PrivSchG: 2 von 35 Dokumenten im Modell (6%); Privatschulgesetz</title></rect>
 <rect class="m" x="469.1" y="219.6" width="10.1" height="9.9" fill="#569b61"><title>EisbBFG: 14 von 35 Dokumenten im Modell (40%); Eisenbahn-Beförderungs- und Fahrgastrechtegesetz</title></rect>
 <rect class="m" x="479.2" y="219.6" width="10.1" height="9.9" fill="#76b27d"><title>FAGG: 5 von 35 Dokumenten im Modell (14%); Fern- und Auswärtsgeschäfte-Gesetz</title></rect>
 <rect class="m" x="305.2" y="229.5" width="9.9" height="9.9" fill="#7ab681"><title>VKG: 4 von 34 Dokumenten im Modell (12%); Väter-Karenzgesetz</title></rect>
@@ -2467,6 +2467,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1188.1" y="708.7" width="2.9" height="2.8" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Dokumenten im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="455.6" width="97.8" height="264.4"/>
 <text x="1100.2" y="467.1" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809 Dokumente</text>
-<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 4 177 von 269 513 Dokumenten (1.55%) in 579 von 19 117 Gesetzen.</text>
+<text x="12" y="746" font-size="13" font-weight="600">Im Modell: 4 183 von 269 513 Dokumenten (1.55%) in 580 von 19 117 Gesetzen.</text>
 <text x="1188" y="746" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität. Quelle: RIS (CC BY 4.0), stand.json. Zahlen ohne 41 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
 </svg>

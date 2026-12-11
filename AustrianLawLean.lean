@@ -1352,3 +1352,10 @@ import AustrianLawLean.RelKEG.Kindererziehung
 import AustrianLawLean.StGG.Glaube
 import AustrianLawLean.StGG.Religionsgemeinschaften
 import AustrianLawLean.StGG.Unterricht
+import AustrianLawLean.BVG.Individualantrag
+import AustrianLawLean.BVG.SchuleNeutralitaet
+import AustrianLawLean.Faelle.SchuleKopftuchRechtsweg
+import AustrianLawLean.Fragen.Kopftuchverbot
+import AustrianLawLean.Praxisfaelle.KopftuchverbotIndividualantrag
+import AustrianLawLean.Praxisfaelle.KopftuchverbotVolksschule
+import AustrianLawLean.SchUG.Kopftuchverbot
