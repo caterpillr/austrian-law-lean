@@ -1368,3 +1368,14 @@ import AustrianLawLean.Praxisfaelle.PensionssicherungsbeitragAerzte
 import AustrianLawLean.StGG.Eigentum
 import AustrianLawLean.StGG.Erwerbsfreiheit
 import AustrianLawLean.StGG.Freizuegigkeit
+import AustrianLawLean.Faelle.MinderheitensprachVorAmt
+import AustrianLawLean.Fragen.Minderheitenrechte
+import AustrianLawLean.Praxisfaelle.OrtstafelEberndorf
+import AustrianLawLean.StGG.Volksstaemme
+import AustrianLawLean.StVStGermain.Gleichheit
+import AustrianLawLean.StVStGermain.Grundsaetze
+import AustrianLawLean.StVStGermain.Volksschule
+import AustrianLawLean.StVWien.Minderheitenrechte
+import AustrianLawLean.VoGrG.Amtssprache
+import AustrianLawLean.VoGrG.Topographie
+import AustrianLawLean.VoGrG.Volksgruppen
