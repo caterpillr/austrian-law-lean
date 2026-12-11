@@ -28,6 +28,10 @@ import AustrianLawLean.MRG.Mietvertrag
 import AustrianLawLean.NOeJG.Querschnitt
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.BPraesWG.Ergebnis
+import AustrianLawLean.BPraesWG.Wahlvorschlag
+import AustrianLawLean.Faelle.Bundespraesidentenwahl
+import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.StGB.AllgemeinerTeil
