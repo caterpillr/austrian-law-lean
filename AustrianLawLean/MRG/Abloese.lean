@@ -1,7 +1,10 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Verbotene Ablösen und Vereinbarungen (§ 27 MRG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. MRG § 27 (`NOR40021888`). Gesetzesnummer 10002531.
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Wortlaut erneut geprüft am 11. Dezember 2026). MRG § 27
+(`NOR40021888`). Gesetzesnummer 10002531.
 
 Zitate:
 * **§ 27 Abs 1 Z 1 MRG:** „Ungültig und verboten sind 1. Vereinbarungen, wonach der neue Mieter dafür, daß
@@ -42,11 +45,26 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "MRG §27"` (Justiz).
+Abgefragt: `ris.py judikatur "MRG §27"`, `"MRG §27 Abs1"` und `"MRG §27 Abs1 Z3"` (Justiz).
 * **OGH RS0069842** (`ECLI:AT:OGH0002:1995:RS0069842`): „Alles, was dem neuen Mieter neben dem Mietzins
   (der einer eigenen Überprüfung nach Maßgabe der in § 37 Abs 1 Z 8 MRG angeführten Kriterien unterliegt)
   abverlangt wird, um die Rechtsstellung eines Mieters zu erlangen, hat den Anforderungen eines
   äquivalenten Leistungsaustausches zu entsprechen.“
+* **OGH RS0069942** (`ECLI:AT:OGH0002:1995:RS0069942`): „Rückforderbar nach § 27 Abs 1 Z 3 MRG ist daher
+  nur ein Entgelt, das gesetzlich festgelegte Höchstgrenzen übersteigt, und zwar so eindeutig, daß es dazu
+  keiner aufwendigen Entscheidungsfindung, insbesondere keiner diffizilen rechtlichen Beurteilung bedarf.
+  Das reduziert den Anwendungsbereich des § 27 Abs 1 Z 3 MRG auf Fälle, in denen der Mieter als
+  Vermittlungsprovision mehr als das Dreifache des vereinbarten Bruttobestandszinses (§ 19 Abs 1 ImmMV)
+  zuzüglich Umsatzsteuer gezahlt hat.“
+* **OGH RS0079716** (`ECLI:AT:OGH0002:1995:RS0079716`): „Die Verbotsnorm des § 27 Abs 1 Z 5 MRG ist als
+  Generalklausel zu den in Z 1 bis 4 desselben Absatzes erfassten Sonderfällen gesetzlich verpönter
+  Vereinbarungen konzipiert.“ Ob eine solche Vereinbarung sittenwidrig ist, „kann daher immer nur unter
+  Bedachtnahme auf den mit dem Verbot bestimmter Vereinbarungen insgesamt verfolgten Zweck des § 27 MRG
+  beurteilt werden.“
+* **OGH RS0079715** (`ECLI:AT:OGH0002:1995:RS0079715`, Satz 1): „Eine schematische Gleichsetzung jedes vom
+  weichenden Mieter dem Vermieter für die Zustimmung zum Mieterwechsel bezahlten Entgelts mit den durch
+  § 27 Abs 1 Z 5 MRG unter dem Gesichtspunkt der Sittenwidrigkeit verbotenen Ablösen wird dem
+  Regelungszweck der genannten Norm nicht gerecht.“
 * **OGH RS0067488** (`ECLI:AT:OGH0002:1985:RS0067488`): Der Anspruch nach § 27 Abs 3 MRG ist kein
   Schadenersatzanspruch, sondern ein besonderer im Gesetz geregelter Kondiktionenanspruch; der Beklagte
   haftet nur für den Betrag, der ihm zugekommen ist.
@@ -54,9 +72,9 @@ Abgefragt: `ris.py judikatur "MRG §27"` (Justiz).
   schließt in seinem Anwendungsbereich eine Leistungskondiktion nach § 1431 ABGB aus.
 * **OGH RS0034044** (`ECLI:AT:OGH0002:1978:RS0034044`): Ein Verzicht auf die Rückforderung einer Ablöse
   ist nur bis zum Wegfall der Zwangslage des Mieters ausgeschlossen.
-* **OGH RS0032360** (`ECLI:AT:OGH0002:1964:RS0032360`): Auf die Rückforderung der Ablöse kann nachträglich
-  gültig verzichtet werden, etwa durch nachträgliches Anerkenntnis der Verpflichtung zur Zahlung der
-  vereinbarten Ablöse.
+* **OGH RS0032360** (`ECLI:AT:OGH0002:1964:RS0032360`): „Auf die Rückforderung der Ablöse kann nachträglich
+  gültig verzichtet werden zB durch nachträgliches Anerkenntnis der Verpflichtung zur Zahlung der
+  vereinbarten Ablöse.“
 
 ## Befunde
 
@@ -74,14 +92,46 @@ Abgefragt: `ris.py judikatur "MRG §27"` (Justiz).
   für Z 4 und Z 6 des § 30 Abs 2, mit Nachweis der Umstände und höchstens zehn Jahre Hauptmietzins
   (`kuendigungsverzicht_nur_ausnahmsweise`).
 
+## Wertungen (AP 177)
+
+Die beiden Wertungsfelder in `Vereinbarung` sind `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit
+Voreinstellung `offen`:
+* `Vereinbarung.offenbarUebermaessig` (§ 27 Abs 1 Z 3 MRG: „ein offenbar übermäßiges Entgelt“; früher
+  `Bool := false`, vgl. zur Auslegung RS0069942).
+* `Vereinbarung.gegenDieGutenSitten` (§ 27 Abs 1 Z 5 MRG: „gegen die guten Sitten Leistungen versprechen
+  läßt, die mit dem Mietvertrag in keinem unmittelbaren Zusammenhang stehen“; früher `Bool := false`, vgl.
+  RS0079716 und RS0079715).
+
+`verbotenerBetrag` und `zulaessigerBetrag` liefern `Option Nat` (`none`, wenn die Bewertung bei Z 3 oder
+Z 5 offen ist und eine positive Leistung vereinbart wurde), `verboten` liefert `Grundlagen.Wertung.Wertung`
+(`offen` genau dann, wenn `verbotenerBetrag` `none` liefert: `verboten_offen_iff_betrag_none`). Bei einer
+Leistung von `0` Cent steht `verbotenerBetrag = some 0` und `verboten = nein` auch bei offener Wertung fest
+(Exaktheit: jede Verfeinerung ergäbe ebenfalls `0` bzw. `nein`). Keine offene Wertung wirkt je wie
+„zulässig“ oder „verboten“ (`verbotenerBetrag_bestimmt_bleibt`, `zulaessigerBetrag_bestimmt_bleibt`,
+`verboten_mono`, `verboten_bestimmt_bleibt`).
+
+**Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
+* `Vereinbarung.beiAbschlussFuerZ4oderZ6 : Bool := false` (Tatsachenparameter zu § 27 Abs 2 lit b;
+  Voreinstellung `false` = streng gegen die Ausnahme, es wird keine Zahlung bei Vertragsabschluss für den
+  Verzicht auf Z 4 oder Z 6 angenommen).
+* `Vereinbarung.umstaendeNachgewiesen : Bool := false` (Tatsachen- und Beweisparameter zu § 27 Abs 2 lit b:
+  „sofern die konkreten Umstände, die für den Mieter schon damals den Abschluß des Mietvertrages ohne einen
+  solchen Verzicht sinnlos gemacht hätten, nachgewiesen werden“; enthält mit „sinnlos gemacht hätten“ einen
+  wertenden Anteil, hier als Beweislagen-`Bool` belassen; Voreinstellung `false` = streng gegen die
+  Ausnahme, ohne Nachweis greift das Verbot nach Z 2).
+* Funktionsparameter ohne Voreinstellung: `verjaehrungJahre` (`gegenAbs1`), `strafeObergrenze`
+  (`zweimalVorbestraft`).
+
 ## Nicht modelliert
 
 * Der Wert der Gegenleistung (Zeitwert der Küche, Marktwert; Parameter `gegenleistung`), Übersiedlungs-
   kosten und § 10-Ersatz nur als Beträge, nicht deren Nachweis.
-* „Offenbar übermäßig“ (Z 3), „gegen die guten Sitten“ und „unmittelbaren Zusammenhang“ (Z 5) als
-  Parameter; Maklerprovision nach MaklerG (siehe `MaklerG.Provision`), das Verhältnis zu § 17 WGG.
+* Die inhaltliche Ausfüllung von „offenbar übermäßig“ (Z 3), „gegen die guten Sitten“ und „unmittelbaren
+  Zusammenhang“ (Z 5) als Wertungsparameter; Maklerprovision nach MaklerG (siehe `MaklerG.Provision`), das
+  Verhältnis zu § 17 WGG.
 * Gesetzliche Zinsen, die Verjährung im Einzelnen (Beginn, Hemmung bei anhängigem Verfahren), der
-  Verzicht auf die Rückforderung nach Wegfall der Zwangslage (RS0034044, RS0032360, RS0118822), die
+  Verzicht auf die Rückforderung nach Wegfall der Zwangslage samt Beweislast beim stillschweigenden
+  Verzicht auf die Rückforderung nach § 27 Abs 3 MRG (RS0034044, RS0032360, RS0118822), die
   Ausweisung als Einnahme (Abs 4), die gerichtlichen Strafen nach Abs 6 und 7.
 * Die Strafbemessung im Einzelnen (persönliche Verhältnisse, wirtschaftliche Leistungsfähigkeit,
   Ersatzfreiheitsstrafe); das Modell liefert nur die Obergrenze.
@@ -106,7 +156,9 @@ inductive Art
   | sittenwidrigeLeistung
   deriving DecidableEq, Repr
 
-/-- Eine vereinbarte Leistung (alles in Cent). -/
+/-- Eine vereinbarte Leistung (alles in Cent). Die beiden Wertungsmerkmale der Z 3 und Z 5
+    (`offenbarUebermaessig`, `gegenDieGutenSitten`) sind `Grundlagen.Wertung.Wertung` mit Voreinstellung
+    `offen`. -/
 structure Vereinbarung where
   art : Art
   /-- Die vereinbarte Leistung des neuen Mieters (Betroffenen). -/
@@ -117,41 +169,77 @@ structure Vereinbarung where
   uebersiedlungskosten : Nat := 0
   /-- Z 1: Rückersatz des Aufwands, den der Vermieter dem bisherigen Mieter nach § 10 zu ersetzen hat. -/
   ersatzNachParagraph10 : Nat := 0
-  /-- Z 2, Abs 2 lit b: bei Abschluss des Mietvertrags für den Kündigungsgrund Z 4 oder Z 6 gezahlt. -/
+  /-- Z 2, Abs 2 lit b: bei Abschluss des Mietvertrags für den Kündigungsgrund Z 4 oder Z 6 gezahlt
+      (Tatsachenparameter, Voreinstellung `false` = streng gegen die Ausnahme). -/
   beiAbschlussFuerZ4oderZ6 : Bool := false
-  /-- Z 2, Abs 2 lit b: konkrete Umstände, die den Abschluss sonst sinnlos gemacht hätten, nachgewiesen. -/
+  /-- Z 2, Abs 2 lit b: konkrete Umstände, die den Abschluss sonst sinnlos gemacht hätten, nachgewiesen
+      (Beweisparameter mit wertendem Anteil, Voreinstellung `false` = streng gegen die Ausnahme). -/
   umstaendeNachgewiesen : Bool := false
   /-- Z 2, Abs 2 lit b: Hauptmietzins für einen Monat. -/
   hauptmietzinsMonat : Nat := 0
-  /-- Z 3: Das Entgelt ist offenbar übermäßig. -/
-  offenbarUebermaessig : Bool := false
-  /-- Z 5: Leistung gegen die guten Sitten ohne unmittelbaren Zusammenhang. -/
-  gegenDieGutenSitten : Bool := false
+  /-- Z 3: Das Entgelt ist offenbar übermäßig (Wertung, Voreinstellung `offen`). -/
+  offenbarUebermaessig : Grundlagen.Wertung.Wertung := .offen
+  /-- Z 5: Leistung gegen die guten Sitten ohne unmittelbaren Zusammenhang (Wertung, Voreinstellung
+      `offen`). -/
+  gegenDieGutenSitten : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `Vereinbarung`: `v'` verfeinert `v`, wenn die beiden Wertungen verfeinert
+    werden und alle übrigen Felder gleich bleiben. -/
+def Vereinbarung.Verfeinert (v v' : Vereinbarung) : Prop :=
+  v.art = v'.art ∧
+  v.leistung = v'.leistung ∧
+  v.gegenleistung = v'.gegenleistung ∧
+  v.uebersiedlungskosten = v'.uebersiedlungskosten ∧
+  v.ersatzNachParagraph10 = v'.ersatzNachParagraph10 ∧
+  v.beiAbschlussFuerZ4oderZ6 = v'.beiAbschlussFuerZ4oderZ6 ∧
+  v.umstaendeNachgewiesen = v'.umstaendeNachgewiesen ∧
+  v.hauptmietzinsMonat = v'.hauptmietzinsMonat ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.offenbarUebermaessig v'.offenbarUebermaessig ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.gegenDieGutenSitten v'.gegenDieGutenSitten
 
 /-- § 27 Abs 2 lit b MRG: Fällt der Verzicht auf einen Kündigungsgrund unter die Ausnahme (bei Abschluss,
     für Z 4 oder Z 6, Umstände nachgewiesen, höchstens der Hauptmietzins für 10 Jahre = 120 Monate)? -/
 def verzichtAusnahme (v : Vereinbarung) : Bool :=
   v.beiAbschlussFuerZ4oderZ6 && v.umstaendeNachgewiesen && v.leistung ≤ 120 * v.hauptmietzinsMonat
 
-/-- § 27 Abs 1 MRG: Der verbotene Teil der Leistung in Cent (Z 1 nur der Teil über Gegenleistung,
-    Übersiedlungskosten und § 10-Ersatz; Z 3 und Z 5 die ganze Leistung, wenn offenbar übermäßig bzw.
-    sittenwidrig; Z 4 immer die ganze Leistung; Z 2 die ganze Leistung außer in der Ausnahme). -/
-def verbotenerBetrag (v : Vereinbarung) : Nat :=
+/-- § 27 Abs 1 MRG: Der verbotene Teil der Leistung in Cent (`none`, wenn bei Z 3 oder Z 5 eine positive
+    Leistung vereinbart wurde und die zugehörige Wertung `offen` ist). Bei `leistung = 0` steht `some 0`
+    unabhängig von offenen Wertungen fest. Z 1 nur der Teil über Gegenleistung, Übersiedlungskosten und
+    § 10-Ersatz; Z 3 und Z 5 die ganze Leistung, wenn offenbar übermäßig bzw. sittenwidrig (`ja`), `some 0`
+    bei `nein`, `none` bei `offen` (und `leistung > 0`); Z 4 immer die ganze Leistung; Z 2 die ganze
+    Leistung außer in der Ausnahme. -/
+def verbotenerBetrag (v : Vereinbarung) : Option Nat :=
   match v.art with
-  | .uebernahmeAbloese => v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10)
-  | .kuendigungsgrundVerzicht => if verzichtAusnahme v then 0 else v.leistung
-  | .vermittlungsentgelt => if v.offenbarUebermaessig then v.leistung else 0
-  | .auftragsvermittlung => v.leistung
-  | .sittenwidrigeLeistung => if v.gegenDieGutenSitten then v.leistung else 0
+  | .uebernahmeAbloese =>
+      some (v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10))
+  | .kuendigungsgrundVerzicht => some (if verzichtAusnahme v then 0 else v.leistung)
+  | .vermittlungsentgelt =>
+      if v.leistung == 0 then some 0
+      else match v.offenbarUebermaessig with
+      | .ja => some v.leistung
+      | .nein => some 0
+      | .offen => none
+  | .auftragsvermittlung => some v.leistung
+  | .sittenwidrigeLeistung =>
+      if v.leistung == 0 then some 0
+      else match v.gegenDieGutenSitten with
+      | .ja => some v.leistung
+      | .nein => some 0
+      | .offen => none
 
-/-- Ist die Vereinbarung (zum Teil) verboten? -/
-def verboten (v : Vereinbarung) : Bool :=
-  0 < verbotenerBetrag v
+/-- Ist die Vereinbarung (zum Teil) verboten? `ja`, wenn ein positiver verbotener Betrag feststeht;
+    `nein`, wenn der verbotene Betrag feststehend `0` ist; `offen`, wenn die Wertung nach Z 3 oder Z 5
+    bei positiver Leistung offen ist. -/
+def verboten (v : Vereinbarung) : Grundlagen.Wertung.Wertung :=
+  match verbotenerBetrag v with
+  | some b => Grundlagen.Wertung.Wertung.ofBool (0 < b)
+  | none => .offen
 
-/-- § 27 Abs 1 Z 1 MRG: Der zulässige Teil einer Ablöse in Cent. -/
-def zulaessigerBetrag (v : Vereinbarung) : Nat :=
-  v.leistung - verbotenerBetrag v
+/-- § 27 Abs 1 Z 1 MRG: Der zulässige Teil einer Ablöse in Cent (`none`, wenn `verbotenerBetrag`
+    offen ist). -/
+def zulaessigerBetrag (v : Vereinbarung) : Option Nat :=
+  (verbotenerBetrag v).map (fun b => v.leistung - b)
 
 /-- § 27 Abs 3 Satz 3 MRG: Verjährung des Rückforderungsanspruchs in Jahren. `gegenAbs1` ist wahr für
     Leistungen entgegen Abs 1 (zehn Jahre), falsch für Leistungen entgegen §§ 15 bis 26 (drei Jahre). -/
@@ -169,26 +257,85 @@ def strafeObergrenze (wertDerLeistung : Nat) (zweimalVorbestraft : Bool) : Nat :
 
 /-! ## Sätze -/
 
+/-- **Satz (bestimmt bleibt bestimmt, `verbotenerBetrag`, AP 177):** Steht der verbotene Betrag fest
+    (`some _`), bleibt er bei jeder Verfeinerung der Wertungen gleich. -/
+theorem verbotenerBetrag_bestimmt_bleibt {v v' : Vereinbarung} (h : v.Verfeinert v')
+    (hb : (verbotenerBetrag v).isSome) : verbotenerBetrag v' = verbotenerBetrag v := by
+  obtain ⟨ha, hl, hg, hu, he, hz, hna, hm, ho, hs⟩ := h
+  unfold verbotenerBetrag verzichtAusnahme at hb ⊢
+  rw [← ha, ← hl, ← hg, ← hu, ← he, ← hz, ← hna, ← hm]
+  cases hart : v.art <;> simp only [hart] at hb ⊢
+  · cases h0 : (v.leistung == 0) <;> simp only [h0, ↓reduceIte, Bool.false_eq_true] at hb ⊢
+    cases w1 : v.offenbarUebermaessig <;> cases w2 : v'.offenbarUebermaessig <;>
+      simp_all [Grundlagen.Wertung.Wertung.Verfeinert]
+  · cases h0 : (v.leistung == 0) <;> simp only [h0, ↓reduceIte, Bool.false_eq_true] at hb ⊢
+    cases w1 : v.gegenDieGutenSitten <;> cases w2 : v'.gegenDieGutenSitten <;>
+      simp_all [Grundlagen.Wertung.Wertung.Verfeinert]
+
+/-- **Satz (bestimmt bleibt bestimmt, `zulaessigerBetrag`, AP 177).** -/
+theorem zulaessigerBetrag_bestimmt_bleibt {v v' : Vereinbarung} (h : v.Verfeinert v')
+    (hb : (zulaessigerBetrag v).isSome) : zulaessigerBetrag v' = zulaessigerBetrag v := by
+  have hb' : (verbotenerBetrag v).isSome := by
+    unfold zulaessigerBetrag at hb
+    cases hv : verbotenerBetrag v <;> simp [hv] at hb ⊢
+  have heq := verbotenerBetrag_bestimmt_bleibt h hb'
+  unfold zulaessigerBetrag
+  rw [heq, h.2.1]
+
+/-- **Satz (Monotonie von `verboten`, AP 177).** -/
+theorem verboten_mono {v v' : Vereinbarung} (h : v.Verfeinert v') :
+    Grundlagen.Wertung.Wertung.Verfeinert (verboten v) (verboten v') := by
+  unfold verboten
+  cases hv : verbotenerBetrag v with
+  | none => exact Grundlagen.Wertung.Wertung.offen_verfeinert _
+  | some b =>
+    have heq : verbotenerBetrag v' = some b := by
+      rw [verbotenerBetrag_bestimmt_bleibt h (by simp [hv]), hv]
+    rw [heq]
+    exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+
+/-- **Satz (bestimmt bleibt bestimmt, `verboten`, AP 177).** -/
+theorem verboten_bestimmt_bleibt {v v' : Vereinbarung} (h : v.Verfeinert v')
+    (hb : verboten v ≠ .offen) : verboten v' = verboten v :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (verboten_mono h) hb).symm
+
+/-- **Satz (Zusammenhang zwischen `verboten` und `verbotenerBetrag`, AP 177):** `verboten v` ist genau
+    dann `offen`, wenn `verbotenerBetrag v` `none` liefert. -/
+theorem verboten_offen_iff_betrag_none (v : Vereinbarung) :
+    verboten v = .offen ↔ verbotenerBetrag v = none := by
+  unfold verboten
+  cases h : verbotenerBetrag v with
+  | none => simp
+  | some b =>
+    cases hb : decide (0 < b) <;> simp [hb, Grundlagen.Wertung.Wertung.ofBool]
+
 /-- § 27 Abs 1 Z 1 MRG: Verlangt der Vormieter höchstens den Wert der übernommenen Sache (samt
     Übersiedlungskosten und § 10-Ersatz), ist nichts verboten. -/
 theorem abloese_bis_gegenwert_zulaessig (v : Vereinbarung) (h : v.art = .uebernahmeAbloese)
     (hl : v.leistung ≤ v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10) :
-    verbotenerBetrag v = 0 ∧ verboten v = false := by
-  simp [verbotenerBetrag, verboten, h]; omega
+    verbotenerBetrag v = some 0 ∧ verboten v = .nein := by
+  have hsub : v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10) = 0 := by
+    omega
+  simp [verbotenerBetrag, verboten, h, hsub, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- § 27 Abs 1 Z 1 und Abs 3 MRG: Übersteigt die Ablöse den Wert, ist der Überschuss verboten und
     rückforderbar, der Rest bleibt gültig. -/
 theorem ueberschuss_ist_rueckforderbar (v : Vereinbarung) (h : v.art = .uebernahmeAbloese)
     (hl : v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10 < v.leistung) :
-    verbotenerBetrag v = v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10) ∧
-    zulaessigerBetrag v = v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10 := by
-  simp [verbotenerBetrag, zulaessigerBetrag, h]; omega
+    verbotenerBetrag v = some (v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10)) ∧
+    zulaessigerBetrag v = some (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10) := by
+  simp [verbotenerBetrag, zulaessigerBetrag, h]
+  omega
 
 /-- Wer mehr verlangt, hat bei einer Ablöse nach Z 1 nie weniger verbotene Leistung. -/
 theorem verbotener_betrag_monoton (v : Vereinbarung) (h : v.art = .uebernahmeAbloese) (mehr : Nat)
     (hm : v.leistung ≤ mehr) :
-    verbotenerBetrag v ≤ verbotenerBetrag { v with leistung := mehr } := by
-  simp [verbotenerBetrag, h]; omega
+    ∃ a b, verbotenerBetrag v = some a ∧ verbotenerBetrag { v with leistung := mehr } = some b ∧ a ≤ b := by
+  refine ⟨v.leistung - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10),
+    mehr - (v.gegenleistung + v.uebersiedlungskosten + v.ersatzNachParagraph10), ?_, ?_, ?_⟩
+  · simp [verbotenerBetrag, h]
+  · simp [verbotenerBetrag, h]
+  · omega
 
 /-- § 27 Abs 3 Satz 3 MRG: Verjährung zehn Jahre für Abs 1, drei Jahre für §§ 15 bis 26. -/
 theorem verjaehrung_abs1_zehn_jahre :
@@ -205,7 +352,7 @@ theorem strafe_nie_ueber_22500 (w : Nat) (b : Bool) :
     Z 4 oder Z 6, mit nachgewiesenen Umständen und bis zum Zehnjahresbetrag bezahlt werden; sonst ist die
     ganze Leistung verboten. -/
 theorem kuendigungsverzicht_nur_ausnahmsweise (v : Vereinbarung) (h : v.art = .kuendigungsgrundVerzicht)
-    (hn : verzichtAusnahme v = false) : verbotenerBetrag v = v.leistung := by
+    (hn : verzichtAusnahme v = false) : verbotenerBetrag v = some v.leistung := by
   simp [verbotenerBetrag, h, hn]
 
 /-! ## Beispiele (Nicht-Leerheit, jede Art) -/
@@ -216,8 +363,8 @@ theorem beispiel_kueche :
     let v : Vereinbarung :=
       { art := .uebernahmeAbloese, leistung := 250000, gegenleistung := 150000
         uebersiedlungskosten := 20000 }
-    verbotenerBetrag v = 80000 ∧ zulaessigerBetrag v = 170000 ∧ verboten v = true ∧
-    verboten { v with leistung := 170000 } = false ∧ verboten { v with leistung := 100000 } = false := by
+    verbotenerBetrag v = some 80000 ∧ zulaessigerBetrag v = some 170000 ∧ verboten v = .ja ∧
+    verboten { v with leistung := 170000 } = .nein ∧ verboten { v with leistung := 100000 } = .nein := by
   decide
 
 /-- Verzicht auf Kündigungsgrund: ohne Ausnahme ganz verboten; mit Ausnahme (bei Abschluss, nachgewiesen,
@@ -225,22 +372,28 @@ theorem beispiel_kueche :
     ganz verboten. -/
 theorem beispiel_verzicht :
     let v : Vereinbarung := { art := .kuendigungsgrundVerzicht, leistung := 5000000 }
-    verbotenerBetrag v = 5000000 ∧
+    verbotenerBetrag v = some 5000000 ∧
     verboten { v with beiAbschlussFuerZ4oderZ6 := true, umstaendeNachgewiesen := true
-                      hauptmietzinsMonat := 50000, leistung := 6000000 } = false ∧
+                      hauptmietzinsMonat := 50000, leistung := 6000000 } = .nein ∧
     verboten { v with beiAbschlussFuerZ4oderZ6 := true, umstaendeNachgewiesen := true
-                      hauptmietzinsMonat := 50000, leistung := 6000001 } = true ∧
+                      hauptmietzinsMonat := 50000, leistung := 6000001 } = .ja ∧
     verboten { v with beiAbschlussFuerZ4oderZ6 := true, umstaendeNachgewiesen := false
-                      hauptmietzinsMonat := 50000, leistung := 100000 } = true := by
+                      hauptmietzinsMonat := 50000, leistung := 100000 } = .ja := by
   decide
 
-/-- Vermittlung, Auftragsvermittlung und sittenwidrige Leistung. -/
+/-- Vermittlung, Auftragsvermittlung und sittenwidrige Leistung: ohne Entscheidung der Wertung bei
+    positiver Leistung `offen` (und `verbotenerBetrag = none`), bei `leistung = 0` steht `nein` fest. -/
 theorem beispiel_weitere_arten :
-    verboten { art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := true } = true ∧
-    verboten { art := .vermittlungsentgelt, leistung := 100000 } = false ∧
-    verboten { art := .auftragsvermittlung, leistung := 10000 } = true ∧
-    verboten { art := .sittenwidrigeLeistung, leistung := 10000, gegenDieGutenSitten := true } = true ∧
-    verboten { art := .sittenwidrigeLeistung, leistung := 10000 } = false := by
+    verboten { art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .ja } = .ja ∧
+    verboten { art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .nein } = .nein ∧
+    verboten { art := .vermittlungsentgelt, leistung := 100000 } = .offen ∧
+    verbotenerBetrag { art := .vermittlungsentgelt, leistung := 100000 } = none ∧
+    verboten { art := .vermittlungsentgelt, leistung := 0 } = .nein ∧
+    verboten { art := .auftragsvermittlung, leistung := 10000 } = .ja ∧
+    verboten { art := .sittenwidrigeLeistung, leistung := 10000, gegenDieGutenSitten := .ja } = .ja ∧
+    verboten { art := .sittenwidrigeLeistung, leistung := 10000, gegenDieGutenSitten := .nein } = .nein ∧
+    verboten { art := .sittenwidrigeLeistung, leistung := 10000 } = .offen ∧
+    verboten { art := .sittenwidrigeLeistung, leistung := 0 } = .nein := by
   decide
 
 /-- Strafe: bis 15 000 Euro; bei Wert von 12 000 Euro ohne Vorstrafen 15 000 Euro, bei zweimaliger
@@ -251,5 +404,49 @@ theorem beispiel_strafe :
     strafeObergrenze 1499999 false = 1500000 ∧ strafeObergrenze 1500000 false = 2250000 ∧
     strafeObergrenze 750000 true = 2250000 ∧ strafeObergrenze 749999 true = 1500000 := by
   decide
+
+/-- Nicht-Leerheit von `verbotenerBetrag_bestimmt_bleibt`: Bei Übernahmeablöse (Z 1) bleibt der Betrag
+    bei Verfeinerung der (hier unerheblichen) Wertungen gleich. -/
+example :
+    let v : Vereinbarung := { art := .uebernahmeAbloese, leistung := 250000, gegenleistung := 150000 }
+    let v' : Vereinbarung := { v with offenbarUebermaessig := .ja }
+    verbotenerBetrag v' = verbotenerBetrag v :=
+  verbotenerBetrag_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
+
+/-- Nicht-Leerheit von `verbotenerBetrag_bestimmt_bleibt` (Z 3): Bei Vermittlungsentgelt (1 000 Euro)
+    entscheidet `offenbarUebermaessig := .ja` den verbotenen Betrag (`some 100000`, statt `some 0` bei
+    `.nein` oder `none` bei `.offen`); die Verfeinerung der übrigen noch offenen Wertung
+    (`gegenDieGutenSitten`) ändert ihn nicht. -/
+example :
+    let v : Vereinbarung :=
+      { art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .ja }
+    let v' : Vereinbarung := { v with gegenDieGutenSitten := .ja }
+    verbotenerBetrag v' = verbotenerBetrag v ∧ verbotenerBetrag v = some 100000 :=
+  ⟨verbotenerBetrag_bestimmt_bleibt
+     ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+      Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ (by decide),
+   by decide⟩
+
+/-- Nicht-Leerheit von `zulaessigerBetrag_bestimmt_bleibt`: Bei `leistung = 0` steht `some 0` auch für
+    Z 3 bei offener Wertung fest und bleibt bei Entscheidung `ja`. -/
+example :
+    let v : Vereinbarung := { art := .vermittlungsentgelt, leistung := 0 }
+    let v' : Vereinbarung := { v with offenbarUebermaessig := .ja }
+    zulaessigerBetrag v' = zulaessigerBetrag v :=
+  zulaessigerBetrag_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
+
+/-- Nicht-Leerheit von `verboten_bestimmt_bleibt`: Bei Z 5 mit `leistung = 0` steht `nein` trotz offener
+    Sittenwidrigkeit fest und bleibt bei Entscheidung `ja`. -/
+example :
+    let v : Vereinbarung := { art := .sittenwidrigeLeistung, leistung := 0 }
+    let v' : Vereinbarung := { v with gegenDieGutenSitten := .ja }
+    verboten v' = verboten v :=
+  verboten_bestimmt_bleibt
+    ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ (by decide)
 
 end AustrianLawLean.MRG.Abloese

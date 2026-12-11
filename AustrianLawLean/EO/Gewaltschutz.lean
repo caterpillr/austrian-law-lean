@@ -1,11 +1,12 @@
 import AustrianLawLean.SPG.Betretungsverbot
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Einstweilige Verfügungen zum Schutz vor Gewalt (§§ 382b bis 382e, 382f Abs 4 EO)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. EO § 382b (`NOR40233896`), § 382c
-(`NOR40233899`), § 382d (`NOR40233901`), § 382e (`NOR40233916`), § 382f (`NOR40238965`).
-Gesetzesnummer der Exekutionsordnung: 10001700.
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Wortlaut §§ 382b, 382c erneut geprüft am 11. Dezember
+2026), CC BY 4.0. EO § 382b (`NOR40233896`), § 382c (`NOR40233899`), § 382d (`NOR40233901`), § 382e
+(`NOR40233916`), § 382f (`NOR40238965`). Gesetzesnummer der Exekutionsordnung: 10001700.
 
 Zitate:
 * **§ 382b EO:** „Das Gericht hat einer Person, die einer anderen Person durch einen körperlichen
@@ -50,18 +51,30 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten zehn gesichtet).
-* **OGH RS0110446** (ECLI:AT:OGH0002:1998:RS0110446): „Maßgeblich für die Beurteilung der
+Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer gesichtet).
+* **OGH RS0110446** (`ECLI:AT:OGH0002:1998:RS0110446`, Satz 1): „Maßgeblich für die Beurteilung der
   Unzumutbarkeit eines weiteren Zusammenlebens nach § 382b EO sind Ausmaß, Häufigkeit und Intensität
   der bereits - auch schon länger zurückliegenden - angedrohten oder gar verwirklichten Angriffe sowie
   bei - ernst gemeinten und als solche verstandenen - Drohungen die Wahrscheinlichkeit deren
-  Ausführung.“ Die Unzumutbarkeit bleibt deshalb ein Parameter des Modells.
-* **OGH RS0121302** (ECLI:AT:OGH0002:2006:RS0121302): „Die mit einem Scheidungsverfahren
+  Ausführung.“ Die Unzumutbarkeit bleibt deshalb ein Wertungsparameter des Modells.
+* **OGH RS0110444** (`ECLI:AT:OGH0002:1998:RS0110444`, Satz 2–4): „[…] Die Gründe für die Unzumutbarkeit
+  eines weiteren Zusammenlebens nach § 382b EO sind verschuldensunabhängig. Die gerichtliche
+  Provisorialentscheidung hat auf die künftig zu gewärtigende Situation abzustellen. Objektiver
+  Beurteilungsmaßstab sind die Umstände des Einzelfalls.“
+* **OGH RS0121302** (`ECLI:AT:OGH0002:2006:RS0121302`, Satz 1): „Die mit einem Scheidungsverfahren
   üblicherweise verbundene nervliche Belastung ist noch keine erhebliche Beeinträchtigung der
   psychischen Gesundheit.“
-* **OGH RS0124434** (ECLI:AT:OGH0002:2008:RS0124434): Die Erlassung setzt „die Bescheinigung eines
+* **OGH RS0124434** (`ECLI:AT:OGH0002:2008:RS0124434`): Die Erlassung setzt „die Bescheinigung eines
   konkreten Verhaltens des Antragsgegners“ voraus, das Gewaltanwendung im weiteren Sinn beinhaltet;
   „die Bescheinigung des bloßen Verdachts“ genügt nicht.
+* **OGH RS0112179** (`ECLI:AT:OGH0002:1999:RS0112179`, zu § 382b Abs 2 EO aF; Einordnung des Modells:
+  heute § 382c EO, vom OGH fortgeführt z. B. 7Ob38/21w; Auszug): „Bei Verfügungen nach § 382b Abs 2 EO
+  ist eine Interessenabwägung zwingend vorzunehmen […] Der Sicherungsantrag nach § 382b Abs 2 EO ist
+  abzuweisen, wenn die Interessenabwägung zu Gunsten des Antragsgegners ausgeht, das heißt, wenn
+  schwerwiegende Interessen des Antragsgegners entgegenstehen.“
+* **OGH RS0118055** (`ECLI:AT:OGH0002:2003:RS0118055`, im Text zu § 49 EheG; laut RIS-Normzuordnung auch
+  § 382b EO; Satz 2): Zu körperlicher Gewalt: „[…] Bei ihr kommt es (anders als beim ebenfalls genannten
+  "schweren" seelischen Leid) auf die Schwere der Beeinträchtigung grundsätzlich nicht an.“
 
 ## Befunde
 
@@ -115,11 +128,46 @@ Abfrage: `ris.py judikatur "EO §382b" --gericht Justiz` (50 Treffer, die ersten
   Parallelnorm § 38a Abs 8 SPG (Analogie, nicht bindend, nicht gelesen). Ob statt § 126 ZPO
   § 903 ABGB heranzuziehen wäre, wurde nicht geprüft.
 
+## Wertungen (AP 177)
+
+Die fünf Wertungsfelder in `Verhalten` und `Lage` (alle früher `Bool := false`) sind jetzt
+`Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen`:
+* `Verhalten.psychischBeeintraechtigend` (§§ 382b, 382c: „ein die psychische Gesundheit erheblich
+  beeinträchtigendes Verhalten“, vgl. RS0121302),
+* `Lage.zusammenlebenUnzumutbar` (§ 382b: „das weitere Zusammenleben unzumutbar macht“, vgl. RS0110446,
+  RS0110444),
+* `Lage.zusammentreffenUnzumutbar` (§ 382c: „das weitere Zusammentreffen unzumutbar macht“),
+* `Lage.dringendesWohnbeduerfnis` (§ 382b: „wenn die Wohnung der Befriedigung des dringenden
+  Wohnbedürfnisses des Antragstellers dient“),
+* `Lage.schwerwiegendeInteressenGegenMittel` (§ 382c: „soweit dem nicht schwerwiegende Interessen des
+  Antragsgegners zuwiderlaufen“, vgl. RS0112179; früher nahm `false` still an, dass keine schwerwiegenden
+  Interessen entgegenstehen).
+
+`Verhalten.genuegt`, `kann382b` und `kann382c` haben den Ergebnistyp `Grundlagen.Wertung.Wertung` und
+verknüpfen Tatsachen (`ofBool`) und Wertungen nach Kleene (`Wertung.oder`, `Wertung.und`, `Wertung.nicht`).
+Ein körperlicher Angriff oder eine Drohung ergibt `Verhalten.genuegt = ja` auch bei offenem
+`psychischBeeintraechtigend`. Umgekehrt führen ein fehlender Antrag (`antrag = false`), ein verneintes
+Verhalten (`Verhalten.genuegt = nein`), eine verneinte Unzumutbarkeit, fehlendes Wohnbedürfnis (§ 382b)
+oder bejahte schwerwiegende Gegeninteressen (§ 382c) auch bei offenen übrigen Wertungen zwingend zu `nein`.
+Hängt das Ergebnis an einer offenen Wertung, liefern die Funktionen `offen`, nie `ja` oder `nein`
+(`Verhalten.genuegt_mono`, `Verhalten.genuegt_bestimmt_bleibt`, `kann382b_mono`,
+`kann382b_bestimmt_bleibt`, `kann382c_mono`, `kann382c_bestimmt_bleibt`,
+`kann382c_offene_interessen_nie_ja`).
+
+**Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
+* `Verhalten.koerperlicherAngriff : Bool := false` (Tatsachenparameter zu §§ 382b, 382c; vgl. RS0118055;
+  Voreinstellung `false` = streng gegen den Antragsteller, kein körperlicher Angriff angenommen).
+* `Verhalten.drohung : Bool := false` (Tatsachenparameter zu §§ 382b, 382c: „eine Drohung mit einem
+  solchen“; Voreinstellung `false` = streng gegen den Antragsteller, keine Drohung angenommen).
+* `Lage.antrag : Bool := true` (Verfahrensparameter zu §§ 382b, 382c: „auf deren Antrag“; Voreinstellung
+  `true` = permissiv für den Antragsteller, ein Antrag wird angenommen).
+* Pflichtparameter ohne Voreinstellung: `beratungAuftragbar` (`schonTeilgenommen`).
+
 ## Nicht modelliert
 
 * Die Unzumutbarkeit des Zusammenlebens oder Zusammentreffens, die Erheblichkeit der Beeinträchtigung
   der psychischen Gesundheit und die Frage, wann Interessen des Antragsgegners „schwerwiegend“ sind
-  (Parameter); Bescheinigung (§ 389 EO), Gefahrenbescheinigung und Sicherungszweck.
+  (Wertungsfelder, vom Aufrufer zu entscheiden); Bescheinigung (§ 389 EO), Gefahrenbescheinigung und Sicherungszweck.
 * Der Eingriff in die Privatsphäre nach § 382d als Voraussetzung (Anspruch auf Unterlassung): nur die
   Mittel sind aufgezählt.
 * Die zusätzliche Befristung mit dem Abschluss des Hauptverfahrens (§ 382e Abs 3: das Verhältnis zur
@@ -134,46 +182,84 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EO.Gewaltschutz
 
-/-- Das Verhalten des Antragsgegners nach §§ 382b, 382c EO (jede Alternative genügt). -/
+/-- Das Verhalten des Antragsgegners nach §§ 382b, 382c EO (jede Alternative genügt). Die Wertung
+    `psychischBeeintraechtigend` ist `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`. -/
 structure Verhalten where
-  /-- Ein körperlicher Angriff. -/
+  /-- Ein körperlicher Angriff (Tatsachenparameter, Voreinstellung `false` = streng gegen den
+      Antragsteller). -/
   koerperlicherAngriff : Bool := false
-  /-- Eine Drohung mit einem körperlichen Angriff. -/
+  /-- Eine Drohung mit einem körperlichen Angriff (Tatsachenparameter, Voreinstellung `false` = streng
+      gegen den Antragsteller). -/
   drohung : Bool := false
-  /-- Ein die psychische Gesundheit erheblich beeinträchtigendes Verhalten (Parameter). -/
-  psychischBeeintraechtigend : Bool := false
+  /-- Ein die psychische Gesundheit erheblich beeinträchtigendes Verhalten (Wertung, Voreinstellung
+      `offen`, siehe OGH RS0121302). -/
+  psychischBeeintraechtigend : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Eines der drei Verhaltensmerkmale liegt vor. -/
-def Verhalten.genuegt (v : Verhalten) : Bool :=
-  v.koerperlicherAngriff || v.drohung || v.psychischBeeintraechtigend
+/-- Informationsordnung auf `Verhalten`: `v'` verfeinert `v`, wenn `psychischBeeintraechtigend`
+    verfeinert wird und beide Tatsachenfelder gleich bleiben. -/
+def Verhalten.Verfeinert (v v' : Verhalten) : Prop :=
+  v.koerperlicherAngriff = v'.koerperlicherAngriff ∧
+  v.drohung = v'.drohung ∧
+  Grundlagen.Wertung.Wertung.Verfeinert v.psychischBeeintraechtigend v'.psychischBeeintraechtigend
 
-/-- Die Lage für einen Antrag nach §§ 382b, 382c EO. Unbestimmte Begriffe sind Parameter. -/
+/-- Eines der drei Verhaltensmerkmale liegt vor (Kleene-„oder“). Bei körperlichem Angriff oder Drohung
+    steht `ja` auch bei offenem `psychischBeeintraechtigend` fest. -/
+def Verhalten.genuegt (v : Verhalten) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder
+    (Grundlagen.Wertung.Wertung.ofBool (v.koerperlicherAngriff || v.drohung))
+    v.psychischBeeintraechtigend
+
+/-- Die Lage für einen Antrag nach §§ 382b, 382c EO. Alle vier Wertungsfelder sind
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`; `antrag` ist ein Verfahrensparameter
+    (Voreinstellung `true`). -/
 structure Lage where
   /-- Das Verhalten. -/
   verhalten : Verhalten
-  /-- Das weitere Zusammenleben ist unzumutbar (§ 382b; Parameter, siehe OGH RS0110446). -/
-  zusammenlebenUnzumutbar : Bool := false
-  /-- Das weitere Zusammentreffen ist unzumutbar (§ 382c; Parameter). Achtung, Default `false`: ohne
-      ausdrückliche Angabe ist § 382c nicht erfüllt. -/
-  zusammentreffenUnzumutbar : Bool := false
-  /-- Die Wohnung dient der Befriedigung des dringenden Wohnbedürfnisses des Antragstellers. -/
-  dringendesWohnbeduerfnis : Bool := false
-  /-- Ein Antrag liegt vor. -/
+  /-- Das weitere Zusammenleben ist unzumutbar (§ 382b; Wertung, Voreinstellung `offen`, siehe OGH
+      RS0110446, RS0110444). -/
+  zusammenlebenUnzumutbar : Grundlagen.Wertung.Wertung := .offen
+  /-- Das weitere Zusammentreffen ist unzumutbar (§ 382c; Wertung, Voreinstellung `offen`). -/
+  zusammentreffenUnzumutbar : Grundlagen.Wertung.Wertung := .offen
+  /-- Die Wohnung dient der Befriedigung des dringenden Wohnbedürfnisses des Antragstellers (§ 382b;
+      Wertung, Voreinstellung `offen`). -/
+  dringendesWohnbeduerfnis : Grundlagen.Wertung.Wertung := .offen
+  /-- Ein Antrag liegt vor (Verfahrensparameter, Voreinstellung `true` = permissiv für den
+      Antragsteller). -/
   antrag : Bool := true
-  /-- Dem begehrten Mittel laufen schwerwiegende Interessen des Antragsgegners zuwider (§ 382c). -/
-  schwerwiegendeInteressenGegenMittel : Bool := false
+  /-- Dem begehrten Mittel laufen schwerwiegende Interessen des Antragsgegners zuwider (§ 382c;
+      Wertung, Voreinstellung `offen`, siehe OGH RS0112179). -/
+  schwerwiegendeInteressenGegenMittel : Grundlagen.Wertung.Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 382b EO: Auftrag zum Verlassen der Wohnung und Rückkehrverbot. -/
-def kann382b (l : Lage) : Bool :=
-  l.antrag && l.verhalten.genuegt && l.zusammenlebenUnzumutbar && l.dringendesWohnbeduerfnis
+/-- Informationsordnung auf `Lage`: `l'` verfeinert `l`, wenn das Verhalten und die vier Wertungsfelder
+    verfeinert werden und `antrag` gleich bleibt. -/
+def Lage.Verfeinert (l l' : Lage) : Prop :=
+  l.verhalten.Verfeinert l'.verhalten ∧
+  Grundlagen.Wertung.Wertung.Verfeinert l.zusammenlebenUnzumutbar l'.zusammenlebenUnzumutbar ∧
+  Grundlagen.Wertung.Wertung.Verfeinert l.zusammentreffenUnzumutbar l'.zusammentreffenUnzumutbar ∧
+  Grundlagen.Wertung.Wertung.Verfeinert l.dringendesWohnbeduerfnis l'.dringendesWohnbeduerfnis ∧
+  l.antrag = l'.antrag ∧
+  Grundlagen.Wertung.Wertung.Verfeinert l.schwerwiegendeInteressenGegenMittel
+    l'.schwerwiegendeInteressenGegenMittel
 
-/-- § 382c EO: Aufenthaltsverbot, Kontaktvermeidung und Annäherungsverbot (soweit nicht schwerwiegende
-    Interessen des Antragsgegners zuwiderlaufen). -/
-def kann382c (l : Lage) : Bool :=
-  l.antrag && l.verhalten.genuegt && l.zusammentreffenUnzumutbar
-    && !l.schwerwiegendeInteressenGegenMittel
+/-- § 382b EO: Auftrag zum Verlassen der Wohnung und Rückkehrverbot (Kleene-„und“). Hängt an der
+    Verfahrens-Voreinstellung `antrag := true`. -/
+def kann382b (l : Lage) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool l.antrag)
+    (Grundlagen.Wertung.Wertung.und l.verhalten.genuegt
+      (Grundlagen.Wertung.Wertung.und l.zusammenlebenUnzumutbar l.dringendesWohnbeduerfnis))
+
+/-- § 382c EO: Aufenthaltsverbot, Kontaktvermeidung und Annäherungsverbot, soweit nicht schwerwiegende
+    Interessen des Antragsgegners zuwiderlaufen (Kleene-„und“ mit `Wertung.nicht`). Hängt an der
+    Verfahrens-Voreinstellung `antrag := true`. -/
+def kann382c (l : Lage) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.und
+    (Grundlagen.Wertung.Wertung.ofBool l.antrag)
+    (Grundlagen.Wertung.Wertung.und l.verhalten.genuegt
+      (Grundlagen.Wertung.Wertung.und l.zusammentreffenUnzumutbar
+        (Grundlagen.Wertung.Wertung.nicht l.schwerwiegendeInteressenGegenMittel)))
 
 /-- Die Art der einstweiligen Verfügung. -/
 inductive Art where
@@ -269,39 +355,144 @@ example :
     decide (anruf + 1 ≤ kontaktfristNachZpo AVG.Fristen.kalender2026 e) = false := by
   decide
 
-/-- Beispiele: jeder Ausgang kommt vor. -/
+/-- Beispiele: jeder Ausgang kommt vor (einschließlich `offen` bei unentschiedenen Wertungen). -/
 example :
-    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := true,
-               dringendesWohnbeduerfnis := true } = true ∧
-    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := true } = false ∧
-    kann382b { verhalten := {}, zusammenlebenUnzumutbar := true, dringendesWohnbeduerfnis := true }
-      = false ∧
-    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := true } = true ∧
-    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := true,
-               schwerwiegendeInteressenGegenMittel := true } = false ∧
+    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := .ja,
+               dringendesWohnbeduerfnis := .ja } = .ja ∧
+    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := .ja } = .offen ∧
+    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := .ja,
+               dringendesWohnbeduerfnis := .nein } = .nein ∧
+    kann382b { verhalten := { psychischBeeintraechtigend := .nein }, zusammenlebenUnzumutbar := .ja,
+               dringendesWohnbeduerfnis := .ja } = .nein ∧
+    kann382b { verhalten := {}, zusammenlebenUnzumutbar := .ja, dringendesWohnbeduerfnis := .ja }
+      = .offen ∧
+    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := .ja,
+               schwerwiegendeInteressenGegenMittel := .nein } = .ja ∧
+    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := .ja } = .offen ∧
+    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := .ja,
+               schwerwiegendeInteressenGegenMittel := .ja } = .nein ∧
     dauerZulaessig .wohnung 6 = true ∧ dauerZulaessig .wohnung 7 = false ∧
     dauerZulaessig .allgemein 12 = true ∧ dauerZulaessig .privatsphaere 13 = false ∧
     istHauptsache382b .scheidung = true ∧ istHauptsache382b .sonstiges = false ∧
     beratungAuftragbar false = true ∧ beratungAuftragbar true = false := by
   decide
 
+/-- **Satz (Monotonie von `Verhalten.genuegt`, AP 177).** -/
+theorem Verhalten.genuegt_mono {v v' : Verhalten} (h : v.Verfeinert v') :
+    Grundlagen.Wertung.Wertung.Verfeinert v.genuegt v'.genuegt := by
+  obtain ⟨hk, hd, hp⟩ := h
+  unfold Verhalten.genuegt
+  rw [← hk, ← hd]
+  exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hp
+
+/-- **Satz (bestimmt bleibt bestimmt, `Verhalten.genuegt`, AP 177).** -/
+theorem Verhalten.genuegt_bestimmt_bleibt {v v' : Verhalten} (h : v.Verfeinert v')
+    (hb : v.genuegt ≠ .offen) : v'.genuegt = v.genuegt :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (Verhalten.genuegt_mono h) hb).symm
+
+/-- **Satz (Monotonie von `kann382b`, AP 177).** -/
+theorem kann382b_mono {l l' : Lage} (h : l.Verfeinert l') :
+    Grundlagen.Wertung.Wertung.Verfeinert (kann382b l) (kann382b l') := by
+  obtain ⟨hv, hzl, _, hdw, ha, _⟩ := h
+  unfold kann382b
+  rw [← ha]
+  exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.und_mono (Verhalten.genuegt_mono hv)
+      (Grundlagen.Wertung.Wertung.und_mono hzl hdw))
+
+/-- **Satz (bestimmt bleibt bestimmt, `kann382b`, AP 177).** -/
+theorem kann382b_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l')
+    (hb : kann382b l ≠ .offen) : kann382b l' = kann382b l :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (kann382b_mono h) hb).symm
+
+/-- **Satz (Monotonie von `kann382c`, AP 177).** -/
+theorem kann382c_mono {l l' : Lage} (h : l.Verfeinert l') :
+    Grundlagen.Wertung.Wertung.Verfeinert (kann382c l) (kann382c l') := by
+  obtain ⟨hv, _, hzt, _, ha, hsi⟩ := h
+  unfold kann382c
+  rw [← ha]
+  exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.und_mono (Verhalten.genuegt_mono hv)
+      (Grundlagen.Wertung.Wertung.und_mono hzt (Grundlagen.Wertung.Wertung.nicht_mono hsi)))
+
+/-- **Satz (bestimmt bleibt bestimmt, `kann382c`, AP 177).** -/
+theorem kann382c_bestimmt_bleibt {l l' : Lage} (h : l.Verfeinert l')
+    (hb : kann382c l ≠ .offen) : kann382c l' = kann382c l :=
+  (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (kann382c_mono h) hb).symm
+
+/-- **Satz (offene Interessenabwägung nach § 382c ergibt nie `ja`, AP 177):** Bleibt
+    `schwerwiegendeInteressenGegenMittel` offen, liefert `kann382c` nie `ja`. -/
+theorem kann382c_offene_interessen_nie_ja (l : Lage)
+    (h : l.schwerwiegendeInteressenGegenMittel = .offen) : kann382c l ≠ .ja := by
+  unfold kann382c
+  rw [h]
+  cases l.antrag <;> cases l.verhalten.genuegt <;> cases l.zusammentreffenUnzumutbar <;>
+    simp [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.nicht,
+          Grundlagen.Wertung.Wertung.ofBool]
+
 /-- Befund: § 382b setzt einen Antrag voraus. -/
-theorem kann_382b_braucht_antrag (l : Lage) (h : kann382b l = true) : l.antrag = true := by
-  simp [kann382b] at h
-  exact h.1.1.1
+theorem kann_382b_braucht_antrag (l : Lage) (h : kann382b l = .ja) : l.antrag = true := by
+  unfold kann382b at h
+  cases ha : l.antrag
+  · simp [ha, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool] at h
+  · rfl
 
 /-- Befund: § 382b setzt ein Verhalten nach dem Gesetz voraus (körperlicher Angriff, Drohung oder
     erhebliche psychische Beeinträchtigung). -/
-theorem kann_382b_braucht_verhalten (l : Lage) (h : kann382b l = true) : l.verhalten.genuegt = true := by
-  simp [kann382b] at h
-  exact h.1.1.2
+theorem kann_382b_braucht_verhalten (l : Lage) (h : kann382b l = .ja) : l.verhalten.genuegt = .ja := by
+  unfold kann382b at h
+  cases ha : l.antrag <;> cases hv : l.verhalten.genuegt <;>
+    cases hzl : l.zusammenlebenUnzumutbar <;> cases hdw : l.dringendesWohnbeduerfnis <;>
+    simp [ha, hv, hzl, hdw, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool] at h
+  rfl
 
 /-- Befund: Der allgemeine Schutz nach § 382c setzt kein dringendes Wohnbedürfnis voraus: dieselbe
     Lage, die nach § 382b nicht genügt, kann nach § 382c genügen. -/
 theorem allgemeiner_schutz_ohne_wohnbeduerfnis :
-    ∃ l : Lage, kann382b l = false ∧ kann382c l = true :=
-  ⟨{ verhalten := { drohung := true }, zusammenlebenUnzumutbar := true,
-     zusammentreffenUnzumutbar := true }, by decide⟩
+    ∃ l : Lage, kann382b l = .nein ∧ kann382c l = .ja :=
+  ⟨{ verhalten := { drohung := true }, zusammenlebenUnzumutbar := .ja,
+     zusammentreffenUnzumutbar := .ja, dringendesWohnbeduerfnis := .nein,
+     schwerwiegendeInteressenGegenMittel := .nein }, by decide⟩
+
+/-- Nicht-Leerheit von `Verhalten.genuegt_bestimmt_bleibt`: Bei körperlichem Angriff steht `ja` auch
+    bei offenem `psychischBeeintraechtigend` fest und bleibt bei Entscheidung `nein`. -/
+example :
+    let v : Verhalten := { koerperlicherAngriff := true }
+    let v' : Verhalten := { v with psychischBeeintraechtigend := .nein }
+    v'.genuegt = v.genuegt :=
+  Verhalten.genuegt_bestimmt_bleibt
+    ⟨rfl, rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _⟩ (by decide)
+
+/-- Nicht-Leerheit von `kann382b_bestimmt_bleibt`: Fehlt der Antrag, steht `nein` trotz offener
+    Wertungen fest und bleibt bei Entscheidung aller Wertungen auf `ja`. -/
+example :
+    let l : Lage := { verhalten := { koerperlicherAngriff := true }, antrag := false }
+    let l' : Lage := { l with zusammenlebenUnzumutbar := .ja, dringendesWohnbeduerfnis := .ja }
+    kann382b l' = kann382b l :=
+  kann382b_bestimmt_bleibt
+    ⟨⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _, rfl,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
+
+/-- Nicht-Leerheit von `kann382c_bestimmt_bleibt`: Bei entgegenstehenden schwerwiegenden Interessen
+    steht `nein` trotz offener Unzumutbarkeit fest und bleibt bei Entscheidung `ja`. -/
+example :
+    let l : Lage := { verhalten := { drohung := true }, schwerwiegendeInteressenGegenMittel := .ja }
+    let l' : Lage := { l with zusammentreffenUnzumutbar := .ja }
+    kann382c l' = kann382c l :=
+  kann382c_bestimmt_bleibt
+    ⟨⟨rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     Grundlagen.Wertung.Wertung.offen_verfeinert _,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _, rfl,
+     Grundlagen.Wertung.Wertung.verfeinert_refl _⟩ (by decide)
+
+/-- Nicht-Leerheit von `kann382c_offene_interessen_nie_ja`. -/
+example :
+    kann382c { verhalten := { drohung := true }, zusammentreffenUnzumutbar := .ja } ≠ .ja :=
+  kann382c_offene_interessen_nie_ja _ rfl
 
 /-- Befund: Die Höchstdauer der Verfügung zum Schutz vor Gewalt in Wohnungen ist halb so lang wie die
     des allgemeinen Schutzes und des Schutzes der Privatsphäre. -/

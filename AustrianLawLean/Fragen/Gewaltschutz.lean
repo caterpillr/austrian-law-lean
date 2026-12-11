@@ -58,14 +58,23 @@ open EO.Gewaltschutz in
     zum Wohnen brauche, und dass er mich nicht mehr kontaktiert. Kann das Gericht ihn bis zu sechs
     Monate aus der Wohnung weisen und ihm bis zu einem Jahr den Kontakt verbieten?
     **Antwort:** Ja, wenn das Gericht das weitere Zusammenleben (§ 382b) und das Zusammentreffen
-    (§ 382c) für unzumutbar hält; im Modell sind beide Unzumutbarkeiten Parameter. Der Auftrag zum
-    Verlassen der Wohnung nach § 382b EO darf längstens sechs Monate dauern, das Kontakt- und
-    Annäherungsverbot nach § 382c EO längstens ein Jahr (§ 382e EO); sieben Monate nach § 382b und 13
-    Monate nach § 382c wären zu lang. -/
+    (§ 382c) für unzumutbar hält, die Wohnung dem dringenden Wohnbedürfnis dient und dem Mittel nach
+    § 382c keine schwerwiegenden Interessen des Antragsgegners zuwiderlaufen; im Modell sind diese
+    Wertungen `Grundlagen.Wertung.Wertung`-Parameter. Der Auftrag zum Verlassen der Wohnung nach § 382b
+    EO darf längstens sechs Monate dauern, das Kontakt- und Annäherungsverbot nach § 382c EO längstens
+    ein Jahr (§ 382e EO); sieben Monate nach § 382b und 13 Monate nach § 382c wären zu lang.
+    **Angenommen (Tatsachen/Voreinstellungen):** `koerperlicherAngriff := true`, `antrag := true`
+    (Voreinstellung).
+    **Angenommen (Wertungen):** `zusammenlebenUnzumutbar := .ja`, `dringendesWohnbeduerfnis := .ja`
+    (für § 382b) sowie `zusammentreffenUnzumutbar := .ja` und `schwerwiegendeInteressenGegenMittel := .nein`
+    (für § 382c; `psychischBeeintraechtigend` bleibt wegen des körperlichen Angriffs `offen`). Ohne
+    Entscheidung über die schwerwiegenden Gegeninteressen liefert `kann382c` `offen`. -/
 theorem ev_dauer :
-    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := true,
-               dringendesWohnbeduerfnis := true } = true ∧
-    kann382c { verhalten := { koerperlicherAngriff := true }, zusammentreffenUnzumutbar := true } = true ∧
+    kann382b { verhalten := { koerperlicherAngriff := true }, zusammenlebenUnzumutbar := .ja,
+               dringendesWohnbeduerfnis := .ja } = .ja ∧
+    kann382c { verhalten := { koerperlicherAngriff := true }, zusammentreffenUnzumutbar := .ja,
+               schwerwiegendeInteressenGegenMittel := .nein } = .ja ∧
+    kann382c { verhalten := { koerperlicherAngriff := true }, zusammentreffenUnzumutbar := .ja } = .offen ∧
     dauerZulaessig .wohnung 6 = true ∧ dauerZulaessig .wohnung 7 = false ∧
     dauerZulaessig .allgemein 12 = true ∧ dauerZulaessig .allgemein 13 = false := by
   decide

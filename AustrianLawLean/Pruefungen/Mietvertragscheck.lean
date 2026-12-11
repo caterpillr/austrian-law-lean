@@ -274,14 +274,17 @@ ohne Befund und derselbe Vertrag mit dem Abschlusstag 31. Dezember 2025 (alte Re
   Abschlusstag; bei Verträgen vor 2026 weist der Bericht darauf hin (`Hinweis.erneuerungNichtGeprueft`).
 * Verträge des Teilanwendungsbereichs und der Vollausnahme außerhalb der Mängel der Prüfungen 2 und 9;
   Betriebskostenabrechnung, Umsatzsteuer, Heizkosten, Untermiete.
-* Die Wertungen (Transparenz nach § 6 Abs 3 KSchG, Gröblichkeit nach § 879 Abs 3 ABGB) sind Parameter des
-  Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Beide Felder (`intransparent` und `ausmalenGroeblich`) sind
-  `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen`: Ohne Entscheidung des Prüfers meldet
-  die Prüfung weder `ausmalpflichtNichtig` noch `klauselIntransparent`, gibt aber die einschlägigen Hinweise
-  (`Hinweis.ausmalenGroeblichOffen` bei starrer Ausmalpflicht im Formblatt, `Hinweis.transparenzOffen` beim
-  Verbrauchermietvertrag im Formblatt), und `zulaessigWertung` ist nicht `ja` (ebenso meldet `bericht` nicht
-  „kein Mangel gefunden“ ohne Offen-Vorbehalt). Die Rechtssätze sind eine Auswahl, keine vollständige Rechtsprechungsübersicht; wo keiner gelesen
-  wurde, steht „keiner gelesen“.
+* Die Wertungen (Transparenz nach § 6 Abs 3 KSchG, Gröblichkeit nach § 879 Abs 3 ABGB in `Wertungen` sowie
+  bei Ablösen nach § 27 Abs 1 Z 3 und Z 5 MRG `offenbarUebermaessig` und `gegenDieGutenSitten` in
+  `MRG.Abloese.Vereinbarung`) sind Parameter des Prüfers, nicht Ergebnis der Prüfung. Alle diese Felder
+  (`intransparent`, `ausmalenGroeblich`, `offenbarUebermaessig`, `gegenDieGutenSitten`) sind
+  `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`) mit Voreinstellung `offen`: Ohne Entscheidung des Prüfers
+  meldet die Prüfung weder `ausmalpflichtNichtig`, `klauselIntransparent` noch `abloeseVerboten` (bei Z 3/Z 5),
+  gibt aber die einschlägigen Hinweise (`Hinweis.ausmalenGroeblichOffen` bei starrer Ausmalpflicht im Formblatt,
+  `Hinweis.transparenzOffen` beim Verbrauchermietvertrag im Formblatt, `Hinweis.abloeseOffen` bei offener
+  Ablöse-Wertung über `Mietvertragscheck.abloeseOffen`), und `zulaessigWertung` ist nicht `ja` (ebenso meldet `bericht` nicht
+  „kein Mangel gefunden“ ohne Offen-Vorbehalt). Die Rechtssätze sind eine Auswahl, keine vollständige
+  Rechtsprechungsübersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
 * Die Zahl der Monatsmieten der Kaution wird aus Betrag und Zins gerundet (ganzzahlig).
 * Der Beginn der Fristen ist für das Fristende der Abschlusstag (Zinsvereinbarung) beziehungsweise eine Zahlung
   am Abschlusstag; spätere Zahlungen verschieben das Ende der Verjährung, Hemmung ist nicht berücksichtigt.
@@ -630,10 +633,12 @@ def befristungZuKurzMangel (v : Vertrag) : List Mangel :=
       then [.befristungZuKurz] else []
   | _ => []
 
-/-- § 27 Abs 1 MRG: Gibt es eine verbotene Leistung, und gilt § 27 für den Vertrag? -/
+/-- § 27 Abs 1 MRG: Gibt es eine feststehend verbotene Leistung (`MRG.Abloese.verboten a == .ja`), und
+    gilt § 27 für den Vertrag? Offene Ablösewertungen (Z 3 oder Z 5 mit `offen`) werden nicht als Mangel,
+    sondern als `Hinweis.abloeseOffen` gemeldet und halten `zulaessigWertung` auf `offen`. -/
 def abloeseMangel (v : Vertrag) : List Mangel :=
   if v.objekt.wohnung && MRG.Anwendungsbereich.gilt (bereich v) .verboteneAbloese27 == some true &&
-      v.abloesen.any MRG.Abloese.verboten
+      v.abloesen.any (fun a => MRG.Abloese.verboten a == .ja)
   then [.abloeseVerboten] else []
 
 /-- Die Mängel, die nur dieses Modul feststellt. -/
@@ -667,9 +672,9 @@ theorem mem_maengel (v : Vertrag) (m : Mangel) :
   simp [maengel, mem_dedup]
 
 /-! Eine Bool-Funktion „zulässig, wenn kein Mangel gefunden“ gibt es hier nicht mehr (AP 177): Bei einer offenen Wertung
-(`Wertung.offen`, siehe `Hinweis.ausmalenGroeblichOffen` und `Hinweis.transparenzOffen`) findet die Prüfung keinen Mangel,
-weil sie nichts entscheidet; der Vertrag wäre dann „zulässig“, obwohl nichts geprüft ist. Die Antwort auf „zulässig?“ gibt
-allein `zulaessigWertung`. -/
+(`Wertung.offen`, siehe `Hinweis.ausmalenGroeblichOffen`, `Hinweis.transparenzOffen` und `Hinweis.abloeseOffen` über
+`Mietvertragscheck.abloeseOffen`) findet die Prüfung keinen Mangel, weil sie nichts entscheidet; der Vertrag wäre dann „zulässig“, obwohl
+nichts geprüft ist. Die Antwort auf „zulässig?“ gibt allein `zulaessigWertung`. -/
 
 /-! ## Befunde: Norm, Rechtssatz, Rechtsfolge, Frist -/
 
@@ -1395,6 +1400,10 @@ inductive Hinweis
       (§ 6 Abs 3 KSchG) nicht entschieden (`Wertung.offen`): Es ist weder ein Transparenzmangel gemeldet noch die
       Verständlichkeit der Klauseln als zulässig geprüft. -/
   | transparenzOffen
+  /-- Eine vereinbarte Ablöse nach § 27 Abs 1 Z 3 oder Z 5 MRG enthält eine nicht entschiedene Wertung
+      (`offenbarUebermaessig` oder `gegenDieGutenSitten` ist `Wertung.offen`): Sie ist weder als verboten
+      gemeldet noch als zulässig geprüft (AP 177). -/
+  | abloeseOffen
   deriving DecidableEq, Repr
 
 /-- Abbildung der Hinweise der Prüfung 9. -/
@@ -1416,6 +1425,13 @@ def transparenzOffen (v : Vertrag) : Bool :=
   v.objekt.wohnung && (zuP2 v).isSome && v.vermieterUnternehmer && v.mieterVerbraucher &&
     v.formblatt && decide (v.wertungen.intransparent = .offen)
 
+/-- Eine Ablösevereinbarung nach § 27 Abs 1 MRG in einem Wohnungsmietvertrag mit Geltung des § 27, deren
+    Wertung nach Z 3 oder Z 5 offen ist (`MRG.Abloese.verboten a == .offen`): Hier hängt ein möglicher Mangel
+    (`abloeseVerboten`) an einer offenen Wertung (AP 177). -/
+def abloeseOffen (v : Vertrag) : Bool :=
+  v.objekt.wohnung && MRG.Anwendungsbereich.gilt (bereich v) .verboteneAbloese27 == some true &&
+    v.abloesen.any (fun a => MRG.Abloese.verboten a == .offen)
+
 /-- Die Hinweise zum Vertrag. -/
 def hinweise (v : Vertrag) : List Hinweis :=
   if v.objekt.wohnung then
@@ -1424,14 +1440,17 @@ def hinweise (v : Vertrag) : List Hinweis :=
       | some _ => []) ++ (Pruefungen.Mietzins.hinweise (zuP9 v)).map ausH ++
     (if !ab2026 v.abschluss && befristungVereinbart v then [Hinweis.erneuerungNichtGeprueft] else []) ++
     (if ausmalenOffen v then [Hinweis.ausmalenGroeblichOffen] else []) ++
-    (if transparenzOffen v then [Hinweis.transparenzOffen] else [])
+    (if transparenzOffen v then [Hinweis.transparenzOffen] else []) ++
+    (if abloeseOffen v then [Hinweis.abloeseOffen] else [])
   else [.keineWohnung]
 
 /-- **Ehrliches Ergebnis der Gesamtprüfung (AP 177):** `nein`, wenn die Prüfung einen Mangel findet; `offen`, wenn sie keinen findet,
-    aber mindestens eine einschlägige Wertung nicht entschieden ist (`ausmalenOffen` oder `transparenzOffen`); sonst `ja`. Eine offene
-    Wertung wird nie zur Zulässigkeit: `ja` heißt „kein Mangel und keine offene Wertung“. -/
+    aber mindestens eine einschlägige Wertung nicht entschieden ist (`ausmalenOffen`, `transparenzOffen` oder `Mietvertragscheck.abloeseOffen`); sonst `ja`.
+    Eine offene Wertung wird nie zur Zulässigkeit: `ja` heißt „kein Mangel und keine offene Wertung“. -/
 def zulaessigWertung (v : Vertrag) : Wertung.Wertung :=
-  if (maengel v).isEmpty then (if ausmalenOffen v || transparenzOffen v then .offen else .ja) else .nein
+  if (maengel v).isEmpty then
+    (if ausmalenOffen v || transparenzOffen v || abloeseOffen v then .offen else .ja)
+  else .nein
 
 /-- Der Vertrag mit der Entscheidung `w` der Wertung „gröblich“ (AP 177). -/
 def Vertrag.mitGroeblich (v : Vertrag) (w : Wertung.Wertung) : Vertrag :=
@@ -1623,6 +1642,8 @@ theorem ausmalenGroeblich_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
         cases h1 : ausmalenOffen v <;> simp [h1] at hz ⊢
       have hto : transparenzOffen v = false := by
         cases h2 : transparenzOffen v <;> simp [hao, h2] at hz ⊢
+      have hab : abloeseOffen v = false := by
+        cases h3 : abloeseOffen v <;> simp [hao, hto, h3] at hz ⊢
       have hcond : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨ v.formblatt = false ∨
           v.ausmalen.starr = false := by
         unfold ausmalenOffen at hao
@@ -1644,7 +1665,8 @@ theorem ausmalenGroeblich_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
         unfold transparenzOffen at hto ⊢
         rw [hzps]
         exact hto
-      simp [hmeq, hm, hao', hto']
+      have hab' : abloeseOffen (v.mitGroeblich w) = false := hab
+      simp [hmeq, hm, hao', hto', hab']
     · simp [hm] at hz
 
 /-- **Satz (bestimmt bleibt bestimmt, `intransparent`, AP 177):** Ist `intransparent` offen und steht `zulaessigWertung v`
@@ -1680,6 +1702,8 @@ theorem intransparent_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
         cases h1 : ausmalenOffen v <;> simp [h1] at hz ⊢
       have hto : transparenzOffen v = false := by
         cases h2 : transparenzOffen v <;> simp [hao, h2] at hz ⊢
+      have hab : abloeseOffen v = false := by
+        cases h3 : abloeseOffen v <;> simp [hao, hto, h3] at hz ⊢
       have hcond : v.objekt.wohnung = false ∨ (zuP2 v).isSome = false ∨
           (v.vermieterUnternehmer && v.mieterVerbraucher && v.formblatt) = false := by
         unfold transparenzOffen at hto
@@ -1702,11 +1726,14 @@ theorem intransparent_bestimmt_bleibt (v : Vertrag) (w : Wertung.Wertung)
         · simp [Vertrag.mitIntransparent, hzpf]
         · cases hu : v.vermieterUnternehmer <;> cases hm' : v.mieterVerbraucher <;>
             cases hf : v.formblatt <;> simp_all [Vertrag.mitIntransparent]
-      simp [hmeq, hm, hao', hto']
+      have hab' : abloeseOffen (v.mitIntransparent w) = false := hab
+      simp [hmeq, hm, hao', hto', hab']
     · simp [hm] at hz
 
-/-- **Satz (bestimmt bleibt bestimmt, beide Wertungen, AP 177):** Steht `zulaessigWertung v` schon fest (`ja` oder
-    `nein`), so bleibt es bei jeder Verfeinerung beider Wertungen (`intransparent` und `ausmalenGroeblich`) gleich. -/
+/-- **Satz (bestimmt bleibt bestimmt, `wertungen`, AP 177):** Steht `zulaessigWertung v` schon fest (`ja` oder
+    `nein`), so bleibt es bei jeder Verfeinerung der beiden Felder in `v.wertungen` (`intransparent` und
+    `ausmalenGroeblich`) gleich. Die Verfeinerung der Ablöse-Wertungen (`offenbarUebermaessig`,
+    `gegenDieGutenSitten`) deckt `MRG.Abloese.verboten_bestimmt_bleibt` ab. -/
 theorem zulaessigWertung_bestimmt_bleibt (v : Vertrag) (w' : Wertungen)
     (hv : v.wertungen.Verfeinert w') (hb : zulaessigWertung v ≠ .offen) :
     zulaessigWertung { v with wertungen := w' } = zulaessigWertung v := by
@@ -1797,9 +1824,10 @@ def Mangel.titel : Mangel → String
   | .wertsicherungWeichtAb => "Die Wertsicherung weicht zum Nachteil der Mieterin vom gesetzlichen Modell ab."
   | .abloeseVerboten => "Die Mieterin soll eine verbotene Leistung erbringen."
 
-/-- Der Betrag, den die Mieterin zu viel zahlen soll oder zurückfordern kann, soweit er sich ergibt. -/
+/-- Summe der feststehend verbotenen Ablösebeträge in Cent (offene Wertungen nach § 27 Abs 1 Z 3 oder Z 5
+    zählen hier nicht mit und werden über `Mietvertragscheck.abloeseOffen` bzw. `Hinweis.abloeseOffen` gemeldet). -/
 def verbotenerAbloeseBetrag (v : Vertrag) : Nat :=
-  (v.abloesen.map MRG.Abloese.verbotenerBetrag).foldl (· + ·) 0
+  (v.abloesen.map (fun a => (MRG.Abloese.verbotenerBetrag a).getD 0)).foldl (· + ·) 0
 
 /-- Die Zahlen zum Mangel (leer, wo es keine gibt). -/
 def detail (v : Vertrag) : Mangel → String
@@ -1907,21 +1935,30 @@ def Hinweis.text : Hinweis → String
   | .abschlagWegfallNichtAusgewiesen => "Der unbefristete Zins ist im Vertrag nicht ziffernmäßig ausgewiesen; der Abschlag entfällt bei Umwandlung nicht (§ 16 Abs 7 Satz 2 MRG)."
   | .ausmalenGroeblichOffen => "Der Vertrag enthält eine starre Ausmalpflicht im Formblatt; ob sie gröblich benachteiligt (§ 879 Abs 3 ABGB), ist nicht entschieden. Die Klausel ist weder als nichtig gemeldet noch als zulässig geprüft. Zum Mangel `ausmalpflichtNichtig` führt das Modul die Rechtssätze RS0020760 (keine Haftung für vertragsmäßige Abnutzung), RS0127698 (Endrenovierungsklauseln in AGB unterliegen der Inhaltskontrolle nach § 879 Abs 3 ABGB) und RS0127701 (Klausel, das Mietobjekt „ordnungsgemäß“ in weißer Farbe ausgemalt zurückzustellen: gröblich benachteiligend); ob sie die Gröblichkeit für diese Klausel schon entscheiden, hat das Modell nicht entschieden."
   | .transparenzOffen => "Der Vertrag ist ein Verbrauchermietvertrag im Formblatt; ob eine Formblattklausel unklar oder unverständlich ist (§ 6 Abs 3 KSchG, OGH RS0122168), ist nicht entschieden. Es ist weder ein Transparenzmangel gemeldet noch die Verständlichkeit der Klauseln als zulässig geprüft."
+  | .abloeseOffen => "Eine Ablösevereinbarung nach § 27 Abs 1 Z 3 oder Z 5 MRG enthält eine offene Wertung (offenbar übermäßiges Vermittlungsentgelt oder Sittenwidrigkeit). Die Vereinbarung ist weder als verboten gemeldet noch als zulässig geprüft."
 
 /-- **Der Prüfbericht.** `titel` nennt den Vertrag. -/
 def bericht (titel : String) (v : Vertrag) : String :=
   let bs := befunde v
   let ergebnisText :=
     if !bs.isEmpty then s!"{bs.length} Befunde"
-    else match ausmalenOffen v, transparenzOffen v with
-      | true, true =>
+    else match ausmalenOffen v, transparenzOffen v, abloeseOffen v with
+      | true, true, false =>
           "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht und die Transparenz der Formblattklauseln offen sind (siehe Hinweise)"
-      | true, false =>
+      | true, false, false =>
           "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht offen ist (siehe Hinweis)"
-      | false, true =>
+      | false, true, false =>
           "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Transparenz der Formblattklauseln offen ist (siehe Hinweis)"
-      | false, false =>
+      | false, false, false =>
           "kein Mangel gefunden"
+      | false, false, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Wertung einer Ablöse nach § 27 MRG offen ist (siehe Hinweis)"
+      | true, false, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht und die Wertung einer Ablöse nach § 27 MRG offen sind (siehe Hinweise)"
+      | false, true, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Transparenz der Formblattklauseln und die Wertung einer Ablöse nach § 27 MRG offen sind (siehe Hinweise)"
+      | true, true, true =>
+          "kein Mangel gefunden; die Zulässigkeit ist nicht entschieden, weil die Gröblichkeit der Ausmalpflicht, die Transparenz der Formblattklauseln und die Wertung einer Ablöse nach § 27 MRG offen sind (siehe Hinweise)"
   let kopf :=
     [s!"PRÜFBERICHT: {titel}",
      s!"Abschluss: {datumText v.abschluss}. § 29 MRG in der Fassung {if ab2026 v.abschluss then "des 5. MILG (ab 1. 1. 2026, § 49k Abs 4 MRG)" else "vor dem 5. MILG (§ 49k Abs 4 MRG: alte Rechtslage)"}.",
@@ -2124,6 +2161,24 @@ theorem beispiel_intransparent_offen :
     maengel (v.mitIntransparent .nein) = [] ∧ zulaessigWertung (v.mitIntransparent .nein) = .ja ∧
     maengel v = [] ∧ zulaessigWertung v = .offen ∧
     Hinweis.transparenzOffen ∈ hinweise v ∧ Hinweis.transparenzOffen ∉ hinweise (v.mitIntransparent .nein) := by
+  decide
+
+/-- **Beispiel (offene Ablösewertung, AP 177):** Der Mustervertrag mit einer Vereinbarung nach § 27 Abs 1 Z 3
+    (Vermittlungsentgelt mit offener Wertung `offenbarUebermaessig := .offen`): Die Prüfung meldet keinen Mangel,
+    aber den Hinweis `Hinweis.abloeseOffen`, und `zulaessigWertung` ist `offen` (nie `ja`). Mit `.ja` wird
+    `abloeseVerboten` gemeldet (`nein`), mit `.nein` ist der Vertrag mängelfrei und zulässig (`ja`). -/
+theorem beispiel_abloese_offen :
+    let vOffen : Vertrag :=
+      { musterVertrag with abloesen := [{ art := .vermittlungsentgelt, leistung := 100000 }] }
+    let vJa : Vertrag :=
+      { musterVertrag with abloesen :=
+          [{ art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .ja }] }
+    let vNein : Vertrag :=
+      { musterVertrag with abloesen :=
+          [{ art := .vermittlungsentgelt, leistung := 100000, offenbarUebermaessig := .nein }] }
+    maengel vOffen = [] ∧ zulaessigWertung vOffen = .offen ∧ Hinweis.abloeseOffen ∈ hinweise vOffen ∧
+    maengel vJa = [.abloeseVerboten] ∧ zulaessigWertung vJa = .nein ∧
+    maengel vNein = [] ∧ zulaessigWertung vNein = .ja ∧ Hinweis.abloeseOffen ∉ hinweise vNein := by
   decide
 
 /-- **Beispiel (was bei offener Wertung feststeht, AP 177):** Das Formular mit seinen Mängeln, aber ohne Entscheidung zur Gröblichkeit

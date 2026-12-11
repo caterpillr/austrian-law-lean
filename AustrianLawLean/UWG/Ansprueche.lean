@@ -1,10 +1,12 @@
 import AustrianLawLean.UWG.Geschaeftspraktik
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Ansprüche nach dem UWG (§§ 7, 7a, 9, 14, 15, 16 UWG)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. UWG § 7 (`NOR40245450`), § 7a (`NOR40279753`), § 9
-(`NOR40245451`), § 14 (`NOR40245453`), § 15 (`NOR12033588`), § 16 (`NOR40245455`).
+Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Wortlaut § 14 erneut geprüft am 11. Dezember 2026).
+UWG § 7 (`NOR40245450`), § 7a (`NOR40279753`), § 9 (`NOR40245451`), § 14 (`NOR40245453`), § 15
+(`NOR12033588`), § 16 (`NOR40245455`).
 
 Zitate:
 * **§ 7 Abs 1 UWG:** „Wer zu Zwecken des Wettbewerbes über das Unternehmen eines anderen, über die
@@ -129,11 +131,20 @@ Abfrage `ris.py judikatur "UWG §7 Abs1" --gericht Justiz --text` (zur Kernnorm 
   erbracht anzusehen, wenn er den Inhalt der Mitteilung im Wesentlichen bestätigt.“ Das Modell kennt nur
   die drei Stufen der Wahrheit (`Wahrheit`), nicht diese Abstufung.
 
-Abfrage `ris.py judikatur "UWG §14" --gericht Justiz` (OGH, nur Rechtssätze zu Fragen der Fassung des
-Unterlassungsgebots gefunden). Nur was im Wortlaut steht:
+Abfrage `ris.py judikatur "UWG §14"`, `"UWG §14 Abs1"` und `"UWG §14 Abs2"` (Justiz). Nur was im
+Wortlaut steht:
 * **RS0037461 (OGH):** „Ein Unterlassungsgebot ist dann zu weit gefasst, wenn der Beklagte damit zu
   Unterlassungen verurteilt worden ist, zu denen er bei richtiger Auslegung des materiellen Rechtes nicht
   verpflichtet wäre.“ Das Modell enthält keine Fassung des Gebots (nicht modelliert).
+* **RS0121489 (OGH,** `ECLI:AT:OGH0002:2006:RS0121489`**, Satz 1):** „Die Klagebefugnis der in § 14 Abs 1 UWG
+  genannten Vereinigungen besteht bereits dann, wenn die bloß abstrakte Möglichkeit einer Beeinträchtigung
+  der von der Vereinigung vertretenen Interessen gegeben ist.“
+* **RS0079371 (OGH,** `ECLI:AT:OGH0002:1973:RS0079371`**):** „Keine Klagslegitimation eines Verbandes, wenn
+  ein Wettbewerbsverstoß außerhalb des satzungsgemäß festgelegten Aufgabenbereiches liegt.“
+* **RS0121487 (OGH,** `ECLI:AT:OGH0002:2006:RS0121487`**, Satz 1, Auszug):** „Die Unterlassungsklagen-Richtlinie
+  (innerstaatlich umgesetzt durch § 14 Abs 2 UWG) erweitert nicht etwa die Klagebefugnis der
+  Verbraucherverbände des Schadenstaats auf Sachverhalte mit Auslandsberührung […], sondern anerkennt die
+  Klagebefugnis der Verbraucherverbände des Schadensstaats im Handlungsstaat.“
 
 ## Spannungen
 
@@ -194,14 +205,46 @@ Widerrufsanspruch des Abs 1 einschränkt, sagt der Wortlaut nicht; das Modell l�
 (3) Ob der Mitteilende bewiesen hat, dass ihn kein Verschulden trifft, gibt der Parameter
 `Entlastungsbeweis` vor; welche Sorgfalt bei der Prüfung der Tatsachen dafür genügt, ist offen.
 
+## Wertungen (AP 177)
+
+Die vier Wertungsfelder in `KlContext` (früher `Bool := true`) sind jetzt `Grundlagen.Wertung.Wertung`
+(`ja`, `nein`, `offen`) mit Voreinstellung `offen`:
+* `KlContext.gleichartig` (§ 14 Abs 1 Satz 1: „Waren oder Leistungen gleicher oder verwandter Art herstellt
+  oder in den geschäftlichen Verkehr bringt“),
+* `KlContext.interessenBeruehrt` (§ 14 Abs 1 Satz 1: „Interessen vertreten, die durch die Handlung berührt
+  werden“; vgl. RS0121489 und RS0079371),
+* `KlContext.interessenImAnderenStaat` (§ 14 Abs 2 Z 1: „die von dieser Einrichtung geschützten Interessen
+  in diesem Mitgliedstaat beeinträchtigt werden“),
+* `KlContext.zweckRechtfertigt` (§ 14 Abs 2 Z 2: „der in der Veröffentlichung angegebene Zweck der
+  Einrichtung diese Klagsführung rechtfertigt“).
+
+`darfKlagen` liefert `Option Grundlagen.Wertung.Wertung`: `none`, wenn § 14 die Vorschrift nicht regelt
+(§§ 7, 9, 13); sonst `some` mit dem Ergebnis der Kleene-Verknüpfung (`Wertung.und`). Steht die fehlende
+Klagebefugnis bereits wegen der Vorschrift oder wegen `ursprungInOesterreich = false` fest, liefert
+`darfKlagen` auch bei offenen Wertungen zwingend `some .nein`; hängt sie an einer offenen Wertung, liefert
+`darfKlagen` `some .offen`, nie `some .ja` oder `some .nein` (`darfKlagen_mono`,
+`darfKlagen_bestimmt_bleibt`, `darfKlagen_mitbewerber_offen`, `darfKlagen_offen_nie_ja`).
+
+**Verbleibende `Bool`-Felder und ihre Voreinstellungsrichtung:**
+* `KlContext.ursprungInOesterreich : Bool := true` (Tatsachenparameter zu § 14 Abs 2: „Liegt der Ursprung
+  des Verstoßes […] in Österreich“, Handlungsstaat nach RS0121487; Voreinstellung `true` = permissiv für
+  ausländische Stellen, da das Modell den Regelfall eines Verstoßes mit Ursprung in Österreich ansetzt;
+  bei mehrteiligen grenzüberschreitenden Handlungen können Abgrenzungsfragen auftreten).
+* Pflichtparameter ohne Voreinstellung: `verbraucherersatz` (`verbraucherEntschieden`), `herabsetzung` und
+  `schadenersatzRechtsprechung` (`tatbestand`, `vertraulich`, `kannteOderMusste`),
+  `missbraeuchlicheAbmahnung` (`vieleAehnliche`, `wenigKlagenBeiAblehnung`, `vorwiegendEinnahmen`,
+  `klageberechtigteEinrichtung`), `abmahnkosten` (`missbraeuchlich`), `kennzeichenmissbrauch`
+  (`geschaeftlicherVerkehr`, `verwechslungseignung`, `andererBefugt`, `wussteOderMusste`) und `beseitigung`
+  (`unterlassungsanspruch`, `verfuegungsgewalt`).
+
 ## Nicht modelliert
 
 * Die Anspruchsberechtigten nach § 7a Abs 4 (Verbände), die Unterlassung nach § 7a Abs 1 im Einzelnen,
   § 9 Abs 3 bis 5 (Geschäftsabzeichen, Verweisungen auf PatG, Verjährung nach § 1489 ABGB).
 * Der Umfang des Schadens (positiver Schaden, entgangener Gewinn), das Verfahren, die Fassung des
   Unterlassungsgebots, Urteilsveröffentlichung, Verjährung, Ausland (§ 14 Abs 3).
-* Wer „Mitbewerber“ ist, ist der Parameter `gleichartig` (Waren oder Leistungen gleicher oder verwandter
-  Art).
+* Wer „Mitbewerber“ ist, ist der Wertungsparameter `gleichartig` (Waren oder Leistungen gleicher oder
+  verwandter Art).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -249,19 +292,35 @@ inductive Kl where
   | auslaendischeStelle
   deriving DecidableEq, Repr
 
-/-- Parameter der Klagebefugnis. -/
+/-- Parameter der Klagebefugnis nach § 14 UWG. Die vier Wertungsmerkmale sind
+    `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`; `ursprungInOesterreich` ist ein
+    Tatsachenparameter (Voreinstellung `true`). -/
 structure KlContext where
   /-- Mitbewerber stellt Waren oder Leistungen gleicher oder verwandter Art her oder bringt sie in
-      Verkehr (§ 14 Abs 1). -/
-  gleichartig : Bool := true
-  /-- Die Vereinigung vertritt Interessen, die durch die Handlung berührt werden (§ 14 Abs 1). -/
-  interessenBeruehrt : Bool := true
-  /-- Ursprung des Verstoßes in Österreich (§ 14 Abs 2). -/
+      Verkehr (§ 14 Abs 1; Wertung, Voreinstellung `offen`). -/
+  gleichartig : Grundlagen.Wertung.Wertung := .offen
+  /-- Die Vereinigung vertritt Interessen, die durch die Handlung berührt werden (§ 14 Abs 1,
+      RS0121489, RS0079371; Wertung, Voreinstellung `offen`). -/
+  interessenBeruehrt : Grundlagen.Wertung.Wertung := .offen
+  /-- Ursprung des Verstoßes in Österreich (§ 14 Abs 2, Handlungsstaat nach RS0121487;
+      Tatsachenparameter, Voreinstellung `true` = permissiv für ausländische Stellen). -/
   ursprungInOesterreich : Bool := true
-  /-- Die geschützten Interessen werden im anderen Mitgliedstaat beeinträchtigt (§ 14 Abs 2 Z 1). -/
-  interessenImAnderenStaat : Bool := true
-  /-- Der veröffentlichte Zweck rechtfertigt die Klage (§ 14 Abs 2 Z 2). -/
-  zweckRechtfertigt : Bool := true
+  /-- Die geschützten Interessen werden im anderen Mitgliedstaat beeinträchtigt (§ 14 Abs 2 Z 1;
+      Wertung, Voreinstellung `offen`). -/
+  interessenImAnderenStaat : Grundlagen.Wertung.Wertung := .offen
+  /-- Der veröffentlichte Zweck rechtfertigt die Klage (§ 14 Abs 2 Z 2; Wertung, Voreinstellung
+      `offen`). -/
+  zweckRechtfertigt : Grundlagen.Wertung.Wertung := .offen
+  deriving DecidableEq, Repr
+
+/-- Informationsordnung auf `KlContext`: `k'` verfeinert `k`, wenn alle vier Wertungen verfeinert werden
+    und die Tatsache `ursprungInOesterreich` gleich bleibt. -/
+def KlContext.Verfeinert (k k' : KlContext) : Prop :=
+  Grundlagen.Wertung.Wertung.Verfeinert k.gleichartig k'.gleichartig ∧
+  Grundlagen.Wertung.Wertung.Verfeinert k.interessenBeruehrt k'.interessenBeruehrt ∧
+  k.ursprungInOesterreich = k'.ursprungInOesterreich ∧
+  Grundlagen.Wertung.Wertung.Verfeinert k.interessenImAnderenStaat k'.interessenImAnderenStaat ∧
+  Grundlagen.Wertung.Wertung.Verfeinert k.zweckRechtfertigt k'.zweckRechtfertigt
 
 /-- § 14 Abs 1 Satz 1: die Vorschriften, bei denen Mitbewerber und Vereinigungen klagen dürfen. -/
 def mitbewerberVorschrift : Vorschrift → Bool
@@ -288,34 +347,121 @@ def p14Regelt : Vorschrift → Bool
 
 /-- § 14 Abs 1 und 2: Darf diese Klägerin den Anspruch auf Unterlassung wegen dieser Vorschrift
     geltend machen? `none`, wenn § 14 die Klagebefugnis für die Vorschrift nicht regelt (§§ 7, 9, 13:
-    die Vorschrift selbst gibt den Anspruch); das heißt nicht „darf nicht klagen“. -/
-def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Option Bool :=
+    die Vorschrift selbst gibt den Anspruch); sonst `some` einer `Grundlagen.Wertung.Wertung` nach Kleene
+    (`some .offen` heißt: § 14 regelt die Vorschrift, aber die Klagebefugnis hängt an einer offenen
+    Wertung im `KlContext`). Für `.auslaendischeStelle` wirkt die Tatsachen-Voreinstellung
+    `ursprungInOesterreich := true` mit. -/
+def darfKlagen (k : KlContext) (wer : Kl) (v : Vorschrift) : Option Grundlagen.Wertung.Wertung :=
   if p14Regelt v then
     some (match wer with
-      | .mitbewerber => mitbewerberVorschrift v && k.gleichartig
-      | .vereinigung => mitbewerberVorschrift v && k.interessenBeruehrt
-      | .kammerOderBehoerde => kammerVorschrift v
-      | .vki => verbraucherVorschrift v
+      | .mitbewerber =>
+          Grundlagen.Wertung.Wertung.und
+            (Grundlagen.Wertung.Wertung.ofBool (mitbewerberVorschrift v)) k.gleichartig
+      | .vereinigung =>
+          Grundlagen.Wertung.Wertung.und
+            (Grundlagen.Wertung.Wertung.ofBool (mitbewerberVorschrift v)) k.interessenBeruehrt
+      | .kammerOderBehoerde => Grundlagen.Wertung.Wertung.ofBool (kammerVorschrift v)
+      | .vki => Grundlagen.Wertung.Wertung.ofBool (verbraucherVorschrift v)
       | .auslaendischeStelle =>
-        verbraucherVorschrift v && k.ursprungInOesterreich && k.interessenImAnderenStaat &&
-          k.zweckRechtfertigt)
+          Grundlagen.Wertung.Wertung.und
+            (Grundlagen.Wertung.Wertung.ofBool (verbraucherVorschrift v && k.ursprungInOesterreich))
+            (Grundlagen.Wertung.Wertung.und k.interessenImAnderenStaat k.zweckRechtfertigt))
   else none
+
+/-- **Satz (Monotonie von `darfKlagen`, AP 177):** Verfeinert `k'` den `KlContext` `k`, bleibt `none`
+    unverändert und bei `some` wird die Wertung verfeinert. -/
+theorem darfKlagen_mono {k k' : KlContext} (h : k.Verfeinert k') (wer : Kl) (v : Vorschrift) :
+    match darfKlagen k wer v, darfKlagen k' wer v with
+    | none, none => True
+    | some w, some w' => Grundlagen.Wertung.Wertung.Verfeinert w w'
+    | _, _ => False := by
+  obtain ⟨hg, hi, hu, ha, hz⟩ := h
+  unfold darfKlagen
+  cases hp : p14Regelt v
+  · trivial
+  · simp only [↓reduceIte]
+    cases wer with
+    | mitbewerber =>
+      exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hg
+    | vereinigung =>
+      exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hi
+    | kammerOderBehoerde => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | vki => exact Grundlagen.Wertung.Wertung.verfeinert_refl _
+    | auslaendischeStelle =>
+      rw [← hu]
+      exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+        (Grundlagen.Wertung.Wertung.und_mono ha hz)
+
+/-- **Satz (bestimmt bleibt bestimmt, `darfKlagen`, AP 177):** Ist `darfKlagen k wer v` bereits
+    entschieden (also ungleich `some .offen`), bleibt das Ergebnis bei jeder Verfeinerung gleich. -/
+theorem darfKlagen_bestimmt_bleibt {k k' : KlContext} (h : k.Verfeinert k') (wer : Kl) (v : Vorschrift)
+    (hb : darfKlagen k wer v ≠ some .offen) : darfKlagen k' wer v = darfKlagen k wer v := by
+  have hm := darfKlagen_mono h wer v
+  cases h1 : darfKlagen k wer v <;> cases h2 : darfKlagen k' wer v <;> simp [h1, h2] at hm hb ⊢
+  exact (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt hm hb).symm
+
+/-- **Satz (offene Mitbewerberwertung, AP 177):** Bei einer von § 14 Abs 1 Satz 1 erfassten Vorschrift
+    und offenem `gleichartig` liefert `darfKlagen` für Mitbewerber zwingend `some .offen`. -/
+theorem darfKlagen_mitbewerber_offen (k : KlContext) (v : Vorschrift)
+    (hp : p14Regelt v = true) (hm : mitbewerberVorschrift v = true) (hg : k.gleichartig = .offen) :
+    darfKlagen k .mitbewerber v = some .offen := by
+  simp [darfKlagen, hp, hm, hg, Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- **Satz (offene Wertung ergibt nie `some .ja`, AP 177):** Bei der Standard-Voreinstellung `{}`
+    (alle Wertungen `offen`) sind Mitbewerber, Vereinigung und ausländische Stelle nie `some .ja`. -/
+theorem darfKlagen_offen_nie_ja (v : Vorschrift) :
+    darfKlagen {} .mitbewerber v ≠ some .ja ∧
+    darfKlagen {} .vereinigung v ≠ some .ja ∧
+    darfKlagen {} .auslaendischeStelle v ≠ some .ja := by
+  cases v <;> decide
 
 /-- Befund: Der VKI klagt nach § 14 nur bei Verbraucherpraktiken; bei § 9 (Kennzeichenmissbrauch) regelt
     § 14 die Klagebefugnis nicht (`none`). -/
 theorem vki_nur_verbraucherfaelle (k : KlContext) :
-    darfKlagen k .vki .p2 = some true ∧ darfKlagen k .vki .p1a = some true ∧
-    darfKlagen k .vki .p1Wettbewerb = some false ∧ darfKlagen k .vki .p9 = none := by
-  simp [darfKlagen, p14Regelt, verbraucherVorschrift]
+    darfKlagen k .vki .p2 = some .ja ∧ darfKlagen k .vki .p1a = some .ja ∧
+    darfKlagen k .vki .p1Wettbewerb = some .nein ∧ darfKlagen k .vki .p9 = none := by
+  simp [darfKlagen, p14Regelt, verbraucherVorschrift, Grundlagen.Wertung.Wertung.ofBool]
 
 /-- Befund: Für §§ 7, 9 und 13 regelt § 14 die Klagebefugnis für keine Klägerin (`none`; die Vorschrift
     gibt den Anspruch selbst). Die Kammern, der ÖGB und die BWB sind bei § 10 nach § 14 Abs 1 Satz 2
-    nicht klageberechtigt (`some false`), bei § 2 schon. -/
+    nicht klageberechtigt (`some .nein`), bei § 2 schon (`some .ja`). -/
 theorem p14_regelt_p7_p9_nicht (k : KlContext) (wer : Kl) :
     darfKlagen k wer .p9 = none ∧ darfKlagen k wer .p7 = none ∧
-    darfKlagen k .kammerOderBehoerde .p10 = some false ∧
-    darfKlagen k .kammerOderBehoerde .p2 = some true := by
-  simp [darfKlagen, p14Regelt, kammerVorschrift]
+    darfKlagen k .kammerOderBehoerde .p10 = some .nein ∧
+    darfKlagen k .kammerOderBehoerde .p2 = some .ja := by
+  simp [darfKlagen, p14Regelt, kammerVorschrift, Grundlagen.Wertung.Wertung.ofBool]
+
+/-- Beispiele (Nicht-Leerheit) zur dreiwertigen Klagebefugnis: Mitbewerber, Vereinigung und ausländische
+    Stelle mit offenen und entschiedenen Wertungen sowie feststehendem Ausschluss bei fehlendem Ursprung
+    in Österreich. -/
+example :
+    darfKlagen {} .mitbewerber .p2 = some .offen ∧
+    darfKlagen { gleichartig := .ja } .mitbewerber .p2 = some .ja ∧
+    darfKlagen { gleichartig := .nein } .mitbewerber .p2 = some .nein ∧
+    darfKlagen {} .vereinigung .p2 = some .offen ∧
+    darfKlagen { interessenBeruehrt := .ja } .vereinigung .p2 = some .ja ∧
+    darfKlagen {} .auslaendischeStelle .p2 = some .offen ∧
+    darfKlagen { ursprungInOesterreich := false } .auslaendischeStelle .p2 = some .nein ∧
+    darfKlagen {} .auslaendischeStelle .p1Wettbewerb = some .nein ∧
+    darfKlagen { interessenImAnderenStaat := .ja, zweckRechtfertigt := .ja }
+      .auslaendischeStelle .p2 = some .ja := by
+  decide
+
+/-- Nicht-Leerheit von `darfKlagen_bestimmt_bleibt`: Fehlt der Ursprung in Österreich, steht
+    `some .nein` auch bei offenen Wertungen fest und bleibt bei Verfeinerung auf `ja`. -/
+example :
+    let k : KlContext := { ursprungInOesterreich := false }
+    let k' : KlContext := { k with interessenImAnderenStaat := .ja, zweckRechtfertigt := .ja }
+    darfKlagen k' .auslaendischeStelle .p2 = darfKlagen k .auslaendischeStelle .p2 := by
+  intro k k'
+  exact darfKlagen_bestimmt_bleibt (k := k) (k' := k')
+    ⟨Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+     rfl, Grundlagen.Wertung.Wertung.offen_verfeinert _, Grundlagen.Wertung.Wertung.offen_verfeinert _⟩
+    .auslaendischeStelle .p2 (by decide)
+
+/-- Nicht-Leerheit von `darfKlagen_mitbewerber_offen` und `darfKlagen_offen_nie_ja`. -/
+example : darfKlagen {} .mitbewerber .p2 = some .offen ∧ darfKlagen {} .mitbewerber .p2 ≠ some .ja :=
+  ⟨darfKlagen_mitbewerber_offen {} .p2 rfl rfl rfl, (darfKlagen_offen_nie_ja .p2).1⟩
 
 /-- Wer nach § 14 Abs 1 Satz 2 klagen darf, darf auch als Mitbewerber klagen, wenn er diese Rolle hat:
     die Vorschriften der Kammern sind eine Teilmenge der Vorschriften des Satzes 1. -/
