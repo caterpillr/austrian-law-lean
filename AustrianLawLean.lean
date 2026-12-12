@@ -103,6 +103,7 @@ import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 import AustrianLawLean.Faelle.Studienwechsel
 import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.HSG.Beitrag
+import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.Faelle.Schulbeihilfe
