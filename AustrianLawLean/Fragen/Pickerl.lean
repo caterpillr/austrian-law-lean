@@ -4,7 +4,7 @@ import AustrianLawLean.KFG.Begutachtung
 # Fragen: Pickerl im Übergangsjahr 2027
 
 Beispielfragen an `KFG/Begutachtung.lean` (wiederkehrende Begutachtung nach § 57a Abs 3 KFG, Übergang
-nach § 132 Abs 37 KFG). Die Antworten gelten im Modell (siehe Dateikopf des Moduls, Annahmen 1 bis 5).
+nach § 132 Abs 37 KFG). Die Antworten gelten im Modell (siehe Dateikopf des Moduls, Annahmen 1 bis 7).
 Keine Rechtsauskunft. Siehe README.
 -/
 

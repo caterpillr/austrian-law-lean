@@ -133,8 +133,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Autobahn gegen Ortsgebiet bei 41 km/h zu schnell (`autobahn_und_ortsgebiet_41_zu_schnell`):**
-  Im Ortsgebiet (91 statt 50 km/h) ist das § 99 Abs 2e StVO und die Lenkberechtigung ist für einen
-  Monat weg; auf der Autobahn (171 statt 130 km/h) ist es § 99 Abs 2d StVO ohne Entziehung.
+  Bei technischer Messung, erster Übertretung, ohne Alkohol und ohne Umstände nach § 7 Abs 3 Z 3 FSG (die Felder von
+  `Umstaende` und Annahme 4): Im Ortsgebiet (91 statt 50 km/h) ist das § 99 Abs 2e StVO und die Lenkberechtigung ist für einen
+  Monat zu entziehen; auf der Autobahn (171 statt 130 km/h) ist es § 99 Abs 2d StVO ohne Entziehung.
 * **Probeführerschein (`probefuehrerschein_21_im_ortsgebiet`):** 21 km/h zu schnell im Ortsgebiet
   ist nur eine Übertretung nach § 99 Abs 3 lit a StVO, aber in der Probezeit ein schwerer Verstoß:
   Nachschulung und ein weiteres Jahr Probezeit.
@@ -183,9 +184,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 niedrigere. (2) Autobahnen zählen zu den Freilandstraßen, also gilt § 4 Abs 6 Z 2 lit b FSG auch dort
 (Lesart, gestützt auf § 2 Abs 1 Z 16 StVO, „Freilandstraße: eine Straße außerhalb von Ortsgebieten“, und
 auf § 20 Abs 2 StVO, „auf den übrigen Freilandstraßen“; die StVO-Begriffe auf das FSG zu übertragen, ist
-selbst Lesart). Eine Autobahn innerhalb eines Ortsgebiets kennt das Modell nicht. (3) Die zulässige
+selbst Lesart). Eine Autobahn innerhalb eines Ortsgebiets kennt das Modell nicht. (3) **Lesart:** Die zulässige
 Höchstgeschwindigkeit ist eine ziffernmäßig festgesetzte (allgemeine Grenze des § 20 Abs 2 oder
-verordnete Grenze). (4) `entziehung` zieht § 7 Abs 3 Z 3 FSG nur über die „jedenfalls“-Schwelle der lit a
+verordnete Grenze); zu „ziffernmäßig festgesetzten“ in § 4 Abs 6 Z 2 FSG fand sich beim VwGH keine Entscheidung
+(Volltextsuche am 12. Dezember 2026: 0 Treffer). (4) `entziehung` zieht § 7 Abs 3 Z 3 FSG nur über die „jedenfalls“-Schwelle der lit a
 heran, nimmt also an, dass keine weiteren Umstände (Ort, Aufmerksamkeit, Rücksichtslosigkeit) eine
 Übertretung nach Z 3 ergeben. Wer diese Wertung offen lassen oder bejahen will, verwendet
 `entziehungMitWertung`; mit der Wertung `nein` rechnet sie wie `entziehung` (`wertung_nein_ist_entziehung`).
@@ -627,6 +629,14 @@ theorem prognose_beispiel :
     ausgesprocheneMonate (entziehung .ortsgebiet 45
       { technischGemessen := true, fruehereZ4BinnenVierJahren := some true }) 8 = some 8 ∧
     ausgesprocheneMonate (entziehung .ortsgebiet 61 { technischGemessen := false }) 8 = some 0 := by
+  decide
+
+/-- Nicht-Leerheit (Review PR #879, zwei überlebende Mutanten): Ohne Überschreitung ist der Strafrahmen leer
+    (0, 0); trifft die Geschwindigkeit mit einem Alkoholdelikt zusammen, kennt das Modell die Dauer nicht (`none`),
+    für jede Prognose, denn § 26 Abs 1 und 2 FSG sind dort nicht modelliert (`StVO/Alkohol.lean`). -/
+example : strafrahmen .keineUeberschreitung = (0, 0) ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { zugleichAlkoholdelikt := true }) 0 = none ∧
+    ausgesprocheneMonate (entziehung .ortsgebiet 61 { zugleichAlkoholdelikt := true }) 8 = none := by
   decide
 
 /-! ## Besonders gefährliche Verhältnisse unterhalb der „jedenfalls“-Schwelle (§ 7 Abs 3 Z 3 FSG)

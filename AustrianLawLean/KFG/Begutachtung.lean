@@ -191,6 +191,12 @@ Stichtag; davor gilt das Fenster der neuen Fassung. (6) **Lesart:** Die Verläng
 hatten; das Modell folgt damit dem Wortlaut („Fahrzeuge“), die Materialien begründen die Übergangsregel aber
 nur mit dem Wegfall der Nachfrist (Beispiel Stichtag Juni). Ob sie Lkw erfasst, ist offen; `fristgerecht2027`
 sagt dort trotzdem `ja`.
+(7) **Lesart:** „für die Begutachtung im Jahr 2027“ (§ 132 Abs 37 Z 3) heißt im Modell: der Stichtag liegt im Jahr
+2027. Wörtlich könnte es auch jede Begutachtung im Kalenderjahr 2027 meinen, also auch eine vorgezogene für einen
+Stichtag im Februar bis Juli 2028 (dann gälten für sie bis Ende 2027 die alten Fristen, bei Pkw nur ein Monat vorher);
+dagegen spricht, dass die Verlängerung „bis inklusive November 2027“ für Stichtage 2028 sinnlos wäre und die
+Materialien nur Stichtage 2027 nennen (Beispiel Juni). Eine Entscheidung dazu gibt es nicht
+(`stichtag_2028_frueh`).
 
 ## Nicht modelliert
 
@@ -402,6 +408,15 @@ example : faelligImJahr .ab19Mai2027 .z4Historisch 3 = 6 ∧ faelligImJahr .ab19
   rw [← andere_kategorien_unveraendert .z4Historisch (by decide) 3,
     ← andere_kategorien_unveraendert .z1Kraftfahrzeug (by decide) 3]
   decide
+
+/-- Nicht-Leerheit (Review PR #879, zwei überlebende Mutanten): Historische Fahrzeuge (Z 4) sind in beiden Fassungen
+    alle zwei Jahre dran (2, 4, 6), landwirtschaftliche Anhänger nach Z 5 zum ersten Mal im Jahr 3, danach alle zwei
+    Jahre (3, 5, 7, 9); ein Lkw (Z 1) jedes Jahr. -/
+example :
+    (∀ f, faelligImJahr f .z4Historisch 1 = 2 ∧ faelligImJahr f .z4Historisch 2 = 4 ∧ faelligImJahr f .z4Historisch 3 = 6) ∧
+    (∀ f, faelligImJahr f .z5LandwirtschaftlicherAnhaenger 1 = 3 ∧ faelligImJahr f .z5LandwirtschaftlicherAnhaenger 2 = 5 ∧
+      faelligImJahr f .z5LandwirtschaftlicherAnhaenger 3 = 7 ∧ faelligImJahr f .z5LandwirtschaftlicherAnhaenger 4 = 9) := by
+  refine ⟨fun f => ?_, fun f => ?_⟩ <;> cases f <;> decide
 
 /-- Im Jahr `j` nach der ersten Zulassung ist eine Begutachtung fällig (`n`-te Begutachtung, `n ≥ 1`). -/
 def Begutachtungsjahr (f : Fassung) (k : Kategorie) (j : Nat) : Prop :=
@@ -904,7 +919,7 @@ theorem november_2027 :
   decide
 
 /-- Die Grenzen der Übergangsregel auf beiden Seiten (§ 132 Abs 37 Z 3): Der Februar 2027 gehört dazu
-    (am 1. Juni 2027 noch die alte Nachfrist), der Jänner nicht; nur Stichtage „im Jahr 2027“ (ein Pkw
+    (am 1. Juni 2027 noch die alte Nachfrist), der Jänner nicht; nur Stichtage im Jahr 2027 (Annahme 7, Lesart von „Begutachtung im Jahr 2027“; ein Pkw
     mit Stichtag Juni 2028 hat keine Nachfrist); die Verlängerung bis November wirkt nur nach dem
     Stichtag (Annahme 5: Stichtag Oktober 2027 am 20. Mai 2027 zu früh, am 1. Juni rechtzeitig); ein
     Stichtag im Dezember 2026 endet mit April 2027. -/
@@ -916,6 +931,18 @@ theorem grenzen_der_uebergangsregel :
     fristgerecht2027 .z3PkwMotorrad ⟨2027, 10⟩ ⟨2027, 6, 1⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2026, 12⟩ ⟨2027, 4, 30⟩ = .ja ∧
     fristgerecht2027 .z3PkwMotorrad ⟨2026, 12⟩ ⟨2027, 5, 1⟩ = .nein := by
+  decide
+
+/-- Annahme 7 (Lesart): Ein Pkw mit Stichtag Februar 2028 darf nach dem Modell schon am 1. Oktober 2027 begutachtet werden
+    (vier Monate vorher, neue Fassung), am 30. September noch nicht, in beiden Lesarten des Satzes 1. Läse man „Begutachtung im Jahr 2027“ wörtlich
+    als jede Begutachtung im Kalenderjahr 2027, gälten dafür noch die alten Fristen (nur ein Monat vorher) und das
+    Ergebnis wäre `nein`; das Modell führt diese Lesart nicht. Ein Stichtag im Jänner 2028 am 1. Dezember 2027 ist
+    ebenso `ja`, im Juni 2028 am 1. Dezember 2027 (sechs Monate vorher) `nein`. -/
+theorem stichtag_2028_frueh :
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 10, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 2⟩ ⟨2027, 9, 30⟩ = .nein ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 1⟩ ⟨2027, 12, 1⟩ = .ja ∧
+    fristgerecht2027 .z3PkwMotorrad ⟨2028, 6⟩ ⟨2027, 12, 1⟩ = .nein := by
   decide
 
 end AustrianLawLean.KFG.Begutachtung
