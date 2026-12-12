@@ -1,9 +1,10 @@
 /-!
 # ÖH-Beitrag (§ 38 HSG 2014)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Abs 3 erneut gelesen am 12. Dezember 2026), Hochschülerinnen- und
-Hochschülerschaftsgesetz 2014, § 38 (`NOR40256629`). Abs 2 Satz 2 und Abs 3 lauten schon in der Fassung vom 1. Jänner 2015
-(`NOR40163340`, historisch) wörtlich gleich; Abs 2 Satz 1 verpflichtete damals die ÖH: „Die Österreichische
+Fassung: RIS, Hochschülerinnen- und Hochschülerschaftsgesetz 2014, § 38 (`NOR40256629`) in der Fassung BGBl. I
+Nr. 146/2023 (gültig ab 17. November 2023), gelesen am 4. Dezember 2026, Abs 3 erneut am 12. Dezember 2026. Abs 2 Satz 2
+und Abs 3 lauten schon in der Stammfassung (`NOR40163340`, historisch, gültig vom 1. Oktober 2014 bis 15. November 2016)
+wörtlich gleich; Abs 2 Satz 1 verpflichtete damals die ÖH: „Die Österreichische
 Hochschülerinnen- und Hochschülerschaft ist verpflichtet, von jedem ihrer ordentlichen Mitglieder einen
 Studierendenbeitrag einzuheben.“
 
@@ -62,7 +63,9 @@ eingehoben.“
 * **Der ÖH-Beitrag hängt nicht am Studienbeitrag (`oeh_unabhaengig`):** Auch wer vom Studienbeitrag
   befreit ist (Toleranzsemester, Studienbeihilfe), zahlt den ÖH-Beitrag, solange keine Hochschulvertretung
   ihn ermäßigt oder erlässt. Der Studienbeitragserlass nach § 92 UG erfasst ihn nicht
-  (siehe `UG/Studienbeitrag.lean`).
+  (siehe `UG/Studienbeitrag.lean`). Ausgewiesen: Das folgt aus der Definition `pflicht`, die außer dem Betrag und der
+  Befreiung keine Eingaben hat; dass Studienbeitrag, Beihilfe und Studiendauer keine Rolle spielen, ist eine Aussage über den
+  Wortlaut von Abs 2 und 5 (sie nennen nichts davon), nicht über weitere Eingaben des Modells.
 * **Aufrunden auf halbe Euro (`valorisiert_nie_kleiner`):** Die jährliche Anpassung kann den Beitrag
   nie senken, solange die Steigerungsrate nicht negativ ist.
 * **Das Aufrunden ist genau (`aufHalbeEuro_vielfaches`, `aufHalbeEuro_mindestens`, `aufHalbeEuro_hoechstens`,
@@ -81,6 +84,10 @@ eingehoben.“
   (`kette_weicht_ab`). Das ist eine Anwendung auf veröffentlichte Zahlen, keine Entscheidung über die Lesart. Dass die 70 Cent
   zu dem Betrag nach Abs 3 hinzukommen und nicht in ihm stecken, ist eine Annahme (24,70 Euro sind kein Vielfaches von
   50 Cent, 24,00 Euro sind eines); das BVwG nennt die ganzen 24,70 Euro den „Studierendenbeitrag nach dem HSG 2014“.
+  **Gegenlesart:** Wären die ganzen 24,70 Euro der Betrag nach Abs 3, passte keine der beiden Lesarten (vom Ausgangswert
+  24,00, als Kette 26,00 Euro), und 24,70 Euro wären auch kein auf halbe Euro aufgerundeter Betrag. Der Befund hängt also an
+  der Annahme zu den 70 Cent; für 26,20 Euro stützt sie die Seite der ÖH-Bundesvertretung („70 Cent für die ÖH-Unfall- und
+  Haftpflichtversicherung“), für 24,70 Euro ist sie nicht eigens belegt.
 
 **Annahmen:** (1) Der tatsächliche Betrag ist ein Parameter. Der Betrag ergibt sich aus 18 Euro
 (Ausgangswert Juni 2014) und der jährlich bekannt gegebenen Anpassung; die Höhe für das Studienjahr
@@ -99,12 +106,16 @@ j - 1 (Abs 3 Satz 2 und 5: Bekanntgabe bis 1. Mai j, „Juni des vorangegangenen
 
 * Sonderbeiträge (Abs 6), Weiterleitung der Beiträge (Abs 4 Satz 2 bis 4), Verteilung (§ 39), die
   Versicherung der Studierenden und alle anderen Teile des HSG 2014 (Organisation, Wahlen).
+* Wer ordentliches Mitglied der ÖH ist (Abs 2): Das Modell setzt die Mitgliedschaft voraus.
+* Eine **Ermäßigung** nach Abs 5 ist keine Befreiung: Dann ist der ermäßigte Betrag zu entrichten. Das Modell bildet sie
+  nur so ab, dass der ermäßigte Betrag als `betrag` an `pflicht` übergeben wird (ohne Befreiung); wie hoch sie ist, richtet
+  sich nach den Richtlinien der Bundesvertretung und ist nicht modelliert.
 * Der Studierendenbeitrag an Fachhochschulen und Privatuniversitäten (nur der Wortlaut für alle
   ordentlichen Mitglieder; das Modell nimmt keine Unterscheidung vor).
 * Die Bekanntgabe nach Abs 3 Satz 5 selbst (Form, Frist 1. Mai) und eine auf eine Nachkommastelle
   verlautbarte Steigerungsrate (Annahme 3); die Indexwerte nach 2025 (`vpiJuni` ist dort `none`).
-* Die Versicherung der Studierenden: § 38 nennt die 70 Cent nicht; ob sie etwa als Sonderbeitrag nach Abs 6
-  eingehoben werden, ist nicht geprüft. Das Modell nimmt sie nur als Zuschlag zum Betrag nach Abs 3, um die
+* Die Versicherung der Studierenden: § 38 nennt die 70 Cent nicht ausdrücklich; ob sie zum Studierendenbeitrag
+  gehören oder etwa als Sonderbeitrag nach Abs 6 eingehoben werden, ist nicht geprüft. Das Modell nimmt sie nur als Zuschlag zum Betrag nach Abs 3, um die
   veröffentlichten Beträge zu vergleichen (`versicherungCent`).
 * Ein sinkender Index: Beide Lesarten rechnen dann mit dem Verhältnis nach unten; ob der Beitrag nach dem Wortlaut
   „erhöht sich“ überhaupt sinken kann, ist nicht modelliert (`valorisiert` kennt nur eine Rate ab 0).
@@ -123,8 +134,8 @@ def aufHalbeEuroAufrunden (tausendstelCent : Nat) : Nat :=
   (tausendstelCent + 49999) / 50000 * 50
 
 /-- § 38 Abs 3: Anpassung des Beitrags (in Cent) um die Steigerungsrate `promille` (zum Beispiel
-    35 für 3,5 %), aufgerundet auf halbe oder ganze Euro. Kettenrechnung vom Vorjahresbetrag
-    (Lesart). -/
+    35 für 3,5 %), aufgerundet auf halbe oder ganze Euro. Ein Schritt der Kettenrechnung vom
+    Vorjahresbetrag (Lesart; die ganze Kette ist `ketteLesart`). -/
 def valorisiert (beitragCent promille : Nat) : Nat :=
   aufHalbeEuroAufrunden (beitragCent * (1000 + promille))
 
@@ -148,15 +159,16 @@ theorem valorisiert_nie_kleiner (b p : Nat) : b ≤ valorisiert b p := by
 
 /-- Ergebnis für ein Semester: zu zahlender ÖH-Beitrag. -/
 inductive Pflicht where
-  /-- Ermäßigung oder Befreiung durch die Hochschulvertretung nach § 38 Abs 5 (Parameter). -/
+  /-- Befreiung durch die Hochschulvertretung nach § 38 Abs 5 (Parameter). Eine bloße Ermäßigung ist keine Befreiung: dann
+      ist der ermäßigte Betrag zu entrichten (`zuZahlen`, siehe `pflicht`). -/
   | befreit
   /-- Beitrag in Cent. -/
   | zuZahlen (cent : Nat)
   deriving DecidableEq, Repr
 
-/-- § 38 Abs 2 und 5: Jedes ordentliche Mitglied zahlt, außer die Hochschulvertretung hat den
-    Beitrag ermäßigt oder erlassen. `betrag` ist der für das Semester bekannt gegebene Beitrag (siehe
-    `valorisiert`). -/
+/-- § 38 Abs 2 und 5: Jedes ordentliche Mitglied zahlt, außer die Hochschulvertretung hat es von der
+    Bezahlung befreit. `betrag` ist der für das Semester bekannt gegebene Beitrag (siehe `valorisiert`), nach einer
+    Ermäßigung (Abs 5) der ermäßigte Betrag; eine Ermäßigung setzt `befreitVonHochschulvertretung` nicht. -/
 def pflicht (betrag : Nat) (befreitVonHochschulvertretung : Bool) : Pflicht :=
   if befreitVonHochschulvertretung then .befreit else .zuZahlen betrag
 
@@ -174,15 +186,25 @@ example :
     vorausgesetztErfuellt .befreit false = true := by
   decide
 
-/-- Befund: Ohne Befreiung der Hochschulvertretung ist der ÖH-Beitrag immer zu zahlen, unabhängig
-    von Studienbeitrag, Studienbeihilfe oder Studiendauer. -/
+/-- Beispiel zu § 38 Abs 4 und 5: Nach einer Ermäßigung auf die Hälfte von 25,50 Euro sind 12,75 Euro zu zahlen;
+    ohne Zahlung ist die Voraussetzung nicht erfüllt, anders als nach einer Befreiung. -/
+example :
+    pflicht 1275 false = .zuZahlen 1275 ∧
+    vorausgesetztErfuellt (pflicht 1275 false) false = false ∧
+    vorausgesetztErfuellt (pflicht 1275 false) true = true ∧
+    vorausgesetztErfuellt (pflicht 2550 true) false = true := by
+  decide
+
+/-- Ausgewiesen (folgt unmittelbar aus `pflicht`): Ohne Befreiung der Hochschulvertretung ist der ÖH-Beitrag
+    immer zu zahlen; `pflicht` hat keine Eingabe für Studienbeitrag, Studienbeihilfe oder Studiendauer, weil Abs 2
+    und 5 keine solche Voraussetzung nennen. -/
 theorem oeh_unabhaengig (betrag : Nat) :
     pflicht betrag false = .zuZahlen betrag := by
   simp [pflicht]
 
 /-! ## Anpassung nach § 38 Abs 3: Aufrunden und die zwei Lesarten -/
 
-/-- § 38 Abs 3 Satz 3: „auf halbe oder ganze Euro aufzurunden“, für einen Betrag, der als Bruch
+/-- § 38 Abs 3 Satz 3 (`NOR40256629`): „auf halbe oder ganze Euro aufzurunden“, für einen Betrag, der als Bruch
     `zaehler / nenner` Cent gegeben ist: das kleinste Vielfache von 50 Cent, das mindestens so groß ist
     (`aufHalbeEuro_mindestens`, `aufHalbeEuro_hoechstens`). Für `nenner = 0` ist das Ergebnis 0 (kein
     Fall des Gesetzes). -/
@@ -258,7 +280,7 @@ def kette : Nat → Nat → List Nat → Nat
   | b, _, [] => b
   | b, vAlt, v :: vs => kette (aufHalbeEuro (b * v) vAlt) v vs
 
-/-- Lesart „Kette“ (§ 38 Abs 3 Satz 1, „erhöht sich je Studienjahr“): von 18 Euro und dem Ausgangswert
+/-- Lesart „Kette“ (§ 38 Abs 3 Satz 1, `NOR40256629`, „erhöht sich je Studienjahr“): von 18 Euro und dem Ausgangswert
     basisVpi aus Jahr für Jahr mit der Reihe der Indexwerte für Juni, jedes Jahr aufgerundet. Das ist
     dieselbe Rechnung wie `valorisiert`, nur mit dem Indexverhältnis statt einer Rate in Promille; anders als
     `valorisiert` rechnet sie bei sinkendem Index auch nach unten (siehe Nicht modelliert). -/
@@ -311,8 +333,8 @@ theorem kette_nie_unter_ausgangswert (basis : Nat) (reihe : List Nat) (hb : 0 < 
 theorem eine_anpassung_gleich (basis v : Nat) :
     ketteLesart basis [v] = ausgangswertLesart basis v := rfl
 
-/-- Die Rechnung vom Ausgangswert steigt nie, wenn der Index sinkt: Ein höherer Index ergibt
-    mindestens denselben Beitrag. -/
+/-- Die Rechnung vom Ausgangswert ist monoton im Index: Ein höherer Index ergibt mindestens denselben
+    Beitrag. -/
 theorem ausgangswert_monoton (basis v w : Nat) (hb : 0 < basis) (h : v ≤ w) :
     ausgangswertLesart basis v ≤ ausgangswertLesart basis w := by
   unfold ausgangswertLesart
@@ -360,10 +382,12 @@ theorem nicht_erfasst_grenze :
     70 Cent je Semester (ÖH und oesterreich.gv.at, siehe Dateikopf; § 38 nennt sie nicht). -/
 def versicherungCent : Nat := 70
 
-/-- Veröffentlichte ÖH-Beiträge je Semester in Cent, einschließlich der 70 Cent Versicherung, für das
+/-- Veröffentlichte ÖH-Beiträge je Semester in Cent, wie sie die Quellen als ganzen Betrag nennen, für das
     Studienjahr, das im Herbst `j` beginnt: 2024/25 24,70 Euro (BVwG W227 2320770-1 für das
-    Sommersemester 2025), 2026/27 26,20 Euro (Universität Graz, Nachricht vom 7. 4. 2026: ab dem
-    Wintersemester 2026/27; die Seite der ÖH-Bundesvertretung nennt denselben Betrag ohne Studienjahr). Andere Jahre:
+    Sommersemester 2025, dort der ganze Betrag als „Studierendenbeitrag nach dem HSG 2014“), 2026/27 26,20 Euro
+    (ÖH-Bundesvertretung, Seite „ÖH-Beitrag“, mit dem Hinweis, dass davon 70 Cent für die Versicherung verwendet
+    werden, ohne Studienjahr; das Studienjahr nach der Nachricht der Universität Graz vom 7. 4. 2026: ab dem
+    Wintersemester 2026/27). Dass die 70 Cent auch in den 24,70 Euro stecken, ist Annahme (Dateikopf, Gegenlesart). Andere Jahre:
     `none` (nicht erfasst). -/
 def veroeffentlicht : Nat → Option Nat
   | 2024 => some 2470
@@ -422,5 +446,19 @@ example :
     aufHalbeEuro (grundbetragCent * 1535) 1101 * 1101 < grundbetragCent * 1535 + 50 * 1101 ∧
     ¬ (grundbetragCent * 1535 ≤ 2500 * 1101) :=
   ⟨aufHalbeEuro_mindestens _ _ (by decide), aufHalbeEuro_knapp _ _ (by decide), by decide⟩
+
+/-- Beispiele zu `aufHalbeEuro_vielfaches`, `aufHalbeEuro_hoechstens`, `valorisiert_eq_aufHalbeEuro`,
+    `valorisiert_nie_kleiner` und `eine_anpassung_gleich`: 25,095… Euro werden 25,50 Euro, ein Vielfaches von 50 Cent und
+    höchstens 25,50 (das kleinste solche Vielfache); 18 Euro bei 3 % sind 19,00 Euro auf beiden Wegen und nicht weniger als
+    18 Euro; die erste Anpassung mit Juni 2015 (111,2) ergibt in beiden Lesarten 18,50 Euro. -/
+example :
+    aufHalbeEuro (grundbetragCent * 1535) 1101 = 2550 ∧
+    aufHalbeEuro (grundbetragCent * 1535) 1101 % 50 = 0 ∧
+    aufHalbeEuro (grundbetragCent * 1535) 1101 ≤ 2550 ∧
+    valorisiert 1800 30 = aufHalbeEuro (1800 * 1030) 1000 ∧ valorisiert 1800 30 = 1900 ∧
+    1800 ≤ valorisiert 1800 30 ∧
+    ketteLesart vpiJuni2014 [1112] = 1850 ∧ ketteLesart vpiJuni2014 [1112] = ausgangswertLesart vpiJuni2014 1112 :=
+  ⟨by decide, aufHalbeEuro_vielfaches _ _, aufHalbeEuro_hoechstens _ _ _ (by decide) (by decide),
+   valorisiert_eq_aufHalbeEuro _ _, by decide, valorisiert_nie_kleiner _ _, by decide, eine_anpassung_gleich _ _⟩
 
 end AustrianLawLean.HSG.Beitrag
