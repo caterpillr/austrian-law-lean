@@ -91,7 +91,8 @@ prüfbar und aussagekräftig** ist:
    * Passende Fragen in `AustrianLawLean/Fragen.lean` (2–4 prägnante Alltagsfragen).
    * Wo sinnvoll: ein mehrgesetzlicher Prüfungsfall in `AustrianLawLean/Faelle/` oder eine
      zweistufige Dokumentenprüfung (Vollständigkeit + Rechtskonformität + Gegenbeispiele) in
-     `AustrianLawLean/Pruefungen/`.
+     `AustrianLawLean/Pruefungen/`. Gibt ein Modul einen Prüfbericht als Text aus (`#eval IO.println (bericht …)`), bekommt es
+     eine Seite „Ausprobieren“ (Abschnitt 3a unten).
    * Aktualisierung von `stand.json` (`normen`, `judikatur`, ggf. `abdeckung`), `AustrianLawLean.lean`,
      `site/module.md` (Tabelle der Module, Quelle der Seite „Inhalt“), `PLAN.md` und `site/befunde.md`.
 3. **Archivierung erledigter Ringe in `plan-archiv/` (seit 11. 12. 2026):**
@@ -196,8 +197,23 @@ prüfbar und aussagekräftig** ist:
    verify/check_sources.sh   # auch das Kernlogik-Gate (3.2); nach einem Abbau: python3 verify/kernlogik.py --aktualisieren
    tools/begrenzt.sh lake env lean verify/Axioms.lean
    python3 verify/test_ris.py
+   verify/check_snapshots.sh   # Ausgaben der Prüfungsseiten (3a) gegen verify/snapshots/pruefungen/; nach gewollter Änderung: --aktualisieren
    verify/check_links.sh   # baut die Webseite und löst jeden Namen im Text gegen die API auf
    ```
+   **3a. Prüfungsseiten mit echter Ausgabe (seit 12. 12. 2026):** Jede Seite unter „Ausprobieren“ (`ausprobieren/<name>.html`) steht
+   in `site/pruefungen.json` (Name, Prüfungsnummer, Lean-Datei, Definitionen, Überschriften der Berichte); Gerüst
+   `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`. Die Eingabe liest `site/build.py` aus der Lean-Datei, die Ausgabe
+   erzeugt `tools/pruefungen_ausgaben.sh VERZEICHNIS` (`lake env lean <Datei>`, über `tools/begrenzt.sh`) bei jedem Bau neu
+   (`build.py --ausprobieren VERZEICHNIS`; lokal und in `docs.yml` derselbe Aufruf). `verify/check_snapshots.sh` vergleicht die
+   Ausgabe mit dem eingecheckten Schnappschuss `verify/snapshots/pruefungen/<name>.txt` und bricht mit einem Unterschied ab. Ändert
+   sich ein Bericht gewollt (neue Fassung, anderer Text, geänderte Beispiele), `verify/check_snapshots.sh --aktualisieren` aufrufen,
+   den Unterschied ansehen und den Schnappschuss mitcommitten. Die Ausgabe muss deterministisch sein (keine Zeiten, keine absoluten
+   Pfade). Eine neue Prüfung mit Bericht: Eintrag in `site/pruefungen.json`, Textdatei, `--aktualisieren`. Der Text des Dokuments
+   (`formularText`) und der Lean-Wert sind von Hand abgeglichen; kein Satz hält fest, dass beide dasselbe sagen. Wer einen ändert, liest den
+   anderen nach (Tatsachen wie „nicht nachträglich genehmigt“ gehören in den Text, wenn der Wert sie setzt). In den Textdateien der Seiten
+   stehen Zahlen und Daten nur, wo ein Satz sie beweist (etwa `beispiel_entwurf_maengel`); was nur die Ausgabe zeigt, wird in der Prosa
+   nicht wiederholt, damit sie nach einem `--aktualisieren` nicht veraltet.
+   Jede Art von Mangel soll in mindestens einem Bericht der Seite vorkommen (sonst fängt der Schnappschuss ihren Text nicht).
    **RIS-Abgleich (`python3 tools/ris.py stand`):** Sparsam, **höchstens einmal pro Sitzung** (nicht
    vor jedem Commit); `stand` gruppiert Normen pro Gesetz, um die Abfragen an das RIS gering zu halten,
    und muss am Ende der Sitzung `0 offen.` melden.

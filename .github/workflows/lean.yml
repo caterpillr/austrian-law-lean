@@ -22,6 +22,12 @@ jobs:
         run: lake env lean verify/Axioms.lean
       - name: Offline-Tests für RIS-Werkzeug und stand.json
         run: python3 verify/test_ris.py -v
+      - name: Ausgaben der Prüfungsseiten gegen die Schnappschüsse prüfen (verify/snapshots/pruefungen)
+        env:
+          # Ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher); eine kleine Grenze lässt Lean
+          # keine Threads anlegen. Auf dem Runner genügt eine große Grenze.
+          BEGRENZT_MAX: 64G
+        run: verify/check_snapshots.sh
       - name: Verweise der Webseite auf die API prüfen (jeder Name im Text existiert)
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0

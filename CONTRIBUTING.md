@@ -37,8 +37,13 @@ lake build AustrianLawLean --wfail
 verify/check_sources.sh
 lake env lean verify/Axioms.lean
 python3 verify/test_ris.py
+verify/check_snapshots.sh
 verify/check_links.sh
 ```
+
+`verify/check_snapshots.sh` vergleicht die Ausgaben der Prüfungsseiten unter „Ausprobieren“ mit `verify/snapshots/pruefungen/`. Ändert ein PR
+den Text eines Prüfberichts gewollt, bricht der Test mit einem Unterschied ab; dann `verify/check_snapshots.sh --aktualisieren`
+aufrufen, den Unterschied ansehen und die geänderten Schnappschüsse mitcommitten (`AGENTS.md`, Abschnitt 3a).
 
 `verify/check_sources.sh` prüft auch die Kernlogik-Regeln aus `AGENTS.md` (Abschnitt 3.2): keine stille Wertung als
 Voreinstellung (`: Wertung := .ja`/`.nein` ist ein Fehler, `.offen` ist erlaubt) und keine neuen stillen
