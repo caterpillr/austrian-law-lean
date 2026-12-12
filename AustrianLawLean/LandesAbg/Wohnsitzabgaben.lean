@@ -513,6 +513,11 @@ theorem stufe_le_laenge (gs : List Nat) (n : Nat) : stufe gs n ≤ gs.length := 
   | nil => simp [stufe_nil]
   | cons g gs ih => rw [stufe_cons]; simp; split <;> omega
 
+/-- Beispiel zu `stufe_mono` und `stufe_le_laenge`: 100 m² liegen in Tirol nicht in einer höheren Stufe als 160 m², und auch
+    500 m² liegen in Salzburg nicht hinter der letzten Zeile der Tabelle. -/
+example : stufe tirolGrenzen 100 ≤ stufe tirolGrenzen 160 ∧ stufe sbgGrenzen 500 ≤ sbgGrenzen.length :=
+  ⟨stufe_mono tirolGrenzen (by decide), stufe_le_laenge sbgGrenzen 500⟩
+
 /-- **Äquivalenz mit § 4 Abs 3 lit a bis g TFLAG** (und § 1 der Verordnung LGBl. Nr. 85/2025, gleiche Grenzen): „a) bis 30 m 2“,
     „b) von mehr als 30 m 2 bis 60 m 2“, … „g) von mehr als 250 m 2“. Für jede Nutzfläche `n` ergibt die Zählung `stufe` die Stufe
     der Tabelle (0 für lit a, 6 für lit g); die Grenzwerte 30, 60, 90, 150, 200 und 250 m² gehören jeweils zur unteren Stufe. -/
@@ -551,6 +556,17 @@ theorem ktn_stufen (n : Nat) :
   by_cases h1 : 30 < n <;> by_cases h2 : 60 < n <;> by_cases h3 : 90 < n <;>
     simp only [h1, h2, h3, ↓reduceIte] <;>
     refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> first | trivial | omega
+
+/-- Beispiele zu `tirol_stufen`, `sbg_stufen` und `ktn_stufen` an den Grenzen: 30 m² in Tirol lit a, 31 m² lit b, 251 m² lit g;
+    40 m² in Salzburg in der ersten Zeile, 41 m² in der zweiten, 221 m² in der letzten; 90 m² in Kärnten lit c, 91 m² lit d. -/
+example : stufe tirolGrenzen 30 = 0 ∧ stufe tirolGrenzen 31 = 1 ∧ stufe tirolGrenzen 251 = 6 ∧
+    stufe sbgGrenzen 40 = 0 ∧ stufe sbgGrenzen 41 = 1 ∧ stufe sbgGrenzen 221 = 7 ∧
+    stufe ktnGrenzen 90 = 2 ∧ stufe ktnGrenzen 91 = 3 :=
+  ⟨(tirol_stufen 30).1 (by decide), (tirol_stufen 31).2.1 (by decide) (by decide),
+    (tirol_stufen 251).2.2.2.2.2.2 (by decide),
+    (sbg_stufen 40).1 (by decide), (sbg_stufen 41).2.1 (by decide) (by decide),
+    (sbg_stufen 221).2.2.2.2.2.2.2 (by decide),
+    (ktn_stufen 90).2.2.1 (by decide) (by decide), (ktn_stufen 91).2.2.2 (by decide)⟩
 
 /-- Tirol, geltende Höchstbeträge (Verordnung LGBl. Nr. 85/2025), **beide Seiten jeder Stufengrenze**: 60 und 61 m², 90 und
     91 m², 150 und 151 m², 200 und 201 m², 250 und 251 m² (30 und 31 m²: `tirol_staffel`, `tirol_pruefung`). -/
@@ -629,6 +645,11 @@ theorem ktn_listen_aufsteigend :
     (∀ i, i < 4 → ∀ j, j < 4 → i ≤ j → wert ktnGeltend2026 i ≤ wert ktnGeltend2026 j) ∧
     (∀ i, i < 4 → ∀ j, j < 4 → i ≤ j → wert ktn2027 i ≤ wert ktn2027 j) := by
   decide
+
+/-- Beispiel zu `wert_stufe_mono` mit `tirol_listen_aufsteigend`: Der geltende Tiroler Höchstbetrag für 45 m² ist nicht höher als
+    der für 160 m². -/
+example : wert tirolMaxGeltend (stufe tirolGrenzen 45) ≤ wert tirolMaxGeltend (stufe tirolGrenzen 160) :=
+  wert_stufe_mono tirolGrenzen tirolMaxGeltend tirol_listen_aufsteigend.2.2 (by decide)
 
 /-- **Befund (alle Länder mit gelesenem Rahmen): Eine größere Wohnung hat nie einen niedrigeren Rahmen.** Für jedes Land, jede Art,
     jede Fassung, Grundbetrag wie geltenden Wert und jede Wohnung: Ergibt das Modell für die Wohnung und für dieselbe Wohnung mit
@@ -710,6 +731,15 @@ theorem min_null_ausser_tirol (l : Land) (a : Art) (f : Fassung) (s : Stufe) (w 
     (try (by_cases hb : b = 0 <;> simp [hb] at hr)) <;>
     (try simp at hr) <;> (try simp at hl) <;> (try (cases hr; rfl)) <;> (try (obtain ⟨_, rfl⟩ := hr; rfl))
 
+/-- Beispiele zu `rahmen_unabhaengig_von_flaeche` und `min_null_ausser_tirol`: Salzburg ab 2027 liefert für 100 m² einen Rahmen
+    (bis 1.103 Euro), also auch für 500 m²; sein Mindestbetrag ist null. -/
+example : ∃ r', rahmen .salzburg .zweitwohnsitz .ab2027 .geltend ⟨500, 12, false, .c, 0⟩ = .rahmen r' :=
+  rahmen_unabhaengig_von_flaeche .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 500
+    (r := ⟨0, 110300⟩) (by decide)
+
+example : (⟨0, 110300⟩ : Rahmen).min = 0 :=
+  min_null_ausser_tirol .salzburg .zweitwohnsitz .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ (by decide) (by decide)
+
 /-- **Befund: Ein Jahresbetrag, der für eine Wohnung im Rahmen liegt, liegt es auch für jede größere, außer in Tirol.** Für jedes
     Land und jede Art außer der Tiroler Freizeitwohnsitzabgabe, jede Fassung und Stufe: Liegt `betrag` für die Wohnung im Rahmen,
     dann auch für dieselbe Wohnung mit größerer Nutzfläche. Grund: Dort gibt es keinen Mindestbetrag, und der Höchstbetrag fällt nie
@@ -765,6 +795,10 @@ theorem vbg_deckel_150 (a : Art) (f : Fassung) (n mo b : Nat) (nb : Bool) (k : K
   cases k <;> refine ⟨rfl, ?_⟩ <;> simp only [rahmen, vbgJeQm, vbgJahr] <;>
     congr 2 <;> simp only [Nat.min_def] <;> split <;> split <;> omega
 
+/-- Beispiel zu `vbg_deckel_150`: Für 200 m² in Kategorie a ist der Höchstbetrag 18,50 Euro mal 150, also 2.775 Euro. -/
+example : rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ :=
+  (vbg_deckel_150 .zweitwohnsitz .stichtag2026 200 12 0 false .a).2
+
 /-- Vorarlberg, beide Seiten der 150 m² in jeder Kategorie: bei 149 m² liegt der Höchstbetrag unter dem Jahreshöchstbetrag
     (2.756,50, 2.100,90 und 1.221,80 Euro), bei 150 m² ist er zugleich Flächenbetrag und Jahreshöchstbetrag, bei 151 m² bleibt er
     gleich (statt 2.793,50, 2.129,10 oder 1.238,20 Euro nach dem Satz je m²). -/
@@ -813,6 +847,12 @@ theorem tirol_vo_faktor_eindeutig (p : Nat)
     (h1 : anpassenEuro 28000 p 1000 = 30900) (h2 : anpassenEuro 56000 p 1000 = 61700) : p = 1102 := by
   unfold anpassenEuro at h1 h2; omega
 
+/-- Beispiel zu `tirol_vo_faktor_eindeutig`: Die Annahmen sind mit 1,102 erfüllt; eine Erhöhung um genau 10 % (1,100) trifft die
+    ersten beiden Stufen nicht zugleich. -/
+example : (anpassenEuro 28000 1102 1000 = 30900 ∧ anpassenEuro 56000 1102 1000 = 61700) ∧
+    ¬ (anpassenEuro 28000 1100 1000 = 30900 ∧ anpassenEuro 56000 1100 1000 = 61700) :=
+  ⟨by decide, fun ⟨h1, h2⟩ => absurd (tirol_vo_faktor_eindeutig 1100 h1 h2) (by decide)⟩
+
 /-- Tirol, beide Seiten des Faktors: 1,101 und 1,103 treffen die Verordnung nicht (560 Euro würden 617 bzw. 618 Euro, 280 Euro
     würden 308 bzw. 309 Euro; schon eine Stufe weicht ab). -/
 theorem tirol_vo_faktor_nachbarn :
@@ -838,6 +878,11 @@ theorem sbg_vo_faktor_eindeutig (p : Nat)
     (h1 : anpassenEuro 105000 p 10000 = 110300) (h2 : anpassenEuro 262500 p 10000 = 275600) : p = 10500 := by
   unfold anpassenEuro at h1 h2; omega
 
+/-- Beispiel zu `sbg_vo_faktor_eindeutig`: Die Annahmen sind mit 1,0500 erfüllt; 1,0400 trifft die beiden Zeilen nicht zugleich. -/
+example : (anpassenEuro 105000 10500 10000 = 110300 ∧ anpassenEuro 262500 10500 10000 = 275600) ∧
+    ¬ (anpassenEuro 105000 10400 10000 = 110300 ∧ anpassenEuro 262500 10400 10000 = 275600) :=
+  ⟨by decide, fun ⟨h1, h2⟩ => absurd (sbg_vo_faktor_eindeutig 10400 h1 h2) (by decide)⟩
+
 /-- **Befund (Salzburg ab 2027): Weil jede Spalte für sich gerundet wird, weicht der Neubaubetrag vom Doppelten des Betrags für
     sonstige Wohnungen um bis zu einen Euro ab, in beide Richtungen.** In jeder Zeile liegt der Unterschied bei höchstens 100 Cent;
     bei 70 bis 100 m² ist der Neubaubetrag um einen Euro niedriger (2.205 statt 2.206 Euro, `sbg_neubau_2027_nicht_doppelt`), bei
@@ -861,6 +906,12 @@ theorem ktn_vo_faktor :
 theorem ktn_vo_faktor_eindeutig (p : Nat)
     (h3 : anpassenZehnCentKtn 3500 p 1000 = 4130) (h4 : anpassenZehnCentKtn 5500 p 1000 = 6480) : p = 1179 := by
   unfold anpassenZehnCentKtn at h3 h4; omega
+
+/-- Beispiel zu `ktn_vo_faktor_eindeutig`: Die Annahmen sind mit 1,179 erfüllt; 1,180 trifft die dritte und vierte Stufe nicht
+    zugleich. -/
+example : (anpassenZehnCentKtn 3500 1179 1000 = 4130 ∧ anpassenZehnCentKtn 5500 1179 1000 = 6480) ∧
+    ¬ (anpassenZehnCentKtn 3500 1180 1000 = 4130 ∧ anpassenZehnCentKtn 5500 1180 1000 = 6480) :=
+  ⟨by decide, fun ⟨h3, h4⟩ => absurd (ktn_vo_faktor_eindeutig 1180 h3 h4) (by decide)⟩
 
 /-- Die Rundungsregel des § 7 Abs 3 K-ZWAG an ihrer Grenze (Lesart): Ein Rest von genau 5 Cent wird abgerundet (41,25 → 41,20
     Euro), 6 Cent werden aufgerundet (41,26 → 41,30 Euro), 4 Cent abgerundet. Anders der Wortlaut des § 8 Abs 2 K-ZWAG 2027 für die
