@@ -12,40 +12,48 @@ Monaten nach Zuweisung“, „innerhalb von acht Wochen nach der Übergabe“), 
 überreicht“), § 24 Abs 2 („nach weiteren vier Monaten“), § 33 Abs 6 („binnen vier Wochen“, „innerhalb weiterer vier Wochen“), § 46
 Abs 2 („binnen zwei Wochen“) und § 107 (Hemmung durch die tagungsfreie Zeit).
 
-## Was bewiesen ist (alle Aussagen mit `∀`, jede mit einem `example` an Daten)
+## Was bewiesen ist (Aussagen mit `∀`; die Beispiele stehen bei den Sätzen oder in den Fragen)
 
 * **Hemmung (§ 107, Lesart des Moduls `Fristen`):** `endeMitHemmung` ist ohne tagungsfreie Zeit die Monatsfrist
   (`endeMitHemmung_ohne_pause`), liegt nie vor dem rechnerischen Ende (`endeMitHemmung_nicht_frueher`) und fällt nie in die
-  tagungsfreie Zeit, **solange die Zählgrenze von 800 Tagen nicht erreicht ist** (`ende_nie_in_der_pause`). Dass diese Grenze eine
-  Grenze des Modells ist und nicht des Gesetzes, zeigt `deckel_beispiel`: Ist jeder Tag tagungsfrei, bleibt das Ergebnis ein
-  tagungsfreier Tag.
+  tagungsfreie Zeit, **solange die Zählgrenze von 800 Schritten nicht erreicht ist** (`ende_nie_in_der_pause` für Fristen in Tagen,
+  `ende_monate_nie_in_der_pause` für Fristen von 1 bis 25 Monaten). Gezählt werden alle Schritte, die gezählten und die tagungsfreien
+  Tage zusammen. Dass diese Grenze eine Grenze des Modells ist und nicht des Gesetzes, zeigen `deckel_beispiel` (jeder Tag
+  tagungsfrei) und `deckel_mit_sommerpause` (die Sommerpause des Beispiels mit 61 Tagen und 25 Monate Frist).
 * **Verlangen nach § 26 Abs 7:** der erste Tag, an dem verlangt werden kann, ist für jede Zuweisung und für jede tagungsfreie Zeit der
   Tag nach dem Ende der (gehemmten) Sechsmonatsfrist (`vorberatung_erster_tag`); die Hemmung verschiebt das Verlangen nie nach vorn
   (`verlangbar_mit_hemmung_ohne_hemmung`).
 * **Verlangen nach § 26 Abs 8:** `berichtsverlangenZulaessig` ist genau dann wahr, wenn alle drei Voraussetzungen erfüllt sind
-  (`berichtsverlangen_gdw`); der letzte rechtzeitige Tag ist für jede Zuweisung der Tag gleicher Benennung nach sechs Monaten
+  (`berichtsverlangen_gdw`, nur die Auflösung der Definition); der letzte rechtzeitige Tag ist für jede Zuweisung der Tag gleicher Benennung nach sechs Monaten
   (`berichtsverlangen_letzter_tag`).
-* **Wochenfristen:** vier, acht und zwei Wochen enden auf denselben Wochentag wie der Anfangstag (`wochenfrist_wochentag`), ihre
-  Länge in Tagen steht fest (`ua_fristen_laenge`).
-* **Volksbegehren (§ 24 Abs 2):** die zweistufige Rechnung (ein Monat, dann vier weitere) endet nie später und höchstens zwei Tage
-  früher als eine Gesamtfrist von fünf Monaten (`zweistufig_hoechstens_zwei_tage`). Das ersetzt die Aussage „höchstens zwei Tage“ im
-  Kommentar zu `zweistufig_gegen_fuenf_monate` (Einzelfall) durch einen Beweis. Beide Rechnungen sind Lesarten (siehe `Fristen`).
+* **Wochenfristen ohne Hemmung:** vier, acht und zwei Wochen enden auf denselben Wochentag wie der Anfangstag
+  (`wochenfrist_wochentag`), ihre Länge in Tagen steht fest. Für die acht Wochen des § 26 Abs 7 gilt das nur in der Rechnung ohne
+  § 107 (`vorberatungSpaetestens`); mit der Hemmung (`vorberatungSpaetestensGehemmt`, Lesart) nicht (`hemmung_wochentag_beispiel`).
+* **Volksbegehren (§ 24 Abs 2), Rechnung ohne § 107:** die zweistufige Rechnung (ein Monat, dann vier weitere) endet nie später und
+  höchstens zwei Tage früher als eine Gesamtfrist von fünf Monaten (`zweistufig_hoechstens_zwei_tage`). Das ersetzt die Aussage „höchstens zwei Tage“ im
+  Kommentar zu `zweistufig_gegen_fuenf_monate` (Einzelfall) durch einen Beweis. Beide Rechnungen sind Lesarten (siehe `Fristen`). Mit der
+  Hemmung nach § 107 (`volksbegehrenBerichtGehemmt`) gilt das nicht: `zweistufig_gehemmt_spaeter` zeigt ein Datum, an dem die zweistufige
+  Rechnung einen Tag nach der Gesamtfrist von fünf Monaten (ebenfalls gehemmt) endet.
 
 ## Rechtsprechung
 
 Keine. Abfragen und Ergebnis stehen im Kopf von `GOGNR/Fristen.lean` (VfGH, 0 Treffer; Materialien ohne Aussage zur Hemmung). Die Sätze
-dieses Moduls sind Aussagen über das Modell (Rechnung mit Tageszahlen), keine Rechtsprechungssätze.
+dieses Moduls sind Aussagen über das Modell (Rechnung mit Tageszahlen), keine Rechtsprechungssätze. Im RIS gesucht wurde nur beim VfGH (0 Treffer), nicht bei anderen Gerichten.
 
 ## Befunde
 
 * **Die Hemmung kann eine Frist nur verlängern, nie verkürzen.** Für jede tagungsfreie Zeit `frei`, jedes gültige Anfangsdatum und
   jede Frist von höchstens 25 Monaten ist `Datum.plusMonate start monate` nie später als `endeMitHemmung frei start monate`
   (`endeMitHemmung_nicht_frueher`). Annahme: die Lesart des Moduls `Fristen` (die Tage der tagungsfreien Zeit zählen nicht mit).
-* **Das Modell hat eine Grenze, die das Gesetz nicht hat:** `zaehleBis` zählt höchstens 800 Tage. Bei einer tagungsfreien Zeit von
-  mehr als 800 Tagen liefert `endeMitHemmung` einen Tag mitten in der tagungsfreien Zeit (`deckel_beispiel`); in der Wirklichkeit des
-  GOG-NR (Tagung bis höchstens 15. Juli, § 46 Abs 1) kommt das nicht vor. Der Satz `ende_nie_in_der_pause` sagt genau das: außerhalb der
-  Grenze nie ein tagungsfreier Tag.
-* **Die „höchstens zwei Tage“ des Volksbegehrens stimmen für jedes Datum** (`zweistufig_hoechstens_zwei_tage`), nicht nur am 31. Jänner.
+* **Das Modell hat eine Grenze, die das Gesetz nicht hat:** `zaehleBis` macht höchstens 800 Schritte, und jeder Schritt ist ein Tag,
+  gezählt oder tagungsfrei. Schon bei einer Frist von 25 Monaten mit einer Pause von 61 Tagen kann die Grenze erreicht werden:
+  `endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25` liefert den 20. August 2029, einen Tag mitten in der Sommerpause des Beispiels und zu früh
+  (`deckel_mit_sommerpause`). Die Sätze `endeMitHemmung_nicht_frueher` und `ende_nie_in_der_pause` bleiben richtig, sie sagen es nur so:
+  „nie in der Pause“ gilt außerhalb der Grenze. Für die Fristen von sechs Monaten oder weniger, die das Modul `Fristen` in Beispielen
+  rechnet, liegt die Grenze bei normalen Pausen weit entfernt (im Beispiel 6 Monate + 61 Tage ≈ 250 Schritte).
+* **Die „höchstens zwei Tage“ des Volksbegehrens stimmen in der Rechnung ohne § 107 für jedes Datum** (`zweistufig_hoechstens_zwei_tage`), nicht
+  nur am 31. Jänner. Mit der Hemmung (Lesart des Moduls `Fristen`) kann die zweistufige Rechnung später enden als die Gesamtfrist
+  (`zweistufig_gehemmt_spaeter`).
 
 ## Nicht modelliert
 
@@ -240,7 +248,7 @@ theorem endeTageMitHemmung_nicht_frueher (frei : Datum → Bool) (start : Datum)
   omega
 
 /-- **Das Ende einer gehemmten Frist liegt nie in der tagungsfreien Zeit** (Fristen in Tagen, mindestens ein Tag), außer die
-    Zählgrenze von 800 Tagen ist verbraucht. Dass ein Frist*ende* in der tagungsfreien Zeit läge, wäre für die Hemmung des § 107 ein
+    Zählgrenze von 800 Schritten (gezählte und tagungsfreie Tage zusammen) ist verbraucht. Dass ein Frist*ende* in der tagungsfreien Zeit läge, wäre für die Hemmung des § 107 ein
     Widerspruch: Die Tage der tagungsfreien Zeit zählen nicht mit. -/
 theorem ende_nie_in_der_pause (frei : Datum → Bool) (start : Datum) (tage : Nat) (hs : Brauchbar start) (ht : 0 < tage)
     (hfrei : frei (endeTageMitHemmung frei start tage) = true) :
@@ -256,14 +264,23 @@ theorem ende_monate_nie_in_der_pause (frei : Datum → Bool) (start : Datum) (mo
   exact zaehleBis_frei_nur_am_deckel frei _ 800 start hs (by omega) hfrei
 
 /-- **Die Grenze des Modells:** Ist jeder Tag tagungsfrei, bleibt `endeTageMitHemmung` nach 800 Schritten mitten in der tagungsfreien
-    Zeit stehen (`ende_nie_in_der_pause` gilt nur außerhalb dieser Grenze). Die Sommerpause des Beispiels in `Fristen` (61 Tage) liegt
-    weit darunter. Aussage über das Modell, nicht über das Gesetz. -/
+    Zeit stehen (`ende_nie_in_der_pause` gilt nur außerhalb dieser Grenze). Aussage über das Modell, nicht über das Gesetz. -/
 theorem deckel_beispiel :
     endeTageMitHemmung (fun _ => true) ⟨2027, 3, 1⟩ 5 = Datum.plusTage ⟨2027, 3, 1⟩ 800 ∧
     Datum.toTag (endeTageMitHemmung (fun _ => true) ⟨2027, 3, 1⟩ 5) = Datum.toTag ⟨2027, 3, 1⟩ + 800 := by
   constructor
   · decide +kernel
   · decide +kernel
+
+/-- **Die Grenze liegt näher, als man denkt:** Mit der Sommerpause des Beispiels (61 Tage, Parameter) und 25 Monaten Frist ab 12. Juni
+    2027 zählt `endeMitHemmung` 800 Schritte und liefert den 20. August 2029, einen Tag in der Pause, genau 800 Tage nach dem Anfang
+    (`ende_monate_nie_in_der_pause` gilt dort nicht mehr: die Voraussetzung `frei ende = false` ist verletzt). Das Ergebnis ist zu
+    früh: Die richtige Hemmung läge später. Aussage über das Modell. -/
+theorem deckel_mit_sommerpause :
+    endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25 = ⟨2029, 8, 20⟩ ∧
+    sommerpause (endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25) = true ∧
+    Datum.toTag (endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 25) = Datum.toTag ⟨2027, 6, 12⟩ + 800 := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiele zu den Sätzen dieses Abschnitts (Daten aus `Fristen`): ohne Pause ist die Frist die Monatsfrist; mit der Sommerpause
     des Beispiels (Parameter) liegt das Ende nach dem rechnerischen Ende und selbst nicht in der Pause. -/
@@ -345,7 +362,8 @@ theorem berichtsverlangen_letzter_tag (zuweisung : Datum) (hz : Brauchbar zuweis
       omega
 
 /-- **Früher überreichen schadet nie:** Ist ein Berichtsverlangen an einem Tag zulässig, dann auch an jedem früheren Tag
-    (gültige Daten ab 2000), bei gleicher Zahl der Unterstützer. -/
+    (gültige Daten ab 2000), bei gleicher Zahl der Unterstützer. Grenze des Modells: `berichtsverlangenZulaessig` hat keine untere
+    Grenze, auch Tage vor der Zuweisung gelten als rechtzeitig. Beispiel: siehe `frage_berichtsverlangen_schalttag` (Fragen). -/
 theorem berichtsverlangen_frueher (zuweisung u u' : Datum) (n h : Nat) (hz : Brauchbar zuweisung) (hu : Brauchbar u)
     (hu' : Brauchbar u') (hle : Datum.toTag u' ≤ Datum.toTag u)
     (hzl : berichtsverlangenZulaessig zuweisung u n h = true) :
@@ -367,12 +385,13 @@ example :
 
 /-! ## Wochenfristen enden auf denselben Wochentag -/
 
-/-- **Wochenfristen (§ 26 Abs 7, § 33 Abs 6, § 46 Abs 2):** Für jedes Datum liegt das Ende der acht Wochen nach der Übergabe
+/-- **Wochenfristen ohne Hemmung (§ 26 Abs 7, § 33 Abs 6, § 46 Abs 2):** Für jedes Datum liegt das Ende der acht Wochen nach der Übergabe
     (`vorberatungSpaetestens`) genau 56 Tage danach, das Ende der vier Wochen für die Beratung des Geschäftsordnungsausschusses
     (`beratungBeginnSpaetestens`) 28 Tage, das Ende der weiteren vier Wochen (`berichtUASpaetestens`) 56 Tage nach der Zuweisung und
     das Ende der zwei Wochen für die außerordentliche Tagung (`ausserordentlicheTagungSpaetestens`) 14 Tage danach; alle enden auf
-    demselben Wochentag wie der Anfangstag. Das ist die Rechnung des Moduls `Fristen` (Wochen als Vielfache von sieben Tagen,
-    Lesart), nicht eine Aussage des Gesetzes über Wochentage. -/
+    demselben Wochentag wie der Anfangstag (kalendarisch nur für gültige Daten ab 2000 sinnvoll, siehe `Datum.toTag_plusTage`). Das ist die Rechnung des Moduls `Fristen` (Wochen als Vielfache von sieben Tagen,
+    Lesart), nicht eine Aussage des Gesetzes über Wochentage. Für die acht Wochen des § 26 Abs 7 gilt es nur ohne die Hemmung des § 107
+    (`hemmung_wochentag_beispiel`); § 33 Abs 6 und § 46 Abs 2 nennt § 107 nicht. -/
 theorem wochenfrist_wochentag (d : Datum) :
     (Datum.toTag (vorberatungSpaetestens d) = Datum.toTag d + 56 ∧
       Datum.wochentag (vorberatungSpaetestens d) = Datum.wochentag d) ∧
@@ -403,7 +422,7 @@ theorem tage_vier_monate_spaeter (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
   rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [Datum.tageImMonat] <;> (repeat' split) <;> omega
 
-/-- **„Nach weiteren vier Monaten“ (§ 24 Abs 2 Satz 2), zweistufig gegen fünf Monate, für jedes Datum:** Die zweistufige Rechnung
+/-- **„Nach weiteren vier Monaten“ (§ 24 Abs 2 Satz 2), zweistufig gegen fünf Monate, für jedes Datum, ohne Hemmung nach § 107:** Die zweistufige Rechnung
     des Modells (`volksbegehrenBerichtSpaetestens`: ein Monat, dann vier weitere, jeweils mit Klemmregel) endet nie nach einer
     Gesamtfrist von fünf Monaten ab Zuweisung (`Datum.plusMonate zuweisung 5`) und höchstens zwei Tage vor ihr. Beide Rechnungen sind
     Lesarten (das Gesetz sagt nur „nach weiteren vier Monaten“). -/
@@ -440,5 +459,23 @@ example :
     Datum.toTag (Datum.plusTage ⟨2027, 7, 20⟩ 56) ≤ Datum.toTag (vorberatungSpaetestensGehemmt sommerpause ⟨2027, 7, 20⟩) ∧
     vorberatungSpaetestensGehemmt sommerpause ⟨2027, 7, 20⟩ = ⟨2027, 11, 9⟩ := by
   refine ⟨?_, ?_⟩ <;> decide +kernel
+
+/-- **Grenze der Wochentags-Aussage:** Mit der Hemmung des § 107 (Lesart, Sommerpause des Beispiels als Parameter) endet die Frist von
+    acht Wochen nicht auf dem Wochentag der Übergabe: Übergabe am Samstag, 10. Juli 2027, Ende am Donnerstag, 4. November 2027
+    (Wochentag 3), ohne Hemmung am Samstag, 4. September 2027 (Wochentag 5). -/
+theorem hemmung_wochentag_beispiel :
+    Datum.wochentag ⟨2027, 7, 10⟩ = 5 ∧
+    Datum.wochentag (vorberatungSpaetestens ⟨2027, 7, 10⟩) = 5 ∧
+    vorberatungSpaetestensGehemmt sommerpause ⟨2027, 7, 10⟩ = ⟨2027, 11, 4⟩ ∧
+    Datum.wochentag (vorberatungSpaetestensGehemmt sommerpause ⟨2027, 7, 10⟩) = 3 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- **Grenze der Zwei-Tage-Aussage:** Mit der Hemmung des § 107 (Lesart, Sommerpause des Beispiels als Parameter) endet die zweistufige
+    Rechnung bei Zuweisung am 10. Juli 2027 am 10. Februar 2028, eine Gesamtfrist von fünf Monaten (ebenso gehemmt) am 9. Februar 2028:
+    einen Tag früher. `zweistufig_hoechstens_zwei_tage` gilt nur für die Rechnung ohne Hemmung. -/
+theorem zweistufig_gehemmt_spaeter :
+    volksbegehrenBerichtGehemmt sommerpause ⟨2027, 7, 10⟩ = ⟨2028, 2, 10⟩ ∧
+    endeMitHemmung sommerpause ⟨2027, 7, 10⟩ 5 = ⟨2028, 2, 9⟩ := by
+  constructor <;> decide +kernel
 
 end AustrianLawLean.GOGNR.FristenAllaussagen
