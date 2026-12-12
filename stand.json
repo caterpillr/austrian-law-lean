@@ -6004,6 +6004,7 @@
       "dokumentnummer": "NOR40280887",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
     },
@@ -6014,7 +6015,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR40269644",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -6025,6 +6027,7 @@
       "dokumentnummer": "NOR40269646",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
     },
@@ -6035,7 +6038,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40169865",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -11913,6 +11917,7 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean"
       ]
     },
@@ -11949,8 +11954,14 @@
       "nummer": "9",
       "dokumentnummer": "LWI40017912",
       "dateien": [
-        "AustrianLawLean/WMG/Mietbeihilfe.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
+        "AustrianLawLean/WMG/Mietbeihilfe.lean"
+      ],
+      "historisch": [
+        "LWI40004561",
+        "LWI40012416",
+        "LWI40016851"
       ]
     },
     {
@@ -51137,6 +51148,23 @@
     },
     {
       "gesichtet": [],
+      "norm": "FamLAG 1967 §10 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "EO §291a",
       "gericht": "Justiz",
       "dateien": [
@@ -52283,6 +52311,24 @@
         "AustrianLawLean/WMG/Mindeststandards.lean"
       ],
       "notiz": "124 Treffer, die ersten zehn Rechtssätze betreffen Grundversorgung und Einzelfälle, nicht ausgewertet"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "0 Treffer; MSG Wr 2010 §9 (Vwgh) 2 Rechtssätze ohne Bezug; Suchwort Mietbeihilfe (Vwgh) 28 Treffer, erste zehn zum Wr SHG 1973 und zur Wohnbauförderung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "82 Treffer; WMG §9 Abs2 8 Treffer (2015 bis 2018); Suchworte mit dem Satz des § 9 Abs 2: 9 Treffer; ausgewertet VGW-141/002/11919/2015 (frühere Fassung) und VGW-141/086/2746/2026 (heutige Fassung, verschlagwortet unter MSG Wr 2010 §21)"
     },
     {
       "gesichtet": [],
