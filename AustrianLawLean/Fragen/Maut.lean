@@ -35,6 +35,39 @@ theorem frage_zweimonatsvignette_abgelaufen :
     ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).gueltigAm (tagNr 2026 12 1) = true := by
   decide
 
+open BStMG.Vignette AVG.Fristen in
+/-- **Frage:** Ich will eine digitale Zweimonatsvignette über den Jahreswechsel. Gilt sie kürzer, wenn ihr erster
+    Gültigkeitstag der 31. Dezember 2026 ist statt der 28. Dezember 2026?
+    **Antwort:** Ja. Beide enden mit Ablauf des 28. Februar 2027: ab 28. Dezember nach § 11 Abs 1 Satz 3 BStMG (Tag mit
+    demselben Tagesdatum), ab 31. Dezember nach Satz 4 (den 31. gibt es im Februar nicht, also der Monatsletzte). Ab
+    28. Dezember berechtigt sie an 63 Kalendertagen, ab 31. Dezember nur an 60 (beide Tage mitgezählt; angenommen ist,
+    dass die Vignette am ersten Gültigkeitstag schon ganz gilt). -/
+theorem frage_zweimonatsvignette_jahreswechsel :
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 28⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 28⟩ } : Vignette).tage = 63 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).tage = 60 := by
+  decide
+
+open BStMG.Vignette AVG.Fristen in
+/-- **Frage:** Berechtigt eine Zweimonatsvignette immer an mindestens 60 Tagen?
+    **Antwort:** Ja, im Modell an 60 bis 63 Kalendertagen, für jeden ersten Gültigkeitstag (ein gültiges Datum ab dem
+    Jahr 2000; der erste und der letzte Tag mitgezählt): zwei Monate nach § 11 Abs 1 Satz 2 bis 4 BStMG sind 59 bis 62
+    Tage, dazu kommt der erste Tag. 60 Tage sind es etwa ab 31. Dezember 2026, 63 ab 1. Juli 2027. -/
+theorem frage_zweimonatsvignette_mindestens_60_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    60 ≤ ({ typ := .zweimonats, erster := d } : Vignette).tage ∧
+    ({ typ := .zweimonats, erster := d } : Vignette).tage ≤ 63 :=
+  tage_zweimonats d hd h2000
+
+open BStMG.Vignette in
+/-- **Frage:** Berechtigt die Jahresvignette 2028 an mehr Tagen als die Jahresvignette 2027?
+    **Antwort:** Ja, an einem Tag mehr: Jede Jahresvignette berechtigt vom 1. Dezember des Vorjahres bis 31. Jänner des
+    Folgejahres (§ 11 Abs 1 Satz 1 BStMG), die für 2027 an 427 Tagen, die für 2028 an 428, weil 2028 ein Schaltjahr ist
+    (29. Februar 2028). Allgemein: 427 Tage, im Schaltjahr 428 (`tage_jahresvignette`). -/
+theorem frage_jahresvignette_schaltjahr :
+    (jahresvignette 2027).tage = 427 ∧ (jahresvignette 2028).tage = 428 := by
+  decide
+
 /-! ## Klebevignette 2027 -/
 
 open BStMG.Vignette in
