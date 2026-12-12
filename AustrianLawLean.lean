@@ -1459,3 +1459,8 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Faelle.Heimopferrente
+import AustrianLawLean.Fragen.Heimopferrente
+import AustrianLawLean.HOPFRG.Anspruch
+import AustrianLawLean.HOPFRG.Hoehe
+import AustrianLawLean.HOPFRG.Verfahren

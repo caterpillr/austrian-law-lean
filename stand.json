@@ -51126,7 +51126,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40218744",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2020; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2020"
     },
@@ -51137,7 +51138,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40227364",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2021; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2021"
     },
@@ -51148,7 +51150,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40239062",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2022; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2022"
     },
@@ -51159,7 +51162,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40247433",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2023; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2023"
     },
@@ -51170,7 +51174,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40256378",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2024; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2024"
     },
@@ -51181,7 +51186,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40265962",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2025; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2025"
     },
@@ -51192,7 +51198,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40272341",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2026; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2026"
     },
@@ -51203,7 +51210,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40281407",
       "dateien": [
-        "AustrianLawLean/BPGG/Anpassung.lean"
+        "AustrianLawLean/BPGG/Anpassung.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
       ],
       "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2027; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2027"
     },
@@ -51410,6 +51418,127 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40250784",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Anspruch.lean",
+        "AustrianLawLean/Fragen/Heimopferrente.lean",
+        "AustrianLawLean/Faelle/Heimopferrente.lean"
+      ],
+      "notiz": "§ 1 Abs 1 bis 4 modelliert; Rechtssätze RS0143764, RS0133504, RS0133503, RS0133915 gelesen"
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260610",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Hoehe.lean",
+        "AustrianLawLean/Fragen/Heimopferrente.lean",
+        "AustrianLawLean/Faelle/Heimopferrente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204774",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40206248",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Verfahren.lean",
+        "AustrianLawLean/Fragen/Heimopferrente.lean",
+        "AustrianLawLean/Faelle/Heimopferrente.lean"
+      ],
+      "notiz": "§ 5 Abs 1, 6 (Beginn, Ende, Ruhen) modelliert"
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40206249",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Heimopferrente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40193698",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40198276",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "19b",
+      "dokumentnummer": "NOR40250787",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40278015",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "Anpassungsfaktor 2018 (BGBl. II Nr. 327/2017)",
+      "gesetzesnummer": "20010050",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40199104",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
+      ],
+      "notiz": "ASVG-Faktor 2018 (1,016); für das HOG durch § 19a (1,022) ersetzt"
+    },
+    {
+      "kurz": "Anpassungsfaktor 2019 (BGBl. II Nr. 282/2018)",
+      "gesetzesnummer": "20010380",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40209362",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Hoehe.lean"
+      ],
+      "notiz": "Verordnung nach § 108f ASVG, Anpassungsfaktor für 2019; im RIS ohne Außerkrafttreten, gilt nach ihrem Inhalt nur für das Jahr 2019"
     }
   ],
   "judikatur": [
@@ -63126,6 +63255,37 @@
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Anspruch.lean"
+      ],
+      "notiz": "RS0143764, RS0133504, RS0133503, RS0133915 (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Heimopferrentengesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Anspruch.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean",
+        "AustrianLawLean/HOPFRG/Verfahren.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Heimopferrentengesetz",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/HOPFRG/Anspruch.lean",
+        "AustrianLawLean/HOPFRG/Hoehe.lean",
+        "AustrianLawLean/HOPFRG/Verfahren.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
     }
   ],
   "abdeckung": [
