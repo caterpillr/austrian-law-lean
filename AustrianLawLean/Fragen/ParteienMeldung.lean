@@ -23,8 +23,8 @@ theorem frage_nachfrist_bis_jaenner :
   exact Or.inr ⟨trivial, by omega⟩
 
 open Grundlagen PartG.Meldung PartG.MeldungFristen in
-/-- **Frage:** Eine Partei hat im Jahr 2028 (einem Schaltjahr) Einzelspenden über der Meldeschwelle erhalten. Bis wann muss sie dem Rechnungshof melden?
-    **Antwort:** Bis 28. Jänner 2029, vier Wochen nach Ablauf des Kalenderjahres (§ 6 Abs 2 Satz 1 PartG, in der Fassung ab 1. Juli 2025). Der 28. Jänner ist in jedem Kalenderjahr ab 2000 der Stichtag; ob das Jahr ein Schaltjahr ist, ändert daran nichts. -/
+/-- **Frage:** Eine Partei hat im Jahr 2028 (einem Schaltjahr) Einzelspenden über der Meldeschwelle erhalten. Muss sie diese dem Rechnungshof bis zum 28. Jänner 2029 melden, oder verschiebt das Schaltjahr die Frist?
+    **Antwort:** Ja, bis 28. Jänner 2029, vier Wochen nach Ablauf des Kalenderjahres (§ 6 Abs 2 Satz 1 PartG, in der Fassung ab 1. Juli 2025). Der 28. Jänner ist in jedem Kalenderjahr ab 2000 der Stichtag; ob das Jahr ein Schaltjahr ist, ändert daran nichts. -/
 theorem frage_spendenmeldung_schaltjahr :
     spendenmeldungFrist 2028 = ⟨2029, 1, 28⟩ :=
   spendenmeldungFrist_allgemein 2028 (by decide)

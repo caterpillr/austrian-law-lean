@@ -6,7 +6,7 @@ import AustrianLawLean.PartG.Meldung
 Fassung: wie `PartG.Meldung` (RIS, geltende Fassung am 9. Dezember 2026). § 5 Abs 7 Satz 3 PartG (`NOR40245733`): „Die Meldung an den Rechnungshof hat in einem maschinenlesbaren und offenen Dateiformat bis zum 30. September des folgenden Jahres zu erfolgen und kann vom Rechnungshof im Falle eines begründeten Ersuchens der Partei oder aus eigenem um eine Nachfrist von bis zu drei Monaten verlängert werden.“
 § 10 Abs 3 Satz 1 PartG (`NOR40245738`): „Die übermittelten Rechenschaftsberichte sind samt der Anlage zu den Gliederungen (§ 5 Abs. 1), […] auf der Website des Rechnungshofs am 1. Jänner des auf das Berichtsjahr zweitfolgenden Jahres mit dem Hinweis auf eine allenfalls noch anhängige Prüfung zu veröffentlichen.“
 
-`PartG.Meldung` rechnet die Fristen und prüft `nachfrist_vor_veroeffentlichung` nur für die Jahre 2020 bis 2040. Dieses Modul beweist die Aussagen für jedes Berichtsjahr, ohne `PartG.Meldung` zu ändern: die Frist samt Nachfrist hat die geschlossene Form 30. des Monats 9 + Nachfrist (`frist_nachfrist_form`), die Nachfrist liegt vor der Veröffentlichung und eine vierte Monatsnachfrist läge dahinter (`vierter_monat_zu_spaet`, die Deckelung bei drei Monaten ist also an der Veröffentlichung scharf), die Terminstufen sind in der gewährten Nachfrist monoton (`termin_monoton`), die Spendenmeldung fällt für jedes Kalenderjahr ab 2000 auf den 28. Jänner (`spendenmeldungFrist_allgemein`), die Aufbewahrung endet für jedes Jahr am 30. September des achten Folgejahres (`aufbewahrungBis_allgemein`), die Meldung der Berufsvertretungen liegt immer vor dem Wahlwerbungsbericht (`berufsvertretung_vor_wahlwerbungsbericht`) und die Schwelle der Postleitzahlpflicht liegt in keinem Jahr unter der Meldeschwelle (`plz_impliziert_meldepflichtig`).
+`PartG.Meldung` rechnet die Fristen und prüft `nachfrist_vor_veroeffentlichung` nur für die Jahre 2020 bis 2040. Dieses Modul beweist die Aussagen für jedes Berichtsjahr, ohne `PartG.Meldung` zu ändern: die Frist samt Nachfrist hat die geschlossene Form 30. des Monats 9 + Nachfrist (`frist_nachfrist_form`), die Nachfrist liegt vor der Veröffentlichung und eine vierte Monatsnachfrist läge dahinter (`vierter_monat_zu_spaet`, die Deckelung bei drei Monaten ist also an der Veröffentlichung scharf), die Terminstufen sind in der gewährten Nachfrist monoton (`termin_monoton`), die Spendenmeldung fällt für jedes Kalenderjahr ab 2000 auf den 28. Jänner (`spendenmeldungFrist_allgemein`), die Aufbewahrung endet für jedes Jahr am 30. September des achten Folgejahres (Lesart von `aufbewahrungBis`, `aufbewahrungBis_allgemein`), die Meldung der Berufsvertretungen liegt immer vor dem Wahlwerbungsbericht (`berufsvertretung_vor_wahlwerbungsbericht`) und die Schwelle der Postleitzahlpflicht liegt in keinem der bekannten Jahre (Wortlaut und 2022 bis 2026) unter der Meldeschwelle (`schwellen_geordnet`; `plz_impliziert_meldepflichtig` gilt unter dieser Annahme für jede Einzelspende).
 
 ## Rechtsprechung
 
@@ -21,7 +21,7 @@ Keine: `PartG.Meldung` nennt als einzige Entscheidung VwGH Ro 2023/03/0029 (ECLI
 ## Nicht modelliert
 
 * Alles, was `PartG.Meldung` „Nicht modelliert“ nennt: die Rechtslage vor dem 1. Juli 2025, die Pflichtigkeit, die Berechnung ohne Verschiebung über freie Tage und der Inhalt der Berichte.
-* Die Fristen für Jahre vor 2000 (die Tageszählung in `Grundlagen.Datum` beginnt 2000).
+* Die Sätze `spendenmeldungFrist_allgemein` und `berufsvertretung_vor_wahlwerbungsbericht` für Jahre vor 2000 (die Tageszählung in `Grundlagen.Datum` beginnt 2000); die übrigen Sätze gelten für jedes Jahr.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -128,7 +128,7 @@ example : spendenmeldungFrist 2026 = ⟨2027, 1, 28⟩ ∧ spendenmeldungFrist 2
 
 /-- Die Meldung der gesetzlichen beruflichen Vertretungen (§ 4a PartG: vier Wochen ab dem Wahltag) fällt für jeden
     gültigen Wahltag ab 2000 vor das Ende der Frist für den Wahlwerbungsbericht (§ 4 Abs 2 PartG: sechs Monate), und zwar
-    um mindestens 153 Tage (sechs Monate sind mindestens 181 Tage, `Datum.monate_laenge`). -/
+    um mindestens 153 Tage (sechs Monate sind mindestens 181 Tage, `Datum.monate_laenge`). Lesart: „vier Wochen gerechnet ab dem Wahltag“ sind 28 Tage nach dem Wahltag; zählt der Wahltag mit, wären es 27 Tage und der Abstand mindestens 154, die Untergrenze 153 bleibt richtig. -/
 theorem berufsvertretung_vor_wahlwerbungsbericht (w : Datum) (hw : w.gueltig = true) (h2000 : 2000 ≤ w.jahr) :
     Datum.toTag (berufsvertretungMeldeFrist w) + 153 ≤ Datum.toTag (wahlwerbungsberichtFrist w) := by
   have h := (Datum.monate_laenge w 6 hw h2000).1
