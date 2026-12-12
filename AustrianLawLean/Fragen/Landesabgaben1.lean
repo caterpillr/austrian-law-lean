@@ -48,6 +48,44 @@ theorem frage_salzburg_neubau :
     pruefe .salzburg .leerstand .ab2027 .geltend ⟨100, 12, false, .c, 0⟩ 110300 = .innerhalb := by
   decide
 
+/-! ## Die Vorarlberger Zweitwohnungsabgabe für große Wohnungen -/
+
+open LandesAbg.Wohnsitzabgaben in
+/-- **Frage:** Ist in einer Vorarlberger Gemeinde, in der bei mehr als 30 % der Wohnungen keine Hauptwohnsitzmeldung vorliegt, nach den Beträgen des Gesetzes der Höchstbetrag der Zweitwohnungsabgabe für eine Wohnung mit 200 m² Geschoßfläche höher als für eine mit 150 m²?
+    **Antwort:** Nein: § 5 Abs 1 des Zweitwohnungsabgabegesetzes erlaubt dort höchstens 18,50 Euro je m² und zusätzlich höchstens 2.775 Euro im Jahr; 150 m² mal 18,50 Euro sind schon 2.775 Euro. Für beide Wohnungen ist der Höchstbetrag 2.775 Euro, ein Cent mehr liegt darüber.
+    Legt die Gemeinde einen niedrigeren Satz je m² fest (etwa 12 Euro), ist die Abgabe für 200 m² (2.400 Euro) trotzdem höher als für 150 m² (1.800 Euro); beide liegen im Rahmen.
+    Das gilt für die Beträge im Gesetz; die Beträge nach der jährlichen Indexänderung (§ 5 Abs 3) sind im Modell nicht gelesen. -/
+theorem frage_vorarlberg_150 :
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
+    rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 277501 = .ausserhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ 180000 = .innerhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 240000 = .innerhalb := by
+  decide
+
+/-! ## Die Tiroler Mindestbeträge bei größeren Freizeitwohnsitzen -/
+
+open LandesAbg.Wohnsitzabgaben in
+/-- **Frage:** Kann ein Jahresbetrag von 200 Euro für einen Tiroler Freizeitwohnsitz mit 30 m² Nutzfläche zulässig sein, für einen mit 31 m² aber nicht?
+    **Antwort:** Ja: Bis 30 m² liegt der Rahmen bei 115 bis 309 Euro (§ 4 Abs 3 lit a TFLAG, Höchstbetrag nach der Verordnung LGBl. Nr. 85/2025), von mehr als 30 m² bis 60 m² verlangt lit b mindestens 230 Euro.
+    In Tirol steigt mit der Fläche auch der Mindestbetrag. Außerhalb der Tiroler Freizeitwohnsitzabgabe gibt es im Modell keinen Mindestbetrag; dort bleibt ein Betrag, der für eine Wohnung im Rahmen liegt, für dieselbe Wohnung mit größerer Fläche im Rahmen (`innerhalb_bleibt_ausser_tirol`, für Länder, für die das Modell einen Rahmen liefert; in Vorarlberg nach den Beträgen des Gesetzes). -/
+theorem frage_tirol_mindestbetrag :
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 20000 = .innerhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 20000 = .ausserhalb ∧
+    pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 23000 = .innerhalb := by
+  decide
+
+/-! ## Die Salzburger Anpassung der Höchstbeträge ab 2027 -/
+
+open LandesAbg.Wohnsitzabgaben in
+/-- **Frage:** Ergeben sich die Salzburger Höchstbeträge der Zweitwohnsitz- und der Leerstandsabgabe ab 2027 aus denen ab 2025 mit einer Erhöhung um 5 % und kaufmännischer Rundung auf ganze Euro?
+    **Antwort:** Ja: Jeder Betrag der Verordnung LGBl. Nr. 114/2026, für sonstige Wohnungen wie für Neubauwohnungen, ist der Betrag der Verordnung ab 2025 mal 1,05, auf ganze Euro gerundet (für mehr als 70 bis 100 m² werden aus 1.050 Euro 1.102,50 Euro, gerundet 1.103 Euro).
+    Einen Faktor nennt die Verordnung nicht; er ist nachgerechnet und auf vier Kommastellen der einzige, der passt (gerundete Beträge lassen ein schmales Intervall um 1,05 offen). -/
+theorem frage_salzburg_fuenf_prozent :
+    sbg2026.map (anpassenEuro · 105 100) = sbg2027 ∧
+    (sbg2026.map (· * 2)).map (anpassenEuro · 105 100) = sbg2027Neubau ∧ anpassenEuro 105000 105 100 = 110300 := by
+  decide
+
 /-! ## Die Niederösterreichische Landschaftsabgabe für 1.000 Tonnen Kies -/
 
 open LandesAbg.Naturabgaben in

@@ -50703,6 +50703,18 @@
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
       ],
       "notiz": "Verfassungsbestimmung; Abs 1 Z 1 und Abs 2 modelliert"
+    },
+    {
+      "kurz": "Tir. Höchstbeträge Freizeitwohnsitzabgabe",
+      "gesetzesnummer": "20001037",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053571",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "notiz": "Verordnung der Landesregierung LGBl. Nr. 85/2025, Höchstbeträge der Freizeitwohnsitzabgabe ab 1. 1. 2026 (309 bis 2.788 Euro); im Modell tirolMaxGeltend, nachgerechnet in tirol_vo_faktor."
     }
   ],
   "judikatur": [
