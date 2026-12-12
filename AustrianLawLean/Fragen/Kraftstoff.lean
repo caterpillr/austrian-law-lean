@@ -88,11 +88,14 @@ open NEHG.Preis in
 /-- **Frage:** Wenn die Energiepreise 2025 stark steigen, kann der Preisstabilitätsmechanismus den CO2-Preis für 2026 senken?
     **Antwort:** Nein, im Modell nicht: Der Mechanismus wirkt auf den „Erhöhungsbetrag“, die Differenz zweier Werte der Tabelle
     des § 10 Abs 1, und die Tabelle endet mit 2025. Für 2026 und 2027 gilt nach § 19 Satz 2 der Wert für 2025, 55 Euro je Tonne.
-    Die Annahme: Für 2025 hat der Mechanismus nichts angepasst, wie die konsolidierte Fassung zeigt (Anmerkung nur für 2023). -/
+    Das gilt nach beiden Lesarten des § 19 Satz 2, unter der Annahme, dass der Wert für 2025 nicht angepasst wurde (eine
+    Kundmachung dazu ist im RIS nicht gefunden, die konsolidierte Fassung trägt nur die Anmerkung für 2023). -/
 theorem frage_preisstabilitaet_2026 :
-    erhoehungsbetrag 2025 = none ∧ jahreswert .tabelle bekannt 2026 = some 5500 ∧
-    jahreswert .angepasst bekannt 2026 = some 5500 := by
-  decide
+    erhoehungsbetrag 2025 = none ∧
+    (∀ l, jahreswert l (fun j => if j = 2025 then .halbiert else bekannt j) 2026 = some 5500) := by
+  refine ⟨rfl, ?_⟩
+  intro l
+  cases l <;> decide
 
 open NEHG.Entlastung in
 /-- **Frage:** Für die Entlastung der Land- und Forstwirtschaft stehen 2026 höchstens 50 Mio. Euro zur Verfügung. Beantragen die

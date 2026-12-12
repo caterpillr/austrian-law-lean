@@ -93,15 +93,19 @@ Preisstabilitätsmechanismus wiederholt (`--gericht Vfgh` und `--gericht Vwgh`):
   Erhöhungsbetrags von 5 Euro ergeben die kundgemachten 32,50 Euro; das Modell des Mechanismus gibt mit dieser einen Feststellung für
   jedes Jahr denselben Wert wie `ausgabewert`. Die Erhöhungsbeträge (5, 10, 10 Euro) sind in Cent gerade, die Hälfte ist genau
   (`erhoehungsbetraege`).
-* **Eine Halbierung wird im nächsten Jahr nachgeholt (`halbierung_wird_nachgeholt`):** Weil die Werte der Folgejahre nach Abs 1
-  bleiben (Satz 5), stieg der Ausgabewert von 2023 auf 2024 um 12,50 Euro, nicht um den Erhöhungsbetrag von 10 Euro.
+* **Die Halbierung 2022 wurde 2024 nachgeholt (`halbierung_wird_nachgeholt`):** Weil die Werte der Folgejahre nach Abs 1
+  bleiben (Satz 5), stieg der Ausgabewert von 2023 auf 2024 um 12,50 Euro, nicht um den Erhöhungsbetrag von 10 Euro. Für eine
+  Halbierung im Jahr 2024 gilt das nicht allgemein (`halbierung_2024_je_lesart`): Ein Folgejahr nach Abs 1 gibt es dann nicht mehr;
+  nach der Lesart `tabelle` des § 19 Satz 2 würde sie 2026 über § 19 nachgeholt, nach der Lesart `angepasst` nie.
 * **Der Ausgabewert sinkt auch mit dem Mechanismus nie (`jahreswert_nie_sinkt`), mit einer Ausnahme je nach Lesart des § 19
   (`lesart_tabelle_kann_sinken`):** Für jede Folge von Feststellungen bleibt der Wert von Jahr zu Jahr gleich oder steigt, weil die
   Erhöhungsbeträge nicht fallen. Nur wenn der Mechanismus 2024 angehoben hätte (60 Euro für 2025) und § 19 Satz 2 („den in § 10
   für das Jahr 2025 festgesetzten Wert“) die Tabelle des Abs 1 meint, fiele der Wert 2026 auf 55 Euro; meint er den angepassten
-  Wert, blieben 60 Euro. Tatsächlich ist für 2025 keine Anpassung kundgemacht (Anmerkung fehlt), beide Lesarten ergeben 55 Euro.
-* **Ab 2025 ist der Mechanismus wirkungslos (`ab_2025_ohne_wirkung`, nach beiden Lesarten):** Abs 1 nennt keinen Wert für 2026,
-  also gibt es keinen Erhöhungsbetrag mehr; eine Feststellung im Jahr 2025 oder später ändert keinen Ausgabewert.
+  Wert, blieben 60 Euro. Eine Anpassung für 2025 ist im RIS nicht gefunden (Annahme 4); mit dieser Annahme ergeben beide Lesarten
+  55 Euro.
+* **Ab 2025 ist der Mechanismus wirkungslos (`ab_2025_ohne_wirkung`, nach beiden Lesarten; ausgewiesen):** Abs 1 nennt keinen Wert
+  für 2026, also gibt es keinen Erhöhungsbetrag mehr; eine Feststellung im Jahr 2025 oder später ändert keinen Ausgabewert. Das steckt
+  in der Definition `jahreswert` (mit § 19 Satz 2) und wird dort nur ausgefaltet.
 
 **Annahme 1 (Faktoren 2025 bis 2027):** Das Modell setzt die Faktoren der Anlage 1 auch für 2025 bis 2027 an. Der Gesetzestext
 verweist für diese Jahre auf IPCC-Leitlinien (Anlage 3, § 3 Abs 1 Z 2, § 6 Abs 2); die Standardfaktoren dort können davon abweichen.
@@ -120,7 +124,10 @@ zweier Indexwerte (`ausgang`); wie die AEA sie ermittelt, ist nicht modelliert. 
 des laufenden Jahres nach Abs 1 gesetzt (`angepasst`; Satz 4 „gemäß Abs. 1“, Satz 5), nicht auf einen schon angepassten Wert. Für
 § 19 Satz 2 führt das Modell beide Lesarten (`Lesart19`). Die Feststellungen für 2023 bis 2025 setzt `bekannt` auf „keine
 Anpassung“, weil die konsolidierte Fassung nur die Anmerkung für 2023 trägt; eine Kundmachung für diese Jahre ist im RIS nicht
-gefunden (Suche zum Review von AP 115). Eine Websuche am 12. Dezember 2026 führte zu einer Seite des Bundesministeriums für
+gefunden (Suche zum Review von AP 115; am 12. Dezember 2026 zusätzlich die Titel aller 1 225 Kundmachungen und Verordnungen im
+BGBl. II mit Kundmachungsdatum ab 1. Dezember 2023 nach „Preisstabilit“, „Emissionszertifikat“ und „NEHG“ durchsucht: keine
+Kundmachung nach § 10 Abs 3, nur Verordnungen und Kundmachungen zur Entlastung und Durchführung). Nicht gefunden heißt nicht, dass
+es keine gibt. Eine Websuche am 12. Dezember 2026 führte zu einer Seite des Bundesministeriums für
 Finanzen über das Jahr 2024, die nicht mehr abrufbar war; sie ist nicht gelesen und nicht verwendet.
 
 ## Nicht modelliert
@@ -354,7 +361,7 @@ theorem ausgabewert_monoton {j m j' m' x y : Nat} (hx : ausgabewert j m = some x
   repeat' split
   all_goals omega
 
-/-- Anwendung von `ausgabewert_monoton` auf zwei Tage: Im Oktober 2022 (30 Euro) ist der Wert nicht höher als im Juli 2027
+/-- Anwendung von `ausgabewert_monoton` auf zwei Zeitpunkte (Monate): Im Oktober 2022 (30 Euro) ist der Wert nicht höher als im Juli 2027
     (55 Euro). -/
 example : (3000 : Nat) ≤ 5500 :=
   ausgabewert_monoton (j := 2022) (m := 10) (j' := 2027) (m' := 7) (by decide) (by decide) (Or.inl (by decide))
@@ -596,8 +603,8 @@ theorem lesart_tabelle_kann_sinken :
 /-- Befund (§ 10 Abs 2 Satz 5, Nachholen): Nach einer Halbierung wird der Sprung im nächsten Jahr **größer** als der
     Erhöhungsbetrag nach Abs 1, weil der Wert des übernächsten Jahres unverändert bleibt. Mit den bekannten Feststellungen: von
     32,50 Euro (2023) auf 45 Euro (2024) sind 12,50 Euro, der Erhöhungsbetrag nach Abs 1 ist 10 Euro. Für jeden Ausgang 2022 ist
-    der Wert 2024 derselbe, wenn 2023 nichts ausgelöst wurde: Die Halbierung verschiebt die Erhöhung nur, sie hebt sie nicht auf
-    (das ist Satz 5 selbst, hier am Modell nachgerechnet). -/
+    der Wert 2024 derselbe, wenn 2023 nichts ausgelöst wurde: Die Halbierung 2022 verschob die Erhöhung nur, sie hob sie nicht auf
+    (das ist Satz 5 selbst, hier am Modell nachgerechnet). Für eine Halbierung 2024 siehe `halbierung_2024_je_lesart`. -/
 theorem halbierung_wird_nachgeholt (l : Lesart19) :
     jahreswert l bekannt 2023 = some 3250 ∧ jahreswert l bekannt 2024 = some 4500 ∧ erhoehungsbetrag 2023 = some 1000 ∧
     4500 - 3250 = 1250 ∧
@@ -606,9 +613,20 @@ theorem halbierung_wird_nachgeholt (l : Lesart19) :
   intro a
   simp [jahreswert, angepasst, tabelle, erhoehungsbetrag]
 
-/-- Befund (§ 10 Abs 2, beide Lesarten des § 19 Satz 2): Was der Mechanismus in den Jahren 2025 und später feststellt, ändert
-    keinen Ausgabewert: Abs 1 nennt keinen Wert für 2026, also gibt es ab 2025 keinen Erhöhungsbetrag (`erhoehungsbetrag 2025 =
-    none`). Zwei Folgen von Feststellungen, die bis 2024 übereinstimmen, ergeben in jedem Jahr denselben Wert. -/
+/-- Grenze des Nachholens (§ 10 Abs 2 Satz 5 und § 19 Satz 2): Eine Halbierung im Jahr 2024 (Wert 2025: 50 Euro) wird nach der
+    Lesart `tabelle` 2026 nachgeholt (55 Euro, über § 19, nicht über Satz 5), nach der Lesart `angepasst` nie (50 Euro bis 2027). -/
+theorem halbierung_2024_je_lesart :
+    jahreswert .tabelle (fun j => if j = 2024 then .halbiert else .unveraendert) 2025 = some 5000 ∧
+    jahreswert .tabelle (fun j => if j = 2024 then .halbiert else .unveraendert) 2026 = some 5500 ∧
+    jahreswert .angepasst (fun j => if j = 2024 then .halbiert else .unveraendert) 2026 = some 5000 ∧
+    jahreswert .angepasst (fun j => if j = 2024 then .halbiert else .unveraendert) 2027 = some 5000 := by
+  decide
+
+/-- Befund (§ 10 Abs 2, beide Lesarten des § 19 Satz 2; *ausgewiesen*: folgt aus der Definition von `jahreswert`, die `f j` nur
+    für Jahre bis 2024 liest, weil Abs 1 keinen Wert für 2026 nennt und § 19 Satz 2 für 2026 und 2027 auf 2025 verweist): Was der
+    Mechanismus in den Jahren 2025 und später feststellt, ändert keinen Ausgabewert; es gibt ab 2025 keinen Erhöhungsbetrag
+    (`erhoehungsbetrag 2025 = none`). Zwei Folgen von Feststellungen, die bis 2024 übereinstimmen, ergeben in jedem Jahr denselben
+    Wert. -/
 theorem ab_2025_ohne_wirkung (l : Lesart19) (f g : Nat → Ausgang) (h : ∀ j, j ≤ 2024 → f j = g j) (jahr : Nat) :
     jahreswert l f jahr = jahreswert l g jahr ∧ angepasst 2025 (f 2025) = none := by
   refine ⟨?_, by simp [angepasst, tabelle, erhoehungsbetrag]⟩
