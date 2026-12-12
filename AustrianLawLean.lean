@@ -1433,3 +1433,9 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.FMedG.Spende
+import AustrianLawLean.FMedG.Verfahren
+import AustrianLawLean.FMedG.Zulaessigkeit
+import AustrianLawLean.Faelle.Kinderwunsch
+import AustrianLawLean.Fragen.Kinderwunsch
+import AustrianLawLean.IVFFondsG.Anspruch

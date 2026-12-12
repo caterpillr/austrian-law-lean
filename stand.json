@@ -50500,6 +50500,251 @@
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
       ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40168489",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40168490",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40168512",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "2b",
+      "dokumentnummer": "NOR40168513",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "bekannt": [
+        "NOR40272353"
+      ],
+      "notiz": "Abs 1 aufgehoben durch VfGH G52/2024 (BGBl. I Nr. 61/2025) mit Ablauf des 31. 3. 2027; Fassung ab 1. 4. 2027 NOR40272353 in FMedG/Spende.lean zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40168491",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ]
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40168492",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40168494",
+      "dateien": [
+        "AustrianLawLean/FMedG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "Abs 1 (gekürzt) und Abs 4 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40204955",
+      "dateien": [
+        "AustrianLawLean/FMedG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "Abs 1, 3, 4 Satz 1 und 5 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40168498",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "nur Satz 1 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40204956",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40168501",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40168503",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40204957",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "nur Abs 1 Satz 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40168506",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "nur Abs 2 Satz 1 zitiert"
+    },
+    {
+      "kurz": "FMedG",
+      "gesetzesnummer": "10003046",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40168508",
+      "dateien": [
+        "AustrianLawLean/FMedG/Spende.lean"
+      ],
+      "notiz": "Auszug aus Abs 1, Abs 2"
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40258355",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean"
+      ],
+      "notiz": "nur Abs 1 Z 1 und Abs 2 Z 1 zum Vergleich zitiert"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12057329",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ]
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR40168411",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40168412",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40235176",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean",
+        "AustrianLawLean/Faelle/Kinderwunsch.lean"
+      ],
+      "historisch": [
+        "NOR12057332",
+        "NOR40051549"
+      ],
+      "notiz": "Fassungen vom 18. 11. 2003 (NOR12057332) und 1. 6. 2004 (NOR40051549) zum Vergleich mit OGH RS0102743"
+    },
+    {
+      "kurz": "IVF-Fonds-Gesetz",
+      "gesetzesnummer": "10005158",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40115351",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -61992,6 +62237,39 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FMedG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FortpflanzungsmedizinG",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FMedG/Zulaessigkeit.lean",
+        "AustrianLawLean/FMedG/Spende.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "IVF-Fonds-Gesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FMedG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/IVFFondsG/Anspruch.lean"
       ]
     }
   ],
