@@ -518,7 +518,7 @@ theorem stufe_le_laenge (gs : List Nat) (n : Nat) : stufe gs n ≤ gs.length := 
 example : stufe tirolGrenzen 100 ≤ stufe tirolGrenzen 160 ∧ stufe sbgGrenzen 500 ≤ sbgGrenzen.length :=
   ⟨stufe_mono tirolGrenzen (by decide), stufe_le_laenge sbgGrenzen 500⟩
 
-/-- **Äquivalenz mit § 4 Abs 3 lit a bis g TFLAG** (und § 1 der Verordnung LGBl. Nr. 85/2025, gleiche Grenzen): „a) bis 30 m 2“,
+/-- **Äquivalenz mit § 4 Abs 3 lit a bis g TFLAG** (`LTI40048099`; und § 1 der Verordnung LGBl. Nr. 85/2025, `LTI40053571`, gleiche Grenzen): „a) bis 30 m 2“,
     „b) von mehr als 30 m 2 bis 60 m 2“, … „g) von mehr als 250 m 2“. Für jede Nutzfläche `n` ergibt die Zählung `stufe` die Stufe
     der Tabelle (0 für lit a, 6 für lit g); die Grenzwerte 30, 60, 90, 150, 200 und 250 m² gehören jeweils zur unteren Stufe. -/
 theorem tirol_stufen (n : Nat) :
@@ -532,8 +532,8 @@ theorem tirol_stufen (n : Nat) :
     simp only [h1, h2, h3, h4, h5, h6, ↓reduceIte] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> first | trivial | omega
 
-/-- **Äquivalenz mit § 7 Abs 2 und § 13 Abs 2 ZWAG** (und §§ 1, 2 der Verordnungen LGBl. Nr. 88/2024 und 114/2026, gleiche
-    Spalte): „bis 40 m²“, „> 40 bis 70 m²“, … „> 220 m²“. Für jede Nutzfläche ergibt `stufe` die Zeile der Tabelle (0 bis 7);
+/-- **Äquivalenz mit § 7 Abs 2 und § 13 Abs 2 ZWAG** (`LSB40026215`, `LSB40026221`; und §§ 1, 2 der Verordnungen LGBl. Nr. 88/2024
+    und 114/2026, `LSB40028685`, `LSB40028686`, `LSB40032063`, `LSB40032064`, gleiche Spalte): „bis 40 m²“, „> 40 bis 70 m²“, … „> 220 m²“. Für jede Nutzfläche ergibt `stufe` die Zeile der Tabelle (0 bis 7);
     die Grenzwerte 40, 70, 100, 130, 160, 190 und 220 m² gehören jeweils zur unteren Zeile. -/
 theorem sbg_stufen (n : Nat) :
     (n ≤ 40 → stufe sbgGrenzen n = 0) ∧ (40 < n → n ≤ 70 → stufe sbgGrenzen n = 1) ∧
@@ -546,8 +546,8 @@ theorem sbg_stufen (n : Nat) :
     simp only [h1, h2, h3, h4, h5, h6, h7, ↓reduceIte] <;>
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intros <;> first | trivial | omega
 
-/-- **Äquivalenz mit § 7 Abs 2 lit a bis d K-ZWAG** („bis 30 m2“, „von mehr als 30 m2 bis 60 m2“, „von mehr als 60 m2 bis
-    90 m2“, „von mehr als 90 m2“) für jede Nutzfläche. Für § 8 Abs 1 K-ZWAG 2027 gilt dasselbe bis auf genau 90 m², die nach dem
+/-- **Äquivalenz mit § 7 Abs 2 lit a bis d K-ZWAG** (`LKT40004694`: „bis 30 m2“, „von mehr als 30 m2 bis 60 m2“, „von mehr als 60 m2 bis
+    90 m2“, „von mehr als 90 m2“) für jede Nutzfläche. Für § 8 Abs 1 K-ZWAG 2027 (`LKT40021118`) gilt dasselbe bis auf genau 90 m², die nach dem
     Wortlaut unter Z 3 und Z 4 fallen; das Modell ordnet sie Z 3 zu (Lesart, `ktn_2027_neunzig_quadratmeter`). -/
 theorem ktn_stufen (n : Nat) :
     (n ≤ 30 → stufe ktnGrenzen n = 0) ∧ (30 < n → n ≤ 60 → stufe ktnGrenzen n = 1) ∧
@@ -786,7 +786,7 @@ theorem tirol_mindestbetrag_steigt :
 /-- **Befund (§ 5 Abs 1 ZAG, Beträge des Gesetzes): In jeder der drei Kategorien ist der Jahreshöchstbetrag genau das 150-Fache
     des Höchstsatzes je m²** (2.775 = 150 · 18,50; 2.115 = 150 · 14,10; 1.230 = 150 · 8,20 Euro). Für jede Geschoßfläche `n` ist der
     Höchstbetrag daher der Satz je m² mal der kleineren Zahl aus `n` und 150: Bis 150 m² wächst er mit der Fläche, ab 150 m² nicht
-    mehr. Das steht so nicht im Gesetz, es folgt aus seinen Zahlen. Nach § 5 Abs 3 ändern sich alle Beträge des Abs 1 „in dem
+    mehr. Das steht so nicht im Gesetz, es folgt aus seinen Zahlen. Nach § 5 Abs 3 ZAG (`LVB40043985`) ändern sich alle Beträge des Abs 1 „in dem
     Ausmaß“ der Indexänderung, also Sätze und Höchstbeträge im selben Verhältnis; ohne Rundung bliebe die Grenze bei 150 m². Eine
     Rundungsregel nennt Abs 3 nicht, die indexierten Werte sind nicht gelesen; für sie ist der Satz nicht bewiesen. -/
 theorem vbg_deckel_150 (a : Art) (f : Fassung) (n mo b : Nat) (nb : Bool) (k : Kat) :
@@ -817,19 +817,19 @@ theorem vbg_150_beidseitig :
 
 /-! ### Die Anpassungsverordnungen, nachgerechnet
 
-§ 4 Abs 4 TFLAG und § 7 Abs 4 ZWAG verlangen, die Höchstbeträge „entsprechend anzupassen“, sobald sich der Index um mehr als
-10 v.H. bzw. 5 % geändert hat; § 7 Abs 3 K-ZWAG verlangt die Neufestsetzung „entsprechend den Änderungen“ des Index ab 5 vH. Ein
+§ 4 Abs 4 TFLAG (`LTI40048099`) und § 7 Abs 4 ZWAG (`LSB40026215`) verlangen, die Höchstbeträge „entsprechend anzupassen“, sobald sich der Index um mehr als
+10 v.H. bzw. 5 % geändert hat; § 7 Abs 3 K-ZWAG (`LKT40004694`) verlangt die Neufestsetzung „entsprechend den Änderungen“ des Index ab 5 vH. Ein
 Faktor steht in den Verordnungen von Tirol und Salzburg nicht (RIS-Text gelesen); von der K-ZwaHV gibt das RIS nur die Beträge in der
 Anmerkung zu § 7 Abs 2 K-ZWAG wieder. Die folgenden Sätze zeigen, welcher eine Faktor alle Beträge einer Verordnung zugleich
 erklärt, mit der Rundungsregel des jeweiligen Gesetzes (Lesart: alle Beträge einer Verordnung mit demselben Faktor; die
 Indexwerte selbst sind nicht gelesen, sie stehen nicht im RIS). -/
 
-/-- § 4 Abs 4 Satz 3 TFLAG („auf ganze Euro kaufmännisch zu runden“), § 7 Abs 4 Satz 3 ZWAG („können dabei auf ganze Euro
+/-- § 4 Abs 4 Satz 3 TFLAG (`LTI40048099`: „auf ganze Euro kaufmännisch zu runden“), § 7 Abs 4 Satz 3 ZWAG (`LSB40026215`: „können dabei auf ganze Euro
     kaufmännisch gerundet werden“): der Betrag `betragCent` mal `zaehler / nenner`, auf ganze Euro gerundet, ab 50 Cent auf. -/
 def anpassenEuro (betragCent zaehler nenner : Nat) : Nat :=
   (betragCent * zaehler + 50 * nenner) / (100 * nenner) * 100
 
-/-- § 7 Abs 3 Satz 2 K-ZWAG: der Betrag `betragCent` mal `zaehler / nenner`, auf zehn Cent gerundet, „wobei Beträge über 5 Cent
+/-- § 7 Abs 3 Satz 2 K-ZWAG (`LKT40004694`): der Betrag `betragCent` mal `zaehler / nenner`, auf zehn Cent gerundet, „wobei Beträge über 5 Cent
     aufzurunden anderenfalls abzurunden sind“ (Lesart: ein Rest von genau 5 Cent wird abgerundet, ein Rest darüber, auch mit
     Bruchteilen eines Cents, aufgerundet). Setzt `nenner ≥ 1` voraus. -/
 def anpassenZehnCentKtn (betragCent zaehler nenner : Nat) : Nat :=
@@ -878,7 +878,7 @@ theorem sbg_vo_fuenf_prozent :
 example : sbg2026.map (· * 2) = [84000, 147000, 210000, 273000, 336000, 399000, 462000, 525000] := by decide
 
 /-- Salzburg 2027: Der Faktor ist auf vier Kommastellen eindeutig. Jeder Faktor `p / 10000`, der die Zeilen „> 70 bis 100 m²“
-    (1.050 → 1.103 Euro) und „> 220 m²“ (2.625 → 2.756 Euro) trifft, ist 1,0500. -/
+    von § 1 der Verordnungen LGBl. Nr. 88/2024 und 114/2026 (`LSB40028685`, `LSB40032063`) (1.050 → 1.103 Euro) und „> 220 m²“ (2.625 → 2.756 Euro) trifft, ist 1,0500. -/
 theorem sbg_vo_faktor_eindeutig (p : Nat)
     (h1 : anpassenEuro 105000 p 10000 = 110300) (h2 : anpassenEuro 262500 p 10000 = 275600) : p = 10500 := by
   unfold anpassenEuro at h1 h2; omega
@@ -919,7 +919,7 @@ example : (anpassenZehnCentKtn 3500 1179 1000 = 4130 ∧ anpassenZehnCentKtn 550
   ⟨by decide, fun ⟨h3, h4⟩ => absurd (ktn_vo_faktor_eindeutig 1180 h3 h4) (by decide)⟩
 
 /-- Die Rundungsregel des § 7 Abs 3 K-ZWAG an ihrer Grenze (Lesart): Ein Rest von genau 5 Cent wird abgerundet (41,25 → 41,20
-    Euro), 6 Cent werden aufgerundet (41,26 → 41,30 Euro), 4 Cent abgerundet. Anders der Wortlaut des § 8 Abs 2 K-ZWAG 2027 für die
+    Euro), 6 Cent werden aufgerundet (41,26 → 41,30 Euro), 4 Cent abgerundet. Anders der Wortlaut des § 8 Abs 2 K-ZWAG 2027 (`LKT40021118`) für die
     Indexanpassung ab 2028 („ab fünf Cent aufzurunden“, nicht modelliert). Hier mit dem Faktor 1, also nur die Rundung. -/
 theorem ktn_rundung_grenze :
     anpassenZehnCentKtn 4125 1 1 = 4120 ∧ anpassenZehnCentKtn 4126 1 1 = 4130 ∧ anpassenZehnCentKtn 4124 1 1 = 4120 := by

@@ -687,13 +687,13 @@ Die meisten Sätze dieses Abschnitts setzen einen gültigen ersten Gültigkeitst
 und `h2000`; die Tageszählung `Grundlagen.Datum.toTag` beginnt am 1. Jänner 2000), die Sätze zur Jahresvignette ein
 Kalenderjahr ab 2001. Sie beweisen die Annahme `erster ≤ letzterTag` der Sätze zu `LesartAb` allgemein
 (`erster_le_letzter`) und zählen die Kalendertage, an denen eine Vignette zur Benützung berechtigt (`Vignette.tage`).
-Bei der Jahresvignette ist das nicht ihre „Gültigkeitsdauer“ im Sinn von § 11 Abs 5 Satz 2 („Gültigkeitsdauer (Abs. 1
+Bei der Jahresvignette ist das nicht ihre „Gültigkeitsdauer“ im Sinn von § 11 Abs 5 Satz 2 (`NOR40272738`: „Gültigkeitsdauer (Abs. 1
 erster Satz)“, das Kalenderjahr), sondern das Kalenderjahr samt Dezember des Vorjahres und Jänner des Folgejahres.
 Gezählt wird ab dem ersten Gültigkeitstag als ganzem Tag; wann eine gekaufte digitale Vignette wirksam wird, ist nicht
 modelliert (`## Nicht modelliert`). -/
 
 /-- Zahl der Kalendertage, an denen die Vignette zur Benützung berechtigt, der erste und der letzte Gültigkeitstag
-    mitgezählt (§ 11 Abs 1; bei der Zweimonatsvignette endet die Gültigkeit nach Satz 3 und 4 „mit Ablauf“ des letzten
+    mitgezählt (§ 11 Abs 1, `NOR40272738`; bei der Zweimonatsvignette endet die Gültigkeit nach Satz 3 und 4 „mit Ablauf“ des letzten
     Tages). -/
 def Vignette.tage (v : Vignette) : Nat := v.letzterTag + 1 - v.erster.toTag
 
@@ -753,7 +753,7 @@ example : ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).guelti
 
 /-- Zehntages- und Eintagesvignette: 10 und 1 Kalendertag, für jeden ersten Gültigkeitstag. **Ausgewiesen:** Das
     folgt unmittelbar aus der Definition `Vignette.letzterTag` (erster Tag plus 9, erster Tag selbst), die § 11 Abs 1
-    Satz 5 und 6 („während zehn aufeinanderfolgender Kalendertage“, „Gültigkeit von einem Kalendertag“) umsetzt. -/
+    Satz 5 und 6 (`NOR40272738`: „während zehn aufeinanderfolgender Kalendertage“, „Gültigkeit von einem Kalendertag“) umsetzt. -/
 theorem tage_zehntages_eintages (d : Datum) :
     ({ typ := .zehntages, erster := d } : Vignette).tage = 10 ∧
     ({ typ := .eintages, erster := d } : Vignette).tage = 1 := by
@@ -767,7 +767,7 @@ example : ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).tage =
   ⟨(tage_zehntages_eintages _).1, (tage_zehntages_eintages _).2⟩
 
 /-- **Die Zweimonatsvignette berechtigt an 60 bis 63 Kalendertagen**, für jeden gültigen ersten Gültigkeitstag ab
-    2000. Sie endet nach § 11 Abs 1 Satz 3 und 4 mit Ablauf des Tages mit demselben Tagesdatum im zweiten Monat (fehlt
+    2000. Sie endet nach § 11 Abs 1 Satz 3 und 4 (`NOR40272738`) mit Ablauf des Tages mit demselben Tagesdatum im zweiten Monat (fehlt
     er, des Monatsletzten), das ist `plusMonate d 2`, 59 bis 62 Tage nach dem ersten Gültigkeitstag
     (`Grundlagen.Datum.monate_laenge`); mit dem ersten Tag mitgezählt sind es 60 bis 63 Tage. Beide Grenzen werden
     erreicht (`tage_zweimonats_grenzen`). Dass der Tag mit demselben Tagesdatum selbst noch gilt, steht im Wortlaut
@@ -855,7 +855,7 @@ example : ({ typ := .zweimonats, erster := ⟨2026, 12, 30⟩ } : Vignette).letz
   zweimonats_ende_monoton _ _ (by decide) (by decide) (by decide) (by decide)
 
 /-- **Die Jahresvignette für das Kalenderjahr `k` berechtigt an 427 Kalendertagen, im Schaltjahr an 428**, für jedes
-    Kalenderjahr ab 2001: vom 1. Dezember des Vorjahres bis 31. Jänner des Folgejahres (§ 11 Abs 1 Satz 1, „auch im
+    Kalenderjahr ab 2001: vom 1. Dezember des Vorjahres bis 31. Jänner des Folgejahres (§ 11 Abs 1 Satz 1, `NOR40272738`: „auch im
     Dezember des Vorjahres und im Jänner des Folgejahres“), also 31 + 365 (oder 366) + 31 Tage. Das Vorjahr und das
     Folgejahr zählen nur mit Dezember und Jänner und damit ohne Februar; ein Schalttag zählt nur, wenn `k` selbst ein
     Schaltjahr ist. -/
