@@ -83,8 +83,10 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung; am 12. Dezember 
 * **Rundungsrest unter einem Cent je Antrag (`rundungsrest_unter_einem_cent_je_antrag`, `kuerzung_scharf`):** Rundet man jeden
   gekürzten Betrag auf ganze Cent ab (Annahme des Modells, das Gesetz regelt die Rundung nicht), bleibt von der Obergrenze weniger
   als ein Cent je Antrag ungenutzt; drei Anträge zu 1 Cent bei 2 Cent Obergrenze zeigen, dass die Schranke erreicht wird.
-* **Größere Gesamtsumme, nie mehr für den Einzelnen (`mehr_beantragt_weniger`, `gekuerzt_monoton`):** Bei gleicher Obergrenze bekommt ein Antrag
-  bei größerer Gesamtsumme nie mehr; ein höherer eigener Antrag bekommt bei gleicher Gesamtsumme nie weniger.
+* **Größere Gesamtsumme, nie mehr für den Einzelnen; höherer eigener Antrag, nie weniger (`mehr_beantragt_weniger`,
+  `gekuerzt_monoton_eigener_antrag`):** Bei gleicher Obergrenze bekommt ein Antrag bei größerer Gesamtsumme nie mehr. Wer selbst mehr
+  beantragt, während die anderen Anträge gleich bleiben (die Gesamtsumme wächst dann mit), bekommt nach der Kürzung nie weniger, auch
+  wenn sein höherer Antrag die Kürzung erst auslöst (`gekuerzt_monoton` ist der Hilfssatz bei fester Gesamtsumme).
 * **Die Tabelle des § 25 Abs 3 enthält für 2023 schon den Preisstabilitätsmechanismus (`mehrbelastung_2023_angepasst`):** 9,75 Cent
   passen (nach der Rechnung oben) zum angepassten Ausgabewert von 32,50 Euro, nicht zu den 35 Euro der Tabelle des § 10 Abs 1.
 
@@ -114,7 +116,7 @@ namespace AustrianLawLean.NEHG.Entlastung
 /-! ## Mehrbelastung je Liter (§ 25 Abs 3) -/
 
 /-- § 25 Abs 3: die Mehrbelastung je Liter Gasöl in Hundertstel Cent (2,25 Cent sind 225); `none` für 2026 und 2027 (durch
-    Verordnung festzulegen, im RIS nicht kundgemacht) und alle anderen Jahre ohne Entlastung. -/
+    Verordnung festzulegen, im RIS nicht gefunden, Stand 12. Dezember 2026) und alle anderen Jahre ohne Entlastung. -/
 def mehrbelastung : Nat → Option Nat
   | 2022 => some 225
   | 2023 => some 975
@@ -176,7 +178,7 @@ theorem mehrbelastung_staffel :
   decide
 
 /-- Befund: Für 2026 und 2027 steht im Gesetz kein Betrag je Liter, die Entlastung kann nicht gerechnet werden (die Verordnung
-    ist nicht kundgemacht). -/
+    ist im RIS nicht gefunden, Stand 12. Dezember 2026). -/
 theorem mehrbelastung_2026_offen :
     mehrbelastung 2026 = none ∧ mehrbelastung 2027 = none ∧
     entlastungCent 2026 1000 {} = none ∧ entlastungCent 2027 1000 {} = none := by
@@ -352,13 +354,80 @@ example : gekuerzt 10000000000 5000000000 60000 = 30000 ∧ gekuerzt 6000000000 
     gekuerzt 10000000000 5000000000 60000 ≤ gekuerzt 6000000000 5000000000 60000 :=
   ⟨by decide, by decide, mehr_beantragt_weniger _ _ _ _ (by decide)⟩
 
-/-- Befund (§ 24 Abs 2 letzter Satz): Wer mehr beantragt, bekommt nach der Kürzung nie weniger (bei gleicher Gesamtsumme und
-    Obergrenze). -/
+/-- Hilfssatz (§ 24 Abs 2 letzter Satz): Bei gleicher Gesamtsumme und Obergrenze ergibt ein höherer Betrag nach der Kürzung nie
+    weniger. Für den wirklichen Fall, in dem der höhere eigene Antrag die Gesamtsumme mit erhöht, siehe
+    `gekuerzt_monoton_eigener_antrag`. -/
 theorem gekuerzt_monoton (summe grenze b b' : Nat) (h : b ≤ b') : gekuerzt summe grenze b ≤ gekuerzt summe grenze b' := by
   unfold gekuerzt
   split
   · exact h
   · exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+
+/-- Befund (§ 24 Abs 2 letzter Satz, für jeden Antrag): Wer selbst mehr beantragt, während die übrigen Anträge (zusammen `andere`)
+    gleich bleiben, bekommt nach der aliquoten Kürzung nie weniger, obwohl sein höherer Antrag die Gesamtsumme erhöht und die
+    Kürzung womöglich erst auslöst. -/
+theorem gekuerzt_monoton_eigener_antrag (andere grenze b b' : Nat) (h : b ≤ b') :
+    gekuerzt (andere + b) grenze b ≤ gekuerzt (andere + b') grenze b' := by
+  obtain ⟨d, rfl⟩ : ∃ d, b' = b + d := ⟨b' - b, by omega⟩
+  unfold gekuerzt
+  by_cases h1 : andere + b ≤ grenze
+  · simp only [h1, ↓reduceIte]
+    by_cases h2 : andere + (b + d) ≤ grenze
+    · simp only [h2, ↓reduceIte]; omega
+    · simp only [h2, ↓reduceIte]
+      have hpos : 0 < andere + (b + d) := by omega
+      apply (Nat.le_div_iff_mul_le hpos).2
+      have e1 : b * (andere + (b + d)) = b * (andere + b) + b * d := by
+        rw [← Nat.mul_add, Nat.add_assoc]
+      have e2 : (b + d) * grenze = b * grenze + d * grenze := Nat.add_mul _ _ _
+      have i1 : b * (andere + b) ≤ b * grenze := Nat.mul_le_mul_left _ h1
+      have i2 : b * d ≤ d * grenze := by
+        rw [Nat.mul_comm b d]; exact Nat.mul_le_mul_left _ (by omega)
+      omega
+  · have h3 : ¬ andere + (b + d) ≤ grenze := by omega
+    simp only [h1, h3, ↓reduceIte]
+    have hpos : 0 < andere + (b + d) := by omega
+    have hpos' : 0 < andere + b := by omega
+    apply (Nat.le_div_iff_mul_le hpos).2
+    generalize hq : b * grenze / (andere + b) = q
+    have hq1 : q * (andere + b) ≤ b * grenze := by rw [← hq]; exact Nat.div_mul_le_self _ _
+    have hqg : q ≤ grenze := by
+      apply Nat.le_of_mul_le_mul_right _ hpos'
+      calc q * (andere + b) ≤ b * grenze := hq1
+        _ ≤ (andere + b) * grenze := Nat.mul_le_mul_right _ (by omega)
+        _ = grenze * (andere + b) := Nat.mul_comm _ _
+    have e1 : q * (andere + (b + d)) = q * (andere + b) + q * d := by
+      rw [← Nat.mul_add, Nat.add_assoc]
+    have e2 : (b + d) * grenze = b * grenze + d * grenze := Nat.add_mul _ _ _
+    have i2 : q * d ≤ d * grenze := by
+      rw [Nat.mul_comm q d]; exact Nat.mul_le_mul_left _ hqg
+    omega
+
+/-- Anwendungen bei 50 Mio. Euro Obergrenze und 49,9994 Mio. Euro anderen Anträgen: 500 Euro eigener Antrag bleiben ungekürzt
+    (Summe 49,9999 Mio.); 1 000 Euro lösen die Kürzung aus (Summe 50,0004 Mio.) und ergeben 999,99 Euro, mehr als 500 Euro. Bei
+    60 Mio. Euro anderen Anträgen ergibt ein Antrag über 600 Euro 499,99 Euro, einer über 1 200 Euro 999,98 Euro (`gekuerzt_monoton`
+    bei fester Gesamtsumme: 1 200 Euro ergeben dort 1 000 Euro statt 500). -/
+example :
+    gekuerzt (4999940000 + 50000) 5000000000 50000 = 50000 ∧
+    gekuerzt (4999940000 + 100000) 5000000000 100000 = 99999 ∧
+    gekuerzt (4999940000 + 50000) 5000000000 50000 ≤ gekuerzt (4999940000 + 100000) 5000000000 100000 ∧
+    gekuerzt (6000000000 + 60000) 5000000000 60000 = 49999 ∧
+    gekuerzt (6000000000 + 120000) 5000000000 120000 = 99998 ∧
+    gekuerzt 6000000000 5000000000 60000 ≤ gekuerzt 6000000000 5000000000 120000 :=
+  ⟨by decide, by decide, gekuerzt_monoton_eigener_antrag _ _ _ _ (by decide), by decide, by decide,
+   gekuerzt_monoton _ _ _ _ (by decide)⟩
+
+/-- Anwendungen von `kuerzung_nie_mehr`, `gesamt_nie_ueber_obergrenze`, `ohne_ueberschreitung_ungekuerzt` und
+    `summe_gekuerzt_hoechstens_grenze`: 600 Euro bei 60 Mio. Euro Anträgen und 50 Mio. Obergrenze werden 500 Euro, nicht mehr als
+    beantragt; die ganze Summe gekürzt ist genau die Obergrenze; zwei Anträge zu 20 und 30 Mio. Euro (zusammen genau 50 Mio.)
+    bleiben ungekürzt; drei Anträge zu 30, 20 und 10 Mio. Euro ergeben zusammen höchstens 50 Mio. -/
+example :
+    gekuerzt 6000000000 5000000000 60000 ≤ 60000 ∧
+    gekuerzt 6000000000 5000000000 6000000000 ≤ 5000000000 ∧
+    kuerzeAlle 5000000000 [2000000000, 3000000000] = [2000000000, 3000000000] ∧
+    (kuerzeAlle 5000000000 [3000000000, 2000000000, 1000000000]).sum ≤ 5000000000 :=
+  ⟨(kuerzung_nie_mehr _ _ _).1, gesamt_nie_ueber_obergrenze _ _,
+   ohne_ueberschreitung_ungekuerzt _ _ (by decide), summe_gekuerzt_hoechstens_grenze _ _⟩
 
 /-! ## Mehrbelastung und Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz) -/
 

@@ -69,7 +69,8 @@ Preisstabilitätsmechanismus wiederholt (`--gericht Vfgh` und `--gericht Vwgh`):
 * **Der Ausgabewert 2026 und 2027 ergibt sich aus § 19 Satz 2 (`ausgabewert_2026_2027`):** § 10 Abs 1 nennt die Beträge nur bis 2025
   (55 Euro). Der Handel läuft nach § 9 bis 31. Dezember 2027 („fortgesetzt“, Überführungsphase seit 1. Jänner 2025), und für den
   Fall der Fortsetzung ordnet § 19 Satz 2 „den in § 10 für das Jahr 2025 festgesetzten Wert“ an: 55 Euro je Tonne, für 2026 und
-  2027 gleich. Das ist eine Lesart des Wortlauts, keine Aussage einer Entscheidung. Einen Betrag mit höherem Wert für 2026 oder 2027
+  2027 gleich, unter Annahme 4 (keine Anpassung des Werts für 2025; nach einer Halbierung 2024 ergäbe die Lesart `angepasst`
+  50 Euro, `halbierung_2024_je_lesart`). Das ist eine Lesart des Wortlauts, keine Aussage einer Entscheidung. Einen Betrag mit höherem Wert für 2026 oder 2027
   enthält die geltende Fassung nicht. Eine Kundmachung nach dem Preisstabilitätsmechanismus (§ 10 Abs 2) ist im RIS nur für 2023
   zu finden (BGBl. II Nr. 460/2022, Anmerkung zu § 10 Abs 1); für 2024 bis 2027 wurde keine gefunden (Suche nach Verordnungen
   zum NEHG 2022, Stand 7. Dezember 2026).
@@ -98,14 +99,15 @@ Preisstabilitätsmechanismus wiederholt (`--gericht Vfgh` und `--gericht Vwgh`):
   Halbierung im Jahr 2024 gilt das nicht allgemein (`halbierung_2024_je_lesart`): Ein Folgejahr nach Abs 1 gibt es dann nicht mehr;
   nach der Lesart `tabelle` des § 19 Satz 2 würde sie 2026 über § 19 nachgeholt, nach der Lesart `angepasst` nie.
 * **Der Ausgabewert sinkt auch mit dem Mechanismus nie (`jahreswert_nie_sinkt`), mit einer Ausnahme je nach Lesart des § 19
-  (`lesart_tabelle_kann_sinken`):** Für jede Folge von Feststellungen bleibt der Wert von Jahr zu Jahr gleich oder steigt, weil die
-  Erhöhungsbeträge nicht fallen. Nur wenn der Mechanismus 2024 angehoben hätte (60 Euro für 2025) und § 19 Satz 2 („den in § 10
+  (`lesart_tabelle_kann_sinken`):** Nach der Lesart `angepasst` des § 19 Satz 2 bleibt der Wert für jede Folge von Feststellungen
+  von Jahr zu Jahr gleich oder steigt, weil die Erhöhungsbeträge nicht fallen; nach der Lesart `tabelle` gilt das, solange 2024
+  nicht angehoben wurde. Nur wenn der Mechanismus 2024 angehoben hätte (60 Euro für 2025) und § 19 Satz 2 („den in § 10
   für das Jahr 2025 festgesetzten Wert“) die Tabelle des Abs 1 meint, fiele der Wert 2026 auf 55 Euro; meint er den angepassten
   Wert, blieben 60 Euro. Eine Anpassung für 2025 ist im RIS nicht gefunden (Annahme 4); mit dieser Annahme ergeben beide Lesarten
   55 Euro.
-* **Ab 2025 ist der Mechanismus wirkungslos (`ab_2025_ohne_wirkung`, nach beiden Lesarten; ausgewiesen):** Abs 1 nennt keinen Wert
-  für 2026, also gibt es keinen Erhöhungsbetrag mehr; eine Feststellung im Jahr 2025 oder später ändert keinen Ausgabewert. Das steckt
-  in der Definition `jahreswert` (mit § 19 Satz 2) und wird dort nur ausgefaltet.
+* **Im Modell wirkt eine Feststellung ab 2025 auf keinen Ausgabewert (`ab_2025_ohne_wirkung`, nach beiden Lesarten; ausgewiesen):**
+  Abs 1 nennt keinen Wert für 2026, und das Modell liest Abs 2 Satz 4 so, dass es ohne diesen Wert keinen Erhöhungsbetrag gibt
+  (Lesart, nicht Wortlaut). Das steckt in der Definition `jahreswert` (mit § 19 Satz 2) und wird dort nur ausgefaltet.
 
 **Annahme 1 (Faktoren 2025 bis 2027):** Das Modell setzt die Faktoren der Anlage 1 auch für 2025 bis 2027 an. Der Gesetzestext
 verweist für diese Jahre auf IPCC-Leitlinien (Anlage 3, § 3 Abs 1 Z 2, § 6 Abs 2); die Standardfaktoren dort können davon abweichen.
@@ -170,7 +172,9 @@ def phaseAm (jahr monat : Nat) : Phase :=
 
 /-- § 10 Abs 1 und § 19 Satz 2: der Ausgabewert eines nationalen Emissionszertifikats in Cent je Tonne Kohlenstoffdioxid im
     Jahr und Monat; `none`, wenn kein Handel besteht. 2022: 30 Euro, 2023: 32,5 Euro (Anmerkung, BGBl. II Nr. 460/2022),
-    2024: 45 Euro, 2025: 55 Euro; für 2026 und 2027 nach § 19 Satz 2 der Wert für 2025. -/
+    2024: 45 Euro, 2025: 55 Euro; für 2026 und 2027 nach § 19 Satz 2 der Wert für 2025. Gebaut auf den bekannten
+    Feststellungen des Preisstabilitätsmechanismus (Annahme 4: keine Anpassung für 2024 und 2025), siehe
+    `jahreswert_wie_ausgabewert`. -/
 def ausgabewert (jahr monat : Nat) : Option Nat :=
   match phaseAm jahr monat with
   | .keine => none
@@ -265,8 +269,8 @@ theorem ausgabewert_staffel :
     ausgabewert 2025 6 = some 5500 ∧ ausgabewert 2022 9 = none := by
   decide
 
-/-- Befund: Für 2026 und 2027 gilt nach § 19 Satz 2 der Wert für 2025 (55 Euro je Tonne), in jedem Monat; ab 2028 gibt das
-    NEHG 2022 keinen Ausgabewert. -/
+/-- Befund: Für 2026 und 2027 gilt nach § 19 Satz 2 (`NOR40262210`) der Wert für 2025 (55 Euro je Tonne), in jedem Monat; ab
+    2028 gibt das NEHG 2022 keinen Ausgabewert. Unter Annahme 4 (`ausgabewert` beruht auf den bekannten Feststellungen). -/
 theorem ausgabewert_2026_2027 :
     (∀ m, 1 ≤ m → m ≤ 12 → ausgabewert 2026 m = ausgabewert 2025 m) ∧
     (∀ m, 1 ≤ m → m ≤ 12 → ausgabewert 2027 m = some 5500) ∧
@@ -362,9 +366,13 @@ theorem ausgabewert_monoton {j m j' m' x y : Nat} (hx : ausgabewert j m = some x
   all_goals omega
 
 /-- Anwendung von `ausgabewert_monoton` auf zwei Zeitpunkte (Monate): Im Oktober 2022 (30 Euro) ist der Wert nicht höher als im Juli 2027
-    (55 Euro). -/
-example : (3000 : Nat) ≤ 5500 :=
-  ausgabewert_monoton (j := 2022) (m := 10) (j' := 2027) (m' := 7) (by decide) (by decide) (Or.inl (by decide))
+    (55 Euro), und im März 2023 (32,50 Euro) nicht höher als im Februar 2024 (45 Euro). -/
+example : ausgabewert 2022 10 = some 3000 ∧ ausgabewert 2027 7 = some 5500 ∧ (3000 : Nat) ≤ 5500 ∧
+    ausgabewert 2023 3 = some 3250 ∧ ausgabewert 2024 2 = some 4500 ∧ (3250 : Nat) ≤ 4500 :=
+  ⟨by decide, by decide,
+   ausgabewert_monoton (j := 2022) (m := 10) (j' := 2027) (m' := 7) (by decide) (by decide) (Or.inl (by decide)),
+   by decide, by decide,
+   ausgabewert_monoton (j := 2023) (m := 3) (j' := 2024) (m' := 2) (by decide) (by decide) (Or.inl (by decide))⟩
 
 /-! ## Preisstabilitätsmechanismus (§ 10 Abs 2 und 3)
 
@@ -380,7 +388,7 @@ def tabelle : Nat → Option Nat
   | 2025 => some 5500
   | _ => none
 
-/-- § 10 Abs 2 Satz 4: der Erhöhungsbetrag vom Jahr `jahr` auf das folgende, „die Differenz des Ausgabewertes des laufenden
+/-- § 10 Abs 2 Satz 4 (`NOR40262181`): der Erhöhungsbetrag vom Jahr `jahr` auf das folgende, „die Differenz des Ausgabewertes des laufenden
     Kalenderjahres und des folgenden Kalenderjahres gemäß Abs. 1“, in Cent; `none`, wenn Abs 1 für eines der beiden Jahre keinen
     Wert nennt (so für 2025 auf 2026). -/
 def erhoehungsbetrag (jahr : Nat) : Option Nat :=
@@ -437,7 +445,7 @@ def angepasst (jahr : Nat) (a : Ausgang) : Option Nat :=
       | .angehoben => w + e + e / 2)
   | _, _ => none
 
-/-- Die zwei Lesarten des § 19 Satz 2 („den in § 10 für das Jahr 2025 festgesetzten Wert“), die nur auseinandergehen, wenn der
+/-- Die zwei Lesarten des § 19 Satz 2 (`NOR40262210`; „den in § 10 für das Jahr 2025 festgesetzten Wert“), die nur auseinandergehen, wenn der
     Mechanismus den Wert für 2025 angepasst hat. -/
 inductive Lesart19 where
   /-- Der Wert der Tabelle des § 10 Abs 1 für 2025 (55 Euro), wie ihn Abs 2 Satz 5 für die Folgejahre stehen lässt. -/
@@ -458,7 +466,7 @@ def jahreswert (l : Lesart19) (f : Nat → Ausgang) (jahr : Nat) : Option Nat :=
       | .angepasst => angepasst 2024 (f 2024))
   else none
 
-/-- Die bekannten Feststellungen: 2022 löste der Mechanismus aus (Anmerkung zu § 10 Abs 1: „gemäß BGBl. II Nr. 460/2022 für
+/-- Die bekannten Feststellungen: 2022 löste der Mechanismus aus (Anmerkung zu § 10 Abs 1, `NOR40262181`: „gemäß BGBl. II Nr. 460/2022 für
     2023: 32,5 Euro“, also halbiert). Für 2023 bis 2025 trägt die konsolidierte Fassung keine Anmerkung, eine Kundmachung ist im
     RIS nicht gefunden (siehe Dateikopf); das Modell setzt dort `unveraendert` (Annahme, wie `ausgabewert`). -/
 def bekannt : Nat → Ausgang
@@ -478,6 +486,11 @@ theorem ausgang_gdw (v l : Nat) :
     (ausgang v l = .halbiert ↔ 9 * v < 8 * l) ∧ (ausgang v l = .angehoben ↔ 8 * l < 7 * v) := by
   unfold ausgang
   by_cases h1 : 9 * v < 8 * l <;> by_cases h2 : 8 * l < 7 * v <;> simp [h1, h2] <;> omega
+
+/-- Anwendung von `ausgang_gdw` auf Indexwerte 1 000 und 1 126 (12,6 Prozent Anstieg): halbiert, weil 9 000 < 9 008; bei
+    1 000 und 874 (12,6 Prozent Rückgang) angehoben, weil 6 992 < 7 000. -/
+example : ausgang 1000 1126 = .halbiert ∧ ausgang 1000 874 = .angehoben :=
+  ⟨(ausgang_gdw 1000 1126).1.2 (by decide), (ausgang_gdw 1000 874).2.2 (by decide)⟩
 
 /-- Befund (§ 10 Abs 2 Satz 4, Tabelle des Abs 1): Die Erhöhungsbeträge sind 5, 10 und 10 Euro (500, 1 000 und 1 000 Cent),
     alle gerade: Die Hälfte ist in Cent genau, `angepasst` rundet nie. Für 2025 auf 2026 gibt es keinen Erhöhungsbetrag nach Abs 1. -/
@@ -537,8 +550,9 @@ theorem jahreswert_werte (l : Lesart19) (f : Nat → Ausgang) :
     jahreswert .tabelle f 2026 = some 5500 ∧ jahreswert .angepasst f 2026 = angepasst 2024 (f 2024) := by
   simp [jahreswert, tabelle]
 
-/-- Befund (§ 10 Abs 2 und § 19 Satz 2 nach der Lesart `angepasst`): Der Ausgabewert sinkt von einem Jahr zum nächsten **nie**,
-    gleich wie der Mechanismus in jedem einzelnen Jahr ausgeht (für jede Folge von Feststellungen `f`). Das liegt an den Beträgen:
+/-- Befund (§ 10 Abs 2 und § 19 Satz 2): Nach der Lesart `angepasst`, und nach der Lesart `tabelle`, solange 2024 nicht angehoben
+    wurde, sinkt der Ausgabewert von einem Jahr zum nächsten **nie**, gleich wie der Mechanismus in jedem einzelnen Jahr ausgeht
+    (für jede solche Folge von Feststellungen `f`). Das liegt an den Beträgen:
     Die Erhöhungsbeträge (5, 10, 10 Euro) fallen nicht, und so bleibt auch eine Anhebung im einen und eine Halbierung im nächsten
     Jahr ohne Rückgang (2023 angehoben 37,50 Euro, 2024 halbiert 40 Euro). Nach der Lesart `tabelle` gilt das nur, wenn 2024 nicht
     angehoben wurde (`lesart_tabelle_kann_sinken`). -/
@@ -582,9 +596,11 @@ theorem jahreswert_nie_sinkt (l : Lesart19) (f : Nat → Ausgang) (hl : l = .ang
 
 /-- Anwendung von `jahreswert_nie_sinkt` auf eine ungünstige Folge: 2022 angehoben (2023: 37,50 Euro), 2023 halbiert (2024:
     40 Euro). -/
-example : (3750 : Nat) ≤ 4000 :=
-  jahreswert_nie_sinkt .tabelle (fun j => if j = 2022 then .angehoben else .halbiert) (Or.inr (by decide))
-    2023 3750 4000 (by decide) (by decide)
+example : jahreswert .tabelle (fun j => if j = 2022 then .angehoben else .halbiert) 2023 = some 3750 ∧
+    jahreswert .tabelle (fun j => if j = 2022 then .angehoben else .halbiert) 2024 = some 4000 ∧ (3750 : Nat) ≤ 4000 :=
+  ⟨by decide, by decide,
+   jahreswert_nie_sinkt .tabelle (fun j => if j = 2022 then .angehoben else .halbiert) (Or.inr (by decide))
+    2023 3750 4000 (by decide) (by decide)⟩
 
 /-- Befund (Grenze der Lesart `tabelle` des § 19 Satz 2): Hätte der Mechanismus 2024 den Erhöhungsbetrag angehoben (fallende
     Energiepreise), wäre der Ausgabewert 2025 60 Euro, und nach der Lesart `tabelle` fiele er 2026 auf die 55 Euro der Tabelle
@@ -638,5 +654,16 @@ theorem ab_2025_ohne_wirkung (l : Lesart19) (f g : Nat → Ausgang) (h : ∀ j, 
       rw [h (jahr - 1) (by omega)]
     · simp only [h1, h2, ↓reduceIte]
       cases l <;> simp [h 2024 (by omega)]
+
+/-- Anwendung von `ab_2025_ohne_wirkung`: Eine Halbierung oder Anhebung im Jahr 2025 ändert 2026 nichts gegenüber den bekannten
+    Feststellungen (55 Euro nach beiden Lesarten), und mit den bekannten Feststellungen ergibt `jahreswert` für 2024 denselben
+    Wert wie `ausgabewert` im Dezember (`jahreswert_wie_ausgabewert`): 45 Euro. -/
+example :
+    jahreswert .tabelle (fun j => if j = 2025 then .angehoben else bekannt j) 2026 = jahreswert .tabelle bekannt 2026 ∧
+    jahreswert .angepasst (fun j => if j = 2025 then .halbiert else bekannt j) 2026 = some 5500 ∧
+    jahreswert .angepasst bekannt 2024 = ausgabewert 2024 12 ∧ ausgabewert 2024 12 = some 4500 :=
+  ⟨(ab_2025_ohne_wirkung .tabelle _ _ (fun j hj => by simp [show j ≠ 2025 by omega]) 2026).1,
+   by rw [(ab_2025_ohne_wirkung .angepasst _ bekannt (fun j hj => by simp [show j ≠ 2025 by omega]) 2026).1]; decide,
+   jahreswert_wie_ausgabewert _ _, by decide⟩
 
 end AustrianLawLean.NEHG.Preis

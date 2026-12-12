@@ -92,9 +92,10 @@ open NEHG.Preis in
     Kundmachung dazu ist im RIS nicht gefunden, die konsolidierte Fassung trägt nur die Anmerkung für 2023). -/
 theorem frage_preisstabilitaet_2026 :
     erhoehungsbetrag 2025 = none ∧
-    (∀ l, jahreswert l (fun j => if j = 2025 then .halbiert else bekannt j) 2026 = some 5500) := by
+    (∀ l a, jahreswert l (fun j => if j = 2025 then a else bekannt j) 2026 = some 5500) := by
   refine ⟨rfl, ?_⟩
-  intro l
+  intro l a
+  rw [(ab_2025_ohne_wirkung l _ bekannt (fun j hj => by simp [show j ≠ 2025 by omega]) 2026).1]
   cases l <;> decide
 
 open NEHG.Entlastung in
