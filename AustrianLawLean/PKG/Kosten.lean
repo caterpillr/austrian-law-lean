@@ -130,4 +130,101 @@ theorem sonstige_kosten_nicht_belastbar :
     vrgVermoegenBelastbar .veranlagungsVerguetung = true ∧ vrgVermoegenBelastbar .veranlagungsVerguetungSicherheitsVRG = true ∧
     vrgVermoegenBelastbar .sonstige = false := by decide
 
+/-! ### Für alle Beträge (Tiefe)
+
+Die Sätze oben prüfen einzelne Werte. Die folgenden gelten für jeden Höchstbetrag `h` und jeden Betrag in Cent; die
+Beispiele danach wenden sie auf den Grundbetrag an. Gesetzessatz bleibt es bei „höchstens“: Das Modell rechnet den
+Höchstbetrag in ganzen Cent abgerundet (Lesart, siehe Annahmen). -/
+
+/-- Der Höchstbetrag des Kostenbeitrags (Abs 2) wächst mit dem Unverfallbarkeitsbetrag, ohne zu fallen: Wer mehr
+    übertragen lässt, hat keinen niedrigeren Höchstbetrag. -/
+theorem kostenbeitrag_ub_monoton (h ub1 ub2 k1 k2 : Nat) (hub : ub1 ≤ ub2)
+    (h1 : hoechstKostenbeitragUnverfallbarkeit (some h) ub1 = some k1)
+    (h2 : hoechstKostenbeitragUnverfallbarkeit (some h) ub2 = some k2) : k1 ≤ k2 := by
+  simp [hoechstKostenbeitragUnverfallbarkeit] at h1 h2
+  have : ub1 / 100 ≤ ub2 / 100 := Nat.div_le_div_right hub
+  omega
+
+/-- Der Höchstbetrag wächst auch mit dem Höchstbetrag `h` selbst: Ist der Betrag höher, ist es auch das Ergebnis (Abs 5
+    ist nicht modelliert; ob ein kundgemachter Betrag steigt, sagt dieser Satz nicht). -/
+theorem kostenbeitrag_ub_monoton_hoechstbetrag (h1 h2 ub k1 k2 : Nat) (hh : h1 ≤ h2)
+    (e1 : hoechstKostenbeitragUnverfallbarkeit (some h1) ub = some k1)
+    (e2 : hoechstKostenbeitragUnverfallbarkeit (some h2) ub = some k2) : k1 ≤ k2 := by
+  simp [hoechstKostenbeitragUnverfallbarkeit] at e1 e2
+  omega
+
+/-- Scharfe Stelle für jeden Höchstbetrag `h`: Ab einem Unverfallbarkeitsbetrag von `100 * h` Cent ist das Ergebnis `h`;
+    darunter ist es der abgerundete Prozentsatz. Der Höchstbetrag kürzt erst ab `100 * (h + 1)` Cent wirklich: von
+    `100 * h` bis `100 * h + 99` ist der abgerundete Prozentsatz ebenfalls `h`. -/
+theorem kostenbeitrag_ub_scharf (h ub : Nat) :
+    (100 * h ≤ ub → hoechstKostenbeitragUnverfallbarkeit (some h) ub = some h) ∧
+    (ub < 100 * h → hoechstKostenbeitragUnverfallbarkeit (some h) ub = some (ub / 100)) := by
+  constructor <;> intro hh <;> simp [hoechstKostenbeitragUnverfallbarkeit] <;> omega
+
+/-- Der Höchstbetrag ist der größte Cent-Betrag, der 1,0 vH nicht übersteigt und den Höchstbetrag einhält
+    (Abrundung als Lesart: „höchstens“ in ganzen Cent). -/
+theorem kostenbeitrag_ub_groesster (h ub k : Nat) (hk : hoechstKostenbeitragUnverfallbarkeit (some h) ub = some k) :
+    k * 100 ≤ ub ∧ k ≤ h ∧ ∀ m, m * 100 ≤ ub → m ≤ h → m ≤ k := by
+  simp [hoechstKostenbeitragUnverfallbarkeit] at hk
+  refine ⟨?_, by omega, ?_⟩
+  · have : k ≤ ub / 100 := by omega
+    exact Nat.le_trans (Nat.mul_le_mul_right 100 this) (Nat.div_mul_le_self ub 100)
+  · intro m hm hmh
+    have : m ≤ ub / 100 := (Nat.le_div_iff_mul_le (by omega)).2 hm
+    omega
+
+/-- Gleiche Rechenform von Abs 3 und Abs 2 bei gleichem Höchstbetrag `h`: Der Höchstbetrag bei einer Deckungsrückstellung
+    von `2 * x` Cent (0,5 vH) ist der bei einem Unverfallbarkeitsbetrag von `x` Cent (1,0 vH). Einmalig (Abs 2) gegenüber
+    jährlich (Abs 3) und die verschiedenen Grundbeträge (300 und 100 Euro) bleiben unberührt. -/
+theorem beitragsfrei_halber_satz (h x : Nat) :
+    hoechstKostenbeitragBeitragsfrei (some h) (2 * x) = hoechstKostenbeitragUnverfallbarkeit (some h) x := by
+  simp [hoechstKostenbeitragBeitragsfrei, hoechstKostenbeitragUnverfallbarkeit]
+  have : 2 * x / 200 = x / 100 := by omega
+  rw [this]
+
+/-- Beitragsfreie Anwartschaft (Abs 3): scharfe Stelle für jeden Höchstbetrag `h`; ab einer Deckungsrückstellung von
+    `200 * h` Cent ist das Ergebnis `h` (gekürzt wird erst ab `200 * (h + 1)` Cent). -/
+theorem kostenbeitrag_beitragsfrei_scharf (h d : Nat) :
+    (200 * h ≤ d → hoechstKostenbeitragBeitragsfrei (some h) d = some h) ∧
+    (d < 200 * h → hoechstKostenbeitragBeitragsfrei (some h) d = some (d / 200)) := by
+  constructor <;> intro hh <;> simp [hoechstKostenbeitragBeitragsfrei] <;> omega
+
+/-- Die Vergütung der Sicherheits-VRG (Abs 4a) wächst mit dem zugeordneten Vermögen. -/
+theorem verguetung_sicherheits_vrg_monoton (v1 v2 : Nat) (h : v1 ≤ v2) :
+    hoechstVerguetungSicherheitsVRGCent v1 ≤ hoechstVerguetungSicherheitsVRGCent v2 := by
+  unfold hoechstVerguetungSicherheitsVRGCent
+  exact Nat.div_le_div_right (Nat.mul_le_mul_right 55 h)
+
+/-- Die Vergütung der Sicherheits-VRG ist der größte ganze Cent-Betrag, der 0,55 vH des Vermögens nicht übersteigt
+    (Abrundung als Lesart): `v * 55 / 10000` Cent, nie mehr, und jeder Cent mehr überschritte die Grenze. -/
+theorem verguetung_sicherheits_vrg_groesster (v : Nat) :
+    hoechstVerguetungSicherheitsVRGCent v * 10000 ≤ v * 55 ∧
+    v * 55 < (hoechstVerguetungSicherheitsVRGCent v + 1) * 10000 := by
+  unfold hoechstVerguetungSicherheitsVRGCent
+  omega
+
+/-- Zu `kostenbeitrag_ub_scharf` (Grundbetrag 300 Euro): Bei 45 000,00 Euro Unverfallbarkeitsbetrag (4 500 000 Cent) begrenzt der
+    Höchstbetrag (`kostenbeitrag_ub_scharf`), bei 12 345,67 Euro (1 234 567 Cent) gilt der abgerundete Prozentsatz
+    123,45 Euro. -/
+example :
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragUnverfallbarkeitCent) 4500000 = some 30000 ∧
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragUnverfallbarkeitCent) 1234567 = some 12345 :=
+  ⟨(kostenbeitrag_ub_scharf grundbetragUnverfallbarkeitCent 4500000).1 (by decide),
+   by decide⟩
+
+/-- Zu `beitragsfrei_halber_satz`: Eine Deckungsrückstellung von 10 000,00 Euro (1 000 000 Cent) hat bei
+    Höchstbetrag 100 Euro denselben Höchstbetrag wie ein Unverfallbarkeitsbetrag von 5 000,00 Euro (500 000 Cent):
+    50,00 Euro; oberhalb der Schranke (30 000,00 gegenüber 15 000,00 Euro) sind es beide Male 100,00 Euro. -/
+example :
+    hoechstKostenbeitragBeitragsfrei (some grundbetragBeitragsfreiCent) 1000000 = some 5000 ∧
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragBeitragsfreiCent) 500000 = some 5000 ∧
+    hoechstKostenbeitragBeitragsfrei (some grundbetragBeitragsfreiCent) 3000000 = some 10000 ∧
+    hoechstKostenbeitragUnverfallbarkeit (some grundbetragBeitragsfreiCent) 1500000 = some 10000 := by decide
+
+/-- Zu `verguetung_sicherheits_vrg_groesster`: Bei 250 000,00 Euro (25 000 000 Cent) Vermögen sind 0,55 vH
+    1 375,00 Euro (137 500 Cent); 137 501 Cent überschritten die Grenze. Bei 25 000 001 Cent bleibt es nach Abrundung
+    bei 137 500 Cent. -/
+example : hoechstVerguetungSicherheitsVRGCent 25000000 = 137500 ∧ 137501 * 10000 > 25000000 * 55 ∧
+    hoechstVerguetungSicherheitsVRGCent 25000001 = 137500 := by decide
+
 end AustrianLawLean.PKG.Kosten
