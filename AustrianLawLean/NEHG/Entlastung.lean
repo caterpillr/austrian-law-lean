@@ -83,7 +83,7 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung; am 12. Dezember 
 * **Rundungsrest unter einem Cent je Antrag (`rundungsrest_unter_einem_cent_je_antrag`, `kuerzung_scharf`):** Rundet man jeden
   gekürzten Betrag auf ganze Cent ab (Annahme des Modells, das Gesetz regelt die Rundung nicht), bleibt von der Obergrenze weniger
   als ein Cent je Antrag ungenutzt; drei Anträge zu 1 Cent bei 2 Cent Obergrenze zeigen, dass die Schranke erreicht wird.
-* **Mehr Anträge, weniger für jeden (`mehr_beantragt_weniger`, `gekuerzt_monoton`):** Bei gleicher Obergrenze bekommt ein Antrag
+* **Größere Gesamtsumme, nie mehr für den Einzelnen (`mehr_beantragt_weniger`, `gekuerzt_monoton`):** Bei gleicher Obergrenze bekommt ein Antrag
   bei größerer Gesamtsumme nie mehr; ein höherer eigener Antrag bekommt bei gleicher Gesamtsumme nie weniger.
 * **Die Tabelle des § 25 Abs 3 enthält für 2023 schon den Preisstabilitätsmechanismus (`mehrbelastung_2023_angepasst`):** 9,75 Cent
   passen (nach der Rechnung oben) zum angepassten Ausgabewert von 32,50 Euro, nicht zu den 35 Euro der Tabelle des § 10 Abs 1.
@@ -94,7 +94,8 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung; am 12. Dezember 
   Verordnung § 6 und § 7), der Einbehalt von 0,5 Prozent (Verordnung § 5 Abs 5), die Forstbetriebe (Antragsfrist 31. Oktober 2026
   für 2026, Verordnung § 2 Abs 1 Z 4).
 * Die Entlastung für energieintensive Betriebe (§ 26) und die weiteren Maßnahmen (§ 27), die Höhe der Mehrbelastung dort.
-* Der Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz), der Ausschluss wegen Unternehmen in Schwierigkeiten (§ 24 Abs 5) als
+* Die Anpassung der Beträge nach dem Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz) für 2026 und 2027 (für 2023 enthält
+  die Tabelle sie schon, `mehrbelastung_2023_angepasst`), der Ausschluss wegen Unternehmen in Schwierigkeiten (§ 24 Abs 5) als
   Wertung der Beihilfenleitlinien (hier Eingabe `inSchwierigkeiten`), Rückforderungen und Strafen.
 * **Beihilfenrechtlicher Vorbehalt (erfüllt):** Nach § 34 Abs 7 treten § 24 Abs 2 und § 25 Abs 3 in der Fassung des Budgetbegleitgesetzes
   2027-2028 erst mit Ablauf des Tages in Kraft, an dem die beihilfenrechtlichen Voraussetzungen vollständig erfüllt sind
@@ -314,9 +315,11 @@ theorem rundungsrest_unter_einem_cent_je_antrag (grenze : Nat) (betraege : List 
 
 /-- Beide Schranken werden erreicht: Drei Anträge zu je 1 Cent bei einer Obergrenze von 2 Cent werden je auf 0 Cent gekürzt
     (Rest 2 Cent, knapp unter 3 Anträgen); zwei Anträge zu je 3 Cent bei einer Obergrenze von 4 Cent werden auf je 2 Cent gekürzt
-    und schöpfen sie genau aus; ohne Überschreitung bleibt jeder Betrag. -/
+    und schöpfen sie genau aus; ohne Überschreitung bleibt jeder Betrag. Grenze „Übersteigen“, beidseitig: Summe 6 bei Obergrenze 6
+    bleibt ungekürzt, bei Obergrenze 5 (ein Cent darunter) wird gekürzt. -/
 theorem kuerzung_scharf :
-    kuerzeAlle 2 [1, 1, 1] = [0, 0, 0] ∧ kuerzeAlle 4 [3, 3] = [2, 2] ∧ kuerzeAlle 10 [3, 3] = [3, 3] := by
+    kuerzeAlle 2 [1, 1, 1] = [0, 0, 0] ∧ kuerzeAlle 4 [3, 3] = [2, 2] ∧ kuerzeAlle 10 [3, 3] = [3, 3] ∧
+    kuerzeAlle 6 [3, 3] = [3, 3] ∧ kuerzeAlle 5 [3, 3] = [2, 2] := by
   decide
 
 /-- Anwendung auf die Obergrenze 2026 (50 Mio. Euro, 5 000 000 000 Cent): Drei Betriebe beantragen 30, 20 und 10 Mio. Euro
@@ -361,7 +364,7 @@ theorem gekuerzt_monoton (summe grenze b b' : Nat) (h : b ≤ b') : gekuerzt sum
 
 /-- Befund (§ 25 Abs 3 und § 10 Abs 2, Rechnung): Der Betrag für 2023 (9,75 Cent) passt zum **angepassten** Ausgabewert (32,50 Euro
     nach dem Preisstabilitätsmechanismus, `NEHG.Preis.anmerkung_2023`), nicht zum Wert der Tabelle des § 10 Abs 1 (35 Euro, das
-    wären 10,50 Cent). Die Tabelle des § 25 Abs 3 enthält die Anpassung für 2023 also schon; für die anderen Jahre stimmt sie mit
+    wären 10,50 Cent). Die Tabelle des § 25 Abs 3 enthält die Anpassung für 2023 also schon; für 2024 und 2025 stimmt sie mit
     der Tabelle des § 10 Abs 1 überein. Der Faktor 3/10 ist die Rechnung von `mehrbelastung_rechnung`, nicht Wortlaut. -/
 theorem mehrbelastung_2023_angepasst :
     (mehrbelastung 2023).getD 0 * 10 = ((NEHG.Preis.angepasst 2022 .halbiert).getD 0) * 3 ∧
