@@ -75,7 +75,8 @@ festgelegten Höchstsätze zu überschreiten“. Die heutigen Z 2a und Z 5 entha
   aufgehoben); die Staffelung nach der Kinderzahl fehlt in Wien (Gegensatz: Oberösterreich, siehe
   `Sozialhilfe.lean`).
 * **Unter fünf Euro gibt es nichts (`unter_fuenf_euro_nichts`):** Die Leistung beträgt entweder null oder
-  mindestens fünf Euro; sie sinkt nie, wenn das Einkommen steigt (`leistung_antiton`).
+  mindestens fünf Euro; sie sinkt nie, wenn das Einkommen steigt (`leistung_antiton`). Das gilt ohne Mietbeihilfe; mit ihr
+  kann das Ergebnis im Fenster unter fünf Euro offen sein (`WMG.Gesamtleistung.offen_gdw`).
 
 **Annahmen:** (1) Die Konstellation der Person (Alter, Bedarfsgemeinschaft, Ausbildung) ist Parameter; die
 Zuordnung nach § 7 Abs 2 WMG wird nicht geprüft. (2) Die Beträge stammen aus der WMG-VO 2026 (gilt ab
@@ -170,7 +171,8 @@ def rund (basis promille : Nat) : Nat := (basis * promille + 500) / 1000
 def monatsleistung (ms e : Nat) : Nat := if 500 ≤ ms - e then ms - e else 0
 
 /-- Beispiele: Alleinstehende 1 229,89 Euro, Paar je 860,92 Euro, Kind 332,07 Euro; bei 1 000 Euro
-    Einkommen bleiben 229,89 Euro; bei 1 226 Euro Einkommen wären es nur 3,89 Euro, also nichts. -/
+    Einkommen bleiben 229,89 Euro; bei 1 226 Euro Einkommen wären es nur 3,89 Euro, also nichts (ohne Mietbeihilfe; mit ihr siehe
+    `WMG.Gesamtleistung.fenster_beispiel`). -/
 example :
     vo2026 .alleinstehend = 122989 ∧ vo2026 .paar = 86092 ∧ vo2026 .minderjaehrig = 33207 ∧
     monatsleistung (vo2026 .alleinstehend) 100000 = 22989 ∧
