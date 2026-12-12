@@ -1459,3 +1459,9 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Faelle.Bestattung
+import AustrianLawLean.Fragen.Bestattung
+import AustrianLawLean.WrLBG.Bestattung
+import AustrianLawLean.WrLBG.Obduktion
+import AustrianLawLean.WrLBG.Totenbeschau
+import AustrianLawLean.WrLBG.Urne

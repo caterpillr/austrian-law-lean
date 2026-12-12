@@ -51410,6 +51410,142 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40012817",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005112",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LWI40016399",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40005123",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Obduktion.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40016400",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40016401",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40005139",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LWI40012877",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40016403",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "25a",
+      "dokumentnummer": "LWI40016404",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40016406",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean",
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ]
+    },
+    {
+      "kurz": "Wr LBG",
+      "land": "Wien",
+      "gesetzesnummer": "20000276",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40016408",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean",
+        "AustrianLawLean/WrLBG/Obduktion.lean",
+        "AustrianLawLean/WrLBG/Bestattung.lean",
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63126,6 +63262,42 @@
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ],
+      "notiz": "Ra 2021/11/0167 (4. 5. 2023), Rechtssatz ECLI:AT:VWGH:2023:RA2021110167.L01 gelesen; Entscheidungstext nicht gelesen; Rechtssätze zum äußeren Erscheinungsbild betreffen ältere Fassung (§ 25 Abs 8 aF, § 25a Abs 3 aF)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 1, 2, 10 (Abfrage der Norm 'LeichenbestattungsG Wr. 2004' bei Vwgh, Vfgh, Lvwg und Suchworte bei Justiz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Obduktion.lean"
+      ],
+      "notiz": "keine Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 18, 19, 27, 28, 30"
     }
   ],
   "abdeckung": [
