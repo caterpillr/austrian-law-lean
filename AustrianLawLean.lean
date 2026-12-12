@@ -1459,3 +1459,8 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.DLSG.Geltungsbereich
+import AustrianLawLean.DLSG.Pflichten
+import AustrianLawLean.DLSG.Scheck
+import AustrianLawLean.Faelle.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Dienstleistungsscheck

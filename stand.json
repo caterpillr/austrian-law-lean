@@ -51410,6 +51410,73 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40064822",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40210865",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40210866",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ],
+      "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40210867",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40064831",
+      "dateien": [
+        "AustrianLawLean/DLSG/Pflichten.lean",
+        "AustrianLawLean/Faelle/Dienstleistungsscheck.lean"
+      ]
+    },
+    {
+      "kurz": "DLSG",
+      "gesetzesnummer": "20004105",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40161707",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "nur zur Entstehung von § 4 Abs 3 genannt (BGBl. I Nr. 30/2014)"
     }
   ],
   "judikatur": [
@@ -63126,6 +63193,36 @@
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DLSG §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "3 Rechtssätze: Ra 2021/08/0127, Ro 2018/09/0007 (J01, J02) (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Dienstleistungsscheckgesetz",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/DLSG/Geltungsbereich.lean",
+        "AustrianLawLean/DLSG/Scheck.lean",
+        "AustrianLawLean/DLSG/Pflichten.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "DLSG §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/DLSG/Scheck.lean"
+      ],
+      "notiz": "0 Treffer (13.12.2026)"
     }
   ],
   "abdeckung": [
