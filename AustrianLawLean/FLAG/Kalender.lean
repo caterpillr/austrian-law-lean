@@ -14,17 +14,17 @@ vollendet, und der Anspruch beginnt und erlischt monatsweise. Dieses Modul rechn
 Geburtsdatum (`Grundlagen.Datum.geburtstag`, § 902 Abs 2 ABGB, mit der Schalttag-Regel).
 
 Zitate:
-* **§ 8 Abs 2 FLAG:** „Die Familienbeihilfe beträgt monatlich ab 1. Jänner 2026 a) 138,4 € für jedes Kind ab
+* **§ 8 Abs 2 FLAG** (`NOR40269646`): „Die Familienbeihilfe beträgt monatlich ab 1. Jänner 2026 a) 138,4 € für jedes Kind ab
   Beginn des Kalendermonats der Geburt, b) 148 € für jedes Kind ab Beginn des Kalendermonats, in dem es das
   3. Lebensjahr vollendet, c) 171,8 € für jedes Kind ab Beginn des Kalendermonats, in dem es das 10. Lebensjahr
   vollendet, d) 200,4 € für jedes Kind ab Beginn des Kalendermonats, in dem es das 19. Lebensjahr vollendet.“
-* **§ 10 Abs 2 FLAG:** „Die Familienbeihilfe wird vom Beginn des Monats gewährt, in dem die Voraussetzungen für
+* **§ 10 Abs 2 FLAG** (`NOR40169865`): „Die Familienbeihilfe wird vom Beginn des Monats gewährt, in dem die Voraussetzungen für
   den Anspruch erfüllt werden. Der Anspruch auf Familienbeihilfe erlischt mit Ablauf des Monats, in dem eine
   Anspruchsvoraussetzung wegfällt oder ein Ausschließungsgrund hinzukommt.“
-* **§ 5 Abs 1 Satz 2 FLAG (Auszug):** „Übersteigt das zu versteuernde Einkommen (§ 33 Abs. 1 EStG 1988) eines
+* **§ 5 Abs 1 Satz 2 FLAG** (`NOR40269644`, Auszug): „Übersteigt das zu versteuernde Einkommen (§ 33 Abs. 1 EStG 1988) eines
   Kindes in einem Kalenderjahr, das nach dem Kalenderjahr liegt, in dem das Kind das 19. Lebensjahr vollendet hat,
   den Betrag von 17 212 €, so verringert sich die Familienbeihilfe“.
-* **§ 2 Abs 1 lit b FLAG (Auszug):** „für volljährige Kinder, die das 24. Lebensjahr noch nicht vollendet haben
+* **§ 2 Abs 1 lit b FLAG** (`NOR40280887`, Auszug): „für volljährige Kinder, die das 24. Lebensjahr noch nicht vollendet haben
   und die für einen Beruf ausgebildet […] werden“; lit h (Auszug): „für volljährige Kinder, die erheblich
   behindert sind (§ 8 Abs. 5), das 25 Lebensjahr noch nicht vollendet haben“.
 
@@ -52,26 +52,52 @@ Abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vw
   rechnen, ist eine **Anwendung**.
 * **VwGH 95/08/0240, 19. 3. 1996** (`ECLI:AT:VWGH:1996:1995080240.X02`, zu Karenzurlaubserweiterungsgesetz und
   AlVG; Wortlaut in `Grundlagen.Lebensalter`): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem
-  zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Derselbe Rechtssatz lässt die Frist „um 0,00 Uhr des nach
-  § 902 Abs 2 ABGB errechneten letzten Tages“ enden, also zu Beginn des Geburtstags, und nennt 2601/77
-  („ergangen zu § 5 Abs 1 FamLAG“) als abweichend. Abweichend ist nur der Tageszeitpunkt (Beginn oder Ende des
-  Geburtstags); beide Zeitpunkte liegen im Monat des Geburtstags.
+  zweiten Geburtstag VORANGEHENDEN Tages vollendet.“ Für ein am Ersten eines Monats geborenes Kind ist dieser
+  Vortag der letzte Tag des Vormonats. Der Rechtssatz nennt 2601/77 ausdrücklich als abweichend („anders E
+  29.9.1978, 2601/1977, VwSlg 5301 F/1978, ergangen zu § 5 Abs 1 FamLAG“). Seine Wendung, die Frist ende
+  „um 0,00 Uhr des nach § 902 Abs 2 ABGB errechneten letzten Tages“, betrifft das Ende der Frist des § 31 AlVG,
+  nicht die Zuordnung der Vollendung zu einem Monat.
 
 ## Lesarten
 
-**Zuordnung der Vollendung zu einem Monat.** Bei Geburt am Ersten eines Monats ist der Zeitpunkt „mit Ablauf des
-Vortags“ derselbe wie „0,00 Uhr“ des Geburtstags, aber der Vortag liegt im Vormonat. Ob das Lebensjahr dann „in“
-dem Vormonat oder „in“ dem Monat des Geburtstags vollendet wird (§ 8 Abs 2, § 10 Abs 2), entscheidet keine der
-gelesenen Entscheidungen; eine Entscheidung zum FLAG, die die Frage für am Monatsersten geborene Kinder
-beantwortet, wurde nicht gefunden (RIS-Abfragen oben; eine Websuche nach den Durchführungsrichtlinien zum FLAG
-ergab keinen Text). Das Modell rechnet nach `Vollendung.amGeburtstag` (Monat des Geburtstags); das trägt
-2601/77 (zum FamLAG, Anwendung) und ebenso das „0,00 Uhr“ in 95/08/0240. Die Gegenlesart
-`Vollendung.mitAblaufVortag` ordnet den Zeitpunkt dem Monat des Vortags zu; sie ist eine **Lesart** des Modells,
-keine Aussage eines Gerichts. `lesarten_genau_am_ersten` zeigt für jedes gültige Geburtsdatum: Beide Lesarten
+**Zuordnung der Vollendung zu einem Monat.** Bei Geburt am Ersten eines Monats gehen die beiden Entscheidungen beim
+Monat auseinander: Nach 2601/77 (zum FamLAG) wird das Lebensjahr am Geburtstag vollendet, also im Monat des
+Geburtstags; nach dem Wortlaut von 95/08/0240 (zum AlVG) „mit Ablauf des dem […] Geburtstag VORANGEHENDEN Tages“,
+also mit dem Ende des letzten Tags des Vormonats. Eine Entscheidung, die die Frage für § 8 Abs 2 oder § 10 Abs 2
+FLAG und am Monatsersten geborene Kinder beantwortet, wurde nicht gefunden (RIS-Abfragen oben; eine Websuche nach
+den Durchführungsrichtlinien zum FLAG ergab keinen Text). Das Modell rechnet nach `Vollendung.amGeburtstag` (Monat
+des Geburtstags), weil 2601/77 zum FamLAG ergangen ist; die Übertragung auf die Altersstufen und Altersgrenzen ist
+eine **Anwendung**. Die Gegenlesart `Vollendung.mitAblaufVortag` ordnet die Vollendung dem Monat des Vortags zu
+(Übertragung des Wortlauts von 95/08/0240 auf das FLAG, eine **Analogie**). Sie passt zur Konvention des
+Repositories in `Grundlagen.Lebensalter`: Dort hat ein am 1. September geborenes Kind das Lebensjahr „bis zum
+31. August“ vollendet (`vollendetBisAblauf`); überträgt man das auf Kalendermonate, fällt die Vollendung bei Geburt
+am Ersten in den Vormonat. Dieses Modul weicht für das FLAG davon ab und rechnet beide Lesarten (siehe
+`## Spannungen`). `lesarten_genau_am_ersten` zeigt für jedes gültige Geburtsdatum: Beide Lesarten
 ergeben denselben Monat, außer bei Geburt am Ersten eines Monats, dann liegt der Monat nach `mitAblaufVortag`
 genau einen Monat früher (`lesarten_erster_maerz`). Bei Geburt am 1. Jänner verschiebt die Gegenlesart auch das
 Kalenderjahr, in dem das 19. Lebensjahr vollendet wird, und damit das erste Jahr der Kürzung nach § 5 Abs 1 um
 ein ganzes Jahr (`kuerzungsjahr_erster_jaenner`).
+
+## Spannungen
+
+### Ein am Ersten geborenes Kind vollendet das Lebensjahr nach der einen Entscheidung im Monat des Geburtstags, nach der anderen im Vormonat
+**Art:** Gerichte
+
+**Wortlaut:** § 8 Abs 2 FLAG (`NOR40269646`): „ab Beginn des Kalendermonats, in dem es das 3. Lebensjahr vollendet“;
+§ 10 Abs 2 FLAG (`NOR40169865`): „Der Anspruch auf Familienbeihilfe erlischt mit Ablauf des Monats, in dem eine
+Anspruchsvoraussetzung wegfällt“.
+
+**Rechtsprechung:** VwGH 2601/77, 29. 9. 1978 (`ECLI:AT:VWGH:1978:1977002601.X01`, zum FamLAG): „Ein Lebensjahr wird
+am Geburtstag vollendet, sodaß der an die Vollendung des Geburtsjahres anknüpfende Rechtsverlust erst mit Ende
+dieses Tages (24 Uhr) eintritt“. VwGH 95/08/0240, 19. 3. 1996 (`ECLI:AT:VWGH:1996:1995080240.X02`, zu AlVG und
+Karenzurlaubserweiterungsgesetz): „Demnach ist das zweite Lebensjahr des Kindes mit Ablauf des dem zweiten
+Geburtstag VORANGEHENDEN Tages vollendet.“, mit dem Zusatz „anders E 29.9.1978, 2601/1977, VwSlg 5301 F/1978,
+ergangen zu § 5 Abs 1 FamLAG“.
+
+**Modell:** Das Modell folgt für das FLAG 2601/77 (`Vollendung.amGeburtstag`) und rechnet die Gegenlesart
+`Vollendung.mitAblaufVortag` mit. Der Unterschied: `lesarten_genau_am_ersten` (genau bei Geburt am Ersten eines
+Monats, dann ein Monat), `lesarten_erster_maerz` (Stufe ab 3 und Altersgrenze 24 bei Geburt am 1. März) und
+`kuerzungsjahr_erster_jaenner` (erstes Jahr der Kürzung nach § 5 Abs 1 bei Geburt am 1. Jänner).
 
 ## Befunde
 
@@ -123,11 +149,11 @@ def monatVon (d : Datum) : Nat := monatsnummer d.jahr d.monat
 /-- In welchen Kalendermonat fällt die Vollendung eines Lebensjahres? Zwei Lesarten (siehe „Lesarten“ im Kopf). -/
 inductive Vollendung where
   /-- Lesart des Modells: der Monat des Geburtstags. VwGH 2601/77 (zum FamLAG): „Ein Lebensjahr wird am Geburtstag
-      vollendet“; auch nach VwGH 95/08/0240 endet die Frist „um 0,00 Uhr“ des Geburtstags. -/
+      vollendet“ (Anwendung auf § 8 Abs 2 und § 10 Abs 2). -/
   | amGeburtstag
-  /-- Gegenlesart: der Monat des Vortags. Lesart: Der Zeitpunkt „mit Ablauf des dem […] Geburtstag VORANGEHENDEN
-      Tages“ (VwGH 95/08/0240, zum AlVG) wird dem Monat des Vortags zugeordnet; kein Gericht hat das für das FLAG
-      entschieden. -/
+  /-- Gegenlesart: der Monat des Vortags. Nach VwGH 95/08/0240 (zum AlVG) ist das Lebensjahr „mit Ablauf des dem
+      […] Geburtstag VORANGEHENDEN Tages“ vollendet; die Übertragung auf das FLAG ist eine Analogie, für das FLAG hat
+      das kein Gericht entschieden, und 95/08/0240 nennt 2601/77 (zum FamLAG) als abweichend. -/
   | mitAblaufVortag
   deriving DecidableEq, Repr
 
@@ -228,7 +254,9 @@ def grundbetragImMonat (r : Vollendung) (geb : Datum) (k : Nat) : Nat :=
 
 /-- **Befund:** Die Altersstufe wechselt genau im Monat der Vollendung, auf beiden Seiten: im Monat, in dem das
     3., 10. oder 19. Lebensjahr vollendet wird, gilt schon der höhere Betrag, im Monat davor noch der
-    niedrigere. Für jedes gültige Geburtsdatum ab dem Jahr 1 und beide Lesarten. -/
+    niedrigere. Für jedes gültige Geburtsdatum ab dem Jahr 1 und beide Lesarten. Ausgewiesen: Rechnung aus der
+    Definition von `grundbetragImMonat` und der Formel `vollendungsmonat_formel`; der Gehalt liegt darin, dass
+    der Monat vor dem Vollendungsmonat nie selbst schon eine höhere Stufe erreicht. -/
 theorem stufenwechsel (r : Vollendung) (geb : Datum) (hg : geb.gueltig = true) (hj : 1 ≤ geb.jahr) :
     grundbetragImMonat r geb (vollendungsmonat r geb 3) = 14800 ∧
     grundbetragImMonat r geb (vollendungsmonat r geb 3 - 1) = 13840 ∧
@@ -375,6 +403,17 @@ example :
     altersgrenzeImMonat .mitAblaufVortag ⟨2002, 5, 15⟩ 24 (monatsnummer 2026 6) = false := by
   decide
 
+/-- Beispiel zu `vollendungsmonat_formel` und `altersgrenze_monate`: Geboren am 15. Mai 2002, Vollendung des
+    24. Lebensjahres im Mai 2026, 288 Monate nach dem Geburtsmonat (289 Kalendermonate mit beiden Enden), nach
+    beiden Lesarten; geboren am 1. März 2002 nach `mitAblaufVortag` im Februar 2026, 287 Monate danach. -/
+example :
+    vollendungsmonat .amGeburtstag ⟨2002, 5, 15⟩ 24 = monatsnummer 2026 5 ∧
+    vollendungsmonat .amGeburtstag ⟨2002, 5, 15⟩ 24 = monatVon ⟨2002, 5, 15⟩ + 288 ∧
+    vollendungsmonat .mitAblaufVortag ⟨2002, 5, 15⟩ 24 = monatsnummer 2026 5 ∧
+    vollendungsmonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 = monatsnummer 2026 2 ∧
+    vollendungsmonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 = monatVon ⟨2002, 3, 1⟩ + 287 := by
+  decide
+
 /-- **Die Lesarten am Beispiel:** Geboren am 1. März 2023: die Stufe ab 3 (148 €) gilt nach `amGeburtstag` ab
     März 2026, nach `mitAblaufVortag` schon ab Februar 2026. Geboren am 1. März 2002 (in Berufsausbildung, nicht
     erheblich behindert): Die Altersgrenze von 24 Jahren lässt den Anspruch für März 2026 nach `amGeburtstag`
@@ -445,11 +484,19 @@ theorem vollendungsjahr_formel (r : Vollendung) (geb : Datum) (n : Nat) (hg : ge
     · have : ¬ (geburtstag geb n).tag = 1 := fun h => h1 (ht.mp h)
       simp [h1, this]
 
-/-- § 5 Abs 1 Satz 2 FLAG: Liegt das Kalenderjahr `jahr` „nach dem Kalenderjahr, in dem das Kind das
-    19. Lebensjahr vollendet hat“ (allgemein: das `n`-te)? Das ist der Parameter `jahrNachNeunzehntem` von
+/-- § 5 Abs 1 Satz 2 FLAG (`NOR40269644`): Ist `jahr` ein Kalenderjahr, „das nach dem Kalenderjahr liegt, in dem
+    das Kind das 19. Lebensjahr vollendet hat“ (allgemein: das `n`-te)? Das ist der Parameter `jahrNachNeunzehntem` von
     `FLAG.Familienbeihilfe.kuerzungEuro`, aus dem Geburtsdatum gerechnet. -/
 def nachJahrDerVollendung (r : Vollendung) (geb : Datum) (n jahr : Nat) : Bool :=
   decide ((vollendungstag r geb n).jahr < jahr)
+
+/-- Beispiel zu `vollendungsjahr_formel`: Geboren am 1. Jänner 2007, das 19. Lebensjahr nach `amGeburtstag` 2026,
+    nach `mitAblaufVortag` 2025; geboren am 2. Jänner 2007 nach beiden Lesarten 2026. -/
+example :
+    (vollendungstag .amGeburtstag ⟨2007, 1, 1⟩ 19).jahr = 2026 ∧
+    (vollendungstag .mitAblaufVortag ⟨2007, 1, 1⟩ 19).jahr = 2025 ∧
+    (vollendungstag .mitAblaufVortag ⟨2007, 1, 2⟩ 19).jahr = 2026 := by
+  decide
 
 /-- **Die Lesarten am Beispiel der Kürzung:** Ein Kind, geboren am 1. Jänner 2007, mit 18 000 € zu versteuerndem
     Einkommen 2026: Nach `amGeburtstag` vollendet es das 19. Lebensjahr 2026, also wird 2026 nicht gekürzt (erst ab

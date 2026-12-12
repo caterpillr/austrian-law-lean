@@ -118,9 +118,9 @@ open FLAG.Kalender in
     **Antwort:** Offen. Nach § 2 Abs 1 lit b FLAG endet der Anspruch mit dem Monat, in dem sie das 24. Lebensjahr
     vollendet (§ 10 Abs 2). Ordnet man die Vollendung dem Geburtstag zu (VwGH 2601/77, zum FamLAG: „Ein Lebensjahr
     wird am Geburtstag vollendet“), ist das der März, und März 2026 zählt noch; das ist die Lesart des Modells.
-    Ordnet man den Zeitpunkt „mit Ablauf des Vortags“ (VwGH 95/08/0240, zum AlVG) dem Vortag zu, ist das der
-    Februar, und März 2026 zählt nicht mehr; diese Zuordnung ist eine Lesart, keine Entscheidung. Eine Entscheidung
-    zum FLAG für am Monatsersten Geborene wurde nicht gefunden. Für Februar 2026 ja nach beiden Lesarten. Wäre sie
+    Überträgt man VwGH 95/08/0240 (zum AlVG: vollendet „mit Ablauf des dem […] Geburtstag VORANGEHENDEN Tages“),
+    ist das der Februar, und März 2026 zählt nicht mehr (Analogie); 95/08/0240 nennt 2601/77 selbst als
+    abweichend. Eine Entscheidung zum FLAG für am Monatsersten Geborene wurde nicht gefunden. Für Februar 2026 ja nach beiden Lesarten. Wäre sie
     am 2. März geboren, wäre die Antwort für März 2026 nach beiden Lesarten ja. -/
 theorem frage_beihilfe_vierundzwanzig_am_ersten :
     altersgrenzeImMonat .amGeburtstag ⟨2002, 3, 1⟩ 24 (monatsnummer 2026 3) = true ∧
@@ -133,8 +133,9 @@ theorem frage_beihilfe_vierundzwanzig_am_ersten :
 
 open FLAG.Familienbeihilfe in
 /-- **Frage:** Unser Sohn ist 21, in Berufsausbildung, er ist unser einziges Kind, und wir bekommen für ihn das
-    ganze Jahr 2026 Familienbeihilfe (12 mal 200,40 Euro, keine erhöhte Beihilfe). Er verdient nebenbei und hat 2026 ein zu
-    versteuerndes Einkommen von 19 616 Euro. Bleibt uns noch etwas von der Beihilfe für 2026? **Antwort:** Ja, aber
+    ganze Jahr 2026 Familienbeihilfe (12 mal 200,40 Euro, keine erhöhte Beihilfe); das 19. Lebensjahr hat er vor
+    2026 vollendet. Er verdient nebenbei und hat 2026 ein zu versteuerndes Einkommen von 19 616 Euro, ohne die
+    Bezüge, die nach § 5 Abs 1 Satz 4 lit a bis e FLAG außer Betracht bleiben. Bleibt uns noch etwas von der Beihilfe für 2026? **Antwort:** Ja, aber
     nur 80 Cent. Nach § 5 Abs 1 FLAG verringert sich die Beihilfe um den 17 212 Euro übersteigenden Betrag, hier um
     2 404 Euro von 2 404,80 Euro. Ab 19 617 Euro Einkommen bliebe nichts. -/
 theorem frage_beihilfe_einkommen_wegfall :
@@ -143,13 +144,14 @@ theorem frage_beihilfe_einkommen_wegfall :
   decide
 
 open FLAG.Familienbeihilfe in
-/-- **Frage:** Wir haben fünf Kinder, ein sechstes kommt. Steigen die Geschwisterzuschläge dadurch stärker als
+/-- **Frage:** Wir haben fünf Kinder und bekommen für alle fünf Familienbeihilfe, ein sechstes kommt. Steigen die Geschwisterzuschläge dadurch stärker als
     beim fünften Kind? **Antwort:** Nein. Nach § 8 Abs 3 FLAG stiegen die Zuschläge mit dem fünften Kind
     insgesamt um 66,10 Euro im Monat, mit dem sechsten nur um 65,90 Euro (sechs mal 43,40 statt fünf mal
     38,90 Euro). Erst das siebente Kind brächte 181,30 Euro mehr Zuschlag. Dazu kommt jeweils der Betrag für
     das neue Kind selbst (Beträge 2026). -/
 theorem frage_beihilfe_sechstes_kind :
-    zuschlagZuwachs 4 = 6610 ∧ zuschlagZuwachs 5 = 6590 ∧ zuschlagZuwachs 6 = 18130 := by
+    zuschlagZuwachs 4 = 6610 ∧ zuschlagZuwachs 5 = 6590 ∧ zuschlagZuwachs 6 = 18130 ∧
+    zuschlagZuwachs 5 < zuschlagZuwachs 4 := by
   decide
 
 end AustrianLawLean.Fragen.Familie

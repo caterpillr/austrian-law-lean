@@ -1,7 +1,8 @@
 /-!
 # Familienbeihilfe (§§ 2, 5, 8, 10 FLAG 1967)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. FLAG 1967 § 2 (`NOR40280887`), § 5 (`NOR40269644`),
+Fassung: RIS, geltende Fassung am 4. Dezember 2026; § 5 Abs 1, § 8 Abs 6a und die Rechtsprechung zu § 5 Abs 1 am
+12. Dezember 2026 nachgelesen (Wortlaut unverändert). FLAG 1967 § 2 (`NOR40280887`), § 5 (`NOR40269644`),
 § 8 (`NOR40269646`), § 10 (`NOR40169865`).
 
 Zitate:
@@ -129,10 +130,13 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 * Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
   Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei
   Kindern, die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3).
-* § 8 Abs 6a: „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
+* § 8 Abs 6a (`NOR40269646`): „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
   wurde, besteht kein Anspruch auf die erhöhte Familienbeihilfe, wenn sie in einem Kalenderjahr ein Einkommen
-  bezieht, das die in § 5 Abs. 1 festgelegte Grenze übersteigt.“ Für diese Kinder fällt die Erhöhung nach § 8
-  Abs 4 schon beim ersten Euro über der Grenze ganz weg; die Sätze zu § 5 Abs 1 gelten nur ohne diese Regel.
+  bezieht, das die in § 5 Abs. 1 festgelegte Grenze übersteigt. Wenn das Einkommen in einem nachfolgenden
+  Kalenderjahr unter der in § 5 Abs. 1 festgelegten Grenze liegt, lebt der Anspruch auf die erhöhte
+  Familienbeihilfe wieder auf.“ Für diese Kinder entfällt die Erhöhung nach § 8 Abs 4 für das Kalenderjahr schon beim
+  ersten Euro über der Grenze; der Betrag nach § 8 Abs 2 wird weiter nach § 5 Abs 1 gekürzt. Die Sätze „Euro für
+  Euro“ zu § 5 Abs 1 gelten deshalb nur ohne diese Regel.
 * Kinderabsetzbetrag und Familienbonus Plus; letzterer steht in `EStG.Absetzbetraege`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -254,8 +258,9 @@ theorem zuwachs_nicht_gleichmaessig :
     | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ => decide
     | _ + 7, h => exact absurd h (by omega)
 
-/-- Befund: Kommt ein Kind hinzu, wächst der Monatsbetrag genau um den Betrag des neuen Kindes (§ 8 Abs 2
-    und 4) und den Zuwachs der Geschwisterzuschläge; für jede Liste von Kindern. -/
+/-- Kommt ein Kind hinzu, wächst der Monatsbetrag genau um den Betrag des neuen Kindes (§ 8 Abs 2
+    und 4) und den Zuwachs der Geschwisterzuschläge; für jede Liste von Kindern. Ausgewiesen: Rechnung nach den
+    Definitionen von `monatsbetrag` und `zuschlagZuwachs`. -/
 theorem monatsbetrag_weiteres_kind (k : Kind) (ks : List Kind) :
     monatsbetrag (k :: ks) = monatsbetrag ks + k.basis + zuschlagZuwachs ks.length := by
   have h := zuschlagSumme_monoton ks.length
@@ -264,9 +269,10 @@ theorem monatsbetrag_weiteres_kind (k : Kind) (ks : List Kind) :
   simp only [List.map_cons, List.sum_cons, List.length_cons]
   omega
 
-/-- Befund (schärfer als `monatsbetrag_monoton`): Jedes weitere Kind erhöht den Monatsbetrag um mindestens
-    138,40 €, den kleinsten Betrag nach § 8 Abs 2 (lit a). Die Schranke ist scharf: Ein Neugeborenes als
-    erstes Kind bringt genau 138,40 €. -/
+/-- Befund (schärfer als `monatsbetrag_monoton`): Jedes Kind erhöht den Monatsbetrag um mindestens
+    138,40 €, den kleinsten Betrag nach § 8 Abs 2 (lit a). Scharf ist die Schranke nur für das erste Kind: Ein
+    Neugeborenes als erstes Kind bringt genau 138,40 €. Für ein weiteres Kind gilt die höhere Schranke
+    `weiteres_kind_zu_geschwistern`. -/
 theorem weiteres_kind_mindestens (k : Kind) (ks : List Kind) :
     monatsbetrag ks + 13840 ≤ monatsbetrag (k :: ks) := by
   rw [monatsbetrag_weiteres_kind]
@@ -275,6 +281,42 @@ theorem weiteres_kind_mindestens (k : Kind) (ks : List Kind) :
     repeat' split
     all_goals omega
   omega
+
+/-- Hilfssatz: Hat die Familie schon mindestens ein Kind, bringt ein weiteres mindestens 17,20 € Zuschlag
+    (der Schritt vom ersten zum zweiten Kind ist der kleinste). -/
+theorem zuwachs_mindestens (n : Nat) (h : 1 ≤ n) : 1720 ≤ zuschlagZuwachs n := by
+  by_cases h7 : 7 ≤ n
+  · rw [zuwachs_ab_sieben n h7]; decide
+  · match n, h, h7 with
+    | 1, _, _ | 2, _, _ | 3, _, _ | 4, _, _ | 5, _, _ | 6, _, _ => decide
+    | 0, h, _ => exact absurd h (by omega)
+    | _ + 7, _, h7 => exact absurd h7 (by omega)
+
+/-- Befund: Kommt zu mindestens einem Kind ein weiteres hinzu, steigt der Monatsbetrag um mindestens 155,60 €
+    (138,40 € für das Kind und 17,20 € Zuschlag). Die Schranke ist scharf: Ein Neugeborenes als zweites Kind
+    bringt genau 155,60 €. -/
+theorem weiteres_kind_zu_geschwistern (k : Kind) (ks : List Kind) (h : ks ≠ []) :
+    monatsbetrag ks + 15560 ≤ monatsbetrag (k :: ks) := by
+  rw [monatsbetrag_weiteres_kind]
+  have hk : 13840 ≤ k.basis := by
+    unfold Kind.basis grundbetragCent
+    repeat' split
+    all_goals omega
+  have hl : 1 ≤ ks.length := by
+    cases ks with
+    | nil => exact absurd rfl h
+    | cons _ _ => simp
+  have := zuwachs_mindestens ks.length hl
+  omega
+
+/-- Beispiel zu `weiteres_kind_zu_geschwistern`, an der Schranke: Zu einem Kind von 12 Jahren kommt ein
+    Neugeborenes, 171,80 € werden 327,40 €, also genau 155,60 € mehr. -/
+example : monatsbetrag [⟨12, false⟩] = 17180 ∧
+    monatsbetrag [⟨0, false⟩, ⟨12, false⟩] = monatsbetrag [⟨12, false⟩] + 15560 := by
+  decide
+
+/-- Beispiel zu `zuwachs_ab_sieben`: Das achte und das neunte Kind bringen je 63,10 € Zuschlag. -/
+example : zuschlagZuwachs 7 = 6310 ∧ zuschlagZuwachs 8 = 6310 := by decide
 
 /-- Beispiele zu `monatsbetrag_weiteres_kind` und `weiteres_kind_mindestens`: Ein Neugeborenes als erstes Kind
     bringt genau 138,40 €. Zu sechs Kindern von 12 Jahren kommt ein Neugeborenes: 138,40 € plus 181,30 €
@@ -491,6 +533,16 @@ theorem hoechstens_ein_euro_je_euro (jahresbeihilfe e : Nat) (b : Bool) :
       ≤ jahresbeihilfeNachKuerzungCent jahresbeihilfe (e + 1) b + 100 := by
   unfold jahresbeihilfeNachKuerzungCent kuerzungEuro
   cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
+
+/-- Beispiele zu `mehr_einkommen_nie_mehr_beihilfe`, `euro_fuer_euro` und `hoechstens_ein_euro_je_euro` (Beträge
+    2026, 12 mal 200,40 € = 2 404,80 €): 18 000 € lassen 1 616,80 €, 18 001 € genau einen Euro weniger,
+    1 615,80 €; bei 15 000 € und 16 000 € (unter der Grenze) bleibt alles. -/
+example :
+    jahresbeihilfeNachKuerzungCent 240480 18000 true = 161680 ∧
+    jahresbeihilfeNachKuerzungCent 240480 18001 true = 161580 ∧
+    jahresbeihilfeNachKuerzungCent 240480 15000 true = 240480 ∧
+    jahresbeihilfeNachKuerzungCent 240480 16000 true = 240480 := by
+  decide
 
 /-- Das kleinste zu versteuernde Einkommen in ganzen Euro, bei dem die gekürzte Jahresbeihilfe null ist
     (in einem Jahr nach dem Jahr des 19. Geburtstags): 17 212 € plus die Jahresbeihilfe in Euro, auf ganze Euro
