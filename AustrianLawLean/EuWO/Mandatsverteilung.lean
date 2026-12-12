@@ -55,8 +55,8 @@ EuWO hat keiner der Treffer in der Sache entschieden.
 * **VfGH WI-8/04, 18. 8. 2004** (`ECLI:AT:VFGH:2004:WI8.2004`, VfSlg 17269): Der Listenerste einer Partei focht die
   Europawahl 2004 an, weil das einzige Mandat seiner Partei nach § 77 Abs 7 einem Bewerber mit Vorzugsstimmen
   zugewiesen worden war, und begehrte, § 77 Abs 7 als verfassungswidrig aufzuheben. Der VfGH wies die Anfechtung als
-  verspätet zurück, „ohne dass der Verfassungsgerichtshof auf die Frage der Legitimation des Anfechtungswerbers und
-  die von ihm geltend gemachten Anfechtungsgründe eingehen konnte“. Über § 77 Abs 7 ist damit nicht entschieden; zur
+  verspätet zurück, »ohne dass der Verfassungsgerichtshof auf die Frage der Legitimation des Anfechtungswerbers und
+  die von ihm geltend gemachten Anfechtungsgründe eingehen konnte«. Über § 77 Abs 7 ist damit nicht entschieden; zur
   Frist siehe `EuWO.Wahlvorschlag.anfechtung_wi8_04`.
 * Zur Sperrklausel der NRWO (4 %) siehe VfGH WI-5/06 im Kopf von `NRWO.Mandatsverteilung`; eine Entscheidung zu § 77
   Abs 2 EuWO wurde nicht gefunden.
@@ -359,6 +359,17 @@ theorem keine_partei_ueber_vier :
     ueberVierProzent 100 2600 = false ∧ (mandate 26 20 (fun i => if i < 26 then 100 else 0)).isNone = true := by
   decide
 
+/-- Ohne abgegebene gültige Stimmen überwindet keine Partei die Sperrklausel (die Rechnung `gesamt ≤ 25 * s` allein
+    würde mit `gesamt = 0` und `s = 0` „über vier Prozent“ sagen; der Nenner null ist ausgeschlossen). -/
+theorem ohne_stimmen_keine_sperrklausel : ueberVierProzent 0 0 = false := by
+  decide
+
+/-- Das ehrliche Ergebnis `mandate` ist genau dann die Verteilung `verteilung`, wenn eine Partei die Sperrklausel
+    überwindet (Gegenstück zu `keine_partei_ueber_vier`): sonst `none`, nie eine stille Verteilung. -/
+theorem mandate_some (n k : Nat) (stimmen : Nat → Nat) (h : summe n (teilnehmend n stimmen) ≠ 0) :
+    mandate n k stimmen = some (verteilung n k stimmen) := by
+  simp [mandate, h]
+
 /-! ### Beispiele mit 20 Mandaten -/
 
 /-- Zwei Parteien: 2 001 und 100 Stimmen. -/
@@ -385,6 +396,14 @@ theorem vier_prozent_ohne_mandat' :
   have e := vier_prozent_ohne_mandat
   rw [e.2.1] at h1; rw [e.2.2] at h2
   exact ⟨h1.symm, h2.symm⟩
+
+/-- Der Wert `some …` von `mandate` am Beispiel der zwei Parteien: Die kleine Partei hat mit 100 Stimmen kein Mandat,
+    mit 101 Stimmen eines (über `mandate_some` und `vier_prozent_ohne_mandat'`). -/
+theorem mandate_zwei_parteien :
+    (mandate 2 20 (zweiParteien 100)).map (fun f => f 1) = some 0 ∧
+    (mandate 2 20 (zweiParteien 101)).map (fun f => f 1) = some 1 := by
+  rw [mandate_some 2 20 _ (by decide), mandate_some 2 20 _ (by decide)]
+  exact ⟨congrArg some vier_prozent_ohne_mandat'.1, congrArg some vier_prozent_ohne_mandat'.2⟩
 
 /-- Sieben Parteien (fiktive Stimmen in Hundert): fünf über der Sperrklausel, zwei darunter (2,95 % und 2,70 %). -/
 def siebenParteien : Nat → Nat
@@ -423,6 +442,19 @@ theorem sperrklausel_bindet :
     dhondtListe 10 20 (teilnehmend 10 zehnParteien) = [2, 2, 2, 2, 2, 2, 2, 3, 3, 0] := by
   decide
 
+/-- `sperrklausel_bindet` für `verteilung` selbst (nicht nur für `dhondtListe`, über `dhondtListe_eq_dhondt`): Die Partei
+    mit 370 Stimmen (3,93 %) erhält kein Mandat, die Parteien 8 und 9 (Index 7 und 8) erhalten je drei. Ohne
+    Sperrklausel in der Verteilung (`dhondt` auf `zehnParteien`) hätte die Partei eines. -/
+theorem verteilung_zehn_parteien :
+    verteilung 10 20 zehnParteien 9 = 0 ∧ verteilung 10 20 zehnParteien 7 = 3 ∧
+    verteilung 10 20 zehnParteien 8 = 3 := by
+  have e := sperrklausel_bindet.2.2.2
+  have h9 := dhondtListe_eq_dhondt 10 20 (by omega) (teilnehmend 10 zehnParteien) 9 (by omega)
+  have h7 := dhondtListe_eq_dhondt 10 20 (by omega) (teilnehmend 10 zehnParteien) 7 (by omega)
+  have h8 := dhondtListe_eq_dhondt 10 20 (by omega) (teilnehmend 10 zehnParteien) 8 (by omega)
+  rw [e] at h9 h7 h8
+  exact ⟨h9.symm, h7.symm, h8.symm⟩
+
 /-! ## Vorzugsstimmen (§ 77 Abs 7 und 8) -/
 
 /-- § 77 Abs 7 Satz 1: Vorzugsstimmen „im Ausmaß von mindestens 5 % der auf ihre Parteiliste entfallenen gültigen
@@ -431,6 +463,10 @@ def schwelle (parteistimmen v : Nat) : Bool := parteistimmen ≤ 20 * v
 
 /-- Die Vorzugsstimmen des Bewerbers auf Listenplatz `i + 1` (Index `i`) einer Liste. -/
 def vs (l : List Nat) (i : Nat) : Nat := l.getD i 0
+
+/-- Ein Platz außerhalb der Liste hat keine Vorzugsstimmen. -/
+theorem vs_ausserhalb : vs [3, 4] 2 = 0 ∧ vs [] 0 = 0 ∧ vs [3, 4] 1 = 4 := by
+  decide
 
 /-- Bewerber `i` hat die Schwelle des § 77 Abs 7 erreicht. -/
 def vorzug (P : Nat) (l : List Nat) (i : Nat) : Bool := schwelle P (vs l i)

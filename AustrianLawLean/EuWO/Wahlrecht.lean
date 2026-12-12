@@ -283,7 +283,7 @@ theorem weitergefuehrt_wahlberechtigt :
       false := by
   decide
 
-/-- Wer keinen der Wege des § 2 Abs 1 EuWEG erfüllt und nicht nach § 2 Abs 3 weitergeführt wird (etwa eine
+/-- Ausgewiesen (entfaltet die Definition von `wahlberechtigt`): Wer keinen der Wege des § 2 Abs 1 EuWEG erfüllt und nicht nach § 2 Abs 3 weitergeführt wird (etwa eine
     Staatsangehörige eines Drittstaats), ist nicht wahlberechtigt, für jedes Alter und alle Termine; ebenso wer nach
     § 3 EuWEG ausgeschlossen ist. -/
 theorem ohne_weg_kein_wahlrecht (p : Europawaehler) (s w : Datum)
