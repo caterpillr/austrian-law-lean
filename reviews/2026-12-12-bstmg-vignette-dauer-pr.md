@@ -57,7 +57,7 @@ in `AustrianLawLean/BStMG/Vignette.lean` (samt Kopf: Rechtsprechung, Befund, Ann
 4. `site/befunde.md`, Zeile „Vignette: 60 bis 63 Tage …“: Der Zweimonatsteil nennt „gültiges Datum ab 2000“, der letzte Satz
    („Die Jahresvignette berechtigt an 427 Tagen, im Schaltjahr an 428“) nicht die Grenze Kalenderjahr ab 2001
    (`tage_jahresvignette`, Annahme `hk`). Vorschlag: „(Kalenderjahr ab 2001)“ ergänzen.
-5. Hinweis zum Umfang des Zweigs: Gegenüber `upstream/main` unterscheiden sich in `site/befunde.md` und `site/module.md`
+5. Hinweis zum Umfang des Zweigs: Gegenüber `main` unterscheiden sich in `site/befunde.md` und `site/module.md`
    auch die Zeile „Zweitwohnsitzabgaben: Anpassungsverordnungen nachgerechnet“ und die Zeile von
    `LandesAbg/Wohnsitzabgaben.lean`; sie gehören nicht zu diesem Beitrag (anderes Paket auf demselben Zweig) und waren nicht
    Gegenstand dieser Prüfung.
