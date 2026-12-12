@@ -57,10 +57,11 @@ open TEG.Todeszeitpunkt in
 /-- **Frage:** Ein Ehepaar kommt bei einem Lawinenunglück ums Leben; es lässt sich nicht beweisen, wer von beiden zuerst
     gestorben ist. Erbt einer vom anderen? **Antwort:** Nein. Nach § 11 TEG wird vermutet, dass beide gleichzeitig
     gestorben sind, und nach dem OGH (RS0037876) können Ehegatten, von denen das vermutet wird, einander nicht beerbt
-    haben. Steht dagegen fest, dass einer am Vortag des anderen starb, erbt der andere. -/
+    haben. Steht dagegen fest, dass einer am Vortag des anderen starb, hat der andere ihn überlebt und kann ihn beerben,
+    wenn er zum Erben berufen ist. -/
 theorem frage_lawine :
-    erbtVon (reihenfolge none none none) = false ∧ erbtVon (tausche (reihenfolge none none none)) = false ∧
-    erbtVon (reihenfolge (some ⟨2026, 2, 15⟩) (some ⟨2026, 2, 14⟩) none) = true := by
+    ueberlebt (reihenfolge none none none) = false ∧ ueberlebt (tausche (reihenfolge none none none)) = false ∧
+    ueberlebt (reihenfolge (some ⟨2026, 2, 15⟩) (some ⟨2026, 2, 14⟩) none) = true := by
   decide
 
 open EheG.Wiederverheiratung in
@@ -70,7 +71,7 @@ open EheG.Wiederverheiratung in
     die Aufhebung der neuen Ehe begehren (§ 44 Abs 1). -/
 theorem frage_wiederverheiratung :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = true ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
     aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true := by
   decide
 

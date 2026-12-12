@@ -17,8 +17,8 @@ Innsbruck) bricht am Samstag, 14. Februar 2026, allein zu einer Skitour im lawin
 sich nicht ermitteln. Am 1. Juni 2028 heiratet der Ehemann wieder; im Jahr 2029 taucht die Bergsteigerin lebend auf,
 was weder er noch seine neue Ehefrau bei der Heirat wussten.
 
-Ist die Todeserklärung zulässig, welcher Tag ist als Todestag festzustellen, erbt die Bergsteigerin nach ihrer Mutter,
-und was gilt für die beiden Ehen?
+Ist die Todeserklärung zulässig, welcher Tag ist als Todestag festzustellen, hat die Bergsteigerin nach der Vermutung
+der Todeserklärung ihre Mutter überlebt, und was gilt für die beiden Ehen?
 
 ## Was der Fall zeigt
 
@@ -31,12 +31,18 @@ und was gilt für die beiden Ehen?
 * **Das Verfahren passt (`fall_verfahren`).** Zuständig ist das Bezirksgericht Innsbruck (§ 13); die Ediktalfrist von
   sieben Wochen hält die sechs Wochen und das Jahr des § 18 Abs 4 ein. Für eine Beweisführung des Todes (§ 21 Abs 3)
   wäre sie zu kurz.
-* **Der Todestag entscheidet über das Erbe nach der Mutter (`fall_erbe_haengt_an_wertung`).** Nach § 7 ist als Todestag
-  der Beginn der Lebensgefahr festzustellen (§ 9 Abs 3 lit d): der 14. Februar 2026, vor dem Tod der Mutter. Die
-  Bergsteigerin hat die Mutter dann nicht überlebt und erwirbt kein Erbrecht (§ 536 Abs 2 ABGB). Wäre sie dagegen nach
-  § 3 am 1. Jänner 2037 für tot erklärt worden, wäre das Ende des Jahres 2031 festzustellen (§ 9 Abs 3 lit a): Dann hätte
-  sie die Mutter überlebt und geerbt. Dieselbe Wertung, die über die Frist entscheidet, entscheidet so auch über den
-  Erbgang.
+* **Die Wertung entscheidet auch über den vermuteten Todestag und damit über das Überleben
+  (`fall_todestag_haengt_an_wertung`).** Mit bejahter Lebensgefahr ist am 27. April 2027 nur § 7 erfüllt, als Todestag
+  ist der Beginn der Lebensgefahr festzustellen (§ 9 Abs 3 lit d): der 14. Februar 2026, vor dem Tod der Mutter. Solange
+  die Todeserklärung besteht, wird vermutet, dass die Bergsteigerin die Mutter nicht überlebt hat; nach § 536 Abs 2
+  ABGB erwirbt sie dann kein Erbrecht. Wird die Lebensgefahr verneint, ist eine Todeserklärung erst ab dem 1. Jänner
+  2037 nach § 3 zulässig, mit dem Ende des Jahres 2031 als Todestag (§ 9 Abs 3 lit a): Dann wird vermutet, dass sie die
+  Mutter überlebt hat (ob sie erbt, hängt zusätzlich am Berufungsgrund, nicht modelliert). Bleibt die Wertung offen,
+  ist auch der Todestag offen.
+* **Das Auftauchen widerlegt die Vermutung (`fall_auftauchen`).** Die Todeserklärung begründet nur eine Vermutung (§ 9
+  Abs 1), die durch Gegenbeweis widerlegt werden kann (RS0075752) und nach §§ 23, 24 aufzuheben ist. Als die
+  Bergsteigerin 2029 lebend auftaucht, steht fest, dass sie die Mutter überlebt hat; die Folgen für die Verlassenschaft
+  sind nicht modelliert.
 * **Die neue Ehe bleibt, die alte ist aufgelöst (`fall_ehen`).** Da weder der Ehemann noch seine neue Ehefrau wussten,
   dass die Bergsteigerin lebt, ist die neue Ehe nicht deshalb nichtig (§ 43 Abs 1 EheG); die frühere Ehe bleibt
   aufgelöst, auch wenn die Todeserklärung aufgehoben wird (§ 43 Abs 2). Der Ehemann kann die Aufhebung der neuen Ehe
@@ -45,7 +51,8 @@ und was gilt für die beiden Ehen?
 ## Verwendete Normen
 
 §§ 1 bis 3, 7, 9, 11, 13, 18, 21 TEG (`TEG/Verschollenheit.lean`, `TEG/Todeszeitpunkt.lean`, `TEG/Verfahren.lean`),
-§ 536 ABGB, §§ 43, 44 EheG (`EheG/Wiederverheiratung.lean`); OGH RS0123934, RS0075717, RS0075682, RS0075723.
+§ 536 ABGB, §§ 43, 44 EheG (`EheG/Wiederverheiratung.lean`); OGH RS0123934, RS0075717, RS0075682, RS0075723,
+RS0075752.
 
 ## Nicht modelliert
 
@@ -89,20 +96,36 @@ theorem fall_verfahren :
     ediktalfrist21 ⟨2027, 3, 8⟩ ⟨2027, 4, 26⟩ = false := by
   decide
 
-/-- **Satz (das Erbe hängt an der Wertung):** Nach § 7 (Todestag 14. 2. 2026, § 9 Abs 3 lit d) erbt die Bergsteigerin
-    nicht nach ihrer Mutter; nach § 3 (Todeserklärung am 1. 1. 2037, Todestag Ende 2031, § 9 Abs 3 lit a) erbt sie. -/
-theorem fall_erbe_haengt_an_wertung :
-    todeszeitpunkt bergsteigerin entscheidung .gefahr none = some ⟨2026, 2, 14⟩ ∧
-    erbtVon (reihenfolge (some ⟨2026, 2, 14⟩) (some todMutter) none) = false ∧
-    todeszeitpunkt bergsteigerin ⟨2037, 1, 1⟩ .allgemein none = some ⟨2031, 12, 31⟩ ∧
-    erbtVon (reihenfolge (some ⟨2031, 12, 31⟩) (some todMutter) none) = true := by
+/-- Hat die Bergsteigerin nach der Vermutung ihre Mutter überlebt? `none`, solange der Todestag offen ist oder keine
+    Todeserklärung möglich ist. -/
+def ueberlebtMutter (t : Todestag) : Option Bool :=
+  match t with
+  | .fest d => some (ueberlebt (reihenfolge (some d) (some todMutter) none))
+  | _ => none
+
+/-- **Satz (der vermutete Todestag hängt an der Wertung):** Mit bejahter Lebensgefahr am 27. 4. 2027 Todestag 14. 2.
+    2026, die Mutter nach der Vermutung nicht überlebt; mit offener Lebensgefahr offen; mit verneinter Lebensgefahr am
+    27. 4. 2027 keine Todeserklärung, am 1. 1. 2037 Todestag Ende 2031, die Mutter nach der Vermutung überlebt. -/
+theorem fall_todestag_haengt_an_wertung :
+    todestag bergsteigerin entscheidung ((.offen, .ja), .ja) none = .fest ⟨2026, 2, 14⟩ ∧
+    ueberlebtMutter (todestag bergsteigerin entscheidung ((.offen, .ja), .ja) none) = some false ∧
+    ueberlebtMutter (todestag bergsteigerin entscheidung ((.offen, .offen), .ja) none) = none ∧
+    todestag bergsteigerin entscheidung ((.offen, .nein), .ja) none = .keiner ∧
+    todestag bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .nein), .ja) none = .fest ⟨2031, 12, 31⟩ ∧
+    ueberlebtMutter (todestag bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .nein), .ja) none) = some true := by
+  decide
+
+/-- **Satz (das Auftauchen):** Steht durch ihr Auftauchen fest, dass die Bergsteigerin die Mutter überlebt hat (anderer
+    Beweis, kein Todestag mehr), ist die Voraussetzung des Überlebens erfüllt. -/
+theorem fall_auftauchen :
+    ueberlebt (reihenfolge none (some todMutter) (some .aUeberlebtB)) = true := by
   decide
 
 /-- **Satz (die Ehen):** Die neue Ehe ist nicht deshalb nichtig, die frühere bleibt aufgelöst (auch nach Aufhebung der
     Todeserklärung), der Ehemann kann die Aufhebung der neuen Ehe begehren. -/
 theorem fall_ehen :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
-    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = true ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
     aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true := by
   decide
 
