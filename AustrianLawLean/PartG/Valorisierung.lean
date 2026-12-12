@@ -48,9 +48,8 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
   stehen erst seit BGBl. I Nr. 125/2022 im Gesetz (in Kraft 1. 1. 2023, § 16 Abs 11); bis Ende 2022 galten andere Regeln (RIS, Fassung 31. 12. 2022: § 6 Abs 4: Ausweis über 2 500 Euro; Abs 6 Z 6: alle ausländischen Spender verboten; Z 8 und 9: Schwelle 500 Euro). `betraege2022` bleibt als Abschrift der
   Tabelle stehen, seine Schwellenfelder sind für 2022 nicht das geltende Recht.
 * **Für 2027 gibt es noch keinen verlautbarten Betrag (`betraege_2027_unbekannt`):** Er hängt vom Jahresdurchschnitt 2026 des Verbraucherpreisindex ab, den Statistik Austria erst im Jänner 2027 meldet. Das Modell liefert dafür `none`, nicht den Wert von 2026.
-
-* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart „Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet“ (`fortschreiben`) ergeben sich 2024 bis 2026 alle dreizehn Beträge der Tabelle als Gleichheit der Zeile aus dem verlautbarten Vorjahr; 2023 ergeben sich die vier Beträge, die die Tabelle auch für 2022 führt, bis auf die Spendenobergrenze je Partei: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: dasselbe PDF von Statistik Austria). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
-  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken bei einem Index ab 100 % (`aufrunden5_*`, `fortschreiben_*`); der Wortlaut „nächsthöheren“ ist als „der Betrag selbst, wenn er schon teilbar ist“ gelesen (Lesart, von der Tabelle gestützt: `aufrunden5_genau_teilbar_beispiel`).
+* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart „Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet“ (`fortschreiben`) ergeben sich 2024 bis 2026 alle dreizehn Beträge der Tabelle als Gleichheit der Zeile aus dem verlautbarten Vorjahr; 2023 ergeben sich von den fünf Beträgen, die die Tabelle auch für 2022 führt, alle bis auf die Spendenobergrenze je Partei: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: dasselbe PDF von Statistik Austria). Die acht Schwellen sind 2023 nicht valorisiert (sie stehen erst seit 1. 1. 2023 im Gesetz). Die Abweichung hängt an der Lesart: Vom Betrag 2022 ohne Cent (793 520 Euro) aus ergibt die Rechnung alle fünf Beträge 2023 wie verlautbart (`rechnung_2023_ohne_cent`); ein anderer Index allein erklärt sie nicht (Wahlwerbung und Spendenobergrenze verlangen Faktoren über und unter etwa 1,0849998). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
+  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken, wenn der Index nicht fällt (Faktor ab 1000 Promille) (`aufrunden5_*`, `fortschreiben_*`, verbunden durch `fortschreiben_eq_aufrunden5`); der Wortlaut „nächsthöheren“ ist als „der Betrag selbst, wenn er schon teilbar ist“ gelesen (Lesart, von der Tabelle gestützt, aber nur zusammen mit der Lesart der Veränderung auf eine Dezimalstelle: `aufrunden5_genau_teilbar_beispiel`, `strikt_widerspricht_tabelle`).
 
 ## Nicht modelliert
 
@@ -258,13 +257,16 @@ theorem betraege_2022_unbekannt : betraege 2022 = none ∧ betraege 2023 = some 
 /-- Aufrundung auf den nächsthöheren 5-Euro-Betrag (500 Cent), § 14 Abs 2 Satz 1 PartG „auf den nächsthöheren € 5,- Betrag aufzurunden“.
     **Lesart:** Ein Betrag, der schon durch 5 Euro teilbar ist, bleibt unverändert. Der Wortlaut sagt dazu nichts; die Tabelle von
     Statistik Austria stützt diese Lesart: Sponsoring 2024 (7 500 Euro mal 1,078 sind genau 8 085 Euro), Inserat 2024 (2 695 Euro) und Landtagszuschlag 2025 (254 925 Euro)
-    stehen ohne weitere Aufrundung in der Tabelle (`aufrunden5_genau_teilbar_beispiel`); eine strikte Lesart „stets zum nächsten höheren Betrag“ widerspräche ihr. -/
+    stehen ohne weitere Aufrundung in der Tabelle (`aufrunden5_genau_teilbar_beispiel`); eine strikte Lesart „stets zum nächsten höheren Betrag“ widerspräche ihr
+    (`strikt_widerspricht_tabelle`). Die Stütze trägt nur zusammen mit der Lesart der Veränderung auf eine Dezimalstelle (`fortschreiben`): Mit einem aus
+    Indexständen gerechneten Faktor gingen diese Produkte kaum je genau auf, und beide Lesarten gäben dasselbe. -/
 def aufrunden5 (cent : Nat) : Nat := (cent + 499) / 500 * 500
 
-/-- Fortschreibung eines Betrags (in Cent) um die Veränderung des Verbraucherpreisindex in Promille (§ 14 Abs 2 Satz 1 PartG: Betrag des Vorjahres
-    mal Index, aufgerundet auf 5 Euro): `1085` steht für eine Erhöhung um 8,5 %. **Lesart:** Die Veränderung ist die auf eine Dezimalstelle
+/-- Fortschreibung eines Betrags (in Cent) mit dem Faktor der Veränderung des Verbraucherpreisindex in Promille (§ 14 Abs 2 Satz 1 PartG: Betrag des Vorjahres
+    mal Index, aufgerundet auf 5 Euro): `1000` heißt unverändert, `1085` eine Erhöhung um 8,5 %. **Lesart:** Die Veränderung ist die auf eine Dezimalstelle
     verlautbarte (8,5 % und so fort, siehe Dateikopf), und der Betrag des Vorjahres ist der verlautbarte, bereits aufgerundete Betrag;
-    gerundet wird einmal, am Ende, ohne Zwischenrundung auf Cent. -/
+    gerundet wird einmal, am Ende, ohne Zwischenrundung auf Cent. Die Tabelle stützt die Lesart „vom verlautbarten Vorjahresbetrag aus“: Eine
+    ungerundete Kette ab 2022 träfe sie nicht (`kette_ungerundet_trifft_nicht`). -/
 def fortschreiben (vorjahr promille : Nat) : Nat := (vorjahr * promille + 499999) / 500000 * 500
 
 /-- Die Aufrundung liefert einen durch 5 Euro teilbaren Betrag. -/
@@ -318,8 +320,8 @@ theorem fortschreiben_mono_index (v : Nat) {p q : Nat} (h : p ≤ q) : fortschre
   generalize v * q = b at *
   omega
 
-/-- Steigt der Index nicht unter den Stand des Vorjahres (Promille ab 1000), sinkt kein Betrag; bei einem Rückgang des Index (§ 14 Abs 2: „vermindern“)
-    kann er sinken (`fortschreiben_rueckgang`: dann nie über das Vorjahr). -/
+/-- Fällt der Index nicht unter den Stand des Vorjahres (Faktor ab 1000 Promille), sinkt kein Betrag; bei einem Rückgang des Index (§ 14 Abs 2: „vermindern“)
+    kann er sinken (`fortschreiben_rueckgang`: dann bei einem durch 5 Euro teilbaren Vorjahresbetrag nie über das Vorjahr). -/
 theorem fortschreiben_nie_niedriger (v : Nat) {p : Nat} (h : 1000 ≤ p) : v ≤ fortschreiben v p := by
   have h2 : v * 1000 ≤ v * p := Nat.mul_le_mul_left v h
   unfold fortschreiben
@@ -372,7 +374,10 @@ theorem rechnung_reproduziert_tabelle :
 
 /-- **Abweichung der Verlautbarung von der Rechnung:** Die Spendenobergrenze je Partei für 2023 ist in der Verlautbarung 860 970 Euro; die Rechnung des
     § 14 Abs 2 Satz 1 aus dem verlautbarten Betrag 2022 (793 520,91 Euro) mal 1,085 gibt 860 970,19 Euro und aufgerundet 860 975 Euro, also 5 Euro mehr.
-    Die Verlautbarung selbst nennt keine Zwischenrechnung; ob der Betrag 2022 in ihr gerundet wiedergegeben ist oder anders gerechnet wurde, ist offen. Das Modell
+    Die Verlautbarung selbst nennt keine Zwischenrechnung. Die Abweichung hängt an der Lesart „Vorjahresbetrag mit Cent“: Vom Betrag 2022 ohne Cent
+    (793 520 Euro) aus ergibt die Rechnung 860 970 Euro wie verlautbart (`rechnung_2023_ohne_cent`); ein anderer Index allein erklärt sie nicht, denn die
+    Wahlwerbung (7 406 195 Euro auf 8 035 725 Euro) verlangt einen Faktor über 8 035 720 / 7 406 195, die Spendenobergrenze einen Faktor höchstens
+    860 970 / 793 520,91, und der erste Bruch ist größer als der zweite (`kein_gemeinsamer_faktor`). Welche Rechnung die Verlautbarung angestellt hat, ist offen. Das Modell
     übernimmt den verlautbarten Betrag (`betraege2023`); die Folgejahre ab 2024 stimmen mit der Rechnung aus dem verlautbarten Vorjahresbetrag überein. -/
 theorem spendengrenze_2023_abweichung :
     fortschreiben betraege2022.spendenGesamt 1085 = 86097500 ∧ betraege2023.spendenGesamt = 86097000 := by
@@ -381,12 +386,98 @@ theorem spendengrenze_2023_abweichung :
 /-- Genau durch 5 Euro teilbare Ergebnisse werden nicht weiter aufgerundet: 7 500 Euro mal 1,078 sind 8 085 Euro, 2 500 Euro mal 1,078 sind 2 695 Euro, 247 500 Euro mal 1,03 sind 254 925 Euro;
     das sind die verlautbarten Beträge (`betraege2024.sponsoringSchwelle`, `.inseratSchwelle`, `betraege2025.landtagZuschlag`). -/
 theorem aufrunden5_genau_teilbar_beispiel :
-    fortschreiben 750000 1078 = 808500 ∧ fortschreiben 250000 1078 = 269500 ∧ fortschreiben 24750000 1030 = 25492500 ∧
+    fortschreiben betraege2023.sponsoringSchwelle 1078 = 808500 ∧ fortschreiben betraege2023.inseratSchwelle 1078 = 269500 ∧
+    fortschreiben betraege2024.landtagZuschlag 1030 = 25492500 ∧
     betraege2024.sponsoringSchwelle = 808500 ∧ betraege2024.inseratSchwelle = 269500 ∧ betraege2025.landtagZuschlag = 25492500 := by
   decide
 
 /-- Die Rechnung und die verlautbarte Spendenobergrenze 2023 liegen genau eine Aufrundungsstufe (5 Euro) auseinander. -/
 theorem spendengrenze_2023_eine_stufe : fortschreiben betraege2022.spendenGesamt 1085 = betraege2023.spendenGesamt + 500 := by
   decide
+
+/-- Brücke: `fortschreiben` ist die Aufrundung `aufrunden5` des auf ganze Cent aufgerundeten Produkts, für jeden Betrag und jeden Faktor. Damit
+    gelten die Sätze über `aufrunden5` (etwa `aufrunden5_fix`, die Lesart von „nächsthöheren“) auch für die Rechnung. -/
+theorem fortschreiben_eq_aufrunden5 (v p : Nat) : fortschreiben v p = aufrunden5 ((v * p + 999) / 1000) := by
+  unfold fortschreiben aufrunden5
+  generalize v * p = n
+  omega
+
+/-- Beispiel zu `fortschreiben_eq_aufrunden5`: 9 565 Euro mal 1,035 sind 9 899,775 Euro, auf Cent aufgerundet 9 899,78 Euro, auf 5 Euro 9 900 Euro. -/
+example : fortschreiben betraege2025.spenderJahr 1035 = aufrunden5 989978 :=
+  fortschreiben_eq_aufrunden5 _ _
+
+/-- Die strikte Lesart von „nächsthöheren“: stets zum nächsten höheren durch 5 Euro teilbaren Betrag, auch wenn das Produkt schon teilbar ist.
+    Nur zum Vergleich, nicht die Rechnung des Modells. -/
+def fortschreibenStrikt (vorjahr promille : Nat) : Nat := vorjahr * promille / 500000 * 500 + 500
+
+/-- Die strikte Lesart trifft die Tabelle an den drei Feldern nicht, deren Produkt genau aufgeht (Sponsoring und Inserat 2024, Landtagszuschlag 2025):
+    sie gäbe 8 090, 2 700 und 254 930 Euro statt der verlautbarten 8 085, 2 695 und 254 925 Euro. -/
+theorem strikt_widerspricht_tabelle :
+    fortschreibenStrikt betraege2023.sponsoringSchwelle 1078 = 809000 ∧ betraege2024.sponsoringSchwelle = 808500 ∧
+    fortschreibenStrikt betraege2023.inseratSchwelle 1078 = 270000 ∧ betraege2024.inseratSchwelle = 269500 ∧
+    fortschreibenStrikt betraege2024.landtagZuschlag 1030 = 25493000 ∧ betraege2025.landtagZuschlag = 25492500 := by
+  decide
+
+/-- **Lesart „ohne Cent“ für 2023:** Rechnet man von den Beträgen 2022 ohne Cent (793 520 statt 793 520,91 Euro, 15 870 statt 15 870,42 Euro,
+    7 935 statt 7 935,21 Euro), ergibt `fortschreiben` mit 8,5 % alle fünf Beträge, die die Tabelle für 2022 und 2023 führt, auch die
+    Spendenobergrenze je Partei (860 969,20 Euro, aufgerundet 860 970 Euro). Die Abweichung in `spendengrenze_2023_abweichung` hängt also an der Lesart
+    „Vorjahresbetrag mit Cent“. -/
+theorem rechnung_2023_ohne_cent :
+    fortschreiben (betraege2022.wahlwerbungHoechst / 100 * 100) 1085 = betraege2023.wahlwerbungHoechst ∧
+    fortschreiben (betraege2022.freibetragWahlwerber / 100 * 100) 1085 = betraege2023.freibetragWahlwerber ∧
+    fortschreiben (betraege2022.spendenGesamt / 100 * 100) 1085 = betraege2023.spendenGesamt ∧
+    fortschreiben (betraege2022.landtagZuschlag / 100 * 100) 1085 = betraege2023.landtagZuschlag ∧
+    fortschreiben (betraege2022.spenderJahr / 100 * 100) 1085 = betraege2023.spenderJahr := by
+  decide
+
+/-- **Kein gemeinsamer Faktor:** Für die Wahlwerbung (7 406 195 auf 8 035 725 Euro, aufgerundet) muss der Faktor über 8 035 720 / 7 406 195 liegen, für
+    die Spendenobergrenze (793 520,91 auf 860 970 Euro) höchstens bei 860 970 / 793 520,91; der erste Bruch ist größer (Kreuzmultiplikation in Cent).
+    Ein genauerer Index als 8,5 % erklärt die Abweichung 2023 also nicht. -/
+theorem kein_gemeinsamer_faktor :
+    (betraege2023.wahlwerbungHoechst - 500) * betraege2022.spendenGesamt >
+      betraege2023.spendenGesamt * betraege2022.wahlwerbungHoechst := by
+  decide
+
+/-- **Die Kette ohne Rundung trifft die Tabelle nicht:** Wer die Wahlwerbung ab 2022 ohne Rundung weiterrechnet (7 406 195 Euro mal 1,085 mal 1,078)
+    und erst 2024 auf 5 Euro aufrundet, erhält nicht den verlautbarten Betrag 2024; vom verlautbarten Betrag 2023 aus schon (`rechnung_reproduziert_tabelle`). -/
+theorem kette_ungerundet_trifft_nicht :
+    (betraege2022.wahlwerbungHoechst * 1085 * 1078 + 499999999) / 500000000 * 500 ≠ betraege2024.wahlwerbungHoechst ∧
+    fortschreiben betraege2023.wahlwerbungHoechst 1078 = betraege2024.wahlwerbungHoechst := by
+  decide
+
+/-! ### Die allgemeinen Sätze, angewandt auf verlautbarte Beträge -/
+
+/-- **Beispiele zu `aufrunden5_teilbar`, `aufrunden5_zwischen`, `aufrunden5_kleinster` und `aufrunden5_fix`:** Das Produkt
+    für die Spendenobergrenze 2023 (793 520,91 Euro mal 1,085, rund 860 970,19 Euro, hier 86 097 019 Cent) wird auf 860 975 Euro
+    aufgerundet: durch 5 Euro teilbar, nicht darunter, weniger als 5 Euro darüber und nicht über dem nächsten durch 5 Euro
+    teilbaren Betrag; die Spendenobergrenze 2026 (989 435 Euro) ist schon teilbar und bleibt. -/
+example :
+    aufrunden5 86097019 % 500 = 0 ∧ (86097019 ≤ aufrunden5 86097019 ∧ aufrunden5 86097019 < 86097019 + 500) ∧
+    aufrunden5 86097019 ≤ 86097500 ∧ aufrunden5 betraege2026.spendenGesamt = betraege2026.spendenGesamt :=
+  ⟨aufrunden5_teilbar _, aufrunden5_zwischen _, aufrunden5_kleinster _ _ (by decide) (by decide),
+    aufrunden5_fix _ (by decide)⟩
+
+/-- **Beispiele zu `fortschreiben_teilbar`, `fortschreiben_zwischen` und `fortschreiben_kleinster`:** Die Grenze je Spender
+    2025 (9 565 Euro) mal 1,035: Das Ergebnis ist durch 5 Euro teilbar, erreicht 9 899,775 Euro, liegt weniger als 5 Euro
+    darüber und ist der kleinste solche Betrag (9 900 Euro, `betraege2026.spenderJahr`). -/
+example :
+    fortschreiben betraege2025.spenderJahr 1035 % 500 = 0 ∧
+    (betraege2025.spenderJahr * 1035 ≤ 1000 * fortschreiben betraege2025.spenderJahr 1035 ∧
+      1000 * fortschreiben betraege2025.spenderJahr 1035 < betraege2025.spenderJahr * 1035 + 500000) ∧
+    fortschreiben betraege2025.spenderJahr 1035 ≤ betraege2026.spenderJahr :=
+  ⟨fortschreiben_teilbar _ _, fortschreiben_zwischen _ _, fortschreiben_kleinster _ _ _ (by decide) (by decide)⟩
+
+/-- **Beispiele zu `fortschreiben_mono_betrag`, `fortschreiben_mono_index`, `fortschreiben_nie_niedriger`,
+    `fortschreiben_unveraendert` und `fortschreiben_rueckgang`:** Die Meldeschwelle 2025 (175 Euro) gibt mit 3,5 % nicht mehr
+    als die Grenze je Spender; 3,0 % geben für die Grenze je Spender nicht mehr als 3,5 %; mit 3,5 % sinkt sie nicht; bei
+    unverändertem Index bleiben 9 900 Euro, bei einem Rückgang um 1,0 % liegen sie nicht darüber. -/
+example :
+    fortschreiben betraege2025.meldeschwelle 1035 ≤ fortschreiben betraege2025.spenderJahr 1035 ∧
+    fortschreiben betraege2025.spenderJahr 1030 ≤ fortschreiben betraege2025.spenderJahr 1035 ∧
+    betraege2025.spenderJahr ≤ fortschreiben betraege2025.spenderJahr 1035 ∧
+    fortschreiben betraege2026.spenderJahr 1000 = betraege2026.spenderJahr ∧
+    fortschreiben betraege2026.spenderJahr 990 ≤ betraege2026.spenderJahr :=
+  ⟨fortschreiben_mono_betrag (by decide) _, fortschreiben_mono_index _ (by decide), fortschreiben_nie_niedriger _ (by decide),
+    fortschreiben_unveraendert _ (by decide), fortschreiben_rueckgang _ (by decide) (by decide)⟩
 
 end AustrianLawLean.PartG.Valorisierung
