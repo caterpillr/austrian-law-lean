@@ -4386,6 +4386,9 @@
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/HSG/Beitrag.lean"
+      ],
+      "historisch": [
+        "NOR40163340"
       ]
     },
     {
@@ -61870,6 +61873,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GSchG/Berufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §67",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
       ]
     }
   ],
