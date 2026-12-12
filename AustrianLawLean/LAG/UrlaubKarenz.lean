@@ -7,9 +7,9 @@ Fassung: RIS, geltende Fassung am 12. Dezember 2026, Landarbeitsgesetz 2021 (LAG
 (`NOR40255855`), § 36 (`NOR40255856`).
 
 Das Modul `LAG.Urlaub` rechnet die Verlängerung der Verjährungsfrist in ganzen Monaten (`LAG.Urlaub.verjaehrt`, Parameter
-`karenzMonate`). Eine Karenz nach den §§ 35 bis 39 LAG geht aber selten in ganzen Monaten auf: Sie beginnt etwa im Anschluss an
-die Frist des § 172 Abs 1 und 2 (§ 35 Abs 2 Z 1) und dauert höchstens, oft genau, bis zum Ablauf des 22. (bzw. 24.) Lebensmonats des Kindes (§ 35 Abs 1
-und 1a); dann hängt ihr Ende am Geburtstag, nicht am Beginn. Dieses Modul führt die Karenz deshalb als Zeiträume mit erstem und letztem Tag
+`karenzMonate`). Eine Karenz nach den §§ 35 bis 39 LAG muss aber nicht in ganzen Monaten aufgehen: Sie beginnt etwa im Anschluss an
+die Frist des § 172 Abs 1 und 2 (§ 35 Abs 2 Z 1) und dauert höchstens bis zum Ablauf des 22. Lebensmonats des Kindes (§ 35 Abs 1; in den Fällen
+des § 35 Abs 1a und 8 bis zur Vollendung bzw. zum Ablauf des 24. Lebensmonats); dauert sie bis dahin, hängt ihr Ende am Geburtstag, nicht am Beginn. Dieses Modul führt die Karenz deshalb als Zeiträume mit erstem und letztem Tag
 (`Karenzteil`) und verlängert die Frist um deren Kalendertage (`verjaehrt`). Es ändert `LAG.Urlaub` nicht, sondern vergleicht beide
 Rechnungen (`lesarten_abstand`).
 
@@ -43,7 +43,7 @@ kennt keine Hemmung durch Krankenstand.
 
 ## Befunde
 
-* **Jeder Karenztag zählt genau einen Tag (`verjaehrt_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`):** Für jedes Ende des
+* **Jeder Karenztag zählt genau einen Tag (Rechnung der Lesart, ausgewiesen; `verjaehrt_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`):** Für jedes Ende des
   Urlaubsjahres und jeden gültigen Stichtag ab 2000 ist der Anspruch mit `t` Karenztagen genau dann verjährt, wenn der Stichtag mehr
   als `t` Tage nach dem Ende der Zweijahresfrist liegt. Ein Karenztag mehr schiebt den Eintritt um genau einen Tag hinaus. Ohne Karenz
   rechnet das Modul wie `LAG.Urlaub.verjaehrt` (`ohne_karenz_wie_monate`), mehr Karenz verjährt nie früher (`karenztage_nie_frueher`,
@@ -76,7 +76,7 @@ kennt keine Hemmung durch Krankenstand.
 4. Ein Karenzteil, dessen letzter Tag vor dem ersten liegt, hat 0 Tage. Daten ab 2000.
 5. **Ganze Monate** (`Karenzteil.ganzeMonate`, nur für den Vergleich mit `LAG.Urlaub`): vom Beginn bis zum Vortag des Tages gleicher
    Benennung `k` Monate später, mit der Klemmregel am Monatsende. Beginnt die Karenz am 29. bis 31. und fehlt dieser Tag im Zielmonat, endet
-   sie danach zwei oder mehr Tage vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man „bis zum letzten Tag
+   sie danach einen Tag vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man „bis zum letzten Tag
    des Zielmonats“, ist es ein Tag mehr. Die Schranken von `ganzeMonate_tage` gelten für diese Konvention; die Zeugen in `abstand_scharf`
    beginnen am Monatsersten, wo sie nicht greift.
 
@@ -208,7 +208,8 @@ example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false ∧ verjaehrt
     exact absurd this (by decide)
 
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, beidseitig, allgemein): Am letzten Tag der Frist ist der Anspruch nicht verjährt, am Tag
-    danach schon.** Für jedes Ende des Urlaubsjahres und jede Zahl `t` von Karenztagen. -/
+    danach schon.** Für jedes Ende des Urlaubsjahres und jede Zahl `t` von Karenztagen (ausgewiesen: folgt aus der Definition `fristende` der Lesart und der
+    Tageszählung, kein Befund über das Gesetz). -/
 theorem letzter_tag (ende : Datum) (t : Nat) :
     verjaehrt ende (fristende ende t) t = false ∧ verjaehrt ende (Datum.plusTage (fristende ende t) 1) t = true := by
   have hf := fristende_gueltig ende t
@@ -254,7 +255,8 @@ example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 10 = true :=
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, allgemein): Jeder Karenztag zählt.** Für jedes Ende des Urlaubsjahres und
     jede Zahl `t`: Am letzten Tag der Frist mit `t + 1` Karenztagen ist der Anspruch mit `t` Karenztagen schon verjährt, mit `t + 1` noch nicht.
     Ein Karenztag mehr schiebt den Eintritt also um genau einen Tag; ein Monat Karenz verlängert in `LAG.Urlaub` um 28 bis 31 Tage
-    (`verlaengerung_monate`). -/
+    (`verlaengerung_monate`). Ausgewiesen: Das folgt aus der Definition `fristende` der Lesart in Kalendertagen; es ist kein Befund über das
+    Gesetz, sondern zeigt, wie die Lesart rechnet. -/
 theorem jeder_karenztag_zaehlt (ende : Datum) (t : Nat) :
     verjaehrt ende (fristende ende (t + 1)) t = true ∧ verjaehrt ende (fristende ende (t + 1)) (t + 1) = false := by
   have hf := fristende_gueltig ende (t + 1)
@@ -458,9 +460,11 @@ theorem abstand_scharf_zwei_monate :
 
 /-- **Befund (scharf für `k` von 1 bis 23, in beiden Richtungen): Die Schranke von `lesarten_abstand` wird erreicht.** (1) Nach Tagen um
     `monateObergrenze k - monateUntergrenze k` später: Urlaubsjahr bis 31. 1. 2027 (die Monate verlängern um `monateUntergrenze k`), Karenz von
-    `k` Monaten ab 1. 3., 1. 7. oder 1. 5. 2027, also innerhalb der laufenden Frist (`monateObergrenze k` Tage, wie in `Datum.monate_obergrenze_erreicht`). (2) Nach Tagen um
+    `k` Monaten ab 1. 3., 1. 7. oder 1. 5. 2027, also mit Beginn innerhalb der laufenden Frist (`monateObergrenze k` Tage, wie in `Datum.monate_obergrenze_erreicht`). (2) Nach Tagen um
     ebenso viel früher: Urlaubsjahr bis 1. 3., 1. 7. oder 1. 5. 2025 (die Monate verlängern um `monateObergrenze k`), Karenz von `k` Monaten ab
-    1. 2. 2026, ebenfalls innerhalb der laufenden Frist (`monateUntergrenze k` Tage). Geprüft an diesen Daten für jedes `k` (Kernel-`decide`). -/
+    1. 2. 2026, ebenfalls mit Beginn innerhalb der laufenden Frist (`monateUntergrenze k` Tage; bei großem `k` endet sie nach dem Ende der
+    unverlängerten Frist, welche Karenz zählt, entscheidet das Modell nicht, Annahme 3). Der Satz nennt die Verlängerung nach Monaten und die
+    Tage der Karenz je Fall; der Abstand ist ihre Differenz. Geprüft an diesen Daten für jedes `k` (Kernel-`decide`). -/
 theorem abstand_scharf :
     (∀ k ∈ [1, 3, 5, 6, 8, 10, 11, 12, 13, 15, 17, 18, 20, 22, 23],
       Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate (24 + k)) =
@@ -519,7 +523,8 @@ theorem keine_monatszahl_trifft (k : Nat) :
 
 /-- **Gegenstück zu `keine_monatszahl_trifft` (an einem Beispiel): Eine Karenz, die nicht in ganzen Monaten aufgeht, kann eine Zahl von Monaten
     auch genau treffen.** Urlaubsjahr bis 1. 7. 2027, Karenz 1. 2. bis 2. 4. 2028 (62 Tage; zwei ganze Monate ab 1. 2. 2028 enden am 31. 3. 2028):
-    Nach Tagen und mit zwei Monaten endet die Frist am 1. 9. 2029. -/
+    Nach Tagen und mit zwei Monaten endet die Frist am 1. 9. 2029. Das ist ein Zufall des Kalenders: Die Rechnung nach Monaten hängt nur vom
+    Ende des Urlaubsjahres ab, und Juli und August 2029 haben zusammen 62 Tage; als zwei ganze Monate gerechnet hätte die Karenz 60 Tage. -/
 theorem monatszahl_kann_treffen :
     (Karenzteil.mk ⟨2028, 2, 1⟩ ⟨2028, 4, 2⟩).tage = 62 ∧ Karenzteil.ganzeMonate ⟨2028, 2, 1⟩ 2 = ⟨⟨2028, 2, 1⟩, ⟨2028, 3, 31⟩⟩ ∧
     fristende ⟨2027, 7, 1⟩ 62 = ⟨2029, 9, 1⟩ ∧ (⟨2027, 7, 1⟩ : Datum).plusMonate (24 + 2) = ⟨2029, 9, 1⟩ := by

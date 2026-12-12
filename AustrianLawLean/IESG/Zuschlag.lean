@@ -68,12 +68,15 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
   (für das laufende Entgelt; Sonderzahlungen sind nicht modelliert; `zuschlag2026_hoechstens_erreicht`: die Schranke wird erreicht).
   Beim Wechsel 2027 sinkt er bei gleicher Beitragsgrundlage nie und steigt höchstens auf das Doppelte plus einen Cent (der Cent folgt aus der
   Abrundung, Annahme 2); das gilt für den Satz allein: Über der Höchstbeitragsgrundlage 2026 steigt auch die Beitragsgrundlage, weil die
-  Höchstbeitragsgrundlage 2027 höher ist (nicht kundgemacht, Parameter), dort gilt die Schranke nicht. Mehr laufendes Entgelt führt zu keinem niedrigeren
-  Zuschlag (`zuschlag_laufend_monoton`).
+  Höchstbeitragsgrundlage 2027 höher ist (nicht kundgemacht, Parameter); dort ist die Schranke nicht bewiesen, ob sie hält, hängt an der
+  Höchstbeitragsgrundlage 2027. Das Doppelte plus einen Cent erreicht der Zuschlag nur bei sehr kleinen Beitragsgrundlagen; ab 60 Euro steigt er
+  höchstens auf das Doppelte (`wechsel_2027_ab_60`). Mehr laufendes Entgelt führt zu keinem niedrigeren Zuschlag (`zuschlag2026_laufend_monoton`,
+  `zuschlag_laufend_monoton`).
 * **Gegenlesart (`vomAnteil_klein`):** Für jeden Betrag und Satz ergibt die Lesart „Satz vom Dienstgeberanteil“ höchstens ein Zehntel der
   Lesart „Satz von der Beitragsgrundlage“; welche gemeint ist, bleibt offen (Annahme 3).
-* **Wer 2027 neu zahlt (`neu_pflichtig`):** Neu zuschlagspflichtig sind genau die Personen, die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder
-  zu § 1 Abs 6 IESG gehören noch Lehrlinge sind.
+* **Wer 2027 neu zahlt (`neu_pflichtig`, ausgewiesen):** Von den Ausnahmen des § 12 Abs 2 her fallen 2027 genau die Personen neu unter den Zuschlag,
+  die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder zu § 1 Abs 6 IESG gehören noch Lehrlinge sind; ob für sie sonst
+  ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft das Modell nicht (siehe „Nicht modelliert“).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Tausendstel Prozent (0,185 vH sind 185). (2) Der Zuschlag wird auf Cent abgerundet (der
 Normtext regelt die Rundung nicht, Annahme). (3) **Lesart:** „Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des
@@ -90,6 +93,9 @@ Kreis der Anspruchsberechtigten) sind Eingabe; das Modell liest § 1 Abs 6 nicht
 * Die Prüfung des Bundesministers, ob der Satz zu ändern ist (Abs 3 Satz 2, Abs 6): Ob die Anhebung ab 2027 diesen
   Anforderungen entspricht, ist keine Rechtsfrage des Modells.
 * Der Zuschlag auf Sonderzahlungen.
+* Ob für eine Person überhaupt ein Arbeitslosenversicherungsbeitrag anfällt, zu dessen Dienstgeberanteil der Zuschlag nach § 12 Abs 1 Z 4
+  hinzutritt (Arbeitslosenversicherungspflicht, § 2 Abs 1 AMPFG). Die Sätze nehmen das an; `neu_pflichtig` vergleicht nur die Ausnahmen des
+  § 12 Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -192,14 +198,15 @@ example :
     zuschlag2026 false false false 400000 = 400 := by
   decide
 
-/-- Befund (Rundung, für jeden Betrag und Satz): Der abgerundete Zuschlag liegt nie über dem genauen Wert und weniger als
-    einen Cent darunter (Annahme 2: Abrunden, der Normtext regelt die Rundung nicht). Zusammen mit `zuschlag_null_gdw`
+/-- Befund (Rundung, für jeden Betrag und Satz; ausgewiesen: folgt aus der Definition `zuschlag` mit Abrunden): Der abgerundete Zuschlag
+    liegt nie über dem genauen Wert und weniger als einen Cent darunter (Annahme 2: Abrunden, der Normtext regelt die Rundung nicht). Zusammen mit `zuschlag_null_gdw`
     zeigt das: Ein Zuschlag unter einem Cent fällt ganz weg. -/
 theorem zuschlag_abrundung (bgl satz : Nat) :
     100000 * zuschlag bgl satz ≤ bgl * satz ∧ bgl * satz < 100000 * (zuschlag bgl satz + 1) := by
   simp only [zuschlag]; omega
 
-/-- Befund (Lesart der Rundung): Der Zuschlag ist genau dann 0 Cent, wenn Beitragsgrundlage mal Satz unter 100 000 liegt. -/
+/-- Befund (Lesart der Rundung; ausgewiesen: folgt aus der Definition `zuschlag`): Der Zuschlag ist genau dann 0 Cent, wenn
+    Beitragsgrundlage mal Satz unter 100 000 liegt. -/
 theorem zuschlag_null_gdw (bgl satz : Nat) :
     zuschlag bgl satz = 0 ↔ bgl * satz < 100000 := by
   simp only [zuschlag]; omega
@@ -261,8 +268,8 @@ theorem zuschlag2026_laufend_monoton (a l p : Bool) (x y : Nat) (h : x ≤ y) :
   · exact zuschlag_monoton _ _ _
       (ASVG.Beitragsgrundlage.beitragsgrundlage_monoton ASVG.Beitragsgrundlage.hbgTag2026 30 { laufend := x } { laufend := y } h).1
 
-/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage; bei gleicher Beitragsgrundlage in beiden Jahren, nicht über der
-    Höchstbeitragsgrundlage 2026): Der Zuschlag sinkt nicht und mehr als verdoppeln kann er
+/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage, die in beiden Jahren gleich ist; über der Höchstbeitragsgrundlage 2026
+    steigt die Beitragsgrundlage 2027 mit, dann ist das nicht der Fall dieses Satzes): Der Zuschlag sinkt nicht und mehr als verdoppeln kann er
     sich höchstens um einen Cent (Satz 0,185 gegen 0,1 vH, Verhältnis 1,85; die Rundung auf Cent ist Annahme 2). -/
 theorem wechsel_2027 (bgl : Nat) :
     zuschlag bgl satz2026 ≤ zuschlag bgl satz2027 ∧ zuschlag bgl satz2027 ≤ 2 * zuschlag bgl satz2026 + 1 := by
@@ -275,9 +282,18 @@ theorem wechsel_2027_beispiel :
     (zuschlag 600 satz2026 = 0 ∧ zuschlag 600 satz2027 = 1) := by
   decide
 
+/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage ab 60 Euro, gleich in beiden Jahren): Dann steigt der Zuschlag höchstens
+    auf das Doppelte; der Cent mehr aus `wechsel_2027` kommt nur bei kleineren Beitragsgrundlagen vor (Abrunden, Annahme 2). -/
+theorem wechsel_2027_ab_60 (bgl : Nat) (h : 6000 ≤ bgl) : zuschlag bgl satz2027 ≤ 2 * zuschlag bgl satz2026 := by
+  simp only [zuschlag, satz2026, satz2027]; omega
+
+/-- Beispiel zu `wechsel_2027_ab_60`: Bei genau 60 Euro Beitragsgrundlage 6 Cent (2026) und 11 Cent (2027), bei 59,99 Euro 5 und 11 Cent. -/
+example : zuschlag 6000 satz2026 = 6 ∧ zuschlag 6000 satz2027 = 11 ∧ zuschlag 5999 satz2026 = 5 ∧ zuschlag 5999 satz2027 = 11 := by
+  decide
+
 /-- Befund (Lesart der Bezugsgröße, für jeden Betrag und Satz): Rechnet man den Satz vom Dienstgeberanteil am
     Arbeitslosenversicherungsbeitrag (2,95 vH der Beitragsgrundlage, `AMPFG.Arbeitslosenversicherung.anteilDg`) statt von der Beitragsgrundlage,
-    ist der Betrag höchstens ein Zehntel: Die beiden Lesarten weichen nicht nur im Beispiel `bezug_unterschied` ab. -/
+    ist der Betrag nie mehr als ein Zehntel; der große Abstand im Beispiel `bezug_unterschied` ist also kein Einzelfall (die Schranke ist grob). -/
 theorem vomAnteil_klein (bgl satz : Nat) : 10 * zuschlagVomAnteil bgl satz ≤ zuschlag bgl satz := by
   simp only [zuschlagVomAnteil, zuschlag, AMPFG.Arbeitslosenversicherung.beitrag,
     AMPFG.Arbeitslosenversicherung.anteilDg, AMPFG.Arbeitslosenversicherung.satzHaelfte,
@@ -290,9 +306,10 @@ theorem vomAnteil_klein (bgl satz : Nat) : 10 * zuschlagVomAnteil bgl satz ≤ z
       _ ≤ bgl * satz := Nat.mul_le_mul_right satz h1
   omega
 
-/-- Befund (§ 12 Abs 2 Satz 3 mit der Fassung ab 1. Jänner 2027, für alle Eingaben): Neu zuschlagspflichtig wird mit
-    dem Wegfall der Ausnahme für Personen ab dem Monat nach dem vollendeten 63. Lebensjahr (`ab63`) genau, wer außer dieser Eigenschaft weder
-    zu den Personen nach § 1 Abs 6 IESG noch zu den Lehrlingen gehört. -/
+/-- Befund (§ 12 Abs 2 Satz 3 mit der Fassung ab 1. Jänner 2027, für alle Eingaben; ausgewiesen: Wahrheitstafel der Definitionen
+    `frei2026` und `frei2027`): Von den Ausnahmen des § 12 Abs 2 her fällt mit dem Wegfall der Ausnahme für Personen ab dem Monat nach dem
+    vollendeten 63. Lebensjahr (`ab63`) genau unter den Zuschlag, wer außer dieser Eigenschaft weder zu den Personen nach § 1 Abs 6 IESG noch
+    zu den Lehrlingen gehört. Ob für die Person sonst ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft der Satz nicht. -/
 theorem neu_pflichtig (abs6 lehrling ab63 : Bool) :
     (frei2026 abs6 lehrling ab63 = true ∧ frei2027 abs6 lehrling = false) ↔
       (abs6 = false ∧ lehrling = false ∧ ab63 = true) := by
