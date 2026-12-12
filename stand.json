@@ -2723,6 +2723,7 @@
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
@@ -2740,6 +2741,7 @@
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -2755,10 +2757,14 @@
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Ueberholen.lean"
+      ],
+      "historisch": [
+        "NOR40030439"
       ]
     },
     {
@@ -2782,6 +2788,7 @@
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
@@ -20891,6 +20898,17 @@
       "dateien": [
         "AustrianLawLean/KFG/Mietfahrzeug.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12157774",
+      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
       ]
     },
     {
@@ -46744,6 +46762,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40276985",
       "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/Ueberholvorgang.lean"
       ]
@@ -54366,6 +54385,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "KFG 1967 §57a Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "BStMG 2002 §23",
       "gericht": "Vwgh",
       "dateien": [
@@ -60428,6 +60455,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
     },
     {
