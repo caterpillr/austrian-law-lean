@@ -57,7 +57,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "NEHG 2022 §25" --gericht Vwgh` (und Vfgh, Justiz, Bvwg): keine Entscheidung. Keine Rechtsprechung
-zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung.
+zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung; am 12. Dezember 2026 zusätzlich `"NEHG 2022 §24" --gericht Vwgh` und
+`--gericht Vfgh`: 0 Treffer.
 
 ## Befunde
 
@@ -75,9 +76,19 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung.
   aus den Zahlen des Gesetzes, nicht dessen Wortlaut: Das Gesetz nennt weder die 2,5 noch die 1,2. Dass 2,5 der Faktor für Gasöl
   mit Beimischung (Anlage 1) ist und 1,2 vermutlich der Umsatzsteuer entspricht, ist eine Vermutung. 2022 (nur drei Monate) ist ein
   Viertel des Jahresbetrags von 9 Cent: 2,25 Cent.
-* **Aliquote Kürzung (`kuerzung_nie_mehr`, `gesamt_nie_ueber_obergrenze`):** Übersteigen die beantragten Summen die Obergrenze,
-  wird jeder Betrag im Verhältnis Obergrenze zu beantragter Gesamtsumme gekürzt; ein Einzelner bekommt nie mehr als beantragt und
-  alle zusammen nie mehr als die Obergrenze.
+* **Aliquote Kürzung (`kuerzung_nie_mehr`, `summe_gekuerzt_hoechstens_grenze`):** Übersteigen die beantragten Summen die
+  Obergrenze, wird jeder Betrag im Verhältnis Obergrenze zu beantragter Gesamtsumme gekürzt; ein Einzelner bekommt nie mehr als
+  beantragt, und alle gekürzten Beträge zusammen sind für jede Zahl von Anträgen nie mehr als die Obergrenze
+  (`gesamt_nie_ueber_obergrenze` zeigt das nur für einen einzigen Betrag in Höhe der Gesamtsumme).
+* **Rundungsrest unter einem Cent je Antrag (`rundungsrest_unter_einem_cent_je_antrag`, `kuerzung_scharf`):** Rundet man jeden
+  gekürzten Betrag auf ganze Cent ab (Annahme des Modells, das Gesetz regelt die Rundung nicht), bleibt von der Obergrenze weniger
+  als ein Cent je Antrag ungenutzt; drei Anträge zu 1 Cent bei 2 Cent Obergrenze zeigen, dass die Schranke erreicht wird.
+* **Größere Gesamtsumme, nie mehr für den Einzelnen; höherer eigener Antrag, nie weniger (`mehr_beantragt_weniger`,
+  `gekuerzt_monoton_eigener_antrag`):** Bei gleicher Obergrenze bekommt ein Antrag bei größerer Gesamtsumme nie mehr. Wer selbst mehr
+  beantragt, während die anderen Anträge gleich bleiben (die Gesamtsumme wächst dann mit), bekommt nach der Kürzung nie weniger, auch
+  wenn sein höherer Antrag die Kürzung erst auslöst (`gekuerzt_monoton` ist der Hilfssatz bei fester Gesamtsumme).
+* **Die Tabelle des § 25 Abs 3 enthält für 2023 schon den Preisstabilitätsmechanismus (`mehrbelastung_2023_angepasst`):** 9,75 Cent
+  passen (nach der Rechnung oben) zum angepassten Ausgabewert von 32,50 Euro, nicht zu den 35 Euro der Tabelle des § 10 Abs 1.
 
 ## Nicht modelliert
 
@@ -85,7 +96,8 @@ zu den Beträgen der Mehrbelastung oder zur aliquoten Kürzung.
   Verordnung § 6 und § 7), der Einbehalt von 0,5 Prozent (Verordnung § 5 Abs 5), die Forstbetriebe (Antragsfrist 31. Oktober 2026
   für 2026, Verordnung § 2 Abs 1 Z 4).
 * Die Entlastung für energieintensive Betriebe (§ 26) und die weiteren Maßnahmen (§ 27), die Höhe der Mehrbelastung dort.
-* Der Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz), der Ausschluss wegen Unternehmen in Schwierigkeiten (§ 24 Abs 5) als
+* Die Anpassung der Beträge nach dem Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz) für 2026 und 2027 (für 2023 enthält
+  die Tabelle sie schon, `mehrbelastung_2023_angepasst`), der Ausschluss wegen Unternehmen in Schwierigkeiten (§ 24 Abs 5) als
   Wertung der Beihilfenleitlinien (hier Eingabe `inSchwierigkeiten`), Rückforderungen und Strafen.
 * **Beihilfenrechtlicher Vorbehalt (erfüllt):** Nach § 34 Abs 7 treten § 24 Abs 2 und § 25 Abs 3 in der Fassung des Budgetbegleitgesetzes
   2027-2028 erst mit Ablauf des Tages in Kraft, an dem die beihilfenrechtlichen Voraussetzungen vollständig erfüllt sind
@@ -104,7 +116,7 @@ namespace AustrianLawLean.NEHG.Entlastung
 /-! ## Mehrbelastung je Liter (§ 25 Abs 3) -/
 
 /-- § 25 Abs 3: die Mehrbelastung je Liter Gasöl in Hundertstel Cent (2,25 Cent sind 225); `none` für 2026 und 2027 (durch
-    Verordnung festzulegen, im RIS nicht kundgemacht) und alle anderen Jahre ohne Entlastung. -/
+    Verordnung festzulegen, im RIS nicht gefunden, Stand 12. Dezember 2026) und alle anderen Jahre ohne Entlastung. -/
 def mehrbelastung : Nat → Option Nat
   | 2022 => some 225
   | 2023 => some 975
@@ -166,7 +178,7 @@ theorem mehrbelastung_staffel :
   decide
 
 /-- Befund: Für 2026 und 2027 steht im Gesetz kein Betrag je Liter, die Entlastung kann nicht gerechnet werden (die Verordnung
-    ist nicht kundgemacht). -/
+    ist im RIS nicht gefunden, Stand 12. Dezember 2026). -/
 theorem mehrbelastung_2026_offen :
     mehrbelastung 2026 = none ∧ mehrbelastung 2027 = none ∧
     entlastungCent 2026 1000 {} = none ∧ entlastungCent 2027 1000 {} = none := by
@@ -232,5 +244,202 @@ theorem gesamt_nie_ueber_obergrenze (summe grenze : Nat) : gekuerzt summe grenze
 /-- Aliquote Kürzung im Beispiel: Beantragt 60 Mio. Euro bei einer Obergrenze von 50 Mio. Euro: ein Betrag von 600 Euro wird auf 500
     Euro gekürzt (Cent: 60 000 auf 50 000). -/
 example : gekuerzt 6000000000 5000000000 60000 = 50000 := by decide
+
+/-! ## Aliquote Kürzung für alle Antragsteller (§ 24 Abs 2 letzter Satz) -/
+
+/-- § 24 Abs 2 letzter Satz (`NOR40279929`): die Kürzung aller Anträge eines Jahres. `betraege` sind die beantragten Entlastungssummen in Cent,
+    ihre Summe ist die „insgesamt … beantragte“ Summe; jeder Betrag wird mit `gekuerzt` gekürzt. -/
+def kuerzeAlle (grenze : Nat) (betraege : List Nat) : List Nat := betraege.map (gekuerzt betraege.sum grenze)
+
+/-- Hilfssatz: Die abgerundeten Anteile `b · g / S` einer Liste von Beträgen, mal `S` genommen, sind höchstens die Summe mal `g`. -/
+theorem anteile_unten (S g : Nat) (l : List Nat) :
+    (l.map (fun b => b * g / S)).sum * S ≤ l.sum * g := by
+  induction l with
+  | nil => simp
+  | cons b l ih =>
+    have u : b * g / S * S ≤ b * g := Nat.div_mul_le_self _ _
+    simp only [List.map_cons, List.sum_cons, Nat.add_mul]
+    omega
+
+/-- Hilfssatz: Je Betrag geht durch das Abrunden weniger als ein `S`-tel verloren: Summe mal `g` plus Zahl der Beträge ist
+    höchstens (Summe der Anteile plus Zahl der Beträge) mal `S`. -/
+theorem anteile_oben (S g : Nat) (hS : 0 < S) (l : List Nat) :
+    l.sum * g + l.length ≤ ((l.map (fun b => b * g / S)).sum + l.length) * S := by
+  induction l with
+  | nil => simp
+  | cons b l ih =>
+    have o : b * g < b * g / S * S + S := Nat.lt_div_mul_add hS
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.add_mul, Nat.one_mul] at *
+    omega
+
+/-- Befund (§ 24 Abs 2 letzter Satz, für jede Zahl von Antragstellern): Alle gekürzten Beträge zusammen sind **nie mehr als die
+    Obergrenze**, gleich ob gekürzt werden muss oder nicht. Das verallgemeinert `gesamt_nie_ueber_obergrenze` (dort nur ein
+    einziger Betrag gleich der ganzen Summe) auf beliebig viele Anträge; das Abrunden jedes einzelnen Betrags auf ganze Cent wirkt
+    zugunsten der Obergrenze. -/
+theorem summe_gekuerzt_hoechstens_grenze (grenze : Nat) (betraege : List Nat) :
+    (kuerzeAlle grenze betraege).sum ≤ grenze := by
+  unfold kuerzeAlle gekuerzt
+  by_cases h : betraege.sum ≤ grenze
+  · simp only [h, ↓reduceIte, List.map_id_fun', id_eq]
+  · simp only [h, ↓reduceIte]
+    have hS : 0 < betraege.sum := by omega
+    have h1 := anteile_unten betraege.sum grenze betraege
+    rw [Nat.mul_comm betraege.sum grenze] at h1
+    exact Nat.le_of_mul_le_mul_right h1 hS
+
+/-- § 24 Abs 2 letzter Satz: Übersteigt die Summe die Obergrenze nicht, wird kein Betrag gekürzt (ausgewiesen: folgt unmittelbar
+    aus `gekuerzt`). -/
+theorem ohne_ueberschreitung_ungekuerzt (grenze : Nat) (betraege : List Nat) (h : betraege.sum ≤ grenze) :
+    kuerzeAlle grenze betraege = betraege := by
+  unfold kuerzeAlle
+  have : gekuerzt betraege.sum grenze = id := by
+    funext b; simp [gekuerzt, h]
+  rw [this, List.map_id]
+
+/-- Befund (Grenze des Modells, Rundung): Muss gekürzt werden, so bleibt von der Obergrenze durch das Abrunden auf ganze Cent
+    weniger als ein Cent je Antrag ungenutzt: Obergrenze < Summe der gekürzten Beträge + Zahl der Anträge. Die Schranke ist scharf
+    (`kuerzung_scharf`). Das Gesetz sagt nichts zur Rundung; die Abrundung je Antrag ist Annahme des Modells. -/
+theorem rundungsrest_unter_einem_cent_je_antrag (grenze : Nat) (betraege : List Nat) (h : grenze < betraege.sum) :
+    grenze < (kuerzeAlle grenze betraege).sum + betraege.length := by
+  have hS : 0 < betraege.sum := by omega
+  have hn : ¬ betraege.sum ≤ grenze := by omega
+  have hl : 0 < betraege.length := by
+    cases betraege with
+    | nil => simp at hS
+    | cons _ _ => simp
+  unfold kuerzeAlle gekuerzt
+  simp only [hn, ↓reduceIte]
+  have h2 := anteile_oben betraege.sum grenze hS betraege
+  have h3 : grenze * betraege.sum < ((betraege.map (fun b => b * grenze / betraege.sum)).sum + betraege.length) *
+      betraege.sum := by
+    rw [Nat.mul_comm grenze]; omega
+  exact Nat.lt_of_mul_lt_mul_right h3
+
+/-- Beide Schranken werden erreicht: Drei Anträge zu je 1 Cent bei einer Obergrenze von 2 Cent werden je auf 0 Cent gekürzt
+    (Rest 2 Cent, knapp unter 3 Anträgen); zwei Anträge zu je 3 Cent bei einer Obergrenze von 4 Cent werden auf je 2 Cent gekürzt
+    und schöpfen sie genau aus; ohne Überschreitung bleibt jeder Betrag. Grenze „Übersteigen“, beidseitig: Summe 6 bei Obergrenze 6
+    bleibt ungekürzt, bei Obergrenze 5 (ein Cent darunter) wird gekürzt. -/
+theorem kuerzung_scharf :
+    kuerzeAlle 2 [1, 1, 1] = [0, 0, 0] ∧ kuerzeAlle 4 [3, 3] = [2, 2] ∧ kuerzeAlle 10 [3, 3] = [3, 3] ∧
+    kuerzeAlle 6 [3, 3] = [3, 3] ∧ kuerzeAlle 5 [3, 3] = [2, 2] := by
+  decide
+
+/-- Anwendung auf die Obergrenze 2026 (50 Mio. Euro, 5 000 000 000 Cent): Drei Betriebe beantragen 30, 20 und 10 Mio. Euro
+    (zusammen 60 Mio.); gekürzt werden sie auf 25, 16,67 und 8,33 Mio. Euro (in Cent abgerundet), zusammen 1 Cent unter der
+    Obergrenze. -/
+example :
+    kuerzeAlle 5000000000 [3000000000, 2000000000, 1000000000] = [2500000000, 1666666666, 833333333] ∧
+    (kuerzeAlle 5000000000 [3000000000, 2000000000, 1000000000]).sum = 4999999999 := by
+  decide
+
+/-- Befund (§ 24 Abs 2 letzter Satz): Je mehr insgesamt beantragt wird, desto weniger bleibt vom einzelnen Betrag: Bei gleicher
+    Obergrenze und gleichem eigenem Betrag ist der gekürzte Betrag bei einer größeren Gesamtsumme nie größer. -/
+theorem mehr_beantragt_weniger (summe summe' grenze betrag : Nat) (h : summe ≤ summe') :
+    gekuerzt summe' grenze betrag ≤ gekuerzt summe grenze betrag := by
+  unfold gekuerzt
+  by_cases h1 : summe' ≤ grenze
+  · have : summe ≤ grenze := by omega
+    simp [h1, this]
+  · by_cases h2 : summe ≤ grenze
+    · simp only [h1, h2, ↓reduceIte]
+      have k := (kuerzung_nie_mehr summe' grenze betrag).1
+      unfold gekuerzt at k
+      simpa [h1] using k
+    · simp only [h1, h2, ↓reduceIte]
+      exact Nat.div_le_div_left h (by omega)
+
+/-- Anwendung von `mehr_beantragt_weniger`: Ein Antrag über 600 Euro bei 50 Mio. Euro Obergrenze bekommt bei 60 Mio. Euro
+    Gesamtsumme 500 Euro, bei 100 Mio. Euro nur 300 Euro. -/
+example : gekuerzt 10000000000 5000000000 60000 = 30000 ∧ gekuerzt 6000000000 5000000000 60000 = 50000 ∧
+    gekuerzt 10000000000 5000000000 60000 ≤ gekuerzt 6000000000 5000000000 60000 :=
+  ⟨by decide, by decide, mehr_beantragt_weniger _ _ _ _ (by decide)⟩
+
+/-- Hilfssatz (§ 24 Abs 2 letzter Satz): Bei gleicher Gesamtsumme und Obergrenze ergibt ein höherer Betrag nach der Kürzung nie
+    weniger. Für den wirklichen Fall, in dem der höhere eigene Antrag die Gesamtsumme mit erhöht, siehe
+    `gekuerzt_monoton_eigener_antrag`. -/
+theorem gekuerzt_monoton (summe grenze b b' : Nat) (h : b ≤ b') : gekuerzt summe grenze b ≤ gekuerzt summe grenze b' := by
+  unfold gekuerzt
+  split
+  · exact h
+  · exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
+
+/-- Befund (§ 24 Abs 2 letzter Satz, für jeden Antrag): Wer selbst mehr beantragt, während die übrigen Anträge (zusammen `andere`)
+    gleich bleiben, bekommt nach der aliquoten Kürzung nie weniger, obwohl sein höherer Antrag die Gesamtsumme erhöht und die
+    Kürzung womöglich erst auslöst. -/
+theorem gekuerzt_monoton_eigener_antrag (andere grenze b b' : Nat) (h : b ≤ b') :
+    gekuerzt (andere + b) grenze b ≤ gekuerzt (andere + b') grenze b' := by
+  obtain ⟨d, rfl⟩ : ∃ d, b' = b + d := ⟨b' - b, by omega⟩
+  unfold gekuerzt
+  by_cases h1 : andere + b ≤ grenze
+  · simp only [h1, ↓reduceIte]
+    by_cases h2 : andere + (b + d) ≤ grenze
+    · simp only [h2, ↓reduceIte]; omega
+    · simp only [h2, ↓reduceIte]
+      have hpos : 0 < andere + (b + d) := by omega
+      apply (Nat.le_div_iff_mul_le hpos).2
+      have e1 : b * (andere + (b + d)) = b * (andere + b) + b * d := by
+        rw [← Nat.mul_add, Nat.add_assoc]
+      have e2 : (b + d) * grenze = b * grenze + d * grenze := Nat.add_mul _ _ _
+      have i1 : b * (andere + b) ≤ b * grenze := Nat.mul_le_mul_left _ h1
+      have i2 : b * d ≤ d * grenze := by
+        rw [Nat.mul_comm b d]; exact Nat.mul_le_mul_left _ (by omega)
+      omega
+  · have h3 : ¬ andere + (b + d) ≤ grenze := by omega
+    simp only [h1, h3, ↓reduceIte]
+    have hpos : 0 < andere + (b + d) := by omega
+    have hpos' : 0 < andere + b := by omega
+    apply (Nat.le_div_iff_mul_le hpos).2
+    generalize hq : b * grenze / (andere + b) = q
+    have hq1 : q * (andere + b) ≤ b * grenze := by rw [← hq]; exact Nat.div_mul_le_self _ _
+    have hqg : q ≤ grenze := by
+      apply Nat.le_of_mul_le_mul_right _ hpos'
+      calc q * (andere + b) ≤ b * grenze := hq1
+        _ ≤ (andere + b) * grenze := Nat.mul_le_mul_right _ (by omega)
+        _ = grenze * (andere + b) := Nat.mul_comm _ _
+    have e1 : q * (andere + (b + d)) = q * (andere + b) + q * d := by
+      rw [← Nat.mul_add, Nat.add_assoc]
+    have e2 : (b + d) * grenze = b * grenze + d * grenze := Nat.add_mul _ _ _
+    have i2 : q * d ≤ d * grenze := by
+      rw [Nat.mul_comm q d]; exact Nat.mul_le_mul_left _ hqg
+    omega
+
+/-- Anwendungen bei 50 Mio. Euro Obergrenze und 49,9994 Mio. Euro anderen Anträgen: 500 Euro eigener Antrag bleiben ungekürzt
+    (Summe 49,9999 Mio.); 1 000 Euro lösen die Kürzung aus (Summe 50,0004 Mio.) und ergeben 999,99 Euro, mehr als 500 Euro. Bei
+    60 Mio. Euro anderen Anträgen ergibt ein Antrag über 600 Euro 499,99 Euro, einer über 1 200 Euro 999,98 Euro (`gekuerzt_monoton`
+    bei fester Gesamtsumme: 1 200 Euro ergeben dort 1 000 Euro statt 500). -/
+example :
+    gekuerzt (4999940000 + 50000) 5000000000 50000 = 50000 ∧
+    gekuerzt (4999940000 + 100000) 5000000000 100000 = 99999 ∧
+    gekuerzt (4999940000 + 50000) 5000000000 50000 ≤ gekuerzt (4999940000 + 100000) 5000000000 100000 ∧
+    gekuerzt (6000000000 + 60000) 5000000000 60000 = 49999 ∧
+    gekuerzt (6000000000 + 120000) 5000000000 120000 = 99998 ∧
+    gekuerzt 6000000000 5000000000 60000 ≤ gekuerzt 6000000000 5000000000 120000 :=
+  ⟨by decide, by decide, gekuerzt_monoton_eigener_antrag _ _ _ _ (by decide), by decide, by decide,
+   gekuerzt_monoton _ _ _ _ (by decide)⟩
+
+/-- Anwendungen von `kuerzung_nie_mehr`, `gesamt_nie_ueber_obergrenze`, `ohne_ueberschreitung_ungekuerzt` und
+    `summe_gekuerzt_hoechstens_grenze`: 600 Euro bei 60 Mio. Euro Anträgen und 50 Mio. Obergrenze werden 500 Euro, nicht mehr als
+    beantragt; die ganze Summe gekürzt ist genau die Obergrenze; zwei Anträge zu 20 und 30 Mio. Euro (zusammen genau 50 Mio.)
+    bleiben ungekürzt; drei Anträge zu 30, 20 und 10 Mio. Euro ergeben zusammen höchstens 50 Mio. -/
+example :
+    gekuerzt 6000000000 5000000000 60000 ≤ 60000 ∧
+    gekuerzt 6000000000 5000000000 6000000000 ≤ 5000000000 ∧
+    kuerzeAlle 5000000000 [2000000000, 3000000000] = [2000000000, 3000000000] ∧
+    (kuerzeAlle 5000000000 [3000000000, 2000000000, 1000000000]).sum ≤ 5000000000 :=
+  ⟨(kuerzung_nie_mehr _ _ _).1, gesamt_nie_ueber_obergrenze _ _,
+   ohne_ueberschreitung_ungekuerzt _ _ (by decide), summe_gekuerzt_hoechstens_grenze _ _⟩
+
+/-! ## Mehrbelastung und Preisstabilitätsmechanismus (§ 25 Abs 3 letzter Satz) -/
+
+/-- Befund (§ 25 Abs 3 und § 10 Abs 2, Rechnung): Der Betrag für 2023 (9,75 Cent) passt zum **angepassten** Ausgabewert (32,50 Euro
+    nach dem Preisstabilitätsmechanismus, `NEHG.Preis.anmerkung_2023`), nicht zum Wert der Tabelle des § 10 Abs 1 (35 Euro, das
+    wären 10,50 Cent). Die Tabelle des § 25 Abs 3 enthält die Anpassung für 2023 also schon; für 2024 und 2025 stimmt sie mit
+    der Tabelle des § 10 Abs 1 überein. Der Faktor 3/10 ist die Rechnung von `mehrbelastung_rechnung`, nicht Wortlaut. -/
+theorem mehrbelastung_2023_angepasst :
+    (mehrbelastung 2023).getD 0 * 10 = ((NEHG.Preis.angepasst 2022 .halbiert).getD 0) * 3 ∧
+    (mehrbelastung 2023).getD 0 * 10 ≠ ((NEHG.Preis.tabelle 2023).getD 0) * 3 ∧
+    (mehrbelastung 2024).getD 0 * 10 = ((NEHG.Preis.tabelle 2024).getD 0) * 3 ∧
+    (mehrbelastung 2025).getD 0 * 10 = ((NEHG.Preis.tabelle 2025).getD 0) * 3 := by
+  decide
 
 end AustrianLawLean.NEHG.Entlastung
