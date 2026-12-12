@@ -34,10 +34,10 @@ Abgefragt am 12. 12. 2026 (Gericht `Justiz`): `ris.py judikatur "LAG 2021 §100"
 (je 0 Treffer). Gefunden ist damit keine Entscheidung, die sagt, wie der „Zeitraum der Karenz“ zu rechnen ist; beide Rechnungen (ganze
 Monate in `LAG.Urlaub`, Kalendertage hier) sind Lesarten.
 
-Gefunden, aber nicht modelliert: **OGH RS0113021** (`ECLI:AT:OGH0002:2000:RS0113021`, zu § 4 Abs 5 UrlG): „Ist der Arbeitnehmer infolge
+Gefunden, aber nicht modelliert: **OGH RS0113021** (`ECLI:AT:OGH0002:2000:RS0113021`, zu § 4 Abs 5 UrlG): »Ist der Arbeitnehmer infolge
 übermäßig langen Krankenstandes gehindert, auf Urlaub zu gehen, verjährt sein Urlaubsanspruch nicht innerhalb der Frist des § 4 Abs 5
 1. Satz UrlG; während des Krankenstandes ist die Verjährung gehemmt, sodass ihm bei Beendigung des Dienstverhältnisses im Krankenstand
-Urlaubsentschädigung für den gesamten seit Beginn des Krankenstandes noch offenen Urlaubsanspruch zusteht.“ Gelesen ist nur der Rechtssatz,
+Urlaubsentschädigung für den gesamten seit Beginn des Krankenstandes noch offenen Urlaubsanspruch zusteht.« Gelesen ist nur der Rechtssatz,
 der Entscheidungstext war über die Schnittstelle nicht zu finden. Eine Übertragung auf § 100 Abs 7 LAG wäre eine **Analogie**; das Modell
 kennt keine Hemmung durch Krankenstand.
 
@@ -76,8 +76,8 @@ kennt keine Hemmung durch Krankenstand.
 4. Ein Karenzteil, dessen letzter Tag vor dem ersten liegt, hat 0 Tage. Daten ab 2000.
 5. **Ganze Monate** (`Karenzteil.ganzeMonate`, nur für den Vergleich mit `LAG.Urlaub`): vom Beginn bis zum Vortag des Tages gleicher
    Benennung `k` Monate später, mit der Klemmregel am Monatsende. Beginnt die Karenz am 29. bis 31. und fehlt dieser Tag im Zielmonat, endet
-   sie danach einen Tag vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man „bis zum letzten Tag
-   des Zielmonats“, ist es ein Tag mehr. Die Schranken von `ganzeMonate_tage` gelten für diese Konvention; die Zeugen in `abstand_scharf`
+   sie danach einen Tag vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man »bis zum letzten Tag
+   des Zielmonats«, ist es ein Tag mehr. Die Schranken von `ganzeMonate_tage` gelten für diese Konvention; die Zeugen in `abstand_scharf`
    beginnen am Monatsersten, wo sie nicht greift.
 
 ## Nicht modelliert

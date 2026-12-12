@@ -35,9 +35,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "IESG §12" --gericht Vwgh --text` (7 Treffer): VwGH 9. 2. 1999, 98/11/0011
-(ECLI:AT:VWGH:1999:1998110011.X05), wörtlich: „Die Entrichtung des Zuschlages gemäß § 12 Abs 1 Z 4 IESG durch den Arbeitgeber gehört
-nicht zu den in § 1 und § 1a IESG genannten Anspruchsvoraussetzungen.“ Derselbe Fall (`…X04`): „Der Arbeitnehmer hat im Verfahren
-zur Einhebung des - vom Arbeitgeber zu tragenden - Zuschlages gemäß § 12 Abs 1 Z 4 IESG keine Parteistellung“. Die Entscheidung
+(ECLI:AT:VWGH:1999:1998110011.X05), wörtlich: »Die Entrichtung des Zuschlages gemäß § 12 Abs 1 Z 4 IESG durch den Arbeitgeber gehört
+nicht zu den in § 1 und § 1a IESG genannten Anspruchsvoraussetzungen.« Derselbe Fall (`…X04`): »Der Arbeitnehmer hat im Verfahren
+zur Einhebung des - vom Arbeitgeber zu tragenden - Zuschlages gemäß § 12 Abs 1 Z 4 IESG keine Parteistellung«. Die Entscheidung
 betrifft die Zeit vor der IESG-Zuschlagsverordnung; sie sagt nichts zur Höhe des Zuschlags oder zur Bezugsgröße.
 
 ## Spannungen
@@ -72,8 +72,8 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
   Höchstbeitragsgrundlage 2027. Das Doppelte plus einen Cent erreicht der Zuschlag nur bei sehr kleinen Beitragsgrundlagen; ab 60 Euro steigt er
   höchstens auf das Doppelte (`wechsel_2027_ab_60`). Mehr laufendes Entgelt führt zu keinem niedrigeren Zuschlag (`zuschlag2026_laufend_monoton`,
   `zuschlag_laufend_monoton`).
-* **Gegenlesart (`vomAnteil_klein`):** Für jeden Betrag und Satz ergibt die Lesart „Satz vom Dienstgeberanteil“ höchstens ein Zehntel der
-  Lesart „Satz von der Beitragsgrundlage“; welche gemeint ist, bleibt offen (Annahme 3).
+* **Gegenlesart (`vomAnteil_klein`):** Für jeden Betrag und Satz ergibt die Lesart »Satz vom Dienstgeberanteil« höchstens ein Zehntel der
+  Lesart »Satz von der Beitragsgrundlage«; welche gemeint ist, bleibt offen (Annahme 3).
 * **Wer 2027 neu zahlt (`neu_pflichtig`, ausgewiesen):** Von den Ausnahmen des § 12 Abs 2 her fallen 2027 genau die Personen neu unter den Zuschlag,
   die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder zu § 1 Abs 6 IESG gehören noch Lehrlinge sind; ob für sie sonst
   ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft das Modell nicht (siehe „Nicht modelliert“).
@@ -152,6 +152,11 @@ theorem satz_2027 : satz2027 = 185 ∧ 100 * satz2027 = 185 * satz2026 ∧ zusch
 theorem saetze_unter_gesetz : satz2026 < satzGesetz ∧ satz2027 < satzGesetz := by
   decide
 
+/-- Beispiel (Review PR #900, Mutationstest): Der gesetzliche Satz nach § 12 Abs 3 Satz 1 sind 0,45 vH (450 Tausendstel Prozent); bei 3 000 Euro
+    wären das 13,50 Euro im Monat, mehr als nach beiden Verordnungssätzen (3,00 und 5,55 Euro). -/
+example : satzGesetz = 450 ∧ zuschlag 300000 satzGesetz = 1350 := by
+  decide
+
 /-- Befund: Bei 3 000 Euro im Monat beträgt der Zuschlag 3,00 Euro (2026) und 5,55 Euro (2027). -/
 theorem beispiel_3000 :
     zuschlag2026 false false false 300000 = 300 ∧
@@ -189,6 +194,12 @@ theorem zuschlag_monoton (a b satz : Nat) (h : a ≤ b) : zuschlag a satz ≤ zu
     Dienstgeberanteil gerechnet nur 0,08 Euro. -/
 theorem bezug_unterschied :
     zuschlag 300000 satz2026 = 300 ∧ zuschlagVomAnteil 300000 satz2026 = 8 := by
+  decide
+
+/-- Beispiel (Review PR #900, Mutationstest): Gegenlesart ohne Abrundungsfehler: Bei 10 000 Euro Beitragsgrundlage beträgt der Dienstgeberanteil
+    295,00 Euro; ein Satz von 1 vH (1 000 Tausendstel Prozent) davon ergibt genau 2,95 Euro (295 Cent), nicht einen Cent weniger. -/
+example : AMPFG.Arbeitslosenversicherung.beitrag 1000000 AMPFG.Arbeitslosenversicherung.anteilDg = 29500 ∧
+    zuschlagVomAnteil 1000000 1000 = 295 := by
   decide
 
 /-- Beispiel (Nicht-Leerheit): Ein Dienstgeber mit einem Angestellten (4 000 Euro im Monat, 2026): Dienstgeberanteil am
