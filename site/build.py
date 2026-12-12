@@ -22,6 +22,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
   nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
+* `<!-- FEHLER -->`: die mutmaßlichen Fehler im geltenden Gesetz (Übersicht nach Hauptthema, je Fund eine Unterseite
+  unter `fehler/`; die Quelle ist je Fund eine Datei `site/fehler/<name>.md` mit Kopf aus Titel, Bestimmung, Art, Issue,
+  Modul und Kurzfassung),
 * `<!-- GRUNDRECHTE_ZAEHLUNG -->`, `<!-- GRUNDRECHTE_SCHABLONEN -->`, `<!-- GRUNDRECHTE_KATALOGE -->`: Zählung und
   Lückenliste, Prüfschablonen und die Tabellen je Katalog der Seite „Grundrechte“ aus `site/grundrechte.json`
   (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`),
@@ -73,6 +76,7 @@ SEITEN = [
     ("site/diagramme.md", "diagramme.html", "Diagramme"),
     ("site/befunde.md", "befunde.html", "Befunde"),
     ("site/spannungen.md", "spannungen.html", "Spannungen"),
+    ("site/fehler.md", "fehler.html", "Fehler"),
     ("site/fragen.md", "fragen.html", "Fragen"),
     ("site/faelle.md", "faelle.html", "Fälle"),
     ("site/praxisfaelle.md", "praxisfaelle.html", "Praxisfälle"),
@@ -87,7 +91,7 @@ DIAGRAMM_SEITEN = [
     ("site/dot.md", "diagramme/ablaeufe.html"),
     ("site/stufenbau.md", "diagramme/stufenbau.html"),
 ]
-MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fragen.html", "faelle.html",
+MIT_INHALTSVERZEICHNIS = ("inhalt.html", "grundrechte.html", "befunde.html", "spannungen.html", "fehler.html", "fragen.html", "faelle.html",
                           "praxisfaelle.html", "steuern.html", "pruefungen.html", "ausprobieren.html", "plan.html",
                           "verwandte.html")
 
@@ -273,6 +277,68 @@ def spannung_seiten() -> list[dict]:
 def spannungen_md(seiten: list[dict]) -> str:
     """Übersicht für `<!-- SPANNUNGEN -->`: je Hauptthema eine Überschrift und Karten zu den Unterseiten."""
     return themen_karten_md(seiten, ("Spannung", "Spannungen")) if seiten else "*Noch keine Einträge.*"
+
+
+# --- Fehler im geltenden Gesetz: eine Datei je Fund unter site/fehler/ -------------------------------------
+
+FEHLER_ORDNER = ROOT / "site" / "fehler"
+FEHLER_FELDER = ("titel", "bestimmung", "art", "issue", "modul", "kurz")
+
+
+def fehler_laden() -> list[dict]:
+    """Liest `site/fehler/*.md`. Eine Datei beginnt mit einem Kopf zwischen zwei Zeilen `---` mit den Feldern
+    `titel`, `bestimmung`, `art`, `issue` (Nummern mit Komma, oder `keines`), `modul` (Pfad der Lean-Datei, die den Fund
+    als Spannung oder Befund trägt) und `kurz` (ein Satz für die Karte); danach folgt der Text der Seite."""
+    funde = []
+    for datei in sorted(FEHLER_ORDNER.glob("*.md")):
+        text = datei.read_text(encoding="utf-8")
+        m = re.match(r"---\n(.*?)\n---\n(.*)\Z", text, re.S)
+        if not m:
+            raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf zwischen --- fehlt")
+        kopf = {}
+        for zeile in m.group(1).splitlines():
+            if zeile.strip():
+                schluessel, _, wert = zeile.partition(":")
+                kopf[schluessel.strip()] = wert.strip()
+        fehlt = [f for f in FEHLER_FELDER if not kopf.get(f)]
+        if fehlt or not (ROOT / kopf["modul"]).is_file():
+            raise SystemExit(f"{datei.relative_to(ROOT)}: Kopf unvollständig oder Modul nicht gefunden "
+                             f"(fehlt: {', '.join(fehlt) or kopf['modul']})")
+        funde.append({**kopf, "name": datei.stem, "text": m.group(2).strip()})
+    return funde
+
+
+def fehler_issue_md(issue: str) -> str:
+    """Die Issue-Nummern eines Fundes als Links; `keines`, wenn es noch kein Issue gibt."""
+    nummern = [n.strip().lstrip("#") for n in issue.split(",") if n.strip().lstrip("#").isdigit()]
+    if not nummern:
+        return "noch keines"
+    return ", ".join(f"[#{n}]({REPO}/issues/{n})" for n in nummern)
+
+
+def fehler_seiten() -> list[dict]:
+    """Eine Unterseite je Fund (`fehler/<name>.html`), Einträge wie bei `spannung_seiten`."""
+    eintraege = []
+    for f in fehler_laden():
+        modul = Path(f["modul"]).with_suffix("").as_posix().removeprefix("AustrianLawLean/")
+        thema = modul_thema(f["modul"])
+        zurueck = '<p class="quelle"><a href="../fehler.html">← Alle Funde</a></p>\n\n'
+        md = (zurueck + f"# {f['titel']}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
+              "*Mutmaßlich, inoffiziell, keine Rechtsauskunft. Diese Seite stellt eine Ungereimtheit im Text fest; "
+              "wie ein Gericht oder die Behörden die Stelle behandeln, sagt sie nicht.*\n\n"
+              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n"
+              f"* **Issue:** {fehler_issue_md(f['issue'])}\n"
+              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
+              f"{f['text']}\n\n" + zurueck)
+        eintraege.append({"sort_key": (thema, 0, modul, f["bestimmung"]), "titel": f["titel"],
+                          "kurz": f["kurz"], "rel_url": f"fehler/{f['name']}.html", "md": md,
+                          "quelle_datei": f["modul"]})
+    return sorted(eintraege, key=lambda x: x["sort_key"])
+
+
+def fehler_md(seiten: list[dict]) -> str:
+    """Übersicht für `<!-- FEHLER -->`: je Hauptthema eine Überschrift und Karten zu den Unterseiten."""
+    return themen_karten_md(seiten, ("Fund", "Funde")) if seiten else "*Noch keine Einträge.*"
 
 
 # --- Inhalt: die Tabelle der Module, je Gesetz und Thema eine Unterseite -----------------------------
@@ -1092,6 +1158,9 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<a class="entry-card" href="spannungen.html"><b>Spannungen</b>'
               '<span>wo Wortlaut, Materialien und Rechtsprechung auseinandergehen, und welcher Lesart das '
               'Modell folgt</span></a>',
+              '<a class="entry-card" href="fehler.html"><b>Fehler</b>'
+              '<span>mutmaßliche Fehler im geltenden Gesetz: Verweise ins Leere, Zahlen, die sich widersprechen, '
+              'falsche Einheiten; jeder Fund mit Wortlaut und Beleg</span></a>',
               '<a class="entry-card" href="fragen.html"><b>Fragen</b>'
               '<span>eine Frage wird zur Aussage, die Antwort zum Beweis: wie das geht, mit Beispielen</span></a>',
               '<a class="entry-card" href="faelle.html"><b>Fälle</b>'
@@ -1406,6 +1475,7 @@ def main() -> None:
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
     spannung_liste = spannung_seiten()
+    fehler_liste = fehler_seiten()
     inhalt_text, inhalt_liste = inhalt_seiten()
     for e in pruefungen:  # Prüfungen nach Thema, innerhalb nach Nummer
         e["sort_key"] = (PRUEFUNG_THEMA.get(Path(e["quelle_datei"]).stem, 10**6),) + tuple(e["sort_key"])
@@ -1435,6 +1505,8 @@ def main() -> None:
         text = ausprobieren_ersetzen(text, a.ausprobieren)
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
+        if "<!-- FEHLER -->" in text:
+            text = text.replace("<!-- FEHLER -->", fehler_md(fehler_liste))
         titel, body = md_zu_html(text, toc=ausgabe in MIT_INHALTSVERZEICHNIS, seite=ausgabe)
         if not CHECK_ONLY:
             assert aus is not None
@@ -1447,6 +1519,7 @@ def main() -> None:
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
+                              (fehler_liste, "fehler.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),
                               (steuer_liste, "steuern.html")):
