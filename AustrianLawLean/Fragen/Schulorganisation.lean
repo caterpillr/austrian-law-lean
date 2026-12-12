@@ -7,7 +7,7 @@ import AustrianLawLean.SchOG.Schulversuche
 /-!
 # Fragen: Schulorganisationsgesetz
 
-Beispielfragen an die Module von AP 165 (`SchOG.Zugang`, `SchOG.Festlegung`, `SchOG.Mindestzahlen`, `SchOG.Schulversuche`). Die Antworten gelten im Modell (siehe
+Beispielfragen an die Module von AP 165 (`SchOG.Zugang`, `SchOG.Festlegung`, `SchOG.Mindestzahlen`, `SchOG.MindestzahlenAllaussagen`, `SchOG.Schulversuche`). Die Antworten gelten im Modell (siehe
 Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -66,8 +66,8 @@ theorem frage_schulversuch_dauer :
 /-! ## Zustimmung zur verschränkten Ganztagsklasse und Frist des Sprachförderkonzepts -/
 
 open SchOG.Mindestzahlen SchOG.MindestzahlenAllaussagen in
-/-- **Frage:** In unserer Klasse mit 22 Kindern soll der Unterricht mit der Betreuung verschränkt werden. Alle Kinder sind für die ganze Woche angemeldet, die Lehrer stimmen zu. Wie viele Erziehungsberechtigte müssen mindestens zustimmen, und genügen 14?
-    **Antwort:** Mindestens 15; 14 genügen nicht: Erforderlich ist die Zustimmung der Erziehungsberechtigten von mindestens zwei Dritteln der betroffenen Schüler (§ 8d Abs 1 Satz 3 SchOG); zwei Drittel von 22 sind 14,67, also ist 15 die kleinste genügende Zahl. Allgemein ist es für jede Klassengröße `(2 · Schüler + 2) / 3`; zwei Drittel sind immer auch die absolute Mehrheit. Auch die Lehrer brauchen zwei Drittel, und alle Kinder müssen für die ganze Woche angemeldet sein. -/
+/-- **Frage:** In unserer Klasse mit 22 Kindern soll der Unterricht mit der Betreuung verschränkt werden. Alle Kinder sind für die ganze Woche angemeldet, die Lehrer stimmen zu. Von wie vielen Kindern müssen die Erziehungsberechtigten mindestens zustimmen, und genügen 14?
+    **Antwort:** Mindestens 15 (Erziehungsberechtigte von 15 der 22 Kinder); 14 genügen nicht: Erforderlich ist die Zustimmung der Erziehungsberechtigten von mindestens zwei Dritteln der betroffenen Schüler (§ 8d Abs 1 Satz 3 SchOG); zwei Drittel von 22 sind 14,67, also ist 15 die kleinste genügende Zahl. Allgemein ist es für jede Klassengröße `(2 · Schüler + 2) / 3` (ganzzahlig, Rest abgeschnitten; Satz `zweiDrittel_scharf`); zwei Drittel sind immer auch die absolute Mehrheit. Auch die Lehrer brauchen zwei Drittel, und alle Kinder müssen für die ganze Woche angemeldet sein. -/
 theorem frage_verschraenkt_zustimmung :
     zweiDrittel 15 22 = true ∧ zweiDrittel 14 22 = false ∧ (2 * 22 + 2) / 3 = 15 ∧
     verschraenktZulaessig true 15 22 6 9 = true := by

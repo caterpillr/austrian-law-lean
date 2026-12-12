@@ -13,7 +13,7 @@ Das Ausgangsmodul prüft die Grenzen an einzelnen Zahlen (`zweidrittel_grenze` f
 15, `konzept_2026_laenger` für wenige Tage). Hier stehen die Aussagen für **alle** Eingaben:
 
 * **Zwei Drittel (§ 8d Abs 1 Satz 3):** `zweiDrittel_iff` (Kennzeichnung), `zweiDrittel_mono` (mehr Zustimmende schaden nie),
-  `zweiDrittel_scharf` (die kleinste genügende Zahl ist `(2 · gesamt + 2) / 3` für jede nichtleere Gesamtheit, beidseitig),
+  `zweiDrittel_scharf` (die kleinste genügende Zahl ist `(2 · gesamt + 2) / 3` (ganzzahlige Division mit Rest) für jede nichtleere Gesamtheit, beidseitig),
   `zweiDrittel_mehrheit` (zwei Drittel sind stets mehr als die Hälfte).
 * **Verschränkte Führung (§ 8d Abs 1 Satz 3):** `verschraenkt_gdw`, `verschraenkt_mono_eb`, `verschraenkt_mono_lehrer`.
 * **Tagesbetreuung (§ 8d Abs 3):** `tagesbetreuung_gdw`, `tagesbetreuung_mono_angemeldet`, `tagesbetreuung_mono_notfall`, die drei
@@ -23,15 +23,14 @@ Das Ausgangsmodul prüft die Grenzen an einzelnen Zahlen (`zweidrittel_grenze` f
   `kursDauerZulaessig_gdw`.
 * **Frist des Sprachförderkonzepts (§ 8h Abs 3b, § 130e):** `konzeptFrist_ab_2027`, `konzeptFrist_none_gdw`,
   `konzeptRechtzeitig_ab_2027_gdw` (für jedes Jahr ab 2027 genau bis zum 31. März), `konzeptRechtzeitig_2026_gdw` (für 2026/27
-  genau bis zum 15. April 2026), `konzept_130e_verlaengert_allgemein` (jeder Eingang bis zum 15. April 2026 ist rechtzeitig).
+  genau bis zum 15. April 2026), `konzept_130e_verlaengert_allgemein` (jeder Eingang bis zum 31. März 2026, der nach § 8h Abs 3b allein rechtzeitig wäre, bleibt rechtzeitig).
 * **Ethikgruppe (§ 43 Abs 3 Satz 3):** `ethikGruppe_nichtErreichbar_gdw` (die Umkehrung von `ethik_mindestens_zehn`),
   `ethikGruppe_eigeneKlasse_gdw`, `ethikGruppe_stufen` (jede Stufe sagt, welche Zahlen unter und ab welcher Stufe zehn
   erreicht sind), `ethikGruppe_eigeneKlasse_unabhaengig`.
 
 Jeder Satz ist eine Aussage über das Modell (Lesart und Annahmen wie im Kopf von `AustrianLawLean.SchOG.Mindestzahlen`); die
 Sätze über die Kennzeichnung (`…_gdw`) sind als „ausgewiesen“ gemeint: sie entfalten die Definition, tragen aber die
-allgemeinen Folgerungen (Monotonie, scharfe Grenze, Bereiche), die daneben stehen. Kein Satz geht über den Gesetzeswortlaut
-hinaus; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen nicht.
+allgemeinen Folgerungen (Monotonie, scharfe Grenze, Bereiche), die daneben stehen. Kein Satz ist ein Rechtsprechungssatz; die Lesarten und Annahmen des Ausgangsmoduls (Annahmen 1, 2, 4) gelten unverändert; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen nicht.
 
 ## Befunde
 
@@ -40,7 +39,7 @@ hinaus; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen
 * **Die Tagesbetreuung kennt drei Bereiche (`tagesbetreuung_unter_zwoelf` bis `tagesbetreuung_ab_fuenfzehn`):** unter 12 nie
   eine Pflicht aus § 8d Abs 3, ab 15 immer, dazwischen genau dann, wenn sonst keine schulische Tagesbetreuung zustande käme
   (Lesart des Ausgangsmoduls, Annahme 1: die 12 gilt für jede Führung).
-* **Die Verlängerung nach § 130e wirkt für jeden Eingang bis 15. April 2026 (`konzept_130e_verlaengert_allgemein`).** Ab dem
+* **Die Verlängerung nach § 130e reicht für jeden Eingang bis 15. April 2026 (`konzeptRechtzeitig_2026_gdw`); keinem bis 31. März 2026 nimmt sie die Rechtzeitigkeit (`konzept_130e_verlaengert_allgemein`).** Ab dem
   Schuljahr 2027/28 bleibt es beim 31. März, auch im April des Jahres ist jeder Eingang zu spät
   (`konzeptRechtzeitig_ab_2027_gdw`).
 
@@ -96,13 +95,13 @@ example : (2 * 22 + 2) / 3 = 15 := by decide
 
 /-! ## Verschränkte Führung (§ 8d Abs 1 Satz 3) -/
 
-/-- Kennzeichnung (ausgewiesen): Die verschränkte Führung ist zulässig genau dann, wenn alle ganze Woche angemeldet sind und
+/-- Kennzeichnung (ausgewiesen): Die in § 8d Abs 1 Satz 3 genannten Erfordernisse der verschränkten Führung sind erfüllt (das Modell nennt das „zulässig“; die Zahl der Anmeldungen nach Abs 2 ist nicht modelliert) genau dann, wenn alle ganze Woche angemeldet sind und
     beide Zweidrittelgrenzen erreicht sind. -/
 theorem verschraenkt_gdw (a : Bool) (e s l n : Nat) :
     verschraenktZulaessig a e s l n = true ↔ a = true ∧ zweiDrittel e s = true ∧ zweiDrittel l n = true := by
   simp [verschraenktZulaessig, Bool.and_eq_true, and_assoc]
 
-/-- Befund (Monotonie): Mehr zustimmende Erziehungsberechtigte machen eine zulässige verschränkte Führung nicht unzulässig. -/
+/-- Befund (Monotonie): Zustimmung der Erziehungsberechtigten von mehr Schülern macht eine zulässige verschränkte Führung nicht unzulässig. -/
 theorem verschraenkt_mono_eb {e e' : Nat} (a : Bool) (s l n : Nat) (h : e ≤ e')
     (hz : verschraenktZulaessig a e s l n = true) : verschraenktZulaessig a e' s l n = true := by
   rw [verschraenkt_gdw] at hz ⊢
