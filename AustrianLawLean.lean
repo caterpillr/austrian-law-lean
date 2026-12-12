@@ -1459,3 +1459,9 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.FHG.Anerkennung
+import AustrianLawLean.FHG.Beitrag
+import AustrianLawLean.FHG.Pruefungen
+import AustrianLawLean.FHG.Zugang
+import AustrianLawLean.Faelle.Fachhochschulstudium
+import AustrianLawLean.Fragen.Fachhochschule
