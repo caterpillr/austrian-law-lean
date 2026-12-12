@@ -83,6 +83,10 @@ Zum Klassenumfang selbst (Hubraum, Leistung, Masse) wurde im RIS keine VwGH-Rech
 * **Wörtlich gelesen fällt auch ein Kleinbus mit höchstens acht Plätzen in die Klasse D1** (`d1_ohne_untergrenze`): Abs 1 Z 11 nennt nur die Obergrenze von 16 Plätzen, nicht „mehr als acht“.
   Ein solcher Bus über 3500 kg wäre dann nicht in C1, weil C1 die unter D1 fallenden Fahrzeuge ausnimmt (Z 7). Das ist eine Lesart des Wortlauts (Richtlinie 2006/126/EG nicht gelesen).
 * **Wer ohne Lenkberechtigung fahren darf** (`ohne_lenkberechtigung_grenze`): Fahrzeuge bis 10 km/h Bauartgeschwindigkeit, wenn der Lenker mindestens 16 Jahre alt ist (§ 1 Abs 5).
+* **Allgemeine Sätze für alle Fahrzeuge und Besitzstände** (Lesart des Wortlauts, unter der Annahme gegebener Fahrzeugmerkmale): Jeder Kraftwagen fällt in mindestens eine der Klassen B, C1, C, D1, D
+  (`kraftwagen_hat_klasse`); B schließt C1, C und D aus, C1 liegt in C (`kraftwagen_klassen_getrennt`); jedes Motorrad der Klasse A1 oder A2 und jedes A1-Dreirad fällt in A, ein A1-Motorrad
+  auch in A2, außer es ist von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet (`kraftraeder_geschachtelt`; dann deckt der Besitz von A2 das Fahrzeug dennoch über die Klasse A1). Mehr
+  Besitz deckt nie weniger (`deckt_mono`); Abs 1a reicht nie über 4250 kg und verlangt oberhalb von 3500 kg alle fünf Voraussetzungen und 24 Monate (`abs1a_allgemein`, `abs1a_mono`).
 * **Die A1-Berechtigung mit Klasse B** (§ 2 Abs 1 Z 5 lit c) braucht alle vier Voraussetzungen zugleich; die Fünfjahresgrenze zählt in Monaten (`a1_mit_b_grenzen`: 60 Monate genügen, 59 nicht).
 
 ## Nicht modelliert
@@ -439,6 +443,124 @@ def ohneLenkberechtigungErlaubt (bauartgeschwindigkeitKmh alter : Nat) : Bool :=
 /-- § 1 Abs 5 an den Grenzen: 10 km/h und 16 Jahre genügen; 11 km/h oder 15 Jahre nicht. -/
 theorem ohne_lenkberechtigung_grenze :
     ohneLenkberechtigungErlaubt 10 16 = true ∧ ohneLenkberechtigungErlaubt 11 16 = false ∧ ohneLenkberechtigungErlaubt 10 15 = false := by
+  decide
+
+/-! ## Allgemeine Sätze über den Klassenumfang (Tiefe)
+
+Die Sätze oben prüfen einzelne Werte an den Grenzen. Die folgenden gelten für alle Fahrzeuge und alle Besitzstände. Sie sind Folgerungen aus den Definitionen des Modells (Lesart des Wortlauts von
+§ 2 Abs 1 und 3, `umfasst` und `inKlasse` unten), nicht zusätzliche Rechtsprechung. Annahme: Die Merkmale des `Fahrzeug` sind gegeben; die Begriffe des KFG sind nicht modelliert. -/
+
+/-- Vollständigkeit für Kraftwagen (Lesart des Wortlauts von § 2 Abs 1 Z 5, 7, 9, 11, 13): Jeder Kraftwagen fällt in mindestens eine der Klassen B, C1, C, D1, D; die Zahlen der Fahrzeugmerkmale
+    lassen keine Lücke zwischen 3500 kg, 7500 kg und acht Plätzen. Das beweist nicht, dass die Klasse das Lenken im Einzelfall erlaubt (Abs 3 Satz 2 ff und die Genehmigungsvorbehalte sind nicht modelliert). -/
+theorem kraftwagen_hat_klasse (f : Fahrzeug) (h : f.art = .kraftwagen) :
+    inB f = true ∨ inC1 f = true ∨ inC f = true ∨ inD1 f = true ∨ inD f = true := by
+  simp only [inB, inC1, inC, inD1, inD, h]
+  by_cases h1 : f.plaetze ≤ 8 <;> by_cases h2 : f.gesamtmasseKg ≤ 3500 <;> by_cases h3 : f.gesamtlaengeCm ≤ 800 <;>
+    by_cases h4 : f.fuerPersonenbefoerderung = true <;> by_cases h5 : f.plaetze ≤ 16 <;> by_cases h6 : f.gesamtmasseKg ≤ 7500 <;>
+    simp_all <;> omega
+
+/-- Abgrenzung der Kraftwagenklassen (Lesart des Wortlauts): Ein Kraftwagen der Klasse B (höchstens acht Plätze, höchstens 3500 kg) fällt in keine der Klassen C1, C und D; die Klasse C1 liegt
+    in der Klasse C (Z 7 und Z 9 lit a haben dieselbe Untergrenze 3500 kg); ein Kraftwagen der Klasse D (mehr als acht Plätze) ist nicht in B, C1 oder C. -/
+theorem kraftwagen_klassen_getrennt (f : Fahrzeug) (h : f.art = .kraftwagen) :
+    (inB f = true → inC1 f = false ∧ inC f = false ∧ inD f = false) ∧
+    (inC1 f = true → inC f = true) ∧
+    (inD f = true → inB f = false ∧ inC1 f = false ∧ inC f = false) := by
+  simp only [inB, inC1, inC, inD1, inD, h]
+  refine ⟨?_, ?_, ?_⟩ <;> intro hh <;> simp_all <;> omega
+
+/-- Beispiel zu `kraftwagen_hat_klasse` und `kraftwagen_klassen_getrennt`: Ein Kraftwagen mit 3500 kg und vier Plätzen ist in B und in keiner anderen Klasse; mit 3501 kg in C1 und C, nicht in B. -/
+example :
+    let w : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 4, gesamtmasseKg := 3500 }
+    klassenFuer w = [.B] ∧ klassenFuer { w with gesamtmasseKg := 3501 } = [.C1, .C] := by
+  decide
+
+/-- Schachtelung der Krafträder (Lesart des Wortlauts von § 2 Abs 1 Z 2 bis 4): Jedes Motorrad der Klasse A1 oder A2 fällt in die Klasse A, jedes Dreirad der Klasse A1 ebenso; ein Motorrad der Klasse A1 fällt in
+    A2, sofern es nicht von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet ist (die Grenzen 11 kW und 0,1 kW/kg liegen unter 35 kW und 0,2 kW/kg). -/
+theorem kraftraeder_geschachtelt (f : Fahrzeug) :
+    (inA1 f = true → inKlasse .A f = true) ∧ (inA2 f = true → inKlasse .A f = true) ∧
+    (a1Motorrad f = true → f.abgeleitetVonDoppelterLeistung = false → inA2 f = true) := by
+  simp only [inA1, a1Motorrad, inA2, inKlasse]
+  refine ⟨?_, ?_, ?_⟩ <;> intro h <;> try intro h2
+  all_goals simp at *
+  all_goals grind
+
+/-- Grenze der Schachtelung (Lesart): Ein von einem Fahrzeug mit mehr als doppelter Leistung abgeleitetes 11-kW-Motorrad ist Klasse A1, aber nicht A2 (Z 3 letzter Halbsatz). Die Berechtigung A2 umfasst
+    dennoch die Berechtigung A1 (Abs 3, `umfasst`), also deckt der Besitz von A2 das Fahrzeug über die Klasse A1. -/
+example :
+    let m : Fahrzeug := { Fahrzeug.leer .motorrad with hubraumCcm := 125, leistungWatt := 11000, eigengewichtKg := 110, abgeleitetVonDoppelterLeistung := true }
+    inA1 m = true ∧ inA2 m = false ∧ deckt [.A2] m = true ∧ deckt [.A1] m = true := by
+  decide
+
+/-- Mehr Besitz deckt nie weniger: Die Berechtigung ist in den Klassen des Besitzes monoton (§ 1 Abs 3 Satz 1, § 2 Abs 3). Auch der Besitz von D, der Z 6 einschaltet, nimmt nie etwas weg. -/
+theorem berechtigt_mono (besitz besitz' : List Klasse) (h : ∀ b, b ∈ besitz → b ∈ besitz') (k : Klasse)
+    (hk : berechtigt besitz k = true) : berechtigt besitz' k = true := by
+  have hd : ∀ b k' : Klasse, ∀ d d' : Bool, umfasst b k' d = true → (d = true → d' = true) → umfasst b k' d' = true := by
+    intro b k' d d' hu hdd
+    cases d <;> cases d' <;> first | exact hu | (cases b <;> cases k' <;> simp_all [umfasst])
+  simp only [berechtigt, List.any_eq_true] at hk ⊢
+  obtain ⟨b, hb, hu⟩ := hk
+  refine ⟨b, h b hb, hd b k _ _ hu ?_⟩
+  intro hc
+  simp only [List.contains, List.elem_eq_mem, decide_eq_true_eq] at hc ⊢
+  exact h _ hc
+
+/-- `deckt` ist in den Klassen des Besitzes monoton (§ 1 Abs 3 Satz 1): Wer mehr Klassen besitzt, ist für kein Fahrzeug weniger gedeckt. -/
+theorem deckt_mono (besitz besitz' : List Klasse) (h : ∀ b, b ∈ besitz → b ∈ besitz') (f : Fahrzeug)
+    (hd : deckt besitz f = true) : deckt besitz' f = true := by
+  simp only [deckt, List.any_eq_true, Bool.and_eq_true] at hd ⊢
+  obtain ⟨k, hk, hi, hb⟩ := hd
+  exact ⟨k, hk, hi, berechtigt_mono besitz besitz' h k hb⟩
+
+/-- Beispiel zu `deckt_mono`: Der Besitz von B deckt den Pkw; mit zusätzlicher Klasse C bleibt er gedeckt, und der Lkw mit 7500 kg wird dazu gedeckt. -/
+example :
+    let pkw : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 4, gesamtmasseKg := 1500 }
+    let lkw : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 2, gesamtmasseKg := 7500 }
+    deckt [.B] pkw = true ∧ deckt [.B, .C] pkw = true ∧ deckt [.B] lkw = false ∧ deckt [.B, .C] lkw = true := by
+  decide
+
+/-- § 2 Abs 1a, scharfe Grenzen für alle Eingaben (Lesart: das Modell prüft die fünf Voraussetzungen und 24 Monate als Tatsachen): Die Klasse B deckt nie mehr als 4250 kg; oberhalb von 3500 kg nur
+    mit allen fünf Voraussetzungen und mindestens 24 Monaten Besitz; bis 3500 kg hängt sie von keiner Voraussetzung ab. -/
+theorem abs1a_allgemein (masseKg monate : Nat) (v : Abs1a) :
+    (klasseBMitAbs1a masseKg monate v = true → masseKg ≤ 4250) ∧
+    (3500 < masseKg → klasseBMitAbs1a masseKg monate v = true →
+      v.alternativerAntrieb = true ∧ v.guetertransport = true ∧ v.keinAnhaenger = true ∧ v.mehrmasseNurAntrieb = true ∧
+      v.keineMehrLadung = true ∧ 24 ≤ monate) ∧
+    (masseKg ≤ 3500 → klasseBMitAbs1a masseKg monate v = true) := by
+  rcases v with ⟨a, b, c, d, e⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [klasseBMitAbs1a] <;> omega
+
+/-- Monotonie von § 2 Abs 1a: Mehr Besitzmonate und weniger Masse verschlechtern die Deckung nie. -/
+theorem abs1a_mono (m m' n n' : Nat) (v : Abs1a) (hm : m' ≤ m) (hn : n ≤ n')
+    (h : klasseBMitAbs1a m n v = true) : klasseBMitAbs1a m' n' v = true := by
+  rcases v with ⟨a, b, c, d, e⟩
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [klasseBMitAbs1a] at h ⊢ <;> omega
+
+/-- Beispiel zu `abs1a_allgemein` und `abs1a_mono`: Bei 4000 kg und allen Voraussetzungen genügen 24 Monate, 23 nicht; mit 30 Monaten und 3800 kg bleibt die Deckung. -/
+example :
+    let v : Abs1a := { alternativerAntrieb := true, guetertransport := true, keinAnhaenger := true, mehrmasseNurAntrieb := true, keineMehrLadung := true }
+    klasseBMitAbs1a 4000 24 v = true ∧ klasseBMitAbs1a 4000 23 v = false ∧ klasseBMitAbs1a 3800 30 v = true := by
+  decide
+
+/-- § 2 Abs 1 Z 5 lit c: Die A1-Berechtigung mit Klasse B ist in den Monaten des Besitzes monoton; ohne jede der drei weiteren Voraussetzungen gibt es sie für keine Besitzdauer. -/
+theorem a1_mit_b_allgemein (n n' : Nat) (p a c : Bool) (h : n ≤ n') (hh : a1MitB n p a c = true) :
+    a1MitB n' p a c = true ∧ (∀ k, a1MitB k true a c = false) ∧ (∀ k, a1MitB k p false c = false) ∧ (∀ k, a1MitB k p a false = false) := by
+  simp only [a1MitB] at hh ⊢
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> simp_all <;> omega
+
+/-- Beispiel zu `a1_mit_b_allgemein`: Mit 72 Monaten, ohne Probezeit, mit Ausbildung und Code 111 ist die Berechtigung da; in der Probezeit nie, auch nicht mit 600 Monaten. -/
+example : a1MitB 72 false true true = true ∧ a1MitB 600 true true true = false := by
+  decide
+
+/-- § 1 Abs 5: Die Befreiung von der Lenkberechtigung ist in der Bauartgeschwindigkeit antiton und im Alter monoton; unter 16 Jahren gibt es sie nie. -/
+theorem ohne_lenkberechtigung_allgemein (v v' a a' : Nat) (hv : v' ≤ v) (ha : a ≤ a')
+    (h : ohneLenkberechtigungErlaubt v a = true) :
+    ohneLenkberechtigungErlaubt v' a' = true ∧ (a < 16 → ohneLenkberechtigungErlaubt v a = false) := by
+  simp only [ohneLenkberechtigungErlaubt, Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  refine ⟨by omega, fun h2 => ?_⟩
+  simp [show ¬ 16 ≤ a by omega]
+
+/-- Beispiel zu `ohne_lenkberechtigung_allgemein`: Bei 8 km/h und 17 Jahren ist keine Lenkberechtigung nötig; bei 15 Jahren nicht, auch nicht bei 5 km/h. -/
+example : ohneLenkberechtigungErlaubt 8 17 = true ∧ ohneLenkberechtigungErlaubt 5 15 = false := by
   decide
 
 end AustrianLawLean.FSG.Klassen
