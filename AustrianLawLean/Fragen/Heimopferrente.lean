@@ -39,7 +39,7 @@ open HOPFRG.Hoehe in
 theorem frage_hoehe_2026 : betragJahr 2026 = some 41020 := by decide
 
 open HOPFRG.Hoehe in
-/-- **Frage:** Ich bekomme vom Verbrechensopferfonds (VOG) einen Ersatz des Verdienstentganges von 150 € im Monat. Wie viel
+/-- **Frage:** Ich bekomme nach dem Verbrechensopfergesetz (VOG) einen Ersatz des Verdienstentganges von 150 € im Monat. Wie viel
     Heimopferrente bleibt 2026? **Antwort:** Im Modell 260,20 €: Der VOG-Ersatz wird angerechnet (§ 2 Abs 1 Satz 2 HOG). Liegt er
     bei 410,20 € oder darüber, bleibt nichts. Dass die Anrechnung ein Abzug vom Betrag ist, ist eine Lesart. -/
 theorem frage_vog_anrechnung :

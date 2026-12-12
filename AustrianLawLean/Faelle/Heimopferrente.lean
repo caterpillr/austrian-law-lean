@@ -47,7 +47,7 @@ def moser : Anspruch.Fall :=
   { gewaltAm := ⟨1968, 6, 1⟩, weg := .entschaedigung, alsKindOderJugendlicher := true,
     pension := Anspruch.mitEigenpension, unterbringung := .ja }
 
-/-- Der Anspruch besteht (Annahme: Unterbringung bejaht). Ohne Pension bestünde er noch nicht. -/
+/-- Der Anspruch besteht (Annahme: Unterbringung bejaht). -/
 theorem moser_anspruch : Anspruch.pruefen moser = .anspruch := by decide
 
 /-- Ohne Eigenpension, Regelpensionsalter und Gleichstellung fehlte die Rentenvoraussetzung. -/
@@ -55,7 +55,7 @@ theorem moser_ohne_pension :
     Anspruch.pruefen { moser with pension := Anspruch.ohnePension } = .keineRentenvoraussetzung := by decide
 
 /-- Der Beginn: Anfall 1. März 2022, Antrag am 15. Oktober 2022 (innerhalb der Jahresfrist ab Anfall, Fristende 28. Februar
-    2023) → Beginn 1. März 2022. Antrag am 6. März 2023 → Beginn 1. April 2023. -/
+    2023) → Beginn 1. März 2022 (der Antrag am 6. März 2023 folgt in `moser_spaeter_antrag`). -/
 theorem moser_beginn :
     Verfahren.beginn ⟨2022, 3, 1⟩ ⟨2022, 3, 1⟩ ⟨2022, 10, 15⟩ = ⟨2022, 3, 1⟩ ∧
     Verfahren.jahresfristEnde ⟨2022, 3, 1⟩ = ⟨2023, 2, 28⟩ := by decide

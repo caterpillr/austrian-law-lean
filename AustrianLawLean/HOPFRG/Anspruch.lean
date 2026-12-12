@@ -59,8 +59,7 @@ vollen Entscheidungstexte.
   stehen, also das Regelpensionsalter erreicht haben, eine Eigenpension beziehen oder Beziehern einer Eigenpension gemäß § 1
   Abs 3 oder 3a HOG gleichgestellt sind.“ Das Modell folgt dem: Die Rentenvoraussetzung (`rentenvoraussetzung`) gilt für jeden
   Weg zum Opferstatus (`Weg`), auch für Abs 4 (`rentenvoraussetzung_fuer_jeden_weg`). Das geht über den Wortlaut des Abs 4
-  hinaus, der selbst keine Pensionsvoraussetzung nennt (die Entscheidung liest „gleichgestellt“ als Gleichstellung mit den
-  Personen des Abs 1, die den Pensionsbezug verlangen).
+  hinaus, der selbst keine Pensionsvoraussetzung nennt (Begründung nicht gelesen: nur der Rechtssatz liegt vor).
 * **RS0133504 (OGH 10 ObS 148/20t u. a., ECLI:AT:OGH0002:2021:RS0133504):** „Das für den Anspruch auf eine Heimopferrente
   erforderliche Tatbestandsmerkmal ‚im Rahmen einer Unterbringung‘ nach § 1 Abs 1 HOG ist im Falle einer Klägerin, die als
   ‚Lehrling‘ in einem Kloster beschäftigt war und während ihrer Beschäftigung dort in einem Knabeninternat untergebracht
@@ -341,10 +340,10 @@ def traeger : Option Pensionssystem → Traeger
   | some s => .pensionstraeger s
   | none => .bundesamtSozialesBehindertenwesen
 
-/-- **Satz (§ 3 Abs 1 Z 1):** Wer Pension aus einem der fünf Systeme bezieht, wendet sich an dessen Träger. -/
+/-- Ausgewiesen (Definitionsentfaltung, `rfl`) **(§ 3 Abs 1 Z 1):** Wer Pension, Ruhegenuss oder Rehabilitationsgeld aus einem der fünf Systeme bezieht, wendet sich an dessen Träger. -/
 theorem traeger_pension (s : Pensionssystem) : traeger (some s) = .pensionstraeger s := rfl
 
-/-- **Satz (§ 3 Abs 1 Z 2):** Alle sonstigen Antragsteller wenden sich an das Bundesamt für Soziales und Behindertenwesen. -/
+/-- Ausgewiesen (Definitionsentfaltung, `rfl`) **(§ 3 Abs 1 Z 2):** Alle sonstigen Antragsteller wenden sich an das Bundesamt für Soziales und Behindertenwesen. -/
 theorem traeger_sonst : traeger none = .bundesamtSozialesBehindertenwesen := rfl
 
 /-! ## Nicht-Leerheit und Beispiele -/

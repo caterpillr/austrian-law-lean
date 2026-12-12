@@ -4,7 +4,7 @@ import AustrianLawLean.BPGG.Anpassung
 # Heimopferrentengesetz: Höhe der Rente, jährliche Anpassung, Anrechnung des VOG-Ersatzes (§ 2, § 19a)
 
 Fassung: RIS, geltende Fassung vom 13. Dezember 2026, CC BY 4.0. Heimopferrentengesetz (HOG), BGBl. I Nr. 69/2017,
-Gesetzesnummer 20009898. § 2 (`NOR40260610`, ab 28. 3. 2024), § 19a (`NOR40198276`, ab 15. 11. 2017).
+Gesetzesnummer 20009898. § 2 (`NOR40260610`, ab 28. 3. 2024), § 19a (`NOR40198276`, ab 14. 11. 2017).
 
 Zitate:
 * **§ 2 Abs 1 HOG:** „Die monatliche Rentenleistung beträgt 300 €. Auf die Rentenleistung ist ein nach dem
@@ -48,10 +48,10 @@ Abfragen `ris.py judikatur "HOG §2" --gericht Justiz` und `"HOG §19a"`: keine 
   304,80 Euro, mit dem Faktor 1,022 des § 19a sind es 306,60 Euro.
 * **Die Rente sinkt durch die Anpassung nie, wenn kein Faktor unter 1 liegt (`kette_nie_unter_start`, `kette_waechst`):** Für jede Folge von Faktoren
   ab 1,000 liegt der Betrag nie unter 300 Euro, und ein weiterer Faktor ab 1,000 senkt ihn nie (Allaussage über alle
-  Folgen, nicht nur die zehn Jahre des Modells). Die zehn Faktoren des Modells liegen alle über 1,000 (`faktoren_ueber_eins`).
+  Folgen, nicht nur die zehn Jahre des Modells). Die zehn Faktoren des Modells betragen alle mindestens 1,000 (`faktoren_ueber_eins`).
 * **Die Rundung Jahr für Jahr ist nicht belanglos (`einmal_runden_2026`, `einmal_runden_anders_2026`):** Wer die Faktoren 2018 bis 2026
-  zuerst multipliziert und nur einmal rundet, kommt auf 410,10 Euro, die Rechnung des Satzes 3 ergibt 410,20 Euro (ebenso
-  weichen 2020 und 2022 um 10 Cent ab).
+  zuerst multipliziert und nur einmal rundet, kommt auf 410,10 Euro, die Rechnung des Satzes 3 ergibt 410,20 Euro (nachgerechnet, nicht als Satz bewiesen: ebenso
+  2020 und 2022 um 10 Cent).
 * **Anrechnung des VOG-Ersatzes (Lesart, `rente_plus_vog`):** Das Modell zieht den monatlichen Ersatz des Verdienstentganges samt
   einkommensabhängiger Zusatzleistung vom Betrag ab und lässt ihn nicht unter null sinken. Dann liegt die Summe aus Rente und
   VOG-Leistung nie unter dem Betrag der Rente und ist, wenn der VOG-Ersatz den Betrag nicht übersteigt, gleich dem Betrag.
@@ -121,7 +121,7 @@ example : betragJahr 2026 = some 41020 := by decide
 /-- Im Jahr 2017 gilt der Grundbetrag (der Betrag vor der ersten Anpassung). -/
 theorem betrag_2017 : betragJahr 2017 = some 30000 := by decide
 
-/-- **Satz (§ 19a):** Für 2018 gilt der Faktor 1,022 statt des ASVG-Faktors 1,016; die Beträge sind 306,60 und 304,80 Euro. -/
+/-- **Satz (§ 19a):** Für 2018 gilt der Faktor 1,022 statt des ASVG-Faktors 1,016; der Betrag 2018 ist 306,60 Euro (304,80 Euro beim ASVG-Faktor: `betrag_2018_bei_asvg_faktor`). -/
 theorem faktor_2018_abweichend :
     faktor 2018 = some 1022 ∧ faktor 2018 ≠ some asvgFaktor2018 ∧ betragJahr 2018 = some 30660 := by decide
 
@@ -129,12 +129,12 @@ theorem faktor_2018_abweichend :
 theorem betrag_2018_bei_asvg_faktor :
     anpassen asvgFaktor2018 grundbetragCent = 30480 ∧ anpassen 1022 grundbetragCent = 30660 := by decide
 
-/-- Die Faktoren von 2019 bis 2027 sind dieselben wie in der Pflegegeldanpassung (`BPGG.Anpassung.faktor`, § 108f ASVG);
+/-- Die Faktoren von 2020 bis 2027 sind dieselben wie in der Pflegegeldanpassung (`BPGG.Anpassung.faktor`, § 108f ASVG);
     sie kommen aus denselben Verordnungen. -/
 theorem faktor_wie_pflegegeld :
     (List.range 8).all (fun n => faktor (2020 + n) == AustrianLawLean.BPGG.Anpassung.faktor (2020 + n)) = true := by decide
 
-/-- Alle zehn Faktoren des Modells liegen über 1,000. -/
+/-- Alle zehn Faktoren des Modells betragen mindestens 1,000. -/
 theorem faktoren_ueber_eins : ∀ j ∈ List.range 10, ∃ f, faktor (2018 + j) = some f ∧ 1000 ≤ f := by decide
 
 /-! ## Allaussagen über beliebige Faktorfolgen -/
@@ -190,7 +190,7 @@ theorem kette_waechst (fs : List Nat) (f : Nat) (hf : 1000 ≤ f) :
   exact AustrianLawLean.BPGG.Anpassung.anpassen_sinkt_nicht k hf
 
 /-- **Beispiel (Anwendung von `kette_waechst` und `kette_nie_unter_start`):** Von 2026 auf 2027 (Faktor 1,034) steigt der Betrag
-    von 410,20 auf 424,10 Euro; der Betrag liegt über den 300 Euro. -/
+    von 410,20 auf 424,10 Euro; der Betrag liegt über den 300 Euro (letzteres wird hier nicht mitbewiesen, siehe `kette_nie_unter_start`). -/
 example :
     kette [1022, 1020, 1018, 1015, 1018, 1058, 1097, 1046, 1027] ≤ kette ([1022, 1020, 1018, 1015, 1018, 1058, 1097, 1046, 1027] ++ [1034]) ∧
     kette [1022, 1020, 1018, 1015, 1018, 1058, 1097, 1046, 1027] = 41020 ∧
@@ -207,8 +207,8 @@ def einmalGerundet (fs : List Nat) : Nat :=
   -- Rundung auf volle 10 Cent, ab 5 Cent aufwärts
   (zaehler * 1 + 5 * nenner) / (10 * nenner) * 10
 
-/-- **Satz:** Einmal runden gibt 2026 410,10 Euro, die Jahr-für-Jahr-Rechnung des Satzes 3 des § 2 Abs 2 410,20 Euro. Auch 2020
-    (318,40 statt 318,30 Euro) und 2022 (329,00 statt 328,90 Euro) weichen ab, 2019, 2021, 2023 bis 2025 nicht. -/
+/-- **Satz:** Einmal runden gibt 2026 410,10 Euro, die Jahr-für-Jahr-Rechnung des Satzes 3 des § 2 Abs 2 410,20 Euro. Dass auch 2020
+    (318,40 statt 318,30 Euro) und 2022 (329,00 statt 328,90 Euro) abweichen, ist hier nicht mitbewiesen (Nachrechnung, nicht Satz). -/
 theorem einmal_runden_2026 :
     einmalGerundet [1022, 1020, 1018, 1015, 1018, 1058, 1097, 1046, 1027] = 41010 ∧ betragJahr 2026 = some 41020 := by decide
 

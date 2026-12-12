@@ -241,7 +241,8 @@ def ruhen : Anhaltung → Ruhen
 theorem ruht_hausarrest_nicht : ruhen .hausarrest ≠ .ruht := by decide
 
 /-- **Satz (Maßnahmen, Abs 6 zweiter Satz):** Jede der drei Maßnahmen lässt den Anspruch ruhen, wenn sie auf Kosten des Bundes
-    erfolgt, und nicht, wenn nicht. -/
+    erfolgt; sonst nennt Abs 6 keinen Ruhensgrund
+    (`keinRuhensgrundGenannt`, nicht „ruht nicht“). -/
 theorem ruht_massnahme (a : Massnahme) :
     ruhen (.massnahme a true) = .ruht ∧ ruhen (.massnahme a false) = .keinRuhensgrundGenannt := by
   cases a <;> decide
