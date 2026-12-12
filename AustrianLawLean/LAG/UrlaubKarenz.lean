@@ -8,8 +8,8 @@ Fassung: RIS, geltende Fassung am 12. Dezember 2026, Landarbeitsgesetz 2021 (LAG
 
 Das Modul `LAG.Urlaub` rechnet die Verlängerung der Verjährungsfrist in ganzen Monaten (`LAG.Urlaub.verjaehrt`, Parameter
 `karenzMonate`). Eine Karenz nach den §§ 35 bis 39 LAG geht aber selten in ganzen Monaten auf: Sie beginnt etwa im Anschluss an
-die Frist des § 172 Abs 1 und 2 (§ 35 Abs 2 Z 1) und dauert bis zum Ablauf eines Lebensmonats des Kindes (§ 35 Abs 1), ihr Ende
-hängt also am Geburtstag, nicht am Beginn. Dieses Modul führt die Karenz deshalb als Zeiträume mit erstem und letztem Tag
+die Frist des § 172 Abs 1 und 2 (§ 35 Abs 2 Z 1) und dauert höchstens, oft genau, bis zum Ablauf des 22. (bzw. 24.) Lebensmonats des Kindes (§ 35 Abs 1
+und 1a); dann hängt ihr Ende am Geburtstag, nicht am Beginn. Dieses Modul führt die Karenz deshalb als Zeiträume mit erstem und letztem Tag
 (`Karenzteil`) und verlängert die Frist um deren Kalendertage (`verjaehrt`). Es ändert `LAG.Urlaub` nicht, sondern vergleicht beide
 Rechnungen (`lesarten_abstand`).
 
@@ -55,9 +55,11 @@ kennt keine Hemmung durch Krankenstand.
   spätestens so viele Tage später (`spaetestens_nach_abstand`). Die Schranke wird für jedes `k` von 1 bis 23 in beiden Richtungen erreicht:
   Die Lesart in Tagen kann also um genau so viele Tage früher wie später enden. Beispiel: Urlaubsjahr bis 31. 12. 2026, Karenz 1. 7. bis
   31. 8. 2027 (62 Tage): nach Monaten am 1. 3. 2029 verjährt, nach Tagen erst am 4. 3. 2029.
-* **Eine Karenz, die nicht in ganzen Monaten aufgeht, trifft keine Zahl von Monaten (`keine_monatszahl_trifft`):** Karenz 6. 5. 2027 bis
-  9. 1. 2029 (615 Tage) nach einem Urlaubsjahr bis 31. 12. 2026: Die Frist endet nach Tagen am 7. 9. 2030; mit 20 Monaten endete sie am
-  31. 8. 2030, mit 21 am 30. 9. 2030, und für jede Zahl von Monaten ist das Ende ein anderer Tag.
+* **Eine Karenz, die nicht in ganzen Monaten aufgeht, muss keine Zahl von Monaten treffen (Beispiel, `keine_monatszahl_trifft`):** Karenz
+  6. 5. 2027 bis 9. 1. 2029 (615 Tage) nach einem Urlaubsjahr bis 31. 12. 2026: Die Frist endet nach Tagen am 7. 9. 2030; mit 20 Monaten
+  endete sie am 31. 8. 2030, mit 21 am 30. 9. 2030, und für jede Zahl von Monaten ist das Ende ein anderer Tag. Allgemein gilt das nicht:
+  Urlaubsjahr bis 1. 7. 2027, Karenz 1. 2. bis 2. 4. 2028 (62 Tage, keine ganzen Monate) endet nach Tagen genau wie mit zwei Monaten am
+  1. 9. 2029 (`monatszahl_kann_treffen`).
 
 ## Annahmen und Lesarten
 
@@ -69,8 +71,14 @@ kennt keine Hemmung durch Krankenstand.
    modelliert.
 3. **Welche Karenz zählt,** entscheidet das Modell nicht: Übergeben werden die Karenzteile, um die sich die Frist verlängert. Der Wortlaut sagt
    nicht, ob eine Karenz vor dem Ende des Urlaubsjahres, nach dem Ende der Frist oder eine aufgeschobene Karenz (§ 37) mitzählt, und nicht,
-   ob die Karenz des anderen Elternteils zählt (das Modell nimmt in den Beispielen nur die eigene).
+   ob die Karenz des anderen Elternteils zählt (das Modell nimmt in den Beispielen nur die eigene). Die übergebenen Teile überschneiden
+   sich nicht; überschneidende Tage zählt `karenzTage` doppelt.
 4. Ein Karenzteil, dessen letzter Tag vor dem ersten liegt, hat 0 Tage. Daten ab 2000.
+5. **Ganze Monate** (`Karenzteil.ganzeMonate`, nur für den Vergleich mit `LAG.Urlaub`): vom Beginn bis zum Vortag des Tages gleicher
+   Benennung `k` Monate später, mit der Klemmregel am Monatsende. Beginnt die Karenz am 29. bis 31. und fehlt dieser Tag im Zielmonat, endet
+   sie danach zwei oder mehr Tage vor dem Monatsende (zwei Monate ab 31. 12. 2026: bis 27. 2. 2027, 59 Tage); liest man „bis zum letzten Tag
+   des Zielmonats“, ist es ein Tag mehr. Die Schranken von `ganzeMonate_tage` gelten für diese Konvention; die Zeugen in `abstand_scharf`
+   beginnen am Monatsersten, wo sie nicht greift.
 
 ## Nicht modelliert
 
@@ -98,7 +106,8 @@ structure Karenzteil where
 def Karenzteil.tage (k : Karenzteil) : Nat := Datum.toTag k.ende + 1 - Datum.toTag k.beginn
 
 /-- Eine Karenz von `k` ganzen Monaten ab `b`: vom Tag `b` bis zum Vortag des Tages gleicher Benennung `k` Monate später (Klemmregel am
-    Monatsende, `Datum.plusMonate`). So sind die ganzen Monate gemeint, mit denen `LAG.Urlaub.verjaehrt` rechnet (Lesart). -/
+    Monatsende, `Datum.plusMonate`). So sind die ganzen Monate gemeint, mit denen `LAG.Urlaub.verjaehrt` rechnet (Lesart; Randfall bei Beginn am 29. bis 31.:
+    Annahme 5). -/
 def Karenzteil.ganzeMonate (b : Datum) (k : Nat) : Karenzteil := ⟨b, Datum.vortag (b.plusMonate k)⟩
 
 /-- Summe der Kalendertage aller Karenzteile. -/
@@ -448,53 +457,72 @@ theorem abstand_scharf_zwei_monate :
   decide
 
 /-- **Befund (scharf für `k` von 1 bis 23, in beiden Richtungen): Die Schranke von `lesarten_abstand` wird erreicht.** (1) Nach Tagen um
-    `monateObergrenze k - monateUntergrenze k` später: Urlaubsjahr bis 31. 1. 2024 (die Monate verlängern um `monateUntergrenze k`), Karenz von
-    `k` Monaten ab 1. 3., 1. 7. oder 1. 5. 2027 (`monateObergrenze k` Tage, wie in `Datum.monate_obergrenze_erreicht`). (2) Nach Tagen um
+    `monateObergrenze k - monateUntergrenze k` später: Urlaubsjahr bis 31. 1. 2027 (die Monate verlängern um `monateUntergrenze k`), Karenz von
+    `k` Monaten ab 1. 3., 1. 7. oder 1. 5. 2027, also innerhalb der laufenden Frist (`monateObergrenze k` Tage, wie in `Datum.monate_obergrenze_erreicht`). (2) Nach Tagen um
     ebenso viel früher: Urlaubsjahr bis 1. 3., 1. 7. oder 1. 5. 2025 (die Monate verlängern um `monateObergrenze k`), Karenz von `k` Monaten ab
-    31. 1. 2026 (`monateUntergrenze k` Tage). Geprüft an diesen Daten für jedes `k` (Kernel-`decide`). -/
+    1. 2. 2026, ebenfalls innerhalb der laufenden Frist (`monateUntergrenze k` Tage). Geprüft an diesen Daten für jedes `k` (Kernel-`decide`). -/
 theorem abstand_scharf :
     (∀ k ∈ [1, 3, 5, 6, 8, 10, 11, 12, 13, 15, 17, 18, 20, 22, 23],
-      Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate (24 + k)) =
-        Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
+      Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate (24 + k)) =
+        Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
       (Karenzteil.ganzeMonate ⟨2027, 3, 1⟩ k).tage = Datum.monateObergrenze k ∧
       Datum.toTag ((⟨2025, 3, 1⟩ : Datum).plusMonate (24 + k)) =
         Datum.toTag ((⟨2025, 3, 1⟩ : Datum).plusMonate 24) + Datum.monateObergrenze k ∧
-      (Karenzteil.ganzeMonate ⟨2026, 1, 31⟩ k).tage = Datum.monateUntergrenze k) ∧
+      (Karenzteil.ganzeMonate ⟨2026, 2, 1⟩ k).tage = Datum.monateUntergrenze k) ∧
     (∀ k ∈ [2, 4, 7, 14, 16, 19],
-      Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate (24 + k)) =
-        Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
+      Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate (24 + k)) =
+        Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
       (Karenzteil.ganzeMonate ⟨2027, 7, 1⟩ k).tage = Datum.monateObergrenze k ∧
       Datum.toTag ((⟨2025, 7, 1⟩ : Datum).plusMonate (24 + k)) =
         Datum.toTag ((⟨2025, 7, 1⟩ : Datum).plusMonate 24) + Datum.monateObergrenze k ∧
-      (Karenzteil.ganzeMonate ⟨2026, 1, 31⟩ k).tage = Datum.monateUntergrenze k) ∧
+      (Karenzteil.ganzeMonate ⟨2026, 2, 1⟩ k).tage = Datum.monateUntergrenze k) ∧
     (∀ k ∈ [9, 21],
-      Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate (24 + k)) =
-        Datum.toTag ((⟨2024, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
+      Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate (24 + k)) =
+        Datum.toTag ((⟨2027, 1, 31⟩ : Datum).plusMonate 24) + Datum.monateUntergrenze k ∧
       (Karenzteil.ganzeMonate ⟨2027, 5, 1⟩ k).tage = Datum.monateObergrenze k ∧
       Datum.toTag ((⟨2025, 5, 1⟩ : Datum).plusMonate (24 + k)) =
         Datum.toTag ((⟨2025, 5, 1⟩ : Datum).plusMonate 24) + Datum.monateObergrenze k ∧
-      (Karenzteil.ganzeMonate ⟨2026, 1, 31⟩ k).tage = Datum.monateUntergrenze k) := by
+      (Karenzteil.ganzeMonate ⟨2026, 2, 1⟩ k).tage = Datum.monateUntergrenze k) := by
   decide
 
 /-- **Befund (§ 100 Abs 7, an einem Beispiel, für jede Zahl von Monaten): Eine Karenz, die nicht in ganzen Monaten aufgeht, kann die Rechnung
-    in Monaten nicht treffen.** Urlaubsjahr bis 31. 12. 2026, Karenz 6. 5. 2027 bis 9. 1. 2029 (615 Tage): Nach Tagen endet die Frist am
-    7. 9. 2030. Für jede Zahl `k` von Monaten endet sie in `LAG.Urlaub` an einem anderen Tag: bis 20 Monate spätestens am 31. 8. 2030, ab 21
-    Monaten frühestens am 30. 9. 2030. -/
+    in Monaten verfehlen; im Beispiel trifft keine Zahl von Monaten sie.** Urlaubsjahr bis 31. 12. 2026, Karenz 6. 5. 2027 bis 9. 1. 2029 (615
+    Tage): Nach Tagen endet die Frist am 7. 9. 2030. Für jede Zahl `k` von Monaten endet sie in `LAG.Urlaub` an einem anderen Tag: bis 20
+    Monate spätestens am 31. 8. 2030, ab 21 Monaten frühestens am 30. 9. 2030. Allgemein gilt das nicht (`monatszahl_kann_treffen`). -/
 theorem keine_monatszahl_trifft (k : Nat) :
     (Karenzteil.mk ⟨2027, 5, 6⟩ ⟨2029, 1, 9⟩).tage = 615 ∧ fristende ⟨2026, 12, 31⟩ 615 = ⟨2030, 9, 7⟩ ∧
-    (⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 20) = ⟨2030, 8, 31⟩ ∧ (⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 21) = ⟨2030, 9, 30⟩ ∧
+    (k ≤ 20 → Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + k)) ≤ Datum.toTag (⟨2030, 8, 31⟩ : Datum)) ∧
+    (21 ≤ k → Datum.toTag (⟨2030, 9, 30⟩ : Datum) ≤ Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + k))) ∧
     (⟨2026, 12, 31⟩ : Datum).plusMonate (24 + k) ≠ fristende ⟨2026, 12, 31⟩ 615 := by
-  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
+  have e20 : (⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 20) = ⟨2030, 8, 31⟩ := by decide
+  have e21 : (⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 21) = ⟨2030, 9, 30⟩ := by decide
+  have hu : k ≤ 20 → Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + k)) ≤ Datum.toTag (⟨2030, 8, 31⟩ : Datum) := by
+    intro hk
+    rw [← e20]
+    exact Datum.plusMonate_mono_monate ⟨2026, 12, 31⟩ (24 + k) (24 + 20) (by decide) (by decide) (by omega)
+  have ho : 21 ≤ k → Datum.toTag (⟨2030, 9, 30⟩ : Datum) ≤ Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + k)) := by
+    intro hk
+    rw [← e21]
+    exact Datum.plusMonate_mono_monate ⟨2026, 12, 31⟩ (24 + 21) (24 + k) (by decide) (by decide) (by omega)
+  refine ⟨by decide +kernel, by decide +kernel, hu, ho, ?_⟩
   intro h
   have ht := congrArg Datum.toTag h
   rw [toTag_fristende] at ht
   have h24 : Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate 24) + 615 = Datum.toTag (⟨2030, 9, 7⟩ : Datum) := by decide
+  have a : Datum.toTag (⟨2030, 8, 31⟩ : Datum) + 7 = Datum.toTag (⟨2030, 9, 7⟩ : Datum) := by decide
+  have b : Datum.toTag (⟨2030, 9, 7⟩ : Datum) + 23 = Datum.toTag (⟨2030, 9, 30⟩ : Datum) := by decide
   rcases Nat.lt_or_ge k 21 with hk | hk
-  · have := Datum.plusMonate_mono_monate ⟨2026, 12, 31⟩ (24 + k) (24 + 20) (by decide) (by decide) (by omega)
-    have e : Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 20)) + 7 = Datum.toTag (⟨2030, 9, 7⟩ : Datum) := by decide
+  · have := hu (by omega)
     omega
-  · have := Datum.plusMonate_mono_monate ⟨2026, 12, 31⟩ (24 + 21) (24 + k) (by decide) (by decide) (by omega)
-    have e : Datum.toTag (⟨2030, 9, 7⟩ : Datum) + 23 = Datum.toTag ((⟨2026, 12, 31⟩ : Datum).plusMonate (24 + 21)) := by decide
+  · have := ho hk
     omega
+
+/-- **Gegenstück zu `keine_monatszahl_trifft` (an einem Beispiel): Eine Karenz, die nicht in ganzen Monaten aufgeht, kann eine Zahl von Monaten
+    auch genau treffen.** Urlaubsjahr bis 1. 7. 2027, Karenz 1. 2. bis 2. 4. 2028 (62 Tage; zwei ganze Monate ab 1. 2. 2028 enden am 31. 3. 2028):
+    Nach Tagen und mit zwei Monaten endet die Frist am 1. 9. 2029. -/
+theorem monatszahl_kann_treffen :
+    (Karenzteil.mk ⟨2028, 2, 1⟩ ⟨2028, 4, 2⟩).tage = 62 ∧ Karenzteil.ganzeMonate ⟨2028, 2, 1⟩ 2 = ⟨⟨2028, 2, 1⟩, ⟨2028, 3, 31⟩⟩ ∧
+    fristende ⟨2027, 7, 1⟩ 62 = ⟨2029, 9, 1⟩ ∧ (⟨2027, 7, 1⟩ : Datum).plusMonate (24 + 2) = ⟨2029, 9, 1⟩ := by
+  decide +kernel
 
 end AustrianLawLean.LAG.UrlaubKarenz
