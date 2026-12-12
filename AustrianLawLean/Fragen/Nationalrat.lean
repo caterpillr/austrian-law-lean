@@ -1,6 +1,7 @@
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Beschluesse
 import AustrianLawLean.GOGNR.Anfragen
+import AustrianLawLean.GOGNR.FristenAllaussagen
 import AustrianLawLean.BezugeG.Ruhebezug
 
 /-!
@@ -71,5 +72,53 @@ open BezugeG.Ruhebezug in
 theorem frage_ruhebezug_neu :
     ruhebezugErwerbbar 0 0 = false ∧ ruhebezugErwerbbar 120 0 = true := by
   decide
+
+/-! ## Fristen im Nationalrat: Aussagen für alle Daten -/
+
+open Grundlagen GOGNR.Fristen GOGNR.FristenAllaussagen in
+/-- **Frage:** Ein Selbständiger Antrag wird am 31. August 2027 zugewiesen. Kann das Verlangen auf einen Bericht nach einem Jahr
+    (§ 26 Abs 8 GOG-NR) noch am 29. Februar 2028 überreicht werden, und am 1. März 2028? **Antwort:** Ja am 29. Februar, Nein am
+    1. März (Lesart des Modells: Das Fristende ist der Tag gleicher Benennung, bei fehlendem Tag der letzte Tag des Monats, und er gehört noch
+    zur Frist; das GOG-NR sagt das nicht, es gibt keine Rechtsprechung dazu). Für jede Zuweisung gilt dasselbe, immer mit fünf
+    Unterstützern, von denen keiner schon zwei solche Verlangen im Jahr unterstützt hat (`berichtsverlangen_letzter_tag`). -/
+theorem frage_berichtsverlangen_schalttag :
+    berichtsverlangenZulaessig ⟨2027, 8, 31⟩ ⟨2028, 2, 29⟩ 5 0 = true ∧
+    berichtsverlangenZulaessig ⟨2027, 8, 31⟩ ⟨2028, 3, 1⟩ 5 0 = false := by
+  decide
+
+open Grundlagen GOGNR.Fristen GOGNR.FristenAllaussagen in
+/-- **Frage:** Kann die tagungsfreie Zeit (Sommerpause) eine Frist nach § 26 Abs 7 GOG-NR je verkürzen? **Antwort:** Nein, nach der
+    Lesart des Modells, dass § 107 GOG-NR den Lauf der Frist hemmt und die Tage der tagungsfreien Zeit nicht mitzählen: Für jede
+    tagungsfreie Zeit endet die gehemmte Sechsmonatsfrist nie vor dem rechnerischen Ende (`endeMitHemmung_nicht_frueher`). Beispiel:
+    Zuweisung am 12. Juni 2027, ohne Pause 12. Dezember 2027, mit der Sommerpause des Beispiels (16. Juli bis 14. September, ein
+    Parameter, keine Gesetzesregel) 11. Februar 2028. Ob die tagungsfreie Zeit auch diese Frist hemmt, ist eine Lesart; eine Entscheidung
+    dazu gibt es nicht (Kopf von `GOGNR/Fristen.lean`). -/
+theorem frage_pause_verkuerzt_nie :
+    Datum.toTag (Datum.plusMonate ⟨2027, 6, 12⟩ 6) ≤ Datum.toTag (endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 6) ∧
+    endeMitHemmung sommerpause ⟨2027, 6, 12⟩ 6 = ⟨2028, 2, 11⟩ := by
+  constructor <;> decide +kernel
+
+open Grundlagen GOGNR.Fristen GOGNR.FristenAllaussagen in
+/-- **Frage:** Ein Volksbegehren wird dem Ausschuss am 31. Jänner 2027 zugewiesen. Bis wann ist „nach weiteren vier Monaten“
+    (§ 24 Abs 2 GOG-NR) ein Bericht zu erstatten, und kann das Ergebnis je um mehr als zwei Tage davon abhängen, ob man einen Monat
+    und dann vier Monate rechnet oder fünf Monate auf einmal? **Antwort:** Nach der zweistufigen Rechnung des Modells bis 28. Juni 2027, nach
+    fünf Monaten auf einmal bis 30. Juni 2027 (Lesart: das Gesetz sagt nur „nach weiteren vier Monaten“). Nein, der Unterschied beträgt für
+    jedes Zuweisungsdatum höchstens zwei Tage, und die zweistufige Rechnung endet nie später (`zweistufig_hoechstens_zwei_tage`). -/
+theorem frage_volksbegehren_zwei_tage :
+    volksbegehrenBerichtSpaetestens ⟨2027, 1, 31⟩ = ⟨2027, 6, 28⟩ ∧
+    Datum.plusMonate ⟨2027, 1, 31⟩ 5 = ⟨2027, 6, 30⟩ := by
+  decide
+
+open Grundlagen GOGNR.Fristen GOGNR.FristenAllaussagen in
+/-- **Frage:** Der Geschäftsordnungsausschuss erhält am Donnerstag, dem 7. Oktober 2027, einen Antrag auf Einsetzung eines
+    Untersuchungsausschusses. Auf welchen Wochentag fallen die Enden der beiden Vierwochenfristen des § 33 Abs 6 GOG-NR, und ist das
+    bei jedem Zuweisungstag so? **Antwort:** Beide auf einen Donnerstag (4. November und 2. Dezember 2027); bei jedem Zuweisungstag enden
+    sie auf demselben Wochentag wie dieser, weil das Modell vier Wochen als 28 Tage rechnet (`wochenfrist_wochentag`; eine Verschiebung
+    auf den nächsten Werktag rechnet das Modell nicht, siehe Kopf von `GOGNR/Fristen.lean`: das GOG-NR ordnet keine allgemeine
+    Fristenrechnung an). -/
+theorem frage_untersuchungsausschuss_wochentag :
+    Datum.wochentag (beratungBeginnSpaetestens ⟨2027, 10, 7⟩) = Datum.wochentag ⟨2027, 10, 7⟩ ∧
+    Datum.wochentag (berichtUASpaetestens ⟨2027, 10, 7⟩) = Datum.wochentag ⟨2027, 10, 7⟩ := by
+  constructor <;> decide +kernel
 
 end AustrianLawLean.Fragen.Nationalrat
