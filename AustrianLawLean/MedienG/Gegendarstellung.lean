@@ -114,7 +114,7 @@ Zum Fristende an einem Sonntag oder Feiertag (§ 903 Satz 3 ABGB):
   44/08y, 9 ObA 149/15z): „Nach einhelliger Rechtsprechung gilt § 903 dritter Satz ABGB, soferne
   gesetzlich nicht anderes bestimmt ist, für alle materiellrechtlichen Fristen, somit auch für einseitige
   Rechtsgeschäfte und Erklärungen, wie Setzung einer Rücktrittsfrist.“ Der Rechtssatz selbst verbindet
-  § 903 Satz 3 mit dem Fristenablauf-Hemmungsgesetz BGBl 1961/37 (Samstag, Karfreitag).
+  § 903 Satz 3 mit dem Fristenablauf-Hemmungsgesetz BGBl 1961/37 (Samstag, Karfreitag; seit 1. 1. 2012 aufgehoben).
 * **OGH RS0017541** (1 Ob 783/33 bis 9 ObA 44/08y, ECLI:AT:OGH0002:1933:RS0017541): „Fällt der für die
   Abgabe einer Erklärung bestimmte letzte Tag auf einen Sonntag oder Feiertag, so tritt an dessen Stelle
   der nächstfolgende Werktag.“
@@ -158,8 +158,8 @@ Satz 3 ABGB rechtzeitig (`sonntag_annahme_entscheidet`).
    maßgeblich ist das Einlangen (`fristEnde`, `rechtzeitig`). So rechnet 13 Os 127/95 für § 8a Abs 2;
    eine Entscheidung, die § 11 Abs 1 Z 10 so einordnet, wurde nicht gefunden.
 2. **Keine Verschiebung am Sonntag oder Feiertag (ausgewiesen):** `fristEnde` verschiebt ein Fristende an
-   einem Sonntag oder Feiertag nie auf den nächsten Werktag (ebenso wenig an einem Samstag oder Karfreitag
-   nach dem Fristenablauf-Hemmungsgesetz). Nach RS0017537 T1 gilt § 903 Satz 3 ABGB für alle
+   einem Sonntag oder Feiertag nie auf den nächsten Werktag (ebenso wenig an einem Samstag oder Karfreitag; das
+   Fristenablauf-Hemmungsgesetz, das sie erfasste, ist seit 2012 aufgehoben). Nach RS0017537 T1 gilt § 903 Satz 3 ABGB für alle
    materiellrechtlichen Fristen; folgt man Annahme 1, rückte das Ende auf den nächsten Werktag. OLG Wien
    19 Bs 472/97 rechnet beiläufig ohne Verschiebung (siehe Spannungen). Jedes Ergebnis „verspätet“
    für ein Begehren, das am ersten Werktag nach einem solchen Fristende einlangt, gilt nur unter dieser
