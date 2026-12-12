@@ -423,7 +423,7 @@ inductive Ausgang where
 
 /-- § 10 Abs 2 Satz 2 und 3: der Ausgang aus der durchschnittlichen Veränderung, gegeben als Verhältnis zweier Indexwerte
     (`vorjahr` für das vorangegangene Kalenderjahr, `laufend` für die ersten drei Quartale, beide schon annualisiert, wie sie die
-    AEA nach Abs 3 liefert; `vorjahr` positiv). „Überschreitet … 12,5 Prozent“: `laufend > 1,125 · vorjahr`, ganzzahlig
+    AEA nach Abs 3 liefert; `vorjahr` positiv). § 10 Abs 2 (`NOR40262181`): „Überschreitet … 12,5 Prozent“: `laufend > 1,125 · vorjahr`, ganzzahlig
     `9 · vorjahr < 8 · laufend`; „Unterschreitet … -12,5 Prozent“: `laufend < 0,875 · vorjahr`, also `8 · laufend < 7 · vorjahr`.
     Genau 12,5 Prozent in eine der beiden Richtungen löst nichts aus. -/
 def ausgang (vorjahr laufend : Nat) : Ausgang :=
@@ -434,7 +434,7 @@ def ausgang (vorjahr laufend : Nat) : Ausgang :=
 /-- § 10 Abs 2 Satz 2 bis 5: der Ausgabewert für das Jahr `jahr + 1` in Cent, wenn der Mechanismus im Jahr `jahr` mit `a`
     ausgeht: der Wert des Jahres `jahr` nach Abs 1 plus der halbe, ganze oder anderthalbfache Erhöhungsbetrag. **Lesart:** Der
     angepasste Erhöhungsbetrag wird auf den Wert des laufenden Jahres **nach Abs 1** gesetzt, nicht auf einen selbst schon
-    angepassten Wert; das folgt Satz 4 („gemäß Abs. 1“) und Satz 5 (die Werte der darauffolgenden Jahre nach Abs 1 bleiben).
+    angepassten Wert; das folgt Satz 4 des § 10 Abs 2 (`NOR40262181`, „gemäß Abs. 1“) und Satz 5 (die Werte der darauffolgenden Jahre nach Abs 1 bleiben).
     `none`, wenn Abs 1 für `jahr` oder `jahr + 1` keinen Wert nennt. -/
 def angepasst (jahr : Nat) (a : Ausgang) : Option Nat :=
   match tabelle jahr, erhoehungsbetrag jahr with

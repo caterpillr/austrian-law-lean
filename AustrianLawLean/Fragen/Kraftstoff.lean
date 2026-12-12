@@ -77,7 +77,7 @@ theorem frage_kanister_aus_deutschland :
 open NEHG.Preis in
 /-- **Frage:** Die Energiepreise für Haushalte steigen in einem Jahr um genau 12,5 Prozent. Wird der Anstieg des CO2-Preises für das
     nächste Jahr dann nach dem Preisstabilitätsmechanismus halbiert?
-    **Antwort:** Nein, § 10 Abs 2 NEHG 2022 verlangt, dass die durchschnittliche Veränderung 12,5 Prozent „überschreitet“; genau
+    **Antwort:** Nein, § 10 Abs 2 NEHG 2022 (`NOR40262181`) verlangt, dass die durchschnittliche Veränderung 12,5 Prozent „überschreitet“; genau
     12,5 Prozent lösen nichts aus, erst ein höherer Anstieg halbiert den Erhöhungsbetrag (im Beispiel ein Index von 800 auf 900
     bzw. 901). So war es 2022: Der Wert für 2023 sank dadurch von 35 auf 32,50 Euro je Tonne. -/
 theorem frage_preisstabilitaet_genau_12_5 :

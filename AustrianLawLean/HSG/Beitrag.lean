@@ -214,7 +214,7 @@ def aufHalbeEuro (zaehler nenner : Nat) : Nat :=
 /-- § 38 Abs 3 Satz 3: Das Ergebnis ist ein Vielfaches von 50 Cent, also halbe oder ganze Euro. -/
 theorem aufHalbeEuro_vielfaches (z n : Nat) : aufHalbeEuro z n % 50 = 0 := Nat.mul_mod_left _ _
 
-/-- § 38 Abs 3 Satz 3, „aufzurunden“: Das Ergebnis ist nie kleiner als der Betrag `z / n`. -/
+/-- § 38 Abs 3 Satz 3 (`NOR40256629`), „aufzurunden“: Das Ergebnis ist nie kleiner als der Betrag `z / n`. -/
 theorem aufHalbeEuro_mindestens (z n : Nat) (hn : 0 < n) : z ≤ aufHalbeEuro z n * n := by
   unfold aufHalbeEuro
   have hq : 0 < 50 * n := by omega

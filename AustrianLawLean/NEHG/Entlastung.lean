@@ -247,7 +247,7 @@ example : gekuerzt 6000000000 5000000000 60000 = 50000 := by decide
 
 /-! ## Aliquote Kürzung für alle Antragsteller (§ 24 Abs 2 letzter Satz) -/
 
-/-- § 24 Abs 2 letzter Satz: die Kürzung aller Anträge eines Jahres. `betraege` sind die beantragten Entlastungssummen in Cent,
+/-- § 24 Abs 2 letzter Satz (`NOR40279929`): die Kürzung aller Anträge eines Jahres. `betraege` sind die beantragten Entlastungssummen in Cent,
     ihre Summe ist die „insgesamt … beantragte“ Summe; jeder Betrag wird mit `gekuerzt` gekürzt. -/
 def kuerzeAlle (grenze : Nat) (betraege : List Nat) : List Nat := betraege.map (gekuerzt betraege.sum grenze)
 
