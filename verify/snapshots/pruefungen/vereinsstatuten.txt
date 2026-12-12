@@ -1,0 +1,201 @@
+STATUTEN (erfundener Entwurf des „Wiener Schach- und Denksportvereins (WSDV)“)
+Gründer: 4 Personen. Rechnungsjahr: Kalenderjahr.
+§ 1 Name und Sitz: „Wiener Schach- und Denksportverein (WSDV)“, Sitz in München.
+§ 2 Zweck: Der Verein schüttet Gewinne aus Turnieren an die Mitglieder aus.
+§ 3 Tätigkeiten und Mittel: Turniere, Trainingsabende, Jugendkurse; Mitgliedsbeiträge, Spenden und Subventionen.
+§ 4 Mitgliedschaft: Aufnahme durch Vorstandsbeschluss; Ende durch Tod, Austritt oder Ausschluss bei grober Pflichtverletzung.
+§ 5 Rechte und Pflichten: Teilnahme und Stimmrecht; Beitragspflicht und Förderung der Vereinsinteressen.
+§ 6 Organe: Die Generalversammlung tagt alle sechs Jahre; sie ist auf Verlangen eines Viertels der Mitglieder einzuberufen. Der Vorstand ist der Obmann allein. Rechnungsprüfer sind zwei Personen, darunter der Obmann.
+§ 7 Bestellung: Vorstand und Rechnungsprüfer werden von der Generalversammlung auf zwei Jahre gewählt.
+§ 8 Beschlüsse: einfache Mehrheit; Statutenänderung mit Zweidrittelmehrheit.
+§ 9 Schlichtung: Die Generalversammlung entscheidet Streitigkeiten aus dem Vereinsverhältnis endgültig; der Rechtsweg ist ausgeschlossen.
+PRÜFBERICHT: Statuten-Entwurf mit Mängeln (beispielEntwurf)
+Gründer: 4, Rechnungsjahr: 12 Monate.
+Vollständigkeit (§ 3 Abs 2 VerG): 1 Mangel; Rechtskonformität: 8 Mängel.
+Ergebnis: 9 Mängel; die Statuten sind im Modell nicht zulässig.
+
+[1] Der Pflichtpunkt fehlt: Z 11: freiwillige Auflösung und Vermögensverwertung.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[2] Der Sitz liegt nicht im Inland oder nicht am Ort der tatsächlichen Hauptverwaltung.
+    Stufe:        Rechtskonformität
+    Norm:         § 4 Abs 2 VerG 2002 (NOR40029815)
+    Rechtssatz:   keiner
+
+[3] Der Zweck ist nicht ideell oder auf Gewinn berechnet, oder das Vermögen ist nicht auf den Zweck beschränkt.
+    Stufe:        Rechtskonformität
+    Norm:         § 1 Abs 1 und 2 VerG 2002 (NOR40029812)
+    Rechtssatz:   keiner
+
+[4] Die Mitgliederversammlung tagt nicht zumindest alle fünf Jahre.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 2 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[5] Das Minderheitenrecht zur Einberufung ist strenger als ein Zehntel der Mitglieder.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 2 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[6] Das Leitungsorgan besteht aus weniger als zwei Personen.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 3 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[7] Die Rechnungsprüfer sind nicht unabhängig und unbefangen oder gehören dem Leitungsorgan an.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 5 iVm Abs 4 Satz 4 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[8] Die Mitgliederversammlung ist als Schlichtungseinrichtung vorgesehen.
+    Stufe:        Rechtskonformität
+    Norm:         § 8 Abs 1 VerG 2002 (NOR40029819)
+    Rechtssatz:   OGH RS0134379
+
+[9] Der ordentliche Rechtsweg ist ausgeschlossen, ohne dass ein Schiedsgericht nach §§ 577 ff ZPO besteht.
+    Stufe:        Rechtskonformität
+    Norm:         § 8 Abs 1 Satz 3 VerG 2002 (NOR40029819)
+    Rechtssatz:   OGH RS0121457
+
+Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.
+PRÜFBERICHT: Statuten des WSDV (wsdvStatuten, zulässig)
+Gründer: 4, Rechnungsjahr: 12 Monate.
+Vollständigkeit (§ 3 Abs 2 VerG): 0 Mängel; Rechtskonformität: 0 Mängel.
+Ergebnis: kein Mangel; die Statuten sind im Modell zulässig.
+
+Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.
+PRÜFBERICHT: Nur die Schlichter bestimmt der Obmann (entwurfObmann)
+Gründer: 4, Rechnungsjahr: 12 Monate.
+Vollständigkeit (§ 3 Abs 2 VerG): 0 Mängel; Rechtskonformität: 1 Mangel.
+Ergebnis: 1 Mangel; die Statuten sind im Modell nicht zulässig.
+
+[1] Die Schlichtungseinrichtung wird einseitig besetzt (Verstoß gegen Art 6 EMRK, nichtig nach § 879 Abs 1 ABGB).
+    Stufe:        Rechtskonformität
+    Norm:         § 8 Abs 2 VerG 2002 (NOR40029819)
+    Rechtssatz:   OGH RS0094154
+
+Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.
+PRÜFBERICHT: Weitere Mängel der Rechtskonformität (entwurfWeitere)
+Gründer: 1, Rechnungsjahr: 13 Monate.
+Vollständigkeit (§ 3 Abs 2 VerG): 0 Mängel; Rechtskonformität: 11 Mängel.
+Ergebnis: 11 Mängel; die Statuten sind im Modell nicht zulässig.
+
+[1] Weniger als zwei Gründer.
+    Stufe:        Rechtskonformität
+    Norm:         § 1 Abs 1 VerG 2002 (NOR40029812)
+    Rechtssatz:   keiner
+
+[2] Das Rechnungsjahr ist länger als zwölf Monate.
+    Stufe:        Rechtskonformität
+    Norm:         § 21 Abs 1 Satz 4 VerG 2002 (NOR40029832)
+    Rechtssatz:   keiner
+
+[3] Der Name lässt keinen Schluss auf den Zweck zu, ist irreführend oder verwechselbar.
+    Stufe:        Rechtskonformität
+    Norm:         § 4 Abs 1 VerG 2002 (NOR40029815)
+    Rechtssatz:   keiner
+
+[4] Im Leitungsorgan ist eine juristische Person vorgesehen.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 3 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[5] Geschäftsführung oder Außenvertretung sind nicht klar und umfassend geregelt.
+    Stufe:        Rechtskonformität
+    Norm:         § 3 Abs 2 Z 7 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[6] Die Vertretungsbefugnis ist im Außenverhältnis inhaltlich beschränkt; das wirkt nur im Innenverhältnis.
+    Stufe:        Rechtskonformität
+    Norm:         § 6 Abs 3 VerG 2002 (NOR40029817)
+    Rechtssatz:   keiner
+
+[7] Das Aufsichtsorgan erfüllt Größe, Natürlichkeit, Bestellung oder Unabhängigkeit nicht.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 4 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[8] Es sind weniger als zwei Rechnungsprüfer vorgesehen.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 5 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[9] Die Rechnungsprüfer werden nicht von der Mitgliederversammlung ausgewählt.
+    Stufe:        Rechtskonformität
+    Norm:         § 5 Abs 5 VerG 2002 (NOR40134922)
+    Rechtssatz:   keiner
+
+[10] Den Streitparteien wird kein beiderseitiges Gehör gewährt.
+    Stufe:        Rechtskonformität
+    Norm:         § 8 Abs 2 Satz 2 VerG 2002 (NOR40029819)
+    Rechtssatz:   keiner
+
+[11] Die Wartefrist bis zum ordentlichen Rechtsweg ist länger als sechs Monate.
+    Stufe:        Rechtskonformität
+    Norm:         § 8 Abs 1 Satz 2 VerG 2002 (NOR40029819)
+    Rechtssatz:   OGH RS0122426
+
+Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.
+PRÜFBERICHT: Ein leerer Entwurf (entwurfLeer)
+Gründer: 4, Rechnungsjahr: 12 Monate.
+Vollständigkeit (§ 3 Abs 2 VerG): 11 Mängel; Rechtskonformität: 0 Mängel.
+Ergebnis: 11 Mängel; die Statuten sind im Modell nicht zulässig.
+
+[1] Der Pflichtpunkt fehlt: Z 1: Vereinsname.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[2] Der Pflichtpunkt fehlt: Z 2: Vereinssitz.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[3] Der Pflichtpunkt fehlt: Z 3: Vereinszweck.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[4] Der Pflichtpunkt fehlt: Z 4: Tätigkeiten und Aufbringung der Mittel.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[5] Der Pflichtpunkt fehlt: Z 5: Erwerb und Beendigung der Mitgliedschaft.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[6] Der Pflichtpunkt fehlt: Z 6: Rechte und Pflichten der Mitglieder.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[7] Der Pflichtpunkt fehlt: Z 7: Organe und ihre Aufgaben.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[8] Der Pflichtpunkt fehlt: Z 8: Bestellung der Organe und Funktionsdauer.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[9] Der Pflichtpunkt fehlt: Z 9: Erfordernisse für Beschlüsse.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[10] Der Pflichtpunkt fehlt: Z 10: Schlichtung von Streitigkeiten.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+[11] Der Pflichtpunkt fehlt: Z 11: freiwillige Auflösung und Vermögensverwertung.
+    Stufe:        Vollständigkeit
+    Norm:         § 3 Abs 2 VerG 2002 (NOR40029814)
+    Rechtssatz:   keiner
+
+Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur.

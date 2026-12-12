@@ -17,7 +17,10 @@ stehen sie ausdrücklich als Parameter.
 
 Die Beispieldokumente sind frei erfunden. Die Prüfungen gelten **im Modell**, keine Rechtsauskunft.
 
-Den Mietvertrags-Check (Prüfung 10) kann man selbst ausführen: Die Seite [Ausprobieren](ausprobieren.html) zeigt
-den Vertrag als Eingabe, den Befehl und den vollständigen Prüfbericht.
+Die Prüfungen mit einem Bericht als Text kann man selbst ausführen. Die Seite [Ausprobieren](ausprobieren.html) zeigt je
+Prüfung das Dokument als Eingabe, den Befehl und den vollständigen Prüfbericht; die Ausgabe erzeugt Lean bei jedem Bau
+der Webseite neu:
+
+<!-- AUSPROBIEREN_BEISPIELE -->
 
 <!-- PRUEFUNGEN -->

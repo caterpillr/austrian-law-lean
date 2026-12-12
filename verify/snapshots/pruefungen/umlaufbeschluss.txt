@@ -1,0 +1,85 @@
+UMLAUFBESCHLUSS (erfundener Entwurf der Eigentümergemeinschaft Mustergasse 12, 1010 Wien)
+1. Vorschlag: Der Rücklagenbeitrag wird auf 1,15 Euro je Quadratmeter Nutzfläche und Monat erhöht. Bitte ankreuzen: Ja / Nein.
+2. Abstimmung: Von 1000 Anteilen haben 300 mit Ja und 100 mit Nein gestimmt, die übrigen nicht geantwortet. Eine Stimme wurde durch eine Vertreterin ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt.
+3. Anschlag: Der Beschluss wurde am 10. Februar 2027 im Haus angeschlagen und allen Eigentümern übersandt.
+4. Anfechtung: Der Beschluss kann bis 11. März 2027 angefochten werden.
+PRÜFBERICHT: Umlaufbeschluss mit Mängeln (beispielEntwurf)
+Anteile: 1000 insgesamt, 300 Ja, 100 Nein.
+Anschlag am 10. 2. 2027; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): 10. 3. 2027.
+Ergebnis: 6 Mängel; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG).
+
+[1] Der Vorschlag informiert nicht über die gesetzlichen Regelungen über die Stimmenmehrheit.
+    Norm:         § 24 Abs 4 Satz 4 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[2] Der Vorschlag weist nicht darauf hin, dass auch ein mehrheitliches Unterbleiben der Stimmabgabe eine wirksame Beschlussfassung nicht jedenfalls verhindert.
+    Norm:         § 24 Abs 4 Satz 4 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[3] Eine Vertretung bei der Stimmabgabe ist nicht wirksam.
+    Norm:         § 24 Abs 2 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[4] Die erforderliche Mehrheit fehlt.
+    Norm:         § 24 Abs 4 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[5] Der übersendete Beschluss weist nicht darauf hin, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist.
+    Norm:         § 24 Abs 5 Satz 4 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[6] Das Ende der Anfechtungsfrist ist nicht oder falsch genannt.
+    Norm:         § 24 Abs 5 Satz 4 und Abs 6 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet.
+PRÜFBERICHT: Muster-Umlaufbeschluss (musterUmlaufbeschluss, ordnungsgemäß)
+Anteile: 1000 insgesamt, 620 Ja, 80 Nein.
+Anschlag am 10. 2. 2027; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): 10. 3. 2027.
+Ergebnis: kein Mangel; der Beschluss ist im Modell ordnungsgemäß.
+
+Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet.
+PRÜFBERICHT: Einem Eigentümer wurde die Gelegenheit nicht gegeben
+Anteile: 1000 insgesamt, 620 Ja, 80 Nein.
+Anschlag am 10. 2. 2027; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): 10. 3. 2027.
+Ergebnis: Der Beschluss ist noch nicht wirksam: Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben (§ 24 Abs 1 Satz 2 WEG, OGH RS0108769).
+
+Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet.
+PRÜFBERICHT: Der Beschluss wurde nicht im Haus angeschlagen
+Anteile: 1000 insgesamt, 620 Ja, 80 Nein.
+Kein Anschlag: Die Anfechtungsfrist des § 24 Abs 6 WEG beginnt nicht zu laufen.
+Ergebnis: 1 Mangel; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG).
+
+[1] Der Beschluss wurde nicht im Haus angeschlagen.
+    Norm:         § 24 Abs 5 Satz 1 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        keine; ohne Anschlag beginnt die Frist des § 24 Abs 6 WEG nicht zu laufen
+
+Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet.
+PRÜFBERICHT: Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags
+Anteile: 1000 insgesamt, 620 Ja, 80 Nein.
+Anschlag am 10. 2. 2027; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): 10. 3. 2027.
+Ergebnis: 3 Mängel; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG).
+
+[1] Ein Stimmrechtsausschluss in eigener Sache wurde missachtet.
+    Norm:         § 24 Abs 3 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[2] Der Beschluss wurde nicht jedem Wohnungseigentümer schriftlich übersandt.
+    Norm:         § 24 Abs 5 Satz 1 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+[3] Der übersendete Beschluss nennt den Tag des Anschlags nicht.
+    Norm:         § 24 Abs 5 Satz 4 WEG (NOR40240614)
+    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).
+    Frist:        ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)
+
+Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet.

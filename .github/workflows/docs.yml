@@ -78,13 +78,15 @@ jobs:
           du -sh leanviz/site
           echo "LEANVIZ_SITE=$RUNNER_TEMP/leanviz/site" >> "$GITHUB_ENV"
       - name: Webseite bauen
+        env:
+          # für tools/pruefungen_ausgaben.sh: ohne systemd begrenzt tools/begrenzt.sh mit `ulimit -v` (virtueller Speicher);
+          # eine kleine Grenze lässt Lean keine Threads anlegen
+          BEGRENZT_MAX: 64G
         run: |
           python3 -m pip install --quiet markdown==3.7 pygments==2.21.0
           lake env lean --run verify/ApiIndex.lean > "$RUNNER_TEMP/api-index.tsv"
-          # Seite „Ausprobieren“: echte Ausgabe des Mietvertrags-Checks und des Beispiels site/beispiele/MeinVertrag.lean
-          mkdir -p "$RUNNER_TEMP/ausprobieren"
-          lake env lean AustrianLawLean/Pruefungen/Mietvertragscheck.lean > "$RUNNER_TEMP/ausprobieren/mietvertragscheck.txt"
-          lake env lean site/beispiele/MeinVertrag.lean > "$RUNNER_TEMP/ausprobieren/meinvertrag.txt"
+          # Seiten unter „Ausprobieren“: echte Ausgabe der Prüfer (Liste: site/pruefungen.json; lokal derselbe Aufruf)
+          tools/pruefungen_ausgaben.sh "$RUNNER_TEMP/ausprobieren"
           python3 site/build.py _site --api-docs docbuild/.lake/build/doc --api-index "$RUNNER_TEMP/api-index.tsv" --leanviz "$LEANVIZ_SITE" \
             --ausprobieren "$RUNNER_TEMP/ausprobieren"
           du -sh _site

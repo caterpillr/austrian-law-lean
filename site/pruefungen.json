@@ -1,0 +1,49 @@
+{
+  "_hinweis": "Die Liste der Prüfungsseiten unter Ausprobieren (ausprobieren/<name>.html). Diese Datei ist die einzige Stelle für die Liste; site/build.py (Seiten, Tabellen), tools/pruefungen_ausgaben.sh (Ausgaben von Lean) und verify/check_snapshots.sh (Schnappschüsse) lesen sie. Felder: name (Seitenname und Name der Ausgabedatei), titel, nummer (wie im Kopf des Moduls: „Prüfung N“), datei (Lean-Datei, die ausgeführt wird; ihre #eval-Zeilen erzeugen die Ausgabe), beginn (womit die Ausgabe beginnt: das Formular), defs (Definitionen der Datei, die als Lean-Wert gezeigt werden), berichte (Überschriften der Prüfberichte in der Reihenfolge der Ausgabe), kurz (ein Satz für die Tabelle), beispiel (optional: eine zweite Datei unter site/beispiele/, die der Leser ändern soll, mit Beginn ihrer Ausgabe). Der Text der Seite steht in site/pruefungen/<name>.md, das Gerüst in site/pruefungen/_vorlage.md.",
+  "seiten": [
+    {
+      "name": "vereinsstatuten",
+      "titel": "Vereinsstatuten",
+      "nummer": 1,
+      "datei": "AustrianLawLean/Pruefungen/Vereinsstatuten.lean",
+      "beginn": "STATUTEN",
+      "defs": ["wsdvStatuten", "beispielEntwurf", "entwurfObmann", "entwurfWeitere", "entwurfLeer"],
+      "berichte": ["Der Entwurf mit Mängeln", "Die Musterstatuten", "Ein einzelner Fehler: die Schlichter bestimmt der Obmann", "Weitere Mängel der Rechtskonformität", "Ein leerer Entwurf"],
+      "kurz": "Statuten eines Schachvereins: elf Pflichtpunkte (VerG), Organe, Schlichtung und OGH-Rechtssätze."
+    },
+    {
+      "name": "umlaufbeschluss",
+      "titel": "Umlaufbeschluss der Eigentümergemeinschaft",
+      "nummer": 8,
+      "datei": "AustrianLawLean/Pruefungen/Umlaufbeschluss.lean",
+      "beginn": "UMLAUFBESCHLUSS",
+      "defs": ["musterUmlaufbeschluss", "beispielEntwurf"],
+      "berichte": ["Der Entwurf mit Mängeln", "Der Muster-Umlaufbeschluss", "Einem Eigentümer wurde die Gelegenheit nicht gegeben", "Der Beschluss wurde nicht im Haus angeschlagen", "Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags"],
+      "kurz": "Schriftlicher Beschluss der Wohnungseigentümer nach § 24 WEG: Mehrheit, Vertretung, Anschlag und Anfechtungsfrist."
+    },
+    {
+      "name": "mietvertrag",
+      "titel": "Mietvertrag",
+      "nummer": 10,
+      "datei": "AustrianLawLean/Pruefungen/Mietvertragscheck.lean",
+      "beginn": "MIETVERTRAG",
+      "defs": ["zinsAltbauWien", "beispielVertrag", "musterVertrag"],
+      "berichte": ["Der Beispielvertrag", "Der Mustervertrag", "Derselbe Vertrag, geschlossen am 31. Dezember 2025"],
+      "kurz": "Wohnungsmietvertrag in Wien: Befristung, Mietzins, Kaution, Betriebskosten und Klauseln nach MRG, ABGB und KSchG.",
+      "beispiel": {
+        "datei": "site/beispiele/MeinVertrag.lean",
+        "beginn": "PRÜFBERICHT:"
+      }
+    },
+    {
+      "name": "arbeitsvertrag",
+      "titel": "Arbeitsvertrag",
+      "nummer": 11,
+      "datei": "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
+      "beginn": "ARBEITSVERTRAG",
+      "defs": ["beispielVertrag", "musterVertrag", "beispielAlt"],
+      "berichte": ["Der Beispielvertrag", "Der Mustervertrag", "Derselbe Vertrag, geschlossen am 28. Dezember 2015"],
+      "kurz": "Arbeitsvertrag einer Angestellten: Probezeit, Kündigung, Konkurrenzklausel, Ausbildungskosten, Urlaub und Dienstzettel."
+    }
+  ]
+}

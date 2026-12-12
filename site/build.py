@@ -25,6 +25,9 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
 * `<!-- FEHLER -->`: die mutmaßlichen Fehler im geltenden Gesetz (Übersicht nach Hauptthema, je Fund eine Unterseite
   unter `fehler/`; die Quelle ist je Fund eine Datei `site/fehler/<name>.md` mit Kopf aus Titel, Bestimmung, Art, Issue,
   Modul und Kurzfassung),
+* `<!-- AUSPROBIEREN_BEISPIELE -->`: die Tabelle der Prüfungsseiten unter „Ausprobieren“ (je Seite `ausprobieren/<name>.html`:
+  Liste in `site/pruefungen.json`, Gerüst `site/pruefungen/_vorlage.md`, Text `site/pruefungen/<name>.md`; die Eingabe liest
+  der Bau aus der Lean-Datei, die Ausgabe aus dem Verzeichnis von `--ausprobieren`, erzeugt von `tools/pruefungen_ausgaben.sh`),
 * `<!-- GRUNDRECHTE_ZAEHLUNG -->`, `<!-- GRUNDRECHTE_SCHABLONEN -->`, `<!-- GRUNDRECHTE_KATALOGE -->`: Zählung und
   Lückenliste, Prüfschablonen und die Tabellen je Katalog der Seite „Grundrechte“ aus `site/grundrechte.json`
   (Prüfung: `python3 tools/grundrechte_karte.py --pruefen`),
@@ -1175,7 +1178,7 @@ def einstieg(hat_docs: bool, hat_leanviz: bool) -> str:
               '<span>ein Dokument (etwa Mietvertrag, Arbeitsvertrag oder Vereinsstatuten) auf Vollständigkeit und '
               'Rechtskonformität geprüft</span></a>',
               '<a class="entry-card" href="ausprobieren.html"><b>Ausprobieren</b>'
-              '<span>Beispiele direkt im Browser in Lean 4 ausführen und verändern</span></a>',
+              '<span>Prüfungen selbst ausführen: Dokument, Befehl und echte Ausgabe in Lean 4</span></a>',
               '<a class="entry-card" href="plan.html"><b>Plan</b>'
               '<span>Arbeitsplan, Ringe, offene Pakete und Stand der Reviews</span></a>',
               '<a class="entry-card" href="verwandte.html"><b>Verwandte Projekte</b>'
@@ -1255,11 +1258,16 @@ def seite(titel: str, body: str, aktuell: str, hat_docs: bool, hat_leanviz: bool
 """
 
 
-# --- Ausprobieren: der Mietvertrags-Check mit Eingabe, Befehl und echter Ausgabe ---------------------------
+# --- Ausprobieren: eine Seite je Prüfung mit Eingabe, Befehl und echter Ausgabe (site/pruefungen.json) ---------
 
-AUSPROBIEREN_MODUL = ROOT / "AustrianLawLean" / "Pruefungen" / "Mietvertragscheck.lean"
-AUSPROBIEREN_BEISPIEL = ROOT / "site" / "beispiele" / "MeinVertrag.lean"
-AUSPROBIEREN_DEFS = ("zinsAltbauWien", "beispielVertrag", "musterVertrag")
+PRUEFUNGEN_JSON = ROOT / "site" / "pruefungen.json"
+PRUEFUNGEN_ORDNER = ROOT / "site" / "pruefungen"
+PRUEFUNG_FELDER = ("name", "titel", "nummer", "datei", "beginn", "defs", "berichte", "kurz")
+ABSCHNITT = re.compile(r"(?m)^<!-- ABSCHNITT ([a-z_0-9]+) -->\n")
+BERICHT_KOPF = re.compile(r"(?m)^(?=PRÜFBERICHT:)")
+LEAN_MELDUNG = re.compile(r"(?m)^\S+\.lean:\d+:\d+: (?:error|warning)")
+ZAHLWORT = {1: "einen Prüfbericht", 2: "zwei Prüfberichte", 3: "drei Prüfberichte", 4: "vier Prüfberichte",
+            5: "fünf Prüfberichte"}
 
 
 def code_block(text: str, sprache: str) -> str:
@@ -1267,7 +1275,7 @@ def code_block(text: str, sprache: str) -> str:
     return f"{zaun}{sprache}\n{text.rstrip()}\n{zaun}"
 
 
-def lean_defs(datei: Path, namen: tuple[str, ...]) -> str:
+def lean_defs(datei: Path, namen: tuple[str, ...] | list[str]) -> str:
     """Die Definitionen `namen` aus einer Lean-Datei, jede samt ihrem Docstring, bis zur nächsten Leerzeile."""
     zeilen = datei.read_text(encoding="utf-8").splitlines()
     bloecke = []
@@ -1300,30 +1308,128 @@ def lean_evals(datei: Path) -> str:
     return "\n".join(aus)
 
 
-def ausprobieren_ersetzen(text: str, ausgaben: Path | None) -> str:
-    """Füllt die Platzhalter von site/ausprobieren.md. `ausgaben` enthält `mietvertragscheck.txt` und
-    `meinvertrag.txt`, die Ausgaben von `lake env lean` auf den beiden Dateien (in der CI erzeugt)."""
-    if "<!-- AUSPROBIEREN_" not in text:
-        return text
-    text = text.replace("<!-- AUSPROBIEREN_LEAN -->", code_block(lean_defs(AUSPROBIEREN_MODUL, AUSPROBIEREN_DEFS), "lean"))
-    text = text.replace("<!-- AUSPROBIEREN_EVAL -->", code_block(lean_evals(AUSPROBIEREN_MODUL), "lean"))
-    text = text.replace("<!-- AUSPROBIEREN_MEIN_QUELLE -->",
-                        code_block(AUSPROBIEREN_BEISPIEL.read_text(encoding="utf-8"), "lean"))
+def pruefungen_liste() -> list[dict]:
+    """Die Liste der Prüfungsseiten aus `site/pruefungen.json`, geprüft: Felder, Dateien, eindeutige Namen und dass die
+    Nummer zum Kopf des Moduls („# Prüfung N“) passt."""
+    seiten = json.loads(PRUEFUNGEN_JSON.read_text(encoding="utf-8"))["seiten"]
+    namen: set[str] = set()
+    for s in seiten:
+        fehlt = [f for f in PRUEFUNG_FELDER if f not in s]
+        if fehlt:
+            raise SystemExit(f"{PRUEFUNGEN_JSON.name}: Seite {s.get('name', '?')}: Feld(er) fehlen: {', '.join(fehlt)}")
+        if s["name"] in namen:
+            raise SystemExit(f"{PRUEFUNGEN_JSON.name}: Name {s['name']} kommt doppelt vor")
+        namen.add(s["name"])
+        datei = ROOT / s["datei"]
+        dateien = [datei] + ([ROOT / s["beispiel"]["datei"]] if "beispiel" in s else [])
+        for d in dateien:
+            if not d.is_file():
+                raise SystemExit(f"{PRUEFUNGEN_JSON.name}: Seite {s['name']}: Datei {d.relative_to(ROOT)} gibt es nicht")
+        m = re.search(r"(?m)^# Prüfung (\d+)\b", datei.read_text(encoding="utf-8"))
+        if not m or int(m.group(1)) != s["nummer"]:
+            raise SystemExit(f"{PRUEFUNGEN_JSON.name}: Seite {s['name']}: Nummer {s['nummer']} passt nicht zum Kopf "
+                             f"von {s['datei']} (dort: {m.group(0) if m else 'keine Prüfungsnummer'})")
+    return sorted(seiten, key=lambda s: s["nummer"])
+
+
+def ausgabe_lesen(ausgaben: Path, dateiname: str, s: dict, beginn: str) -> str:
+    """Liest die Ausgabe einer Seite und bricht mit klarer Meldung ab, wenn sie fehlt, Lean-Meldungen enthält oder
+    nicht mit `beginn` anfängt."""
+    pfad = ausgaben / dateiname
+    wo = f"Ausprobieren, Seite {s['name']}"
+    if not pfad.is_file():
+        raise SystemExit(f"{wo}: erwartete Ausgabe {pfad} fehlt; erzeugen mit "
+                         f"`tools/pruefungen_ausgaben.sh {ausgaben} {s['name']}`")
+    text = pfad.read_text(encoding="utf-8")
+    if m := LEAN_MELDUNG.search(text):
+        raise SystemExit(f"{wo}: {dateiname} enthält eine Meldung von Lean statt der Ausgabe: "
+                         f"{text[m.start():m.start() + 120].splitlines()[0]}")
+    if not text.startswith(beginn):
+        raise SystemExit(f"{wo}: {dateiname} sollte mit „{beginn}“ beginnen, beginnt aber mit „{text[:40].splitlines()[0] if text else ''}“")
+    return text
+
+
+def pruefung_abschnitte(s: dict) -> dict[str, str]:
+    """Der Text der Seite aus `site/pruefungen/<name>.md`, geteilt an den Zeilen `<!-- ABSCHNITT name -->`."""
+    pfad = PRUEFUNGEN_ORDNER / f"{s['name']}.md"
+    if not pfad.is_file():
+        raise SystemExit(f"Ausprobieren: {pfad.relative_to(ROOT)} fehlt (Text der Seite {s['name']})")
+    text = pfad.read_text(encoding="utf-8")
+    teile = ABSCHNITT.split(text)
+    if teile[0].strip():
+        raise SystemExit(f"{pfad.relative_to(ROOT)}: Text vor dem ersten `<!-- ABSCHNITT … -->`")
+    abschnitte = {teile[i]: teile[i + 1].strip() for i in range(1, len(teile), 2)}
+    n = len(s["berichte"])
+    erwartet = ["einleitung", "gesetze", "formular_text", "lean_text", "nachwort"]
+    erlaubt = set(erwartet) | {f"bericht_{i}" for i in range(1, n + 1)}
+    fehlt = [e for e in erwartet[:4] if e not in abschnitte]
+    if fehlt or set(abschnitte) - erlaubt:
+        raise SystemExit(f"{pfad.relative_to(ROOT)}: Abschnitte fehlen ({', '.join(fehlt) or '-'}) oder sind unbekannt "
+                         f"({', '.join(sorted(set(abschnitte) - erlaubt)) or '-'})")
+    return abschnitte
+
+
+def pruefung_seite(s: dict, vorlage: str, ausgaben: Path | None) -> dict:
+    """Baut die Markdown-Quelle einer Seite aus Vorlage, Text, Lean-Datei und Ausgabe. Eintrag wie bei `fehler_seiten`."""
+    datei = ROOT / s["datei"]
+    abschnitte = pruefung_abschnitte(s)
+    anzahl = len(s["berichte"])
+    modul_name = Path(s["datei"]).with_suffix("").as_posix().replace("/", ".")
+    text = {"titel": s["titel"], "nummer": str(s["nummer"]), "name": s["name"], "modul_pfad": s["datei"],
+            "modul_name": modul_name, "modul_seite": f"pruefungen/{datei_slug(datei)}.html",
+            "anzahl_berichte": ZAHLWORT.get(anzahl, f"{anzahl} Prüfberichte"),
+            "einleitung": abschnitte["einleitung"], "gesetze": abschnitte["gesetze"],
+            "formular_text": abschnitte["formular_text"], "lean_text": abschnitte["lean_text"],
+            "nachwort": abschnitte.get("nachwort", ""),
+            "berichte": "\n\n".join(f"### {titel}\n\n" + (abschnitte.get(f"bericht_{i}", "") + "\n\n").lstrip()
+                                     + f"{{{{bericht_{i}}}}}" for i, titel in enumerate(s["berichte"], 1))}
+    code = {"lean": code_block(lean_defs(datei, s["defs"]), "lean"), "evals": code_block(lean_evals(datei), "lean")}
+    beispiel = s.get("beispiel")
+    if beispiel:
+        code["beispiel_quelle"] = code_block((ROOT / beispiel["datei"]).read_text(encoding="utf-8"), "lean")
+    fehlend = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
+               "in diesem Bau fehlt sie.*")
     if ausgaben is None:
-        hinweis = ("*Die Ausgabe erzeugt Lean beim Bau der Webseite (`site/build.py --ausprobieren`); "
-                   "in diesem Bau fehlt sie.*")
-        return re.sub(r"<!-- AUSPROBIEREN_[A-Z_0-9]+ -->", hinweis, text)
-    mv = (ausgaben / "mietvertragscheck.txt").read_text(encoding="utf-8")
-    teile = re.split(r"(?m)^(?=PRÜFBERICHT:)", mv)
-    formular, berichte = teile[0], teile[1:]
-    if not formular.startswith("MIETVERTRAG") or len(berichte) != 3:
-        raise SystemExit("Ausprobieren: unerwartete Ausgabe des Mietvertrags-Checks "
-                         f"({len(berichte)} Berichte statt 3)")
-    text = text.replace("<!-- AUSPROBIEREN_FORMULAR -->", code_block(formular, "text"))
-    for i, b in enumerate(berichte, 1):
-        text = text.replace(f"<!-- AUSPROBIEREN_BERICHT_{i} -->", code_block(b, "text"))
-    mein = (ausgaben / "meinvertrag.txt").read_text(encoding="utf-8")
-    return text.replace("<!-- AUSPROBIEREN_MEIN_AUSGABE -->", code_block(mein, "text"))
+        for k in ["formular", "beispiel_ausgabe"] + [f"bericht_{i}" for i in range(1, anzahl + 1)]:
+            code[k] = fehlend
+    else:
+        roh = ausgabe_lesen(ausgaben, f"{s['name']}.txt", s, s["beginn"])
+        teile = BERICHT_KOPF.split(roh)
+        formular, berichte = teile[0], teile[1:]
+        if len(berichte) != anzahl:
+            raise SystemExit(f"Ausprobieren, Seite {s['name']}: {s['name']}.txt hat {len(berichte)} Prüfberichte "
+                             f"(Zeilen mit „PRÜFBERICHT:“), site/pruefungen.json erwartet {anzahl} "
+                             f"({'; '.join(s['berichte'])}). Die #eval-Zeilen in {s['datei']} und die Liste müssen übereinstimmen.")
+        if formular.startswith("PRÜFBERICHT:") or not formular.strip():
+            raise SystemExit(f"Ausprobieren, Seite {s['name']}: {s['name']}.txt hat kein Formular vor dem ersten Prüfbericht")
+        code["formular"] = code_block(formular, "text")
+        for i, b in enumerate(berichte, 1):
+            code[f"bericht_{i}"] = code_block(b, "text")
+        if beispiel:
+            code["beispiel_ausgabe"] = code_block(
+                ausgabe_lesen(ausgaben, f"{s['name']}-beispiel.txt", s, beispiel["beginn"]), "text")
+    md = re.sub(r"\{\{([a-z_0-9]+)\}\}", lambda m: text.get(m.group(1), m.group(0)), vorlage)
+    md = re.sub(r"\{\{([a-z_0-9]+)\}\}",
+                lambda m: code[m.group(1)] if m.group(1) in code else m.group(0), md)
+    if m := re.search(r"\{\{[a-z_0-9]*\}\}", md):
+        raise SystemExit(f"Ausprobieren, Seite {s['name']}: Platzhalter {m.group(0)} nicht gefüllt "
+                         "(site/pruefungen/_vorlage.md oder der Text der Seite)")
+    return {"sort_key": (s["nummer"],), "titel": f"Ausprobieren: {s['titel']}", "kurz": s["kurz"],
+            "rel_url": f"ausprobieren/{s['name']}.html", "md": md, "quelle_datei": s["datei"],
+            "nummer": s["nummer"], "name": s["name"]}
+
+
+def ausprobieren_seiten(ausgaben: Path | None) -> list[dict]:
+    vorlage = (PRUEFUNGEN_ORDNER / "_vorlage.md").read_text(encoding="utf-8")
+    return [pruefung_seite(s, vorlage, ausgaben) for s in pruefungen_liste()]
+
+
+def ausprobieren_tabelle(seiten: list[dict]) -> str:
+    """Tabelle für `<!-- AUSPROBIEREN_BEISPIELE -->`: je Seite Prüfung, Link und ein Satz."""
+    zeilen = ["| Prüfung | Beispiel mit Ausgabe | Was geprüft wird |", "|---|---|---|"]
+    zeilen += [f"| {e['nummer']} | [{e['titel'].removeprefix('Ausprobieren: ')}]({e['rel_url']}) | {e['kurz']} |"
+               for e in seiten]
+    return "\n".join(zeilen)
 
 
 def grundrechte_bloecke(fragen: list[dict], faelle: list[dict], praxisfaelle: list[dict]) -> dict[str, str]:
@@ -1433,8 +1539,8 @@ def main() -> None:
     p.add_argument("--api-docs", type=Path, default=None)
     p.add_argument("--leanviz", type=Path, default=None)
     p.add_argument("--ausprobieren", type=Path, default=None,
-                   help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seite „Ausprobieren“ "
-                        "(mietvertragscheck.txt, meinvertrag.txt)")
+                   help="Verzeichnis mit den Ausgaben von `lake env lean` für die Seiten unter „Ausprobieren“ "
+                        "(<name>.txt je Seite aus site/pruefungen.json; erzeugt von tools/pruefungen_ausgaben.sh)")
     p.add_argument("--api-index", type=Path, default=None,
                    help="Ausgabe von `lake env lean --run verify/ApiIndex.lean`; macht Namen in <code> zu Links auf die API")
     p.add_argument("--check-only", action="store_true",
@@ -1474,6 +1580,13 @@ def main() -> None:
     praxisfaelle.sort(key=lambda e: e["sort_key"])
     pruefungen = sammlung_eintraege(hat_docs, "Pruefungen", "pruefungen", "Geprüftes Musterdokument",
                                     "pruefungen.html", "Prüfungen")
+    ausprobieren_liste = ausprobieren_seiten(a.ausprobieren)
+    for e in pruefungen:  # Link von der Seite einer Prüfung auf ihr Beispiel mit Ausgabe
+        for b in ausprobieren_liste:
+            if b["quelle_datei"] == e["quelle_datei"]:
+                zurueck = e["md"].split("\n", 1)[0]
+                e["md"] = e["md"].replace(zurueck, zurueck + '\n\n<p class="quelle">Mit Eingabe, Befehl und echter Ausgabe: '
+                                          f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
     fehler_liste = fehler_seiten()
     inhalt_text, inhalt_liste = inhalt_seiten()
@@ -1502,7 +1615,7 @@ def main() -> None:
                 text = text.replace(f"<!-- GRUNDRECHTE_{name} -->", block)
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
-        text = ausprobieren_ersetzen(text, a.ausprobieren)
+        text = text.replace("<!-- AUSPROBIEREN_BEISPIELE -->", ausprobieren_tabelle(ausprobieren_liste))
         if "<!-- SPANNUNGEN -->" in text:
             text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
         if "<!-- FEHLER -->" in text:
@@ -1520,6 +1633,7 @@ def main() -> None:
                               (pruefungen, "pruefungen.html"),
                               (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
                               (fehler_liste, "fehler.html"),
+                              (ausprobieren_liste, "ausprobieren.html"),
                               (befunde_liste, "befunde.html"),
                               (inhalt_liste, "inhalt.html"),
                               (steuer_liste, "steuern.html")):

@@ -13,5 +13,7 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 lake env lean --run verify/ApiIndex.lean > "$tmp/api-index.tsv"
-$PY site/build.py --check-only --api-index "$tmp/api-index.tsv" > /dev/null
+# Die Seiten unter „Ausprobieren“ werden mit den Schnappschüssen als Ausgabe gebaut (ohne Lean-Lauf; dass die Schnappschüsse
+# stimmen, prüft verify/check_snapshots.sh); so prüft der Bau auch, dass die Ausgaben so gegliedert sind, wie die Liste es erwartet.
+$PY site/build.py --check-only --api-index "$tmp/api-index.tsv" --ausprobieren verify/snapshots/pruefungen > /dev/null
 echo "OK: alle Verweise auf die API sind auflösbar ($(grep -c . "$tmp/api-index.tsv") Einträge im Index)"
