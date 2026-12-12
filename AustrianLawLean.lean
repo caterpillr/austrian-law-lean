@@ -575,10 +575,17 @@ import AustrianLawLean.WG.Stellung
 import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.Faelle.Einrueckung
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.FreiwG.Dienste
+import AustrianLawLean.FreiwG.Sozialjahr
+import AustrianLawLean.FreiwG.Traeger
+import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.Faelle.Freiwilligenjahr
+import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Faelle.Basiskonto
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.VZKG.Basiskonto
