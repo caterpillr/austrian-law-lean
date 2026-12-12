@@ -2,7 +2,7 @@
 titel: LVR 2014 § 18b Z 7 verweist auf § 24f Abs 6 LFG, der seit 1. Oktober 2026 aufgehoben ist
 bestimmung: § 18b Z 7 Luftverkehrsregeln 2014 (LVR 2014), § 24f Abs 6 und § 173 Abs 49 Luftfahrtgesetz (LFG)
 art: Verweis ins Leere (Verordnung nicht an die Aufhebung angepasst)
-issue: keines
+issue: 896
 modul: AustrianLawLean/LFG/Luftverkehrsregeln.lean
 kurz: Die Kategorie 7 der geografischen UAS-Gebiete nennt eine Bewilligung nach § 24f Abs 6 LFG; diese Bestimmung ist seit 1. 10. 2026 außer Kraft.
 ---

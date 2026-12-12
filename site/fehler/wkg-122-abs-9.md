@@ -2,7 +2,7 @@
 titel: WKG § 122 Abs 9: „eine Umlage nach Abs. 7“, gemeint ist Abs 8
 bestimmung: § 122 Abs 9 Wirtschaftskammergesetz 1998 (WKG)
 art: Verweis auf das falsche Ziel (Verweis bei der Neuzählung nur zur Hälfte mitgenommen)
-issue: keines
+issue: 897
 modul: AustrianLawLean/WKG/Kammerumlage.lean
 kurz: Im selben Absatz heißt es „eine Umlage nach Abs. 7“ und „Abs. 8 ist mit der Maßgabe anzuwenden“; seit 2019 ist Abs 7 die Überweisung.
 ---

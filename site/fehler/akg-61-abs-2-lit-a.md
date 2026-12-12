@@ -2,7 +2,7 @@
 titel: AKG § 61 Abs 2 verweist auf „§ 45 Abs. 1 lit. a“ ASVG, der Absatz hat keine Litera
 bestimmung: § 61 Abs 2 Arbeiterkammergesetz 1992 (AKG) und § 45 Abs 1 ASVG
 art: Verweis ins Leere (eine Litera, die es nicht gibt; das Ziel ist erkennbar)
-issue: keines
+issue: 895
 modul: AustrianLawLean/AKG/Umlage.lean
 kurz: Die Höchstgrenze der Arbeiterkammerumlage verweist auf eine Litera a in § 45 Abs 1 ASVG; dort gibt es keine Litera.
 ---

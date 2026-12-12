@@ -2,7 +2,7 @@
 titel: VersStG § 6 Abs 1 Z 2 lit c sublit cc: Ein Abzug von der Leistung in Kilowatt „von 53 Gramm pro Kilometer“
 bestimmung: § 6 Abs 1 Z 2 lit c sublit cc erster Teilstrich Versicherungssteuergesetz 1953 (VersStG)
 art: Einheitenfehler (mutmaßlich aus dem nächsten Teilstrich kopiert)
-issue: keines
+issue: 894
 modul: AustrianLawLean/VersStG/Motorbezogen.lean
 kurz: Der Abzug von der Leistung des Verbrennungsmotors läuft in Kilowatt von 65 auf 53, die Fortschreibung ab 2033 geht aber „von 53 Gramm pro Kilometer“ aus.
 ---

@@ -304,6 +304,14 @@ Reviews und Vertiefung später zu machen. Die Arbeit läuft so:
 
    Die Felder durch Leerzeilen trennen, damit Markdown sie nicht zu einem Absatz zusammenzieht.
 
+8a. **Mutmaßliche Fehler im geltenden Text festhalten** (seit 12. 12. 2026). Fällt bei Paket, Review oder Issue ein
+   Fehler im Text des geltenden Gesetzes selbst auf (Verweis ins Leere oder auf das falsche Ziel, Einheitenfehler,
+   Zahlen, die sich widersprechen, Lücke zwischen zwei Zahlenbereichen; keine Auslegungsfrage, die gehört zu
+   den Spannungen), kommt ein Issue und eine Datei `site/fehler/<name>.md` mit Kopf (`titel`, `bestimmung`, `art`,
+   `issue`, `modul`, `kurz`), Muster: `site/fehler/wtbg-127-abs-3-unselbstaendig.md`. `site/build.py` baut daraus die
+   Seite „Fehler“. Nur Belegtes (RIS-Dokumentnummern für Wortlaut vorher und nachher), nie die Aussage, wie ein
+   Gericht entscheiden muss.
+
 9. **Literatur als Untersuchungsgegenstand** (seit 6. 12. 2026). Unter `AustrianLawLean/Literatur/<Kurzname>/`
    wird die Argumentation eines juristischen Aufsatzes formalisiert: seine Prämissen als Annahmen, seine
    Folgerungen als Sätze, sein Abgleich mit Modell und Rechtsprechung. Das darüber geschriebene Paper liegt

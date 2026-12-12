@@ -2,7 +2,7 @@
 titel: NeuFöG § 1 Z 7 verweist auf „§ 122 Abs. 7 und 8“ WKG, die Absätze sind seit 2019 verschoben
 bestimmung: § 1 Z 7 Neugründungs-Förderungsgesetz (NeuFöG) und § 122 Abs 7 bis 9 Wirtschaftskammergesetz 1998 (WKG)
 art: Verweis auf die falschen Absätze (Neuzählung im Zielgesetz nicht mitgenommen)
-issue: keines
+issue: 898
 modul: AustrianLawLean/WKG/Neugruendung.lean
 kurz: Entfallen soll die Kammerumlage 2 nach „§ 122 Abs. 7 und 8“; das sind seit 2019 die Überweisung und die Landeskammerumlage, die der Bundeskammer steht in Abs 9.
 ---
