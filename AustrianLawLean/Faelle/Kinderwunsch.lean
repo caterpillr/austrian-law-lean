@@ -31,8 +31,9 @@ Ist die Behandlung jeweils zulässig, welche Form braucht die Zustimmung, wo dar
   eines Notariatsakts samt Beratung durch einen Notar (§ 8 Abs 1, § 7 Abs 4). Der IVF-Fonds zahlt weder die Insemination
   (§ 1) noch eine spätere In-vitro-Fertilisation, weil keine in § 4 Abs 1 genannte Sterilität vorliegt.
 * **Verheiratet statt verpartnert** (`mira_anna_verheiratet`): Für zwei verheiratete Frauen nennt der Wortlaut weder die Z 3
-  des § 2 Abs 2 noch die Ausnahme des § 3 Abs 2; das Modell gibt `offen` beziehungsweise `nichtGenannt` aus, nicht
-  „unzulässig“ (siehe `FMedG/Zulaessigkeit.lean`, Befunde).
+  des § 2 Abs 2 noch die Ausnahme des § 3 Abs 2. Ob Z 3 entsprechend gilt, bleibt im Modell eine offene Wertung; solange sie
+  offen ist, ist das Ergebnis `offen`, für den Samen eines Dritten `nichtGenannt` (siehe `FMedG/Zulaessigkeit.lean`,
+  Befunde).
 
 ## Verwendete Normen
 
@@ -56,7 +57,7 @@ open AustrianLawLean.IVFFondsG.Anspruch (Antrag Ergebnis Grund Versuch fondsante
 
 /-- Lena und Tobias nach § 2 FMedG (Ehe, Z 1 bejaht). -/
 def lenaTobiasLage : Lage :=
-  { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := false,
+  { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true,
     andereBehandlungenErfolglos := .ja }
 
 /-- Lena und Tobias: Antrag auf Kostentragung für den ersten Versuch (Beginn 1. 3. 2027). -/
@@ -82,8 +83,7 @@ theorem lena_tobias :
 
 /-- Mira und Anna nach § 2 FMedG (eingetragene Partnerschaft; keine Wertung entschieden). -/
 def miraAnnaLage : Lage :=
-  { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true,
-    zweckZulaessigePid := false }
+  { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true }
 
 /-- Mira und Anna: Antrag auf Kostentragung für eine In-vitro-Fertilisation (beide 1995 geboren, keine Sterilität). -/
 def miraAnnaAntrag : Antrag :=
@@ -95,14 +95,14 @@ def miraAnnaAntrag : Antrag :=
 theorem mira_anna :
     pruefen miraAnnaLage = .zulaessig ∧
     fremdsamen .eingetragenePartnerschaft .zweiFrauen false = .zulaessig ∧
-    ort .samenEinbringen false true = .nurZugelasseneKrankenanstalt ∧
+    ort .samenEinbringen .dritte = .nurZugelasseneKrankenanstalt ∧
     notariatsaktNoetig .eingetragenePartnerschaft true = true ∧ notarBeratungNoetig .eingetragenePartnerschaft true = true ∧
     IVFFondsG.Anspruch.istIvf .samenEinbringen = false ∧
     IVFFondsG.Anspruch.pruefen miraAnnaAntrag = .keinAnspruch .keineGenannteSterilitaet := by
   decide
 
-/-- **Variante, verheiratet:** Z 3 und § 3 Abs 2 nennen die Ehe zweier Frauen nicht; das Modell sagt `offen` und
-    `nichtGenannt`, nicht „unzulässig“. -/
+/-- **Variante, verheiratet:** Z 3 und § 3 Abs 2 nennen die Ehe zweier Frauen nicht; mit offener Wertung
+    `Lage.z3EntsprechendFuerEhe` sagt das Modell `offen` und für den Samen eines Dritten `nichtGenannt`. -/
 theorem mira_anna_verheiratet :
     pruefen { miraAnnaLage with beziehung := .ehe } = .offen ∧
     fremdsamen .ehe .zweiFrauen false = .nichtGenannt := by

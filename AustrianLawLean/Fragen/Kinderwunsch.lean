@@ -35,23 +35,28 @@ theorem frage_fuenfter_versuch :
 
 open FMedG.Zulaessigkeit in
 /-- **Frage:** Wir sind zwei Frauen in eingetragener Partnerschaft und keine von uns ist unfruchtbar. Dürfen wir uns mit dem
-    Samen eines Spenders behandeln lassen? **Antwort:** Ja. § 2 Abs 2 Z 3 FMedG lässt die Behandlung bei einer von zwei
-    Frauen in eingetragener Partnerschaft oder Lebensgemeinschaft ohne weitere Indikation zu, § 3 Abs 2 den Samen eines
-    Dritten. Der IVF-Fonds zahlt aber nur bei einer in § 4 Abs 1 IVF-Fonds-Gesetz genannten Sterilität. -/
+    Samen eines Spenders behandeln lassen? **Antwort:** Ja, wenn auch das Verfahren eingehalten ist. § 2 Abs 2 Z 3 FMedG lässt
+    die Behandlung bei einer von zwei Frauen in eingetragener Partnerschaft oder Lebensgemeinschaft ohne weitere Indikation
+    zu, § 3 Abs 2 den Samen eines Dritten. Dafür braucht es eine zugelassene Krankenanstalt (§ 11), die Beratung durch einen
+    Notar und die Zustimmung als Notariatsakt (§ 7 Abs 4, § 8 Abs 1) sowie die ärztliche Beratung 14 Tage vorher (§ 7 Abs 1).
+    Der IVF-Fonds zahlt aber nur bei einer in § 4 Abs 1 IVF-Fonds-Gesetz genannten Sterilität. -/
 theorem frage_zwei_frauen :
-    pruefen { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true,
-              zweckZulaessigePid := false } = .zulaessig ∧
-    fremdsamen .eingetragenePartnerschaft .zweiFrauen false = .zulaessig := by
+    pruefen { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true } = .zulaessig ∧
+    fremdsamen .eingetragenePartnerschaft .zweiFrauen false = .zulaessig ∧
+    ort .samenEinbringen .dritte = .nurZugelasseneKrankenanstalt ∧
+    FMedG.Verfahren.notariatsaktNoetig .eingetragenePartnerschaft true = true ∧
+    FMedG.Verfahren.notarBeratungNoetig .eingetragenePartnerschaft true = true := by
   decide
 
 open FMedG.Spende in
 /-- **Frage:** Ich bin 31 Jahre alt. Darf ich Eizellen für eine andere Frau spenden? Mein Partner, 35, möchte Samen
-    spenden. Beide stimmen wir schriftlich zu. **Antwort:** Nein für die Eizellen, ja für den Samen. Eizellen für eine
-    dritte Person dürfen nur bis zum vollendeten 30. Lebensjahr entnommen werden (§ 2b Abs 2 FMedG); für Samen verlangt
-    § 13 Abs 1 nur das vollendete 18. Lebensjahr. -/
+    spenden. Beide stimmen wir schriftlich zu. **Antwort:** Nein für die Eizellen; beim Alter ja für den Samen. Eizellen für
+    eine dritte Person dürfen nur bis zum vollendeten 30. Lebensjahr entnommen werden (§ 2b Abs 2 FMedG); für Samen verlangt
+    § 13 Abs 1 nur das vollendete 18. Lebensjahr. Außerdem gelten für die Spende die Überlassung an nur eine Krankenanstalt
+    (§ 14 Abs 1, nicht modelliert), höchstens drei Paare (§ 14 Abs 2) und kein Entgelt über die Barauslagen (§ 16 Abs 1). -/
 theorem frage_spende_alter :
-    spendeZulaessig .eizellen ⟨1995, 6, 1⟩ ⟨2026, 12, 12⟩ true = false ∧
-    spendeZulaessig .samen ⟨1991, 6, 1⟩ ⟨2026, 12, 12⟩ true = true := by
+    spendeZulaessig .eizellen ⟨1995, 6, 1⟩ ⟨2026, 12, 12⟩ ⟨2027, 1, 15⟩ true = false ∧
+    spendeZulaessig .samen ⟨1991, 6, 1⟩ ⟨2026, 12, 12⟩ ⟨2027, 1, 15⟩ true = true := by
   decide
 
 open FMedG.Spende in

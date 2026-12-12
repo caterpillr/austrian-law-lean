@@ -49,8 +49,12 @@ Zitate:
   Eizellen (ausnahmslos) ist nach geltender Rechtslage unzulässig, wenn dafür keine medizinische Indikation iSd §2b Abs1
   zweiter Halbsatz FMedG vorliegt.“ Und: „Das ausnahmslose Verbot der Methode der medizinisch nicht indizierten
   Eizellentnahme und -aufbewahrung ist jedoch […] zur Erreichung solcher Ziele nicht erforderlich“. Der Wortlaut des Abs 1
-  ist als Erlaubnis gefasst („dürfen auch […] wenn“); dass er die Entnahme ohne Indikation verbietet, sagt der VfGH
-  (`vorsorge_vor_april_2027`). Der VfGH nennt außerdem den Zweck des Abs 2: „um einerseits die Entscheidungsfähigkeit der
+  ist als Erlaubnis gefasst („dürfen auch […] wenn“); dass er die Entnahme von **Eizellen** ohne Indikation verbietet, sagt
+  der VfGH (`vorsorge_vor_april_2027`). Für Samen, Hoden- und Eierstockgewebe sagt der Rechtssatz das nicht; das Modell liest
+  Abs 1 für sie ebenso als Verbot (Umkehrschluss aus „dürfen auch […] wenn“, **Lesart**). Zum Umfang der Aufhebung: „Die
+  Formulierung der Bestimmung des §2b Abs1 FMedG lässt es im vorliegenden Kontext nicht zu, bei der Abgrenzung des
+  Aufhebungsumfanges zwischen der Entnahme und Aufbewahrung von Eizellen und Eierstockgewebe einerseits und der Entnahme und
+  Aufbewahrung von Samen und Hodengewebe andererseits zu differenzieren.“ Aufgehoben ist also der ganze Abs 1. Der VfGH nennt außerdem den Zweck des Abs 2: „um einerseits die Entscheidungsfähigkeit der
   Spenderin und andererseits die Erfolgsaussichten einer In-vitro-Fertilisation mit den gespendeten Eizellen zu wahren“.
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2b"`, `"FMedG §14"`, `"FMedG §20"` (Justiz): kein Treffer;
   `"FortpflanzungsmedizinG"` (VfGH): G52/2024 nennt §§ 2b Abs 1, 3, 17; G230/2021 und G8/2016 nennen §§ 14 und 20 nur als
@@ -58,7 +62,7 @@ Zitate:
 
 ## Spannungen
 
-### Ab 1. April 2027 verbietet § 2b das „Social Egg Freezing“ nicht mehr
+### Der VfGH liest die Erlaubnis des § 2b Abs 1 als ausnahmsloses Verbot der Eizellentnahme ohne Indikation und hebt ihn mit Ablauf des 31. März 2027 auf
 **Art:** Höchstgericht
 
 **Wortlaut:** § 2b Abs 1 FMedG (bis 31. 3. 2027): „Samen, Eizellen sowie Hoden- und Eierstockgewebe dürfen auch für eine
@@ -71,7 +75,8 @@ kann.“ (`NOR40168513`); ab 1. 4. 2027: „(Anm.: Abs. 1 aufgehoben durch VfGH,
 Halbsatz FMedG vorliegt.“ und „Aufhebung des §2b Abs1 FMedG idF BGBl I 35/2015. Fristsetzung: Inkrafttreten der Aufhebung
 mit Ablauf des 31.03.2027.“
 
-**Modell:** Bis 31. 3. 2027 liest das Modell Abs 1 wie der VfGH als Verbot ohne Indikation (`Vorsorge.unzulaessig`), ab
+**Modell:** Bis 31. 3. 2027 liest das Modell Abs 1 wie der VfGH als Verbot ohne Indikation (`Vorsorge.unzulaessig`; für
+Samen und Gewebe als Lesart), ab
 1. 4. 2027 gibt es `Vorsorge.keineSchrankeIn2b` aus: § 2b begrenzt die Entnahme dann nicht mehr; ob ein anderes oder ein neues
 Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_2026_ne_2027`.
 
@@ -80,9 +85,10 @@ Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_20
 * **Ein Tag Unterschied** (`vorsorge_2026_ne_2027`): Ohne medizinische Indikation ist die Entnahme am 31. 3. 2027 noch
   unzulässig, am 1. 4. 2027 begrenzt sie § 2b nicht mehr; bei bejahter Indikation ist sie an beiden Tagen ohne Schranke aus
   § 2b (vorher `zulaessig`, nachher `keineSchrankeIn2b`).
-* **Altersgrenze nur für Eizellen** (`altersgrenze_nur_eizellen`): Eine Spenderin von Eizellen muss bei der Entnahme 18 bis
-  29 Jahre alt sein (§ 2b Abs 2), ein Spender von Samen nur volljährig (§ 13 Abs 1); mit 35 Jahren darf ein Mann Samen
-  spenden, eine Frau keine Eizellen.
+* **Altersgrenze nur für Eizellen** (`altersgrenze_nur_eizellen`, `samenspender_grenze`): Eine Spenderin von Eizellen muss
+  bei der Entnahme 18 bis 29 Jahre alt sein (§ 2b Abs 2; „29“ nach der Lesart zum 30. Geburtstag unten), ein Spender von Samen
+  nur das 18. Lebensjahr vollendet haben (§ 13 Abs 1; das Modell prüft das am Tag der Verwendung, **Lesart** nach „dürfen
+  … nur verwendet werden, wenn“); mit 35 Jahren darf ein Mann Samen spenden, eine Frau keine Eizellen.
 * **Grenzen beidseitig** (`spenderin_grenzen`, `kind_auskunft_grenze`, `drei_paare_grenze`, `barauslagen_grenze`): Die
   Entnahme bei einer Spenderin ist ab dem 18. Geburtstag zulässig, am Tag davor nicht; am Tag vor dem 30. Geburtstag noch, am
   30. Geburtstag nicht mehr (Konvention: vollendet mit dem Anfang des Geburtstags; dass „bis zum vollendeten 30. Lebensjahr“
@@ -101,6 +107,7 @@ Gesetz es tut, sagt das Modell nicht. Der Unterschied an einem Tag: `vorsorge_20
   § 15 (Aufzeichnungen über Spender, 30 Jahre), § 16 Abs 2 (Vermittlungs- und Werbeverbot), § 17 Abs 2 (Zustimmung zur
   Überlassung), § 18 bis § 21, § 20 Abs 2 Satz 2 (Auskunft an die Eltern in Ausnahmefällen).
 * §§ 23 bis 25 (Strafen für Ärzte und Krankenanstalten, Versuch, Verfall); von § 22 nur der Strafrahmen.
+* Ob § 2b Abs 1 auf Fälle, die vor dem 1. 4. 2027 verwirklicht wurden, weiter anzuwenden ist (Art 140 Abs 7 B-VG, Anlassfall).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,7 +138,8 @@ def abs1Gilt (d : Datum) : Bool := Datum.le d ⟨2027, 3, 31⟩
 inductive Vorsorge where
   /-- Bis 31. 3. 2027: medizinische Indikation nach § 2b Abs 1 gegeben. -/
   | zulaessig
-  /-- Bis 31. 3. 2027: keine Indikation; nach VfGH G52/2024 unzulässig. -/
+  /-- Bis 31. 3. 2027: keine Indikation; für Eizellen nach VfGH G52/2024 unzulässig, für Samen und Gewebe nach dem
+      Umkehrschluss aus dem Wortlaut (**Lesart**). -/
   | unzulaessig
   /-- Bis 31. 3. 2027: Die Indikation ist offen und entscheidet das Ergebnis. -/
   | offen
@@ -149,8 +157,9 @@ def vorsorge (l : VorsorgeLage) : Vorsorge :=
     | .nein => .unzulaessig
     | .offen => .offen
 
-/-- **Rechtsprechungssatz (VfGH G52/2024):** Bis 31. 3. 2027 ist die Entnahme ohne medizinische Indikation unzulässig. Der
-    Wortlaut ist als Erlaubnis gefasst; das Verbot liest der VfGH aus ihm („ausnahmslos“). -/
+/-- **Rechtsprechungssatz (VfGH G52/2024), für Eizellen:** Bis 31. 3. 2027 ist die Entnahme ohne medizinische Indikation
+    unzulässig. Der Wortlaut ist als Erlaubnis gefasst; das Verbot liest der VfGH aus ihm („ausnahmslos“). Für Samen, Hoden-
+    und Eierstockgewebe gilt der Satz im Modell ebenso, dort als **Lesart**. Ausgewiesen: Die Lesart steckt in `vorsorge`. -/
 theorem vorsorge_vor_april_2027 (l : VorsorgeLage) (hd : abs1Gilt l.entnahme = true) (h : l.ernsteGefahr = .nein) :
     vorsorge l = .unzulaessig := by
   simp [vorsorge, hd, h]
@@ -228,10 +237,11 @@ inductive Keimzelle where
   | eizellen
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 1 (18. Lebensjahr vollendet, schriftliche Zustimmung zur Verwendung und zur Auskunft nach § 20) und für Eizellen
-    zusätzlich § 2b Abs 2 (Alter bei der Entnahme). -/
-def spendeZulaessig (k : Keimzelle) (geburt entnahme : Datum) (schriftlichZugestimmt : Bool) : Bool :=
-  schriftlichZugestimmt && Datum.vollendetAmAnfang geburt entnahme 18 &&
+/-- § 13 Abs 1 (18. Lebensjahr vollendet, schriftliche Zustimmung zur Verwendung und zur Auskunft nach § 20; das Alter am
+    Tag der Verwendung, **Lesart** nach „dürfen … nur verwendet werden, wenn“) und für Eizellen zusätzlich § 2b Abs 2 (Alter
+    bei der Entnahme). -/
+def spendeZulaessig (k : Keimzelle) (geburt entnahme verwendung : Datum) (schriftlichZugestimmt : Bool) : Bool :=
+  schriftlichZugestimmt && Datum.vollendetAmAnfang geburt verwendung 18 &&
     (k != .eizellen || spenderinAlterPasst geburt entnahme)
 
 /-- **Satz (Grenzen des § 2b Abs 2, beidseitig):** Geboren am 1. 7. 2000: Entnahme am 30. 6. 2018 nicht, am 1. 7. 2018 schon;
@@ -244,18 +254,25 @@ theorem spenderin_grenzen :
 /-- **Satz (Altersgrenze nur für Eizellen):** Geboren am 1. 1. 1991, Entnahme am 1. 6. 2026 (35 Jahre), schriftlich
     zugestimmt: Samen ja, Eizellen nein. -/
 theorem altersgrenze_nur_eizellen :
-    spendeZulaessig .samen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ true = true ∧
-    spendeZulaessig .eizellen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ true = false := by
+    spendeZulaessig .samen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = true ∧
+    spendeZulaessig .eizellen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1⟩ true = false := by
   decide
 
-/-- **Satz (alle Fälle):** Ohne schriftliche Zustimmung ist keine Spende zulässig, in jedem Alter. -/
-theorem ohne_zustimmung_nie (k : Keimzelle) (g e : Datum) : spendeZulaessig k g e false = false := by
+/-- **Satz (Grenze des § 13 Abs 1 für Samen, beidseitig):** Geboren am 1. 7. 2008: Verwendung am 30. 6. 2026 nicht, am
+    1. 7. 2026 schon. -/
+theorem samenspender_grenze :
+    spendeZulaessig .samen ⟨2008, 7, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 6, 30⟩ true = false ∧
+    spendeZulaessig .samen ⟨2008, 7, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 7, 1⟩ true = true := by
+  decide
+
+/-- **Satz (alle Fälle):** Ohne schriftliche Zustimmung ist keine Spende zulässig, in jedem Alter. Ausgewiesen. -/
+theorem ohne_zustimmung_nie (k : Keimzelle) (g e v : Datum) : spendeZulaessig k g e v false = false := by
   simp [spendeZulaessig]
 
 /-- **Satz (alle Fälle):** Ist eine Spende von Eizellen zulässig, ist auch eine Spende von Samen derselben Person am selben
     Tag zulässig (die Voraussetzungen für Samen sind eine Teilmenge). -/
-theorem eizellen_strenger (g e : Datum) (z : Bool) (h : spendeZulaessig .eizellen g e z = true) :
-    spendeZulaessig .samen g e z = true := by
+theorem eizellen_strenger (g e v : Datum) (z : Bool) (h : spendeZulaessig .eizellen g e v z = true) :
+    spendeZulaessig .samen g e v z = true := by
   simp only [spendeZulaessig, Bool.and_eq_true] at h ⊢
   exact ⟨h.1, by simp⟩
 
@@ -326,7 +343,7 @@ theorem embryonen_zehn_jahre :
     aufbewahrungZulaessig .keimzellenOderGewebe ⟨2017, 2, 1⟩ ⟨2047, 2, 2⟩ false = true := by
   decide
 
-/-- **Satz (alle Fälle):** Nach Widerruf oder Tod ist keine Aufbewahrung zulässig. -/
+/-- **Satz (alle Fälle):** Nach Widerruf oder Tod ist keine Aufbewahrung zulässig. Ausgewiesen. -/
 theorem nach_widerruf_nie (a : Aufbewahrt) (b s : Datum) : aufbewahrungZulaessig a b s true = false := rfl
 
 /-- § 20 Abs 2 Satz 1: Einsicht und Auskunft für das Kind „nach Vollendung des 14. Lebensjahres“ (Konvention

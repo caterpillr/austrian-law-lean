@@ -43,8 +43,11 @@ Modell.
 * **Zwei Frauen brauchen stets den Notariatsakt** (`zwei_frauen_notariatsakt`): Weil zwei Frauen den Samen einer dritten
   Person verwenden müssen, verlangt § 8 Abs 1 Satz 2 bei ihnen immer den Notariatsakt, auch in eingetragener Partnerschaft.
 * **Vierzehn Tage, beidseitig** (`beratung_frist_grenze`, `beratung_frueher_genuegt`): Eine Beratung genau 14 Tage vor dem
-  Eingriff genügt, 13 Tage nicht; jede frühere Beratung genügt auch. Das Gesetz sagt „spätestens 14 Tage vor“; das Modell zählt
-  ganze Kalendertage zwischen den beiden Daten (**Lesart**: kein Wochenend- oder Feiertagsaufschub).
+  Beginn genügt, 13 Tage nicht; jede frühere Beratung genügt auch. Das Gesetz sagt „spätestens 14 Tage vor einer medizinisch
+  unterstützten Fortpflanzung“; das Modell zählt ganze Kalendertage bis zum Beginn der ersten Methode nach § 1 Abs 2
+  (**Lesart** für den Bezugspunkt und die Zählung: kein Wochenend- oder Feiertagsaufschub).
+* **Die ältere Zustimmung zählt** (`aeltere_zustimmung_zaehlt`): § 8 Abs 5 verlangt, dass die Zustimmung „beider“ nicht älter
+  als zwei Jahre ist; ist nur die Erklärung eines Partners zu alt, ist das ein Mangel.
 * **Zwei Jahre, Schalttag** (`zustimmung_zwei_jahre_grenze`, `zustimmung_schalttag`): Eine Zustimmung vom 15. 3. 2025 trägt
   ein Einbringen bis einschließlich 15. 3. 2027, am 16. 3. 2027 nicht mehr. Eine Zustimmung vom 29. 2. 2024 trägt bis
   28. 2. 2026. Das Ende rechnet das Modell nach § 902 Abs 2 ABGB (`Grundlagen.Datum.plusJahre`, Klemmregel); dass „nicht
@@ -70,8 +73,9 @@ open AustrianLawLean.FMedG.Zulaessigkeit (Beziehung Paarung fremdsamen)
 
 /-! ## Beratung (§ 7) -/
 
-/-- § 7 Abs 1: Die ärztliche Beratung liegt spätestens 14 Tage vor dem Eingriff (**Lesart**: mindestens 14 Kalendertage
-    zwischen den Daten, über die Tageszählung `Grundlagen.Datum.toTag`; sinnvoll für Daten ab 2000). -/
+/-- § 7 Abs 1: Die ärztliche Beratung liegt spätestens 14 Tage vor der medizinisch unterstützten Fortpflanzung
+    (**Lesart**: mindestens 14 Kalendertage bis zum Beginn der ersten Methode nach § 1 Abs 2, über die Tageszählung
+    `Grundlagen.Datum.toTag`; sinnvoll für Daten ab 2000). -/
 def beratungRechtzeitig (beratung eingriff : Datum) : Bool :=
   decide (Datum.toTag beratung + 14 ≤ Datum.toTag eingriff)
 
@@ -122,13 +126,19 @@ structure Ablauf where
   notarBeratung : Bool
   /-- § 8 Abs 1 Satz 2: Zustimmung in Form eines Notariatsakts. -/
   notariatsakt : Bool
-  /-- Tag der Zustimmung (der jüngeren der beiden Erklärungen, wenn sie nicht am selben Tag abgegeben wurden). -/
-  zustimmung : Datum
+  /-- Tag der Zustimmungserklärung des einen Partners (§ 8 Abs 5: „Die Zustimmung beider“). -/
+  zustimmungErster : Datum
+  /-- Tag der Zustimmungserklärung des anderen Partners. -/
+  zustimmungZweiter : Datum
   /-- § 8 Abs 3: Inhalt der Erklärung. -/
   erklaerung : Erklaerung
   /-- § 8 Abs 4: Ein Partner hat vor dem Einbringen widerrufen. -/
   widerrufen : Bool
-  /-- Tag des Einbringens (zugleich Tag des Eingriffs für § 7 Abs 1). -/
+  /-- § 7 Abs 1: Beginn der medizinisch unterstützten Fortpflanzung, die erste Methode nach § 1 Abs 2 (bei der
+      In-vitro-Fertilisation die Vereinigung außerhalb des Körpers, bei der Insemination das Einbringen). Dass dieser Tag
+      der Bezugspunkt der 14 Tage ist (und nicht das Einbringen oder die Entnahme), ist **Lesart**. -/
+  beginn : Datum
+  /-- § 8 Abs 4 und 5: Tag des Einbringens in den Körper der Frau. -/
   einbringen : Datum
   deriving DecidableEq, Repr
 
@@ -142,7 +152,7 @@ inductive Mangel where
   | formFehlt
   /-- § 8 Abs 3: Inhalt unvollständig. -/
   | inhaltFehlt
-  /-- § 8 Abs 5: Zustimmung älter als zwei Jahre. -/
+  /-- § 8 Abs 5: Die Zustimmung eines Partners ist älter als zwei Jahre. -/
   | zustimmungZuAlt
   /-- § 8 Abs 4: Zustimmung widerrufen. -/
   | widerrufen
@@ -151,11 +161,12 @@ inductive Mangel where
 /-- §§ 7, 8: die Liste der Mängel in den modellierten Punkten (leer heißt: keiner dieser Mängel; der Verzicht auf die
     Aufklärung wird nicht gelesen, § 7 Abs 1 letzter Satz). -/
 def maengel (a : Ablauf) : List Mangel :=
-  (if beratungRechtzeitig a.aerztlicheBeratung a.einbringen then [] else [.beratungZuSpaet]) ++
+  (if beratungRechtzeitig a.aerztlicheBeratung a.beginn then [] else [.beratungZuSpaet]) ++
   (if notarBeratungNoetig a.beziehung a.keimzellenDritter && !a.notarBeratung then [.notarBeratungFehlt] else []) ++
   (if notariatsaktNoetig a.beziehung a.keimzellenDritter && !a.notariatsakt then [.formFehlt] else []) ++
   (if erklaerungVollstaendig a.erklaerung a.keimzellenDritter then [] else [.inhaltFehlt]) ++
-  (if zustimmungAktuell a.zustimmung a.einbringen then [] else [.zustimmungZuAlt]) ++
+  (if zustimmungAktuell a.zustimmungErster a.einbringen && zustimmungAktuell a.zustimmungZweiter a.einbringen then []
+    else [.zustimmungZuAlt]) ++
   (if a.widerrufen then [.widerrufen] else [])
 
 /-! ## Sätze -/
@@ -176,7 +187,8 @@ theorem form_und_notar_ehe_lebensgemeinschaft (k : Bool) :
 
 /-- **Satz (zwei Frauen):** Ist für zwei Frauen der Samen eines Dritten nach § 3 Abs 2 zulässig (eingetragene Partnerschaft
     oder Lebensgemeinschaft) und wird er daher verwendet, braucht die Zustimmung stets die Form eines Notariatsakts und es
-    braucht stets die Beratung durch einen Notar. -/
+    braucht stets die Beratung durch einen Notar. Teilweise ausgewiesen: Der Notariatsakt folgt schon aus den Keimzellen
+    Dritter, die Notarberatung aus der Beziehung. -/
 theorem zwei_frauen_notariatsakt (b : Beziehung) (s : Bool)
     (h : fremdsamen b .zweiFrauen s = .zulaessig) :
     notariatsaktNoetig b true = true ∧ notarBeratungNoetig b true = true := by
@@ -225,22 +237,38 @@ def muster : Ablauf where
   verzichtErklaert := false
   notarBeratung := true
   notariatsakt := true
-  zustimmung := ⟨2027, 2, 1⟩
+  zustimmungErster := ⟨2027, 2, 1⟩
+  zustimmungZweiter := ⟨2027, 2, 3⟩
   erklaerung := { ausdruecklicheZustimmung := true, zustimmungDritte := true, personalien := true, zeitraum := true }
   widerrufen := false
+  beginn := ⟨2027, 3, 18⟩
   einbringen := ⟨2027, 3, 20⟩
 
 /-- Nicht-Leerheit: der Musterablauf hat keinen Mangel; jeder Mangel wird an einer Abwandlung erreicht. -/
 theorem maengel_beispiele :
     maengel muster = [] ∧
-    maengel { muster with aerztlicheBeratung := ⟨2027, 3, 10⟩ } = [.beratungZuSpaet] ∧
+    maengel { muster with aerztlicheBeratung := ⟨2027, 3, 5⟩ } = [.beratungZuSpaet] ∧
+    maengel { muster with aerztlicheBeratung := ⟨2027, 3, 4⟩ } = [] ∧
     maengel { muster with notarBeratung := false } = [.notarBeratungFehlt] ∧
     maengel { muster with notariatsakt := false } = [.formFehlt] ∧
     maengel { muster with erklaerung := { muster.erklaerung with zustimmungDritte := false } } = [.inhaltFehlt] ∧
-    maengel { muster with zustimmung := ⟨2025, 3, 19⟩ } = [.zustimmungZuAlt] ∧
+    maengel { muster with erklaerung := { muster.erklaerung with ausdruecklicheZustimmung := false } } = [.inhaltFehlt] ∧
+    maengel { muster with erklaerung := { muster.erklaerung with personalien := false } } = [.inhaltFehlt] ∧
+    maengel { muster with erklaerung := { muster.erklaerung with zeitraum := false } } = [.inhaltFehlt] ∧
+    maengel { muster with zustimmungErster := ⟨2025, 3, 19⟩ } = [.zustimmungZuAlt] ∧
+    maengel { muster with zustimmungZweiter := ⟨2025, 3, 19⟩ } = [.zustimmungZuAlt] ∧
     maengel { muster with widerrufen := true } = [.widerrufen] ∧
     maengel { muster with keimzellenDritter := false, notarBeratung := false, notariatsakt := false,
                           erklaerung := { muster.erklaerung with zustimmungDritte := false } } = [] := by
+  decide
+
+/-- **Satz (Zustimmung beider, § 8 Abs 5):** Maßgeblich ist jede der beiden Erklärungen, also die ältere: Erklärungen vom
+    1. 3. 2025 und 1. 3. 2026, Einbringen am 1. 6. 2027: Die jüngere wäre noch aktuell, die ältere nicht; das ist ein Mangel. -/
+theorem aeltere_zustimmung_zaehlt :
+    zustimmungAktuell ⟨2026, 3, 1⟩ ⟨2027, 6, 1⟩ = true ∧
+    Mangel.zustimmungZuAlt ∈ maengel { muster with
+      zustimmungErster := ⟨2025, 3, 1⟩, zustimmungZweiter := ⟨2026, 3, 1⟩, aerztlicheBeratung := ⟨2027, 5, 1⟩,
+      beginn := ⟨2027, 5, 30⟩, einbringen := ⟨2027, 6, 1⟩ } := by
   decide
 
 end AustrianLawLean.FMedG.Verfahren

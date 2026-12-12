@@ -5,7 +5,8 @@ import AustrianLawLean.FMedG.Zulaessigkeit
 
 Fassung: RIS, geltende Fassung am 12. Dezember 2026 (IVF-Fonds-Gesetz, BGBl. I Nr. 180/1999, zuletzt geändert durch
 BGBl. I Nr. 129/2021; Gesetzesnummer 10005158). § 1 (`NOR12057329`), § 1a (`NOR40168411`), § 2 (`NOR40168412`), § 4
-(`NOR40235176`), § 5b (`NOR40115351`). Zum Vergleich § 4 in der Fassung vom 18. 11. 2003 (`NOR12057332`, historisch).
+(`NOR40235176`), § 5b (`NOR40115351`). Zum Vergleich § 4 in den Fassungen vom 18. 11. 2003 (`NOR12057332`) und vom
+1. 6. 2004 (`NOR40051549`, beide historisch).
 Quelle: RIS, CC BY 4.0.
 
 Zitate:
@@ -57,11 +58,13 @@ Zitate:
 * **OGH RS0102743** (10ObS172/03x; 10ObS58/03g; 9Ob56/12v, `ECLI:AT:OGH0002:2003:RS0102743`, Normen: „IVF-Fonds-Gesetz §4
   Abs1 Z2; IVF-Fonds-Gesetz §6“): „§ 4 Abs 1 Z 2 IVF-Fonds-Gesetz ist daher so zu verstehen, dass bei zumindest einem der
   beiden Partner die genannte Leistungszuständigkeit vorliegen muss.“ Der Rechtssatz betrifft die Fassung von 2003 (Zitat
-  oben, ohne Angabe, für wen die Leistungszuständigkeit vorliegen muss). Seit BGBl. I Nr. 3/2010 verlangt § 4 Abs 4 Z 2 sie
-  „sowohl für die Frau als auch den Mann“ (Fassung vom 29. 1. 2013, `NOR40115347`, gleichlautend mit der geltenden). Das
-  Modell folgt dem geltenden Wortlaut; die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben
-  (`fassung2003_weicht_ab`). Ob 9Ob56/12v (29. 1. 2013) den Rechtssatz auf die neue Fassung angewandt hat, sagt der Rechtssatz
-  nicht; der Entscheidungstext ist nicht gelesen (offener Punkt).
+  oben, ohne Angabe, für wen die Leistungszuständigkeit vorliegen muss). Schon die Fassung vom 1. 6. 2004 (`NOR40051549`)
+  verlangt in § 4 Abs 4 Z 2 die Leistungszuständigkeit „sowohl für die Frau als auch den Mann“; zwischen den Fassungen von
+  2003 und 2004 liegt nach § 0 nur die IVF-Fonds-Gesetz-Novelle 2004 (BGBl. I Nr. 42/2004). Der Rechtssatz nennt als dritte
+  Entscheidung 9Ob56/12v (29. 1. 2013), also rund neun Jahre nach dieser Änderung. Das Modell folgt dem geltenden Wortlaut;
+  die Rechnung des Rechtssatzes steht als `leistungszustaendigFassung2003` daneben (`fassung2003_weicht_ab`). Ob 9Ob56/12v
+  den Rechtssatz auf die neue Fassung angewandt hat (dann wäre es eine Spannung), sagt der Rechtssatz nicht; der
+  Entscheidungstext ist nicht gelesen (offener Punkt).
 * **VwGH Ro 2025/13/0034** (29. 1. 2026, `ECLI:AT:VWGH:2026:RO2025130034.J03`, Normen: „EStG 1988 §34 Abs3; FMedG 1992“):
   „Als außergewöhnliche Belastungen sind daher Kosten für eine künstliche Befruchtung nur dann zu berücksichtigen, wenn die
   aufwandsbegründende Behandlung im Wesentlichen im Einklang mit dem FMedG steht.“ (`belastung_ausgeschlossen_wenn_unzulaessig`).
@@ -92,8 +95,9 @@ Zitate:
   zehn Cent teilbar sind, ist der Fondsanteil genau 70 %. Wie auf ganze Cent gerundet wird, sagt § 2 Abs 2 nicht; das Modell
   rundet den Fondsanteil ab (**Lesart**).
 * **Meldung binnen drei Monaten** (`meldung_grenze`): Ergebnis am 15. 1. 2027 bekannt, Meldung am 15. 4. 2027 rechtzeitig, am
-  16. 4. 2027 nicht; dann fordert der Fonds zurück (§ 5b Abs 2). Ab welchem Tag die drei Monate laufen, sagt § 5b nicht;
-  das Modell nimmt den Tag des Ergebnisses (**Lesart**).
+  16. 4. 2027 nicht. Ab welchem Tag die drei Monate laufen, sagt § 5b nicht; das Modell nimmt den Tag des Ergebnisses
+  (**Lesart**). § 5b Abs 2 knüpft die Rückforderung an „Unterbleibt die Meldung“; dass eine verspätete Meldung als
+  unterblieben gilt, ist ebenfalls **Lesart**.
 
 ## Nicht modelliert
 
@@ -102,7 +106,12 @@ Zitate:
 * § 4 Abs 4a im Einzelnen: Das Modell nimmt je Partner als Tatsache, ob er zu einer der Gruppen der Z 1 bis 7 gehört, und
   verlangt das für beide Partner (**Lesart** nach § 4 Abs 6: „für beide Partner des Paares“).
 * § 4 Abs 4 Z 2 für zwei Frauen: Der Wortlaut nennt „die Frau“ und „den Mann“; das Modell verlangt die
-  Leistungszuständigkeit für beide Partnerinnen (**Analogie**, kein Beleg gefunden).
+  Leistungszuständigkeit für beide Partnerinnen (**Analogie**, kein Beleg gefunden). Ebenso § 4 Abs 4 Z 1: Er nennt „der Mann
+  bzw. die eingetragene Partnerin oder Lebensgefährtin“, nicht die Ehefrau; das Modell wendet die 50 Jahre auch auf sie an
+  (**Analogie**).
+* Bei zwei Frauen: bei welcher von beiden eine Sterilität nach § 4 Abs 1 Z 1 („der Frau“) vorliegen muss. Das Modell lässt jede
+  der beiden genügen (**Lesart**) und lässt die Sterilität „des Mannes“ (Z 2) bei zwei Frauen nicht gelten
+  (`Sterilitaet.genanntFuer`).
 * Die Arten der Leistungszuständigkeit (lit a bis d) einzeln: im Modell eine Tatsache je Partner.
 
 Keine Rechtsauskunft. Siehe README.
@@ -258,9 +267,10 @@ inductive Sterilitaet where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 1: in der Liste genannt. -/
-def Sterilitaet.genannt : Sterilitaet → Bool
+/-- § 4 Abs 1: in der Liste genannt und zur Paarung passend (Sterilität „des Mannes“ nur, wenn ein Mann zum Paar gehört). -/
+def Sterilitaet.genanntFuer (p : Paarung) : Sterilitaet → Bool
   | .andere => false
+  | .mann => p == .frauUndMann
   | _ => true
 
 /-- Die Tatsachen eines Antrags auf Kostentragung für den nächsten Versuch. -/
@@ -314,7 +324,8 @@ inductive Ergebnis where
 /-- § 4 Abs 4 Z 1: Die Frau hat bei Beginn das 40. Lebensjahr noch nicht vollendet. -/
 def frauJungGenug (a : Antrag) : Bool := !Datum.vollendetAmAnfang a.geburtFrau a.beginn 40
 
-/-- § 4 Abs 4 Z 1: Der Mann oder die Partnerin hat bei Beginn das 50. Lebensjahr noch nicht vollendet. -/
+/-- § 4 Abs 4 Z 1: Der Mann oder die Partnerin hat bei Beginn das 50. Lebensjahr noch nicht vollendet (für die Ehefrau der
+    Frau **Analogie**: der Wortlaut nennt „die eingetragene Partnerin oder Lebensgefährtin“). -/
 def partnerJungGenug (a : Antrag) : Bool := !Datum.vollendetAmAnfang a.geburtPartner a.beginn 50
 
 /-- § 4 Abs 4 Z 2 (geltender Wortlaut): „sowohl für die Frau als auch den Mann“. -/
@@ -326,7 +337,7 @@ def leistungszustaendigFassung2003 (a : Antrag) : Bool := a.leistungFrau || a.le
 
 /-- § 4 IVF-Fonds-Gesetz: die Voraussetzungen der Abs 1 bis 5 in ihrer Reihenfolge. -/
 def pruefen (a : Antrag) : Ergebnis :=
-  if !a.sterilitaet.any Sterilitaet.genannt then .keinAnspruch .keineGenannteSterilitaet
+  if !a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) then .keinAnspruch .keineGenannteSterilitaet
   else if a.gewuenschteFolge then .keinAnspruch .gewuenschteSterilitaet
   else if !versuchGedeckt a.bisher then .keinAnspruch .versucheVerbraucht
   else if !frauJungGenug a then .keinAnspruch .frauZuAlt
@@ -383,27 +394,28 @@ theorem alter_partner_grenze :
   decide
 
 /-- **Satz (Indikation, alle Anträge):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen Anspruch, wie immer die
-    übrigen Tatsachen liegen. -/
-theorem ohne_genannte_sterilitaet_nie (a : Antrag) (h : a.sterilitaet.any Sterilitaet.genannt = false) :
+    übrigen Tatsachen liegen. Ausgewiesen. -/
+theorem ohne_genannte_sterilitaet_nie (a : Antrag) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
     pruefen a = .keinAnspruch .keineGenannteSterilitaet := by
   simp [pruefen, h]
 
-/-- **Satz (zwei Frauen):** Zwei Frauen ohne festgestellte Sterilität (oder nur mit einer nicht genannten Ursache) haben keinen
-    Anspruch, auch wenn sonst alles erfüllt ist. -/
+/-- **Satz (zwei Frauen):** Zwei Frauen ohne festgestellte Sterilität (oder nur mit einer nicht genannten oder nicht
+    passenden Ursache) haben keinen Anspruch, auch wenn sonst alles erfüllt ist. -/
 theorem zwei_frauen_ohne_sterilitaet :
     pruefen { muster with paarung := .zweiFrauen, sterilitaet := [] } = .keinAnspruch .keineGenannteSterilitaet ∧
     pruefen { muster with paarung := .zweiFrauen, sterilitaet := [.andere] } =
       .keinAnspruch .keineGenannteSterilitaet ∧
+    pruefen { muster with paarung := .zweiFrauen, sterilitaet := [.mann] } = .keinAnspruch .keineGenannteSterilitaet ∧
     pruefen { muster with paarung := .zweiFrauen, sterilitaet := [.endometriose] } = .anspruch := by
   decide
 
 /-- **Satz (alle Anträge):** Besteht ein Anspruch, liegen Leistungszuständigkeit für beide Partner und eine genannte
     Sterilität vor, und die Frau hat das 40. Lebensjahr bei Beginn nicht vollendet. -/
 theorem anspruch_voraussetzungen (a : Antrag) (h : pruefen a = .anspruch) :
-    a.leistungFrau = true ∧ a.leistungPartner = true ∧ a.sterilitaet.any Sterilitaet.genannt = true ∧
+    a.leistungFrau = true ∧ a.leistungPartner = true ∧ a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = true ∧
     Datum.vollendetAmAnfang a.geburtFrau a.beginn 40 = false := by
   unfold pruefen at h
-  cases h1 : a.sterilitaet.any Sterilitaet.genannt <;> cases h2 : a.gewuenschteFolge <;>
+  cases h1 : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) <;> cases h2 : a.gewuenschteFolge <;>
     cases h3 : versuchGedeckt a.bisher <;> cases h4 : frauJungGenug a <;> cases h5 : partnerJungGenug a <;>
     cases h6 : leistungszustaendig a <;> simp_all [leistungszustaendig, frauJungGenug] <;>
     (split at h <;> simp_all) <;> (split at h <;> simp_all) <;> (split at h <;> simp_all)
@@ -448,7 +460,8 @@ def belastungAusgeschlossenFestgestellt (imEinklangMitFMedG : Wertung) : Bool :=
 /-- **Rechtsprechungssatz (VwGH Ro 2025/13/0034), Anwendung:** Eizellen einer dritten Person für eine Frau, die bei
     Behandlungsbeginn das 45. Lebensjahr vollendet hat, sind nach § 3 Abs 3 FMedG unzulässig; wer daraus den fehlenden Einklang
     mit dem FMedG ableitet (Wertung `nein`, Annahme des Beispiels), kann die Kosten nicht als außergewöhnliche Belastung
-    berücksichtigen. Bei offener Wertung steht nichts fest. -/
+    berücksichtigen. Bei offener Wertung steht nichts fest. Ausgewiesen: zwei getrennte Auswertungen; dass aus der
+    Unzulässigkeit der fehlende Einklang folgt, ist die Annahme des Beispiels, nicht bewiesen. -/
 theorem belastung_ausgeschlossen_wenn_unzulaessig :
     FMedG.Zulaessigkeit.eizellenDritterZulaessig false ⟨1980, 5, 1⟩ ⟨2026, 6, 1⟩ = false ∧
     belastungAusgeschlossenFestgestellt .nein = true ∧

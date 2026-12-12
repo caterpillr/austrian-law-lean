@@ -65,29 +65,41 @@ Zitate:
   Fortpflanzung mittels Samenspende“. Die heutige Fassung von § 2 Abs 2 Z 3 und § 3 Abs 2 stammt aus dem
   Fortpflanzungsmedizinrechts-Änderungsgesetz 2015 (BGBl. I Nr. 35/2015, § 26 Abs 2 FMedG). Quelle für die Geschichte, kein
   eigener Satz.
+* **VfGH G14/10 ua** (2. 10. 2012, `ECLI:AT:VFGH:2012:G14.2010`, Rechtssatz, zu § 2 Abs 2 in der Fassung BGBl. I Nr. 135/2009,
+  dessen Z 1 und Z 2 gleich lauteten): „Jede medizinisch unterstützte Fortpflanzung gemäß §2 Abs2 FMedG unterliegt einer
+  allgemeinen Zulässigkeitsvoraussetzung, die nach Wortlaut und Zweck der Norm offenkundig nur von Partnern in
+  heterosexuellen Lebensgemeinschaften erfüllt werden kann“. Das Modell liest die Wertungen der Z 1 und Z 2 daher nur für
+  Frau und Mann (**Anwendung** auf die geltende Fassung, `paarungsteil`, `z3_nennt_ehe_nicht`).
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "FMedG §2"`, `"FMedG §3"` (Justiz: RS0106728 und RS0126638, der
   Gesetzesprüfungsantrag des OGH zur Fassung 2009; zu § 3 kein Treffer), `"FortpflanzungsmedizinG"` (VfGH: 12 Rechtssätze,
-  davon G16/2013, G230/2021, G52/2024 gelesen), VwGH: nur Ro 2025/13/0034 (siehe `FMedG/Spende.lean`).
+  davon G14/10, G16/2013, G230/2021, G52/2024 gelesen), VwGH: nur Ro 2025/13/0034 (siehe `IVFFondsG/Anspruch.lean`). Nur
+  Rechtssätze gelesen, die Entscheidungstexte nicht.
 
 ## Befunde
 
-* **Frau und Mann brauchen eine ärztliche Wertung** (`frau_mann_braucht_wertung`): Für ein Paar
-  aus Frau und Mann ist eine medizinisch unterstützte Fortpflanzung im Modell nur zulässig, wenn eine der Wertungen der
-  Z 1 oder Z 2 bejaht ist oder eine zulässige Präimplantationsdiagnostik feststeht (Z 4); für zwei Frauen in eingetragener
-  Partnerschaft oder Lebensgemeinschaft genügt die Tatsache der Paarung (Z 3, `zwei_frauen_ohne_wertung`).
+* **Frau und Mann brauchen eine ärztliche Wertung** (`frau_mann_braucht_wertung`): Für ein Paar aus Frau und Mann ist eine
+  medizinisch unterstützte Fortpflanzung im Modell nur zulässig, wenn eine der Wertungen der Z 1 oder Z 2 bejaht ist oder
+  der Zweck einer zulässigen Präimplantationsdiagnostik (Z 4); für zwei Frauen in eingetragener Partnerschaft oder
+  Lebensgemeinschaft genügt die Tatsache der Paarung (Z 3, `zwei_frauen_ohne_wertung`).
 * **Wortlaut und Ehe zweier Frauen** (`z3_nennt_ehe_nicht`, `fremdsamen_ehe_zweier_frauen`): § 2 Abs 2 Z 3 und § 3 Abs 2
-  nennen für zwei Frauen nur „eingetragener Partnerschaft oder Lebensgemeinschaft“, § 3 Abs 2 für Frau und Mann nur den
-  „Ehegatten oder Lebensgefährten“; § 144 ABGB nennt für Vater und anderen Elternteil dagegen jeweils „verheiratet oder in
-  eingetragener Partnerschaft“. Für zwei verheiratete Frauen und für Frau und Mann in eingetragener Partnerschaft trägt der
-  Wortlaut der beiden Ausnahmen die Zulässigkeit daher nicht; das Modell gibt dort `offen` (über die Wertung der Z 1)
-  beziehungsweise `Fremdsamen.nichtGenannt` aus, nie „unzulässig“. Ob die Bestimmungen entsprechend gelten, entscheidet das
-  Modell nicht (keine Entscheidung gefunden; Abfrage oben).
+  nennen für zwei Frauen nur „eingetragener Partnerschaft oder Lebensgemeinschaft“; § 144 ABGB nennt für Vater und anderen
+  Elternteil dagegen jeweils „verheiratet oder in eingetragener Partnerschaft“. Für zwei verheiratete Frauen trägt der
+  Wortlaut der Z 3 die Zulässigkeit nicht, und die Z 1 und Z 2 können sie nach VfGH G14/10 nicht erfüllen (Anwendung). Ob
+  Z 3 entsprechend gilt, führt das Modell als eigene Wertung (`Lage.z3EntsprechendFuerEhe`, Voreinstellung `offen`): offen
+  gelassen ist das Ergebnis `offen`, bejaht `zulaessig`, verneint (bei verneinter Z 4) `keineIndikation`. Für den Samen
+  eines Dritten gibt § 3 Abs 2 dort `Fremdsamen.nichtGenannt` aus. Keine Entscheidung gefunden (Abfrage oben).
+* **Eingetragene Partner verschiedenen Geschlechts:** § 2 Abs 2 Z 1 und Z 2, § 3 Abs 2 und § 4 Abs 2 sprechen von „Ehegatten
+  oder Lebensgefährten“, § 2 Abs 1 und § 3 Abs 1 nennen auch die eingetragenen Partner. Das Modell wendet Z 1, Z 2 und § 4
+  Abs 2 auf eingetragene Partner verschiedenen Geschlechts entsprechend an (**Analogie**, `paarungsteil`, `ort`), lässt
+  aber die Ausnahme des § 3 Abs 2 offen (`Fremdsamen.nichtGenannt`), weil sie eine Ausnahme („ausnahmsweise“) vom Grundsatz
+  des Abs 1 ist (**Lesart**). Keine Entscheidung gefunden.
 * **Feststehend schlägt offen** (`nach_tod_oder_trennung_unzulaessig`, `pid_feststehend_unzulaessig`): Fehlt die Beziehung
   oder besteht sie nicht mehr (RS0106728), ist das Ergebnis unzulässig, auch wenn die Wertungen offen sind; ebenso die
   Präimplantationsdiagnostik bei weniger als drei Übertragungen und weniger als drei Fehl- oder Totgeburten, wenn die ernste
   Gefahr der Z 3 verneint ist.
-* **Drei als Schwelle** (`pid_drei_uebertragungen_grenze`, `pid_drei_fehlgeburten_grenze`): Zwei Übertragungen oder zwei Fehl-
-  oder Totgeburten tragen die Z 1 beziehungsweise Z 2 nie, drei schon (wenn die Wertung bejaht ist).
+* **Drei als Schwelle** (`pid_unter_drei_nur_z3`, `pid_drei_uebertragungen_grenze`, `pid_drei_fehlgeburten_grenze`): Für jede
+  Lage gilt: Unter drei Übertragungen und drei Fehl- oder Totgeburten trägt nur die Z 3 die Präimplantationsdiagnostik; an der
+  Grenze reichen drei, zwei nicht (wenn die Wertung bejaht ist).
 * **Eizellen Dritter bis zum Tag vor dem 45. Geburtstag** (`eizellen_dritter_grenze`): Die Altersgrenze des § 3 Abs 3 („das
   45. Lebensjahr noch nicht vollendet“) rechnet das Modell nach der Konvention von `Grundlagen.Lebensalter` (vollendet mit dem
   Anfang des Geburtstags, `Grundlagen.Datum.vollendetAmAnfang`); das ist **Lesart** für den Geburtstag selbst.
@@ -153,7 +165,7 @@ inductive Paarung where
   | zweiFrauen
   deriving DecidableEq, Repr
 
-/-- Die Lage nach § 2. Tatsachen sind Pflichtfelder, die Wertungen der Z 1 und Z 2 haben die Voreinstellung `offen`. -/
+/-- Die Lage nach § 2. Tatsachen sind Pflichtfelder, die Wertungen haben die Voreinstellung `offen`. -/
 structure Lage where
   /-- § 2 Abs 1: Beziehung. -/
   beziehung : Beziehung
@@ -161,15 +173,19 @@ structure Lage where
   paarung : Paarung
   /-- OGH RS0106728: Die Beziehung besteht im Zeitpunkt der Behandlung noch (kein Tod, keine Scheidung oder Trennung). -/
   beziehungAufrecht : Bool
-  /-- § 2 Abs 2 Z 4: Die Fortpflanzung muss zum Zweck einer nach § 2a zulässigen Präimplantationsdiagnostik vorgenommen
-      werden; Tatsache „festgestellt“ (etwa `pid` ergibt `PidErgebnis.zulaessig`). -/
-  zweckZulaessigePid : Bool
+  /-- § 2 Abs 2 Z 4 (Wertung): Die Fortpflanzung muss zum Zweck einer nach § 2a zulässigen Präimplantationsdiagnostik
+      vorgenommen werden (etwa `ja`, wenn `pid` den Ausgang `PidErgebnis.zulaessig` ergibt und die Behandlung diesem Zweck
+      dient; `offen`, solange die Präimplantationsdiagnostik offen ist). -/
+  zweckZulaessigePid : Wertung := .offen
   /-- § 2 Abs 2 Z 1 (Wertung): Nach dem Stand der Wissenschaft und Erfahrung sind alle anderen möglichen und zumutbaren
-      Behandlungen erfolglos gewesen oder aussichtslos. -/
+      Behandlungen erfolglos gewesen oder aussichtslos. Gelesen nur für Frau und Mann (VfGH G14/10, siehe Kopf). -/
   andereBehandlungenErfolglos : Wertung := .offen
   /-- § 2 Abs 2 Z 2 (Wertung): Geschlechtsverkehr ist wegen der ernsten Gefahr der Übertragung einer schweren
-      Infektionskrankheit auf Dauer nicht zumutbar. -/
+      Infektionskrankheit auf Dauer nicht zumutbar. Gelesen nur für Frau und Mann. -/
   infektionsgefahr : Wertung := .offen
+  /-- Offene Auslegungsfrage (Wertung): Gilt § 2 Abs 2 Z 3 entsprechend für zwei Frauen, die miteinander verheiratet sind?
+      Gelesen nur in dieser Konstellation; der Wortlaut nennt sie nicht, eine Entscheidung wurde nicht gefunden. -/
+  z3EntsprechendFuerEhe : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- § 2 Abs 1 mit RS0106728: Es gibt eine der drei Beziehungen, und sie besteht noch. -/
@@ -182,11 +198,19 @@ def z3 (l : Lage) : Bool :=
   l.paarung == .zweiFrauen &&
     (l.beziehung == .eingetragenePartnerschaft || l.beziehung == .lebensgemeinschaft)
 
-/-- § 2 Abs 2: die Indikation als Wertung. Z 3 und Z 4 sind Tatsachen (`ofBool`), Z 1 und Z 2 Wertungen; die Ziffern stehen
-    mit „oder“ (Kleene). -/
+/-- Der Teil der Indikation, der von der Paarung abhängt: für Frau und Mann die Wertungen der Z 1 und Z 2 (für eingetragene
+    Partner verschiedenen Geschlechts **Analogie**: Z 1 und Z 2 nennen nur „Ehegatten oder Lebensgefährten“); für zwei Frauen
+    nach VfGH G14/10 (Anwendung auf die geltende Fassung) nie Z 1 oder Z 2, sondern bei Ehe die offene Frage
+    `Lage.z3EntsprechendFuerEhe`, sonst `nein` (Z 3 selbst steht in `z3`). -/
+def paarungsteil (l : Lage) : Wertung :=
+  match l.paarung with
+  | .frauUndMann => Wertung.oder l.andereBehandlungenErfolglos l.infektionsgefahr
+  | .zweiFrauen => if l.beziehung == .ehe then l.z3EntsprechendFuerEhe else .nein
+
+/-- § 2 Abs 2: die Indikation als Wertung. Z 3 ist eine Tatsache (`ofBool`), Z 4 und der Paarungsteil sind Wertungen; die
+    Ziffern stehen mit „oder“ (Kleene). -/
 def indikation (l : Lage) : Wertung :=
-  Wertung.oder (Wertung.ofBool (z3 l || l.zweckZulaessigePid))
-    (Wertung.oder l.andereBehandlungenErfolglos l.infektionsgefahr)
+  Wertung.oder (Wertung.ofBool (z3 l)) (Wertung.oder l.zweckZulaessigePid (paarungsteil l))
 
 /-- § 2 Abs 1 und 2 zusammen als Wertung: Beziehung (Tatsache) und Indikation. -/
 def zulaessigW (l : Lage) : Wertung :=
@@ -198,9 +222,9 @@ inductive Ergebnis where
   | zulaessig
   /-- § 2 Abs 1: keine Ehe, eingetragene Partnerschaft oder Lebensgemeinschaft, oder sie besteht nicht mehr (RS0106728). -/
   | keineBeziehung
-  /-- § 2 Abs 2: keine der Ziffern 1 bis 4 trifft zu (die Wertungen der Z 1 und Z 2 sind verneint). -/
+  /-- § 2 Abs 2: keine der Ziffern 1 bis 4 trifft zu (die Wertungen sind verneint). -/
   | keineIndikation
-  /-- Eine Wertung der Z 1 oder Z 2 ist offen und entscheidet das Ergebnis; weder zulässig noch unzulässig. -/
+  /-- Eine Wertung ist offen und entscheidet das Ergebnis; weder zulässig noch unzulässig. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -216,12 +240,13 @@ def pruefen (l : Lage) : Ergebnis :=
 /-! ### Sätze zu § 2 -/
 
 /-- **Rechtsprechungssatz (OGH RS0106728, Anwendung auf die geltende Fassung):** Nach dem Tod eines Partners oder nach
-    Scheidung oder Trennung ist die Fortpflanzung unzulässig, bei jeder Indikation und jeder Wertung. -/
+    Scheidung oder Trennung ist die Fortpflanzung unzulässig, bei jeder Indikation und jeder Wertung. Ausgewiesen: Der
+    Rechtssatz steckt im Feld `Lage.beziehungAufrecht`; der Satz entfaltet `pruefen`. -/
 theorem nach_tod_oder_trennung_unzulaessig (l : Lage) (h : l.beziehungAufrecht = false) :
     pruefen l = .keineBeziehung := by
   simp [pruefen, beziehungGegeben, h]
 
-/-- § 2 Abs 1: Ohne Beziehung (alleinstehende Frau) ist die Fortpflanzung unzulässig, bei jeder Wertung. -/
+/-- § 2 Abs 1: Ohne Beziehung (alleinstehende Frau) ist die Fortpflanzung unzulässig, bei jeder Wertung. Ausgewiesen. -/
 theorem ohne_beziehung_unzulaessig (l : Lage) (h : l.beziehung = .keine) :
     pruefen l = .keineBeziehung := by
   simp [pruefen, beziehungGegeben, h]
@@ -234,89 +259,123 @@ theorem zwei_frauen_ohne_wertung (l : Lage) (hp : l.paarung = .zweiFrauen)
   rcases hb with hb | hb <;>
     simp [pruefen, beziehungGegeben, indikation, z3, hp, hb, ha, Wertung.oder, Wertung.ofBool]
 
-/-- **Satz (Frau und Mann):** Ist ein Paar aus Frau und Mann zulässig behandelbar und steht keine zulässige
-    Präimplantationsdiagnostik fest, ist eine der Wertungen der Z 1 oder Z 2 bejaht. Ohne ärztliche Wertung trägt § 2 Abs 2
-    die Behandlung nicht. -/
-theorem frau_mann_braucht_wertung (l : Lage) (hp : l.paarung = .frauUndMann) (hz : l.zweckZulaessigePid = false)
+/-- **Satz (Frau und Mann):** Ist ein Paar aus Frau und Mann zulässig behandelbar und ist der Zweck einer zulässigen
+    Präimplantationsdiagnostik (Z 4) nicht bejaht, ist eine der Wertungen der Z 1 oder Z 2 bejaht. Ohne ärztliche Wertung
+    trägt § 2 Abs 2 die Behandlung nicht. -/
+theorem frau_mann_braucht_wertung (l : Lage) (hp : l.paarung = .frauUndMann) (hz : l.zweckZulaessigePid ≠ .ja)
     (h : pruefen l = .zulaessig) :
     l.andereBehandlungenErfolglos = .ja ∨ l.infektionsgefahr = .ja := by
   have hz3 : z3 l = false := by simp [z3, hp]
-  unfold pruefen indikation at h
-  rw [hz3, hz] at h
+  unfold pruefen at h
   split at h
   · exact absurd h (by decide)
-  · revert h
-    cases l.andereBehandlungenErfolglos <;> cases l.infektionsgefahr <;> decide
+  · have hi : indikation l = .ja := by
+      revert h; generalize indikation l = x; cases x <;> decide
+    simp only [indikation, paarungsteil, hz3, hp] at hi
+    revert hi hz
+    cases l.zweckZulaessigePid <;> cases l.andereBehandlungenErfolglos <;> cases l.infektionsgefahr <;> decide
 
-/-- **Satz (Wortlaut der Z 3):** Für zwei verheiratete Frauen ist Z 3 nach dem Wortlaut nicht erfüllt; mit offenen Wertungen
-    ist das Ergebnis `offen` (nicht „unzulässig“), in eingetragener Partnerschaft dagegen `zulaessig`. -/
+/-- Lage zweier verheirateter Frauen, alle Wertungen offen (für die Beispiele). -/
+def zweiEhefrauen : Lage :=
+  { beziehung := .ehe, paarung := .zweiFrauen, beziehungAufrecht := true }
+
+/-- **Satz (Wortlaut der Z 3):** Für zwei verheiratete Frauen ist Z 3 nach dem Wortlaut nicht erfüllt; das Ergebnis hängt an
+    der offenen Frage, ob Z 3 entsprechend gilt: offen gelassen `offen`, bejaht `zulaessig`, verneint `keineIndikation`.
+    Die Wertungen der Z 1 und Z 2 spielen keine Rolle (VfGH G14/10). In eingetragener Partnerschaft ist dagegen ohne jede
+    Wertung `zulaessig`. -/
 theorem z3_nennt_ehe_nicht :
-    z3 { beziehung := .ehe, paarung := .zweiFrauen, beziehungAufrecht := true, zweckZulaessigePid := false } = false ∧
-    pruefen { beziehung := .ehe, paarung := .zweiFrauen, beziehungAufrecht := true, zweckZulaessigePid := false } = .offen ∧
-    pruefen { beziehung := .eingetragenePartnerschaft, paarung := .zweiFrauen, beziehungAufrecht := true,
-              zweckZulaessigePid := false } = .zulaessig := by
+    z3 zweiEhefrauen = false ∧
+    pruefen zweiEhefrauen = .offen ∧
+    pruefen { zweiEhefrauen with z3EntsprechendFuerEhe := .ja } = .zulaessig ∧
+    pruefen { zweiEhefrauen with z3EntsprechendFuerEhe := .nein, zweckZulaessigePid := .nein } = .keineIndikation ∧
+    pruefen { zweiEhefrauen with andereBehandlungenErfolglos := .ja } = .offen ∧
+    pruefen { zweiEhefrauen with beziehung := .eingetragenePartnerschaft } = .zulaessig := by
   decide
 
-/-- Nicht-Leerheit: jeder Ausgang von `pruefen`. Frau und Mann in Ehe mit bejahter Z 1: zulässig; beide Wertungen verneint:
-    keine Indikation; offen gelassen: offen; Lebensgemeinschaft nach Trennung: keine Beziehung. -/
+/-- Nicht-Leerheit: jeder Ausgang von `pruefen`, jede Ziffer einzeln. Frau und Mann in Ehe mit bejahter Z 1: zulässig; nur
+    Z 2 bejaht: zulässig; nur Z 4 bejaht: zulässig; alle Wertungen verneint: keine Indikation; offen gelassen: offen;
+    Lebensgemeinschaft nach Trennung: keine Beziehung. -/
 theorem pruefen_beispiele :
-    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := false,
+    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true,
               andereBehandlungenErfolglos := .ja } = .zulaessig ∧
-    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := false,
+    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+              andereBehandlungenErfolglos := .nein, infektionsgefahr := .ja } = .zulaessig ∧
+    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .ja,
+              andereBehandlungenErfolglos := .nein, infektionsgefahr := .nein } = .zulaessig ∧
+    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
               andereBehandlungenErfolglos := .nein, infektionsgefahr := .nein } = .keineIndikation ∧
-    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := false } = .offen ∧
+    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true } = .offen ∧
     pruefen { beziehung := .lebensgemeinschaft, paarung := .frauUndMann, beziehungAufrecht := false,
-              zweckZulaessigePid := false, andereBehandlungenErfolglos := .ja } = .keineBeziehung ∧
-    pruefen { beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := true,
-              andereBehandlungenErfolglos := .nein, infektionsgefahr := .nein } = .zulaessig := by
+              andereBehandlungenErfolglos := .ja } = .keineBeziehung := by
   decide
 
 /-! ### Schnittstelle für den Offen-Ausgang (§ 2) -/
 
-/-- Die Lage als Eingabe: `l'` verfeinert `l`, wenn sich nur die beiden Wertungen unterscheiden und diese verfeinern;
-    entschieden heißt: keine der beiden ist offen. -/
+/-- Hilfsfunktion: die vier Wertungen der Lage ersetzen, die Tatsachen bleiben. -/
+def Lage.mitWertungen (l : Lage) (p a i e : Wertung) : Lage :=
+  { l with zweckZulaessigePid := p, andereBehandlungenErfolglos := a, infektionsgefahr := i, z3EntsprechendFuerEhe := e }
+
+/-- Die Lage als Eingabe: `l'` verfeinert `l`, wenn sich nur die vier Wertungen unterscheiden und diese verfeinern;
+    entschieden heißt: keine ist offen. -/
 instance : Verfeinerbar Lage :=
-  ⟨fun l l' => ∃ w1 w2, l' = { l with andereBehandlungenErfolglos := w1, infektionsgefahr := w2 } ∧
-      Wertung.Verfeinert l.andereBehandlungenErfolglos w1 ∧ Wertung.Verfeinert l.infektionsgefahr w2,
-   fun l => l.andereBehandlungenErfolglos ≠ .offen ∧ l.infektionsgefahr ≠ .offen⟩
+  ⟨fun l l' => ∃ p a i e, l' = l.mitWertungen p a i e ∧ Wertung.Verfeinert l.zweckZulaessigePid p ∧
+      Wertung.Verfeinert l.andereBehandlungenErfolglos a ∧ Wertung.Verfeinert l.infektionsgefahr i ∧
+      Wertung.Verfeinert l.z3EntsprechendFuerEhe e,
+   fun l => l.zweckZulaessigePid ≠ .offen ∧ l.andereBehandlungenErfolglos ≠ .offen ∧ l.infektionsgefahr ≠ .offen ∧
+      l.z3EntsprechendFuerEhe ≠ .offen⟩
 
 /-- Das Ergebnis als flacher Typ mit dem Offen-Ausgang `Ergebnis.offen`. -/
 instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
 
-/-- Hilfssatz: `zulaessigW` ist monoton (Kleene-Verknüpfungen sind monoton). -/
+/-- Hilfssatz: `zulaessigW` ist monoton (Kleene-Verknüpfungen sind monoton; die Tatsachen bleiben gleich). -/
 private theorem zulaessigW_monoton : Monoton zulaessigW := by
-  rintro l _ ⟨w1, w2, rfl, h1, h2⟩
-  exact Wertung.und_mono (Wertung.verfeinert_refl _)
-    (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono h1 h2))
+  rintro ⟨b, pa, auf, zp, z1, z2, ze⟩ _ ⟨p, a, i, e, rfl, hp, ha, hi, he⟩
+  show Wertung.Verfeinert (Wertung.und _ (Wertung.oder _ (Wertung.oder zp _)))
+    (Wertung.und _ (Wertung.oder _ (Wertung.oder p _)))
+  refine Wertung.und_mono (Wertung.verfeinert_refl _)
+    (Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono hp ?_))
+  cases pa
+  · exact Wertung.oder_mono ha hi
+  · cases b
+    · exact he
+    all_goals exact Wertung.verfeinert_refl _
 
-/-- Hilfssatz: `zulaessigW` ist exakt (read-once: jede Wertung kommt einmal vor; `Exakt.entscheide`). -/
+/-- Hilfssatz: `zulaessigW` ist exakt (read-once: jede Wertung kommt höchstens einmal vor; `Exakt.entscheide`). -/
 private theorem zulaessigW_exakt : Exakt zulaessigW := by
   refine Grundlagen.WertungSchnittstelle.Exakt.entscheide
-    (fun pos l => { l with
-      andereBehandlungenErfolglos := entscheideWertung l.andereBehandlungenErfolglos (Wertung.ofBool pos),
-      infektionsgefahr := entscheideWertung l.infektionsgefahr (Wertung.ofBool pos) }) ?_ ?_
+    (fun pos l => l.mitWertungen (entscheideWertung l.zweckZulaessigePid (Wertung.ofBool pos))
+      (entscheideWertung l.andereBehandlungenErfolglos (Wertung.ofBool pos))
+      (entscheideWertung l.infektionsgefahr (Wertung.ofBool pos))
+      (entscheideWertung l.z3EntsprechendFuerEhe (Wertung.ofBool pos))) ?_ ?_
   · intro pos l
-    exact ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    exact ⟨_, _, _, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
       Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
-  · intro pos l
-    simp only [zulaessigW, indikation, beziehungGegeben, z3]
-    rw [Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool,
-      Grundlagen.WertungSchnittstelle.entscheideWertung_oder, Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool,
-      Grundlagen.WertungSchnittstelle.entscheideWertung_oder]
+  · rintro pos ⟨b, pa, auf, zp, z1, z2, ze⟩
+    cases pa <;> cases b <;>
+      simp only [zulaessigW, indikation, beziehungGegeben, z3, paarungsteil, Lage.mitWertungen,
+        Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_oder,
+        Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool] <;>
+      first
+        | rfl
+        | (rw [Grundlagen.WertungSchnittstelle.entscheideWertung_bestimmt Wertung.nein _ (by decide)]; rfl)
+        | (simp only [Grundlagen.WertungSchnittstelle.entscheideWertung_bestimmt Wertung.nein _ (by decide)]; done)
 
-/-- **Satz (Monotonie und Exaktheit, `pruefen`, Schnittstelle):** Entscheidet man die Wertungen der Z 1 und Z 2, verfeinert sich
-    das Ergebnis (offen darf sich entscheiden, Entschiedenes bleibt); und `pruefen` ist genau dann `offen`, wenn zwei
+/-- **Satz (Monotonie und Exaktheit, `pruefen`, Schnittstelle):** Entscheidet man die offenen Wertungen, verfeinert sich das
+    Ergebnis (offen darf sich entscheiden, Entschiedenes bleibt); und `pruefen` ist genau dann `offen`, wenn zwei
     Entscheidungen verschieden ausgehen (`Grundlagen.WertungSchnittstelle.offen_gdw`). Aus
     `Grundlagen.WertungSchnittstelle.flach_monoton_exakt`. -/
 theorem pruefen_monoton_exakt : Monoton pruefen ∧ Exakt pruefen := by
   refine Grundlagen.WertungSchnittstelle.flach_monoton_exakt Ergebnis.offen zulaessigW
     (fun _ => .zulaessig) (fun l => if beziehungGegeben l then .keineIndikation else .keineBeziehung)
     (fun l => ?_) zulaessigW_monoton zulaessigW_exakt
-    (by rintro l _ ⟨w1, w2, rfl, _, _⟩; rfl) (by rintro l _ ⟨w1, w2, rfl, _, _⟩; rfl)
+    (fun _ _ _ => rfl) (by rintro l _ ⟨p, a, i, e, rfl, _, _, _, _⟩; rfl)
     (fun _ => by decide) (fun l => by split <;> decide) (fun l _ => by split <;> decide)
   unfold pruefen zulaessigW
   cases hb : beziehungGegeben l <;> simp [Wertung.und, Wertung.ofBool]
   cases indikation l <;> rfl
+
 
 /-! ## Präimplantationsdiagnostik (§ 2a Abs 1) -/
 
@@ -450,8 +509,11 @@ inductive Fremdsamen where
       fortpflanzungsfähig). -/
   | unzulaessig
   /-- Die Konstellation nennt der Wortlaut des § 3 Abs 2 nicht (zwei verheiratete Frauen; Frau und Mann in eingetragener
-      Partnerschaft) oder § 2 Abs 1 fehlt; ob die Ausnahme entsprechend gilt, entscheidet das Modell nicht. -/
+      Partnerschaft); ob die Ausnahme entsprechend gilt, entscheidet das Modell nicht. -/
   | nichtGenannt
+  /-- § 2 Abs 1 fehlt (keine Ehe, eingetragene Partnerschaft oder Lebensgemeinschaft): Die Behandlung ist schon deshalb
+      unzulässig; das steht fest. -/
+  | keineBeziehung
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 2 (Wortlaut): Frau und Mann als Ehegatten oder Lebensgefährten bei nicht fortpflanzungsfähigem Samen des Mannes;
@@ -461,6 +523,7 @@ def fremdsamen (b : Beziehung) (p : Paarung) (samenPartnerFortpflanzungsfaehig :
   | .frauUndMann, .ehe | .frauUndMann, .lebensgemeinschaft =>
       if samenPartnerFortpflanzungsfaehig then .unzulaessig else .zulaessig
   | .zweiFrauen, .eingetragenePartnerschaft | .zweiFrauen, .lebensgemeinschaft => .zulaessig
+  | _, .keine => .keineBeziehung
   | _, _ => .nichtGenannt
 
 /-- **Satz (Wortlaut des § 3 Abs 2):** Für zwei verheiratete Frauen und für Frau und Mann in eingetragener Partnerschaft
@@ -471,10 +534,13 @@ theorem fremdsamen_ehe_zweier_frauen :
     fremdsamen .eingetragenePartnerschaft .zweiFrauen false = .zulaessig := by
   decide
 
-/-- Nicht-Leerheit: Ehe aus Frau und Mann, Samen nicht fortpflanzungsfähig: zulässig; fortpflanzungsfähig: unzulässig. -/
+/-- Nicht-Leerheit: Ehe und Lebensgemeinschaft aus Frau und Mann, Samen nicht fortpflanzungsfähig: zulässig;
+    fortpflanzungsfähig: unzulässig; ohne Beziehung: `keineBeziehung` (feststehend, nicht `nichtGenannt`). -/
 theorem fremdsamen_beispiele :
     fremdsamen .ehe .frauUndMann false = .zulaessig ∧ fremdsamen .ehe .frauUndMann true = .unzulaessig ∧
-    fremdsamen .keine .zweiFrauen false = .nichtGenannt := by
+    fremdsamen .lebensgemeinschaft .frauUndMann false = .zulaessig ∧
+    fremdsamen .lebensgemeinschaft .frauUndMann true = .unzulaessig ∧
+    fremdsamen .keine .zweiFrauen false = .keineBeziehung ∧ fremdsamen .keine .frauUndMann false = .keineBeziehung := by
   decide
 
 /-- **Satz:** Zwei Frauen brauchen in den genannten Beziehungen stets Samen einer dritten Person, und § 3 Abs 2 lässt ihn
@@ -496,7 +562,7 @@ theorem eizellen_dritter_grenze :
     eizellenDritterZulaessig false ⟨1982, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by
   decide
 
-/-- Sind die eigenen Eizellen fortpflanzungsfähig, sind Eizellen Dritter nie zulässig, in jedem Alter. -/
+/-- Sind die eigenen Eizellen fortpflanzungsfähig, sind Eizellen Dritter nie zulässig, in jedem Alter. Ausgewiesen. -/
 theorem eizellen_dritter_nur_ohne_eigene (g b : Datum) : eizellenDritterZulaessig true g b = false := rfl
 
 /-- **Satz (Altersgrenze, alle Stichtage):** Wer zum Behandlungsbeginn das 45. Lebensjahr vollendet hat, bekommt keine
@@ -507,6 +573,14 @@ theorem eizellen_dritter_ab_45_nie (e : Bool) (g b : Datum) (h : Datum.vollendet
 
 /-! ## Ort der Behandlung (§ 4 Abs 2, § 11) -/
 
+/-- Herkunft der Keimzellen, die verwendet werden. -/
+inductive Herkunft where
+  /-- Nur Samen und Eizellen des Paares (§ 3 Abs 1). -/
+  | desPaares
+  /-- Samen oder Eizellen einer dritten Person (§ 3 Abs 2 oder 3, § 11). -/
+  | dritte
+  deriving DecidableEq, Repr
+
 /-- Wo die Behandlung stattfinden darf. -/
 inductive Ort where
   /-- Nur in einer nach § 5 Abs 2 zugelassenen Krankenanstalt. -/
@@ -515,22 +589,26 @@ inductive Ort where
   | auchOrdination
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 2 und § 11 Satz 1: Die Ordination kommt nur für die Methode der Z 1 mit dem Samen des Ehegatten oder
-    Lebensgefährten in Frage; mit Samen oder Eizellen Dritter immer die zugelassene Krankenanstalt. -/
-def ort (m : Methode) (samenDesPartners keimzellenDritter : Bool) : Ort :=
-  if m == .samenEinbringen && samenDesPartners && !keimzellenDritter then .auchOrdination
+/-- § 4 Abs 2 und § 11 Satz 1: Die Ordination kommt nur für die Methode der Z 1 mit dem Samen des Partners in Frage; mit
+    Samen oder Eizellen Dritter immer die zugelassene Krankenanstalt. § 4 Abs 2 nennt den Samen „des Ehegatten oder
+    Lebensgefährten“; für den eingetragenen Partner wendet das Modell die Bestimmung entsprechend an (**Analogie**, kein Beleg
+    gefunden). -/
+def ort (m : Methode) (h : Herkunft) : Ort :=
+  if m == .samenEinbringen && h == .desPaares then .auchOrdination
   else .nurZugelasseneKrankenanstalt
 
-/-- **Satz:** Mit Keimzellen Dritter (§ 11) gibt es keine Ordination, bei jeder Methode. -/
-theorem dritte_nur_krankenanstalt (m : Methode) (s : Bool) : ort m s true = .nurZugelasseneKrankenanstalt := by
-  simp [ort]
+/-- **Satz:** Mit Keimzellen Dritter (§ 11) gibt es keine Ordination, bei jeder Methode. Ausgewiesen. -/
+theorem dritte_nur_krankenanstalt (m : Methode) : ort m .dritte = .nurZugelasseneKrankenanstalt := by
+  cases m <;> rfl
 
 /-- **Satz:** Eine Vereinigung außerhalb des Körpers (Z 2, In-vitro-Fertilisation) gehört immer in die zugelassene
-    Krankenanstalt. -/
-theorem ivf_nur_krankenanstalt (s k : Bool) : ort .vereinigungAusserhalb s k = .nurZugelasseneKrankenanstalt := by
-  simp [ort]
+    Krankenanstalt. Ausgewiesen. -/
+theorem ivf_nur_krankenanstalt (h : Herkunft) : ort .vereinigungAusserhalb h = .nurZugelasseneKrankenanstalt := by
+  cases h <;> rfl
 
-/-- Nicht-Leerheit: Insemination mit dem Samen des Partners auch in der Ordination. -/
-theorem ort_beispiel : ort .samenEinbringen true false = .auchOrdination := by decide
+/-- Nicht-Leerheit: Insemination mit dem Samen des Partners auch in der Ordination, mit Samen eines Dritten nicht. -/
+theorem ort_beispiel :
+    ort .samenEinbringen .desPaares = .auchOrdination ∧ ort .samenEinbringen .dritte = .nurZugelasseneKrankenanstalt := by
+  decide
 
 end AustrianLawLean.FMedG.Zulaessigkeit
