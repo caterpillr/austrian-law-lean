@@ -84,9 +84,9 @@ Zum Klassenumfang selbst (Hubraum, Leistung, Masse) wurde im RIS keine VwGH-Rech
   Ein solcher Bus über 3500 kg wäre dann nicht in C1, weil C1 die unter D1 fallenden Fahrzeuge ausnimmt (Z 7). Das ist eine Lesart des Wortlauts (Richtlinie 2006/126/EG nicht gelesen).
 * **Wer ohne Lenkberechtigung fahren darf** (`ohne_lenkberechtigung_grenze`): Fahrzeuge bis 10 km/h Bauartgeschwindigkeit, wenn der Lenker mindestens 16 Jahre alt ist (§ 1 Abs 5).
 * **Allgemeine Sätze für alle Fahrzeuge und Besitzstände** (Lesart des Wortlauts, unter der Annahme gegebener Fahrzeugmerkmale): Jeder Kraftwagen fällt in mindestens eine der Klassen B, C1, C, D1, D
-  (`kraftwagen_hat_klasse`); B schließt C1, C und D aus, C1 liegt in C (`kraftwagen_klassen_getrennt`); jedes Motorrad der Klasse A1 oder A2 und jedes A1-Dreirad fällt in A, ein A1-Motorrad
+  (`kraftwagen_hat_klasse`); `inB` (ohne die Erweiterung des Abs 1a, die `klasseBMitAbs1a` getrennt prüft und die in `inB`, `inKlasse` und `deckt` nicht eingebaut ist) schließt C1, C und D aus, C1 liegt in C (`kraftwagen_klassen_getrennt`); jedes Motorrad der Klasse A1 oder A2 und jedes A1-Dreirad fällt in A, ein A1-Motorrad
   auch in A2, außer es ist von einem Fahrzeug mit mehr als doppelter Leistung abgeleitet (`kraftraeder_geschachtelt`; dann deckt der Besitz von A2 das Fahrzeug dennoch über die Klasse A1). Mehr
-  Besitz deckt nie weniger (`deckt_mono`); Abs 1a reicht nie über 4250 kg und verlangt oberhalb von 3500 kg alle fünf Voraussetzungen und 24 Monate (`abs1a_allgemein`, `abs1a_mono`).
+  Besitz deckt nie weniger (`deckt_mono`); Abs 1a reicht nie über 4250 kg (`a1_mit_b_allgemein` und `ohne_lenkberechtigung_allgemein` zeigen dasselbe für die A1-Berechtigung mit Klasse B und die Befreiung nach § 1 Abs 5; `berechtigt_mono` ist der Hilfssatz zu `deckt_mono`) und verlangt oberhalb von 3500 kg alle fünf Voraussetzungen und 24 Monate (`abs1a_allgemein`, `abs1a_mono`).
 * **Die A1-Berechtigung mit Klasse B** (§ 2 Abs 1 Z 5 lit c) braucht alle vier Voraussetzungen zugleich; die Fünfjahresgrenze zählt in Monaten (`a1_mit_b_grenzen`: 60 Monate genügen, 59 nicht).
 
 ## Nicht modelliert
@@ -451,7 +451,7 @@ Die Sätze oben prüfen einzelne Werte an den Grenzen. Die folgenden gelten für
 § 2 Abs 1 und 3, `umfasst` und `inKlasse` unten), nicht zusätzliche Rechtsprechung. Annahme: Die Merkmale des `Fahrzeug` sind gegeben; die Begriffe des KFG sind nicht modelliert. -/
 
 /-- Vollständigkeit für Kraftwagen (Lesart des Wortlauts von § 2 Abs 1 Z 5, 7, 9, 11, 13): Jeder Kraftwagen fällt in mindestens eine der Klassen B, C1, C, D1, D; die Zahlen der Fahrzeugmerkmale
-    lassen keine Lücke zwischen 3500 kg, 7500 kg und acht Plätzen. Das beweist nicht, dass die Klasse das Lenken im Einzelfall erlaubt (Abs 3 Satz 2 ff und die Genehmigungsvorbehalte sind nicht modelliert). -/
+    lassen keine Lücke zwischen 3500 kg und acht Plätzen. Das beweist nicht, dass die Klasse das Lenken im Einzelfall erlaubt (Abs 3 Satz 2 ff und die Genehmigungsvorbehalte sind nicht modelliert). -/
 theorem kraftwagen_hat_klasse (f : Fahrzeug) (h : f.art = .kraftwagen) :
     inB f = true ∨ inC1 f = true ∨ inC f = true ∨ inD1 f = true ∨ inD f = true := by
   simp only [inB, inC1, inC, inD1, inD, h]
@@ -459,7 +459,7 @@ theorem kraftwagen_hat_klasse (f : Fahrzeug) (h : f.art = .kraftwagen) :
     by_cases h4 : f.fuerPersonenbefoerderung = true <;> by_cases h5 : f.plaetze ≤ 16 <;> by_cases h6 : f.gesamtmasseKg ≤ 7500 <;>
     simp_all <;> omega
 
-/-- Abgrenzung der Kraftwagenklassen (Lesart des Wortlauts): Ein Kraftwagen der Klasse B (höchstens acht Plätze, höchstens 3500 kg) fällt in keine der Klassen C1, C und D; die Klasse C1 liegt
+/-- Abgrenzung der Kraftwagenklassen (Lesart des Wortlauts): Ein Kraftwagen der Klasse B nach `inB` (höchstens acht Plätze, höchstens 3500 kg, ohne die Erweiterung des Abs 1a) fällt in keine der Klassen C1, C und D; die Klasse C1 liegt
     in der Klasse C (Z 7 und Z 9 lit a haben dieselbe Untergrenze 3500 kg); ein Kraftwagen der Klasse D (mehr als acht Plätze) ist nicht in B, C1 oder C. -/
 theorem kraftwagen_klassen_getrennt (f : Fahrzeug) (h : f.art = .kraftwagen) :
     (inB f = true → inC1 f = false ∧ inC f = false ∧ inD f = false) ∧
@@ -468,7 +468,7 @@ theorem kraftwagen_klassen_getrennt (f : Fahrzeug) (h : f.art = .kraftwagen) :
   simp only [inB, inC1, inC, inD1, inD, h]
   refine ⟨?_, ?_, ?_⟩ <;> intro hh <;> simp_all <;> omega
 
-/-- Beispiel zu `kraftwagen_hat_klasse` und `kraftwagen_klassen_getrennt`: Ein Kraftwagen mit 3500 kg und vier Plätzen ist in B und in keiner anderen Klasse; mit 3501 kg in C1 und C, nicht in B. -/
+/-- Beispiel zu `kraftwagen_hat_klasse` und `kraftwagen_klassen_getrennt`: Ein Kraftwagen mit 3500 kg und vier Plätzen ist (ohne Eignung zur Personenbeförderung, `Fahrzeug.leer`) in B und in keiner anderen Klasse; mit 3501 kg in C1 und C, nicht in B. -/
 example :
     let w : Fahrzeug := { Fahrzeug.leer .kraftwagen with plaetze := 4, gesamtmasseKg := 3500 }
     klassenFuer w = [.B] ∧ klassenFuer { w with gesamtmasseKg := 3501 } = [.C1, .C] := by
@@ -491,7 +491,7 @@ example :
     inA1 m = true ∧ inA2 m = false ∧ deckt [.A2] m = true ∧ deckt [.A1] m = true := by
   decide
 
-/-- Mehr Besitz deckt nie weniger: Die Berechtigung ist in den Klassen des Besitzes monoton (§ 1 Abs 3 Satz 1, § 2 Abs 3). Auch der Besitz von D, der Z 6 einschaltet, nimmt nie etwas weg. -/
+/-- Mehr Besitz deckt nie weniger (Eigenschaft des Modells, keine eigene Aussage des Gesetzes): Die Berechtigung ist in den Klassen des Besitzes monoton (§ 1 Abs 3 Satz 1, § 2 Abs 3). Auch der Besitz von D, der Z 6 einschaltet, nimmt nie etwas weg. -/
 theorem berechtigt_mono (besitz besitz' : List Klasse) (h : ∀ b, b ∈ besitz → b ∈ besitz') (k : Klasse)
     (hk : berechtigt besitz k = true) : berechtigt besitz' k = true := by
   have hd : ∀ b k' : Klasse, ∀ d d' : Bool, umfasst b k' d = true → (d = true → d' = true) → umfasst b k' d' = true := by
@@ -519,7 +519,7 @@ example :
   decide
 
 /-- § 2 Abs 1a, scharfe Grenzen für alle Eingaben (Lesart: das Modell prüft die fünf Voraussetzungen und 24 Monate als Tatsachen): Die Klasse B deckt nie mehr als 4250 kg; oberhalb von 3500 kg nur
-    mit allen fünf Voraussetzungen und mindestens 24 Monaten Besitz; bis 3500 kg hängt sie von keiner Voraussetzung ab. -/
+    mit allen fünf Voraussetzungen und mindestens 24 Monaten Besitz; bis 3500 kg hängt `klasseBMitAbs1a` von keiner Voraussetzung des Abs 1a ab (Plätze und Art des Fahrzeugs prüft die Funktion nicht, ebenso wenig, dass der Besitz „ununterbrochen“ war: das steckt in der Eingabe `monate`; die Beschränkung auf Österreich, Abs 1a Satz 3, ist nicht modelliert). -/
 theorem abs1a_allgemein (masseKg monate : Nat) (v : Abs1a) :
     (klasseBMitAbs1a masseKg monate v = true → masseKg ≤ 4250) ∧
     (3500 < masseKg → klasseBMitAbs1a masseKg monate v = true →
