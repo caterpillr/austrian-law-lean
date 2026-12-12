@@ -74,7 +74,8 @@ theorem frage_iesg_ab63 :
 
 open IESG.Zuschlag in
 /-- **Frage:** Eine Geschäftsführerin mit 20 000 Euro im Monat ist als Dienstnehmerin angestellt (kein Lehrling, keine
-    Person nach § 1 Abs 6 IESG, unter 63). Muss der Arbeitgeber dafür 2026 mehr als 7 Euro im Monat an IESG-Zuschlag zahlen?
+    Person nach § 1 Abs 6 IESG, unter 63). Muss der Arbeitgeber dafür 2026 vom laufenden Entgelt mehr als 7 Euro im Monat an IESG-Zuschlag zahlen
+    (Sonderzahlungen sind im Modul nicht modelliert)?
     **Antwort:** Nein, höchstens 6,93 Euro, weil die Beitragsgrundlage bei der Höchstbeitragsgrundlage (6 930 Euro im Monat)
     endet (Lesart zur Bezugsgröße im Dateikopf des Moduls). -/
 theorem frage_iesg_deckel :
@@ -83,9 +84,9 @@ theorem frage_iesg_deckel :
 
 open IESG.Zuschlag in
 /-- **Frage:** Verdoppelt sich 2027 der IESG-Zuschlag für jeden Dienstnehmer, für den ich ihn 2026 gezahlt habe (Satz von 0,1 auf
-    0,185 vH)?
-    **Antwort:** Nein, bei 3 000 Euro im Monat steigt er von 3,00 auf 5,55 Euro; er steigt auf das 1,85fache, nie auf mehr als das Doppelte
-    plus einen Cent (Rundung auf Cent als Annahme, Dateikopf des Moduls). -/
+    0,185 vH), bei gleicher Beitragsgrundlage unter der Höchstbeitragsgrundlage?
+    **Antwort:** Nein, bei 3 000 Euro im Monat steigt er von 3,00 auf 5,55 Euro (Lesart zur Bezugsgröße im Dateikopf); der Satz steigt auf das
+    1,85fache, der Betrag bei gleicher Beitragsgrundlage nie auf mehr als das Doppelte plus einen Cent (Abrunden auf Cent ist Annahme 2). -/
 theorem frage_iesg_verdoppelung :
     zuschlag 300000 satz2026 = 300 ∧ zuschlag 300000 satz2027 = 555 ∧ zuschlag 300000 satz2027 < 2 * zuschlag 300000 satz2026 := by
   decide
