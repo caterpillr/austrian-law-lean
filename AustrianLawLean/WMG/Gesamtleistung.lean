@@ -331,6 +331,14 @@ example :
     ergebnis 122989 122490 10 .offen = .offen ∧ ergebnis 122989 122489 10 .offen = .leistung 500 10 := by
   decide
 
+/-- Beispiel zu `Ergebnis.betrag` (Review PR #883, geschlossene Lücke): Ein offenes Ergebnis hat keinen Betrag (`none`), nicht
+    null; keine Leistung hat den Betrag null. -/
+example :
+    (ergebnis (vo2026 .alleinstehend) 122600 29253 .offen).betrag = none ∧
+    (ergebnis (vo2026 .alleinstehend) 122600 29253 .nein).betrag = some 0 ∧
+    Ergebnis.offen.betrag = none ∧ Ergebnis.keineLeistung.betrag = some 0 := by
+  decide
+
 /-- Muster für Beispiele: alle vier Voraussetzungen des § 4 Abs 1 WMG ausdrücklich erfüllt (keine stille Voreinstellung). -/
 def musterVoraussetzungen : Voraussetzungen :=
   { personenkreis := true, lebensmittelpunktWien := true, bedarfUngedeckt := true, antragUndMitwirkung := true }

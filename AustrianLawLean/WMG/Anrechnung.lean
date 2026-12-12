@@ -150,6 +150,23 @@ example :
     anspruch { lebensmittelpunktWien := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch := by
   decide
 
+/-- Beispiele an den Grenzen (Review PR #883, geschlossene Lücken): Das Vermögen genau in Höhe des Freibetrags
+    (7 379,34 Euro) lässt den Anspruch zu, ein Cent mehr nicht (§ 12 Abs 3 Z 5); jede der vier Voraussetzungen des § 4 Abs 1
+    für sich fehlt: kein Anspruch; die Anrechnung des Einkommens eines nicht anspruchsberechtigten Partners beginnt erst über
+    70 % des Mindeststandards (860,92 Euro bei 1 229,89 Euro; abgerundet auf ganze Cent). -/
+example :
+    anspruch {} (vo2026 .alleinstehend) 0 1 737934 = .monatlich 122989 ∧
+    anspruch {} (vo2026 .alleinstehend) 0 1 737935 = .vermoegenUeberFreibetrag 1 ∧
+    anspruch {} (vo2026 .alleinstehend) 0 2 1475868 = .monatlich 122989 ∧
+    anspruch {} (vo2026 .alleinstehend) 0 2 1475869 = .vermoegenUeberFreibetrag 1 ∧
+    anspruch { personenkreis := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    anspruch { bedarfUngedeckt := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    anspruch { antragUndMitwirkung := false } (vo2026 .alleinstehend) 0 1 0 = .keinAnspruch ∧
+    partnerAnrechnung (vo2026 .alleinstehend) 86092 = 0 ∧
+    partnerAnrechnung (vo2026 .alleinstehend) 86093 = 1 ∧
+    partnerAnrechnung (vo2026 .alleinstehend) 100000 = 13908 := by
+  decide
+
 /-- Befund: Der Betrag der Verordnung ist das Sechsfache des Mindeststandards nach Z 1. -/
 theorem vermoegensfreibetrag_sechsfach : vermoegensfreibetrag (vo2026 .alleinstehend) = vermoegensfreibetrag2026 := by
   decide

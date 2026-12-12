@@ -414,6 +414,20 @@ example :
     vollendungsmonat .mitAblaufVortag ⟨2002, 3, 1⟩ 24 = monatVon ⟨2002, 3, 1⟩ + 287 := by
   decide
 
+/-- Hinweis zum Bezugszeitpunkt von `FLAG.Familienbeihilfe.Kind.alter` (Review PR #883): Das Feld nennt keinen Stichtag, und
+    `monatsbetrag` und `anspruch` brauchen verschiedene. Für den Betrag zählt das Lebensalter am letzten Tag des Monats
+    (`grundbetrag_wie_lebensalter_am_monatsende`), für die Altersgrenze des § 2 Abs 1 lit b dagegen das am Monatsersten: Eine
+    Studentin, geboren am 15. Mai 2002, ist am 1. Mai 2026 23, am 31. Mai 2026 24 Jahre alt. Mit dem Alter am Monatsende meldet
+    `anspruch` für Mai 2026 `zuAlt`, obwohl die Altersgrenze den Anspruch für Mai 2026 noch zulässt (`altersgrenzeImMonat`);
+    mit dem Alter am Monatsersten stimmt es, der Betrag 200,40 € ist in beiden Fällen derselbe (ab 19). -/
+example :
+    lebensalter ⟨2002, 5, 15⟩ ⟨2026, 5, 1⟩ = 23 ∧ lebensalter ⟨2002, 5, 15⟩ ⟨2026, 5, 31⟩ = 24 ∧
+    anspruch ⟨23, false⟩ (some ⟨true, 0, false, true⟩) = .berufsausbildung ∧
+    anspruch ⟨24, false⟩ (some ⟨true, 0, false, true⟩) = .zuAlt ∧
+    altersgrenzeImMonat .amGeburtstag ⟨2002, 5, 15⟩ 24 (monatsnummer 2026 5) = true ∧
+    grundbetragImMonat .amGeburtstag ⟨2002, 5, 15⟩ (monatsnummer 2026 5) = 20040 := by
+  decide
+
 /-- **Die Lesarten am Beispiel:** Geboren am 1. März 2023: die Stufe ab 3 (148 €) gilt nach `amGeburtstag` ab
     März 2026, nach `mitAblaufVortag` schon ab Februar 2026. Geboren am 1. März 2002 (in Berufsausbildung, nicht
     erheblich behindert): Die Altersgrenze von 24 Jahren lässt den Anspruch für März 2026 nach `amGeburtstag`
