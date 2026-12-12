@@ -58,8 +58,8 @@ nicht, ob eine gesetzliche Rücktrittsfrist dazu zählt.
   § 902 Abs 1 ABGB sein, dann zählte der Tag des Erhalts mit und die Frist endete einen Tag früher (`Beginn + 13`). Das Modell
   folgt der für den Erwerber günstigeren Zählung nach § 902 ABGB; Rechtsprechung dazu fand die Abfrage nicht.
 * **Fristende an einem freien Tag:** Fällt das Ende auf einen Sonntag oder Feiertag, tritt nach § 903 Satz 3 ABGB der nächste
-  Werktag an seine Stelle; nach dem Fristenablauf-Hemmungsgesetz gilt das auch für Samstag und Karfreitag (Wortlaut und
-  Rechtsprechung dazu in `GlBG/Fristen.lean`). Ob und wie das für die 14 Tage und für das Erlöschen nach sechs Wochen gilt, entscheidet
+  Werktag an seine Stelle; das Fristenablauf-Hemmungsgesetz (Samstag und Karfreitag; Wortlaut und
+  Rechtsprechung dazu in `GlBG/Fristen.lean`) ist seit 1. 1. 2012 aufgehoben, Art 5 des Fristenübereinkommens (BGBl. Nr. 254/1983) nennt Samstag und notifizierte Feiertage. Ob und wie das für die 14 Tage und für das Erlöschen nach sechs Wochen gilt, entscheidet
   das Modell nicht, und es kennt keine Wochentage (die Tage zählen ab dem Vertragsschluss). Es gibt deshalb für die ersten vier
   Tage nach dem rechnerischen Ende kein Ergebnis aus (`Ergebnis.offen`) und erst danach `verspaetet` (`verschiebungHoechstens`).
   Vier Tage sind die längste Folge von Tagen, die Samstag, Sonntag, Feiertag nach § 7 Abs 2 ARG oder Karfreitag sind

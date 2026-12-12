@@ -96,7 +96,7 @@ def sachverhaltArt9 (l : Lebensbereich) : Eingriff.Sachverhalt Art9Ziel :=
 
 /-- Dasselbe für Art 8 EMRK (Schutzbereich `ja`, Ziel Gesundheit). -/
 def sachverhaltArt8 : Eingriff.Sachverhalt Eingriff.Ziel :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .gesundheit, zielVerfolgt := .ja,
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .gesundheit, zielVerfolgt := .ja,
     verhaeltnismaessig := .nein }
 
 /-- Das Ergebnis: Begräbnis nach religiösem Ritus: verletzt, unverhältnismäßig, nach Art 9 und nach Art 8 EMRK. -/

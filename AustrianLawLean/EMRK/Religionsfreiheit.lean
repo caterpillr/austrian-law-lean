@@ -147,7 +147,7 @@ def Lebensbereich.schutzbereich (l : Lebensbereich) : Wertung :=
 /-- Der Sachverhalt einer Prüfung nach Art 9 EMRK: Schutzbereich aus dem Lebensbereich, der Rest wie in der Schablone. -/
 def sachverhalt (l : Lebensbereich) (eingriff : Bool) (grundlage : Wertung) (ziel : Option Art9Ziel)
     (zielVerfolgt verhaeltnismaessig : Wertung) : Sachverhalt Art9Ziel :=
-  { schutzbereich := l.schutzbereich, eingriff := eingriff, gesetzlicheGrundlage := grundlage, ziel := ziel,
+  { schutzbereich := l.schutzbereich, eingriff := Wertung.ofBool eingriff, gesetzlicheGrundlage := grundlage, ziel := ziel,
     zielVerfolgt := zielVerfolgt, verhaeltnismaessig := verhaeltnismaessig }
 
 /-- Die Prüfung nach Art 9 EMRK. -/
@@ -226,7 +226,7 @@ example : pruefeArt9 { beispielReligion .gesundheit with gesetzlicheGrundlage :=
     = .offen .gesetzlicheGrundlage := by decide
 
 /-- Kein Eingriff (der Staat hat nicht gehandelt). -/
-example : pruefeArt9 { beispielReligion .gesundheit with eingriff := false } = .keinEingriff := by decide
+example : pruefeArt9 { beispielReligion .gesundheit with eingriff := .nein } = .keinEingriff := by decide
 
 /-- Nicht betroffen: Der Schutzbereich ist `nein`. -/
 example : pruefeArt9 { beispielReligion .gesundheit with schutzbereich := .nein } = .nichtBetroffen := by decide

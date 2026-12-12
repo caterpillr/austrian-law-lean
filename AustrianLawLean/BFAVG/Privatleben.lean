@@ -156,7 +156,7 @@ def folge : Ausspruch → Folge
     Ist die Prüfung nach Art 8 EMRK **offen** (Schutzbereich, gesetzliche Grundlage, Zielverfolgung oder Verhältnismäßigkeit nicht entschieden), gibt es **keine** Abwägung (`none`):
     Aus einer offenen Wertung folgt weder „dringend geboten“ noch „nicht dringend geboten“, also auch kein Ausspruch. Bei entschiedenen Wertungen ist die Abwägung dieselbe wie
     bisher (Eingriff, wenn Schutzbereich und Eingriff gegeben sind; dringend geboten genau bei „gerechtfertigt“). Das ist **vorsichtig**: Ist der Schutzbereich
-    offen und fehlt der Eingriff (`Sachverhalt.eingriff` ist `false`), stünde „kein Eingriff“ in jeder Verfeinerung fest, die Abwägung bleibt trotzdem `none`
+    offen und fehlt der Eingriff (`Sachverhalt.eingriff` ist `nein`), stünde „kein Eingriff“ in jeder Verfeinerung fest, die Abwägung bleibt trotzdem `none`
     (Review vom 10. 12. 2026, Hinweis). **Stille Annahme (nicht Teil der Umstellung):** `bezugDauerhaftBerechtigter` ist hier fest `false`; ob die Maßnahme
     schon allein wegen des Privat- und Familienlebens im Hinblick auf Österreicher oder Dauerberechtigte unzulässig wäre (Abs 3 Satz 3), prüft diese Brücke nicht
     und nimmt „nein“ an; „auf Dauer“ hängt damit allein am Parameter `dauerhaft`. -/

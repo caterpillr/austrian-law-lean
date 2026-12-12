@@ -253,7 +253,7 @@ theorem variante_e_infostand :
     Sicherheit des Verkehrs (`zielVerfolgt`); der Fall fragt nach der gesetzlichen Grundlage und der Abwägung. -/
 def sachverhaltBestrafung (s : Szenario) (w : VersG.Begriff.Wertung) (abwaegung : Grundlagen.Wertung.Wertung) :
     Sachverhalt Ziel :=
-  { schutzbereich := .ja, eingriff := true,
+  { schutzbereich := .ja, eingriff := .ja,
     gesetzlicheGrundlage :=
       Grundlagen.Wertung.Wertung.ofBool (bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit),
     ziel := some .oeffentlicheSicherheit, zielVerfolgt := .ja, verhaeltnismaessig := abwaegung }
@@ -261,7 +261,7 @@ def sachverhaltBestrafung (s : Szenario) (w : VersG.Begriff.Wertung) (abwaegung 
 /-- Dasselbe für Art 13 StGG (mit den entsprechenden Annahmen; das öffentliche Interesse liegt vor). -/
 def sachverhaltBestrafungStGG (s : Szenario) (w : VersG.Begriff.Wertung)
     (abwaegung : Grundlagen.Wertung.Wertung) : Sachverhalt Interesse :=
-  { schutzbereich := .ja, eingriff := true,
+  { schutzbereich := .ja, eingriff := .ja,
     gesetzlicheGrundlage :=
       Grundlagen.Wertung.Wertung.ofBool (bewilligungspflichtigNachRsp (einordnungVon w s) s.taetigkeit),
     ziel := some .oeffentlich, zielVerfolgt := .ja, verhaeltnismaessig := abwaegung }

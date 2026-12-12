@@ -68,6 +68,9 @@ Parameter; die Voraussetzung, dass die Bedarfsgemeinschaft Mindestsicherung nach
   Volljährigen, § 7 Abs 2 Z 1 mit Wohngemeinschaft im Einzelnen), erhöhte Obergrenzen für Paare (die
   Verordnung nennt sie nur für Alleinerziehende), Härtefallprüfung (§ 9 Abs 5), Nachweis der Miete,
   Abzug sonstiger Leistungen (Wohnbeihilfe, Wohnbeihilfe nach Landesrecht) von der Miete im Einzelnen.
+* Ob die Bedarfsgemeinschaft eine Leistung nach § 8 Abs 1 erhält (`erhaeltLeistung`, § 9 Abs 2), ist hier ein Parameter;
+  das Zusammenspiel mit Mindeststandard, Einkommen und Fünf-Euro-Schwelle steht in `WMG.Gesamtleistung.ergebnis`, im Fenster
+  unter fünf Euro bleibt es dort offen (`WMG.Gesamtleistung.offen_gdw`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,6 +142,23 @@ example :
     mietbeihilfe true 38000 2 2 39049 (obergrenze (.alleinerziehend 1)) = 0 ∧
     mietbeihilfe false 80000 2 2 39049 (obergrenze (.alleinerziehend 1)) = 0 ∧
     mietbeihilfe true 80000 2 3 39049 (obergrenze (.alleinerziehend 1)) = 14284 := by
+  decide
+
+/-- Beispiel zu `obergrenze` (Review PR #883, geschlossene Lücken; die Beträge der WMG-VO 2026 Art. 1 § 2 Abs 1 und 3 sind
+    gegen den RIS-Text gelesen): Alleinstehende 667,78 Euro, Paar 899,31 Euro; Alleinerziehende mit einem bis zehn Kindern
+    (776,06 bis 1 648,85 Euro, ab zehn Kindern dieselbe), Paare mit einem bis zehn Kindern (986,01 bis 1 766,31 Euro); die
+    erhöhten Obergrenzen für Alleinerziehende mit einem bis acht Kindern (868,55 bis 1 475,45 Euro), für neun Kinder gibt es keine. -/
+example :
+    obergrenze .alleinstehend = 66778 ∧ obergrenze .paar = 89931 ∧
+    (List.range 10).map (fun i => obergrenze (.alleinerziehend (i + 1))) =
+      [77606, 87568, 97530, 107492, 117454, 127416, 137378, 147341, 156215, 164885] ∧
+    obergrenze (.alleinerziehend 11) = 164885 ∧
+    (List.range 10).map (fun i => obergrenze (.paarMitKindern (i + 1))) =
+      [98601, 107271, 115941, 124611, 133281, 141951, 150621, 159291, 167961, 176631] ∧
+    obergrenze (.paarMitKindern 11) = 176631 ∧
+    (List.range 8).map (fun i => alleinerziehendeObergrenzeErhoeht (i + 1)) =
+      [some 86855, some 95525, some 104195, some 112865, some 121535, some 130205, some 138875, some 147545] ∧
+    alleinerziehendeObergrenzeErhoeht 9 = none := by
   decide
 
 /-- Befund: Die Mietbeihilfe ist nie höher als die Obergrenze abzüglich der Grundbeträge. -/

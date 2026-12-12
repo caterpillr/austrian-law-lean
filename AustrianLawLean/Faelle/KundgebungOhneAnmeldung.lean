@@ -102,7 +102,7 @@ def anzeigeVor (stunden : Nat) : VersG.Anzeige.Anzeige :=
 /-- Die Auflösung als Eingriff in Art 11 EMRK. Die Grundlage ist § 13 Abs 1 VersG (versäumte Anzeige: Tatsache), die Notwendigkeit
     ist das Ergebnis der Rechtsprechung (`aufloesungNachRechtsprechung`): Schutzgut gefährdet oder § 13 Abs 2. -/
 def aufloesungSachverhalt (a : Aufloesung) : Sachverhalt Ziel :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := Wertung.ofBool a.anzeigeMangel,
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := Wertung.ofBool a.anzeigeMangel,
     ziel := some .oeffentlicheSicherheit, zielVerfolgt := .ja, verhaeltnismaessig := aufloesungNachRechtsprechung a }
 
 /-- Hauptfall: nicht angezeigt; **Annahme des Falls:** friedlich, kein Schutzgut gefährdet, keine gesetzwidrigen Vorgänge, kein bedrohender

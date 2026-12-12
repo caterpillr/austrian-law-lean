@@ -407,7 +407,7 @@ structure Untersagungsbescheid where
 /-- Der Sachverhalt für die Schablone: Die Untersagung ist der Eingriff, die gesetzliche Grundlage folgt aus
     § 6. -/
 def Untersagungsbescheid.sachverhalt (u : Untersagungsbescheid) : Sachverhalt Ziel :=
-  { schutzbereich := u.friedlich, eingriff := true,
+  { schutzbereich := u.friedlich, eingriff := .ja,
     gesetzlicheGrundlage := (untersagung u.lage).alsGrundlage, ziel := u.genanntesZiel,
     zielVerfolgt := u.zielVerfolgt, verhaeltnismaessig := u.verhaeltnismaessig }
 

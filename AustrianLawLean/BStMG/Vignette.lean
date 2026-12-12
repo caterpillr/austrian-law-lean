@@ -125,6 +125,15 @@ Für AP 105 zusätzlich am 7. Dezember 2026: `"BStMG 2002 §11"` beim VwGH (24 R
 VfGH und bei `Justiz` (je 0 Treffer) und `"BStMG 2002 §12"` beim VwGH (4 Rechtssätze, alle VwGH 2003/03/0163, zum
 Gemeingebrauch, nicht zu den Vignettenpreisen) und bei `Justiz` (0 Treffer). Keine Rechtsprechung zur Formel „ab dem
 1. Dezember … zur Benützung berechtigen“ und zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026.
+Zur Zahl der Tage, an denen eine Vignette berechtigt (Abschnitt »An wie vielen Tagen jede Vignette berechtigt«), am 12. Dezember 2026 erneut `"BStMG 2002 §11"` beim VwGH:
+dieselben 24 Rechtssätze (der jüngste vom 10. Juli 2026, Ra 2026/06/0105); nach der Durchsicht vom 7. Dezember betrifft
+keiner die Zahl dieser Tage. § 11 BStMG hat am 12. Dezember 2026 dieselbe Dokumentnummer (`NOR40272738`).
+Zum Beginn der Berechtigung nach dem Kauf einer digitalen Vignette (nicht modelliert, `## Nicht modelliert`) gibt es
+die Rechtssätze VwGH Ra 2023/06/0158 (8. 9. 2023) und Ra 2023/06/0250 (6. 2. 2024, ECLI:AT:VWGH:2024:RA2023060250.L01); der
+zweite sagt für den Konsumenten: »ist der Erwerber frühestens ab dem 18. Tag nach Bezug der digitalen Vignette zur Benützung der
+Autobahnen und Schnellstraßen berechtigt«, für den Unternehmer (kein Rücktrittsrecht) kann »als erster Tag der Gültigkeit der
+digitalen Vignette der Tag des Bezugs gewählt werden«. Das betrifft den frühesten wählbaren ersten Gültigkeitstag, nicht die Zahl
+der Tage ab diesem (Ergänzung im Review PR #888).
 Zur Rechtsnatur der Mautordnung (siehe `## Spannungen`): VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur
 Rechtsnatur der auf Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits
 ausgesprochen, dass diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“. Der
@@ -255,6 +264,20 @@ AGENTS.md 4.8: Dass beide auseinandergehen, hängt an der Lesart der Formel und 
   Entscheidungsdatum ab 1. November 2026 (0 Treffer), `ris.py gesetz "Vignettenpreisverordnung"` (nur die Verordnung 2025,
   keine für Vignetten ab 1. Dezember 2026), `ris.py aenderungen --tage 14 --teil alle` (keine Kundmachung zu BStMG,
   Vignette oder Maut). Das Papier dazu: `paper/vignette/vergessene-uebergangsregel.tex`.
+* **An wie vielen Tagen jede Vignette berechtigt (`tage_zweimonats`, `tage_zweimonats_grenzen`, `zweimonats_gleiches_ende`,
+  `zweimonats_klemmung`, `tage_jahresvignette`, `tage_zehntages_eintages`):** Für jeden gültigen ersten Gültigkeitstag ab
+  dem Jahr 2000 berechtigt die Zweimonatsvignette an 60 bis 63 Kalendertagen (erster und letzter Tag mitgezählt, der
+  erste als ganzer Tag; wann eine gekaufte digitale Vignette wirksam wird, ist nicht modelliert), und
+  beide Grenzen werden erreicht: ab 31. Dezember 2026 bis 28. Februar 2027 sind es 60, ab 1. Juli 2027 bis 1. September
+  2027 sind es 63. Wer am 28., 29., 30. oder 31. Dezember 2026 beginnt, hat dasselbe Ende (28. Februar 2027) und damit
+  63, 62, 61 oder 60 Tage; allgemein endet eine Zweimonatsvignette, deren Tagesdatum im zweiten Monat fehlt, wie die
+  ab dem Tag desselben Monats, dessen Zahl die Länge des zweiten Monats ist (ab 31. Juli wie ab 30. Juli,
+  `zweimonats_klemmung`), und ein späterer Beginn ergibt nie ein
+  früheres Ende (`zweimonats_ende_monoton`). Die
+  Jahresvignette für das Kalenderjahr `k` (ab 2001) berechtigt an 427 Tagen, an 428, wenn `k` ein Schaltjahr ist (die
+  für 2028 schließt den 29. Februar 2028 ein); die Zehntagesvignette an 10, die Eintagesvignette an einem Tag
+  (ausgewiesen: unmittelbar aus der Definition). Das folgt aus dem Wortlaut von § 11 Abs 1 in der Umsetzung des Modells
+  (`Vignette.letzterTag`, für die Zweimonatsvignette mit der Lesart des Befunds oben).
 * **Die Stafflung der fahrleistungsabhängigen Maut (`achsenfaktor_monoton`):** Mehr Achsen sind nie
   billiger (100, 140, 210 vH des Grundtarifs).
 
@@ -266,7 +289,8 @@ nicht modelliert. (2) Die Vignettenpreise aus § 12 Abs 2 gelten für 2024; die 
 kundgemacht (Stand 5. Dezember 2026); die Preise der Jahresvignette 2027 sind daher offen. (3) Beträge in Cent. (4) Ein Kraftfahrzeug mit drei
 Rädern gilt nach § 10 Abs 3 als einspurig (auch wenn es mehr als 3,5 Tonnen wiegt). (5) Der erste und der letzte Gültigkeitstag
 einer Vignette liegen in dieser Reihenfolge (`erster ≤ letzterTag`); die Sätze zu `LesartAb` setzen das als Annahme `h`
-voraus; sie ist für die Vignetten der Beispiele (Datum ab dem Jahr 2000) nachgerechnet, nicht allgemein bewiesen.
+voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab dem Jahr 2000 ist, ist sie bewiesen
+(`erster_le_letzter`); `lesarten_weichen_ab_gdw_gueltig` und `wortlaut_strenger_gueltig` kommen ohne sie aus.
 
 ## Nicht modelliert
 
@@ -275,7 +299,8 @@ voraus; sie ist für die Vignetten der Beispiele (Datum ab dem Jahr 2000) nachge
   beiden Lesarten, `LesartAb`, nicht das Außerkrafttreten und nicht die Reihenfolge der Verordnungen).
 * Ob die Mautordnung (Punkt 1.5) mit § 11 Abs 2 Satz 2 BStMG vereinbar ist (Issue 78): keine Entscheidung, auch
   keine Prüfung durch das Modell; die Voreinstellung `.beginn` ist eine Wertung.
-* Der Beginn der Wirksamkeit einer digitalen Vignette nach dem Kauf (Verbraucherrecht, Mautordnung),
+* Der Beginn der Wirksamkeit einer digitalen Vignette nach dem Kauf (Verbraucherrecht, Mautordnung; VwGH Ra 2023/06/0250: für den
+  Konsumenten frühestens ab dem 18. Tag nach dem Bezug, siehe `## Rechtsprechung`),
   Ersatz- und Umregistrierung (§ 11 Abs 4 bis 6), Mitführen der Klebevignette (§ 11 Abs 3), Mautordnung.
 * Die Verordnungen: Mautabschnitte, Ausnahmen nach § 13 Abs 1 und 1b, § 1 Abs 2; die Tarife pro
   Kilometer (§ 9 Abs 2, Verordnung), die Emissionsklassen (§ 9 Abs 8 und 9), Entgelt der Streckenmaut
@@ -663,6 +688,234 @@ theorem gilt_am_ersten_tag (v : Vignette) (h : v.erster.toTag ≤ v.letzterTag) 
     v.gueltigAm v.erster.toTag = true := by
   simp [Vignette.gueltigAm, h]
 
+/-! ## An wie vielen Tagen jede Vignette berechtigt (§ 11 Abs 1)
+
+Die meisten Sätze dieses Abschnitts setzen einen gültigen ersten Gültigkeitstag ab dem Jahr 2000 voraus (Annahmen `hd`
+und `h2000`; die Tageszählung `Grundlagen.Datum.toTag` beginnt am 1. Jänner 2000), die Sätze zur Jahresvignette ein
+Kalenderjahr ab 2001. Sie beweisen die Annahme `erster ≤ letzterTag` der Sätze zu `LesartAb` allgemein
+(`erster_le_letzter`) und zählen die Kalendertage, an denen eine Vignette zur Benützung berechtigt (`Vignette.tage`).
+Bei der Jahresvignette ist das nicht ihre „Gültigkeitsdauer“ im Sinn von § 11 Abs 5 Satz 2 (`NOR40272738`: „Gültigkeitsdauer (Abs. 1
+erster Satz)“, das Kalenderjahr), sondern das Kalenderjahr samt Dezember des Vorjahres und Jänner des Folgejahres.
+Gezählt wird ab dem ersten Gültigkeitstag als ganzem Tag; wann eine gekaufte digitale Vignette wirksam wird, ist nicht
+modelliert (`## Nicht modelliert`). -/
+
+/-- Zahl der Kalendertage, an denen die Vignette zur Benützung berechtigt, der erste und der letzte Gültigkeitstag
+    mitgezählt (§ 11 Abs 1, `NOR40272738`; bei der Zweimonatsvignette endet die Gültigkeit nach Satz 3 und 4 „mit Ablauf“ des letzten
+    Tages). -/
+def Vignette.tage (v : Vignette) : Nat := v.letzterTag + 1 - v.erster.toTag
+
+/-- **Der erste Gültigkeitstag liegt nie nach dem letzten**, für jede Vignette mit gültigem ersten Gültigkeitstag ab
+    dem Jahr 2000. Das ist die Annahme `h` der Sätze `erfasst_wortlaut_iff`, `lesarten_weichen_ab_gdw`,
+    `lesarten_gleich_sonst`, `wortlaut_strenger`, `bruecke_zwei_preise` und `gilt_am_ersten_tag`; sie folgt aus
+    § 11 Abs 1, wie das Modell ihn umsetzt (`Vignette.letzterTag`). Bei der Zweimonatsvignette trägt es
+    `Grundlagen.Datum.monate_laenge` (zwei Monate sind mindestens 59 Tage). -/
+theorem erster_le_letzter (v : Vignette) (hd : v.erster.gueltig = true) (h2000 : 2000 ≤ v.erster.jahr) :
+    v.erster.toTag ≤ v.letzterTag := by
+  obtain ⟨typ, d⟩ := v
+  simp only at hd h2000
+  cases typ with
+  | jahres =>
+    have hl := Grundlagen.Datum.tageImJahr_le d hd
+    have h1 := Grundlagen.Datum.tageVorJahr_succ d.jahr h2000
+    have h2 := Grundlagen.Datum.tageVorJahr_succ (d.jahr + 1) (by omega)
+    have hm : Grundlagen.Datum.tageVorMonat (d.jahr + 2) 1 = 0 := by simp [Grundlagen.Datum.tageVorMonat]
+    have e1 : 365 ≤ (if Grundlagen.Datum.schaltjahr d.jahr then 366 else 365) := by split <;> omega
+    have e2 : 365 ≤ (if Grundlagen.Datum.schaltjahr (d.jahr + 1) then 366 else 365) := by split <;> omega
+    rw [show d.jahr + 1 + 1 = d.jahr + 2 by omega] at h2
+    have hl' : Grundlagen.Datum.tageVorMonat d.jahr d.monat + d.tag ≤ 366 := by split at hl <;> omega
+    simp only [Vignette.letzterTag, tagNr, Datum.toTag, Grundlagen.Datum.toTag, hm]
+    show (_ : Nat) ≤ _
+    omega
+  | zweimonats =>
+    have h := Grundlagen.Datum.monate_laenge d 2 hd h2000
+    simp only [Vignette.letzterTag, Datum.toTag, plusMonate]
+    have : Grundlagen.Datum.monateUntergrenze 2 = 59 := by decide
+    dsimp only [Tag] at *
+    omega
+  | zehntages => simp only [Vignette.letzterTag]; dsimp only [Tag]; omega
+  | eintages => simp only [Vignette.letzterTag]; dsimp only [Tag]; omega
+
+/-- Die Annahme von `erster_le_letzter` ist nicht leer: die Zweimonatsvignette ab 31. Dezember 2026 (endet mit Ablauf des
+    28. Februar 2027) und die Jahresvignette 2027. -/
+example : ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).erster.toTag ≤
+      ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag ∧
+    (jahresvignette 2027).erster.toTag ≤ (jahresvignette 2027).letzterTag :=
+  ⟨erster_le_letzter _ (by decide) (by decide), erster_le_letzter _ (by decide) (by decide)⟩
+
+/-- Die Vignette berechtigt an genau `tage` aufeinanderfolgenden Kalendertagen, beginnend mit dem ersten
+    Gültigkeitstag, für jede Vignette. **Ausgewiesen:** Das folgt unmittelbar aus den Definitionen `Vignette.gueltigAm`
+    und `Vignette.tage`; der Satz verbindet nur die Zahl `tage` mit `gueltigAm`. -/
+theorem gueltigAm_iff_tage (v : Vignette) (t : Tag) :
+    v.gueltigAm t = true ↔ v.erster.toTag ≤ t ∧ t < v.erster.toTag + v.tage := by
+  simp only [Vignette.gueltigAm, Vignette.tage, Bool.and_eq_true, decide_eq_true_eq]
+  dsimp only [Tag] at *
+  omega
+
+/-- Beispiel zu `gueltigAm_iff_tage`: Die Zehntagesvignette ab 1. Dezember 2026 berechtigt am 10. Dezember (Tag 10 von
+    10), am 11. Dezember nicht mehr. -/
+example : ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).gueltigAm (tagNr 2026 12 10) = true ∧
+    ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).gueltigAm (tagNr 2026 12 11) = false :=
+  ⟨(gueltigAm_iff_tage _ _).2 (by decide),
+    Bool.eq_false_iff.2 fun h => absurd ((gueltigAm_iff_tage _ _).1 h).2 (by decide)⟩
+
+/-- Zehntages- und Eintagesvignette: 10 und 1 Kalendertag, für jeden ersten Gültigkeitstag. **Ausgewiesen:** Das
+    folgt unmittelbar aus der Definition `Vignette.letzterTag` (erster Tag plus 9, erster Tag selbst), die § 11 Abs 1
+    Satz 5 und 6 (`NOR40272738`: „während zehn aufeinanderfolgender Kalendertage“, „Gültigkeit von einem Kalendertag“) umsetzt. -/
+theorem tage_zehntages_eintages (d : Datum) :
+    ({ typ := .zehntages, erster := d } : Vignette).tage = 10 ∧
+    ({ typ := .eintages, erster := d } : Vignette).tage = 1 := by
+  simp only [Vignette.tage, Vignette.letzterTag]
+  omega
+
+/-- Beispiel zu `tage_zehntages_eintages`: die Zehntagesvignette ab 1. Dezember 2026 und die Eintagesvignette am
+    5. Dezember 2026. -/
+example : ({ typ := .zehntages, erster := ⟨2026, 12, 1⟩ } : Vignette).tage = 10 ∧
+    ({ typ := .eintages, erster := ⟨2026, 12, 5⟩ } : Vignette).tage = 1 :=
+  ⟨(tage_zehntages_eintages _).1, (tage_zehntages_eintages _).2⟩
+
+/-- **Die Zweimonatsvignette berechtigt an 60 bis 63 Kalendertagen**, für jeden gültigen ersten Gültigkeitstag ab
+    2000. Sie endet nach § 11 Abs 1 Satz 3 und 4 (`NOR40272738`) mit Ablauf des Tages mit demselben Tagesdatum im zweiten Monat (fehlt
+    er, des Monatsletzten), das ist `plusMonate d 2`, 59 bis 62 Tage nach dem ersten Gültigkeitstag
+    (`Grundlagen.Datum.monate_laenge`); mit dem ersten Tag mitgezählt sind es 60 bis 63 Tage. Beide Grenzen werden
+    erreicht (`tage_zweimonats_grenzen`). Dass der Tag mit demselben Tagesdatum selbst noch gilt, steht im Wortlaut
+    („mit Ablauf jenes Tages“); dass der erste Gültigkeitstag ganz mitzählt, ist die Annahme von `gueltigAm` (wann eine
+    gekaufte digitale Vignette wirksam wird, ist nicht modelliert, siehe Dateikopf). -/
+theorem tage_zweimonats (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
+    60 ≤ ({ typ := .zweimonats, erster := d } : Vignette).tage ∧
+    ({ typ := .zweimonats, erster := d } : Vignette).tage ≤ 63 := by
+  have h := Grundlagen.Datum.monate_laenge d 2 hd h2000
+  have hu : Grundlagen.Datum.monateUntergrenze 2 = 59 := by decide
+  have ho : Grundlagen.Datum.monateObergrenze 2 = 62 := by decide
+  simp only [Vignette.tage, Vignette.letzterTag, Datum.toTag, plusMonate]
+  omega
+
+/-- Beide Grenzen von `tage_zweimonats` werden erreicht: ab 31. Dezember 2026 bis 28. Februar 2027 sind es 60 Tage (der
+    31. fehlt im Februar, Satz 4), ab 1. Juli 2027 bis 1. September 2027 sind es 63 (Juli und August haben je 31
+    Tage), ebenso ab 1. Dezember 2026 bis 1. Februar 2027. Im Schaltjahr gilt die ab 31. Dezember 2027 bis
+    29. Februar 2028, 61 Tage. -/
+theorem tage_zweimonats_grenzen :
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).tage = 60 ∧
+    ({ typ := .zweimonats, erster := ⟨2027, 7, 1⟩ } : Vignette).letzterTag = tagNr 2027 9 1 ∧
+    ({ typ := .zweimonats, erster := ⟨2027, 7, 1⟩ } : Vignette).tage = 63 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 1⟩ } : Vignette).letzterTag = tagNr 2027 2 1 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 1⟩ } : Vignette).tage = 63 ∧
+    ({ typ := .zweimonats, erster := ⟨2027, 12, 31⟩ } : Vignette).letzterTag = tagNr 2028 2 29 ∧
+    ({ typ := .zweimonats, erster := ⟨2027, 12, 31⟩ } : Vignette).tage = 61 := by
+  decide
+
+/-- Beispiel zu `tage_zweimonats`: Die Zweimonatsvignette ab 1. Oktober 2026 (bis 1. Dezember 2026) liegt zwischen den
+    Grenzen. -/
+example : 60 ≤ ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).tage ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).tage ≤ 63 :=
+  tage_zweimonats _ (by decide) (by decide)
+
+/-- **Ein späterer Beginn ergibt nie ein früheres Ende der Zweimonatsvignette** (für gültige erste Gültigkeitstage ab
+    2000, `Grundlagen.Datum.plusMonate_mono`), aber wegen Satz 4 (fehlt der Tag im zweiten Monat, endet sie mit dem
+    Monatsletzten) nicht immer ein späteres: siehe `zweimonats_gleiches_ende`. -/
+theorem zweimonats_ende_monoton (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr)
+    (hle : Grundlagen.Datum.le a b = true) :
+    ({ typ := .zweimonats, erster := a } : Vignette).letzterTag ≤
+      ({ typ := .zweimonats, erster := b } : Vignette).letzterTag :=
+  Grundlagen.Datum.plusMonate_mono a b 2 ha hb h2000 hle
+
+/-- **Befund: Wer die Zweimonatsvignette am 29., 30. oder 31. Dezember 2026 beginnen lässt, hat dasselbe Ende**, den
+    28. Februar 2027 (Satz 4: der 29., 30. und 31. fehlen im Februar 2027), und damit 62, 61 oder 60 Tage. Wer am
+    28. Dezember beginnt, endet ebenfalls am 28. Februar (Satz 3), mit 63 Tagen. Allgemein: `zweimonats_klemmung`. -/
+theorem zweimonats_gleiches_ende :
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 28⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 29⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 30⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 28⟩ } : Vignette).tage = 63 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 29⟩ } : Vignette).tage = 62 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 30⟩ } : Vignette).tage = 61 ∧
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).tage = 60 := by
+  decide
+
+/-- **Satz 4 für jeden Beginn:** Fehlt das Tagesdatum des ersten Gültigkeitstags `d` im zweiten Monat (es ist größer als
+    dessen Länge `L`), endet die Zweimonatsvignette ab `d` am selben Tag wie die ab dem `L`-ten desselben Monats, also wie
+    eine, die früher beginnt; wer in den letzten Tagen eines Monats beginnt, dessen übernächster Monat kürzer ist, verliert
+    daher Tage gegenüber dem `L`-ten. Gilt für jedes `d` (Jahr und Monat des Endes hängen nicht vom Tag ab, der Tag des
+    Endes ist nach der Klemmregel `L`). -/
+theorem zweimonats_klemmung (d : Datum)
+    (h : Grundlagen.Datum.tageImMonat (plusMonate d 2).jahr (plusMonate d 2).monat < d.tag) :
+    ({ typ := .zweimonats, erster := d } : Vignette).letzterTag =
+      ({ typ := .zweimonats,
+         erster := { d with tag := Grundlagen.Datum.tageImMonat (plusMonate d 2).jahr (plusMonate d 2).monat } } :
+        Vignette).letzterTag := by
+  simp only [plusMonate, Grundlagen.Datum.plusMonate] at h
+  simp only [Vignette.letzterTag, plusMonate, Grundlagen.Datum.plusMonate, Nat.min_self]
+  rw [Nat.min_eq_right (Nat.le_of_lt h)]
+
+/-- Beispiel zu `zweimonats_klemmung`: ab 31. Juli 2027 endet die Zweimonatsvignette wie die ab 30. Juli 2027, am
+    30. September 2027 (der 31. fehlt im September). -/
+example : ({ typ := .zweimonats, erster := ⟨2027, 7, 31⟩ } : Vignette).letzterTag =
+    ({ typ := .zweimonats, erster := ⟨2027, 7, 30⟩ } : Vignette).letzterTag ∧
+    ({ typ := .zweimonats, erster := ⟨2027, 7, 30⟩ } : Vignette).letzterTag = tagNr 2027 9 30 :=
+  ⟨zweimonats_klemmung ⟨2027, 7, 31⟩ (by decide), by decide⟩
+
+/-- Beispiel zu `zweimonats_ende_monoton`: Der Beginn am 30. Dezember 2026 endet nicht später als der am 31. Dezember
+    (beide am 28. Februar 2027). -/
+example : ({ typ := .zweimonats, erster := ⟨2026, 12, 30⟩ } : Vignette).letzterTag ≤
+    ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag :=
+  zweimonats_ende_monoton _ _ (by decide) (by decide) (by decide) (by decide)
+
+/-- **Die Jahresvignette für das Kalenderjahr `k` berechtigt an 427 Kalendertagen, im Schaltjahr an 428**, für jedes
+    Kalenderjahr ab 2001: vom 1. Dezember des Vorjahres bis 31. Jänner des Folgejahres (§ 11 Abs 1 Satz 1, `NOR40272738`: „auch im
+    Dezember des Vorjahres und im Jänner des Folgejahres“), also 31 + 365 (oder 366) + 31 Tage. Das Vorjahr und das
+    Folgejahr zählen nur mit Dezember und Jänner und damit ohne Februar; ein Schalttag zählt nur, wenn `k` selbst ein
+    Schaltjahr ist. -/
+theorem tage_jahresvignette (k : Nat) (hk : 2001 ≤ k) :
+    (jahresvignette k).tage = 427 + (if Grundlagen.Datum.schaltjahr k then 1 else 0) := by
+  have h1 := Grundlagen.Datum.tageVorJahr_succ (k - 1) (by omega)
+  have h2 := Grundlagen.Datum.tageVorJahr_succ k (by omega)
+  rw [show k - 1 + 1 = k by omega] at h1
+  have hm : Grundlagen.Datum.tageVorMonat (k + 1) 1 = 0 := by simp [Grundlagen.Datum.tageVorMonat]
+  have hd := Grundlagen.Datum.tageVorMonat_dezember (k - 1)
+  simp only [Vignette.tage, Vignette.letzterTag, jahresvignette, tagNr, Datum.toTag, Grundlagen.Datum.toTag]
+  rw [show k - 1 + 2 = k + 1 by omega, hm]
+  cases hs : Grundlagen.Datum.schaltjahr k <;> cases hs' : Grundlagen.Datum.schaltjahr (k - 1) <;>
+    simp only [hs, hs', Bool.false_eq_true, ↓reduceIte] at h1 h2 hd ⊢
+  all_goals (show (_ : Nat) = _; omega)
+
+/-- Beispiele zu `tage_jahresvignette`: Die Jahresvignette 2027 (1. Dezember 2026 bis 31. Jänner 2028) berechtigt an 427
+    Tagen, die für 2028 (1. Dezember 2027 bis 31. Jänner 2029, mit dem 29. Februar 2028) an 428; die für 2100 (kein
+    Schaltjahr) an 427. -/
+example : (jahresvignette 2027).tage = 427 ∧ (jahresvignette 2028).tage = 428 := by decide
+
+example : (jahresvignette 2028).tage = 428 := by
+  rw [tage_jahresvignette 2028 (by decide)]; decide
+
+example : (jahresvignette 2100).tage = 427 := by
+  rw [tage_jahresvignette 2100 (by decide)]; decide
+
+/-- **Befund: Die Lesarten der Formel „ab dem 1. Dezember 2026“ weichen genau bei den Vignetten ab, die vor dem 1.
+    Dezember 2026 beginnen und an diesem Tag oder später noch gelten**, für jede Zehntages-, Zweimonats- oder
+    Jahresvignette mit gültigem ersten Gültigkeitstag ab 2000, ohne die Annahme `h` von `lesarten_weichen_ab_gdw`
+    (sie folgt aus `erster_le_letzter`). -/
+theorem lesarten_weichen_ab_gdw_gueltig (v : Vignette) (hn : v.typ ≠ .eintages) (hd : v.erster.gueltig = true)
+    (h2000 : 2000 ≤ v.erster.jahr) :
+    v.klebevignetteZulaessig .beginn ≠ v.klebevignetteZulaessig .wortlaut ↔
+      (v.erster.toTag < tagNr 2026 12 1 ∧ tagNr 2026 12 1 ≤ v.letzterTag) :=
+  lesarten_weichen_ab_gdw v hn (erster_le_letzter v hd h2000)
+
+/-- **Befund: Der Wortlaut ist für jede Vignette mit gültigem ersten Gültigkeitstag ab 2000 strenger** als die
+    Beginn-Lesart (`wortlaut_strenger` ohne die Annahme `h`). -/
+theorem wortlaut_strenger_gueltig (v : Vignette) (hd : v.erster.gueltig = true) (h2000 : 2000 ≤ v.erster.jahr)
+    (hz : v.klebevignetteZulaessig .wortlaut = true) : v.klebevignetteZulaessig .beginn = true :=
+  wortlaut_strenger v (erster_le_letzter v hd h2000) hz
+
+/-- Beispiele zu `lesarten_weichen_ab_gdw_gueltig` und `wortlaut_strenger_gueltig`: Die Zweimonatsvignette ab
+    15. November 2026 fällt unter den Unterschied (Beginn-Lesart Klebevignette zulässig, Wortlaut nicht), die ab
+    30. September 2026 ist in beiden Lesarten als Klebevignette zulässig. -/
+example : ({ typ := .zweimonats, erster := ⟨2026, 11, 15⟩ } : Vignette).klebevignetteZulaessig .beginn ≠
+    ({ typ := .zweimonats, erster := ⟨2026, 11, 15⟩ } : Vignette).klebevignetteZulaessig .wortlaut :=
+  (lesarten_weichen_ab_gdw_gueltig _ (by decide) (by decide) (by decide)).2 (by decide)
+
+example : ({ typ := .zweimonats, erster := ⟨2026, 9, 30⟩ } : Vignette).klebevignetteZulaessig .beginn = true :=
+  wortlaut_strenger_gueltig _ (by decide) (by decide) (by decide)
+
 /-! ## Preise (§ 12) -/
 
 /-- Auf volle zehn Cent abrunden. -/
@@ -825,6 +1078,24 @@ theorem bruecke_beispiele :
       LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 20⟩ } : Vignette) = false) := by
   decide
 
+/-- Grenzbeispiele zu den Stichtagen der Preisverordnungen (beide Seiten, Review PR #888, Mutationstest): Die Zehntagesvignette
+    ab 22. November 2024 gilt bis Ablauf des 1. Dezember 2024 und ist in der wörtlichen Lesart von der Formel der Verordnung von
+    2024 erfasst, die ab 21. November 2024 (bis 30. November) nicht; in der Beginn-Lesart ist die Eintagesvignette am
+    1. Dezember 2024 erfasst, die am 30. November 2024 nicht. Ebenso für den 1. Dezember 2025. Die Verordnung von 2025 war ab dem
+    23. Oktober 2025 in Kraft: Die Zweimonatsvignette ab 22. Oktober 2025 beginnt davor, die ab 23. Oktober 2025 nicht. -/
+example :
+    (LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zehntages, erster := ⟨2024, 11, 22⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zehntages, erster := ⟨2024, 11, 21⟩ } : Vignette) = false ∧
+      LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .eintages, erster := ⟨2024, 12, 1⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .eintages, erster := ⟨2024, 11, 30⟩ } : Vignette) = false) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 22⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 21⟩ } : Vignette) = false ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .eintages, erster := ⟨2025, 12, 1⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .eintages, erster := ⟨2025, 11, 30⟩ } : Vignette) = false) ∧
+    (({ typ := .zweimonats, erster := ⟨2025, 10, 22⟩ } : Vignette).erster.toTag < inKraftVpv2025 ∧
+      ¬ (({ typ := .zweimonats, erster := ⟨2025, 10, 23⟩ } : Vignette).erster.toTag < inKraftVpv2025)) := by
+  decide
+
 /-- Befund: Auch die Jahres-Formel der Preisnormen (Jahresvignetten, die im Jahr X zur Benützung berechtigen;
     § 12 Abs 5 letzter Satz BStMG sagt „in dem der Erlassung der Verordnung folgenden Jahr“, § 6 Abs 2 der
     Verordnung von 2024 „im Jahr 2025“) ist wörtlich nicht eindeutig: Die Jahresvignetten 2025 (gilt bis 31. Jänner
@@ -890,6 +1161,13 @@ example :
     mautpflichtig (some .heer) = false ∧ mautpflichtig none = true := by
   decide
 
+/-- Grenzbeispiel zu `kostenloseVignette` (Review PR #888, Mutationstest): Ein mehrspuriges Fahrzeug mit genau 3 500 kg
+    („bis 3,5 Tonnen“) hat Anspruch, eines mit 3 501 kg nicht. -/
+example :
+    kostenloseVignette ⟨true, true, true⟩ { spur := .mehrspurig, gesamtmasseKg := 3500 } = true ∧
+    kostenloseVignette ⟨true, true, true⟩ { spur := .mehrspurig, gesamtmasseKg := 3501 } = false := by
+  decide
+
 /-! ## Fahrleistungsabhängige Maut: Staffel nach Achsen (§ 9 Abs 5) -/
 
 /-- § 9 Abs 5 Z 1 bis 3 BStMG: Faktor in vH des Grundtarifs nach der Zahl der Achsen. Weniger als zwei
@@ -912,6 +1190,11 @@ theorem achsenfaktor_monoton (a b x y : Nat) (h : a ≤ b) (ha : achsenfaktor a 
 /-- Beispiele: Grundtarif 10 000 hundertstel Cent je Kilometer (angenommen, nicht aus dem RIS). -/
 example : tarifJeKm 10000 2 = some 10000 ∧ tarifJeKm 10000 3 = some 14000 ∧
     tarifJeKm 10000 4 = some 21000 ∧ tarifJeKm 10000 1 = none := by
+  decide
+
+/-- Rundungsbeispiel zu `tarifJeKm` (Review PR #888, Mutationstest): Grundtarif 5 mal 210 vH sind 10,5, kaufmännisch gerundet 11
+    (nicht 10); 11 mal 140 vH sind 15,4, gerundet 15. -/
+example : tarifJeKm 5 4 = some 11 ∧ tarifJeKm 11 3 = some 15 := by
   decide
 
 end AustrianLawLean.BStMG.Vignette

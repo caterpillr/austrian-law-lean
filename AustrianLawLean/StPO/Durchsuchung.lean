@@ -181,10 +181,10 @@ def hausrechtLage (l : Lage) (raum : Hausrecht.Raumart) (begruendet ermaechtigt 
     anordnung := if l.angeordnet = true ∧ l.bewilligt = true then .richter else .sicherheitsbehoerde,
     begruendet := begruendet, gefahrAmVerzug := l.gefahrImVerzug, ermaechtigt := ermaechtigt }
 
-/-- Der Sachverhalt der Eingriffsprüfung nach Art 8 EMRK (Wohnung): Die gesetzliche Grundlage ist das Kleene-„und“ der Seite des Hausrechtsgesetzes und der Seite der StPO; Eingriff ist die Durchsuchung (Tatsache); Ziel ist die Verhinderung von strafbaren Handlungen (Annahme des Modells: das Ziel des Strafverfahrens; ob es tatsächlich verfolgt wird und ob der Eingriff verhältnismäßig ist, bestimmt der Aufrufer). -/
+/-- Der Sachverhalt der Eingriffsprüfung nach Art 8 EMRK (Wohnung): Die gesetzliche Grundlage ist das Kleene-„und“ der Seite des Hausrechtsgesetzes und der Seite der StPO; Eingriff ist die Durchsuchung (`ja`: Annahme des Modells, dass die Durchsuchung einer Wohnung ein Eingriff in Art 8 EMRK ist; seit AP 204 ist der Eingriff eine Wertung); Ziel ist die Verhinderung von strafbaren Handlungen (Annahme des Modells: das Ziel des Strafverfahrens; ob es tatsächlich verfolgt wird und ob der Eingriff verhältnismäßig ist, bestimmt der Aufrufer). -/
 def art8Sachverhalt (l : Lage) (h : Hausrecht.Ergebnis) (schutzbereich zielVerfolgt verhaeltnismaessig : Wertung) :
     Sachverhalt Ziel :=
-  { schutzbereich := schutzbereich, eingriff := true,
+  { schutzbereich := schutzbereich, eingriff := .ja,
     gesetzlicheGrundlage := Wertung.und (Hausrecht.hausrechtsgesetzGewahrt h) (pruefe l).alsWertung,
     ziel := some .verbrechensverhuetung, zielVerfolgt := zielVerfolgt, verhaeltnismaessig := verhaeltnismaessig }
 

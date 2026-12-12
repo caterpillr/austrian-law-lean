@@ -71,7 +71,7 @@ theorem zahlen_der_entscheidung :
 /-- Die Eingriffsprüfung im Fall: Schutzbereich und Eingriff, gesetzliche Grundlage verneint (Verordnung überschreitet § 48 MedienG), legitimes Ziel bejaht,
     Verhältnismäßigkeit verneint (Wertungen des VfGH, die fehlende gesetzliche Grundlage als Übersetzung des Modells, siehe Kopf; das Ziel „Aufrechterhaltung der Ordnung“ ist eine Annahme des Modells). -/
 def fall : Sachverhalt Ziel :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .nein, ziel := some .aufrechterhaltungDerOrdnung,
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .nein, ziel := some .aufrechterhaltungDerOrdnung,
     zielVerfolgt := .ja, verhaeltnismaessig := .nein }
 
 /-- Die Maßnahme im Sinn von Art 13 Satz 2 StGG: Eine Verordnung, die das Anschlagen auf bestimmte Plätze beschränkt, ohne Vorkontrolle, ohne Bewilligungspflicht (§ 48 Satz 1 MedienG: „keiner behördlichen Bewilligung“)

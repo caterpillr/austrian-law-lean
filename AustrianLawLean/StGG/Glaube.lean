@@ -98,7 +98,7 @@ def schutzbereichStGG (l : Lebensbereich) : Wertung :=
 /-- Der Sachverhalt nach Art 14 StGG: Schutzbereich nach `schutzbereichStGG`, Schranken wie Art 9 Abs 2 EMRK. -/
 def sachverhaltStGG (l : Lebensbereich) (eingriff : Bool) (grundlage : Wertung) (ziel : Option Art9Ziel)
     (zielVerfolgt verhaeltnismaessig : Wertung) : Sachverhalt Art9Ziel :=
-  { schutzbereich := schutzbereichStGG l, eingriff := eingriff, gesetzlicheGrundlage := grundlage, ziel := ziel,
+  { schutzbereich := schutzbereichStGG l, eingriff := Wertung.ofBool eingriff, gesetzlicheGrundlage := grundlage, ziel := ziel,
     zielVerfolgt := zielVerfolgt, verhaeltnismaessig := verhaeltnismaessig }
 
 /-- Das Ergebnis beider Prüfungen. -/

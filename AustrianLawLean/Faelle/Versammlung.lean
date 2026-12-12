@@ -162,12 +162,12 @@ def gesetzlicheGrundlage (v : Versammlung) : Wertung :=
 
 /-- Der Sachverhalt der Eingriffsprüfung: Die Untersagung ist der Eingriff. -/
 def sachverhaltEmrk (v : Versammlung) : Sachverhalt Ziel :=
-  { schutzbereich := v.friedlich, eingriff := true, gesetzlicheGrundlage := gesetzlicheGrundlage v,
+  { schutzbereich := v.friedlich, eingriff := .ja, gesetzlicheGrundlage := gesetzlicheGrundlage v,
     ziel := v.genanntesZiel, zielVerfolgt := v.zielVerfolgt, verhaeltnismaessig := v.verhaeltnismaessig }
 
 /-- Dasselbe für Art 12 StGG: das Ziel ist im Modell ein öffentliches Interesse. -/
 def sachverhaltStGG (v : Versammlung) : Sachverhalt Interesse :=
-  { schutzbereich := v.friedlich, eingriff := true, gesetzlicheGrundlage := gesetzlicheGrundlage v,
+  { schutzbereich := v.friedlich, eingriff := .ja, gesetzlicheGrundlage := gesetzlicheGrundlage v,
     ziel := v.genanntesZiel.map (fun _ => .oeffentlich), zielVerfolgt := v.zielVerfolgt,
     verhaeltnismaessig := v.verhaeltnismaessig }
 

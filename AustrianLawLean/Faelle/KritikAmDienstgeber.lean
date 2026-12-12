@@ -162,7 +162,7 @@ theorem rahmen_tagessaetze :
 
 /-- Der Eingriff durch ein Strafurteil: Schutzbereich bejaht, gesetzliche Grundlage (§ 111) bejaht, Ziel guter Ruf verfolgt; die Verhältnismäßigkeit ist die Abwägung des Gerichts und bleibt offen. -/
 def eingriff : EMRK.Eingriff.Sachverhalt EMRK.Eingriff.Ziel :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .gutenRufSchuetzen, zielVerfolgt := .ja }
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .gutenRufSchuetzen, zielVerfolgt := .ja }
 
 /-- **Frage:** Ist ein Strafurteil gegen A mit Art 10 EMRK vereinbar? **Antwort:** Offen: Die Verhältnismäßigkeit ist die Abwägung des Gerichts; das Modell entscheidet sie nicht. Mit `ja` wäre der Eingriff gerechtfertigt, mit `nein` verletzt. -/
 theorem art10_offen :

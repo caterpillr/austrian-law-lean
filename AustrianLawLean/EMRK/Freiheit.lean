@@ -188,12 +188,19 @@ theorem zp4_art1_gleichwertig (l : Katalog.Entzugslage) (h : l.alleinWegenVertra
 
 /-- Beispiel: Eine Festnahme zur Vorführung nach Z 2 lit b (Entziehen), eingeordnet unter Art 5 Abs 1 lit c, mit allen Stufen `ja`: nach der EMRK gerechtfertigt. -/
 example : Eingriff.pruefe art5
-    { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some Freiheitsgrund.verfahrensentziehung.emrk, zielVerfolgt := .ja,
+    { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some Freiheitsgrund.verfahrensentziehung.emrk, zielVerfolgt := .ja,
       verhaeltnismaessig := .ja } = .gerechtfertigt := by decide
 
 /-- Beispiel: Eine Anhaltung als Landstreicher: Die EMRK nennt den Grund; das PersFrBVG nicht (kein Grund): insgesamt nein. -/
 example : beideMassstaebe (.unzulaessig .grund)
-    (Eingriff.pruefe art5 { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .landstreicher, zielVerfolgt := .ja,
+    (Eingriff.pruefe art5 { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .landstreicher, zielVerfolgt := .ja,
                             verhaeltnismaessig := .ja }) = .nein := by decide
+
+/-- Beispiel (zum vorigen): Die Seite der EMRK ist dort wirklich `gerechtfertigt` (der Landstreicher ist in Art 5 Abs 1 lit e genannt); das `nein` kommt allein vom PersFrBVG,
+    nicht vom Eingriff. Mit `nein` beim Eingriff wäre die EMRK-Seite `keinEingriff`. -/
+example : Eingriff.pruefe art5 { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .landstreicher, zielVerfolgt := .ja,
+                                 verhaeltnismaessig := .ja } = .gerechtfertigt ∧
+    Eingriff.pruefe art5 { schutzbereich := .ja, eingriff := .nein, gesetzlicheGrundlage := .ja, ziel := some .landstreicher, zielVerfolgt := .ja,
+                           verhaeltnismaessig := .ja } = .keinEingriff := by decide
 
 end AustrianLawLean.EMRK.Freiheit

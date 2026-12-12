@@ -26,7 +26,7 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssätze; die Entscheidungen im Volltext, so
 * **Anschluss an die Schablone (`sachverhalt`):** Ein Eingriff einer staatlichen Behörde nach § 1 Abs 2 wird als `EMRK.Eingriff.Sachverhalt` mit `art8` geprüft: Schutzbereich ist das schutzwürdige Interesse (Abs 1), die gesetzliche Grundlage ist die Wertung „auf Grund von Gesetzen“, das Ziel ist ein Ziel des Art 8 Abs 2 EMRK, und die Verhältnismäßigkeit ist die Verbindung der Wertungen überwiegende berechtigte Interessen und „in der gelindesten, zum Ziel führenden Art“ (Satz 3). **Lesart:** das gelindeste Mittel ist ein Teil der Verhältnismäßigkeit; kein Rechtssatz sagt es so (VfGH G352/2021 prüft die Verhältnismäßigkeit insgesamt).
 * **Zustimmung und lebenswichtiges Interesse (`beschraenkung`, `Lage.istBeschraenkung`; AP 208, Issue #752):** Erfolgt die Verwendung mit Zustimmung oder im lebenswichtigen Interesse (Wertung `ja`), liegt keine Beschränkung vor (`keinEingriff`). `istBeschraenkung` ist eine dreiwertige Wertung (Kleene: „nicht (Zustimmung oder lebenswichtig)“): `ja` bei beiden `nein`, `nein` bei einem `ja`, sonst `offen`. Ist sie `offen` und das schutzwürdige Interesse bejaht, ist das Ergebnis der eigene Ausgang `Ergebnis.offenBeschraenkung`: Eine offene Zustimmung gilt weder als erteilt noch als nicht erteilt (Offen wirkt nie wie Zustimmung und nie wie fehlende Zustimmung), auch nicht bei feststehend fehlendem Gesetz, denn mit Zustimmung gäbe es keinen Eingriff (`offene_zustimmung_offen`). Bei fehlendem oder offenem schutzwürdigem Interesse hängt das Ergebnis nicht am Eingriff (`nichtBetroffen`, `offen` am Schutzbereich). Bisher (bis 11. 12. 2026) wurde die offene Zustimmung wie eine nicht erteilte behandelt; das war nicht monoton (Beschränkung, Gesetz `nein`: `verletzt`, nach Verfeinerung auf Zustimmung `ja`: `keinEingriff`). Bei entschiedener Zustimmung und entschiedenem lebenswichtigem Interesse ist alles wie bisher (`istBeschraenkung_wie_bisher`, `beschraenkung_wie_bisher`); Monotonie, Bestimmtheitserhalt und Exaktheit sind bewiesen (`Lage.istBeschraenkung_monoton`, `beschraenkung_bestimmt_bleibt`, `beschraenkung_exakt`), in der Sprache der Schnittstelle `Grundlagen.WertungSchnittstelle` als `beschraenkung_monoton` und `Lage.istBeschraenkung_exakt` (Exaktheit der Gesamtfunktion `beschraenkung` ist nur für den Ausgang `offenBeschraenkung` bewiesen, nicht für `offen` je Stufe der Schablone).
 * **Abs 4 (`pruefeAbs4`):** Die Beschränkung der Rechte nach Abs 3 (`Recht`: Auskunft, Richtigstellung, Löschung) prüft dieselbe Schablone mit denselben Voraussetzungen wie Abs 2 (Wortlaut: „unter den in Abs. 2 genannten Voraussetzungen“).
-* **Private** als Eingreifer sind hier nicht modelliert (Abs 2 Satz 1 verlangt für sie kein Gesetz; siehe `DSG.Grundrecht.beurteile`). Das `Ergebnis` dieses Moduls ist ein eigener Typ (die Ausgänge der Schablone plus `offenBeschraenkung`; `Ergebnis.ofSchablone`): `EMRK.Eingriff.Sachverhalt.eingriff` bleibt für alle Grundrechte ein `Bool` (die Behörde hat gehandelt), und die Schablone hat keine Stufe „Eingriff“.
+* **Private** als Eingreifer sind hier nicht modelliert (Abs 2 Satz 1 verlangt für sie kein Gesetz; siehe `DSG.Grundrecht.beurteile`). Das `Ergebnis` dieses Moduls ist ein eigener Typ (die Ausgänge der Schablone plus `offenBeschraenkung`; `Ergebnis.ofSchablone`): Seit AP 204 ist `EMRK.Eingriff.Sachverhalt.eingriff` eine `Wertung` und die Schablone hat die Stufe `eingriff` (`Ergebnis.offen .eingriff`); dieses Modul reicht der Schablone aber weiter nur `ja` oder `nein` (`sachverhalt l (decide (b ≠ .nein))`) und behält `offenBeschraenkung` für die offene Beschränkung: Der Ausgang ist derselbe wie `offen .eingriff` bei bejahtem Schutzbereich (`offenBeschraenkung_gdw`); ihn auf die Stufe der Schablone zurückzuführen ist eine mögliche Vereinfachung, die hier nicht vorgenommen wurde (Verhalten und Aufrufer bleiben unverändert).
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -101,7 +101,7 @@ def Lage.istBeschraenkung (l : Lage) : Wertung :=
 
 /-- Der Sachverhalt der Eingriffsschablone bei angenommenem Eingriff (`eingriff`): Schutzbereich ist das schutzwürdige Interesse, die Verhältnismäßigkeit ist das Kleene-„und“ von überwiegendem Interesse und gelindestem Mittel (Lesart, siehe Modulkopf). -/
 def sachverhalt (l : Lage) (eingriff : Bool) : Sachverhalt Ziel :=
-  { schutzbereich := l.schutzwuerdigesInteresse, eingriff := eingriff, gesetzlicheGrundlage := l.gesetz,
+  { schutzbereich := l.schutzwuerdigesInteresse, eingriff := Wertung.ofBool eingriff, gesetzlicheGrundlage := l.gesetz,
     ziel := l.ziel, zielVerfolgt := l.zielVerfolgt,
     verhaeltnismaessig := Wertung.und l.ueberwiegend l.gelindestesMittel }
 
@@ -198,7 +198,7 @@ theorem gelindestes_nein_verletzt (l : Lage) (z : Ziel) (hz : l.ziel = some z) (
   have h1 : (sachverhalt l true).gesetzlicheGrundlage = .ja := hg
   have h2 : (sachverhalt l true).zielVerfolgt = .ja := hv
   have h3 : (sachverhalt l true).schutzbereich = .ja := hs
-  have h4 : (sachverhalt l true).eingriff = true := rfl
+  have h4 : (sachverhalt l true).eingriff = .ja := rfl
   have hmg : EMRK.Eingriff.mangel? art8 (sachverhalt l true) = some .unverhaeltnismaessig := by
     unfold EMRK.Eingriff.mangel?
     simp [h1, h2, hzz, hvm]
@@ -213,14 +213,14 @@ theorem zustimmung_keine_beschraenkung (l : Lage) (hs : l.schutzwuerdigesInteres
     beschraenkung l = .keinEingriff := by
   have hb : l.istBeschraenkung = .nein := by simp [Lage.istBeschraenkung, hz, Wertung.oder, Wertung.nicht]
   rw [beschraenkung_nein l hs hb]
-  simp [pruefe, EMRK.Eingriff.pruefe, sachverhalt, hs, Ergebnis.ofSchablone]
+  simp [pruefe, EMRK.Eingriff.pruefe, sachverhalt, hs, Ergebnis.ofSchablone, Wertung.ofBool]
 
 /-- **Satz (lebenswichtiges Interesse ist keine Beschränkung):** Wie die Zustimmung (§ 1 Abs 2 Satz 1: „im lebenswichtigen Interesse des Betroffenen oder mit seiner Zustimmung“). -/
 theorem lebenswichtig_keine_beschraenkung (l : Lage) (hs : l.schutzwuerdigesInteresse = .ja) (hz : l.lebenswichtig = .ja) :
     beschraenkung l = .keinEingriff := by
   have hb : l.istBeschraenkung = .nein := by simp [Lage.istBeschraenkung, hz, Wertung.oder, Wertung.nicht]; cases l.zustimmung <;> rfl
   rw [beschraenkung_nein l hs hb]
-  simp [pruefe, EMRK.Eingriff.pruefe, sachverhalt, hs, Ergebnis.ofSchablone]
+  simp [pruefe, EMRK.Eingriff.pruefe, sachverhalt, hs, Ergebnis.ofSchablone, Wertung.ofBool]
 
 /-- **Satz (offene Zustimmung ist weder Zustimmung noch fehlende Zustimmung):** Ist bei bejahtem schutzwürdigem Interesse die Zustimmung offen und das lebenswichtige Interesse nicht bejaht,
     ist das Ergebnis `offenBeschraenkung`: weder `keinEingriff` (offen wirkt nie wie Zustimmung) noch `verletzt` (offen wirkt nie wie fehlende Zustimmung), auch bei feststehend fehlendem Gesetz.
@@ -245,7 +245,7 @@ theorem offenBeschraenkung_gdw (l : Lage) :
 theorem sachverhalt_verfeinert {l l' : Lage} (h : l.Verfeinert l') (e : Bool) :
     (sachverhalt l e).Verfeinert (sachverhalt l' e) := by
   obtain ⟨hs, _, _, hg, hz, hv, hu, hm⟩ := h
-  exact ⟨hs, rfl, hg, by simp [sachverhalt, hz], hv, Wertung.und_mono hu hm⟩
+  exact ⟨hs, Wertung.verfeinert_refl _, hg, by simp [sachverhalt, hz], hv, Wertung.und_mono hu hm⟩
 
 /-- Hilfssatz: Eine Verfeinerung von `ist`/`ist'` mit `ist = ja` (`nein`) bleibt `ja` (`nein`). -/
 theorem verfeinert_bestimmt {a b : Wertung} (h : Wertung.Verfeinert a b) (ha : a ≠ .offen) : b = a := by
@@ -336,6 +336,7 @@ theorem beschraenkung_exakt (l : Lage) (ho : beschraenkung l = .offenBeschraenku
     intro st
     apply EMRK.Eingriff.pruefe_entschieden_nie_offen
     · show l2.schutzwuerdigesInteresse ≠ .offen; rw [hs2]; decide
+    · show Wertung.ofBool true ≠ .offen; decide
     · exact entscheideWertung_ne_offen _ _ (by decide)
     · exact entscheideWertung_ne_offen _ _ (by decide)
     · show Wertung.und l2.ueberwiegend l2.gelindestesMittel ≠ .offen
@@ -347,13 +348,7 @@ theorem beschraenkung_exakt (l : Lage) (ho : beschraenkung l = .offenBeschraenku
         simp [Wertung.und]
   have hke : pruefe art8 (sachverhalt l2 true) ≠ .keinEingriff := by
     have h3 : (sachverhalt l2 true).schutzbereich = .ja := hs2
-    unfold EMRK.Eingriff.pruefe
-    rw [h3]
-    show (if (true = false) then _ else _) ≠ _
-    simp
-    split
-    · simp
-    · split <;> simp
+    exact (EMRK.Eingriff.eingriff_offen_entscheidet art8 (sachverhalt l2 true) h3).2
   refine ⟨l1, l2, hl1, hv2, he1, ?_, ?_, ?_⟩
   · intro st; rw [hres]
     intro h; apply hne st

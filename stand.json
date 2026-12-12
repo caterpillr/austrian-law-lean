@@ -519,8 +519,9 @@
       "nummer": "3",
       "dokumentnummer": "NOR12113234",
       "dateien": [
-        "AustrianLawLean/KJBG/Altersgrenzen.lean",
-        "AustrianLawLean/Faelle/Lehrling.lean"
+        "AustrianLawLean/Faelle/Lehrling.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/KJBG/Altersgrenzen.lean"
       ]
     },
     {
@@ -2723,6 +2724,7 @@
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/FahrlaessigeToetung.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/Fragen/Parken.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
@@ -2740,6 +2742,7 @@
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
       ]
@@ -2755,10 +2758,14 @@
         "AustrianLawLean/FSG/Vormerksystem.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Ueberholen.lean"
+      ],
+      "historisch": [
+        "NOR40030439"
       ]
     },
     {
@@ -2782,6 +2789,7 @@
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
+        "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StGB/Verkehrsunfall.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
         "AustrianLawLean/StVO/Geschwindigkeit.lean"
@@ -4386,6 +4394,9 @@
       "dateien": [
         "AustrianLawLean/Faelle/Studienwechsel.lean",
         "AustrianLawLean/HSG/Beitrag.lean"
+      ],
+      "historisch": [
+        "NOR40163340"
       ]
     },
     {
@@ -5997,7 +6008,10 @@
       "dokumentnummer": "NOR40280887",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
-        "AustrianLawLean/Faelle/EinKindKommt.lean"
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/EinKindKommt.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -6007,7 +6021,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR40269644",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -6018,6 +6033,7 @@
       "dokumentnummer": "NOR40269646",
       "dateien": [
         "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean",
         "AustrianLawLean/Faelle/EinKindKommt.lean"
       ]
     },
@@ -6028,7 +6044,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40169865",
       "dateien": [
-        "AustrianLawLean/FLAG/Familienbeihilfe.lean"
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     },
     {
@@ -6106,6 +6123,17 @@
         "AustrianLawLean/EO/Unterhaltsexekution.lean",
         "AustrianLawLean/Faelle/Lohnpfaendung.lean"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40270819",
+      "dateien": [
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 mit Anm. 1 (Wert der vollen freien Station) zitiert"
     },
     {
       "kurz": "ASVG",
@@ -7686,6 +7714,17 @@
       "kurz": "MeldeG",
       "gesetzesnummer": "10005799",
       "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231598",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert, Abs 4 nicht modelliert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40257117",
       "dateien": [
@@ -7701,6 +7740,17 @@
       "dateien": [
         "AustrianLawLean/MeldeG/Meldepflicht.lean"
       ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40247580",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 und 3 zitiert (Abs 3 gekürzt)"
     },
     {
       "kurz": "MeldeG",
@@ -8691,6 +8741,7 @@
       "dokumentnummer": "NOR40264322",
       "dateien": [
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
         "AustrianLawLean/Faelle/Pflegegeld.lean"
       ],
       "bekannt": [
@@ -11906,6 +11957,7 @@
         "AustrianLawLean/Faelle/Alleinerziehend.lean",
         "AustrianLawLean/Faelle/WMGZeitreihe.lean",
         "AustrianLawLean/WMG/Anrechnung.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
         "AustrianLawLean/WMG/Mindeststandards.lean"
       ]
     },
@@ -11942,8 +11994,14 @@
       "nummer": "9",
       "dokumentnummer": "LWI40017912",
       "dateien": [
-        "AustrianLawLean/WMG/Mietbeihilfe.lean",
-        "AustrianLawLean/Faelle/Alleinerziehend.lean"
+        "AustrianLawLean/Faelle/Alleinerziehend.lean",
+        "AustrianLawLean/WMG/Gesamtleistung.lean",
+        "AustrianLawLean/WMG/Mietbeihilfe.lean"
+      ],
+      "historisch": [
+        "LWI40004561",
+        "LWI40012416",
+        "LWI40016851"
       ]
     },
     {
@@ -20861,6 +20919,17 @@
       ]
     },
     {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12157774",
+      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
       "kurz": "KDV",
       "gesetzesnummer": "10011385",
       "art": "§",
@@ -21764,9 +21833,10 @@
       "dokumentnummer": "NOR40262181",
       "dateien": [
         "AustrianLawLean/Faelle/Tankfuellung.lean",
+        "AustrianLawLean/Fragen/Kraftstoff.lean",
         "AustrianLawLean/NEHG/Preis.lean"
       ],
-      "notiz": "Abs 1 und Anmerkung (BGBl. II Nr. 460/2022: 32,5 Euro für 2023), Abs 2 nur erwähnt"
+      "notiz": "Abs 1 und Anmerkung (BGBl. II Nr. 460/2022: 32,5 Euro für 2023), Abs 2 und Abs 3 Satz 3 wörtlich (Preisstabilitätsmechanismus)"
     },
     {
       "kurz": "NEHG 2022",
@@ -46711,6 +46781,7 @@
       "nummer": "2",
       "dokumentnummer": "NOR40276985",
       "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/HaltenParken.lean",
         "AustrianLawLean/StVO/Ueberholvorgang.lean"
       ]
@@ -50437,6 +50508,213 @@
         "AustrianLawLean/GSchG/Berufung.lean"
       ],
       "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254757",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254758",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40254762",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40254763",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40235896"
+      ],
+      "notiz": "NOR40235896: Fassung bis 31.8.2023 (besondere Eignung ab 16, ohne Erwerbssperre), Vergleich in FreiwG/Sozialjahr.lean"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40254764",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40137439"
+      ],
+      "notiz": "NOR40137439: Fassung bis 31.8.2023 (Taschengeld mindestens 50 %), Vergleich in FreiwG/Dienste.lean"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40254765",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40254768",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40254769",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "historisch": [
+        "NOR40137444"
+      ],
+      "notiz": "Abs 1 gleichlautend mit der Fassung bis 31.8.2023 (NOR40137444)"
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40254798",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40254770",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40254772",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40254775",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40254777",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40254778",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40254799",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean"
+      ]
+    },
+    {
+      "kurz": "FreiwG",
+      "gesetzesnummer": "20007753",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40280200",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "kurz": "ZDG",
+      "gesetzesnummer": "10005603",
+      "art": "§",
+      "nummer": "12c",
+      "dokumentnummer": "NOR40176866",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ],
+      "notiz": "Verfassungsbestimmung; Abs 1 Z 1 und Abs 2 modelliert"
+    },
+    {
+      "kurz": "Tir. Höchstbeträge Freizeitwohnsitzabgabe",
+      "gesetzesnummer": "20001037",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40053571",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
+      ],
+      "notiz": "Verordnung der Landesregierung LGBl. Nr. 85/2025, Höchstbeträge der Freizeitwohnsitzabgabe ab 1. 1. 2026 (309 bis 2.788 Euro); im Modell tirolMaxGeltend, nachgerechnet in tirol_vo_faktor."
     }
   ],
   "judikatur": [
@@ -50900,6 +51178,22 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/StudFG/Studienwechsel.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §38",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HSG 2014 §67",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/HSG/Beitrag.lean"
       ]
     },
     {
@@ -51518,6 +51812,14 @@
     {
       "gesichtet": [],
       "norm": "MeldeG 1991 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MeldeG 1991 §2",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/MeldeG/Meldepflicht.lean"
@@ -54321,6 +54623,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §57a Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
       ]
     },
     {
@@ -58269,6 +58579,24 @@
     },
     {
       "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "0 Treffer; MSG Wr 2010 §9 (Vwgh) 2 Rechtssätze ohne Bezug; Suchwort Mietbeihilfe (Vwgh) 28 Treffer, erste zehn zum Wr SHG 1973 und zur Wohnbauförderung"
+    },
+    {
+      "gesichtet": [],
+      "norm": "WMG §9",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WMG/Gesamtleistung.lean"
+      ],
+      "notiz": "82 Treffer; WMG §9 Abs2 8 Treffer (2015 bis 2018); Suchworte mit dem Satz des § 9 Abs 2: 9 Treffer; ausgewertet VGW-141/002/11919/2015 (frühere Fassung) und VGW-141/086/2746/2026 (heutige Fassung, verschlagwortet unter MSG Wr 2010 §21)"
+    },
+    {
+      "gesichtet": [],
       "norm": "B-VG Art12 Abs1 Z6 (LAG 1984)",
       "gericht": "Justiz",
       "dateien": [
@@ -60391,6 +60719,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "FSG-GV 1997 §2",
       "gericht": "Vwgh",
       "dateien": [
@@ -61870,6 +62206,99 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GSchG/Berufung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/FreiwG/Traeger.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §7",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §12",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Sozialjahr.lean",
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §12c",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean",
+        "AustrianLawLean/Faelle/Freiwilligenjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZDG §12c",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZDG/Freiwilligendienst.lean"
+      ],
+      "notiz": "0 Treffer (11.12.2026)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FreiwG §6",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/FreiwG/Dienste.lean",
+        "AustrianLawLean/FreiwG/Sozialjahr.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2 Abs1 litl",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Freiwilligendienst.lean"
+      ],
+      "notiz": "1 Treffer (12.12.2026): 2013/16/0153 (Rechtssatz, frühere Fassung von lit d)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §10 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Familienbeihilfe.lean",
+        "AustrianLawLean/FLAG/Kalender.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FamLAG 1967 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FLAG/Kalender.lean"
       ]
     }
   ],

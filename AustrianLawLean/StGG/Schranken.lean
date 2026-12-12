@@ -191,7 +191,7 @@ def pruefeMitArt17 (hinzielt : Wertung) (a : Aeusserungsart) (s : Sachverhalt Zi
 
 /-- Beispielsachverhalt: Eingriff in eine ehrverletzende Äußerung, alle Stufen bejaht, Ziel guter Ruf. -/
 def beispielEhre : Sachverhalt Ziel :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .gutenRufSchuetzen, zielVerfolgt := .ja, verhaeltnismaessig := .ja }
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .gutenRufSchuetzen, zielVerfolgt := .ja, verhaeltnismaessig := .ja }
 
 /-- Die Ausgänge am Beispiel: passendes Ziel, unpassendes Ziel (Verbrechensverhütung bei Ehre), offene Abwägung, Missbrauch. -/
 example :

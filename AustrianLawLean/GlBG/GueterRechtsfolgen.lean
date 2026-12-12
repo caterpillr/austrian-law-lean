@@ -50,9 +50,9 @@ Abgefragt am 11. 12. 2026: `ris.py judikatur "GlBG §n"` für die §§ 35, 36, 3
 
 **Wortlaut:** § 903 Satz 3 ABGB: „Fällt der für die Abgabe einer Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ (`NOR12018627`); § 38 GlBG nennt keine Verschiebung (und keine Frist).
 
-**Rechtsprechung:** OGH RS0017546 („§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“) gegen RS0017550 („Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58)“); dazu RS0058980 (das Fristenablauf-Hemmungsgesetz gilt auch für materiellrechtliche Fristen). Ob die Lesart-Frist des III. Teils (drei Jahre) eine Verjährungsfrist ist und welche Linie auf sie passt, hat der OGH nach den gelesenen Rechtssätzen nicht entschieden. Dieselbe Darstellung wie in `GlBG.Fristen`.
+**Rechtsprechung:** OGH RS0017546 („§ 903 Satz 3 ABGB gilt nur für rechtsgeschäftliche Fristen oder Termine, nicht aber für Verjährungsfristen und Klagsausschlußfristen.“) gegen RS0017550 („Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58)“); dazu RS0058980 (das Fristenablauf-Hemmungsgesetz, heute aufgehoben, galt auch für materiellrechtliche Fristen). Ob die Lesart-Frist des III. Teils (drei Jahre) eine Verjährungsfrist ist und welche Linie auf sie passt, hat der OGH nach den gelesenen Rechtssätzen nicht entschieden. Dieselbe Darstellung wie in `GlBG.Fristen`.
 
-**Modell:** Wie dort ein Parameter `Fristen.Verschiebung` (`abgb903` nur nach dem Wortlaut des § 903, `zpo126` nach § 126 Abs 2 ZPO); die dritte Rechnung (§ 903 mit Hemmungsgesetz) ist nicht modelliert. Die Beispiele in diesem Modul liegen an Werktagen, die Frage stellt sich dort nicht.
+**Modell:** Wie dort ein Parameter `Fristen.Verschiebung` (`abgb903` nur nach dem Wortlaut des § 903, `zpo126` nach § 126 Abs 2 ZPO); die dritte Rechnung (Art 5 des Fristenübereinkommens; das Fristenablauf-Hemmungsgesetz ist seit 2012 aufgehoben) ist nicht modelliert. Die Beispiele in diesem Modul liegen an Werktagen, die Frage stellt sich dort nicht.
 
 ## Befunde
 

@@ -113,7 +113,7 @@ theorem verboten_ohne_abwaegung (b c : Behandlung) (h1 : b.zurechenbar = c.zurec
 /-- **Gegenstück (Beispiel):** Bei einem Eingriff nach der Schablone `EMRK.Eingriff` (hier Art 8 Abs 2) führt ein Ziel samt Verhältnismäßigkeit zu `gerechtfertigt`. -/
 theorem gegenstueck_eingriff_gerechtfertigt :
     Eingriff.pruefe Eingriff.art8
-      { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .gesundheit,
+      { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .gesundheit,
         zielVerfolgt := .ja, verhaeltnismaessig := .ja } = Eingriff.Ergebnis.gerechtfertigt := by decide
 
 /-- **Gegenstück (Beispiel):** Für `Behandlung` mit beiden Voraussetzungen `ja` ist das Ergebnis dagegen `verboten`; ein Ziel kann es nicht ändern (es gibt keines). -/

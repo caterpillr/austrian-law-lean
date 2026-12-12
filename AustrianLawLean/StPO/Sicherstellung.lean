@@ -277,9 +277,9 @@ theorem bericht_grenze_beidseitig :
 
 /-! ## Anschluss an Art 8 EMRK -/
 
-/-- Der Sachverhalt der Eingriffsprüfung nach Art 8 EMRK für eine Maßnahme der StPO: Die gesetzliche Grundlage ist die Wertung des Ergebnisses der StPO; Eingriff ist die Maßnahme (Tatsache); Ziel ist die Verhinderung von strafbaren Handlungen (Annahme des Modells). Ob die Maßnahme das Ziel verfolgt und verhältnismäßig ist, bestimmt der Aufrufer. -/
+/-- Der Sachverhalt der Eingriffsprüfung nach Art 8 EMRK für eine Maßnahme der StPO: Die gesetzliche Grundlage ist die Wertung des Ergebnisses der StPO; Eingriff ist die Maßnahme (`ja`: Annahme des Modells, dass die Sicherstellung ein Eingriff in Art 8 EMRK ist; seit AP 204 ist der Eingriff eine Wertung); Ziel ist die Verhinderung von strafbaren Handlungen (Annahme des Modells). Ob die Maßnahme das Ziel verfolgt und verhältnismäßig ist, bestimmt der Aufrufer. -/
 def art8Sachverhalt (e : Ergebnis) (schutzbereich zielVerfolgt verhaeltnismaessig : Wertung) : Sachverhalt Ziel :=
-  { schutzbereich := schutzbereich, eingriff := true, gesetzlicheGrundlage := e.alsWertung,
+  { schutzbereich := schutzbereich, eingriff := .ja, gesetzlicheGrundlage := e.alsWertung,
     ziel := some .verbrechensverhuetung, zielVerfolgt := zielVerfolgt, verhaeltnismaessig := verhaeltnismaessig }
 
 /-- **Satz (unzulässig nach StPO heißt verletzt):** Ist die Maßnahme nach der StPO unzulässig, ist der Eingriff (Schutzbereich `ja`) nach Art 8 EMRK verletzt, ohne gesetzliche Grundlage, gleich wie die übrigen Wertungen ausfallen. -/

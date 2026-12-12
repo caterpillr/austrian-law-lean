@@ -106,14 +106,14 @@ Hinderungsgrund“ (ohne diese Annahme bliebe der Zustand offen).
 ## Beispiel 3: Die Eingriffsprüfung bei den Grundrechten
 
 Die Prüfung nach Art 8, 10 und 11 EMRK (`EMRK/Eingriff.lean`, siehe [Grundrechte](grundrechte.md)) hat keine Frist, aber eine **Folge von Zuständen**: Schutzbereich, Eingriff, ein
-feststehender Mangel, eine offene Stufe. Das Modul `EMRK/EingriffAblauf.lean` zeichnet sie als Diagramm (vier Entscheidungsknoten, zehn Endknoten: „verletzt“ und „offen“ nach Grund
+feststehender Mangel, eine offene Stufe. Das Modul `EMRK/EingriffAblauf.lean` zeichnet sie als Diagramm (vier Entscheidungsknoten, elf Endknoten: „verletzt“ und „offen“ nach Grund
 beziehungsweise Stufe aufgeteilt) und rechnet für einen Sachverhalt den **Weg** durch das Diagramm aus. Bewiesen ist für jedes Schema und jeden Sachverhalt, dass der Weg im Ergebnis der Prüfung
 endet (`EMRK.EingriffAblauf.pfad_endet_im_ergebnis`) und dass jeder Schritt des Wegs eine Kante des Diagramms ist (`EMRK.EingriffAblauf.pfad_folgt_kanten`), dass jedes Ergebnis einen Endknoten hat und dass
-jeder der zehn Endknoten erreichbar ist (`EMRK.EingriffAblauf.endknoten_erreichbar`). „Offen“ ist ein eigener gelber Endknoten, nie „gerechtfertigt“ und nie „verletzt“; „nicht betroffen“ und
+jeder der elf Endknoten erreichbar ist (`EMRK.EingriffAblauf.endknoten_erreichbar`). „Offen“ ist ein eigener gelber Endknoten, nie „gerechtfertigt“ und nie „verletzt“; „nicht betroffen“ und
 „kein Eingriff“ (grau) heißen nur, dass das Grundrecht nicht berührt wird. Im Beispiel: Art 8, Ziel Gesundheit, alle Stufen entschieden außer der Verhältnismäßigkeit; der markierte Weg endet bei „offen:
 Verhältnismäßigkeit“.
 
-![Diagramm der Eingriffsprüfung: Schutzbereich, Eingriff, Mangel, offene Stufe und zehn Endknoten; der Weg zu offen Verhältnismäßigkeit ist markiert](dot/emrk-eingriff.svg)
+![Diagramm der Eingriffsprüfung: Schutzbereich, Eingriff, Mangel, offene Stufe und elf Endknoten; der Weg zu offen Verhältnismäßigkeit ist markiert](dot/emrk-eingriff.svg)
 
 <!-- LEAN:AustrianLawLean/EMRK/EingriffAblauf.lean#pfad,pfad_endet_im_ergebnis@,beispiel,pfadBeispiel -->
 

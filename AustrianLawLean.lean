@@ -21,6 +21,7 @@ import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
@@ -38,6 +39,7 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.StVO.Alkohol
 import AustrianLawLean.StVO.Geschwindigkeit
+import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StVO.Unfall
 import AustrianLawLean.StVO.Fahrordnung
@@ -101,6 +103,7 @@ import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 import AustrianLawLean.Faelle.Studienwechsel
 import AustrianLawLean.Fragen.Studium
 import AustrianLawLean.HSG.Beitrag
+import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.Faelle.Schulbeihilfe
@@ -158,6 +161,7 @@ import AustrianLawLean.ABGB.Unterhalt
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.FLAG.Familienbeihilfe
+import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.Faelle.EinKindKommt
 import AustrianLawLean.Fragen.Familie
 import AustrianLawLean.KBGG.Kinderbetreuungsgeld
@@ -237,9 +241,11 @@ import AustrianLawLean.DSGVO.Betroffenenrechte
 import AustrianLawLean.Faelle.Einbuergerung
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.Fragen.Meldepflicht
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.Faelle.Kommanditgesellschaft
@@ -357,6 +363,7 @@ import AustrianLawLean.SOHAG.Anrechnung
 import AustrianLawLean.SOHAG.Richtsaetze
 import AustrianLawLean.Sozialhilfe
 import AustrianLawLean.WMG.Anrechnung
+import AustrianLawLean.WMG.Gesamtleistung
 import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WWBG.Wohnbeihilfe
@@ -569,10 +576,17 @@ import AustrianLawLean.WG.Stellung
 import AustrianLawLean.WG.Wehrpflicht
 import AustrianLawLean.ZDG.Dauer
 import AustrianLawLean.ZDG.Zivildiensterklaerung
+import AustrianLawLean.ZDG.Freiwilligendienst
 import AustrianLawLean.Faelle.Einrueckung
 import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.HGG.Bezuege
 import AustrianLawLean.HGG.Familienunterhalt
+import AustrianLawLean.FreiwG.Dienste
+import AustrianLawLean.FreiwG.Sozialjahr
+import AustrianLawLean.FreiwG.Traeger
+import AustrianLawLean.FLAG.Freiwilligendienst
+import AustrianLawLean.Faelle.Freiwilligenjahr
+import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Faelle.Basiskonto
 import AustrianLawLean.Fragen.Basiskonto
 import AustrianLawLean.VZKG.Basiskonto
@@ -1426,3 +1440,4 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
+import AustrianLawLean.Grundlagen.DatumJahre

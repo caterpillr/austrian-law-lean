@@ -13,6 +13,7 @@ digraph "Eingriffsprüfung (Art 8, 10, 11 EMRK)" {
   "verletztZiel" [label="verletzt:\nkein legitimes Ziel", fillcolor="#f4b6b6", peripheries=2];
   "verletztVerhaeltnis" [label="verletzt:\nunverhältnismäßig", fillcolor="#f4b6b6", peripheries=2];
   "offenSchutzbereich" [label="offen:\nSchutzbereich", fillcolor="#ffe9a8", peripheries=2];
+  "offenEingriff" [label="offen:\nEingriff", fillcolor="#ffe9a8", peripheries=2];
   "offenGrundlage" [label="offen:\ngesetzliche Grundlage", fillcolor="#ffe9a8", peripheries=2];
   "offenZiel" [label="offen:\nZielverfolgung", fillcolor="#ffe9a8", peripheries=2];
   "offenVerhaeltnis" [label="offen:\nVerhältnismäßigkeit", fillcolor="#ffe9a8", peripheries=2, penwidth=3];
@@ -21,6 +22,7 @@ digraph "Eingriffsprüfung (Art 8, 10, 11 EMRK)" {
   "start" -> "offenSchutzbereich" [label="offen"];
   "start" -> "eingriff" [label="ja"];
   "eingriff" -> "keinEingriff" [label="nein"];
+  "eingriff" -> "offenEingriff" [label="offen"];
   "eingriff" -> "mangel" [label="ja"];
   "mangel" -> "verletztGrundlage" [label="Grundlage nein"];
   "mangel" -> "verletztZiel" [label="Ziel nicht im Katalog\noder nicht verfolgt"];

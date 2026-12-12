@@ -67,7 +67,7 @@ Alle vier Güter sind `Wertung` mit der Voreinstellung `offen`. Ein feststehende
 ## Nicht modelliert
 
 * Was im Einzelnen zum Privatleben zählt (der Katalog der Lebensbereiche in der Rechtsprechung des EGMR), die positiven Schutzpflichten, die Drittwirkung, die Frage, wann ein Eingriff vorliegt
-  (das ist eine Tatsache und Einordnung des Aufrufers, siehe `EMRK.Eingriff.Sachverhalt.eingriff`).
+  (das ist eine Einordnung des Aufrufers und seit AP 204 eine `Wertung`, siehe `EMRK.Eingriff.Sachverhalt.eingriff`; diese Brücke nimmt `ja` oder `nein` und reicht es als `Wertung.ofBool` weiter).
 * Die Rechtsprechung des EGMR selbst; sie wurde nicht gelesen und wird nur genannt, wo ein Rechtssatz des VfGH sie nennt.
 * Ehe und eingetragene Partnerschaft als Familienleben, Eltern-Kind-Beziehungen ohne gemeinsamen Haushalt und Beziehungen volljähriger Verwandter (kein gelesener Rechtssatz dazu).
 
@@ -111,11 +111,11 @@ def Lebensbereich.faelltUnter (l : Lebensbereich) : Gut → Wertung
 def Lebensbereich.schutzbereich (l : Lebensbereich) : Wertung :=
   Wertung.oder (Wertung.oder (Wertung.oder l.privatleben l.familienleben) l.wohnung) l.briefverkehr
 
-/-- Setzt den Schutzbereich in die Eingriffsprüfung ein (`EMRK.Eingriff.Sachverhalt`): `eingriff` ist die Tatsache (die Behörde hat gehandelt), alle Wertungen haben die Voreinstellung `offen`. -/
+/-- Setzt den Schutzbereich in die Eingriffsprüfung ein (`EMRK.Eingriff.Sachverhalt`): `eingriff` ist hier ein `Bool` (die Behörde hat gehandelt, wird als `Wertung.ofBool` an die Schablone gegeben; ein offener Eingriff ist über diese Brücke nicht zu sagen, sondern über `EMRK.Eingriff.Sachverhalt` unmittelbar), alle übrigen Wertungen haben die Voreinstellung `offen`. -/
 def Lebensbereich.sachverhalt (l : Lebensbereich) (eingriff : Bool) (ziel : Option Ziel := none)
     (gesetzlicheGrundlage : Wertung := .offen) (zielVerfolgt : Wertung := .offen) (verhaeltnismaessig : Wertung := .offen) :
     Sachverhalt Ziel :=
-  { schutzbereich := l.schutzbereich, eingriff := eingriff, gesetzlicheGrundlage := gesetzlicheGrundlage, ziel := ziel,
+  { schutzbereich := l.schutzbereich, eingriff := Wertung.ofBool eingriff, gesetzlicheGrundlage := gesetzlicheGrundlage, ziel := ziel,
     zielVerfolgt := zielVerfolgt, verhaeltnismaessig := verhaeltnismaessig }
 
 /-! ## Sätze zur Verknüpfung -/

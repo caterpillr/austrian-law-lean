@@ -125,7 +125,7 @@ def art13 (staatsbuerger : Bool) (s : Sachverhalt Interesse) : Ergebnis :=
 /-- Beispielsachverhalt: alle Stufen bestanden (Schutzbereich, gesetzliche Grundlage, öffentliches Interesse und Verhältnismäßigkeit
     sind hier als `ja` angenommen). -/
 def vollstaendig : Sachverhalt Interesse :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .oeffentlich,
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .oeffentlich,
     zielVerfolgt := .ja, verhaeltnismaessig := .ja }
 
 /-- Art 12 StGG gilt nur für Staatsbürger: ein Fremder ist nicht betroffen, ein Staatsbürger
@@ -166,7 +166,7 @@ theorem ohne_gesetz_nie_gerechtfertigt (staatsbuerger : Bool) (s : Sachverhalt I
 /-- **Was bei offener Wertung feststeht (Gesetzesvorbehalt):** Für einen Staatsbürger mit eröffnetem Schutzbereich und
     Eingriff ist der Eingriff ohne gesetzliche Grundlage (`nein`) in allen vier Freiheitsrechten verletzt, auch wenn das öffentliche
     Interesse und die Verhältnismäßigkeit offen sind. -/
-theorem ohne_gesetz_verletzt (s : Sachverhalt Interesse) (h1 : s.schutzbereich = .ja) (h2 : s.eingriff = true)
+theorem ohne_gesetz_verletzt (s : Sachverhalt Interesse) (h1 : s.schutzbereich = .ja) (h2 : s.eingriff = .ja)
     (h3 : s.gesetzlicheGrundlage = .nein) :
     art5 true s = .verletzt .keineGesetzlicheGrundlage ∧ art6 true s = .verletzt .keineGesetzlicheGrundlage ∧
     art12 true s = .verletzt .keineGesetzlicheGrundlage ∧ art13 true s = .verletzt .keineGesetzlicheGrundlage := by

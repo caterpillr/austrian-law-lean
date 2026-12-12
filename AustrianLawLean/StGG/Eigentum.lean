@@ -367,7 +367,7 @@ def Eingriffsfall.verhaeltnismaessig (f : Eingriffsfall) : Wertung :=
 
 /-- Der Sachverhalt der Schablone `EMRK.Eingriff.pruefe`: das einzige Ziel ist das öffentliche Interesse. -/
 def Eingriffsfall.sachverhalt (f : Eingriffsfall) : Sachverhalt Grundrechte.Interesse :=
-  { schutzbereich := f.eigentumGeschuetzt, eingriff := f.eingriff, gesetzlicheGrundlage := f.gesetzlicheGrundlage,
+  { schutzbereich := f.eigentumGeschuetzt, eingriff := Wertung.ofBool f.eingriff, gesetzlicheGrundlage := f.gesetzlicheGrundlage,
     ziel := some .oeffentlich, zielVerfolgt := f.oeffentlichesInteresse, verhaeltnismaessig := f.verhaeltnismaessig }
 
 /-- Das Ergebnis: die Einordnung, die Prüfung nach Art 5 StGG und die Entschädigung. -/
