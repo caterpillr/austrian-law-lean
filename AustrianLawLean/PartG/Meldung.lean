@@ -30,7 +30,7 @@ Abgefragt: `ris.py judikatur "PartG 2012 §5" --gericht Vwgh --text` (7 Treffer,
 ## Befunde
 
 * **Ein Termin, vier Fristen (`fristen_beispiel_2026`):** Das Berichtsjahr 2026 verlangt die Spendenmeldung bis 28. Jänner 2027 (vier Wochen nach Ablauf des Kalenderjahres), den Rechenschaftsbericht bis 30. September 2027, mit Nachfrist bis 30. Dezember 2027, und die Veröffentlichung durch den Rechnungshof am 1. Jänner 2028.
-* **Die Nachfrist reicht nie über die Veröffentlichung (`nachfrist_vor_veroeffentlichung`):** Auch mit der längsten Verlängerung (drei Monate) liegt das Ende vor dem 1. Jänner des zweitfolgenden Jahres.
+* **Die Nachfrist reicht nie über die Veröffentlichung (`nachfrist_vor_veroeffentlichung`, für jedes Berichtsjahr `nachfrist_vor_veroeffentlichung_allgemein`):** Auch mit der längsten Verlängerung (drei Monate) liegt das Ende vor dem 1. Jänner des zweitfolgenden Jahres; das Ende der Nachfrist ist für jedes Jahr der 30. Tag des Monats 9 bis 12 des Folgejahres (`nachfrist_geschlossen`), die Klemmregel greift nie. Nach dem Modell (Nachfrist in ganzen Monaten, Deckel bei drei Monaten; § 5 Abs 7 Satz 3 sagt „bis zu drei Monaten“). Mehr gewährte Monate machen aus einer nicht verspäteten Übermittlung nie eine verspätete (`nicht_verspaetet_mono`); verspätet ist sie genau, wenn sie nach dem Ende der Nachfrist eingeht (`verspaetet_gdw`).
 * **Der Wahlwerbungsbericht wird sechs Monate nach dem Wahltag fällig, die Verlängerung ist auf vier Wochen begrenzt (`verlaengerung_begrenzt`):** Das Gesetz sagt „bis zu vier Wochen“; das Modell deckelt die vom Rechnungshof gewährten Tage mit 28.
 * **Drei Spendenschwellen, drei Zahlen (`schwellen_2026`):** Einzelspenden über 180 Euro werden dem Rechnungshof gemeldet (Abs 2), über 580 Euro mit Postleitzahl, im Rechenschaftsbericht erscheint ein Spender mit mindestens 500 Euro im Jahr und im Wahlkampf wird jede Geldspende über 2 500 Euro sofort gemeldet. Die Schwellen in Abs 2 wachsen mit der Valorisierung, die in § 5 Abs 4a und § 6 Abs 3 stehen im Wortlaut (nicht in § 14 Abs 2 genannt).
 
@@ -41,6 +41,7 @@ Abgefragt: `ris.py judikatur "PartG 2012 §5" --gericht Vwgh --text` (7 Treffer,
 * Wer zur Meldung verpflichtet ist: der Wahlwerbungsbericht nur für Parteien mit Anspruch auf Förderung nach dem PartFörG aufgrund der Wahl (§ 4 Abs 2), der Rechenschaftsbericht nur für Parteien, die im Berichtsjahr im Nationalrat, in einem Landtag oder im Europäischen Parlament vertreten waren (§ 5 Abs 1);
   die Fristfunktionen setzen die Pflicht voraus.
 * Die Fristberechnung: Das PartG ordnet keine an. „Vier Wochen nach Ablauf eines Kalenderjahres“ rechnet das Modell als 28 Tage nach dem 31. Dezember, Monatsfristen mit Klemmregel (`Datum.plusMonate`), ohne Verschiebung bei Samstag, Sonntag oder Feiertag. Ob für die Meldung an den Rechnungshof die Regel des § 33 Abs 2 AVG gilt, ist hier nicht entschieden.
+* Nachfristen, die nicht in ganzen Monaten bemessen sind (Wochen, festes Datum): `gewaehrteMonate` kennt nur ganze Monate; jede solche Nachfrist endet spätestens mit der dreimonatigen.
 * Der Inhalt der Berichte (§ 4 Abs 3, § 5 Abs 3 bis 6a), Prüfung durch den Wirtschaftsprüfer (§§ 8, 9), Prüfung durch den Rechnungshof (§ 10 Abs 4 bis 9), Veröffentlichungen (§ 7a); die Verlängerung ist Ermessen des Rechnungshofs und kommt als Eingabe (`gewaehrteMonate`, `gewaehrteTage`).
 * Ob ein bestimmter Betrag Einzelspende, Jahressumme oder Mitgliedsbeitrag ist; `Spende` und Summen sind Eingaben.
 * Die Rechtsfolge einer versäumten Frist steht in `PartG.Sanktionen`.
@@ -125,10 +126,115 @@ def berufsvertretungMeldeFrist (wahltag : Datum) : Datum := wahltag.plusTage 28
 
 /-! ## Sätze -/
 
-/-- Die längste Nachfrist (drei Monate) liegt vor der Veröffentlichung am 1. Jänner des zweitfolgenden Jahres: Der Rechnungshof kann also nie so verlängern, dass der Bericht erst nach seiner Veröffentlichung abzugeben wäre (geprüft für die Jahre 2020 bis 2040). -/
+/-- Die längste Nachfrist (drei Monate) liegt vor der Veröffentlichung am 1. Jänner des zweitfolgenden Jahres: Der Rechnungshof kann also nie so verlängern, dass der Bericht erst nach seiner Veröffentlichung abzugeben wäre (geprüft für die Jahre 2020 bis 2040; für jedes Jahr: `nachfrist_vor_veroeffentlichung_allgemein`). -/
 theorem nachfrist_vor_veroeffentlichung :
     (List.range 21).all (fun i => (rechenschaftsberichtFristMitNachfrist (2020 + i) 3).lt (veroeffentlichung (2020 + i))) = true := by
   decide
+
+/-- **Das Ende der Nachfrist in geschlossener Form, für jedes Berichtsjahr und jede gewährte Zahl von Monaten:**
+    `rechenschaftsberichtFristMitNachfrist` liegt im Folgejahr des Berichtsjahres, am 30. Tag des Monats
+    `9 + min 3 gewaehrteMonate`, also am 30. September, 30. Oktober, 30. November oder 30. Dezember. Die Klemmregel
+    greift hier nie, weil Oktober und Dezember 31 Tage haben und September und November 30. Allgemeiner Satz zu
+    `nachfrist_vor_veroeffentlichung` (der Satz dort ist nur für 2020 bis 2040 geprüft). -/
+theorem nachfrist_geschlossen (j m : Nat) :
+    rechenschaftsberichtFristMitNachfrist j m = ⟨j + 1, 9 + min 3 m, 30⟩ := by
+  have h : min 3 m = 0 ∨ min 3 m = 1 ∨ min 3 m = 2 ∨ min 3 m = 3 := by omega
+  simp only [rechenschaftsberichtFristMitNachfrist, rechenschaftsberichtFrist, Datum.plusMonate]
+  rcases h with h | h | h | h <;> rw [h] <;> simp [Datum.tageImMonat]
+
+/-- **Die Nachfrist reicht für jedes Berichtsjahr und jede gewährte Zahl von Monaten vor die Veröffentlichung:** Das Ende der
+    Frist (mit höchstens drei Monaten) liegt vor dem 1. Jänner des zweitfolgenden Jahres. Anders als
+    `nachfrist_vor_veroeffentlichung` ohne Beschränkung auf Jahre; der Rechnungshof kann die Frist also nie so
+    weit verlängern, dass sie erst nach der Veröffentlichung nach § 10 Abs 3 Satz 1 PartG endet (Folge des
+    Modells: Nachfrist in ganzen Monaten, bei drei Monaten gedeckelt). -/
+theorem nachfrist_vor_veroeffentlichung_allgemein (j m : Nat) :
+    (rechenschaftsberichtFristMitNachfrist j m).lt (veroeffentlichung j) = true := by
+  rw [nachfrist_geschlossen]
+  simp [Datum.lt, veroeffentlichung]
+
+/-- Hilfssatz: Ein Eingang, der nicht nach dem Ende einer Nachfrist von `k` Monaten liegt, liegt auch nicht nach dem
+    Ende einer längeren Nachfrist (Monat `9 + k`, Tag 30 im Folgejahr; als Ende einer Nachfrist nur für `k ≤ 3`, der Satz selbst gilt für jedes `k ≤ k'`). -/
+theorem le_nachfrist_mono (j k k' : Nat) (e : Datum) (h : k ≤ k')
+    (he : e.le ⟨j + 1, 9 + k, 30⟩ = true) : e.le ⟨j + 1, 9 + k', 30⟩ = true := by
+  simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at he ⊢
+  omega
+
+/-- **Mehr Nachfrist macht nichts verspätet:** Für jedes Berichtsjahr und jeden Eingang gilt: Ist die Übermittlung
+    mit `m` gewährten Monaten nicht verspätet, so ist sie es mit jeder größeren Zahl `m'` auch nicht. -/
+theorem nicht_verspaetet_mono (j m m' : Nat) (e : Datum) (h : m ≤ m')
+    (hv : rechenschaftsberichtTermin j m e ≠ .verspaetet) :
+    rechenschaftsberichtTermin j m' e ≠ .verspaetet := by
+  have h1 : min 3 m ≤ min 3 m' := by omega
+  unfold rechenschaftsberichtTermin at hv ⊢
+  rw [nachfrist_geschlossen] at hv
+  rw [nachfrist_geschlossen]
+  by_cases hc : e.le (rechenschaftsberichtFrist j) = true
+  · simp [hc]
+  · by_cases hd : e.le ⟨j + 1, 9 + min 3 m, 30⟩ = true
+    · simp [hc, le_nachfrist_mono j _ _ e h1 hd]
+    · simp [hc, hd] at hv
+
+/-- Genau dann verspätet, wenn der Eingang nach dem Ende der Nachfrist liegt, für jedes Berichtsjahr und jede
+    Nachfrist: Der Rechenschaftsbericht ist `verspaetet`, wenn das Ende der Nachfrist (`rechenschaftsberichtFristMitNachfrist`)
+    vor dem Eingang liegt. -/
+theorem verspaetet_gdw (j m : Nat) (e : Datum) :
+    rechenschaftsberichtTermin j m e = .verspaetet ↔
+      (rechenschaftsberichtFristMitNachfrist j m).lt e = true := by
+  have hle : ∀ x : Datum, e.le x = true ↔ ¬ x.lt e = true := by
+    intro x
+    simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+    omega
+  have hmono : (rechenschaftsberichtFrist j).le (rechenschaftsberichtFristMitNachfrist j m) = true := by
+    rw [nachfrist_geschlossen]
+    simp [rechenschaftsberichtFrist, Datum.le]
+    omega
+  unfold rechenschaftsberichtTermin
+  by_cases hc : e.le (rechenschaftsberichtFrist j) = true
+  · have hc2 : e.le (rechenschaftsberichtFristMitNachfrist j m) = true := by
+      have := hmono
+      simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hc this ⊢
+      omega
+    rw [hle] at hc2
+    simp [hc, hc2]
+  · by_cases hd : e.le (rechenschaftsberichtFristMitNachfrist j m) = true
+    · rw [hle] at hd
+      simp [hc, hle, hd]
+    · rw [hle] at hd
+      have hd' := Classical.not_not.mp hd
+      simp [hc, hle, hd']
+
+/-- Beispiele für `nachfrist_geschlossen` und `nachfrist_vor_veroeffentlichung_allgemein`: Berichtsjahr 2026 (Fristende
+    30. September 2027) und ein Jahr weit außerhalb der geprüften Spanne (2100); 2026 ohne Nachfrist und mit sieben
+    gewährten Monaten (gedeckelt auf drei), 2100 mit zwei und mit drei Monaten. -/
+theorem nachfrist_allgemein_beispiele :
+    rechenschaftsberichtFristMitNachfrist 2026 0 = ⟨2027, 9, 30⟩ ∧
+    rechenschaftsberichtFristMitNachfrist 2026 7 = ⟨2027, 12, 30⟩ ∧
+    rechenschaftsberichtFristMitNachfrist 2100 2 = ⟨2101, 11, 30⟩ ∧
+    (rechenschaftsberichtFristMitNachfrist 2100 3).lt (veroeffentlichung 2100) = true := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · rw [nachfrist_geschlossen]; rfl
+  · rw [nachfrist_geschlossen]; rfl
+  · rw [nachfrist_geschlossen]; rfl
+  · exact nachfrist_vor_veroeffentlichung_allgemein 2100 3
+
+/-- Beispiele für `nicht_verspaetet_mono` und `verspaetet_gdw` (Berichtsjahr 2026): Ein Eingang am 15. Oktober 2027 ist mit
+    einem Monat Nachfrist nicht verspätet (Ende 30. Oktober 2027) und mit drei Monaten daher auch nicht; ohne
+    Nachfrist ist er verspätet, und das Ende der Nachfrist (30. September 2027) liegt vor dem Eingang. Grenze mit drei
+    Monaten: 30. Dezember 2027 noch in der Nachfrist, 31. Dezember 2027 verspätet. -/
+theorem nachfrist_monoton_beispiel :
+    rechenschaftsberichtTermin 2026 1 ⟨2027, 10, 15⟩ ≠ .verspaetet ∧
+    rechenschaftsberichtTermin 2026 3 ⟨2027, 10, 15⟩ ≠ .verspaetet ∧
+    rechenschaftsberichtTermin 2026 0 ⟨2027, 10, 15⟩ = .verspaetet ∧
+    (rechenschaftsberichtFristMitNachfrist 2026 0).lt ⟨2027, 10, 15⟩ = true ∧
+    rechenschaftsberichtTermin 2026 3 ⟨2027, 12, 30⟩ = .inNachfrist ∧
+    rechenschaftsberichtTermin 2026 3 ⟨2027, 12, 31⟩ = .verspaetet := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · exact fun h => by cases h <;> contradiction
+  · exact nicht_verspaetet_mono 2026 1 3 _ (by omega) (by decide)
+  · exact (verspaetet_gdw 2026 0 _).2 (by decide)
+  · decide
+  · decide
+  · decide
 
 /-- Die gewährte Nachfrist ist gedeckelt: Wer mehr als drei Monate gewährt, erhält trotzdem nur drei (Modell des „bis zu drei Monate“); ebenso 28 Tage beim Wahlwerbungsbericht. -/
 theorem verlaengerung_begrenzt (j m : Nat) (w : Datum) (t : Nat) :
