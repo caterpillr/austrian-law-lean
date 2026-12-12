@@ -4,7 +4,7 @@ import AustrianLawLean.TEG.Verfahren
 import AustrianLawLean.EheG.Wiederverheiratung
 
 /-!
-# Fall 1.15: Verschollen auf der Skitour (fiktiver Fall)
+# Fall: Verschollen auf der Skitour (fiktiver Fall)
 
 ## Sachverhalt
 
