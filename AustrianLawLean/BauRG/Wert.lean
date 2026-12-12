@@ -38,8 +38,8 @@ anzunehmen.“
 
 ## Rechtsprechung
 
-Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG“ (39 Treffer, davon 10 angezeigt), „BauRG §3“ (7 Treffer), „BauRG §4“, „BauRG §9“.
-Kein Rechtssatz nennt die §§ 15 bis 18. Verwaltungsgerichtsbarkeit (VwGH) zu den Wertregeln wurde nicht abgefragt: ob und
+Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG“ (39 Treffer, alle nach der Normenliste durchgesehen), „BauRG §3“ (7 Treffer), „BauRG §4“, „BauRG §9“.
+Kein Rechtssatz nennt die §§ 15 bis 18 (alle 39 Treffer der Abfrage „BauRG“ nach ihrer Normenliste durchgesehen, Review). Verwaltungsgerichtsbarkeit (VwGH) zu den Wertregeln wurde nicht abgefragt: ob und
 wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht geprüft (Nicht modelliert).
 
 ## Befunde
@@ -53,8 +53,8 @@ wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht g
   nie ab, der des Grundstücks nie zu.
 * **Sprung bei fünfundvierzig Jahren (`bauzins_sprung`):** Bei gleichbleibendem Bauzins ist der veranschlagte Wert bei
   45 Jahren Restdauer das Zehnfache, bei 45 Jahren und einem Monat das Fünfzehnfache des Jahresbauzinses; die
-  Schwelle bei zehn Jahren ist stetig (9 Jahre: Summe der Zinsen, 10 Jahre: Zehnfaches, `bauzins_konstant_mono`: der Wert
-  nimmt bei gleichbleibendem Bauzins mit den Restjahren nie ab).
+  Schwelle bei zehn Jahren ist stetig (9 Jahre und 11 Monate: Summe der Zinsen, 10 Jahre: Zehnfaches); kein Sprung nach unten: `bauzins_konstant_mono` (bei
+  gleichbleibendem Bauzins und der Lesart für Z 1) zeigt, dass der Wert mit den Restmonaten nie abnimmt.
 * **Jahresdurchschnitt (`durchschnitt_konstant`):** Bei gleichbleibendem Jahresbauzins ergibt der Jahresdurchschnitt über
   die Gesamtdauer genau diesen Bauzins (kein Rundungsverlust).
 * **Längste mögliche Dauer (`massgebendesEnde_hoechstes`):** Hängt die Dauer von einer schwebenden Bedingung ab und
@@ -69,7 +69,11 @@ wie die §§ 16 bis 18 heute eine Gebühr oder Steuer bemessen, ist hier nicht g
   Grunderwerbsteuergesetz und zum Gebührengesetz), und das Gebührenäquivalent.
 * Der Bauzins in einem Zeitraum von weniger als zehn Jahren (§ 17 Z 1): Die Summe der „bedungenen Bauzinse“ ist Eingabe, das
   Gesetz sagt nichts über Teiljahre.
-* Der Zeitpunkt, der „für die Bemessung der Gebühr maßgebend“ ist; die Restdauer geht in ganzen Monaten ein.
+* Der Zeitpunkt, der „für die Bemessung der Gebühr maßgebend“ ist; die Restdauer geht in ganzen Monaten ein. Für § 17 kippt das
+  die Schwellen: Eine Restdauer von 45 Jahren und zehn Tagen ist mehr als 45 Jahre (Fünfzehnfaches), als 540 ganze Monate
+  eingegeben gibt das Modell das Zehnfache; angebrochene Monate sind bei § 17 nicht geregelt (§ 16 rundet, § 17 nicht).
+* § 16 Satz 1 „soweit nicht das bedungene Entgelt die Grundlage der Gebührenbemessung bildet“: nicht modelliert (der Gesamtwert
+  ist Eingabe, ob das Entgelt Grundlage ist, wird nicht geprüft).
 * Die Rundung der Beträge: Das Gesetz regelt sie nicht; das Modell rundet in Cent ab (*Lesart*).
 * Wie § 18 (Dauer abhängig von einer schwebenden Bedingung) mit § 4 Abs 1 und RS0118459 (auflösende Bedingung, unbestimmter
   Endtermin laufen § 4 zuwider) zusammenpasst, ist nicht untersucht (Beobachtung, keine Spannung nach Quelle belegt).
@@ -190,11 +194,11 @@ theorem bauzins_konstant_mono (z a b : Nat) (h : a ≤ b) : bauzinsKonstant z a 
     | (have := kurz a (by omega); omega)
     | omega
 
-/-- **§ 17, beide Seiten jeder Schwelle:** Bauzins 12 000 € im Jahr (1 200 000 Cent): bei 119 Monaten Restdauer die Summe
+/-- **§ 17, beide Seiten jeder Schwelle:** Bauzins 12 000 € im Jahr (1 200 000 Cent): bei 119 Monaten (9 Jahre und 11 Monate) Restdauer die Summe
     (hier 11 900 000 Cent), bei 120 Monaten (10 Jahre) 12 000 000 Cent; bei 540 Monaten (45 Jahre) das Zehnfache
     (12 000 000 Cent), bei 541 Monaten das Fünfzehnfache (18 000 000 Cent). -/
 theorem bauzins_sprung :
-    bauzinsKonstant 1200000 119 ≤ 12000000 ∧ bauzinsKonstant 1200000 120 = 12000000 ∧
+    bauzinsKonstant 1200000 119 = 11900000 ∧ bauzinsKonstant 1200000 120 = 12000000 ∧
     bauzinsKonstant 1200000 540 = 12000000 ∧ bauzinsKonstant 1200000 541 = 18000000 := by decide
 
 /-! ## § 18: längste mögliche Dauer bei schwebender Bedingung -/
@@ -216,7 +220,7 @@ def massgebendesEnde (beginn : Datum) : DauerAngabe → Datum
   | .bedingt (some h) => h
   | .bedingt none => Datum.plusJahre beginn 100
 
-/-- **Satz (längste mögliche Dauer):** Bei schwebender Bedingung und ohne vertragliche Höchstdauer liegt das nach § 18
+/-- **Satz (längste mögliche Dauer; entfaltet `dauerZulaessig`):** Bei schwebender Bedingung und ohne vertragliche Höchstdauer liegt das nach § 18
     anzunehmende Ende nicht vor dem Ende irgendeiner nach § 3 Abs 1 zulässigen Dauer. -/
 theorem massgebendesEnde_hoechstes (beginn ende : Datum) (h : dauerZulaessig beginn ende = true) :
     Datum.le ende (massgebendesEnde beginn (.bedingt none)) = true := by

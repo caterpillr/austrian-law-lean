@@ -59,13 +59,33 @@ Rechtssätze zu § 4 und § 3:
 * **RS0103290** (OGH, 5 Ob 135/95; ECLI:AT:OGH0002:1996:RS0103290) lässt eine Verlängerung während des Bestehens zu,
   solange die gesetzliche Höchstdauer nicht überschritten wird; das Modell rechnet sie nicht (Nicht modelliert).
 
+* **RS0118461** (OGH, 5 Ob 152/03v; ECLI:AT:OGH0002:2003:RS0118461): „Auch die Zulässigkeit vorzeitiger Kündigungsvereinbarungen
+  oder Auflösungsvereinbarungen zugunsten des Baurechtsnehmers sind mit dem Baurecht nur so weit vereinbar, als die
+  vereinbarten Gründe an Gewicht den in § 4 Abs 2 BauRG normierten Erlöschungsgrund erreichen.“ Dieselbe Gewichtsschranke
+  gilt danach auch für Vereinbarungen zugunsten des Baurechtsnehmers; `weitererBeendigungsgrund` meint beide.
+* **RS0134681** (OGH, 3 Ob 220/23h, 31. 1. 2024; ECLI:AT:OGH0002:2024:RS0134681), zu § 1 Abs 3: Gegenstand eines zulässigen
+  Baurechts muss ein selbständiges Gebäude sein; die Abgrenzung zum Gebäudeteil hängt von bautechnischen, nicht von
+  wirtschaftlichen Umständen ab (sinngemäß wiedergegeben, nicht im Volltext gelesen). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
+  Abgrenzung als Eingabe.
+
+## Spannungen
+
+### Wortlaut „nur“ in § 4 Abs 2 gegenüber der Gewichtsschranke der Rechtsprechung
+**Art:** Höchstgericht
+
+**Wortlaut:** § 4 Abs 2 „kann nur für den Fall vereinbart werden, daß der Bauzins für wenigstens zwei aufeindanderfolgende Jahre rückständig bleibt“ (NOR12035383)
+
+**Rechtsprechung:** RS0052489 (5 Ob 50/93): „Daher ist dies auch der einzige Grund, der für die Vereinbarung einer (außerordentlichen) Kündigungsmöglichkeit im Baurechtsvertrag in Frage kommt.“ Dagegen RS0118460 (5 Ob 152/03v, zuletzt 5 Ob 174/25m): „Damit ist aber nicht gesagt, dass nicht wichtige Auflösungsgründe die Bestandsgarantie des § 4 BauRG beseitigen können.“
+
+**Modell:** Das Feld `weitererBeendigungsgrund` folgt RS0118460 und RS0118461 (Gewicht entscheidet der Streitrichter, daher `Wertung`); Satz 1 von RS0118460 („zunächst einmal als unzulässig“) wird als Vermutung gelesen, nicht als feststehender Mangel (*Lesart*; eine Aufspaltung in Tatsache „Kündigung vereinbart“ und Wertung „Gewicht“ ist nicht gemacht).
+
 ## Befunde
 
 * **Dauer, beide Grenzen (`dauer_grenzen`):** Ein Baurecht ab 1. 3. 2027 ist bis zum 1. 3. 2037 (zehn Jahre) und von dort bis
   zum 1. 3. 2127 (hundert Jahre) zulässig; ein Tag weniger oder mehr ist es nicht. Das Modell rechnet die Grenzen mit
   `Datum.plusJahre` (*Lesart*: das Ende der Dauer ist der Tag, an dem das Baurecht erlischt; das Gesetz sagt nur „Jahre“).
 * **Zwei Jahre Rückstand (`verfall_grenze`):** Eine Verfallsklausel ist nur ab zwei vollen Jahren Bauzinsrückstand zulässig
-  (*Lesart*: „wenigstens zwei aufeindanderfolgende Jahre“ in vollen Jahren); `verfall_mono` zeigt für alle Jahreszahlen, dass
+  (*Lesart*: „wenigstens zwei aufeindanderfolgende Jahre“ als zwei aufeinanderfolgende volle Jahre); `verfall_mono` zeigt für alle Jahreszahlen, dass
   ein längerer Rückstand nie wieder unzulässig macht.
 * **Feststehende Mängel schlagen offene Wertungen (`mangel_schlaegt_offen`, `zulaessig_monoton`):** Steht ein Mangel aus den
   Tatsachen fest (zum Beispiel neun Jahre Dauer), ist die Bestellung unzulässig, auch wenn die Frage der auflösenden Bedingung
@@ -84,6 +104,10 @@ Rechtssätze zu § 4 und § 3:
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
   ist Auslegung; das Modell nimmt die Wertungen als Eingabe.
+* Die Aufspaltung der Kündigungsvereinbarung in Tatsache und Gewicht (siehe Spannungen) und Verfallsklauseln, die nicht auf
+  aufeinanderfolgende Jahre abstellen: `verfallNachJahren` zählt aufeinanderfolgende volle Jahre; ob die Klausel das verlangt,
+  ist Eingabe. Ob ein Rückstand von zwei nicht aufeinanderfolgenden Jahren genügt, ist nicht modelliert.
+* Der Tag, an dem das Baurecht erlischt (mit Beginn oder Ablauf des Tages `ende`): `dauer_grenzen` ist mit beiden Zählweisen vereinbar.
 * Die Zählung von Tagen im Fristbeginn (ABGB § 902) für die Dauer; die Dauer wird von Datum zu Datum gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
@@ -122,8 +146,8 @@ structure Bestellung where
   ende : Datum
   /-- § 3 Abs 2: der Bauzins, falls das Entgelt in wiederkehrenden Leistungen besteht (`none`: kein Bauzins). -/
   bauzins : Option Bauzins
-  /-- § 4 Abs 2: der Vertrag lässt das Erlöschen wegen Verzugs eintreten, wenn der Bauzins für mindestens so viele volle
-      Jahre rückständig ist (`none`: keine Verfallsklausel; `some 0`: schon beim kleinsten Rückstand). -/
+  /-- § 4 Abs 2: der Vertrag lässt das Erlöschen wegen Verzugs eintreten, wenn der Bauzins für mindestens so viele
+      aufeinanderfolgende volle Jahre rückständig ist (`none`: keine Verfallsklausel; `some 0`: schon beim kleinsten Rückstand). -/
   verfallNachJahren : Option Nat
   /-- § 1 Abs 3: Das Baurecht ist auf einen Teil eines Gebäudes (Stockwerk) beschränkt. -/
   nurTeilEinesGebaeudes : Bool
@@ -284,7 +308,8 @@ theorem maengel_beispiele :
     maengel muster = [] ∧
     maengel { muster with ende := ⟨2036, 3, 1⟩, verfallNachJahren := some 1 } = [.dauer, .verfallsklausel] ∧
     maengel { muster with nurTeilEinesGebaeudes := true, nurTeilEinesGrundbuchskoerpers := true } =
-      [.gebaeudeteil, .grundbuchskoerperteil] := by decide
+      [.gebaeudeteil, .grundbuchskoerperteil] ∧
+    maengel { muster with bauzins := some ⟨true, true, .wertGrundstueck⟩ } = [.bauzins] := by decide
 
 /-- **§ 3 Abs 1, beide Seiten jeder Grenze:** zehn Jahre sind noch zulässig, ein Tag weniger nicht; hundert Jahre sind noch
     zulässig, ein Tag mehr nicht. Beginn 1. 3. 2027. -/

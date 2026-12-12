@@ -39,11 +39,11 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 
 * **Ein Viertel des Bauwerts, abgerundet (`viertel_grenzen`, `entschaedigung_viertel`):** Mangels Vereinbarung gebührt für
   jeden Bauwert in Cent `bauwert / 4` (*Lesart* der Rundung: das Gesetz regelt sie nicht; abgerundet auf ganze Cent). Das
-  Ergebnis liegt nie über einem Viertel und höchstens drei Cent darunter; die Entschädigung wächst mit dem Bauwert
+  Ergebnis liegt nie über einem Viertel und weniger als einen Cent darunter; die Entschädigung wächst mit dem Bauwert
   (`entschaedigung_mono`). Eine Vereinbarung geht vor (`vereinbarung_geht_vor`), auch eine Entschädigung von null.
 * **Kein Titel unter zwei Jahren Rückstand (`kein_titel_unter_zwei_jahren`):** Für jede Verfallsklausel und jeden Rückstand
   von weniger als zwei vollen Jahren entsteht nie ein Löschungstitel (`verzugsfolge`); bei einer unzulässigen Klausel
-  bleibt die Folge ausdrücklich unentschieden (`klauselUnzulaessig`, nach RS0118459 widerspricht sie dem § 4).
+  bleibt die Folge ausdrücklich unentschieden (`klauselUnzulaessig`: sie widerspricht § 4 Abs 2, RS0052489).
 * **Pfandsicherheit, zwei Lesarten (`lesartStreng_impl_lax`):** „Spätestens im fünften Jahre vor Erlöschen“ lässt sich als
   Ende des fünften Jahres vor dem Erlöschen (`lax`: letzte Rate spätestens vier Jahre vor dem Erlöschen) oder als dessen
   Beginn (`streng`: fünf Jahre vorher) lesen. Für gültige Kalendertage gilt: Ist die Tilgung in der strengen
@@ -52,6 +52,9 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 
 ## Nicht modelliert
 
+* § 7: Ob die Raten „gleichmäßig“ sind oder Annuitäten vereinbart sind, geht als Tatsache ein (`tilgungswieVorgeschrieben`); die
+  Tagesgrenze des Erlöschens (mit Beginn oder Ablauf des Tages) ist nicht festgelegt: Je nach Zählweise ist eine der beiden
+  Lesarten an ihrer Grenze um einen Tag verschoben (Review, Punkt 4.5).
 * § 7: Wert des Baurechts (er ist eine Eingabe; die Bewertungsregeln der §§ 16 bis 18 gehören zur Gebühr, nicht hierher),
   Folgen der Mündelsicherheit.
 * § 9 Abs 1 (Anfall des Bauwerks, Übergang gesetzlicher Pfand- und Vorzugsrechte), §§ 8 und 10 (Pfandgläubiger und
@@ -76,7 +79,7 @@ def entschaedigung (vereinbart : Option Nat) (bauwert : Nat) : Nat :=
   | none => bauwert / 4
 
 /-- **Satz (gesetzliche Entschädigung):** Für jeden Bauwert in Cent liegt die Entschädigung nie über einem Viertel des
-    Bauwerts und höchstens drei Cent darunter (`4 · E ≤ B < 4 · E + 4`). -/
+    Bauwerts und weniger als einen Cent darunter (`4 · E ≤ B < 4 · E + 4`, der Rest `B − 4 · E` beträgt höchstens drei Cent). -/
 theorem entschaedigung_viertel (bauwert : Nat) :
     4 * entschaedigung none bauwert ≤ bauwert ∧ bauwert < 4 * entschaedigung none bauwert + 4 := by
   simp only [entschaedigung]
@@ -111,7 +114,7 @@ inductive Verzugsfolge where
   deriving DecidableEq, Repr
 
 /-- Folge eines Rückstands von `rueckstandJahre` vollen Jahren bei der Klausel `verfall` (§ 4 Abs 2 mit RS0129004;
-    *Anwendung:* RS0129004 betrifft das „qualifizierte“ Zahlungsverzug nach § 4 Abs 2; dass ein Rückstand, der die
+    *Anwendung:* RS0129004 betrifft den „qualifizierten“ Zahlungsverzug nach § 4 Abs 2; dass ein Rückstand, der die
     vereinbarte Klausel erreicht, den Löschungstitel auslöst, ist die Anwendung auf die vereinbarte Klausel). -/
 def verzugsfolge (verfall : Option Nat) (rueckstandJahre : Nat) : Verzugsfolge :=
   match verfall with
@@ -161,12 +164,13 @@ def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
   | .streng => Datum.le (Datum.plusJahre letzteRate 5) erloschen
 
 /-- § 7: Das Pfandrecht ist als gesetzmäßig sicher anzusehen, wenn (1) die Belastung nicht die Hälfte des Wertes des
-    Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Raten in Zeitabschnitten von höchstens einem
-    Jahr (hier: höchstens 12 Monaten) fällig sind und (3) die Schuld spätestens im fünften Jahr vor dem Erlöschen
+    Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Schuld durch die vereinbarten Annuitäten oder durch gleichmäßige (`tilgungswieVorgeschrieben`, Tatsache) in Zeitabschnitten von höchstens einem
+    Jahr (hier: höchstens 12 Monaten) fällige Raten berichtigt wird und (3) die Schuld spätestens im fünften Jahr vor dem Erlöschen
     berichtigt sein wird. *Lesart:* Das Gesetz sagt „als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen, wenn“; ob die Bedingungen auch
     notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (kein Umkehrschluss). -/
-def pfandsicherheitErfuellt (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (letzteRate erloschen : Datum) : Bool :=
-  decide (2 * belastung ≤ wert) && decide (ratenAbstandMonate ≤ 12) && tilgungRechtzeitig l letzteRate erloschen
+def pfandsicherheitErfuellt (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (tilgungswieVorgeschrieben : Bool) (letzteRate erloschen : Datum) : Bool :=
+  decide (2 * belastung ≤ wert) && decide (ratenAbstandMonate ≤ 12) && tilgungswieVorgeschrieben &&
+    tilgungRechtzeitig l letzteRate erloschen
 
 /-- Zwischenbehauptung: `plusJahre d 4` liegt nicht nach `plusJahre d 5`. -/
 theorem plusJahre_vier_le_fuenf (d : Datum) (hd : d.gueltig = true) :
@@ -195,9 +199,10 @@ theorem lesartStreng_impl_lax (letzteRate erloschen : Datum) (hl : letzteRate.gu
     genügt eine Belastung von 100 000 € (10 000 000 Cent), eine um einen Cent höhere nicht; Raten alle 12 Monate genügen, alle
     13 nicht (letzte Rate 1. 3. 2050, Erlöschen 1. 3. 2100: 50 Jahre). -/
 theorem pfand_grenzen :
-    pfandsicherheitErfuellt .lax 10000000 20000000 12 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
-    pfandsicherheitErfuellt .lax 10000001 20000000 12 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .lax 10000000 20000000 13 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
+    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
+    pfandsicherheitErfuellt .lax 10000001 20000000 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 13 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 12 false ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
 
 /-- **Satz (Zeitgrenze, beide Lesarten):** Letzte Rate am 1. 3. 2096, Erlöschen am 1. 3. 2100: laxe Lesart erfüllt (vier
     Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); am 28. 2. 2100 ein Tag zu spät auch in der laxen Lesart;
