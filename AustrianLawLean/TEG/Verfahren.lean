@@ -51,19 +51,19 @@ Bestimmungen unverändert seit 1951 (§ 12 seit 1. Mai 1983, § 27a seit 13. Dez
 Abgefragt (RIS, Justiz, 12. 12. 2026): `TEG §18`, `TEG §21` (Rechtssätze mit Text); zu § 12 und § 13 nur über die
 Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 
-* **OGH RS0077025** (2Nd505/81; `ECLI:AT:OGH0002:1981:RS0077025`): „Allein durch den Ablauf der im TEG festgelegten
+* **OGH RS0077025** (2Nd505/81; `ECLI:AT:OGH0002:1981:RS0077025`): »Allein durch den Ablauf der im TEG festgelegten
   Verschollenheitsfristen wird noch kein "vollendeter Tatbestand" geschaffen, sondern erst dann, wenn sämtliche im TEG
   aufgestellten Voraussetzungen für die Todeserklärung, somit insbesondere auch jene nach den §§ 16 bis 19 TEG, erfüllt
-  erscheinen.“ Quelle dafür, dass Fristen (`TEG/Verschollenheit.lean`) und Verfahren getrennt sind.
-* **OGH RS0007491** (5Ob97/58; `ECLI:AT:OGH0002:1958:RS0007491`): „Wird entgegen § 18 TEG das Edikt nicht in die
-  amtliche Zeitung eingeschaltet, liegt keine Nichtigkeit, sondern nur ein Verfahrensmangel vor.“ (Zur früheren Fassung
+  erscheinen.« Quelle dafür, dass Fristen (`TEG/Verschollenheit.lean`) und Verfahren getrennt sind.
+* **OGH RS0007491** (5Ob97/58; `ECLI:AT:OGH0002:1958:RS0007491`): »Wird entgegen § 18 TEG das Edikt nicht in die
+  amtliche Zeitung eingeschaltet, liegt keine Nichtigkeit, sondern nur ein Verfahrensmangel vor.« (Zur früheren Fassung
   des § 18 Abs 3; nicht modelliert.)
-* **OGH RS0075785** (1Ob83/48; `ECLI:AT:OGH0002:1948:RS0075785`): „Ob der Beweis des Todes nach § 10 TEG erbracht ist,
+* **OGH RS0075785** (1Ob83/48; `ECLI:AT:OGH0002:1948:RS0075785`): »Ob der Beweis des Todes nach § 10 TEG erbracht ist,
   beurteilt der Richter ohne Bindung an Beweisregeln nach freier Überzeugung. Im Verfahren zur Beweisführung des Todes
-  von Kriegsverschollenen kann vom Ediktalverfahren Umgang genommen werden.“ (Zur Vorgängerbestimmung des § 21; Quelle,
+  von Kriegsverschollenen kann vom Ediktalverfahren Umgang genommen werden.« (Zur Vorgängerbestimmung des § 21; Quelle,
   nicht modelliert.)
-* **OGH RS0075787** (6Ob67/62; `ECLI:AT:OGH0002:1962:RS0075787`): „Der Einleitung eines Verfahrens zum Beweis des Todes
-  nach § 21 TEG 1950 steht die Rechtskraft einer Todeserklärung nicht entgegen.“ (Quelle; nicht modelliert.)
+* **OGH RS0075787** (6Ob67/62; `ECLI:AT:OGH0002:1962:RS0075787`): »Der Einleitung eines Verfahrens zum Beweis des Todes
+  nach § 21 TEG 1950 steht die Rechtskraft einer Todeserklärung nicht entgegen.« (Quelle; nicht modelliert.)
 
 ## Befunde
 
@@ -96,8 +96,8 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 * Die Verweise in § 25 (§§ 23 und 24 „sinngemäß“ für die Beweisführung des Todes, damit auch auf „§ 13 Abs. 2“) und in
   § 28 Abs 1 (auf die Einschaltung des Edikts „(§ 18 Abs. 3)“ in die Zeitung; seit 2005 Ediktsdatei) sind nicht
   geprüft.
-* Wer den Antrag stellen darf: nach OGH 3Ob209/03m (`ECLI:AT:OGH0002:2003:0030OB00209.03M.1126.000`) „nur der, auf
-  dessen Rechte und Pflichten der Tod des Verschollenen Einfluss übt“; das Modell setzt einen berechtigten Antrag voraus.
+* Wer den Antrag stellen darf: nach OGH 3Ob209/03m (`ECLI:AT:OGH0002:2003:0030OB00209.03M.1126.000`) »nur der, auf
+  dessen Rechte und Pflichten der Tod des Verschollenen Einfluss übt«; das Modell setzt einen berechtigten Antrag voraus.
 * Ob „besondere Gründe“ für eine Ediktalfrist über ein Jahr vorliegen und ob der Tod für ein im Inland zu beurteilendes
   Recht „erheblich“ ist: Wertungen (Eingabe). Die Verlängerung der Ediktalfrist von Amts wegen.
 * Lesarten der Fristrechnung: sechs Wochen sind 42 Tage ab dem Tag der Aufnahme (`plusTage`), ein Jahr und drei Monate
@@ -173,6 +173,28 @@ theorem z4_lesarten_verschieden :
     gerichtsbarkeit eingebuergerteEhefrau = .ja ∧
     gerichtsbarkeit { eingebuergerteEhefrau with antragVomEhegatten := false, erheblichImInland := .offen } = .offen ∧
     gerichtsbarkeit { eingebuergerteEhefrau with antragVomEhegatten := false } = .nein := by
+  decide
+
+/-- Ein Antrag des Ehegatten mit den Ankern von Z 4 (Ergänzung des Reviews zu PR #906): Staatsbürger heute (`a`),
+    gewöhnlicher Aufenthalt im Inland (`b`), Staatsbürger bei der Eheschließung (`c`). -/
+def antragEhegatte (a b c : Bool) : Anknuepfung :=
+  { staatsbuergerZuletzt := false, vermoegenImInland := false, erheblichImInland := .nein,
+    antragVomEhegatten := true, ehegatteStaatsbuerger := a, ehegatteAufenthaltInland := b,
+    ehegatteStaatsbuergerBeiHeirat := c }
+
+/-- **Satz (§ 12 Z 4, beide Klammerungen, alle acht Belegungen):** „A oder (B und C)“ (Lesart des Modells) gegen
+    „(A oder B) und C“. Sie gehen genau bei Staatsbürgern heute auseinander, die es bei der Heirat nicht waren oder bei
+    Aufenthalt im Inland und Staatsbürgerschaft nur heute. Ohne Staatsbürgerschaft heute, aber mit Aufenthalt im Inland
+    und Staatsbürgerschaft bei der Heirat sind beide wahr; mit nur einem der beiden (B oder C) ist keine wahr. -/
+theorem z4_alle_belegungen :
+    z4 (antragEhegatte true true true) = true ∧ z4Andere (antragEhegatte true true true) = true ∧
+    z4 (antragEhegatte true false true) = true ∧ z4Andere (antragEhegatte true false true) = true ∧
+    z4 (antragEhegatte true true false) = true ∧ z4Andere (antragEhegatte true true false) = false ∧
+    z4 (antragEhegatte true false false) = true ∧ z4Andere (antragEhegatte true false false) = false ∧
+    z4 (antragEhegatte false true true) = true ∧ z4Andere (antragEhegatte false true true) = true ∧
+    z4 (antragEhegatte false true false) = false ∧ z4Andere (antragEhegatte false true false) = false ∧
+    z4 (antragEhegatte false false true) = false ∧ z4Andere (antragEhegatte false false true) = false ∧
+    z4 (antragEhegatte false false false) = false ∧ z4Andere (antragEhegatte false false false) = false := by
   decide
 
 /-! ## § 13 und § 27a: Zuständigkeit -/
@@ -254,6 +276,25 @@ theorem verweis_13_abs2_teilweise_leer :
   · exact (stelleFehlt_gdw_verweisInsLeere tegBestandAm ⟨2026, 3, 1⟩ verweis21Abs2).mp (by decide)
   · exact verweis_teilweise_leer tegBestandAm ⟨2004, 12, 31⟩ ⟨2005, 1, 1⟩ verweis21Abs2 (by decide) (by decide)
   · exact verweis_teilweise_leer tegBestandAm ⟨2004, 12, 31⟩ ⟨2005, 1, 1⟩ verweis23Abs2 (by decide) (by decide)
+
+/-- Der Verweis auf „§ 13 Abs 1“ der Fassung bis 2004 (Ergänzung des Reviews zu PR #906; es gibt ihn in dieser Form nicht,
+    er prüft nur die Tabelle `tegBestandAm`). -/
+def verweis13Abs1 : Verweis :=
+  { quelle := "TEG § 13", zielGesetz := "TEG", zielStelle := "§ 13 Abs 1", index := 1 }
+
+/-- Der Verweis auf „§ 13“ der Fassung ab 2005 (ohne Absatz; nur zur Prüfung der Tabelle `tegBestandAm`). -/
+def verweis13 : Verweis :=
+  { quelle := "TEG § 13", zielGesetz := "TEG", zielStelle := "§ 13", index := 0 }
+
+/-- **Satz (Bestand von § 13 vor und nach dem Stichtag; Ergänzung des Reviews zu PR #906):** Ein Verweis auf „§ 13 Abs 1“
+    trifft bei einem Antrag vom 31. 12. 2004 und geht ab dem 1. 1. 2005 ins Leere; ein Verweis auf „§ 13“ ohne Absatz
+    umgekehrt. -/
+theorem bestand_13_beidseitig :
+    nichtTreffende (tegBestandAm ⟨2004, 12, 31⟩) [verweis13Abs1] = [] ∧
+    nichtTreffende (tegBestandAm ⟨2005, 1, 1⟩) [verweis13Abs1] = [verweis13Abs1] ∧
+    nichtTreffende (tegBestandAm ⟨2004, 12, 31⟩) [verweis13] = [verweis13] ∧
+    nichtTreffende (tegBestandAm ⟨2005, 1, 1⟩) [verweis13] = [] := by
+  decide
 
 /-! ## § 18 Abs 4 und § 21 Abs 3: Ediktalfristen -/
 

@@ -24,15 +24,26 @@ schon durch den Tod oder die Todeserklärung aufgelöst (`EPG/Aufloesung.lean`).
 
 Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit Text).
 
-* **OGH RS0056361** (3Ob143/49; `ECLI:AT:OGH0002:1949:RS0056361`): „Unter "Todeserklärung" im Sinne der §§ 43 und 104
+* **OGH RS0056361** (3Ob143/49; `ECLI:AT:OGH0002:1949:RS0056361`): »Unter "Todeserklärung" im Sinne der §§ 43 und 104
   EheG ist auch die "Beweisführung des Todes" gemäß dem § 10 des Gesetz vom 16.02.1883, RGBl 1883/20 (TEG) (nunmehr § 21
-  TEG 1950) zu verstehen.“ Im Modell: `rs0056361_beweisfuehrung_gleich`.
-* **OGH RS0056367** (3Ob177/49; `ECLI:AT:OGH0002:1949:RS0056367`): „Die Vorschrift des § 43 Abs 2 Satz 1 EheG gilt nur
-  für jene Fälle, in welchen die Todeserklärung des ersten Ehegatten wieder aufgehoben wurde.“ Im Modell: Ohne
+  TEG 1950) zu verstehen.« Im Modell: `rs0056361_beweisfuehrung_gleich`.
+* **OGH RS0056367** (3Ob177/49; `ECLI:AT:OGH0002:1949:RS0056367`): »Die Vorschrift des § 43 Abs 2 Satz 1 EheG gilt nur
+  für jene Fälle, in welchen die Todeserklärung des ersten Ehegatten wieder aufgehoben wurde.« Im Modell: Ohne
   Aufhebung der Todeserklärung entscheidet § 43 Abs 2 nicht, ob die frühere Ehe aufgelöst ist; lebt der für tot
   Erklärte, gibt `fruehereEheAufgeloest` dann `offen` aus (`fruehere_ehe_bleibt_aufgeloest`).
 * **OGH RS0048144** (3Ob190/49 und weitere; `ECLI:AT:OGH0002:1949:RS0048144`, Normen `ABGB §155; EheG §43; EheG
   §104`): zur Abstammung von Kindern der Ehegattin eines für tot Erklärten (Quelle; nicht modelliert).
+
+## Spannungen
+
+### Der Wortlaut des § 43 Abs 2 Satz 1 EheG kennt die Aufhebung der Todeserklärung nicht als Voraussetzung, der OGH verlangt sie
+**Art:** Einschränkung
+
+**Wortlaut:** § 43 Abs 2 Satz 1 EheG: „Mit der Schließung der neuen Ehe wird die frühere Ehe aufgelöst.“ (`NOR12024779`); Satz 2: „Sie bleibt auch dann aufgelöst, wenn die Todeserklärung aufgehoben wird.“
+
+**Rechtsprechung:** OGH 3Ob177/49, 8. 6. 1949, RS0056367 (`ECLI:AT:OGH0002:1949:RS0056367`): »Die Vorschrift des § 43 Abs 2 Satz 1 EheG gilt nur für jene Fälle, in welchen die Todeserklärung des ersten Ehegatten wieder aufgehoben wurde.« Im Entscheidungstext (RIS, 12. 12. 2026): die Ehe sei »mit dem Tage, den [der für tot Erklärte] zufolge des Erkenntnisses […] über die Todeserklärung […] nicht mehr überlebt hat, aufgelöst worden«; die Bestimmung des Abs 2, dass die frühere Ehe mit der Abschließung einer neuen Ehe aufgelöst sei, beziehe sich »offenbar nur auf jene Fälle, in welchen die Todeserklärung des ersten Ehegatten durch einen gerichtlichen Beschluß wieder aufgehoben wurde«.
+
+**Modell:** Das Modell folgt dem Rechtssatz: Lebt der für tot Erklärte und ist die Todeserklärung nicht aufgehoben, gibt `fruehereEheAufgeloest` `offen` aus, nicht `ja` (`fruehere_ehe_bleibt_aufgeloest`, `Faelle.Verschollen.fall_ehen_ohne_aufhebung`). Dass nach der Entscheidung schon die Todeserklärung selbst die frühere Ehe mit dem vermuteten Todestag auflöst (Vermutung des § 9 Abs 1 TEG, widerleglich nach RS0075752), bildet das Modell nicht ab; `offen` ist damit vorsichtiger als die Entscheidung.
 
 ## Befunde
 
@@ -55,7 +66,7 @@ Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit 
 ## Nicht modelliert
 
 * Was die Todeserklärung allein (vor einer neuen Ehe) für die frühere Ehe bedeutet: Die §§ 43 f regeln das nicht
-  ausdrücklich. Ob die frühere Ehe aufgelöst ist, wenn beide Ehegatten der neuen Ehe wussten, dass der für tot Erklärte
+  ausdrücklich; nach dem Entscheidungstext zu RS0056367 löst die Todeserklärung die Ehe selbst auf (siehe Spannungen). Ob die frühere Ehe aufgelöst ist, wenn beide Ehegatten der neuen Ehe wussten, dass der für tot Erklärte
   lebt: offen (siehe Befunde).
 * `Lage.fuerTotErklaerterLebt` ist ein Wert für zwei Zeitpunkte: § 43 Abs 1 meint die Eheschließung, § 44 Abs 1 das
   Begehren der Aufhebung. Stirbt der für tot Erklärte nach der neuen Eheschließung, gehen sie auseinander (nicht

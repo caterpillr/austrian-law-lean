@@ -66,14 +66,17 @@ theorem frage_lawine :
   decide
 
 open EheG.Wiederverheiratung in
-/-- **Frage:** Mein Mann wurde für tot erklärt, ich habe wieder geheiratet. Nun taucht er wieder auf. Ist meine neue
-    Ehe nichtig? **Antwort:** Nein, nicht deshalb, solange nicht beide Ehegatten der neuen Ehe bei der Eheschließung
-    wussten, dass er lebt (§ 43 Abs 1 EheG). Die frühere Ehe bleibt aufgelöst (§ 43 Abs 2). Wusste ich es nicht, kann ich
-    die Aufhebung der neuen Ehe begehren (§ 44 Abs 1). -/
+/-- **Frage:** Mein Mann wurde für tot erklärt, ich habe wieder geheiratet. Nun taucht er wieder auf, und das Gericht
+    hebt die Todeserklärung auf. Ist meine neue Ehe nichtig? **Antwort:** Nein, nicht deshalb, solange nicht beide
+    Ehegatten der neuen Ehe bei der Eheschließung wussten, dass er lebt (§ 43 Abs 1 EheG). Die frühere Ehe bleibt
+    aufgelöst (§ 43 Abs 2). Wusste ich es nicht, kann ich die Aufhebung der neuen Ehe begehren (§ 44 Abs 1). Solange die
+    Todeserklärung nicht aufgehoben ist, liefert das Modell für die frühere Ehe „offen“ (`fruehereEheAufgeloest` mit
+    `false`; Rechtssatz RS0056367, siehe `EheG/Wiederverheiratung.lean`). -/
 theorem frage_wiederverheiratung :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
     fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
-    aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true := by
+    aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ false = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Todeserklaerung

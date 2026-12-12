@@ -49,44 +49,44 @@ Abgefragt (RIS, Justiz, 12. 12. 2026): `TEG §1`, `TEG §3`, `TEG §4`, `TEG §7
 gelesen (Entscheidungstexte, RIS, 12. 12. 2026): OGH 2Ob81/08p (`ECLI:AT:OGH0002:2008:0020OB00081.08P.0626.000`),
 7Ob24/15b (`ECLI:AT:OGH0002:2016:0070OB00024.15B.0316.000`), 3Ob209/03m
 (`ECLI:AT:OGH0002:2003:0030OB00209.03M.1126.000`) und 4Ob214/21f (`ECLI:AT:OGH0002:2022:0040OB00214.21F.0125.000`). 7Ob24/15b bestätigt den Fristbeginn nach RS0123934 und sagt
-dazu, die Frist beginne „grundsätzlich mit dem Zeitpunkt zu laufen, zu dem die Lebensgefahr tatsächlich beendet worden
-ist oder zu dem ihr Ende nach den Umständen erwartet werden konnte“; solange Kampfhandlungen andauern, hat sie nicht zu
+dazu, die Frist beginne »grundsätzlich mit dem Zeitpunkt zu laufen, zu dem die Lebensgefahr tatsächlich beendet worden
+ist oder zu dem ihr Ende nach den Umständen erwartet werden konnte«; solange Kampfhandlungen andauern, hat sie nicht zu
 laufen begonnen. Nach 2Ob81/08p bedarf es für die Lebensgefahr bei einem Verschwinden nach geäußerten Selbstmordabsichten
-„weiterer konkreter Tatumstände“, die die Selbsttötung als wahrscheinlich nahelegen; im Modell entscheidet darüber die
+»weiterer konkreter Tatumstände«, die die Selbsttötung als wahrscheinlich nahelegen; im Modell entscheidet darüber die
 Wertung `Wertungen.lebensgefahr`.
 
-* **OGH RS0075682** (8Ob599/90; 3Ob209/03m; 4Ob214/21f; `ECLI:AT:OGH0002:1991:RS0075682`): „Für die Einleitung eines
+* **OGH RS0075682** (8Ob599/90; 3Ob209/03m; 4Ob214/21f; `ECLI:AT:OGH0002:1991:RS0075682`): »Für die Einleitung eines
   Todeserklärungsverfahrens ist nicht nur der Ablauf der für die Todeserklärung aufgrund allgemeiner Verschollenheit
   gemäß § 3 TEG vorgesehenen Fristen […], sondern auch nach dem Umständen des Falles überdies das Vorliegen
   ausreichender Gründe für die Annahme ernstlicher Zweifel an seinem Fortleben (also eine hohe Wahrscheinlichkeit für
-  sein Ableben) verlangt.“ Im Modell: Frist und Verschollenheit sind getrennte Voraussetzungen
+  sein Ableben) verlangt.« Im Modell: Frist und Verschollenheit sind getrennte Voraussetzungen
   (`rs0075682_frist_allein_genuegt_nicht`).
-* **OGH RS0075678** (7Ob252/57; `ECLI:AT:OGH0002:1957:RS0075678`): „Todeserklärung - keine Ermessensentscheidung; bei
-  Vorliegen der gesetzlichen Voraussetzungen muß sie ausgesprochen werden.“ Im Modell hat `pruefe` deshalb keinen
+* **OGH RS0075678** (7Ob252/57; `ECLI:AT:OGH0002:1957:RS0075678`): »Todeserklärung - keine Ermessensentscheidung; bei
+  Vorliegen der gesetzlichen Voraussetzungen muß sie ausgesprochen werden.« Im Modell hat `pruefe` deshalb keinen
   Ermessensparameter (Quelle der Modellierung, kein eigener Satz).
-* **OGH RS0075700** (1Ob91/61 und weitere; `ECLI:AT:OGH0002:1961:RS0075700`): „Kein Wahlrecht des Antragstellers
+* **OGH RS0075700** (1Ob91/61 und weitere; `ECLI:AT:OGH0002:1961:RS0075700`): »Kein Wahlrecht des Antragstellers
   hinsichtlich der anzuwendenden Vorschrift bei Konkurrenz der Verschollenheitstatbestände nach § 3 TEG und nach §§ 4
-  ff TEG.“ Das Modell prüft alle anwendbaren Tatbestände (`anwendbar`) und kennt keine Wahl des Antragstellers; wie
+  ff TEG.« Das Modell prüft alle anwendbaren Tatbestände (`anwendbar`) und kennt keine Wahl des Antragstellers; wie
   die Konkurrenz zwischen § 3 und §§ 4 ff aufzulösen ist, sagt der Rechtssatz nicht. Nach RS0087603
-  (`ECLI:AT:OGH0002:1961:RS0087603`) besteht dazu „weder eine ausdrückliche gesetzliche Vorschrift“, noch lässt das
-  Gesetz „eine derart klare Lösung zu, daß kein Zweifel über die Ansicht des Gesetzgebers aufkommen könnte“. Das
+  (`ECLI:AT:OGH0002:1961:RS0087603`) besteht dazu »weder eine ausdrückliche gesetzliche Vorschrift«, noch lässt das
+  Gesetz »eine derart klare Lösung zu, daß kein Zweifel über die Ansicht des Gesetzgebers aufkommen könnte«. Das
   Modell folgt dem Wortlaut des § 2 („unter den Voraussetzungen der §§ 3 bis 7“): Es genügt, dass die Frist eines
   anwendbaren Tatbestands abgelaufen ist (Lesart).
-* **OGH RS0123934** (2Ob81/08p; 7Ob24/15b; `ECLI:AT:OGH0002:2008:RS0123934`): „Die einjährige Verschollenheitsfrist
+* **OGH RS0123934** (2Ob81/08p; 7Ob24/15b; `ECLI:AT:OGH0002:2008:RS0123934`): »Die einjährige Verschollenheitsfrist
   setzte mit Ablauf jenes Tages ein, an dem nach den Umständen mit der Rückkehr des Verschollenen zu rechnen war, also
-  an dem auf dessen Abgängigkeit folgenden Tag.“ Im Modell: `endeLebensgefahrNachAbgaengigkeit`,
+  an dem auf dessen Abgängigkeit folgenden Tag.« Im Modell: `endeLebensgefahrNachAbgaengigkeit`,
   `rs0123934_frist_beispiel` (Anwendung auf einen ausgedachten Tag).
-* **OGH RS0075717** (1Ob691/50; 7Ob35/90; 2Ob81/08p; 7Ob24/15b; `ECLI:AT:OGH0002:1950:RS0075717`): „[…] Die
+* **OGH RS0075717** (1Ob691/50; 7Ob35/90; 2Ob81/08p; 7Ob24/15b; `ECLI:AT:OGH0002:1950:RS0075717`): »[…] Die
   Möglichkeit oder Wahrscheinlichkeit, dass der Verschollene sich in einer Lebensgefahr befunden hat, kann den
-  Nachweis der Lebensgefahr nicht ersetzen.“ RS0123932 (`ECLI:AT:OGH0002:2008:RS0123932`): „Die Beurteilung, ob sich
-  der Verschollene in Lebensgefahr befand, richtet sich stets nach den Umständen des Einzelfalls.“ Darum ist die
+  Nachweis der Lebensgefahr nicht ersetzen.« RS0123932 (`ECLI:AT:OGH0002:2008:RS0123932`): »Die Beurteilung, ob sich
+  der Verschollene in Lebensgefahr befand, richtet sich stets nach den Umständen des Einzelfalls.« Darum ist die
   Lebensgefahr des § 7 im Modell eine Wertung (`Wertungen.lebensgefahr`), keine Tatsache.
-* **OGH RS0075681** (1Ob546/57; 2Ob238/61; `ECLI:AT:OGH0002:1957:RS0075681`): „Die Annahme des Vermißtseins beinhaltet
-  zum Teil eine Tatsachenfeststellung, zum Teil eine rechtliche Beurteilung.“ Das Modell nimmt das Vermisstwerden im
+* **OGH RS0075681** (1Ob546/57; 2Ob238/61; `ECLI:AT:OGH0002:1957:RS0075681`): »Die Annahme des Vermißtseins beinhaltet
+  zum Teil eine Tatsachenfeststellung, zum Teil eine rechtliche Beurteilung.« Das Modell nimmt das Vermisstwerden im
   Gefahrgebiet (§ 4 Abs 1) als Eingabe des Aufrufers (`Lage.krieg`).
 * **OGH RS0130756** (7Ob24/15b; `ECLI:AT:OGH0002:2016:RS0130756`): Die besonderen Vorschriften über die
-  Kriegsverschollenheit „können nur auf solche Personen angewendet werden, die einem besonderen Kontrollsystem
-  unterstehen“. Quelle für die Grenze des § 4, im Modell Teil der Eingabe `Lage.krieg`.
+  Kriegsverschollenheit »können nur auf solche Personen angewendet werden, die einem besonderen Kontrollsystem
+  unterstehen«. Quelle für die Grenze des § 4, im Modell Teil der Eingabe `Lage.krieg`.
 
 ## Spannungen
 
@@ -97,16 +97,16 @@ Wertung `Wertungen.lebensgefahr`.
 erklärt werden.“ (`NOR12025191`); § 1 Abs 1 TEG: verschollen ist nur, wessen Aufenthalt unbekannt ist, „sofern nach
 den Umständen hiedurch ernstliche Zweifel an seinem Fortleben begründet werden“ (`NOR12025190`).
 
-**Rechtsprechung:** OGH 2Ob274/49, 31. 8. 1949, RS0075691 (`ECLI:AT:OGH0002:1949:RS0075691`): „Die Voraussetzungen der
+**Rechtsprechung:** OGH 2Ob274/49, 31. 8. 1949, RS0075691 (`ECLI:AT:OGH0002:1949:RS0075691`): »Die Voraussetzungen der
 Kriegsverschollenheit sind im § 4 des VerschollenheitsG erschöpfend geregelt. Verschollenheit im Sinne dieser
 Gesetzesstelle wird schon durch die nachrichtenlose Abwesenheit begründet; die Einschränkung des § 1
 VerschollenheitsG, das überdies ernstliche Zweifel an dem Fortleben des Vermißten bestehen müssen, gilt nicht für
-Kriegsvermißte.“ (Zur gleichlautenden Vorgängerbestimmung, dem Gesetz vom 4. Juli 1939, das das TEG 1950
-wiederverlautbart.) In dieselbe Richtung geht OGH 1Ob421/49, RS0075687 (`ECLI:AT:OGH0002:1949:RS0075687`): „Im Fall
+Kriegsvermißte.« (Zur gleichlautenden Vorgängerbestimmung, dem Gesetz vom 4. Juli 1939, das das TEG 1950
+wiederverlautbart.) In dieselbe Richtung geht OGH 1Ob421/49, RS0075687 (`ECLI:AT:OGH0002:1949:RS0075687`): »Im Fall
 der Kriegsverschollenheit darf bei Auslegung des Verschollenheitsbegriffes kein strengerer Maßstab angelegt werden,
-als in dem der Zeitverschollenheit.“ und „Vermißte, von denen nicht feststeht, daß sie in Kriegsgefangenschaft
+als in dem der Zeitverschollenheit.« und »Vermißte, von denen nicht feststeht, daß sie in Kriegsgefangenschaft
 geraten sind, und über die die Suchabteilung des BMI nichts in Erfahrung bringen konnte, sind als verschollen
-anzusehen.“
+anzusehen.«
 
 **Modell:** Das Modell folgt dem Wortlaut und verlangt die Wertung `Wertungen.verschollen` (§ 1 Abs 1) für jeden
 Tatbestand, auch für § 4. Eine Entscheidung, die bei § 4 ernstliche Zweifel am Fortleben verlangt, wurde nicht
@@ -140,9 +140,9 @@ ernstliche Zweifel `Ergebnis.unzulaessig` liefert.
   (30. 11. 2025, drei Monate Vorlauf: 28. 8. 2026 gegen 30. 8. 2026). Das Modell rechnet zweistufig, wie der Wortlaut
   die Frist „erst“ nach dem Vorlauf beginnen lässt (Lesart).
 
-**Lesarten:** `pruefe` prüft an dem Tag, den der Aufrufer angibt. Nach RS0075682 muss die Frist schon „für die
-Einleitung eines Todeserklärungsverfahrens“ abgelaufen sein (§ 18; ebenso 2Ob81/08p: „bei Antragstellung bereits
-verstrichen“); wer das prüfen will, gibt den Tag der Einleitung an. Die 80 Jahre des § 3 Abs 1 beziehen sich dagegen
+**Lesarten:** `pruefe` prüft an dem Tag, den der Aufrufer angibt. Nach RS0075682 muss die Frist schon »für die
+Einleitung eines Todeserklärungsverfahrens« abgelaufen sein (§ 18; ebenso 2Ob81/08p: »bei Antragstellung bereits
+verstrichen«); wer das prüfen will, gibt den Tag der Einleitung an. Die 80 Jahre des § 3 Abs 1 beziehen sich dagegen
 nach dem Wortlaut auf die „Zeit der Todeserklärung“. Weil eine abgelaufene Frist abgelaufen bleibt
 (`pruefe_spaeter_zulaessig`), ist eine am Tag der Einleitung zulässige Todeserklärung es auch am Tag der Entscheidung.
 Das TEG sagt nicht, wie die Fristen kalendermäßig zu rechnen sind. Das Modell rechnet Jahre „seit dem Ende
@@ -157,8 +157,8 @@ Jahr früher (`sperre25_erster_jaenner`).
 ## Nicht modelliert
 
 * § 1 Abs 2 (nicht verschollen, „wessen Tod nach den Umständen nicht zweifelhaft ist“; dann Beweisführung des Todes nach
-  § 21): Teil der Wertung `Wertungen.verschollen`. Den Maßstab der „ernstlichen Zweifel“ (RS0075682: „hohe
-  Wahrscheinlichkeit für sein Ableben“; 4Ob214/21f: nicht, wenn andere Gründe der Unerreichbarkeit „genau so
+  § 21): Teil der Wertung `Wertungen.verschollen`. Den Maßstab der „ernstlichen Zweifel“ (RS0075682: »hohe
+  Wahrscheinlichkeit für sein Ableben«; 4Ob214/21f: nicht, wenn andere Gründe der Unerreichbarkeit „genau so
   wahrscheinlich“ sind) entscheidet der Aufrufer.
 * Ob die Umstände der §§ 4 bis 6 vorliegen (Teilnahme an einem Krieg oder Einsatz, Gefahrgebiet, Fahrt auf See, Flug)
   und welche Tage maßgeblich sind: Eingaben (`Lage`); ebenso das Kontrollsystem nach RS0130756.
@@ -741,6 +741,37 @@ theorem wortlaut_kriegsvermisster_ohne_zweifel :
     fristFest kriegsvermisster ⟨2026, 1, 1⟩ = true ∧
     pruefe kriegsvermisster ⟨2026, 1, 1⟩ ((.offen, .offen), .nein) = .unzulaessig ∧
     pruefe kriegsvermisster ⟨2025, 12, 31⟩ ((.nein, .offen), .ja) = .unzulaessig := by
+  decide
+
+/-- Beispieltatsachen für die Ausschlüsse (Ergänzung des Reviews zu PR #906): keine Umstände der §§ 4 bis 7. -/
+def lageLeer : Lage :=
+  { geburt := ⟨1990, 1, 1⟩, letztesJahr := 2020, krieg := none, see := none, luft := none, gefahr := none }
+
+/-- Beispiel für die Umstände des § 4 (Ergänzung des Reviews zu PR #906). -/
+def kriegX : Krieg := ⟨none, ⟨2025, 5, 3⟩⟩
+/-- Beispiel für die Umstände des § 5. -/
+def seeX : See := ⟨some ⟨2025, 5, 3⟩, ⟨2025, 5, 2⟩, 12, ⟨2025, 5, 3⟩⟩
+/-- Beispiel für die Umstände des § 6. -/
+def luftX : Luft := ⟨some ⟨2025, 5, 3⟩, ⟨2025, 5, 2⟩, ⟨2025, 5, 3⟩⟩
+/-- Beispiel für die Umstände des § 7. -/
+def gefahrX : Gefahr := ⟨⟨2025, 5, 3⟩, ⟨2025, 5, 4⟩⟩
+
+/-- **Satz (Ausschlüsse: § 8 für § 5 und § 6, § 7 gegen §§ 4 bis 6; jede Kombination):** Ohne besondere Umstände ist nur
+    § 3 anwendbar. Mit Krieg sind § 5 und § 6 ausgeschlossen (§ 8), § 4 bleibt anwendbar; See, Luft und Gefahr sind
+    allein anwendbar. § 7 gilt nur „unter anderen als den in den §§ 4 bis 6 bezeichneten Umständen“: Mit Krieg, See oder
+    Luft ist er nicht anwendbar. Die Beispiele schließen die Mutationen der Verknüpfung in `anwendbar` aus. -/
+theorem anwendbar_ausschluesse :
+    anwendbar lageLeer .allgemein = true ∧ anwendbar lageLeer .krieg = false ∧ anwendbar lageLeer .see = false ∧
+    anwendbar lageLeer .luft = false ∧ anwendbar lageLeer .gefahr = false ∧
+    anwendbar { lageLeer with krieg := some kriegX } .krieg = true ∧
+    anwendbar { lageLeer with krieg := some kriegX, see := some seeX } .see = false ∧
+    anwendbar { lageLeer with krieg := some kriegX, luft := some luftX } .luft = false ∧
+    anwendbar { lageLeer with luft := some luftX } .luft = true ∧
+    anwendbar { lageLeer with see := some seeX } .see = true ∧
+    anwendbar { lageLeer with gefahr := some gefahrX } .gefahr = true ∧
+    anwendbar { lageLeer with gefahr := some gefahrX, krieg := some kriegX } .gefahr = false ∧
+    anwendbar { lageLeer with gefahr := some gefahrX, see := some seeX } .gefahr = false ∧
+    anwendbar { lageLeer with gefahr := some gefahrX, luft := some luftX } .gefahr = false := by
   decide
 
 end AustrianLawLean.TEG.Verschollenheit

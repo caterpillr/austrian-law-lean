@@ -15,7 +15,7 @@ Innsbruck) bricht am Samstag, 14. Februar 2026, allein zu einer Skitour im lawin
 1. März 2027 die Todeserklärung. Das Gericht nimmt das Edikt am 8. März 2027 in die Ediktsdatei auf und bestimmt den
 26. April 2027 als Ende der Ediktalfrist; es entscheidet am 27. April 2027. Ein wahrscheinlichster Todeszeitpunkt lässt
 sich nicht ermitteln. Am 1. Juni 2028 heiratet der Ehemann wieder; im Jahr 2029 taucht die Bergsteigerin lebend auf,
-was weder er noch seine neue Ehefrau bei der Heirat wussten.
+was weder er noch seine neue Ehefrau bei der Heirat wussten, und die Todeserklärung wird aufgehoben.
 
 Ist die Todeserklärung zulässig, welcher Tag ist als Todestag festzustellen, hat die Bergsteigerin nach der Vermutung
 der Todeserklärung ihre Mutter überlebt, und was gilt für die beiden Ehen?
@@ -130,6 +130,12 @@ theorem fall_ehen :
     neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
     fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ true = .ja ∧
     aufhebungBegehrbar ⟨.todeserklaerung, true, false, false⟩ = true := by
+  decide
+
+/-- **Satz (die frühere Ehe vor der Aufhebung der Todeserklärung; Ergänzung des Reviews zu PR #906):** Solange die
+    Todeserklärung nicht aufgehoben ist, liefert das Modell für die frühere Ehe `offen`, nicht `ja` (RS0056367). -/
+theorem fall_ehen_ohne_aufhebung :
+    fruehereEheAufgeloest ⟨.todeserklaerung, true, false, false⟩ false = .offen := by
   decide
 
 end AustrianLawLean.Faelle.Verschollen

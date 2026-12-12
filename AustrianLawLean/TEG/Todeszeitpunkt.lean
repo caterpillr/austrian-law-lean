@@ -30,42 +30,42 @@ Gesetzesnummer 10001622; RIS, Fassung vom 12. Dezember 2026, CC BY 4.0.
 
 Abgefragt (RIS, Justiz, 12. 12. 2026): `TEG §9`, `TEG §10`, `TEG §11`, `TEG §21` (Rechtssätze mit Text).
 
-* **OGH RS0075748** (2Ob493/54; `ECLI:AT:OGH0002:1954:RS0075748`): „Die Vermutung nach § 9 Abs 1 erbringt den vollen
+* **OGH RS0075748** (2Ob493/54; `ECLI:AT:OGH0002:1954:RS0075748`): »Die Vermutung nach § 9 Abs 1 erbringt den vollen
   Beweis für den Todeszeitpunkt. Daher ist § 11 wegen Fehlens seiner Voraussetzung nicht anwendbar, wenn die in
-  Betracht kommenden Todeszeitpunkte auf Grund dieser Vermutung als bewiesen gelten.“ Im Modell: `reihenfolge` nimmt
+  Betracht kommenden Todeszeitpunkte auf Grund dieser Vermutung als bewiesen gelten.« Im Modell: `reihenfolge` nimmt
   zuerst verschiedene festgestellte Todestage, § 11 nur, wenn sie nichts ergeben (`rs0075748_todestage_gehen_vor`).
-* **OGH RS0132994** (2Ob62/19k; `ECLI:AT:OGH0002:2019:RS0132994`): „Ist strittig, ob eine Person die andere überlebt
+* **OGH RS0132994** (2Ob62/19k; `ECLI:AT:OGH0002:2019:RS0132994`): »Ist strittig, ob eine Person die andere überlebt
   hat, so machen die Sterbeurkunden nach § 292 Abs 1 ZPO vollen Beweis für die darin bezeugten Todeszeitpunkte. Die
   Kommorientenvermutung des § 11 TEG ist daher nur dann anwendbar, wenn bewiesen wird, dass zumindest einer der in den
-  Sterbeurkunden genannten Todeszeitpunkte unrichtig ist.“ Im Modell ebenso, aber nur tagesgenau: Todestage an
+  Sterbeurkunden genannten Todeszeitpunkte unrichtig ist.« Im Modell ebenso, aber nur tagesgenau: Todestage an
   verschiedenen Tagen beweisen die Reihenfolge; am selben Tag entscheidet ein anderer Beweis (etwa die Uhrzeit), sonst
   § 11.
-* **OGH RS0075752** (Rkv7/54; 1Ob182/55; `ECLI:AT:OGH0002:1954:RS0075752`): „Die Vermutung des Todes oder des Todestages
+* **OGH RS0075752** (Rkv7/54; 1Ob182/55; `ECLI:AT:OGH0002:1954:RS0075752`): »Die Vermutung des Todes oder des Todestages
   kann durch Gegenbeweis im Einzelrechtsstreit mit Wirkung für die Parteien im Rahmen dieses Rechtsstreites widerlegt
-  werden.“ Alle Sätze dieses Moduls über den Todestag gelten für die Vermutung des § 9 Abs 1, solange sie nicht
+  werden.« Alle Sätze dieses Moduls über den Todestag gelten für die Vermutung des § 9 Abs 1, solange sie nicht
   widerlegt ist.
-* **OGH RS0037876** (1Ob32/67; `ECLI:AT:OGH0002:1967:RS0037876`, Normen `ABGB §536; TEG §11`): „Ehegatten, von denen
-  vermutet wird, daß sie gleichzeitig gestorben sind, können einander nicht beerbt haben.“ Im Modell:
+* **OGH RS0037876** (1Ob32/67; `ECLI:AT:OGH0002:1967:RS0037876`, Normen `ABGB §536; TEG §11`): »Ehegatten, von denen
+  vermutet wird, daß sie gleichzeitig gestorben sind, können einander nicht beerbt haben.« Im Modell:
   `rs0037876_gleichzeitig_kein_erbe`.
-* **OGH RS0075755** (1Ob904/51 und weitere; `ECLI:AT:OGH0002:1952:RS0075755`): „Die Lebensvermutung streitet bis zu dem
-  im Beschluß über die Todeserklärung bezeichneten Tag (Todestag oder Tag, den der Abwesende nicht überlebt hat).“ Im
+* **OGH RS0075755** (1Ob904/51 und weitere; `ECLI:AT:OGH0002:1952:RS0075755`): »Die Lebensvermutung streitet bis zu dem
+  im Beschluß über die Todeserklärung bezeichneten Tag (Todestag oder Tag, den der Abwesende nicht überlebt hat).« Im
   Modell: `lebtVermutet` bis zum Ende des Todestags (`lebensvermutung_grenze`).
-* **OGH RS0008116** (1Ob70/51; `ECLI:AT:OGH0002:1951:RS0008116`): „Auch einem verschollenen Erben, der möglicherweise vor
+* **OGH RS0008116** (1Ob70/51; `ECLI:AT:OGH0002:1951:RS0008116`): »Auch einem verschollenen Erben, der möglicherweise vor
   dem Erblasser gestorben ist, ist der Nachlaß einzuantworten, solange der Verschollene nicht für tot erklärt oder die
-  Beweisführung des Todes erfolgt ist.“ (Quelle zur Lebensvermutung vor der Todeserklärung; nicht modelliert.)
-* **OGH RS0075723** (6Ob54/60 und weitere; `ECLI:AT:OGH0002:1960:RS0075723`): „Läßt sich der vermutliche
-  Todeszeitpunkt nicht feststellen, dann ist er auf den Beginn der Lebensgefahr festzusetzen […].“ Bestätigt den
+  Beweisführung des Todes erfolgt ist.« (Quelle zur Lebensvermutung vor der Todeserklärung; nicht modelliert.)
+* **OGH RS0075723** (6Ob54/60 und weitere; `ECLI:AT:OGH0002:1960:RS0075723`): »Läßt sich der vermutliche
+  Todeszeitpunkt nicht feststellen, dann ist er auf den Beginn der Lebensgefahr festzusetzen […].« Bestätigt den
   Wortlaut des § 9 Abs 3 lit d (Quelle, kein eigener Satz).
-* **OGH RS0075686** (1Ob546/57; `ECLI:AT:OGH0002:1957:RS0075686`): Bei § 4 kommt der Zeitpunkt des § 9 Abs 3 „nur dann
-  in Betracht, wenn sich nicht gemäß § 9 Abs 2 TEG ein anderer Zeitpunkt als der wahrscheinlichste feststellen läßt“.
+* **OGH RS0075686** (1Ob546/57; `ECLI:AT:OGH0002:1957:RS0075686`): Bei § 4 kommt der Zeitpunkt des § 9 Abs 3 »nur dann
+  in Betracht, wenn sich nicht gemäß § 9 Abs 2 TEG ein anderer Zeitpunkt als der wahrscheinlichste feststellen läßt«.
   Bestätigt den Vorrang des Abs 2 (Quelle; im Modell `todestag`).
 * **OGH RS0087603** (6Ob434/60 und weitere; `ECLI:AT:OGH0002:1961:RS0087603`): Ob bei Konkurrenz zwischen allgemeiner und
-  besonderer Verschollenheit die Wahl der Bestimmung, „demnach auch der Feststellung des Todestages (§ 9 leg cit)“, dem
-  Gericht oder den Parteien zusteht, dazu besteht „weder eine ausdrückliche gesetzliche Vorschrift“ noch eine „derart
-  klare Lösung“. RS0075700 (`ECLI:AT:OGH0002:1961:RS0075700`): „Kein Wahlrecht des Antragstellers“. Im Modell: Ist am Tag
+  besonderer Verschollenheit die Wahl der Bestimmung, »demnach auch der Feststellung des Todestages (§ 9 leg cit)«, dem
+  Gericht oder den Parteien zusteht, dazu besteht »weder eine ausdrückliche gesetzliche Vorschrift« noch eine „derart
+  klare Lösung“. RS0075700 (`ECLI:AT:OGH0002:1961:RS0075700`): »Kein Wahlrecht des Antragstellers«. Im Modell: Ist am Tag
   der Todeserklärung mehr als ein Tatbestand erfüllt, ist der Todestag offen (`todestag`, `konkurrenz_offen`).
-* **OGH RS0068459** (3Ob204/58; 1Ob94/66; `ECLI:AT:OGH0002:1958:RS0068459`): „Im Falle der Todeserklärung des Mieters
-  ist der gemäß § 9 TodeserklärungsG 1950 festgesetzte Tag maßgebend.“ (Zum Mietengesetz; Quelle dafür, dass der
+* **OGH RS0068459** (3Ob204/58; 1Ob94/66; `ECLI:AT:OGH0002:1958:RS0068459`): »Im Falle der Todeserklärung des Mieters
+  ist der gemäß § 9 TodeserklärungsG 1950 festgesetzte Tag maßgebend.« (Zum Mietengesetz; Quelle dafür, dass der
   festgestellte Tag als Todestag in andere Rechtsverhältnisse eingeht.)
 
 ## Spannungen
@@ -79,8 +79,8 @@ sind“ (`NOR12025200`). Zum Wortlaut gehören auch § 536 Abs 1 ABGB (Erwerb �
 ABGB: „Erbfähig ist, wer rechtsfähig und erbwürdig ist.“ (`NOR40172823`); aus ihnen lässt sich dasselbe Ergebnis
 begründen. Die Gegenüberstellung unten betrifft nur den Wortlaut des § 536 Abs 2.
 
-**Rechtsprechung:** OGH 1Ob32/67, 13. 4. 1967, RS0037876 (`ECLI:AT:OGH0002:1967:RS0037876`): „Ehegatten, von denen
-vermutet wird, daß sie gleichzeitig gestorben sind, können einander nicht beerbt haben.“ Der Rechtssatz erging zur
+**Rechtsprechung:** OGH 1Ob32/67, 13. 4. 1967, RS0037876 (`ECLI:AT:OGH0002:1967:RS0037876`): »Ehegatten, von denen
+vermutet wird, daß sie gleichzeitig gestorben sind, können einander nicht beerbt haben.« Der Rechtssatz erging zur
 Fassung des § 536 ABGB vor dem Erbrechts-Änderungsgesetz 2015; eine Entscheidung zur geltenden Fassung wurde nicht
 gesucht.
 
@@ -312,6 +312,32 @@ theorem litA_sprung_am_achtzigsten :
     litAErklaerung ⟨1946, 6, 15⟩ ⟨2026, 6, 14⟩ 2010 = ⟨2015, 12, 31⟩ ∧
     litAErklaerung ⟨1946, 6, 15⟩ ⟨2026, 6, 15⟩ 2010 = ⟨2013, 12, 31⟩ ∧
     litATodestag ⟨1946, 6, 15⟩ 2010 = ⟨2015, 12, 31⟩ := by
+  decide
+
+/-- **Satz (Vergleichslesart `litATodestag`, beide Zweige, Grenze; Ergänzung des Reviews zu PR #906):** Wer am 31. 12. des
+    dritten Jahres nach dem letzten Lebensjahr (2018, also Ende 2021) das 80. Lebensjahr vollendet hat, bekommt das Ende des
+    dritten Jahres (Geburt 31. 12. 1941 am Tag selbst, Geburt 1. 3. 1940); einen Tag später (Geburt 1. 1. 1942) das Ende des
+    fünften Jahres, ebenso ein Jüngerer (Geburt 1980). -/
+theorem litATodestag_beide_zweige :
+    litATodestag ⟨1941, 12, 31⟩ 2018 = ⟨2021, 12, 31⟩ ∧ litATodestag ⟨1940, 3, 1⟩ 2018 = ⟨2021, 12, 31⟩ ∧
+    litATodestag ⟨1942, 1, 1⟩ 2018 = ⟨2023, 12, 31⟩ ∧ litATodestag ⟨1980, 1, 1⟩ 2018 = ⟨2023, 12, 31⟩ := by
+  decide
+
+/-- Beispiellage: Kriegsvermisster, vermisst am 1. 6. 2010 (letztes Lebenszeichen 2010), der Krieg dauert an. -/
+def kriegDauertAn : Lage :=
+  { geburt := ⟨1990, 1, 1⟩, letztesJahr := 2010, krieg := some ⟨none, ⟨2010, 6, 1⟩⟩, see := none, luft := none,
+    gefahr := none }
+
+/-- **Satz (Todestag bei Krieg; Ergänzung des Reviews zu PR #906):** Dauert der Krieg an, gibt es die Frist des § 4 Abs 1
+    nicht; ohne hohe Wahrscheinlichkeit (§ 4 Abs 2) ist am 1. 1. 2022 nur § 3 erfüllt, Todestag Ende 2015 (lit a), nicht
+    „offen“. Mit bejahter hoher Wahrscheinlichkeit sind am 1. 1. 2022 § 3 und § 4 erfüllt: offen (RS0087603). Am 2. 6. 2011
+    (ein Jahr nach dem Vermisstwerden) ist nur § 4 Abs 2 erfüllt: Todestag der Tag des Vermisstwerdens (lit b); am
+    1. 6. 2011 noch kein Todestag. -/
+theorem todestag_krieg_dauert_an :
+    todestag kriegDauertAn ⟨2022, 1, 1⟩ ((.nein, .offen), .ja) none = .fest ⟨2015, 12, 31⟩ ∧
+    todestag kriegDauertAn ⟨2022, 1, 1⟩ ((.ja, .offen), .ja) none = .offen ∧
+    todestag kriegDauertAn ⟨2011, 6, 2⟩ ((.ja, .offen), .ja) none = .fest ⟨2010, 6, 1⟩ ∧
+    todestag kriegDauertAn ⟨2011, 6, 1⟩ ((.ja, .offen), .ja) none = .keiner := by
   decide
 
 /-- **Satz (Todestag nach Tatbestand, jeder Ausgang):** Bergsteigerin (`Verschollenheit.bergsteigerin`): Mit bejahter
