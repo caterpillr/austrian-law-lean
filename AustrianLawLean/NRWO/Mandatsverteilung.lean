@@ -350,7 +350,8 @@ def summe (n : Nat) (f : Nat → Nat) : Nat :=
   | 0 => 0
   | m + 1 => summe m f + f m
 
-private theorem summe_inc (n w : Nat) (hw : w < n) (f : Nat → Nat) :
+/-- Erhöht man `f` an einer Stelle `w < n` um eins, wächst die Summe um eins. -/
+theorem summe_inc (n w : Nat) (hw : w < n) (f : Nat → Nat) :
     summe n (fun i => if i = w then f i + 1 else f i) = summe n f + 1 := by
   induction n with
   | zero => omega
@@ -407,7 +408,7 @@ private theorem dhondt_mono_k (n : Nat) {k1 k2 : Nat} (hk : k1 ≤ k2) (stimmen 
 /-- Charakterisierung von D'Hondt: Hat Partei `a` am Ende mehr Mandate als `d` (`d < m a`), während
     Partei `b` (`b ≠ a`) am Ende höchstens `e` Mandate hat (`m b ≤ e`), dann schlägt `(a, d + 1)` den
     Quotienten `(b, e + 1)`. -/
-private theorem dhondt_gewinner_schlaegt_nichtgewonnen (n k : Nat) (hn : 0 < n)
+theorem dhondt_gewinner_schlaegt_nichtgewonnen (n k : Nat) (hn : 0 < n)
     (stimmen : Nat → Nat) {a b : Nat} (hb : b < n) (hne : a ≠ b)
     (hwin : 0 < dhondt n k stimmen a) :
     besser (stimmen a) (dhondt n k stimmen a) a (stimmen b) (dhondt n k stimmen b + 1) b = true := by
@@ -440,7 +441,7 @@ private theorem dhondt_gewinner_schlaegt_nichtgewonnen (n k : Nat) (hn : 0 < n)
 
 /-- Schubfachprinzip für Summen: Haben zwei Funktionen dieselbe Summe über `0, …, n - 1` und ist
     `f p < g p` für ein `p < n`, so gibt es ein `q < n` mit `q ≠ p` und `g q < f q`. -/
-private theorem schubfach_summe (n : Nat) (f g : Nat → Nat) (hsum : summe n f = summe n g)
+theorem schubfach_summe (n : Nat) (f g : Nat → Nat) (hsum : summe n f = summe n g)
     (p : Nat) (hp : p < n) (hlt : f p < g p) :
     ∃ q, q < n ∧ q ≠ p ∧ g q < f q := by
   have haux : ∀ r, (∀ q, q < r → f q ≤ g q) → (p < r → f p < g p) →
