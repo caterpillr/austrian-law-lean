@@ -1,5 +1,6 @@
 import AustrianLawLean.SchOG.Zugang
 import AustrianLawLean.SchOG.Mindestzahlen
+import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.SchOG.Festlegung
 import AustrianLawLean.SchOG.Schulversuche
 
@@ -60,6 +61,24 @@ open SchOG.Schulversuche in
 theorem frage_schulversuch_dauer :
     hoechstdauer 4 false = 10 ∧ hoechstdauer 4 true = 12 ∧ decide (11 ≤ hoechstdauer 4 true) = true ∧
     decide (13 ≤ hoechstdauer 4 true) = false := by
+  decide
+
+/-! ## Zustimmung zur verschränkten Ganztagsklasse und Frist des Sprachförderkonzepts -/
+
+open SchOG.Mindestzahlen SchOG.MindestzahlenAllaussagen in
+/-- **Frage:** In unserer Klasse mit 22 Kindern soll der Unterricht mit der Betreuung verschränkt werden. Alle Kinder sind für die ganze Woche angemeldet, die Lehrer stimmen zu. Wie viele Erziehungsberechtigte müssen mindestens zustimmen, und genügen 14?
+    **Antwort:** Mindestens 15; 14 genügen nicht: Erforderlich ist die Zustimmung der Erziehungsberechtigten von mindestens zwei Dritteln der betroffenen Schüler (§ 8d Abs 1 Satz 3 SchOG); zwei Drittel von 22 sind 14,67, also ist 15 die kleinste genügende Zahl. Allgemein ist es für jede Klassengröße `(2 · Schüler + 2) / 3`; zwei Drittel sind immer auch die absolute Mehrheit. Auch die Lehrer brauchen zwei Drittel, und alle Kinder müssen für die ganze Woche angemeldet sein. -/
+theorem frage_verschraenkt_zustimmung :
+    zweiDrittel 15 22 = true ∧ zweiDrittel 14 22 = false ∧ (2 * 22 + 2) / 3 = 15 ∧
+    verschraenktZulaessig true 15 22 6 9 = true := by
+  decide
+
+open SchOG.Mindestzahlen SchOG.MindestzahlenAllaussagen in
+/-- **Frage:** Unsere Schule hat das Sprachförderkonzept für das Schuljahr 2027/28 am 5. April 2027 bei der Bildungsdirektion abgegeben. Ist das noch rechtzeitig, wie 2026?
+    **Antwort:** Nein: Für das Schuljahr 2027/28 gilt die Regel des § 8h Abs 3b SchOG, das Konzept ist bis spätestens 31. März 2027 zur Kenntnis zu bringen. Die längere Frist bis 15. April gilt nur für das Schuljahr 2026/27 (§ 130e SchOG); für jedes Jahr ab 2027 ist jeder Eingang im April oder später zu spät (Modell, Zählweise der Tage nicht geregelt). Der 31. März 2027 selbst wäre noch rechtzeitig. -/
+theorem frage_konzept_frist :
+    konzeptRechtzeitig 2027 ⟨2027, 4, 5⟩ = some false ∧ konzeptRechtzeitig 2027 ⟨2027, 3, 31⟩ = some true ∧
+    konzeptRechtzeitig 2026 ⟨2026, 4, 5⟩ = some true := by
   decide
 
 end AustrianLawLean.Fragen.Schulorganisation
