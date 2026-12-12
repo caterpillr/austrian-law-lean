@@ -195,6 +195,12 @@ theorem rechenbeispiel :
     neuerSatz 40 1000 1237 = 49 ∧ neuerSatz 40 1000 1238 = 50 := by
   decide
 
+/-- Rundung am Gleichstand (kaufmännisch, halb auf): Bei Jänner 2018 = 800 und aktuell = 1010 ergibt
+    40 × 1010 / 800 genau 50,5 Cent, gerundet 51 (halb ab ergäbe 50); bei 1009 sind es 50,45, gerundet 50. -/
+theorem rundung_gleichstand :
+    neuerSatz 40 800 1010 = 51 ∧ neuerSatz 40 800 1009 = 50 := by
+  decide
+
 /-! ## Anweisung (§ 14 Abs 3) -/
 
 /-- § 14 Abs 3 Satz 1 WEviG, § 13 Abs 1 WEviG, § 32 Abs 2 und § 33 Abs 2 AVG: Letzter Tag der Frist von zwei Jahren
@@ -205,8 +211,8 @@ def anweisungsfristEnde (k : AVG.Fristen.Kalender) (jahr : Nat) : AVG.Fristen.Ta
 
 /-- Beispiele (Kalender 2026/2027): Für 2026 gilt der 31. Dezember 2025 als Zeitpunkt, die Frist endet am
     31. Dezember 2027, einem Freitag; für 2025 (Zeitpunkt 31. Dezember 2024) endet sie am 31. Dezember 2026,
-    einem Donnerstag. Beide sind keine freien Tage im Kalender der Jahre 2026 und 2027 mit Ausnahme der
-    gesetzlichen Feiertage; der 31. Dezember ist kein Feiertag. -/
+    einem Donnerstag. Beide Tage sind Werktage und im Kalender `kalender2026` nicht frei; die Frist
+    verschiebt sich nicht. -/
 theorem anweisungsfrist_beispiel :
     anweisungsfristEnde AVG.Fristen.kalender2026 2026 = AVG.Fristen.tagNr 2027 12 31 ∧
     anweisungsfristEnde AVG.Fristen.kalender2026 2025 = AVG.Fristen.tagNr 2026 12 31 := by

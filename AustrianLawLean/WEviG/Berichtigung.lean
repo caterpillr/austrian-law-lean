@@ -52,14 +52,20 @@ Zitate:
 * **§ 13 Abs 1 WEviG:** „Für die in diesem Bundesgesetz vorgesehenen Fristen gelten die Bestimmungen der
   §§ 32 und 33 AVG.“
 
+* **§ 22 Abs 1 VStG** (`NOR40147707`): „Soweit die Verwaltungsvorschriften nicht anderes bestimmen, ist eine Tat als
+  Verwaltungsübertretung nur dann strafbar, wenn sie nicht den Tatbestand einer in die Zuständigkeit der Gerichte
+  fallenden strafbaren Handlung bildet.“
+
 Zu den Fristen siehe `AVG/Fristen.lean` (§§ 32, 33 AVG).
 
 ## Rechtsprechung
 
-Abgefragt (12. 12. 2026): `ris.py judikatur "WählerevidenzG 2018 §2"` (VfGH 1, VwGH, BVwG, LVwG je 0 Treffer;
-weitere Schreibweisen der Norm ebenfalls 0 Treffer außer unten), dazu die Volltextsuche „Wählerevidenz
-Berichtigungsantrag“ beim VfGH (3 Rechtssätze). Zu §§ 6 bis 10 WEviG 2018 (Berichtigungsverfahren) fand sich im
-RIS keine Entscheidung.
+Abgefragt (12. 12. 2026, mit der Bezeichnung des RIS „WählerevidenzG 2018“): `ris.py judikatur
+"WählerevidenzG 2018 §2"` (VfGH 1, VwGH, BVwG, LVwG je 0 Treffer) und je beim VfGH, VwGH und BVwG
+`"WählerevidenzG 2018 §3"`, `"…§6"`, `"…§7"`, `"…§10"` (jeweils 0 Treffer; das BVwG entscheidet nach § 10 Abs 2
+über die Beschwerden), dazu die Volltextsuche „Wählerevidenz Berichtigungsantrag“ beim VfGH (3 Rechtssätze). Mit
+diesen Abfragen fand sich zu §§ 6 bis 10 WEviG 2018 keine Entscheidung; andere Schreibweisen und Volltextsuchen
+bei VwGH und BVwG sind nicht abgefragt.
 
 * **VfGH WIV90/2020 ua, 25. 11. 2020** (`ECLI:AT:VFGH:2020:WIV90.2020`), zum Wählerverzeichnis der Wiener
   Gemeinderatswahl, im Wortlaut: „Entgegen der Ansicht des Anfechtungswerbers sind Verfahren über die
@@ -83,14 +89,15 @@ RIS keine Entscheidung.
   `zweiWochen_ostern`).
 * **Ein Werktag in Reichweite genügt (`zweiWochen_ist_werktag`):** Liegt auf den 14 Tagen ab dem
   rechnerischen Ende ein Tag, der nicht frei ist, endet die Frist an einem Tag, der nicht frei ist.
-* **Verwaltungsstrafen (`strafeMutwillig`, `strafeUnwahreAngabe`, `strafeZeWaeR`):** Der Strafrahmen von
-  218 Euro (und zwei Wochen Ersatzfreiheitsstrafe) gilt für mutwillige Berichtigungsanträge und für wissentlich
-  unwahre Angaben im Wähleranlageblatt; die zweckwidrige Verwendung der Daten des Zentralen Wählerregisters
-  hat 25 000 Euro und sechs Wochen. Bei zwei der drei Tatbestände tritt die Verwaltungsstrafe hinter eine
-  gerichtlich zu bestrafende Handlung zurück („wenn darin keine von den Gerichten zu bestrafende Handlung
-  gelegen ist“); bei dem mutwilligen Antrag (Abs 4) steht diese Einschränkung nicht im Wortlaut
-  (`mutwillig_ohne_subsidiaritaet`). Ob ein Antrag „offensichtlich mutwillig“ ist, ist eine Wertung; das Modell
-  lässt sie offen (`strafeMutwillig_monoton_exakt`).
+* **Verwaltungsstrafen (`strafausgang`, `strafeMutwillig`, `strafeUnwahreAngabe`, `strafeZeWaeR`):** Der
+  Strafrahmen von 218 Euro (und zwei Wochen Ersatzfreiheitsstrafe) gilt für mutwillige Berichtigungsanträge und für
+  wissentlich unwahre Angaben im Wähleranlageblatt; die zweckwidrige Verwendung der Daten des Zentralen
+  Wählerregisters hat 25 000 Euro und sechs Wochen. Bei § 6 Abs 5 und § 4 Abs 4 steht im Wortlaut, dass die
+  Verwaltungsstrafe hinter eine gerichtlich zu bestrafende Handlung zurücktritt; für § 6 Abs 4 gilt dasselbe aus
+  der allgemeinen Regel des § 22 Abs 1 VStG, soweit die Verwaltungsvorschriften „nicht anderes bestimmen“ (**Lesart**:
+  § 6 Abs 4 bestimmt nichts anderes). Ob ein Antrag „offensichtlich mutwillig“ ist und ob die Handlung den
+  Tatbestand einer gerichtlich strafbaren Handlung bildet, sind Wertungen; das Modell lässt sie offen. Ein
+  feststehendes „nein“ geht dem „offen“ vor (`strafausgang_nein_geht_vor`).
 * **Kalendervierteljahre (`kalendervierteljahr_grenzen`, `einberufung_gdw`):** Eine Wahlbehörde ist in einem
   Kalendervierteljahr einzuberufen, wenn in diesem Vierteljahr Berichtigungsanträge zur Entscheidung vorliegen.
 
@@ -111,6 +118,11 @@ RIS keine Entscheidung.
   früheste Tag der Richtigstellung nach § 9 Abs 3 nicht.
 * Die Geheimhaltung der Namen der Antragsteller (§ 7 Abs 2), die Hauskundmachungen (§ 12), die Einsichtnahme
   (§ 5), die Kosten (siehe `WEviG/Kosten.lean`).
+* § 10 Abs 3 (sinngemäße Anwendung von § 6 Abs 3 und 4 auf die Beschwerde: auch mutwillige Beschwerden sind
+  strafbar).
+* Ob die Zwei-Wochen-Frist des § 7 Abs 1 für Anträge auf Aufnahme und auf Streichung gleich läuft: das Modell
+  unterscheidet die Arten des Antrags nicht (§ 7 Abs 1 spricht von Personen, „zu deren Eintragung“ ein Antrag
+  gestellt wurde).
 * Die Höhe der tatsächlich verhängten Strafe: das Gesetz nennt nur Höchstbeträge.
 
 Keine Rechtsauskunft. Siehe README.
@@ -209,6 +221,22 @@ theorem zweiWochen_ostern :
     beschwerdefristEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 3 19) = AVG.Fristen.tagNr 2026 4 2 := by
   decide
 
+/-- Beispiele für die übrigen Zwei-Wochen-Fristen (Juni 2026, ohne Verschiebung): Einwendungen bei Zustellung am
+    Mittwoch, 3. Juni, bis Mittwoch, 17. Juni; Verständigung des Beschwerdegegners bei Beschwerde am Montag, 8. Juni,
+    bis Montag, 22. Juni; Stellungnahme bei Verständigung am Dienstag, 9. Juni, bis Dienstag, 23. Juni;
+    Verständigung der gestrichenen Person bei Streichung am Mittwoch, 3. Juni, bis Mittwoch, 17. Juni (Lesart: die
+    Gegenlesart, dass der Tag der Streichung mitzählt, ergäbe Dienstag, 16. Juni). -/
+theorem zweiWochen_beispiele :
+    einwendungsfristEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 6 3) = AVG.Fristen.tagNr 2026 6 17 ∧
+    beschwerdegegnerVerstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 6 8) =
+      AVG.Fristen.tagNr 2026 6 22 ∧
+    stellungnahmefristEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 6 9) = AVG.Fristen.tagNr 2026 6 23 ∧
+    streichungsVerstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 6 3) =
+      AVG.Fristen.tagNr 2026 6 17 ∧
+    streichungsVerstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 6 3) ≠
+      AVG.Fristen.tagNr 2026 6 16 := by
+  decide
+
 /-! ## Kalendervierteljahr und Einberufung der Wahlbehörden (§ 8) -/
 
 /-- § 8 Satz 2 WEviG: Das Kalendervierteljahr (1 bis 4) des Datums. -/
@@ -271,42 +299,41 @@ def rahmenAntrag : Strafrahmen := ⟨21800, 2⟩
 /-- § 4 Abs 4 WEviG: 25 000 Euro, sechs Wochen Ersatzfreiheitsstrafe. -/
 def rahmenZeWaeR : Strafrahmen := ⟨2500000, 6⟩
 
-/-- § 6 Abs 4 WEviG: Wer offensichtlich mutwillig Berichtigungsanträge stellt, ist von der
-    Bezirksverwaltungsbehörde zu bestrafen. Ob der Antrag „offensichtlich mutwillig“ ist, ist eine Wertung
-    (`mutwillig`); bei `offen` bleibt das Ergebnis offen. Der Wortlaut des Abs 4 enthält anders als Abs 5 keine
-    Einschränkung für gerichtlich strafbare Handlungen. -/
-def strafeMutwillig (mutwillig : Wertung) : Strafausgang :=
-  match mutwillig with
-  | .ja => .verwaltungsstrafe rahmenAntrag
-  | .nein => .keinTatbestand
-  | .offen => .offen
+/-- Ausgang einer Verwaltungsstrafbestimmung mit Subsidiarität gegenüber den Gerichten (§ 6 Abs 5 und § 4 Abs 4
+    WEviG im Wortlaut, § 6 Abs 4 nach § 22 Abs 1 VStG, Lesart): `tat` ist, ob der Tatbestand der Bestimmung erfüllt
+    ist, `gericht`, ob die Handlung den Tatbestand einer gerichtlich strafbaren Handlung bildet (beides Wertungen,
+    auch wenn der Tatbestand teils Tatsache ist). Ein feststehendes „nein“ beim Tatbestand geht vor: dann kein
+    Tatbestand, gleich was das Gericht beurteilt. -/
+def strafausgang (rahmen : Strafrahmen) (tat gericht : Wertung) : Strafausgang :=
+  match tat, gericht with
+  | .nein, _ => .keinTatbestand
+  | .ja, .ja => .gerichtlichZuBestrafen
+  | .ja, .nein => .verwaltungsstrafe rahmen
+  | _, _ => .offen
 
-/-- § 6 Abs 5 WEviG: Wer im Wähleranlageblatt wissentlich unwahre Angaben macht, wird bestraft, „wenn darin
-    keine von den Gerichten zu bestrafende Handlung gelegen ist“. Feststehende Ausschlüsse gehen vor:
-    ohne wissentlich unwahre Angabe kein Tatbestand; ist die Handlung gerichtlich zu bestrafen, keine
-    Verwaltungsstrafe. -/
-def strafeUnwahreAngabe (wissentlichUnwahr gerichtlichZuBestrafen : Bool) : Strafausgang :=
-  if wissentlichUnwahr = false then .keinTatbestand
-  else if gerichtlichZuBestrafen = true then .gerichtlichZuBestrafen
-  else .verwaltungsstrafe rahmenAntrag
+/-- § 6 Abs 4 WEviG: Mutwillige Berichtigungsanträge (Tatbestand „offensichtlich mutwillig“ ist eine Wertung). -/
+def strafeMutwillig (mutwillig gericht : Wertung) : Strafausgang := strafausgang rahmenAntrag mutwillig gericht
 
-/-- § 4 Abs 4 WEviG: Wer Daten des ZeWaeR nicht für durch Bundesgesetz festgelegte Zwecke verwendet, wird bestraft,
-    „wenn darin keine von den Gerichten zu bestrafende Handlung gelegen ist“. -/
-def strafeZeWaeR (zweckwidrigVerwendet gerichtlichZuBestrafen : Bool) : Strafausgang :=
-  if zweckwidrigVerwendet = false then .keinTatbestand
-  else if gerichtlichZuBestrafen = true then .gerichtlichZuBestrafen
-  else .verwaltungsstrafe rahmenZeWaeR
+/-- § 6 Abs 5 WEviG: Wissentlich unwahre Angaben im Wähleranlageblatt (die Wissentlichkeit ist hier eine
+    feststehende Tatsache). -/
+def strafeUnwahreAngabe (wissentlichUnwahr : Bool) (gericht : Wertung) : Strafausgang :=
+  strafausgang rahmenAntrag (Wertung.ofBool wissentlichUnwahr) gericht
+
+/-- § 4 Abs 4 WEviG: Zweckwidrige Verwendung von Daten des ZeWaeR (feststehende Tatsache). -/
+def strafeZeWaeR (zweckwidrigVerwendet : Bool) (gericht : Wertung) : Strafausgang :=
+  strafausgang rahmenZeWaeR (Wertung.ofBool zweckwidrigVerwendet) gericht
 
 /-- Jeder Ausgang jeder Entscheidungsfunktion wird erreicht (Nicht-Leerheit). -/
 example :
-    strafeMutwillig .ja = .verwaltungsstrafe ⟨21800, 2⟩ ∧ strafeMutwillig .nein = .keinTatbestand ∧
-    strafeMutwillig .offen = .offen ∧
-    strafeUnwahreAngabe true false = .verwaltungsstrafe ⟨21800, 2⟩ ∧
-    strafeUnwahreAngabe true true = .gerichtlichZuBestrafen ∧
-    strafeUnwahreAngabe false true = .keinTatbestand ∧
-    strafeZeWaeR true false = .verwaltungsstrafe ⟨2500000, 6⟩ ∧
-    strafeZeWaeR true true = .gerichtlichZuBestrafen ∧
-    strafeZeWaeR false false = .keinTatbestand := by
+    strafeMutwillig .ja .nein = .verwaltungsstrafe ⟨21800, 2⟩ ∧ strafeMutwillig .nein .ja = .keinTatbestand ∧
+    strafeMutwillig .ja .ja = .gerichtlichZuBestrafen ∧ strafeMutwillig .offen .nein = .offen ∧
+    strafeMutwillig .ja .offen = .offen ∧
+    strafeUnwahreAngabe true .nein = .verwaltungsstrafe ⟨21800, 2⟩ ∧
+    strafeUnwahreAngabe true .ja = .gerichtlichZuBestrafen ∧
+    strafeUnwahreAngabe false .offen = .keinTatbestand ∧
+    strafeZeWaeR true .nein = .verwaltungsstrafe ⟨2500000, 6⟩ ∧
+    strafeZeWaeR true .ja = .gerichtlichZuBestrafen ∧
+    strafeZeWaeR false .nein = .keinTatbestand := by
   decide
 
 /-- Der Strafrahmen für Berichtigungsanträge und das Wähleranlageblatt ist 218 Euro und zwei Wochen; der für die
@@ -316,25 +343,25 @@ theorem strafrahmen_betraege :
     rahmenZeWaeR.geldCent = 25000 * 100 ∧ rahmenZeWaeR.ersatzfreiheitWochen = 6 := by
   decide
 
-/-- Befund: Der mutwillige Antrag ist auch dann zu bestrafen, wenn eine gerichtlich zu bestrafende Handlung
-    vorläge: § 6 Abs 4 enthält keine Einschränkung, das Modell kennt dafür keinen Eingabeparameter. Zur
-    Gegenprobe: Abs 5 und § 4 Abs 4 haben ihn und geben dann `gerichtlichZuBestrafen`. -/
-theorem mutwillig_ohne_subsidiaritaet :
-    strafeMutwillig .ja = .verwaltungsstrafe rahmenAntrag ∧
-    strafeUnwahreAngabe true true ≠ .verwaltungsstrafe rahmenAntrag ∧
-    strafeZeWaeR true true ≠ .verwaltungsstrafe rahmenZeWaeR := by
-  decide
+/-- Feststehend schlägt offen: Steht fest, dass der Tatbestand nicht erfüllt ist, ist das Ergebnis „kein
+    Tatbestand“ und nie „offen“, auch bei offener Wertung über die gerichtliche Strafbarkeit. -/
+theorem strafausgang_nein_geht_vor (r : Strafrahmen) (g : Wertung) :
+    strafausgang r .nein g = .keinTatbestand := by
+  rfl
 
 /-- Der Strafausgang als flacher Ergebnistyp mit dem Offen-Ausgang `Strafausgang.offen`
     (`Grundlagen.WertungSchnittstelle`). -/
 instance : Verfeinerbar Strafausgang := Verfeinerbar.flach Strafausgang.offen
 
-/-- **Satz (Monotonie und Exaktheit, `strafeMutwillig`):** Entscheidet man die Wertung, verfeinert sich das
-    Ergebnis: `offen` darf sich entscheiden, Entschiedenes bleibt. Und das Ergebnis ist genau dann offen, wenn
-    zwei Verfeinerungen der Wertung verschieden ausgehen (`ja` gibt die Strafe, `nein` keinen Tatbestand). -/
-theorem strafeMutwillig_monoton_exakt : Monoton strafeMutwillig ∧ Exakt strafeMutwillig :=
-  flach_monoton_exakt Strafausgang.offen (fun w : Wertung => w) (fun _ => .verwaltungsstrafe rahmenAntrag)
-    (fun _ => .keinTatbestand) (fun w => by cases w <;> rfl) (fun _ _ h => h) exakt_wertung
-    (fun _ _ _ => rfl) (fun _ _ _ => rfl) (fun _ => by simp) (fun _ => by simp) (fun _ _ => by simp)
+/-- **Satz (Monotonie, `strafausgang`):** Entscheidet man die Wertungen, verfeinert sich das Ergebnis:
+    `offen` darf sich entscheiden, Entschiedenes bleibt (Schnittstelle `Grundlagen.WertungSchnittstelle`). Die
+    Exaktheit des Offen-Ausgangs ist nicht bewiesen. -/
+theorem strafausgang_monoton (r : Strafrahmen) :
+    Monoton (fun p : Wertung × Wertung => strafausgang r p.1 p.2) := by
+  intro ⟨a, b⟩ ⟨a', b'⟩ ⟨h1, h2⟩
+  change a = .offen ∨ a = a' at h1
+  change b = .offen ∨ b = b' at h2
+  show strafausgang r a b = .offen ∨ strafausgang r a b = strafausgang r a' b'
+  cases a <;> cases b <;> cases a' <;> cases b' <;> simp_all [strafausgang]
 
 end AustrianLawLean.WEviG.Berichtigung

@@ -69,12 +69,13 @@ theorem frage_zehn_jahre :
 /-! ## Berichtigung -/
 
 open WEviG.Berichtigung in
-/-- **Frage:** Jemand hat gegen die Eintragung meines Nachbarn einen Berichtigungsantrag gestellt, er langte am
+/-- **Frage:** Jemand hat beantragt, meinen Nachbarn in die Wählerevidenz aufzunehmen (Berichtigungsantrag), er langte am
     Donnerstag, 10. Dezember 2026 bei der Gemeinde ein. Muss die Gemeinde den Nachbarn schon bis Donnerstag,
     24. Dezember 2026 verständigen?
     **Antwort:** Nein, die Frist von zwei Wochen (§ 7 Abs 1 WEviG) würde am 24. Dezember 2026 enden; dieser Tag ist
     nach § 33 Abs 2 AVG frei, ebenso Christtag, Stefanitag (Samstag) und der Sonntag; die Frist endet am
-    Montag, 28. Dezember 2026. Angenommen: Berichtigungsantrag zur Aufnahme einer Person (§ 7 Abs 1). -/
+    Montag, 28. Dezember 2026. Angenommen: Berichtigungsantrag zur Aufnahme einer Person (§ 7 Abs 1); das Modell lässt die Frist für Anträge auf
+    Streichung gleich laufen. -/
 theorem frage_weihnachten :
     verstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 10) = AVG.Fristen.tagNr 2026 12 28 ∧
     verstaendigungEnde AVG.Fristen.kalender2026 (AVG.Fristen.tagNr 2026 12 10) ≠ AVG.Fristen.tagNr 2026 12 24 := by
@@ -87,9 +88,11 @@ open WEviG.Kosten in
     31. Dezember 2025 rund 6,4 Millionen Personen erfasst waren?
     **Antwort:** 3 456 000 Euro, nämlich 54 Cent je Person (§ 14 Abs 1 WEviG mit Anmerkung 1: 54 Cent ab 1. Mai
     2026). Das gilt nach der Lesart des Modells, dass für ein Kalenderjahr der am 31. Dezember dieses Jahres geltende
-    Satz anzuwenden ist (§ 14 Abs 3 letzter Satz); die Zahl der erfassten Personen ist hier angenommen. -/
+    Satz anzuwenden ist (§ 14 Abs 3 letzter Satz); nach der Gegenlesart (Satz vom 31. Dezember 2025, 49 Cent) wären es
+    3 136 000 Euro. Die Zahl der erfassten Personen ist hier angenommen. -/
 theorem frage_pauschale_2026 :
-    pauschale 2026 6400000 = some 345600000 ∧ 345600000 = 3456000 * 100 := by
+    pauschale 2026 6400000 = some 345600000 ∧ 345600000 = 3456000 * 100 ∧
+    (WEviG.Kosten.satzFuerJahr 2025).map (· * 6400000) = some 313600000 ∧ 313600000 = 3136000 * 100 := by
   decide
 
 end AustrianLawLean.Fragen.Waehlerevidenz

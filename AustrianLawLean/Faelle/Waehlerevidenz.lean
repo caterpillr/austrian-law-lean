@@ -16,9 +16,11 @@ ausgeschlossen.
   Person Y, die am 31. Dezember 2011 geboren ist, in die Wählerevidenz. Die Gemeinde verständigt Y am
   Montag, 28. Dezember 2026; die Verständigung wird Y am Dienstag, 29. Dezember 2026 zugestellt.
 * Mira übersiedelt später in die Nähe von Vancouver (Hauptwohnsitz im Ausland), ohne je in der Europa-Wählerevidenz
-  eingetragen gewesen zu sein. Am Montag, 15. März 2032 beantragt sie ihre Eintragung nach § 3 WEviG. Ihr letzter
+  eingetragen gewesen zu sein. Am Montag, 15. März 2032 beantragt sie ihre Eintragung nach § 3 WEviG; die Gemeinde trägt sie am selben
+  Tag ein. Ihr letzter
   Hauptwohnsitz in Österreich war Graz.
-* Der Bund hat für 2026 an die Gemeinden 54 Cent je am 31. Dezember 2025 erfasster Person zu zahlen; in Graz waren
+* Der Bund hat für 2026 an die Gemeinden nach der Lesart des Modells 54 Cent je am 31. Dezember 2025 erfasster
+  Person zu zahlen (nach der Gegenlesart 49 Cent); in Graz waren
   das (erfundene Zahl) 250 000 Personen.
 
 ## Was der Fall zeigt
