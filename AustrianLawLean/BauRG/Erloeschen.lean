@@ -1,0 +1,210 @@
+import AustrianLawLean.BauRG.Bestellung
+
+/-!
+# Baurechtsgesetz: Erlöschen des Baurechts (Verzug, Entschädigung für das Bauwerk, Pfandsicherheit)
+
+Quelle: RIS, Baurechtsgesetz (BauRG), RGBl. Nr. 86/1912, Gesetzesnummer 10001732, Fassung vom 13. Dezember 2026,
+CC BY 4.0. Zitiert sind §§ 4 Abs 2 (siehe `BauRG/Bestellung.lean`), 7 und 9, in der Fassung seit 1. Jänner 1978 (§ 7) bzw.
+1. Juli 1990 (§ 9).
+
+**§ 7 BauRG** (NOR12023178): „Ein Pfandrecht an einem Baurecht ist als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen,
+wenn die Belastung nicht die Hälfte des Wertes des Baurechtes übersteigt und die Schuld durch die vereinbarten Annuitäten
+oder durch gleichmäßige in Zeitabschnitten von höchstens einem Jahre fällige Ratenzahlungen spätestens im fünften Jahre vor
+Erlöschen des Baurechtes berichtigt sein wird.“
+
+**§ 1374 ABGB** (NOR40013404, gelesen, Fassung vom 13. 12. 2026), Satz 1: „Niemand ist verpflichtet, eine Sache, die zur
+Sicherstellung dienen soll, in einem höheren Wert als der Hälfte ihres Verkehrswertes zum Pfand anzunehmen.“
+
+**§ 9 BauRG** (NOR12035386): „(1) Bei Erlöschen des Baurechtes fällt das Bauwerk an den Grundeigentümer. Gesetzliche
+Pfand- und Vorzugsrechte, die auf dem Baurecht haften, gehen auf das Grundstück über, sobald das Baurecht erlischt.
+(2) Mangels anderer Vereinbarung ist dem Bauberechtigten eine Entschädigung in der Höhe eines Viertelteiles des
+vorhandenen Bauwertes zu leisten.“
+
+## Rechtsprechung
+
+Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG §9“ (1 Treffer), „BauRG §4“ (9 Treffer).
+
+* **RS0129004** (OGH, 1 Ob 90/13m; ECLI:AT:OGH0002:2013:RS0129004): „Das „Erlöschen“ des Baurechts wegen qualifizierten
+  Zahlungsverzugs iSd § 4 Abs 2 BauRG führt noch nicht zum Untergang der dinglichen Position des Bauberechtigten, sondern
+  begründet nur einen Löschungstitel. Ist eine Löschung nicht erfolgt, kann der Bauberechtigte von einem titellos
+  benützenden Dritten Räumung und Zahlung eines Benützungsentgelts verlangen.“ Das Modell folgt dem für die Frage, was ein
+  zulässiger Verzug auslöst (`verzugsfolge`); das Weitere (Löschung selbst, Räumungsanspruch) ist nicht modelliert.
+* **RS0108048** (OGH, 3 Ob 2032/96m; ECLI:AT:OGH0002:1997:RS0108048): „Durch Vereinigung von Baurecht und Eigentum in einer
+  Hand entsteht ein Eigentümer-Baurecht.“ Nicht modelliert.
+
+Zu § 9 Abs 2 (Entschädigung) und zu § 7 fanden sich keine Rechtssätze (Abfragen „BauRG §9“: nur RS0108048, das den
+Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage „BauRG“ nennt keinen Rechtssatz zu § 7).
+
+## Befunde
+
+* **Ein Viertel des Bauwerts, abgerundet (`viertel_grenzen`, `entschaedigung_viertel`):** Mangels Vereinbarung gebührt für
+  jeden Bauwert in Cent `bauwert / 4` (*Lesart* der Rundung: das Gesetz regelt sie nicht; abgerundet auf ganze Cent). Das
+  Ergebnis liegt nie über einem Viertel und höchstens drei Cent darunter; die Entschädigung wächst mit dem Bauwert
+  (`entschaedigung_mono`). Eine Vereinbarung geht vor (`vereinbarung_geht_vor`), auch eine Entschädigung von null.
+* **Kein Titel unter zwei Jahren Rückstand (`kein_titel_unter_zwei_jahren`):** Für jede Verfallsklausel und jeden Rückstand
+  von weniger als zwei vollen Jahren entsteht nie ein Löschungstitel (`verzugsfolge`); bei einer unzulässigen Klausel
+  bleibt die Folge ausdrücklich unentschieden (`klauselUnzulaessig`, nach RS0118459 widerspricht sie dem § 4).
+* **Pfandsicherheit, zwei Lesarten (`lesartStreng_impl_lax`):** „Spätestens im fünften Jahre vor Erlöschen“ lässt sich als
+  Ende des fünften Jahres vor dem Erlöschen (`lax`: letzte Rate spätestens vier Jahre vor dem Erlöschen) oder als dessen
+  Beginn (`streng`: fünf Jahre vorher) lesen. Für gültige Kalendertage gilt: Ist die Tilgung in der strengen
+  Lesart rechtzeitig, dann auch in der laxen (`lesartStreng_impl_lax`), nicht umgekehrt; `lesarten_unterscheiden_sich` zeigt
+  eine letzte Rate, bei der nur die laxe Lesart die Tilgung als rechtzeitig ansieht. Eine Quelle für die Lesart fand sich nicht.
+
+## Nicht modelliert
+
+* § 7: Wert des Baurechts (er ist eine Eingabe; die Bewertungsregeln der §§ 16 bis 18 gehören zur Gebühr, nicht hierher),
+  Folgen der Mündelsicherheit.
+* § 9 Abs 1 (Anfall des Bauwerks, Übergang gesetzlicher Pfand- und Vorzugsrechte), §§ 8 und 10 (Pfandgläubiger und
+  Entschädigung), Begriff „vorhandener Bauwert“ (Bewertung; Eingabe in Cent).
+* Löschung selbst, Zustimmung der Pfandgläubiger, Räumungsanspruch (RS0129004).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.BauRG.Erloeschen
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.BauRG.Bestellung
+
+/-! ## § 9 Abs 2: Entschädigung -/
+
+/-- § 9 Abs 2: Entschädigung für das Bauwerk in Cent. `vereinbart = some e`: die Vereinbarung geht vor („Mangels anderer
+    Vereinbarung“), auch `some 0`; `none`: ein Viertelteil des vorhandenen Bauwertes, *Lesart:* abgerundet auf ganze Cent. -/
+def entschaedigung (vereinbart : Option Nat) (bauwert : Nat) : Nat :=
+  match vereinbart with
+  | some e => e
+  | none => bauwert / 4
+
+/-- **Satz (gesetzliche Entschädigung):** Für jeden Bauwert in Cent liegt die Entschädigung nie über einem Viertel des
+    Bauwerts und höchstens drei Cent darunter (`4 · E ≤ B < 4 · E + 4`). -/
+theorem entschaedigung_viertel (bauwert : Nat) :
+    4 * entschaedigung none bauwert ≤ bauwert ∧ bauwert < 4 * entschaedigung none bauwert + 4 := by
+  simp only [entschaedigung]
+  omega
+
+/-- **Satz (Monotonie):** Ein höherer Bauwert führt mangels Vereinbarung nie zu einer niedrigeren Entschädigung. -/
+theorem entschaedigung_mono (a b : Nat) (h : a ≤ b) : entschaedigung none a ≤ entschaedigung none b := by
+  simp only [entschaedigung]
+  omega
+
+/-- **Satz (Vereinbarung geht vor):** Mit Vereinbarung ist der Bauwert ohne Einfluss. -/
+theorem vereinbarung_geht_vor (e a b : Nat) : entschaedigung (some e) a = entschaedigung (some e) b := rfl
+
+/-- **§ 9 Abs 2, genaue Werte:** Bauwert 240 000 € (24 000 000 Cent): 60 000 €; Bauwert 7 Cent: 1 Cent (abgerundet); Bauwert
+    3 Cent: 0 Cent; vereinbarter Ausschluss: 0. Nicht durch eine Rundung verdeckt ist das erste Beispiel. -/
+theorem viertel_grenzen :
+    entschaedigung none 24000000 = 6000000 ∧ entschaedigung none 7 = 1 ∧ entschaedigung none 3 = 0 ∧
+    entschaedigung (some 0) 24000000 = 0 ∧ entschaedigung (some 1000) 24000000 = 1000 := by decide
+
+/-! ## § 4 Abs 2: Folge des Bauzinsverzugs -/
+
+/-- Folge eines Bauzinsrückstands nach dem Vertrag. -/
+inductive Verzugsfolge where
+  /-- Der Vertrag enthält keine Verfallsklausel. -/
+  | keineKlausel
+  /-- Klausel zulässig, aber der Rückstand erreicht sie nicht. -/
+  | rueckstandReichtNicht
+  /-- Klausel zulässig und erreicht: Löschungstitel (RS0129004), kein Untergang des Rechts ohne Löschung. -/
+  | loeschungstitel
+  /-- Klausel entspricht nicht § 4 Abs 2: Die Folge entscheidet das Modell nicht. -/
+  | klauselUnzulaessig
+  deriving DecidableEq, Repr
+
+/-- Folge eines Rückstands von `rueckstandJahre` vollen Jahren bei der Klausel `verfall` (§ 4 Abs 2 mit RS0129004;
+    *Anwendung:* RS0129004 betrifft das „qualifizierte“ Zahlungsverzug nach § 4 Abs 2; dass ein Rückstand, der die
+    vereinbarte Klausel erreicht, den Löschungstitel auslöst, ist die Anwendung auf die vereinbarte Klausel). -/
+def verzugsfolge (verfall : Option Nat) (rueckstandJahre : Nat) : Verzugsfolge :=
+  match verfall with
+  | none => .keineKlausel
+  | some n =>
+    if verfallZulaessig (some n) then (if n ≤ rueckstandJahre then .loeschungstitel else .rueckstandReichtNicht)
+    else .klauselUnzulaessig
+
+/-- **Satz (kein Titel unter zwei Jahren):** Bei weniger als zwei vollen Jahren Rückstand entsteht für keine Klausel ein
+    Löschungstitel. -/
+theorem kein_titel_unter_zwei_jahren (verfall : Option Nat) (r : Nat) (h : r < 2) :
+    verzugsfolge verfall r ≠ .loeschungstitel := by
+  cases verfall with
+  | none => simp [verzugsfolge]
+  | some n =>
+    simp only [verzugsfolge, verfallZulaessig, decide_eq_true_eq]
+    by_cases h2 : 2 ≤ n <;> by_cases h3 : n ≤ r <;> simp [h2, h3] <;> omega
+
+/-- **Satz (Titel genau ab der vereinbarten Schwelle):** Bei einer zulässigen Klausel entsteht der Löschungstitel genau
+    dann, wenn der Rückstand die vereinbarte Zahl voller Jahre erreicht. -/
+theorem titel_gdw (n r : Nat) (h : verfallZulaessig (some n) = true) :
+    verzugsfolge (some n) r = .loeschungstitel ↔ n ≤ r := by
+  simp only [verzugsfolge, h, ite_true]
+  split <;> simp_all
+
+/-- Nicht-Leerheit: jeder Ausgang von `verzugsfolge`, und beide Seiten der Schwelle bei einer Klausel von zwei Jahren. -/
+theorem verzugsfolge_ausgaenge :
+    verzugsfolge none 5 = .keineKlausel ∧ verzugsfolge (some 2) 1 = .rueckstandReichtNicht ∧
+    verzugsfolge (some 2) 2 = .loeschungstitel ∧ verzugsfolge (some 3) 2 = .rueckstandReichtNicht ∧
+    verzugsfolge (some 1) 1 = .klauselUnzulaessig := by decide
+
+/-! ## § 7: Pfandrecht am Baurecht als gesetzmäßig sicher -/
+
+/-- Lesart von „spätestens im fünften Jahre vor Erlöschen des Baurechtes“ (§ 7). -/
+inductive Lesart where
+  /-- Die Schuld ist spätestens am Ende des fünften Jahres vor dem Erlöschen berichtigt: letzte Rate vier Jahre vorher. -/
+  | lax
+  /-- Die Schuld ist spätestens am Beginn des fünften Jahres vor dem Erlöschen berichtigt: letzte Rate fünf Jahre vorher. -/
+  | streng
+  deriving DecidableEq, Repr
+
+/-- § 7, letzter Teil: Die letzte Rate liegt (in der Lesart) rechtzeitig vor dem Erlöschen (`Datum.plusJahre` mit
+    Klemmregel). -/
+def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
+  match l with
+  | .lax => Datum.le (Datum.plusJahre letzteRate 4) erloschen
+  | .streng => Datum.le (Datum.plusJahre letzteRate 5) erloschen
+
+/-- § 7: Das Pfandrecht ist als gesetzmäßig sicher anzusehen, wenn (1) die Belastung nicht die Hälfte des Wertes des
+    Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Raten in Zeitabschnitten von höchstens einem
+    Jahr (hier: höchstens 12 Monaten) fällig sind und (3) die Schuld spätestens im fünften Jahr vor dem Erlöschen
+    berichtigt sein wird. *Lesart:* Das Gesetz sagt „als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen, wenn“; ob die Bedingungen auch
+    notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (kein Umkehrschluss). -/
+def pfandsicherheitErfuellt (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (letzteRate erloschen : Datum) : Bool :=
+  decide (2 * belastung ≤ wert) && decide (ratenAbstandMonate ≤ 12) && tilgungRechtzeitig l letzteRate erloschen
+
+/-- Zwischenbehauptung: `plusJahre d 4` liegt nicht nach `plusJahre d 5`. -/
+theorem plusJahre_vier_le_fuenf (d : Datum) (hd : d.gueltig = true) :
+    Datum.le (Datum.plusJahre d 4) (Datum.plusJahre d 5) = true := by
+  have h := hd
+  simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at h
+  simp only [Datum.le, Datum.plusJahre, Datum.plusMonate, Bool.or_eq_true, Bool.and_eq_true, beq_iff_eq]
+  left
+  apply decide_eq_true
+  omega
+
+/-- **Satz (die strenge Lesart verlangt mehr):** Ist die Tilgung in der strengen Lesart rechtzeitig, dann auch in der laxen
+    (für gültige Kalendertage). -/
+theorem lesartStreng_impl_lax (letzteRate erloschen : Datum) (hl : letzteRate.gueltig = true)
+    (he : erloschen.gueltig = true) (h : tilgungRechtzeitig .streng letzteRate erloschen = true) :
+    tilgungRechtzeitig .lax letzteRate erloschen = true := by
+  simp only [tilgungRechtzeitig] at h ⊢
+  have p4 := (Datum.plusMonate_klemmt letzteRate (12 * 4) hl).1
+  have p5 := (Datum.plusMonate_klemmt letzteRate (12 * 5) hl).1
+  have h45 := plusJahre_vier_le_fuenf letzteRate hl
+  have e1 := (Datum.le_iff_schluessel _ _ p4 p5).1 h45
+  have e2 := (Datum.le_iff_schluessel _ _ p5 he).1 h
+  exact (Datum.le_iff_schluessel _ _ p4 he).2 (Nat.le_trans e1 e2)
+
+/-- **Satz (Pfandsicherheit, Belastungsgrenze beidseitig):** Bei einem Baurecht im Wert von 200 000 € (20 000 000 Cent)
+    genügt eine Belastung von 100 000 € (10 000 000 Cent), eine um einen Cent höhere nicht; Raten alle 12 Monate genügen, alle
+    13 nicht (letzte Rate 1. 3. 2050, Erlöschen 1. 3. 2100: 50 Jahre). -/
+theorem pfand_grenzen :
+    pfandsicherheitErfuellt .lax 10000000 20000000 12 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
+    pfandsicherheitErfuellt .lax 10000001 20000000 12 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 13 ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
+
+/-- **Satz (Zeitgrenze, beide Lesarten):** Letzte Rate am 1. 3. 2096, Erlöschen am 1. 3. 2100: laxe Lesart erfüllt (vier
+    Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); am 28. 2. 2100 ein Tag zu spät auch in der laxen Lesart;
+    letzte Rate 1. 3. 2095: beide erfüllt. Das ist die Stelle, an der die beiden Lesarten verschieden ausgehen. -/
+theorem lesarten_unterscheiden_sich :
+    tilgungRechtzeitig .lax ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧ tilgungRechtzeitig .streng ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
+    tilgungRechtzeitig .lax ⟨2096, 3, 1⟩ ⟨2100, 2, 28⟩ = false ∧
+    tilgungRechtzeitig .streng ⟨2095, 3, 1⟩ ⟨2100, 3, 1⟩ = true := by decide
+
+end AustrianLawLean.BauRG.Erloeschen
