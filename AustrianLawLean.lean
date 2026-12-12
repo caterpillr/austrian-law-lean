@@ -1201,6 +1201,7 @@ import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.Faelle.LandarbeitsG
 import AustrianLawLean.Fragen.LandarbeitsG
+import AustrianLawLean.Fragen.Urlaubskarenz
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
 import AustrianLawLean.LAG.Dienstwohnung
@@ -1209,6 +1210,7 @@ import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.LAG.Ruhezeit
 import AustrianLawLean.LAG.Ueberstundenentgelt
 import AustrianLawLean.LAG.Urlaub
+import AustrianLawLean.LAG.UrlaubKarenz
 import AustrianLawLean.LAG.Urlaubsersatz
 import AustrianLawLean.Faelle.Personenstand
 import AustrianLawLean.Fragen.Personenstand

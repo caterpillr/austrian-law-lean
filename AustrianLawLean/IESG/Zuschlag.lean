@@ -35,9 +35,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 VwGH, Abfrage `ris.py judikatur "IESG §12" --gericht Vwgh --text` (7 Treffer): VwGH 9. 2. 1999, 98/11/0011
-(ECLI:AT:VWGH:1999:1998110011.X05), wörtlich: „Die Entrichtung des Zuschlages gemäß § 12 Abs 1 Z 4 IESG durch den Arbeitgeber gehört
-nicht zu den in § 1 und § 1a IESG genannten Anspruchsvoraussetzungen.“ Derselbe Fall (`…X04`): „Der Arbeitnehmer hat im Verfahren
-zur Einhebung des - vom Arbeitgeber zu tragenden - Zuschlages gemäß § 12 Abs 1 Z 4 IESG keine Parteistellung“. Die Entscheidung
+(ECLI:AT:VWGH:1999:1998110011.X05), wörtlich: »Die Entrichtung des Zuschlages gemäß § 12 Abs 1 Z 4 IESG durch den Arbeitgeber gehört
+nicht zu den in § 1 und § 1a IESG genannten Anspruchsvoraussetzungen.« Derselbe Fall (`…X04`): »Der Arbeitnehmer hat im Verfahren
+zur Einhebung des - vom Arbeitgeber zu tragenden - Zuschlages gemäß § 12 Abs 1 Z 4 IESG keine Parteistellung«. Die Entscheidung
 betrifft die Zeit vor der IESG-Zuschlagsverordnung; sie sagt nichts zur Höhe des Zuschlags oder zur Bezugsgröße.
 
 ## Spannungen
@@ -60,6 +60,24 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
   (2,95 vH der Beitragsgrundlage) statt von der Beitragsgrundlage, wäre der Zuschlag bei 3 000 Euro nur 0,08 Euro statt 3,00 Euro. Das Modell
   nimmt die Beitragsgrundlage (Lesart).
 
+* **Allgemeine Sätze zur Rechnung (`zuschlag_abrundung`, `zuschlag_null_gdw`, `erster_cent`):** Der Zuschlag ist ein Satz in Tausendstel Prozent
+  der Beitragsgrundlage, auf Cent abgerundet (Annahme 2). Ein Zuschlag unter einem Cent fällt ganz weg: 2026 bis zu einer
+  Beitragsgrundlage von 9,99 Euro, ab 2027 bis 5,40 Euro (rein rechnerische Grenzen: ein Dienstverhältnis mit so geringem Entgelt
+  ist geringfügig, § 1 Abs 2 lit d AlVG; das Modell prüft die Geringfügigkeitsgrenze hier nicht).
+* **Obergrenze und Wechsel (`zuschlag2026_hoechstens`, `zuschlag2027_hoechstens`, `wechsel_2027`):** Der Zuschlag eines Monats beträgt 2026 nie mehr als 6,93 Euro
+  (für das laufende Entgelt; Sonderzahlungen sind nicht modelliert; `zuschlag2026_hoechstens_erreicht`: die Schranke wird erreicht).
+  Beim Wechsel 2027 sinkt er bei gleicher Beitragsgrundlage nie und steigt höchstens auf das Doppelte plus einen Cent (der Cent folgt aus der
+  Abrundung, Annahme 2); das gilt für den Satz allein: Über der Höchstbeitragsgrundlage 2026 steigt auch die Beitragsgrundlage, weil die
+  Höchstbeitragsgrundlage 2027 höher ist (nicht kundgemacht, Parameter); dort ist die Schranke nicht bewiesen, ob sie hält, hängt an der
+  Höchstbeitragsgrundlage 2027. Das Doppelte plus einen Cent erreicht der Zuschlag nur bei sehr kleinen Beitragsgrundlagen; ab 60 Euro steigt er
+  höchstens auf das Doppelte (`wechsel_2027_ab_60`). Mehr laufendes Entgelt führt zu keinem niedrigeren Zuschlag (`zuschlag2026_laufend_monoton`,
+  `zuschlag_laufend_monoton`).
+* **Gegenlesart (`vomAnteil_klein`):** Für jeden Betrag und Satz ergibt die Lesart »Satz vom Dienstgeberanteil« höchstens ein Zehntel der
+  Lesart »Satz von der Beitragsgrundlage«; welche gemeint ist, bleibt offen (Annahme 3).
+* **Wer 2027 neu zahlt (`neu_pflichtig`, ausgewiesen):** Von den Ausnahmen des § 12 Abs 2 her fallen 2027 genau die Personen neu unter den Zuschlag,
+  die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder zu § 1 Abs 6 IESG gehören noch Lehrlinge sind; ob für sie sonst
+  ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft das Modell nicht (siehe „Nicht modelliert“).
+
 **Annahmen:** (1) Beträge in Cent, Sätze in Tausendstel Prozent (0,185 vH sind 185). (2) Der Zuschlag wird auf Cent abgerundet (der
 Normtext regelt die Rundung nicht, Annahme). (3) **Lesart:** „Zuschlag zu dem vom Dienstgeber zu leistenden Anteil des
 Arbeitslosenversicherungsbeitrages“ wird als Prozentsatz der Beitragsgrundlage des Arbeitslosenversicherungsbeitrages gelesen (nach
@@ -75,6 +93,9 @@ Kreis der Anspruchsberechtigten) sind Eingabe; das Modell liest § 1 Abs 6 nicht
 * Die Prüfung des Bundesministers, ob der Satz zu ändern ist (Abs 3 Satz 2, Abs 6): Ob die Anhebung ab 2027 diesen
   Anforderungen entspricht, ist keine Rechtsfrage des Modells.
 * Der Zuschlag auf Sonderzahlungen.
+* Ob für eine Person überhaupt ein Arbeitslosenversicherungsbeitrag anfällt, zu dessen Dienstgeberanteil der Zuschlag nach § 12 Abs 1 Z 4
+  hinzutritt (Arbeitslosenversicherungspflicht, § 2 Abs 1 AMPFG). Die Sätze nehmen das an; `neu_pflichtig` vergleicht nur die Ausnahmen des
+  § 12 Abs 2.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -131,6 +152,11 @@ theorem satz_2027 : satz2027 = 185 ∧ 100 * satz2027 = 185 * satz2026 ∧ zusch
 theorem saetze_unter_gesetz : satz2026 < satzGesetz ∧ satz2027 < satzGesetz := by
   decide
 
+/-- Beispiel (Review PR #900, Mutationstest): Der gesetzliche Satz nach § 12 Abs 3 Satz 1 sind 0,45 vH (450 Tausendstel Prozent); bei 3 000 Euro
+    wären das 13,50 Euro im Monat, mehr als nach beiden Verordnungssätzen (3,00 und 5,55 Euro). -/
+example : satzGesetz = 450 ∧ zuschlag 300000 satzGesetz = 1350 := by
+  decide
+
 /-- Befund: Bei 3 000 Euro im Monat beträgt der Zuschlag 3,00 Euro (2026) und 5,55 Euro (2027). -/
 theorem beispiel_3000 :
     zuschlag2026 false false false 300000 = 300 ∧
@@ -170,11 +196,140 @@ theorem bezug_unterschied :
     zuschlag 300000 satz2026 = 300 ∧ zuschlagVomAnteil 300000 satz2026 = 8 := by
   decide
 
+/-- Beispiel (Review PR #900, Mutationstest): Gegenlesart ohne Abrundungsfehler: Bei 10 000 Euro Beitragsgrundlage beträgt der Dienstgeberanteil
+    295,00 Euro; ein Satz von 1 vH (1 000 Tausendstel Prozent) davon ergibt genau 2,95 Euro (295 Cent), nicht einen Cent weniger. -/
+example : AMPFG.Arbeitslosenversicherung.beitrag 1000000 AMPFG.Arbeitslosenversicherung.anteilDg = 29500 ∧
+    zuschlagVomAnteil 1000000 1000 = 295 := by
+  decide
+
 /-- Beispiel (Nicht-Leerheit): Ein Dienstgeber mit einem Angestellten (4 000 Euro im Monat, 2026): Dienstgeberanteil am
     Arbeitslosenversicherungsbeitrag 118,00 Euro, Zuschlag 4,00 Euro, zusammen 122,00 Euro. -/
 example :
     AMPFG.Arbeitslosenversicherung.beitrag 400000 AMPFG.Arbeitslosenversicherung.anteilDg = 11800 ∧
     zuschlag2026 false false false 400000 = 400 := by
+  decide
+
+/-- Befund (Rundung, für jeden Betrag und Satz; ausgewiesen: folgt aus der Definition `zuschlag` mit Abrunden): Der abgerundete Zuschlag
+    liegt nie über dem genauen Wert und weniger als einen Cent darunter (Annahme 2: Abrunden, der Normtext regelt die Rundung nicht). Zusammen mit `zuschlag_null_gdw`
+    zeigt das: Ein Zuschlag unter einem Cent fällt ganz weg. -/
+theorem zuschlag_abrundung (bgl satz : Nat) :
+    100000 * zuschlag bgl satz ≤ bgl * satz ∧ bgl * satz < 100000 * (zuschlag bgl satz + 1) := by
+  simp only [zuschlag]; omega
+
+/-- Befund (Lesart der Rundung; ausgewiesen: folgt aus der Definition `zuschlag`): Der Zuschlag ist genau dann 0 Cent, wenn
+    Beitragsgrundlage mal Satz unter 100 000 liegt. -/
+theorem zuschlag_null_gdw (bgl satz : Nat) :
+    zuschlag bgl satz = 0 ↔ bgl * satz < 100000 := by
+  simp only [zuschlag]; omega
+
+/-- Befund (Lesart der Rundung), beide Seiten der Grenze: Beim Satz 2026 (0,1 vH) beginnt der Zuschlag bei einer
+    Beitragsgrundlage von 10,00 Euro mit 1 Cent (999 Cent: 0), beim Satz 2027 (0,185 vH) bei 5,41 Euro (540 Cent: 0). -/
+theorem erster_cent :
+    (zuschlag 999 satz2026 = 0 ∧ zuschlag 1000 satz2026 = 1) ∧
+    (zuschlag 540 satz2027 = 0 ∧ zuschlag 541 satz2027 = 1) := by
+  decide
+
+/-- Befund (für jedes laufende Entgelt): Der Zuschlag eines Monats beträgt 2026 höchstens 6,93 Euro, weil die
+    Beitragsgrundlage bei der Höchstbeitragsgrundlage (30 mal 231,00 Euro) endet. Die Schranke wird erreicht
+    (`hoechst`, `zuschlag2026_hoechstens_erreicht`). -/
+theorem zuschlag2026_hoechstens (a l p : Bool) (laufend : Nat) : zuschlag2026 a l p laufend ≤ 693 := by
+  unfold zuschlag2026
+  split
+  · omega
+  · simp only [AMPFG.Arbeitslosenversicherung.bgl, ASVG.Beitragsgrundlage.beitragsgrundlageMonat,
+      ASVG.Beitragsgrundlage.beitragsgrundlage, ASVG.Beitragsgrundlage.hbgTag2026, zuschlag, satz2026]
+    omega
+
+/-- Beispiel zu `zuschlag2026_hoechstens`: Die Schranke von 6,93 Euro wird ab 6 930 Euro laufendem Entgelt erreicht (am
+    letzten Cent darunter sind es 6,92 Euro), auch bei 20 000 Euro bleibt es dabei. -/
+theorem zuschlag2026_hoechstens_erreicht :
+    zuschlag2026 false false false 692999 = 692 ∧ zuschlag2026 false false false 693000 = 693 ∧
+    zuschlag2026 false false false 2000000 = 693 := by
+  decide
+
+/-- Befund (für jede Höchstbeitragsgrundlage `hbgTag`): Auch ab 2027 liegt der Zuschlag eines Monats höchstens bei
+    30 mal `hbgTag` mal 0,185 vH (abgerundet); `hbgTag` ist Parameter, weil die Höchstbeitragsgrundlage 2027 nicht
+    kundgemacht ist. -/
+theorem zuschlag2027_hoechstens (hbgTag : Nat) (a l : Bool) (laufend : Nat) :
+    zuschlag2027 hbgTag a l laufend ≤ zuschlag (hbgTag * 30) satz2027 := by
+  unfold zuschlag2027
+  split
+  · exact Nat.zero_le _
+  · simp only [AMPFG.Arbeitslosenversicherung.bgl, ASVG.Beitragsgrundlage.beitragsgrundlageMonat,
+      ASVG.Beitragsgrundlage.beitragsgrundlage]
+    exact zuschlag_monoton _ _ _ (Nat.min_le_right _ _)
+
+/-- Befund (für jedes laufende Entgelt): Mehr laufendes Entgelt führt ab 2027 zu keinem niedrigeren Zuschlag
+    (Folgerung aus `ASVG.Beitragsgrundlage.beitragsgrundlage_monoton` und `zuschlag_monoton`); für 2026 siehe
+    `zuschlag2026_laufend_monoton`. -/
+theorem zuschlag_laufend_monoton (hbgTag : Nat) (a l : Bool) (x y : Nat) (h : x ≤ y) :
+    zuschlag2027 hbgTag a l x ≤ zuschlag2027 hbgTag a l y := by
+  unfold zuschlag2027
+  split
+  · exact Nat.le_refl _
+  · exact zuschlag_monoton _ _ _
+      (ASVG.Beitragsgrundlage.beitragsgrundlage_monoton hbgTag 30 { laufend := x } { laufend := y } h).1
+
+/-- Befund (für jedes laufende Entgelt): Mehr laufendes Entgelt führt 2026 zu keinem niedrigeren Zuschlag. -/
+theorem zuschlag2026_laufend_monoton (a l p : Bool) (x y : Nat) (h : x ≤ y) :
+    zuschlag2026 a l p x ≤ zuschlag2026 a l p y := by
+  unfold zuschlag2026
+  split
+  · exact Nat.le_refl _
+  · exact zuschlag_monoton _ _ _
+      (ASVG.Beitragsgrundlage.beitragsgrundlage_monoton ASVG.Beitragsgrundlage.hbgTag2026 30 { laufend := x } { laufend := y } h).1
+
+/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage, die in beiden Jahren gleich ist; über der Höchstbeitragsgrundlage 2026
+    steigt die Beitragsgrundlage 2027 mit, dann ist das nicht der Fall dieses Satzes): Der Zuschlag sinkt nicht und mehr als verdoppeln kann er
+    sich höchstens um einen Cent (Satz 0,185 gegen 0,1 vH, Verhältnis 1,85; die Rundung auf Cent ist Annahme 2). -/
+theorem wechsel_2027 (bgl : Nat) :
+    zuschlag bgl satz2026 ≤ zuschlag bgl satz2027 ∧ zuschlag bgl satz2027 ≤ 2 * zuschlag bgl satz2026 + 1 := by
+  simp only [zuschlag, satz2026, satz2027]; omega
+
+/-- Beispiel zu `wechsel_2027`: Bei 3 000 Euro steigt der Zuschlag von 3,00 auf 5,55 Euro (weniger als das Doppelte); bei
+    6,00 Euro Beitragsgrundlage von 0 auf 1 Cent, die Schranke „Doppeltes plus 1 Cent“ wird also erreicht. -/
+theorem wechsel_2027_beispiel :
+    (zuschlag 300000 satz2026 = 300 ∧ zuschlag 300000 satz2027 = 555) ∧
+    (zuschlag 600 satz2026 = 0 ∧ zuschlag 600 satz2027 = 1) := by
+  decide
+
+/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage ab 60 Euro, gleich in beiden Jahren): Dann steigt der Zuschlag höchstens
+    auf das Doppelte; der Cent mehr aus `wechsel_2027` kommt nur bei kleineren Beitragsgrundlagen vor (Abrunden, Annahme 2). -/
+theorem wechsel_2027_ab_60 (bgl : Nat) (h : 6000 ≤ bgl) : zuschlag bgl satz2027 ≤ 2 * zuschlag bgl satz2026 := by
+  simp only [zuschlag, satz2026, satz2027]; omega
+
+/-- Beispiel zu `wechsel_2027_ab_60`: Bei genau 60 Euro Beitragsgrundlage 6 Cent (2026) und 11 Cent (2027), bei 59,99 Euro 5 und 11 Cent. -/
+example : zuschlag 6000 satz2026 = 6 ∧ zuschlag 6000 satz2027 = 11 ∧ zuschlag 5999 satz2026 = 5 ∧ zuschlag 5999 satz2027 = 11 := by
+  decide
+
+/-- Befund (Lesart der Bezugsgröße, für jeden Betrag und Satz): Rechnet man den Satz vom Dienstgeberanteil am
+    Arbeitslosenversicherungsbeitrag (2,95 vH der Beitragsgrundlage, `AMPFG.Arbeitslosenversicherung.anteilDg`) statt von der Beitragsgrundlage,
+    ist der Betrag nie mehr als ein Zehntel; der große Abstand im Beispiel `bezug_unterschied` ist also kein Einzelfall (die Schranke ist grob). -/
+theorem vomAnteil_klein (bgl satz : Nat) : 10 * zuschlagVomAnteil bgl satz ≤ zuschlag bgl satz := by
+  simp only [zuschlagVomAnteil, zuschlag, AMPFG.Arbeitslosenversicherung.beitrag,
+    AMPFG.Arbeitslosenversicherung.anteilDg, AMPFG.Arbeitslosenversicherung.satzHaelfte,
+    AMPFG.Arbeitslosenversicherung.satz]
+  have e : (590 : Nat) / 2 = 295 := by decide
+  rw [e]
+  have h1 : bgl * 295 / 10000 * 10 ≤ bgl := by omega
+  have h2 : bgl * 295 / 10000 * satz * 10 ≤ bgl * satz := by
+    calc bgl * 295 / 10000 * satz * 10 = (bgl * 295 / 10000 * 10) * satz := by rw [Nat.mul_right_comm]
+      _ ≤ bgl * satz := Nat.mul_le_mul_right satz h1
+  omega
+
+/-- Befund (§ 12 Abs 2 Satz 3 mit der Fassung ab 1. Jänner 2027, für alle Eingaben; ausgewiesen: Wahrheitstafel der Definitionen
+    `frei2026` und `frei2027`): Von den Ausnahmen des § 12 Abs 2 her fällt mit dem Wegfall der Ausnahme für Personen ab dem Monat nach dem
+    vollendeten 63. Lebensjahr (`ab63`) genau unter den Zuschlag, wer außer dieser Eigenschaft weder zu den Personen nach § 1 Abs 6 IESG noch
+    zu den Lehrlingen gehört. Ob für die Person sonst ein Zuschlag anfällt (Arbeitslosenversicherungspflicht), prüft der Satz nicht. -/
+theorem neu_pflichtig (abs6 lehrling ab63 : Bool) :
+    (frei2026 abs6 lehrling ab63 = true ∧ frei2027 abs6 lehrling = false) ↔
+      (abs6 = false ∧ lehrling = false ∧ ab63 = true) := by
+  cases abs6 <;> cases lehrling <;> cases ab63 <;> simp [frei2026, frei2027]
+
+/-- Beispiel zu `neu_pflichtig` (Nicht-Leerheit): Eine Person ab 63 ist 2026 frei und 2027 nicht; ein Lehrling ab 63
+    bleibt in beiden Jahren frei. -/
+example : (frei2026 false false true = true ∧ frei2027 false false = false) ∧
+    (frei2026 false true true = true ∧ frei2027 false true = true) := by
   decide
 
 end AustrianLawLean.IESG.Zuschlag
