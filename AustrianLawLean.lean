@@ -33,6 +33,11 @@ import AustrianLawLean.BPraesWG.Ergebnis
 import AustrianLawLean.BPraesWG.Wahlvorschlag
 import AustrianLawLean.Faelle.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
+import AustrianLawLean.EuWO.Mandatsverteilung
+import AustrianLawLean.EuWO.Wahlrecht
+import AustrianLawLean.EuWO.Wahlvorschlag
+import AustrianLawLean.Faelle.Europawahl
+import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.SJG.Querschnitt
 import AustrianLawLean.StGB.AllgemeinerTeil
