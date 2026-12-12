@@ -104,7 +104,7 @@ Zitate (Wortlaut RIS):
 * **Vertiefung: Stufen für jede Fläche (`tirol_stufen`, `sbg_stufen`, `ktn_stufen`).** Das Modell zählt die Stufengrenzen unter der Nutzfläche; für jede Fläche
   ergibt das genau die Zeile der Tabelle im Gesetz (Tirol: „bis 30 m 2“, „von mehr als 30 m 2 bis 60 m 2“ …). Jede Grenzfläche (30, 60, 90 m² usw.) gehört zur unteren Zeile,
   die nächste ganze Fläche zur oberen (`tirol_grenzen_beidseitig`, `sbg_grenzen_beidseitig`, `ktn_grenzen_beidseitig`).
-* **Eine größere Wohnung hat nie einen niedrigeren Rahmen (`rahmen_monoton`),** für jedes Land, jede Art, Fassung und Stufe. Daraus folgt: Ein Jahresbetrag, der für
+* **Eine größere Wohnung hat nie einen niedrigeren Rahmen (`rahmen_monoton`),** für jedes Land, für das das Modell einen Rahmen liefert, jede Art, Fassung und Stufe. Daraus folgt: Ein Jahresbetrag, der für
   eine Wohnung im Rahmen liegt, liegt es für jede größere auch (`innerhalb_bleibt_ausser_tirol`), **außer in Tirol**, wo der Mindestbetrag mitwächst: 200 Euro sind für
   30 m² zulässig, für 31 m² nicht mehr (`tirol_mindestbetrag_steigt`).
 * **Vorarlberg: Der Jahreshöchstbetrag wirkt wie eine Flächengrenze von 150 m² (`vbg_deckel_150`).** In allen drei Kategorien ist er genau das 150-Fache des Satzes je
@@ -871,6 +871,11 @@ theorem sbg_vo_fuenf_prozent :
     sbg2026.map (anpassenEuro · 105 100) = sbg2027 ∧
     (sbg2026.map (· * 2)).map (anpassenEuro · 105 100) = sbg2027Neubau := by
   decide
+
+/-- Die Spalte der Neubauwohnungen der Verordnung LGBl. Nr. 88/2024 § 2 (`LSB40028686`, gelesen: „bis 40 m² 840 € 420 €“ bis
+    „> 220 m² 5.250 € 2.625 €“) ist genau das Doppelte der Spalte der sonstigen Wohnungen; `sbg2026.map (· * 2)` gibt sie wieder, mit
+    den Beträgen der Verordnung verglichen. -/
+example : sbg2026.map (· * 2) = [84000, 147000, 210000, 273000, 336000, 399000, 462000, 525000] := by decide
 
 /-- Salzburg 2027: Der Faktor ist auf vier Kommastellen eindeutig. Jeder Faktor `p / 10000`, der die Zeilen „> 70 bis 100 m²“
     (1.050 → 1.103 Euro) und „> 220 m²“ (2.625 → 2.756 Euro) trifft, ist 1,0500. -/

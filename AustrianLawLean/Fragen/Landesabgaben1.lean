@@ -53,12 +53,14 @@ theorem frage_salzburg_neubau :
 open LandesAbg.Wohnsitzabgaben in
 /-- **Frage:** Ist in einer Vorarlberger Gemeinde, in der bei mehr als 30 % der Wohnungen keine Hauptwohnsitzmeldung vorliegt, nach den Beträgen des Gesetzes der Höchstbetrag der Zweitwohnungsabgabe für eine Wohnung mit 200 m² Geschoßfläche höher als für eine mit 150 m²?
     **Antwort:** Nein: § 5 Abs 1 des Zweitwohnungsabgabegesetzes erlaubt dort höchstens 18,50 Euro je m² und zusätzlich höchstens 2.775 Euro im Jahr; 150 m² mal 18,50 Euro sind schon 2.775 Euro. Für beide Wohnungen ist der Höchstbetrag 2.775 Euro, ein Cent mehr liegt darüber.
-    Verlangt die Gemeinde weniger als den Höchstsatz je m² (etwa 15 Euro), kann die Abgabe für 200 m² trotzdem höher sein als für 150 m².
+    Legt die Gemeinde einen niedrigeren Satz je m² fest (etwa 12 Euro), ist die Abgabe für 200 m² (2.400 Euro) trotzdem höher als für 150 m² (1.800 Euro); beide liegen im Rahmen.
     Das gilt für die Beträge im Gesetz; die Beträge nach der jährlichen Indexänderung (§ 5 Abs 3) sind im Modell nicht gelesen. -/
 theorem frage_vorarlberg_150 :
     rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
     rahmen .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ = .rahmen ⟨0, 277500⟩ ∧
-    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 277501 = .ausserhalb := by
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 277501 = .ausserhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .a, 0⟩ 180000 = .innerhalb ∧
+    pruefe .vorarlberg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .a, 0⟩ 240000 = .innerhalb := by
   decide
 
 /-! ## Die Tiroler Mindestbeträge bei größeren Freizeitwohnsitzen -/
@@ -66,7 +68,7 @@ theorem frage_vorarlberg_150 :
 open LandesAbg.Wohnsitzabgaben in
 /-- **Frage:** Kann ein Jahresbetrag von 200 Euro für einen Tiroler Freizeitwohnsitz mit 30 m² Nutzfläche zulässig sein, für einen mit 31 m² aber nicht?
     **Antwort:** Ja: Bis 30 m² liegt der Rahmen bei 115 bis 309 Euro (§ 4 Abs 3 lit a TFLAG, Höchstbetrag nach der Verordnung LGBl. Nr. 85/2025), von mehr als 30 m² bis 60 m² verlangt lit b mindestens 230 Euro.
-    In Tirol steigt mit der Fläche auch der Mindestbetrag; in den anderen Ländern mit gelesenem Rahmen gibt es keinen Mindestbetrag, dort bleibt ein zulässiger Betrag für jede größere Wohnung zulässig. -/
+    In Tirol steigt mit der Fläche auch der Mindestbetrag. Außerhalb der Tiroler Freizeitwohnsitzabgabe gibt es im Modell keinen Mindestbetrag; dort bleibt ein Betrag, der für eine Wohnung im Rahmen liegt, für dieselbe Wohnung mit größerer Fläche im Rahmen (`innerhalb_bleibt_ausser_tirol`, für Länder, für die das Modell einen Rahmen liefert; in Vorarlberg nach den Beträgen des Gesetzes). -/
 theorem frage_tirol_mindestbetrag :
     pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨30, 12, false, .c, 0⟩ 20000 = .innerhalb ∧
     pruefe .tirol .zweitwohnsitz .stichtag2026 .geltend ⟨31, 12, false, .c, 0⟩ 20000 = .ausserhalb ∧
