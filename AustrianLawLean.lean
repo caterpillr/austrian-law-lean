@@ -1459,3 +1459,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.BauRG.Bestellung
+import AustrianLawLean.BauRG.Erloeschen
+import AustrianLawLean.BauRG.Wert
+import AustrianLawLean.Fragen.Baurecht

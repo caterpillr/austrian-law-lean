@@ -51410,6 +51410,127 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12035382",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12035380",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12035383",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12035384",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12023178",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12035386",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40138422",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12023206",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12023186",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12023187",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "BauRG",
+      "gesetzesnummer": "10001732",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12023188",
+      "dateien": [
+        "AustrianLawLean/BauRG/Wert.lean"
+      ]
+    },
+    {
+      "kurz": "ABGB",
+      "gesetzesnummer": "10001622",
+      "art": "§",
+      "nummer": "1374",
+      "dokumentnummer": "NOR40013404",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63125,6 +63246,31 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean",
+        "AustrianLawLean/BauRG/Erloeschen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BauRG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
     }
   ],
