@@ -1,7 +1,8 @@
 /-!
 # Familienbeihilfe (§§ 2, 5, 8, 10 FLAG 1967)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. FLAG 1967 § 2 (`NOR40280887`), § 5 (`NOR40269644`),
+Fassung: RIS, geltende Fassung am 4. Dezember 2026; § 5 Abs 1, § 8 Abs 6a und die Rechtsprechung zu § 5 Abs 1 am
+12. Dezember 2026 nachgelesen (Wortlaut unverändert). FLAG 1967 § 2 (`NOR40280887`), § 5 (`NOR40269644`),
 § 8 (`NOR40269646`), § 10 (`NOR40169865`).
 
 Zitate:
@@ -62,6 +63,19 @@ während der gesetzlich festgelegten Studiendauer, für die ein Anspruch auf Fam
 vorgelegen ist“. Das Modul behandelt Verlängerungen der Studienzeit nur als Eingabe (die Überschreitung
 nach Verlängerung); der Rechtssatz ist hier Quelle, nicht modelliert.
 
+Zu § 5 Abs 1 abgefragt (12. 12. 2026): `ris.py judikatur "FamLAG 1967 §10 Abs2" --gericht Vwgh` (37 Treffer, 20
+gelesen). **VwGH 2011/16/0086, 29. 9. 2011** (`ECLI:AT:VWGH:2011:2011160086.X06`), Rechtssatz: „ist für die Antwort
+auf die Frage, ob die Einkommensgrenze des § 5 Abs. 1 FLAG überschritten wurde, zufolge der gesetzlichen
+Anordnung, dass § 10 Abs. 2 FLAG dabei nicht anzuwenden ist, hier eine ex-post-Betrachtung zum Ende des jeweiligen
+Kalenderjahres anzustellen.“ Deshalb rechnet `jahresbeihilfeNachKuerzungCent` mit dem Einkommen und der Beihilfe
+eines ganzen Kalenderjahres. **VwGH Ro 2021/16/0003, 20. 4. 2023** (`ECLI:AT:VWGH:2023:RO2021160003.J03`),
+Rechtssatz: Wegen § 5 Abs 1 stand „für dieses Jahr keine Familienbeihilfe“ zu, der Anspruch erlischt aber „dem
+Grunde nach nicht“, „sodass es für die Zuerkennung der Familienbeihilfe für spätere Zeiträume […] keines neuerlichen
+Antrags bedarf.“ Das Modell rechnet die Kürzung je Kalenderjahr und sagt über Folgejahre nichts.
+
+Die Monate, in denen die Altersstufen des § 8 Abs 2 wechseln und die Altersgrenzen des § 2 Abs 1 enden, rechnet
+`FLAG.Kalender` aus dem Geburtsdatum (§ 10 Abs 2).
+
 ## Befunde
 
 * **Studiendauer plus ein Semester (`studium_ein_semester_toleranz`, `studium_leistungsnachweis`,
@@ -78,9 +92,28 @@ nach Verlängerung); der Rechtssatz ist hier Quelle, nicht modelliert.
   monatliche Gesamtbetrag nie (die Geschwisterstaffel erhöht auch die Beträge der anderen Kinder).
 * **Rückwirkend höchstens fünf Jahre (`rueckwirkend_hoechstens_60_monate`):** Die Beihilfe wird höchstens
   60 Monate vor dem Monat des Antrags gewährt.
-* **Einkommen des Kindes (`kuerzung_bis_grenze_null`):** Bis 17 212 € zu versteuerndes Einkommen im
-  Kalenderjahr tritt keine Kürzung ein; darüber verringert sich die Beihilfe um den übersteigenden Betrag
-  (nur in Kalenderjahren nach dem Jahr des 19. Geburtstags).
+* **Einkommen des Kindes (`kuerzung_bis_grenze_null`, `kuerzung_grenze_beidseitig`):** Bis 17 212 € zu
+  versteuerndes Einkommen im Kalenderjahr tritt keine Kürzung ein, bei 17 213 € ein Euro; darüber verringert sich
+  die Beihilfe um den übersteigenden Betrag (nur in Kalenderjahren nach dem Jahr des 19. Geburtstags).
+* **Euro für Euro bis null (`mehr_einkommen_nie_mehr_beihilfe`, `euro_fuer_euro`, `hoechstens_ein_euro_je_euro`,
+  `wegfall_genau_ab_grenze`):**
+  Mehr Einkommen bringt nie mehr Beihilfe; über der Grenze kostet jeder weitere Euro genau einen Euro Beihilfe,
+  solange noch Beihilfe übrig ist; die gekürzte Beihilfe ist genau ab `wegfallsgrenzeEuro` null (17 212 € plus
+  die Jahresbeihilfe nach § 8 Abs 2 und 4, auf ganze Euro aufgerundet; Lesart: Einkommen in ganzen Euro). Für ein
+  Kind mit Beihilfe von 200,40 € das ganze Jahr 2026 (2 404,80 €) bleiben bei 19 616 € Einkommen 80 Cent, ab 19 617 €
+  nichts (für ein Kind, das das 19. Lebensjahr spätestens 2025 vollendet hat). Ein Sprung („Fallbeil“), bei dem ein
+  Euro mehr Einkommen mehr als einen Euro Beihilfe kostet, kommt im Modell (§ 5 Abs 1) nicht vor. Das Gesetz kennt
+  einen außerhalb des Modells: Nach § 8 Abs 6a entfällt für ein Kind mit festgestellter dauernder
+  Erwerbsunfähigkeit (§ 2 Abs 1 lit c) die erhöhte Familienbeihilfe ganz, sobald sein Einkommen die Grenze des § 5
+  Abs 1 übersteigt (nicht modelliert).
+* **Was ein weiteres Kind bringt (`monatsbetrag_weiteres_kind`, `weiteres_kind_mindestens`, `zuwachs_tabelle`,
+  `zuwachs_ab_sieben`, `zuwachs_nicht_gleichmaessig`):** Ein weiteres Kind erhöht den Monatsbetrag genau um
+  seinen eigenen Betrag und den Zuwachs der Geschwisterzuschläge, also um mindestens 138,40 €. Der Zuwachs der
+  Zuschläge (die Erhöhung für die schon vorhandenen Kinder eingerechnet) ist beim zweiten Kind 17,20 €, beim
+  dritten 46,10 €, beim vierten 65,10 €, beim fünften 66,10 €, beim sechsten nur 65,90 €, beim siebenten 181,30 €
+  und ab dem achten je 63,10 €. Die Staffel steigt also nicht gleichmäßig: Das sechste Kind bringt weniger
+  Zuschlag als das fünfte, und kein Kind bringt mehr Zuschlag als das siebente (mit dem Betrag für das Kind
+  selbst kann ein früheres Kind mehr bringen, etwa ein erheblich behindertes).
 
 Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 
@@ -97,6 +130,13 @@ Die Beträge sind die ab 1. Jänner 2026 geltenden (Cent).
 * Der Aufteilungsmaßstab bei mehreren Anspruchsberechtigten (§ 2a), Waisen (§ 6), Voll- und
   Zahlungsmodalitäten (§ 10 Abs 1 bis 2, 4, 5), Einmalzahlungen (§ 8 Abs 9, 10), die Anspruchsprüfung bei
   Kindern, die Adoptiv-, Stief- oder Pflegekinder sind (§ 2 Abs 3).
+* § 8 Abs 6a (`NOR40269646`): „Für eine Person, bei der eine dauernde Erwerbsunfähigkeit nach § 2 Abs. 1 lit. c festgestellt
+  wurde, besteht kein Anspruch auf die erhöhte Familienbeihilfe, wenn sie in einem Kalenderjahr ein Einkommen
+  bezieht, das die in § 5 Abs. 1 festgelegte Grenze übersteigt. Wenn das Einkommen in einem nachfolgenden
+  Kalenderjahr unter der in § 5 Abs. 1 festgelegten Grenze liegt, lebt der Anspruch auf die erhöhte
+  Familienbeihilfe wieder auf.“ Für diese Kinder entfällt die Erhöhung nach § 8 Abs 4 für das Kalenderjahr schon beim
+  ersten Euro über der Grenze; der Betrag nach § 8 Abs 2 wird weiter nach § 5 Abs 1 gekürzt. Die Sätze „Euro für
+  Euro“ zu § 5 Abs 1 gelten deshalb nur ohne diese Regel.
 * Kinderabsetzbetrag und Familienbonus Plus; letzterer steht in `EStG.Absetzbetraege`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -126,7 +166,8 @@ def augustzuschlagCent : Nat := 12140
 
 /-- Ein Kind, für das Familienbeihilfe gewährt wird. -/
 structure Kind where
-  /-- Vollendete Lebensjahre. -/
+  /-- Vollendete Lebensjahre. Das Feld nennt keinen Stichtag; für den Betrag (`grundbetragCent`) zählt das Lebensalter am letzten
+      Tag des Monats, für die Altersgrenzen von `anspruch` das am Monatsersten (Beispiel nach `FLAG.Kalender.altersgrenze_monate`). -/
   alter : Nat
   erheblichBehindert : Bool := false
   deriving DecidableEq, Repr
@@ -139,7 +180,7 @@ def Kind.basis (k : Kind) : Nat :=
 def monatsbetrag (kinder : List Kind) : Nat :=
   (kinder.map Kind.basis).sum + kinder.length * geschwisterzuschlagCent kinder.length
 
-/-- Hilfssatz: Der Geschwisterzuschlag steigt mit der Kinderzahl nie nicht. -/
+/-- Hilfssatz: Der Geschwisterzuschlag sinkt mit steigender Kinderzahl nie. -/
 theorem zuschlag_monoton (n m : Nat) (h : n ≤ m) : geschwisterzuschlagCent n ≤ geschwisterzuschlagCent m := by
   unfold geschwisterzuschlagCent
   repeat' split
@@ -163,6 +204,129 @@ example :
     monatsbetrag [⟨8, false⟩, ⟨4, false⟩] = 31320 ∧
     monatsbetrag [⟨12, true⟩] = 36100 ∧
     monatsbetrag [] = 0 := by
+  decide
+
+/-! ### Was ein weiteres Kind an Geschwisterzuschlag bringt (§ 8 Abs 3) -/
+
+/-- § 8 Abs 3 FLAG: Summe der Geschwisterzuschläge, wenn die Beihilfe für `n` Kinder gewährt wird: der
+    Zuschlag „für jedes Kind“, also `n` mal der Satz der Staffel, in Cent pro Monat. Ausgewiesen: Das ist der
+    zweite Summand von `monatsbetrag`. -/
+def zuschlagSumme (n : Nat) : Nat := n * geschwisterzuschlagCent n
+
+/-- Zuwachs der Zuschlagssumme, wenn zu `n` Kindern ein weiteres hinzukommt (das `n + 1`-te Kind), in Cent
+    pro Monat. Er enthält auch die Erhöhung der Zuschläge der schon vorhandenen Kinder. -/
+def zuschlagZuwachs (n : Nat) : Nat := zuschlagSumme (n + 1) - zuschlagSumme n
+
+/-- Hilfssatz: Die Zuschlagssumme sinkt mit einem weiteren Kind nie (die Differenz in `zuschlagZuwachs`
+    schneidet also nichts ab). -/
+theorem zuschlagSumme_monoton (n : Nat) : zuschlagSumme n ≤ zuschlagSumme (n + 1) :=
+  Nat.mul_le_mul (Nat.le_succ n) (zuschlag_monoton n (n + 1) (Nat.le_succ n))
+
+/-- Befund (Tabelle der Zuwächse, Beträge ab 1. Jänner 2026): Das zweite Kind bringt 17,20 € Zuschlag im
+    Monat (zweimal 8,60 €), das dritte 46,10 €, das vierte 65,10 €, das fünfte 66,10 €, das sechste nur
+    65,90 €, das siebente 181,30 € (sieben mal 63,10 € statt sechs mal 43,40 €). Das erste Kind bringt
+    keinen Zuschlag. -/
+theorem zuwachs_tabelle :
+    zuschlagZuwachs 0 = 0 ∧ zuschlagZuwachs 1 = 1720 ∧ zuschlagZuwachs 2 = 4610 ∧
+    zuschlagZuwachs 3 = 6510 ∧ zuschlagZuwachs 4 = 6610 ∧ zuschlagZuwachs 5 = 6590 ∧
+    zuschlagZuwachs 6 = 18130 := by
+  decide
+
+/-- Befund: Ab dem achten Kind bringt jedes weitere Kind genau 63,10 € Zuschlag im Monat, für jede
+    Kinderzahl ab sieben (die Staffel endet bei „sieben und mehr Kinder“, § 8 Abs 3 lit f). -/
+theorem zuwachs_ab_sieben (n : Nat) (h : 7 ≤ n) : zuschlagZuwachs n = 6310 := by
+  have h1 : geschwisterzuschlagCent n = 6310 := by
+    unfold geschwisterzuschlagCent
+    repeat' split
+    all_goals omega
+  have h2 : geschwisterzuschlagCent (n + 1) = 6310 := by
+    unfold geschwisterzuschlagCent
+    repeat' split
+    all_goals omega
+  unfold zuschlagZuwachs zuschlagSumme
+  rw [h1, h2, Nat.succ_mul]
+  omega
+
+/-- Befund: Die Staffel steigt nicht gleichmäßig. Das sechste Kind bringt weniger Zuschlag (65,90 €) als das
+    fünfte (66,10 €), und am meisten bringt das siebente (181,30 €): Für jede Kinderzahl ist der Zuwachs
+    höchstens so groß wie beim Schritt von sechs auf sieben Kinder. -/
+theorem zuwachs_nicht_gleichmaessig :
+    zuschlagZuwachs 5 < zuschlagZuwachs 4 ∧ ∀ n, zuschlagZuwachs n ≤ zuschlagZuwachs 6 := by
+  refine ⟨by decide, fun n => ?_⟩
+  by_cases h : 7 ≤ n
+  · rw [zuwachs_ab_sieben n h]; decide
+  · match n, h with
+    | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ => decide
+    | _ + 7, h => exact absurd h (by omega)
+
+/-- Kommt ein Kind hinzu, wächst der Monatsbetrag genau um den Betrag des neuen Kindes (§ 8 Abs 2
+    und 4) und den Zuwachs der Geschwisterzuschläge; für jede Liste von Kindern. Ausgewiesen: Rechnung nach den
+    Definitionen von `monatsbetrag` und `zuschlagZuwachs`. -/
+theorem monatsbetrag_weiteres_kind (k : Kind) (ks : List Kind) :
+    monatsbetrag (k :: ks) = monatsbetrag ks + k.basis + zuschlagZuwachs ks.length := by
+  have h := zuschlagSumme_monoton ks.length
+  unfold monatsbetrag zuschlagZuwachs at *
+  unfold zuschlagSumme at h ⊢
+  simp only [List.map_cons, List.sum_cons, List.length_cons]
+  omega
+
+/-- Befund (schärfer als `monatsbetrag_monoton`): Jedes Kind erhöht den Monatsbetrag um mindestens
+    138,40 €, den kleinsten Betrag nach § 8 Abs 2 (lit a). Scharf ist die Schranke nur für das erste Kind: Ein
+    Neugeborenes als erstes Kind bringt genau 138,40 €. Für ein weiteres Kind gilt die höhere Schranke
+    `weiteres_kind_zu_geschwistern`. -/
+theorem weiteres_kind_mindestens (k : Kind) (ks : List Kind) :
+    monatsbetrag ks + 13840 ≤ monatsbetrag (k :: ks) := by
+  rw [monatsbetrag_weiteres_kind]
+  have : 13840 ≤ k.basis := by
+    unfold Kind.basis grundbetragCent
+    repeat' split
+    all_goals omega
+  omega
+
+/-- Hilfssatz: Hat die Familie schon mindestens ein Kind, bringt ein weiteres mindestens 17,20 € Zuschlag
+    (der Schritt vom ersten zum zweiten Kind ist der kleinste). -/
+theorem zuwachs_mindestens (n : Nat) (h : 1 ≤ n) : 1720 ≤ zuschlagZuwachs n := by
+  by_cases h7 : 7 ≤ n
+  · rw [zuwachs_ab_sieben n h7]; decide
+  · match n, h, h7 with
+    | 1, _, _ | 2, _, _ | 3, _, _ | 4, _, _ | 5, _, _ | 6, _, _ => decide
+    | 0, h, _ => exact absurd h (by omega)
+    | _ + 7, _, h7 => exact absurd h7 (by omega)
+
+/-- Befund: Kommt zu mindestens einem Kind ein weiteres hinzu, steigt der Monatsbetrag um mindestens 155,60 €
+    (138,40 € für das Kind und 17,20 € Zuschlag). Die Schranke ist scharf: Ein Neugeborenes als zweites Kind
+    bringt genau 155,60 €. -/
+theorem weiteres_kind_zu_geschwistern (k : Kind) (ks : List Kind) (h : ks ≠ []) :
+    monatsbetrag ks + 15560 ≤ monatsbetrag (k :: ks) := by
+  rw [monatsbetrag_weiteres_kind]
+  have hk : 13840 ≤ k.basis := by
+    unfold Kind.basis grundbetragCent
+    repeat' split
+    all_goals omega
+  have hl : 1 ≤ ks.length := by
+    cases ks with
+    | nil => exact absurd rfl h
+    | cons _ _ => simp
+  have := zuwachs_mindestens ks.length hl
+  omega
+
+/-- Beispiel zu `weiteres_kind_zu_geschwistern`, an der Schranke: Zu einem Kind von 12 Jahren kommt ein
+    Neugeborenes, 171,80 € werden 327,40 €, also genau 155,60 € mehr. -/
+example : monatsbetrag [⟨12, false⟩] = 17180 ∧
+    monatsbetrag [⟨0, false⟩, ⟨12, false⟩] = monatsbetrag [⟨12, false⟩] + 15560 := by
+  decide
+
+/-- Beispiel zu `zuwachs_ab_sieben`: Das achte und das neunte Kind bringen je 63,10 € Zuschlag. -/
+example : zuschlagZuwachs 7 = 6310 ∧ zuschlagZuwachs 8 = 6310 := by decide
+
+/-- Beispiele zu `monatsbetrag_weiteres_kind` und `weiteres_kind_mindestens`: Ein Neugeborenes als erstes Kind
+    bringt genau 138,40 €. Zu sechs Kindern von 12 Jahren kommt ein Neugeborenes: 138,40 € plus 181,30 €
+    Zuschlag, zusammen 319,70 € mehr im Monat. -/
+example :
+    monatsbetrag [⟨0, false⟩] = monatsbetrag [] + 13840 ∧
+    monatsbetrag (⟨0, false⟩ :: List.replicate 6 ⟨12, false⟩)
+      = monatsbetrag (List.replicate 6 ⟨12, false⟩) + 13840 + 18130 ∧
+    monatsbetrag (List.replicate 6 ⟨12, false⟩) = 6 * 17180 + 6 * 4340 := by
   decide
 
 /-! ## Anspruch (§ 2 Abs 1) -/
@@ -336,6 +500,76 @@ theorem kuerzung_bis_grenze_null (e : Nat) (h : e ≤ 17212) (b : Bool) : kuerzu
 example :
     kuerzungEuro 15000 true = 0 ∧ kuerzungEuro 18000 true = 788 ∧ kuerzungEuro 18000 false = 0 ∧
     jahresbeihilfeNachKuerzungCent 240480 18000 true = 161680 := by
+  decide
+
+/-- Befund (beide Seiten der Grenze, § 5 Abs 1 Satz 1 und 2): Bei 17 212 € zu versteuerndem Einkommen des
+    Kindes keine Kürzung, bei 17 213 € (in einem Jahr nach dem Jahr des 19. Geburtstags) ein Euro. Im Jahr des
+    19. Geburtstags und davor kürzt das Modell nie (ausgewiesen: das folgt aus der Definition). -/
+theorem kuerzung_grenze_beidseitig :
+    kuerzungEuro 17212 true = 0 ∧ kuerzungEuro 17213 true = 1 ∧ ∀ e, kuerzungEuro e false = 0 := by
+  refine ⟨by decide, by decide, fun e => rfl⟩
+
+/-- Befund: Mehr Einkommen des Kindes bringt nie mehr Familienbeihilfe, für jede Jahresbeihilfe und jedes
+    Einkommen (§ 5 Abs 1 Satz 2). -/
+theorem mehr_einkommen_nie_mehr_beihilfe (jahresbeihilfe e e' : Nat) (b : Bool) (h : e ≤ e') :
+    jahresbeihilfeNachKuerzungCent jahresbeihilfe e' b ≤ jahresbeihilfeNachKuerzungCent jahresbeihilfe e b := by
+  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro
+  cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
+
+/-- Befund: Über der Grenze kostet jeder weitere Euro Einkommen genau einen Euro Familienbeihilfe, solange
+    noch Beihilfe übrig ist (§ 5 Abs 1 Satz 2: „um den 17 212 € übersteigenden Betrag“). -/
+theorem euro_fuer_euro (jahresbeihilfe e : Nat) (h1 : 17212 ≤ e)
+    (h2 : 100 * (e + 1 - 17212) ≤ jahresbeihilfe) :
+    jahresbeihilfeNachKuerzungCent jahresbeihilfe e true
+      = jahresbeihilfeNachKuerzungCent jahresbeihilfe (e + 1) true + 100 := by
+  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro
+  simp only [ite_true]
+  omega
+
+/-- Befund (kein Fallbeil im Modell): Ein Euro mehr Einkommen kostet nach § 5 Abs 1 nie mehr als einen Euro
+    Familienbeihilfe; für jede Jahresbeihilfe, jedes Einkommen und jedes Jahr. Ohne § 8 Abs 6a (dauernde
+    Erwerbsunfähigkeit nach lit c: die erhöhte Beihilfe entfällt dort ganz; nicht modelliert). -/
+theorem hoechstens_ein_euro_je_euro (jahresbeihilfe e : Nat) (b : Bool) :
+    jahresbeihilfeNachKuerzungCent jahresbeihilfe e b
+      ≤ jahresbeihilfeNachKuerzungCent jahresbeihilfe (e + 1) b + 100 := by
+  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro
+  cases b <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
+
+/-- Beispiele zu `mehr_einkommen_nie_mehr_beihilfe`, `euro_fuer_euro` und `hoechstens_ein_euro_je_euro` (Beträge
+    2026, 12 mal 200,40 € = 2 404,80 €): 18 000 € lassen 1 616,80 €, 18 001 € genau einen Euro weniger,
+    1 615,80 €; bei 15 000 € und 16 000 € (unter der Grenze) bleibt alles. -/
+example :
+    jahresbeihilfeNachKuerzungCent 240480 18000 true = 161680 ∧
+    jahresbeihilfeNachKuerzungCent 240480 18001 true = 161580 ∧
+    jahresbeihilfeNachKuerzungCent 240480 15000 true = 240480 ∧
+    jahresbeihilfeNachKuerzungCent 240480 16000 true = 240480 := by
+  decide
+
+/-- Das kleinste zu versteuernde Einkommen in ganzen Euro, bei dem die gekürzte Jahresbeihilfe null ist
+    (in einem Jahr nach dem Jahr des 19. Geburtstags): 17 212 € plus die Jahresbeihilfe in Euro, auf ganze Euro
+    aufgerundet. Lesart: Das Modell rechnet mit ganzen Euro Einkommen; das Gesetz nennt keine Rundung. -/
+def wegfallsgrenzeEuro (jahresbeihilfeCent : Nat) : Nat := 17212 + (jahresbeihilfeCent + 99) / 100
+
+/-- Befund (scharf): Die gekürzte Jahresbeihilfe ist genau dann null, wenn das Einkommen mindestens
+    `wegfallsgrenzeEuro` erreicht; für jede Jahresbeihilfe über null und jedes Einkommen. -/
+theorem wegfall_genau_ab_grenze (jahresbeihilfe e : Nat) (hj : 0 < jahresbeihilfe) :
+    jahresbeihilfeNachKuerzungCent jahresbeihilfe e true = 0 ↔ wegfallsgrenzeEuro jahresbeihilfe ≤ e := by
+  unfold jahresbeihilfeNachKuerzungCent kuerzungEuro wegfallsgrenzeEuro
+  simp only [ite_true]
+  omega
+
+/-- Beispiele an der Grenze (Beträge 2026): Für ein Kind, das das 19. Lebensjahr spätestens 2025 vollendet hat
+    und das ganze Jahr 2026 Beihilfe bezieht (12 mal 200,40 € = 2 404,80 €), bleiben bei 19 616 € Einkommen
+    80 Cent, ab 19 617 € nichts. Ist es erheblich behindert, in Berufsausbildung und unter 25 (lit h; 12 mal
+    389,60 € = 4 675,20 €), bleiben bei 21 887 € Einkommen 20 Cent, ab 21 888 € nichts. Für ein Kind nach lit c
+    gälte § 8 Abs 6a (nicht modelliert). -/
+example :
+    wegfallsgrenzeEuro 240480 = 19617 ∧
+    jahresbeihilfeNachKuerzungCent 240480 19616 true = 80 ∧
+    jahresbeihilfeNachKuerzungCent 240480 19617 true = 0 ∧
+    wegfallsgrenzeEuro (12 * (20040 + 18920)) = 21888 ∧
+    jahresbeihilfeNachKuerzungCent (12 * (20040 + 18920)) 21887 true = 20 ∧
+    jahresbeihilfeNachKuerzungCent (12 * (20040 + 18920)) 21888 true = 0 := by
   decide
 
 end AustrianLawLean.FLAG.Familienbeihilfe
