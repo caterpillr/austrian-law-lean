@@ -51,13 +51,16 @@ VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende
 
 * **Von Preis zu Spanne gibt es keinen Rücksprung (`spanne_monoton_kvp`, Lesart: Normallänge bis 80 mm, Durchschnittspreis als Eingabe):** Ein höherer
   Kleinverkaufspreis macht die Handelsspanne je Zigarette nie niedriger, auch nicht dort, wo die Mindeststeuer in die Normalsteuer übergeht. Sie ist nie
-  negativ (`spanne_nie_negativ`) und beim Fachgeschäft nie niedriger als bei der Verkaufsstelle (`spanne_fachgeschaeft_ge_verkaufsstelle`).
+  negativ (`spanne_nie_negativ`) und beim Fachgeschäft bei gleichem Preis und gleicher Steuer nie niedriger als bei der Verkaufsstelle (`spanne_fachgeschaeft_ge_verkaufsstelle`).
 * **Wo der Mindestbetrag bindet (`mindestspanne_bindet_fach`, `mindestspanne_bindet_verkaufsstelle`, `schwelle_beispiele`):** Im Dezember 2026 (Durchschnittspreis
   0,3126 Euro) bekommt das Fachgeschäft bis zu einem Kleinverkaufspreis von 0,3021 Euro je Stück genau 0,0369 Euro, die Verkaufsstelle bis 0,3020 Euro genau 0,020 Euro;
   eine Packung zu 6,04 Euro liegt noch darunter, eine zu 6,05 Euro darüber. Die Schwelle liegt über der Grenze der Mindeststeuer (0,3010 Euro).
-* **Mehr Tabaksteuer, weniger Spanne (`spanne_sinkt_mit_steuer`, `steuererhoehung_senkt_spanne`):** Bei gleichem Preis sinkt die Spanne, wenn die Steuer steigt; die höhere
+* **Mehr Tabaksteuer, weniger Spanne (`spanne_sinkt_mit_steuer`, `steuererhoehung_senkt_spanne`):** Bei gleichem Preis und gleichem Monat ist die Spanne bei höherer Steuer nie höher (`spanne_sinkt_mit_steuer`); im Beispiel der Packung zu 8,50 Euro ist sie niedriger; die höhere
   Mindestspanne ab Februar 2027 (`mindestspanne_monoton`) schützt nur dort, wo sie bindet. Bei der Packung zu 8,50 Euro fällt die Spanne des Fachgeschäfts
   von Jänner auf Februar 2027 um 0,00106 Euro je Stück (Annahme: gleicher Durchschnittspreis).
+
+**Lesart (Abs 5 und 7):** Die Schwellen nehmen an, dass Abs 7 Z 1 die Untergrenze des Abs 5 Satz 1 ersetzt („Abweichend von Abs. 5“); würde Abs 5 (95 % der
+Spanne beim Durchschnittspreis, etwa 0,0378 Euro) daneben gelten, lägen die Schwellen höher. Das Modell rechnet Steuer und Lieferung im selben Monat `k`.
 
 **Annahme:** Nettopreis ist der Kleinverkaufspreis je Stück abzüglich Tabaksteuer je Stück (aus `zigaretteStueckU`, einschließlich
 Mindeststeuer) und Umsatzsteuer, die im Kleinverkaufspreis enthalten ist (20 % vom Nettobetrag, also 1/6 des Bruttopreises). Der
@@ -264,7 +267,7 @@ theorem spanne_sinkt_mit_steuer (b : Betrieb) (k kvpU st1 st2 : Nat) (s1 s2 : In
         Int.mul_le_mul_of_nonneg_left (by omega) (by omega)
       omega
 
-/-- Der Mindestbetrag der Handelsspanne je Stück (Abs 7 Z 1 lit c bis e) steigt mit dem Monat der Lieferung nie, für beide Betriebsarten und für jedes Paar von Monaten. -/
+/-- Der Mindestbetrag der Handelsspanne je Stück (Abs 7 Z 1 lit c bis e) sinkt mit dem Monat der Lieferung nie (spätere Monate: nie weniger), für beide Betriebsarten und für jedes Paar von Monaten. -/
 theorem mindestspanne_monoton (b : Betrieb) (k1 k2 m1 m2 : Nat) (h : k1 ≤ k2)
     (h1 : mindestspanneU k1 b = some m1) (h2 : mindestspanneU k2 b = some m2) : m1 ≤ m2 := by
   cases b <;> simp only [mindestspanneU] at h1 h2 <;>
@@ -357,9 +360,8 @@ theorem schwelle_beispiele :
 /-- Beispiele zu den allgemeinen Sätzen dieses Abschnitts, mit der Packung zu 8,50 Euro (0,425 Euro je Stück, Durchschnittspreis 0,3126 Euro):
     Die Spanne des Fachgeschäfts ist `703 133 u` je Stück (wie im Fall `AustrianLawLean.Faelle.Genussmittelkauf`), die der Verkaufsstelle `381 416 u`; sie ist nicht
     negativ und beim Fachgeschäft höher (`spanne_nie_negativ`, `spanne_fachgeschaeft_ge_verkaufsstelle`). Bei 0,3 Euro Preis (Packung 6,00 Euro) liegt die Spanne beider
-    Betriebsarten schon beim Mindestbetrag (`mindestspanne_bindet_fach`), bei 0,5 Euro (Packung 10 Euro) darüber (`spanne_monoton_kvp`: der höhere Preis bringt
-    nicht weniger). Zur Steuer: Steigt die Tabaksteuer je Stück um 0,002 Euro (20 000 `u`, Stückbetrag ab Februar 2027) bei gleichem Preis, sinkt die Spanne
-    (`spanne_sinkt_mit_steuer`). -/
+    Betriebsarten schon beim Mindestbetrag (`mindestspanne_bindet_fach`), bei 0,5 Euro (Packung 10 Euro) liegt die des Fachgeschäfts darüber (`spanne_monoton_kvp`: der höhere Preis bringt
+    nicht weniger). Das Beispiel zu `spanne_sinkt_mit_steuer` steht in `steuererhoehung_senkt_spanne`. -/
 theorem kette_beispiele :
     (spanneAusKvp .tabakfachgeschaeft (monat 2026 12) 4250 3126).map (· / 60000) = some 703133 ∧
     (spanneAusKvp .tabakverkaufsstelle (monat 2026 12) 4250 3126).map (· / 60000) = some 381416 ∧
