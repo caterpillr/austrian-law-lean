@@ -9,7 +9,8 @@ import AustrianLawLean.GKTG.Amtshandlungen
 Eine Witwe stirbt im Oktober 2026 und hinterlässt ihren drei Kindern (Kind A, Kind B, Kind C) zu gleichen Teilen: eine
 Eigentumswohnung mit einem Einheitswert von 40 000 Euro, ein Sparbuch mit 30 000 Euro, ihr Einzelunternehmen (eine kleine
 Buchhandlung) im Wert von 60 000 Euro mit 50 000 Euro Betriebsschulden, und weitere Schulden von 25 000 Euro (ein Konsumkredit). Kein Hof, keine Vermächtnisse. Der Notar führt als
-Gerichtskommissär das ganze Verfahren bis zur Einantwortung im Jänner 2027 durch. Die Todesfallaufnahme macht er auf
+Gerichtskommissär das ganze Verfahren bis zur Einantwortung im Jänner 2027 durch; alle drei Kinder geben unbedingte
+Erbantrittserklärungen ab. Die Todesfallaufnahme macht er auf
 Verlangen der Kinder an einem Samstag. Kind B zahlt die Gebühr allein und will von den Geschwistern ihren Teil.
 
 Variante: Kind A beantragt, die Wohnung nach dem Liegenschaftsbewertungsgesetz zu bewerten (§ 167 Abs 2 AußStrG); der
@@ -20,7 +21,7 @@ Sachverständige kommt auf 300 000 Euro.
 * **Bemessungsgrundlage (§ 3 Abs 1 GKTG, § 167 Abs 2 AußStrG):** Die Wohnung zählt mit dem dreifachen Einheitswert, 120 000
   Euro. Das Unternehmen zählt nach Abzug der darauf bezüglichen Schulden mit 10 000 Euro, mindestens aber mit einem
   Viertel seines Werts: 15 000 Euro. Der Konsumkredit wird nicht abgezogen. Zusammen 165 000 Euro (`bemessung_fall`).
-* **Gebühr (§ 13 Abs 1 GKTG, Beträge seit 1. 5. 2023):** 3 309,40 Euro für das ganze Verfahren; die Todesfallaufnahme ist
+* **Gebühr (§ 13 Abs 1 GKTG, Beträge der Verordnung 2023, weil das Verfahren nach dem 30. 4. 2023 endet, `stand_fall`):** 3 309,40 Euro für das ganze Verfahren; die Todesfallaufnahme ist
   darin enthalten (§ 13 Abs 3). Weil sie an einem Samstag auf Verlangen stattfand, kommt nach § 21 die Hälfte der Gebühr
   dazu, die sie allein gekostet hätte (640,30 Euro, § 14 Abs 1): 320,20 Euro. Zusammen 3 629,60 Euro, dazu Umsatzsteuer
   und Barauslagen (§ 10, nicht gerechnet) (`gebuehr_fall`).
@@ -64,7 +65,11 @@ def verlassenschaftGeschaetzt : Verlassenschaft :=
 
 /-- Die Gebühr samt Zuschlag nach § 21 für die Todesfallaufnahme am Samstag. -/
 def rechnung (v : Verlassenschaft) : Nat :=
-  gebuehr13 .vo2023 (bemessungsgrundlage v) + zuschlag21 .vo2023 (bemessungsgrundlage v) .todesfallaufnahme
+  gebuehr13 .vo2023 (bemessungsgrundlage v) +
+    (zuschlag21 .vo2023 false (bemessungsgrundlage v) .todesfallaufnahme).getD 0
+
+/-- Das Verfahren endet im Jänner 2027: Es gelten die Beträge der Verordnung 2023. -/
+theorem stand_fall : standAm ⟨2027, 1, 15⟩ = some .vo2023 := by decide
 
 /-- Bemessungsgrundlage 165 000 Euro: Wohnung 120 000, Sparbuch 30 000, Unternehmen 15 000 (ein Viertel von 60 000, mehr
     als 60 000 minus 50 000). -/
@@ -76,7 +81,7 @@ theorem bemessung_fall :
     (aufgerundet) 320,20 Euro; zusammen 3 629,60 Euro. Die Samstagsregel greift, weil die Kinder es verlangt haben. -/
 theorem gebuehr_fall :
     gebuehr13 .vo2023 16500000 = 330940 ∧ gebuehr14 .vo2023 16500000 = 64030 ∧
-    zuschlag21 .vo2023 16500000 .todesfallaufnahme = 32020 ∧ rechnung verlassenschaft = 362960 ∧
+    zuschlag21 .vo2023 false 16500000 .todesfallaufnahme = some 32020 ∧ rechnung verlassenschaft = 362960 ∧
     erhoehungUmHaelfte 600 true true .offen = .ja := by decide
 
 /-- Variante: Bemessungsgrundlage 345 000 Euro, Gebühr 4 694,40 Euro, mit Zuschlag 5 363,30 Euro, 1 733,70 Euro mehr als

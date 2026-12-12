@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Datum
 Fassung: RIS, geltende Fassung am 12. Dezember 2026, CC BY 4.0. Gerichtskommissionstarifgesetz (GKTG), BGBl. Nr. 108/1971,
 Gesetzesnummer `10002206`: § 7 (`NOR40021698`, ab 1. 1. 2002), § 11 (`NOR40021699`, ab 1. 1. 2002), § 12a (`NOR40023531`,
 ab 1. 1. 2002), § 13 (`NOR40173196`, ab 17. 8. 2015), § 14 (`NOR40173197`, ab 17. 8. 2015), § 23 (`NOR40095072`, ab
-1. 1. 2008). Beträge: Verordnung der Bundesministerin für Justiz über die Festsetzung eines Zuschlags zu den im
+1. 1. 2008); zum Vergleich § 13 in der Schilling-Fassung vom 1. 6. 2001 (`NOR12039986`, historisch). Beträge: Verordnung der Bundesministerin für Justiz über die Festsetzung eines Zuschlags zu den im
 Gerichtskommissionstarifgesetz angeführten festen Gebührenbeträgen, BGBl. II Nr. 217/2010 (Gesetzesnummer `20012553`, § 1
 `NOR40260874`, § 2 `NOR40260875`, Anlage `NOR40260876`), und die gleichnamige Verordnung BGBl. II Nr. 133/2023 (Gesetzesnummer
 `20012555`, § 1 `NOR40260882`, § 2 `NOR40260883`; ihre Anlage `NOR40260884` steht im RIS nur als PDF, die Beträge ab 1. 5. 2023
@@ -75,34 +75,40 @@ Gerichtskommissionstarifgesetz richtiggestellt.“ Die Vorlage gibt Z 8 in der h
 ## Modell
 
 * **Beträge in Cent.** Die Bemessungsgrundlage ist eine natürliche Zahl in Cent; „über 70 Euro“ heißt „ab 70,01 Euro“.
-* **Drei Betragsstände** (`Stand`): die Eurobeträge im Gesetzestext (seit 1. 1. 2002), die der Verordnung 2010 und die der
+* **Drei Betragsstände** (`GKTG.Tarif.Stand`): die Eurobeträge im Gesetzestext (seit 1. 1. 2002), die der Verordnung 2010 und die der
   Verordnung 2023. Welcher gilt, entscheidet der Tag, an dem die Amtshandlung beendet wird (`standAm`, § 2 Abs 2 der
-  Verordnungen). Vor 2002 rechnete der Tarif in Schilling; das Modell gibt dann `none`.
-* **Rahmen** (`Rahmen`): Ein Bemessungsgrundlagenrahmen (über `von` bis einschließlich `bis`) erhöht die Gebühr „für je
-  angefangene weitere“ `schritt` Cent um `betrag`. Die einmaligen Erhöhungen der Z 7 und 8 („um 29 Euro mehr“) sind Rahmen
+  Verordnungen). Vor 2002 rechnete der Tarif in Schilling; das Modell gibt dann *none*.
+* **Rahmen** (`GKTG.Tarif.Rahmen`): Ein Bemessungsgrundlagenrahmen (über *von* bis einschließlich *bis*) erhöht die Gebühr „für je
+  angefangene weitere“ *schritt* Cent um *betrag*. Die einmaligen Erhöhungen der Z 7 und 8 („um 29 Euro mehr“) sind Rahmen
   mit einem einzigen Schritt über die ganze Breite.
 * **§ 12a** (`hoechstStufen`): Die letzte, rechnerisch angebrochene Stufe eines Rahmens zählt nur, wenn sie mindestens die
   Hälfte des Schritts ausmacht; sonst wird sie der vorletzten Stufe zugeschlagen. „Steigerungsbetrag“ ist danach der Schritt
   der Bemessungsgrundlage (etwa 70 Euro), nicht die Erhöhung der Gebühr (etwa 8,20 Euro). Das ist eine **Lesart**; die
   Materialien stützen sie („die letzte Steigerungsstufe dieses Rahmens nicht mehr dem jeweiligen Steigerungsbetrag
   entspricht“ kann nur eine Stufe der Bemessungsgrundlage meinen).
+* **Erhöhungen zählen fort** (**Lesart**): „um … mehr“ in Z 4 bis 14 heißt, dass die Gebühr der vorigen Stufe um den Betrag
+  steigt und die Erhöhung in allen höheren Stufen bleibt; so auch die einmaligen Erhöhungen der Z 7 und 8 (`rahmenAb4360`).
+  Der Wortlaut „für je angefangene weitere“ und die Euro-Umstellung (gleich viele Stufen wie zuvor, Materialien) tragen das.
 * **Höchstgrenze:** „nie mehr, als einer Bemessungsgrundlage von 3 633 640 Euro entspräche“: Die Gebühr wird für
   `min b obergrenze13` gerechnet (§ 14: 1 816 820 Euro).
 
 ## Befunde
 
-* **Die Gebühr steigt nie, wenn das Vermögen sinkt** (`gebuehr13_monoton`, `gebuehr14_monoton`): für jede
-  Bemessungsgrundlage und jeden Betragsstand, trotz der Stufen und der Regel des § 12a. Ab 3 633 640 Euro bleibt sie gleich
-  (`gebuehr13_ab_obergrenze`); die Höchstgebühr nach § 13 Abs 1 beträgt seit 1. 5. 2023 30 275,20 Euro
-  (`hoechstgebuehr13_2023`), die für die Todesfallaufnahme allein 4 213,60 Euro.
+* **Die Gebühr nach § 13 Abs 1 und nach § 14 Abs 1 sinkt nie, wenn das Vermögen steigt** (`gebuehr13_monoton`,
+  `gebuehr14_monoton`): für jede Bemessungsgrundlage und jeden Betragsstand, trotz der Stufen und der Regel des § 12a (für
+  § 13 Abs 2 gilt das nicht, siehe unten). Ab 3 633 640 Euro bleibt sie gleich (`gebuehr13_ab_obergrenze`), erreicht ist der
+  Höchstbetrag schon über 3 627 590 Euro, wo die letzte Stufe beginnt (`obergrenze13_grenze`); die Höchstgebühr nach § 13 Abs 1 beträgt seit 1. 5. 2023 30 275,20 Euro
+  (`hoechstgebuehren`), die für die Todesfallaufnahme allein 4 213,60 Euro.
 * **§ 12a verhindert die Mini-Stufen der Euro-Umstellung** (`regel12a_beispiel`, `mit12a_nie_hoeher`): Von 1 060 Euro auf
   1 060,01 Euro begänne rechnerisch eine 14. Stufe von 70 Euro, von der nur 30 Euro im Rahmen liegen. Nach § 12a bleibt die
   Gebühr bei 201,80 Euro, ohne § 12a wären es 214,70 Euro. Allgemein: § 12a erhöht die Gebühr nie. § 12a wirkt in § 13 Abs 1
   in den Z 4, 5, 6, 11 und 12 und in Abs 2 in den Z 4 bis 6; in Z 10, 13 und 14 und in § 14 nicht, weil dort die letzte Stufe
   mindestens die Hälfte des Schritts ausmacht (`regel12a_wo`).
-* **Ein Cent über 5 090 Euro kostet 202,10 Euro** (`sprung_5090`): § 13 Abs 1 Z 8 erhöht die Gebühr auf einen Schlag um
-  93,20 und 36,20 Euro (Gesetzestext; seit 1. 5. 2023 145,50 und 56,60 Euro). Die Materialien nennen die Fassung der Z 8 die
-  Berichtigung eines Redaktionsversehens; der Sprung ist also gewollt. Kein anderer Rahmen des § 13 Abs 1 erhöht um mehr als
+* **Ein Cent über 5 090 Euro erhöht die Gebühr um 202,10 Euro** (`sprung_5090`): § 13 Abs 1 Z 8 erhöht die Gebühr auf einen
+  Schlag um 93,20 und 36,20 Euro (Gesetzestext; seit 1. 5. 2023 145,50 und 56,60 Euro). Die Materialien nennen die heutige
+  Fassung der Z 8 die Berichtigung eines Redaktionsversehens, und schon die Schilling-Fassung war so gebaut (im RIS, Fassung
+  vom 1. 6. 2001: „8. über 70 000 S bis einschließlich 80 000 S um 1 283 S und 498 S mehr“); ein Versehen der Euro-Umstellung
+  ist der Sprung danach nicht. Kein anderer Rahmen des § 13 Abs 1 erhöht um mehr als
   70,50 Euro je Stufe (`groesste_einzelstufe`).
 * **Der land- und forstwirtschaftliche Tarif ist nie teurer** (`landwirtschaft_nie_teurer`), **aber nicht monoton**
   (`landwirtschaft_nicht_monoton`): Über 1 090 090 Euro zieht § 13 Abs 2 Z 9 einen doppelt so hohen Betrag ab wie Z 8. Ein
@@ -132,6 +138,8 @@ zur Z 8 und zum Abzug in § 13 Abs 2 Z 9 fand sich keine Entscheidung.
 * Was „hauptsächlich Liegenschaften“ und „überwiegend vom Verstorbenen selbst bewirtschaftet“ heißt: Das Modell nimmt die
   Wahl des Tarifs (Abs 1 oder Abs 2) als Eingabe.
 * Die Ermittlung der Bemessungsgrundlage (§§ 3, 12) und die Einzelamtshandlungen (§§ 15 bis 22): `GKTG/Amtshandlungen.lean`.
+* Frühere Fassungen der §§ 12 bis 22: Die Stände `euro2002` und `vo2010` tragen nur die Beträge; die Regeln (etwa die
+  Einleitung des § 13 Abs 1 in der Fassung BGBl. I Nr. 87/2015) sind die der geltenden Fassung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,7 +153,7 @@ open Grundlagen
 /-- § 11 und § 23 Satz 2 GKTG: auf volle 10 Cent aufrunden. -/
 def aufZehnCent (c : Nat) : Nat := (c + 9) / 10 * 10
 
-/-- `p` vH eines Betrags in Cent, auf volle 10 Cent aufgerundet (§ 11 GKTG). Gerundet wird der genaue Wert, nicht ein schon
+/-- *p* vH eines Betrags in Cent, auf volle 10 Cent aufgerundet (§ 11 GKTG). Gerundet wird der genaue Wert, nicht ein schon
     auf Cent gerundeter: `⌈p · betrag / 1000⌉ · 10`. -/
 def vH (p betrag : Nat) : Nat := (p * betrag + 999) / 1000 * 10
 
@@ -159,10 +167,10 @@ inductive Stand where
   | vo2023
   deriving DecidableEq, Repr
 
-/-- Welcher Betragsstand gilt für eine Amtshandlung, die am Tag `beendet` beendet wird: Die Eurobeträge gelten für
+/-- Welcher Betragsstand gilt für eine Amtshandlung, die am Tag *beendet* beendet wird: Die Eurobeträge gelten für
     Amtshandlungen, die nach dem 31. 12. 2001 beendet werden (Art. 96 Z 20 BGBl. I Nr. 98/2001, `NOR40021703`), die
     Verordnung 2010 für solche, die nach dem 31. 7. 2010 beendet werden, die Verordnung 2023 für solche nach dem 30. 4. 2023
-    (je § 2 Abs 2). Vorher: `none` (Schilling, nicht modelliert). -/
+    (je § 2 Abs 2). Vorher: *none* (Schilling, nicht modelliert). -/
 def standAm (beendet : Datum) : Option Stand :=
   if Datum.lt beendet ⟨2002, 1, 1⟩ then none
   else if Datum.le beendet ⟨2010, 7, 31⟩ then some .euro2002
@@ -171,8 +179,8 @@ def standAm (beendet : Datum) : Option Stand :=
 
 /-! ## Rahmen und § 12a -/
 
-/-- Ein Bemessungsgrundlagenrahmen über `von` bis einschließlich `bis` (Cent), in dem die Gebühr „für je angefangene
-    weitere“ `schritt` Cent um `betrag` Cent steigt. -/
+/-- Ein Bemessungsgrundlagenrahmen über *von* bis einschließlich *bis* (Cent), in dem die Gebühr „für je angefangene
+    weitere“ *schritt* Cent um *betrag* Cent steigt. -/
 structure Rahmen where
   /-- Untere Grenze, ausschließlich. -/
   von : Nat
@@ -184,16 +192,16 @@ structure Rahmen where
   betrag : Nat
   deriving Repr
 
-/-- „je angefangene weitere“ `schritt`: die Zahl der angefangenen Schritte in einer Überschreitung `d`. -/
+/-- „je angefangene weitere“ *schritt*: die Zahl der angefangenen Schritte in einer Überschreitung *d*. -/
 def angefangen (d schritt : Nat) : Nat := (d + schritt - 1) / schritt
 
-/-- § 12a GKTG: die höchste Zahl der Steigerungen in einem Rahmen der Breite `breite`. Die rechnerisch letzte, angebrochene
+/-- § 12a GKTG: die höchste Zahl der Steigerungen in einem Rahmen der Breite *breite*. Die rechnerisch letzte, angebrochene
     Stufe (der Rest `breite % schritt`) zählt nur, wenn sie mindestens 50 vH des Schritts ausmacht; ist der Rest null, gibt
     es keine angebrochene Stufe. Lesart von „Steigerungsbetrag“ als Schritt der Bemessungsgrundlage (siehe Kopf). -/
 def hoechstStufen (breite schritt : Nat) : Nat :=
   if 2 * (breite % schritt) < schritt then breite / schritt else breite / schritt + 1
 
-/-- Die Zahl der Steigerungen des Rahmens `r` bei der Bemessungsgrundlage `b`, mit § 12a: „tritt eine weitere Steigerung
+/-- Die Zahl der Steigerungen des Rahmens *r* bei der Bemessungsgrundlage *b*, mit § 12a: „tritt eine weitere Steigerung
     dann nicht mehr ein“; die letzte Bemessungsgrundlagenstufe reicht dann bis zur oberen Grenze. -/
 def Rahmen.stufen (r : Rahmen) (b : Nat) : Nat :=
   if b ≤ r.von then 0
@@ -203,7 +211,7 @@ def Rahmen.stufen (r : Rahmen) (b : Nat) : Nat :=
 def Rahmen.stufenOhne12a (r : Rahmen) (b : Nat) : Nat :=
   if b ≤ r.von then 0 else angefangen (min b r.bis - r.von) r.schritt
 
-/-- Die Erhöhung, die der Rahmen `r` bei der Bemessungsgrundlage `b` beiträgt. -/
+/-- Die Erhöhung, die der Rahmen *r* bei der Bemessungsgrundlage *b* beiträgt. -/
 def Rahmen.zuschlag (r : Rahmen) (b : Nat) : Nat := r.stufen b * r.betrag
 
 /-- Dasselbe ohne § 12a. -/
@@ -266,8 +274,8 @@ def rahmenAb4360 (a : Betraege13) : List Rahmen :=
 /-- Alle Rahmen des § 13 Abs 1 GKTG (Z 4 bis 14). -/
 def rahmen13 (a : Betraege13) : List Rahmen := rahmenBis4360 a.z4 a.z5 a.z6 ++ rahmenAb4360 a
 
-/-- § 13 Abs 1 GKTG: die Gebühr für die Durchführung des Verlassenschaftsverfahrens bei der Bemessungsgrundlage `b` (Cent),
-    ohne § 7 (Entfall bis 40 Euro, siehe `entfaellt`). -/
+/-- § 13 Abs 1 GKTG: die Gebühr für die Durchführung des Verlassenschaftsverfahrens bei der Bemessungsgrundlage *b* (Cent),
+    ohne § 7 (Entfall bis 40 Euro, siehe `GKTG.Tarif.entfaellt`). -/
 def gebuehr13 (st : Stand) (b : Nat) : Nat :=
   let a := betraege13 st
   let b' := min b obergrenze13
@@ -311,10 +319,19 @@ def gebuehr13Lw (st : Stand) (b : Nat) : Nat :=
 /-! ## § 7 GKTG: Entfall der Gebühr -/
 
 /-- § 7 GKTG: Keine Gebühr, wenn der Wert des Gegenstands der Amtshandlung 40 Euro nicht überschreitet, außer die
-    Amtshandlung betrifft einen Teil eines Vermögens, das 40 Euro übersteigt. `vermoegen` ist der Wert des Vermögens, von dem
-    der Gegenstand ein Teil ist (betrifft die Amtshandlung das ganze Vermögen, ist er gleich `wert`). -/
+    Amtshandlung betrifft einen Teil eines Vermögens, das 40 Euro übersteigt. *vermoegen* ist der Wert des Vermögens, von dem
+    der Gegenstand ein Teil ist (betrifft die Amtshandlung das ganze Vermögen, ist er gleich *wert*). -/
 def entfaellt (wert vermoegen : Nat) : Bool :=
   decide (wert ≤ 4000) && decide (vermoegen ≤ 4000)
+
+/-- § 13 Abs 1 mit § 7: die Gebühr für die Durchführung des Verfahrens, wenn die Amtshandlung das ganze Vermögen
+    betrifft (Wert gleich Vermögen); bis 40 Euro keine Gebühr. -/
+def gebuehr13Mit7 (st : Stand) (b : Nat) : Nat := if entfaellt b b then 0 else gebuehr13 st b
+
+/-- § 7 mit § 13 Abs 1 beidseitig (2023): 40 Euro kosten nichts, 40,01 Euro 17,10 Euro (Z 1). Ohne § 7 ergäbe schon eine
+    Bemessungsgrundlage von 0 Euro 17,10 Euro (`gebuehr13` allein nennt § 7 nicht). -/
+theorem paragraph7_grenze :
+    gebuehr13Mit7 .vo2023 4000 = 0 ∧ gebuehr13Mit7 .vo2023 4001 = 1710 ∧ gebuehr13 .vo2023 0 = 1710 := by decide
 
 /-! ## § 14 GKTG: Todesfallaufnahme allein -/
 
@@ -437,7 +454,7 @@ theorem gebuehr13_ab_obergrenze (st : Stand) {b : Nat} (h : obergrenze13 ≤ b) 
 
 /-- Die Höchstgebühr nach § 13 Abs 1 je Stand: 19 365,60 Euro (Gesetzestext), 23 268,90 Euro (2010), 30 275,20 Euro (2023);
     nach § 14 Abs 1: 2 689,20, 3 229 und 4 213,60 Euro. -/
-theorem hoechstgebuehr13_2023 :
+theorem hoechstgebuehren :
     gebuehr13 .euro2002 obergrenze13 = 1936560 ∧ gebuehr13 .vo2010 obergrenze13 = 2326890 ∧
     gebuehr13 .vo2023 obergrenze13 = 3027520 ∧
     gebuehr14 .euro2002 obergrenze14 = 268920 ∧ gebuehr14 .vo2010 obergrenze14 = 322900 ∧
@@ -601,6 +618,33 @@ theorem grenzen14 :
     gebuehr14 .vo2023 1453000 = 5440 ∧ gebuehr14 .vo2023 1453001 = 8230 ∧
     gebuehr14 .vo2023 36336000 = 139360 ∧ gebuehr14 .vo2023 36336001 = 140770 ∧
     gebuehr14Lw .vo2023 36000 = 210 ∧ gebuehr14Lw .vo2023 36001 = 340 := by decide
+
+/-- Die übrigen Grenzen des § 14 Abs 1 Z 2 bis 7 (2023), je auf der Grenze und einen Cent darüber: 730, 1 450, 3 630,
+    5 090, 7 270 und 10 900 Euro. -/
+theorem grenzen14_z2_bis_z7 :
+    gebuehr14 .vo2023 73000 = 450 ∧ gebuehr14 .vo2023 73001 = 860 ∧
+    gebuehr14 .vo2023 145000 = 860 ∧ gebuehr14 .vo2023 145001 = 1290 ∧
+    gebuehr14 .vo2023 363000 = 1290 ∧ gebuehr14 .vo2023 363001 = 1630 ∧
+    gebuehr14 .vo2023 509000 = 1630 ∧ gebuehr14 .vo2023 509001 = 2030 ∧
+    gebuehr14 .vo2023 727000 = 2030 ∧ gebuehr14 .vo2023 727001 = 3320 ∧
+    gebuehr14 .vo2023 1090000 = 3320 ∧ gebuehr14 .vo2023 1090001 = 5440 := by decide
+
+/-- § 13 Abs 2 Z 4 bis 6 (2023) an den Grenzen 1 090 und 2 180 Euro, je einen Cent darüber. -/
+theorem landwirtschaft_grenzen_z5_z6 :
+    gebuehr13Lw .vo2023 109000 = 13330 ∧ gebuehr13Lw .vo2023 109001 = 15040 ∧
+    gebuehr13Lw .vo2023 218000 = 23590 ∧ gebuehr13Lw .vo2023 218001 = 26230 := by decide
+
+/-- Dieselben Grenzen in den älteren Ständen (Gesetzestext und 2010): 70 und 70,01 Euro, 5 090 und 5 090,01 Euro. -/
+theorem grenzen_aeltere_staende :
+    gebuehr13 .euro2002 7000 = 1090 ∧ gebuehr13 .euro2002 7001 = 1640 ∧
+    gebuehr13 .vo2010 7000 = 1310 ∧ gebuehr13 .vo2010 7001 = 1970 ∧
+    gebuehr13 .euro2002 509000 = 37340 ∧ gebuehr13 .vo2010 509000 = 44950 := by decide
+
+/-- **Die 50-vH-Schwelle des § 12a beidseitig** (Rahmen mit Schritt 70 Euro): Ein Rest von 35 Euro (genau 50 vH) zählt als
+    weitere Stufe, ein Rest von 34,99 Euro nicht; ebenso bei 105 Euro (eine volle Stufe und 35 Euro) und 104,99 Euro. -/
+theorem regel12a_schwelle :
+    hoechstStufen 3500 7000 = 1 ∧ hoechstStufen 3499 7000 = 0 ∧
+    hoechstStufen 10500 7000 = 2 ∧ hoechstStufen 10499 7000 = 1 := by decide
 
 /-! ## Die Zuschlagsverordnungen nachgerechnet -/
 

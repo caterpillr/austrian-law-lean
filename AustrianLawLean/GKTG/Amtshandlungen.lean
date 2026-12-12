@@ -1,6 +1,7 @@
 import AustrianLawLean.GKTG.Tarif
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Gerichtskommissionstarif: Bemessungsgrundlage, Zahlungspflicht und einzelne Amtshandlungen (§§ 3 bis 6, 12, 14 bis 22 GKTG)
@@ -96,29 +97,38 @@ Zitate:
   auf anteiligen Ersatz der von ihm entrichteten Gerichtsgebühren ist kein verfahrensrechtlicher Kostenersatzanspruch,
   sondern ein materiell-rechtlicher Regressanspruch, der im Klagsweg geltend zu machen ist. Aufgrund der identen
   Interessenlage ist diese Vorschrift im Wege der Analogie auch auf die vom Erben entrichteten Gerichtskommissionsgebühren
-  anzuwenden.“ Modelliert ist nur die Folge für § 4: Wer zahlt, kann von den anderen Erben anteiligen Ersatz verlangen;
-  wie § 24 Abs 2 GGG den Anteil bemisst, ist nicht modelliert.
+  anzuwenden.“ Modelliert ist der Ersatzanspruch nach § 24 Abs 2 GGG in dieser **Analogie** des OGH: Ein Erbe, der die
+  Gebühr zahlt, kann von jedem anderen den Teil verlangen, der „auf das ihnen zustehende Vermögen entfällt“ (`ersatz`,
+  `ersatz_beispiel`). Dass der Teil im Verhältnis der Werte zu berechnen ist, ist eine **Lesart** des Modells. Der
+  Rechtssatz spricht vom Erben als Zahler; für andere Zahler (etwa Antragsteller) ist die Analogie nicht entschieden.
 * **LG Klagenfurt 30. 3. 2012, 1 R 40/12w** (RKL0000125, `ECLI:AT:LG00729:2012:RKL0000125`; Landesgericht als
   Rekursgericht, kein Höchstgericht): „Die Anwendung der sogenannten "Differenzmethode" zur Bestimmung der
   Gerichtskommissionsgebühr für die Nachtragsabhandlung ist seit der Novellierung des § 12 Abs 1 GKTG durch BGBl I 111/2007
   nicht mehr durch das Gesetz gedeckt.“ Satz: `differenzmethode_beide_richtungen`.
+* **LG Eisenstadt 21. 1. 2005, 13 R 7/05k** (RES0000064, `ECLI:AT:LG00309:2005:RES0000064`; Landesgericht): „Ist dem
+  Gerichtskommissär vorzuwerfen, dass eine Liegenschaft in der ursprünglichen Verlassenschaftsabhandlung nicht einbezogen
+  wurde, dürfen dem Erben daraus keine Mehrkosten betreffend den Gebührenanspruch des Gerichtskommissärs entstehen.“ Nicht
+  modelliert (siehe unten); die Fragen zur Nachtragsabhandlung nehmen an, dass den Notar kein Verschulden trifft.
 * Abgefragt (OGD-Schnittstelle des RIS, 12. 12. 2026): Justiz, Normen GKTG § 3, § 5, § 6, § 19 und Suchwort „GKTG“
   (12 Rechtssätze, alle gelesen). Zu § 5 und § 19 fand sich nichts; RES0000086 (LG Eisenstadt, § 6: „Die Gebühren des
   Gerichtskommissärs fallen nicht unter § 64 Abs. 1 ZPO.“) betrifft die Verfahrenshilfe und ist nicht modelliert.
   RSP0000055 und RSA0000039 (Landesgerichte 2006, Amtsbestätigung nach § 17) sind durch § 16 in der Fassung BGBl. I
-  Nr. 87/2015 überholt, der die Amtsbestätigung ausdrücklich regelt.
+  Nr. 87/2015 überholt, der die Amtsbestätigung ausdrücklich regelt. Nicht modelliert, weil sie Verfahren und Rechtskraft
+  betreffen: RKL0000034 (LG Klagenfurt 2007, Rechtskraft des Gebührenbeschlusses), RS0038264 (OGH 1983, Bereicherungsanspruch
+  eines noch nicht bestellten Notars), RS0006785 (OGH 1977, Vermögensbekenntnis eines Erben als Grundlage), RS0038542 und
+  RS0038515 (Kosten der Parteienvertretung).
 
 ## Befunde
 
 * **Schulden senken die Gebühr nicht** (`schulden_mindern_nicht`, `ueberschuldet_beispiel`): Bemessen wird das Vermögen ohne
   Abzug von Schulden (§ 3 Abs 1 Satz 2). Eine Verlassenschaft mit 20 000 Euro Aktiven und 50 000 Euro Schulden kostet so viel
-  wie eine schuldenfreie mit 20 000 Euro (seit 2023: 1 394,30 Euro nach § 13). Nur für Unternehmen werden die zugehörigen
+  wie eine schuldenfreie mit 20 000 Euro (seit 2023: 1 394,30 Euro nach § 13 Abs 1). Nur für Unternehmen werden die zugehörigen
   Schulden abgezogen, aber nie unter ein Viertel des Werts (`unternehmen_viertel`). Entlastung bringt nur § 6 (besondere
   Härte, höchstens auf die Hälfte; Wertung, im Modell offen).
-* **Ein einzelner Teilakt kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`): Jeder Hundertsatz
-  der §§ 17, 18 und 22 bleibt trotz der Aufrundung auf 10 Cent (§ 11) unter der Gebühr nach § 13, weil diese selbst ein
-  Vielfaches von 10 Cent ist (`gebuehr13_zehn_cent`). Mehrere Teilakte zusammen begrenzt § 19 (`gesamt_hoechstens_13`,
-  `paragraph19_beispiel`).
+* **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
+  Jeder dieser Hundertsätze bleibt trotz der Aufrundung auf 10 Cent (§ 11) höchstens bei der Gebühr nach § 13, weil diese
+  selbst ein Vielfaches von 10 Cent ist (`gebuehr13_zehn_cent`, `gebuehr13Lw_zehn_cent`). Mehrere Akte der §§ 14 bis 17
+  zusammen begrenzt § 19 (`gesamt_hoechstens_13`, `paragraph19_beispiel`).
 * **Ein Gläubiger oder mehrere:** Die Überlassung an Zahlungs statt an mehrere Gläubiger ist Teil der Tätigkeit nach § 13
   Abs 1 (volle Gebühr), an nur einen Gläubiger kostet sie 30 vH (§ 18; `ein_glaeubiger_beispiel`).
 * **Nachtragsabhandlung: Gesetz und Differenzmethode gehen in beide Richtungen auseinander**
@@ -126,10 +136,11 @@ Zitate:
   Nachtragsabhandlung nach § 12 Abs 1 (Bemessungsgrundlage nur das Neue) 585,50 Euro, nach der Differenzmethode 55,40 Euro.
   Kommen nach 5 050 Euro 50 Euro hervor, ist es umgekehrt: 17,10 Euro nach dem Gesetz, 202,10 Euro nach der Differenzmethode
   (der Sprung bei 5 090 Euro, `GKTG.Tarif.sprung_5090`).
-* **Kleine Verlassenschaft** (`kleine_verlassenschaft`): Bei Aktiven bis 5 000 Euro unterbleibt die Abhandlung (§ 153 Abs 1
-  AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`); der Gerichtskommissär bekommt dann 30 vH der Gebühr
-  nach § 13, bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht
-  schon in ihrem Zuge vorbereitet werden kann.
+* **Kleine Verlassenschaft** (`kleine_verlassenschaft`): Bei Aktiven bis 5 000 Euro unterbleibt die Abhandlung, wenn niemand
+  die Fortsetzung beantragt (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt`;
+  im Beispiel nach beiden Lesarten der offenen Klammerung); der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
+  bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht schon in
+  ihrem Zuge vorbereitet werden kann.
 
 ## Nicht modelliert
 
@@ -140,8 +151,17 @@ Zitate:
 * § 8 (unvollendete Amtshandlungen), § 9 (Entlohnung nach Notariats- und Rechtsanwaltstarif), § 10 (Barauslagen,
   Umsatzsteuer: nur als Hinweis), § 12 Abs 3 (Anerbenrecht), § 20 (Rechtshilfe), § 22 Abs 2 Satz 2 (Wert der zu sichernden
   Verlassenschaft); die §§ 23 bis 26 außer der Rundung.
-* Ob die Hundertsätze der §§ 16 bis 18 und 22 auf die Gebühr nach § 13 Abs 1 oder bei einem Hof auf die nach Abs 2 beziehen:
-  Das Modell nimmt Abs 1 (**Lesart**; „der sich nach § 13 ergebenden Gebühr“ nennt keinen Absatz).
+* Die Bewertung des Hofs selbst (ob die Tätigkeit „hauptsächlich“ solche Liegenschaften betrifft): Eingabe *hof*. Bei einem
+  Hof rechnet das Modell die Hundertsätze der §§ 17, 18 und 22, die Grenze des § 19 und die Kürzung des § 14 Abs 3 mit der
+  Gebühr nach § 13 Abs 2 und die der §§ 15, 16 und 21 mit der nach § 14 Abs 2 (**Lesart**: „der sich nach § 13 ergebenden
+  Gebühr“ und „der sich nach dem § 14 ergebenden Gebühr“ nennen keinen Absatz; Abs 2 ist eine Ausnahme in derselben
+  Bestimmung).
+* § 3 Abs 2 (Teil des Vermögens, Einkünfte): Eingabe. § 12 Abs 1 für die Abhandlung nach § 183 Abs 3 AußStrG (ergänzte
+  Gesamtwerte): nicht modelliert. § 19 Satz 2 (mehrere Gerichtskommissäre). § 22 Abs 1 Z 1 außerhalb der Verlassenschaft
+  (Rechnung, Ausweis, Vermögensteilung, 40 vH): nur als Inventar nach § 17 modelliert.
+* § 8 Abs 2 (keine Gebühr bei Verschulden des Notars), dazu LG Eisenstadt RES0000064: Ist dem Gerichtskommissär vorzuwerfen,
+  dass eine Liegenschaft nicht einbezogen wurde, dürfen dem Erben keine Mehrkosten entstehen. Die Nachtragsabhandlung im
+  Modell nimmt an, dass den Notar kein Verschulden trifft.
 * Beim Ersatz nach § 24 Abs 2 GGG (analog) die Ausnahme „es sei denn, dass ihnen der Verstorbene die Gebührenentrichtung
   auferlegt hat“ und die Frage, wie Vermächtnisse und Pflichtteile bewertet werden (Eingabe).
 * § 5 Abs 2: Wann eine Amtshandlung „in der Zeit von 18 Uhr bis 8 Uhr“ liegt, nimmt das Modell nach ihrem Beginn (**Lesart**);
@@ -159,7 +179,9 @@ open Grundlagen.Wertung
 
 /-- § 3 Abs 1 Satz 3 GKTG: der Wert eines Unternehmens oder Gesellschaftsanteils nach Abzug der darauf bezüglichen Schulden,
     mindestens aber ein Viertel des Wertes ohne Abzug. Das Viertel ist auf ganze Cent abgerundet (**Lesart**, der Unterschied
-    ist kleiner als ein Cent). -/
+    ist kleiner als ein Cent). Bei einem börsenotierten Anteil ist der Wert der Verkehrswert (Satz 4); dass auch dort die
+    darauf bezüglichen anteiligen Schulden mit der Untergrenze eines Viertels abgezogen werden, ist eine **Lesart** (Satz 4
+    regelt nur den Wert). -/
 def unternehmenswert (wert schulden : Nat) : Nat := max (wert - schulden) (wert / 4)
 
 /-- Ein Unternehmen oder Gesellschaftsanteil in der Verlassenschaft (Cent). -/
@@ -182,7 +204,9 @@ structure Verlassenschaft where
   deriving Repr
 
 /-- § 3 Abs 1 GKTG: die Bemessungsgrundlage. Die Schulden der Verlassenschaft werden nicht abgezogen, die eines Unternehmens
-    oder Anteils schon, aber höchstens bis auf ein Viertel seines Werts. -/
+    oder Anteils schon, aber höchstens bis auf ein Viertel seines Werts. Gehören zur Verlassenschaft neben anderem Vermögen
+    Unternehmen, rechnet das Modell jedes Unternehmen für sich nach Satz 3 und zählt die übrigen Aktiven ohne Abzug dazu
+    (**Lesart**: Satz 3 spricht von einer Amtshandlung, die „ein Unternehmen“ betrifft). -/
 def bemessungsgrundlage (v : Verlassenschaft) : Nat :=
   v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum
 
@@ -245,14 +269,17 @@ def zahlungspflichtig : Rolle → Wertung
   | .pflichtteilsberechtigterErbe => .ja
   | .sonstige => .offen
 
-/-- **RS0110031:** Ein pflichtteilsberechtigter Erbe ist unmittelbar Beteiligter und haftet nach § 4 für die ganze Gebühr
-    (zur ungeteilten Hand). Ob jemand anderer haftet, lässt das Modell offen. -/
+/-- **RS0110031, ausgewiesen:** Ein pflichtteilsberechtigter Erbe ist unmittelbar Beteiligter (so der Rechtssatz); die Haftung
+    zur ungeteilten Hand folgt dann aus dem Wortlaut des § 4. Der Satz hält nur fest, dass das Modell dem folgt; die
+    Entscheidung erging 1998 zu § 4 in einer älteren Fassung (die geltende stammt aus BGBl. I Nr. 111/2007), der Begriff der
+    „als Parteien am Verfahren unmittelbar Beteiligten“ ist geblieben (**Lesart**, dass der Rechtssatz weiter trägt). Ob
+    jemand anderer haftet, lässt das Modell offen. -/
 theorem pflichtteilsberechtigter_erbe_zahlt :
     zahlungspflichtig .pflichtteilsberechtigterErbe = .ja ∧ zahlungspflichtig .sonstige = .offen := by decide
 
-/-- § 24 Abs 2 GGG, nach OGH 2 Ob 67/25d (RS0135467) **analog** auf die Gebühr des Gerichtskommissärs: Wer die Gebühr
-    `gebuehr` gezahlt hat, kann von einem Erben, Vermächtnisnehmer oder Pflichtteilsberechtigten den Teil verlangen, der auf
-    das ihm zustehende Vermögen (`anteil`) entfällt, gemessen am ganzen Vermögen (`gesamt`). Im Verhältnis der Werte, auf
+/-- § 24 Abs 2 GGG, nach OGH 2 Ob 67/25d (RS0135467) **analog** auf die Gebühr des Gerichtskommissärs: Ein Erbe, der die Gebühr
+    *gebuehr* gezahlt hat, kann von einem Erben, Vermächtnisnehmer oder Pflichtteilsberechtigten den Teil verlangen, der auf
+    das ihm zustehende Vermögen (*anteil*) entfällt, gemessen am ganzen Vermögen (*gesamt*). Im Verhältnis der Werte, auf
     ganze Cent abgerundet (**Lesart**). -/
 def ersatz (gebuehr anteil gesamt : Nat) : Nat := gebuehr * anteil / gesamt
 
@@ -289,9 +316,10 @@ inductive Festsetzung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 5 Abs 1 GKTG: Ist die Amtshandlung von ungewöhnlichem Umfang usw. (Wertung `aussergewoehnlich`, und ein Antrag des
-    Notars liegt vor), darf die Gebühr bis zum Doppelten festgesetzt werden („in einem höheren als dem tarifmäßigen Ausmaß“:
-    die Untergrenze bleibt der Tarif); sonst gilt der Tarif. -/
+/-- § 5 Abs 1 GKTG: Ist die Amtshandlung von ungewöhnlichem Umfang usw. (Wertung *aussergewoehnlich*, und ein Antrag des
+    Notars liegt vor), ist die Gebühr „in einem höheren als dem tarifmäßigen Ausmaß, jedoch nicht mehr als mit dem Doppelten“
+    festzusetzen. Der Spielraum nennt den Tarif als Untergrenze nur als Grenze; die Wahl im Spielraum trifft das Gericht.
+    Sonst gilt der Tarif. -/
 def erhoehung5 (tarif : Nat) (antrag : Bool) (aussergewoehnlich : Wertung) : Festsetzung :=
   if !antrag then .spielraum ⟨tarif, tarif⟩
   else match aussergewoehnlich with
@@ -300,8 +328,10 @@ def erhoehung5 (tarif : Nat) (antrag : Bool) (aussergewoehnlich : Wertung) : Fes
     | .offen => .offen
 
 /-- § 6 Abs 1 GKTG: Bei einem mit Schulden schwer belasteten Vermögen und besonderer Härte (Wertung) darf die Gebühr bis auf
-    die Hälfte herabgesetzt werden, die Hälfte nach § 11 auf volle 10 Cent aufgerundet (**Lesart**). Der Tatbestand hat zwei
-    Teile: die schwere Belastung (`schwerBelastet`) und die besondere Härte (`haerte`); steht einer fest nicht vor, gilt der
+    die Hälfte herabgesetzt werden, die Hälfte nach § 11 auf volle 10 Cent aufgerundet (**Lesart**). *tarif* ist die
+    tarifmäßige Gebühr des Zahlungspflichtigen (§ 6 Abs 1: „der auf ihn entfallenden“; die Aufteilung nach Abs 2 ist nicht
+    modelliert); wie § 6 mit einer Erhöhung nach § 5 zusammenwirkt, ist offen. Der Tatbestand hat zwei
+    Teile: die schwere Belastung (*schwerBelastet*) und die besondere Härte (*haerte*); steht einer fest nicht vor, gilt der
     Tarif. -/
 def ermaessigung6 (tarif : Nat) (schwerBelastet haerte : Wertung) : Festsetzung :=
   match Wertung.und schwerBelastet haerte with
@@ -309,21 +339,51 @@ def ermaessigung6 (tarif : Nat) (schwerBelastet haerte : Wertung) : Festsetzung 
   | .nein => .spielraum ⟨tarif, tarif⟩
   | .offen => .offen
 
+open Grundlagen.WertungSchnittstelle in
+/-- `Festsetzung` als flacher Ergebnistyp mit dem Offen-Ausgang `Festsetzung.offen`. -/
+instance : Verfeinerbar Festsetzung := Verfeinerbar.flach Festsetzung.offen
+
+theorem wertung_id_monoton : Grundlagen.WertungSchnittstelle.Monoton (fun w : Wertung => w) := fun _ _ h => h
+
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 5 Abs 1, Schnittstelle:** Mit Antrag und einem Tarif über null ist `erhoehung5` in der Wertung monoton (entscheidet
+    man die offene Wertung, wird aus `offen` ein Spielraum, Entschiedenes bleibt) und exakt (offen genau dann, wenn die beiden
+    Entscheidungen verschiedene Spielräume ergeben). -/
+theorem erhoehung5_monoton_exakt (t : Nat) (ht : 0 < t) :
+    Monoton (erhoehung5 t true) ∧ Exakt (erhoehung5 t true) :=
+  flach_monoton_exakt Festsetzung.offen (fun w => w) (fun _ => .spielraum ⟨t, 2 * t⟩) (fun _ => .spielraum ⟨t, t⟩)
+    (fun w => by cases w <;> rfl) wertung_id_monoton exakt_wertung (fun _ _ _ => rfl) (fun _ _ _ => rfl)
+    (fun _ => by simp) (fun _ => by simp) (fun _ _ => by simp; omega)
+
+open Grundlagen.WertungSchnittstelle in
+/-- **§ 6 Abs 1, Schnittstelle:** Für einen Tarif ab 20 Cent ist `ermaessigung6` in beiden Wertungen monoton und exakt (die
+    Kleene-Konjunktion ist read-once). Bei 10 Cent wäre die aufgerundete Hälfte gleich dem Tarif, beide Ausgänge gleich. -/
+theorem ermaessigung6_monoton_exakt (t : Nat) (ht : 20 ≤ t) :
+    Monoton (fun p : Wertung × Wertung => ermaessigung6 t p.1 p.2) ∧
+    Exakt (fun p : Wertung × Wertung => ermaessigung6 t p.1 p.2) :=
+  flach_monoton_exakt Festsetzung.offen (fun p : Wertung × Wertung => Wertung.und p.1 p.2)
+    (fun _ => .spielraum ⟨vH 50 t, t⟩) (fun _ => .spielraum ⟨t, t⟩)
+    (fun _ => rfl) und_monoton und_exakt (fun _ _ _ => rfl) (fun _ _ _ => rfl)
+    (fun _ => by simp) (fun _ => by simp)
+    (fun _ _ => by simp [vH]; omega)
+
 /-- § 5 Abs 2 GKTG: Liegt die Amtshandlung in der Zeit von 18 Uhr bis 8 Uhr (Beginn in Minuten nach Mitternacht, 18 Uhr
     einschließlich, 8 Uhr ausschließlich; **Lesart**) oder an einem Samstag, Sonntag oder gesetzlichen Feiertag? -/
 def ungewoehnlicheZeit (beginnMinute : Nat) (samstagSonntagFeiertag : Bool) : Bool :=
   samstagSonntagFeiertag || decide (18 * 60 ≤ beginnMinute) || decide (beginnMinute < 8 * 60)
 
 /-- § 5 Abs 2 GKTG: Steht fest, dass die Gebühr um die Hälfte zu erhöhen ist? Die Zeit ist Tatsache, das Verlangen der Partei
-    auch; ob „gerechtfertigte Gründe“ vorlagen, ist eine Wertung. Feststehendes geht vor: außerhalb der Zeit `nein`, auf
-    Verlangen `ja`, sonst die Wertung. -/
+    auch; ob „gerechtfertigte Gründe“ vorlagen, ist eine Wertung. Feststehendes geht vor: außerhalb der Zeit *nein*, auf
+    Verlangen *ja*, sonst die Wertung. -/
 def erhoehungUmHaelfte (beginnMinute : Nat) (samstagSonntagFeiertag verlangen : Bool) (gerechtfertigt : Wertung) :
     Wertung :=
   if !ungewoehnlicheZeit beginnMinute samstagSonntagFeiertag then .nein
   else if verlangen then .ja
   else gerechtfertigt
 
-/-- Die um die Hälfte erhöhte Gebühr (§ 5 Abs 2, aufgerundet nach § 11). -/
+/-- Die um die Hälfte erhöhte Gebühr (§ 5 Abs 2, aufgerundet nach § 11) einer Amtshandlung, die allein vorgenommen wird. Im
+    Zug eines Verlassenschaftsverfahrens gilt stattdessen § 21: zur Gebühr nach § 13 kommt die Hälfte der Gebühr der
+    einzelnen Amtshandlung dazu (`zuschlag21`). -/
 def umHaelfteErhoeht (tarif : Nat) : Nat := vH 150 tarif
 
 /-- § 5 Abs 1 beidseitig: ohne Antrag der Tarif, mit Antrag und außergewöhnlicher Amtshandlung bis zum Doppelten, bei offener
@@ -345,6 +405,17 @@ theorem uhrzeit_grenzen :
     erhoehungUmHaelfte 1080 false false .offen = .offen ∧ umHaelfteErhoeht 280 = 420 := by decide
 
 /-! ## §§ 14 bis 22: einzelne Amtshandlungen -/
+
+/-- Die Gebühr „nach § 13“ als Grundlage der Hundertsätze und der Grenze des § 19: bei einem Hof (die Tätigkeit betrifft
+    hauptsächlich selbst bewirtschaftete land- oder forstwirtschaftliche Liegenschaften, Tatsache `hof`, Pflichtangabe) die
+    nach § 13 Abs 2, sonst nach Abs 1 (**Lesart**: „der sich nach § 13 ergebenden Gebühr“ umfasst Abs 2 als Ausnahme in § 13);
+    mit § 7 (bis 40 Euro keine Gebühr, Wert gleich Vermögen). -/
+def tarif13 (st : Stand) (hof : Bool) (b : Nat) : Nat :=
+  if entfaellt b b then 0 else if hof then gebuehr13Lw st b else gebuehr13 st b
+
+/-- Die Gebühr „nach dem § 14“: bei einem Hof 75 vH nach § 14 Abs 2, sonst Abs 1; mit § 7. -/
+def tarif14 (st : Stand) (hof : Bool) (b : Nat) : Nat :=
+  if entfaellt b b then 0 else if hof then gebuehr14Lw st b else gebuehr14 st b
 
 /-- Eine Amtshandlung, die der Notar allein (nicht als Teil der ganzen Durchführung nach § 13 Abs 1) vornimmt. -/
 inductive Einzelakt where
@@ -368,23 +439,29 @@ inductive Einzelakt where
   | sicherungAusland
   deriving DecidableEq, Repr
 
-/-- Die Gebühr eines Einzelakts bei der Bemessungsgrundlage `b` (§§ 14 bis 18, 22), je auf volle 10 Cent aufgerundet (§ 11).
-    Hundertsätze „der sich nach § 13 ergebenden Gebühr“ beziehen sich auf § 13 Abs 1 (Lesart, siehe Kopf). -/
-def einzelgebuehr (st : Stand) (b : Nat) : Einzelakt → Nat
-  | .todesfallaufnahme => gebuehr14 st b
-  | .sperre => 2 * gebuehr14 st b
-  | .bestaetigung => vH 30 (gebuehr14 st b)
-  | .sonstige => vH 30 (gebuehr13 st b)
-  | .inventar => vH 40 (gebuehr13 st b)
-  | .unterbleiben => vH 30 (gebuehr13 st b)
-  | .ueberlassungEinGlaeubiger => vH 30 (gebuehr13 st b)
-  | .pruefungRechnung => vH 15 (gebuehr13 st b)
-  | .sicherungAusland => vH 30 (gebuehr13 st b)
+/-- Die Gebühr eines Einzelakts bei der Bemessungsgrundlage *b* (§§ 14 bis 18, 22), je auf volle 10 Cent aufgerundet
+    (§ 11). -/
+def einzelgebuehr (st : Stand) (hof : Bool) (b : Nat) : Einzelakt → Nat
+  | .todesfallaufnahme => tarif14 st hof b
+  | .sperre => 2 * tarif14 st hof b
+  | .bestaetigung => vH 30 (tarif14 st hof b)
+  | .sonstige => vH 30 (tarif13 st hof b)
+  | .inventar => vH 40 (tarif13 st hof b)
+  | .unterbleiben => vH 30 (tarif13 st hof b)
+  | .ueberlassungEinGlaeubiger => vH 30 (tarif13 st hof b)
+  | .pruefungRechnung => vH 15 (tarif13 st hof b)
+  | .sicherungAusland => vH 30 (tarif13 st hof b)
 
 /-- Der Einzelakt ist ein Hundertsatz der Gebühr nach § 13 (§§ 17, 18, 22), nicht nach § 14. -/
 def nach13 : Einzelakt → Bool
   | .todesfallaufnahme | .sperre | .bestaetigung => false
   | _ => true
+
+/-- Der Einzelakt ist eine Amtshandlung der §§ 14 bis 17, also eine, die im Zuge des Verfahrens nach § 13 Abs 1 anfällt
+    (§ 19) und für die § 21 den Zuschlag bemisst. -/
+def nach14bis17 : Einzelakt → Bool
+  | .todesfallaufnahme | .sperre | .bestaetigung | .sonstige | .inventar => true
+  | _ => false
 
 theorem zehn_teilt_summe (rs : List Rahmen) (h : ∀ r ∈ rs, 10 ∣ r.betrag) (b : Nat) : 10 ∣ summe rs b := by
   induction rs with
@@ -404,6 +481,33 @@ theorem gebuehr13_zehn_cent (st : Stand) (b : Nat) : 10 ∣ gebuehr13 st b := by
     cases st <;> decide
   exact Nat.dvd_add (hs _) (zehn_teilt_summe _ hr _)
 
+/-- Ebenso jede Gebühr nach § 13 Abs 2. -/
+theorem gebuehr13Lw_zehn_cent (st : Stand) (b : Nat) : 10 ∣ gebuehr13Lw st b := by
+  have h13 := gebuehr13_zehn_cent st b
+  have ha : 10 ∣ (betraege13Lw st).abzug7 ∧ 10 ∣ (betraege13Lw st).abzug8 ∧ 10 ∣ (betraege13Lw st).abzug9 := by
+    cases st <;> decide
+  have hs : ∀ x, 10 ∣ sockel (betraege13Lw st).z1 (betraege13Lw st).z2 (betraege13Lw st).z3 x := by
+    intro x; unfold sockel
+    cases st <;> (split <;> (try split) <;> decide)
+  have hr : ∀ r ∈ rahmenBis4360 (betraege13Lw st).z4 (betraege13Lw st).z5 (betraege13Lw st).z6, 10 ∣ r.betrag := by
+    cases st <;> decide
+  unfold gebuehr13Lw
+  split
+  · exact Nat.dvd_add (hs _) (zehn_teilt_summe _ hr _)
+  · split
+    · exact Nat.dvd_sub h13 ha.1
+    · split
+      · exact Nat.dvd_sub h13 ha.2.1
+      · exact Nat.dvd_sub h13 ha.2.2
+
+theorem tarif13_zehn_cent (st : Stand) (hof : Bool) (b : Nat) : 10 ∣ tarif13 st hof b := by
+  unfold tarif13
+  split
+  · exact Nat.dvd_zero 10
+  · cases hof
+    · exact gebuehr13_zehn_cent st b
+    · exact gebuehr13Lw_zehn_cent st b
+
 theorem vH_le_bei_zehn {p t : Nat} (hp : p ≤ 100) (ht : 10 ∣ t) : vH p t ≤ t := by
   obtain ⟨k, rfl⟩ := ht
   unfold vH
@@ -416,8 +520,8 @@ theorem vH_le_bei_zehn {p t : Nat} (hp : p ≤ 100) (ht : 10 ∣ t) : vH p t ≤
 
 /-- Kein Spielraum des § 5 Abs 1 reicht über das Doppelte, und jeder beginnt beim Tarif; jeder Spielraum des § 6 endet beim
     Tarif und geht nicht unter die (aufgerundete) Hälfte. Für alle Tarife, die ein Vielfaches von 10 Cent sind (das sind alle
-    Gebühren nach § 13 Abs 1, `gebuehr13_zehn_cent`), und alle Wertungen. Für einen Tarif unter 10 Cent läge die aufgerundete
-    Hälfte über dem Tarif. -/
+    Gebühren nach § 13, `gebuehr13_zehn_cent`, `gebuehr13Lw_zehn_cent`), und alle Wertungen. Für einen Tarif unter 10 Cent
+    läge die aufgerundete Hälfte über dem Tarif. -/
 theorem spielraum_grenzen (t : Nat) (ht : 10 ∣ t) (a : Bool) (w w' : Wertung) :
     (∀ s, erhoehung5 t a w = .spielraum s → s.von = t ∧ s.bis ≤ 2 * t) ∧
     (∀ s, ermaessigung6 t w w' = .spielraum s → vH 50 t ≤ s.von ∧ s.bis = t) := by
@@ -430,82 +534,107 @@ theorem spielraum_grenzen (t : Nat) (ht : 10 ∣ t) (a : Bool) (w w' : Wertung) 
     unfold ermaessigung6 at h
     cases w <;> cases w' <;> simp [Wertung.und] at h <;> subst h <;> simp <;> omega
 
-/-- **Ein einzelner Teilakt nach §§ 17, 18 oder 22 kostet nie mehr als das ganze Verfahren nach § 13 Abs 1**, für jede
-    Bemessungsgrundlage und jeden Stand, trotz der Aufrundung auf 10 Cent. -/
-theorem teilakt_nie_teurer_als_verfahren (st : Stand) (b : Nat) (a : Einzelakt) (h : nach13 a = true) :
-    einzelgebuehr st b a ≤ gebuehr13 st b := by
-  have hz := gebuehr13_zehn_cent st b
+/-- **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren nach § 13**, für jede
+    Bemessungsgrundlage, jeden Stand, mit und ohne Hof, trotz der Aufrundung auf 10 Cent. -/
+theorem teilakt_nie_teurer_als_verfahren (st : Stand) (hof : Bool) (b : Nat) (a : Einzelakt) (h : nach13 a = true) :
+    einzelgebuehr st hof b a ≤ tarif13 st hof b := by
+  have hz := tarif13_zehn_cent st hof b
   cases a <;> simp [nach13] at h <;> simp only [einzelgebuehr] <;> exact vH_le_bei_zehn (by decide) hz
 
-/-- § 19 GKTG: Mehrere Amtshandlungen eines Notars im Verlassenschaftsverfahren kosten zusammen höchstens die Gebühr nach
-    § 13 für das ganze Verfahren (vorbehaltlich § 5, nicht modelliert). -/
-def gesamt (st : Stand) (b : Nat) (akte : List Einzelakt) : Nat :=
-  min ((akte.map (einzelgebuehr st b)).sum) (gebuehr13 st b)
+/-- § 19 GKTG: Mehrere Amtshandlungen der §§ 14 bis 17 eines Notars im Zuge des Verfahrens nach § 13 Abs 1 kosten zusammen
+    höchstens die Gebühr nach § 13 (vorbehaltlich § 5, nicht modelliert). Für Akte außerhalb der §§ 14 bis 17 (§§ 18, 22)
+    gilt § 19 nicht: `none`. -/
+def gesamt (st : Stand) (hof : Bool) (b : Nat) (akte : List Einzelakt) : Option Nat :=
+  if akte.all nach14bis17 then some (min ((akte.map (einzelgebuehr st hof b)).sum) (tarif13 st hof b)) else none
 
-/-- § 19, ausgewiesen: Die Summe ist durch die Gebühr nach § 13 begrenzt (folgt aus der Definition mit `min`). -/
-theorem gesamt_hoechstens_13 (st : Stand) (b : Nat) (akte : List Einzelakt) : gesamt st b akte ≤ gebuehr13 st b :=
-  Nat.min_le_right _ _
+/-- § 19, ausgewiesen: Wo § 19 gilt, ist die Summe durch die Gebühr nach § 13 begrenzt (folgt aus der Definition mit dem
+    Minimum). -/
+theorem gesamt_hoechstens_13 (st : Stand) (hof : Bool) (b g : Nat) (akte : List Einzelakt)
+    (h : gesamt st hof b akte = some g) : g ≤ tarif13 st hof b := by
+  unfold gesamt at h
+  split at h
+  · cases h; exact Nat.min_le_right _ _
+  · cases h
 
-/-- **§ 19 an einem Beispiel (2023, 250 000 Euro):** Todesfallaufnahme 975,10, Inventar 1 589,70, Erbantrittserklärung und
-    Vermögenserklärung je 1 192,30 Euro wären zusammen 4 949,40 Euro; § 19 begrenzt auf 3 974,20 Euro. Todesfallaufnahme
-    und Inventar allein bleiben darunter (2 564,80 Euro). -/
+/-- **§ 19 an einem Beispiel (2023, 250 000 Euro, kein Hof):** Todesfallaufnahme 975,10, Inventar 1 589,70,
+    Erbantrittserklärung und Vermögenserklärung je 1 192,30 Euro wären zusammen 4 949,40 Euro; § 19 begrenzt auf
+    3 974,20 Euro. Todesfallaufnahme und Inventar allein bleiben darunter (2 564,80 Euro). Mit einem Akt des § 18 ist § 19
+    nicht anwendbar. -/
 theorem paragraph19_beispiel :
     gebuehr13 .vo2023 25000000 = 397420 ∧
-    ([Einzelakt.todesfallaufnahme, .inventar, .sonstige, .sonstige].map (einzelgebuehr .vo2023 25000000)).sum = 494940 ∧
-    gesamt .vo2023 25000000 [.todesfallaufnahme, .inventar, .sonstige, .sonstige] = 397420 ∧
-    gesamt .vo2023 25000000 [.todesfallaufnahme, .inventar] = 256480 := by decide
+    ([Einzelakt.todesfallaufnahme, .inventar, .sonstige, .sonstige].map (einzelgebuehr .vo2023 false 25000000)).sum = 494940 ∧
+    gesamt .vo2023 false 25000000 [.todesfallaufnahme, .inventar, .sonstige, .sonstige] = some 397420 ∧
+    gesamt .vo2023 false 25000000 [.todesfallaufnahme, .inventar] = some 256480 ∧
+    gesamt .vo2023 false 25000000 [.todesfallaufnahme, .unterbleiben] = none := by decide
 
 /-- § 14 Abs 3 GKTG: Hat ein anderer Notar die Todesfallaufnahme errichtet, wird die Gebühr nach § 13 um die Gebühr der
-    Todesfallaufnahme im Regelfall (§ 14 Abs 1) gekürzt. -/
-def gekuerzt14Abs3 (st : Stand) (b : Nat) : Nat := gebuehr13 st b - gebuehr14 st b
+    Todesfallaufnahme „im Regelfall“ gekürzt (Lesart: die tarifmäßige nach § 14, ohne Erhöhung nach § 5). -/
+def gekuerzt14Abs3 (st : Stand) (hof : Bool) (b : Nat) : Nat := tarif13 st hof b - tarif14 st hof b
 
-/-- § 21 GKTG: Zuschlag für eine Amtshandlung zu ungewöhnlicher Zeit im Zug des Verfahrens: die Hälfte der Gebühr nach §§ 14
-    bis 17, als wäre sie allein vorgenommen worden (auf 10 Cent aufgerundet, § 11). -/
-def zuschlag21 (st : Stand) (b : Nat) (a : Einzelakt) : Nat := vH 50 (einzelgebuehr st b a)
+/-- § 21 GKTG: Zuschlag für eine Amtshandlung der §§ 14 bis 17 zu einer Zeit nach § 5 Abs 2 im Zug des Verfahrens: die Hälfte
+    der Gebühr, als wäre sie allein vorgenommen worden (auf 10 Cent aufgerundet, § 11). Für die Akte der §§ 18 und 22 gilt
+    § 21 nicht: `none`. Ob die Zeit und die Voraussetzungen des § 5 Abs 2 vorliegen, sagt `erhoehungUmHaelfte`. -/
+def zuschlag21 (st : Stand) (hof : Bool) (b : Nat) (a : Einzelakt) : Option Nat :=
+  if nach14bis17 a then some (vH 50 (einzelgebuehr st hof b a)) else none
 
-/-- § 14 Abs 3 und § 21 an einem Beispiel (2023, 250 000 Euro): Gekürzt um die Todesfallaufnahme bleiben 2 999,10 Euro; eine
-    Todesfallaufnahme am Samstag im Zug des Verfahrens bringt 487,60 Euro zur Gebühr nach § 13 dazu (die Hälfte von
-    975,10 Euro, aufgerundet). -/
+/-- § 14 Abs 3 und § 21 an einem Beispiel (2023, 250 000 Euro, kein Hof): Gekürzt um die Todesfallaufnahme bleiben
+    2 999,10 Euro; eine Todesfallaufnahme am Samstag im Zug des Verfahrens bringt 487,60 Euro zur Gebühr nach § 13 dazu (die
+    Hälfte von 975,10 Euro, aufgerundet). Für die Vorbereitung eines Beschlusses nach § 153 AußStrG (§ 18) gibt § 21 nichts. -/
 theorem kuerzung_zuschlag_beispiel :
-    gekuerzt14Abs3 .vo2023 25000000 = 299910 ∧ zuschlag21 .vo2023 25000000 .todesfallaufnahme = 48760 := by decide
+    gekuerzt14Abs3 .vo2023 false 25000000 = 299910 ∧ zuschlag21 .vo2023 false 25000000 .todesfallaufnahme = some 48760 ∧
+    zuschlag21 .vo2023 false 25000000 .unterbleiben = none := by decide
+
+/-- **Hof (§ 13 Abs 2, § 14 Abs 2, 2023, 250 000 Euro):** Die Gebühr nach § 13 Abs 2 ist 3 814,50 Euro, die Todesfallaufnahme
+    75 vH: 731,40 Euro (aufgerundet von 731,325 Euro); ein Inventar allein 1 525,80 Euro statt 1 589,70 Euro. -/
+theorem hof_beispiel :
+    tarif13 .vo2023 true 25000000 = 381450 ∧ tarif14 .vo2023 true 25000000 = 73140 ∧
+    einzelgebuehr .vo2023 true 25000000 .inventar = 152580 ∧ einzelgebuehr .vo2023 false 25000000 .inventar = 158970 := by
+  decide
 
 /-! ## § 18: Ein Gläubiger und die kleine Verlassenschaft -/
 
-/-- **Ein Gläubiger oder mehrere (2023, 20 000 Euro):** Die Überlassung an Zahlungs statt an mehrere Gläubiger gehört zu § 13
-    Abs 1 (1 394,30 Euro), an nur einen Gläubiger kostet sie 30 vH (418,30 Euro, aufgerundet von 418,29 Euro). -/
+/-- **Ein Gläubiger oder mehrere (2023, 20 000 Euro, kein Hof):** Die Überlassung an Zahlungs statt an mehrere Gläubiger gehört
+    zu § 13 Abs 1 (1 394,30 Euro), an nur einen Gläubiger kostet sie 30 vH (418,30 Euro, aufgerundet von 418,29 Euro). -/
 theorem ein_glaeubiger_beispiel :
-    gebuehr13 .vo2023 2000000 = 139430 ∧ einzelgebuehr .vo2023 2000000 .ueberlassungEinGlaeubiger = 41830 := by decide
+    gebuehr13 .vo2023 2000000 = 139430 ∧ einzelgebuehr .vo2023 false 2000000 .ueberlassungEinGlaeubiger = 41830 := by decide
 
-/-- Die Gebühr des Gerichtskommissärs bei Unterbleiben der Abhandlung (§ 18): 30 vH der Gebühr nach § 13 Abs 1, dazu die
+/-- Die Gebühr des Gerichtskommissärs bei Unterbleiben der Abhandlung (§ 18): 30 vH der Gebühr nach § 13, dazu die
     Todesfallaufnahme nach § 14, wenn der Beschluss nicht schon in ihrem Zuge vorbereitet werden kann. -/
-def gebuehrUnterbleiben (st : Stand) (b : Nat) (imZugeDerTodesfallaufnahme : Bool) : Nat :=
-  einzelgebuehr st b .unterbleiben + (if imZugeDerTodesfallaufnahme then 0 else gebuehr14 st b)
+def gebuehrUnterbleiben (st : Stand) (hof : Bool) (b : Nat) (imZugeDerTodesfallaufnahme : Bool) : Nat :=
+  einzelgebuehr st hof b .unterbleiben + (if imZugeDerTodesfallaufnahme then 0 else tarif14 st hof b)
 
-/-- **Kleine Verlassenschaft (§ 153 Abs 1 AußStrG mit § 18 GKTG, 2023):** Bei 4 800 Euro Aktiven unterbleibt die Abhandlung
-    (ohne Fortsetzungsantrag); der Gerichtskommissär bekommt 175,70 Euro (30 vH von 585,50 Euro, aufgerundet), mit gesonderter
-    Todesfallaufnahme 192 Euro. Bei 5 000,01 Euro unterbleibt sie nach der Wertgrenze nicht mehr (Erbfolge aus Testament,
-    keine Eintragung nötig, wie im Beispiel angenommen). -/
+/-- **Kleine Verlassenschaft (§ 153 Abs 1 AußStrG mit § 18 GKTG, 2023, kein Hof):** Bei 4 800 Euro Aktiven unterbleibt die
+    Abhandlung, wenn niemand die Fortsetzung beantragt (im Modell von § 153 Abs 1, dessen Klammerung offen ist; hier trifft
+    die Wertgrenze nach beiden Lesarten zu, Erbfolge aus Testament, keine Eintragung nötig). Der Gerichtskommissär bekommt
+    175,70 Euro (30 vH von 585,50 Euro, aufgerundet), mit gesonderter Todesfallaufnahme 192 Euro. Bei 5 000,01 Euro
+    unterbleibt sie nach der Wertgrenze nicht mehr; mit Fortsetzungsantrag auch bei 4 800 Euro nicht. -/
 theorem kleine_verlassenschaft :
     AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 480000 false false false = true ∧
+    AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibtStreng 480000 false false false = true ∧
     AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 500001 false false false = false ∧
-    gebuehrUnterbleiben .vo2023 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 480000 false = 19200 ∧
+    AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 480000 false false true = false ∧
+    gebuehrUnterbleiben .vo2023 false 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 false 480000 false = 19200 ∧
     gebuehr13 .vo2023 480000 = 58550 := by decide
 
 /-! ## § 12 Abs 1: Nachtragsabhandlung -/
 
 /-- § 12 Abs 1 GKTG: Gebühr der Nachtragsabhandlung nach § 183 Abs 1 und 2 AußStrG; Bemessungsgrundlage ist allein das neu
-    hervorgekommene Vermögen. -/
-def nachtrag (st : Stand) (neu : Nat) : Nat := gebuehr13 st neu
+    hervorgekommene Vermögen *neu*. § 7 Satz 2: Die Nachtragsabhandlung betrifft einen Teil der ganzen Verlassenschaft
+    (*alt* und *neu*); übersteigt diese 40 Euro, entfällt die Gebühr auch bei *neu* bis 40 Euro nicht (**Lesart**). -/
+def nachtrag (st : Stand) (hof : Bool) (alt neu : Nat) : Nat :=
+  if entfaellt neu (alt + neu) then 0 else if hof then gebuehr13Lw st neu else gebuehr13 st neu
 
 /-- Die „Differenzmethode“, die nach LG Klagenfurt RKL0000125 seit BGBl. I Nr. 111/2007 nicht mehr gedeckt ist: die Gebühr
-    für das ganze Vermögen minus die für das schon abgehandelte. Nur zum Vergleich. -/
+    für das ganze Vermögen minus die für das schon abgehandelte (§ 13 Abs 1). Nur zum Vergleich. -/
 def differenzmethode (st : Stand) (alt neu : Nat) : Nat := gebuehr13 st (alt + neu) - gebuehr13 st alt
 
-/-- **Gesetz und Differenzmethode gehen in beide Richtungen auseinander (2023):** 5 000 Euro neu nach 100 000 Euro: 585,50
-    Euro nach § 12 Abs 1, 55,40 Euro nach der Differenzmethode. 50 Euro neu nach 5 050 Euro: 17,10 Euro nach § 12 Abs 1,
-    202,10 Euro nach der Differenzmethode. Keine der beiden ist also immer die günstigere. -/
+/-- **Gesetz und Differenzmethode gehen in beide Richtungen auseinander (2023, kein Hof):** 5 000 Euro neu nach 100 000 Euro:
+    585,50 Euro nach § 12 Abs 1, 55,40 Euro nach der Differenzmethode. 50 Euro neu nach 5 050 Euro: 17,10 Euro nach § 12
+    Abs 1, 202,10 Euro nach der Differenzmethode. Keine der beiden ist also immer die günstigere. Mit § 7: 30 Euro neu nach
+    nichts kosten nichts, 30 Euro neu nach 100 000 Euro 17,10 Euro (Lesart zu § 7 Satz 2). -/
 theorem differenzmethode_beide_richtungen :
-    nachtrag .vo2023 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 ∧
-    nachtrag .vo2023 5000 = 1710 ∧ differenzmethode .vo2023 505000 5000 = 20210 := by decide
+    nachtrag .vo2023 false 10000000 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 ∧
+    nachtrag .vo2023 false 505000 5000 = 1710 ∧ differenzmethode .vo2023 505000 5000 = 20210 ∧
+    nachtrag .vo2023 false 0 3000 = 0 ∧ nachtrag .vo2023 false 10000000 3000 = 1710 := by decide
 
 end AustrianLawLean.GKTG.Amtshandlungen

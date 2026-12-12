@@ -17,17 +17,20 @@ namespace AustrianLawLean.Fragen.Notargebuehren
 open GKTG.Tarif in
 /-- **Frage:** Meine Mutter hat 100 000 Euro hinterlassen (Sparbuch und Wertpapiere, kein Hof, kein Unternehmen). Der Notar
     führt als Gerichtskommissär das ganze Verlassenschaftsverfahren durch. Kostet das mehr als 2 800 Euro? **Antwort:** Ja,
-    2 810,80 Euro nach § 13 Abs 1 GKTG (Beträge seit 1. 5. 2023), ohne Umsatzsteuer und Barauslagen. Vor Mai 2023 wären es
-    2 160,30 Euro gewesen. -/
+    2 810,80 Euro nach § 13 Abs 1 GKTG (Beträge für Amtshandlungen, die nach dem 30. 4. 2023 beendet werden), ohne Umsatzsteuer
+    und Barauslagen und ohne Erhöhung nach § 5. Wäre das Verfahren zwischen August 2010 und April 2023 beendet worden, wären
+    es 2 160,30 Euro gewesen. -/
 theorem frage_100000 :
     2800 * 100 < gebuehr13 .vo2023 10000000 ∧ gebuehr13 .vo2023 10000000 = 281080 ∧
     gebuehr13 .vo2010 10000000 = 216030 := by decide
 
 open GKTG.Tarif GKTG.Amtshandlungen in
-/-- **Frage:** Mein Vater hinterließ 20 000 Euro auf dem Konto und 50 000 Euro Schulden. Wird die Gebühr des Notars nach
-    dem Saldo berechnet, also null? **Antwort:** Nein. Nach § 3 Abs 1 GKTG wird vom Vermögen „ohne Abzug von Schulden“
-    ausgegangen; die Gebühr für das ganze Verfahren beträgt 1 394,30 Euro, als gäbe es keine Schulden. Nur bei besonderer
-    Härte kann das Gericht sie nach § 6 bis auf die Hälfte (697,20 Euro) herabsetzen; ob das zutrifft, ist eine Wertung. -/
+/-- **Frage:** Mein Vater hinterließ 20 000 Euro auf dem Konto und 50 000 Euro Schulden, kein Unternehmen. Der Notar führt
+    das ganze Verfahren durch. Wird seine Gebühr nach dem Saldo berechnet, also null? **Antwort:** Nein. Nach § 3 Abs 1 GKTG
+    wird vom Vermögen „ohne Abzug von Schulden“ ausgegangen; die Gebühr nach § 13 Abs 1 beträgt 1 394,30 Euro, als gäbe es
+    keine Schulden. Ist das Vermögen schwer belastet und wäre die Gebühr für einen Zahlungspflichtigen eine besondere Härte,
+    kann das Gericht sie nach § 6 für ihn bis auf die Hälfte herabsetzen (bei mir als einzigem Erben bis auf 697,20 Euro, die
+    aufgerundete Hälfte); ob das zutrifft, sind Wertungen. -/
 theorem frage_ueberschuldet :
     gebuehr13 .vo2023 (bemessungsgrundlage ⟨2000000, [], 5000000⟩) = 139430 ∧
     ermaessigung6 139430 .ja .ja = .spielraum ⟨69720, 139430⟩ := by decide
@@ -40,13 +43,14 @@ theorem frage_ein_cent :
     gebuehr13 .vo2023 509000 = 58550 ∧ gebuehr13 .vo2023 509001 = 78760 := by decide
 
 open GKTG.Amtshandlungen in
-/-- **Frage:** Nach dem Verlassenschaftsverfahren über 100 000 Euro taucht ein Sparbuch mit 5 000 Euro auf. Zahlen wir für
-    die Nachtragsabhandlung nur den Unterschied der Gebühr für 105 000 und 100 000 Euro, also 55,40 Euro? **Antwort:** Nein.
-    Bemessungsgrundlage ist nach § 12 Abs 1 GKTG allein das neu hervorgekommene Vermögen: 585,50 Euro. Die
-    „Differenzmethode“ ist nach dem LG Klagenfurt (RKL0000125) seit 2008 nicht mehr gedeckt; eine Entscheidung des OGH dazu
-    ist nicht bekannt. -/
+/-- **Frage:** Nach dem Verlassenschaftsverfahren über 100 000 Euro taucht ein Sparbuch mit 5 000 Euro auf, das niemand
+    kannte; den Notar trifft kein Verschulden, kein Hof. Zahlen wir für die Nachtragsabhandlung nur den Unterschied der
+    Gebühr für 105 000 und 100 000 Euro, also 55,40 Euro? **Antwort:** Nein. Bemessungsgrundlage ist nach § 12 Abs 1 GKTG
+    allein das neu hervorgekommene Vermögen: 585,50 Euro. Die „Differenzmethode“ ist nach dem LG Klagenfurt (RKL0000125)
+    seit 2008 nicht mehr gedeckt; eine Entscheidung des OGH dazu ist nicht bekannt. Hätte der Notar das Sparbuch übersehen
+    müssen, dürften dem Erben nach dem LG Eisenstadt (RES0000064, zu einer Liegenschaft) keine Mehrkosten entstehen. -/
 theorem frage_nachtrag :
-    nachtrag .vo2023 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 := by decide
+    nachtrag .vo2023 false 10000000 500000 = 58550 ∧ differenzmethode .vo2023 10000000 500000 = 5540 := by decide
 
 open GKTG.Amtshandlungen in
 /-- **Frage:** Meine Tante hinterließ nur 4 800 Euro auf einem Konto, ein Testament setzt mich als Erben ein, ins Grundbuch
@@ -56,12 +60,14 @@ open GKTG.Amtshandlungen in
     ist. -/
 theorem frage_kleine_verlassenschaft :
     AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 480000 false false false = true ∧
-    gebuehrUnterbleiben .vo2023 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 480000 false = 19200 := by decide
+    gebuehrUnterbleiben .vo2023 false 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 false 480000 false = 19200 := by decide
 
 open GKTG.Tarif in
-/-- **Frage:** Kann die Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG je über 30 300 Euro steigen,
-    wie groß das Vermögen auch ist? **Antwort:** Nein. Sie steigt nur bis zu einer Bemessungsgrundlage von 3 633 640 Euro
-    und beträgt höchstens 30 275,20 Euro (vorbehaltlich einer Erhöhung nach § 5 GKTG bis zum Doppelten). -/
+/-- **Frage:** Kann die tarifmäßige Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG (Beträge seit
+    1. 5. 2023) je über 30 300 Euro steigen, wie groß das Vermögen auch ist? **Antwort:** Nein, höchstens 30 275,20 Euro,
+    erreicht schon über 3 627 590 Euro (die Höchstgrenze der Bemessungsgrundlage liegt bei 3 633 640 Euro). Das gilt für den
+    Tarif: Bei einer ungewöhnlich aufwendigen Amtshandlung kann das Gericht die Gebühr auf Antrag des Notars nach § 5 Abs 1
+    bis zum Doppelten erhöhen, und zu ungewöhnlichen Zeiten kommen Zuschläge nach § 5 Abs 2 und § 21 dazu. -/
 theorem frage_hoechstgebuehr (b : Nat) : gebuehr13 .vo2023 b ≤ 3027520 := by
   have h := gebuehr13_monoton .vo2023 (Nat.le_max_left b obergrenze13)
   rw [gebuehr13_ab_obergrenze .vo2023 (Nat.le_max_right b obergrenze13)] at h
