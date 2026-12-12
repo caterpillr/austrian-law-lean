@@ -1433,3 +1433,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.Faelle.Verlassenschaftsgebuehr
+import AustrianLawLean.Fragen.Notargebuehren
+import AustrianLawLean.GKTG.Amtshandlungen
+import AustrianLawLean.GKTG.Tarif

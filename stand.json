@@ -50500,6 +50500,292 @@
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
       ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40097936",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40095049",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12028902",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12028903",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40021698",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12028907",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40021699",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40095055",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "12a",
+      "dokumentnummer": "NOR40023531",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40173196",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ],
+      "historisch": [
+        "NOR12039986"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40173197",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean",
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12028912",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40173198",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40095063",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40173199",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40095067",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40095070",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40173200",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40095072",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG",
+      "gesetzesnummer": "10002206",
+      "art": "Art",
+      "nummer": "96",
+      "dokumentnummer": "NOR40021703",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ],
+      "notiz": "Art. 96 Z 20 BGBl. I Nr. 98/2001 (Stichtag der Eurobeträge)"
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260874",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260875",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2010",
+      "gesetzesnummer": "20012553",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260876",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260882",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260883",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "GKTG-Zuschlag 2023",
+      "gesetzesnummer": "20012555",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260884",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean"
+      ],
+      "notiz": "Anlage im RIS nur als PDF; Beträge aus den Anmerkungen zu §§ 13, 14 GKTG"
+    },
+    {
+      "kurz": "GGG",
+      "gesetzesnummer": "10002667",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40173177",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40204948",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -61992,6 +62278,31 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Begutachtung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GKTG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GKTG §12 Abs1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GKTG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GKTG/Tarif.lean",
+        "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
     }
   ],
