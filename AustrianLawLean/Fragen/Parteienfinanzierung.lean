@@ -46,8 +46,8 @@ theorem frage_spendergrenze_nachrechnen :
 
 open PartG.Valorisierung in
 /-- **Frage:** Stimmt die für 2023 verlautbarte Spendenobergrenze je Partei (860 970 Euro) mit der Rechnung des Gesetzes überein?
-    **Antwort:** Offen: Aus dem verlautbarten Betrag 2022 (793 520,91 Euro) und 8,5 % gibt die Rechnung in der Lesart von `fortschreiben` 860 975 Euro, verlautbart sind 860 970 Euro, also 5 Euro weniger.
-    Ob die Verlautbarung anders gerundet oder von einem anderen Ausgangswert gerechnet hat, geht aus ihr nicht hervor; für 2024 bis 2026 stimmen alle Beträge mit der Rechnung überein. -/
+    **Antwort:** Nein, um 5 Euro nicht: Aus dem verlautbarten Betrag 2022 (793 520,91 Euro) und 8,5 % gibt die Rechnung in der Lesart von `fortschreiben` 860 975 Euro, verlautbart sind 860 970 Euro, also 5 Euro weniger.
+    Ob die Verlautbarung anders gerundet oder von einem anderen Ausgangswert gerechnet hat (der Index ist nur auf eine Dezimalstelle verlautbart), geht aus ihr nicht hervor; für 2026 stimmt jeder Betrag mit der Rechnung überein (`fortgeschrieben`). -/
 theorem frage_spendenobergrenze_2023 :
     fortschreiben betraege2022.spendenGesamt 1085 = 86097500 ∧ betraege2023.spendenGesamt = 86097000 ∧
     fortgeschrieben betraege2025 1035 = betraege2026 := by
