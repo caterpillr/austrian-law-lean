@@ -67,7 +67,7 @@ theorem frage_schulversuch_dauer :
 
 open SchOG.Mindestzahlen SchOG.MindestzahlenAllaussagen in
 /-- **Frage:** In unserer Klasse mit 22 Kindern soll der Unterricht mit der Betreuung verschränkt werden. Alle Kinder sind für die ganze Woche angemeldet, die Lehrer stimmen zu. Von wie vielen Kindern müssen die Erziehungsberechtigten mindestens zustimmen, und genügen 14?
-    **Antwort:** Mindestens 15 (Erziehungsberechtigte von 15 der 22 Kinder); 14 genügen nicht: Erforderlich ist die Zustimmung der Erziehungsberechtigten von mindestens zwei Dritteln der betroffenen Schüler (§ 8d Abs 1 Satz 3 SchOG); zwei Drittel von 22 sind 14,67, also ist 15 die kleinste genügende Zahl. Allgemein ist es für jede Klassengröße `(2 · Schüler + 2) / 3` (ganzzahlig, Rest abgeschnitten; Satz `zweiDrittel_scharf`); zwei Drittel sind immer auch die absolute Mehrheit. Auch die Lehrer brauchen zwei Drittel, und alle Kinder müssen für die ganze Woche angemeldet sein. -/
+    **Antwort:** Mindestens 15 (Erziehungsberechtigte von 15 der 22 Kinder); 14 genügen nicht: Erforderlich ist die Zustimmung der Erziehungsberechtigten von mindestens zwei Dritteln der betroffenen Schüler (§ 8d Abs 1 Satz 3 SchOG); zwei Drittel von 22 sind 14,67, also ist 15 die kleinste genügende Zahl. Allgemein ist es für jede Klasse mit mindestens einem Schüler `(2 · Schüler + 2) / 3` (ganzzahlig, Rest abgeschnitten; Satz `zweiDrittel_scharf`); zwei Drittel sind immer auch die absolute Mehrheit. Auch die Lehrer brauchen zwei Drittel, und alle Kinder müssen für die ganze Woche angemeldet sein. -/
 theorem frage_verschraenkt_zustimmung :
     zweiDrittel 15 22 = true ∧ zweiDrittel 14 22 = false ∧ (2 * 22 + 2) / 3 = 15 ∧
     verschraenktZulaessig true 15 22 6 9 = true := by
@@ -75,7 +75,7 @@ theorem frage_verschraenkt_zustimmung :
 
 open SchOG.Mindestzahlen SchOG.MindestzahlenAllaussagen in
 /-- **Frage:** Unsere Schule hat das Sprachförderkonzept für das Schuljahr 2027/28 am 5. April 2027 bei der Bildungsdirektion abgegeben. Ist das noch rechtzeitig, wie 2026?
-    **Antwort:** Nein: Für das Schuljahr 2027/28 gilt die Regel des § 8h Abs 3b SchOG, das Konzept ist bis spätestens 31. März 2027 zur Kenntnis zu bringen. Die längere Frist bis 15. April gilt nur für das Schuljahr 2026/27 (§ 130e SchOG); für jedes Jahr ab 2027 ist jeder Eingang im April oder später zu spät (Modell, Zählweise der Tage nicht geregelt). Der 31. März 2027 selbst wäre noch rechtzeitig. -/
+    **Antwort:** Nein: Für das Schuljahr 2027/28 gilt die Regel des § 8h Abs 3b SchOG, das Konzept ist bis spätestens 31. März 2027 zur Kenntnis zu bringen. Die längere Frist bis 15. April gilt nur für das Schuljahr 2026/27 (§ 130e SchOG); für jedes Jahr ab 2027 ist jeder Eingang im April des Jahres, in dem das Schuljahr beginnt, oder später zu spät (Modell, Zählweise der Tage nicht geregelt). Der 31. März 2027 selbst wäre noch rechtzeitig. -/
 theorem frage_konzept_frist :
     konzeptRechtzeitig 2027 ⟨2027, 4, 5⟩ = some false ∧ konzeptRechtzeitig 2027 ⟨2027, 3, 31⟩ = some true ∧
     konzeptRechtzeitig 2026 ⟨2026, 4, 5⟩ = some true := by

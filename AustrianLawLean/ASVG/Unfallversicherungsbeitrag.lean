@@ -48,7 +48,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
   Einkünften und Beitragsgrundlage; 155,40 Euro im Jahr. Er ist vom Versicherten zur Gänze zu tragen. Der Betrag 2027 ist der mit der
   Aufwertungszahl 2027 vervielfachte (`selbstaendig2027`, Parameter, nicht kundgemacht).
 * **Dienstnehmer: Der Dienstgeber zahlt 1,1 Prozent der Beitragsgrundlage, im Modell höchstens 76,23 Euro im Monat
-  (laufendes Entgelt, ohne Sonderzahlung; `dienstgeber_hoechst`):** 1,1 Prozent von 6 930 Euro, der Höchstbeitragsgrundlage eines Monats (2026). Der feste Betrag der Selbständigen
+  (laufendes Entgelt, ohne Sonderzahlung; `dienstgeber_monat_hoechstens`):** 1,1 Prozent von 6 930 Euro, der Höchstbeitragsgrundlage eines Monats (2026). Der feste Betrag der Selbständigen
   (12,95 Euro) ist kleiner als der Höchstbeitrag des Dienstgebers (`selbstaendig_kleiner`); ab einer Beitragsgrundlage von
   1 177,28 Euro zahlt der Dienstgeber mindestens so viel (`dienstgeber_ab`).
 * **Teiljahr (`selbstaendig_teiljahr`):** Wer nicht das ganze Jahr teilversichert ist, zahlt den Betrag je Versicherungsmonat; sieben
@@ -78,7 +78,7 @@ kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annah
   rechnet nur das laufende Entgelt; „höchstens 76,23 Euro im Monat“ gilt daher nur ohne Sonderzahlung im Monat.
 * **§ 51 Abs 6 ASVG:** Für Lehrlinge und für Personen ab 60 trägt den Unfallversicherungsbeitrag die Unfallversicherung
   selbst, nicht der Dienstgeber; `dienstgeber` gilt für die übrigen Dienstnehmer. Das Modell kennt diese Ausnahme nicht.
-* § 108a Abs 1 ASVG: Die Aufwertungszahl darf 1 nicht unterschreiten; die Sätze mit `1000 ≤ az` folgen daraus.
+* § 108a Abs 1 ASVG (NOR40114513): „Die Aufwertungszahl ist auf drei Dezimalstellen zu runden; sie darf den Wert 1 nicht unterschreiten.“ Daher gelten die Sätze mit `1000 ≤ az` im Rahmen des Gesetzes.
 * Der Beginn und das Ende der Teilversicherung, das Ruhen der Gewerbeberechtigung.
 
 Keine Rechtsauskunft. Siehe README.

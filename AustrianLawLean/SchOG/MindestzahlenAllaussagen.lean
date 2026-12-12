@@ -30,7 +30,7 @@ Das Ausgangsmodul prüft die Grenzen an einzelnen Zahlen (`zweidrittel_grenze` f
 
 Jeder Satz ist eine Aussage über das Modell (Lesart und Annahmen wie im Kopf von `AustrianLawLean.SchOG.Mindestzahlen`); die
 Sätze über die Kennzeichnung (`…_gdw`) sind als „ausgewiesen“ gemeint: sie entfalten die Definition, tragen aber die
-allgemeinen Folgerungen (Monotonie, scharfe Grenze, Bereiche), die daneben stehen. Kein Satz ist ein Rechtsprechungssatz; die Lesarten und Annahmen des Ausgangsmoduls (Annahmen 1, 2, 4) gelten unverändert; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen nicht.
+allgemeinen Folgerungen (Monotonie, scharfe Grenze, Bereiche), die daneben stehen. Kein Satz ist ein Rechtsprechungssatz; die Lesarten und Annahmen des Ausgangsmoduls (Annahmen 1 bis 4) gelten unverändert; Rechtsprechung gibt es nach dem Kopf des Ausgangsmoduls zu diesen Zahlen nicht.
 
 ## Befunde
 

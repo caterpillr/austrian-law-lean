@@ -60,7 +60,7 @@ VfGH am 30. September 2002 (G 71/01 ua) behandelt; das Modell nimmt die geltende
   von Jänner auf Februar 2027 um 0,00106 Euro je Stück (Annahme: gleicher Durchschnittspreis).
 
 **Lesart (Abs 5 und 7):** Die Schwellen nehmen an, dass Abs 7 Z 1 die Untergrenze des Abs 5 Satz 1 ersetzt („Abweichend von Abs. 5“); würde Abs 5 (95 % der
-Spanne beim Durchschnittspreis, etwa 0,0378 Euro) daneben gelten, lägen die Schwellen höher. Das Modell rechnet Steuer und Lieferung im selben Monat `k`.
+Spanne beim Durchschnittspreis, etwa 0,0377 Euro) daneben gelten, lägen die Schwellen höher. Das Modell rechnet Steuer und Lieferung im selben Monat `k`.
 
 **Annahme:** Nettopreis ist der Kleinverkaufspreis je Stück abzüglich Tabaksteuer je Stück (aus `zigaretteStueckU`, einschließlich
 Mindeststeuer) und Umsatzsteuer, die im Kleinverkaufspreis enthalten ist (20 % vom Nettobetrag, also 1/6 des Bruttopreises). Der
@@ -166,7 +166,7 @@ Die obigen Definitionen nehmen die Tabaksteuer je Stück als Eingabe. Die folgen
 je Stück, `kvp`) und gewichteter Durchschnittspreis (`avg`) ergeben die Tabaksteuer nach `AustrianLawLean.TabStG.Steuer.zigaretteStueckU` und daraus die Handelsspanne.
 Das ist eine **Lesart** (Annahmen: Zigaretten der Normallänge bis 80 mm, damit entfällt der Zuschlag des § 4 Abs 2 TabStG; die Tabaksteuer je Stück
 ist die des Moduls `TabStG.Steuer`; der Durchschnittspreis ist eine Eingabe). § 38 TabMG selbst nennt nur die Berechnungsbasis „Kleinverkaufspreis […] abzüglich der
-Tabaksteuer und der Umsatzsteuer“ (Abs 2). Die Sätze fügen den bestehenden Definitionen nichts an; sie sind neue Aussagen über sie. -/
+Tabaksteuer und der Umsatzsteuer“ (Abs 2). Keine bestehende Definition ändert sich (neu ist nur `spanneAusKvp`); die Sätze sind neue Aussagen über sie. -/
 
 /-- Die Handelsspanne je Zigarette der Normallänge in Sechzigtausendsteln von `u` (Lesart, siehe Abschnittskopf): Tabaksteuer je Stück aus
     `TabStG.Steuer.zigaretteStueckU` für den Kleinverkaufspreis `kvp` (Zehntausendstel Euro je Stück, also `kvp * 1000` in `u`), dann § 38 Abs 3, 4 und 7 Z 1
@@ -283,7 +283,7 @@ theorem spanne_fachgeschaeft_ge_verkaufsstelle (k kvpU steuerU : Nat) (sF sV : I
   by_cases a1 : k < 202602 <;> by_cases a2 : k < 202702 <;> by_cases a3 : k < 202802 <;>
     simp [a1, a2, a3] at hF hV <;> omega
 
-/-- Ein höherer Kleinverkaufspreis macht die Handelsspanne je Zigarette nie niedriger, wenn die Tabaksteuer mit dem Preis wächst (Lesart, Annahmen im Abschnittskopf). Die Tabaksteuer wächst um 32 Prozent des Mehrpreises, der Nettopreis (5/6 des Mehrpreises, abzüglich der Steuer) um gut 51 Prozent davon. Auch an der Stelle, an der die Mindeststeuer in die Normalsteuer übergeht, gibt es keinen Rücksprung. -/
+/-- Ein höherer Kleinverkaufspreis macht die Handelsspanne je Zigarette nie niedriger (für jedes Paar von Preisen; Lesart, Annahmen im Abschnittskopf). Die Tabaksteuer wächst um höchstens 32 Prozent des Mehrpreises, der Nettopreis (5/6 des Mehrpreises, abzüglich der Steuer) um mindestens gut 51 Prozent davon. Auch an der Stelle, an der die Mindeststeuer in die Normalsteuer übergeht, gibt es keinen Rücksprung. -/
 theorem spanne_monoton_kvp (b : Betrieb) (k kvp1 kvp2 avg : Nat) (s1 s2 : Int) (h : kvp1 ≤ kvp2)
     (h1 : spanneAusKvp b k kvp1 avg = some s1) (h2 : spanneAusKvp b k kvp2 avg = some s2) : s1 ≤ s2 := by
   unfold spanneAusKvp at h1 h2
