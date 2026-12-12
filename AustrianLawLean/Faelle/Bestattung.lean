@@ -12,7 +12,7 @@ Todesbescheinigung aus. In einer schriftlichen letztwilligen Verfügung hat die 
 gewünscht und festgelegt, dass die Urne bei ihrem Lebensgefährten in der Wohnung bleiben darf. Der Sohn möchte eine
 Erdbestattung. Ein Bestattungsunternehmen hat den Kindern (als der Familie) die Anzeige des Todesfalls zugesagt. Der Lebensgefährte fragt,
 wer anzeigen und die Bestattung veranlassen muss, bis wann das geschehen muss, wer die Bestattungsart bestimmt und ob
-er die Urne in der Mietwohnung behalten darf. Die Hausverwaltung hat dem schriftlich noch nicht zugestimmt.
+er die Urne in der Mietwohnung behalten darf. Die Hausverwaltung hat dem schriftlich noch nicht zugestimmt. Der Sohn ist mit der Urne in der Wohnung nicht einverstanden.
 
 ## Was der Fall zeigt
 
@@ -26,8 +26,7 @@ er die Urne in der Mietwohnung behalten darf. Die Hausverwaltung hat dem schrift
 * **Bestattungsart:** Der Wunsch der Verstorbenen geht dem des Sohnes vor (`art`, § 28 Abs 2).
 * **Urne in der Wohnung:** Ohne die schriftliche Zustimmung der Eigentümer (Hausverwaltung für die Liegenschaft) ist
   der Antrag nicht bewilligungsfähig; mit ihr, unter den angenommenen Wertungen (kein Verstoß gegen Anstand, kein Urnenhain)
-  schon (`urne`, § 25a Abs 1). Ausgefolgt wird die Urne dem Lebensgefährten aber auch dann erst nach Bewilligung (`ausfolgung`,
-  § 30 Abs 7).
+  schon (`urne`, § 25a Abs 1). Ausgefolgt wird die Urne dem Lebensgefährten als Privatperson nur mit Bewilligung (`ausfolgung`, § 30 Abs 7).
 
 ## Verwendete Normen
 
@@ -77,17 +76,18 @@ theorem art :
     Bestattung.massgeblich ⟨false, false, some .feuerbestattung, .erdbestattung⟩ = .verfuegung .feuerbestattung := by decide
 
 /-- § 25a Abs 1: Der Antrag des Lebensgefährten auf Aufbewahrung der Urne: Zustimmung der Verstorbenen schriftlich
-    vorhanden, Urne plombiert; Anstand und Urnenhain im Fall als nicht gegeben angenommen. Ohne Zustimmung der Eigentümer
+    vorhanden (sie trägt Z 2 allein, obwohl der Sohn nicht zustimmt), Urne plombiert; Anstand und Urnenhain im Fall als nicht gegeben angenommen. Ohne Zustimmung der Eigentümer
     „nein“, mit ihr „ja“. -/
 theorem urne :
-    Urne.bewilligungsfaehig ⟨false, true, ⟨.nichtVorhanden, .nichtVorhanden, .nichtVorhanden⟩, .nein, true, .nein⟩ = .nein ∧
-    Urne.bewilligungsfaehig ⟨true, true, ⟨.nichtVorhanden, .nichtVorhanden, .nichtVorhanden⟩, .nein, true, .nein⟩ = .ja := by
+    Urne.bewilligungsfaehig ⟨false, true, ⟨.nichtVorhanden, .nichtZugestimmt, .nichtVorhanden⟩, .nein, true, .nein⟩ = .nein ∧
+    Urne.bewilligungsfaehig ⟨true, true, ⟨.nichtVorhanden, .nichtZugestimmt, .nichtVorhanden⟩, .nein, true, .nein⟩ = .ja := by
   decide
 
 /-- § 30 Abs 7: Der Lebensgefährte als Privatperson ohne Bewilligung bekommt die Urne nicht ausgefolgt, mit Bewilligung
     nach § 25a schon. -/
 theorem ausfolgung :
-    Urne.urneAusfolgungErlaubt .privatpersonOhneBewilligung = false ∧ Urne.urneAusfolgungErlaubt .personMitBewilligung = true := by
+    Urne.urneAbgabeErlaubt .allgemein .ausfolgen .privatpersonOhneBewilligung = false ∧
+    Urne.urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .personMitBewilligung = true := by
   decide
 
 end AustrianLawLean.Faelle.Bestattung

@@ -163,9 +163,11 @@ def uebertragungMoeglich (alleinBerechtigt : Bool) (empfaenger : Verhaeltnis) : 
 theorem lebensgefaehrte_unterschied :
     naherAngehoeriger .lebensgefaehrte = false ∧ uebertragungsempfaenger .lebensgefaehrte = true := by decide
 
-/-- Enkelkinder gehören zu beiden Kreisen (als Verwandte in gerader Linie und als genannte Empfänger). -/
-theorem enkelkind_in_beiden : naherAngehoeriger .enkelkind = true ∧ uebertragungsempfaenger .enkelkind = true := by
-  decide
+/-- Enkelkinder und Geschwister gehören zu beiden Kreisen (Enkelkinder als Verwandte in gerader Linie und als genannte
+    Empfänger, Geschwister als genannte Gruppe in beiden Bestimmungen). -/
+theorem enkelkind_in_beiden :
+    naherAngehoeriger .enkelkind = true ∧ uebertragungsempfaenger .enkelkind = true ∧
+    naherAngehoeriger .geschwister = true ∧ uebertragungsempfaenger .geschwister = true := by decide
 
 /-- Der andere Verwandte in gerader Linie (etwa eine Großmutter) ist naher Angehöriger, aber kein Empfänger nach § 27
     Abs 3 (der Wortlaut nennt nur Elternteil, Kind und Enkelkind). -/
