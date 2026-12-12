@@ -47,8 +47,8 @@ Keine aus Rechtsprechung oder Materialien belegt.
 * **Selbständige zahlen 12,95 Euro im Monat Unfallversicherung (`selbstaendig_2026`):** ein fester Betrag, unabhängig von
   Einkünften und Beitragsgrundlage; 155,40 Euro im Jahr. Er ist vom Versicherten zur Gänze zu tragen. Der Betrag 2027 ist der mit der
   Aufwertungszahl 2027 vervielfachte (`selbstaendig2027`, Parameter, nicht kundgemacht).
-* **Dienstnehmer: Der Dienstgeber zahlt 1,1 Prozent der Beitragsgrundlage, höchstens 76,23 Euro im Monat
-  (`dienstgeber_hoechst`):** 1,1 Prozent von 6 930 Euro, der Höchstbeitragsgrundlage eines Monats (2026). Der feste Betrag der Selbständigen
+* **Dienstnehmer: Der Dienstgeber zahlt 1,1 Prozent der Beitragsgrundlage, im Modell höchstens 76,23 Euro im Monat
+  (laufendes Entgelt, ohne Sonderzahlung; `dienstgeber_hoechst`):** 1,1 Prozent von 6 930 Euro, der Höchstbeitragsgrundlage eines Monats (2026). Der feste Betrag der Selbständigen
   (12,95 Euro) ist kleiner als der Höchstbeitrag des Dienstgebers (`selbstaendig_kleiner`); ab einer Beitragsgrundlage von
   1 177,28 Euro zahlt der Dienstgeber mindestens so viel (`dienstgeber_ab`).
 * **Teiljahr (`selbstaendig_teiljahr`):** Wer nicht das ganze Jahr teilversichert ist, zahlt den Betrag je Versicherungsmonat; sieben
@@ -57,7 +57,7 @@ Keine aus Rechtsprechung oder Materialien belegt.
   der beruflichen Vertretungen und Personen nach lit j; getragen von dem in Abs 3 Genannten.
 * **Für jede Beitragsgrundlage (Vertiefung, Allaussagen):** Der Dienstgeberbeitrag steigt nie ab
   (`dienstgeber_monoton`) und erreicht den Betrag der Selbständigen genau ab 1 177,28 Euro
-  (`dienstgeber_mindestens_selbstaendig_gdw`); bei jedem laufenden Entgelt eines Monats beträgt er höchstens 76,23 Euro,
+  (`dienstgeber_mindestens_selbstaendig_gdw`); bei jedem laufenden Entgelt eines Monats (ohne Sonderzahlungen, § 54 ASVG nicht modelliert) beträgt er höchstens 76,23 Euro,
   und genau dann 76,23 Euro, wenn das Entgelt mindestens 6 930 Euro beträgt (`dienstgeber_monat_hoechstens`). Der Betrag
   der Selbständigen 2027 ist genau bei der Aufwertungszahl 1,000 gleich dem von 2026 (`selbstaendig2027_gleich_gdw`),
   wächst je Tausendstel um höchstens 2 Cent (`selbstaendig2027_schritt`); ein Jahr kostet mit höchstens zwölf Monaten
@@ -74,6 +74,11 @@ kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annah
 * Abs 2 und 2a (Satzung des Unfallversicherungsträgers), Abs 5 und 6 (Beiträge aus Mitteln des Familienlastenausgleichsfonds und
   des Bundes für andere Teilversicherte, Pauschbetrag 33 839,36 Euro 2026), Abs 4 (Fälligkeit, Verzugszinsen), die weiteren
   Teilversicherten des § 8.
+* **Sonderzahlungen (§ 54 ASVG):** Auf sie fällt ein Sonderbeitrag zur Unfallversicherung an (jährlich gedeckelt). Das Modell
+  rechnet nur das laufende Entgelt; „höchstens 76,23 Euro im Monat“ gilt daher nur ohne Sonderzahlung im Monat.
+* **§ 51 Abs 6 ASVG:** Für Lehrlinge und für Personen ab 60 trägt den Unfallversicherungsbeitrag die Unfallversicherung
+  selbst, nicht der Dienstgeber; `dienstgeber` gilt für die übrigen Dienstnehmer. Das Modell kennt diese Ausnahme nicht.
+* § 108a Abs 1 ASVG: Die Aufwertungszahl darf 1 nicht unterschreiten; die Sätze mit `1000 ≤ az` folgen daraus.
 * Der Beginn und das Ende der Teilversicherung, das Ruhen der Gewerbeberechtigung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -180,8 +185,8 @@ theorem dienstgeber_mindestens_selbstaendig_gdw (bgl : Nat) :
   simp only [dienstgeber, ASVG.Beitragsgrundlage.beitrag, ASVG.Beitragsgrundlage.uv, selbstaendig2026]
   omega
 
-/-- Allaussage: Bei jedem laufenden Entgelt eines vollen Kalendermonats zahlt der Dienstgeber im Modell höchstens
-    76,23 Euro Unfallversicherung (2026), und genau dann 76,23 Euro, wenn das laufende Entgelt mindestens 6 930 Euro
+/-- Allaussage: Bei jedem laufenden Entgelt eines vollen Kalendermonats zahlt der Dienstgeber im Modell (ohne
+    Sonderbeitrag auf Sonderzahlungen, § 54 ASVG; abgerundet, Annahme 3) höchstens 76,23 Euro Unfallversicherung (2026), und genau dann 76,23 Euro, wenn das laufende Entgelt mindestens 6 930 Euro
     beträgt (Höchstbeitragsgrundlage). -/
 theorem dienstgeber_monat_hoechstens (e : ASVG.Beitragsgrundlage.Entgelt) :
     dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026 e) ≤ 7623 ∧
@@ -221,10 +226,11 @@ theorem selbstaendig2027_gleich_gdw (az : Nat) :
 
 /-- Beispiel (Anwendung von `selbstaendig2027_gleich_gdw`): Bei 1,000 bleibt es bei 12,95 Euro, bei 1,001 sind es 12,96 Euro,
     bei 0,999 (Abwertung, kein Fall des Gesetzes) 12,94 Euro. -/
-example : selbstaendig2027 1000 = 1295 ∧ selbstaendig2027 1001 = 1296 ∧ selbstaendig2027 999 = 1294 := by
+example : selbstaendig2027 1000 = 1295 ∧ selbstaendig2027 1001 = 1296 ∧ selbstaendig2027 1002 = 1298 ∧
+    selbstaendig2027 999 = 1294 := by
   decide
 
-/-- Allaussage: Bei jeder Aufwertungszahl steigt der Betrag 2027 je Tausendstel höchstens um 2 Cent (1,295 Cent je
+/-- Allaussage: Bei jeder Aufwertungszahl ab 1,000 (§ 108a Abs 1 ASVG) steigt der Betrag 2027 je Tausendstel höchstens um 2 Cent (1,295 Cent je
     Tausendstel, aufgerundet), und das Jahr mit zwölf Monaten kostet mindestens die 155,40 Euro von 2026, sofern die
     Aufwertungszahl mindestens 1,000 beträgt. -/
 theorem selbstaendig2027_schritt (az : Nat) (h : 1000 ≤ az) :
