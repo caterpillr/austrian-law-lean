@@ -306,4 +306,22 @@ example :
    widerruf_monoton { antrag := false, heute := musterFSJ, festgestellt := 2, stellen := 2 } .nein (by decide),
    widerruf_z4_allgemein.1 2 5 (by decide)⟩
 
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Fehlt die Rechtsform (gemeinnützig, juristische Person mit
+    Sitz im Inland) oder das Qualitätssicherungskonzept, ist die Anerkennung ausgeschlossen, auch wenn alles andere
+    erfüllt ist; ebenso für einen Dienst nach Abschnitt 4. -/
+example :
+    { musterFSJ with rechtsform := false }.anerkennung = .nein ∧
+    { musterFSJ with qualitaetssicherungskonzept := false }.anerkennung = .nein ∧
+    { musterFSJ with
+      dienst := .sozialdienst, einsatzstellen := 8, einsatzbereiche := 0, rechtsform := false }.anerkennung = .nein ∧
+    { musterFSJ with
+      dienst := .friedensdienst, einsatzstellen := 8, einsatzbereiche := 0, betreuungsstunden := 149 }.anerkennung =
+        .nein ∧
+    { musterFSJ with dienst := .friedensdienst, einsatzstellen := 8, einsatzbereiche := 0 }.anerkennung = .ja := by
+  decide
+
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Bei ungeradem Betrag ist die Hälfte aus Eigenmitteln auf den
+    Cent genau (101 Cent: 50 Cent Eigenmittel zu wenig, 51 genug). -/
+example : zuwendungMoeglich 101 101 50 = false ∧ zuwendungMoeglich 101 101 51 = true := by decide
+
 end AustrianLawLean.FreiwG.Traeger

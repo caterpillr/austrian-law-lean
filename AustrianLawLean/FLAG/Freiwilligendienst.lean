@@ -55,13 +55,20 @@ Bundesfinanzgerichts sind über `ris.py` nicht abfragbar.
 * **Kein Loch im Alter zwischen lit a und lit l (`kein_loch_bis_24`).** Für ein Kind, das sich gerade in einem
   Freiwilligendienst befindet, besteht von
   der Geburt bis zum Tag vor dem 24. Geburtstag (im Modell: bis 23 vollendete Jahre) ein Grund nach lit a oder
-  lit l, mit 24 keiner mehr.
+  lit l, mit 24 keiner mehr. Das gilt für den Grund nach dem Wortlaut der lit l; der Anspruch selbst erlischt erst
+  mit Ablauf des Monats, in dem die Voraussetzung wegfällt (§ 10 Abs 2 FLAG), das Kind kann also noch
+  im Monat des 24. Geburtstags Familienbeihilfe beziehen (siehe `FLAG.Kalender.altersgrenzeImMonat`).
 
 ## Nicht modelliert
 
 * Die Zeiten vor und nach dem Dienst: lit d (vier Monate nach Abschluss der Schulausbildung, danach bis zum Beginn
   einer Berufsausbildung), lit e (nach dem Ende eines Freiwilligen Dienstes bis zur Berufsausbildung) und lit k
   (Verlängerung bis 25 nach einer freiwilligen praktischen Hilfstätigkeit); siehe VwGH 2013/16/0153 oben.
+* Das Zusammenspiel mit § 12c ZDG: Nach lit g letzter Satz gilt die Verlängerung bis 25 für Präsenz-, Ausbildungs- und
+  Zivildiener „keine Anwendung“ für Kinder, „für die vor Vollendung des 24. Lebensjahres Familienbeihilfe nach lit. l
+  gewährt wurde und die nach § 12c des Zivildienstgesetzes nicht zum Antritt des ordentlichen Zivildienstes
+  herangezogen werden“. Wer mit einem Freiwilligendienst den Zivildienst ersetzt (`ZDG.Freiwilligendienst`), bekommt
+  also über lit g keine Verlängerung bis 25; das Modell verbindet die beiden Module nicht.
 * Wohnsitz oder gewöhnlicher Aufenthalt, Haushaltszugehörigkeit (§ 2 Abs 2), Einkommen des Kindes (§ 5), Beginn und
   Ende des Anspruchs (§ 10) und Höhe (§ 8, siehe `FLAG.Familienbeihilfe`); die anderen Tatbestände des § 2 Abs 1.
 
@@ -73,7 +80,7 @@ namespace AustrianLawLean.FLAG.Freiwilligendienst
 open FreiwG.Dienste
 
 /-- § 2 Abs 1 lit l sub aa bis dd: Ist die Tätigkeit eine der genannten? Alle Dienste des FreiwG (Abschnitte 2 bis
-    4) und das Europäische Solidaritätskorps. -/
+    4, auch ein Gedenkdienst im Inland: **Lesart**, siehe Dateikopf) und das Europäische Solidaritätskorps. -/
 def taetigkeitLitL : Taetigkeit → Bool
   | .dienst _ => true
   | .solidaritaetskorps => true
@@ -113,5 +120,12 @@ example : grund 20 (.dienst .gedenkdienst) = true ∧ grund 24 (.dienst .gedenkd
    by cases h : grund 24 (.dienst .gedenkdienst)
       · rfl
       · exact absurd ((kein_loch_bis_24 24 .gedenkdienst).mp h) (by decide)⟩
+
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Für Minderjährige (lit a) hängt der Grund nicht von der
+    Tätigkeit ab, ab 18 nur von lit l: Ein sonstiges Ehrenamt gibt mit 17 einen Grund (lit a), mit 18 keinen. -/
+example :
+    grund 17 .sonstigesEngagement = true ∧ grund 18 .sonstigesEngagement = false ∧
+    grund 18 .solidaritaetskorps = true ∧ grund 24 .solidaritaetskorps = false := by
+  decide
 
 end AustrianLawLean.FLAG.Freiwilligendienst

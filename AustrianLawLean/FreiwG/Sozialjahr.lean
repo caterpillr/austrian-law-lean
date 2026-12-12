@@ -463,4 +463,28 @@ example :
    freistellung_aufgerundet 10 (by decide),
    verstoss14_ab_18 19 .offen 2000 (by decide) (by decide)⟩
 
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Jede der drei Tatsachen des § 7 schließt für sich allein aus
+    (Einsatzstelle nicht im Inland, schon einmal teilgenommen, Dauer außerhalb von sechs bis zwölf Monaten), auch
+    wenn Eignung und Einschlägigkeit entschieden sind; sechs und zwölf Monate genügen, fünf und dreizehn nicht. -/
+example :
+    { muster with einsatzstelleImInland := false }.teilnahme = .nein ∧
+    { muster with schonTeilgenommen := true }.teilnahme = .nein ∧
+    { muster with monate := 5 }.teilnahme = .nein ∧ { muster with monate := 6 }.teilnahme = .ja ∧
+    { muster with monate := 12 }.teilnahme = .ja ∧ { muster with monate := 13 }.teilnahme = .nein ∧
+    { muster with alter := 17 }.teilnahme = .ja ∧
+    { muster with alter := 16, besondereEignung := .nein }.teilnahme = .nein := by
+  decide
+
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Die Angaben nach Z 1 und Z 9 des § 12 Abs 1 werden geprüft
+    (jede der neun Ziffern, keine zehnte), und fehlen alle, sind es neun Mängel. -/
+example :
+    ({ schriftlich := true, vorBeginn := true, ziffern := fun z => z != 1 && z != 9,
+       rueckerstattungAusbildungskosten := false } : Vereinbarung).maengel = [.fehlt 1, .fehlt 9] ∧
+    ({ schriftlich := true, vorBeginn := true, ziffern := fun _ => false,
+       rueckerstattungAusbildungskosten := false } : Vereinbarung).maengel =
+      [.fehlt 1, .fehlt 2, .fehlt 3, .fehlt 4, .fehlt 5, .fehlt 6, .fehlt 7, .fehlt 8, .fehlt 9] ∧
+    ({ schriftlich := false, vorBeginn := false, ziffern := fun _ => true,
+       rueckerstattungAusbildungskosten := false } : Vereinbarung).maengel = [.nichtSchriftlich, .nichtVorBeginn] := by
+  decide
+
 end AustrianLawLean.FreiwG.Sozialjahr

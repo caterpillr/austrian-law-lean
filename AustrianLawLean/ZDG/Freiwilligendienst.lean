@@ -136,6 +136,23 @@ ist.“
 `krankheit_lesarten` zeigt an sieben Monaten Sozialjahr den Unterschied: neun Monate Zivildienst nach der einen, vier
 nach der anderen Lesart.
 
+### Die Materialien lesen „soweit sie zwei Monate übersteigt“ als Schwelle, der Wortlaut spricht für den Abzug
+**Art:** Materialien
+
+**Wortlaut:** § 12c Abs 2 Satz 2 ZDG „… so ist die zurückgelegte Zeit, soweit sie zwei Monate übersteigt, auf den
+ordentlichen Zivildienst anzurechnen.“ (`NOR40176866`)
+
+**Materialien:** ErläutRV 2406 BlgNR 24. GP, zu § 12c, wiedergegeben in BVwG W213 2232298-1, W208 2251847-1, W221 2238826-1
+und W221 2237796-1: „Soweit jedoch ein Zivildienstpflichtiger die vorzeitige Beendigung an der Teilnahme eines Dienstes
+nach dem FreiwG nicht zu vertreten hat, sollen absolvierte Zeitspannen von mehr als zwei Monaten auf die Pflicht zu
+Ableistung des ordentlichen Zivildienstes angerechnet werden.“ Eine Entscheidung, die die angerechnete Zeit ausrechnet,
+wurde nicht gefunden.
+
+**Modell:** Das Modell folgt dem Wortlaut („soweit“): angerechnet wird nur der Überschuss über zwei Monate
+(`ZDG.Freiwilligendienst.anrechenbar`). Nach der Schwellen-Lesart der Materialien würde die ganze Zeit angerechnet
+(`ZDG.Freiwilligendienst.anrechenbarSchwelle`); `ZDG.Freiwilligendienst.anrechnung_lesarten` zeigt den Unterschied nach
+sieben Monaten (vier gegen zwei Monate Zivildienst).
+
 ## Befunde
 
 * **Zehn Monate sind die Schwelle (`zehn_monate_grenze`).** Mit einer vor dem Zuweisungsbescheid vorgelegten
@@ -420,5 +437,14 @@ example :
    weniger_als_zehn_nie _ _ (by decide),
    restdienst_monoton zd2027 3 8 8 3 (by decide) (by decide) (by decide),
    jeder_monat_ueber_zwei zd2027 7 4 (by decide) (by decide)⟩
+
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Eine Vereinbarung mit einem nicht anerkannten Träger wirkt
+    nach § 12c Abs 1 Z 1 nicht (auch bei zehn Monaten und rechtzeitiger Vorlage), und ohne Zertifikat gibt es keine
+    Befreiung nach Abs 2, auch nicht bei zehn Monaten bei einem anerkannten Träger vor dem 30. Geburtstag. -/
+example :
+    { musterVereinbarung with traegerAnerkannt := false }.wirkt = .nein ∧
+    befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 10, false, ⟨2027, 1, 1⟩⟩ = false ∧
+    befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 10, true, ⟨2027, 1, 1⟩⟩ = true := by
+  decide
 
 end AustrianLawLean.ZDG.Freiwilligendienst

@@ -6,8 +6,8 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 
 Bundesgesetz zur Förderung von freiwilligem Engagement (Freiwilligengesetz – FreiwG), BGBl. I Nr. 17/2012,
 Gesetzesnummer 20007753. Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. § 1 (`NOR40254757`),
-§ 2 (`NOR40254758`), § 8 (`NOR40254764`), § 13a (`NOR40254798`, ab 1. 10. 2023), § 24 (`NOR40254777`), § 26
-(`NOR40254778`), § 27 (`NOR40254799`), alle ab 1. 9. 2023; § 46 (`NOR40280200`, in der Fassung BGBl. I Nr. 62/2026,
+§ 2 (`NOR40254758`), § 8 (`NOR40254764`), § 13a (`NOR40254798`), § 24 (`NOR40254777`), § 26
+(`NOR40254778`), § 27 (`NOR40254799`), alle ab 1. 9. 2023, nur § 13a ab 1. 10. 2023 (§ 46 Abs 16 und 17); § 46 (`NOR40280200`, in der Fassung BGBl. I Nr. 62/2026,
 ab 30. 7. 2026). Historisch: § 8 in der
 Fassung vom 31. August 2023 (`NOR40137439`).
 
@@ -365,5 +365,33 @@ open ASVG.Pflichtversicherung in
 /-- Anwendung von `inland_zulaessig_dann_ausland`: 413,33 Euro im Gedenkdienst sind im In- und im Ausland zulässig. -/
 example : taschengeldZulaessig .gedenkdienst .ausland grenze2026 41333 = true :=
   inland_zulaessig_dann_ausland .gedenkdienst rfl grenze2026 41333 (by decide)
+
+open ASVG.Pflichtversicherung in
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Friedens- und Sozialdienst an einer Einsatzstelle im Ausland
+    haben dieselbe Untergrenze von 10 % wie der Gedenkdienst im Ausland (§ 27 Z 7), beidseitig auf den Cent; die alte
+    Fassung bis 31. August 2023 verlangte genau 50 % (275,55 Euro ja, 275,54 Euro nein; 551,10 Euro ja, 551,11 Euro
+    nein); `untergrenzeProzent` gibt 75 % für Dienste im Inland und im Sozialjahr auch ausdrücklich im Ausland (dort
+    ist es wegen `ortZulaessig` nie erreichbar). -/
+example :
+    taschengeldZulaessig .friedensdienst .ausland grenze2026 5511 = true ∧
+    taschengeldZulaessig .friedensdienst .ausland grenze2026 5510 = false ∧
+    taschengeldZulaessig .sozialdienst .ausland grenze2026 5511 = true ∧
+    taschengeldZulaessig .sozialdienst .ausland grenze2026 5510 = false ∧
+    ortZulaessig .friedensdienst .ausland false = true ∧ ortZulaessig .sozialdienst .ausland false = true ∧
+    taschengeldZulaessigBis2023 grenze2026 27555 = true ∧ taschengeldZulaessigBis2023 grenze2026 27554 = false ∧
+    taschengeldZulaessigBis2023 grenze2026 55110 = true ∧ taschengeldZulaessigBis2023 grenze2026 55111 = false ∧
+    untergrenzeProzent .sozialjahr .ausland = 75 ∧ untergrenzeProzent .friedensdienst .inland = 75 ∧
+    untergrenzeProzent .gedenkdienst .ausland = 10 := by
+  decide
+
+/-- Ergänzung aus dem Review von PR #885 (Mutationstest): Jedes der Merkmale Z 1, Z 2, Z 3 und Z 5 des § 2 Abs 2 fehlt
+    für sich allein genügt, damit kein freiwilliges Engagement vorliegt, auch bei offenem oder bejahtem Zweck. -/
+example :
+    { ehrenamtBeispiel with freiwilligFuerAndere := false }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with organisatorischerRahmen := false }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with unentgeltlich := false }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with erwerbArbeitOderAusbildung := true }.liegtVor = .nein ∧
+    { ehrenamtBeispiel with zweckAllgemeinheit := .nein }.liegtVor = .nein := by
+  decide
 
 end AustrianLawLean.FreiwG.Dienste
