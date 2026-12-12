@@ -21,6 +21,7 @@ import AustrianLawLean.FSG.Mindestalter
 import AustrianLawLean.FSG.Entziehung
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.KFG.Begutachtung
+import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
@@ -38,6 +39,7 @@ import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Delikte
 import AustrianLawLean.StVO.Alkohol
 import AustrianLawLean.StVO.Geschwindigkeit
+import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.StVO.Vorrang
 import AustrianLawLean.StVO.Unfall
 import AustrianLawLean.StVO.Fahrordnung
