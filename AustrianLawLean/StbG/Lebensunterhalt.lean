@@ -362,6 +362,21 @@ example :
     lebensunterhaltGesichert richtsaetze2024bis2026 (monate36 190000 45000) false false = false := by
   decide
 
+/-- Beispiele (Review PR #880, Grenzen von `zeitraumZulaessig` beidseitig): Der älteste zulässige Monat liegt 72 Monate vor
+    dem Antrag (73 nicht, 0 nicht, kein Monat doppelt); verlangt sind genau die Monate 1 bis 6 (ohne den Monat 6 unzulässig,
+    ohne den Monat 7 zulässig). Die übrigen 30 Monate sind frei wählbar. -/
+example :
+    let z (vs : List Nat) : Bool :=
+      zeitraumZulaessig (vs.map fun v => { vorAntrag := v, einkuenfte := 200000, aufwendungen := 0 })
+    let erste := (List.range 35).map (· + 1)
+    z (erste ++ [36]) = true ∧ z (erste ++ [72]) = true ∧ z (erste ++ [73]) = false ∧ z (erste ++ [0]) = false ∧
+    z (erste ++ [35]) = false ∧
+    z ((List.range 5).map (· + 1) ++ (List.range 31).map (· + 7)) = false ∧
+    z ((List.range 6).map (· + 1) ++ (List.range 30).map (· + 8)) = true ∧
+    z ((List.range 36).map (· + 1)) = true ∧ z ((List.range 35).map (· + 1)) = false ∧
+    z ((List.range 37).map (· + 1)) = false := by
+  decide
+
 /-! ## § 10 Abs 5 Satz 4: einmalig unberücksichtigter Betrag (Wert der vollen freien Station) -/
 
 /-- § 292 Abs 3 Satz 2 ASVG mit Anm. 1 (`NOR40270819`): Wert der vollen freien Station 2025 in Cent,
@@ -371,6 +386,9 @@ def freieStation2025 : Nat := 37627
 /-- § 292 Abs 3 Satz 2 ASVG mit Anm. 1 (`NOR40270819`): Wert der vollen freien Station 2026 in Cent,
     „für 2026: 386,43 €“. -/
 def freieStation2026 : Nat := 38643
+
+/-- Beispiel (Review PR #880): Die Werte der vollen freien Station 2025 und 2026 (§ 292 Abs 3 ASVG, Anm. 1) in Cent. -/
+example : freieStation2025 = 37627 ∧ freieStation2026 = 38643 := ⟨rfl, rfl⟩
 
 /-- § 10 Abs 5 Satz 3 und 4: Nettobetrag eines Monats, wenn von den regelmäßigen Aufwendungen „einmalig
     ein Betrag bis zu der in § 292 Abs. 3 ASVG festgelegten Höhe“ (`f`) unberücksichtigt bleibt. **Lesart**
@@ -594,6 +612,18 @@ theorem durchschnitt_ohne_jeden_monat :
     jederMonatErreicht richtsaetze2024bis2026 freieStation2026 monateSchwankend = false := by
   decide
 
+/-- Beispiele (Review PR #880, Grenze der Lesart „jeder Monat“ beidseitig): Liegt jeder Monat genau auf dem Durchschnitt der
+    Richtsätze (1 266,78 Euro, ohne Aufwendungen), ist sie erfüllt, einen Cent darunter nicht; mit 600 Euro Aufwendungen
+    und dem Betrag nach Satz 4 (386,43 Euro) liegt die Grenze bei 1 480,35 Euro. Die 36 Monate in `monateSchwankend` haben
+    zusammen 46 800 Euro, also im Durchschnitt 1 300 Euro. -/
+example :
+    jederMonatErreicht richtsaetze2024bis2026 0 (monate36 126678 0) = true ∧
+    jederMonatErreicht richtsaetze2024bis2026 0 (monate36 126677 0) = false ∧
+    jederMonatErreicht richtsaetze2024bis2026 freieStation2026 (monate36 148035 60000) = true ∧
+    jederMonatErreicht richtsaetze2024bis2026 freieStation2026 (monate36 148034 60000) = false ∧
+    summe monateSchwankend = 4680000 := by
+  decide
+
 /-! ## § 10 Abs 5 Satz 5: Unterhaltsansprüche nur über dem Existenzminimum des Verpflichteten -/
 
 /-- § 10 Abs 5 Satz 5 mit § 291a EO: Von einem Unterhaltsanspruch (`anspruch`, Cent im Monat) zählt
@@ -804,6 +834,37 @@ theorem kbg_rettet :
     erreichtB richtsaetze2024bis2026 freieStation2026 [1, 2, 3, 4, 5, 6] monateKbgNiedrig = true := by
   decide
 
+/-- Beispiel (Review PR #880, Grenze „die letzten sechs Monate“ beidseitig): Ein Monat mit Kinderbetreuungsgeld ist privilegiert,
+    wenn er der sechste Monat vor dem Antrag ist, nicht, wenn er der siebte ist; ein Monat ohne Bezug ist es nie. -/
+example :
+    kbgMonat [6] ⟨6, 0, 0⟩ = true ∧ kbgMonat [7] ⟨7, 0, 0⟩ = false ∧ kbgMonat [5] ⟨6, 0, 0⟩ = false ∧
+    kbgMonat [] ⟨1, 0, 0⟩ = false ∧ kbgMonat [1] ⟨1, 0, 0⟩ = true := by
+  decide
+
+/-- Beispiele (Review PR #880, Aufrunden und Grenzen der Lesarten zu Satz 6): Die drei Richtsätze 2024 bis 2026 haben einen
+    durch drei teilbaren Wert (380 034 Cent); bei Richtsätzen von 1 000,00, 1 000,00 und 1 000,01 Euro ist der Durchschnitt
+    1 000,0033… Euro, und es braucht 1 000,01 Euro. Lesart A, Lesart B und der Durchschnitt aller Monate sind ohne
+    Kinderbetreuungsgeld genau an der Schwelle erfüllt, einen Cent darunter nicht. -/
+example :
+    let r : Richtsaetze := ⟨100000, 100000, 100001⟩
+    mindesteinkommen r 0 0 = 100001 ∧ schwelleErreichtMit r 0 (monate36 100000 0) = false ∧
+    schwelleErreichtMit r 0 (monate36 100001 0) = true ∧
+    erreichtA richtsaetze2024bis2026 0 [] (monate36 126678 0) = true ∧
+    erreichtA richtsaetze2024bis2026 0 [] (monate36 126677 0) = false ∧
+    erreichtB richtsaetze2024bis2026 0 [] (monate36 126678 0) = true ∧
+    erreichtB richtsaetze2024bis2026 0 [] (monate36 126677 0) = false ∧
+    durchschnittAlle richtsaetze2024bis2026 0 (monate36 126678 0) = true ∧
+    durchschnittAlle richtsaetze2024bis2026 0 (monate36 126677 0) = false ∧
+    summe [] = 0 ∧ summeMit 0 [] = 0 ∧ summeA richtsaetze2024bis2026 0 [] [] = 0 ∧
+    -- Monate 1 und 2 mit Kinderbetreuungsgeld und ohne Einkünfte, die übrigen 34 Monate genau (Lesart B) auf dem Durchschnitt:
+    let kbgMonate (e : Nat) : List Monat :=
+      (List.range 36).map fun i => { vorAntrag := i + 1, einkuenfte := if i < 2 then 0 else e, aufwendungen := 0 }
+    erreichtB richtsaetze2024bis2026 0 [1, 2] (kbgMonate 126678) = true ∧
+    erreichtB richtsaetze2024bis2026 0 [1, 2] (kbgMonate 126677) = false ∧
+    erreichtA richtsaetze2024bis2026 0 [1, 2] (kbgMonate 126678) = true ∧
+    erreichtA richtsaetze2024bis2026 0 [1, 2] (kbgMonate 126677) = false := by
+  decide
+
 /-! ## Gesamtprüfung nach § 10 Abs 1 Z 7, Abs 1b und Abs 5 -/
 
 /-- Ergebnis der Prüfung des Lebensunterhalts mit allen modellierten Sätzen des Abs 5. -/
@@ -879,6 +940,29 @@ theorem pruefen_ausgaenge :
       = .nichtGesichert := by
   decide
 
+open Grundlagen.Wertung in
+/-- Beispiel (Review PR #880): Ein unzulässiger Zeitraum (hier ein Monat 73 Monate vor dem Antrag statt des Monats 36) ist
+    auch bei höchstem Einkommen nicht „gesichert“, ohne Kinderbetreuungsgeld und mit offener Wertung nach Abs 1b offen. -/
+example :
+    let ungueltig := (monate36 300000 0).map fun m => if m.vorAntrag = 36 then { m with vorAntrag := 73 } else m
+    pruefen richtsaetze2024bis2026 freieStation2026 [] ungueltig true .nein = .nichtGesichert ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [] ungueltig true .offen = .offenAbs1b ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [] (monate36 300000 0) true .nein = .gesichert := by
+  decide
+
+open Grundlagen.Wertung in
+/-- Beispiele (Review PR #880): Ein unzulässiger Zeitraum macht auch bei Kinderbetreuungsgeld nichts „offen“. Im Zeitraum von
+    `monateKbgGemischt` geht die Lesart A auf (Monate 1 und 2 mit Kinderbetreuungsgeld); setzt man aber den ältesten Monat
+    auf 100 Monate vor dem Antrag (mehr als 72), ist der Zeitraum unzulässig und das Ergebnis `nichtGesichert`. Ebenso bei
+    Sozialhilfebezug im Zeitraum. Mit zulässigem Zeitraum und ohne Sozialhilfe bleibt es `offenLesartSatz6`. -/
+example :
+    let ungueltig := monateKbgGemischt.map fun m => if m.vorAntrag = 36 then { m with vorAntrag := 100 } else m
+    zeitraumZulaessig ungueltig = false ∧ erreichtA richtsaetze2024bis2026 freieStation2026 [1, 2] ungueltig = true ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] ungueltig true .nein = .nichtGesichert ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt false .nein = .nichtGesichert ∧
+    pruefen richtsaetze2024bis2026 freieStation2026 [1, 2] monateKbgGemischt true .nein = .offenLesartSatz6 := by
+  decide
+
 /-! ## Schnittstelle für die Offen-Ausgänge (`Grundlagen.WertungSchnittstelle`) -/
 
 section Schnittstelle
@@ -907,6 +991,14 @@ theorem pruefen_monoton (r : Richtsaetze) (f : Nat) (kbg : List Nat) (ms : List 
     cases zeitraumZulaessig ms <;> cases o <;> cases erreichtB r f kbg ms <;> cases erreichtA r f kbg ms <;>
       cases v' <;> simp
   · subst h; exact Or.inr (Or.inr rfl)
+
+/-- Beispiel (Review PR #880): Entschieden sind `gesichert`, `unverschuldet` und `nichtGesichert`; offen sind `offenLesartSatz6`
+    und `offenAbs1b` (Instanz `Verfeinerbar Ergebnis`). -/
+example :
+    Verfeinerbar.Entschieden Ergebnis.gesichert ∧ Verfeinerbar.Entschieden Ergebnis.unverschuldet ∧
+    Verfeinerbar.Entschieden Ergebnis.nichtGesichert ∧ ¬ Verfeinerbar.Entschieden Ergebnis.offenLesartSatz6 ∧
+    ¬ Verfeinerbar.Entschieden Ergebnis.offenAbs1b := by
+  simp [Verfeinerbar.Entschieden]
 
 /-- `pruefen_monoton` an einem Zeitraum, in dem die Lesarten des Satzes 6 auseinandergehen: mit der Wertung `ja` unverschuldet,
     mit `nein` bleibt es bei `offenLesartSatz6`. -/

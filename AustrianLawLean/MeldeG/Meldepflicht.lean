@@ -387,6 +387,14 @@ example :
       = false := by
   decide
 
+/-- Beispiel (Review PR #880, Mutant: Abmeldefrist wird vom Auszugstag gezählt, nicht vom Einzugstag): Ohne Ummeldung
+    zählt § 4 Abs 1 ab dem Auszug. Auszug an Tag 50, Einzug an Tag 100: Eine Abmeldung an Tag 52 ist rechtzeitig (zwei
+    Tage nach dem Auszug), an Tag 100 nicht (50 Tage danach), obwohl sie dann am Einzugstag liegt. -/
+example :
+    umzugErfuellt false { einzug := 100, auszug := 50, anmeldungTag := 102, abmeldungTag := 52 } = true ∧
+    umzugErfuellt false { einzug := 100, auszug := 50, anmeldungTag := 102, abmeldungTag := 100 } = false := by
+  decide
+
 /-! ## § 11 Abs 4 und § 22: Ummeldung bei geänderter Wohnsitzqualität, Strafe -/
 
 /-- § 11 Abs 4 MeldeG: Ändert sich die Wohnsitzqualität (Hauptwohnsitz wird weiterer Wohnsitz oder
@@ -937,6 +945,57 @@ example :
       = .pflicht ∧
     mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ .ja) (gastfreund ⟨2027, 4, 18⟩ ⟨2027, 5, 1⟩ .offen) .nein
       = .offen := by
+  decide
+
+/-- Beispiele (Review PR #880, `zusammen` und die Ausgänge von `mitUnterbrechung`): `pflicht` schlägt `offen`, `offen` schlägt
+    jede Ausnahme, und bei zwei Ausnahmen gilt der zweite Abschnitt. Ein Freund, schon anderswo gemeldet, wohnt vom 1. bis
+    3. März 2027 (drei Tage, nicht zu melden) und, nach einer Unterbrechung, unentgeltlich vom 10. März bis 1. April:
+    Hat er die Unterkunft aufgegeben, zählen die Abschnitte getrennt (der zweite gilt: zwei Monate unentgeltlich); ist das
+    offen, stimmen beide Lesarten überein, denn auch der ganze Aufenthalt wäre unter zwei Monaten und unentgeltlich. Ist im
+    ersten Abschnitt (1. bis 20. März) die Unentgeltlichkeit offen, bleibt das Ergebnis auch bei „aufgegeben“ offen. -/
+example :
+    zusammen .pflicht .offen = .pflicht ∧ zusammen .offen .pflicht = .pflicht ∧
+    zusammen .offen (.ausgenommen .kurzaufenthalt) = .offen ∧
+    zusammen (.ausgenommen .kurzaufenthalt) .offen = .offen ∧
+    zusammen (.ausgenommen .kurzaufenthalt) (.ausgenommen .unentgeltlichZweiMonate)
+      = .ausgenommen .unentgeltlichZweiMonate ∧
+    mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ .ja) (gastfreund ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ .ja) .ja
+      = .ausgenommen .unentgeltlichZweiMonate ∧
+    mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ .ja) (gastfreund ⟨2027, 3, 10⟩ ⟨2027, 4, 1⟩ .ja) .offen
+      = .ausgenommen .unentgeltlichZweiMonate ∧
+    mitUnterbrechung (gastfreund ⟨2027, 3, 1⟩ ⟨2027, 3, 20⟩ .offen) (gastfreund ⟨2027, 3, 25⟩ ⟨2027, 4, 1⟩ .ja) .ja
+      = .offen := by
+  decide
+
+/-- Beispiele (Review PR #880, Abschnitte mit verschiedenen Angaben): Unterscheiden sich die Abschnitte in der Art der Unterkunft,
+    in der Personengruppe oder darin, ob die Person schon anderswo gemeldet ist, verbindet das Modell sie nicht: Ist keiner für
+    sich zu melden, bleibt das Ergebnis ohne Aufgabe der Unterkunft `offen` (Grenze des Modells, siehe `Meldepflicht.offen`). -/
+example :
+    let vor := gastfreund ⟨2027, 3, 1⟩ ⟨2027, 4, 15⟩ .ja
+    let nachKurz := gastfreund ⟨2027, 4, 18⟩ ⟨2027, 4, 20⟩ .ja
+    mitUnterbrechung vor { gastfreund ⟨2027, 4, 18⟩ ⟨2027, 5, 31⟩ .ja with art := .fahrzeugOderZelt } .nein = .offen ∧
+    mitUnterbrechung vor { gastfreund ⟨2027, 4, 18⟩ ⟨2027, 5, 31⟩ .ja with gruppe := .staatsgast } .nein = .offen ∧
+    mitUnterbrechung vor { nachKurz with anderswoGemeldet := false } .nein = .offen ∧
+    mitUnterbrechung vor nachKurz .nein = .ausgenommen .unentgeltlichZweiMonate := by
+  decide
+
+/-- Beispiele (Review PR #880, Randfälle): Eine Anmeldung am Tag der Unterkunftnahme ist rechtzeitig; bei Ummeldung ist eine
+    Abmeldung vor der Anmeldung nicht „gleichzeitig“; die Dauer in Tagen zählt vom Tag der Unterkunftnahme (3. bis 8. März:
+    drei Tage); ein Wohnsitz mit Mittelpunkt und Naheverhältnis 0 ist Hauptwohnsitz (zwei gleiche: Gleichstand, ein weiterer
+    ohne Mittelpunkt ändert das nicht); im Beherbergungsbetrieb gilt weder die Drei-Tage-Ausnahme (Abs 2 Z 1) noch die
+    Ausnahme für Unentgeltliche (Abs 3 Z 1), beide nur in Wohnungen. -/
+example :
+    anmeldung 10 10 = .rechtzeitig ∧
+    umzugErfuellt true { einzug := 10, auszug := 9, anmeldungTag := 12, abmeldungTag := 11 } = false ∧
+    dauerTage (gastfreund ⟨2027, 3, 5⟩ ⟨2027, 3, 8⟩ .nein) = 3 ∧
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 0 }] = .eindeutig 1 ∧
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 0 },
+                   { id := 2, mittelpunkt := true, naheverhaeltnis := 0 }] = .gleichstand ∧
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 0 },
+                   { id := 2, mittelpunkt := false, naheverhaeltnis := 5 }] = .eindeutig 1 ∧
+    meldepflicht { gastfreund ⟨2027, 3, 5⟩ ⟨2027, 3, 6⟩ .nein with art := .beherbergungsbetrieb, anderswoGemeldet := false }
+      = .pflicht ∧
+    meldepflicht { gastfreund ⟨2027, 3, 1⟩ ⟨2027, 5, 1⟩ .ja with art := .beherbergungsbetrieb } = .pflicht := by
   decide
 
 /-! ## § 5: Unterkunft in Beherbergungsbetrieben -/
