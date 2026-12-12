@@ -1,0 +1,143 @@
+/-!
+# Wiederverheiratung nach einer Todeserklärung (§§ 43, 44 EheG)
+
+Quelle: Ehegesetz, Gesetzesnummer 10001871, RIS, Fassung vom 12. Dezember 2026, CC BY 4.0.
+
+* **§ 43 EheG** (`NOR12024779`): „(1) Geht ein Ehegatte, nachdem der andere Ehegatte für tot erklärt worden ist, eine
+  neue Ehe ein, so ist die neue Ehe nicht deshalb nichtig, weil der für tot erklärte Ehegatte noch lebt, es sei denn,
+  daß beide Ehegatten bei der Eheschließung wissen, daß er die Todeserklärung überlebt hat. (2) Mit der Schließung der
+  neuen Ehe wird die frühere Ehe aufgelöst. Sie bleibt auch dann aufgelöst, wenn die Todeserklärung aufgehoben wird.“
+* **§ 44 EheG** (`NOR12024781`): „(1) Lebt der für tot erklärte Ehegatte noch, so kann sein früherer Ehegatte die
+  Aufhebung der neuen Ehe begehren, es sei denn, daß er bei der Eheschließung wußte, daß der für tot erklärte Ehegatte
+  die Todeserklärung überlebt hat. (2) Macht der frühere Ehegatte von dem ihm nach Abs. 1 zustehenden Recht Gebrauch und
+  wird die neue Ehe aufgehoben, so kann er zu Lebzeiten seines Ehegatten aus der früheren Ehe eine neue Ehe nur mit
+  diesem eingehen. Im übrigen bestimmen sich die Folgen der Aufhebung nach § 42.“
+
+Die Todeserklärung selbst: `TEG/Verschollenheit.lean`; die eingetragene Partnerschaft wird nach § 13 Abs 1 EPG
+schon durch den Tod oder die Todeserklärung aufgelöst (`EPG/Aufloesung.lean`).
+
+## Rechtsprechung
+
+Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit Text).
+
+* **OGH RS0056361** (3Ob143/49; `ECLI:AT:OGH0002:1949:RS0056361`): „Unter "Todeserklärung" im Sinne der §§ 43 und 104
+  EheG ist auch die "Beweisführung des Todes" gemäß dem § 10 des Gesetz vom 16.02.1883, RGBl 1883/20 (TEG) (nunmehr § 21
+  TEG 1950) zu verstehen.“ Im Modell: `rs0056361_beweisfuehrung_gleich`.
+
+## Befunde
+
+* **Wissen wirkt in §§ 43 und 44 verschieden (`wissen_tabelle`, `wusste_allein_kein_aufhebungsrecht`):** Wusste nur der
+  wiederverheiratete Ehegatte, dass der für tot Erklärte lebt, ist die neue Ehe nach § 43 Abs 1 nicht deshalb nichtig
+  (dafür müssten „beide“ es wissen), er kann sie aber nach § 44 Abs 1 nicht aufheben lassen. Wusste er es nicht, ist die
+  neue Ehe geschützt und er kann ihre Aufhebung begehren, gleich was der neue Ehegatte wusste.
+* **Die frühere Ehe bleibt aufgelöst (`fruehere_ehe_bleibt_aufgeloest`):** Für jede Lage, auch nach Aufhebung der
+  Todeserklärung und gleich, wer was wusste (§ 43 Abs 2; *ausgewiesen*, folgt unmittelbar aus der Definition).
+* **Nach der Aufhebung nur der frühere Ehegatte (`nach_aufhebung_nur_frueherer`):** Zu Lebzeiten des für tot Erklärten
+  ist nach § 44 Abs 2 eine neue Ehe nur mit ihm möglich; danach mit jedem (im Rahmen der übrigen Ehehindernisse, nicht
+  modelliert).
+
+## Nicht modelliert
+
+* Was die Todeserklärung allein (vor einer neuen Ehe) für die frühere Ehe bedeutet: Die §§ 43 f regeln das nicht
+  ausdrücklich.
+* Die Nichtigkeit der neuen Ehe nach den allgemeinen Regeln (Doppelehe), wenn beide wussten (`NeueEhe.nichtGeschuetzt`
+  heißt nur: § 43 Abs 1 schützt nicht); die Folgen der Aufhebung nach § 42, § 104 EheG, Fristen der Aufhebungsklage.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.EheG.Wiederverheiratung
+
+/-- Worauf die Annahme des Todes beruht (RS0056361: beides ist „Todeserklärung“ im Sinn des § 43). -/
+inductive Grundlage where
+  /-- Todeserklärung nach §§ 2 bis 7 TEG. -/
+  | todeserklaerung
+  /-- Beweisführung des Todes nach § 21 TEG. -/
+  | beweisfuehrungDesTodes
+  deriving DecidableEq, Repr
+
+/-- Die Lage nach der Wiederverheiratung. Alle Felder sind Tatsachen, ohne Voreinstellung. -/
+structure Lage where
+  /-- Todeserklärung oder Beweisführung des Todes. -/
+  grundlage : Grundlage
+  /-- Der für tot erklärte Ehegatte lebt noch. -/
+  fuerTotErklaerterLebt : Bool
+  /-- Der wiederverheiratete (frühere) Ehegatte wusste bei der Eheschließung, dass der für tot Erklärte die
+      Todeserklärung überlebt hat. -/
+  wiederverheirateterWusste : Bool
+  /-- Der neue Ehegatte wusste es bei der Eheschließung. -/
+  neuerEhegatteWusste : Bool
+  deriving DecidableEq, Repr
+
+/-- Was § 43 Abs 1 EheG zur neuen Ehe sagt. -/
+inductive NeueEhe where
+  /-- Der für tot Erklärte lebt nicht: Die Frage der Doppelehe stellt sich nicht. -/
+  | keinFall
+  /-- Die neue Ehe ist nicht deshalb nichtig, weil der für tot Erklärte lebt. -/
+  | nichtNichtigDeshalb
+  /-- Beide wussten es: § 43 Abs 1 schützt die neue Ehe nicht (ob sie nichtig ist, regeln andere Bestimmungen, nicht
+      modelliert). -/
+  | nichtGeschuetzt
+  deriving DecidableEq, Repr
+
+/-- § 43 Abs 1 EheG. -/
+def neueEhe (l : Lage) : NeueEhe :=
+  if !l.fuerTotErklaerterLebt then .keinFall
+  else if l.wiederverheirateterWusste && l.neuerEhegatteWusste then .nichtGeschuetzt
+  else .nichtNichtigDeshalb
+
+/-- § 43 Abs 2 EheG: Die frühere Ehe ist mit der Schließung der neuen aufgelöst und bleibt es, auch wenn die
+    Todeserklärung aufgehoben wird (`todeserklaerungAufgehoben` ändert nichts). -/
+def fruehereEheAufgeloest (_l : Lage) (_todeserklaerungAufgehoben : Bool) : Bool := true
+
+/-- § 44 Abs 1 EheG: Kann der frühere (wiederverheiratete) Ehegatte die Aufhebung der neuen Ehe begehren? -/
+def aufhebungBegehrbar (l : Lage) : Bool := l.fuerTotErklaerterLebt && !l.wiederverheirateterWusste
+
+/-- § 44 Abs 2 EheG: Nach der Aufhebung der neuen Ehe kann der frühere Ehegatte zu Lebzeiten des für tot Erklärten eine
+    neue Ehe nur mit diesem eingehen (`mitFrueherem`); ist dieser gestorben, steht § 44 Abs 2 nicht entgegen. -/
+def neueEheNachAufhebungMoeglich (fuerTotErklaerterLebt mitFrueherem : Bool) : Bool :=
+  !fuerTotErklaerterLebt || mitFrueherem
+
+/-- **Satz (Wissen, alle Fälle):** Für alle Belegungen, wenn der für tot Erklärte lebt: § 43 Abs 1 schützt die neue Ehe
+    genau dann nicht, wenn beide wussten; § 44 Abs 1 gibt das Aufhebungsrecht genau dann, wenn der wiederverheiratete
+    Ehegatte nicht wusste. -/
+theorem wissen_tabelle (g : Grundlage) (w n : Bool) :
+    neueEhe ⟨g, true, w, n⟩ = (if w && n then .nichtGeschuetzt else .nichtNichtigDeshalb) ∧
+    aufhebungBegehrbar ⟨g, true, w, n⟩ = !w := by
+  cases w <;> cases n <;> exact ⟨rfl, rfl⟩
+
+/-- **Satz (nur der Wiederverheiratete wusste):** Die neue Ehe ist nicht deshalb nichtig, aber er kann ihre Aufhebung
+    nicht begehren. -/
+theorem wusste_allein_kein_aufhebungsrecht (g : Grundlage) :
+    neueEhe ⟨g, true, true, false⟩ = .nichtNichtigDeshalb ∧ aufhebungBegehrbar ⟨g, true, true, false⟩ = false := by
+  cases g <;> decide
+
+/-- **Beispiel (jeder Ausgang von `neueEhe`):** Lebt der für tot Erklärte nicht: kein Fall; beide wussten: nicht
+    geschützt; keiner wusste: nicht nichtig und Aufhebung begehrbar. -/
+theorem neueEhe_beispiele :
+    neueEhe ⟨.todeserklaerung, false, true, true⟩ = .keinFall ∧
+    neueEhe ⟨.todeserklaerung, true, true, true⟩ = .nichtGeschuetzt ∧
+    neueEhe ⟨.todeserklaerung, true, false, false⟩ = .nichtNichtigDeshalb ∧
+    aufhebungBegehrbar ⟨.todeserklaerung, true, false, true⟩ = true ∧
+    aufhebungBegehrbar ⟨.todeserklaerung, false, false, false⟩ = false := by
+  decide
+
+/-- **Satz (§ 43 Abs 2, ausgewiesen):** Die frühere Ehe bleibt für jede Lage aufgelöst, auch nach Aufhebung der
+    Todeserklärung. -/
+theorem fruehere_ehe_bleibt_aufgeloest (l : Lage) (b : Bool) : fruehereEheAufgeloest l b = true := rfl
+
+/-- **Satz (§ 44 Abs 2):** Zu Lebzeiten des für tot Erklärten nur mit ihm, danach ohne diese Schranke. -/
+theorem nach_aufhebung_nur_frueherer :
+    neueEheNachAufhebungMoeglich true false = false ∧ neueEheNachAufhebungMoeglich true true = true ∧
+    neueEheNachAufhebungMoeglich false false = true := by
+  decide
+
+/-- **Satz (RS0056361):** Für die Rechtsfolgen der §§ 43, 44 macht es keinen Unterschied, ob der Tod durch
+    Todeserklärung oder durch Beweisführung des Todes angenommen wurde. -/
+theorem rs0056361_beweisfuehrung_gleich (l b w n : Bool) :
+    neueEhe ⟨.todeserklaerung, l, w, n⟩ = neueEhe ⟨.beweisfuehrungDesTodes, l, w, n⟩ ∧
+    aufhebungBegehrbar ⟨.todeserklaerung, l, w, n⟩ = aufhebungBegehrbar ⟨.beweisfuehrungDesTodes, l, w, n⟩ ∧
+    fruehereEheAufgeloest ⟨.todeserklaerung, l, w, n⟩ b = fruehereEheAufgeloest ⟨.beweisfuehrungDesTodes, l, w, n⟩ b :=
+  ⟨rfl, rfl, rfl⟩
+
+end AustrianLawLean.EheG.Wiederverheiratung
