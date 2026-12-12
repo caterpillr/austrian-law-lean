@@ -55,6 +55,14 @@ Keine aus Rechtsprechung oder Materialien belegt.
   Monate 2026 sind 90,65 Euro (VwGH 2004/08/0180).
 * **Der Beitrag nach § 74 Abs 1 Z 2 beträgt 3,26 Euro im Monat (`z2_2026`),** für Versicherungsvertreter, Mitglieder von Organen
   der beruflichen Vertretungen und Personen nach lit j; getragen von dem in Abs 3 Genannten.
+* **Für jede Beitragsgrundlage (Vertiefung, Allaussagen):** Der Dienstgeberbeitrag steigt nie ab
+  (`dienstgeber_monoton`) und erreicht den Betrag der Selbständigen genau ab 1 177,28 Euro
+  (`dienstgeber_mindestens_selbstaendig_gdw`); bei jedem laufenden Entgelt eines Monats beträgt er höchstens 76,23 Euro,
+  und genau dann 76,23 Euro, wenn das Entgelt mindestens 6 930 Euro beträgt (`dienstgeber_monat_hoechstens`). Der Betrag
+  der Selbständigen 2027 ist genau bei der Aufwertungszahl 1,000 gleich dem von 2026 (`selbstaendig2027_gleich_gdw`),
+  wächst je Tausendstel um höchstens 2 Cent (`selbstaendig2027_schritt`); ein Jahr kostet mit höchstens zwölf Monaten
+  höchstens 155,40 Euro (`selbstaendig_jahr_hoechstens`). Alles unter den Annahmen 2 und 3 (Rundung), nicht aus dem
+  Normtext.
 
 **Annahmen:** (1) Beträge in Cent. (2) Die Aufwertung ab 2027 vervielfacht den Betrag des Vorjahres und rundet
 kaufmännisch auf Cent (`§ 108 Abs 6 ASVG` sagt „unter Bedachtnahme“; Annahme, stimmt mit der Verordnung 2026 überein:
@@ -150,6 +158,91 @@ theorem dienstgeber_ab : dienstgeber 117727 < selbstaendig2026 ∧ dienstgeber 1
 /-- Beispiel (Nicht-Leerheit): Bei 3 000 Euro Beitragsgrundlage zahlt der Dienstgeber eines Dienstnehmers 33 Euro
     Unfallversicherung im Monat. -/
 example : dienstgeber 300000 = 3300 := by
+  decide
+
+/-! ## Allaussagen über alle Beitragsgrundlagen (Vertiefung)
+
+Die Sätze oben prüfen einzelne Werte. Die folgenden gelten für jede Beitragsgrundlage, jede Aufwertungszahl und jede
+Monatszahl im Modell (Beitrag des Dienstgebers abgerundet, Annahme 3; Aufwertung kaufmännisch gerundet, Annahme 2). Sie
+setzen keinen neuen Normtext voraus, sie sagen nur mehr über die Zitate im Kopf aus. -/
+
+/-- Allaussage: Der Beitrag des Dienstgebers steigt mit der Beitragsgrundlage nie ab (§ 51 Abs 1 Z 2 ASVG: 1,1 % der
+    allgemeinen Beitragsgrundlage; im Modell abgerundet). -/
+theorem dienstgeber_monoton (bgl bgl' : Nat) (h : bgl ≤ bgl') : dienstgeber bgl ≤ dienstgeber bgl' := by
+  simp only [dienstgeber, ASVG.Beitragsgrundlage.beitrag, ASVG.Beitragsgrundlage.uv]
+  omega
+
+/-- Allaussage (scharfe Grenze, Verallgemeinerung von `dienstgeber_ab`): Der Dienstgeber zahlt genau dann mindestens so
+    viel wie der Selbständige (12,95 Euro), wenn die Beitragsgrundlage mindestens 1 177,28 Euro beträgt. Gilt im Modell
+    mit abgerundetem Dienstgeberbeitrag; der Gesetzestext regelt die Rundung nicht. -/
+theorem dienstgeber_mindestens_selbstaendig_gdw (bgl : Nat) :
+    selbstaendig2026 ≤ dienstgeber bgl ↔ 117728 ≤ bgl := by
+  simp only [dienstgeber, ASVG.Beitragsgrundlage.beitrag, ASVG.Beitragsgrundlage.uv, selbstaendig2026]
+  omega
+
+/-- Allaussage: Bei jedem laufenden Entgelt eines vollen Kalendermonats zahlt der Dienstgeber im Modell höchstens
+    76,23 Euro Unfallversicherung (2026), und genau dann 76,23 Euro, wenn das laufende Entgelt mindestens 6 930 Euro
+    beträgt (Höchstbeitragsgrundlage). -/
+theorem dienstgeber_monat_hoechstens (e : ASVG.Beitragsgrundlage.Entgelt) :
+    dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026 e) ≤ 7623 ∧
+    (dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026 e) = 7623 ↔
+      693000 ≤ e.laufend) := by
+  simp only [dienstgeber, ASVG.Beitragsgrundlage.beitrag, ASVG.Beitragsgrundlage.uv,
+    ASVG.Beitragsgrundlage.beitragsgrundlageMonat, ASVG.Beitragsgrundlage.beitragsgrundlage,
+    ASVG.Beitragsgrundlage.hbgTag2026]
+  omega
+
+/-- Beispiel (beide Seiten der Grenze von `dienstgeber_monat_hoechstens`): Bei 6 929,99 Euro laufendem Entgelt zahlt
+    der Dienstgeber 76,22 Euro, bei 6 930 Euro und bei 9 000 Euro je 76,23 Euro. -/
+example :
+    dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026
+      { laufend := 692999 }) = 7622 ∧
+    dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026
+      { laufend := 693000 }) = 7623 ∧
+    dienstgeber (ASVG.Beitragsgrundlage.beitragsgrundlageMonat ASVG.Beitragsgrundlage.hbgTag2026
+      { laufend := 900000 }) = 7623 := by
+  decide
+
+/-- Allaussage: Die Aufwertung ist in beiden Argumenten monoton (höherer Betrag oder höhere Aufwertungszahl ergibt nie
+    weniger). -/
+theorem aufwerten_monoton (b b' az az' : Nat) (hb : b ≤ b') (haz : az ≤ az') :
+    aufwerten b az ≤ aufwerten b' az' := by
+  simp only [aufwerten]
+  have h1 : b * az ≤ b' * az' := Nat.mul_le_mul hb haz
+  omega
+
+/-- Allaussage: Der Betrag 2027 ist genau bei der Aufwertungszahl 1,000 gleich dem von 2026 (bei jeder anderen
+    Aufwertungszahl verschieden; schon bei 1,001 ist er um einen Cent höher;
+    Aufwertungszahl in Tausendsteln, Rundung kaufmännisch, Annahme 2). -/
+theorem selbstaendig2027_gleich_gdw (az : Nat) :
+    selbstaendig2027 az = selbstaendig2026 ↔ az = 1000 := by
+  simp only [selbstaendig2027, aufwerten, selbstaendig2026]
+  omega
+
+/-- Beispiel (Anwendung von `selbstaendig2027_gleich_gdw`): Bei 1,000 bleibt es bei 12,95 Euro, bei 1,001 sind es 12,96 Euro,
+    bei 0,999 (Abwertung, kein Fall des Gesetzes) 12,94 Euro. -/
+example : selbstaendig2027 1000 = 1295 ∧ selbstaendig2027 1001 = 1296 ∧ selbstaendig2027 999 = 1294 := by
+  decide
+
+/-- Allaussage: Bei jeder Aufwertungszahl steigt der Betrag 2027 je Tausendstel höchstens um 2 Cent (1,295 Cent je
+    Tausendstel, aufgerundet), und das Jahr mit zwölf Monaten kostet mindestens die 155,40 Euro von 2026, sofern die
+    Aufwertungszahl mindestens 1,000 beträgt. -/
+theorem selbstaendig2027_schritt (az : Nat) (h : 1000 ≤ az) :
+    selbstaendig2027 (az + 1) ≤ selbstaendig2027 az + 2 ∧ 15540 ≤ selbstaendigJahr (selbstaendig2027 az) 12 := by
+  simp only [selbstaendig2027, aufwerten, selbstaendig2026, selbstaendigJahr]
+  omega
+
+/-- Allaussage zu `selbstaendig_teiljahr`: In einem Kalenderjahr zahlt ein Selbständiger 2026 im Modell nie mehr als
+    155,40 Euro, wenn er höchstens zwölf Versicherungsmonate hat, und genau dann 155,40 Euro, wenn er zwölf hat. -/
+theorem selbstaendig_jahr_hoechstens (m : Nat) (h : m ≤ 12) :
+    selbstaendigJahr selbstaendig2026 m ≤ 15540 ∧ (selbstaendigJahr selbstaendig2026 m = 15540 ↔ m = 12) := by
+  simp only [selbstaendigJahr, selbstaendig2026]
+  omega
+
+/-- Beispiel (Anwendung auf Zahlen): Mit der angenommenen Aufwertungszahl 1,030 beträgt der Betrag 2027 13,34 Euro
+    (1 295 Cent mal 1,030, gerundet 1 334 Cent), das Jahr 160,08 Euro. Die Aufwertungszahl 2027 ist Parameter und nicht
+    kundgemacht. -/
+example : selbstaendig2027 1030 = 1334 ∧ selbstaendigJahr (selbstaendig2027 1030) 12 = 16008 := by
   decide
 
 end AustrianLawLean.ASVG.Unfallversicherungsbeitrag
