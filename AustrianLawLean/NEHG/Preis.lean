@@ -323,6 +323,28 @@ theorem kosten_40_liter :
     kostenCent 2026 12 .benzinBio 40 = some 499 ∧ kostenCent 2027 1 .benzinBio 40 = some 499 := by
   decide
 
+/-- Anlage 1 (`NOR40262200`), alle Zeilen, die das Modell führt (Kopf, Zeilen der Anlage 1): Benzin 2,38 und 2,27, Gasöl 2,67 und
+    2,50 kg je Liter, Heizöl 3,24 und mit Beimischung 3,04 kg je kg, Heizöl als Treibstoff 2,98 kg je Liter, Flüssiggas 2,96 kg je
+    kg, Kerosin 2,57 kg je Liter; je Liter gelten Benzin, Gasöl, Heizöl als Treibstoff und Kerosin, je kg Heizöl (auch mit
+    Beimischung) und Flüssiggas. -/
+theorem faktoren_anlage_1 :
+    faktor .benzin = 2380 ∧ faktor .benzinBio = 2270 ∧ faktor .gasoel = 2670 ∧ faktor .gasoelBio = 2500 ∧
+    faktor .heizoel = 3240 ∧ faktor .heizoelBio = 3040 ∧ faktor .heizoelTreibstoff = 2980 ∧
+    faktor .fluessiggas = 2960 ∧ faktor .kerosin = 2570 ∧
+    jeLiter .benzin = true ∧ jeLiter .benzinBio = true ∧ jeLiter .gasoel = true ∧ jeLiter .gasoelBio = true ∧
+    jeLiter .heizoel = false ∧ jeLiter .heizoelBio = false ∧ jeLiter .heizoelTreibstoff = true ∧
+    jeLiter .fluessiggas = false ∧ jeLiter .kerosin = true := by
+  decide
+
+/-- Die Rundung der Kosten und der Tonnen an der Grenze: Ein Zertifikat deckt genau 1 000 000 g. 999 999 g sind noch keine
+    ganze Tonne, 1 000 000 g eine, 1 999 999 g eine, 2 000 000 g zwei. Für 38 250 Liter Benzin (91 035 000 g, Ausgabewert 55 Euro)
+    sind es 5 006,925 Euro, abgerundet 5 006,92 Euro (500 692 Cent); ein Teiler von 999 999 oder 1 000 001 statt 1 000 000 würde
+    um einen Cent abweichen. -/
+theorem tonnen_und_kosten_grenzen :
+    tonnen 999999 = 0 ∧ tonnen 1000000 = 1 ∧ tonnen 1999999 = 1 ∧ tonnen 2000000 = 2 ∧
+    kostenCent 2026 12 .benzin 38250 = some 500692 ∧ kostenCent 2026 12 .benzin 100 = some 1309 := by
+  decide
+
 /-- Bagatellschwelle: 999 999 g sind unter einer Tonne, 1 000 000 g nicht mehr. Ein Auto mit 2 000 Liter Benzin im Jahr (4,76
     Tonnen) ist über der Schwelle. -/
 theorem bagatelle_grenze :

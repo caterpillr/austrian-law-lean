@@ -34,29 +34,29 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 12. 12. 2026: `ris.py judikatur "HSG 2014 §38"` bei VwGH und VfGH (je 0 Treffer), Volltextsuche
-„Studierendenbeitrag Hochschülerschaft“ bei VwGH (0 Treffer), VfGH (1 Treffer: G58/2013 zum HSG 1998, nicht zur Höhe) und
+»Studierendenbeitrag Hochschülerschaft« bei VwGH (0 Treffer), VfGH (1 Treffer: G58/2013 zum HSG 1998, nicht zur Höhe) und
 BVwG (3 Treffer). Zur Rechnung nach Abs 3 (Kette oder Ausgangswert) gibt es keine Entscheidung.
 
 * **BVwG 20. 8. 2026, W227 2320770-1** (`ECLI:AT:BVWG:2026:W227.2320770.1.00`, kein Höchstgericht), zum Studienbeitrag
-  für das Sommersemester 2025: „Der Studienbeitrag nach § 91 Abs. 1 UG betrug EUR 363,36. Der darüber hinausgehende Betrag
+  für das Sommersemester 2025: »Der Studienbeitrag nach § 91 Abs. 1 UG betrug EUR 363,36. Der darüber hinausgehende Betrag
   von EUR 24,70 entfiel auf den davon rechtlich zu unterscheidenden Studierendenbeitrag nach dem HSG 2014. Über dessen
   Leistungspflicht entscheidet gemäß § 67 Abs. 3 HSG 2014 die jeweilige Hochschulvertretung. Die Universität ist lediglich
-  mit der Einhebung betraut, nicht aber zur bescheidmäßigen Feststellung dieser Beitragspflicht zuständig.“ Im Modell ist das
+  mit der Einhebung betraut, nicht aber zur bescheidmäßigen Feststellung dieser Beitragspflicht zuständig.« Im Modell ist das
   die festgestellte Höhe für das Studienjahr 2024/25 (`veroeffentlicht`), siehe den Befund zur Rechnung vom Ausgangswert.
 
-**Materialien:** ErläutRV 136 BlgNR XXV. GP, Zu § 38 (parlament.gv.at, gelesen am 12. 12. 2026): „Auch wurde der aktuelle
-Studierendenbeitrag in der Höhe von 18,00 Euro in dieses Bundesgesetz aufgenommen.“ Zur Rechnung nach Abs 3 sagen sie nichts.
+**Materialien:** ErläutRV 136 BlgNR XXV. GP, Zu § 38 (parlament.gv.at, gelesen am 12. 12. 2026): »Auch wurde der aktuelle
+Studierendenbeitrag in der Höhe von 18,00 Euro in dieses Bundesgesetz aufgenommen.« Zur Rechnung nach Abs 3 sagen sie nichts.
 
 **Daten (keine Rechtsquelle):** Verbraucherpreisindex 2010 für Juni, Statistik Austria, gelesen am 12. 12. 2026 in der
 Indexübersicht der Wirtschaftskammer (wko.at, Datei „uebersicht-vpi.pdf“) und gleichlautend in der Tabelle der
 Landesstatistik Steiermark: 2014 110,1; 2015 111,2; 2016 111,9; 2017 114,0; 2018 116,3; 2019 118,2; 2020 119,6; 2021 122,9;
 2022 133,6; 2023 144,2; 2024 148,6; 2025 153,5 (`vpiJuni`). Veröffentlichte Beiträge (keine Kundmachung im RIS; die
-Bekanntgabe nach Abs 3 Satz 5 selbst wurde nicht gefunden): Universität Graz, Nachricht vom 7. 4. 2026: „Der ÖH-Beitrag erhöht
-sich ab dem Wintersemester 2026/27und beträgt dann € 26,20.“ (so im Original); ÖH-Bundesvertretung, Seite „ÖH-Beitrag“
-(oeh.ac.at, abgerufen am 12. 12. 2026, ohne Angabe des Studienjahrs): unter „Höhe des ÖH-Beitrages?“ „EUR 26,20“ und „Grundsätzlich werden von deinem ÖH-Beitrag 70 Cent für die ÖH-Unfall- und
-Haftpflichtversicherung verwendet“; oesterreich.gv.at (Stand 27. 1. 2026): „Der Versicherungsbeitrag von 0,70 Euro pro
+Bekanntgabe nach Abs 3 Satz 5 selbst wurde nicht gefunden): Universität Graz, Nachricht vom 7. 4. 2026: »Der ÖH-Beitrag erhöht
+sich ab dem Wintersemester 2026/27und beträgt dann € 26,20.« (so im Original); ÖH-Bundesvertretung, Seite „ÖH-Beitrag“
+(oeh.ac.at, abgerufen am 12. 12. 2026, ohne Angabe des Studienjahrs): unter »Höhe des ÖH-Beitrages?« »EUR 26,20« und »Grundsätzlich werden von deinem ÖH-Beitrag 70 Cent für die ÖH-Unfall- und
+Haftpflichtversicherung verwendet«; oesterreich.gv.at (Stand 27. 1. 2026): »Der Versicherungsbeitrag von 0,70 Euro pro
 Semester wird bei Studienbeginn und der Meldung zur Fortsetzung des Studiums (Inskription) gemeinsam mit dem ÖH-Beitrag
-eingehoben.“
+eingehoben.«
 
 ## Befunde
 
@@ -83,11 +83,11 @@ eingehoben.“
   feststellt, und die 26,20 Euro ab dem Wintersemester 2026/27. Die Kettenrechnung ergäbe 26,00 und 28,00 Euro
   (`kette_weicht_ab`). Das ist eine Anwendung auf veröffentlichte Zahlen, keine Entscheidung über die Lesart. Dass die 70 Cent
   zu dem Betrag nach Abs 3 hinzukommen und nicht in ihm stecken, ist eine Annahme (24,70 Euro sind kein Vielfaches von
-  50 Cent, 24,00 Euro sind eines); das BVwG nennt die ganzen 24,70 Euro den „Studierendenbeitrag nach dem HSG 2014“.
+  50 Cent, 24,00 Euro sind eines); das BVwG nennt die ganzen 24,70 Euro den »Studierendenbeitrag nach dem HSG 2014«.
   **Gegenlesart:** Wären die ganzen 24,70 Euro der Betrag nach Abs 3, passte keine der beiden Lesarten (vom Ausgangswert
   24,00, als Kette 26,00 Euro), und 24,70 Euro wären auch kein auf halbe Euro aufgerundeter Betrag. Der Befund hängt also an
-  der Annahme zu den 70 Cent; für 26,20 Euro stützt sie die Seite der ÖH-Bundesvertretung („70 Cent für die ÖH-Unfall- und
-  Haftpflichtversicherung“), für 24,70 Euro ist sie nicht eigens belegt.
+  der Annahme zu den 70 Cent; für 26,20 Euro stützt sie die Seite der ÖH-Bundesvertretung (»70 Cent für die ÖH-Unfall- und
+  Haftpflichtversicherung«), für 24,70 Euro ist sie nicht eigens belegt.
 
 **Annahmen:** (1) Der tatsächliche Betrag ist ein Parameter. Der Betrag ergibt sich aus 18 Euro
 (Ausgangswert Juni 2014) und der jährlich bekannt gegebenen Anpassung; die Höhe für das Studienjahr
@@ -384,7 +384,7 @@ def versicherungCent : Nat := 70
 
 /-- Veröffentlichte ÖH-Beiträge je Semester in Cent, wie sie die Quellen als ganzen Betrag nennen, für das
     Studienjahr, das im Herbst `j` beginnt: 2024/25 24,70 Euro (BVwG W227 2320770-1 für das
-    Sommersemester 2025, dort der ganze Betrag als „Studierendenbeitrag nach dem HSG 2014“), 2026/27 26,20 Euro
+    Sommersemester 2025, dort der ganze Betrag als »Studierendenbeitrag nach dem HSG 2014«), 2026/27 26,20 Euro
     (ÖH-Bundesvertretung, Seite „ÖH-Beitrag“, mit dem Hinweis, dass davon 70 Cent für die Versicherung verwendet
     werden, ohne Studienjahr; das Studienjahr nach der Nachricht der Universität Graz vom 7. 4. 2026: ab dem
     Wintersemester 2026/27). Dass die 70 Cent auch in den 24,70 Euro stecken, ist Annahme (Dateikopf, Gegenlesart). Andere Jahre:
@@ -424,6 +424,22 @@ def reihe2025 : List Nat := [1112, 1119, 1140, 1163, 1182, 1196, 1229, 1336, 144
 
 /-- Die ausgeschriebene Reihe ist die Reihe aus `vpiJuni`. -/
 theorem reihe2025_eq : reiheBis 2025 = some reihe2025 := by decide
+
+/-- Der Ausgangswert Juni 2014 steht zweimal im Modell (`vpiJuni2014` und der Eintrag 2014 in `vpiJuni`); beide sind 110,1.
+    Die beiden Stellen sind sonst nicht verknüpft, und ein Eintrag 110,0 in `vpiJuni` ändert den Beitrag 2015/16 (18,00 Euro)
+    wegen des Aufrundens nicht, deshalb ist die Gleichheit hier festgehalten. Außerhalb von 2014 bis 2025 gibt es keinen Wert. -/
+example : vpiJuni 2014 = some vpiJuni2014 ∧ vpiJuni 2013 = none ∧ vpiJuni 2026 = none ∧
+    beitragAusgangswert 2015 = some 1800 := by
+  decide
+
+/-- Gegenprobe zu `ausgangswert_trifft_veroeffentlicht` mit einem Studienjahr, das das Modell nicht als veröffentlicht führt
+    (`veroeffentlicht` ist dort `none`): Die Rechnung vom Ausgangswert ergibt für 2025/26 (Index Juni 2024, 148,6) 24,50 Euro,
+    mit 70 Cent Versicherung 25,20 Euro; diesen Betrag nennen die Universität Graz und die Pädagogische Hochschule Wien auf ihren
+    Seiten für das Studienjahr 2025/26 (Webseiten, gelesen am 12. 12. 2026, keine Rechtsquelle). Die Kettenrechnung ergäbe 27,00
+    Euro, also 27,70 Euro. -/
+example : (beitragAusgangswert 2025).map (· + versicherungCent) = some 2520 ∧
+    (beitragKette 2025).map (· + versicherungCent) = some 2770 := by
+  decide
 
 /-- Beispiel zu `kette_nie_unter_ausgangswert` mit den echten Indexwerten Juni 2015 bis Juni 2025: Die
     Kette liegt mit 28,00 Euro um 2,50 Euro über der Rechnung vom Ausgangswert (25,50 Euro). -/
