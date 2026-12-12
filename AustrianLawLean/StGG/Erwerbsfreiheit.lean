@@ -185,7 +185,7 @@ def Fall.gesetzlicheGrundlage (f : Fall) : Wertung :=
 
 /-- Der Sachverhalt der Schablone mit dem gegebenen Schutzbereich. -/
 def Fall.sachverhalt (f : Fall) (schutzbereich : Wertung) : Sachverhalt Grundrechte.Interesse :=
-  { schutzbereich := schutzbereich, eingriff := f.eingriff, gesetzlicheGrundlage := f.gesetzlicheGrundlage,
+  { schutzbereich := schutzbereich, eingriff := Wertung.ofBool f.eingriff, gesetzlicheGrundlage := f.gesetzlicheGrundlage,
     ziel := some .oeffentlich, zielVerfolgt := Wertung.und f.zweck.legitim f.zweckVerfolgt,
     verhaeltnismaessig := f.verhaeltnismaessig }
 

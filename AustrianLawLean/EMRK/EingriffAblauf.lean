@@ -6,22 +6,22 @@ import AustrianLawLean.EMRK.Eingriff
 
 Dieses Modul **ändert `EMRK/Eingriff.lean` nicht**. Es zeichnet die dortige Prüfung `Eingriff.pruefe` als Ablaufdiagramm (DOT, `Grundlagen/Diagramm.lean`)
 und rechnet für einen Sachverhalt den Weg durch das Diagramm aus. Der Rechtstext (Art 8 bis 11 EMRK, Abs 1 und 2, `NOR12016939`, `NOR12016941`, `NOR12016942`,
-RIS, Fassung 11. Dezember 2026) und die Rechtsprechung stehen in `EMRK/Eingriff.lean`; hier kommt keine neue Rechtsquelle hinzu und keine Rechtsfolge, die
+RIS, Fassung 12. Dezember 2026) und die Rechtsprechung stehen in `EMRK/Eingriff.lean`; hier kommt keine neue Rechtsquelle hinzu und keine Rechtsfolge, die
 dort nicht schon steht.
 
 Anders als bei den Fristen (`Grundlagen/Pflichtschablone.lean`) gibt es hier keine Zeit: Die Prüfung ist eine **Folge von Stufen** (Schutzbereich, Eingriff,
-feststehender Mangel, offene Stufe). Das Diagramm hat darum vier Entscheidungsknoten und zehn Endknoten (die möglichen Ausgänge von `Ergebnis`, wobei
+feststehender Mangel, offene Stufe). Das Diagramm hat darum vier Entscheidungsknoten und elf Endknoten (die möglichen Ausgänge von `Ergebnis`, wobei
 „verletzt“ und „offen“ nach dem Grund beziehungsweise der Stufe aufgeteilt sind):
 
 * `start` (Schutzbereich eröffnet?): `nein` führt nach `nichtBetroffen`, `offen` nach `offenSchutzbereich`, `ja` zum Knoten `eingriff`.
-* `eingriff` (liegt ein Eingriff vor?): nein führt nach `keinEingriff`, ja zum Knoten `mangel`.
+* `eingriff` (liegt ein Eingriff vor?): nein führt nach `keinEingriff`, offen nach `offenEingriff` (seit AP 204: `Sachverhalt.eingriff` ist eine Wertung), ja zum Knoten `mangel`.
 * `mangel` (steht ein Mangel fest?): gesetzliche Grundlage `nein` führt nach `verletztGrundlage`; Ziel nicht im Katalog oder nicht verfolgt nach
   `verletztZiel`; Abwägung `nein` nach `verletztVerhaeltnis`; kein feststehender Mangel zum Knoten `offenStufe`.
 * `offenStufe` (ist eine Stufe offen?): die erste offene Stufe führt nach `offenGrundlage`, `offenZiel` oder `offenVerhaeltnis`; sind alle `ja`, nach `gerechtfertigt`.
 
 ## Wertungen (AGENTS.md 3.2)
 
-Das Modul rechnet keine neue Wertung. Der Weg (`pfad`) folgt genau dem Fallunterschied von `Eingriff.pruefe`; `offen` ist ein eigener Endknoten (gelb), nie
+Das Modul rechnet keine neue Wertung. Der Weg (`pfad`) folgt genau dem Fallunterschied von `Eingriff.pruefe`; `offen` ist ein eigener Endknoten (gelb, auch am Eingriff), nie
 „gerechtfertigt“ und nie „verletzt“. `nichtBetroffen` und `keinEingriff` sind Endknoten ohne Wertung (grau): Sie sagen nur, dass dieses Grundrecht nicht
 berührt wird, nicht, dass die Maßnahme erlaubt wäre (so schon `Eingriff.Ergebnis`).
 
@@ -29,12 +29,12 @@ berührt wird, nicht, dass die Maßnahme erlaubt wäre (so schon `Eingriff.Ergeb
 
 * **Der Weg endet im Ergebnis (`pfad_endet_im_ergebnis`):** Das letzte Element von `pfad g s` ist `knotenId (pruefe g s)`, für jeden Sachverhalt und jedes Schema.
 * **Der Weg ist ein Weg im Diagramm (`pfad_folgt_kanten`):** Jedes aufeinanderfolgende Paar von `pfad g s` ist eine Kante von `diagramm`. Beim Fall
-  „Zielverfolgung offen“ ist das nicht trivial: `erstOffen` gibt nie `schutzbereich` zurück (`erstOffen_ne_schutzbereich`), sonst gäbe es
-  einen Weg von `offenStufe` nach `offenSchutzbereich`, den das Diagramm nicht hat.
+  „Zielverfolgung offen“ ist das nicht trivial: `erstOffen` gibt nie `schutzbereich` oder `eingriff` zurück (`erstOffen_ne_frueh`), sonst gäbe es
+  einen Weg von `offenStufe` nach `offenSchutzbereich` oder `offenEingriff`, den das Diagramm nicht hat.
 * **Jedes Ergebnis hat einen Endknoten (`knotenId_endknoten`)** und **jeder Endknoten ist erreichbar (`endknoten_erreichbar`, mit `art8`)**: das Diagramm zeichnet
   nichts, was die Prüfung nicht liefert, und lässt nichts aus.
-* **Das Diagramm ist wohlgeformt (`diagramm_wohlgeformt`):** eindeutige Knotenkennungen, alle Kanten verbinden vorhandene Knoten; vier Entscheidungsknoten, zehn Endknoten
-  und 13 Kanten (`diagramm_zaehlen`).
+* **Das Diagramm ist wohlgeformt (`diagramm_wohlgeformt`):** eindeutige Knotenkennungen, alle Kanten verbinden vorhandene Knoten; vier Entscheidungsknoten, elf Endknoten
+  und 14 Kanten (`diagramm_zaehlen`).
 * **Der markierte Weg (`pfadDiagramm`):** Die Knoten auf dem Weg sind markiert (`pfadDiagramm_aktuell_iff`), die Kanten bleiben gleich.
 
 ## Nicht modelliert
@@ -59,11 +59,12 @@ def Ergebnis.knotenId : Ergebnis → String
   | .verletzt .unverhaeltnismaessig => "verletztVerhaeltnis"
   | .gerechtfertigt => "gerechtfertigt"
   | .offen .schutzbereich => "offenSchutzbereich"
+  | .offen .eingriff => "offenEingriff"
   | .offen .gesetzlicheGrundlage => "offenGrundlage"
   | .offen .ziel => "offenZiel"
   | .offen .verhaeltnismaessigkeit => "offenVerhaeltnis"
 
-/-- Das Diagramm der Eingriffsprüfung (vier Entscheidungsknoten, zehn Endknoten, 13 Kanten). -/
+/-- Das Diagramm der Eingriffsprüfung (vier Entscheidungsknoten, elf Endknoten, 14 Kanten). -/
 def diagramm : Diagramm where
   titel := "Eingriffsprüfung (Art 8, 10, 11 EMRK)"
   knoten :=
@@ -77,6 +78,7 @@ def diagramm : Diagramm where
       { id := "verletztZiel", beschriftung := "verletzt:\nkein legitimes Ziel", art := .verletzt },
       { id := "verletztVerhaeltnis", beschriftung := "verletzt:\nunverhältnismäßig", art := .verletzt },
       { id := "offenSchutzbereich", beschriftung := "offen:\nSchutzbereich", art := .offen },
+      { id := "offenEingriff", beschriftung := "offen:\nEingriff", art := .offen },
       { id := "offenGrundlage", beschriftung := "offen:\ngesetzliche Grundlage", art := .offen },
       { id := "offenZiel", beschriftung := "offen:\nZielverfolgung", art := .offen },
       { id := "offenVerhaeltnis", beschriftung := "offen:\nVerhältnismäßigkeit", art := .offen },
@@ -86,6 +88,7 @@ def diagramm : Diagramm where
       { von := "start", nach := "offenSchutzbereich", beschriftung := "offen" },
       { von := "start", nach := "eingriff", beschriftung := "ja" },
       { von := "eingriff", nach := "keinEingriff", beschriftung := "nein" },
+      { von := "eingriff", nach := "offenEingriff", beschriftung := "offen" },
       { von := "eingriff", nach := "mangel", beschriftung := "ja" },
       { von := "mangel", nach := "verletztGrundlage", beschriftung := "Grundlage nein" },
       { von := "mangel", nach := "verletztZiel", beschriftung := "Ziel nicht im Katalog\noder nicht verfolgt" },
@@ -99,10 +102,10 @@ def diagramm : Diagramm where
 /-- Das Diagramm ist wohlgeformt: eindeutige Kennungen, alle Kanten verbinden vorhandene Knoten. -/
 theorem diagramm_wohlgeformt : diagramm.Wohlgeformt := by decide
 
-/-- **Das Diagramm in Zahlen:** vier Entscheidungsknoten (Anfang oder Zwischenknoten), zehn Endknoten, 13 Kanten; die DOT-Datei hat 6 + 14 + 13 = 33 Zeilen. -/
+/-- **Das Diagramm in Zahlen:** vier Entscheidungsknoten (Anfang oder Zwischenknoten), elf Endknoten, 14 Kanten; die DOT-Datei hat 6 + 15 + 14 = 35 Zeilen. -/
 theorem diagramm_zaehlen :
-    diagramm.knoten.length = 14 ∧ diagramm.endknoten.length = 10 ∧ diagramm.kanten.length = 13 ∧
-    diagramm.zeilen.length = 33 := by decide +kernel
+    diagramm.knoten.length = 15 ∧ diagramm.endknoten.length = 11 ∧ diagramm.kanten.length = 14 ∧
+    diagramm.zeilen.length = 35 := by decide +kernel
 
 /-- Der Weg durch das Diagramm für einen Sachverhalt: die Kennungen der Knoten, in der Reihenfolge der Prüfung. Er folgt dem Fallunterschied von `Eingriff.pruefe`. -/
 def pfad {Z : Type} [DecidableEq Z] (g : Schema Z) (s : Sachverhalt Z) : List String :=
@@ -110,8 +113,11 @@ def pfad {Z : Type} [DecidableEq Z] (g : Schema Z) (s : Sachverhalt Z) : List St
   | .nein => ["start", "nichtBetroffen"]
   | .offen => ["start", "offenSchutzbereich"]
   | .ja =>
-    if s.eingriff = false then ["start", "eingriff", "keinEingriff"]
-    else match mangel? g s with
+    match s.eingriff with
+    | .nein => ["start", "eingriff", "keinEingriff"]
+    | .offen => ["start", "eingriff", "offenEingriff"]
+    | .ja =>
+      match mangel? g s with
       | some m => ["start", "eingriff", "mangel", Ergebnis.knotenId (.verletzt m)]
       | none => match erstOffen s with
         | some st => ["start", "eingriff", "mangel", "offenStufe", Ergebnis.knotenId (.offen st)]
@@ -124,25 +130,27 @@ theorem pfad_endet_im_ergebnis {Z : Type} [DecidableEq Z] (g : Schema Z) (s : Sa
   | nein => simp [pfad, pruefe, hs, Ergebnis.knotenId]
   | offen => simp [pfad, pruefe, hs, Ergebnis.knotenId]
   | ja =>
-    by_cases he : s.eingriff = false
-    · simp [pfad, pruefe, hs, he, Ergebnis.knotenId]
-    · cases hm : mangel? g s with
+    cases he : s.eingriff with
+    | nein => simp [pfad, pruefe, hs, he, Ergebnis.knotenId]
+    | offen => simp [pfad, pruefe, hs, he, Ergebnis.knotenId]
+    | ja =>
+      cases hm : mangel? g s with
       | some m => simp [pfad, pruefe, hs, he, hm, Ergebnis.knotenId]
       | none =>
         cases he2 : erstOffen s with
         | some st => simp [pfad, pruefe, hs, he, hm, he2, Ergebnis.knotenId]
         | none => simp [pfad, pruefe, hs, he, hm, he2, Ergebnis.knotenId]
 
-/-- `erstOffen` gibt nie die Stufe `schutzbereich` zurück (er prüft nur Grundlage, Ziel und Abwägung). -/
-theorem erstOffen_ne_schutzbereich {Z : Type} (s : Sachverhalt Z) (st : Stufe) (h : erstOffen s = some st) :
-    st ≠ .schutzbereich := by
+/-- `erstOffen` gibt nie die Stufen `schutzbereich` und `eingriff` zurück (er prüft nur Grundlage, Ziel und Abwägung). -/
+theorem erstOffen_ne_frueh {Z : Type} (s : Sachverhalt Z) (st : Stufe) (h : erstOffen s = some st) :
+    st ≠ .schutzbereich ∧ st ≠ .eingriff := by
   unfold erstOffen at h
   split at h
-  · cases h; intro h'; cases h'
+  · cases h; exact ⟨fun h' => (nomatch h'), fun h' => (nomatch h')⟩
   · split at h
-    · cases h; intro h'; cases h'
+    · cases h; exact ⟨fun h' => (nomatch h'), fun h' => (nomatch h')⟩
     · split at h
-      · cases h; intro h'; cases h'
+      · cases h; exact ⟨fun h' => (nomatch h'), fun h' => (nomatch h')⟩
       · cases h
 
 /-- Gibt es im Diagramm eine Kante von `a` nach `b`? -/
@@ -164,14 +172,16 @@ theorem pfad_folgt_kanten {Z : Type} [DecidableEq Z] (g : Schema Z) (s : Sachver
     simp only [pfad, hs]
     split
     · decide
+    · decide
     · split
       · rename_i m _
         cases m <;> decide
       · split
         · rename_i st hst
-          have hne := erstOffen_ne_schutzbereich s st hst
+          obtain ⟨hne, hne2⟩ := erstOffen_ne_frueh s st hst
           cases st
           · exact absurd rfl hne
+          · exact absurd rfl hne2
           all_goals decide
         · decide
 
@@ -183,20 +193,21 @@ theorem knotenId_endknoten (e : Ergebnis) :
   | offen st => cases st <;> decide
   | _ => decide
 
-/-- Zehn Sachverhalte, einer je Endknoten (Art 8, Ziel „Gesundheit“; Abwandlungen von `Eingriff.vollstaendig`). -/
+/-- Elf Sachverhalte, einer je Endknoten (Art 8, Ziel „Gesundheit“; Abwandlungen von `Eingriff.vollstaendig`). -/
 def belege : List (Sachverhalt Ziel) :=
   [ { vollstaendig .gesundheit with schutzbereich := .nein },
-    { vollstaendig .gesundheit with eingriff := false },
+    { vollstaendig .gesundheit with eingriff := .nein },
     { vollstaendig .gesundheit with gesetzlicheGrundlage := .nein },
     { vollstaendig .gesundheit with ziel := none },
     { vollstaendig .gesundheit with verhaeltnismaessig := .nein },
     { vollstaendig .gesundheit with schutzbereich := .offen },
+    { vollstaendig .gesundheit with eingriff := .offen },
     { vollstaendig .gesundheit with gesetzlicheGrundlage := .offen },
     { vollstaendig .gesundheit with zielVerfolgt := .offen },
     { vollstaendig .gesundheit with verhaeltnismaessig := .offen },
     vollstaendig .gesundheit ]
 
-/-- **Jeder Endknoten ist erreichbar:** Die zehn Sachverhalte von `belege` enden (nach Art 8) in den zehn verschiedenen Endknoten des Diagramms. -/
+/-- **Jeder Endknoten ist erreichbar:** Die elf Sachverhalte von `belege` enden (nach Art 8) in den elf verschiedenen Endknoten des Diagramms. -/
 theorem endknoten_erreichbar :
     belege.map (fun s => (pfad art8 s).getLast?) =
       (diagramm.endknoten.map (·.id)).map some := by decide

@@ -273,7 +273,7 @@ def pruefeImmanent (s : ImmanentSachverhalt) : ImmanentErgebnis :=
     else if s.art = .gezielt then .verletzt .gezielterEingriff
     else if s.abwaegungDurchgefuehrt = false then .verletzt .keineAbwaegung
     else ImmanentErgebnis.ofEingriff (pruefe immanent
-      { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := s.gesetzlicheGrundlage,
+      { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := s.gesetzlicheGrundlage,
         ziel := some .schutzAnderesRechtsgut, zielVerfolgt := s.schutzAnderesRechtsgut,
         verhaeltnismaessig := s.verhaeltnismaessig })
 

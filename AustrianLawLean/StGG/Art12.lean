@@ -182,13 +182,13 @@ theorem doppelpruefung_beispiel :
     die Notwendigkeit. -/
 def sachverhaltErklaerung (verein : Wertung) (g : Gesetzwidrigkeit) (ziel : Option Ziel) (zielVerfolgt : Wertung) :
     Sachverhalt Ziel :=
-  { schutzbereich := verein, eingriff := true, gesetzlicheGrundlage := g.wuerdeGesetzwidrigSein, ziel := ziel,
+  { schutzbereich := verein, eingriff := .ja, gesetzlicheGrundlage := g.wuerdeGesetzwidrigSein, ziel := ziel,
     zielVerfolgt := zielVerfolgt, verhaeltnismaessig := g.art11Abs2 }
 
 /-- Die behördliche Auflösung nach § 29 Abs 1 VerG als Eingriff. -/
 def sachverhaltAufloesung (verein : Wertung) (a : Aufloesungsgrund) (ziel : Option Ziel) (zielVerfolgt : Wertung) :
     Sachverhalt Ziel :=
-  { schutzbereich := verein, eingriff := true, gesetzlicheGrundlage := a.grund, ziel := ziel,
+  { schutzbereich := verein, eingriff := .ja, gesetzlicheGrundlage := a.grund, ziel := ziel,
     zielVerfolgt := zielVerfolgt, verhaeltnismaessig := a.art11Abs2 }
 
 /-- Steht fest, dass kein Gesetzwidrigkeitsgrund vorliegt (`= .nein`), ist die Erklärung ohne Grundlage

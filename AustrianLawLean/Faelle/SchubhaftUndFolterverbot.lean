@@ -77,7 +77,7 @@ def schubhaft : Schubhaft.Sachverhalt := Schubhaft.leer
 
 /-- Die Lage nach Art 5 Abs 1 lit f EMRK: gesetzliche Grundlage und Verhältnismäßigkeit sind angenommen `ja`; ob das Ziel (Ausweisungsverfahren) verfolgt wird, folgt aus der Gefahr im Zielstaat (Lesart). -/
 def lageArt5 (g : Ausweisung.Gefahr) : Eingriff.Sachverhalt Freiheit.EmrkGrund :=
-  { schutzbereich := .ja, eingriff := true, gesetzlicheGrundlage := .ja, ziel := some .ausweisungOderAuslieferung,
+  { schutzbereich := .ja, eingriff := .ja, gesetzlicheGrundlage := .ja, ziel := some .ausweisungOderAuslieferung,
     zielVerfolgt := Wertung.nicht (Ausweisung.unzulaessig50 g zielstaat), verhaeltnismaessig := .ja }
 
 /-- Beide Maßstäbe: die Bool-Prüfung des FPG als `ja`/`nein`, dazu das Ergebnis nach Art 5 EMRK (Kleene-„und“). -/

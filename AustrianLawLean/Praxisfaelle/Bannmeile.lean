@@ -74,7 +74,7 @@ def teilnahmeEnde : Nat := uhr 12 28
 /-- Der Sachverhalt der Eingriffsprüfung: Schutzbereich (Annahme), Eingriff (Bestrafung), gesetzliche Grundlage aus dem Verbot nach § 7, Ziel (Annahme),
     Verhältnismäßigkeit (Übersetzung der Wertung des VfGH). -/
 def fall : Sachverhalt Ziel :=
-  { schutzbereich := .ja, eingriff := true,
+  { schutzbereich := .ja, eingriff := .ja,
     gesetzlicheGrundlage := verbotNachParagraph7 true 300 landtag teilnahmeBeginn,
     ziel := some .oeffentlicheSicherheit, zielVerfolgt := .ja, verhaeltnismaessig := .ja }
 

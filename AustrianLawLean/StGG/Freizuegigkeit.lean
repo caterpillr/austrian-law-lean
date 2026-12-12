@@ -195,12 +195,12 @@ def Fall.schutzbereichZP (f : Fall) : Wertung :=
 /-- Prüfung nach Art 2 des 4. ZP (Schablone `EMRK.Eingriff.pruefe`). -/
 def pruefeZP (f : Fall) : Ergebnis :=
   pruefe f.schema
-    { schutzbereich := f.schutzbereichZP, eingriff := f.eingriff, gesetzlicheGrundlage := f.grundlage, ziel := f.ziel,
+    { schutzbereich := f.schutzbereichZP, eingriff := Wertung.ofBool f.eingriff, gesetzlicheGrundlage := f.grundlage, ziel := f.ziel,
       zielVerfolgt := f.zielVerfolgt, verhaeltnismaessig := f.verhaeltnismaessig }
 
 /-- Der StGG-Sachverhalt: das einzige Ziel ist das öffentliche Interesse. -/
 def Fall.stggSachverhalt (f : Fall) : Sachverhalt Grundrechte.Interesse :=
-  { schutzbereich := f.schutzbereich, eingriff := f.eingriff, gesetzlicheGrundlage := f.grundlage,
+  { schutzbereich := f.schutzbereich, eingriff := Wertung.ofBool f.eingriff, gesetzlicheGrundlage := f.grundlage,
     ziel := some .oeffentlich, zielVerfolgt := f.zielVerfolgt, verhaeltnismaessig := f.verhaeltnismaessig }
 
 /-- Prüfung nach Art 4 StGG: Der Wortlaut nennt keinen Personenkreis; das Modell behandelt das Recht als Jedermann-Recht. -/

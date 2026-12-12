@@ -142,7 +142,7 @@ structure Massnahme where
 
 /-- Setzt die Maßnahme in die Eingriffsschablone ein (`EMRK.Eingriff.Sachverhalt`). -/
 def Massnahme.sachverhalt (m : Massnahme) : Sachverhalt Ziel :=
-  { schutzbereich := m.kindBetroffen, eingriff := m.beeintraechtigt, gesetzlicheGrundlage := m.gesetzlicheGrundlage,
+  { schutzbereich := m.kindBetroffen, eingriff := Wertung.ofBool m.beeintraechtigt, gesetzlicheGrundlage := m.gesetzlicheGrundlage,
     ziel := m.ziel, zielVerfolgt := m.zielVerfolgt, verhaeltnismaessig := m.verhaeltnismaessig }
 
 /-- **Art 1 iVm Art 7 BVG Kinderrechte:** Prüfung nach der Eingriffsschablone mit dem Katalog des Art 7 (`art7`). `offen` ist nie „gerechtfertigt“. -/
@@ -182,7 +182,7 @@ theorem erwaegung_heilt_nicht (m : Massnahme) (z : Ziel) (hz : z ∈ art7.ziele)
     (h3 : m.gesetzlicheGrundlage = .ja) (h4 : m.ziel = some z) (h5 : m.zielVerfolgt = .ja) (h6 : m.verhaeltnismaessig = .nein) :
     vorrangigeErwaegung m.kindBetroffen .ja = .gewahrt ∧ m.pruefe = .verletzt .unverhaeltnismaessig := by
   refine ⟨by simp [vorrangigeErwaegung, h1], ?_⟩
-  exact (EMRK.Eingriff.entscheidet_verhaeltnismaessig art7 m.sachverhalt z h1 h2 h3 h4 hz h5).2.1 h6
+  exact (EMRK.Eingriff.entscheidet_verhaeltnismaessig art7 m.sachverhalt z h1 (by simp [Massnahme.sachverhalt, Wertung.ofBool, h2]) h3 h4 hz h5).2.1 h6
 
 /-- Ist die Beschränkung feststehend unverhältnismäßig, ist die Maßnahme `verletzt`, gleich wie Grundlage und Zielverfolgung offen sind, sofern das Ziel im Katalog steht und die Grundlage nicht fehlt: ein feststehender Mangel schlägt Offen. -/
 theorem unverhaeltnismaessig_verletzt (m : Massnahme) (z : Ziel) (hz : z ∈ art7.ziele) (h1 : m.kindBetroffen = .ja) (h2 : m.beeintraechtigt = true)
@@ -193,7 +193,7 @@ theorem unverhaeltnismaessig_verletzt (m : Massnahme) (z : Ziel) (hz : z ∈ art
   obtain ⟨a, b, c, d, e, f⟩ := m
   simp only at h1 h2 h3 h4 h5 h6
   subst h1 h2 h4 h6
-  cases c <;> cases e <;> simp_all [Massnahme.pruefe, Massnahme.sachverhalt, EMRK.Eingriff.pruefe, EMRK.Eingriff.mangel?]
+  cases c <;> cases e <;> simp_all [Massnahme.pruefe, Massnahme.sachverhalt, Wertung.ofBool, EMRK.Eingriff.pruefe, EMRK.Eingriff.mangel?]
 
 /-- **Das Kindeswohl hat keinen absoluten Vorrang (G18/2014):** Eine Maßnahme, die das Kindeswohl beeinträchtigt, ist zu einem Ziel des Art 7 gerechtfertigt, wenn Grundlage, Zielverfolgung und Verhältnismäßigkeit `ja` sind. -/
 theorem kein_absoluter_vorrang :
