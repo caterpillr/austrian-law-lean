@@ -188,8 +188,16 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
   gesetzlich nicht geregelter Grund dieselbe Bedeutung hat wie die geregelten (§ 27i Abs 1 letzter Satz, RS0130860: „Das Gericht hat
   zu werten“), war ein `Bool := false`; ohne Angabe lieferte die Prüfung still „kein wichtiger Grund“. Jetzt ist `gleichwertig` eine
   `Wertung` (Voreinstellung `offen`): bei einem sonstigen Grund ist der Ausgang `Ergebnis.wichtigerGrundOffen`, bis das Gericht
-  gewertet hat. Das Feld `abhilfeErgriffen` bleibt `Bool`: Es hält die Tatsache fest, dass der Träger Maßnahmen ergriffen hat; ob
-  sie „zumutbar“ waren, ist mit `unzumutbar` mitgemeint (kein eigenes Feld; Folgekandidat für eine Aufspaltung).
+  gewertet hat.
+* **Die Abhilfe: Tatsache und Wertung getrennt (AP 209c Gruppe 8, Issue #854, `abhilfeErgriffen`, `abhilfeZumutbar`,
+  `abhilfe_zumutbarkeit_beispiele`):** Z 3 verlangt „ergriffene zumutbare Maßnahmen zur Abhilfe“. Dass der Träger Maßnahmen
+  ergriffen hat, ist eine Tatsache (`abhilfeErgriffen : Bool`, seit Gruppe 8 Pflichtfeld ohne stille Voreinstellung `false`);
+  ob sie „zumutbar“ waren, ist eine Wertung (`abhilfeZumutbar`, Voreinstellung `offen`), unabhängig von der Wertung, ob dem
+  Träger oder den anderen Bewohnern die Fortsetzung nicht mehr zugemutet werden kann (`unzumutbar`). Bisher war die Zumutbarkeit
+  der Abhilfe in `abhilfeErgriffen := true` versteckt. `grundLiegtVorW` verknüpft bei Z 3 die Tatsachen mit beiden Wertungen
+  (Kleene-„und“, jede genau einmal; Exaktheit über `Kuendigung.entscheide` wie bisher). **Annahme der Aufrufer:** Wer früher
+  `abhilfeErgriffen := true` schrieb und damit „zumutbare Abhilfe ergriffen“ meinte, schreibt jetzt zusätzlich
+  `abhilfeZumutbar := .ja` (die Beispiele in diesem Modul, `Fragen.Pflege` und `Faelle.DaheimOderHeim` tun es ausdrücklich).
 
 ## Nicht modelliert
 
@@ -399,8 +407,14 @@ structure Kuendigung where
   gruendeAngegeben : Bool := true
   /-- Die Ermahnung (Z 3: wegen der Störung, Z 4: nach Eintritt der Fälligkeit). -/
   ermahnung : Option Ermahnung := none
-  /-- Z 3: Der Träger hat zumutbare Maßnahmen zur Abhilfe ergriffen. -/
-  abhilfeErgriffen : Bool := false
+  /-- Z 3 (Tatsache, Pflichtfeld seit AP 209c Gruppe 8, früher `Bool := false`): Der Träger hat Maßnahmen zur Abhilfe der
+      Störung ergriffen. Ob diese Maßnahmen „zumutbar“ waren, ist die Wertung `abhilfeZumutbar` (Issue #854). -/
+  abhilfeErgriffen : Bool
+  /-- Z 3 (Wertung, Voreinstellung `offen`, nicht entschieden; neu seit AP 209c Gruppe 8, Issue #854): Die ergriffenen Maßnahmen
+      zur Abhilfe waren „zumutbar“ im Sinn des § 27i Abs 1 Z 3 (Würdigung des Einzelfalls; ob sie auch geeignet sein müssen, sagt der
+      Wortlaut nicht, das Modell verlangt es nicht ausdrücklich). Zählt
+      nur bei einer Störung (`Grund.stoerung`). Früher steckte das in `abhilfeErgriffen : Bool := false`. -/
+  abhilfeZumutbar : Grundlagen.Wertung.Wertung := .offen
   /-- Z 3: Der Heimbewohner stört weiter derart schwer, dass die Fortsetzung nicht mehr zugemutet
       werden kann (Wertung; Grad der Zumutbarkeit stark angehoben, RS0130861; Voreinstellung `offen`, nicht entschieden;
       seit AP 209c `Wertung`, früher `Bool := false`). -/
@@ -415,8 +429,9 @@ structure Kuendigung where
   deriving DecidableEq, Repr
 
 /-- Der Grund liegt nach den Tatbeständen des § 27i Abs 1 vor, als `Wertung`: Bei Z 3 Kleene-„und“ aus den Tatsachen
-    (ordnungsgemäße Ermahnung, ergriffene Abhilfe) und der Wertung `unzumutbar`: Fehlt eine Tatsache, ist das Ergebnis `nein`,
-    auch bei offener Zumutbarkeit; sonst entscheidet `unzumutbar` (`ja`, `nein` oder `offen`). Bei `sonstiger` entscheidet die
+    (ordnungsgemäße Ermahnung, ergriffene Abhilfe) und den beiden Wertungen `abhilfeZumutbar` („zumutbare Maßnahmen“) und
+    `unzumutbar` (Fortsetzung nicht mehr zumutbar): Fehlt eine Tatsache, ist das Ergebnis `nein`, auch bei offenen Wertungen;
+    sonst ist es `nein`, wenn eine Wertung `nein` ist, `ja`, wenn beide `ja` sind, und sonst `offen`. Bei `sonstiger` entscheidet die
     Wertung `gleichwertig` (RS0130860). Die übrigen Tatbestände sind aus den Tatsachen entschieden. -/
 def grundLiegtVorW (k : Kuendigung) : Grundlagen.Wertung.Wertung :=
   match k.grund with
@@ -426,7 +441,7 @@ def grundLiegtVorW (k : Kuendigung) : Grundlagen.Wertung.Wertung :=
       Grundlagen.Wertung.Wertung.und
         (Grundlagen.Wertung.Wertung.ofBool
           ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen))
-        k.unzumutbar
+        (Grundlagen.Wertung.Wertung.und k.abhilfeZumutbar k.unzumutbar)
   | .zahlungsverzug =>
       Grundlagen.Wertung.Wertung.ofBool
         ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate))
@@ -695,31 +710,31 @@ theorem ermahnung_beispiele :
 
 theorem kuendigung_alle_ausgaenge :
     -- Z 1: Betriebseinstellung, drei Monate
-    pruefeKuendigung { grund := .betriebEingestellt, kuendigungsMonat := 5 } = .zulaessigZumEnde 8 ∧
+    pruefeKuendigung { grund := .betriebEingestellt, abhilfeErgriffen := false, kuendigungsMonat := 5 } = .zulaessigZumEnde 8 ∧
     -- Z 2: Gesundheitszustand, ein Monat
-    pruefeKuendigung { grund := .gesundheit, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
+    pruefeKuendigung { grund := .gesundheit, abhilfeErgriffen := false, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
     -- Z 4: zwei Monate Verzug mit Ermahnung
-    pruefeKuendigung { grund := .zahlungsverzug, ermahnung := some ermahnungOk, verzugMonate := 2,
+    pruefeKuendigung { grund := .zahlungsverzug, abhilfeErgriffen := false, ermahnung := some ermahnungOk, verzugMonate := 2,
                        kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
     -- nur ein Monat Verzug
-    pruefeKuendigung { grund := .zahlungsverzug, ermahnung := some ermahnungOk, verzugMonate := 1,
+    pruefeKuendigung { grund := .zahlungsverzug, abhilfeErgriffen := false, ermahnung := some ermahnungOk, verzugMonate := 1,
                        kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
     -- zwei Monate Verzug, aber keine Ermahnung
-    pruefeKuendigung { grund := .zahlungsverzug, verzugMonate := 3, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
-    -- Z 3: Störung mit Ermahnung, Abhilfe und Unzumutbarkeit
+    pruefeKuendigung { grund := .zahlungsverzug, abhilfeErgriffen := false, verzugMonate := 3, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
+    -- Z 3: Störung mit Ermahnung, zumutbarer Abhilfe und Unzumutbarkeit
     pruefeKuendigung { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true,
-                       unzumutbar := .ja, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
+                       abhilfeZumutbar := .ja, unzumutbar := .ja, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
     -- Störung, aber nicht unzumutbar
     pruefeKuendigung { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true,
-                       unzumutbar := .nein, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
+                       abhilfeZumutbar := .ja, unzumutbar := .nein, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
     -- sonstiger Grund nur, wenn das Gericht ihn als gleichwertig wertet
-    pruefeKuendigung { grund := .sonstiger, gleichwertig := .ja, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
-    pruefeKuendigung { grund := .sonstiger, gleichwertig := .nein, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
-    pruefeKuendigung { grund := .sonstiger, kuendigungsMonat := 5 } = .wichtigerGrundOffen ∧
-    pruefeKuendigung { grund := .keiner, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
+    pruefeKuendigung { grund := .sonstiger, abhilfeErgriffen := false, gleichwertig := .ja, kuendigungsMonat := 5 } = .zulaessigZumEnde 6 ∧
+    pruefeKuendigung { grund := .sonstiger, abhilfeErgriffen := false, gleichwertig := .nein, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
+    pruefeKuendigung { grund := .sonstiger, abhilfeErgriffen := false, kuendigungsMonat := 5 } = .wichtigerGrundOffen ∧
+    pruefeKuendigung { grund := .keiner, abhilfeErgriffen := false, kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
     -- Form
-    pruefeKuendigung { grund := .gesundheit, schriftlich := false, kuendigungsMonat := 5 } = .formMangel ∧
-    pruefeKuendigung { grund := .gesundheit, gruendeAngegeben := false, kuendigungsMonat := 5 } = .formMangel := by
+    pruefeKuendigung { grund := .gesundheit, abhilfeErgriffen := false, schriftlich := false, kuendigungsMonat := 5 } = .formMangel ∧
+    pruefeKuendigung { grund := .gesundheit, abhilfeErgriffen := false, gruendeAngegeben := false, kuendigungsMonat := 5 } = .formMangel := by
   decide
 
 theorem z4_zahlung_beispiele :
@@ -762,10 +777,13 @@ theorem heimvertrag_verbrauchergeschaeft_beispiele :
 
 /-! ## Offene Zumutbarkeit: Verhaltenserhalt, Monotonie, Exaktheit (AP 209c) -/
 
-/-- **Satz (Verhalten wie bisher):** Sind die Zumutbarkeit und die Gleichwertigkeit entschieden (`ja` oder `nein`), rechnet
-    `pruefeKuendigung` wie die frühere Bool-Fassung (`unzumutbar` und `gleichwertig : Bool`, `ja` als `true`): Form, dann Grund
-    (bei Z 3 Ermahnung, Abhilfe und Unzumutbarkeit, bei einem sonstigen Grund die Gleichwertigkeit), dann das Ende. -/
-theorem pruefeKuendigung_wie_bisher (k : Kuendigung) (h : k.unzumutbar ≠ .offen) (hgl : k.gleichwertig ≠ .offen) :
+/-- **Satz (Verhalten wie bisher):** Sind die Zumutbarkeit der Fortsetzung (`unzumutbar`), die Gleichwertigkeit und die
+    Zumutbarkeit der Abhilfe (`abhilfeZumutbar`) entschieden (`ja` oder `nein`; die drei Hypothesen des Satzes), rechnet
+    `pruefeKuendigung` wie die frühere Bool-Fassung (`unzumutbar` und `gleichwertig : Bool`, `ja` als `true`, und das frühere
+    `abhilfeErgriffen` als „Abhilfe ergriffen und zumutbar“): Form, dann Grund (bei Z 3 Ermahnung, Abhilfe, deren Zumutbarkeit und
+    Unzumutbarkeit, bei einem sonstigen Grund die Gleichwertigkeit), dann das Ende. -/
+theorem pruefeKuendigung_wie_bisher (k : Kuendigung) (h : k.unzumutbar ≠ .offen) (hgl : k.gleichwertig ≠ .offen)
+    (hab : k.abhilfeZumutbar ≠ .offen) :
     pruefeKuendigung k =
       if !k.schriftlich || !k.gruendeAngegeben then .formMangel
       else if !(match k.grund with
@@ -773,7 +791,7 @@ theorem pruefeKuendigung_wie_bisher (k : Kuendigung) (h : k.unzumutbar ≠ .offe
           | .gesundheit => true
           | .stoerung =>
               (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen &&
-                decide (k.unzumutbar = .ja)
+                decide (k.abhilfeZumutbar = .ja) && decide (k.unzumutbar = .ja)
           | .zahlungsverzug =>
               (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate)
           | .sonstiger => decide (k.gleichwertig = .ja)
@@ -783,20 +801,22 @@ theorem pruefeKuendigung_wie_bisher (k : Kuendigung) (h : k.unzumutbar ≠ .offe
   by_cases hf : (!k.schriftlich || !k.gruendeAngegeben) = true
   · simp [hf]
   · simp only [hf, Bool.false_eq_true, ↓reduceIte]
-    cases hg : k.grund <;> cases hu : k.unzumutbar <;> cases hgw : k.gleichwertig <;>
+    cases hg : k.grund <;> cases hu : k.unzumutbar <;> cases hgw : k.gleichwertig <;> cases hz : k.abhilfeZumutbar <;>
       first
       | exact absurd hu h
       | exact absurd hgw hgl
+      | exact absurd hz hab
       | (cases hq : (match k.ermahnung with | some e => e.ordnungsgemaess | none => false) <;>
           cases ha : k.abhilfeErgriffen <;> cases hv : decide (2 ≤ k.verzugMonate) <;>
           simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.und])
 
-/-- Die Kündigung als Eingabe: `k'` verfeinert `k`, wenn es sich nur in den Wertungen `unzumutbar` und `gleichwertig`
-    unterscheidet und diese verfeinert; entschieden heißt: beide sind nicht `offen`. -/
+/-- Die Kündigung als Eingabe: `k'` verfeinert `k`, wenn es sich nur in den Wertungen `unzumutbar`, `gleichwertig` und
+    `abhilfeZumutbar` unterscheidet und diese verfeinert; entschieden heißt: keine der drei ist `offen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Kuendigung :=
-  ⟨fun k k' => ∃ u g, k' = { k with unzumutbar := u, gleichwertig := g } ∧
-      Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u ∧ Grundlagen.Wertung.Wertung.Verfeinert k.gleichwertig g,
-   fun k => k.unzumutbar ≠ .offen ∧ k.gleichwertig ≠ .offen⟩
+  ⟨fun k k' => ∃ u g a, k' = { k with unzumutbar := u, gleichwertig := g, abhilfeZumutbar := a } ∧
+      Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u ∧ Grundlagen.Wertung.Wertung.Verfeinert k.gleichwertig g ∧
+      Grundlagen.Wertung.Wertung.Verfeinert k.abhilfeZumutbar a,
+   fun k => k.unzumutbar ≠ .offen ∧ k.gleichwertig ≠ .offen ∧ k.abhilfeZumutbar ≠ .offen⟩
 
 /-- Das Ergebnis als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.wichtigerGrundOffen`. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
@@ -804,23 +824,26 @@ instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Ergebnis :=
 
 /-- **Satz (Monotonie, `grundLiegtVorW`):** Entscheidet man die Zumutbarkeit und die Gleichwertigkeit, verfeinert sich die
     Wertung des Grundes. -/
-theorem grundLiegtVorW_mono (k : Kuendigung) (u g : Grundlagen.Wertung.Wertung)
-    (hu : Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u) (hg : Grundlagen.Wertung.Wertung.Verfeinert k.gleichwertig g) :
-    Grundlagen.Wertung.Wertung.Verfeinert (grundLiegtVorW k) (grundLiegtVorW { k with unzumutbar := u, gleichwertig := g }) := by
+theorem grundLiegtVorW_mono (k : Kuendigung) (u g a : Grundlagen.Wertung.Wertung)
+    (hu : Grundlagen.Wertung.Wertung.Verfeinert k.unzumutbar u) (hg : Grundlagen.Wertung.Wertung.Verfeinert k.gleichwertig g)
+    (ha : Grundlagen.Wertung.Wertung.Verfeinert k.abhilfeZumutbar a) :
+    Grundlagen.Wertung.Wertung.Verfeinert (grundLiegtVorW k)
+      (grundLiegtVorW { k with unzumutbar := u, gleichwertig := g, abhilfeZumutbar := a }) := by
   unfold grundLiegtVorW
   cases k.grund <;> simp only [] <;>
     first
     | exact Grundlagen.Wertung.Wertung.verfeinert_refl _
-    | exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hu
+    | exact Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+        (Grundlagen.Wertung.Wertung.und_mono ha hu)
     | exact hg
 
 /-- **Satz (Monotonie, `pruefeKuendigung`, Schnittstelle):** Entscheidet man die Wertungen, verfeinert sich das Ergebnis:
     Ein offenes Ergebnis darf sich entscheiden, ein entschiedenes bleibt gleich (`Monoton.bestimmt_bleibt`). -/
 theorem pruefeKuendigung_monoton : Grundlagen.WertungSchnittstelle.Monoton pruefeKuendigung := by
-  rintro k _ ⟨u, g, rfl, hu, hg⟩
+  rintro k _ ⟨u, g, a, rfl, hu, hg, ha⟩
   show pruefeKuendigung k = .wichtigerGrundOffen ∨
-    pruefeKuendigung k = pruefeKuendigung { k with unzumutbar := u, gleichwertig := g }
-  have hm := grundLiegtVorW_mono k u g hu hg
+    pruefeKuendigung k = pruefeKuendigung { k with unzumutbar := u, gleichwertig := g, abhilfeZumutbar := a }
+  have hm := grundLiegtVorW_mono k u g a hu hg ha
   unfold pruefeKuendigung
   by_cases hf : (!k.schriftlich || !k.gruendeAngegeben) = true
   · right; simp [hf]
@@ -828,28 +851,33 @@ theorem pruefeKuendigung_monoton : Grundlagen.WertungSchnittstelle.Monoton pruef
     cases hgv : grundLiegtVorW k with
     | offen => left; simp
     | ja =>
-      have hg' : grundLiegtVorW { k with unzumutbar := u, gleichwertig := g } = .ja :=
+      have hg' : grundLiegtVorW { k with unzumutbar := u, gleichwertig := g, abhilfeZumutbar := a } = .ja :=
         (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hgv] using hm) (by decide)).symm
       right; simp [hg']
     | nein =>
-      have hg' : grundLiegtVorW { k with unzumutbar := u, gleichwertig := g } = .nein :=
+      have hg' : grundLiegtVorW { k with unzumutbar := u, gleichwertig := g, abhilfeZumutbar := a } = .nein :=
         (Grundlagen.Wertung.Wertung.gleich_wenn_bestimmt (by simpa [hgv] using hm) (by decide)).symm
       right; simp [hg']
 
-/-- Entscheidet die Zumutbarkeit und die Gleichwertigkeit in Richtung `pos` (`entscheideWertung`). -/
+/-- Entscheidet die Zumutbarkeit, die Gleichwertigkeit und die Zumutbarkeit der Abhilfe in Richtung `pos`
+    (`entscheideWertung`). -/
 def Kuendigung.entscheide (pos : Bool) (k : Kuendigung) : Kuendigung :=
   { k with
     unzumutbar := Grundlagen.WertungSchnittstelle.entscheideWertung k.unzumutbar (Grundlagen.Wertung.Wertung.ofBool pos)
-    gleichwertig := Grundlagen.WertungSchnittstelle.entscheideWertung k.gleichwertig (Grundlagen.Wertung.Wertung.ofBool pos) }
+    gleichwertig := Grundlagen.WertungSchnittstelle.entscheideWertung k.gleichwertig (Grundlagen.Wertung.Wertung.ofBool pos)
+    abhilfeZumutbar :=
+      Grundlagen.WertungSchnittstelle.entscheideWertung k.abhilfeZumutbar (Grundlagen.Wertung.Wertung.ofBool pos) }
 
 /-- `Kuendigung.entscheide` verfeinert die Kündigung. -/
 theorem Kuendigung.entscheide_verfeinert (pos : Bool) (k : Kuendigung) :
     Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert k (k.entscheide pos) :=
-  ⟨_, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+  ⟨_, _, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+    Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
     Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
 
 /-- **Satz (read-once):** Das Entscheiden der Wertungen in Richtung `pos` entscheidet `grundLiegtVorW` in Richtung `pos`
-    (`entscheideWertung`): Die Zumutbarkeit und die Gleichwertigkeit kommen in `grundLiegtVorW` je höchstens einmal vor. -/
+    (`entscheideWertung`): Die Zumutbarkeit, die Gleichwertigkeit und die Zumutbarkeit der Abhilfe kommen in `grundLiegtVorW` je
+    höchstens einmal vor. -/
 theorem grundLiegtVorW_entscheide (pos : Bool) (k : Kuendigung) :
     grundLiegtVorW (k.entscheide pos) =
       Grundlagen.WertungSchnittstelle.entscheideWertung (grundLiegtVorW k) (Grundlagen.Wertung.Wertung.ofBool pos) := by
@@ -858,7 +886,8 @@ theorem grundLiegtVorW_entscheide (pos : Bool) (k : Kuendigung) :
     first
     | rfl
     | exact (Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool _ _).symm
-    | (rw [Grundlagen.WertungSchnittstelle.entscheideWertung_und, Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool])
+    | (simp only [Grundlagen.WertungSchnittstelle.entscheideWertung_und,
+        Grundlagen.WertungSchnittstelle.entscheideWertung_ofBool])
     | (cases pos <;> rfl)
 
 /-- **Satz (Exaktheit, `grundLiegtVorW`, AP 209c Gruppe 7):** Ist der Grund offen, gibt es zwei Verfeinerungen der Wertungen, die
@@ -918,7 +947,7 @@ theorem pruefeKuendigung_monoton_exakt :
     (`Verfeinerbar.Entschieden` der Kündigung), ist der Ausgang nie `wichtigerGrundOffen`. -/
 theorem pruefeKuendigung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruefeKuendigung := by
   intro k hk
-  obtain ⟨hu, hg⟩ := hk
+  obtain ⟨hu, hg, hab⟩ := hk
   show pruefeKuendigung k ≠ .wichtigerGrundOffen
   have hne : grundLiegtVorW k ≠ .offen := by
     unfold grundLiegtVorW
@@ -926,7 +955,8 @@ theorem pruefeKuendigung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstae
     · decide
     · decide
     · generalize ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && k.abhilfeErgriffen) = b
-      cases b <;> cases hz : k.unzumutbar <;> simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
+      cases b <;> cases hz : k.unzumutbar <;> cases hy : k.abhilfeZumutbar <;>
+        simp_all [Grundlagen.Wertung.Wertung.und, Grundlagen.Wertung.Wertung.ofBool]
     · generalize ((match k.ermahnung with | some e => e.ordnungsgemaess | none => false) && decide (2 ≤ k.verzugMonate)) = b
       cases b <;> simp [Grundlagen.Wertung.Wertung.ofBool]
     · exact hg
@@ -937,13 +967,14 @@ theorem pruefeKuendigung_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstae
   · simp only [hf, Bool.false_eq_true, ↓reduceIte]
     cases h : grundLiegtVorW k <;> simp_all
 
-/-- **Beispiel (offene Zumutbarkeit, AP 209c):** Bei einer Störung mit ordnungsgemäßer Ermahnung und ergriffener Abhilfe ist
-    der Ausgang `wichtigerGrundOffen`, solange `unzumutbar` offen ist (auch ohne Angabe: Voreinstellung `offen`); mit `ja` ist
+/-- **Beispiel (offene Zumutbarkeit, AP 209c):** Bei einer Störung mit ordnungsgemäßer Ermahnung und ergriffener, ausdrücklich
+    als zumutbar gewerteter Abhilfe (`abhilfeZumutbar := .ja`, Annahme dieses Beispiels) ist der Ausgang `wichtigerGrundOffen`, solange `unzumutbar` offen ist (auch ohne Angabe: Voreinstellung `offen`); mit `ja` ist
     die Kündigung zulässig, mit `nein` nicht. Was feststeht, schlägt die offene Zumutbarkeit: ohne Abhilfe oder ohne Ermahnung
     ist es `keinWichtigerGrund`, bei fehlender Form `formMangel`. `grundFeststehend` ist nur mit `ja` wahr. -/
 theorem zumutbarkeit_offen_beispiele :
     let stoerung : Kuendigung :=
-      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, kuendigungsMonat := 5 }
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, abhilfeZumutbar := .ja,
+        kuendigungsMonat := 5 }
     stoerung.unzumutbar = .offen ∧
     pruefeKuendigung stoerung = .wichtigerGrundOffen ∧
     pruefeKuendigung { stoerung with unzumutbar := .ja } = .zulaessigZumEnde 6 ∧
@@ -955,12 +986,33 @@ theorem zumutbarkeit_offen_beispiele :
     grundFeststehend { stoerung with unzumutbar := .nein } = false := by
   decide
 
+/-- **Beispiel (Zumutbarkeit der Abhilfe, AP 209c Gruppe 8, Issue #854):** Dass der Träger Maßnahmen ergriffen hat, ist die
+    Tatsache `abhilfeErgriffen`; ob sie „zumutbar“ waren (§ 27i Abs 1 Z 3), ist die Wertung `abhilfeZumutbar`. Bei offener
+    Zumutbarkeit der Abhilfe und bejahter Unzumutbarkeit der Fortsetzung ist der Ausgang `wichtigerGrundOffen`; ist eine der
+    beiden Wertungen verneint, steht „kein Grund“ fest (auch wenn die andere offen ist); sind beide bejaht, ist die Kündigung
+    zulässig. Ohne ergriffene Abhilfe (Tatsache) steht „kein Grund“ fest, auch bei bejahter Wertung. Ohne Angabe (Voreinstellung
+    `offen`) ist der Ausgang offen, nicht zulässig. -/
+theorem abhilfe_zumutbarkeit_beispiele :
+    let s : Kuendigung :=
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, kuendigungsMonat := 5 }
+    s.abhilfeZumutbar = .offen ∧
+    pruefeKuendigung { s with unzumutbar := .ja } = .wichtigerGrundOffen ∧
+    pruefeKuendigung { s with unzumutbar := .ja, abhilfeZumutbar := .ja } = .zulaessigZumEnde 6 ∧
+    pruefeKuendigung { s with unzumutbar := .ja, abhilfeZumutbar := .nein } = .keinWichtigerGrund ∧
+    pruefeKuendigung { s with unzumutbar := .nein } = .keinWichtigerGrund ∧
+    pruefeKuendigung { s with unzumutbar := .offen, abhilfeZumutbar := .nein } = .keinWichtigerGrund ∧
+    pruefeKuendigung { s with unzumutbar := .offen, abhilfeZumutbar := .ja } = .wichtigerGrundOffen ∧
+    pruefeKuendigung { s with unzumutbar := .ja, abhilfeZumutbar := .ja, abhilfeErgriffen := false } = .keinWichtigerGrund ∧
+    pruefeKuendigung { s with unzumutbar := .ja, abhilfeZumutbar := .offen, abhilfeErgriffen := false } = .keinWichtigerGrund ∧
+    pruefeKuendigung { s with unzumutbar := .ja, abhilfeZumutbar := .ja, schriftlich := false } = .formMangel := by
+  decide
+
 /-- **Beispiel (offene Gleichwertigkeit, AP 209c Gruppe 7):** Bei einem sonstigen Grund ist der Ausgang `wichtigerGrundOffen`,
     solange `gleichwertig` offen ist (auch ohne Angabe: Voreinstellung `offen`); mit `ja` ist die Kündigung zulässig, mit `nein`
     nicht (RS0130860: das Gericht wertet, ob dem Grund dieselbe Bedeutung zukommt). Die Tatbestände mit feststehenden
     Tatsachen (Z 1 Betrieb eingestellt, Z 2 Gesundheit) sind von der Wertung unabhängig, fehlende Form ist `formMangel`. -/
 theorem gleichwertigkeit_offen_beispiele :
-    let sonst : Kuendigung := { grund := .sonstiger, kuendigungsMonat := 5 }
+    let sonst : Kuendigung := { grund := .sonstiger, abhilfeErgriffen := false, kuendigungsMonat := 5 }
     sonst.gleichwertig = .offen ∧
     pruefeKuendigung sonst = .wichtigerGrundOffen ∧
     pruefeKuendigung { sonst with gleichwertig := .ja } = .zulaessigZumEnde 6 ∧

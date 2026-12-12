@@ -276,21 +276,21 @@ theorem beispiele_beweislage :
     (`Behelfe.beideMoeglich`). -/
 theorem beispiele_behelfe :
     behelfeFeststehend true Behelfe.beideMoeglich Behelfe.keineGruende true false = [.herstellung] ∧
-    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } true false =
+    behelfeFeststehend true Behelfe.beideMoeglich { Behelfe.offeneGruende with unternehmerVerweigert := true } true false =
       [.herstellung, .preisminderung, .aufloesung] ∧
-    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } false false =
+    behelfeFeststehend true Behelfe.beideMoeglich { Behelfe.offeneGruende with unternehmerVerweigert := true } false false =
       [.herstellung, .aufloesung] ∧
-    behelfeFeststehend true Behelfe.beideMoeglich { unternehmerVerweigert := true } true true =
+    behelfeFeststehend true Behelfe.beideMoeglich { Behelfe.offeneGruende with unternehmerVerweigert := true } true true =
       [.herstellung, .preisminderung] ∧
-    behelfeFeststehend false Behelfe.beideMoeglich { unternehmerVerweigert := true } true true = [] := by
+    behelfeFeststehend false Behelfe.beideMoeglich { Behelfe.offeneGruende with unternehmerVerweigert := true } true true = [] := by
   decide
 
 /-- **Beispiel (offener Aufwand, AP 209c):** Ist der Aufwand der Herstellung offen (Voreinstellung), steht die
     Herstellung nicht fest und ist offen (`behelfeOffen`); Minderung und Auflösung hängen nicht an ihm. Ist die
     Herstellung unmöglich, schlägt das den offenen Aufwand: Sie steht nicht zur Verfügung, nichts ist offen. -/
 theorem behelfe_offen_beispiel :
-    behelfeFeststehend true {} { unternehmerVerweigert := true } true false = [.preisminderung, .aufloesung] ∧
-    behelfeOffen true {} { unternehmerVerweigert := true } true false = [.herstellung] ∧
+    behelfeFeststehend true {} { Behelfe.offeneGruende with unternehmerVerweigert := true } true false = [.preisminderung, .aufloesung] ∧
+    behelfeOffen true {} { Behelfe.offeneGruende with unternehmerVerweigert := true } true false = [.herstellung] ∧
     behelfeOffen true Behelfe.unmoeglich Behelfe.keineGruende true false = [] ∧
     behelfeFeststehend true { moeglich := false } Behelfe.keineGruende true false = [] := by
   decide

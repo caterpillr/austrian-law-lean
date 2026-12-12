@@ -50,9 +50,9 @@ open VGG.Behelfe in
     gehen aber zu Lasten des Händlers: Kann er sie nicht beweisen, kann man auch auflösen. Annahme der Antwort: Der Aufwand von
     Verbesserung und Austausch ist nicht unverhältnismäßig (`beideMoeglich`); andernfalls ist offen, ob man sie verlangen kann. -/
 theorem frage_display_flackert :
-    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } true =
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with unternehmerVerweigert := true } true =
       [.verbesserung, .austausch, .preisminderung] ∧
-    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] := by
   decide
 

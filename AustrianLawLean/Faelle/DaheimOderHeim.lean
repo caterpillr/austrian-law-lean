@@ -185,9 +185,9 @@ theorem gerti_kaution_und_entgelt :
     kündigt das Heim im Monat 7 mit einem Monat Frist zum Ende des Monats 8. -/
 theorem gerti_kuendigung :
     KSchG.Heimvertrag.pruefeKuendigung
-      { grund := .zahlungsverzug, verzugMonate := 2, kuendigungsMonat := 7 } = .keinWichtigerGrund ∧
+      { grund := .zahlungsverzug, abhilfeErgriffen := false, verzugMonate := 2, kuendigungsMonat := 7 } = .keinWichtigerGrund ∧
     KSchG.Heimvertrag.pruefeKuendigung
-      { grund := .zahlungsverzug, ermahnung := some KSchG.Heimvertrag.ermahnungOk, verzugMonate := 2,
+      { grund := .zahlungsverzug, abhilfeErgriffen := false, ermahnung := some KSchG.Heimvertrag.ermahnungOk, verzugMonate := 2,
         kuendigungsMonat := 7 } = .zulaessigZumEnde 8 := by
   decide
 

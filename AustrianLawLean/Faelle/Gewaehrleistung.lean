@@ -128,7 +128,7 @@ theorem rueckgriff_verjaehrung :
 theorem preisminderung :
     Behelfe.geminderterPreisCent 79900 68000 85000 = 63920 ∧
     Behelfe.minderungCent 79900 68000 85000 = 15980 ∧
-    Behelfe.behelfeFeststehend true Behelfe.beideMoeglich Behelfe.beideMoeglich { unternehmerVerweigert := true } false =
+    Behelfe.behelfeFeststehend true Behelfe.beideMoeglich Behelfe.beideMoeglich { Behelfe.offeneGruende with unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] := by
   decide
 

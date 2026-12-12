@@ -93,13 +93,23 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   Vertragsauflösung gerechtfertigt ist“ (Z 1, `sofortWegenSchwere`) und „nach den Umständen offensichtlich ist, dass der Unternehmer
   den mangelfreien Zustand … nicht … herstellen wird“ (Z 3, `offensichtlichErfolglos`) sind unbestimmte Rechtsbegriffe mit
   Würdigung der Umstände; beide waren `Bool := false`, ohne Angabe lieferte `behelfeFeststehend` also still „kein Grund“.
-  Jetzt sind sie `Wertung` mit Voreinstellung `offen`. Die Gründe Z 2 (Verweigerung, eine Erklärung des Unternehmers), Z 4
-  (Fristablauf und Nichtherstellung) und Z 5 (Mangel trotz Versuch) bleiben `Bool`: Z 2 und Z 5 sind Tatsachen; Z 4 enthält die
-  „angemessene Frist“ und ist ein weiterer Kandidat für eine Folgegruppe. `Sekundaergruende.vorhanden` ist jetzt eine `Wertung`
+  Jetzt sind sie `Wertung` mit Voreinstellung `offen`. Die Gründe Z 2 (Verweigerung, eine Erklärung des Unternehmers) und Z 5
+  (Mangel trotz Versuch) bleiben Tatsachen (`Bool`); Z 4 ist seit Gruppe 8 getrennt (nächster Punkt). `Sekundaergruende.vorhanden` ist jetzt eine `Wertung`
   (Kleene-„oder“ der fünf Gründe): Steht ein Grund fest (etwa die Verweigerung), steht auch das Umsteigen fest, gleichgültig, ob
   Z 1 oder Z 3 offen sind (feststehend schlägt offen). Ohne feststehenden Grund und mit offener Z 1 oder Z 3 sind
   Preisminderung und Auflösung **offen** (`behelfeOffen`), nicht ausgeschlossen. Wo ein Beispiel „keinen Grund“ meint, steht jetzt
   ausdrücklich `keineGruende` (beide Wertungen `nein`).
+* **Z 4 ist getrennt: Tatsache und Wertung (AP 209c Gruppe 8, Issue #855; `Sekundaergruende.z4`, `z4_getrennt`,
+  `behelfe_z4_getrennt_beispiel`):** Z 4 („nicht im Einklang mit § 13 Abs. 2 und 3 hergestellt … oder … trotz Ablaufs einer
+  angemessenen Frist noch nicht hergestellt“) verschmolz in einem `Bool := false` (`nichtOderNichtRechtzeitigHergestellt`) zwei
+  Tatsachen mit der Wertung „angemessene Frist“. Jetzt stehen `nichtImEinklangHergestellt` und `nochNichtHergestellt` (Tatsachen)
+  und `fristAngemessenAbgelaufen` (Wertung, Voreinstellung `offen`) nebeneinander; Z 4 ist „erster Fall oder (noch nicht
+  hergestellt und angemessene Frist abgelaufen)“ in Kleene-Logik. Dass die Herstellung „im Einklang mit § 13 Abs 2 und 3“
+  war, behandelt das Modell als Tatsache, die der Aufrufer festgestellt hat (Annahme). Die vier Tatsachenfelder von
+  `Sekundaergruende` (Z 2, Z 4 zweimal, Z 5) sind seit Gruppe 8 Pflichtfelder ohne stille Voreinstellung `false`; `offeneGruende` und
+  `keineGruende` ersetzen das frühere `{}`. Wo früher `nichtOderNichtRechtzeitigHergestellt := true` stand, steht jetzt
+  `nochNichtHergestellt := true, fristAngemessenAbgelaufen := .ja` (oder `nichtImEinklangHergestellt := true`); wer die Frist
+  nicht würdigt, lässt `fristAngemessenAbgelaufen` `offen`, und `behelfeOffen` nennt dann Preisminderung und Auflösung als offen.
 * **Ausgewiesen:** `ohne_mangel_kein_behelf`, `zunaechst_nur_herstellung`, `geringfuegig_nur_minderung`,
   `zweifel_zu_lasten_unternehmer` und `wahl_nur_wenn_beide_moeglich` entfalten nur `behelfeFeststehend`; `rueckzahlung_frist` und
   `montage_kosten_unternehmer` sind Zahlenbeispiele. Inhalt haben `minderung_hoechstens_preis`,
@@ -119,8 +129,9 @@ Abgefragt: `python3 tools/ris.py judikatur "VGG §12" --gericht Justiz --text`.
   Rechnung (Lesart).
 * **Fristen in Tagen:** „binnen 14 Tagen ab Zugang“ (§ 26 Abs 1): Der Tag des Zugangs zählt nicht mit, die Frist endet mit
   Ablauf des 14. Tages (§ 902 Abs 1 ABGB); ein Feiertag oder Sonntag am Ende verschiebt (§ 903 ABGB), nicht modelliert.
-* **Aufwand:** Unmöglichkeit, angemessene Frist, Geringfügigkeit und Schwere sind Eingaben; die Unverhältnismäßigkeit des
-  Aufwands ist eine Wertung (Voreinstellung `offen`, siehe Befunde).
+* **Aufwand:** Unmöglichkeit, Geringfügigkeit und die Tatsachen des Abs 4 sind Eingaben; die Unverhältnismäßigkeit des
+  Aufwands, die Schwere (Z 1), die Offensichtlichkeit (Z 3) und die Angemessenheit der Frist (Z 4) sind Wertungen
+  (Voreinstellung `offen`, siehe Befunde).
 
 ## Nicht modelliert
 
@@ -174,36 +185,65 @@ def Abhilfelage.verweigerbar (a : Abhilfelage) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool (!a.moeglich)) a.unverhaeltnismaessigAbsolut
 
 /-- Gründe für den Umstieg auf Preisminderung oder Auflösung (§ 12 Abs 4 Z 1 bis 5 VGG). Z 1 und Z 3 sind unbestimmte
-    Rechtsbegriffe und seit AP 209c Gruppe 7 Wertungen (Voreinstellung `offen`, früher `Bool := false`); Z 2, Z 4 und Z 5 sind
-    Tatsachen (Z 4 mit der „angemessenen Frist“ als Folgekandidat). -/
+    Rechtsbegriffe und seit AP 209c Gruppe 7 Wertungen (Voreinstellung `offen`, früher `Bool := false`). Z 4 ist seit AP 209c
+    Gruppe 8 (Issue #855) in zwei Tatsachen und eine Wertung getrennt: „nicht im Einklang mit § 13 Abs 2 und 3 hergestellt“ und
+    „noch nicht hergestellt“ sind Tatsachen, ob die verstrichene Frist „angemessen“ war, ist die Wertung
+    `fristAngemessenAbgelaufen`. Z 2 und Z 5 sind Tatsachen. Die vier Tatsachenfelder sind seit Gruppe 8 **Pflichtfelder** ohne
+    Voreinstellung (früher `Bool := false`: ohne Angabe lieferte das Modell still „kein Grund“); für „kein Grund“ und „noch
+    nichts angegeben“ gibt es `keineGruende` und `offeneGruende`. -/
 structure Sekundaergruende where
   /-- Z 1: Der Mangel ist derart schwerwiegend, dass eine sofortige Minderung oder Auflösung gerechtfertigt ist (unbestimmter
       Rechtsbegriff, Wertung, Voreinstellung `offen`; früher `Bool := false`). -/
   sofortWegenSchwere : Grundlagen.Wertung.Wertung := .offen
-  /-- Z 2: Der Unternehmer verweigert die Herstellung (berechtigt oder unberechtigt). -/
-  unternehmerVerweigert : Bool := false
+  /-- Z 2: Der Unternehmer verweigert die Herstellung (berechtigt oder unberechtigt; Tatsache, Pflichtfeld). -/
+  unternehmerVerweigert : Bool
   /-- Z 3: Aus Erklärungen oder Umständen ist offensichtlich, dass er nicht, nicht in angemessener Frist oder nicht
       ohne erhebliche Unannehmlichkeiten herstellen wird (Würdigung der Umstände, Wertung, Voreinstellung `offen`; früher
       `Bool := false`). -/
   offensichtlichErfolglos : Grundlagen.Wertung.Wertung := .offen
-  /-- Z 4: Er hat nicht im Einklang mit § 13 Abs 2 und 3 hergestellt oder trotz Ablaufs einer angemessenen Frist noch
-      nicht hergestellt. -/
-  nichtOderNichtRechtzeitigHergestellt : Bool := false
-  /-- Z 5: Ein Mangel tritt auf, obwohl der Unternehmer versucht hat, den mangelfreien Zustand herzustellen. -/
-  mangelTrotzHerstellungsversuch : Bool := false
+  /-- Z 4, erster Fall: Der Unternehmer hat den mangelfreien Zustand nicht im Einklang mit § 13 Abs 2 und 3 hergestellt
+      (Tatsache, Pflichtfeld; Annahme: der Aufrufer hat festgestellt, dass die Herstellung den Anforderungen des § 13 Abs 2
+      und 3 nicht entsprach; früher Teil von `nichtOderNichtRechtzeitigHergestellt`). -/
+  nichtImEinklangHergestellt : Bool
+  /-- Z 4, zweiter Fall (Tatsache): Der mangelfreie Zustand ist noch nicht hergestellt (Pflichtfeld; früher Teil von
+      `nichtOderNichtRechtzeitigHergestellt`). Der zweite Fall liegt nur vor, wenn dazu die Wertung
+      `fristAngemessenAbgelaufen` bejaht ist. -/
+  nochNichtHergestellt : Bool
+  /-- Z 4, zweiter Fall (Wertung, Voreinstellung `offen`, nicht entschieden): Seit der Verständigung vom Mangel ist eine
+      angemessene Frist (§ 13 Abs 1: angemessen ab der Verständigung) abgelaufen. Das ist die Würdigung des Einzelfalls, die
+      früher in `nichtOderNichtRechtzeitigHergestellt : Bool := false` steckte (Issue #855). -/
+  fristAngemessenAbgelaufen : Grundlagen.Wertung.Wertung := .offen
+  /-- Z 5: Ein Mangel tritt auf, obwohl der Unternehmer versucht hat, den mangelfreien Zustand herzustellen (Tatsache,
+      Pflichtfeld). -/
+  mangelTrotzHerstellungsversuch : Bool
   deriving DecidableEq, Repr
 
-/-- Keiner der Gründe des § 12 Abs 4 liegt vor: Z 1 und Z 3 sind ausdrücklich verneint (`nein`), die Tatsachen Z 2, Z 4 und Z 5
-    sind `false`. Für Beispiele und Sätze, die „ohne einen Grund des Abs 4“ meinen (die Voreinstellung `{}` hat Z 1 und Z 3 `offen`). -/
-def keineGruende : Sekundaergruende := { sofortWegenSchwere := .nein, offensichtlichErfolglos := .nein }
+/-- Keine Tatsache des § 12 Abs 4 liegt vor (alle vier Tatsachenfelder `false`); Z 1, Z 3 und die Frist der Z 4 sind **offen**
+    (Voreinstellung). Der Ausgangspunkt für Beispiele mit `{ offeneGruende with … }`: Wer nur eine Wertung angibt, behauptet
+    damit nichts über die anderen. -/
+def offeneGruende : Sekundaergruende :=
+  { unternehmerVerweigert := false, nichtImEinklangHergestellt := false, nochNichtHergestellt := false,
+    mangelTrotzHerstellungsversuch := false }
 
-/-- Liegt mindestens einer der Gründe des § 12 Abs 4 vor? Kleene-„oder“ der fünf Gründe (Z 1 und Z 3 Wertungen, Z 2, Z 4 und Z 5
-    Tatsachen): Steht ein Grund fest, steht es fest, auch wenn Z 1 oder Z 3 offen sind; sind alle Tatsachen `false` und Z 1
-    und Z 3 nicht beide `nein`, ist es `ja` bei einem `ja` und sonst `offen`. -/
+/-- Keiner der Gründe des § 12 Abs 4 liegt vor: Z 1 und Z 3 sind ausdrücklich verneint (`nein`), die Tatsachen Z 2, Z 4 und Z 5
+    sind `false` (damit ist Z 4 auch bei offener Frist verneint: ohne Nichtherstellung keine Frist). Für Beispiele und Sätze, die
+    „ohne einen Grund des Abs 4“ meinen (`offeneGruende` hat Z 1 und Z 3 `offen`). -/
+def keineGruende : Sekundaergruende := { offeneGruende with sofortWegenSchwere := .nein, offensichtlichErfolglos := .nein }
+
+/-- Z 4 als Wertung: erster Fall (Tatsache) oder zweiter Fall (noch nicht hergestellt, Tatsache, und angemessene Frist
+    abgelaufen, Wertung). Kleene-Verknüpfung: Steht der erste Fall fest, steht Z 4 fest, auch wenn die Frist offen ist; ist
+    noch nicht hergestellt `false`, ist der zweite Fall `nein`, auch bei offener Frist. -/
+def Sekundaergruende.z4 (g : Sekundaergruende) : Grundlagen.Wertung.Wertung :=
+  Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.ofBool g.nichtImEinklangHergestellt)
+    (Grundlagen.Wertung.Wertung.und (Grundlagen.Wertung.Wertung.ofBool g.nochNichtHergestellt) g.fristAngemessenAbgelaufen)
+
+/-- Liegt mindestens einer der Gründe des § 12 Abs 4 vor? Kleene-„oder“ der fünf Gründe (Z 1, Z 3 und die Frist der Z 4
+    Wertungen, Z 2, Z 5 und der Rest der Z 4 Tatsachen): Steht ein Grund fest, steht es fest, auch wenn eine Wertung offen
+    ist; sonst ist es `ja` bei einer bejahten Wertung, `nein`, wenn alle Gründe verneint sind, und sonst `offen`. -/
 def Sekundaergruende.vorhanden (g : Sekundaergruende) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.oder (Grundlagen.Wertung.Wertung.oder g.sofortWegenSchwere g.offensichtlichErfolglos)
-    (Grundlagen.Wertung.Wertung.ofBool
-      (g.unternehmerVerweigert || g.nichtOderNichtRechtzeitigHergestellt || g.mangelTrotzHerstellungsversuch))
+    (Grundlagen.Wertung.Wertung.oder
+      (Grundlagen.Wertung.Wertung.ofBool (g.unternehmerVerweigert || g.mangelTrotzHerstellungsversuch)) g.z4)
 
 /-- Ob der Verbraucher einen Behelf beim Warenkauf hat (§ 12 Abs 1 bis 5 VGG): ja, nein oder offen. Ohne Mangel keiner.
     Verbesserung und Austausch, wenn sie wählbar sind (Wertung, `Abhilfelage.waehlbar`); Preisminderung und Auflösung
@@ -300,7 +340,7 @@ theorem zunaechst_nur_herstellung (v a : Abhilfelage) (b : Bool) :
     Behelf.preisminderung ∉ behelfeFeststehend true v a keineGruende b ∧
       Behelf.aufloesung ∉ behelfeFeststehend true v a keineGruende b := by
   cases b <;>
-    simp [behelfeFeststehend, behelfeW, Sekundaergruende.vorhanden, keineGruende, Grundlagen.Wertung.Wertung.ofBool,
+    simp [behelfeFeststehend, behelfeW, Sekundaergruende.vorhanden, Sekundaergruende.z4, keineGruende, offeneGruende, Grundlagen.Wertung.Wertung.ofBool,
       Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
 
 /-- Befund (§ 12 Abs 5): Bei erwiesen geringfügigem Mangel ist die Auflösung nie dabei, die Preisminderung bei einem
@@ -515,85 +555,118 @@ theorem herstellungVerweigerbar_exakt :
   Grundlagen.WertungSchnittstelle.Exakt.prod_und abhilfelage_verfeinert_refl abhilfelage_verfeinert_refl
     verweigerbar_exakt verweigerbar_exakt
 
-/-- Die Gründe des § 12 Abs 4 als Eingabe: `g'` verfeinert `g`, wenn die drei Tatsachen gleich bleiben und die beiden Wertungen
-    (Z 1 und Z 3) verfeinert werden; entschieden heißt: keine der beiden ist offen. -/
+/-- Die Gründe des § 12 Abs 4 als Eingabe: `g'` verfeinert `g`, wenn die vier Tatsachen gleich bleiben und die drei Wertungen
+    (Z 1, Z 3 und die Frist der Z 4) verfeinert werden; entschieden heißt: keine der drei ist offen. -/
 instance : Grundlagen.WertungSchnittstelle.Verfeinerbar Sekundaergruende :=
   ⟨fun g g' => g'.unternehmerVerweigert = g.unternehmerVerweigert ∧
-      g'.nichtOderNichtRechtzeitigHergestellt = g.nichtOderNichtRechtzeitigHergestellt ∧
+      g'.nichtImEinklangHergestellt = g.nichtImEinklangHergestellt ∧
+      g'.nochNichtHergestellt = g.nochNichtHergestellt ∧
       g'.mangelTrotzHerstellungsversuch = g.mangelTrotzHerstellungsversuch ∧
       Grundlagen.Wertung.Wertung.Verfeinert g.sofortWegenSchwere g'.sofortWegenSchwere ∧
-      Grundlagen.Wertung.Wertung.Verfeinert g.offensichtlichErfolglos g'.offensichtlichErfolglos,
-   fun g => g.sofortWegenSchwere ≠ .offen ∧ g.offensichtlichErfolglos ≠ .offen⟩
+      Grundlagen.Wertung.Wertung.Verfeinert g.offensichtlichErfolglos g'.offensichtlichErfolglos ∧
+      Grundlagen.Wertung.Wertung.Verfeinert g.fristAngemessenAbgelaufen g'.fristAngemessenAbgelaufen,
+   fun g => g.sofortWegenSchwere ≠ .offen ∧ g.offensichtlichErfolglos ≠ .offen ∧ g.fristAngemessenAbgelaufen ≠ .offen⟩
 
 /-- Die Gründe verfeinern sich selbst. -/
 theorem sekundaergruende_verfeinert_refl (g : Sekundaergruende) :
     Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert g g :=
-  ⟨rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
+  ⟨rfl, rfl, rfl, rfl, Grundlagen.Wertung.Wertung.verfeinert_refl _, Grundlagen.Wertung.Wertung.verfeinert_refl _,
+    Grundlagen.Wertung.Wertung.verfeinert_refl _⟩
 
-/-- **Satz (Verhaltenserhalt, AP 209c Gruppe 7):** Sind Z 1 und Z 3 entschieden (`ofBool b1`, `ofBool b2`), liefert `vorhanden`
-    genau das, was die frühere Wahrheitswert-Fassung lieferte: das „oder“ der fünf Gründe. -/
-theorem vorhanden_wie_bisher (g : Sekundaergruende) (b1 b2 : Bool)
+/-- **Satz (Verhaltenserhalt, AP 209c Gruppe 7 und 8):** Sind Z 1, Z 3 und die Frist der Z 4 entschieden (`ofBool b1`, `ofBool b2`,
+    `ofBool b3`), liefert `vorhanden` genau das, was die frühere Wahrheitswert-Fassung lieferte: das „oder“ der fünf Gründe
+    (mit Z 4 als „nicht im Einklang oder (noch nicht hergestellt und Frist abgelaufen)“; bisher das eine Feld
+    `nichtOderNichtRechtzeitigHergestellt`). -/
+theorem vorhanden_wie_bisher (g : Sekundaergruende) (b1 b2 b3 : Bool)
     (h1 : g.sofortWegenSchwere = Grundlagen.Wertung.Wertung.ofBool b1)
-    (h3 : g.offensichtlichErfolglos = Grundlagen.Wertung.Wertung.ofBool b2) :
+    (h3 : g.offensichtlichErfolglos = Grundlagen.Wertung.Wertung.ofBool b2)
+    (h4 : g.fristAngemessenAbgelaufen = Grundlagen.Wertung.Wertung.ofBool b3) :
     g.vorhanden = Grundlagen.Wertung.Wertung.ofBool
-      (b1 || g.unternehmerVerweigert || b2 || g.nichtOderNichtRechtzeitigHergestellt || g.mangelTrotzHerstellungsversuch) := by
-  unfold Sekundaergruende.vorhanden
-  rw [h1, h3]
-  cases b1 <;> cases b2 <;> cases g.unternehmerVerweigert <;> cases g.nichtOderNichtRechtzeitigHergestellt <;>
-    cases g.mangelTrotzHerstellungsversuch <;>
-    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
+      (b1 || g.unternehmerVerweigert || b2 ||
+        (g.nichtImEinklangHergestellt || (g.nochNichtHergestellt && b3)) || g.mangelTrotzHerstellungsversuch) := by
+  unfold Sekundaergruende.vorhanden Sekundaergruende.z4
+  rw [h1, h3, h4]
+  cases b1 <;> cases b2 <;> cases b3 <;> cases g.unternehmerVerweigert <;> cases g.nichtImEinklangHergestellt <;>
+    cases g.nochNichtHergestellt <;> cases g.mangelTrotzHerstellungsversuch <;>
+    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
 
-/-- **Satz (feststehend schlägt offen):** Steht ein Grund fest (Verweigerung, Fristablauf oder Mangel trotz Versuch), steht
-    `vorhanden` auf `ja`, auch wenn Z 1 und Z 3 offen sind. -/
+/-- **Satz (feststehend schlägt offen):** Steht ein Grund fest (Verweigerung, Mangel trotz Versuch oder Herstellung nicht im
+    Einklang mit § 13 Abs 2 und 3), steht `vorhanden` auf `ja`, auch wenn Z 1, Z 3 und die Frist offen sind. Der zweite Fall der
+    Z 4 (noch nicht hergestellt und angemessene Frist abgelaufen) hängt an der Wertung der Frist und steht in `z4_getrennt`. -/
 theorem vorhanden_feststehend (g : Sekundaergruende)
-    (h : (g.unternehmerVerweigert || g.nichtOderNichtRechtzeitigHergestellt || g.mangelTrotzHerstellungsversuch) = true) :
+    (h : (g.unternehmerVerweigert || g.nichtImEinklangHergestellt || g.mangelTrotzHerstellungsversuch) = true) :
     g.vorhanden = .ja := by
-  unfold Sekundaergruende.vorhanden
-  rw [h]
-  cases g.sofortWegenSchwere <;> cases g.offensichtlichErfolglos <;>
-    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
+  unfold Sekundaergruende.vorhanden Sekundaergruende.z4
+  revert h
+  cases g.unternehmerVerweigert <;> cases g.nichtImEinklangHergestellt <;> cases g.mangelTrotzHerstellungsversuch <;>
+    cases g.sofortWegenSchwere <;> cases g.offensichtlichErfolglos <;> cases g.fristAngemessenAbgelaufen <;>
+    cases g.nochNichtHergestellt <;>
+    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
 
-/-- **Satz (Monotonie, `vorhanden`):** Entscheidet man Z 1 oder Z 3, verfeinert sich `vorhanden`. -/
+/-- **Satz (Z 4 getrennt, Issue #855):** Ist noch nicht hergestellt (Tatsache) und ist die angemessene Frist abgelaufen (Wertung
+    `ja`), liegt Z 4 vor; ist noch nicht hergestellt `false` und ist die Herstellung im Einklang, liegt Z 4 nicht vor, auch
+    wenn die Frist offen ist; ist noch nicht hergestellt und die Frist offen, ist Z 4 offen. -/
+theorem z4_getrennt (g : Sekundaergruende) (hn : g.nichtImEinklangHergestellt = false) :
+    (g.nochNichtHergestellt = true → g.fristAngemessenAbgelaufen = .ja → g.z4 = .ja) ∧
+    (g.nochNichtHergestellt = false → g.z4 = .nein) ∧
+    (g.nochNichtHergestellt = true → g.fristAngemessenAbgelaufen = .offen → g.z4 = .offen) ∧
+    (g.nochNichtHergestellt = true → g.fristAngemessenAbgelaufen = .nein → g.z4 = .nein) := by
+  unfold Sekundaergruende.z4
+  rw [hn]
+  refine ⟨fun h1 h2 => ?_, fun h1 => ?_, fun h1 h2 => ?_, fun h1 h2 => ?_⟩
+  · simp [h1, h2, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
+  · simp [h1, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
+  · simp [h1, h2, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
+  · simp [h1, h2, Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
+
+/-- **Satz (Monotonie, `vorhanden`):** Entscheidet man Z 1, Z 3 oder die Frist der Z 4, verfeinert sich `vorhanden`. -/
 theorem vorhanden_monoton : Grundlagen.WertungSchnittstelle.Monoton Sekundaergruende.vorhanden := by
-  rintro g g' ⟨h2, h4, h5, h1, h3⟩
+  rintro g g' ⟨h2, h4, h5, h6, h1, h3, hf⟩
   show Grundlagen.Wertung.Wertung.Verfeinert g.vorhanden g'.vorhanden
-  unfold Sekundaergruende.vorhanden
-  rw [h2, h4, h5]
+  unfold Sekundaergruende.vorhanden Sekundaergruende.z4
+  rw [h2, h4, h5, h6]
   exact Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.oder_mono h1 h3)
-    (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+    (Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+      (Grundlagen.Wertung.Wertung.oder_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _)
+        (Grundlagen.Wertung.Wertung.und_mono (Grundlagen.Wertung.Wertung.verfeinert_refl _) hf)))
 
 open Grundlagen.WertungSchnittstelle in
-/-- **Satz (Exaktheit, `vorhanden`, AP 209c Gruppe 7):** Ist `vorhanden` offen, steht kein Grund fest, und Z 1 und Z 3 werden
-    einmal auf `ja` und einmal auf `nein` entschieden. Z 1 und Z 3 kommen genau einmal vor (read-once). -/
+/-- **Satz (Exaktheit, `vorhanden`, AP 209c Gruppe 7 und 8):** Ist `vorhanden` offen, steht kein Grund fest, und Z 1, Z 3 und die
+    Frist der Z 4 werden einmal auf `ja` und einmal auf `nein` entschieden. Die drei Wertungen kommen genau einmal vor
+    (read-once). -/
 theorem vorhanden_exakt : Exakt Sekundaergruende.vorhanden := by
   refine Exakt.entscheide
     (fun pos g => { g with
       sofortWegenSchwere := entscheideWertung g.sofortWegenSchwere (Grundlagen.Wertung.Wertung.ofBool pos)
-      offensichtlichErfolglos := entscheideWertung g.offensichtlichErfolglos (Grundlagen.Wertung.Wertung.ofBool pos) })
+      offensichtlichErfolglos := entscheideWertung g.offensichtlichErfolglos (Grundlagen.Wertung.Wertung.ofBool pos)
+      fristAngemessenAbgelaufen :=
+        entscheideWertung g.fristAngemessenAbgelaufen (Grundlagen.Wertung.Wertung.ofBool pos) })
     ?_ ?_
   · intro pos g
-    exact ⟨rfl, rfl, rfl, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+    exact ⟨rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _⟩
   · intro pos g
-    unfold Sekundaergruende.vorhanden
+    unfold Sekundaergruende.vorhanden Sekundaergruende.z4
     dsimp only
-    rw [entscheideWertung_oder, entscheideWertung_oder, entscheideWertung_ofBool]
+    simp only [entscheideWertung_oder, entscheideWertung_und, entscheideWertung_ofBool]
 
 /-- **Satz (Monotonie und Exaktheit, `vorhanden`, Schnittstelle):** Der Umstieg auf Preisminderung oder Auflösung ist offen
-    genau dann, wenn zwei Verfeinerungen von Z 1 und Z 3 verschieden ausgehen. -/
+    genau dann, wenn zwei Verfeinerungen von Z 1, Z 3 und der Frist der Z 4 verschieden ausgehen. -/
 theorem vorhanden_monoton_exakt :
     Grundlagen.WertungSchnittstelle.Monoton Sekundaergruende.vorhanden ∧
       Grundlagen.WertungSchnittstelle.Exakt Sekundaergruende.vorhanden :=
   ⟨vorhanden_monoton, vorhanden_exakt⟩
 
-/-- **Satz (Vollständigkeit, `vorhanden`):** Sind Z 1 und Z 3 entschieden, ist `vorhanden` entschieden. -/
+/-- **Satz (Vollständigkeit, `vorhanden`):** Sind Z 1, Z 3 und die Frist der Z 4 entschieden, ist `vorhanden` entschieden. -/
 theorem vorhanden_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Sekundaergruende.vorhanden := by
-  rintro g ⟨h1, h3⟩
+  rintro g ⟨h1, h3, h4⟩
   show g.vorhanden ≠ .offen
-  unfold Sekundaergruende.vorhanden
-  revert h1 h3
-  cases g.sofortWegenSchwere <;> cases g.offensichtlichErfolglos <;>
-    cases (g.unternehmerVerweigert || g.nichtOderNichtRechtzeitigHergestellt || g.mangelTrotzHerstellungsversuch) <;>
-    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder]
+  unfold Sekundaergruende.vorhanden Sekundaergruende.z4
+  revert h1 h3 h4
+  cases g.sofortWegenSchwere <;> cases g.offensichtlichErfolglos <;> cases g.fristAngemessenAbgelaufen <;>
+    cases g.unternehmerVerweigert <;> cases g.nichtImEinklangHergestellt <;> cases g.nochNichtHergestellt <;>
+    cases g.mangelTrotzHerstellungsversuch <;>
+    simp [Grundlagen.Wertung.Wertung.ofBool, Grundlagen.Wertung.Wertung.oder, Grundlagen.Wertung.Wertung.und]
 
 /-- **Satz (Monotonie, `behelfeW`, Schnittstelle):** Entscheidet man den Aufwand beider Abhilfen, verfeinert sich für jeden
     Behelf die Wertung, ob er besteht (`Monoton.bestimmt_bleibt`: Was feststeht, bleibt). -/
@@ -663,9 +736,9 @@ theorem beispiele_behelfe :
     behelfeFeststehend false beideMoeglich beideMoeglich keineGruende false = [] ∧
     behelfeFeststehend true beideMoeglich beideMoeglich keineGruende false = [.verbesserung, .austausch] ∧
     behelfeFeststehend true unmoeglich beideMoeglich keineGruende false = [.austausch] ∧
-    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
-    behelfeFeststehend true unmoeglich unmoeglich { unternehmerVerweigert := true } true = [.preisminderung] ∧
+    behelfeFeststehend true unmoeglich unmoeglich { offeneGruende with unternehmerVerweigert := true } true = [.preisminderung] ∧
     behelfeFeststehend true unmoeglich unmoeglich keineGruende false = [] ∧
     herstellungVerweigerbar unmoeglich { unverhaeltnismaessigAbsolut := .ja } = .ja ∧
     herstellungVerweigerbar unmoeglich beideMoeglich = .nein := by
@@ -689,27 +762,57 @@ theorem behelfe_offen_beispiel :
   decide
 
 /-- **Beispiel (offene Gründe des Abs 4, AP 209c Gruppe 7):** Sind „derart schwerwiegend“ (Z 1) und „offensichtlich erfolglos“
-    (Z 3) offen (Voreinstellung `{}`) und liegt keine Tatsache vor, sind Preisminderung und Auflösung offen (nicht
+    (Z 3) offen (`offeneGruende`) und liegt keine Tatsache vor, sind Preisminderung und Auflösung offen (nicht
     ausgeschlossen): `behelfeOffen`. Ein feststehender Grund (hier die Verweigerung) schlägt das Offene; ein bejahter Grund
     ebenso; sind beide Wertungen verneint, steht „kein Grund“ fest. Bei erwiesener Geringfügigkeit ist die Auflösung `nein`,
     auch wenn der Grund offen ist, die Preisminderung bleibt offen. Der Verbraucher hat auch dann Verbesserung und Austausch
     (ausdrücklich nicht unverhältnismäßig: `beideMoeglich`). -/
 theorem behelfe_gruende_offen_beispiel :
-    behelfeFeststehend true beideMoeglich beideMoeglich {} false = [.verbesserung, .austausch] ∧
-    behelfeOffen true beideMoeglich beideMoeglich {} false = [.preisminderung, .aufloesung] ∧
-    behelfeOffen true beideMoeglich beideMoeglich {} true = [.preisminderung] ∧
-    behelfeW true beideMoeglich beideMoeglich {} true .aufloesung = .nein ∧
-    behelfeFeststehend true beideMoeglich beideMoeglich { unternehmerVerweigert := true } false =
+    behelfeFeststehend true beideMoeglich beideMoeglich offeneGruende false = [.verbesserung, .austausch] ∧
+    behelfeOffen true beideMoeglich beideMoeglich offeneGruende false = [.preisminderung, .aufloesung] ∧
+    behelfeOffen true beideMoeglich beideMoeglich offeneGruende true = [.preisminderung] ∧
+    behelfeW true beideMoeglich beideMoeglich offeneGruende true .aufloesung = .nein ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with unternehmerVerweigert := true } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
-    behelfeFeststehend true beideMoeglich beideMoeglich { sofortWegenSchwere := .ja } false =
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with sofortWegenSchwere := .ja } false =
       [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
-    behelfeFeststehend true beideMoeglich beideMoeglich { offensichtlichErfolglos := .ja } true =
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with offensichtlichErfolglos := .ja } true =
       [.verbesserung, .austausch, .preisminderung] ∧
-    behelfeOffen true beideMoeglich beideMoeglich { sofortWegenSchwere := .nein } false = [.preisminderung, .aufloesung] ∧
-    behelfeOffen true beideMoeglich beideMoeglich { offensichtlichErfolglos := .nein } false = [.preisminderung, .aufloesung] ∧
+    behelfeOffen true beideMoeglich beideMoeglich { offeneGruende with sofortWegenSchwere := .nein } false = [.preisminderung, .aufloesung] ∧
+    behelfeOffen true beideMoeglich beideMoeglich { offeneGruende with offensichtlichErfolglos := .nein } false = [.preisminderung, .aufloesung] ∧
     behelfeOffen true beideMoeglich beideMoeglich keineGruende false = [] ∧
     behelfeFeststehend true beideMoeglich beideMoeglich keineGruende false = [.verbesserung, .austausch] ∧
-    behelfeW false beideMoeglich beideMoeglich {} false .preisminderung = .nein := by
+    behelfeW false beideMoeglich beideMoeglich offeneGruende false .preisminderung = .nein := by
+  decide
+
+/-- **Beispiel (Z 4 getrennt, AP 209c Gruppe 8, Issue #855):** „Noch nicht hergestellt“ ist die Tatsache, ob die Frist
+    „angemessen“ war, die Wertung. Ist die Herstellung nicht im Einklang mit § 13 Abs 2 und 3 erfolgt, steht Z 4 fest, auch
+    wenn die Frist offen ist: Preisminderung und Auflösung stehen fest. Ist noch nicht hergestellt und die Frist offen, sind
+    beide offen (`behelfeOffen`); ist die Frist angemessen abgelaufen (`ja`), stehen sie fest; war sie nicht angemessen
+    abgelaufen (`nein`), steht „kein Grund“ fest. Ist schon hergestellt, hilft auch eine bejahte Frist nicht (kein Grund,
+    ohne die Wertung zu entscheiden: die Tatsache schlägt das Offene). -/
+theorem behelfe_z4_getrennt_beispiel :
+    behelfeFeststehend true beideMoeglich beideMoeglich { keineGruende with nichtImEinklangHergestellt := true } false =
+      [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich { offeneGruende with nichtImEinklangHergestellt := true } false =
+      [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
+    behelfeOffen true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := true } false = [.preisminderung, .aufloesung] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := true, fristAngemessenAbgelaufen := .ja } false =
+      [.verbesserung, .austausch, .preisminderung, .aufloesung] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := true, fristAngemessenAbgelaufen := .nein } false =
+      [.verbesserung, .austausch] ∧
+    behelfeOffen true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := true, fristAngemessenAbgelaufen := .nein } false = [] ∧
+    behelfeFeststehend true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := false, fristAngemessenAbgelaufen := .ja } false =
+      [.verbesserung, .austausch] ∧
+    behelfeOffen true beideMoeglich beideMoeglich
+      { keineGruende with nochNichtHergestellt := false } false = [] ∧
+    behelfeOffen true beideMoeglich beideMoeglich
+      { offeneGruende with nochNichtHergestellt := true } true = [.preisminderung] := by
   decide
 
 /-- Preisminderung: Kaufpreis 799 Euro, Wert der übergebenen Ware 680 Euro, Wert der mangelfreien Ware 850 Euro:

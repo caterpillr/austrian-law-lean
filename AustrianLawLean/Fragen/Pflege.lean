@@ -71,9 +71,9 @@ open KSchG.Heimvertrag in
     Vertrauensperson mit eingeschriebenem Brief, Abschrift). Mit beidem kündigt das Heim mit einem Monat
     Frist zum Monatsende. -/
 theorem frage_zahlungsverzug :
-    pruefeKuendigung { grund := .zahlungsverzug, ermahnung := some ermahnungOk, verzugMonate := 1,
+    pruefeKuendigung { grund := .zahlungsverzug, abhilfeErgriffen := false, ermahnung := some ermahnungOk, verzugMonate := 1,
                        kuendigungsMonat := 5 } = .keinWichtigerGrund ∧
-    pruefeKuendigung { grund := .zahlungsverzug, ermahnung := some ermahnungOk, verzugMonate := 2,
+    pruefeKuendigung { grund := .zahlungsverzug, abhilfeErgriffen := false, ermahnung := some ermahnungOk, verzugMonate := 2,
                        kuendigungsMonat := 5 } = .zulaessigZumEnde 6 := by
   decide
 

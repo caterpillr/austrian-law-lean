@@ -27,7 +27,7 @@ open Pruefungen.Arbeitsvertragscheck
 theorem konkurrenz_zwei_jahre :
     let vertrag : Vertrag :=
       { musterVertrag with
-        konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein } }
+        konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein } }
     maengel vertrag = [.konkurrenzUeberEinJahr, .konkurrenzStrafe] := by
   decide
 

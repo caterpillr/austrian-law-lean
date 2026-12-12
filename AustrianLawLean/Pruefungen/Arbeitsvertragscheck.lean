@@ -268,7 +268,8 @@ mit dem Abschlusstag 28. Dezember 2015 (`beispielAlt`, alte Rechtslage).
   (zwischen dem 28. 12. 2015 und heute für jede Stelle ermittelt); davor gilt die Fassung vom 28. 12. 2015
   (`Hinweis.fassungVor2015`). Die Prüfung der Arbeitszeit nimmt die Grenzen von heute auch für ältere Verträge
   (`Hinweis.arbeitszeitHoechstgrenzeAlt`).
-* Die Wertungen (Geschäftszweig, unbillige Erschwerung, Gründe der Befristung, Verfallsfrist) sind Parameter
+* Die Wertungen (unbillige Erschwerung, Gründe der Befristung, Verfallsfrist) und die Zuordnung zum Geschäftszweig
+  (`Konkurrenz.imGeschaeftszweig`, seit AP 209c Gruppe 8 eine Tatsache ohne Voreinstellung) sind Parameter
   des Prüfers (`Wertungen`), nicht Ergebnis der Prüfung. Die Rechtssätze sind eine Auswahl, keine
   vollständige Übersicht; wo keiner gelesen wurde, steht „keiner gelesen“.
 * Das Entgelt für die Entgeltgrenze und die Strafe ist das des Vertrags (nicht das des letzten Monats); die
@@ -339,8 +340,11 @@ def Art.zuP4 : Art → DienstverhaeltnisArt
 structure Konkurrenz where
   /-- Dauer der Beschränkung in ganzen Monaten (Abs 1 Z 2). -/
   dauerMonate : Nat
-  /-- Die Beschränkung bleibt im Geschäftszweig des Arbeitgebers (Abs 1 Z 2; Wertung, Parameter). -/
-  imGeschaeftszweig : Bool := true
+  /-- Die Beschränkung bleibt im Geschäftszweig des Arbeitgebers (Abs 1 Z 2). Tatsache (Zuordnung zur Branche des
+      Arbeitgebers; Mischbetriebe sind ein Folgekandidat für eine Wertung), seit AP 209c Gruppe 8 **Pflichtfeld** ohne stille
+      Voreinstellung `true` (früher `Bool := true`: ohne Angabe galt die Beschränkung als im Geschäftszweig). Die Beispiele
+      dieses Moduls nehmen ausdrücklich `true` an (Annahme: gleiche Branche). -/
+  imGeschaeftszweig : Bool
   /-- Die Beschränkung erschwert das Fortkommen unbillig (Abs 1 Z 3; Wertung: ja, nein oder offen, Voreinstellung
       `offen`). -/
   unbilligeErschwerung : Grundlagen.Wertung.Wertung := .offen
@@ -1144,7 +1148,7 @@ def bericht (titel : String) (v : Vertrag) : String :=
   let koerper := (bs.zipIdx).map fun (b, i) => Befund.text v (i + 1) b
   let hs := (hinweise v).map fun h => s!"Hinweis: {h.text}"
   String.intercalate "\n" (kopf ++ [""] ++ (koerper.map (· ++ "\n")) ++ hs ++
-    ["Keine Rechtsauskunft. Die Wertungen (Geschäftszweig, Unbilligkeit, Verfallsfrist, Gründe der Befristung) sind Parameter des Prüfers."])
+    ["Keine Rechtsauskunft. Die Wertungen (Unbilligkeit, Verfallsfrist, Gründe der Befristung) und die Zuordnung zum Geschäftszweig sind Parameter des Prüfers."])
 
 /-! ## Abwärtsverträglichkeit: Prüfung 4 und die Einzelmodule -/
 
@@ -1519,7 +1523,7 @@ def beispielVertrag : Vertrag :=
     anFrist := .monate 3
     agTermin := .fuenfzehnterOderLetzter
     erschwerungAnKuendigung := true
-    konkurrenz := some { dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein }
+    konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 24, strafeCent := some 4080000, unbilligeErschwerung := .nein }
     ausbildung := some ausbildungFormular
     urlaubWerktage := 25
     urlaubVerfall := true
@@ -1561,7 +1565,7 @@ def musterVertrag : Vertrag :=
     agFrist := .wochen 6
     anFrist := .monate 1
     agTermin := .monatsletzter
-    konkurrenz := some { dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := .nein }
+    konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := .nein }
     ausbildung := some { ausbildungFormular with aliquotVereinbart := true, bindungMonate := 36 }
     urlaubWerktage := 30
     arbeitszeit := Pruefungen.Arbeitsvertrag.musterArbeitszeit
@@ -1589,7 +1593,7 @@ theorem zulaessig_iff (v : Vertrag) : zulaessigFeststehend v = true ↔ maengel 
 theorem konkurrenz_unbilligkeit_offen :
     let mitWertung (w : Grundlagen.Wertung.Wertung) : Vertrag :=
       { musterVertrag with
-        konkurrenz := some { dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := w } }
+        konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := w } }
     maengel (mitWertung .offen) = [] ∧ Hinweis.konkurrenzUnbilligOffen ∈ hinweise (mitWertung .offen) ∧
     zulaessigFeststehend (mitWertung .offen) = false ∧
     maengel (mitWertung .nein) = [] ∧ Hinweis.konkurrenzUnbilligOffen ∉ hinweise (mitWertung .nein) ∧
@@ -1599,14 +1603,30 @@ theorem konkurrenz_unbilligkeit_offen :
     Hinweis.konkurrenzUnbilligOffen ∉ hinweise { mitWertung .offen with entgeltCent := 400000 } ∧
     maengel { mitWertung .offen with entgeltCent := 400000 } = [.konkurrenzEntgeltgrenze] ∧
     maengel { musterVertrag with
-      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } = [] ∧
+      konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } = [] ∧
     Hinweis.konkurrenzUnbilligOffen ∈ hinweise { musterVertrag with
-      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } ∧
+      konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .offen } } ∧
     maengel { musterVertrag with
-      konkurrenz := some { dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .nein } } =
+      konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, strafeCent := some 4080000, unbilligeErschwerung := .nein } } =
         [.konkurrenzStrafe] ∧
     zulaessigFeststehend { musterVertrag with konkurrenz := none } = true ∧
     Hinweis.konkurrenzUnbilligOffen ∉ hinweise { musterVertrag with konkurrenz := none } := by
+  decide
+
+/-- **Beispiel (Geschäftszweig, AP 209c Gruppe 8):** Die Zuordnung der Beschränkung zum Geschäftszweig (`imGeschaeftszweig`, § 36
+    Abs 1 Z 2 AngG) ist eine Tatsache und ein Pflichtfeld. Reicht die Beschränkung über den Geschäftszweig des Arbeitgebers
+    hinaus (`false`), meldet die Prüfung den Mangel `konkurrenzGeschaeftszweig`, auch bei offener Unbilligkeit (der feststehende
+    Mangel schlägt die offene Wertung: dann kein Hinweis) und der Vertrag steht nicht als zulässig fest; bleibt sie im
+    Geschäftszweig (`true`), gibt es keinen Mangel. -/
+theorem konkurrenz_geschaeftszweig_beispiele :
+    let mitZweig (b : Bool) (w : Grundlagen.Wertung.Wertung) : Vertrag :=
+      { musterVertrag with
+        konkurrenz := some { imGeschaeftszweig := b, dauerMonate := 12, strafeCent := some 2000000, unbilligeErschwerung := w } }
+    maengel (mitZweig false .nein) = [.konkurrenzGeschaeftszweig] ∧
+    maengel (mitZweig false .offen) = [.konkurrenzGeschaeftszweig] ∧
+    Hinweis.konkurrenzUnbilligOffen ∉ hinweise (mitZweig false .offen) ∧
+    zulaessigFeststehend (mitZweig false .nein) = false ∧
+    maengel (mitZweig true .nein) = [] ∧ zulaessigFeststehend (mitZweig true .nein) = true := by
   decide
 
 /-- **Frage:** Besteht der Mustervertrag die Prüfung ohne Befund?
@@ -1675,7 +1695,7 @@ theorem stichtage_nicht_leer :
         abschluss := tag
         beginn := tag
         entgeltCent := 300000
-        konkurrenz := some { dauerMonate := 12, unbilligeErschwerung := .nein } }
+        konkurrenz := some { imGeschaeftszweig := true, dauerMonate := 12, unbilligeErschwerung := .nein } }
     Mangel.konkurrenzEntgeltgrenze ∉ konkurrenzMaengel (v ⟨2015, 12, 28⟩) ∧
     Mangel.konkurrenzEntgeltgrenze ∈ konkurrenzMaengel (v ⟨2015, 12, 29⟩) ∧
     ausbildungGrund ⟨2015, 12, 28⟩ { ausbildungFormular with aliquotVereinbart := true } = none ∧
