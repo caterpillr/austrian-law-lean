@@ -49,9 +49,8 @@ den Rechtsgrund selbst (Verbraucherpreisindex 2015, Jahresdurchschnitt 2022: 8,5
   Tabelle stehen, seine Schwellenfelder sind für 2022 nicht das geltende Recht.
 * **Für 2027 gibt es noch keinen verlautbarten Betrag (`betraege_2027_unbekannt`):** Er hängt vom Jahresdurchschnitt 2026 des Verbraucherpreisindex ab, den Statistik Austria erst im Jänner 2027 meldet. Das Modell liefert dafür `none`, nicht den Wert von 2026.
 
-* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart „Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet“ (`fortschreiben`) ergeben sich 2023 bis 2026 alle
-  Beträge der Tabelle aus dem jeweiligen verlautbarten Vorjahresbetrag, (2024 bis 2026 alle dreizehn Beträge als Gleichheit der Zeile) ausgenommen die Spendenobergrenze je Partei 2023: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: PDF von Statistik Austria, abgerufen am 12. 12. 2026). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
-  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken bei einem Index ab 100 % (`aufrunden5_*`, `fortschreiben_*`); der Wortlaut „nächsthöheren“ ist als „der Betrag selbst, wenn er schon teilbar ist“ gelesen (Lesart).
+* **Die Rechnung des § 14 Abs 2 trägt die Tabelle bis auf einen Betrag (`rechnung_reproduziert_tabelle`, `spendengrenze_2023_abweichung`):** Mit der Lesart „Vorjahresbetrag mal verlautbarter Index, einmal auf 5 Euro aufgerundet“ (`fortschreiben`) ergeben sich 2024 bis 2026 alle dreizehn Beträge der Tabelle als Gleichheit der Zeile aus dem verlautbarten Vorjahr; 2023 ergeben sich die vier Beträge, die die Tabelle auch für 2022 führt, bis auf die Spendenobergrenze je Partei: Die Rechnung gibt 860 975 Euro, verlautbart sind 860 970 Euro (Quelle: dasselbe PDF von Statistik Austria). Das Modell nennt die Abweichung und übernimmt den verlautbarten Betrag.
+  Allgemein bewiesen (für jeden Betrag und jeden Index): Teilbarkeit durch 5 Euro, kleinster erreichender Betrag, Monotonie in Betrag und Index, kein Sinken bei einem Index ab 100 % (`aufrunden5_*`, `fortschreiben_*`); der Wortlaut „nächsthöheren“ ist als „der Betrag selbst, wenn er schon teilbar ist“ gelesen (Lesart, von der Tabelle gestützt: `aufrunden5_genau_teilbar_beispiel`).
 
 ## Nicht modelliert
 
@@ -257,8 +256,9 @@ theorem betraege_2022_unbekannt : betraege 2022 = none ∧ betraege 2023 = some 
 /-! ## Die Rechnung des § 14 Abs 2 (Lesart) -/
 
 /-- Aufrundung auf den nächsthöheren 5-Euro-Betrag (500 Cent), § 14 Abs 2 Satz 1 PartG „auf den nächsthöheren € 5,- Betrag aufzurunden“.
-    **Lesart:** Ein Betrag, der schon durch 5 Euro teilbar ist, bleibt unverändert (der Wortlaut sagt dazu nichts; die Tabelle von
-    Statistik Austria enthält keinen Fall, der das entscheidet). -/
+    **Lesart:** Ein Betrag, der schon durch 5 Euro teilbar ist, bleibt unverändert. Der Wortlaut sagt dazu nichts; die Tabelle von
+    Statistik Austria stützt diese Lesart: Sponsoring 2024 (7 500 Euro mal 1,078 sind genau 8 085 Euro), Inserat 2024 (2 695 Euro) und Landtagszuschlag 2025 (254 925 Euro)
+    stehen ohne weitere Aufrundung in der Tabelle (`aufrunden5_genau_teilbar_beispiel`); eine strikte Lesart „stets zum nächsten höheren Betrag“ widerspräche ihr. -/
 def aufrunden5 (cent : Nat) : Nat := (cent + 499) / 500 * 500
 
 /-- Fortschreibung eines Betrags (in Cent) um die Veränderung des Verbraucherpreisindex in Promille (§ 14 Abs 2 Satz 1 PartG: Betrag des Vorjahres
@@ -319,7 +319,7 @@ theorem fortschreiben_mono_index (v : Nat) {p q : Nat} (h : p ≤ q) : fortschre
   omega
 
 /-- Steigt der Index nicht unter den Stand des Vorjahres (Promille ab 1000), sinkt kein Betrag; bei einem Rückgang des Index (§ 14 Abs 2: „vermindern“)
-    kann er sinken, aber nur so weit, wie der Index fällt (nächste Aussage). -/
+    kann er sinken (`fortschreiben_rueckgang`: dann nie über das Vorjahr). -/
 theorem fortschreiben_nie_niedriger (v : Nat) {p : Nat} (h : 1000 ≤ p) : v ≤ fortschreiben v p := by
   have h2 : v * 1000 ≤ v * p := Nat.mul_le_mul_left v h
   unfold fortschreiben
@@ -337,7 +337,7 @@ theorem fortschreiben_rueckgang (v : Nat) (hv : v % 500 = 0) {p : Nat} (h : p �
   exact h2
 
 /-- **Beispiel zu `fortschreiben_nie_niedriger` und `fortschreiben_rueckgang`:** Die Meldeschwelle 2026 (180 Euro) steigt bei einer Erhöhung um 2,0 % auf 185 Euro
-    (183,60 Euro, aufgerundet), bei einem Rückgang um 2,0 % sinkt sie auf 180 Euro (176,40 Euro, aufgerundet), nicht auf 175 Euro. -/
+    (183,60 Euro, aufgerundet), bei einem Rückgang um 2,0 % bleibt sie bei 180 Euro (176,40 Euro, aufgerundet auf 180 Euro, nicht 175 Euro). -/
 example : fortschreiben 18000 1020 = 18500 ∧ fortschreiben 18000 980 = 18000 := by decide
 
 /-- Alle dreizehn Beträge eines Jahres, fortgeschrieben um denselben Index (`fortschreiben` je Feld, § 14 Abs 2 Satz 1 PartG). -/
@@ -376,6 +376,13 @@ theorem rechnung_reproduziert_tabelle :
     übernimmt den verlautbarten Betrag (`betraege2023`); die Folgejahre ab 2024 stimmen mit der Rechnung aus dem verlautbarten Vorjahresbetrag überein. -/
 theorem spendengrenze_2023_abweichung :
     fortschreiben betraege2022.spendenGesamt 1085 = 86097500 ∧ betraege2023.spendenGesamt = 86097000 := by
+  decide
+
+/-- Genau durch 5 Euro teilbare Ergebnisse werden nicht weiter aufgerundet: 7 500 Euro mal 1,078 sind 8 085 Euro, 2 500 Euro mal 1,078 sind 2 695 Euro, 247 500 Euro mal 1,03 sind 254 925 Euro;
+    das sind die verlautbarten Beträge (`betraege2024.sponsoringSchwelle`, `.inseratSchwelle`, `betraege2025.landtagZuschlag`). -/
+theorem aufrunden5_genau_teilbar_beispiel :
+    fortschreiben 750000 1078 = 808500 ∧ fortschreiben 250000 1078 = 269500 ∧ fortschreiben 24750000 1030 = 25492500 ∧
+    betraege2024.sponsoringSchwelle = 808500 ∧ betraege2024.inseratSchwelle = 269500 ∧ betraege2025.landtagZuschlag = 25492500 := by
   decide
 
 /-- Die Rechnung und die verlautbarte Spendenobergrenze 2023 liegen genau eine Aufrundungsstufe (5 Euro) auseinander. -/
