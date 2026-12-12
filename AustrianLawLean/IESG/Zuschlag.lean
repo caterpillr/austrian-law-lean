@@ -62,14 +62,17 @@ Keine aus Rechtsprechung oder Materialien belegt. Zur Bezugsgröße des Zuschlag
 
 * **Allgemeine Sätze zur Rechnung (`zuschlag_abrundung`, `zuschlag_null_gdw`, `erster_cent`):** Der Zuschlag ist ein Satz in Tausendstel Prozent
   der Beitragsgrundlage, auf Cent abgerundet (Annahme 2). Ein Zuschlag unter einem Cent fällt ganz weg: 2026 bis zu einer
-  Beitragsgrundlage von 9,99 Euro, ab 2027 bis 5,40 Euro.
+  Beitragsgrundlage von 9,99 Euro, ab 2027 bis 5,40 Euro (rein rechnerische Grenzen: ein Dienstverhältnis mit so geringem Entgelt
+  ist geringfügig, § 1 Abs 2 lit d AlVG; das Modell prüft die Geringfügigkeitsgrenze hier nicht).
 * **Obergrenze und Wechsel (`zuschlag2026_hoechstens`, `zuschlag2027_hoechstens`, `wechsel_2027`):** Der Zuschlag eines Monats beträgt 2026 nie mehr als 6,93 Euro
-  (`zuschlag2026_hoechstens_erreicht`: die Schranke wird erreicht). Beim Wechsel 2027 sinkt er für keine Beitragsgrundlage
-  und steigt höchstens auf das Doppelte plus einen Cent, wegen des Satzes 0,185 gegen 0,1 vH. Mehr laufendes Entgelt führt zu keinem niedrigeren
+  (für das laufende Entgelt; Sonderzahlungen sind nicht modelliert; `zuschlag2026_hoechstens_erreicht`: die Schranke wird erreicht).
+  Beim Wechsel 2027 sinkt er bei gleicher Beitragsgrundlage nie und steigt höchstens auf das Doppelte plus einen Cent (der Cent folgt aus der
+  Abrundung, Annahme 2); das gilt für den Satz allein: Über der Höchstbeitragsgrundlage 2026 steigt auch die Beitragsgrundlage, weil die
+  Höchstbeitragsgrundlage 2027 höher ist (nicht kundgemacht, Parameter), dort gilt die Schranke nicht. Mehr laufendes Entgelt führt zu keinem niedrigeren
   Zuschlag (`zuschlag_laufend_monoton`).
 * **Gegenlesart (`vomAnteil_klein`):** Für jeden Betrag und Satz ergibt die Lesart „Satz vom Dienstgeberanteil“ höchstens ein Zehntel der
   Lesart „Satz von der Beitragsgrundlage“; welche gemeint ist, bleibt offen (Annahme 3).
-* **Wer 2027 neu zahlt (`neu_pflichtig`):** Neu zuschlagspflichtig sind genau die Personen ab dem vollendeten 63. Lebensjahr, die weder
+* **Wer 2027 neu zahlt (`neu_pflichtig`):** Neu zuschlagspflichtig sind genau die Personen, die den Monat nach dem vollendeten 63. Lebensjahr erreicht haben und die weder
   zu § 1 Abs 6 IESG gehören noch Lehrlinge sind.
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Tausendstel Prozent (0,185 vH sind 185). (2) Der Zuschlag wird auf Cent abgerundet (der
@@ -238,8 +241,9 @@ theorem zuschlag2027_hoechstens (hbgTag : Nat) (a l : Bool) (laufend : Nat) :
       ASVG.Beitragsgrundlage.beitragsgrundlage]
     exact zuschlag_monoton _ _ _ (Nat.min_le_right _ _)
 
-/-- Befund (für jedes Entgelt): Mehr laufendes Entgelt führt in keinem Jahr zu einem niedrigeren Zuschlag
-    (Folgerung aus `ASVG.Beitragsgrundlage.beitragsgrundlage_monoton` und `zuschlag_monoton`). -/
+/-- Befund (für jedes laufende Entgelt): Mehr laufendes Entgelt führt ab 2027 zu keinem niedrigeren Zuschlag
+    (Folgerung aus `ASVG.Beitragsgrundlage.beitragsgrundlage_monoton` und `zuschlag_monoton`); für 2026 siehe
+    `zuschlag2026_laufend_monoton`. -/
 theorem zuschlag_laufend_monoton (hbgTag : Nat) (a l : Bool) (x y : Nat) (h : x ≤ y) :
     zuschlag2027 hbgTag a l x ≤ zuschlag2027 hbgTag a l y := by
   unfold zuschlag2027
@@ -248,7 +252,17 @@ theorem zuschlag_laufend_monoton (hbgTag : Nat) (a l : Bool) (x y : Nat) (h : x 
   · exact zuschlag_monoton _ _ _
       (ASVG.Beitragsgrundlage.beitragsgrundlage_monoton hbgTag 30 { laufend := x } { laufend := y } h).1
 
-/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage): Der Zuschlag sinkt nicht und mehr als verdoppeln kann er
+/-- Befund (für jedes laufende Entgelt): Mehr laufendes Entgelt führt 2026 zu keinem niedrigeren Zuschlag. -/
+theorem zuschlag2026_laufend_monoton (a l p : Bool) (x y : Nat) (h : x ≤ y) :
+    zuschlag2026 a l p x ≤ zuschlag2026 a l p y := by
+  unfold zuschlag2026
+  split
+  · exact Nat.le_refl _
+  · exact zuschlag_monoton _ _ _
+      (ASVG.Beitragsgrundlage.beitragsgrundlage_monoton ASVG.Beitragsgrundlage.hbgTag2026 30 { laufend := x } { laufend := y } h).1
+
+/-- Befund (Wechsel 2026 auf 2027, für jede Beitragsgrundlage; bei gleicher Beitragsgrundlage in beiden Jahren, nicht über der
+    Höchstbeitragsgrundlage 2026): Der Zuschlag sinkt nicht und mehr als verdoppeln kann er
     sich höchstens um einen Cent (Satz 0,185 gegen 0,1 vH, Verhältnis 1,85; die Rundung auf Cent ist Annahme 2). -/
 theorem wechsel_2027 (bgl : Nat) :
     zuschlag bgl satz2026 ≤ zuschlag bgl satz2027 ∧ zuschlag bgl satz2027 ≤ 2 * zuschlag bgl satz2026 + 1 := by
@@ -277,7 +291,7 @@ theorem vomAnteil_klein (bgl satz : Nat) : 10 * zuschlagVomAnteil bgl satz ≤ z
   omega
 
 /-- Befund (§ 12 Abs 2 Satz 3 mit der Fassung ab 1. Jänner 2027, für alle Eingaben): Neu zuschlagspflichtig wird mit
-    dem Wegfall der Ausnahme für Personen ab dem vollendeten 63. Lebensjahr genau, wer außer dieser Eigenschaft weder
+    dem Wegfall der Ausnahme für Personen ab dem Monat nach dem vollendeten 63. Lebensjahr (`ab63`) genau, wer außer dieser Eigenschaft weder
     zu den Personen nach § 1 Abs 6 IESG noch zu den Lehrlingen gehört. -/
 theorem neu_pflichtig (abs6 lehrling ab63 : Bool) :
     (frei2026 abs6 lehrling ab63 = true ∧ frei2027 abs6 lehrling = false) ↔
