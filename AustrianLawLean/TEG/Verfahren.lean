@@ -58,6 +58,10 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 * **OGH RS0007491** (5Ob97/58; `ECLI:AT:OGH0002:1958:RS0007491`): „Wird entgegen § 18 TEG das Edikt nicht in die
   amtliche Zeitung eingeschaltet, liegt keine Nichtigkeit, sondern nur ein Verfahrensmangel vor.“ (Zur früheren Fassung
   des § 18 Abs 3; nicht modelliert.)
+* **OGH RS0075785** (1Ob83/48; `ECLI:AT:OGH0002:1948:RS0075785`): „Ob der Beweis des Todes nach § 10 TEG erbracht ist,
+  beurteilt der Richter ohne Bindung an Beweisregeln nach freier Überzeugung. Im Verfahren zur Beweisführung des Todes
+  von Kriegsverschollenen kann vom Ediktalverfahren Umgang genommen werden.“ (Zur Vorgängerbestimmung des § 21; Quelle,
+  nicht modelliert.)
 * **OGH RS0075787** (6Ob67/62; `ECLI:AT:OGH0002:1962:RS0075787`): „Der Einleitung eines Verfahrens zum Beweis des Todes
   nach § 21 TEG 1950 steht die Rechtskraft einer Todeserklärung nicht entgegen.“ (Quelle; nicht modelliert.)
 
@@ -66,8 +70,10 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
 * **Die Beweisführung des Todes hat die längere Mindestfrist (`ediktalfrist21_strenger`, `ediktalfrist_vergleich`):**
   Für jeden Tag der Aufnahme in die Ediktsdatei (ab 2000) erfüllt jedes Ende, das die drei Monate des § 21 Abs 3 einhält,
   auch die sechs Wochen des § 18 Abs 4, aber nicht umgekehrt: Aufnahme 5. 1. 2026, Ende 16. 2. 2026 genügt § 18
-  (Todeserklärung), nicht § 21 (Beweisführung, frühestens 5. 4. 2026). Die sechs Wochen des § 18 stammen aus BGBl. I
-  Nr. 112/2003; § 21 Abs 3 behielt die drei Monate.
+  (Todeserklärung), nicht § 21 (Beweisführung, frühestens 5. 4. 2026). Beide Mindestfristen standen schon vor 2005
+  nebeneinander; BGBl. I Nr. 112/2003 hat nur den Beginn der Frist des § 18 Abs 4 geändert (Aufnahme in die Ediktsdatei
+  statt Einschaltung in die amtliche Zeitung, `NOR12025207`). Nach RS0075785 konnte bei Kriegsverschollenen vom
+  Ediktalverfahren der Beweisführung ganz abgesehen werden (Altrecht, vgl. § 28; nicht modelliert).
 * **Verweise auf einen § 13 Abs. 2, den es seit 2005 nicht mehr gibt (`verweis_13_abs2_teilweise_leer`):** § 21 Abs 2
   und § 23 Abs 2 verweisen auf „§ 13 Abs. 2“ (Einzelrichter). Der seit 1. 1. 2005 geltende § 13 hat keine Absätze. Nach
   § 27a Abs 2 gilt der neue § 13 für Verfahren mit Antrag nach dem 31. 12. 2004: Für sie geht der Verweis ins Leere
@@ -139,12 +145,13 @@ def z4Andere (a : Anknuepfung) : Bool :=
 def gerichtsbarkeit (a : Anknuepfung) : Wertung :=
   Wertung.oder (Wertung.ofBool (a.staatsbuergerZuletzt || a.vermoegenImInland || z4 a)) a.erheblichImInland
 
-/-- **Satz (§ 12, Monotonie und Exaktheit in Z 3):** Für feste Tatsachen ist die Gerichtsbarkeit in der Wertung der
+/-- **Satz (§ 12, Monotonie und Exaktheit in Z 3):** Für feste Tatsachen `a` ist `gerichtsbarkeit` in der Wertung der
     Z 3 monoton und exakt (`Grundlagen.WertungSchnittstelle`). -/
-theorem gerichtsbarkeit_monoton_exakt (b : Bool) :
-    Monoton (fun w : Wertung => Wertung.oder (Wertung.ofBool b) w) ∧
-      Exakt (fun w : Wertung => Wertung.oder (Wertung.ofBool b) w) :=
-  ⟨fun _ _ h => Wertung.oder_mono (Wertung.verfeinert_refl _) h, Exakt.ofBool_oder b exakt_wertung⟩
+theorem gerichtsbarkeit_monoton_exakt (a : Anknuepfung) :
+    Monoton (fun w : Wertung => gerichtsbarkeit { a with erheblichImInland := w }) ∧
+      Exakt (fun w : Wertung => gerichtsbarkeit { a with erheblichImInland := w }) :=
+  ⟨fun _ _ h => Wertung.oder_mono (Wertung.verfeinert_refl _) h,
+    Exakt.ofBool_oder (a.staatsbuergerZuletzt || a.vermoegenImInland || z4 a) exakt_wertung⟩
 
 /-- Beispiel: ein Verschollener ohne Staatsbürgerschaft und Vermögen; Antrag der Ehefrau, die heute Staatsbürgerin ist,
     es bei der Heirat aber nicht war, und im Ausland lebt. -/

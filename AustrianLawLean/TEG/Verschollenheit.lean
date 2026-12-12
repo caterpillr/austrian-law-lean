@@ -95,7 +95,9 @@ Kriegsverschollenheit sind im § 4 des VerschollenheitsG erschöpfend geregelt. 
 Gesetzesstelle wird schon durch die nachrichtenlose Abwesenheit begründet; die Einschränkung des § 1
 VerschollenheitsG, das überdies ernstliche Zweifel an dem Fortleben des Vermißten bestehen müssen, gilt nicht für
 Kriegsvermißte.“ (Zur gleichlautenden Vorgängerbestimmung, dem Gesetz vom 4. Juli 1939, das das TEG 1950
-wiederverlautbart.)
+wiederverlautbart.) Dagegen geht OGH 1Ob421/49, RS0075687 (`ECLI:AT:OGH0002:1950:RS0075687`), von demselben Begriff
+aus: „Im Fall der Kriegsverschollenheit darf bei Auslegung des Verschollenheitsbegriffes kein strengerer Maßstab
+angelegt werden, als in dem der Zeitverschollenheit.“
 
 **Modell:** Das Modell folgt dem Wortlaut und verlangt die Wertung `Wertungen.verschollen` (§ 1 Abs 1) für jeden
 Tatbestand, auch für § 4. Nach dem Rechtssatz genügte bei § 4 die nachrichtenlose Abwesenheit:
@@ -116,8 +118,8 @@ ernstliche Zweifel `Ergebnis.unzulaessig` liefert.
   2025 zulässig. Wer am Tag der Todeserklärung 80 wäre, braucht fünf Jahre: Geburt 15. 6. 1946, letztes Lebenszeichen
   2019, am 14. 6. 2026 noch nicht, am 15. 6. 2026 (80. Geburtstag) zulässig, obwohl die fünf Jahre schon mit Ende 2024
   verstrichen sind.
-* **Die Altersgrenze von 25 Jahren wirkt nur bei Verschwinden vor dem 15. Lebensjahr (`sperre25_wirkt_nur_bei_jungen`,
-  `sperre25_grenze`):** Liegt das letzte Lebenszeichen im Jahr des 15. Geburtstags oder später, ist § 3 Abs 2 mit dem
+* **Die Altersgrenze von 25 Jahren wirkt nur bei einem letzten Lebenszeichen vor dem Jahr des 15. Geburtstags
+  (`sperre25_wirkt_nur_bei_jungen`, `sperre25_grenze`):** Liegt das letzte Lebenszeichen im Jahr des 15. Geburtstags oder später, ist § 3 Abs 2 mit dem
   Ablauf der zehn Jahre stets erfüllt, ebenso immer bei der Fünf-Jahres-Frist. Ein Jahr früher (Geburt 2000, letztes
   Lebenszeichen 2014) sind die zehn Jahre am 1. 1. 2025 verstrichen, § 3 Abs 2 sperrt aber bis Ende 2025.
 * **§ 8 kann die Todeserklärung verzögern (`vorrang_krieg_verzoegert`):** Wer im Krieg auf See verschollen ist, wird nur
@@ -132,7 +134,10 @@ ernstliche Zweifel `Ergebnis.unzulaessig` liefert.
 des Jahres“ als verstrichen mit Ablauf des 31. Dezember (`jahreSeitJahresende`) und Monatsfristen ab einem Ereignistag
 nach § 902 Abs 2 ABGB (analog): Die Frist endet am entsprechenden Tag, verstrichen ist sie ab dem Folgetag
 (`monateSeit`). Ein Jahr sind zwölf Monate. Das 80. und das 25. Lebensjahr sind mit dem Anfang des Geburtstags vollendet
-(`Grundlagen.Datum.vollendetAmAnfang`, Konvention des Repositories).
+(`Grundlagen.Datum.vollendetAmAnfang`, Konvention des Repositories). Das Jahr, in dem das 25. Lebensjahr vollendet
+ist (§ 3 Abs 2), ist danach das Jahr des 25. Geburtstags; bei Geburt am 1. Jänner läge es nach der Rechnung „mit
+Ablauf des Vortags“ (VwGH 95/08/0240, siehe `Grundlagen/Lebensalter.lean`) ein Jahr früher, die Sperre endete dann ein
+Jahr früher (`sperre25_erster_jaenner`).
 
 ## Nicht modelliert
 
@@ -141,8 +146,9 @@ nach § 902 Abs 2 ABGB (analog): Die Frist endet am entsprechenden Tag, verstric
 * § 4 Abs 3 und 4 (Gleichstellung, Bestimmung des besonderen Einsatzes durch die Ministerien); ob § 4 Abs 2 die Frist
   des Abs 1 ersetzt oder neben sie tritt: Das Modell lässt die frühere der beiden genügen (Lesart; bei Vermissen
   während des Krieges ist die Frist des Abs 2 ohnehin die frühere).
-* Das Ermessen des Gerichts beim Vorlauf des § 5 Abs 2 (drei bis zwölf Monate): Eingabe, geprüft wird nur der Rahmen
-  (`vorlaufZulaessig`).
+* Das Ermessen des Gerichts beim Vorlauf des § 5 Abs 2 (drei bis zwölf Monate): Eingabe in ganzen Monaten
+  (Vereinfachung), geprüft wird nur der Rahmen (`vorlaufZulaessig`); außerhalb des Rahmens rechnet das Modell mit dem
+  gesetzlichen Jahr (`vorlauf`).
 * Uhrzeiten (das Modell rechnet in Tagen), der Zeitpunkt des Todes (`TEG/Todeszeitpunkt.lean`), das Verfahren
   (`TEG/Verfahren.lean`).
 
@@ -217,7 +223,8 @@ structure See where
   /-- § 5 Abs 2: letzter Tag, an dem das Schiff nach den vorhandenen Nachrichten noch nicht untergegangen war. -/
   letzterTagIntakt : Datum
   /-- § 5 Abs 2 Halbsatz 2: Vorlauf vor dem Beginn der sechs Monate, in Monaten. Das Gesetz sagt ein Jahr (12); das
-      Gericht kann ihn bis auf drei Monate verkürzen (Ermessen, Eingabe; Rahmen: `vorlaufZulaessig`). -/
+      Gericht kann ihn bis auf drei Monate verkürzen (Ermessen, Eingabe; Rahmen: `vorlaufZulaessig`; ein Wert außerhalb
+      des Rahmens wird als das gesetzliche Jahr gerechnet). -/
   vorlaufMonate : Nat
   /-- § 9 Abs 3 lit c: Tag, an dem der Verschollene zuerst vermisst worden ist (wenn der Untergang nicht feststellbar
       ist). -/
@@ -228,12 +235,16 @@ structure See where
     Monate. -/
 def vorlaufZulaessig (m : Nat) : Bool := decide (3 ≤ m ∧ m ≤ 12)
 
+/-- § 5 Abs 2 TEG: der Vorlauf, mit dem gerechnet wird: die Eingabe, wenn sie im Rahmen von drei bis zwölf Monaten
+    liegt, sonst das gesetzliche Jahr. -/
+def vorlauf (m : Nat) : Nat := if vorlaufZulaessig m then m else 12
+
 /-- § 5 TEG: sechs Monate seit dem Untergang (Abs 1); ist er nicht feststellbar, beginnen die sechs Monate erst nach dem
     Vorlauf ab dem letzten Tag, an dem das Schiff noch nicht untergegangen war (Abs 2; zweistufig gerechnet, Lesart). -/
 def frist5 (s : See) (tag : Datum) : Bool :=
   match s.untergang with
   | some u => monateSeit u 6 tag
-  | none => vorlaufZulaessig s.vorlaufMonate && monateSeit (plusMonate s.letzterTagIntakt s.vorlaufMonate) 6 tag
+  | none => monateSeit (plusMonate s.letzterTagIntakt (vorlauf s.vorlaufMonate)) 6 tag
 
 /-- § 6 TEG: Tatsachen der Luftverschollenheit. -/
 structure Luft where
@@ -297,9 +308,9 @@ inductive Tatbestand where
   | gefahr
   deriving DecidableEq, Repr
 
-/-- Welche Tatbestände sind anwendbar? § 3 immer (RS0075700: kein Wahlrecht des Antragstellers); § 8: Liegen § 4 und
-    §§ 5 oder 6 vor, ist nur § 4 anzuwenden; § 7 nur „unter anderen als den in den §§ 4 bis 6 bezeichneten
-    Umständen“. -/
+/-- Welche Tatbestände sind anwendbar? § 3 immer (Lesart nach § 2; RS0075700 verneint nur ein Wahlrecht des
+    Antragstellers, sagt aber nicht, wie die Konkurrenz aufzulösen ist); § 8: Liegen § 4 und §§ 5 oder 6 vor, ist nur
+    § 4 anzuwenden; § 7 nur „unter anderen als den in den §§ 4 bis 6 bezeichneten Umständen“. -/
 def anwendbar (l : Lage) : Tatbestand → Bool
   | .allgemein => true
   | .krieg => l.krieg.isSome
@@ -371,12 +382,14 @@ def pruefe (l : Lage) (tag : Datum) (w : Wertungen) : Ergebnis :=
 
 /-! ## Schnittstelle: monoton und exakt -/
 
+/-- `Ergebnis` als flacher Ergebnistyp mit dem Offen-Ausgang `Ergebnis.offen` (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
+
 /-- **Satz (Monotonie und Exaktheit, `Grundlagen.WertungSchnittstelle`):** Für jede Lage und jeden Tag ist `pruefe` in
     den drei Wertungen monoton (eine entschiedene Wertung ändert ein entschiedenes Ergebnis nicht) und exakt (ist das
     Ergebnis offen, gibt es zwei Entscheidungen der Wertungen mit verschiedenen Ergebnissen). Jede Wertung kommt im
     Ausdruck `gesamt` genau einmal vor. -/
 theorem pruefe_monoton_exakt (l : Lage) (tag : Datum) :
-    letI := Verfeinerbar.flach Ergebnis.offen
     Monoton (pruefe l tag) ∧ Exakt (pruefe l tag) := by
   have hrefl : ∀ a : Wertung, Verfeinerbar.Verfeinert a a := Wertung.verfeinert_refl
   have hrefl2 : ∀ a : Wertung × Wertung, Verfeinerbar.Verfeinert a a := fun a => ⟨hrefl a.1, hrefl a.2⟩
@@ -410,8 +423,10 @@ theorem frist_fehlt_unzulaessig (l : Lage) (tag : Datum) (w : Wertungen)
   simp only [pruefe, gesamt, fristWertung, h1, h2, h3, Wertungen.verschollen]
   cases a <;> cases b <;> cases c <;> rfl
 
-/-- **Satz (RS0075682, Frist allein genügt nicht):** Auch wenn eine feste Frist abgelaufen ist, ist die Todeserklärung
-    ohne ernstliche Zweifel am Fortleben (`verschollen = nein`) unzulässig, und offen, solange diese Wertung offen ist. -/
+/-- **Satz (Frist allein genügt nicht):** Auch wenn eine feste Frist abgelaufen ist, ist die Todeserklärung ohne
+    ernstliche Zweifel am Fortleben (`verschollen = nein`) unzulässig, und offen, solange diese Wertung offen ist. Für
+    die Fristen des § 3 sagt das RS0075682; für die festen Fristen der §§ 4 bis 6 folgt es im Modell aus dem Wortlaut des
+    § 2 mit § 1 Abs 1 (für § 4 siehe die Spannung zu RS0075691). -/
 theorem rs0075682_frist_allein_genuegt_nicht (l : Lage) (tag : Datum) (p : Wertung × Wertung)
     (h : fristFest l tag = true) :
     pruefe l tag (p, .nein) = .unzulaessig ∧ pruefe l tag (p, .offen) = .offen ∧
@@ -477,8 +492,7 @@ theorem fristFest_spaeter {l : Lage} {t1 t2 : Datum} (h : fristFest l t1 = true)
     · simp only [frist5] at hf ⊢
       split at hf
       · exact monateSeit_spaeter hf h12
-      · simp only [Bool.and_eq_true] at hf ⊢
-        exact ⟨hf.1, monateSeit_spaeter hf.2 h12⟩
+      · exact monateSeit_spaeter hf h12
     · exact absurd hf (by simp)
   · refine Or.inr (Or.inr (Or.inr ⟨ha, ?_⟩))
     simp only [fristNach] at hf ⊢
@@ -538,7 +552,7 @@ theorem frist3_grenze_achtzigster_geburtstag :
     frist3 ⟨1946, 6, 15⟩ 2019 ⟨2026, 6, 14⟩ = false ∧ frist3 ⟨1946, 6, 15⟩ 2019 ⟨2026, 6, 15⟩ = true := by
   decide
 
-/-- **Satz (§ 3 Abs 2 wirkt nur bei Verschwinden vor dem 15. Lebensjahr):** Liegt das letzte Lebenszeichen im Jahr des
+/-- **Satz (§ 3 Abs 2 wirkt nur bei einem letzten Lebenszeichen vor dem Jahr des 15. Geburtstags):** Liegt das letzte Lebenszeichen im Jahr des
     15. Geburtstags oder später, ist die Sperre des § 3 Abs 2 stets vorbei, sobald die Frist des Abs 1 verstrichen ist.
     Bei der Fünf-Jahres-Frist (80 Jahre) gilt das für jedes letzte Lebenszeichen. -/
 theorem sperre25_wirkt_nur_bei_jungen (geburt tag : Datum) (y : Nat) :
@@ -581,6 +595,13 @@ theorem sperre25_kind :
     frist3 ⟨2010, 9, 1⟩ 2012 ⟨2035, 12, 31⟩ = false ∧ frist3 ⟨2010, 9, 1⟩ 2012 ⟨2036, 1, 1⟩ = true := by
   decide
 
+/-- **Satz (§ 3 Abs 2 bei Geburt am 1. Jänner, Lesart):** Geburt 1. 1. 2000, letztes Lebenszeichen 2010: Das
+    25. Lebensjahr gilt mit dem Anfang des 1. 1. 2025 als vollendet, die Sperre dauert bis Ende 2025 (am 1. 1. 2025 nicht,
+    am 1. 1. 2026 zulässig). -/
+theorem sperre25_erster_jaenner :
+    frist3 ⟨2000, 1, 1⟩ 2010 ⟨2025, 1, 1⟩ = false ∧ frist3 ⟨2000, 1, 1⟩ 2010 ⟨2026, 1, 1⟩ = true := by
+  decide
+
 /-! ## §§ 4 bis 7: Grenzen beidseitig -/
 
 /-- **Satz (§ 4 Abs 1, Grenze):** Krieg beendet 2025: ein Jahr nach Ende 2025, also am 31. 12. 2026 nicht, am 1. 1.
@@ -609,13 +630,15 @@ theorem vorlauf_grenzen :
 
 /-- **Satz (§ 5 Abs 2, ein Jahr Vorlauf, Grenze):** letzte Nachricht vom intakten Schiff am 10. 1. 2025, Untergang
     nicht feststellbar: Die sechs Monate beginnen am 10. 1. 2026 und enden am 10. 7. 2026; am 10. 7. nicht, am 11. 7.
-    2026 abgelaufen. Mit einem vom Gericht auf drei Monate verkürzten Vorlauf schon am 11. 10. 2025. -/
+    2026 abgelaufen. Mit einem vom Gericht auf drei Monate verkürzten Vorlauf schon am 11. 10. 2025. Ein Vorlauf von zwei
+    Monaten liegt außerhalb des Rahmens; dann gilt das gesetzliche Jahr. -/
 theorem frist5_abs2_grenzen :
     frist5 ⟨none, ⟨2025, 1, 10⟩, 12, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 10⟩ = false ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 12, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 11⟩ = true ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 3, ⟨2025, 1, 20⟩⟩ ⟨2025, 10, 10⟩ = false ∧
     frist5 ⟨none, ⟨2025, 1, 10⟩, 3, ⟨2025, 1, 20⟩⟩ ⟨2025, 10, 11⟩ = true ∧
-    frist5 ⟨none, ⟨2025, 1, 10⟩, 2, ⟨2025, 1, 20⟩⟩ ⟨2030, 1, 1⟩ = false := by
+    frist5 ⟨none, ⟨2025, 1, 10⟩, 2, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 10⟩ = false ∧
+    frist5 ⟨none, ⟨2025, 1, 10⟩, 2, ⟨2025, 1, 20⟩⟩ ⟨2026, 7, 11⟩ = true := by
   decide
 
 /-- **Satz (§ 5 Abs 2 zweistufig, Lesart):** Vorlauf drei Monate ab 30. 11. 2025 endet am 28. 2. 2026, die sechs
@@ -656,7 +679,7 @@ def bergsteigerin : Lage :=
 /-- **Beispiel (jeder Ausgang von `pruefe`):** Am 16. 2. 2027 (Jahresfrist des § 7 abgelaufen) ist die Todeserklärung
     zulässig, wenn Lebensgefahr und Verschollenheit bejaht sind, offen, solange die Lebensgefahr offen ist, und
     unzulässig, wenn die Lebensgefahr verneint wird (dann gilt nur § 3, Frist bis Ende 2036). Am 15. 2. 2027 ist sie
-    unzulässig, gleich wie die Wertungen ausfallen. -/
+    unzulässig (hier mit bejahten Wertungen gezeigt; für jede Belegung folgt es aus `frist_fehlt_unzulaessig`). -/
 theorem bergsteigerin_ausgaenge :
     pruefe bergsteigerin ⟨2027, 2, 16⟩ ((.offen, .ja), .ja) = .zulaessig ∧
     pruefe bergsteigerin ⟨2027, 2, 16⟩ ((.offen, .offen), .ja) = .offen ∧
