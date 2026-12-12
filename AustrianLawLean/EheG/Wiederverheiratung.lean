@@ -27,6 +27,12 @@ Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit 
 * **OGH RS0056361** (3Ob143/49; `ECLI:AT:OGH0002:1949:RS0056361`): „Unter "Todeserklärung" im Sinne der §§ 43 und 104
   EheG ist auch die "Beweisführung des Todes" gemäß dem § 10 des Gesetz vom 16.02.1883, RGBl 1883/20 (TEG) (nunmehr § 21
   TEG 1950) zu verstehen.“ Im Modell: `rs0056361_beweisfuehrung_gleich`.
+* **OGH RS0056367** (3Ob177/49; `ECLI:AT:OGH0002:1949:RS0056367`): „Die Vorschrift des § 43 Abs 2 Satz 1 EheG gilt nur
+  für jene Fälle, in welchen die Todeserklärung des ersten Ehegatten wieder aufgehoben wurde.“ Im Modell: Ohne
+  Aufhebung der Todeserklärung entscheidet § 43 Abs 2 nicht, ob die frühere Ehe aufgelöst ist; lebt der für tot
+  Erklärte, gibt `fruehereEheAufgeloest` dann `offen` aus (`fruehere_ehe_bleibt_aufgeloest`).
+* **OGH RS0048144** (3Ob190/49 und weitere; `ECLI:AT:OGH0002:1949:RS0048144`, Normen `ABGB §155; EheG §43; EheG
+  §104`): zur Abstammung von Kindern der Ehegattin eines für tot Erklärten (Quelle; nicht modelliert).
 
 ## Befunde
 
@@ -34,8 +40,10 @@ Abgefragt (RIS, Justiz, 12. 12. 2026): `EheG §43` (5 Treffer, Rechtssätze mit 
   wiederverheiratete Ehegatte, dass der für tot Erklärte lebt, ist die neue Ehe nach § 43 Abs 1 nicht deshalb nichtig
   (dafür müssten „beide“ es wissen), er kann sie aber nach § 44 Abs 1 nicht aufheben lassen. Wusste er es nicht, ist die
   neue Ehe geschützt und er kann ihre Aufhebung begehren, gleich was der neue Ehegatte wusste.
-* **Die frühere Ehe bleibt aufgelöst, wenn nicht beide wussten (`fruehere_ehe_bleibt_aufgeloest`):** auch nach
-  Aufhebung der Todeserklärung (§ 43 Abs 2). Wussten beide Ehegatten der neuen Ehe, dass der für tot Erklärte lebt, sagt
+* **Die frühere Ehe bleibt nach Aufhebung der Todeserklärung aufgelöst, wenn nicht beide wussten
+  (`fruehere_ehe_bleibt_aufgeloest`):** § 43 Abs 2; nach RS0056367 gilt Satz 1 nur, wenn die Todeserklärung aufgehoben
+  wurde. Lebt der für tot Erklärte und ist die Todeserklärung (noch) nicht aufgehoben, folgt das Ergebnis nicht aus
+  § 43 Abs 2, sondern hängt an der Vermutung des § 9 Abs 1 TEG und ihrer Widerlegung (RS0075752): `offen`. Wussten beide Ehegatten der neuen Ehe, dass der für tot Erklärte lebt, sagt
   der Wortlaut des Abs 2 dasselbe; die Systematik spricht dagegen: § 43 Abs 1 nimmt diesen Fall vom Schutz aus, und
   Nichtigkeit wegen Doppelehe setzt nach § 24 voraus, dass die frühere Ehe bei der Schließung der neuen noch
   „gültig“ war. Löste die neue Ehe die frühere auch dann auf, liefe die Ausnahme in Abs 1 leer. Das Modell gibt dort
@@ -101,10 +109,15 @@ def neueEhe (l : Lage) : NeueEhe :=
   else .nichtNichtigDeshalb
 
 /-- § 43 Abs 2 EheG: Die frühere Ehe ist mit der Schließung der neuen aufgelöst und bleibt es, auch wenn die
-    Todeserklärung aufgehoben wird (`todeserklaerungAufgehoben` ändert nichts). Wussten beide Ehegatten der neuen Ehe,
-    dass der für tot Erklärte lebt, ist das Ergebnis offen (Wortlaut gegen Systematik mit § 43 Abs 1 und § 24, Lesart). -/
-def fruehereEheAufgeloest (l : Lage) (_todeserklaerungAufgehoben : Bool) : Wertung :=
-  if l.fuerTotErklaerterLebt && l.wiederverheirateterWusste && l.neuerEhegatteWusste then .offen else .ja
+    Todeserklärung aufgehoben wird. Wussten beide Ehegatten der neuen Ehe, dass der für tot Erklärte lebt, ist das
+    Ergebnis offen (Wortlaut gegen Systematik mit § 43 Abs 1 und § 24, Lesart). Nach RS0056367 gilt Abs 2 Satz 1 nur,
+    wenn die Todeserklärung aufgehoben wurde (`todeserklaerungAufgehoben`): Lebt der für tot Erklärte und ist sie nicht
+    aufgehoben, ist das Ergebnis offen (Vermutung des § 9 Abs 1 TEG und ihre Widerlegung, nicht modelliert). Ist er
+    tatsächlich tot, ist die Ehe aufgelöst. -/
+def fruehereEheAufgeloest (l : Lage) (todeserklaerungAufgehoben : Bool) : Wertung :=
+  if l.fuerTotErklaerterLebt && l.wiederverheirateterWusste && l.neuerEhegatteWusste then .offen
+  else if l.fuerTotErklaerterLebt && !todeserklaerungAufgehoben then .offen
+  else .ja
 
 /-- § 44 Abs 1 EheG: Kann der frühere (wiederverheiratete) Ehegatte die Aufhebung der neuen Ehe begehren? -/
 def aufhebungBegehrbar (l : Lage) : Bool := l.fuerTotErklaerterLebt && !l.wiederverheirateterWusste
@@ -114,7 +127,7 @@ def aufhebungBegehrbar (l : Lage) : Bool := l.fuerTotErklaerterLebt && !l.wieder
 def neueEheNachAufhebungMoeglich (fuerTotErklaerterLebt mitFrueherem : Bool) : Bool :=
   !fuerTotErklaerterLebt || mitFrueherem
 
-/-- **Satz (Wissen, alle Fälle):** Für alle Belegungen, wenn der für tot Erklärte lebt: § 43 Abs 1 schützt die neue Ehe
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (Wissen, alle Fälle):** Für alle Belegungen, wenn der für tot Erklärte lebt: § 43 Abs 1 schützt die neue Ehe
     genau dann nicht, wenn beide wussten; § 44 Abs 1 gibt das Aufhebungsrecht genau dann, wenn der wiederverheiratete
     Ehegatte nicht wusste. -/
 theorem wissen_tabelle (g : Grundlage) (w n : Bool) :
@@ -138,11 +151,13 @@ theorem neueEhe_beispiele :
     aufhebungBegehrbar ⟨.todeserklaerung, false, false, false⟩ = false := by
   decide
 
-/-- **Satz (§ 43 Abs 2):** Für jede Lage, in der nicht beide Ehegatten der neuen Ehe vom Überleben wussten, bleibt die
-    frühere Ehe aufgelöst, auch nach Aufhebung der Todeserklärung; wussten beide, ist es offen. -/
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (§ 43 Abs 2 mit RS0056367):** Für jede Lage, in der nicht beide Ehegatten der neuen Ehe vom Überleben
+    wussten, bleibt die frühere Ehe nach Aufhebung der Todeserklärung aufgelöst; wussten beide, ist es offen; lebt der
+    für tot Erklärte und ist die Todeserklärung nicht aufgehoben, ist es offen. -/
 theorem fruehere_ehe_bleibt_aufgeloest (l : Lage) (b : Bool)
     (h : (l.fuerTotErklaerterLebt && l.wiederverheirateterWusste && l.neuerEhegatteWusste) = false) :
-    fruehereEheAufgeloest l b = .ja ∧ fruehereEheAufgeloest ⟨l.grundlage, true, true, true⟩ b = .offen := by
+    fruehereEheAufgeloest l true = .ja ∧ fruehereEheAufgeloest ⟨l.grundlage, true, true, true⟩ b = .offen ∧
+      fruehereEheAufgeloest ⟨l.grundlage, true, false, false⟩ false = .offen := by
   simp [fruehereEheAufgeloest, h]
 
 /-- **Satz (§ 44 Abs 2):** Zu Lebzeiten des für tot Erklärten nur mit ihm, danach ohne diese Schranke. -/

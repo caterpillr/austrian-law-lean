@@ -104,7 +104,9 @@ Alle Befunde gelten für die Vermutung des § 9 Abs 1, solange sie nicht widerle
   (`litATodestag`) gehen die Lesarten auseinander: Geburt 1. 6. 1945, letztes Lebenszeichen 2020, Todeserklärung am
   1. 7. 2026 ergibt Ende 2023 oder Ende 2025. Gegen die Lesart des Modells spricht § 10: Er verweist für Verschollene,
   die noch nicht für tot erklärt sind, auf den Zeitpunkt des § 9 Abs 3, und für sie gibt es keinen Tag der
-  Todeserklärung; das Modell lässt § 10 dort ohne Bezugstag (`lebtVermutet` nimmt den Todestag als Eingabe). Die
+  Todeserklärung; das Modell lässt § 10 dort ohne Bezugstag (`lebtVermutet` nimmt den Todestag als Eingabe). Nach der Lesart des
+  Modells springt der Todestag zwei Jahre zurück, wenn das Gericht einen Tag später, am 80. Geburtstag, entscheidet
+  (`litA_sprung_am_achtzigsten`). Die
   Vergleichslesart prüft am Ende des dritten Jahres; geprüft am Ende des fünften Jahres käme bei einem 80. Geburtstag
   zwischen beiden Jahresenden das jeweils andere Ergebnis heraus (sie ist insofern nicht eindeutig).
 * **Der Todestag hängt am Tatbestand, und bei Konkurrenz ist er offen (`todestag_beispiele`, `konkurrenz_offen`):** Die
@@ -140,6 +142,7 @@ namespace AustrianLawLean.TEG.Todeszeitpunkt
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Datum
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.TEG.Verschollenheit
 
 /-! ## § 9: Zeitpunkt des Todes -/
@@ -187,22 +190,85 @@ inductive Todestag where
 /-- Alle Tatbestände in der Reihenfolge der §§ 3 bis 7. -/
 def alleTatbestaende : List Tatbestand := [.allgemein, .krieg, .see, .luft, .gefahr]
 
-/-- § 9 Abs 2 und 3 TEG: der Todestag einer Todeserklärung am Tag `erklaerung`. Lässt sich ein wahrscheinlichster
-    Zeitpunkt angeben (`wahrscheinlichster`), ist er es (Abs 2, RS0075686). Sonst der Ersatzzeitpunkt (Abs 3) des einzigen
-    erfüllten Tatbestands; ist ein Tatbestand offen oder sind mehrere erfüllt, ist der Todestag offen (RS0087603). -/
+/-- § 9 Abs 2 und 3 TEG: der Todestag einer Todeserklärung am Tag `erklaerung`. Zuerst die Zulässigkeit nach §§ 1 bis 8
+    (`pruefe`, feststehend schlägt offen): Ist die Todeserklärung fest unzulässig (keine Frist abgelaufen oder nicht
+    verschollen), gibt es keinen Todestag, auch nicht mit einem wahrscheinlichsten Zeitpunkt; ist sie offen, ist es auch
+    der Todestag. Ist sie zulässig und lässt sich ein wahrscheinlichster Zeitpunkt angeben (`wahrscheinlichster`), ist er
+    es (Abs 2, RS0075686). Sonst der Ersatzzeitpunkt (Abs 3) des einzigen erfüllten Tatbestands; ist ein Tatbestand offen
+    oder sind mehrere erfüllt, ist der Todestag offen (RS0087603). -/
 def todestag (l : Lage) (erklaerung : Datum) (w : Wertungen) (wahrscheinlichster : Option Datum) : Todestag :=
-  match wahrscheinlichster with
-  | some d => .fest d
-  | none =>
-    let ja := alleTatbestaende.filter (fun t => erfuellt l erklaerung w t == .ja)
-    let off := alleTatbestaende.filter (fun t => erfuellt l erklaerung w t == .offen)
-    if !off.isEmpty then .offen
-    else match ja with
-      | [] => .keiner
-      | [t] => match ersatzzeitpunkt l erklaerung t with
-        | some d => .fest d
-        | none => .keiner
-      | _ => .offen
+  match pruefe l erklaerung w with
+  | .unzulaessig => .keiner
+  | .offen => .offen
+  | .zulaessig =>
+    match wahrscheinlichster with
+    | some d => .fest d
+    | none =>
+      let ja := alleTatbestaende.filter (fun t => erfuellt l erklaerung w t == .ja)
+      let off := alleTatbestaende.filter (fun t => erfuellt l erklaerung w t == .offen)
+      if !off.isEmpty then .offen
+      else match ja with
+        | [] => .keiner
+        | [t] => match ersatzzeitpunkt l erklaerung t with
+          | some d => .fest d
+          | none => .keiner
+        | _ => .offen
+
+/-- `Todestag` als flacher Ergebnistyp mit dem Offen-Ausgang `Todestag.offen` (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Todestag := Verfeinerbar.flach Todestag.offen
+
+/-- Hilfssatz: Für jeden Tatbestand ist `erfuellt` in den Wertungen monoton. -/
+theorem erfuellt_monoton (l : Lage) (e : Datum) (t : Tatbestand) :
+    Monoton (fun w : Wertungen => erfuellt l e w t) := by
+  intro w w' h
+  cases t <;> simp only [erfuellt]
+  · exact Wertung.verfeinert_refl _
+  · exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h.1.1)
+  · exact Wertung.verfeinert_refl _
+  · exact Wertung.verfeinert_refl _
+  · exact Wertung.und_mono (Wertung.verfeinert_refl _) h.1.2
+
+/-- **Satz (Monotonie, `Grundlagen.WertungSchnittstelle`):** Für jede Lage, jeden Tag und jeden wahrscheinlichsten
+    Zeitpunkt ist `todestag` in den drei Wertungen monoton: Ein festgestellter Todestag (oder „keiner“) ändert sich nicht,
+    wenn offene Wertungen entschieden werden. Exakt ist `todestag` nicht: `Todestag.offen` steht auch für die
+    ungeklärte Konkurrenz mehrerer erfüllter Tatbestände (RS0087603), die keine Wertung auflöst (`konkurrenz_offen`). -/
+theorem todestag_monoton (l : Lage) (e : Datum) (ws : Option Datum) :
+    Monoton (fun w : Wertungen => todestag l e w ws) := by
+  intro w w' h
+  have hp := (pruefe_monoton_exakt l e).1 w w' h
+  change pruefe l e w = Ergebnis.offen ∨ pruefe l e w = pruefe l e w' at hp
+  change todestag l e w ws = Todestag.offen ∨ todestag l e w ws = todestag l e w' ws
+  unfold todestag
+  cases hw : pruefe l e w with
+  | offen => exact Or.inl rfl
+  | unzulaessig =>
+    rcases hp with hp | hp
+    · rw [hw] at hp; cases hp
+    · rw [hw] at hp; rw [← hp]; exact Or.inr rfl
+  | zulaessig =>
+    rcases hp with hp | hp
+    · rw [hw] at hp; cases hp
+    · rw [hw] at hp
+      rw [← hp]
+      cases ws with
+      | some d => exact Or.inr rfl
+      | none =>
+        simp only
+        by_cases hoff : (alleTatbestaende.filter (fun t => erfuellt l e w t == .offen)).isEmpty
+        · have hgleich : ∀ t, erfuellt l e w' t = erfuellt l e w t := by
+            intro t
+            have hm := erfuellt_monoton l e t w w' h
+            rcases hm with hm | hm
+            · exfalso
+              have : t ∈ alleTatbestaende := by cases t <;> decide
+              have hmem : t ∈ alleTatbestaende.filter (fun t => erfuellt l e w t == .offen) :=
+                List.mem_filter.mpr ⟨this, by simp [hm]⟩
+              rw [List.isEmpty_iff] at hoff
+              rw [hoff] at hmem
+              cases hmem
+            · exact hm.symm
+          simp only [hgleich, or_true]
+        · simp [hoff]
 
 /-- **Satz (vermuteter Todestag vor der Todeserklärung):** Für jeden Verschollenen und jeden Tag `t`, an dem die Frist
     des § 3 abgelaufen ist, liegt der Todeszeitpunkt nach § 9 Abs 3 lit a (Lesart des Modells) vor `t`. -/
@@ -237,6 +303,17 @@ theorem litA_lesarten_verschieden :
     litATodestag ⟨1945, 6, 1⟩ 2020 = ⟨2025, 12, 31⟩ := by
   decide
 
+/-- **Satz (Sprung am 80. Geburtstag, Lesart des Modells):** Geburt 15. 6. 1946, letztes Lebenszeichen 2010. Entscheidet
+    das Gericht am 14. 6. 2026, ist der Todeszeitpunkt nach § 9 Abs 3 lit a das Ende des Jahres 2015 (fünftes Jahr);
+    entscheidet es einen Tag später, am 80. Geburtstag, das Ende des Jahres 2013 (drittes Jahr). Die Frist des § 3 ist an
+    beiden Tagen abgelaufen. Nach der Vergleichslesart (`litATodestag`) ist es an beiden Tagen das Ende des Jahres 2015. -/
+theorem litA_sprung_am_achtzigsten :
+    frist3 ⟨1946, 6, 15⟩ 2010 ⟨2026, 6, 14⟩ = true ∧ frist3 ⟨1946, 6, 15⟩ 2010 ⟨2026, 6, 15⟩ = true ∧
+    litAErklaerung ⟨1946, 6, 15⟩ ⟨2026, 6, 14⟩ 2010 = ⟨2015, 12, 31⟩ ∧
+    litAErklaerung ⟨1946, 6, 15⟩ ⟨2026, 6, 15⟩ 2010 = ⟨2013, 12, 31⟩ ∧
+    litATodestag ⟨1946, 6, 15⟩ 2010 = ⟨2015, 12, 31⟩ := by
+  decide
+
 /-- **Satz (Todestag nach Tatbestand, jeder Ausgang):** Bergsteigerin (`Verschollenheit.bergsteigerin`): Mit bejahter
     Lebensgefahr am 27. 4. 2027 der 14. 2. 2026 (§ 9 Abs 3 lit d); mit offener Lebensgefahr offen; mit verneinter
     Lebensgefahr am 27. 4. 2027 kein erfüllter Tatbestand, am 1. 1. 2037 Ende 2031 (lit a); mit einem wahrscheinlichsten
@@ -249,12 +326,42 @@ theorem todestag_beispiele :
     todestag bergsteigerin ⟨2027, 4, 27⟩ ((.offen, .ja), .ja) (some ⟨2026, 2, 15⟩) = .fest ⟨2026, 2, 15⟩ := by
   decide
 
+/-- **Satz (feststehend schlägt offen):** Am 1. 2. 2027 ist die Jahresfrist des § 7 für die Bergsteigerin nicht
+    abgelaufen: kein Todestag, auch nicht mit einem wahrscheinlichsten Zeitpunkt. Am 27. 4. 2027 ohne ernstliche Zweifel am
+    Fortleben (§ 1 Abs 1 verneint): kein Todestag; ist diese Wertung offen, ist es auch der Todestag. -/
+theorem todestag_ohne_todeserklaerung :
+    todestag bergsteigerin ⟨2027, 2, 1⟩ ((.offen, .ja), .ja) (some ⟨2026, 2, 15⟩) = .keiner ∧
+    todestag bergsteigerin ⟨2027, 4, 27⟩ ((.offen, .ja), .nein) none = .keiner ∧
+    todestag bergsteigerin ⟨2027, 4, 27⟩ ((.offen, .ja), .offen) (some ⟨2026, 2, 15⟩) = .offen := by
+  decide
+
 /-- **Satz (Konkurrenz offen, RS0087603):** Am 1. 1. 2037 sind bei bejahter Lebensgefahr § 3 und § 7 erfüllt; der Todestag
     ist offen (Ende 2031 oder 14. 2. 2026). -/
 theorem konkurrenz_offen :
     erfuellt bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .ja), .ja) .allgemein = .ja ∧
     erfuellt bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .ja), .ja) .gefahr = .ja ∧
     todestag bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .ja), .ja) none = .offen := by
+  decide
+
+/-- Beispiellage (§ 5 ohne Krieg): Untergang am Tag `u` oder nicht feststellbar (`none`); zuerst vermisst am 4. 5. 2025. -/
+def seefahrer (u : Option Datum) : Lage :=
+  { geburt := ⟨1995, 1, 1⟩, letztesJahr := 2025, krieg := none,
+    see := some ⟨u, ⟨2025, 5, 2⟩, 12, ⟨2025, 5, 4⟩⟩, luft := none, gefahr := none }
+
+/-- Beispiellage (§ 6): Zerstörung des Luftfahrzeugs am Tag `z` oder nicht feststellbar (`none`); zuerst vermisst am
+    6. 4. 2026. -/
+def fluggast (z : Option Datum) : Lage :=
+  { geburt := ⟨1980, 1, 1⟩, letztesJahr := 2026, krieg := none, see := none,
+    luft := some ⟨z, ⟨2026, 4, 4⟩, ⟨2026, 4, 6⟩⟩, gefahr := none }
+
+/-- **Beispiel (§ 9 Abs 3 lit c):** Seeverschollenheit ohne Krieg: Schiff am 3. 5. 2025 untergegangen, Ersatzzeitpunkt
+    der Untergang; ist er nicht feststellbar, der Tag, an dem der Verschollene zuerst vermisst worden ist (4. 5. 2025).
+    Luftverschollenheit: Absturz am 5. 4. 2026, sonst der Tag des ersten Vermissens (6. 4. 2026). -/
+theorem litC_beispiele :
+    ersatzzeitpunkt (seefahrer (some ⟨2025, 5, 3⟩)) ⟨2026, 6, 1⟩ .see = some ⟨2025, 5, 3⟩ ∧
+    ersatzzeitpunkt (seefahrer none) ⟨2026, 6, 1⟩ .see = some ⟨2025, 5, 4⟩ ∧
+    ersatzzeitpunkt (fluggast (some ⟨2026, 4, 5⟩)) ⟨2026, 8, 1⟩ .luft = some ⟨2026, 4, 5⟩ ∧
+    ersatzzeitpunkt (fluggast none) ⟨2026, 8, 1⟩ .luft = some ⟨2026, 4, 6⟩ := by
   decide
 
 /-- **Satz (§ 8: kein Todestag aus einem ausgeschlossenen Tatbestand):** Beim Matrosen im Krieg ist § 5 nicht anwendbar,
@@ -272,7 +379,7 @@ theorem ausgeschlossen_kein_todestag :
     bezeichnete Tag (RS0075755, § 9 Abs 1 und 4). -/
 def lebtVermutet (todestag tag : Datum) : Bool := le tag todestag
 
-/-- **Satz (Lebensvermutung, Grenze):** Todestag 14. 2. 2026: an diesem Tag wird noch vermutet, dass der Verschollene
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (Lebensvermutung, Grenze):** Todestag 14. 2. 2026: an diesem Tag wird noch vermutet, dass der Verschollene
     lebt, am 15. 2. 2026 nicht mehr. -/
 theorem lebensvermutung_grenze :
     lebtVermutet ⟨2026, 2, 14⟩ ⟨2026, 2, 14⟩ = true ∧ lebtVermutet ⟨2026, 2, 14⟩ ⟨2026, 2, 15⟩ = false := by
@@ -296,7 +403,9 @@ def nachParagraph11 (bewiesen : Option Folge) : Folge := bewiesen.getD .gleichze
 
 /-- Reihenfolge: Sind beide Todestage festgestellt (Todeserklärung, § 9 Abs 1, RS0075748; Sterbeurkunde, RS0132994) und
     liegen sie an verschiedenen Tagen, entscheiden sie. Am selben Tag oder ohne zwei festgestellte Todestage entscheidet
-    ein anderer Beweis, sonst die Vermutung des § 11. -/
+    ein anderer Beweis, sonst die Vermutung des § 11. Ist ein Todestag widerlegt (RS0075752; bei der Sterbeurkunde
+    § 292 Abs 2 ZPO, OGH 2Ob62/19k), gibt der Aufrufer statt seiner `none` ein; die Widerlegung selbst ist nicht
+    modelliert. -/
 def reihenfolge (todestagA todestagB : Option Datum) (bewiesen : Option Folge) : Folge :=
   match todestagA, todestagB with
   | some a, some b =>
@@ -316,8 +425,11 @@ def tausche : Folge → Folge
   | .bUeberlebtA => .aUeberlebtB
   | .gleichzeitig => .gleichzeitig
 
-/-- **Satz (RS0075748, Todestage gehen § 11 vor):** Sind beide Todestage festgestellt und verschieden, entscheiden sie,
-    auch gegen einen behaupteten anderen Beweis; am selben Tag entscheidet der andere Beweis, ohne ihn § 11. -/
+/-- **Satz (RS0075748, Todestage gehen § 11 vor):** Sind beide Todestage festgestellt und verschieden, entscheiden sie;
+    ein eingegebener anderer Beweis ändert daran im Modell nichts. Die Widerlegung der Vermutung durch Gegenbeweis
+    (RS0075752) und der Beweis, dass ein in der Sterbeurkunde bezeugter Zeitpunkt unrichtig ist (§ 292 Abs 2 ZPO, OGH
+    2Ob62/19k), sind nicht modelliert: Wer sie geführt hat, gibt statt des widerlegten Todestags `none` ein. Am selben
+    Tag entscheidet der andere Beweis, ohne ihn § 11. -/
 theorem rs0075748_todestage_gehen_vor (b : Option Folge) :
     reihenfolge (some ⟨2026, 2, 14⟩) (some ⟨2026, 3, 1⟩) b = .bUeberlebtA ∧
     reihenfolge none (some ⟨2026, 3, 1⟩) none = .gleichzeitig ∧
@@ -328,7 +440,7 @@ theorem rs0075748_todestage_gehen_vor (b : Option Folge) :
   · decide
   · cases f <;> decide
 
-/-- **Satz (RS0037876):** Wird gleichzeitiger Tod vermutet, hat keiner den anderen überlebt; keiner kann den anderen
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (RS0037876):** Wird gleichzeitiger Tod vermutet, hat keiner den anderen überlebt; keiner kann den anderen
     beerben. -/
 theorem rs0037876_gleichzeitig_kein_erbe :
     ueberlebt (nachParagraph11 none) = false ∧ ueberlebt (tausche (nachParagraph11 none)) = false := by
@@ -344,7 +456,7 @@ theorem wortlaut_ne_rechtsprechung_gleichzeitig :
   intro f hf
   cases f <;> simp_all [wortlautKeinErbrecht, ueberlebt]
 
-/-- **Satz (nie beide):** Für jede Reihenfolge hat höchstens einer den anderen überlebt, also kann höchstens einer den
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (nie beide):** Für jede Reihenfolge hat höchstens einer den anderen überlebt, also kann höchstens einer den
     anderen beerben. -/
 theorem nie_beide_erben (f : Folge) : ¬ (ueberlebt f = true ∧ ueberlebt (tausche f) = true) := by
   cases f <;> decide

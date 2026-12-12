@@ -40,7 +40,8 @@ open TEG.Verschollenheit in
     vor dem Ende des Jahres für tot erklärt werden, in dem er das 25. Lebensjahr vollendet hätte; das ist Ende 2035.
     Die Frist ist erst ab dem 1. Jänner 2036 abgelaufen. -/
 theorem frage_kind_2012 :
-    frist3 ⟨2010, 9, 1⟩ 2012 ⟨2023, 1, 1⟩ = false ∧ frist3 ⟨2010, 9, 1⟩ 2012 ⟨2036, 1, 1⟩ = true := by
+    frist3 ⟨2010, 9, 1⟩ 2012 ⟨2023, 1, 1⟩ = false ∧ frist3 ⟨2010, 9, 1⟩ 2012 ⟨2035, 12, 31⟩ = false ∧
+    frist3 ⟨2010, 9, 1⟩ 2012 ⟨2036, 1, 1⟩ = true := by
   decide
 
 open TEG.Verschollenheit in

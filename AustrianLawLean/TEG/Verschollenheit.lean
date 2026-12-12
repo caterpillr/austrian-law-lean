@@ -45,8 +45,15 @@ vom 12. Dezember 2026, CC BY 4.0. Die §§ 1 bis 8 gelten unverändert seit 27. 
 
 ## Rechtsprechung
 
-Abgefragt (RIS, Justiz, 12. 12. 2026): `TEG §1`, `TEG §3`, `TEG §4`, `TEG §7` (Rechtssätze mit Text). Gelesen sind die
-Rechtssätze, nicht die Entscheidungstexte (die Schnittstelle liefert für diese Abfragen nur Rechtssätze).
+Abgefragt (RIS, Justiz, 12. 12. 2026): `TEG §1`, `TEG §3`, `TEG §4`, `TEG §7` (Rechtssätze mit Text). Im vollen Wortlaut
+gelesen (Entscheidungstexte, RIS, 12. 12. 2026): OGH 2Ob81/08p (`ECLI:AT:OGH0002:2008:0020OB00081.08P.0626.000`),
+7Ob24/15b (`ECLI:AT:OGH0002:2016:0070OB00024.15B.0316.000`), 3Ob209/03m
+(`ECLI:AT:OGH0002:2003:0030OB00209.03M.1126.000`) und 4Ob214/21f (`ECLI:AT:OGH0002:2022:0040OB00214.21F.0125.000`). 7Ob24/15b bestätigt den Fristbeginn nach RS0123934 und sagt
+dazu, die Frist beginne „grundsätzlich mit dem Zeitpunkt zu laufen, zu dem die Lebensgefahr tatsächlich beendet worden
+ist oder zu dem ihr Ende nach den Umständen erwartet werden konnte“; solange Kampfhandlungen andauern, hat sie nicht zu
+laufen begonnen. Nach 2Ob81/08p bedarf es für die Lebensgefahr bei einem Verschwinden nach geäußerten Selbstmordabsichten
+„weiterer konkreter Tatumstände“, die die Selbsttötung als wahrscheinlich nahelegen; im Modell entscheidet darüber die
+Wertung `Wertungen.lebensgefahr`.
 
 * **OGH RS0075682** (8Ob599/90; 3Ob209/03m; 4Ob214/21f; `ECLI:AT:OGH0002:1991:RS0075682`): „Für die Einleitung eines
   Todeserklärungsverfahrens ist nicht nur der Ablauf der für die Todeserklärung aufgrund allgemeiner Verschollenheit
@@ -95,12 +102,15 @@ Kriegsverschollenheit sind im § 4 des VerschollenheitsG erschöpfend geregelt. 
 Gesetzesstelle wird schon durch die nachrichtenlose Abwesenheit begründet; die Einschränkung des § 1
 VerschollenheitsG, das überdies ernstliche Zweifel an dem Fortleben des Vermißten bestehen müssen, gilt nicht für
 Kriegsvermißte.“ (Zur gleichlautenden Vorgängerbestimmung, dem Gesetz vom 4. Juli 1939, das das TEG 1950
-wiederverlautbart.) Dagegen geht OGH 1Ob421/49, RS0075687 (`ECLI:AT:OGH0002:1950:RS0075687`), von demselben Begriff
-aus: „Im Fall der Kriegsverschollenheit darf bei Auslegung des Verschollenheitsbegriffes kein strengerer Maßstab
-angelegt werden, als in dem der Zeitverschollenheit.“
+wiederverlautbart.) In dieselbe Richtung geht OGH 1Ob421/49, RS0075687 (`ECLI:AT:OGH0002:1949:RS0075687`): „Im Fall
+der Kriegsverschollenheit darf bei Auslegung des Verschollenheitsbegriffes kein strengerer Maßstab angelegt werden,
+als in dem der Zeitverschollenheit.“ und „Vermißte, von denen nicht feststeht, daß sie in Kriegsgefangenschaft
+geraten sind, und über die die Suchabteilung des BMI nichts in Erfahrung bringen konnte, sind als verschollen
+anzusehen.“
 
 **Modell:** Das Modell folgt dem Wortlaut und verlangt die Wertung `Wertungen.verschollen` (§ 1 Abs 1) für jeden
-Tatbestand, auch für § 4. Nach dem Rechtssatz genügte bei § 4 die nachrichtenlose Abwesenheit:
+Tatbestand, auch für § 4. Eine Entscheidung, die bei § 4 ernstliche Zweifel am Fortleben verlangt, wurde nicht
+gefunden; beide Rechtssätze stammen aus der Zeit nach dem Zweiten Weltkrieg. Nach dem Rechtssatz genügte bei § 4 die nachrichtenlose Abwesenheit:
 `wortlaut_kriegsvermisster_ohne_zweifel` zeigt einen Kriegsvermissten mit abgelaufener Frist, bei dem `pruefe` ohne
 ernstliche Zweifel `Ergebnis.unzulaessig` liefert.
 
@@ -123,14 +133,19 @@ ernstliche Zweifel `Ergebnis.unzulaessig` liefert.
   Ablauf der zehn Jahre stets erfüllt, ebenso immer bei der Fünf-Jahres-Frist. Ein Jahr früher (Geburt 2000, letztes
   Lebenszeichen 2014) sind die zehn Jahre am 1. 1. 2025 verstrichen, § 3 Abs 2 sperrt aber bis Ende 2025.
 * **§ 8 kann die Todeserklärung verzögern (`vorrang_krieg_verzoegert`):** Wer im Krieg auf See verschollen ist, wird nur
-  nach § 4 beurteilt. Die sechs Monate des § 5 helfen nicht, solange der Krieg nicht beendet ist (und die hohe
-  Wahrscheinlichkeit des Todes nach § 4 Abs 2 nicht feststeht).
+  nach § 4 beurteilt. Die sechs Monate des § 5 helfen nicht; solange der Krieg nicht beendet ist und die hohe
+  Wahrscheinlichkeit des Todes nach § 4 Abs 2 verneint wird, bleibt nur § 3 (im Beispiel ab 1. 1. 2036).
 * **Zweistufige Frist des § 5 Abs 2 (`see_zweistufig_ne_direkt`):** Die Rechnung erst Vorlauf, dann sechs Monate, endet
   wegen der Klemmregel am Monatsende nicht immer am selben Tag wie „Vorlauf plus sechs Monate“ in einem Schritt
   (30. 11. 2025, drei Monate Vorlauf: 28. 8. 2026 gegen 30. 8. 2026). Das Modell rechnet zweistufig, wie der Wortlaut
   die Frist „erst“ nach dem Vorlauf beginnen lässt (Lesart).
 
-**Lesarten:** Das TEG sagt nicht, wie die Fristen kalendermäßig zu rechnen sind. Das Modell rechnet Jahre „seit dem Ende
+**Lesarten:** `pruefe` prüft an dem Tag, den der Aufrufer angibt. Nach RS0075682 muss die Frist schon „für die
+Einleitung eines Todeserklärungsverfahrens“ abgelaufen sein (§ 18; ebenso 2Ob81/08p: „bei Antragstellung bereits
+verstrichen“); wer das prüfen will, gibt den Tag der Einleitung an. Die 80 Jahre des § 3 Abs 1 beziehen sich dagegen
+nach dem Wortlaut auf die „Zeit der Todeserklärung“. Weil eine abgelaufene Frist abgelaufen bleibt
+(`pruefe_spaeter_zulaessig`), ist eine am Tag der Einleitung zulässige Todeserklärung es auch am Tag der Entscheidung.
+Das TEG sagt nicht, wie die Fristen kalendermäßig zu rechnen sind. Das Modell rechnet Jahre „seit dem Ende
 des Jahres“ als verstrichen mit Ablauf des 31. Dezember (`jahreSeitJahresende`) und Monatsfristen ab einem Ereignistag
 nach § 902 Abs 2 ABGB (analog): Die Frist endet am entsprechenden Tag, verstrichen ist sie ab dem Folgetag
 (`monateSeit`). Ein Jahr sind zwölf Monate. Das 80. und das 25. Lebensjahr sind mit dem Anfang des Geburtstags vollendet
@@ -141,6 +156,10 @@ Jahr früher (`sperre25_erster_jaenner`).
 
 ## Nicht modelliert
 
+* § 1 Abs 2 (nicht verschollen, „wessen Tod nach den Umständen nicht zweifelhaft ist“; dann Beweisführung des Todes nach
+  § 21): Teil der Wertung `Wertungen.verschollen`. Den Maßstab der „ernstlichen Zweifel“ (RS0075682: „hohe
+  Wahrscheinlichkeit für sein Ableben“; 4Ob214/21f: nicht, wenn andere Gründe der Unerreichbarkeit „genau so
+  wahrscheinlich“ sind) entscheidet der Aufrufer.
 * Ob die Umstände der §§ 4 bis 6 vorliegen (Teilnahme an einem Krieg oder Einsatz, Gefahrgebiet, Fahrt auf See, Flug)
   und welche Tage maßgeblich sind: Eingaben (`Lage`); ebenso das Kontrollsystem nach RS0130756.
 * § 4 Abs 3 und 4 (Gleichstellung, Bestimmung des besonderen Einsatzes durch die Ministerien); ob § 4 Abs 2 die Frist
@@ -414,7 +433,7 @@ theorem pruefe_monoton_exakt (l : Lage) (tag : Datum) :
 
 /-! ## Sätze -/
 
-/-- **Satz (feststehend schlägt offen):** Ist am Tag `tag` keine Frist eines anwendbaren Tatbestands abgelaufen, ist die
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (feststehend schlägt offen):** Ist am Tag `tag` keine Frist eines anwendbaren Tatbestands abgelaufen, ist die
     Todeserklärung unzulässig, gleich wie die drei Wertungen ausfallen. -/
 theorem frist_fehlt_unzulaessig (l : Lage) (tag : Datum) (w : Wertungen)
     (h1 : fristFest l tag = false) (h2 : fristKriegAbs2 l tag = false) (h3 : fristGefahr l tag = false) :
@@ -423,7 +442,7 @@ theorem frist_fehlt_unzulaessig (l : Lage) (tag : Datum) (w : Wertungen)
   simp only [pruefe, gesamt, fristWertung, h1, h2, h3, Wertungen.verschollen]
   cases a <;> cases b <;> cases c <;> rfl
 
-/-- **Satz (Frist allein genügt nicht):** Auch wenn eine feste Frist abgelaufen ist, ist die Todeserklärung ohne
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (Frist allein genügt nicht):** Auch wenn eine feste Frist abgelaufen ist, ist die Todeserklärung ohne
     ernstliche Zweifel am Fortleben (`verschollen = nein`) unzulässig, und offen, solange diese Wertung offen ist. Für
     die Fristen des § 3 sagt das RS0075682; für die festen Fristen der §§ 4 bis 6 folgt es im Modell aus dem Wortlaut des
     § 2 mit § 1 Abs 1 (für § 4 siehe die Spannung zu RS0075691). -/
@@ -697,12 +716,15 @@ def matroseImKrieg : Lage :=
 
 /-- **Satz (§ 8 kann verzögern):** Beim Matrosen im Krieg sind die sechs Monate des § 5 am 4. 11. 2025 abgelaufen, § 5
     ist wegen § 8 aber nicht anwendbar; solange der Krieg andauert und die hohe Wahrscheinlichkeit des Todes (§ 4 Abs 2)
-    verneint ist, bleibt die Todeserklärung unzulässig (hier noch am 1. 1. 2030; nach § 3 wäre sie erst ab 2036
-    zulässig). Mit bejahter hoher Wahrscheinlichkeit ist sie ab dem 4. 5. 2026 zulässig. -/
+    verneint ist, bleibt die Todeserklärung unzulässig, bis die Frist des § 3 abgelaufen ist (am 1. 1. 2030 und am
+    31. 12. 2035 unzulässig, ab 1. 1. 2036 zulässig). Mit bejahter hoher Wahrscheinlichkeit ist sie ab dem 4. 5. 2026
+    zulässig. -/
 theorem vorrang_krieg_verzoegert :
     (match matroseImKrieg.see with | some s => frist5 s ⟨2025, 11, 4⟩ | none => false) = true ∧
     anwendbar matroseImKrieg .see = false ∧
     pruefe matroseImKrieg ⟨2030, 1, 1⟩ ((.nein, .offen), .ja) = .unzulaessig ∧
+    pruefe matroseImKrieg ⟨2035, 12, 31⟩ ((.nein, .offen), .ja) = .unzulaessig ∧
+    pruefe matroseImKrieg ⟨2036, 1, 1⟩ ((.nein, .offen), .ja) = .zulaessig ∧
     pruefe matroseImKrieg ⟨2026, 5, 3⟩ ((.ja, .offen), .ja) = .unzulaessig ∧
     pruefe matroseImKrieg ⟨2026, 5, 4⟩ ((.ja, .offen), .ja) = .zulaessig := by
   decide

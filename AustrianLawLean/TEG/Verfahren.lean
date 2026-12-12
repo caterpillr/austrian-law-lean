@@ -93,6 +93,11 @@ Suche nach dem Wort „Todeserklärung“ (62 Treffer, Titel gesichtet).
   (Inhalt und Bekanntmachung des Edikts) außer der Frist, § 19 (Entscheidung, Tag des vermuteten Todes), §§ 20, 22
   (Antrag der Staatsanwaltschaft), § 21 Abs 4 bis 7, §§ 23 und 25 (Aufhebung und Berichtigung) außer dem Verweis, § 24
   Abs 2 und 3, §§ 26 bis 29 (Übergangsrecht von 1883, 1918, 1939 und 1942/43).
+* Die Verweise in § 25 (§§ 23 und 24 „sinngemäß“ für die Beweisführung des Todes, damit auch auf „§ 13 Abs. 2“) und in
+  § 28 Abs 1 (auf die Einschaltung des Edikts „(§ 18 Abs. 3)“ in die Zeitung; seit 2005 Ediktsdatei) sind nicht
+  geprüft.
+* Wer den Antrag stellen darf: nach OGH 3Ob209/03m (`ECLI:AT:OGH0002:2003:0030OB00209.03M.1126.000`) „nur der, auf
+  dessen Rechte und Pflichten der Tod des Verschollenen Einfluss übt“; das Modell setzt einen berechtigten Antrag voraus.
 * Ob „besondere Gründe“ für eine Ediktalfrist über ein Jahr vorliegen und ob der Tod für ein im Inland zu beurteilendes
   Recht „erheblich“ ist: Wertungen (Eingabe). Die Verlängerung der Ediktalfrist von Amts wegen.
 * Lesarten der Fristrechnung: sechs Wochen sind 42 Tage ab dem Tag der Aufnahme (`plusTage`), ein Jahr und drei Monate
@@ -209,7 +214,9 @@ theorem zustaendig_grenze :
   decide
 
 /-- Bestand des § 13 TEG nach dem Tag des verfahrenseinleitenden Antrags (§ 27a Abs 2): vor dem 1. 1. 2005 „§ 13 Abs 1“
-    (Index 1) und „§ 13 Abs 2“ (Index 2), danach nur der eine Absatz ohne Nummer (Index 0). -/
+    (Index 1) und „§ 13 Abs 2“ (Index 2), danach nur der eine Absatz ohne Nummer (Index 0). Bei § 23 (Aufhebung einer
+    Todeserklärung) nimmt das Modell den Aufhebungsantrag als verfahrenseinleitenden Antrag (Lesart); ob bei der
+    Aufhebung einer vor 2005 ausgesprochenen Todeserklärung der ursprüngliche Antrag zählt, ist offen. -/
 def tegBestandAm (antrag : Datum) : Bestand :=
   fun gesetz =>
     if gesetz == "TEG" then
@@ -273,7 +280,7 @@ theorem ediktalfrist18_monoton_exakt (aufnahme ende : Datum) :
   ⟨fun _ _ h => Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono (Wertung.verfeinert_refl _) h),
     Exakt.ofBool_und _ (Exakt.ofBool_oder _ exakt_wertung)⟩
 
-/-- **Satz (feststehend schlägt offen):** Fehlen die sechs Wochen, ist die Ediktalfrist unzulässig, auch mit besonderen
+/-- Ausgewiesen (entfaltet die Definition, kein Befund über das Gesetz). **Satz (feststehend schlägt offen):** Fehlen die sechs Wochen, ist die Ediktalfrist unzulässig, auch mit besonderen
     Gründen. -/
 theorem sechs_wochen_fehlen_unzulaessig (aufnahme ende : Datum) (w : Wertung)
     (h : mindestensSechsWochen aufnahme ende = false) : ediktalfrist18 aufnahme ende w = .nein := by

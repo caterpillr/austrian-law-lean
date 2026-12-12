@@ -41,8 +41,9 @@ der Todeserklärung ihre Mutter überlebt, und was gilt für die beiden Ehen?
   ist auch der Todestag offen.
 * **Das Auftauchen widerlegt die Vermutung (`fall_auftauchen`).** Die Todeserklärung begründet nur eine Vermutung (§ 9
   Abs 1), die durch Gegenbeweis widerlegt werden kann (RS0075752) und nach §§ 23, 24 aufzuheben ist. Als die
-  Bergsteigerin 2029 lebend auftaucht, steht fest, dass sie die Mutter überlebt hat; die Folgen für die Verlassenschaft
-  sind nicht modelliert.
+  Bergsteigerin 2029 lebend auftaucht, steht fest, dass sie die Mutter überlebt hat. Die Widerlegung selbst ist nicht
+  modelliert: Der Satz nimmt statt des Todestags der Todeserklärung die bewiesene Reihenfolge als Eingabe. Die Folgen
+  für die Verlassenschaft sind nicht modelliert.
 * **Die neue Ehe bleibt, die alte ist aufgelöst (`fall_ehen`).** Da weder der Ehemann noch seine neue Ehefrau wussten,
   dass die Bergsteigerin lebt, ist die neue Ehe nicht deshalb nichtig (§ 43 Abs 1 EheG); die frühere Ehe bleibt
   aufgelöst, auch wenn die Todeserklärung aufgehoben wird (§ 43 Abs 2). Der Ehemann kann die Aufhebung der neuen Ehe
@@ -115,8 +116,10 @@ theorem fall_todestag_haengt_an_wertung :
     ueberlebtMutter (todestag bergsteigerin ⟨2037, 1, 1⟩ ((.offen, .nein), .ja) none) = some true := by
   decide
 
-/-- **Satz (das Auftauchen):** Steht durch ihr Auftauchen fest, dass die Bergsteigerin die Mutter überlebt hat (anderer
-    Beweis, kein Todestag mehr), ist die Voraussetzung des Überlebens erfüllt. -/
+/-- **Satz (das Auftauchen, Anwendung):** Ist die Vermutung durch ihr Auftauchen widerlegt (RS0075752; die Widerlegung
+    selbst ist nicht modelliert), wird statt des Todestags der Todeserklärung kein Todestag (`none`) und die bewiesene
+    Reihenfolge eingegeben: Dann ist die Voraussetzung des Überlebens erfüllt. Bliebe der Todestag stehen, entschiede er
+    nach `reihenfolge` gegen den Beweis (`Todeszeitpunkt.rs0075748_todestage_gehen_vor`). -/
 theorem fall_auftauchen :
     ueberlebt (reihenfolge none (some todMutter) (some .aUeberlebtB)) = true := by
   decide
