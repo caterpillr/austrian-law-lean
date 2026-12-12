@@ -74,4 +74,35 @@ theorem frage_kanister_aus_deutschland :
     privatSteuerfrei true false .anderes = false ∧ privatSteuerfrei true true .hauptbehaelter = false := by
   decide
 
+open NEHG.Preis in
+/-- **Frage:** Die Energiepreise für Haushalte steigen in einem Jahr um genau 12,5 Prozent. Wird der Anstieg des CO2-Preises für das
+    nächste Jahr dann nach dem Preisstabilitätsmechanismus halbiert?
+    **Antwort:** Nein, § 10 Abs 2 NEHG 2022 verlangt, dass die durchschnittliche Veränderung 12,5 Prozent „überschreitet“; genau
+    12,5 Prozent lösen nichts aus, erst ein höherer Anstieg halbiert den Erhöhungsbetrag (im Beispiel ein Index von 800 auf 900
+    bzw. 901). So war es 2022: Der Wert für 2023 sank dadurch von 35 auf 32,50 Euro je Tonne. -/
+theorem frage_preisstabilitaet_genau_12_5 :
+    ausgang 800 900 = .unveraendert ∧ ausgang 800 901 = .halbiert ∧ angepasst 2022 .halbiert = some 3250 := by
+  decide
+
+open NEHG.Preis in
+/-- **Frage:** Wenn die Energiepreise 2025 stark steigen, kann der Preisstabilitätsmechanismus den CO2-Preis für 2026 senken?
+    **Antwort:** Nein, im Modell nicht: Der Mechanismus wirkt auf den „Erhöhungsbetrag“, die Differenz zweier Werte der Tabelle
+    des § 10 Abs 1, und die Tabelle endet mit 2025. Für 2026 und 2027 gilt nach § 19 Satz 2 der Wert für 2025, 55 Euro je Tonne.
+    Die Annahme: Für 2025 hat der Mechanismus nichts angepasst, wie die konsolidierte Fassung zeigt (Anmerkung nur für 2023). -/
+theorem frage_preisstabilitaet_2026 :
+    erhoehungsbetrag 2025 = none ∧ jahreswert .tabelle bekannt 2026 = some 5500 ∧
+    jahreswert .angepasst bekannt 2026 = some 5500 := by
+  decide
+
+open NEHG.Entlastung in
+/-- **Frage:** Für die Entlastung der Land- und Forstwirtschaft stehen 2026 höchstens 50 Mio. Euro zur Verfügung. Beantragen die
+    Betriebe zusammen mehr, können die ausgezahlten Beträge zusammen die 50 Mio. Euro trotzdem übersteigen?
+    **Antwort:** Nein, § 24 Abs 2 NEHG 2022 kürzt dann jeden Betrag aliquot; im Modell (jeder gekürzte Betrag auf ganze Cent
+    abgerundet) sind die gekürzten Beträge zusammen für jede Zahl von Anträgen höchstens die Obergrenze. Bei 60 Mio. Euro Anträgen
+    bekommt ein Antrag über 600 Euro 500 Euro. -/
+theorem frage_entlastung_obergrenze :
+    (∀ betraege : List Nat, (kuerzeAlle 5000000000 betraege).sum ≤ 5000000000) ∧
+    gekuerzt 6000000000 5000000000 60000 = 50000 :=
+  ⟨fun b => summe_gekuerzt_hoechstens_grenze _ b, by decide⟩
+
 end AustrianLawLean.Fragen.Kraftstoff
