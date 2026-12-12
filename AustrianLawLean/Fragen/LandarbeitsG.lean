@@ -3,6 +3,7 @@ import AustrianLawLean.LAG.Urlaub
 import AustrianLawLean.LAG.Kuendigung
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Dienstwohnung
+import AustrianLawLean.LAG.Ruhezeit
 
 /-!
 # Fragen: Landarbeitsgesetz (Land- und Forstwirtschaft)
@@ -59,6 +60,29 @@ theorem frage_kuendigung_zwoelf_jahre :
     LAG.Kuendigung.fruehesterTermin ⟨2026, 11, 20⟩ (.monate 3) .kalendervierteljahr = ⟨2027, 3, 31⟩ ∧
     LAG.Kuendigung.fruehesterTermin ⟨2026, 11, 19⟩ (.wochen 6) .kalendervierteljahr = ⟨2026, 12, 31⟩ := by
   decide +kernel
+
+/-! ## Ruhezeiten -/
+
+/-- **Frage:** Wegen eines Unwetters musste ich in der Erntezeit bis tief in die Nacht arbeiten und hatte nur sieben Stunden ununterbrochene Nachtruhe. Muss der Betrieb mir das ausgleichen?
+    **Antwort:** Ja, wenn die Verkürzung aus den in § 159 Abs 3 letzter Satz genannten Gründen erfolgte (hier als gegeben angenommen): Die Nachtruhe von mindestens elf Stunden (§ 161 Abs 1) kann dann ausnahmsweise verkürzt werden, und die
+    Verkürzung ist durch eine entsprechend längere Ruhezeit in den nächsten Tagen auszugleichen (Abs 3); das Modell liest „entsprechend“ als vier Stunden (7 + 4 = 11), eine Lesart ohne Rechtsprechung. Ohne einen solchen Grund wäre die Nachtruhe verletzt. -/
+theorem frage_nachtruhe_unwetter :
+    LAG.Ruhezeit.nachtruhe 7 true = .verkuerztMitAusgleich 4 ∧ LAG.Ruhezeit.nachtruhe 7 false = .verletzt := by
+  decide
+
+/-- **Frage:** Ich arbeite neun Stunden am Tag und habe zwei Pausen zu je 15 Minuten. Reicht das für die vorgeschriebene Ruhepause?
+    **Antwort:** Nein, wenn die Teilung nicht erlaubt ist. Ab mehr als sechs Stunden Tagesarbeitszeit ist eine Ruhepause von mindestens einer halben Stunde vorgeschrieben (§ 162 Satz 1 LAG); zwei Pausen zu je 15 Minuten zählen
+    nicht zusammen (Lesart des Modells). Zwei Pausen von je einer Viertelstunde gehen nur, wenn es im Interesse der Arbeitnehmerinnen und Arbeitnehmer liegt oder aus betrieblichen Gründen notwendig ist (Satz 2, als gegeben angenommen); dann genügen sie. -/
+theorem frage_ruhepause_zwei_mal_15 :
+    LAG.Ruhezeit.ruhepauseGenuegt 540 false [15, 15] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [15, 15] = true := by
+  decide
+
+/-- **Frage:** Im Schichtbetrieb auf einem Gutsbetrieb habe ich in vier Wochen zweimal nur 24 Stunden Wochenruhe, dafür zweimal 48 Stunden. Ist das zulässig?
+    **Antwort:** Ja. Die wöchentliche Ruhezeit darf in den Fällen des § 163 Abs 4 bis auf 24 Stunden gekürzt werden, wenn (Fall des Abs 4 als gegeben angenommen) in einem Durchrechnungszeitraum von vier Wochen im Durchschnitt 36 Stunden gesichert sind (Abs 5): 24 + 24 + 48 + 48 = 144 Stunden, Durchschnitt genau 36.
+    Nur eine Stunde weniger (24, 24, 48, 47) genügt nicht. -/
+theorem frage_schicht_wochenruhe :
+    LAG.Ruhezeit.schichtRuheOk [24, 24, 48, 48] = true ∧ LAG.Ruhezeit.schichtRuheOk [24, 24, 48, 47] = false := by
+  decide
 
 /-! ## Dienstwohnung -/
 
