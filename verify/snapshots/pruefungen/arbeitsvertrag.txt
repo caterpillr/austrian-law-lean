@@ -1,0 +1,230 @@
+ARBEITSVERTRAG (erfundenes Formular der Nordlicht Handels GmbH, Wien, am 2. Februar 2026)
+1. Parteien: Nordlicht Handels GmbH (Arbeitgeberin) und die Angestellte; Beginn 1. März 2026, unbefristet, 40 Wochenstunden.
+2. Probezeit: Die ersten drei Monate gelten als Probezeit und sind beiderseits jederzeit lösbar.
+3. Kündigung: Die Arbeitgeberin kündigt mit vier Wochen zum 15. oder Letzten eines Monats, die Angestellte mit drei Monaten; kündigt die Angestellte, verfällt eine Vertragsstrafe von einem Monatsentgelt.
+4. Aufgaben und Dienstort: Vertriebsassistenz, Wien; die Arbeitgeberin darf andere zumutbare Aufgaben zuweisen.
+5. Konkurrenz: Die Angestellte unterlässt zwei Jahre nach Ende des Arbeitsverhältnisses jede Tätigkeit im Handel mit Werkzeugen; bei Verstoß zahlt sie 40.800,00 Euro (zwölf Nettomonatsentgelte).
+6. Ausbildung: Die Arbeitgeberin bezahlt einen Kurs für 6.000,00 Euro; scheidet die Angestellte in den nächsten 60 Monaten aus, zahlt sie die vollen Kosten zurück.
+7. Entgelt: 5.200,00 Euro brutto im Monat; damit sind alle Überstunden abgegolten.
+8. Urlaub: 25 Werktage im Jahr; nicht verbrauchter Urlaub verfällt am 30. Juni des Folgejahres und wird mit 100,00 Euro je Tag abgegolten.
+9. Der Kollektivvertrag für Handelsangestellte wird in der Personalabteilung zur Einsicht aufgelegt.
+10. Arbeitszeit: 40 Stunden pro Woche, in einzelnen Wochen bis zu 50, im Durchschnitt höchstens 48; bei Bedarf bis zu 13 Stunden am Tag; Überstunden werden mit 25 Prozent Zuschlag vergütet.
+11. Verfall: Alle Ansprüche aus dem Arbeitsverhältnis verfallen, wenn sie nicht innerhalb von zwei Monaten schriftlich geltend gemacht werden.
+12. Verschwiegenheit: Die Angestellte wahrt Geschäftsgeheimnisse auch nach Ende des Arbeitsverhältnisses.
+13. Datenschutz: Die Daten werden zur Abwicklung des Arbeitsverhältnisses verarbeitet.
+14. Änderungen bedürfen der Schriftform; Gerichtsstand ist Wien.
+PRÜFBERICHT: Arbeitsvertrag Nordlicht Handels GmbH mit Mängeln (Beispielvertrag)
+Abschluss: 2. 2. 2026, Beginn: 1. 3. 2026, Angestellte, 40 Wochenstunden, unbefristet.
+Fassung der Normen: die am Abschlusstag geltende (Abschluss ab dem 29. 12. 2015); die Dokumentnummer steht bei jedem Befund.
+Ergebnis: 15 Befunde.
+
+[1] Klausel 2 (Probezeit): Die Probezeit ist länger als ein Monat.
+    Zahlen:       Vereinbart sind 3 Monate; höchstens ein Monat. Zur Rechtsfolge einer längeren Vereinbarung wurde keine Entscheidung gelesen: Lesart, dass nur der erste Monat Probezeit ist.
+    Norm:         § 19 Abs 2 AngG (NOR12092388)
+    Rechtssatz:   OGH RS0028444 (9ObA161/91)
+    Rechtsfolge:  Die Klausel ist nur insoweit wirksam, als sie das gesetzliche Höchstmaß nicht übersteigt.
+    Frist:        keine im Gesetz genannt
+
+[2] Klausel 3 (Kündigung): Die Kündigungsfrist des Arbeitgebers ist kürzer als die gesetzliche.
+    Zahlen:       Vereinbart ist 4 Wochen; gesetzlich mindestens 6 Wochen (steigt mit den Dienstjahren).
+    Norm:         § 20 AngG (NOR40198599)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[3] Klausel 3 (Kündigung): Die Kündigungsfrist der Arbeitnehmerin ist länger als sechs Monate oder länger als die des Arbeitgebers.
+    Zahlen:       Vereinbart sind für die Arbeitnehmerin 3 Monate und für den Arbeitgeber 4 Wochen; die Frist der Arbeitnehmerin darf höchstens sechs Monate betragen und nicht länger sein als die des Arbeitgebers.
+    Norm:         § 20 AngG (NOR40198599)
+    Rechtssatz:   OGH RS0028854 (4Ob105/85); OGH RS0028265 (9ObA142/92)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[4] Klausel 3 (Kündigung): Die Kündigung durch die Arbeitnehmerin ist wirtschaftlich erheblich erschwert (Vertragsstrafe, Kautionsverfall).
+    Norm:         § 20 AngG (NOR40198599)
+    Rechtssatz:   OGH RS0028854 (4Ob105/85); OGH RS0028265 (9ObA142/92)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[5] Klausel 5 (Konkurrenzklausel): Die Konkurrenzklausel dauert länger als ein Jahr.
+    Zahlen:       Vereinbart sind 24 Monate; wirksam sind höchstens zwölf (RS0029953: im Übrigen teilnichtig).
+    Norm:         § 36 AngG (NOR40177169)
+    Rechtssatz:   OGH RS0029953 (4Ob138/82)
+    Rechtsfolge:  Die Klausel ist nur insoweit wirksam, als sie das gesetzliche Höchstmaß nicht übersteigt.
+    Frist:        keine im Gesetz genannt
+
+[6] Klausel 5 (Konkurrenzklausel): Die Konventionalstrafe übersteigt das Sechsfache des Nettomonatsentgelts.
+    Zahlen:       Vereinbart sind 40800,00 Euro; wirksam sind höchstens 20400,00 Euro (das Sechsfache von 3400,00 Euro).
+    Norm:         § 37 Abs 3 AngG (NOR40177170)
+    Rechtssatz:   OGH RS0029953 (4Ob138/82)
+    Rechtsfolge:  Die Konventionalstrafe ist nur bis zum Sechsfachen des Nettomonatsentgelts wirksam (und unterliegt dem richterlichen Mäßigungsrecht, § 38 AngG, § 2e AVRAG).
+    Frist:        keine im Gesetz genannt
+
+[7] Klausel 6 (Ausbildungskostenrückersatz): Die Rückersatzverpflichtung ist nicht aliquot oder die Bindung länger als zulässig.
+    Zahlen:       Bindung 60 Monate, aliquot vereinbart: nein; zulässig sind höchstens 48 Monate nach dem Ende der Ausbildung.
+    Norm:         § 2d AVRAG (NOR40177161)
+    Rechtssatz:   OGH RS0124682 (9ObA126/08g)
+    Rechtsfolge:  Die Vereinbarung ist unwirksam beziehungsweise bewirkt nichts; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[8] Klausel 7 (Entgelt): Das Entgelt ist als Gesamtsumme vereinbart, ohne das Grundgehalt betragsmäßig anzuführen.
+    Zahlen:       Vereinbart ist eine Gesamtsumme von 5200,00 Euro im Monat; geschuldet ist das Ist-Grundgehalt (Höhe nach dem üblichen Entgelt, nicht aus dem Vertrag zu entnehmen).
+    Norm:         § 2g AVRAG (NOR40177165)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Arbeitnehmerin hat zwingend Anspruch auf das Ist-Grundgehalt samt branchen- und ortsüblichen Überzahlungen; es ist der Berechnung der abgegoltenen Entgeltbestandteile zugrunde zu legen.
+    Frist:        Verjährung § 1486 Z 5 ABGB: 3 Jahre, ab Fälligkeit des jeweiligen Entgelts; gerechnet für das Entgelt des ersten Monats, fällig am Letzten des Beginnmonats (§ 1154 Abs 2 ABGB; Angestellte bei Zahlung zum Monatsschluss, § 15 AngG); Ende (ohne Hemmung) am 31. 3. 2029
+
+[9] Klausel 8 (Urlaub): Der vereinbarte Urlaub ist kürzer als der gesetzliche.
+    Zahlen:       Vereinbart sind 25 Werktage; gesetzlich 30 Werktage (nach 25 Dienstjahren 36).
+    Norm:         § 2 Abs 1 UrlG (NOR40144614)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        Verjährung § 4 Abs 5 UrlG: 2 Jahre, ab dem Ende des Urlaubsjahres (gerechnet für das erste Arbeitsjahr, Urlaubsjahr gleich Arbeitsjahr); verlängert um die Karenz; der unionsrechtlich gesicherte Urlaub verjährt nicht ohne Hinweis des Arbeitgebers (RS0134421); Ende (ohne Hemmung) am 28. 2. 2029
+
+[10] Klausel 8 (Urlaub): Der Urlaub verfällt vor Ablauf der gesetzlichen Verjährungsfrist.
+    Norm:         § 4 Abs 5 UrlG (NOR40137145)
+    Rechtssatz:   OGH RS0077517 (4Ob28/84); OGH RS0134421 (8ObA23/23z)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        Verjährung § 4 Abs 5 UrlG: 2 Jahre, ab dem Ende des Urlaubsjahres (gerechnet für das erste Arbeitsjahr, Urlaubsjahr gleich Arbeitsjahr); verlängert um die Karenz; der unionsrechtlich gesicherte Urlaub verjährt nicht ohne Hinweis des Arbeitgebers (RS0134421); Ende (ohne Hemmung) am 28. 2. 2029
+
+[11] Klausel 8 (Urlaub): Für den Nichtverbrauch des Urlaubs sind Geld oder Vermögenswerte vorgesehen.
+    Norm:         § 7 UrlG (NOR12097976)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        keine im Gesetz genannt
+
+[12] Klausel 10 (Arbeitszeit): Die Höchstgrenzen der Arbeitszeit (zwölf Stunden täglich, 60 Stunden wöchentlich, 48 Stunden im Durchschnitt) sind überschritten.
+    Zahlen:       Vorgesehen sind bis zu 13 Stunden täglich, 50 Stunden wöchentlich und 48 Stunden im Durchschnitt.
+    Norm:         § 9 Abs 1 und 4 AZG (NOR40206201)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[13] Klausel 10 (Arbeitszeit): Der Überstundenzuschlag ist niedriger als 50 Prozent.
+    Zahlen:       Vereinbart sind 25 Prozent.
+    Norm:         § 10 Abs 1 AZG (NOR40206202)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[14] Klausel 11 (Verfall von Entgeltansprüchen): Die Verfallsfrist für Entgeltansprüche ist nach der Wertung des Prüfers übermäßig kurz.
+    Zahlen:       Vereinbart sind 2 Monate; die Schwelle des Prüfers (Wertung, keine Zahl des Gesetzes) liegt bei 3 Monaten. Zulässig sind Verfallsklauseln, solange sie die Geltendmachung nicht ohne sachlichen Grund übermäßig erschweren (RS0016688); die Verjährung des Entgelts beträgt drei Jahre.
+    Norm:         § 879 Abs 1 ABGB (NOR12018602)
+    Rechtssatz:   OGH RS0016688 (4Ob17/68)
+    Rechtsfolge:  Die Vereinbarung ist unwirksam beziehungsweise bewirkt nichts; der übrige Vertrag bleibt. (§ 1486 Z 5 ABGB (an die Stelle der Klausel tritt die dreijährige Verjährung), NOR40108842)
+    Frist:        Verjährung § 1486 Z 5 ABGB: 3 Jahre, ab Fälligkeit des jeweiligen Entgelts; gerechnet für das Entgelt des ersten Monats, fällig am Letzten des Beginnmonats (§ 1154 Abs 2 ABGB; Angestellte bei Zahlung zum Monatsschluss, § 15 AngG); Ende (ohne Hemmung) am 31. 3. 2029
+
+[15] Dienstzettel: Der Dienstzettel (der Vertrag) enthält nicht alle Pflichtangaben nach § 2 AVRAG.
+    Zahlen:       Es fehlt: Z 5 (Kündigungsfrist, Kündigungstermin, Kündigungsverfahren), Z 9 (Grundgehalt betragsmäßig), Z 13 (Sozialversicherungsträger, BV-Kasse).
+    Norm:         § 2 Abs 2 bis 5 AVRAG (NOR40260833)
+    Rechtssatz:   OGH RS0027889 (9ObA126/87)
+    Rechtsfolge:  Der Vertrag bleibt wirksam; der Dienstzettel ist ein Wissensnachweis (RS0027889), es besteht ein Anspruch auf vollständige Ausstellung.
+    Frist:        keine im Gesetz genannt
+
+Hinweis: Kollektivverträge und Betriebsvereinbarungen stehen nicht im RIS und sind nicht geprüft; sie können günstigere Regeln enthalten oder vom Gesetz ermächtigt abweichen (etwa bei Arbeitszeit, Kündigung, Verfallsfristen). Arbeitskräfteüberlassung und Lehrlinge sind nicht geprüft.
+Hinweis: Die gesetzliche Kündigungsfrist des Arbeitgebers steigt mit den Dienstjahren (nach dem vollendeten zweiten, fünften, fünfzehnten und 25. Dienstjahr); eine feste Frist im Vertrag ist insoweit später zu kurz. Geprüft ist der Beginn.
+Hinweis: Ob die Gesamtsumme die tatsächlich geleisteten Überstunden und das Grundgehalt samt Zuschlägen deckt, ist nicht geprüft; was nicht gedeckt ist, ist zusätzlich zu bezahlen (Überstundenentgelt, § 10 AZG; zum Anspruch OGH RS0051431).
+Hinweis: Für die Entgeltgrenze zählt das Entgelt des letzten Monats des Arbeitsverhältnisses (§ 36 Abs 2 AngG, § 2c Abs 2 AVRAG), ohne Sonderzahlungen; die Prüfung nimmt das Entgelt des Vertrags und die Höchstbeitragsgrundlage des Abschlussjahres an (das Gesetz nennt das maßgebliche Jahr nicht).
+Keine Rechtsauskunft. Die Wertungen (Unbilligkeit, Verfallsfrist, Gründe der Befristung) und die Zuordnung zum Geschäftszweig sind Parameter des Prüfers.
+PRÜFBERICHT: Mustervertrag Nordlicht Handels GmbH (zulässig)
+Abschluss: 2. 2. 2026, Beginn: 1. 3. 2026, Angestellte, 40 Wochenstunden, unbefristet.
+Fassung der Normen: die am Abschlusstag geltende (Abschluss ab dem 29. 12. 2015); die Dokumentnummer steht bei jedem Befund.
+Ergebnis: kein Mangel gefunden.
+
+Hinweis: Kollektivverträge und Betriebsvereinbarungen stehen nicht im RIS und sind nicht geprüft; sie können günstigere Regeln enthalten oder vom Gesetz ermächtigt abweichen (etwa bei Arbeitszeit, Kündigung, Verfallsfristen). Arbeitskräfteüberlassung und Lehrlinge sind nicht geprüft.
+Hinweis: Die gesetzliche Kündigungsfrist des Arbeitgebers steigt mit den Dienstjahren (nach dem vollendeten zweiten, fünften, fünfzehnten und 25. Dienstjahr); eine feste Frist im Vertrag ist insoweit später zu kurz. Geprüft ist der Beginn.
+Hinweis: Für die Entgeltgrenze zählt das Entgelt des letzten Monats des Arbeitsverhältnisses (§ 36 Abs 2 AngG, § 2c Abs 2 AVRAG), ohne Sonderzahlungen; die Prüfung nimmt das Entgelt des Vertrags und die Höchstbeitragsgrundlage des Abschlussjahres an (das Gesetz nennt das maßgebliche Jahr nicht).
+Keine Rechtsauskunft. Die Wertungen (Unbilligkeit, Verfallsfrist, Gründe der Befristung) und die Zuordnung zum Geschäftszweig sind Parameter des Prüfers.
+PRÜFBERICHT: Beispielvertrag, Abschluss am 28. 12. 2015 (alte Rechtslage)
+Abschluss: 28. 12. 2015, Beginn: 4. 1. 2016, Angestellte, 40 Wochenstunden, unbefristet.
+Fassung der Normen: die am Abschlusstag geltende (Abschluss vor dem 29. 12. 2015, alte Rechtslage zu Konkurrenzklausel und Ausbildungskosten); die Dokumentnummer steht bei jedem Befund.
+Ergebnis: 12 Befunde.
+
+[1] Klausel 2 (Probezeit): Die Probezeit ist länger als ein Monat.
+    Zahlen:       Vereinbart sind 3 Monate; höchstens ein Monat. Zur Rechtsfolge einer längeren Vereinbarung wurde keine Entscheidung gelesen: Lesart, dass nur der erste Monat Probezeit ist.
+    Norm:         § 19 Abs 2 AngG (NOR12092388)
+    Rechtssatz:   OGH RS0028444 (9ObA161/91)
+    Rechtsfolge:  Die Klausel ist nur insoweit wirksam, als sie das gesetzliche Höchstmaß nicht übersteigt.
+    Frist:        keine im Gesetz genannt
+
+[2] Klausel 3 (Kündigung): Die Kündigungsfrist des Arbeitgebers ist kürzer als die gesetzliche.
+    Zahlen:       Vereinbart ist 4 Wochen; gesetzlich mindestens 6 Wochen (steigt mit den Dienstjahren).
+    Norm:         § 20 AngG (NOR12092389)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[3] Klausel 3 (Kündigung): Die Kündigungsfrist der Arbeitnehmerin ist länger als sechs Monate oder länger als die des Arbeitgebers.
+    Zahlen:       Vereinbart sind für die Arbeitnehmerin 3 Monate und für den Arbeitgeber 4 Wochen; die Frist der Arbeitnehmerin darf höchstens sechs Monate betragen und nicht länger sein als die des Arbeitgebers.
+    Norm:         § 20 AngG (NOR12092389)
+    Rechtssatz:   OGH RS0028854 (4Ob105/85); OGH RS0028265 (9ObA142/92)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[4] Klausel 3 (Kündigung): Die Kündigung durch die Arbeitnehmerin ist wirtschaftlich erheblich erschwert (Vertragsstrafe, Kautionsverfall).
+    Norm:         § 20 AngG (NOR12092389)
+    Rechtssatz:   OGH RS0028854 (4Ob105/85); OGH RS0028265 (9ObA142/92)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[5] Klausel 5 (Konkurrenzklausel): Die Konkurrenzklausel dauert länger als ein Jahr.
+    Zahlen:       Vereinbart sind 24 Monate; wirksam sind höchstens zwölf (RS0029953: im Übrigen teilnichtig).
+    Norm:         § 36 AngG (NOR40075899)
+    Rechtssatz:   OGH RS0029953 (4Ob138/82)
+    Rechtsfolge:  Die Klausel ist nur insoweit wirksam, als sie das gesetzliche Höchstmaß nicht übersteigt.
+    Frist:        keine im Gesetz genannt
+
+[6] Klausel 6 (Ausbildungskostenrückersatz): Die Rückersatzverpflichtung ist nicht aliquot oder die Bindung länger als zulässig.
+    Zahlen:       Bindung 60 Monate, aliquot vereinbart: nein; zulässig sind höchstens 60 Monate nach dem Ende der Ausbildung.
+    Norm:         § 2d AVRAG (NOR40075983)
+    Rechtssatz:   OGH RS0124682 (9ObA126/08g)
+    Rechtsfolge:  Die Vereinbarung ist unwirksam beziehungsweise bewirkt nichts; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[7] Klausel 8 (Urlaub): Der vereinbarte Urlaub ist kürzer als der gesetzliche.
+    Zahlen:       Vereinbart sind 25 Werktage; gesetzlich 30 Werktage (nach 25 Dienstjahren 36).
+    Norm:         § 2 Abs 1 UrlG (NOR40144614)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        Verjährung § 4 Abs 5 UrlG: 2 Jahre, ab dem Ende des Urlaubsjahres (gerechnet für das erste Arbeitsjahr, Urlaubsjahr gleich Arbeitsjahr); verlängert um die Karenz; der unionsrechtlich gesicherte Urlaub verjährt nicht ohne Hinweis des Arbeitgebers (RS0134421); Ende (ohne Hemmung) am 3. 1. 2019
+
+[8] Klausel 8 (Urlaub): Der Urlaub verfällt vor Ablauf der gesetzlichen Verjährungsfrist.
+    Norm:         § 4 Abs 5 UrlG (NOR40137145)
+    Rechtssatz:   OGH RS0077517 (4Ob28/84); OGH RS0134421 (8ObA23/23z)
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        Verjährung § 4 Abs 5 UrlG: 2 Jahre, ab dem Ende des Urlaubsjahres (gerechnet für das erste Arbeitsjahr, Urlaubsjahr gleich Arbeitsjahr); verlängert um die Karenz; der unionsrechtlich gesicherte Urlaub verjährt nicht ohne Hinweis des Arbeitgebers (RS0134421); Ende (ohne Hemmung) am 3. 1. 2019
+
+[9] Klausel 8 (Urlaub): Für den Nichtverbrauch des Urlaubs sind Geld oder Vermögenswerte vorgesehen.
+    Norm:         § 7 UrlG (NOR12097976)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt. (§ 12 UrlG, NOR12097982)
+    Frist:        keine im Gesetz genannt
+
+[10] Klausel 10 (Arbeitszeit): Die Höchstgrenzen der Arbeitszeit (zwölf Stunden täglich, 60 Stunden wöchentlich, 48 Stunden im Durchschnitt) sind überschritten.
+    Zahlen:       Vorgesehen sind bis zu 13 Stunden täglich, 50 Stunden wöchentlich und 48 Stunden im Durchschnitt.
+    Norm:         § 9 Abs 1 und 4 AZG (NOR40090338)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[11] Klausel 10 (Arbeitszeit): Der Überstundenzuschlag ist niedriger als 50 Prozent.
+    Zahlen:       Vereinbart sind 25 Prozent.
+    Norm:         § 10 Abs 1 AZG (NOR12113699)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Klausel ist teilnichtig; an ihre Stelle tritt das Gesetz, der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[12] Klausel 11 (Verfall von Entgeltansprüchen): Die Verfallsfrist für Entgeltansprüche ist nach der Wertung des Prüfers übermäßig kurz.
+    Zahlen:       Vereinbart sind 2 Monate; die Schwelle des Prüfers (Wertung, keine Zahl des Gesetzes) liegt bei 3 Monaten. Zulässig sind Verfallsklauseln, solange sie die Geltendmachung nicht ohne sachlichen Grund übermäßig erschweren (RS0016688); die Verjährung des Entgelts beträgt drei Jahre.
+    Norm:         § 879 Abs 1 ABGB (NOR12018602)
+    Rechtssatz:   OGH RS0016688 (4Ob17/68)
+    Rechtsfolge:  Die Vereinbarung ist unwirksam beziehungsweise bewirkt nichts; der übrige Vertrag bleibt. (§ 1486 Z 5 ABGB (an die Stelle der Klausel tritt die dreijährige Verjährung), NOR40108842)
+    Frist:        Verjährung § 1486 Z 5 ABGB: 3 Jahre, ab Fälligkeit des jeweiligen Entgelts; gerechnet für das Entgelt des ersten Monats, fällig am Letzten des Beginnmonats (§ 1154 Abs 2 ABGB; Angestellte bei Zahlung zum Monatsschluss, § 15 AngG); Ende (ohne Hemmung) am 31. 1. 2019
+
+Hinweis: Kollektivverträge und Betriebsvereinbarungen stehen nicht im RIS und sind nicht geprüft; sie können günstigere Regeln enthalten oder vom Gesetz ermächtigt abweichen (etwa bei Arbeitszeit, Kündigung, Verfallsfristen). Arbeitskräfteüberlassung und Lehrlinge sind nicht geprüft.
+Hinweis: Die gesetzliche Kündigungsfrist des Arbeitgebers steigt mit den Dienstjahren (nach dem vollendeten zweiten, fünften, fünfzehnten und 25. Dienstjahr); eine feste Frist im Vertrag ist insoweit später zu kurz. Geprüft ist der Beginn.
+Hinweis: Ob die Gesamtsumme die tatsächlich geleisteten Überstunden und das Grundgehalt samt Zuschlägen deckt, ist nicht geprüft; was nicht gedeckt ist, ist zusätzlich zu bezahlen (Überstundenentgelt, § 10 AZG; zum Anspruch OGH RS0051431).
+Hinweis: Die Pauschalentgeltvereinbarung ist vor dem 1. 1. 2016 geschlossen: § 2g AVRAG gilt dafür nicht (§ 19 Abs 1 Z 34 AVRAG); der Prüfer meldet keinen Mangel.
+Hinweis: Der Vertrag wurde vor dem 28. 3. 2024 geschlossen: § 2 Abs 2 bis 6 AVRAG gilt in der Fassung vor BGBl. I Nr. 11/2024 (§ 19 Abs 1 Z 57 AVRAG); die Dienstzettelangaben sind nicht geprüft.
+Hinweis: Für die Entgeltgrenze zählt das Entgelt des letzten Monats des Arbeitsverhältnisses (§ 36 Abs 2 AngG, § 2c Abs 2 AVRAG), ohne Sonderzahlungen; die Prüfung nimmt das Entgelt des Vertrags und die Höchstbeitragsgrundlage des Abschlussjahres an (das Gesetz nennt das maßgebliche Jahr nicht).
+Hinweis: Der Vertrag wurde vor dem 1. 9. 2018 geschlossen: Nach § 9 Abs 1 AZG in der damaligen Fassung (NOR40090338, NOR40188868, NOR40196088) galten zehn Stunden täglich und 50 Stunden wöchentlich. Die Prüfung rechnet mit den Grenzen von heute (zwölf und 60 Stunden), meldet eine Tagesarbeitszeit von 11 bis 12 Stunden also nicht.
+Keine Rechtsauskunft. Die Wertungen (Unbilligkeit, Verfallsfrist, Gründe der Befristung) und die Zuordnung zum Geschäftszweig sind Parameter des Prüfers.

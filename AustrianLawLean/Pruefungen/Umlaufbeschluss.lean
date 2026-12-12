@@ -348,4 +348,120 @@ theorem befunde_erreichbar :
     pruefe { musterUmlaufbeschluss with uebersandt := false } = .anfechtbar [.keineUebersendung] := by
   decide
 
+/-! ## Der Prüfbericht als Text
+
+Nur Ausgabe: Die Funktionen unten machen aus dem Befund von `pruefe` einen lesbaren Bericht (Norm mit RIS-Dokumentnummer,
+Rechtsfolge, Ende der Anfechtungsfrist). Sie ändern an der Prüfung nichts. Die Seite »Ausprobieren: Umlaufbeschluss« der
+Webseite zeigt die Ausgabe der `#eval`-Zeilen am Ende. -/
+
+/-- Ein Tag als „10. 2. 2027“. -/
+def tagText (t : Tag) : String := s!"{t.tag}. {t.monat}. {t.jahr}"
+
+/-- Beschreibung und Norm eines Mangels (alle in § 24 WEG 2002, NOR40240614). -/
+def mangelText : Mangel → String × String
+  | .keineInformationMehrheitsregeln =>
+      ("Der Vorschlag informiert nicht über die gesetzlichen Regelungen über die Stimmenmehrheit.", "§ 24 Abs 4 Satz 4 WEG")
+  | .keinHinweisSchweigen =>
+      ("Der Vorschlag weist nicht darauf hin, dass auch ein mehrheitliches Unterbleiben der Stimmabgabe eine wirksame Beschlussfassung nicht jedenfalls verhindert.",
+       "§ 24 Abs 4 Satz 4 WEG")
+  | .vertretungUnwirksam =>
+      ("Eine Vertretung bei der Stimmabgabe ist nicht wirksam.", "§ 24 Abs 2 WEG")
+  | .stimmrechtMissachtet =>
+      ("Ein Stimmrechtsausschluss in eigener Sache wurde missachtet.", "§ 24 Abs 3 WEG")
+  | .mehrheitFehlt =>
+      ("Die erforderliche Mehrheit fehlt.", "§ 24 Abs 4 WEG")
+  | .keinAnschlag =>
+      ("Der Beschluss wurde nicht im Haus angeschlagen.", "§ 24 Abs 5 Satz 1 WEG")
+  | .keineUebersendung =>
+      ("Der Beschluss wurde nicht jedem Wohnungseigentümer schriftlich übersandt.", "§ 24 Abs 5 Satz 1 WEG")
+  | .hinweisAnschlagFehlt =>
+      ("Der übersendete Beschluss weist nicht darauf hin, dass der Anschlag für den Beginn der Anfechtungsfrist maßgeblich ist.",
+       "§ 24 Abs 5 Satz 4 WEG")
+  | .tagDesAnschlagsFehlt =>
+      ("Der übersendete Beschluss nennt den Tag des Anschlags nicht.", "§ 24 Abs 5 Satz 4 WEG")
+  | .fristendeFehltOderFalsch =>
+      ("Das Ende der Anfechtungsfrist ist nicht oder falsch genannt.", "§ 24 Abs 5 Satz 4 und Abs 6 WEG")
+
+/-- Ein Mangel als Block des Prüfberichts (Nummer `i`). -/
+def mangelBlock (i : Nat) (m : Mangel) : String :=
+  let (text, norm) := mangelText m
+  let frist :=
+    if m == .keinAnschlag then "keine; ohne Anschlag beginnt die Frist des § 24 Abs 6 WEG nicht zu laufen"
+    else "ein Monat ab dem Anschlag (§ 24 Abs 6 WEG)"
+  String.intercalate "\n"
+    [s!"[{i}] {text}",
+     s!"    Norm:         {norm} (NOR40240614)",
+     "    Rechtsfolge:  Der Beschluss ist anfechtbar (§ 24 Abs 6 WEG: formelle Mängel, Gesetzwidrigkeit oder fehlende Mehrheit); ob ein Formfehler ihn unwirksam macht, hängt vom Einzelfall ab (OGH RS0112201).",
+     s!"    Frist:        {frist}"]
+
+/-- Der Prüfbericht für den Umlaufbeschluss `e` mit der Überschrift `titel`. -/
+def bericht (titel : String) (e : UmlaufEntwurf) : String :=
+  let frist :=
+    match e.anschlag, anfechtungsfristEnde e with
+    | some a, some t => s!"Anschlag am {tagText a}; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): {tagText t}."
+    | _, _ => "Kein Anschlag: Die Anfechtungsfrist des § 24 Abs 6 WEG beginnt nicht zu laufen."
+  let (ergebnis, ms) :=
+    match pruefe e with
+    | .ordnungsgemaess => ("kein Mangel; der Beschluss ist im Modell ordnungsgemäß", [])
+    | .nochNichtWirksam =>
+        ("Der Beschluss ist noch nicht wirksam: Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben (§ 24 Abs 1 Satz 2 WEG, OGH RS0108769)", [])
+    | .anfechtbar m => (s!"{m.length} {if m.length == 1 then "Mangel" else "Mängel"}; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG)", m)
+  let kopf :=
+    [s!"PRÜFBERICHT: {titel}",
+     s!"Anteile: {e.gesamt} insgesamt, {e.ja} Ja, {e.nein} Nein.",
+     frist,
+     s!"Ergebnis: {ergebnis}."]
+  String.intercalate "\n" (kopf ++ [""] ++ (ms.zipIdx.map fun (m, i) => mangelBlock (i + 1) m ++ "\n") ++
+    ["Keine Rechtsauskunft. Die Prüfung nennt die Mängel; sie sagt nicht, wie ein Gericht entscheidet."])
+
+/-! ## Der erfundene Umlaufbeschluss mit Mängeln -/
+
+/-- **Der Entwurf mit Mängeln:** Der „knappe“ Vorschlag ohne beide Hinweise zu den Mehrheitsregeln, eine Vertretung ohne
+    schriftliche Vollmacht, nur 300 Ja gegen 100 Nein von 1000 Anteilen, kein Hinweis auf die Maßgeblichkeit des Anschlags
+    und ein um einen Tag zu spät genanntes Ende der Frist. -/
+def beispielEntwurf : UmlaufEntwurf :=
+  { musterUmlaufbeschluss with
+      informationMehrheitsregeln := false
+      hinweisSchweigenVerhindertNicht := false
+      ja := 300
+      nein := 100
+      vertretungen := [{ schriftlicheVollmacht := false }]
+      hinweisAnschlagMassgeblich := false
+      fristendeGenannt := some ⟨2027, 3, 11⟩ }
+
+/-- Der Entwurf mit Mängeln hat genau diese sechs Mängel. -/
+theorem beispiel_entwurf_maengel :
+    pruefe beispielEntwurf =
+      .anfechtbar [.keineInformationMehrheitsregeln, .keinHinweisSchweigen, .vertretungUnwirksam, .mehrheitFehlt,
+        .hinweisAnschlagFehlt, .fristendeFehltOderFalsch] := by
+  decide
+
+/-- Ohne Anschlag ist das der einzige Mangel (`keinAnschlag`); mit Missachtung des Stimmrechtsausschlusses, ohne Übersendung
+    und ohne Nennung des Tags des Anschlags sind es diese drei Mängel. Mit `beispiel_entwurf_maengel` kommt jede Art von Mangel
+    in einem Bericht der Webseite vor. -/
+theorem beispiel_uebrige_maengel :
+    pruefe { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none } = .anfechtbar [.keinAnschlag] ∧
+    pruefe { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false } =
+      .anfechtbar [.stimmrechtMissachtet, .keineUebersendung, .tagDesAnschlagsFehlt] := by
+  decide
+
+/-- Der Umlaufbeschluss als Text, wie ihn die Wohnungseigentümer lesen. -/
+def formularText : String :=
+  String.intercalate "\n"
+    ["UMLAUFBESCHLUSS (erfundener Entwurf der Eigentümergemeinschaft Mustergasse 12, 1010 Wien)",
+     "1. Vorschlag: Der Rücklagenbeitrag wird auf 1,15 Euro je Quadratmeter Nutzfläche und Monat erhöht. Bitte ankreuzen: Ja / Nein.",
+     "2. Abstimmung: Von 1000 Anteilen haben 300 mit Ja und 100 mit Nein gestimmt, die übrigen nicht geantwortet. Eine Stimme wurde durch eine Vertreterin ohne schriftliche Vollmacht abgegeben und vom Eigentümer nicht nachträglich genehmigt.",
+     "3. Anschlag: Der Beschluss wurde am 10. Februar 2027 im Haus angeschlagen und allen Eigentümern übersandt.",
+     "4. Anfechtung: Der Beschluss kann bis 11. März 2027 angefochten werden."]
+
+#eval IO.println formularText
+#eval IO.println (bericht "Umlaufbeschluss mit Mängeln (beispielEntwurf)" beispielEntwurf)
+#eval IO.println (bericht "Muster-Umlaufbeschluss (musterUmlaufbeschluss, ordnungsgemäß)" musterUmlaufbeschluss)
+#eval IO.println (bericht "Einem Eigentümer wurde die Gelegenheit nicht gegeben"
+  { musterUmlaufbeschluss with alleHabenGelegenheit := false })
+#eval IO.println (bericht "Der Beschluss wurde nicht im Haus angeschlagen"
+  { musterUmlaufbeschluss with anschlag := none, fristendeGenannt := none })
+#eval IO.println (bericht "Die übrigen Mängel: Stimmrecht, Übersendung und Tag des Anschlags"
+  { musterUmlaufbeschluss with stimmrechtBeachtet := false, uebersandt := false, tagDesAnschlagsGenannt := false })
+
 end AustrianLawLean.Pruefungen.Umlaufbeschluss

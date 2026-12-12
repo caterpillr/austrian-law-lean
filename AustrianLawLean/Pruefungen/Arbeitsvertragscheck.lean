@@ -1546,7 +1546,7 @@ def formularText : String :=
      "7. Entgelt: 5.200,00 Euro brutto im Monat; damit sind alle Überstunden abgegolten.",
      "8. Urlaub: 25 Werktage im Jahr; nicht verbrauchter Urlaub verfällt am 30. Juni des Folgejahres und wird mit 100,00 Euro je Tag abgegolten.",
      "9. Der Kollektivvertrag für Handelsangestellte wird in der Personalabteilung zur Einsicht aufgelegt.",
-     "10. Arbeitszeit: 40 Stunden pro Woche; bei Bedarf bis zu 13 Stunden am Tag; Überstunden werden mit 25 Prozent Zuschlag vergütet.",
+     "10. Arbeitszeit: 40 Stunden pro Woche, in einzelnen Wochen bis zu 50, im Durchschnitt höchstens 48; bei Bedarf bis zu 13 Stunden am Tag; Überstunden werden mit 25 Prozent Zuschlag vergütet.",
      "11. Verfall: Alle Ansprüche aus dem Arbeitsverhältnis verfallen, wenn sie nicht innerhalb von zwei Monaten schriftlich geltend gemacht werden.",
      "12. Verschwiegenheit: Die Angestellte wahrt Geschäftsgeheimnisse auch nach Ende des Arbeitsverhältnisses.",
      "13. Datenschutz: Die Daten werden zur Abwicklung des Arbeitsverhältnisses verarbeitet.",

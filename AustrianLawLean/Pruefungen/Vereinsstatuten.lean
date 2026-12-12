@@ -34,9 +34,10 @@ Vereinsstatuten-Entwurf als Datenstruktur abgebildet und geprüft:
   eine gemeinnützige Jugendsportorganisation.
 
 Anschließend wird derselbe Prüfer auf sechs gezielt fehlerhafte Statuten-Entwürfe angewendet — darunter
-drei typische Fehler, die erst aus der Rechtsprechung des OGH folgen (Mitgliederversammlung als
+drei typische Fehler, bei denen die Rechtsprechung des OGH hinzukommt (Mitgliederversammlung als
 Schlichtungseinrichtung, einseitige Schlichterbestellung durch den Obmann, Rechtswegausschluss ohne
-ZPO-Schiedsgericht).
+ZPO-Schiedsgericht; Letzteren verbietet schon § 8 Abs 1 Satz 3 VerG, der OGH sagt dazu, dass ein bloß in
+den Statuten so genanntes »Schiedsgericht« keines nach §§ 577 ff ZPO ist).
 
 ## Was die Prüfung zeigt
 
@@ -260,5 +261,248 @@ theorem fehlender_pflichtpunkt_nie_zulaessig (s : Statuten) (p : Pflichtpunkt)
 theorem fehlender_name_nie_zulaessig (s : Statuten) (h : s.name = none) :
     zulaessig s = false :=
   (fehlender_pflichtpunkt_nie_zulaessig s .name (by simp [fehlt, h])).2
+
+/-! ## Der Prüfbericht als Text
+
+Nur Ausgabe: Die Funktionen unten machen aus der Mängelliste von `pruefe` einen lesbaren Bericht (Stufe, Norm mit
+RIS-Dokumentnummer, Rechtssatz des OGH). Sie ändern an der Prüfung nichts; die Normen und Rechtssätze stehen im Kopf
+von `VerG.Statuten`. Die Seite »Ausprobieren: Vereinsstatuten« der Webseite zeigt die Ausgabe der `#eval`-Zeilen am Ende. -/
+
+/-- Z-Nummer und Kurzbeschreibung eines Pflichtpunkts des § 3 Abs 2 VerG. -/
+def punktText : Pflichtpunkt → String
+  | .name => "Z 1: Vereinsname"
+  | .sitz => "Z 2: Vereinssitz"
+  | .zweck => "Z 3: Vereinszweck"
+  | .taetigkeitenUndMittel => "Z 4: Tätigkeiten und Aufbringung der Mittel"
+  | .mitgliedschaft => "Z 5: Erwerb und Beendigung der Mitgliedschaft"
+  | .rechteUndPflichten => "Z 6: Rechte und Pflichten der Mitglieder"
+  | .organe => "Z 7: Organe und ihre Aufgaben"
+  | .bestellungUndFunktionsdauer => "Z 8: Bestellung der Organe und Funktionsdauer"
+  | .beschlussfassung => "Z 9: Erfordernisse für Beschlüsse"
+  | .schlichtung => "Z 10: Schlichtung von Streitigkeiten"
+  | .aufloesungUndVermoegensverwertung => "Z 11: freiwillige Auflösung und Vermögensverwertung"
+
+/-- Stufe, Beschreibung, Norm mit Dokumentnummer und Rechtssatz eines Mangels. -/
+def mangelText : Mangel → String × String × String × String
+  | .fehltPflichtinhalt p =>
+      ("Vollständigkeit", s!"Der Pflichtpunkt fehlt: {punktText p}.", "§ 3 Abs 2 VerG 2002 (NOR40029814)", "keiner")
+  | .zuWenigeGruender =>
+      ("Rechtskonformität", "Weniger als zwei Gründer.", "§ 1 Abs 1 VerG 2002 (NOR40029812)", "keiner")
+  | .zweckUnzulaessig =>
+      ("Rechtskonformität", "Der Zweck ist nicht ideell oder auf Gewinn berechnet, oder das Vermögen ist nicht auf den Zweck beschränkt.",
+       "§ 1 Abs 1 und 2 VerG 2002 (NOR40029812)", "keiner")
+  | .nameUnzulaessig =>
+      ("Rechtskonformität", "Der Name lässt keinen Schluss auf den Zweck zu, ist irreführend oder verwechselbar.",
+       "§ 4 Abs 1 VerG 2002 (NOR40029815)", "keiner")
+  | .sitzUnzulaessig =>
+      ("Rechtskonformität", "Der Sitz liegt nicht im Inland oder nicht am Ort der tatsächlichen Hauptverwaltung.",
+       "§ 4 Abs 2 VerG 2002 (NOR40029815)", "keiner")
+  | .mitgliederversammlungZuSelten =>
+      ("Rechtskonformität", "Die Mitgliederversammlung tagt nicht zumindest alle fünf Jahre.",
+       "§ 5 Abs 2 VerG 2002 (NOR40134922)", "keiner")
+  | .minderheitenrechtZuStreng =>
+      ("Rechtskonformität", "Das Minderheitenrecht zur Einberufung ist strenger als ein Zehntel der Mitglieder.",
+       "§ 5 Abs 2 VerG 2002 (NOR40134922)", "keiner")
+  | .leitungsorganZuKlein =>
+      ("Rechtskonformität", "Das Leitungsorgan besteht aus weniger als zwei Personen.",
+       "§ 5 Abs 3 VerG 2002 (NOR40134922)", "keiner")
+  | .leitungsorganKeineNatuerlichenPersonen =>
+      ("Rechtskonformität", "Im Leitungsorgan ist eine juristische Person vorgesehen.",
+       "§ 5 Abs 3 VerG 2002 (NOR40134922)", "keiner")
+  | .vertretungUnklar =>
+      ("Rechtskonformität", "Geschäftsführung oder Außenvertretung sind nicht klar und umfassend geregelt.",
+       "§ 3 Abs 2 Z 7 VerG 2002 (NOR40029814)", "keiner")
+  | .aussenvertretungUnzulaessigBeschraenkt =>
+      ("Rechtskonformität", "Die Vertretungsbefugnis ist im Außenverhältnis inhaltlich beschränkt; das wirkt nur im Innenverhältnis.",
+       "§ 6 Abs 3 VerG 2002 (NOR40029817)", "keiner")
+  | .aufsichtsorganFehlerhaft =>
+      ("Rechtskonformität", "Das Aufsichtsorgan erfüllt Größe, Natürlichkeit, Bestellung oder Unabhängigkeit nicht.",
+       "§ 5 Abs 4 VerG 2002 (NOR40134922)", "keiner")
+  | .rechnungsprueferZuWenige =>
+      ("Rechtskonformität", "Es sind weniger als zwei Rechnungsprüfer vorgesehen.",
+       "§ 5 Abs 5 VerG 2002 (NOR40134922)", "keiner")
+  | .rechnungsprueferNichtUnabhaengig =>
+      ("Rechtskonformität", "Die Rechnungsprüfer sind nicht unabhängig und unbefangen oder gehören dem Leitungsorgan an.",
+       "§ 5 Abs 5 iVm Abs 4 Satz 4 VerG 2002 (NOR40134922)", "keiner")
+  | .rechnungsprueferNichtDurchMV =>
+      ("Rechtskonformität", "Die Rechnungsprüfer werden nicht von der Mitgliederversammlung ausgewählt.",
+       "§ 5 Abs 5 VerG 2002 (NOR40134922)", "keiner")
+  | .schlichtungIstMitgliederversammlung =>
+      ("Rechtskonformität", "Die Mitgliederversammlung ist als Schlichtungseinrichtung vorgesehen.",
+       "§ 8 Abs 1 VerG 2002 (NOR40029819)", "OGH RS0134379")
+  | .schlichtungEinseitigBesetzt =>
+      ("Rechtskonformität", "Die Schlichtungseinrichtung wird einseitig besetzt (Verstoß gegen Art 6 EMRK, nichtig nach § 879 Abs 1 ABGB).",
+       "§ 8 Abs 2 VerG 2002 (NOR40029819)", "OGH RS0094154")
+  | .keinBeiderseitigesGehoer =>
+      ("Rechtskonformität", "Den Streitparteien wird kein beiderseitiges Gehör gewährt.",
+       "§ 8 Abs 2 Satz 2 VerG 2002 (NOR40029819)", "keiner")
+  | .rechtswegUnzulaessigAusgeschlossen =>
+      ("Rechtskonformität", "Der ordentliche Rechtsweg ist ausgeschlossen, ohne dass ein Schiedsgericht nach §§ 577 ff ZPO besteht.",
+       "§ 8 Abs 1 Satz 3 VerG 2002 (NOR40029819)", "OGH RS0121457")
+  | .schlichtungsfristZuLang =>
+      ("Rechtskonformität", "Die Wartefrist bis zum ordentlichen Rechtsweg ist länger als sechs Monate.",
+       "§ 8 Abs 1 Satz 2 VerG 2002 (NOR40029819)", "OGH RS0122426")
+  | .rechnungsjahrUnzulaessig =>
+      ("Rechtskonformität", "Das Rechnungsjahr ist länger als zwölf Monate.",
+       "§ 21 Abs 1 Satz 4 VerG 2002 (NOR40029832)", "keiner")
+
+/-- „1 Mangel“, „0 Mängel“, „9 Mängel“. -/
+def maengelText (n : Nat) : String := if n == 1 then "1 Mangel" else s!"{n} Mängel"
+
+/-- Ein Mangel als Block des Prüfberichts (Nummer `i`). -/
+def mangelBlock (i : Nat) (m : Mangel) : String :=
+  let (stufe, text, norm, rs) := mangelText m
+  String.intercalate "\n"
+    [s!"[{i}] {text}",
+     s!"    Stufe:        {stufe}",
+     s!"    Norm:         {norm}",
+     s!"    Rechtssatz:   {rs}"]
+
+/-- Der Prüfbericht für Statuten `s` mit der Überschrift `titel`. -/
+def bericht (titel : String) (s : Statuten) : String :=
+  let ms := pruefe s
+  let ergebnis :=
+    if ms.isEmpty then "kein Mangel; die Statuten sind im Modell zulässig"
+    else s!"{maengelText ms.length}; die Statuten sind im Modell nicht zulässig"
+  let kopf :=
+    [s!"PRÜFBERICHT: {titel}",
+     s!"Gründer: {s.gruenderAnzahl}, Rechnungsjahr: {s.rechnungsjahrMonate} Monate.",
+     s!"Vollständigkeit (§ 3 Abs 2 VerG): {maengelText (vollstaendigkeitsMaengel s).length}; Rechtskonformität: {maengelText (rechtskonformitaetsMaengel s).length}.",
+     s!"Ergebnis: {ergebnis}."]
+  String.intercalate "\n" (kopf ++ [""] ++ (ms.zipIdx.map fun (m, i) => mangelBlock (i + 1) m ++ "\n") ++
+    ["Keine Rechtsauskunft. Die Wertungen (Name, Sitz, Zweck) sind Parameter der Datenstruktur."])
+
+/-! ## Der erfundene Entwurf mit Mängeln -/
+
+/-- **Der Entwurf mit Mängeln:** dieselben Statuten wie `wsdvStatuten`, aber ohne Bestimmung über die Auflösung, mit
+    Sitz in München, Gewinnausschüttung, Mitgliederversammlung alle sechs Jahre (Einberufung erst bei einem Viertel
+    der Mitglieder), einem Ein-Personen-Vorstand, dem Obmann als Rechnungsprüfer und der Mitgliederversammlung als
+    Schlichtungseinrichtung mit Ausschluss des Rechtswegs. -/
+def beispielEntwurf : Statuten :=
+  { wsdvStatuten with
+      sitz := some { ort := "München", imInland := false, tatsaechlicheHauptverwaltung := true }
+      zweck := some
+        { beschreibung := "Gewinnausschüttung an Mitglieder"
+          ideell := false
+          nichtAufGewinnBerechnet := false
+          vermoegenNurFuerZweck := false }
+      organe := some
+        { mitgliederversammlungIntervallJahre := 6
+          minderheitenQuorumZaehler := 1
+          minderheitenQuorumNenner := 4
+          leitungsorganPersonen := 1
+          leitungsorganNurNatuerlichePersonen := true
+          geschaeftsfuehrungUndVertretungKlar := true
+          aussenvertretungInhaltlichBeschraenkt := false
+          aufsichtsorgan := none
+          rechnungsprueferAnzahl := 2
+          rechnungsprueferUnabhaengig := false
+          rechnungsprueferDurchMitgliederversammlung := true }
+      schlichtung := some
+        { art := .mitgliederversammlung
+          beiderseitigesGehoer := true
+          schliesstRechtswegAus := true
+          echtesZpoSchiedsgericht := false
+          wartefristMonate := 6 }
+      aufloesungUndVermoegensverwertung := none }
+
+/-- Nur ein Fehler: Der Obmann bestellt die Schlichter allein (OGH RS0094154). -/
+def entwurfObmann : Statuten :=
+  { wsdvStatuten with
+      schlichtung := some
+        { art := .einseitigDurchObmann
+          beiderseitigesGehoer := true
+          schliesstRechtswegAus := false
+          echtesZpoSchiedsgericht := false
+          wartefristMonate := 6 } }
+
+/-- Der Entwurf mit Mängeln hat genau neun Mängel (einen der Vollständigkeit, acht der Rechtskonformität);
+    der Prüfbericht der Webseite zeigt sie. -/
+theorem beispiel_entwurf_neun_maengel :
+    (vollstaendigkeitsMaengel beispielEntwurf).length = 1 ∧
+    (rechtskonformitaetsMaengel beispielEntwurf).length = 8 ∧
+    (pruefe beispielEntwurf).length = 9 := by
+  decide
+
+/-- **Weitere Mängel der Rechtskonformität:** Ein Entwurf (nur als Wert, ohne Text) mit den elf Mängeln, die `beispielEntwurf`
+    nicht hat: ein Gründer, ein Rechnungsjahr von 13 Monaten, ein Name ohne Schluss auf den Zweck, juristische Personen im
+    Leitungsorgan, unklare Geschäftsführung, im Außenverhältnis beschränkte Vertretung, ein Aufsichtsorgan mit zwei Personen,
+    ein Rechnungsprüfer, nicht von der Mitgliederversammlung ausgewählt, Schlichtung ohne beiderseitiges Gehör und mit
+    Wartefrist von sieben Monaten. -/
+def entwurfWeitere : Statuten :=
+  { wsdvStatuten with
+      gruenderAnzahl := 1
+      rechnungsjahrMonate := 13
+      name := some
+        { text := "Verein"
+          laesstSchlussAufZweckZu := false
+          nichtIrrefuehrend := true
+          nichtVerwechselbar := true }
+      organe := some
+        { mitgliederversammlungIntervallJahre := 2
+          minderheitenQuorumZaehler := 1
+          minderheitenQuorumNenner := 10
+          leitungsorganPersonen := 3
+          leitungsorganNurNatuerlichePersonen := false
+          geschaeftsfuehrungUndVertretungKlar := false
+          aussenvertretungInhaltlichBeschraenkt := true
+          aufsichtsorgan := some
+            { personen := 2
+              nurNatuerlichePersonen := true
+              durchMitgliederversammlungBestellt := true
+              unabhaengigUndUnvereinbarGewahrt := true }
+          rechnungsprueferAnzahl := 1
+          rechnungsprueferUnabhaengig := true
+          rechnungsprueferDurchMitgliederversammlung := false }
+      schlichtung := some
+        { art := .paritaetischUndUnbefangen
+          beiderseitigesGehoer := false
+          schliesstRechtswegAus := false
+          echtesZpoSchiedsgericht := false
+          wartefristMonate := 7 } }
+
+/-- Ein leerer Entwurf (nur als Wert): kein einziger der elf Pflichtpunkte ist vorhanden. -/
+def entwurfLeer : Statuten :=
+  { wsdvStatuten with
+      name := none, sitz := none, zweck := none, taetigkeitenUndMittel := none, mitgliedschaft := none
+      rechteUndPflichten := none, organe := none, bestellungUndFunktionsdauer := none, beschlussfassung := none
+      schlichtung := none, aufloesungUndVermoegensverwertung := none }
+
+/-- Die weiteren Mängel von `entwurfWeitere` (alle elf Mängel der Rechtskonformität, die `beispielEntwurf` nicht hat) und die
+    elf fehlenden Pflichtpunkte von `entwurfLeer`; zusammen kommt jede Art von Mangel in einem der Berichte der Webseite vor. -/
+theorem entwuerfe_weitere_und_leer :
+    pruefe entwurfWeitere =
+      [.zuWenigeGruender, .rechnungsjahrUnzulaessig, .nameUnzulaessig, .leitungsorganKeineNatuerlichenPersonen,
+       .vertretungUnklar, .aussenvertretungUnzulaessigBeschraenkt, .aufsichtsorganFehlerhaft, .rechnungsprueferZuWenige,
+       .rechnungsprueferNichtDurchMV, .keinBeiderseitigesGehoer, .schlichtungsfristZuLang] ∧
+    pruefe entwurfLeer =
+      [.fehltPflichtinhalt .name, .fehltPflichtinhalt .sitz, .fehltPflichtinhalt .zweck,
+       .fehltPflichtinhalt .taetigkeitenUndMittel, .fehltPflichtinhalt .mitgliedschaft,
+       .fehltPflichtinhalt .rechteUndPflichten, .fehltPflichtinhalt .organe,
+       .fehltPflichtinhalt .bestellungUndFunktionsdauer, .fehltPflichtinhalt .beschlussfassung,
+       .fehltPflichtinhalt .schlichtung, .fehltPflichtinhalt .aufloesungUndVermoegensverwertung] := by
+  decide
+
+/-- Der Entwurf als Text, wie die Gründer ihn lesen. -/
+def formularText : String :=
+  String.intercalate "\n"
+    ["STATUTEN (erfundener Entwurf des „Wiener Schach- und Denksportvereins (WSDV)“)",
+     "Gründer: 4 Personen. Rechnungsjahr: Kalenderjahr.",
+     "§ 1 Name und Sitz: „Wiener Schach- und Denksportverein (WSDV)“, Sitz in München.",
+     "§ 2 Zweck: Der Verein schüttet Gewinne aus Turnieren an die Mitglieder aus.",
+     "§ 3 Tätigkeiten und Mittel: Turniere, Trainingsabende, Jugendkurse; Mitgliedsbeiträge, Spenden und Subventionen.",
+     "§ 4 Mitgliedschaft: Aufnahme durch Vorstandsbeschluss; Ende durch Tod, Austritt oder Ausschluss bei grober Pflichtverletzung.",
+     "§ 5 Rechte und Pflichten: Teilnahme und Stimmrecht; Beitragspflicht und Förderung der Vereinsinteressen.",
+     "§ 6 Organe: Die Generalversammlung tagt alle sechs Jahre; sie ist auf Verlangen eines Viertels der Mitglieder einzuberufen. Der Vorstand ist der Obmann allein. Rechnungsprüfer sind zwei Personen, darunter der Obmann.",
+     "§ 7 Bestellung: Vorstand und Rechnungsprüfer werden von der Generalversammlung auf zwei Jahre gewählt.",
+     "§ 8 Beschlüsse: einfache Mehrheit; Statutenänderung mit Zweidrittelmehrheit.",
+     "§ 9 Schlichtung: Die Generalversammlung entscheidet Streitigkeiten aus dem Vereinsverhältnis endgültig; der Rechtsweg ist ausgeschlossen."]
+
+#eval IO.println formularText
+#eval IO.println (bericht "Statuten-Entwurf mit Mängeln (beispielEntwurf)" beispielEntwurf)
+#eval IO.println (bericht "Statuten des WSDV (wsdvStatuten, zulässig)" wsdvStatuten)
+#eval IO.println (bericht "Nur die Schlichter bestimmt der Obmann (entwurfObmann)" entwurfObmann)
+#eval IO.println (bericht "Weitere Mängel der Rechtskonformität (entwurfWeitere)" entwurfWeitere)
+#eval IO.println (bericht "Ein leerer Entwurf (entwurfLeer)" entwurfLeer)
 
 end AustrianLawLean.Pruefungen.Vereinsstatuten

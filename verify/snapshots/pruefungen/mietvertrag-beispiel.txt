@@ -1,0 +1,94 @@
+PRÜFBERICHT: Mein Vertrag
+Abschluss: 1. 3. 2026. § 29 MRG in der Fassung des 5. MILG (ab 1. 1. 2026, § 49k Abs 4 MRG).
+Anwendungsbereich: Vollanwendungsbereich des MRG (§ 1 Abs 1 MRG).
+Parteien: Vermieterin Unternehmerin, Mieterin Verbraucherin (KSchG anwendbar).
+Ergebnis: 13 Befunde.
+
+[1] Klausel 3 (Vertragsdauer und Befristung): Das Kündigungsrecht der Mieterin ist über das zulässige Maß eingeschränkt.
+    Zahlen:       Vereinbart sind ein Kündigungsverzicht von 24 Monaten und eine Frist von 3 Monaten; zulässig sind höchstens 12 Monate Verzicht (die Mieterin kann nach Ablauf eines Jahres kündigen, § 29 Abs 2 MRG; die Auflösung tritt dann frühestens nach 16 Monaten ein, 8Ob79/22h) und eine Frist von höchstens 3 Monaten. Das Recht ist unverzichtbar und unbeschränkbar; eine Verschiebung des Termins, eine längere Frist oder Sanktionen sind unwirksam (RS0134890).
+    Norm:         § 29 Abs 2 MRG (NOR40273695)
+    Rechtssatz:   OGH RS0134890 (6Ob68/24d); OGH RS0134093 (8Ob79/22h)
+    Rechtsfolge:  Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[2] Klausel 4 (Kündigung durch die Vermieterin): Die Vermieterin behält sich ein Kündigungsrecht ohne wichtigen Grund vor.
+    Norm:         § 30 Abs 3 MRG (NOR40026135)
+    Rechtssatz:   OGH RS0070346 (8Ob636/92)
+    Rechtsfolge:  Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[3] Klausel 5 (Kaution): Die Kaution wird nicht fruchtbringend veranlagt.
+    Zahlen:       Die Kaution beträgt 2040,00 Euro.
+    Norm:         § 16b Abs 1 und 2 MRG (NOR40118719)
+    Rechtssatz:   OGH RS0133070 (6Ob234/19h)
+    Rechtsfolge:  Die Kaution ist fruchtbringend zu veranlagen und samt Zinsen zurückzustellen.
+    Frist:        keine im Gesetz genannt
+
+[4] Klausel 8 (Erhaltung der Therme): Die Erhaltung der mitvermieteten Therme ist auf die Mieterin überwälzt.
+    Norm:         § 3 Abs 2 Z 2a MRG (NOR40167127)
+    Rechtssatz:   OGH RS0069983 (5Ob72/87); OGH RS0134671 (5Ob51/23w); OGH RS0126571 (2Ob73/10i)
+    Rechtsfolge:  Was auf Grund der Klausel geleistet wurde, ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden. (§ 27 Abs 1 Z 1 und Abs 3 MRG, NOR40021888)
+    Frist:        Verjährung § 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0069983; zehn Jahre nach dem Wortlaut von Satz 3, Issue #109): 10 Jahre, ab der jeweiligen Zahlung; Ende (ohne Hemmung) am 1. 3. 2036, gerechnet für eine Zahlung am Abschlusstag
+
+[5] Klausel 7 (Betriebskosten): Es werden Kosten als Betriebskosten verrechnet, die nicht im Katalog des § 21 MRG stehen.
+    Zahlen:       Nicht im Katalog: Reparaturrücklage.
+    Norm:         § 21 Abs 1 MRG (NOR40008322)
+    Rechtssatz:   OGH RS0069690 (5Ob1/84); OGH RS0117358 (5Ob49/02w); OGH RS0034990 (5Ob111/99f)
+    Rechtsfolge:  Was auf Grund der Klausel geleistet wurde, ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden. (§ 27 Abs 3 MRG, NOR40021888)
+    Frist:        Verjährung § 27 Abs 3 Satz 3 MRG (§§ 15 bis 26; für Betriebskosten RS0034990): 3 Jahre, ab der jeweiligen Zahlung; Ende (ohne Hemmung) am 1. 3. 2029, gerechnet für eine Zahlung am Abschlusstag
+
+[6] Klausel 10 (Vertragserrichtungskosten): Die Mieterin soll die Kosten der Vertragserrichtung tragen.
+    Zahlen:       Verlangt werden 480,00 Euro.
+    Norm:         § 27 Abs 1 Z 1 MRG (NOR40021888)
+    Rechtssatz:   OGH RS0112440 (5Ob224/99y)
+    Rechtsfolge:  Was auf Grund der Klausel geleistet wurde, ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden. (§ 27 Abs 3 MRG, NOR40021888)
+    Frist:        Verjährung § 27 Abs 3 Satz 3 MRG für Leistungen nach Abs 1 (Z 1: RS0112440; zehn Jahre nach dem Wortlaut von Satz 3, Issue #109): 10 Jahre, ab der jeweiligen Zahlung; Ende (ohne Hemmung) am 1. 3. 2036, gerechnet für eine Zahlung am Abschlusstag
+
+[7] Klausel 11 (Zinsminderung): Die Mieterin verzichtet im Voraus auf die Zinsminderung.
+    Norm:         § 1096 Abs 1 Satz 3 ABGB (NOR12018825)
+    Rechtssatz:   OGH RS0119040 (5Ob60/04s)
+    Rechtsfolge:  Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[8] Klausel 9 (Ausmalen und Endrenovierung): Die Mieterin muss unabhängig vom Zustand ausmalen.
+    Zahlen:       Die Pflicht trifft die Mieterin bei Rückgabe, gleich in welchem Zustand die Wände sind.
+    Norm:         § 879 Abs 3 ABGB (NOR12018602)
+    Rechtssatz:   OGH RS0020760 (1Ob152/70); OGH RS0127698 (2Ob215/10x)
+    Rechtsfolge:  Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[9] Klausel 14 (Verständlichkeit der Formblattklauseln): Eine Formblattklausel ist unklar oder unverständlich (Wertung).
+    Norm:         § 6 Abs 3 KSchG (NOR40274264)
+    Rechtssatz:   OGH RS0122168 (10Ob67/06k)
+    Rechtsfolge:  Die Klausel ist unwirksam beziehungsweise nichtig; der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[10] Klausel 2 (Hauptmietzins): Der Abschlag von 25 vH für die Befristung wurde nicht beachtet.
+    Zahlen:       Vereinbart sind 600,00 Euro im Monat, zulässig sind bei Befristung höchstens 475,65 Euro; unwirksam ist der Mehrbetrag von 124,35 Euro im Monat.
+    Norm:         § 16 Abs 7 MRG (NOR40273694)
+    Rechtssatz:   OGH RS0112326 (5Ob187/99g); OGH RS0083814 (5Ob149/95); OGH RS0112180 (5Ob172/99a)
+    Rechtsfolge:  Die Zinsvereinbarung ist nur insoweit unwirksam, als sie den zulässigen Höchstbetrag übersteigt. (§ 16 Abs 8 MRG, NOR40273694)
+    Frist:        Geltendmachung § 16 Abs 8 Satz 2 und 3 MRG: 3 Jahre, ab Abschluss der Zinsvereinbarung (RS0112326); bei wirksamer Befristung endet die Frist frühestens sechs Monate nach Auflösung oder Umwandlung in einen unbefristeten Vertrag | Verjährung § 16 Abs 8 Satz 3 MRG, § 27 Abs 3 MRG: 10 Jahre, ab der jeweiligen Zahlung des Mehrbetrags (RS0034454); Ende (ohne Hemmung) am 1. 3. 2036, gerechnet für eine Zahlung am Abschlusstag
+
+[11] Klausel 6 (Wertsicherung): Die Wertsicherung erhöht, senkt aber nicht.
+    Zahlen:       Eine Klausel, die nur Erhöhungen vorsieht, ist im Verbrauchergeschäft nach dem Wortlaut des § 6 Abs 1 Z 5 KSchG nicht verbindlich (ein Rechtssatz zur Wertsicherung im Mietvertrag wurde nicht gefunden; Lesart). Daneben steht der Befund zum Mieten-Wertsicherungsgesetz: Ob dieses die Klausel auf das gesetzliche Modell begrenzt oder § 6 Abs 1 Z 5 KSchG sie ganz verdrängt, ist nicht entschieden.
+    Norm:         § 6 Abs 1 Z 5 KSchG (NOR40274264)
+    Rechtssatz:   OGH RS0117365 (5Ob266/02g); OGH RS0121395 (2Ob142/06f); OGH RS0115215 (4Ob28/01y); OGH RS0132652 (6Ob226/18f)
+    Rechtsfolge:  Die Klausel ist für die Verbraucherin nicht verbindlich (§ 6 Abs 1 KSchG); der übrige Vertrag bleibt.
+    Frist:        keine im Gesetz genannt
+
+[12] Klausel 6 (Wertsicherung): Die Wertsicherung weicht zum Nachteil der Mieterin vom gesetzlichen Modell ab.
+    Zahlen:       Erhöhungen können nur am 1. April und nur im Umfang des § 1 Abs 2 und 3 MieWeG eintreten (§ 1 Abs 4 MieWeG; nach den Erläuterungen, 269 BlgNR 28. GP, wird eine Vergleichsrechnung angestellt wie bei § 16 Abs 9 MRG).
+    Norm:         § 1 Abs 4 MieWeG (NOR40274266)
+    Rechtssatz:   keiner gelesen
+    Rechtsfolge:  Die Erhöhung wird auf das Modell des Mieten-Wertsicherungsgesetzes begrenzt.
+    Frist:        keine im Gesetz genannt
+
+[13] Klausel 12 (Leistungen an Vormieterin oder Vermieterin): Die Mieterin soll eine verbotene Leistung erbringen.
+    Zahlen:       Verboten ist eine Leistung von 2400,00 Euro (der Teil ohne gleichwertige Gegenleistung); er ist samt gesetzlichen Zinsen rückforderbar.
+    Norm:         § 27 Abs 1 MRG (NOR40021888)
+    Rechtssatz:   OGH RS0069778 (4Ob567/87); OGH RS0067488 (6Ob502/85)
+    Rechtsfolge:  Was auf Grund der Klausel geleistet wurde, ist samt gesetzlichen Zinsen rückforderbar; auf die Rückforderung kann nicht im Voraus verzichtet werden. (§ 27 Abs 3 MRG, NOR40021888)
+    Frist:        Verjährung § 27 Abs 3 Satz 3 MRG (Leistungen nach Abs 1): 10 Jahre, ab der jeweiligen Zahlung; Ende (ohne Hemmung) am 1. 3. 2036, gerechnet für eine Zahlung am Abschlusstag
+
+Keine Rechtsauskunft. Die Wertungen (Transparenz, Gröblichkeit) sind Parameter des Prüfers.
