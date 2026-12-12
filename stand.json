@@ -6118,6 +6118,17 @@
       "kurz": "ASVG",
       "gesetzesnummer": "10008147",
       "art": "§",
+      "nummer": "292",
+      "dokumentnummer": "NOR40270819",
+      "dateien": [
+        "AustrianLawLean/StbG/Lebensunterhalt.lean"
+      ],
+      "notiz": "nur Abs 3 Satz 2 mit Anm. 1 (Wert der vollen freien Station) zitiert"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
       "nummer": "293",
       "dokumentnummer": "NOR40270820",
       "dateien": [
@@ -7693,6 +7704,17 @@
       "kurz": "MeldeG",
       "gesetzesnummer": "10005799",
       "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40231598",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert, Abs 4 nicht modelliert"
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40257117",
       "dateien": [
@@ -7708,6 +7730,17 @@
       "dateien": [
         "AustrianLawLean/MeldeG/Meldepflicht.lean"
       ]
+    },
+    {
+      "kurz": "MeldeG",
+      "gesetzesnummer": "10005799",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40247580",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 und 3 zitiert (Abs 3 gekürzt)"
     },
     {
       "kurz": "MeldeG",
@@ -20865,6 +20898,17 @@
       "dateien": [
         "AustrianLawLean/KFG/Mietfahrzeug.lean",
         "AustrianLawLean/Faelle/Mietwagenurlaub.lean"
+      ]
+    },
+    {
+      "kurz": "KFG 1967",
+      "gesetzesnummer": "10011384",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12157774",
+      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
       ]
     },
     {
@@ -50445,17 +50489,6 @@
         "AustrianLawLean/GSchG/Berufung.lean"
       ],
       "notiz": "nur Abs 1 Z 1 bis 3 zitiert"
-    },
-    {
-      "kurz": "KFG 1967",
-      "gesetzesnummer": "10011384",
-      "art": "§",
-      "nummer": "36",
-      "dokumentnummer": "NOR12157774",
-      "notiz": "Nur lit e (Begutachtungsplakette) zitiert.",
-      "dateien": [
-        "AustrianLawLean/KFG/Begutachtung.lean"
-      ]
     }
   ],
   "judikatur": [
@@ -51537,6 +51570,14 @@
     {
       "gesichtet": [],
       "norm": "MeldeG 1991 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MeldeG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MeldeG 1991 §2",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/MeldeG/Meldepflicht.lean"
@@ -54340,6 +54381,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/KFG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KFG 1967 §57a Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KFG/Begutachtung.lean"
       ]
     },
     {
@@ -60410,6 +60459,14 @@
     },
     {
       "gesichtet": [],
+      "norm": "FSG 1997 §7 Abs3 Z3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StVO/Geschwindigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
       "norm": "FSG-GV 1997 §2",
       "gericht": "Vwgh",
       "dateien": [
@@ -61889,22 +61946,6 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/GSchG/Berufung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "FSG 1997 §7 Abs3 Z3",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/StVO/Geschwindigkeit.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "KFG 1967 §57a Abs3",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/KFG/Begutachtung.lean"
       ]
     }
   ],

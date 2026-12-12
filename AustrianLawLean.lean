@@ -239,9 +239,11 @@ import AustrianLawLean.DSGVO.Betroffenenrechte
 import AustrianLawLean.Faelle.Einbuergerung
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.MeldeG.Meldepflicht
+import AustrianLawLean.Fragen.Meldepflicht
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.ABGB.Gesellschaft
 import AustrianLawLean.AktG.Grundzuege
 import AustrianLawLean.Faelle.Kommanditgesellschaft
