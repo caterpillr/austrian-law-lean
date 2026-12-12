@@ -59,7 +59,8 @@ open BPGG.Pflegegeld BPGG.Einstufung in
     dazugezählt, sodass ich über 180 Stunden und damit auf Stufe 5 komme?
     **Antwort:** Nein. Blinde Personen haben mindestens Stufe 4 (§ 4a Abs 5 BPGG). Ergibt die Beurteilung nach
     § 4 eine höhere Stufe, gebührt diese (§ 4a Abs 7); eine Addition der Stunden zur Mindesteinstufung ist
-    nach dem OGH nicht zulässig (RS0113680). 150 Stunden ergeben nach § 4 Stufe 3 (Stufe 5 verlangt mehr als
+    nach den Gesetzesmaterialien, die der OGH in RS0113680 wiedergibt, nicht zulässig; mehr als Stufe 4 gibt es nur
+    mit mehr als 180 Stunden und den weiteren Merkmalen der Stufen 5 bis 7 (RS0113661, zum Wiener Recht). 150 Stunden ergeben nach § 4 Stufe 3 (Stufe 5 verlangt mehr als
     180 Stunden), es bleibt also bei Stufe 4; die verbotene Addition hätte Stufe 5 ergeben. -/
 theorem frage_blind_keine_addition :
     einstufen (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true }
@@ -80,7 +81,7 @@ theorem frage_blindes_kleinkind :
 open BPGG.Anpassung in
 /-- **Frage:** Das Pflegegeld der Stufe 3 beträgt 2026 monatlich 592,60 Euro. Steigt es 2027 auf mehr als
     610 Euro?
-    **Antwort:** Ja, nach der Rechnung des § 5 Abs 2 BPGG: 592,60 Euro mal dem Anpassungsfaktor 1,034 für
+    **Antwort:** Ja, nach der Rechnung des § 5 Abs 2 BPGG voraussichtlich (festgestellt ist der Betrag noch nicht): 592,60 Euro mal dem Anpassungsfaktor 1,034 für
     2027 (BGBl. II Nr. 308/2026), auf volle 10 Cent gerundet (§ 18 Abs 4), ergibt 612,70 Euro. Festgestellt
     wird der Betrag erst durch die Verordnung nach § 5 Abs 3, die am 10. Dezember 2026 noch nicht
     kundgemacht war. -/

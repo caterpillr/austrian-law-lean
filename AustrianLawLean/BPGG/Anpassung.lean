@@ -46,7 +46,7 @@ Rundung des § 18 Abs 4 ist damit keine Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Die Verordnungen rechnen nach dem Gesetz (`regel_trifft_verordnungen`):** Alle 49 Beträge, die die
+* **Die festgestellten Beträge folgen der Rechnung des Gesetzes (`regel_trifft_verordnungen`):** Alle 49 Beträge, die die
   Anmerkungen zu § 5 Abs 1 für 2020 bis 2026 nennen (sieben Stufen, sieben Jahre), ergeben sich genau aus
   den Grundbeträgen des § 5 Abs 1, den sieben Anpassungsfaktoren und der Rundung des § 18 Abs 4, Jahr für
   Jahr vom gerundeten Vorjahresbetrag aus. Die Beträge 2026 sind dieselben wie in `Pflegegeld.betraege2026`
@@ -303,5 +303,31 @@ theorem betraege2027_nach_regel :
 
 /-- Für 2028 gibt es im Modell keinen Faktor: Die Rechnung liefert `none`, keinen hochgerechneten Wert. -/
 theorem kein_faktor_2028 : faktor 2028 = none ∧ nachRegel 9 = none := by decide
+
+/-! ## Die allgemeinen Sätze, angewandt auf die Beträge -/
+
+/-- **Beispiele zu `runden10_abstand` und `runden10_mono`:** 191,975 Euro (Stufe 1, 2024, in Tausendstelcent) werden
+    192,00 Euro, höchstens 5 Cent entfernt; ein größerer genauer Wert (192,00 Euro) gibt keinen kleineren Betrag. -/
+example :
+    (1000 * runden10 19197500 ≤ 19197500 + 5000 ∧ 19197500 < 1000 * runden10 19197500 + 5000) ∧
+    runden10 19197500 ≤ runden10 19200000 :=
+  ⟨runden10_abstand _, runden10_mono (by decide)⟩
+
+/-- **Beispiele zu `anpassen_mono_faktor`, `anpassen_sinkt_nicht` und `anpassen_erhaelt_abstand`:** Stufe 3 für 2026
+    (592,60 Euro) gibt mit 1,027 nicht mehr als mit 1,034 und sinkt mit 1,034 nicht; Stufe 1 und 2 für 2026 (206,20 und
+    380,30 Euro) bleiben mit 1,034 mindestens 10 Cent auseinander. -/
+example :
+    anpassen 1027 betraege2026.s3 ≤ anpassen 1034 betraege2026.s3 ∧
+    10 * 5926 ≤ anpassen 1034 (10 * 5926) ∧
+    anpassen 1034 betraege2026.s1 + 10 ≤ anpassen 1034 betraege2026.s2 :=
+  ⟨anpassen_mono_faktor _ (by decide), anpassen_sinkt_nicht _ (by decide), anpassen_erhaelt_abstand (by decide) (by decide)⟩
+
+/-- **Beispiele zu `treppe_anpassen` und `treppe_jahre`:** Die Beträge 2026 mit dem Faktor 2027 und die Grundbeträge des § 5
+    Abs 1 mit den sieben Faktoren 2020 bis 2026 bleiben eine Treppe. -/
+example :
+    Treppe (anpassenBetraege 1034 betraege2026) ∧
+    Treppe (anpassenJahre grundbetraege [1018, 1015, 1018, 1058, 1097, 1046, 1027]) :=
+  ⟨treppe_anpassen (by decide) treppe_grundbetraege.2,
+    treppe_jahre _ (by decide) _ treppe_grundbetraege.1⟩
 
 end AustrianLawLean.BPGG.Anpassung

@@ -1,5 +1,6 @@
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Pflegegeld: Hilfe, Erschwerniszuschlag und Mindesteinstufung (§§ 4, 4a BPGG, EinstV)
@@ -87,8 +88,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-OGH, Abfragen `ris.py judikatur "BPGG §4a" --gericht Justiz` (13 Treffer, zehn gelesen),
-`ris.py judikatur "BPGG §4 Abs4" --gericht Justiz` (sieben Treffer, alle gelesen),
+OGH, Abfragen `ris.py judikatur "BPGG §4a" --gericht Justiz` (13 Treffer, zehn gelesen; dazu `"BPGG §4a Abs5"`),
+`ris.py judikatur "BPGG §4 Abs4" --gericht Justiz` (sieben Treffer, alle gelesen; sie betreffen den früheren § 4 Abs 4 und die
+Fixwerte der Hilfe, keiner den geltenden Abs 4: zum Zuschlag für Kinder nach Abs 3 und 4 ist keine Rechtsprechung gefunden),
 `ris.py judikatur "BPGG §4" --suchworte "Erschwerniszuschlag" --gericht Justiz` (zwei Treffer) und
 `ris.py judikatur "EinstV §1 Abs6" --gericht Justiz` (keine Treffer).
 
@@ -96,13 +98,25 @@ OGH, Abfragen `ris.py judikatur "BPGG §4a" --gericht Justiz` (13 Treffer, zehn 
   „schließen somit - sowie nach der bisherigen Rechtslage - nicht aus, dass aufgrund der funktionsbezogenen
   Beurteilung ein höheres Pflegegeld zu leisten ist“; nach den Materialien ist „eine Addition der bei dieser
   funktionellen Beurteilung ermittelten Stundenwerte mit den der Mindesteinstufung zugrunde liegenden
-  Zeitwerten nicht zulässig“. Rechtsprechungssatz `keine_addition`: Es gilt die höhere der beiden Stufen,
+  Zeitwerten nicht zulässig“. Der Rechtssatz nennt als Normen „BPGG §4a“ und „BPGG §4a idF BGBl I 1998/111“
+  (Entscheidungen 2000 bis 2006); das Verbot der Addition gibt er als Inhalt der Gesetzesmaterialien wieder. Das Modell überträgt ihn auf die
+  geltende Fassung, deren Abs 7 denselben Kern trägt (Lesart). Rechtsprechungssatz `keine_addition`: Es gilt die höhere der beiden Stufen,
   nicht die Summe; der Satz vergleicht mit einer Gegenprobe (`additionGegenprobe`), die addiert.
+* **RS0113661** (OGH, 10 ObS 61/00v, 10 ObS 185/00d, ECLI:AT:OGH0002:2000:RS0113661; Normen BPGG § 4a Abs 5 und WrEinstV,
+  ergangen zum Wiener Pflegegeldgesetz): „Einem Blinden gebührt nur dann ein höheres Pflegegeld als das der Stufe 4, wenn bei ihm
+  aufgrund funktionsbezogener Beurteilung ein Pflegebedarf im Sinne der §§ 1 ff WrEinstV von durchschnittlich mehr als 180 Stunden
+  monatlich besteht und auch die für eine Einstufung in die Pflegegeldstufen 5 bis 7 gemäß § 4 WPGG jeweils vorgesehenen weiteren
+  Voraussetzungen erfüllt sind.“ Er stützt, übertragen auf das BPGG, `keine_addition` (150 Stunden bleiben Stufe 4) und
+  `hoehere_einstufung_gebuehrt` (190 Stunden mit außergewöhnlichem Pflegeaufwand: Stufe 5).
 * **RS0113004** (OGH, 10 ObS 121/99p, zuletzt 10 ObS 45/26d vom 30. Juni 2026,
   ECLI:AT:OGH0002:1999:RS0113004; Normen unter anderem BPGG § 4a Abs 4 bis 6): „Bei Kindern vor der
   Vollendung des dritten Lebensjahres - sowohl nach den Bestimmungen des BPGG wie auch nach denen des
   WPGG - kommt es immer nur auf die Feststellung des konkreten Pflegebedarfes an, nicht aber auf eine
-  sogleich zur Einstufung führende Diagnose.“ Rechtsprechungssatz `kind_unter_drei` (siehe Spannungen).
+  sogleich zur Einstufung führende Diagnose. Eine verfassungskonforme Auslegung kann nur zu dem Ergebnis
+  führen, dass eine diagnosebezogene Einstufung sowohl nach § 7 WrEinstV als auch nach § 4a Abs 4 bis 6 WPGG
+  jedenfalls die Vollendung des dritten Lebensjahres des Kindes voraussetzt.“ Der zweite Satz nennt das WPGG;
+  der Rechtssatz ist aber auch zu BPGG § 4a Abs 4 bis 6 indiziert, und sein erster Satz gilt „sowohl nach den
+  Bestimmungen des BPGG wie auch nach denen des WPGG“. Rechtsprechungssatz `kind_unter_drei` (siehe Spannungen).
 * **RS0126109** (OGH, 10 ObS 99/10x, zuletzt 10 ObS 70/26f, ECLI:AT:OGH0002:2010:RS0126109): „Die in § 4
   Abs 6 BPGG aufgezählten Verhaltensstörungen müssen im Ergebnis (und nicht jede einzelne für sich) eine
   ‚schwere Verhaltensstörung‘ zur Folge haben.“ Deshalb ist die Voraussetzung des Zuschlags ab 15 eine
@@ -150,8 +164,8 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
   schwerer Verhaltensstörung geben 50 Stunden Hilfe und 45 Stunden Zuschlag Stufe 1, eine blinde Person hat
   ohne jede Betreuung Stufe 4 (`hilfe_mit_zuschlag_oder_mindeststufe`).
 * **Der Zuschlag hängt am Alter (`zuschlag_alter_grenzen`):** 50 Stunden bis zum siebenten Geburtstag, 75
-  Stunden bis zum fünfzehnten, ab dann 45 Stunden, je unter anderen Voraussetzungen. Er hebt die Stufe nie
-  ab (`zuschlag_senkt_nie`). Bei einer schweren Verhaltensstörung (Wertung bejaht) wird aus 80 Stunden
+  Stunden bis zum fünfzehnten, ab dann 45 Stunden, je unter anderen Voraussetzungen. Er senkt die Stufe nie
+  (`zuschlag_senkt_nie`). Bei einer schweren Verhaltensstörung (Wertung bejaht) wird aus 80 Stunden
   Grundbedarf mit 45 Stunden Zuschlag Stufe 3 statt Stufe 1 (`zuschlag_demenz`).
 * **Der 15. Geburtstag kann die Stufe senken (`fuenfzehnter_geburtstag`, Anwendung):** Bei gleichem
   Grundbedarf von 100 Stunden ergibt der Kinderzuschlag mit 14 Jahren Stufe 4 (175 Stunden), mit 15 Jahren
@@ -164,7 +178,7 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
   Stunden mit außergewöhnlichem Aufwand, also Stufe 5. Ergibt § 4 selbst mehr, gilt das
   (`hoehere_einstufung_gebuehrt`, § 4a Abs 7). Allgemein liegt die Einstufung bei voraussichtlich
   sechsmonatigem Pflegebedarf nie unter § 4 (mit Zuschlag) und nie unter der Mindeststufe
-  (`nie_unter_paragraph4_und_mindeststufe`; ohne die sechs Monate gibt es nach Annahme 5 keine Stufe,
+  (`nie_unter_paragraph4_und_mindeststufe`, ausgewiesen: folgt aus der Definition; ohne die sechs Monate gibt es nach Annahme 5 keine Stufe,
   `ohne_sechs_monate_keine_stufe`), und ohne Befund nach § 4a ist sie genau die Stufe nach § 4 mit
   Erschwerniszuschlag, berechnet mit `Pflegegeld.stufe` (`ohne_befund_wie_paragraph4`).
 * **Wer blind ist, ist auch hochgradig sehbehindert (`blind_dann_sehbehindert`):** Jede der vier
@@ -175,22 +189,32 @@ Kind von zwei Jahren: `mindestWortlaut` ergibt Stufe 4, `mindestAus` keine Minde
   6/60, 0,3 = 6/20, 1,0 = 6/6). In Abs 5 nicht: 1/60 ist kleiner als 0,02, 2/60 größer als 0,03, 4/60 größer
   als 0,06. Ein Visus von 1/55 ohne Gesichtsfeldeinschränkung ist nach der Dezimalzahl blind, nach dem
   Bruch nicht; ein Visus von 2/60 mit Quadrantenanopsie umgekehrt. Das Modell folgt der Dezimalzahl
-  (**Lesart**; keine Rechtsprechung dazu gefunden).
+  (**Lesart**; keine Rechtsprechung dazu gefunden). Im Streifen zwischen beiden Zahlen gibt `einstufen` deshalb
+  eine feste Stufe, die an der Lesart hängt: 2/60 mit Quadrantenanopsie ergibt im Modell Stufe 3, nach dem Bruch Stufe 4
+  (`blind_lesart_am_ergebnis`).
 * **Was bei offener Wertung feststeht (`im_bereich`, `fest_bleibt`):** Bleiben die Wertungen offen
   (Verhaltensstörung, Rollstuhl, obere Extremitäten), gibt `einstufen` die niedrigste und die höchste
   mögliche Stufe an; jede Entscheidung der Wertungen landet dazwischen, und eine feste Stufe bleibt fest.
   Beispiel: 80 Stunden und offene Verhaltensstörung ergeben Stufe 1 bis 3, 200 Stunden ohne Merkmal der
-  Stufen 5 bis 7 aber fest Stufe 4 (`offen_beispiele`).
+  Stufen 5 bis 7 aber fest Stufe 4 (`offen_beispiele`). In der Sprache von `Grundlagen.WertungSchnittstelle`: Die Einstufung
+  ist monoton und exakt in den drei Wertungen (`einstufen_monoton`, `einstufen_exakt`), offen also genau dann, wenn zwei
+  Entscheidungen der Wertungen verschiedene Stufen ergeben.
 
 **Annahmen:** (1) Der Grundbedarf (`Fall.bedarf`) ist das Ergebnis der Begutachtung nach § 4 und den
 Einstufungsverordnungen ohne Erschwerniszuschlag, in Minuten je Monat, bei Kindern schon nach Abzug des
 natürlichen Pflegebedarfs; die Merkmale der Stufen 5 bis 7 stehen dort (siehe `Pflegegeld.Pflegebedarf`).
 (2) Das Alter ist in vollendeten Lebensjahren am maßgeblichen Tag angegeben. (3) Die Zahl der schweren,
 voneinander unabhängigen Funktionseinschränkungen (§ 4 Abs 4) ist eine Eingabe; ob eine Einschränkung
-„schwer“ ist, wertet die Begutachtung. (4) Der Visus ist ein Bruch (Zähler durch Nenner, Nenner nicht null).
+„schwer“ ist, wertet die Begutachtung; den Zuschlag gibt es genau dann, wenn es mindestens zwei sind (Lesart des „wenn“ in
+§ 4 Abs 4; Rechtsprechung dazu nicht gefunden). (4) Der Visus ist ein Bruch (Zähler durch Nenner, Nenner nicht null).
 (5) **Lesart:** § 4a ersetzt das Ausmaß des Pflegebedarfs, nicht die übrigen Voraussetzungen; ohne
 voraussichtlich sechsmonatigen Pflegebedarf (§ 4 Abs 1) gibt auch § 4a keine Stufe. (6) **Lesart:** Für die
-Blindheit gilt die Dezimalzahl, nicht der Bruch in Klammern.
+Blindheit gilt die Dezimalzahl, nicht der Bruch in Klammern. (7) **Vereinfachung:** Die schwere geistige oder psychische
+Behinderung (§ 4 Abs 5) und die schwere Verhaltensstörung (§ 4 Abs 6, RS0126109) stehen in einer einzigen Wertung
+(`Fall.verhaltensstoerung`). (8) **Stichtag ab 1. Jänner 2023:** Der Zeitwert von 45 Stunden gilt seit diesem Tag (§ 9 Abs 5
+EinstV: „§ 1 Abs. 6 in der Fassung der Verordnung BGBl. II Nr. 426/2022 tritt mit 1. Jänner 2023 in Kraft.“, `NOR40253941`);
+für frühere Stichtage rechnet das Modell nicht. (9) Inkontinenz und Taubheit (§ 4a Abs 2 und 6) sind Feststellungen des
+Gutachtens, keine Wertungen des Modells.
 
 ## Nicht modelliert
 
@@ -290,7 +314,7 @@ structure Mindestbefund where
       eigenständigen Lebensführung überwiegend auf den selbständigen Gebrauch eines Rollstuhls angewiesen
       (RS0115589). Wertung, ohne Voreinstellung. Das Mindestalter steht in `Fall.alter`. -/
   rollstuhl : Wertung
-  /-- § 4a Abs 2: Stuhl- oder Harninkontinenz bzw. Blasen- oder Mastdarmlähmung. -/
+  /-- § 4a Abs 2: Stuhl- oder Harninkontinenz bzw. Blasen- oder Mastdarmlähmung (Feststellung des Gutachtens). -/
   inkontinenz : Bool
   /-- § 4a Abs 3: deutlicher Ausfall von Funktionen der oberen Extremitäten (RS0107432 zu § 8 Z 3 EinstV alter Fassung, RS0126397 für die Gegenrichtung). Wertung; zählt nur
       zusammen mit Abs 1. -/
@@ -300,7 +324,7 @@ structure Mindestbefund where
   /-- § 4a Abs 4 und 5: Gesichtsfeld. -/
   gesichtsfeld : Gesichtsfeld
   /-- § 4a Abs 6: Hörvermögen so hochgradig eingeschränkt, dass eine verbale und akustische Kommunikation
-      mit der Umwelt nicht möglich ist. -/
+      mit der Umwelt nicht möglich ist (Feststellung des Gutachtens, Annahme 9). -/
   taub : Bool
   deriving DecidableEq, Repr
 
@@ -377,10 +401,18 @@ def blindBruch (v : Visus) : Gesichtsfeld → Bool
 def rollstuhlNr (alter : Nat) (inkontinenz r u : Bool) : Nat :=
   if 14 ≤ alter ∧ r = true then (if u = true then 5 else if inkontinenz = true then 4 else 3) else 0
 
-/-- § 4a Abs 4 bis 6 nach dem Wortlaut: taubblind 5, blind 4, hochgradig sehbehindert 3, sonst 0. -/
+/-- § 4a Abs 4 bis 6 nach dem Wortlaut: taubblind 5, blind 4, hochgradig sehbehindert 3, sonst 0. Die Blindheit in der
+    **Lesart** der Dezimalzahl (`blind`, Annahme 6); mit dem Bruch rechnet `sehNrBruch`. -/
 def sehNr (b : Mindestbefund) : Nat :=
   if blind b.visus b.gesichtsfeld = true ∧ b.taub = true then 5
   else if blind b.visus b.gesichtsfeld = true then 4
+  else if sehbehindert b.visus b.gesichtsfeld = true then 3
+  else 0
+
+/-- § 4a Abs 4 bis 6 wie `sehNr`, aber die Blindheit mit den Brüchen in Klammern (`blindBruch`), zum Vergleich. -/
+def sehNrBruch (b : Mindestbefund) : Nat :=
+  if blindBruch b.visus b.gesichtsfeld = true ∧ b.taub = true then 5
+  else if blindBruch b.visus b.gesichtsfeld = true then 4
   else if sehbehindert b.visus b.gesichtsfeld = true then 3
   else 0
 
@@ -417,7 +449,9 @@ inductive Ergebnis where
   | offen (mindestens hoechstens : Stufe)
   deriving DecidableEq, Repr
 
-/-- Die Einstufung nach §§ 4 und 4a BPGG mit Erschwerniszuschlag und Mindesteinstufung. -/
+/-- Die Einstufung nach §§ 4 und 4a BPGG mit Erschwerniszuschlag und Mindesteinstufung. Die Blindheit in der **Lesart** der
+    Dezimalzahl (Annahme 6): Im Streifen, in dem Dezimalzahl und Bruch verschieden ausgehen, hängt die feste Stufe an ihr
+    (`blind_lesart_am_ergebnis`). -/
 def einstufen (f : Fall) : Ergebnis :=
   if gesamtNr f false = gesamtNr f true then .fest (ausNr (gesamtNr f false))
   else .offen (ausNr (gesamtNr f false)) (ausNr (gesamtNr f true))
@@ -435,7 +469,7 @@ theorem zuschlag_alter_grenzen :
     zuschlagStunden 6 = 50 ∧ zuschlagStunden 7 = 75 ∧ zuschlagStunden 14 = 75 ∧ zuschlagStunden 15 = 45 := by
   decide
 
-/-- Hilfssatz: Der Zuschlag hebt die Stufe nach § 4 nie ab. -/
+/-- Hilfssatz: Der Zuschlag senkt die Stufe nach § 4 nie. -/
 private theorem mitZuschlag_mono (f : Fall) {z z' : Bool} (h : z = true → z' = true) :
     (stufe (mitZuschlag f z)).nr ≤ (stufe (mitZuschlag f z')).nr := by
   cases z <;> cases z'
@@ -499,8 +533,9 @@ def blinderBefund : Mindestbefund := { keinBefund with visus := ⟨1, 60⟩ }
 /-- Taubblind: blind wie `blinderBefund`, dazu ohne verbale und akustische Kommunikation. -/
 def taubblinderBefund : Mindestbefund := { blinderBefund with taub := true }
 
-/-- **Gegenprobe, nicht Recht** (RS0113680 verbietet sie): Die Stundenwerte nach § 4 werden zu einem
-    Zeitwert der Mindeststufe addiert, hier dem kleinsten, der die Stufe trägt (Stufe 3: 120 Stunden und
+/-- **Gegenprobe, nicht Recht** (die Materialien, die RS0113680 wiedergibt, verbieten sie): Die Stundenwerte nach § 4 werden zu einem
+    Zeitwert der Mindeststufe addiert, hier dem kleinsten, der die Stufe trägt (welche Zeitwerte die Materialien meinen, ist nicht
+    gelesen; für das Beispiel in `keine_addition` genügt jeder Zeitwert über 30 Stunden) (Stufe 3: 120 Stunden und
     eine Minute, Stufe 4: 160 Stunden und eine Minute, Stufe 5: 180 Stunden und eine Minute). -/
 def additionGegenprobe (p : Pflegebedarf) (mindeststufe : Nat) : Stufe :=
   let zeitwert := match mindeststufe with
@@ -582,10 +617,32 @@ theorem kind_unter_drei :
     mindestWortlaut 3 blinderBefund false false = 4 ∧ mindestAus 3 blinderBefund false false = 4 := by
   decide
 
+/-- **Die Lesart der Blindheit am Ergebnis (Annahme 6):** Visus 2/60 mit Quadrantenanopsie, 50 Jahre, 20 Stunden Pflegebedarf:
+    im Modell (Dezimalzahl 0,03) hochgradig sehbehindert, fest Stufe 3; nach dem Bruch (2/60) blind, Mindeststufe 4. Visus 1/55 ohne
+    Gesichtsfeldeinschränkung umgekehrt: im Modell Stufe 4, nach dem Bruch Mindeststufe 3. -/
+theorem blind_lesart_am_ergebnis :
+    einstufen (erwachsen { minutenMonat := stunden 20 } { keinBefund with visus := ⟨2, 60⟩, gesichtsfeld := .quadrantenanopsie })
+      = .fest .s3 ∧
+    sehNrBruch { keinBefund with visus := ⟨2, 60⟩, gesichtsfeld := .quadrantenanopsie } = 4 ∧
+    einstufen (erwachsen { minutenMonat := stunden 20 } { keinBefund with visus := ⟨1, 55⟩ }) = .fest .s4 ∧
+    sehNrBruch { keinBefund with visus := ⟨1, 55⟩ } = 3 := by
+  decide
+
+/-- **Jeder Ausgang der Mindeststufe:** hochgradig sehbehindert (Visus 1/20 = 0,05, ohne Gesichtsfeldeinschränkung) gibt bei
+    10 Stunden fest Stufe 3; Rollstuhl mit deutlichem Ausfall der oberen Extremitäten und zugleich blind gibt Stufe 5 (die höhere
+    aus 5 und 4, nicht die Summe); ein taubblindes Kind von zwei Jahren hat keine Mindeststufe (RS0113004), mit drei Jahren Stufe 5. -/
+theorem mindeststufe_ausgaenge :
+    einstufen (erwachsen { minutenMonat := stunden 10 } { keinBefund with visus := ⟨1, 20⟩ }) = .fest .s3 ∧
+    einstufen (erwachsen { minutenMonat := stunden 10 }
+      { blinderBefund with rollstuhl := .ja, obereExtremitaeten := .ja }) = .fest .s5 ∧
+    mindestAus 2 taubblinderBefund false false = 0 ∧ mindestAus 3 taubblinderBefund false false = 5 := by
+  decide
+
 /-! ## Allgemeine Sätze zur Einstufung -/
 
-/-- Befund: Die Einstufung liegt nie unter der Stufe nach § 4 (mit Zuschlag) und nie unter der Mindeststufe,
-    für jeden Fall mit voraussichtlich sechsmonatigem Pflegebedarf und jede Entscheidung der Wertungen. -/
+/-- Ausgewiesen: Die Einstufung liegt nie unter der Stufe nach § 4 (mit Zuschlag) und nie unter der Mindeststufe,
+    für jeden Fall mit voraussichtlich sechsmonatigem Pflegebedarf und jede Entscheidung der Wertungen. Der Satz entfaltet nur
+    die Definition `nrAus` (das Maximum); die Rechtsaussage steht in § 4a Abs 7 (zitiert im Kopf). -/
 theorem nie_unter_paragraph4_und_mindeststufe (f : Fall) (z r u : Bool)
     (h : f.bedarf.dauertSechsMonate = true) :
     (stufe (mitZuschlag f z)).nr ≤ nrAus f z r u ∧ mindestAus f.alter f.befund r u ≤ nrAus f z r u := by
@@ -709,5 +766,213 @@ theorem zuschlag_minuten_genau :
     (mitZuschlag (jugendFall 14 .nein) true).minutenMonat = stunden 175 ∧
     (mitZuschlag (demenzFall .ja) true).minutenMonat = stunden 125 := by
   decide
+
+/-! ## Die allgemeinen Sätze, angewandt auf Fälle -/
+
+/-- **Beispiele zu `hilfe_hoechstens_50` und `nur_hilfe_keine_stufe`:** Hilfe bei Herbeischaffung und Wäsche zählt 20
+    Stunden und gibt keine Stufe; Hilfe bei allen fünf Verrichtungen zählt höchstens 50 Stunden. -/
+example :
+    hilfeMinuten alleHilfe ≤ stunden 50 ∧
+    stufe { minutenMonat := hilfeMinuten ⟨true, false, true, false, false⟩ } = .keine :=
+  ⟨hilfe_hoechstens_50 _, nur_hilfe_keine_stufe _⟩
+
+/-- **Beispiele zu `zuschlag_senkt_nie`, `blind_dann_sehbehindert` und `sehbehindert_lesarten_gleich`:** 80 Stunden ohne
+    Zuschlag geben keine höhere Stufe als mit 45 Stunden Zuschlag; Visus 1/60 ohne Gesichtsfeldeinschränkung ist blind und
+    damit hochgradig sehbehindert; bei Visus 1/20 sagen Dezimalzahl und Bruch in Abs 4 dasselbe. -/
+example :
+    (stufe (mitZuschlag (demenzFall .ja) false)).nr ≤ (stufe (mitZuschlag (demenzFall .ja) true)).nr ∧
+    sehbehindert ⟨1, 60⟩ .ohneEinschraenkung = true ∧
+    sehbehindert ⟨1, 20⟩ .ohneEinschraenkung = sehbehindertBruch ⟨1, 20⟩ .ohneEinschraenkung :=
+  ⟨zuschlag_senkt_nie _, blind_dann_sehbehindert _ _ (by decide), sehbehindert_lesarten_gleich _ _⟩
+
+/-- **Beispiele zu `nie_unter_paragraph4_und_mindeststufe` und `ohne_befund_wie_paragraph4`:** Blind mit 150 Stunden und
+    außergewöhnlichem Pflegeaufwand liegt nicht unter Stufe 3 nach § 4 und nicht unter Mindeststufe 4; der Fall mit 80
+    Stunden und bejahter Verhaltensstörung ohne Befund nach § 4a ist genau die Stufe nach § 4 mit Zuschlag. -/
+example :
+    ((stufe (mitZuschlag (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true } blinderBefund)
+        false)).nr ≤ nrAus (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true } blinderBefund)
+        false false false ∧
+      mindestAus 50 blinderBefund false false ≤
+        nrAus (erwachsen { minutenMonat := stunden 150, ausserordentlicherAufwand := true } blinderBefund)
+        false false false) ∧
+    gesamtNr (demenzFall .ja) false = (stufe (mitZuschlag (demenzFall .ja) (zuschlagGreift (demenzFall .ja) false))).nr :=
+  ⟨nie_unter_paragraph4_und_mindeststufe _ false false false rfl, ohne_befund_wie_paragraph4 _ rfl false⟩
+
+/-- **Beispiele zu `im_bereich` und `fest_bleibt`:** 80 Stunden mit offener Verhaltensstörung (Bereich Stufe 1 bis 3): die
+    bejahte Verhaltensstörung liegt im Bereich; 200 Stunden mit offener Verhaltensstörung sind fest Stufe 4 und bleiben es,
+    wenn sie bejaht wird. -/
+example :
+    (gesamtNr (demenzFall .offen) false ≤ gesamtNr (entscheiden (demenzFall .offen) .ja .nein .nein) false ∧
+      gesamtNr (entscheiden (demenzFall .offen) .ja .nein .nein) false ≤ gesamtNr (demenzFall .offen) true) ∧
+    ausNr (gesamtNr (entscheiden { demenzFall .offen with bedarf := { minutenMonat := stunden 200 } } .ja .nein .nein) false)
+      = .s4 :=
+  ⟨im_bereich _ _ _ _ (Or.inl rfl) (Or.inr rfl) (Or.inr rfl) false,
+    fest_bleibt _ .s4 (by decide) _ _ _ (Or.inl rfl) (Or.inr rfl) (Or.inr rfl) false⟩
+
+/-! ## Schnittstelle für den Offen-Ausgang (`Grundlagen.WertungSchnittstelle`) -/
+
+open Grundlagen.WertungSchnittstelle
+
+/-- Informationsordnung auf `Ergebnis`: Eine feste Stufe wird nur durch sich selbst verfeinert; ein Bereich `offen lo hi`
+    durch jede feste Stufe in ihm und durch jeden engeren Bereich (Vergleich über `Stufe.nr`). -/
+def Ergebnis.Verfeinert : Ergebnis → Ergebnis → Prop
+  | .fest s, b => b = .fest s
+  | .offen lo hi, .fest s => lo.nr ≤ s.nr ∧ s.nr ≤ hi.nr
+  | .offen lo hi, .offen lo' hi' => lo.nr ≤ lo'.nr ∧ hi'.nr ≤ hi.nr
+
+/-- `Ergebnis` als Ergebnistyp mit Offen-Ausgang: entschieden heißt eine feste Stufe. -/
+instance : Verfeinerbar Ergebnis :=
+  ⟨Ergebnis.Verfeinert, fun e => match e with | .fest _ => True | .offen _ _ => False⟩
+
+/-- Ausgewiesen: Eine feste Stufe wird durch keine Verfeinerung mehr verändert, und jedes Ergebnis verfeinert sich selbst. -/
+theorem ergebnis_maximal : EntschiedenMaximal Ergebnis := by
+  refine ⟨fun x => ?_, fun x y hx h => ?_⟩
+  · cases x <;> simp [Verfeinerbar.Verfeinert, Ergebnis.Verfeinert]
+  · cases x with
+    | fest s => exact h
+    | offen lo hi => exact absurd hx id
+
+/-- Hilfssatz: `ausNr` ist monoton in der Stufennummer. -/
+private theorem ausNr_nr_mono {a b : Nat} (h : a ≤ b) : (ausNr a).nr ≤ (ausNr b).nr := by
+  have hn : ∀ n, (ausNr n).nr = min n 7 := by
+    intro n
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
+    | n + 7 => simp [ausNr, Stufe.nr]
+  rw [hn, hn]
+  omega
+
+/-- Hilfssatz: Wer die Wertungen eines schon entschiedenen Falls neu entscheidet, entscheidet den ursprünglichen Fall. -/
+private theorem entscheiden_entscheiden (f : Fall) (v r u v' r' u' : Wertung) :
+    entscheiden (entscheiden f v r u) v' r' u' = entscheiden f v' r' u' := rfl
+
+/-- Die Einstufung eines Falls als Funktion der drei Wertungen (Verhaltensstörung, Rollstuhl, obere Extremitäten). -/
+def einstufenNach (f : Fall) (p : Wertung × Wertung × Wertung) : Ergebnis :=
+  einstufen (entscheiden f p.1 p.2.1 p.2.2)
+
+/-- **Satz (Schnittstelle, `einstufen`):** Für jeden Fall ist die Einstufung monoton in den drei Wertungen: Wer eine offene
+    Wertung entscheidet, erhält eine feste Stufe im genannten Bereich oder einen engeren Bereich, und eine feste Stufe bleibt
+    fest. Das ist `im_bereich` und `fest_bleibt` in der gemeinsamen Sprache von `Grundlagen.WertungSchnittstelle`. Der Bereich
+    nennt die Stufen bei „alle offenen Wertungen nein“ und „alle ja“; dass jede Stufe dazwischen erreicht wird, sagt der Satz
+    nicht. -/
+theorem einstufen_monoton (f : Fall) : Monoton (einstufenNach f) := by
+  intro p q hpq
+  obtain ⟨hv, hr, hu⟩ : p.1 ⊑ q.1 ∧ p.2.1 ⊑ q.2.1 ∧ p.2.2 ⊑ q.2.2 := ⟨hpq.1, hpq.2.1, hpq.2.2⟩
+  let g := entscheiden f p.1 p.2.1 p.2.2
+  have hb : ∀ b, gesamtNr g false ≤ gesamtNr (entscheiden g q.1 q.2.1 q.2.2) b ∧
+      gesamtNr (entscheiden g q.1 q.2.1 q.2.2) b ≤ gesamtNr g true :=
+    im_bereich g q.1 q.2.1 q.2.2 hv hr hu
+  rw [entscheiden_entscheiden] at hb
+  have h0 := hb false
+  have h1 := hb true
+  have hlo : gesamtNr g false ≤ gesamtNr g true := Nat.le_trans h0.1 h0.2
+  show Ergebnis.Verfeinert (einstufen g) (einstufen (entscheiden f q.1 q.2.1 q.2.2))
+  unfold einstufen
+  by_cases hg : gesamtNr g false = gesamtNr g true
+  · have e1 : gesamtNr (entscheiden f q.1 q.2.1 q.2.2) false = gesamtNr g false := by omega
+    have e2 : gesamtNr (entscheiden f q.1 q.2.1 q.2.2) true = gesamtNr g false := by omega
+    simp only [hg, e1, e2, ↓reduceIte, Ergebnis.Verfeinert]
+  · simp only [hg, ↓reduceIte]
+    by_cases hq : gesamtNr (entscheiden f q.1 q.2.1 q.2.2) false = gesamtNr (entscheiden f q.1 q.2.1 q.2.2) true
+    · simp only [hq, ↓reduceIte]
+      exact ⟨ausNr_nr_mono h1.1, ausNr_nr_mono h1.2⟩
+    · simp only [hq, ↓reduceIte]
+      exact ⟨ausNr_nr_mono h0.1, ausNr_nr_mono h1.2⟩
+
+/-- Hilfssatz: Eine offene Wertung, als `b` entschieden, wird von `mitVoreinstellung` wie die offene Wertung mit Voreinstellung
+    `b` gerechnet; eine entschiedene bleibt. -/
+private theorem mitVoreinstellung_entscheide (b c : Bool) (w : Wertung) :
+    mitVoreinstellung c (entscheideWertung w (Wertung.ofBool b)) = mitVoreinstellung b w := by
+  cases w <;> cases b <;> rfl
+
+/-- Hilfssatz: Alle offenen Wertungen als `b` entschieden ergibt dieselbe Stufennummer wie `gesamtNr` mit Voreinstellung `b`. -/
+private theorem gesamtNr_entscheide (f : Fall) (b c : Bool) :
+    gesamtNr (entscheiden f (entscheideWertung f.verhaltensstoerung (Wertung.ofBool b))
+      (entscheideWertung f.befund.rollstuhl (Wertung.ofBool b))
+      (entscheideWertung f.befund.obereExtremitaeten (Wertung.ofBool b))) c = gesamtNr f b := by
+  simp only [gesamtNr, zuschlagGreift, entscheiden, mitVoreinstellung_entscheide]
+  rfl
+
+/-- Hilfssatz: Keine Stufennummer liegt über 7. -/
+private theorem gesamtNr_le_sieben (f : Fall) (o : Bool) : gesamtNr f o ≤ 7 := by
+  have hs : ∀ s : Stufe, s.nr ≤ 7 := by intro s; cases s <;> decide
+  unfold gesamtNr nrAus mindestAus rollstuhlNr sehNrAb3 sehNr
+  split
+  · omega
+  · have := hs (stufe (mitZuschlag f (zuschlagGreift f o)))
+    repeat' split
+    all_goals omega
+
+/-- Hilfssatz: Bis 7 ist `ausNr` umkehrbar. -/
+private theorem ausNr_inj {a b : Nat} (ha : a ≤ 7) (hb : b ≤ 7) (h : ausNr a = ausNr b) : a = b := by
+  have hn : ∀ n, (ausNr n).nr = min n 7 := by
+    intro n
+    match n with
+    | 0 | 1 | 2 | 3 | 4 | 5 | 6 => rfl
+    | n + 7 => simp [ausNr, Stufe.nr]
+  have := congrArg Stufe.nr h
+  rw [hn, hn] at this
+  omega
+
+/-- **Satz (Schnittstelle, `einstufen`):** Der Offen-Ausgang ist exakt: Ist die Einstufung offen, ergeben die Entscheidungen
+    „alle offenen Wertungen nein“ und „alle ja“ zwei verschiedene feste Stufen, die niedrigste und die höchste des Bereichs. Mit
+    `einstufen_monoton` und `ergebnis_maximal` folgt aus `WertungSchnittstelle.offen_gdw`: offen genau dann, wenn zwei
+    Entscheidungen der Wertungen verschieden ausgehen. -/
+theorem einstufen_exakt (f : Fall) : Exakt (einstufenNach f) := by
+  intro p hp
+  let g := entscheiden f p.1 p.2.1 p.2.2
+  let d : Bool → Wertung × Wertung × Wertung := fun b =>
+    (entscheideWertung p.1 (Wertung.ofBool b), entscheideWertung p.2.1 (Wertung.ofBool b),
+      entscheideWertung p.2.2 (Wertung.ofBool b))
+  have hd : ∀ b c, gesamtNr (entscheiden f (d b).1 (d b).2.1 (d b).2.2) c = gesamtNr g b :=
+    fun b c => gesamtNr_entscheide g b c
+  have hfest : ∀ b, einstufenNach f (d b) = .fest (ausNr (gesamtNr g b)) := by
+    intro b
+    unfold einstufenNach einstufen
+    rw [hd b false, hd b true]
+    simp
+  have hne : gesamtNr g false ≠ gesamtNr g true := by
+    intro he
+    apply hp
+    show match einstufen g with | .fest _ => True | .offen _ _ => False
+    unfold einstufen
+    simp [he]
+  have hv : ∀ (b : Bool) (w : Wertung), w ⊑ entscheideWertung w (Wertung.ofBool b) :=
+    fun b w => entscheideWertung_verfeinert w (Wertung.ofBool b)
+  refine ⟨d false, d true, ⟨hv false _, hv false _, hv false _⟩, ⟨hv true _, hv true _, hv true _⟩, ?_, ?_, ?_⟩
+  · rw [hfest false]; trivial
+  · rw [hfest true]; trivial
+  · rw [hfest false, hfest true]
+    intro h
+    exact hne (ausNr_inj (gesamtNr_le_sieben g true) (gesamtNr_le_sieben g false) (Ergebnis.fest.inj h)).symm
+
+/-- **Beispiel zu `einstufen_monoton` und `einstufen_exakt`:** 80 Stunden mit offener Verhaltensstörung ergeben Stufe 1 bis 3;
+    mit bejahter Verhaltensstörung Stufe 3, mit verneinter Stufe 1, beide im Bereich und voneinander verschieden
+    (`zuschlag_demenz`); die feste Stufe 4 bei 200 Stunden bleibt bei jeder Entscheidung (`Monoton.bestimmt_bleibt`). -/
+example :
+    Verfeinerbar.Verfeinert (einstufenNach (demenzFall .offen) (.offen, .nein, .nein))
+      (einstufenNach (demenzFall .offen) (.ja, .nein, .nein)) ∧
+    Verfeinerbar.Verfeinert (einstufenNach (demenzFall .offen) (.offen, .nein, .nein))
+      (einstufenNach (demenzFall .offen) (.nein, .nein, .nein)) ∧
+    einstufenNach { demenzFall .offen with bedarf := { minutenMonat := stunden 200 } } (.ja, .nein, .nein) = .fest .s4 := by
+  refine ⟨?_, ?_, by decide⟩
+  · show Ergebnis.Verfeinert _ _
+    rw [show einstufenNach (demenzFall .offen) (.offen, .nein, .nein) = .offen .s1 .s3 by decide,
+      show einstufenNach (demenzFall .offen) (.ja, .nein, .nein) = .fest .s3 by decide]
+    exact ⟨by decide, by decide⟩
+  · show Ergebnis.Verfeinert _ _
+    rw [show einstufenNach (demenzFall .offen) (.offen, .nein, .nein) = .offen .s1 .s3 by decide,
+      show einstufenNach (demenzFall .offen) (.nein, .nein, .nein) = .fest .s1 by decide]
+    exact ⟨by decide, by decide⟩
+
+/-- **Beispiel zu `WertungSchnittstelle.offen_gdw`:** Für jeden Fall und jede Lage der Wertungen ist die Einstufung genau dann
+    offen, wenn zwei Entscheidungen der offenen Wertungen verschiedene feste Stufen ergeben; hier für den Fall mit 80 Stunden. -/
+example (p : Wertung × Wertung × Wertung) :
+    ¬ Verfeinerbar.Entschieden (einstufenNach (demenzFall .offen) p) ↔
+      ∃ p1 p2, Verfeinerbar.Verfeinert p p1 ∧ Verfeinerbar.Verfeinert p p2 ∧
+        Verfeinerbar.Entschieden (einstufenNach (demenzFall .offen) p1) ∧
+        Verfeinerbar.Entschieden (einstufenNach (demenzFall .offen) p2) ∧
+        einstufenNach (demenzFall .offen) p1 ≠ einstufenNach (demenzFall .offen) p2 :=
+  offen_gdw ergebnis_maximal (einstufen_monoton _) (einstufen_exakt _) p
 
 end AustrianLawLean.BPGG.Einstufung
