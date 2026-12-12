@@ -12,9 +12,9 @@ des § 9 zum Vergleich: `LWI40004561` (Stichtag 1. Oktober 2015) und `LWI4001241
 der Mietbeihilfe stehen in `WMG.Mindeststandards`, `WMG.Anrechnung` und `WMG.Mietbeihilfe`; dieses Modul setzt sie zusammen.
 
 Zitate:
-* **§ 4 Abs 2 WMG:** „Ein Anspruch auf Mindestsicherung des Lebensunterhalts und Wohnbedarfs einschließlich Mietbeihilfe
+* **§ 4 Abs 2 WMG** (`LWI40012397`): „Ein Anspruch auf Mindestsicherung des Lebensunterhalts und Wohnbedarfs einschließlich Mietbeihilfe
   besteht ab einem errechneten Mindestbetrag von fünf Euro monatlich.“
-* **§ 9 Abs 1 und 2 WMG:** „(1) Ein über den Grundbetrag zur Deckung des Wohnbedarfs nach § 8 Abs. 1 hinausgehender Bedarf
+* **§ 9 Abs 1 und 2 WMG** (`LWI40017912`): „(1) Ein über den Grundbetrag zur Deckung des Wohnbedarfs nach § 8 Abs. 1 hinausgehender Bedarf
   wird an die anspruchsberechtigten Personen als Bedarfsgemeinschaft in Form einer monatlichen Geldleistung (Mietbeihilfe)
   zuerkannt, wenn dieser nachweislich weder durch eigene Mittel noch durch Leistungen Dritter gedeckt werden kann. (2)
   Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“
@@ -87,8 +87,9 @@ erzeugt, steht in `sprung_mietbeihilfe` (fünf Euro mehr Einkommen kosten die ga
   dem Mindeststandard gibt es fünf Euro und die volle Mietbeihilfe, beim Einkommen in Höhe des Mindeststandards nichts (nach dem
   Wortlaut des § 9 Abs 2; das LVwG Wien hat das am 3. April 2026 für ein Einkommen deutlich über dem Mindeststandard so
   entschieden, für ein Einkommen genau in Höhe des Mindeststandards ist es eine Anwendung). Für eine alleinstehende Person 2026
-  mit einer Restmiete über der Obergrenze (Mietbeihilfe 360,31 Euro) sind das 365,31 Euro gegen null (`sprung_alleinstehend_2026`); allgemein sinkt das Gesamteinkommen nie um mehr als die Mietbeihilfe und
-  4,99 Euro (`gesamt_mit_mietbeihilfe_sinkt_hoechstens`).
+  mit einer Restmiete über der Obergrenze (Mietbeihilfe 360,31 Euro) sind das 365,31 Euro gegen null (`sprung_alleinstehend_2026`); bei entschiedener Wertung `summeZaehlt` und gleicher
+  Mietbeihilfe (Annahme 2) sinkt das Gesamteinkommen nie um mehr als die Mietbeihilfe und 4,99 Euro
+  (`gesamt_mit_mietbeihilfe_sinkt_hoechstens`).
 * **Offen: unter fünf Euro für den Lebensunterhalt, aber mit Mietbeihilfe darüber (`offen_gdw`):** Liegt das Einkommen weniger
   als fünf Euro unter dem Mindeststandard, ergibt § 8 Abs 1 allein weniger als fünf Euro. § 4 Abs 2 nennt den Mindestbetrag
   „einschließlich Mietbeihilfe“; ob damit die Summe zählt (dann gibt es beides) oder ob die Mietbeihilfe nach § 9 Abs 2 eine
@@ -183,7 +184,8 @@ inductive Ergebnis where
   /-- Leistung nach § 8 Abs 1 (`lebensunterhalt`, Mindeststandard minus Einkommen) und Mietbeihilfe nach § 9, je in Cent. -/
   | leistung (lebensunterhalt mietbeihilfe : Nat)
   /-- Kein Anspruch: der errechnete Betrag liegt unter fünf Euro (§ 4 Abs 2), oder das Einkommen erreicht den Mindeststandard
-      und es gibt keine Leistung nach § 8 Abs 1 und damit keine Mietbeihilfe (§ 9 Abs 2). -/
+      und es gibt keine Leistung nach § 8 Abs 1 und damit keine Mietbeihilfe (§ 9 Abs 2), oder die Leistung nach § 8 Abs 1
+      bleibt allein unter fünf Euro und die Wertung `summeZaehlt` ist mit `nein` entschieden (`ergebnis`, Punkt 4). -/
   | keineLeistung
   /-- Hängt an der offenen Lesart des § 4 Abs 2 mit § 9 Abs 2 (siehe `ergebnis`). -/
   | offen
@@ -217,21 +219,24 @@ def Ergebnis.betrag : Ergebnis → Option Nat
   | .keineLeistung => some 0
   | .offen => none
 
-/-- Befund: Erreicht das Einkommen den Mindeststandard, gibt es nichts, auch keine Mietbeihilfe, gleich wie hoch Miete und
+/-- Erreicht das Einkommen den Mindeststandard, gibt es nichts, auch keine Mietbeihilfe, gleich wie hoch Miete und
     Mietbeihilfe sind (Wortlaut des § 9 Abs 2; so das LVwG Wien 2026 für ein Einkommen über dem Mindeststandard, bei Gleichheit
-    eine Anwendung). -/
+    eine Anwendung). Ausgewiesen: folgt aus dem ersten Zweig von `ergebnis`; die Aussage ist die Lesart des § 9 Abs 2 im
+    Modell, kein Befund über das Recht. -/
 theorem ueber_mindeststandard_nichts (ms e mb : Nat) (w : Wertung) (h : ms ≤ e) : ergebnis ms e mb w = .keineLeistung := by
   simp [ergebnis, h]
 
-/-- Befund: Liegt das Einkommen mindestens fünf Euro unter dem Mindeststandard, ist das Ergebnis nach jeder Lesart die Leistung
-    aus `monatsleistung` plus die Mietbeihilfe. -/
+/-- Liegt das Einkommen mindestens fünf Euro unter dem Mindeststandard, ist das Ergebnis für jeden Wert der Wertung
+    `summeZaehlt` die Leistung aus `monatsleistung` plus die Mietbeihilfe. Ausgewiesen: Konsistenzprüfung der Zusammensetzung
+    mit `WMG.Mindeststandards`, folgt aus dem zweiten Zweig von `ergebnis`. -/
 theorem wie_bisher (ms e mb : Nat) (w : Wertung) (h : e + 500 ≤ ms) :
     ergebnis ms e mb w = .leistung (monatsleistung ms e) mb := by
   have h1 : ¬ ms ≤ e := by omega
   have h2 : 500 ≤ ms - e := by omega
   simp [ergebnis, monatsleistung, h1, h, h2]
 
-/-- Befund: Ohne Mietbeihilfe ist das Ergebnis nie offen und stimmt mit `monatsleistung` überein. -/
+/-- Ohne Mietbeihilfe ist das Ergebnis nie offen und stimmt mit `monatsleistung` überein. Ausgewiesen: Konsistenzprüfung
+    der Zusammensetzung mit `WMG.Mindeststandards`, folgt aus den Definitionen. -/
 theorem ohne_mietbeihilfe_wie_monatsleistung (ms e : Nat) (w : Wertung) :
     ergebnis ms e 0 w = if monatsleistung ms e = 0 then .keineLeistung else .leistung (monatsleistung ms e) 0 := by
   unfold ergebnis monatsleistung
@@ -259,8 +264,11 @@ theorem offen_gdw (ms e mb : Nat) (w : Wertung) :
         cases w <;> simp <;> omega
 
 /-- Befund (Sprung): Fünf Euro mehr Einkommen können die ganze Mietbeihilfe kosten. Bei einem Einkommen von `ms - 500` gibt
-    es fünf Euro und die volle Mietbeihilfe, beim Einkommen `ms` nichts, nach jeder Lesart. Zusammen mit dem Einkommen sind das
-    `ms + mb` gegen `ms`. -/
+    es fünf Euro und die volle Mietbeihilfe, beim Einkommen `ms` nichts, für jeden Wert der Wertung `summeZaehlt`. Zusammen mit
+    dem Einkommen sind das `ms + mb` gegen `ms`. Die Null beim Einkommen `ms` ist die Lesart des Modells zu § 9 Abs 2 (erster
+    Zweig von `ergebnis`, ausgewiesen): Sie folgt dem Wortlaut; das LVwG Wien hat am 3. April 2026 so für ein Einkommen über dem
+    Mindeststandard entschieden, für ein Einkommen genau in Höhe des Mindeststandards ist sie eine Anwendung. Nach den früheren
+    Fassungen des § 9 gab es dort Mietbeihilfe (siehe `## Spannungen`). -/
 theorem sprung_mietbeihilfe (ms mb : Nat) (w : Wertung) (h : 500 ≤ ms) :
     (ergebnis ms (ms - 500) mb w).betrag = some (500 + mb) ∧ (ergebnis ms ms mb w).betrag = some 0 := by
   have h1 : ¬ ms ≤ ms - 500 := by omega
@@ -323,11 +331,15 @@ example :
     ergebnis 122989 122490 10 .offen = .offen ∧ ergebnis 122989 122489 10 .offen = .leistung 500 10 := by
   decide
 
+/-- Muster für Beispiele: alle vier Voraussetzungen des § 4 Abs 1 WMG ausdrücklich erfüllt (keine stille Voreinstellung). -/
+def musterVoraussetzungen : Voraussetzungen :=
+  { personenkreis := true, lebensmittelpunktWien := true, bedarfUngedeckt := true, antragUndMitwirkung := true }
+
 /-- Befund (Grenze von `Anrechnung.anspruch`): Im Fenster von `fenster_beispiel` meldet `Anrechnung.anspruch`, das ohne
     Mietbeihilfe rechnet, `keineLeistung`, während die Zusammenrechnung mit Mietbeihilfe offen ist und mit der Lesart `ja`
     296,42 Euro ergibt. -/
 theorem anspruch_ohne_mietbeihilfe :
-    anspruch {} (vo2026 .alleinstehend) 122600 1 0 = .keineLeistung ∧
+    anspruch musterVoraussetzungen (vo2026 .alleinstehend) 122600 1 0 = .keineLeistung ∧
     (ergebnis (vo2026 .alleinstehend) 122600 29253 .ja).betrag = some 29642 := by
   decide
 

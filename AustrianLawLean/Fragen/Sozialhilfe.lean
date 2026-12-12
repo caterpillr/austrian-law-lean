@@ -76,9 +76,10 @@ open WMG.Mindeststandards WMG.Gesamtleistung in
     Euro auf 1 229,89 Euro steigt?
     **Antwort:** Ja, im Modell: Die Mietbeihilfe ist die Obergrenze von 667,78 Euro minus der Grundbetrag von 307,47 Euro. Mit
     1 229,89 Euro erreicht das Einkommen den Mindeststandard 2026; es gibt keine Leistung nach § 8 Abs 1 WMG und damit nach dem
-    Wortlaut des § 9 Abs 2 WMG („Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“)
+    Wortlaut des § 9 Abs 2 WMG (`LWI40017912`: „Anspruchsberechtigt sind Bedarfsgemeinschaften, die eine Leistung nach § 8 Abs. 1 erhalten.“)
     auch keine Mietbeihilfe. Das Landesverwaltungsgericht Wien hat am 3. April 2026 so für ein Einkommen über dem
-    Mindeststandard entschieden (VGW-141/086/2746/2026); ein Höchstgericht hat das nicht entschieden. Zusammen mit dem
+    Mindeststandard entschieden (VGW-141/086/2746/2026); für ein Einkommen genau in Höhe des Mindeststandards, wie hier, ist das
+    eine Anwendung des Wortlauts, und ein Höchstgericht hat es nicht entschieden. Zusammen mit dem
     Einkommen sind das 1 229,89 statt 1 590,20 Euro. -/
 theorem frage_wien_mietbeihilfe_weg :
     WMG.Mietbeihilfe.mietbeihilfe true 70000 1 1 (grundbetrag2026 .alleinstehend)
@@ -90,7 +91,7 @@ theorem frage_wien_mietbeihilfe_weg :
 open WMG.Mindeststandards WMG.Gesamtleistung in
 /-- **Frage:** Ich lebe allein in Wien, mein angerechnetes Einkommen liegt 3,89 Euro unter dem Mindeststandard 2026, meine
     Mietbeihilfe würde 292,53 Euro betragen. Bekomme ich die 3,89 Euro und die Mietbeihilfe?
-    **Antwort:** Offen. § 4 Abs 2 WMG lässt den Anspruch ab einem errechneten Mindestbetrag von fünf Euro „einschließlich
+    **Antwort:** Offen. § 4 Abs 2 WMG (`LWI40012397`) lässt den Anspruch ab einem errechneten Mindestbetrag von fünf Euro „einschließlich
     Mietbeihilfe“ entstehen; zählt die Summe, gibt es 296,42 Euro. Verlangt man, dass schon die Leistung nach § 8 Abs 1 allein
     fünf Euro erreicht, damit eine Mietbeihilfe nach § 9 Abs 2 zusteht, gibt es nichts. Eine Entscheidung dazu ist nicht
     gefunden. -/
