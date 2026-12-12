@@ -37933,7 +37933,8 @@
       "nummer": "5",
       "dokumentnummer": "NOR40245733",
       "dateien": [
-        "AustrianLawLean/PartG/Meldung.lean"
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
       "notiz": "Rechenschaftsbericht, Frist 30. 9., Aufbewahrung"
     },
@@ -37969,7 +37970,8 @@
       "nummer": "10",
       "dokumentnummer": "NOR40245738",
       "dateien": [
-        "AustrianLawLean/PartG/Meldung.lean"
+        "AustrianLawLean/PartG/Meldung.lean",
+        "AustrianLawLean/PartG/MeldungFristen.lean"
       ],
       "notiz": "Kontrolle der Berichte, Nachfrist, Veröffentlichung"
     },
