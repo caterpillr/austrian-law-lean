@@ -31,7 +31,7 @@ open HSG.Beitrag in
     die Kettenrechnung für jede Reihe von Indexwerten nie weniger als die Rechnung vom Ausgangswert
     (`kette_nie_unter_ausgangswert`). -/
 theorem frage_kette_mehr :
-    beitragKette 2026 = 2800 ∧ beitragAusgangswert 2026 = some 2550 := by
+    beitragKette 2026 = some 2800 ∧ beitragAusgangswert 2026 = some 2550 := by
   decide
 
 open HSG.Beitrag in
@@ -49,7 +49,7 @@ open HSG.Beitrag in
     148,6 (Juni 2024) auf 153,5 (Juni 2025) steigt er von 24,50 auf 25,50 Euro. -/
 theorem frage_nie_sinken (v w : Nat) (h : v ≤ w) :
     ausgangswertLesart vpiJuni2014 v ≤ ausgangswertLesart vpiJuni2014 w ∧
-    beitragAusgangswert 2025 = some 2450 := by
-  exact ⟨ausgangswert_monoton _ _ _ (by decide) h, by decide⟩
+    beitragAusgangswert 2025 = some 2450 ∧ beitragAusgangswert 2026 = some 2550 := by
+  exact ⟨ausgangswert_monoton _ _ _ (by decide) h, by decide, by decide⟩
 
 end AustrianLawLean.Fragen.OehBeitrag
