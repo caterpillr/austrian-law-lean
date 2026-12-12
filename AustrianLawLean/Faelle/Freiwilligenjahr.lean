@@ -9,32 +9,32 @@ import AustrianLawLean.FLAG.Freiwilligendienst
 
 ## Sachverhalt
 
-Elias ist am 12. März 2008 geboren, hat im Juni 2026 maturiert und ist zivildienstpflichtig; einen Zuweisungsbescheid hat
+Ein Maturant ist am 12. März 2008 geboren, hat im Juni 2026 maturiert und ist zivildienstpflichtig; einen Zuweisungsbescheid hat
 er noch nicht. Er schließt am 15. Juli 2026 mit einem anerkannten Träger des Freiwilligen Sozialjahres (15 unabhängige
 Einsatzstellen in drei Bereichen, 150 Stunden Begleitprogramm) eine schriftliche Vereinbarung über ein Sozialjahr im
 Rettungswesen vom 1. September 2026 bis 30. Juni 2027 (zehn Monate) und legt sie am 20. Juli 2026 der
 Zivildienstserviceagentur vor. Er war bei der Einsatzstelle nie erwerbstätig. Der Träger zahlt ihm 551,10 Euro Taschengeld
-im Monat, die Hälfte davon aus Eigenmitteln; Elias ist 34 Stunden in der Woche im Dienst und fährt mit dem Zug zur
+im Monat, die Hälfte davon aus Eigenmitteln; er ist 34 Stunden in der Woche im Dienst und fährt mit dem Zug zur
 Rettungsstelle. Seine Eltern beziehen Familienbeihilfe für ihn.
 
-Variante: Elias bricht das Sozialjahr nach sieben Monaten wegen einer schweren Erkrankung ab.
+Variante: Er bricht das Sozialjahr nach sieben Monaten wegen einer schweren Erkrankung ab.
 
 ## Was der Fall zeigt
 
-* **Teilnahme (§ 7 FreiwG):** Elias ist bei Beginn 18, hat keine Berufsausbildung abgeschlossen und leistet zehn Monate im
-  Inland: zulässig (`elias_teilnahme`). 34 Wochenstunden sind gerade noch erlaubt.
+* **Teilnahme (§ 7 FreiwG):** Er ist bei Beginn 18, hat keine Berufsausbildung abgeschlossen und leistet zehn Monate im
+  Inland: zulässig (`fall_teilnahme`). 34 Wochenstunden sind gerade noch erlaubt.
 * **Taschengeld und Zuwendung (§ 8 Abs 4 Z 6 FreiwG):** 551,10 Euro sind das Höchstmaß; weil der Träger 100 % zahlt und die
-  Hälfte selbst trägt, kann der Bund ihn unterstützen, einen Anspruch hat der Träger nicht (`elias_taschengeld`).
+  Hälfte selbst trägt, kann der Bund ihn unterstützen, einen Anspruch hat der Träger nicht (`fall_taschengeld`).
 * **Freistellung (§ 13 Abs 1 FreiwG):** 21 Tage (Lesart: anteilig aufgerundet), und Freifahrt nach § 13a
-  (`elias_freistellung_freifahrt`).
+  (`fall_freistellung_freifahrt`).
 * **Zivildienst (§ 12c ZDG):** Die Vereinbarung lag vor dem Zuweisungsbescheid vor: Bis zum 28. Geburtstag
-  (12. März 2036) wird Elias nicht herangezogen. Legt er nach dem Sozialjahr das Zertifikat vor (etwa am 15. Juli 2027,
-  lange vor dem 30. Geburtstag), ist er nicht mehr heranzuziehen (`elias_zivildienst`).
-* **Familienbeihilfe (§ 2 Abs 1 lit l FLAG):** Elias ist volljährig und unter 24 und nimmt an einem Sozialjahr teil: Grund
-  für Familienbeihilfe (`elias_familienbeihilfe`); als 17-Jähriger hätte lit a gegolten.
+  (12. März 2036) wird er nicht herangezogen. Legt er nach dem Sozialjahr das Zertifikat vor (etwa am 15. Juli 2027,
+  lange vor dem 30. Geburtstag), ist er nicht mehr heranzuziehen (`fall_zivildienst`).
+* **Familienbeihilfe (§ 2 Abs 1 lit l FLAG):** Er ist volljährig und unter 24 und nimmt an einem Sozialjahr teil: Grund
+  für Familienbeihilfe (`fall_familienbeihilfe`); als 17-Jähriger hätte lit a gegolten.
 * **Variante (Spannung):** Nach sieben Monaten Abbruch wegen Krankheit bleibt der Restdienst offen. Nach BVwG W208
   2251847-1 ist eine plötzliche schwere Erkrankung nicht zu vertreten (vier Monate Zivildienst), nach BVwG W213 2232298-1
-  zu vertreten (neun Monate) (`elias_variante_abbruch`, siehe `ZDG.Freiwilligendienst`).
+  zu vertreten (neun Monate) (`fall_variante_abbruch`, siehe `ZDG.Freiwilligendienst`).
 
 ## Verwendete Normen
 
@@ -55,7 +55,7 @@ namespace AustrianLawLean.Faelle.Freiwilligenjahr
 
 open Grundlagen Grundlagen.Wertung
 
-/-- Geburtstag von Elias. -/
+/-- Geburtstag des Maturanten. -/
 def geburt : Datum := ⟨2008, 3, 12⟩
 
 /-- Die Bewerbung um das Sozialjahr (alle Tatsachen ausgeschrieben). -/
@@ -70,35 +70,35 @@ def vereinbarung : ZDG.Freiwilligendienst.Vereinbarung :=
     formmangel := false, mangelBehoben := false }
 
 /-- **Teilnahme:** zulässig; 34 Wochenstunden (2040 Minuten) sind erlaubt. -/
-theorem elias_teilnahme :
+theorem fall_teilnahme :
     bewerbung.teilnahme = .ja ∧ FreiwG.Sozialjahr.wochenzeitZulaessig 2040 = true := by decide
 
 open ASVG.Pflichtversicherung in
 /-- **Taschengeld:** 551,10 Euro sind zulässig, mit 275,55 Euro Eigenmitteln ist eine Zuwendung möglich. -/
-theorem elias_taschengeld :
+theorem fall_taschengeld :
     FreiwG.Dienste.taschengeldZulaessig .inland grenze2026 55110 = true ∧
     FreiwG.Traeger.zuwendungMoeglich grenze2026 55110 27555 = true := by decide
 
 /-- **Freistellung und Freifahrt:** 21 Tage; Freifahrt im Sozialjahr. -/
-theorem elias_freistellung_freifahrt :
+theorem fall_freistellung_freifahrt :
     FreiwG.Sozialjahr.freistellungstage 10 = 21 ∧ FreiwG.Dienste.freifahrt .sozialjahr .inland false = true := by
   decide
 
 /-- **Zivildienst:** Bis zum Tag vor dem 28. Geburtstag nicht heranzuziehen, am 28. Geburtstag wieder (Lesart, siehe
     `ZDG.Freiwilligendienst`); mit dem Zertifikat am 15. Juli 2027 nicht mehr heranzuziehen. -/
-theorem elias_zivildienst :
+theorem fall_zivildienst :
     ZDG.Freiwilligendienst.nichtHeranzuziehenAbs1 geburt ⟨2036, 3, 11⟩ vereinbarung = .ja ∧
     ZDG.Freiwilligendienst.nichtHeranzuziehenAbs1 geburt ⟨2036, 3, 12⟩ vereinbarung = .nein ∧
     ZDG.Freiwilligendienst.befreit geburt ⟨.sozialjahr, true, 10, true, ⟨2027, 7, 15⟩⟩ = true := by decide
 
 /-- **Familienbeihilfe:** Grund nach lit l mit 18 Jahren im Sozialjahr; mit 17 Jahren Grund nach lit a. -/
-theorem elias_familienbeihilfe :
+theorem fall_familienbeihilfe :
     FLAG.Freiwilligendienst.litL 18 (.dienst .sozialjahr) = true ∧
     FLAG.Freiwilligendienst.grund 17 (.dienst .sozialjahr) = true := by decide
 
 /-- **Variante:** Abbruch nach sieben Monaten wegen Krankheit, Zivildienst mit Antritt 2027 (neun Monate): offen; vier
     Monate, wenn nicht zu vertreten; neun, wenn zu vertreten. -/
-theorem elias_variante_abbruch :
+theorem fall_variante_abbruch :
     ZDG.Freiwilligendienst.restdienst ZDG.Freiwilligendienst.zd2027 ⟨7, .offen⟩ = none ∧
     ZDG.Freiwilligendienst.restdienst ZDG.Freiwilligendienst.zd2027 ⟨7, .ja⟩ = some 4 ∧
     ZDG.Freiwilligendienst.restdienst ZDG.Freiwilligendienst.zd2027 ⟨7, .nein⟩ = some 9 := by decide
