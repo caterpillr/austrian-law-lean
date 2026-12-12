@@ -785,7 +785,7 @@ theorem tage_zweimonats (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.
 /-- Beide Grenzen von `tage_zweimonats` werden erreicht: ab 31. Dezember 2026 bis 28. Februar 2027 sind es 60 Tage (der
     31. fehlt im Februar, Satz 4), ab 1. Juli 2027 bis 1. September 2027 sind es 63 (Juli und August haben je 31
     Tage), ebenso ab 1. Dezember 2026 bis 1. Februar 2027. Im Schaltjahr gilt die ab 31. Dezember 2027 bis
-    29. Februar 2028, 61 Tage. Beispiel zu `tage_zweimonats`: die ab 1. Oktober 2026 (bis 1. Dezember) liegt dazwischen. -/
+    29. Februar 2028, 61 Tage. -/
 theorem tage_zweimonats_grenzen :
     ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).letzterTag = tagNr 2027 2 28 ∧
     ({ typ := .zweimonats, erster := ⟨2026, 12, 31⟩ } : Vignette).tage = 60 ∧
@@ -797,6 +797,8 @@ theorem tage_zweimonats_grenzen :
     ({ typ := .zweimonats, erster := ⟨2027, 12, 31⟩ } : Vignette).tage = 61 := by
   decide
 
+/-- Beispiel zu `tage_zweimonats`: Die Zweimonatsvignette ab 1. Oktober 2026 (bis 1. Dezember 2026) liegt zwischen den
+    Grenzen. -/
 example : 60 ≤ ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).tage ∧
     ({ typ := .zweimonats, erster := ⟨2026, 10, 1⟩ } : Vignette).tage ≤ 63 :=
   tage_zweimonats _ (by decide) (by decide)

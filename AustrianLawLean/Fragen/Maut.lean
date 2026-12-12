@@ -36,9 +36,9 @@ theorem frage_zweimonatsvignette_abgelaufen :
   decide
 
 open BStMG.Vignette AVG.Fristen in
-/-- **Frage:** Ich will eine digitale Zweimonatsvignette über den Jahreswechsel. Gilt sie kürzer, wenn ihr erster
-    Gültigkeitstag der 31. Dezember 2026 ist statt der 28. Dezember 2026?
-    **Antwort:** Ja. Beide enden mit Ablauf des 28. Februar 2027: ab 28. Dezember nach § 11 Abs 1 Satz 3 BStMG (Tag mit
+/-- **Frage:** Ich will eine digitale Zweimonatsvignette über den Jahreswechsel. Berechtigt sie an weniger
+    Kalendertagen, wenn ihr erster Gültigkeitstag der 31. Dezember 2026 ist statt der 28. Dezember 2026?
+    **Antwort:** Ja, an drei Tagen weniger, obwohl beide am selben Tag enden. Beide enden mit Ablauf des 28. Februar 2027: ab 28. Dezember nach § 11 Abs 1 Satz 3 BStMG (Tag mit
     demselben Tagesdatum), ab 31. Dezember nach Satz 4 (den 31. gibt es im Februar nicht, also der Monatsletzte). Ab
     28. Dezember berechtigt sie an 63 Kalendertagen, ab 31. Dezember nur an 60 (beide Tage mitgezählt; angenommen ist,
     dass die Vignette am ersten Gültigkeitstag schon ganz gilt). -/
@@ -51,8 +51,8 @@ theorem frage_zweimonatsvignette_jahreswechsel :
 
 open BStMG.Vignette AVG.Fristen in
 /-- **Frage:** Berechtigt eine Zweimonatsvignette immer an mindestens 60 Tagen?
-    **Antwort:** Ja, im Modell an 60 bis 63 Kalendertagen, für jeden ersten Gültigkeitstag (ein gültiges Datum ab dem
-    Jahr 2000; der erste und der letzte Tag mitgezählt): zwei Monate nach § 11 Abs 1 Satz 2 bis 4 BStMG sind 59 bis 62
+    **Antwort:** Ja, für jeden ersten Gültigkeitstag ab dem Jahr 2000 (ein gültiges Datum) im Modell an 60 bis 63
+    Kalendertagen, der erste und der letzte Tag mitgezählt: zwei Monate nach § 11 Abs 1 Satz 2 bis 4 BStMG sind 59 bis 62
     Tage, dazu kommt der erste Tag (angenommen ist, dass die Vignette am ersten Gültigkeitstag schon ganz gilt; wann
     eine gekaufte digitale Vignette wirksam wird, ist nicht modelliert). 60 Tage sind es etwa ab 31. Dezember 2026, 63
     ab 1. Juli 2027. -/
