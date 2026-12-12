@@ -154,8 +154,13 @@ theorem einordnung_ausgaenge :
     einordnung ⟨false, 400, 200⟩ = .fehlgeburtMitBeschau ∧ einordnung ⟨false, 20, 80⟩ = .fehlgeburtOhneBeschau := by
   decide
 
-/-- Nur die Fehlgeburt unter 120 mm ist von der Totenbeschau ausgenommen; Totgeburt und Fehlgeburt ab 120 mm sind es
-    nicht (Satz zu § 1 Abs 5 Z 2). -/
+/-- Nur die Fehlgeburt unter 120 mm ist von der Totenbeschau ausgenommen (§ 1 Abs 5 Z 2): für jede Einordnung genau dann,
+    wenn sie `fehlgeburtOhneBeschau` ist. -/
+theorem ausgenommen_gdw (e : Einordnung) :
+    vonTotenbeschauAusgenommen e = true ↔ e = .fehlgeburtOhneBeschau := by
+  cases e <;> simp [vonTotenbeschauAusgenommen]
+
+/-- Totgeburt und Fehlgeburt ab 120 mm sind nicht ausgenommen (Folgerung aus `ausgenommen_gdw`, Satz zu § 1 Abs 5 Z 2). -/
 theorem totgeburt_nicht_ausgenommen (l : Leibesfrucht) (h : einordnung l = .totgeburt ∨ einordnung l = .fehlgeburtMitBeschau) :
     vonTotenbeschauAusgenommen (einordnung l) = false := by
   rcases h with h | h <;> simp [h, vonTotenbeschauAusgenommen]

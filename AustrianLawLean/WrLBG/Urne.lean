@@ -58,7 +58,7 @@ weitere Bewilligungsvoraussetzung für eine Privatbegräbnisstätte zur Bestattu
 der Ort der geplanten Errichtung nicht in einer bzw. auf dem Areal einer - zulässigen oder unzulässigen -
 Bestattungsanlage von Leichen, Leichenresten oder Leichenasche liegt.“ Das geht über den Gesetzestext hinaus (Auslegung):
 Er sagt nur „außerhalb einer Bestattungsanlage“. In der geltenden Fassung steht „außerhalb einer Bestattungsanlage“ im
-§ 25 Abs 1 unverändert; das Modell überträgt den Rechtssatz darauf (`nichtAufAnlagenAreal`, *Anwendung auf die geltende
+§ 25 Abs 1 unverändert; das Modell überträgt den Rechtssatz darauf (`aufAnlagenAreal`, *Anwendung auf die geltende
 Fassung*; der Entscheidungstext war über die API nicht zugänglich und ist nicht gelesen). Die Rechtssätze derselben
 Entscheidung zum „äußeren Erscheinungsbild einer Bestattungsanlage“ betreffen § 25 Abs 8 und § 25a Abs 3 in der älteren
 Fassung; diese Sätze stehen in der geltenden Fassung dort nicht mehr (§ 25 Abs 8 hat jetzt den Inhalt „Erlöschen der
@@ -73,7 +73,7 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
   schriftlich zugestimmt haben.
 * **Z 3 und Z 5 des § 25a Abs 1 und Z 2 und Z 4 des § 25 Abs 1** sind Wertungen (Anstand, Urnenhain, öffentliche
   Interessen) und Parameter (`Wertung`, Pflichtfelder).
-* **Zwei Wochen (§ 25a Abs 3):** vierzehn Tage ab Einlangen der Anzeige und der vollständigen Unterlagen; ob das Gesetz einen
+* **Zwei Wochen (§ 25a Abs 3):** vierzehn Tage ab Einlangen des Antrags und der vollständigen Unterlagen; ob das Gesetz einen
   Verschieben-Mechanismus kennt, sagt es nicht (*Lesart*). Das Gesetz knüpft die Pflicht an die Glaubhaftmachung von Z 3 und
   Z 4; die übrigen Voraussetzungen (Z 1, 2, 5) prüft das Modell trotzdem (Abs 1: „unter nachstehenden Voraussetzungen“).
 * **Einen Monat vorher (§ 25a Abs 6):** zurückgerechnet vom Tag der Beendigung um einen Kalendermonat (`Datum.plusMonate`
@@ -88,13 +88,13 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
 * **Mietwohnung:** Wer die Urne in der Wohnung behalten will, braucht die schriftliche Zustimmung der Liegenschafts- bzw.
   Wohnungseigentümer (Z 1); als Mieterin ohne diese Zustimmung ist der Antrag nicht bewilligungsfähig
   (`urne_ohne_eigentuemerzustimmung`).
-* **Ein Hindernis schlägt jede offene Wertung** (`urne_hindernis_schlaegt_offen`): ist die Urne nicht plombiert, ist das
+* **Ein Hindernis schlägt jede offene Wertung** (`urne_nicht_plombiert`, Beispiel `urne_hindernis_schlaegt_offen`): ist die Urne nicht plombiert, ist das
   Ergebnis „nein“, auch wenn Anstand und Urnenhain noch offen sind.
 * **Asche verstreuen:** Außerhalb vorgesehener Bereiche von Bestattungsanlagen ist Verstreuen, Vergraben im Garten oder
   Verbringen ins Wasser in Wien nicht zulässig (`verstreuen_nur_im_streubereich`); beigesetzt werden darf nur in einer
   Erdgrabstelle einer Bestattungsanlage oder einer Privatbegräbnisstätte (`beisetzung_nur_in_anlage_oder_privat`).
 * **Die Urne darf nicht einfach mitgenommen werden:** Ausgefolgt wird nur an Betreiber, befugte Bestattungsunternehmen und
-  Personen mit Bewilligung nach § 25 oder § 25a (`urne_privatperson_ohne_bewilligung`).
+  Personen mit Bewilligung nach § 25 oder § 25a (`urne_privatperson_ohne_bewilligung`); ein Bestattungsunternehmen darf sie einer Person mit Bewilligung nur ausfolgen, nicht versenden (`urne_bestatter_versendung`).
 * **Rechtsprechungssatz:** Eine Privatbegräbnisstätte für Asche auf dem Areal einer Bestattungsanlage ist nie
   bewilligungsfähig (`areal_anlage_nie_bewilligungsfaehig`, VwGH Ra 2021/11/0167).
 
@@ -188,7 +188,7 @@ theorem urne_urnenhain_und_anstand :
     bewilligungsfaehig { musterUrne with verstoesstGegenAnstand := .ja } = .nein := by decide
 
 /-- § 25a Abs 1 Z 2: Ohne Zustimmung der Verstorbenen verweigert ein Kind: nicht bewilligungsfähig; mit der Zustimmung der
-    Verstorbenen nicht. -/
+    Verstorbenen bei sonst gleichen Tatsachen bewilligungsfähig. -/
 theorem urne_zustimmung_z2 :
     bewilligungsfaehig
       { musterUrne with zustimmungVerstorbene := false, angehoerige := ⟨.zugestimmt, .nichtZugestimmt, .nichtVorhanden⟩ }
@@ -381,7 +381,7 @@ def entnahmeSymbolischZulaessig (kleineSymbolischeMenge : Wertung) : Wertung := 
 inductive Empfaenger where
   /-- Betreiberin oder Betreiber einer Bestattungsanlage. -/
   | betreiberBestattungsanlage
-  /-- Ein befugtes Bestattungsunternehmen. -/
+  /-- Ein (befugtes) Bestattungsunternehmen. -/
   | bestattungsunternehmen
   /-- Eine Person, die eine Bewilligung nach § 25 oder § 25a vorweisen kann. -/
   | personMitBewilligung
@@ -389,16 +389,46 @@ inductive Empfaenger where
   | privatpersonOhneBewilligung
   deriving DecidableEq, Repr
 
-/-- § 30 Abs 7: Versendung oder Ausfolgung der Urne nur an Betreiber, befugte Bestattungsunternehmen oder Personen mit
-    Bewilligung nach § 25 oder § 25a. -/
-def urneAusfolgungErlaubt : Empfaenger → Bool
-  | .privatpersonOhneBewilligung => false
-  | _ => true
+/-- Wer die Urne abgibt: im Allgemeinen (§ 30 Abs 7 Satz 1) oder ein Bestattungsunternehmen (Satz 2). -/
+inductive Absender where
+  | allgemein
+  | bestattungsunternehmen
+  deriving DecidableEq, Repr
 
-/-- § 30 Abs 7: Auch eine nahe Angehörige darf die Urne ohne Bewilligung nicht ausgefolgt bekommen. -/
-theorem urne_privatperson_ohne_bewilligung :
-    urneAusfolgungErlaubt .privatpersonOhneBewilligung = false ∧ urneAusfolgungErlaubt .personMitBewilligung = true ∧
-    urneAusfolgungErlaubt .bestattungsunternehmen = true ∧ urneAusfolgungErlaubt .betreiberBestattungsanlage = true := by
-  decide
+/-- Die Art der Abgabe (§ 30 Abs 7: Versendung oder Ausfolgung). -/
+inductive Handlung where
+  | ausfolgen
+  | versenden
+  deriving DecidableEq, Repr
+
+/-- § 30 Abs 7: Satz 1: Versendung oder Ausfolgung der Urne nur an Betreiber einer Bestattungsanlage, ein befugtes
+    Bestattungsunternehmen oder eine Person mit Bewilligung nach § 25 oder § 25a. Satz 2: Das Bestattungsunternehmen darf
+    die Urne nur an ein anderes Bestattungsunternehmen oder den Betreiber einer Bestattungsanlage ausfolgen oder versenden
+    bzw. einer Person mit Bewilligung ausfolgen (nicht versenden). -/
+def urneAbgabeErlaubt : Absender → Handlung → Empfaenger → Bool
+  | _, _, .privatpersonOhneBewilligung => false
+  | .allgemein, _, _ => true
+  | .bestattungsunternehmen, _, .betreiberBestattungsanlage => true
+  | .bestattungsunternehmen, _, .bestattungsunternehmen => true
+  | .bestattungsunternehmen, .ausfolgen, .personMitBewilligung => true
+  | .bestattungsunternehmen, .versenden, .personMitBewilligung => false
+
+/-- § 30 Abs 7: Auch eine nahe Angehörige darf die Urne ohne Bewilligung nicht ausgefolgt bekommen, von niemandem. -/
+theorem urne_privatperson_ohne_bewilligung (a : Absender) (h : Handlung) :
+    urneAbgabeErlaubt a h .privatpersonOhneBewilligung = false := by
+  cases a <;> cases h <;> rfl
+
+/-- § 30 Abs 7 Satz 2: Ein Bestattungsunternehmen darf einer Person mit Bewilligung die Urne ausfolgen, aber nicht
+    versenden; Satz 1 gilt für andere Absender auch für die Versendung. -/
+theorem urne_bestatter_versendung :
+    urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .personMitBewilligung = true ∧
+    urneAbgabeErlaubt .bestattungsunternehmen .versenden .personMitBewilligung = false ∧
+    urneAbgabeErlaubt .allgemein .versenden .personMitBewilligung = true := by decide
+
+/-- Beispiele für die übrigen Empfänger: Das Bestattungsunternehmen darf an das andere Bestattungsunternehmen und an
+    den Betreiber einer Anlage beides. -/
+theorem urne_bestatter_andere :
+    urneAbgabeErlaubt .bestattungsunternehmen .versenden .bestattungsunternehmen = true ∧
+    urneAbgabeErlaubt .bestattungsunternehmen .ausfolgen .betreiberBestattungsanlage = true := by decide
 
 end AustrianLawLean.WrLBG.Urne

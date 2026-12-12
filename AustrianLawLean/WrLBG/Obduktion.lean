@@ -174,9 +174,16 @@ theorem raeume_nein_und_offen :
     zulaessig { muster with raeumeGeeignet := .nein } = .nein ∧
     zulaessig { muster with raeumeGeeignet := .offen } = .offen := by decide
 
-/-- Feststehend schlägt offen: Ist ein Hindernis aus den Tatsachen sicher (hier: keine Todesbescheinigung), bleibt das
-    Ergebnis „nein“, auch wenn die Eignung der Räume offen ist. -/
-theorem privatobduktion_hindernis_schlaegt_offen :
+/-- Feststehend schlägt offen (für jede Privatobduktion): Fehlt die Todesbescheinigung, ist das Ergebnis „nein“, gleich
+    wie die Zustimmung und die Eignung der Räume (auch wenn sie offen sind) ausfallen. -/
+theorem privatobduktion_hindernis_schlaegt_offen (p : Privatobduktion) (h : p.todesbescheinigungAusgestellt = false) :
+    zulaessig p = .nein := by
+  unfold zulaessig
+  generalize zustimmungVorhanden p = z
+  cases z <;> cases p.raeumeGeeignet <;> simp [h, ofBool, und]
+
+/-- Beispiel zu `privatobduktion_hindernis_schlaegt_offen`: Keine Todesbescheinigung und offene Eignung der Räume: „nein“. -/
+theorem hindernis_beispiel :
     zulaessig { muster with todesbescheinigungAusgestellt := false, raeumeGeeignet := .offen } = .nein := by decide
 
 /-- § 13 Abs 4: Entnahme nur von diagnostischem Material (beide Ausgänge). -/
