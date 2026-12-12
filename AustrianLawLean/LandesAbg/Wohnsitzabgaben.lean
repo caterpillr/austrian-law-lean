@@ -925,4 +925,86 @@ theorem ktn_rundung_grenze :
     anpassenZehnCentKtn 4125 1 1 = 4120 ∧ anpassenZehnCentKtn 4126 1 1 = 4130 ∧ anpassenZehnCentKtn 4124 1 1 = 4120 := by
   decide
 
+/-! ### Grenzbeispiele aus dem Mutationstest (Review PR #888)
+
+Die folgenden Beispiele fassen Stellen, die der Mutationstest als ungeprüft gezeigt hat (Beträge des Gesetzes in Tirol und
+Kärnten, Neubau nur im Leerstand, Schwellen, Schuldner, Rundung); sie ändern kein Modell. -/
+
+/-- Tirol, Grundbetrag (Höchstbeträge des Gesetzes, § 4 Abs 3 lit a bis g TFLAG), jede Stufe an ihrer oberen Grenze und die
+    erste Fläche der obersten Stufe: Mindest- und Höchstbetrag in Cent. -/
+example :
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 12, false, .c, 0⟩ = .rahmen ⟨11500, 28000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 12, false, .c, 0⟩ = .rahmen ⟨23000, 56000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 12, false, .c, 0⟩ = .rahmen ⟨34000, 81000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨150, 12, false, .c, 0⟩ = .rahmen ⟨49000, 115000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨200, 12, false, .c, 0⟩ = .rahmen ⟨68000, 161000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨250, 12, false, .c, 0⟩ = .rahmen ⟨88000, 207000⟩ ∧
+    rahmen .tirol .zweitwohnsitz .stichtag2026 .grundbetrag ⟨251, 12, false, .c, 0⟩ = .rahmen ⟨106000, 253000⟩ := by
+  decide
+
+/-- Kärnten: Höchstsätze je Monat in jeder Stufe, Grundbetrag bis 2026 (§ 7 Abs 2 lit a bis d K-ZWAG: 10, 20, 35, 55 Euro) und
+    ab 2027 (§ 8 Abs 1 K-ZWAG 2027: 24, 47, 83, 130 Euro), je an der oberen Grenze der Stufe und eine Fläche darüber. -/
+example :
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨30, 1, false, .c, 0⟩ = .rahmen ⟨0, 1000⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨60, 1, false, .c, 0⟩ = .rahmen ⟨0, 2000⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨90, 1, false, .c, 0⟩ = .rahmen ⟨0, 3500⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .stichtag2026 .grundbetrag ⟨91, 1, false, .c, 0⟩ = .rahmen ⟨0, 5500⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨30, 1, false, .c, 0⟩ = .rahmen ⟨0, 2400⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨31, 1, false, .c, 0⟩ = .rahmen ⟨0, 4700⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨60, 1, false, .c, 0⟩ = .rahmen ⟨0, 4700⟩ ∧
+    rahmen .kaernten .zweitwohnsitz .ab2027 .geltend ⟨61, 1, false, .c, 0⟩ = .rahmen ⟨0, 8300⟩ := by
+  decide
+
+/-- Tirol-Leerstand: 30 v.H. des Basismietwerts, kaufmännisch auf ganze Cent gerundet: 30 % von 15 Cent sind 4,5 Cent, gerundet
+    5 Cent (10 m², zwölf Monate: 6,00 Euro); 30 % von 14 Cent sind 4,2 Cent, gerundet 4 Cent (4,80 Euro). -/
+example :
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, 15⟩ = .rahmen ⟨0, 600⟩ ∧
+    rahmen .tirol .leerstand .stichtag2026 .geltend ⟨10, 12, false, .c, 14⟩ = .rahmen ⟨0, 480⟩ := by
+  decide
+
+/-- Salzburg, Grundbetrag: Nur beim Leerstand gilt für Neubauwohnungen das Doppelte (§ 13 Abs 2 ZWAG: 2.000 statt 1.000 Euro für
+    mehr als 70 bis 100 m²); bei der Zweitwohnsitzabgabe (§ 7 Abs 2) gibt es keine Neubau-Spalte. -/
+example :
+    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 200000⟩ ∧
+    rahmen .salzburg .leerstand .stichtag2026 .grundbetrag ⟨100, 12, false, .c, 0⟩ = .rahmen ⟨0, 100000⟩ ∧
+    rahmen .salzburg .zweitwohnsitz .stichtag2026 .grundbetrag ⟨100, 12, true, .c, 0⟩ = .rahmen ⟨0, 100000⟩ := by
+  decide
+
+/-- Ohne gelesenes Landesgesetz bleibt es bei `nichtGefunden`, auch in der Prüfung (nicht `geltenderWertNichtGelesen`). -/
+example :
+    pruefe .burgenland .zweitwohnsitz .stichtag2026 .geltend ⟨50, 12, false, .c, 0⟩ 1000 = .nichtGefunden ∧
+    pruefe .kaernten .leerstand .stichtag2026 .geltend ⟨50, 12, false, .c, 0⟩ 1000 = .nichtGefunden := by
+  decide
+
+/-- Wochenschwellen an beiden Seiten: Steiermark und Salzburg (Leerstand) 26 Wochen; Vorarlberg 26 (`schwelle_ktn_2027`);
+    Salzburg und Steiermark als Zweitwohnsitzabgabe und Tirol nennen keine Wochenschwelle (`none`). -/
+example :
+    ueberSchwelle .steiermark .leerstand .stichtag2026 26 = some false ∧ ueberSchwelle .steiermark .leerstand .stichtag2026 27 = some true ∧
+    ueberSchwelle .salzburg .leerstand .stichtag2026 26 = some false ∧ ueberSchwelle .salzburg .leerstand .stichtag2026 27 = some true ∧
+    ueberSchwelle .salzburg .zweitwohnsitz .stichtag2026 30 = none ∧ ueberSchwelle .steiermark .zweitwohnsitz .stichtag2026 30 = none ∧
+    ueberSchwelle .tirol .leerstand .stichtag2026 30 = none := by
+  decide
+
+/-- Schuldner bei Überlassung, beidseitig der Grenzen und für jedes Land: Salzburg Zweitwohnsitz ab sechs Monaten der Inhaber, Leerstand
+    immer der Eigentümer; Tirol-Leerstand der Inhaber; Kärnten Zweitwohnsitz nur bei Überlassung für länger als zwölf Monate der Inhaber,
+    Kärnten-Leerstand nicht gefunden (`none`); Vorarlberg der Eigentümer. -/
+example :
+    schuldner .salzburg .zweitwohnsitz (some 5) = some .eigentuemer ∧ schuldner .salzburg .zweitwohnsitz (some 6) = some .inhaber ∧
+    schuldner .salzburg .leerstand (some 12) = some .eigentuemer ∧ schuldner .tirol .leerstand (some 3) = some .inhaber ∧
+    schuldner .kaernten .zweitwohnsitz (some 12) = some .eigentuemer ∧ schuldner .kaernten .zweitwohnsitz (some 13) = some .inhaber ∧
+    schuldner .kaernten .zweitwohnsitz none = some .inhaber ∧ schuldner .kaernten .leerstand none = none ∧
+    schuldner .vorarlberg .zweitwohnsitz (some 24) = some .eigentuemer := by
+  decide
+
+/-- Kärntner Abschlag (§ 8 Abs 3 und 4 K-ZWAG 2027): 0, 10, 15 und 20 vH je nach Zahl der fehlenden Ausstattungsmerkmale, dazu 25 vH bei
+    pauschalierter Aufenthaltsabgabe. -/
+example :
+    ktnAbschlagProzent 0 false = 0 ∧ ktnAbschlagProzent 1 false = 10 ∧ ktnAbschlagProzent 2 false = 15 ∧
+    ktnAbschlagProzent 3 false = 20 ∧ ktnAbschlagProzent 0 true = 25 ∧ ktnAbschlagProzent 2 true = 40 := by
+  decide
+
+/-- Kaufmännische Rundung auf ganze Euro an der Grenze (`anpassenEuro`): 50,49 Euro werden 50 Euro, 50,50 Euro werden 51 Euro. -/
+example : anpassenEuro 10098 1 2 = 5000 ∧ anpassenEuro 10100 1 2 = 5100 := by
+  decide
+
 end AustrianLawLean.LandesAbg.Wohnsitzabgaben

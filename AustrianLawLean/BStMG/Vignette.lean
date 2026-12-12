@@ -125,9 +125,15 @@ Für AP 105 zusätzlich am 7. Dezember 2026: `"BStMG 2002 §11"` beim VwGH (24 R
 VfGH und bei `Justiz` (je 0 Treffer) und `"BStMG 2002 §12"` beim VwGH (4 Rechtssätze, alle VwGH 2003/03/0163, zum
 Gemeingebrauch, nicht zu den Vignettenpreisen) und bei `Justiz` (0 Treffer). Keine Rechtsprechung zur Formel „ab dem
 1. Dezember … zur Benützung berechtigen“ und zur Gültigkeit der Klebevignette 2026 nach dem 30. November 2026.
-Zur Zahl der Tage, an denen eine Vignette berechtigt (Abschnitt „An wie vielen Tagen jede Vignette berechtigt“), am 12. Dezember 2026 erneut `"BStMG 2002 §11"` beim VwGH:
+Zur Zahl der Tage, an denen eine Vignette berechtigt (Abschnitt »An wie vielen Tagen jede Vignette berechtigt«), am 12. Dezember 2026 erneut `"BStMG 2002 §11"` beim VwGH:
 dieselben 24 Rechtssätze (der jüngste vom 10. Juli 2026, Ra 2026/06/0105); nach der Durchsicht vom 7. Dezember betrifft
 keiner die Zahl dieser Tage. § 11 BStMG hat am 12. Dezember 2026 dieselbe Dokumentnummer (`NOR40272738`).
+Zum Beginn der Berechtigung nach dem Kauf einer digitalen Vignette (nicht modelliert, `## Nicht modelliert`) gibt es
+die Rechtssätze VwGH Ra 2023/06/0158 (8. 9. 2023) und Ra 2023/06/0250 (6. 2. 2024, ECLI:AT:VWGH:2024:RA2023060250.L01); der
+zweite sagt für den Konsumenten: »ist der Erwerber frühestens ab dem 18. Tag nach Bezug der digitalen Vignette zur Benützung der
+Autobahnen und Schnellstraßen berechtigt«, für den Unternehmer (kein Rücktrittsrecht) kann »als erster Tag der Gültigkeit der
+digitalen Vignette der Tag des Bezugs gewählt werden«. Das betrifft den frühesten wählbaren ersten Gültigkeitstag, nicht die Zahl
+der Tage ab diesem (Ergänzung im Review PR #888).
 Zur Rechtsnatur der Mautordnung (siehe `## Spannungen`): VwGH Ra 2020/06/0156 (23. 3. 2022), Rechtssatz 4: „Zur
 Rechtsnatur der auf Grundlage des Bundesstraßenfinanzierungsgesetzes erlassenen Mautordnung hat der VwGH bereits
 ausgesprochen, dass diese als Durchführungsverordnung im Sinne des Art. 18 Abs. 2 B-VG zu qualifizieren ist“. Der
@@ -293,7 +299,8 @@ voraus. Für jede Vignette, deren erster Gültigkeitstag ein gültiges Datum ab 
   beiden Lesarten, `LesartAb`, nicht das Außerkrafttreten und nicht die Reihenfolge der Verordnungen).
 * Ob die Mautordnung (Punkt 1.5) mit § 11 Abs 2 Satz 2 BStMG vereinbar ist (Issue 78): keine Entscheidung, auch
   keine Prüfung durch das Modell; die Voreinstellung `.beginn` ist eine Wertung.
-* Der Beginn der Wirksamkeit einer digitalen Vignette nach dem Kauf (Verbraucherrecht, Mautordnung),
+* Der Beginn der Wirksamkeit einer digitalen Vignette nach dem Kauf (Verbraucherrecht, Mautordnung; VwGH Ra 2023/06/0250: für den
+  Konsumenten frühestens ab dem 18. Tag nach dem Bezug, siehe `## Rechtsprechung`),
   Ersatz- und Umregistrierung (§ 11 Abs 4 bis 6), Mitführen der Klebevignette (§ 11 Abs 3), Mautordnung.
 * Die Verordnungen: Mautabschnitte, Ausnahmen nach § 13 Abs 1 und 1b, § 1 Abs 2; die Tarife pro
   Kilometer (§ 9 Abs 2, Verordnung), die Emissionsklassen (§ 9 Abs 8 und 9), Entgelt der Streckenmaut
@@ -1071,6 +1078,24 @@ theorem bruecke_beispiele :
       LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 20⟩ } : Vignette) = false) := by
   decide
 
+/-- Grenzbeispiele zu den Stichtagen der Preisverordnungen (beide Seiten, Review PR #888, Mutationstest): Die Zehntagesvignette
+    ab 22. November 2024 gilt bis Ablauf des 1. Dezember 2024 und ist in der wörtlichen Lesart von der Formel der Verordnung von
+    2024 erfasst, die ab 21. November 2024 (bis 30. November) nicht; in der Beginn-Lesart ist die Eintagesvignette am
+    1. Dezember 2024 erfasst, die am 30. November 2024 nicht. Ebenso für den 1. Dezember 2025. Die Verordnung von 2025 war ab dem
+    23. Oktober 2025 in Kraft: Die Zweimonatsvignette ab 22. Oktober 2025 beginnt davor, die ab 23. Oktober 2025 nicht. -/
+example :
+    (LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zehntages, erster := ⟨2024, 11, 22⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2024 ({ typ := .zehntages, erster := ⟨2024, 11, 21⟩ } : Vignette) = false ∧
+      LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .eintages, erster := ⟨2024, 12, 1⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2024 ({ typ := .eintages, erster := ⟨2024, 11, 30⟩ } : Vignette) = false) ∧
+    (LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 22⟩ } : Vignette) = true ∧
+      LesartAb.wortlaut.erfasst stichtagVpv2025 ({ typ := .zehntages, erster := ⟨2025, 11, 21⟩ } : Vignette) = false ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .eintages, erster := ⟨2025, 12, 1⟩ } : Vignette) = true ∧
+      LesartAb.beginn.erfasst stichtagVpv2025 ({ typ := .eintages, erster := ⟨2025, 11, 30⟩ } : Vignette) = false) ∧
+    (({ typ := .zweimonats, erster := ⟨2025, 10, 22⟩ } : Vignette).erster.toTag < inKraftVpv2025 ∧
+      ¬ (({ typ := .zweimonats, erster := ⟨2025, 10, 23⟩ } : Vignette).erster.toTag < inKraftVpv2025)) := by
+  decide
+
 /-- Befund: Auch die Jahres-Formel der Preisnormen (Jahresvignetten, die im Jahr X zur Benützung berechtigen;
     § 12 Abs 5 letzter Satz BStMG sagt „in dem der Erlassung der Verordnung folgenden Jahr“, § 6 Abs 2 der
     Verordnung von 2024 „im Jahr 2025“) ist wörtlich nicht eindeutig: Die Jahresvignetten 2025 (gilt bis 31. Jänner
@@ -1136,6 +1161,13 @@ example :
     mautpflichtig (some .heer) = false ∧ mautpflichtig none = true := by
   decide
 
+/-- Grenzbeispiel zu `kostenloseVignette` (Review PR #888, Mutationstest): Ein mehrspuriges Fahrzeug mit genau 3 500 kg
+    („bis 3,5 Tonnen“) hat Anspruch, eines mit 3 501 kg nicht. -/
+example :
+    kostenloseVignette ⟨true, true, true⟩ { spur := .mehrspurig, gesamtmasseKg := 3500 } = true ∧
+    kostenloseVignette ⟨true, true, true⟩ { spur := .mehrspurig, gesamtmasseKg := 3501 } = false := by
+  decide
+
 /-! ## Fahrleistungsabhängige Maut: Staffel nach Achsen (§ 9 Abs 5) -/
 
 /-- § 9 Abs 5 Z 1 bis 3 BStMG: Faktor in vH des Grundtarifs nach der Zahl der Achsen. Weniger als zwei
@@ -1158,6 +1190,11 @@ theorem achsenfaktor_monoton (a b x y : Nat) (h : a ≤ b) (ha : achsenfaktor a 
 /-- Beispiele: Grundtarif 10 000 hundertstel Cent je Kilometer (angenommen, nicht aus dem RIS). -/
 example : tarifJeKm 10000 2 = some 10000 ∧ tarifJeKm 10000 3 = some 14000 ∧
     tarifJeKm 10000 4 = some 21000 ∧ tarifJeKm 10000 1 = none := by
+  decide
+
+/-- Rundungsbeispiel zu `tarifJeKm` (Review PR #888, Mutationstest): Grundtarif 5 mal 210 vH sind 10,5, kaufmännisch gerundet 11
+    (nicht 10); 11 mal 140 vH sind 15,4, gerundet 15. -/
+example : tarifJeKm 5 4 = some 11 ∧ tarifJeKm 11 3 = some 15 := by
   decide
 
 end AustrianLawLean.BStMG.Vignette
