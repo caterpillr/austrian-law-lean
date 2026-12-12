@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.Betriebsratswahl
 open AustrianLawLean.Grundlagen AustrianLawLean.ArbVG.Wahlrecht AustrianLawLean.ArbVG.WahlrechtAllaussagen
   AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Ich arbeite seit 31. Jänner 2026 im Betrieb, bin 30 Jahre alt und kein Angehöriger des Inhabers. Die Betriebsratswahl wird am 30. Juli 2026
-    ausgeschrieben. Kann ich kandidieren? Und wenn sie einen Tag später ausgeschrieben wird?
+    ausgeschrieben. Kann ich kandidieren? Und wenn sie einen Tag später ausgeschrieben wird? (Ich bin Arbeitnehmer, kein Heimarbeiter und kein Angehöriger eines Organmitglieds; der Betrieb ist weder neuerrichtet noch ein Saisonbetrieb.)
     **Antwort:** Nein am 30. Juli, ja am 31. Juli (nach dem Modell; der Betrieb ist weder neuerrichtet noch ein Saisonbetrieb). Wählbar ist, wer „seit mindestens
     sechs Monaten“ im Betrieb oder Unternehmen beschäftigt ist (§ 53 Abs 1 Z 2 ArbVG). Das Modell zählt bis zum Tag der Ausschreibung und mit der Monatsrechnung des § 32 Abs 2 AVG
     (**Lesart**, `ArbVG.Wahlrecht`): sechs Monate nach dem 31. Jänner ist der 31. Juli, 181 Tage später. Kürzer als 181 Tage reicht für niemanden, 184 Tage genügen immer
@@ -35,9 +35,8 @@ theorem frage_wahlvorschlag_kandidaten_unterschreiben :
   decide
 
 open AustrianLawLean.ArbVG.Wahlrecht AustrianLawLean.ArbVG.WahlrechtAllaussagen AustrianLawLean.Grundlagen.Wertung.Wertung in
-/-- **Frage:** Unser Betriebsrat hat zwei Mitglieder, eines ist ausgetreten. Ist er jetzt funktionsunfähig, sodass seine Tätigkeitsdauer endet? Und wie wäre es bei vier
-    Mitgliedern?
-    **Antwort:** Bei zwei Mitgliedern ja, bei vier offen. Der OGH sagt in RS0050976: „Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der Betriebsrat
+/-- **Frage:** Unser Betriebsrat hat zwei Mitglieder, eines ist ausgetreten. Ist er jetzt funktionsunfähig? Und wie wäre es bei vier Mitgliedern, von denen eines ausgetreten ist? (Kein Ersatzmitglied rückt nach, § 64 ist nicht modelliert.)
+    **Antwort:** Ja bei zwei Mitgliedern, offen bei vier; ob dadurch die Tätigkeitsdauer endet, beantwortet der Satz nicht (er prüft nur das Indiz des § 62 Z 2, nicht die übrigen Gründe). Der OGH sagt in RS0050976: „Scheidet bei einem Betriebsrat mit nur zwei Mitgliedern ein Mitglied aus, wird der Betriebsrat
     funktionsunfähig.“ Dass das auch die „dauernde“ Funktionsunfähigkeit des § 62 Z 2 ArbVG ist, ist eine **Lesart** des Modells (Spannungen in `ArbVG.Wahlrecht`). Bei vier
     Mitgliedern ist nach dem Wortlaut („unter die Hälfte“) mit drei verbleibenden Mitgliedern die Hälfte nicht unterschritten (erst bei einem verbleibenden: ja); das Modell sagt dann nicht „nein“, sondern „offen“,
     weil die Aufzählung des § 62 Z 2 („insbesondere“) nicht abschließt (`indiz_ab_drei_mitgliedern`, `indiz_ein_ausscheiden`). -/

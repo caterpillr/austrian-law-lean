@@ -1,4 +1,5 @@
 import AustrianLawLean.ArbVG.Wahlrecht
+import AustrianLawLean.Grundlagen.Pflichtschablone
 
 /-!
 # Betriebsratswahl: Allaussagen statt Einzelwerte (§§ 52, 53, 55, 62 ArbVG)
@@ -11,13 +12,14 @@ Fassung: wie `ArbVG.Wahlrecht` (RIS, geltende Fassung am 10. Dezember 2026; Arbe
 Aussagen für **alle** Eingaben:
 
 * **Aktives Wahlrecht (§ 52 Abs 1):** `aktiv_unter_sechzehn`, `aktiv_nicht_am_wahltag`, `aktiv_nicht_am_stichtag`, `aktiv_ab_sechzehn`.
-* **Unterstützungsunterschriften (§ 55 Abs 4 Satz 2 bis 4):** `unterschriften_doppelte_mitgliederzahl`, `unterschriften_mono`, `unterschriften_none_iff`;
+* **Unterstützungsunterschriften (§ 55 Abs 4 Satz 2 bis 4; Betriebe von 5 bis 100 Arbeitnehmern):** `unterschriften_doppelte_mitgliederzahl`, `unterschriften_mono`, `unterschriften_none_iff`;
   `wahlvorschlag_iff` (gültig genau dann, wenn mindestens so viele Nicht-Wahlwerber unterschrieben haben, wie Mitglieder zu wählen sind, und alle
   Unterschriften zusammen die doppelte Mitgliederzahl erreichen), `wahlvorschlag_wahlwerber_allein`, `wahlvorschlag_wahlwerber_deckel`,
   `wahlvorschlag_mono`.
 * **Sechs Monate (§ 53 Abs 1 Z 2, Lesart des Moduls `ArbVG.Wahlrecht`):** `sechsMonate_iff_tage` (Tageszahlen), `sechsMonate_mono_ausschreibung`,
   `sechsMonate_mono_beginn`, `sechsMonate_unter_181`, `sechsMonate_ab_184`; die Schranken 181 und 184 Tage folgen aus `Grundlagen.Datum.monate_laenge`,
   sind dort für sechs Monate scharf (`Grundlagen.Datum.monate_untergrenze_erreicht`, `Grundlagen.Datum.monate_obergrenze_erreicht`).
+* **Wählbarkeit (§ 53 Abs 1 Z 1 und Abs 3):** `wahlbar_unter_achtzehn`, `wahlbar_ausgeschlossen`.
 * **Beendigung (§ 62):** `endetVorzeitig_ja_iff`, `endetVorzeitig_nein_iff` (Rechenregel der Verknüpfung), `indiz_ja_iff`, `indiz_sonst_offen`,
   `indiz_ab_drei_mitgliedern`, `indiz_ein_ausscheiden`.
 
@@ -151,7 +153,7 @@ theorem wahlvorschlag_wahlwerber_deckel (a u w : Nat) (h1 : 5 ≤ a) (h2 : a ≤
   simp only [Option.some.injEq, decide_eq_decide]
   omega
 
-/-- **Satz (Monotonie):** Wer mehr Unterschriften (anderer Arbeitnehmer oder von Wahlwerbern) beibringt, macht einen gültigen Wahlvorschlag nicht ungültig. -/
+/-- **Satz (Monotonie, 5 bis 100 Arbeitnehmer):** Wer mehr Unterschriften (anderer Arbeitnehmer oder von Wahlwerbern) beibringt, macht einen gültigen Wahlvorschlag nicht ungültig. -/
 theorem wahlvorschlag_mono (a u w u' w' : Nat) (h1 : 5 ≤ a) (h2 : a ≤ 100) (hu : u ≤ u') (hw : w ≤ w')
     (h : wahlvorschlagGueltig a u w = some true) : wahlvorschlagGueltig a u' w' = some true := by
   rw [wahlvorschlag_iff a u w h1 h2] at h
@@ -167,29 +169,6 @@ example :
 
 /-! ## Sechs Monate Beschäftigung (§ 53 Abs 1 Z 2) -/
 
-/-- Hilfssatz: Für gültige Daten ab 2000 ist die kalendarische Ordnung `le` die Ordnung der Tageszahlen. -/
-theorem le_iff_toTag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
-    Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
-  constructor
-  · intro h
-    cases hc : decide (Datum.toTag a ≤ Datum.toTag b)
-    · have hc' : ¬ Datum.toTag a ≤ Datum.toTag b := by simpa using hc
-      have hlt : Datum.lt b a = true := Datum.lt_of_toTag_lt b a hb ha ha2 (by omega)
-      have := Datum.le_eq_false_of_lt a b hlt
-      rw [this] at h
-      exact absurd h (by decide)
-    · simpa using hc
-  · intro h
-    cases hc : Datum.le a b
-    · have hs : ¬ a.schluessel ≤ b.schluessel := fun hh => by
-        have := (Datum.le_iff_schluessel a b ha hb).2 hh
-        rw [hc] at this
-        exact absurd this (by decide)
-      have hlt : Datum.lt b a = true := (Datum.lt_iff_schluessel b a hb ha).2 (by omega)
-      have := Datum.toTag_lt b a hb ha hb2 hlt
-      omega
-    · rfl
-
 /-- Das Jahr der Monatsrechnung liegt nicht vor dem Jahr des Beginns (Hilfssatz). -/
 theorem jahr_plusMonate (d : Datum) (n : Nat) : d.jahr ≤ (Datum.plusMonate d n).jahr := by
   simp only [Datum.plusMonate]
@@ -202,7 +181,7 @@ theorem sechsMonate_iff_tage (k : Kandidat) (h1 : k.beschaeftigtSeit.gueltig = t
     sechsMonateBeschaeftigt k = true ↔
       Datum.toTag (k.beschaeftigtSeit.plusMonate 6) ≤ Datum.toTag k.ausschreibung := by
   unfold sechsMonateBeschaeftigt
-  exact le_iff_toTag _ _ (Datum.plusMonate_klemmt _ _ h1).1 h2 (by have := jahr_plusMonate k.beschaeftigtSeit 6; omega) h4
+  exact AustrianLawLean.Grundlagen.Pflichtschablone.Pflicht.le_iff_toTag _ _ (Datum.plusMonate_klemmt _ _ h1).1 h2 (by have := jahr_plusMonate k.beschaeftigtSeit 6; omega) h4
 
 /-- **Satz (kürzer als 181 Tage reicht nie):** Liegt die Ausschreibung weniger als 181 Tage nach Beginn der Beschäftigung, ist die Sechsmonatsfrist
 (Lesart des Moduls `ArbVG.Wahlrecht`) nie erfüllt, für jedes gültige Datum ab 2000. 181 Tage kommen bei einem Beginn am 31. Jänner bis 31. Juli vor
@@ -233,7 +212,7 @@ theorem sechsMonate_mono_ausschreibung (k : Kandidat) (a' : Datum) (h1 : k.besch
     (h2 : k.ausschreibung.gueltig = true) (h2' : a'.gueltig = true) (h3 : 2000 ≤ k.beschaeftigtSeit.jahr)
     (h4 : 2000 ≤ k.ausschreibung.jahr) (h4' : 2000 ≤ a'.jahr) (hle : Datum.le k.ausschreibung a' = true)
     (h : sechsMonateBeschaeftigt k = true) : sechsMonateBeschaeftigt { k with ausschreibung := a' } = true := by
-  have e := (le_iff_toTag _ _ h2 h2' h4 h4').1 hle
+  have e := (AustrianLawLean.Grundlagen.Pflichtschablone.Pflicht.le_iff_toTag _ _ h2 h2' h4 h4').1 hle
   have := (sechsMonate_iff_tage k h1 h2 h3 h4).1 h
   exact (sechsMonate_iff_tage { k with ausschreibung := a' } h1 h2' h3 h4').2 (by simp only; omega)
 
@@ -254,6 +233,34 @@ example :
     sechsMonateBeschaeftigt { beispielKandidat with beschaeftigtSeit := ⟨2026, 1, 31⟩, ausschreibung := ⟨2026, 7, 31⟩ } = true ∧
     sechsMonateBeschaeftigt { beispielKandidat with beschaeftigtSeit := ⟨2027, 3, 1⟩, ausschreibung := ⟨2027, 9, 1⟩ } = true ∧
     Datum.toTag ⟨2027, 9, 1⟩ = Datum.toTag ⟨2027, 3, 1⟩ + 184 := by
+  decide
+
+/-- Gegenbeispiel zur Schärfe von `sechsMonate_ab_184`: Beginn 1. März 2027, Ausschreibung am 31. August 2027 (183 Tage): noch nicht erfüllt, einen Tag
+später (184 Tage) erfüllt. -/
+example :
+    sechsMonateBeschaeftigt { beispielKandidat with beschaeftigtSeit := ⟨2027, 3, 1⟩, ausschreibung := ⟨2027, 8, 31⟩ } = false ∧
+    Datum.toTag ⟨2027, 8, 31⟩ = Datum.toTag ⟨2027, 3, 1⟩ + 183 := by
+  decide
+
+/-! ## Wählbarkeit (§ 53 Abs 1 und 3) -/
+
+/-- **Satz (§ 53 Abs 1 Z 1, für jeden Kandidaten unter 18):** Wer am Tag der Ausschreibung das 18. Lebensjahr nicht vollendet hat, ist nicht wählbar, gleich was
+sonst feststeht oder offen ist. -/
+theorem wahlbar_unter_achtzehn (k : Kandidat) (h : k.alterAmTagDerAusschreibung < 18) : wahlbar k = nein := by
+  have h' : decide (18 ≤ k.alterAmTagDerAusschreibung) = false := by simp; omega
+  simp [wahlbar, h', ofBool, und]
+
+/-- **Satz (§ 53 Abs 3, für jeden Kandidaten):** Wer Angehöriger des Betriebsinhabers oder eines Organmitglieds oder Heimarbeiter ist, ist nicht wählbar, gleich
+welches Alter, welche Beschäftigungsdauer und ob der Betrieb neuerrichtet ist (Abs 3 geht Abs 5 vor, weil Abs 5 nur die Sechsmonatsfrist des Abs 1 Z 2 betrifft). -/
+theorem wahlbar_ausgeschlossen (k : Kandidat)
+    (h : k.angehoerigerDesBetriebsinhabers = true ∨ k.angehoerigerEinesOrganmitglieds = true ∨ k.heimarbeiter = true) : wahlbar k = nein := by
+  rcases h with h | h | h <;> simp [wahlbar, h, ofBool, und]
+
+/-- Beispiel zu `wahlbar_unter_achtzehn` und `wahlbar_ausgeschlossen`: Ein 17-Jähriger mit offener Arbeitnehmereigenschaft ist nicht wählbar; eine
+Heimarbeiterin im neuerrichteten Betrieb auch nicht. -/
+example :
+    wahlbar { beispielKandidat with alterAmTagDerAusschreibung := 17, arbeitnehmer := offen } = nein ∧
+    wahlbar { beispielKandidat with heimarbeiter := true, neuerrichtetOderSaisonbetrieb := ja } = nein := by
   decide
 
 /-! ## Beendigung der Tätigkeitsdauer (§ 62) -/
@@ -330,8 +337,9 @@ theorem indiz_ab_drei_mitgliedern (soll v : Nat) (h : 3 ≤ soll) :
   · rw [indiz_ja_iff]; omega
 
 /-- **Satz (ein einziges Ausscheiden):** Scheidet genau ein Mitglied aus (`verbleibend = soll - 1`), ist das Indiz bei einer Sollzahl von 1 und 2 `ja`, ab 3
-Mitgliedern nie. Ein Betriebsrat mit der Mindestzahl von 5 Arbeitnehmern (ein Mitglied) oder 10 Arbeitnehmern (zwei Mitglieder) ist also nach dem Ausscheiden eines
-Mitglieds funktionsunfähig, größere Betriebsräte nach dem Modell nicht allein deswegen. -/
+Mitgliedern nie. Nach der Lesart des Moduls `ArbVG.Wahlrecht` (RS0050976 auf § 62 Z 2 angewandt) liefert das Indiz also bei Betriebsräten mit einem Mitglied (5 bis 9
+Arbeitnehmer) und mit zwei Mitgliedern (10 bis 19 Arbeitnehmer) nach dem Ausscheiden eines Mitglieds `ja`, bei größeren Betriebsräten nicht allein deswegen
+(der Satz selbst handelt von der Sollzahl; die Verbindung zur Arbeitnehmerzahl ist `ArbVG.Betriebsrat.mitgliederzahl`). -/
 theorem indiz_ein_ausscheiden (soll : Nat) (h : 1 ≤ soll) :
     funktionsunfaehigkeitsIndiz soll (soll - 1) = ja ↔ soll ≤ 2 := by
   rw [indiz_ja_iff]
