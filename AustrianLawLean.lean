@@ -1459,3 +1459,5 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.ArbVG.WahlrechtAllaussagen
+import AustrianLawLean.Fragen.Betriebsratswahl
