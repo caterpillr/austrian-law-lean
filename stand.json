@@ -15717,6 +15717,7 @@
       "nummer": "41",
       "dokumentnummer": "NOR40278486",
       "dateien": [
+        "AustrianLawLean/BBG/Behindertenpass.lean",
         "AustrianLawLean/BBG/Verfahren.lean",
         "AustrianLawLean/Faelle/Behindertenpass.lean"
       ],
@@ -15733,6 +15734,7 @@
       "dokumentnummer": "NOR40263948",
       "dateien": [
         "AustrianLawLean/BBG/Behindertenpass.lean",
+        "AustrianLawLean/BBG/Zusatzeintragungen.lean",
         "AustrianLawLean/Faelle/Behindertenpass.lean"
       ]
     },
@@ -15792,6 +15794,17 @@
       "dateien": [
         "AustrianLawLean/BBG/Zusatzeintragungen.lean"
       ]
+    },
+    {
+      "kurz": "BBG",
+      "gesetzesnummer": "10008713",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40278487",
+      "dateien": [
+        "AustrianLawLean/BBG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 28 zitiert (Inkrafttreten von § 41 Abs 1a)"
     },
     {
       "kurz": "BBG",

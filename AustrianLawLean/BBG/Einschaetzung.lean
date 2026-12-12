@@ -225,6 +225,10 @@ theorem zweimal_dreissig_offen :
     mindestensFuenfzig [40] .ja = .nein := by
   decide
 
+/-- **Beispiel (leere Liste):** Ohne Einzelwert ist der höchste Wert 0 (`hoechster`), der Gesamtgrad ohne Erhöhung 0, und die Schwelle
+    von 50 vH steht als nicht erreicht fest (nicht offen). -/
+example : hoechster ([] : List Nat) = 0 ∧ gesamtgrad [] 0 = 0 ∧ mindestensFuenfzig [] .offen = .nein := by decide
+
 /-- **Satz (Schnittstelle, `mindestensFuenfzig`):** Für jede Liste von Einzelwerten ist das Ergebnis monoton und exakt in der
     Wertung: Ist es offen, entscheiden `ja` und `nein` es verschieden. -/
 theorem mindestensFuenfzig_monoton_exakt (werte : List Nat) :

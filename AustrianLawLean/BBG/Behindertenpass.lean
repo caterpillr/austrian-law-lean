@@ -5,8 +5,9 @@ import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 # Behindertenpass: wer ihn bekommt, wie lange er gilt, wann er eingezogen wird (§§ 40, 42 bis 45 BBG)
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bundesbehindertengesetz (BBG), BGBl. Nr. 283/1990,
-Gesetzesnummer 10008713: § 40 (`NOR40035675`, seit 1. 1. 2003), § 42 (`NOR40263948`, seit 19. 7. 2024), § 43 (`NOR40263949`,
-seit 19. 7. 2024), § 44 (`NOR12104729`, seit 1. 7. 1990), § 45 (`NOR40263950`, seit 19. 7. 2024).
+Gesetzesnummer 10008713: § 40 (`NOR40035675`, seit 1. 1. 2003), § 41 (`NOR40278486`, seit 1. 9. 2026; hier nur Abs 1 Satz 2 Z 3
+zitiert), § 42 (`NOR40263948`, seit 19. 7. 2024), § 43 (`NOR40263949`, seit 19. 7. 2024), § 44 (`NOR12104729`, seit 1. 7. 1990),
+§ 45 (`NOR40263950`, seit 19. 7. 2024).
 
 Zitate:
 * **§ 40 Abs 1 BBG:** „Behinderten Menschen mit Wohnsitz oder gewöhnlichem Aufenthalt im Inland und einem Grad der Behinderung
@@ -401,6 +402,14 @@ def eigenerBescheid : Erledigung → Bool
 theorem jede_erledigung_bescheid (e : Erledigung) :
     eigenerBescheid e = true ∨ e = .stattgegeben := by
   cases e <;> simp [eigenerBescheid]
+
+/-- **Beispiel (jede Erledigung):** Das Stattgeben ergeht ohne eigenen Bescheid (der ausgestellte Pass hat selbst Bescheidcharakter,
+    § 45 Abs 2 Satz 2); Nicht-Stattgeben, Einstellung, Einziehung des Passes und Einziehung des Parkausweises ergehen als Bescheid
+    (§ 45 Abs 2 Satz 1). -/
+theorem eigenerBescheid_beispiele :
+    eigenerBescheid .stattgegeben = false ∧ eigenerBescheid .nichtStattgegeben = true ∧ eigenerBescheid .eingestellt = true ∧
+    eigenerBescheid .passEingezogen = true ∧ eigenerBescheid .parkausweisEingezogen = true := by
+  decide
 
 /-- § 43 Abs 1 Satz 2: Bei Wegfall der Voraussetzungen ist einzuziehen. `voraussetzungenBestehen` ist das Ergebnis der Prüfung
     nach § 40 (`pruefe`), angewandt auf die neue Lage. **Lesart:** Ein offenes Ergebnis zieht keine Einziehung nach sich, es

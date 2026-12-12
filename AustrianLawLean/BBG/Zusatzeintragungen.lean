@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Verordnung über die Ausstellung von Behindertenpässen und von
 Parkausweisen, BGBl. II Nr. 495/2013, Gesetzesnummer 20008748: § 1 (`NOR40186879`, seit 22. 9. 2016), § 3 (`NOR40160413`, seit
-1. 1. 2014). Bundesbehindertengesetz (BBG), Gesetzesnummer 10008713: § 43 (`NOR40263949`, seit 19. 7. 2024), § 48
-(`NOR12108190`, seit 1. 1. 1994).
+1. 1. 2014). Bundesbehindertengesetz (BBG), Gesetzesnummer 10008713: § 42 (`NOR40263948`, seit 19. 7. 2024), § 43 (`NOR40263949`,
+seit 19. 7. 2024), § 48 (`NOR12108190`, seit 1. 1. 1994).
 
 Zitate (§ 1 Abs 4 der Verordnung, „Auf Antrag des Menschen mit Behinderung ist jedenfalls einzutragen:“):
 * **Z 1 lit c:** „gehörlos oder schwer hörbehindert ist; die Eintragung gehörlos ist bei einem Grad der Behinderung von 80%
@@ -50,6 +50,8 @@ Zitate (§ 1 Abs 4 der Verordnung, „Auf Antrag des Menschen mit Behinderung is
   „Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel wegen dauernder Gesundheitsschädigung oder Blindheit“ ist der
   Eintragung „Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel wegen dauerhafter Mobilitätseinschränkung aufgrund einer
   Behinderung“ gleichzuhalten.“
+* **§ 42 Abs 1 Satz 2 BBG:** „Zusätzliche Eintragungen, die dem Nachweis von Rechten und Vergünstigungen dienen, sind auf Antrag des
+  Menschen mit Behinderungen zulässig.“
 * **§ 43 Abs 1a BBG:** „Liegt die Zusatzeintragung „Unzumutbarkeit der Benützung öffentlicher Verkehrsmittel wegen dauerhafter
   Mobilitätseinschränkung aufgrund einer Behinderung“ oder ein gültiger Behindertenpass nicht mehr vor, hat der Inhaber oder die
   Inhaberin den gemäß § 29b Abs. 1 […] StVO 1960 […] ausgestellten Ausweis (Parkausweis für Menschen mit Behinderungen) dem
@@ -263,6 +265,16 @@ theorem hoeren_altersgrenzen :
     hoereintragung .beide .einschaetzungsverordnung 30 50 = .schwerHoerbehindert ∧
     hoereintragung .beide .richtsatzverordnung 30 69 = .schwerHoerbehindert ∧
     hoereintragung .beide .richtsatzverordnung 30 70 = .gehoerlos := by
+  decide
+
+/-- **Grenze beidseitig (Richtsatzverordnung, „schwer hörbehindert“):** Nach der Position 643 der Richtsatzverordnung gibt 49 vH keinen
+    Anspruch auf eine der beiden Eintragungen, 50 vH „schwer hörbehindert“; für ein Kind gilt dasselbe wie für Erwachsene, weil die
+    Kinderregel nur die Position 12.02.01 der Einschätzungsverordnung betrifft. -/
+theorem hoeren_richtsatz_schwer :
+    hoereintragung .beide .richtsatzverordnung 30 49 = .keine ∧
+    hoereintragung .beide .richtsatzverordnung 30 50 = .schwerHoerbehindert ∧
+    hoereintragung .beide .richtsatzverordnung 8 49 = .keine ∧
+    hoereintragung .beide .richtsatzverordnung 8 50 = .schwerHoerbehindert := by
   decide
 
 /-- **Grenzen beidseitig (Kinderschwellen, Lesart „beide“):** Mit 9 Jahren geben 89 vH keinen Anspruch auf eine Eintragung,
@@ -511,8 +523,8 @@ structure Mobilitaet where
   /-- Die Mobilitätseinschränkung ist dauerhaft (Wertung; VwGH Ra 2017/11/0008). -/
   dauerhaft : Wertung
   /-- Fünfter Spiegelstrich: Eine hochgradige Sehbehinderung, Blindheit oder Taubblindheit nach Abs 4 Z 1 lit b oder d liegt vor
-      (Tatsache: die Voraussetzungen jener Eintragungen sind erfüllt; anders als in Z 2 lit a verlangt Z 3 nicht, dass die
-      Eintragung schon besteht). -/
+      (Tatsache: die Voraussetzungen jener Eintragungen sind erfüllt). **Lesart:** Anders als Z 2 lit a („über eine Eintragung […]
+      verfügen“) sagt Z 3 „vorliegen“ und verlangt deshalb nicht, dass die Eintragung schon besteht. -/
   sehenTaubblind : Bool
   /-- Erster bis vierter Spiegelstrich: erhebliche Einschränkungen der unteren Extremitäten, der körperlichen Belastbarkeit, psychischer,
       neurologischer oder intellektueller Fähigkeiten, oder schwere anhaltende Erkrankung des Immunsystems (Wertung). -/

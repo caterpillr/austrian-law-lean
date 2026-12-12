@@ -9,7 +9,7 @@ import AustrianLawLean.VwGVG.Beschwerde
 
 Fassung: RIS, geltende Fassung am 11. Dezember 2026, CC BY 4.0. Bundesbehindertengesetz (BBG), Gesetzesnummer 10008713:
 § 41 (`NOR40278486`, seit 1. 9. 2026), § 43 (`NOR40263949`, seit 19. 7. 2024), § 45 (`NOR40263950`, seit 19. 7. 2024), § 46
-(`NOR40170149`, seit 1. 7. 2015). Verwaltungsgerichtsverfahrensgesetz (VwGVG) § 14 (`NOR40235308`).
+(`NOR40170149`, seit 1. 7. 2015), § 54 (`NOR40278487`, seit 2. 7. 2026). Verwaltungsgerichtsverfahrensgesetz (VwGVG) § 14 (`NOR40235308`).
 
 **Stand von § 41:** § 41 in dieser Fassung gilt seit 1. 9. 2026 (neuer Abs 1a; § 54 Abs 28 BBG: „§ 41 Abs. 1a in der Fassung des
 Bundesgesetzes BGBl. I Nr. 45/2026 tritt mit 1. September 2026 in Kraft.“). Abs 2 ist gegenüber der früheren Fassung

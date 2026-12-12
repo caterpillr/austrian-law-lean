@@ -47,8 +47,9 @@ zweites Mal operiert wurde?
   hin entscheidet die Behörde die Wertung; der Fall nimmt an, dass sie die Eintragung vornimmt. Mit der Eintragung im gültigen Pass
   ist der Parkausweis nach § 3 Abs 1 der Verordnung auszustellen, und die Eintragung erfüllt § 4 Abs 3 Z 9 lit b VersStG
   (`auer_parkausweis`). Die übrigen Voraussetzungen der Befreiung (Zulassung, Verwendung, ein Fahrzeug, Ansuchen) nimmt der Fall an.
-* **Ein neuer Antrag binnen eines Jahres.** Ein Antrag am 1. März 2027 wäre zurückzuweisen gewesen: Die zweite Operation ist eine
-  Änderung, die erst ein Gutachten feststellen kann, also nicht offenkundig (VwGH 2008/11/0083). Wann die Sperre endet, hängt an
+* **Ein neuer Antrag binnen eines Jahres.** Ein Antrag am 1. März 2027 wäre zurückzuweisen gewesen, **wenn** die zweite Operation eine
+  Änderung ist, die erst ein Gutachten feststellen kann, also nicht offenkundig (VwGH 2008/11/0083); der Fall **nimmt das an**
+  (`pruefungNoetig = .ja`), die Wertung steht nicht im Gesetz. Wann die Sperre endet, hängt an
   einer **Lesart**: Rechnet man das Jahr ab der Zustellung des Bescheids (4. Dezember 2026), ist ein Antrag ab 5. Dezember 2027
   inhaltlich zu prüfen; rechnet man ab dem Tag, an dem die Beschwerdefrist abläuft (15. Jänner 2027; die Rechtskraft tritt mit dem
   Ende dieses Tages ein), erst ab 16. Jänner 2028. Der Antrag vom 1. März 2027 ist nach beiden Rechnungen gesperrt
@@ -124,7 +125,7 @@ theorem auer_parkausweis :
   decide
 
 open BBG.Verfahren in
-/-- Neuer Antrag am 1. März 2027 nach Abweisung: Die zweite Operation braucht ein Gutachten, ist also nicht offenkundig:
+/-- Neuer Antrag am 1. März 2027 nach Abweisung: Annahme des Falls: Die zweite Operation braucht ein Gutachten, ist also nicht offenkundig:
     zurückzuweisen, ob das Jahr ab der Zustellung (4. Dezember 2026) oder ab dem Tag des Ablaufs der Beschwerdefrist (15. Jänner 2027;
     die Rechtskraft tritt mit dem Ende dieses Tages ein) gerechnet wird. Ab der Zustellung gerechnet am 4. Dezember 2027 noch
     gesperrt, am 5. Dezember 2027 nicht mehr; ab dem 15. Jänner 2027 gerechnet am 15. Jänner 2028 noch gesperrt, am 16. Jänner 2028
