@@ -42466,7 +42466,8 @@
       "dokumentnummer": "NOR40232719",
       "dateien": [
         "AustrianLawLean/Faelle/LandarbeitsG.lean",
-        "AustrianLawLean/LAG/Urlaub.lean"
+        "AustrianLawLean/LAG/Urlaub.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
       ]
     },
     {
@@ -50715,6 +50716,28 @@
         "AustrianLawLean/LandesAbg/Wohnsitzabgaben.lean"
       ],
       "notiz": "Verordnung der Landesregierung LGBl. Nr. 85/2025, Höchstbeträge der Freizeitwohnsitzabgabe ab 1. 1. 2026 (309 bis 2.788 Euro); im Modell tirolMaxGeltend, nachgerechnet in tirol_vo_faktor."
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40255855",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 (Karenz bis zum Ablauf des 22. Lebensmonats) und Abs 5 (mindestens zwei Monate) zitiert, nur als Hintergrund; Voraussetzungen der Karenz nicht modelliert"
+    },
+    {
+      "kurz": "LAG 2021",
+      "gesetzesnummer": "20011524",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40255856",
+      "dateien": [
+        "AustrianLawLean/LAG/UrlaubKarenz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 3 (Teilung, Mindestdauer eines Karenzteils) zitiert, nur als Hintergrund"
     }
   ],
   "judikatur": [
@@ -51056,6 +51079,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean"
       ],
       "gesichtet": []
@@ -58635,6 +58659,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/LAG/Urlaub.lean",
+        "AustrianLawLean/LAG/UrlaubKarenz.lean",
         "AustrianLawLean/LAG/Urlaubsersatz.lean"
       ],
       "notiz": "0 Treffer zu LAG 2021; RS0063938 (OGH 4Ob72/82, UrlG und LAG 1984 §§ 65b, 68) zitiert, Vorgängerrecht, nicht übertragen"
