@@ -2,8 +2,10 @@
 # ÖH-Beitrag (§ 38 HSG 2014)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Abs 3 erneut gelesen am 12. Dezember 2026), Hochschülerinnen- und
-Hochschülerschaftsgesetz 2014, § 38 (`NOR40256629`). Abs 2 und Abs 3 lauten schon in der Fassung vom 1. Jänner 2015
-(`NOR40163340`, historisch) wörtlich gleich.
+Hochschülerschaftsgesetz 2014, § 38 (`NOR40256629`). Abs 2 Satz 2 und Abs 3 lauten schon in der Fassung vom 1. Jänner 2015
+(`NOR40163340`, historisch) wörtlich gleich; Abs 2 Satz 1 verpflichtete damals die ÖH: „Die Österreichische
+Hochschülerinnen- und Hochschülerschaft ist verpflichtet, von jedem ihrer ordentlichen Mitglieder einen
+Studierendenbeitrag einzuheben.“
 
 Zitate:
 * **§ 38 Abs 2 HSG 2014:** „Die ordentlichen Mitglieder der Österreichischen Hochschülerinnen- und
@@ -50,7 +52,7 @@ Landesstatistik Steiermark: 2014 110,1; 2015 111,2; 2016 111,9; 2017 114,0; 2018
 2022 133,6; 2023 144,2; 2024 148,6; 2025 153,5 (`vpiJuni`). Veröffentlichte Beiträge (keine Kundmachung im RIS; die
 Bekanntgabe nach Abs 3 Satz 5 selbst wurde nicht gefunden): Universität Graz, Nachricht vom 7. 4. 2026: „Der ÖH-Beitrag erhöht
 sich ab dem Wintersemester 2026/27und beträgt dann € 26,20.“ (so im Original); ÖH-Bundesvertretung, Seite „ÖH-Beitrag“
-(oeh.ac.at, abgerufen am 12. 12. 2026): „Grundsätzlich werden von deinem ÖH-Beitrag 70 Cent für die ÖH-Unfall- und
+(oeh.ac.at, abgerufen am 12. 12. 2026, ohne Angabe des Studienjahrs): unter „Höhe des ÖH-Beitrages?“ „EUR 26,20“ und „Grundsätzlich werden von deinem ÖH-Beitrag 70 Cent für die ÖH-Unfall- und
 Haftpflichtversicherung verwendet“; oesterreich.gv.at (Stand 27. 1. 2026): „Der Versicherungsbeitrag von 0,70 Euro pro
 Semester wird bei Studienbeginn und der Meldung zur Fortsetzung des Studiums (Inskription) gemeinsam mit dem ÖH-Beitrag
 eingehoben.“
@@ -71,13 +73,14 @@ eingehoben.“
   positiver Indexwerte gilt: Wer jedes Jahr vom aufgerundeten Vorjahresbetrag weiterrechnet (`ketteLesart`), kommt nie unter
   den Betrag, der sich in einem Schritt aus 18 Euro mal Index durch Ausgangswert ergibt (`ausgangswertLesart`), weil sich das
   Aufrunden in der Kette aufsummiert. Nach einem einzigen Jahr stimmen beide überein (`eine_anpassung_gleich`, ausgewiesen).
+  Außerhalb der erfassten Indexjahre 2014 bis 2025 liefern beide Rechnungen `none`, keinen Betrag (`nicht_erfasst_grenze`).
 * **Die veröffentlichten Beiträge passen zur Rechnung vom Ausgangswert (`ausgangswert_trifft_veroeffentlicht`, Anwendung):**
   Mit den Indexwerten für Juni ergibt die Rechnung vom Ausgangswert Juni 2014 für 2024/25 24,00 Euro und für 2026/27
   25,50 Euro; zusammen mit den 70 Cent Versicherung sind das genau die 24,70 Euro, die das BVwG für das Sommersemester 2025
   feststellt, und die 26,20 Euro ab dem Wintersemester 2026/27. Die Kettenrechnung ergäbe 26,00 und 28,00 Euro
   (`kette_weicht_ab`). Das ist eine Anwendung auf veröffentlichte Zahlen, keine Entscheidung über die Lesart. Dass die 70 Cent
   zu dem Betrag nach Abs 3 hinzukommen und nicht in ihm stecken, ist eine Annahme (24,70 Euro sind kein Vielfaches von
-  50 Cent, 24,00 Euro sind eines).
+  50 Cent, 24,00 Euro sind eines); das BVwG nennt die ganzen 24,70 Euro den „Studierendenbeitrag nach dem HSG 2014“.
 
 **Annahmen:** (1) Der tatsächliche Betrag ist ein Parameter. Der Betrag ergibt sich aus 18 Euro
 (Ausgangswert Juni 2014) und der jährlich bekannt gegebenen Anpassung; die Höhe für das Studienjahr
@@ -100,8 +103,11 @@ j - 1 (Abs 3 Satz 2 und 5: Bekanntgabe bis 1. Mai j, „Juni des vorangegangenen
   ordentlichen Mitglieder; das Modell nimmt keine Unterscheidung vor).
 * Die Bekanntgabe nach Abs 3 Satz 5 selbst (Form, Frist 1. Mai) und eine auf eine Nachkommastelle
   verlautbarte Steigerungsrate (Annahme 3); die Indexwerte nach 2025 (`vpiJuni` ist dort `none`).
-* Die Versicherung der Studierenden: Die 70 Cent stehen nicht in § 38, das Modell nimmt sie nur als
-  Zuschlag zum Betrag nach Abs 3, um die veröffentlichten Beträge zu vergleichen (`versicherungCent`).
+* Die Versicherung der Studierenden: § 38 nennt die 70 Cent nicht; ob sie etwa als Sonderbeitrag nach Abs 6
+  eingehoben werden, ist nicht geprüft. Das Modell nimmt sie nur als Zuschlag zum Betrag nach Abs 3, um die
+  veröffentlichten Beträge zu vergleichen (`versicherungCent`).
+* Ein sinkender Index: Beide Lesarten rechnen dann mit dem Verhältnis nach unten; ob der Beitrag nach dem Wortlaut
+  „erhöht sich“ überhaupt sinken kann, ist nicht modelliert (`valorisiert` kennt nur eine Rate ab 0).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -254,7 +260,8 @@ def kette : Nat → Nat → List Nat → Nat
 
 /-- Lesart „Kette“ (§ 38 Abs 3 Satz 1, „erhöht sich je Studienjahr“): von 18 Euro und dem Ausgangswert
     basisVpi aus Jahr für Jahr mit der Reihe der Indexwerte für Juni, jedes Jahr aufgerundet. Das ist
-    dieselbe Rechnung wie `valorisiert`, nur mit dem Indexverhältnis statt einer Rate in Promille. -/
+    dieselbe Rechnung wie `valorisiert`, nur mit dem Indexverhältnis statt einer Rate in Promille; anders als
+    `valorisiert` rechnet sie bei sinkendem Index auch nach unten (siehe Nicht modelliert). -/
 def ketteLesart (basisVpi : Nat) (reihe : List Nat) : Nat :=
   kette grundbetragCent basisVpi reihe
 
@@ -326,26 +333,38 @@ def vpiJuni : Nat → Option Nat
   | 2022 => some 1336 | 2023 => some 1442 | 2024 => some 1486 | 2025 => some 1535
   | _ => none
 
-/-- Die Indexwerte für Juni 2015 bis Juni `bis` (die Reihe der Kettenlesart). -/
-def reiheBis (bis : Nat) : List Nat :=
-  ((List.range (bis - 2014)).map fun i => vpiJuni (2015 + i)).filterMap id
+/-- Die Indexwerte für Juni 2015 bis Juni `bis` (die Reihe der Kettenlesart); `none`, wenn ein Wert der
+    Reihe nicht erfasst ist (vor 2014 oder nach 2025). -/
+def reiheBis (bis : Nat) : Option (List Nat) :=
+  if 2014 ≤ bis then (List.range (bis - 2014)).mapM fun i => vpiJuni (2015 + i) else none
 
 /-- Lesart „Ausgangswert“ für das Studienjahr, das im Herbst `j` beginnt (Annahme 4: Index für Juni
     `j - 1`); `none`, wenn der Index nicht erfasst ist. -/
 def beitragAusgangswert (j : Nat) : Option Nat :=
   (vpiJuni (j - 1)).map (ausgangswertLesart vpiJuni2014)
 
-/-- Lesart „Kette“ für das Studienjahr, das im Herbst `j` beginnt (ab 2015/16, Index bis Juni `j - 1`). -/
-def beitragKette (j : Nat) : Nat := ketteLesart vpiJuni2014 (reiheBis (j - 1))
+/-- Lesart „Kette“ für das Studienjahr, das im Herbst `j` beginnt (ab 2015/16, Index bis Juni `j - 1`);
+    `none`, wenn ein Indexwert nicht erfasst ist. -/
+def beitragKette (j : Nat) : Option Nat := (reiheBis (j - 1)).map (ketteLesart vpiJuni2014)
+
+/-- Außerhalb der erfassten Indexjahre sagen beide Lesarten „nicht erfasst“ (`none`), keinen Betrag; im
+    ersten Jahr (2015/16, Index Juni 2014) ergeben beide 18,00 Euro. -/
+theorem nicht_erfasst_grenze :
+    beitragKette 2014 = none ∧ beitragKette 2015 = some 1800 ∧ beitragKette 2026 = some 2800 ∧
+    beitragKette 2027 = none ∧
+    beitragAusgangswert 2014 = none ∧ beitragAusgangswert 2015 = some 1800 ∧
+    beitragAusgangswert 2027 = none := by
+  decide
 
 /-- Der Anteil für die Unfall- und Haftpflichtversicherung, der mit dem ÖH-Beitrag eingehoben wird:
-    70 Cent je Semester (ÖH und oesterreich.gv.at, siehe Dateikopf; nicht in § 38 geregelt). -/
+    70 Cent je Semester (ÖH und oesterreich.gv.at, siehe Dateikopf; § 38 nennt sie nicht). -/
 def versicherungCent : Nat := 70
 
 /-- Veröffentlichte ÖH-Beiträge je Semester in Cent, einschließlich der 70 Cent Versicherung, für das
     Studienjahr, das im Herbst `j` beginnt: 2024/25 24,70 Euro (BVwG W227 2320770-1 für das
     Sommersemester 2025), 2026/27 26,20 Euro (Universität Graz, Nachricht vom 7. 4. 2026: ab dem
-    Wintersemester 2026/27). Andere Jahre: `none` (nicht erfasst). -/
+    Wintersemester 2026/27; die Seite der ÖH-Bundesvertretung nennt denselben Betrag ohne Studienjahr). Andere Jahre:
+    `none` (nicht erfasst). -/
 def veroeffentlicht : Nat → Option Nat
   | 2024 => some 2470
   | 2026 => some 2620
@@ -371,18 +390,24 @@ theorem ausgangswert_trifft_veroeffentlicht :
     28,00 Euro für 2026/27; mit 70 Cent Versicherung passt sie zu keinem der beiden veröffentlichten
     Beträge. -/
 theorem kette_weicht_ab :
-    beitragKette 2024 = 2600 ∧ beitragKette 2026 = 2800 ∧
-    veroeffentlicht 2024 ≠ some (beitragKette 2024 + versicherungCent) ∧
-    veroeffentlicht 2026 ≠ some (beitragKette 2026 + versicherungCent) := by
+    beitragKette 2024 = some 2600 ∧ beitragKette 2026 = some 2800 ∧
+    veroeffentlicht 2024 ≠ (beitragKette 2024).map (· + versicherungCent) ∧
+    veroeffentlicht 2026 ≠ (beitragKette 2026).map (· + versicherungCent) := by
   decide
+
+/-- Die Indexwerte für Juni 2015 bis Juni 2025 (`vpiJuni`), ausgeschrieben. -/
+def reihe2025 : List Nat := [1112, 1119, 1140, 1163, 1182, 1196, 1229, 1336, 1442, 1486, 1535]
+
+/-- Die ausgeschriebene Reihe ist die Reihe aus `vpiJuni`. -/
+theorem reihe2025_eq : reiheBis 2025 = some reihe2025 := by decide
 
 /-- Beispiel zu `kette_nie_unter_ausgangswert` mit den echten Indexwerten Juni 2015 bis Juni 2025: Die
     Kette liegt mit 28,00 Euro um 2,50 Euro über der Rechnung vom Ausgangswert (25,50 Euro). -/
 example :
-    ausgangswertLesart vpiJuni2014 (letzter vpiJuni2014 (reiheBis 2025)) = 2550 ∧
-    ketteLesart vpiJuni2014 (reiheBis 2025) = 2800 ∧
-    ausgangswertLesart vpiJuni2014 (letzter vpiJuni2014 (reiheBis 2025)) ≤
-      ketteLesart vpiJuni2014 (reiheBis 2025) :=
+    ausgangswertLesart vpiJuni2014 (letzter vpiJuni2014 reihe2025) = 2550 ∧
+    ketteLesart vpiJuni2014 reihe2025 = 2800 ∧
+    ausgangswertLesart vpiJuni2014 (letzter vpiJuni2014 reihe2025) ≤
+      ketteLesart vpiJuni2014 reihe2025 :=
   ⟨by decide, by decide, kette_nie_unter_ausgangswert _ _ (by decide) (by decide)⟩
 
 /-- Beispiel zu `ausgangswert_monoton`: Juni 2024 (148,6) ergibt 24,50 Euro, Juni 2025 (153,5) 25,50 Euro. -/
