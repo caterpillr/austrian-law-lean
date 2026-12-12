@@ -10,55 +10,55 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026. MeldeG § 1 (`NOR40247577`),
 und § 5 (`NOR40247580`) in der geltenden Fassung am 10. Dezember 2026.
 
 Zitate:
-* **§ 1 Abs 3 Satz 1 MeldeG:** „Beherbergungsbetriebe sind Unterkunftsstätten, die unter der Leitung
+* **§ 1 Abs 3 Satz 1 MeldeG** (`NOR40247577`): „Beherbergungsbetriebe sind Unterkunftsstätten, die unter der Leitung
   oder Aufsicht des Unterkunftgebers oder eines von diesem Beauftragten stehen und zur
   entgeltlichen oder unentgeltlichen Unterbringung von Gästen zu vorübergehendem Aufenthalt bestimmt
   sind.“
-* **§ 1 Abs 4 MeldeG:** „Wohnungen sind Unterkünfte, soweit es sich nicht um Beherbergungsbetriebe
+* **§ 1 Abs 4 MeldeG** (`NOR40247577`): „Wohnungen sind Unterkünfte, soweit es sich nicht um Beherbergungsbetriebe
   handelt. Fahrzeuge und Zelte gelten dann als Wohnung, wenn sie im Gebiet derselben Gemeinde länger
   als drei Tage als Unterkunft dienen.“
-* **§ 1 Abs 7 MeldeG:** „Der Hauptwohnsitz eines Menschen ist an jener Unterkunft begründet, an der
+* **§ 1 Abs 7 MeldeG** (`NOR40247577`): „Der Hauptwohnsitz eines Menschen ist an jener Unterkunft begründet, an der
   er sich in der erweislichen oder aus den Umständen hervorgehenden Absicht niedergelassen hat,
   diese zum Mittelpunkt seiner Lebensbeziehungen zu machen; trifft diese sachliche Voraussetzung bei
   einer Gesamtbetrachtung der beruflichen, wirtschaftlichen und gesellschaftlichen
   Lebensbeziehungen eines Menschen auf mehrere Wohnsitze zu, so hat er jenen als Hauptwohnsitz zu
   bezeichnen, zu dem er das überwiegende Naheverhältnis hat.“
-* **§ 1 Abs 8 MeldeG:** „Für den Mittelpunkt der Lebensbeziehungen eines Menschen sind
+* **§ 1 Abs 8 MeldeG** (`NOR40247577`): „Für den Mittelpunkt der Lebensbeziehungen eines Menschen sind
   insbesondere folgende Kriterien maßgeblich: Aufenthaltsdauer, Lage des Arbeitsplatzes oder der
   Ausbildungsstätte, Ausgangspunkt des Weges zum Arbeitsplatz oder zur Ausbildungsstätte, Wohnsitz
   der übrigen, insbesondere der minderjährigen Familienangehörigen und der Ort, an dem sie ihrer
   Erwerbstätigkeit nachgehen, ausgebildet werden oder die Schule oder den Kindergarten besuchen,
   Funktionen in öffentlichen und privaten Körperschaften.“
-* **§ 2 Abs 1 MeldeG:** „Wer in einer Wohnung oder in einem Beherbergungsbetrieb Unterkunft nimmt oder
+* **§ 2 Abs 1 MeldeG** (`NOR40231598`): „Wer in einer Wohnung oder in einem Beherbergungsbetrieb Unterkunft nimmt oder
   eine solche Unterkunft aufgibt, ist zu melden.“
-* **§ 2 Abs 2 MeldeG:** „Nicht zu melden sind 1. Menschen, denen in einer Wohnung nicht länger als drei
+* **§ 2 Abs 2 MeldeG** (`NOR40231598`): „Nicht zu melden sind 1. Menschen, denen in einer Wohnung nicht länger als drei
   Tage Unterkunft gewährt wird; 2. ausländische Staatsoberhäupter, Regierungsmitglieder und diesen
   vergleichbare Persönlichkeiten sowie deren Begleitpersonen; 3. Fremde, die im Besitz eines gemäß § 5
   des Amtssitzgesetzes – ASG, BGBl. I Nr. 54/2021, vom Bundesminister für europäische und internationale
   Angelegenheiten ausgestellten gültigen Lichtbildausweises sind, soweit sie in Wohnungen Unterkunft
   nehmen; 4. Menschen, die auf Grund einer Entscheidung oder Verfügung eines ordentlichen Gerichtes oder
   einer Verwaltungsbehörde angehalten werden.“
-* **§ 2 Abs 3 MeldeG:** „Sofern sie nach den Bestimmungen dieses Bundesgesetzes schon anderswo gemeldet
+* **§ 2 Abs 3 MeldeG** (`NOR40231598`): „Sofern sie nach den Bestimmungen dieses Bundesgesetzes schon anderswo gemeldet
   sind, sind Menschen nicht zu melden, 1. denen in einer Wohnung nicht länger als zwei Monate
   unentgeltlich Unterkunft gewährt wird; 2. die als Pfleglinge in einer Krankenanstalt aufgenommen sind;
   3. die als Minderjährige in Kinder-, Schüler-, Studenten-, Jugend- oder Sportheimen untergebracht sind;
   4. die als Angehörige des Bundesheeres, der Bundespolizei, der Justizwache oder die im Rahmen eines
   Katastrophenhilfsdienstes in einer Gemeinschaftsunterkunft untergebracht sind.“
-* **§ 3 Abs 1 MeldeG:** „Wer in einer Wohnung Unterkunft nimmt, ist innerhalb von drei Tagen danach
+* **§ 3 Abs 1 MeldeG** (`NOR40257117`): „Wer in einer Wohnung Unterkunft nimmt, ist innerhalb von drei Tagen danach
   bei der Meldebehörde anzumelden.“
-* **§ 3 Abs 3 Satz 2 MeldeG:** „Erfolgt die Anmeldung mit Hauptwohnsitz und ist der zu Meldende
+* **§ 3 Abs 3 Satz 2 MeldeG** (`NOR40257117`): „Erfolgt die Anmeldung mit Hauptwohnsitz und ist der zu Meldende
   bereits im Bundesgebiet mit Hauptwohnsitz angemeldet, so ist die Abmeldung oder Ummeldung (§ 11
   Abs. 4) für diese Unterkunft gleichzeitig bei der nunmehr für den Hauptwohnsitz zuständigen
   Meldebehörde vorzunehmen.“
-* **§ 4 Abs 1 MeldeG:** „Wer seine Unterkunft in einer Wohnung aufgibt, ist innerhalb von drei
+* **§ 4 Abs 1 MeldeG** (`NOR40257118`): „Wer seine Unterkunft in einer Wohnung aufgibt, ist innerhalb von drei
   Tagen davor oder danach bei der Meldebehörde abzumelden.“
-* **§ 5 Abs 1 Satz 1 MeldeG:** „Wer als Gast in einem Beherbergungsbetrieb Unterkunft nimmt, hat sich
+* **§ 5 Abs 1 Satz 1 MeldeG** (`NOR40247580`): „Wer als Gast in einem Beherbergungsbetrieb Unterkunft nimmt, hat sich
   unverzüglich, jedenfalls aber innerhalb von 24 Stunden nach dem Eintreffen im Beherbergungsbetrieb
   anzumelden.“
-* **§ 5 Abs 2 MeldeG:** „Ungeachtet des Abs. 1 unterliegt der Meldepflicht gemäß §§ 3 f, wer in einem
+* **§ 5 Abs 2 MeldeG** (`NOR40247580`): „Ungeachtet des Abs. 1 unterliegt der Meldepflicht gemäß §§ 3 f, wer in einem
   Beherbergungsbetrieb länger als zwei Monate Unterkunft nimmt, spätestens am dritten Tag nach Ablauf
   der zwei Monate.“
-* **§ 5 Abs 3 MeldeG:** „Menschen, die in einem familiären Verbund leben, unterliegen nicht der
+* **§ 5 Abs 3 MeldeG** (`NOR40247580`): „Menschen, die in einem familiären Verbund leben, unterliegen nicht der
   Meldepflicht gemäß Abs. 1, wenn sich zumindest ein Gast gemäß Abs. 1 anmeldet und zu seinen
   Mitreisenden Vor- und Familiennamen und Geburtsdatum angibt. Ebenso sind Menschen einer mindestens
   acht Gäste umfassenden Reisegruppe mit Ausnahme des Reiseleiters von der Meldepflicht gemäß Abs. 1
@@ -66,11 +66,11 @@ Zitate:
   bei der Unterkunftnahme vorlegt und mit seiner Unterschrift die Richtigkeit der Angaben bestätigt.
   Letzteres gilt nur, wenn die Reisegruppe nicht länger als zwei Wochen gemeinsam im selben
   Beherbergungsbetrieb Unterkunft nimmt.“
-* **§ 11 Abs 4 MeldeG:** „Eine Ummeldung hat innerhalb eines Monates zu erfolgen, wenn sich ohne
+* **§ 11 Abs 4 MeldeG** (`NOR40257120`): „Eine Ummeldung hat innerhalb eines Monates zu erfolgen, wenn sich ohne
   Zusammenhang mit einem Reklamationsverfahren (§ 17) die Wohnsitzqualität eines bestehenden
   Wohnsitzes ändert, indem der Hauptwohnsitz zu einem weiteren Wohnsitz oder ein weiterer Wohnsitz
   zu einem Hauptwohnsitz geändert wird.“
-* **§ 22 Abs 1 MeldeG** (Auszug): „Wer 1. die ihn treffende Meldepflicht nach den §§ 3, 4, 5 oder 6
+* **§ 22 Abs 1 MeldeG** (`NOR40257125`, Auszug): „Wer 1. die ihn treffende Meldepflicht nach den §§ 3, 4, 5 oder 6
   nicht erfüllt oder […] begeht eine Verwaltungsübertretung und ist mit Geldstrafe bis zu 726 Euro,
   im Wiederholungsfall mit Geldstrafe bis zu 2 180 Euro, zu bestrafen.“
 

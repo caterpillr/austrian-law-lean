@@ -12,13 +12,13 @@ freien Station (§ 292 Abs 3 ASVG, `NOR40270819`) ebenso. Das Existenzminimum (�
 `EO.Existenzminimum`.
 
 Zitate:
-* **§ 10 Abs 1 Z 7 StbG:** „sein Lebensunterhalt hinreichend gesichert ist oder der Fremde seinen
+* **§ 10 Abs 1 Z 7 StbG** (`NOR40278073`): „sein Lebensunterhalt hinreichend gesichert ist oder der Fremde seinen
   Lebensunterhalt aus tatsächlichen, von ihm nicht zu vertretenden Gründen dauerhaft nicht oder nicht
   in ausreichendem Maße sichern kann“
-* **§ 10 Abs 1b StbG:** „Nicht zu vertreten hat der Fremde seinen nicht gesicherten Lebensunterhalt
+* **§ 10 Abs 1b StbG** (`NOR40278073`): „Nicht zu vertreten hat der Fremde seinen nicht gesicherten Lebensunterhalt
   insbesondere dann, wenn dieser auf einer Behinderung oder auf einer dauerhaften schwerwiegenden
   Krankheit beruht, wobei dies durch ein ärztliches Gutachten nachzuweisen ist.“
-* **§ 10 Abs 5 Satz 1 bis 3 StbG:** „Der Lebensunterhalt (Abs. 1 Z 7) ist dann hinreichend
+* **§ 10 Abs 5 Satz 1 bis 3 StbG** (`NOR40278073`): „Der Lebensunterhalt (Abs. 1 Z 7) ist dann hinreichend
   gesichert, wenn feste und regelmäßige eigene Einkünfte aus Erwerb, Einkommen, gesetzlichen
   Unterhaltsansprüchen oder Versicherungsleistungen zum Entscheidungszeitpunkt im Durchschnitt von
   36 Monaten aus den letzten sechs Jahren vor dem Antragszeitpunkt vom Fremden nachgewiesen werden,
@@ -30,7 +30,7 @@ Zitate:
   und regelmäßige eigene Einkünfte werden durch regelmäßige Aufwendungen geschmälert, insbesondere
   durch Mietbelastungen, Kreditbelastungen, Pfändungen und durch Unterhaltszahlungen an Dritte
   nicht im gemeinsamen Haushalt lebende Personen.“
-* **§ 10 Abs 5 Satz 4 bis 6 StbG:** „Dabei bleibt einmalig ein Betrag bis zu der in § 292 Abs. 3 ASVG
+* **§ 10 Abs 5 Satz 4 bis 6 StbG** (`NOR40278073`): „Dabei bleibt einmalig ein Betrag bis zu der in § 292 Abs. 3 ASVG
   festgelegten Höhe unberücksichtigt und führt zu keiner Erhöhung der notwendigen Einkünfte im Sinne des
   ersten Satzes. Bei Nachweis der Unterhaltsmittel durch Unterhaltsansprüche ist zur Berechnung der
   Leistungsfähigkeit des Verpflichteten nur der das pfändungsfreie Existenzminimum gemäß § 291a der
