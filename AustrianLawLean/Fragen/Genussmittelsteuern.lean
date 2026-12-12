@@ -3,6 +3,7 @@ import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
 import AustrianLawLean.SchaumwStG.Aufhebung
+import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 
 /-!
@@ -75,5 +76,19 @@ theorem frage_schaumweinsteuergesetz :
   refine ⟨by decide, by decide, by decide, ?_⟩
   intro k
   exact saetze_gleich k
+
+open TabStG.Steuer TabMG.Handelsspanne in
+/-- **Frage:** Eine Packung Zigaretten (20 Stück) kostet 6,04 Euro. Bleibt dem Trafikanten dann mehr als die Mindestspanne, und wie ist es bei 6,05 Euro?
+    **Antwort:** Nein bei 6,04 Euro, Ja bei 6,05 Euro (§ 38 Abs 3, 4 und 7 Z 1 TabMG 1996, Modell: Lesart für Zigaretten der Normallänge, Lieferung im Dezember 2026,
+    gewichteter Durchschnittspreis 0,3126 Euro). Bei 6,04 Euro (0,302 Euro je Stück) bekommt ein Tabakfachgeschäft (Spanne 53 Prozent des Nettopreises) wie eine
+    Verkaufsstelle (28,75 Prozent) genau den Mindestbetrag je Stück: 0,0369 Euro bzw. 0,020 Euro. Erst ab 6,05 Euro (0,3025 Euro je Stück) kommt mehr heraus.
+    Die Grenze liegt im Modell beim Fachgeschäft bei 0,3021 Euro, bei der Verkaufsstelle bei 0,3020 Euro je Stück. -/
+theorem frage_spanne_schwelle :
+    spanneAusKvp .tabakfachgeschaeft (monat 2026 12) (kvpAusPackung20 604) 3126 = some (369000 * 60000) ∧
+    spanneAusKvp .tabakverkaufsstelle (monat 2026 12) (kvpAusPackung20 604) 3126 = some (200000 * 60000) ∧
+    spanneAusKvp .tabakfachgeschaeft (monat 2026 12) (kvpAusPackung20 605) 3126 = some 22191100000 ∧
+    spanneAusKvp .tabakverkaufsstelle (monat 2026 12) (kvpAusPackung20 605) 3126 = some 12037625000 ∧
+    (369000 * 60000 : Int) < 22191100000 ∧ (200000 * 60000 : Int) < 12037625000 := by
+  decide
 
 end AustrianLawLean.Fragen.Genussmittelsteuern
