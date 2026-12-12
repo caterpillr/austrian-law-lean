@@ -27,14 +27,18 @@ Variante: Er bricht das Sozialjahr nach sieben Monaten wegen einer schweren Erkr
   Hälfte selbst trägt, kann der Bund ihn unterstützen, einen Anspruch hat der Träger nicht (`fall_taschengeld`).
 * **Freistellung (§ 13 Abs 1 FreiwG):** 21 Tage (Lesart: anteilig aufgerundet), und Freifahrt nach § 13a
   (`fall_freistellung_freifahrt`).
-* **Zivildienst (§ 12c ZDG):** Die Vereinbarung lag vor dem Zuweisungsbescheid vor: Bis zum 28. Geburtstag
-  (12. März 2036) wird er nicht herangezogen. Legt er nach dem Sozialjahr das Zertifikat vor (etwa am 15. Juli 2027,
+* **Zivildienst (§ 12c ZDG):** Die Vereinbarung lag vor dem Zuweisungsbescheid vor: Bis zum Tag vor dem
+  28. Geburtstag (11. März 2036) wird er nicht herangezogen, am Geburtstag selbst ist das 28. Lebensjahr vollendet
+  (Lesart wie in `ZDG.Dauer`, siehe `ZDG.Freiwilligendienst`). Legt er nach dem Sozialjahr das Zertifikat vor (etwa am 15. Juli 2027,
   lange vor dem 30. Geburtstag), ist er nicht mehr heranzuziehen (`fall_zivildienst`).
 * **Familienbeihilfe (§ 2 Abs 1 lit l FLAG):** Er ist volljährig und unter 24 und nimmt an einem Sozialjahr teil: Grund
   für Familienbeihilfe (`fall_familienbeihilfe`); als 17-Jähriger hätte lit a gegolten.
 * **Variante (Spannung):** Nach sieben Monaten Abbruch wegen Krankheit bleibt der Restdienst offen. Nach BVwG W208
-  2251847-1 ist eine plötzliche schwere Erkrankung nicht zu vertreten (vier Monate Zivildienst), nach BVwG W213 2232298-1
-  zu vertreten (neun Monate) (`fall_variante_abbruch`, siehe `ZDG.Freiwilligendienst`).
+  2251847-1 (nicht tragende Passage, die Sache wurde aus einem anderen Grund zurückverwiesen) ist eine plötzliche
+  schwere Erkrankung nicht zu vertreten (vier Monate Zivildienst), nach BVwG W213 2232298-1
+  zu vertreten (neun Monate) (`fall_variante_abbruch`, siehe `ZDG.Freiwilligendienst`). Die vier Monate setzen die Lesart
+  voraus, dass nur die Zeit über zwei Monate angerechnet wird; als Schwelle gelesen wären es zwei
+  (`ZDG.Freiwilligendienst.anrechnung_lesarten`).
 
 ## Verwendete Normen
 
@@ -76,7 +80,7 @@ theorem fall_teilnahme :
 open ASVG.Pflichtversicherung in
 /-- **Taschengeld:** 551,10 Euro sind zulässig, mit 275,55 Euro Eigenmitteln ist eine Zuwendung möglich. -/
 theorem fall_taschengeld :
-    FreiwG.Dienste.taschengeldZulaessig .inland grenze2026 55110 = true ∧
+    FreiwG.Dienste.taschengeldZulaessig .sozialjahr .inland grenze2026 55110 = true ∧
     FreiwG.Traeger.zuwendungMoeglich grenze2026 55110 27555 = true := by decide
 
 /-- **Freistellung und Freifahrt:** 21 Tage; Freifahrt im Sozialjahr. -/

@@ -23,8 +23,15 @@ Zitat:
 
 ## Lesarten
 
-* **Monate:** Dauer und zurückgelegte Zeit in ganzen Monaten, wie in `ZDG.Dauer`. „Soweit sie zwei Monate übersteigt“
-  ist die zurückgelegte Zeit minus zwei Monate (Abzug, auf null begrenzt).
+* **Monate:** Dauer und zurückgelegte Zeit in ganzen Monaten, wie in `ZDG.Dauer`.
+* **Anrechnung nur des Überschusses (Lesart):** „Soweit sie zwei Monate übersteigt“ liest das Modell als die
+  zurückgelegte Zeit minus zwei Monate (Abzug, auf null begrenzt; `anrechenbar`), nach dem Wort „soweit“. Die
+  Materialien sind weniger deutlich: „Soweit jedoch ein Zivildienstpflichtiger die vorzeitige Beendigung an der
+  Teilnahme eines Dienstes nach dem FreiwG nicht zu vertreten hat, sollen absolvierte Zeitspannen von mehr als zwei
+  Monaten auf die Pflicht zu Ableistung des ordentlichen Zivildienstes angerechnet werden.“ (ErläutRV 2406 BlgNR
+  24. GP, zu § 12c, gelesen auf parlament.gv.at). Liest man das als Schwelle, wird die ganze Zeit angerechnet, sobald
+  sie zwei Monate übersteigt (`anrechenbarSchwelle`); nach sieben Monaten blieben dann zwei statt vier Monate
+  Zivildienst (`anrechnung_lesarten`). Keine gelesene Entscheidung des BVwG rechnet die Zahl aus.
 * **Alter:** „bis zur Vollendung“ rechnet das Modell wie `ZDG.Dauer` mit `Grundlagen.Datum.vollendetAmAnfang`: Am 28.
   (bzw. 30.) Geburtstag ist das Lebensjahr vollendet (**Lesart**; zum Unterschied der Zählungen siehe
   `Grundlagen.Lebensalter`).
@@ -36,7 +43,9 @@ Zitat:
 * **Gedenkdienst im Inland:** Z 1 nennt „Gedenkdienst, Friedens- oder Sozialdienst im Ausland“. Das Modell liest „im
   Ausland“ nur beim Friedens- und Sozialdienst und lässt jeden Gedenkdienst nach dem FreiwG genügen, auch einen an
   einer inländischen Gedenkstätte (§ 27 Z 1 und 3 FreiwG) (**Lesart**, wie in `FLAG.Freiwilligendienst` zu lit l; keine
-  Entscheidung dazu gefunden). Das Modell prüft deshalb den Einsatzort nicht.
+  Entscheidung dazu gefunden). Der Friedens- und Sozialdienst findet nach § 27 Z 1 FreiwG („der Friedens- und
+  Sozialdienst an Einsatzstellen im Ausland“, `NOR40254799`) stets im Ausland statt; die Fortsetzung im Inland nach einem Notstand
+  (§ 27 Z 2) ändert die Vereinbarung über einen Auslandsdienst nicht. Das Modell prüft deshalb den Einsatzort nicht.
 
 ## Rechtsprechung
 
@@ -117,7 +126,8 @@ die Sache wurde aus einem anderen Grund zurückverwiesen): „stellt eine plötz
 auch vom RV zutreffend angeführt – ein schicksalhaftes Ereignis dar, dass von niemandem, und damit auch nicht vom
 betroffenen Zivildiener, zu vertreten ist.“ Eine Entscheidung des VwGH dazu wurde nicht gefunden.
 
-**Materialien** (wiedergegeben in BVwG W213 2232298-1, nicht an der Quelle gelesen): „Dies wird insbesondere auf jene
+**Materialien** (ErläutRV 2406 BlgNR 24. GP, zu § 12c, auf parlament.gv.at gelesen; auch wiedergegeben in BVwG
+W213 2232298-1): „Dies wird insbesondere auf jene
 Fälle zutreffen, in denen es zur Beendigung aus Gründen, die in der Sphäre des Rechtsträgers gelegen sind, gekommen
 ist.“
 
@@ -129,16 +139,20 @@ nach der anderen Lesart.
 ## Befunde
 
 * **Zehn Monate sind die Schwelle (`zehn_monate_grenze`).** Mit einer vor dem Zuweisungsbescheid vorgelegten
-  Vereinbarung über neun Monate wird man zugewiesen, mit einer über zehn nicht (bis 28), mit einem Zertifikat über zehn
-  Monate gar nicht mehr (bis 30).
+  Vereinbarung über neun Monate wird man zugewiesen, mit einer über mindestens zehn Monate nicht (bis zum Tag vor dem
+  28. Geburtstag), mit einem Zertifikat über mindestens zehn Monate gar nicht mehr (Nachweis bis zum Tag vor dem
+  30. Geburtstag; Altersgrenzen als Lesart, siehe oben).
 * **Die ersten zwei Monate zählen nie, jeder weitere einen Monat (`zwei_monate_zaehlen_nie`,
-  `jeder_monat_ueber_zwei`).** Bricht der Dienst ab und ist der Abbruch nicht zu vertreten, verkürzt jeder Monat über
+  `jeder_monat_ueber_zwei`; Lesart „nur der Überschuss“, siehe Lesarten).** Bricht der Dienst ab und ist der Abbruch nicht zu vertreten, verkürzt jeder Monat über
   zwei den Zivildienst um einen Monat, bis nichts mehr übrig ist; bis zu zwei Monaten steht der Restdienst fest, gleich
   wie die Wertung ausfällt. Ein bestimmter Restdienst bleibt bestimmt, wenn die Wertung entschieden wird
   (`restdienst_offen_bestimmt`).
-* **Der Sprung bei zehn Monaten (`sprung_bei_zehn_monaten`).** Wer nach neun Monaten unverschuldet abbricht, leistet
-  noch zwei Monate Zivildienst; wer zehn Monate durchhält, keinen.
-* **Ein Sozialjahr bei einem noch nicht anerkannten Träger zählt nicht (`nicht_anerkannt_zaehlt_nicht`).**
+* **Der Sprung bei zehn Monaten (`sprung_bei_zehn_monaten`, Lesart „nur der Überschuss“).** Wer nach neun Monaten
+  unverschuldet abbricht, leistet noch zwei Monate Zivildienst; wer zehn Monate durchhält und das Zertifikat eines
+  anerkannten Trägers bis zur Vollendung des 30. Lebensjahres vorlegt, keinen. Nach der
+  Schwellen-Lesart der Materialien bliebe nach neun Monaten kein Zivildienst (`anrechnung_lesarten`).
+* **Ein Sozialjahr bei einem noch nicht anerkannten Träger zählt nicht (`nicht_anerkannt_zaehlt_nicht`), weniger als
+  zehn Monate befreien nie (`weniger_als_zehn_nie`).**
 
 ## Nicht modelliert
 
@@ -180,7 +194,8 @@ structure Vereinbarung where
   vorlage : Vorlage
   /-- Die vorgelegte Vereinbarung hatte einen Formmangel (etwa eine fehlende Unterschrift). -/
   formmangel : Bool
-  /-- Der Formmangel wurde nach § 13 Abs 3 AVG rechtzeitig behoben (BVwG W208 2249200-1). -/
+  /-- Der Formmangel wurde nach § 13 Abs 3 AVG behoben (BVwG W208 2249200-1; ob in der Frist, prüft das Modell
+      nicht, das Feld setzt es voraus). -/
   mangelBehoben : Bool
   deriving DecidableEq, Repr
 
@@ -209,7 +224,7 @@ def Vereinbarung.wirktNach (l : Lesart) (v : Vereinbarung) : Bool :=
 def Vereinbarung.wirkt (v : Vereinbarung) : Wertung :=
   if v.wirktNach .w221 == v.wirktNach .w122 then Wertung.ofBool (v.wirktNach .w221) else .offen
 
-/-- **Satz (offen genau bei verschiedenen Lesarten):** `wirkt` ist genau dann offen, wenn die Lesarten des BVwG
+/-- **Satz (offen genau bei verschiedenen Lesarten; ausgewiesen, folgt aus der Definition):** `wirkt` ist genau dann offen, wenn die Lesarten des BVwG
     verschieden ausgehen. -/
 theorem wirkt_offen_gdw (v : Vereinbarung) :
     v.wirkt = .offen ↔ v.wirktNach .w221 ≠ v.wirktNach .w122 := by
@@ -270,13 +285,15 @@ def befreit (geburt : Datum) (n : Nachweis) : Bool :=
   n.zertifikat && n.traegerAnerkannt && 10 ≤ n.monate && !vollendetAmAnfang geburt n.tag 30
 
 /-- **Satz (ausgewiesen, BVwG W136 2237673-1, W221 2237641-1):** Der Nachweis nach Abs 2 setzt keinen Zeitpunkt vor
-    dem Zuweisungsbescheid voraus; `befreit` hat dafür keine Eingabe. Das Beispiel zeigt einen Nachweis nach einer
-    Zuweisung (Vereinbarung zu spät, Zertifikat rechtzeitig vor 30). -/
+    dem Zuweisungsbescheid voraus; das ist eine Eigenschaft des Typs: `befreit` hat dafür keine Eingabe. Die zwei
+    Konjunkte sind ein Beispiel dafür (eine zu spät vorgelegte Vereinbarung wirkt nicht, ein Zertifikat vor 30
+    befreit dennoch), kein Beweis. -/
 theorem abs2_ohne_zuweisungsbescheid :
     { musterVereinbarung with vorlage := .sonstNachBescheid }.wirkt = .nein ∧
     befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 11, true, ⟨2026, 12, 1⟩⟩ = true := by decide
 
-/-- **Satz (BVwG W213 2194699-1):** Ein Dienst bei einem nicht anerkannten Träger befreit nie, wie lange er auch
+/-- **Satz (Anwendung von BVwG W213 2194699-1; ausgewiesen, folgt aus der Definition):** Ein Dienst bei einem
+    nicht anerkannten Träger befreit nie, wie lange er auch
     dauerte. -/
 theorem nicht_anerkannt_zaehlt_nicht (geburt : Datum) (n : Nachweis) (h : n.traegerAnerkannt = false) :
     befreit geburt n = false := by
@@ -301,6 +318,10 @@ structure Abbruch where
 /-- § 12c Abs 2 Satz 2: angerechnete Monate, soweit die zurückgelegte Zeit zwei Monate übersteigt (ohne die Wertung). -/
 def anrechenbar (monate : Nat) : Nat := monate - 2
 
+/-- Die andere Lesart (Schwelle, siehe Dateikopf): Übersteigt die zurückgelegte Zeit zwei Monate, wird sie ganz
+    angerechnet, sonst nichts. -/
+def anrechenbarSchwelle (monate : Nat) : Nat := if 2 < monate then monate else 0
+
 /-- Restdienst in Monaten nach einem Abbruch: Dauer des ordentlichen Zivildienstes nach `ZDG.Dauer.dauerMonate`, gekürzt
     um die angerechneten Monate, wenn der Abbruch nicht zu vertreten ist. `none`, wenn das von der offenen Wertung
     abhängt; bis zu zwei Monaten steht das Ergebnis ohne Wertung fest. -/
@@ -314,7 +335,7 @@ def restdienst (d : Dauer.Dienst) (a : Abbruch) : Option Nat :=
 /-- Ein Zivildienst mit Antritt 2027 ohne Präsenzdienst (neun Monate nach `ZDG.Dauer`). -/
 def zd2027 : Dauer.Dienst := { antritt := ⟨2027, 1, 1⟩ }
 
-/-- **Satz (feststehend schlägt offen):** Bis zu zwei zurückgelegten Monaten wird nichts angerechnet, gleich wie die
+/-- **Satz (feststehend schlägt offen; ausgewiesen, folgt aus der Definition):** Bis zu zwei zurückgelegten Monaten wird nichts angerechnet, gleich wie die
     Wertung ausfällt. -/
 theorem zwei_monate_zaehlen_nie (d : Dauer.Dienst) (a : Abbruch) (h : a.monate ≤ 2) :
     restdienst d a = some (Dauer.dauerMonate d) := by
@@ -368,5 +389,36 @@ theorem sprung_bei_zehn_monaten :
 theorem krankheit_lesarten :
     restdienst zd2027 ⟨7, .ja⟩ = some 4 ∧ restdienst zd2027 ⟨7, .nein⟩ = some 9 ∧
     restdienst zd2027 ⟨7, .offen⟩ = none := by decide
+
+/-- **Lesarten der Anrechnung:** Bei neun Monaten Zivildienst und nicht zu vertretendem Abbruch: nach sieben Monaten
+    bleiben nach dem Modell (nur der Überschuss) vier Monate, nach der Schwellen-Lesart zwei; nach neun Monaten zwei
+    bzw. keiner; bis zu zwei Monaten rechnen beide nichts an. -/
+theorem anrechnung_lesarten :
+    restdienst zd2027 ⟨7, .ja⟩ = some 4 ∧ Dauer.dauerMonate zd2027 - anrechenbarSchwelle 7 = 2 ∧
+    restdienst zd2027 ⟨9, .ja⟩ = some 2 ∧ Dauer.dauerMonate zd2027 - anrechenbarSchwelle 9 = 0 ∧
+    anrechenbar 2 = 0 ∧ anrechenbarSchwelle 2 = 0 ∧ anrechenbar 3 = 1 ∧ anrechenbarSchwelle 3 = 3 := by decide
+
+/-- **Satz (weniger als zehn Monate befreien nie):** Ein Zertifikat über weniger als zehn Monate befreit nach Abs 2
+    nie, wie alt der Zivildienstpflichtige ist und welcher Träger es ausstellte. -/
+theorem weniger_als_zehn_nie (geburt : Datum) (n : Nachweis) (h : n.monate < 10) : befreit geburt n = false := by
+  have h1 : ¬ (10 ≤ n.monate) := by omega
+  simp [befreit, h1]
+
+/-- Anwendungen der allgemeinen Sätze und der offene Ausgang von `nichtHeranzuziehenAbs1`: Mit einer erst im
+    Beschwerdeverfahren vorgelegten Vereinbarung ist die Nichtheranziehung mit 25 Jahren offen; ein Sozialjahr von
+    zwölf Monaten bei einem nicht anerkannten Träger befreit nicht (`nicht_anerkannt_zaehlt_nicht`); ein Zertifikat
+    über neun Monate befreit nicht (`weniger_als_zehn_nie`); nach acht statt drei Monaten bleibt nicht mehr Zivildienst
+    (`restdienst_monoton`); der achte Monat kürzt um genau einen (`jeder_monat_ueber_zwei`). -/
+example :
+    nichtHeranzuziehenAbs1 ⟨2000, 5, 10⟩ ⟨2025, 6, 1⟩
+      { musterVereinbarung with vorlage := .imBeschwerdeverfahren } = .offen ∧
+    befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, false, 12, true, ⟨2026, 1, 1⟩⟩ = false ∧
+    befreit ⟨2000, 5, 10⟩ ⟨.sozialjahr, true, 9, true, ⟨2026, 1, 1⟩⟩ = false ∧
+    3 ≤ 8 ∧ restdienst zd2027 ⟨8, .ja⟩ = some 3 :=
+  ⟨by decide,
+   nicht_anerkannt_zaehlt_nicht _ _ rfl,
+   weniger_als_zehn_nie _ _ (by decide),
+   restdienst_monoton zd2027 3 8 8 3 (by decide) (by decide) (by decide),
+   jeder_monat_ueber_zwei zd2027 7 4 (by decide) (by decide)⟩
 
 end AustrianLawLean.ZDG.Freiwilligendienst

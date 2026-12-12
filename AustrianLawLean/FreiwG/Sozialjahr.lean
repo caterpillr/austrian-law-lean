@@ -62,11 +62,14 @@ Zitate:
 * **Alter:** in vollendeten Lebensjahren am Tag des Beginns des Einsatzes; welcher Tag maßgeblich ist, sagt § 7 nicht
   (**Lesart**). Unter 17 Jahren entscheidet die Wertung „besondere Eignung“ (`Bewerbung.besondereEignung`).
 * **Dauer:** in ganzen Monaten; „sechs bis zwölf Monaten“ schließt beide Grenzen ein.
-* **Wochenstunden:** in Minuten, damit „nicht mehr als 34 Wochenstunden“ auf die Minute geprüft wird.
+* **Wochenstunden:** in Minuten, damit „nicht mehr als 34 Wochenstunden“ auf die Minute geprüft wird. Die Grenze
+  ist eine Grenze für den Einsatz, keine Voraussetzung der Teilnahme: `wochenzeitZulaessig` geht nicht in
+  `Bewerbung.teilnahme` ein.
 * **Ein Jahr seit dem Ende der Erwerbstätigkeit:** Endete sie am Tag `e`, ist die Zuweisung jedenfalls gesperrt, wenn die
   Einsatzvereinbarung vor dem Jahrestag von `e` geschlossen wird (`Grundlagen.Datum.plusJahre`), und jedenfalls frei
-  danach. Am Jahrestag selbst gehen zwei Lesarten auseinander: Zählt man wie bei Dauerzuständen den Tag `e` mit (so VwGH
-  95/08/0240, wiedergegeben in `Grundlagen.Lebensalter`), ist am Jahrestag ein Jahr vergangen (`erwerbssperre`); zählt
+  danach. Am Jahrestag selbst gehen zwei Lesarten auseinander: Zählt man wie bei Dauerzuständen den Tag `e` mit (**Analogie**
+  zu VwGH 95/08/0240, der so das Lebensalter zählt, wiedergegeben in `Grundlagen.Lebensalter`; zur Erwerbssperre gibt
+  es keine Entscheidung), ist am Jahrestag ein Jahr vergangen (`erwerbssperre`); zählt
   man nach § 902 Abs 2 ABGB den Tag `e` nicht mit, endet das Jahr erst mit Ablauf des Jahrestags (`erwerbssperre902`).
   Das Modell entscheidet das nicht: Am Jahrestag ist die Sperre `offen` (`keineSperreW`, `erwerbssperre_lesarten`).
   Keine Rechtsprechung gefunden. Die Materialien nennen nur den Zweck (ErläutRV 2085 BlgNR 27. GP, zu § 7: „Sinn der
@@ -99,8 +102,8 @@ die Unterschrift unter der Vereinbarung nach § 12.
   `vorher_nachher_fuenfzehn`).** Bis 31. 8. 2023 konnte bei besonderer Eignung frühestens mit 16 teilnehmen, wer
   noch nicht 17 war; die geltende Fassung sagt „auch bereits vor Vollendung des 17. Lebensjahres“ ohne Untergrenze.
   Ab 16 Jahren rechnen beide Fassungen gleich; mit 15 Jahren und besonderer Eignung war die Teilnahme früher
-  ausgeschlossen und ist es heute nicht.
-* **Feststehendes schlägt die Wertung (`tatsache_fehlt_dann_nein`).** Ist die Dauer außerhalb von sechs bis zwölf
+  nach § 7 ausgeschlossen und ist es nach § 7 heute nicht (Schulpflicht und Ausbildungspflicht sind nicht geprüft).
+* **Feststehendes schlägt die Wertung (`tatsache_fehlt_dann_nein`, `sperre_dann_nein`, `erwerbstaetig_sperrt`).** Ist die Dauer außerhalb von sechs bis zwölf
   Monaten, liegt die Einsatzstelle nicht im Inland, wurde schon ein Sozialjahr absolviert oder greift die Sperre
   wegen Erwerbstätigkeit, ist die Teilnahme ausgeschlossen, auch wenn Eignung und Einschlägigkeit offen sind.
 * **Freistellung 13 bis 25 Tage (`freistellung_tabelle`, `freistellung_aufgerundet`, `freistellung_monoton`).** Im
@@ -247,7 +250,8 @@ theorem wochenzeit_grenze : wochenzeitZulaessig 2040 = true ∧ wochenzeitZulaes
     besonderen Eignung. -/
 theorem alter_grenze (w : Wertung) : alterW 17 w = .ja ∧ alterW 16 w = w := ⟨rfl, rfl⟩
 
-/-- **Satz (feststehend schlägt offen):** Fehlt eine Tatsache des § 7 (Dauer, Inland, einmalig),
+/-- **Satz (feststehend schlägt offen; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Fehlt eine
+    Tatsache des § 7 (Dauer, Inland, einmalig),
     ist die Teilnahme `nein`, wie immer Eignung und Einschlägigkeit gewertet werden. -/
 theorem tatsache_fehlt_dann_nein (b : Bewerbung) (h : b.tatsachen = false) : b.teilnahme = .nein := by
   unfold Bewerbung.teilnahme; rw [h]; rfl
@@ -342,7 +346,7 @@ def Vereinbarung.maengel (v : Vereinbarung) : List Mangel :=
   ((List.range 9).map (· + 1) |>.filter (fun z => !v.ziffern z) |>.map Mangel.fehlt) ++
   (if v.rueckerstattungAusbildungskosten then [.rueckerstattung] else [])
 
-/-- **Satz (§ 12 Abs 1 Z 3):** Eine Klausel über die Rückerstattung von Ausbildungskosten ist immer ein Mangel, wie
+/-- **Satz (§ 12 Abs 1 Z 3; ausgewiesen, folgt aus der Definition):** Eine Klausel über die Rückerstattung von Ausbildungskosten ist immer ein Mangel, wie
     vollständig die Vereinbarung sonst ist. -/
 theorem rueckerstattung_immer_mangel (v : Vereinbarung) (h : v.rueckerstattungAusbildungskosten = true) :
     Mangel.rueckerstattung ∈ v.maengel := by
@@ -418,5 +422,45 @@ theorem verstoss14_ausgaenge (a : Nat) (w : Wertung) :
   refine ⟨?_, by decide, by decide, by decide, by decide, by decide⟩
   unfold verstoss14 kjbgW
   split <;> cases w <;> decide
+
+/-- **Satz (Erwerbstätigkeit sperrt immer):** Wer bei der Einsatzstelle im Zeitpunkt des Einsatzes erwerbstätig ist,
+    ist gesperrt, gleich wann eine frühere Erwerbstätigkeit endete und wann die Vereinbarung geschlossen wurde. -/
+theorem erwerbstaetig_sperrt (ende : Option Datum) (abschluss : Datum) :
+    keineSperreW true ende abschluss = .nein := by
+  simp [keineSperreW, erwerbssperre, erwerbssperre902, Wertung.ofBool]
+
+/-- **Satz (Sperre schlägt offen):** Steht die Sperre fest, ist die Teilnahme `nein`, wie immer Eignung und
+    Einschlägigkeit gewertet werden. -/
+theorem sperre_dann_nein (b : Bewerbung)
+    (h : keineSperreW b.erwerbstaetigBeiStelle b.frueheresErwerbsende b.abschluss = .nein) : b.teilnahme = .nein := by
+  unfold Bewerbung.teilnahme; rw [h]
+  cases Wertung.ofBool b.tatsachen <;> rfl
+
+/-- **Satz (ab 18 ohne Wertung):** Ab 18 Jahren liegt bei weniger als 36 Stunden Freizeit ein Verstoß gegen § 14 vor,
+    wie immer das KJBG gewertet wird. -/
+theorem verstoss14_ab_18 (a : Nat) (w : Wertung) (m : Nat) (ha : 18 ≤ a) (hm : m < 2160) :
+    verstoss14 a w m = .ja := by
+  have h1 : ¬ (36 * 60 ≤ m) := by omega
+  simp [verstoss14, kjbgW, freizeitGenuegt, ha, h1, Wertung.nicht, Wertung.und, Wertung.ofBool]
+
+/-- Anwendungen der allgemeinen Sätze auf konkrete Bewerbungen und Zahlen: 13 Monate sind ausgeschlossen
+    (`tatsache_fehlt_dann_nein`); wer bei der Einsatzstelle arbeitet, ist ausgeschlossen (`erwerbstaetig_sperrt`,
+    `sperre_dann_nein`); mit 16 Jahren wird die offene Teilnahme durch die Eignung bestimmt (`teilnahme_monoton`); sieben
+    Monate geben nicht mehr Freistellung als zehn (`freistellung_monoton`); zehn Monate sind aufgerundete 20,83 Tage
+    (`freistellung_aufgerundet`); 19 Jahre und 2000 Minuten Freizeit sind ein Verstoß (`verstoss14_ab_18`). -/
+example :
+    { muster with monate := 13 }.teilnahme = .nein ∧
+    { muster with erwerbstaetigBeiStelle := true }.teilnahme = .nein ∧
+    Wertung.Verfeinert { muster with alter := 16 }.teilnahme
+      { muster with alter := 16, besondereEignung := .ja, ausbildungEinschlaegig := .offen }.teilnahme ∧
+    (freistellungstage 7 ≤ freistellungstage 10 ∧ freistellungstage 10 ≤ 25) ∧
+    (25 * 10 ≤ 12 * freistellungstage 10 ∧ 12 * freistellungstage 10 < 25 * 10 + 12) ∧
+    verstoss14 19 .offen 2000 = .ja :=
+  ⟨tatsache_fehlt_dann_nein _ (by decide),
+   sperre_dann_nein _ (erwerbstaetig_sperrt _ _),
+   teilnahme_monoton { muster with alter := 16 } .ja .offen (by decide) (by decide),
+   freistellung_monoton 7 10 (by decide),
+   freistellung_aufgerundet 10 (by decide),
+   verstoss14_ab_18 19 .offen 2000 (by decide) (by decide)⟩
 
 end AustrianLawLean.FreiwG.Sozialjahr

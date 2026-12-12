@@ -67,16 +67,17 @@ für die Folgen in anderen Gesetzen: BVwG W213 2194699-1 (siehe `ZDG.Freiwillige
 
 ## Befunde
 
-* **Anerkennung an Zahlen gebunden (`anerkennung_grenzen`).** 15 unabhängige Einsatzstellen in drei Bereichen und 150
+* **Anerkennung an Zahlen gebunden (`anerkennung_grenzen`).** 15 unabhängige Einsatzstellen (gezählt, wie der
+  Antragsteller sie als geeignet und unabhängig angibt; das prüft das Modell nicht) in drei Bereichen und 150
   Stunden Betreuung für Sozial- und Umweltschutzjahr, acht Einsatzstellen für Gedenk-, Friedens- und Sozialdienst;
   jede Zahl ist beidseitig gesichert. Fehlt eine Zahl, ist die Anerkennung ausgeschlossen, gleich wie die Wertungen
   des Abs 1 Z 1 ausfallen (`zahl_fehlt_dann_nein`).
 * **Widerruf bei drei Feststellungen an zwei Stellen (`widerruf_z4_grenzen`).** Zwei festgestellte Arbeitsverhältnisse
-  genügen nie, drei an derselben Einsatzstelle auch nicht. Sinkt die Zahl der Einsatzstellen unter die Mindestzahl,
+  genügen nie, drei an derselben Einsatzstelle auch nicht (`widerruf_z4_allgemein`). Sinkt die Zahl der Einsatzstellen unter die Mindestzahl,
   ist der Widerruf nach Z 2 zwingend (`widerruf_wenn_einsatzstellen_fehlen`).
 * **Zuwendung nur bei vollem Taschengeld (`zuwendung_nur_bei_vollem_taschengeld`).** Ein Träger, der weniger als
   100 % zahlt, kann keine Zuwendung zum Taschengeld bekommen; 2026 muss er mindestens 275,55 Euro je Monat und
-  Teilnehmendem selbst tragen (`zuwendung_grenze_2026`), und einen Anspruch hat er auch dann nicht (§ 21 Satz 3).
+  Teilnehmendem selbst tragen (`zuwendung_grenze_2026`; nach der Lesart, dass der Anteil am Taschengeld gemessen wird), und einen Anspruch hat er auch dann nicht (§ 21 Satz 3).
 
 ## Nicht modelliert
 
@@ -165,7 +166,8 @@ theorem anerkennung_grenzen :
     Anerkennung offen. -/
 example : { musterFSJ with finanzmittel := .offen }.anerkennung = .offen := by decide
 
-/-- **Satz (feststehend schlägt offen):** Fehlt eine Tatsache des § 8 Abs 1 (etwa eine Einsatzstelle unter der
+/-- **Satz (feststehend schlägt offen; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Fehlt eine
+    Tatsache des § 8 Abs 1 (etwa eine Einsatzstelle unter der
     Mindestzahl), ist die Anerkennung ausgeschlossen, wie immer die Wertungen ausfallen. -/
 theorem zahl_fehlt_dann_nein (a : Antrag) (h : a.tatsachen = false) : a.anerkennung = .nein := by
   unfold Antrag.anerkennung; rw [h]; rfl
@@ -263,12 +265,12 @@ def zuwendungMoeglich (grenze betrag eigenmittel : Nat) : Bool :=
 /-- **Satz:** Eine Zuwendung ist nur bei einem zulässigen Taschengeld von genau 100 % möglich. -/
 theorem zuwendung_nur_bei_vollem_taschengeld (grenze betrag eigen : Nat)
     (h : zuwendungMoeglich grenze betrag eigen = true) :
-    betrag = grenze ∧ taschengeldZulaessig .inland grenze betrag = true := by
+    betrag = grenze ∧ taschengeldZulaessig .sozialjahr .inland grenze betrag = true := by
   simp only [zuwendungMoeglich, Bool.and_eq_true, beq_iff_eq] at h
   obtain ⟨rfl, -⟩ := h
   refine ⟨rfl, ?_⟩
-  simp only [taschengeldZulaessig, untergrenzeProzent, Bool.and_eq_true]
-  exact ⟨decide_eq_true (by omega), decide_eq_true (Nat.le_refl _)⟩
+  simp [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4]
+  omega
 
 open ASVG.Pflichtversicherung in
 /-- **Grenze 2026 (beidseitig):** Bei 551,10 Euro Taschengeld muss der Träger mindestens 275,55 Euro aus Eigenmitteln
@@ -276,5 +278,32 @@ open ASVG.Pflichtversicherung in
 theorem zuwendung_grenze_2026 :
     zuwendungMoeglich grenze2026 55110 27555 = true ∧ zuwendungMoeglich grenze2026 55110 27554 = false ∧
     zuwendungMoeglich grenze2026 55109 55109 = false := by decide
+
+/-- **Satz (Z 4 allgemein):** Weniger als drei Feststellungen genügen nie, Feststellungen an nur einer Einsatzstelle
+    auch nicht. -/
+theorem widerruf_z4_allgemein :
+    (∀ f s, f < 3 → widerrufZ4 f s = false) ∧ (∀ f s, s < 2 → widerrufZ4 f s = false) := by
+  refine ⟨fun f s h => ?_, fun f s h => ?_⟩ <;> simp [widerrufZ4] <;> omega
+
+/-- Anwendungen der allgemeinen Sätze auf konkrete Anträge: 15 Einsatzstellen in drei Bereichen genügen auch für
+    einen Gedenkdienst (`abschnitt4_milder`); werden die offenen Finanzmittel bejaht, wird die Anerkennung `ja`
+    (`anerkennung_monoton`); hat ein Träger nur noch 14 Einsatzstellen, ist zu widerrufen
+    (`widerruf_wenn_einsatzstellen_fehlen`); wird Z 3 verneint, wird der offene Widerruf `nein` (`widerruf_monoton`);
+    zwei Feststellungen an fünf Stellen genügen nicht (`widerruf_z4_allgemein`). -/
+example :
+    zahlenErfuellt .gedenkdienst 15 3 = true ∧
+    Wertung.Verfeinert { musterFSJ with finanzmittel := .offen }.anerkennung musterFSJ.anerkennung ∧
+    ({ antrag := false, heute := { musterFSJ with einsatzstellen := 14 }, festgestellt := 0,
+       stellen := 0 } : Widerrufslage).widerruf = .ja ∧
+    Wertung.Verfeinert ({ antrag := false, heute := musterFSJ, festgestellt := 2, stellen := 2 } : Widerrufslage).widerruf
+      ({ antrag := false, heute := musterFSJ, pflichtverletzungTrotzMahnung := .nein, festgestellt := 2,
+         stellen := 2 } : Widerrufslage).widerruf ∧
+    widerrufZ4 2 5 = false :=
+  ⟨abschnitt4_milder 15 3 .sozialjahr .gedenkdienst rfl rfl (by decide),
+   anerkennung_monoton { musterFSJ with finanzmittel := .offen } .ja .ja .ja .ja (by decide) (by decide) (by decide)
+     (by decide),
+   widerruf_wenn_einsatzstellen_fehlen _ (by decide),
+   widerruf_monoton { antrag := false, heute := musterFSJ, festgestellt := 2, stellen := 2 } .nein (by decide),
+   widerruf_z4_allgemein.1 2 5 (by decide)⟩
 
 end AustrianLawLean.FreiwG.Traeger

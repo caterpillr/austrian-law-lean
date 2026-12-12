@@ -83,16 +83,19 @@ Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und 
 
 * **Allgemeines Engagement ist kein Freiwilligendienst (`ehrenamt_keine_besondere_form`, ausgewiesen).** Auch wer
   alle fünf Merkmale des § 2 Abs 2 erfüllt (`Engagement.liegtVor`), leistet damit keinen der Dienste des § 1 Abs 2
-  Z 2; Gesetze, die an diese Dienste anknüpfen, erfassen ihn nicht (BVwG W227 2259454-1). Im Modell folgt das aus der
+  Z 2; § 52b Abs 3 Z 4 StudFG, der an diese Dienste anknüpft, erfasst ihn nicht (BVwG W227 2259454-1). Dass das für
+  jedes Gesetz gilt, das auf § 1 Abs 2 Z 2 verweist, ist eine **Analogie** zu dieser Entscheidung. Im Modell folgt das aus der
   Aufzählung `Taetigkeit`: Wer eine Tätigkeit als `Taetigkeit.sonstigesEngagement` einordnet, hat die Frage schon
   entschieden; der Satz entfaltet nur die Definition.
 * **Taschengeld 2026 zwischen 413,33 und 551,10 Euro im Inland, ab 55,11 Euro im Ausland
-  (`taschengeld_grenzen_2026`).** Beide Grenzen sind beidseitig auf den Cent gesichert.
+  (`taschengeld_grenzen_2026`).** Die Untergrenze im Inland und im Ausland und die Obergrenze sind beidseitig auf den
+  Cent gesichert; 10 % gelten nur für Dienste nach Abschnitt 4 an Einsatzstellen im Ausland.
 * **Die Novelle 2023 hat die Untergrenze von 50 % auf 75 % gehoben (`neu_strenger_als_alt`,
-  `fuenfzig_prozent_nicht_mehr_genug`).** Jedes heute zulässige Taschengeld war es schon vorher; 275,55 Euro (50 %
+  `fuenfzig_prozent_nicht_mehr_genug`).** Jedes heute im Inland zulässige Taschengeld war es schon vorher; 275,55 Euro (50 %
   von 551,10 Euro) genügten nach der alten Fassung und genügen nach der neuen nicht mehr. Die alte Fassung nahm den
   Betrag aus „§ 5 Abs. 2 Z 2“ ASVG; das Modell vergleicht beide Fassungen am selben Monatsbetrag.
-* **Freifahrt genau für zulässige Einsätze im Inland (`freifahrt_gdw`).** § 13a Abs 1 (FSJ, Umweltschutzjahr,
+* **Freifahrt genau für zulässige Einsätze im Inland (`freifahrt_gdw`; nur die Frage des Dienstes und des
+  Einsatzortes, die Anspruchsberechtigung im Einzelnen ist nicht modelliert; `freifahrt_nur_zulaessig_inland`).** § 13a Abs 1 (FSJ, Umweltschutzjahr,
   Gedenkdienst im Inland) und § 27 Z 2 (Fortsetzung eines Auslandsdienstes im Inland nach einem Notstand) ergeben
   zusammen: Freifahrt hat, wer an einem nach § 27 Z 1 und 2 zulässigen Ort im Inland Dienst leistet; ein Friedens-
   oder Sozialdienst hat sie nur im Notstandsfall (`friedensdienst_freifahrt_nur_im_notstand`).
@@ -103,8 +106,10 @@ Höchstgerichtliche Rechtsprechung zum FreiwG wurde nicht gefunden. Gelesen und 
   (§ 3 Abs 3 Z 2 ist eine Bedingung der Förderung einer Freiwilligenorganisation, keine Pflicht gegenüber jedem
   Freiwilligen), der Freiwilligenbericht und das Freiwilligenweb (§ 4), der Österreichische Freiwilligenrat (§§ 28
   bis 35) und der Anerkennungsfonds (§§ 36 bis 44).
-* Der Ersatz der Fahrtkosten im Einzelnen (§ 13a Abs 2 bis 5: Begriff des öffentlichen Personenverkehrs,
-  Netzkarte, Rückersatz, Krankheit), die Einsatzbereiche der §§ 9 Abs 1, 24 Z 3 und 27 Z 3 bis 5 als Liste und die
+* Der Ersatz der Fahrtkosten im Einzelnen: wer „anspruchsberechtigt“ ist, welche Fahrten ersetzt werden (Hauptwohnsitz
+  und Einsatzort, Fahrten im Auftrag), dass auf Flugzeuge kein Anspruch besteht (§ 13a Abs 1), und § 13a Abs 2 bis 5
+  (Begriff des öffentlichen Personenverkehrs, Netzkarte, Rückersatz, Krankheit). `freifahrt` beantwortet nur, ob der
+  Dienst an seinem Ort unter § 13a fällt (an einem unzulässigen Ort `false`), die Einsatzbereiche der §§ 9 Abs 1, 24 Z 3 und 27 Z 3 bis 5 als Liste und die
   zusätzlichen Pflichten des Trägers bei Einsatzstellen im Ausland (§ 27 Z 6, 9 und 10).
 * Das Europäische Solidaritätskorps über den Begriff hinaus (§ 2 Abs 2 letzter Satz) und die Aus- und Fortbildung, die
   ebenfalls als freiwilliges Engagement gilt (§ 2 Abs 2 Satz 2).
@@ -153,7 +158,7 @@ inductive Taetigkeit where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 2 Z 2: Ist die Tätigkeit eine der besonderen Formen (die Dienste der Abschnitte 2 bis 4)? Die
-    Aufzählung ist nach BVwG W227 2259454-1 taxativ. -/
+    Aufzählung ist nach BVwG W227 2259454-1 (zu § 52b Abs 3 Z 4 StudFG) taxativ. -/
 def besondereForm : Taetigkeit → Bool
   | .dienst _ => true
   | .solidaritaetskorps | .sonstigesEngagement => false
@@ -194,7 +199,8 @@ example :
     { ehrenamtBeispiel with unentgeltlich := false, zweckAllgemeinheit := .offen }.liegtVor = .nein ∧
     { ehrenamtBeispiel with zweckAllgemeinheit := .offen }.liegtVor = .offen := by decide
 
-/-- **Satz (feststehend schlägt offen, § 2 Abs 2):** Ist ein Entgelt vereinbart, liegt kein freiwilliges Engagement
+/-- **Satz (feststehend schlägt offen, § 2 Abs 2; ausgewiesen, folgt aus dem Kleene-`und` der Definition):** Ist ein
+    Entgelt vereinbart, liegt kein freiwilliges Engagement
     vor, gleich wie der Zweck gewertet wird. -/
 theorem entgelt_schliesst_aus (e : Engagement) (h : e.unentgeltlich = false) : e.liegtVor = .nein := by
   unfold Engagement.liegtVor
@@ -238,8 +244,10 @@ def ortZulaessig (d : Dienst) (o : Ort) (notstandFortsetzung : Bool) : Bool :=
   | .friedensdienst, .inland | .sozialdienst, .inland => notstandFortsetzung
 
 /-- § 13a Abs 1 mit § 27 Z 2 Satz 2: Hat der Teilnehmende Anspruch auf Ersatz der Fahrtkosten (Freifahrt)?
-    Abschnitte 2 und 3, Gedenkdienst im Inland, und ein im Inland fortgesetzter Dienst nach § 27 Z 2. -/
+    Abschnitte 2 und 3, Gedenkdienst im Inland, und ein im Inland fortgesetzter Dienst nach § 27 Z 2; an einem nach
+    `ortZulaessig` unzulässigen Ort nie. -/
 def freifahrt (d : Dienst) (o : Ort) (notstandFortsetzung : Bool) : Bool :=
+  ortZulaessig d o notstandFortsetzung &&
   match d, o with
   | .sozialjahr, _ | .umweltschutzjahr, _ => true
   | .gedenkdienst, .inland => true
@@ -253,11 +261,17 @@ theorem freifahrt_gdw (d : Dienst) (o : Ort) (n : Bool) (h : ortZulaessig d o n 
     freifahrt d o n = true ↔ o = .inland := by
   cases d <;> cases o <;> cases n <;> simp_all [ortZulaessig, freifahrt]
 
+/-- **Satz (Freifahrt nur an zulässigem Ort):** Wer Freifahrt hat, leistet den Dienst an einem zulässigen Ort im
+    Inland. Zusammen mit `freifahrt_gdw`: Freifahrt genau für zulässige Einsätze im Inland. -/
+theorem freifahrt_nur_zulaessig_inland (d : Dienst) (o : Ort) (n : Bool) (h : freifahrt d o n = true) :
+    ortZulaessig d o n = true ∧ o = .inland := by
+  cases d <;> cases o <;> cases n <;> simp_all [ortZulaessig, freifahrt]
+
 /-- **Satz:** Ein Friedens- oder Sozialdienst gibt Freifahrt nur bei Fortsetzung im Inland nach § 27 Z 2. -/
-theorem friedensdienst_freifahrt_nur_im_notstand (d : Dienst) (o : Ort)
-    (hd : d = .friedensdienst ∨ d = .sozialdienst) :
-    freifahrt d o false = false := by
-  rcases hd with rfl | rfl <;> cases o <;> rfl
+theorem friedensdienst_freifahrt_nur_im_notstand (d : Dienst) (o : Ort) (n : Bool)
+    (hd : d = .friedensdienst ∨ d = .sozialdienst) (h : freifahrt d o n = true) :
+    n = true ∧ o = .inland := by
+  rcases hd with rfl | rfl <;> cases o <;> cases n <;> simp_all [ortZulaessig, freifahrt]
 
 /-- Beispiele: Sozialjahr mit Freifahrt; Gedenkdienst in Israel ohne, in Mauthausen mit; Sozialdienst im Ausland
     ohne, nach einem Notstand im Inland fortgesetzt mit; ein Sozialjahr im Ausland ist unzulässig. -/
@@ -265,21 +279,35 @@ example :
     freifahrt .sozialjahr .inland false = true ∧
     freifahrt .gedenkdienst .ausland false = false ∧ freifahrt .gedenkdienst .inland false = true ∧
     freifahrt .sozialdienst .ausland false = false ∧ freifahrt .sozialdienst .inland true = true ∧
-    ortZulaessig .sozialdienst .inland false = false ∧ ortZulaessig .sozialjahr .ausland false = false := by
+    ortZulaessig .sozialdienst .inland false = false ∧ ortZulaessig .sozialjahr .ausland false = false ∧
+    freifahrt .sozialjahr .ausland false = false := by
   decide
+
+/-- Anwendung von `freifahrt_gdw` und `friedensdienst_freifahrt_nur_im_notstand` auf konkrete Einsätze: Gedenkdienst
+    in Mauthausen (zulässig, im Inland) mit Freifahrt; Gedenkdienst in Israel (zulässig, im Ausland) ohne; ein
+    Sozialdienst im Ausland ohne, auch wenn anderswo ein Notstand eingetreten ist. -/
+example : freifahrt .gedenkdienst .inland false = true ∧ freifahrt .gedenkdienst .ausland false = false ∧
+    freifahrt .sozialdienst .ausland true = false := by
+  refine ⟨(freifahrt_gdw .gedenkdienst .inland false rfl).mpr rfl, ?_, ?_⟩
+  · cases h : freifahrt .gedenkdienst .ausland false
+    · rfl
+    · exact absurd ((freifahrt_gdw .gedenkdienst .ausland false rfl).mp h) (by decide)
+  · cases h : freifahrt .sozialdienst .ausland true
+    · rfl
+    · exact absurd (friedensdienst_freifahrt_nur_im_notstand _ _ _ (Or.inr rfl) h).2 (by decide)
 
 /-! ## Taschengeld (§ 8 Abs 4 Z 6, § 27 Z 7) -/
 
 /-- Untergrenze des Taschengelds in Prozent des Monatsbetrags nach § 5 Abs 2 ASVG: 75 % (§ 8 Abs 4 Z 6), 10 % bei
-    einer Einsatzstelle im Ausland (§ 27 Z 7, nur Abschnitt 4; Sozial- und Umweltschutzjahr sind ohnehin im Inland). -/
-def untergrenzeProzent : Ort → Nat
-  | .inland => 75
-  | .ausland => 10
+    einem Dienst nach Abschnitt 4 an einer Einsatzstelle im Ausland (§ 27 Z 7). -/
+def untergrenzeProzent (d : Dienst) (o : Ort) : Nat :=
+  if d.abschnitt4 && o == .ausland then 10 else 75
 
 /-- § 8 Abs 4 Z 6 und § 27 Z 7: Liegt ein monatliches Taschengeld (Cent) zwischen der Untergrenze und 100 % des
-    Monatsbetrags `grenze` (Cent)? Ganzzahlig: `prozent · grenze ≤ 100 · betrag` und `betrag ≤ grenze`. -/
-def taschengeldZulaessig (o : Ort) (grenze betrag : Nat) : Bool :=
-  untergrenzeProzent o * grenze ≤ 100 * betrag && betrag ≤ grenze
+    Monatsbetrags `grenze` (Cent)? Ganzzahlig: `prozent · grenze ≤ 100 · betrag` und `betrag ≤ grenze`. An einem nach
+    `ortZulaessig` unzulässigen Ort (etwa ein Sozialjahr im Ausland) nie. -/
+def taschengeldZulaessig (d : Dienst) (o : Ort) (grenze betrag : Nat) : Bool :=
+  ortZulaessig d o false && untergrenzeProzent d o * grenze ≤ 100 * betrag && betrag ≤ grenze
 
 /-- § 8 Abs 4 Z 6 in der Fassung vom 31. August 2023 (historisch): mindestens 50 % und höchstens 100 %. Für
     Einsatzstellen im Ausland galt damals ebenfalls § 27 (hier nicht verglichen). -/
@@ -287,32 +315,55 @@ def taschengeldZulaessigBis2023 (grenze betrag : Nat) : Bool :=
   50 * grenze ≤ 100 * betrag && betrag ≤ grenze
 
 open ASVG.Pflichtversicherung in
-/-- **Grenzen 2026 (beidseitig, auf den Cent):** Im Inland sind 413,33 Euro das kleinste zulässige Taschengeld
-    (75 % von 551,10 Euro sind 413,325 Euro), 413,32 Euro zu wenig; 551,10 Euro das größte, 551,11 Euro zu viel. Im
-    Ausland genügen 55,11 Euro, 55,10 Euro nicht. -/
+/-- **Grenzen 2026 (beidseitig, auf den Cent):** Im Sozialjahr (Inland) sind 413,33 Euro das kleinste zulässige
+    Taschengeld (75 % von 551,10 Euro sind 413,325 Euro), 413,32 Euro zu wenig; 551,10 Euro das größte, 551,11 Euro zu
+    viel. Im Gedenkdienst im Ausland genügen 55,11 Euro, 55,10 Euro nicht; im Inland gelten auch für ihn 75 %. Ein
+    Sozialjahr im Ausland ist unzulässig, jedes Taschengeld dafür auch. -/
 theorem taschengeld_grenzen_2026 :
-    taschengeldZulaessig .inland grenze2026 41333 = true ∧ taschengeldZulaessig .inland grenze2026 41332 = false ∧
-    taschengeldZulaessig .inland grenze2026 55110 = true ∧ taschengeldZulaessig .inland grenze2026 55111 = false ∧
-    taschengeldZulaessig .ausland grenze2026 5511 = true ∧ taschengeldZulaessig .ausland grenze2026 5510 = false := by
+    taschengeldZulaessig .sozialjahr .inland grenze2026 41333 = true ∧
+    taschengeldZulaessig .sozialjahr .inland grenze2026 41332 = false ∧
+    taschengeldZulaessig .sozialjahr .inland grenze2026 55110 = true ∧
+    taschengeldZulaessig .sozialjahr .inland grenze2026 55111 = false ∧
+    taschengeldZulaessig .gedenkdienst .ausland grenze2026 5511 = true ∧
+    taschengeldZulaessig .gedenkdienst .ausland grenze2026 5510 = false ∧
+    taschengeldZulaessig .gedenkdienst .inland grenze2026 5511 = false ∧
+    taschengeldZulaessig .sozialjahr .ausland grenze2026 55110 = false := by
   decide
 
-/-- **Satz (Novelle 2023 strenger):** Jedes Taschengeld, das nach der geltenden Fassung im Inland zulässig ist, war
-    es auch nach der Fassung bis 31. August 2023 (am selben Monatsbetrag). -/
-theorem neu_strenger_als_alt (grenze betrag : Nat) (h : taschengeldZulaessig .inland grenze betrag = true) :
+/-- **Satz (Novelle 2023 strenger, im Inland):** Jedes Taschengeld, das nach der geltenden Fassung im Inland zulässig
+    ist, war es auch nach der Fassung bis 31. August 2023 (am selben Monatsbetrag). Einsatzstellen im Ausland sind nicht
+    verglichen. -/
+theorem neu_strenger_als_alt (d : Dienst) (grenze betrag : Nat)
+    (h : taschengeldZulaessig d .inland grenze betrag = true) :
     taschengeldZulaessigBis2023 grenze betrag = true := by
-  simp only [taschengeldZulaessig, untergrenzeProzent, taschengeldZulaessigBis2023, Bool.and_eq_true] at h ⊢
-  exact ⟨decide_eq_true (by have := of_decide_eq_true h.1; omega), h.2⟩
+  cases d <;>
+  simp only [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4, taschengeldZulaessigBis2023,
+    Bool.and_eq_true, decide_eq_true_eq] at h ⊢ <;> simp at h <;> omega
+
+open ASVG.Pflichtversicherung in
+/-- Anwendung von `neu_strenger_als_alt`: 413,33 Euro im Sozialjahr 2026 hätten auch nach der alten Fassung genügt. -/
+example : taschengeldZulaessigBis2023 grenze2026 41333 = true :=
+  neu_strenger_als_alt .sozialjahr grenze2026 41333 (by decide)
 
 open ASVG.Pflichtversicherung in
 /-- **Satz (Vorher/Nachher):** 275,55 Euro (50 % von 551,10 Euro) genügten bis 31. August 2023, heute nicht mehr. -/
 theorem fuenfzig_prozent_nicht_mehr_genug :
-    taschengeldZulaessigBis2023 grenze2026 27555 = true ∧ taschengeldZulaessig .inland grenze2026 27555 = false := by
+    taschengeldZulaessigBis2023 grenze2026 27555 = true ∧
+    taschengeldZulaessig .sozialjahr .inland grenze2026 27555 = false := by
   decide
 
-/-- **Satz (Ausland weiter):** Was im Inland zulässig ist, ist es auch im Ausland; die Obergrenze ist gleich. -/
-theorem inland_zulaessig_dann_ausland (grenze betrag : Nat) (h : taschengeldZulaessig .inland grenze betrag = true) :
-    taschengeldZulaessig .ausland grenze betrag = true := by
-  simp only [taschengeldZulaessig, untergrenzeProzent, Bool.and_eq_true] at h ⊢
-  exact ⟨decide_eq_true (by have := of_decide_eq_true h.1; omega), h.2⟩
+/-- **Satz (Ausland weiter):** Was für einen Dienst nach Abschnitt 4 im Inland zulässig ist, ist es auch im Ausland;
+    die Obergrenze ist gleich. -/
+theorem inland_zulaessig_dann_ausland (d : Dienst) (hd : d.abschnitt4 = true) (grenze betrag : Nat)
+    (h : taschengeldZulaessig d .inland grenze betrag = true) :
+    taschengeldZulaessig d .ausland grenze betrag = true := by
+  cases d <;> simp [Dienst.abschnitt4] at hd <;>
+  simp only [taschengeldZulaessig, ortZulaessig, untergrenzeProzent, Dienst.abschnitt4, Bool.and_eq_true,
+    decide_eq_true_eq] at h ⊢ <;> simp at h ⊢ <;> omega
+
+open ASVG.Pflichtversicherung in
+/-- Anwendung von `inland_zulaessig_dann_ausland`: 413,33 Euro im Gedenkdienst sind im In- und im Ausland zulässig. -/
+example : taschengeldZulaessig .gedenkdienst .ausland grenze2026 41333 = true :=
+  inland_zulaessig_dann_ausland .gedenkdienst rfl grenze2026 41333 (by decide)
 
 end AustrianLawLean.FreiwG.Dienste
