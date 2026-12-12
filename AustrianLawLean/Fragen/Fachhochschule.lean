@@ -37,11 +37,11 @@ theorem frage_ohne_matura :
 
 open FHG.Zugang in
 /-- **Frage:** Ich studiere berufsbegleitend und muss Zusatzprüfungen nachweisen. Bis wann, wenn das Curriculum die Verlängerung vorsieht?
-    **Antwort:** Bis Ende des dritten Semesters; ohne vorgesehene Verlängerung jedenfalls vor dem zweiten Studienjahr, also bis Ende des zweiten Semesters
-    (§ 4 Abs 8 FHG, Studienjahr im Modell zwei Semester). -/
+    **Antwort:** Höchstens bis Ende des dritten Semesters; ohne vorgesehene Verlängerung jedenfalls vor dem zweiten Studienjahr, also höchstens bis Ende des zweiten
+    Semesters (§ 4 Abs 8 FHG, Studienjahr im Modell zwei Semester); das Curriculum kann eine frühere Frist setzen, das Modell sagt dazu nichts. -/
 theorem frage_zusatzpruefungen_frist :
-    zusatzRechtzeitig true true 3 = true ∧ zusatzRechtzeitig true true 4 = false ∧
-    zusatzRechtzeitig true false 3 = false := by decide
+    innerhalbHoechstfrist true true 3 = true ∧ innerhalbHoechstfrist true true 4 = false ∧
+    innerhalbHoechstfrist true false 3 = false := by decide
 
 open FHG.Pruefungen in
 /-- **Frage:** Wie oft kann ich eine nicht bestandene abschließende Prüfung einer Lehrveranstaltung wiederholen?

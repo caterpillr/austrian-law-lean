@@ -59,8 +59,8 @@ der Wortlaut des Rechtssatzes wurde nicht gelesen und wird nicht zitiert. Keine 
   anerkannt; Grenze beidseitig `postsekundaer_grenze`); fehlen nur Ergänzungen, kann die Studiengangsleitung Prüfungen während des Masterstudiums
   vorschreiben (`mitAuflage`). Das Modell setzt „ist berechtigt“ der Satz 3 als Ausgang `mitAuflage`, die Entscheidung der Studiengangsleitung
   (Ermessen, Parameter `Gleichwertigkeit.ergaenzungenFehlen`) wird nicht modelliert.
-* **Zusatzprüfungen: Frist (`zusatz_frist_grenze`, `zusatz_frist_berufsbegleitend`):** Nachweis spätestens vor dem zweiten Studienjahr, im Modell: im ersten oder
-  zweiten Semester (Lesart: Studienjahr = zwei Semester, § 3 Abs 2 Z 2 FHG mit 60 ECTS je Studienjahr und 30 je Semester); bei berufsbegleitendem Studium und
+* **Zusatzprüfungen: gesetzliche Höchstfrist (`zusatz_frist_grenze`, `zusatz_frist_berufsbegleitend`):** Nachweis „jedenfalls“ vor dem zweiten Studienjahr, im Modell: spätestens im
+  zweiten Semester (`innerhalbHoechstfrist`; eine frühere Frist, etwa vor Aufnahme des Studiums, kann das Curriculum festlegen und ist nicht modelliert) (Lesart: Studienjahr = zwei Semester, § 3 Abs 2 Z 2 FHG mit 60 ECTS je Studienjahr und 30 je Semester); bei berufsbegleitendem Studium und
   vorgesehener Verlängerung bis Ende des dritten Semesters, nie darüber (`zusatz_frist_hoechstens_drittes_semester`).
 * **Kaution (`kaution_grenze`, `rueckerstattungPflicht`):** höchstens 500 Euro; Rückerstattung ist Pflicht, wenn Echtheit und Richtigkeit ergeben sind und die
   Voraussetzungen erfüllt sind (Wortlaut „wenn“); was bei anderem Ausgang gilt, sagt Abs 5a nicht (das Modell nennt die Funktion deshalb `…Pflicht` und nicht „zurückzuzahlen“).
@@ -142,7 +142,7 @@ def ohneUrkunde : Urkunden where
   auslaendischGleichwertig := .nein
   postsekundaerAbschluss := false
 
-/-- Befund: Jede der Urkunden Z 1, 2, 4 genügt für die Reife; ohne Urkunde und ohne ausländisches Zeugnis fehlt sie. -/
+/-- Befund: Jede der Urkunden Z 1, 2, 4 genügt für die Reife. Dass sie ohne Urkunde und ohne ausländisches Zeugnis fehlt, zeigt nur `reife_beispiele`. -/
 theorem reife_ja (u : Urkunden) (h : (u.reifezeugnis || u.studienberechtigung || u.postsekundaerAbschluss) = true) :
     universitaetsreife u = .ja := by
   simp [universitaetsreife, h, Wertung.ofBool, Wertung.oder]
@@ -158,7 +158,7 @@ theorem reife_beispiele :
 theorem bachelor_reife_ja (b : Wertung) (z : Bool) : bachelor .ja b z = .ohneAuflage := by
   cases b <;> rfl
 
-/-- Befund: Wer nur die berufliche Qualifikation hat (keine Reife), braucht Zusatzprüfungen genau dann, wenn das Ausbildungsziel es erfordert. -/
+/-- Ausgewiesen (folgt aus der Definition `bachelor`): Wer nur die berufliche Qualifikation hat (keine Reife), braucht Zusatzprüfungen genau dann, wenn das Ausbildungsziel es erfordert. -/
 theorem bachelor_beruflich_mit_zusatz (z : Bool) :
     bachelor .nein .ja z = (if z then .mitZusatzpruefungen else .ohneAuflage) := rfl
 
@@ -266,23 +266,24 @@ theorem master_monoton (alt : MasterZugang) :
 def letztesSemester (berufsbegleitend verlaengerung : Bool) : Nat :=
   if berufsbegleitend && verlaengerung then 3 else 2
 
-/-- Ob der Nachweis im Semester `s` (ab 1) rechtzeitig ist. Der Nachweis „vor Aufnahme des Studiums“ ist Semester 0. -/
-def zusatzRechtzeitig (berufsbegleitend verlaengerung : Bool) (s : Nat) : Bool :=
+/-- Ob der Nachweis im Semester `s` (ab 1) innerhalb der gesetzlichen Höchstfrist liegt (Abs 8: „jedenfalls“, „bis längstens“). Der Nachweis „vor Aufnahme des Studiums“ ist Semester 0.
+    Eine kürzere Frist nach dem Curriculum ist nicht modelliert: Das Ergebnis `true` heißt nur, dass das Gesetz die Frist nicht schon abgelaufen sein lässt. -/
+def innerhalbHoechstfrist (berufsbegleitend verlaengerung : Bool) (s : Nat) : Bool :=
   decide (s ≤ letztesSemester berufsbegleitend verlaengerung)
 
-/-- Grenze beidseitig (Grundregel): Der Nachweis im zweiten Semester ist rechtzeitig, im dritten nicht. -/
+/-- Grenze beidseitig (Grundregel): Das zweite Semester liegt noch innerhalb der Höchstfrist, das dritte nicht. -/
 theorem zusatz_frist_grenze :
-    zusatzRechtzeitig false false 2 = true ∧ zusatzRechtzeitig false false 3 = false ∧
-    zusatzRechtzeitig false false 0 = true := by decide
+    innerhalbHoechstfrist false false 2 = true ∧ innerhalbHoechstfrist false false 3 = false ∧
+    innerhalbHoechstfrist false false 0 = true := by decide
 
-/-- Grenze beidseitig (berufsbegleitend mit Verlängerung): Das dritte Semester ist noch rechtzeitig, das vierte nicht. Ohne vorgesehene
+/-- Grenze beidseitig (berufsbegleitend mit Verlängerung): Das dritte Semester liegt noch innerhalb der Höchstfrist, das vierte nicht. Ohne vorgesehene
     Verlängerung bleibt es bei der Grundregel, auch bei berufsbegleitendem Studium. -/
 theorem zusatz_frist_berufsbegleitend :
-    zusatzRechtzeitig true true 3 = true ∧ zusatzRechtzeitig true true 4 = false ∧
-    zusatzRechtzeitig true false 3 = false ∧ zusatzRechtzeitig false true 3 = false := by decide
+    innerhalbHoechstfrist true true 3 = true ∧ innerhalbHoechstfrist true true 4 = false ∧
+    innerhalbHoechstfrist true false 3 = false ∧ innerhalbHoechstfrist false true 3 = false := by decide
 
-/-- Satz (`zusatz_frist_hoechstens_drittes_semester`): Für jede Eingabe liegt das letzte rechtzeitige Semester zwischen zwei und drei: Die Verlängerung
-    geht nie über das dritte Semester hinaus und die Grundregel nie unter das zweite. -/
+/-- Satz (`zusatz_frist_hoechstens_drittes_semester`): Für jede Eingabe liegt das letzte Semester der Höchstfrist zwischen zwei und drei: Die Verlängerung
+    geht nie über das dritte Semester hinaus, und die Höchstfrist der Grundregel reicht bis zum zweiten Semester (eine kürzere Frist des Curriculums ist nicht modelliert). -/
 theorem zusatz_frist_hoechstens_drittes_semester (b v : Bool) :
     2 ≤ letztesSemester b v ∧ letztesSemester b v ≤ 3 := by
   cases b <;> cases v <;> simp [letztesSemester]

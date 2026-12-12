@@ -22,7 +22,7 @@ zweimal durch.
 ## Was der Fall zeigt
 
 * Marie hat die Reife; ihre berufliche Qualifikation ist gleichgültig (`marie_zugang`, feststehend schlägt offen).
-* Tarek kommt über die berufliche Qualifikation mit Zusatzprüfungen; der Nachweis ist im dritten Semester noch rechtzeitig, weil das Studium
+* Tarek kommt über die berufliche Qualifikation mit Zusatzprüfungen; der Nachweis ist im dritten Semester noch innerhalb der Höchstfrist, weil das Studium
   berufsbegleitend ist und die Verlängerung vorgesehen ist, im vierten nicht (`tarek_zugang`, `tarek_frist`).
 * Ida erhält den Zugang zum Master mit der Auflage, Prüfungen während des Masterstudiums abzulegen (`ida_zugang`).
 * Tareks Anerkennung von 45 und 50 ECTS (zusammen 95) übersteigt die Summengrenze von 90 (`tarek_anerkennung`); mit 40 ECTS wäre sie zulässig.
@@ -69,9 +69,9 @@ def tarekUrkunden : Zugang.Urkunden where
 theorem tarek_zugang :
     Zugang.bachelor (Zugang.universitaetsreife tarekUrkunden) .ja true = .mitZusatzpruefungen := by decide
 
-/-- Tarek: Der Nachweis der Zusatzprüfungen im dritten Semester ist (berufsbegleitend, Verlängerung vorgesehen) noch rechtzeitig, im vierten nicht. -/
+/-- Tarek: Der Nachweis der Zusatzprüfungen liegt im dritten Semester (berufsbegleitend, Verlängerung vorgesehen) noch innerhalb der Höchstfrist, im vierten nicht. -/
 theorem tarek_frist :
-    Zugang.zusatzRechtzeitig true true 3 = true ∧ Zugang.zusatzRechtzeitig true true 4 = false := by decide
+    Zugang.innerhalbHoechstfrist true true 3 = true ∧ Zugang.innerhalbHoechstfrist true true 4 = false := by decide
 
 /-- Ida: Der Weg über ein anderes Studium. Annahme: Die Studiengangsleitung stellt „grundsätzlich gleichwertig, Ergänzungen fehlen“ fest. -/
 theorem ida_zugang :
@@ -81,7 +81,7 @@ theorem ida_zugang :
 theorem tarek_anerkennung :
     Anerkennung.liegtImRahmen [⟨.bhs, 45⟩] 50 = false ∧ Anerkennung.liegtImRahmen [⟨.bhs, 40⟩] 50 = true := by decide
 
-/-- Der Beitrag: Marie darf 363,36 Euro zahlen, nicht mehr (EWR-Studierende); Ida (Drittstaat, kostendeckend, 4 000 Euro Kosten) bis zu 4 000 Euro. -/
+/-- Der Beitrag für Marie (EWR-Studierende): Die Fachhochschule darf höchstens 363,36 Euro einheben. -/
 theorem beitrag_marie :
     Beitrag.pruefe Beitrag.beispielInland 36336 = .zulaessig ∧ Beitrag.pruefe Beitrag.beispielInland 36337 = .unzulaessig := by decide
 

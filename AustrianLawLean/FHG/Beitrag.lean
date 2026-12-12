@@ -34,15 +34,15 @@ VfGH (0 Treffer) und Justiz (2 Treffer zu § 18 FHStG). Keine Entscheidung betri
 * **Drittstaaten: nur nach oben offen, nach Kosten begrenzt (`drittstaat_kostendeckend`):** Für die erfasste Gruppe gilt keine Betragsgrenze
   von 363,36 Euro, sondern die Grenze der Kostendeckung (Betrag höchstens Kosten je Semester). Die Kosten sind Eingabe.
 * **Die Grenze des Satzes 1 gilt nicht für Bildungsaktivitäten ausschließlich in Drittstaaten (`ausschliesslichDrittstaat`):** Dann liefert das
-  Modell `nichtGeregelt`, nicht `zulaessig`: Abs 2 sagt dazu nur, dass die Einschränkung nicht gilt, nicht, was stattdessen gilt.
+  Modell `nichtGeregelt` (außer für die Drittstaatengruppe des Satzes 2: Satz 3 nimmt nur die Einschränkung „des ersten Satzes“ aus, dort bleibt die Kostendeckung), nicht `zulaessig`: Abs 2 sagt dazu nur, dass die Einschränkung nicht gilt, nicht, was stattdessen gilt.
 * **Außerordentliche Studierende (`nichtGeregelt`):** Abs 2 nennt ordentliche Studierende; für außerordentliche (Hochschullehrgänge, einzelne
   Lehrveranstaltungen, § 4 Abs 3) regelt er nichts. Das Modell sagt `nichtGeregelt`, nie „zulässig“.
-* **Pauschalierte Kostenbeiträge (`pauschaleUnzulaessig`):** Eine pauschalierte Einhebung für den regulären Betrieb ist unzulässig, tatsächlich
-  anfallende Mehrkosten sind individuell zu verrechnen (Abs 4).
+* **Pauschalierte Kostenbeiträge (`pauschaleUnzulaessig`):** Eine pauschalierte Einhebung für den regulären Betrieb ist unzulässig (Abs 4 Satz 1); Satz 2 (tatsächlich
+  anfallende Mehrkosten individuell verrechnen) ist nicht modelliert.
 
 ## Nicht modelliert
 
-* Die Personengruppenverordnung (wer unter die Personengruppen fällt, ist Eingabe `inPersonengruppe`) und die Frage, ob eine
+* Die Personengruppenverordnung (wer unter die Personengruppen fällt, ist Eingabe `drittstaatOhnePersonengruppe`) und die Frage, ob eine
   Aufenthaltsberechtigung nach § 64 NAG vorliegt (`aufenthaltStudierende`, Eingabe).
 * Was „kostendeckend“ im einzelnen heißt (Berechnung der Kosten je Semester); `kostenCent` ist Eingabe.
 * Befreiungen und Ermäßigungen des Beitrags; Rückzahlung; der Beitrag nach dem HSG 2014 (siehe `HSG/Beitrag.lean`).
@@ -91,15 +91,15 @@ structure Fall where
   ausschliesslichDrittstaat : Bool
   deriving DecidableEq, Repr
 
-/-- § 2 Abs 2 FHG: Prüfung des je Semester eingehobenen Beitrags `betragCent`. Reihenfolge: Satz 3 (Ausnahme von der betraglichen
-    Einschränkung) vor Satz 2 (Drittstaatsangehörige) vor Satz 1. Außerordentliche Studierende nennt Abs 2 nicht (`nichtGeregelt`). -/
+/-- § 2 Abs 2 FHG: Prüfung des je Semester eingehobenen Beitrags `betragCent`. Reihenfolge: Satz 2 (Drittstaatsangehörige: Kostendeckung) vor Satz 3 (Ausnahme nur von der
+    betraglichen Einschränkung „des ersten Satzes“, daher nicht von Satz 2) vor Satz 1. Außerordentliche Studierende nennt Abs 2 nicht (`nichtGeregelt`). -/
 def pruefe (f : Fall) (betragCent : Nat) : Ergebnis :=
   match f.studierende with
   | .ausserordentlich => .nichtGeregelt
   | .ordentlich =>
-    if f.ausschliesslichDrittstaat then .nichtGeregelt
-    else if f.drittstaatOhnePersonengruppe && f.aufenthaltStudierende then
+    if f.drittstaatOhnePersonengruppe && f.aufenthaltStudierende then
       (if betragCent ≤ f.kostenCent then .zulaessig else .unzulaessig)
+    else if f.ausschliesslichDrittstaat then .nichtGeregelt
     else
       (if betragCent ≤ hoechstbetragCent then .zulaessig else .unzulaessig)
 
@@ -127,10 +127,12 @@ theorem drittstaat_kostendeckend :
 theorem drittstaat_ohne_aufenthalt :
     pruefe { beispielDrittstaat with aufenthaltStudierende := false } 36337 = .unzulaessig := by decide
 
-/-- Außerordentliche Studierende und ausschließlich in Drittstaaten angebotene Aktivitäten: nicht geregelt, nie „zulässig“. -/
+/-- Außerordentliche Studierende und ausschließlich in Drittstaaten angebotene Aktivitäten: nicht geregelt, nie „zulässig“; die Drittstaatengruppe bleibt
+    auch dann an die Kostendeckung gebunden (Satz 3 nennt nur „den ersten Satz“). -/
 theorem nicht_geregelt_beispiele :
     pruefe { beispielInland with studierende := .ausserordentlich } 36337 = .nichtGeregelt ∧
-    pruefe { beispielInland with ausschliesslichDrittstaat := true } 36337 = .nichtGeregelt := by decide
+    pruefe { beispielInland with ausschliesslichDrittstaat := true } 36337 = .nichtGeregelt ∧
+    pruefe { beispielDrittstaat with ausschliesslichDrittstaat := true } 900001 = .unzulaessig := by decide
 
 /-- Gleiche Zahl wie im UG (ausgewiesen: beide Definitionen nennen 36336; keine Verweisung im Gesetz). -/
 theorem gleicher_betrag_wie_ug : hoechstbetragCent = AustrianLawLean.UG.Studienbeitrag.beitragStandardCent := rfl
@@ -148,21 +150,21 @@ theorem pruefe_mono (f : Fall) (b b' : Nat) (h : b ≤ b') (hz : pruefe f b' = .
     pruefe f b = .zulaessig := by
   unfold pruefe at hz ⊢
   cases hs : f.studierende <;> simp [hs] at hz ⊢
-  by_cases h1 : f.ausschliesslichDrittstaat = true
-  · simp [h1] at hz
-  · by_cases h2 : f.drittstaatOhnePersonengruppe = true ∧ f.aufenthaltStudierende = true
-    · by_cases h3 : b' ≤ f.kostenCent
-      · have hb : b ≤ f.kostenCent := by omega
-        simp [h1, h2, hb]
-      · simp [h1, h2, h3] at hz
+  by_cases h2 : f.drittstaatOhnePersonengruppe = true ∧ f.aufenthaltStudierende = true
+  · by_cases h3 : b' ≤ f.kostenCent
+    · have hb : b ≤ f.kostenCent := by omega
+      simp [h2, hb]
+    · simp [h2, h3] at hz
+  · by_cases h1 : f.ausschliesslichDrittstaat = true
+    · simp [h1, h2] at hz
     · by_cases h3 : b' ≤ hoechstbetragCent
       · have hb : b ≤ hoechstbetragCent := by omega
         simp [h1, h2, hb]
       · simp [h1, h2, h3] at hz
 
 /-- § 2 Abs 4 FHG: Ob ein Kostenbeitrag für den laufenden, regulären Betrieb eines Studienganges (Materialien, Sachmittel,
-    Serviceleistungen) pauschaliert eingehoben wird: unzulässig. Tatsächlich anfallende Mehrkosten sind individuell zu verrechnen,
-    nicht pauschal. -/
+    Serviceleistungen) pauschaliert eingehoben wird: unzulässig. Satz 2 (individuelle Verrechnung der darüber hinausgehenden
+    Kosten) ist nicht abgebildet. -/
 def pauschaleUnzulaessig (pauschaliert regulaererBetrieb : Bool) : Bool :=
   pauschaliert && regulaererBetrieb
 

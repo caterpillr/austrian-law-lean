@@ -50,7 +50,7 @@ beide zu § 18 FHStG, siehe `FHG/Pruefungen.lean`). Keine Entscheidung betrifft 
   mindestens 60 ECTS; die Grenze von 90 liegt darüber. Abs 3 enthält keine Mindestleistung, die im Studium zu erbringen bleibt; ob
   andere Bestimmungen (Abs 1 „wesentliche Unterschiede“, Abschlussarbeit und Gesamtprüfung nach § 3 Abs 2 Z 6) das begrenzen, ist nicht modelliert.
 * **Abs 1 ist eine Wertung (`pflicht`):** „Keine wesentlichen Unterschiede“ ist ein unbestimmter Rechtsbegriff; fehlt der Antrag, gibt
-  es keine Pflicht (`pflicht_ohne_antrag`), steht ein wesentlicher Unterschied fest, gibt es sie nicht (`pflicht_unterschied`), sonst ist das Ergebnis offen.
+  es keine Pflicht (`pflicht_ohne_antrag`), steht ein wesentlicher Unterschied fest, gibt es sie nicht (`pflicht_unterschied`), steht fest, dass keiner besteht, gibt es sie (`pflicht_beispiele`), sonst ist das Ergebnis offen.
 
 ## Nicht modelliert
 
@@ -58,6 +58,8 @@ beide zu § 18 FHStG, siehe `FHG/Pruefungen.lean`). Keine Entscheidung betrifft 
 * Ob eine Fachhochschule außerhalb der Grenzen des Abs 3 überhaupt nach Abs 1 anerkennen muss: Das Modell führt Abs 1 als
   Wertung, ohne zu klären, wie sich die „kann“-Formulierung des Abs 3 und die Pflicht des Abs 1 zueinander verhalten (Auslegungsfrage, nicht entschieden).
 * Die Zuordnung einer Leistung zu einer Herkunftsart (`Herkunft`) und die Zahl ihrer ECTS sind Eingaben.
+* Die Einschränkung auf Fächer innerhalb von lit b („in den für die künftige Berufstätigkeit erforderlichen berufsqualifizierenden Fächern“) und lit c („in künstlerischen und
+  künstlerisch-wissenschaftlichen sowie in sportlichen und sportlich-wissenschaftlichen Fächern“): `Herkunft.bhs` und `Herkunft.ahsMusischSportlich` bilden nur den Schultyp ab; ob die Fächer passen, ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -122,7 +124,7 @@ theorem grenze_gesamt :
 /-- 60 und 60 zusammen ergeben 120 und sind unzulässig: Die Summengrenze von 90 greift. -/
 theorem beispiel_sechzig_sechzig : zulaessig 60 60 = false := by decide
 
-/-- Satz (`hoechstausmass_summe`): Was zulässig ist, ist insgesamt höchstens 90 ECTS und je Art höchstens 60. -/
+/-- Satz (`gesamt_hoechstens_90`): Was zulässig ist, ist insgesamt höchstens 90 ECTS und je Art höchstens 60. -/
 theorem gesamt_hoechstens_90 (s k : Nat) (h : zulaessig s k = true) :
     s + k ≤ 90 ∧ s ≤ 60 ∧ k ≤ 60 := by
   simp [zulaessig] at h
@@ -158,7 +160,7 @@ example :
     liegtImRahmen [⟨.konservatorium, 100⟩, ⟨.ahsMusischSportlich, 30⟩] 60 = true ∧
     liegtImRahmen [⟨.konservatorium, 100⟩, ⟨.ahsMusischSportlich, 31⟩] 60 = false := by decide
 
-/-- Befund: Prüfungen aus lit a und d ändern die Rechnung nach Abs 3 nicht. -/
+/-- Befund: Prüfungen aus lit a ändern die Rechnung nach Abs 3 nicht (lit d: `konservatorium_zaehlt_nicht`). -/
 theorem postsekundaer_zaehlt_nicht (n : Nat) (l : List Anerkennung) :
     schulpruefungenEcts (⟨.postsekundaer, n⟩ :: l) = schulpruefungenEcts l := by
   simp [schulpruefungenEcts, zaehltFuerDeckel]

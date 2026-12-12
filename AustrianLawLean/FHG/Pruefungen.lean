@@ -70,8 +70,8 @@ nicht, ob die Novelle die Rechtslage geändert hat.
 
 ## Befunde
 
-* **Fristen scharf (`einsicht_grenze`, `zeugnis_grenze`, `beschwerde_grenze`, `jahrWiederholung_antrag_grenze`):** Sechs Monate (Einsicht), vier Wochen (Zeugnis), zwei Wochen (Beschwerde) und
-  ein Monat (Antrag auf Wiederholung des Studienjahres) sind am letzten Tag noch rechtzeitig, am nächsten Tag nicht mehr. Monatsfristen mit Klemmregel für den Monatsletzten
+* **Fristen scharf (`einsicht_grenze`, `zeugnis_grenze`, `beschwerde_grenze`, `jahrWiederholung_frist_grenze`):** Sechs Monate (Einsicht), vier Wochen (Zeugnis), zwei Wochen (Beschwerde) und
+  ein Monat (Bekanntgabe der Wiederholung des Studienjahres) sind am letzten Tag noch rechtzeitig, am nächsten Tag nicht mehr. Monatsfristen mit Klemmregel für den Monatsletzten
   (`einsicht_monatsende`): Bekanntgabe am 31. März, Fristende am 30. September.
 * **Wiederholungen (`lage`):** Eine Prüfung einer Lehrveranstaltung kann zweimal wiederholt werden, die zweite Wiederholung ist kommissionell; danach bleibt nach dem Gesetz kein weiterer Antritt,
   außer die Satzung sieht zusätzliche vor (dann `zusaetzlichLautSatzung`, ohne zu sagen, in welcher Form). Der Wortlaut sagt nicht, was nach der letzten negativen Beurteilung geschieht;
@@ -84,6 +84,8 @@ nicht, ob die Novelle die Rechtslage geändert hat.
 
 * Gesamte Prüfungsorganisation (§ 13 Abs 1 bis 4: Termine, Methoden), § 14 (Unterbrechung des Studiums auf Antrag, Ermessen), § 16 (Form der Gesamtprüfungen), § 17 Abs 1 bis 3 (Noten),
   § 19 (Abschlussarbeiten), § 20 (Ungültigerklärung), das Verfahren und die Wirkung der Beschwerde nach § 21 (Aufhebung ist Ermessen; „kann“), der Rechtsweg zu den ordentlichen Gerichten.
+* § 18 Abs 2 (Lehrveranstaltungen mit immanentem Prüfungscharakter: Nachfrist als erste, kommissionelle Prüfung als zweite Wiederholung, ohne ausdrückliche Satzungsöffnung) und § 21 Satz 5
+  (ein aufgehobener Antritt zählt nicht auf die zulässige Zahl, also nicht in `n` von `lage`): Der Aufrufer zählt `n` ohne aufgehobene Antritte.
 * Wer den Verlust einer Antrittsmöglichkeit beurteilt (§ 13 Abs 5: das „nicht ausreichend begründete Nicht-Antreten“ ist eine Wertung).
 * Wann eine Frist beginnt, wo das Gesetz es nicht sagt: § 21 sagt „innerhalb von zwei Wochen“ ohne Beginn; das Modell nimmt als Beginn den Tag der Bekanntgabe der Beurteilung an (Lesart, Eingabe `beginn`).
   Verschiebung eines Fristendes auf einen Werktag ist nicht modelliert.
@@ -102,20 +104,20 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle (Monoton)
 /-- § 13 Abs 6 Satz 1 FHG: Ob das Verlangen auf Einsicht „binnen sechs Monaten ab Bekanntgabe der Beurteilung“ gestellt ist (Fristende nach Monaten mit
     Klemmregel, am Fristende noch rechtzeitig; Lesart: Der Tag der Bekanntgabe zählt nicht mit). -/
 def einsichtRechtzeitig (bekanntgabe verlangt : Datum) : Bool :=
-  verlangt.le (bekanntgabe.plusMonate 6)
+  bekanntgabe.le verlangt && verlangt.le (bekanntgabe.plusMonate 6)
 
 /-- § 17 Abs 4 FHG: Ob das Zeugnis „innerhalb von vier Wochen nach Erbringung der zu beurteilenden Leistung“ ausgestellt ist (28 Tage; Lesart: vier Wochen gleich 28 Tage,
     am 28. Tag noch rechtzeitig). Gilt auch für das Sammelzeugnis mit dem Ablauf des Semesters als Bezugstag. -/
 def zeugnisRechtzeitig (leistung ausgestellt : Datum) : Bool :=
-  ausgestellt.le (leistung.plusTage 28)
+  leistung.le ausgestellt && ausgestellt.le (leistung.plusTage 28)
 
 /-- § 21 Satz 2 FHG: Ob die Beschwerde „innerhalb von zwei Wochen“ eingebracht ist; `beginn` ist der Tag der Bekanntgabe der Beurteilung (Lesart, nicht im Wortlaut). -/
 def beschwerdeRechtzeitig (beginn eingebracht : Datum) : Bool :=
-  eingebracht.le (beginn.plusTage 14)
+  beginn.le eingebracht && eingebracht.le (beginn.plusTage 14)
 
 /-- § 18 Abs 4 Satz 2 FHG (geltende Fassung): Ob die Wiederholung des Studienjahres „binnen eines Monats ab Mitteilung des Prüfungsergebnisses“ bekannt gegeben ist. -/
 def jahrWiederholungFristgerecht (mitteilung bekanntgegeben : Datum) : Bool :=
-  bekanntgegeben.le (mitteilung.plusMonate 1)
+  mitteilung.le bekanntgegeben && bekanntgegeben.le (mitteilung.plusMonate 1)
 
 /-- Grenze beidseitig: Bekanntgabe am 1. September 2026, Einsicht am 1. März 2027 (letzter Tag) ist rechtzeitig, am 2. März nicht. -/
 theorem einsicht_grenze :
@@ -134,7 +136,7 @@ theorem beschwerde_grenze :
     beschwerdeRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 15⟩ = true ∧ beschwerdeRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 16⟩ = false := by decide
 
 /-- Grenze beidseitig: Mitteilung am 15. Juli 2026, Bekanntgabe am 15. August rechtzeitig, am 16. August nicht. -/
-theorem jahrWiederholung_antrag_grenze :
+theorem jahrWiederholung_frist_grenze :
     jahrWiederholungFristgerecht ⟨2026, 7, 15⟩ ⟨2026, 8, 15⟩ = true ∧
     jahrWiederholungFristgerecht ⟨2026, 7, 15⟩ ⟨2026, 8, 16⟩ = false := by decide
 
@@ -144,9 +146,9 @@ theorem jahrWiederholung_antrag_grenze :
 def senatZulaessig (n : Nat) : Bool := decide (3 ≤ n)
 
 /-- § 15 Abs 3 Satz 2 FHG: Bei einer geraden Anzahl der Senatsmitglieder ist der oder dem Vorsitzenden ein Dirimierungsrecht einzuräumen. -/
-def dirimierungNoetig (n : Nat) : Bool := decide (n % 2 = 0)
+def dirimierungNoetig (n : Nat) : Bool := decide (3 ≤ n) && decide (n % 2 = 0)
 
-/-- Grenze beidseitig: drei Personen genügen, zwei nicht; bei vier ist ein Dirimierungsrecht nötig, bei drei und fünf nicht. -/
+/-- Grenze beidseitig: drei Personen genügen, zwei nicht. -/
 theorem senat_zulaessig :
     senatZulaessig 3 = true ∧ senatZulaessig 2 = false ∧ senatZulaessig 4 = true := by decide
 
@@ -160,7 +162,7 @@ theorem dirimierung_noetig :
 inductive Lage where
   /-- Noch kein negativer Antritt: erster Antritt. -/
   | ersterAntritt
-  /-- Erste Wiederholung (nicht kommissionell). -/
+  /-- Erste Wiederholung (bei einer Prüfung einer Lehrveranstaltung nicht kommissionell; Gesamtprüfungen sind nach § 16 ohnehin kommissionell). -/
   | ersteWiederholung
   /-- Zweite Wiederholung (kommissionell bei einer Prüfung einer Lehrveranstaltung, Abs 1 Satz 1). -/
   | zweiteWiederholung
