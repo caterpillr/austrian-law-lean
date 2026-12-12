@@ -73,7 +73,8 @@ EuWO; keine Rechtsprechung zu diesen Bestimmungen gefunden.
   der Eintragung vollenden oder vor dem 1. Jänner … vollendet haben“) und § 2 Abs 1 EuWEG („vor dem 1. Jänner des
   Jahres der Eintragung das 14. Lebensjahr vollendet“) ergeben für jedes Geburtsdatum dasselbe, wenn man das
   Lebensjahr mit dem Anfang des Geburtstags vollendet rechnet (Lesart wie im übrigen Modell,
-  `Datum.vollendetAmAnfang`).
+  `Datum.vollendetAmAnfang`). Wer am 29. Februar geboren ist, hat in einem Gemeinjahr am 28. Februar Geburtstag
+  (§ 902 Abs 2 ABGB, wie in `Datum.geburtstag`); die Sätze „für jedes Geburtsdatum“ rechnen so.
 * **Unionsbürger wählen mit, aber nicht zum Nationalrat (`unionsbuerger_europawahl_nicht_nationalrat`):** Eine
   Unionsbürgerin ohne österreichische Staatsbürgerschaft mit Hauptwohnsitz in Österreich, die nach § 5 EuWEG
   eingetragen werden kann, ist bei der Europawahl wahlberechtigt und mit 18 wählbar (als Bewerberin braucht sie zudem
@@ -96,8 +97,9 @@ EuWO; keine Rechtsprechung zu diesen Bestimmungen gefunden.
   Erklärung eines Bewerbers aus einem anderen Mitgliedstaat (§ 31 Abs 3 EuWO) und das Verbot, in zwei Mitgliedstaaten
   zu wählen.
 * Die im RIS für den 1. Mai 2029 ausgewiesene Fassung der EuWO unterscheidet sich von der heutigen nur in § 39 Abs 7
-  (barrierefreie Wahllokale; nach § 91 Abs 18 tritt die Fassung von 2023 mit Ablauf des 31. Dezember 2027 außer
-  Kraft); keine hier modellierte Bestimmung ist betroffen.
+  (barrierefreie Wahllokale; nach § 91 Abs 18 tritt § 39 Abs 7 und 8 im Wortlaut der Z 36 des
+  Wahlrechtsänderungsgesetzes 2023 mit Ablauf des 31. Dezember 2027 außer Kraft und im Wortlaut der Z 37 mit
+  1. Jänner 2028 in Kraft); keine hier modellierte Bestimmung ist betroffen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -114,7 +116,8 @@ structure Europawaehler where
   /-- § 2 Abs 1 Z 1 EuWEG, erster Fall: österreichische Staatsbürgerschaft und Hauptwohnsitz in Österreich. -/
   oesterreicherImInland : Bool
   /-- § 2 Abs 1 Z 1 EuWEG, zweiter Fall: Österreicher mit Hauptwohnsitz im Ausland, die übrigen Voraussetzungen
-      des § 4 EuWEG (Antrag samt Belegen, Erklärung nach § 4 Abs 6) sind erfüllt. -/
+      des § 4 EuWEG sind erfüllt (Antrag samt Belegen; die Erklärung nach § 4 Abs 6 nur bei Hauptwohnsitz in einem
+      anderen Mitgliedstaat der Europäischen Union). -/
   auslandsoesterreicherNachPar4 : Bool
   /-- § 2 Abs 3 EuWEG: erfasster Österreicher, der den Hauptwohnsitz ins Ausland verlegt und das angezeigt hat,
       innerhalb von zehn Jahren weitergeführt (Lesart: ein Weg im Sinn des § 10 EuWO). -/
@@ -122,7 +125,8 @@ structure Europawaehler where
   /-- § 2 Abs 1 Z 2 EuWEG: Unionsbürger ohne österreichische Staatsbürgerschaft mit Hauptwohnsitz in Österreich,
       die übrigen Voraussetzungen des § 5 EuWEG (Antrag, Identitätsausweis, förmliche Erklärung) sind erfüllt. -/
   unionsbuergerNachPar5 : Bool
-  /-- Vom Wahlrecht ausgeschlossen (§ 3 EuWEG). -/
+  /-- Vom Wahlrecht ausgeschlossen (§ 3 EuWEG: Ausschluss durch das Gericht nach den Umständen des Einzelfalls;
+      im Modell die Tatsache, ob ein solcher Ausschluss vorliegt). -/
   ausgeschlossen : Bool
   /-- Von der Wählbarkeit ausgeschlossen (§ 29 Abs 1 Satz 2 bis 4, Abs 2 EuWO). -/
   vonWaehlbarkeitAusgeschlossen : Bool
@@ -158,7 +162,8 @@ def waehlbar (p : Europawaehler) (stichtag wahltag : Datum) : Bool :=
   wahlberechtigt p stichtag wahltag && vollendetAmAnfang p.geburt wahltag 18 &&
     !p.vonWaehlbarkeitAusgeschlossen
 
-/-- Eine Österreicherin mit Hauptwohnsitz im Inland, nur im Geburtsdatum verschieden. -/
+/-- Beispiel (nur für Sätze und Fragen): eine Österreicherin mit Hauptwohnsitz im Inland, weder vom Wahlrecht noch
+    von der Wählbarkeit ausgeschlossen, nur im Geburtsdatum verschieden. -/
 def inlaenderin (geb : Datum) : Europawaehler :=
   { geburt := geb, oesterreicherImInland := true, auslandsoesterreicherNachPar4 := false,
     weitergefuehrtNachAbs3 := false, unionsbuergerNachPar5 := false, ausgeschlossen := false,
@@ -189,7 +194,8 @@ theorem vierzehn_grenze :
     vierzehnVorJahr ⟨2015, 1, 1⟩ 2029 = true ∧ vierzehnVorJahr ⟨2015, 1, 2⟩ 2029 = false := by
   decide
 
-/-- Wer wählbar ist, ist wahlberechtigt (für alle Personen und Termine). -/
+/-- Ausgewiesen (entfaltet die Definition von `waehlbar`): Wer wählbar ist, ist wahlberechtigt (für alle Personen und
+    Termine). -/
 theorem waehlbar_dann_wahlberechtigt (p : Europawaehler) (s w : Datum) (h : waehlbar p s w = true) :
     wahlberechtigt p s w = true := by
   simp only [waehlbar, Bool.and_eq_true] at h
@@ -227,7 +233,7 @@ theorem vierzehn_bindend_bei_fruehem_stichtag :
   decide
 
 /-- § 4 Abs 1 und § 2 Abs 1 EuWEG formulieren dieselbe Altersgrenze verschieden; für jedes Geburtsdatum und
-    jedes Jahr ergeben sie dasselbe. -/
+    jedes Jahr ergeben sie dasselbe (unter der Lesart `Datum.vollendetAmAnfang` für beide). -/
 theorem par4_gleich_par2 (geb : Datum) (jahr : Nat) :
     fuenfzehnImJahr geb jahr = vierzehnVorJahr geb jahr := by
   unfold fuenfzehnImJahr vierzehnVorJahr
@@ -262,11 +268,17 @@ theorem unionsbuerger_europawahl_nicht_nationalrat :
     NRWO.Wahlrecht.wahlberechtigt ⟨false, 39, false⟩ = false := by
   decide
 
-/-- Jeder der vier Wege reicht allein (Lesart für § 2 Abs 3 EuWEG): eine nach § 2 Abs 3 weitergeführte
-    Auslandsösterreicherin ist wahlberechtigt, eine Inländerin ohne jeden Weg nicht. -/
+/-- Jeder der vier Wege reicht allein (für § 2 Abs 3 EuWEG eine Lesart): eine Österreicherin im Inland, eine nach
+    § 4 EuWEG eingetragene Auslandsösterreicherin, eine nach § 2 Abs 3 weitergeführte Auslandsösterreicherin und eine
+    Unionsbürgerin nach § 5 EuWEG sind je für sich wahlberechtigt; dieselbe Person ohne jeden Weg nicht. -/
 theorem weitergefuehrt_wahlberechtigt :
+    wahlberechtigt (inlaenderin ⟨1980, 1, 1⟩) stichtag2029 wahltag2029 = true ∧
+    wahlberechtigt { inlaenderin ⟨1980, 1, 1⟩ with
+      oesterreicherImInland := false, auslandsoesterreicherNachPar4 := true } stichtag2029 wahltag2029 = true ∧
     wahlberechtigt { inlaenderin ⟨1980, 1, 1⟩ with
       oesterreicherImInland := false, weitergefuehrtNachAbs3 := true } stichtag2029 wahltag2029 = true ∧
+    wahlberechtigt { inlaenderin ⟨1980, 1, 1⟩ with
+      oesterreicherImInland := false, unionsbuergerNachPar5 := true } stichtag2029 wahltag2029 = true ∧
     wahlberechtigt { inlaenderin ⟨1980, 1, 1⟩ with oesterreicherImInland := false } stichtag2029 wahltag2029 =
       false := by
   decide
@@ -281,5 +293,22 @@ theorem ohne_weg_kein_wahlrecht (p : Europawaehler) (s w : Datum)
   rcases h with ⟨h1, h2, h4, h3⟩ | h
   · simp [wahlberechtigt, eintragungsvoraussetzungen, h1, h2, h3, h4]
   · simp [wahlberechtigt, eintragungsvoraussetzungen, h]
+
+/-- Anwendung von `vierzehn_nie_bindend`: Wer am 10. Juni 2013 geboren ist, ist am Wahltag 10. Juni 2029 16 und hat
+    daher das 14. Lebensjahr vor dem 1. Jänner 2029, dem Jahr des Stichtags, vollendet. -/
+example : vierzehnVorJahr ⟨2013, 6, 10⟩ stichtag2029.jahr = true :=
+  vierzehn_nie_bindend ⟨2013, 6, 10⟩ stichtag2029 wahltag2029 (by decide) (by decide)
+
+/-- Anwendung von `par4_gleich_par2`: für ein Geburtsdatum am 1. Jänner und eines am 2. Jänner, Jahr 2029. -/
+example : fuenfzehnImJahr ⟨2015, 1, 1⟩ 2029 = true ∧ fuenfzehnImJahr ⟨2015, 1, 2⟩ 2029 = false := by
+  rw [par4_gleich_par2, par4_gleich_par2]; exact vierzehn_grenze
+
+/-- Anwendung von `waehlbar_dann_wahlberechtigt` auf die Unionsbürgerin. -/
+example : wahlberechtigt unionsbuergerin stichtag2029 wahltag2029 = true :=
+  waehlbar_dann_wahlberechtigt _ _ _ (by decide)
+
+/-- Anwendung von `ohne_weg_kein_wahlrecht`: eine Drittstaatsangehörige mit Hauptwohnsitz in Wien. -/
+example : wahlberechtigt { unionsbuergerin with unionsbuergerNachPar5 := false } stichtag2029 wahltag2029 = false :=
+  ohne_weg_kein_wahlrecht _ _ _ (.inl ⟨rfl, rfl, rfl, rfl⟩)
 
 end AustrianLawLean.EuWO.Wahlrecht

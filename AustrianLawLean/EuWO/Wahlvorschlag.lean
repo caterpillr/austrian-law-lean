@@ -122,19 +122,25 @@ WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individual
   VfGH vor Verlautbarung der Feststellung der Bundeswahlbehörde“; Rechtssatz: „Nach §80 EuWO muss die Anfechtung
   innerhalb einer Woche vom Tag der Verlautbarung der Feststellung der Bundeswahlbehörde (§78 EuWO) erhoben werden. Da
   diese Verlautbarung noch nicht erfolgt ist und sich die vorliegende Anfechtung daher gegen eine künftige Wahl
-  richtet, steht ihrer Behandlung ein Prozesshindernis entgegen.“ (Rechtsprechungssatz `anfechtung_wi2_2024`.)
+  richtet, steht ihrer Behandlung ein Prozesshindernis entgegen.“ Nach dem Volltext (Punkt 2) richtete sich die am
+  11. Juni 2024, zwei Tage nach dem Wahltag, eingelangte Eingabe gegen die „Zurückweisung des Wahlvorschlages sowie
+  des Wahlverfahrens“; auch die Nichtzulassung kann also erst nach der Verlautbarung angefochten werden
+  (Rechtsprechungssatz `anfechtung_wi2_2024`).
 * Zur Frage, ob bei der Anfechtung der Europawahl der Postlauf eingerechnet wird, wurde keine Entscheidung gefunden;
-  das Modell folgt § 84 Abs 2 EuWO. Für die gleich gebaute Anfechtung der Bundespräsidentenwahl hält der Kopf von
-  `BPraesWG.Ergebnis` unter „Spannungen“ fest, dass § 35 Abs 2 VfGG den Postlauf nicht einrechnet und der VfGH
-  (WI11/2022) der Wahlordnung folgte.
+  das Modell folgt § 84 Abs 2 EuWO und liest „in die Frist eingerechnet“ so, dass die Anfechtung innerhalb der Woche
+  beim VfGH einlangen muss (**Lesart**). Für die gleich gebaute Anfechtung der Bundespräsidentenwahl hat der VfGH so
+  entschieden (WI11/2022, zu § 123 Abs 2 NRWO: am letzten Tag zur Post gegeben, aber später eingelangt, verspätet);
+  die Übertragung auf die EuWO ist eine **Analogie**. Der Kopf von `BPraesWG.Ergebnis` hält unter „Spannungen“ fest,
+  dass § 35 Abs 2 VfGG den Postlauf nicht einrechnet.
 
 ## Befunde
 
 * **Keine Nachfrist für Unterschriften (`zu_wenig_unterstuetzung_zurueckweisen`, `vergleich_bpraeswg`):** Anders als §
   8 Abs 3 BPräsWG (drei Tage Verbesserung bei 5 999 statt 6 000 Unterstützungserklärungen) ordnet § 34 Abs 3 EuWO für
   einen Wahlvorschlag mit zu wenigen Unterstützungserklärungen die Zurückweisung an; eine Verbesserung gibt es nur
-  „über ihr Verlangen“ innerhalb der Vorlagefrist (§ 30 Abs 1). Im Modell wird ein Wahlvorschlag mit 2 599 Erklärungen
-  zurückgewiesen, gleich was danach geschieht.
+  „über ihr Verlangen“ innerhalb der Vorlagefrist (§ 30 Abs 1 Satz 2; ob ein Fehlen von Unterstützungserklärungen ein
+  „offensichtlicher Mangel“ in diesem Sinn ist, ist nicht modelliert). Im Modell wird ein Wahlvorschlag, der bei Ablauf
+  der Vorlagefrist 2 599 Erklärungen hat, zurückgewiesen, gleich was danach geschieht.
 * **Die drei Wege des § 30 Abs 2 werden nicht zusammengezählt (`wege_nicht_addiert`):** Zwei Abgeordnete zum
   Nationalrat und 2 599 Unterstützungserklärungen genügen nicht; drei Abgeordnete, ein Mitglied des Europäischen
   Parlaments (gewählt bei der letzten Wahl nach der EuWO) oder 2 600 Erklärungen genügen je für sich (Lesart des
@@ -146,13 +152,14 @@ WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individual
 * **Nicht vor der Verlautbarung (`anfechtung_wi2_2024`):** Eine Anfechtung vor der Verlautbarung des Ergebnisses
   richtet sich nach VfGH WI2/2024 gegen eine künftige Wahl und ist unzulässig.
 * **Eine Woche, nicht vier (`anfechtung_wi8_04`):** Die Anfechtung muss binnen einer Woche nach der Verlautbarung beim
-  VfGH einlangen (§ 80 Satz 1, § 84 Abs 2); bei Verlautbarung am Mittwoch, 30. Juni 2004, war der 7. Juli der letzte
+  VfGH einlangen (§ 80 Satz 1, § 84 Abs 2; „einlangen“ ist eine Lesart, siehe oben); bei Verlautbarung am Mittwoch, 30. Juni 2004, war der 7. Juli der letzte
   Tag, der 23. Juli zu spät, obwohl er innerhalb von vier Wochen lag.
 * **Wer zu Recht nicht veröffentlicht wurde, kann die Wahl nicht anfechten (`anfechtung_wi4_2024`,
-  `anfechtung_wi4_96`):** für jeden Wahlvorschlag mit weniger als 2 600 Unterstützungserklärungen (ohne Abgeordnete
-  und Mitglieder des Europäischen Parlaments) nach VfGH WI4/2024, für jeden ohne Kostenbeitrag nach VfGH WI-4/96. Wer
+  `anfechtung_wi4_96`):** für einen sonst mängelfreien Wahlvorschlag mit weniger als 2 600 Unterstützungserklärungen
+  (ohne Abgeordnete und Mitglieder des Europäischen Parlaments) nach VfGH WI4/2024, für jeden ohne Kostenbeitrag nach
+  VfGH WI-4/96. Wer
   zu Unrecht nicht veröffentlicht wurde, kann nur die Nichtzulassung anfechten.
-* **Die Termine sind geordnet (`termine_geordnet`):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
+* **Die Termine sind geordnet (`termine_geordnet`, ausgewiesen: Zahlen des Gesetzes):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
   förmliche Erklärung der Unionsbürger (44. Tag, 17 Uhr), Ergänzung und Zurückziehung einer Unterstützung (41. Tag),
   Zurückziehung des Wahlvorschlags (34. Tag, 17 Uhr), Zurückweisung und Abschluss (spätestens 31. Tag).
 
@@ -238,8 +245,8 @@ theorem termine_geordnet :
   decide
 
 /-- Zwischen einem zulässigen Stichtag (§ 2 Abs 2) und dem Tag, an dem die Vorlagefrist endet (44. Tag vor dem
-    Wahltag, § 30 Abs 1), liegen für jede Wahl mindestens 28 Tage (Tageszahlen); die Grenze ist scharf: Mit dem
-    spätesten Stichtag sind es genau 28. -/
+    Wahltag, § 30 Abs 1), liegen für jede Wahl mindestens 28 Tage (Tageszahlen). Dass es mit dem spätesten
+    Stichtag genau 28 sind, zeigt `sammelzeit_scharf`. -/
 theorem sammelzeit_mindestens_28 (ausschreibung stichtag wahltag : Nat)
     (h : stichtagZulaessig ausschreibung stichtag wahltag = true) :
     stichtag + 28 ≤ wahltag - vorlageFrist := by
@@ -263,7 +270,8 @@ structure Unterstuetzung where
   /-- Gültige Unterschriften von Mitgliedern des Europäischen Parlaments (bei der letzten Wahl nach der EuWO
       gewählt). -/
   mitgliederEP : Nat
-  /-- Gültige Unterstützungserklärungen. -/
+  /-- Gültige Unterstützungserklärungen, wie sie bei Ablauf der Vorlagefrist vorliegen (eine Verbesserung nach
+      § 30 Abs 1 Satz 2 innerhalb der Frist eingerechnet). -/
   erklaerungen : Nat
   deriving DecidableEq, Repr
 
@@ -281,10 +289,14 @@ theorem unterstuetzung_grenzen :
     ausreichend ⟨0, 1, 0⟩ = true ∧ ausreichend ⟨0, 0, 0⟩ = false := by
   decide
 
-/-- Die Wege werden nicht addiert (Lesart des „oder“): Wer zwei Abgeordnete und 2 599 Erklärungen hat, hat
-    nicht genug, für jede Zahl von Erklärungen unter 2 600. -/
-theorem wege_nicht_addiert (e : Nat) (he : e < 2600) : ausreichend ⟨2, 0, e⟩ = false := by
+/-- Die Wege werden nicht addiert (Lesart des „oder“): Ohne Mitglied des Europäischen Parlaments genügen weniger
+    als drei Abgeordnete zusammen mit weniger als 2 600 Erklärungen nie, für jede solche Kombination (etwa zwei
+    Abgeordnete und 2 599 Erklärungen). -/
+theorem wege_nicht_addiert (a e : Nat) (ha : a < 3) (he : e < 2600) : ausreichend ⟨a, 0, e⟩ = false := by
   simp [ausreichend]; omega
+
+/-- Anwendung von `wege_nicht_addiert`: zwei Abgeordnete und 2 599 Erklärungen. -/
+example : ausreichend ⟨2, 0, 2599⟩ = false := wege_nicht_addiert 2 2599 (by decide) (by decide)
 
 /-! ## Prüfung durch die Bundeswahlbehörde (§ 31 Abs 5, § 34 Abs 3) -/
 
@@ -346,9 +358,9 @@ theorem pruefung_ausgaenge :
     pruefen { musterVorschlag with parteiliste := false } = .zurueckweisenInhalt := by
   decide
 
-/-- § 34 Abs 3: Ein rechtzeitig vorgelegter Vorschlag mit Kostenbeitrag, aber zu wenig Unterstützung, ist
-    zurückzuweisen, für jede Zahl von Erklärungen unter 2 600 (ohne Abgeordnete und Mitglieder des Europäischen
-    Parlaments); eine Nachfrist kennt die Bestimmung nicht. -/
+/-- § 34 Abs 3: Ein rechtzeitig vorgelegter Vorschlag mit Kostenbeitrag, der bei Ablauf der Vorlagefrist zu wenig
+    Unterstützung hat, ist zurückzuweisen, für jede Zahl von Erklärungen unter 2 600 (ohne Abgeordnete und Mitglieder
+    des Europäischen Parlaments); eine Nachfrist danach kennt die Bestimmung nicht. -/
 theorem zu_wenig_unterstuetzung_zurueckweisen (e : Nat) (he : e < 2600) :
     pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, e⟩ } = .zurueckweisenUnterstuetzung := by
   have h : ausreichend ⟨0, 0, e⟩ = false := by simp [ausreichend]; omega
@@ -356,11 +368,13 @@ theorem zu_wenig_unterstuetzung_zurueckweisen (e : Nat) (he : e < 2600) :
 
 /-- **Vergleich mit der Bundespräsidentenwahl** (Anwendung beider Modelle): Fehlt bei der Bundespräsidentenwahl
     eine einzige der 6 000 Unterstützungserklärungen, entscheidet die Behebung binnen drei Tagen (§ 8 Abs 3
-    BPräsWG, `BPraesWG.Wahlvorschlag.unterstuetzungen_verbesserungsfaehig`); fehlt bei der Europawahl eine der
-    2 600, ist der Vorschlag nach § 34 Abs 3 EuWO zurückzuweisen. -/
+    BPräsWG, `BPraesWG.Wahlvorschlag.unterstuetzungen_verbesserungsfaehig`: behoben entspricht der Vorschlag, nicht
+    behoben nicht); fehlt bei der Europawahl eine der 2 600, ist der Vorschlag nach § 34 Abs 3 EuWO zurückzuweisen. -/
 theorem vergleich_bpraeswg :
     BPraesWG.Wahlvorschlag.entsprichtNachPruefung
         { BPraesWG.Wahlvorschlag.musterVorschlag with unterstuetzungen := 5999 } true = true ∧
+    BPraesWG.Wahlvorschlag.entsprichtNachPruefung
+        { BPraesWG.Wahlvorschlag.musterVorschlag with unterstuetzungen := 5999 } false = false ∧
       pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, 2599⟩ } = .zurueckweisenUnterstuetzung := by
   decide
 
@@ -392,7 +406,8 @@ structure Bewerber where
 def abgeschlosseneListe (l : List Bewerber) : List Bewerber :=
   (l.filter fun b => b.waehlbar && b.zustimmung).take 42
 
-/-- Nach dem Abschluss stehen nie mehr als 42 Bewerber auf einer Parteiliste (für jede Liste). -/
+/-- Ausgewiesen (folgt aus dem Abschneiden nach dem 42. Platz): Nach dem Abschluss stehen nie mehr als 42
+    Bewerber auf einer Parteiliste (für jede Liste). -/
 theorem hoechstens_42 (l : List Bewerber) : (abgeschlosseneListe l).length ≤ 42 := by
   simp only [abgeschlosseneListe, List.length_take]
   exact Nat.min_le_left _ _
@@ -412,7 +427,8 @@ theorem streichung_reihenfolge :
 /-! ## Anfechtung (§ 80, § 84 Abs 2) -/
 
 /-- § 80 Satz 1 mit § 84 Abs 2: Die Anfechtung muss „innerhalb einer Woche vom Tag der Verlautbarung“ beim VfGH
-    einlangen (Tage des Postlaufs zählen mit). Tageszahlen (`AVG.Fristen.tagNr`). Lesart nach VfGH WI-8/04
+    einlangen (Tage des Postlaufs zählen mit; Lesart „einlangen“, Analogie zu VfGH WI11/2022, siehe Kopf).
+    Tageszahlen (`AVG.Fristen.tagNr`). Lesart nach VfGH WI-8/04
     (Verlautbarung am 30. Juni, Fristende am 7. Juli): Die Frist endet an dem Tag, der eine Woche nach dem Tag der
     Verlautbarung dieselbe Benennung trägt. Vor der Verlautbarung ist eine Anfechtung unzulässig (VfGH WI2/2024).
     Lesart: Das Modell rechnet in Tagen; eine Anfechtung, die am Tag der Verlautbarung einlangt, gilt als
@@ -432,13 +448,14 @@ theorem anfechtung_wi8_04 :
   decide
 
 /-- **Rechtsprechungssatz** (VfGH WI2/2024, `ECLI:AT:VFGH:2024:WI2.2024`): Eine Anfechtung, die vor dem Tag der
-    Verlautbarung einlangt, ist unzulässig, für alle Tage. -/
+    Verlautbarung einlangt, ist unzulässig, für alle Tage. Ausgewiesen: `anfechtungRechtzeitig` setzt die Entscheidung
+    mit ihrer ersten Bedingung um; der Satz hält das allgemein fest. -/
 theorem anfechtung_wi2_2024 (verlautbarung einlangen : Nat) (h : einlangen < verlautbarung) :
     anfechtungRechtzeitig verlautbarung einlangen = false := by
   simp [anfechtungRechtzeitig]; omega
 
-/-- Grenzen beidseitig an einem Beispiel (Anwendung: Verlautbarung am Mittwoch, 26. Juni 2024, dem Datum der
-    Kundmachung des Ergebnisses der Europawahl 2024 nach VfGH WI4/2024): 25. Juni zu früh, 26. Juni (Lesart: am Tag
+/-- Grenzen beidseitig an einem Beispiel (Anwendung: Verlautbarung am Mittwoch, 26. Juni 2024; VfGH WI4/2024,
+    Volltext: Ergebnis „mit Kundmachung der Bundeswahlbehörde vom 26. Juni 2024 … verlautbart“): 25. Juni zu früh, 26. Juni (Lesart: am Tag
     der Verlautbarung, siehe `anfechtungRechtzeitig`) und 3. Juli rechtzeitig, 4. Juli zu spät. -/
 theorem anfechtung_2024_grenzen :
     anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 6 25) = false ∧
@@ -480,12 +497,57 @@ theorem anfechtung_wi4_2024 (e : Nat) (he : e < 2600) :
   refine ⟨?_, by decide, by simp [legitimation]⟩
   simp [legitimation, zu_wenig_unterstuetzung_zurueckweisen e he]
 
+/-- Anwendung von `anfechtung_wi4_2024` auf die Lage der Entscheidung: sechs Unterstützungserklärungen. -/
+example : legitimation false { musterVorschlag with unterstuetzung := ⟨0, 0, 6⟩ } = .keine :=
+  (anfechtung_wi4_2024 6 (by decide)).1
+
 /-- **Rechtsprechungssatz** (VfGH WI-4/96, VfSlg 14.678/1996, Punkte 2.2.1 und 2.2.2): Ohne Kostenbeitrag gilt der
     Wahlvorschlag als nicht eingebracht (§ 31 Abs 5), wurde zu Recht nicht veröffentlicht, und sein Vertreter ist zur
-    Anfechtung nicht legitimiert, für jeden sonst beliebigen Vorschlag. -/
+    Anfechtung nicht legitimiert. Über den Wortlaut geht hinaus, dass es auf die rechtlich gebotene Veröffentlichung
+    ankommt (`legitimation`); das Gericht entschied einen Fall, der Satz wendet das auf jeden Vorschlag ohne
+    Kostenbeitrag an (Anwendung). -/
 theorem anfechtung_wi4_96 (v : Vorschlag) (h : v.kostenbeitragErlegt = false) :
     pruefen v = .nichtEingebracht ∧ legitimation false v = .keine := by
   have hp : pruefen v = .nichtEingebracht := by simp [pruefen, h]
   exact ⟨hp, by simp [legitimation, hp]⟩
+
+/-! ## Anwendungen der allgemeinen Sätze auf konkrete Daten -/
+
+/-- `stichtag_grenzen` für den Wahltag 10. Juni 2029: Stichtag 30. März 2029 (72 Tage vorher) zulässig, 31. März
+    nicht. -/
+example : stichtagZulaessig (AVG.Fristen.tagNr 2029 3 30) (AVG.Fristen.tagNr 2029 3 30)
+      (AVG.Fristen.tagNr 2029 6 10) = true ∧
+    stichtagZulaessig (AVG.Fristen.tagNr 2029 3 30) (AVG.Fristen.tagNr 2029 3 31)
+      (AVG.Fristen.tagNr 2029 6 10) = false := by
+  have h := stichtag_grenzen (AVG.Fristen.tagNr 2029 6 10) (by decide)
+  have e1 : AVG.Fristen.tagNr 2029 6 10 - 72 = AVG.Fristen.tagNr 2029 3 30 := by decide
+  have e2 : AVG.Fristen.tagNr 2029 6 10 - 71 = AVG.Fristen.tagNr 2029 3 31 := by decide
+  rw [e1, e2] at h
+  exact ⟨h.1, h.2.1⟩
+
+/-- `bis17Uhr_jede_uhrzeit`: am 43. Tag vor dem Wahltag ist die Vorlage auch um 8 Uhr früh zu spät, am 45. Tag auch
+    um 23:59 rechtzeitig. -/
+example : bis17Uhr vorlageFrist 43 (8 * 60) = false ∧ bis17Uhr vorlageFrist 45 (23 * 60 + 59) = true :=
+  ⟨(bis17Uhr_jede_uhrzeit vorlageFrist 43 (8 * 60)).1 (by decide),
+    (bis17Uhr_jede_uhrzeit vorlageFrist 45 (23 * 60 + 59)).2 (by decide)⟩
+
+/-- `sammelzeit_mindestens_28` für die Beispieltermine (Stichtag 20. März, Wahltag 10. Juni 2029). -/
+example : AVG.Fristen.tagNr 2029 3 20 + 28 ≤ AVG.Fristen.tagNr 2029 6 10 - vorlageFrist :=
+  sammelzeit_mindestens_28 (AVG.Fristen.tagNr 2029 3 20) _ _ (by decide)
+
+/-- `anfechtung_wi4_96` für einen Vorschlag mit 3 000 Erklärungen, aber ohne Kostenbeitrag. -/
+example : pruefen { musterVorschlag with unterstuetzung := ⟨0, 0, 3000⟩, kostenbeitragErlegt := false } =
+      .nichtEingebracht ∧
+    legitimation false { musterVorschlag with unterstuetzung := ⟨0, 0, 3000⟩, kostenbeitragErlegt := false } =
+      .keine :=
+  anfechtung_wi4_96 _ rfl
+
+/-- `anfechtung_wi2_2024` für die Europawahl 2024: eine Anfechtung, die am 11. Juni 2024 einlangt, vor der
+    Verlautbarung am 26. Juni 2024 (die Lage von VfGH WI2/2024). -/
+example : anfechtungRechtzeitig (AVG.Fristen.tagNr 2024 6 26) (AVG.Fristen.tagNr 2024 6 11) = false :=
+  anfechtung_wi2_2024 _ _ (by decide)
+
+/-- `hoechstens_42` für eine Liste mit 50 ordnungsgemäßen Bewerbern. -/
+example : (abgeschlosseneListe (List.replicate 50 ok)).length ≤ 42 := hoechstens_42 _
 
 end AustrianLawLean.EuWO.Wahlvorschlag

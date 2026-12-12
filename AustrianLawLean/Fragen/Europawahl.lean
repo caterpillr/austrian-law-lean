@@ -47,7 +47,9 @@ open EuWO.Wahlvorschlag in
     **Antwort:** Nein, der Wahlvorschlag ist zurückzuweisen (§ 34 Abs 3 EuWO): Es braucht drei Abgeordnete oder ein
     Mitglied des Europäischen Parlaments oder 2 600 Erklärungen; das Modell zählt die Wege nicht zusammen (Lesart
     des „oder“ in § 30 Abs 2). Eine Frist zur Verbesserung wie bei der Bundespräsidentenwahl (§ 8 Abs 3 BPräsWG)
-    sieht die EuWO nicht vor; verbessert werden kann nur innerhalb der Vorlagefrist (§ 30 Abs 1). -/
+    sieht die EuWO nicht vor; verbessert werden kann nur innerhalb der Vorlagefrist (§ 30 Abs 1 Satz 2; ob fehlende
+    Unterstützungserklärungen ein „offensichtlicher Mangel“ in diesem Sinn sind, sagt das Modell nicht). Angenommen:
+    Die Zahlen gelten bei Ablauf der Vorlagefrist. -/
 theorem frage_2599 :
     pruefen { musterVorschlag with unterstuetzung := ⟨2, 0, 2599⟩ } = .zurueckweisenUnterstuetzung ∧
     pruefen { musterVorschlag with unterstuetzung := ⟨3, 0, 0⟩ } = .entspricht := by
@@ -59,9 +61,10 @@ open EuWO.Mandatsverteilung NRWO.Mandatsverteilung in
 /-- **Frage:** Eine Partei hat bei der Europawahl mehr als 4 % der gültigen Stimmen. Bekommt sie damit sicher ein
     Mandat?
     **Antwort:** Nein. Über der Sperrklausel (§ 77 Abs 2 EuWO) ist sie, aber die Mandate verteilt § 77 Abs 4 bis 6
-    nach der Wahlzahl; bei 20 Mandaten sichert erst mehr als ein Einundzwanzigstel der Stimmen aller Parteien über
-    der Sperrklausel ein Mandat (`mandat_sicher_europawahl`). Beispiel: mit 100 von 2 101 Stimmen (4,76 %) gegen
-    eine Partei mit 2 001 kein Mandat, mit 101 Stimmen eines. Angenommen: 20 zu wählende Mitglieder. -/
+    nach der Wahlzahl; bei 20 Mandaten sichert mehr als ein Einundzwanzigstel der Stimmen aller Parteien über der
+    Sperrklausel ein Mandat (`mandat_sicher_europawahl`), weniger reicht nicht in jedem Fall. Beispiel: mit 100 von
+    2 101 Stimmen (4,76 %) gegen eine Partei mit 2 001 kein Mandat, mit 101 Stimmen eines. Angenommen: 20 zu wählende
+    Mitglieder. -/
 theorem frage_vier_prozent :
     ueberVierProzent 100 2101 = true ∧
     dhondtListe 2 20 (teilnehmend 2 (zweiParteien 100)) = [20, 0] ∧
@@ -82,8 +85,10 @@ theorem frage_vorzugsstimmen :
 open EuWO.Wahlvorschlag in
 /-- **Frage:** Das Ergebnis der Europawahl wurde am Mittwoch, 27. Juni 2029 verlautbart. Wir haben unsere Anfechtung
     am 4. Juli zur Post gegeben, sie kam am 5. Juli beim Verfassungsgerichtshof an. Ist das rechtzeitig?
-    **Antwort:** Nein. Die Anfechtung muss innerhalb einer Woche vom Tag der Verlautbarung eingebracht werden (§ 80
-    EuWO), die Tage des Postlaufs zählen mit (§ 84 Abs 2); letzter Tag war der 4. Juli. Die vier Wochen des § 68
+    **Antwort:** Nein. Die Anfechtung muss innerhalb einer Woche vom Tag der Verlautbarung erhoben werden (§ 80
+    EuWO), die Tage des Postlaufs werden in die Frist eingerechnet (§ 84 Abs 2); letzter Tag war der 4. Juli. Dass
+    es auf das Einlangen beim VfGH ankommt, ist eine Lesart des Modells; zur gleich gebauten Regel der NRWO hat der
+    VfGH so entschieden (WI11/2022). Die vier Wochen des § 68
     VfGG gelten für die Europawahl nicht (VfGH WI-8/04). Angenommen: Sie vertreten einen veröffentlichten
     Wahlvorschlag. -/
 theorem frage_anfechtung :

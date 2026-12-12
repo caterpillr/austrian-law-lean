@@ -41,7 +41,7 @@ Alle Personen und Listen sind erfunden.
 * **Anfechtung (`anfechtungen`):** Die Anfechtung der Liste 2 ist rechtzeitig, aber der Vertreter ist nicht
   legitimiert, weil der Vorschlag zu Recht nicht veröffentlicht wurde (VfGH WI4/2024). Die Anfechtung der sechsten
   Liste ist verspätet: Die Woche endete am 4. Juli, und der Postlauf zählt mit (§ 84 Abs 2; zum Fristende VfGH
-  WI-8/04).
+  WI-8/04; dass das Einlangen zählt, ist eine Lesart, siehe `EuWO.Wahlvorschlag.anfechtungRechtzeitig`).
 
 ## Verwendete Normen
 
@@ -74,7 +74,8 @@ theorem termine :
       (AVG.Fristen.tagNr 2029 6 10) = true := by
   decide
 
-/-- Person A wählt und ist wählbar; bei einer Nationalratswahl wäre sie nicht wahlberechtigt. -/
+/-- Person A wählt und ist wählbar (§ 29 EuWO; die förmliche Erklärung als Bewerberin nach § 31 Abs 3 ist nicht
+    geprüft); bei einer Nationalratswahl wäre sie nicht wahlberechtigt. -/
 theorem person_a_waehlt :
     wahlberechtigt unionsbuergerin stichtag2029 wahltag2029 = true ∧
     waehlbar unionsbuergerin stichtag2029 wahltag2029 = true ∧
@@ -107,9 +108,11 @@ theorem liste_3 :
       .fristVersaeumt := by
   decide
 
-/-- Die 20 Mandate: 6, 5, 5, 2, 2, 0, 0 (`EuWO.Mandatsverteilung.beispiel_sieben`). -/
-theorem mandate_2029 : dhondtListe 7 20 (teilnehmend 7 siebenParteien) = [6, 5, 5, 2, 2, 0, 0] :=
-  beispiel_sieben.1
+/-- Die 20 Mandate: 6, 5, 5, 2, 2, 0, 0 (`EuWO.Mandatsverteilung.beispiel_sieben`); fünf Listen überwinden die
+    Sperrklausel, das ehrliche Ergebnis `mandate` ist also nicht `none`. -/
+theorem mandate_2029 : dhondtListe 7 20 (teilnehmend 7 siebenParteien) = [6, 5, 5, 2, 2, 0, 0] ∧
+    (mandate 7 20 siebenParteien).isSome = true :=
+  ⟨beispiel_sieben.1, by decide⟩
 
 /-- Vorzugsstimmen der vierten Liste (110 800 Stimmen, zwei Mandate): gewählt sind die Bewerber auf den Plätzen 2
     und 4 (Indizes 1 und 3); mit 5 539 statt 5 540 Vorzugsstimmen auf Platz 4 die Plätze 1 und 2. -/
@@ -118,8 +121,9 @@ theorem vorzugsstimmen_liste_4 :
     gewaehlte 110800 2 [3000, 6000, 400, 5539, 200] = [0, 1] := by
   decide
 
-/-- Anfechtungen: Liste 2 rechtzeitig, aber nicht legitimiert; die sechste Liste (veröffentlicht, voll legitimiert)
-    verspätet. -/
+/-- Anfechtungen: Liste 2 rechtzeitig, aber nicht legitimiert; die sechste Liste verspätet, obwohl ihr Vertreter
+    als Vertreter eines veröffentlichten Vorschlags voll legitimiert wäre (`legitimation true` gilt für jeden
+    Vorschlag, hier am Muster gezeigt). -/
 theorem anfechtungen :
     anfechtungRechtzeitig (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4) = true ∧
     legitimation false { musterVorschlag with unterstuetzung := ⟨2, 0, 2599⟩ } = .keine ∧
