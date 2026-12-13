@@ -13,8 +13,8 @@ an. Sie ist pflichtversichert in der Pensionsversicherung; ihr Dienstgeber hat k
 Monate. In den Monaten Jänner bis April hat sie an 9, 4, 8 und 5 Nachtschwerarbeitstagen im jeweiligen Kalendermonat
 gearbeitet (Jänner 9, Februar 4, März 8, April 5, in dieser zeitlichen Folge). Ihr Entgelt als allgemeine Beitragsgrundlage
 beträgt im April 3.200 Euro. Mit 52 Jahren und 200 Beitragsmonaten mit Nachtschwerarbeits-Beitrag in den letzten 360
-Kalendermonaten, die sie nach einem Wechsel in eine Tätigkeit ohne Nachtarbeit nicht mehr ausübt, fragt sie nach
-dem Sonderruhegeld.
+Kalendermonaten fragt sie nach dem Sonderruhegeld. Sie hat ihre Beschäftigung beendet und übt am Stichtag weder eine
+selbständige noch eine unselbständige Erwerbstätigkeit aus.
 
 Ist ihre Schicht Nachtschwerarbeit, welche Monate sind Nachtschwerarbeitsmonate, wie hoch ist der Beitrag, und hat sie
 Anspruch auf das Sonderruhegeld?
@@ -23,14 +23,15 @@ Anspruch auf das Sonderruhegeld?
 
 * **Nachtschwerarbeit durch die Temperatur (`fall_nachtschwerarbeit`).** Die Schicht hat acht Nachtstunden, die
   Arbeitsbereitschaft fällt nicht erheblich an: Nachtarbeit. Bei minus 24 Grad ist die Raumtemperatur „niedriger als –21 Grad“
-  (Z 3), bei überwiegendem Aufenthalt im Kühlraum also Nachtschwerarbeit (Lesart A; mit Lesart B ebenso). Bleiben alle
+  (Z 3), bei überwiegendem Aufenthalt im Kühlraum also Nachtschwerarbeit (in der engen wie in der weiten Lesart). Bleiben alle
   Belastungen offen, ist das Ergebnis offen, steht die Schichtlänge unter sechs Stunden, steht Nein fest.
 * **Nachtschwerarbeitsmonate nach der Zwölf-Tage-Regel (`fall_monate`).** Jänner (9 Tage) und März (8 Tage) haben mindestens
   sechs Tage. Februar hat nur 4 Tage, zählt aber, weil Jänner und Februar zusammen 13 Tage haben (zwölf genügen). Auch der
   April mit nur 5 Tagen zählt, weil März und April zusammen 13 Tage haben. Hätte sie im März nur 5 Tage gearbeitet, wäre der
   April kein Nachtschwerarbeitsmonat: 5 und 5 sind 10, mit dem Februar 14, und die Achtzehn-Tage-Regel ist nicht erreicht.
 * **Beitrag (`fall_beitrag`).** Im April, einem Nachtschwerarbeitsmonat, beträgt der Beitrag 2 vH von 3.200 Euro,
-  das sind 64 Euro (ohne Sonderzahlung).
+  das sind 64 Euro (ohne Sonderzahlung). Das gilt unter der Annahme, dass im Jahr keine Verordnung nach Art. XI Abs. 5 den Satz
+  von 2 vH geändert hat; eine solche Verordnung wurde nicht gesucht.
 * **Sonderruhegeld (`fall_sonderruhegeld`).** Mit 52 Jahren, 200 Beitragsmonaten in den letzten 360 Kalendermonaten (mehr als
   die Hälfte, also 180 und mehr) und ohne Erwerbstätigkeit hat sie dem Grunde nach Anspruch; mit 51 Jahren nicht.
 
@@ -60,7 +61,7 @@ def nachtarbeitSchicht : Wertung := nachtarbeit (22 * 60) 480 .nein
 
 /-- Die Belastungen: Z 3 (Kühlraum) aus Temperatur und überwiegendem Aufenthalt, alle anderen offen. -/
 def belastungen : Belastungen :=
-  { z3Kuehlraum := Wertung.ofBool (kuehlraumA true (kuehlraumTemperaturZ3 (-24)) false) }
+  { z3Kuehlraum := Wertung.ofBool (kuehlraumEng true (kuehlraumTemperaturZ3 (-24)) false) }
 
 /-- **Satz (Nachtschwerarbeit, alle Ausgänge):** Die Schicht ist Nachtschwerarbeit; bei einer Schicht unter sechs Stunden steht
     Nein fest (auch mit der Kühlraum-Belastung); ohne eine entschiedene Belastung wäre das Ergebnis offen. -/
