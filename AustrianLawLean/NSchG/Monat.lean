@@ -60,8 +60,9 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 
 * **Jede Zahl auf beiden Seiten (`nsm_grenzen`):** Sechs Nachtschwerarbeitstage im Kalendermonat genügen, fünf allein nicht;
   fünf und sieben im Vormonat (zusammen zwölf) genügen, fünf und sechs nicht; 18 Tage in drei Monaten genügen, 17 nicht; 36
-  Tage in sechs Monaten genügen nur bei Durchrechnung von mehr als drei Monaten und nur, wenn weder die Zwölf-Tage- noch die
-  Achtzehn-Tage-Regel greift (`nsm_sechs_monate_braucht_durchrechnung`).
+  Tage in sechs Monaten genügen als eigene Regel nur bei Durchrechnung von mehr als drei Monaten; ohne Durchrechnung bleiben nur
+  die anderen Regeln (`nsm_sechs_monate_braucht_durchrechnung`: Beispiel, in dem die Zwölf-Tage- und die Achtzehn-Tage-Regel nicht
+  greifen; greift eine von ihnen, ist der Monat auch ohne Durchrechnung einer, siehe `nsm_monoton`).
 * **Mehr Tage zählen nie weniger (`nsm_monoton`):** Für jede Verteilung der Nachtschwerarbeitstage und jede Durchrechnung gilt:
   Wird in einem der sechs Monate ein Tag mehr geleistet, bleibt ein Nachtschwerarbeitsmonat einer.
 * **Wortlaut: Auch ein Monat ohne einen Nachtschwerarbeitstag kann zählen (`nsm_null_tage_wortlaut`, Lesart):** Nach dem
@@ -75,15 +76,15 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 * **Kein Zugriff der Verordnung in vielen Jahren (`abs5_anwendbar_jahre`):** Art. XIII Abs. 12 sperrt die Verordnung nach
   Art. XI Abs. 5 in den Jahren 1997 bis 2011, 2017 und 2020 bis 2025; frei sind 1981 bis 1996, 2012 bis 2016, 2018, 2019 und ab
   2026. Der Beitragssatz stand im Gesetz auf 2 vH; ob eine Verordnung nach Abs 5 ihn in einem freien Jahr geändert hat,
-  wurde nicht gefunden (nicht gesucht, siehe „Nicht modelliert“); das Modell nimmt den Satz als Parameter mit dem
+  wurde nicht gesucht (siehe „Nicht modelliert“); das Modell nimmt den Satz als Parameter mit dem
   Grundwert 2 (`satzGesetz`).
 * **Der Bundesersatz ist nach oben gedeckelt (`ersatz_hoechstens_110`):** Ersetzt werden die Aufwendungen (Sonderruhegeld,
   Krankenversicherungsbeitrag der Empfänger, Gesundheitsvorsorge), nie mehr als 110 vH des Aufwands für Sonderruhegeld.
 * **Verweis ins Leere: Meldefrist nach Art. VIII Abs. 2 lit. b (`meldefrist_nicht_bestimmbar`):** Art. VIII Abs. 2 lit. b
   verweist auf „die im § 33 Abs. 1 des Allgemeinen Sozialversicherungsgesetzes festgesetzte Frist von drei Tagen“. § 33 Abs. 1
   ASVG kennt in der Fassung vom 13. Dezember 2026 diese Frist nicht (Anmeldung „vor Arbeitsantritt“, Abmeldung „binnen sieben
-  Tagen nach dem Ende der Pflichtversicherung“), und auch in den Fassungen vom 1. Juni 2013 und 1. Jänner 2018 steht dort
-  keine Frist von drei Tagen. Das Modell sagt deshalb nicht, bis wann die Meldung zu erstatten ist
+  Tagen nach dem Ende der Pflichtversicherung“), und auch in den Fassungen vom 1. Juni 2013 (`NOR40088141`) und 1. Jänner 2018
+  (`NOR40181329`) steht dort keine Frist von drei Tagen (gelesen am 13. 12. 2026, `ris.py` mit `--datum`). Das Modell sagt deshalb nicht, bis wann die Meldung zu erstatten ist
   (`Meldefrist.nichtBestimmbar`); eine Frist von drei Tagen nach Monatsende wird nicht erfunden. Ob sich aus dem Verweis auf
   § 33 ASVG als Ganzes eine andere Frist ergibt, hat die Abfrage nicht ergeben.
 
