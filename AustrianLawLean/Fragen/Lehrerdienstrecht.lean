@@ -3,6 +3,7 @@ import AustrianLawLean.LDG.Lehrverpflichtung
 import AustrianLawLean.LDG.Mehrdienst
 import AustrianLawLean.LDG.Freistellung
 import AustrianLawLean.LDG.Disziplinar
+import AustrianLawLean.LDG.BerufsschuleAllaussagen
 
 /-!
 # Fragen: Dienstrecht der Landeslehrerinnen und Landeslehrer
@@ -65,5 +66,28 @@ theorem frage_geldbusse :
     geldleistung ⟨2027, 3, 1⟩ 350000 320000 = .geldstrafe ∧ geldleistung ⟨2027, 3, 1⟩ 320000 320000 = .geldbusse ∧
     geldleistung ⟨2027, 3, 1⟩ 1600000 320000 = .geldstrafe ∧ geldleistung ⟨2027, 3, 1⟩ 1600001 320000 = .ueberHoechstmass := by
   decide
+
+/-! ## Berufsschulleitung: Stellvertretung und Unterstützung -/
+
+open LDG.Berufsschule LDG.BerufsschuleAllaussagen in
+/-- **Frage:** Ich leite eine Berufsschule ohne Werkstätten- oder Laboratoriumsunterricht; am 31. Dezember vor dem Schuljahr hatte sie 839 Schüler. Muss eine Stellvertretung bestellt werden, und wie ist es bei 840? **Antwort:** Nein bei 839, ja bei 840:
+    Je 28 Schüler vermindern die Lehrverpflichtung der Leitung um eine Wochenstunde (§ 52 Abs 10 LDG), eine Stellvertretung ist bei mehr als 29 Abzugsstunden zu bestellen (Abs 11); 840 Schüler sind 30 Abzugsstunden, 839 nur 29. Das gilt in der Lesart des Modells,
+    dass nur volle Gruppen von 28 Schülern zählen (Issue #277: der Text sagt nichts zu angefangenen Gruppen). Für jede andere Schülerzahl gilt: Eine Stellvertretung ist genau ab 840 Schülern zu bestellen (`abzugsstunden_ge_iff`, `stellvertretungNoetig_iff`). -/
+theorem frage_stellvertretung_schuelerzahl :
+    stellvertretungNoetig (abzugsstunden 839 0) = false ∧ stellvertretungNoetig (abzugsstunden 840 0) = true ∧
+    (∀ s : Nat, stellvertretungNoetig (abzugsstunden s 0) = true ↔ 840 ≤ s) := by
+  refine ⟨by decide, by decide, fun s => ?_⟩
+  rw [stellvertretungNoetig_iff]
+  have := abzugsstunden_ge_iff 30 s
+  omega
+
+open LDG.Berufsschule LDG.BerufsschuleAllaussagen in
+/-- **Frage:** Ich unterrichte an einer lehrgangsmäßigen Berufsschule in Fachgruppe I und in Fachgruppe II, jeweils mit mehr als vier Anspruchsberechtigungen für Schularbeitsgegenstände. Wird meine Lehrverpflichtung um mehr als vier Wochenstunden gemindert?
+    **Antwort:** Im Modell um 4,25 Wochenstunden: 4 nach § 52 Abs 3 Z 1 und 2 LDG (je zwei) und 0,25 „darüber hinaus“ an lehrgangsmäßigen Berufsschulen. Die Obergrenze „nicht mehr als vier Wochenstunden“ wirkt bei Z 1 und 2 nie (der dritte Teil des Satzes: ohne Zuschlag ist die Gesamtminderung immer die Summe der beiden Minderungen). Ob der Zuschlag unter die Obergrenze fällt,
+    sagt der Text nicht (Lesart des Modells: nein). -/
+theorem frage_minderung_deckel :
+    gesamtminderung 5 5 true = 425 ∧ gesamtminderung 5 5 false = 400 ∧ (∀ a b : Nat, gesamtminderung a b false = minderungSchularbeiten a + minderungSchularbeiten b) := by
+  refine ⟨by decide, by decide, fun a b => ?_⟩
+  simpa using gesamtminderung_deckel_wirkungslos a b false
 
 end AustrianLawLean.Fragen.Lehrerdienstrecht
