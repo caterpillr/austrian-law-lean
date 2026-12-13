@@ -1,5 +1,6 @@
 import AustrianLawLean.KSchG.Geltungsbereich
 import AustrianLawLean.KSchG.Ruecktritt
+import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.KSchG.Klauseln
 import AustrianLawLean.KSchG.Wiederkehrend
 import AustrianLawLean.KSchG.Gerichtsstand
@@ -77,5 +78,27 @@ theorem frage_wiener_gerichtsstand :
     1010 ∈ JN.Zustaendigkeit.moeglicheGerichte l false true true ∧
     Gerichtsstand.moeglicheGerichteGegenVerbraucher l {} false true true = [8010] := by
   decide
+
+open KSchG.Ruecktritt KSchG.Reihenfolge in
+/-- **Frage:** Ich habe an der Haustür am 17. Februar 2023 einen Vertrag geschlossen, eine Urkunde mit Rücktrittsbelehrung
+    gab es nie. Das Gesetz gibt „zwölf Monate und 14 Tage“. Endet die Frist an einem festen Tag, egal ob man erst die
+    Monate und dann die Tage zählt oder umgekehrt?
+    **Antwort:** Nein, in diesem Fall nicht: Erst die Monate gerechnet endet die Frist am 2. März 2024, erst die Tage
+    gerechnet am 3. März 2024 (ein Tag Unterschied, weil 2024 ein Schaltjahr ist). Welche Reihenfolge das Gesetz meint,
+    ist nicht entschieden (Lesart, Issue #400). -/
+theorem frage_reihenfolge_schaltjahr :
+    langesEnde .monateZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 2 ∧
+    langesEnde .tageZuerst ⟨2023, 2, 17⟩ = AVG.Fristen.tagNr 2024 3 3 := by
+  decide
+
+open KSchG.Ruecktritt KSchG.Reihenfolge in
+/-- **Frage:** Ich habe an der Haustür am 3. Juni 2025 einen Vertrag ohne Urkunde mit Rücktrittsbelehrung geschlossen.
+    Macht die Reihenfolge von Monaten und Tagen („zwölf Monate und 14 Tage“) für das Fristende einen Unterschied?
+    **Antwort:** Nein, im Modell nicht: Die Reihenfolge wirkt sich nur aus, wenn die Frist vom 15. bis 28. Februar beginnt
+    und das Beginnjahr oder das Folgejahr ein Schaltjahr ist (`abweichung_iff`); für den 3. Juni 2025 enden beide Lesarten
+    am selben Tag. -/
+theorem frage_reihenfolge_juni :
+    langesEnde .tageZuerst ⟨2025, 6, 3⟩ = langesEnde .monateZuerst ⟨2025, 6, 3⟩ :=
+  gleich_ausser_spaetfebruar ⟨2025, 6, 3⟩ (by decide) (by decide) (by decide)
 
 end AustrianLawLean.Fragen.Konsumentenschutz

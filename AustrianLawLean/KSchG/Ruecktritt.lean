@@ -93,9 +93,9 @@ Text gelesen).
   „zwölf Monaten und 14 Tagen“ sagt nicht, in welcher Reihenfolge gezählt wird. Das Modell rechnete bis 10. 12. 2026 still zuerst
   die Monate (`fristendeAbDatum_monateZuerst`); das ist eine Lesart. Die beiden Reihenfolgen weichen nur bei einem Fristbeginn
   vom 15. bis 28. Februar ab, wenn genau eines der beiden Februare 29 Tage hat, und dann um einen Tag; der Beginn am 29. Februar
-  ergibt beide Male dasselbe Ende (`reihenfolge_grenzen`, `reihenfolge_grenzen_schaltjahr`, `reihenfolge_maerz_gleich`). Bewiesen
-  ist das nur an diesen Beispielen; die allgemeine Aussage ist für jeden Fristbeginn von 2000 bis 2399 nachgerechnet (`#eval` im
-  Review vom 10. 12. 2026, 2 716 abweichende Tage, alle um genau einen Tag), nicht bewiesen. Keine Lesart ergibt immer das spätere
+  ergibt beide Male dasselbe Ende (`reihenfolge_grenzen`, `reihenfolge_grenzen_schaltjahr`, `reihenfolge_maerz_gleich`). Die
+  allgemeine Aussage für jeden gültigen Fristbeginn ab 2000 steht in `KSchG.Reihenfolge.abweichung_iff` und `KSchG.Reihenfolge.tage_monate_allgemein` (Nachrechnung im Review
+  vom 10. 12. 2026: 2 716 abweichende Tage in 2000 bis 2399, alle um genau einen Tag). Keine Lesart ergibt immer das spätere
   Ende: Von 2023 nach 2024 endet die Frist mit den Tagen zuerst einen Tag später, von 2028 nach 2029 einen Tag früher. Das
   Monatsende bestimmt für diese privatrechtliche Frist § 902 Abs 2 ABGB (`NOR12018626`: „auf den letzten Tag dieses Monats“); er rechnet wie
   § 32 Abs 2 AVG, deshalb genügt `AVG.Fristen.plusMonate`. Eine Entscheidung zur Reihenfolge fand sich im RIS nicht (Issue #400).
