@@ -87,10 +87,12 @@ und § 14 null Treffer). Die Rechtssätze wurden im Wortlaut der Abfrage gelesen
   nicht mit dem Tag der Postaufgabe (Lesart: „die Tage des Postenlaufes nicht abgerechnet“ heißt, dass der Absender das Risiko trägt).
   Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Modell hat dafür keine Eingabe, ein verspäteter Einspruch ist
   nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
-* **Ein Mitberechtigter genügt (`rs0122077_einer_genuegt`):** Bei einer Gemeinschaft von Mit- oder Wohnungseigentümern als Buchberechtigten
-  verhindert der Einspruch eines Einzigen die lastenfreie Abschreibung ganz (OGH RS0122077).
-* **Die Anmerkung hält höchstens zwei Jahre (`anmerkung_zwei_jahre`, `anmerkung_laenge`):** Die Anmerkung des Antrags ist spätestens zwei Jahre
-  nach ihrer Bewilligung zu löschen; das sind 730 oder 731 Tage (für jedes Datum ab dem Jahr 2000 bewiesen).
+* **Ein Mitberechtigter genügt (`rs0122077_einer_genuegt`):** Steht ein Servitutsrecht allen Mit- und Wohnungseigentümern der herrschenden
+  Liegenschaft gemeinsam zu, verhindert der Widerspruch eines Einzigen die lastenfreie Abschreibung ganz (OGH RS0122077). Die Übertragung auf
+  andere Gemeinschaften von Buchberechtigten ist eine **Analogie**; dass die Abschreibung „möglich“ ist, wenn niemand widerspricht, steht nicht im
+  Rechtssatz (`lastenfreiMoeglich` heißt nur: nicht durch Widerspruch verhindert).
+* **Die Anmerkung ist spätestens nach zwei Jahren zu löschen (`anmerkung_zwei_jahre`, `anmerkung_laenge`):** Die Löschung von Amts wegen hat spätestens
+  zwei Jahre nach der Bewilligung der Anmerkung zu erfolgen (Pflicht des Gerichts, keine Frist für Parteien); das sind 730 oder 731 Tage (für jedes Datum ab dem Jahr 2000 bewiesen).
 * **Der Ersatzanspruch nach § 20 Abs 2 verjährt nie vor einem Jahr nach Rechtskraft der Eintragung
   (`verjaehrung_nach_rechtskraft`, `verjaehrung_drei_jahre_dominiert`):** Ist dem Geschädigten der Schaden erst nach der Rechtskraft
   bekannt geworden, gelten die drei Jahre ab Kenntnis (für alle gültigen Daten ab 2000 bewiesen); wird er schon lange vor der
@@ -104,7 +106,11 @@ des § 20 Abs 2 verschiebt sich nicht auf einen Werktag (siehe `Grundlagen/Frist
 Verjährungsfristen). Sie endet mit Ablauf des Tages, der durch seine Benennung dem Tag der Kenntnis entspricht (Lesart zu § 902 Abs 2 ABGB).
 (4) Bei einem Schaden aus einem Verbrechen und bekanntem Schaden gilt die spätere der beiden Fristen (der Wortlaut „erst nach zehn Jahren“
 sagt, dass der Anspruch nicht vorher verjährt). (5) Der Zeitraum von fünf Jahren in § 20 Abs 1 Satz 2 wird wie in
-`Abschreibung.abs4Z3` gerechnet. (6) „Soweit“ im § 20 Abs 1 Satz 2 wird nicht geteilt: Das Modell kennt nur „unbegründet“ (alles) oder nicht.
+`Abschreibung.abs4Z3` gerechnet. (6) „Soweit“ im § 20 Abs 1 Satz 2 wird nicht geteilt: Das Modell kennt nur „unbegründet“ (alles) oder nicht. (7) Bei nie bekannt gewordenem Schaden gilt nur
+die Frist von zehn Jahren; die Untergrenze „vor einem Jahr nach Rechtskraft“ (Satz 2) wird dort nicht angewandt (sie gehört zur Dreijahresfrist).
+(8) § 5 Abs 2: Der Tag, der zwei Jahre nach der Bewilligung der Anmerkung liegt (Klemmregel am 29. Februar), ist der späteste Tag der Löschung.
+(9) Die Antwort auf die Frage zum Postlauf (§ 6 Abs 2 Satz 2) ist eine Lesart; ein Beleg (Entscheidung, Materialien) fand sich nicht, die allgemeine
+Regel für die Postaufgabe gerichtlicher Eingaben wurde nicht geprüft (offener Punkt).
 
 ## Nicht modelliert
 
@@ -220,13 +226,24 @@ theorem einspruch14_ausgaenge :
     einspruch14Statthaft true false = true ∧ einspruch14Statthaft true true = false ∧
     einspruch14Statthaft false false = false ∧ einspruch14Statthaft false true = false := by decide
 
-/-- § 20 Abs 1 Satz 1 in der Auslegung von OGH RS0127270: Der Einspruch ist auf die Behauptung des fehlenden Einvernehmens über die
-    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; jeder andere Grund trägt ihn nicht. -/
-def einspruch20Grund (behauptetFehlendesEinvernehmen : Bool) : Bool := behauptetFehlendesEinvernehmen
+/-- Ein behaupteter Grund eines Einspruchs nach § 20 Abs 1 Satz 1. -/
+inductive Einspruchsgrund where
+  /-- Es besteht weder Einvernehmen über die Rechtsabtretung bzw. den Rechtsverlust noch wurde ein förmliches Enteignungsverfahren durchgeführt. -/
+  | fehlendesEinvernehmen
+  /-- Jeder andere Grund. -/
+  | anderer
+  deriving DecidableEq, Repr
 
-/-- **Rechtsprechungssatz (OGH RS0127270):** Wer nur geltend macht, die Abschreibung sei auf andere Weise unzulässig (etwa weil die
-    Voraussetzungen des § 13 Abs 4 nicht vorlagen), hat keinen Einspruchsgrund nach § 20; wer fehlendes Einvernehmen behauptet, hat einen. -/
-theorem rs0127270_einspruchsgrund : einspruch20Grund false = false ∧ einspruch20Grund true = true := by decide
+/-- § 20 Abs 1 Satz 1 in der Auslegung von OGH RS0127270: Der Einspruch ist auf die Behauptung des fehlenden Einvernehmens über die
+    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; nur dieser Grund trägt ihn. -/
+def einspruch20Traegt : Einspruchsgrund → Bool
+  | .fehlendesEinvernehmen => true
+  | .anderer => false
+
+/-- **Rechtsprechungssatz (OGH RS0127270):** Ein Einspruch nach § 20 wird genau von der Behauptung fehlenden Einvernehmens getragen; jeder
+    andere Grund trägt ihn nicht. -/
+theorem rs0127270_einspruchsgrund (g : Einspruchsgrund) : einspruch20Traegt g = true ↔ g = .fehlendesEinvernehmen := by
+  cases g <;> simp [einspruch20Traegt]
 
 /-- § 20 Abs 1 Satz 2: Der Einspruch eines Buchberechtigten ist unbegründet, soweit die Voraussetzungen für die lastenfreie Abschreibung
     nach § 13 Abs 4 gegeben sind (`Abschreibung.abs4`) **und** innerhalb von fünf Jahren keine Abschreibung auf Grund des § 18 vorgenommen

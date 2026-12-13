@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026 (die Bestimmung gilt unverändert seit 1. Juli 2013), CC BY 4.0.
 Liegenschaftsteilungsgesetz, BGBl. Nr. 3/1930 (Gesetzesnummer `10001787`): § 13 (`NOR40155669`, ab 1. Juli 2013), § 3
-(`NOR40138412`, ab 1. Mai 2012) und § 4 (`NOR40138413`, ab 1. Mai 2012) für die Verweise des § 13 Abs 5. Das Gesetz regelt, wie ein
+(`NOR40138412`, ab 1. Mai 2012) und § 4 (`NOR40138413`, ab 1. Mai 2012; § 13 Abs 2 nennt die Aufforderung nach § 4, Abs 5 verweist auf § 3 und § 12 GBG). Das Gesetz regelt, wie ein
 Grundstück oder ein Stück davon im Grundbuch abgeschrieben und einem anderen Grundbuchskörper zugeschrieben wird (Grundstücksteilung,
 Grenzänderung, Abtretung für eine Straße). Dieses Modul rechnet den Fall, den Menschen am häufigsten erleben: ein kleines Stück
 Grund (Wegverbreiterung, Grenzbereinigung mit dem Nachbarn) soll **ohne Zustimmung der Pfandgläubiger** und ohne Aufforderungsverfahren
@@ -64,9 +64,9 @@ die Voraussetzungen vorliegen.
 
 **Annahmen (Lesarten):** (1) Der Zeitraum „von fünf Jahren vor der Bewilligung“ umfasst den Tag, der fünf Jahre vor dem Tag der Bewilligung
 liegt (`Grundlagen.Datum.plusJahre`, Klemmregel am 29. Februar); der Wortlaut sagt das nicht ausdrücklich. (2) „offenbar“ wird als
-Wertung `offenbar` je Wertangabe mitgeführt: Ist der Wert nicht offenbar, bleibt das Ergebnis offen, es sei denn, schon die Zahl
-überschreitet die Grenze (dann steht „nein“ fest). Der Wert selbst (Verkehrswert in Cent) ist eine Eingabe; wie ihn die Vermessungsbehörde
-schätzt, regelt das Gesetz nicht. (3) Abs 4 Z 4 („nicht unmöglich gemacht oder behindert“) ist eine Wertung der Eingabe. (4) Abs 4 Z 1
+Wertung `offenbar` je Wertangabe mitgeführt: Ist die Offenbarkeit nicht entschieden (`.offen`), bleibt das Ergebnis offen, es sei denn, schon die Zahl
+überschreitet die Grenze (dann steht „nein“ fest); wird die Offenbarkeit verneint (`.nein`), ist die Abschreibung nach Abs 3 und Abs 4 Z 1 nicht zulässig (`abs3_nicht_offenbar`). Der Wert selbst (Verkehrswert in Cent) ist eine Eingabe; wie ihn die Vermessungsbehörde
+schätzt, regelt das Gesetz nicht. (3) Abs 4 Z 4 („nicht unmöglich gemacht oder behindert“) ist eine Wertung der Eingabe. (4) Der Wertverlust je Trennstück und die Gesamtwerte sind unabhängige Eingaben; die Widerspruchsfreiheit der Wertangaben ist Sache des Aufrufers. (5) Eine frühere lastenfreie Abschreibung nach der Bewilligung (Eingabefehler) gilt als außerhalb des Zeitraums nicht, d. h. `abs4Z3` ist dann `false`. (6) Abs 4 Z 1
 verwendet die Verringerung als Differenz aus dem Wert vor der Abschreibung und dem Wert danach (verbleibende Grundstücke plus
 zugeschriebene Trennstücke); ob die Werte nach dem Verkehrswert oder anders zu bemessen sind, sagt das Gesetz nicht.
 
@@ -218,6 +218,9 @@ theorem flaeche_grenze :
 theorem abs3_grenze :
     abs3 ⟨0, 200000, .ja⟩ = .ja ∧ abs3 ⟨0, 200001, .ja⟩ = .nein ∧ abs3 ⟨0, 200001, .offen⟩ = .nein ∧
     abs3 ⟨0, 200000, .offen⟩ = .offen := by decide
+
+/-- **Nicht offenbarer Wert (`.nein`):** Wird die Offenbarkeit verneint, ist Abs 3 nicht erfüllt (`nein`), auch bei kleinem Wertverlust; bei `.offen` bleibt es offen. -/
+theorem abs3_nicht_offenbar : abs3 ⟨0, 100, .nein⟩ = .nein ∧ abs3 ⟨0, 100, .offen⟩ = .offen := by decide
 
 /-- **Grenze beidseitig (Abs 4 Z 1):** Verringerung insgesamt genau 2 000 Euro (Wert vorher 50 000 Euro, danach 40 000 Euro verbleibend
     plus 8 000 Euro zugeschrieben) ist zulässig, ein Cent mehr nicht. -/

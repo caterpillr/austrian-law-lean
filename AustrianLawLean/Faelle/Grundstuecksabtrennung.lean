@@ -1,5 +1,4 @@
 import AustrianLawLean.LiegTeilG.Abschreibung
-import AustrianLawLean.LiegTeilG.Aufforderung
 
 /-!
 # Fall: Der Streifen am Gartenzaun (fiktiv)
@@ -26,11 +25,11 @@ frühere Abschreibung vor dem 13. Dezember 2021 gewesen wäre?
 
 ## Verwendete Normen
 
-§ 13 Abs 3 bis 5, § 3 LiegTeilG (Modul `LiegTeilG/Abschreibung.lean`); die Einspruchsfrist der §§ 4 bis 7 (`LiegTeilG/Aufforderung.lean`).
+§ 13 Abs 3 bis 5, § 3 LiegTeilG (Modul `LiegTeilG/Abschreibung.lean`).
 
 ## Nicht modelliert
 
-Die Wertermittlung, der Plan und die Beurkundung, die Zustellung und der Einspruch der Bank (siehe die Module). Die Annahmen der Module
+Die Wertermittlung, der Plan und die Beurkundung, die Zustellung und der Einspruch der Bank (siehe `LiegTeilG/Aufforderung.lean`). Die Annahmen der Module
 (Wertung „offenbar“, Dienstbarkeit unbehindert) sind hier getroffen.
 
 Keine Rechtsauskunft. Siehe README.

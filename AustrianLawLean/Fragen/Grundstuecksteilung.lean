@@ -38,13 +38,13 @@ theorem frage_streifen_zu_gross :
 open Aufforderung in
 /-- **Frage:** Das Gericht hat der Bank eine Aufforderung nach § 4 LiegTeilG zugestellt, am Dienstag, dem 13. Oktober 2026. Die Bank gibt ihren
     Einspruch am 12. November 2026 zur Post, er langt am 13. November 2026 bei Gericht ein. Ist er rechtzeitig?
-    **Antwort:** Nein, im Modell nicht: Die Frist beträgt 30 Tage ab Zustellung und endet am 12. November 2026; die Tage des Postenlaufes dürfen
+    **Antwort:** Nein, im Modell nicht (Lesart zu § 6 Abs 2 Satz 2, eine Entscheidung dazu fand sich nicht): Die Frist beträgt 30 Tage ab Zustellung und endet am 12. November 2026; die Tage des Postenlaufes dürfen
     nicht abgerechnet werden (§ 6 Abs 2 LiegTeilG), maßgeblich ist das Einlangen bei Gericht (§ 7 Abs 1). Eine Wiedereinsetzung gibt es nicht. -/
 theorem frage_einspruch_post :
     einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ = .nein ∧ einspruchHemmt .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 12⟩ = .ja := by decide
 
 open Aufforderung in
-/-- **Frage:** Der Servitutsberechtigte ist keine einzelne Person, sondern eine Gemeinschaft von drei Miteigentümern; zwei sind mit der
+/-- **Frage:** Ein Servitutsrecht steht allen drei Miteigentümern der herrschenden Liegenschaft gemeinsam zu; zwei sind mit der
     lastenfreien Abschreibung einverstanden, einer widerspricht im Aufforderungsverfahren. Kann das Trennstück lastenfrei abgeschrieben werden?
     **Antwort:** Nein: Nach OGH RS0122077 reicht der Widerspruch eines einzelnen Mit- oder Wohnungseigentümers, die lastenfreie Abschreibung
     zur Gänze zu verhindern. -/
