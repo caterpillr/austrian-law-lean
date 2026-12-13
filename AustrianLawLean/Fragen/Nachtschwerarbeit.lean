@@ -27,10 +27,12 @@ open NSchG.Begriffe in
 /-- **Frage:** Ich arbeite in einem Tiefkühllager bei minus 21 Grad, überwiegend im Kühlraum, in der Nachtschicht von 22 bis 6 Uhr.
     Ist das Nachtschwerarbeit? **Antwort:** Nein, jedenfalls nicht nach der Temperatur: Der Kühlraum muss „niedriger als –21
     Grad Celsius“ haben (Art. VII Abs. 2 Z 3), bei genau –21 Grad ist die Temperatur nicht erfüllt, bei –22 Grad schon. Ein
-    „ständiger Wechsel“ zwischen Kühlraum und Arbeitsräumen wäre eine zweite Möglichkeit (Lesart A des Modells). -/
+    „ständiger Wechsel“ zwischen Kühlraum und Arbeitsräumen, hier nicht angegeben, wäre eine andere Möglichkeit; ob er auch ohne
+    die Temperatur unter –21 Grad genügt, ist im Wortlaut nicht eindeutig (zwei Lesarten im Modell). -/
 theorem frage_kuehlraum_grenze :
     kuehlraumTemperaturZ3 (-21) = false ∧ kuehlraumTemperaturZ3 (-22) = true ∧
-    kuehlraumA true (kuehlraumTemperaturZ3 (-21)) false = false := by
+    kuehlraumEng true (kuehlraumTemperaturZ3 (-21)) false = false ∧
+    kuehlraumWeit true (kuehlraumTemperaturZ3 (-21)) false = false := by
   decide
 
 /-! ## Nachtschwerarbeitsmonate und Beitrag -/
@@ -39,8 +41,9 @@ open NSchG.Monat in
 /-- **Frage:** Im Vormonat habe ich an 7 Tagen Nachtschwerarbeit geleistet, in diesem Monat nur an 5. Ist dieser Monat ein
     Nachtschwerarbeitsmonat? Und wenn ich im Vormonat nur an 6 Tagen war? **Antwort:** Ja, mit 7 und 5 Tagen: Zusammen sind
     es zwölf Tage in diesem und dem unmittelbar vorangegangenen Kalendermonat (Art. XI Abs. 6). Nein, mit 6 und 5: elf Tage
-    genügen nicht, und die Achtzehn-Tage-Regel braucht drei Monate. Annahme: pflichtversichert, kein Durchrechnungszeitraum
-    über drei Monate, kein Ausfall nur wegen des Monatsrandes. -/
+    genügen nicht, und die Achtzehn-Tage-Regel braucht 18 Tage in drei Monaten. Annahme: pflichtversichert, in den zwei Monaten davor
+    keine Nachtschwerarbeitstage (mit 7 Tagen im zweiten Monat davor wären es 18 Tage in drei Monaten und der Monat zählte), kein
+    Durchrechnungszeitraum über drei Monate, kein Ausfall nur wegen des Monatsrandes. -/
 theorem frage_nachtschwerarbeitsmonat :
     nachtschwerarbeitsmonat true false false ⟨5, 7, 0, 0, 0, 0⟩ = true ∧
     nachtschwerarbeitsmonat true false false ⟨5, 6, 0, 0, 0, 0⟩ = false := by
