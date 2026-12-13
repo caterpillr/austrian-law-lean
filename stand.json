@@ -84,6 +84,7 @@
       "notiz": "NOR40279911 (ab 2027-01-01): Abs 1 unverändert (2027-Werte in VO NOR40280617); neue 75/25-Aufteilung des Familienbonus Plus (Abs 3a Z 2-4) bereits in EStG/Absetzbetraege.lean modelliert.",
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
+        "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
         "AustrianLawLean/EStG/Tarif.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
