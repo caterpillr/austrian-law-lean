@@ -47,8 +47,8 @@ open PrivSchG.Errichtung in
 /-- **Frage:** Der Schulerhalter zeigt die Errichtung am 15. März 2026 an und will am 14. Juni 2026 eröffnen. Ist die Anzeige
     rechtzeitig?
     **Antwort:** Nein: Nach § 7 Abs 1 PrivSchG (bis 31. 12. 2026) ist sie „mindestens drei Monate vor der beabsichtigten
-    Eröffnung“ einzubringen, hier also spätestens für eine Eröffnung am 15. Juni 2026 (Lesart: Monatsfrist vorwärts von der
-    Anzeige). Bei Eröffnung am 15. Juni wäre sie rechtzeitig. -/
+    Eröffnung“ einzubringen, hier also nur für eine beabsichtigte Eröffnung frühestens am 15. Juni 2026 (Lesart: Monatsfrist
+    vorwärts von der Anzeige). Bei beabsichtigter Eröffnung am 15. Juni wäre sie rechtzeitig. -/
 theorem frage_anzeige_drei_monate :
     anzeigeRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 6, 14⟩ = false ∧ anzeigeRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 6, 15⟩ = true := by
   decide
@@ -56,9 +56,11 @@ theorem frage_anzeige_drei_monate :
 open PrivSchG.Errichtung in
 /-- **Frage:** Die Schulbehörde meldet sich nach der Anzeige vom 15. März 2026 nicht. Darf der Schulerhalter am 16. Mai 2026
     eröffnen?
-    **Antwort:** Ja, nach § 7 Abs 2 Satz 2 PrivSchG (bis 31. 12. 2026): Die Behörde muss „binnen zwei Monaten ab dem Zeitpunkt der
-    Einbringung“ untersagen, das ist bis 15. Mai 2026; danach „kann sie eröffnet werden“. Am 15. Mai selbst läuft die Frist noch.
-    Eine erst am 16. Mai ergehende Untersagung kam nach dieser Frist. -/
+    **Antwort:** Ja, nach dem Wortlaut des § 7 Abs 2 Satz 2 PrivSchG (bis 31. 12. 2026): Die Behörde muss „binnen zwei Monaten ab
+    dem Zeitpunkt der Einbringung“ untersagen, das ist bis 15. Mai 2026; danach „kann sie eröffnet werden“. Am 15. Mai selbst läuft die
+    Frist noch. Eine erst am 16. Mai ergehende Untersagung kam nach dieser Frist. Ob die Dreimonatsfrist des Abs 1 (für die
+    beabsichtigte Eröffnung erst ab 15. Juni rechtzeitig angezeigt) eine so frühe Eröffnung ausschließt, sagt der Wortlaut nicht
+    ausdrücklich; das Modell folgt hier Abs 2 Satz 2 (Lesart, keine Rechtsprechung gefunden). -/
 theorem frage_behoerde_schweigt :
     lage (some ⟨2026, 3, 15⟩) none ⟨2026, 5, 16⟩ = .eroeffnungMoeglich ∧
     lage (some ⟨2026, 3, 15⟩) none ⟨2026, 5, 15⟩ = .fristLaeuft ∧
@@ -68,13 +70,14 @@ theorem frage_behoerde_schweigt :
 /-! ## Die Novelle ab 2027 -/
 
 open PrivSchG.Novelle2027 in
-/-- **Frage:** Ab 1. Jänner 2027: Wer die Errichtung am 1. März 2027 anzeigt und den Unterrichtsbetrieb am 1. Juli 2027
+/-- **Frage:** Ab 1. Jänner 2027 (die Novelle BGBl. I Nr. 31/2026 ist am 13. 12. 2026 noch nicht in Kraft): Wer die Errichtung am 1. März 2027 anzeigt und den Unterrichtsbetrieb am 1. Juli 2027
     aufnehmen will, ist die Anzeige rechtzeitig?
     **Antwort:** Nein: § 3 Abs 3 PrivSchG in der Fassung BGBl. I Nr. 31/2026 verlangt die Anzeige „mindestens sechs Monate vor der
     Aufnahme des Unterrichtsbetriebs“, hier also eine Aufnahme frühestens am 1. September 2027 (Lesart: Monatsfrist vorwärts).
     Nach der bis 31. 12. 2026 geltenden Frist von drei Monaten wäre die Anzeige rechtzeitig gewesen. -/
 theorem frage_anzeige_sechs_monate :
-    anzeigeRechtzeitigNeu ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = false ∧ anzeigeRechtzeitigNeu ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = true := by
+    anzeigeRechtzeitigNeu ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = false ∧ anzeigeRechtzeitigNeu ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ = true ∧
+    PrivSchG.Errichtung.anzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 7, 1⟩ = true := by
   decide
 
 /-! ## Subvention -/

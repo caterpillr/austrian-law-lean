@@ -63,7 +63,8 @@ Keine: Die Novelle ist nicht in Kraft; Norm „Privatschulgesetz“ beim VwGH un
   2. 9. 2027 nicht; das Recht zur Schulführung erlischt „mit Ablauf des Tages“ der Frist, also nach dem 1. 9. 2027
   (`erloschen_ohne_antrag`).
 * **Welche Fassung ein Antrag trifft (`fassung_antrag_grenze`):** Ein Antrag vor dem 1. 1. 2027 für das Schuljahr 2027/28 unterliegt
-  schon der neuen Fassung (§ 27b Abs 7), einer für das Schuljahr 2026/27 der alten.
+  schon der neuen Fassung (§ 27b Abs 7), einer für das Schuljahr 2026/27 der alten; eine Schule, die 2026/27 geführt wurde und um das
+  Öffentlichkeitsrecht angesucht hat, bleibt nach Abs 6 bis zum Ende des Schuljahres 2026/27 bei der alten Fassung (Lesart (6)).
 
 **Lesarten:** (1) „Mindestens sechs Monate“ wird wie in `Errichtung.lean` als Monatsfrist vorwärts von der Anzeige gerechnet.
 (2) „Im Verlauf von zehn Jahren ab Verleihung“ wird als der Zeitraum von der Verleihung bis zum zehnten Jahrestag (einschließlich)
@@ -71,7 +72,9 @@ gelesen, nicht als gleitendes Zehnjahresfenster; ob zehn Jahre rollierend gemein
 für ein Schuljahr wird nach dessen Beginnjahr eingeordnet (Schuljahr 2027/28 = 2027); ob ein Antrag „für Schuljahre ab dem
 Schuljahr 2027/28“ gestellt ist, entscheidet der Aufrufer. (4) § 27b Abs 4 wird nur für den Fall des unterbliebenen Ansuchens
 modelliert. (5) § 27b Abs 6 („bis zum Ende des Schuljahres 2026/27“): das Ende des Schuljahres nennt der Aufrufer; es wird nicht
-aus dem Schulzeitrecht berechnet.
+aus dem Schulzeitrecht berechnet. (6) Abs 6 („bis zum Ende des Schuljahres 2026/27 die Bestimmungen … in der Fassung vor der
+Novelle“) und Abs 7 („jedenfalls“ die neue Fassung für Anträge vor dem 1. 1. 2027 für Schuljahre ab 2027/28) widersprechen sich
+nicht, wenn Abs 7 nur für Anträge vor dem 1. 1. 2027 gilt; das Modell liest es so und lässt Abs 6 für spätere Anträge vorgehen.
 
 ## Nicht modelliert
 
@@ -207,16 +210,22 @@ inductive Fassung where
   | neu
   deriving DecidableEq, Repr
 
-/-- § 27b Abs 7 und § 29 Abs 16 Z 1: Anträge ab dem 1. 1. 2027 unterliegen der neuen Fassung; Anträge für Schuljahre ab dem
-    Schuljahr 2027/28 (Lesart (3): Beginnjahr ab 2027) schon vor dem 1. 1. 2027 ebenfalls. Alle übrigen Anträge vor dem
-    1. 1. 2027 unterliegen der alten Fassung. -/
-def fassungAntrag (antrag : Datum) (schuljahrBeginnjahr : Nat) : Fassung :=
-  if Datum.le ⟨2027, 1, 1⟩ antrag || decide (2027 ≤ schuljahrBeginnjahr) then .neu else .alt
+/-- § 27b Abs 6 und 7, § 29 Abs 16 Z 1: Ein Antrag vor dem 1. 1. 2027 für ein Schuljahr ab 2027/28 (Lesart (3): Beginnjahr ab
+    2027) unterliegt „jedenfalls“ der neuen Fassung (Abs 7). Sonst gilt für Privatschulen, die im Schuljahr 2026/27 geführt wurden und
+    um das Öffentlichkeitsrecht angesucht haben (`unterAbs6`, siehe `altesRechtBisSchuljahresende`), bis zum Ende dieses Schuljahres die
+    alte Fassung (Abs 6; Lesart (6): Abs 6 geht für Anträge ab dem 1. 1. 2027 vor). Alle übrigen Anträge ab dem 1. 1. 2027 unterliegen
+    der neuen, vor dem 1. 1. 2027 der alten Fassung. -/
+def fassungAntrag (antrag : Datum) (schuljahrBeginnjahr : Nat) (unterAbs6 : Bool) : Fassung :=
+  if !Datum.le ⟨2027, 1, 1⟩ antrag && decide (2027 ≤ schuljahrBeginnjahr) then .neu
+  else if unterAbs6 then .alt
+  else if Datum.le ⟨2027, 1, 1⟩ antrag then .neu else .alt
 
-/-- Grenzen: Antrag am 31. 12. 2026 für das Schuljahr 2026/27: alt; für 2027/28: neu; Antrag am 1. 1. 2027 für 2026/27: neu. -/
+/-- Grenzen: Antrag am 31. 12. 2026 für das Schuljahr 2026/27: alt; für 2027/28: neu (Abs 7), auch für eine Schule nach Abs 6;
+    Antrag am 1. 1. 2027 für 2026/27: neu, für eine Schule nach Abs 6 aber alt. -/
 theorem fassung_antrag_grenze :
-    fassungAntrag ⟨2026, 12, 31⟩ 2026 = .alt ∧ fassungAntrag ⟨2026, 12, 31⟩ 2027 = .neu ∧
-    fassungAntrag ⟨2027, 1, 1⟩ 2026 = .neu := by
+    fassungAntrag ⟨2026, 12, 31⟩ 2026 false = .alt ∧ fassungAntrag ⟨2026, 12, 31⟩ 2027 false = .neu ∧
+    fassungAntrag ⟨2026, 12, 31⟩ 2027 true = .neu ∧ fassungAntrag ⟨2027, 1, 1⟩ 2026 false = .neu ∧
+    fassungAntrag ⟨2027, 1, 1⟩ 2026 true = .alt := by
   decide
 
 /-- § 27b Abs 6: Für Privatschulen, die im Schuljahr 2026/27 geführt wurden und um das Öffentlichkeitsrecht angesucht haben,

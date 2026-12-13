@@ -70,7 +70,9 @@ danach keine Entscheidung; gesucht wurde nach der Norm, nicht nach Schlagworten 
 * **Eine Lücke im Wortlaut (`inlaendische_jp_ohne_lit_a_organe_ungeregelt`):** Eine inländische juristische Person, deren
   vertretungsbefugte Organe nicht alle Voraussetzungen der lit a erfüllen (etwa weil ein Organ nicht Staatsbürger ist), fällt
   weder unter lit c noch unter Abs 2 („andere als … inländische juristische Personen“). Das Modell sagt dazu `none`, nicht „nein“
-  (Lesart, keine Rechtsprechung gefunden; Auslegung und Praxis der Schulbehörden sind nicht geprüft).
+  (Lesart (4), keine Rechtsprechung gefunden; Auslegung und Praxis der Schulbehörden sind nicht geprüft). Ist zugleich die
+  Verlässlichkeit oder das Fehlen nachteiliger Auswirkungen feststehend verneint, ist das Ergebnis `nein` (`luecke_nein_schlaegt`):
+  Dann fehlt eine Voraussetzung auf jedem denkbaren Weg.
 * **Abs 2 fordert keine volle Handlungsfähigkeit (`auslaender_ohne_handlungsfaehigkeit_geprueft`):** Nur für Staatsbürger nennt der
   Wortlaut die volle Handlungsfähigkeit; für die anderen Personen steht in Abs 2 nur Verlässlichkeit und das Fehlen nachteiliger
   Auswirkungen. Das Modell folgt dem Wortlaut; ob die Handlungsfähigkeit anders (etwa über das Personalstatut) verlangt wird, ist
@@ -79,21 +81,29 @@ danach keine Entscheidung; gesucht wurde nach der Norm, nicht nach Schlagworten 
   gleichwertige Nachweis genügt auch bei B 2.
 * **Die Sprachpflicht entfällt für Schulen ohne Schulartbezeichnung (`leiter_sprache_entfaellt_schule`):** Wer eine Schule ohne
   gesetzlich geregelte Schulartbezeichnung leitet, braucht das Niveau nicht nachzuweisen; für Lehrpersonen gilt nach dem Wortlaut
-  des Abs 4 lit c dagegen nur die Nachsicht (`lehrperson_ausnahme_nicht_uebertragen`).
+  des Abs 4 lit c dagegen nur die Nachsicht, und diese setzt eine Schule nach Abs 5 lit b voraus
+  (`lehrperson_ausnahme_nicht_uebertragen`).
 
-**Lesarten:** (1) „Nicht auf … oder nicht auf … abzielen“ im letzten Satz des § 5 Abs 1 wird so gelesen, dass schon der Ausfall
-einer der beiden Richtungen (Zeugnis über Schulstufe oder Schulart; mit Reife-, Diplom- oder Abschlussprüfung verbundene
-Berechtigungen) die Sprachpflicht entfallen lässt; die Gegenlesart („weder … noch“) ist nicht geprüft. (2) Die Ausnahme für
-Schulen in Abs 1 letzter Satz steht in Abs 1; § 5 Abs 4 lit a verweist auf Abs 1 lit d, lit c verlangt den Nachweis aber ein
-zweites Mal ohne Ausnahme. Das Modell wendet auf Lehrpersonen nur Abs 4 lit c an (Nachweis oder Nachsicht nach Abs 5 lit b) und
-übernimmt die Schulausnahme nicht. (3) Der Bescheid über eine Nachsicht ist eine Tatsache (`nachsicht…`); ob er zu erteilen ist, ist
-Ermessen der Behörde und nicht modelliert.
+**Lesarten:** (1) Im letzten Satz des § 5 Abs 1 nennt die dritte Alternative Schulen, die „nach dem … Organisationsstatut nicht auf“
+ein Zeugnis „oder nicht auf“ die Berechtigungen abzielen. Das Modell nimmt an, dass jede Schule mit Organisationsstatut keine
+gesetzlich geregelte Schulartbezeichnung führt (§ 14 Abs 2: „keiner öffentlichen Schulart entsprechen“; § 11 Abs 2 lit a verlangt
+für die Schulartbezeichnung die Übereinstimmung mit gleichartigen öffentlichen Schulen). Dann fällt sie schon unter die erste
+Alternative, und die Auslegung von „nicht … oder nicht“ (ein Ausfall genügt oder beide) wirkt sich im Modell nicht aus; die dritte
+Alternative ist deshalb nicht eigens modelliert. (2) § 5 Abs 4 lit a verweist auf Abs 1 lit d, lit c verlangt den Nachweis aber ein
+zweites Mal ohne Ausnahme. Das Modell wendet auf Lehrpersonen nur Abs 4 lit c an (Nachweis, gleichwertiger Nachweis oder Nachsicht
+nach Abs 5 lit b) und übernimmt weder die Schulausnahme noch die Ausnahme für Personen nach der Ausländerbeschäftigungsverordnung
+(`personNachAuslBV`). (3) Der Bescheid über eine Nachsicht ist eine Tatsache (`nachsicht…`); ob er zu erteilen ist, ist Ermessen
+der Behörde und nicht modelliert; die Nachsicht vom Sprachnachweis wirkt im Modell nur an Schulen nach Abs 5 lit b (Unterrichtssprache
+Englisch oder Schule ohne gesetzlich geregelte Schulartbezeichnung oder ohne Erfüllbarkeit der Schulpflicht; für die dritte
+Alternative siehe Lesart (1)). (4) Inländische juristische Personen, deren Organe die Voraussetzungen der lit a nicht alle erfüllen:
+Der Wortlaut ordnet sie keiner Gruppe zu; das Modell gibt `none` aus. Näherliegend könnte „nicht berechtigt“ sein, weil nur die
+aufgezählten Personen berechtigt sind; eine Entscheidung dazu ist nicht gefunden.
 
 ## Nicht modelliert
 
 * Die Fassung ab 1. 1. 2027: § 5 Abs 1 lit c und Abs 4 lit b (Lehrbefähigung für allgemeinbildende Pflichtschulen gilt dort
   jedenfalls als erbracht), § 4 Abs 3 bis 6 (technische Voraussetzungen, Wechsel des Schulerhalters).
-* § 4 Abs 3 bis 5 (Aufgaben, Anzeigepflichten, Enthaltung von Einflussnahme) und die Frage, was „sittlich verlässlich“ und „nachteilige
+* § 4 Abs 2 Satz 3 (durch Staatsverträge begründete Rechte bleiben unberührt), § 4 Abs 3 bis 5 (Aufgaben, Anzeigepflichten, Enthaltung von Einflussnahme) und die Frage, was „sittlich verlässlich“ und „nachteilige
   Auswirkungen auf das österreichische Schulwesen“ bedeuten (Wertungen, Voreinstellung `offen`).
 * Wer als „vertretungsbefugtes Organ“ zählt, und die Staatsverträge im Sinn des § 2a (nur als Tatsache `gleichgestellt`).
 * Der Nachweis der Voraussetzungen und das Verfahren (siehe `PrivSchG/Errichtung.lean`).
@@ -168,13 +178,16 @@ def Schulerhalter.fest (s : Schulerhalter) : Bool :=
   | .auslaendischeJP => s.organeStaatsbuergerOderWohnsitzInland || s.zustellungsbevollmaechtigter
 
 /-- § 4 Abs 1 und 2: Berechtigung des Schulerhalters als Wertung. `none` heißt: Der Wortlaut regelt diesen Fall nicht
-    (`Schulerhalter.geregelt`); das ist nicht „nein“ und nicht „erlaubt“. Feststehende Mängel (`Schulerhalter.fest`) werden vor
-    den offenen Wertungen ausgewertet (Kleene-`und`), eine Körperschaft des öffentlichen Rechts (lit b) braucht nichts. -/
+    (`Schulerhalter.geregelt`, Lesart (4)); das ist nicht „nein“ und nicht „erlaubt“, außer eine der beiden Wertungen ist
+    feststehend verneint: Dann fehlt eine Voraussetzung auf jedem Weg, und das Ergebnis ist `nein`. Feststehende Mängel
+    (`Schulerhalter.fest`) werden vor den offenen Wertungen ausgewertet (Kleene-`und`), eine Körperschaft des öffentlichen
+    Rechts (lit b) braucht nichts. -/
 def berechtigung (s : Schulerhalter) : Option Wertung :=
   if s.geregelt then
     some (match s.wirksameArt with
       | .oeffentlichRechtlich => .ja
       | _ => und (ofBool s.fest) (und s.verlaesslich s.keineNachteile))
+  else if s.verlaesslich = .nein || s.keineNachteile = .nein then some .nein
   else none
 
 /-- Kurzform zum Aufbau einer Eingabe (Reihenfolge: Art, gleichgestellt, Handlungsfähigkeit bzw. Organe lit a, Organe mit
@@ -231,11 +244,20 @@ theorem berechtigung_ausgaenge :
 /-- Eine inländische juristische Person, deren Organe die Voraussetzungen der lit a nicht alle erfüllen, ist im Wortlaut nicht
     geregelt: Das Modell liefert `none`, nicht „nein“ (Lesart, siehe Kopf). -/
 theorem inlaendische_jp_ohne_lit_a_organe_ungeregelt (s : Schulerhalter) (h : s.art = .inlaendischeJP)
-    (hg : s.gleichgestellt = false) (ho : s.handlungsfaehigOderOrganeLitA = false) : berechtigung s = none := by
+    (hg : s.gleichgestellt = false) (ho : s.handlungsfaehigOderOrganeLitA = false) (hv : s.verlaesslich ≠ .nein)
+    (hk : s.keineNachteile ≠ .nein) : berechtigung s = none := by
   obtain ⟨art, g, a, b, c, v, k⟩ := s
-  simp only [] at h hg ho
+  simp only [] at h hg ho hv hk
   subst h hg ho
-  simp [berechtigung, Schulerhalter.geregelt, Schulerhalter.wirksameArt]
+  simp [berechtigung, Schulerhalter.geregelt, Schulerhalter.wirksameArt, hv, hk]
+
+/-- Ist in der Lücke zugleich die Verlässlichkeit oder das Fehlen nachteiliger Auswirkungen feststehend verneint, ist das Ergebnis
+    `nein`, nicht `none`: Feststehendes schlägt die Lücke. -/
+theorem luecke_nein_schlaegt :
+    berechtigung (Schulerhalter.mk' .inlaendischeJP false false true false .nein .offen) = some .nein ∧
+    berechtigung (Schulerhalter.mk' .inlaendischeJP false false true false .offen .nein) = some .nein ∧
+    berechtigung (Schulerhalter.mk' .inlaendischeJP false false true false .offen .offen) = none := by
+  decide
 
 /-- § 4 Abs 2 Satz 1: Für andere natürliche Personen steht die volle Handlungsfähigkeit nicht im Wortlaut: Auch ohne sie ist
     bei entschiedenen Wertungen das Ergebnis `ja` (Wortlaut; Auslegung nicht geprüft, siehe Befunde). -/
@@ -285,7 +307,23 @@ theorem berechtigung_monoton (s s' : Schulerhalter) (hart : s'.art = s.art) (hg 
     · exact ⟨_, rfl, hw ▸ und_mono (verfeinert_refl _) (und_mono hv hk)⟩
     · exact ⟨_, rfl, hw ▸ und_mono (verfeinert_refl _) (und_mono hv hk)⟩
     · exact ⟨_, rfl, hw ▸ und_mono (verfeinert_refl _) (und_mono hv hk)⟩
-  · simp [hgr] at hw
+  · have hgf : s.geregelt = false := by simpa using hgr
+    have hgf' : s'.geregelt = false := by rw [h2]; exact hgf
+    simp only [hgf, hgf', Bool.false_eq_true, ↓reduceIte] at hw ⊢
+    -- Lücke: nur das Ergebnis `some .nein` ist möglich, und es bleibt bei Verfeinerung
+    by_cases hn : (s.verlaesslich = .nein || s.keineNachteile = .nein) = true
+    · have hn' : (s'.verlaesslich = .nein || s'.keineNachteile = .nein) = true := by
+        simp only [Bool.or_eq_true, decide_eq_true_eq] at hn ⊢
+        rcases hn with hn | hn
+        · left; rcases hv with hv | hv
+          · rw [hn] at hv; exact absurd hv (by decide)
+          · rw [← hv]; exact hn
+        · right; rcases hk with hk | hk
+          · rw [hn] at hk; exact absurd hk (by decide)
+          · rw [← hk]; exact hn
+      simp only [hn, hn', ↓reduceIte, Option.some.injEq] at hw ⊢
+      exact ⟨.nein, rfl, hw ▸ verfeinert_refl _⟩
+    · simp [hn] at hw
 
 /-! ## Leiter und Lehrpersonen (§ 5 Abs 1, 4, 5) -/
 
@@ -301,19 +339,15 @@ def Niveau.rang : Niveau → Nat
 /-- § 5 Abs 1 lit d: „zumindest dem Referenzniveau C 1“. -/
 def Niveau.mindestensC1 (n : Niveau) : Bool := decide (5 ≤ n.rang)
 
-/-- Die Schule, an der die Person tätig ist, soweit § 5 Abs 1 letzter Satz darauf abstellt. -/
+/-- Die Schule, an der die Person tätig ist, soweit § 5 Abs 1 letzter Satz und Abs 5 lit b darauf abstellen. -/
 structure Schule where
-  /-- Die Schule führt eine gesetzlich geregelte Schulartbezeichnung. -/
+  /-- Die Schule führt eine gesetzlich geregelte Schulartbezeichnung. (Eine Schule mit Organisationsstatut führt im Modell keine,
+      Lesart (1).) -/
   gesetzlicheSchulartbezeichnung : Bool
   /-- Durch den Besuch kann die allgemeine Schulpflicht nach § 12 SchPflG 1985 erfüllt werden. -/
   schulpflichtErfuellbar : Bool
-  /-- Nach dem Organisationsstatut zielt die Schule auf ein Zeugnis über den erfolgreichen Besuch einer Schulstufe oder
-      Schulart ab (bei Schulen mit gesetzlich geregelter Schulartbezeichnung: `true`). -/
-  zielZeugnis : Bool
-  /-- Nach dem Organisationsstatut zielt die Schule auf den Erwerb der mit einer Reifeprüfung, Reife- und Diplomprüfung,
-      Diplomprüfung oder Abschlussprüfung verbundenen Berechtigungen ab (bei Schulen mit gesetzlich geregelter
-      Schulartbezeichnung: `true`). -/
-  zielBerechtigungen : Bool
+  /-- Die Unterrichtssprache der Schule ist „Englisch“ (§ 5 Abs 5 lit b Z 1). -/
+  unterrichtsspracheEnglisch : Bool
   deriving DecidableEq, Repr
 
 /-- Eine Person als Leiter oder Lehrperson. -/
@@ -349,11 +383,17 @@ def Person.staatsangehoerigkeitOk (p : Person) : Bool :=
 def Person.sprachnachweis (p : Person) : Bool := p.niveau.mindestensC1 || p.gleichwertigerNachweis
 
 /-- § 5 Abs 1 Satz 3: Lit d gilt nicht für Personen nach § 1 Z 2 AuslBVO und nicht für Schulen ohne gesetzlich geregelte
-    Schulartbezeichnung, an denen die Schulpflicht nicht erfüllt werden kann oder die nicht auf ein Zeugnis oder nicht auf die
-    Berechtigungen abzielen (Lesart (1): schon eine der beiden Richtungen genügt für „nicht … oder nicht …“). -/
+    Schulartbezeichnung oder solche, an denen die Schulpflicht nicht erfüllt werden kann. Die dritte Alternative (Organisationsstatut
+    ohne Ziel Zeugnis oder Berechtigungen) ist nicht eigens modelliert, weil jede Schule mit Statut im Modell keine
+    Schulartbezeichnung führt (Lesart (1)). -/
 def sprachpflichtEntfaellt (p : Person) (sch : Schule) : Bool :=
-  p.personNachAuslBV || !sch.gesetzlicheSchulartbezeichnung || !sch.schulpflichtErfuellbar || !sch.zielZeugnis ||
-    !sch.zielBerechtigungen
+  p.personNachAuslBV || !sch.gesetzlicheSchulartbezeichnung || !sch.schulpflichtErfuellbar
+
+/-- § 5 Abs 5 lit b: Nachsicht vom Sprachnachweis nach Abs 4 lit c kommt nur für Lehrpersonen an Schulen mit der Unterrichtssprache
+    „Englisch“ (Z 1) oder an Schulen ohne gesetzlich geregelte Schulartbezeichnung oder ohne Erfüllbarkeit der Schulpflicht (Z 2)
+    in Betracht (Lesart (3)). -/
+def nachsichtMoeglich (sch : Schule) : Bool :=
+  sch.unterrichtsspracheEnglisch || !sch.gesetzlicheSchulartbezeichnung || !sch.schulpflichtErfuellbar
 
 /-- § 5 Abs 1 lit a bis e: Der Leiter erfüllt die Bedingungen (Kleene-Verknüpfung: Feststehendes schlägt Offenes). -/
 def leiterGeeignet (p : Person) (sch : Schule) : Wertung :=
@@ -362,17 +402,19 @@ def leiterGeeignet (p : Person) (sch : Schule) : Wertung :=
       (und p.befaehigung (und (ofBool (sprachpflichtEntfaellt p sch || p.sprachnachweis)) p.keineNachteile)))
 
 /-- § 5 Abs 4 lit a bis c: Die Lehrperson erfüllt die Bedingungen. Lesart (2): Nach lit c ist der Sprachnachweis ohne die
-    Schulausnahme des Abs 1 zu führen; ihn ersetzt nur der gleichwertige Nachweis oder die Nachsicht nach Abs 5 lit b. -/
-def lehrpersonGeeignet (p : Person) : Wertung :=
+    Schulausnahme und ohne die Ausnahme für Personen nach der AuslBVO des Abs 1 zu führen; ihn ersetzt nur der gleichwertige
+    Nachweis oder die Nachsicht nach Abs 5 lit b, und diese wirkt nur an Schulen nach `nachsichtMoeglich`. -/
+def lehrpersonGeeignet (p : Person) (sch : Schule) : Wertung :=
   und (ofBool p.staatsangehoerigkeitOk)
-    (und p.sittlichGeeignet (und p.befaehigung (ofBool (p.sprachnachweis || p.nachsichtSprache))))
+    (und p.sittlichGeeignet
+      (und p.befaehigung (ofBool (p.sprachnachweis || (p.nachsichtSprache && nachsichtMoeglich sch)))))
 
 /-- Muster: eine Person ohne Nachsichten, mit C 1 und entschiedenen Wertungen. -/
 def musterPerson : Person :=
   ⟨true, false, false, .c1, false, false, false, .ja, .ja, .ja⟩
 
 /-- Muster: eine Schule mit gesetzlich geregelter Schulartbezeichnung. -/
-def musterSchule : Schule := ⟨true, true, true, true⟩
+def musterSchule : Schule := ⟨true, true, false⟩
 
 /-- § 5 Abs 1 lit d: Die Grenze liegt bei C 1: B 2 genügt nicht, C 1 und C 2 genügen, B 2 mit gleichwertigem Nachweis genügt. -/
 theorem sprache_grenze :
@@ -394,11 +436,17 @@ theorem leiter_sprache_entfaellt_schule :
     leiterGeeignet { musterPerson with niveau := .b2 } { musterSchule with gesetzlicheSchulartbezeichnung := false } = .ja := by
   decide
 
-/-- Die Schulausnahme wird für die Lehrperson nicht übernommen (Lesart (2)): Dieselbe Person mit B 2 ist als Lehrperson nicht
-    geeignet, solange keine Nachsicht nach Abs 5 lit b vorliegt; mit Nachsicht ist sie es. -/
+/-- Die Schulausnahme wird für die Lehrperson nicht übernommen (Lesart (2)): Dieselbe Person mit B 2 ist als Lehrperson auch an einer
+    Schule ohne Schulartbezeichnung nicht geeignet, solange keine Nachsicht nach Abs 5 lit b vorliegt; mit Nachsicht ist sie es,
+    aber nur an einer Schule nach Abs 5 lit b (nicht an einer mit gesetzlich geregelter Schulartbezeichnung und Unterrichtssprache
+    Deutsch). Auch die Ausnahme für Personen nach der AuslBVO wird nicht übernommen. -/
 theorem lehrperson_ausnahme_nicht_uebertragen :
-    lehrpersonGeeignet { musterPerson with niveau := .b2 } = .nein ∧
-    lehrpersonGeeignet { musterPerson with niveau := .b2, nachsichtSprache := true } = .ja := by
+    lehrpersonGeeignet { musterPerson with niveau := .b2 } { musterSchule with gesetzlicheSchulartbezeichnung := false } = .nein ∧
+    lehrpersonGeeignet { musterPerson with niveau := .b2, nachsichtSprache := true }
+      { musterSchule with gesetzlicheSchulartbezeichnung := false } = .ja ∧
+    lehrpersonGeeignet { musterPerson with niveau := .b2, nachsichtSprache := true } musterSchule = .nein ∧
+    lehrpersonGeeignet { musterPerson with niveau := .b2, personNachAuslBV := true }
+      { musterSchule with gesetzlicheSchulartbezeichnung := false } = .nein := by
   decide
 
 /-- § 5 Abs 1 lit a: Ein Leiter ohne Staatsbürgerschaft, Gleichstellung und Nachsicht ist nicht geeignet, auch wenn alle Wertungen
