@@ -19,14 +19,14 @@ theorem frage_ab_55 :
 
 /-- **Frage:** Ein Dienstverhältnis dauert 15 Tage, 40 Stunden pro Woche, Dienstnehmer 30 Jahre. Wie viel kostet es? Und bei 21 oder 22 Tagen?
     **Antwort:** 6 Euro: 15 Tage sind drei angefangene Wochen, je 2 Euro (§ 5). Für 21 Tage dasselbe, denn 21 Tage sind genau drei Wochen (`angefangeneWochen_kleinste`);
-    erst bei 22 Tagen sind es vier. Annahme: Wochen zählen ab Beginn des Dienstverhältnisses (Lesart des Moduls; der Wortlaut nennt Kalenderwochen nicht ausdrücklich). -/
+    erst bei 22 Tagen sind es vier angefangene Wochen (8 Euro). Annahme: Wochen zählen ab Beginn des Dienstverhältnisses (Lesart des Moduls; der Wortlaut nennt Kalenderwochen nicht ausdrücklich). -/
 theorem frage_wochen :
     abgabe ⟨false, false⟩ ⟨true, 30, 2400, false, false, false⟩ (angefangeneWochen 15) = 600 ∧
     angefangeneWochen 21 = 3 ∧ angefangeneWochen 22 = 4 := by
   decide
 
 /-- **Frage:** Ein Dienstgeber beantragt die Rückerstattung. Das Monatsentgelt beträgt 218,01 Euro, das Jahreseinkommen 2.180,19 Euro. Reicht das? Und mit 218,02 Euro?
-    **Antwort:** Ja bei 218,01 Euro (die Grenze von 218,02 Euro wird „nicht erreicht“); Nein bei 218,02 Euro, bei jedem Einkommen (`rueckerstattung_entgelt_gdw`).
+    **Antwort:** Ja bei 218,01 Euro (die Grenze von 218,02 Euro wird „nicht erreicht“); Nein bei 218,02 Euro, auch bei kleinem Einkommen (`rueckerstattung_gdw`: beide Bedingungen sind nötig; geprüft ist hier das Einkommen 2.180,19 Euro).
     Das Einkommen von 2.180,19 Euro „nicht überstiegen“ genügt, 2.180,20 Euro nicht (ohne Ehegatten und Unterhaltsberechtigte; § 7 Abs 1). Zuschläge: Lesart des Moduls. -/
 theorem frage_rueckerstattung :
     rueckerstattung 21801 218019 false 0 = true ∧ rueckerstattung 21802 218019 false 0 = false ∧

@@ -15,8 +15,8 @@ und für jede Person, … um je weitere 10 v. H.“).
 
 ## Was bewiesen ist (Aussagen mit `∀`; die Beispiele stehen bei den Sätzen oder in den Fragen)
 
-* **Höhe (§ 5):** Die Abgabe eines Dienstverhältnisses ist entweder null oder genau 200 Cent je Woche; sie ist genau dann null, wenn keine Woche abgabepflichtig ist
-  oder eine Befreiung greift (`abgabe_gleich_null_gdw`). Sie sinkt mit der Wochenzahl nie (`abgabe_monoton_wochen`) und je Woche nie um mehr als 2 Euro
+* **Höhe (§ 5):** Die Abgabe eines Dienstverhältnisses ist entweder null oder genau 200 Cent je Woche; sie ist genau dann null, wenn keine Woche abgabepflichtig ist,
+  der Dienstgeber befreit ist oder das Dienstverhältnis nicht abgabepflichtig ist (Beschäftigungsort nicht in Wien oder Befreiung nach § 3; `abgabe_gleich_null_gdw`, Auflösung der Definition). Sie sinkt mit der Wochenzahl nie (`abgabe_monoton_wochen`) und steigt je Woche um höchstens 2 Euro
   (`abgabe_schritt`).
 * **Befreiung nach Alter (lit b):** Die Abgabe steigt mit dem Alter nie (`abgabe_antiton_alter`): Wer älter ist, zahlt nie mehr. Ab 55 vollendeten
   Lebensjahren ist sie für jede Ausgestaltung des übrigen Dienstverhältnisses null (`abgabe_ab_55_null`); unter 55 hängt sie nur an den übrigen Merkmalen (`abgabe_unter_55`).
@@ -28,9 +28,9 @@ und für jede Person, … um je weitere 10 v. H.“).
 * **Angefangene Wochen (§ 5, Lesart: Wochen ab Beginn des Dienstverhältnisses):** `angefangeneWochen t` ist die kleinste Zahl `w` mit `t ≤ 7 * w`
   (`angefangeneWochen_kleinste`), nie kleiner als die vollen Wochen und höchstens eine mehr (`angefangeneWochen_grenzen`), sinkt mit den Tagen nie
   (`angefangeneWochen_monoton`) und mit jeder vollen Woche um genau eins (`angefangeneWochen_add_sieben`).
-* **Rückerstattung (§ 7 Abs 1):** Die Entgeltbedingung gilt genau bis 21 801 Cent im Monat (`rueckerstattung_entgelt_gdw`), die Einkommensbedingung genau bis zur Einkommensgrenze
-  (`rueckerstattung_einkommen_gdw`). Die Einkommensgrenze sinkt mit jedem Unterhaltsberechtigten und mit dem Ehegatten nie (`einkommensGrenze_monoton`), ist nie kleiner als der Grundbetrag
-  (`einkommensGrenze_ge_basis`), und die Abrundung auf ganze Cent kostet höchstens einen Cent gegenüber der exakten Rechnung (`einkommensGrenze_rundung`). Wer die Rückerstattung bekommt, bekommt sie auch bei
+* **Rückerstattung (§ 7 Abs 1):** Bei erfüllter Einkommensbedingung gilt die Rückerstattung genau bis 21 801 Cent Monatsentgelt (`rueckerstattung_entgelt_gdw`), bei erfüllter Entgeltbedingung genau bis zur Einkommensgrenze
+  (`rueckerstattung_einkommen_gdw`); beide Bedingungen zusammen sind `rueckerstattung_gdw`, und die Abrundung der Grenze ändert für ganze Cent keine Entscheidung (`rueckerstattung_exakt`). Die Einkommensgrenze sinkt mit jedem Unterhaltsberechtigten und mit dem Ehegatten nie (`einkommensGrenze_monoton`), ist nie kleiner als der Grundbetrag
+  (`einkommensGrenze_ge_basis`), und die Abrundung auf ganze Cent weicht um weniger als einen Cent von der exakten Rechnung ab (`einkommensGrenze_rundung`). Wer die Rückerstattung bekommt, bekommt sie auch bei
   weniger Entgelt, weniger Einkommen und mehr Familie (`rueckerstattung_monoton`).
 
 ## Rechtsprechung
@@ -232,7 +232,7 @@ theorem angefangeneWochen_kleinste (t : Nat) :
   unfold angefangeneWochen
   exact ⟨by omega, fun w h => by omega⟩
 
-/-- **Allgemein:** Die angefangenen Wochen liegen zwischen den vollen Wochen und einer mehr: `7 * (t / 7) ≤ 7 * w < 7 * (t / 7) + 7`, und `w = t / 7` genau bei vollen Wochen. -/
+/-- **Allgemein:** Die angefangenen Wochen liegen zwischen den vollen Wochen und einer mehr (`t / 7 ≤ w ≤ t / 7 + 1`), und `w = t / 7` genau bei vollen Wochen (`t % 7 = 0`). -/
 theorem angefangeneWochen_grenzen (t : Nat) :
     t / 7 ≤ angefangeneWochen t ∧ angefangeneWochen t ≤ t / 7 + 1 ∧
     (angefangeneWochen t = t / 7 ↔ t % 7 = 0) := by
@@ -280,12 +280,29 @@ theorem einkommensGrenze_rundung (e : Bool) (n : Nat) :
   unfold einkommensGrenze
   omega
 
-/-- **Allgemein:** Die Entgeltbedingung gilt genau bis 21 801 Cent im Monat (218,01 Euro); 218,02 Euro „erreichen“ die Grenze nicht mehr. -/
+/-- **Allgemein:** Ist die Einkommensbedingung erfüllt (`ei ≤ einkommensGrenze e n`), gilt die Rückerstattung genau dann, wenn das Monatsentgelt höchstens 21 801 Cent (218,01 Euro) beträgt; bei 218,02 Euro ist die Grenze erreicht, die Bedingung „nicht erreicht“ scheitert. -/
 theorem rueckerstattung_entgelt_gdw (en ei : Nat) (e : Bool) (n : Nat) (h : ei ≤ einkommensGrenze e n) :
     rueckerstattung en ei e n = true ↔ en ≤ 21801 := by
   unfold rueckerstattung entgeltGrenze
   simp [h]
   omega
+
+/-- **Allgemein:** Die Rückerstattung gilt genau dann, wenn das Entgelt höchstens 21 801 Cent beträgt und das Einkommen die Einkommensgrenze nicht übersteigt (Auflösung der Definition). -/
+theorem rueckerstattung_gdw (en ei : Nat) (e : Bool) (n : Nat) :
+    rueckerstattung en ei e n = true ↔ en ≤ 21801 ∧ ei ≤ einkommensGrenze e n := by
+  unfold rueckerstattung entgeltGrenze
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  omega
+
+/-- **Allgemein:** Die Abrundung der Einkommensgrenze ändert keine Entscheidung: für jedes Einkommen in ganzen Cent gilt die Einkommensbedingung genau dann,
+    wenn `100 * Einkommen ≤ Grundbetrag * (100 + Zuschläge)` (exakte Rechnung ohne Abrunden). -/
+theorem rueckerstattung_exakt (en ei : Nat) (e : Bool) (n : Nat) :
+    rueckerstattung en ei e n = true ↔
+      en ≤ 21801 ∧ 100 * ei ≤ einkommensGrenzeBasis * (100 + (if e = true then 20 else 0) + 10 * n) := by
+  rw [rueckerstattung_gdw]
+  unfold einkommensGrenze
+  rw [Nat.le_div_iff_mul_le (by decide)]
+  rw [Nat.mul_comm ei 100]
 
 /-- **Allgemein:** Bei erfüllter Entgeltbedingung gilt die Einkommensbedingung genau bis zur Einkommensgrenze (einschließlich). -/
 theorem rueckerstattung_einkommen_gdw (en ei : Nat) (e : Bool) (n : Nat) (h : en ≤ 21801) :
