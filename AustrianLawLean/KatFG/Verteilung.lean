@@ -3,7 +3,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 /-!
 # Katastrophenfonds: Aufteilung der Fondsmittel (§ 3 Z 1 bis 4 KatFG 1996) und Anerkennung von Schäden
 
-Fassung: RIS, geltende Fassung vom 13. Dezember 2026. Katastrophenfondsgesetz 1996 (Gesetzesnummer 10005030): § 1 (`NOR40154612`), § 2 (`NOR40154613`),
+Fassung: RIS, geltende Fassung vom 13. Dezember 2026. Katastrophenfondsgesetz 1996 (Gesetzesnummer 10005030): § 2 (`NOR40154613`),
 § 3 (`NOR40263050`), § 3a (`NOR40216918`), § 7 (`NOR40263052`).
 
 Zitate:
@@ -20,8 +20,8 @@ Zitate:
 * **§ 3 Z 3 KatFG (Einleitung und lit a, erster und zweiter Satz):** „im Jahr 2002: 4,02 vH und in den Jahren ab 2003: 4,21 vH a) zur Deckung außerordentlicher
   Erfordernisse, die einem Land durch finanzielle Hilfe zur Beseitigung außergewöhnlicher Schäden gemäß Z 1 im Vermögen physischer und juristischer Personen mit Ausnahme
   der Gebietskörperschaften entstehen. Hagel- und Frostschäden an landwirtschaftlichen Kulturen und Schäden an landwirtschaftlichen Kulturen infolge ungünstiger
-  Witterungsverhältnisse, das sind Dürre, Stürme sowie starke oder anhaltende Regenfälle, sind nicht anzuerkennen, soweit sie versicherbar gewesen sind.“ Dritter bis
-  fünfter Satz: „Das Land hat auch zur Frage der Versicherbarkeit Stellung zu nehmen. Die Fondsmittel dürfen im einzelnen Schadensfall 60 vH der Beihilfe des Landes nicht
+  Witterungsverhältnisse, das sind Dürre, Stürme sowie starke oder anhaltende Regenfälle, sind nicht anzuerkennen, soweit sie versicherbar gewesen sind.“ Dritter und
+  vierter Satz: „Das Land hat auch zur Frage der Versicherbarkeit Stellung zu nehmen. Die Fondsmittel dürfen im einzelnen Schadensfall 60 vH der Beihilfe des Landes nicht
   übersteigen.“
 * **§ 3 Z 4 KatFG (Einleitung):** „im Jahr 2002: 73,36 vH in den Jahren 2003 und 2004: 73,67 vH und in den Jahren ab 2005: 73,27 vH a) zur Beseitigung und zur Vorbeugung
   von Hochwasser- und Lawinenschäden, zur Finanzierung von passiven Hochwasserschutzmaßnahmen im Sinne des Wasserbautenförderungsgesetzes 1985, BGBl. Nr. 148/1985; […]“
@@ -56,16 +56,17 @@ Abfragen `ris.py judikatur "KatFG 1996" --gericht Vwgh --text` (5 Treffer, alle 
 * **Lesart 2 (Mittel unter dem Vorwegabzug):** Der Einleitungssatz nimmt „10 Millionen Euro jährlich“ von den Mitteln aus. Reichen die Mittel eines Jahres dafür nicht, sagt der Wortlaut nichts; das Modell setzt
   die Verteilungsbasis auf 0 (`basis_null_wenn_unter_abzug`).
 * **Lesart 3 (Frost, Dürre, Sturm, Regen):** § 3 Z 1 nennt Frost, Dürre und starke Regenfälle nicht in der Liste der Ursachen; § 3 Z 3 lit a verweist für die „außergewöhnlichen Schäden“ auf Z 1, nennt diese
-  Ursachen aber im Satz über die Versicherbarkeit. Ob sie dem Grunde nach unter Z 1 fallen, entscheidet das Modell nicht (`Anerkennung.offen`). Steht Versicherbarkeit fest, ist der Schaden in jedem Fall nicht
+  Ursachen aber im Satz über die Versicherbarkeit. Ob sie dem Grunde nach unter Z 1 fallen, entscheidet das Modell nicht (`Anerkennung.offen`). Steht bei einem Schaden an landwirtschaftlichen Kulturen mit einer dieser Ursachen die Versicherbarkeit fest, ist er in jedem Fall nicht
   anzuerkennen (`versicherbar_schlaegt_offen`).
+* **Lesart 4 (Orkan):** Die Liste in Z 1 nennt „Orkan“, der Versicherbarkeitssatz „Stürme“. Das Modell zählt den Orkan als Sturm (`inVersicherbarkeitsSatz`).
 
 ## Befunde
 
 * **Die Anteile ergeben in jedem Jahr ab 2002 genau 100 vH (`anteile_summe`):** 2002: 14,51 + 8,11 + 4,02 + 73,36; 2003 und 2004: 13,63 + 8,49 + 4,21 + 73,67; ab 2005: 13,63 + 8,89 + 4,21 + 73,27 (Z 1 mit Bund, Ländern und Gemeinden zusammengezählt).
   Das Gesetz nennt die Summe nirgends; es ist eine Eigenschaft der gezählten Zahlen.
-* **Bei Verteilung gehen höchstens 5 Cent verloren und nie mehr als verteilt wird (`teile_summe_grenzen`),** und der Vorwegabzug ändert den Anteil des einzelnen Zwecks nicht, nur die Basis (`basis_abzug_2022`).
+* **Es wird nie mehr verteilt als die Basis, und höchstens 5 Cent bleiben übrig (`teile_summe_grenzen`),** und der Vorwegabzug ändert den Anteil des einzelnen Zwecks nicht, nur die Basis (`basis_abzug_2022`).
 * **Der Bundeszuschuss zu einer Landesbeihilfe liegt genau bei 60 vH (`zuschuss_grenze_scharf`):** 60 000 Cent bei 100 000 Cent Beihilfe sind zulässig, 60 001 nicht.
-* **Versicherbare Hagel- und Frostschäden sind nicht anzuerkennen, auch wenn die Ursache in der Liste des Z 1 steht (`hagel_versicherbar_nein_anerkennen`):** Der Wortlaut der Klausel hängt an „soweit versicherbar“, einer Tatsache,
+* **Versicherbare Hagel- und Frostschäden sind nicht anzuerkennen, auch wenn die Ursache in der Liste des Z 1 steht (`hagel_versicherbar_nein_anerkennbar`, nur bei Schäden an landwirtschaftlichen Kulturen und festgestellter Versicherbarkeit):** Der Wortlaut der Klausel hängt an „soweit versicherbar“, einer Tatsache,
   zu der das Land Stellung nimmt; das Modell führt sie als `Wertung`.
 
 ## Nicht modelliert
@@ -280,9 +281,9 @@ def inListeZ1 : Ursache → Bool
   | .hochwasser | .erdrutsch | .bodenbewegung | .vermurung | .lawine | .erdbeben | .schneedruck | .orkan | .bergsturz | .hagel => true
   | _ => false
 
-/-- Die Ursache ist eine der im Satz über die Versicherbarkeit genannten (**§ 3 Z 3 lit a, zweiter Satz**): Hagel, Frost, Dürre, Stürme, starke oder anhaltende Regenfälle. -/
+/-- Die Ursache ist eine der im Satz über die Versicherbarkeit genannten (**§ 3 Z 3 lit a, zweiter Satz**): Hagel, Frost, Dürre, Stürme, starke oder anhaltende Regenfälle. Lesart 4: Ein Orkan zählt als Sturm. -/
 def inVersicherbarkeitsSatz : Ursache → Bool
-  | .hagel | .frost | .duerre | .sturm | .starkregen => true
+  | .hagel | .frost | .duerre | .sturm | .orkan | .starkregen => true
   | _ => false
 
 /-- Das Ergebnis der Prüfung, ob ein Schaden im Vermögen Privater dem Grunde nach unter § 3 Z 3 lit a fällt. Es sagt nichts über einen Anspruch des Geschädigten (VwGH 2006/17/0381). -/
@@ -333,7 +334,7 @@ theorem nicht_aussergewoehnlich_schlaegt_offen (u : Ursache) (h : inListeZ1 u = 
     anerkennung u true .offen .nein = .nichtAnzuerkennen := by
   cases u <;> simp_all [anerkennung, inListeZ1, inVersicherbarkeitsSatz]
 
-/-- **Beispiele (jeder Ausgang):** Hagelschaden an Kulturen, nicht versicherbar und außergewöhnlich: anerkennbar (`hagel_versicherbar_nein_anerkennbar`); versicherbar: nicht anzuerkennen;
+/-- **Beispiele (jeder Ausgang, auch Orkan als Sturm nach Lesart 4):** Hagelschaden an Kulturen, nicht versicherbar und außergewöhnlich: anerkennbar (`hagel_versicherbar_nein_anerkennbar`); versicherbar: nicht anzuerkennen;
     Versicherbarkeit nicht geklärt: offen; Hochwasser im Haus (keine Kultur): anerkennbar, auch wenn „versicherbar“ gelten würde; Ursache `sonstige`: nicht genannt; Frost ohne Versicherbarkeit: offen (Lesart 3). -/
 theorem hagel_versicherbar_nein_anerkennbar :
     anerkennung .hagel true .nein .ja = .anerkennbar ∧
@@ -343,6 +344,7 @@ theorem hagel_versicherbar_nein_anerkennbar :
     anerkennung .sonstige false .nein .ja = .ursacheNichtGenannt ∧
     anerkennung .frost true .nein .ja = .offen ∧
     anerkennung .frost true .ja .ja = .nichtAnzuerkennen ∧
-    anerkennung .hochwasser false .nein .offen = .offen := by decide
+    anerkennung .hochwasser false .nein .offen = .offen ∧
+    anerkennung .orkan true .ja .ja = .nichtAnzuerkennen ∧ anerkennung .orkan true .nein .ja = .anerkennbar := by decide
 
 end AustrianLawLean.KatFG.Verteilung

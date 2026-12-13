@@ -35,7 +35,7 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 
 * **Lesart 1 (Hälfte):** Die Fondsmittel betragen „50 vH der Bemessungsgrundlagen“. Das Modell rundet die Hälfte auf volle Cent ab (`ersatz`).
 * **Lesart 2 (gleichmäßige Kürzung):** „Gleichmäßig zu kürzen“ lese das Modell als gleichen Prozentsatz für alle Länder (Ersatz mal Mittel durch Summe der Ersätze, abgerundet). Der Wortlaut nennt den Maßstab nicht (`gekuerzt`).
-* **Lesart 3 (Rücklage):** Die Zuführung ist die Summe aus dem Vorjahresstand und der Reserve des Jahres, der übersteigende Betrag geht an den Bundeshaushalt (§ 48 Abs 1 BHG 2013), nicht in die Rücklage (`ruecklageNach`, `ueberschuss`). Die gesondert geführte Rücklage nach § 5a Abs 5 ist nicht modelliert.
+* **Lesart 3 (Rücklage):** Die Zuführung ist die Summe aus dem Vorjahresstand und der Reserve des Jahres, der übersteigende Betrag ist nach § 48 Abs 1 BHG 2013 zu verwenden (Inhalt dort nicht gelesen), er bleibt nicht in der Rücklage (`ruecklageNach`, `ueberschuss`). Die gesondert geführte Rücklage nach § 5a Abs 5 ist nicht modelliert.
 * **Lesart 4 (Sockel pro Schadensjahr):** Der Sockelbetrag bezieht sich nach dem Wortlaut auf die Ausgaben für die Schäden „eines Jahres“; das Modell rechnet pro Land und Schadensjahr getrennt (Eingabe `ausgaben`).
 
 ## Befunde
@@ -49,9 +49,10 @@ Der Rechtssatz VwGH 2006/17/0381 (`ECLI:AT:VWGH:2007:2006170381.X01`), das KatFG
 
 ## Nicht modelliert
 
+* Der Zeitbezug: Nach § 7 Abs 2g treten der Einleitungssatz des § 3, § 3 Z 1 letzter Satz und § 5a erst am 1. Jänner 2008 in Kraft, § 5a Abs 1 sagt „Ab dem Jahr 2008“, § 5b „Ab dem Jahr 2022“; `fondsquelle` und `zuschussVolkszahl` haben kein Jahr als Eingabe und gelten für die Fassung ab 2022. Ebenso § 5 Abs 2a (Erhöhung der Rücklagengrenze für 2004).
 * Die Vorschüsse (§ 4), die Rücklage nach § 5a Abs 5 und der Vortrag der nicht berücksichtigten Bemessungsgrundlagen auf den nächsten Zahlungstermin (§ 5a Abs 4): Das Modell gibt den gekürzten Ersatz und sonst nichts aus.
 * Was ein „außergewöhnlicher Schaden“ an einer Straße ist, wann eine Straße „vom Bund an die Länder übertragen“ ist und die Abwicklung durch den Bundesminister für Finanzen (Anmeldefristen, Zahlungstermine).
-* Die Voraussetzung des § 5b Abs 3 (Nachweis, dass die Feuerschutzsteuer „vorwiegend für Zwecke der Feuerwehren“ verwendet wird): „vorwiegend“ ist eine Wertung (hier ein Parameter `nachweis`).
+* Die Voraussetzung des § 5b Abs 3 (Nachweis, dass die Erträge aus der Feuerschutzsteuer „vorwiegend für Zwecke der Feuerwehren“ verwendet werden): Der Parameter `nachweis` fasst Tatfrage (Nachweis erbracht) und Wertung („vorwiegend“) in einer `Wertung` zusammen; `nein` kann beides bedeuten.
 * Die Verwendung der Rücklage nach § 5 Abs 2 bis 4 und die Aufstockung nach § 5 Abs 2b.
 
 Keine Rechtsauskunft. Siehe README.
@@ -159,7 +160,7 @@ theorem gekuerzt_mono {e e' : Nat} (summe mittel : Nat) (h : e ≤ e') : gekuerz
   · simp only [h1, ite_false]
     exact Nat.div_le_div_right (Nat.mul_le_mul_right _ h)
 
-/-- **Beispiel (Rechnung):** Ersätze von 6 Millionen und 6 Millionen Euro (zusammen 12 Millionen) bei 10 Millionen Euro Mitteln werden auf je 5 Millionen Euro gekürzt (600 000 000 Cent auf 500 000 000 Cent). -/
+/-- **Beispiel (Rechnung):** Ersätze von 6 Millionen und 6 Millionen Euro (zusammen 12 Millionen) bei 10 Millionen Euro Mitteln werden auf je 5 Millionen Euro gekürzt (600 000 000 Cent auf 500 000 000 Cent); reichen die Mittel genau (Summe gleich Mittel), bleibt der Ersatz ungekürzt. -/
 theorem beispiel_kuerzung :
     gekuerzt 600000000 1200000000 1000000000 = 500000000 ∧ gekuerzt 600000000 1000000000 1000000000 = 600000000 := by decide
 
@@ -169,7 +170,7 @@ theorem beispiel_kuerzung :
 inductive Fondsquelle where
   /-- Die Straße wurde seit 1. April 2002 an das Land übertragen und der Schaden ist ab 1. Jänner 2005 entstanden: nur nach § 5a. -/
   | nurParagraph5a
-  /-- Die Straße wurde seit 1. April 2002 übertragen, der Schaden ist vor 2005 entstanden: keine Fondsmittel. -/
+  /-- Die Straße wurde seit 1. April 2002 übertragen, der Schaden ist vor 2005 entstanden: keine Fondsmittel (Fassung ab 2008, siehe „Nicht modelliert“). -/
   | keineFondsmittel
   /-- Die Straße wurde nicht seit 1. April 2002 übertragen: § 5a gilt nicht; § 3 Z 1 gilt nach seinen Voraussetzungen. -/
   | nachZ1
@@ -221,6 +222,7 @@ theorem ruecklage_grenze_scharf :
 /-- Der Zuschuss eines Landes in Cent: „Zuschuss in Höhe von 20 Millionen Euro“, den Ländern „nach der Volkszahl“ zur Verfügung zu stellen (**§ 5b Abs 1 und 2 KatFG**), also 2 000 000 000 Cent mal Volkszahl des Landes durch Summe
     der Volkszahlen (abgerundet). Die Voraussetzung nach § 5b Abs 3 („vorwiegend für Zwecke der Feuerwehren“) ist eine Wertung und gesondert (`zuschussMitNachweis`). -/
 def zuschussVolkszahl (volkszahl summe : Nat) : Nat := 2000000000 * volkszahl / summe
+-- Bei `summe = 0` liefert die Nat-Division 0; das ist kein gesetzlicher Fall (Summe der Volkszahlen ist positiv).
 
 /-- Das Ergebnis mit der Voraussetzung des § 5b Abs 3: Fehlt der Nachweis feststehend, gibt es nichts; ist er offen, nichts Festes (`none`). -/
 def zuschussMitNachweis (nachweis : Wertung) (volkszahl summe : Nat) : Option Nat :=
