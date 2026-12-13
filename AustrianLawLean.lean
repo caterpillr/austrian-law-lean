@@ -1465,3 +1465,7 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Fragen.Studentenheim
+import AustrianLawLean.StudHG.Heimbetrieb
+import AustrianLawLean.StudHG.Verlaengerung
+import AustrianLawLean.StudHG.Vertrag
