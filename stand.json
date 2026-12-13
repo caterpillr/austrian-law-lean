@@ -13507,7 +13507,8 @@
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/KSchG/Reihenfolge.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
-        "AustrianLawLean/KSchG/RuecktrittAblauf.lean"
+        "AustrianLawLean/KSchG/RuecktrittAblauf.lean",
+        "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     },
     {
@@ -50208,8 +50209,9 @@
       "nummer": "1",
       "dokumentnummer": "NOR40126614",
       "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
+        "AustrianLawLean/Faelle/Timesharing.lean",
+        "AustrianLawLean/TNG/Abgrenzung.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -51947,6 +51949,36 @@
       "dateien": [
         "AustrianLawLean/AStG/Informationspflicht.lean",
         "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279239",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40279250",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40126617",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
       ]
     }
   ],
