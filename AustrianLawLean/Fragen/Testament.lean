@@ -90,7 +90,7 @@ theorem frage_kleiner_nachlass :
 open ABGB.TestamentWiderruf in
 /-- **Frage:** Ich habe mein Testament in zwei gleichlautenden Ausfertigungen errichtet und eine davon
     zerrissen. Habe ich es damit widerrufen?
-    **Antwort:** Offen, im Zweifel nein. Von mehreren gleichlautenden Urkunden genügt die Zerstörung
+    **Antwort:** Im Zweifel nein (Regelfall des Modells). Von mehreren gleichlautenden Urkunden genügt die Zerstörung
     einer im Zweifel nicht für einen Widerruf (§ 721 Satz 2 ABGB); das Modell nimmt den Regelfall an
     („im Zweifel“ ist kein Parameter) und nimmt an, dass der Verfügende testierfähig ist (§ 718).
     Hat er die einzige Urkunde selbst zerrissen, ist es widerrufen. -/
@@ -103,8 +103,9 @@ open ABGB.TestamentWiderruf in
 /-- **Frage:** Ich habe ein Testament errichtet und später ein zweites, das ich wieder zerrissen habe.
     Gilt wieder das erste, das schriftlich und unversehrt im Schrank liegt?
     **Antwort:** Ja, im Zweifel lebt die frühere Verfügung wieder auf (§ 723 ABGB), wenn der Widerruf des
-    zweiten wirksam war, also der Verfügende testierfähig war. Eine frühere bloß mündliche Verfügung
-    lebte nicht wieder auf, außer sie war mündlich notariell. -/
+    zweiten wirksam war; Annahme des Modells (Verknüpfung mit § 718, nicht im Wortlaut des § 723): Der
+    Verfügende war testierfähig. Eine frühere bloß mündliche Verfügung lebt nicht wieder auf, außer sie
+    war mündlich notariell (§ 723 Satz 2; nur der erste Teil ist hier bewiesen). -/
 theorem frage_zweites_testament_zerrissen :
     widerruft true (.zerstoerung { durchVerfuegenden := true }) = true ∧
     fruehereLebtAuf true false false = true ∧
