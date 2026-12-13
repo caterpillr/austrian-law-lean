@@ -1469,3 +1469,5 @@ import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.FSGGV.SehenAllgemein
+import AustrianLawLean.Fragen.HundefuehrenNoe
+import AustrianLawLean.NOeHHG.FuehrenAllaussagen
