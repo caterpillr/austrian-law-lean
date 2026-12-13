@@ -1459,3 +1459,8 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.FSVG.Beitrag
+import AustrianLawLean.FSVG.Einkauf
+import AustrianLawLean.FSVG.Pflichtversicherung
+import AustrianLawLean.Faelle.Wahlarztpraxis
+import AustrianLawLean.Fragen.Freiberufler

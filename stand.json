@@ -51410,6 +51410,101 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40254613",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40146605",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR12098441",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40146606",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12098443",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40060190",
+      "bekannt": [
+        "NOR40280819"
+      ],
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40210494",
+      "dateien": [
+        "AustrianLawLean/FSVG/Einkauf.lean"
+      ]
+    },
+    {
+      "kurz": "GSVG",
+      "gesetzesnummer": "10008422",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40248159",
+      "notiz": "nur Abs 9 Satz 1 zitiert",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
+    },
+    {
+      "kurz": "FSVG",
+      "gesetzesnummer": "10008423",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40280820",
+      "notiz": "Schlussbestimmung: § 8 letzter Satz ab 1. Jänner 2027",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63125,6 +63220,22 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSVG §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSVG/Pflichtversicherung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FSVG §7",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FSVG/Beitrag.lean"
       ]
     }
   ],
