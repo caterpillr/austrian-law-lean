@@ -8868,6 +8868,7 @@
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AuslBG/Punkte.lean",
         "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
@@ -19214,6 +19215,7 @@
       "dokumentnummer": "NOR40269464",
       "dateien": [
         "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean",
         "AustrianLawLean/Fragen/Krankenversicherung.lean"
       ],
@@ -19227,6 +19229,7 @@
       "dokumentnummer": "NOR40269470",
       "dateien": [
         "AustrianLawLean/ASVG/Rezeptgebuehr.lean",
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/Faelle/Krankengeldbezug.lean"
       ],
       "notiz": "Abs 3: Rezeptgebühr 2026 nicht zu vervielfachen"
@@ -24409,6 +24412,7 @@
       "nummer": "108a",
       "dokumentnummer": "NOR40114513",
       "dateien": [
+        "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
         "AustrianLawLean/GSVG/Beitragsgrundlage.lean"
       ],
