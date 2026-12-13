@@ -12,9 +12,9 @@ Hier stehen dieselben Grenzen als Aussagen **für jedes Monatsentgelt und jeden 
 
 * **Z 1 und Z 2 genau an der Grenze** (`einstellung_z1_gdw`, `einstellung_z2_gdw`, `aufstieg_z1_gdw`, `aufstieg_z2_gdw`): Der Betrag ist im Rahmen genau dann, wenn er mindestens zwei Monatsentgelte (drei Monatsdifferenzen) bzw. höchstens 500 Euro beträgt; „nicht im Rahmen“ genau darunter bzw. darüber.
 * **Z 1 geht vor** (`einstellung_z1_vor`, `aufstieg_z1_vor`): Hätte die Person die Stelle erhalten, ist der Rahmen unabhängig davon, ob der Arbeitgeber die Z 2 nachweist.
-* **Wo Z 1 und Z 2 sich nicht überschneiden** (`z1_z2_ueberschneiden_gdw`, `z1_z2_aufstieg_ueberschneiden_gdw`): Ein Betrag, der zugleich die Z 1 erfüllt und die Z 2 nicht überschreitet, existiert genau bis zu einem Monatsentgelt von 250 Euro (Einstellung) bzw. einer Monatsdifferenz von 166,66 Euro (Aufstieg). Das ist eine Rechnung des Modells; das Gesetz sagt nichts über das Verhältnis beider Ziffern.
-* **Belästigung** (`belaestigung_entschaedigung_im_rahmen`, `belaestigung_monoton`, `belaestigung_gdw_angemessen`): Die Rechnung `entschaedigungBelaestigung` liegt immer im Rahmen `belaestigung .ja`, wächst mit dem angemessenen Betrag und ist genau ab 1 000 Euro gleich dem angemessenen Betrag.
-* **Offen und Schnittstelle** (`einstellung_offen_gdw`, `einstellung_monoton`, `beweislast_monoton`, `beweislast_exakt`): `einstellung`, `aufstieg` und `beweislast` verfeinern monoton; der Offen-Ausgang ist bei `einstellung` und `beweislast` genau (`Grundlagen.WertungSchnittstelle`).
+* **Wo Z 1 und Z 2 sich nicht überschneiden** (`z1_z2_ueberschneiden_gdw`, `z1_z2_aufstieg_ueberschneiden_gdw`): Ein Betrag, der zugleich die Z 1 erfüllt und die Z 2 nicht überschreitet, existiert genau bis zu einem Monatsentgelt von 250 Euro (Einstellung) bzw. einer Monatsdifferenz von 166,66 Euro in ganzen Cent (Aufstieg; genau 500/3 Euro, bei ganzen Cent also 16 666). Das ist eine Rechnung des Modells; das Gesetz sagt nichts über das Verhältnis beider Ziffern.
+* **Belästigung** (`belaestigung_entschaedigung_im_rahmen`, `belaestigung_monoton`, `belaestigung_gdw_angemessen`): Die Rechnung `entschaedigungBelaestigung` liegt immer im Rahmen `belaestigung .ja`, sinkt nie, wenn der angemessene Betrag steigt (unter 1 000 Euro bleibt sie gleich), und ist genau ab 1 000 Euro gleich dem angemessenen Betrag.
+* **Offen und Schnittstelle** (`einstellung_offen_gdw`, `einstellung_monoton`, `beweislast_monoton`, `beweislast_exakt`): `einstellung`, `aufstieg` und `beweislast` verfeinern monoton; der Offen-Ausgang ist bei `einstellung`, `aufstieg` und `beweislast` exakt (`einstellung_exakt`, `aufstieg_exakt`, `beweislast_exakt`; `Grundlagen.WertungSchnittstelle`).
 * **Beweislast** (`beweislast_festgestellt_gdw`, `beweislast_nichtFestgestellt_gdw`): festgestellt genau dann, wenn glaubhaft gemacht und der Gegenbeweis gescheitert; nicht festgestellt genau dann, wenn nicht glaubhaft gemacht oder der Gegenbeweis gelungen.
 
 ## Befund
@@ -38,13 +38,13 @@ open Grundlagen.WertungSchnittstelle
 
 /-! ## Der Rahmen und der Betrag -/
 
-/-- Der Betrag ist beim Rahmen „mindestens `m`“ im Rahmen genau dann, wenn er mindestens `m` ist, und nicht im Rahmen genau dann, wenn er darunter liegt (§ 12 Abs 1 Z 1, Abs 5 Z 1, Abs 11). -/
+/-- Hilfssatz (ausgewiesen: entfaltet `imRahmen`). Der Betrag ist beim Rahmen „mindestens `m`“ im Rahmen genau dann, wenn er mindestens `m` ist, und nicht im Rahmen genau dann, wenn er darunter liegt (§ 12 Abs 1 Z 1, Abs 5 Z 1, Abs 11). -/
 theorem imRahmen_mindestens (m b : Nat) :
     (imRahmen (.mindestens m) b = .ja ↔ m ≤ b) ∧ (imRahmen (.mindestens m) b = .nein ↔ b < m) := by
   unfold imRahmen
   by_cases h : m ≤ b <;> simp [h, Wertung.ofBool] <;> omega
 
-/-- Der Betrag ist beim Rahmen „höchstens `h`“ im Rahmen genau dann, wenn er höchstens `h` ist, und nicht im Rahmen genau dann, wenn er darüber liegt (§ 12 Abs 1 Z 2, Abs 5 Z 2). -/
+/-- Hilfssatz (ausgewiesen: entfaltet `imRahmen`). Der Betrag ist beim Rahmen „höchstens `h`“ im Rahmen genau dann, wenn er höchstens `h` ist, und nicht im Rahmen genau dann, wenn er darüber liegt (§ 12 Abs 1 Z 2, Abs 5 Z 2). -/
 theorem imRahmen_hoechstens (h b : Nat) :
     (imRahmen (.hoechstens h) b = .ja ↔ b ≤ h) ∧ (imRahmen (.hoechstens h) b = .nein ↔ h < b) := by
   unfold imRahmen
@@ -56,7 +56,7 @@ theorem einstellung_z1_gdw (nur : Wertung) (me b : Nat) :
     (imRahmen (einstellung .ja nur me) b = .ja ↔ 2 * me ≤ b) ∧ (imRahmen (einstellung .ja nur me) b = .nein ↔ b < 2 * me) := by
   cases nur <;> exact imRahmen_mindestens (2 * me) b
 
-/-- Z 1 geht vor: Der Rahmen bei „Stelle erhalten“ hängt nicht vom Nachweis der Z 2 ab. -/
+/-- Ausgewiesen (entfaltet die Reihenfolge der Fälle in `einstellung`, Modellkonvention: Z 1 geht vor, siehe `GlBG.Rechtsfolgen`). Der Rahmen bei „Stelle erhalten“ hängt nicht vom Nachweis der Z 2 ab. -/
 theorem einstellung_z1_vor (n n' : Wertung) (me : Nat) : einstellung .ja n me = einstellung .ja n' me := by
   cases n <;> cases n' <;> rfl
 
@@ -71,7 +71,7 @@ theorem aufstieg_z1_gdw (nur : Wertung) (d b : Nat) :
     (imRahmen (aufstieg .ja nur d) b = .ja ↔ 3 * d ≤ b) ∧ (imRahmen (aufstieg .ja nur d) b = .nein ↔ b < 3 * d) := by
   cases nur <;> exact imRahmen_mindestens (3 * d) b
 
-/-- Z 1 geht vor (§ 12 Abs 5): Der Rahmen bei „wäre aufgestiegen“ hängt nicht vom Nachweis der Z 2 ab. -/
+/-- Ausgewiesen (entfaltet die Reihenfolge der Fälle in `aufstieg`, Modellkonvention). Der Rahmen bei „wäre aufgestiegen“ hängt nicht vom Nachweis der Z 2 ab. -/
 theorem aufstieg_z1_vor (n n' : Wertung) (d : Nat) : aufstieg .ja n d = aufstieg .ja n' d := by
   cases n <;> cases n' <;> rfl
 
@@ -92,7 +92,7 @@ theorem z1_z2_ueberschneiden_gdw (me : Nat) :
   · intro h
     exact ⟨2 * me, (einstellung_z1_gdw .nein me _).1.2 (Nat.le_refl _), (einstellung_z2_gdw me _).1.2 (by omega)⟩
 
-/-- Beim Aufstieg überschneiden sich Z 1 und Z 2 genau bis zu einer Monatsdifferenz von 166,66 Euro (16 666 Cent); ab 166,67 Euro (drei Monate: 500,01 Euro) nicht mehr. -/
+/-- Beim Aufstieg überschneiden sich Z 1 und Z 2 genau bis zu einer Monatsdifferenz von 16 666 Cent (in ganzen Cent; exakt wäre die Grenze 500/3 = 166,666… Euro); ab 166,67 Euro (drei Monate: 500,01 Euro) nicht mehr. -/
 theorem z1_z2_aufstieg_ueberschneiden_gdw (d : Nat) :
     (∃ b, imRahmen (aufstieg .ja .nein d) b = .ja ∧ imRahmen (aufstieg .nein .ja d) b = .ja) ↔ d ≤ 16666 := by
   constructor
@@ -135,7 +135,7 @@ theorem belaestigung_gdw_angemessen (a : Nat) :
   unfold entschaedigungBelaestigung
   constructor <;> omega
 
-/-- Besteht der Nachteil nur in einer Vermögenseinbuße, nennt das Gesetz keinen Mindestbetrag: kein Betrag ist „im Rahmen“ oder „außerhalb“, die Antwort ist `offen` (nicht `nein`). -/
+/-- Ausgewiesen (entfaltet `belaestigung` und `imRahmen`). Besteht der Nachteil nur in einer Vermögenseinbuße, nennt das Gesetz keinen Mindestbetrag: kein Betrag ist „im Rahmen“ oder „außerhalb“, die Antwort ist `offen` (nicht `nein`). -/
 theorem belaestigung_nur_vermoegen_offen (b : Nat) : imRahmen (belaestigung .nein) b = .offen := rfl
 
 /-- Beispiel zu `belaestigung_gdw_angemessen`: Bei 999,99 Euro angemessen sind es 1 000 Euro, bei 1 000,00 und 1 500,00 Euro bleibt es beim angemessenen Betrag. -/
@@ -173,6 +173,33 @@ theorem aufstieg_monoton (d : Nat) :
   change Wertung.Verfeinert n n' at hn
   show _ = Rahmen.offen ∨ _ = _
   cases h <;> cases h' <;> cases n <;> cases n' <;> simp_all [Wertung.Verfeinert, aufstieg]
+
+
+/-- **Exaktheit von `einstellung`:** Ist der Rahmen offen, gibt es zwei Verfeinerungen mit entschiedenen, verschiedenen Rahmen. -/
+theorem einstellung_exakt (me : Nat) :
+    Exakt (fun p : Wertung × Wertung => einstellung p.1 p.2 me) := by
+  rintro ⟨h, n⟩ ho
+  have hf : einstellung h n me = .offen := Decidable.of_not_not ho
+  rw [einstellung_offen_gdw] at hf
+  cases h <;> cases n <;> simp at hf <;>
+    first
+    | (refine ⟨(Wertung.ja, Wertung.ja), (Wertung.nein, Wertung.ja), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, einstellung]; done)
+    | (refine ⟨(Wertung.ja, Wertung.nein), (Wertung.nein, Wertung.nein), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, einstellung]; done)
+    | (refine ⟨(Wertung.ja, Wertung.nein), (Wertung.nein, Wertung.ja), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, einstellung]; done)
+    | (refine ⟨(Wertung.nein, Wertung.ja), (Wertung.nein, Wertung.nein), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, einstellung]; done)
+
+/-- **Exaktheit von `aufstieg`:** Ist der Rahmen offen, gibt es zwei Verfeinerungen mit entschiedenen, verschiedenen Rahmen. -/
+theorem aufstieg_exakt (d : Nat) :
+    Exakt (fun p : Wertung × Wertung => aufstieg p.1 p.2 d) := by
+  rintro ⟨h, n⟩ ho
+  have hf : aufstieg h n d = .offen := Decidable.of_not_not ho
+  rw [aufstieg_offen_gdw] at hf
+  cases h <;> cases n <;> simp at hf <;>
+    first
+    | (refine ⟨(Wertung.ja, Wertung.ja), (Wertung.nein, Wertung.ja), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, aufstieg]; done)
+    | (refine ⟨(Wertung.ja, Wertung.nein), (Wertung.nein, Wertung.nein), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, aufstieg]; done)
+    | (refine ⟨(Wertung.ja, Wertung.nein), (Wertung.nein, Wertung.ja), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, aufstieg]; done)
+    | (refine ⟨(Wertung.nein, Wertung.ja), (Wertung.nein, Wertung.nein), ?_, ?_, ?_, ?_, ?_⟩ <;> simp [Verfeinerbar.Verfeinert, Verfeinerbar.Entschieden, Wertung.Verfeinert, aufstieg]; done)
 
 /-! ## Beweislast (§ 12 Abs 12 Satz 1 und 2) -/
 
