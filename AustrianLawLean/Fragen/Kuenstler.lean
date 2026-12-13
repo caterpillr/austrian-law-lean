@@ -41,9 +41,9 @@ open KSVFG.Anspruch in
     6 613,20 Euro, aber nichts mit dem Schreiben selbst. Genügt das für die Mindesteinkünfte?
     **Antwort:** Nein: Einnahmen aus selbständigen künstlerischen Nebentätigkeiten zählen nur bis zur Hälfte der Untergrenze
     (3 306,60 Euro, § 17 Abs 5 Z 3 K-SVFG); allein erreichen sie die Untergrenze eines vollen Kalenderjahres nie. -/
-theorem frage_nebentaetigkeit :
+theorem frage_nebentaetigkeit (n : Nat) :
     untergrenzeErreicht geringfuegigkeit2026
-      { beispiel with kuenstlerisch := 0, nebentaetigkeit := 5000000 } = false :=
+      { beispiel with kuenstlerisch := 0, nebentaetigkeit := n } = false :=
   nebentaetigkeit_allein_reicht_nie _ (by decide) _ rfl rfl rfl rfl
 
 /-! ## Höhe und Rückzahlung -/
