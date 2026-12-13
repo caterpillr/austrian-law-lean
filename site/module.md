@@ -1118,6 +1118,12 @@
 | [`AStG/Verfahren.lean`](AustrianLawLean/AStG/Verfahren.lean) | §§ 6, 8, 12, 14, 18 AStG (keine Rechtsprechung im RIS) | `mitteilung_rechtzeitig_gdw`, `ergebnislage_offen_gdw`, `einreichfrist_ein_jahr_nie_abgelehnt` |
 | [`AStG/Informationspflicht.lean`](AustrianLawLean/AStG/Informationspflicht.lean) | §§ 19, 29 AStG (keine Rechtsprechung im RIS) | `verstoss_feststehend`, `verstoss_monoton`, `verstoss_offen_gdw` |
 | [`AStG/Beispielfall.lean`](AustrianLawLean/AStG/Beispielfall.lean) | Fiktiver Fall zu §§ 1, 4, 12, 14, 18, 19, 29 AStG | `fall_ergebnis` |
+| [`StmkLBG/Fristen.lean`](AustrianLawLean/StmkLBG/Fristen.lean) | § 23 StLBG (Steiermark), § 902 ABGB | `rechtzeitig_plusTage`, `erlaubt_fruehere_bestattung`, `ohne_schein_nie` |
+| [`StmkLBG/Angehoerige.lean`](AustrianLawLean/StmkLBG/Angehoerige.lean) | § 17 Abs 1 StLBG (Steiermark) | `ehegatte_vor_kindern`, `eltern_nur_ohne_vorrang`, `keiner_da_erdbestattung` |
+| [`OoeLBG/Fristen.lean`](AustrianLawLean/OoeLBG/Fristen.lean) | § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert` |
+| [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
+| [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_nur_ohne_angehoerige`, `niemand_da_gemeinde` |
+| [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |

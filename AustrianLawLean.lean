@@ -1524,3 +1524,10 @@ import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Zinsen
 import AustrianLawLean.Fragen.Bausparen
+import AustrianLawLean.BgldLBG.Fristen
+import AustrianLawLean.Fragen.BestattungLaender
+import AustrianLawLean.KtnBStG.Angehoerige
+import AustrianLawLean.KtnBStG.Fristen
+import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.StmkLBG.Angehoerige
+import AustrianLawLean.StmkLBG.Fristen

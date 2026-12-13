@@ -390,6 +390,7 @@
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
       ]
     },
@@ -51997,6 +51998,67 @@
       "dokumentnummer": "NOR40068129",
       "dateien": [
         "AustrianLawLean/BSpG/Sicherstellung.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40035726",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    },
+    {
+      "kurz": "StLBG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000024",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40000218",
+      "dateien": [
+        "AustrianLawLean/StmkLBG/Angehoerige.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    },
+    {
+      "kurz": "OoeLBG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "10000224",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LOO40024874",
+      "dateien": [
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    },
+    {
+      "kurz": "K-BStG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000046",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40017354",
+      "dateien": [
+        "AustrianLawLean/KtnBStG/Fristen.lean",
+        "AustrianLawLean/KtnBStG/Angehoerige.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
+      ]
+    },
+    {
+      "kurz": "BgldLBG",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001189",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40020402",
+      "dateien": [
+        "AustrianLawLean/BgldLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
     }
   ],
