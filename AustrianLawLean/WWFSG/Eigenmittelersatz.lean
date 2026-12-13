@@ -66,7 +66,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt (RIS): Suchwort „Eigenmittelersatzdarlehen“ bei der Justiz ein Rechtssatz (RS0114791, OGH 5 Ob 323/00m, zu § 17 Abs 4
 WGG und der Eigenmittelersatz-Verordnung, nicht zum WWFSG), beim VwGH ein Rechtssatz aus 1978 (zum Wohnbauförderungsgesetz
-1968), bei den Landesverwaltungsgerichten 16 Treffer (Entscheidungstexte; nicht gelesen); die Norm `Wohnbauförderungs- und
+1968), bei den Landesverwaltungsgerichten 16 Treffer (Wiener Landesverwaltungsgericht, 2014 bis 2023; Normenzeilen aller Treffer gesichtet, die Stellen
+zu § 17 Abs 3 und 4 in VGW-241/030/RP06/2053/2017 gelesen: Die Entscheidungen betreffen die Wohnbeihilfe und nehmen die
+angemessene Wohnnutzfläche des § 17 Abs 3 als Maßstab, auch unter Hinweis auf VwGH 2010/05/0069, nicht das Eigenmittelersatzdarlehen); die Norm `Wohnbauförderungs- und
 WohnhaussanierungsG Wr 1989 §17` ergab beim VwGH einen Rechtssatz (2001/05/1156, zur Wohnbeihilfe und ÖNORM B 1600), zu §§ 18
 und 19 keinen Treffer, bei der Justiz keinen. Zu den hier modellierten Regeln hat die Abfrage keinen Rechtssatz ergeben.
 
@@ -75,9 +77,10 @@ und 19 keinen Treffer, bei der Justiz keinen. Zu den hier modellierten Regeln ha
 * **Je größer die Wohnung über dem angemessenen Ausmaß, desto kleiner die Berechnungsgrundlage**
   (`berechnungsgrundlage_fallend`, `berechnungsgrundlage_le`): Sie ist nie größer als die Eigenmittel, bleibt bis zum angemessenen
   Ausmaß unverändert (`berechnungsgrundlage_angemessen`) und fällt darüber mit der tatsächlichen Fläche.
-* **Abgerundet auf den Cent** (`berechnungsgrundlage_untergrenze`): Das Gesetz nennt keine Rundung; das Modell rundet auf einen
+* **Abgerundet auf den Cent** (`berechnungsgrundlage_obergrenze`): Das Gesetz nennt keine Rundung; das Modell rundet auf einen
   ganzen Cent ab (Lesart) und beweist, dass das Ergebnis mal tatsächliche Fläche höchstens Eigenmittel mal angemessene Fläche ist.
-* **Angemessene Flächen** (`flaeche_beispiele`): 50, 70, 85, 100 m² für eine bis vier Personen, mit Jungfamilie je 15 m² mehr;
+* **Angemessene Flächen** (`flaeche_beispiele`): 50, 70, 85, 100 m² für eine bis vier Personen, mit Jungfamilie je 15 m² mehr (die Jungfamilie hat nach § 2 Z 12
+  mindestens zwei Personen; die Funktion prüft das nicht);
   die Fläche wächst mit der Haushaltsgröße (`flaeche_mono`).
 * **Offen bleibt offen, Feststehendes schlägt offen** (`faelligkeit_feststehend_schlaegt_offen`, `faelligkeit_mono`): Ist
   ein Fälligstellungsgrund der Tatsachen (Z 2 erste Alternative, Z 3, 5, 6) gegeben, ist das Darlehen fällig, auch wenn die Wertungen der Z 1, 2 und 4
@@ -94,7 +97,7 @@ Fertigstellungsanzeige liegt. Ob „Ende des 25. Jahres“ so zu lesen ist, ist 
 Eigenmittel und die Berechnungsgrundlage in Abs 4 sind Beträge in Cent, die Rundung ist abgerundet. (3) *Annahme:* Die
 Jungfamilie (§ 2 Z 12) ist eine Tatsache (Eingabe), nicht modelliert. (4) *Lesart:* In Abs 3 zählen die „erste im gemeinsamen
 Haushalt lebende Person“ und „jede weitere“ zusätzlich zur ersten Person (also 70 m² bei zwei Personen); eine Haushaltsgröße 0
-wird wie eine Person behandelt. (5) Die Zinsen nach Abs 3 stehen als Jahresbetrag (`jahreszinsen`); die Zählung der Tage
+wird wie eine Person behandelt. (5) Die Zinsen nach Abs 3 stehen als Jahresbetrag (`jahreszinsen`), abgerundet auf einen Cent; die Zählung der Tage
 innerhalb eines Jahres und die Zinseszinsen sind nicht modelliert.
 
 ## Nicht modelliert
@@ -107,6 +110,9 @@ innerhalb eines Jahres und die Zinseszinsen sind nicht modelliert.
 * Der Kündigungsgrund nach § 13 Abs 2 Z 1 und 3 im Einzelnen (Abs 1 Z 4; hier eine Wertung), die Wertung „zu Unrecht empfangen“ und
   „nicht im Sinne des § 11 Abs 1 Z 1 benützt“, Kündigung nach Zahlungsverzug (Abs 2) außer der Mindestfrist, Solidarhaftung
   (§ 17 Abs 5 Satz 1).
+* § 17 Abs 2 (Bedachtnahme auf das angemessene Ausmaß der Wohnnutzfläche bei der Bemessung): setzen Abs 3 und 4 um und sind dort modelliert; der
+  Absatz selbst hat keinen eigenen Inhalt. § 18 Abs 1 Satz 3 und 4 (Tilgung bis zum Laufzeitende, Vertragsklausel über frühere
+  Rückforderung): nicht modelliert; nur Satz 1, 2 und 5 (Prüfzeitpunkte).
 * Die Abtretung der Rückforderungsansprüche an das Land (§ 17 Abs 5 Satz 2) steht im Modul `WWFSG.Finanzierungsbeitrag`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -173,10 +179,10 @@ theorem voraussetzung_ausgaenge :
 def angemesseneFlaeche (n : Nat) (jungfamilie : Bool) : Nat :=
   (if n ≤ 1 then 50 else 70 + 15 * (n - 2)) + (if jungfamilie then 15 else 0)
 
-/-- § 17 Abs 3: 50, 70, 85, 100 m² für eine bis vier Personen, mit Jungfamilie 65, 85, 100, 115. -/
+/-- § 17 Abs 3: 50, 70, 85, 100 m² für eine bis vier Personen, mit Jungfamilie (mindestens zwei Personen, § 2 Z 12) 85, 100, 115. -/
 theorem flaeche_beispiele :
     angemesseneFlaeche 1 false = 50 ∧ angemesseneFlaeche 2 false = 70 ∧ angemesseneFlaeche 3 false = 85 ∧
-    angemesseneFlaeche 4 false = 100 ∧ angemesseneFlaeche 1 true = 65 ∧ angemesseneFlaeche 2 true = 85 ∧
+    angemesseneFlaeche 4 false = 100 ∧ angemesseneFlaeche 2 true = 85 ∧ angemesseneFlaeche 3 true = 100 ∧
     angemesseneFlaeche 4 true = 115 := by decide
 
 /-- **Satz (Fläche wächst mit der Haushaltsgröße):** Eine größere Haushaltsgröße hat nie ein niedrigeres angemessenes
@@ -205,9 +211,9 @@ theorem berechnungsgrundlage_le (e a t : Nat) : berechnungsgrundlage e a t ≤ e
       _ = e := Nat.mul_div_cancel _ (by omega)
   · exact Nat.le_refl _
 
-/-- **Satz (Untergrenze der Rundung):** Das abgerundete Ergebnis mal tatsächliche Fläche ist höchstens Eigenmittel mal angemessene
+/-- **Satz (Obergrenze durch die Rundung):** Das abgerundete Ergebnis mal tatsächliche Fläche ist höchstens Eigenmittel mal angemessene
     Fläche: Es wird nie mehr zugrunde gelegt, als das Verhältnis ergibt. -/
-theorem berechnungsgrundlage_untergrenze (e a t : Nat) (h : a < t) :
+theorem berechnungsgrundlage_obergrenze (e a t : Nat) (h : a < t) :
     berechnungsgrundlage e a t * t ≤ e * a := by
   unfold berechnungsgrundlage
   simp only [h, ite_true]
@@ -366,7 +372,7 @@ theorem faelligkeit_mono (l l' : Lage) (hr : l.keinRechtMehr = l'.keinRechtMehr)
     einen Cent (Lesart (5)). -/
 def jahreszinsen (aushaftend : Nat) : Nat := aushaftend * 4 / 100
 
-/-- **Satz (Zinsen, Beispiel):** Auf ein aushaftendes Darlehen von 4 000 Euro sind es 160 Euro im Jahr. -/
-theorem jahreszinsen_beispiel : jahreszinsen 400000 = 16000 := by decide
+/-- **Satz (Zinsen, Beispiel):** Auf ein aushaftendes Darlehen von 4 000 Euro sind es 160 Euro im Jahr; bei 1,01 Euro vier Cent (4,04 abgerundet). -/
+theorem jahreszinsen_beispiel : jahreszinsen 400000 = 16000 ∧ jahreszinsen 101 = 4 := by decide
 
 end AustrianLawLean.WWFSG.Eigenmittelersatz

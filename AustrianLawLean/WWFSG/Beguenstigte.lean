@@ -92,6 +92,8 @@ Das Haushaltseinkommen ist ein Betrag in Cent je Jahr.
   (Abs 1 letzter Satz: Erwerb des Verfügungsrechts, spätestens Bezug), Jungfamilien und Sonderregeln anderer Hauptstücke.
 * Die Wertung „dringendes Wohnbedürfnis“ und „erweisliche oder aus den Umständen hervorgehende Absicht“ (Abs 1 Z 1) ist ein
   Parameter vom Typ `Wertung`; ihr Inhalt ist nicht modelliert.
+* § 11 Abs 5 Satz 2 („Die Vergabe der bisherigen Wohnung erfolgt durch die Stadt Wien.“): Wer die bisherige Wohnung vergibt, ist keine Rechenregel
+  und nicht modelliert; `Zuweisung` bildet nur Satz 1 ab.
 * Die Rechtsfolgen einer Benützung durch nicht begünstigte Personen (§ 13 Abs 2 Z 1 und 3 WWFSG: Kündigung des
   Förderungsdarlehens) und die Förderung selbst.
 * Die Grenzen der Hauptstücke II und III (Sanierung, Wohnbeihilfe) und die Neubauverordnung.
@@ -113,7 +115,8 @@ def grundbetrag (n : Nat) : Nat :=
   if n ≤ 1 then 2550000 else if n = 2 then 3800000 else if n = 3 then 4300000 else 4800000 + 280000 * (n - 4)
 
 /-- Rundung auf durch zehn Euro teilbare Beträge, kaufmännisch (ab fünf Euro auf, sonst ab), für `betrag` Cent aufgewertet mit dem
-    Verhältnis `zaehler / nenner`: `⌊(betrag · zaehler / nenner + 1 000) / 2 000⌋ · 1 000`, geschrieben ohne Bruch.
+    Verhältnis `zaehler / nenner`: `⌊(betrag · zaehler / nenner + 500) / 1 000⌋ · 1 000`, geschrieben ohne Bruch als
+    `⌊(2 · betrag · zaehler + 1 000 · nenner) / (2 000 · nenner)⌋ · 1 000`.
     § 11 Abs 2 Satz 3 WWFSG („kaufmännisch auf durch zehn teilbare Eurobeträge zu runden“). Bei `nenner = 0` ergibt
     sich 0; das Gesetz kennt keinen Indexwert 0. -/
 def rundeZehnEuro (betrag zaehler nenner : Nat) : Nat :=
@@ -429,6 +432,12 @@ theorem hoechstzulaessig_beispiele :
     hoechstzulaessig none 2 .mietwohnung = some 5320000 ∧ hoechstzulaessig none 2 .eigentumswohnung = some 6080000 ∧
     hoechstzulaessig none 2 .eigenheim = some 6080000 ∧ hoechstzulaessig none 2 .kleingartenwohnhaus = some 6080000 ∧
     hoechstzulaessig none 2 .geschaeftsraum = none := by decide
+
+/-- **Satz (Rundung kaufmännisch, beidseitig):** Auf zehn Euro gerundet wird bei fünf Euro (500 Cent Rest) auf, bei einem Cent weniger
+    ab; auch mit einem Bruch als Verhältnis (2 999 Cent halbiert: 1 499,5 Cent, ab; 3 000 halbiert: 1 500, auf). -/
+theorem runde_zehn_euro_grenze :
+    rundeZehnEuro 1499 1 1 = 1000 ∧ rundeZehnEuro 1500 1 1 = 2000 ∧
+    rundeZehnEuro 2999 1 2 = 1000 ∧ rundeZehnEuro 3000 1 2 = 2000 := by decide
 
 /-- **Satz (Grenze, beidseitig, Mietwohnung):** Bei zwei Personen darf das Haushaltseinkommen einer begünstigten Person in einer
     Mietwohnung genau 53 200 Euro betragen (begünstigt bei entschiedener Absicht `ja`); ein Cent mehr überschreitet die Grenze.

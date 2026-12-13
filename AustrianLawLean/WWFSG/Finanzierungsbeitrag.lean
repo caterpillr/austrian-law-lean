@@ -34,8 +34,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Rückzahlung beim Auszug** (`rueckzahlung`, `anspruch`, Abs 2 und 5): Finanzierungsbeitrag, vermindert um 1 vH je Jahr ab
   Benützungsbewilligung oder früherem Bezug (`abrechnungsbeginn`, `volleJahre`); kein Anspruch nach Abs 2, wenn das
   Wohnungsgemeinnützigkeitsgesetz anzuwenden ist (Abs 5).
-* **Auszahlung** (`auszahlungsfrist`, Abs 3): acht Wochen nach Räumung; derselbe Betrag kann vom nachfolgenden Mieter verlangt
-  werden (`nachmieterBetrag`).
+* **Auszahlung** (`auszahlungsfrist`, Abs 3): acht Wochen nach Räumung; derselbe Betrag kann der Vermieter vom nachfolgenden Mieter verlangen
+  (`nachmieterBetrag`).
 * **Eigenmittelersatzdarlehen** (`aufteilen`, § 17 Abs 5 Satz 2, § 18 Abs 4): Der Rückzahlungsanspruch gilt in Höhe der Aushaftung
   des Darlehens als an das Land abgetreten.
 
@@ -46,8 +46,9 @@ VwGH 93/12/0297 vom 19. 10. 1994 (ECLI:AT:VWGH:1994:1993120297.X02, Rechtssatz):
 WohnhaussanierungsG 1989 normierte Beitrag ist seinem Wesen nach eine Einmalzahlung.“ Er betrifft die Fassung nach LGBl. Nr.
 39/1994 und die Wiener Dienstordnung 1966 (Entschädigung bei Wohnungswechsel), nicht die Rückzahlung; er geht im Modell in keinen
 Satz ein und steht hier als Quelle. Zur Rückzahlung nach Abs 2 und zur Abtretung nach § 17 Abs 5 hat die Abfrage keinen
-Rechtssatz ergeben (Suchworte „Finanzierungsbeitrag“, „Eigenmittelersatzdarlehen“: nur Entscheidungen der Landesverwaltungsgerichte,
-nicht gelesen).
+Rechtssatz ergeben: Suchworte `Finanzierungsbeitrag WWFSG` bei der Justiz und beim VwGH 0 Treffer, bei den Landesverwaltungsgerichten ein
+Treffer (VGW-241/070/14242/2015/VOR vom 26. 8. 2016; nach den Normen zur Wohnbeihilfe, nicht zu § 69), Suchwort
+`Eigenmittelersatzdarlehen` siehe `WWFSG/Eigenmittelersatz.lean`.
 
 ## Befunde
 
@@ -77,7 +78,7 @@ Erklärung des § 18 Abs 4 und die Abtretung nach § 17 Abs 5 Satz 2 haben diese
 
 * Der Finanzierungsbeitrag für Wohnungen nach § 15 und nach dem II. Hauptstück (§ 69 Abs 1 Satz 2 und 3: Betrag nach § 63 Abs 1,
   indexiert nach Abs 3 und 4), Abs 4 (Bauvorhaben mit Zusicherung nach dem Wohnbauförderungsgesetz 1968 und 1984).
-* Der Anspruch gegen den nachfolgenden Mieter im Einzelnen (Abs 3 zweiter Halbsatz): Das Modul bildet nur die Höhe ab.
+* Der Anspruch des Vermieters gegen den nachfolgenden Mieter im Einzelnen (Abs 3 zweiter Halbsatz): Das Modul bildet nur die Höhe ab.
 * Zahlungsverzug und Verzugszinsen, Zinsen auf die Rückzahlung, Rückzahlung bei Mietrechtsfortsetzung im Todesfall und
   Abtretung des Mietrechts (§ 18 Abs 3 Satz 2), Abwohnungsfaktor bei nachfolgenden Mietern (§ 18 Abs 2).
 * Wann ein Beitrag „geleistet“ ist, sowie Ablöse und Investitionsersatz nach MRG.
@@ -139,7 +140,7 @@ def anspruch (wgg : Bool) (beitrag jahre : Nat) : Anspruch :=
 /-- **Satz (nie mehr als geleistet):** Die Rückzahlung übersteigt den Finanzierungsbeitrag nie. -/
 theorem rueckzahlung_le (b j : Nat) : rueckzahlung b j ≤ b := Nat.sub_le _ _
 
-/-- **Satz (je länger, desto weniger):** Mit jedem weiteren Jahr sinkt die Rückzahlung nicht unter die des früheren; sie wird nie
+/-- **Satz (je länger, desto weniger):** Mit jedem weiteren Jahr steigt die Rückzahlung nicht über die des früheren; sie wird nie
     größer. -/
 theorem rueckzahlung_fallend (b j j' : Nat) (h : j ≤ j') : rueckzahlung b j' ≤ rueckzahlung b j := by
   unfold rueckzahlung
@@ -173,10 +174,11 @@ theorem rueckzahlung_hundert_jahre (b j : Nat) (h : 100 ≤ j) : rueckzahlung b 
   rw [hm, Nat.mul_div_cancel _ (by omega)]
   omega
 
-/-- **Satz (Beispiele):** 20 000 Euro Finanzierungsbeitrag: nach 12 Jahren 17 600 Euro, nach 0 Jahren der volle Betrag, nach 100
-    Jahren nichts; mit 33,33 Euro (3 333 Cent) nach 7 Jahren 3 100 Cent, weil der Abzug 233,31 auf 233 Cent abgerundet wird. -/
+/-- **Satz (Beispiele):** 20 000 Euro Finanzierungsbeitrag: nach 12 Jahren 17 600 Euro, nach 0 Jahren der volle Betrag, nach 99
+    Jahren 200 Euro, nach 100 Jahren nichts; mit 33,33 Euro (3 333 Cent) nach 7 Jahren 3 100 Cent, weil der Abzug 233,31 auf 233 Cent abgerundet wird. -/
 theorem rueckzahlung_beispiele :
-    rueckzahlung 2000000 12 = 1760000 ∧ rueckzahlung 2000000 0 = 2000000 ∧ rueckzahlung 2000000 100 = 0 ∧
+    rueckzahlung 2000000 12 = 1760000 ∧ rueckzahlung 2000000 0 = 2000000 ∧ rueckzahlung 2000000 99 = 20000 ∧
+    rueckzahlung 2000000 100 = 0 ∧
     rueckzahlung 3333 7 = 3100 := by decide
 
 /-- **Satz (Wohnungsgemeinnützigkeit):** Bei einem Förderungswerber nach dem Wohnungsgemeinnützigkeitsgesetz gibt es nach Abs 2
@@ -212,10 +214,12 @@ theorem auszahlungsfrist_gleich (d : Datum) : auszahlungsfrist d = Eigenmitteler
 /-- **Satz (Auszahlungsfrist, Beispiel):** Räumung am 30. Juni 2026: spätestens am 25. August 2026. -/
 theorem auszahlungsfrist_beispiel : auszahlungsfrist ⟨2026, 6, 30⟩ = ⟨2026, 8, 25⟩ := by decide +kernel
 
-/-- § 69 Abs 3 WWFSG: Der Betrag, den der nachfolgende Mieter „in gleicher Höhe“ begehren kann: derselbe wie die Rückzahlung. -/
+/-- § 69 Abs 3 WWFSG: Der Betrag, den der Vermieter „in gleicher Höhe“ vom nachfolgenden Mieter begehren kann: derselbe wie die
+    Rückzahlung. -/
 def nachmieterBetrag (beitrag jahre : Nat) : Nat := rueckzahlung beitrag jahre
 
-/-- Ausgewiesen: Der Betrag vom nachfolgenden Mieter ist gleich dem an den ausscheidenden Mieter. -/
+/-- Ausgewiesen: Der Betrag, den der Vermieter vom nachfolgenden Mieter begehren kann, ist gleich dem an den ausscheidenden Mieter
+    auszuzahlenden. -/
 theorem nachmieter_gleich (b j : Nat) : nachmieterBetrag b j = rueckzahlung b j := rfl
 
 /-! ## Das Eigenmittelersatzdarlehen (§ 17 Abs 5 Satz 2, § 18 Abs 4) -/

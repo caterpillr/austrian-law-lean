@@ -10,7 +10,8 @@ import AustrianLawLean.WWFSG.Finanzierungsbeitrag
 Ein Paar mit einem Kind (drei Personen) bewirbt sich im Jahr 2014 um eine geförderte Mietwohnung in Wien. Das Haushaltseinkommen
 beträgt 58 000 Euro im Jahr, die Eltern wollen die Wohnung zur Befriedigung ihres dringenden Wohnbedürfnisses regelmäßig
 verwenden. Die Wohnung hat 80 m². Die Fertigstellungsanzeige für das Haus wurde am 15. März 2014 erstattet, die Familie bezieht die
-Wohnung am 10. Mai 2014. Sie zahlt der Bauvereinigung 20 000 Euro Finanzierungsbeitrag; weil ihr die Aufbringung nur zum Teil
+Wohnung am 10. Mai 2014. Sie zahlt dem Vermieter, einem nicht gemeinnützigen Bauträger (das Wohnungsgemeinnützigkeitsgesetz ist nicht anzuwenden), 20 000 Euro
+Finanzierungsbeitrag; weil ihr die Aufbringung nur zum Teil
 zumutbar ist, bekommt sie ein Eigenmittelersatzdarlehen, das am 1. September 2014 gewährt wird. Am 30. Juni 2026 zieht die Familie
 aus (Räumung); das Darlehen haftet dann noch mit 4 000 Euro aus.
 
@@ -31,16 +32,16 @@ Und wie wäre es mit einer Wohnung mit 100 m² gewesen?
 * **Auszug nach zwölf vollen Jahren (`fall_auszug`):** Die Verminderung läuft ab der Benützungsbewilligung (hier gleichgesetzt mit der
   Fertigstellungsanzeige), nicht erst ab dem Bezug; am 30. Juni 2026 sind es zwölf volle Jahre. Die Rückzahlung beträgt 17 600
   Euro; davon gehen 4 000 Euro an das Land Wien (Abtretung in Höhe der Aushaftung), 13 600 Euro an die Familie. Spätestens am 25.
-  August 2026 ist auszuzahlen (Lesart: 56 Tage ab Räumung). Der nachfolgende Mieter kann 17 600 Euro begehren.
+  August 2026 ist auszuzahlen (Lesart: 56 Tage ab Räumung). Der Vermieter kann vom nachfolgenden Mieter 17 600 Euro begehren (§ 69 Abs 3).
 
 ## Verwendete Normen
 
-§ 2 Z 12, § 11 Abs 1 bis 3, § 17 Abs 3 und 4, § 18 Abs 1 und 3, § 69 Abs 1 bis 3 Wiener Wohnbauförderungs- und
+§ 11 Abs 1 bis 3, § 17 Abs 3 und 4 und Abs 5 Satz 2, § 18 Abs 1, 3 und 4, § 69 Abs 1 bis 3 und 5 Wiener Wohnbauförderungs- und
 Wohnhaussanierungsgesetz.
 
 ## Nicht modelliert
 
-Die Aufwertung der Einkommensgrenzen, der Begriff des Einkommens, die Wertung der Absicht, die Höhe des Eigenmittelersatzdarlehens
+Ob die Bauträgerin gemeinnützig ist (§ 69 Abs 5; im Fall angenommen: nein, `wgg := false`), die Aufwertung der Einkommensgrenzen, der Begriff des Einkommens, die Wertung der Absicht, die Höhe des Eigenmittelersatzdarlehens
 und der Rückzahlungsraten (§ 19a), die Gleichsetzung von Benützungsbewilligung und Fertigstellungsanzeige, der Anspruch gegen
 den nachfolgenden Mieter im Einzelnen.
 
