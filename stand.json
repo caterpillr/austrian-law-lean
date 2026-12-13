@@ -51885,6 +51885,178 @@
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40095131",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40095132",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12030090",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12030093",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12030095",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40021642",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40021643",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40021644",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12030102",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean",
+        "AustrianLawLean/GebAG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12030103",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40021645",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12035039",
+      "dateien": [
+        "AustrianLawLean/GebAG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40214134",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean",
+        "AustrianLawLean/GebAG/Frist.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG-ZuschlagsV 2007",
+      "gesetzesnummer": "20012549",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40260857",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG-ZuschlagsV 2023",
+      "gesetzesnummer": "20012489",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40259332",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG-ZuschlagsV 2023",
+      "gesetzesnummer": "20012489",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40259333",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "kurz": "GebAG-ZuschlagsV 2007",
+      "gesetzesnummer": "20012549",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260858",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63674,6 +63846,30 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG 1975 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/Frist.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG 1975 §18",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GebAG §18",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/GebAG/Zeuge.lean"
       ]
     }
   ],

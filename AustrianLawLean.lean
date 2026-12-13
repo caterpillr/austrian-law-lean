@@ -1504,3 +1504,7 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.Faelle.Zeugenladung
+import AustrianLawLean.Fragen.Zeugengebuehr
+import AustrianLawLean.GebAG.Frist
+import AustrianLawLean.GebAG.Zeuge
