@@ -51720,6 +51720,150 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40041414",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40041415",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40041418",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40041419",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40041424",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40223004",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40041420",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40041421",
+      "dateien": [
+        "AustrianLawLean/Faelle/Mediationsvergleich.lean",
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40041422",
+      "dateien": [
+        "AustrianLawLean/Faelle/Mediationsvergleich.lean",
+        "AustrianLawLean/ZivMediatG/Hemmung.lean",
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40041423",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40041427",
+      "dateien": [
+        "AustrianLawLean/Faelle/Mediationsvergleich.lean",
+        "AustrianLawLean/ZivMediatG/Hemmung.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40041436",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40041437",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "ZivMediatG",
+      "gesetzesnummer": "20002753",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40041408",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63460,6 +63604,38 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §10",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Eintragung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZivMediatG 2003 §22",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZivMediatG/Hemmung.lean"
       ]
     }
   ],

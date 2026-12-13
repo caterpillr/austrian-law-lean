@@ -1466,3 +1466,8 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Mediationsvergleich
+import AustrianLawLean.Fragen.Mediation
+import AustrianLawLean.ZivMediatG.Eintragung
+import AustrianLawLean.ZivMediatG.Hemmung
+import AustrianLawLean.ZivMediatG.Pflichten
