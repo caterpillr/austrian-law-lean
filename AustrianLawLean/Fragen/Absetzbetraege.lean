@@ -1,4 +1,5 @@
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
+import AustrianLawLean.EStG.KindermehrbetragSchwelle
 
 /-!
 # Fragen: Absetzbeträge (§ 33 EStG 1988)
@@ -33,5 +34,14 @@ theorem frage_unterhalt_teilzahlung :
     (∀ g : Nat, g < 12 * 40000 → uabErfuellteMonate g 40000 < 12) ∧
     uabErfuellteMonate 480000 40000 = 12 := by
   refine ⟨by decide, fun g h => (uabErfuellteMonate_grenzen g 40000 (by decide)).2.2 h, by decide⟩
+
+/-- **Frage:** Ich bin alleinerziehend mit zwei Kindern und habe 2026 genau 1 000 Euro Einkommensteuer nach dem Tarif. Bekomme ich einen Kindermehrbetrag?
+**Antwort:** Offen. Nach der Verwaltungspraxis (Übersichtsseite des BMF: bei zwei Kindern „Einkommensteuer unter 1.400 Euro“) ja, 400 Euro (1 400 − 1 000); nach dem Wortlaut des
+§ 33 Abs 7 EStG allein („Einkommensteuer unter 700 Euro“, der Betrag erhöht sich je weiterem Kind) nein, 0 Euro. Das Modell folgt der Praxis (`kindermehrbetragCent`) und zeigt die
+andere Lesart daneben; beide stimmen unter 700 Euro Steuer und bei einem Kind überein. Annahmen: Die übrigen Voraussetzungen des Abs 7 (Einkünfte an 30 Tagen, Alleinerzieherabsetzbetrag) liegen vor. -/
+theorem frage_kindermehrbetrag_zwei_kinder :
+    EStG.Absetzbetraege.kindermehrbetragCent true 2 100000 = 40000 ∧
+    EStG.KindermehrbetragSchwelle.kindermehrbetragWortlautCent true 2 100000 = 0 :=
+  EStG.KindermehrbetragSchwelle.unterschied_beispiel
 
 end AustrianLawLean.Fragen.Absetzbetraege

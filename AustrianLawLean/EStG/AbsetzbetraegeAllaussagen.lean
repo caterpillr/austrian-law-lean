@@ -31,10 +31,8 @@ Die Wertungen der Voraussetzungen (Alleinverdiener, Anspruch auf Pendlerpauschal
 Parameter; dieses Modul fügt dazu nichts hinzu.
 
 Kindermehrbetrag (§ 33 Abs 7): Dieses Modul enthält dazu keinen Satz. `Absetzbetraege.kindermehrbetragCent` lässt ihn bis zu einer Tarifsteuer
-von 700 Euro **je Kind** zu; der Wortlaut knüpft ihn an „eine Einkommensteuer unter 700 Euro“ und erhöht für jedes weitere Kind nur den Betrag
-(„Dieser Betrag erhöht sich für jedes weitere Kind (§ 106 Abs. 1) um den Betrag von 700 Euro.“, `NOR40279893`). Bei zwei Kindern und einer
-Tarifsteuer zwischen 700 und 1 400 Euro gehen Modell und Wortlaut auseinander; ob die Verwaltungspraxis die Schwelle je Kind rechnet, ist nicht
-geprüft. Allaussagen über das Modell würden diese Lesart festschreiben, bevor sie geklärt ist.
+von 700 Euro **je Kind** zu (so die Übersichtsseite des BMF); der Wortlaut knüpft ihn allein an „eine Einkommensteuer unter 700 Euro“. Beide Lesarten und die Sätze dazu
+stehen in `EStG.KindermehrbetragSchwelle` (Spannung dort).
 
 Keine Rechtsauskunft. Siehe README.
 -/
