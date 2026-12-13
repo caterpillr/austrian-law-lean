@@ -61,6 +61,7 @@ Modul nicht.
   rechnerische letzte Tag.
 * **Lesart (Vorlauf):** „Spätestens vier Wochen vorher“ und „mindestens eine Woche vorher“ sind zurückgerechnete Fristen
   (`rechtzeitigVorher`: Tag der Anzeige plus 28 bzw. 7 Tage nicht nach dem Tag des Beginns); eine Zählregel steht im Gesetz nicht.
+* **Lesart (Z 8):** „Teilnehmenden“ in § 16 Abs 3 Z 8 liest das Modell als insgesamt anwesend (anders als Z 7: gleichzeitig).
 * **Lesart (Personenzahl):** „Personenzahl“ in § 16 Abs 5 und § 17 Abs 3 deutet das Modell als Höchstzahl der gleichzeitig
   anwesenden Besucherinnen und Besucher (§ 16 Abs 2 Z 1 lit c: „Höchstzahl der gleichzeitig und insgesamt anwesenden Besucherinnen
   bzw. Besucher“).
@@ -110,7 +111,7 @@ structure Zusatzunterlagen where
 def zusatzunterlagen (b : Besucher) : Zusatzunterlagen :=
   ⟨decide (5000 < b.gleichzeitig), decide (2000 < b.insgesamt)⟩
 
-/-- **§ 16 Abs 5 und § 17 Abs 3:** Letzter Tag der Entscheidungsfrist der Behörde bei Einlangen der vollständigen Anmeldung am
+/-- **§ 16 Abs 5 und § 17 Abs 3:** Letzter Tag der Entscheidungsfrist (im vereinfachten Verfahren der Frist zur Kenntnisnahme; eine Frist für die Untersagung nennt § 17 nicht) der Behörde bei Einlangen der vollständigen Anmeldung am
     Tag `eingang`: im vollen Verfahren ein Monat (drei bei mehr als 5 000 Personen), im vereinfachten zwei Wochen (14 Tage; bei
     mehr als 5 000 Personen ein Monat). Der Tag des Einlangens zählt nicht mit; kein Ausgleich für ein Fristende an einem freien
     Tag (siehe Dateikopf). -/

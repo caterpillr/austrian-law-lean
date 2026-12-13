@@ -4,7 +4,7 @@ import AustrianLawLean.WrVG.Zuverlaessigkeit
 import AustrianLawLean.WrVG.Betrieb
 
 /-!
-# Fall 6.24: Das Grätzelfest des Vereins
+# Fall: Das Grätzelfest des Vereins (fiktiver Fall)
 
 ## Sachverhalt
 
@@ -73,20 +73,20 @@ def verurteilungA : Zuverlaessigkeit.Verurteilung := ⟨true, some ⟨4, 0⟩, n
 /-- Teil 3: Der Verein braucht einen Geschäftsführer; Person A ist unzuverlässig, Person B nicht. -/
 theorem faell_geschaeftsfuehrer :
     Zuverlaessigkeit.geschaeftsfuehrerNoetig false true true 1 = true ∧
-    Zuverlaessigkeit.unzuverlaessigW ⟨2027, 5, 1⟩ [verurteilungA] [] ⟨true, true, false⟩ = .ja ∧
-    Zuverlaessigkeit.unzuverlaessigW ⟨2027, 5, 1⟩ [] [] ⟨true, true, false⟩ = .nein := by
+    Zuverlaessigkeit.unzuverlaessigGeschaeftsfuehrerW ⟨2027, 5, 1⟩ [verurteilungA] [] = .ja ∧
+    Zuverlaessigkeit.unzuverlaessigGeschaeftsfuehrerW ⟨2027, 5, 1⟩ [] [] = .nein := by
   decide
 
 /-- Teil 4: Ein Ende um 22:15 Uhr hält die Sperrzeit im Freien (22 Uhr) nicht ein; 22:00 Uhr schon. Dem Verein droht dafür ein Strafrahmen
     bis 8 000 Euro. -/
 theorem faell_sperrzeit :
-    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall .samstag).eingehalten (Uhrzeit.um 22 15) = some false ∧
-    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall .samstag).eingehalten (Uhrzeit.um 22 0) = some true ∧
+    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall Betrieb.Tagesart.samstag').eingehalten (Uhrzeit.um 22 15) = some false ∧
+    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall Betrieb.Tagesart.samstag').eingehalten (Uhrzeit.um 22 0) = some true ∧
     (Betrieb.hoechststrafe .sperrzeitMissachtet).geldstrafeEuro = 8000 := by
   decide
 
 set_option maxRecDepth 100000 in
-/-- Variante: 300 Personen oder geplante Pyrotechnik machen das Fest anmeldepflichtig (und nicht mehr anzeigepflichtig). Langt die
+/-- Variante: 300 Personen oder geplante Pyrotechnik machen das Fest anmeldepflichtig; bei 300 Personen ist es nicht mehr anzeigepflichtig. Langt die
     vollständige Anmeldung am 1. Mai 2027 ein, entscheidet die Behörde bis 1. Juni 2027; ohne Anmeldung droht ein Strafrahmen bis 8 000
     Euro, bei bloß fehlender Anmeldung im vereinfachten Verfahren bis 4 000 Euro. -/
 theorem variante_anmeldepflichtig :

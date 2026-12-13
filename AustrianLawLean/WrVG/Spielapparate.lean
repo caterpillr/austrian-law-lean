@@ -39,10 +39,10 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   Wiener Veranstaltungsgesetz 2020 entspreche, erweist sich als unzutreffend. Eine derartige Ausgestaltung hätte nämlich eine
   Umgehung der normierten Wertgrenze von fünf Euro zur Folge […] Die ausgegebenen ‚Tickets‘, die gesammelt und in der Folge gegen
   Vermögensleistungen in Form von Waren eingetauscht werden können, sind daher als Wertgutscheine zu qualifizieren, die vom
-  Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.“ Der Rechtssatz zitiert die
-  Grenzen des Abs 2 (der Einsatz-Grenze und der Wertgrenze) und fügt die Auslegung hinzu: Ein Gewinn, der erst über gesammelte
-  Tickets (Wertgutscheine) zu einer Ware im Wert von 24 Euro führt, umgeht die Wertgrenze. Das Modell setzt diese Auslegung als
-  Anwendung ein (`ticket_gewinn_unzulaessig`).
+  Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.“ Der Rechtssatz (Normenkette § 15 Abs 1) nennt
+  Einsatz- und Wertgrenze, die im Gesetz in Abs 2 stehen, und fügt die Auslegung hinzu: Ein Gewinn, der erst über gesammelte
+  Tickets (Wertgutscheine) zu einer Ware im Wert von 24 Euro führt, umgeht die Wertgrenze. Das Modell kennt kein Gerät, sondern nur die Gewinnart; die Einordnung der Tickets als Wertgutschein (`Gewinn.geldOderWertgutschein`)
+  ist Eingabe, nach dem Rechtssatz zu treffen. `ticket_gewinn_unzulaessig` zeigt nur die Folge nach Abs 2 für beide Einordnungen (Anwendung).
 
 ## Befunde
 
@@ -52,8 +52,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   (`drei_immer_zulaessig`).
 * **Einsatzgrenzen:** 1 Euro bei Gewinn, 2 Euro ohne Gewinn, je beidseitig (`grenze_einsatz`); die Wertgrenze von 5 Euro und die
   Grenze von fünf Freispielen ebenso (`grenze_gewinn`).
-* **Praxisfall (Ra 2021/02/0172):** Ein Gerät, das gesammelte Tickets gegen Waren im Wert von 24 Euro tauscht, ist kein zulässiger
-  Unterhaltungsspielapparat (`ticket_gewinn_unzulaessig`).
+* **Praxisfall (Ra 2021/02/0172, Anwendung):** Ist der Gewinn eine Ware zu 24 Euro über gesammelte Tickets, ist er im Modell unzulässig, gleich ob
+  als Ware oder als Wertgutschein gerechnet (`ticket_gewinn_unzulaessig`; vorausgesetzt: kein Glücksspielapparat).
 
 ## Nicht modelliert
 
@@ -61,6 +61,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   ausschließen; Waren und Freispiele zugleich nennt § 15 Abs 2 nicht. Ob ein Gerät ein Glücksspielapparat ist (dann gilt das
   Glücksspielgesetz), ob es eine Vermögensleistung vorsieht und die Zuordnung eines Gewinns zu einer Gewinnart sind Tat- und
   Wertungsfragen, die das Modell als Eingabe nimmt.
+* **Lesart (Betriebsstätte):** Das Modell wendet Abs 5 auf jede Betriebsstätte an, nicht nur auf solche „für den Betrieb von“ Spielapparaten, und liest die fünf Bedingungen als abschließend (Äquivalenz).
 * **Lesart (Fläche pro Gerät):** „pro Unterhaltungsspielapparat mindestens eine Fläche von fünf Quadratmetern“ rechnet das Modell
   als Nutzfläche gleich oder größer 5 mal Gerätezahl (die Fläche muss nicht frei, nur vorhanden sein).
 * Die Anzeige (Abs 3: Gutachten, Inhalt), die Kennzeichnung (Abs 2 Satz 1), die Ausnahme des Abs 6 (Kinderunterhaltungsapparate,
@@ -141,8 +142,7 @@ theorem hoechstens_zweihundert (s : Betriebsstaette) (n : Nat) (h : anzahlZulaes
   simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
 
-/-- **Satz (Wertgrenze):** Wird der Gewinn in Ware oder Freispielen größer, wird ein zulässiger Einsatz nicht wieder zulässig:
-    Gewinne über der Grenze von 5 Euro sind für jeden Einsatz unzulässig. -/
+/-- **Satz (Wertgrenze):** Ein Warengewinn über 5 Euro (500 Cent) ist für jeden Einsatz unzulässig. -/
 theorem ware_ueber_fuenf_euro_nie (einsatz w : Nat) (h : 500 < w) : einsatzZulaessig einsatz (.ware w) = false := by
   unfold einsatzZulaessig
   simp [Nat.not_le.mpr h]
@@ -180,8 +180,8 @@ theorem grenze_anzahl_voraussetzungen :
 /-! ## Praxisfall und Nicht-Leerheit -/
 
 /-- **Praxisfall (Anwendung, VwGH Ra 2021/02/0172):** Gibt das Gerät Tickets aus, die gesammelt gegen eine Ware im Wert von
-    24 Euro getauscht werden können, ist das nach dem Rechtssatz eine Umgehung der Wertgrenze; die Tickets sind Wertgutscheine.
-    Im Modell ist weder die Ware zu 24 Euro noch der Wertgutschein zulässig, wohl aber eine Ware zu 5 Euro bei 1 Euro Einsatz. -/
+    24 Euro getauscht werden können, ist das nach dem Rechtssatz eine Umgehung der Wertgrenze; die Tickets sind Wertgutscheine
+    (diese Einordnung ist Eingabe, siehe Kopf). Im Modell ist weder die Ware zu 24 Euro noch der Wertgutschein zulässig, wohl aber eine Ware zu 5 Euro bei 1 Euro Einsatz. -/
 theorem ticket_gewinn_unzulaessig :
     einsatzZulaessig 100 (.ware 2400) = false ∧ einsatzZulaessig 100 .geldOderWertgutschein = false ∧
     einsatzZulaessig 100 (.ware 500) = true := by decide
