@@ -34851,9 +34851,10 @@
       "nummer": "13",
       "dokumentnummer": "NOR40029310",
       "dateien": [
+        "AustrianLawLean/Faelle/WasserWald.lean",
         "AustrianLawLean/ForstG/Wiederbewaldung.lean",
-        "AustrianLawLean/Fragen/WasserWald.lean",
-        "AustrianLawLean/Faelle/WasserWald.lean"
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean",
+        "AustrianLawLean/Fragen/WasserWald.lean"
       ],
       "notiz": "Fassung seit 1.6.2002: Wiederbewaldung (fünftes Kalenderjahr, Verlängerung um zwei bzw. fünf Jahre)"
     },
@@ -34923,7 +34924,8 @@
       "nummer": "82",
       "dokumentnummer": "NOR12132213",
       "dateien": [
-        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean",
+        "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
       ],
       "notiz": "Fassung seit 1.1.1976: Kahlhiebe, Großkahlhieb (50 m, 600 m, 2 ha)"
     },
