@@ -46657,6 +46657,7 @@
       "nummer": "1",
       "dokumentnummer": "NOR40173782",
       "dateien": [
+        "AustrianLawLean/AStG/Anwendungsbereich.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -46678,6 +46679,7 @@
       "nummer": "4",
       "dokumentnummer": "NOR40173785",
       "dateien": [
+        "AustrianLawLean/AStG/Anwendungsbereich.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -46689,6 +46691,7 @@
       "nummer": "6",
       "dokumentnummer": "NOR40173787",
       "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -46700,6 +46703,7 @@
       "nummer": "14",
       "dokumentnummer": "NOR40173795",
       "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -46721,6 +46725,7 @@
       "nummer": "18",
       "dokumentnummer": "NOR40173799",
       "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean",
         "AustrianLawLean/Faelle/Bahnverspaetung.lean"
       ]
@@ -46732,6 +46737,7 @@
       "nummer": "19",
       "dokumentnummer": "NOR40173800",
       "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean",
         "AustrianLawLean/EisbBFG/Schlichtung.lean"
       ]
     },
@@ -51701,6 +51707,47 @@
       "dokumentnummer": "NOR40204948",
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40202322",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40173793",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40173810",
+      "dateien": [
+        "AustrianLawLean/AStG/Informationspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "AStG",
+      "gesetzesnummer": "20009242",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR40202323",
+      "dateien": [
+        "AustrianLawLean/AStG/Verfahren.lean",
+        "AustrianLawLean/AStG/Informationspflicht.lean"
       ]
     }
   ],

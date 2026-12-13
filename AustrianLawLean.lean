@@ -1465,3 +1465,8 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.AStG.Anwendungsbereich
+import AustrianLawLean.AStG.Informationspflicht
+import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.Faelle.Verbraucherschlichtung
+import AustrianLawLean.Fragen.Streitbeilegung
