@@ -42,7 +42,7 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
   Cent unter dem Prozentsatz der Grundlage. Das Gesetz sagt zur Rundung nichts; die Abrundung ist eine Lesart des Moduls `Strafen`.
 * **Der 6-%-Rahmen ist nicht exakt das Sechsfache des 1-%-Rahmens**, wenn die Grundlage nicht durch 100 teilbar ist: Bei einer Grundlage von 199 Cent sind es
   1 Cent und 11 Cent (`sechs_prozent_gegen_ein_prozent`). Bei Grundlagen in ganzen Euro stimmt es genau (`hoechststrafe_ganze_euro`). Annahme: gleiche Grundlage
-  für beide Rahmen; § 6 Abs 1 Z 1 nennt „jährliches Einkommen oder weltweiten Jahresumsatz“, Z 2 nur den Jahresumsatz, die Grundlagen können verschieden sein.
+  für beide Rahmen; § 6 Abs 1 Z 1 nennt „jährlichen Einkommens oder weltweiten Jahresumsatzes“, Z 2 nur den Jahresumsatz, die Grundlagen können verschieden sein.
 * **Das Zwangsgeld für ein ganzes Geschäftsjahr ist 5 % des Jahresumsatzes, gleich ob das Jahr 365 oder 366 Tage hat** (`zwangsgeld_ganzes_jahr`). Das folgt aus der Lesart,
   den durchschnittlichen Tagesumsatz als Jahresumsatz geteilt durch die Tage des Geschäftsjahrs zu nehmen (Modul `Strafen`); das Gesetz sagt es nicht ausdrücklich. Für
   einen Zeitraum, der kürzer ist als das Geschäftsjahr, ergibt ein 366-Tage-Jahr einen kleineren Höchstbetrag als ein 365-Tage-Jahr
@@ -56,7 +56,7 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
 ## Nicht modelliert
 
 * Alles, was in `KDDG/Strafen.lean` unter „Nicht modelliert“ steht (Tatbestände des § 5, Bemessung nach § 6 Abs 4, Schätzung nach Abs 3, Haftung nach Abs 5).
-* Die Alternative „durchschnittlicher weltweiter Tageseinnahmen“ in § 6 Abs 2 (das Modell rechnet nur mit dem Umsatz) und die Unionsobergrenzen (Art 52, 74 der
+* Die Alternative „durchschnittlichen weltweiten Tageseinnahmen“ in § 6 Abs 2 (das Modell rechnet nur mit dem Umsatz) und die Unionsobergrenzen (Art 52, 74 der
   Verordnung (EU) 2022/2065).
 * Die Frage, ob die Zwangsgeld-Tageszahl in einem 366-Tage-Jahr mit 366 gerechnet wird: Das Modell nimmt die Tage des vorangegangenen Geschäftsjahrs als Parameter.
 
