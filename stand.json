@@ -51702,6 +51702,81 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017738",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz; Z 12 (Jungfamilie) zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40017123",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean",
+        "AustrianLawLean/Faelle/GefoerderteMietwohnung.lean"
+      ],
+      "notiz": "Abs 1 bis 3, 5, 6 zitiert; Abs 4 entfallen"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40017125",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 1a, 3, 4, 5 Satz 2 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40017126",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean",
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1, 3 Satz 1, 4 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40017127",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "WWFSG",
+      "land": "Wien",
+      "gesetzesnummer": "20000049",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LWI40016733",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, 2, 3, 5 zitiert"
     }
   ],
   "judikatur": [
@@ -63442,6 +63517,30 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Beguenstigte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §17",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Eigenmittelersatz.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wohnbauförderungs- und WohnhaussanierungsG Wr 1989 §69",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WWFSG/Finanzierungsbeitrag.lean"
       ]
     }
   ],
