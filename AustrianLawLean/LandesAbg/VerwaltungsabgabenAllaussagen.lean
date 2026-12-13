@@ -23,20 +23,19 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `Verwaltungsabgab
   zutreffender Ansatz (`bgldHoechsterSatz_ge`), ist null oder selbst einer der Ansätze (`bgldHoechsterSatz_null_oder_ansatz`) und ändert
   sich nicht, wenn ein Ansatz hinzukommt, der nicht höher ist (`bgldHoechsterSatz_cons_le`).
 * **Salzburg, nebeneinander:** die Summe wächst mit jeder weiteren Amtshandlung genau um deren Abgabe (`sbgNebeneinander_cons`) und
-  ist nie niedriger als eine einzelne Abgabe (`sbgNebeneinander_ge`). Der Unterschied zum Burgenland ist damit ein Satz: dort bleibt ein
-  niedrigerer Ansatz ohne Wirkung, hier zählt jeder (`ansatz_burgenland_salzburg_beispiel`). Das vergleicht **nicht** die beiden Rechtslagen
+  ist nie niedriger als eine einzelne Abgabe (`sbgNebeneinander_ge`). Der Unterschied zum Burgenland zeigt sich so: dort bleibt ein
+  niedrigerer Ansatz ohne Wirkung, hier zählt jeder (Beispiel `ansatz_burgenland_salzburg_beispiel`). Das vergleicht **nicht** die beiden Rechtslagen
   (eine Amtshandlung mit mehreren Ansätzen gegenüber mehreren Amtshandlungen, siehe `Verwaltungsabgaben`), sondern zeigt, was die zwei
   Rechenregeln des Modells bei derselben Liste von Zahlen tun.
 * **Befreiung bei Geburt, jedes Land, jede Ebene, jeder Gegenstand, jede Monatszahl:** befreit ist nur, wer innerhalb von 24 Monaten ist
   (`geburt_befreit_hoechstens_24_monate`); wer mit `m` Monaten befreit ist, ist es mit jeder kleineren Zahl (`geburt_befreit_monoton`);
-  die Grenze ist scharf (`geburt_grenze_scharf`: Befreiung bei 24, keine bei 25 Monaten). Die Verleihung der Staatsbürgerschaft ist in
-  keinem Land befreit (`verleihung_nie_befreit`). Befreiungen kennen im gelesenen Wortlaut nur Burgenland, Kärnten, Oberösterreich,
+  die Grenze ist scharf (`geburt_grenze_scharf`: ist eine Amtshandlung mit 24 Monaten befreit, ist sie es mit 25 nicht mehr; je Land ein Beispiel in `geburt_grenze_je_land`). Die Verleihung der Staatsbürgerschaft ist im
+  Modell in keinem Land `befreit` (`verleihung_nie_befreit`). Befreiungen kennen im gelesenen Wortlaut nur Burgenland, Kärnten, Oberösterreich,
   Salzburg und Steiermark (`geburt_befreit_nur_fuenf_laender`), die Gemeindeverwaltungsabgabe nur Kärnten, Oberösterreich und Salzburg
-  (`geburt_gemeinde_befreit_nur_drei_laender`). In den vier übrigen Ländern liefert das Modell für **jede** Eingabe „nicht gefunden“
+  (`geburt_gemeinde_befreit_nur_drei_laender`, obere Schranke; in Burgenland und Steiermark liefert das Modell auf Gemeindeebene `nichtGeregelt`). In den vier übrigen Ländern liefert das Modell für **jede** Eingabe „nicht gefunden“
   (`geburt_nicht_gefunden_genau_vier_laender`), das ist nicht „nicht befreit“.
-* **Höchstbetrag und Tarif (Modellkonsistenz, endlich viele Fälle, `decide`):** wo Grundbetrag und geltender Höchstbetrag beide gelesen
-  sind, liegt der geltende nie unter dem Grundbetrag (`geltend_nie_unter_grundbetrag`); die zwei allgemeinen Tarifposten liegen in jedem
-  Land schon im Grundbetrag des Gesetzes (`allgemeine_posten_im_grundbetrag`). Der Befund aus `Verwaltungsabgaben` für Kärnten betrifft
+* **Höchstbetrag und Tarif (Modellkonsistenz, Fallunterscheidung über alle Länder, Ebenen, Fassungen und Tarifposten):** wo Grundbetrag und geltender Höchstbetrag beide gelesen
+  sind, liegt der geltende nie unter dem Grundbetrag (`geltend_nie_unter_grundbetrag`); die zwei allgemeinen Tarifposten liegen, wo beide Beträge gelesen sind (nicht in Salzburg: dort nennt das Gesetz keinen Höchstbetrag), schon im Grundbetrag des Gesetzes (`allgemeine_posten_im_grundbetrag`). Der Befund aus `Verwaltungsabgaben` für Kärnten betrifft
   einen anderen Tarifposten (946,00 Euro), der im Modell nicht steht.
 
 ## Rechtsprechung
@@ -46,14 +45,15 @@ kein Rechtssatz zu den Landes-Verwaltungsabgabengesetzen). Die Sätze dieses Mod
 
 ## Befunde
 
-* **Das Burgenland hebt nie mehr als einen der Ansätze ein, Salzburg die Summe.** Für jede Liste von Ansätzen ist das Ergebnis der
+* **Das Burgenland hebt nie mehr als einen der Ansätze ein, Salzburg die Summe (verschiedene Fälle: Ansätze bei einer Amtshandlung gegenüber mehreren Amtshandlungen; kein Vergleich der Rechtslagen).** Für jede Liste von Ansätzen ist das Ergebnis der
   burgenländischen Regel null oder einer der Ansätze (`bgldHoechsterSatz_null_oder_ansatz`); die Salzburger Regel bildet die Summe
   (`sbgNebeneinander_cons`). Annahme: Beträge in Cent, die Liste enthält die zutreffenden Ansätze (Modell, nicht der Tarif).
-* **Die Befreiung bei Geburt endet bei 24 Monaten, in jedem der fünf Länder** (`geburt_grenze_scharf`). Annahme: Lesart „innerhalb von zwei
+* **Die Befreiung bei Geburt endet bei 24 Monaten, in jedem der fünf Länder** (`geburt_grenze_scharf`, `geburt_grenze_je_land`); `monate` zählt ganze Monate, die Tagesgrenze ist nicht modelliert. Annahme: Lesart „innerhalb von zwei
   Jahren ab der Geburt“ als bis einschließlich 24 Monate (Annahme 5 in `Verwaltungsabgaben`); die Rechnung nach Tagen steht nicht im Modell.
-* **Keine Befreiung für die Verleihung der Staatsbürgerschaft im gelesenen Wortlaut** (`verleihung_nie_befreit`). In Kärnten und
-  Oberösterreich ist sie ausdrücklich ausgenommen, in Burgenland, Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (Ergebnis
-  `nichtGeregelt`), in den übrigen Ländern wurde keine Befreiung gefunden (`nichtGefunden`).
+* **Im Modell ist die Verleihung der Staatsbürgerschaft nie `befreit`** (`verleihung_nie_befreit`). In Kärnten ist sie ausdrücklich
+  ausgenommen (Wortlaut zitiert), für Oberösterreich setzt das Modell `nichtBefreit`, ohne dass die Ausnahme im zitierten Wortlaut steht
+  (offen, im RIS nachzulesen); in Burgenland, Salzburg und Steiermark nennt der gelesene Wortlaut sie nicht (Ergebnis
+  `nichtGeregelt`; weite Klauseln „im Zusammenhang stehende Amtshandlungen“ in Burgenland und Steiermark), in den übrigen Ländern wurde keine Befreiung gefunden (`nichtGefunden`).
 
 ## Nicht modelliert
 
@@ -199,7 +199,7 @@ theorem geburt_grenze_scharf (l : Land) (e : Ebene) (g : Gegenstand)
   cases l <;> cases e <;> cases g <;> simp_all [geburtBefreit]
 
 /-- Die Verleihung der Staatsbürgerschaft ist im gelesenen Wortlaut in keinem Land, auf keiner Ebene und nach keiner Monatszahl
-    befreit (Kärnten und Oberösterreich nehmen sie ausdrücklich aus; sonst steht sie nicht im Wortlaut). -/
+    befreit (Kärnten nimmt sie ausdrücklich aus; Oberösterreich: Ausnahme im zitierten Wortlaut nicht belegt; sonst steht sie nicht im Wortlaut). -/
 theorem verleihung_nie_befreit (l : Land) (e : Ebene) (m : Nat) : geburtBefreit l e .verleihung m ≠ .befreit := by
   cases l <;> cases e <;> simp [geburtBefreit]
 
@@ -209,8 +209,8 @@ theorem geburt_befreit_nur_fuenf_laender (l : Land) (e : Ebene) (g : Gegenstand)
     l = .burgenland ∨ l = .kaernten ∨ l = .oberoesterreich ∨ l = .salzburg ∨ l = .steiermark := by
   cases l <;> simp_all [geburtBefreit]
 
-/-- Die Gemeindeverwaltungsabgabe ist nur in Kärnten, Oberösterreich und Salzburg befreit (Burgenland und Steiermark befreien
-    nur die Landesverwaltungsabgaben). -/
+/-- Obere Schranke: Auf Gemeindeebene kann das Modell nur in Kärnten, Oberösterreich und Salzburg `befreit` liefern (Burgenland und
+    Steiermark: `nichtGeregelt`; Beispiele `geburt_grenze_je_land`). -/
 theorem geburt_gemeinde_befreit_nur_drei_laender (l : Land) (g : Gegenstand) (m : Nat)
     (h : geburtBefreit l .gemeinde g m = .befreit) :
     l = .kaernten ∨ l = .oberoesterreich ∨ l = .salzburg := by
@@ -221,6 +221,15 @@ theorem geburt_nicht_gefunden_genau_vier_laender (l : Land) (e : Ebene) (g : Geg
     geburtBefreit l e g m = .nichtGefunden ↔
       (l = .niederoesterreich ∨ l = .tirol ∨ l = .vorarlberg ∨ l = .wien) := by
   cases l <;> cases e <;> cases g <;> simp [geburtBefreit] <;> split <;> simp
+
+/-- Je Land, in dem das Modell eine Befreiung kennt, ein Fall mit 24 Monaten befreit und 25 Monaten nicht (auch Gemeindeebene in
+    Oberösterreich und Salzburg). -/
+theorem geburt_grenze_je_land :
+    (geburtBefreit .burgenland .land .nachweis 24 = .befreit ∧ geburtBefreit .burgenland .land .nachweis 25 = .nichtBefreit) ∧
+    (geburtBefreit .kaernten .land .nachweis 24 = .befreit ∧ geburtBefreit .kaernten .land .nachweis 25 = .nichtBefreit) ∧
+    (geburtBefreit .oberoesterreich .gemeinde .nachweis 24 = .befreit ∧ geburtBefreit .oberoesterreich .gemeinde .nachweis 25 = .nichtBefreit) ∧
+    (geburtBefreit .salzburg .gemeinde .bestaetigung 24 = .befreit ∧ geburtBefreit .salzburg .gemeinde .bestaetigung 25 = .nichtBefreit) ∧
+    (geburtBefreit .steiermark .land .nachweis 24 = .befreit ∧ geburtBefreit .steiermark .land .nachweis 25 = .nichtBefreit) := by decide
 
 /-- Beispiele für die Allsätze: Kärnten, Landesverwaltungsabgabe, Staatsbürgerschaftsnachweis: mit 24 Monaten befreit, mit 25 nicht,
     mit 6 Monaten ebenso; die Verleihung nie; Steiermark Gemeindeebene nicht geregelt; Tirol nicht gefunden. -/
