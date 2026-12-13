@@ -152,6 +152,11 @@ Rechtssatz gefunden).
 * **Rundung (`prozentsaetze_bis_ein_cent`, `abweichungen_2025`):** Jeder Betrag liegt bis auf einen Cent beim Prozentsatz des
   Mindeststandards der Alleinstehenden; in 2018 bis 2024 genau (kaufmännisch gerundet), 2025 weichen drei Zeilen um einen Cent ab
   (ein Cent weniger bei den 50-Prozent-Zeilen, ein Cent mehr bei den Minderjährigen).
+* **Rundung des Höchstsatzes ändert die Grenze um höchstens einen Cent (`rund_hoechstens_ein_cent`, `rundungsfenster`):** Für
+  jeden Betrag und jeden Basiswert gilt (unter der Annahme 4, dass kaufmännisch gerundet wird): Was gerundet über dem
+  Höchstsatz liegt, liegt auch exakt darüber (`ueberGerundet_impl_ueberExakt`); beide Rechnungen gehen höchstens für einen
+  einzigen Betrag verschieden aus, den gerundeten Anteil selbst, und nur wenn dieser um einen Cent über dem abgerundeten liegt.
+  Das erklärt `paar_2024_2025_nur_rundung`; das Fenster hängt an Basiswert und Promillesatz, nicht am Jahr: bei 700 Promille gibt es das Fenster 2026 (Basis 1 229,89 Euro) nicht.
 * **Rückwirkende Kundmachung (`rueckwirkend_jahre`):** Die Verordnungen für 2017, 2018, 2019 und 2021 sind erst nach Beginn des
   Jahres kundgemacht (2017 am 10. Oktober 2017); die für 2020 und 2022 bis 2026 vorher. § 8 Abs 6 WMG nennt das seit
   1. Februar 2018 ausdrücklich („allenfalls auch rückwirkend“); die Fassung zur Zeit der Kundmachung der Verordnung 2017
@@ -714,6 +719,75 @@ theorem grenze_2026 :
 theorem grenze_2024 :
     ueberGerundet 80909 115584 700 = false ∧ ueberGerundet 80910 115584 700 = true ∧
     ueberExakt 80908 115584 700 = false ∧ ueberExakt 80909 115584 700 = true := by
+  decide
+
+/-! ## Höchstsatzvergleich für alle Beträge -/
+
+/-- Befund (alle Beträge, folgt aus der Definition): Der Vergleich ohne Rundung ist ein Vergleich mit dem abgerundeten
+    Anteil: `ueberExakt ms basis promille` gilt genau dann, wenn `ms` über `basis * promille / 1000` (Division mit
+    Rest) liegt. Der letzte Betrag innerhalb des Höchstsatzes ist also der abgerundete Anteil. -/
+theorem ueberExakt_gdw (ms basis promille : Nat) :
+    ueberExakt ms basis promille = true ↔ basis * promille / 1000 < ms := by
+  simp only [ueberExakt, decide_eq_true_eq]
+  rw [Nat.div_lt_iff_lt_mul (by decide)]
+
+/-- Befund (alle Beträge, folgt aus der Definition von `Mindeststandards.rund`): Der gerundete Vergleich liegt über dem
+    kaufmännisch gerundeten Anteil. -/
+theorem ueberGerundet_gdw (ms basis promille : Nat) :
+    ueberGerundet ms basis promille = true ↔ rund basis promille < ms := by
+  simp [ueberGerundet]
+
+/-- Befund (alle Beträge): Die kaufmännische Rundung des Höchstsatzes verschiebt die Grenze um höchstens einen Cent nach
+    oben: Der gerundete Anteil ist der abgerundete oder um einen Cent höher. -/
+theorem rund_hoechstens_ein_cent (basis promille : Nat) :
+    basis * promille / 1000 ≤ rund basis promille ∧ rund basis promille ≤ basis * promille / 1000 + 1 := by
+  unfold rund
+  omega
+
+/-- Befund (alle Beträge): Was nach der gerundeten Rechnung über dem Höchstsatz liegt, liegt auch exakt gerechnet darüber.
+    Die Rundung macht den Vergleich nur nachsichtiger, nie strenger. -/
+theorem ueberGerundet_impl_ueberExakt (ms basis promille : Nat) (h : ueberGerundet ms basis promille = true) :
+    ueberExakt ms basis promille = true := by
+  rw [ueberGerundet_gdw] at h
+  rw [ueberExakt_gdw]
+  have := rund_hoechstens_ein_cent basis promille
+  omega
+
+/-- Befund (alle Beträge): Beide Vergleiche sind in `ms` monoton: Wer bei einem Betrag über dem Höchstsatz liegt, liegt
+    bei jedem höheren Betrag erst recht darüber, gerundet wie exakt. -/
+theorem ueber_mono (ms ms' basis promille : Nat) (h : ms ≤ ms') :
+    (ueberGerundet ms basis promille = true → ueberGerundet ms' basis promille = true) ∧
+    (ueberExakt ms basis promille = true → ueberExakt ms' basis promille = true) := by
+  simp only [ueberGerundet_gdw, ueberExakt_gdw]
+  omega
+
+/-- Befund (alle Beträge, scharf): Beide Rechnungen gehen genau dann verschieden aus, und zwar exakt „über“, gerundet
+    „nicht über“, wenn der Betrag der gerundete Anteil ist und dieser um einen Cent über dem abgerundeten liegt (der
+    Anteil also ab einem halben Cent aufwärts gerundet wird). Es gibt höchstens einen solchen Betrag je Basiswert und
+    Promillesatz: das Rundungsfenster ist einen Cent breit. -/
+theorem rundungsfenster (ms basis promille : Nat) :
+    (ueberExakt ms basis promille = true ∧ ueberGerundet ms basis promille = false) ↔
+      (ms = rund basis promille ∧ rund basis promille = basis * promille / 1000 + 1) := by
+  have h := rund_hoechstens_ein_cent basis promille
+  have h2 : ueberGerundet ms basis promille = false ↔ ¬ rund basis promille < ms := by
+    rw [← Bool.not_eq_true, ueberGerundet_gdw]
+  rw [h2, ueberExakt_gdw]
+  omega
+
+/-- Beispiel zu `rundungsfenster` (2024 und 2025, Paare): Der Basiswert 1 155,84 Euro mit 700 Promille ergibt abgerundet
+    809,08 und gerundet 809,09 Euro; nur dieser eine Betrag liegt exakt darüber, gerundet nicht. Für 2025 (1 209,01 Euro)
+    ebenso 846,30 gegen 846,31 Euro. -/
+example :
+    115584 * 700 / 1000 = 80908 ∧ rund 115584 700 = 80909 ∧
+    ueberExakt 80909 115584 700 = true ∧ ueberGerundet 80909 115584 700 = false ∧
+    120901 * 700 / 1000 = 84630 ∧ rund 120901 700 = 84631 ∧
+    ueberExakt 84631 120901 700 = true ∧ ueberGerundet 84631 120901 700 = false := by
+  decide
+
+/-- Beispiel zu `rundungsfenster` (Basis 1 229,89 Euro, 700 Promille, also 2026 bei Paaren): Hier fällt das Fenster weg, der
+    abgerundete und der gerundete Anteil sind gleich (860,92 Euro), daher gehen beide Rechnungen für jeden Betrag gleich aus. -/
+example :
+    122989 * 700 / 1000 = 86092 ∧ rund 122989 700 = 86092 := by
   decide
 
 /-! ## Kundmachung -/
