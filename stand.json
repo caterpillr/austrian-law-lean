@@ -13478,6 +13478,7 @@
       "dateien": [
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/KSchG/Reihenfolge.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/KSchG/RuecktrittAblauf.lean"
       ]
