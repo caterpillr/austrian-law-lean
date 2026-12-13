@@ -1527,3 +1527,8 @@ import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Zinsen
 import AustrianLawLean.Fragen.Bausparen
+import AustrianLawLean.Fragen.Gesundheitsberufe
+import AustrianLawLean.HebG.Berechtigung
+import AustrianLawLean.MTDG.Berechtigung
+import AustrianLawLean.PsychG.Berechtigung
+import AustrianLawLean.PsychThG.Berechtigung

@@ -52005,6 +52005,86 @@
       "dateien": [
         "AustrianLawLean/BSpG/Sicherstellung.lean"
       ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40243905",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40243911",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264008",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40264062",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261779",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40261826",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40155190",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40155191",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
     }
   ],
   "judikatur": [
