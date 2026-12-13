@@ -10,7 +10,7 @@ import AustrianLawLean.UG.Studium
 
 Fassung: RIS, geltende Fassung vom 13. Dezember 2026, Hochschulgesetz 2005 (Gesetzesnummer `20004626`,
 BGBl. I Nr. 30/2006). § 44 (`NOR40232442`, in Kraft seit 1. 10. 2021), § 55 (`NOR40270677`, seit 1. 9. 2025),
-§ 59 (`NOR40282030`, seit 3. 12. 2026), § 63a (`NOR40261656`, seit 1. 5. 2024).
+§ 25 (`NOR40237271`), § 59 (`NOR40282030`, seit 3. 12. 2026), § 63a (`NOR40261656`, seit 1. 5. 2024).
 
 Zitate:
 * **§ 59 Abs 1 HG (Auszug):** „Die Zulassung zu einem Studium erlischt, wenn die oder der Studierende 1. sich vom
@@ -70,8 +70,9 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 
 * **Hochschule und Universität rechnen die Mindeststudienleistung gleich
   (`erloeschenMindest_wie_ug`):** Für jede Zahl von Semestern und ECTS-Punkten und jede entschiedene Angabe zur
-  Behinderung kommt § 63a HG zum selben Ergebnis wie § 59a UG (`UG.Studium.erlischt`); die beiden Normen
-  unterscheiden sich nur dort, wo das Gesetz es sagt (Bachelor- gegenüber Bachelor- und Diplomstudien).
+  Behinderung kommt die Entscheidungsfunktion zu § 63a HG zum selben Ergebnis wie die zu § 59a UG
+  (`UG.Studium.erlischt`). Nicht verglichen sind die Frist, die Zählung der Anerkennungen und das Übergangsrecht des UG
+  (§ 143 Abs 78 UG, siehe `UG/Studium.lean`).
 * **Feststehend schlägt offen (`erloeschenMindest_nein_ohne_pflicht`):** Hat jemand vier zählende Semester noch
   nicht hinter sich oder mindestens 16 ECTS, so ist das Erlöschen „nein“, auch wenn offen ist, ob eine Behinderung
   nach § 3 BGStG vorliegt.
@@ -83,7 +84,7 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
   (`rechtzeitig_gdw_beide`):** Sie ist rechtzeitig genau dann, wenn Meldung und Beiträge bis zum 31. Oktober bzw.
   31. März eingelangt sind (Lesart, siehe unten).
 * **Nicht jedes Erlöschen wird mitgeteilt (`mitteilungspflichtig`):** Z 1, 2, 2a, 5, 6 und 8 stehen nicht in
-  § 59 Abs 3; wer die Zulassung deshalb verliert, bekommt nach dem Gesetz keine Mitteilung, kann aber einen
+  § 59 Abs 3; das Gesetz ordnet für sie keine schriftliche Mitteilung an (bei Z 8 ergeht ein Bescheid), die oder der Studierende kann aber einen
   Feststellungsbescheid beantragen (Abs 3 Satz 2).
 
 ## Lesarten
@@ -95,14 +96,21 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 * **Wirksamkeit der Meldung der Fortsetzung (§ 55):** § 55 Abs 2 sagt nur, dass die Meldung „unwirksam“ ist, solange
   die Beiträge nicht eingelangt sind. Dass sie mit dem späteren der beiden Tage wirksam wird und dass der 31.
   Oktober bzw. 31. März dafür der letzte rechtzeitige Tag ist, ist eine Lesart (`wirksamAb`).
-* **Frist des § 44 Abs 1 Satz 3:** Das Gesetz verweist nicht auf § 32 AVG; das Modell wendet die AVG-Regeln für
+* **Frist des § 44 Abs 1 Satz 3:** Das Gesetz verweist nicht ausdrücklich auf § 32 AVG, ordnet aber in § 25 Abs 1 HG (`NOR40237271`) an:
+  „Für Verfahren der Organe der Pädagogischen Hochschule auf Grund dieses Bundesgesetzes ist das AVG anzuwenden.“ Das Modell wendet die AVG-Regeln für
   Fristen nach Wochen an, einschließlich der Verschiebung nach § 33 Abs 2 AVG (Anwendung). Ob die Postlaufregel
   des § 33 Abs 3 AVG gilt, ist nicht modelliert.
+* **Stichtage ohne Verschiebung:** Für die Stichtage der §§ 51, 55 und 63a (5. 9., 31. 10., 31. 3. usw.) rechnet das Modell
+  mit dem Kalendertag; ob ein Samstag, Sonntag oder Feiertag als Fristende nach § 33 Abs 2 AVG auf den nächsten Werktag
+  verschoben wird, ist nicht modelliert (und im Gesetz nicht ausdrücklich geregelt).
 * **Behinderung nach § 3 BGStG (§ 63a Abs 5):** Ob eine Behinderung im Sinn des § 3 BGStG vorliegt, ist als
   `Wertung` Eingabe des Aufrufers.
 
 ## Nicht modelliert
 
+* Ein anhängiger Antrag nach § 43a Abs 4 (Z 7): `antragStattgegeben = false` heißt: kein Antrag oder ein zurück- oder abgewiesener Antrag; über
+  einen noch nicht entschiedenen Antrag sagt das Modell nichts (der Aufrufer setzt Z 7 erst nach der Entscheidung ein). Ebenso
+  geht der Ausgang `offen` von `erloeschenMindest` nicht in `gruende` ein (dort steht `mindeststudienleistungFehlt` als Bool).
 * Die Zahl der zulässigen Wiederholungen von Prüfungen und die Voraussetzungen der Aufhebung einer Prüfung
   (schwerer Mangel, glaubhaft gemacht), die Verfahren zum Antrag nach § 43a Abs 4 und der Ausschluss nach Z 8
   (Bescheid des Rektorats, Satzung).

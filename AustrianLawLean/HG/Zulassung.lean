@@ -72,6 +72,9 @@ Abfragen siehe `HG/Fristen.lean`). Das Modell setzt nur den Wortlaut um.
   Zulassungen nach Abs 7 Satz 2 (das Rektorat erklärt sie von Amts wegen für nichtig).
 * Der Ablauf von „zwei Studienjahren“ (Abs 6 letzter Satz) als Datum: Der Begriff „Studienjahr“ ist hier nicht
   gerechnet, das Modell nennt nur die Sperre (`gesperrtZweiStudienjahre`).
+* Bei Z 3 (letzte Wiederholung) gilt die Sperre nach dem Wortlaut „an der Pädagogischen Hochschule“ bzw. den beteiligten
+  Bildungseinrichtungen; das Modell fragt dort nicht nach der Hochschule und gilt daher nur für die neuerliche Zulassung
+  an derselben Hochschule (Annahme der Eingabe).
 * Gemeinsam eingerichtete Studien (Abs 6): hier wird „Pädagogische Hochschule“ so gelesen, dass sie die beteiligten
   Bildungseinrichtungen einschließt.
 
@@ -131,12 +134,14 @@ theorem eignung_nur_bei_lehramt (b : Bewerbung) (e : Wertung) (h : b.lehramtOder
     voraussetzungen { b with eignung := e } = voraussetzungen b := by
   simp [voraussetzungen, h]
 
-/-- **Satz:** Bei einem Studium nach Abs 2 genügt die Eignung allein nicht: Sie kann das Ergebnis nur dann
-    entscheiden, wenn alles Übrige feststeht (`nein` bei verneinter Eignung, wenn Reife und Deutsch passen). -/
+/-- **Satz:** Bei einem Studium nach Abs 2 entscheidet eine feststehend verneinte Eignung allein (`nein`), auch
+    wenn Reife und Deutschkenntnisse offen oder gegeben sind (feststehend schlägt offen). -/
 theorem eignung_verneint_nein (b : Bewerbung) (h : b.lehramtOderPaedagogisch = true)
-    (h1 : b.allgemeineReifeLiegtVor = true) (h2 : b.besondereReifeLiegtVor = true)
-    (h3 : b.deutschkenntnisse = .ja) (h4 : b.eignung = .nein) : voraussetzungen b = .nein := by
-  simp [voraussetzungen, h, h1, h2, h3, h4, ofBool, und]
+    (h4 : b.eignung = .nein) : voraussetzungen b = .nein := by
+  obtain ⟨a, c, d, l, e⟩ := b
+  simp only at h h4
+  subst h h4
+  cases a <;> cases c <;> cases d <;> rfl
 
 /-- **Satz:** Sind Reife und Deutsch gegeben, liegt die Zulassung bei einem Studium nach Abs 2 allein an der
     Eignungswertung. -/
