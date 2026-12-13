@@ -75,6 +75,12 @@ Abfrage `ris.py judikatur "ABGB §713" --gericht Justiz` am 4. Dezember 2026.
   Verfügung aufgehoben (§ 584 Abs 2 Satz 2); das frühere Testament gilt dann wieder, wenn es nicht
   anders zerstört wurde.
 
+* **Allaussagen (Abschnitt „Allaussagen“):** `aufhebung_ganz_gdw`, `aufhebung_keine_gdw`,
+  `widerruft_ausdruecklich_gdw`, `widerruft_zerstoerung_gdw`, `fruehere_lebt_auf_gdw`,
+  `fruehere_nach_nottestament_gdw`, `widerruf_vermutet_gdw` kennzeichnen für alle Eingaben genau, wann
+  das Modell aufhebt, widerrufen sieht oder wieder aufleben lässt. Sie sagen nur etwas über das Modell
+  (Lesart der Normen), nicht über Rechtsprechung.
+
 **Annahmen:** „Im Zweifel“ ist als Regelfall modelliert (es gibt keinen Parameter `zweifel`), kein Beweisregelmodell. Ist erkennbar, dass das
 frühere Testament „zum Teil“ weiter bestehen soll (§ 713 Abs 1), gibt `aufhebung` bei `fortbestandErkennbar`
 nur `.keine` aus; die Teilaufhebung ist nicht ausdifferenziert. „Testament“ heißt
@@ -292,6 +298,133 @@ theorem vermutung_widerruf_vermaechtnis :
     widerrufVermutet (.veraeussert false true) = false ∧
     widerrufVermutet (.umgestaltet true true) = true ∧
     widerrufVermutet (.umgestaltet true false) = false := by
+  decide
+
+/-! ## Allaussagen (Tiefe): genaue Kennzeichnungen statt Einzelwerten
+
+Die Sätze oben prüfen einzelne Werte. Die folgenden gelten für alle Eingaben. Sie ändern keine
+Definition; es sind Aussagen über das Modell (Lesart der Normen wie in den Definitionen), nicht neue
+Rechtssätze. -/
+
+/-- §§ 713, 714: Genau dann ganz aufgehoben, wenn die spätere Verfügung gültig ist, der Fortbestand
+    nicht erkennbar ist und entweder beide Testamente sind oder ein früheres Kodizill durch ein
+    späteres Testament über die gesamte Verlassenschaft aufgehoben wird (§ 713 Abs 2). -/
+theorem aufhebung_ganz_gdw (f s : Art) (g v k : Bool) :
+    aufhebung f s g v k = .ganz ↔
+      g = true ∧ k = false ∧ s = .testament ∧ (f = .testament ∨ v = true) := by
+  cases g <;> cases f <;> cases s <;> cases v <;> cases k <;> simp [aufhebung]
+
+/-- § 714: Eine gültige spätere Verfügung ohne Erbeinsetzung hebt nie ganz auf, sondern nur soweit sie
+    widerspricht. Lesart: Der Vorbehalt des erkennbaren Fortbestands steht nur in § 713 Abs 1 (für
+    Testamente); das Modell wendet ihn auf § 714 nicht an, weil § 714 ihn nicht nennt. -/
+theorem aufhebung_kodizill_nie_ganz (f : Art) (v k : Bool) :
+    aufhebung f .kodizill true v k = .soweitWiderspruch := by
+  cases f <;> simp [aufhebung]
+
+/-- Genau dann besteht die frühere Verfügung fort (`.keine`), wenn die spätere ungültig ist oder
+    der Fortbestand erkennbar ist oder ein früheres Kodizill von einem Testament betroffen ist, das nicht
+    über die gesamte Verlassenschaft verfügt. -/
+theorem aufhebung_keine_gdw (f s : Art) (g v k : Bool) :
+    aufhebung f s g v k = .keine ↔
+      g = false ∨ (s = .testament ∧ (k = true ∨ (f = .kodizill ∧ v = false))) := by
+  cases g <;> cases f <;> cases s <;> cases v <;> cases k <;> simp [aufhebung]
+
+/-- Ein erkennbarer Fortbestand (§ 713 Abs 1) hebt nie mehr auf als ein nicht erkennbarer, soweit das
+    Modell ihn kennt: Die Aufhebungswirkung ist in `fortbestandErkennbar` nicht wachsend. -/
+theorem aufhebung_fortbestand_nie_mehr (f s : Art) (g v : Bool) :
+    aufhebung f s g v true = .keine ∨ aufhebung f s g v true = aufhebung f s g v false := by
+  cases g <;> cases f <;> cases s <;> cases v <;> simp [aufhebung]
+
+/-- § 719, § 718: Ein ausdrücklicher Widerruf wirkt genau dann, wenn der Verfügende testierfähig ist und
+    die Erklärung formgültig ist. -/
+theorem widerruft_ausdruecklich_gdw (t : Bool) (f : Pruefung) :
+    widerruft t (.ausdruecklich f) = true ↔ t = true ∧ f = .formgueltig := by
+  cases t <;> cases f <;> simp [widerruft, Pruefung.istGueltig]
+
+/-- § 721 Satz 1 und 2, § 718: Ein Widerruf durch Zerstören wirkt genau dann, wenn der Verfügende
+    testierfähig ist, die Urkunde selbst zerstört hat und nicht nur eine von mehreren gleichlautenden
+    zerstört wurde. -/
+theorem widerruft_zerstoerung_gdw (t : Bool) (z : Zerstoerung) :
+    widerruft t (.zerstoerung z) = true ↔
+      t = true ∧ z.durchVerfuegenden = true ∧ z.nurEineVonMehreren = false := by
+  obtain ⟨d, n, b⟩ := z
+  cases t <;> cases d <;> cases n <;> cases b <;> simp [widerruft, folgeZerstoerung]
+
+/-- § 722: Zufall und Inhaltsbeweis ändern nichts, wenn der Verfügende selbst zerstört hat; und die
+    Folgen `bleibtWirksam` und `beweisFehlt` treten nur bei Zerstörung durch einen anderen oder
+    durch Zufall auf. -/
+theorem folge_zufall_nur_ohne_verfuegenden (z : Zerstoerung) :
+    (folgeZerstoerung z = .bleibtWirksam ∨ folgeZerstoerung z = .beweisFehlt →
+      z.durchVerfuegenden = false) ∧
+    (z.durchVerfuegenden = true →
+      folgeZerstoerung { z with zufallUndInhaltBewiesen := !z.zufallUndInhaltBewiesen } =
+        folgeZerstoerung z) := by
+  obtain ⟨d, n, b⟩ := z
+  cases d <;> cases n <;> cases b <;> simp [folgeZerstoerung]
+
+/-- Wird die Urkunde nicht vom Verfügenden zerstört, wirkt sie nie als Widerruf, gleich wie
+    die übrigen Angaben lauten (§ 721 gilt nur für die Zerstörung durch den Verfügenden). -/
+theorem zufall_nie_widerruf (t : Bool) (z : Zerstoerung) (h : z.durchVerfuegenden = false) :
+    widerruft t (.zerstoerung z) = false := by
+  cases hz : widerruft t (.zerstoerung z)
+  · rfl
+  · have := (widerruft_zerstoerung_gdw t z).1 hz
+    simp_all
+
+/-- § 723: Die frühere Verfügung lebt genau dann wieder auf, wenn sie unversehrt blieb und nicht bloß
+    mündlich (ohne notarielle Form) war. -/
+theorem fruehere_lebt_auf_gdw (u m n : Bool) :
+    fruehereLebtAuf u m n = true ↔ u = true ∧ (m = false ∨ n = true) := by
+  cases u <;> cases m <;> cases n <;> simp [fruehereLebtAuf]
+
+/-- § 723 Satz 2: Eine mündliche notarielle Verfügung lebt wie eine schriftliche wieder auf; nur die
+    übrige mündliche nicht. -/
+theorem fruehere_notariell_wie_schriftlich (u : Bool) :
+    fruehereLebtAuf u true true = fruehereLebtAuf u false false := by
+  cases u <;> simp [fruehereLebtAuf]
+
+/-- § 584 Abs 2 Satz 2: Die frühere Verfügung ist genau dann wirksam, wenn das Nottestament sie nicht
+    widerrufen hat oder nicht mehr besteht. -/
+theorem fruehere_nach_nottestament_gdw (w : Bool) (m : Option Nat) :
+    fruehereWirksamNachNottestament w m = true ↔ w = false ∨ nottestamentBesteht m = false := by
+  cases w <;> cases hb : nottestamentBesteht m <;> simp [fruehereWirksamNachNottestament, hb]
+
+/-- Ab dem dritten Monat nach Wegfall der Gefahr ist die frühere Verfügung in jedem Fall wirksam;
+    vorher nur, wenn das Nottestament sie nicht widerrufen hat (ganze Monate, vereinfacht wie in
+    `nottestamentBesteht`). -/
+theorem fruehere_nach_nottestament_ab_drei_monaten (w : Bool) (m : Nat) (h : 3 ≤ m) :
+    fruehereWirksamNachNottestament w (some m) = true := by
+  have : ¬ m < 3 := by omega
+  cases w <;> simp [fruehereWirksamNachNottestament, nottestamentBesteht, this]
+
+/-- § 724 Abs 2: In keinem der Ausnahmefälle wird der Widerruf vermutet, und außerhalb davon genau dann,
+    wenn die Voraussetzung des Abs 1 vorliegt (Z 1 und Z 2 ohne weitere Angabe, Z 3: Gestaltverlust
+    mit Einwilligung). -/
+theorem widerruf_vermutet_gdw (e : Eingriff) :
+    widerrufVermutet e = true ↔
+      (∃ a, e = .forderung a ∧ a = false) ∨
+      (∃ a z, e = .veraeussert a z ∧ a = false ∧ z = false) ∨
+      (∃ v m, e = .umgestaltet v m ∧ v = true ∧ m = true) := by
+  cases e <;> simp [widerrufVermutet]
+
+/-- Ein Beispiel für die Zusammensetzung von § 721 und § 723: Zerstört der Verfügende ein späteres
+    Testament (Widerruf wirkt), lebt das unversehrte frühere schriftliche Testament im Zweifel wieder
+    auf. -/
+example :
+    widerruft true (.zerstoerung { durchVerfuegenden := true }) = true ∧
+    fruehereLebtAuf true false false = true := by
+  decide
+
+/-- Beispiel zu `fruehere_nach_nottestament_gdw`: das Nottestament hat widerrufen und besteht noch
+    (zwei Monate nach Wegfall): die frühere Verfügung ist nicht wirksam; nach drei Monaten schon. -/
+example :
+    fruehereWirksamNachNottestament true (some 2) = false ∧
+    fruehereWirksamNachNottestament true (some 3) = true := by
+  decide
+
+/-- Beispiel zu `aufhebung_ganz_gdw`: ein späteres Testament ohne Gesamtverfügung hebt ein früheres
+    Kodizill nicht auf (§ 713 Abs 2). -/
+example : aufhebung .kodizill .testament true false false = .keine := by
   decide
 
 end AustrianLawLean.ABGB.TestamentWiderruf
