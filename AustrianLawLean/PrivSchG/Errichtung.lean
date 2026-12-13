@@ -59,7 +59,8 @@ Entscheidung.
   eröffnet, eröffnet daher nie in einer noch laufenden Untersagungsfrist (`rechtzeitige_anzeige_keine_laufende_frist`).
 * **Die Klemmregel greift bei der Dreimonatsfrist, nicht bei den zwei Monaten (`frist_klemmregel`):** Bei einer Anzeige am
   31. August 2026 endet die Untersagungsfrist am 31. Oktober 2026 (der Oktober hat 31 Tage); die früheste Eröffnung liegt am
-  30. November 2026, weil der 31. November fehlt.
+  30. November 2026, weil der 31. November fehlt (Lesart (1): Vorwärtsrechnung ab Anzeige; vom Eröffnungstag rückwärts gerechnet
+  wäre die Grenze für eine Eröffnung am 30. November der 30. August, und eine Anzeige am 31. August wäre zu spät).
 * **Eine zu kurze Anzeigefrist hat keine eigene Rechtsfolge im Wortlaut (`eroeffnung_in_laufender_frist_nicht_lit_a`):** Wer mit
   Anzeige, aber vor Ablauf der zwei Monate und ohne Untersagung eröffnet, erfüllt den Wortlaut des § 24 Abs 1 lit a („ohne
   Anzeige oder nach Untersagung“) nicht. Ob § 7 Abs 2 Satz 2 („kann sie eröffnet werden“) eine Eröffnung in der laufenden
@@ -80,12 +81,14 @@ Rechnungen können sich am Monatsende um Tage unterscheiden (siehe `Grundlagen.D
 Einbringung“ enden mit dem Tag, der durch seine Zahl dem Tag der Einbringung entspricht (vorwärts gerechnet, Klemmregel); der
 Tag ist noch rechtzeitig, eine Verlängerung nach § 33 Abs 2 AVG (Samstag, Sonntag, Feiertag) ist nicht modelliert. (3) Eine
 Untersagung gilt im Modell als erfolgt, wenn der Bescheid an oder vor dem Stichtag erging. (4) „Kann sie eröffnet werden“ ist ab
-dem Tag nach dem Fristende möglich.
+dem Tag nach dem Fristende möglich: Das Modell folgt dem Wortlaut des Abs 2 Satz 2 und lässt die Dreimonatsfrist des Abs 1, die an
+die beabsichtigte Eröffnung anknüpft, für eine frühere tatsächliche Eröffnung außer Betracht; ob Abs 1 eine solche Eröffnung
+ausschließt, sagt der Wortlaut nicht ausdrücklich (zwischen Fristende der Behörde und Ablauf von drei Monaten, `eroeffnung_in_laufender_frist_nicht_lit_a`).
 
 ## Nicht modelliert
 
 * Was „Nachweis der Erfüllung“ (Abs 1) verlangt, und ob die Bedingungen erfüllt sind (siehe `PrivSchG/Schulerhalter.lean`);
-  die Pflicht zur Untersagung ist nur als Verknüpfung der Wertungen modelliert (`untersagungsPflicht`).
+  die Pflicht zur Untersagung ist nur als Verknüpfung der Wertungen modelliert (`untersagungsPflicht`); § 5 Abs 6 nur als Monatsfrist (`verwendungUntersagungRechtzeitig`), nicht die Gründe.
 * § 8 Abs 1 (Erlöschen des Rechts zur Schulführung: Auflassung, Wegfall der Bedingungen des § 4, ein Jahr ohne Schulführung,
   Überlassung des Schulvermögens, Tod des Schulerhalters mit Weiterführung durch die Erben bis zum Ende des Schuljahres).
 * § 8 Abs 2: die „angemessene Frist“ (Ermessen); § 7 und § 8 in der Fassung ab 1. 1. 2027; § 24 Abs 1 lit b bis f und Abs 2; die
@@ -101,8 +104,9 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLe
 
 /-! ## Anzeige und Untersagung (§ 7 Abs 1 und 2) -/
 
-/-- Das Datum, ab dem die Eröffnung nach § 7 Abs 1 („mindestens drei Monate vor der beabsichtigten Eröffnung“) liegen darf:
-    Anzeige plus drei Monate (Lesart (1)). -/
+/-- Das früheste beabsichtigte Eröffnungsdatum, für das die Anzeige nach § 7 Abs 1 („mindestens drei Monate vor der beabsichtigten
+    Eröffnung“) rechtzeitig ist: Anzeige plus drei Monate (Lesart (1)). Ob eine frühere Eröffnung, wenn die Untersagungsfrist
+    abgelaufen ist, nach Abs 2 Satz 2 zulässig ist, regelt `lage` (Lesart (4)). -/
 def fruehesteEroeffnung (anzeige : Datum) : Datum := anzeige.plusMonate 3
 
 /-- Ende der Frist, binnen der die Behörde nach § 7 Abs 2 Satz 1 („binnen zwei Monaten ab dem Zeitpunkt der Einbringung der
@@ -130,12 +134,14 @@ inductive Lage where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 2: Die Lage am `stichtag`, gegeben die Anzeige (`none` = keine) und der Tag einer Untersagung (`none` = keine).
-    Eine Untersagung zählt nur, wenn sie rechtzeitig war und am Stichtag schon ergangen ist (Lesart (3)); ist die Frist am
+    Liegt der Stichtag vor der Einbringung der Anzeige, war am Stichtag keine Anzeige eingebracht (`ohneAnzeige`). Eine Untersagung zählt nur, wenn sie rechtzeitig war und am Stichtag schon ergangen ist (Lesart (3)); ist die Frist am
     Stichtag abgelaufen, ist die Eröffnung möglich (Lesart (4)). -/
 def lage (anzeige untersagung : Option Datum) (stichtag : Datum) : Lage :=
   match anzeige with
   | none => .ohneAnzeige
   | some a =>
+    if Datum.lt stichtag a then .ohneAnzeige
+    else
     match untersagung with
     | some u =>
       if untersagungRechtzeitig a u && Datum.le u stichtag then .untersagt
@@ -162,7 +168,7 @@ theorem plusMonate_zwei_lt_drei (a : Datum) (ha : a.gueltig = true) (h2000 : 200
     (by simp only [Datum.plusMonate]; omega) hl
 
 /-- **Die zwei Monate enden vor dem frühesten Eröffnungstag:** Für jede Anzeige (gültiges Datum ab 2000) liegt das Ende der
-    Untersagungsfrist streng vor dem Tag, ab dem § 7 Abs 1 die Eröffnung zulässt. -/
+    Untersagungsfrist streng vor dem frühesten beabsichtigten Eröffnungsdatum, für das die Anzeige nach § 7 Abs 1 rechtzeitig ist. -/
 theorem untersagung_vor_fruehester_eroeffnung (a : Datum) (ha : a.gueltig = true) (h2000 : 2000 ≤ a.jahr) :
     Datum.toTag (untersagungsfristEnde a) < Datum.toTag (fruehesteEroeffnung a) :=
   plusMonate_zwei_lt_drei a ha h2000
@@ -172,8 +178,8 @@ example : untersagungsfristEnde ⟨2026, 3, 15⟩ = ⟨2026, 5, 15⟩ ∧ fruehe
   decide
 
 /-- **Wer rechtzeitig anzeigt und zum beabsichtigten Tag eröffnet, eröffnet nie in einer laufenden Frist:** Ist die Anzeige nach
-    Abs 1 rechtzeitig und wurde nicht (rechtzeitig) untersagt, ist die Lage am beabsichtigten Eröffnungstag
-    `eroeffnungMoeglich`. -/
+    Abs 1 rechtzeitig und wurde nicht untersagt, ist die Lage am beabsichtigten Eröffnungstag `eroeffnungMoeglich`
+    (die verspätete Untersagung behandelt `verspaetete_untersagung_wirkt_nicht`). -/
 theorem rechtzeitige_anzeige_keine_laufende_frist (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true)
     (h2000 : 2000 ≤ a.jahr) (hb2000 : 2000 ≤ b.jahr) (h : anzeigeRechtzeitig a b = true) :
     lage (some a) none b = .eroeffnungMoeglich := by
@@ -193,7 +199,16 @@ theorem rechtzeitige_anzeige_keine_laufende_frist (a b : Datum) (ha : a.gueltig 
   have hlt2 : Datum.lt (untersagungsfristEnde a) b = true :=
     Datum.lt_of_toTag_lt _ b hfe hb hb2000 (by omega)
   have hnot : Datum.le b (untersagungsfristEnde a) = false := Datum.le_eq_false_of_lt _ _ hlt2
-  simp [lage, hnot]
+  have hd := ha
+  simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  have hlaf : Datum.lt a (fruehesteEroeffnung a) = true := by
+    apply Datum.lt_of_monatsindex <;> (try simp only [fruehesteEroeffnung, Datum.plusMonate]) <;> omega
+  have hta : Datum.toTag a < Datum.toTag (fruehesteEroeffnung a) := Datum.toTag_lt a _ ha hf h2000 hlaf
+  have hlba : Datum.lt b a = false := by
+    cases hc : Datum.lt b a
+    · rfl
+    · exact absurd (Datum.toTag_lt b a hb ha hb2000 hc) (by omega)
+  simp [lage, hnot, hlba]
 
 /-- Grenze der Anzeige: Am 15. Juni 2026 (genau drei Monate nach dem 15. März) ist die Anzeige noch rechtzeitig, am 14. Juni
     nicht mehr. -/
@@ -236,6 +251,14 @@ theorem eroeffnung_in_laufender_frist_nicht_lit_a :
     erfuelltLitAEroeffnung (lage (some ⟨2026, 3, 15⟩) none ⟨2026, 5, 16⟩) = false := by
   decide
 
+/-- Wer vor der Einbringung der Anzeige eröffnet, eröffnet ohne Anzeige: Am Tag vor der Anzeige ist die Lage `ohneAnzeige` und der
+    Tatbestand des § 24 Abs 1 lit a erfüllt; am Tag der Anzeige selbst läuft die Frist. -/
+theorem eroeffnung_vor_anzeige :
+    lage (some ⟨2026, 3, 15⟩) none ⟨2026, 3, 14⟩ = .ohneAnzeige ∧
+    erfuelltLitAEroeffnung (lage (some ⟨2026, 3, 15⟩) none ⟨2026, 3, 14⟩) = true ∧
+    lage (some ⟨2026, 3, 15⟩) none ⟨2026, 3, 15⟩ = .fristLaeuft := by
+  decide
+
 /-! ## Pflicht zur Untersagung (§ 7 Abs 2, § 5 Abs 6) -/
 
 /-- § 7 Abs 2 Satz 1: Die Behörde hat zu untersagen, wenn „die im Abs. 1 angeführten Bestimmungen nicht erfüllt sind“: nicht
@@ -249,6 +272,23 @@ def untersagungsPflicht (schulerhalter leiterUndLehrer schulraeume : Wertung) : 
 theorem untersagungsPflicht_ausgaenge :
     untersagungsPflicht .nein .offen .offen = .ja ∧ untersagungsPflicht .ja .ja .ja = .nein ∧
     untersagungsPflicht .ja .offen .ja = .offen := by
+  decide
+
+/-! ## Untersagung der Verwendung von Leiter und Lehrern (§ 5 Abs 6) -/
+
+/-- § 5 Abs 6: Die Behörde muss die Verwendung des Leiters oder Lehrers „innerhalb eines Monats ab dem Einlangen der Anzeige“
+    untersagen: Eine Untersagung am Tag `u` ist rechtzeitig, wenn sie spätestens an dem Tag ergeht, der durch seine Zahl dem Tag des
+    Einlangens entspricht (Lesart (2), Klemmregel). -/
+def verwendungUntersagungRechtzeitig (einlangen u : Datum) : Bool :=
+  Datum.le u (einlangen.plusMonate 1)
+
+/-- Grenzen: Einlangen am 15. März 2026: am 15. April noch rechtzeitig, am 16. April nicht; Einlangen am 31. Jänner 2026: am
+    28. Februar noch rechtzeitig (Klemmregel), am 1. März nicht. -/
+theorem verwendung_untersagung_grenze :
+    verwendungUntersagungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 4, 15⟩ = true ∧
+    verwendungUntersagungRechtzeitig ⟨2026, 3, 15⟩ ⟨2026, 4, 16⟩ = false ∧
+    verwendungUntersagungRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = true ∧
+    verwendungUntersagungRechtzeitig ⟨2026, 1, 31⟩ ⟨2026, 3, 1⟩ = false := by
   decide
 
 /-! ## Einstellung der Schulführung (§ 8 Abs 2 und 3) -/
