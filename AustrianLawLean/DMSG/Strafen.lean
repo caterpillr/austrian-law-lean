@@ -68,6 +68,11 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
 * **Sondengänger (`fund_delikte_beispiel`):** Der Sondengänger ohne Bewilligung auf einem Acker (Nachforschung
   nach § 10 Abs 1) riskiert bis 25 400 Euro und den Verfall der gefundenen Gegenstände; wer das Gerät auf
   geschütztem Grund zu einem anderen Zweck benutzt (§ 10 Abs 2), bis 5 000 Euro.
+* **Allgemeine Sätze zur Suche (`delikt_gdw_verboten`, `beide_verbote_schwereres_delikt`, `suche_verfall_gdw_abs1`,
+  `bewilligt_kein_delikt`):** Für jede Nachforschung stellt das Modell genau dann ein Delikt fest, wenn § 10 Abs 1
+  oder 2 verletzt ist; bei beiden Verstößen wählt es (Lesart) die Nachforschung mit dem höheren Höchstbetrag; der
+  Verfall kommt nur bei einem Verstoß gegen Abs 1 in Betracht; mit Bewilligung gibt es nie ein Delikt.
+  `hoechstCent_schranken` und `abs9_antiton` gelten für alle Delikte bzw. alle Zeiträume.
 * **Absolute Grenze (`nach_fuenf_jahren_nicht_mehr`):** Nach fünf Jahren (60 Monate) seit Beendigung der Tat
   ist die Verfolgung nach Abs 9 jedenfalls ausgeschlossen; der Beginn der Frist ab Kenntnis des
   Bundesdenkmalamtes ist nicht modelliert.
@@ -250,6 +255,83 @@ theorem rahmen_beispiele :
     rahmen .veraenderung false = none ∧
     rahmen .zerstoerung false = none ∧
     verfolgbarNachAbs9 60 = true ∧ verfolgbarNachAbs9 61 = false := by
+  decide
+
+/-! ### Allgemeine Sätze (für alle Eingaben)
+
+Die Beispielsätze oben prüfen einzelne Werte. Die folgenden gelten für jede Nachforschung und jede Dauer; sie
+sind Folgerungen aus den Definitionen des Modells (Lesart der Zuordnung in `deliktFuerSuche`), keine
+Aussagen über Rechtsprechung. -/
+
+/-- Allgemein: Das Modell stellt zu einer Suche genau dann ein Delikt fest, wenn die Suche nach § 10
+    Abs 1 oder 2 verboten ist. -/
+theorem delikt_gdw_verboten (n : Bodenfunde.Nachforschung) :
+    (deliktFuerSuche n).isSome = Bodenfunde.verboten n := by
+  unfold deliktFuerSuche Bodenfunde.verboten
+  cases h1 : Bodenfunde.verbotenAbs1 n <;> cases h2 : Bodenfunde.verbotenAbs2 n <;> simp
+
+/-- Allgemein (Lesart): Treffen Abs 1 und Abs 2 des § 10 zusammen, wählt das Modell die Nachforschung
+    ohne Bewilligung (§ 37 Abs 3), also das Delikt mit dem höheren Höchstbetrag (25 400 gegen 5 000 Euro). -/
+theorem beide_verbote_schwereres_delikt (n : Bodenfunde.Nachforschung)
+    (h1 : Bodenfunde.verbotenAbs1 n = true) (_h2 : Bodenfunde.verbotenAbs2 n = true) :
+    deliktFuerSuche n = some .nachforschungOhneBewilligung ∧
+    (500000 < 2540000) ∧
+    hoechstCent .metallsuchgeraetAufGeschuetztemGrund true = some 500000 ∧
+    hoechstCent .nachforschungOhneBewilligung true = some 2540000 := by
+  refine ⟨by simp [deliktFuerSuche, h1], by decide, ?_⟩
+  decide
+
+/-- Allgemein: Der Verfall nach Abs 3 Satz 2 kommt für eine Suche nur in Betracht, wenn Abs 1 des § 10
+    verletzt ist; die bloße Verwendung des Geräts auf geschütztem Grund (Abs 2) genügt nicht. -/
+theorem suche_verfall_gdw_abs1 (n : Bodenfunde.Nachforschung) (d : Delikt)
+    (h : deliktFuerSuche n = some d) :
+    verfallMoeglich d = Bodenfunde.verbotenAbs1 n := by
+  unfold deliktFuerSuche at h
+  cases h1 : Bodenfunde.verbotenAbs1 n <;> simp [h1] at h
+  · rw [← h.2]; simp [verfallMoeglich]
+  · subst h; simp [verfallMoeglich]
+
+/-- Allgemein: Mit Bewilligung des Bundesdenkmalamtes stellt das Modell nie ein Delikt der Suche fest. -/
+theorem bewilligt_kein_delikt (n : Bodenfunde.Nachforschung) (h : n.bewilligt = true) :
+    deliktFuerSuche n = none := by
+  have := Bodenfunde.bewilligt_nie_verboten n h
+  have h2 := delikt_gdw_verboten n
+  rw [this] at h2
+  cases hd : deliktFuerSuche n <;> simp_all
+
+/-- Allgemein: Liefert das Modell für ein vorsätzlich begangenes Delikt einen Höchstbetrag in Euro-Cent, liegt
+    er zwischen 2 100 und 50 800 Euro. Dass jedes Delikt außer der Zerstörung einen solchen Betrag hat und die
+    Zerstörung keinen (Tagessätze), zeigen `rangfolge_hoechstbetraege` und `nur_zerstoerung_gerichtlich`. -/
+theorem hoechstCent_schranken (d : Delikt) (c : Nat) (h : hoechstCent d true = some c) :
+    210000 ≤ c ∧ c ≤ 5080000 := by
+  cases d <;> simp [hoechstCent, rahmen] at h <;> subst h <;> decide
+
+/-- Allgemein (§ 37 Abs 9): Die Verfolgbarkeit hört nie wieder auf zu enden: ist die Verfolgung nach `m`
+    Monaten ausgeschlossen, dann auch nach jeder längeren Zeit. -/
+theorem abs9_antiton (m k : Nat) (h : verfolgbarNachAbs9 m = false) :
+    verfolgbarNachAbs9 (m + k) = false := by
+  simp [verfolgbarNachAbs9] at *
+  omega
+
+/-- Beispiele zu den allgemeinen Sätzen: Auf dem geschützten Grundstück sucht der Sondengänger nach Denkmalen
+    (beide Verbote): Nachforschung, Verfall möglich; ohne Suche nach Denkmalen nur das Gerät, kein Verfall;
+    mit Bewilligung kein Delikt; die Schranken der Höchstbeträge werden an beiden Enden erreicht; 61 Monate
+    sind nicht verfolgbar, 60 noch, und 61 + 12 auch nicht. -/
+theorem allgemeine_saetze_beispiele :
+    Bodenfunde.verbotenAbs1 { sondengaenger with grundstueckMitGeschuetztemDenkmal := true } = true ∧
+    Bodenfunde.verbotenAbs2 { sondengaenger with grundstueckMitGeschuetztemDenkmal := true } = true ∧
+    deliktFuerSuche { sondengaenger with grundstueckMitGeschuetztemDenkmal := true }
+      = some .nachforschungOhneBewilligung ∧
+    verfallMoeglich .nachforschungOhneBewilligung = true ∧
+    deliktFuerSuche { sondengaenger with suchtDenkmale := false, grundstueckMitGeschuetztemDenkmal := true }
+      = some .metallsuchgeraetAufGeschuetztemGrund ∧
+    verfallMoeglich .metallsuchgeraetAufGeschuetztemGrund = false ∧
+    hoechstCent .veraeusserungOhneBewilligung true = some 210000 ∧
+    hoechstCent .veraenderung true = some 5080000 ∧
+    verfolgbarNachAbs9 60 = true ∧ verfolgbarNachAbs9 61 = false ∧
+    deliktFuerSuche { sondengaenger with bewilligt := true,
+                                         grundstueckMitGeschuetztemDenkmal := true } = none ∧
+    verfolgbarNachAbs9 (61 + 12) = false := by
   decide
 
 end AustrianLawLean.DMSG.Strafen
