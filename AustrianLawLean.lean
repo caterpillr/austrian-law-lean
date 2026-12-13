@@ -1476,3 +1476,7 @@ import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.GlBG.RahmenAllgemein
+import AustrianLawLean.Fragen.Katastrophenfonds
+import AustrianLawLean.KatFG.Einsatzkraefte
+import AustrianLawLean.KatFG.Landesmittel
+import AustrianLawLean.KatFG.Verteilung

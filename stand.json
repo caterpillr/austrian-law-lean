@@ -51730,6 +51730,78 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40154613",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40263050",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean",
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean",
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40216918",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40263051",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40094194",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "5b",
+      "dokumentnummer": "NOR40245806",
+      "dateien": [
+        "AustrianLawLean/KatFG/Landesmittel.lean"
+      ]
+    },
+    {
+      "kurz": "KatFG 1996",
+      "gesetzesnummer": "10005030",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40263052",
+      "dateien": [
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63478,6 +63550,16 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KatFG 1996 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KatFG/Verteilung.lean",
+        "AustrianLawLean/KatFG/Einsatzkraefte.lean",
+        "AustrianLawLean/KatFG/Landesmittel.lean"
       ]
     }
   ],
