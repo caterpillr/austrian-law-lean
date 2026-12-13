@@ -51720,6 +51720,51 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40218041",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean",
+        "AustrianLawLean/Faelle/Kindeswohlmitteilung.lean",
+        "AustrianLawLean/Fragen/Kinderschutz.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40149674",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kindeswohlmitteilung.lean"
+      ]
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40149676",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40149679",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
     }
   ],
   "judikatur": [
@@ -63460,6 +63505,30 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
       ]
     }
   ],
