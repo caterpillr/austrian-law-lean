@@ -13,8 +13,7 @@ open LandesAbg.Umlagen
 
 /-- **Frage:** Kann die Landesumlage, die Tirol von seinen Gemeinden einhebt (7,46 v. H. der ungekürzten Ertragsanteile), je den Höchstsatz des
     Finanzausgleichs (7,66 %) übersteigen, wie hoch die Ertragsanteile auch sind?
-    **Antwort:** Nein, im Modell nie: Der Satz liegt unter dem Höchstsatz und die Abrundung auf ganze Cent kann die Umlage nur verkleinern. Das gilt
-    für alle gelesenen Sätze außer Oberösterreich (dort wegen des festen Zusatzbetrags nicht für jeden Betrag).
+    **Antwort:** Nein, im Modell nie: Der Satz liegt unter dem Höchstsatz und die Abrundung auf ganze Cent kann die Umlage nur verkleinern. Im Modell gilt das für jedes Jahr (die Befristung des FAG 2024 ab 2029 ist nicht modelliert) und, mit der Annahme, dass der Betrag die Bemessungsgrundlage ohne die im Gesetz genannten Ausnahmen (Spielbankabgabe, Werbeabgabe, Selbstträgerschaft) ist, für alle gelesenen Sätze außer Oberösterreich (dort wegen des festen Zusatzbetrags nicht für jeden Betrag).
     Beispiel: bei Ertragsanteilen von 1.234.567,89 Euro liegt sie im Rahmen. -/
 theorem frage_tirol_rahmen :
     (∀ j ea, imFagRahmen .tirol j ea ≠ some false) ∧ imFagRahmen .tirol 2026 123456789 = some true :=
@@ -23,7 +22,7 @@ theorem frage_tirol_rahmen :
 /-- **Frage:** Die Ertragsanteile aller oberösterreichischen Gemeinden zusammen betragen 400 Mio. Euro. Hält die Landesumlage (6,93 % zuzüglich des festen
     Jahresbetrags von 3 Mio. Euro) dann den Höchstsatz des Finanzausgleichs von 7,66 % ein?
     **Antwort:** Nein, in der Lesart des Modells (Höchstsatz gilt für die Landesumlage insgesamt, auch für den Festbetrag): Der Rahmen ist erst ab Ertragsanteilen von
-    410.958.904,11 Euro sicher eingehalten; bei 2 Mrd. Euro ist er eingehalten. Ab dem Jahr 2044 entfällt der Festbetrag, dann ist er für jeden Betrag eingehalten. -/
+    410.958.904,11 Euro sicher eingehalten; knapp darunter hängt es an der Abrundung (`ooe_rundung_nicht_monoton`); bei 2 Mrd. Euro ist er eingehalten. Ab dem Jahr 2044 entfällt der Festbetrag, dann ist er für jeden Betrag eingehalten. -/
 theorem frage_ooe_festbetrag :
     imFagRahmen .oberoesterreich 2026 40000000000 = some false ∧
     imFagRahmen .oberoesterreich 2026 200000000000 = some true ∧

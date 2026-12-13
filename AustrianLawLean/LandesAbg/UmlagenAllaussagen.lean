@@ -24,7 +24,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
 * **Die Umlage wächst mit den Ertragsanteilen** (`landesumlage_mono`); ob ein Satz gelesen ist, hängt nicht vom Betrag ab
   (`landesumlage_gelesen_unabhaengig`).
 * **Kärnten:** der Satz nach Abschlag fällt mit dem Abschlag (`ktnSatz_anti`) und liegt nie über 7,0 % (`ktnSatz_hoechstens`); die
-  Sätze 2025 bis 2028 steigen von Jahr zu Jahr und bleiben unter 7,0 %, ab 2029 gilt 7,0 % (`kaernten_satz_nicht_fallend`,
+  Sätze fallen ab 2025 von Jahr zu Jahr nie (strenges Steigen zeigt nur das Beispiel zu `ktnSatz`) und bleiben 2025 bis 2028 unter 7,0 %, ab 2029 gilt 7,0 % (`kaernten_satz_nicht_fallend`,
   `kaernten_staffel_unter_gesetz`, `kaernten_ab_2029`).
 * **Oberösterreich, Festbetrag:** ab 2044 gibt es keinen Festbetrag, die Umlage liegt für jeden Betrag im Rahmen
   (`ooe_ab_2044_im_rahmen`). Bis 2043 trägt die Rechnung ohne Rundung genau ab 3 Mio. Euro geteilt durch 0,73 Prozentpunkte
@@ -36,7 +36,7 @@ Am 13. Dezember 2026 gegen das RIS nachgelesen (Abfrage `ris.py "Oö. Bezirksuml
   ohne Verordnung ist genau einer bis 25 v. H. (`hebesatz_ohne_verordnung_gdw`) und dann ist die Umlage höchstens ein Viertel der
   Berechnungsgrundlage (`bezirksumlage_ohne_verordnung_hoechstens_viertel`); mit einer Verordnung ist jeder Hebesatz zulässig
   (`hebesatz_mit_verordnung`, Lesart: Das Modell setzt dem „höheren Hebesatz“ keine Grenze, der Wortlaut nennt keine Zahl).
-* **Aufteilung nach Finanzkraft** (Lesart: „richtet sich nach deren Finanzkraft“ als Verhältnis, so rechnet `anteil`): jeder Anteil
+* **Aufteilung nach Finanzkraft** (Lesart: Das Gesetz sagt nur „richtet sich nach deren Finanzkraft“; Verhältnis zur Summe der Finanzkräfte und Abrundung je Gemeinde sind die Annahme des Modells, so rechnet `anteil`): jeder Anteil
   wächst mit der Finanzkraft (`anteil_mono`), eine einzelne Gemeinde bekommt alles (`anteil_einzige_gemeinde`), und für **beliebig
   viele** Gemeinden verteilt die Rechnung nie mehr als den Gesamtbetrag (`anteile_summe_hoechstens`) und lässt höchstens
   (Zahl der Gemeinden − 1) Cent übrig (`anteile_rest_hoechstens`).
@@ -63,7 +63,7 @@ und zur Summe der Anteile. Die Sätze dieses Moduls sind Aussagen über das Mode
 
 Alles, was `Umlagen` unter „Nicht modelliert“ nennt (Befristung des FAG 2024, Einbehaltung in Teilbeträgen, Berechnungsgrundlage der
 Bezirksumlage als Eingabe), dazu: wie eine Landesregierung den Hebesatz nach § 3 Abs 4 Bezirksumlagegesetz festsetzt, und ob Rundungsreste
-verteilt werden (das Gesetz sagt es nicht).
+verteilt werden (das Gesetz sagt es nicht). Der Zusammenhang von `finanzkraft` (Vorjahr) und `anteil` ist nicht bewiesen: `anteil` bekommt die Finanzkräfte als Eingabe. Die Berechnungsgrundlage der Bezirksumlage ist eine Eingabe in Cent.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -281,7 +281,7 @@ theorem anteil_mono (g fk fk' s : Nat) (h : fk ≤ fk') : anteil g fk s ≤ ante
   · exact Nat.le_refl _
   · exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
 
-/-- Eine einzelne Gemeinde mit Finanzkraft über null bekommt die ganze Umlage. -/
+/-- Eine einzelne Gemeinde mit Finanzkraft über null bekommt die ganze Umlage (Lesart der Aufteilung, siehe Kopf). -/
 theorem anteil_einzige_gemeinde (g fk : Nat) (h : 0 < fk) : anteil g fk fk = g := by
   unfold anteil
   have : fk ≠ 0 := by omega
