@@ -5,7 +5,7 @@ import AustrianLawLean.KSVFG.Anspruch
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Künstler-Sozialversicherungsfondsgesetz (K-SVFG), BGBl. I
 Nr. 131/2000. Dokumentnummern: § 18 `NOR40255002` (ab 1. 1. 2024), § 21 `NOR40220747`, § 22a `NOR40220749` (ab 1. 1. 2020), § 23
-`NOR40168065` (ab 15. 1. 2015). Verordnung über die Anpassung des Beitragszuschusses, BGBl. II Nr. 446/2012 (Gesetzesnummer
+`NOR40168065` (ab 14. 1. 2015). Verordnung über die Anpassung des Beitragszuschusses, BGBl. II Nr. 446/2012 (Gesetzesnummer
 20008136), § 1 `NOR40199562`, § 2 `NOR40199563`.
 
 Zitate:
@@ -173,14 +173,14 @@ theorem aliquot_monate :
 /-- § 18 Abs 3 und § 22a Abs 6: Zwölf Monate Anspruch, drei Monate Ruhen: 1 422 Euro (neun Zwölftel). -/
 theorem ruhen_beispiel : betrag 12 3 = 142200 := by decide
 
-/-- Mehr Monate des Ruhens verringern den Zuschuss nie (Monotonie in den Ruhensmonaten, `Nat`-Subtraktion: ab mehr Ruhensmonaten
+/-- Mehr Monate des Ruhens erhöhen den Zuschuss nie (Monotonie in den Ruhensmonaten, `Nat`-Subtraktion: ab mehr Ruhensmonaten
     als Anspruchsmonaten gebührt nichts). -/
 theorem betrag_ruhen_mono (m r r' : Nat) (h : r ≤ r') : betrag m r' ≤ betrag m r := by
   unfold betrag aliquot zuschussMonate
   exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (by omega))
 
-/-- Der Zuschuss eines Jahres übersteigt nie den Jahresbetrag, auch wenn mehr als zwölf Monate eingegeben werden: Für `m ≤ 12` gilt
-    `aliquot jahresbetrag m ≤ jahresbetrag`. -/
+/-- Der aliquote Zuschuss übersteigt nie den Jahresbetrag, solange höchstens zwölf Monate eingegeben werden (`m ≤ 12`); die
+    Definition `aliquot` begrenzt die Monate nicht selbst (mit 13 Monaten ergäbe sie mehr als den Jahresbetrag). -/
 theorem aliquot_le_jahresbetrag (m : Nat) (h : m ≤ 12) : aliquot jahresbetrag m ≤ jahresbetrag := by
   unfold aliquot jahresbetrag
   omega
