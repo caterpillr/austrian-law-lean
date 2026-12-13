@@ -27,16 +27,20 @@ open BSpG.Begriffe in
 theorem frage_urlaub : erfasst ⟨.sonstiges, .ja⟩ = .nein := by decide
 
 open BSpG.Zinsen in
-/-- **Frage:** Mein Bausparvertrag sagt, die Bausparkasse darf den Einlagenzinssatz nach unten anpassen, wenn der Maßstab im
-    Vertrag fällt, aber bei steigendem Maßstab muss sie ihn nicht erhöhen. Hält diese Klausel § 7 Abs 3 BSpG ein?
-    **Antwort:** Nein, ohne verpflichtende Erhöhung ist die Klausel für einen Verbraucher nach § 7 Abs 3 BSpG nicht verbindlich,
-    gleichgültig ob der Maßstab sonst unbedenklich ist. -/
+/-- **Frage:** Als Verbraucher habe ich einen Bausparvertrag. Die Bausparkasse muss den Einlagenzinssatz nach dem im Vertrag
+    angeführten Maßstab senken, wenn der Maßstab fällt, muss ihn aber bei steigendem Maßstab nicht erhöhen. Ist die Klausel nach
+    § 7 Abs 3 BSpG für mich verbindlich?
+    **Antwort:** Nein, ohne verpflichtend vorgesehene Erhöhung ist die Klausel für einen Verbraucher nach § 7 Abs 3 BSpG nicht
+    verbindlich, auch wenn der Maßstab sachlich gerechtfertigt und von der Bausparkasse unabhängig ist (das zeigt dieser Fall;
+    für jede Klausel ohne verpflichtende Erhöhung gilt es nach `ohne_erhoehung_nein`). -/
 theorem frage_nur_senken : abs3 (muster true .ja .ja false true) = .nein := by decide
 
 open BSpG.Zinsen in
-/-- **Frage:** Die Klausel koppelt den Zinssatz an einen Maßstab im Vertrag und sieht Erhöhung und Herabsetzung vor. Ob der
-    Maßstab von der Bausparkasse unabhängig ist, ist noch nicht entschieden. Wirkt die Klausel dann?
-    **Antwort:** Offen, das Modell entscheidet die Wertung nicht; die übrigen Voraussetzungen sind erfüllt. -/
+/-- **Frage:** Die Klausel in meinem Bausparvertrag koppelt den Einlagenzinssatz an einen Maßstab im Vertrag, der sachlich
+    gerechtfertigt ist, und sieht bei dessen Änderung eine verpflichtende Erhöhung und Herabsetzung vor. Ob die Änderungen des
+    Maßstabes vom Willen der Bausparkasse unabhängig sind, ist nicht entschieden. Ist die Klausel für mich als Verbraucher nach
+    § 7 Abs 3 BSpG verbindlich?
+    **Antwort:** Offen, das Modell entscheidet die Wertung der Unabhängigkeit nicht; die übrigen Voraussetzungen sind erfüllt. -/
 theorem frage_massstab_unabhaengig : abs3 (muster true .ja .offen true true) = .offen := by decide
 
 open BSpG.Sicherstellung in

@@ -51,7 +51,10 @@ einzelnen Bausparer nur mittelbar.
   in Abs 5 Satz 1; Bankgarantien und Bürgschaften von Kreditinstituten (Z 1) und die Haftungsübernahme durch Bund, Land,
   Mitgliedstaat oder Gemeinde (Z 4, 6) sind nicht eingerechnet.
 * **Fonds: nur der Überschuss über 3 vH ist entnehmbar** (`entnahme_grenze`): Bei Bauspareinlagen von 10 000 000 Euro ist
-  ein Fonds von 300 000 Euro der Sockel; darüber liegende Beträge sind frei, ein Cent mehr nicht.
+  300 000 Euro der Sockel. Bei einem Fonds von 350 000 Euro können 50 000 Euro entnommen werden, 50 000,01 Euro nicht.
+* **Die Zuführung von 70 vH ist nur mit einer Rundung erfüllbar** (`zufuehrung_erfuellbar`, `zufuehrung_genau_nur_bei_zehntel`):
+  Das Gesetz regelt die Rundung nicht. Das Modell liest „zu 70 vH“ als den auf einen Cent auf- oder abgerundeten Betrag
+  (Lesart); exakt 70 vH ist in ganzen Cent nur bei einem durch zehn teilbaren Mehrertrag möglich.
 
 ## Nicht modelliert
 
@@ -148,8 +151,9 @@ def ohneBesicherungQuoteOk (b : Bestand) : Bool :=
 /-- Beide Teile von Abs 5 erfüllt. -/
 def quoteOk (b : Bestand) : Bool := gesamtQuoteOk b && ohneBesicherungQuoteOk b
 
-/-- **Satz:** Nutzt eine Bausparkasse die Ausnahme „geringe Höhe“ voll aus (genau 20 vH), bleiben für alle Ersatzsicherheiten
-    zusammen höchstens weitere 20 vH. -/
+/-- **Satz:** Nutzt eine Bausparkasse die Ausnahme „geringe Höhe“ voll aus (genau 20 vH), bleiben für die Ersatzsicherheiten, die
+    auf die Quote zählen (Abs 3 Z 2, 3, 5, 7 bis 9, siehe `zaehltAufQuote`), höchstens weitere 20 vH. Ersatzsicherheiten nach Z 1,
+    4 und 6 sind nicht eingerechnet. -/
 theorem ersatz_rest_nach_deckel (b : Bestand) (h : quoteOk b = true) (hv : b.ohneBesicherung * 100 = b.gesamt * 20) :
     b.mitErsatz * 100 ≤ b.gesamt * 20 := by
   unfold quoteOk gesamtQuoteOk at h
@@ -182,15 +186,32 @@ def zwischendarlehenErlaubt (angelegt traegheitsreserve : Nat) : Bool :=
 theorem zwischendarlehen_grenze :
     zwischendarlehenErlaubt 60000000 100000000 = true ∧ zwischendarlehenErlaubt 60000001 100000000 = false := by decide
 
-/-- **§ 8 Abs 4 Satz 2 BSpG:** Der Mehrertrag ist „zu 70 vH“ dem Fonds zuzuführen. **Lesart:** „zu 70 vH“ heißt genau 70 vH
-    (weder mehr noch weniger); das Gesetz regelt die Rundung nicht, das Modell vergleicht ohne Rundung. -/
+/-- **§ 8 Abs 4 Satz 2 BSpG:** Der Mehrertrag ist „zu 70 vH“ dem Fonds zuzuführen. **Lesart:** „zu 70 vH“ heißt 70 vH, auf einen
+    Cent genau: Der zugeführte Betrag weicht um weniger als einen Cent von 70 vH des Mehrertrags ab (also der auf- oder
+    abgerundete Betrag). Das Gesetz regelt die Rundung nicht; die Lesart schließt weder die eine noch die andere Rundung aus. -/
 def zufuehrungKorrekt (mehrertrag zufuehrung : Nat) : Bool :=
-  zufuehrung * 100 = mehrertrag * 70
+  zufuehrung * 100 ≤ mehrertrag * 70 + 99 && mehrertrag * 70 ≤ zufuehrung * 100 + 99
 
 /-- Bei einem Mehrertrag von 1 000 Euro sind genau 700 Euro zuzuführen, ein Cent mehr oder weniger ist es nicht. -/
 theorem zufuehrung_grenze :
     zufuehrungKorrekt 100000 70000 = true ∧ zufuehrungKorrekt 100000 70001 = false ∧
     zufuehrungKorrekt 100000 69999 = false := by decide
+
+/-- Bei einem Mehrertrag von 1,01 Euro (70 vH sind 70,7 Cent) gelten 70 und 71 Cent, 69 und 72 Cent nicht. -/
+theorem zufuehrung_gerundet :
+    zufuehrungKorrekt 101 70 = true ∧ zufuehrungKorrekt 101 71 = true ∧ zufuehrungKorrekt 101 69 = false ∧
+    zufuehrungKorrekt 101 72 = false := by decide
+
+/-- **Satz:** Für jeden Mehrertrag gibt es einen zulässigen Betrag (abgerundet). -/
+theorem zufuehrung_erfuellbar (m : Nat) : zufuehrungKorrekt m (m * 70 / 100) = true := by
+  unfold zufuehrungKorrekt
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  omega
+
+/-- Exakt 70 vH in ganzen Cent (ohne Rundung) gibt es nur, wenn der Mehrertrag durch zehn teilbar ist; sonst ist keine
+    Zuführung „genau“ 70 vH. -/
+theorem zufuehrung_genau_nur_bei_zehntel (m z : Nat) (h : z * 100 = m * 70) : m % 10 = 0 := by
+  omega
 
 /-- **§ 8 Abs 4 Satz 3 BSpG:** Entnommen werden können „Beträge, die zum Bilanzstichtag 3 vH der Bauspareinlagen übersteigen“.
     **Lesart:** Der Betrag `entnahme` darf höchstens so groß sein, dass der Fonds danach noch mindestens 3 vH der Bauspareinlagen

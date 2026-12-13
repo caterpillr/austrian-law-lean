@@ -4,8 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Bausparkassengesetz: Bausparvertrag und Verwendungszwecke (§ 1 BSpG)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026 (Bausparkassengesetz, BGBl. Nr. 532/1993, Gesetzesnummer
-10004829). § 1 BSpG (`NOR40137551`, in Kraft seit 1. April 2012, zuletzt geändert durch BGBl. I Nr. 103/2005 für
-Abs 1, 4 und 5).
+10004829). § 1 BSpG (`NOR40137551`, in Kraft seit 1. April 2012, Fassung ab 1. April 2012).
 
 Zitate:
 * **§ 1 Abs 1 BSpG:** „Bausparkassen sind Kreditinstitute, die auf Grund einer Konzession nach dem Bankwesengesetz
@@ -53,12 +52,13 @@ Abgefragt: `ris.py judikatur "BSpG"` und `"BSpG §7"` sowie `"Bausparkassengeset
 ## Befunde
 
 * **Wer Gläubiger ist, hängt nicht vom Innenverhältnis ab** (`glaeubiger_unabhaengig`): Nach RS0119033 bleibt der
-  Minderjährige als Vertragspartner Gläubiger, wer immer einzahlt und ob die Zuwendung wirksam war. Das Modell
+  Minderjährige als Vertragspartner Gläubiger, ob die erziehungsberechtigte Person im Namen des Minderjährigen oder als Drittzahler einzahlt und ob die Zuwendung wirksam war (ausgewiesen: folgt aus der Definition `glaeubiger`). Das Modell
   gibt dem Satz die Form: Der Vertragspartner bleibt Gläubiger; Aussagen über die Zuwendung selbst (Schenkung,
   Genehmigung) macht es nicht.
-* **Eine feststehende Verneinung des Bezugs schlägt ein offenes Merkmal** (`erfasst_nein_bei_fehlendem_bezug`): Steht
-  fest, dass ein Vorhaben keinen Wohnbezug hat, ist es nicht „wohnungswirtschaftlich“, gleichgültig wie die anderen
-  Wertungen ausgehen; ohne diese Feststellung bleibt das Ergebnis offen (`erfasst_offen_bei_offenem_bezug`).
+* **Der Bezug entscheidet, wo die Ziffer ihn verlangt** (`erfasst_nein_bei_fehlendem_bezug`,
+  `erfasst_offen_bei_offenem_bezug`): Bei den Verwendungen nach Z 1 bis 5 und Z 7 und bei der Pflege ist das Vorhaben
+  nicht erfasst, wenn der Bezug feststehend fehlt, und offen, wenn er offen ist. Bei Verwendungen ohne Bezugsbedingung ist die
+  Wertung gleichgültig (`sonstiges_nie_erfasst`, `erschliessung_stets_erfasst`).
 * **Erschließung braucht keine weitere Wertung** (`erschliessung_stets_erfasst`): Nach Z 6 genügt die Maßnahme selbst;
   das Modell lässt hier keine Wertung offen.
 * **Monotonie** (`erfasst_monoton`): Entscheidet man den Bezug, ändert das Ergebnis nur ein offenes `offen` ab, nie ein
@@ -134,7 +134,7 @@ def gruppe : Verwendung → Gruppe
 
 /-- **Lesart:** Ob ein Vorhaben die zusätzliche Bedingung seiner Ziffer erfüllt, ist ein unbestimmter Rechtsbegriff. Der
     Parameter `bezug` fasst sie zusammen: Z 1 „überwiegend zu Wohnzwecken bestimmt“, Z 2 „mittelbar Wohnzwecken dienen“,
-    Z 3 und Z 4 „für die in Z 1 oder 2 genannten Zwecke“, Z 5 Erbansprüche auf Wohnhäuser, Eigenheime, Eigentumswohnungen
+    Z 3 „für die in Z 1 oder 2 genannten Zwecke“, Z 4 „für unter Z 1 bis 3 genannte Zwecke“, Z 5 Erbansprüche auf Wohnhäuser, Eigenheime, Eigentumswohnungen
     oder einen dafür bestimmten Baugrund, Z 7 Zusammenhang mit Wohnungen oder Wohngebiet und Versorgung, Abs 5
     „pflegebedürftig“ (und bei Angehörigen „nah“). Für Z 6, Abs 4 und `sonstiges` wird er nicht gebraucht. Kein
     Vorgabewert: Wer die Wertung trifft, schreibt sie hin. -/
@@ -197,8 +197,8 @@ theorem erschliessung_stets_erfasst (b : Wertung) : erfasst ⟨.erschliessung, b
 /-- Was § 1 Abs 3 bis 5 nicht nennt, ist nicht erfasst, gleichgültig wie der Bezug ausfällt. -/
 theorem sonstiges_nie_erfasst (b : Wertung) : erfasst ⟨.sonstiges, b⟩ = .nein := rfl
 
-/-- **Feststehend schlägt offen:** Fehlt der Bezug feststehend, ist das Vorhaben bei den Verwendungen, die ihn brauchen
-    (Z 1 bis 5 und Z 7, Pflege), nicht erfasst. -/
+/-- Fehlt der Bezug feststehend, ist das Vorhaben bei den Verwendungen, die ihn brauchen (Z 1 bis 5 und Z 7, Pflege), nicht
+    erfasst. -/
 theorem erfasst_nein_bei_fehlendem_bezug (v : Verwendung) (h1 : v ≠ .sonstiges) (h2 : v ≠ .erschliessung)
     (h3 : v ≠ .bildung) : erfasst ⟨v, .nein⟩ = .nein := by
   cases v <;> simp_all [erfasst]
@@ -213,7 +213,11 @@ theorem erfasst_monoton (v : Verwendung) (b b' : Wertung) (h : Wertung.Verfeiner
     Wertung.Verfeinert (erfasst ⟨v, b⟩) (erfasst ⟨v, b'⟩) := by
   cases v <;> simp [erfasst, h, Wertung.verfeinert_refl]
 
-/-- Jede Gruppe wird erreicht; `sonstiges` ist die einzige Verwendung ohne Gruppe. -/
+/-- `sonstiges` ist die einzige Verwendung ohne Gruppe. -/
+theorem nicht_genannt_gdw (v : Verwendung) : gruppe v = .nichtGenannt ↔ v = .sonstiges := by
+  cases v <;> simp [gruppe]
+
+/-- Jede Gruppe wird erreicht. -/
 example : gruppe .wohngebaeude = .wohnungswirtschaftlich ∧ gruppe .bildung = .bildung ∧ gruppe .pflege = .pflege ∧
     gruppe .sonstiges = .nichtGenannt := by decide
 

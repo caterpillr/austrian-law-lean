@@ -42,9 +42,11 @@ bekannt; diese wurde hier nicht abgefragt und nicht übernommen.
   genau dann, wenn der Maßstab im Vertrag angeführt ist, sachlich gerechtfertigt und vom Willen der Bausparkasse
   unabhängig ist und Erhöhung und Herabsetzung verpflichtend vorgesehen sind (unter der Lesart, dass auch die
   Herabsetzung verpflichtend vorgesehen sein muss).
-* **Offen, wo die Wertung offen ist** (`abs3_offen_bei_offener_wertung`): Sind alle Tatsachen günstig und eine Wertung
-  nicht entschieden, bleibt das Ergebnis offen; es wird nie als „verbindlich“ gelesen.
-* **Monotonie** (`abs3_monoton`): Entscheidet man eine Wertung, verfeinert sich das Ergebnis.
+* **Offen, wo die Wertung offen ist** (`abs3_offen_wenn`): Sind alle Tatsachen günstig, keine Wertung verneint und eine
+  nicht entschieden, bleibt das Ergebnis offen; es wird nie als „verbindlich“ gelesen. Verneint eine Wertung, ist das
+  Ergebnis `nein`, auch wenn die andere offen ist (`abs3_nein_bei_verneinung`).
+* **Monotonie** (`abs3_monoton`, `abs3_monoton_unabhaengig`): Entscheidet man eine der beiden Wertungen, verfeinert sich das
+  Ergebnis.
 * **Werbung** (`werbung_ok_ohne_zahl`, `werbung_ok_mit_effektiv`, `werbung_verstoss`): Wer mit einem Zinssatz wirbt, muss die
   Effektivverzinsung nennen; Werbung ohne Zinszahl löst die Pflicht nicht aus.
 
@@ -94,6 +96,13 @@ def abs3 (k : Klausel) : Wertung :=
       (Wertung.und k.unabhaengigVomWillen
         (Wertung.ofBool (k.erhoehungVerpflichtend && k.herabsetzungVerpflichtend))))
 
+/-- **Monotonie in der zweiten Wertung:** Entscheidet man `unabhaengigVomWillen`, verfeinert sich das Ergebnis. -/
+theorem abs3_monoton_unabhaengig (m : Bool) (s u u' : Wertung) (e h : Bool) (hu : Wertung.Verfeinert u u') :
+    Wertung.Verfeinert (abs3 ⟨m, s, u, e, h⟩) (abs3 ⟨m, s, u', e, h⟩) := by
+  unfold Wertung.Verfeinert at hu
+  cases s <;> cases u <;> cases u' <;> cases m <;> cases e <;> cases h <;>
+    simp_all [abs3, Wertung.und, Wertung.ofBool, Wertung.Verfeinert]
+
 /-- Kurzform für Beispiele: Maßstab im Vertrag, sachlich gerechtfertigt, vom Willen unabhängig, Erhöhung und Herabsetzung
     verpflichtend. -/
 def muster (m : Bool) (s u : Wertung) (e h : Bool) : Klausel := ⟨m, s, u, e, h⟩
@@ -116,10 +125,22 @@ theorem abs3_ja_gdw (k : Klausel) :
   obtain ⟨a, b, c, d, e⟩ := k
   cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> simp [abs3, Wertung.und, Wertung.ofBool]
 
-/-- Sind alle Tatsachen günstig und ist eine Wertung nicht entschieden, bleibt das Ergebnis offen und wird nie wie „verbindlich“
-    gelesen. -/
-theorem abs3_offen_bei_offener_wertung :
-    abs3 (muster true .ja .offen true true) = .offen := by decide
+/-- Sind alle Tatsachen günstig, verneint keine Wertung und ist mindestens eine nicht entschieden, bleibt das Ergebnis offen und
+    wird nie wie „verbindlich“ gelesen. -/
+theorem abs3_offen_wenn (s u : Wertung) (hs : s ≠ .nein) (hu : u ≠ .nein) (ho : s = .offen ∨ u = .offen) :
+    abs3 (muster true s u true true) = .offen := by
+  cases s <;> cases u <;> simp_all [abs3, muster, Wertung.und, Wertung.ofBool]
+
+/-- Beispiel zu `abs3_offen_wenn`: Der Maßstab ist sachlich gerechtfertigt, seine Unabhängigkeit ist offen. -/
+example : abs3 (muster true .ja .offen true true) = .offen := by decide
+
+/-- Verneint eine Wertung, ist das Ergebnis `nein`, auch wenn die andere offen ist (feststehend schlägt offen). -/
+theorem abs3_nein_bei_verneinung (s u : Wertung) (h : s = .nein ∨ u = .nein) :
+    abs3 (muster true s u true true) = .nein := by
+  cases s <;> cases u <;> simp_all [abs3, muster, Wertung.und, Wertung.ofBool]
+
+/-- Beispiel zu `abs3_nein_bei_verneinung`: Der Maßstab ist nicht sachlich gerechtfertigt, seine Unabhängigkeit ist offen. -/
+example : abs3 (muster true .nein .offen true true) = .nein := by decide
 
 /-- **Monotonie in der ersten Wertung:** Entscheidet man `sachlichGerechtfertigt`, verfeinert sich das Ergebnis. -/
 theorem abs3_monoton (m : Bool) (s s' u : Wertung) (e h : Bool) (hs : Wertung.Verfeinert s s') :
