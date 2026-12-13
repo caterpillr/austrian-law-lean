@@ -1460,3 +1460,8 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Kindergartenplatz
+import AustrianLawLean.Fragen.WienerKindergarten
+import AustrianLawLean.WrKGG.Betrieb
+import AustrianLawLean.WrKGG.Gruppen
+import AustrianLawLean.WrKGG.Personal

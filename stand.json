@@ -51416,6 +51416,96 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40017500",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LWI40013484",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Gruppen.lean",
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LWI40015685",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3b",
+      "dokumentnummer": "LWI40016940",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40015677",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Personal.lean",
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "3c",
+      "dokumentnummer": "LWI40016942",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40015683",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "WKGG",
+      "land": "Wien",
+      "gesetzesnummer": "20000263",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40004978",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63131,6 +63221,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KindergartenG Wien 2019 §14 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrKGG/Betrieb.lean"
       ]
     }
   ],
