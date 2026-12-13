@@ -51410,6 +51410,82 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40144613",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40144606",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12099779",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR40144608",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR40151927",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR40269809",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean",
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40269755",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Verweis aus Art. VIII NSchG)",
+      "historisch": [
+        "NOR40088141",
+        "NOR40181329"
+      ]
     }
   ],
   "judikatur": [
@@ -63125,6 +63201,38 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtVII",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtVII",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtXI",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtX",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
       ]
     }
   ],
