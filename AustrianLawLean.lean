@@ -1465,3 +1465,8 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Heimarbeit
+import AustrianLawLean.Fragen.Heimarbeit
+import AustrianLawLean.HeimarbG.Entgelt
+import AustrianLawLean.HeimarbG.Pflichten
+import AustrianLawLean.HeimarbG.Urlaub

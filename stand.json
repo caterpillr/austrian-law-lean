@@ -51702,6 +51702,167 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12094749",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40108516",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12094760",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40009485",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR40108528",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "NOR12094767",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40108518",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR12094757",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12094758",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "22a",
+      "dokumentnummer": "NOR12094761",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Urlaub.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40181302",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12094748",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40108512",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40181304",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR12094768",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
+    },
+    {
+      "kurz": "HeimarbG",
+      "gesetzesnummer": "10008186",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40181308",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63442,6 +63603,16 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeimarbG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeimarbG/Entgelt.lean",
+        "AustrianLawLean/HeimarbG/Urlaub.lean",
+        "AustrianLawLean/HeimarbG/Pflichten.lean"
       ]
     }
   ],
