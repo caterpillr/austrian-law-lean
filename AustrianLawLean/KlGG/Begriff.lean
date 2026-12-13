@@ -38,6 +38,7 @@ Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
   Jahre abgeschlossen, so liegt ein Vertrag mit bedingtem Endtermin vor, der zur Auflösung zum vorgesehenen Zeitpunkt einer
   vorausgehenden Kündigung bedarf.“ Das geht über den Gesetzestext hinaus (der Vertrag endet nicht von selbst); das Modell
   zeigt es als `Pachtdauer.endetVonSelbst` (Satz `zehnJahresFiktion_endet_nicht_von_selbst`).
+* **RS0130823** (OGH 4 Ob 105/16v, ECLI:AT:OGH0002:2016:RS0130823, zu §§ 6, 7, 12): „Auch das KlGG ermöglicht befristete Bestandverträge mit unbedingtem Endtermin.“
 * **RS0116787** (OGH 8 Ob 240/01d, ECLI:AT:OGH0002:2002:RS0116787): Der Pächter muss nach Vertragsschluss „zumindest eine
   Pachtdauer von 10 Jahren“ haben, „darüberhinaus jedoch“ besteht Vertragsfreiheit. Das Modell setzt nur die Untergrenze
   (`geltendeDauerMonate`); die längere Vereinbarung bleibt, wie sie ist (`geltendeDauer_laenger_bleibt`).
@@ -192,6 +193,13 @@ theorem ausnahme_dienstverhaeltnis :
     anwendung { muster with imZusammenhangMitDienstverhaeltnis := true, ueberlassungBeruhtAufPachtvertrag := true } = .anwendbar := by
   decide
 
+/-- **§ 1 Abs 4 lit a und c:** Zugehörigkeit zu einem land- oder forstwirtschaftlichen Betrieb und Überlassung im Zusammenhang
+    mit einer Wohnung nehmen aus. -/
+theorem ausnahme_betrieb_wohnung :
+    anwendung { muster with gehoertZuLandForstwirtschaft := true } = .ausgenommen ∧
+    anwendung { muster with imZusammenhangMitWohnung := true } = .ausgenommen := by
+  decide
+
 /-- Jeder Ausgang von `anwendung` wird erreicht (Nicht-Leerheit): kein Kleingarten, ausgenommen, Eigengrund, anwendbar. -/
 theorem anwendung_alle_ausgaenge :
     anwendung { muster with flaecheM2 := 100 } = .keinKleingarten ∧
@@ -278,11 +286,11 @@ structure Pachtlage where
 def weitererKleingartenGestattet (l : Pachtlage) : Bool :=
   !(l.inhaberImBundesland || l.ehegatteInhaberImBundesland || l.eigentuemerImBundesland)
 
-/-- § 3 Abs 1: Ist der Pächter oder sein Ehegatte schon Inhaber, ist ein weiterer Kleingarten nie gestattet. -/
-theorem weiterer_nie_bei_bestand (l : Pachtlage) (h : l.inhaberImBundesland = true ∨ l.ehegatteInhaberImBundesland = true) :
+/-- § 3 Abs 1: Ist der Pächter oder sein Ehegatte schon Inhaber oder der Pächter Eigentümer, ist ein weiterer Kleingarten nie gestattet. -/
+theorem weiterer_nie_bei_bestand (l : Pachtlage) (h : l.inhaberImBundesland = true ∨ l.ehegatteInhaberImBundesland = true ∨ l.eigentuemerImBundesland = true) :
     weitererKleingartenGestattet l = false := by
   unfold weitererKleingartenGestattet
-  rcases h with h | h <;> simp [h]
+  rcases h with h | h | h <;> simp [h]
 
 /-- Beide Seiten (Nicht-Leerheit): ohne Bestand gestattet, mit Bestand beim Pächter, beim Ehegatten oder als Eigentümer nicht. -/
 theorem weiterer_beispiele :

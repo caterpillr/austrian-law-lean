@@ -35,16 +35,16 @@ theorem frage_fuenf_jahre :
   decide
 
 open KlGG.Kuendigung in
-/-- **Frage:** Der Kleingärtnerverein kündigt mir meinen Unterpachtvertrag mit Brief, der mir am 31. Dezember 2026 zugeht,
-    zum 31. März 2027. Reicht das?
+/-- **Frage:** Der Kleingärtnerverein als Generalpächter will meinen Unterpachtvertrag zum 31. März 2027 aufkündigen; die gerichtliche
+    Kündigung wird mir am 31. Dezember 2026 zugestellt. Ist der Termin eingehalten?
     **Antwort:** Ja, nach § 12 Abs 1 KlGG gelten nur der 31. März und der 30. November als Termine, mit dreimonatiger Frist;
     ein Zugang am 31. Dezember reicht noch, ein Zugang am 1. Jänner 2027 nicht mehr. Wie die Frist zu zählen ist, sagt
-    das Gesetz nicht (Lesart: Monatsfrist mit Klemmregel). Gekündigt werden darf außerdem nur aus einem wichtigen Grund
-    (§ 12 Abs 2), den das Modell nicht prüft. -/
+    das Gesetz nicht (Lesart: Monatsfrist mit Klemmregel). Gekündigt werden darf nur gerichtlich (§ 12 Abs 5 mit § 7 Abs 1;
+    ein bloßer Brief genügt nicht) und nur aus einem wichtigen Grund (§ 12 Abs 2); beides prüft das Modell nicht. -/
 theorem frage_kuendigung_termin :
     unterpachtKuendigungZulaessig ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧
     unterpachtKuendigungZulaessig ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false ∧
-    fruehesterUnterpachtTermin ⟨2027, 1, 1⟩ = ⟨2027, 11, 30⟩ := by
+    terminNachFrist ⟨2027, 1, 1⟩ = ⟨2027, 11, 30⟩ := by
   decide
 
 open KlGG.Kuendigung in
@@ -63,8 +63,7 @@ open KlGG.Kuendigung in
 /-- **Frage:** Mein Vater, Unterpächter eines Kleingartens, ist am 31. Dezember 2026 gestorben. Kann ich noch am 1. März 2027
     schriftlich erklären, den Pachtvertrag fortzusetzen?
     **Antwort:** Nein, nach § 15 Abs 1 KlGG muss die Erklärung binnen zwei Monaten nach dem Tod erfolgen, das ist hier der
-    28. Februar 2027 (fehlender Tag: Monatsletzter). Sonst ist der Unterpachtvertrag mit dem Tod aufgelöst. Sind Ehegatte
-    oder Kinder unter den Bewerbern, haben sie den Vorzug vor anderen. -/
+    28. Februar 2027 (fehlender Tag: Monatsletzter). Sonst ist der Unterpachtvertrag mit dem Tod aufgelöst (anders bei gemeinsamen Unterpächtern: § 15 Abs 1a, nicht modelliert). -/
 theorem frage_tod_unterpaechter :
     eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 2, 28⟩ = true ∧
     eintrittsErklaerungRechtzeitig ⟨2026, 12, 31⟩ ⟨2027, 3, 1⟩ = false := by
