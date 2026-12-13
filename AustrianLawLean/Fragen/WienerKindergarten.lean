@@ -46,7 +46,7 @@ theorem frage_assistenzpaedagogin :
 
 open WrKGG.Betrieb in
 /-- **Frage:** Ein Kind mit ärztlicher Diagnose und besonderem Betreuungsbedarf soll in die Hortgruppe. Geht das als Betreuung nach § 3c?
-    **Antwort:** Nein: § 3c Abs 1 WKGG nennt nur die Gruppen nach § 3 Abs 1 Z 1 lit a, b, d und e, nicht die Hortgruppe (lit c); für den Hort sind Integrationsgruppen mit drei bis sechs Kindern mit Behinderung vorgesehen (§ 3 Abs 1 Z 2 lit a). Annahme: Die Tatsachen (Diagnose, rechtzeitige Anzeige am 15. Tag, Inklusionskonzept) liegen vor. -/
+    **Antwort:** Nein: § 3c Abs 1 WKGG nennt nur die Gruppen nach § 3 Abs 1 Z 1 lit a, b, d und e, nicht die Hortgruppe (lit c); für den Hort sind Integrationsgruppen mit drei bis sechs Kindern mit Behinderung vorgesehen (§ 3 Abs 1 Z 2 lit a). Annahme: Die Tatsachen (Diagnose, rechtzeitige Anzeige am 14. Tag nach der Kenntnis, Inklusionskonzept) liegen vor. -/
 theorem frage_hort_inklusion :
     inklusionPruefung { beispiel with art := .hort } .ja = .nichtErfuellt ∧
     inklusionPruefung { beispiel with art := .kindergarten } .ja = .erfuellt := by

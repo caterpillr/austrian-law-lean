@@ -17,6 +17,8 @@ Zitate:
 * **§ 3c Abs 2 Satz 1 WKGG:** „Die Trägerin oder der Träger des Kindergartens hat die Betreuung eines Kindes gemäß Abs. 1 binnen 14
   Tagen nachdem sie oder er von der Diagnose nach ICD 10 oder ICD 11 sowie dem erhöhten Betreuungsbedarf Kenntnis erlangt, bei der
   Behörde anzuzeigen.“
+* **§ 3c Abs 2 Satz 2 Z 3 und 4 WKGG:** „3. Unterlagen zum Nachweis einer Diagnose nach ICD 10 oder ICD 11 sowie die Darlegung des
+  erhöhten Betreuungsbedarfs und 4. Ergänzung des pädagogischen […] um ein Inklusionskonzept.“
 * **§ 3c Abs 3 WKGG:** „Für jedes Kind ist ein individueller Entwicklungs- und Teilhabeplan binnen drei Monaten ab Anzeige bei der
   Behörde vorzulegen. Diese Frist kann einmalig von der Behörde verlängert werden, sofern berücksichtigungswürdige Gründe, wie
   insbesondere eine längere Erkrankung des Kindes, dies erforderlich machen.“
@@ -85,11 +87,11 @@ höchstens sein darf, sagt § 3c Abs 3 nicht. (4) Die Zahl der Kinder in Abs 1 (
 Diagnose und erhöhtem Betreuungsbedarf in der Gruppe einschließlich des angezeigten. (5) „mindestens einem Viertel der Kinder“
 (§ 4 Abs 4): die Kinder, deren Erziehungsberechtigte schriftlich verlangen; ein Kind zählt einmal, auch wenn beide
 Erziehungsberechtigte verlangen. (6) „Betriebswochen“ zählt der Eingabeparameter; Schließzeiten gehören nicht dazu (Wortlaut:
-„innerhalb der nächsten drei Betriebswochen“).
+„innerhalb der nächsten drei Betriebswochen“). (7) Die Viermonatsfrist des § 14 Abs 3 beginnt mit dem Tag des Antrags und wird mit `Datum.plusMonate` gerechnet.
 
 ## Nicht modelliert
 
-Der Inhalt der Anzeige (§ 3c Abs 2 Satz 2), das Verfahren und der Bescheid (§ 3c Abs 4 Satz 1 zweiter Teil, aufschiebende Wirkung), die
+Der übrige Inhalt der Anzeige (§ 3c Abs 2 Satz 2 Z 1 und 2: Adresse, Gruppe, Name und Geburtsdatum des Kindes; Diagnose und Konzept sind Tatsachen der Anzeige), das Verfahren und der Bescheid (§ 3c Abs 4 Satz 1 zweiter Teil, aufschiebende Wirkung), die
 Verlängerung der Frist (Gründe), die übrigen Pflichten des § 4 (Abs 1 bis 3, 5 und 6: Information, Gespräche, Beschwerden), die
 Zuständigkeit (§ 15), die Verjährung und das Verfahren der Verwaltungsübertretungen (VStG), die Anerkennung nach § 14 Abs 2 Z 2 und 3
 und Abs 4 und 5 (Ausgleichsmaßnahmen), das Verfahren der Anerkennung und die Verordnung nach § 9.
@@ -135,10 +137,10 @@ inductive Pruefung where
 /-- § 3c Abs 2 Satz 1: Die Anzeige ist rechtzeitig, wenn sie spätestens 14 Tage nach der Kenntnis erfolgt (Lesart 2). -/
 def anzeigeRechtzeitig (kenntnis anzeige : Datum) : Bool := Datum.le anzeige (Datum.plusTage kenntnis 14)
 
-/-- § 3c Abs 1 und 2: Die formalen Voraussetzungen (Gruppenart lit a, b, d oder e, höchstens zwei Kinder, Diagnose, rechtzeitige
+/-- § 3c Abs 1 und 2: Die formalen Voraussetzungen (Gruppenart lit a, b, d oder e, ein bis zwei Kinder (einschließlich des angezeigten, Lesart 4), Diagnose, rechtzeitige
     Anzeige, Inklusionskonzept) – alle aus den Tatsachen berechenbar. -/
 def formalErfuellt (i : Inklusion) : Bool :=
-  (i.art != .hort) && decide (i.kinderInGruppe ≤ 2) && i.diagnose && anzeigeRechtzeitig i.kenntnis i.anzeige && i.inklusionskonzept
+  (i.art != .hort) && decide (1 ≤ i.kinderInGruppe ∧ i.kinderInGruppe ≤ 2) && i.diagnose && anzeigeRechtzeitig i.kenntnis i.anzeige && i.inklusionskonzept
 
 /-- § 3c Abs 1, 2 und 4 Satz 1 (Voraussetzungen): Fehlt eine formale Voraussetzung, ist die Prüfung nicht erfüllt, was auch immer
     die Wertung ergibt; sonst entscheidet die Wertung `bedarf` („erhöhter Betreuungsbedarf“): `ja` erfüllt, `nein` nicht erfüllt,
@@ -162,13 +164,14 @@ def beispiel : Inklusion :=
 
 set_option maxRecDepth 100000 in
 /-- Beide Seiten jeder Grenze der Voraussetzungen und jeder Ausgang: das Beispiel ist bei `ja` erfüllt, bei `nein` nicht erfüllt, bei
-    `offen` offen; mit zwei Kindern noch, mit drei nicht; in der Hortgruppe nicht; ohne Diagnose, ohne Konzept und mit Anzeige am
+    `offen` offen; mit zwei Kindern noch, mit drei nicht (und mit keinem: Lesart 4); in der Hortgruppe nicht; ohne Diagnose, ohne Konzept und mit Anzeige am
     16. September (15. Tag nach der Kenntnis) nicht erfüllt, gleich wie die Wertung ausgeht. -/
 theorem inklusion_grenzen :
     inklusionPruefung beispiel .ja = .erfuellt ∧ inklusionPruefung beispiel .nein = .nichtErfuellt ∧
     inklusionPruefung beispiel .offen = .offen ∧
     inklusionPruefung { beispiel with kinderInGruppe := 2 } .ja = .erfuellt ∧
     inklusionPruefung { beispiel with kinderInGruppe := 3 } .ja = .nichtErfuellt ∧
+    inklusionPruefung { beispiel with kinderInGruppe := 0 } .ja = .nichtErfuellt ∧
     inklusionPruefung { beispiel with art := .hort } .ja = .nichtErfuellt ∧
     inklusionPruefung { beispiel with art := .familie3bis10 } .ja = .erfuellt ∧
     inklusionPruefung { beispiel with diagnose := false } .offen = .nichtErfuellt ∧
@@ -210,7 +213,7 @@ def elternabendPflicht (kinder verlangende : Nat) : Bool := decide (0 < kinder �
 def elternabendRechtzeitig (betriebswochenBisTermin : Nat) : Bool := decide (betriebswochenBisTermin ≤ 3)
 
 /-- Beide Seiten der Grenzen: bei 20 Kindern erzwingen fünf Familien den Elternabend, vier nicht; bei 21 Kindern sechs, fünf
-    nicht (fünf Viertel sind 5,25); ohne Kinder nie. Der Termin nach drei Betriebswochen ist noch rechtzeitig, nach vier nicht. -/
+    nicht (ein Viertel von 21 Kindern sind 5,25 Kinder); ohne Kinder nie. Der Termin nach drei Betriebswochen ist noch rechtzeitig, nach vier nicht. -/
 theorem elternabend_grenzen :
     elternabendPflicht 20 5 = true ∧ elternabendPflicht 20 4 = false ∧
     elternabendPflicht 21 6 = true ∧ elternabendPflicht 21 5 = false ∧

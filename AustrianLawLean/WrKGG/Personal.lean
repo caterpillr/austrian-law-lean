@@ -88,11 +88,11 @@ Sonderformgruppen in „alle Gruppen“ zählen, entscheidet das Modell nicht (E
 (Abs 6 und 7) sind die Sonderformen (Integrationsgruppen und Heilpädagogische Gruppen). (6) „im ersten Jahr ihrer Bestellung“
 (§ 1a Abs 3 Z 1) ist das Kalenderjahr der Bestellung, weil Z 2 mit „ab dem folgenden Kalenderjahr“ anschließt. (7) Der Beginn
 der Sechswochenfrist (Abs 4) ist der Tag der Anzeige; der Wortlaut sagt nur „binnen sechs Wochen“ (Frist von 42 Tagen,
-`Datum.plusTage`). (8) Die Wertung „nicht in ausreichendem Maße zur Verfügung“ (§ 3a Abs 1, § 3b Abs 1) ist ein Parameter.
+`Datum.plusTage`). (8) Die Wertung, dass ausgebildete Leiterinnen oder Leiter nicht in ausreichendem Maße zur Verfügung stehen (§ 3a Abs 1 Satz 3), ist ein Parameter von `leiterStand`; die entsprechende Voraussetzung der Anzeige nach § 3b Abs 1 (ausgebildetes Betreuungspersonal steht nicht in ausreichendem Maße zur Verfügung) ist nicht modelliert (siehe unten).
 
 ## Nicht modelliert
 
-Die Ausbildungen im Einzelnen (WTBG, WTBVO, Fachschulen), die Anrechnung der Managementausbildung als Fortbildung im Übergang
+Die Voraussetzung des § 3b Abs 1, dass ausgebildetes Betreuungspersonal nicht in ausreichendem Maße zur Verfügung steht (Wertung; `untersagungsPflicht` und die übrigen Funktionen zu § 3b setzen sie nicht voraus), die Ausbildungen im Einzelnen (WTBG, WTBVO, Fachschulen), die Anrechnung der Managementausbildung als Fortbildung im Übergang
 (§ 16 Abs 5), die Aufgaben der Leitung (§ 3a Abs 3), die Anzeige selbst („unverzüglich“) und ihr Inhalt, die Abweichung nach § 3b
 Abs 8 (Antrag und Bescheid mit pädagogischem Konzept), die aufschiebende Wirkung (Abs 9), die Eignung nach § 9 Abs 2 Z 1 (Verordnung)
 und die Gruppenanzahl, auf die sich die Leitung bezieht (siehe `WrKGG.Gruppen`).
@@ -262,10 +262,13 @@ def nurAssistenz : Nachweise :=
   ⟨0, 0, false, false, true, false, false, false, false, 16⟩
 
 /-- Beispiel zu `assistenz_genuegt` und zur Grenze der Inklusiven: Der Einsatz ist an der einfachen Stelle zulässig, an der
-    inklusiven zu untersagen. -/
+    inklusiven zu untersagen; mit der Ausbildung zur Elementar- bzw. Hortpädagogin und 16 Einheiten ist auch der Einsatz an der
+    inklusiven Stelle nicht zu untersagen. -/
 theorem nurAssistenz_beispiel :
     untersagungsPflicht .elementar nurAssistenz = false ∧ untersagungsPflicht .hort nurAssistenz = false ∧
-    untersagungsPflicht .inklusivElementar nurAssistenz = true ∧ untersagungsPflicht .inklusivHort nurAssistenz = true := by
+    untersagungsPflicht .inklusivElementar nurAssistenz = true ∧ untersagungsPflicht .inklusivHort nurAssistenz = true ∧
+    untersagungsPflicht .inklusivElementar ⟨0, 0, false, false, false, false, false, true, false, 16⟩ = false ∧
+    untersagungsPflicht .inklusivHort ⟨0, 0, false, false, false, false, false, false, true, 16⟩ = false := by
   decide
 
 /-- Beide Seiten der Fortbildung und der Erfahrung (Z 1 lit a, Z 3 lit a): ohne Ausbildungsnachweise genügen 12 Monate Erfahrung
@@ -323,7 +326,8 @@ def weitereAnzeigeZulaessig (gruppenGesamt gruppenBetroffen : Nat) (sonderform :
   sonderform || decide (2 * gruppenBetroffen < gruppenGesamt)
 
 /-- Beide Seiten der Hälfte-Regel: bei zehn Gruppen mit vier betroffenen noch zulässig, mit fünf nicht mehr; bei drei Gruppen mit
-    einer betroffenen zulässig, mit zwei nicht (zwei von drei sind mehr als die Hälfte); Sonderform immer zulässig. -/
+    einer betroffenen zulässig, mit zwei nicht (zwei von drei sind mehr als die Hälfte); Sonderform immer zulässig (auch in einem
+    Randfall mit null Gruppen, den der Wortlaut nicht regelt). -/
 theorem weitereAnzeige_grenzen :
     weitereAnzeigeZulaessig 10 4 false = true ∧ weitereAnzeigeZulaessig 10 5 false = false ∧
     weitereAnzeigeZulaessig 3 1 false = true ∧ weitereAnzeigeZulaessig 3 2 false = false ∧

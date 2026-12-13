@@ -26,7 +26,7 @@ Was ist zulässig?
 ## Was der Fall zeigt
 
 * **Frühaufnahme offen (`fall_frueh`):** Die Aufnahme am 15. August 2026 ist nach § 3 Abs 1 Z 3 WKGG möglich, wenn sie dem Kindeswohl
-  vorteilhaft ist; mit der Wertung der Leiterin (`ja`, Annahme) ist sie zulässig, am 14. August 2026 wäre sie es nicht.
+  vorteilhaft ist; ohne Wertung ist das Ergebnis offen, mit der Wertung der Leiterin (`ja`, Annahme) ist sie zulässig, am 14. August 2026 wäre sie es nicht.
 * **Inklusion erfüllt, Plan bis Dezember (`fall_inklusion`):** Die Anzeige am 15. September ist am 14. Tag nach der Kenntnis
   rechtzeitig; mit der bejahten Wertung „erhöhter Betreuungsbedarf“ (Annahme) sind die Voraussetzungen erfüllt; der Entwicklungs-
   und Teilhabeplan ist bis 15. Dezember 2026 vorzulegen.
@@ -57,6 +57,7 @@ open AustrianLawLean.WrKGG
 
 /-- Die Frühaufnahme am 15. August 2026 ist mit der bejahten Wertung zulässig, am 14. August 2026 nicht. -/
 theorem fall_frueh :
+    Gruppen.aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ .offen = .offen ∧
     Gruppen.aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ .ja = .zulaessig ∧
     Gruppen.aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 14⟩ .ja = .unzulaessig := by
   decide
@@ -84,7 +85,7 @@ theorem fall_personal :
 
 /-- Sechs von 24 Kindern sind ein Viertel: Der Elternabend ist einzuberufen; die Strafe bei Verletzung ist höchstens 500 Euro. -/
 theorem fall_elternabend :
-    Betrieb.elternabendPflicht 24 6 = true ∧ Betrieb.elternabendPflicht 24 5 = false ∧
+    Betrieb.elternabendPflicht 24 6 = true ∧ Betrieb.elternabendPflicht 24 5 = false ∧ Betrieb.elternabendRechtzeitig 3 = true ∧
     Betrieb.hoechststrafeEuro .elternpflichtVerletzt = 500 := by
   decide
 

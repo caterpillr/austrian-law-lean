@@ -48,10 +48,10 @@ Landesverwaltungsgerichten keinen. Zu § 3 und § 3a ist keine Entscheidung gefu
   einem Kind; ein Satz für alle Kinder steht aus).
 * **Frühaufnahme bis zu drei Monate vor dem dritten Geburtstag (`frueh_grenze`, `aufnahme_grenzen`):** Wer am 15. November 2026
   drei wird, kann am 15. August 2026 (drei Monate vorher) in eine Kindergartengruppe aufgenommen werden, am 14. August nicht; und
-  nur, wenn es dem Kindeswohl vorteilhaft ist, eine Wertung, die das Modell offen lässt (`aufnahme_offen`).
+  nur, wenn es dem Kindeswohl vorteilhaft ist, eine Wertung, die das Modell offen lässt (`aufnahme_grenzen`); offen ist das Ergebnis nur in diesem Fall (`aufnahme_offen_nur_frueh`, für alle Gruppenarten und Daten).
 * **Die Wertung entscheidet erst, wenn der Wortlaut sie braucht (`aufnahme_monoton_exakt`; ausgewiesen: Bauart der Funktion, mit
   den Sätzen aus `Grundlagen.WertungSchnittstelle`):** Steht aus dem Alter fest, dass die Aufnahme passt oder nicht passt, ist die
-  Wertung gleichgültig; offen bleibt nur die Frühaufnahme.
+  Wertung gleichgültig (`aufnahme_alter_geht_vor`, zwei Beispiele; `aufnahme_offen_nur_frueh` allgemein).
 * **Leitungsstunden: Sprung von vier auf fünf Gruppen, dann nichts mehr (`stunden_grenzen`, `stunden_monoton`):** 10, 15, 25, 30
   und ab fünf 40 Stunden je Woche; mehr Gruppen brauchen nie weniger Stunden.
 * **Die Kürzung um 30 Prozent hat eine scharfe Grenze und entfällt ab sieben Gruppen (`kuerzung_grenzen`,
@@ -62,13 +62,13 @@ Landesverwaltungsgerichten keinen. Zu § 3 und § 3a ist keine Entscheidung gefu
 Kinder am dritten Geburtstag: ab diesem Tag (Beginn des Geburtstags, § 903 Satz 1 ABGB, `Datum.vollendetAmAnfang`) gilt es als
 vollendet. (2) „3 bis 10jährige“ (lit e) heißt: das dritte Lebensjahr vollendet, das elfte nicht. (3) „innerhalb von 3 Monaten ab
 Aufnahme“: der dritte Geburtstag liegt spätestens an dem Tag, der nach Monaten (`Datum.plusMonate`) dem Aufnahmetag entspricht. (4)
-Die Gruppenzahl in § 3a Abs 4 ist ein Parameter: Der Wortlaut sagt „Kindergartengruppe“, das ist begrifflich nur die Gruppe nach § 3
+Die Gruppenzahl in § 3a Abs 4 und Abs 5 Satz 2 (dort „Ab sieben Gruppen“) ist ein einziger Parameter, das Modell zählt also in beiden Absätzen gleich: Der Wortlaut sagt „Kindergartengruppe“, das ist begrifflich nur die Gruppe nach § 3
 Abs 1 Z 1 lit b; ob auch Kleinkind-, Hort- und Familiengruppen mitzählen, entscheidet das Modell nicht. (5) Eine Stundenzahl ist
 ganzzahlig; die Grenze von 30 Prozent wird durch Kreuzmultiplikation (`70 * Soll ≤ 100 * Ist`) geprüft.
 
 ## Nicht modelliert
 
-Die Sonderformen (Heilpädagogische Gruppen, Campus, Projekte nach § 3 Abs 1a und 1b), die Unterstützungsbetreuung über die
+Die Sonderform der Heilpädagogischen Gruppen (§ 3 Abs 1 Z 2 lit b) und Campus und Projekte (§ 3 Abs 1a und 1b), die Unterstützungsbetreuung über die
 Höchstzahl hinaus (Personal, Dauer), die Gruppengröße und das Betreuungsverhältnis (stehen in der Verordnung nach § 9 WKGG, die für diese
 Datei nicht gelesen wurde), die Eignung der Leiterin oder des Leiters und Personal
 (siehe `WrKGG.Personal`), die Aufgaben der Leitung (§ 3a Abs 3), die Wertung, ob es „für das Kindeswohl und die bestmögliche Förderung und Entwicklung eines Kindes vorteilhaft“
@@ -166,10 +166,10 @@ def istKind (geb stichtag : Datum) : Bool :=
 set_option maxRecDepth 100000 in
 /-- Beide Seiten der Grenze „bis zur Beendigung ihrer allgemeinen Schulpflicht“ (Kind geboren am 1. Juni 2020: Schulpflicht ab
     1. September 2026, nach neun Schuljahren am 1. September 2035 zu Ende): Am 31. August 2035 noch Kind, am 1. September 2035
-    nicht mehr; vor der Geburt nicht. -/
+    nicht mehr; am Tag der Geburt schon, am Tag davor nicht. -/
 theorem istKind_grenze :
     istKind ⟨2020, 6, 1⟩ ⟨2035, 8, 31⟩ = true ∧ istKind ⟨2020, 6, 1⟩ ⟨2035, 9, 1⟩ = false ∧
-    istKind ⟨2020, 6, 1⟩ ⟨2020, 5, 31⟩ = false := by
+    istKind ⟨2020, 6, 1⟩ ⟨2020, 5, 31⟩ = false ∧ istKind ⟨2020, 6, 1⟩ ⟨2020, 6, 1⟩ = true := by
   decide
 
 /-- § 3 Abs 1 Z 1 lit a bis e: Passt das Alter eines Kindes mit Geburtstag `geb` am Tag `stichtag` zur Gruppenart `art`?
@@ -227,12 +227,30 @@ theorem regelAlter_kleinkind_kindergarten :
     regelAlter .kleinkind ⟨2023, 11, 15⟩ ⟨2026, 11, 15⟩ = false ∧ regelAlter .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 11, 15⟩ = true := by
   decide
 
+set_option maxRecDepth 100000 in
+/-- Beide Seiten der Altersgrenzen jeder Gruppenart (Kind geboren am 1. Juni 2020: dritter Geburtstag am 1. Juni 2023, elfter am
+    1. Juni 2031, Schulpflicht ab 1. September 2026 bis 1. September 2035): Kindergartengruppe bis 31. August 2026, Hortgruppe ab
+    1. September 2026 und bis 31. August 2035, Familiengruppe lit d bis 31. August 2026, Familiengruppe lit e vom 1. Juni 2023
+    bis 31. Mai 2031. -/
+theorem regelAlter_grenzen :
+    regelAlter .kindergarten ⟨2020, 6, 1⟩ ⟨2026, 8, 31⟩ = true ∧ regelAlter .kindergarten ⟨2020, 6, 1⟩ ⟨2026, 9, 1⟩ = false ∧
+    regelAlter .hort ⟨2020, 6, 1⟩ ⟨2026, 8, 31⟩ = false ∧ regelAlter .hort ⟨2020, 6, 1⟩ ⟨2026, 9, 1⟩ = true ∧
+    regelAlter .hort ⟨2020, 6, 1⟩ ⟨2035, 8, 31⟩ = true ∧ regelAlter .hort ⟨2020, 6, 1⟩ ⟨2035, 9, 1⟩ = false ∧
+    regelAlter .familieBisSchulpflicht ⟨2020, 6, 1⟩ ⟨2020, 6, 1⟩ = true ∧
+    regelAlter .familieBisSchulpflicht ⟨2020, 6, 1⟩ ⟨2026, 8, 31⟩ = true ∧
+    regelAlter .familieBisSchulpflicht ⟨2020, 6, 1⟩ ⟨2026, 9, 1⟩ = false ∧
+    regelAlter .familie3bis10 ⟨2020, 6, 1⟩ ⟨2023, 5, 31⟩ = false ∧ regelAlter .familie3bis10 ⟨2020, 6, 1⟩ ⟨2023, 6, 1⟩ = true ∧
+    regelAlter .familie3bis10 ⟨2020, 6, 1⟩ ⟨2031, 5, 31⟩ = true ∧ regelAlter .familie3bis10 ⟨2020, 6, 1⟩ ⟨2031, 6, 1⟩ = false := by
+  decide
+
 /-- Frühaufnahme: Das Kind (geboren am 15. November 2023, dritter Geburtstag am 15. November 2026) kann am 15. August 2026, genau
     drei Monate vorher, in eine Kindergartengruppe aufgenommen werden (Frühaufnahme möglich), am 14. August 2026 nicht mehr: der
     dritte Geburtstag liegt dann mehr als drei Monate nach der Aufnahme. -/
 theorem frueh_grenze :
     fruehMoeglich .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ = true ∧
-    fruehMoeglich .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 14⟩ = false := by
+    fruehMoeglich .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 8, 14⟩ = false ∧
+    fruehMoeglich .familie3bis10 ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ = true ∧
+    fruehMoeglich .hort ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ = false ∧ fruehMoeglich .kleinkind ⟨2023, 11, 15⟩ ⟨2026, 8, 15⟩ = false := by
   decide
 
 /-- Beide Seiten der Aufnahme: Mit dem Kind aus `frueh_grenze` ist die Frühaufnahme am 15. August 2026 offen (Wertung offen),
@@ -246,9 +264,23 @@ theorem aufnahme_grenzen :
     aufnahme .kindergarten ⟨2023, 11, 15⟩ ⟨2026, 11, 15⟩ .nein = .zulaessig := by
   decide
 
-/-- Ausgewiesen: Der offene Ausgang tritt nur bei offener Wertung und nur in der Frühaufnahme auf (Folge der Definition): Steht
-    das Ergebnis aus dem Alter fest, ist es für jede Wertung dasselbe (Kleinkind, zwei Jahre alt: immer zulässig für lit a). -/
-theorem aufnahme_offen :
+/-- **Satz (der offene Ausgang kommt nur aus der Frühaufnahme):** Ist die Aufnahme offen, ist die Wertung offen, das Alter passt
+    nicht nach § 3 Abs 1 Z 1 und die Frühaufnahme nach Z 3 ist möglich (bewiesen für jede Gruppenart und alle Daten). -/
+theorem aufnahme_offen_nur_frueh (art : Gruppenart) (geb stichtag : Datum) (w : Wertung)
+    (h : aufnahme art geb stichtag w = .offen) :
+    w = .offen ∧ regelAlter art geb stichtag = false ∧ fruehMoeglich art geb stichtag = true := by
+  unfold aufnahme at h
+  by_cases h1 : regelAlter art geb stichtag = true
+  · simp [h1] at h
+  · by_cases h2 : fruehMoeglich art geb stichtag = false
+    · simp [h1, h2] at h
+    · simp only [h1, h2, ite_false, Bool.false_eq_true] at h
+      refine ⟨?_, by simpa using h1, by simpa using h2⟩
+      cases w <;> simp_all [entscheide]
+
+/-- Beispiel zu `aufnahme_offen_nur_frueh`: Steht das Ergebnis aus dem Alter fest, ist es für jede Wertung dasselbe (ein
+    zweijähriges Kind passt immer für lit a, ein fünfjähriges nie). -/
+theorem aufnahme_alter_geht_vor :
     (∀ w : Wertung, aufnahme .kleinkind ⟨2024, 6, 1⟩ ⟨2026, 9, 1⟩ w = .zulaessig) ∧
     (∀ w : Wertung, aufnahme .kleinkind ⟨2020, 6, 1⟩ ⟨2026, 9, 1⟩ w = .unzulaessig) := by
   refine ⟨fun w => ?_, fun w => ?_⟩ <;> cases w <;> decide
