@@ -11,18 +11,19 @@ zitiert keinen neuen Wortlaut und verändert keine Definition. Es trifft keine A
 ## Was bewiesen ist
 
 * **Gebot (§ 99 Abs 1 und 2):** `gebot` ist genau dann `weiterfahren`, wenn das Zeichen das gelbe Licht ist, das Anhalten nicht mehr sicher möglich ist und das Fahrzeug noch nicht auf der Kreuzung steht
-  (`gebot_weiterfahren_gdw`); `anhalten` genau dann, wenn es ein Zeichen gibt, das Fahrzeug nicht auf der Kreuzung steht und nicht der Gelb-Fall vorliegt (`gebot_anhalten_gdw`). Wer schon auf der
-  Kreuzung steht, bekommt nie `anhalten` oder `weiterfahren` (`gebot_auf_kreuzung`). Dass Anhalten möglich ist, macht das Gebot nie milder (`gebot_anhalten_bleibt`).
+  (`gebot_weiterfahren_gdw`); `anhalten` genau dann, wenn es ein Zeichen gibt, das Fahrzeug nicht auf der Kreuzung steht und nicht der Gelb-Fall vorliegt (`gebot_anhalten_gdw`). Gibt es ein Zeichen
+  und steht das Fahrzeug schon auf der Kreuzung, ist das Gebot nie `anhalten` oder `weiterfahren` (`gebot_auf_kreuzung`, reine Entfaltung der Definition). Ist `anhalten` geboten, bleibt es geboten, wenn ein sicheres Anhalten
+  möglich ist (`gebot_anhalten_bleibt`; über die übrigen Gebote sagt der Satz nichts).
 * **Rechtsprechung gegen Wortlaut (Ra 2022/03/0229, Lesart nach Annahme 6 des Moduls `EisbG.Verhalten`):** `gebotNachRechtsprechung` weicht vom Wortlautmodell `gebot` genau in einem Fall ab:
   erstes Zeichen, Signal außer Gelb, Anhalten nicht mehr möglich, Fahrzeug noch nicht auf der Kreuzung (`rechtsprechung_weicht_ab_gdw`). Die Abweichung geht nur in eine Richtung: aus `anhalten` wird `weiterfahren`,
   nie umgekehrt (`rechtsprechung_nie_strenger`).
 * **Haltepunkt (§ 97 Abs 4):** Gibt es mindestens eine Markierung, gibt es einen Haltepunkt (`haltepunkt_isSome_gdw`); er liegt für jede vorhandene Markierung mindestens so weit vom Gleis wie diese
-  (`haltepunkt_fernste_ueberall`), für Andreaskreuz, Lichtzeichen und Bewachungsorgan mindestens 3 m (`haltepunkt_mindestens_3m`) und ist der Abstand einer vorhandenen Markierung
+  (`haltepunkt_fernste_ueberall`), für Andreaskreuz, Lichtzeichen und Bewachungsorgan mindestens 3 m (`haltepunkt_mindestens_3m`) und ist die Lage der Haltelinie oder des Schrankenbaums oder das Maximum aus Lage und 3 m bei den übrigen Markierungen
   (`haltepunkt_ist_eine_marke`). Das ist die Lesart „je nachdem, was sie zuerst erreichen“ als „die vom Gleis am weitesten entfernte“ (Lesart des Moduls `EisbG.Verhalten`).
 * **100 m vorher anhalten (§ 97 Abs 5):** für Lkw genau bei mehr als 7 500 kg und den drei übrigen Voraussetzungen (`haltepflicht_lkw_gdw`), monoton im Gewicht (`haltepflicht_lkw_mono`); Pkw und andere nie
   (`haltepflicht_sonstiges`); ohne eine der drei Tatsachen nie (`haltepflicht_braucht_tatsachen`).
 * **Länge und Höhe (§ 96 Abs 2 und 3):** `uebersetzen` ist genau dann ein Verbotsfall, wenn die Länge 20 m übersteigt oder bei Oberleitung die Höhe 4,00 m (`uebersetzen_verbot_gdw`); die Zustimmung
-  ändert nur, welcher Verbotsfall es ist, nie ob (`uebersetzen_zustimmung`); längere und höhere Fahrzeuge bleiben Verbotsfälle (`uebersetzen_mono_laenge`, `uebersetzen_mono_hoehe`); ohne Oberleitung zählt die Höhe nie
+  ändert nur, welcher Verbotsfall es ist (`uebersetzen_zustimmung`), und macht aus einem Nicht-Verbotsfall keinen (`uebersetzen_zustimmung_kein_verbot`); längere und höhere Fahrzeuge bleiben Verbotsfälle (`uebersetzen_mono_laenge`, `uebersetzen_mono_hoehe`); ohne Oberleitung zählt die Höhe nie
   (`uebersetzen_ohne_oberleitung`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -34,7 +35,7 @@ open AustrianLawLean.EisbG.Verhalten
 
 /-! ## Gebot bei Zeichen (§ 99 Abs 1 und 2) -/
 
-/-- § 99 Abs 2: Wer schon auf der Kreuzung steht, bekommt, wenn es ein Zeichen gibt, nie das Gebot anzuhalten oder weiterzufahren; es gilt das Verlassen (Z 1 bis 4) oder nichts (`nichtGeregelt`). Für jedes Zeichen
+/-- § 99 Abs 2 (reine Entfaltung der Definition `gebot`): Wer schon auf der Kreuzung steht, bekommt, wenn es ein Zeichen gibt, nie das Gebot anzuhalten oder weiterzufahren; es gilt das Verlassen (Z 1 bis 4) oder nichts (`nichtGeregelt`). Für jedes Zeichen
     und jeden Wert von `sicheresAnhaltenMoeglich`. -/
 theorem gebot_auf_kreuzung (z : Zeichen) (m : Bool) :
     gebot (some z) m true = (if verlassenBeiZeichen z then Gebot.kreuzungRaschVerlassen else Gebot.nichtGeregelt) := by
@@ -151,7 +152,7 @@ example : haltepunkt ⟨none, none, some 120, some 200, none⟩ = some 300 ∧
 /-! ## Lkw über 7,5 t (§ 97 Abs 5) -/
 
 /-- § 97 Abs 5, Lkw, Sattelkraftfahrzeug und selbstfahrende Arbeitsmaschine: Die Pflicht besteht genau dann, wenn das höchste zulässige Gesamtgewicht mehr als 7 500 kg beträgt und die Straße außerhalb des Ortsgebiets liegt,
-    gesichert ist und das Haltgebot rechtzeitig erkennbar ist. Für jedes Gewicht. -/
+    die Kreuzung gesichert ist und das Haltgebot rechtzeitig erkennbar ist. Für jedes Gewicht. -/
 theorem haltepflicht_lkw_gdw (g : Nat) (a s e : Bool) :
     haltepflicht100m (.lkwSattelOderArbeitsmaschine g) a s e = true ↔ 7500 < g ∧ a = true ∧ s = true ∧ e = true := by
   cases a <;> cases s <;> cases e <;> simp [haltepflicht100m]
@@ -169,7 +170,7 @@ theorem haltepflicht_zugmaschine_gdw (a s e : Bool) :
     haltepflicht100m .zugmaschineFuhrwerkMotorkarren a s e = true ↔ a = true ∧ s = true ∧ e = true := by
   cases a <;> cases s <;> cases e <;> simp [haltepflicht100m]
 
-/-- Andere Fahrzeuge (zum Beispiel Pkw) haben die Pflicht des § 97 Abs 5 nie, unter allen Umständen. -/
+/-- Andere Fahrzeuge (zum Beispiel Pkw) haben die Pflicht des § 97 Abs 5 nie, unter allen Umständen (reine Entfaltung der Definition `haltepflicht100m`). -/
 theorem haltepflicht_sonstiges (a s e : Bool) : haltepflicht100m .sonstiges a s e = false := by
   simp [haltepflicht100m]
 
@@ -200,6 +201,13 @@ theorem uebersetzen_zustimmung (l h : Nat) (o : Bool) (hv : 2000 < l ∨ (o = tr
     cases o <;> simp_all
   simp [uebersetzen, this]
 
+/-- § 96 Abs 3, Gegenstück: Liegt kein Verbotsfall vor (Länge höchstens 20 m und bei Oberleitung Höhe höchstens 4,00 m), ändert auch die Zustimmung daran nichts: mit und ohne sie `keinVerbotNachAbs2`. -/
+theorem uebersetzen_zustimmung_kein_verbot (l h : Nat) (o : Bool) (hv : ¬ (2000 < l ∨ (o = true ∧ 400 < h))) :
+    uebersetzen l h o true = .keinVerbotNachAbs2 ∧ uebersetzen l h o false = .keinVerbotNachAbs2 := by
+  have h1 := uebersetzen_verbot_gdw l h o true
+  have h2 := uebersetzen_verbot_gdw l h o false
+  exact ⟨Classical.byContradiction fun hc => hv (h1.1 hc), Classical.byContradiction fun hc => hv (h2.1 hc)⟩
+
 /-- Ein längeres Fahrzeug bleibt ein Verbotsfall, wenn ein kürzeres (gleiche Höhe, Oberleitung, Zustimmung) einer ist. Für alle Längen. -/
 theorem uebersetzen_mono_laenge (l l' h : Nat) (o z : Bool) (hl : l ≤ l')
     (hv : uebersetzen l h o z ≠ .keinVerbotNachAbs2) : uebersetzen l' h o z ≠ .keinVerbotNachAbs2 := by
@@ -224,6 +232,23 @@ theorem uebersetzen_ohne_oberleitung (l h h' : Nat) (z : Bool) :
 /-- **Beispiel zu `uebersetzen_verbot_gdw` und `uebersetzen_ohne_oberleitung`:** Ein Fahrzeug von 18,50 m Länge und 4,30 m Höhe: mit Oberleitung ein Verbotsfall (ohne Zustimmung `verbotenOhneZustimmung`), ohne Oberleitung nicht. -/
 example : uebersetzen 1850 430 true false = .verbotenOhneZustimmung ∧ uebersetzen 1850 430 true true = .mitZustimmung ∧
     uebersetzen 1850 430 false false = .keinVerbotNachAbs2 := by
+  decide
+
+/-- **Weitere Beispiele:** keine Markierung: kein Haltepunkt; Schrankenbaum 1,50 m vor dem Gleis allein: 1,50 m. Zu `gebot_auf_kreuzung`: Wer bei sich senkenden Schranken schon auf der Kreuzung steht, bekommt
+    nichts geregelt, bei rotierenden Warnsignalen das Verlassen. Zu `haltepflicht_braucht_tatsachen`: Ein schwerer Lkw ohne eine der drei Tatsachen hat die Pflicht nicht. Zu `haltepflicht_lkw_mono`: 8 000 und 20 000 kg.
+    Zu `uebersetzen_verbot_gdw` und `uebersetzen_mono_laenge`: 21 m sind ein Verbotsfall, 22 m auch; zu `uebersetzen_ohne_oberleitung`: 4,30 m und 3,00 m ohne Oberleitung gleich beurteilt;
+    zu `gebot_anhalten_bleibt`: rot blinkendes Licht ohne und mit sicherem Anhalten: anhalten. -/
+example : haltepunkt ⟨none, none, none, none, none⟩ = none ∧ haltepunkt ⟨none, none, none, some 150, none⟩ = some 150 ∧
+    gebot (some .schrankenSenkenSich) true true = .nichtGeregelt ∧ gebot (some .rotierendesWarnsignal) true true = .kreuzungRaschVerlassen ∧
+    haltepflicht100m (.lkwSattelOderArbeitsmaschine 12000) false true true = false ∧
+    haltepflicht100m (.lkwSattelOderArbeitsmaschine 12000) true false true = false ∧
+    haltepflicht100m (.lkwSattelOderArbeitsmaschine 12000) true true false = false ∧
+    haltepflicht100m (.lkwSattelOderArbeitsmaschine 8000) true true true = true ∧
+    haltepflicht100m (.lkwSattelOderArbeitsmaschine 20000) true true true = true ∧
+    uebersetzen 2100 300 false false = .verbotenOhneZustimmung ∧ uebersetzen 2200 300 false false = .verbotenOhneZustimmung ∧
+    uebersetzen 1850 430 false false = uebersetzen 1850 300 false false ∧
+    uebersetzen 1900 380 true true = .keinVerbotNachAbs2 ∧
+    gebot (some .rotBlinkendesLicht) false false = .anhalten ∧ gebot (some .rotBlinkendesLicht) true false = .anhalten := by
   decide
 
 end AustrianLawLean.EisbG.VerhaltenAllaussagen

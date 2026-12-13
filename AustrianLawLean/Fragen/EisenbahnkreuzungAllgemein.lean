@@ -12,10 +12,10 @@ namespace AustrianLawLean.Fragen.EisenbahnkreuzungAllgemein
 open AustrianLawLean.EisbG.Verhalten
 open AustrianLawLean.EisbG.VerhaltenAllaussagen
 
-/-- **Frage:** Ich fahre auf eine Eisenbahnkreuzung zu, das rote Licht beginnt zu blinken, und ich kann nicht mehr sicher anhalten. Muss ich trotzdem anhalten?
+/-- **Frage:** Ich fahre auf eine Eisenbahnkreuzung zu, das rote Licht beginnt zu blinken (es ist das erste Zeichen, das ich wahrnehme), und ich kann nicht mehr sicher anhalten. Muss ich trotzdem anhalten?
     **Antwort:** Offen im Verhältnis von Wortlaut und Rechtsprechung. Nach dem Wortlaut des § 99 Abs 1 EisbKrV 2012 ja: nur beim gelben Licht steht der Satz, dass weiterzufahren ist, wenn ein sicheres Anhalten nicht
     mehr möglich ist; für jedes andere Zeichen bleibt das Gebot anzuhalten (`gebot_ausser_gelb_anhalten`). Nach VwGH Ra 2022/03/0229 hat, wer beim ersten Signal nicht mehr anhalten kann, die Kreuzung zu übersetzen;
-    das Modell wendet das auf das erste Signal an (Lesart). Beide Lesarten weichen in diesem Fall ab, nur in diese Richtung (`rechtsprechung_weicht_ab_gdw`, `rechtsprechung_nie_strenger`). -/
+    das Modell wendet das auf das erste Signal an (Lesart). Beide Lesarten weichen in diesem Fall ab (war es nicht das erste Zeichen, wäre die Antwort Ja: beide verlangen das Anhalten), nur in diese Richtung (`rechtsprechung_weicht_ab_gdw`, `rechtsprechung_nie_strenger`). -/
 theorem frage_rot_blinkend :
     gebot (some .rotBlinkendesLicht) false false = .anhalten ∧
     gebotNachRechtsprechung (some .rotBlinkendesLicht) true false false = .weiterfahren := by
@@ -23,8 +23,8 @@ theorem frage_rot_blinkend :
 
 /-- **Frage:** Das Andreaskreuz steht nur 1,20 m vor dem nächsten Gleis. Wie weit davor muss ich anhalten?
     **Antwort:** Mindestens 3 m vor der nächstgelegenen Schiene (§ 97 Abs 4 Z 2 EisbKrV 2012); das gilt in jedem Fall, in dem es ein Andreaskreuz, ein Lichtzeichen oder ein Bewachungsorgan gibt
-    (`haltepunkt_mindestens_3m`). Gibt es zusätzlich eine Haltelinie weiter vorne, ist vor dieser anzuhalten, denn maßgeblich ist, was man zuerst erreicht (Lesart: die vom Gleis am weitesten entfernte
-    Markierung, `haltepunkt_fernste_ueberall`). -/
+    (`haltepunkt_mindestens_3m`). Gibt es zusätzlich eine Haltelinie, die mehr als 3 m vom Gleis entfernt ist (im Beispiel 6 m), ist vor dieser anzuhalten; eine Haltelinie näher als 3 m ändert nichts, es bleibt bei 3 m.
+    Maßgeblich ist, was man zuerst erreicht (Lesart: die vom Gleis am weitesten entfernte Markierung, `haltepunkt_fernste_ueberall`). -/
 theorem frage_andreaskreuz :
     haltepunkt ⟨none, some 120, none, none, none⟩ = some 300 ∧
     haltepunkt ⟨some 600, some 120, none, none, none⟩ = some 600 := by
