@@ -22,7 +22,7 @@ Zitate:
   die im Rahmen von Buschenschank- oder Gastgewerbebetrieben in einem Heurigengebiet stattfinden (§ 4 Abs. 4 Wiener
   Buschenschankgesetz, LGBl. für Wien Nr. 4/1976, in der geltenden Fassung), um 23 Uhr, an Freitagen und Samstagen um 23 Uhr 30; 3.
   Veranstaltungen in Volksbelustigungsorten (§ 36) um 1 Uhr; 4. in der Nacht von Silvester auf Neujahr um 2 Uhr.“
-* **§ 43 Abs 1 bis 4 Wr. VG (Strafdrohungen):** „(1) Eine Verwaltungsübertretung begeht und ist mit Geldstrafe bis zu 12 000 Euro, im
+* **§ 43 Abs 1 bis 4 Wr. VG (Strafdrohungen; Abs 1 Z 8 lautet „eine verbotene Veranstaltung gemäß § 42 Z 1 bis Z 4 durchführt oder für diese wirbt“):** „(1) Eine Verwaltungsübertretung begeht und ist mit Geldstrafe bis zu 12 000 Euro, im
   Nichteinbringungsfall mit Ersatzfreiheitsstrafe bis zu sechs Wochen zu bestrafen, wer als Veranstalterin bzw. Veranstalter 1. eine
   durch die Behörde untersagte Veranstaltung durchführt; 2. den behördlich bewilligten oder nach § 22 Abs. 3 gesetzlich zulässigen
   Fassungsraum einer Veranstaltungsstätte überschreitet; 3. die behördlich bewilligten oder in § 23 vorgesehenen Lärmgrenzwerte
@@ -67,6 +67,7 @@ den Strafdrohungen enthält keiner einen Rechtssatz. Zum Verschulden bei der Üb
 * **Lesart (Sperrzeit um Mitternacht):** „Um 24 Uhr“ wird als 0:00 Uhr gelesen; ein Ende gilt als eingehalten, wenn es, vom Tagesbeginn
   6 Uhr gezählt (keine Veranstaltung beginnt vor 6 Uhr), nicht nach der Sperrzeit liegt (`Ende.eingehalten`); der Zeitpunkt 6:00 Uhr selbst
   zählt dabei als 24 Stunden nach Beginn des Tages.
+* **Lesart (Tag der Sperrzeit):** § 24 Abs 2 Z 3 und Abs 3 Z 2 knüpfen an Wochentage; das Modell nimmt den Tag, an dem die Veranstaltung beginnt (eine Veranstaltung am Freitag bis 3 Uhr morgens gilt als Freitagsveranstaltung); das Gesetz sagt es nicht.
 * **Lesart (mehrere Ziffern):** Treffen mehrere Ziffern des § 24 Abs 2 oder 3 zu (zum Beispiel Silvesternacht und Volksbelustigungsort),
   sagt das Gesetz nicht, welche vorgeht; das Modell gibt `konflikt` zurück, statt eine Ziffer zu wählen. Die Sperrzeit des Gastgewerbes und die
   der Buschenschank sind nur durch Verweis (`nachBetriebsbescheid`, Ausschankende) modelliert; ihr Zahlenwert steht anderswo.
@@ -107,19 +108,31 @@ structure Sonderfaelle where
   silvesternacht : Bool
   deriving DecidableEq, Repr
 
-/-- Ein Tag, an dem die Veranstaltung beginnt. -/
-inductive Tagesart where
-  /-- Montag bis Freitag (kein Feiertag) -/
-  | werktag
-  /-- Freitag (für Abs 3 Z 2: Freitage und Samstage) -/
-  | freitag
-  /-- Samstag -/
-  | samstag
-  /-- Sonntag oder Feiertag -/
-  | sonntagOderFeiertag
+/-- Der Tag, an dem die Veranstaltung beginnt (Lesart: der Tag des Beginns entscheidet, nicht der des Endes; das Gesetz sagt es nicht). Die
+    Eigenschaften sind unabhängig voneinander: Der 24. 12. oder ein Feiertag kann auch auf einen Freitag oder Samstag fallen. -/
+structure Tagesart where
+  /-- Freitag (Abs 3 Z 2: „an Freitagen und Samstagen“) -/
+  freitag : Bool
+  /-- Samstag (Abs 2 Z 3, Abs 3 Z 2) -/
+  samstag : Bool
+  /-- Sonntag oder Feiertag (Abs 2 Z 3) -/
+  sonntagOderFeiertag : Bool
   /-- 24. Dezember (Abs 2 Z 2) -/
-  | heiligerAbend
+  heiligerAbend : Bool
   deriving DecidableEq, Repr
+
+namespace Tagesart
+/-- Montag bis Donnerstag, kein Feiertag, nicht der 24. 12. -/
+def werktag : Tagesart := ⟨false, false, false, false⟩
+/-- ein gewöhnlicher Freitag -/
+def freitag' : Tagesart := ⟨true, false, false, false⟩
+/-- ein gewöhnlicher Samstag -/
+def samstag' : Tagesart := ⟨false, true, false, false⟩
+/-- ein Sonntag oder Feiertag -/
+def feiertagOderSonntag : Tagesart := ⟨false, false, true, false⟩
+/-- der 24. Dezember an einem Montag bis Donnerstag -/
+def heiligerAbendWerktag : Tagesart := ⟨false, false, false, true⟩
+end Tagesart
 
 /-- Die einzuhaltende Sperrzeit. -/
 inductive Ende where
@@ -151,21 +164,15 @@ def sperrzeit (o : Ort) (s : Sonderfaelle) (t : Tagesart) : Ende :=
       if s.gastgewerbe then .nachBetriebsbescheid
       else if s.buschenschank then
         (if s.silvesternacht then .keine
-         else match t with
-           | .heiligerAbend => .um (Uhrzeit.um 14 0)
-           | _ => .um (Uhrzeit.um 0 0))
+         else if t.heiligerAbend then .um (Uhrzeit.um 14 0) else .um (Uhrzeit.um 0 0))
       else if s.spielapparate then
-        (match t with
-         | .werktag | .freitag => .um (Uhrzeit.um 3 0)
-         | _ => .um (Uhrzeit.um 4 0))
+        (if t.samstag || t.sonntagOderFeiertag then .um (Uhrzeit.um 4 0) else .um (Uhrzeit.um 3 0))
       else if s.silvesternacht then .keine
       else .um (Uhrzeit.um 2 0)
     | .freiesOderZelt =>
       if s.gastgewerbe then .nachBetriebsbescheid
       else if s.heurigenmusik then
-        (match t with
-         | .freitag | .samstag => .um (Uhrzeit.um 23 30)
-         | _ => .um (Uhrzeit.um 23 0))
+        (if t.freitag || t.samstag then .um (Uhrzeit.um 23 30) else .um (Uhrzeit.um 23 0))
       else if s.volksbelustigungsort then .um (Uhrzeit.um 1 0)
       else if s.silvesternacht then .um (Uhrzeit.um 2 0)
       else .um (Uhrzeit.um 22 0)
@@ -237,7 +244,7 @@ def mindeststrafe : Verstoss → Option Nat
 
 /-! ## Sätze -/
 
-/-- **Satz (Abs 2 Z 6 gegen Abs 3 Z 5):** Die Anmeldung im vollen Verfahren ist höher bedroht als die im vereinfachten, in Geld und in
+/-- **Satz (Abs 2 Z 6 gegen Abs 3 Z 5):** Das Unterlassen der Anmeldung im vollen Verfahren ist höher bedroht als das im vereinfachten, in Geld und in
     Ersatzfreiheitsstrafe. -/
 theorem ohne_anmeldung_17_milder_als_16 :
     (hoechststrafe .ohneAnmeldungVereinfacht).geldstrafeEuro < (hoechststrafe .ohneAnmeldungVoll).geldstrafeEuro ∧
@@ -276,40 +283,49 @@ def ohneSonderfall : Sonderfaelle := ⟨false, false, false, false, false, false
 /-- § 24 Abs 1: Im Freien ist 22:00 Uhr noch rechtzeitig, 22:01 nicht; in Räumen 2:00 Uhr rechtzeitig, 2:01 nicht; ein Beginn um 5:59 ist
     unzulässig, um 6:00 zulässig. -/
 theorem grenze_sperrzeit :
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag).eingehalten (Uhrzeit.um 22 0) = some true ∧
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag).eingehalten (Uhrzeit.um 22 1) = some false ∧
-    (sperrzeit .raeume ohneSonderfall .werktag).eingehalten (Uhrzeit.um 2 0) = some true ∧
-    (sperrzeit .raeume ohneSonderfall .werktag).eingehalten (Uhrzeit.um 2 1) = some false ∧
-    (sperrzeit .raeume ohneSonderfall .werktag).eingehalten (Uhrzeit.um 6 0) = some false ∧
-    (sperrzeit .raeume ohneSonderfall .werktag).eingehalten (Uhrzeit.um 23 59) = some true ∧
+    (sperrzeit .freiesOderZelt ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 22 0) = some true ∧
+    (sperrzeit .freiesOderZelt ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 22 1) = some false ∧
+    (sperrzeit .raeume ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 2 0) = some true ∧
+    (sperrzeit .raeume ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 2 1) = some false ∧
+    (sperrzeit .raeume ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 6 0) = some false ∧
+    (sperrzeit .raeume ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 23 59) = some true ∧
     beginnZulaessig (Uhrzeit.um 5 59) = false ∧ beginnZulaessig (Uhrzeit.um 6 0) = true := by decide
 
 /-- § 24 Abs 2 Z 3 und Abs 3 Z 2: Spielapparate werktags bis 3 Uhr, am Wochenende bis 4 Uhr; Heurigenmusik bis 23 Uhr, am Freitag und
     Samstag bis 23:30 Uhr. -/
 theorem grenze_sonderfaelle :
-    sperrzeit .raeume { ohneSonderfall with spielapparate := true } .werktag = .um (Uhrzeit.um 3 0) ∧
-    sperrzeit .raeume { ohneSonderfall with spielapparate := true } .sonntagOderFeiertag = .um (Uhrzeit.um 4 0) ∧
-    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } .werktag = .um (Uhrzeit.um 23 0) ∧
-    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } .freitag = .um (Uhrzeit.um 23 30) ∧
-    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } .samstag = .um (Uhrzeit.um 23 30) := by decide
+    sperrzeit .raeume { ohneSonderfall with spielapparate := true } Tagesart.werktag = .um (Uhrzeit.um 3 0) ∧
+    sperrzeit .raeume { ohneSonderfall with spielapparate := true } .feiertagOderSonntag = .um (Uhrzeit.um 4 0) ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } Tagesart.werktag = .um (Uhrzeit.um 23 0) ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } Tagesart.freitag' = .um (Uhrzeit.um 23 30) ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } Tagesart.samstag' = .um (Uhrzeit.um 23 30) := by decide
 
 /-! ## Nicht-Leerheit: jeder Ausgang jeder Entscheidung -/
 
 /-- Beispiel (§ 24 Abs 2 Z 2 und 4): Buschenschank bis 24 Uhr, am 24. 12. bis 14 Uhr; Silvesternacht in Räumen: keine Sperrzeit; im Freien
     bis 2 Uhr. -/
 theorem beispiel_sperrzeit_sonderfaelle :
-    sperrzeit .raeume { ohneSonderfall with buschenschank := true } .werktag = .um (Uhrzeit.um 0 0) ∧
-    sperrzeit .raeume { ohneSonderfall with buschenschank := true } .heiligerAbend = .um (Uhrzeit.um 14 0) ∧
-    sperrzeit .raeume { ohneSonderfall with silvesternacht := true } .werktag = .keine ∧
-    sperrzeit .raeume { ohneSonderfall with buschenschank := true, silvesternacht := true } .werktag = .keine ∧
-    sperrzeit .freiesOderZelt { ohneSonderfall with silvesternacht := true } .werktag = .um (Uhrzeit.um 2 0) ∧
-    sperrzeit .freiesOderZelt { ohneSonderfall with volksbelustigungsort := true } .werktag = .um (Uhrzeit.um 1 0) ∧
-    sperrzeit .raeume { ohneSonderfall with gastgewerbe := true } .werktag = .nachBetriebsbescheid := by decide
+    sperrzeit .raeume { ohneSonderfall with buschenschank := true } Tagesart.werktag = .um (Uhrzeit.um 0 0) ∧
+    sperrzeit .raeume { ohneSonderfall with buschenschank := true } Tagesart.heiligerAbendWerktag = .um (Uhrzeit.um 14 0) ∧
+    sperrzeit .raeume { ohneSonderfall with silvesternacht := true } Tagesart.werktag = .keine ∧
+    sperrzeit .raeume { ohneSonderfall with buschenschank := true, silvesternacht := true } Tagesart.werktag = .keine ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with silvesternacht := true } Tagesart.werktag = .um (Uhrzeit.um 2 0) ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with volksbelustigungsort := true } Tagesart.werktag = .um (Uhrzeit.um 1 0) ∧
+    sperrzeit .raeume { ohneSonderfall with gastgewerbe := true } Tagesart.werktag = .nachBetriebsbescheid := by decide
+
+/-- Beispiel (Tag des Beginns, unabhängige Eigenschaften): Der 24. 12. 2027 ist ein Freitag: Spielapparate bis 3 Uhr, Heurigenmusik bis
+    23:30 Uhr (Freitag), Buschenschank bis 14 Uhr; ein Feiertag auf einem Freitag: Spielapparate bis 4 Uhr. -/
+theorem beispiel_heiliger_abend_freitag :
+    let hf : Tagesart := ⟨true, false, false, true⟩
+    sperrzeit .raeume { ohneSonderfall with spielapparate := true } hf = .um (Uhrzeit.um 3 0) ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with heurigenmusik := true } hf = .um (Uhrzeit.um 23 30) ∧
+    sperrzeit .raeume { ohneSonderfall with buschenschank := true } hf = .um (Uhrzeit.um 14 0) ∧
+    sperrzeit .raeume { ohneSonderfall with spielapparate := true } ⟨true, false, true, false⟩ = .um (Uhrzeit.um 4 0) := by decide
 
 /-- Beispiel (Konflikt): Silvesternacht im Volksbelustigungsort im Freien: Z 3 (1 Uhr) und Z 4 (2 Uhr) treffen zu; das Modell entscheidet
     nicht. -/
 theorem konflikt_mehrere_ziffern :
-    sperrzeit .freiesOderZelt { ohneSonderfall with volksbelustigungsort := true, silvesternacht := true } .werktag = .konflikt ∧
+    sperrzeit .freiesOderZelt { ohneSonderfall with volksbelustigungsort := true, silvesternacht := true } Tagesart.werktag = .konflikt ∧
     Ende.eingehalten .konflikt (Uhrzeit.um 1 30) = none ∧ Ende.eingehalten .nachBetriebsbescheid (Uhrzeit.um 1 30) = none ∧
     Ende.eingehalten .keine (Uhrzeit.um 5 0) = some true := by decide
 

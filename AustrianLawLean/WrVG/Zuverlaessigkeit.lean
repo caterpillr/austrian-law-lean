@@ -70,7 +70,7 @@ Rechtsprechungssatz in diesem Modul.
 * **Lesart (Dreijahresfenster):** „In den letzten drei Jahren“: Das Modell zählt eine Bestrafung mit, solange der Stichtag nicht nach dem
   Tag liegt, der drei Jahre nach dem Tag der Rechtskraft liegt (Klemmregel); es zählt die Rechtskraft, nicht die Tat.
 * **Lesart (Zahl der Veranstalter):** § 7 Abs 1 „treten mehrere Personen als Veranstalterin bzw. Veranstalter auf“ nimmt das Modell als eine Zahl.
-* Nicht modelliert: Ausland (§ 6 Abs 4), Wechsel und Umgründung (§ 6 Abs 6 und 7), Anzeige und Prüfung der Geschäftsführerin (§ 7 Abs 2
+* Nicht modelliert: Ausschluss juristischer Personen und Personengesellschaften (§ 6 Abs 5), Ausland (§ 6 Abs 4), Wechsel und Umgründung (§ 6 Abs 6 und 7), Anzeige und Prüfung der Geschäftsführerin (§ 7 Abs 2
   bis 4), Ausschließung, Entziehung und Widerruf (§ 8), Nachsicht wegen Insolvenz (§ 9 Abs 2), Fortführungsrecht (§ 10), den
   Katalog der Verbrechen (die Eigenschaft ist eine Eingabe), die Tilgung (ein Eingabewert; siehe `TilgG`).
 
@@ -124,10 +124,10 @@ structure Bestrafung where
   schwerwiegend : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- **§ 6 Abs 3 Z 2 (Lesart: Fenster):** Eine Bestrafung liegt „in den letzten drei Jahren“ vor dem Stichtag, wenn der Stichtag nicht nach
-    dem Tag drei Jahre nach der Rechtskraft liegt. -/
+/-- **§ 6 Abs 3 Z 2 (Lesart: Fenster):** Eine Bestrafung liegt „in den letzten drei Jahren“ vor dem Stichtag, wenn sie nicht nach dem Stichtag
+    rechtskräftig wurde und der Stichtag nicht nach dem Tag drei Jahre nach der Rechtskraft liegt. -/
 def imDreijahresfenster (stichtag : Datum) (b : Bestrafung) : Bool :=
-  decide (toTag stichtag ≤ toTag (plusJahre b.rechtskraeftigAm 3))
+  decide (toTag b.rechtskraeftigAm ≤ toTag stichtag) && decide (toTag stichtag ≤ toTag (plusJahre b.rechtskraeftigAm 3))
 
 /-- **§ 6 Abs 3 Z 2:** Zahl der im Dreijahresfenster sicher schwerwiegenden Bestrafungen. -/
 def anzahlSicher (stichtag : Datum) (bs : List Bestrafung) : Nat :=
@@ -162,6 +162,11 @@ def persoenlichGeeignet (p : Person) : Bool := p.eigenberechtigt && p.wohnsitzEw
     wenn nur Z 2 offen ist; sonst `nein`. -/
 def unzuverlaessigW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (p : Person) : Wertung :=
   oder (ofBool (vs.any verurteilungSchliesstAus || p.insolvenzdateiEinsichtLaeuft)) (strafenGrund stichtag bs)
+
+/-- **§ 7 Abs 1 Satz 1 mit § 6 Abs 2 und Abs 3 Z 1 und 2:** Fehlt der Geschäftsführerin oder dem Geschäftsführer die Zuverlässigkeit? § 7 Abs 1
+    verlangt von ihr oder ihm nur Z 1 und Z 2, nicht die Insolvenzdatei (Z 3); darum ohne `insolvenzdateiEinsichtLaeuft`. -/
+def unzuverlaessigGeschaeftsfuehrerW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) : Wertung :=
+  oder (ofBool (vs.any verurteilungSchliesstAus)) (strafenGrund stichtag bs)
 
 /-- **§ 7 Abs 1 Satz 1:** Muss die Veranstalterin oder der Veranstalter eine veranstaltungsrechtliche Geschäftsführerin oder einen
     veranstaltungsrechtlichen Geschäftsführer bestellen? Wenn sie oder er nicht eigenberechtigt ist, keinen Wohnsitz im EWR oder in der

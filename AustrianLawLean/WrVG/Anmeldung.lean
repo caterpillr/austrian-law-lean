@@ -67,7 +67,7 @@ dieses Moduls:
   vorgesehen ist.“ Das Modell wendet das an: Ist der Einsatz vorgesehen, trifft § 4 Abs 2 Z 8 zu (`pyro_vorgesehen_anmeldepflichtig`,
   Anwendung auf eine unter 300 Personen kleine Veranstaltung; die Entscheidung betraf ein Stadion).
 * **VwGH Ra 2023/02/0015** (27. 11. 2025, `ECLI:AT:VWGH:2025:RA2023020015.L04`; Normen § 5 Z 4, § 4 Abs 2, § 18 Abs 1 Wr. VG): Eine
-  Kindereisenbahn, die wiederholt ohne Substanzverlust aufgestellt werden kann, ist ein Fahrgeschäft und „kann unter die
+  Kindereisenbahn, die zur Fortbewegung von Kindern auf einer Lok verwendet wird, ist ein Fahrgeschäft; sie „kann unter die
   ‚einfachen fliegenden Bauten und Anlagen in Volksbelustigungsorten ohne Gefährdung für die in § 18 Abs. 1 genannten
   Schutzinteressen‘ in Form einer Modellbahn im Sinn des § 5 Z 4 Wr. VG zu subsumieren sein, für die eine Anzeigepflicht
   besteht“. Der Rechtssatz sagt „kann“: Die Einordnung bleibt eine Wertung (`Veranstaltung.einfacherBau`); das Modell lässt sie
@@ -81,11 +81,11 @@ dieses Moduls:
   offen, bleibt auch die Anmeldepflicht offen (`ausnahme_offen_laesst_anmeldung_offen`).
 * **Familienfeier ist nie anmeldepflichtig:** Nach § 1 Abs 3 ist sie „jedenfalls“ nicht öffentlich; deshalb fällt auch eine
   Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig`).
-* **Anmelden oder anzeigen, nie beides:** `anmeldepflicht_und_anzeigepflicht_nie_beide`; § 5 Z 1 setzt „nicht anmeldepflichtig“
-  ausdrücklich voraus, der Satz zeigt, dass das Modell das für alle Ziffern des § 5 gleich hält (Lesart bei Z 2 bis 4, die den
-  Zusatz nicht haben).
+* **Anmelden oder anzeigen, nie beides:** `anmeldepflicht_und_anzeigepflicht_nie_beide` folgt aus der Definition von `anzeigepflichtW`, die
+  „nicht anmeldepflichtig“ für alle Ziffern des § 5 voraussetzt (Lesart: nur Z 1 sagt es). Auch bei offener Ausnahme gilt:
+  Ein fester Fall des § 4 macht die Anzeigepflicht `nein` (`anzeigepflicht_feststehend_nein`).
 * **Schwellen beidseitig:** 300, 200 und 120 Personen und „mehr als 50“ bei Theatern (50 reicht nicht, 51 schon) sind an der Grenze
-  geprüft; die Anmeldepflicht steigt mit der Besucherzahl (`anmeldepflicht_mono_besucher`).
+  geprüft; die Schwelle des § 4 Abs 1 Z 1 bleibt erreicht, wenn die Besucherzahl steigt (`schwelle_mono_besucher`; für `anmeldepflichtW` insgesamt nicht bewiesen).
 
 ## Nicht modelliert
 
@@ -93,7 +93,7 @@ dieses Moduls:
   Eignungsfeststellung, Einzel- und Dauerveranstaltungen (§ 3 Abs 4), die Pflichten bei „sonstigen“ Veranstaltungen (§ 3 Abs 3).
 * **Lesart:** Dass eine Veranstaltung, die keinen der drei Fälle des § 1 Abs 2 erfüllt, nicht öffentlich ist, sagt § 1 Abs 2 nicht
   ausdrücklich („Öffentlich … sind Veranstaltungen, …“ ist seinem Wortlaut nach eine Aufzählung); das Modell liest sie als
-  abschließend. Ebenso liest es die drei Schwellen des § 4 Abs 1 als voneinander unabhängige Eingaben (eine Personenzahl in
+  abschließend. Lesart: § 5 Z 2 (bewilligte mobile Anlagen, Beispiel Zirkusbetriebe) und § 4 Abs 2 Z 7 (Zirkusvorführungen) überschneiden sich; das Modell lässt § 4 vorgehen, eine Zirkusvorführung ist also nie nur anzeigepflichtig (`aufstellungBewilligteMobileAnlage` ist nicht an `imUmherziehen` gekoppelt). Ebenso liest es die drei Schwellen des § 4 Abs 1 als voneinander unabhängige Eingaben (eine Personenzahl in
   Kellerräumen zählt das Modell nicht automatisch in die „Räumlichkeiten“ der Z 2 ein).
 
 Keine Rechtsauskunft. Siehe README.
@@ -216,32 +216,39 @@ def festerFallAbs2 (v : Veranstaltung) : Bool :=
     v.musikFreiesGrenzwertUeberschritten || v.sportstaette || v.zirkusOderLuftakrobatik ||
     v.feuerPyroLaserWaffen || v.stripteaseOderPeepshow
 
+/-- **§ 4 Abs 2 Z 5 und § 5 Z 4:** Einfacher fliegender Bau oder einfache Anlage **in einem Volksbelustigungsort** (Ort und Wertung). -/
+def einfacherBauImVolksbelustigungsort (v : Veranstaltung) : Wertung :=
+  und (ofBool v.inVolksbelustigungsort) v.einfacherBau
+
 /-- **§ 4 Abs 2 Z 5:** Schaustellereinrichtung, die weder im Umherziehen aufgestellt wird noch ein einfacher fliegender Bau ist
     (die Verneinung des einfachen Baus ist eine Wertung). -/
 def schaustellereiAbs2Z5 (v : Veranstaltung) : Wertung :=
-  und (ofBool (v.schaustellereinrichtung && !v.imUmherziehen)) (nicht v.einfacherBau)
+  und (ofBool (v.schaustellereinrichtung && !v.imUmherziehen)) (nicht (v.einfacherBauImVolksbelustigungsort))
+
+/-- **§ 4 Abs 1 und 2:** Erfüllt die Veranstaltung einen Fall des § 4 Abs 1 oder Abs 2 (ohne Rücksicht auf Öffentlichkeit, Befreiung und
+    Ausnahme)? Dreiwertig: ein feststehender Fall entscheidet, auch wenn Wertungen offen sind. -/
+def anmeldeGrundW (v : Veranstaltung) : Wertung :=
+  oder (ofBool (v.schwelleAbs1 || v.festerFallAbs2))
+    (oder v.musikRaumBelaestigung (oder v.schaustellereiAbs2Z5 v.besonderesGefahrenpotenzial))
 
 /-- **§ 4 (Anmeldepflicht):** Muss die Veranstaltung vorher angemeldet werden? `ja`, wenn sie öffentlich ist, nicht befreit ist
     (§ 2 Abs 3 und 4), nicht unter eine Ausnahme nach § 2 Abs 1 und 2 fällt und einen Fall des § 4 Abs 1 oder Abs 2 erfüllt. Die
-    Verknüpfung ist die dreiwertige Logik von `Grundlagen.Wertung`: Ein feststehender Fall entscheidet, auch wenn Wertungen
-    offen sind. -/
+    Verknüpfung ist die dreiwertige Logik von `Grundlagen.Wertung`. -/
 def anmeldepflichtW (v : Veranstaltung) : Wertung :=
-  und (ofBool (v.oeffentlich && !v.befreit))
-    (und (nicht v.ausnahmeAbs1Abs2)
-      (oder (ofBool (v.schwelleAbs1 || v.festerFallAbs2))
-        (oder v.musikRaumBelaestigung (oder v.schaustellereiAbs2Z5 v.besonderesGefahrenpotenzial))))
+  und (ofBool (v.oeffentlich && !v.befreit)) (und (nicht v.ausnahmeAbs1Abs2) v.anmeldeGrundW)
 
 /-- **§ 5 (Anzeigepflicht):** Muss die Veranstaltung der Behörde angezeigt werden? `ja`, wenn sie öffentlich, nicht befreit, nicht
-    ausgenommen und nicht anmeldepflichtig ist und einen Fall des § 5 erfüllt: Z 1 Musik im Freien oder in Zelten ohne bereits
+    ausgenommen und nicht anmeldepflichtig ist (der Grund des § 4, ohne die Ausnahme ein zweites Mal zu zählen, damit ein feststehender Fall
+    auch bei offener Ausnahme „keine Anzeige“ ergibt) und einen Fall des § 5 erfüllt: Z 1 Musik im Freien oder in Zelten ohne bereits
     festgestellte Eignung der Stätte, Z 2 und 3 Aufstellung bewilligter Anlagen und Spielapparate, Z 4 einfacher fliegender Bau in
     einem Volksbelustigungsort (Wertung). „Nicht anmeldepflichtig“ steht nur in Z 1; das Modell liest es für alle Ziffern so (Lesart). -/
 def anzeigepflichtW (v : Veranstaltung) : Wertung :=
   und (ofBool (v.oeffentlich && !v.befreit))
     (und (nicht v.ausnahmeAbs1Abs2)
-      (und (nicht v.anmeldepflichtW)
+      (und (nicht v.anmeldeGrundW)
         (oder (ofBool ((v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) ||
                         v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate))
-          (und (ofBool v.inVolksbelustigungsort) v.einfacherBau))))
+          v.einfacherBauImVolksbelustigungsort)))
 
 end Veranstaltung
 
@@ -257,21 +264,21 @@ theorem anmeldepflicht_monoton (v v' : Veranstaltung)
     (h3 : v.einfacherBau ⊑ v'.einfacherBau) (h4 : v.besonderesGefahrenpotenzial ⊑ v'.besonderesGefahrenpotenzial)
     (hf : v.oeffentlich = v'.oeffentlich) (hb : v.befreit = v'.befreit) (hs : v.schwelleAbs1 = v'.schwelleAbs1)
     (hz : v.festerFallAbs2 = v'.festerFallAbs2) (hu : v.imUmherziehen = v'.imUmherziehen)
-    (hsch : v.schaustellereinrichtung = v'.schaustellereinrichtung) :
+    (hsch : v.schaustellereinrichtung = v'.schaustellereinrichtung) (hv : v.inVolksbelustigungsort = v'.inVolksbelustigungsort) :
     v.anmeldepflichtW ⊑ v'.anmeldepflichtW := by
-  unfold anmeldepflichtW schaustellereiAbs2Z5
-  rw [hf, hb, hs, hz, hu, hsch]
+  unfold anmeldepflichtW anmeldeGrundW schaustellereiAbs2Z5 einfacherBauImVolksbelustigungsort
+  rw [hf, hb, hs, hz, hu, hsch, hv]
   exact und_mono (verfeinert_refl _)
     (und_mono (nicht_mono h1)
       (oder_mono (verfeinert_refl _)
-        (oder_mono h2 (oder_mono (und_mono (verfeinert_refl _) (nicht_mono h3)) h4))))
+        (oder_mono h2 (oder_mono (und_mono (verfeinert_refl _) (nicht_mono (und_mono (verfeinert_refl _) h3))) h4))))
 
 /-- **Satz (feststehend schlägt offen):** Ist die Veranstaltung öffentlich, nicht befreit und nicht ausgenommen und steht ein fester
     Fall des § 4 Abs 1 oder Abs 2 fest, ist die Anmeldepflicht `ja`, gleichgültig, wie die drei übrigen Wertungen ausgehen. -/
 theorem anmeldepflicht_feststehend_schlaegt_offen (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = false)
     (hn : v.ausnahmeAbs1Abs2 = .nein) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
     v.anmeldepflichtW = .ja := by
-  unfold anmeldepflichtW
+  unfold anmeldepflichtW anmeldeGrundW
   have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
     rcases hf with h | h <;> simp [h]
   rw [ho, hb, hn, hfest]
@@ -282,7 +289,7 @@ theorem anmeldepflicht_feststehend_schlaegt_offen (v : Veranstaltung) (ho : v.oe
 theorem ausnahme_offen_laesst_anmeldung_offen (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = false)
     (hn : v.ausnahmeAbs1Abs2 = .offen) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
     v.anmeldepflichtW = .offen := by
-  unfold anmeldepflichtW
+  unfold anmeldepflichtW anmeldeGrundW
   have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
     rcases hf with h | h <;> simp [h]
   rw [ho, hb, hn, hfest]
@@ -311,13 +318,25 @@ theorem befreit_nie_anmeldepflichtig (v : Veranstaltung) (h : v.befreit = true) 
 theorem anmeldepflicht_und_anzeigepflicht_nie_beide (v : Veranstaltung) :
     ¬ (v.anmeldepflichtW = .ja ∧ v.anzeigepflichtW = .ja) := by
   intro ⟨h1, h2⟩
+  unfold anmeldepflichtW at h1
   unfold anzeigepflichtW at h2
-  rw [h1] at h2
-  rw [show nicht ja = nein from rfl] at h2
-  have e2 : ∀ a b c : Wertung, und a (und b (und nein c)) = nein := by
-    intro a b c; cases a <;> cases b <;> cases c <;> decide
-  rw [e2] at h2
-  exact absurd h2 (by decide)
+  generalize ofBool (v.oeffentlich && !v.befreit) = a at h1 h2
+  generalize v.ausnahmeAbs1Abs2 = b at h1 h2
+  generalize v.anmeldeGrundW = g at h1 h2
+  generalize (oder (ofBool ((v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) || v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate)) v.einfacherBauImVolksbelustigungsort) = c at h2
+  revert h1 h2
+  cases a <;> cases b <;> cases g <;> cases c <;> decide
+
+/-- **Satz (feststehend schlägt offen, Anzeige):** Ist die Veranstaltung öffentlich, nicht befreit und steht ein fester Fall des § 4 fest,
+    ist sie nicht anzeigepflichtig, auch wenn die Ausnahme nach § 2 Abs 1 und 2 offen ist (dann ist sie entweder ausgenommen oder anmeldepflichtig). -/
+theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = false)
+    (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) : v.anzeigepflichtW = .nein := by
+  unfold anzeigepflichtW anmeldeGrundW
+  have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
+    rcases hf with h | h <;> simp [h]
+  rw [ho, hb, hfest]
+  simp [und, oder, nicht, ofBool]
+  cases v.ausnahmeAbs1Abs2 <;> rfl
 
 /-- **Satz (§ 4 Abs 1 Z 1):** Die Anmeldepflicht nach Abs 1 steigt mit der Besucherzahl: Wer bei `n` Personen anmelden muss, muss es
     bei `m ≥ n` Personen auch. -/
@@ -395,7 +414,9 @@ theorem einfacherBau_anzeige :
     Umherziehen aufgestellt nicht (dort gilt § 14 mit der persönlichen Bewilligung). -/
 theorem schaustellerei_ohne_einfachen_bau_anmeldepflichtig :
     let s : Veranstaltung := { muster with schaustellereinrichtung := true, einfacherBau := .nein }
-    s.anmeldepflichtW = .ja ∧ { s with imUmherziehen := true }.anmeldepflichtW = .nein := by
+    s.anmeldepflichtW = .ja ∧ { s with imUmherziehen := true }.anmeldepflichtW = .nein ∧
+    { s with einfacherBau := .ja }.anmeldepflichtW = .ja ∧
+    { s with einfacherBau := .ja, inVolksbelustigungsort := true }.anmeldepflichtW = .nein := by
   decide
 
 /-- Beispiel (§ 2 Abs 3 und 4): In einer Betriebsanlage mit passender Genehmigung ist auch eine Veranstaltung mit 500 Personen
@@ -403,6 +424,14 @@ theorem schaustellerei_ohne_einfachen_bau_anmeldepflichtig :
 theorem beispiel_betriebsanlage :
     { muster with gleichzeitigGesamt := 500, betriebsanlageMitGenehmigung := true }.anmeldepflichtW = .nein ∧
     { muster with musikImFreienOderZelt := true, buschenschankMusik := true }.anzeigepflichtW = .nein := by
+  decide
+
+/-- Beispiel (Anzeige bei offener Ausnahme): 300 Personen und Musik im Freien, Ausnahme nach § 2 Abs 1 und 2 offen: Die Anmeldepflicht ist
+    offen, die Anzeigepflicht aber entschieden `nein` (entweder ausgenommen oder anmeldepflichtig). -/
+theorem beispiel_anzeige_bei_offener_ausnahme :
+    let k : Veranstaltung :=
+      { muster with musikImFreienOderZelt := true, gleichzeitigGesamt := 300, ausnahmeAbs1Abs2 := .offen }
+    k.anmeldepflichtW = .offen ∧ k.anzeigepflichtW = .nein := by
   decide
 
 /-- Beispiel (Ausnahme offen): Ein öffentliches Fest mit 400 Personen, bei dem offen ist, ob es unter eine Ausnahme nach § 2 Abs 1
