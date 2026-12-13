@@ -1465,3 +1465,7 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Fragen.Hausbesorger
+import AustrianLawLean.HbG.Beendigung
+import AustrianLawLean.HbG.Entgelt
+import AustrianLawLean.HbG.Geltung
