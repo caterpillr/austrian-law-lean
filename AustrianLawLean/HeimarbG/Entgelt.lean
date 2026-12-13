@@ -75,8 +75,8 @@ dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.“ (daher die Zuschlä
   (`urlaubsgrundlage_enthaelt_feiertagsentgelt`).
 * **Sechstel statt Fünftel (`krankenentgelt_beispiel`):** Das Krankenentgelt je Werktag ist ein Sechstel des durchschnittlichen Wochenverdienstes
   (nicht der fünfte Teil): Wer in den 13 Wochen 7 800 € verdient hat, bekommt 100 € je Werktag.
-* **Kündigungsentschädigung (`entschaedigung_beispiel`, `entschaedigung_ohne_arbeit_ganze_woche`):** Ein Wochendurchschnitt plus 14 % für Urlaubszuschuss
-  und Weihnachtsremuneration; wird weniger Arbeit ausgegeben, ist die Differenz zu zahlen, bei voller Arbeitsmenge nichts mehr (`entschaedigung_volle_arbeit`).
+* **Kündigungsentschädigung (`entschaedigung_beispiel`, `entschaedigung_ohne_arbeit_ganze_woche`, `entschaedigung_sprung`):** Ein Wochendurchschnitt plus 14 % für Urlaubszuschuss
+  und Weihnachtsremuneration; wird weniger Arbeit ausgegeben, ist die Differenz zu zahlen, bei Arbeit ab dem Durchschnitt nichts mehr (`volle_arbeit_keine_differenz`), mit einem Sprung am Durchschnitt (`entschaedigung_sprung`, Lesart).
 
 ## Annahmen und Lesarten
 
@@ -85,7 +85,8 @@ dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.“ (daher die Zuschlä
 2. **Wochen mit Arbeitsaufträgen:** `wochendurchschnitt` bekommt die Wochenentgelte der Wochen mit Arbeitsaufträgen, die jüngste zuerst; es zählen höchstens 13
    (§ 25 Abs 8, § 27a Abs 4). Weniger als 13 Wochen: Durchschnitt der vorhandenen (§ 27a Abs 6 ausdrücklich; für § 25 Abs 8 wird dasselbe als Lesart angenommen).
 3. **Reihenfolge der Rundung:** „ein Sechstel des durchschnittlichen Wochenverdienstes“ wird gerechnet als Durchschnitt (abgerundet auf Cent), dann durch 6 (abgerundet,
-   `krankenentgeltJeWerktagCent`); eine einzige Rundung am Ende könnte einen Cent mehr ergeben (Lesart).
+   `krankenentgeltJeWerktagCent`); das ist dasselbe wie eine einzige Abrundung der Summe durch das Sechsfache der Wochenzahl (`krankenentgelt_einmal_abgerundet`). Anders bei der Entschädigung
+   (`entschaedigungWocheCent`): Dort kann das zweifache Abrunden (Durchschnitt, dann mal 114 vH) einen Cent weniger ergeben als eine einzige Abrundung am Ende (Beispiel `entschaedigung_rundung`); das Gesetz sagt es nicht (Lesart).
 4. **Urlaubsentgelt mit „zweieinhalb“ und „drei“ Werktagen:** Der Satz hängt am Ausmaß des Urlaubs, nicht an der Dauer des Verhältnisses; die Verknüpfung mit
    300 Monaten steht in `HeimarbG.Urlaub`.
 
@@ -95,7 +96,7 @@ dienstrechtlichen Bestimmungen des ABGB auf Heimarbeiter.“ (daher die Zuschlä
 * Feiertagsentgelt-Termine (§ 18 Abs 4: erste Entgeltzahlung nach dem 15. Juni und dem 15. Dezember), Fälligkeit des Urlaubsentgelts (§ 22 Abs 6),
   Heimarbeitsgesamtvertrag und Heimarbeitstarif (§ 22 Abs 4, § 25 Abs 8 Satz 3, § 27 Abs 1: abweichende Berechnung), die Höhe der Krankenentgeltfortzahlung nach
   Kollektivvertrag (§ 25 Abs 1: Dauer und Ausmaß wie bei den Betriebsarbeitern), Urlaubszuschuss und Weihnachtsremuneration nach Kollektivvertrag (§ 27 Abs 1 Satz 1).
-* Abfertigung (§ 27b: Anwendung der §§ 23 und 23a AngG), Entgelt bei Pflegefreistellung (§ 26 Abs 2: tägliches Wochengeld nach § 102a Abs 5 GSVG).
+* Abfertigung (§ 27b: Anwendung der §§ 23 und 23a AngG), Entgelt bei Leistung im Pflegefall (§ 26 Abs 2: tägliches Wochengeld nach § 102a Abs 5 GSVG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,7 +200,7 @@ theorem erhoehter_satz_nie_weniger (g : Nat) : feiertagsentgeltCent g false ≤ 
   simp only [feiertagsentgeltCent, feiertagszuschlagDreihundertstel]
   exact Nat.div_le_div_right (Nat.mul_le_mul_left g (by decide))
 
-/-- Befund (§ 18 Abs 3, Rundung): Bei einer Grundlage von 299 Cent ergeben beide Sätze 11 und 12 Cent (abgerundet aus 11,96 und 12,95), bei 300 Cent genau 12 und 13 Cent
+/-- Befund (§ 18 Abs 3, Rundung): Bei einer Grundlage von 299 Cent ergeben beide Sätze 11 und 12 Cent (abgerundet aus 11,96 und 12,9566), bei 300 Cent genau 12 und 13 Cent
     (die Rundung wirkt also: 12/300 von 299 ist noch keine 12). -/
 theorem erhoehter_satz_rundung :
     feiertagsentgeltCent 299 false = 11 ∧ feiertagsentgeltCent 299 true = 12 ∧
@@ -249,6 +250,17 @@ def krankenentgeltJeWerktagCent (wochenMitAuftrag : List Nat) : Option Nat :=
 theorem krankenentgelt_beispiel :
     krankenentgeltJeWerktagCent (List.replicate 13 60000) = some 10000 := by decide
 
+/-- Befund (§ 25 Abs 8, Rundung): Die zweifache Abrundung (Durchschnitt, dann durch 6) ist dieselbe wie eine einzige Abrundung der Summe der (höchstens 13) Wochenentgelte durch das
+    Sechsfache ihrer Zahl; die Reihenfolge ändert hier nie einen Cent. -/
+theorem krankenentgelt_einmal_abgerundet (w : List Nat) (h : (w.take 13).length ≠ 0) :
+    krankenentgeltJeWerktagCent w = some ((w.take 13).foldl (· + ·) 0 / (6 * (w.take 13).length)) := by
+  unfold krankenentgeltJeWerktagCent wochendurchschnittCent
+  simp only [h, ite_false, Option.map_some, Nat.div_div_eq_div_mul]
+  rw [Nat.mul_comm 6]
+
+/-- Befund (§ 25 Abs 8, Randfall): Ohne eine einzige Woche mit Arbeitsauftrag gibt es keinen Durchschnitt (`none`, nicht „0“). -/
+theorem wochendurchschnitt_leer : wochendurchschnittCent [] = none := by decide
+
 /-- Befund (§ 25 Abs 8 „letzten 13 Wochen“): Eine vierzehnte, ältere Woche zählt nicht. -/
 theorem aeltere_woche_zaehlt_nicht (w : List Nat) (h : w.length = 13) (alt : Nat) :
     wochendurchschnittCent (w ++ [alt]) = wochendurchschnittCent w := by
@@ -258,24 +270,45 @@ theorem aeltere_woche_zaehlt_nicht (w : List Nat) (h : w.length = 13) (alt : Nat
 def entschaedigungWocheCent (wochenMitAuftrag : List Nat) : Option Nat :=
   (wochendurchschnittCent wochenMitAuftrag).map fun d => d * 114 / 100
 
-/-- § 27a Abs 5 HeimarbG: Wird nach dem Zugang der Auflösungserklärung weniger Arbeit ausgegeben, als dem Durchschnitt der Wochen entspricht, ist die Differenz auf den
-    Entgeltanspruch für eine Woche zu bezahlen. `ausgegebeneArbeitCent` ist das Entgelt der in der Woche ausgegebenen Arbeitsmenge; wird gar keine ausgegeben, gilt
-    Abs 4 (die volle Entschädigung): derselbe Wert mit `ausgegebeneArbeitCent = 0`. -/
+/-- § 27a Abs 5 HeimarbG: Wird nach dem Zugang der Auflösungserklärung eine **geringere Arbeitsmenge** ausgegeben, als dem Durchschnitt der letzten 13 Wochen entspricht (`wochendurchschnittCent`,
+    ohne den Zuschlag von 14 %), ist die Differenz auf den Entgeltanspruch für eine Woche zu bezahlen, berechnet nach dem Durchschnittsverdienst „(Abs. 4 letzter Satz)“, also mit dem Zuschlag von 14 %
+    (`entschaedigungWocheCent`). `ausgegebeneArbeitCent` ist das Entgelt der in der Woche ausgegebenen Arbeitsmenge. Lesart: Die Differenz ist das Wochenentgelt mit Zuschlag minus das Entgelt
+    der ausgegebenen Arbeit; ist die ausgegebene Arbeit nicht geringer als der Durchschnitt ohne Zuschlag, ist der Tatbestand nicht erfüllt (`some 0`). Wird gar keine Arbeit ausgegeben, gilt Abs 4
+    (dieselbe Zahl). `none`, wenn es keinen Durchschnitt gibt. -/
 def entschaedigungDifferenzCent (wochenMitAuftrag : List Nat) (ausgegebeneArbeitCent : Nat) : Option Nat :=
-  (entschaedigungWocheCent wochenMitAuftrag).map fun w => w - ausgegebeneArbeitCent
+  (wochendurchschnittCent wochenMitAuftrag).map fun d => if ausgegebeneArbeitCent < d then d * 114 / 100 - ausgegebeneArbeitCent else 0
 
-/-- Befund (§ 27a Abs 4): Verdiente der Heimarbeiter in 13 Wochen je 600 €, beträgt die Entschädigung 684 € (600 € mal 1,14). -/
+/-- Befund (§ 27a Abs 4): Beispiel mit 13 Wochen zu je 600 € (Durchschnitt 600 €): Die Entschädigung beträgt 684 € (600 € mal 1,14), Rundungsbeispiel s. u. -/
 theorem entschaedigung_beispiel : entschaedigungWocheCent (List.replicate 13 60000) = some 68400 := by decide
 
-/-- Befund (§ 27a Abs 4): Ohne ausgegebene Arbeit ist die Entschädigung die ganze Woche. -/
+/-- Befund (§ 27a Abs 4, Rundung): Wochenentgelte 12 mal 1 Cent und einmal 0 (Durchschnitt 12/13, abgerundet 0 Cent): Die Entschädigung ist 0 Cent, eine einzige Abrundung am Ende ergäbe 1 Cent
+    (12 · 114 / 1300 = 1,05). Das Gesetz sagt nichts zur Rundung (Annahme 3). -/
+theorem entschaedigung_rundung :
+    entschaedigungWocheCent (List.replicate 12 1 ++ [0]) = some 0 ∧ 12 * 114 / (13 * 100) = 1 := by decide
+
+/-- Befund (§ 27a Abs 4): Ohne ausgegebene Arbeit ist die Entschädigung die ganze Woche (für jede Liste von Wochen). -/
 theorem entschaedigung_ohne_arbeit_ganze_woche (w : List Nat) :
     entschaedigungDifferenzCent w 0 = entschaedigungWocheCent w := by
-  simp [entschaedigungDifferenzCent]
+  unfold entschaedigungDifferenzCent entschaedigungWocheCent
+  cases wochendurchschnittCent w with
+  | none => rfl
+  | some d =>
+    by_cases hd : 0 < d
+    · simp [hd]
+    · have : d = 0 := by omega
+      simp [this]
 
-/-- Befund (§ 27a Abs 5, beidseitig): Wer Arbeit im Wert des ganzen Wochenentgelts (684 €) oder mehr bekommt, hat keinen Differenzanspruch; mit 683,99 € bleibt ein Cent. -/
-theorem entschaedigung_volle_arbeit :
-    entschaedigungDifferenzCent (List.replicate 13 60000) 68400 = some 0 ∧
-    entschaedigungDifferenzCent (List.replicate 13 60000) 68399 = some 1 := by decide
+/-- Befund (§ 27a Abs 5, „geringere Arbeitsmenge“): Wer Arbeit im Wert des Durchschnitts oder mehr bekommt, hat keinen Differenzanspruch: für jedes Entgelt der ausgegebenen Arbeit ab dem Durchschnitt. -/
+theorem volle_arbeit_keine_differenz (w : List Nat) (d a : Nat) (h : wochendurchschnittCent w = some d) (ha : d ≤ a) :
+    entschaedigungDifferenzCent w a = some 0 := by
+  have : ¬ a < d := by omega
+  simp [entschaedigungDifferenzCent, h, this]
+
+/-- Befund (§ 27a Abs 5, Sprung, beidseitig): Bei 13 Wochen zu je 600 € ist die Differenz bei ausgegebener Arbeit von 600 € null, bei 599,99 € aber 84,01 € (684 € minus 599,99 €): Der Anspruch
+    springt am Durchschnitt (Folge der Lesart: Tatbestand am Durchschnitt ohne Zuschlag, Betrag mit Zuschlag). -/
+theorem entschaedigung_sprung :
+    entschaedigungDifferenzCent (List.replicate 13 60000) 60000 = some 0 ∧
+    entschaedigungDifferenzCent (List.replicate 13 60000) 59999 = some 8401 := by decide
 
 /-- Befund (§ 27a Abs 6): Bei nur vier Wochen mit Aufträgen zählt der Durchschnitt dieser vier Wochen (4 · 600 € / 4 = 600 €). -/
 theorem weniger_als_13_wochen : wochendurchschnittCent (List.replicate 4 60000) = some 60000 := by decide

@@ -137,12 +137,12 @@ theorem zusammenrechnung_wie_lag (m : Nat) (b : Bool) : zusammenrechnung m b = L
 /-! ## Verbrauch (§ 21) -/
 
 /-- § 21 Abs 3 HeimarbG: Der Urlaub kann in Teilen gewährt werden, kein Teil darf weniger als sechs Werktage betragen (`teile` in Werktagen). Eine Höchstzahl von Teilen
-    nennt die Vorschrift nicht. -/
-def teilungZulaessig (teile : List Nat) : Bool := teile.all (fun t => decide (6 ≤ t))
+    nennt die Vorschrift nicht; ohne Teile (leere Liste) ist es keine Teilung (`false`). -/
+def teilungZulaessig (teile : List Nat) : Bool := !teile.isEmpty && teile.all (fun t => decide (6 ≤ t))
 
 /-- Befund (§ 21 Abs 3, beidseitig): Sechs Werktage je Teil genügen, fünf nicht; auch fünf Teile zu je sechs Werktagen sind zulässig. -/
 theorem teilung_grenzen :
-    teilungZulaessig [6, 24] = true ∧ teilungZulaessig [5, 25] = false ∧ teilungZulaessig [6, 6, 6, 6, 6] = true := by decide
+    teilungZulaessig [6, 24] = true ∧ teilungZulaessig [5, 25] = false ∧ teilungZulaessig [6, 6, 6, 6, 6] = true ∧ teilungZulaessig [] = false := by decide
 
 /-- Befund (§ 21 Abs 3 HeimarbG gegenüber § 100 Abs 5 LAG): Im LAG sind höchstens zwei Teile zulässig, im HeimarbG nach dem Wortlaut auch mehr; 6 + 6 + 18 ist zulässig, nach dem LAG nicht. -/
 theorem teilung_mehr_als_zwei_teile :

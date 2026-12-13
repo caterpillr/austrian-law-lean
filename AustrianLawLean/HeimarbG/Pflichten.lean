@@ -45,9 +45,9 @@ modelliert.
 * **Meldung in einer Woche (`meldung_grenze`):** Am 7. Tag nach der ersten Vergabe noch rechtzeitig, am 8. nicht mehr (Lesart zur Wochenfrist).
 * **Kein Heimarbeitstag am Sonntag und an Feiertagen (`ausgabe_verboten_beispiele`):** Weder Ausgabe noch Abholung; Heiliger Abend (kein Feiertag nach dem ARG) ist erlaubt, Stephanstag
   nicht. Der Stephanstag 2026 ist ein Samstag: Das Verbot gilt auch dann, wenn ein Feiertag auf einen Werktag fällt.
-* **§ 26 Pflegefall: höchstens sechs Tage, nur einmal im Kalenderjahr (`pflegefall_beispiele`):** Wer acht Tage braucht, bekommt sechs; wer schon im Kalenderjahr bezogen hat,
+* **§ 26 Pflegefall: höchstens sechs Tage, nur einmal im Kalenderjahr (`pflegefall_beispiele`):** Wer sieben Tage braucht, bekommt sechs (`pflegefall_beispiele`; bei acht Tagen ebenso, siehe Fragen); wer schon im Kalenderjahr bezogen hat,
   nichts mehr. Der Anspruch richtet sich gegen den Krankenversicherungsträger, nicht gegen den Auftraggeber.
-* **Die Pflichten gegenüber dem Heimarbeiter in §§ 26, 27a und 27b sind nicht strafbewehrt (`strafrahmen_ausnahmen`):** § 64 nimmt sie ausdrücklich aus; die Höchststrafe beträgt sonst 2 180 €, im
+* **Verstöße gegen die §§ 26, 27a und 27b sind nicht nach § 64 strafbar (`strafrahmen_ausnahmen`):** § 64 nimmt sie ausdrücklich aus; die Höchststrafe beträgt sonst 2 180 €, im
   Wiederholungsfall zwischen 145 € und 4 360 €, und bei Vorleistungen des Heimarbeiters (§ 14 Abs 1) 7 260 €.
 * **Beendigung (`beendigung_grenzen`):** 30 Tage nach der Ablieferung des letzten Auftrags endet das Heimarbeitsverhältnis, wenn bis dahin kein weiterer vergeben wurde; bei ausdrücklicher Auflösung
   mindestens eine Woche zwischen Zugang und Ende.
@@ -56,8 +56,8 @@ modelliert.
 
 1. **Fristen in Tagen:** „Innerhalb einer Woche“ (§ 5 Abs 4) wird als 7 Tage gelesen, die Frist als eingehalten, wenn der Tag der Meldung höchstens der 7. Tag nach der erstmaligen
    Vergabe ist (Lesart, Annahme nach § 902 ABGB; Rechtsprechung dazu fand sich im Heimarbeitsrecht nicht).
-2. **30 Tage in § 27a Abs 1 Z 2:** gelesen als: am 30. Tag nach der Ablieferung des letzten Auftrags ist die Frist abgelaufen (das Verhältnis endet mit Ablauf dieses Tages); ob „30 Tage nach“ den
-   30. oder den 31. Tag meint, sagt der Text nicht. **Lesart.**
+2. **30 Tage in § 27a Abs 1 Z 2:** gelesen als: Das Verhältnis ist ab dem 30. Tag nach der Ablieferung des letzten Auftrags beendet (`30 ≤ tagNachAblieferung`); wer die Frist mit Ablauf
+   des 30. Tages enden lässt (wie sonst bei Fristen nach § 902 Abs 2 ABGB), käme erst zum 31. Tag. Der Text sagt nicht, welche Lesart gilt. **Lesart.**
 3. **Mindestens einer Woche (§ 27a Abs 2):** als 7 Tage zwischen dem Zugang und dem erklärten Ende; ob der Zugangstag mitzählt, sagt der Text nicht (Lesart: nein, 7 volle Tage danach, hier einfach als Zahl).
 4. **Kind unter zwölf (§ 26):** Ob „das zwölfte Lebensjahr noch nicht überschritten“ bis zum zwölften oder bis zum dreizehnten Geburtstag gilt, ist Gegenstand von Issue #275 im Projekt zu den Parallelnormen
    (`LDG.Freistellung.kindAltersgrenze`); das Modell nimmt die Tatsache als Pflichtfeld `kindImAlter` und prüft das Alter nicht.

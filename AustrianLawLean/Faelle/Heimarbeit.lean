@@ -8,9 +8,9 @@ import AustrianLawLean.HeimarbG.Pflichten
 ## Sachverhalt
 
 Nora näht seit dem 1. Jänner 2026 in ihrer Wohnung Taschen für eine Taschenfabrik, die ihr die Zuschnitte liefert und die fertigen Taschen abholt; sie ist keine Gewerbetreibende. Im
-ersten Halbjahr 2026 verdient sie 6 000 Euro Arbeitsentgelt (ohne Materialvergütung), kein Krankheitsentgelt, keinen Urlaub. Nora gehört keiner der in § 18 Abs 3 HeimarbG genannten Kirchen
+ersten Halbjahr 2026 verdient sie 6 000 Euro Arbeitsentgelt (ohne Unkostenzuschläge), kein Entgelt nach § 25 und keinen Urlaub. Nora gehört keiner der in § 18 Abs 3 HeimarbG genannten Kirchen
 an. Die Fabrik liefert ihr ausnahmsweise am Sonntag, dem 27. Dezember 2026, Zuschnitte an. Als ihr Kind im Herbst krank wird (acht Jahre alt, im gemeinsamen Haushalt), braucht sie acht
-Tage zur Pflege; sie war im Kalenderjahr noch nicht freigestellt. Am Abholtermin musste sie 45 Minuten warten (Stundenlohn 10 Euro, sie war pünktlich). In den letzten 13 Wochen, in denen sie
+Tage zur Pflege; sie ist über ihren Auftraggeber krankenversichert (§ 122 ASVG) und hat im Kalenderjahr noch keinen Entgeltersatz im Pflegefall bezogen. Am Abholtermin musste sie 45 Minuten warten (Stundenlohn 10 Euro, sie war pünktlich). In den letzten 13 Wochen, in denen sie
 Aufträge hatte, verdiente sie je 500 Euro.
 
 Welches Feiertagsentgelt bekommt Nora? Wie viel Urlaub hat sie nach einem Jahr? Was bekommt sie für die Wartezeit und die Pflege? Darf die Fabrik am Sonntag liefern? Wie hoch wäre das
