@@ -45,15 +45,15 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
   bzw. 51 nicht; 180 Beitragsmonate in den letzten 360 Kalendermonaten genügen, 179 nicht; insgesamt 240 Beitragsmonate genügen,
   239 nicht; ein Erwerbseinkommen genau in Höhe der Grenze schadet nicht, ein Cent mehr schon.
 * **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch bleibt (`anspruch_monoton`):** Für jede Lage gilt: Hat jemand
-  Anspruch, so hat auch jeder, der älter ist, mindestens so viele Beitragsmonate hat und höchstens so viel verdient (bei
-  gleicher Erwerbstätigkeit), Anspruch.
+  Anspruch, so hat auch jeder mit gleichem Geschlecht, gleicher Einkommensgrenze und gleicher Erwerbstätigkeit Anspruch, der älter
+  ist, mindestens so viele Beitragsmonate hat und höchstens so viel verdient.
 * **Frauen nie schlechter (`frau_nie_schlechter`):** Hat ein Mann nach dem Modell Anspruch, hat bei gleichen Daten eine Frau
   ihn auch (die Altersgrenze der Frau liegt fünf Jahre niedriger).
 * **Die Fristen sind getrennt: zwei Wege zur Wartezeit (`wartezeit_zwei_wege`):** Wer in den letzten 360 Kalendermonaten nur
   100 Beitragsmonate hat, aber insgesamt 240, erfüllt Z 1 über den zweiten Weg; wer 180 in den letzten 360 hat, aber insgesamt
   nur 180, über den ersten.
 * **Kein Anspruch ohne Mangelmeldung (`anspruch_gdw_keine_maengel`):** `anspruch` ist genau dann wahr, wenn `maengel` leer ist;
-  jeder fehlende Punkt (Alter, Wartezeit, Erwerbstätigkeit) kommt einzeln heraus (`maengel_alle_drei`).
+  jeder fehlende Punkt (Alter, Wartezeit, Erwerbstätigkeit) kommt einzeln heraus (`maengel_einzeln`, `maengel_alle_drei`).
 * **Vorfrage verboten (`leistungssache_ohne_feststellung`):** Im Leistungsverfahren darf nicht als Vorfrage entschieden
   werden, ob Nachtschwerarbeit vorliegt; ohne rechtskräftige Feststellung beantragt der Träger das Verfahren und
   unterbricht das eigene (`Schritt.beantragenUndUnterbrechen`).
@@ -70,8 +70,8 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 * **Erwerbstätigkeit:** Die Grenze des nach § 5 Abs. 2 lit. c ASVG jeweils in Betracht kommenden Monatseinkommens ist ein Parameter
   (`grenzeCent`; Wert nicht gelesen); die Sonderregel für land(forst)wirtschaftliche Betriebe (§ 292 Abs. 5 und 7 ASVG) ist
   nicht modelliert.
-* **Abs 4 (Gleichstellung mit der vorzeitigen Alterspension und Übergang zur Alterspension mit 60/55 und 65/60 Jahren) und
-  Abs 5 bis 6.** Ob die Anhebung der Frauen-Altersgrenzen (Bundesverfassungsgesetz über unterschiedliche Altersgrenzen) die
+* **Abs 4 Z 1 bis 6 (Gleichstellung mit der vorzeitigen Alterspension und Übergang zur Alterspension mit 60/55 und 65/60
+  Jahren; Abs 2 ist aufgehoben).** Ob die Anhebung der Frauen-Altersgrenzen (Bundesverfassungsgesetz über unterschiedliche Altersgrenzen) die
   52 Jahre betrifft, ist nicht geprüft; das Modell folgt dem Wortlaut des Art. X Abs. 1.
 
 Keine Rechtsauskunft. Siehe README.
@@ -182,7 +182,15 @@ theorem wartezeit_zwei_wege :
     wartezeitErfuellt { beispielMann with beitragsmonate360 := 180, beitragsmonateGesamt := 180 } = true ∧
     wartezeitErfuellt { beispielMann with beitragsmonate360 := 179, beitragsmonateGesamt := 239 } = false := by decide
 
-/-- **Beispiel (jeder Mangel einzeln und alle drei, `maengel_alle_drei`):** Eine Lage mit allen drei Mängeln meldet alle
+/-- **Beispiele (jeder Mangel einzeln, `maengel_einzeln`):** Der Beispielmann mit 56 Jahren hat nur den Mangel Alter, mit 179
+    Beitragsmonaten in den 360 und 199 insgesamt nur den Mangel Wartezeit, mit einem Einkommen über der Grenze nur den Mangel
+    Erwerbstätigkeit. -/
+theorem maengel_einzeln :
+    maengel { beispielMann with alterJahre := 56 } = [Mangel.alter] ∧
+    maengel { beispielMann with beitragsmonate360 := 179, beitragsmonateGesamt := 199 } = [Mangel.wartezeit] ∧
+    maengel { beispielMann with erwerbstaetig := true, einkommenCent := 55111 } = [Mangel.erwerbstaetigkeit] := by decide
+
+/-- **Beispiel (alle drei Mängel und keiner, `maengel_alle_drei`):** Eine Lage mit allen drei Mängeln meldet alle
     drei, der Beispielmann keinen. -/
 theorem maengel_alle_drei :
     maengel beispielMann = [] ∧

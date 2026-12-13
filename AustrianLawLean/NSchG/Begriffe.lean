@@ -70,28 +70,34 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   (`nachtMinuten_beginn_periodisch`).
 * **Auf die Minute genau (`nachtarbeit_grenzen`):** Eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) ist Nachtarbeit, eine
   von 0:01 bis 6:01 Uhr (359 Nachtminuten) nicht; 20:00 bis 4:00 Uhr (360) ja, 20:00 bis 3:59 Uhr (359) nein.
+* **Feuerwehr: feststehende Mängel schlagen die offene Haupttätigkeit (`feuerwehr_grenzen`):** Unter 360 Dienstminuten oder
+  ohne Schichtdienst ist das Ergebnis `nein`, auch wenn die Haupttätigkeit offen ist; Arbeitsbereitschaft schadet bei der Feuerwehr
+  nicht (`feuerwehr_ohne_abs1_bereitschaft`).
 * **Feststehend schlägt offen (`nachtschwerarbeit_ohne_nachtarbeit_nein`):** Steht fest, dass keine Nachtarbeit vorliegt, ist
   das Ergebnis `nein`, auch wenn alle Belastungen offen sind. Die Verknüpfung ist monoton (`nachtschwerarbeit_monoton`).
-* **Kühlraum: zwei Lesarten (`kuehlraum_b_impliziert_a`, `kuehlraum_a_nicht_b`):** Der Wortlaut von Z 3 lässt offen, ob der
-  „ständige Wechsel“ eine Alternative zur Gesamtbedingung (überwiegender Aufenthalt und Temperatur) ist (Lesart A, im Modell)
-  oder zur Temperatur allein (Lesart B). B zieht stets A nach sich; A allein kann gelten, wo B nicht gilt.
+* **Kühlraum: zwei Lesarten (`kuehlraum_eng_impliziert_weit`, `kuehlraum_weit_nicht_eng`):** Der Wortlaut von Z 3 lässt offen, ob der
+  „ständige Wechsel zwischen solchen Kühlräumen und sonstigen Arbeitsräumen“ nur Kühlräume unter –21 Grad meint (enge Lesart:
+  Temperatur und (überwiegender Aufenthalt oder ständiger Wechsel)) oder irgendwelche begehbaren Kühlräume (weite Lesart:
+  (überwiegender Aufenthalt und Temperatur) oder ständiger Wechsel). Die enge Lesart zieht stets die weite nach sich; die weite
+  allein kann gelten, wo die enge nicht gilt. Beide verneinen Z 3 bei einem Kühlraum von –21 Grad ohne Wechsel.
 
 ## Spannungen
 
-### Z 3 (Kühlräume): Bezugspunkt des „oder“ ist im Wortlaut nicht eindeutig
+### Z 3 (Kühlräume): Bezug von „solchen“ im Wortlaut nicht eindeutig
 **Art:** Ergänzung
 
 **Wortlaut:** Art. VII Abs. 2 Z 3 NSchG: „bei überwiegendem Aufenthalt in begehbaren Kühlräumen, wenn die Raumtemperatur
 niedriger als –21 Grad Celsius ist, oder wenn der Arbeitsablauf einen ständigen Wechsel zwischen solchen Kühlräumen und
 sonstigen Arbeitsräumen erfordert“ (`NOR40144613`)
 
-**Rechtsprechung:** OGH RS0125486 (`ECLI:AT:OGH0002:2009:RS0125486`) sagt nur, was „ständiger Wechsel“ bedeutet (siehe oben); zur
-Verbindung mit dem „überwiegenden Aufenthalt“ hat die Abfrage keine Entscheidung ergeben.
+**Rechtsprechung:** OGH RS0125486 (`ECLI:AT:OGH0002:2009:RS0125486`) sagt nur, was „ständiger Wechsel“ bedeutet (siehe oben:
+„Wechsel zwischen Tiefkühlräumen und sonstigen Arbeitsräumen“); ob die Kühlräume des Wechsels unter –21 Grad liegen müssen,
+sagt der Rechtssatz nicht, und die Abfrage hat keine weitere Entscheidung ergeben.
 
-**Modell:** Lesart A: (überwiegender Aufenthalt und Temperatur unter –21 °C) oder ständiger Wechsel (`kuehlraumA`).
-Lesart B: überwiegender Aufenthalt und (Temperatur oder Wechsel) (`kuehlraumB`). Wer ständig zwischen Kühlraum und
-Arbeitsraum wechselt, hält sich schon begrifflich nicht überwiegend im Kühlraum auf; das spricht für A (Wertung des
-Modells, keine Entscheidung). `kuehlraum_a_nicht_b` zeigt den Fall, in dem sie sich unterscheiden.
+**Modell:** Zwei Lesarten, beide als Funktion der Tatsachen (`kuehlraumEng`, `kuehlraumWeit`). Eng: „solchen“ nimmt die
+Temperaturbedingung mit, der Wechsel gilt nur zwischen Kühlräumen unter –21 Grad. Weit: „solchen“ meint begehbare
+Kühlräume, der Wechsel ist von der Temperatur unabhängig. Das Modell entscheidet nicht zwischen ihnen; `kuehlraum_weit_nicht_eng`
+zeigt den Fall (ständiger Wechsel ohne Kühlraum unter –21 Grad), in dem sie sich unterscheiden.
 
 ## Nicht modelliert
 
@@ -189,7 +195,7 @@ theorem nachtarbeit_grenzen :
     nachtarbeit (20 * 60) 480 .nein = .ja ∧ nachtarbeit (20 * 60) 479 .nein = .nein := by
   decide +kernel
 
-/-- **Beispiel (Bereitschaft entscheidet, `nachtarbeit_bereitschaft`):** Bei einer Nachtschicht mit sechs Nachtstunden
+/-- **Beispiel (Bereitschaft entscheidet, `nachtarbeit_bereitschaft`):** Bei einer Nachtschicht mit acht Nachtstunden
     verneint eine regelmäßige, erhebliche Arbeitsbereitschaft die Nachtarbeit, bleibt sie offen, bleibt es offen. -/
 theorem nachtarbeit_bereitschaft :
     nachtarbeit (22 * 60) 480 .ja = .nein ∧ nachtarbeit (22 * 60) 480 .offen = .offen ∧
@@ -201,22 +207,25 @@ theorem nachtarbeit_bereitschaft :
 /-- Art. VII Abs. 2 Z 3, erste Voraussetzung: Raumtemperatur „niedriger als –21 Grad Celsius“ (strenger Vergleich). -/
 def kuehlraumTemperaturZ3 (grad : Int) : Bool := grad < -21
 
-/-- Art. VII Abs. 2 Z 3, Lesart A: (überwiegender Aufenthalt in Kühlräumen und Temperatur unter –21 Grad) oder ständiger
-    Wechsel zwischen Kühlräumen und Arbeitsräumen. -/
-def kuehlraumA (ueberwiegend temperatur wechsel : Bool) : Bool := (ueberwiegend && temperatur) || wechsel
+/-- Art. VII Abs. 2 Z 3, enge Lesart: Die Raumtemperatur liegt unter –21 Grad, und es besteht überwiegender Aufenthalt in
+    Kühlräumen oder ein ständiger Wechsel zwischen „solchen“ Kühlräumen (unter –21 Grad) und sonstigen Arbeitsräumen. -/
+def kuehlraumEng (ueberwiegend temperatur wechsel : Bool) : Bool := temperatur && (ueberwiegend || wechsel)
 
-/-- Art. VII Abs. 2 Z 3, Lesart B: überwiegender Aufenthalt in Kühlräumen und (Temperatur unter –21 Grad oder ständiger
-    Wechsel). -/
-def kuehlraumB (ueberwiegend temperatur wechsel : Bool) : Bool := ueberwiegend && (temperatur || wechsel)
+/-- Art. VII Abs. 2 Z 3, weite Lesart: (überwiegender Aufenthalt in Kühlräumen und Temperatur unter –21 Grad) oder ständiger
+    Wechsel zwischen Kühlräumen und sonstigen Arbeitsräumen, unabhängig von der Temperatur. -/
+def kuehlraumWeit (ueberwiegend temperatur wechsel : Bool) : Bool := (ueberwiegend && temperatur) || wechsel
 
-/-- **Satz (Lesart B enger als A, `kuehlraum_b_impliziert_a`):** Was nach Lesart B Nachtschwerarbeit begründet, tut es auch
-    nach Lesart A. -/
-theorem kuehlraum_b_impliziert_a (u t w : Bool) : kuehlraumB u t w = true → kuehlraumA u t w = true := by
+/-- **Satz (enge Lesart enger als weite, `kuehlraum_eng_impliziert_weit`):** Was nach der engen Lesart Nachtschwerarbeit begründet,
+    tut es auch nach der weiten. -/
+theorem kuehlraum_eng_impliziert_weit (u t w : Bool) : kuehlraumEng u t w = true → kuehlraumWeit u t w = true := by
   cases u <;> cases t <;> cases w <;> decide
 
-/-- **Beispiel (A weiter als B, `kuehlraum_a_nicht_b`):** Wer nicht überwiegend im Kühlraum ist, aber ständig zwischen
-    Kühlraum und Arbeitsraum wechselt, erfüllt Lesart A, nicht Lesart B. -/
-theorem kuehlraum_a_nicht_b : kuehlraumA false false true = true ∧ kuehlraumB false false true = false := by decide
+/-- **Beispiel (weit weiter als eng, `kuehlraum_weit_nicht_eng`):** Wer nicht überwiegend im Kühlraum ist und dessen
+    Temperatur nicht unter –21 Grad liegt, aber ständig zwischen Kühlraum und Arbeitsraum wechselt, erfüllt die weite Lesart,
+    nicht die enge. Bei überwiegendem Aufenthalt in einem Kühlraum von –21 Grad ohne Wechsel erfüllt keine Lesart Z 3. -/
+theorem kuehlraum_weit_nicht_eng :
+    kuehlraumWeit false false true = true ∧ kuehlraumEng false false true = false ∧
+    kuehlraumWeit true false false = false ∧ kuehlraumEng true false false = false := by decide
 
 /-- **Beispiele (Grenze –21 Grad, `kuehlraum_temperatur_grenze`):** –22 Grad genügt, –21 Grad nicht („niedriger als“). -/
 theorem kuehlraum_temperatur_grenze :
@@ -238,18 +247,23 @@ def atemschutzZ6 (regelmaessig : Bool) (atemschutzMin tauchMin : Nat) : Bool :=
     Tauchgeräte genügen, 119 Minuten nicht; ohne Regelmäßigkeit genügt auch das nicht. -/
 theorem atemschutz_grenzen :
     atemschutzZ6 true 240 0 = true ∧ atemschutzZ6 true 239 0 = false ∧
-    atemschutzZ6 true 0 120 = true ∧ atemschutzZ6 true 0 119 = false ∧ atemschutzZ6 false 240 0 = false := by decide
+    atemschutzZ6 true 0 120 = true ∧ atemschutzZ6 true 0 119 = false ∧ atemschutzZ6 false 240 0 = false ∧
+    atemschutzZ6 false 0 120 = false := by decide
 
-/-- Art. VII Abs. 2 Z 10: „Schwere körperliche Arbeit ist gegeben, wenn bei einer achtstündigen Arbeitszeit mindestens 2000
-    Arbeitskilokalorien verbraucht werden“ (`kcal` bezogen auf acht Stunden). -/
+/-- Art. VII Abs. 2 Z 10 Satz 2: „Schwere körperliche Arbeit ist gegeben, wenn bei einer achtstündigen Arbeitszeit mindestens 2000
+    Arbeitskilokalorien verbraucht werden“ (`kcal` bezogen auf acht Stunden). Das ist nur die Schwere der Arbeit; Z 10 Satz 1
+    verlangt zugleich „besonders belastende Hitzeexposition“ (mit einem um 10 vH abgesenkten Grenzwert der Z 2), die dieser Wert nicht
+    prüft. -/
 def schwereArbeitZ10 (kcal : Nat) : Bool := 2000 ≤ kcal
 
 /-- **Beispiele (Grenze 2000 kcal, `schwere_arbeit_grenze`):** 2000 genügen, 1999 nicht. -/
 theorem schwere_arbeit_grenze : schwereArbeitZ10 2000 = true ∧ schwereArbeitZ10 1999 = false := by decide
 
 /-- Die Belastungen des Art. VII Abs. 2 Z 1 bis 11, je als Wertung des Aufrufers (Voreinstellung `offen`: nicht entschieden,
-    nie „liegt vor“ und nie „liegt nicht vor“). Die Zahlenwerte der Z 3, 4, 6 und 10 rechnen `kuehlraumA`, `laermZ4`,
-    `atemschutzZ6` und `schwereArbeitZ10` aus; der Aufrufer übernimmt das Ergebnis mit `Wertung.ofBool`. Auch ein
+    nie „liegt vor“ und nie „liegt nicht vor“). Die Zahlenwerte der Z 3, 4, 6 und 10 rechnen `kuehlraumEng` oder `kuehlraumWeit`, `laermZ4`,
+    `atemschutzZ6` und `schwereArbeitZ10` aus; der Aufrufer übernimmt das Ergebnis mit `Wertung.ofBool`. Bei Z 10 gehört
+    zur Schwere der Arbeit (`schwereArbeitZ10`) die gleichzeitige besonders belastende Hitzeexposition (Satz 1); sie bringt der
+    Aufrufer mit `Wertung.und` hinzu. Auch ein
     Kollektivvertrag nach Abs 6 kann hier als `ja` eingetragen werden (nicht geprüft). -/
 structure Belastungen where
   /-- Z 1: Bergbau (unter Tage, Erschütterung und Lärm, Stollen- und Tunnelbau, Bohrlochbergbau). -/
@@ -291,9 +305,10 @@ def nachtschwerarbeit (nacht : Wertung) (b : Belastungen) : Wertung := Wertung.u
     gleich wie die Belastungen ausfallen. -/
 theorem nachtschwerarbeit_ohne_nachtarbeit_nein (b : Belastungen) : nachtschwerarbeit .nein b = .nein := rfl
 
-/-- **Satz (feststehende Belastung ohne offene Nachtarbeit, `nachtschwerarbeit_belastung_ja`):** Ist die Nachtarbeit
-    entschieden `ja` und eine Belastung `ja`, ist die Nachtschwerarbeit `ja`. -/
-theorem nachtschwerarbeit_belastung_ja (b : Belastungen) (h : b.z6Atemschutz = .ja) :
+/-- **Satz (Nachtarbeit `ja`, Belastung Z 6 `ja`, `nachtschwerarbeit_atemschutz_ja`):** Ist die Nachtarbeit entschieden `ja`
+    und die Belastung Z 6 (Atemschutz) `ja`, ist die Nachtschwerarbeit `ja`, gleich wie die übrigen zehn Belastungen ausfallen
+    (für die anderen Belastungen gilt dasselbe, ist aber nicht einzeln bewiesen). -/
+theorem nachtschwerarbeit_atemschutz_ja (b : Belastungen) (h : b.z6Atemschutz = .ja) :
     nachtschwerarbeit .ja b = .ja := by
   have h1 : ∀ a : Wertung, Wertung.oder a .ja = .ja := by intro a; cases a <;> rfl
   have h2 : ∀ a : Wertung, Wertung.oder .ja a = .ja := fun _ => rfl
@@ -336,7 +351,8 @@ def feuerwehrNachtschwerarbeit (dienstMinuten : Nat) (schichtdienst : Bool) (hau
 theorem feuerwehr_grenzen :
     feuerwehrNachtschwerarbeit 360 true .ja = .ja ∧ feuerwehrNachtschwerarbeit 359 true .ja = .nein ∧
     feuerwehrNachtschwerarbeit 360 false .ja = .nein ∧ feuerwehrNachtschwerarbeit 360 true .offen = .offen ∧
-    feuerwehrNachtschwerarbeit 360 true .nein = .nein := by decide
+    feuerwehrNachtschwerarbeit 360 true .nein = .nein ∧ feuerwehrNachtschwerarbeit 359 true .offen = .nein ∧
+    feuerwehrNachtschwerarbeit 360 false .offen = .nein := by decide
 
 /-- **Satz (Feuerwehr, Arbeitsbereitschaft nach Abs 4 Satz 2, `feuerwehr_ohne_abs1_bereitschaft`):** Eine erhebliche
     Arbeitsbereitschaft, die nach Abs 1 die Nachtarbeit verneint, ändert bei der Feuerwehr nichts: Dieselbe Schicht ist nach
