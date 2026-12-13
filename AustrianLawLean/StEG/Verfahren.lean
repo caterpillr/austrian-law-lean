@@ -26,10 +26,12 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 ## Lesarten und Anwendungen (nicht im Wortlaut)
 
 * **Beginn und Ende der Dreijahresfrist (Anwendung, wie im AHG-Modell):** „in drei Jahren nach Ablauf des Tages“: Letzter Tag der Klage ist der Tag, der drei Jahre nach dem Tag der Kenntnis dasselbe Datum trägt (`Grundlagen.Datum.plusJahre`, Fristende nach der Rechenregel des Moduls `AHG.Haftung`).
-* **Zehnjahresfrist (Lesart):** Der Wortlaut sagt in Satz 2, der Anspruch verjähre „erst in zehn Jahren nach der Festnahme oder der Anhaltung“. Das Modell lässt dann **nur** diese Frist gelten und nicht zusätzlich das Mindestjahr nach Rechtskraft aus Satz 1. Ob Satz 2 das Mindestjahr verdrängt oder nur ergänzt, sagt der Wortlaut nicht (kein Rechtssatz gefunden). Der Unterschied tritt nur auf, wenn die Rechtskraft mehr als neun Jahre nach der Festnahme eintritt (Beispiel `beispiel_zehn_jahre_lesart`).
-* **Hemmung nur vor Fristende (Anwendung):** Das Modell lässt die Hemmung nur wirken, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht; eine bereits abgelaufene Frist wird nicht wiederbelebt (wie in `AHG.Haftung.klagefristEnde`; der Wortlaut „gehemmt“ sagt es nicht).
+* **Zehnjahresfrist (Lesart):** Satz 2 sagt, der Anspruch verjähre dann „erst in zehn Jahren nach der Festnahme oder der Anhaltung“. Das Modell liest „erst“ als Verlängerung: Das Fristende ist das **spätere** von dem Ende nach Satz 1 (drei Jahre ab Kenntnis, mindestens ein Jahr nach Rechtskraft) und dem Ende zehn Jahre nach der Festnahme; die Zehnjahresfrist verkürzt also nie (`zehn_jahre_nie_kuerzer`). Der Wortlaut sagt nicht, ob Satz 2 das Mindestjahr nach Rechtskraft verdrängt; ein Rechtssatz dazu wurde nicht gefunden. Der Unterschied tritt nur auf, wenn die Rechtskraft mehr als neun Jahre nach der Festnahme eintritt (`beispiel_zehn_jahre_lesart`). Ist die Kenntnis nie eingetreten, setzt der Aufrufer `kenntnis` auf den Tag der Festnahme (die drei Jahre sind dann ohne Wirkung).
+* **Beginn der Zehnjahresfrist (Lesart):** „nach der Festnahme oder der Anhaltung“ liest das Modell als Tag der Festnahme oder, bei einer Anhaltung ohne vorangegangene Festnahme, als deren Beginn; ob bei lang dauernder Anhaltung deren Ende maßgeblich sein könnte, sagt der Wortlaut nicht.
+* **Hemmung nur vor Fristende (Anwendung):** Das Modell lässt die Hemmung nur wirken, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht (einschließlich der Verlängerung durch eine Wiederaufnahme zum Nachteil); eine bereits abgelaufene Frist wird nicht wiederbelebt (wie in `AHG.Haftung.klagefristEnde`; der Wortlaut „gehemmt“ sagt es nicht).
 * **Dauer der Hemmung (Anwendung):** „für die dort bestimmte Frist“ (drei Monate nach § 9 Abs 1) rechnet das Modell mit `AHG.Haftung.aufforderungsfristEnde` (Monatsfrist ab dem Tag der Aufforderung); die Hemmung dauert bis zum Fristende oder, bei Antwort, bis zu deren Zustellung, höchstens bis zum Fristende (Wortlaut: „innerhalb dieser Frist beantwortet“).
 * **Hemmung bei Wiederaufnahme (Anwendung):** Das Modell nimmt die Dauer der Hemmung als gegebene Zahl der Tage (`wiederaufnahmeTage`); wann sie beginnt, sagt § 8 Abs 2 Satz 2 nicht ausdrücklich.
+* **Zusammentreffen beider Hemmungen (Lesart):** Das Modell addiert die Tage der Hemmung durch die Aufforderung und die der Wiederaufnahme; überschneiden sie sich, zählt es die gemeinsamen Tage doppelt (`klagefristEnde` ist dann eher zu spät als zu früh). Das Gesetz regelt das Zusammentreffen nicht.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -39,7 +41,7 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 ## Befunde
 
 * **Verjährung ist ein Fristende, nicht mehr (`verjaehrt_gdw`):** Der Anspruch ist am Tag `klage` verjährt, wenn dieser Tag nach dem Ende der Klagefrist liegt (`klagefristEnde`); am letzten Tag ist er es nicht, am Tag danach ja (`grenze_drei_jahre`).
-* **Die Aufforderung verkürzt die Klagefrist nie (`aufforderung_verlaengert`)**, und ein Jahr nach Rechtskraft gilt der Anspruch jedenfalls als nicht verjährt, solange keine Zehnjahresfrist gilt (`rechtskraft_haelt_offen`).
+* **Die Aufforderung verkürzt die Klagefrist nie (`aufforderung_verlaengert`)**, und bis ein Jahr nach Rechtskraft gilt der Anspruch immer als nicht verjährt, mit oder ohne Hemmung und Zehnjahresfrist (`rechtskraft_haelt_offen`); die Zehnjahresfrist kürzt nie (`zehn_jahre_nie_kuerzer`).
 * **Eine eindeutige Antwort verkürzt die Hemmung, eine nicht eindeutige nicht (`unpraejudizielle_antwort_beendet_nicht`, RS0126070).**
 * **Rückersatz nur bei Vorsatz oder grober Fahrlässigkeit (`rueckersatz_nur_bei_vorsatz_oder_grob`).**
 * **Klage während der Wiederaufnahme (`klage_erst_nach_rechtskraft`):** Solange ein Strafverfahren zum Nachteil der geschädigten Person wiederaufgenommen und nicht rechtskräftig beendet ist, ist die Klage nicht erhebbar; die Verjährung ist währenddessen gehemmt (`wiederaufnahme_hemmt`).
@@ -50,7 +52,8 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 * Die Dauer des Kostenersatzes („für die Dauer von drei Monaten ab Geltendmachung, längstens jedoch bis zum Schluss der mündlichen Streitverhandlung“), die Höhe nach § 45 ZPO, die Verfahrenshilfe (§ 9 Abs 1 Satz 2), die Verordnung nach § 9 Abs 3.
 * Die Verweise des § 7 Satz 2 auf §§ 3 bis 6 Abs 2 AHG und des § 12 Abs 1 auf §§ 9, 10, 13, 14 AHG (die Rückersatzverjährung steht im `AHG.Haftung`-Modell nach § 6 Abs 2 AHG), die Zuständigkeit (§ 9 AHG), die Pflicht zur Verständigung der Finanzprokuratur (§ 11 Abs 1 Satz 2, Abs 3).
 * Was „Verjährung“ im Streit bedeutet (Einwendung), das Verhältnis zu den allgemeinen Hemmungsgründen des ABGB, Zinsen.
-* Das Verhältnis des § 12 Abs 2 (kein Anspruch gegen das Organ) zum Amtshaftungsgesetz (§ 1 Abs 2 StEG).
+* § 12 Abs 2 (kein Anspruch gegen das Organ im ordentlichen Rechtsweg) und sein Verhältnis zum Amtshaftungsgesetz (§ 1 Abs 2 StEG); § 2 Abs 2 (das schädigende Organ haftet nicht).
+* Ob nach der Rechtskraft des wiederaufgenommenen Verfahrens überhaupt zurückzufordern ist (Ausgang des Verfahrens, § 11 Abs 2): `rueckforderbar` prüft nur den Verbrauch in gutem Glauben und die Verfahrenslage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -67,9 +70,9 @@ open AustrianLawLean.ABGB.Schadenersatz (Verschuldensgrad)
 
 /-- Eingaben zur Verjährung eines Ersatzanspruchs nach § 8 StEG. Alle Felder sind Pflichtfelder ohne Voreinstellung. -/
 structure Verjaehrung where
-  /-- Tag, an dem der geschädigten Person die anspruchsbegründenden Voraussetzungen bekannt geworden sind (Abs 1 Satz 1). -/
+  /-- Tag, an dem der geschädigten Person die anspruchsbegründenden Voraussetzungen bekannt geworden sind (Abs 1 Satz 1); sind sie nie bekannt geworden, der Tag der Festnahme (Lesart, ohne Wirkung neben der Zehnjahresfrist). -/
   kenntnis : Datum
-  /-- Tag der Festnahme oder des Beginns der Anhaltung (Abs 1 Satz 2). -/
+  /-- Tag der Festnahme oder, ohne Festnahme, des Beginns der Anhaltung (Abs 1 Satz 2, Lesart zum Beginn). -/
   festnahme : Datum
   /-- Abs 1 Satz 2: Die Voraussetzungen sind der geschädigten Person nicht bekannt geworden oder der Schaden stammt aus einer nur vorsätzlich begehbaren, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung. -/
   zehnJahre : Bool
@@ -82,20 +85,20 @@ structure Verjaehrung where
   /-- Abs 2 Satz 2: Zahl der Tage, in denen ein Strafverfahren zum Nachteil der geschädigten Person wiederaufgenommen war (bis zur Rechtskraft), sonst 0. -/
   wiederaufnahmeTage : Nat
 
-/-- § 8 Abs 1 (Lesart zu Satz 2): Letzter Tag der Klage ohne Hemmung. Drei Jahre ab Kenntnis, aber nicht vor einem Jahr nach Rechtskraft; mit `zehnJahre` allein zehn Jahre
-    nach der Festnahme (siehe Lesarten oben). -/
+/-- § 8 Abs 1 (Lesart zu Satz 2): Letzter Tag der Klage ohne Hemmung. Satz 1: drei Jahre ab Kenntnis, aber nicht vor einem Jahr nach Rechtskraft (das spätere Ende);
+    Satz 2 (`zehnJahre`): nicht vor zehn Jahren nach der Festnahme (das spätere Ende von beiden, siehe Lesarten oben). -/
 def fristEndeOhneHemmung (v : Verjaehrung) : Nat :=
-  if v.zehnJahre then (plusJahre v.festnahme 10).toTag
-  else
+  let satz1 :=
     max (plusJahre v.kenntnis 3).toTag
       (match v.rechtskraft with
        | some r => (plusJahre r 1).toTag
        | none => 0)
+  if v.zehnJahre then max satz1 (plusJahre v.festnahme 10).toTag else satz1
 
-/-- § 8 Abs 2 (Anwendung): Zahl der Tage der Hemmung durch die Aufforderung; sie wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht. -/
+/-- § 8 Abs 2 (Anwendung): Zahl der Tage der Hemmung durch die Aufforderung; sie wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht (einschließlich der Tage der Wiederaufnahme). -/
 def aufforderungHemmung (v : Verjaehrung) : Nat :=
   match v.aufforderung with
-  | some a => if a.toTag ≤ fristEndeOhneHemmung v then hemmungTage a v.antwort else 0
+  | some a => if a.toTag ≤ fristEndeOhneHemmung v + v.wiederaufnahmeTage then hemmungTage a v.antwort else 0
   | none => 0
 
 /-- § 8 Abs 1 und 2: Letzter Tag der Klage unter Einrechnung beider Hemmungen. -/
@@ -110,33 +113,60 @@ def verjaehrt (v : Verjaehrung) (klage : Tag) : Bool :=
 theorem verjaehrt_gdw (v : Verjaehrung) (klage : Tag) : verjaehrt v klage = true ↔ klagefristEnde v < klage := by
   simp [verjaehrt]
 
-/-- **Satz (Aufforderung verlängert nie):** Eine Aufforderung verkürzt die Klagefrist nie. -/
+/-- **Satz (Aufforderung verkürzt nie):** Eine Aufforderung verkürzt die Klagefrist nie; die Klagefrist mit Aufforderung ist mindestens so lang wie ohne. -/
 theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) :
     klagefristEnde { v with aufforderung := none } ≤ klagefristEnde { v with aufforderung := some a } := by
   simp only [klagefristEnde, aufforderungHemmung, fristEndeOhneHemmung]
   split <;> simp
 
-/-- **Satz (Wiederaufnahme hemmt):** Jeder Tag, in dem ein Strafverfahren zum Nachteil wiederaufgenommen war, verlängert die Klagefrist um einen Tag. -/
+/-- Mehr Tage der Wiederaufnahme verkürzen die Hemmung durch die Aufforderung nie (die Aufforderung darf dann auch später ergehen). -/
+theorem aufforderungHemmung_mono (v : Verjaehrung) (n : Nat) :
+    aufforderungHemmung v ≤ aufforderungHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } := by
+  have hf : fristEndeOhneHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = fristEndeOhneHemmung v := rfl
+  unfold aufforderungHemmung
+  cases h : v.aufforderung with
+  | none => simp
+  | some a =>
+    show (if a.toTag ≤ fristEndeOhneHemmung v + v.wiederaufnahmeTage then hemmungTage a v.antwort else 0) ≤
+      (if a.toTag ≤ fristEndeOhneHemmung v + (v.wiederaufnahmeTage + n) then hemmungTage a v.antwort else 0)
+    split
+    · rename_i h1
+      split
+      · exact Nat.le_refl _
+      · rename_i h2
+        exact absurd (Nat.le_trans h1 (Nat.add_le_add_left (Nat.le_add_right _ _) _)) h2
+    · exact Nat.zero_le _
+
+/-- **Satz (Wiederaufnahme hemmt):** Jeder weitere Tag, in dem ein Strafverfahren zum Nachteil wiederaufgenommen war, verlängert die Klagefrist um mindestens einen Tag. -/
 theorem wiederaufnahme_hemmt (v : Verjaehrung) (n : Nat) :
-    klagefristEnde { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = klagefristEnde v + n := by
-  have h1 : aufforderungHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = aufforderungHemmung v := rfl
+    klagefristEnde v + n ≤ klagefristEnde { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } := by
+  have h1 := aufforderungHemmung_mono v n
   have h2 : fristEndeOhneHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = fristEndeOhneHemmung v := rfl
   unfold klagefristEnde
-  rw [h1, h2]
-  show _ + _ + (v.wiederaufnahmeTage + n) = _ + _ + v.wiederaufnahmeTage + n
+  rw [h2]
+  show _ + _ + v.wiederaufnahmeTage + n ≤ _ + _ + (v.wiederaufnahmeTage + n)
   omega
 
-/-- **Satz (Ablaufhemmung durch Rechtskraft):** Ohne Zehnjahresfrist und ohne Hemmung ist der Anspruch bis ein Jahr nach der Rechtskraft nie verjährt (Abs 1 Satz 1 „keinesfalls aber vor“). -/
+/-- **Satz (Ablaufhemmung durch Rechtskraft):** Bis ein Jahr nach der Rechtskraft ist der Anspruch nie verjährt (Abs 1 Satz 1 „keinesfalls aber vor“), gleich ob die Zehnjahresfrist gilt
+    und ob es Hemmungen gibt. -/
 theorem rechtskraft_haelt_offen (v : Verjaehrung) (r : Datum) (klage : Nat)
-    (h10 : v.zehnJahre = false) (hr : v.rechtskraft = some r) (ha : v.aufforderung = none)
-    (hk : klage ≤ (plusJahre r 1).toTag) : verjaehrt v klage = false := by
-  have hf : fristEndeOhneHemmung v = max (plusJahre v.kenntnis 3).toTag (plusJahre r 1).toTag := by
-    simp [fristEndeOhneHemmung, h10, hr]
-  have hh : aufforderungHemmung v = 0 := by simp [aufforderungHemmung, ha]
-  have h1 : klage ≤ max (plusJahre v.kenntnis 3).toTag (plusJahre r 1).toTag := Nat.le_trans hk (Nat.le_max_right _ _)
+    (hr : v.rechtskraft = some r) (hk : klage ≤ (plusJahre r 1).toTag) : verjaehrt v klage = false := by
+  have hf : ((plusJahre r 1).toTag : Nat) ≤ fristEndeOhneHemmung v := by
+    unfold fristEndeOhneHemmung
+    simp only [hr]
+    split
+    · exact Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
+    · exact Nat.le_max_right _ _
   have h2 : fristEndeOhneHemmung v ≤ klagefristEnde v := by unfold klagefristEnde; omega
   simp only [verjaehrt]
   rw [decide_eq_false_iff_not]
+  exact Nat.not_lt.mpr (Nat.le_trans hk (Nat.le_trans hf h2))
+
+/-- **Satz (Zehnjahresfrist verkürzt nie):** Gilt Satz 2 (`zehnJahre`), ist das Fristende nie früher als ohne. -/
+theorem zehn_jahre_nie_kuerzer (v : Verjaehrung) :
+    fristEndeOhneHemmung { v with zehnJahre := false } ≤ fristEndeOhneHemmung { v with zehnJahre := true } := by
+  simp only [fristEndeOhneHemmung]
+  simp
   omega
 
 /-- **Satz (RS0126070):** Eine eindeutige Antwort beendet die Hemmung früher: Mit Antwort ist die Klagefrist nie länger als ohne (eine nicht eindeutige
@@ -177,16 +207,22 @@ theorem grenze_rechtskraft :
     verjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 15) = false ∧
     verjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 16) = true := by decide
 
-/-- **Satz (Zehnjahresfrist):** Mit `zehnJahre` endet die Frist am 1. November 2035, nicht am 10. Jänner 2029. -/
+/-- **Satz (Zehnjahresfrist):** Mit `zehnJahre` endet die Frist am 1. November 2035, nicht am 10. Jänner 2029 (Festnahme am 1. November 2025). -/
 theorem grenze_zehn_jahre :
     verjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 1) = false ∧
     verjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 2) = true := by decide
 
-/-- **Beispiel (Lesart zu Satz 2):** Liegt die Rechtskraft am 1. Dezember 2035 mehr als neun Jahre nach der Festnahme, endet die Frist nach dem Modell am 1. November 2035;
-    wer Satz 2 als Ergänzung zu Satz 1 liest, käme auf den 1. Dezember 2036. Nur der Wortlaut „erst in zehn Jahren“ trägt das Modell. -/
+/-- **Beispiel (Lesart zu Satz 2):** Liegt die Rechtskraft am 1. Dezember 2035 mehr als neun Jahre nach der Festnahme (1. November 2025), endet die Frist nach dem Modell
+    am 1. Dezember 2036 (ein Jahr nach der Rechtskraft); wer Satz 2 als eigene Frist anstelle von Satz 1 liest, käme auf den 1. November 2035. -/
 theorem beispiel_zehn_jahre_lesart :
-    klagefristEnde { beispielVerjaehrung with zehnJahre := true, rechtskraft := some ⟨2035, 12, 1⟩ } = tagNr 2035 11 1 ∧
-    (plusJahre (⟨2035, 12, 1⟩ : Datum) 1).toTag = tagNr 2036 12 1 := by decide
+    klagefristEnde { beispielVerjaehrung with zehnJahre := true, rechtskraft := some ⟨2035, 12, 1⟩ } = tagNr 2036 12 1 ∧
+    (plusJahre beispielVerjaehrung.festnahme 10).toTag = tagNr 2035 11 1 := by decide
+
+/-- **Satz (Wiederaufnahme verlängert die Frist für die Aufforderung, Grenze):** 100 Tage Wiederaufnahme verschieben das Fristende auf den 20. April 2029; eine Aufforderung am 1. Februar 2029
+    (nach dem 10. Jänner 2029, aber vor dem 20. April 2029) hemmt noch: Die Frist endet dann 89 Tage später, am 18. Juli 2029. -/
+theorem beispiel_aufforderung_in_wiederaufnahme :
+    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 18) = false ∧
+    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 19) = true := by decide
 
 /-- **Satz (Aufforderung, beidseitig):** Aufforderung am 1. Dezember 2028 (vor dem letzten Tag, dem 10. Jänner 2029) hemmt bis zum 1. März 2029 (drei Monate, 90 Tage):
     Die Klagefrist endet am 10. April 2029 statt am 10. Jänner 2029. Eine Antwort, die am 15. Dezember 2028 zugestellt wird, beendet die Hemmung nach 14 Tagen:
@@ -303,13 +339,18 @@ def klageErhebbar (wiederaufgenommenZumNachteil rechtskraeftigBeendet : Bool) : 
 theorem klage_erst_nach_rechtskraft :
     klageErhebbar true false = false ∧ klageErhebbar true true = true ∧ klageErhebbar false false = true := by decide
 
-/-- § 11 Abs 2: Bereits geleistete Entschädigungen sind nach Rechtskraft zurückzufordern, soweit die geschädigte Person sie nicht gutgläubig verbraucht hat. -/
-def rueckforderbar (bereitsGeleistet gutglaeubigVerbraucht : Bool) : Bool :=
-  bereitsGeleistet && !gutglaeubigVerbraucht
+/-- § 11 Abs 2 (Teil): Bereits geleistete Entschädigungen sind nach Rechtskraft der Entscheidung im wiederaufgenommenen Strafverfahren zurückzufordern, sofern die geschädigte Person sie nicht
+    gutgläubig verbraucht hat. Geprüft sind nur die Verfahrenslage (zum Nachteil wiederaufgenommen und rechtskräftig beendet), die Leistung und der Verbrauch; ob der Ausgang des Verfahrens die Rückforderung
+    trägt, ist nicht modelliert. -/
+def rueckforderbar (wiederaufgenommenZumNachteil rechtskraeftigBeendet bereitsGeleistet gutglaeubigVerbraucht : Bool) : Bool :=
+  wiederaufgenommenZumNachteil && rechtskraeftigBeendet && bereitsGeleistet && !gutglaeubigVerbraucht
 
-/-- **Satz (Rückforderung, § 11 Abs 2):** Zurückzufordern ist nur, was geleistet und nicht gutgläubig verbraucht wurde. -/
+/-- **Satz (Rückforderung, § 11 Abs 2, Grenzen):** Nur bei rechtskräftig beendeter Wiederaufnahme zum Nachteil und nur, was geleistet und nicht gutgläubig verbraucht wurde (notwendige Voraussetzungen;
+    ob der Ausgang des Verfahrens sie trägt, bleibt offen). -/
 theorem rueckforderung_grenzen :
-    rueckforderbar true false = true ∧ rueckforderbar true true = false ∧ rueckforderbar false false = false := by decide
+    rueckforderbar true true true false = true ∧ rueckforderbar true true true true = false ∧
+    rueckforderbar true true false false = false ∧ rueckforderbar true false true false = false ∧
+    rueckforderbar false true true false = false := by decide
 
 /-! ## Rückersatz (§ 7) -/
 
