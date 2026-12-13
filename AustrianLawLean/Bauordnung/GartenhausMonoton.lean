@@ -20,12 +20,15 @@ Das Gesetz ordnet die Verfahren nicht. Das Modul liest sie in dieser Reihenfolge
 „Baubewilligung“ (`strenge`): frei, Mitteilung, Anzeige, vereinfachte Baubewilligung, Baubewilligung.
 Das ist eine **Lesart** nach der Eingriffstiefe (steigender Aufwand für Bauherr und Behörde), keine
 Aussage eines Gesetzes. Ob eine Mitteilung wirklich milder ist als eine Anzeige, hängt vom Land ab; die
-Sätze gelten für diese Reihenfolge. Die Antwort `none` („das Modell weiß es nicht“) zählt in `rang`
-als größter Wert; ist sie für das kleinere Häuschen `none`, muss sie es also auch für das größere sein.
+Sätze gelten für diese Reihenfolge. Kein Gartenhaus-Zweig eines Landes mischt Mitteilung und Anzeige; die Sätze hängen deshalb nicht an deren
+Rangfolge. Die Antwort `none` („das Modell weiß es nicht“) zählt in `rang`
+als größter Wert; ist sie für das kleinere Häuschen `none`, muss sie es also auch für das größere sein. Wo das größere
+Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` daher nichts; belastbar ist dort
+`kleiner_bleibt_modelliert`.
 
 ## Befunde
 
-* **Kleiner ist nie strenger (`kleiner_nie_strenger`):** Für jedes Land, jede Grundfläche, Höhe und längste
+* **Kleiner ist nie strenger (`kleiner_nie_strenger`), wo das Modell das größere Häuschen kennt:** Für jedes Land, jede Grundfläche, Höhe und längste
   Seite und jedes kleinere oder gleich große Häuschen mit denselben Umständen (`Lage`, Zugänglichkeit)
   ist die Antwort des Modells für das kleinere Häuschen nicht strenger als für das größere. Voraussetzung
   ist, dass die Abstandsflächen eingehalten werden (die Annahme von `Lage.hausgarten`, siehe unten).
@@ -34,14 +37,16 @@ als größter Wert; ist sie für das kleinere Häuschen `none`, muss sie es also
   Hat das größere Häuschen eine Antwort (`some`), hat auch das kleinere eine. Die Lücken (`none`) der
   Länder hängen von Widmung, Schutzzone und Angebautsein ab oder liegen oberhalb einer Größe; das ändert
   sich beim Verkleinern nicht zum Nachteil.
-* **Die Voraussetzung ist nötig (`abstandsflaechen_voraussetzung`):** Steiermark: Ein Gartenhaus mit
+* **Die Voraussetzung ist nur in der Steiermark nötig (`abstandsflaechen_voraussetzung`; sie steht trotzdem im
+  Satz für alle Länder, weil er für alle gelten soll):** Steiermark: Ein Gartenhaus mit
   41 m² ist dort im vereinfachten Verfahren zu bewilligen; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
   aber nur, wenn die Abstandsflächen eingehalten werden. Sonst weiß das Modell für das kleinere
   Häuschen keine Antwort (`none`), für das größere weiter die vereinfachte Bewilligung: Das ist keine
   Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`). Ohne die Voraussetzung ist
   die Aussage also falsch.
-* **Die Ordnung ist echt (`strenger_beispiel`):** An jeder Grenze, die in den Querschnitten steht, wird das
-  Häuschen mit einem Dezimeter mehr strenger: Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig;
+* **Die Ordnung ist echt (`strenger_beispiel`):** An drei Grenzen (Wien, Salzburg, Kärnten) wird das
+  Häuschen mit einem Quadratdezimeter (Salzburg: einem Zentimeter längste Seite) mehr strenger; im Burgenland
+  wird es über 20 m² nicht strenger, sondern `none`: Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig;
   Salzburg 10 m² und 4 m längste Seite frei, 4,01 m bewilligungspflichtig;
   Kärnten 25 m² und 3,50 m mitteilungspflichtig, 25 m² und 1 dm² bewilligungspflichtig.
 
@@ -124,7 +129,7 @@ theorem kleiner_bleibt_modelliert (land : Bundesland) (f h s f' h' s' : Nat) (d 
 
 /-- Beispiel zu `kleiner_nie_strenger`: Gegenüber `gartenhaus10` (10 m², 2,50 m hoch, 3 m längste Seite) ist
     ein Häuschen mit 6 m², 2,20 m und 2,50 m längster Seite in allen neun Ländern nicht strenger und
-    hat in jedem eine Antwort (`kleiner_bleibt_modelliert` mit dem 10-m²-Gartenhaus). -/
+    ist nicht strenger. Dass jedes eine Antwort hat, zeigt das nächste Beispiel. -/
 example (land : Bundesland) :
     rang (verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       rang (verfahren land gartenhaus10 Lage.hausgarten) :=
@@ -155,8 +160,8 @@ theorem abstandsflaechen_voraussetzung :
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
 
-/-- Die Ordnung ist echt: An den Grenzen der Querschnitte wird das Häuschen mit einem Dezimeter oder
-    Zentimeter mehr strenger (Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig; Salzburg 4 m
+/-- Die Ordnung ist echt: An drei Grenzen wird das Häuschen mit einem Quadratdezimeter oder Zentimeter
+    mehr strenger (Wien 12 m² frei, 12 m² und 1 dm² bewilligungspflichtig; Salzburg 4 m
     längste Seite frei, 4,01 m bewilligungspflichtig; Kärnten 25 m² mitteilungspflichtig, 25 m² und 1 dm²
     bewilligungspflichtig). -/
 theorem strenger_beispiel :
