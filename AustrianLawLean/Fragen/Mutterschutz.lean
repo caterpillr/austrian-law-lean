@@ -1,6 +1,7 @@
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.ASVG.Wochengeld
+import AustrianLawLean.MSchG.SchutzfristenAllgemein
 
 /-!
 # Fragen: Mutterschutz und Wochengeld
@@ -78,5 +79,19 @@ theorem frage_entlassung :
     entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false } = .wirksamOhneKenntnis ∧
     MSchG.Mutterschutz.kuendigung .schwanger false false false = .wirksamOhneKenntnis := by
   decide
+
+open MSchG.Schutzfristen in
+/-- **Frage:** Ich habe am 31. Oktober 2026 entbunden. Läuft die Viermonatsfrist des Kündigungsschutzes am
+    28. Februar 2027 noch, am 1. März nicht mehr?
+    **Antwort:** Ja, im Modell: am 28. Februar 2027 noch (Schutz, wenn dem Dienstgeber die Entbindung bekannt
+    ist; die Kenntnis ist hier nicht Gegenstand, siehe `MSchG.Mutterschutz.kuendigung`), am 1. März nein. Der Schutz dauert „bis zum Ablauf von vier Monaten nach der Entbindung“ (§ 10
+    Abs 1 MSchG); das Modell rechnet das Ende nach § 902 Abs 2 ABGB auf den entsprechenden Tag, im Februar auf
+    dessen letzten Tag, also den 28. Februar 2027 (einschließlich). Ob die Gerichte den Tag so zählen oder einen
+    Tag früher enden lassen, ist offen (Issue #99). Dass das für jede Entbindung und jeden Tag gilt, beweist
+    `MSchG.SchutzfristenAllgemein.modul_gleich_tag`. -/
+theorem frage_schutzende_februar :
+    geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = true ∧
+    geschuetztNachEntbindungAm ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = false := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Mutterschutz
