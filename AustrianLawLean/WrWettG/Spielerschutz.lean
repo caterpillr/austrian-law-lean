@@ -80,6 +80,9 @@ Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/201
   Stammfassung: Ungehorsamsdelikt; es komme darauf an, dass die Wettunternehmerin oder der Wettunternehmer „nicht in geeigneter
   Weise dafür sorgt“, dass der Zutritt nur Volljährigen, die sich ausweisen, und nicht Gesperrten ermöglicht wird. (Nicht
   modelliert: ob Maßnahmen „geeignet“ sind.)
+* **VwGH 11. 12. 2025, Ro 2024/02/0010** (ECLI:AT:VWGH:2025:RO2024020010.J09, RS J09): „Die Anwesenheit verantwortlicher Personen der
+  Wettunternehmerin oder dieser selbst ist lediglich für die in § 19 Abs. 2 Wiener Wettengesetz in der Fassung LGBl. Nr. 40/2018 vorgenommene
+  Unterscheidung zwischen einer Betriebsstätte mit ständiger Aufsicht und einer Betriebsstätte ohne ständige Aufsicht von Bedeutung“.
 
 ## Befunde
 
@@ -96,10 +99,10 @@ Die zitierten Entscheidungen betreffen die Fassung vor und nach LGBl. Nr. 40/201
   zu Abs 5 („unwiderruflich“) passt, ist eine Auslegungsfrage, die das Modell nicht entscheidet. Z 1 und Z 3 (Erscheinungsbild,
   „kurzes Verweilen“) sind Wertungen; fehlt feststehend eine andere Voraussetzung (Terminal, Sitzmöglichkeit, Livewetten,
   Einsatz über 50 Euro, Handelsumsatz nicht größer), ist die Ausnahme `nein`, auch wenn die Wertungen offen sind.
-* **Terminals (`ohne_schalter_hoechstens_fuenfzig`):** Ohne Wettannahmeschalter ist ein Terminal nur bis 50 Euro je Wette zulässig;
-  mit Schalter fallen alle drei Beschränkungen des Abs 3 weg.
-* **Strafrahmen (`mindest_nie_ueber_hoechst`):** Die Mindeststrafe von 2 200 Euro für Z 1, 16 und 17 liegt ein Zehntel unter der
-  Höchststrafe von 22 000 Euro.
+* **Terminals (`ohne_schalter_hoechstens_fuenfzig`, `mit_schalter_zulaessig`):** Ohne Wettannahmeschalter ist ein Terminal nur bis 50 Euro je Wette
+  zulässig; mit Schalter ist es nach Abs 3 immer zulässig (die übrigen Voraussetzungen des § 13 sind nicht modelliert).
+* **Strafrahmen (`mindest_nie_ueber_hoechst`, `mindeststrafe_ein_zehntel`):** Die Mindeststrafe von 2 200 Euro für Z 1, 16 und 17 ist genau
+  ein Zehntel der Höchststrafe von 22 000 Euro; keine Mindeststrafe liegt über der Höchststrafe.
 
 **Annahmen:** Beträge in Cent; Teilnahme prüft das Alter zuerst, dann die Sperre; Fristen nach der Klemmregel von `Datum.plusJahre`.
 
@@ -181,7 +184,7 @@ inductive Aufsicht where
 /-- § 19 Abs 2 Satz 2: „ständige Aufsicht durch verantwortliche Personen der Wettunternehmerin oder des Wettunternehmers oder
     durch diese oder diesen selbst“. **Rechtsprechung:** VwGH 15. 9. 2022, Ra 2022/02/0141 (RS L03,
     ECLI:AT:VWGH:2022:RA2022020141.L03): „die Anwesenheit von geschulten Mitarbeitern der Wettunternehmerin keine ständige Aufsicht im
-    Sinn von § 19 Abs. 2 Wr WettenG 2016 darstellt“; VwGH 11. 12. 2025, Ro 2024/02/0010 (RS J09). -/
+    Sinn von § 19 Abs. 2 Wr WettenG 2016 darstellt“; VwGH 11. 12. 2025, Ro 2024/02/0010 (RS J09, siehe Kopf). -/
 def staendigeAufsicht : Aufsicht → Bool
   | .verantwortlichePerson | .wettunternehmerSelbst => true
   | .geschulterMitarbeiter => false
@@ -325,8 +328,12 @@ example :
     ({ wettannahmeschalter := false, hoechsteinsatzCent := 100, mitWertkarte := false, andereZahlungsart := true } : Terminal).zulaessig = false := by
   decide
 
-/-- Befund: Ein Wettannahmeschalter hebt die Beschränkungen des Abs 3 auf, ohne Schalter gilt die 50-Euro-Grenze: Ist ein
-    Terminal ohne Schalter zulässig, ist sein Höchsteinsatz höchstens 50 Euro. -/
+/-- Befund: Mit Wettannahmeschalter ist ein Terminal nach Abs 3 immer zulässig, gleich wie hoch der Einsatz ist und wie es bedient wird. -/
+theorem mit_schalter_zulaessig (t : Terminal) (h : t.wettannahmeschalter = true) : t.zulaessig = true := by
+  simp [Terminal.zulaessig, h]
+
+/-- Befund: Ohne Wettannahmeschalter gilt die 50-Euro-Grenze: Ist ein Terminal ohne Schalter zulässig, ist sein Höchsteinsatz höchstens
+    50 Euro. -/
 theorem ohne_schalter_hoechstens_fuenfzig (t : Terminal) (h : t.wettannahmeschalter = false) (z : t.zulaessig = true) :
     t.hoechsteinsatzCent ≤ 5000 := by
   unfold Terminal.zulaessig at z
@@ -371,8 +378,9 @@ def Livewette.zulaessig : Livewette → Bool
   | .endergebnis | .teilergebnisNachSpielregeln | .aufsteigerImKoSystem => true
   | .handicap | .overUnderTore | .zwischenergebnis => false
 
-/-- Befund: Zulässig sind genau die Livewetten auf das Ergebnis des Ereignisses selbst (Endergebnis, Teilergebnis, Aufsteiger
-    im K.-o.-System); jede abgeleitete oder feinere Wette (Handicap, Over/Under, Zwischenergebnis) ist es nicht. -/
+/-- Befund (ausgewiesen, er entfaltet die Definition von `Livewette.zulaessig`): Zulässig sind genau die Livewetten auf das Ergebnis des
+    Ereignisses selbst (Endergebnis, Teilergebnis, Aufsteiger im K.-o.-System); jede abgeleitete oder feinere Wette (Handicap, Over/Under,
+    Zwischenergebnis) ist es nicht. Der Gehalt liegt in der Rechtsprechung, die die Definition belegt. -/
 theorem livewette_zulaessig_gdw (g : Livewette) :
     g.zulaessig = true ↔ g = .endergebnis ∨ g = .teilergebnisNachSpielregeln ∨ g = .aufsteigerImKoSystem := by
   cases g <;> decide
@@ -472,26 +480,34 @@ def hoechststrafeCent : Nat := 2200000
 /-- § 24 Abs 3: Mindeststrafe 2 200 Euro für Abs 1 Z 1, 16 und 17 (Cent), sonst keine. -/
 def mindeststrafeCent (ziffer : Nat) : Nat := if ziffer = 1 ∨ ziffer = 16 ∨ ziffer = 17 then 220000 else 0
 
-/-- § 24 Abs 1 und 3: Liegt die Geldstrafe in Cent im Grundrahmen der Ziffer 1 bis 18 des Abs 1? -/
+/-- § 24 Abs 1 und 3: Liegt die Geldstrafe in Cent im Grundrahmen der Ziffer 1 bis 18 des Abs 1? **Lesart:** Eine Geldstrafe ist
+    mindestens ein Cent (0 ist keine Geldstrafe). -/
 def imGrundrahmen (ziffer betragCent : Nat) : Bool :=
-  decide (1 ≤ ziffer) && decide (ziffer ≤ 18) && decide (mindeststrafeCent ziffer ≤ betragCent) &&
+  decide (1 ≤ ziffer) && decide (ziffer ≤ 18) && decide (1 ≤ betragCent) && decide (mindeststrafeCent ziffer ≤ betragCent) &&
     decide (betragCent ≤ hoechststrafeCent)
 
-/-- § 24 Abs 1: Ersatzfreiheitsstrafe „bis zu 6 Wochen“; **Lesart:** 42 Tage. -/
-def ersatzfreiheitsstrafeZulaessig (tage : Nat) : Bool := decide (tage ≤ 42)
+/-- § 24 Abs 1: Ersatzfreiheitsstrafe „bis zu 6 Wochen“; **Lesart:** 6 Wochen sind 42 Tage, eine Strafe dauert mindestens einen Tag. -/
+def ersatzfreiheitsstrafeZulaessig (tage : Nat) : Bool := decide (1 ≤ tage) && decide (tage ≤ 42)
 
 /-- Befund: Die Mindeststrafe liegt bei keiner Ziffer über der Höchststrafe. -/
 theorem mindest_nie_ueber_hoechst (z : Nat) : mindeststrafeCent z ≤ hoechststrafeCent := by
   unfold mindeststrafeCent hoechststrafeCent
   split <;> omega
 
+/-- Befund: Die Mindeststrafe für Z 1, 16 und 17 ist genau ein Zehntel der Höchststrafe. -/
+theorem mindeststrafe_ein_zehntel :
+    mindeststrafeCent 1 * 10 = hoechststrafeCent ∧ mindeststrafeCent 16 * 10 = hoechststrafeCent ∧
+    mindeststrafeCent 17 * 10 = hoechststrafeCent := by
+  decide
+
 /-- Beispiele (beide Seiten): Z 1 mindestens 2 200 Euro (2 199,99 nicht, 2 200 ja), Z 2 kann auch 1 Euro kosten, über 22 000 Euro
     nie im Grundrahmen, Ziffer 19 gibt es nicht; 42 Tage Ersatzfreiheitsstrafe ja, 43 nein. -/
 example :
     imGrundrahmen 1 219999 = false ∧ imGrundrahmen 1 220000 = true ∧ imGrundrahmen 2 100 = true ∧
-    imGrundrahmen 17 220000 = true ∧ imGrundrahmen 16 100 = false ∧
+    imGrundrahmen 17 220000 = true ∧ imGrundrahmen 16 100 = false ∧ imGrundrahmen 2 0 = false ∧ imGrundrahmen 2 1 = true ∧
     imGrundrahmen 2 2200000 = true ∧ imGrundrahmen 2 2200001 = false ∧ imGrundrahmen 19 220000 = false ∧
-    ersatzfreiheitsstrafeZulaessig 42 = true ∧ ersatzfreiheitsstrafeZulaessig 43 = false := by
+    ersatzfreiheitsstrafeZulaessig 42 = true ∧ ersatzfreiheitsstrafeZulaessig 43 = false ∧
+    ersatzfreiheitsstrafeZulaessig 1 = true ∧ ersatzfreiheitsstrafeZulaessig 0 = false := by
   decide
 
 end AustrianLawLean.WrWettG.Spielerschutz

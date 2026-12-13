@@ -9,7 +9,7 @@ wie `WrWettG.Bewilligung` (§§ 6, 11, 12 Wiener Wettengesetz) und `WrWettG.Spie
 
 ## Sachverhalt
 
-Eine Gesellschaft möchte am 13. Dezember 2026 in Wien eine Bewilligung als Buchmacherin für 52 Betriebsstätten beantragen, in zwei davon sollen
+Eine Gesellschaft möchte am 13. Dezember 2026 in Wien eine Bewilligung als Buchmacherin und, für die Terminals, als Vermittlerin für 52 Betriebsstätten beantragen; in zwei davon sollen
 zusammen vier Wettterminals stehen. Sie beantragt zehn Jahre und legt eine Bankgarantie über 150 000 Euro vor, die fünf Jahre gilt. Der
 Geschäftsführer, Person B, wurde im Jänner 2024 von der Finanzstrafbehörde wegen Schmuggels rechtskräftig zu einer Geldstrafe von 900 Euro bestraft.
 Später wollen drei Kunden wetten: Person C (geboren am 20. Mai 2008), Person D (geboren am 14. Dezember 2008) und Person E, die sich vor
@@ -20,6 +20,7 @@ Ist eine Handicapwette während des Spiels erlaubt?
 
 ## Was der Fall zeigt
 
+* **Tätigkeitsart (`terminals_brauchen_vermittler`):** Der Betrieb von Wettterminals ist die Tätigkeit als Vermittlerin; eine Bewilligung allein als Buchmacherin deckt ihn nicht.
 * **Bankgarantie (`bankgarantie_reicht_nicht`):** Bei 52 Betriebsstätten sind 125 000 Euro Grundbetrag fällig (ab fünfzig Betriebsstätten),
   dazu 10 000 Euro je Terminal, hier 40 000 Euro: 165 000 Euro. 150 000 Euro reichen nicht, 165 000 Euro genügen.
 * **Dauer (`erste_bewilligung_dauer`):** Beantragt sind 120 Monate; erstmals höchstens 36, die Bankgarantie gilt 60 Monate: erteilt werden 36 Monate.
@@ -50,6 +51,11 @@ namespace AustrianLawLean.Faelle.Wettlokal
 open WrWettG.Bewilligung
 open WrWettG.Spielerschutz
 open AustrianLawLean.Grundlagen.Wertung
+
+/-- **Frage:** Reicht für die vier Wettterminals eine Bewilligung allein als Buchmacherin? **Antwort:** Nein, der Betrieb von Wettterminals ist die Tätigkeit als Vermittlerin (VwGH Ra 2020/02/0092); die Bewilligung muss auch diese Art umfassen. -/
+theorem terminals_brauchen_vermittler :
+    darfAusueben [.buchmacher] terminalbetrieb = false ∧ darfAusueben [.buchmacher, .vermittler] terminalbetrieb = true := by
+  decide
 
 /-- **Frage:** Reicht eine Bankgarantie von 150 000 Euro für 52 Betriebsstätten mit vier Wettterminals? **Antwort:** Nein, mindestens 165 000 Euro (125 000 Euro Grundbetrag ab fünfzig Betriebsstätten und 4 mal 10 000 Euro); 165 000 Euro genügen. -/
 theorem bankgarantie_reicht_nicht :

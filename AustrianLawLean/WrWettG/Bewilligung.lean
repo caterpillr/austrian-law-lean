@@ -108,6 +108,7 @@ Volltexte der Entscheidungen.
   Bescheids, Änderung der Betriebsstätte, Tabakmonopol), § 7 (Anzeigepflicht: zwei Monate der Behörde), § 8 Abs 1 (Erlöschen) und
   Abs 2 lit a bis c und f, § 9 (Ruhen), § 10 (Antrag), § 11 Abs 5 (Nachweise aus dem Herkunftsland), § 12 Abs 2 Satz 1 (Garantie
   „während der gesamten Bewilligungsdauer“), das Übergangsrecht des § 27.
+* § 11 Abs 3 mit mehreren Insolvenzfällen verschiedenen Standes (Drittverursachung und Einsichtszeitraum je Insolvenzfall; das Modell führt je einen Wert).
 * Der Beurteilungsspielraum des Abs 1 selbst (welche Tatsachen Zweifel begründen) und der Kalender der Bewilligungsdauer
   (genaues Fristende).
 
@@ -261,7 +262,9 @@ structure Wiederholung where
 def Wiederholung.versagungsgrund (w : Wiederholung) (stichtag : Datum) : Bool :=
   decide (2 ≤ w.anzahl) && !fuenfJahreVergangen w.letzte stichtag
 
-/-- § 11 Abs 3: Lage des Vermögens der Bewilligungswerberin oder des Bewilligungswerbers. -/
+/-- § 11 Abs 3: Lage des Vermögens der Bewilligungswerberin oder des Bewilligungswerbers. **Vereinfachung:** Drittverursachung und Zeitraum der
+    Einsicht werden für alle Verfahren zusammen geführt, obwohl der Wortlaut sie je „Insolvenzfall“ nennt; bei mehreren Verfahren mit
+    verschiedenem Stand muss das Modell mit dem für die Person ungünstigeren Fall gespeist werden (siehe `## Nicht modelliert`). -/
 structure Insolvenzlage where
   /-- Zahl der eröffneten Konkursverfahren. -/
   konkurse : Nat
