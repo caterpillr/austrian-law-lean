@@ -139,8 +139,8 @@ Zivilrecht gilt neben dem TNG weiter), keine Aussage des OGH zum TNG 2011.
   „begrenzter Zeitraum“: Parameter.
 * Das TNG 1997 selbst (nur als Ergebnis von `fassung`).
 * Die Abgrenzung zum Fern- und Auswärtsgeschäfte-Gesetz: § 1 Abs 2 Z 9 FAGG nimmt Verträge aus, die in den Geltungsbereich
-  der Richtlinie 2008/122/EG fallen (Wortlaut im RIS am 11. 12. 2026 gelesen, hier nicht zitiert); ebenso nicht modelliert
-  ist das Verhältnis zu § 3 KSchG. Die TNG-Module importieren weder `FAGG` noch `KSchG/Ruecktritt.lean`; `TNG.Ruecktritt`
+  der Richtlinie 2008/122/EG fallen, und das Verhältnis zu § 3 KSchG stehen in `TNG/Abgrenzung.lean` (Issue #760); die
+  Module `TNG.Begriffe` und `TNG.Ruecktritt` selbst importieren weder `FAGG` noch `KSchG/Ruecktritt.lean`, `TNG.Ruecktritt`
   rechnet seine Fristen selbst (Review zu PR 739, Klasse 4).
 * Ob ein Umstand einen wichtigen Grund ergibt (Vorhersehbarkeit bei Abschluss, Sphäre; 1 Ob 176/98h, RS0110645 T2):
   nur als Wertung `wichtigerGrundSonst`. Gründe aus der Sphäre des Unternehmers (RS0110645 T1) nur bis `offen`.
