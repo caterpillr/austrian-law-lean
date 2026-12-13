@@ -2,6 +2,7 @@ import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
+import AustrianLawLean.KHVG.LaufzeitAllaussagen
 
 /-!
 # Fragen: Kfz-Haftpflichtversicherung
@@ -83,6 +84,60 @@ open KHVG.Laufzeit in
 theorem frage_kuendigung_praemienerhoehung :
     kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 10⟩ = true ∧
     kuendigungBeiErhoehung ⟨2027, 1, 10⟩ ⟨2027, 2, 11⟩ = false := by
+  decide
+
+open KHVG.Laufzeit in
+open KHVG.LaufzeitAllaussagen in
+/-- **Frage:** Mein Kfz-Haftpflichtvertrag hat am 15. März 2026 begonnen. Ist meine schriftliche Kündigung zum Vertragsende am
+    28. Februar 2027 noch rechtzeitig? **Antwort:** Ja, nach beiden Lesarten (Issue #77, `KHVG/Laufzeit.lean`, Annahme 2). Das Vertragsende ist
+    der 1. April 2027, 0 Uhr (§ 14 Abs 1 Z 2 KHVG); der 28. Februar 2027 ist nach der strengeren Lesart des Modells der letzte rechtzeitige
+    Tag; für den 1. März 2027 siehe die nächste Frage. Allgemein (`kuendigung_zum_ablauf_gdw`): Beginnt der Vertrag nicht an einem Monatsersten,
+    ist der letzte Tag das Ende des elften Monats nach dem Beginnmonat (Beginn im März 2026: Ende Februar 2027; Beginn im Jänner 2026: Ende
+    Dezember 2026); beginnt er an einem Monatsersten, etwa am 1. März 2026, das Ende des zehnten Monats (31. Jänner 2027). Das Modell rechnet
+    ohne Werktagsverschiebung (Annahme 1 in `KHVG/Laufzeit.lean`); der 28. Februar 2027 ist ein Sonntag. -/
+theorem frage_kuendigung_letzter_tag :
+    ersteLaufzeitEnde ⟨2026, 3, 15⟩ = ⟨2027, 4, 1⟩ ∧
+    kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 2, 28⟩ true = true ∧
+    kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 15⟩) ⟨2027, 3, 1⟩ true = false ∧
+    kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 1, 31⟩ true = true ∧
+    kuendigungRechtzeitig (ersteLaufzeitEnde ⟨2026, 3, 1⟩) ⟨2027, 2, 1⟩ true = false := by
+  decide
+
+open KHVG.Laufzeit in
+open KHVG.LaufzeitAllaussagen in
+/-- **Frage:** Ich habe den Vertrag vom 15. März 2026 am 1. März 2027 schriftlich gekündigt. War das rechtzeitig? **Antwort:** Offen.
+    Nach der strengeren Lesart des Modells nein (Monatsfrist ab der Erklärung endet erst am 1. April, nicht vor dem Ablauf), nach der milderen
+    Gegenlesart ja. Die beiden Lesarten unterscheiden sich für jeden Vertrag in genau einem Tag, dem Monatsersten des Vormonats vor dem
+    Ablauf (`milde_gewinnt_genau_einen_tag`); der 2. März 2027 ist nach beiden zu spät. Keine Rechtsprechung zu § 14 KHVG gefunden. -/
+theorem frage_kuendigung_erster_im_vormonat :
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = false ∧
+    kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 3, 1⟩ true = true ∧
+    kuendigungRechtzeitig ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false ∧
+    kuendigungRechtzeitigMilde ⟨2027, 4, 1⟩ ⟨2027, 3, 2⟩ true = false := by
+  decide
+
+open KHVG.Laufzeit in
+open KHVG.LaufzeitAllaussagen in
+/-- **Frage:** Die Versicherung hat mir am 31. Jänner 2027 eine höhere Prämie mitgeteilt. Habe ich nach der Mitteilung immer mindestens
+    vier Wochen Zeit zu kündigen? **Antwort:** Ja, im Modell: Die Monatsfrist des § 14a Abs 1 KHVG ist für jede Mitteilung mindestens
+    28 Tage lang (`erhoehung_fenster_mind`) und höchstens 31 Tage (`erhoehung_fenster_hoechstens`); bei Mitteilung am 31. Jänner endet
+    sie am 28. Februar 2027, also nach 28 Tagen, bei Mitteilung am 16. Jänner am 16. Februar nach 31 Tagen. -/
+theorem frage_praemienerhoehung_vier_wochen :
+    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 28) = true ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 31⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 31⟩ 29) = false ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 31) = true ∧
+    kuendigungBeiErhoehung ⟨2027, 1, 16⟩ (Grundlagen.Datum.plusTage ⟨2027, 1, 16⟩ 32) = false := by
+  decide
+
+open KHVG.Laufzeit in
+open KHVG.LaufzeitAllaussagen in
+/-- **Frage:** Mein Vertrag hat am 29. Februar 2024 begonnen. Darf die Versicherung die Prämie nach einer Anpassungsklausel schon am
+    28. Februar 2025 erhöhen? **Antwort:** Ja, im Modell: Das Jahr des § 14b Abs 2 KHVG ist ein Kalenderjahr mit Klemmregel; der
+    29. Februar 2024 plus ein Jahr ist der 28. Februar 2025, 365 Tage später. Früher, am 27. Februar 2025, nicht; nie weniger als
+    365 Tage nach Beginn oder der letzten Erhöhung (`anpassung_abstand`, `anpassung_abstand_scharf`). -/
+theorem frage_anpassung_schaltjahr :
+    anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 28⟩ = true ∧
+    anpassungZulaessig ⟨2024, 2, 29⟩ none ⟨2025, 2, 27⟩ = false := by
   decide
 
 end AustrianLawLean.Fragen.Kfzversicherung
