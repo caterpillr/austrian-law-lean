@@ -51885,6 +51885,108 @@
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40278023",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278017",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ],
+      "notiz": "nur Abs 1 erwähnt (Verweis auf §§ 32, 33 AVG)"
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12010195",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40135048",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40135050",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40231531",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40135059",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40135060",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "148a",
+      "dokumentnummer": "NOR40277962",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Beschwerde.lean"
+      ]
+    },
+    {
+      "kurz": "B-VG",
+      "gesetzesnummer": "10000138",
+      "art": "Art",
+      "nummer": "148g",
+      "dokumentnummer": "NOR40180903",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63674,6 +63776,48 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art148a",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Beschwerde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art148a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Beschwerde.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art148g",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
       ]
     }
   ],

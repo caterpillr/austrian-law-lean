@@ -1504,3 +1504,7 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.Fragen.Volksanwaltschaft
+import AustrianLawLean.VolksAG.Beschwerde
+import AustrianLawLean.VolksAG.Kollegium
+import AustrianLawLean.VolksAG.Kommissionen
