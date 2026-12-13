@@ -1469,3 +1469,7 @@ import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.FSGGV.SehenAllgemein
+import AustrianLawLean.Fragen.Journalisten
+import AustrianLawLean.JournG.FreieMitarbeiter
+import AustrianLawLean.JournG.Kuendigung
+import AustrianLawLean.JournG.Veraeusserung

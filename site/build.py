@@ -197,7 +197,7 @@ THEMA_GESETZ = {
     1: "EheG EPG KBGG FamZeitbG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG "
-       "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG",
+       "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG JournG",
     3: "MRG RichtWG WEG BTVG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
     4: "ABGB FAGG KSchG VGG PRG VKrG TNG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
@@ -888,6 +888,7 @@ FRAGEN_GRUPPE = {
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
+    "Journalisten": 2,  # AustrianLawLean/Fragen/Journalisten.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
