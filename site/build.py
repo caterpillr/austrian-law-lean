@@ -903,6 +903,7 @@ FRAGEN_GRUPPE = {
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "Lenkberechtigung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4,
+    "Kleingartengesetz": 3,
 }
 
 

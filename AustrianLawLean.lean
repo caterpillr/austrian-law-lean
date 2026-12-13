@@ -1465,3 +1465,7 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Fragen.Kleingartengesetz
+import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Kuendigung
+import AustrianLawLean.KlGG.Pachtzins

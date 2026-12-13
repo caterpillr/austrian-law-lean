@@ -51702,6 +51702,116 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12146546",
+      "dateien": [
+        "AustrianLawLean/KlGG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12146547",
+      "dateien": [
+        "AustrianLawLean/KlGG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR12159413",
+      "dateien": [
+        "AustrianLawLean/KlGG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12146550",
+      "dateien": [
+        "AustrianLawLean/KlGG/Pachtzins.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12146551",
+      "dateien": [
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12146552",
+      "dateien": [
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12146556",
+      "dateien": [
+        "AustrianLawLean/KlGG/Pachtzins.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "NOR40021790",
+      "dateien": [
+        "AustrianLawLean/KlGG/Pachtzins.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12146557",
+      "dateien": [
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12159417",
+      "dateien": [
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
+    },
+    {
+      "kurz": "KlGG",
+      "gesetzesnummer": "10011324",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12146562",
+      "dateien": [
+        "AustrianLawLean/KlGG/Kuendigung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63442,6 +63552,16 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KlGG",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/KlGG/Begriff.lean",
+        "AustrianLawLean/KlGG/Kuendigung.lean",
+        "AustrianLawLean/KlGG/Pachtzins.lean"
       ]
     }
   ],
