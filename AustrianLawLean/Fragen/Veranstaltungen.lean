@@ -19,7 +19,7 @@ open WrVG.Anmeldung Veranstaltung in
     Muss ich die Feier vorher bei der Behörde anmelden?
     **Antwort:** Nein, wenn es eine Familienfeier ist: Nach § 1 Abs 3 Wr. VG sind Familienfeiern „jedenfalls“ nicht öffentlich, das Gesetz
     gilt dann nicht, auch bei 350 Gästen (die Schwelle des § 4 Abs 1 Z 1 sind 300). Eine Feier mit Freunden, die weder Familienfeier noch
-    eine Feier im privaten Haushalt ist, wird nur dann öffentlich, wenn sie allgemein zugänglich oder öffentlich beworben ist; wer nur
+    eine Feier im privaten Haushalt ist, wird nur dann öffentlich, wenn sie allgemein zugänglich, öffentlich beworben ist oder die Mitgliedschaft nur zum Zweck der Teilnahme erworben wurde; wer nur
     persönlich einlädt, bleibt (Lesart, Dateikopf `WrVG.Anmeldung`) außerhalb des Gesetzes. -/
 theorem frage_geburtstag_350_gaeste :
     let feier : Veranstaltung := { muster with familienfeier := true, gleichzeitigGesamt := 350 }
@@ -30,7 +30,7 @@ theorem frage_geburtstag_350_gaeste :
 open WrVG.Anmeldung Veranstaltung in
 /-- **Frage:** Der Verein veranstaltet ein öffentliches Hoffest im Freien mit Live-Musik für höchstens 250 Personen; die Lärmgrenzwerte
     des § 23 Abs 3 sollen nicht überschritten werden, die Eignung des Hofs ist nie festgestellt worden. Muss das Fest angemeldet werden?
-    **Antwort:** Nein, angemeldet werden muss es nicht (250 liegen unter den Schwellen des § 4 Abs 1, und Musik im Freien ist nur bei geplanter
+    **Antwort (angenommen: keine Ausnahme nach § 2 Abs 1 und 2, keine Pyrotechnik, kein besonderes Gefahrenpotenzial):** Nein, angemeldet werden muss es nicht (250 liegen unter den Schwellen des § 4 Abs 1, und Musik im Freien ist nur bei geplanter
     Überschreitung der Grenzwerte anmeldepflichtig). Aber anzeigen muss der Verein es: Musikdarbietungen im Freien, die nicht anmeldepflichtig
     sind und für deren Stätte die Eignung nicht festgestellt wurde, sind nach § 5 Z 1 Wr. VG anzuzeigen. Ab 300 Personen wäre es umgekehrt: Dann
     muss es angemeldet werden, eine Anzeige entfällt. -/
@@ -53,7 +53,7 @@ theorem frage_keller_125 :
 
 open WrVG.Verfahren in
 /-- **Frage:** Mein Straßenfest mit Live-Musik im Freien soll am 20. Juni 2027 beginnen. Bis wann muss ich es der Behörde anzeigen?
-    **Antwort:** Mindestens eine Woche vorher (§ 23 Abs 8 Wr. VG): Eine Anzeige am 13. Juni 2027 wahrt die Frist, am 14. Juni nicht mehr. Das gilt
+    **Antwort (angenommen: das Fest ist anzeigepflichtig, etwa weil es unter den Schwellen bleibt und die Eignung der Stätte nie festgestellt wurde):** Mindestens eine Woche vorher (§ 23 Abs 8 Wr. VG): Eine Anzeige am 13. Juni 2027 wahrt die Frist, am 14. Juni nicht mehr. Das gilt
     nach der Lesart des Modells (Tag der Anzeige plus 7 Tage nicht nach dem Tag des Beginns); das Gesetz nennt keine Zählregel. -/
 theorem frage_anzeige_eine_woche :
     rechtzeitigVorher vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = true ∧
@@ -66,8 +66,8 @@ open WrVG.Betrieb Grundlagen in
     **Antwort:** Nein, im Freien oder in Zelten müssen Veranstaltungen um 22 Uhr beendet sein (§ 24 Abs 1 Wr. VG); 22:00 Uhr ist noch
     in Ordnung. In Räumen gilt 2 Uhr. Die Behörde kann im Einzelfall auf Antrag eine andere Sperrzeit festlegen (§ 24 Abs 4; nicht modelliert). -/
 theorem frage_gartenfest_22_uhr :
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
-    (sperrzeit .freiesOderZelt ohneSonderfall .werktag).eingehalten (Uhrzeit.um 22 0) = some true := by
+    (sperrzeit .freiesOderZelt ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
+    (sperrzeit .freiesOderZelt ohneSonderfall Tagesart.werktag).eingehalten (Uhrzeit.um 22 0) = some true := by
   decide
 
 /-! ## Strafen und Spielautomaten -/
@@ -84,9 +84,9 @@ theorem frage_strafe_ohne_anmeldung :
 open WrVG.Spielapparate in
 /-- **Frage:** Ein Spielautomat in einem Wiener Lokal kostet 1 Euro pro Spiel und gibt Tickets aus, die man sammelt und gegen eine Ware im
     Wert von 24 Euro tauscht. Ist das ein zulässiger Unterhaltungsspielapparat?
-    **Antwort:** Nein, so hat es der VwGH (Ra 2021/02/0172) entschieden: Die Tickets sind Wertgutscheine, und der Weg über sie umgeht die
-    Wertgrenze von 5 Euro (§ 15 Abs 2 Wr. VG). Eine Ware bis 5 Euro bei höchstens 1 Euro Einsatz wäre zulässig (Modell: Anwendung der
-    Entscheidung auf diesen Fall). -/
+    **Antwort:** Nein, nach dem Rechtssatz des VwGH (Ra 2021/02/0172), der einen ähnlichen Fall betraf: Die Tickets sind Wertgutscheine, und der
+    Weg über sie umgeht die Wertgrenze von 5 Euro (§ 15 Abs 2 Wr. VG). Angenommen: kein Glücksspielapparat. Eine Ware bis 5 Euro bei höchstens
+    1 Euro Einsatz wäre zulässig (Modell: Anwendung des Rechtssatzes auf diesen Fall). -/
 theorem frage_spielautomat_tickets :
     einsatzZulaessig 100 (.ware 2400) = false ∧ einsatzZulaessig 100 .geldOderWertgutschein = false ∧
     einsatzZulaessig 100 (.ware 500) = true := by
