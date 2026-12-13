@@ -57,7 +57,8 @@ die Frist nach der Hemmung noch läuft, oder zur „gehörigen Fortsetzung“ fa
 * **Ohne eingetragenen Mediator keine Hemmung (`nicht_eingetragen_keine_hemmung`)**, auch wenn die Mediation „gehörig“ geführt
   wird und tatsächlich läuft; feststehend schlägt offen (die Wertung der gehörigen Fortsetzung ist dann egal).
 * **Die Hemmung verkürzt die Frist nie (`fristende_nie_frueher`)** und verlängert sie genau um die Zahl der Hemmungstage
-  (`fristende_verschiebung`; `fristende_beispiel`). Beginnt die Mediation erst nach dem Ende, ändert sich nichts
+  (`fristende_verschiebung`; nur wenn die Hemmung wirkt, die Mediation beendet ist und innerhalb der laufenden Frist beginnt;
+  `fristende_beispiel`, `fristendeSicher` für die Wirkung). Beginnt die Mediation erst nach dem Ende, ändert sich nichts
   (`fristende_spaet_unveraendert`).
 * **Familienrecht erstreckt die Hemmung von selbst (`umfang_familienrecht`)**, sonst nur mit schriftlicher Vereinbarung
   (`umfang_ohne_vereinbarung`), und die schriftliche Abrede kann die Erstreckung auch ausschließen (`umfang_ausnahme`).
@@ -121,6 +122,15 @@ def Mediation.hemmungstage (m : Mediation) : Option Nat :=
 def Mediation.fristende (m : Mediation) (e0 : Nat) : Option Nat :=
   m.hemmungstage.map fun n => if m.beginn.toTag ≤ e0 then e0 + n else e0
 
+/-- Das Ende der Frist unter Berücksichtigung der Wertung: Wirkt die Hemmung (`ja`), gilt `fristende`; wirkt sie nicht (`nein`), bleibt
+    es `e0`; ist die Wirkung offen, ist das Ende nicht bestimmbar (`none`, es liegt zwischen `e0` und `fristende`); läuft die Mediation
+    noch, ebenfalls `none`. -/
+def Mediation.fristendeSicher (m : Mediation) (e0 : Nat) : Option Nat :=
+  match m.hemmungWirkt with
+  | .nein => some e0
+  | .ja => m.fristende e0
+  | .offen => none
+
 /-- Ein Mediationsfall (Annahmen des Beispiels): eingetragener Mediator, Mediation vom 1. 12. 2026 bis 15. 2. 2027, gehörig
     fortgesetzt. -/
 def musterMediation : Mediation :=
@@ -146,6 +156,13 @@ theorem beginn_grenze :
       some (Datum.toTag ⟨2027, 3, 31⟩) := by
   decide
 
+/-- **Satz (ohne eingetragenen Mediator bleibt das Ende; ausgewiesen):** Ist kein eingetragener Mediator beteiligt, ändert sich das
+    Ende der Frist nicht, wie immer die Wertung der gehörigen Fortsetzung ausfällt. -/
+theorem nicht_eingetragen_ende_bleibt (m : Mediation) (h : m.eingetragenerMediator = false) (e0 : Nat) :
+    m.fristendeSicher e0 = some e0 := by
+  have h1 : m.hemmungWirkt = .nein := by unfold Mediation.hemmungWirkt; rw [h]; rfl
+  unfold Mediation.fristendeSicher; rw [h1]
+
 /-- **Satz (Hemmung verkürzt nie):** Wo das Ende bestimmbar ist, liegt es nicht vor dem ursprünglichen Ende. -/
 theorem fristende_nie_frueher (m : Mediation) (e0 f : Nat) (h : m.fristende e0 = some f) : e0 ≤ f := by
   unfold Mediation.fristende at h
@@ -167,7 +184,7 @@ theorem fristende_spaet_unveraendert (m : Mediation) (e0 n : Nat) (hb : e0 < m.b
     m.fristende e0 = some e0 := by
   unfold Mediation.fristende; rw [hn]; simp; omega
 
-/-- **Rechtsprechungssatz (VwGH 2006/06/0220, Rechtssatz X01, der Wortlaut des § 22 Abs 1 trägt ihn; ausgewiesen):** Ohne
+/-- **Satz (Wortlaut des § 22 Abs 1, bestätigt von VwGH 2006/06/0220, Rechtssatz X01; ausgewiesen):** Ohne
     eingetragenen Mediator wirkt die Hemmung nicht, wie immer die Wertung der gehörigen Fortsetzung ausfällt und an welchem Tag. -/
 theorem nicht_eingetragen_keine_hemmung (m : Mediation) (h : m.eingetragenerMediator = false) (t : Datum) :
     m.hemmungWirkt = .nein ∧ m.gehemmtAm t = .nein := by

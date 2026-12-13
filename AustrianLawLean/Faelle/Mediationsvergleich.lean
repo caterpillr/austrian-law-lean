@@ -14,7 +14,8 @@ Mediator, der sie bis zum 15. Februar 2027 begleitet; an diesem Tag erklärt Per
 Die Mediation wurde gehörig fortgesetzt. Person A klagt am 10. Juni 2027.
 
 War die Klage noch rechtzeitig? Wäre sie es auch gewesen, wenn die Parteien eine nicht in die Liste eingetragene Mediatorin gewählt
-hätten? Darf der Mediator, der nach der Mediation von Person A als Rechtsanwalt gefragt wird, sie in dieser Sache vertreten?
+hätten? Darf der Mediator, der nach dem Ende der Mediation von Person A als Rechtsanwalt gefragt wird, sie in dieser Sache vertreten (Person B
+stimmt dem nicht zu)?
 
 ## Was der Fall zeigt
 
@@ -22,10 +23,12 @@ hätten? Darf der Mediator, der nach der Mediation von Person A als Rechtsanwalt
   ABGB). Die Mediation hemmt die Verjährung um 77 Tage (beide Randtage mitgezählt, Lesart des Modells, § 22 Abs 1 ZivMediatG); die
   Frist endet nach der Rechnung des Modells am 16. Juni 2027. Die Klage am 10. Juni 2027 liegt davor.
 * **Ohne eingetragenen Mediator wäre sie verspätet (`fall_nicht_eingetragen`):** Eine Mediation durch eine nicht eingetragene
-  Person hemmt nicht (VwGH 2006/06/0220, Rechtssatz X01, zum Wortlaut des § 22 Abs 1); die Frist bliebe am 31. März 2027.
+  Person hemmt nicht (Wortlaut des § 22 Abs 1, bestätigt von VwGH 2006/06/0220, Rechtssatz X01); die Frist bliebe am 31. März 2027,
+  und die Klage am 10. Juni 2027 wäre verspätet.
 * **Der Mediator darf nicht vertreten (`fall_mediator_vertritt`):** Nach der Mediation darf er nur zur Umsetzung des Ergebnisses
-  und mit Zustimmung aller betroffenen Parteien tätig sein (§ 16 Abs 1 Satz 3); die Vertretung im Streit selbst (Klage gegen
-  Person B) ist keine Umsetzung. Im Modell: keine Umsetzung, also kein Tätigwerden, auch mit Zustimmung und Befugnis.
+  und mit Zustimmung aller betroffenen Parteien tätig sein (§ 16 Abs 1 Satz 3). Hier gibt es kein Ergebnis, das umzusetzen wäre
+  (Annahme: Umsetzung `nein`), und Person B stimmt nicht zu; schon die fehlende Zustimmung genügt für „nein“, auch wenn die
+  Umsetzungsfrage offen wäre.
 
 ## Verwendete Normen
 
@@ -58,15 +61,20 @@ theorem fall_klage_rechtzeitig :
     tagNr 2027 6 10 ≤ tagNr 2027 6 16 ∧ ¬ tagNr 2027 6 10 ≤ ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩ := by
   decide
 
-/-- Mit einer nicht eingetragenen Mediatorin wirkt die Hemmung nicht (`nein`, auch bei bejahter gehöriger Fortsetzung). -/
+/-- Mit einer nicht eingetragenen Mediatorin wirkt die Hemmung nicht (`nein`, auch bei bejahter gehöriger Fortsetzung): Das Ende bleibt
+    der 31. 3. 2027, und die Klage am 10. 6. 2027 ist verspätet. -/
 theorem fall_nicht_eingetragen :
-    { mediation with eingetragenerMediator := false }.hemmungWirkt = .nein := by
+    { mediation with eingetragenerMediator := false }.hemmungWirkt = .nein ∧
+    { mediation with eingetragenerMediator := false }.fristendeSicher (ABGB.Verjaehrung.endeNach 3 ⟨2024, 3, 31⟩) =
+      some (tagNr 2027 3 31) ∧
+    ¬ tagNr 2027 6 10 ≤ tagNr 2027 3 31 := by
   decide
 
-/-- Der Mediator darf nach der Mediation nicht im Streit selbst vertreten (keine Umsetzung), auch mit Zustimmung und Befugnis;
-    für die Umsetzung des Ergebnisses ginge es mit Zustimmung aller. -/
+/-- Der Mediator darf nach der Mediation nicht im Streit selbst vertreten: Ohne Zustimmung von Person B ist es `nein`, gleich ob die
+    Umsetzung `nein` oder offen ist; hätte B zugestimmt und läge eine Umsetzung vor, wäre es `ja`. -/
 theorem fall_mediator_vertritt :
-    Pflichten.darfTaetigSein .nach false true true = false ∧ Pflichten.darfTaetigSein .nach true true true = true := by
+    Pflichten.darfTaetigSein .nach .nein true false = .nein ∧ Pflichten.darfTaetigSein .nach .offen true false = .nein ∧
+    Pflichten.darfTaetigSein .nach .ja true true = .ja := by
   decide
 
 end AustrianLawLean.Faelle.Mediationsvergleich

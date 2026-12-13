@@ -100,21 +100,25 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
 
 ## Befunde
 
-* **Ein Quellberuf ersetzt die Mediationsausbildung nicht (`quellberuf_aendert_nichts`).** Fehlt die Ausbildung in Mediation, ist
-  die fachliche Qualifikation `nein`, gleich ob der Bewerber Rechtsanwalt, Psychotherapeut oder Notar ist (VwGH 2006/06/0220,
-  Rechtssatz X04; der Satz ist ausgewiesen, er folgt aus der Definition, die den Quellberuf gar nicht liest).
+* **Ein Quellberuf ersetzt die Mediationsausbildung nicht „gänzlich oder weitgehend“ (`quellberuf_aendert_nichts`).** Das Modell
+  liest den Quellberuf nicht: Fehlt die Ausbildung in Mediation, ist die fachliche Qualifikation `nein`. Der Rechtssatz X04 sagt
+  das für § 10 Abs 2 so („nicht … gänzlich oder weitgehend ersetzen“); dass auch ein Angehöriger eines Quellberufs eine grundlegende
+  Ausbildung in Mediation aufweisen muss, begründet der VwGH mit „§ 34 iVm § 29“ (Stichtagsfall); die Übertragung auf § 9 und § 10
+  insgesamt ist eine **Analogie** des Modells. Der Satz ist ausgewiesen, er folgt aus der Definition.
 * **Zahlen der Eintragung beidseitig (`alter_grenze`, `haftpflicht_grenzen`, `fortbildung_grenzen`).** 28 Jahre ab dem Beginn des
   28. Geburtstages, 400 000 Euro Versicherungssumme je Versicherungsfall, 50 Fortbildungsstunden in fünf Jahren: jeweils der
   letzte Wert, der genügt, und der erste, der nicht genügt.
 * **Feststehend schlägt offen (`tatsache_fehlt_dann_nein`, `unter_fuenfzig_streichung_ja`).** Fehlt eine Tatsache des § 9 Abs 1
   (Alter, Haftpflichtversicherung), ist der Antrag zu versagen, auch wenn Qualifikation und Vertrauenswürdigkeit noch offen sind;
-  unter 50 Stunden Fortbildung ist die Streichung `ja`, auch wenn die Frage der gröblichen Pflichtverletzung offen ist.
+  sind nach Ablauf des Fünfjahreszeitraums unter 50 Stunden Fortbildung nachgewiesen, ist die Streichung `ja`, auch wenn die Frage
+  der gröblichen Pflichtverletzung offen ist (vor Ablauf des Zeitraums ist die Pflicht noch nicht verletzt).
 * **Das Antragsfenster liegt immer vor dem Ende (`fenster_vor_ende`).** Wer im Fenster des § 13 Abs 2 (nach der Lesart des
   Modells) rechtzeitig beantragt, beantragt für jeden Antragstag vor dem Ende der Eintragung; die Grenzen des Fensters stehen in
   `fenster_grenzen`.
 
 ## Nicht modelliert
 
+* § 9 Abs 2 (Angabe der Räumlichkeiten im Antrag), § 33 Abs 4 (Eintragung wirksam erst ab 1. 5. 2004).
 * Antrag und Verfahren der Eintragung (§§ 8, 11, 12: Urkunden, Strafregisterbescheinigung, Aufforderung zur Ergänzung, Anhörung,
   Gutachten des Ausschusses für Mediation), der Inhalt der Liste (§ 8), die Mitteilungspflicht (§ 21).
 * Die Ausbildung nach § 29 samt Verordnung (200 bis 300 und 100 bis 200 Ausbildungseinheiten), die Übergangsregel des § 34
@@ -244,6 +248,12 @@ theorem alter_grenze :
     { musterBewerber with geburtsdatum := ⟨1996, 2, 29⟩ }.alterErreicht ⟨2024, 2, 28⟩ = false := by
   decide
 
+/-- **Klemmregel (§ 902 Abs 2 ABGB):** Wer am 29. 2. 1996 geboren ist, hat den 27. Geburtstag im Nicht-Schaltjahr 2023 am 28. 2. (nicht am
+    1. 3.): am 28. 2. 2023 ist das 27. Lebensjahr vollendet, am 27. 2. 2023 nicht. -/
+theorem klemmregel_beispiele :
+    Datum.vollendetAmAnfang ⟨1996, 2, 29⟩ ⟨2023, 2, 28⟩ 27 = true ∧ Datum.vollendetAmAnfang ⟨1996, 2, 29⟩ ⟨2023, 2, 27⟩ 27 = false := by
+  decide
+
 /-- **Nicht-Leerheit und Ausgänge der Entscheidung:** Das Muster ist einzutragen; ist die Vertrauenswürdigkeit nicht
     entschieden, bleibt es offen; ist sie verneint, ist zu versagen; ohne Haftpflichtversicherung oder am Tag vor dem 28.
     Geburtstag ist zu versagen, auch bei offener Vertrauenswürdigkeit. -/
@@ -287,16 +297,16 @@ def antragRechtzeitig (ende antrag : Datum) : Bool :=
   Datum.le ende (Datum.plusJahre antrag 1) && Datum.le (Datum.plusMonate antrag 3) ende
 
 /-- Ein Antrag auf Aufrechterhaltung ist zulässig, wenn er im Fenster des § 13 Abs 2 liegt; ein verspäteter oder zu früher Antrag
-    ist unzulässig und wird zurückgewiesen, er lässt sich nicht in einen Antrag auf Neueintragung verbessern (VwGH Ra 2020/03/0048,
-    Rechtssatz L02; die Zurückweisung und der neue Antrag sind nicht modelliert). Ausgewiesen: gleichbedeutend mit
+    ist unzulässig (der zu frühe nach dem Wortlaut „frühestens“, der verspätete auch nach VwGH Ra 2020/03/0048, Rechtssatz L02: nicht in
+    einen Antrag auf Neueintragung zu verbessern; die Zurückweisung und der neue Antrag sind nicht modelliert). Ausgewiesen: gleichbedeutend mit
     `antragRechtzeitig`. -/
 def antragZulaessig (ende antrag : Datum) : Bool := antragRechtzeitig ende antrag
 
 /-- **Fristen im Beispiel:** Eintragung am 14. 12. 2026 endet am 14. 12. 2031; eingetragen am 29. 2. 2024 endet die Frist am
-    28. 2. 2029 (der 29. fehlt im Februar 2029); weitere zehn Jahre ab 14. 12. 2031 enden am 14. 12. 2041. -/
+    28. 2. 2029 (der 29. fehlt im Februar 2029); weitere zehn Jahre ab 14. 12. 2031 enden am 14. 12. 2041, ab 29. 2. 2032 am 28. 2. 2042 (Klemmregel). -/
 theorem ende_beispiele :
     eintragungsEnde ⟨2026, 12, 14⟩ = ⟨2031, 12, 14⟩ ∧ eintragungsEnde ⟨2024, 2, 29⟩ = ⟨2029, 2, 28⟩ ∧
-    verlaengerungsEnde ⟨2031, 12, 14⟩ = ⟨2041, 12, 14⟩ := by
+    verlaengerungsEnde ⟨2031, 12, 14⟩ = ⟨2041, 12, 14⟩ ∧ verlaengerungsEnde ⟨2032, 2, 29⟩ = ⟨2042, 2, 28⟩ := by
   decide
 
 /-- **Grenzen des Fensters (beidseitig):** Endet die Eintragung am 15. 6. 2031, ist ein Antrag am 15. 6. 2030 (ein Jahr vor dem
@@ -345,16 +355,24 @@ structure Eingetragen where
   fortbildungsstunden : Nat
   /-- Die Fortbildung ist dem Bundesminister für Justiz nachgewiesen (§ 20). -/
   fortbildungNachgewiesen : Bool
+  /-- § 20: Der Fünfjahreszeitraum der Fortbildung ist abgelaufen (Tatsache); vorher ist die Pflicht noch nicht verletzt. -/
+  fortbildungszeitraumAbgelaufen : Bool
   /-- § 14 Abs 1 letzter Fall: gröblicher oder trotz Mahnung wiederholter Verstoß gegen Pflichten (Wertung). -/
   verstoss : Wertung := .offen
   deriving DecidableEq, Repr
+
+/-- § 20 und § 14 Abs 1: Die Pflicht zur Fortbildung ist verletzt, wenn der Fünfjahreszeitraum abgelaufen ist und weniger als fünfzig
+    Stunden oder kein Nachweis vorliegen. Vor Ablauf des Zeitraums ist sie nicht verletzt (Lesart: Nachweis und Stundenzahl sind erst am Ende
+    des Zeitraums fällig). -/
+def Eingetragen.fortbildungVerletzt (e : Eingetragen) : Bool :=
+  e.fortbildungszeitraumAbgelaufen && !fortbildungErfuellt e.fortbildungsstunden e.fortbildungNachgewiesen
 
 /-- § 14 Abs 1: Ist der Mediator mit Bescheid von der Liste zu streichen? Kleene-`oder` der drei Gründe: Wegfall oder Fehlen einer
     Voraussetzung nach § 9 (die Verneinung von `voraussetzungen`), Verletzung der Pflicht nach § 20, gröblicher oder wiederholter
     Verstoß. Steht ein Grund fest, ist das Ergebnis `ja`, auch wenn ein anderer offen ist. -/
 def Eingetragen.streichungNachAbs1 (e : Eingetragen) (stichtag : Datum) : Wertung :=
   Wertung.oder (Wertung.nicht (e.person.voraussetzungen stichtag))
-    (Wertung.oder (Wertung.ofBool (!fortbildungErfuellt e.fortbildungsstunden e.fortbildungNachgewiesen)) e.verstoss)
+    (Wertung.oder (Wertung.ofBool (e.fortbildungVerletzt)) e.verstoss)
 
 /-- § 14 Abs 2: Verzicht, Tod oder Ablauf der Frist (§ 13): Der Tag nach dem `ende` ist der Ablauf; ein fristgerecht gestellter,
     noch nicht entschiedener Antrag auf Aufrechterhaltung verhindert die Streichung (§ 13 Abs 2 Satz 2). -/
@@ -370,22 +388,24 @@ def Eingetragen.streichung (e : Eingetragen) (stichtag : Datum) (verzicht tod : 
 /-- § 13 Abs 3 Satz 2: Ist die Eintragung aufrechtzuerhalten? Die Qualifikation muss durch Fortbildung weiter gewährleistet
     sein (Wertung `qualifikationGewaehrleistet`) und kein Grund nach § 14 Abs 1 darf vorliegen (Lesart: „der übrigen
     Voraussetzungen nach § 14“ sind die Gründe des Abs 1, denn nur die sind eine Frage der Aufrechterhaltung; ein bereits
-    eingetretener Wegfall nach Abs 2 ist es auch). -/
+    eingetretener Wegfall nach Abs 2 ist es auch). Die Qualifikation wird dabei zweimal gefragt: als `qualifikationGewaehrleistet` und als
+    Teil von `voraussetzungen` im Grund des Abs 1; das Modell ist damit strenger als „übrige“ (Lesart). -/
 def Eingetragen.aufrechterhaltung (e : Eingetragen) (stichtag : Datum) (qualifikationGewaehrleistet : Wertung) : Wertung :=
   Wertung.und qualifikationGewaehrleistet (Wertung.nicht (e.streichungNachAbs1 stichtag))
 
 /-- Ein eingetragener Mediator ohne Auffälligkeit (Annahmen des Beispiels: 50 Stunden Fortbildung nachgewiesen, kein
     Verstoß, Bewerberwerte wie im Muster). -/
 def musterEingetragen : Eingetragen :=
-  { person := musterBewerber, fortbildungsstunden := 50, fortbildungNachgewiesen := true, verstoss := .nein }
+  { person := musterBewerber, fortbildungsstunden := 50, fortbildungNachgewiesen := true, fortbildungszeitraumAbgelaufen := true,
+    verstoss := .nein }
 
-/-- **Satz (feststehend schlägt offen):** Unter 50 Stunden Fortbildung ist die Streichung nach § 14 Abs 1 `ja`, auch wenn die
+/-- **Satz (feststehend schlägt offen):** Ist der Fünfjahreszeitraum abgelaufen und sind es unter 50 Stunden Fortbildung, ist die Streichung nach § 14 Abs 1 `ja`, auch wenn die
     Frage der gröblichen Pflichtverletzung und alle Wertungen der Voraussetzungen offen sind; die Aufrechterhaltung ist dann
     ausgeschlossen. -/
-theorem unter_fuenfzig_streichung_ja (e : Eingetragen) (stichtag : Datum) (h : e.fortbildungsstunden < 50) :
+theorem unter_fuenfzig_streichung_ja (e : Eingetragen) (stichtag : Datum) (h : e.fortbildungsstunden < 50) (hz : e.fortbildungszeitraumAbgelaufen = true) :
     e.streichungNachAbs1 stichtag = .ja ∧ ∀ w, e.aufrechterhaltung stichtag w = .nein := by
-  have hf : fortbildungErfuellt e.fortbildungsstunden e.fortbildungNachgewiesen = false := by
-    simp [fortbildungErfuellt]; omega
+  have hf : e.fortbildungVerletzt = true := by
+    simp [Eingetragen.fortbildungVerletzt, fortbildungErfuellt, hz]; omega
   have hs : e.streichungNachAbs1 stichtag = .ja := by
     unfold Eingetragen.streichungNachAbs1; rw [hf]
     cases (Wertung.nicht (e.person.voraussetzungen stichtag)) <;> cases e.verstoss <;> rfl
@@ -402,6 +422,7 @@ theorem streichung_ausgaenge :
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .offen = .offen ∧
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .nein = .nein ∧
     { musterEingetragen with fortbildungsstunden := 49 }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .ja ∧
+    { musterEingetragen with fortbildungsstunden := 49, fortbildungszeitraumAbgelaufen := false }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .nein ∧
     { musterEingetragen with verstoss := .offen }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .offen ∧
     { musterEingetragen with verstoss := .ja }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .ja ∧
     { musterEingetragen with person := { musterBewerber with haftpflicht := none } }.streichungNachAbs1 ⟨2026, 12, 14⟩ = .ja := by

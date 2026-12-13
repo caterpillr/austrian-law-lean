@@ -21,33 +21,35 @@ theorem frage_eintragung_mit_siebenundzwanzig :
 
 open ZivMediatG.Eintragung in
 /-- **Frage:** Ich bin Notar und möchte Mediator werden, habe aber keine Ausbildung in Mediation. Ersetzt mein Beruf die Ausbildung?
-    **Antwort:** Nein. Nach dem VwGH ersetzt die Ausbildung zu einem Quellberuf wie dem Notariat die Ausbildung zum Mediator nicht gänzlich oder weitgehend; auch ein Angehöriger eines Quellberufs braucht eine grundlegende Ausbildung in Mediation (VwGH 2006/06/0220, Rechtssatz X04). Im Modell ist die fachliche Qualifikation ohne Mediationsausbildung „nein“, gleich ob ein Quellberuf vorliegt. -/
+    **Antwort:** Nein, jedenfalls nicht gänzlich oder weitgehend. Nach dem VwGH ersetzt die Ausbildung zu einem Quellberuf wie dem Notariat die Ausbildung zum Mediator nicht gänzlich oder weitgehend; dass auch ein Angehöriger eines Quellberufs eine grundlegende Ausbildung in Mediation braucht, begründet der VwGH mit § 34 iVm § 29 (VwGH 2006/06/0220, Rechtssatz X04). Im Modell ist die fachliche Qualifikation ohne Mediationsausbildung „nein“, gleich ob ein Quellberuf vorliegt (für § 9 insgesamt eine Analogie). -/
 theorem frage_notar_ohne_ausbildung :
     ({ mediationsausbildung := .nein, quellberuf := true } : Qualifikation).fachlich = .nein := by decide
 
 open ZivMediatG.Hemmung in
-/-- **Frage:** Meine Forderung verjährt am 31. März 2027. Ich mache mit dem Gegner vom 1. Dezember 2026 bis 15. Februar 2027 eine Mediation bei einem eingetragenen Mediator, die gehörig fortgesetzt wird. Wann verjährt die Forderung dann?
-    **Antwort:** Ja, die Verjährung ist gehemmt, und nach der Rechnung des Modells endet sie erst am 16. Juni 2027: Der Hemmungszeitraum von 77 Tagen (beide Randtage mitgezählt, Lesart des Modells) wird an das Ende angehängt (§ 22 Abs 1 ZivMediatG). Ob die Mediation „gehörig fortgesetzt“ wurde, ist eine Wertung; das Modell nimmt sie hier als bejaht an. -/
+/-- **Frage:** Meine Forderung verjährt am 31. März 2027. Ich mache mit dem Gegner vom 1. Dezember 2026 bis 15. Februar 2027 eine Mediation bei einem eingetragenen Mediator, die gehörig fortgesetzt wird. Verjährt sie trotz der Mediation schon am 31. März 2027?
+    **Antwort:** Nein, die Verjährung ist gehemmt, und nach der Rechnung des Modells endet sie erst am 16. Juni 2027: Der Hemmungszeitraum von 77 Tagen (beide Randtage mitgezählt, Lesart des Modells) wird an das Ende angehängt (§ 22 Abs 1 ZivMediatG). Ob die Mediation „gehörig fortgesetzt“ wurde, ist eine Wertung; das Modell nimmt sie hier als bejaht an. -/
 theorem frage_verjaehrung_gehemmt :
     musterMediation.hemmungWirkt = .ja ∧
-    musterMediation.fristende (Grundlagen.Datum.toTag ⟨2027, 3, 31⟩) = some (Grundlagen.Datum.toTag ⟨2027, 6, 16⟩) := by decide
+    musterMediation.fristende (Grundlagen.Datum.toTag ⟨2027, 3, 31⟩) = some (Grundlagen.Datum.toTag ⟨2027, 6, 16⟩) ∧
+    musterMediation.fristendeSicher (Grundlagen.Datum.toTag ⟨2027, 3, 31⟩) = some (Grundlagen.Datum.toTag ⟨2027, 6, 16⟩) := by decide
 
 open ZivMediatG.Hemmung in
 /-- **Frage:** Wir haben die Mediation bei einer Mediatorin gemacht, die nicht in die Liste der Mediatoren eingetragen ist. Wird dadurch die Verjährung gehemmt?
     **Antwort:** Nein. § 22 Abs 1 ZivMediatG hemmt nur durch eine Mediation „durch einen eingetragenen Mediator“; die Mediation durch eine nicht eingetragene Person ist zulässig, hemmt aber nicht (VwGH 2006/06/0220, Rechtssatz X01). Das gilt unabhängig davon, ob die Mediation gehörig fortgesetzt wurde. -/
 theorem frage_nicht_eingetragen :
-    { musterMediation with eingetragenerMediator := false }.hemmungWirkt = .nein := by decide
+    ∀ m : Mediation, m.eingetragenerMediator = false → m.hemmungWirkt = .nein :=
+  fun m h => (nicht_eingetragen_keine_hemmung m h ⟨2027, 1, 1⟩).1
 
 open ZivMediatG.Pflichten in
-/-- **Frage:** Unsere Mediation ist beendet. Darf der Mediator jetzt für eine von uns beiden im selben Konflikt als Anwalt tätig werden, um die Einigung umzusetzen?
-    **Antwort:** Ja, aber nur mit Zustimmung aller betroffenen Parteien (und im Rahmen seiner beruflichen Befugnisse) und nur zur Umsetzung des Mediationsergebnisses (§ 16 Abs 1 Satz 3 ZivMediatG). Fehlt die Zustimmung einer Partei, dann nein; während der Mediation darf er im Konflikt in keinem Fall vertreten oder beraten. -/
+/-- **Frage:** Unsere Mediation bei einem eingetragenen Mediator ist beendet. Darf der Mediator jetzt für eine von uns beiden im selben Konflikt als Anwalt tätig werden, um die Einigung umzusetzen?
+    **Antwort:** Ja, aber nur mit Zustimmung aller betroffenen Parteien (und im Rahmen seiner beruflichen Befugnisse) und nur zur Umsetzung des Mediationsergebnisses (§ 16 Abs 1 Satz 3 ZivMediatG; ob es eine Umsetzung ist, ist eine Wertung). Fehlt die Zustimmung einer Partei, dann nein; während der Mediation darf er im Konflikt in keinem Fall vertreten oder beraten. -/
 theorem frage_mediator_nach_mediation :
-    darfTaetigSein .nach true true true = true ∧ darfTaetigSein .nach true true false = false ∧
-    darfTaetigSein .waehrend true true true = false := by decide
+    darfTaetigSein .nach .ja true true = .ja ∧ darfTaetigSein .nach .ja true false = .nein ∧
+    darfTaetigSein .waehrend .ja true true = .nein := by decide
 
 open ZivMediatG.Pflichten in
-/-- **Frage:** Der Mediator hat unsere vertraulichen Angaben seinem Bekannten erzählt und uns dadurch geschadet. Wird er bestraft, wenn ich das nicht anzeige?
-    **Antwort:** Nein, verfolgt wird er dann nicht: Die Tat nach § 31 ZivMediatG ist nur auf Verlangen des Verletzten zu verfolgen (Abs 3). Strafbar ist sie trotzdem, wenn das berechtigte Interesse verletzt und keine Rechtfertigung nach Abs 2 gegeben ist; die Freiheitsstrafe reicht bis zu sechs Monaten oder die Geldstrafe bis zu 360 Tagessätzen. -/
+/-- **Frage:** Der eingetragene Mediator hat unsere vertraulichen Angaben seinem Bekannten erzählt und uns dadurch geschadet. Wird er verfolgt, solange ich die Verfolgung nicht verlange?
+    **Antwort:** Nein, solange der Verletzte die Verfolgung nicht verlangt: Die Tat nach § 31 ZivMediatG ist nur auf Verlangen des Verletzten zu verfolgen (Abs 3). Strafbar ist sie trotzdem, wenn das berechtigte Interesse verletzt und keine Rechtfertigung nach Abs 2 gegeben ist; die Freiheitsstrafe reicht bis zu sechs Monaten oder die Geldstrafe bis zu 360 Tagessätzen. -/
 theorem frage_verschwiegenheit_ohne_anzeige :
     { musterOffenbarung with verlangen := false }.strafbar = .ja ∧
     { musterOffenbarung with verlangen := false }.verfolgbar = .nein ∧

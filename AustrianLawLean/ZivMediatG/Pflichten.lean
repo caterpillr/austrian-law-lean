@@ -20,6 +20,8 @@ Zitate:
   Konflikt, auf den sich die Mediation bezieht, nicht vertreten, beraten oder entscheiden. Jedoch darf er nach Beendigung der
   Mediation im Rahmen seiner sonstigen beruflichen Befugnisse und mit Zustimmung aller betroffenen Parteien zur Umsetzung des
   Mediationsergebnisses tätig sein.“
+* **§ 3 Abs 1 Z 2 ZivMediatG** (`NOR40041408`): „vom Mediator die Rede ist, ist damit die eingetragene Mediatorin oder der eingetragene
+  Mediator gemeint“; die Pflichten der §§ 15 bis 18 treffen daher den eingetragenen Mediator (bei § 18 auch seine Hilfspersonen).
 * **§ 17 Abs 3 ZivMediatG:** „Der Mediator hat seine Aufzeichnungen mindestens sieben Jahre nach Beendigung der Mediation
   aufzubewahren. Auf Verlangen der Parteien hat er diesen eine Gleichschrift der Aufzeichnungen auszufolgen.“
 * **§ 18 ZivMediatG:** „Der Mediator ist zur Verschwiegenheit über die Tatsachen verpflichtet, die ihm im Rahmen der Mediation
@@ -42,8 +44,8 @@ Zitate:
   Tätigkeit als Mediator in diesem Konflikt aus, wenn der Mediator eine davon innehat oder hatte (Wortlaut „ist oder gewesen ist“).
   Das Modell liest die Rollen als Tatsachen; ob jemand „Berater“ war, kann im Einzelfall zweifelhaft sein (nicht modelliert).
 * **Tätigkeit nach der Mediation (Satz 3):** „im Rahmen seiner sonstigen beruflichen Befugnisse“ und „mit Zustimmung aller
-  betroffenen Parteien“ sind für das Modell zwei Tatsachen, beide nötig; und nur „zur Umsetzung des Mediationsergebnisses“
-  (der Zweck steht im Wortlaut; das Modell setzt ihn als erfüllt voraus, wenn der Aufrufer `umsetzung = true` angibt).
+  betroffenen Parteien“ sind für das Modell zwei Tatsachen, beide nötig; „zur Umsetzung des Mediationsergebnisses“ ist eine
+  Wertung (`umsetzung`).
 * **Aufbewahrung (§ 17 Abs 3):** „mindestens sieben Jahre nach Beendigung“ rechnet das Modell nach § 902 Abs 2 ABGB vom Tag der
   Beendigung (`plusJahre`, **Lesart**) und lässt die Aufzeichnungen erst nach Ablauf dieses Tages vernichten (der Aufbewahrungstag
   selbst ist noch aufzubewahren; im Zweifel länger). Ein Hinausschieben auf einen Werktag nach Art 5 EuFrÜb gibt es hier nicht: Die
@@ -130,22 +132,24 @@ inductive Phase where
 
 /-- § 16 Abs 1 Satz 2 und 3: Darf der Mediator im Konflikt, auf den sich die Mediation bezieht, vertreten, beraten oder
     entscheiden? Während der Mediation nie; nach ihrer Beendigung nur zur Umsetzung des Mediationsergebnisses, im Rahmen seiner
-    sonstigen beruflichen Befugnisse (`befugt`) und mit Zustimmung aller betroffenen Parteien (`zustimmungAlle`). `false` heißt
-    hier: verboten. -/
-def darfTaetigSein (phase : Phase) (umsetzung befugt zustimmungAlle : Bool) : Bool :=
+    sonstigen beruflichen Befugnisse (`befugt`) und mit Zustimmung aller betroffenen Parteien (`zustimmungAlle`). Ob die Tätigkeit
+    „zur Umsetzung des Mediationsergebnisses“ geschieht, ist eine Wertung (`umsetzung`). `nein` heißt hier: verboten. -/
+def darfTaetigSein (phase : Phase) (umsetzung : Wertung) (befugt zustimmungAlle : Bool) : Wertung :=
   match phase with
-  | .waehrend => false
-  | .nach => umsetzung && befugt && zustimmungAlle
+  | .waehrend => .nein
+  | .nach => Wertung.und umsetzung (Wertung.ofBool (befugt && zustimmungAlle))
 
 /-- **Satz (während der Mediation nie; ausgewiesen):** Auch mit Zustimmung aller Parteien und Befugnis darf der Mediator während
     der Mediation im Konflikt nicht vertreten, beraten oder entscheiden. -/
-theorem waehrend_nie (u b z : Bool) : darfTaetigSein .waehrend u b z = false := rfl
+theorem waehrend_nie (u : Wertung) (b z : Bool) : darfTaetigSein .waehrend u b z = .nein := rfl
 
 /-- **Grenzen (beidseitig):** Nach der Mediation darf er zur Umsetzung tätig sein, wenn Befugnis und Zustimmung aller vorliegen;
-    fehlt eine der beiden oder ist es keine Umsetzung, nicht. -/
+    fehlt eine der beiden oder ist es keine Umsetzung, nicht; ist die Umsetzung nicht entschieden, ist es offen, fehlt aber eine
+    Tatsache, nein. -/
 theorem nach_mediation_grenzen :
-    darfTaetigSein .nach true true true = true ∧ darfTaetigSein .nach true false true = false ∧
-    darfTaetigSein .nach true true false = false ∧ darfTaetigSein .nach false true true = false := by
+    darfTaetigSein .nach .ja true true = .ja ∧ darfTaetigSein .nach .ja false true = .nein ∧
+    darfTaetigSein .nach .ja true false = .nein ∧ darfTaetigSein .nach .nein true true = .nein ∧
+    darfTaetigSein .nach .offen true true = .offen ∧ darfTaetigSein .nach .offen true false = .nein := by
   decide
 
 /-- **Ausgänge der Vorbefassung:** Wer früher Berater einer Partei in diesem Konflikt war, ist ausgeschlossen; wer in keiner der vier
@@ -263,20 +267,25 @@ inductive Verstoss where
 
 /-- Die Sanktion eines Verstoßes nach §§ 31 und 32. -/
 inductive Sanktion where
-  /-- Gerichtliche Strafe nach § 31 (Freiheitsstrafe bis sechs Monate oder Geldstrafe bis 360 Tagessätze). -/
+  /-- Gerichtliche Strafe: für die Verschwiegenheit nach § 31 (Freiheitsstrafe bis sechs Monate oder Geldstrafe bis 360 Tagessätze),
+      sonst eine in die Zuständigkeit der Gerichte fallende strafbare Handlung (§ 32 Einleitung). -/
   | gericht
   /-- Verwaltungsübertretung nach § 32 (Geldstrafe bis 3 500 Euro). -/
   | verwaltung
   /-- Keine Strafdrohung in §§ 31 und 32 (die Folge der Streichung nach § 14 Abs 1 bleibt). -/
   | keine
+  /-- Ob eine gerichtlich strafbare Handlung vorliegt, ist nicht entschieden; der Ausgang ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- §§ 31, 32: Welche Sanktion trifft den Verstoß? `gerichtlichStrafbar`: Die Tat bildet den Tatbestand einer in die Zuständigkeit
+/-- §§ 31, 32: Welche Sanktion trifft den Verstoß? `gerichtlichStrafbar` (Wertung): Die Tat bildet den Tatbestand einer in die Zuständigkeit
     der Gerichte fallenden strafbaren Handlung (§ 32 Einleitung: dann keine Verwaltungsübertretung). Die Verschwiegenheit ist nur
     mit diesem Tatbestand (§ 31) strafbar. -/
-def sanktion (v : Verstoss) (gerichtlichStrafbar : Bool) : Sanktion :=
-  if gerichtlichStrafbar then .gericht
-  else match v with
+def sanktion (v : Verstoss) (gerichtlichStrafbar : Wertung) : Sanktion :=
+  match gerichtlichStrafbar with
+  | .ja => .gericht
+  | .offen => .offen
+  | .nein => match v with
     | .unbefugteBezeichnung => .verwaltung
     | .vermittlungsverguetung => .verwaltung
     | .parteienpflicht => .verwaltung
@@ -296,24 +305,36 @@ theorem verwaltungsstrafe_grenze : verwaltungsstrafeZulaessig 3500 = true ∧ ve
 
 /-- **Satz (Vorrang des Gerichts; ausgewiesen):** Bildet die Tat eine gerichtlich strafbare Handlung, gibt es für keinen Verstoß
     eine Verwaltungsübertretung nach § 32. -/
-theorem gericht_geht_vor (v : Verstoss) : sanktion v true = .gericht := rfl
+theorem gericht_geht_vor (v : Verstoss) : sanktion v .ja = .gericht := rfl
+
+/-- **Satz (offen bleibt offen; ausgewiesen):** Ist nicht entschieden, ob eine gerichtlich strafbare Handlung vorliegt, ist auch die
+    Sanktion offen, nie „keine“; für die Verschwiegenheit gibt `Offenbarung.strafbar` diese Wertung. -/
+theorem sanktion_offen (v : Verstoss) : sanktion v .offen = .offen := rfl
+
+/-- Die Sanktion der Verschwiegenheitsverletzung folgt der Strafbarkeit nach § 31: beim Muster gerichtlich, bei offener Rechtfertigung
+    offen, bei bejahter Rechtfertigung keine Strafdrohung. -/
+theorem sanktion_verschwiegenheit :
+    sanktion .verschwiegenheit musterOffenbarung.strafbar = .gericht ∧
+    sanktion .verschwiegenheit { musterOffenbarung with gerechtfertigt := .offen }.strafbar = .offen ∧
+    sanktion .verschwiegenheit { musterOffenbarung with gerechtfertigt := .ja }.strafbar = .keine := by
+  decide
 
 /-- **Satz (nicht jede Pflicht ist strafbewehrt):** Die Fortbildung (§ 20), die Pflicht zur Führung der Bezeichnung (§ 15 Abs 1 Z 2)
     und die Verschwiegenheit ohne den Tatbestand des § 31 haben keine Strafdrohung in §§ 31 und 32 (ausgewiesen: folgt aus der
     Zuordnung in `sanktion`). -/
 theorem ohne_strafdrohung :
-    sanktion .fortbildung false = .keine ∧ sanktion .bezeichnungNichtGefuehrt false = .keine ∧
-    sanktion .verschwiegenheit false = .keine := by
+    sanktion .fortbildung .nein = .keine ∧ sanktion .bezeichnungNichtGefuehrt .nein = .keine ∧
+    sanktion .verschwiegenheit .nein = .keine := by
   decide
 
 /-- **Ausgänge der Zuordnung (Nicht-Leerheit):** Die unbefugte Bezeichnung, die Vermittlungsvergütung (§ 15 Abs 2), die Parteienpflicht
     (§ 16), die Dokumentation (§ 17), die Haftpflicht (§ 19) und die Mitteilungspflicht (§ 21) sind Verwaltungsübertretungen; die
     Verschwiegenheit mit dem Tatbestand des § 31 ist gerichtlich strafbar. -/
 theorem verwaltung_ausgaenge :
-    sanktion .unbefugteBezeichnung false = .verwaltung ∧ sanktion .vermittlungsverguetung false = .verwaltung ∧
-    sanktion .parteienpflicht false = .verwaltung ∧ sanktion .dokumentation false = .verwaltung ∧
-    sanktion .haftpflicht false = .verwaltung ∧ sanktion .mitteilung false = .verwaltung ∧
-    sanktion .verschwiegenheit true = .gericht := by
+    sanktion .unbefugteBezeichnung .nein = .verwaltung ∧ sanktion .vermittlungsverguetung .nein = .verwaltung ∧
+    sanktion .parteienpflicht .nein = .verwaltung ∧ sanktion .dokumentation .nein = .verwaltung ∧
+    sanktion .haftpflicht .nein = .verwaltung ∧ sanktion .mitteilung .nein = .verwaltung ∧
+    sanktion .verschwiegenheit .ja = .gericht := by
   decide
 
 end AustrianLawLean.ZivMediatG.Pflichten
