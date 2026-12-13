@@ -1466,3 +1466,8 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Baumfaellung
+import AustrianLawLean.Fragen.Baumschutz
+import AustrianLawLean.WrBaumSchG.Bewilligung
+import AustrianLawLean.WrBaumSchG.Schutz
+import AustrianLawLean.WrBaumSchG.Strafen

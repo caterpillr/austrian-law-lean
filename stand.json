@@ -29203,7 +29203,8 @@
       "nummer": "6",
       "dokumentnummer": "LWI40016881",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien"
     },
@@ -29214,7 +29215,8 @@
       "nummer": "9",
       "dokumentnummer": "LWI40016883",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
       ],
       "land": "Wien",
       "notiz": "Künftige Fassung LWI40018471 ab 2027-01-01 (Abl. Nr. 49/2026) im RIS kundgemacht; im Modell noch nicht nachgezogen (offener Punkt Jahreswechsel 2027).",
@@ -51720,6 +51722,95 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005402",
+      "notiz": "nur im Kopf zitiert (Erhaltungspflicht)",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40016878",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40005403",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016879",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016880",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016882",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LWI40005413",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. BaumschutzG",
+      "gesetzesnummer": "20000294",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40016888",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63460,6 +63551,14 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wiener Baumschutzgesetz",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrBaumSchG/Schutz.lean"
       ]
     }
   ],
