@@ -385,6 +385,7 @@
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
         "AustrianLawLean/KSchG/Ruecktritt.lean",
         "AustrianLawLean/LDG/Lehrverpflichtung.lean",
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean"
@@ -51730,6 +51731,105 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40138412",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40138413",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12023811",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40046946",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12023813",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR12023815",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40155669",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean",
+        "AustrianLawLean/Faelle/Grundstuecksabtrennung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1, Abs 2 Satz 2 und 3, Abs 3 bis 5 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40099958",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und 5 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40138415",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 bis 3, Abs 2 Satz 2 und 3 zitiert"
     }
   ],
   "judikatur": [
@@ -63478,6 +63578,30 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LiegTeilG §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
       ]
     }
   ],

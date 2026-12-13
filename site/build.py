@@ -199,7 +199,7 @@ THEMA_GESETZ = {
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG "
        "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG",
     3: "MRG RichtWG WEG BTVG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG",
     4: "ABGB FAGG KSchG VGG PRG VKrG TNG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
@@ -894,6 +894,7 @@ FRAGEN_GRUPPE = {
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean
     "Bautraeger": 3,  # AustrianLawLean/Fragen/Bautraeger.lean
+    "Grundstuecksteilung": 3,  # AustrianLawLean/Fragen/Grundstuecksteilung.lean
     "Teilzeitnutzung": 4,  # AustrianLawLean/Fragen/Teilzeitnutzung.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean
     # AustrianLawLean/Fragen/<Datei>.lean
