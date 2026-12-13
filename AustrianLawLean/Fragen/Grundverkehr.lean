@@ -1,0 +1,84 @@
+import AustrianLawLean.TGVG.Erwerber
+import AustrianLawLean.TGVG.Pflichten
+import AustrianLawLean.TGVG.Fristen
+
+/-!
+# Fragen: Grundstückskauf in Tirol (Grundverkehr)
+
+Beispielfragen an die Module des Tiroler Grundverkehrsgesetzes 1996 (`TGVG/Erwerber.lean`, `TGVG/Pflichten.lean`, `TGVG/Fristen.lean`). Die Antworten gelten im Modell (siehe Dateikopf
+der Module). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Grundverkehr
+
+/-! ## Wer braucht was? -/
+
+open AustrianLawLean.Grundlagen.Wertung in
+open AustrianLawLean.TGVG.Erwerber in
+open AustrianLawLean.TGVG.Pflichten in
+/-- **Frage:** Ich bin Österreicherin und kaufe in Tirol ein unbebautes Baugrundstück. Muss die Grundverkehrsbehörde den Kauf genehmigen?
+    **Antwort:** Nein, eine Genehmigung für Ausländer (§ 12 TGVG) betrifft dich nicht. Du musst aber erklären, dass du das Grundstück innerhalb von zehn Jahren bebauen wirst (Erklärung nach § 9 und § 11 TGVG); diese Pflicht
+    gilt unabhängig von der Staatsangehörigkeit (Ausnahmen wie der Erwerb unter nahen Angehörigen nach § 10 TGVG sind hier nicht angenommen; ob eine Genehmigung nach § 4 nötig ist, fragt sich bei Baugrundstücken nicht, § 4 gilt nur für land- oder forstwirtschaftliche Grundstücke). -/
+theorem frage_oesterreicherin_unbebaut :
+    pflicht12 (unterliegtAuslaenderrecht (.natuerlichePerson .oesterreich)) .unbebautesBaugrundstueck .eigentum .keine = .nein ∧
+    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja := by
+  decide
+
+open AustrianLawLean.Grundlagen.Wertung in
+open AustrianLawLean.TGVG.Erwerber in
+open AustrianLawLean.TGVG.Pflichten in
+/-- **Frage:** Mein Mann hat die Staatsbürgerschaft eines Landes außerhalb der EU, ich bin Österreicherin. Er allein erwirbt in Tirol das Eigentum an einem unbebauten Baugrundstück.
+    Gilt er als einem Österreicher gleichgestellt, sodass er keine Genehmigung braucht?
+    **Antwort:** Nein. Nach dem Verwaltungsgerichtshof (Ra 2024/11/0163, zu einem Wohnungserwerb) folgt aus der Richtlinie 2004/38/EG keine Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin nach § 3 Abs 3 TGVG;
+    unter dieser Annahme braucht er die Genehmigung für Ausländer (§ 12 TGVG) und zusätzlich die Erklärung zur Bebauung (§ 9 TGVG). Die Annahme, dass sich auch aus keiner anderen Rechtsquelle eine Gleichstellung ergibt,
+    ist hier eine Wertung. -/
+theorem frage_ehegatte_drittstaat :
+    pflicht12 (unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .nein))) .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja := by
+  decide
+
+open AustrianLawLean.Grundlagen.Wertung in
+open AustrianLawLean.TGVG.Erwerber in
+open AustrianLawLean.TGVG.Pflichten in
+/-- **Frage:** Ich bin Österreicher und kaufe in einer Tiroler Vorbehaltsgemeinde eine bestehende Wohnung als Zweitwohnung. Muss ich bei der Grundverkehrsbehörde etwas erklären?
+    **Antwort:** Ja, die Erklärung, dass du dadurch keinen neuen Freizeitwohnsitz schaffst (§ 14a Abs 1 zweiter Satz TGVG); eine Bebauungserklärung nach § 9 TGVG brauchst du nicht, weil die Wohnung nicht auf einem unbebauten
+    Grundstück liegt. Ausnahmen wie ein bereits zulässiger Freizeitwohnsitz (§ 14a Abs 2) sind hier nicht angenommen. -/
+theorem frage_wohnung_vorbehaltsgemeinde :
+    erklaerung14a true false .bebautesBaugrundstueck .eigentum .keine .keine
+      (unterliegtAuslaenderrecht (.natuerlichePerson .oesterreich)) .keine = .ja ∧
+    erklaerungspflicht9 .bebautesBaugrundstueck .eigentum .keine = .nein := by
+  decide
+
+open AustrianLawLean.TGVG.Pflichten in
+/-- **Frage:** Ich erbe als gesetzliche Erbin ein landwirtschaftliches Grundstück in Tirol, ohne dass die Erben von der gesetzlichen Erbfolge oder dem Testament abweichen. Braucht die Übernahme eine Genehmigung?
+    **Antwort:** Nein, § 5 lit a TGVG nimmt den Erwerb durch Erben aus dem Kreis der gesetzlichen Erben von der Genehmigungspflicht des § 4 aus. Gehen die Erben durch ein Erbteilungsübereinkommen von der Erbfolge ab,
+    greift lit a nicht mehr; dann kommt es auf die anderen Ausnahmen an (etwa lit b: alle Grundstücke ungeteilt an einen nahen Verwandten), die das Modell nicht prüft (Ergebnis offen). -/
+theorem frage_erbin_landwirtschaft :
+    pflicht4 .landwirtschaftlich .eigentum (.gesetzlicherErbe false) = .nein ∧
+    pflicht4 .landwirtschaftlich .eigentum (.gesetzlicherErbe true) = .offen := by
+  decide
+
+/-! ## Fristen -/
+
+open AustrianLawLean.Grundlagen in
+open AustrianLawLean.TGVG.Fristen in
+/-- **Frage:** Wir haben den Kaufvertrag für ein Baugrundstück in Tirol am 1. März 2026 abgeschlossen. Bis wann müssen wir den Kauf bei der Grundverkehrsbehörde anzeigen?
+    **Antwort:** Innerhalb von acht Wochen nach Abschluss (§ 23 Abs 1 TGVG), also bis einschließlich 26. April 2026; am 27. April 2026 ist es zu spät. Ob sich das Fristende wegen eines Sonntags (26. April 2026) verschiebt,
+    rechnet das Modell nicht. -/
+theorem frage_anzeige_acht_wochen :
+    anzeigeEnde ⟨2026, 3, 1⟩ = ⟨2026, 4, 26⟩ ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 26⟩ = true ∧
+    anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = false := by
+  decide +kernel
+
+open AustrianLawLean.Grundlagen in
+open AustrianLawLean.TGVG.Fristen in
+/-- **Frage:** Meine Anzeige ist am 15. März 2024 bei der Grundverkehrsbehörde eingegangen; ich habe ein unbebautes Baugrundstück gekauft und will nicht schnell bauen. Ist es am 16. März 2034 noch rechtzeitig, mit dem Bau
+    fertig zu werden?
+    **Antwort:** Nein. Die Frist von zehn Jahren (§ 11 Abs 2 lit c TGVG) läuft ab dem Eingang der Anzeige und endet am 15. März 2034; fiel in der Zwischenzeit ein Zeitraum, in dem die Bebauung raumordnungsrechtlich
+    unzulässig war, verlängert er die Frist (im Modell um seine Tage). Für gemeinnützige Bauvereinigungen gilt die Frist von 20 Jahren. -/
+theorem frage_bebauung_zehn_jahre :
+    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 0 ⟨2034, 3, 15⟩ = true ∧
+    rechtzeitigBebaut .sonstige ⟨2024, 3, 15⟩ 0 ⟨2034, 3, 16⟩ = false := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.Grundverkehr
