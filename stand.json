@@ -51730,6 +51730,90 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40232442",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40232429",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40261651",
+      "dateien": [
+        "AustrianLawLean/HG/Zulassung.lean",
+        "AustrianLawLean/HG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40270677",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean",
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40282029",
+      "dateien": [
+        "AustrianLawLean/HG/Anerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40282030",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean",
+        "AustrianLawLean/HG/Zulassung.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "63a",
+      "dokumentnummer": "NOR40261656",
+      "dateien": [
+        "AustrianLawLean/HG/Fristen.lean",
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
+    },
+    {
+      "kurz": "HG",
+      "gesetzesnummer": "20004626",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40237271",
+      "dateien": [
+        "AustrianLawLean/HG/Erloeschen.lean"
+      ]
     }
   ],
   "judikatur": [
