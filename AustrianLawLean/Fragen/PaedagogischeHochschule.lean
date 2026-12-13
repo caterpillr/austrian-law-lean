@@ -30,18 +30,18 @@ theorem frage_spaete_zulassung :
 
 open HG.Erloeschen in
 /-- **Frage:** Ich habe am 25. Oktober 2026 die Fortsetzung meines Studiums gemeldet, den Studierendenbeitrag
-    aber erst am 2. November 2026 überwiesen und er ist an diesem Tag eingelangt. War die Meldung rechtzeitig?
+    aber erst am 4. November 2026 überwiesen und er ist an diesem Tag eingelangt. War die Meldung rechtzeitig?
     **Antwort:** Nein, im Modell nicht: Nach § 55 Abs 2 HG ist die Meldung unwirksam, solange die Beiträge nicht
     eingelangt sind, und die Frist für das Wintersemester endet am 31. Oktober (§ 55 Abs 1 HG). Dass die Meldung
     dann mit dem Eingang der Beiträge wirksam wird, ist eine Lesart. Ob die Zulassung deshalb erlischt (§ 59 Abs 1
-    Z 2 HG), sagt das Modell nicht allein: Es nimmt nur die Wirksamkeit am 2. November an. -/
+    Z 2 HG), sagt das Modell nicht allein: Es nimmt nur die Wirksamkeit am 4. November an; eine Verschiebung des Fristendes (31. Oktober 2026, ein Samstag) nach § 33 Abs 2 AVG ist nicht modelliert. -/
 theorem frage_fortsetzung_zu_spaet :
-    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 11, 2⟩ = false ∧
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 11, 4⟩ = false ∧
     fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 25⟩ ⟨2026, 10, 31⟩ = true := by decide
 
 open HG.Erloeschen in
 /-- **Frage:** Ich habe nach vier Semestern im Bachelorstudium nur 15 ECTS-Punkte. Erlischt meine Zulassung?
-    **Antwort:** Ja, wenn ich keine Behinderung nach § 3 BGStG habe (§ 63a Abs 1, 4 und 5, § 59 Abs 1 Z 2a HG). Mit 16
+    **Antwort:** Ja, wenn ich keine Behinderung nach § 3 BGStG habe und die Nachfrist (31. Oktober bzw. 31. März) schon abgelaufen ist (§ 63a Abs 1, 2, 4 und 5, § 59 Abs 1 Z 2a HG); innerhalb der Nachfrist kann ich den fehlenden Punkt noch erbringen. Mit 16
     Punkten nein, auch wenn offen ist, ob eine Behinderung vorliegt. Mit 15 Punkten und offener Behinderungsfrage ist
     das Ergebnis „offen“. -/
 theorem frage_mindeststudienleistung :
@@ -50,7 +50,7 @@ theorem frage_mindeststudienleistung :
 
 open HG.Zulassung in
 /-- **Frage:** Meine Zulassung zum Lehramtsstudium ist erloschen, weil ich eine Prüfung auch bei der letzten
-    zulässigen Wiederholung nicht bestanden habe. Darf ich mich wieder zulassen lassen? **Antwort:** Für Studien,
+    zulässigen Wiederholung nicht bestanden habe. Darf ich mich an derselben Pädagogischen Hochschule wieder zulassen lassen? **Antwort:** Für Studien,
     bei denen dieselbe Prüfung verpflichtend vorgesehen ist, nicht (§ 52 Abs 6 Satz 1 HG); für Studien ohne diese
     Prüfung sperrt Abs 6 nicht, die anderen Voraussetzungen (Abs 1 und 2) müssen aber erfüllt sein. -/
 theorem frage_neuzulassung_nach_wiederholung :
