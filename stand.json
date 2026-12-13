@@ -44027,7 +44027,8 @@
       "nummer": "52",
       "dokumentnummer": "NOR40277182",
       "dateien": [
-        "AustrianLawLean/LDG/Berufsschule.lean"
+        "AustrianLawLean/LDG/Berufsschule.lean",
+        "AustrianLawLean/LDG/BerufsschuleAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40277202"
