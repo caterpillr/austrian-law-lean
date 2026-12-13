@@ -10,7 +10,7 @@ Gesetzesnummer 20000870: § 9 (`LST40036621`, ab 1. 9. 2026), § 9 in der bis 31
 (`LST40035343`, historisch), § 10 (`LST40016584`), § 26 (`LST40035346`), § 30 Abs 9 (`LST40036622`).
 
 Zitate:
-* **§ 9 Abs 1 Satz 1 und 4:** „Die öffentliche Berechtigung zum Ausüben des Fischfanges ist an den Besitz einer
+* **§ 9 Abs 1 Satz 1 und 3:** „Die öffentliche Berechtigung zum Ausüben des Fischfanges ist an den Besitz einer
   Fischerkarte oder Fischergastkarte gebunden.“ und „Minderjährige bis zum vollendeten 14. Lebensjahr und Bewerber um die
   Zulassung zur Fischerprüfung dürfen den Fischfang ohne Fischerkarte, jedoch nur in Begleitung und unter Aufsicht eines
   berechtigten Fischers, ausüben.“
@@ -48,6 +48,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Lesarten und Anwendungen (im Modell gekennzeichnet)
 
+* **Abgabe 2026 (Lesart):** § 30 Abs 9 sagt, § 9 Abs 4 und 5 gelten „erstmals für das Kalenderjahr 2027“; das Modell folgert
+  daraus, dass für 2026 noch die Beträge der bis 31. 8. 2026 geltenden Fassung gelten und eine Verordnung nach Abs 5a (Vergleichsstichtag
+  31. Juli 2026) frühestens für 2027 wirkt.
 * **Lebensalter (Analogie):** Das Gesetz sagt nicht, wann das 14. Lebensjahr „vollendet“ ist. Das Modell verwendet die
   zivilrechtliche Regel (`Datum.vollendetAmAnfang`, § 902 Abs 2, § 903 Satz 1 ABGB: mit Beginn des Geburtstags). Das ist eine
   Analogie; ein Rechtssatz dazu liegt nicht vor.
@@ -73,20 +76,20 @@ Teilbereichen nachzuweisen vermag. In diesem Fall hat sich die Prüfung lediglic
 der Nachweis nicht erbracht wurde.“ und „Durch den - wenn auch langjährigen - bloßen Besitz einer niederösterreichischen
 Fischerkarte wird jedoch eine fachliche Eignung, wie sie in § 9 Abs 3 leg cit umschrieben wird, nicht (auch nicht
 teilweise) nachgewiesen.“ Der Satz geht über den Gesetzeswortlaut hinaus (Teilbefreiung), ist also ein
-Rechtsprechungssatz (`pruefungsumfang_teilbefreiung`). Der zweite Satz bezieht sich auf die damalige Rechtslage
+Rechtsprechungssatz (`pruefungsumfang_teilbefreiung`; dessen Beweis entfaltet `zuPruefen`, ausgewiesen, das Zahlenbeispiel „drei von fünf“ ist ein Beispiel und steht nicht im Rechtssatz). Der zweite Satz bezieht sich auf die damalige Rechtslage
 (NÖ Fischerkarte ohne Eignungsprüfung); das Modell trägt ihn nicht als Satz über beliebige Karten (`besitzNoeKarte` wäre
 eine Anwendung auf andere Länder und ist nicht modelliert). Die Übertragung des Rechtssatzes auf die heutige Fassung des
-§ 9 Abs 3 (Wortlaut 2014 und 2024 geändert, Sätze zur Befreiung sinngemäß erhalten) ist eine **Anwendung**. Ein anderer
+§ 9 Abs 3 (Wortlaut 2014, 2024 und 2025 geändert; die Fassung von 2000 wurde nicht nachgelesen) ist eine **Anwendung**; die Übertragung auf Nachweise aus Berufsausbildung oder Ausbildung im Ausland (der Rechtssatz spricht von einem anderen Bundesland) ist eine **Analogie**. Ein anderer
 Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wasserrecht und wird nicht verwendet.
 
 ## Befunde
 
 * **Mit 1. 9. 2026 steigen die Abgaben auf 40,50 Euro und 33,60 Euro, aber erst für 2027 (`abgabe_2026_2027`,
   `gastkarte_block_2027`).** Wer im Kalenderjahr 2026 die Fischerkarte löst, zahlt noch 29,00 Euro, obwohl der neue Betrag
-  schon im Gesetzestext steht. Die Ermäßigung (50 %) ist für jede dieser Höhen genau die Hälfte (`ermaessigt_halbe_abgabe`).
+  schon im Gesetzestext steht. Die Ermäßigung (50 %) der Fischerkartenabgabe ist für beide Höhen (29,00 und 40,50 Euro) genau die Hälfte (`ermaessigt_halbe_abgabe`); für die Gastkarten-Blöcke sieht § 9 Abs 5 keine Ermäßigung vor.
 * **Nur 2026 und später sind modelliert (`abgabe_vor_2026_nicht_modelliert`):** Für frühere Jahre antwortet das Modell mit
   „nicht modelliert“, nie mit einem Betrag; ab 2027 ist der Betrag ein Gesetzesbetrag (`Abgabe.gesetzesbetrag`), weil die
-  Landesregierung ihn nach § 9 Abs 5a durch Verordnung anpassen kann (keine solche Verordnung gefunden).
+  Landesregierung ihn nach § 9 Abs 5a durch Verordnung anpassen kann (im gelesenen Landesrecht, siehe `LandesAbg.JagdFischerei`, keine solche Verordnung gelesen).
 * **Übereinstimmung mit den Landesabgaben (`stimmt_mit_landesabgaben`):** Die Beträge der Fischerkartenabgabe stimmen mit
   `LandesAbg.JagdFischerei.fischkartenabgabe` überein; dort fehlen die Ermäßigung und die Gastkarten-Blöcke, die dieses
   Modul ergänzt.
@@ -118,7 +121,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 9 Abs 1: öffentliche Berechtigung zum Fischfang -/
 
-/-- Ob das 14. Lebensjahr am `stichtag` noch nicht vollendet ist (§ 9 Abs 1 Satz 4: „Minderjährige bis zum vollendeten
+/-- Ob das 14. Lebensjahr am `stichtag` noch nicht vollendet ist (§ 9 Abs 1 Satz 3: „Minderjährige bis zum vollendeten
     14. Lebensjahr“; § 10 Z 1: „das 14. Lebensjahr nicht vollendet haben“). Vollendung nach der zivilrechtlichen Regel
     (Analogie, siehe Dateikopf). -/
 def unter14 (geburt stichtag : Datum) : Bool :=
@@ -130,7 +133,7 @@ structure Fischfang where
   geburt : Datum
   /-- Tag des Fischfangs. -/
   stichtag : Datum
-  /-- Gültige Fischerkarte (samt Einzahlung der Abgabe des Kalenderjahres, § 9b Abs 1 Satz 4). -/
+  /-- Gültige Fischerkarte (samt Einzahlung der Abgabe des Kalenderjahres). -/
   fischerkarteGueltig : Bool
   /-- Gültige Fischergastkarte. -/
   gastkarteGueltig : Bool
@@ -144,7 +147,7 @@ structure Fischfang where
 inductive Berechtigung where
   /-- Fischerkarte oder Fischergastkarte (§ 9 Abs 1 Satz 1). -/
   | durchKarte
-  /-- Ohne Karte, aber unter 14 oder Prüfungsbewerber, in Begleitung und unter Aufsicht (§ 9 Abs 1 Satz 4). -/
+  /-- Ohne Karte, aber unter 14 oder Prüfungsbewerber, in Begleitung und unter Aufsicht (§ 9 Abs 1 Satz 3). -/
   | ohneKarteUnterAufsicht
   /-- Keine öffentliche Berechtigung im Sinn des § 9 Abs 1. -/
   | fehlt
@@ -165,13 +168,13 @@ def uebertretungLitE (f : Fischfang) : Bool :=
 /-- Höchststrafe des § 26 Abs 3 in Cent: 2 200 Euro (für alle Übertretungen des Abs 1, auch den Versuch, Abs 2). -/
 def hoechststrafeCent : Nat := 220000
 
-/-- Beispiel: Ein Zwölfjähriger ohne Karte, begleitet von einer berechtigten Fischerin: keine Übertretung nach lit e. -/
+/-- Beispiel: Ein Zwölfjähriger ohne Karte, begleitet von einer berechtigten Fischerin: nicht die Alternative „ohne öffentliche Berechtigung“ der lit e. -/
 def beispielKind : Fischfang :=
   { geburt := ⟨2014, 5, 1⟩, stichtag := ⟨2026, 12, 13⟩, fischerkarteGueltig := false, gastkarteGueltig := false,
     pruefungsbewerber := false, begleitetVonBerechtigtem := true }
 
 /-- **Satz:** Wer unter 14 ist und ohne Karte in Begleitung und unter Aufsicht eines berechtigten Fischers fischt, hat
-    die Berechtigung des § 9 Abs 1 Satz 4 und begeht keine Übertretung nach § 26 Abs 1 lit e. -/
+    die Berechtigung des § 9 Abs 1 Satz 3 und erfüllt die Alternative „ohne öffentliche Berechtigung“ der lit e nicht (die Alternative „ohne gültige Fischerkarte gemäß § 9b Abs 1“ ist nicht modelliert). -/
 theorem unter14_begleitet_ohne_karte (f : Fischfang) (h14 : unter14 f.geburt f.stichtag = true)
     (hk : f.fischerkarteGueltig = false) (hg : f.gastkarteGueltig = false) (hb : f.begleitetVonBerechtigtem = true) :
     berechtigung f = .ohneKarteUnterAufsicht ∧ uebertretungLitE f = false := by
@@ -271,8 +274,8 @@ example :
 /-! ## § 9 Abs 4 und 5: Abgabe -/
 
 /-- Betrag der Abgabe in Cent. `betrag`: der Betrag gilt feststehend. `gesetzesbetrag`: der Betrag steht im Gesetz, die
-    Landesregierung kann ihn aber ab dem Jahr 2027 durch Verordnung nach § 9 Abs 5a anpassen; eine solche Verordnung ist im
-    gelesenen Landesrecht nicht gefunden (siehe `LandesAbg.JagdFischerei`). `nichtModelliert`: Das Modell kennt den Betrag nicht
+    Landesregierung kann ihn aber durch Verordnung nach § 9 Abs 5a anpassen (Lesart: für 2026 nicht, wegen § 30 Abs 9); eine solche Verordnung ist im
+    gelesenen Landesrecht nicht gelesen (siehe `LandesAbg.JagdFischerei`). `nichtModelliert`: Das Modell kennt den Betrag nicht
     (Jahre vor 2026). -/
 inductive Abgabe where
   | betrag (cent : Nat)

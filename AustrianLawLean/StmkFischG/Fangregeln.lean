@@ -80,6 +80,7 @@ zitiert.
   gezielten Befischens in der Schonzeit als eigener Tatbestand (hier nur die Entnahme), der Besatz (§ 6), verbotene Fangmittel
   (§ 13), Fischpässe und Netze (§ 14), der Elektrofischfang (§ 15), Verwaltungsübertretungen außer § 26 Abs 1 lit e und h.
 * Verschulden, Strafzumessung und Verjährung.
+* Wechselwirkung § 9 Abs 1 Satz 3 und § 26a Abs 1 Z 1: Nach dem Wortlaut der Z 1 („fischt, ohne im Besitz einer Fischerkarte … zu sein“) könnte auch ein begleiteter Fischer unter 14 ohne Karte erfasst sein; `verfallAuszusprechen` nimmt die Tatsachen als Eingaben und entscheidet das nicht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -226,6 +227,15 @@ example :
     399 mm schon. -/
 example : untermassig ⟨.hecht, ⟨6, 20⟩, 400⟩ = false ∧ untermassig ⟨.hecht, ⟨6, 20⟩, 399⟩ = true := by decide
 
+/-- **Satz (Grenzen für alle Arten der Tabelle):** Der erste und der letzte Tag jeder Schonzeit sind geschont, und bei jeder Art mit
+    Mindestfanglänge ist ein Tier mit genau dieser Länge nicht untermaßig, eines mit einem Millimeter weniger schon. -/
+theorem tabelle_grenzen (a : Art) (t : Tagesmarke) :
+    (∀ s, schutz a = .zeitraum s → s.enthaelt s.von = true ∧ s.enthaelt s.bis = true) ∧
+    (∀ cm, mindestfanglaengeCm a = some cm → untermassig ⟨a, t, cm * 10⟩ = false ∧ untermassig ⟨a, t, cm * 10 - 1⟩ = true) := by
+  refine ⟨?_, ?_⟩
+  · cases a <;> intro s hs <;> simp [schutz] at hs <;> subst hs <;> decide
+  · cases a <;> intro cm hx <;> simp [mindestfanglaengeCm] at hx <;> subst hx <;> simp [untermassig, mindestfanglaengeCm]
+
 /-- Eine Art ohne Mindestfanglänge (Aitel: „–“) ist nie untermaßig, auch nicht mit 1 mm. -/
 theorem aitel_nie_untermassig (f : Fang) (h : f.art = .aitel) : untermassig f = false := by
   simp [untermassig, h, mindestfanglaengeCm]
@@ -301,7 +311,7 @@ theorem hoechststrafe_einheitlich (v w : Verstoss) :
 def verfallAuszusprechen (ohneKarteOderErlaubnis verbotenesFangmittel schonvorschriftVerletzt : Bool) : Bool :=
   ohneKarteOderErlaubnis || verbotenesFangmittel || schonvorschriftVerletzt
 
-/-- **Satz:** Der Verfall ist auszusprechen genau dann, wenn einer der drei Fälle vorliegt; sonst nicht (aus § 26a Abs 1
+/-- **Ausgewiesen (entfaltet die Definition, ein ODER):** Der Verfall ist auszusprechen genau dann, wenn einer der drei Fälle vorliegt; sonst nicht (aus § 26a Abs 1
     folgt nicht, dass er bei anderen Verstößen unzulässig wäre: Abs 1 nennt nur die Fälle, in denen er auszusprechen ist). -/
 theorem verfall_auszusprechen (a b c : Bool) :
     verfallAuszusprechen a b c = true ↔ a = true ∨ b = true ∨ c = true := by
