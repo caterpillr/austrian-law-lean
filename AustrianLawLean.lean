@@ -1465,3 +1465,8 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.OoeKindergartenplatz
+import AustrianLawLean.Fragen.OoeKinderbetreuung
+import AustrianLawLean.OoeKBBG.Betrieb
+import AustrianLawLean.OoeKBBG.Gruppen
+import AustrianLawLean.OoeKBBG.Kindergartenpflicht
