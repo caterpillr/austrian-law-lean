@@ -1,4 +1,5 @@
 import AustrianLawLean.Bauordnung
+import AustrianLawLean.Bauordnung.GartenhausMonoton
 
 /-!
 # Fragen: Bauen am eigenen Grund
@@ -80,6 +81,37 @@ open Grundlagen.Bauen in
 theorem einfriedung_wien_strasse :
     WrBO.verfahren (.einfriedung 100 30 false)
       { Lage.hausgarten with gegenOeffentlicheFlaeche := true } = some .bewilligung := by
+  decide
+
+/-! ## Gartenhaus: kleiner ist nie strenger -/
+
+open Grundlagen Grundlagen.Bauen in
+/-- **Frage:** In einem Land darf ein Gartenhaus mit 10 m² ohne Bewilligung stehen. Wenn ich es kleiner
+    baue, kann es dann irgendwo in den neun Ländern ein strengeres Verfahren auslösen?
+    **Antwort:** Nein, im Modell der neun Bauordnungen nicht: Bei sonst gleichen Umständen (Hausgarten,
+    Abstandsflächen eingehalten) ist ein Gartenhaus mit kleinerer oder gleicher Grundfläche, Höhe und
+    längster Seite in keinem Land strenger behandelt, in der Reihenfolge frei, Mitteilung, Anzeige,
+    vereinfachte Bewilligung, Bewilligung (Lesart, `GartenhausMonoton.kleiner_nie_strenger`). Das Beispiel
+    zeigt es für ein Häuschen mit 6 m² gegenüber dem mit 10 m². -/
+theorem gartenhaus_kleiner_nicht_strenger (land : Bundesland) :
+    Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
+      Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.gartenhaus10 Lage.hausgarten) :=
+  Bauordnung.GartenhausMonoton.kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
+    (by simp [qm]) (by omega) (by omega) rfl
+
+open Grundlagen Grundlagen.Bauen in
+/-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
+    sind nicht eingehalten. Sagt das Modell, dass es dann weniger streng behandelt wird als ein
+    Gartenhaus mit 41 m²?
+    **Antwort:** Offen. Das Modell kennt für das 41-m²-Häuschen die vereinfachte Baubewilligung, für das
+    40-m²-Häuschen ohne eingehaltene Abstandsflächen aber keine Antwort (`none`;
+    `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Das ist eine Lücke
+    des Modells, kein Satz des Gesetzes; deshalb verlangt `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
+theorem gartenhaus_stmk_abstandsflaechen_offen :
+    StmkBauG.verfahren (.gartenhaus (qm 40) 250 300 true)
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = none ∧
+    StmkBauG.verfahren (.gartenhaus (qm 41) 250 300 true)
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht := by
   decide
 
 end AustrianLawLean.Fragen.Bauen
