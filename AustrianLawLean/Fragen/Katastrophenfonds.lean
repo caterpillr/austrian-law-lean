@@ -1,0 +1,66 @@
+import AustrianLawLean.KatFG.Einsatzkraefte
+import AustrianLawLean.KatFG.Landesmittel
+import AustrianLawLean.KatFG.Verteilung
+
+/-!
+# Fragen: Katastrophenfonds
+
+Beispielfragen an die Module `KatFG.Verteilung`, `KatFG.Einsatzkraefte` und `KatFG.Landesmittel`. Die Antworten gelten im Modell (siehe Dateikopf der Module); Stand: geltende Fassung vom
+13. Dezember 2026. Das Katastrophenfondsgesetz regelt nach dem VwGH nur die Mittel des Bundes, keinen Anspruch eines Geschädigten (VwGH 2006/17/0381). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Katastrophenfonds
+
+/-! ## Katastrophenfonds: Hilfe für Einsatzkräfte, Schäden und Landesstraßen -/
+
+open KatFG.Einsatzkraefte in
+/-- **Frage:** Ein Arbeitnehmer eines privaten Betriebs ist als Mitglied einer anerkannten Einsatzorganisation bei einem Hochwasser mit mehr als 100 Personen im Einsatz, die Schadenslage dauert zehn Stunden, er selbst
+    war neun Stunden durchgehend im Einsatz. Kann das Land für diesen Tag vom Katastrophenfonds 200 Euro bekommen, wenn es dem Betrieb das Entgelt abgilt?
+    **Antwort:** Ja, nach § 3 Z 3 lit b KatFG betragen die Fondsmittel pauschal 200 Euro je Dienstnehmer und Tag, wenn der Dienstnehmer bei einem Großschadensereignis zumindest acht Stunden durchgehend eingesetzt war. Das setzt
+    voraus, dass „mehr als 100 Personen insgesamt notwendig im Einsatz“ im Sinn des Gesetzes zutrifft. Was das Land dem Betrieb tatsächlich zahlt, regelt das Gesetz nicht. -/
+theorem frage_entgeltfortzahlung_hochwasser :
+    zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
+                    dienstgeber := .privat }] = 20000 := by decide
+
+open KatFG.Einsatzkraefte in
+/-- **Frage:** Dieselbe Lage, aber der Dienstnehmer arbeitet bei einer Gemeinde. Gibt es dann Fondsmittel für die Entgeltfortzahlung?
+    **Antwort:** Nein, nach § 3 Z 3 lit b KatFG sind Abgeltungen an Dienstgeber, die Gebietskörperschaften sind, ausgenommen (ebenso Unternehmen im überwiegenden Eigentum von Gebietskörperschaften). -/
+theorem frage_gemeinde_als_dienstgeber :
+    zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
+                    dienstgeber := .gebietskoerperschaft }] = 0 := by decide
+
+open KatFG.Einsatzkraefte in
+/-- **Frage:** Ein Bergretter war sieben Stunden und 59 Minuten durchgehend im Einsatz. Gibt es 200 Euro Pauschale?
+    **Antwort:** Nein, § 3 Z 3 lit b KatFG verlangt „zumindest acht Stunden durchgehend“; 479 Minuten sind zu wenig, 480 Minuten genügen (`grenze_acht_stunden`). -/
+theorem frage_bergrettung_knapp :
+    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 479, anerkannteOrganisation := true, dienstgeber := .privat }] = 0 ∧
+    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 480, anerkannteOrganisation := true, dienstgeber := .privat }] = 20000 := by decide
+
+open KatFG.Verteilung in
+/-- **Frage:** Ein Landwirt hat durch Hagel Schäden an seinen Kulturen, die Hagelversicherung wäre möglich gewesen. Kann das Land für ihn eine Beihilfe aus dem Katastrophenfonds geltend machen?
+    **Antwort:** Nein, nach § 3 Z 3 lit a KatFG sind Hagel- und Frostschäden an landwirtschaftlichen Kulturen nicht anzuerkennen, soweit sie versicherbar gewesen sind; das gilt, auch wenn offen ist, ob der Schaden
+    außergewöhnlich war. Hier ist unterstellt, dass das Land die Versicherbarkeit bejaht. Einen Anspruch des Landwirts regelt das Gesetz ohnehin nicht (VwGH 2006/17/0381). -/
+theorem frage_hagel_versicherbar :
+    anerkennung .hagel true .ja .offen = .nichtAnzuerkennen := by decide
+
+open KatFG.Verteilung in
+/-- **Frage:** Ein Land zahlt einem Betroffenen nach einem Hochwasser eine Beihilfe von 1 000 Euro. Darf der Katastrophenfonds dem Land 700 Euro dazugeben?
+    **Antwort:** Nein, nach § 3 Z 3 lit a KatFG dürfen die Fondsmittel im einzelnen Schadensfall 60 vH der Beihilfe des Landes nicht übersteigen, das sind höchstens 600 Euro. -/
+theorem frage_sechzig_prozent :
+    zuschussInnerhalbGrenze 60000 100000 = true ∧ zuschussInnerhalbGrenze 70000 100000 = false := by decide
+
+open KatFG.Landesmittel in
+/-- **Frage:** Das Burgenland hatte in einem Jahr 500 000 Euro Ausgaben für die Beseitigung von Schäden an übertragenen Landesstraßen (alle Schäden seit 2005 entstanden). Wie viel zahlt der Katastrophenfonds?
+    **Antwort:** 46 000 Euro: Der Sockelbetrag des Burgenlands beträgt 3,4 vH von 12 Millionen Euro, das sind 408 000 Euro; die Bemessungsgrundlage sind die übersteigenden 92 000 Euro, und die Fondsmittel betragen nach
+    § 5a Abs 2 KatFG 50 vH davon. Das setzt voraus, dass die Mittel von 10 Millionen Euro reichen (sonst werden die Ersätze gekürzt, § 5a Abs 4). -/
+theorem frage_landesstrassen_burgenland :
+    ersatz .burgenland 50000000 = 4600000 := by decide
+
+open KatFG.Landesmittel in
+/-- **Frage:** Wien hat keinen Sockelbetrag. Zahlt der Fonds dann auch bei kleinen Schäden an übertragenen Landesstraßen?
+    **Antwort:** Ja, nach § 5a Abs 3 KatFG hat Wien 0,0 vH Sockelanteil; jeder Euro Ausgaben ist Bemessungsgrundlage, der Fonds ersetzt davon 50 vH, wenn der Schaden ab 1. Jänner 2005 entstanden und die Straße seit 1. April
+    2002 übertragen ist. Bei Ausgaben von 1 000 Euro sind das 500 Euro. -/
+theorem frage_wien_ohne_sockel :
+    ersatz .wien 100000 = 50000 := by decide
+
+end AustrianLawLean.Fragen.Katastrophenfonds
