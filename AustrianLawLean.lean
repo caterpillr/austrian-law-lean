@@ -1459,3 +1459,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.BSchEG.Anspruch
+import AustrianLawLean.BSchEG.Hoehe
+import AustrianLawLean.Faelle.Schlechtwetter
+import AustrianLawLean.Fragen.Schlechtwetter
