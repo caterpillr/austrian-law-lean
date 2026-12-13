@@ -1476,3 +1476,6 @@ import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.GlBG.RahmenAllgemein
+import AustrianLawLean.Fragen.FischereiSteiermark
+import AustrianLawLean.StmkFischG.Fangregeln
+import AustrianLawLean.StmkFischG.Fischerkarte

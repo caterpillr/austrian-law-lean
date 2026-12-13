@@ -31295,7 +31295,8 @@
       "nummer": "9",
       "dokumentnummer": "LST40036621",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
       ],
       "land": "Steiermark",
       "historisch": [
@@ -31346,7 +31347,8 @@
       "nummer": "30",
       "dokumentnummer": "LST40036622",
       "dateien": [
-        "AustrianLawLean/LandesAbg/JagdFischerei.lean"
+        "AustrianLawLean/LandesAbg/JagdFischerei.lean",
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
       ],
       "land": "Steiermark"
     },
@@ -51730,6 +51732,73 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40016584",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LST40033148",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LST40035346",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean",
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Steiermärkisches Fischereigesetz 2000",
+      "gesetzesnummer": "20000870",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "LST40016607",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Schonzeiten und Mindestfanglängen von Wassertieren",
+      "gesetzesnummer": "20000321",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40005553",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
+    },
+    {
+      "kurz": "Schonzeiten und Mindestfanglängen von Wassertieren",
+      "gesetzesnummer": "20000321",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40005554",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fangregeln.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63478,6 +63547,14 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FischereiG Stmk 2000 §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkFischG/Fischerkarte.lean"
       ]
     }
   ],
