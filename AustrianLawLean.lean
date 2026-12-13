@@ -1466,3 +1466,8 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Grundstueckserwerb
+import AustrianLawLean.Fragen.Grundverkehr
+import AustrianLawLean.TGVG.Erwerber
+import AustrianLawLean.TGVG.Fristen
+import AustrianLawLean.TGVG.Pflichten
