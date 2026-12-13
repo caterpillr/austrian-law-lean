@@ -187,11 +187,12 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- § 12 Abs 12 Satz 1 und 2, § 26 Abs 12: Die betroffene Person macht die Diskriminierung glaubhaft (`glaubhaftGemacht`); dem Beklagten obliegt der Beweis, dass es bei Abwägung aller Umstände
-    wahrscheinlicher ist, dass ein anderes glaubhaft gemachtes Motiv ausschlaggebend war oder eine Ausnahme vorliegt (`beklagterBeweist`). -/
+    wahrscheinlicher ist, dass ein anderes glaubhaft gemachtes Motiv ausschlaggebend war oder eine Ausnahme vorliegt (`beklagterBeweist`). Ein gelungener Gegenbeweis (`.ja`) schließt die Feststellung
+    aus, auch wenn die Glaubhaftmachung offen ist (Fehlen oder Entkräftung führen beide zu `nichtFestgestellt`; Reihenfolge der Fälle seit der Korrektur in `GlBG.RahmenAllgemein`). -/
 def beweislast (glaubhaftGemacht beklagterBeweist : Wertung) : Ausgang :=
   match glaubhaftGemacht, beklagterBeweist with
   | .nein, _ => .nichtFestgestellt
-  | .ja, .ja => .nichtFestgestellt
+  | _, .ja => .nichtFestgestellt
   | .ja, .nein => .festgestellt
   | _, _ => .offen
 
@@ -289,11 +290,11 @@ theorem einstellung_wie_beinstg (haette nur : Bool) (me : Nat) :
 /-- Plausibilitätstest (kein Praxisfall): Der Betrag des OLG Linz (2 000 Euro, RL0000098, Instanzgericht, nicht bindend) liegt über dem Mindestbetrag von 1 000 Euro. -/
 theorem olg_linz_ueber_mindestbetrag : imRahmen (belaestigung .ja) 200000 = .ja := by decide
 
-/-- **Die Beweislast in allen Ausgängen:** nicht glaubhaft gemacht: `nichtFestgestellt`; glaubhaft gemacht und Gegenbeweis misslungen: `festgestellt`; Gegenbeweis gelungen: `nichtFestgestellt`; sonst `offen`. -/
+/-- **Die Beweislast in allen Ausgängen:** nicht glaubhaft gemacht: `nichtFestgestellt`; glaubhaft gemacht und Gegenbeweis misslungen: `festgestellt`; Gegenbeweis gelungen (auch bei offener Glaubhaftmachung): `nichtFestgestellt`; sonst `offen`. -/
 theorem beweislast_ausgaenge :
     beweislast .nein .nein = .nichtFestgestellt ∧ beweislast .nein .ja = .nichtFestgestellt ∧ beweislast .nein .offen = .nichtFestgestellt ∧
     beweislast .ja .nein = .festgestellt ∧ beweislast .ja .ja = .nichtFestgestellt ∧ beweislast .ja .offen = .offen ∧
-    beweislast .offen .nein = .offen ∧ beweislast .offen .ja = .offen ∧ beweislast .offen .offen = .offen := by
+    beweislast .offen .nein = .offen ∧ beweislast .offen .ja = .nichtFestgestellt ∧ beweislast .offen .offen = .offen := by
   decide
 
 /-- Die Beweislastregel stimmt bei entschiedenen Wertungen mit `GlBG.Beendigung.diskriminierungFestgestellt` überein. -/
