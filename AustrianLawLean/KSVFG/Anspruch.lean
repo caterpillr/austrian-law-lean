@@ -1,0 +1,400 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ASVG.Pflichtversicherung
+
+/-!
+# Künstler-Sozialversicherungsfonds: Anspruch auf Beitragszuschuss (§§ 17, 19 KSVFG)
+
+Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Künstler-Sozialversicherungsfondsgesetz
+(K-SVFG), BGBl. I Nr. 131/2000, Gesetzesnummer 20001060. Dokumentnummern: § 2 `NOR40168048`, § 17
+`NOR40255001` (ab 1. 1. 2024), § 19 `NOR40168062` (ab 15. 1. 2015), § 20 `NOR40220746`, § 21 `NOR40220747`.
+Vergleichsfassung: § 5 ASVG in der Fassung vom 1. 1. 2016 (`NOR40177275`, historisch) und heute (`NOR40264322`).
+
+Zitate:
+* **§ 17 Abs 1 K-SVFG:** „Voraussetzung für die Leistung von Beitragszuschüssen sind: 1. Antrag der Künstlerin/des
+  Künstlers; 2. Ausübung einer selbständigen Tätigkeit gemäß § 2, für die gemäß § 20 Abs. 1 der Anspruch auf
+  Beitragszuschuss dem Grunde nach festgestellt wurde, und Vorliegen von Einkünften oder Einnahmen aus dieser
+  Tätigkeit im Kalenderjahr in der Höhe des für dieses Kalenderjahr geltenden Zwölffachen des Betrages gemäß § 5
+  Abs. 2 Z 2 ASVG; 3. Vorliegen der Pflichtversicherung in der Pensionsversicherung gemäß § 2 Abs. 1 Z 4 GSVG auf
+  Grund der Tätigkeit gemäß § 2 Abs. 1; 4. die gesamten Einkünfte der Künstlerin/des Künstlers überschreiten im
+  Kalenderjahr nicht das 65-fache des für dieses Kalenderjahr geltenden Betrages gemäß § 5 Abs. 2 Z 2 ASVG.“
+* **§ 17 Abs 5 K-SVFG:** „In die Mindesteinkünfte oder Mindesteinnahmen gemäß Abs. 1 Z 2 sind einzurechnen: 1. die
+  Einkünfte aus unselbständiger künstlerischer Tätigkeit im Sinne des Abs. 1 Z 2, sofern aufgrund dieser Tätigkeit
+  keine Beitragszeiten in der gesetzlichen Pensionsversicherung erworben werden oder diese Einkünfte nicht der
+  gesetzlichen Pensionsversicherung unterliegen; 2. Stipendien und Preise gemäß § 3 Abs. 3 des
+  Kunstförderungsgesetzes, BGBl. Nr. 146/1988, sofern sie als Einkommensersatz für die Künstlerin/den Künstler
+  dienen; 3. Einnahmen aus selbständigen künstlerischen Nebentätigkeiten (z. B. Vorbereitungstätigkeiten sowie
+  Tätigkeiten, die dazu dienen, künstlerisches Schaffen weiter zu tragen, zu verbreiten oder zugänglich zu machen)
+  im Kunstbereich, für den gemäß § 20 Abs. 1 der Anspruch auf Beitragszuschuss dem Grunde nach festgestellt wurde,
+  bis zur Hälfte des Betrages gemäß Abs. 1 Z 2.“
+* **§ 17 Abs 6 K-SVFG:** „In Kalenderjahren, in denen für ein Kind der Künstlerin/des Künstlers Anspruch auf
+  Familienbeihilfe nach dem Familienlastenausgleichsgesetz 1967, BGBl. Nr. 376, besteht, erhöht sich die Obergrenze
+  für die Einkünfte gemäß Abs. 1 Z 4 um das Sechsfache des jeweils geltenden Betrages gemäß § 5 Abs. 2 Z 2 ASVG für
+  jedes anspruchsbegründende Kind.“
+* **§ 17 Abs 7 K-SVFG:** „Die Voraussetzung gemäß Abs. 1 Z 2 wird auch erfüllt, wenn – beginnend mit dem
+  Kalenderjahr, für das erstmals der Zuschuss gebührte – im Durchschnitt in drei aufeinanderfolgenden
+  Kalenderjahren die Mindesteinkünfte (Mindesteinnahmen) erreicht wurden. Nach Ablauf eines solchen dreijährigen
+  Durchrechnungszeitraumes beginnt mit nächstfolgendem Kalenderjahr, in dem der Zuschuss gebührt, der neue
+  dreijährige Durchrechnungszeitraum.“
+* **§ 17 Abs 8 K-SVFG:** „In den ersten fünf Kalenderjahren, in denen die Mindesteinkünfte (Mindesteinnahmen) gemäß
+  Abs. 1 Z 2 in Verbindung mit Abs. 5 und 7 nicht erreicht wurden, entfällt die Anspruchsvoraussetzung der
+  Mindesteinkünfte (Mindesteinnahmen). Zusätzlich entfällt diese Anspruchsvoraussetzung für die Kalenderjahre 2020,
+  2021 und 2022.“
+* **§ 17 Abs 9 K-SVFG:** „Wird die selbständige künstlerische Tätigkeit während des Kalenderjahres begonnen oder
+  beendet, reduziert sich die Untergrenze der Einkünfte (Einnahmen) entsprechend.“
+* **§ 19 Abs 1 K-SVFG:** „Der Anspruch auf Beitragszuschuss besteht bei Vorliegen der Voraussetzungen auch für in
+  der Vergangenheit liegende Zeiträume, die in den vier, dem Kalenderjahr der Antragstellung gemäß § 17 Abs. 1 Z 1
+  vorangegangenen Kalenderjahren, liegen. Dies gilt jedoch nicht für vor dem 1. Jänner 2001 liegende Zeiträume.“
+* **§ 19 Abs 2 K-SVFG:** „Wird das Bestehen der Pflichtversicherung in der gesetzlichen Pensionsversicherung nach dem
+  GSVG für in der Vergangenheit liegende Zeiträume festgestellt, so besteht bei Vorliegen der Voraussetzungen auch
+  für diese Zeiträume ein Anspruch auf Beitragszuschuss. Voraussetzung hiefür ist, dass die/der Betroffene innerhalb
+  von sechs Monaten nach rechtskräftiger Feststellung der Pflichtversicherung einen entsprechenden Antrag auf
+  Beitragszuschuss stellt. Weiters darf die Annahme des Nichtbestehens einer Pflichtversicherung nicht darauf
+  zurückzuführen sein, dass die/der Betroffene gesetzliche Meldepflichten verletzt oder unwahre oder unvollständige
+  Angaben über ihre/seine Einkünfte (Einnahmen) gemacht hat. Abs. 1 letzter Satz ist anzuwenden.“
+* **§ 20 Abs 1 K-SVFG (Satz 1):** „Über das Vorliegen der Voraussetzungen gemäß § 2 Abs. 1 stellt der Fonds mit
+  Bescheid das Bestehen des Anspruchs auf Beitragszuschuss dem Grunde nach fest.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Abfragen im RIS am 13. 12. 2026: VwGH `ris.py judikatur "K-SVFG §17"`, `"KSVFG"`, `"Künstler-Sozialversicherungsfondsgesetz"`;
+Justiz `"KSVFG"`; BVwG `"Künstler-Sozialversicherungsfondsgesetz"` und `"KSVFG"`; VfGH `"KSVFG"`: jeweils 0 Treffer.
+Das heißt: im RIS unter diesen Schreibweisen nicht gefunden, nicht „es gibt keine“ (eine Volltextsuche nach
+Entscheidungen des BVwG gegen Bescheide des Fonds ist nicht erfolgt). Das Modell
+stützt sich daher nur auf den Gesetzestext; jede Rechenregel, die der Wortlaut nicht selbst ordnet, steht unten als Lesart.
+
+## Spannungen
+
+Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler im Text siehe `## Befunde`
+(Verweis auf § 5 Abs 2 Z 2 ASVG).
+
+## Befunde
+
+* **Der Verweis „§ 5 Abs. 2 Z 2 ASVG“ geht im geltenden Text ins Leere.** § 17 Abs 1 Z 2 und Z 4, Abs 5 Z 3 und Abs 6
+  verweisen auf „Betrages gemäß § 5 Abs. 2 Z 2 ASVG“. Die Fassung des § 5 ASVG vom 1. 1. 2016 (`NOR40177275`) hatte in
+  Abs 2 noch die Ziffern 1 (befristete Beschäftigung, Tagesgrenze) und 2 („für mindestens einen Kalendermonat oder auf
+  unbestimmte Zeit vereinbart ist und im Kalendermonat kein höheres Entgelt als 415,72 € gebührt“). Die heutige Fassung
+  (`NOR40264322`) hat in Abs 2 keine Ziffern mehr: „Ein Beschäftigungsverhältnis gilt als geringfügig, wenn daraus im
+  Kalendermonat kein höheres Entgelt als 425,70 € (Anm. 1) gebührt.“ Das Modell liest den Verweis als den Monatsbetrag
+  der Geringfügigkeitsgrenze (Lesart, in der Sache die frühere Ziffer 2, 2026: 551,10 Euro,
+  `ASVG.Pflichtversicherung.grenze2026`); den Wortlaut ändert es nicht.
+* **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze`):** Das Zwölffache der Geringfügigkeitsgrenze ist die
+  Untergrenze (2026: 6 613,20 Euro), das 65-fache die Obergrenze der gesamten Einkünfte (2026: 35 821,50 Euro, je Kind
+  plus das Sechsfache, 3 306,60 Euro).
+* **Eine Nebentätigkeit allein genügt nie für die Mindesteinkünfte (`nebentaetigkeit_allein_reicht_nie`):** Sie zählt nur
+  bis zur Hälfte der Untergrenze (Abs 5 Z 3), das Modell zeigt das für ein volles Kalenderjahr.
+* **Grenzen beidseitig:** Die Untergrenze ist mit 6 613,20 Euro erreicht, mit 6 613,19 Euro nicht (`mindest_genau`); die
+  Obergrenze ist mit 35 821,50 Euro eingehalten, mit 35 821,51 Euro überschritten (`ober_genau`); mit einem Kind liegt sie
+  3 306,60 Euro höher (`ober_kinder_genau`).
+* **Drei Jahre im Durchschnitt (`durchschnitt_dreijahr_beispiel`):** Ein Jahr unter der Untergrenze ist unschädlich, wenn
+  der Durchschnitt der drei Jahre die Untergrenze erreicht (Abs 7).
+
+**Annahmen:** (1) Beträge in Cent. (2) Die Geringfügigkeitsgrenze des Kalenderjahres ist Parameter; Beispiele rechnen mit
+2026 (551,10 Euro, `ASVG.Pflichtversicherung.grenze2026`). (3) Ob die Tätigkeit „künstlerisch“ ist (§ 2 Abs 1) und der
+Anspruch dem Grunde nach besteht, entscheidet der Fonds mit Bescheid (§ 20 Abs 1): Das Modell nimmt den Bescheid als
+Tatsache (`festgestellt`) und entscheidet die Künstlereigenschaft nicht. (4) Lesart zu Abs 9: „entsprechend“ (Abs 9)
+heißt ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit (ganze Monate; das Gesetz nennt die Berechnung nicht).
+(5) Lesart zu Abs 7: Durchschnitt heißt Summe der anrechenbaren Beträge dreier Jahre gegen das Dreifache der Untergrenze;
+unterjährige Jahre im Durchrechnungszeitraum sind nicht modelliert. (6) Lesart zu § 19 Abs 1: Das Kalenderjahr der
+Antragstellung ist miterfasst (Zuschuss für das laufende Jahr), dazu die vier vorangegangenen.
+
+## Nicht modelliert
+
+* Die Künstlereigenschaft selbst (§ 2 Abs 1), das Verfahren (§ 20, Gutachten der Kurien), Organe und Finanzierung des Fonds
+  (§§ 3 bis 16), Mitwirkung der Sozialversicherungsträger und Abgabenbehörden (§§ 24, 25), Beihilfen in Notfällen (§ 25a ff.,
+  Ermessen), Strafbestimmungen und Schlussbestimmungen.
+* Der Entfall der Mindesteinkünfte nach Abs 8: Das Modell nimmt die Zahl der früheren Jahre ohne Erreichen als Eingabe; ob die
+  Jahre 2020 bis 2022 in diese fünf Jahre einzurechnen sind, sagt § 21 Abs 5 Satz 2 nur für den Nachweis; das Modell zählt
+  sie nicht selbst.
+* Die Nachweispflicht nach fünf Kalenderjahren (§ 21 Abs 5), die Melde- und Mitwirkungspflichten (§ 22).
+* Ob die Einkünfte „gesamte Einkünfte“ im Sinne des § 2 Abs 3 EStG 1988 sind, wie sie zu ermitteln und wann nachzuweisen sind;
+  das Modell nimmt den Betrag als Eingabe.
+* Die Zuschusshöhe: `KSVFG.Zuschuss`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KSVFG.Anspruch
+
+open AustrianLawLean.Grundlagen
+
+/-- Die Geringfügigkeitsgrenze 2026 in Cent (551,10 Euro): der Betrag, auf den § 17 Abs 1 Z 2 und Z 4 K-SVFG mit
+    „§ 5 Abs. 2 Z 2 ASVG“ verweist (Lesart des Verweises, siehe `## Befunde`). -/
+def geringfuegigkeit2026 : Nat := ASVG.Pflichtversicherung.grenze2026
+
+/-- § 17 Abs 1 Z 2: Untergrenze der Einkünfte oder Einnahmen aus der künstlerischen Tätigkeit im Kalenderjahr, das
+    Zwölffache des Betrags `g` („in der Höhe des für dieses Kalenderjahr geltenden Zwölffachen“). -/
+def untergrenze (g : Nat) : Nat := 12 * g
+
+/-- § 17 Abs 1 Z 2 mit Abs 9: Untergrenze bei Beginn oder Ende der Tätigkeit im Lauf des Kalenderjahres
+    (Lesart: ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit, `monate` ganze Monate). -/
+def untergrenzeMonate (g monate : Nat) : Nat := g * monate
+
+/-- § 17 Abs 1 Z 4 mit Abs 6: Obergrenze der gesamten Einkünfte, das 65-fache des Betrags `g`, für jedes Kind mit
+    Anspruch auf Familienbeihilfe im Kalenderjahr um das Sechsfache erhöht. -/
+def obergrenze (g kinder : Nat) : Nat := (65 + 6 * kinder) * g
+
+/-- Die Tatsachen eines Kalenderjahres für die Anspruchsprüfung nach § 17 Abs 1 (alle Beträge in Cent, alle Felder
+    ohne Voreinstellung). -/
+structure Jahr where
+  /-- Abs 1 Z 1: Die Künstlerin oder der Künstler hat einen Antrag gestellt (für dieses Kalenderjahr). -/
+  antrag : Bool
+  /-- Abs 1 Z 2 Halbsatz 1: Der Anspruch dem Grunde nach ist für die Tätigkeit mit Bescheid festgestellt (§ 20 Abs 1). -/
+  festgestellt : Bool
+  /-- Abs 1 Z 3: Pflichtversicherung in der Pensionsversicherung nach § 2 Abs 1 Z 4 GSVG auf Grund der Tätigkeit. -/
+  pflichtversichertPv : Bool
+  /-- Abs 1 Z 2: Einkünfte oder Einnahmen aus der selbständigen künstlerischen Tätigkeit im Kalenderjahr. -/
+  kuenstlerisch : Nat
+  /-- Abs 5 Z 1: Einkünfte aus unselbständiger künstlerischer Tätigkeit ohne Pensionsversicherung. -/
+  unselbstaendigOhnePv : Nat
+  /-- Abs 5 Z 2: Stipendien und Preise nach § 3 Abs 3 Kunstförderungsgesetz, die als Einkommensersatz dienen. -/
+  stipendien : Nat
+  /-- Abs 5 Z 3: Einnahmen aus selbständigen künstlerischen Nebentätigkeiten im festgestellten Kunstbereich. -/
+  nebentaetigkeit : Nat
+  /-- Abs 1 Z 4: die gesamten Einkünfte (§ 2 Abs 3 EStG 1988) im Kalenderjahr; ein Verlust ist negativ. -/
+  gesamteinkuenfte : Int
+  /-- Abs 6: Zahl der Kinder mit Anspruch auf Familienbeihilfe im Kalenderjahr. -/
+  kinder : Nat
+  /-- Abs 9: Zahl der Kalendermonate des Jahres, in denen die Tätigkeit ausgeübt wird (12 für ein volles Jahr). -/
+  monate : Nat
+  /-- Abs 7: Der Durchschnitt des dreijährigen Durchrechnungszeitraums erreicht die Mindesteinkünfte (`durchschnittErreicht`). -/
+  durchrechnungErfuellt : Bool
+  /-- Abs 8: Die Mindesteinkünfte entfallen als Voraussetzung (`entfaelltAbs8`). -/
+  mindestEntfaellt : Bool
+
+/-- § 17 Abs 5: die auf die Mindesteinkünfte anrechenbaren Beträge: künstlerische Einkünfte, unselbständige Einkünfte
+    ohne Pensionsversicherung (Z 1), Stipendien und Preise (Z 2) und Nebentätigkeiten höchstens bis zur Hälfte der
+    Untergrenze (Z 3: „bis zur Hälfte des Betrages gemäß Abs. 1 Z 2“). -/
+def anrechenbar (g : Nat) (j : Jahr) : Nat :=
+  j.kuenstlerisch + j.unselbstaendigOhnePv + j.stipendien + min j.nebentaetigkeit (untergrenze g / 2)
+
+/-- § 17 Abs 1 Z 2 mit Abs 5 und 9: Die anrechenbaren Einkünfte oder Einnahmen erreichen die (anteilige) Untergrenze. -/
+def untergrenzeErreicht (g : Nat) (j : Jahr) : Bool :=
+  decide (untergrenzeMonate g j.monate ≤ anrechenbar g j)
+
+/-- § 17 Abs 7 (Lesart, siehe Annahme 5): Die anrechenbaren Beträge dreier aufeinanderfolgender Kalenderjahre erreichen im
+    Durchschnitt die Untergrenze, das heißt ihre Summe das Dreifache. -/
+def durchschnittErreicht (g a b c : Nat) : Bool :=
+  decide (3 * untergrenze g ≤ a + b + c)
+
+/-- § 17 Abs 8 Satz 1 und 2: Die Mindesteinkünfte entfallen in den ersten fünf Kalenderjahren, in denen sie nicht
+    erreicht wurden (`frueherNichtErreicht`: Zahl der früheren solchen Jahre, vom Aufrufer gezählt), und in den
+    Kalenderjahren 2020, 2021 und 2022. -/
+def entfaelltAbs8 (kalenderjahr frueherNichtErreicht : Nat) : Bool :=
+  decide (frueherNichtErreicht < 5) || (decide (2020 ≤ kalenderjahr) && decide (kalenderjahr ≤ 2022))
+
+/-- § 17 Abs 1 Z 2 mit Abs 7 und 8: Die Voraussetzung der Mindesteinkünfte ist erfüllt, wenn die (anteilige) Untergrenze
+    erreicht ist, der Durchschnitt über drei Jahre sie erreicht oder die Voraussetzung nach Abs 8 entfällt. -/
+def mindestErfuellt (g : Nat) (j : Jahr) : Bool :=
+  untergrenzeErreicht g j || j.durchrechnungErfuellt || j.mindestEntfaellt
+
+/-- § 17 Abs 1 Z 4 mit Abs 6: Die gesamten Einkünfte überschreiten die Obergrenze nicht (Z 4: „überschreiten nicht“;
+    genau das 65-fache ist also noch zulässig). -/
+def obergrenzeEingehalten (g : Nat) (j : Jahr) : Bool :=
+  decide (j.gesamteinkuenfte ≤ (obergrenze g j.kinder : Int))
+
+/-- Gründe, aus denen die Anspruchsvoraussetzungen des § 17 Abs 1 für ein Kalenderjahr fehlen. -/
+inductive Mangel where
+  /-- Z 1: kein Antrag. -/
+  | keinAntrag
+  /-- Z 2 Halbsatz 1: kein Bescheid nach § 20 Abs 1 über den Anspruch dem Grunde nach. -/
+  | nichtFestgestellt
+  /-- Z 3: keine Pflichtversicherung in der Pensionsversicherung nach § 2 Abs 1 Z 4 GSVG. -/
+  | keinePflichtversicherung
+  /-- Z 2 Halbsatz 2 mit Abs 5, 7, 8, 9: die Mindesteinkünfte sind nicht erreicht. -/
+  | mindesteinkuenfteFehlen
+  /-- Z 4 mit Abs 6: die gesamten Einkünfte überschreiten die Obergrenze. -/
+  | obergrenzeUeberschritten
+  deriving DecidableEq, Repr
+
+/-- Alle fehlenden Voraussetzungen des § 17 Abs 1 Z 1 bis 4 für ein Kalenderjahr (leer: alle erfüllt). -/
+def maengel (g : Nat) (j : Jahr) : List Mangel :=
+  (if j.antrag then [] else [Mangel.keinAntrag]) ++
+  (if j.festgestellt then [] else [Mangel.nichtFestgestellt]) ++
+  (if j.pflichtversichertPv then [] else [Mangel.keinePflichtversicherung]) ++
+  (if mindestErfuellt g j then [] else [Mangel.mindesteinkuenfteFehlen]) ++
+  (if obergrenzeEingehalten g j then [] else [Mangel.obergrenzeUeberschritten])
+
+/-- Der Beitragszuschuss ist für das Kalenderjahr dem Grunde nach zu leisten, wenn keine Voraussetzung des § 17 Abs 1
+    fehlt. -/
+def anspruch (g : Nat) (j : Jahr) : Bool :=
+  (maengel g j).isEmpty
+
+/-- Der Anspruch besteht genau dann, wenn alle vier Voraussetzungen erfüllt sind (Z 1, Z 2 mit Abs 5, 7, 8, 9, Z 3, Z 4 mit
+    Abs 6); ausgewiesen, folgt aus den Definitionen. -/
+theorem anspruch_gdw (g : Nat) (j : Jahr) :
+    anspruch g j = true ↔
+      (j.antrag = true ∧ j.festgestellt = true ∧ j.pflichtversichertPv = true ∧
+        mindestErfuellt g j = true ∧ obergrenzeEingehalten g j = true) := by
+  unfold anspruch maengel
+  cases j.antrag <;> cases j.festgestellt <;> cases j.pflichtversichertPv <;>
+    cases mindestErfuellt g j <;> cases obergrenzeEingehalten g j <;> simp
+
+/-- Untergrenze und Obergrenze als Vielfache desselben Betrags: Zwölffaches und 65-faches der Geringfügigkeitsgrenze
+    (2026: 6 613,20 und 35 821,50 Euro), mit zwei Kindern 42 434,70 Euro. -/
+theorem untergrenze_obergrenze :
+    untergrenze geringfuegigkeit2026 = 661320 ∧ obergrenze geringfuegigkeit2026 0 = 3582150 ∧
+    obergrenze geringfuegigkeit2026 2 = 4243470 := by
+  decide
+
+/-- Jedes Kind mit Familienbeihilfe hebt die Obergrenze um genau das Sechsfache von `g` (Abs 6). -/
+theorem obergrenze_kind (g k : Nat) : obergrenze g (k + 1) = obergrenze g k + 6 * g := by
+  unfold obergrenze
+  have h : 65 + 6 * (k + 1) = (65 + 6 * k) + 6 := by omega
+  rw [h, Nat.add_mul]
+
+/-- Mehr Kinder heben die Obergrenze nie: Wer die Obergrenze mit `k` Kindern einhält, hält sie auch mit mehr Kindern ein. -/
+theorem obergrenze_mono (g : Nat) {k k' : Nat} (h : k ≤ k') : obergrenze g k ≤ obergrenze g k' := by
+  unfold obergrenze
+  exact Nat.mul_le_mul_right g (by omega)
+
+/-- Obergrenze mit Beispieldaten 2026, beide Seiten (Z 4, 65-faches des Betrags): Bei genau 35 821,50 Euro
+    ist sie eingehalten, bei 35 821,51 Euro überschritten. -/
+theorem ober_genau (j : Jahr) (h : j.kinder = 0) :
+    (j.gesamteinkuenfte = 3582150 → obergrenzeEingehalten geringfuegigkeit2026 j = true) ∧
+    (j.gesamteinkuenfte = 3582151 → obergrenzeEingehalten geringfuegigkeit2026 j = false) := by
+  unfold obergrenzeEingehalten obergrenze
+  rw [h]
+  constructor <;> intro hg <;> rw [hg] <;> decide
+
+/-- Mit einem Kind liegt die Obergrenze 3 306,60 Euro höher: genau 39 128,10 Euro sind noch zulässig, ein Cent mehr nicht. -/
+theorem ober_kinder_genau (j : Jahr) (h : j.kinder = 1) :
+    (j.gesamteinkuenfte = 3912810 → obergrenzeEingehalten geringfuegigkeit2026 j = true) ∧
+    (j.gesamteinkuenfte = 3912811 → obergrenzeEingehalten geringfuegigkeit2026 j = false) := by
+  unfold obergrenzeEingehalten obergrenze
+  rw [h]
+  constructor <;> intro hg <;> rw [hg] <;> decide
+
+/-- Eine Nebentätigkeit zählt nur bis zur Hälfte der Untergrenze: Mehr Einnahmen aus Nebentätigkeit als diese Hälfte ändern
+    die anrechenbaren Beträge nicht (Abs 5 Z 3). -/
+theorem nebentaetigkeit_gedeckelt (g : Nat) (j j' : Jahr) (h1 : untergrenze g / 2 ≤ j.nebentaetigkeit)
+    (h2 : untergrenze g / 2 ≤ j'.nebentaetigkeit) (hk : j.kuenstlerisch = j'.kuenstlerisch)
+    (hu : j.unselbstaendigOhnePv = j'.unselbstaendigOhnePv) (hs : j.stipendien = j'.stipendien) :
+    anrechenbar g j = anrechenbar g j' := by
+  unfold anrechenbar
+  rw [hk, hu, hs, Nat.min_eq_right h1, Nat.min_eq_right h2]
+
+/-- Eine Nebentätigkeit allein genügt in einem vollen Kalenderjahr nie für die Mindesteinkünfte: Ohne sonstige anrechenbare
+    Beträge ist die Untergrenze bei jeder Höhe der Nebeneinnahmen unerreicht (Abs 5 Z 3, solange `g > 0`). -/
+theorem nebentaetigkeit_allein_reicht_nie (g : Nat) (hg : 0 < g) (j : Jahr) (hk : j.kuenstlerisch = 0)
+    (hu : j.unselbstaendigOhnePv = 0) (hs : j.stipendien = 0) (hm : j.monate = 12) :
+    untergrenzeErreicht g j = false := by
+  unfold untergrenzeErreicht anrechenbar untergrenzeMonate untergrenze
+  rw [hk, hu, hs, hm]
+  simp only [Nat.zero_add]
+  have h1 : min j.nebentaetigkeit (12 * g / 2) ≤ 12 * g / 2 := Nat.min_le_right _ _
+  have h2 : g * 12 = 12 * g := Nat.mul_comm _ _
+  simp only [decide_eq_false_iff_not, Nat.not_le]
+  omega
+
+/-- Mehr künstlerische Einkünfte machen die Untergrenze nie unerreicht (Monotonie). -/
+theorem untergrenze_mono (g : Nat) (j j' : Jahr) (hm : j.monate = j'.monate)
+    (hk : j.kuenstlerisch ≤ j'.kuenstlerisch) (hu : j.unselbstaendigOhnePv = j'.unselbstaendigOhnePv)
+    (hs : j.stipendien = j'.stipendien) (hn : j.nebentaetigkeit = j'.nebentaetigkeit)
+    (h : untergrenzeErreicht g j = true) : untergrenzeErreicht g j' = true := by
+  unfold untergrenzeErreicht anrechenbar at *
+  rw [← hm, ← hu, ← hs, ← hn]
+  simp only [decide_eq_true_eq] at *
+  omega
+
+/-- Ein Jahr mit Beispieldaten für 2026: ganzes Jahr, Antrag, Bescheid und Pflichtversicherung vorhanden, künstlerische
+    Einnahmen 7 000 Euro, gesamte Einkünfte 20 000 Euro, kein Kind, weder Durchrechnung noch Entfall. -/
+def beispiel : Jahr :=
+  { antrag := true, festgestellt := true, pflichtversichertPv := true, kuenstlerisch := 700000,
+    unselbstaendigOhnePv := 0, stipendien := 0, nebentaetigkeit := 0, gesamteinkuenfte := 2000000,
+    kinder := 0, monate := 12, durchrechnungErfuellt := false, mindestEntfaellt := false }
+
+/-- Das Beispieljahr erfüllt alle Voraussetzungen (Nicht-Leerheit von `anspruch_gdw`). -/
+theorem beispiel_anspruch : anspruch geringfuegigkeit2026 beispiel = true := by decide
+
+/-- Untergrenze beidseitig an einem vollen Jahr 2026 (Z 2: „in der Höhe des … Zwölffachen“): Mit genau 6 613,20 Euro erreicht,
+    mit 6 613,19 Euro nicht erreicht (ohne Durchrechnung und Entfall der Voraussetzung). -/
+theorem mindest_genau :
+    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661320 } = [] ∧
+    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661319 } = [Mangel.mindesteinkuenfteFehlen] := by
+  decide
+
+/-- Jeder Ausgang der Prüfung wird erreicht: fehlender Antrag, fehlender Bescheid, fehlende Pflichtversicherung,
+    fehlende Mindesteinkünfte (hier zugleich ohne Nebentätigkeit), überschrittene Obergrenze. -/
+theorem jeder_mangel :
+    maengel geringfuegigkeit2026 { beispiel with antrag := false } = [Mangel.keinAntrag] ∧
+    maengel geringfuegigkeit2026 { beispiel with festgestellt := false } = [Mangel.nichtFestgestellt] ∧
+    maengel geringfuegigkeit2026 { beispiel with pflichtversichertPv := false } = [Mangel.keinePflichtversicherung] ∧
+    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 0 } = [Mangel.mindesteinkuenfteFehlen] ∧
+    maengel geringfuegigkeit2026 { beispiel with gesamteinkuenfte := 3582151 } = [Mangel.obergrenzeUeberschritten] := by
+  decide
+
+/-- Die Nebentätigkeit zählt bis zur Hälfte der Untergrenze (3 306,60 Euro): Mit 4 000 Euro Nebeneinnahmen und 3 306,60
+    Euro künstlerischen Einnahmen ist die Untergrenze genau erreicht (die Nebeneinnahmen zählen mit 3 306,60 Euro),
+    mit einem Cent weniger künstlerischer Einnahmen nicht. -/
+theorem nebentaetigkeit_beispiel :
+    untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 330660, nebentaetigkeit := 400000 } = true ∧
+    untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 330659, nebentaetigkeit := 400000 } = false := by
+  decide
+
+/-- Abs 6, beide Seiten: 36 000 Euro gesamte Einkünfte überschreiten die Obergrenze ohne Kind (35 821,50 Euro), mit einem
+    Kind mit Familienbeihilfe nicht (39 128,10 Euro). -/
+theorem ober_kind_beispiel :
+    obergrenzeEingehalten geringfuegigkeit2026 { beispiel with gesamteinkuenfte := 3600000, kinder := 0 } = false ∧
+    obergrenzeEingehalten geringfuegigkeit2026 { beispiel with gesamteinkuenfte := 3600000, kinder := 1 } = true := by
+  decide
+
+/-- Abs 7: Ein Durchrechnungszeitraum mit 4 000, 8 000 und 12 000 Euro (Summe 24 000 Euro, Durchschnitt 8 000 Euro) erreicht
+    das Dreifache der Untergrenze (19 839,60 Euro); mit 6 000 Euro im dritten Jahr (Summe 18 000 Euro) nicht. -/
+theorem durchschnitt_dreijahr_beispiel :
+    durchschnittErreicht geringfuegigkeit2026 400000 800000 1200000 = true ∧
+    durchschnittErreicht geringfuegigkeit2026 400000 800000 600000 = false := by
+  decide
+
+/-- Abs 8, beide Seiten: In den ersten fünf Jahren ohne Erreichen (vier frühere) entfällt die Voraussetzung, im sechsten (fünf
+    frühere) nicht, außer für 2020 bis 2022 (2019 und 2023 mit fünf früheren Jahren: nicht). -/
+theorem abs8_grenze :
+    entfaelltAbs8 2026 4 = true ∧ entfaelltAbs8 2026 5 = false ∧
+    entfaelltAbs8 2020 5 = true ∧ entfaelltAbs8 2022 9 = true ∧
+    entfaelltAbs8 2019 5 = false ∧ entfaelltAbs8 2023 5 = false := by
+  decide
+
+/-- Abs 9 (Lesart, ein Zwölftel je Monat): Wer die Tätigkeit im Juli beginnt (sechs Monate), braucht 3 306,60 Euro; genau diese
+    sind genug, ein Cent weniger nicht. -/
+theorem abs9_beispiel :
+    untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 330660, monate := 6 } = true ∧
+    untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 330659, monate := 6 } = false := by
+  decide
+
+/-! ## Rückwirkender Anspruch (§ 19 Abs 1 und 2) -/
+
+/-- § 19 Abs 1: Der Anspruch kann für das Kalenderjahr der Antragstellung (Lesart, Annahme 6) und die vier vorangegangenen
+    Kalenderjahre bestehen, nicht für Zeiträume vor dem 1. Jänner 2001. -/
+def rueckwirkungMoeglich (antragsjahr jahr : Nat) : Bool :=
+  decide (2001 ≤ jahr) && decide (jahr ≤ antragsjahr) && decide (antragsjahr ≤ jahr + 4)
+
+/-- § 19 Abs 1, beide Seiten: Ein Antrag im Jahr 2026 wirkt für 2022 (das vierte vorangegangene Jahr) noch, für 2021 nicht;
+    Jahre nach dem Antragsjahr sind keine Vergangenheit. Wegen Satz 2 wirkt ein Antrag im Jahr 2004 für 2001, nicht für 2000. -/
+theorem rueckwirkung_grenzen :
+    rueckwirkungMoeglich 2026 2022 = true ∧ rueckwirkungMoeglich 2026 2021 = false ∧
+    rueckwirkungMoeglich 2026 2027 = false ∧ rueckwirkungMoeglich 2004 2001 = true ∧
+    rueckwirkungMoeglich 2004 2000 = false := by
+  decide
+
+/-- § 19 Abs 2 Satz 2: Der Antrag auf Beitragszuschuss ist rechtzeitig, wenn er spätestens an dem Tag eingebracht wird, der
+    sechs Monate nach der rechtskräftigen Feststellung der Pflichtversicherung gleich benannt ist (Monatsfrist mit
+    Klemmregel, `Datum.plusMonate`; eine Verschiebung des Fristendes auf einen Werktag ist nicht modelliert). -/
+def antragFristgerecht (feststellung antrag : Datum) : Bool :=
+  Datum.le antrag (Datum.plusMonate feststellung 6)
+
+/-- § 19 Abs 2 Satz 2 bis 4: Für Zeiträume, für die die Pflichtversicherung nachträglich festgestellt wurde, besteht der Anspruch
+    nur bei fristgerechtem Antrag und wenn die Annahme des Nichtbestehens nicht auf einer Meldepflichtverletzung oder
+    unwahren oder unvollständigen Angaben beruht (`verletzt`: Tatsache aus dem Verfahren). -/
+def rueckwirkungAbs2 (feststellung antrag : Datum) (verletzt : Bool) : Bool :=
+  antragFristgerecht feststellung antrag && !verletzt
+
+/-- § 19 Abs 2, beide Seiten: Rechtskräftige Feststellung am 15. März 2026: Antrag am 15. September 2026 noch fristgerecht,
+    am 16. September 2026 nicht; eine Meldepflichtverletzung nimmt auch dem fristgerechten Antrag den Anspruch. -/
+theorem rueckwirkung_abs2_beispiel :
+    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
+    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ false = false ∧
+    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ true = false := by
+  decide
+
+end AustrianLawLean.KSVFG.Anspruch
