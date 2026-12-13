@@ -52005,6 +52005,336 @@
       "dateien": [
         "AustrianLawLean/BSpG/Sicherstellung.lean"
       ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40012570",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40012573",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40012577",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017734",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40012579",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40017735",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40048026",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40048028",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40048029",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40048030",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40048036",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40048041",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40048044",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "LFG 2001",
+      "land": "Tirol",
+      "gesetzesnummer": "20000132",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40048045",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40020764",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40020766",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40020768",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40020770",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40020771",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40020795",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40020798",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40020800",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40020804",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40021923",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40021940",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40021967",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LBG40021968",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40021963",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LBG40021964",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LBG40021981",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63805,6 +64135,42 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BSpG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "W-FWG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean",
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "LFG 2001 §26",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirLFG/Mitglieder.lean",
+        "AustrianLawLean/TirLFG/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FwG 2018 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean",
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Bgld. FwG 2019 §64",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean",
+        "AustrianLawLean/BgldFwG/Kosten.lean"
       ]
     }
   ],
