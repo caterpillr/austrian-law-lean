@@ -128,9 +128,10 @@ def haerteZulaessig (g : Geschlecht) (b : Nat) : Bool := decide (viertel g ≤ b
 theorem haerte_grenze :
     haerteZulaessig .mann 2138 = false ∧ haerteZulaessig .mann 2139 = true ∧
     haerteZulaessig .mann 8554 = true ∧ haerteZulaessig .mann 8555 = false ∧
-    haerteZulaessig .frau 1496 = false ∧ haerteZulaessig .frau 1497 = true := by decide
+    haerteZulaessig .frau 1496 = false ∧ haerteZulaessig .frau 1497 = true ∧
+    haerteZulaessig .frau 5988 = true ∧ haerteZulaessig .frau 5989 = false := by decide
 
-/-- Befund: Die Härteregel lässt genau die Beträge von einem Viertel bis zum vollen Betrag zu (für jeden Betrag). -/
+/-- Befund (ausgewiesen: Entfaltung von `haerteZulaessig`): Die Härteregel lässt genau die Beträge von einem Viertel bis zum vollen Betrag zu (für jeden Betrag). -/
 theorem haerte_zulaessig_gdw (g : Geschlecht) (b : Nat) :
     haerteZulaessig g b = true ↔ viertel g ≤ b ∧ b ≤ monatsbetrag g := by
   simp [haerteZulaessig]
@@ -153,8 +154,11 @@ def zahlungsweise (zumutbar : Wertung := .offen) : Zahlungsweise :=
   | .nein => .raten
   | .offen => .offen
 
+/-- Ausgewiesen (Entfaltung von `zahlungsweise`): zumutbar ergibt Einmalzahlung. -/
 theorem zahlungsweise_ja : zahlungsweise .ja = .einBetrag := rfl
+/-- Ausgewiesen (Entfaltung von `zahlungsweise`): nicht zumutbar ergibt Teilzahlungen. -/
 theorem zahlungsweise_nein : zahlungsweise .nein = .raten := rfl
+/-- Ausgewiesen (Entfaltung von `zahlungsweise`): ohne Angabe bleibt das Ergebnis offen. -/
 theorem zahlungsweise_offen : zahlungsweise = .offen := rfl
 
 /-- § 20 Abs 6 Satz 2: Die Zahl der Monatsraten ist zulässig, wenn sie zwischen 1 und 60 liegt. -/
@@ -192,17 +196,23 @@ theorem neufeststellung_beispiele :
     neufeststellungAb ⟨2027, 3, 1⟩ = ⟨2027, 4, 1⟩ ∧ neufeststellungAb ⟨2027, 3, 31⟩ = ⟨2027, 4, 1⟩ ∧
     neufeststellungAb ⟨2027, 12, 15⟩ = ⟨2028, 1, 1⟩ := by decide
 
-/-- § 20 Abs 3: Antrag spätestens am gleichnamigen Tag des zweiten Folgejahres der Einbeziehung (Lesart, Annahme 3). -/
-def antragRechtzeitig (einbeziehung antrag : Datum) : Bool :=
+/-- § 20 Abs 3: Der Antrag ist nicht verspätet, wenn er spätestens am gleichnamigen Tag des zweiten Folgejahres der Einbeziehung
+    gestellt wird (Lesart, Annahme 3). Geprüft wird nur diese Obergrenze („längstens innerhalb von zwei Jahren“); was für einen Antrag
+    vor der Einbeziehung gilt, regelt der Wortlaut nicht, `true` heißt hier nur „nicht verspätet“. -/
+def antragNichtVerspaetet (einbeziehung antrag : Datum) : Bool :=
   Datum.le antrag (Datum.plusJahre einbeziehung 2)
 
-/-- Beide Seiten der Grenze: Einbeziehung am 1. Jänner 2027: Antrag am 1. Jänner 2029 noch rechtzeitig, am 2. Jänner 2029 nicht. -/
+/-- Beide Seiten der Grenze: Einbeziehung am 1. Jänner 2027: Antrag am 1. Jänner 2029 nicht verspätet, am 2. Jänner 2029 verspätet. -/
 theorem antrag_grenze :
-    antragRechtzeitig ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = true ∧ antragRechtzeitig ⟨2027, 1, 1⟩ ⟨2029, 1, 2⟩ = false := by decide
+    antragNichtVerspaetet ⟨2027, 1, 1⟩ ⟨2029, 1, 1⟩ = true ∧ antragNichtVerspaetet ⟨2027, 1, 1⟩ ⟨2029, 1, 2⟩ = false := by decide
 
-/-- § 20 Abs 1 Z 1 bis 3: Ausgeschlossen ist, wer im Zeitpunkt der Antragstellung eine Pension (Z 1), ein Dienstverhältnis mit
-    Pensionsanwartschaft zu einer öffentlich-rechtlichen Körperschaft (Z 2) oder zu einer internationalen Organisation (Z 3) hat.
-    Alle Felder sind Tatsachen. -/
+/-- § 20 Abs 1 Z 1 bis 3: Ausgeschlossen ist, wer im Zeitpunkt der Antragstellung hat: Z 1 (`pension`) einen bescheidmäßig
+    zuerkannten Anspruch auf eine monatlich wiederkehrende Geldleistung aus einer gesetzlichen Pensionsversicherung (Alter, geminderte
+    Arbeitsfähigkeit, Erwerbsunfähigkeit, ohne Knappschaftspension und Knappschaftssold) oder nach einem Landessozialhilfegesetz;
+    Z 2 (`oeffDienst`) ein Dienstverhältnis zu einer öffentlich-rechtlichen Körperschaft (und so weiter) mit Anwartschaft auf Ruhe- und
+    Versorgungsgenüsse; Z 3 (`intOrg`) ein Dienstverhältnis zu einer internationalen Organisation mit Amtssitz in Österreich mit
+    Anwartschaft auf wiederkehrende Ruhestands- oder Versorgungsleistungen oder mit Bezug solcher Leistungen. Alle Felder sind
+    Tatsachen. -/
 def ausgeschlossen (pension oeffDienst intOrg : Bool) : Bool := pension || oeffDienst || intOrg
 
 example : ausgeschlossen false false false = false ∧ ausgeschlossen true false false = true ∧

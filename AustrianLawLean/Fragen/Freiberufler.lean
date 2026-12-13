@@ -36,20 +36,25 @@ theorem frage_ziviltechniker_beamter :
 open FSVG.Pflichtversicherung in
 /-- **Frage:** Ich bin Wohnsitzarzt (in der Ärzteliste als Wohnsitzarzt eingetragen). Bin ich nach dem FSVG
     pflichtversichert?
-    **Antwort:** Nein. Wohnsitzärzte sind aus der Pflichtversicherung nach dem FSVG ausgenommen (§ 2 Abs 2 Z 1 FSVG, VwGH
-    Ra 2022/08/0069); ob eine andere Pflichtversicherung (etwa nach dem GSVG) besteht, sagt das Modell nicht. -/
+    **Antwort:** Nein, weder in der Pensions- noch in der Unfallversicherung. Wohnsitzärzte sind aus der Pflichtversicherung nach
+    dem FSVG ausgenommen (§ 2 Abs 2 Z 1 FSVG, VwGH Ra 2022/08/0069); ob eine andere Pflichtversicherung (etwa nach dem GSVG)
+    besteht, sagt das Modell nicht. -/
 theorem frage_wohnsitzarzt :
-    pv { musterAerztin with wohnsitzarzt := true } = .nichtVersichert := by
+    pv { musterAerztin with wohnsitzarzt := true } = .nichtVersichert ∧
+    uv { musterAerztin with wohnsitzarzt := true } = .nichtVersichert := by
   decide
 
 open FSVG.Pflichtversicherung in
 /-- **Frage:** Ich bin Gesellschafterin einer Gruppenpraxis; ob meine Tätigkeit „freiberuflich“ ist, ist für mich unklar. Bin ich
     pflichtversichert?
-    **Antwort:** Ja. Eine Tätigkeit im Rahmen einer Gruppenpraxis ist nach § 2 Abs 2a Z 1 FSVG ausdrücklich eine freiberufliche
-    Tätigkeit nach Abs 2; ohne diese Tätigkeit bliebe die Frage offen. -/
+    **Antwort:** Ja, in der Pensions- und in der Unfallversicherung (sofern keine Ausnahme nach § 5 FSVG zutrifft). Eine Tätigkeit im
+    Rahmen einer Gruppenpraxis ist nach § 2 Abs 2a Z 1 FSVG ausdrücklich eine freiberufliche Tätigkeit nach Abs 2; ohne diese
+    Tätigkeit bliebe die Frage offen. -/
 theorem frage_gruppenpraxis :
     pv { musterAerztin with freiberuflich := .offen, abs2a := true } = .pflichtversichert ∧
-    pv { musterAerztin with freiberuflich := .offen } = .offen := by
+    uv { musterAerztin with freiberuflich := .offen, abs2a := true } = .pflichtversichert ∧
+    pv { musterAerztin with freiberuflich := .offen } = .offen ∧
+    uv { musterAerztin with freiberuflich := .offen } = .offen := by
   decide
 
 /-! ## Beitrag -/
@@ -58,10 +63,14 @@ open FSVG.Beitrag in
 /-- **Frage:** Was zahle ich als Ärztin im Monat an Pensionsversicherungsbeitrag, wenn meine Beitragsgrundlage 2026 die
     Höchstbeitragsgrundlage von 8 085 Euro erreicht, und wie viel mehr als ein gewerblich Selbständiger?
     **Antwort:** 1 617,00 Euro (20 Prozent); ein gewerblich Selbständiger zahlt auf derselben Grundlage 1 495,72 Euro (18,5 Prozent),
-    der Bund trägt nach dem FSVG nur 2,8 statt 4,3 Prozent (§ 8 FSVG, § 27 Abs 2 GSVG). -/
+    das sind 121,28 Euro weniger. Der Bund trägt nach dem FSVG 226,38 Euro (2,8 Prozent), nach dem GSVG 347,65 Euro (4,3 Prozent)
+    (§ 8 FSVG, § 27 Abs 2 GSVG). -/
 theorem frage_beitrag_hoechst :
     (teile2026 false GSVG.Beitragsgrundlage.hbgMonat2026).versicherte = 161700 ∧
-    (GSVG.Beitrag.pvPerson2026 false GSVG.Beitragsgrundlage.hbgMonat2026).selbst = 149572 := by
+    (GSVG.Beitrag.pvPerson2026 false GSVG.Beitragsgrundlage.hbgMonat2026).selbst = 149572 ∧
+    161700 - 149572 = 12128 ∧
+    (teile2026 false GSVG.Beitragsgrundlage.hbgMonat2026).bund = 22638 ∧
+    GSVG.Beitrag.beitrag GSVG.Beitragsgrundlage.hbgMonat2026 GSVG.Beitrag.pvBund = 34765 := by
   decide
 
 open FSVG.Beitrag in

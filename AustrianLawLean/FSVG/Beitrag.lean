@@ -60,8 +60,10 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
   Prozent (`gesamt_gleich_gsvg`), aber § 8 FSVG gibt dem Bund nur 2,8 Prozent, § 27 Abs 2 GSVG 4,3 Prozent (`bund_niedriger_als_gsvg`).
   Auf die Höchstbeitragsgrundlage 2026 von 8 085 Euro im Monat zahlen die Pflichtversicherten nach dem FSVG 1 617 Euro, nach dem
   GSVG 1 495,72 Euro (`hbg2026_beispiel`).
-* **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Auf Cent abgerundet können die Teile höchstens einen
-  Cent weniger ergeben als 22,8 Prozent (Annahme 2).
+* **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Auf Cent abgerundet ergeben die Teile nie mehr als
+  22,8 Prozent, und bei der Zweiteilung (Versicherte und Bund, bis 2026 und ab 2027 ohne § 27 Abs 6 GSVG) höchstens einen Cent weniger
+  (`teile_hoechstens_ein_cent_weniger`, Annahme 2). Bei der Dreiteilung ab 2027 nach § 27 Abs 6 GSVG können es zwei Cent sein
+  (`dreiteilung_zwei_cent`).
 * **Ab 2027 zahlen die Pflichtversicherten nach § 27 Abs 6 GSVG 11,01 Prozent, 8,99 Prozent kommen aus Mitteln der
   Pensionsversicherung (`abs6_2027_summe`):** zusammen weiter 20 Prozent. Nach dem GSVG sind es 10,18 und 8,32 Prozent; die
   Personen nach dem FSVG zahlen in diesen Fällen 0,83 Prozentpunkte mehr (`abs6_2027_hoeher_als_gsvg`).
@@ -71,7 +73,8 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
   (`bglPv_beispiel`).
 * **Ende der Pflichtversicherung bei Eintritt der Ausnahme nach § 5 Z 2 (`ende_z3_beispiele`):** Der ganze Monat des Eintritts ist
   schon nicht mehr versichert (Ende am Letzten des Vormonats), bei Eintritt der Ausnahme nach Z 1 oder Z 4 dagegen bis zum Letzten
-  des Eintrittsmonats (`ende_z2_beispiele`). Der Beginn nach Wegfall der Ausnahme Z 2 ist der Wegfalltag nur, wenn er ein
+  des Eintrittsmonats (ebenfalls `ende_z3_beispiele`); fällt der Sachverhalt weg, endet sie am Letzten dieses Monats
+  (`ende_z1_beispiele`). Der Beginn nach Wegfall der Ausnahme Z 2 ist der Wegfalltag nur, wenn er ein
   Monatserster ist, sonst der nächste (`beginn_z3_beispiele`).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent. (2) Jeder Beitragsteil wird für sich auf Cent abgerundet (wie im
@@ -168,6 +171,18 @@ theorem teile_nie_mehr_als_ganzes (bgl : Nat) :
   simp only [teile2026, Bool.false_eq_true, ↓reduceIte, beitrag, GSVG.Beitrag.beitrag, ASVG.Beitragsgrundlage.beitrag, pvVersicherte, pvBund, pvGesamt]
   omega
 
+/-- Befund: Bei der Zweiteilung ergeben die abgerundeten Teile höchstens einen Cent weniger als der abgerundete Gesamtbeitrag. -/
+theorem teile_hoechstens_ein_cent_weniger (bgl : Nat) :
+    beitrag bgl pvGesamt ≤ (teile2026 false bgl).versicherte + (teile2026 false bgl).bund + 1 := by
+  simp only [teile2026, Bool.false_eq_true, ↓reduceIte, beitrag, GSVG.Beitrag.beitrag, ASVG.Beitragsgrundlage.beitrag,
+    pvVersicherte, pvBund, pvGesamt]
+  omega
+
+/-- Beispiel: Bei der Dreiteilung ab 2027 (§ 27 Abs 6 GSVG) können es zwei Cent sein: auf 0,71 Euro ergibt der Gesamtbeitrag 16 Cent,
+    die drei Teile 7, 6 und 1 Cent, zusammen 14 Cent. -/
+theorem dreiteilung_zwei_cent :
+    beitrag 71 pvGesamt = 16 ∧ teile2027 false true 71 = ⟨7, 6, 1⟩ := by decide
+
 /-- Beispiel: Auf der Höchstbeitragsgrundlage 2026 (8 085,00 Euro im Monat) zahlen die Pflichtversicherten nach dem FSVG
     1 617,00 Euro und der Bund 226,38 Euro; nach dem GSVG zahlen die Pflichtversicherten 1 495,72 Euro. -/
 theorem hbg2026_beispiel :
@@ -178,11 +193,14 @@ theorem hbg2026_beispiel :
 example : (teile2026 false GSVG.Beitragsgrundlage.mindest2026).versicherte = 11022 ∧
     GSVG.Beitrag.beitrag GSVG.Beitragsgrundlage.mindest2026 GSVG.Beitrag.pvSelbst = 10195 := by decide
 
-/-- § 33 Abs 9 GSVG: Bei Pflege eines nahen Angehörigen zahlt der Bund den ganzen Beitrag, die versicherte Person nichts
-    (Anwendung auf die Weiterversicherten nach dem FSVG, Eingabe `pflegeAbs9`). -/
+/-- Ausgewiesen (Entfaltung von `teile2026`): § 33 Abs 9 GSVG: Bei Pflege eines nahen Angehörigen zahlt der Bund den ganzen
+    Beitrag, die versicherte Person nichts (Anwendung auf die Weiterversicherten nach dem FSVG, Eingabe `pflegeAbs9`). -/
 theorem pflege_bund_traegt_alles (bgl : Nat) :
     (teile2026 true bgl).versicherte = 0 ∧ (teile2026 true bgl).bund = beitrag bgl pvGesamt := by
   simp [teile2026]
+
+/-- Beispiel zu `pflege_bund_traegt_alles`: Auf 8 085,00 Euro trägt der Bund bei Pflege den Gesamtbeitrag von 1 843,38 Euro. -/
+example : teile2026 true GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨0, 0, 184338⟩ := by decide
 
 /-- § 8 Satz 4 ab 2027: 11,01 % und 8,99 % ergeben 20 % (ausgewiesen). -/
 theorem abs6_2027_summe : 1101 + 899 = pvVersicherte := by decide
@@ -303,13 +321,17 @@ theorem ende_z3_beispiele :
     endeZ2 ⟨2028, 3, 15⟩ = ⟨2028, 3, 31⟩ ∧ endeZ3 ⟨2028, 3, 15⟩ = ⟨2028, 2, 29⟩ ∧
     endeZ2 ⟨2027, 1, 1⟩ = ⟨2027, 1, 31⟩ ∧ endeZ3 ⟨2027, 1, 1⟩ = ⟨2026, 12, 31⟩ := by decide
 
-/-- § 6 Abs 2 Z 2 im Beispiel: Wegfall des Sachverhalts am 1. oder am 28. Februar 2027 endet am 28. Februar. -/
-theorem ende_z2_beispiele : endeZ1 ⟨2027, 2, 1⟩ = ⟨2027, 2, 28⟩ ∧ endeZ1 ⟨2027, 2, 28⟩ = ⟨2027, 2, 28⟩ := by decide
+/-- § 6 Abs 2 Z 1 im Beispiel: Wegfall des Sachverhalts am 1. oder am 28. Februar 2027 endet am 28. Februar. -/
+theorem ende_z1_beispiele : endeZ1 ⟨2027, 2, 1⟩ = ⟨2027, 2, 28⟩ ∧ endeZ1 ⟨2027, 2, 28⟩ = ⟨2027, 2, 28⟩ := by decide
 
-/-- § 6 Abs 1: Der Beginn nach Z 1 und Z 3 ist immer ein Monatserster. -/
-theorem beginn_ist_monatserster (d : Datum) : (beginnZ1 d).tag = 1 ∧ (d.tag = 1 → (beginnZ3 d).tag = 1) := by
-  refine ⟨rfl, fun h => ?_⟩
-  simp [beginnZ3, h]
+/-- § 6 Abs 1: Der Beginn nach Z 1 und nach Z 3 ist für jeden Tag ein Monatserster (bei Z 3 fällt der Wegfall entweder selbst auf
+    einen Monatsersten oder der Beginn ist der folgende). -/
+theorem beginn_ist_monatserster (d : Datum) : (beginnZ1 d).tag = 1 ∧ (beginnZ3 d).tag = 1 := by
+  refine ⟨rfl, ?_⟩
+  unfold beginnZ3 folgemonatserster
+  split
+  · assumption
+  · split <;> rfl
 
 /-- § 6 Abs 1 Z 3 gegenüber Z 2: Für denselben Tag (der kein Monatserster ist) beginnt die Pflichtversicherung nach Wegfall
     der Ausnahme Z 2 später als nach Wegfall der Ausnahme Z 1 oder 4 (Beispiel: 15. Mai 2027). -/
