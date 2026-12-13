@@ -124,12 +124,15 @@ theorem hoechste_einstufung_median (e b g k : Nat) :
   simp only [decide_eq_true_eq]
   split <;> split <;> split <;> omega
 
-/-- Beispiel (beide Seiten der Grenzen): 800 Einwohner sind Klasse 1, 801 Klasse 2; 240 Bauten Klasse 1, 241 Klasse 2; 500 Gästebetten Klasse 1, 501 Klasse 2; 2 800 Einwohner Klasse 2, 2 801 Klasse 3. -/
+/-- Beispiel (beide Seiten der Grenzen): 800 Einwohner sind Klasse 1, 801 Klasse 2; 240 Bauten Klasse 1, 241 Klasse 2; 500 Gästebetten Klasse 1, 501 Klasse 2; 2 800 Einwohner Klasse 2, 2 801 Klasse 3; ebenso an den übrigen Grenzen der Tabelle (6 200/6 201 Einwohner, 600/601 und 1 100/1 101 Bauten, 2 000/2 001 und 4 000/4 001 Gästebetten). -/
 theorem klassen_grenzen :
     klasseEinwohner 800 = 1 ∧ klasseEinwohner 801 = 2 ∧ klasseEinwohner 2800 = 2 ∧ klasseEinwohner 2801 = 3 ∧
     klasseEinwohner 12000 = 4 ∧ klasseEinwohner 12001 = 5 ∧
-    klasseBauten 240 = 1 ∧ klasseBauten 241 = 2 ∧ klasseBauten 2000 = 4 ∧ klasseBauten 2001 = 5 ∧
-    klasseGaestebetten 500 = 1 ∧ klasseGaestebetten 501 = 2 ∧ klasseGaestebetten 6000 = 4 ∧ klasseGaestebetten 6001 = 5 := by
+    klasseEinwohner 6200 = 3 ∧ klasseEinwohner 6201 = 4 ∧
+    klasseBauten 240 = 1 ∧ klasseBauten 241 = 2 ∧ klasseBauten 600 = 2 ∧ klasseBauten 601 = 3 ∧ klasseBauten 1100 = 3 ∧ klasseBauten 1101 = 4 ∧
+    klasseBauten 2000 = 4 ∧ klasseBauten 2001 = 5 ∧
+    klasseGaestebetten 500 = 1 ∧ klasseGaestebetten 501 = 2 ∧ klasseGaestebetten 2000 = 2 ∧ klasseGaestebetten 2001 = 3 ∧
+    klasseGaestebetten 4000 = 3 ∧ klasseGaestebetten 4001 = 4 ∧ klasseGaestebetten 6000 = 4 ∧ klasseGaestebetten 6001 = 5 := by
   decide
 
 /-- Beispiel (Einordnung, beide Ausgänge): 700 Einwohner, 200 Bauten und 400 Gästebetten sind eindeutig Klasse 1; 3 000 Einwohner, 700 Bauten und 300 Gästebetten gehören in die Klassen 3, 3 und 1, also in
@@ -175,16 +178,21 @@ theorem aktivalter_grenzen :
 theorem jugend_beispiel : jugendFruehestens ⟨2016, 2, 29⟩ = ⟨2026, 2, 28⟩ := by decide
 
 /-- § 5 Abs 6: Ist das aktive Mitglied in die nicht aktive Mitgliedschaft zu überstellen? lit a: 70. Lebensjahr vollendet; lit b: körperliche Eignung verloren durch Dienstunfall oder Erkrankung im Dienst, oder
-    nach mindestens zehn Jahren ununterbrochener einwandfreier Dienstleistung aus sonstiger Ursache; lit c: nach mindestens 25 Jahren darum ersucht (Wertung „wichtige Gründe“ nicht modelliert: hier nur das Ersuchen). Ein `false`
-    heißt „nicht geboten“, nicht „verboten“. -/
-def ueberstellungGeboten (siebzigVollendet eignungVerloren dienstunfall : Bool) (dienstjahre : Nat) (ersuchen : Bool) : Bool :=
-  siebzigVollendet || (eignungVerloren && (dienstunfall || 10 ≤ dienstjahre)) || (ersuchen && 25 ≤ dienstjahre)
+    nach mindestens zehn Jahren ununterbrochener einwandfreier Dienstleistung aus sonstiger Ursache; lit c: nach mindestens 25 Jahren ununterbrochener einwandfreier Dienstleistung „aus anderen wichtigen und
+    berücksichtigungswürdigen Gründen“ darum ersucht (Wertung `wichtigeGruende`). lit a bis c sind durch „oder“ verbunden (Kleene-Verknüpfung): Ein feststehendes `ja` aus lit a oder b entscheidet, auch wenn die Wertung zu lit c offen ist; ohne lit a und b
+    bleibt das Ergebnis bei offener Wertung `offen`. -/
+def ueberstellungGeboten (siebzigVollendet eignungVerloren dienstunfall : Bool) (dienstjahre : Nat) (ersuchen : Bool)
+    (wichtigeGruende : Wertung) : Wertung :=
+  Wertung.oder (Wertung.ofBool (siebzigVollendet || (eignungVerloren && (dienstunfall || 10 ≤ dienstjahre))))
+    (Wertung.und (Wertung.ofBool (ersuchen && 25 ≤ dienstjahre)) wichtigeGruende)
 
-/-- Beispiel (beide Seiten der Dienstzeitgrenzen): Ohne Dienstunfall ist ein Mitglied mit Eignungsverlust nach neun Dienstjahren nicht, nach zehn zu überstellen; auf Ersuchen nach 24 Jahren nicht, nach 25 zu überstellen. -/
+/-- Beispiel (beide Seiten der Dienstzeitgrenzen, alle Ausgänge): Ohne Dienstunfall ist ein Mitglied mit Eignungsverlust nach neun Dienstjahren nicht (`nein`), nach zehn zu überstellen (`ja`); auf Ersuchen nach 24 Jahren nicht, nach 25 Jahren mit
+    bejahten wichtigen Gründen `ja`, mit offenen `offen`, mit verneinten `nein`. -/
 theorem ueberstellung_grenzen :
-    ueberstellungGeboten false true false 9 false = false ∧ ueberstellungGeboten false true false 10 false = true ∧
-    ueberstellungGeboten false false false 24 true = false ∧ ueberstellungGeboten false false false 25 true = true ∧
-    ueberstellungGeboten false true true 1 false = true ∧ ueberstellungGeboten true false false 0 false = true := by
+    ueberstellungGeboten false true false 9 false .nein = .nein ∧ ueberstellungGeboten false true false 10 false .nein = .ja ∧
+    ueberstellungGeboten false false false 24 true .ja = .nein ∧ ueberstellungGeboten false false false 25 true .ja = .ja ∧
+    ueberstellungGeboten false false false 25 true .offen = .offen ∧ ueberstellungGeboten false false false 25 true .nein = .nein ∧
+    ueberstellungGeboten false true true 1 false .nein = .ja ∧ ueberstellungGeboten true false false 0 false .nein = .ja := by
   decide
 
 /-- § 5 Abs 9 Satz 2: Frühester Tag des Antrags auf Wiederaufnahme nach einem Ausschluss wegen § 7 Abs 1 lit c: „nach Ablauf von drei Jahren ab Rechtskraft“. **Lesart:** Die Frist endet mit dem dritten Jahrestag der
@@ -220,7 +228,7 @@ def abberufungGeboten (verlangende wahlberechtigte : Nat) : Bool := decide (2 * 
 /-- § 10 Abs 4: Spätester Tag der Neuwahl: „innerhalb eines Monats“ (Klemmregel). -/
 def neuwahlSpaetestens (erledigung : Datum) : Datum := Datum.plusMonate erledigung 1
 
-/-- Beispiel (beide Seiten der Grenzen, 30 Wahlberechtigte): 20 Anwesende genügen, 19 nicht (es sei denn, die halbe Stunde ist abgewartet); 16 von 30 Stimmen gewinnen, 15 nicht; 20 Verlangende erzwingen die Abberufung, 19 nicht. -/
+/-- Beispiel (beide Seiten der Grenzen, 30 Wahlberechtigte): 20 Anwesende genügen, 19 nicht (es sei denn, die halbe Stunde ist abgewartet); 20 Verlangende erzwingen die Abberufung, 19 nicht. -/
 theorem wahl_quorum_grenzen :
     wahlMoeglich 30 20 false = true ∧ wahlMoeglich 30 19 false = false ∧ wahlMoeglich 30 19 true = true ∧
     abberufungGeboten 20 30 = true ∧ abberufungGeboten 19 30 = false := by

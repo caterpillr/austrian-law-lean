@@ -199,19 +199,30 @@ def amtsende (geburt wahltag : Datum) : Datum :=
   let periode := Datum.vortag (Datum.plusJahre wahltag 5)
   if Datum.le periode (aktivdienstLetzterTag geburt) then periode else aktivdienstLetzterTag geburt
 
-/-- Befund: Das Amt endet nie nach der Altersgrenze und nie nach der Funktionsperiode. -/
+/-- Hilfssatz: Ist `a` nicht vor oder gleich `b`, dann ist `b` vor oder gleich `a` (Totalität der kalendarischen Ordnung). -/
+theorem le_total_datum (a b : Datum) (h : Datum.le a b = false) : Datum.le b a = true := by
+  unfold Datum.le at h ⊢
+  simp only [Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_iff_eq, Bool.or_eq_true, Bool.and_eq_true,
+    decide_eq_true_eq, beq_eq_false_iff_ne, ne_eq] at h ⊢
+  omega
+
+/-- Befund: Das Amt endet nie nach der Altersgrenze und nie nach der Funktionsperiode (beides ist bewiesen), und es endet genau mit dem früheren der beiden Tage. -/
 theorem amtsende_frueher (geburt wahltag : Datum) :
     Datum.le (amtsende geburt wahltag) (aktivdienstLetzterTag geburt) = true ∧
-    (Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) = true →
-      amtsende geburt wahltag = Datum.vortag (Datum.plusJahre wahltag 5)) := by
+    Datum.le (amtsende geburt wahltag) (Datum.vortag (Datum.plusJahre wahltag 5)) = true ∧
+    (amtsende geburt wahltag = Datum.vortag (Datum.plusJahre wahltag 5) ∨ amtsende geburt wahltag = aktivdienstLetzterTag geburt) := by
   unfold amtsende
-  by_cases h : Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) = true
-  · simp [h]
-  · have hf : Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) = false := by
+  dsimp only
+  split
+  · rename_i h
+    refine ⟨h, ?_, Or.inl rfl⟩
+    unfold Datum.le
+    simp
+  · rename_i h
+    have hf : Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) = false := by
       revert h; cases Datum.le (Datum.vortag (Datum.plusJahre wahltag 5)) (aktivdienstLetzterTag geburt) <;> simp
-    simp only [hf]
-    refine ⟨?_, fun h' => by cases h'⟩
-    unfold aktivdienstLetzterTag Datum.le
+    refine ⟨?_, le_total_datum _ _ hf, Or.inr rfl⟩
+    unfold Datum.le
     simp
 
 /-- Beispiel: Wer 1962 geboren ist und am 1. März 2026 gewählt wird, scheidet nach dem Altersgrenze-Ende am 31. Dezember 2027 aus dem Amt (und nicht erst am
@@ -221,7 +232,7 @@ theorem amtsende_beispiel :
   unfold amtsende
   constructor <;> decide +kernel
 
-/-- § 4 Abs 6 Satz 4 und Abs 8: Spätester Tag der Neuwahl nach vorzeitigem Ausscheiden: drei Monate. -/
+/-- § 4 Abs 8: Spätester Tag der Neuwahl nach vorzeitigem Ausscheiden aus einem anderen als dem in Abs 6 genannten Grund: drei Monate. -/
 def neuwahlSpaetestens (ausscheiden : Datum) : Datum := Datum.plusMonate ausscheiden 3
 
 /-- § 4 Abs 6 Satz 4: Spätester Tag der Einberufung der Hauptversammlung nach Rechtskraft des Enthebungsbescheides: vier Wochen (28 Tage). -/

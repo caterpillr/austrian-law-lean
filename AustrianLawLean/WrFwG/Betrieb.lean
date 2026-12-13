@@ -49,9 +49,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
   („binnen vier Wochen“ als 28 Tage; ohne Fristverlängerung durch Sonn- und Feiertage).
 * **Die Strafrahmen sind gestaffelt (`strafrahmen_gestaffelt`):** Das Verhalten nach §§ 3a, 3b, 3c wird bis 21 000 Euro, die Verletzung der
   Betriebsfeuerwehr-Pflichten bis 3 600 Euro und die Verletzung der Mitgliederpflichten bis 420 Euro bestraft; die Ersatzfreiheitsstrafe
-  beträgt jeweils höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_hoechstens_sechs_wochen`).
+  beträgt jeweils höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`; für alle Übertretungen höchstens sechs: `ersatzfreiheit_hoechstens_sechs_wochen`).
 * **Kostenlos bleibt die Hilfe bei Brand, Notstand, Zwangslage und Leichenbergung (`kosten_nur_fuer_sonstige`):** Für jede andere Hilfeleistung kann
-  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`GebuehrMoeglich`).
+  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`).
 * **Kostenersatz beim Verursacher (`ersatz_bei_vorsatz`):** Wer die Feuerwehraktion vorsätzlich oder grob fahrlässig verursacht, kann zum Ersatz
   herangezogen werden; „kann“ ist Ermessen der Behörde und nicht modelliert.
 
@@ -194,6 +194,12 @@ theorem strafrahmen_gestaffelt :
 /-- Befund: Keine Ersatzfreiheitsstrafe des § 16 überschreitet sechs Wochen (für alle Übertretungen). -/
 theorem ersatzfreiheit_hoechstens_sechs_wochen (u : Uebertretung) : u.ersatzfreiheitWochen ≤ 6 := by
   cases u <;> decide
+
+/-- Beispiel (Ersatzfreiheitsstrafen genau): sechs, zwei und zwei Wochen. -/
+theorem ersatzfreiheit_beispiele :
+    Uebertretung.einsatzPflicht.ersatzfreiheitWochen = 6 ∧ Uebertretung.betriebsfeuerwehr.ersatzfreiheitWochen = 2 ∧
+    Uebertretung.mitgliederPflicht.ersatzfreiheitWochen = 2 := by
+  decide
 
 /-- Beispiele (Beträge genau): 21 000, 3 600 und 420 Euro. -/
 theorem strafrahmen_beispiele :

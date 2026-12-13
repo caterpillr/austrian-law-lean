@@ -95,7 +95,7 @@ theorem frage_wien_anzeige :
 
 open BgldFwG.Kosten in
 /-- **Frage:** Die Feuerwehr im Burgenland hat bei einem Brand mein Haus gelöscht und dabei Schaummittel verbraucht. Muss ich etwas zahlen?
-    **Antwort:** Ja, aber nur für die verbrauchten Sondereinsatzmittel (Schaummittel; „jedenfalls zu ersetzen“), den Einsatz selbst nicht („jedenfalls zu ersetzen“, § 64 Abs 1 Satz 2 Bgld. FwG 2019). -/
+    **Antwort:** Ja, aber nur für die verbrauchten Sondereinsatzmittel (Schaummittel; „jedenfalls zu ersetzen“, § 64 Abs 1 Satz 2 Bgld. FwG 2019); den Einsatz selbst bei einem Brand nicht (§ 64 Abs 1 Satz 1 Z 1). -/
 theorem frage_bgld_brand : Anlass.brand.kostenfolge = .nurSondereinsatzmittel := by decide
 
 open SbgFwG.Kosten in
