@@ -1476,3 +1476,8 @@ import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.KSchG.Reihenfolge
 import AustrianLawLean.Fragen.GleichbehandlungRahmen
 import AustrianLawLean.GlBG.RahmenAllgemein
+import AustrianLawLean.Fragen.Schischulen
+import AustrianLawLean.TSchischG.Betrieb
+import AustrianLawLean.TSchischG.Bewilligung
+import AustrianLawLean.TSchischG.Lehrkraefte
+import AustrianLawLean.TSchischG.Vorbehalt

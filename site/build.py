@@ -888,6 +888,7 @@ FRAGEN_GRUPPE = {
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
+    "Schischulen": 2,  # AustrianLawLean/Fragen/Schischulen.lean
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,

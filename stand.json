@@ -51730,6 +51730,215 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LTI40029379",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40053632",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LTI40029381",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "LTI40043251",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40029388",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40035718",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LTI40029392",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LTI40041911",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40029394",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LTI40029396",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LTI40029398",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LTI40029400",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40029402",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40029404",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LTI40029406",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40029408",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "32b",
+      "dokumentnummer": "LTI40029410",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LTI40029417",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Lehrkraefte.lean"
+      ]
+    },
+    {
+      "kurz": "TSchischG 1995",
+      "land": "Tirol",
+      "gesetzesnummer": "10000183",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40049729",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Bewilligung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63478,6 +63687,14 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Schischulgesetz 1995, Tiroler §5",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/TSchischG/Vorbehalt.lean"
       ]
     }
   ],
