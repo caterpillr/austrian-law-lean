@@ -50,6 +50,8 @@ stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrech
   Grenze von 2 ha darüber; die Rechenregel `grosskahlhieb` folgt dem Wortlaut und zeigt diese Unstetigkeit.
 * **Waldverwüstung braucht einen Grund aus lit a bis d (`verwuestung_nur_mit_grund`):** Ohne einen dieser Gründe liegt keine Waldverwüstung vor; Abfall im Wald ist einer davon. Wer den Abfall abgelagert hat, muss ihn entfernen; ist er nicht feststellbar, trifft es auf Kosten der Gemeinde
   die Gemeinde (`abfall_ohne_verursacher_gemeinde`).
+* **Der Sprung gilt für jede Breite von 34 bis 50 m (`sprung_bei_50_fuer_alle_breiten`):** Rechtecke dieser Breite (ganze Meter, ohne angrenzende Kahlflächen) mit 600 m Länge haben mehr als 2 ha und sind doch kein Großkahlhieb, weil die Grenze von 2 ha erst über 50 m Breite gilt (`rechteck_kein_grosskahlhieb`; Befund der Rechenregel nach dem Wortlaut, Rechtsprechung nicht gefunden).
+* **Fristende und Höchstfristen für jedes Jahr (`frist_ohne_verlaengerung_scharf`, `laengste_frist`):** bezogen auf das Beginnjahr der Modellannahmen (bei Abs 6 das Jahr, in dem die Schadholzaufarbeitung endet).
 * **Gesichert erst nach drei Wachstumsperioden (`gesichert_grenzen`):** Zwei Wachstumsperioden genügen nicht, drei mit ausreichender Pflanzenzahl und ohne erkennbare Gefährdung schon.
 
 ## Nicht modelliert
@@ -216,5 +218,115 @@ theorem sprung_bei_50_metern :
 theorem kahlhieb_beispiele :
     kahlhieb true 100 100 10000 false = .keinGrosskahlhieb ∧ kahlhieb true 51 400 20400 false = .verboten ∧
     kahlhieb true 51 400 20400 true = .mitAusnahmebewilligung ∧ kahlhieb false 51 400 20400 false = .keinGrosskahlhieb := by decide
+
+/-! ## Allaussagen (Vertiefung)
+
+Die folgenden Sätze gelten für alle Jahre, Breiten, Längen und Flächen, nicht nur für die Einzelwerte oben. Sätze, die nur eine Definition
+entfalten, sind als „ausgewiesen“ gekennzeichnet; die übrigen sagen etwas über die Zahlen des Gesetzes, was der Wortlaut nicht ausspricht. -/
+
+/-- § 13 Abs 2: Rechtzeitig ist eine Maßnahme genau dann, wenn sie spätestens im Jahr `beginnJahr + 5 + Verlängerung` liegt (Definitionssatz, ausgewiesen). -/
+theorem rechtzeitig_gdw (b v m : Nat) : rechtzeitig b v m = true ↔ m ≤ b + 5 + v := by
+  unfold rechtzeitig fristEndeJahr
+  exact decide_eq_true_iff
+
+/-- Für jedes Entstehungsjahr ohne Verlängerung: Die Maßnahme im fünften Folgejahr ist rechtzeitig, im sechsten Folgejahr nicht, und jede Maßnahme
+    ab dem sechsten Folgejahr ist verspätet (§ 13 Abs 2, Lesart „Kalenderjahre“ der Modellannahmen). -/
+theorem frist_ohne_verlaengerung_scharf (b : Nat) :
+    rechtzeitig b 0 (b + 5) = true ∧ ∀ m, b + 6 ≤ m → rechtzeitig b 0 m = false := by
+  refine ⟨(rechtzeitig_gdw b 0 (b + 5)).2 (by omega), fun m h => ?_⟩
+  rw [Bool.eq_false_iff]
+  intro e
+  have := (rechtzeitig_gdw b 0 m).1 e
+  omega
+
+/-- Die längste Frist bei Notlage (§ 13 Abs 5, höchstens zwei Jahre) reicht bis zum Ende des siebenten Jahres nach `beginnJahr`, die längste bei
+    großflächigem Schaden (Abs 6, höchstens fünf Jahre) bis zum Ende des zehnten, für jedes `beginnJahr`. Bei Abs 6 ist `beginnJahr` das Jahr, in
+    dem die Schadholzaufarbeitung endet (Modellannahme Verlängerung), nicht das Jahr des Schadens. -/
+theorem laengste_frist (b : Nat) :
+    (∀ m, rechtzeitig b (hoechstverlaengerungJahre .notlage) m = true ↔ m ≤ b + 7) ∧
+    (∀ m, rechtzeitig b (hoechstverlaengerungJahre .grossflaechigerSchaden) m = true ↔ m ≤ b + 10) := by
+  refine ⟨fun m => ?_, fun m => ?_⟩ <;>
+    rw [rechtzeitig_gdw] <;> simp only [hoechstverlaengerungJahre] <;> omega
+
+/-- Ist eine Verlängerung um `j` Jahre zulässig, so jede kürzere (§ 13 Abs 5 und 6: „um höchstens“; Monotonie). -/
+theorem verlaengerung_zulaessig_abwaerts (v : Verlaengerung) (j k : Nat) (h : k ≤ j) (e : verlaengerungZulaessig v j = true) :
+    verlaengerungZulaessig v k = true := by
+  simp only [verlaengerungZulaessig, decide_eq_true_eq] at *
+  omega
+
+/-- Beispiel zu `laengste_frist` und `frist_ohne_verlaengerung_scharf`: Kahlfläche 2026, mit zwei Jahren Notlage-Verlängerung bis Ende 2033
+    (also 2033 rechtzeitig, 2034 nicht), ohne Verlängerung bis Ende 2031. -/
+example : rechtzeitig 2026 (hoechstverlaengerungJahre .notlage) 2033 = true ∧
+    rechtzeitig 2026 (hoechstverlaengerungJahre .notlage) 2034 = false ∧ rechtzeitig 2026 0 2032 = false := by decide
+
+/-- § 1a Abs 7: Eine Räumde ist jede Fläche mit Bewuchs und einer Überschirmung unter 30 %; Kahlfläche ist jede Fläche ohne Bewuchs, unabhängig
+    von der Überschirmung; wiederzubewalden ist, was keine bestockte Fläche ist (Definitionssatz, ausgewiesen). -/
+theorem waldzustand_gdw (u : Nat) (bewuchs : Bool) :
+    (waldzustand u bewuchs = .raeumde ↔ bewuchs = true ∧ u < 30) ∧
+    (waldzustand u bewuchs = .kahlflaeche ↔ bewuchs = false) ∧
+    (wiederbewaldungspflichtig (waldzustand u bewuchs) = true ↔ bewuchs = false ∨ u < 30) := by
+  cases bewuchs <;> by_cases h : u < 30 <;> simp [waldzustand, wiederbewaldungspflichtig, h]
+
+/-- Die Pflicht zur Wiederbewaldung ist abwärts monoton in der Überschirmung: Wer bei einer Überschirmung `u` wiederbewalden muss, muss es bei jeder
+    kleineren auch (§ 13 Abs 1 mit § 1a Abs 7). -/
+theorem pflicht_abwaerts (u k : Nat) (bewuchs : Bool) (h : k ≤ u)
+    (e : wiederbewaldungspflichtig (waldzustand u bewuchs) = true) : wiederbewaldungspflichtig (waldzustand k bewuchs) = true := by
+  rw [(waldzustand_gdw u bewuchs).2.2] at e
+  rw [(waldzustand_gdw k bewuchs).2.2]
+  rcases e with e | e
+  · exact Or.inl e
+  · exact Or.inr (by omega)
+
+/-- § 82 Abs 2: Bis 50 m Breite entscheidet allein die Länge (über 600 m), über 50 m allein die Fläche (über 2 ha = 20 000 m²); Definitionssatz, ausgewiesen: entfaltet `istGrosskahlhieb`. -/
+theorem grosskahlhieb_gdw (b l f : Nat) :
+    istGrosskahlhieb b l f = true ↔ (b ≤ 50 ∧ 600 < l) ∨ (50 < b ∧ 20000 < f) := by
+  unfold istGrosskahlhieb
+  by_cases h : b ≤ 50 <;> simp [h] <;> omega
+
+/-- Für Rechtecke (Fläche = Breite · Länge) gilt: Ein Hieb mit höchstens 50 m Breite und höchstens 600 m Länge ist nie ein Großkahlhieb, auch
+    nicht bei der größten solchen Fläche von 30 000 m² (3 ha). -/
+theorem rechteck_kein_grosskahlhieb (b l : Nat) (h : b ≤ 50 ∧ l ≤ 600) : istGrosskahlhieb b l (b * l) = false := by
+  rw [Bool.eq_false_iff]
+  intro e
+  have := (grosskahlhieb_gdw b l (b * l)).1 e
+  omega
+
+/-- Der Sprung bei 50 m, für jedes Rechteck gezeigt: Für jede Breite von 34 bis 50 m hat das Rechteck mit 600 m Länge mehr als 2 ha (20 000 m²) und
+    ist doch kein Großkahlhieb, während das Rechteck mit 51 m Breite und gleicher Länge es ist (die Grenze von 2 ha gilt nur über 50 m Breite).
+    Breiten in ganzen Metern, einfaches Rechteck ohne angrenzende Kahlflächen (§ 82 Abs 2 Satz 2 nicht berücksichtigt). Befund der Rechenregel
+    nach dem Wortlaut, keine Auslegung. -/
+theorem sprung_bei_50_fuer_alle_breiten (b : Nat) (h1 : 34 ≤ b) (h2 : b ≤ 50) :
+    20000 < b * 600 ∧ istGrosskahlhieb b 600 (b * 600) = false ∧ istGrosskahlhieb 51 600 (51 * 600) = true := by
+  refine ⟨by omega, rechteck_kein_grosskahlhieb b 600 ⟨h2, by omega⟩, by decide⟩
+
+/-- Ein Rechteck mit höchstens 33 m Breite und höchstens 600 m Länge hat höchstens 2 ha (20 000 m²); ab 34 m Breite gilt das nicht mehr
+    (`sprung_bei_50_fuer_alle_breiten`). Zahlenbefund zu § 82 Abs 2: 33 · 600 = 19 800, 34 · 600 = 20 400; die Breite 33 ist die größte, für die die Aussage gilt. -/
+theorem schmal_hoechstens_zwei_ha (b l : Nat) (h : b ≤ 33 ∧ l ≤ 600) : b * l ≤ 20000 := by
+  have : b * l ≤ 33 * 600 := Nat.mul_le_mul h.1 h.2
+  omega
+
+/-- Mit Ausnahmebewilligung ist im Modell nie etwas `verboten` (§ 82 Abs 1 lit b mit Abs 3). Das gilt nur für den modellierten Großkahlhieb nach
+    lit b; die Kahlhiebe nach lit a Z 1 bis 4 sind nicht modelliert (siehe „Nicht modelliert“). -/
+theorem bewilligung_nie_verboten (hoch : Bool) (b l f : Nat) : kahlhieb hoch b l f true ≠ .verboten := by
+  unfold kahlhieb
+  by_cases h : (hoch && istGrosskahlhieb b l f) = true <;> simp [h]
+
+/-- Beispiel zu `sprung_bei_50_fuer_alle_breiten`: 40 m mal 600 m = 24 000 m² (2,4 ha) ist kein Großkahlhieb, 51 m mal 600 m = 30 600 m² schon. -/
+example : istGrosskahlhieb 40 600 (40 * 600) = false ∧ istGrosskahlhieb 51 600 (51 * 600) = true := by decide
+
+/-- Mit mehr Wachstumsperioden bleibt eine gesicherte Verjüngung gesichert (§ 13 Abs 8: „mindestens drei Wachstumsperioden“; Monotonie). -/
+theorem gesichert_monoton (w w' : Nat) (p g : Bool) (h : w ≤ w') (e : verjuengungGesichert w p g = true) : verjuengungGesichert w' p g = true := by
+  simp only [verjuengungGesichert, Bool.and_eq_true, decide_eq_true_eq] at *
+  exact ⟨⟨by omega, e.1.2⟩, e.2⟩
+
+/-- Beispiele zu den Allaussagen: Abs 6 mit fünf Jahren Verlängerung (Aufarbeitung endet 2026: Ende 2036 rechtzeitig, 2037 nicht); eine Verlängerung um 1
+    Jahr ist bei Notlage zulässig, wenn 2 es ist; 19 Prozent Überschirmung sind Räumde, 10 Prozent auch; eine gesicherte Verjüngung nach drei Perioden
+    bleibt es nach vier; 33 m mal 600 m sind 19 800 m²; mit Ausnahmebewilligung ist der Hieb nicht verboten. -/
+example : rechtzeitig 2026 (hoechstverlaengerungJahre .grossflaechigerSchaden) 2036 = true ∧
+    rechtzeitig 2026 (hoechstverlaengerungJahre .grossflaechigerSchaden) 2037 = false ∧
+    verlaengerungZulaessig .notlage 2 = true ∧ verlaengerungZulaessig .notlage 1 = true ∧
+    wiederbewaldungspflichtig (waldzustand 19 true) = true ∧ wiederbewaldungspflichtig (waldzustand 10 true) = true ∧
+    verjuengungGesichert 3 true true = true ∧ verjuengungGesichert 4 true true = true ∧
+    33 * 600 = 19800 ∧ kahlhieb true 51 400 20400 true ≠ .verboten := by decide
 
 end AustrianLawLean.ForstG.Wiederbewaldung
