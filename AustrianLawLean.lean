@@ -1465,3 +1465,8 @@ import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Haftentschaedigung
+import AustrianLawLean.Fragen.Haftentschaedigung
+import AustrianLawLean.StEG.Anspruch
+import AustrianLawLean.StEG.Hoehe
+import AustrianLawLean.StEG.Verfahren
