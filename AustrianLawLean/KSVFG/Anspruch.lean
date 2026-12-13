@@ -6,7 +6,7 @@ import AustrianLawLean.ASVG.Pflichtversicherung
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Künstler-Sozialversicherungsfondsgesetz
 (K-SVFG), BGBl. I Nr. 131/2000, Gesetzesnummer 20001060. Dokumentnummern: § 2 `NOR40168048`, § 17
-`NOR40255001` (ab 1. 1. 2024), § 19 `NOR40168062` (ab 15. 1. 2015), § 20 `NOR40220746`, § 21 `NOR40220747`.
+`NOR40255001` (ab 1. 1. 2024), § 19 `NOR40168062` (ab 14. 1. 2015), § 20 `NOR40220746`, § 21 `NOR40220747`.
 Vergleichsfassung: § 5 ASVG in der Fassung vom 1. 1. 2016 (`NOR40177275`, historisch) und heute (`NOR40264322`).
 
 Zitate:
@@ -71,7 +71,7 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
 
 ## Befunde
 
-* **Der Verweis „§ 5 Abs. 2 Z 2 ASVG“ geht im geltenden Text ins Leere.** § 17 Abs 1 Z 2 und Z 4, Abs 5 Z 3 und Abs 6
+* **Der Verweis „§ 5 Abs. 2 Z 2 ASVG“ geht im geltenden Text ins Leere.** § 17 Abs 1 Z 2 und Z 4 und Abs 6
   verweisen auf „Betrages gemäß § 5 Abs. 2 Z 2 ASVG“. Die Fassung des § 5 ASVG vom 1. 1. 2016 (`NOR40177275`) hatte in
   Abs 2 noch die Ziffern 1 (befristete Beschäftigung, Tagesgrenze) und 2 („für mindestens einen Kalendermonat oder auf
   unbestimmte Zeit vereinbart ist und im Kalendermonat kein höheres Entgelt als 415,72 € gebührt“). Die heutige Fassung
@@ -95,7 +95,8 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
 Anspruch dem Grunde nach besteht, entscheidet der Fonds mit Bescheid (§ 20 Abs 1): Das Modell nimmt den Bescheid als
 Tatsache (`festgestellt`) und entscheidet die Künstlereigenschaft nicht. (4) Lesart zu Abs 9: „entsprechend“ (Abs 9)
 heißt ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit (ganze Monate; das Gesetz nennt die Berechnung nicht).
-(5) Lesart zu Abs 7: Durchschnitt heißt Summe der anrechenbaren Beträge dreier Jahre gegen das Dreifache der Untergrenze;
+(5) Lesart zu Abs 7: Durchschnitt heißt Summe der anrechenbaren Beträge dreier Jahre gegen das Dreifache der Untergrenze (mit
+demselben Betrag `g` für alle drei Jahre, obwohl er jährlich aufgewertet wird);
 unterjährige Jahre im Durchrechnungszeitraum sind nicht modelliert. (6) Lesart zu § 19 Abs 1: Das Kalenderjahr der
 Antragstellung ist miterfasst (Zuschuss für das laufende Jahr), dazu die vier vorangegangenen.
 
@@ -244,7 +245,7 @@ theorem obergrenze_kind (g k : Nat) : obergrenze g (k + 1) = obergrenze g k + 6 
   have h : 65 + 6 * (k + 1) = (65 + 6 * k) + 6 := by omega
   rw [h, Nat.add_mul]
 
-/-- Mehr Kinder heben die Obergrenze nie: Wer die Obergrenze mit `k` Kindern einhält, hält sie auch mit mehr Kindern ein. -/
+/-- Mehr Kinder senken die Obergrenze nie: Wer die Obergrenze mit `k` Kindern einhält, hält sie auch mit mehr Kindern ein. -/
 theorem obergrenze_mono (g : Nat) {k k' : Nat} (h : k ≤ k') : obergrenze g k ≤ obergrenze g k' := by
   unfold obergrenze
   exact Nat.mul_le_mul_right g (by omega)
@@ -341,10 +342,14 @@ theorem ober_kind_beispiel :
   decide
 
 /-- Abs 7: Ein Durchrechnungszeitraum mit 4 000, 8 000 und 12 000 Euro (Summe 24 000 Euro, Durchschnitt 8 000 Euro) erreicht
-    das Dreifache der Untergrenze (19 839,60 Euro); mit 6 000 Euro im dritten Jahr (Summe 18 000 Euro) nicht. -/
+    das Dreifache der Untergrenze (19 839,60 Euro); mit 6 000 Euro im dritten Jahr (Summe 18 000 Euro) nicht. Scharf: dreimal
+    6 613,20 Euro erreichen es, ein Cent weniger im dritten Jahr nicht (die Rechnung nimmt für alle drei Jahre dieselbe
+    Geringfügigkeitsgrenze `g`, die in Wahrheit jährlich aufgewertet wird; Lesart, siehe Annahme 5). -/
 theorem durchschnitt_dreijahr_beispiel :
     durchschnittErreicht geringfuegigkeit2026 400000 800000 1200000 = true ∧
-    durchschnittErreicht geringfuegigkeit2026 400000 800000 600000 = false := by
+    durchschnittErreicht geringfuegigkeit2026 400000 800000 600000 = false ∧
+    durchschnittErreicht geringfuegigkeit2026 661320 661320 661320 = true ∧
+    durchschnittErreicht geringfuegigkeit2026 661320 661320 661319 = false := by
   decide
 
 /-- Abs 8, beide Seiten: In den ersten fünf Jahren ohne Erreichen (vier frühere) entfällt die Voraussetzung, im sechsten (fünf
@@ -370,10 +375,10 @@ def rueckwirkungMoeglich (antragsjahr jahr : Nat) : Bool :=
   decide (2001 ≤ jahr) && decide (jahr ≤ antragsjahr) && decide (antragsjahr ≤ jahr + 4)
 
 /-- § 19 Abs 1, beide Seiten: Ein Antrag im Jahr 2026 wirkt für 2022 (das vierte vorangegangene Jahr) noch, für 2021 nicht;
-    Jahre nach dem Antragsjahr sind keine Vergangenheit. Wegen Satz 2 wirkt ein Antrag im Jahr 2004 für 2001, nicht für 2000. -/
+    für das Antragsjahr 2026 selbst gilt er noch, Jahre danach sind keine Vergangenheit. Wegen Satz 2 wirkt ein Antrag im Jahr 2004 für 2001, nicht für 2000. -/
 theorem rueckwirkung_grenzen :
     rueckwirkungMoeglich 2026 2022 = true ∧ rueckwirkungMoeglich 2026 2021 = false ∧
-    rueckwirkungMoeglich 2026 2027 = false ∧ rueckwirkungMoeglich 2004 2001 = true ∧
+    rueckwirkungMoeglich 2026 2026 = true ∧ rueckwirkungMoeglich 2026 2027 = false ∧ rueckwirkungMoeglich 2004 2001 = true ∧
     rueckwirkungMoeglich 2004 2000 = false := by
   decide
 
@@ -383,18 +388,22 @@ theorem rueckwirkung_grenzen :
 def antragFristgerecht (feststellung antrag : Datum) : Bool :=
   Datum.le antrag (Datum.plusMonate feststellung 6)
 
-/-- § 19 Abs 2 Satz 2 bis 4: Für Zeiträume, für die die Pflichtversicherung nachträglich festgestellt wurde, besteht der Anspruch
-    nur bei fristgerechtem Antrag und wenn die Annahme des Nichtbestehens nicht auf einer Meldepflichtverletzung oder
-    unwahren oder unvollständigen Angaben beruht (`verletzt`: Tatsache aus dem Verfahren). -/
-def rueckwirkungAbs2 (feststellung antrag : Datum) (verletzt : Bool) : Bool :=
-  antragFristgerecht feststellung antrag && !verletzt
+/-- § 19 Abs 2 Satz 2 bis 4: Für das Kalenderjahr `jahr`, in dem die Pflichtversicherung nachträglich festgestellt wurde, besteht
+    der Anspruch nur bei fristgerechtem Antrag, wenn die Annahme des Nichtbestehens nicht auf einer Meldepflichtverletzung
+    oder unwahren oder unvollständigen Angaben beruht (`verletzt`: Tatsache aus dem Verfahren) und, nach Satz 4 mit Abs 1
+    letzter Satz, nicht für Zeiträume vor dem 1. Jänner 2001. -/
+def rueckwirkungAbs2 (jahr : Nat) (feststellung antrag : Datum) (verletzt : Bool) : Bool :=
+  decide (2001 ≤ jahr) && antragFristgerecht feststellung antrag && !verletzt
 
 /-- § 19 Abs 2, beide Seiten: Rechtskräftige Feststellung am 15. März 2026: Antrag am 15. September 2026 noch fristgerecht,
-    am 16. September 2026 nicht; eine Meldepflichtverletzung nimmt auch dem fristgerechten Antrag den Anspruch. -/
+    am 16. September 2026 nicht; eine Meldepflichtverletzung nimmt auch dem fristgerechten Antrag den Anspruch; für das
+    Jahr 2000 besteht er unabhängig davon nicht (Satz 4), für 2001 schon. -/
 theorem rueckwirkung_abs2_beispiel :
-    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
-    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ false = false ∧
-    rueckwirkungAbs2 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ true = false := by
+    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
+    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ false = false ∧
+    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ true = false ∧
+    rueckwirkungAbs2 2001 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
+    rueckwirkungAbs2 2000 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = false := by
   decide
 
 end AustrianLawLean.KSVFG.Anspruch
