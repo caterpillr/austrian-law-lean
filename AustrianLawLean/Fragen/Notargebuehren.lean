@@ -71,7 +71,9 @@ open GKTG.Tarif GKTG.Amtshandlungen in
     Summe auf den Cent (**Lesart**: das Gesetz nennt keine Rundung der Bemessungsgrundlage). -/
 theorem frage_viertel_summe :
     bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ ≤ 7000 ∧
-    gebuehr13 .vo2023 (bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 1710 := by decide
+    bemessungViertelcent ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ = 27998 ∧
+    gebuehr13 .vo2023 (bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 1710 ∧
+    gebuehr13 .vo2023 7001 = 2570 := by decide
 
 open GKTG.Tarif in
 /-- **Frage:** Kann die tarifmäßige Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG (Beträge seit

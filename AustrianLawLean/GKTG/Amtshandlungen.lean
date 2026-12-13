@@ -135,7 +135,7 @@ Zitate:
   Mehrere Unternehmen werden **exakt summiert und erst die Summe aufgerundet** (**Lesart**, `bemessungsgrundlage_vergleich`: gegen jede
   Stufengrenze in ganzen Cent entscheidet die Summe wie der exakte Wert): 35,01 Euro Aktiven und zwei Unternehmen mit je 69,97 Euro Wert
   und gleich hohen Schulden ergeben genau 69,995 Euro, also Z 1, nicht Z 2 (`bemessung_summe_beispiel`); aufgerundet je Unternehmen
-  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige). Außer diesem Unternehmensabzug bringt nur § 6
+  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige, und `bemessungsgrundlage_einzeln_abstand`: höchstens drei Viertel Cent je Unternehmen mehr). Außer diesem Unternehmensabzug bringt nur § 6
   Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
@@ -237,8 +237,8 @@ def bemessungViertelcent (v : Verlassenschaft) : Nat :=
     summiert und erst die Summe auf den Cent aufgerundet** (**Lesart**: das Gesetz nennt für die Bemessungsgrundlage keine
     Rundung, § 11 rundet nur Gebühren; aufgerundet, damit sie nie unter dem wahren Wert liegt). Da alle Stufengrenzen des
     Tarifs ganze Cent sind, entscheidet die aufgerundete Summe jeden Vergleich mit einer Grenze wie die exakte
-    (`bemessungsgrundlage_vergleich`). Früher rundete das Modell jedes Unternehmen einzeln auf und konnte so bis zu einem Cent
-    je Unternehmen über dem wahren Wert liegen (`bemessungsgrundlage_hoechstens_einzeln`). -/
+    (`bemessungsgrundlage_vergleich`). Früher rundete das Modell jedes Unternehmen einzeln auf und konnte so um bis zu
+    drei Viertel Cent je Unternehmen über dem wahren Wert liegen (`bemessungsgrundlage_einzeln_abstand`). -/
 def bemessungsgrundlage (v : Verlassenschaft) : Nat :=
   (bemessungViertelcent v + 3) / 4
 
@@ -291,8 +291,8 @@ private theorem summe_aufgerundet (l : List Nat) : (l.sum + 3) / 4 ≤ (l.map (f
 
 /-- **Das frühere Verfahren (jedes Unternehmen einzeln aufgerundet, dann summiert) liegt nie unter dem jetzigen:** Die
     Bemessungsgrundlage ist höchstens die Summe aus den übrigen Aktiven und den einzeln aufgerundeten Werten der Unternehmen,
-    für jede Verlassenschaft. Der Unterschied ist ein Rundungseffekt von weniger als einem Cent je Unternehmen, kann aber über
-    eine Stufengrenze entscheiden (`bemessung_summe_beispiel`). -/
+    für jede Verlassenschaft. Der Unterschied ist ein Rundungseffekt (höchstens drei Viertel Cent je Unternehmen,
+    `bemessungsgrundlage_einzeln_abstand`), kann aber über eine Stufengrenze entscheiden (`bemessung_summe_beispiel`). -/
 theorem bemessungsgrundlage_hoechstens_einzeln (v : Verlassenschaft) :
     bemessungsgrundlage v ≤ v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum := by
   have h : ∀ u : Unternehmen, (unternehmenswertViertelcent u.wert u.schulden + 3) / 4 = unternehmenswert u.wert u.schulden := by
@@ -302,6 +302,29 @@ theorem bemessungsgrundlage_hoechstens_einzeln (v : Verlassenschaft) :
     rw [List.map_map]; exact List.map_congr_left (fun u _ => (h u).symm)
   rw [hm]
   have := summe_aufgerundet (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden))
+  unfold bemessungsgrundlage bemessungViertelcent
+  omega
+
+private theorem summe_abstand (l : List Nat) :
+    4 * (l.map (fun x => (x + 3) / 4)).sum ≤ l.sum + 3 * l.length := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp only [List.map_cons, List.sum_cons, List.length_cons]; omega
+
+/-- **Der Abstand ist klein:** Das frühere Verfahren (jedes Unternehmen einzeln aufgerundet) liegt höchstens um drei Viertel
+    Cent je Unternehmen über der jetzigen Bemessungsgrundlage: viermal der Unterschied ist höchstens `3 * Zahl der
+    Unternehmen`, für jede Verlassenschaft. (Bei keinem Unternehmen gibt es keinen Unterschied.) -/
+theorem bemessungsgrundlage_einzeln_abstand (v : Verlassenschaft) :
+    4 * (v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum) ≤
+      4 * bemessungsgrundlage v + 3 * v.unternehmen.length := by
+  have h : ∀ u : Unternehmen, (unternehmenswertViertelcent u.wert u.schulden + 3) / 4 = unternehmenswert u.wert u.schulden := by
+    intro u; unfold unternehmenswertViertelcent unternehmenswert; omega
+  have hm : v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden) =
+      (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden)).map (fun x => (x + 3) / 4) := by
+    rw [List.map_map]; exact List.map_congr_left (fun u _ => (h u).symm)
+  rw [hm]
+  have := summe_abstand (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden))
+  rw [List.length_map] at this
   unfold bemessungsgrundlage bemessungViertelcent
   omega
 
