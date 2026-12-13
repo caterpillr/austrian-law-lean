@@ -4,7 +4,7 @@ import AustrianLawLean.PrivSchG.Oeffentlichkeitsrecht
 import AustrianLawLean.PrivSchG.Novelle2027
 
 /-!
-# Fall 2.22: Eine Elterninitiative gründet eine Privatschule (fiktiver Fall)
+# Fall: Eine Elterninitiative gründet eine Privatschule (fiktiver Fall)
 
 ## Sachverhalt
 
@@ -29,19 +29,20 @@ Der Fall führt durch die Module `PrivSchG/Schulerhalter.lean`, `PrivSchG/Errich
   berechtigt, wenn „sittlich verlässlich“ und „keine nachteiligen Auswirkungen“ bejaht sind (`fall_verein_schulerhalter`); mit
   offenen Wertungen bleibt die Antwort offen (`fall_verein_offen`).
 * **Leiterin:** Mit B 2 genügt das Deutsch an einer Schule mit gesetzlich geregelter Schulartbezeichnung nicht, an der
-  Statutschule des Vereins entfällt die Sprachpflicht nach § 5 Abs 1 letzter Satz (Lesart (1) der Datei `Schulerhalter.lean`;
-  `fall_leiterin`). Als Lehrerin an derselben Schule bräuchte sie nach dem Wortlaut des Abs 4 lit c den Nachweis oder eine Nachsicht.
-* **Anzeige und Eröffnung:** Die Anzeige vom 15. März 2026 liegt vor der Drei-Monats-Grenze (15. Juni) für eine Eröffnung am
-  14. September 2026; die Untersagungsfrist endete am 15. Mai, am 16. Mai ist die Eröffnung möglich (`fall_anzeige`).
+  Statutschule des Vereins, die keine gesetzlich geregelte Schulartbezeichnung führt, entfällt die Sprachpflicht nach § 5 Abs 1
+  letzter Satz (erste Alternative; `fall_leiterin`). Als Lehrerin an derselben Schule bräuchte sie nach dem Wortlaut des Abs 4 lit c den Nachweis oder eine Nachsicht.
+* **Anzeige und Eröffnung:** Die Anzeige vom 15. März 2026 ist für eine beabsichtigte Eröffnung am 14. September 2026 rechtzeitig
+  (die Grenze der Anzeigefrist liegt bei einer beabsichtigten Eröffnung am 15. Juni); die Untersagungsfrist endete am 15. Mai, ab
+  16. Mai ist die Eröffnung nach dem Wortlaut des § 7 Abs 2 Satz 2 möglich (Lesart (4) der Datei `Errichtung.lean`; `fall_anzeige`).
 * **Öffentlichkeitsrecht:** Solange die Schule nicht lehrplanmäßig voll ausgebaut ist, gilt es höchstens für ein Schuljahr (§ 15
   Satz 1; `fall_dauer`). Als Statutschule müssen für die Verleihung alle Voraussetzungen des § 14 Abs 2 bejaht sein (`fall_verleihung`).
-* **Novelle:** Eine Anzeige am 1. März 2027 für den 1. Juli 2027 genügte der Dreimonatsfrist, nicht der neuen Sechsmonatsfrist; eine
+* **Novelle (am 13. 12. 2026 noch nicht in Kraft):** Eine Anzeige am 1. März 2027 für den 1. Juli 2027 genügte der Dreimonatsfrist, nicht der neuen Sechsmonatsfrist; eine
   bestehende Schule ohne Schulartbezeichnung und Statut muss bis 1. September 2027 den Antrag stellen (`fall_novelle`).
 
 ## Verwendete Normen
 
-§§ 2a, 4, 5, 7, 8, 14, 15, 16 PrivSchG (Fassung bis 31. 12. 2026), § 3 Abs 3, § 15, § 16, § 27b, § 29 Abs 16 PrivSchG in der Fassung
-BGBl. I Nr. 31/2026.
+§§ 2a, 4, 5, 7, 14, 15 PrivSchG (Fassung bis 31. 12. 2026), § 3 Abs 3 und § 27b Abs 3 PrivSchG in der Fassung BGBl. I Nr. 31/2026
+(ab 1. 1. 2027, am 13. 12. 2026 noch nicht in Kraft).
 
 ## Nicht modelliert
 
@@ -61,12 +62,12 @@ def verein : Schulerhalter := Schulerhalter.mk' .inlaendischeJP false true true 
 /-- Die Leiterin: Staatsbürgerin, B 2, Wertungen im Beispiel bejaht. -/
 def leiterin : Person := ⟨true, false, false, .b2, false, false, false, .ja, .ja, .ja⟩
 
-/-- Die Schule des Vereins: ohne gesetzlich geregelte Schulartbezeichnung (Statutschule), mit Schulpflicht erfüllbar und dem Ziel von Zeugnis und
-    Berechtigungen nach dem Statut (angenommen). -/
-def statutSchule : Schule := ⟨false, true, true, true⟩
+/-- Die Schule des Vereins: ohne gesetzlich geregelte Schulartbezeichnung (Statutschule), mit erfüllbarer Schulpflicht und deutscher
+    Unterrichtssprache (angenommen). -/
+def statutSchule : Schule := ⟨false, true, false⟩
 
 /-- Zum Vergleich: eine Schule mit gesetzlich geregelter Schulartbezeichnung. -/
-def regelschule : Schule := ⟨true, true, true, true⟩
+def regelschule : Schule := ⟨true, true, false⟩
 
 /-- Der Verein ist als Schulerhalter berechtigt (bei bejahten Wertungen). -/
 theorem fall_verein_schulerhalter : berechtigung verein = some .ja := by decide
