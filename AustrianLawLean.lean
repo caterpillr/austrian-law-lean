@@ -1468,3 +1468,5 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
+import AustrianLawLean.LandesAbg.DienstgeberabgabeAllaussagen
