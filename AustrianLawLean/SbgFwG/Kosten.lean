@@ -31,8 +31,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 * **Dreißig Kilometer unentgeltlich (`pflicht_30_km_grenzen`):** Im Land Salzburg ist die Hilfe über Anforderung bis 30 Kilometer von der Gemeindegrenze unentgeltlich; darüber nur auf Ersuchen bei größerer Ausdehnung oder
   Gefährlichkeit, gegen Ersatz der Kosten durch die anfordernde Gemeinde (`kostentraeger_grenze`). Im Vergleich: Tirol zieht die Grundgrenze bei 20 Kilometern und lässt die Landesregierung bis 30 vergrößern
   (`TirLFG.Kosten.reichweiteKm`); Burgenland, Wien: siehe die Fälle der Familie.
-* **Der Tarif ist die Untergrenze des Ersatzes (`ersatz_zulaessig_grenzen`, `unter_tarif_nie`):** Wer den Einsatz verschuldet hat, kann zumindest den Tarifsatz fordern; ein höherer Satz setzt einen Beschluss der
-  Gemeindevertretung voraus. Das ist eine **Lesart** von „zumindest“ als Untergrenze des zulässigen Ersatzes.
+* **Der Tarif ist die Untergrenze des Ersatzes (`ersatz_zulaessig_grenzen`, `unter_tarif_nie`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten zumindest nach dem Tarif verlangt werden (die Gemeinde oder Feuerwehr fordert); ein höherer Satz setzt einen
+  Beschluss der Gemeindevertretung voraus. Das ist eine **Lesart** von „zumindest“ als Untergrenze des zulässigen Ersatzes.
 * **Verdienstentgang (`verdienstentgang_beispiele`):** Anspruch auf Antrag für Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes, für die Betriebsfeuerwehr nur außerhalb des Betriebes. Anders als in Tirol (Brand und
   Katastrophe) nennt Salzburg nur „den Fall des Einsatzes“.
 
