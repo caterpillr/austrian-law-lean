@@ -63,6 +63,16 @@ theorem frage_kleine_verlassenschaft :
     AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 480000 false false false = true ∧
     gebuehrUnterbleiben .vo2023 false 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 false 480000 false = 19200 := by decide
 
+open GKTG.Tarif GKTG.Amtshandlungen in
+/-- **Frage:** Zur Verlassenschaft gehören 35,01 Euro auf dem Konto und zwei Gesellschaftsanteile, jeder 69,97 Euro wert, mit
+    Schulden in gleicher Höhe. Liegt die Bemessungsgrundlage über 70 Euro, sodass die Gebühr nach § 13 Abs 1 Z 2 statt Z 1
+    gilt? **Antwort:** Nein. Nach § 3 Abs 1 Satz 3 GKTG zählt jeder Anteil mit einem Viertel seines Werts, zusammen mit dem Konto
+    genau 69,995 Euro; das ist nicht über 70 Euro, also Z 1 (seit 2023: 17,10 Euro statt 25,70 Euro). Das Modell rundet erst die
+    Summe auf den Cent (**Lesart**: das Gesetz nennt keine Rundung der Bemessungsgrundlage). -/
+theorem frage_viertel_summe :
+    bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ ≤ 7000 ∧
+    gebuehr13 .vo2023 (bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 1710 := by decide
+
 open GKTG.Tarif in
 /-- **Frage:** Kann die tarifmäßige Gebühr für das ganze Verlassenschaftsverfahren nach § 13 Abs 1 GKTG (Beträge seit
     1. 5. 2023) je über 30 275,20 Euro steigen, wie groß das Vermögen auch ist? **Antwort:** Nein, höchstens 30 275,20 Euro,

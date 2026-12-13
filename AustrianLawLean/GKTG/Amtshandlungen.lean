@@ -131,7 +131,11 @@ Zitate:
   Abzug von Schulden (§ 3 Abs 1 Satz 2). Eine Verlassenschaft mit 20 000 Euro Aktiven und 50 000 Euro Schulden kostet so viel
   wie eine schuldenfreie mit 20 000 Euro (seit 2023: 1 394,30 Euro nach § 13 Abs 1). Nur für Unternehmen werden die zugehörigen
   Schulden abgezogen, aber nie unter ein Viertel des Werts (`unternehmen_viertel`, aufgerundet auf den Cent;
-  an der Schwelle 70 Euro entscheidet der Bruchteil: 280,01 Euro Wert und 280 Euro Schulden zählen mit 70,01 Euro, `unternehmen_grenze`). Außer diesem Unternehmensabzug bringt nur § 6
+  an der Schwelle 70 Euro entscheidet der Bruchteil: 280,01 Euro Wert und 280 Euro Schulden zählen mit 70,01 Euro, `unternehmen_grenze`).
+  Mehrere Unternehmen werden **exakt summiert und erst die Summe aufgerundet** (**Lesart**, `bemessungsgrundlage_vergleich`: gegen jede
+  Stufengrenze in ganzen Cent entscheidet die Summe wie der exakte Wert): 35,01 Euro Aktiven und zwei Unternehmen mit je 69,97 Euro Wert
+  und gleich hohen Schulden ergeben genau 69,995 Euro, also Z 1, nicht Z 2 (`bemessung_summe_beispiel`); aufgerundet je Unternehmen
+  läge die Grundlage bei 70,01 Euro (`bemessungsgrundlage_hoechstens_einzeln`: nie niedriger als die jetzige). Außer diesem Unternehmensabzug bringt nur § 6
   Entlastung (besondere Härte, höchstens auf die Hälfte; Wertung, im Modell offen). Dass Schulden nicht mindern, ist der Wortlaut
   von § 3 Abs 1 Satz 2, abgebildet in der Definition; `schulden_mindern_nicht` ist kein Rechenergebnis.
 * **Ein Teilakt nach §§ 17, 18 oder 22 allein kostet nie mehr als das ganze Verfahren** (`teilakt_nie_teurer_als_verfahren`):
@@ -193,7 +197,8 @@ open Grundlagen.Wertung
     mindestens aber ein Viertel des Wertes ohne Abzug. Das Viertel ist auf ganze Cent aufgerundet, damit die Bemessung nie unter ein Viertel
     fällt (`(wert + 3) / 4`). Bei einem börsenotierten Anteil ist der Wert der Verkehrswert (Satz 4); dass auch dort die
     darauf bezüglichen anteiligen Schulden mit der Untergrenze eines Viertels abgezogen werden, ist eine **Lesart** (Satz 4
-    regelt nur den Wert). -/
+    regelt nur den Wert). Für **ein** Unternehmen allein ist das der Wert der Bemessungsgrundlage; mehrere Unternehmen werden nicht
+    einzeln aufgerundet, sondern vor dem Aufrunden summiert (`bemessungsgrundlage`, `unternehmenswert_einzeln`). -/
 def unternehmenswert (wert schulden : Nat) : Nat := max (wert - schulden) ((wert + 3) / 4)
 
 /-- Ein Unternehmen oder Gesellschaftsanteil in der Verlassenschaft (Cent). -/
@@ -203,6 +208,11 @@ structure Unternehmen where
   /-- Die darauf bezüglichen Schulden. -/
   schulden : Nat
   deriving Repr
+
+/-- Der Wert eines Unternehmens nach § 3 Abs 1 Satz 3 GKTG **ohne Rundung**, in Viertelcent (der Wert in Cent mal vier):
+    der Wert nach Abzug der Schulden, mindestens ein Viertel des Werts ohne Abzug. Das Viertel des Werts in Cent ist dann
+    der Wert selbst; so bleibt die Summe mehrerer Unternehmen exakt. -/
+def unternehmenswertViertelcent (wert schulden : Nat) : Nat := max (4 * (wert - schulden)) wert
 
 /-- Die Verlassenschaft, wie sie der Bemessung zugrunde liegt (Cent). -/
 structure Verlassenschaft where
@@ -215,12 +225,22 @@ structure Verlassenschaft where
   schulden : Nat
   deriving Repr
 
-/-- § 3 Abs 1 GKTG: die Bemessungsgrundlage. Die Schulden der Verlassenschaft werden nicht abgezogen, die eines Unternehmens
-    oder Anteils schon, aber höchstens bis auf ein Viertel seines Werts. Gehören zur Verlassenschaft neben anderem Vermögen
-    Unternehmen, rechnet das Modell jedes Unternehmen für sich nach Satz 3 und zählt die übrigen Aktiven ohne Abzug dazu
-    (**Lesart**: Satz 3 spricht von einer Amtshandlung, die „ein Unternehmen“ betrifft). -/
+/-- Die Bemessungsgrundlage in Viertelcent, **ohne Rundung**: die übrigen Aktiven (mal vier) und die Werte der Unternehmen
+    nach Satz 3 (`unternehmenswertViertelcent`), alles exakt summiert. -/
+def bemessungViertelcent (v : Verlassenschaft) : Nat :=
+  4 * v.aktiven + (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden)).sum
+
+/-- § 3 Abs 1 GKTG: die Bemessungsgrundlage in Cent. Die Schulden der Verlassenschaft werden nicht abgezogen, die eines
+    Unternehmens oder Anteils schon, aber höchstens bis auf ein Viertel seines Werts. Gehören zur Verlassenschaft neben anderem
+    Vermögen Unternehmen, rechnet das Modell jedes Unternehmen für sich nach Satz 3 und zählt die übrigen Aktiven ohne Abzug
+    dazu (**Lesart**: Satz 3 spricht von einer Amtshandlung, die „ein Unternehmen“ betrifft). Die Viertel werden **exakt
+    summiert und erst die Summe auf den Cent aufgerundet** (**Lesart**: das Gesetz nennt für die Bemessungsgrundlage keine
+    Rundung, § 11 rundet nur Gebühren; aufgerundet, damit sie nie unter dem wahren Wert liegt). Da alle Stufengrenzen des
+    Tarifs ganze Cent sind, entscheidet die aufgerundete Summe jeden Vergleich mit einer Grenze wie die exakte
+    (`bemessungsgrundlage_vergleich`). Früher rundete das Modell jedes Unternehmen einzeln auf und konnte so bis zu einem Cent
+    je Unternehmen über dem wahren Wert liegen (`bemessungsgrundlage_hoechstens_einzeln`). -/
 def bemessungsgrundlage (v : Verlassenschaft) : Nat :=
-  v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum
+  (bemessungViertelcent v + 3) / 4
 
 /-- § 167 Abs 2 AußStrG: Wert einer Liegenschaft im Inventar, in der Regel der dreifache Einheitswert; auf Antrag einer
     Partei oder im Interesse einer schutzberechtigten Person der Wert nach dem Liegenschaftsbewertungsgesetz (Eingabe). -/
@@ -246,6 +266,55 @@ theorem unternehmen_viertel (w s : Nat) : w ≤ 4 * unternehmenswert w s ∧ unt
 theorem unternehmen_grenze :
     unternehmenswert 10000000 7500000 = 2500000 ∧ unternehmenswert 10000000 7500001 = 2500000 ∧
     unternehmenswert 10000000 7499999 = 2500001 ∧ unternehmenswert 28001 28000 = 7001 := by decide
+
+/-- **Aufrundung der Summe statt jedes Postens:** Die aufgerundete Bemessungsgrundlage liegt höchstens einen Cent über dem
+    exakten Wert (`bemessungViertelcent` in Viertelcent) und nie darunter, und sie ist genau dann höchstens *n* Cent, wenn der
+    exakte Wert es ist. Für alle Verlassenschaften und alle ganzen Cent *n*; also wirkt die Rundung auf keiner Stufengrenze
+    des Tarifs (alle Grenzen sind ganze Cent). -/
+theorem bemessungsgrundlage_vergleich (v : Verlassenschaft) (n : Nat) :
+    (bemessungViertelcent v ≤ 4 * bemessungsgrundlage v ∧ 4 * bemessungsgrundlage v < bemessungViertelcent v + 4) ∧
+    (bemessungsgrundlage v ≤ n ↔ bemessungViertelcent v ≤ 4 * n) := by
+  unfold bemessungsgrundlage; omega
+
+/-- Für **ein** Unternehmen ohne weitere Aktiven ist die Bemessungsgrundlage der aufgerundete Wert nach Satz 3
+    (`unternehmenswert`), für alle Werte und Schulden. -/
+theorem unternehmenswert_einzeln (w s sch : Nat) :
+    bemessungsgrundlage ⟨0, [⟨w, s⟩], sch⟩ = unternehmenswert w s := by
+  unfold bemessungsgrundlage bemessungViertelcent unternehmenswertViertelcent unternehmenswert
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  omega
+
+private theorem summe_aufgerundet (l : List Nat) : (l.sum + 3) / 4 ≤ (l.map (fun x => (x + 3) / 4)).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih => simp only [List.map_cons, List.sum_cons]; omega
+
+/-- **Das frühere Verfahren (jedes Unternehmen einzeln aufgerundet, dann summiert) liegt nie unter dem jetzigen:** Die
+    Bemessungsgrundlage ist höchstens die Summe aus den übrigen Aktiven und den einzeln aufgerundeten Werten der Unternehmen,
+    für jede Verlassenschaft. Der Unterschied ist ein Rundungseffekt von weniger als einem Cent je Unternehmen, kann aber über
+    eine Stufengrenze entscheiden (`bemessung_summe_beispiel`). -/
+theorem bemessungsgrundlage_hoechstens_einzeln (v : Verlassenschaft) :
+    bemessungsgrundlage v ≤ v.aktiven + (v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden)).sum := by
+  have h : ∀ u : Unternehmen, (unternehmenswertViertelcent u.wert u.schulden + 3) / 4 = unternehmenswert u.wert u.schulden := by
+    intro u; unfold unternehmenswertViertelcent unternehmenswert; omega
+  have hm : v.unternehmen.map (fun u => unternehmenswert u.wert u.schulden) =
+      (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden)).map (fun x => (x + 3) / 4) := by
+    rw [List.map_map]; exact List.map_congr_left (fun u _ => (h u).symm)
+  rw [hm]
+  have := summe_aufgerundet (v.unternehmen.map (fun u => unternehmenswertViertelcent u.wert u.schulden))
+  unfold bemessungsgrundlage bemessungViertelcent
+  omega
+
+/-- **Gegenbeispiel zur Einzelrundung (Anwendung von § 3 Abs 1 Satz 3, § 13 Abs 1 Z 1 und 2):** 35,01 Euro übrige Aktiven und
+    zwei Unternehmen mit je 69,97 Euro Wert, deren Schulden den Wert erreichen (das Viertel greift). Je Unternehmen ein Viertel
+    von 69,97 Euro ist 17,4925 Euro; zusammen mit den Aktiven sind es genau 69,995 Euro, also nicht über 70 Euro, und die
+    Bemessungsgrundlage ist aufgerundet 70,00 Euro: Z 1 (seit 2023: 17,10 Euro). Rundete man jedes Unternehmen einzeln auf
+    (17,50 Euro), kämen 70,01 Euro heraus und Z 2 (25,70 Euro). -/
+theorem bemessung_summe_beispiel :
+    bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩ = 7000 ∧
+    gebuehr13 .vo2023 (bemessungsgrundlage ⟨3501, [⟨6997, 6997⟩, ⟨6997, 6997⟩], 0⟩) = 1710 ∧
+    3501 + unternehmenswert 6997 6997 + unternehmenswert 6997 6997 = 7001 ∧
+    gebuehr13 .vo2023 7001 = 2570 := by decide
 
 /-- **Überschuldet (Anwendung von § 3 Abs 1):** 20 000 Euro Aktiven, 50 000 Euro Schulden: Bemessungsgrundlage 20 000 Euro,
     Gebühr nach § 13 Abs 1 seit 2023 1 394,30 Euro, genau so viel wie ohne Schulden. -/
