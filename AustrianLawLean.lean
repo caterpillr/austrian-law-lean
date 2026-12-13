@@ -1459,3 +1459,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.BRPG.Pruefung
+import AustrianLawLean.BRPG.Zugang
+import AustrianLawLean.Faelle.Berufsreifepruefung
+import AustrianLawLean.Fragen.Berufsreifepruefung

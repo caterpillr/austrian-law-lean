@@ -51410,6 +51410,91 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40275529",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean",
+        "AustrianLawLean/Faelle/Berufsreifepruefung.lean"
+      ],
+      "notiz": "Abs 1 Z 1 bis 15 und Satz 1 modelliert; Abs 2 und 3 nicht"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40192069",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40192070",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean",
+        "AustrianLawLean/Faelle/Berufsreifepruefung.lean"
+      ],
+      "notiz": "nur Abs 3 und 3a modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40197022",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Faelle/Berufsreifepruefung.lean"
+      ],
+      "notiz": "nur Abs 1a modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40192072",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
+      ],
+      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "8b",
+      "dokumentnummer": "NOR40275531",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1, 2, 2a und 4 modelliert"
+    },
+    {
+      "kurz": "BRPG",
+      "gesetzesnummer": "10010064",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40192074",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/Faelle/Berufsreifepruefung.lean"
+      ],
+      "notiz": "Gesamtbeurteilung"
     }
   ],
   "judikatur": [
@@ -63125,6 +63210,31 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG",
+      "gericht": "Bvwg",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean",
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §3",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BRPG §4",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/BRPG/Zugang.lean"
       ]
     }
   ],
