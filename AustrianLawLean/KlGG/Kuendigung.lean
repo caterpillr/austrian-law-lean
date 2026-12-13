@@ -81,21 +81,25 @@ Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Geles
   `rueckstandsfrist_beispiele`).
 * **Zahlung heilt nur, wenn die Zahlung der einzige Grund ist** (`aufzuheben_nur_bei_einzigem_grund`), und ein offenes grobes
   Verschulden macht das Ergebnis offen (`aufzuheben_offen_bei_offenem_verschulden`).
-* **Entschädigung Zug um Zug nur bei vier der sechs Gründe** (`entschaedigung_nicht_bei_verschulden`): Bei Zahlungsverzug
+* **Entschädigung Zug um Zug nur bei vier der sechs Gründe** (`entschaedigung_nicht_bei_verschulden`, für alle sechs Gründe bewiesen): Bei Zahlungsverzug
   (lit d) und Nichtunterverpachtung (lit e) gibt es sie nicht.
 * **Verhalten verfristet nach einem halben Jahr, aber nur bei lit b und c** (`verfristung_nur_b_und_c`).
 * **Rangfolge beim Eintritt nach dem Tod** (`ehegatte_und_kinder_verdraengen_andere`): Ist ein Ehegatte oder ein Kind unter
-  den Bewerbern, kommt kein anderer in Betracht.
+  den Bewerbern, kommt nur ein Ehegatte, Kind oder (Lesart) Wahlkind in Betracht; der Vorrang gilt nur, wenn keine Einigung zustande kommt
+  (nicht modelliert).
 
 ## Nicht modelliert
 
 * Die Wertungen in den Kündigungsgründen (dringender Eigenbedarf, wichtiger Grund, unverhältnismäßiger Nachteil, grobes
   Verschulden, angemessenes Ersatzgrundstück): Sie sind Parameter des Aufrufers, wo sie vorkommen (nur `grobesVerschulden`).
-* Gerichtliche Kündigung (§ 7 Abs 1), Teilkündigung (§ 6 Abs 5, § 7 Abs 3), Verlängerung nach § 569 ZPO (§ 6 Abs 6),
+* Gerichtliche Kündigung (§ 7 Abs 1; nach § 12 Abs 5 auch bei Unterpachtverträgen: eine Kündigung durch bloßen Brief genügt nicht, das Modell prüft nur Termin und Frist), Kündigung durch den Unterpächter selbst,
+  die ausdrücklichen Voraussetzungen „nach Eintritt der Fälligkeit“ und „mittels eingeschriebenen Briefes“ der Mahnung (Zugang oder Absendung; Fristbeginn ab Mahnung ist eine Lesart, nach der Fälligkeit zu rechnen wäre eine andere), Teilkündigung (§ 6 Abs 5, § 7 Abs 3), Verlängerung nach § 569 ZPO (§ 6 Abs 6),
   Kündigungsgründe des Einzelpächters (§ 18), Entschädigung der Höhe nach (§ 9), Gleichstellung des Verhaltens besuchender Personen (§ 12 Abs 3).
 * § 15: die Anerkennung durch den Generalpächter „längstens binnen einem weiteren Monat“ (Beginn der Frist nach dem Wortlaut
   nicht eindeutig), die Fortsetzung durch Ehegatten oder Lebensgefährten allein (Abs 1a), die Eigenschaft als „Kinder“ bei
-  Wahlkindern (Lesart: Wahlkinder gehören nicht zu den „Kindern“ des Vorzugs, sondern zu den übrigen Eintrittsberechtigten),
+  Wahlkindern (Lesart: Wahlkinder werden beim Vorzug den „Kindern“ gleichgestellt; der Wortlaut nennt sie in Satz 1 gesondert, ohne Entscheidung im RIS gefunden),
+  die Einigung der Bewerber (Satz 3: der Vorrang gilt nur, „falls [...] eine Einigung [...] nicht zustande gekommen ist“), die Unterscheidung beim
+  Rang unter den „übrigen“ Eintrittsberechtigten (Lesart: Bewirtschaftung ordnet nur diese; Ehegatte und Kind stehen ohne Rücksicht darauf vorn),
   Eisenbahngrundstücke (Abs 4).
 * § 17: Unternehmer als Verpächter an Betriebsangehörige im Einzelnen; Beginn und Ende des Dienstverhältnisses ist Eingabe.
 
@@ -172,21 +176,24 @@ theorem generalpacht_grenzen :
     generalpachtKuendigungZulaessig false ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ = false ∧
     generalpachtKuendigungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 3, 31⟩ = true ∧
     generalpachtKuendigungZulaessig true ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = false ∧
-    generalpachtKuendigungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ = true := by
+    generalpachtKuendigungZulaessig true ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ = true ∧
+    generalpachtKuendigungZulaessig true ⟨2027, 3, 31⟩ ⟨2027, 6, 30⟩ = true ∧
+    generalpachtKuendigungZulaessig true ⟨2027, 4, 1⟩ ⟨2027, 6, 30⟩ = false := by
   decide
 
-/-- Der früheste zulässige Unterpacht-Termin für einen Zugang am Tag `zugang`: der erste 31. März oder 30. November, an dem
-    die dreimonatige Frist (Lesart wie `fristGewahrt`) abgelaufen ist. -/
-def fruehesterUnterpachtTermin (zugang : Datum) : Datum :=
+/-- Der erste 31. März oder 30. November, an dem die dreimonatige Frist (Lesart wie `fristGewahrt`) bei Zugang am Tag
+    `zugang` abgelaufen ist (§ 12 Abs 1). Definition; bewiesen ist nur die Zulässigkeit (`termin_nach_frist_zulaessig`), nicht,
+    dass kein früherer Termin zulässig wäre. -/
+def terminNachFrist (zugang : Datum) : Datum :=
   let e := Datum.plusMonate zugang 3
   if Datum.le e ⟨e.jahr, 3, 31⟩ then ⟨e.jahr, 3, 31⟩
   else if Datum.le e ⟨e.jahr, 11, 30⟩ then ⟨e.jahr, 11, 30⟩
   else ⟨e.jahr + 1, 3, 31⟩
 
-/-- Der früheste Termin ist ein zulässiger Unterpacht-Termin (§ 12 Abs 1). -/
-theorem fruehester_termin_zulaessig (zugang : Datum) :
-    unterpachtKuendigungZulaessig zugang (fruehesterUnterpachtTermin zugang) = true := by
-  unfold fruehesterUnterpachtTermin unterpachtKuendigungZulaessig istUnterpachtTermin fristGewahrt
+/-- Dieser Termin ist ein zulässiger Unterpacht-Termin (§ 12 Abs 1). -/
+theorem termin_nach_frist_zulaessig (zugang : Datum) :
+    unterpachtKuendigungZulaessig zugang (terminNachFrist zugang) = true := by
+  unfold terminNachFrist unterpachtKuendigungZulaessig istUnterpachtTermin fristGewahrt
   generalize Datum.plusMonate zugang 3 = e
   by_cases h1 : Datum.le e ⟨e.jahr, 3, 31⟩ = true
   · simp [h1]
@@ -197,13 +204,13 @@ theorem fruehester_termin_zulaessig (zugang : Datum) :
       simp only [h1', h2', Bool.false_eq_true, ↓reduceIte]
       simp [Datum.le]
 
-/-- Beispiele: Zugang am 15. Jänner 2027 → frühester Termin 30. November 2027; am 31. Dezember 2026 → 31. März 2027; am
+/-- Beispiele: Zugang am 15. Jänner 2027 → Termin 30. November 2027; am 31. Dezember 2026 → 31. März 2027; am
     1. Jänner 2027 → 30. November 2027 (der 1. April liegt nach dem 31. März); am 1. September 2027 → 31. März 2028. -/
-theorem fruehester_termin_beispiele :
-    fruehesterUnterpachtTermin ⟨2027, 1, 15⟩ = ⟨2027, 11, 30⟩ ∧
-    fruehesterUnterpachtTermin ⟨2026, 12, 31⟩ = ⟨2027, 3, 31⟩ ∧
-    fruehesterUnterpachtTermin ⟨2027, 1, 1⟩ = ⟨2027, 11, 30⟩ ∧
-    fruehesterUnterpachtTermin ⟨2027, 9, 1⟩ = ⟨2028, 3, 31⟩ := by
+theorem termin_nach_frist_beispiele :
+    terminNachFrist ⟨2027, 1, 15⟩ = ⟨2027, 11, 30⟩ ∧
+    terminNachFrist ⟨2026, 12, 31⟩ = ⟨2027, 3, 31⟩ ∧
+    terminNachFrist ⟨2027, 1, 1⟩ = ⟨2027, 11, 30⟩ ∧
+    terminNachFrist ⟨2027, 9, 1⟩ = ⟨2028, 3, 31⟩ := by
   decide
 
 /-! ## Gründe der Kündigung eines Generalpachtvertrags (§ 6 Abs 2, 3, § 7 Abs 4) -/
@@ -240,15 +247,16 @@ def entschaedigungZugUmZug (g : GeneralpachtGrund) : Bool :=
   | .a | .b | .c | .f => true
   | .d | .e => false
 
-/-- § 6 Abs 3: Bei bestimmter Zeit sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
+/-- *Ausgewiesen* (entfaltet nur die Definition `grundZulaessig`): § 6 Abs 3: Bei bestimmter Zeit sind die zulässigen Gründe eine Teilmenge der Gründe bei unbestimmter Zeit. -/
 theorem befristet_teilmenge (g : GeneralpachtGrund) (_h : grundZulaessig true g = true) : grundZulaessig false g = true := by
   simp [grundZulaessig]
 
-/-- **§ 6 Abs 3 und § 7 Abs 4:** Bei einem Vertrag auf bestimmte Zeit gibt es nur bei lit b und f eine Entschädigung Zug um
-    Zug; ohne Entschädigung enden die Verträge bei lit d und e (Verschulden des Generalpächters). -/
-theorem entschaedigung_nicht_bei_verschulden (g : GeneralpachtGrund) (h : grundZulaessig true g = true) :
+/-- **§ 7 Abs 4:** Bei den Gründen lit a, b, c und f wird nur Zug um Zug gegen Entschädigung geräumt; ohne Entschädigung
+    (nur lit d und e) geschieht es bei Verschulden des Generalpächters, bei einem Vertrag auf bestimmte Zeit (§ 6 Abs 3) bleibt
+    davon nur lit b und f mit Entschädigung. -/
+theorem entschaedigung_nicht_bei_verschulden (g : GeneralpachtGrund) :
     entschaedigungZugUmZug g = false ↔ g = .d ∨ g = .e := by
-  cases g <;> simp_all [grundZulaessig, entschaedigungZugUmZug]
+  cases g <;> simp [entschaedigungZugUmZug]
 
 /-- Beispiele (Nicht-Leerheit): lit a bei bestimmter Zeit unzulässig, bei unbestimmter zulässig; lit d zulässig. -/
 theorem grund_beispiele :
@@ -287,7 +295,8 @@ theorem rueckstandsfrist_beispiele :
   decide
 
 /-- § 7 Abs 5 und § 12 Abs 6: Die Kündigung ist aufzuheben (`ja`), wenn sie nur auf den Zahlungsrückstand gestützt ist, der
-    geschuldete Betrag vor Schluss der Verhandlung erster Instanz gezahlt ist und kein grobes Verschulden vorliegt. Feststehend
+    geschuldete Betrag vor Schluss der Verhandlung erster Instanz gezahlt ist (bei § 7 Abs 5 auch durch die Unterpächter an Stelle
+    des Generalpächters; `bezahltVorSchluss` fasst beides zusammen) und kein grobes Verschulden vorliegt. Feststehend
     schlägt offen: Fehlt eine der beiden Tatsachen, ist das Ergebnis `nein`, auch bei offenem Verschulden. -/
 def kuendigungAufzuheben (nurRueckstandsgrund bezahltVorSchluss : Bool) (grobesVerschulden : Wertung) : Wertung :=
   if nurRueckstandsgrund && bezahltVorSchluss then Wertung.nicht grobesVerschulden else Wertung.nein
@@ -376,7 +385,7 @@ inductive Beziehung where
   | ehegatte
   /-- Kind. -/
   | kind
-  /-- Wahlkind (Lesart: gehört nicht zu den „Kindern“ des Vorzugs, siehe Dateikopf). -/
+  /-- Wahlkind (Lesart: wie ein Kind behandelt, siehe Dateikopf). -/
   | wahlkind
   /-- Verwandter in gerader Linie (außer Kindern). -/
   | verwandter
@@ -393,11 +402,11 @@ structure Bewerber where
   hatBewirtschaftet : Bool
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 1: Rang beim Eintritt: Ehegatte und Kinder haben den Vorzug (2); unter den übrigen gehen die vor, die den
+/-- § 15 Abs 1: Rang beim Eintritt: Ehegatte, Kinder und (Lesart) Wahlkinder haben den Vorzug (2); unter den übrigen gehen die vor, die den
     Kleingarten bewirtschaftet haben (1), vor den übrigen (0). -/
 def Bewerber.rang (b : Bewerber) : Nat :=
   match b.beziehung with
-  | .ehegatte | .kind => 2
+  | .ehegatte | .kind | .wahlkind => 2
   | _ => if b.hatBewirtschaftet then 1 else 0
 
 /-- § 15 Abs 1: Die Bewerber, die nach den Vorrangregeln in Betracht kommen: die mit dem höchsten Rang. Unter ihnen
@@ -414,10 +423,10 @@ theorem inBetracht_maximal (bs : List Bewerber) (b : Bewerber) (hb : b ∈ inBet
   rw [List.all_eq_true] at this
   exact of_decide_eq_true (this c hc)
 
-/-- **§ 15 Abs 1 Satz 5:** Ist unter den Bewerbern ein Ehegatte oder ein Kind, kommt kein anderer in Betracht. -/
+/-- **§ 15 Abs 1 Satz 3** (Vorrang, falls keine Einigung zustande kommt): Ist unter den Bewerbern ein Ehegatte oder ein Kind, kommt kein anderer in Betracht. -/
 theorem ehegatte_und_kinder_verdraengen_andere (bs : List Bewerber) (c : Bewerber) (hc : c ∈ bs)
     (hk : c.beziehung = .ehegatte ∨ c.beziehung = .kind) (b : Bewerber) (hb : b ∈ inBetracht bs) :
-    b.beziehung = .ehegatte ∨ b.beziehung = .kind := by
+    b.beziehung = .ehegatte ∨ b.beziehung = .kind ∨ b.beziehung = .wahlkind := by
   have h := inBetracht_maximal bs b hb c hc
   have hc2 : c.rang = 2 := by rcases hk with hk | hk <;> simp [Bewerber.rang, hk]
   have hb2 : b.rang = 2 := by
@@ -438,13 +447,14 @@ theorem in_betracht_beispiele :
   decide
 
 /-- § 15 Abs 3: Wer selbst oder dessen Ehegatte einen Kleingarten im selben Bundesland innehat, kann nur eintreten, wenn er
-    den bisherigen Kleingarten zuvor aufgegeben hat. -/
-def eintrittMoeglich (selbstOderEhegatteInhaber bisherigenAufgegeben : Bool) : Bool :=
-  !selbstOderEhegatteInhaber || bisherigenAufgegeben
+    den bisherigen Kleingarten zuvor aufgegeben hat; „dies gilt auch für den Eigentümer eines Kleingartens“ (Parameter `eigentuemer`). -/
+def eintrittMoeglich (selbstOderEhegatteInhaber eigentuemer bisherigenAufgegeben : Bool) : Bool :=
+  !(selbstOderEhegatteInhaber || eigentuemer) || bisherigenAufgegeben
 
-/-- Beide Seiten: ohne Bestand möglich; mit Bestand nur nach Aufgabe. -/
+/-- Beide Seiten: ohne Bestand möglich; mit Bestand (Inhaber oder Eigentümer) nur nach Aufgabe. -/
 theorem eintritt_abs3 :
-    eintrittMoeglich false false = true ∧ eintrittMoeglich true false = false ∧ eintrittMoeglich true true = true := by
+    eintrittMoeglich false false false = true ∧ eintrittMoeglich true false false = false ∧ eintrittMoeglich true false true = true ∧
+    eintrittMoeglich false true false = false := by
   decide
 
 /-! ## Dienstverhältnis (§ 17) -/

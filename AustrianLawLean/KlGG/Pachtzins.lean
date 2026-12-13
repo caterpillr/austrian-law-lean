@@ -56,8 +56,8 @@ Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer).
   Unterpachtflächen die Gesamtfläche, übersteigen alle Beträge zusammen die weitergebbaren Kosten nicht. Annahme: die
   Gesamtfläche des Gesetzes ist die Summe der Unterpachtflächen (Wortlaut: „Gesamtfläche der in Unterpacht gegebenen
   Kleingärten“).
-* **Die Höchstgrenze ist exakt gerechnet** (`betragZulaessig_grenze`): Das Gesetz sagt nichts über Rundung; das Modell
-  vergleicht mit Kreuzmultiplikation, ohne zu runden. Bei 1 000 € Kosten, 5 000 m² Gesamtfläche und 400 m² Garten sind 80,00 €
+* **Die Höchstgrenze ist in ganzen Cent abgerundet** (`betragZulaessig_grenze`): Das Gesetz sagt nichts über Rundung; das Modell
+  vergleicht mit Kreuzmultiplikation, was für ganze Cent dem Abrunden des Anteils entspricht (Lesart). Bei 1 000 € Kosten, 5 000 m² Gesamtfläche und 400 m² Garten sind 80,00 €
   zulässig, 80,01 € nicht.
 * **Die Fristen der Rückforderung sind scharf zu rechnen** (`rueckforderung_grenzen`, `rueckforderung_schalttag`): Eine
   Ablöse vom 29. Februar 2028 ist bis 28. Februar 2029 rückforderbar (Klemmregel), nicht darüber hinaus.
@@ -84,9 +84,10 @@ open AustrianLawLean.Grundlagen
 
 /-- § 11 Abs 1 und 2: Der verlangte Unterpachtzins (in Cent) übersteigt nicht den Flächenanteil an den Gesamtkosten
     (Pachtzins, Steuern und Abgaben, angemessene Verwaltungskosten, Kosten der gemeinsamen Anlagen, in Cent): Der Anteil ist
-    `gesamtCent * flaeche / gesamtFlaeche`. Verglichen wird ohne Rundung durch Kreuzmultiplikation. -/
+    `gesamtCent * flaeche / gesamtFlaeche`. Verglichen wird durch Kreuzmultiplikation; das ist für ganze Cent gleichwertig dazu, den Anteil auf ganze Cent abzurunden
+    (die Rundung ordnet das Gesetz nicht an). Ohne Gesamtfläche (0 m²) gibt es keinen Anteil: dann `false`. -/
 def betragZulaessig (verlangtCent gesamtCent flaecheM2 gesamtFlaecheM2 : Nat) : Bool :=
-  verlangtCent * gesamtFlaecheM2 ≤ gesamtCent * flaecheM2
+  0 < gesamtFlaecheM2 && verlangtCent * gesamtFlaecheM2 ≤ gesamtCent * flaecheM2
 
 /-- **§ 11 Abs 2, beide Seiten der Grenze:** 1 000 € (100 000 Cent) Kosten, 5 000 m² Gesamtfläche, 400 m² Garten:
     80,00 € zulässig, 80,01 € nicht. -/
@@ -102,7 +103,10 @@ theorem summe_kreuz (ls : List (Nat × Nat)) (K F : Nat)
   induction ls with
   | nil => simp
   | cons p ps ih =>
-    have hp : p.1 * F ≤ K * p.2 := of_decide_eq_true (h p (List.mem_cons_self))
+    have hp : p.1 * F ≤ K * p.2 := by
+      have := h p (List.mem_cons_self)
+      simp only [betragZulaessig, Bool.and_eq_true, decide_eq_true_eq] at this
+      exact this.2
     have hps := ih (fun q hq => h q (List.mem_cons_of_mem _ hq))
     simp only [List.map_cons, List.sum_cons]
     rw [Nat.add_mul, Nat.mul_add]
@@ -174,11 +178,12 @@ def bekanntmachungRechtzeitig (bekanntmachung beginn : Datum) : Bool :=
   bekanntmachung.toTag + 14 ≤ beginn.toTag
 
 /-- § 11a Abs 3: Die Vorausschau für das folgende Jahr liegt vor Ablauf des laufenden Kalenderjahres vier Wochen lang auf.
-    **Lesart:** Die vier Wochen (28 Tage ab dem Beginn einschließlich) sind im laufenden Kalenderjahr abzuschließen; der
+    **Lesart:** Die vier Wochen (28 Tage ab dem Beginn einschließlich, also die Tage des Beginns bis zum 31. Dezember; anders als
+    bei den Fristen mit Ereignis, bei denen der Tag des Ereignisses nicht mitzählt) sind im laufenden Kalenderjahr abzuschließen; der
     Wortlaut „spätestens vor Ablauf des laufenden Kalenderjahres mindestens vier Wochen lang“ lässt auch die Lesart zu, dass
     nur der Beginn vor Jahresende liegen muss. -/
 def vorausschauRechtzeitig (jahr : Nat) (beginn : Datum) : Bool :=
-  beginn.toTag + 27 ≤ (Datum.toTag ⟨jahr, 12, 31⟩)
+  beginn.jahr == jahr && beginn.toTag + 27 ≤ (Datum.toTag ⟨jahr, 12, 31⟩)
 
 /-- § 11a Abs 4 Satz 2: Die Frist für den gerichtlichen Auftrag übersteigt 14 Tage nicht. -/
 def auftragsfristZulaessig (tage : Nat) : Bool := tage ≤ 14
