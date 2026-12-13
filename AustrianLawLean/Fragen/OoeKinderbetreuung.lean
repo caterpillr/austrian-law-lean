@@ -27,8 +27,8 @@ theorem frage_kindergartenpflicht_stichtag :
     lage ⟨⟨2021, 9, 2⟩, true, false⟩ 2026 = .nochNichtImPflichtalter := by decide
 
 open AustrianLawLean.OoeKBBG.Kindergartenpflicht in
-/-- **Frage:** Darf mein kindergartenpflichtiges Kind in einem Arbeitsjahr sechs Wochen urlaubsbedingt fehlen, ohne die Mindestanwesenheit zu verletzen?
-    **Antwort:** Nein. Urlaubsbedingte Abwesenheit ist nur für „höchstens fünf Wochen“ zulässig (§ 3a Abs 4 Z 3 Oö. KBBG); fünf Wochen gehen noch. -/
+/-- **Frage:** Darf mein kindergartenpflichtiges Kind sechs Wochen urlaubsbedingt fehlen, an denen Kindergartenpflicht besteht, ohne die Mindestanwesenheit zu verletzen?
+    **Antwort:** Nein. Urlaubsbedingte Abwesenheit ist nur für „höchstens fünf Wochen“ zulässig (§ 3a Abs 4 Z 3 Oö. KBBG); fünf Wochen gehen noch. Andere gerechtfertigte Verhinderungen (Erkrankung, außergewöhnliche Ereignisse) sind davon unabhängig und hier nicht gemeint. -/
 theorem frage_urlaub_sechs_wochen :
     urlaubZulaessig 6 = false ∧ urlaubZulaessig 5 = true := by decide
 

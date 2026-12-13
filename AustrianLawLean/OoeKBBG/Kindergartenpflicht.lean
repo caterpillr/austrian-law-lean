@@ -53,16 +53,16 @@ gelesen und stützen nichts in diesem Modul. Zu §§ 3a bis 3c keine Rechtsprech
 
 ## Befunde
 
-* **Genau ein Arbeitsjahr (`pflichtjahre_ein_jahr`):** Für jedes Geburtsdatum liegt zwischen dem ersten Arbeitsjahr der Pflicht
+* **Genau ein Arbeitsjahr (`ooe_genau_ein_arbeitsjahr`):** Für jedes Geburtsdatum liegt zwischen dem ersten Arbeitsjahr der Pflicht
   und dem Jahr des Pflichtendes genau ein Jahr. **Unter der Lesart** unten (Annahme 2) ist das so für jeden Geburtstag, auch den
   1. September.
 * **Nahtlos an die Schule (`pflicht_endet_mit_schulbeginn`):** Das Jahr des Endes der Kindergartenpflicht ist das Jahr, in dem
   nach `SchPflG.Schulpflicht.beginn` die Schulpflicht beginnt: Kindergartenpflicht und Schulpflicht überschneiden sich nicht
-  (`kein_zugleich_pflichtig`), solange die Lesart gilt. Mit der strengeren Lesart (der 31. August muss nach dem Tag der Vollendung
+  (`kein_zugleich_pflichtig`), solange die Lesart gilt (ohne den Wunsch nach dem Mutter-Kind-Pass-Termin, § 2 Abs 2 SchPflG, und ohne vorzeitigen Schulbesuch). Mit der strengeren Lesart (der 31. August muss nach dem Tag der Vollendung
   liegen) hätte ein am 1. September geborenes Kind ein zweites Pflichtjahr, das mit dem Schulbeginn zusammenfiele (nur
   Wortlaut, keine Rechtsprechung dazu).
 * **Fünf Wochen Urlaub (`urlaub_grenze`):** Die Grenze „höchstens fünf Wochen“ ist beidseitig belegt.
-* **Abmeldung ist keine Selbstverständlichkeit (`abmeldung_ohne_grund_nie_ja`, `abmeldung_offen_beispiel`):** Die Voraussetzungen des
+* **Abmeldung ist keine Selbstverständlichkeit (`abmeldung_ohne_grund_nein`, `abmeldung_offen_beispiel`):** Die Voraussetzungen des
   § 3b Abs 1 sind unbestimmte Rechtsbegriffe und stehen als `Wertung`; fehlt beides sicher, ist die Abmeldung „nein“, nie „offen“.
 
 **Annahmen:** (1) Arbeitsjahr nach § 8 Abs 1 Oö. KBBG: 1. September bis 31. August; es wird mit dem Kalenderjahr bezeichnet,
@@ -156,7 +156,7 @@ def schulbeginnJahr (geb : Datum) : Nat := (SchPflG.Schulpflicht.beginn geb).jah
 
 /-- Befund: Genau ein Arbeitsjahr zwischen erstem Pflichtjahr und Pflichtende (unter der Lesart von Annahme 2), für jedes
     Geburtsdatum. -/
-theorem pflichtjahre_ein_jahr (geb : Datum) : pflichtEndeJahr geb = ersterPflichtjahr geb + 1 := by
+theorem ooe_genau_ein_arbeitsjahr (geb : Datum) : pflichtEndeJahr geb = ersterPflichtjahr geb + 1 := by
   unfold pflichtEndeJahr ersterPflichtjahr
   split <;> omega
 
@@ -202,7 +202,7 @@ def lage (k : Kind) (y : Nat) : Lage :=
 theorem pflichtig_gdw (k : Kind) (y : Nat) :
     lage k y = .pflichtig ↔
       k.hauptwohnsitzOoe = true ∧ k.vorzeitigSchule = false ∧ y = ersterPflichtjahr k.geb := by
-  have h := pflichtjahre_ein_jahr k.geb
+  have h := ooe_genau_ein_arbeitsjahr k.geb
   unfold lage
   cases hw : k.hauptwohnsitzOoe <;> cases hv : k.vorzeitigSchule <;> simp <;>
     by_cases h1 : y < ersterPflichtjahr k.geb <;> by_cases h2 : pflichtEndeJahr k.geb ≤ y <;> simp [h1, h2] <;> omega
@@ -212,7 +212,7 @@ theorem pflichtig_gdw (k : Kind) (y : Nat) :
 theorem kein_zugleich_pflichtig (k : Kind) (y : Nat) (h : lage k y = .pflichtig) : y < schulbeginnJahr k.geb := by
   have h1 := (pflichtig_gdw k y).1 h
   have h2 := pflicht_endet_mit_schulbeginn k.geb
-  have h3 := pflichtjahre_ein_jahr k.geb
+  have h3 := ooe_genau_ein_arbeitsjahr k.geb
   omega
 
 /-- Beispiel: Ein Kind vom 15. März 2021 mit Hauptwohnsitz in Oberösterreich ist im Arbeitsjahr 2026 (ab 1. September 2026)
@@ -242,14 +242,15 @@ theorem urlaub_grenze : urlaubZulaessig 5 = true ∧ urlaubZulaessig 6 = false :
 /-- § 3a Abs 3 Satz 1: Das Ausmaß der Mindestanwesenheit, 20 Stunden pro Woche. -/
 def mindestStundenProWoche : Nat := 20
 
-/-- § 3a Abs 3 Satz 1: Ist die Mindestanwesenheit in einer Woche erfüllt (an fünf Werktagen und mindestens 20 Stunden)? Die
+/-- § 3a Abs 3 Satz 1: Ist die Mindestanwesenheit in einer Woche erfüllt (an mindestens fünf Werktagen und mindestens 20 Stunden; mehr Werktage schaden nicht)? Die
     Verteilung auf Vormittage („grundsätzlich“) ist nicht modelliert. -/
 def mindestanwesenheit (stunden : Nat) (werktage : Nat) : Bool :=
-  decide (mindestStundenProWoche ≤ stunden) && decide (werktage = 5)
+  decide (mindestStundenProWoche ≤ stunden) && decide (5 ≤ werktage)
 
-/-- § 3a Abs 3 beidseitig: 20 Stunden an fünf Werktagen genügen, 19 Stunden nicht; vier Werktage genügen nicht. -/
+/-- § 3a Abs 3 beidseitig: 20 Stunden an fünf Werktagen genügen, 19 Stunden nicht; vier Werktage genügen nicht, sechs schon. -/
 theorem mindestanwesenheit_grenze :
-    mindestanwesenheit 20 5 = true ∧ mindestanwesenheit 19 5 = false ∧ mindestanwesenheit 20 4 = false := by decide
+    mindestanwesenheit 20 5 = true ∧ mindestanwesenheit 19 5 = false ∧ mindestanwesenheit 20 4 = false ∧
+    mindestanwesenheit 20 6 = true := by decide
 
 /-- § 3a Abs 3: Wer mehr als 20 Stunden besucht, bleibt über der Mindestanwesenheit; weniger Stunden nie darüber (Monotonie in den
     Stunden). -/
@@ -310,7 +311,7 @@ def Abmeldung.voraussetzungen (a : Abmeldung) : Wertung :=
 
 /-- Befund: Steht fest, dass Z 1 nicht vorliegt und dass entweder die Standards fehlen oder ein Förderbedarf besteht, ist die Antwort
     „nein“, nie „offen“ (Feststehendes schlägt Offenes, AGENTS.md 3.2). -/
-theorem abmeldung_ohne_grund_nie_ja (a : Abmeldung) (h1 : a.besuchUnzumutbar = .nein)
+theorem abmeldung_ohne_grund_nein (a : Abmeldung) (h1 : a.besuchUnzumutbar = .nein)
     (h2 : a.standardsSichergestellt = .nein ∨ a.deutschfoerderbedarf = .ja) :
     a.voraussetzungen = .nein := by
   unfold Abmeldung.voraussetzungen

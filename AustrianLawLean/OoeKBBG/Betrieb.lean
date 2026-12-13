@@ -42,12 +42,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 13. Dezember 2026: `ris.py judikatur "Kinderbildungs- und -betreuungsgesetz"` bei Lvwg, VwGH und VfGH. Zwei Rechtssätze des
 Landesverwaltungsgerichts Oberösterreich vom 21. und 27. Mai 2019 (siehe `OoeKBBG/Kindergartenpflicht.lean`) betreffen den Elternbeitrag
-(§ 28 Gastbeitrag, § 12, Elternbeitragsverordnung) und sind nicht gelesen. Zu den hier modellierten Bestimmungen keine Rechtsprechung
+(§ 28 Gastbeitrag, § 12, Elternbeitragsverordnung) und sind nicht gelesen; das Modell zu § 27 stützt sich nicht auf sie (offener Punkt). Zu den hier modellierten Bestimmungen keine Rechtsprechung
 gefunden; alles hier ist Wortlaut oder Lesart.
 
 ## Befunde
 
-* **Jede Krabbelstubengruppe in Mindestgröße braucht Assistenz (`assistenz_bei_mindestgroesse`):** Die Mindestzahl der Krabbelstubengruppe (6, § 7)
+* **Bei voller Anwesenheit einer Krabbelstubengruppe in Mindestgröße ist Assistenz nötig (`assistenz_bei_mindestgroesse`):** Die Mindestzahl der Krabbelstubengruppe (6, § 7)
   und die Schwelle der Assistenzkraft (sechstes gleichzeitig anwesendes Kind, § 11 Abs 3 Z 1) fallen zusammen: Sind alle Kinder einer
   Gruppe in Mindestgröße anwesend, ist eine pädagogische Assistenzkraft erforderlich.
 * **Ferien höchstens fünf Wochen (`ferien_hoechstens_fuenf`), Lesart:** Mit 47 mindestens geöffneten Wochen bleiben von einem Arbeitsjahr mit

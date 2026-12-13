@@ -9,7 +9,7 @@ import AustrianLawLean.OoeKBBG.Betrieb
 
 Familie Berger (erfunden) wohnt mit Hauptwohnsitz in Linz. Tochter Lena ist am 1. September 2021 geboren, Sohn Jonas am 20. Februar
 2025. Am 12. Juli 2026 überlegen die Eltern, Lena vom Kindergarten abzumelden und zu Hause zu betreuen, weil sie nicht
-einsehen, warum das Kind schon mit fünf Jahren verpflichtet sein soll. Das Kind besucht die Schule nicht vorzeitig; ob die häusliche
+einsehen, warum das Kind schon mit fünf Jahren verpflichtet sein soll. Das Kind besucht die Schule nicht vorzeitig und würde auch am Nachmittag (14:00 Uhr), außerhalb der Pflichtzeit, freiwillig im Kindergarten bleiben; ob die häusliche
 Betreuung den „aktuellen Standards“ entspricht und ob Lena Sprachförderung braucht, hat noch niemand beurteilt. Jonas soll in die
 Krabbelstube der Gemeinde: Dort sind im Dezember 2026 bereits elf Kinder angemeldet, die Leiterin will eine zweite Gruppe teilen.
 
@@ -21,7 +21,7 @@ sie teilen?
 
 * **Der 1. September entscheidet (`lena_pflicht`):** Nach der Ablaufregel für „bis zum 31. August“ hat Lena das 5. Lebensjahr bis zum
   31. August 2026 vollendet; eine am 2. September 2021 geborene Schwester wäre erst 2027 pflichtig (`lena_und_schwester`).
-* **Die Frist läuft (`abmeldung_frist`):** Am 15. Juli 2026 wäre die Abmeldung noch fristgerecht, am 16. Juli nicht; die Voraussetzungen
+* **Die Frist läuft (`abmeldung_frist`):** Am 15. Juli 2026 wäre die Abmeldung noch fristgerecht, am 16. Juli nicht (die Frist gilt „grundsätzlich“; ob das Gesetz eine spätere Abmeldung zulässt, modelliert der Fall nicht); die Voraussetzungen
   (Unzumutbarkeit, Standards, Sprachförderung) sind unbestimmte Rechtsbegriffe und stehen auf `offen`, solange niemand sie entscheidet
   (`abmeldung_offen`): „Ja“ ließe sich nur mit einer entschiedenen Wertung beantworten.
 * **Kein Beitrag in der Pflicht (`beitrag_lena`):** Der verpflichtende Besuch am Vormittag ist beitragsfrei; wer nachmittags freiwillig dort
@@ -39,7 +39,7 @@ RIS, geltende Fassung am 13. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den
 
 * Die Entscheidung der Bildungsdirektion über die Abmeldung (§ 3b Abs 2), die Höhe des Nachmittagstarifs (Elternbeitragsverordnung),
   die Zustimmung der Bildungsdirektion zur Überschreitung, der Kindergarten der Hauptwohnsitzgemeinde.
-* Jonas ist 2026 noch nicht kindergartenpflichtig; die Krabbelstube ist für ihn freiwillig (§ 3 Abs 3).
+* Jonas ist 2026 noch nicht kindergartenpflichtig (`jonas_nicht_pflichtig`); die Krabbelstube ist für ihn freiwillig (§ 3 Abs 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,7 +81,11 @@ theorem beitrag_lena :
 theorem jonas_krabbelstube :
     Gruppen.belegung .krabbelstube ⟨2026, 12, 13⟩ 11 = .ueberHoechstzahl ∧
     Gruppen.kleinsteGruppe 11 (Gruppen.gruppenzahl 11 10) = 5 ∧
-    Gruppen.belegung .krabbelstube ⟨2026, 12, 13⟩ (Gruppen.kleinsteGruppe 11 (Gruppen.gruppenzahl 11 10)) = .unterMindestzahl ∧
-    Betrieb.krabbelstubeBrauchtAssistenz 6 = true := by decide
+    Gruppen.belegung .krabbelstube ⟨2026, 12, 13⟩ (Gruppen.kleinsteGruppe 11 (Gruppen.gruppenzahl 11 10)) = .unterMindestzahl := by decide
+
+/-- Jonas (geboren am 20. Februar 2025) ist im Arbeitsjahr 2026 noch nicht kindergartenpflichtig; die Pflicht beginnt im Arbeitsjahr 2030. -/
+theorem jonas_nicht_pflichtig :
+    Kindergartenpflicht.lage ⟨⟨2025, 2, 20⟩, true, false⟩ 2026 = .nochNichtImPflichtalter ∧
+    Kindergartenpflicht.lage ⟨⟨2025, 2, 20⟩, true, false⟩ 2030 = .pflichtig := by decide
 
 end AustrianLawLean.Faelle.OoeKindergartenplatz

@@ -58,14 +58,15 @@ oder Lesart.
 * **Aufteilung hält die Höchstzahl (`aufteilung_haelt_hoechstzahl`):** Die gleichmäßige Aufteilung auf `gruppenzahl` Gruppen
   überschreitet die Höchstzahl in keiner Gruppe (für jede positive Höchstzahl und jede Kinderzahl).
 * **Jede Anzahl hat einen Ausgang (`belegung_total`, `belegung_regulaer_gdw`):** Das Modell kennt keine „unzulässige“ Belegung, denn Abs 6 bis 8
-  lassen jede Abweichung mit Zustimmung der Bildungsdirektion zu; sie ist als eigener Ausgang benannt (`unterMindestzahl`,
+  lassen eine Abweichung nur mit Zustimmung der Bildungsdirektion zu (deren Voraussetzungen sind nicht modelliert); sie ist als eigener Ausgang benannt (`unterMindestzahl`,
   `ueberHoechstzahl`, `ueberAbs6`), nie als „erlaubt“.
 
 **Annahmen:** (1) Der Stichtag ist der Tag, an dem die Gruppe geführt wird; „bis 31. August 2025“ schließt den 31. August ein. (2) Die
 Übergangshöchstzahl 23/22 gilt für Z 2 und Z 5 (so die Anmerkung zu Abs 1); für Z 5 gilt dasselbe bei der Teilung von Plätzen
 (Anmerkung zu Abs 5, Artikel II Abs 4 LGBl Nr 45/2024), die hier nicht modelliert ist. (3) „In alterserweiterten Gruppen mit Kindern unter drei
-Jahren“ (Abs 6 Satz 2) sind die Z 4 und Z 6 der Tabelle (**Lesart**: Z 5 ist nach der Tabelle auf Kinder im volksschulpflichtigen
-Alter beschränkt, und Z 6 nennt „unter drei Jahren“ ausdrücklich); Integrationsgruppen sind Z 7 bis 9.
+Jahren“ (Abs 6 Satz 2) sind die Z 4, Z 6 und Z 12 der Tabelle (**Lesart**: Z 5 ist nach der Tabelle und nach § 7 Abs 5 Z 3 („keinen Kindern unter drei
+Jahren“) auf Kinder im volksschulpflichtigen Alter beschränkt; Z 12 richtet sich nach § 2 Abs 1 Z 6a „auch an Kinder mit Beeinträchtigung unter drei
+Jahren“); Integrationsgruppen sind Z 7 bis 9.
 
 ## Nicht modelliert
 
@@ -193,15 +194,15 @@ theorem mindest_le_hoechst :
 /-! ## Überschreitung und Unterschreitung (Abs 6 bis 8) -/
 
 /-- § 7 Abs 6 Satz 1 und 2: Um wie viele Kinder die Höchstzahl mit Zustimmung der Bildungsdirektion überschritten werden darf: um
-    höchstens eins in alterserweiterten Gruppen mit Kindern unter drei Jahren (Z 4 und Z 6; Annahme 3) und in Integrationsgruppen
+    höchstens eins in alterserweiterten Gruppen mit Kindern unter drei Jahren (Z 4, Z 6 und Z 12; Annahme 3) und in Integrationsgruppen
     (Z 7 bis 9), sonst um höchstens zwei. -/
 def Form.ueberschreitung : Form → Nat
-  | .alterserweitertU3 | .alterserweitertVsU3 | .integrationKrabbelstube | .integrationEinKind
-  | .integrationZweiBisVier => 1
+  | .alterserweitertU3 | .alterserweitertVsU3 | .alterserweitertHeilpaedagogisch | .integrationKrabbelstube
+  | .integrationEinKind | .integrationZweiBisVier => 1
   | _ => 2
 
-/-- Die Lage einer Gruppe mit `n` Kindern nach § 7. Es gibt keine „unzulässige“ Belegung: Jede Abweichung ist mit Zustimmung der
-    Bildungsdirektion möglich (Abs 6 bis 8), die hier nicht modelliert ist. -/
+/-- Die Lage einer Gruppe mit `n` Kindern nach § 7. Es gibt keinen Ausgang „unzulässig“: Jede Abweichung ist nur mit Zustimmung der
+    Bildungsdirektion möglich (Abs 6 bis 8; deren Voraussetzungen und ihr Vorliegen sind hier nicht modelliert). -/
 inductive Belegung where
   /-- Mindestzahl bis Höchstzahl: ohne Zustimmung zulässig. -/
   | regulaer
@@ -228,7 +229,7 @@ theorem belegung_regulaer_gdw (f : Form) (d : Datum) (n : Nat) :
   by_cases a : n < f.mindest <;> by_cases b : n ≤ f.hoechst d <;> by_cases c : n ≤ f.hoechst d + f.ueberschreitung <;>
     simp [a, b, c] <;> omega
 
-/-- Befund: Jede Kinderzahl hat genau einen der vier Ausgänge; es gibt kein „unzulässig“ ohne Zustimmungsmöglichkeit. Ein
+/-- Befund: Jede Kinderzahl hat genau einen der vier Ausgänge; ob die Zustimmung zu erteilen ist, sagt das Modell nicht. Ein
     Satz über alle Kinderzahlen, der zeigt, dass die Ausgänge die Zahlengerade lückenlos aufteilen. -/
 theorem belegung_total (f : Form) (d : Datum) (n : Nat) :
     (n < f.mindest ∧ belegung f d n = .unterMindestzahl) ∨
@@ -252,16 +253,17 @@ theorem integration_ueberschreitung_eins :
     belegung .integrationZweiBisVier ⟨2026, 12, 13⟩ 16 = .ueberHoechstzahl ∧
     belegung .integrationZweiBisVier ⟨2026, 12, 13⟩ 17 = .ueberAbs6 := by decide
 
-/-- Beispiel (Kindergartengruppe, Übergangsstufen): 22 Kinder sind am 31. August 2025 noch regulär (Höchstzahl 23), am 1. September
-    2025 nur mehr mit Zustimmung (Höchstzahl 22), am 1. September 2028 mit 22 Kindern ebenso (Höchstzahl 21). -/
+/-- Beispiel (Kindergartengruppe, Übergangsstufen): 22 Kinder sind am 31. August 2025 und am 1. September 2025 regulär (Höchstzahl 23 bzw. 22), am 1. September 2028 nur mit Zustimmung (Höchstzahl 21); 23 Kinder sind am 31. August 2025 regulär, am 1. September 2025 nur mit Zustimmung (Z 5 ebenso). -/
 theorem kindergartengruppe_22_kinder :
     belegung .kindergarten ⟨2025, 8, 31⟩ 22 = .regulaer ∧ belegung .kindergarten ⟨2025, 9, 1⟩ 22 = .regulaer ∧
-    belegung .kindergarten ⟨2028, 9, 1⟩ 22 = .ueberHoechstzahl := by decide
+    belegung .kindergarten ⟨2028, 9, 1⟩ 22 = .ueberHoechstzahl ∧
+    belegung .kindergarten ⟨2025, 8, 31⟩ 23 = .regulaer ∧ belegung .kindergarten ⟨2025, 9, 1⟩ 23 = .ueberHoechstzahl ∧
+    belegung .alterserweitertVs ⟨2025, 8, 31⟩ 23 = .regulaer ∧ belegung .alterserweitertVs ⟨2025, 9, 1⟩ 23 = .ueberHoechstzahl := by decide
 
 /-! ## Aufteilen auf mehrere Gruppen (Abs 4) -/
 
 /-- § 7 Abs 4 Satz 1: Auf wie viele Gruppen sind `n` Kinder aufzuteilen, wenn jede höchstens `h` Kinder haben darf (kleinste
-    Gruppenzahl)? Für `h = 0` ist das Ergebnis `n` (Hilfsfestlegung, ohne Bedeutung im Gesetz). -/
+    Gruppenzahl)? Für `h = 0` ist das Ergebnis 0 (Lean-Konvention, ohne Bedeutung im Gesetz). -/
 def gruppenzahl (n h : Nat) : Nat := (n + h - 1) / h
 
 /-- § 7 Abs 4 Satz 2 („möglichst gleich große Gruppen“): Die größte Gruppe bei gleichmäßiger Aufteilung von `n` Kindern auf `k` Gruppen. -/
