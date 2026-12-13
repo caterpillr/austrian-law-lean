@@ -1,0 +1,450 @@
+import AustrianLawLean.FSG.Pruefung
+
+/-!
+# Allaussagen zu Fahrprüfung, Fristen und vorläufigem Führerschein (Ergänzung zu `FSG/Pruefung.lean`)
+
+Fassung: wie `FSG/Pruefung.lean` (RIS, Führerscheingesetz, Gesetzesnummer 10012723: § 10 `NOR40172239`, § 11 `NOR40277401`, § 12 `NOR40277338`,
+§ 13 `NOR40277339`; die Wortlaute stehen im Kopf von `FSG/Pruefung.lean`). Dieses Modul fügt **nur Sätze** hinzu und ändert keine Definition.
+`FSG/Pruefung.lean` prüft einzelne Daten und Werte (`decide`); hier stehen Aussagen **für alle gültigen Daten ab dem Jahr 2000**, alle Klassen und alle
+Wertungen.
+
+Wortlaut, auf den sich die Sätze beziehen (Auszüge, wie im Kopf von `FSG/Pruefung.lean`): § 10 Abs 2 („vor nicht länger als 18 Monaten abgeschlossen
+worden sein darf“), § 10 Abs 4 („innerhalb von 18 Monaten seit dem Erlöschen der Lenkberechtigung“), § 11 Abs 4 Z 3 („von mindestens 25 Minuten […] von
+mindestens 45 Minuten“), § 11 Abs 4a („um 45 Minuten auf insgesamt mindestens 90 Minuten ausgedehnt“), § 11 Abs 6 („nicht vor Ablauf von zwölf Tagen“,
+„innerhalb von 18 Monaten nach Bestehen der theoretischen Prüfung“, „nicht vor Ablauf von 18 Monaten“), § 12 Abs 2 („Die Prüfung für die Klasse C1 kann
+auch auf einem Kraftfahrzeug der Klasse C und die Prüfung für die Klasse D1 kann auch auf einem Kraftfahrzeug der Klasse D abgelegt werden“), § 13 Abs 2
+(„längstens für die Dauer von vier Wochen ab Aushändigung“), § 13 Abs 1 („binnen zwei Wochen nach Ablegung der praktischen Fahrprüfung“), § 13 Abs 7
+(„vor dem vollendeten 18. Lebensjahr“). Alle Fristen rechnen in `Pruefung` nach den dort genannten **Lesarten** (Monatsfrist nach `Datum.plusMonate`, Tage ab dem
+Folgetag); das Gesetz ordnet keine Berechnung an. Die Sätze hier sind Aussagen über diese Rechnung.
+
+## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und in den Fragen)
+
+* **Prüfungsfahrt:** Die Mindestdauer fehlt genau für AM und F (`pruefungsfahrt_ohne_mindestdauer`), ist sonst 25 oder 45 Minuten (`pruefungsfahrt_25_oder_45`), und wer mit weniger Minuten genügt,
+  genügt auch mit mehr (`pruefungsfahrtGenuegt_monoton`). Die 90 Minuten der Grundqualifikation sind für jede Klasse, die sie kennt, genau die 45 Minuten
+  der Klasse plus 45 (`grundqualifikation_ist_45_plus_45`); sie gibt es genau für C1, C, D1 und D (`grundqualifikation_klassen`).
+* **Zulassung zur Theorie:** Ein einziges „nein“ entscheidet (`zulassungTheorie_nein`), auch wenn die anderen Voraussetzungen offen sind; „ja“ nur, wenn alle drei
+  „ja“ sind (`zulassungTheorie_ja_gdw`).
+* **Zulassung zur Praxis:** Ohne bestandene Theorie nie (auch wenn der Nachweis offen ist, `zulassungPraxis_ohne_theorie`); nach dem 18-Monate-Ende nie
+  (`zulassungPraxis_nach_frist`); das letzte Prüfungsdatum liegt 546 bis 550 Tage nach Abschluss der Ausbildung (`frist_18_monate_laenge`, Schranken
+  erreicht: `frist_18_monate_beispiele`). **Grenze des Modells (Beispiel, kein ∀):** Vor dem Abschluss der Ausbildung ist die Frist erfüllt
+  (`zulassungPraxis_vor_abschluss`; allgemein folgt es daraus, dass `zulassungPraxis_ja_gdw` keine Untergrenze verlangt).
+* **Wiederholung und Verfall der Theorie:** Der frühestens zulässige Tag liegt genau 13 Tage nach der Prüfung (`wiederholung_gdw`), der Wochentag ist der eine
+  Tag vor dem Prüfungswochentag (`wiederholung_wochentag`); die Geltung der Theorie ist dieselbe 18-Monate-Rechnung wie die Zulassung zur Praxis
+  (`theorie_gilt_noch_gdw_zulassung`); die Sperre nach Täuschung endet 547 bis 551 Tage nach dem Abbruch (`taeuschung_laenge`).
+* **Wiedererteilung ohne Gutachten:** Fehlt eine feststehende Voraussetzung, gilt „nein“ ohne Rücksicht auf die offene Befähigung (`wiedererteilung_nein`); die Antragsfrist
+  deckt höchstens 550 und mindestens 546 Tage nach dem Erlöschen (`wiedererteilung_frist`). **Grenze des Modells (Beispiel, kein ∀):** Ein Antrag vor dem Erlöschen gilt als rechtzeitig
+  (`wiedererteilung_vor_erloeschen`; allgemein folgt es aus `wiedererteilung_in_frist`). Dasselbe gilt für die Geltung der Theorie vor ihrem Bestehen
+  (`theorie_gilt_vor_bestehen`).
+* **Als erteilt:** Außerhalb der Klasse C spielen Alter und Lehrlingseigenschaft keine Rolle (`gilt_als_erteilt_nur_klasse_c`), und auch in Klasse C nicht ohne Lehrling
+  (`gilt_als_erteilt_ohne_lehrling`); mit dem Alter wird es nie schlechter (`gilt_als_erteilt_alter_monoton`).
+* **Vorläufiger Führerschein und Feststellungsantrag:** Solange der Führerschein nicht zugestellt ist und ein Lichtbildausweis vorliegt, gilt er an genau 29 Kalendertagen
+  (dem Tag der Aushändigung und den 28 folgenden, `vorlaeufig_tage`), am letzten Tag am selben Wochentag wie die Aushändigung (`vorlaeufig_wochentag`); bei einer Befristung,
+  Beschränkung oder Auflage ist der Antrag auf Feststellung an genau 15 Kalendertagen möglich (`feststellungsantrag_tage`), sonst nie.
+* **Prüfungsfahrzeug:** Außer der angestrebten Klasse sind nur C für C1 und D für D1 zulässig (`pruefungsfahrzeug_nur_zwei_ausnahmen`); in beiden Ausnahmen ist
+  die Mindestdauer der Prüfungsfahrt gleich (`pruefungsfahrzeug_gleiche_mindestdauer`).
+
+## Rechtsprechung
+
+Keine eigene. Die Abfragen und Entscheidungen stehen im Kopf von `FSG/Pruefung.lean`; die Sätze dieses Moduls sind Aussagen über das Modell (Rechnung mit
+Tageszahlen), keine Rechtsprechungssätze. Zur Frist des § 10 Abs 4 Z 1 siehe VwGH 2000/11/0081 (`ECLI:AT:VWGH:2000:2000110081.X01`, im Kopf von
+`Pruefung`): keine Wiedereinsetzung; dazu sagt dieses Modul nichts.
+
+## Befunde
+
+Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten von `FSG/Pruefung.lean` (Monatsfristen nach `Datum.plusMonate`, Tagesfristen ab dem Folgetag).
+
+* **Die 18 Monate sind je nach Datum 546 bis 550 Tage lang** (`frist_18_monate_laenge`): Wer am 31. Jänner 2026 abschließt, hat bis zum 31. Juli 2027 (546 Tage), wer am 1. März 2027 abschließt,
+  bis zum 1. September 2028 (550 Tage). Das Gesetz sagt „18 Monate“ und nicht, wie sie gezählt werden (Lesart).
+* **Ein „nein“ schlägt ein offenes Merkmal:** Ist die Theorie nicht bestanden oder die Frist abgelaufen, ist die Zulassung „nein“, auch wenn der Nachweis der Unterweisung noch
+  offen ist (`zulassungPraxis_ohne_theorie`, `zulassungPraxis_nach_frist`); dort würde „offen“ eine Prüfung vortäuschen, die nicht mehr möglich ist.
+* **Die zwölf Tage:** Wer am Montag nicht besteht, darf frühestens am Sonntag der nächsten Woche wiederholen (`wiederholung_wochentag`: 13 Tage später ist der Vortag des Prüfungswochentags);
+  ob der Tag ein Samstag, Sonn- oder Feiertag ist, regelt das Gesetz nicht und das Modell nicht (siehe Nicht modelliert).
+* **Der vorläufige Führerschein gilt längstens 29 Kalendertage**, wenn der Tag der Aushändigung mitzählt (Lesart: `vorlaeufigLetzterTag` ist der 28. Tag nach der Aushändigung); er endet früher mit der
+  Zustellung des Führerscheins und gilt nur mit Lichtbildausweis (`vorlaeufig_tage` setzt beides voraus); die „vier Wochen“ enden am selben Wochentag (`vorlaeufig_wochentag`).
+* **Modellgrenzen, die als Sätze stehen:** Die Frist der Zulassung nach § 10 Abs 2, die Geltung der Theorie nach § 11 Abs 6 Satz 2 und die Antragsfrist nach § 10 Abs 4 prüfen nur das Ende, nicht den Beginn. Ein Prüfungstag vor dem
+  Abschluss der Ausbildung (`zulassungPraxis_vor_abschluss`), ein Prüfungstag vor dem Bestehen der Theorie (`theorie_gilt_vor_bestehen`) und ein Antrag vor dem Erlöschen der Lenkberechtigung (`wiedererteilung_vor_erloeschen`) werden nicht abgelehnt (Beispiele, kein ∀). Der Modul-Kopf
+  von `Pruefung` nennt die zweite Lesart ausdrücklich (Issue-Kandidat im Review); die erste ist eine Voraussetzung der Eingabe (die Ausbildung ist abgeschlossen).
+
+## Nicht modelliert
+
+* Alles, was in `FSG/Pruefung.lean` unter „Nicht modelliert“ steht.
+* Die Verschiebung eines Fristendes, das auf einen Samstag, Sonntag oder Feiertag fällt (das FSG sagt dazu nichts; § 32 Abs 2 AVG ist nicht ausdrücklich für anwendbar erklärt).
+* Eine Rundung oder Nachfrist; die Sätze zu den Wochentagen sind Rechnungen mit der Tageszahl, kein Recht des Prüfungstermins.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.FSG.PruefungAllaussagen
+
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.FSG.Klassen (Klasse)
+open AustrianLawLean.FSG.Pruefung
+
+/-! ## Hilfssätze zu Daten -/
+
+/-- Ein gültiges Datum ab dem Jahr 2000 (der Bereich, in dem `Datum.toTag` kalendarisch richtig zählt). -/
+def Brauchbar (d : Datum) : Prop := d.gueltig = true ∧ 2000 ≤ d.jahr
+
+/-- `plusMonate` bleibt bei gültigen Daten ab 2000 gültig und ab 2000 (Hilfssatz). -/
+theorem brauchbar_plusMonate (d : Datum) (n : Nat) (h : Brauchbar d) : Brauchbar (Datum.plusMonate d n) := by
+  refine ⟨(Datum.plusMonate_klemmt d n h.1).1, ?_⟩
+  have := h.2
+  simp only [Datum.plusMonate]
+  omega
+
+/-- `plusTage` liefert ein Datum ab 2000 (Hilfssatz). -/
+theorem brauchbar_plusTage (d : Datum) (n : Nat) : Brauchbar (Datum.plusTage d n) :=
+  ⟨Datum.plusTage_gueltig d n, (Datum.ofTag_spec _).2.1⟩
+
+/-- Der Folgetag eines Datums ab 2000 ist wieder ein solches, mit der nächsten Tageszahl (Hilfssatz). -/
+theorem toTag_folgetag' (d : Datum) (h : Brauchbar d) : Datum.toTag (Datum.folgetag d) = Datum.toTag d + 1 :=
+  Datum.toTag_folgetag d h.1 h.2
+
+/-- Für gültige Daten ab 2000 ist `lt` der Vergleich der Tageszahlen (Hilfssatz). -/
+theorem lt_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
+    Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
+  ⟨fun h => Datum.toTag_lt a b ha.1 hb.1 ha.2 h, fun h => Datum.lt_of_toTag_lt a b ha.1 hb.1 hb.2 h⟩
+
+/-- Für gültige Daten ab 2000 ist `le` der Vergleich der Tageszahlen (Hilfssatz). -/
+theorem le_iff_toTag (a b : Datum) (ha : Brauchbar a) (hb : Brauchbar b) :
+    Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
+  have h1 : Datum.le a b = true ↔ ¬ Datum.lt b a = true := by
+    simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+    omega
+  rw [h1, lt_iff_toTag b a hb ha]
+  omega
+
+/-- Die Frist von 18 Monaten, als Tageszahlen (Hilfssatz aus `Datum.monate_laenge`): 546 bis 550 Tage. -/
+theorem tage_18_monate (d : Datum) (h : Brauchbar d) :
+    Datum.toTag d + 546 ≤ Datum.toTag (Datum.plusMonate d 18) ∧
+    Datum.toTag (Datum.plusMonate d 18) ≤ Datum.toTag d + 550 := by
+  have := Datum.monate_laenge d 18 h.1 h.2
+  have e1 : Datum.monateUntergrenze 18 = 546 := by decide
+  have e2 : Datum.monateObergrenze 18 = 550 := by decide
+  omega
+
+/-! ## Prüfungsfahrt (§ 11 Abs 4 Z 3 und Abs 4a) -/
+
+/-- § 11 Abs 4 Z 3: Die Mindestdauer fehlt genau für AM und F (die andere Richtung: `pruefungsfahrt_25_oder_45`). -/
+theorem pruefungsfahrt_ohne_mindestdauer (k : Klasse) :
+    pruefungsfahrtMinuten k = none ↔ (k = .AM ∨ k = .F) := by
+  cases k <;> simp [pruefungsfahrtMinuten]
+
+/-- § 11 Abs 4 Z 3: Für jede andere Klasse als AM und F ist die Mindestdauer 25 oder 45 Minuten. -/
+theorem pruefungsfahrt_25_oder_45 (k : Klasse) (h1 : k ≠ .AM) (h2 : k ≠ .F) :
+    pruefungsfahrtMinuten k = some 25 ∨ pruefungsfahrtMinuten k = some 45 := by
+  cases k <;> simp_all [pruefungsfahrtMinuten]
+
+/-- § 11 Abs 4a: Die verlängerte Prüfungsfahrt gibt es genau für die Klassen C1, C, D1 und D. -/
+theorem grundqualifikation_klassen (k : Klasse) :
+    (pruefungsfahrtMitGrundqualifikation k).isSome = true ↔ (k = .C1 ∨ k = .C ∨ k = .D1 ∨ k = .D) := by
+  cases k <;> simp [pruefungsfahrtMitGrundqualifikation]
+
+/-- § 11 Abs 4 Z 3: Wer eine Prüfungsfahrt genügt, genügt auch mit mehr Minuten (für jede Klasse und jede Dauer). -/
+theorem pruefungsfahrtGenuegt_monoton (k : Klasse) (m m' : Nat) (h : m ≤ m') (hg : pruefungsfahrtGenuegt k m = true) :
+    pruefungsfahrtGenuegt k m' = true := by
+  unfold pruefungsfahrtGenuegt at *
+  cases hk : pruefungsfahrtMinuten k with
+  | none => rfl
+  | some x =>
+    rw [hk] at hg
+    simp only [decide_eq_true_eq] at hg ⊢
+    omega
+
+/-- § 11 Abs 4a Satz 1: Die verlängerte Prüfungsfahrt ist die Prüfungsfahrt der Klasse „um 45 Minuten“ ausgedehnt: für jede Klasse, die sie kennt,
+    ist die Dauer die Mindestdauer nach Abs 4 Z 3 plus 45 Minuten (und das sind 90 Minuten bei den Klassen C1, C, D1, D). -/
+theorem grundqualifikation_ist_45_plus_45 (k : Klasse) (x : Nat) (h : pruefungsfahrtMitGrundqualifikation k = some x) :
+    pruefungsfahrtMinuten k = some 45 ∧ x = 45 + 45 := by
+  cases k <;> simp_all [pruefungsfahrtMitGrundqualifikation, pruefungsfahrtMinuten]
+
+/-- Ausgewiesen (Beispiele): AM und F ohne Mindestdauer, B 25, C 45, C mit Grundqualifikation 90 (alle drei Zweige). -/
+example :
+    pruefungsfahrtMinuten .AM = none ∧ pruefungsfahrtMinuten .B = some 25 ∧ pruefungsfahrtMinuten .C = some 45 ∧
+    pruefungsfahrtMitGrundqualifikation .C = some 90 ∧ pruefungsfahrtGenuegt .B 26 = true ∧ pruefungsfahrtGenuegt .B 24 = false := by
+  decide
+
+/-! ## Zulassung zu Theorie und Praxis (§ 10 Abs 2) -/
+
+/-- § 10 Abs 2 Satz 1: Fehlt auch nur eine der drei Voraussetzungen feststehend, ist die Zulassung „nein“, gleich wie die anderen ausfallen
+    (auch bei offenen Wertungen). -/
+theorem zulassungTheorie_nein (a b c : Wertung) (h : a = .nein ∨ b = .nein ∨ c = .nein) :
+    zulassungTheorie a b c = .nein := by
+  unfold zulassungTheorie
+  cases a <;> cases b <;> cases c <;> first | decide | (exfalso; simp at h)
+
+/-- § 10 Abs 2 Satz 1: „Ja“ genau dann, wenn alle drei Voraussetzungen „ja“ sind (für alle Wertungen). -/
+theorem zulassungTheorie_ja_gdw (a b c : Wertung) :
+    zulassungTheorie a b c = .ja ↔ (a = .ja ∧ b = .ja ∧ c = .ja) := by
+  unfold zulassungTheorie
+  cases a <;> cases b <;> cases c <;> decide
+
+/-- Ausgewiesen (Beispiele): ein „nein“ vor offenen Wertungen; alle drei „ja“. -/
+example : zulassungTheorie .nein .offen .offen = .nein ∧ zulassungTheorie .ja .ja .ja = .ja ∧
+    zulassungTheorie .offen .ja .ja = .offen := by
+  decide
+
+/-- § 10 Abs 2 Satz 3 und § 11 Abs 3: Ohne bestandene Theorie ist die Zulassung zur Praxis „nein“, **auch wenn der Nachweis offen ist** (für alle Daten). -/
+theorem zulassungPraxis_ohne_theorie (u : Wertung) (abschluss heute : Datum) :
+    zulassungPraxis false u abschluss heute = .nein := by
+  unfold zulassungPraxis
+  cases u <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- § 10 Abs 2 Satz 3: Nach dem Ende der 18 Monate (für gültige Daten ab 2000: `heute` nach dem Ende der Monatsfrist, `Datum.plusMonate`) ist die Zulassung „nein“,
+    auch wenn der Nachweis der Unterweisung offen ist. -/
+theorem zulassungPraxis_nach_frist (th : Bool) (u : Wertung) (abschluss heute : Datum) (ha : Brauchbar abschluss) (hh : Brauchbar heute)
+    (h : Datum.toTag (Datum.plusMonate abschluss 18) < Datum.toTag heute) :
+    zulassungPraxis th u abschluss heute = .nein := by
+  have hm := brauchbar_plusMonate abschluss 18 ha
+  have hle : Datum.le heute (Datum.plusMonate abschluss 18) = false := by
+    cases hc : Datum.le heute (Datum.plusMonate abschluss 18)
+    · rfl
+    · have := (le_iff_toTag _ _ hh hm).1 hc
+      omega
+  unfold zulassungPraxis
+  simp only [hle, Bool.and_false]
+  cases u <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- § 10 Abs 2 Satz 3: Am Tag des Fristendes oder davor (gültige Daten ab 2000) kommt es nur noch auf Theorie und Nachweis an: „ja“ genau dann, wenn die Theorie bestanden und der Nachweis „ja“ ist. -/
+theorem zulassungPraxis_ja_gdw (th : Bool) (u : Wertung) (abschluss heute : Datum) (ha : Brauchbar abschluss) (hh : Brauchbar heute)
+    (h : Datum.toTag heute ≤ Datum.toTag (Datum.plusMonate abschluss 18)) :
+    zulassungPraxis th u abschluss heute = .ja ↔ (th = true ∧ u = .ja) := by
+  have hm := brauchbar_plusMonate abschluss 18 ha
+  have hle : Datum.le heute (Datum.plusMonate abschluss 18) = true := (le_iff_toTag _ _ hh hm).2 h
+  unfold zulassungPraxis
+  simp only [hle, Bool.and_true]
+  cases th <;> cases u <;> decide
+
+/-- § 10 Abs 2 Satz 3: Das Ende der 18 Monate liegt für jedes gültige Datum ab 2000 546 bis 550 Tage nach dem Abschluss der Ausbildung
+    (Lesart: Monatsfrist nach `Datum.plusMonate`; Folge von `Datum.monate_laenge`). -/
+theorem frist_18_monate_laenge (abschluss : Datum) (ha : Brauchbar abschluss) :
+    Datum.toTag abschluss + 546 ≤ Datum.toTag (Datum.plusMonate abschluss 18) ∧
+    Datum.toTag (Datum.plusMonate abschluss 18) ≤ Datum.toTag abschluss + 550 :=
+  tage_18_monate abschluss ha
+
+/-- Beide Schranken werden erreicht: Abschluss am 31. Jänner 2026 (546 Tage bis zum 31. Juli 2027: der Zeitraum enthält zwei Februare mit je 28 Tagen), am 1. März 2027 (550 Tage, bis 1. September 2028);
+    am Ende noch zulässig, einen Tag später nicht. -/
+theorem frist_18_monate_beispiele :
+    Datum.toTag (Datum.plusMonate ⟨2026, 1, 31⟩ 18) = Datum.toTag ⟨2026, 1, 31⟩ + 546 ∧
+    Datum.toTag (Datum.plusMonate ⟨2027, 3, 1⟩ 18) = Datum.toTag ⟨2027, 3, 1⟩ + 550 ∧
+    zulassungPraxis true .ja ⟨2027, 3, 1⟩ ⟨2028, 9, 1⟩ = .ja ∧
+    zulassungPraxis true .ja ⟨2027, 3, 1⟩ ⟨2028, 9, 2⟩ = .nein ∧
+    zulassungPraxis true .offen ⟨2027, 3, 1⟩ ⟨2028, 9, 2⟩ = .nein ∧
+    zulassungPraxis false .offen ⟨2027, 3, 1⟩ ⟨2028, 9, 1⟩ = .nein := by
+  decide +kernel
+
+/-- **Grenze des Modells:** Die Frist prüft nur das Ende. Ein Prüfungstag vor dem Abschluss der Ausbildung wird nicht abgelehnt (`ja`); die Eingabe setzt voraus, dass die Ausbildung abgeschlossen ist. -/
+theorem zulassungPraxis_vor_abschluss :
+    zulassungPraxis true .ja ⟨2026, 12, 10⟩ ⟨2026, 1, 1⟩ = .ja := by
+  decide
+
+/-! ## Wiederholung, Geltung der Theorie, Täuschung (§ 11 Abs 6) -/
+
+/-- § 11 Abs 6 Satz 1 (Lesart: zwölf Tage ab dem Tag nach der Prüfung): Für gültige Daten ab 2000 darf der Prüfungsteil am Tag `heute` genau dann wiederholt werden, wenn
+    `heute` mindestens 13 Tage nach der nicht bestandenen Prüfung liegt. -/
+theorem wiederholung_gdw (nb heute : Datum) (_hn : Brauchbar nb) (hh : Brauchbar heute) :
+    wiederholungErlaubt nb heute = true ↔ Datum.toTag nb + 13 ≤ Datum.toTag heute := by
+  unfold wiederholungErlaubt wiederholungFruehestens
+  rw [le_iff_toTag _ _ (brauchbar_plusTage nb 13) hh, Datum.toTag_plusTage]
+
+/-- § 11 Abs 6 Satz 1: Wer wiederholen darf, darf es an jedem späteren Tag (gültige Daten ab 2000). -/
+theorem wiederholung_monoton (nb h h' : Datum) (hn : Brauchbar nb) (hh : Brauchbar h) (hh' : Brauchbar h')
+    (hle : Datum.toTag h ≤ Datum.toTag h') (herl : wiederholungErlaubt nb h = true) :
+    wiederholungErlaubt nb h' = true := by
+  rw [wiederholung_gdw nb h hn hh] at herl
+  rw [wiederholung_gdw nb h' hn hh']
+  omega
+
+/-- § 11 Abs 6 Satz 1: Der früheste Tag der Wiederholung ist der Wochentag **vor** dem Prüfungswochentag (13 Tage sind zwei Wochen weniger einen Tag):
+    nach einer Prüfung am Montag (Wochentag 0) der Sonntag (6), am Dienstag der Montag usw. (Rechnung mit der Tageszahl, für jedes Datum). -/
+theorem wiederholung_wochentag (nb : Datum) :
+    Datum.wochentag (wiederholungFruehestens nb) = (Datum.wochentag nb + 6) % 7 := by
+  unfold wiederholungFruehestens
+  rw [Datum.wochentag_plusTage]
+  omega
+
+/-- Ausgewiesen (Beispiel): Prüfung am Donnerstag, dem 10. Dezember 2026: frühestens am Mittwoch, dem 23. Dezember (Wochentage 3 und 2). -/
+example : Datum.wochentag ⟨2026, 12, 10⟩ = 3 ∧ Datum.wochentag (wiederholungFruehestens ⟨2026, 12, 10⟩) = 2 ∧
+    wiederholungFruehestens ⟨2026, 12, 10⟩ = ⟨2026, 12, 23⟩ := by
+  decide +kernel
+
+/-- § 11 Abs 6 Satz 2 mit § 10 Abs 2 Satz 3: Die beiden 18-Monate-Fristen sind im Modell dieselbe Rechnung. Ist der Nachweis „ja“ und die Theorie bestanden, ist die Zulassung zur Praxis „ja“
+    genau dann, wenn die Theorie noch gilt (gleicher Anfangstag vorausgesetzt; für alle Daten, ausgewiesen: entfaltet beide Definitionen). -/
+theorem theorie_gilt_noch_gdw_zulassung (d heute : Datum) :
+    zulassungPraxis true .ja d heute = .ja ↔ theorieGiltNoch d heute = true := by
+  unfold zulassungPraxis theorieGiltNoch
+  cases Datum.le heute (Datum.plusMonate d 18) <;> decide
+
+/-- § 11 Abs 6 Satz 2: Die Theorie gilt an jedem früheren Tag auch (gültige Daten ab 2000): wer die Praxis am Tag `h'` ablegen darf, durfte es an jedem Tag `h` davor
+    (die Eingabe setzt voraus, dass die Theorie schon bestanden war: `theorieGiltNoch` prüft nur das Ende der 18 Monate, siehe `theorie_gilt_vor_bestehen`). -/
+theorem theorie_gilt_frueher (t h h' : Datum) (ht : Brauchbar t) (hh : Brauchbar h) (hh' : Brauchbar h')
+    (hle : Datum.toTag h ≤ Datum.toTag h') (g : theorieGiltNoch t h' = true) : theorieGiltNoch t h = true := by
+  have hm := brauchbar_plusMonate t 18 ht
+  unfold theorieGiltNoch at *
+  rw [le_iff_toTag _ _ hh' hm] at g
+  rw [le_iff_toTag _ _ hh hm]
+  omega
+
+/-- **Grenze des Modells:** `theorieGiltNoch` prüft nur das Ende: Für einen Praxistag vor dem Bestehen der Theorie ist es „wahr“ (Beispiel; die Eingabe setzt voraus, dass die Theorie bestanden ist). -/
+theorem theorie_gilt_vor_bestehen : theorieGiltNoch ⟨2026, 12, 10⟩ ⟨2026, 1, 1⟩ = true := by
+  decide
+
+/-- § 11 Abs 6 Satz 3 (Lesart: frühester Tag ist der Folgetag des Endes der Monatsfrist `Datum.plusMonate`): Der früheste Tag der Wiederholung nach Täuschung liegt 547 bis 551 Tage nach dem Abbruch,
+    für jedes gültige Datum ab 2000 (die 18 Monate, 546 bis 550 Tage, plus der Folgetag). -/
+theorem taeuschung_laenge (abbruch : Datum) (h : Brauchbar abbruch) :
+    Datum.toTag abbruch + 547 ≤ Datum.toTag (taeuschungWiederholungFruehestens abbruch) ∧
+    Datum.toTag (taeuschungWiederholungFruehestens abbruch) ≤ Datum.toTag abbruch + 551 := by
+  have h18 := tage_18_monate abbruch h
+  have hb := brauchbar_plusMonate abbruch 18 h
+  unfold taeuschungWiederholungFruehestens
+  rw [toTag_folgetag' _ hb]
+  omega
+
+/-- Beide Schranken erreicht: Abbruch am 31. Jänner 2026 (547 Tage: 1. August 2027), am 1. März 2027 (551 Tage: 2. September 2028). -/
+theorem taeuschung_beispiele :
+    taeuschungWiederholungFruehestens ⟨2026, 1, 31⟩ = ⟨2027, 8, 1⟩ ∧
+    Datum.toTag (taeuschungWiederholungFruehestens ⟨2026, 1, 31⟩) = Datum.toTag ⟨2026, 1, 31⟩ + 547 ∧
+    taeuschungWiederholungFruehestens ⟨2027, 3, 1⟩ = ⟨2028, 9, 2⟩ ∧
+    Datum.toTag (taeuschungWiederholungFruehestens ⟨2027, 3, 1⟩) = Datum.toTag ⟨2027, 3, 1⟩ + 551 := by
+  decide +kernel
+
+/-! ## Wiedererteilung ohne Gutachten (§ 10 Abs 4) -/
+
+/-- § 10 Abs 4: Ist die Lenkberechtigung nicht durch Fristablauf oder Verzicht erloschen oder wird eine andere Klasse beantragt, ist das Ergebnis „nein“,
+    **auch wenn die Annahme der Befähigung offen ist** (für alle Daten). -/
+theorem wiedererteilung_nein (f : Bool) (erloschen antrag : Datum) (k : Bool) (b : Wertung) (h : f = false ∨ k = false) :
+    ohneGutachtenWiedererteilung f erloschen antrag k b = .nein := by
+  unfold ohneGutachtenWiedererteilung
+  rcases h with h | h <;> subst h <;> cases b <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- § 10 Abs 4 Z 1: Auch nach Ablauf der 18 Monate ist das Ergebnis „nein“, bei offener Befähigung ebenso (gültige Daten ab 2000). -/
+theorem wiedererteilung_zu_spaet (f k : Bool) (erloschen antrag : Datum) (b : Wertung) (he : Brauchbar erloschen) (ha : Brauchbar antrag)
+    (h : Datum.toTag (Datum.plusMonate erloschen 18) < Datum.toTag antrag) :
+    ohneGutachtenWiedererteilung f erloschen antrag k b = .nein := by
+  have hm := brauchbar_plusMonate erloschen 18 he
+  have hle : Datum.le antrag (Datum.plusMonate erloschen 18) = false := by
+    cases hc : Datum.le antrag (Datum.plusMonate erloschen 18)
+    · rfl
+    · have := (le_iff_toTag _ _ ha hm).1 hc
+      omega
+  unfold ohneGutachtenWiedererteilung
+  simp only [hle, Bool.and_false, Bool.false_and]
+  cases b <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- § 10 Abs 4: Innerhalb der Frist ist das Ergebnis genau die Befähigungsannahme (bei Fristablauf oder Verzicht und gleicher Klasse; gültige Daten ab 2000). -/
+theorem wiedererteilung_in_frist (erloschen antrag : Datum) (b : Wertung) (he : Brauchbar erloschen) (ha : Brauchbar antrag)
+    (h : Datum.toTag antrag ≤ Datum.toTag (Datum.plusMonate erloschen 18)) :
+    ohneGutachtenWiedererteilung true erloschen antrag true b = b := by
+  have hm := brauchbar_plusMonate erloschen 18 he
+  have hle : Datum.le antrag (Datum.plusMonate erloschen 18) = true := (le_iff_toTag _ _ ha hm).2 h
+  unfold ohneGutachtenWiedererteilung
+  simp only [hle, Bool.and_self]
+  cases b <;> simp [Wertung.und, Wertung.ofBool]
+
+/-- § 10 Abs 4 Z 1: Das Ende der Antragsfrist liegt 546 bis 550 Tage nach dem Erlöschen (gültige Daten ab 2000; Lesart: Monatsfrist nach `Datum.plusMonate`). -/
+theorem wiedererteilung_frist (erloschen : Datum) (he : Brauchbar erloschen) :
+    Datum.toTag erloschen + 546 ≤ Datum.toTag (Datum.plusMonate erloschen 18) ∧
+    Datum.toTag (Datum.plusMonate erloschen 18) ≤ Datum.toTag erloschen + 550 :=
+  tage_18_monate erloschen he
+
+/-- **Grenze des Modells (Lesart von `ohneGutachtenWiedererteilung`):** Ein Antrag vor dem Erlöschen gilt als rechtzeitig. -/
+theorem wiedererteilung_vor_erloeschen :
+    ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2023, 1, 1⟩ true .ja = .ja := by
+  decide
+
+/-! ## Als erteilt, vorläufiger Führerschein, Feststellungsantrag (§ 13) -/
+
+/-- § 13 Abs 7: Für jede andere Klasse als C ist das Ergebnis unabhängig von Alter und Lehrlingseigenschaft. -/
+theorem gilt_als_erteilt_nur_klasse_c (k : Klasse) (p : Bool) (a a' : Nat) (l l' ae : Bool) (hk : k ≠ .C) :
+    giltAlsErteilt k p a l ae = giltAlsErteilt k p a' l' ae := by
+  unfold giltAlsErteilt
+  simp [hk]
+
+/-- § 13 Abs 7: Ohne Lehrling (`l = false`) ist das Ergebnis in jeder Klasse unabhängig vom Alter. -/
+theorem gilt_als_erteilt_ohne_lehrling (k : Klasse) (p : Bool) (a a' : Nat) (ae : Bool) :
+    giltAlsErteilt k p a false ae = giltAlsErteilt k p a' false ae := by
+  unfold giltAlsErteilt
+  simp
+
+/-- § 13 Abs 7: Mit dem Alter wird es nie schlechter: Gilt die Lenkberechtigung mit dem Alter `a` als erteilt, dann auch mit jedem höheren Alter. -/
+theorem gilt_als_erteilt_alter_monoton (k : Klasse) (p : Bool) (a a' : Nat) (l ae : Bool) (h : a ≤ a')
+    (hg : giltAlsErteilt k p a l ae = true) : giltAlsErteilt k p a' l ae = true := by
+  unfold giltAlsErteilt at *
+  by_cases hk : k = .C <;> cases p <;> cases l <;> cases ae <;> simp [hk] at hg ⊢ <;> omega
+
+/-- § 13 Abs 7, Nicht-Leerheit: Der Lehrling in Klasse C mit 17 Jahren (nein) und mit 18 Jahren (ja); Klasse B mit 17 (ja). -/
+example : giltAlsErteilt .C true 17 true false = false ∧ giltAlsErteilt .C true 18 true false = true ∧
+    giltAlsErteilt .B true 17 true false = true := by
+  decide
+
+/-- § 13 Abs 2: Der vorläufige Führerschein gilt (ohne Zustellung, mit Ausweis) genau an den Tagen, deren Tageszahl von der der Aushändigung bis 28 Tage danach reicht:
+    **29 Kalendertage**, wenn der Tag der Aushändigung mitzählt (gültige Daten ab 2000; Lesart von `vorlaeufigLetzterTag`). -/
+theorem vorlaeufig_tage (aush heute : Datum) (ha : Brauchbar aush) (hh : Brauchbar heute) :
+    vorlaeufigGilt aush heute false true = true ↔
+      (Datum.toTag aush ≤ Datum.toTag heute ∧ Datum.toTag heute ≤ Datum.toTag aush + 28) := by
+  unfold vorlaeufigGilt vorlaeufigLetzterTag
+  rw [Bool.not_false, Bool.and_true, Bool.and_true, Bool.and_eq_true,
+    le_iff_toTag _ _ ha hh, le_iff_toTag _ _ hh (brauchbar_plusTage aush 28), Datum.toTag_plusTage]
+
+/-- § 13 Abs 2: Nach der Zustellung des Führerscheins gilt er nie, ohne Lichtbildausweis nie (für alle Daten). -/
+theorem vorlaeufig_nie_ohne (aush heute : Datum) (z a : Bool) (h : z = true ∨ a = false) :
+    vorlaeufigGilt aush heute z a = false := by
+  unfold vorlaeufigGilt
+  rcases h with h | h <;> subst h <;> simp
+
+/-- § 13 Abs 2: Der letzte Tag hat denselben Wochentag wie die Aushändigung (vier Wochen sind 28 Tage; für jedes Datum). -/
+theorem vorlaeufig_wochentag (aush : Datum) :
+    Datum.wochentag (vorlaeufigLetzterTag aush) = Datum.wochentag aush := by
+  unfold vorlaeufigLetzterTag
+  simp only [Datum.wochentag, Datum.toTag_plusTage]
+  omega
+
+/-- § 13 Abs 1 Satz 4: Der Antrag auf Feststellung ist (bei einer Einschränkung) genau an den Tagen von der Prüfung bis 14 Tage danach möglich: **15 Kalendertage**
+    einschließlich des Prüfungstags (gültige Daten ab 2000; Lesart: 14 Tage ab dem Tag nach der Prüfung); der Fall ohne Einschränkung steht in `feststellungsantrag_ohne_einschraenkung`. -/
+theorem feststellungsantrag_tage (pruefung antrag : Datum) (hp : Brauchbar pruefung) (ha : Brauchbar antrag) :
+    feststellungsantragRechtzeitig true pruefung antrag = true ↔
+      (Datum.toTag pruefung ≤ Datum.toTag antrag ∧ Datum.toTag antrag ≤ Datum.toTag pruefung + 14) := by
+  unfold feststellungsantragRechtzeitig
+  rw [Bool.true_and, Bool.and_eq_true, le_iff_toTag _ _ hp ha, le_iff_toTag _ _ ha (brauchbar_plusTage pruefung 14),
+    Datum.toTag_plusTage]
+
+/-- § 13 Abs 1 Satz 4: Ohne Befristung, Beschränkung oder Auflage gibt es den Antrag nie. -/
+theorem feststellungsantrag_ohne_einschraenkung (pruefung antrag : Datum) :
+    feststellungsantragRechtzeitig false pruefung antrag = false := by
+  unfold feststellungsantragRechtzeitig
+  simp
+
+/-- Beispiele für die Länge: Vorläufiger Führerschein am 10. Dezember 2026 ausgehändigt: gilt am 7. Jänner 2027 (28 Tage später), nicht am 8. Jänner; beide Tage sind
+    Donnerstage (Wochentag 3); der Antrag auf Feststellung am 24. Dezember 2026 noch, am 25. nicht. -/
+theorem vorlaeufig_beispiele :
+    vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 7⟩ false true = true ∧
+    vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 8⟩ false true = false ∧
+    Datum.wochentag ⟨2026, 12, 10⟩ = 3 ∧ Datum.wochentag ⟨2027, 1, 7⟩ = 3 ∧
+    feststellungsantragRechtzeitig true ⟨2026, 12, 10⟩ ⟨2026, 12, 24⟩ = true ∧
+    feststellungsantragRechtzeitig true ⟨2026, 12, 10⟩ ⟨2026, 12, 25⟩ = false := by
+  decide +kernel
+
+/-! ## Prüfungsfahrzeug (§ 12 Abs 2) -/
+
+/-- § 12 Abs 2 Satz 2: Außer der angestrebten Klasse sind nur C für C1 und D für D1 zulässig (für alle Klassenpaare). -/
+theorem pruefungsfahrzeug_nur_zwei_ausnahmen (a f : Klasse) (h : pruefungsfahrzeugKlasse a f = true) (hne : f ≠ a) :
+    (a = .C1 ∧ f = .C) ∨ (a = .D1 ∧ f = .D) := by
+  cases a <;> cases f <;> simp_all [pruefungsfahrzeugKlasse]
+
+/-- § 12 Abs 2 Satz 1: Die angestrebte Klasse ist immer zulässig (für jede Klasse). -/
+theorem pruefungsfahrzeug_selbst (k : Klasse) : pruefungsfahrzeugKlasse k k = true := by
+  simp [pruefungsfahrzeugKlasse]
+
+/-- § 12 Abs 2 mit § 11 Abs 4 Z 3: In den beiden Ausnahmen (C1 auf C, D1 auf D) ist die Mindestdauer der Prüfungsfahrt für beide Klassen gleich (45 Minuten); das Fahrzeug der größeren Klasse macht
+    die Prüfungsfahrt nicht länger. -/
+theorem pruefungsfahrzeug_gleiche_mindestdauer (a f : Klasse) (h : pruefungsfahrzeugKlasse a f = true) :
+    pruefungsfahrtMinuten a = pruefungsfahrtMinuten f := by
+  cases a <;> cases f <;> simp_all [pruefungsfahrzeugKlasse, pruefungsfahrtMinuten]
+
+/-- Nicht-Leerheit: C1 auf C und D1 auf D zulässig; nicht umgekehrt, nicht B auf C. -/
+example : pruefungsfahrzeugKlasse .C1 .C = true ∧ pruefungsfahrzeugKlasse .D1 .D = true ∧
+    pruefungsfahrzeugKlasse .C .C1 = false ∧ pruefungsfahrzeugKlasse .B .C = false := by
+  decide
+
+end AustrianLawLean.FSG.PruefungAllaussagen
