@@ -8,7 +8,7 @@ import AustrianLawLean.AVG.Fristen
 Fassung: RIS, Gebührenanspruchsgesetz (Gesetzesnummer 10002337), geltende Fassung am 13. Dezember 2026. § 2 (`NOR40095131`),
 § 3 (`NOR40095132`), § 4 (`NOR12030090`), § 7 (`NOR12030093`), § 9 (`NOR12030095`), § 12 (`NOR40021642`), § 14 (`NOR40021643`),
 § 15 (`NOR40021644`), § 16 (`NOR12030102`), § 17 (`NOR12030103`), § 18 (`NOR40021645`), § 20 (`NOR40214134`). Zuschlagsverordnungen:
-BGBl. II Nr. 134/2007 § 1 (`NOR40260857`) und BGBl. II Nr. 430/2023 § 1 (`NOR40259332`), § 2 (`NOR40259333`).
+BGBl. II Nr. 134/2007 § 1 (`NOR40260857`), § 2 (`NOR40260858`) und BGBl. II Nr. 430/2023 § 1 (`NOR40259332`), § 2 (`NOR40259333`).
 
 Zitate:
 * **§ 2 Abs 1 GebAG:** „Als Zeuge im Sinn dieses Bundesgesetzes ist jede Person anzusehen, die innerhalb oder außerhalb eines förmlichen
@@ -69,7 +69,7 @@ Zitate:
   1. Euro-Umstellungsgesetzes - Bund, BGBl. I Nr. 98/2001, wird – soweit in Abs. 2 nichts anderes bestimmt wird - ein Zuschlag von 17 vH
   festgesetzt.“ **§ 1 Abs 1 der Verordnung BGBl. II Nr. 430/2023:** „Zu den im GebAG angeführten festen Beträgen einschließlich der zuletzt mit
   Verordnung der Bundesministerin für Justiz zu BGBl. II Nr. 134/2007 festgesetzten Zuschläge wird – soweit in Abs. 2 nichts anderes bestimmt
-  wird - ein Zuschlag von 45 vH festgesetzt.“ **§ 2 Abs 2 der Verordnung BGBl. II Nr. 430/2023:** „Sie ist auf die Gebühren für jene
+  wird - ein Zuschlag von 45 vH festgesetzt.“ **§ 2 der Verordnung BGBl. II Nr. 134/2007:** „(1) Diese Verordnung tritt mit 1. Juli 2007 in Kraft. (2) Sie ist auf die Gebühren für jene Tätigkeiten anzuwenden, welche nach dem In-Kraft-Treten dieser Verordnung begonnen worden sind.“ **§ 2 Abs 2 der Verordnung BGBl. II Nr. 430/2023:** „Sie ist auf die Gebühren für jene
   Tätigkeiten anzuwenden, welche nach dem Inkrafttreten dieser Verordnung begonnen worden sind.“ (Inkrafttreten 1. Jänner 2024, § 2 Abs 1.)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -77,16 +77,15 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG §18"` beim OGH: ein Rechtssatz des LG St. Pölten, RSP0000012, zu den Kosten eines
-Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` und folgende beim VwGH, gelesen: die Rechtssätze unten):
+Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41 Treffer, die ersten zehn gelesen, darunter die Rechtssätze zu § 18 unten):
 
 * **VwGH Ra 2019/16/0081 (8. 3. 2022, `ECLI:AT:VWGH:2022:RA2019160081.L01`):** „§ 18 GebAG 1975 räumt einem selbständig Erwerbstätigen, der durch
   die Befolgung seiner Zeugenpflicht einen Vermögensnachteil erleidet, grundsätzlich ein Wahlrecht zwischen der Pauschalentschädigung nach § 18
   Abs. 1 Z 1 GebAG 1975 und dem Ersatz des tatsächlich entgangenen Einkommens nach § 18 Abs. 1 Z 2 lit. b leg. cit. ein [...]. Letzterer setzt
-  aber voraus, dass der Zeuge für die Verhinderungszeit einen (höheren) konkreten Vermögensschaden bescheinigen kann [...].“ Das Modell
-  (`Zeitwahl`) übernimmt das **Wahlrecht nur für den selbständig Erwerbstätigen**; für den Unselbständigen (Z 2 lit a) steht der Satz nicht im
-  Rechtssatz, das Modell lässt die Wahl dort auch zu (**Analogie**, Lesart).
+  aber voraus, dass der Zeuge für die Verhinderungszeit einen (höheren) konkreten Vermögensschaden bescheinigen kann [...].“ Der Rechtssatz spricht das Wahlrecht nur für den selbständig Erwerbstätigen aus. Das Modell (`Zeitwahl`) kennt diese Unterscheidung nicht und lässt die Wahl
+  für jeden Zeugen zu; für den Unselbständigen (Z 2 lit a) ist das eine **Analogie** (Lesart).
 * **VwGH 2007/17/0124 (14. 12. 2011, `ECLI:AT:VWGH:2011:2007170124.X01`):** „Nur das tatsächlich entgangene, nicht ein nach Durchschnittssätzen
-  zu berechnendes Einkommen ist zu ersetzen“ (zu § 18 Abs 1 Z 2 lit a). Das Modell nimmt den bescheinigten Betrag als Eingabe (`konkreterSchaden`).
+  zu berechnendes Einkommen ist zu ersetzen“ (Normenfeld des Rechtssatzes: § 18 Abs 1 Z 2 lit a, sein Wortlaut spricht von „Einkommen“, das § 18 Abs 1 Z 2 lit b nennt). Das Modell nimmt den bescheinigten Betrag als Eingabe (`konkreterSchaden`).
 * **VwGH 2010/17/0097 (10. 1. 2011, `ECLI:AT:VWGH:2011:2010170097.X01`):** unter einem Stellvertreter nach § 18 Abs 1 Z 2 lit c sei eine Person zu
   verstehen, die den Zeugen während der Zeit seiner Abwesenheit von seinem Betrieb, seinem Unternehmen, seiner Kanzlei etc. vertritt; der Zeuge habe
   nicht nur die Tatsache der Stellvertretung und die Höhe der Kosten zu bescheinigen, „sondern auch die Notwendigkeit der Stellvertretung“. Das
@@ -96,12 +95,12 @@ Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` und folgende 
 
 * **Drei Beträge, ein Rechenweg (`aufwertung_stimmt`):** Die geltenden Beträge der §§ 12, 14, 15 und 18 (Anmerkungen im RIS) ergeben sich genau, wenn
   man den Grundbetrag des Gesetzes zweimal aufwertet, mit 17 vH (Verordnung BGBl. II Nr. 134/2007) und dann mit 45 vH (Verordnung BGBl. II Nr. 430/2023),
-  und jeweils nach § 20 Abs 3 kaufmännisch auf volle 10 Cent rundet (`aufgewertet`). Der Satz prüft den Rechenweg an den sieben Beträgen; die Werte selbst
+  und jeweils nach § 20 Abs 3 kaufmännisch auf volle 10 Cent rundet (`aufgewertet`). Der Satz prüft den Rechenweg an den sechs Posten (fünf verschiedene Beträge, Mittag- und Abendessen sind gleich hoch); die Werte selbst
   stehen als Zahlen im Modell (`Stufe`, `betrag`), sie sind nicht aus dem Rechenweg abgeleitet. Die Anmerkungen im RIS nennen den Zuschlag
   für diese Beträge; dass die Verordnung auf die Beträge der Anlage rundet, ist eine **Lesart** (Rundung nach § 20 Abs 3).
 * **Begonnene Stunde (`begonneneStunden_spec`):** Für jede Dauer von mindestens einer Minute ist die Zahl der Stunden, für die § 18 Abs 1 Z 1 entschädigt,
   die kleinste Zahl `n` mit Dauer ≤ 60 · `n`: Genau 60 Minuten sind eine Stunde, 61 Minuten zwei (`pauschale_grenze`).
-* **Nächtigung nie unter dem Pauschbetrag und nie über dem Dreifachen (`nachtigung_zwischen`):** Wird die Nachtunterkunft bescheinigt teurer, steigt der
+* **Nächtigung nie unter dem Pauschbetrag und nie über dem Dreifachen (`nachtigung_zwischen`):** Bei unvermeidlicher Nächtigung ohne Anspruch auf Schlafwagen oder Kabine: wird die Nachtunterkunft bescheinigt teurer, steigt der
   Ersatz bis zum Dreifachen des Pauschbetrags und nicht darüber (`nachtigung_grenzen`).
 * **Ein Zeuge, der die Aussage verweigert, verliert den Anspruch nur, wenn die Verweigerung ungerechtfertigt ist (`anspruch`):** Ob sie das ist, ist eine
   **Wertung** (Voreinstellung offen, nicht entschieden); feststehende Ausschlüsse (Privatankläger, nicht vernommen) gehen vor (`anspruch_privatankl_nein`).
@@ -181,9 +180,9 @@ def betrag : Stufe → Posten → Nat
   | .ab2024, .nacht => 1800
   | .ab2024, .zeit => 2060
 
-/-- Die Stufe für eine Tätigkeit, die am Tag `t` begonnen hat (Verordnung BGBl. II Nr. 134/2007 § 2 und BGBl. II Nr. 430/2023 § 2 Abs 2: Anwendung auf
-    Tätigkeiten, die nach dem Inkrafttreten begonnen worden sind; Inkrafttreten 1. 7. 2007 und 1. 1. 2024). Vor dem 1. 1. 2002 (Schilling): `none`,
-    nicht modelliert. Die Grenzen sind nach dem Wortlaut „nach dem Inkrafttreten dieser Verordnung begonnen worden sind“ gerechnet: Beginn am Tag des Inkrafttretens zählt als
+/-- Die Stufe für eine Tätigkeit, die am Tag `t` begonnen hat (Verordnung BGBl. II Nr. 134/2007 § 2 und BGBl. II Nr. 430/2023 § 2 Abs 2: Wortlaut jeweils: Anwendung auf
+    Tätigkeiten, die nach dem In-Kraft-Treten (2007) bzw. Inkrafttreten (2023) „begonnen worden sind“; Inkrafttreten 1. 7. 2007 und 1. 1. 2024). Vor dem 1. 1. 2002 (Schilling): `none`,
+    nicht modelliert. Die Grenzen sind nach dem Wortlaut „begonnen worden sind“ gerechnet: Beginn am Tag des Inkrafttretens zählt als
     Beginn an diesem Tag (Lesart, `stufe_grenzen`). -/
 def stufeAm (t : Tag) : Option Stufe :=
   if t < tagNr 2002 1 1 then none
@@ -399,7 +398,7 @@ def verpflegung (s : Stufe) (antritt ende : Nat) : Nat :=
   (if mittagGebuehrt antritt ende then betrag s .mittag else 0) +
   (if abendGebuehrt ende then betrag s .abend else 0)
 
-/-- **Beidseitige Grenzen der Verpflegung (Stufe 2024):** Antritt 6:59 gibt das Frühstück, 7:00 nicht; Mittagessen: Antritt 10:59 und Ende 14:01 ja,
+/-- **Beidseitige Grenzen der Verpflegung (unabhängig von der Stufe):** Antritt 6:59 gibt das Frühstück, 7:00 nicht; Mittagessen: Antritt 10:59 und Ende 14:01 ja,
     Antritt 11:00 nein, Ende 14:00 nein; Abendessen: Ende 19:01 ja, 19:00 nein. -/
 theorem verpflegung_grenzen :
     fruehstueckGebuehrt (6 * 60 + 59) = true ∧ fruehstueckGebuehrt (7 * 60) = false ∧
@@ -497,13 +496,18 @@ theorem kilometergeld_mono (s : Stufe) (a b : Nat) (h : a ≤ b) : kilometergeld
 def fahrpreis (voll ermaessigt : Nat) (freieFahrt ermaessigungsAnspruch : Bool) : Nat :=
   if freieFahrt then 0 else if ermaessigungsAnspruch then ermaessigt else voll
 
+/-- Beispiele zu § 7 Abs 3: freie Fahrt gibt nichts (auch mit Ermäßigungsanspruch), ermäßigte Fahrt den ermäßigten, sonst den vollen Fahrpreis. -/
+theorem fahrpreis_beispiele :
+    fahrpreis 1200 600 true false = 0 ∧ fahrpreis 1200 600 true true = 0 ∧
+    fahrpreis 1200 600 false true = 600 ∧ fahrpreis 1200 600 false false = 1200 := by decide
+
 /-- Die Lage bei Benützung eines Beförderungsmittels, das kein Massenbeförderungsmittel ist (§ 9 Abs 1). -/
 structure AnderesMittel where
   /-- Z 1: Kein Massenbeförderungsmittel benützbar **und** der Fußweg nicht zumutbar (Wertung). -/
   z1 : Wertung := .offen
   /-- Z 2: Die Gebühr ist beim anderen Mittel nicht höher (Pflicht, Tatsache). -/
   z2 : Bool
-  /-- Z 3: Sofortige Vernehmung erforderlich, mit Massenmittel nicht rechtzeitig (vom Gericht bestätigt). -/
+  /-- Z 3: Sofortige Vernehmung erforderlich, mit Massenmittel nicht rechtzeitig (Tatsache; der Wortlaut verlangt hier keine gerichtliche Bestätigung). -/
   z3 : Bool
   /-- Z 4: Körperliches Gebrechen. -/
   z4 : Bool

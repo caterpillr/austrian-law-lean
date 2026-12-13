@@ -15,7 +15,7 @@ von zu Hause auf, kommt um 20:00 Uhr zurück und ist damit 13 Stunden und 30 Min
 bescheinigt. Sie fragt: Habe ich Anspruch, was bekomme ich, und bis wann muss ich das verlangen?
 
 Varianten: (B) A bescheinigt, dass ihr durch den Ausfall ein Einkommen von 300 Euro entgangen ist, und wählt diesen Betrag. (C) A bescheinigt nur 150 Euro Einkommensentgang;
-sie wählt die Pauschale. (D) A weigert sich, auszusagen; ob das ungerechtfertigt ist, ist noch nicht entschieden. (E) A ist Privatklägerin im Strafverfahren. (F) A stellt ihren Antrag
+sie wählt die Pauschale. (D) A weigert sich, auszusagen; ob das ungerechtfertigt ist, ist noch nicht entschieden. (E) A ist Privatanklägerin im Strafverfahren. (F) A stellt ihren Antrag
 erst am Dienstag, 29. Dezember 2026.
 
 ## Was der Fall zeigt
@@ -25,7 +25,7 @@ erst am Dienstag, 29. Dezember 2026.
   Rückkehr nach 19 Uhr), 30,40 Euro (§ 14). Die Frist für den Antrag endet nicht am Freitag, 25. 12. (Feiertag), sondern am Montag, 28. 12. 2026 (Lesart `Regel.art5`, siehe `GebAG.Frist`).
 * **Konkreter Schaden (`variante_konkret`):** Wählt A den bescheinigten Einkommensentgang von 300 Euro, gebühren 300 Euro statt der Pauschale; der Rechtssatz VwGH Ra 2019/16/0081 setzt dafür den Beleg eines „(höheren)“ konkreten
   Schadens voraus. Bescheinigt sie nur 150 Euro (`variante_niedriger`), wäre das Wahlrecht für sie nutzlos; das Modell würde auch 150 Euro zuerkennen (Lesart, weil das Modell die Wahl nicht beschränkt), die Pauschale ist höher.
-* **Offene Verweigerung (`variante_verweigerung`):** Ob die Verweigerung „ungerechtfertigt“ ist (§ 2 Abs 3 Z 1), ist eine Wertung; solange sie offen ist, bleibt der Anspruch offen. Ist A Privatklägerin im Strafverfahren, hat sie ohnehin keinen Anspruch (§ 2 Abs 3 Z 2),
+* **Offene Verweigerung (`variante_verweigerung`):** Ob die Verweigerung „ungerechtfertigt“ ist (§ 2 Abs 3 Z 1), ist eine Wertung; solange sie offen ist, bleibt der Anspruch offen. Ist A Privatanklägerin im Strafverfahren, hat sie ohnehin keinen Anspruch (§ 2 Abs 3 Z 2),
   auch wenn die Wertung offen bleibt (`variante_privatklaegerin`).
 * **Zu spät (`variante_zu_spaet`):** Am 29. Dezember 2026 ist der Antrag nach dem Modell versäumt: Der Anspruch geht „bei sonstigem Verlust“ unter, eine Wiedereinsetzung ist nach VwGH Ro 2024/16/0023 ausgeschlossen.
 
@@ -79,7 +79,7 @@ theorem variante_verweigerung :
     anspruch { musterZeuge with verweigerungUngerechtfertigt := .nein } = .ja := by
   decide
 
-/-- Variante E: Privatklägerin: kein Anspruch, auch bei offener Wertung. -/
+/-- Variante E: Privatanklägerin: kein Anspruch, auch bei offener Wertung. -/
 theorem variante_privatklaegerin :
     anspruch { musterZeuge with anklaeger := true, verweigerungUngerechtfertigt := .offen } = .nein := by
   decide
