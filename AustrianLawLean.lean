@@ -1504,3 +1504,8 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.Faelle.Integrationspflicht
+import AustrianLawLean.Fragen.Integration
+import AustrianLawLean.IntG.Strafen
+import AustrianLawLean.IntG.Vereinbarung
+import AustrianLawLean.IntG.Zielgruppen
