@@ -13,18 +13,19 @@ für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docst
 
 ## Befunde
 
-* **Einschleifen nie über 100 % Grenzbelastung (`einschleifen_nie_ueber_einkommenszuwachs`):** Wenn der Absetzbetrag beim Einschleifen
+* **Einschleifen: Absetzbetrag fällt nie stärker, als das Einkommen steigt (`einschleifen_nie_ueber_einkommenszuwachs`):** Wenn der Absetzbetrag beim Einschleifen
   höchstens um den Abstand der Einkommensgrenzen fällt (`hoch - niedrig ≤ ober - unter`, in Cent), sinkt er bei Mehreinkommen nie um mehr als
-  das Mehreinkommen. Annahme: nur der Absetzbetrag selbst, ohne die Tarifsteuer.
+  das Mehreinkommen. Annahme: Grenzbelastung des Absetzbetrags allein, ohne die Tarifsteuer (mit ihr ist die Gesamtbelastung nicht bewiesen; sie liegt im Bereich des erhöhten Verkehrsabsetzbetrags 2026 bei rund 56 %, `erhoehter_vab_grenzbelastung_ueber_55`).
 * **Verkehrsabsetzbetrag und Pensionistenabsetzbetrag (`vab_nie_mehr_verlust_als_mehreinkommen`, `pab_nie_mehr_verlust_als_mehreinkommen`):**
-  Für die Beträge 2026 und 2027 verliert man durch ein höheres Einkommen vom Verkehrs- oder Pensionistenabsetzbetrag (auch mit Erhöhung und
-  Zuschlag zusammen) nie mehr, als das Einkommen steigt (Lesart des Einschleifens, Rundung nach Annahme des Moduls).
+  Für die Beträge 2026 und 2027 verliert man durch ein höheres Einkommen vom Verkehrsabsetzbetrag (mit Erhöhung und
+  Zuschlag zusammen) und vom Pensionistenabsetzbetrag (erhöht und einfach) nie mehr, als das Einkommen steigt (Lesart des Einschleifens, Rundung nach Annahme des Moduls).
 * **Unterhaltsabsetzbetrag bei Teilzahlung (`uabErfuellteMonate_*`):** Die Zahl der erfüllten Monate ist höchstens zwölf, wächst mit der Zahlung,
-  ist null unter einem vollen Monatsbetrag, zwölf ab zwölf vollen Monatsbeträgen und nie größer als die gezahlten vollen Monatsbeträge.
+  ist null unter einem vollen Monatsbetrag, zwölf genau ab zwölf vollen Monatsbeträgen und nie größer als die gezahlten vollen Monatsbeträge.
 * **Kindermehrbetrag (`kindermehrbetrag_*`):** Tarifsteuer und Kindermehrbetrag ergeben zusammen genau 700 Euro je Kind, solange der Anspruch
-  besteht und die Tarifsteuer darunter liegt; darüber ist er null.
+  besteht, mindestens ein Kind da ist und die Tarifsteuer darunter liegt; ab 700 Euro je Kind Tarifsteuer ist er null.
 * **SV-Rückerstattung (`svRueckerstattung_*`):** Sie übersteigt weder den Deckel noch die negative Steuer, ist ohne negative Steuer null
-  und wächst mit den Beiträgen.
+  und wächst mit den Beiträgen. Bewiesen sind nur diese Einzelgrenzen; dass Erstattung des Alleinverdienerabsetzbetrags und SV-Rückerstattung zusammen die
+  negative Steuer nicht übersteigen, ist nicht bewiesen. Die Rückerstattung rundet ab (`p * sv / 100`).
 
 ## Nicht modelliert
 
@@ -55,7 +56,7 @@ theorem abzug_le_weg (D L a : Nat) (hL : 0 < L) (hD : D ≤ L) : D * a / L ≤ a
 /-- Hilfssatz: Ist der ganze Weg `L` zurückgelegt, ist der Abzug `D`. -/
 theorem abzug_voll (D L : Nat) (hL : 0 < L) : D * L / L = D := Nat.mul_div_cancel D hL
 
-/-- **Satz (Einschleifen nie über 100 % Grenzbelastung, für alle Einkommen):** Fällt der Absetzbetrag beim gleichmäßigen Einschleifen
+/-- **Satz (Einschleifen: Absetzbetrag fällt nie stärker als das Einkommen steigt, für alle Einkommen):** Fällt der Absetzbetrag beim gleichmäßigen Einschleifen
 höchstens um den Abstand der Einkommensgrenzen (`hoch - niedrig ≤ ober - unter`), dann ist für `x ≤ y` der Betrag bei `x` höchstens so
 groß wie der bei `y` plus das Mehreinkommen `y - x` (alles in Cent). Aussage über das Modell des Einschleifens (Rundung zugunsten
 des Steuerpflichtigen, Lesart), nicht über die Tarifsteuer. -/
@@ -189,6 +190,14 @@ example :
       verkehrsabsetzbetragCent betraege2026 true true 1605600 + (1605600 - 1506900) := by
   decide
 
+/-- Beispiel zu `pab_nie_mehr_verlust_als_mehreinkommen` (2026, einfach, Pensionist ohne Dienstverhältnis): Bis 21 614 Euro Pensionseinkünfte 1 020 Euro, ab
+31 494 Euro null; dazwischen fällt er (Einschleifen, Modell). -/
+example :
+    pensionistenabsetzbetragCent betraege2026 false true false false 0 2161400 = 102000 ∧
+    pensionistenabsetzbetragCent betraege2026 false true false false 0 3149400 = 0 ∧
+    pensionistenabsetzbetragCent betraege2026 false true false false 0 2161401 ≤ 102000 := by
+  decide
+
 /-! ## Unterhaltsabsetzbetrag -/
 
 /-- **Satz (erfüllte Monate bei Teilzahlung, Obergrenze):** höchstens zwölf Monate. -/
@@ -215,18 +224,22 @@ theorem uabErfuellteMonate_mono (g g' m : Nat) (h : g ≤ g') :
   · have := Nat.div_le_div_right (c := m) h
     omega
 
-/-- **Satz (Grenzen beidseitig):** Unter einem vollen Monatsbetrag null Monate, ab zwölf vollen Monatsbeträgen zwölf (bei positivem Unterhalt). -/
+/-- **Satz (Grenzen beidseitig):** Unter einem vollen Monatsbetrag null Monate, genau ab zwölf vollen Monatsbeträgen zwölf, darunter weniger als zwölf (bei positivem Unterhalt). -/
 theorem uabErfuellteMonate_grenzen (g m : Nat) (hm : 0 < m) :
-    (g < m → uabErfuellteMonate g m = 0) ∧ (12 * m ≤ g → uabErfuellteMonate g m = 12) := by
+    (g < m → uabErfuellteMonate g m = 0) ∧ (12 * m ≤ g → uabErfuellteMonate g m = 12) ∧
+    (g < 12 * m → uabErfuellteMonate g m < 12) := by
   unfold uabErfuellteMonate
   have hne : m ≠ 0 := by omega
   simp only [hne, ite_false]
-  constructor
+  refine ⟨?_, ?_, ?_⟩
   · intro h
     have : g / m = 0 := Nat.div_eq_of_lt h
     simp [this]
   · intro h
     have : 12 ≤ g / m := (Nat.le_div_iff_mul_le hm).mpr (by omega)
+    omega
+  · intro h
+    have : g / m < 12 := (Nat.div_lt_iff_lt_mul hm).mpr (by omega)
     omega
 
 /-- Beispiel: 400 Euro Unterhalt im Monat; 399,99 Euro gezahlt: kein Monat, 400 Euro: ein Monat, 4 800 Euro und mehr: zwölf Monate. -/
@@ -236,8 +249,8 @@ example :
     uabErfuellteMonate 900000 40000 = 12 := by
   decide
 
-/-- **Satz (Monatsbetrag wächst mit den Kindern, für jede Betragstabelle):** Ein weiteres nicht haushaltszugehöriges Kind
-senkt den monatlichen Unterhaltsabsetzbetrag nie. -/
+/-- **Satz (Monatsbetrag ist schwach monoton in der Kinderzahl, für jede Betragstabelle):** Ein weiteres nicht haushaltszugehöriges Kind
+verringert den monatlichen Unterhaltsabsetzbetrag nie. -/
 theorem uabMonatEuro_mono (b : Betraege) (k : Nat) : uabMonatEuro b k ≤ uabMonatEuro b (k + 1) := by
   cases k with
   | zero => simp [uabMonatEuro]
@@ -271,7 +284,7 @@ theorem kindermehrbetrag_schranken (ber : Bool) (kinder t : Nat) :
     have : ¬ (t < 70000 * kinder) := by omega
     simp [this]
 
-/-- **Satz (Kindermehrbetrag sinkt mit der Tarifsteuer nicht):** Wer weniger Tarifsteuer hat, bekommt nie weniger Kindermehrbetrag. -/
+/-- **Satz (Kindermehrbetrag wächst nie mit der Tarifsteuer):** Mehr Tarifsteuer ergibt nie mehr Kindermehrbetrag; wer weniger Tarifsteuer hat, bekommt nie weniger. -/
 theorem kindermehrbetrag_antiton (ber : Bool) (kinder t t' : Nat) (h : t ≤ t') :
     kindermehrbetragCent ber kinder t' ≤ kindermehrbetragCent ber kinder t := by
   unfold kindermehrbetragCent
@@ -297,6 +310,15 @@ theorem svRueckerstattung_schranken (steuer : Int) (p sv deckel : Nat) :
   · intro h
     have : ¬ steuer < 0 := by omega
     simp [this]
+
+/-- Beispiel (SV-Rückerstattung): 55 % von 2 400 Euro sind 1 320 Euro, bei Deckel 1 300 Euro und negativer Steuer von 2 000 Euro 1 300 Euro; bei negativer Steuer von
+500 Euro 500 Euro; bei Steuer null nichts. Rundung: 55 % von 0,03 Euro sind abgerundet 1 Cent. -/
+example :
+    svRueckerstattungCent (-200000) 55 240000 130000 = 130000 ∧
+    svRueckerstattungCent (-50000) 55 240000 130000 = 50000 ∧
+    svRueckerstattungCent 0 55 240000 130000 = 0 ∧
+    svRueckerstattungCent (-200000) 55 3 130000 = 1 := by
+  decide
 
 /-- **Satz (Monotonie in den SV-Beiträgen):** Wer mehr SV-Beiträge gezahlt hat, bekommt nie weniger zurück. -/
 theorem svRueckerstattung_mono (steuer : Int) (p sv sv' deckel : Nat) (h : sv ≤ sv') :
