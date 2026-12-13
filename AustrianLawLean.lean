@@ -1504,3 +1504,7 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.Faelle.Wettlokal
+import AustrianLawLean.Fragen.Wetten
+import AustrianLawLean.WrWettG.Bewilligung
+import AustrianLawLean.WrWettG.Spielerschutz

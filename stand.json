@@ -51885,6 +51885,158 @@
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40012696",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40013598",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Z 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40014284",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 3 und 4 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40013600",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ],
+      "notiz": "Abs 2 lit d und e zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40012703",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40012676",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40014285",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "LWI40012695",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LWI40012704",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LWI40012705",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1, 2, 5, 6, 8 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "21d",
+      "dokumentnummer": "LWI40014288",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 lit b zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40014291",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Satz 1 und Abs 3 zitiert"
+    },
+    {
+      "kurz": "Wiener Wettengesetz",
+      "land": "Wien",
+      "gesetzesnummer": "20000511",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LWI40012683",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
+      ],
+      "notiz": "Abs 1 Z 1 und 4 zitiert"
     }
   ],
   "judikatur": [
@@ -63674,6 +63826,15 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WettenG Wr",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrWettG/Bewilligung.lean",
+        "AustrianLawLean/WrWettG/Spielerschutz.lean"
       ]
     }
   ],
