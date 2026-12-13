@@ -47476,7 +47476,8 @@
       "nummer": "7",
       "dokumentnummer": "NOR40216795",
       "dateien": [
-        "AustrianLawLean/FSGGV/Sehen.lean"
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
       ]
     },
     {
@@ -47486,7 +47487,8 @@
       "nummer": "8",
       "dokumentnummer": "NOR40131378",
       "dateien": [
-        "AustrianLawLean/FSGGV/Sehen.lean"
+        "AustrianLawLean/FSGGV/Sehen.lean",
+        "AustrianLawLean/FSGGV/SehenAllgemein.lean"
       ]
     },
     {
