@@ -30,10 +30,11 @@ theorem frage_verdachtslage :
     (Anspruch.minderung l .ungerechtfertigt).verdachtslageBeachtlich = false ∧
     (Anspruch.minderung l .ungerechtfertigt).mitverschuldenBeachtlich = true := by decide
 
-/-- **Frage:** Das Verfahren gegen mich wurde nach einem Diversionsangebot (Rücktritt der Staatsanwaltschaft nach dem 11. Hauptstück der StPO) eingestellt, ich war vorher einige Tage in Untersuchungshaft. Habe ich einen Anspruch nach dem StEG?
-    **Antwort:** Nein, die Haftung des Bundes ist bei ungerechtfertigter Haft nach einem Rücktritt von der Verfolgung ausgeschlossen (§ 3 Abs 1 Z 5 StEG). -/
+/-- **Frage:** Das Verfahren gegen mich wurde nach einem Diversionsangebot (Rücktritt der Staatsanwaltschaft nach dem 11. Hauptstück der StPO) eingestellt, ich war vorher einige Tage in Untersuchungshaft. Habe ich wegen der ungerechtfertigten Haft einen Anspruch nach dem StEG?
+    **Antwort:** Nein, die Haftung des Bundes ist bei ungerechtfertigter Haft nach einem Rücktritt von der Verfolgung ausgeschlossen (§ 3 Abs 1 Z 5 StEG). Ein Anspruch wegen gesetzwidriger Haft (§ 2 Abs 1 Z 1) bliebe davon unberührt, hängt aber an der Rechtswidrigkeit der Haft und ist, solange sie nicht feststeht, offen. -/
 theorem frage_diversion :
-    Anspruch.pruefeArt { Anspruch.muster with ausgang := .ausserVerfolgung, diversion := true } .ungerechtfertigt = .ausgeschlossen .diversion := by decide
+    Anspruch.pruefeArt { Anspruch.muster with ausgang := .ausserVerfolgung, diversion := true } .ungerechtfertigt = .ausgeschlossen .diversion ∧
+    Anspruch.pruefeArt { Anspruch.muster with ausgang := .ausserVerfolgung, diversion := true } .gesetzwidrig = .offen := by decide
 
 /-! ## Frist -/
 
@@ -43,7 +44,7 @@ theorem frage_frist_drei_jahre :
     Verfahren.verjaehrt Verfahren.beispielVerjaehrung (tagNr 2029 1 10) = false ∧
     Verfahren.verjaehrt Verfahren.beispielVerjaehrung (tagNr 2029 1 11) = true := by decide
 
-/-- **Frage:** Ich habe den Bund am 1. Dezember 2028 schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
+/-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren, meine Frist endet also am 10. Jänner 2029. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
     **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist dann 90 Tage später, am 10. April 2029 (statt am 10. Jänner 2029). -/
 theorem frage_aufforderung :
     Verfahren.verjaehrt { Verfahren.beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 10) = false ∧
