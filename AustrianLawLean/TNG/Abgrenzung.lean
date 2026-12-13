@@ -48,15 +48,17 @@ Verkauf) einen Timesharing-Vertrag. Welches Rücktrittsrecht gilt: das FAGG (Aus
    andere Ausnahme des Abs 3 zu, steht ihm also nach dem Wortlaut auch das Rücktrittsrecht nach § 3 KSchG zu
    (`kschg_neben_tng`).
 4. Ob das TNG als das speziellere Gesetz § 3 KSchG **verdrängt**, sagt kein Wortlaut und keine im RIS gefundene Entscheidung.
-   Das Modell trägt die Frage als `Wertung` (`kschgVerdraengt`, Voreinstellung offen). Praktisch zählt sie nur, wenn das Ende
+   Das Modell trägt die Frage als `Wertung` (`kschgVerdraengt`, ohne Voreinstellung: der Aufrufer nennt `ja`, `nein` oder `offen` ausdrücklich). Praktisch zählt sie nur, wenn das Ende
    der KSchG-Frist später liegt als das des TNG (`gesamtende`).
 
 ## Wo die beiden Fristen auseinandergehen
 
 Fehlen dem Verbraucher bei Fristbeginn die Informationen nach § 5 Abs 1 TNG, endet die Frist nach § 9 Abs 1 TNG spätestens nach
 drei Monaten und 14 Tagen (Lesart `kumulativ`, siehe `TNG/Ruecktritt.lean`). Ist ihm keine Urkunde mit Belehrung nach § 3 Abs 1
-KSchG ausgefolgt worden, steht ihm das Rücktrittsrecht nach KSchG zwölf Monate und 14 Tage zu. Für jedes gültige Datum ab 2000 endet die
-KSchG-Frist dann mindestens 273 Tage nach dem Ende der TNG-Frist (`ohne_information_kschg_laenger`; 273 wird erreicht, Beispiel
+KSchG ausgefolgt worden, steht ihm das Rücktrittsrecht nach KSchG zwölf Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 2000 endet die
+KSchG-Frist dann mindestens 273 Tage nach dem Ende der TNG-Frist, wenn das Vertragsdokument spätestens am Abschlusstag übergeben wurde und die
+Informationen nie nachgereicht werden (bei späterer Übergabe beginnt die TNG-Frist später, der Abstand ist dann kleiner und kann
+verschwinden) (`ohne_information_kschg_laenger`; 273 wird erreicht, Beispiel
 `beispiel_abstand_273`). Ob die Vertragsunterlagen eine Urkunde im Sinn des § 3 Abs 1 KSchG sind, ist eine Tatsache des Einzelfalls und geht als
 Parameter ein.
 
@@ -140,7 +142,7 @@ theorem z4_trifft_tng_nicht (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschae
 /-- **Satz (Auswärtsgeschäft im Urlaub, Wortlaut):** Für jeden Vertrag im Anwendungsbereich des TNG, den ein Verbraucher
     außerhalb der Geschäftsräume des Unternehmers (oder nach einer Werbefahrt in sie, Abs 2) abgegeben hat, ohne dass eine andere
     Ausnahme des § 3 Abs 3 KSchG zutrifft (Anbahnung durch den Verbraucher, keine Besprechungen, Bagatelle, Abwesenheit des
-    Unternehmers), besteht das Rücktrittsrecht nach § 3 KSchG, und zwar auch dann, wenn der Vertrag ohne Z 9 ein
+    Unternehmers) und der Vertrag kein Versicherungsvertrag ist (`versVG := false`), besteht das Rücktrittsrecht nach § 3 KSchG, und zwar auch dann, wenn der Vertrag ohne Z 9 ein
     FAGG-Geschäft wäre (`b` beliebig). Das ist der Wortlaut ohne eine Verdrängung durch das TNG (*Anwendung*, siehe Kopf). -/
 theorem kschg_neben_tng (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (b : Bool)
     (h : Begriffe.imAnwendungsbereich v = true) (hv : g.verbrauchergeschaeft = true)
@@ -279,8 +281,8 @@ theorem gesamtende_offen_gdw (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat
   | none => simp [gesamtende]
   | some k => cases w <;> by_cases hk : k ≤ t <;> simp [gesamtende, hk] <;> omega
 
-/-- **Satz (nie vor dem TNG-Ende):** Welche Wertung auch gilt, das Ende liegt nie vor dem Ende nach dem TNG. Das entspricht § 1
-    Abs 2 TNG (keine Abweichung zum Nachteil des Verbrauchers). -/
+/-- **Satz (nie vor dem TNG-Ende):** Welche Wertung auch gilt, das Ende liegt nie vor dem Ende nach dem TNG. Das folgt aus dem
+    Fortbestand des Rücktrittsrechts nach §§ 8, 9 TNG neben § 3 KSchG, nicht aus § 1 Abs 2 TNG (der betrifft nachteilige Vereinbarungen). -/
 theorem gesamtende_nie_vor_tng (w : Wertung.Wertung) (t : Nat) (kschg : Option Nat) (e : Nat)
     (h : gesamtende w t kschg = .am e) : t ≤ e := by
   cases kschg with
