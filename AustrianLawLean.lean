@@ -1468,3 +1468,10 @@ import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
+import AustrianLawLean.Faelle.Veranstaltung
+import AustrianLawLean.Fragen.Veranstaltungen
+import AustrianLawLean.WrVG.Anmeldung
+import AustrianLawLean.WrVG.Betrieb
+import AustrianLawLean.WrVG.Spielapparate
+import AustrianLawLean.WrVG.Verfahren
+import AustrianLawLean.WrVG.Zuverlaessigkeit

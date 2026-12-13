@@ -51720,6 +51720,198 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40014294",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean"
+      ],
+      "notiz": "Abs 2 und 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40014295",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean"
+      ],
+      "notiz": "Abs 3 und 4 zitiert; Abs 1 und 2 als eine Wertung"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40014296",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean"
+      ],
+      "notiz": "Abs 1 und 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017592",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40017593",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40017594",
+      "dateien": [
+        "AustrianLawLean/WrVG/Zuverlaessigkeit.lean"
+      ],
+      "notiz": "Abs 2, 3 und 5"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40017595",
+      "dateien": [
+        "AustrianLawLean/WrVG/Zuverlaessigkeit.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40014302",
+      "dateien": [
+        "AustrianLawLean/WrVG/Zuverlaessigkeit.lean"
+      ],
+      "notiz": "Abs 1 und 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017599",
+      "dateien": [
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40017600",
+      "dateien": [
+        "AustrianLawLean/WrVG/Spielapparate.lean",
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 bis 5"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40017615",
+      "dateien": [
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1, 3 Z 7 und 8, 5"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40014310",
+      "dateien": [
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LWI40014314",
+      "dateien": [
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 1"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LWI40017603",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ],
+      "notiz": "nur Abs 8 (Abs 3 als Verweis)"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LWI40017604",
+      "dateien": [
+        "AustrianLawLean/WrVG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 bis 3"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LWI40017621",
+      "dateien": [
+        "AustrianLawLean/WrVG/Betrieb.lean"
+      ],
+      "notiz": "Abs 1 bis 4 und 8, nur ausgewählte Ziffern"
     }
   ],
   "judikatur": [
@@ -63460,6 +63652,16 @@
       "dateien": [
         "AustrianLawLean/GKTG/Tarif.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Wr 2020",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
+        "AustrianLawLean/WrVG/Spielapparate.lean",
+        "AustrianLawLean/WrVG/Verfahren.lean"
       ]
     }
   ],
