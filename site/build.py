@@ -888,6 +888,7 @@ FRAGEN_GRUPPE = {
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean
+    "ElternKindPass": 1,  # AustrianLawLean/Fragen/ElternKindPass.lean
     "Verbraucherkauf, Fernabsatz und Gewährleistung": 4, "Erbrecht und Pflichtteil": 1, "Arbeitsrecht": 2,
     "Straßenverkehr": 6, "Zuständigkeit von Bund und Ländern": 7,
     "Monatsfrist": 6,  # AustrianLawLean/Fragen/Monatsfrist.lean

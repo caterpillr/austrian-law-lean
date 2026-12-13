@@ -51410,6 +51410,226 @@
         "AustrianLawLean/TEG/Verfahren.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274994",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40274995",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280230",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280232",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280233",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40254558",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280235",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40280236",
+      "dateien": [
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40280442",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40280443",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40280444",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40280445",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40280446",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40280447",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40280449",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40280450",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40280451",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40280452",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40281001",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40280454",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40280455",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40281002",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -63126,6 +63346,14 @@
       "dateien": [
         "AustrianLawLean/TEG/Todeszeitpunkt.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "KBGG §7",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ]
     }
   ],
   "abdeckung": [
@@ -63995,6 +64223,64 @@
         "Art. 4": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
         "Art. 2": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)",
         "Art. 79": "nicht modelliert: Änderungsartikel (Novellierung anderer Gesetze, keine eigene Rechtsnorm im ArbVG)"
+      }
+    },
+    {
+      "kurz": "EKPG",
+      "gesetzesnummer": "20012320",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean",
+        "AustrianLawLean/EKPG/Datenhaltung.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Promulgationsklausel",
+        "§ 1": "nicht modelliert: Gegenstand des Gesetzes",
+        "§ 2": "modelliert: Abs 2 (Zeitrahmen bis zum 62. Lebensmonat) im Fenster der neunten Kindesuntersuchung; Abs 1 und 3 nicht",
+        "§ 3": "modelliert: Abs 1 (Träger), Abs 5, 7, 7a und 8 (Kostentragung); Abs 2, 3, 4 und 6 nicht",
+        "§ 4": "modelliert: Abs 7 und 8 (Schließung und Löschung); Abs 1 bis 6 nicht",
+        "§ 5": "modelliert: Abs 6 Z 4 (Zugriff eine Woche); übrige Absätze nicht",
+        "§ 6": "nicht modelliert: Schnittstelle zum Kompetenzzentrum Kinderbetreuungsgeld",
+        "§ 7": "modelliert: Abs 4 (Anonymisierung nach 50 Jahren); Abs 1 bis 3 nicht",
+        "§ 8": "nicht modelliert: Rechte der Schwangeren und der Obsorgeberechtigten",
+        "§ 9": "modelliert: Abs 1 und 2 (Entscheidungsfähigkeit, Vermutung ab 14); Abs 3 nicht",
+        "§ 10": "nicht modelliert: Grundsatz der Nicht-Diskriminierung",
+        "§ 11": "nicht modelliert: Umsetzung der eEKP-Anwendung",
+        "§ 12": "modelliert",
+        "§ 13": "modelliert: Abs 1 Satz 1 (Verpflichtungstermine); Pilotphasen und Abs 2 nicht",
+        "§ 14": "nicht modelliert: Erlassung von Verordnungen",
+        "§ 15": "nicht modelliert: Verweisungen",
+        "§ 16": "nicht modelliert: Vollziehung",
+        "Anl. 1": "nicht modelliert: besondere Befunde",
+        "Anl. 2": "nicht modelliert: übernommene Befunde",
+        "Anl. 3": "nicht modelliert: Daten an das Kompetenzzentrum KBG"
+      }
+    },
+    {
+      "kurz": "EKPUV",
+      "gesetzesnummer": "20013273",
+      "dateien": [
+        "AustrianLawLean/EKPG/Untersuchungsprogramm.lean"
+      ],
+      "bestimmungen": {
+        "§ 0": "nicht modelliert: Titel und Inhaltsübersicht",
+        "§ 1": "nicht modelliert: Zielbestimmung",
+        "§ 2": "modelliert",
+        "§ 3": "modelliert",
+        "§ 4": "modelliert: Fenster der Ultraschalluntersuchungen (freiwillig)",
+        "§ 5": "modelliert: Fenster; die Reihenfolge nach der ersten Untersuchung nicht",
+        "§ 6": "modelliert: Fenster; die Reihenfolge nach der ersten Untersuchung nicht",
+        "§ 7": "modelliert: Fenster; die Reihenfolge nach der ersten Untersuchung nicht",
+        "§ 8": "nicht modelliert: Elternberatung",
+        "§ 9": "modelliert: Abs 1, 2 und 3 mit den Lesarten im Dateikopf; die labormedizinischen Untersuchungen nicht",
+        "§ 10": "modelliert",
+        "§ 11": "modelliert",
+        "§ 12": "modelliert",
+        "§ 13": "modelliert",
+        "§ 14": "modelliert",
+        "§ 15": "modelliert",
+        "§ 16": "nicht modelliert: Inkrafttreten (im Dateikopf zitiert)",
+        "Anl. 1": "nicht modelliert: Inhalt der Untersuchungen der Schwangeren",
+        "Anl. 2": "nicht modelliert: Inhalt der Untersuchungen des Kindes"
       }
     }
   ]

@@ -1459,3 +1459,7 @@ import AustrianLawLean.Grundlagen.Diagramm
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.KSchG.RuecktrittAblauf
 import AustrianLawLean.Grundlagen.DatumJahre
+import AustrianLawLean.EKPG.Datenhaltung
+import AustrianLawLean.EKPG.Untersuchungsprogramm
+import AustrianLawLean.Faelle.ElternKindPass
+import AustrianLawLean.Fragen.ElternKindPass
