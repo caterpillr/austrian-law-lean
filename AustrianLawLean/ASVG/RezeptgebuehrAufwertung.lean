@@ -30,9 +30,9 @@ betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die 
 
 ## Befunde
 
-* **Das Modell reproduziert alle sechs kundgemachten Beträge (`kundgemacht_nachgerechnet`):** Aus dem Betrag des Vorjahres, der jeweiligen
+* **Das Modell reproduziert die fünf kundgemachten Beträge 2021 bis 2025 (`kundgemacht_nachgerechnet`):** Aus dem Betrag des Vorjahres, der jeweiligen
   Aufwertungszahl und der Rundung auf fünf Cent ergeben sich 6,50 (2021), 6,65 (2022), 6,85 (2023), 7,10 (2024) und 7,55 Euro (2025) aus den
-  Beträgen von 2020 bis 2024. Das stützt die Lesart der Rundung (`auf5Runden`, kaufmännisch) und die Reihenfolge (Betrag des Vorjahres, nicht
+  Beträgen von 2020 bis 2024 (6,30 Euro für 2020 ist nur der Ausgangswert). Das stützt die Lesart der Rundung (`auf5Runden`, kaufmännisch) und die Reihenfolge (Betrag des Vorjahres, nicht
   Gesetzesbetrag 4,35 Euro, wird vervielfacht; § 108 Abs 6 Satz 1).
 * **Ausgang von der gerundeten Vorjahreszahl (`fortschreibung`):** Gerechnet wird mit dem am 31. Dezember geltenden, bereits auf fünf Cent
   gerundeten Betrag, nicht mit einem ungerundeten Rechenwert (§ 108 Abs 6 Satz 1; `kundgemacht_nachgerechnet` zeigt, dass diese Lesart die
@@ -42,7 +42,7 @@ betrifft die Aufwertung fester Beträge oder die Rundung der Rezeptgebühr. Die 
 * **Für alle Aufwertungszahlen und Vorjahresbeträge (∀):** Das Ergebnis ist ein Vielfaches von fünf Cent (`fortschreibung_vielfaches`), weicht vom
   genauen Produkt höchstens um 2,5 Cent ab (`fortschreibung_abweichung`), wird mit der Aufwertungszahl und mit dem Vorjahresbetrag nie kleiner
   (`fortschreibung_mono_az`, `fortschreibung_mono_betrag`) und liegt bei einer Aufwertungszahl von mindestens 1,000 nie unter dem Vorjahresbetrag
-  (`fortschreibung_nie_unter_vorjahr`), sofern dieser ein Vielfaches von fünf Cent ist.
+  (`fortschreibung_nie_unter_vorjahr`), sofern dieser ein Vielfaches von fünf Cent ist (für 7,52 Euro und 1,000 ergäbe die Rundung 7,50 Euro).
 * **Schwelle für 2027 (`gebuehr2027_schwelle`):** Mit 7,55 Euro als Betrag vom 31. Dezember 2026 bleibt die Gebühr bei Aufwertungszahlen von 1,000
   bis 1,003 bei 7,55 Euro und steigt ab 1,004 auf mindestens 7,60 Euro (Annahme: die Aufwertungszahl 2027 ist 1,000 oder mehr, § 108a Abs 1 Satz 3).
   Die Aufwertungszahl 2027 war am 13. Dezember 2026 im RIS nicht kundgemacht und bleibt daher Parameter.
@@ -121,6 +121,11 @@ theorem kundgemacht_tabellen :
 bestimmt 755 (§ 809 Abs 3). Das Beispiel zeigt, dass diese Bestimmung die Höhe ändert. -/
 theorem ohne_809_waere_2026_810 :
     fortschreibung 755 1073 = 810 ∧ kundgemacht 2026 = some 755 ∧ fortschreibung 755 1073 ≠ 755 := by
+  decide
+
+/-- **Satz (Rundung im Halbfall, beidseitig):** Unter 2,5 Cent (Produkt 2499 Tausendstel-Cent) wird auf 0 abgerundet, ab genau 2,5 Cent (2500) auf fünf Cent
+aufgerundet; das ist die kaufmännische **Lesart**, der Wortlaut sagt zum Halbfall nichts. -/
+theorem auf5Runden_halbfall : auf5Runden 2499 = 0 ∧ auf5Runden 2500 = 5 ∧ auf5Runden 7499 = 5 ∧ auf5Runden 7500 = 10 := by
   decide
 
 /-- **Satz (Vielfaches von fünf Cent, ∀):** Jede Fortschreibung ist ein Vielfaches von fünf Cent. -/

@@ -91,18 +91,20 @@ theorem frage_rezeptgebuehr_befreit :
 open ASVG.RezeptgebuehrAufwertung in
 /-- **Frage:** Wurde die Rezeptgebühr für 2026 wie in den Jahren davor um die Aufwertungszahl erhöht (1,073 hätte 8,10 Euro ergeben)?
     **Antwort:** Nein. § 809 Abs 3 ASVG bestimmt, dass die Rezeptgebühr für 2026 „nicht zu vervielfachen“ ist; sie blieb bei 7,55 Euro. Rechnet man die
-    Fortschreibung nach § 136 Abs 3 und § 108 Abs 6 ASVG (Betrag vom 31. Dezember mal Aufwertungszahl, auf fünf Cent gerundet) für 2021 bis 2025 nach, trifft sie
-    die Kundmachungen; für 2026 ergäbe sie 8,10 Euro. -/
+    Fortschreibung nach § 136 Abs 3 und § 108 Abs 6 ASVG (Betrag vom 31. Dezember mal Aufwertungszahl, auf fünf Cent gerundet) nach, trifft sie
+    die Kundmachungen (`ASVG.RezeptgebuehrAufwertung.kundgemacht_nachgerechnet` für 2021 bis 2025; hier als Beispiel 2025: 7,10 Euro mal 1,063 gibt 7,55 Euro);
+    für 2026 ergäbe sie 8,10 Euro. -/
 theorem frage_rezeptgebuehr_2026_nicht_aufgewertet :
     kundgemacht 2026 = some 755 ∧ fortschreibung 755 1073 = 810 ∧ fortschreibung 710 1063 = 755 := by
   decide
 
 open ASVG.RezeptgebuehrAufwertung in
 /-- **Frage:** Steigt die Rezeptgebühr 2027, wenn die Aufwertungszahl nur 1,003 beträgt?
-    **Antwort:** Nein, sie bleibt bei 7,55 Euro; ab 1,004 steigt sie auf 7,60 Euro (Annahme: Betrag vom 31. Dezember 2026 7,55 Euro, Rundung auf fünf Cent
+    **Antwort:** Nein, sie bleibt bei 7,55 Euro; ab 1,004 steigt sie auf mindestens 7,60 Euro (für alle Werte ab 1,004: `ASVG.RezeptgebuehrAufwertung.gebuehr2027_schwelle`; Annahme: Betrag vom 31. Dezember 2026 7,55 Euro, Rundung auf fünf Cent
     kaufmännisch; die Aufwertungszahl 2027 war am 13. Dezember 2026 nicht kundgemacht). -/
 theorem frage_rezeptgebuehr_2027_schwelle :
-    gebuehr2027 1003 = 755 ∧ gebuehr2027 1004 = 760 := by
-  decide
+    gebuehr2027 1003 = 755 ∧ gebuehr2027 1004 = 760 ∧ gebuehr2027 1010 = 765 ∧
+    (∀ az, 1004 ≤ az → 760 ≤ gebuehr2027 az) :=
+  ⟨by decide, by decide, by decide, fun az h => (gebuehr2027_schwelle az).2 h⟩
 
 end AustrianLawLean.Fragen.Krankenversicherung
