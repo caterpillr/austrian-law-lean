@@ -43,7 +43,7 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 
 ## Befunde
 
-* **Ein Anspruch und ein Ausschluss sind getrennt (`anspruch_ohne_ausschluss`):** Ein Anspruch dem Grunde nach besteht bei ungerechtfertigter Haft nur, wenn keiner der Ausschlüsse des § 3 Abs 1 Z 2, 3 und 5 vorliegt; bei der Wiederaufnahme keiner der Z 4 und 5. Der Ausschluss der Z 1 (Anrechnung) wirkt auf die Tage und steht in `StEG.Hoehe`.
+* **Ein Anspruch und ein Ausschluss sind getrennt (`anspruch_ohne_ausschluss`):** Ein Anspruch dem Grunde nach besteht bei ungerechtfertigter Haft nur, wenn keiner der Ausschlüsse des § 3 Abs 1 Z 2, 3 und 5 vorliegt (`anspruch_ohne_ausschluss`); bei der Wiederaufnahme nur, wenn keiner der Z 4 und 5 vorliegt (`wiederaufnahme_anspruch_ohne_ausschluss`). Der Ausschluss der Z 1 (Anrechnung) wirkt auf die Tage und steht in `StEG.Hoehe`.
 * **Die gesetzwidrige Haft ist durch die Ausschlüsse der Z 2 bis 5 nie ausgeschlossen (`gesetzwidrig_nie_ausgeschlossen`):** Sie nennen ausdrücklich nur die ungerechtfertigte Haft und die Wiederaufnahme.
 * **Bindung (§ 10) wirkt stärker als die Wertung (`bindung_gibt_anspruch`):** Eine rechtskräftig ausgesprochene Rechtswidrigkeit macht die Haft zur gesetzwidrigen, auch wenn die Wertung im Modell `nein` oder `offen` wäre.
 * **Mitverschulden ist bei Verletzung des Art 5 EMRK oder des PersFrBVG nie zu berücksichtigen (`mitverschulden_nie_bei_verletzung`)**, die Verdachtslage nie nach Freispruch gemäß § 259 Z 3 StPO (`verdachtslage_nie_nach_259z3`).

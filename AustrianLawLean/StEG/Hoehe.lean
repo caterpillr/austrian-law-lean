@@ -26,7 +26,7 @@ Abfrage `ris.py judikatur "StEG 2005 §5"` und `"StEG 2005 §3"` (Justiz); zu §
 
 ## Befunde
 
-* **Der Rahmen wächst linear mit den Tagen (`rahmen_additiv`):** Der Mindestbetrag für zwei Zeiträume ist die Summe der Mindestbeträge; ebenso der Höchstbetrag. Die Höhe hängt nicht an einem Gesamtbetrag, sondern an der Zahl der Tage.
+* **Der Rahmen wächst linear mit den Tagen (`rahmen_additiv`, ohne Anrechnung):** Der Mindestbetrag für zwei Zeiträume ist die Summe der Mindestbeträge; ebenso der Höchstbetrag. Die Höhe hängt nicht an einem Gesamtbetrag, sondern an der Zahl der Tage.
 * **Jeder angerechnete Tag nimmt Mindest- und Höchstbetrag (`anrechnung_senkt_rahmen`, `rahmen_je_angerechnetem_tag`):** Wird die gesamte Zeit angerechnet, bleibt kein Betrag (`ganz_angerechnet_nichts`).
 * **Grenzen (`grenze_ein_tag`):** Für einen Tag sind 20,00 Euro der kleinste und 50,00 Euro der größte Betrag; 19,99 und 50,01 Euro liegen außerhalb.
 * **Nur der Unterhalt kann pfänden (`exekution_nur_unterhalt`).**
