@@ -2,9 +2,10 @@ import AustrianLawLean.LMSVG.Verbote
 import AustrianLawLean.LMSVG.Strafrahmen
 import AustrianLawLean.LMSVG.Verfolgung
 import AustrianLawLean.LMSVG.Probenahme
+import AustrianLawLean.LMSVG.ValorisierungAllaussagen
 
 /-!
-# Fragen: Lebensmittelrecht (Verbote, Strafen, Verfolgung, Probenahme)
+# Fragen: Lebensmittelrecht (Verbote, Strafen, Verfolgung, Probenahme, Valorisierung)
 
 Beispielfragen an die Module von AP 166 (Lebensmittelsicherheits- und Verbraucherschutzgesetz). Die Antworten gelten im Modell (siehe Dateikopf der Module).
 Keine Rechtsauskunft. Siehe README.
@@ -63,5 +64,25 @@ theorem frage_entschaedigung_150_euro :
     entschaedigung ⟨15_000, true, false, false⟩ = .keinAnspruchWertZuGering ∧
     entschaedigung ⟨15_001, true, false, false⟩ = .anspruch := by
   decide
+
+/-! ## Valorisierung der Gebühren -/
+
+open AustrianLawLean.LMSVG.Valorisierung in
+/-- **Frage:** Der Verbraucherpreisindex ist seit der letzten Anpassung der Gebühr für Kontrollen (§ 64 Abs 6 LMSVG) um genau 2 % gestiegen. Wird die Gebühr zum 1. Jänner angehoben? **Antwort:** Nein: Der Betrag ändert sich nur, wenn die Indexerhöhung **mehr als** 2 % beträgt (§ 64 Abs 6 Satz 1 LMSVG); bei genau 2 % bleibt er, und die Erhöhung zählt nach der Lesart des Modells im Folgejahr weiter gegen dieselbe Basis (Satz 2). Das Modell zeigt das für jeden Betrag und jeden Basisindex ab 1 (`AustrianLawLean.LMSVG.ValorisierungAllaussagen.valorisiere_unter_schwelle`, `AustrianLawLean.LMSVG.ValorisierungAllaussagen.valorisiere_ueber_schwelle`); an einem Beispiel: Basis 1000, Index 1020 lässt 100,00 Euro unverändert, Index 1021 ergibt 102,10 Euro. Die tatsächlich kundgemachten Beträge liest das Modell nicht. -/
+theorem frage_valorisierung_zwei_prozent :
+    valorisiere .ab2027 ⟨10_000, 1000⟩ 1020 = some ⟨10_000, 1000⟩ ∧
+    valorisiere .ab2027 ⟨10_000, 1000⟩ 1021 = some ⟨10_210, 1021⟩ ∧
+    valorisiere .ab2027 ⟨10_000, 1000⟩ 900 = some ⟨10_000, 1000⟩ := by
+  decide
+
+open AustrianLawLean.LMSVG.Valorisierung AustrianLawLean.LMSVG.ValorisierungAllaussagen in
+/-- **Frage:** Eine Gebühr von 10,00 Euro müsste wegen eines Indexanstiegs von 1000 auf 1025 angepasst werden. Wie viel macht es aus, dass ab 2027 auf zwei Kommastellen statt auf volle zehn Cent gerundet wird, und kann der Unterschied größer als fünf Cent werden? **Antwort:** Bei der Anpassung zum 1. Jänner 2026 ergibt sich 10,30 Euro (auf zehn Cent gerundet), bei der Anpassung zum 1. Jänner 2027 10,25 Euro; nach der Lesart des Modells beträgt der Unterschied bei gleichem Betrag und gleichem Index nie mehr als fünf Cent (`rundung_fassungen_hoechstens_fuenf_cent`), und hier werden fünf Cent erreicht. -/
+theorem frage_valorisierung_rundung_2027 :
+    (valorisiere (fassungAm ⟨2026, 1, 1⟩) ⟨1000, 1000⟩ 1025).map (·.betragCent) = some 1030 ∧
+    (valorisiere (fassungAm ⟨2027, 1, 1⟩) ⟨1000, 1000⟩ 1025).map (·.betragCent) = some 1025 ∧
+    ∀ (s a b : Stand) (n : Nat), 0 < s.basisIndex → valorisiere .bis2026 s n = some a → valorisiere .ab2027 s n = some b →
+      a.betragCent ≤ b.betragCent + 5 ∧ b.betragCent ≤ a.betragCent + 5 :=
+  ⟨by decide, by decide, fun s a b n hb ha hb' =>
+    (rundung_fassungen_hoechstens_fuenf_cent s a b n hb ha hb').2⟩
 
 end AustrianLawLean.Fragen.Lebensmittel
