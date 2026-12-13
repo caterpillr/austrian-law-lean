@@ -85,6 +85,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Absetzbetraege.lean",
         "AustrianLawLean/EStG/AbsetzbetraegeAllaussagen.lean",
+        "AustrianLawLean/EStG/KindermehrbetragSchwelle.lean",
         "AustrianLawLean/EStG/Tarif.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
