@@ -5775,7 +5775,8 @@
         "AustrianLawLean/Faelle/Wochenbett.lean",
         "AustrianLawLean/MSchG/Entlassungsschutz.lean",
         "AustrianLawLean/MSchG/Mutterschutz.lean",
-        "AustrianLawLean/MSchG/Schutzfristen.lean"
+        "AustrianLawLean/MSchG/Schutzfristen.lean",
+        "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean"
       ]
     },
     {
