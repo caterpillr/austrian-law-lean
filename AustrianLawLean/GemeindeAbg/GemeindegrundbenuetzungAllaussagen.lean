@@ -15,7 +15,7 @@ zulässig.“), § 3 Abs 2 („die Abgabe ist auch für diese Benützungen zu en
 ## Was bewiesen ist (Aussagen mit `∀`; Zahlenbeispiele stehen bei den Sätzen und in den Fragen)
 
 * **Rundung der Abgabe (Annahme 2 des Moduls `Gemeindegrundbenuetzung`: abgerundet):** `abgabe_scharf`: für jeden Satz und alle Nettoerlöse liegt die
-  Abgabe nie über dem genauen Betrag und höchstens einen Cent darunter. `abgabe_null_gdw`: die Abgabe ist genau dann null, wenn Satz mal Nettoerlöse
+  Abgabe nie über dem genauen Betrag und weniger als einen Cent darunter. `abgabe_null_gdw`: die Abgabe ist genau dann null, wenn Satz mal Nettoerlöse
   unter 1000 liegt (also nicht „null bei Satz null“ allein).
 * **Rahmen (§ 2 Abs 1):** `imRahmen_gdw`: mit gegebenem Satz ist er genau bei höchstens 60 Promille im Rahmen. `abgabe_hoechstens_bei_rahmen`: bei jedem
   zulässigen Satz ist die Abgabe höchstens die Abgabe bei 60 Promille. `abgabe_ueber_rahmen`: bei jedem Satz über 60 Promille gibt es Nettoerlöse (jedes
@@ -36,8 +36,8 @@ Aussagen über das Modell, keine Rechtsprechungssätze.
 
 ## Befunde
 
-* **Die Rundung kostet die Gemeinde höchstens einen Cent je Rechnung (`abgabe_scharf`).** Annahme: das Modell rundet ab (Annahme 2 des Moduls
-  `Gemeindegrundbenuetzung`); das Gesetz sagt nichts zur Rundung. Rechnet man die Abgabe für eigene und fremde Leistungen getrennt, kann dadurch
+* **Die Rundung kostet die Gemeinde weniger als einen Cent je Rechnung (`abgabe_scharf`).** Annahme: das Modell rundet ab (Annahme 2 des Moduls
+  `Gemeindegrundbenuetzung`); das Gesetz sagt nichts zur Rundung. Rechnet man die Abgabe für eigene und fremde Leistungen getrennt (Lesart des Moduls `Gemeindegrundbenuetzung`: derselbe Hundertsatz, § 3 Abs 2), kann dadurch
   gegenüber der gemeinsamen Rechnung ein Cent fehlen, nie ein Cent zu viel (`durchleitung_getrennt_gemeinsam`).
 * **Der Rahmen von 6 v.H. ist für Satz und Pauschale derselbe Betrag (`pauschale_gdw_hoechstabgabe`).** Das gilt unter der Lesart, dass die Obergrenze auch für
   die Pauschale gilt (der Wortlaut sagt es nicht; Frage für ein Issue steht im Kopf von `Gemeindegrundbenuetzung`).
@@ -61,7 +61,7 @@ open Gemeindegrundbenuetzung
 /-! ## Rundung -/
 
 /-- § 2 Abs 1 (Annahme 2: abgerundet), für alle Eingaben: Die Abgabe liegt nie über dem genauen Betrag (Satz mal Nettoerlöse durch 1000)
-    und höchstens einen Cent darunter. -/
+    und weniger als einen Cent darunter. -/
 theorem abgabe_scharf (s n : Nat) :
     1000 * abgabe s n ≤ n * s ∧ n * s < 1000 * (abgabe s n + 1) := by
   unfold abgabe
@@ -127,7 +127,7 @@ theorem pauschale_gdw_hoechstabgabe (p n : Nat) :
   omega
 
 /-- Beispiel zu `pauschale_gdw_hoechstabgabe`: Bei Nettoerlösen von 2 Mio. Euro ist die Höchstabgabe 12 000 000 Cent; 12 000 000 Cent sind im Rahmen,
-    12 000 001 nicht. Bei 17 Cent Nettoerlösen ist 1 Cent als Pauschale noch im Rahmen (genau 5,88 v.H.), bei 16 Cent nicht (1 Cent wären 6,25 v.H.). -/
+    12 000 001 nicht. Bei 17 Cent Nettoerlösen ist 1 Cent als Pauschale noch im Rahmen (rund 5,88 v.H.), bei 16 Cent nicht (1 Cent wären 6,25 v.H.). -/
 example : pauschaleImRahmen 12000000 200000000 = true ∧ pauschaleImRahmen 12000001 200000000 = false ∧
     pauschaleImRahmen 1 17 = true ∧ pauschaleImRahmen 1 16 = false := by decide
 
