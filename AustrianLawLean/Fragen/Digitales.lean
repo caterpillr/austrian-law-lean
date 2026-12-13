@@ -72,8 +72,8 @@ theorem frage_plattform_kontaktstelle :
   decide
 
 open KDDG.Strafen KDDG.StrafenAllaussagen in
-/-- **Frage:** Die KommAustria hat einem Anbieter (Weltumsatz im vorangegangenen Geschäftsjahr 10 Milliarden Euro, Geschäftsjahr mit 366 Tagen) einen Bescheid nach § 6 Abs 2 KDD-G zugestellt und ein Zwangsgeld angedroht. Der Anbieter befolgt den Bescheid ein ganzes Geschäftsjahr lang nicht. Beträgt das Zwangsgeld höchstens 5 % des Jahresumsatzes, also 500 Millionen Euro?
-    **Antwort:** Ja, im Modell: Das Gesetz nennt „bis zu 5 % des durchschnittlichen weltweiten Tagesumsatzes […] für jeden Tag der Nichtbefolgung“; nimmt man als Tagesumsatz den Jahresumsatz geteilt durch die Tage des Geschäftsjahrs (Lesart, das Gesetz sagt es nicht), sind 366 Tage ebenso 500 Millionen Euro wie 365 Tage (`zwangsgeld_ganzes_jahr`). Für 30 Tage sind es im Jahr mit 366 Tagen weniger als im Jahr mit 365 Tagen. Das ist der Höchstbetrag, nicht die Strafe selbst; die Bemessung folgt § 6 Abs 4 (nicht modelliert). Das Gesetz nennt neben dem Tagesumsatz auch die „durchschnittlichen weltweiten Tageseinnahmen“; das Modell rechnet nur mit dem Umsatz. -/
+/-- **Frage:** Die KommAustria hat einem Anbieter (Weltumsatz im vorangegangenen Geschäftsjahr 10 Milliarden Euro, Geschäftsjahr mit 366 Tagen) einen Bescheid nach § 6 Abs 2 KDD-G zugestellt und ein Zwangsgeld angedroht. Der Anbieter befolgt den Bescheid 366 Tage lang nicht (so viele Tage, wie das Geschäftsjahr hatte). Beträgt das Zwangsgeld höchstens 5 % des Jahresumsatzes, also 500 Millionen Euro?
+    **Antwort:** Ja, im Modell: Das Gesetz nennt „bis zu 5 % des durchschnittlichen weltweiten Tagesumsatzes […] für jeden Tag der Nichtbefolgung“; nimmt man als Tagesumsatz den Jahresumsatz geteilt durch die Tage des Geschäftsjahrs (Lesart, das Gesetz sagt es nicht), sind 366 Tage ebenso 500 Millionen Euro wie 365 Tage (`zwangsgeld_ganzes_jahr`). Bei weniger Tagen der Nichtbefolgung ist es entsprechend weniger (bei 365 Tagen und 366 Tagen Geschäftsjahr etwas unter 500 Millionen Euro); für 30 Tage sind es im Beispiel bei 366 Tagen Geschäftsjahr weniger als bei 365. Das ist der Höchstbetrag, nicht die Strafe selbst; die Bemessung folgt § 6 Abs 4 (nicht modelliert). Das Gesetz nennt neben dem Tagesumsatz auch die „durchschnittlichen weltweiten Tageseinnahmen“; das Modell rechnet nur mit dem Umsatz. -/
 theorem frage_zwangsgeld_ganzes_jahr :
     zwangsgeldHoechstens (NISG.Einstufung.euro 10000000000) 366 366 = NISG.Einstufung.euro 500000000 ∧
     zwangsgeldHoechstens (NISG.Einstufung.euro 10000000000) 366 30 < zwangsgeldHoechstens (NISG.Einstufung.euro 10000000000) 365 30 := by
@@ -81,7 +81,7 @@ theorem frage_zwangsgeld_ganzes_jahr :
 
 open KDDG.Strafen in
 /-- **Frage:** Der Bescheid nennt den 1. März 2027 als Tag, von dem an Zwangsgeld für jeden Tag der Nichtbefolgung droht. Zählt der 1. März selbst als Tag der Nichtbefolgung, sodass am 3. März 2027 schon drei Tage zu rechnen sind?
-    **Antwort:** Im Modell ja: „von einem in diesem Bescheid genannten Datum an“ wird so gelesen, dass der genannte Tag mitzählt (Lesart, das Gesetz regelt das nicht ausdrücklich; keine Rechtsprechung zum KDD-G). Zählte der genannte Tag nicht mit, wären es am 3. März zwei Tage. Nicht modelliert ist, ob und wann die Nichtbefolgung nach der Aufforderung „unverzüglich“ beginnt. -/
+    **Antwort:** Im Modell ja: „von einem in diesem Bescheid genannten Datum an“ wird so gelesen, dass der genannte Tag mitzählt (Lesart, das Gesetz regelt das nicht ausdrücklich; keine Rechtsprechung zum KDD-G). Zählte der genannte Tag nicht mit, wären es am 3. März zwei Tage. -/
 theorem frage_zwangsgeld_tage :
     tageDerNichtbefolgung ⟨2027, 3, 1⟩ ⟨2027, 3, 3⟩ = 3 := by
   decide +kernel

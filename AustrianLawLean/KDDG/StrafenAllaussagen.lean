@@ -28,8 +28,8 @@ Summe der verhängten Geldstrafen […] zu überweisen“), § 10 Abs 1 (Inkraft
   (`tage_folgetag`), je späterem Tag nie weniger (`tage_monoton`), davor null (`tage_vor_beginn`). Über die Kette `tage_monoton` und `zwangsgeld_monoton`
   gilt: je später der Tag der Beurteilung, desto nie weniger Zwangsgeld (`zwangsgeld_monoton_im_datum`).
 * **RTR-GmbH:** die Hälfte ist abgerundet, der Bund behält mindestens die Hälfte und höchstens einen Cent mehr (`rtr_anteil_scharf`, `bund_rest_mindestens_haelfte`); die
-  Rundung der Summe weicht von einer Rundung je Strafe um höchstens einen Cent je Strafe nach oben ab (`rtr_summe_gegen_einzeln`).
-* **KoPl-G:** es gibt genau einen letzten Tag, an dem es noch gilt: den 16. Februar 2024 (`kopl_g_letzter_tag`).
+  Rundung der Summe weicht von einer Rundung je Strafe bei zwei Strafen um höchstens einen Cent nach oben ab (`rtr_summe_gegen_einzeln`).
+* **KoPl-G (Lesart: „gleichzeitig“ heißt, dass das KoPl-G am Tag des Inkrafttretens nicht mehr gilt):** es gibt genau einen letzten Tag, an dem es noch gilt: den 16. Februar 2024 (`kopl_g_letzter_tag`).
 
 ## Rechtsprechung
 
@@ -45,13 +45,13 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
   für beide Rahmen; § 6 Abs 1 Z 1 nennt „jährlichen Einkommens oder weltweiten Jahresumsatzes“, Z 2 nur den Jahresumsatz, die Grundlagen können verschieden sein.
 * **Das Zwangsgeld für ein ganzes Geschäftsjahr ist 5 % des Jahresumsatzes, gleich ob das Jahr 365 oder 366 Tage hat** (`zwangsgeld_ganzes_jahr`). Das folgt aus der Lesart,
   den durchschnittlichen Tagesumsatz als Jahresumsatz geteilt durch die Tage des Geschäftsjahrs zu nehmen (Modul `Strafen`); das Gesetz sagt es nicht ausdrücklich. Für
-  einen Zeitraum, der kürzer ist als das Geschäftsjahr, ergibt ein 366-Tage-Jahr einen kleineren Höchstbetrag als ein 365-Tage-Jahr
-  (`zwangsgeld_tage_geschaeftsjahr_monoton`).
-* **Rundung beim Zwangsgeld:** Wer jeden Tag auf ganze Cent abrundet, kommt auf bis zu einen Cent je Tag weniger als das Modell mit einer Abrundung am Ende
+  einen Zeitraum, der kürzer ist als das Geschäftsjahr, ergibt ein 366-Tage-Jahr nie einen größeren Höchstbetrag als ein 365-Tage-Jahr
+  (`zwangsgeld_tage_geschaeftsjahr_monoton`; im Beispiel mit 30 Tagen und 10 Milliarden Euro einen kleineren).
+* **Rundung beim Zwangsgeld:** Wer jeden Tag auf ganze Cent abrundet, kommt auf weniger als einen Cent je Tag weniger (bei `d` Tagen weniger als `d` Cent) als das Modell mit einer Abrundung am Ende
   (`zwangsgeld_gegen_tageweise`; Beispiel: Jahresumsatz 100 000 Euro, 365 Tage, 365 Tage Nichtbefolgung: 5 000 Euro gegenüber 4 996,85 Euro tageweise,
   also 315 Cent Abweichung, kleiner als die 365 Tage). Welche Rechnung gemeint ist, sagt das Gesetz nicht; beide sind Lesarten.
 * **Abs 6 sagt nicht, wo gerundet wird**: „jährlich“ und „Summe der verhängten Geldstrafen“ lassen offen, ob je Strafe oder je Jahressumme
-  gerundet wird. Der Unterschied beträgt höchstens einen Cent je Strafe (`rtr_summe_gegen_einzeln`).
+  gerundet wird. Der Unterschied beträgt bei zwei Strafen höchstens einen Cent (`rtr_summe_gegen_einzeln`; für mehr Strafen nicht bewiesen).
 
 ## Nicht modelliert
 
@@ -130,8 +130,8 @@ theorem zwangsgeld_tage_geschaeftsjahr_monoton (u t t' d : Nat) (ht : 0 < t) (h 
   unfold zwangsgeldHoechstens
   exact Nat.div_le_div_left (Nat.mul_le_mul_right _ h) (Nat.mul_pos ht (by omega))
 
-/-- Beispiel zu `zwangsgeld_tage_geschaeftsjahr_monoton`: 30 Tage Nichtbefolgung bei 10 Milliarden Euro Jahresumsatz: im Jahr mit 366 Tagen 4 098 360,65 Euro,
-    im Jahr mit 365 Tagen 4 109 589,04 Euro (Cent abgerundet), also weniger bei mehr Tagen. -/
+/-- Beispiel zu `zwangsgeld_tage_geschaeftsjahr_monoton`: 30 Tage Nichtbefolgung bei 10 Milliarden Euro Jahresumsatz: im Jahr mit 366 Tagen 40 983 606,55 Euro,
+    im Jahr mit 365 Tagen 41 095 890,41 Euro (Cent abgerundet), also weniger bei mehr Tagen. -/
 example : zwangsgeldHoechstens (euro 10000000000) 366 30 = 4098360655 ∧
     zwangsgeldHoechstens (euro 10000000000) 365 30 = 4109589041 ∧
     zwangsgeldHoechstens (euro 10000000000) 366 30 < zwangsgeldHoechstens (euro 10000000000) 365 30 := by decide
@@ -257,12 +257,12 @@ example :
 
 /-! ## Verteilung der Geldstrafen (§ 6 Abs 6) -/
 
-/-- Der Anteil der RTR-GmbH ist abgerundet die Hälfte, der Rest für den Bund ist mindestens die Hälfte und höchstens einen Cent mehr (für jede Summe). -/
+/-- Der Anteil der RTR-GmbH ist die abgerundete Hälfte der Summe (für jede Summe; Lesart der Rundung). -/
 theorem rtr_anteil_scharf (s : Nat) :
     2 * rtrAnteil s ≤ s ∧ s < 2 * rtrAnteil s + 2 := by
   simp only [rtrAnteil]; omega
 
-/-- Der Bund behält (Summe abzüglich RTR-Anteil) mindestens ebenso viel wie die RTR-GmbH, höchstens einen Cent mehr. -/
+/-- Lesart (Folgerung aus Abs 6, nicht Wortlaut): Der Bund behält (Summe abzüglich RTR-Anteil) mindestens ebenso viel wie die RTR-GmbH, höchstens einen Cent mehr. -/
 theorem bund_rest_mindestens_haelfte (s : Nat) :
     rtrAnteil s ≤ s - rtrAnteil s ∧ s - rtrAnteil s ≤ rtrAnteil s + 1 := by
   simp only [rtrAnteil]; omega
