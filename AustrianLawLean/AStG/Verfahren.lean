@@ -239,6 +239,10 @@ theorem ablehnbar_mono_monate (vorgebracht eingereicht : Datum) (m m' : Nat)
     derer die Parteien von der Ablehnung zu verständigen sind (Lesart der Rechnung wie bei § 14). -/
 def verstaendigungsfristEnde (vollstaendig : Datum) : Datum := Datum.plusTage vollstaendig 21
 
+/-- **§ 6 Abs 7 AStG:** Die Verständigung am Tag `verstaendigt` ist rechtzeitig, wenn sie spätestens am Ende der Frist erfolgt. -/
+def verstaendigungRechtzeitig (vollstaendig verstaendigt : Datum) : Bool :=
+  Datum.toTag verstaendigt ≤ Datum.toTag (verstaendigungsfristEnde vollstaendig)
+
 /-- **Satz (drei Wochen, selber Wochentag):** Die Frist endet am selben Wochentag, an dem die Unterlagen vollständig wurden. -/
 theorem verstaendigungsfrist_wochentag (vollstaendig : Datum) :
     Datum.wochentag (verstaendigungsfristEnde vollstaendig) = Datum.wochentag vollstaendig := by
@@ -289,7 +293,8 @@ def teilnahmeFrei (p : Partei) (andersVorgesehen : Bool) : Bool :=
   | .verbraucher => true
   | .unternehmer => !andersVorgesehen
 
-/-- **Satz (der Verbraucher ist nie verpflichtet):** Für den Verbraucher ist die Teilnahme in jedem Fall frei. -/
+/-- **Satz (ausgewiesen, Entfaltung der Definition):** Für den Verbraucher ist die Teilnahme in jedem Fall frei (§ 12 Abs 2; die
+    Einschränkung des Abs 7 gilt nur für Unternehmer). -/
 theorem verbraucher_stets_frei (a : Bool) : teilnahmeFrei .verbraucher a = true := rfl
 
 /-! ## § 18: Hemmung -/
@@ -348,6 +353,11 @@ example : ablehnbarWegenFrist ⟨2027, 3, 15⟩ ⟨2028, 3, 15⟩ 12 = false ∧
 /-- Drei Wochen: Unterlagen vollständig am Montag, 4. Jänner 2027, Ende Montag, 25. Jänner 2027. -/
 theorem verstaendigung_beispiel :
     verstaendigungsfristEnde ⟨2027, 1, 4⟩ = ⟨2027, 1, 25⟩ := by decide +kernel
+
+/-- Drei Wochen, beide Seiten der Grenze: am 25. Jänner 2027 noch rechtzeitig, am 26. Jänner nicht mehr. -/
+theorem verstaendigung_grenze :
+    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 25⟩ = true ∧
+    verstaendigungRechtzeitig ⟨2027, 1, 4⟩ ⟨2027, 1, 26⟩ = false := by decide +kernel
 
 /-- Löschung: Mitteilung am 15. März 2027; drei Jahre laufen bis 15. März 2030, der Zeitraum von drei Monaten vom 16. März bis
     15. Juni 2030; alle drei Ausgänge an den Grenzen. -/

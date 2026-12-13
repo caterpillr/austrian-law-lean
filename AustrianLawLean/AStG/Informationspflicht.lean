@@ -45,8 +45,8 @@ Nicht gefunden (Abfragen: siehe `AStG/Anwendungsbereich.lean`, Abschnitt Rechtsp
 * **Ohne Anwendungsbereich kein Verstoß (`verstoss_feststehend`):** Ist das AStG nach § 1 nicht anwendbar (Voraussetzung fehlt oder
   Ausnahme), ist `verstossW` für jede Lage `nein`, auch bei offener Wertung zur Darstellung.
 * **Wann das Ergebnis offen bleibt (`verstoss_offen_gdw`):** Nur in zwei Lagen: Der Anwendungsbereich ist offen und ein Verstoß
-  steht fest oder könnte an der Darstellung hängen, oder das Gesetz ist anwendbar, kein Verstoß steht fest, der Unternehmer ist
-  eingebunden und die Darstellung ist offen; die Wertung wirkt monoton (`verstoss_monoton`). In allen anderen Lagen steht das
+  steht fest oder könnte an der Darstellung hängen, oder das Gesetz ist anwendbar, kein Verstoß steht fest, die Darstellung ist gefragt (`darstellungGefragt`) und
+  offen; die Wertung wirkt monoton (`verstoss_monoton`). In allen anderen Lagen steht das
   Ergebnis fest (Beispiele `verstoss_beispiele`).
 * **Höchststrafe 750 Euro, beidseitig (`geldstrafe_grenze`).**
 
@@ -105,6 +105,11 @@ def festerVerstoss (l : Lage) : Bool :=
   (l.keineEinigung && (!l.hinweisInForm || !l.teilnahmeAngegeben)) ||
   (l.falscheAngaben && (l.eingebunden || l.keineEinigung))
 
+/-- **§ 19 Abs 2 AStG:** Die Anforderung „in klarer, verständlicher und leicht zugänglicher Weise“ greift nur beim eingebundenen
+    Unternehmer (Abs 1) und nur, wenn er eine Website hat („sofern vorhanden“) oder allgemeine Geschäftsbedingungen verwendet
+    („gegebenenfalls“). -/
+def darstellungGefragt (l : Lage) : Bool := l.eingebunden && (l.hatWebsite || l.hatAgb)
+
 /-- **§ 19 und § 29 AStG:** Ist der Tatbestand des § 29 erfüllt? `ja`: das AStG ist anwendbar und eine Pflicht ist verletzt;
     `nein`: nicht anwendbar oder alle Pflichten erfüllt; `offen`: nur die Wertung zur Darstellung (Abs 2) oder der Anwendungsbereich
     ist offen. Verschulden und Verfolgung sind nicht geprüft. -/
@@ -114,7 +119,7 @@ def verstossW (l : Lage) : Wertung :=
         | .offen => .offen
         | _ => .nein)
     (oder (ofBool (festerVerstoss l))
-      (if l.eingebunden then nicht l.darstellungKlar else .nein))
+      (if darstellungGefragt l then nicht l.darstellungKlar else .nein))
 
 /-- **§ 29 AStG:** Höchstbetrag der Geldstrafe in ganzen Cent (750 Euro). -/
 def hoechststrafeCent : Nat := 75000
@@ -137,20 +142,21 @@ theorem verstoss_monoton (l : Lage) :
   apply Wertung.oder_mono (Wertung.verfeinert_refl _)
   show Wertung.Verfeinert _ _
   dsimp only
+  have e : ∀ v, darstellungGefragt { l with darstellungKlar := v } = darstellungGefragt l := fun _ => rfl
+  simp only [e]
   split
   · exact Wertung.nicht_mono h
   · exact Wertung.verfeinert_refl _
 
 /-- **Satz (offen genau dann, wenn …):** `verstossW` ist genau dann offen, wenn (a) der Anwendungsbereich offen ist und entweder
-    eine Pflicht feststehend verletzt ist oder der Unternehmer eingebunden ist und die Darstellung nicht als klar feststeht, oder
-    (b) das AStG anwendbar ist, keine Pflicht feststehend verletzt ist, der Unternehmer eingebunden ist und die Darstellung offen
-    ist. Sonst steht das Ergebnis fest. -/
+    eine Pflicht feststehend verletzt ist oder die Darstellung gefragt ist (`darstellungGefragt`: eingebunden, mit Website oder allgemeinen Geschäftsbedingungen) und nicht als klar feststeht, oder
+    (b) das AStG anwendbar ist, keine Pflicht feststehend verletzt ist, die Darstellung gefragt ist und offen ist. Sonst steht das Ergebnis fest. -/
 theorem verstoss_offen_gdw (l : Lage) :
     verstossW l = .offen ↔
-      ((l.anwendung = .offen ∧ (festerVerstoss l = true ∨ (l.eingebunden = true ∧ l.darstellungKlar ≠ .ja))) ∨
-        (l.anwendung = .anwendbar ∧ festerVerstoss l = false ∧ l.eingebunden = true ∧ l.darstellungKlar = .offen)) := by
+      ((l.anwendung = .offen ∧ (festerVerstoss l = true ∨ (darstellungGefragt l = true ∧ l.darstellungKlar ≠ .ja))) ∨
+        (l.anwendung = .anwendbar ∧ festerVerstoss l = false ∧ darstellungGefragt l = true ∧ l.darstellungKlar = .offen)) := by
   unfold verstossW
-  cases ha : l.anwendung <;> cases hf : festerVerstoss l <;> cases he : l.eingebunden <;>
+  cases ha : l.anwendung <;> cases hf : festerVerstoss l <;> cases he : darstellungGefragt l <;>
     cases hd : l.darstellungKlar <;> simp [und, oder, nicht, ofBool]
 
 /-- **Satz (Höchststrafe beidseitig):** 750 Euro sind zulässig, ein Cent mehr nicht. -/
@@ -179,6 +185,18 @@ theorem verstoss_beispiele :
     verstossW { beispielKorrekt with anwendung := .voraussetzungFehlt, aufWebsite := false } = .nein ∧
     verstossW { beispielKorrekt with anwendung := .offen } = .nein ∧
     verstossW { beispielKorrekt with anwendung := .offen, aufWebsite := false } = .offen := by decide
+
+/-- Ein eingebundener Unternehmer, der Abs 1 erfüllt hat, ohne Website und ohne allgemeine Geschäftsbedingungen. -/
+def beispielOhneSeiten : Lage :=
+  { beispielKorrekt with hatWebsite := false, aufWebsite := false, hatAgb := false, inAgb := false }
+
+/-- Abs 2 greift nur mit Website oder allgemeinen Geschäftsbedingungen: Ein eingebundener Unternehmer ohne beides, der Abs 1
+    erfüllt hat, verletzt auch bei nicht klarer Darstellung nichts (`nein`, auch bei offener Wertung); mit Website ist die
+    Darstellung gefragt (`ja`). -/
+theorem darstellung_nur_mit_website_oder_agb :
+    verstossW { beispielOhneSeiten with darstellungKlar := .nein } = .nein ∧
+    verstossW { beispielOhneSeiten with darstellungKlar := .offen } = .nein ∧
+    verstossW { beispielKorrekt with hatAgb := false, inAgb := false, darstellungKlar := .nein } = .ja := by decide
 
 /-- Ein Unternehmer ohne Website und ohne allgemeine Geschäftsbedingungen, der nicht eingebunden ist, die Streitigkeit aber
     nicht beilegen konnte und weder hingewiesen noch seine Teilnahme angegeben hat. -/

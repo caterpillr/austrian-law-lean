@@ -60,7 +60,7 @@ Rechtssätze zu „AStG 1999“ (Ausländerbeschäftigung/Studienrecht, nicht di
   Tatsachen-Ausnahme besteht und die Wertung zu Z 3 offen ist; die Monotonie und Exaktheit des Offen-Ausgangs hält
   `pruefen_monoton_exakt` fest.
 * **Auffangstelle ist exklusiv (`zustaendige_auffang_gdw`):** Die Schlichtung für Verbrauchergeschäfte ist genau dann zuständig,
-  wenn keine der Fachstellen Z 1 bis 7 zuständig ist; jede Beschwerde hat genau eine zuständige Stelle (`zustaendige_genau_eine`).
+  wenn keine der Fachstellen Z 1 bis 7 zuständig ist; `zustaendige_faelle` entfaltet die Definition (eine Fachstelle der Z 1 bis 7, sonst die Auffangstelle; je Beschwerde höchstens eine Fachstelle ist Annahme).
 
 ## Nicht modelliert
 
@@ -173,17 +173,32 @@ theorem feststehend_schlaegt_offen (s : Streit) (w : Wertung)
     (h : voraussetzungen s = false ∨ (festeAusnahme s).isSome = true) :
     pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := w } =
       pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := .nein } ∧
-    pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := w } ≠ .offen := by
+    pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := w } ≠ .offen ∧
+    (pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := w } = .voraussetzungFehlt ∨
+      ∃ g, pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := w } = .ausgenommen g) := by
   have hs : ∀ v, voraussetzungen { s with nichtwirtschaftlichAllgemeinesInteresse := v } = voraussetzungen s :=
     fun _ => rfl
   have he : ∀ v, festeAusnahme { s with nichtwirtschaftlichAllgemeinesInteresse := v } = festeAusnahme s :=
     fun _ => rfl
-  rcases h with h | h
-  · simp [pruefen, hs, h]
-  · obtain ⟨g, hg⟩ := Option.isSome_iff_exists.mp h
+  have key : ∀ v, pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := v } = .voraussetzungFehlt ∨
+      ∃ g, pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := v } = .ausgenommen g := by
+    intro v
     by_cases hv : voraussetzungen s = false
-    · simp [pruefen, hs, hv]
-    · simp [pruefen, hs, he, hg, hv]
+    · exact Or.inl (by simp [pruefen, hs, hv])
+    · rcases h with h | h
+      · exact absurd h hv
+      · obtain ⟨g, hg⟩ := Option.isSome_iff_exists.mp h
+        exact Or.inr ⟨g, by simp [pruefen, hs, he, hg, hv]⟩
+  have hne : ∀ v, pruefen { s with nichtwirtschaftlichAllgemeinesInteresse := v } ≠ .offen := by
+    intro v hv
+    rcases key v with k | ⟨g, k⟩ <;> rw [k] at hv <;> cases hv
+  refine ⟨?_, hne w, key w⟩
+  by_cases hv : voraussetzungen s = false
+  · simp [pruefen, hs, hv]
+  · rcases h with h | h
+    · exact absurd h hv
+    · obtain ⟨g, hg⟩ := Option.isSome_iff_exists.mp h
+      simp [pruefen, hs, he, hg, hv]
 
 /-- **Satz (Offen nur an Z 3):** `anwendbarW` ist genau dann offen, wenn alle Voraussetzungen vorliegen, keine
     Tatsachen-Ausnahme besteht und Z 3 offen ist. -/
@@ -216,7 +231,7 @@ theorem pruefen_monoton_exakt (s : Streit) :
   · have key := fun w => feststehend_schlaegt_offen s w fest
     refine ⟨fun a b _ => Or.inr ?_, fun a ha => ?_⟩
     · exact (((key a).1).trans ((key b).1).symm)
-    · exact absurd (Decidable.of_not_not ha) (key a).2
+    · exact absurd (Decidable.of_not_not ha) (key a).2.1
   · have hv : voraussetzungen s = true := by
       cases h : voraussetzungen s
       · exact absurd (Or.inl h) fest
@@ -283,9 +298,10 @@ theorem zustaendige_auffang_gdw (f : Option Stelle) :
   | none => simp [zustaendige]
   | some s => cases s <;> simp [zustaendige]
 
-/-- **Satz (genau eine Stelle):** Zu jeder Beschwerde gibt es genau eine zuständige Stelle; fällt sie in die Zuständigkeit
-    einer Fachstelle, ist es diese. -/
-theorem zustaendige_genau_eine (f : Option Stelle) :
+/-- **Satz (Fälle der Definition, ausgewiesen):** Fällt die Beschwerde in die Zuständigkeit einer Fachstelle der Z 1 bis 7,
+    ist es diese; sonst die Auffangstelle. Das ist die Entfaltung von `zustaendige`; dass es je Beschwerde nur eine Stelle
+    gibt, steckt im Typ der Funktion und setzt voraus, dass höchstens eine Fachstelle zuständig ist (Annahme, nicht bewiesen). -/
+theorem zustaendige_faelle (f : Option Stelle) :
     (∀ s, f = some s → s ≠ .verbrauchergeschaefte → zustaendige f = s) ∧
       (f = none → zustaendige f = .verbrauchergeschaefte) := by
   refine ⟨fun s hs hne => ?_, fun h => by simp [zustaendige, h]⟩
