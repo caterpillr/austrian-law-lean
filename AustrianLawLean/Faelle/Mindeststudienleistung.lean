@@ -12,20 +12,20 @@ Lena Berger beginnt im Wintersemester 2024/25 das Bachelorstudium für das Lehra
 Hochschule. Aus ihrer Handelsakademie lässt sie sich im ersten Semester Prüfungen im Umfang von 8 ECTS anerkennen (alle
 vor dem Studium abgelegt). In den ersten vier Semestern (Wintersemester 2024/25 bis Sommersemester 2026) legt sie
 Prüfungen im Umfang von 10 ECTS ab, die letzte am 15. Juni 2026. Im Herbst 2026 macht sie die Prüfung über 6 ECTS, die ihr
-noch fehlen würden, erst am Montag, 2. November 2026. Bei den Beiträgen des Wintersemesters 2026/27 meldet sie die Fortsetzung
+noch fehlen würden, erst am Mittwoch, 4. November 2026. Bei den Beiträgen des Wintersemesters 2026/27 meldet sie die Fortsetzung
 am 20. Oktober 2026, die Beiträge überweist sie bis 31. Oktober 2026. Eine Behinderung nach § 3 BGStG hat sie nicht.
 
 Verliert sie die Zulassung? Darf sie sich sofort wieder für dasselbe Studium zulassen lassen? Hätte ihr die Anerkennung
-von 60 ECTS aus der Handelsakademie und 40 ECTS aus Berufserfahrung geholfen?
+von 60 ECTS aus der Handelsakademie und 40 ECTS aus Berufserfahrung geholfen? (Für die Mindeststudienleistung ohnehin nicht, weil die Handelsakademie-Prüfungen nicht in den Semestern erbracht wurden; zudem überschritte die Summe das Höchstausmaß.)
 
 ## Was der Fall zeigt
 
 * **Anerkennung außerhalb der Semester zählt nicht.** Die 8 ECTS aus der Handelsakademie stammen aus der Zeit vor dem
-  Studium und zählen für die Mindeststudienleistung nicht (§ 63a Abs 1 Satz 2 HG); die Prüfung vom 2. November 2026
-  kommt einen Tag nach dem 31. Oktober (§ 63a Abs 2 HG): Es bleiben 10 ECTS (`berger_ects`).
+  Studium und zählen für die Mindeststudienleistung nicht (§ 63a Abs 1 Satz 2 HG); die Prüfung vom 4. November 2026
+  kommt nach dem 31. Oktober (einem Samstag; eine Verschiebung des Fristendes nach § 33 Abs 2 AVG ist für die Stichtage dieses Gesetzes nicht modelliert) (§ 63a Abs 2 HG): Es bleiben 10 ECTS (`berger_ects`).
 * **Die Zulassung erlischt.** Mit 10 statt 16 ECTS nach vier Semestern erlischt die Zulassung (§ 59 Abs 1 Z 2a, § 63a
-  Abs 4 HG) mit 1. November 2026 (`berger_erlischt`). Das ist keiner der Fälle des § 59 Abs 3, in denen das Erlöschen
-  schriftlich mitzuteilen ist; Frau Berger kann einen Feststellungsbescheid beantragen (`berger_mitteilung`).
+  Abs 4 HG) mit 1. November 2026 (`berger_erlischt`). Das ist keiner der Fälle des § 59 Abs 3, in denen das Gesetz die schriftliche
+  Mitteilung anordnet; Frau Berger kann einen Feststellungsbescheid beantragen (`berger_mitteilung`).
 * **Wiederzulassung.** Für dasselbe Studium an derselben Pädagogischen Hochschule erst nach Ablauf von zwei
   Studienjahren; ein anderes Studium sperrt § 52 Abs 6 nicht (`berger_neuzulassung`).
 * **Die Meldung der Fortsetzung war rechtzeitig**, aber ohne Folge für die Mindeststudienleistung (`berger_meldung`).
@@ -45,9 +45,9 @@ open AustrianLawLean.HG.Erloeschen
 open AustrianLawLean.HG.Fristen (Semesterart erloeschenAm)
 
 /-- Die Leistungen von Frau Berger: 10 ECTS am 15. Juni 2026; 8 ECTS anerkannt (vor dem Studium erbracht); 6 ECTS
-    am 2. November 2026. -/
+    am 4. November 2026. -/
 def leistungen : List Leistung :=
-  [⟨10, ⟨2026, 6, 15⟩, false, true⟩, ⟨8, ⟨2024, 6, 1⟩, true, false⟩, ⟨6, ⟨2026, 11, 2⟩, false, true⟩]
+  [⟨10, ⟨2026, 6, 15⟩, false, true⟩, ⟨8, ⟨2024, 6, 1⟩, true, false⟩, ⟨6, ⟨2026, 11, 4⟩, false, true⟩]
 
 /-- Nur 10 ECTS zählen. -/
 theorem berger_ects : anrechenbareEcts .winter 2026 leistungen = 10 := by decide
