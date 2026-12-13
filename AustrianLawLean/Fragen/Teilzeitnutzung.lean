@@ -100,7 +100,7 @@ theorem frage_verkaufsveranstaltung_urlaub :
 open TNG.Abgrenzung in
 /-- **Frage:** Ich habe nie die gesetzlich vorgeschriebenen Informationen zum Timesharing erhalten, bekam aber das
     Rücktrittsformular. Der Vertrag wurde am 1. März 2027 bei einer Verkaufsveranstaltung geschlossen, eine Urkunde mit
-    Belehrung nach dem KSchG bekam ich nie. Wie lange kann ich zurücktreten?
+    Belehrung nach dem KSchG bekam ich nie; das Vertragsdokument samt Formblatt habe ich am Abschlusstag bekommen. Wie lange kann ich zurücktreten?
     **Antwort:** Offen. Nach dem TNG (§ 9 Abs 1) endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, im Modell
     106 Tage nach dem Abschluss; nach § 3 Abs 1 KSchG wären es zwölf Monate und 14 Tage (im Modell 379 Tage), wenn das Recht
     nach dem KSchG neben dem TNG besteht. Ob das TNG es verdrängt, ist nicht entschieden: Das Ende bleibt zwischen dem
