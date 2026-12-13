@@ -1510,3 +1510,9 @@ import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 import AustrianLawLean.Fragen.Absetzbetraege
+import AustrianLawLean.Faelle.Privatschulgruendung
+import AustrianLawLean.Fragen.Privatschule
+import AustrianLawLean.PrivSchG.Errichtung
+import AustrianLawLean.PrivSchG.Novelle2027
+import AustrianLawLean.PrivSchG.Oeffentlichkeitsrecht
+import AustrianLawLean.PrivSchG.Schulerhalter

@@ -196,7 +196,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
 THEMA_GESETZ = {
     1: "EheG EPG KBGG FamZeitbG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
-       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG "
+       "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG PrivSchG StudFG SchBG UG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG "
        "WrJSchG BgldJSchG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG",
     3: "MRG RichtWG WEG BTVG WGG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG",
@@ -904,6 +904,7 @@ FRAGEN_GRUPPE = {
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "Lenkberechtigung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
     "Pflichten": 4,
+    "Privatschule": 2,  # AustrianLawLean/Fragen/Privatschule.lean
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7,
 }
 

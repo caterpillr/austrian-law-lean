@@ -49726,9 +49726,13 @@
       "nummer": "24",
       "dokumentnummer": "NOR40273748",
       "dateien": [
+        "AustrianLawLean/PrivSchG/Errichtung.lean",
         "AustrianLawLean/SchUG/Kopftuchverbot.lean"
       ],
-      "notiz": "nur Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €); nicht gesondert modelliert, nur der Tatbestand des SchUG"
+      "notiz": "Abs 1 lit a (Eröffnung ohne Anzeige oder nach Untersagung) und Strafrahmen in PrivSchG/Errichtung.lean; Abs 2: parallele Strafbestimmung für Privatschulen (150 € bis 800 €), nicht gesondert modelliert, nur der Tatbestand des SchUG; ab 1. 1. 2027 neu gefasst (NOR40277616)",
+      "bekannt": [
+        "NOR40277616"
+      ]
     },
     {
       "kurz": "StGG",
@@ -51895,6 +51899,217 @@
       "dateien": [
         "AustrianLawLean/BauRG/Erloeschen.lean"
       ]
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR12118583",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Schulerhalter.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ]
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR12118585",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Schulerhalter.lean",
+        "AustrianLawLean/Fragen/Privatschule.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ],
+      "bekannt": [
+        "NOR40277606"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026; Abs 1 und 2 ab 1. 1. 2027 wörtlich gleich, Abs 3 bis 6 neu"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40277607",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Schulerhalter.lean",
+        "AustrianLawLean/PrivSchG/Errichtung.lean",
+        "AustrianLawLean/Fragen/Privatschule.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ],
+      "bekannt": [
+        "NOR40277621"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026; Abs 1 und 4 ab 2027 mit Lehrbefähigung für allgemeinbildende Pflichtschulen"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40277605",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Novelle2027.lean",
+        "AustrianLawLean/PrivSchG/Errichtung.lean"
+      ],
+      "notiz": "nur die künftige Fassung ab 1. 1. 2027 (Abs 3 Satz 1, Sechsmonatsfrist) zitiert; die bis 31. 12. 2026 geltende Fassung des § 3 (NOR12118584) ist nicht zitiert"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12118588",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Errichtung.lean",
+        "AustrianLawLean/Fragen/Privatschule.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ],
+      "bekannt": [
+        "NOR40277608"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026 (Anzeige, Untersagung binnen zwei Monaten); ab 2027 Genehmigung"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12118589",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Errichtung.lean"
+      ],
+      "bekannt": [
+        "NOR40277609"
+      ],
+      "notiz": "nur Abs 2 und 3 zitiert; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12118592",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Errichtung.lean"
+      ],
+      "bekannt": [
+        "NOR40277611"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026; Abs 4 entfällt ab 1. 1. 2027"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR12118594",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40197041",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ]
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR12118596",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ],
+      "bekannt": [
+        "NOR40277613"
+      ],
+      "notiz": "Fassung bis 31. 12. 2026; ab 1. 1. 2027 Verleihung auf Dauer und Prüfpflicht (Novelle2027)"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12118597",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean",
+        "AustrianLawLean/Faelle/Privatschulgruendung.lean"
+      ],
+      "bekannt": [
+        "NOR40277614"
+      ],
+      "notiz": "nur Abs 1 zitiert; Fassung bis 31. 12. 2026"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR12118598",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean"
+      ],
+      "notiz": "nur im Kopf erwähnt (Abs 2 nicht modelliert)"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12118599",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean"
+      ],
+      "notiz": "nur Abs 5 und 6 modelliert"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40212210",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean",
+        "AustrianLawLean/Fragen/Privatschule.lean"
+      ],
+      "notiz": "Abs 1 und 2"
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "27b",
+      "dokumentnummer": "NOR40277620",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Novelle2027.lean"
+      ],
+      "notiz": "Abs 1 bis 7 (Übergangsbestimmung); Abs 1 bis 6 ab 1. 1. 2027 (NOR40277622), Abs 7 seit 20. 5. 2026",
+      "bekannt": [
+        "NOR40277622"
+      ]
+    },
+    {
+      "kurz": "PrivSchG",
+      "gesetzesnummer": "10009266",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "NOR40277618",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Novelle2027.lean"
+      ],
+      "notiz": "nur Abs 16 (Inkrafttreten der Novelle BGBl. I Nr. 31/2026)"
     }
   ],
   "judikatur": [
@@ -63684,6 +63899,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/BauRG/Bestellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PrivSchG §14",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/PrivSchG/Oeffentlichkeitsrecht.lean"
       ]
     }
   ],
