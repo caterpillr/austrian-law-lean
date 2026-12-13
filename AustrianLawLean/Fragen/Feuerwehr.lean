@@ -1,0 +1,108 @@
+import AustrianLawLean.WrFwG.Mitglieder
+import AustrianLawLean.WrFwG.Betrieb
+import AustrianLawLean.TirLFG.Mitglieder
+import AustrianLawLean.TirLFG.Kosten
+import AustrianLawLean.SbgFwG.Mitglieder
+import AustrianLawLean.SbgFwG.Kosten
+import AustrianLawLean.BgldFwG.Mitglieder
+import AustrianLawLean.BgldFwG.Kosten
+
+/-!
+# Fragen: Freiwillige Feuerwehr in Wien, Tirol, Salzburg und dem Burgenland
+
+Beispielfragen an die Module `WrFwG`, `TirLFG`, `SbgFwG` und `BgldFwG`. Die Antworten gelten im Modell (siehe Dateikopf der Module).
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Feuerwehr
+
+/-! ## Mitglied werden und Mitglied bleiben -/
+
+open WrFwG.Mitglieder in
+/-- **Frage:** Ich bin in Wien am 1. Juli 2009 geboren und möchte am 13. Dezember 2026, mit 17 Jahren, zur Freiwilligen Feuerwehr. Ich wohne im Gebiet, bin nicht vorbestraft und gesund. Brauche ich die Zustimmung meiner Eltern?
+    **Antwort:** Ja, nach § 5 Abs 4 W-FWG dürfen Minderjährige nur mit Zustimmung der gesetzlichen Vertretung aufgenommen werden; mit 17 sind Sie minderjährig. Mit Zustimmung (und bejahter Eignung und gutem Leumund, die das Modell als
+    Wertungen offenlässt) ist die Aufnahme zulässig, ohne Zustimmung nicht. -/
+theorem frage_wien_zustimmung :
+    aufnahme ⟨⟨2009, 7, 1⟩, true, false, true, .ja, .ja⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    aufnahme ⟨⟨2009, 7, 1⟩, true, false, false, .ja, .ja⟩ ⟨2026, 12, 13⟩ = .nein := by
+  decide
+
+open WrFwG.Mitglieder in
+/-- **Frage:** Ich bin am 10. März 1976 geboren. Kann ich mich am 10. März 2026, meinem 50. Geburtstag, noch bei einer Wiener Freiwilligen Feuerwehr melden?
+    **Antwort:** Ja, nach der im Modell gewählten Lesart („Höchstalter von 50 Jahren“ heißt: das 51. Lebensjahr ist noch nicht vollendet) schon; erst am 10. März 2027, dem 51. Geburtstag, nicht mehr. Der Wortlaut des § 5 Abs 4 W-FWG nennt den Tag nicht,
+    nach der engeren Lesart wären Sie am 50. Geburtstag schon zu alt. -/
+theorem frage_wien_hoechstalter :
+    aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2026, 3, 10⟩ = true ∧ aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by
+  decide
+
+open TirLFG.Mitglieder in
+/-- **Frage:** Ich bin in Tirol am 1. Juni 1962 geboren und bei der Freiwilligen Feuerwehr aktiv. Darf ich am 31. Dezember 2027 noch aktiven Dienst leisten, und am 1. Jänner 2028?
+    **Antwort:** Ja am 31. Dezember 2027, nein am 1. Jänner 2028: Der aktive Dienst endet mit dem Ablauf des Jahres, in dem Sie das 65. Lebensjahr vollenden (§ 17 Abs 1 LFG 2001); danach gehören Sie der Reserve an, sofern Sie nicht auf eigenes Ansuchen außer Dienst gestellt werden. -/
+theorem frage_tirol_aktivdienst :
+    imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = true ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
+  decide
+
+open TirLFG.Mitglieder in
+/-- **Frage:** In unserer Tiroler Gemeinde finden sich nur 15 Beitrittswillige für eine neue Freiwillige Feuerwehr. Genügt das?
+    **Antwort:** Offen: Nach § 2 Abs 2 LFG 2001 sind 20 Mitglieder die Regel (eine Löschgruppe mit doppelter Besetzung, nach der Lesart des Modells), mit nur einer Löschgruppe (ab 10 Mitgliedern) geht es nur, wenn die Ausrüstung die Aufgaben sicherstellt;
+    ob das so ist, entscheidet das Modell nicht. -/
+theorem frage_tirol_mindeststaerke :
+    bildungMoeglich 15 .offen = .offen ∧ bildungMoeglich 20 .nein = .ja ∧ bildungMoeglich 9 .ja = .nein := by
+  decide
+
+open SbgFwG.Mitglieder in
+/-- **Frage:** Ich bin am 20. Juni 2011 geboren (Salzburg). Kann ich am 20. Juni 2026 in den aktiven Dienst der Freiwilligen Feuerwehr, und wann endet das?
+    **Antwort:** Ja, ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081. Ob Sie körperlich und geistig
+    geeignet und verlässlich sind, ist davon unabhängig. -/
+theorem frage_salzburg_aktivalter :
+    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = true ∧
+    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 19⟩ = true ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 20⟩ = false := by
+  decide
+
+open SbgFwG.Mitglieder in
+/-- **Frage:** In unserer Salzburger Feuerwehr sind 30 Mitglieder wahlberechtigt, aber nur 19 zur Wahl des Ortsfeuerwehrkommandanten gekommen. Kann gewählt werden?
+    **Antwort:** Nein, nicht sofort: Es müssen mindestens zwei Drittel anwesend sein (20 von 30); nach einer halben Stunde Zuwarten wird aber ohne Rücksicht auf die Anzahl der Anwesenden gewählt (§ 9 Abs 1 Salzburger Feuerwehrgesetz 2018). -/
+theorem frage_salzburg_wahl :
+    wahlMoeglich 30 19 false = false ∧ wahlMoeglich 30 19 true = true ∧ wahlMoeglich 30 20 false = true := by
+  decide
+
+open BgldFwG.Mitglieder in
+/-- **Frage:** Ich wurde in Burgenland zu 12 Monaten Freiheitsstrafe (bedingt, vorsätzliche Tat) verurteilt und möchte aktives Mitglied werden. Darf ich?
+    **Antwort:** Ja, dieses Urteil allein steht dem nicht entgegen: Es schließt Sie nach § 41 Abs 3 Z 5 lit a Bgld. FwG 2019 nicht aus (die Strafe ist nicht „mehr als einjährig“ und nicht mehr als sechs Monate unbedingt); bei 12 Monaten und einem Tag wäre es anders. Andere Voraussetzungen
+    (Tauglichkeit, Wohnsitz) bleiben. -/
+theorem frage_bgld_vorstrafe :
+    Verurteilung.schliesstAus ⟨true, ⟨12, 0⟩, ⟨0, 0⟩, false⟩ = false ∧ Verurteilung.schliesstAus ⟨true, ⟨12, 1⟩, ⟨0, 0⟩, false⟩ = true := by
+  decide
+
+open BgldFwG.Mitglieder in
+/-- **Frage:** Kann in Burgenland die Feuerwehrkommandantin oder der Feuerwehrkommandant im Schaltjahr 2028 am 29. Februar gewählt werden?
+    **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten; der 28. Februar 2026 ist im Fenster, der 29. Februar 2028 liegt außerhalb. -/
+theorem frage_bgld_wahltermin :
+    Ebene.imFenster .feuerwehr ⟨2026, 1, 1⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2026, 2, 28⟩ = true ∧
+    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = false := by
+  decide
+
+/-! ## Kosten und Strafen -/
+
+open WrFwG.Betrieb in
+/-- **Frage:** Ich will in Wien eine Betriebsfeuerwehr aufstellen. Ist die Anzeige am 2. März 2026 noch rechtzeitig, wenn die Absicht am 2. Februar 2026 gefasst wurde, und am 3. März 2026?
+    **Antwort:** Ja am 2. März 2026, nein am 3. März 2026: Die Anzeige ist binnen vier Wochen zu erstatten (§ 14 Abs 2 W-FWG; im Modell 28 Tage); die Verletzung ist strafbar (Strafrahmen bis 3 600 Euro nach § 16 Abs 1a). -/
+theorem frage_wien_anzeige :
+    anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = true ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = false ∧
+    Uebertretung.betriebsfeuerwehr.hoechststrafeCent = 360000 := by
+  unfold anzeigeRechtzeitig vierWochenEnde
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+open BgldFwG.Kosten in
+/-- **Frage:** Die Feuerwehr im Burgenland hat bei einem Brand mein Haus gelöscht und dabei Schaummittel verbraucht. Muss ich etwas zahlen?
+    **Antwort:** Ja, aber nur für die verbrauchten Sondereinsatzmittel (Schaummittel; „jedenfalls zu ersetzen“), den Einsatz selbst nicht („jedenfalls zu ersetzen“, § 64 Abs 1 Satz 2 Bgld. FwG 2019). -/
+theorem frage_bgld_brand : Anlass.brand.kostenfolge = .nurSondereinsatzmittel := by decide
+
+open SbgFwG.Kosten in
+/-- **Frage:** Der Salzburger Feuerwehr entstand durch meinen verschuldeten Einsatz ein Aufwand, den ich nach dem Tarif mit 100 Euro ersetzen soll. Darf die Gemeinde mehr verlangen?
+    **Antwort:** Ja, aber nur mit einem Beschluss der Gemeindevertretung (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss genau der Tarif, weniger ist nach der Lesart des Modells nicht vorgesehen. -/
+theorem frage_salzburg_tarif :
+    ersatzZulaessig 10001 10000 false = false ∧ ersatzZulaessig 10001 10000 true = true ∧ ersatzZulaessig 10000 10000 false = true := by
+  decide
+
+end AustrianLawLean.Fragen.Feuerwehr
