@@ -38,11 +38,11 @@ Alle Aussagen gelten für **jede** Anzahl, jeden Betrag (Cent), jede Fläche und
 * **Kärntner Motorbootabgabe (`motorboot_befreit_gdw`, `motorboot_kw_mono`, `motorboot_elektro_pauschal`, `motorboot_2027_nicht_niedriger`):** Befreit ist genau unter 1 kW oder bei E-Antrieb unter 4,4 kW. Ohne E-Antrieb wächst die Abgabe
   mit der Leistung nie ab; mit E-Antrieb ist sie ab 4,4 kW ein fester Betrag. Die Abgabe wird mit dem Wechsel zum 1. 1. 2027 für keine Leistung niedriger (bezogen auf den geltenden Wert 2026 und den Betrag des Gesetzes
   oder den geltenden Wert 2027, jeweils in der Lesart von `Sonderabgaben`). Die Einnahmengrenze der Gewerbsmäßigkeit (`gewerbsmaessig_ab2027_dann_2026`, `gewerbsmaessig_geltend_dann_grundbetrag`) ist ab 2027 strenger:
-  Wo eine ausschließlich gewerbsmäßige Verwendung nach der Fassung 2027 anzunehmen ist, ist sie es auch nach der Fassung 2026 (wegen der höheren Grenze, nicht umgekehrt).
+  Wo die (notwendige) Bedingung einer ausschließlich gewerbsmäßigen Verwendung nach der Fassung 2027 erfüllt ist, ist sie es auch nach der Fassung 2026 (wegen der höheren Grenze, nicht umgekehrt).
 * **Niederösterreichische Seuchenvorsorgeabgabe (`seuche_mono_liter`, `seuche_bis_3500`, `seuche_schritt`, `seuche_2027_nicht_niedriger`):** Mehr Restmüllvolumen kostet nie weniger; bis 3.500 Liter gilt der Sockel; über 3.500 Liter
   steigt der Betrag je weitere 1.000 Liter um denselben Steigerungsbetrag; der Wechsel zum 1. 1. 2027 macht für kein Volumen niedriger.
 * **Steiermark, Kurabgabe (`kurabgabe_none_gdw`, `kurabgabe_befreit`, `kurabgabe_voll`, `kurabgabe_hoechstens`):** Ein Satz über einem Euro ergibt für jede Nächtezahl `none`; ein Kind unter 15 und eine Person mit Hauptwohnsitz im Kurort zahlen nie etwas;
-  alle anderen zahlen genau Satz mal Nächte, nie mehr als einen Euro je Nacht.
+  alle anderen zahlen im Modell genau Satz mal Nächte (weitere Befreiungen und Ermäßigungen des Gesetzes, etwa Aufenthalt über ein Jahr, sind nicht modelliert), nie mehr als einen Euro je Nacht.
 * **Steiermark, Bauabgabe (`bauabgabe_nah`, `bauabgabe_mono`, `bauabgabe_geltend_ge`, `bauabgabe_erdgeschoss_teurer`):** Die Abrundung kostet weniger als einen Cent. Mehr Fläche wird nie billiger; Fläche im Erdgeschoss
   ist nie billiger als dieselbe Fläche in einem übrigen Geschoss.
 
@@ -251,7 +251,7 @@ theorem motorboot_2027_nicht_niedriger (s s' : Stufe) (elektro : Bool) (k : Nat)
 /-- Beispiel: 20 kW: 49,80 Euro (Verordnung 2026) gegen 74,80 Euro (2027). -/
 example : betragCent (motorboot .stichtag2026 .geltend false 200) = 4980 ∧ betragCent (motorboot .ab2027 .geltend false 200) = 7480 := by decide
 
-/-- Die Gewerbsmäßigkeit (Anwendungsbedingung des § 3 Abs 2 K-MBAG im Modell) ist genau dann anzunehmen, wenn Konzessionsbetrieb und Absicht gegeben sind, die Einnahmen die Grenze der Fassung und Stufe
+/-- Die Gewerbsmäßigkeit (Anwendungsbedingung des § 3 Abs 2 K-MBAG im Modell) ist im Modell genau dann erfüllt (notwendige Bedingung; „nur dann anzunehmen“, der Nachweis nach Abs 3 ist nicht modelliert), wenn Konzessionsbetrieb und Absicht gegeben sind, die Einnahmen die Grenze der Fassung und Stufe
     übersteigen und die Betriebsstunden 70 übersteigen (nur das Auflösen der Definition). -/
 theorem gewerbsmaessig_gdw (f : Fassung) (s : Stufe) (k a : Bool) (e b : Nat) :
     gewerbsmaessigAnzunehmen f s k a e b = true ↔ (k = true ∧ a = true ∧ gewerbeEinnahmenGrenze f s < e ∧ 70 < b) := by
@@ -263,14 +263,14 @@ theorem gewerbsmaessig_gdw (f : Fassung) (s : Stufe) (k a : Bool) (e b : Nat) :
   · rintro ⟨h1, h2, h3, h4⟩
     exact ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩
 
-/-- Die Gewerbsmäßigkeit wächst mit den Einnahmen und den Betriebsstunden: Wo sie für gewisse Werte anzunehmen ist, auch für größere. -/
+/-- Die Gewerbsmäßigkeit wächst mit den Einnahmen und den Betriebsstunden: Wo die Bedingung für gewisse Werte erfüllt ist, auch für größere. -/
 theorem gewerbsmaessig_mono (f : Fassung) (s : Stufe) (k a : Bool) {e e' b b' : Nat} (he : e ≤ e') (hb : b ≤ b')
     (h : gewerbsmaessigAnzunehmen f s k a e b = true) : gewerbsmaessigAnzunehmen f s k a e' b' = true := by
   rw [gewerbsmaessig_gdw] at h ⊢
   obtain ⟨h1, h2, h3, h4⟩ := h
   exact ⟨h1, h2, by omega, by omega⟩
 
-/-- Die Einnahmengrenze ist ab 1. 1. 2027 strenger: Wo eine ausschließlich gewerbsmäßige Verwendung in der Fassung 2027 anzunehmen ist (7.000 Euro), ist sie es für jede Stufe auch in der Fassung 2026
+/-- Die Einnahmengrenze ist ab 1. 1. 2027 strenger: Wo die Bedingung einer ausschließlich gewerbsmäßigen Verwendung in der Fassung 2027 erfüllt ist (7.000 Euro), ist sie es für jede Stufe auch in der Fassung 2026
     (5.000 oder 6.540 Euro); die Grenze steigt. -/
 theorem gewerbsmaessig_ab2027_dann_2026 (s s' : Stufe) (k a : Bool) (e b : Nat)
     (h : gewerbsmaessigAnzunehmen .ab2027 s k a e b = true) : gewerbsmaessigAnzunehmen .stichtag2026 s' k a e b = true := by
@@ -279,7 +279,7 @@ theorem gewerbsmaessig_ab2027_dann_2026 (s s' : Stufe) (k a : Bool) (e b : Nat)
   refine ⟨h1, h2, ?_, h4⟩
   cases s <;> cases s' <;> simp only [gewerbeEinnahmenGrenze] at h3 ⊢ <;> omega
 
-/-- Der geltende Wert 2026 (6.540 Euro) ist strenger als der Betrag des Gesetzes (5.000 Euro): Wo die Gewerbsmäßigkeit nach dem geltenden Wert anzunehmen ist, auch nach dem Gesetz. -/
+/-- Der geltende Wert 2026 (6.540 Euro) ist strenger als der Betrag des Gesetzes (5.000 Euro): Wo die Bedingung der Gewerbsmäßigkeit nach dem geltenden Wert erfüllt ist, auch nach dem Gesetz. -/
 theorem gewerbsmaessig_geltend_dann_grundbetrag (k a : Bool) (e b : Nat)
     (h : gewerbsmaessigAnzunehmen .stichtag2026 .geltend k a e b = true) : gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag k a e b = true := by
   rw [gewerbsmaessig_gdw] at h ⊢
@@ -288,7 +288,7 @@ theorem gewerbsmaessig_geltend_dann_grundbetrag (k a : Bool) (e b : Nat)
   simp only [gewerbeEinnahmenGrenze] at h3 ⊢
   omega
 
-/-- Beispiel: 7.001 Euro bei 71 Betriebsstunden: in der Fassung 2027 anzunehmen und damit auch 2026 (Grundbetrag und geltender Wert); 6.000 Euro: 2026 nach dem Gesetz anzunehmen, nach dem geltenden Wert und 2027 nicht. -/
+/-- Beispiel: 7.001 Euro bei 71 Betriebsstunden: in der Fassung 2027 erfüllt und damit auch 2026 (Grundbetrag und geltender Wert); 6.000 Euro: 2026 nach dem Gesetz anzunehmen, nach dem geltenden Wert und 2027 nicht. -/
 example : gewerbsmaessigAnzunehmen .ab2027 .grundbetrag true true 7001 71 = true ∧ gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 7001 71 = true ∧
     gewerbsmaessigAnzunehmen .stichtag2026 .grundbetrag true true 6000 71 = true ∧ gewerbsmaessigAnzunehmen .stichtag2026 .geltend true true 6000 71 = false ∧
     gewerbsmaessigAnzunehmen .ab2027 .grundbetrag true true 6000 71 = false := by decide
@@ -413,7 +413,7 @@ theorem bauabgabe_erdgeschoss_teurer (s : Stufe) (e u x : Nat) : bauabgabe s e (
   apply Nat.mul_le_mul_left
   omega
 
-/-- Beispiel: 100 m² Erdgeschoss kosten beim Einheitssatz 13,04 Euro 1.304 Euro, 100 m² übriges Geschoss 652 Euro; 101 m² übrige Geschosse und 1 m² mehr im Erdgeschoss: 65 200 Cent, 130 400 Cent (Abrundung: 1 m² übriges Geschoss ergibt 652 Cent). -/
+/-- Beispiel: 100 m² Erdgeschoss kosten beim Einheitssatz 13,04 Euro 1.304 Euro, 100 m² übriges Geschoss 652 Euro; 1 m² übriges Geschoss ergibt 652 Cent; 101 m² übrige Geschosse (65 852 Cent) kosten nicht mehr als 1 m² mehr im Erdgeschoss bei sonst 100 m² übrigen Geschossen (66 504 Cent). -/
 example : bauabgabe .geltend 100 0 = 130400 ∧ bauabgabe .geltend 0 100 = 65200 ∧ bauabgabe .geltend 0 1 = 652 ∧
     bauabgabe .geltend 0 (100 + 1) ≤ bauabgabe .geltend (0 + 1) 100 := by decide
 
