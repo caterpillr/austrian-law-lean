@@ -1538,3 +1538,6 @@ import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.TRDG.Einsatz
+import AustrianLawLean.TRDG.Kosten
+import AustrianLawLean.TRDG.Strafen
