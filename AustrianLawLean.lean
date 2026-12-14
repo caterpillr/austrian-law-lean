@@ -1569,3 +1569,7 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.Fragen.BestattungRest
+import AustrianLawLean.NOeBestG.Fristen
+import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.VbgBestG.Fristen

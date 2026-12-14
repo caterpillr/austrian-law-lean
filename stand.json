@@ -66061,6 +66061,114 @@
       "dateien": [
         "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
       ]
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40014719",
+      "hash": "sha256:52eea38f1ff2d038554e6bbb540de191eb37c7118909ad2c4ed59f7ec0d08b49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau binnen 24 Stunden nach Erhalt der Todesfallanzeige (gültig ab 7. 7. 2015)"
+    },
+    {
+      "kurz": "NÖ BestG 2007",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000968",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40014724",
+      "hash": "sha256:572bfeff2f65254e2b78c3bc984267c610d040ee02bdb6d6542848c8a650aaec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBestG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 1 und 2: Bestattungsfrist vier bzw. zehn Tage nach Todesbescheinigung, Aufschub über zehn Tage (gültig ab 7. 7. 2015)"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB12005867",
+      "hash": "sha256:137be9753aa8329658ea82e238baf11773e1a79feef697eba65b37bd745944ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau nicht vor drei Stunden nach dem vermutlichen Eintritt des Todes (gültig ab 1. 10. 1986)"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB12005880",
+      "hash": "sha256:36fb1fc8ce247023ebf2c757f7bb7d4be74cec7d828b6e1da12957bbc6c617b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 3 und 4: Erdbestattung in der Regel 48 bis 96 Stunden, Kühlraum bis zehn Tage (gültig ab 1. 4. 1989)"
+    },
+    {
+      "kurz": "Sbg. LBG 1986",
+      "land": "Salzburg",
+      "gesetzesnummer": "10000519",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB40020418",
+      "hash": "sha256:c4197c6f63cee9fcb5542d2994d0ea92c6a50e7865ca3d2a28b3aa0d82a1a8fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgLBG/Fristen.lean"
+      ],
+      "notiz": "Abs 2: Feuerbestattung, § 19 Abs 3 bis 5 sinngemäß (gültig ab 1. 1. 2018)"
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LVB40005454",
+      "hash": "sha256:80bf2c8c7ec3f6a275a58f81b758d6dadcaa804648d93265c3d978f64a518f84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Fristen.lean"
+      ],
+      "notiz": "Abs 1: Totenbeschau spätestens 12 Stunden nach Kenntnis des Todfalles (gültig ab 20. 9. 2013)"
+    },
+    {
+      "kurz": "Vbg. BestG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000387",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40033028",
+      "hash": "sha256:57a090d4c2d3af4ed9c123d45e147bdde783bc85d8b8ccff4c88a131e75518b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgBestG/Fristen.lean",
+        "AustrianLawLean/Fragen/BestattungRest.lean"
+      ],
+      "notiz": "Abs 1: Bestattung spätestens 72 Stunden, mit Kühlung zehn Tage; Genehmigung; keine Genehmigung bei offener Klärung (gültig ab 1. 1. 2018)"
     }
   ],
   "judikatur": [
