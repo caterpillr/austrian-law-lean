@@ -1538,3 +1538,7 @@ import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.Fragen.LandesVeranstaltungen
+import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.NOeVAG.Anzeige
+import AustrianLawLean.StmkVAG.Anzeige

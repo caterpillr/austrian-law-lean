@@ -64863,6 +64863,160 @@
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40082633",
+      "hash": "sha256:a1ec970a898a7e80bedd8727dbb6a4ab0a44e99c2ca5ad93aad9b9e79eb2bc11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40005254",
+      "hash": "sha256:4ebcab12583f6028db62522f29ce81949cb59e332bfed46c14b4fe7c375279c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ VeranstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000630",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40082646",
+      "hash": "sha256:42cee93d9fa1eacc387e27abc2b78bff022b8e8d63a270b5d23bbce7ddbace57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40013095",
+      "hash": "sha256:a7064098a5ea2849d7079f510ded79a37e0c2425a00eac96640f81fc429fe748",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004493",
+      "hash": "sha256:dd551f4f78ebcfab9f0053f33925130aa54900eecf30e83fc2bb8a6578d48111",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40013085",
+      "hash": "sha256:1fb45a753433032808f4ef410b6e47290cde6ed2946c9d5936b5ac84c772abe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40013086",
+      "hash": "sha256:25816126cf9fee45a37aefb322d0a2bff8dae4c22a3d5ac1b13f635371a75bb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. VeranstG 2012",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000296",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LST40013093",
+      "hash": "sha256:8c6e75221a5571d77d506a9db0c40e73ae4d4ab6d87fe9a21b47c7352501aa09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40011783",
+      "hash": "sha256:45e94d384a5bb2895816658bf642a6df23ded1c8a0fdf355cb351407a5b6217a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40011790",
+      "hash": "sha256:0b387cda74e6558fa38c3c582a19d8d5dfc4cad0700e0b7e9b97830b8306f9c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
+    },
+    {
+      "kurz": "K-VAG 2010",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000230",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40020973",
+      "hash": "sha256:0dacd76a21f45ef83379c1c079eb606b1004faf1f0025379395f7d4b665ce5cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnVAG/Anzeige.lean"
+      ]
     }
   ],
   "judikatur": [
