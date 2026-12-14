@@ -1655,3 +1655,8 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.NOeBuG.Ausschank
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.WrBuG.Ausschank
+import AustrianLawLean.Fragen.WohnbaufoerderungVier
+import AustrianLawLean.KtnWBFG.Foerderungswerber
+import AustrianLawLean.SbgWFG.Foerderungswerber
+import AustrianLawLean.TirWFG.Foerderungswerber
+import AustrianLawLean.VbgWBFG.Foerderungswerber

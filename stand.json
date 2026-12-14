@@ -70301,6 +70301,319 @@
       "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051021",
+      "hash": "sha256:5cdbace02f145377d75c07113a293a4a9633bb6ef839d29890490e697d81a83c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40006180",
+      "hash": "sha256:dcde39f782a17c12523c2bb5bb4ce2c23112c1a570188ef76bba4dd240fb8e62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40051022",
+      "hash": "sha256:329ccd01fed900e4137b956c18b892319d848210ed366bafcd3635c883788a79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "17a",
+      "dokumentnummer": "LTI40051023",
+      "hash": "sha256:445cf95de360d33e21ef5fb26469249eea904baddb839ba96e6d23515785275f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "TWFG 1991",
+      "gesetzesnummer": "20000205",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40033766",
+      "hash": "sha256:add9f61f911af60a3df1b53bb53fabbd98ecb41b836e9b517844e84926a1a732",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/TirWFG/Foerderungswerber.lean"
+      ],
+      "land": "Tirol"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40019910",
+      "hash": "sha256:34dfaa5d2bb4f01de16a6ce0612bf8ed5874607e90690bee05d5a636536052e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "LKT40016129",
+      "hash": "sha256:1637c1eb37362667946f49e80de7f45b2da72c738b06ed37138883027c669b25",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LKT40011834",
+      "hash": "sha256:49e9a5d9f03e6dfa5ca22632a90ccc7af20be0e8609e33f1fbba860b9918dc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40017392",
+      "hash": "sha256:8cf2971d9e08de0701473098401282e34686530da5cc10b58e9158c6118a7338",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LKT40011842",
+      "hash": "sha256:83153b5e014d5bbf67e0adae6566607ff7af49ab242b560503f3220805f0fe3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "K-WBFG 2017",
+      "gesetzesnummer": "20000312",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40017394",
+      "hash": "sha256:8620cde73577381927a6b0e676c335c2c9a11c4f6be9c3ac0c0a206237eeb041",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Kärnten"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40004992",
+      "hash": "sha256:272d9f6db4a9961e69793bbc3b21f4af940e88fa0e991d90e13165c82d7c1e99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40004993",
+      "hash": "sha256:86a7485c12d0be51c183ad0efc6b5b87d6ff73a03b69d74eb3cda76b2d27c90a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LVB40033014",
+      "hash": "sha256:2d700ce4bc7d6935c94bdbc816a2451fd34a5dbcfc675a212f21da09d1406a1c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40033015",
+      "hash": "sha256:087b628f4e536711159245deaa7c1a956808e48a28a92701196fad0dc8c5f028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Vorarlberger Wohnbauförderungsgesetz",
+      "gesetzesnummer": "20000363",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40005007",
+      "hash": "sha256:bc79d762875937a38832486fa62afb28b56ac25e5016667953d03021f0ae7349",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
+      ],
+      "land": "Vorarlberg",
+      "notiz": "Fassung LGBl. Nr. 4/2022 (zuletzt geändert), Fassung vom 14.12.2026"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40028949",
+      "hash": "sha256:f11df598c4183cd95ef1e8d78a8062d31977766f708422bb408e034c7b223266",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40028950",
+      "hash": "sha256:746c0710886aaea08acfdd1bc72e4f976f90e2d11d415eb901869d07f0af5de5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40028952",
+      "hash": "sha256:e0015b5abdba244a9c3e25936f055f6d1ea4f0369d6f4cf89c44a1b691a8525b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40028955",
+      "hash": "sha256:0e229b41e422fac7c0abad620a740e591bd290938bd1315bef394fcee25afe63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40028962",
+      "hash": "sha256:1c2fdd7567c666058bc5309317adc199c40a45942ce5711cce0a393b7f2f39ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
+    },
+    {
+      "kurz": "Salzburger Wohnbauförderungsgesetz 2025",
+      "gesetzesnummer": "20001522",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LSB40028963",
+      "hash": "sha256:20d38855df837f46f64d7e7afe0276ca4d044473c1ea668aa01d7059c5e17317",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/SbgWFG/Foerderungswerber.lean"
+      ],
+      "land": "Salzburg"
     }
   ],
   "judikatur": [
@@ -84499,6 +84812,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/BestandEnde.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Vorarlberger Wohnbauförderungsgesetz §16",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgWBFG/Foerderungswerber.lean"
       ]
     }
   ],

@@ -1194,6 +1194,10 @@
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
 | [`Fragen/Buschenschank.lean`](AustrianLawLean/Fragen/Buschenschank.lean) | Fragen zu fünf Buschenschankgesetzen | zehn Fragen |
+| [`TirWFG/Foerderungswerber.lean`](AustrianLawLean/TirWFG/Foerderungswerber.lean) | §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze` |
+| [`KtnWBFG/Foerderungswerber.lean`](AustrianLawLean/KtnWBFG/Foerderungswerber.lean) | §§ 5 Z 21 und 22, 5a, 15 Abs 3, 22 Abs 1 K-WBFG 2017 | `kuerzung_grenzen`, `einkommen_grenze_scharf`, `ueber_30_prozent_versagt` |
+| [`VbgWBFG/Foerderungswerber.lean`](AustrianLawLean/VbgWBFG/Foerderungswerber.lean) | §§ 3, 4, 10, 15, 16 Wohnbauförderungsgesetz Vorarlberg, VwGH Ra 2017/01/0013 | `mietwohnung_ohne_einkommensgrenze`, `erneuerung_20_jahre`, `wohnbeihilfe_fallend` |
+| [`SbgWFG/Foerderungswerber.lean`](AustrianLawLean/SbgWFG/Foerderungswerber.lean) | §§ 8, 9, 11, 14, 21, 22 SWFG 2025 | `grundstueck_400_strikt`, `uebergabe_12_monate`, `flaeche_deckel` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |
