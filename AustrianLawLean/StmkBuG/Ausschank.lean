@@ -3,7 +3,7 @@
 
 Quelle: RIS, Landesrecht konsolidiert Steiermark, Fassung vom 14. Dezember 2026, Gesetzesnummer 20000396
 (Steiermärkisches Buschenschankgesetz 1979, Stammfassung LGBl. Nr. 42/1979; zuletzt geändert durch
-LGBl. Nr. 97/2016 mit Anm. zu § 1 Abs 6).
+LGBl. Nr. 68/2025, betrifft § 7a). Die modellierten §§ 2 bis 4 gelten seit 1. August 1979, 25. Juli 2001 bzw. 19. März 2013.
 
 § 2 Abs 1: „Die beabsichtigte Ausübung des Buschenschankrechtes ist bei der Bezirksverwaltungsbehörde
 schriftlich anzumelden.“ Eine Frist für die Anmeldung enthält das Gesetz nicht.
@@ -55,30 +55,30 @@ def untersagungsfristTage : Nat := 28
 /-- § 2 Abs 1 setzt keine Anmeldefrist. Das Modell führt sie daher als `none` („nicht geregelt“). -/
 def anmeldefristTage? : Option Nat := none
 
-/-- § 3 Abs 2: Ist die Frist vor dem Beginn abgelaufen, darf der Anmeldende am Termin beginnen.
+/-- § 3 Abs 2: Ist die Frist ohne Untersagungsbescheid vor dem Beginn abgelaufen, darf der Anmeldende am Termin beginnen.
     `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. -/
-def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
 
-/-- § 4 Abs 1: 7:59 ist vor, 8:00 und 24:00 in der Offenhaltezeit. -/
+/-- § 4 Abs 1: 7:59 ist vor, 8:00 und 24:00 in der Offenhaltezeit, 24:01 nicht mehr. -/
 theorem zeit_grenzen : ausschankErlaubt (uhr 7 59) = false ∧ ausschankErlaubt (uhr 8 0) = true ∧
-    ausschankErlaubt (uhr 24 0) = true :=
+    ausschankErlaubt (uhr 24 0) = true ∧ ausschankErlaubt (uhr 24 1) = false :=
   by decide
 
 /-- § 3 Abs 2: 28 Tage vor Beginn ist die Frist abgelaufen, 27 Tage vorher nicht. -/
-theorem beginn_grenze : beginnFreigegeben 28 = true ∧ beginnFreigegeben 27 = false :=
+theorem beginn_grenze : untersagungsfristAbgelaufen 28 = true ∧ untersagungsfristAbgelaufen 27 = false :=
   by decide
 
-/-- § 3 Abs 2: Wer zum Termin beginnen will, muss mindestens vier Wochen vorher angemeldet haben. -/
-theorem beginn_braucht_vier_wochen (d : Nat) (h : beginnFreigegeben d = true) : 28 ≤ d := by
-  unfold beginnFreigegeben untersagungsfristTage at h
+/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Untersagungsbescheid beginnt man frühestens 28 Tage nach der Anmeldung. -/
+theorem beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 ≤ d := by
+  unfold untersagungsfristAbgelaufen untersagungsfristTage at h
   simpa using h
 
 /-- Beispiel: Anmeldung zwei Wochen vor dem Termin (14 Tage) reicht nicht, der Ausschank am Termin ist
     nicht freigegeben. -/
-theorem zu_spaet_angemeldet : beginnFreigegeben 14 = false := by decide
+theorem zu_spaet_angemeldet : untersagungsfristAbgelaufen 14 = false := by decide
 
 /-- Nicht-Leerheit: Ein Ausschank um 22 Uhr ist erlaubt, um 6 Uhr früh nicht. -/
 example : ausschankErlaubt (uhr 22 0) = true ∧ ausschankErlaubt (uhr 6 0) = false := by decide

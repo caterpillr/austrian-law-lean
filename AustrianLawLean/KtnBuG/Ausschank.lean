@@ -2,7 +2,8 @@
 # Kärntner Buschenschankgesetz (K-BuG): Ausschankzeit, Tage, Anmeldung und Untersagung (§§ 2, 3, 5 K-BuG)
 
 Quelle: RIS, Landesrecht konsolidiert Kärnten, Fassung vom 14. Dezember 2026, Gesetzesnummer 10000101
-(Kärntner Buschenschankgesetz - K-BuG, LGBl. Nr. 46/1984, mit Änderungen, zuletzt u. a. LGBl. Nr. 65/2012).
+(Kärntner Buschenschankgesetz - K-BuG, LGBl. Nr. 46/1984; zuletzt geändert durch LGBl. Nr. 63/2021, dessen
+Fassung §§ 3 und 5 seit 10. August 2021 gelten).
 
 § 2 Abs 1: „Die beabsichtigte Ausübung des Buschenschankrechtes ist bei der Bezirksverwaltungsbehörde
 schriftlich anzumelden.“ Eine Anmeldefrist enthält das Gesetz nicht.
@@ -26,13 +27,16 @@ Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
 
 * **Die Tageszahl ist auf 200 im Jahr gedeckelt.** Die Offenhaltezeit von 9 bis 23 Uhr gilt an jedem dieser
   Tage (`tage_grenzen`, `zeit_grenzen`); das Gesetz setzt keine Kürzung für Wochenenden oder Feiertage.
-* **Wie Steiermark: keine Anmeldefrist, vier Wochen Untersagungsfrist.** Wer zwei Wochen vor dem Termin
-  anmeldet, darf am Termin noch nicht ausschenken (`beginn_braucht_vier_wochen`).
+* **Ohne Kenntnisnahmebescheid wie in Steiermark: keine Anmeldefrist, vier Wochen Frist.** Wer zwei Wochen
+  vor dem Termin anmeldet und keinen Bescheid bekommt, darf am Termin noch nicht ausschenken
+  (`ohne_bescheid_beginn_braucht_vier_wochen`). Ein positiver Kenntnisnahmebescheid nach § 3 Abs 1 kann früher
+  wirken; das Modell hat dafür keinen Parameter und beweist nur den Fall ohne Bescheid.
 
 ## Nicht modelliert
 
 * Die Wertung „Ausschließungsgründe nach § 13 GewO 1994“ und die Bestätigung der Gemeinde (§ 3 Abs 1):
   Parameter, nicht gelesen.
+* Der positive Kenntnisnahmebescheid nach § 3 Abs 1 (Behörde, vier Wochen): Parameter fehlt, siehe Befunde.
 * Änderungen der Ausschankzeit (§ 3 Abs 5, zwei Wochen Frist für die Behörde) und die Meldepflicht bei
   ernteausfallsbedingtem Zukauf (§ 2 Abs 5).
 * Die Speisen- und Getränkeregeln (§ 4), die Verbote des § 5 Abs 2 und 3 und die Strafen des § 6.
@@ -56,9 +60,9 @@ def tageOk (tageImJahr : Nat) : Bool := decide (tageImJahr ≤ 200)
 /-- § 3 Abs 1 und 2: Die Untersagungsfrist beträgt vier Wochen (28 Tage) nach Einlangen der Anmeldung. -/
 def untersagungsfristTage : Nat := 28
 
-/-- § 3 Abs 2: Ist die Frist vor dem Beginn abgelaufen, darf der Anmeldende beginnen.
+/-- § 3 Abs 2: Ist die Frist ohne Bescheid vor dem Beginn abgelaufen, darf der Anmeldende beginnen.
     `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. -/
-def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
@@ -73,18 +77,18 @@ theorem tage_grenzen : tageOk 200 = true ∧ tageOk 201 = false :=
   by decide
 
 /-- § 3 Abs 2: 28 Tage vor Beginn ist die Frist abgelaufen, 27 Tage vorher nicht. -/
-theorem beginn_grenze : beginnFreigegeben 28 = true ∧ beginnFreigegeben 27 = false :=
+theorem beginn_grenze : untersagungsfristAbgelaufen 28 = true ∧ untersagungsfristAbgelaufen 27 = false :=
   by decide
 
-/-- § 3 Abs 2: Ein Beginn am Termin setzt eine Anmeldung mindestens vier Wochen vorher voraus. -/
-theorem beginn_braucht_vier_wochen (d : Nat) (h : beginnFreigegeben d = true) : 28 ≤ d := by
-  unfold beginnFreigegeben untersagungsfristTage at h
+/-- § 3 Abs 2 (ausgewiesen: Entfaltung der Definition): Ohne Bescheid innerhalb der Frist beginnt man frühestens 28 Tage nach der Anmeldung. -/
+theorem ohne_bescheid_beginn_braucht_vier_wochen (d : Nat) (h : untersagungsfristAbgelaufen d = true) : 28 ≤ d := by
+  unfold untersagungsfristAbgelaufen untersagungsfristTage at h
   simpa using h
 
 /-- Nicht-Leerheit: Ausschank um 22 Uhr ist erlaubt, um 7 Uhr früh nicht. -/
 example : ausschankErlaubt (uhr 22 0) = true ∧ ausschankErlaubt (uhr 7 0) = false := by decide
 
 /-- Nicht-Leerheit: 201 Tage überschreiten die Grenze. -/
-example : tageOk 250 = false := by decide
+example : tageOk 201 = false := by decide
 
 end AustrianLawLean.KtnBuG

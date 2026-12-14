@@ -32,13 +32,14 @@ Aufteilungsverfahren) betrifft das Familienrecht und ist hier nicht modelliert.
 * **Die Anmeldefrist ist länger als die Untersagungsfrist.** Wer drei Wochen vorher anmeldet, hat die
   zwei Wochen der Behörde schon hinter sich, wenn der Termin näher rückt
   (`rechtzeitig_schliesst_frist`).
-* **Die Ausschankzeit am 24. Dezember ist kürzer, am 1. Jänner gibt es keine Grenze.** Die Verordnung
-  setzt die Zeiten, das Gesetz gibt nur die Ermächtigung (`ausschank_24_dezember_kuerzer`).
+* **Der 24. Dezember ist kürzer als ein gewöhnlicher Tag, der 1. Jänner hat keine Grenze.** Das beweisen
+  `ausschank_24_dezember_echt_kuerzer` und `neujahr_immer`. Die Verordnung setzt die Zeiten, das Gesetz
+  gibt nur die Ermächtigung.
 
 ## Nicht modelliert
 
-* Ausschank außerhalb des Betriebsstandortes nach § 4 Abs 3a (Feste, Anmeldung drei Wochen vorher, Untersagung
-  nach zwei Wochen) und nach § 4 Abs 3e (vier Tage je Kalenderwoche, 1 000 m², 8 bis 23 Uhr): nicht modelliert.
+* Ausschank außerhalb des Betriebsstandortes nach § 4 Abs 3a und 3b (Feste; Anmeldung drei Wochen vorher;
+  Untersagung binnen zwei Wochen) und nach § 4 Abs 3e (vier Tage je Kalenderwoche, 1 000 m², 8 bis 23 Uhr): nicht modelliert.
 * Erlöschen des Rechts nach § 5 Abs 2 (Zukauf, zwei Jahre) und die Pflichten nach §§ 6, 8, 9, 10.
 * Nachbarschaftsschutz nach § 7 Abs 4 bis 4d: Ob eine Belästigung zumutbar ist, ist Wertung und fehlt im Modell.
 * Die Lesart der Grenzen: beide Zeitgrenzen gelten als eingeschlossen (wie in `Grundlagen.Uhrzeit`), das Gesetz
@@ -73,10 +74,10 @@ def untersagungsfristTage : Nat := 14
 def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
-/-- § 11 Abs 3, zweiter Satz: Ist die Untersagungsfrist abgelaufen, bevor der Termin beginnt,
+/-- § 11 Abs 3, dritter Satz: Ist die Untersagungsfrist abgelaufen, bevor der Termin beginnt,
     darf zum angemeldeten Termin begonnen werden (Lesart: Die Frist endet am Tag des Beginns noch
     vor dem Ausschank). -/
-def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
@@ -99,6 +100,27 @@ theorem neujahr_ohne_grenze : ausschankErlaubt 1 1 (uhr 3 0) = true :=
 theorem frueh_verboten : ausschankErlaubt 5 5 (uhr 3 0) = false :=
   by decide
 
+/-- VO § 1 Abs 3: Am 1. Jänner gilt für jede Uhrzeit, dass der Ausschank erlaubt ist. -/
+theorem neujahr_immer (t : Nat) : ausschankErlaubt 1 1 t = true := by
+  simp [ausschankErlaubt]
+
+/-- VO § 1 Abs 1 und 2: Am 24. Dezember endet der Ausschank um 14 Uhr, also früher als an einem
+    gewöhnlichen Tag um 24 Uhr; um 20 Uhr ist es am 24. Dezember verboten, am 5. Mai erlaubt. -/
+theorem ausschank_24_dezember_echt_kuerzer : ausschankErlaubt 12 24 (uhr 20 0) = false ∧
+    ausschankErlaubt 5 5 (uhr 20 0) = true :=
+  by decide
+
+/-- VO § 1 Abs 1 und 2: Untergrenze und Obergrenze am 24. Dezember sind beidseitig abgesichert:
+    7:59 ist vor, 8:00 in der Ausschankzeit, 14:00 noch in ihr, 14:01 nicht mehr. -/
+theorem ausschank_24_dezember_grenzen : ausschankErlaubt 12 24 (uhr 7 59) = false ∧
+    ausschankErlaubt 12 24 (uhr 8 0) = true ∧ ausschankErlaubt 12 24 (uhr 14 0) = true ∧
+    ausschankErlaubt 12 24 (uhr 14 1) = false :=
+  by decide
+
+/-- § 7 Abs 1 mit VO § 1 Abs 1: Nach Mitternacht (24:01) ist der Ausschank nie erlaubt. -/
+theorem nach_24_uhr_verboten : ausschankErlaubt 5 5 (uhr 24 1) = false :=
+  by decide
+
 /-- Der 24. Dezember ist nie länger offen als ein gewöhnlicher Tag. -/
 theorem ausschank_24_dezember_kuerzer (t : Nat) (h : ausschankErlaubt 12 24 t = true) :
     ausschankErlaubt 5 5 t = true := by
@@ -112,22 +134,30 @@ theorem anmeldung_grenze : anmeldungRechtzeitig 21 = true ∧ anmeldungRechtzeit
   by decide
 
 /-- § 11 Abs 3 Grenze: 14 Tage vor Beginn ist die Frist abgelaufen, 13 Tage vorher nicht. -/
-theorem beginn_grenze : beginnFreigegeben 14 = true ∧ beginnFreigegeben 13 = false :=
+theorem beginn_grenze : untersagungsfristAbgelaufen 14 = true ∧ untersagungsfristAbgelaufen 13 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung schließt die Untersagungsfrist immer vor dem Beginn ab.
     Dazu nimmt der Satz an, dass die Anmeldung rechtzeitig ist. -/
 theorem rechtzeitig_schliesst_frist (d : Nat) (h : anmeldungRechtzeitig d = true) :
-    beginnFreigegeben d = true := by
-  unfold anmeldungRechtzeitig beginnFreigegeben anmeldefristTage untersagungsfristTage at *
+    untersagungsfristAbgelaufen d = true := by
+  unfold anmeldungRechtzeitig untersagungsfristAbgelaufen anmeldefristTage untersagungsfristTage at *
   simp only [decide_eq_true_eq] at *
   omega
 
+/-- Zulässig zum Termin ist der Ausschank nur mit rechtzeitiger Anmeldung und abgelaufener Untersagungsfrist. -/
+def beginnZulaessig (tageVorBeginn : Nat) : Bool :=
+  anmeldungRechtzeitig tageVorBeginn && untersagungsfristAbgelaufen tageVorBeginn
+
+/-- § 11 Abs 1 und 3: Mit 21 Tagen Vorlauf ist der Beginn zulässig, mit 14 Tagen nicht, weil die Anmeldung verspätet wäre. -/
+theorem beginn_zulaessig_grenzen : beginnZulaessig 21 = true ∧ beginnZulaessig 14 = false :=
+  by decide
+
 /-- Beispiel: Anmeldung 21 Tage vorher, Untersagungsfrist 14 Tage: der Ausschank darf am Termin beginnen. -/
-example : beginnFreigegeben 21 = true := by decide
+example : untersagungsfristAbgelaufen 21 = true := by decide
 
 /-- Beispiel: Anmeldung nur 15 Tage vorher ist verspätet; die Frist allein würde noch reichen,
     das Gesetz verlangt aber 21 Tage. -/
-example : anmeldungRechtzeitig 15 = false ∧ beginnFreigegeben 15 = true := by decide
+example : anmeldungRechtzeitig 15 = false ∧ untersagungsfristAbgelaufen 15 = true := by decide
 
 end AustrianLawLean.WrBuG

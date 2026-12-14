@@ -64,9 +64,9 @@ def untersagungsfristTage : Nat := 7
 def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
-/-- § 9 Abs 1, zweiter Satz: Ist die Untersagungsfrist vor dem Beginn abgelaufen, darf begonnen werden
-    (Lesart: Gilt nur für die Untersagung nach Satz 1, § 9 Abs 2 bleibt ausgenommen). -/
-def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+/-- § 9 Abs 1, dritter Satz: Erfolgt innerhalb der Frist keine Untersagung, darf begonnen werden
+    (Lesart: Gilt nur für die Untersagung nach Satz 2, § 9 Abs 2 bleibt ausgenommen). -/
+def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
@@ -89,16 +89,24 @@ theorem anmeldung_grenze : anmeldungRechtzeitig 14 = true ∧ anmeldungRechtzeit
   by decide
 
 /-- § 9 Abs 1: 7 Tage vor Beginn ist die Untersagungsfrist abgelaufen, 6 Tage vorher nicht. -/
-theorem beginn_grenze : beginnFreigegeben 7 = true ∧ beginnFreigegeben 6 = false :=
+theorem beginn_grenze : untersagungsfristAbgelaufen 7 = true ∧ untersagungsfristAbgelaufen 6 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung lässt der Gemeinde immer genug Zeit zur Untersagung:
     die Untersagungsfrist endet vor dem Beginn. -/
 theorem rechtzeitig_schliesst_frist (d : Nat) (h : anmeldungRechtzeitig d = true) :
-    beginnFreigegeben d = true := by
-  unfold anmeldungRechtzeitig beginnFreigegeben anmeldefristTage untersagungsfristTage at *
+    untersagungsfristAbgelaufen d = true := by
+  unfold anmeldungRechtzeitig untersagungsfristAbgelaufen anmeldefristTage untersagungsfristTage at *
   simp only [decide_eq_true_eq] at *
   omega
+
+/-- Zulässig zum Termin ist der Ausschank nur mit rechtzeitiger Anmeldung und abgelaufener Untersagungsfrist. -/
+def beginnZulaessig (tageVorBeginn : Nat) : Bool :=
+  anmeldungRechtzeitig tageVorBeginn && untersagungsfristAbgelaufen tageVorBeginn
+
+/-- § 8 Abs 1 und § 9 Abs 1: 14 Tage Vorlauf genügen, 13 nicht; mit 7 Tagen Untersagungsfrist ist das der Fall. -/
+theorem beginn_zulaessig_grenzen : beginnZulaessig 14 = true ∧ beginnZulaessig 13 = false :=
+  by decide
 
 /-- Nicht-Leerheit: Ein Buschenschank um 3 Uhr früh ist verboten, nicht nur „nicht geregelt“. -/
 example : ausschankErlaubt (uhr 3 0) = false := by decide

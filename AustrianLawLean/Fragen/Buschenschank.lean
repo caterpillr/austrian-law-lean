@@ -31,7 +31,7 @@ theorem frage_wien_heiligabend : ausschankErlaubt 12 24 (uhr 15 0) = false := by
 open AustrianLawLean.NOeBuG in
 /-- **Frage:** Ich melde in Niederösterreich zwei Wochen vor dem Termin an. Die Gemeinde untersagt nichts. Darf ich am Termin beginnen?
     **Antwort:** Ja, die Gemeinde kann nur innerhalb einer Woche nach Einlangen untersagen; danach darf zum angemeldeten Termin begonnen werden. -/
-theorem frage_noe_beginn_ohne_untersagung : beginnFreigegeben 14 = true := by decide
+theorem frage_noe_beginn_ohne_untersagung : untersagungsfristAbgelaufen 14 = true := by decide
 
 open AustrianLawLean.NOeBuG in
 /-- **Frage:** In Niederösterreich, zwischen zwei Ausschankzeiten in derselben Gemeinde liegen drei Wochen. Ist das genug?
@@ -42,8 +42,7 @@ theorem frage_noe_pause : pauseOk 21 = false := by decide
 
 open AustrianLawLean.BgldBuG in
 /-- **Frage:** Im Burgenland möchte ich sieben Monate am Stück ausschenken. Ist das erlaubt?
-    **Antwort:** Nein, ohne Unterbrechung höchstens sechs Monate.
-    Die Ausnahmen des § 6 Abs 2 (Gemeinde) sind hier nicht berücksichtigt. -/
+    **Antwort:** Nein, ohne Unterbrechung höchstens sechs Monate. Die Ausnahmen der Gemeinde (§ 6 Abs 2) betreffen nur die Ausschankzeit, nicht die Dauer. -/
 theorem frage_bgld_sieben_monate : dauerOk 7 9 = false := by decide
 
 open AustrianLawLean.BgldBuG in
@@ -55,8 +54,8 @@ theorem frage_bgld_sechs_und_neun : dauerOk 6 9 = true := by decide
 
 open AustrianLawLean.StmkBuG in
 /-- **Frage:** In der Steiermark melde ich zwei Wochen vor dem Termin an. Darf ich am Termin ausschenken?
-    **Antwort:** Nein, die Untersagungsfrist beträgt vier Wochen und läuft nach der Anmeldung; der Beginn ist erst danach zulässig. -/
-theorem frage_stmk_zwei_wochen : beginnFreigegeben 14 = false := by decide
+    **Antwort:** Nein, ohne Untersagungsbescheid darf erst vier Wochen nach der Anmeldung begonnen werden; die Frist ist nicht abgelaufen. -/
+theorem frage_stmk_zwei_wochen : untersagungsfristAbgelaufen 14 = false := by decide
 
 open AustrianLawLean.StmkBuG in
 /-- **Frage:** In der Steiermark ist um 23 Uhr Buschenschank geöffnet. Ist das erlaubt?

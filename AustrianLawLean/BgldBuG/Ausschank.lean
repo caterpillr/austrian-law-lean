@@ -1,3 +1,5 @@
+import AustrianLawLean.NOeBuG.Ausschank
+
 /-!
 # Burgenländisches Buschenschankgesetz: Ausschankzeit, Dauer, Anmeldung und Untersagung (§§ 6, 8, 9 BgldBuG)
 
@@ -21,15 +23,18 @@ Ausnahmen nach § 6 Abs 2 (Ausstellungen, Silvester, Fasching, Fremdenverkehrssa
 
 ## Befunde
 
-* **Zwei Grenzen für die Dauer.** Sechs Monate am Stück und neun im Kalenderjahr: Ein Betrieb, der
-  sechs Monate am Stück offen hat, hat im Jahr höchstens drei weitere Monate (`dauer_sechs_monate`).
-* **Gleiche Fristen wie in Niederösterreich, andere Zeit.** Zwei Wochen Anmeldung, eine Woche Untersagung,
-  aber Ausschank ab 6 Uhr bis 24 Uhr statt ab 6 Uhr bis vor 24 Uhr (`zeit_grenzen`).
+* **Zwei Grenzen für die Dauer.** Sechs Monate am Stück und insgesamt neun im Kalenderjahr: Wer sechs
+  Monate am Stück offen hat, darf im Jahr höchstens drei weitere Monate dazu nehmen (`dauer_sechs_monate`,
+  `dauer_drei_weitere`).
+* **Gleiche Fristen wie in Niederösterreich, andere Ausschankzeit.** Zwei Wochen Anmeldung und eine Woche
+  Untersagung sind wie in Niederösterreich (`fristen_wie_noe`); der Unterschied liegt bei 24 Uhr, wo das
+  Burgenland noch offen ist und Niederösterreich nicht mehr (`zeit_unterschied_noe`).
 
 ## Nicht modelliert
 
-* Die Ausnahmen des § 6 Abs 2 (Gemeinde, Einzelfall): Ob eine Ausnahme vorliegt, ist ein Parameter, kein Befund.
-* Änderungen der Ausschankzeiten nach § 8 Abs 2 (fünf Werktage vorher): nicht modelliert.
+* Die Ausnahmen des § 6 Abs 2 (Gemeinde, Einzelfall) gelten nach dem Wortlaut nur für die Ausschankzeit des
+  Abs 1, nicht für die Höchstdauer des Abs 3; sie sind nicht modelliert.
+* Änderungen der Ausschankzeiten nach § 8 Abs 3 (fünf Werktage vorher): nicht modelliert.
 * Die Verbote des § 7 (warme Speisen, Tanz, Spiele) und der Zukauf nach § 3 Abs 2.
 * Die Untersagung „jederzeit“ nach § 9 Abs 2.
 
@@ -59,8 +64,8 @@ def untersagungsfristTage : Nat := 7
 def anmeldungRechtzeitig (tageVorBeginn : Nat) : Bool :=
   decide (anmeldefristTage ≤ tageVorBeginn)
 
-/-- § 9 Abs 1, zweiter Satz: Ist die Untersagungsfrist vor dem Beginn abgelaufen, darf begonnen werden. -/
-def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+/-- § 9 Abs 1, dritter Satz: Erfolgt innerhalb der Untersagungsfrist keine Untersagung, darf begonnen werden. -/
+def untersagungsfristAbgelaufen (tageVorBeginn : Nat) : Bool :=
   decide (untersagungsfristTage ≤ tageVorBeginn)
 
 /-! ## Beispiele und Sätze -/
@@ -74,23 +79,39 @@ theorem zeit_grenzen : ausschankErlaubt (uhr 5 59) = false ∧ ausschankErlaubt 
 theorem dauer_grenzen : dauerOk 6 9 = true ∧ dauerOk 7 9 = false ∧ dauerOk 6 10 = false :=
   by decide
 
-/-- § 6 Abs 3: Bei sechs Monaten am Stück bleibt für das ganze Jahr genau die Grenze von neun Monaten. -/
+/-- § 6 Abs 3: Bei sechs Monaten am Stück ist die Gesamtzahl im Jahr genau dann zulässig, wenn sie neun nicht übersteigt. -/
 theorem dauer_sechs_monate (g : Nat) : dauerOk 6 g = true ↔ g ≤ 9 := by
   unfold dauerOk
   simp
+
+/-- § 6 Abs 3: Nach sechs Monaten am Stück bleiben höchstens drei weitere Monate im Jahr, also genau w ≤ 3. -/
+theorem dauer_drei_weitere (w : Nat) : dauerOk 6 (6 + w) = true ↔ w ≤ 3 := by
+  unfold dauerOk
+  simp
+  omega
+
+/-- Gleiche Anmeldefrist und Untersagungsfrist wie in Niederösterreich (ausgewiesen: gleiche Zahlen). -/
+theorem fristen_wie_noe : anmeldefristTage = NOeBuG.anmeldefristTage ∧
+    untersagungsfristTage = NOeBuG.untersagungsfristTage :=
+  ⟨rfl, rfl⟩
+
+/-- Das Burgenland hat um 24:00 noch Ausschank, Niederösterreich nicht mehr. Lesart wie in beiden Dateiköpfen. -/
+theorem zeit_unterschied_noe : ausschankErlaubt (uhr 24 0) = true ∧
+    NOeBuG.ausschankErlaubt (uhr 24 0) = false :=
+  by decide
 
 /-- § 8 Abs 1: 14 Tage vor Beginn ist rechtzeitig, 13 Tage vorher nicht. -/
 theorem anmeldung_grenze : anmeldungRechtzeitig 14 = true ∧ anmeldungRechtzeitig 13 = false :=
   by decide
 
 /-- § 9 Abs 1: 7 Tage vor Beginn ist die Untersagungsfrist abgelaufen, 6 Tage vorher nicht. -/
-theorem beginn_grenze : beginnFreigegeben 7 = true ∧ beginnFreigegeben 6 = false :=
+theorem beginn_grenze : untersagungsfristAbgelaufen 7 = true ∧ untersagungsfristAbgelaufen 6 = false :=
   by decide
 
 /-- Eine rechtzeitige Anmeldung schließt die Untersagungsfrist vor dem Beginn ab. -/
 theorem rechtzeitig_schliesst_frist (d : Nat) (h : anmeldungRechtzeitig d = true) :
-    beginnFreigegeben d = true := by
-  unfold anmeldungRechtzeitig beginnFreigegeben anmeldefristTage untersagungsfristTage at *
+    untersagungsfristAbgelaufen d = true := by
+  unfold anmeldungRechtzeitig untersagungsfristAbgelaufen anmeldefristTage untersagungsfristTage at *
   simp only [decide_eq_true_eq] at *
   omega
 
