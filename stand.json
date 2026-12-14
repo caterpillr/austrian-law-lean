@@ -64806,6 +64806,119 @@
         "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/Fragen/BestattungLaender.lean"
       ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40193710",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40250784",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40260610",
+      "dateien": [
+        "AustrianLawLean/HOG/Rente.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40204774",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "HOG",
+      "gesetzesnummer": "20009898",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40206248",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean",
+        "AustrianLawLean/HOG/Rente.lean"
+      ],
+      "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11010575",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40241673",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "NOR12131775",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "1b",
+      "dokumentnummer": "NOR12131776",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Anspruch.lean"
+      ]
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40065042",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Leistungen.lean"
+      ]
+    },
+    {
+      "kurz": "ImpfSchG",
+      "gesetzesnummer": "10010356",
+      "art": "§",
+      "nummer": "2a",
+      "dokumentnummer": "NOR40020001",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Leistungen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -76651,6 +76764,22 @@
         "AustrianLawLean/TNG/Zahlung.lean"
       ],
       "notiz": "RS0115410 (6Ob104/01i), RS0111258 (8Ob286/98m)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "HOG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HOG/Anspruch.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ImpfSchG §2a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/ImpfSchG/Leistungen.lean"
+      ]
     }
   ],
   "abdeckung": [

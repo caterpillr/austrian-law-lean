@@ -1130,6 +1130,10 @@
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_nur_ohne_angehoerige`, `niemand_da_gemeinde` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau` |
+| [`HOG/Anspruch.lean`](AustrianLawLean/HOG/Anspruch.lean) | § 1 HOG, OGH RS0143764, RS0133504, RS0133915 | `anspruchDemGrunde`, `nachweis_genuegt_ohne_entschaedigung`, `zeitraum_grenzen` |
+| [`HOG/Rente.lean`](AustrianLawLean/HOG/Rente.lean) | § 2 und § 5 Abs 6 HOG | `rund_grenze`, `rente_mono_faktor`, `ruht_nicht_bei_hausarrest` |
+| [`ImpfSchG/Anspruch.lean`](AustrianLawLean/ImpfSchG/Anspruch.lean) | § 1, § 1a, § 1b ImpfSchG | `pocken_grenze`, `impfgesetz_grenze`, `ohne_schaden_keine` |
+| [`ImpfSchG/Leistungen.lean`](AustrianLawLean/ImpfSchG/Leistungen.lean) | § 2 und § 2a ImpfSchG | `pauschale_mono_tage`, `heilkosten_ohne_dauerfolge_nur_schwer` |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |

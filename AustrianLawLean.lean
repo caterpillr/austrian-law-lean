@@ -1538,3 +1538,8 @@ import AustrianLawLean.StmkLBG.Fristen
 import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
+import AustrianLawLean.Fragen.OpferImpfHeim
+import AustrianLawLean.HOG.Anspruch
+import AustrianLawLean.HOG.Rente
+import AustrianLawLean.ImpfSchG.Anspruch
+import AustrianLawLean.ImpfSchG.Leistungen
