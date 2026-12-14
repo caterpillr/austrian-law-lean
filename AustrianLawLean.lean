@@ -1528,3 +1528,7 @@ import AustrianLawLean.BSpG.Begriffe
 import AustrianLawLean.BSpG.Sicherstellung
 import AustrianLawLean.BSpG.Zinsen
 import AustrianLawLean.Fragen.Bausparen
+import AustrianLawLean.BgldWFG.Grundsaetze
+import AustrianLawLean.Fragen.WohnbaufoerderungLaender
+import AustrianLawLean.OoeWBFG.Foerderungswerber
+import AustrianLawLean.StmkWFG.Foerderungswerber

@@ -64701,6 +64701,50 @@
       "dateien": [
         "AustrianLawLean/BSpG/Sicherstellung.lean"
       ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40020308",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 1993",
+      "gesetzesnummer": "20000948",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40014106",
+      "dateien": [
+        "AustrianLawLean/StmkWFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WBFG 1993",
+      "gesetzesnummer": "10000366",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40022900",
+      "dateien": [
+        "AustrianLawLean/OoeWBFG/Foerderungswerber.lean"
+      ]
+    },
+    {
+      "kurz": "WFG 2018",
+      "gesetzesnummer": "20001187",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40020306",
+      "dateien": [
+        "AustrianLawLean/BgldWFG/Grundsaetze.lean"
+      ]
     }
   ],
   "judikatur": [
