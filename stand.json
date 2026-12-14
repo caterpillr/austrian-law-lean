@@ -69501,6 +69501,160 @@
         "AustrianLawLean/Fragen/BestattungRest.lean"
       ],
       "notiz": "Abs 1: Bestattung spätestens 72 Stunden, mit Kühlung zehn Tage; Genehmigung; keine Genehmigung bei offener Klärung (gültig ab 1. 1. 2018)"
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LSB40015761",
+      "hash": "sha256:d767a6b65e738405731c75eba8739fd4d7a8f8b248544847aa4c95d5944892b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LSB40016910",
+      "hash": "sha256:d22ef1b0440f00f6d98b97c8d7fdcf362273b55e944d67a76480bfa161cf611e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40016911",
+      "hash": "sha256:c09c34f1da277c3f22df790b14e4219eb2355f3244924298e7d323b42d08f5b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40030149",
+      "hash": "sha256:fc4016442c91287abae0bf2cf22bca4fb9ff084eb3108eaf3416949cecad452b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LSB40004069",
+      "hash": "sha256:d6279f1c81f24c00ed86788621f72771b107a6483e782ebc8930d2746e8cbe43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40020193",
+      "hash": "sha256:cf48569eacb296c7fcce7daedb47ec3b4a0cf2be139594665fd4ad1ff708b36b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40020194",
+      "hash": "sha256:73820c7992127a28505ce1bb7783d9c52ef01195eb816b4e4f82115b86849d86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT40020195",
+      "hash": "sha256:8e4425b715ac462c6bbd475002864552001022b3c0df91548a27a6fe3439fd04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LWI40008232",
+      "hash": "sha256:683a0a990370c427adab0cd20489d579a90520a2378c2707422888b1f824f666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LWI40008233",
+      "hash": "sha256:abd161cb50ad571f474d968d7a27d7c5d8d1d0740a58b872ce694b2e4f63eb12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LWI40008235",
+      "hash": "sha256:94ac4d8e505cbc89dc327d9373a8a3ededd8952ecdc6a2a720f11c1a03d8e8a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
     }
   ],
   "judikatur": [

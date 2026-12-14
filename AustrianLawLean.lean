@@ -1640,3 +1640,7 @@ import AustrianLawLean.ABGB.Tausch
 import AustrianLawLean.ABGB.VerwendungAufopferung
 import AustrianLawLean.ABGB.VollmachtVermutung
 import AustrianLawLean.ABGB.Wiederkauf
+import AustrianLawLean.KtnJG.Jagdkarte
+import AustrianLawLean.SbgJagdG.Jagdkarte
+import AustrianLawLean.WrJagdG.Jagdkarte
+import AustrianLawLean.Fragen.Jagdgesetze

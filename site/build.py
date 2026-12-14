@@ -272,7 +272,7 @@ THEMA_DATEI = {
     "ABGB/TestamentForm": 1, "ABGB/TestamentVermaechtnis": 1, "ABGB/TestamentWiderruf": 1,
     "ABGB/Testierfaehigkeit": 1, "ABGB/Unterhalt": 1, "ABGB/Gesellschaft": 5,
     "ABGB/Dienstbarkeiten": 3, "ABGB/Miteigentum": 3, "ABGB/Nachbarrecht": 3,
-    "Bauordnung": 3, "Fischerei": 4, "Jagd": 4, "Hundehaltung": 6, "Jugendschutz": 2, "Sozialhilfe": 2,
+    "Bauordnung": 3, "Fischerei": 4, "Jagd": 4, "Hundehaltung": 6, "Jagdgesetze": 6,  # AustrianLawLean/Fragen/Jagdgesetze.lean, "Jugendschutz": 2, "Sozialhilfe": 2,
     "Rundfunkabgabe": 7,
     "FLAG/BeitragLandwirtschaft": 5, "GSpG/Gluecksspielabgabe": 5, "GSpG/Abgabenschuld": 5, "GSpG/Konzessionsabgabe": 5, "GSpG/Spielbankabgabe": 5,
     "GSpG/Landesabgaben": 5,
