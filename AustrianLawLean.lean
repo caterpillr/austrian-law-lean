@@ -1569,3 +1569,9 @@ import AustrianLawLean.KSchG.Sicherungsverbote
 import AustrianLawLean.KSchG.Auslandsbezug
 import AustrianLawLean.KSchG.Interzession
 import AustrianLawLean.KSchG.Verbesserungsort
+import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.Fragen.Buschenschank
+import AustrianLawLean.KtnBuG.Ausschank
+import AustrianLawLean.NOeBuG.Ausschank
+import AustrianLawLean.StmkBuG.Ausschank
+import AustrianLawLean.WrBuG.Ausschank

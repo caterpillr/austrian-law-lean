@@ -66061,6 +66061,286 @@
       "dateien": [
         "AustrianLawLean/ZustG/Schlussbestimmungen.lean"
       ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40005436",
+      "hash": "sha256:363f444d79b791ac895c87c0d1c3abbf94a0a6931459b5e0118456891410a6f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40005437",
+      "hash": "sha256:c812f383b3fe9321de900174b63e122989b686f51f2433223b245cdbbfd20ecf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016048",
+      "hash": "sha256:0fb64c95b1fd52daf82a59610dcf3b17b65be0de104ed9e6d5337c052545ee83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40005439",
+      "hash": "sha256:ebf6e353a3e2010c0511fd6e8866e5a5fb43735dfadadab9ff23d28e10883014",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40013321",
+      "hash": "sha256:38215f7d34054f9dc880604c7dc2dab2b0d0be42a2e008195c6b10f1a40cd186",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG",
+      "land": "Wien",
+      "gesetzesnummer": "20000297",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40005445",
+      "hash": "sha256:0840528c416df2f7e36de026c87b98e412ff077e16dc216cc6ec988402e162ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "WrBuG-VO",
+      "land": "Wien",
+      "gesetzesnummer": "20000298",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40005450",
+      "hash": "sha256:05311fea5bb5408bceb828a7cae30a52db522549eb191ac45100134fdcc70207",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/WrBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40056229",
+      "hash": "sha256:0595fc598f76f3d6a71bb5de2b4c659d3781d33941e7674fc97bf01317afc3f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40009130",
+      "hash": "sha256:96f97e9f75ff8125bc7e8b02bb12c128fcc295ebd0edc8c0dd6ae449469cef8d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40009131",
+      "hash": "sha256:a1a3db2154a0015b4829f1eb891d36f74eb7721b152966fa5ca7d13397a1ff8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "NOeBuG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000917",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40009132",
+      "hash": "sha256:aaa59596cf8f62915e8223b595533f903dd79facce40c13117c88a15821c6dae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/NOeBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LBG40020593",
+      "hash": "sha256:b35164378beee0c06e5c23ca5c3c428661cb22897efe6bef6e84e4f0a5d75065",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40020595",
+      "hash": "sha256:5ce0b04e99007e7d7cf1bff8b7d13245d140335986e47468a6cd878f42fcfde3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "BgldBuG",
+      "land": "Burgenland",
+      "gesetzesnummer": "10000132",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LBG12002295",
+      "hash": "sha256:75da6e77fef552cc388214a0d327184b8a5f963f1dd0ce7ee0c788ea68966867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/BgldBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000396",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LST40006517",
+      "hash": "sha256:953904d43d08a4574773bbec1ddc28e9d7d34e56f0a4c27e3402254dcb785db5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000396",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40006518",
+      "hash": "sha256:bafb27a4022ce5e6e52f2cc17f54d7c4dab459f15c2243b76fac170ef053e804",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "StmkBuG 1979",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000396",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40006519",
+      "hash": "sha256:1b5da21775bd988921c70b0d72ef87816fd0d9bb3d744e9f0b9a6fa382b1126b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/StmkBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000101",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000972",
+      "hash": "sha256:d087244bddc63acad8a035a8cf6da7bb3b07c95a52976dfec8bc6b31595a9030",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000101",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40015743",
+      "hash": "sha256:0243f9bed6e3b0e613a31114041044de2bc43135f0d06cb4e2544fdbdcec25c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Ausschank.lean"
+      ]
+    },
+    {
+      "kurz": "KtnBuG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000101",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40015744",
+      "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-14",
+      "dateien": [
+        "AustrianLawLean/KtnBuG/Ausschank.lean"
+      ]
     }
   ],
   "judikatur": [

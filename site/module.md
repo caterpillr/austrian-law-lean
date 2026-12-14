@@ -1161,6 +1161,12 @@
 | [`KtnBStG/Fristen.lean`](AustrianLawLean/KtnBStG/Fristen.lean) | § 14 Abs 1 K-BStG (Kärnten) | `untergrenze`, `keine_obergrenze` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_nur_ohne_angehoerige`, `niemand_da_gemeinde` |
 | [`BgldLBG/Fristen.lean`](AustrianLawLean/BgldLBG/Fristen.lean) | § 19 Abs 1 BgldLBG (Burgenland) | `untergrenze`, `obergrenze`, `anker_totenbeschau` |
+| [`WrBuG/Ausschank.lean`](AustrianLawLean/WrBuG/Ausschank.lean) | §§ 2 bis 5, 7, 11 WrBuG, VO Ausschankzeit § 1 | `zeit_grenzen`, `anmeldung_grenze`, `rechtzeitig_schliesst_frist`, `beginn_zulaessig_grenzen` |
+| [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
+| [`BgldBuG/Ausschank.lean`](AustrianLawLean/BgldBuG/Ausschank.lean) | §§ 6, 8, 9 Bgld BuG | `dauer_grenzen`, `dauer_sechs_monate`, `rechtzeitig_schliesst_frist` |
+| [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
+| [`KtnBuG/Ausschank.lean`](AustrianLawLean/KtnBuG/Ausschank.lean) | §§ 2, 3, 5 K-BuG | `tage_grenzen`, `ohne_bescheid_beginn_braucht_vier_wochen` |
+| [`Fragen/Buschenschank.lean`](AustrianLawLean/Fragen/Buschenschank.lean) | Fragen zu fünf Buschenschankgesetzen | zehn Fragen |
 | [`Jugendschutz.lean`](AustrianLawLean/Jugendschutz.lean) | Ländervergleich über alle neun Bundesländer | `alkohol_tabak_oeffentlich_einheitlich`, `privat_ostregion_vs_rest`, `salzburg_einziges_land_ab_21_uhr`, `oberoesterreich_einziges_land_15_um_0030`, `rauschmittel_erwerb_ungeregelt` |
 | [`Altersgrenzen.lean`](AustrianLawLean/Altersgrenzen.lean) | Übersicht der Altersgrenzen im Bundesrecht (acht Module) | `erreicht_iff_schwelle`, `vierzehn_buendel`, `dienstvertrag_aber_kinderarbeit`, `mit_24_alles_erreicht` |
 | [`Aenderungen.lean`](AustrianLawLean/Aenderungen.lean) | Regressions- und Änderungstests zu Gesetzesnovellen (EheG 2025, MRG/KSchG/VGG/ABGB § 1159 2026, EStG/VO 2027) | `test_eheg_2025_keine_ausnahme_unter_18`, `test_mrg_2026_befristung_unternehmer_vs_privat`, `test_vgg_2026_recht_auf_reparatur`, `test_abgb_1159_2026_freie_dienstnehmer`, `test_estg_2027_familienbonus_75_25` |
