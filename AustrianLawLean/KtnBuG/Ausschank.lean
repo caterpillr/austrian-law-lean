@@ -1,0 +1,90 @@
+/-!
+# Kärntner Buschenschankgesetz (K-BuG): Ausschankzeit, Tage, Anmeldung und Untersagung (§§ 2, 3, 5 K-BuG)
+
+Quelle: RIS, Landesrecht konsolidiert Kärnten, Fassung vom 14. Dezember 2026, Gesetzesnummer 10000101
+(Kärntner Buschenschankgesetz - K-BuG, LGBl. Nr. 46/1984, mit Änderungen, zuletzt u. a. LGBl. Nr. 65/2012).
+
+§ 2 Abs 1: „Die beabsichtigte Ausübung des Buschenschankrechtes ist bei der Bezirksverwaltungsbehörde
+schriftlich anzumelden.“ Eine Anmeldefrist enthält das Gesetz nicht.
+§ 3 Abs 1: „Die Bezirksverwaltungsbehörde hat die beabsichtigte Ausübung des Buschenschankrechtes binnen vier
+Wochen nach dem Einlangen der Anmeldung mit schriftlichem Bescheid zur Kenntnis zu nehmen, wenn
+Ausschließungsgründe im Sinne des § 13 GewO 1994 nicht gegeben sind und eine Bestätigung der Gemeinde […]
+vorliegt.“ (Kürzungen gekennzeichnet; die Untersagungsfrist ist die Frist des Satzes.)
+§ 3 Abs 2: „Erläßt die Bezirksverwaltungsbehörde innerhalb der vierwöchigen Untersagungsfrist keinen Bescheid,
+so ist der Anmeldende nach Ablauf dieser Frist berechtigt, das Buschenschankrecht im Rahmen der in der
+Anmeldung enthaltenen Angaben auszuüben.“
+§ 3 Abs 4: „Das Buschenschankrecht darf in einem Jahr an höchstens 200 Tagen ausgeübt werden.“
+§ 5 Abs 1: „Die Ausübung des Buschenschankrechtes ist nur in der Zeit zwischen 9.00 und 23.00 Uhr gestattet;
+eine Verlängerung dieser Offenhaltezeit ist unzulässig.“
+
+## Rechtsprechung
+
+Abgefragt am 14. Dezember 2026: VwGH-Suche nach „Buschenschank“ (101 Treffer). Keine Entscheidung legt
+Offenhaltezeit, Tageszahl oder Untersagungsfrist des K-BuG aus.
+
+## Befunde
+
+* **Die Tageszahl ist auf 200 im Jahr gedeckelt.** Die Offenhaltezeit von 9 bis 23 Uhr gilt an jedem dieser
+  Tage (`tage_grenzen`, `zeit_grenzen`); das Gesetz setzt keine Kürzung für Wochenenden oder Feiertage.
+* **Wie Steiermark: keine Anmeldefrist, vier Wochen Untersagungsfrist.** Wer zwei Wochen vor dem Termin
+  anmeldet, darf am Termin noch nicht ausschenken (`beginn_braucht_vier_wochen`).
+
+## Nicht modelliert
+
+* Die Wertung „Ausschließungsgründe nach § 13 GewO 1994“ und die Bestätigung der Gemeinde (§ 3 Abs 1):
+  Parameter, nicht gelesen.
+* Änderungen der Ausschankzeit (§ 3 Abs 5, zwei Wochen Frist für die Behörde) und die Meldepflicht bei
+  ernteausfallsbedingtem Zukauf (§ 2 Abs 5).
+* Die Speisen- und Getränkeregeln (§ 4), die Verbote des § 5 Abs 2 und 3 und die Strafen des § 6.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.KtnBuG
+
+/-- Eine Uhrzeit als Minuten seit Mitternacht; 23 Uhr ist 1380. -/
+def uhr (h m : Nat) : Nat := 60 * h + m
+
+/-- § 5 Abs 1: Ausschank zwischen 9.00 und 23.00 Uhr, beide Grenzen eingeschlossen (Lesart wie
+    `Grundlagen.Uhrzeit`; das Gesetz sagt zu den Endpunkten nichts). -/
+def ausschankErlaubt (t : Nat) : Bool :=
+  decide (uhr 9 0 ≤ t) && decide (t ≤ uhr 23 0)
+
+/-- § 3 Abs 4: höchstens 200 Tage im Jahr. -/
+def tageOk (tageImJahr : Nat) : Bool := decide (tageImJahr ≤ 200)
+
+/-- § 3 Abs 1 und 2: Die Untersagungsfrist beträgt vier Wochen (28 Tage) nach Einlangen der Anmeldung. -/
+def untersagungsfristTage : Nat := 28
+
+/-- § 3 Abs 2: Ist die Frist vor dem Beginn abgelaufen, darf der Anmeldende beginnen.
+    `tageVorBeginn` ist die Zahl der Tage zwischen Anmeldung und Beginn. -/
+def beginnFreigegeben (tageVorBeginn : Nat) : Bool :=
+  decide (untersagungsfristTage ≤ tageVorBeginn)
+
+/-! ## Beispiele und Sätze -/
+
+/-- § 5 Abs 1: 8:59 ist vor, 9:00 und 23:00 in der Offenhaltezeit, 23:01 nicht mehr. -/
+theorem zeit_grenzen : ausschankErlaubt (uhr 8 59) = false ∧ ausschankErlaubt (uhr 9 0) = true ∧
+    ausschankErlaubt (uhr 23 0) = true ∧ ausschankErlaubt (uhr 23 1) = false :=
+  by decide
+
+/-- § 3 Abs 4: 200 Tage im Jahr sind erlaubt, 201 nicht. -/
+theorem tage_grenzen : tageOk 200 = true ∧ tageOk 201 = false :=
+  by decide
+
+/-- § 3 Abs 2: 28 Tage vor Beginn ist die Frist abgelaufen, 27 Tage vorher nicht. -/
+theorem beginn_grenze : beginnFreigegeben 28 = true ∧ beginnFreigegeben 27 = false :=
+  by decide
+
+/-- § 3 Abs 2: Ein Beginn am Termin setzt eine Anmeldung mindestens vier Wochen vorher voraus. -/
+theorem beginn_braucht_vier_wochen (d : Nat) (h : beginnFreigegeben d = true) : 28 ≤ d := by
+  unfold beginnFreigegeben untersagungsfristTage at h
+  simpa using h
+
+/-- Nicht-Leerheit: Ausschank um 22 Uhr ist erlaubt, um 7 Uhr früh nicht. -/
+example : ausschankErlaubt (uhr 22 0) = true ∧ ausschankErlaubt (uhr 7 0) = false := by decide
+
+/-- Nicht-Leerheit: 201 Tage überschreiten die Grenze. -/
+example : tageOk 250 = false := by decide
+
+end AustrianLawLean.KtnBuG
