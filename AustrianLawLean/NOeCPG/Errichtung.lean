@@ -20,13 +20,13 @@ Keine Entscheidung zu § 3, § 5 Abs 3, § 7 Abs 2 oder § 11 Abs 2 NÖ CPG gefu
 * **Sechs Wochen sind 42 Tage (`anzeige_grenze`):** Wer am 42. Tag vor dem Beginn anzeigt, hat rechtzeitig angezeigt, am 41. Tag nicht. Das Modell rechnet Wochen als sieben Tage (Lesart).
 * **Ein Kfz-Stellplatz je Standplatz (`kfz_genau_gleich`, `kfz_eins_zu_wenig`):** Die Zahl der Kfz-Stellplätze muss mindestens so groß sein wie die der Standplätze; ein Stellplatz zu wenig genügt nicht. Wer mehr Kfz-Stellplätze hat, erfüllt die Pflicht weiter (`kfz_genuegt_monoton`).
 * **Die 40-m-Grenze gilt nur für Mobilheime (`strom_grenze`):** Für Zelte und Wohnwagen gibt § 7 Abs 2 keinen Abstand vor, das Modell sagt dort nichts.
-* **Strafrahmen von 220 bis 7 300 Euro (`strafe_grenzen`):** Alle Beträge dazwischen sind im Rahmen, 219 und 7 301 Euro nicht.
+* **Strafrahmen von 220 bis 7 300 Euro (`strafe_grenzen`, `strafe_intervall`):** Alle Beträge dazwischen sind im Rahmen, 219 und 7 301 Euro nicht.
 
 **Annahmen (Lesarten):** (1) „Wochen“ sind Kalenderwochen zu sieben Tagen; die Frist ist eine reine Tageszahl, die Berechnung nach §§ 902 ff ABGB ist nicht modelliert. (2) Die Entfernung ist eine Zahl in Metern; die Art der Messung (Luftlinie oder Weg) ist nicht modelliert. (3) Der Strafrahmen ist eine Spanne, die Bemessung innerhalb der Spanne (§ 19 VStG) ist nicht modelliert.
 
 ## Nicht modelliert
 
-Die Verkehrserschließung nach § 5 Abs 1 und Abs 2, die Zu- und Abfahrt, die Standplatz-Anlage nach § 5 Abs 2, die Überprüfung nach § 4 und § 10 (Behörde, Sachverständige), die Beleuchtung (§ 7 Abs 1), der Brandschutz (§ 8), die Hinweistafel (§ 9), die Mehrheit der Übertretungstatbestände in § 11 Abs 1 und die Übergangsbestimmungen (§ 12 Abs 1, zehn Jahre Anpassungsfrist). Die Sanitär-Anzahl und der 200-m-Abstand zu den Sanitäranlagen (§ 6 Abs 2 und 4) stehen in `NOeCPG.Ausstattung`.
+Die Verkehrserschließung nach § 5 Abs 1 und Abs 2, die Zu- und Abfahrt, die Standplatz-Anlage nach § 5 Abs 2, die Überprüfung nach § 4 und § 10 (Behörde, Sachverständige), die Beleuchtung (§ 7 Abs 1), der Brandschutz (§ 8), die Hinweistafel (§ 9), die Tatbestände des § 11 Abs 1 (Z 1 bis 4) und die Ersatzfreiheitsstrafe nach § 11 Abs 2, die Übergangsbestimmungen (§ 12 Abs 1, zehn Jahre Anpassungsfrist). Die Sanitär-Anzahl und der 200-m-Abstand zu den Sanitäranlagen (§ 6 Abs 2 und 4) stehen in `NOeCPG.Ausstattung`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -87,6 +87,12 @@ theorem strafe_grenzen :
     strafeImRahmen 220 = true ∧ strafeImRahmen 7300 = true ∧
       strafeImRahmen 219 = false ∧ strafeImRahmen 7301 = false := by
   decide
+
+/-- Alle ganzen Euro-Beträge von 220 bis 7 300 liegen im Rahmen. -/
+theorem strafe_intervall (e : Nat) (h1 : 220 ≤ e) (h2 : e ≤ 7300) : strafeImRahmen e = true := by
+  unfold strafeImRahmen
+  simp only [decide_eq_true_eq]
+  omega
 
 /-- Beispiel: eine Strafe von 500 Euro liegt im Rahmen, und eine Anzeige 30 Tage vorher ist zu spät. -/
 theorem beispiel_anzeige_und_strafe :

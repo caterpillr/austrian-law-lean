@@ -24,11 +24,11 @@ Zu § 7 Abs 2 und § 12 keine Entscheidung gefunden.
 
 * **Die Woche ist die Dauer der Bereitstellung, nicht des Aufenthalts (`woche_grenze`):** Ein Platz, der acht Tage im Jahr bereitgestellt wird, ist ein Campingplatz, einer mit sieben Tagen nicht. Die Aufenthaltsdauer der Gäste kommt im Modell nicht vor (VwGH Ro 2020/06/0006).
 * **Die Stellplatz-Grenze fällt bei Mobilheimen weg (`sechs_grenze`, `mobilheim_ab_erstem`):** Mit Mobilheimen genügt ein Stellplatz für den Begriff, die Gästezahl bleibt bei zehn (Lesart, siehe unten).
-* **Die Bewilligung erlischt nach fünf Jahren und ist nie vorher unwirksam (`erlischt_grenze`):** Fünf Jahre bleiben wirksam, das sechste erlischt die Bewilligung.
-* **Der Betrieb erlischt nach mehr als drei Jahren Stillstand (`leerstand_grenze`)**, aber erst mit Bescheid; das Modell sagt nur, ob die Schwelle überschritten ist.
+* **Die Bewilligung erlischt nach fünf Jahren, wenn das Vorhaben nicht verwirklicht ist (`erlischt_grenze`, `erlischt_vor_ablauf_nie`):** Fünf Jahre bleiben wirksam, das sechste erlischt die Bewilligung; vorher erlischt sie nie.
+* **Der Betrieb erlischt nach mehr als drei Jahren Stillstand (`leerstand_grenze`), nur mit Bescheid und nur ohne Verlängerung:** Das Modell verknüpft die Schwelle mit der Feststellung durch Bescheid (`&& festgestellt`). Ist die Frist um zwei Jahre verlängert, liegt die Schwelle bei fünf Jahren (`leerstand_verlaengert`).
 * **Die Beseitigungsfrist ist höchstens fünf Jahre (`beseitigung_hoechstens_fuenf`):** Drei Jahre, und einmal zwei weitere, wenn die Behörde verlängert.
 
-**Annahmen (Lesarten):** (1) „länger als eine Woche“ ist ein Zeitraum von mehr als sieben Tagen im Kalenderjahr. (2) „diese Voraussetzung“ im Mobilheim-Satz meint die Zahl von sechs Stellplätzen; die Gästezahl von zehn bleibt. (3) Jahre sind ganze Jahre, die Zeitberechnung ist nicht modelliert. (4) Die Verlängerung nach § 12 Abs 3 ist eine Entscheidung der Behörde, die das Modell als Tatsache (`verlaengert`) übernimmt; die Glaubhaftmachung ist eine Wertung und nicht modelliert.
+**Annahmen (Lesarten):** (1) „länger als eine Woche“ ist ein Zeitraum von mehr als sieben Tagen im Kalenderjahr. (2) „diese Voraussetzung“ im Mobilheim-Satz meint die Zahl von sechs Stellplätzen; die Gästezahl von zehn bleibt. (3) Jahre sind ganze Jahre, die Zeitberechnung ist nicht modelliert. (4) Die Verlängerung nach § 12 Abs 3 ist eine Entscheidung der Behörde, die das Modell als Tatsache (`verlaengert`) übernimmt; die Glaubhaftmachung ist eine Wertung und nicht modelliert. (5) Die Bewilligung erlischt nach § 7 Abs 2 nur, wenn das Vorhaben nicht verwirklicht ist; das Modell nimmt die Verwirklichung als Tatsache (`verwirklicht`) auf.
 
 ## Nicht modelliert
 
@@ -69,25 +69,43 @@ theorem mobilheim_ab_erstem :
     istCampingplatz ⟨8, 10, 0, 1⟩ = true ∧ istCampingplatz ⟨8, 9, 0, 1⟩ = false := by
   decide
 
+theorem mobilheim_schwelle :
+    istCampingplatz ⟨8, 10, 0, 0⟩ = false ∧ istCampingplatz ⟨8, 10, 0, 1⟩ = true := by
+  decide
+
 /-! ## Erlöschen der Bewilligung (§ 7 Abs 2) -/
 
-/-- § 7 Abs 2: die Bewilligung erlischt, wenn das Vorhaben nicht binnen fünf Jahren nach Rechtskraft verwirklicht ist (Lesart: ganze Jahre). -/
-def bewilligungErlischt (jahreSeitRechtskraft : Nat) : Bool :=
-  decide (5 < jahreSeitRechtskraft)
+/-- § 7 Abs 2: die Bewilligung erlischt, wenn das Vorhaben nicht binnen fünf Jahren nach Rechtskraft verwirklicht ist (Lesart: ganze Jahre). Die Verwirklichung ist eine Tatsache (`verwirklicht`). -/
+def bewilligungErlischt (jahreSeitRechtskraft : Nat) (verwirklicht : Bool) : Bool :=
+  !verwirklicht && decide (5 < jahreSeitRechtskraft)
 
 theorem erlischt_grenze :
-    bewilligungErlischt 5 = false ∧ bewilligungErlischt 6 = true := by
+    bewilligungErlischt 5 false = false ∧ bewilligungErlischt 6 false = true := by
   decide
+
+theorem erlischt_verwirklicht_nie :
+    bewilligungErlischt 6 true = false := by
+  decide
+
+theorem erlischt_vor_ablauf_nie (j : Nat) (h : j ≤ 5) : bewilligungErlischt j false = false := by
+  unfold bewilligungErlischt
+  simp only [Bool.not_false, Bool.true_and, decide_eq_false_iff_not]
+  omega
 
 /-! ## Erlöschen des Betriebsrechts und Beseitigung (§ 12) -/
 
-/-- § 12 Abs 1 lit c: mehr als drei Jahre ohne Betrieb, festgestellt mit Bescheid. Das Modell nimmt die Feststellung als Tatsache (`festgestellt`). -/
-def leerstandErloeschen (jahreOhneBetrieb : Nat) (festgestellt : Bool) : Bool :=
-  decide (3 < jahreOhneBetrieb) && festgestellt
+/-- § 12 Abs 1 lit c: mehr als drei Jahre ohne Betrieb, festgestellt mit Bescheid; die Frist kann nach § 12 Abs 3 einmal um zwei Jahre verlängert sein (Tatsache `verlaengert`). -/
+def leerstandErloeschen (jahreOhneBetrieb : Nat) (verlaengert festgestellt : Bool) : Bool :=
+  decide ((if verlaengert then 5 else 3) < jahreOhneBetrieb) && festgestellt
 
 theorem leerstand_grenze :
-    leerstandErloeschen 3 true = false ∧ leerstandErloeschen 4 true = true ∧
-      leerstandErloeschen 4 false = false := by
+    leerstandErloeschen 3 false true = false ∧ leerstandErloeschen 4 false true = true ∧
+      leerstandErloeschen 4 false false = false := by
+  decide
+
+theorem leerstand_verlaengert :
+    leerstandErloeschen 4 true true = false ∧ leerstandErloeschen 5 true true = false ∧
+      leerstandErloeschen 6 true true = true := by
   decide
 
 /-- § 12 Abs 2 und 3: die Einrichtungen sind längstens drei Jahre nach Erlöschen zu beseitigen, einmal um zwei Jahre verlängert, wenn die Behörde verlängert hat. -/
@@ -95,6 +113,9 @@ def beseitigungsFristJahre (verlaengert : Bool) : Nat :=
   if verlaengert then 5 else 3
 
 theorem beseitigung_ohne_verlaengerung : beseitigungsFristJahre false = 3 := by
+  decide
+
+theorem beseitigung_mit_verlaengerung : beseitigungsFristJahre true = 5 := by
   decide
 
 theorem beseitigung_hoechstens_fuenf (v : Bool) : beseitigungsFristJahre v ≤ 5 := by

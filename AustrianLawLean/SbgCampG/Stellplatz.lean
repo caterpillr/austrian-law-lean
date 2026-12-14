@@ -7,7 +7,7 @@ Zitate:
 * **§ 5 Abs 2 Z 4 S.CampG:** „für jeden Stellplatz mindestens einen Kraftfahrzeug-Abstellplatz auf dem Campingplatz.“
 * **§ 7b Abs 3 S.CampG:** „Die von Zelten, Wohnmobilen oder Wohnwagen samt ihrem handelsüblichen Zubehör und den zulässigen Anlagen gemäß Abs 2 zweiter Satz überdeckte Fläche darf pro Stellplatz insgesamt nicht mehr als 45 m 2 betragen.“ (RIS-Schreibweise der Fläche)
 * **§ 7c Abs 1 S.CampG:** „Mobilheime dürfen auf höchstens 30 % der Gesamtanzahl an Stellplätzen aufgestellt werden.“
-* **§ 7c Abs 2 S.CampG (Satz 3 und 4):** „Mobilheime müssen freistehend und eingeschossig sein und dürfen nicht unterkellert werden, außerdem dürfen sie kein Vorzelt haben.“
+* **§ 7c Abs 2 S.CampG (dritter Satz):** „Mobilheime müssen freistehend und eingeschossig sein und dürfen nicht unterkellert werden, außerdem dürfen sie kein Vorzelt haben.“
 * **§ 7c Abs 3 S.CampG:** „Die von Mobilheimen samt ihrem handelsüblichen Zubehör überdeckte Fläche darf pro Stellplatz insgesamt nicht mehr als 60 m 2 betragen.“ (RIS-Schreibweise der Fläche)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
@@ -20,14 +20,14 @@ Abgefragt am 14. Dezember 2026 im RIS (VwGH, Suchwort „Campingplatz“): zur M
 
 * **Mobilheime nur bis 30 Prozent der Stellplätze (`mobil_grenze`, `mobil_zehn`):** Bei 100 Stellplätzen sind 30 Mobilheime zulässig, 31 nicht; bei zehn Stellplätzen drei, vier nicht. Die Grenze ist eine Anteils-Grenze, keine Zahl (Kreuzmultiplikation `100 · Mobilheime ≤ 30 · Stellplätze`).
 * **Zelt-Fläche und Mobilheim-Fläche sind verschieden (`zelt_flaeche_grenze`, `mobil_flaeche_grenze`):** 45 m² je Stellplatz für Zelte, Wohnmobile und Wohnwagen, 60 m² für Mobilheime (mit Zubehör überdeckte Fläche). Die Grenzen liegen je bei dem genannten Wert.
-* **Mobilheime haben eigene Bauregeln (`mobilheim_zulaessig`):** Freistehend, eingeschossig, nicht unterkellert, ohne Vorzelt. Fehlt eine Eigenschaft, ist das Mobilheim unzulässig; eine Eigenschaft wird nicht durch eine andere ersetzt.
-* **Ein Kfz-Abstellplatz je Stellplatz (`kfz_genuegt`):** Die Zahl der Kfz-Abstellplätze muss mindestens so groß sein wie die der Stellplätze.
+* **Mobilheime haben eigene Bauregeln (`mobilheim_zulaessig`, `mobilheim_nicht_freistehend_unzulaessig`):** Freistehend, eingeschossig, nicht unterkellert, ohne Vorzelt. Fehlt eine dieser vier Eigenschaften, ist das Mobilheim unzulässig; eine Eigenschaft wird nicht durch eine andere ersetzt. Die Ortsbeweglichkeit und das Bauverbot des ersten und zweiten Satzes von § 7c Abs 2 sind nicht Teil dieser Prüfung (siehe unten).
+* **Ein Kfz-Abstellplatz je Stellplatz (`kfz_grenze`):** Die Zahl der Kfz-Abstellplätze muss mindestens so groß sein wie die der Stellplätze.
 
 **Annahmen (Lesarten):** (1) Die 30 Prozent sind auf die Gesamtzahl der Stellplätze bezogen, wie der Wortlaut sagt; die Auskunftspflicht nach § 7c Abs 5 (Überschreitung ab 10 %) ist nicht modelliert. (2) Flächen sind in ganzen Quadratmetern; ein Zubehörbauteil, das zur überdeckten Fläche zählt, muss der Anwender selbst addieren. (3) „Eingeschossig“ und „freistehend“ sind Tatsachen (`Mobilheim`-Felder), kein Modell der Bauordnung.
 
 ## Nicht modelliert
 
-Die Übergangsfristen des § 16 Abs 7 und 8 (zehn Jahre für bestehende Wohnmobile und Mobilheim-Überschreitungen), die Verzeichnispflicht nach § 7c Abs 1a und die Auskunft nach § 7c Abs 5, das Zubehör nach § 7a, das Harmonie-Gebot des § 7c Abs 4 (Landschaftsbild), die Wohnmobil-Campingplätze nach § 12a, das Bestandrecht nach § 8a und die Strafen nach § 15 (Verwaltungsübertretungen, Strafrahmen von 1 000 bis 25 000 Euro).
+Die Ortsbeweglichkeit und das Bauverbot für bauliche Anlagen auf dem Stellplatz (§ 7c Abs 2 erster und zweiter Satz, § 7b Abs 1 und 2) sind nicht modelliert; ein Mobilheim, das nicht ortsbeweglich ist, bekommt im Modell keinen Unzulässig-Befund. Die Übergangsfristen des § 16 Abs 7 und 8 (zehn Jahre für bestehende Wohnmobile und Mobilheim-Überschreitungen), die Verzeichnispflicht nach § 7c Abs 1a und die Auskunft nach § 7c Abs 5, das Zubehör nach § 7a, das Harmonie-Gebot des § 7c Abs 4 (Landschaftsbild), die Wohnmobil-Campingplätze nach § 12a, das Bestandrecht nach § 8a und die Strafen nach § 15 (drei Strafobergrenzen: 25 000, 10 000 und 1 000 Euro je nach Deliktsgruppe in Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,6 +109,10 @@ theorem mobilheim_unterkellert_unzulaessig :
 
 theorem mobilheim_vorzelt_unzulaessig :
     mobilheimZulaessig ⟨true, true, false, true⟩ = false := by
+  decide
+
+theorem mobilheim_nicht_freistehend_unzulaessig :
+    mobilheimZulaessig ⟨false, true, false, false⟩ = false := by
   decide
 
 theorem mobilheim_nicht_eingeschossig_unzulaessig :

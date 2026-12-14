@@ -8,7 +8,7 @@ Zitate:
 * **§ 10 Abs 1 K-CPG:** „Die Bewilligung zur Errichtung wird unwirksam, wenn nicht binnen zwei Jahren nach ihrer Rechtskraft die Fertigstellung des Campingplatzes (§ 11 Abs. 2) angezeigt wird.“
 * **§ 10 Abs 2 K-CPG:** „Die Wirksamkeit der Errichtungsbewilligung ist auf schriftlichen Antrag höchstens zwei Mal um jeweils zwei Jahre zu verlängern, wenn in der Zwischenzeit kein Versagungsgrund eingetreten ist.“
 * **§ 14 Abs 1 K-CPG:** „Die Bezirksverwaltungsbehörde hat die Campingplätze mindestens alle fünf Jahre vor Beginn der Hauptsaison daraufhin zu überprüfen, ob ihre Beschaffenheit und ihre Einrichtungen den Erfordernissen dieses Gesetzes und der Bewilligung entsprechen.“
-* **§ 15 Abs 1 K-CPG (Einleitung):** „… begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis 2.500 Euro zu bestrafen.“
+* **§ 15 Abs 1 K-CPG (Schluss nach lit a bis g):** „… begeht eine Verwaltungsübertretung und ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis 2.500 Euro zu bestrafen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -60,8 +60,10 @@ theorem dauer_grenzen :
       wirksamkeitsdauerJahre 2 = some 6 := by
   decide
 
-theorem dauer_none_ab_drei : wirksamkeitsdauerJahre 3 = none := by
-  decide
+theorem dauer_none_ab_drei (v : Nat) (h : 3 ≤ v) : wirksamkeitsdauerJahre v = none := by
+  have hv : ¬ (v ≤ 2) := by omega
+  unfold wirksamkeitsdauerJahre
+  simp [hv]
 
 theorem dauer_hoechstens_sechs (v d : Nat) (h : wirksamkeitsdauerJahre v = some d) : d ≤ 6 := by
   unfold wirksamkeitsdauerJahre at h
