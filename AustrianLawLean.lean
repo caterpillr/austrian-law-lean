@@ -1589,3 +1589,9 @@ import AustrianLawLean.ABGB.Vertragsform
 import AustrianLawLean.ABGB.Teilschuld
 import AustrianLawLean.ABGB.Solidarschuld
 import AustrianLawLean.ABGB.Verweisnormen
+import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.KtnCPG.Bewilligung
+import AustrianLawLean.NOeCPG.Ausstattung
+import AustrianLawLean.NOeCPG.Errichtung
+import AustrianLawLean.SbgCampG.Begriff
+import AustrianLawLean.SbgCampG.Stellplatz
