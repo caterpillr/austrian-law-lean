@@ -69399,6 +69399,7 @@
       "hash_stand": "2026-12-14",
       "dateien": [
         "AustrianLawLean/BRPG/Pruefung.lean",
+        "AustrianLawLean/BRPG/WiederholungAllaussagen.lean",
         "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
       ],
       "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert"
