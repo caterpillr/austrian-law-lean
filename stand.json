@@ -94316,6 +94316,356 @@
         "AustrianLawLean/DLSG/Scheck.lean"
       ],
       "notiz": "nur zur Entstehung von § 4 Abs 3 genannt (BGBl. I Nr. 30/2014)"
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016023",
+      "hash": "sha256:6ede0d6418f5a179b84dc236b422d9cd842e6b70d54076baf302ab781ec0216a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016024",
+      "hash": "sha256:95ef2daec89e07aee042e80806419905289aa4338203f90d4c32aa7081bc6501",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016025",
+      "hash": "sha256:b23c2b9423587e53b01535cdf8c0584ccf6c1aa681fb267628bcedb85ebb9474",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016027",
+      "hash": "sha256:5c8e66f5189c865951fd322108f456c09ab84c1ad89bde5ed59b1885cababd1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016029",
+      "hash": "sha256:795a92c6c858f5fec2adc05d65a0f4f526462570c1a50b5486fd8c95474bf7ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40016034",
+      "hash": "sha256:a443eaf9c683510a3cf596b34ae273462ab40a7c3178d8318d399035f03f0f7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40016036",
+      "hash": "sha256:a6790809a26bb12c98b2f2a8c98491583b9445827f94017e57c8229ed3d38078",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40033176",
+      "hash": "sha256:fea37c8b3b9d3a76786524f0bf4bfd96412df49651167907646f6bc6760457b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004763",
+      "hash": "sha256:ddb1712b906137604c7dbd39dd78ec41a864b211f4c2a63e736b2d1b1ce9c4df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40004764",
+      "hash": "sha256:a621edbaf6b78a8858f8bca98cb4514d84e68be80ff92ed695712f95b932ab72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40033178",
+      "hash": "sha256:59ca55eb4cf32506cb0d13c323db905b61dfbf95ed04e78b30af0a99c2679608",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LST40004768",
+      "hash": "sha256:bf7e89a71b2a9fd15b7ea95565ea7d6284424ec1bae6405bdca0da1958c08b2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40033179",
+      "hash": "sha256:43e54df406f8ae6fb7faa5321fccd9a2edb81cb80203686dd3b97bde3de4f0ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40008307",
+      "hash": "sha256:46c4a62f2773157a580cd5e30e913c0cba3322eea08df63b12c6070104a8e59b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40008308",
+      "hash": "sha256:7c8455cc21e8c2c971d9a2fdd0e30351afc6d0c8a7cccc8aa5b26f604f0d4d9a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009546",
+      "hash": "sha256:3c8554fd21b90158a976f8430ba973a0d3882666de6f6094b406d4c8e7739707",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009547",
+      "hash": "sha256:88cb821a732fa3320fdcd112707253d834bd9febb94a9297663c7d9dce7c8245",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40008311",
+      "hash": "sha256:f8a393d135189c1bfb8b0cb1b21b8fc140980e492004361b0aa6795c4ac7a6d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008312",
+      "hash": "sha256:ca6a1f85748e3c487a581068fc7aa71714fc2d9abb910e106b2eb5adc8dec73b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40008313",
+      "hash": "sha256:c04b826ae4bd68efa077db76b00fb7b132d6dbb7605deab74353ff6a1baeed43",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40009548",
+      "hash": "sha256:6ada00c62258e6ce5124ad062c4ef5e8a7d97379b97796e9c69d09b2e5263ea0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40009550",
+      "hash": "sha256:a5844e41069715b13499c8cad10341048072bea8f5aedbea37c39761538d5607",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40055595",
+      "hash": "sha256:3d523f045328e5761f2fc7523ff18cdfd1d79231f38c90dbb960e3d0aeaf7488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40055596",
+      "hash": "sha256:3cd06b30681ce836b8e930fd1231226b14d26abed7af039ab7a6af6130ce9040",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40055598",
+      "hash": "sha256:3304ddb23b7783dfdd2e38d04661b6d946dd0ecd1d3e1e50d1393abe3dcc8595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -113648,6 +113998,24 @@
       "dateien": [
         "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WPG 2011 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ],
+      "notiz": "Ra 2024/03/0002, 25.6.2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (Auslegung, nicht Wortlaut)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ],
+      "notiz": "LVwG Steiermark 30.33-547/2024, 2.5.2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024"
     }
   ],
   "abdeckung": [

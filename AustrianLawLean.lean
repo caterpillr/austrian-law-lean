@@ -1976,6 +1976,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2163,3 +2164,8 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.KtnProstG.Querschnitt
+import AustrianLawLean.LandesProstitution
+import AustrianLawLean.NOeProstG.Querschnitt
+import AustrianLawLean.StmkProstG.Querschnitt
+import AustrianLawLean.WrProstG.Querschnitt
