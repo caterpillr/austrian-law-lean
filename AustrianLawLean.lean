@@ -562,6 +562,7 @@ import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.BEinstG.Beschaeftigungspflicht
 import AustrianLawLean.BEinstG.Diskriminierung
 import AustrianLawLean.BEinstG.Kuendigung
+import AustrianLawLean.BEinstG.TaxeAllaussagen
 import AustrianLawLean.BBG.Behindertenpass
 import AustrianLawLean.BBG.Einschaetzung
 import AustrianLawLean.BBG.Verfahren
