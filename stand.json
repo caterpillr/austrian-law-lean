@@ -48835,6 +48835,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/PartG/Spenden.lean",
+        "AustrianLawLean/PartG/SpendenAllaussagen.lean",
         "AustrianLawLean/PartG/Valorisierung.lean",
         "AustrianLawLean/PartG/Wahlwerbung.lean"
       ],
@@ -48913,8 +48914,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Fragen/ParteienSpendenGrenzen.lean",
         "AustrianLawLean/PartG/Meldung.lean",
         "AustrianLawLean/PartG/Spenden.lean",
+        "AustrianLawLean/PartG/SpendenAllaussagen.lean",
         "AustrianLawLean/PartG/Valorisierung.lean"
       ],
       "notiz": "Spendenannahmeverbote, Gesamt- und Spendergrenze, Meldung"

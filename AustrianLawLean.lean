@@ -1215,6 +1215,7 @@ import AustrianLawLean.PartG.Spenden
 import AustrianLawLean.PartG.Unvereinbarkeit
 import AustrianLawLean.PartG.Valorisierung
 import AustrianLawLean.PartG.Wahlwerbung
+import AustrianLawLean.PartG.SpendenAllaussagen
 import AustrianLawLean.AMG.Abgabe
 import AustrianLawLean.AMG.Bevorratung
 import AustrianLawLean.AMG.Rezeptpflicht
@@ -1989,6 +1990,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.ParteienSpendenGrenzen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
