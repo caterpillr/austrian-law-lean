@@ -119,7 +119,7 @@ theorem gartenhaus_stmk_abstandsflaechen_offen :
 /-! ## Schwimmbecken und Carport: kleiner ist nie strenger -/
 
 open Grundlagen Grundlagen.Bauen in
-/-- **Frage:** Wenn ich mein Schwimmbecken kleiner baue (weniger Rauminhalt, Wasserfläche, Tiefe), kann es dann
+/-- **Frage:** Wenn ich mein Schwimmbecken kleiner baue (weniger Rauminhalt, Wasserfläche, Tiefe und Höhe über dem Gelände), kann es dann
     in einem der neun Länder ein strengeres Verfahren auslösen?
     **Antwort:** Nein, im Modell nicht: Bei sonst gleichen Umständen (Hausgarten, Abstandsflächen eingehalten) ist
     ein Becken, das in allen vier Maßen kleiner oder gleich ist, in keinem Land strenger behandelt, in der Reihenfolge

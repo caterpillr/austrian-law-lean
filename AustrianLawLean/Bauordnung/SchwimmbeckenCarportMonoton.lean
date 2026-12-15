@@ -7,7 +7,8 @@ import AustrianLawLean.Bauordnung.GartenhausMonoton
 behandelt wird als ein größeres, und nennt Schwimmbecken und Carport als „nicht untersucht“. Dieses Modul holt
 beides nach: Für **jedes** Schwimmbecken (Rauminhalt, Wasserfläche, Tiefe, Höhe über dem Gelände) und **jeden**
 Carport (überdeckte Fläche, Höhe) gilt in allen neun Ländern, dass ein in allen Maßen kleineres oder gleich großes
-Vorhaben bei sonst gleichen Umständen nicht strenger behandelt wird.
+Vorhaben bei sonst gleichen Umständen (`Lage` auf beiden Seiten dieselbe, Abstandsflächen eingehalten) nicht strenger behandelt
+wird.
 
 Dieses Modul zitiert keinen neuen Gesetzestext. Wortlaute, Fassungen und Dokumentnummern stehen in den Köpfen der
 neun Querschnitte (`WrBO.Querschnitt`, `NOeBO.Querschnitt`, `OoeBauO.Querschnitt`, `SbgBauPolG.Querschnitt`,
@@ -21,18 +22,20 @@ Bewilligung; `none` zählt als größter Wert) und keine Aussage eines Gesetzes.
 * **Schwimmbecken (`schwimmbecken_kleiner_nie_strenger`):** In jedem Land, für jeden Rauminhalt, jede Wasserfläche,
   Tiefe und Höhe über dem Gelände und jede `Lage` mit eingehaltenen Abstandsflächen ist ein Becken, das in allen
   vier Maßen kleiner oder gleich ist, nicht strenger behandelt (`rang`). Salzburg und Tirol liefern für jedes Becken
-  `none`, Vorarlberg immer die Anzeige.
+  `none`, Vorarlberg bei eingehaltenen Abstandsflächen und ohne Schutzzone immer die Anzeige
+  (`laender_ohne_groessenabhaengigkeit`).
 * **Carport (`carport_kleiner_nie_strenger`):** Dasselbe für überdeckte Fläche und Höhe. Niederösterreich,
-  Salzburg und Vorarlberg liefern für jeden Carport `none`.
+  Salzburg und Vorarlberg liefern für jeden Carport `none` (`laender_ohne_groessenabhaengigkeit`; Vorarlberg
+  bei Abstandsflächen-Verstoß: Bewilligung).
 * **Wo das Modell das größere Vorhaben kennt, kennt es das kleinere (`schwimmbecken_bleibt_modelliert`,
   `carport_bleibt_modelliert`).**
 * **Die Voraussetzung eingehaltener Abstandsflächen ist in der Steiermark nötig
-  (`abstandsflaechen_voraussetzung_pool_carport`):** Ein Becken mit 101 m³ braucht dort die Bewilligung; ein Becken
+  (`abstandsflaechen_voraussetzung_pool_carport`):** Ein Becken mit 101 m³ braucht dort die Baubewilligung; ein Becken
   mit 100 m³ wäre mitteilungspflichtig, aber nur bei eingehaltenen Abstandsflächen (`StmkBauG.meldung`), sonst
-  kennt das Modell keine Antwort. Ebenso beim Carport mit 41 m² gegenüber 40 m². Das ist eine Lücke des Modells,
+  kennt das Modell keine Antwort. Ebenso beim Carport: 41 m² haben die vereinfachte Baubewilligung, 40 m² keine Antwort. Das ist eine Lücke des Modells,
   keine Aussage des Gesetzes. Ob die Voraussetzung in den übrigen Ländern entbehrlich wäre, beweist das Modul nicht.
 * **Die Ordnung ist echt (`strenger_beispiel_pool_carport`):** Wien (Becken 60 m³ frei, 60 m³ und ein Liter
-  bewilligungspflichtig), Oberösterreich (Becken mit 1,50 m Tiefe frei, mit 1,51 m anzeigepflichtig), Kärnten
+  baubewilligungspflichtig), Oberösterreich (Becken mit 1,50 m Tiefe frei, mit 1,51 m anzeigepflichtig), Kärnten
   (Carport mit 40 m² und 3,50 m Höhe mitteilungspflichtig, mit 3,51 m bewilligungspflichtig).
 
 ## Nicht modelliert
@@ -91,8 +94,8 @@ theorem carport_kleiner_nie_strenger (land : Bundesland) (f h f' h' : Nat) (l : 
   (try simp only [qm] at *) <;>
   grind
 
-/-- Folgerung: Wo das Modell für das größere Schwimmbecken eine Antwort hat, hat es auch eine für das kleinere,
-    und sie ist nicht strenger. -/
+/-- Folgerung (bei eingehaltenen Abstandsflächen, `habst`): Wo das Modell für das größere Schwimmbecken eine
+    Antwort hat, hat es auch eine für das kleinere, und sie ist nicht strenger. -/
 theorem schwimmbecken_bleibt_modelliert (land : Bundesland) (v w t h v' w' t' h' : Nat) (l : Lage)
     (hv : v' ≤ v) (hw : w' ≤ w) (ht : t' ≤ t) (hh : h' ≤ h)
     (habst : l.abstandsflaechenEingehalten = true) (r : Verfahren)
@@ -106,7 +109,7 @@ theorem schwimmbecken_bleibt_modelliert (land : Bundesland) (v w t h v' w' t' h'
     cases r <;> simp only [strenge] at h1 <;> omega
   | some r' => rw [h2, rang_some] at h1; exact ⟨r', rfl, h1⟩
 
-/-- Folgerung: Dasselbe für den Carport. -/
+/-- Folgerung (bei eingehaltenen Abstandsflächen, `habst`): Dasselbe für den Carport. -/
 theorem carport_bleibt_modelliert (land : Bundesland) (f h f' h' : Nat) (l : Lage)
     (hf : f' ≤ f) (hh : h' ≤ h) (habst : l.abstandsflaechenEingehalten = true) (r : Verfahren)
     (hr : verfahren land (.carport f h) l = some r) :
@@ -137,8 +140,8 @@ example (land : Bundesland) :
     (by simp [qm]) (by omega) rfl
 
 /-- Die Voraussetzung eingehaltener Abstandsflächen ist nötig (Steiermark, Hausgarten ohne eingehaltene
-    Abstandsflächen): Das größere Vorhaben (Becken 101 m³, Carport 41 m²) hat eine Bewilligung, für das
-    kleinere (100 m³, 40 m²) kennt das Modell keine Antwort (`StmkBauG.meldung`). Das ist eine Lücke des Modells
+    Abstandsflächen): Das größere Vorhaben hat die Baubewilligung (Becken 101 m³) bzw. die vereinfachte
+    Baubewilligung (Carport 41 m²), für das kleinere (100 m³, 40 m²) kennt das Modell keine Antwort (`StmkBauG.meldung`). Das ist eine Lücke des Modells
     (`none`), keine Aussage des Gesetzes. -/
 theorem abstandsflaechen_voraussetzung_pool_carport :
     verfahren .steiermark (.schwimmbecken (kubikmeter 101) (qm 40) 150 0)
@@ -151,10 +154,16 @@ theorem abstandsflaechen_voraussetzung_pool_carport :
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
 
-/-- Die Ordnung ist echt: Wien, Becken 60 m³ frei, ein Liter mehr bewilligungspflichtig; Oberösterreich, Becken
+/-- Die Ordnung ist echt: Wien, Becken 60 m³ frei, ein Liter mehr baubewilligungspflichtig; Oberösterreich, Becken
     mit 1,50 m Tiefe frei, mit 1,51 m anzeigepflichtig; Kärnten, Carport mit 3,50 m Höhe mitteilungspflichtig,
-    mit 3,51 m bewilligungspflichtig. -/
+    mit 3,51 m baubewilligungspflichtig. Die Verfahren stehen im Satz, nicht nur die Rangfolge. -/
 theorem strenger_beispiel_pool_carport :
+    verfahren .wien (.schwimmbecken (kubikmeter 60) (qm 30) 140 150) Lage.hausgarten = some .frei ∧
+    verfahren .wien (.schwimmbecken (kubikmeter 60 + 1) (qm 30) 140 150) Lage.hausgarten = some .bewilligung ∧
+    verfahren .oberoesterreich (.schwimmbecken (kubikmeter 40) (qm 20) 150 0) Lage.hausgarten = some .frei ∧
+    verfahren .oberoesterreich (.schwimmbecken (kubikmeter 40) (qm 20) 151 0) Lage.hausgarten = some .anzeige ∧
+    verfahren .kaernten (.carport (qm 40) 350) Lage.hausgarten = some .mitteilung ∧
+    verfahren .kaernten (.carport (qm 40) 351) Lage.hausgarten = some .bewilligung ∧
     rang (verfahren .wien (.schwimmbecken (kubikmeter 60) (qm 30) 140 150) Lage.hausgarten) <
       rang (verfahren .wien (.schwimmbecken (kubikmeter 60 + 1) (qm 30) 140 150) Lage.hausgarten) ∧
     rang (verfahren .oberoesterreich (.schwimmbecken (kubikmeter 40) (qm 20) 150 0) Lage.hausgarten) <
@@ -162,5 +171,26 @@ theorem strenger_beispiel_pool_carport :
     rang (verfahren .kaernten (.carport (qm 40) 350) Lage.hausgarten) <
       rang (verfahren .kaernten (.carport (qm 40) 351) Lage.hausgarten) := by
   decide
+
+/-- Länder, in denen die Größe nichts ändert (für jede `Lage`, jedes Maß): Salzburg und Tirol kennen für kein
+    Schwimmbecken eine Antwort, Salzburg, Niederösterreich und Vorarlberg für keinen Carport; Vorarlberg gibt für
+    jedes Becken bei Schutzzone `none`, bei Abstandsflächen-Verstoß die Bewilligung, sonst die Anzeige (Carport in
+    Vorarlberg: bei Schutzzone `none`, bei Verstoß die Bewilligung, sonst `none`). -/
+theorem laender_ohne_groessenabhaengigkeit (a b c d f h : Nat) (l : Lage) :
+    verfahren .salzburg (.schwimmbecken a b c d) l = none ∧ verfahren .tirol (.schwimmbecken a b c d) l = none ∧
+    verfahren .salzburg (.carport f h) l = none ∧ verfahren .niederoesterreich (.carport f h) l = none ∧
+    (l.schutzzone = false → l.abstandsflaechenEingehalten = true →
+      verfahren .vorarlberg (.schwimmbecken a b c d) l = some .anzeige ∧ verfahren .vorarlberg (.carport f h) l = none) ∧
+    (l.schutzzone = false → l.abstandsflaechenEingehalten = false →
+      verfahren .vorarlberg (.schwimmbecken a b c d) l = some .bewilligung ∧
+      verfahren .vorarlberg (.carport f h) l = some .bewilligung) ∧
+    (l.schutzzone = true → verfahren .vorarlberg (.schwimmbecken a b c d) l = none ∧
+      verfahren .vorarlberg (.carport f h) l = none) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · rfl
+  · simp [verfahren, TBO.verfahren]
+  · rfl
+  · rfl
+  all_goals intro h1 <;> simp [verfahren, VbgBauG.verfahren, h1] <;> intro h2 <;> simp [h2]
 
 end AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
