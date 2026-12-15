@@ -29,25 +29,26 @@ Entscheidungen betrifft die Beträge, die Staffel oder die Rundung, auf die sich
 ## Befunde
 
 * **Die Staffel ist durch ihre Grenzen vollständig bestimmt (`staffel_gdw`):** Der Prozentsatz ist genau dann 60, wenn die Gesamtjahreserzeugung unter
-  1 250 000 l liegt, 70 zwischen 1 250 000 l (eingeschlossen) und 2 500 000 l, 80 darüber bis 3 750 000 l, 90 von 3 750 000 l bis einschließlich
+  1 250 000 l liegt, 70 zwischen 1 250 000 l (eingeschlossen) und 2 500 000 l, 80 ab 2 500 000 l bis unter 3 750 000 l, 90 von 3 750 000 l bis einschließlich
   5 000 000 l und darüber 100. Das ist eine Folge der Definition (**ausgewiesen**), aber für jede Menge, nicht nur an den Grenzen.
-* **Mehr Erzeugung heißt nie weniger Steuer (`gesamtsteuer_streng_monoton`):** Stellt eine kleine Brauerei ihre ganze Gesamtjahreserzeugung zum Satz der
-  Staffel, so zahlt sie bei größerer Erzeugung (gleicher Grad, Grad ab 1) immer mehr als bei kleinerer, auch an den Sprungstellen. Die Staffel erzeugt also
-  keine Klippe, an der eine Brauerei durch mehr Bier weniger Steuer zahlt; das Beispiel `gesamtsteuer_sprung_beispiel` zeigt die Sprungstelle bei 12 500 hl.
-  Die **Erstattung** dagegen fällt an den Sprungstellen (`erstattung_faellt_an_sprungstelle`): 1 249 999 l bei 12 Grad bekommen mehr zurück als 1 250 000 l.
-* **Erstattung in geschlossener Form (`erstattung_formel`):** Die Erstattung ist für jede Brauerei, jede Menge und jeden Grad genau `liter · grad · 2 · (100 − Satz)`
+* **Bei gleichem Grad und ganzer Erzeugung zur Staffel: mehr Erzeugung heißt nie weniger Steuer (`gesamtsteuer_streng_monoton`):** Stellt eine kleine Brauerei ihre ganze Gesamtjahreserzeugung zum Satz der
+  Staffel, so zahlt sie bei größerer Erzeugung (gleicher Grad, Grad ab 1) immer mehr als bei kleinerer, auch an den Sprungstellen. In dieser Rechnung (ohne Lizenzbier, ohne steuerfreie oder nur weggebrachte Mengen, alles unter Steueraussetzung gebraut) erzeugt die Staffel also
+  keine Klippe, an der eine Brauerei durch mehr Bier weniger Steuer zahlt; zu den Voraussetzungen des Abs 5 (Lizenzhälfte, 50 000 hl) sagt der Satz nichts; das Beispiel `gesamtsteuer_sprung_beispiel` zeigt die Sprungstelle bei 12 500 hl.
+  Die **Erstattung** dagegen fällt an der ersten Sprungstelle (`erstattung_faellt_an_sprungstelle`, bewiesen nur dort, bei 12 Grad): 1 249 999 l bekommen mehr zurück als 1 250 000 l; die weiteren Sprungstellen sind nicht eigens bewiesen.
+* **Erstattung in geschlossener Form (`erstattung_formel`, **ausgewiesen**):** Die Erstattung ist für jede Brauerei, jede Menge und jeden Grad genau `liter · grad · 2 · (100 − Satz)`
   in Hundertstel Cent; sie ist höchstens 40 vH der vollen Steuer (`erstattung_hoechstens_40_vh`).
 * **Wann es eine Erstattung gibt (`erstattung_gdw`):** Genau dann, wenn eine kleine unabhängige Brauerei (Abs 5) Bier unter Steueraussetzung braut, das kein Lizenzbier ist,
   und Menge und Grad nicht null sind. Folgen: Über 50 000 hl Gesamtjahreserzeugung gibt es nie eine Erstattung (`grosse_brauerei_keine_erstattung`); Lizenzbrauen mit
   mindestens der Hälfte der Erzeugung schließt die Brauerei von der Ermäßigung aus (`lizenz_ab_haelfte_keine_kleine_brauerei`).
-* **Rundung (Annahme 1 von `BierStG.Steuer`, Lesart des Modells):** Das Gesetz sagt nichts zur Rundung (**Lesart**, keine Rechtsprechung). Die Wahl wirkt aber nicht:
+* **Rundung (Annahme 1 von `BierStG.Steuer`, Lesart des Modells):** Das Gesetz sagt nichts zur Rundung (**Lesart**, keine Rechtsprechung). Bei kaufmännischer Rundung (Annahme 1) wirkt die Wahl des Wegs nicht:
   Wird die Erstattung aus den auf ganze Cent gerundeten Beträgen gebildet (volle Steuer minus ermäßigte Steuer) statt aus dem Unterschied der genauen Beträge, kommt
   für jede Menge und jeden Grad derselbe Cent-Betrag heraus (`erstattung_rundung_gleich`; die volle Steuer ist immer ganze Cent, die ermäßigte ein Vielfaches von
-  0,2 Cent, nie genau ein halbes Cent).
-* **Nachkommastellen ohne Wirkung (`nachkommastelle_ohne_wirkung`):** Für jede Nachkommastelle von 0 bis 9 zehntel Grad bleibt die Steuer gleich.
-* **Verbundene Brauereien nie besser gestellt als allein (`verbunden_nie_besser`):** Der Satz für die zusammengefasste Brauerei (Abs 6) ist nie niedriger als
-  der jeder einzelnen; die Zusammenfassung kann eine Ermäßigung kosten (`verbunden_kostet_ermaessigung`), nie eine verschaffen.
-* **Modellgrenze (`gesamtjahreserzeugung_ueberschuss_null`):** Sind die zurückgelangten Mengen mindestens so groß wie die Summe der anderen, rechnet das Modell
+  0,2 Cent, nie genau ein halbes Cent). Bei Abrunden oder Aufrunden gilt das nicht (nicht modelliert); für einen Satz, der kein Vielfaches von 10 vH ist, auch nicht (`rundung_gegenprobe`).
+* **Nachkommastellen ohne Wirkung (`nachkommastelle_ohne_wirkung`, **ausgewiesen**):** Für jede Nachkommastelle von 0 bis 9 zehntel Grad bleibt die Steuer gleich.
+* **Verbundene Brauereien nie besser gestellt als allein (`verbunden_nie_besser`):** Der Staffelsatz für die zusammengefasste Brauerei (Abs 6) ist nie niedriger als
+  der, den jede einzelne bei Unabhängigkeit hätte; die Zusammenfassung kann eine Staffelstufe kosten (`verbunden_kostet_ermaessigung`). Abs 6 gewährt abhängigen Brauereien die Ermäßigung überhaupt erst und nur bis zusammen 50 000 hl; im Modell ist die zusammengefasste Brauerei mit `unabhaengig := true` einzugeben (sonst Erstattung 0, siehe `BierStG.Steuer`).
+* **Abs 4 monoton (`gesamtjahreserzeugung_monoton`, **ausgewiesen**):** Mehr versteuerte, weggebrachte oder verwendete Menge senkt die Gesamtjahreserzeugung nie, mehr zurückgelangte Menge erhöht sie nie.
+* **Modellgrenze (`gesamtjahreserzeugung_ueberschuss_null`, ausgewiesen):** Sind die zurückgelangten Mengen mindestens so groß wie die Summe der anderen, rechnet das Modell
   mit natürlicher Subtraktion null als Gesamtjahreserzeugung (und damit die Staffelstufe 60). Das ist keine Aussage des Gesetzes.
 
 **Annahmen:** Wie in `BierStG.Steuer` (Hundertstel Cent, Liter, Zehntelgrad). Die Sätze zur Gesamtsteuer setzen voraus, dass die Menge, für die gerechnet wird, die
@@ -55,7 +56,7 @@ Gesamtjahreserzeugung der Brauerei ist (die Brauerei stellt ihre ganze Erzeugung
 
 ## Nicht modelliert
 
-Wie in `BierStG.Steuer` (Steuerlager, Antragsfristen des Abs 7 und 8, Ballingsche Formel, Steuerentstehung).
+Wie in `BierStG.Steuer` (Steuerlager, der Antrag dessen, der die Steuer entrichtet hat, und seine Fristen nach Abs 7 und 8, Ballingsche Formel, Steuerentstehung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -140,7 +141,7 @@ theorem erstattung_hoechstens_40_vh (b : Brauerei) (u l : Bool) (liter grad : Na
     simp only [Nat.mul_left_comm, Nat.mul_assoc]
   omega
 
-/-- Die Erstattung ist für eine kleine Brauerei ungleich null genau dann, wenn eine kleine unabhängige Brauerei Bier unter Steueraussetzung gebraut hat, das kein
+/-- Die Erstattung ist für jede `Brauerei` ungleich null genau dann, wenn eine kleine unabhängige Brauerei Bier unter Steueraussetzung gebraut hat, das kein
     Lizenzbier ist, und Menge und Grad nicht null sind (Abs 3 und 7). -/
 theorem erstattung_gdw (b : Brauerei) (u l : Bool) (liter grad : Nat) :
     0 < erstattungHc b u l liter grad ↔
@@ -220,7 +221,7 @@ theorem inCent_rundung (hc : Nat) : 100 * inCent hc ≤ hc + 50 ∧ hc + 50 < 10
 /-- Die Annahme 1 von `BierStG.Steuer` (erst die Erstattung aus den genauen Beträgen, dann auf Cent runden) ist ohne Wirkung auf das Ergebnis: Der Unterschied der
     auf Cent gerundeten Beträge (volle Steuer minus ermäßigte Steuer) ist für jede Brauerei, Menge und jeden Grad gleich der auf Cent gerundeten Erstattung. Grund: Die
     volle Steuer ist immer ein Vielfaches von 100 `hc` (ganze Cent), die ermäßigte ein Vielfaches von 20 `hc` und nie ein halbes Cent
-    (Satz ein Vielfaches von 10 vH). Eine Lesart, die erst je Betrag rundet, kommt daher zum selben Cent-Betrag. -/
+    (Satz ein Vielfaches von 10 vH). Eine Lesart, die erst je Betrag rundet, kommt daher bei kaufmännischer Rundung (Annahme 1) zum selben Cent-Betrag; bei Abrunden nicht. -/
 theorem erstattung_rundung_gleich (b : Brauerei) (u l : Bool) (liter grad : Nat) :
     inCent (erstattungHc b u l liter grad) = inCent (anmeldungHc liter grad) - inCent (ermaessigtHc b u l liter grad) := by
   have hk : ∃ k, satzProzent b u l = 10 * k ∧ 6 ≤ k ∧ k ≤ 10 := by
@@ -244,10 +245,17 @@ theorem erstattung_rundung_gleich (b : Brauerei) (u l : Bool) (liter grad : Nat)
   unfold inCent
   omega
 
-/-- Beispiel (5 l, 1 Grad, 60 vH): volle Steuer 1 000 hc = 10 Cent, ermäßigt 600 hc = 6 Cent, Erstattung 400 hc = 4 Cent; auf beiden Wegen 4 Cent. -/
+/-- Beispiel (1 l, 1 Grad, 70 vH, `brauereiMit 1250000`): volle Steuer 200 hc = 2 Cent, ermäßigt 140 hc = 1,4 Cent, gerundet 1 Cent; Erstattung 60 hc = 0,6 Cent, gerundet
+    1 Cent; auf beiden Wegen 1 Cent (die Rundung wirkt hier). Bei 80 vH (160 hc = 2 Cent gerundet) ist die Erstattung 40 hc, gerundet 0 Cent, und 2 − 2 = 0. -/
 theorem erstattung_rundung_beispiel :
-    inCent (anmeldungHc 5 1) = 10 ∧ inCent (ermaessigtHc (brauereiMit 1000000) true false 5 1) = 6 ∧
-    inCent (erstattungHc (brauereiMit 1000000) true false 5 1) = 4 := by decide
+    inCent (anmeldungHc 1 1) = 2 ∧ inCent (ermaessigtHc (brauereiMit 1250000) true false 1 1) = 1 ∧
+    inCent (erstattungHc (brauereiMit 1250000) true false 1 1) = 1 ∧
+    inCent (ermaessigtHc (brauereiMit 2500000) true false 1 1) = 2 ∧
+    inCent (erstattungHc (brauereiMit 2500000) true false 1 1) = 0 := by decide
+
+/-- Gegenprobe außerhalb des Gesetzes: Wäre die ermäßigte Steuer 150 hc (Rest 50 hc, kommt bei Sätzen, die Vielfache von 10 vH sind, nie vor) bei 200 hc voller Steuer, wären die
+    beiden Wege verschieden: Differenz 50 hc gerundet 1 Cent, aber 2 Cent minus 2 Cent gleich 0. Reine Rechnung mit `inCent`, kein Satz des Gesetzes. -/
+theorem rundung_gegenprobe : inCent (200 - 150) = 1 ∧ inCent 200 - inCent 150 = 0 := by decide
 
 /-! ## Nachkommastellen -/
 
@@ -290,7 +298,7 @@ theorem verbunden_kostet_ermaessigung :
 
 /-! ## Gesamtjahreserzeugung (Abs 4) -/
 
-/-- Mehr versteuerte, weggebrachte oder verwendete Menge erhöht die Gesamtjahreserzeugung nie, mehr zurückgelangte Menge senkt sie nie. -/
+/-- Mehr versteuerte, weggebrachte oder verwendete Menge senkt die Gesamtjahreserzeugung nie, mehr zurückgelangte Menge erhöht sie nie (ausgewiesen: folgt aus der Definition). -/
 theorem gesamtjahreserzeugung_monoton (v u m z v' u' m' z' : Nat) (hv : v ≤ v') (hu : u ≤ u') (hm : m ≤ m') (hz : z' ≤ z) :
     gesamtjahreserzeugung v u m z ≤ gesamtjahreserzeugung v' u' m' z' := by
   unfold gesamtjahreserzeugung; omega
