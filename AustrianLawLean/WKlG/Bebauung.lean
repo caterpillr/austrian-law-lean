@@ -523,8 +523,8 @@ theorem huette_freigrenze :
 
 /-- **Beispiele (Gerätehütte, die übrigen Merkmale des § 12 Abs 4 einzeln):** Eine Hütte, die in allem anderen Abs 4
     erfüllt (4 m², 2 m, fensterlos), fällt nicht darunter, wenn sie nicht freistehend ist (Satz „freistehendes … Nebengebäude“)
-    oder wenn sie unterkellert ist („nicht unterkellertes“). Zusammen mit `huette_freigrenze` ändert jedes der sechs Merkmale
-    für sich das Ergebnis. -/
+    oder wenn sie unterkellert ist („nicht unterkellertes“). Zusammen mit `huette_freigrenze` ändert jedes der fünf Merkmale
+    für sich das Ergebnis (die Kubatur gehört nicht dazu). -/
 theorem huette_freistehend_unterkellert :
     huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, true, false⟩ = true ∧
     huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, false, true, false⟩ = false ∧

@@ -303,7 +303,7 @@ inductive Ausgang
   deriving DecidableEq, Repr
 
 /-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). Reihenfolge: rechtskräftige Untersagung oder
-    Versagung (sie gehen einer fehlenden Zustimmung vor, denn der Bescheid steht fest), fehlende Zustimmung, Unwirksamkeit
+    Versagung (**Lesart**: sie gehen einer fehlenden Zustimmung vor, denn der Bescheid steht fest), fehlende Zustimmung, Unwirksamkeit
     nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen abgelaufen sind und keine Einwendung
     anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem Ende der späteren Frist ein; dass die
     spätere die Nachbarfrist ist, zeigt `einwendungsfrist_nicht_frueher`. Ebenfalls **Lesart**: Wird die Einreichung nach
@@ -364,7 +364,7 @@ example :
 /-- **Satz (vor dem Fristende noch offen, Vereinfachung zu VwGH 2006/05/0265):** Vor dem Ende des dreimonatigen Zeitraums
     ist die Einreichung, deren Zustimmung bei der Vorlage vorlag, nicht schon wegen einer am Ende fehlenden Zustimmung
     `unvollstaendig`, sondern `schwebend` (ohne Untersagung, Versagung und solange sie wirksam ist, ohne Baubeginn). Für
-    jede Vorlage und jeden Stichtag vor dem Fristende. -/
+    jede Vorlage und jeden Stichtag vor dem Fristende. *Ausgewiesen:* folgt aus der Definition von `ausgang`. -/
 theorem fehlende_zustimmung_vor_fristende_schwebend (v : Datum) (stichtag : Datum) (ew : Einwendungen) (kb : Bool)
     (hew : ew ≠ .versagung)
     (hf : lt stichtag (untersagungsfristEnde v) = true)
@@ -378,8 +378,9 @@ example : ausgang ⟨⟨2027, 3, 15⟩, true, false, none, none, false, .keine, 
   fehlende_zustimmung_vor_fristende_schwebend ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ .keine true (by decide) (by decide) (by decide)
 
 /-- **Satz (Bescheid vor fehlender Zustimmung):** Eine rechtskräftige Untersagung nach Abs 6 geht jeder fehlenden Zustimmung
-    vor, eine rechtskräftige Versagung nach Abs 8 ebenso (**Lesart**: der Bescheid steht fest, auch wenn die Unterlagen als
-    unvollständig gälten). Für jede Einreichung und jeden Stichtag. -/
+    vor, eine rechtskräftige Versagung nach Abs 8 ebenso, sofern nicht schon untersagt ist (**Lesart**: der Bescheid steht
+    fest, auch wenn die Unterlagen als unvollständig gälten). Für jede Einreichung und jeden Stichtag. *Ausgewiesen:* folgt
+    aus den ersten beiden Zweigen von `ausgang`. -/
 theorem bescheid_vor_zustimmung (e : Einreichung) (stichtag : Datum) :
     (e.untersagt = true → ausgang e stichtag = .untersagt) ∧
     (e.untersagt = false → e.einwendungen = .versagung → ausgang e stichtag = .versagt) := by
