@@ -1761,3 +1761,5 @@ import AustrianLawLean.ABGB.Anweisung
 import AustrianLawLean.ABGB.SchuldUebernahme
 import AustrianLawLean.ABGB.Unternehmenserwerb
 import AustrianLawLean.ABGB.Zahlung
+import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.RATG.Tarif

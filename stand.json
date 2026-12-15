@@ -74693,6 +74693,51 @@
         "AustrianLawLean/HOG/Rente.lean"
       ],
       "notiz": "Abs 1 (Beginn) und Abs 6 (Ruhen) zitiert"
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40273751",
+      "hash": "sha256:44e54a723699467f7199acaf169d6e7a7328c3d062f16c393dd773a0c7283e79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "historisch": [
+        "NOR40258438"
+      ],
+      "notiz": "Z 1 und Z 1a; NOR40273755 (Fassung ab 1. Jänner 2034) nicht gelesen",
+      "dateien": [
+        "AustrianLawLean/RATG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "§",
+      "nummer": "26a",
+      "dokumentnummer": "NOR40273752",
+      "hash": "sha256:47e1cf79de248a781382b356c51805e385d016e3b54eb749ddfa23c40f7afab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "Abs 8 Z 1 und Z 2 (Übergangsrecht zu BGBl. I Nr. 112/2025)",
+      "dateien": [
+        "AustrianLawLean/RATG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40237056",
+      "hash": "sha256:969bf22df1659cf03c3f634f4eb53bdf18965d31908041d55ddacfe709b4db9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "notiz": "nur der erste Satzteil zitiert",
+      "dateien": [
+        "AustrianLawLean/RATG/Tarif.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -90861,6 +90906,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Zahlung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "RATG §10",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/RATG/Tarif.lean"
       ]
     }
   ],
