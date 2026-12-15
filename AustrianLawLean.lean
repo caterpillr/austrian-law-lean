@@ -1254,6 +1254,7 @@ import AustrianLawLean.Landesverfassung.Wien
 import AustrianLawLean.Faelle.WMGZeitreihe
 import AustrianLawLean.Fragen.WMGZeitreihe
 import AustrianLawLean.WMG.Zeitreihe
+import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.Faelle.LandarbeitsG
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Urlaubskarenz
@@ -1890,6 +1891,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.WMGMindeststandards
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
