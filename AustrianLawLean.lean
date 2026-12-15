@@ -259,6 +259,7 @@ import AustrianLawLean.PSG.Privatstiftung
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
+import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.Faelle.Gartenhaus
 import AustrianLawLean.Fragen.Bauen
