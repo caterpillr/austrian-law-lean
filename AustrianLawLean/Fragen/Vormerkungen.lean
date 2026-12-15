@@ -20,9 +20,9 @@ theorem frage_zweites_delikt :
     folge { fruehere := [0] } { monat := 25 } = .nurVormerkung := by
   decide
 
-/-- **Frage:** Ich hatte zwei Vormerkdelikte, beide im selben Monat. Wie lange nach dem ersten kann das dritte noch die Entziehung (§ 7 Abs 3 Z 14 FSG) auslösen?
+/-- **Frage:** Ich hatte zwei Vormerkdelikte, beide im selben Monat. Wie lange nach dem ersten kann das dritte noch die Verkehrsunzuverlässigkeit als bestimmte Tatsache (§ 7 Abs 3 Z 14 FSG; die Entziehung nach § 25 ist nicht modelliert) auslösen? Die beiden früheren Delikte sind zu berücksichtigende, rechtskräftig bestrafte Eintragungen.
     **Antwort:** Im Modell bis 36 Monate nach dem ersten, weil das zweite Delikt innerhalb der ersten zwei Jahre lag und sich der Zeitraum dadurch auf drei Jahre verlängert (§ 30a Abs 4 Satz 2 FSG); das dritte
-    Delikt nach 37 Monaten ist nur noch eine Vormerkung (`dritte_zwei_gdw`, `dritte_grenzen`). Das gilt, obwohl es allein, ohne die beiden früheren, nach 36 Monaten keine Folge hätte. -/
+    Delikt nach 37 Monaten ist nur noch eine Vormerkung (`dritte_zwei_gdw`, `dritte_grenzen`). Dasselbe gilt für Delikte in den Monaten 0 und 24 (`dritte_zwei_gdw`). Das gilt, obwohl es allein, ohne die beiden früheren, nach 36 Monaten keine Folge hätte. -/
 theorem frage_drittes_delikt :
     folge { fruehere := [0, 0] } { monat := 36 } = .bestimmteTatsacheZ14 ∧
     folge { fruehere := [0, 0] } { monat := 37 } = .nurVormerkung ∧
