@@ -398,12 +398,14 @@ import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.Faelle.UrlaubKreta
+import AustrianLawLean.Fragen.VersicherungBeendigung
 import AustrianLawLean.Fragen.VersicherungReise
 import AustrianLawLean.PRG.Begriff
 import AustrianLawLean.PRG.Gewaehrleistung
 import AustrianLawLean.PRG.Preis
 import AustrianLawLean.PRG.Ruecktritt
 import AustrianLawLean.VersVG.Beendigung
+import AustrianLawLean.VersVG.BeendigungAllaussagen
 import AustrianLawLean.VersVG.Obliegenheit
 import AustrianLawLean.VersVG.Praemienverzug
 import AustrianLawLean.BVergG.Direktvergabe

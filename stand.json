@@ -13355,7 +13355,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VersVG/Beendigung.lean",
-        "AustrianLawLean/Fragen/VersicherungReise.lean"
+        "AustrianLawLean/Fragen/VersicherungReise.lean",
+        "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
+        "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
       ],
       "notiz": "in Kraft ab 1. Oktober 2026; Abs 1 bis 5 und 7 zitiert"
     },
@@ -13384,7 +13386,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VersVG/Beendigung.lean"
+        "AustrianLawLean/VersVG/Beendigung.lean",
+        "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
+        "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
       ],
       "notiz": "Abs 1 bis 3 Satz 1 zitiert"
     },
@@ -13442,7 +13446,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/VersVG/Beendigung.lean",
-        "AustrianLawLean/Faelle/UrlaubKreta.lean"
+        "AustrianLawLean/Faelle/UrlaubKreta.lean",
+        "AustrianLawLean/VersVG/BeendigungAllaussagen.lean",
+        "AustrianLawLean/Fragen/VersicherungBeendigung.lean"
       ]
     },
     {
