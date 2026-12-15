@@ -16383,6 +16383,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/WaffG/Anzahl.lean",
+        "AustrianLawLean/WaffG/AnzahlStufen.lean",
         "AustrianLawLean/Faelle/Jungjaeger.lean",
         "AustrianLawLean/Fragen/Waffen.lean"
       ],

@@ -461,6 +461,7 @@ import AustrianLawLean.WaffG.Dokumente
 import AustrianLawLean.WaffG.Kategorien
 import AustrianLawLean.WaffG.Registrierung
 import AustrianLawLean.WaffG.Verlaesslichkeit
+import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.Faelle.Angelurlaub
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fragen.Fischerei
