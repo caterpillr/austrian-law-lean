@@ -1596,6 +1596,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.SchOG.MindestzahlenAllaussagen
 import AustrianLawLean.BRPG.Pruefung
 import AustrianLawLean.BRPG.Zugang
+import AustrianLawLean.BRPG.AnerkennungAllaussagen
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 import AustrianLawLean.Fragen.GmbHGruendung
@@ -1976,6 +1977,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
