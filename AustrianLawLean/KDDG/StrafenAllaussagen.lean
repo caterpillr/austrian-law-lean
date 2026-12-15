@@ -28,7 +28,7 @@ Summe der verhängten Geldstrafen […] zu überweisen“), § 10 Abs 1 (Inkraft
   (`tage_folgetag`), je späterem Tag nie weniger (`tage_monoton`), davor null (`tage_vor_beginn`). Über die Kette `tage_monoton` und `zwangsgeld_monoton`
   gilt: je später der Tag der Beurteilung, desto nie weniger Zwangsgeld (`zwangsgeld_monoton_im_datum`).
 * **RTR-GmbH:** die Hälfte ist abgerundet, der Bund behält mindestens die Hälfte und höchstens einen Cent mehr (`rtr_anteil_scharf`, `bund_rest_mindestens_haelfte`); die
-  Rundung der Summe weicht von einer Rundung je Strafe bei zwei Strafen um höchstens einen Cent nach oben ab (`rtr_summe_gegen_einzeln`).
+  Rundung der Summe weicht von einer Rundung je Strafe bei zwei Strafen um höchstens einen Cent nach oben ab (`rtr_summe_gegen_einzeln`), bei den Strafen einer beliebig langen Liste um höchstens die abgerundete Hälfte ihrer Zahl, und das ist scharf (`rtr_liste_gegen_einzeln`, `rtr_liste_scharf`).
 * **KoPl-G (Lesart: „gleichzeitig“ heißt, dass das KoPl-G am Tag des Inkrafttretens nicht mehr gilt):** es gibt genau einen letzten Tag, an dem es noch gilt: den 16. Februar 2024 (`kopl_g_letzter_tag`).
 
 ## Rechtsprechung
@@ -51,7 +51,7 @@ Modell (Rechnung in Cent mit Tageszahlen), keine Rechtsprechungssätze.
   (`zwangsgeld_gegen_tageweise`; Beispiel: Jahresumsatz 100 000 Euro, 365 Tage, 365 Tage Nichtbefolgung: 5 000 Euro gegenüber 4 996,85 Euro tageweise,
   also 315 Cent Abweichung, kleiner als die 365 Tage). Welche Rechnung gemeint ist, sagt das Gesetz nicht; beide sind Lesarten.
 * **Abs 6 sagt nicht, wo gerundet wird**: „jährlich“ und „Summe der verhängten Geldstrafen“ lassen offen, ob je Strafe oder je Jahressumme
-  gerundet wird. Der Unterschied beträgt bei zwei Strafen höchstens einen Cent (`rtr_summe_gegen_einzeln`); bei `n` Strafen um höchstens `n / 2` Cent, scharf (`rtr_liste_gegen_einzeln`, `rtr_liste_scharf`).
+  gerundet wird. Der Unterschied beträgt bei zwei Strafen höchstens einen Cent (`rtr_summe_gegen_einzeln`); bei `n` Strafen höchstens `n / 2` Cent (ganzzahlig abgerundet), und das ist scharf (`rtr_liste_gegen_einzeln`, `rtr_liste_scharf`); die Richtung gilt für die Abrundung der Hälfte (Lesart des Moduls `Strafen`), bei Aufrundung kehrte sie sich um.
 
 ## Nicht modelliert
 
@@ -286,7 +286,7 @@ theorem summe_eq_doppelte_haelften (l : List Nat) :
     simp only [List.map_cons, List.sum_cons, rtrAnteil]
     omega
 
-/-- **Rundung der Jahressumme gegen Rundung je Strafe, für beliebig viele Strafen** (Lesart: das Gesetz sagt nicht, wo gerundet wird; Verallgemeinerung von `rtr_summe_gegen_einzeln`):
+/-- **Rundung der Jahressumme gegen Rundung je Strafe, für beliebig viele Strafen** (Lesart: das Gesetz sagt nicht, wo gerundet wird, und die Hälfte wird abgerundet, `s / 2`; bei Aufrundung kehrte sich die Richtung um; Verallgemeinerung von `rtr_summe_gegen_einzeln`):
     Der Anteil an der Summe aller Strafen einer Liste ist nie kleiner als die Summe der Anteile je Strafe, und höchstens um die Hälfte der Zahl der Strafen (abgerundet) größer. -/
 theorem rtr_liste_gegen_einzeln (l : List Nat) :
     (l.map rtrAnteil).sum ≤ rtrAnteil l.sum ∧ rtrAnteil l.sum ≤ (l.map rtrAnteil).sum + l.length / 2 := by
