@@ -94,7 +94,7 @@ structure Ort where
   haltestelleNah : Bool
   /-- Z 4: Gebäude mit Wohnungen, die nicht zur Prostitution genutzt werden, oder gemeinsamer Zugang. -/
   fremdeWohnungenImGebaeude : Bool
-  /-- Z 4 Ausnahme: Hausbesuch (die Dienste werden nur für den Besucher selbst in Anspruch genommen). -/
+  /-- Z 4 Ausnahme: Wohnung jener Person, die die Dienste ausschließlich für sich in Anspruch nimmt (Hausbesuch). -/
   hausbesuch : Bool
   /-- Z 5: Wohnung, die auch von Kindern oder Jugendlichen bewohnt wird. -/
   kinderImWohnbereich : Bool
