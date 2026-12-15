@@ -93662,6 +93662,244 @@
       "dateien": [
         "AustrianLawLean/EStG/Veranlagungsverfahren.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40005415",
+      "hash": "sha256:e52cd935fa8a13ab38454f9fec39473767c34ae7fd547f91fe1545d8b0aae8b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40006350",
+      "hash": "sha256:10581bea015caabee1b0a8c33a72a238c92862de37ab6e1bf121e027b0b5d9bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40014278",
+      "hash": "sha256:49a1191afa22e42ee177fd8a4a49df3d28eb91c389530beb4ca0b5778ac2f93f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LSB40027475",
+      "hash": "sha256:d442f74b2cc0e57f80432ec99e5a338e3e12b09bd2e01c43560af36415ca379e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40027476",
+      "hash": "sha256:676125560af14e6253a0da5a7ab850caf60015c76692dd90d1de50d2cbccf26d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LBG40018466",
+      "hash": "sha256:892e2ee2f105481fcec5d9be2f9d2622c4ea9fdab3e6a1723dc2eb71d28b539e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LBG40024267",
+      "hash": "sha256:3c88cb6b775e9d35af2266e1151a27c5df05f45465ece99a2db7a95f396e6845",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LBG40002783",
+      "hash": "sha256:06382ec0fcf4b5993620208e59a1d589884469dd2690c0fe51742fb8b56157d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LBG40027742",
+      "hash": "sha256:2cda553ef28b025996edb20b16820d65dc79f5eaa21fd87d9d41fa8a1e522840",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LBG40024269",
+      "hash": "sha256:b3069b7e873ca7faa512f38283170be80aa959f9d3db68f12e798f2ec1f62366",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "LBG40027743",
+      "hash": "sha256:e483c3a9bdd47cb3f26e1d1288a2ed10e079e9a9efa943cd1a9e5c021e4b5679",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40027753",
+      "hash": "sha256:0f99e351447bdc6ac967ed1b649beb308122e34eada99c5c91d84ee18dc2ea18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40017924",
+      "hash": "sha256:82f53131b15c5ec8be16909ec242b9941573dc8f93a5b1f7361667b049669166",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LST40024698",
+      "hash": "sha256:1b368beccda3ad3f6f1edee3143eb1d23f6ecc5e45ed07ed0a27d2a422c17ece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LST40024699",
+      "hash": "sha256:a4e602bc574863069fb7c95e86aa4f995bf2e67ca6ef5f25cd527ace5cde0492",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LST40031842",
+      "hash": "sha256:c0f9317b6b13041892185592c3a1380b05c03d039da2d3799910c6f1b7857d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40031843",
+      "hash": "sha256:3b668f0c632d11f8287722e7dae557b967b4710511b60355fd42cdd884da5ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlvorschlag.lean"
+      ]
     }
   ],
   "judikatur": [

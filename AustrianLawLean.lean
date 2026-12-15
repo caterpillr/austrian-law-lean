@@ -1970,6 +1970,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2150,3 +2151,9 @@ import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.LohnsteuerAbzugsposten
 import AustrianLawLean.EStG.Lohnsteuertarif
 import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
+import AustrianLawLean.BgldGWO.Wahlrecht
+import AustrianLawLean.BgldGWO.Wahlvorschlag
+import AustrianLawLean.SbgGWO.Wahlrecht
+import AustrianLawLean.SbgGWO.Wahlvorschlag
+import AustrianLawLean.StmkGWO.Wahlrecht
+import AustrianLawLean.StmkGWO.Wahlvorschlag
