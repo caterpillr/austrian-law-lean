@@ -1552,6 +1552,7 @@ import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
 import AustrianLawLean.LandesAbg.VerwaltungsabgabenAllaussagen
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
+import AustrianLawLean.LandesAbg.WindkraftAllaussagen
 import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.BSpG.Begriffe
@@ -1905,6 +1906,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.Windkraftabgabe
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
