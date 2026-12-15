@@ -11,18 +11,18 @@ nicht sagt (etwa die Ersatzwerte des Abs 3 Z 1 bis 8).
 ## Was bewiesen ist
 
 * **Mehr Leistung, mehr Gewicht, mehr Hubraum kosten nie weniger** (die Stufentarife des Gesetzes sind schwach monoton, Lesart des Moduls `KfzStG.Steuersatz` für die Mindestwerte): Pkw (`pkw_elektro_monoton`,
-  `pkw_alt_monoton`, `pkw_ohne_co2_monoton`, `pkw_wltp_monoton`, `pkw_hybrid_monoton`), übrige Kraftfahrzeuge bis 3,5 t (`uebrige_stufen_monoton`, `uebrige_monatlich_monoton`) und Krafträder (`krad_elektro_monoton`, `krad_verbrenner_alt_monoton`,
+  `pkw_alt_monoton`, `pkw_ohne_co2_monoton`, `pkw_wltp_monoton` und `pkw_hybrid_monoton`, die beiden bei festem Jahr der Erstzulassung), übrige Kraftfahrzeuge bis 3,5 t (`uebrige_stufen_monoton`, `uebrige_monatlich_monoton`) und Krafträder (`krad_elektro_2026_monoton`, `krad_elektro_monoton`, `krad_verbrenner_alt_monoton`,
   `krad_verbrenner_neu_monoton`). Für `kradElektro` mit der Fassung ab 2027 gilt das in Leistung **und** Eigengewicht gemeinsam.
 * **Derselbe Pkw zahlt später nicht weniger, außer beim extern aufladbaren Hybrid (`pkw_wltp_jahr_monoton`, `pkw_hybrid_jahr_nicht_monoton`):** Die Abzugsbeträge für Leistung und kombiniertes CO2 (§ 5 Abs 1 Z 2 lit c sublit cc, erster und zweiter
   Teilstrich) sinken von Jahr zu Jahr der Erstzulassung; ein Pkw mit Verbrennungsmotor und denselben Leistungs- und CO2-Werten, der in einem späteren Jahr (ab 2020) erstmals zugelassen wird, zahlt nie weniger. Beim extern aufladbaren
   Hybrid gilt das nicht: Die Reihe des dritten Teilstrichs (gewichtet kombiniertes CO2, `VersStG.Motorbezogen.reiheGewichtet`) springt, und ein Hybrid mit 60 g/km und 90 kW zahlt bei Erstzulassung 2026 oder 2028 weniger als bei
   der im Jahr davor (Folge der Reihe in `VersStG.Motorbezogen.abzug_gewichtet_springt`, kein eigener Befund zum Gesetz).
 * **Der Höchstbetrag von 80 Euro wird scharf an einer Leistungsgrenze erreicht** (`uebrige_neu_deckel_gdw`, `uebrige_elektro_deckel_gdw`): Bei den übrigen Kraftfahrzeugen bis 3,5 t (Z 3 lit c) gilt der Höchstbetrag genau ab
-  135 kW, beim Elektroantrieb (Z 3 lit a, Abzug 16 kW) genau ab 127 kW; darunter liegt die Steuer unter 80 Euro. Das Wohnmobil der Aufbauart „SA“ mit Verbrennungsmotor vor dem 1. Oktober 2020 hat keinen Höchstbetrag
-  und zahlt bei gleicher Leistung nie weniger als die Fahrzeuge der lit b sublit bb (`wohnmobil_alt_nie_billiger`); Elektrofahrzeuge mit demselben kW-Wert zahlen nie weniger als die mit Verbrennungsmotor, weil nur 16 statt 24 kW
+  135 kW, beim Elektroantrieb (Z 3 lit a, Abzug 16 kW) genau ab 127 kW; darunter liegt die Steuer unter 80 Euro. Das Wohnmobil der Aufbauart „SA“ mit anderem Antrieb vor dem 1. Oktober 2020 (lit b sublit aa) hat keinen Höchstbetrag
+  und zahlt bei gleicher Leistung nie weniger als die Fahrzeuge der lit b sublit bb (`wohnmobil_alt_nie_billiger`); Elektrofahrzeuge mit demselben kW-Wert zahlen nie weniger als die der lit c (anderer Antrieb, nach dem 30. September 2020), weil nur 16 statt 24 kW
   abgezogen werden (`uebrige_elektro_nie_billiger_als_neu`).
 * **Elektrische Krafträder, beide Fassungen im Vergleich (`krad_elektro_vergleich_gdw`):** Die Fassung ab 1. Jänner 2027 ist für ein Fahrzeug genau dann nicht teurer als die bis 31. Dezember 2026, wenn der
-  angesetzte kW-Wert mindestens 80 beträgt (Höchstbetrag 40 Euro) oder der angesetzte Gewichtswert höchstens das Zweieinhalbfache des kW-Werts ist (`2 · kg' ≤ 5 · kw'` mit `kw' = max (kW − 5) 4` und `kg' = max (kg − 225) 10`). Wer
+  angesetzte kW-Wert mindestens 80 beträgt (Höchstbetrag 40 Euro) oder der angesetzte Gewichtswert höchstens das Zweieinhalbfache des kW-Werts ist (`2 · kg' ≤ 5 · kw'` mit `kw' = max (kW − 5) 4` und `kg' = max (kg − 225) 10`). Der Satz gilt unter der Lesart von `KfzStG.Steuersatz`, dass die Mindestwerte (4 kW, 10 kg) für die verringerten Werte gelten. Wer
   viel wiegt und wenig leistet, zahlt ab 2027 mehr (`krad_elektro_2027_teurer_beispiel`).
 * **Anhänger zahlen bei gleichem Gewicht nie mehr als Zugfahrzeuge (`schwer_anhaenger_nie_teurer`)**, für jedes Gewicht (Höchstbetrag 66 statt 80 Euro).
 
@@ -34,7 +34,7 @@ sie auslegen würde.
 ## Nicht modelliert
 
 * Alles, was `KfzStG.Steuersatz` „Nicht modelliert“ nennt (Ersatzwerte bei fehlender Eintragung außer Z 4, Umrechnung der Leistung, Bestimmung der CO2-Werte, Verordnungsermächtigung des Abs 7).
-* Die Sätze über `pkwWltp` und `pkwHybrid` gelten für Erstzulassungsjahre ab 2020 und nach dem 30. September 2020 (nur dann gilt lit c); ab 2059 setzt das Modell den CO2-Abzug null (Lesart von `VersStG.Motorbezogen`).
+* Die Sätze über `pkwWltp` und `pkwHybrid` gelten für Fahrzeuge nach dem 30. September 2020 (nur dann gilt lit c); nur `pkw_wltp_jahr_monoton` braucht ein Erstzulassungsjahr ab 2020; ab 2059 setzt das Modell den CO2-Abzug null (Lesart von `VersStG.Motorbezogen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -161,7 +161,7 @@ theorem wohnmobil_alt_nie_billiger (kw : Nat) : (Steuersatz.Uebrige.alt kw).mona
   simp only [Steuersatz.Uebrige.monatlich]
   omega
 
-/-- Mit dem Satz nur oberhalb des Höchstbetrags verschieden: bei 200 kW zahlt das Wohnmobil mehr als die 80 Euro, die lit b sublit bb deckelt. -/
+/-- Beispiel: bei 200 kW zahlt das Wohnmobil mehr als die 80 Euro, die lit b sublit bb deckelt. -/
 example : (Steuersatz.Uebrige.alt 200).monatlich = 800000 ∧ 800000 < (Steuersatz.Uebrige.wohnmobilAlt 200).monatlich := by decide
 
 /-- Ein rein elektrisches Fahrzeug mit demselben kW-Wert zahlt nie weniger als eines mit Verbrennungsmotor nach dem 30. September 2020 (Abzug 16 statt 24 kW). -/
@@ -204,7 +204,7 @@ example : kradElektro .ab2027 25 220 = 84000 ∧ kradElektro .ab2027 25 220 ≤ 
   refine ⟨by decide, krad_elektro_monoton (by decide) (by decide), krad_elektro_2026_monoton _ _ (by decide),
     krad_verbrenner_alt_monoton (by decide), krad_verbrenner_neu_monoton (by decide) (by decide)⟩
 
-/-- Vergleich der beiden Fassungen des § 5 Abs 1 Z 1 lit a (Änderung zum 1. Jänner 2027): Die neue Fassung ist für ein Fahrzeug genau dann nicht teurer als die alte, wenn der angesetzte
+/-- Vergleich der beiden Fassungen des § 5 Abs 1 Z 1 lit a (Änderung zum 1. Jänner 2027), unter der Lesart von `KfzStG.Steuersatz`, dass die Mindestwerte für die verringerten Werte gelten: Die neue Fassung ist für ein Fahrzeug genau dann nicht teurer als die alte, wenn der angesetzte
     kW-Wert (`max (kW − 5) 4`) mindestens 80 beträgt (der Höchstbetrag von 40 Euro greift) oder der angesetzte Gewichtswert (`max (kg − 225) 10`) höchstens das Zweieinhalbfache davon ist. -/
 theorem krad_elektro_vergleich_gdw (kw kg : Nat) :
     kradElektro .ab2027 kw kg ≤ kradElektro .bis2026 kw kg ↔
