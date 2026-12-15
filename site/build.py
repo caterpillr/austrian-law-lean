@@ -1443,6 +1443,7 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
+    "SozialhilfeLaender3": 2,  # AustrianLawLean/Fragen/SozialhilfeLaender3.lean
 }
 
 

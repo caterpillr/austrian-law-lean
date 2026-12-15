@@ -1956,6 +1956,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.SozialhilfeLaender3
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2130,3 +2131,8 @@ import AustrianLawLean.AVG.Schlussbestimmungen
 import AustrianLawLean.AVG.Inkrafttreten
 import AustrianLawLean.AVG.Uebergang2008
 import AustrianLawLean.AVG.Gesetzeskopf
+import AustrianLawLean.KtnSHG.Anspruch
+import AustrianLawLean.KtnSHG.Lebensunterhalt
+import AustrianLawLean.OoeSHG.Anspruch
+import AustrianLawLean.TMSG.Anspruch
+import AustrianLawLean.TMSG.Leistungen
