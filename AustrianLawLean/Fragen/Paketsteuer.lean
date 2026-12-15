@@ -21,9 +21,9 @@ theorem frage_je_bestellung_sparen :
     steuer .jeBestellung [1, 3, 2] < steuer .jePaket [1, 3, 2] := by
   decide
 
-/-- **Frage:** Ein Onlinehändler bestellt für Kunden fast ausschließlich Einzelpakete. Lohnt sich für ihn die Wahl der Berechnung je Bestellung?
+/-- **Frage:** Ein Onlinehändler stellt ausschließlich Einzelpakete zu (jede Bestellung ein Paket). Lohnt sich für ihn die Wahl der Berechnung je Bestellung?
     **Antwort:** Nein, sie bringt ihm nichts. Umfasst keine Bestellung mehr als ein Paket (Bestellungen ohne Zustellung zählen nicht), ist die Steuer je Bestellung gleich der Steuer je Paket
-    (`steuer_gleich_gdw`); eine einzige Bestellung mit zwei Paketen macht die Wahl je Bestellung aber billiger (`steuer_echt_billiger`). -/
+    (`steuer_gleich_gdw`); schon eine einzige Bestellung mit zwei Paketen macht die Wahl je Bestellung aber billiger (`steuer_echt_billiger`). -/
 theorem frage_einzelpakete :
     steuer .jeBestellung [1, 1, 0, 1] = steuer .jePaket [1, 1, 0, 1] ∧
     steuer .jeBestellung [1, 2, 1] < steuer .jePaket [1, 2, 1] := by
@@ -37,7 +37,7 @@ theorem frage_plattform_schwelle :
     versandhaendler true 4000000000 6000000000 = false ∧ versandhaendler true 4000000001 6000000000 = true := by
   decide
 
-/-- **Frage:** Ich habe im September 2026 bezahlt, das Paket kam im Oktober 2026. Ist die Zustellung nach dem Paketsteuergesetz steuerpflichtig?
+/-- **Frage:** Meine Zahlung wurde im September 2026 vom Händler angenommen, die zwei Pakete kamen im Oktober 2026. Ist die Zustellung nach dem Paketsteuergesetz steuerpflichtig (Annahme: die Lieferung ist im Übrigen steuerbar; das Modell rechnet in Monaten)?
     **Antwort:** Nein. Das Gesetz ist auf Zustellungen anzuwenden, für die die Steuerschuld nach dem 30. September 2026 entsteht (§ 17 PakStG); die Schuld entsteht mit der Annahme der Zahlung (§ 5), also im September.
     Für jede Zahlung vor Oktober 2026 ist die Steuer null (`steuerDerZustellung_vor_inkrafttreten`). -/
 theorem frage_zahlung_september :
