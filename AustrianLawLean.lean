@@ -1339,6 +1339,7 @@ import AustrianLawLean.GOGNR.FristenAllaussagen
 import AustrianLawLean.GOGNR.Gesetzgebungsverfahren
 import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Ordnungsruf
+import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.AbgEO.Einstellung
 import AustrianLawLean.AbgEO.Forderungen
 import AustrianLawLean.AbgEO.Freibetrag
