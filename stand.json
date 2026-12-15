@@ -89786,6 +89786,141 @@
       "dateien": [
         "AustrianLawLean/KSchG/Anmerkungsartikel.lean"
       ]
+    },
+    {
+      "kurz": "OoeFwG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LOO40025506",
+      "hash": "sha256:a911b73fa63fa78a21bfc5269dfe7062f83db48cfe73913a2dc7030c979c1f05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1 (16. Lebensjahr), Abs 5 (Reserve mit Ablauf des Jahres des 65. Lebensjahres)"
+    },
+    {
+      "kurz": "StmkFwG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000048",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40036512",
+      "hash": "sha256:a89a2a5961e6dac7e128da9e5835f32803782e177326f6c60f495ec651d6305e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/StmkFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 2 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 70)"
+    },
+    {
+      "kurz": "NOeFwG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20001094",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LNO40080361",
+      "hash": "sha256:180bc91f6b7325a3ec8afd59cc992d0edd16dbdfa534c324b2c099946b048c0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 3 (aktiver Dienst ab 15, aktive Mitgliedschaft endet mit 65)"
+    },
+    {
+      "kurz": "KtnFwG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40020510",
+      "hash": "sha256:f998395ee5187492c7898983d88a4fad657b80c1679a03a4382ecbe0ed717a22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Überstellung in die Reserve auf Wunsch ab 55"
+    },
+    {
+      "kurz": "KtnFwG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40015519",
+      "hash": "sha256:e322567707e8d6a84dca989389d15c5376d381ce5d0a97087cb1a657b0fb63dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Aufnahme 15 bis 60 (Lesart: 60 eingeschlossen)"
+    },
+    {
+      "kurz": "KtnFwG",
+      "land": "Kärnten",
+      "gesetzesnummer": "20000381",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40015520",
+      "hash": "sha256:a7c09004c92d36bee6418015ba93227d7eb0ddccb52d6460e231a100335eb885",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/KtnFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1: aktive Mitgliedschaft endet mit Ablauf des Jahres des 65. Lebensjahres"
+    },
+    {
+      "kurz": "VbgFwG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000264",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40003639",
+      "hash": "sha256:629c9d7809bdaf4dd6b4899d8c86de5d0f8449116569fbbc3089ad93b2938e60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/VbgFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "Abs 1: Männer 18 bis 60, ständig wohnhaft (Feuerpolizeiordnung, II. Hauptstück)"
+    },
+    {
+      "kurz": "OoeFwG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LOO40025511",
+      "hash": "sha256:c483c094efc92aa446d8a603a080a5b8f10661dba6cb27ed222affd742028549",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Betriebsfeuerwehren, nicht modelliert)"
+    },
+    {
+      "kurz": "OoeFwG",
+      "land": "Oberösterreich",
+      "gesetzesnummer": "20000798",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LOO40026882",
+      "hash": "sha256:94683e432f9df01e9ea2d85f3ec1496956dcc347357cdae6289db387df0dcff3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/OoeFwG/Dienstpflicht.lean"
+      ],
+      "notiz": "nur zitiert (Funktionäre, nicht modelliert)"
     }
   ],
   "judikatur": [

@@ -1905,6 +1905,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2055,3 +2056,8 @@ import AustrianLawLean.ABGB.UebergangFundHaftung
 import AustrianLawLean.ABGB.UebergangObsorge2001
 import AustrianLawLean.ABGB.UebergangSachwalter
 import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.NOeFwG.Dienstpflicht
+import AustrianLawLean.OoeFwG.Dienstpflicht
+import AustrianLawLean.StmkFwG.Dienstpflicht
+import AustrianLawLean.VbgFwG.Dienstpflicht
