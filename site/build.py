@@ -966,6 +966,7 @@ FRAGEN_GRUPPE = {
     "Pflichten": 4, "Bausparen": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
+    "SozialhilfeLaender": 2,  # AustrianLawLean/Fragen/SozialhilfeLaender.lean
 }
 
 

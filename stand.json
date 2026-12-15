@@ -70800,6 +70800,176 @@
       "hash": "sha256:3001c417341a02368e1f7cfa4d37a289b7646b2bdcf58eb2cd6577f0453a432b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14"
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LBG40026464",
+      "hash": "sha256:f3f2ef07883dfdaf9b925d90c34287ecda2ea75d8d7b0bc57197c7a751138de0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40026465",
+      "hash": "sha256:36ce32acce3d88ab99bdaed65498e0981f8c022db1b9de38afc01618f4b5b5eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. SHG 2024",
+      "gesetzesnummer": "20001460",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40026446",
+      "hash": "sha256:187a2f6f515b0ce195afc72d882ea948e32d86905ec88fb8a8fc0fcf616d9de1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/BgldSHG/Ersatz.lean"
+      ],
+      "notiz": "nur Verweis in § 23 Abs 1 (Fälle der Pflege), Inhalt nicht modelliert"
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LNO40042712",
+      "hash": "sha256:d68e601452e70239ff944559d91d16e0f33d1b707d409833b877db3e1ae2002b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LNO40042713",
+      "hash": "sha256:d48f253e98888745e5616e0d2e10cc0ffa23a0b3a9f845a4d1b633fae5906b26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LNO40042714",
+      "hash": "sha256:2751a6ced92c3db6a7f5f0f8c45496c0a330777fa17a5bec9a083ccd1086efc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LNO40042715",
+      "hash": "sha256:353332ba3d5bc04512c154b2d1f0bc00da1d3486ae3559aa44dbe3abb573b954",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ SAG",
+      "gesetzesnummer": "20001239",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LNO40042716",
+      "hash": "sha256:b6216641756a4dcd6237d4cf6cf3f253545b21e448afb49d96cc617575e4f64e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/NOeSHAG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LSB40028717",
+      "hash": "sha256:e25b9a532f10221189e6659eb5a0b0655aa7148a4eb31a117297e5bbb97e5ca2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ],
+      "notiz": "nur Verweis in § 45 Abs 1 (Unterbringung), Inhalt nicht modelliert"
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40028127",
+      "hash": "sha256:3f77aa6ec599e299b2faf895a6cc0c03131e76352b41f81cc472aba4ff417785",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LSB40009622",
+      "hash": "sha256:b5923ea62bbf738276a729312b074b49854c585f31b4c9a1da71269751fb7b54",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
+    },
+    {
+      "kurz": "S.SHG",
+      "gesetzesnummer": "10000242",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LSB40024120",
+      "hash": "sha256:f47118eea34cdba9e72e307cb40d22583fed971bc42559b5f32848645aa6e22b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "dateien": [
+        "AustrianLawLean/SbgSHG/Ersatz.lean"
+      ]
     }
   ],
   "judikatur": [
