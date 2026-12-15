@@ -311,6 +311,7 @@ import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.BPGG.Pflegegeld
 import AustrianLawLean.BPGG.Anpassung
 import AustrianLawLean.BPGG.Einstufung
+import AustrianLawLean.BPGG.PflegegeldAllaussagen
 import AustrianLawLean.Faelle.Pflegegeld
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.ABGB.HaftungDritte
