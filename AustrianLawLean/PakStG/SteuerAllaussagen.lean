@@ -144,7 +144,8 @@ theorem versandhaendler_kipp (e u : Nat) (h : e + u = schwelleCent) :
   · exact h2.2 ⟨rfl, by omega⟩
 
 example : versandhaendler true 4000000000 6000000000 = false ∧ versandhaendler true 4000000001 6000000000 = true ∧
-    versandhaendler true 0 schwelleCent = false ∧ versandhaendler true 0 (schwelleCent + 1) = true := by decide
+    versandhaendler true 0 schwelleCent = false ∧ versandhaendler true 0 (schwelleCent + 1) = true ∧
+    versandhaendler true 0 10000000000 = false ∧ versandhaendler true 0 10000000001 = true := by decide
 
 /-! ## Anwendung ab Oktober 2026 (§ 17) -/
 

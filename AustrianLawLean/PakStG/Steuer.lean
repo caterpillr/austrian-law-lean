@@ -79,6 +79,9 @@ example : versandhaendler true schwelleCent 0 = false ∧ versandhaendler true (
     versandhaendler false (schwelleCent + 1) 0 = false ∧ versandhaendler true 6000000000 4001000000 = true ∧
     versandhaendler true 6000000000 4000000000 = false := by decide
 
+/-- Die Schwelle in Cent mit ausgeschriebenen Werten: genau 100 000 000,00 Euro sind kein Überschreiten, ein Cent mehr schon. -/
+example : versandhaendler true 10000000000 0 = false ∧ versandhaendler true 10000000001 0 = true := by decide
+
 /-- Die Schwelle ist monoton: Mehr Umsatz macht aus einem Versandhändler nie einen Nichtversandhändler. -/
 theorem versandhaendler_monoton (v : Bool) {e u e' u' : Nat} (h1 : e ≤ e') (h2 : u ≤ u') :
     versandhaendler v e u = true → versandhaendler v e' u' = true := by
