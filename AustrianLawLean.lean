@@ -887,6 +887,7 @@ import AustrianLawLean.Einfuhr.Befreiungen
 import AustrianLawLean.Einfuhr.Einfuhrabgaben
 import AustrianLawLean.PakStG.Steuer
 import AustrianLawLean.PakStG.Verfahren
+import AustrianLawLean.PakStG.SteuerAllaussagen
 import AustrianLawLean.FlugAbgG.Abgabe
 import AustrianLawLean.FlugAbgG.Schuld
 import AustrianLawLean.Fragen.Einfuhrabgaben
@@ -1914,6 +1915,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
