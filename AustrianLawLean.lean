@@ -1900,6 +1900,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
