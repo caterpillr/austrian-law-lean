@@ -1864,6 +1864,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -1942,3 +1943,7 @@ import AustrianLawLean.ABGB.PflichtteilBerechnungAuskunft
 import AustrianLawLean.ABGB.ErbantrittBindungInventar
 import AustrianLawLean.ABGB.VerlassenschaftVorkehrungenGlaeubiger
 import AustrianLawLean.ABGB.TestamentsvollstreckerEinantwortung
+import AustrianLawLean.BgldJagdG.Jagdkarte
+import AustrianLawLean.StmkJagdG.Jagdkarte
+import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.VbgJagdG.Jagdkarte

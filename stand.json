@@ -84156,6 +84156,216 @@
       "dateien": [
         "AustrianLawLean/StGB/Geltungsbereich.lean"
       ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LTI40050100",
+      "hash": "sha256:f6c2886d6bc94121d8e1f72349150d0aeb31df1a50944dfdc9f9bad912c9d047",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LTI40042042",
+      "hash": "sha256:acede0274b450d26e988486e24c075817e8f0eef30fd081d38f50699c57636b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40050102",
+      "hash": "sha256:725a7de48c1a9806aada11f3c57c6c8af6627cbae7edd1b5fb770f568485ead3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Tir 2004",
+      "gesetzesnummer": "10000088",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LTI40037560",
+      "hash": "sha256:8ae6efedffd57cd2faee7229a4a148e5f7f54d04d3800262421c0beb9af2ddbb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LST40036278",
+      "hash": "sha256:d8e07a25611731cdf7f5e473ce07254a8933a23a05bc3dd606e907e4585d470c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LST40034290",
+      "hash": "sha256:35923ca2db1a9fc6409bb28f5ae6778c38f2f79cbc949f59388927b7b5154933",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LST40033388",
+      "hash": "sha256:d7b12a3b545a6b8df4ac934d4f327636e5b2f44ee145a4fb4a207481a06f40bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Stmk 1986",
+      "gesetzesnummer": "20000850",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LST40033393",
+      "hash": "sha256:07097e467eb883cd39bb00da6fd196cbeaa6a88d8bea434c5c4981b8c21f9e8a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StmkJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40007394",
+      "hash": "sha256:0dafaf522a681e3b3d92928d61980b7e0b1f82ffa469c01ed354a4564f169b0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LVB40041909",
+      "hash": "sha256:74605c92cd218fbf55fe2b74516bf18beaf496f3fbbb6dd57c3118158078893e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Vlbg 1988",
+      "gesetzesnummer": "20000567",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40042188",
+      "hash": "sha256:6cecc36c6fa825a7e0881994c83bdac342a59a542003d257d2f547c2a5b055e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Vorarlberg",
+      "dateien": [
+        "AustrianLawLean/VbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Bgld 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "LBG40026685",
+      "hash": "sha256:d46fe882615b31e44e9c551b7a5f37f6e93a320a9f9abecc22709c4e3125f089",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Bgld 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LBG40023392",
+      "hash": "sha256:9de5845841f34dd9aa7fac93edbd3adcde4962586ad2da5089ee5b5b9ed9b412",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Bgld 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40023481",
+      "hash": "sha256:4fc6ee70d0d2bcba1fba6765a8f6ea6b5436325aec849960af61347d967dcaa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "JagdG Bgld 2017",
+      "gesetzesnummer": "20001124",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LBG40018953",
+      "hash": "sha256:ca591802351586c1fc26e423377e1398f08d21ab24e4af4215c4ac39fdc8eef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Burgenland",
+      "dateien": [
+        "AustrianLawLean/BgldJagdG/Jagdkarte.lean"
+      ]
     }
   ],
   "judikatur": [
