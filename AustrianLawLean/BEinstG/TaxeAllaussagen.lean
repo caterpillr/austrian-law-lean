@@ -40,17 +40,17 @@ Zitate (Wortlaut wie im Modul `BEinstG.Beschaeftigungspflicht`):
 * **Jede Stufe ist teurer, jedes Jahr ist teurer (`satz_stufen_steigen`, `satz_jahre_steigen`):** In
   jedem der Jahre 2024 bis 2027 sind die drei Beträge echt aufsteigend, und jeder Betrag ist in jedem
   späteren dieser Jahre höher.
-* **Ohne begünstigte Beschäftigte wächst die Taxe mit der Betriebsgröße
+* **Ohne beschäftigte behinderte Personen wächst die Taxe mit der Betriebsgröße
   (`taxe_ohne_behinderte_form`, `taxe_ohne_behinderte_monoton`):** Ein Betrieb mit `g` Dienstnehmern
-  ohne begünstigte Beschäftigte zahlt monatlich `100 · Satz(Stufe) · (g / 25)` Cent; mit mehr
+  ohne beschäftigte behinderte Personen (leere Liste `behinderte`) zahlt monatlich `100 · Satz(Stufe) · (g / 25)` Cent; mit mehr
   Dienstnehmern zahlt er in 2024 bis 2027 nie weniger, auch nicht an den Stufengrenzen.
 * **Eine Einstellung kann die Taxe auch über die Stufengrenze hinweg nie erhöhen
   (`einstellung_ueber_stufengrenze`):** Wird ein weiterer begünstigter, nach § 7 entlohnter
   Dienstnehmer (kein Lehrling) eingestellt, wächst die Gesamtzahl um 1, die Pflichtzahl bleibt (der
   Neue wird nach § 4 Abs 3 abgezogen) und die Anrechnung steigt um mindestens 1. Das gilt auch,
   wenn der Betrieb dadurch von 99 auf 100 oder von 399 auf 400 Dienstnehmer wächst und der höhere
-  Betrag der nächsten Stufe gilt: Die höchstens dann fehlenden 3 bzw. 15 Personen sind zu wenige,
-  als dass der höhere Betrag das eingesparte Fehlen aufwöge (Rechenfolge der Modellannahmen 1, 2 und 5
+  Betrag der nächsten Stufe gilt: Vorher fehlen höchstens 3 bzw. 15 Personen, nachher höchstens 2 bzw. 14;
+  das ist zu wenig, als dass der höhere Betrag das eingesparte Fehlen aufwöge (Rechenfolge der Modellannahmen 1, 2 und 5
   des Moduls `BEinstG.Beschaeftigungspflicht`; ein **Befund über das Modell**, keine Aussage des Gesetzes).
 * **Die Voraussetzung „nach § 7 entlohnt“ trägt den Satz (`einstellung_nicht_entlohnt_erhoeht`):** Zählt
   der neue begünstigte Dienstnehmer nicht für die Anrechnung (`entlohnt := false`), kann die Taxe über der
@@ -87,7 +87,8 @@ theorem pflichtzahl_grenzen (b : Betrieb) :
   unfold Betrieb.pflichtzahl
   omega
 
-/-- § 1 Abs 1 Satz 1: Es gibt genau dann eine Pflicht (Pflichtzahl mindestens 1), wenn nach Abzug der
+/-- § 1 Abs 1 Satz 1 (Lesart: Abrundung, Modellannahme 1; bei genau 25 Dienstnehmern, darunter einem
+    Begünstigten, ist die Pflichtzahl im Modell 0): Es gibt genau dann eine Pflicht (Pflichtzahl mindestens 1), wenn nach Abzug der
     beschäftigten Begünstigten (§ 4 Abs 3) mindestens 25 Dienstnehmer bleiben. -/
 theorem pflichtzahl_ab_eins_gdw (b : Betrieb) :
     1 ≤ b.pflichtzahl ↔ 25 ≤ b.gesamt - zaehle b.behinderte := by
@@ -147,7 +148,7 @@ theorem taxe_ohne_behinderte_form (jahr g : Nat) :
     taxeMonatCent jahr ⟨g, []⟩ = (satzEuro jahr (Betrieb.stufe ⟨g, []⟩)).map fun s => 100 * s * (g / 25) := by
   simp [taxeMonatCent, Betrieb.fehlend, Betrieb.pflichtzahl, zaehle, angerechnet]
 
-/-- In den Jahren 2024 bis 2027 zahlt ein Betrieb ohne begünstigte Beschäftigte mit mehr Dienstnehmern
+/-- In den Jahren 2024 bis 2027 zahlt ein Betrieb ohne beschäftigte behinderte Personen (leere Liste) mit mehr Dienstnehmern
     nie weniger Taxe, auch nicht an den Grenzen 100 und 400. -/
 theorem taxe_ohne_behinderte_monoton (jahr : Nat) (h1 : 2024 ≤ jahr) (h2 : jahr ≤ 2027)
     (g g' : Nat) (hg : g ≤ g') (n m : Nat) (hn : taxeMonatCent jahr ⟨g, []⟩ = some n)
@@ -160,7 +161,7 @@ theorem taxe_ohne_behinderte_monoton (jahr : Nat) (h1 : 2024 ≤ jahr) (h2 : jah
       by_cases d : 100 ≤ g' <;> simp [a, b, c, d, satzEuro] at hn hm <;> omega)
 
 /-- Beispiel zu `taxe_ohne_behinderte_monoton` (2026): 99 Dienstnehmer 1 032 Euro, 100 Dienstnehmer 1 940
-    Euro im Monat; auch 399 gegen 400: 7 275 gegen 7 680 Euro. -/
+    Euro im Monat; auch 399 gegen 400: 7 275 gegen 8 192 Euro (Pflichtzahl 15 gegen 16). -/
 example :
     taxeMonatCent 2026 ⟨99, []⟩ = some 103200 ∧ taxeMonatCent 2026 ⟨100, []⟩ = some 194000 ∧
     taxeMonatCent 2026 ⟨399, []⟩ = some 727500 ∧ taxeMonatCent 2026 ⟨400, []⟩ = some 819200 := by

@@ -52,12 +52,14 @@ theorem frage_taxe_99_auf_100 :
 
 open AustrianLawLean.BEinstG.Beschaeftigungspflicht in
 /-- **Frage:** Wir haben im ganzen Jahr 2026 99 Dienstnehmer und keinen begünstigten Behinderten. Wir stellen
-    eine Person mit Grad der Behinderung 60 vH ein, die wie jeder andere Dienstnehmer entlohnt wird (damit
-    100 Dienstnehmer). Kann unsere monatliche Ausgleichstaxe dadurch steigen, weil wir in die höhere Stufe kommen?
-    **Antwort:** Nein, im Modell sinkt sie von 1 032 auf 970 Euro: Der Neue wird auf die Pflichtzahl angerechnet
+    eine 40-jährige österreichische Staatsbürgerin mit Grad der Behinderung 60 vH ein (kein Lehrling, kein
+    Grund der doppelten Anrechnung), die wie jeder andere Dienstnehmer entlohnt wird (damit 100 Dienstnehmer).
+    Kann unsere monatliche Ausgleichstaxe dadurch steigen, weil wir in die höhere Stufe kommen?
+    **Antwort:** Nein, im Modell sinkt sie von 1 032 auf 970 Euro: Die Neue wird auf die Pflichtzahl angerechnet
     (§ 5 Abs 1) und von der Gesamtzahl abgezogen (§ 4 Abs 3), und die höhere Stufe wiegt die eine eingesparte
-    fehlende Person nicht auf. Das gilt für jede Betriebsgröße (`einstellung_ueber_stufengrenze`), aber nur, wenn
-    die Person nach § 7 entlohnt wird (`einstellung_nicht_entlohnt_erhoeht`). -/
+    fehlende Person nicht auf. Für jede Betriebsgröße gilt im Modell, dass die Taxe bei einer solchen Einstellung
+    nicht steigt (`einstellung_ueber_stufengrenze`, Jahre 2024 bis 2027; sie bleibt etwa bei 0, wenn schon
+    nichts fehlt), aber nur, wenn die Person nach § 7 entlohnt wird (`einstellung_nicht_entlohnt_erhoeht`). -/
 theorem frage_einstellung_ueber_stufe :
     taxeMonatCent 2026 ⟨99, []⟩ = some 103200 ∧
     taxeMonatCent 2026 ⟨100, [{ grad := 60, alter := 40 }]⟩ = some 97000 := by
