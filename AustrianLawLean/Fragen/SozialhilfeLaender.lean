@@ -26,9 +26,10 @@ theorem tochter_pflegeheim :
 open BgldSHG.Ersatz in
 /-- **Frage:** Das Land Burgenland hat im Jahr 2020 Sozialhilfe an meinen Vater geleistet, der 2023 verstorben
     ist. Kann das Land im Jahr 2024 noch Kosten von seinen Erben zurückverlangen?
-    **Antwort:** Ja. Gegenüber den Erben gilt die Fünfjahresfrist des § 22 Abs 5 Satz 4, die im Jahr 2024 noch
-    läuft. Die Erben haften allerdings nur bis zum Wert des Nachlasses (§ 22 Abs 4). **Annahme:** Jahresgenaue
-    Zählung; die Verjährung von drei Jahren gilt für Erben nicht (§ 22 Abs 5 Satz 3). -/
+    **Antwort:** Ja, was die Frist betrifft. Gegenüber den Erben gilt die Fünfjahresfrist des § 22 Abs 5 Satz 4,
+    die im Jahr 2024 noch läuft; die Dreijahresfrist gilt für Erben nicht (§ 22 Abs 5 Satz 3). Die Erben haften
+    nur bis zum Wert des Nachlasses (§ 22 Abs 4). Ob ein Anspruch dem Grunde nach besteht (Einkommen, Ausnahmen,
+    Härte), ist hier nicht geprüft. **Annahme:** Jahresgenaue Zählung. -/
 theorem erben_2024 :
     nochGeltendZuMachen .erbe false 2020 2024 = true := by
   decide
@@ -64,7 +65,7 @@ open SbgSHG.Ersatz in
     **Antwort:** Nein. Der Kostenersatz entfällt für Kinder gegenüber ihren Eltern (§ 44 Abs 2 lit a des
     Salzburger Sozialhilfegesetzes). -/
 theorem tochter_salzburg :
-    kostenersatzEntfaellt .kindGegenueberEltern false = true := by
+    kostenersatzEntfaellt .kindGegenueberEltern true = true := by
   decide
 
 open SbgSHG.Ersatz in

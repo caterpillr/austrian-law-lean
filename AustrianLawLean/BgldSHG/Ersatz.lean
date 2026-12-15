@@ -39,7 +39,8 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
   der Dreijahresfrist nicht.
 * **Kinder für Eltern nur im Pflegebereich (`kind_ausgenommen_nur_im_pflegebereich`):** Die Ausnahme des § 23
   Abs 1 Satz 2 greift nur in den Fällen des § 4 Abs 1, 2 und 4 Z 1. Außerhalb dieser Fälle ist das Kind zum
-  Ersatz heranzuziehen (zweiter Teil desselben Satzes, `kind_ausgenommen_nur_im_pflegebereich`).
+  ausgenommen; ob es ersatzpflichtig ist, entscheiden Unterhaltspflicht und höheres Einkommen (zweiter Teil
+  desselben Satzes, `kind_ausgenommen_nur_im_pflegebereich`).
 * **Erbenhaftung nach dem Nachlass (`erbenhaftung_min`):** Die Erben haften höchstens bis zum Nachlasswert und
   höchstens bis zur Höhe der Kosten.
 
@@ -52,8 +53,9 @@ fünf Jahre“). Die Ausnahme für Eltern und Kinder ist eine Tatsachenfrage (Pf
 
 ## Nicht modelliert
 
-* Die Härteklauseln (§ 22 Abs 3, § 23 Abs 2 zur Sittlichkeit, § 23 Abs 5 Satz 2 in Verbindung mit Abs 2 zur
-  Härte) als Wertungen; sie können eine Ersatzpflicht verhindern, auch wenn die Frist noch läuft.
+* Die Härteklauseln als Wertungen: § 22 Abs 3 und § 22 Abs 5 Satz 5 (Verzicht gegenüber den Erben), § 23 Abs 2
+  (Sittlichkeit und soziale Härte). Sie können eine Ersatzpflicht verhindern, auch wenn die Frist noch läuft. Nicht
+  modelliert ist ferner § 23 Abs 4 (Pflegedienste durch Angehörige selbst erbracht).
 * Der Kostenbeitrag des § 8 (Vorabzug im laufenden Bezug, Höchstsatz nach § 13 Bgld. SUG) und die Verordnung der
   Landesregierung nach § 8 Abs 3.
 * Der Inhalt von § 4 (die Fälle werden als Tatsache übernommen) und die Hemmung und Unterbrechung der
@@ -133,8 +135,8 @@ theorem kind_ausgenommen_nur_im_pflegebereich :
     vomErsatzDritterAusgenommen .kindGegenueberElternteil false = false := by
   decide
 
-/-- § 23 Abs 1 Satz 2: Ohne Pflegebereich (z. B. Kostenersatz für eine Haushaltsfinanzierung) ist das Kind zum
-    Ersatz heranzuziehen. Beispiel: Ein Kind, dessen Mutter eine Leistung außerhalb der Dienste nach § 4 erhält. -/
+/-- § 23 Abs 1 Satz 2: Ohne Pflegebereich ist das Kind nicht ausgenommen. Ob es ersatzpflichtig ist, entscheiden
+    Unterhaltspflicht und höheres Einkommen (nicht hier). -/
 example : vomErsatzDritterAusgenommen .kindGegenueberElternteil false = false := by decide
 
 /-- § 23 Abs 3: Großeltern, Enkel und weiter entfernte Verwandte sind ausgenommen. -/
@@ -175,6 +177,9 @@ theorem erbe_frist_laenger (j k : Nat)
     decide_eq_true_eq] at h ⊢
   omega
 
+/-- Beispiel: Gegenüber Dritten ist im Jahr 2023 (Hilfe 2020) die Dreijahresfrist noch offen. -/
+example : nochGeltendZuMachen .dritter false 2020 2023 = true := by decide
+
 /-- Befund `grundbuch_ohne_frist`: Grundbücherlich gesicherte Ansprüche gegen Hilfeempfangende oder Dritte
     unterliegen der Dreijahresfrist nicht, auch nach Jahren. Beispiel: Hilfe 2010, Geltendmachung 2030. -/
 theorem grundbuch_ohne_frist (g : Gegner) (j k : Nat) (h : g ≠ .erbe) :
@@ -186,15 +191,16 @@ theorem grundbuch_ohne_frist (g : Gegner) (j k : Nat) (h : g ≠ .erbe) :
 
 example : nochGeltendZuMachen .hilfeempfaenger true 2010 2030 = true := by decide
 
-/-- § 22 Abs 2 Z 1 und Z 3: Kosten für Leistungen vor der Volljährigkeit sind nicht zu ersetzen; Lebensunterhalt
-    ist nicht zu ersetzen, außer ein bekanntes, aber vorerst nicht verfügbares Einkommen bestand. -/
+/-- § 22 Abs 2 Z 1 und Z 3: Kosten für Leistungen vor der Volljährigkeit sind nicht zu ersetzen (Z 1); Lebensunterhalt
+    ist nicht zu ersetzen, außer ein bekanntes, aber vorerst nicht verfügbares Einkommen bestand (Z 3). -/
 theorem ersatz_ausnahme_minderjaehrig :
-    ersatzAusgenommen true false false false = true := by
-  decide
-
-example : ersatzAusgenommen false false true false = true ∧
+    ersatzAusgenommen true false false false = true ∧
+    ersatzAusgenommen false false true false = true ∧
     ersatzAusgenommen false false true true = false := by
   decide
+
+/-- § 22 Abs 2 Z 2: Leistungen wegen einer ansteckenden Krankheit nach dem Epidemiegesetz sind ausgenommen. -/
+example : ersatzAusgenommen false true false false = true := by decide
 
 /-- § 22 Abs 4 Satz 2: Die Erben haften höchstens bis zum Nachlasswert und höchstens bis zur Höhe der Kosten. -/
 theorem erbenhaftung_min (nachlass kosten : Nat) :

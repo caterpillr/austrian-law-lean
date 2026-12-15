@@ -57,8 +57,8 @@ Ganz-oder-nichts gelesen, siehe „Nicht modelliert“.
   als Tatsache ein, die Schwelle selbst ist nicht im Modell.
 * Der Teil „insoweit“ des § 43 Abs 1 Satz 4 (teilweiser Verzicht auf den Ersatz) und die Schutzregel des § 43 Abs 2
   Satz 3 für Eltern, Kinder und Ehegatten als Erben (Abwägung, keine Rechenregel).
-* Die Härte- und Existenzschutzregeln des § 45 Abs 2 als Wertung: das Modell kennt nur die Tatsache, dass die
-  Existenz gefährdet ist, und behandelt sie als Ausschluss.
+* Die Existenzschutzregel des § 45 Abs 2 (Geltendmachung darf die wirtschaftliche Existenz der Ersatzpflichtigen
+  nicht gefährden) ist nicht modelliert; die Funktion `voraussetzungenErfuellt` prüft sie nicht.
 * Die Ersatzansprüche Dritter gegenüber dem Sozialhilfeträger (§ 47, durch LGBl. Nr. 64/2010 entfallen) und
   § 17 im Einzelnen (Zustimmung, Anstalten); die Frist ist an die Hilfe nach § 17 gebunden, deren Voraussetzungen nicht
   geprüft werden.
@@ -141,8 +141,9 @@ example : geltendmachungsfrist true 2025 2030 = .laeuft ∧
     geltendmachungsfrist true 2025 2031 = .abgelaufen := by
   decide
 
-/-- Befund `frist_frueher_nie_spaeter`: Eine im Jahr `k` noch laufende Frist lief in jedem früheren Jahr `k'` ebenfalls. -/
-theorem frist_frueher_nie_spaeter (j k k' : Nat) (h : k' ≤ k)
+/-- Befund `frist_frueher_nie_spaeter`: Eine im Jahr `k` noch laufende Frist lief in jedem Jahr `k'` ab dem Hilfejahr
+    `j` bis `k` ebenfalls. -/
+theorem frist_frueher_nie_spaeter (j k k' : Nat) (_hj : j ≤ k') (h : k' ≤ k)
     (hl : geltendmachungsfrist true j k = .laeuft) :
     geltendmachungsfrist true j k' = .laeuft := by
   unfold geltendmachungsfrist at hl ⊢
@@ -152,10 +153,11 @@ theorem frist_frueher_nie_spaeter (j k k' : Nat) (h : k' ≤ k)
     simp [hk']
   · simp [hk] at hl
 
-/-- § 44 Abs 2 lit a: Kinder sind gegenüber ihren Eltern nicht zum Ersatz heranzuziehen. -/
-theorem kostenersatz_entfaellt_eltern_kind :
-    kostenersatzEntfaellt .kindGegenueberEltern false = true := by
-  decide
+/-- § 44 Abs 2 lit a: Kinder sind gegenüber ihren Eltern nicht zum Ersatz heranzuziehen, unabhängig von der
+    Volljährigkeit des Kindes (der Parameter `kindGrossjaehrig` gilt nur für lit b). -/
+theorem kostenersatz_entfaellt_eltern_kind (g : Bool) :
+    kostenersatzEntfaellt .kindGegenueberEltern g = true := by
+  rfl
 
 /-- § 44 Abs 2 lit b: Eltern müssen nur bei großjährigen Kindern nicht zahlen. Beide Seiten der Grenze: bei einem
     minderjährigen Kind bleibt der Ersatz; bei einem großjährigen entfällt er. -/
@@ -182,6 +184,9 @@ theorem erbenhaftung_min (nachlass kosten : Nat) :
 
 /-- Beispiel: Nachlass 2 000 €, Kosten 7 000 €: die Erben haften bis 2 000 € (200 000 Cent). -/
 example : erbenhaftung 200000 700000 = 200000 := by decide
+
+/-- Beispiel: Nachlass 7 000 €, Kosten 2 000 €: die Erben haften bis zu den Kosten, 2 000 €. -/
+example : erbenhaftung 700000 200000 = 200000 := by decide
 
 /-- § 43 Abs 1: Alle drei Tatsachen müssen erfüllt sein. Beispiel: Ist der Erfolg der Hilfe gefährdet, scheidet
     der Ersatz aus, auch wenn das Einkommen hinreichend und zurechenbar war. -/

@@ -44,9 +44,10 @@ Die Regeln selbst sind Wortlaut; eine Auslegung ist hier nicht behauptet.
   Frist endet nach drei Jahren ab dem Ablauf des Kalenderjahres der Hilfe, mit einer Grenze auf beiden Seiten.
 * **Grundbuch ohne Verjährung (`grundbuch_ohne_verjaehrung`):** Grundbücherlich sichergestellte Ansprüche unterliegen
   nach § 35 Abs 2 nicht der Verjährung.
-* **Geschenke in der Frist (`geschenk_grenze`):** Ein Geschenk binnen eines Jahres vor Beginn, während oder
-  drei Jahre nach der Hilfe löst die Ersatzpflicht des Geschenknehmers aus, der Monat vor und der Monat nach der
-  Frist liegen außen vor (monatsgenau gezählt).
+* **Geschenke im Fenster (`geschenk_grenze`):** Ein Geschenk binnen eines Jahres vor Beginn, während oder bis zu
+  drei Jahre nach der Hilfe fällt in das Fenster des § 33 Abs 1 (monatsgenau gezählt). Ob daraus eine Ersatzpflicht
+  folgt, hängt zusätzlich vom Ausschluss des § 33 Abs 1 Satz 2 (Vermögen nach § 7 Abs 2 Z 4 von der Verwertung
+  ausgenommen) und vom Rechtsanspruch nach § 31 Abs 1 ab; beides ist nicht als Satz bewiesen.
 * **Geschenkwert als Obergrenze (`geschenkersatz_le`):** Der Geschenknehmer haftet höchstens bis zum Geschenkwert.
 * **Erben nur bis zum Nachlass (`erbenhaftung_min`):** Die Erben haften höchstens bis zum Nachlasswert und höchstens
   bis zur Höhe der Kosten.
@@ -85,9 +86,9 @@ def dreijahresfristOffen (jahrHilfe jahrGeltend : Nat) : Bool :=
 def nochGeltendZuMachen (grundbuch : Bool) (jahrHilfe jahrGeltend : Nat) : Bool :=
   grundbuch || dreijahresfristOffen jahrHilfe jahrGeltend
 
-/-- § 33 Abs 1: Das Geschenk fällt in das Fenster, wenn sein Monat höchstens zwölf Monate vor dem ersten Monat der
-    Hilfe (`beginn`) oder höchstens 36 Monate nach dem letzten Monat der Hilfe (`ende`) liegt. Monate sind
-    fortlaufende Nummern; Lesart: monatsgenau. -/
+/-- § 33 Abs 1: Das Geschenk fällt in das Fenster, wenn sein Monat nicht früher als zwölf Monate vor dem ersten Monat
+    der Hilfe (`beginn`) und zugleich nicht später als 36 Monate nach dem letzten Monat der Hilfe (`ende`) liegt.
+    Monate sind fortlaufende Nummern; Lesart: monatsgenau. -/
 def geschenkfristOffen (beginn ende monat : Nat) : Bool :=
   decide (beginn ≤ monat + 12 ∧ monat ≤ ende + 36)
 
@@ -130,6 +131,21 @@ theorem geschenk_grenze :
 
 /-- Beispiel: Ein Geschenk im Monat der Hilfe selbst (während der Hilfe) ist im Fenster. -/
 example : geschenkfristOffen 100 110 105 = true := by decide
+
+/-- Beispiel: Geschenkwert 6 000 €, Kosten 4 000 €: der Geschenknehmer haftet bis zu den Kosten, 4 000 €. -/
+example : geschenkersatz 600000 400000 = 400000 := by decide
+
+/-- Beispiel: Nachlass 3 000 €, Kosten 5 000 €: die Erben haften bis 3 000 €. -/
+example : erbenhaftung 300000 500000 = 300000 := by decide
+
+/-- Beispiel: Nachlass 8 000 €, Kosten 5 000 €: die Erben haften bis zu den Kosten, 5 000 €. -/
+example : erbenhaftung 800000 500000 = 500000 := by decide
+
+/-- § 32 Abs 1 Z 2 und Z 3: Nachträglich bekanntes Vermögen (Z 2) oder nachträglich mögliche Verwertung (Z 3) löst den
+    Ersatz aus, auch ohne Z 1. Beispiel mit Rechtsanspruch und ohne Schwangerschaft. -/
+example : ersatzgrund true false false true false false = true ∧
+    ersatzgrund true false false false true false = true := by
+  decide
 
 /-- § 33 Abs 2: Der Geschenknehmer haftet höchstens bis zum Geschenkwert. -/
 theorem geschenkersatz_le (w k : Nat) : geschenkersatz w k ≤ w ∧ geschenkersatz w k ≤ k := by
