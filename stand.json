@@ -3392,6 +3392,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Fragen/Geschwindigkeit.lean",
         "AustrianLawLean/StVO/Alkohol.lean",
@@ -3410,6 +3411,7 @@
       "dateien": [
         "AustrianLawLean/FSG/Entziehung.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean",
         "AustrianLawLean/Faelle/Weihnachtsfeier.lean",
         "AustrianLawLean/Fragen/Geschwindigkeit.lean",
@@ -3466,6 +3468,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
       ]
     },
@@ -3480,6 +3483,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Vormerksystem.lean",
+        "AustrianLawLean/FSG/VormerksystemAllaussagen.lean",
         "AustrianLawLean/Faelle/Verkehrskontrolle.lean"
       ]
     },

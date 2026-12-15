@@ -1463,6 +1463,7 @@ import AustrianLawLean.FSG.Gutachten
 import AustrianLawLean.FSG.Klassen
 import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
+import AustrianLawLean.FSG.VormerksystemAllaussagen
 import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.Zucker
@@ -2017,6 +2018,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
