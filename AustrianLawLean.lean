@@ -943,6 +943,7 @@ import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
 import AustrianLawLean.IESG.Zuschlag
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
+import AustrianLawLean.WFBG.BeitragAllaussagen
 import AustrianLawLean.AKG.Umlage
 import AustrianLawLean.Faelle.Kammerumlagen
 import AustrianLawLean.Fragen.Kammerumlagen
@@ -1996,6 +1997,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
