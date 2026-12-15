@@ -14,14 +14,14 @@ Die Sätze betreffen § 6 Abs 1a („höchstens Spenden im Gesamtwert von“), A
 * **Die Verbotsgründe sind genau beschrieben** (`mem_verbotsgruende`): Z 6 bis 9 treffen genau dann zu, wenn das Merkmal vorliegt und der Betrag die Schwelle des Jahres **übersteigt** (bei genau der Schwelle kein Verbot; Z 6 nie bei EU-Bürgern mit Wohnsitz in Österreich);
   Z 1 bis 5, 10 und 11 hängen nie vom Betrag ab (`verbot_ohne_betrag`). Ein höherer Betrag macht nie ein Verbot rückgängig (`verbot_mono_betrag`); `verbotsgruende_leer_gdw` gibt die Umkehrung: Die Liste ist leer genau dann, wenn kein einzelner Grund zutrifft.
 * **Die Grenzen sind Obergrenzen mit „höchstens“** (`abwicklung_keine_gdw`): Zulässig ist eine Spende genau dann, wenn kein Verbotsgrund zutrifft und die Summe des Spenders **höchstens** die Spendergrenze, die der Partei **höchstens** die Gesamtgrenze beträgt;
-  ein Cent mehr genügt für die Rückabwicklung. Das gilt für alle Summen und alle Beträge, nicht nur für 2026 (Beispiele: `grenzen_2026_beidseitig`). Wer einmal über der Grenze ist, bleibt es bei größeren Summen (`abwicklung_nicht_keine_mono`).
+  ein Cent mehr ist nicht mehr „zulässig“ (bewiesen ist `≠ .keine`; die Rechtsfolge im Einzelnen, Rückerstattung oder Rechnungshof, zeigen die Beispiele). Das gilt für alle Summen und alle Beträge, nicht nur für 2026 (Beispiele: `grenzen_2026_beidseitig`). Wer nicht „zulässig“ ist (Verbot oder Grenze überschritten), bleibt es bei größeren Summen (`abwicklung_nicht_keine_mono`).
 * **Reihenfolge der Grenzen** (`spenderGrenze_zwischen`, `gesamtgrenze_zwischen`, `spenderGrenze_erstesAntreten`): Die Spendergrenze liegt in jeder Lage zwischen dem Einfachen und dem Fünffachen des Jahresbetrags; beim ersten Antreten ist sie das Fünffache,
-  gleich ob zweckgewidmet und gleich wie viele Landtagswahlen. Die Gesamtgrenze ist mindestens der Jahresbetrag und beim ersten Antreten um genau einen Jahresbetrag höher (`gesamtgrenze_erstesAntreten`).
-* **Grenze des Modells (Eingabe, die das Gesetz nicht vorsieht, `gesamtgrenze_beide_zuschlaege`):** § 6 Abs 1a Satz 2 betrifft neue Parteien, Satz 3 „bestehende“ Parteien. `Lage` kann beides zugleich setzen, und `gesamtgrenze` addiert dann das Doppelte und den Landtagszuschlag.
+  gleich ob zweckgewidmet und gleich wie viele Landtagswahlen (**Lesart**: Abs 5 Satz 3 geht im Modell vor Satz 4; das Gesetz sagt für das Zusammentreffen nichts). Die Gesamtgrenze ist mindestens der Jahresbetrag und beim ersten Antreten um genau einen Jahresbetrag höher (`gesamtgrenze_erstesAntreten`).
+* **Grenze des Modells (Eingabe, die das Gesetz nicht vorsieht, `gesamtgrenze_beide_zuschlaege`):** § 6 Abs 1a Satz 2 betrifft neue Parteien, Satz 3 „bestehende“ Parteien. `Lage` kann beides zugleich setzen, und `gesamtgrenze` addiert dann das Doppelte und den Zuschlag je Wahl (für jede Zahl von Wahlen, `gesamtgrenze_beide_zuschlaege`); `gesamtgrenze_erstesAntreten` gilt auch dafür (Modellkombination).
   Ob das Gesetz einen solchen Fall überhaupt kennt, sagt es nicht; das Modell führt keine Unterscheidung ein (Eingabe nicht modelliert), und der Satz zeigt nur, was `gesamtgrenze` für diese Eingabe rechnet. Keine Aussage über die Rechtslage.
 * **Rückerstattung: 120 bis 123 Tage** (`rueckerstattung_laenge`): Unter der **Lesart** von `rueckerstattungBis` (Monatsfrist mit Klemmregel, ohne Verschiebung über freie Tage; das Gesetz ordnet keine Berechnung an) endet die Frist von vier Monaten 120 bis 123 Tage nach dem Erhalt,
   für gültige Daten ab dem Jahr 2000, aus `Datum.monate_laenge`. Beide Enden werden erreicht (`rueckerstattung_laenge_erreicht`). Wer später erhält, muss nicht früher zurückerstatten (`rueckerstattungBis_mono`).
-* **Bagatellgrenze und Meldeschwelle für alle Beträge** (`bagatell_luecke_alle`): Für jeden Betrag über 150 Euro und bis 180 Euro ist die Zuwendung eine Spende (nicht mehr lit h) und nicht über der Meldeschwelle 2026; ebenso ist eine anonyme Spende bis 180 Euro nicht nach Z 8 verboten.
+* **Bagatellgrenze und Meldeschwelle für alle Beträge** (`bagatell_luecke_alle`): Für jeden Betrag über 150 Euro und bis 180 Euro ist die Zuwendung eine Spende (nicht mehr lit h) und nicht über der Meldeschwelle 2026; ebenso ist eine anonyme Spende über 150 bis 180 Euro nicht nach Z 8 verboten (Schwelle 2026).
   Voraussetzung: das Modell rechnet lit h mit 150 Euro (Wortlaut); ob lit h mitwächst, ist die offene Frage im Kopf von `Spenden` (Issue #153).
 
 ## Nicht modelliert
@@ -136,10 +136,10 @@ theorem gesamtgrenze_erstesAntreten (b : Betraege) (n : Nat) :
   simp only [ite_true, Bool.false_eq_true, ite_false]
   omega
 
-/-- **Grenze des Modells:** `Lage` kann das erste Antreten (Satz 2) und den Landtagszuschlag (Satz 3, „bestehende“ Parteien) zugleich setzen; `gesamtgrenze` addiert dann beides (hier eine Wahl: das Doppelte plus ein Zuschlag).
+/-- **Grenze des Modells:** `Lage` kann das erste Antreten (Satz 2) und den Landtagszuschlag (Satz 3, „bestehende“ Parteien) zugleich setzen; `gesamtgrenze` addiert dann beides (das Doppelte plus `n` Zuschläge).
     Das Gesetz sagt nicht, dass so ein Fall vorkommt; der Satz zeigt nur die Rechnung des Modells für diese Eingabe. -/
-theorem gesamtgrenze_beide_zuschlaege (b : Betraege) :
-    gesamtgrenze b { erstesAntreten := true, landtagZuschlaege := 1 } = 2 * b.spendenGesamt + b.landtagZuschlag := by
+theorem gesamtgrenze_beide_zuschlaege (b : Betraege) (n : Nat) :
+    gesamtgrenze b { erstesAntreten := true, landtagZuschlaege := n } = 2 * b.spendenGesamt + n * b.landtagZuschlag := by
   simp [gesamtgrenze]
 
 /-- Die vier Monate sind 120 bis 123 Tage (Hilfszahlen aus `Datum.monateUntergrenze` und `monateObergrenze`). -/
@@ -191,14 +191,16 @@ theorem grenzen_2026_beidseitig :
     abwicklung (pruefe betraege2026 { erstesAntreten := true } false { betrag := 1000 } 4950001 197887000) = .rueckerstattenSonstRechnungshof := by
   decide
 
-/-- Genau an der Schwelle kein Verbot, ein Cent darüber ein Verbot (Z 7 Bar, Z 8 anonym, Z 6 Ausland; Beträge 2026: 580 Euro, 180 Euro, 580 Euro). -/
+/-- Genau an der Schwelle kein Verbot, ein Cent darüber ein Verbot (Z 7 Bar, Z 8 anonym, Z 6 Ausland, Z 9 Weiterleitung; Beträge 2026: 580, 180, 580, 180 Euro). -/
 theorem schwellen_2026_beidseitig :
     verbotsgruende betraege2026 { betrag := 58000, bar := true } = [] ∧
     verbotsgruende betraege2026 { betrag := 58001, bar := true } = [.z7Bar] ∧
     verbotsgruende betraege2026 { betrag := 18000, anonym := true } = [] ∧
     verbotsgruende betraege2026 { betrag := 18001, anonym := true } = [.z8Anonym] ∧
     verbotsgruende betraege2026 { betrag := 58000, auslaendisch := true } = [] ∧
-    verbotsgruende betraege2026 { betrag := 58001, auslaendisch := true } = [.z6Ausland] := by
+    verbotsgruende betraege2026 { betrag := 58001, auslaendisch := true } = [.z6Ausland] ∧
+    verbotsgruende betraege2026 { betrag := 18000, weiterleitungNichtGenannterDritter := true } = [] ∧
+    verbotsgruende betraege2026 { betrag := 18001, weiterleitungNichtGenannterDritter := true } = [.z9Weiterleitung] := by
   decide
 
 end AustrianLawLean.PartG.SpendenAllaussagen
