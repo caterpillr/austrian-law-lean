@@ -2,6 +2,7 @@ import AustrianLawLean.GOGNR.Minderheitsrechte
 import AustrianLawLean.GOGNR.Beschluesse
 import AustrianLawLean.GOGNR.Anfragen
 import AustrianLawLean.GOGNR.FristenAllaussagen
+import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.BezugeG.Ruhebezug
 
 /-!
@@ -125,5 +126,26 @@ theorem frage_untersuchungsausschuss_wochentag :
     Datum.wochentag (beratungBeginnSpaetestens ⟨2027, 10, 7⟩) = Datum.wochentag ⟨2027, 10, 7⟩ ∧
     Datum.wochentag (berichtUASpaetestens ⟨2027, 10, 7⟩) = Datum.wochentag ⟨2027, 10, 7⟩ := by
   constructor <;> decide +kernel
+
+open Grundlagen GOGNR.Fristen GOGNR.SitzungAllaussagen in
+/-- **Frage:** Zwanzig Abgeordnete verlangen am Montag, dem 7. Juni 2027, unter Angabe eines Themas eine Sitzung des Nationalrats (§ 46 Abs 6
+    GOG-NR); in den Tagen danach liegt kein Feiertag. Wann spätestens muss der Nationalrat zusammentreten? **Antwort:** Am Donnerstag, dem
+    17. Juni 2027, dem achten Tag, der weder Samstag noch Sonntag noch Feiertag ist (Lesart: der Tag des Verlangens zählt nicht mit, das Gesetz sagt es
+    nicht ausdrücklich). Das sind zehn Kalendertage. Bei einem Verlangen am Freitag wären es zwölf, am Samstag elf Kalendertage; ohne Feiertage nie weniger
+    als zehn und nie mehr als zwölf, und der letzte Tag ist immer ein Werktag (`sitzung_ohne_feiertage`). -/
+theorem frage_sitzung_acht_tage :
+    Datum.wochentag ⟨2027, 6, 7⟩ = 0 ∧ sitzungSpaetestens (fun _ => false) ⟨2027, 6, 7⟩ = ⟨2027, 6, 17⟩ ∧
+    Datum.toTag (sitzungSpaetestens (fun _ => false) ⟨2027, 6, 7⟩) = Datum.toTag ⟨2027, 6, 7⟩ + 10 := by
+  decide +kernel
+
+open Grundlagen GOGNR.Fristen GOGNR.SitzungAllaussagen in
+/-- **Frage:** Dasselbe Verlangen wird am Freitag, dem 22. Oktober 2027, gestellt; der 26. Oktober und der 1. November gelten in der Rechnung als Feiertage.
+    Bis wann muss der Nationalrat zusammentreten, und sind das acht Arbeitstage? **Antwort:** Ja: spätestens am Freitag, dem 5. November 2027 (14
+    Kalendertage später). Zwischen dem Verlangen und diesem Tag liegen genau acht Tage, die weder Samstag noch Sonntag noch Feiertag sind, und der 5. November ist selbst
+    so ein Tag (`zaehlung_beispiel`; der allgemeine Satz `zaehlung` verlangt, dass der Kalender nie zehn Tage in Folge ganz frei lässt). -/
+theorem frage_sitzung_mit_feiertagen :
+    sitzungSpaetestens feiertageBeispiel ⟨2027, 10, 22⟩ = ⟨2027, 11, 5⟩ ∧
+    anzahl feiertageBeispiel ⟨2027, 10, 22⟩ 14 = 8 := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Nationalrat
