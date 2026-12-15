@@ -81,7 +81,7 @@ def abzug (w : Wertung) : Option Nat :=
   | .offen => none
 
 /-- **Satz (Folge für das Geld):** Im Fall entfällt der Abzug; ohne Entscheidung der Wertung gibt es keine Antwort; mit
-    verneinter Wertung wären es 1 300 Euro. -/
+    verneinter Wertung (sowohl § 9 Abs 2 als auch „nicht zu vertreten“ für die Schwangere) wären es 1 300 Euro. -/
 theorem fall_abzug :
     abzug (kbgErfuellt verlauf nachweis) = some 0 ∧
     abzug (kbgErfuellt { verlauf with abs2 := .offen } nachweis) = none ∧

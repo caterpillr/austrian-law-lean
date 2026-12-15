@@ -76,7 +76,8 @@ gesondert abgefragt; das Modul trifft dazu keine Aussage über den ABGB-Begriff 
 
 * Die Schließung des eEKP der Schwangeren liegt am 83. Tag nach der Geburt, Löschung 30 Jahre danach; der eEKP des Kindes wird
   zehn Tage nach dem Ende des 62. Lebensmonats geschlossen und noch nach den Pflichtfenstern der Untersuchungen 1 bis 5 genutzt
-  (`schliessung_kind_gleich_fenster_k9`, `kind_ekp_offen_bis_zur_fuenften`, `schwangere_ekp_grenzen`).
+  (`schliessung_kind_gleich_fenster_k9`, `kind_ekp_offen_bis_zur_fuenften`, `schwangere_ekp_grenzen`; die beiden letzten Sätze rechnen je ein Geburtsdatum durch, ihre
+  Aussagen gelten nicht als allgemeine Sätze, `schliessung_kind_gleich_fenster_k9` gilt per Definition).
 * Ob der Ausgleichsfonds alles trägt, hängt für nicht (mit)versicherte Personen vom Leistungserbringer ab: bei ärztlichen
   Untersuchungen ganz, bei Hebammenberatungen nur zu zwei Dritteln (`fonds_vollstaendig_nur_aerztlich_gruppe3`,
   `kostenteilung_summe`).
@@ -89,6 +90,9 @@ gesondert abgefragt; das Modul trifft dazu keine Aussage über den ABGB-Begriff 
   Verantwortliche (§ 5 Abs 1), Auswertungen und Statistik (§ 7 Abs 1 bis 3), Rechte nach § 8 (Auskunft, Sperre, Erinnerung),
   Nicht-Diskriminierung (§ 10), Umsetzung (§ 11), Pilotphasen mit früheren Verpflichtungsterminen (§ 13 Abs 1 Satz 2, die
   Verordnung wurde nicht gesucht), Wahlrecht zwischen Papierpass und eEKP für bereits geborene Kinder (§ 13 Abs 2).
+* Frühere Schließung des eEKP nach dem Tod der Schwangeren oder des Kindes (§ 4 Abs 6) und bei vorzeitiger Beendigung der
+  Schwangerschaft (§ 4 Abs 8 Satz 3): `schwangereEkpOffen` und `kindEkpOffen` zeigen nur die Fristen nach § 4 Abs 7 und Abs 8
+  Satz 1 und 2.
 * Gesamtverträge (§ 3 Abs 3 und 4), Krankenfürsorgeeinrichtungen (§ 3 Abs 6), mehrfache Krankenversicherung (§ 3 Abs 1 Z 1).
 * Der Inhalt der Anlagen 1 bis 3 (besondere Befunde, Daten an das Kompetenzzentrum KBG).
 

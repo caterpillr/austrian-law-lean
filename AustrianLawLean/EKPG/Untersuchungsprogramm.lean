@@ -111,8 +111,9 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
   Ultraschall, Allgemeinuntersuchung, Gesundheitsgespräch, Hebammenberatungen, Hörscreening, Hüftultraschall und
   Augenuntersuchung haben eigene Typen (`FreiwilligeSchwangerenleistung`, `FreiwilligeKindesleistung`) und kommen in
   `kbgErfuellt` nicht vor (Aufbau der Definition, kein Satz).
-* **Feststehend schlägt offen:** liegt die Geburt vor dem Fenster der dritten, vierten oder fünften Untersuchung (für jede
-  Woche davor), ist sie nicht erforderlich, auch wenn § 9 Abs 2 offen ist (`geburt_vor_fenster_entscheidet`); die Einzelprüfungen sind in der Wertung „nicht zu vertreten“ monoton
+* **Feststehend schlägt offen:** liegt die Geburt vor der 24. Schwangerschaftswoche (also vor dem Fenster der dritten, vierten und fünften
+  Untersuchung), sind diese nicht erforderlich (der Satz gilt für `g < 24`; für spätere Wochen vor dem Fenster der vierten oder
+  fünften Untersuchung deckt ihn nur die Entscheidungsfunktion an Beispielen ab), auch wenn § 9 Abs 2 offen ist (`geburt_vor_fenster_entscheidet`); die Einzelprüfungen sind in der Wertung „nicht zu vertreten“ monoton
   (`schwangereGenuegt_monoton`, `kindGenuegt_monoton`).
 * Der dokumentierte Ausgang jeder Entscheidung wird in Beispielen erreicht (`beispiel_ja`, `beispiel_nein`, `beispiel_offen`).
 
@@ -120,9 +121,12 @@ KBGG und § 24c Abs 2 Z 1 KBGG, § 9 Abs 1 und § 11 EKPUV; die Übertragung ist
 
 * Die Nachweisfristen und Rechtsfolgen des § 7 Abs 2 bis 4 und § 24c KBGG (Kürzung um 1 300 Euro; vgl. `KBGG.Kinderbetreuungsgeld`),
   die Pflichtfrist der Nachweise (15. bzw. 18. Lebensmonat) und RS0133739.
+* Die labormedizinischen Untersuchungen der Anlage A, die § 9 Abs 2 EKPUV bei später Feststellung zusätzlich zu den
+  Untersuchungen nach § 3 Abs 2 bis 6 und § 10 Abs 2 bis 6 nennt: `kbgErfuellt` prüft sie nicht (bei später Feststellung kann
+  daher ein „ja“ ausgegeben werden, obwohl die Laboruntersuchungen fehlen).
 * Der Inhalt der Untersuchungen (Anlage A und B), die Leistungserbringer (§ 2 Abs 3 EKPG), Mehrlingsschwangerschaften,
   Hausgeburten und ausländische Untersuchungssysteme (RS0133136).
-* Die Mutter-Kind-Pass-Verordnung 2002 (außer Kraft seit 1. 10. 2026) und das Übergangsrecht bis auf § 16 EKPUV.
+* Die Mutter-Kind-Pass-Verordnung 2002 (außer Kraft seit 1. 10. 2026) und das Übergangsrecht (auch § 16 EKPUV: nur im Kopf zitiert, nicht modelliert).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -305,14 +309,16 @@ theorem freiwillige_nicht_pflicht :
   decide
 
 /-- **Satz (§ 10 Abs 1 EKPUV):** Die fünf Pflichtuntersuchungen des Kindes enden spätestens im 14. Lebensmonat; ihr
-    letztes Fenster endet genau dort (Grenze, die Untersuchung 6 beginnt erst im 22. Lebensmonat und ist nicht Pflicht). -/
+    letztes Fenster endet genau dort (Grenze, die Untersuchung 6 beginnt erst im 22. Lebensmonat und ist nicht Pflicht). Für die beiden Fenster in
+    Lebenswochen (Untersuchungen 1 und 2) prüft der Satz keine Obergrenze; sie stehen an den Beispielen unten. -/
 theorem kind_pflicht_bis_14_lebensmonat :
     ((alleKindesuntersuchungen.filter Kindesuntersuchung.pflicht).all
       fun u => u.fenster.1 == Einheit.lebenswoche || decide (u.fenster.2.bis ≤ 14)) = true ∧
     k5.fenster.2.bis = 14 ∧ k6.fenster.2.von = 22 := by
   decide
 
-/-- **Satz (§ 12 Abs 1 EKPUV, § 2 Abs 2 EKPG):** Alle Kindesuntersuchungen enden spätestens im 62. Lebensmonat. -/
+/-- **Satz (§ 12 Abs 1 EKPUV, § 2 Abs 2 EKPG):** Alle Kindesuntersuchungen mit Fenster in Lebensmonaten enden spätestens im 62. Lebensmonat (die Lebenswochen-Fenster
+    sind ausgenommen). -/
 theorem kind_bis_62_lebensmonat :
     (alleKindesuntersuchungen.all
       fun u => u.fenster.1 == Einheit.lebenswoche || decide (u.fenster.2.bis ≤ 62)) = true := by
