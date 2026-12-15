@@ -36,7 +36,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* LVwG Steiermark 30.33-547/2024, 2. Mai 2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024 (zu § 3 Abs 4 Z 3
+* Auslegung (über den Wortlaut hinaus): LVwG Steiermark 30.33-547/2024, 2. Mai 2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024 (zu § 3 Abs 4 Z 3
   und § 10): „Lediglich das Wissen über eine verbotene Werbung für Bordelle macht den Inhaber einer
   Bordellbewilligung noch nicht zum verwaltungsstrafrechtlich Verantwortlichen für die nicht unter § 10 Stmk
   ProstG subsumierbare Übertretung des § 3 Abs 4 Z 3 Stmk ProstG.“ Das Modell bildet die Werbeverbote nicht ab.
@@ -45,21 +45,21 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, nicht die Volljährigkeit nach
-  ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
-* **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9, also für die
+* **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
+* **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (Abs 2 bis 4 des § 11a unter „Nicht modelliert“), also für die
   Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters**, nicht für die
   Bordellbewilligung nach § 4 (`fiktion_grenze` gilt nur für § 9). Ob die Bordellbewilligung dann ohne
   Fiktion auskommt, ist im Gesetz nicht geregelt; das Modell sagt dazu nichts.
 * **Die Abstandsregel des § 7 Z 1 ist kein Zahlenwert:** „in der Nähe“ und „direkter Blickkontakt“ sind
-  unbestimmte Begriffe. Das Modell führt sie als Wertung, deren Ausgang offen bleiben darf
-  (`standort_nahe_offen`).
+  unbestimmte Begriffe. Das Modell reicht eine Wertung unverändert durch (`standortNaheOffen`); es entscheidet
+  die Nähe nicht.
 * **Drei Tage für die Meldung neuer Personen, Erlöschen nach einem Jahr und sechs Monaten:** Die Fristen
-  des § 8 und § 10 Abs 2 Z 3 sind ganze Zahlen im Modell (Tage, Monate), die Frist am Tag oder Monat genau
-  geprüft (`meldung_drei_tage_grenze`, `erloeschen_grenze`).
+  des § 8 und § 10 Abs 2 Z 3 sind ganze Zahlen im Modell (Tage, Monate); Lesart der Zählung (`meldung_drei_tage_grenze`,
+  `erloeschen_grenze`).
 
 ## Nicht modelliert
 
+* § 15 Abs 3 (Versuch der Ziffern 1 bis 8 strafbar) und § 15 Abs 1 Z 9 bis 12 im Einzelnen.
 * § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 4 (Verbote der
   Wohnungsprostitution, der Kennzeichnung und der Werbung) und Abs 5 (Ausweis nach § 10 Abs 1 Z 2).
 * § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 (persönliche
@@ -67,7 +67,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 6
   (Zutritt, Auskunft, Hausverbot), § 11 (Schließung), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
   Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
-* Die Genehmigungsfiktion in § 11a Abs 2 (Zustelladresse im Inland) und die Vorgaben zur Zustellung.
+* Die Genehmigungsfiktion in § 11a Abs 2 (Zustelladresse im Inland oder elektronische Zustellung), Abs 3 (einmalige Verlängerung der Frist) und Abs 4 (Frist läuft erst ab einem mängelfreien Antrag).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -93,16 +93,15 @@ theorem ausuebungVerboten_grenze :
 example : ausuebungVerboten 40 true = true := by decide
 
 /-- § 7 Z 1 Stmk ProstG: die Nähe zu Schulen, Kindergärten und ähnlichen Einrichtungen mit direktem
-Blickkontakt ist ein unbestimmter Begriff. Das Modell verlangt eine Wertung der Nähe; ohne sie bleibt
-der Standort offen. -/
+Blickkontakt ist ein unbestimmter Begriff. Das Modell reicht die Wertung der Nähe unverändert durch;
+es gibt keine Zahl und keine Entscheidung über die Nähe. -/
 def standortNaheOffen (nahe : Wertung.Wertung) : Wertung.Wertung := nahe
 
-/-- Nicht-Leerheit: ein bejahter Nähe-Befund führt zu „nein“, ein offener zu „offen“. -/
-example : standortNaheOffen .ja = .ja := rfl
+/-- Nicht-Leerheit: `offen` bleibt `offen`. -/
 example : standortNaheOffen .offen = .offen := rfl
 
-/-- § 10 Abs 2 Z 3 lit a Stmk ProstG: Bekanntgabe längstens binnen drei Tagen nach Aufnahme. Gezählt werden
-ganze Tage ab der Aufnahme. -/
+/-- § 10 Abs 2 Z 3 lit a Stmk ProstG: Bekanntgabe längstens binnen drei Tagen nach Aufnahme. Lesart: gezählt
+werden ganze Tage ab der Aufnahme, der dritte Tag ist der letzte rechtzeitige. -/
 def meldungRechtzeitig (tageNachAufnahme : Nat) : Bool := decide (tageNachAufnahme ≤ 3)
 
 theorem meldung_drei_tage_grenze :
@@ -135,9 +134,15 @@ def hoechststrafe (ziffer : Nat) (wiederholt : Bool) : Option Nat :=
   else if 9 ≤ ziffer ∧ ziffer ≤ 12 then some (if wiederholt then 6000 else 3000)
   else none
 
-/-- Mindeststrafe § 15 Abs 2 Z 1 für die Ziffern 1 bis 8; für die Ziffern 9 bis 12 ist keine Untergrenze genannt. -/
-def mindeststrafe (ziffer : Nat) : Option Nat :=
-  if 1 ≤ ziffer ∧ ziffer ≤ 8 then some 500 else none
+/-- Mindeststrafe § 15 Abs 2 Z 1 für die Ziffern 1 bis 8: 500 Euro, im Wiederholungsfall 1.000 Euro. Für die
+Ziffern 9 bis 12 ist keine Untergrenze genannt (`none`). -/
+def mindeststrafe (ziffer : Nat) (wiederholt : Bool) : Option Nat :=
+  if 1 ≤ ziffer ∧ ziffer ≤ 8 then some (if wiederholt then 1000 else 500) else none
+
+/-- Die Untergrenze liegt unter der Höchststrafe, in beiden Fällen. -/
+theorem mindest_unter_hoechst :
+    mindeststrafe 4 false = some 500 ∧ mindeststrafe 4 true = some 1000 ∧
+    hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide
 
 /-- Nicht-Leerheit: Ziffer 4 (Bordell ohne Bewilligung) trägt bis 10.000 Euro, im Wiederholungsfall bis 20.000. -/
 example : hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide

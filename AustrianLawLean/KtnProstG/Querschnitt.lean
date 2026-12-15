@@ -48,16 +48,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Das Kärntner Gesetz kennt eine Bewilligung statt einer Anzeige:** Ein Bordell darf nur mit Bewilligung
-  betrieben werden (§ 4 Abs 1). Ein Standort mit weniger als 300 Metern Abstand zu einer der genannten
-  Einrichtungen scheidet aus (§ 7 lit b). Im Modell ist das ein fester Grenzwert: bei 300 m ist der Standort
+  betrieben werden (§ 4 Abs 1). Ein Standort, bei dem eine der genannten Einrichtungen höchstens 300 Meter
+  entfernt ist, scheidet aus (§ 7 lit b; Lesart des Wortes „Umkreis“). Im Modell ist das ein fester Grenzwert: bei 300 m ist der Standort
   noch im Umkreis, bei 301 m nicht mehr (`abstand_grenze`).
 * **Die Genehmigung gilt nach sechs Monaten als erteilt (§ 5 Abs 4)**, die Frist ist länger als die drei Monate
   der Steiermark und gilt für die Bordellbewilligung selbst (`fiktion_grenze`).
 * **Die Strafen für den Betrieb ohne Bewilligung (§ 16 Abs 1 lit a) sind die höchsten des Gesetzes:** bis
   5.400 Euro, bei Wiederholung bis 7.200 Euro, mit Untergrenzen; alle anderen Verstöße nach lit b sind nur
   nach oben begrenzt (`mindeststrafe_nur_ohne_bewilligung`).
-* **Der Bordellinhaber muss die Namen der Ausübenden einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1)**,
-  nicht eine Woche nach der Änderung wie in Wien (`meldung_ein_tag_grenze`).
+* **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1;
+  Lesart)**, die Frist ist anders gebaut als die Wiener Wochenfrist (`meldung_ein_tag_grenze`).
 
 ## Nicht modelliert
 
@@ -126,7 +126,8 @@ example : (Standort.mk false 500 false false).modelliertErfuellt = true := by de
 /-- Nicht-Leerheit: ein Standort im Bauland-Wohngebiet scheidet aus, auch bei großem Abstand. -/
 example : (Standort.mk false 800 false true).modelliertErfuellt = false := by decide
 
-/-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingabe: Tage vor der Ausübung; mindestens ein Tag. -/
+/-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingabe: Tage vor der Ausübung. Lesart: die Bekanntgabe
+muss spätestens einen Tag vorher erfolgen (ein Tag vorher genügt, das Gesetz nennt keine Obergrenze). -/
 def meldungRechtzeitig (tageVorAusuebung : Nat) : Bool := decide (1 ≤ tageVorAusuebung)
 
 theorem meldung_ein_tag_grenze :
