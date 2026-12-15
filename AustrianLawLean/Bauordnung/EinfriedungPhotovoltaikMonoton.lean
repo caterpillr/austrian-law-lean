@@ -26,7 +26,7 @@ größter Wert) und keine Aussage eines Gesetzes.
   dieselben; der Satz sagt nichts über den Wechsel von Zaun zu Mauer.
 * **Photovoltaik (`photovoltaik_kleiner_nie_strenger`):** Ebenso für Leistung und Gesamthöhe bei gleicher Anbringung. In Tirol
   und im Burgenland kennt das Modell keine Photovoltaikanlage, in Kärnten ist sie außerhalb der Schutzzone immer mitteilungspflichtig
-  (`pv_ohne_groessenabhaengigkeit`); echt von der Größe abhängig ist die Antwort nur dort, wo die Querschnitte
+  (`pv_ohne_groessenabhaengigkeit`; in der Schutzzone `none`, `pv_schutzzone_none`); echt von der Größe abhängig ist die Antwort nur dort, wo die Querschnitte
   Schwellen für Leistung oder Höhe kennen (Beispiele unten: Wien 15 kW, Steiermark 3,50 m).
 * **Die Voraussetzung eingehaltener Abstandsflächen ist in der Steiermark nötig
   (`abstandsflaechen_voraussetzung_zaun_pv`):** Eine Einfriedung mit 1,51 m braucht dort das vereinfachte Verfahren;
@@ -97,10 +97,16 @@ theorem photovoltaik_kleiner_nie_strenger (land : Bundesland) (a b : Nat) (aufB 
 
 /-- Wo die Querschnitte keine Größenschwelle für Photovoltaik kennen, hängt die Antwort nicht von Leistung und Höhe ab:
     Tirol und Burgenland liefern für jede Anlage `none`, Kärnten außerhalb der Schutzzone die Mitteilung (so die
-    Querschnitte `TBO`, `BgldBauG`, `KBO`; in der Schutzzone ist die Antwort in allen dreien `none`). -/
+    Querschnitte `TBO`, `BgldBauG`, `KBO`; für die Schutzzone `pv_schutzzone_none`). -/
 theorem pv_ohne_groessenabhaengigkeit (p : Photovoltaik) (l : Lage) (hs : l.schutzzone = false) :
     verfahren .tirol (.photovoltaik p) l = none ∧ verfahren .burgenland (.photovoltaik p) l = none ∧
     verfahren .kaernten (.photovoltaik p) l = some .mitteilung := by
+  simp [verfahren, TBO.verfahren, BgldBauG.verfahren, KBO.verfahren, hs]
+
+/-- In der Schutzzone ist die Antwort für Photovoltaik in Tirol, im Burgenland und in Kärnten `none` (Lage und Anlage beliebig). -/
+theorem pv_schutzzone_none (p : Photovoltaik) (l : Lage) (hs : l.schutzzone = true) :
+    verfahren .tirol (.photovoltaik p) l = none ∧ verfahren .burgenland (.photovoltaik p) l = none ∧
+    verfahren .kaernten (.photovoltaik p) l = none := by
   simp [verfahren, TBO.verfahren, BgldBauG.verfahren, KBO.verfahren, hs]
 
 /-- Beispiel zu `einfriedung_niedriger_nie_strenger`: Gegenüber dem 1,20-m-Zaun von `Bauordnung.zaun120` (Sockel 30 cm,
@@ -119,10 +125,11 @@ example (land : Bundesland) :
     (by simp [kilowatt]) (by omega) rfl
 
 /-- Die Voraussetzung eingehaltener Abstandsflächen ist nötig (Steiermark, Hausgarten ohne eingehaltene
-    Abstandsflächen): Die größere Einfriedung (1,51 m) hat das vereinfachte Verfahren, die kleinere (1,50 m) keine
-    Antwort (`StmkBauG.meldung`); ebenso bei der Photovoltaikanlage auf dem Bauwerk (3,51 m gegenüber 3,50 m). Das ist eine
+    Abstandsflächen): Die größere Einfriedung (1,51 m) hat das vereinfachte Verfahren, die kleinere (1,50 m) bei eingehaltenen
+    Abstandsflächen die Mitteilung, ohne sie keine Antwort (`StmkBauG.meldung`); ebenso bei der Photovoltaikanlage auf dem Bauwerk (3,51 m gegenüber 3,50 m). Das ist eine
     Lücke des Modells (`none`), keine Aussage des Gesetzes. -/
 theorem abstandsflaechen_voraussetzung_zaun_pv :
+    verfahren .steiermark (.einfriedung 150 30 false) Lage.hausgarten = some .mitteilung ∧
     verfahren .steiermark (.einfriedung 151 30 false)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht ∧
     verfahren .steiermark (.einfriedung 150 30 false)
