@@ -22,7 +22,7 @@ theorem frage_altanlage_nie_mehr :
   ⟨fun a _ h1 jahr x y hx hy => bestand_nie_mehr_als_neu a h1 jahr x y hx hy,
    fun a j jahr h => bestand_ab_fuenf_gleich_neu a j jahr h, by decide⟩
 
-/-- **Frage:** Gibt es für 2026 schon einen Betrag je Megawatt, etwa weil die Abgabe „gleich bleibt“?
+/-- **Frage:** Gibt es für eine Neuanlage 2026 schon einen Betrag je Megawatt, etwa weil die Abgabe „gleich bleibt“?
     **Antwort:** Nein, im Modell nicht: Einen Betrag kennt das Modell nur für 2025 (Windkraft und Photovoltaik) sowie für Windkraft 2023 und 2024. Für jedes andere Jahr ist es eine Lücke:
     Die jährliche marktpreisabhängige Erhöhung (§ 22e Abs 6) für 2026 ist im RIS nicht gelesen, und „unverändert“ wäre eine Annahme.
     Beispiel: Windkraft 2025 4 098,30 Euro je Megawatt, 2026 kein Wert. -/
@@ -31,8 +31,8 @@ theorem frage_betrag_2026 :
     centJeMW .wind .neu 2025 = .cent 409830 ∧ centJeMW .wind .neu 2026 = .luecke .erhoehungNichtGelesen :=
   ⟨betrag_gelesen_gdw, by decide⟩
 
-/-- **Frage:** Bekommt eine Gemeinde für ein ganzes Megawatt Windkraft 2025 mehr als das Land?
-    **Antwort:** Nein, im Modell nicht (Lesart: die Gemeindebeträge des § 22e Abs 2 gelten ohne weitere Verordnung): Die Gemeinde bekommt genau 1 500 Euro je Megawatt, das Land den Rest von 2 598,30 Euro; bei Photovoltaik 700 gegen 1 212,54 Euro.
+/-- **Frage:** Bekommt eine Gemeinde für ein ganzes Megawatt Windkraft einer Neuanlage 2025 mehr als das Land?
+    **Antwort:** Nein, im Modell nicht (nur Neuanlagen; Altanlagen haben eigene Gemeindestufen, nicht modelliert; Lesart: die Gemeindebeträge des § 22e Abs 2 gelten ohne weitere Verordnung): Die Gemeinde bekommt genau 1 500 Euro je Megawatt, das Land den Rest von 2 598,30 Euro; bei Photovoltaik 700 gegen 1 212,54 Euro.
     Beispiel: 3 Megawatt Windkraft 2025: Gemeinde 4 500 Euro, Land 7 794,90 Euro. -/
 theorem frage_gemeinde_land :
     (∀ (a : Anlage) (mw : Nat), 1 ≤ mw → ∃ gem land, verteilung a .neu 2025 (1000 * mw) = .geteilt gem land ∧ gem < land) ∧

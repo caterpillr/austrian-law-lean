@@ -14,15 +14,15 @@ Wortlaut, auf den sich die Sätze beziehen (Zitate im Kopf von `LandesAbg/Windkr
 
 ## Was bewiesen ist (Aussagen mit `∀`; die Beispiele stehen bei den Sätzen oder in den Fragen)
 
-* **Staffel der Altanlagen (Verordnung § 2 Abs 2 und 3):** Sie steigt mit dem Jahr der Abgabenpflicht nie (`staffel_monoton`), liegt nie über dem Grundbetrag, und sie erreicht ihn genau ab dem fünften Jahr
+* **Staffel der Altanlagen (Verordnung § 2 Abs 2 und 3):** Sie sinkt mit dem Jahr der Abgabenpflicht nie (`staffel_monoton`), liegt nie über dem Grundbetrag, und sie erreicht ihn genau ab dem fünften Jahr
   (`staffel_scharf`, beide Seiten der Grenze). Ab dem fünften Jahr gilt für Altanlagen für jedes Jahr der Entrichtung dieselbe Abgabe je Megawatt wie für Neuanlagen (`bestand_ab_fuenf_gleich_neu`); davor nie mehr (`bestand_nie_mehr_als_neu`).
-* **Rundung (§ 22e Abs 6 letzter Satz):** Der Betrag je Megawatt nach der Erhöhung ist die abgerundete exakte Rechnung: höchstens ein Cent unter dem exakten Wert, nie darüber (`betrag_abgerundet`),
+* **Rundung (§ 22e Abs 6 letzter Satz):** Der Betrag je Megawatt nach der Erhöhung ist die abgerundete exakte Rechnung: weniger als einen Cent unter dem exakten Wert, nie darüber (`betrag_abgerundet`),
   und nie kleiner als der Betrag vor der Erhöhung (`betrag_nicht_unter_grundbetrag`).
 * **Lesart zu Abs 5 (Höchstbetrag):** Jeder gelesene Betrag je Megawatt einer Neuanlage liegt **über** dem Höchstbetrag des Abs 5 (3 000 und 1 400 Euro; `neu_ueber_hoechstbetrag`; das Modell liest den Höchstbetrag als Grenze der Grundabgabe, nicht der erhöhten Beträge; Issue #122, offen).
 * **Wo das Modell einen Wert hat:** Für eine Neuanlage gibt es einen Betrag genau für 2025 (beide Anlagenarten) und für Windkraft zusätzlich 2023 und 2024 (`betrag_gelesen_gdw`); alle anderen Jahre sind eine Lücke, nicht ein Betrag.
 * **Jahresabgabe:** Für ganze Megawatt (Leistung in kW ein Vielfaches von 1 000) ist sie genau das Vielfache des Betrags je Megawatt (`jahresabgabe_ganze_megawatt`); jedes weitere ganze Megawatt kostet genau einen Betrag je Megawatt mehr (`jahresabgabe_je_megawatt`);
   sie weicht von der exakten Rechnung um weniger als einen Cent ab (`jahresabgabe_abgerundet`) und ist für die Altanlage nie höher als für die Neuanlage derselben Leistung (`jahresabgabe_bestand_le_neu`).
-* **Teilung 2025:** Für jede ganze Zahl von Megawatt erhält die Gemeinde genau 1 500 Euro (Windkraft) oder 700 Euro (Photovoltaik) je Megawatt und das Land den Rest (`verteilung_2025_ganze_megawatt`); das Land bekommt dann für jede Anlage ab einem Megawatt mehr als die Gemeinde (`land_mehr_als_gemeinde`).
+* **Teilung 2025:** Für jede ganze Zahl von Megawatt erhält die Gemeinde genau 1 500 Euro (Windkraft) oder 700 Euro (Photovoltaik) je Megawatt und das Land den Rest (`verteilung_2025_ganze_megawatt`); das Land bekommt dann für jede **Neuanlage** ab einem Megawatt mehr als die Gemeinde (`land_mehr_als_gemeinde`; Lesart: die Gemeindebeträge des Abs 2 gelten ohne weitere Verordnung; Altanlagen haben eigene Gemeindestufen und sind nicht modelliert).
 * **Erste Fälligkeit (Abs 4, Lesart: Ende des dritten Folgemonats):** Für jeden Fertigstellungsmonat 1 bis 12 liegt sie genau drei Monate danach und im Monat 1 bis 12 (`erstfaelligkeit_drei_monate`), wandert nie nach vorn, wenn die Fertigstellung später liegt (`erstfaelligkeit_monoton`), und fällt genau bei Fertigstellung ab Oktober ins Folgejahr (`erstfaelligkeit_folgejahr_gdw`).
 * **Schuldner (Abs 3):** Der frühere Inhaber ist genau dann Schuldner, wenn ein Wechsel eingetreten und nicht angezeigt ist (`schuldner_frueherer_gdw`); sonst entscheidet allein, ob eine Genehmigung nach dem Bgld. ElWG 2006 erforderlich ist (`schuldner_sonst`). Die Aussage ist für alle Eingaben (`Bool`) erschöpfend, mit `decide` geprüft.
 
@@ -32,10 +32,10 @@ Keine. Abfragen und Ergebnis stehen im Kopf von `LandesAbg/Windkraft.lean` („R
 
 ## Befunde
 
-* **Die Altanlage holt die Neuanlage am Anfang des fünften Jahres ein, nie früher** (`staffel_scharf`, `bestand_ab_fuenf_gleich_neu`). Vorher zahlt sie für jedes Jahr der Entrichtung und jede Leistung weniger oder gleich viel (`bestand_nie_mehr_als_neu`, `jahresabgabe_bestand_le_neu`); die Staffelstufe selbst ist vor der Erhöhung in den Jahren 1 bis 4 echt kleiner als der Grundbetrag (`staffel_scharf`).
+* **Die Altanlage holt die Neuanlage am Anfang des fünften Jahres ein, nie früher** (`bestand_ab_fuenf_gleich_neu`; vor der Erhöhung ist die Staffelstufe in den Jahren 1 bis 4 echt kleiner, `staffel_scharf`). Vorher zahlt sie für jedes Jahr der Entrichtung und jede Leistung weniger oder gleich viel (`bestand_nie_mehr_als_neu`, `jahresabgabe_bestand_le_neu`); die Staffelstufe selbst ist vor der Erhöhung in den Jahren 1 bis 4 echt kleiner als der Grundbetrag (`staffel_scharf`).
   Annahme: Die Erhöhung wirkt auf die Staffelbeträge wie auf die Grundbeträge (Lesart des Moduls `Windkraft`, Annahme 4).
-* **Das Modell liest nur vier Beträge je Megawatt; jedes andere Jahr ist eine Lücke** (`betrag_gelesen_gdw`). Insbesondere gibt es **keinen** Betrag für 2026 und später (die jährliche Erhöhung nach Abs 6 ist im RIS nicht gelesen), und ein Modell darf das nicht als „unverändert“ lesen.
-* **Das Land bekommt von jedem ganzen Megawatt mehr als die Gemeinde** (`land_mehr_als_gemeinde`): 2025 je Megawatt Windkraft 2 598,30 gegen 1 500 Euro, Photovoltaik 1 212,54 gegen 700 Euro. Das gilt für die Lesart, dass die Gemeindebeträge des Abs 2 ohne weitere Verordnung wirken (`Windkraft.verteilung_neuanlage`; die Abgabe 2023 und 2024 ist nicht geteilt modelliert).
+* **Für Neuanlagen liest das Modell nur vier Beträge je Megawatt; jedes andere Jahr ist eine Lücke** (`betrag_gelesen_gdw`). Insbesondere gibt es **keinen** Betrag für 2026 und später (die jährliche Erhöhung nach Abs 6 ist im RIS nicht gelesen), und ein Modell darf das nicht als „unverändert“ lesen.
+* **Das Land bekommt von jedem ganzen Megawatt einer Neuanlage mehr als die Gemeinde** (`land_mehr_als_gemeinde`): 2025 je Megawatt Windkraft 2 598,30 gegen 1 500 Euro, Photovoltaik 1 212,54 gegen 700 Euro. Das gilt für die Lesart, dass die Gemeindebeträge des Abs 2 ohne weitere Verordnung wirken (`Windkraft.verteilung_neuanlage`; die Abgabe 2023 und 2024 ist nicht geteilt modelliert).
 
 ## Nicht modelliert
 
@@ -52,7 +52,7 @@ open Windkraft
 
 /-! ## Staffel der Altanlagen (Verordnung § 2 Abs 2 und 3) -/
 
-/-- **Allgemein:** Die Staffel steigt mit dem Jahr der Abgabenpflicht nie (ab dem ersten Jahr). -/
+/-- **Allgemein:** Die Staffel sinkt mit dem Jahr der Abgabenpflicht nie (ab dem ersten Jahr). -/
 theorem staffel_monoton (a : Anlage) {j j' : Nat} (h1 : 1 ≤ j) (h : j ≤ j') :
     ∃ x y, staffelCentJeMW a j = some x ∧ staffelCentJeMW a j' = some y ∧ x ≤ y := by
   cases a
@@ -104,12 +104,12 @@ theorem bestand_nie_mehr_als_neu (a : Anlage) {j : Nat} (h1 : 1 ≤ j) (jahr x y
     subst hx hy
     exact Nat.div_le_div_right (Nat.mul_le_mul_right _ hle)
 
-/-- Beispiel zu `bestand_nie_mehr_als_neu`: im zweiten Jahr der Abgabenpflicht 2025 zahlt Windkraft 1 350 Euro mal 1,3661, also 1 844,23 Euro, die Neuanlage 4 098,30 Euro. -/
+/-- Beispiel zu `bestand_nie_mehr_als_neu`: im zweiten Jahr der Abgabenpflicht 2025 zahlt Windkraft 1 350 Euro mal 1,3661, also 1 844,235, abgerundet 1 844,23 Euro, die Neuanlage 4 098,30 Euro. -/
 example : centJeMW .wind (.bestand 2) 2025 = .cent 184423 ∧ centJeMW .wind .neu 2025 = .cent 409830 := by decide
 
 /-! ## Rundung und Erhöhung (§ 22e Abs 6 letzter Satz, Verordnung § 2 Abs 4 bis 6) -/
 
-/-- **Allgemein:** Ist ein Betrag je Megawatt gelesen, so ist er die abgerundete exakte Rechnung: Betrag vor der Erhöhung mal (1 plus Prozentsatz), höchstens ein Cent darunter, nie darüber.
+/-- **Allgemein:** Ist ein Betrag je Megawatt gelesen, so ist er die abgerundete exakte Rechnung: Betrag vor der Erhöhung mal (1 plus Prozentsatz), weniger als einen Cent darunter, nie darüber.
     Die Aussage steht in Hundertstel-Prozent und Cent ohne Division: `10000 * Betrag ≤ vor * (10000 + bp) < 10000 * (Betrag + 1)`. -/
 theorem betrag_abgerundet (a : Anlage) (g : Genehmigung) (jahr c : Nat) (h : centJeMW a g jahr = .cent c) :
     ∃ s bp, vorErhoehungCentJeMW a g = some s ∧ erhoehungBp a jahr = .cent bp ∧
@@ -230,7 +230,7 @@ theorem jahresabgabe_je_megawatt (a : Anlage) (g : Genehmigung) (jahr c kw x : N
 /-- Beispiel zu `jahresabgabe_je_megawatt`: 2 000 kW Photovoltaik 2025 kosten 3 825,08 Euro, 3 000 kW um 1 912,54 Euro mehr. -/
 example : jahresabgabe .photovoltaik .neu 2025 2000 = .cent 382508 ∧ jahresabgabe .photovoltaik .neu 2025 3000 = .cent (382508 + 191254) := by decide
 
-/-- **Allgemein:** Die Jahresabgabe ist die abgerundete exakte Rechnung: `1000 * Abgabe ≤ Leistung in kW mal Betrag je MW < 1000 * (Abgabe + 1)`, also höchstens ein Cent darunter, nie darüber. -/
+/-- **Allgemein:** Die Jahresabgabe ist die abgerundete exakte Rechnung: `1000 * Abgabe ≤ Leistung in kW mal Betrag je MW < 1000 * (Abgabe + 1)`, also weniger als einen Cent darunter, nie darüber. -/
 theorem jahresabgabe_abgerundet (a : Anlage) (g : Genehmigung) (jahr kw x : Nat) (h : jahresabgabe a g jahr kw = .cent x) :
     ∃ c, centJeMW a g jahr = .cent c ∧ 1000 * x ≤ kw * c ∧ kw * c < 1000 * (x + 1) := by
   unfold jahresabgabe at h
@@ -264,7 +264,7 @@ example : jahresabgabe .wind (.bestand 3) 2025 2000 = .cent 519118 ∧ jahresabg
 
 /-! ## Teilung zwischen Gemeinde und Land (§ 22e Abs 2) -/
 
-/-- **Allgemein:** Für jede ganze Zahl von Megawatt erhält die Gemeinde einer Neuanlage 2025 genau 1 500 Euro (Windkraft) und 700 Euro (Photovoltaik) je Megawatt und das Land den Rest (2 598,30 und 1 212,54 Euro je Megawatt). -/
+/-- **Allgemein (Lesart: die Gemeindebeträge des Abs 2 gelten ohne weitere Verordnung):** Für jede ganze Zahl von Megawatt erhält die Gemeinde einer Neuanlage 2025 genau 1 500 Euro (Windkraft) und 700 Euro (Photovoltaik) je Megawatt und das Land den Rest (2 598,30 und 1 212,54 Euro je Megawatt). -/
 theorem verteilung_2025_ganze_megawatt (mw : Nat) :
     verteilung .wind .neu 2025 (1000 * mw) = .geteilt (mw * 150000) (mw * 259830) ∧
     verteilung .photovoltaik .neu 2025 (1000 * mw) = .geteilt (mw * 70000) (mw * 121254) := by
@@ -280,7 +280,7 @@ theorem verteilung_2025_ganze_megawatt (mw : Nat) :
 /-- Beispiel zu `verteilung_2025_ganze_megawatt`: 3 Megawatt Windkraft 2025: Gemeinde 4 500 Euro, Land 7 794,90 Euro. -/
 example : verteilung .wind .neu 2025 3000 = .geteilt 450000 779490 := by decide
 
-/-- **Allgemein:** In den gelesenen Jahren (2025) bekommt das Land bei jeder Anlage ab einem Megawatt mehr als die Gemeinde (ganze Megawatt). -/
+/-- **Allgemein:** Für eine Neuanlage bekommt 2025 (dem einzigen Jahr mit Teilung im Modell) das Land bei jeder Anlagenart ab einem Megawatt mehr als die Gemeinde (ganze Megawatt; Lesart wie bei `verteilung_2025_ganze_megawatt`). -/
 theorem land_mehr_als_gemeinde (a : Anlage) (mw : Nat) (h : 1 ≤ mw) :
     ∃ gem land, verteilung a .neu 2025 (1000 * mw) = .geteilt gem land ∧ gem < land := by
   obtain ⟨h1, h2⟩ := verteilung_2025_ganze_megawatt mw
@@ -290,14 +290,14 @@ theorem land_mehr_als_gemeinde (a : Anlage) (mw : Nat) (h : 1 ≤ mw) :
 
 /-! ## Erste Fälligkeit (§ 22e Abs 4) -/
 
-/-- **Allgemein:** Für jeden Fertigstellungsmonat 1 bis 12 liegt die erste Fälligkeit genau drei Monate danach und selbst im Monat 1 bis 12. -/
+/-- **Allgemein (Lesart: Ende des dritten Folgemonats):** Für jeden Fertigstellungsmonat 1 bis 12 liegt die erste Fälligkeit genau drei Monate danach und selbst im Monat 1 bis 12. -/
 theorem erstfaelligkeit_drei_monate (jahr monat : Nat) (h1 : 1 ≤ monat) (h2 : monat ≤ 12) :
     1 ≤ (erstfaelligkeit jahr monat).2 ∧ (erstfaelligkeit jahr monat).2 ≤ 12 ∧
     (erstfaelligkeit jahr monat).1 * 12 + (erstfaelligkeit jahr monat).2 = jahr * 12 + monat + 3 := by
   unfold erstfaelligkeit
   split <;> simp <;> omega
 
-/-- **Allgemein:** Liegt die Fertigstellung später (Monate seit Jahr 0 gezählt), so liegt die erste Fälligkeit nie früher. -/
+/-- **Allgemein (Lesart: Ende des dritten Folgemonats):** Liegt die Fertigstellung später (Monate seit Jahr 0 gezählt), so liegt die erste Fälligkeit nie früher. -/
 theorem erstfaelligkeit_monoton (j m j' m' : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) (h3 : 1 ≤ m') (h4 : m' ≤ 12)
     (h : j * 12 + m ≤ j' * 12 + m') :
     (erstfaelligkeit j m).1 * 12 + (erstfaelligkeit j m).2 ≤ (erstfaelligkeit j' m').1 * 12 + (erstfaelligkeit j' m').2 := by
@@ -305,7 +305,7 @@ theorem erstfaelligkeit_monoton (j m j' m' : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12)
   have b := erstfaelligkeit_drei_monate j' m' h3 h4
   omega
 
-/-- **Allgemein, scharf:** Die erste Fälligkeit fällt genau dann ins Folgejahr, wenn die Fertigstellung im Oktober, November oder Dezember liegt (beide Seiten der Grenze: September noch im selben Jahr, Oktober im nächsten). -/
+/-- **Allgemein, scharf (Lesart: Ende des dritten Folgemonats):** Die erste Fälligkeit fällt genau dann ins Folgejahr, wenn die Fertigstellung im Oktober, November oder Dezember liegt (beide Seiten der Grenze: September noch im selben Jahr, Oktober im nächsten). -/
 theorem erstfaelligkeit_folgejahr_gdw (jahr monat : Nat) (h1 : 1 ≤ monat) (h2 : monat ≤ 12) :
     (erstfaelligkeit jahr monat).1 = jahr + 1 ↔ 10 ≤ monat := by
   unfold erstfaelligkeit
