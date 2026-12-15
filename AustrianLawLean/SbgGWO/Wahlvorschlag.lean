@@ -24,12 +24,11 @@ Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Ge
 
 ## Befunde
 
-* **Die Frist endet 55 Tage vor dem Wahltag (`frist_grenze`, `einbringung_grenzen`):** Am 18. Januar 2027 eingebracht ist der
-  Wahlvorschlag für die Wahl am 14. März 2027 noch rechtzeitig, am 19. Januar nicht mehr; am Tag davor, dem 17. Januar, ist er
-  eindeutig rechtzeitig. Der Fristtag selbst ist offen: die Uhrzeit (13:00 Uhr) ist im Modell nicht erfasst, daher gibt es einen
+* **Die Frist endet 55 Tage vor dem Wahltag (`frist_grenze`, `einbringung_grenzen`):** Am 17. Januar 2027 eingebracht ist der
+  Wahlvorschlag für die Wahl am 14. März 2027 rechtzeitig, am 19. Januar verspätet; am 18. Januar hängt es von der Uhrzeit (13 Uhr) ab, die nicht modelliert ist. Der Fristtag selbst ist offen: die Uhrzeit (13:00 Uhr) ist im Modell nicht erfasst, daher gibt es einen
   eigenen Ausgang `amFristtagUhrzeitOffen`.
 * **Die Unterschriften steigen mit der Einwohnerzahl, aber nie unter zehn (`erforderlich_monoton`, `erforderlich_grenzen`):** Bei
-  1 % von 1 000 Einwohnern sind zehn Unterschriften nötig, bei 1 001 Einwohnern elf (Aufrundung, Lesart 4).
+  1 % von 1 000 Einwohnern sind zehn Unterschriften nötig, bei 1 001 Einwohnern elf (Aufrundung, Annahme (3)).
 * **Ein Mitglied der Gemeindevertretung genügt allein (`unterzeichnet_mitglied`):** Lit a verlangt keine Zahl; lit b zählt nur
   Unterschriften, die nach der Wahlausschreibung geleistet wurden (Tatsache, die der Aufrufer angibt).
 
@@ -46,7 +45,7 @@ abgerundet oder aufgerundet wird; die Aufrundung ist die Lesart, die „wenigste
 
 Die Uhrzeit 13:00 Uhr (Ausgang `amFristtagUhrzeitOffen`), die Form der Wahlvorschläge und die Bezeichnung der Wählergruppe
 (§§ 37 bis 40 und die Anlagen), die Prüfung der Unterschriften (Wählerverzeichnis) und das Verfahren nach dem Ablauf der Frist,
-die Wahlbewerbung des Bürgermeisters (§ 37 Abs 1 Satz 3: nur mit einem Wahlvorschlag für die Gemeindevertretung), die
+die Wahlbewerbung des Bürgermeisters (§ 37 Abs 1 Satz 4: nur mit einem Wahlvorschlag für die Gemeindevertretung), die
 Wahlvorschläge für die Gemeinde Salzburg (§ 1: ausgenommen) und die Unterscheidung der Parteibezeichnungen (§ 38).
 
 Keine Rechtsauskunft. Siehe README.

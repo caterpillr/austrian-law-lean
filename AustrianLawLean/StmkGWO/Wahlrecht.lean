@@ -53,13 +53,16 @@ Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Ge
 Geburtstags, wie in Salzburg (`Datum.vollendetBisAblauf`). (2) Die Angaben zu Staatsangehörigkeit, Hauptwohnsitz, Ausschluss und
 Verurteilung gelten am Stichtag (§ 22 Abs 2, § 41 Abs 1 Satz 2) und sind Tatsachen, nicht voreingestellt. (3) Die Einwohnerzahl
 (§ 3 Abs 3) ist eine Tatsache, die der Aufrufer aus der amtlichen Statistik übernimmt. (4) Die Verurteilung nach § 41 Abs 2 ist
-mit der Salzburger Regel gleich (Monate als ganze Zahlen).
+mit der Salzburger Regel gleich (Monate als ganze Zahlen). (5) Lesart: Wer nach § 23 vom Wahlrecht ausgeschlossen ist, ist auch nicht wählbar.
+Der Wortlaut von § 41 Abs 1 nennt nur die Wählbarkeit („von der Wählbarkeit nicht ausgeschlossen“); das Modell zieht den
+Wahlrechtsausschluss mit heran, ohne ihn im Wortlaut belegen zu können.
 
 ## Nicht modelliert
 
 Die Dauer des Ausschlusses (§ 23 Abs 2; § 41 Abs 3: sechs Monate und Vollstreckung), die Wählerverzeichnisse und der Einsichtszeitraum
-(§§ 24 bis 33), die Wahlbehörden (§ 6), die Wahlausschreibung und die Landeshauptstadt Graz (§ 4: diese ist ausgenommen), die
-Wählbarkeit bei Nachsicht (§ 41 Abs 4), die Wahlsprengel (§ 5), die Briefwahl (§ 2 Z 1) und die Wahlkarte.
+(§§ 24 bis 33), die Wahlbehörden (§ 6), die Wahlausschreibung und die Landeshauptstadt Graz (§ 1 und § 4 Abs 1: diese ist ausgenommen), die
+Wählbarkeit bei Nachsicht (§ 41 Abs 4), die Wahlsprengel (§ 5), die Briefwahl (§ 2 Z 1) und die Wahlkarte. Strafen in Tagen
+sind nicht darstellbar: die Grenzen gelten nur für ganze Monate.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -82,7 +85,7 @@ def staatsbuergerOderEu : Staatsangehoerigkeit → Bool
   | .euMitgliedstaat => true
   | .andere => false
 
-/-- § 3 Abs 2: Zahl der Gemeinderäte nach der Einwohnerzahl (Stufen mit „über“, Lesart 3). -/
+/-- § 3 Abs 2: Zahl der Gemeinderäte nach der Einwohnerzahl (Stufen mit „über“). -/
 def anzahlGemeinderaete (einwohner : Nat) : Nat :=
   if einwohner ≤ 1000 then 9
   else if einwohner ≤ 3000 then 15

@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 # Burgenländische Gemeindewahlordnung 1992: Wahlrecht, Wohnsitz, Ausschluss und Wählbarkeit (§§ 16 bis 19a GWO Bgld)
 
 Fassung: RIS, Fassung vom 15. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0. Gemeindewahlordnung 1992 –
-GWO Bgld, LGBl. Nr. 1992 (Gesetzesnummer `10000304`), Fassung der Datenbank vom 15. Dezember 2026. Dokumentnummern (NOR): § 16
+GWO Bgld, LGBl.Nr. 54/1992, zuletzt geändert durch LGBl.Nr. 92/2021 (Gesetzesnummer `10000304`), Fassung vom 15. Dezember 2026. Dokumentnummern (NOR): § 16
 `LBG40024267`, § 17 `LBG40002783`, § 18 `LBG40027742`, § 19 `LBG40024269`, § 19a `LBG40027743`.
 
 Zitate:
@@ -64,7 +64,7 @@ Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Ge
 ## Annahmen (Lesarten)
 
 (1) „am Wahltag das 16. Lebensjahr vollendet“ (§ 16 Abs 1): Vollendung mit dem Beginn des Geburtstags (`Datum.vollendetAmAnfang`,
-§ 903 Satz 1 ABGB); Lesart, weil das Lebensjahr nach der Rechtsprechung mit dem Ablauf des Vortags des Geburtstags vollendet ist.
+§ 903 Satz 1 ABGB); Lesart: Die Rechtsprechung ist hier geteilt (VwGH 84/03/0354 gegen 95/08/0240, im Dateikopf von `Grundlagen/Lebensalter` vermerkt; im RIS nicht geprüft). Wer die Gegenlesart folgt, sieht die Wahlberechtigung am Tag nach dem Wahltag nicht.
 (2) § 17 Abs 1 (Hauptwohnsitz: „jedenfalls“ begründet) und § 17 Abs 3 (Ausschluss: „jedenfalls dann nicht als begründet“) widersprechen sich nur scheinbar: Abs 3 ist
 der Ausschluss und geht vor (Lesart). (3) § 18 Abs 1 und § 19a Abs 1 geben die Voraussetzungen; die gerichtliche Entscheidung ist eine
 Tatsache. (4) Die Angaben zur EU-Wählerevidenz (§ 16 Abs 1 letzter Satz) und zur Gemeinde-Wählerevidenz sind Tatsachen; die
@@ -74,8 +74,8 @@ Mitgliedstaaten-Erklärung nach § 19 Abs 3 (Wählbarkeit) ist nicht modelliert.
 
 Die Stichtagsregel im Einzelnen (§ 3 Abs 2, Stichtag mindestens zwölf Wochen vor dem Wahltag: `stichtag_zwoelf_wochen` in
 `BgldGWO.Wahlvorschlag`), die Wählerevidenz und die Eintragung (§§ 20 bis 30a), die Wahlbehörden (§§ 4 bis 10), das Wahlverfahren,
-die Dauer des Ausschlusses nach § 18 Abs 2 und § 19a Abs 1 letzter Satz (sechs Monate, Vollstreckung), die Verordnung nach
-§ 19a Abs 2 und die Wirkung einer Nachsicht, die Gemeinderatsgröße (in der Burgenländischen Gemeindeordnung 2003, nicht in dieser
+die Dauer des Ausschlusses nach § 18 Abs 2 und § 19a Abs 1 letzter Satz (sechs Monate, Vollstreckung), die Wirkung der Nachsicht nach
+§ 19a Abs 2 Satz 2 (Widerruf), der Zusatz in § 17 Abs 2 Satz 2 („nur bis auf weiteres“ gewählt; `absichtMittelpunkt` fasst die Absicht ein), die Gemeinderatsgröße (in der Burgenländischen Gemeindeordnung 2003, nicht in dieser
 Datei), die Mandatsverteilung, und die Bürgermeisterwahl nach § 72 ff.
 
 Keine Rechtsauskunft. Siehe README.
@@ -115,7 +115,7 @@ structure Wohnsitzangaben where
   /-- § 17 Abs 2: Absicht, den Ort zum Mittelpunkt der Lebensverhältnisse zu machen. -/
   absichtMittelpunkt : Bool
   /-- § 17 Abs 2: Zahl der zutreffenden Lebensbereiche (von vier). -/
-  lebensbereiche : Nat
+  lebensbereiche : Fin 5
   /-- § 17 Abs 3 Z 1: der Aufenthalt dient nur der Erholung, ist ein Urlaub oder offensichtlich nur vorübergehend. -/
   nurVorübergehend : Bool
   /-- § 17 Abs 3 Z 2: in der Gemeinde nach melderechtlichen Vorschriften gemeldet. -/
@@ -124,13 +124,17 @@ structure Wohnsitzangaben where
 /-- § 17: der Wohnsitz in der Gemeinde ist begründet (Lesart 2: Abs 3 schließt aus). -/
 def wohnsitzBegruendet (w : Wohnsitzangaben) : Bool :=
   !w.nurVorübergehend && w.gemeldet &&
-    (w.hauptwohnsitz || (w.absichtMittelpunkt && decide (2 ≤ w.lebensbereiche)))
+    (w.hauptwohnsitz || (w.absichtMittelpunkt && decide (2 ≤ w.lebensbereiche.val)))
 
 /-- Die Strafe, die § 18 Abs 1 und § 19a Abs 1 betrifft. Monate sind ganze Zahlen. -/
 inductive Verurteilung where
   | keine
-  /-- § 18 Abs 1 (Z 1 bis 4, Delikte, die in der Liste stehen) oder sonst: unbedingte Freiheitsstrafe in Monaten. -/
+  /-- § 18 Abs 1 (Z 1 bis 4, Delikte, die in der Liste stehen) oder sonst; § 19a Abs 1 Z 1: unbedingte Freiheitsstrafe in Monaten. -/
   | unbedingt (listedDelikt : Bool) (monate : Nat)
+  /-- § 19a Abs 1 Z 2: bedingt nachgesehene Freiheitsstrafe in Monaten. -/
+  | bedingt (monate : Nat)
+  /-- § 19a Abs 1 Z 3: Freiheitsstrafe wegen §§ 304 bis 307b StGB, in Monaten. -/
+  | stgb304bis307b (monate : Nat)
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 1: Die Verurteilung macht einen Ausschluss vom Wahlrecht möglich (ein Jahr unbedingt bei den Delikten der Z 1 bis 4,
@@ -138,11 +142,15 @@ inductive Verurteilung where
 def ausschlussMoeglich : Verurteilung → Bool
   | .keine => false
   | .unbedingt listed m => if listed then decide (12 ≤ m) else decide (60 < m)
+  | .bedingt _ => false
+  | .stgb304bis307b _ => false
 
-/-- § 19a Abs 1: Ausschluss von der Wählbarkeit durch eine Verurteilung (Z 1 bis 3, Freiheitsstrafe in Monaten). -/
+/-- § 19a Abs 1 Z 1 bis 3: Ausschluss von der Wählbarkeit durch eine Verurteilung (Freiheitsstrafe in Monaten). -/
 def wahlbarkeitAusVerurteilung : Verurteilung → Bool
   | .keine => false
   | .unbedingt _ m => decide (6 < m)
+  | .bedingt m => decide (12 < m)
+  | .stgb304bis307b m => decide (6 < m)
 
 /-- Angaben über eine Person; alle Felder sind Tatsachen, es gibt keine Voreinstellung. -/
 structure Person where
@@ -205,9 +213,12 @@ theorem ausschluss_grenzen :
     ausschlussMoeglich (.unbedingt false 60) = false ∧ ausschlussMoeglich (.unbedingt false 61) = true := by
   decide
 
-/-- **Satz (Ausschluss von der Wählbarkeit, § 19a Abs 1 Z 1 bis 2):** Sechs Monate unbedingt sind wählbar, sieben nicht. -/
+/-- **Satz (Ausschluss von der Wählbarkeit, § 19a Abs 1 Z 1 bis 3):** Sechs Monate unbedingt sind wählbar, sieben nicht; zwölf
+    Monate bedingt sind wählbar, dreizehn nicht; §§ 304 bis 307b StGB schon ab sieben Monaten. -/
 theorem wahlbarkeit_grenze :
-    wahlbarkeitAusVerurteilung (.unbedingt false 6) = false ∧ wahlbarkeitAusVerurteilung (.unbedingt false 7) = true := by
+    wahlbarkeitAusVerurteilung (.unbedingt false 6) = false ∧ wahlbarkeitAusVerurteilung (.unbedingt false 7) = true ∧
+    wahlbarkeitAusVerurteilung (.bedingt 12) = false ∧ wahlbarkeitAusVerurteilung (.bedingt 13) = true ∧
+    wahlbarkeitAusVerurteilung (.stgb304bis307b 6) = false ∧ wahlbarkeitAusVerurteilung (.stgb304bis307b 7) = true := by
   decide
 
 /-! ## Beispiele (Nicht-Leerheit) -/

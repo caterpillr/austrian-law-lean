@@ -43,7 +43,7 @@ der einzelnen Unterschrift (Wählerevidenz) ist nicht modelliert.
 Die öffentliche Aufforderung zur Vorlage der Wahlvorschläge zehn Wochen vor dem Wahltag (§ 31 Abs 1), der Inhalt des
 Wahlvorschlags (Parteiliste, Kurzbezeichnung, Zustellungsbevollmächtigter, Zustimmung der Bewerber; § 31 Abs 4 bis 5), die
 Prüfung der Unterschriften, die Behandlung nicht fristgerechter oder ungültiger Wahlvorschläge (§ 31 Abs 6 und folgende), die
-Wahlbewerbung um das Bürgermeisteramt, die Stichwahl und die Verlautbarung (§ 3 Abs 4).
+Wahlbewerbung um das Bürgermeisteramt, die Stichwahl (§ 73) und die Verlautbarung durch Anschlag (§ 3 Abs 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
