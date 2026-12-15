@@ -4,8 +4,8 @@ import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 # Allaussagen zu den Nächtigungsabgaben der Länder (Ergänzung zu `TourismusAbg/Naechtigungsabgabe.lean`)
 
 Fassung: wie `TourismusAbg/Naechtigungsabgabe.lean` (RIS, Landesrecht, Fassungen vom 7. Dezember 2026 und die schon kundgemachten Fassungen ab 2027; die Dokumentnummern
-`LTI40051516`, `LTI40051515`, `LKT40021098`, `LKT40021099`, `LSB40028520`, `LSB40028747`, `LWI40017989`, `LWI40017990`, `LVB40033106` und die übrigen stehen dort). Dieses Modul fügt **nur Sätze** hinzu
-und ändert keine Definition. `Naechtigungsabgabe.lean` prüft einzelne Fassungen, Beträge und Geburtsdaten (`decide`); hier stehen Aussagen **für alle Fassungen,
+`LTI40051516`, `LTI40051515`, `LKT40021098`, `LKT40021099`, `LSB40028520`, `LSB40028747`, `LWI40017989`, `LWI40017990`, `LVB40033106` und die übrigen stehen dort). Dieses Modul fügt **Sätze** und eine Hilfsdefinition (`schritt`, die Rechenschritt von `summe` benennt) hinzu
+und ändert keine Definition des Basismoduls. `Naechtigungsabgabe.lean` prüft einzelne Fassungen, Beträge und Geburtsdaten (`decide`); hier stehen Aussagen **für alle Fassungen,
 Beträge, Entgelte, Quadratmeter, Nächte, Gästegruppen und Daten**. Keine neue Norm, keine neue Dokumentnummer; die Wortlaute und das Ergebnis der Rechtsprechungsabfrage
 stehen im Kopf von `Naechtigungsabgabe.lean`.
 
@@ -21,7 +21,7 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
 
 * **Altersgrenzen:** je höher die Grenze, desto weiter die Befreiung (`unterVollendetem_mono`, `bisEnde_mono`); die Kalenderjahr-Grenze gilt genau bis zum Jahr
   Geburtsjahr plus `n` (`bisEnde_gdw`) und ist innerhalb eines Jahres konstant (`bisEnde_jahresfest`); sie ist nie strenger als die Lesart „noch nicht vollendet“ bei
-  gleicher Zahl (`kalenderjahr_nie_strenger`, die Umkehrung gilt nicht: `kalenderjahr_strenger_beispiel`); „noch nicht vollendet“ heißt nach `Datum.vollendetAmAnfang`
+  gleicher Zahl (`kalenderjahr_nie_strenger`, die Umkehrung gilt nicht: `noch_nicht_vollendet_strenger_beispiel`); „noch nicht vollendet“ heißt nach `Datum.vollendetAmAnfang`
   (§ 903 Satz 1 ABGB): am Geburtstag ist die Befreiung vorbei (`unterVollendetem_gdw`). Im Ländervergleich folgt: Vorarlberg ⊆ Niederösterreich ⊆ Burgenland, Niederösterreich ⊆ Tirol ⊆ Kärnten ⊆ Burgenland
   (`vorarlberg_befreit_dann_noe`, `noe_befreit_dann_burgenland`, `noe_befreit_dann_tirol`, `tirol_befreit_dann_kaernten`, `kaernten_befreit_dann_burgenland`; Befund der Tabelle `abgabe`
   unter der Lesart des Moduls `Naechtigungsabgabe`, keine Aussage der Gesetze).
@@ -34,7 +34,7 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
   (`wienOrtstaxe_teilen`, Rundung ohne Wortlaut: Lesart).
 * **Befreiungsgründe:** Hauptwohnsitz geht vor (`hauptwohnsitz_geht_vor`), ein Grund außerhalb der Liste des Landes ist wirkungslos (`grund_ausserhalb_der_liste_wirkungslos`), einer aus der Liste befreit
   (`grund_aus_der_liste_befreit`); Wehr- und Zivildienst steht nur in zwei Ländern (`wehrdienst_nur_noe_ooe`).
-* **Summe:** Die Abgabe einer Gruppe ist linear in den Nächten (`summe_linear_in_naechten`) und wächst nie mit mehr Nächten (`summe_monoton_in_naechten`).
+* **Summe:** Die Abgabe einer Gruppe ist linear in den Nächten (`summe_linear_in_naechten`) und sinkt nie mit mehr Nächten (`summe_monoton_in_naechten`); `summe` rechnet alle Nächte mit einer Fassung und einem Tag, ohne Höchstdauer des Aufenthalts (Lesart des Basismoduls).
 * **Kärntner Pauschale:** die vier Stufen mit scharfen Grenzen (`kaerntenPauschale_stufen`); Steiermark: geltender Pauschbetrag nie unter dem Gesetz (`stmkPauschale_geltend_nie_unter_gesetz`).
 
 ## Nicht bewiesen und Lesarten
@@ -42,7 +42,11 @@ Wortlaut, auf den sich die Sätze beziehen (aus dem Kopf von `Naechtigungsabgabe
 * Die Befunde zu Fassungen und Ländervergleich gelten für die **Tabelle des Moduls** (gelesene Bestimmungen, Stand 7. Dezember 2026), nicht für alle Landesgesetze oder künftige Fassungen.
 * Die Altersgrenzen ‚bis zum vollendeten N. Lebensjahr‘ sind eine **Lesart** (siehe `## Spannungen` in `Naechtigungsabgabe.lean`); die Sätze zu ihrem Verhältnis zur Kalenderjahr-Grenze und
   zum Geburtstag folgen aus dieser Lesart und aus der Rechenregel des Moduls `Lebensalter`, nicht aus einer Entscheidung.
-* Die Rundung der Wiener Ortstaxe (Abrundung auf ganze Cent) ist eine **Lesart** (kein Rundungsschritt im Wortlaut); die Teilungs-Schranke gilt für diese Lesart.
+* Die Rundung der Wiener Ortstaxe (Abrundung auf ganze Cent) ist eine **Lesart** (kein Rundungsschritt im Wortlaut); `wienOrtstaxe_erhoehung`, `wienOrtstaxe_hoechstens_entgelt` und `wienOrtstaxe_teilen` gelten für diese Lesart. Entgelt meint die Bemessungsgrundlage nach § 12 (ohne Umsatzsteuer und Frühstück), in ganzen Cent.
+* Die Untergrenze 2,60 Euro im Tiroler Rahmen (`tirol_rahmen`) ist eine Lesart (§ 6 Abs 2 nennt nur das Höchstmaß fünf Euro für die Verordnung); Staffelungen nach Jahreszeit oder Gebiet sind nicht modelliert. Der Vorarlberger Höchstbetrag 3,80 Euro ist der Ausgangswert 2015, der sich nach dem Lebenshaltungskostenindex ändert (Verlautbarung nicht gefunden).
+* Die Salzburger Rahmen rechnen mit den Höchstbeträgen im Gesetz (Fassung ab 1. 10. 2024, Mobilitätsbeitrag ab 1. 5. 2025); das Verhältnis zur Verordnung LGBl. Nr. 83/2023 (1,95 und 2,65 Euro) ist ungeklärt (siehe `## Spannungen` in `Naechtigungsabgabe.lean`). Nach jener Lesart wären die Untergrenzen niedriger.
+* `summe_linear_in_naechten` folgt aus der Rechenweise von `summe` (ein Tag, eine Fassung für alle Nächte), nicht allein aus „je Nächtigung“. `unterVollendetem_gdw` folgt der Regel des Moduls `Lebensalter` (§ 903 Satz 1 ABGB); die dort vermerkte Gegenmeinung (Ablaufregel) gäbe am Geburtstag ein anderes Ergebnis.
+* **Definitionssätze (ausgewiesen):** `fester_ohne_verordnung`, `hoechstsatz_braucht_festsetzung`, `hauptwohnsitz_geht_vor`, `grund_ausserhalb_der_liste_wirkungslos`, `grund_aus_der_liste_befreit`, `wehrdienst_nur_noe_ooe`, `kaerntenPauschale_stufen` und `stmkPauschale_geltend_nie_unter_gesetz` entfalten im Kern die Definitionen; sie sind Absicherung der Tabelle, keine Aussagen über das Gesetz.
 * Die Befreiungsgründe werden behauptet, nicht geprüft; die Sätze sagen nur, wie die Tabelle sie behandelt.
 * Nicht gezeigt: dass die Verordnungs- und Gemeindesätze (Eingaben) den Höchstsätzen genügen (sie sind Parameter), die Verordnungen der Landesregierung, die Fälligkeit und Haftung.
 
@@ -54,7 +58,7 @@ modellierte Fragen). Kein Satz dieses Moduls ist ein Rechtsprechungssatz.
 ## Befunde
 
 * **Die Kalenderjahr-Lesart (Tirol, Oberösterreich, Kärnten) befreit nie weniger Gäste als die Lesart „noch nicht vollendet“ bei gleicher Zahl** (`kalenderjahr_nie_strenger`); der Unterschied
-  besteht für Gäste, die ihr `n`-tes Lebensjahr im Laufe des Jahres der Nächtigung vollenden (`kalenderjahr_strenger_beispiel`). Für zwei Länder mit derselben Zahl 15 (Niederösterreich und Tirol) folgt: wer in Niederösterreich befreit ist,
+  besteht für Gäste, die ihr `n`-tes Lebensjahr im Laufe des Jahres der Nächtigung vollenden (`noch_nicht_vollendet_strenger_beispiel`). Für zwei Länder mit derselben Zahl 15 (Niederösterreich und Tirol) folgt: wer in Niederösterreich befreit ist,
   ist es in Tirol auch (`noe_befreit_dann_tirol`, in der Lesart des Moduls `Naechtigungsabgabe`).
 * **Die Wiener Ortstaxe steigt am 1. 7. 2027 um `e * 3 / 100` Cent oder einen Cent mehr** (`wienOrtstaxe_erhoehung`), bei 300 Euro Entgelt um 9 Euro.
 * **Die Salzburger Untergrenze der Gemeindesätze steigt mit dem Höchstbetrag am 1. 10. 2026 von 60 auf 70 Cent** (Ortsklasse C) bzw. von 80 auf 100 Cent (Ortsklassen B und A, `salzburg_rahmen_c`, `salzburg_rahmen_ab`); der Mobilitätsbeitrag
@@ -98,7 +102,7 @@ theorem bisEnde_jahresfest (n : Nat) (geb t1 t2 : Datum) (h : t1.jahr = t2.jahr)
     altersBefreit (.bisEndeKalenderjahr n) geb t1 = altersBefreit (.bisEndeKalenderjahr n) geb t2 := by
   simp [altersBefreit, h]
 
-/-- Die Kalenderjahr-Lesart ist nie strenger als die Lesart ‚noch nicht vollendet‘ bei gleicher Zahl `n`: Wer das `n`-te Lebensjahr noch nicht vollendet hat, ist auch ‚bis zum Ende des Kalenderjahres der Vollendung‘ befreit (für alle Geburtsdaten und Tage). Die Umkehrung gilt nicht (`kalenderjahr_strenger_beispiel`). -/
+/-- Die Kalenderjahr-Lesart ist nie strenger als die Lesart ‚noch nicht vollendet‘ bei gleicher Zahl `n`: Wer das `n`-te Lebensjahr noch nicht vollendet hat, ist auch ‚bis zum Ende des Kalenderjahres der Vollendung‘ befreit (für alle Geburtsdaten und Tage). Die Umkehrung gilt nicht (`noch_nicht_vollendet_strenger_beispiel`). -/
 theorem kalenderjahr_nie_strenger (n : Nat) (geb tag : Datum)
     (hb : altersBefreit (.unterVollendetem n) geb tag = true) :
     altersBefreit (.bisEndeKalenderjahr n) geb tag = true := by
@@ -146,13 +150,13 @@ theorem satz_bleibt (l : Land) (k : Kategorie) {m n : Nat} (h : m ≤ n) (s : Sa
 
 /-! ## Rahmen der Sätze -/
 
-/-- Wo das Gesetz den Betrag festlegt (Art `fester`) und keine Verordnung einen anderen Satz setzt (`eingabe = none`), ist die Abgabe genau der Betrag nach der gewählten Quelle samt Zusatzbeitrag (für alle Länder, Fassungen und Kategorien). -/
+/-- Wo das Gesetz den Betrag festlegt (Art `fester`) und keine Verordnung einen anderen Satz setzt (`eingabe = none`), ist die Abgabe genau der Betrag nach der gewählten Quelle samt Zusatzbeitrag (für alle Länder, Fassungen und Kategorien, bei vorhandenem Wert der Quelle). (Definitionssatz, ausgewiesen.) -/
 theorem fester_ohne_verordnung (l : Land) (m : Monat) (k : Kategorie) (q : Quelle) (s : Satz) (b : Nat)
     (hs : satz l m k = some s) (ha : s.art = .fester) (hq : s.massgeblich q = some b) :
     betragOhneBefreiung l m k q none = .betrag b s.zusatz := by
   simp [betragOhneBefreiung, hs, hq, ha]
 
-/-- Wo das Gesetz nur einen Höchstbetrag nennt (Salzburg, Vorarlberg), ergibt das Modell ohne Festsetzung der Gemeinde oder des Verbands nie einen Betrag, sondern `satzUnzulaessig` (ehrlicher Ausgang statt eines erfundenen Satzes). -/
+/-- Wo das Gesetz nur einen Höchstbetrag nennt (Salzburg, Vorarlberg), ergibt das Modell ohne Festsetzung der Gemeinde oder des Verbands nie einen Betrag, sondern `satzUnzulaessig` (ehrlicher Ausgang statt eines erfundenen Satzes). (Definitionssatz, ausgewiesen.) -/
 theorem hoechstsatz_braucht_festsetzung (l : Land) (m : Monat) (k : Kategorie) (q : Quelle) (s : Satz) (b : Nat)
     (hs : satz l m k = some s) (ha : s.art = .hoechstsatz) (hq : s.massgeblich q = some b) :
     betragOhneBefreiung l m k q none = .satzUnzulaessig := by
@@ -233,20 +237,20 @@ theorem wienOrtstaxe_teilen (m : Monat) (a b : Nat) :
 
 /-! ## Befreiungsgründe -/
 
-/-- Wo das Land den Hauptwohnsitz befreit, ist ein Gast mit Hauptwohnsitz in der Gemeinde immer befreit, vor Alter, Grund und Satz (für alle Fassungen, Sätze und Tage). -/
+/-- Wo das Land den Hauptwohnsitz befreit, ist ein Gast mit Hauptwohnsitz in der Gemeinde immer befreit, vor Alter, Grund und Satz (für alle Fassungen, Sätze und Tage). (Definitionssatz, ausgewiesen.) -/
 theorem hauptwohnsitz_geht_vor (l : Land) (m : Monat) (k : Kategorie) (q : Quelle) (e : Option Nat) (tag : Datum) (g : Gast)
     (hw : (abgabe l).hauptwohnsitzBefreit = true) (hg : g.hauptwohnsitzInGemeinde = true) :
     jeNachtPerson l m k q e tag g = .befreit .hauptwohnsitz := by
   simp [jeNachtPerson, hw, hg]
 
-/-- Ein behaupteter Befreiungsgrund, den das Land nicht nennt, ändert nichts: Das Ergebnis ist dasselbe wie ohne Grund (für alle Länder und Gründe außerhalb der Liste des Landes). -/
+/-- Ein behaupteter Befreiungsgrund, den das Land nicht nennt, ändert nichts: Das Ergebnis ist dasselbe wie ohne Grund (für alle Länder und Gründe außerhalb der Liste des Landes). (Definitionssatz, ausgewiesen.) -/
 theorem grund_ausserhalb_der_liste_wirkungslos (l : Land) (m : Monat) (k : Kategorie) (q : Quelle) (e : Option Nat) (tag : Datum)
     (geb : Datum) (hw : Bool) (gr : Grund) (h : (abgabe l).gruende.contains gr = false) :
     jeNachtPerson l m k q e tag ⟨geb, hw, some gr⟩ = jeNachtPerson l m k q e tag ⟨geb, hw, none⟩ := by
   have hm : gr ∉ (abgabe l).gruende := by simpa using h
   simp [jeNachtPerson, hm]
 
-/-- Ein Grund aus der Liste des Landes befreit einen nach Alter nicht befreiten Gast ohne Hauptwohnsitzbefreiung (der Grund wird nicht geprüft, sondern behauptet, siehe Annahme 4 des Moduls `Naechtigungsabgabe`). -/
+/-- Ein Grund aus der Liste des Landes befreit einen nach Alter nicht befreiten Gast ohne Hauptwohnsitzbefreiung (der Grund wird nicht geprüft, sondern behauptet, siehe Annahme 4 des Moduls `Naechtigungsabgabe`). (Definitionssatz, ausgewiesen.) -/
 theorem grund_aus_der_liste_befreit (l : Land) (m : Monat) (k : Kategorie) (q : Quelle) (e : Option Nat) (tag : Datum)
     (geb : Datum) (gr : Grund) (h : (abgabe l).gruende.contains gr = true)
     (hA : altersBefreit (abgabe l).altersgrenze geb tag = false) :
@@ -254,21 +258,21 @@ theorem grund_aus_der_liste_befreit (l : Land) (m : Monat) (k : Kategorie) (q : 
   have hm : gr ∈ (abgabe l).gruende := by simpa using h
   simp [jeNachtPerson, hm, hA]
 
-/-- Wehr- und Zivildienst steht nur in Niederösterreich und Oberösterreich in der Liste der Befreiungsgründe (Tabelle der gelesenen Bestimmungen, keine Aussage über andere Länder). -/
+/-- Wehr- und Zivildienst steht nur in Niederösterreich und Oberösterreich in der Liste der Befreiungsgründe (Tabelle der gelesenen Bestimmungen, keine Aussage über andere Länder). (Definitionssatz, ausgewiesen.) -/
 theorem wehrdienst_nur_noe_ooe (l : Land) :
     (abgabe l).gruende.contains .wehrZivildienst = true ↔ (l = .niederoesterreich ∨ l = .oberoesterreich) := by
   cases l <;> decide
 
 /-! ## Pauschale -/
 
-/-- § 4 Abs 2 K-AAG: Die vier Pauschalbeträge gelten genau für bis zu 30, bis zu 60, bis zu 90 und mehr als 90 Quadratmeter (beide Seiten jeder Grenze, für jede Fläche). -/
+/-- § 4 Abs 2 K-AAG: Die vier Pauschalbeträge gelten genau für bis zu 30, bis zu 60, bis zu 90 und mehr als 90 Quadratmeter (beide Seiten jeder Grenze, für jede Fläche). (Definitionssatz, ausgewiesen.) -/
 theorem kaerntenPauschale_stufen (qm : Nat) :
     (kaerntenPauschale qm = 27000 ↔ qm ≤ 30) ∧ (kaerntenPauschale qm = 54000 ↔ 30 < qm ∧ qm ≤ 60) ∧
     (kaerntenPauschale qm = 81000 ↔ 60 < qm ∧ qm ≤ 90) ∧ (kaerntenPauschale qm = 108000 ↔ 90 < qm) := by
   unfold kaerntenPauschale
   by_cases h1 : qm ≤ 30 <;> by_cases h2 : qm ≤ 60 <;> by_cases h3 : qm ≤ 90 <;> simp [h1, h2, h3] <;> omega
 
-/-- Der geltende Pauschbetrag der Steiermark ist zu jeder Fassung bekannt und nie niedriger als der Betrag im Gesetz. -/
+/-- Der geltende Pauschbetrag der Steiermark ist zu jeder Fassung bekannt und nie niedriger als der Betrag im Gesetz. (Definitionssatz, ausgewiesen.) -/
 theorem stmkPauschale_geltend_nie_unter_gesetz (m : Monat) : ∃ g, (stmkPauschale m).2 = some g ∧ (stmkPauschale m).1 ≤ g := by
   unfold stmkPauschale
   by_cases h : m < 202701 <;> simp [h]
@@ -412,7 +416,7 @@ theorem bisEnde_beispiel :
   decide
 
 /-- Die Umkehrung von `kalenderjahr_nie_strenger` gilt nicht: Geboren 1. 1. 2011 ist man am 31. 12. 2026 genau 15 Jahre alt (nach der Lesart ‚noch nicht 15‘ nicht befreit), aber im Kalenderjahr 2026 der Vollendung des 15. Lebensjahres noch befreit (Tirol, Oberösterreich). -/
-theorem kalenderjahr_strenger_beispiel :
+theorem noch_nicht_vollendet_strenger_beispiel :
     altersBefreit (.unterVollendetem 15) ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = false ∧
     altersBefreit (.bisEndeKalenderjahr 15) ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = true := by
   decide
@@ -456,6 +460,7 @@ theorem tirol_rahmen_beispiel :
 
 /-- Beispiel zu `vorarlberg_rahmen`: 380 Cent zulässig, 381 nicht. -/
 theorem vorarlberg_rahmen_beispiel :
+    betragOhneBefreiung .vorarlberg 202702 .beherbergung .gesetz (some 0) = .betrag 0 0 ∧
     betragOhneBefreiung .vorarlberg 202702 .beherbergung .gesetz (some 380) = .betrag 380 0 ∧
     betragOhneBefreiung .vorarlberg 202702 .beherbergung .gesetz (some 381) = .satzUnzulaessig := by
   simp only [vorarlberg_rahmen]; decide
@@ -466,7 +471,10 @@ theorem salzburg_rahmen_beispiel :
     betragOhneBefreiung .salzburg 202610 .beherbergung .gesetz (some 65) = .satzUnzulaessig ∧
     betragOhneBefreiung .salzburg 202609 .hoehereOrtsklasse .gesetz (some 80) = .betrag 80 50 ∧
     betragOhneBefreiung .salzburg 202610 .hoehereOrtsklasse .gesetz (some 99) = .satzUnzulaessig ∧
-    betragOhneBefreiung .salzburg 202610 .hoehereOrtsklasse .gesetz (some 500) = .betrag 500 50 := by
+    betragOhneBefreiung .salzburg 202610 .hoehereOrtsklasse .gesetz (some 500) = .betrag 500 50 ∧
+    betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 300) = .betrag 300 50 ∧
+    betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 301) = .satzUnzulaessig ∧
+    betragOhneBefreiung .salzburg 202705 .beherbergung .gesetz (some 70) = .betrag 70 110 := by
   simp only [salzburg_rahmen_c, salzburg_rahmen_ab]; decide
 
 /-- Beispiel zu `wien_nie_betrag_je_nacht`: Ein achtjähriges Kind in Wien im Februar 2027 ist weder befreit noch hat es einen Satz je Nacht. -/
@@ -487,7 +495,8 @@ theorem wien_erhoehung_enden :
 /-- Beispiel zu `wienOrtstaxe_teilen`, beide Enden: Zweimal 20 Cent ergeben bei 5 vH ohne Verlust 2 Cent wie 40 Cent zusammen; 19 und 1 Cent ergeben 0, zusammen 20 Cent aber 1 Cent. -/
 theorem wien_teilen_enden :
     wienOrtstaxe 202702 20 + wienOrtstaxe 202702 20 = wienOrtstaxe 202702 (20 + 20) ∧
-    wienOrtstaxe 202702 19 + wienOrtstaxe 202702 1 + 1 = wienOrtstaxe 202702 (19 + 1) := by
+    wienOrtstaxe 202702 19 + wienOrtstaxe 202702 1 + 1 = wienOrtstaxe 202702 (19 + 1) ∧
+    wienOrtstaxe 202708 13 + wienOrtstaxe 202708 12 + 1 = wienOrtstaxe 202708 (13 + 12) := by
   decide
 
 /-- Beispiel zu `hauptwohnsitz_geht_vor`: Ein Gast mit Hauptwohnsitz in der Gemeinde in Niederösterreich ist befreit; im Burgenland (Hauptwohnsitz nicht befreit) zahlt er. -/

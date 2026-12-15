@@ -76,7 +76,7 @@ theorem frage_silvester_tirol_noe :
 open TourismusAbg.Naechtigungsabgabe in
 /-- **Frage:** Darf eine Salzburger Gemeinde ohne Tourismusverband im Jänner 2027 eine allgemeine Nächtigungsabgabe von 0,60 Euro je Nacht festsetzen?
     **Antwort:** Nein: Der Höchstbetrag beträgt ab 1. Oktober 2026 3,50 Euro, und „20 % des in Betracht kommenden Höchstbetrages dürfen nicht unterschritten werden“, also mindestens 0,70 Euro. Bis 30. September 2026 waren 0,60 Euro zulässig (Untergrenze 20 % von 3,00 Euro).
-    Dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (ab 1. Mai 2027 1,10 Euro). -/
+    Das gilt nach dem Höchstbetrag im Gesetz; wie sich dazu die Verordnung LGBl. Nr. 83/2023 (1,95 Euro) verhält, ist ungeklärt (nach ihr wären 0,60 Euro erlaubt). Dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (ab 1. Mai 2027 1,10 Euro). -/
 theorem frage_salzburg_untergrenze :
     betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 60) = .satzUnzulaessig ∧
     betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 70) = .betrag 70 50 ∧
