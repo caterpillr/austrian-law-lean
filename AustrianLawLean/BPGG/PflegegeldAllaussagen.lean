@@ -27,7 +27,7 @@ Extremitäten mit funktioneller Umsetzung möglich sind oder 2. ein gleichzuacht
   (`stufe_monoton_alles`; verallgemeinert `Pflegegeld.stufe_monoton`, das die Merkmale festhält).
 * **Geld folgt der Stufe:** Bei Beträgen, die nicht fallen (`Staffel`), zahlt eine höhere Stufe nie weniger (`betrag_mono_stufe`), bei der Treppe aus
   `Anpassung` (mindestens 10 Cent Abstand) jede höhere Stufe echt mehr (`betrag_streng_mono_stufe`). Daraus folgt für jede Anpassung, die die Treppe erhält: mehr Pflegebedarf
-  und mehr Merkmale bringen nie weniger Pflegegeld (`pflegegeld_monoton`). Die Beträge 2026 sind eine Treppe (`pflegegeld_2026_monoton`).
+  und mehr Merkmale bringen nie weniger Pflegegeld (`pflegegeld_monoton`). Die Beträge 2026 fallen nie (`pflegegeld_2026_monoton`); dass sie sogar mit mindestens 10 Cent Abstand steigen, ist `Anpassung.treppe_grundbetraege`, angewandt im Beispiel nach `betrag_streng_mono_stufe`.
 
 ## Rechtsprechung
 
@@ -39,11 +39,11 @@ Keine eigene. Die Sätze sind Aussagen über das Modell (Rechnung in Minuten und
 * **Die Grenze „mehr als“ ist für jeden Minutenwert scharf** (`stufe_s1_gdw` bis `stufe_s3_gdw`): 3900 Minuten (65 Stunden) sind noch keine Stufe, 3901 Stufe 1, bis
   einschließlich 5700 Minuten Stufe 1, und so weiter; jeder Minutenwert liegt in genau einem Bereich. Annahme: Der Pflegebedarf ist als ganze Minuten je Monat
   gegeben (Annahme von `BPGG/Pflegegeld.lean`); Bruchteile von Minuten kennt das Modell nicht.
-* **Über 180 Stunden entscheidet nur das Merkmal:** Mit Bewegungsunfähigkeit ist es immer Stufe 7, auch bei gleichzeitig unkoordinierbarer Betreuung (`stufe_s7_gdw`). Die Rangfolge
+* **Bei voraussichtlich sechsmonatigem Bedarf über 180 Stunden entscheidet nur das Merkmal:** Mit Bewegungsunfähigkeit ist es dann immer Stufe 7, auch bei gleichzeitig unkoordinierbarer Betreuung (`stufe_s7_gdw`); ohne den sechsmonatigen Bedarf gibt es nie eine Stufe (`keine_stufe_gdw`). Die Rangfolge
   7 vor 6 vor 5 vor 4 ist eine Eigenschaft der Modelldefinition `ueber180`; das Gesetz nennt für jede Stufe ihre Voraussetzungen (Wortlaut oben) und regelt den Fall, dass
   die Merkmale mehrerer Stufen zugleich zutreffen, nicht ausdrücklich. Die Lesart, dass die höchste Stufe gilt, deren Voraussetzungen vorliegen, liegt dem Modell zugrunde.
 * **Wer bis 180 Stunden braucht, hat nie mehr als Stufe 4** (`stufe_ab_5_nur_ueber_180`), gleich welche Merkmale vorliegen. Das folgt aus dem Wortlaut „mehr als 180 Stunden“ in allen drei Stufen 5 bis 7.
-* **Mehr Pflegegeld nur durch mehr Stufe, nie umgekehrt** (`pflegegeld_monoton`): Das gilt für beliebige Betragstabellen mit nicht fallenden Beträgen. Dass die Beträge der Jahre
+* **Mehr Bedarf und mehr Merkmale bringen nie weniger Pflegegeld** (`pflegegeld_monoton`): Das gilt für beliebige Betragstabellen mit nicht fallenden Beträgen; „nicht weniger“, nicht „mehr“, denn bei gleichen Beträgen zweier Stufen bleibt das Geld gleich. Streng mehr gibt es bei der Treppe (`betrag_streng_mono_stufe`). Dass die Beträge der Jahre
   tatsächlich so gestaffelt sind, ist eine Tatsache der Verordnungen (hier 2026, `pflegegeld_2026_monoton`), im Gesetzestext § 5 Abs 1 aber nicht als Regel formuliert.
 
 ## Nicht modelliert
@@ -366,11 +366,24 @@ theorem pflegegeld_monoton {b : Betraege} (hb : Staffel b) (p q : Pflegebedarf)
 /-- Die Beträge 2026 sind eine Staffel; also gilt `pflegegeld_monoton` für das Jahr 2026. -/
 theorem pflegegeld_2026_monoton : Staffel betraege2026 := treppe_staffel treppe_grundbetraege.2
 
-/-- Beispiel zu `pflegegeld_monoton` mit den Beträgen 2026: Wer mehr als 160 Stunden braucht (Stufe 4, 888,50 Euro), bekommt nicht weniger als wer 130 Stunden braucht (Stufe 3, 592,60 Euro);
+/-- Beispiele zu `betrag_mono_stufe` und `betrag_streng_mono_stufe` (Beträge 2026, die eine Treppe sind): Ohne Stufe 0 Cent; Stufe 3 zahlt weniger als Stufe 4. Zu `stufe_s4_gdw` (zweiter Zweig) und `stufe_s6_gdw`
+    (Alternative Z 1): über 180 Stunden ohne Merkmal Stufe 4, mit unkoordinierbarer Betreuung Stufe 6. -/
+example : betrag betraege2026 .keine = 0 ∧ betrag betraege2026 .keine ≤ betrag betraege2026 .s1 ∧
+    betrag betraege2026 .s3 < betrag betraege2026 .s4 ∧
+    stufe { minutenMonat := 10801 } = .s4 ∧ stufe { minutenMonat := 10801, unkoordinierbar := true } = .s6 := by
+  decide
+
+/-- Die strenge Aussage `betrag_streng_mono_stufe` für 2026, aus der Treppe der Beträge (`Anpassung.treppe_grundbetraege`). -/
+example : betrag betraege2026 .s2 < betrag betraege2026 .s7 :=
+  betrag_streng_mono_stufe treppe_grundbetraege.2 .s2 .s7 (by decide)
+
+/-- Beispiel zu `pflegegeld_monoton` mit den Beträgen 2026, auch im Jahr (`jahresbetrag`): Wer mehr als 160 Stunden braucht (Stufe 4, 888,50 Euro), bekommt nicht weniger als wer 130 Stunden braucht (Stufe 3, 592,60 Euro);
     mit Bewegungsunfähigkeit über 180 Stunden (Stufe 7) sind es 2 214,80 Euro. -/
 example : betrag betraege2026 (stufe { minutenMonat := stunden 130 }) = 59260 ∧
     betrag betraege2026 (stufe { minutenMonat := stunden 170 }) = 88850 ∧
-    betrag betraege2026 (stufe { minutenMonat := stunden 190, bewegungsunfaehig := true }) = 221480 := by
+    betrag betraege2026 (stufe { minutenMonat := stunden 190, bewegungsunfaehig := true }) = 221480 ∧
+    jahresbetrag betraege2026 (stufe { minutenMonat := stunden 130 }) ≤
+      jahresbetrag betraege2026 (stufe { minutenMonat := stunden 170 }) := by
   decide
 
 end AustrianLawLean.BPGG.PflegegeldAllaussagen

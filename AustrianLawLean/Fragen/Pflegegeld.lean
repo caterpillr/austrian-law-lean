@@ -103,7 +103,7 @@ theorem frage_genau_180_stunden :
 
 open BPGG.Pflegegeld BPGG.PflegegeldAllaussagen in
 /-- **Frage:** Meine Mutter hat 2026 Stufe 3 (130 Stunden Pflegebedarf). Verschlechtert sich ihr Zustand auf 170 Stunden: Bekommt sie dann sicher nicht weniger Pflegegeld als jetzt?
-    **Antwort:** Ja. Mehr Pflegebedarf senkt die Stufe nie (`stufe_monoton_alles`), und die Beträge 2026 steigen mit der Stufe (`pflegegeld_2026_monoton`); hier von 592,60 Euro (Stufe 3) auf 888,50 Euro
+    **Antwort:** Ja. Mehr Pflegebedarf senkt die Stufe nie (`stufe_monoton_alles`), und die Beträge 2026 fallen von Stufe zu Stufe nie (`pflegegeld_2026_monoton`); hier von 592,60 Euro (Stufe 3) auf 888,50 Euro
     (Stufe 4) im Monat. Annahmen: Der Anspruch bleibt dem Grunde nach bestehen (voraussichtlich sechs Monate Bedarf); über die Anrechnung anderer Leistungen (§ 7 BPGG) sagt das nichts. -/
 theorem frage_mehr_bedarf_nicht_weniger_geld :
     betrag betraege2026 (stufe { minutenMonat := stunden 130 }) = 59260 ∧
