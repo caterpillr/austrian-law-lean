@@ -15,18 +15,17 @@ Krankenversicherung nach dem Allgemeinen Sozialversicherungsgesetz, BGBl. Nr. 18
 
 ## Befunde
 
-* **Mehr Entgelt, nie weniger Beitrag (`beitrag_monoton`, `beitrag_bemessung_monoton`):** Für jedes Land und jede Höchstbeitragsgrundlage steigt der
+* **Mehr Entgelt, nie weniger Beitrag (`beitrag_monoton`, `beitrag_bemessung_monoton`):** Für jedes Land und jede Höchstbeitragsgrundlage sinkt der
   Beitrag nicht, wenn das laufende Entgelt steigt. Wie jede Abrundung ist das nur schwach monoton: Eine Steigerung um einen Cent ändert den
   Beitrag meist nicht.
-* **Über der Höchstbeitragsgrundlage kein Mehrbeitrag (`beitrag_ueber_deckel_gleich`):** Wer mehr als 30 mal die tägliche Höchstbeitragsgrundlage
+* **Über der Höchstbeitragsgrundlage kein Mehrbeitrag (`beitrag_ueber_deckel_gleich`):** Wer 30 mal die tägliche Höchstbeitragsgrundlage oder mehr
   verdient, zahlt im Monat denselben Beitrag wie auf der Höchstbeitragsgrundlage; der Höchstbeitrag ist `hoechstbeitrag`.
 * **Rundung (`beitrag_abrundung`):** Der Beitrag ist nie mehr als der genaue Satz und um weniger als einen Cent kleiner. **Annahme des Modells**
   (Rundung ist im Normtext nicht geregelt, siehe Hauptmodul).
 * **Wiener Mehrbelastung (`wien_mindestens_andere`, `wien_gleich_gdw`, `wien_mehrbelastung_hoechstens`):** Wien zahlt in keinem Fall weniger
   als ein anderes Land. Beide Beträge sind gleich genau dann, wenn die Bemessungsgrundlage unter 134 Cent liegt (beide 0) oder zwischen 200 und 266 Cent
-  (beide 1 Cent); ab 267 Cent zahlt Wien immer mehr (`wien_ab_267_mehr`), dazwischen (134 bis 199 Cent) 1 Cent gegen 0. Die Mehrbelastung ist höchstens ein Viertel Prozent der Bemessungsgrundlage, aufgerundet auf den Cent (genau: höchstens
-  `bgl / 400 + 1`).
-* **Dienstverhältnisse nebeneinander (`bemessung_zwei_dienstverhaeltnisse`, `bemessung_zwei_gleich`):** Weil der Deckel je Dienstverhältnis
+  (beide 1 Cent); ab 267 Cent zahlt Wien immer mehr (`wien_ab_267_mehr`), dazwischen (134 bis 199 Cent) 1 Cent gegen 0. Die Mehrbelastung ist höchstens ein Viertel Prozent der Bemessungsgrundlage, also höchstens `bgl / 400 + 1` Cent (abgerundetes Viertel plus ein Cent).
+* **Dienstverhältnisse nebeneinander (`bemessung_zwei_dienstverhaeltnisse`, `bemessung_zwei_gleich`; Aussagen über die Bemessungsgrundlage, nicht über den Beitrag; Annahme: eine Höchstbeitragsgrundlage, nur laufendes Entgelt):** Weil der Deckel je Dienstverhältnis
   gilt, ist die Summe der beiden Bemessungsgrundlagen mindestens so groß wie die Bemessungsgrundlage des zusammengerechneten Entgelts. Liegt die
   Summe der Entgelte nicht über der Höchstbeitragsgrundlage, sind beide gleich; darüber kann die Summe größer sein (Beispiel 2 · 5 000 Euro).
 
@@ -92,6 +91,14 @@ example :
     hoechstbeitrag .tirol ASVG.Beitragsgrundlage.hbgTag2026 = 3465 := by
   decide
 
+/-- Beispiel zu `beitrag_ueber_deckel_gleich`, beide Seiten der Grenze: Bei 6 930,00 Euro (Grenze) zahlt man in Wien 51,97 Euro, bei 6 929,99 Euro
+    noch 51,97 Euro abgerundet (51,9749), bei 6 900 Euro 51,75 Euro. -/
+example :
+    beitrag .wien (bemessung ASVG.Beitragsgrundlage.hbgTag2026 693000) = some 5197 ∧
+    beitrag .wien (bemessung ASVG.Beitragsgrundlage.hbgTag2026 692999) = some 5197 ∧
+    beitrag .wien (bemessung ASVG.Beitragsgrundlage.hbgTag2026 690000) = some 5175 := by
+  decide
+
 /-- Befund (Rundung, Annahme des Modells): Der Beitrag ist höchstens der genaue Satz und um weniger als einen Cent kleiner: für jedes
     Land und jede Bemessungsgrundlage `x` mit `beitrag = some x` gilt `x * 10000 ≤ bgl * satz` und `bgl * satz < (x + 1) * 10000`. -/
 theorem beitrag_abrundung (l : Land) (bgl x : Nat) (h : beitrag l bgl = some x) :
@@ -113,6 +120,10 @@ theorem wien_mindestens_andere (l : Land) (bgl : Nat) :
   apply Nat.mul_le_mul_left
   cases l <;> decide
 
+/-- Hilfssatz: Jedes Land außer Wien hat den Satz 50 (0,5 Prozent), Wien 75 (nach den gelesenen Tarifen, `tarif`). -/
+theorem satz_andere (l : Land) (hl : l ≠ .wien) : satz l = 50 := by
+  cases l <;> simp_all [satz, tarif]
+
 /-- Hilfssatz: Ab 400 Cent liegt Wien um mindestens einen Cent über einem Land mit 0,5 Prozent (die Differenz der Sätze, 25 Hundertstel Prozent
     von 400 Cent, ist ein ganzer Cent). -/
 theorem wien_ab_400_mehr (bgl : Nat) (h : 400 ≤ bgl) : bgl * 50 / 10000 < bgl * 75 / 10000 := by
@@ -122,10 +133,9 @@ theorem wien_ab_400_mehr (bgl : Nat) (h : 400 ≤ bgl) : bgl * 50 / 10000 < bgl 
   have h2 : bgl * 50 / 10000 ≤ (bgl * 50 + (bgl * 25 - 10000)) / 10000 := Nat.div_le_div_right (by omega)
   rw [e, h1]; omega
 
-/-- Befund (genau, beide Seiten): Für ein anderes Land als Wien (0,5 Prozent) sind die Beträge gleich genau dann, wenn die
-    Bemessungsgrundlage unter 134 Cent liegt (beide 0) oder zwischen 200 und 266 Cent (beide 1 Cent); ab 267 Cent zahlt Wien mehr.
-    Grund: Wien erreicht 1 Cent bei 134 Cent (134 · 75 = 10050), 2 Cent bei 267; ein Land mit 0,5 Prozent 1 Cent bei 200, 2 Cent bei 400. -/
-theorem wien_gleich_gdw (l : Land) (_hl : l ≠ .wien) (bgl : Nat) :
+/-- Hilfssatz (reine Zahlenaussage): Die abgerundeten Beträge zu 0,75 und 0,5 Prozent sind gleich genau dann, wenn die Bemessungsgrundlage
+    unter 134 Cent oder zwischen 200 und 266 Cent liegt. -/
+theorem rechnung_gleich_gdw (bgl : Nat) :
     bgl * 75 / 10000 = bgl * 50 / 10000 ↔ (bgl < 134 ∨ (200 ≤ bgl ∧ bgl < 267)) := by
   by_cases hb : bgl < 400
   · have key : ∀ b : Nat, b < 400 →
@@ -137,11 +147,25 @@ theorem wien_gleich_gdw (l : Land) (_hl : l ≠ .wien) (bgl : Nat) :
     · intro h; omega
     · intro h; omega
 
-/-- Ab 267 Cent Bemessungsgrundlage zahlt Wien in jedem Fall mehr als ein Land mit 0,5 Prozent (Folge aus `wien_gleich_gdw`; der
-    Abstand wird nie wieder null). -/
+/-- Befund (genau, beide Seiten): Für jedes andere Land als Wien (0,5 Prozent) sind der Beitrag in Wien und der im anderen Land gleich genau
+    dann, wenn die Bemessungsgrundlage unter 134 Cent liegt (beide 0) oder zwischen 200 und 266 Cent (beide 1 Cent). Grund: Wien erreicht
+    1 Cent bei 134 Cent (134 · 75 = 10050), 2 Cent bei 267; ein Land mit 0,5 Prozent 1 Cent bei 200, 2 Cent bei 400. -/
+theorem wien_gleich_gdw (l : Land) (hl : l ≠ .wien) (bgl : Nat) :
+    beitrag .wien bgl = beitrag l bgl ↔ (bgl < 134 ∨ (200 ≤ bgl ∧ bgl < 267)) := by
+  rw [beitrag_eq, beitrag_eq, satz_andere l hl, ← rechnung_gleich_gdw]
+  have : satz .wien = 75 := rfl
+  rw [this]
+  exact ⟨fun h => Option.some.inj h, fun h => by rw [h]⟩
+
+/-- Ab 267 Cent Bemessungsgrundlage zahlt Wien in jedem Fall mehr als jedes andere Land (Folge aus `wien_gleich_gdw` und `wien_mindestens_andere`;
+    der Abstand wird nie wieder null). -/
 theorem wien_ab_267_mehr (l : Land) (hl : l ≠ .wien) (bgl : Nat) (h : 267 ≤ bgl) :
-    bgl * 50 / 10000 < bgl * 75 / 10000 := by
-  have := wien_gleich_gdw l hl bgl
+    ∃ x y, beitrag l bgl = some x ∧ beitrag .wien bgl = some y ∧ x < y := by
+  refine ⟨bgl * satz l / 10000, bgl * satz .wien / 10000, beitrag_eq l bgl, beitrag_eq .wien bgl, ?_⟩
+  have : satz .wien = 75 := rfl
+  rw [satz_andere l hl, this]
+  have h1 := rechnung_gleich_gdw bgl
+  have h2 : bgl * 50 / 10000 ≤ bgl * 75 / 10000 := Nat.div_le_div_right (by omega)
   omega
 
 /-- Beispiel zu `wien_gleich_gdw`: bei 133 Cent beide 0 Cent; bei 134 Cent Wien 1 Cent, Tirol 0; bei 200 und 266 Cent beide 1 Cent;
@@ -155,13 +179,19 @@ example :
   decide
 
 /-- Befund: Die Mehrbelastung in Wien gegenüber einem anderen Land beträgt höchstens `bgl / 400 + 1` Cent (ein Viertel Prozent der
-    Bemessungsgrundlage, auf den Cent aufgerundet). -/
-theorem wien_mehrbelastung_hoechstens (l : Land) (_hl : l ≠ .wien) (bgl : Nat) :
-    bgl * 75 / 10000 ≤ bgl * 50 / 10000 + (bgl / 400 + 1) := by
+    Bemessungsgrundlage, abgerundet, plus ein Cent). -/
+theorem wien_mehrbelastung_hoechstens (l : Land) (hl : l ≠ .wien) (bgl : Nat) :
+    ∃ x y, beitrag l bgl = some x ∧ beitrag .wien bgl = some y ∧ y ≤ x + (bgl / 400 + 1) := by
+  refine ⟨bgl * satz l / 10000, bgl * satz .wien / 10000, beitrag_eq l bgl, beitrag_eq .wien bgl, ?_⟩
+  have : satz .wien = 75 := rfl
+  rw [satz_andere l hl, this]
   omega
 
-/-- Beispiel zu `wien_mehrbelastung_hoechstens`: bei 3 000 Euro Mehrbelastung 7,50 Euro (750 Cent; Schranke 751). -/
-example : beitrag .wien 300000 = some 2250 ∧ beitrag .tirol 300000 = some 1500 ∧ 2250 - 1500 ≤ 300000 / 400 + 1 := by
+/-- Beispiel zu `wien_mehrbelastung_hoechstens`: bei 3 000 Euro Mehrbelastung 7,50 Euro (750 Cent; Schranke 751); bei 134 Cent wird die
+    Schranke `134 / 400 + 1 = 1` erreicht. -/
+example :
+    beitrag .wien 300000 = some 2250 ∧ beitrag .tirol 300000 = some 1500 ∧ 2250 - 1500 ≤ 300000 / 400 + 1 ∧
+    beitrag .wien 134 = some 1 ∧ beitrag .tirol 134 = some 0 ∧ 1 - 0 ≤ 134 / 400 + 1 := by
   decide
 
 /-- Befund: Weil der Deckel des § 2 Abs 1 je Dienstverhältnis gilt, ist die Summe der Bemessungsgrundlagen zweier Dienstverhältnisse
