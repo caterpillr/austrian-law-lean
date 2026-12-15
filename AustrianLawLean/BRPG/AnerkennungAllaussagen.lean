@@ -23,7 +23,7 @@ Materialien (gelesen am 15. Dezember 2026 auf parlament.gv.at; Auslegungshilfen,
 
 ## Rechtsprechung
 
-Keine. Abgefragt am 15. Dezember 2026: Norm „BRPG §8b“ bei Justiz und beim VwGH, je 0 Treffer (ebenso keine Entscheidung zu § 8b Abs 2a oder Abs 4 nach Issue #1055).
+Keine. Abgefragt am 15. Dezember 2026: Norm „BRPG §8b“ bei Justiz und beim VwGH, je 0 Treffer. Auch Issue #1055 nennt keine Entscheidung zu § 8b Abs 2a oder Abs 4.
 
 ## Befunde
 
@@ -33,17 +33,18 @@ Keine. Abgefragt am 15. Dezember 2026: Norm „BRPG §8b“ bei Justiz und beim 
 * **Eine bestimmtere Wertung verändert ein festes Ergebnis nie** (`anerkennung_mono_abschliessend`, `anerkennung_mono_pflichtfach`): Wird eine offene Gleichwertigkeit oder ein offenes Niveau später entschieden, bleiben
   `ja` und `nein` der übrigen Fälle, wie sie sind.
 * **Abs 2a, die Reichweite von „sofern diese“ (Issue #1055, erste Frage):** Das Modul `Pruefung` bezieht den Nachsatz nur auf die zweite Gruppe (Lesart A). Die Lesart B bezieht ihn auf beide Gruppen
-  (`anerkennungNiveau`, das Niveau der Studienberechtigungsprüfung als eigene Wertung `niveauStud`). Die beiden Lesarten gehen genau bei einer Studienberechtigungsprüfung im richtigen Fach (Mathematik oder
-  Fremdsprache) verschieden aus (`lesarten_abstand`), und Lesart A ist der Sonderfall der Lesart B mit „Niveau erreicht“ (`lesart_a_ist_niveau_ja`). Die Materialien (ErläutRV 368 BlgNR XXVIII. GP) sagen, die
+  (`anerkennungNiveau`, das Niveau der Studienberechtigungsprüfung als eigene Wertung `niveauStud`). Die beiden Lesarten gehen genau dann verschieden aus, wenn die Quelle eine Studienberechtigungsprüfung im richtigen Fach (Mathematik oder
+  Fremdsprache) ist und das Niveau nicht `ja` ist (`lesarten_verschieden_gdw`; Einzelheiten `lesarten_abstand`), und Lesart A ist der Sonderfall der Lesart B mit „Niveau erreicht“ (`lesart_a_ist_niveau_ja`). Die Materialien (ErläutRV 368 BlgNR XXVIII. GP) sagen, die
   bisherige Anrechnungsbestimmung »soll im neuen Abs. 2a bestehen bleiben« und die Ergänzung betreffe die Pflichtfächer ‚Mathematik‘ und ‚Lebende Fremdsprachen‘ im Zusammenhang mit den autonomen Prüfungen. Das
-  stützt Lesart A, ist aber keine ausdrückliche Aussage über den Nachsatz: Die Entscheidung bleibt eine **Lesart** (Materialien, keine Rechtsprechung).
+  passt zu Lesart A; dieselben Materialien sprechen aber auch von einer »terminologischen Klarstellung« der Niveaustufen und von der Anrechnung, »wenn diese dem Anforderungsniveau« entsprechen, und das lässt sich auch im Sinn der Lesart B lesen. Eine ausdrückliche Aussage über den Nachsatz gibt es nicht: Die Entscheidung bleibt eine **Lesart** (Materialien mehrdeutig, keine Rechtsprechung).
 * **Abs 4 und § 9, die Ausgänge der Gesamtbeurteilung sind genau bestimmt** (`gesamt_unzulaessig_gdw`, `gesamt_bestanden_gdw`, `gesamt_gescheitert_gdw`): Die Anerkennungsgrenze greift genau dann, wenn jede der vier Teilprüfungen entfallen oder
   anerkannt ist (`Pruefung.alle_anerkannt_unzulaessig` beweist nur diese Richtung); „Bestanden“ gilt genau dann, wenn jede Teilprüfung erledigt ist und mindestens eine vor der Kommission abgelegt wurde; „gescheitert“ genau dann, wenn eine
-  Teilprüfung keinen weiteren Antritt mehr hat. Eine einzige noch abzulegende oder beurteilte Teilprüfung rettet die Anerkennung immer (`abgelegt_nie_unzulaessig`).
+  Teilprüfung weder erledigt ist noch einen weiteren Antritt hat (Teilergebnis „gescheitert“). Ist auch nur eine Teilprüfung noch abzulegen oder beurteilt, lautet das Ergebnis nie „Anerkennung unzulässig“ (`abgelegt_nie_unzulaessig`; das führt nicht von selbst zu „Bestanden“).
 * **Abs 4, die Frage der entfallenen Teilprüfungen (Issue #1055, zweite Frage):** Zählt eine nach § 3 Abs 2 entfallene Teilprüfung als „abzulegen“ (Lesart B, `gesamtEntfallZaehlt`), lautet das Ergebnis in genau den
   Fällen anders, in denen alle vier Teilprüfungen entfallen oder anerkannt und mindestens eine entfallen ist (`gesamt_lesarten_abstand`): dort „Bestanden“ statt „Anerkennung unzulässig“. Die Materialien
-  (ErläutRV 975 BlgNR XXII. GP: »jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen«; ErläutRV 368 BlgNR XXVIII. GP: zu Abs 4 nur »Anpassung der Verweise«) sprechen für
-  Lesart A (entfallene zählen nicht), der Wortlaut „abzulegen ist“ ebenso; auch hier bleibt es eine **Lesart**, eine Entscheidung gibt es nicht.
+  (ErläutRV 975 BlgNR XXII. GP zum Entwurf 2005: »jedenfalls eine Teilprüfung vor der zuständigen Externistenprüfungskommission abzulegen«; ErläutRV 368 BlgNR XXVIII. GP: zu Abs 4 nur »Anpassung der Verweise«) sagen nichts ausdrücklich zu entfallenen Teilprüfungen;
+  die erste Stelle gibt höchstens ein Zweckargument für Lesart A (entfallene zählen nicht), der Wortlaut „abzulegen ist“ ebenso. Lesart B ist mechanisch ein Gegenstück, aber nicht gleich stark: Sie ließe „Bestanden“ auch zu, wenn keine Prüfung vor
+  der Kommission stattfand, und im Modell auch bei entfallenem Deutsch oder entfallener Mathematik, die nach § 3 Abs 2 nie entfallen (`Stand` schließt das nicht aus). Auch hier bleibt es eine **Lesart**, eine Entscheidung gibt es nicht.
   Alle Sätze gelten für das Modell `Pruefung` (vier Teilprüfungen mit Stand und Fehlversuchen) und unter dessen Annahmen, nicht für das ganze Gesetz.
 
 ## Nicht modelliert
@@ -163,6 +164,18 @@ theorem lesarten_abstand (q : Quelle) (t : Teilpruefung) (n : Wertung) :
       subst hft
       rcases hm with rfl | rfl <;> cases n <;> decide
 
+/-- **Die Lesarten gehen genau dann verschieden aus,** wenn die Quelle eine Studienberechtigungsprüfung im richtigen Fach
+    (Mathematik oder Fremdsprache) ist und das Niveau nicht `ja` ist. -/
+theorem lesarten_verschieden_gdw (q : Quelle) (t : Teilpruefung) (n : Wertung) :
+    anerkennungNiveau q t n ≠ anerkennung q t ↔
+      ∃ f, q = .studienberechtigung f ∧ f = t ∧ (f = .mathematik ∨ f = .fremdsprache) ∧ n ≠ .ja := by
+  cases q with
+  | lehrgang f => simp [anerkennungNiveau]
+  | abschliessendePruefung f st w => simp [anerkennungNiveau]
+  | pflichtfach f m => simp [anerkennungNiveau]
+  | studienberechtigung f =>
+    cases f <;> cases t <;> cases n <;> simp [anerkennungNiveau, anerkennung, Quelle.fach, Wertung.ofBool] <;> decide
+
 /-- Beispiele: Eine Studienberechtigungsprüfung „Mathematik 3“ im Fach Mathematik: Lesart A `ja`; Lesart B `ja`, `nein` oder
     `offen`, je nach Niveau. Die Studienberechtigung in Deutsch ist in beiden Lesarten `nein`; ein Lehrgang in Deutsch beide `ja`. -/
 example :
@@ -186,7 +199,7 @@ theorem vorKommission_false_iff (t : Teilstand) :
   obtain ⟨st, f⟩ := t
   cases st <;> simp [vorKommission]
 
-/-- **Gescheitert genau dann, wenn eine Teilprüfung keinen weiteren Antritt hat** (§ 9 mit § 7 Abs 4, Lesart des
+/-- **Gescheitert genau dann, wenn eine Teilprüfung weder erledigt ist noch einen weiteren Antritt hat** (§ 9 mit § 7 Abs 4, Lesart des
     Moduls `Pruefung`, Annahme 2); „gescheitert“ geht allem anderen vor („Feststehendes vor Offenem“). -/
 theorem gesamt_gescheitert_gdw (s : Pruefungsstand) :
     gesamt s = .gescheitert ↔ ∃ t ∈ s.liste, teilergebnis t = .gescheitert := by
@@ -267,7 +280,7 @@ theorem gesamt_bestanden_gdw (s : Pruefungsstand) :
       List.all_eq_true.mpr (fun t ht => by simp [hall t ht])
     simp [hnot, hv, hal]
 
-/-- **Eine abzulegende oder beurteilte Teilprüfung rettet die Anerkennung immer:** Steht auch nur eine der vier
+/-- **Eine abzulegende oder beurteilte Teilprüfung schließt „Anerkennung unzulässig“ immer aus:** Steht auch nur eine der vier
     Teilprüfungen auf „abzulegen“ oder ist beurteilt, ist die Gesamtbeurteilung nie „Anerkennung unzulässig“. -/
 theorem abgelegt_nie_unzulaessig (s : Pruefungsstand) (t : Teilstand) (ht : t ∈ s.liste)
     (h : vorKommission t = true) : gesamt s ≠ .anerkennungUnzulaessig := by

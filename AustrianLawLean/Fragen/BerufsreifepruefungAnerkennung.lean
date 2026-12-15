@@ -13,17 +13,17 @@ open AustrianLawLean.BRPG.Pruefung
 open AustrianLawLean.BRPG.AnerkennungAllaussagen
 
 /-- **Frage:** Ich habe schon eine Studienberechtigungsprüfung in „Mathematik 3“ abgelegt. Wird sie mir als Mathematikteil der Berufsreifeprüfung
-    anerkannt, und gilt das auch für den Deutschteil? **Antwort:** Ja für Mathematik, Nein für Deutsch (§ 8b Abs 2a BRPG nennt nur „Mathematik 3“ und
-    „Lebende Fremdsprache 2“). Ob dabei zusätzlich das Niveau der Reifeprüfung geprüft wird (Lesart B), ist nicht entschieden; dann hinge die Antwort
-    für Mathematik am Niveau (offen, solange es nicht feststeht). -/
+    anerkannt, und gilt das auch für den Deutschteil? **Antwort:** Nein für Deutsch (§ 8b Abs 2a BRPG nennt nur „Mathematik 3“ und
+    „Lebende Fremdsprache 2“). Für Mathematik im Modell (Lesart A) Ja; nach Lesart B, die den Nachsatz „sofern diese dem Anforderungsniveau … entsprechen“
+    auch hier anwendet, hinge die Antwort am Niveau (offen, solange es nicht feststeht). Entschieden ist die Frage nicht (keine Rechtsprechung). -/
 theorem frage_studienberechtigung_mathematik :
     anerkennung (.studienberechtigung .mathematik) .mathematik = .ja ∧
     anerkennung (.studienberechtigung .mathematik) .deutsch = .nein ∧
     anerkennungNiveau (.studienberechtigung .mathematik) .mathematik .offen = .offen := by
   decide
 
-/-- **Frage:** Ich habe die Fremdsprache und den Fachbereich wegen meiner Meisterprüfung erlassen bekommen (entfallen), Deutsch und Mathematik
-    werden mir anerkannt. Muss ich noch etwas ablegen? **Antwort:** Ja: Die Anerkennung ist nur zulässig, soweit zumindest eine Teilprüfung vor der
+/-- **Frage:** Bei mir sind Fremdsprache und Fachbereich nach § 3 Abs 2 entfallen, Deutsch und Mathematik
+    werden mir anerkannt. Ist das zulässig? **Antwort:** Nein im Modell: Die Anerkennung ist nur zulässig, soweit zumindest eine Teilprüfung vor der
     Prüfungskommission abzulegen ist (§ 8b Abs 4 BRPG); im Modell zählen entfallene Teilprüfungen dabei nicht (Lesart, die Materialien sprechen dafür),
     also ist die Anerkennung hier unzulässig. Zählte man sie mit, wäre die Berufsreifeprüfung bestanden. -/
 theorem frage_alles_anerkannt_oder_entfallen :
