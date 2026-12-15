@@ -1,0 +1,70 @@
+{
+ "paket": "ASVG-beitragsgrundlage-allaussagen",
+ "basis": "aa0b49a7355c",
+ "normen": [
+  {
+   "kurz": "ASVG",
+   "gesetzesnummer": "10008147",
+   "art": "§",
+   "nummer": "45",
+   "dokumentnummer": "NOR12113450",
+   "hash": "sha256:0582e6cca9e9bc64683c604b009a85f1a8cbc7d65f135e74ff5fe9dc775ea79f",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+    "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+    "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
+    "AustrianLawLean/Faelle/Werkstattverkauf.lean",
+    "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+    "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
+   ]
+  },
+  {
+   "kurz": "ASVG",
+   "gesetzesnummer": "10008147",
+   "art": "§",
+   "nummer": "51",
+   "dokumentnummer": "NOR40264337",
+   "dateien": [
+    "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+    "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
+    "AustrianLawLean/Aenderungen.lean",
+    "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
+   ],
+   "bekannt": [
+    "NOR40280816"
+   ],
+   "notiz": "NOR40280816 (ab 2027-01-01, BGBl. I Nr. 88/2026, § 828 Abs 1 NOR40280818): Abs 7 neu gefasst (Pensionsversicherung zahlt den Beitragsteil der versicherten Person bei aufgeschobener Pension oder Erwerbstätigkeit neben der Pension ab Regelpensionsalter), im Modell als pvTragung2027; Abs 1 und 3 wörtlich gleich."
+  },
+  {
+   "kurz": "ASVG",
+   "gesetzesnummer": "10008147",
+   "art": "§",
+   "nummer": "108",
+   "dokumentnummer": "NOR40248131",
+   "dateien": [
+    "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
+    "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
+    "AustrianLawLean/ASVG/BemessungUnfall.lean",
+    "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
+    "AustrianLawLean/Aenderungen.lean",
+    "AustrianLawLean/AuslBG/Punkte.lean",
+    "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
+    "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
+   ],
+   "bekannt": [
+    "NOR40279633"
+   ],
+   "notiz": "NOR40279633 (ab 2027-01-01, BGBl. I Nr. 62/2026, § 824 Abs 2 NOR40279637): Abs 3 neu: Höchstbeitragsgrundlage 2027 = 231 Euro mal Aufwertungszahl 2027 plus 5 Euro (2028: plus 1,67 Euro); die Aufwertungszahl 2027 ist am 7.12.2026 nicht kundgemacht, das Modell hat nur die Formel (hbg2027Euro)."
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean",
+  "AustrianLawLean/Fragen/BeitragsgrundlageAllaussagen.lean"
+ ],
+ "readme": [
+  "| [`ASVG/BeitragsgrundlageAllaussagen.lean`](AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean) | §§ 45, 51, 108 Abs 3 ASVG (Höchstbeitragsgrundlage und Beiträge für jede Aufwertungszahl und jedes Entgelt), VwGH 2012/08/0064, 2011/09/0207 | `hbgFolgejahr_monoton`, `hbgFolgejahr_nie_kleiner`, `hbgFolgejahr_231_sinkt_gdw`, `hbg2027_unter_231_gdw`, `hbg2028_gegen_alte_regel`, `hbg2028_mindestens_plus_2`, `hbg_kette_mindestens_238`, `beitragsgrundlage_gdw`, `summe_hoechstens`, `zwei_jobs_nie_weniger`, `beitrag_monat_hoechstens`, `hoechstbeitrag_pv_2026`, `rundung_hoechstens_ein_cent` |"
+ ]
+}

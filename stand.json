@@ -11040,7 +11040,8 @@
         "AustrianLawLean/ASVG/BemessungKrankengeld.lean",
         "AustrianLawLean/AVRAG/Konkurrenzklausel.lean",
         "AustrianLawLean/Faelle/Werkstattverkauf.lean",
-        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean"
+        "AustrianLawLean/BezugeG/Pensionsbeitrag.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
       ]
     },
     {
@@ -11066,7 +11067,8 @@
       "dateien": [
         "AustrianLawLean/ASVG/Beitragsgrundlage.lean",
         "AustrianLawLean/ASVG/Unfallversicherungsbeitrag.lean",
-        "AustrianLawLean/Aenderungen.lean"
+        "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40280816"
@@ -11086,7 +11088,8 @@
         "AustrianLawLean/ASVG/RezeptgebuehrAufwertung.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AuslBG/Punkte.lean",
-        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean"
+        "AustrianLawLean/Faelle/Bemessungsgrundlagen.lean",
+        "AustrianLawLean/ASVG/BeitragsgrundlageAllaussagen.lean"
       ],
       "bekannt": [
         "NOR40279633"

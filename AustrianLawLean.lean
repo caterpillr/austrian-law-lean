@@ -345,6 +345,7 @@ import AustrianLawLean.ZustG.Zustellung
 import AustrianLawLean.APG.Pension
 import AustrianLawLean.APG.Pensionskonto
 import AustrianLawLean.ASVG.Beitragsgrundlage
+import AustrianLawLean.ASVG.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ASVG.Pflichtversicherung
 import AustrianLawLean.AlVG.Arbeitslosengeld
 import AustrianLawLean.AlVG.Notstandshilfe
@@ -744,6 +745,7 @@ import AustrianLawLean.ASVG.Dienstgeberhaftung
 import AustrianLawLean.ASVG.Versehrtenrente
 import AustrianLawLean.Faelle.Wegunfall
 import AustrianLawLean.Fragen.Unfallversicherung
+import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.ABGB.Adoption
 import AustrianLawLean.ABGB.AdoptionEnde
 import AustrianLawLean.ABGB.AdoptionWirkung
