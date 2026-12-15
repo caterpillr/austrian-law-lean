@@ -19,9 +19,9 @@ letzte Tag. Das Gesetz sagt das nicht ausdrücklich; es ist die Lesart des Modul
 ## Was bewiesen ist (alle Sätze mit `∀`; Beispiele bei den Sätzen)
 
 * **Zählung (`zaehlung`, `endtag_werktag`):** Für jeden Feiertagskalender, der nie ein Stück von zehn Tagen hintereinander ganz frei lässt
-  (`Begrenzt`), liegen zwischen dem Verlangen (ausgeschlossen) und dem Endtag von `naechsterArbeitstag` bei `n` Schritten genau `n` Tage, die
-  weder Samstag noch Sonntag noch Feiertag sind, und der Endtag selbst ist so ein Tag. Für `n = 8` ist das die Frist des § 46 Abs 6 und 7:
-  der Endtag ist der achte Werktag.
+  (`Begrenzt`), liegen vom Tag nach dem Verlangen bis zum Endtag von `naechsterArbeitstag` bei `n` Schritten genau `n` Tage, die
+  weder Samstag noch Sonntag noch Feiertag sind, den Endtag eingeschlossen, und für `n ≥ 1` ist der Endtag selbst so ein Tag (`endtag_werktag`; für `n = 0` ist er der Anfangstag). Beides zusammen
+  heißt für `n = 8`, die Frist des § 46 Abs 6 und 7: der Endtag ist der achte Werktag.
 * **Länge (`wachstum`):** Für jeden Kalender (auch ohne `Begrenzt`) liegt der Endtag mindestens `n` und höchstens `10 * n` Tage nach dem Verlangen.
 * **Ohne Feiertage (`sitzung_ohne_feiertage`, `lauf_tabelle`):** Die Frist ist 10, 11 oder 12 Kalendertage lang, je nach Wochentag des Verlangens
   (Montag, Dienstag, Sonntag: 10; Samstag: 11; Mittwoch bis Freitag: 12), und endet an einem Werktag. Das Modell hat
@@ -151,7 +151,8 @@ theorem plusTage_plusTage (v : Datum) (a b : Nat) :
   simp only [Datum.plusTage, Datum.toTag_ofTag, Nat.add_assoc]
 
 /-- **Zählung (§ 46 Abs 6 und 7, Lesart):** Unter `Begrenzt` liegen zwischen `ab` (ausgeschlossen) und dem Endtag nach `n` Schritten genau `n`
-    Werktage, den Endtag eingeschlossen. Für `n = 8` heißt das: der Endtag von `sitzungSpaetestens` ist der achte Werktag nach dem Verlangen. -/
+    Werktage, den Endtag eingeschlossen. Dass der Endtag selbst ein Werktag ist, sagt `endtag_werktag`; beide Sätze zusammen: für `n = 8` ist der
+    Endtag von `sitzungSpaetestens` der achte Werktag nach dem Verlangen. -/
 theorem zaehlung (f : Datum → Bool) (hb : Begrenzt f) (ab : Datum) (n : Nat) :
     anzahl f ab (Datum.toTag (naechsterArbeitstag f ab n) - Datum.toTag ab) = n := by
   induction n with

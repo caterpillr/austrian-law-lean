@@ -61,7 +61,7 @@ dieses Moduls sind Aussagen über das Modell (Rechnung mit Tageszahlen), keine R
 * Alles, was in `GOGNR/Fristen.lean` unter „Nicht modelliert“ steht (weitere Fristen des GOG-NR, § 43, § 44 Abs 3).
 * Eine Aussage über die Sitzungsfrist des § 46 Abs 6 und 7 für alle Daten (`sitzungSpaetestens`) steht in `GOGNR/SitzungAllaussagen.lean`
   (Zählung der acht Werktage unter der Voraussetzung `Begrenzt`, Länge 10 bis 12 Kalendertage ohne Feiertage); das Modell fällt bei
-  mehr als zehn aufeinanderfolgenden freien Tagen auf den nächsten Kalendertag zurück (`naechsterArbeitstag`).
+  zehn aufeinanderfolgenden freien Tagen (den zehn Tagen nach dem Anfangstag) auf den nächsten Kalendertag zurück (`naechsterArbeitstag`).
 
 Keine Rechtsauskunft. Siehe README.
 -/

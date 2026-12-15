@@ -141,8 +141,8 @@ theorem frage_sitzung_acht_tage :
 open Grundlagen GOGNR.Fristen GOGNR.SitzungAllaussagen in
 /-- **Frage:** Dasselbe Verlangen wird am Freitag, dem 22. Oktober 2027, gestellt; der 26. Oktober und der 1. November gelten in der Rechnung als Feiertage.
     Bis wann muss der Nationalrat zusammentreten, und sind das acht Arbeitstage? **Antwort:** Ja: spätestens am Freitag, dem 5. November 2027 (14
-    Kalendertage später). Zwischen dem Verlangen und diesem Tag liegen genau acht Tage, die weder Samstag noch Sonntag noch Feiertag sind, und der 5. November ist selbst
-    so ein Tag (`zaehlung_beispiel`; der allgemeine Satz `zaehlung` verlangt, dass der Kalender nie zehn Tage in Folge ganz frei lässt). -/
+    Kalendertage später). Vom Tag nach dem Verlangen bis einschließlich 5. November liegen genau acht Tage, die weder Samstag noch Sonntag noch Feiertag sind (25., 27., 28., 29. Oktober,
+    2., 3., 4. und 5. November), der 5. November ist der achte (`zaehlung_beispiel`; der allgemeine Satz `zaehlung` verlangt, dass der Kalender nie zehn Tage in Folge ganz frei lässt). -/
 theorem frage_sitzung_mit_feiertagen :
     sitzungSpaetestens feiertageBeispiel ⟨2027, 10, 22⟩ = ⟨2027, 11, 5⟩ ∧
     anzahl feiertageBeispiel ⟨2027, 10, 22⟩ 14 = 8 := by
