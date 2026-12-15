@@ -307,6 +307,16 @@ theorem reife_klausur_ja :
     anerkennung (.studienberechtigung .mathematik) .mathematik = .ja ∧
     anerkennung (.studienberechtigung .mathematik) .deutsch = .nein := by decide
 
+/-- **Studienberechtigungsprüfung je Fach (§ 8b Abs 2a, Nachtrag zu Issue #1056):** „Lebende Fremdsprache 2“ erkennt die
+    Fremdsprache an (`ja`); ein Studienberechtigungsprüfungsfach Deutsch oder Fachbereich erkennt nichts an (`nein`), obwohl
+    es das gleiche Fach wie die Teilprüfung ist (Beispiele; die Quelle `studienberechtigung` nennt nur Mathematik und
+    Fremdsprache, siehe Kopf, Annahme 5). -/
+theorem studienberechtigung_je_fach :
+    anerkennung (.studienberechtigung .fremdsprache) .fremdsprache = .ja ∧
+    anerkennung (.studienberechtigung .fremdsprache) .mathematik = .nein ∧
+    anerkennung (.studienberechtigung .deutsch) .deutsch = .nein ∧
+    anerkennung (.studienberechtigung .fachbereich) .fachbereich = .nein := by decide
+
 /-- **„Jedenfalls“ (§ 8b Abs 2 Satz 2) für jede Wertung der Gleichwertigkeit:** Eine standardisierte Klausur der
     Reife- bzw. Reife- und Diplomprüfung in Deutsch oder Mathematik ist im entsprechenden Fach `ja`, auch wenn
     `inhaltUndDauer` `offen` oder `nein` ist (ausgewiesen: entfaltet `anerkennung`). -/
