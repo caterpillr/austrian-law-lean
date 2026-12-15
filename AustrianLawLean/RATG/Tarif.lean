@@ -7,7 +7,7 @@ Fassung: RIS, Gesamte Rechtsvorschrift für Rechtsanwaltstarifgesetz (Gesetzesnu
 Fassung am 15. Dezember 2026, CC BY 4.0. Die Fassung enthält die Novelle BGBl. I Nr. 112/2025 (Kundmachung
 29. Dezember 2025). Dokumentnummern (NOR): § 10 in der geltenden Fassung (gültig 1. Jänner 2026 bis 31. Dezember 2033)
 NOR40273751; § 26a NOR40273752; § 10 in der Fassung vom 31. Dezember 2025 (gültig 2024 bis 2025) NOR40258438; die
-Folgefassung des § 10 (gültig ab 1. Jänner 2034) NOR40273755 ist nicht abgerufen.
+Folgefassung des § 10 (gültig ab 1. Jänner 2034) ist nicht abgerufen.
 
 Zitate (Wortlaut der geltenden Fassung):
 * **§ 10 Z 1 RATG:** „in Streitigkeiten über Besitzstörungsklagen, sofern sie nicht unter Z 1a fallen, mit 800 Euro;“
@@ -43,7 +43,7 @@ Abgefragt außerdem: Norm „RATG“ beim OGH (347 Treffer, erste Seite gelesen)
 
 ## Nicht modelliert
 
-* Die Fassung vor der Novelle 112/2025 wird nicht als eigenes Modell geführt. Ihr Z 1 lautet „in Streitigkeiten über Besitzstörungsklagen mit 800 Euro;“ (Dateikopf): für Klagen vor 2026 gilt danach 800 € für jede Besitzstörung, ohne Z 1a. Das Modell sagt für Klagen vor 2026 und nach 2033 nichts; die Folgefassung ab 1. Jänner 2034 (NOR40273755) ist nicht gelesen.
+* Die Fassung vor der Novelle 112/2025 wird nicht als eigenes Modell geführt. Ihr Z 1 lautet „in Streitigkeiten über Besitzstörungsklagen mit 800 Euro;“ (Dateikopf): für Klagen vor 2026 gilt danach 800 € für jede Besitzstörung, ohne Z 1a. Das Modell sagt für Klagen vor 2026 und nach 2033 nichts; die Folgefassung ab 1. Jänner 2034 ist nicht gelesen.
 * Die Bemessungsgrundlage nach §§ 3 bis 8 RATG (Bemängelung, Neufestsetzung, Umrechnung), die übrigen Z des § 10 und die Tarifposten 1 bis 9 mit ihren Beträgen und Abschnitten.
 * Die tatsächliche Erledigung in der ersten Tagsatzung: das Modell nimmt die Tatsache als Eingabe, es prüft nicht, ob eine Tagsatzung stattfand.
 * Kostenersatz, Pauschalbeträge, Rundung nach § 1 Abs 1 (volle 10 Cent) und die Frage, wer die Kosten zu tragen hat.
