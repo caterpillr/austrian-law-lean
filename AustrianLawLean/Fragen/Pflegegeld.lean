@@ -1,10 +1,11 @@
 import AustrianLawLean.BPGG.Einstufung
 import AustrianLawLean.BPGG.Anpassung
+import AustrianLawLean.BPGG.PflegegeldAllaussagen
 
 /-!
 # Fragen: Pflegegeld
 
-Beispielfragen an die Module `BPGG/Einstufung.lean` und `BPGG/Anpassung.lean`. Die Antworten gelten im
+Beispielfragen an die Module `BPGG/Einstufung.lean`, `BPGG/Anpassung.lean` und `BPGG/PflegegeldAllaussagen.lean`. Die Antworten gelten im
 Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -88,5 +89,30 @@ open BPGG.Anpassung in
 theorem frage_pflegegeld_2027 :
     anpassen 1034 59260 = 61270 ∧ 61000 < anpassen 1034 59260 := by
   decide
+
+open BPGG.Pflegegeld BPGG.PflegegeldAllaussagen in
+/-- **Frage:** Mein Vater ist bewegungsunfähig (keine zielgerichteten Bewegungen der vier Extremitäten). Das Gutachten stellt genau 180 Stunden Pflegebedarf im Monat fest. Bekommt er Pflegegeld der
+    Stufe 7?
+    **Antwort:** Nein, noch nicht: Stufe 7 verlangt „mehr als 180 Stunden monatlich“ (§ 4 Abs 2 BPGG). Bei genau 180 Stunden (10 800 Minuten) bleibt es auch mit diesem Merkmal bei Stufe 4; mit einer
+    Minute mehr wären es Stufe 7 (`stufe_s7_gdw`). Annahmen: Der Bedarf ist auf die Minute festgestellt, er dauert voraussichtlich mindestens sechs Monate, und es liegen weder ein Erschwerniszuschlag
+    noch eine Mindesteinstufung vor (diese stehen in `BPGG.Einstufung`). -/
+theorem frage_genau_180_stunden :
+    stufe { minutenMonat := stunden 180, bewegungsunfaehig := true } = .s4 ∧
+    stufe { minutenMonat := stunden 180 + 1, bewegungsunfaehig := true } = .s7 := by
+  decide
+
+open BPGG.Pflegegeld BPGG.PflegegeldAllaussagen in
+/-- **Frage:** Meine Mutter hat 2026 Stufe 3 (130 Stunden Pflegebedarf). Verschlechtert sich ihr Zustand auf 170 Stunden: Bekommt sie dann sicher nicht weniger Pflegegeld als jetzt?
+    **Antwort:** Ja. Mehr Pflegebedarf senkt die Stufe nie (`stufe_monoton_alles`), und die Beträge 2026 steigen mit der Stufe (`pflegegeld_2026_monoton`); hier von 592,60 Euro (Stufe 3) auf 888,50 Euro
+    (Stufe 4) im Monat. Annahmen: Der Anspruch bleibt dem Grunde nach bestehen (voraussichtlich sechs Monate Bedarf); über die Anrechnung anderer Leistungen (§ 7 BPGG) sagt das nichts. -/
+theorem frage_mehr_bedarf_nicht_weniger_geld :
+    betrag betraege2026 (stufe { minutenMonat := stunden 130 }) = 59260 ∧
+    betrag betraege2026 (stufe { minutenMonat := stunden 170 }) = 88850 ∧
+    betrag betraege2026 (stufe { minutenMonat := stunden 130 }) ≤
+      betrag betraege2026 (stufe { minutenMonat := stunden 170 }) :=
+  ⟨by decide, by decide,
+    (pflegegeld_monoton pflegegeld_2026_monoton { minutenMonat := stunden 130 }
+      { minutenMonat := stunden 170 } (by decide) (fun h => h) (fun h => h) (fun h => h) (fun h => h)
+      (fun h => h)).1⟩
 
 end AustrianLawLean.Fragen.Pflegegeld
