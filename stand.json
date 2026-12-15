@@ -28806,6 +28806,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BierStG/Steuer.lean",
+        "AustrianLawLean/BierStG/SteuerAllaussagen.lean",
         "AustrianLawLean/Faelle/Genussmittelkauf.lean"
       ],
       "notiz": "Steuersätze: 2 Euro je hl und Grad Plato, Staffel kleine unabhängige Brauereien, Erstattung"

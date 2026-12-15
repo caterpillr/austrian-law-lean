@@ -898,6 +898,7 @@ import AustrianLawLean.BierStG.SchaumweinWein
 import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.Faelle.Genussmittelkauf
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.SchaumwStG.Aufhebung
@@ -1989,6 +1990,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Biersteuer
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
