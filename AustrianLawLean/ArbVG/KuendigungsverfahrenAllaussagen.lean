@@ -30,11 +30,11 @@ Alle Befunde gelten für die Rechnung von `Kuendigungsverfahren` (Fristen nach �
   (`zweiWochenEnde_ohne_feiertage`), je nachdem, ob der Beginn ein Montag bis Freitag, ein Sonntag oder ein Samstag ist. Mit Feiertagen kommt bis zu ein Tag je freiem Tag in Folge hinzu (Beispiel: Zugang am 23. 12. 2026, `anfechtungsfrist_verschiebung`).
 * **Das Vorverfahren (§ 105 Abs 2 Satz 2) für alle Tage:** Ohne Stellungnahme ist eine Kündigung bis zum 7. Tag nach der Verständigung in jedem Kalender unwirksam (`kuendigung_bis_sieben_tage`) und nach dem 21. Tag in jedem Kalender nicht mehr wegen
   des Vorverfahrens (`kuendigung_nach_einundzwanzig_tagen`); ohne Feiertage ist die Grenze scharf der siebte, achte oder neunte Tag (`kuendigung_ohne_feiertage_scharf`). Wer später kündigt, steht nie schlechter da (`kuendigung_spaeter_bleibt_wirksam`).
-  Eine abgegebene Stellungnahme genügt immer (`stellungnahme_genuegt`); ohne Verständigung ist die Kündigung (Lesart) immer unwirksam (`ohne_verstaendigung_unwirksam`), ohne Betriebsrat entfällt das Vorverfahren immer (`ohne_betriebsrat_kein_vorverfahren`).
+  Bei bestehendem Betriebsrat und Verständigung genügt eine abgegebene Stellungnahme an jedem Tag (`stellungnahme_genuegt`); ohne Verständigung ist die Kündigung bei bestehendem Betriebsrat (Lesart) an jedem Tag unwirksam (`ohne_verstaendigung_unwirksam`; bei zweifelhafter Verständigung bleibt der Ausgang offen), ohne Betriebsrat entfällt das Vorverfahren (`ohne_betriebsrat_kein_vorverfahren`).
   **Grenze:** Das Modell behandelt einen Kündigungstag vor dem Tag der Verständigung wie einen Tag innerhalb der Frist (`unwirksamVorAblaufDerFrist`) und nicht als `unwirksamOhneVerstaendigung`; die Eingabe `Verstaendigung.am v` setzt eine Verständigung vor der Kündigung voraus.
 * **Die Anfechtungsfristen für alle Zugangstage:** Der Arbeitnehmer hat ohne Widerspruch des Betriebsrats und ohne Betriebsrat mit Errichtungspflicht ein Fristende von mindestens 14 Tagen nach dem Zugang (`anfechtung_zwei_wochen`); der Betriebsrat hat nur nach Widerspruch auf Verlangen
-  des Arbeitnehmers eine Frist (`betriebsrat_nur_nach_widerspruch_und_verlangen`); nach Widerspruch kommt die Frist des Arbeitnehmers mindestens 14 Tage nach der des Betriebsrats (`arbeitnehmer_nach_widerspruch`). Ein späterer Zugang gibt nie ein früheres Fristende, aber nicht
-  streng später (`anfechtung_zugang_mono`; Beispiel: Zugang am 18., 19. und 21. 12. 2026 haben dasselbe Fristende, den 4. 1. 2027). Eine rechtzeitige Anfechtung bleibt rechtzeitig, wenn sie früher erhoben wird (`rechtzeitig_frueher_auch`, `rechtzeitig_gdw`).
+  des Arbeitnehmers eine Frist (`betriebsrat_nur_nach_widerspruch_und_verlangen`); nach Widerspruch kommt die Frist des Arbeitnehmers mindestens 14 Tage nach der des Betriebsrats (`arbeitnehmer_nach_widerspruch`). Ein späterer Zugang gibt (Arbeitnehmer, bestehender Betriebsrat ohne Stellungnahme) nie ein früheres Fristende, aber nicht
+  streng später (`anfechtung_zugang_mono` für „nie früher“, das Beispiel danach für „nicht streng“; Beispiel: Zugang am 18., 19. und 21. 12. 2026 haben dasselbe Fristende, den 4. 1. 2027). Eine rechtzeitige Anfechtung bleibt rechtzeitig, wenn sie früher erhoben wird (`rechtzeitig_frueher_auch`, `rechtzeitig_gdw`).
 * **Beratungsfrist der Entlassung (Anwendung, `dritterArbeitstag_montagBisFreitag`):** Im Betriebskalender Montag bis Freitag liegt der dritte Arbeitstag nach der Verständigung nie weniger als drei und nie mehr als fünf Kalendertage danach (3, 4 oder 5 je nach Wochentag).
   Ob „Arbeitstag“ in § 106 Abs 1 wie in der Rechtsprechung zu § 105 Abs 1 (RS0111403) zu lesen ist, ist eine **Analogie**; der Kalender ist ein Beispiel (der Betriebskalender ist im Modell Parameter).
 
@@ -147,7 +147,7 @@ theorem kuendigung_am_gdw_tage (k : Kalender) (v tag : Datum)
   obtain ⟨g, j⟩ := wochenfristEnde_ok k v
   rw [lt_iff_toTag _ _ g ht j ht2, wochenfristEnde_toTag]
 
-/-- **Bis zum siebten Tag nach der Verständigung ist die Kündigung ohne Stellungnahme in jedem Kalender unwirksam** (§ 105 Abs 2 Satz 2 ArbVG, für alle Kündigungstage bis `v + 7`). Das Modell behandelt dabei auch Tage vor der Verständigung wie Tage innerhalb der Frist; eine Verständigung, die erst nach der Kündigung kommt, ist nach OGH RS0051587 keine Verständigung von der beabsichtigten Kündigung und wäre `Verstaendigung.keine` (Grenze der Eingabe, nicht des Satzes). -/
+/-- **Bis zum siebten Tag nach der Verständigung ist die Kündigung ohne Stellungnahme in jedem Kalender unwirksam** (§ 105 Abs 2 Satz 2 ArbVG, für alle Kündigungstage bis `v + 7`). Das Modell behandelt dabei auch Tage vor der Verständigung wie Tage innerhalb der Frist; nach OGH RS0051587 ist eine am selben Tag mit der Kündigung übergebene Gleichschrift keine Verständigung von der beabsichtigten Kündigung; dass das für eine spätere Verständigung ebenso gilt, ist eine Analogie, und sie wäre dann `Verstaendigung.keine` (Grenze der Eingabe, nicht des Satzes). -/
 theorem kuendigung_bis_sieben_tage (k : Kalender) (v tag : Datum)
     (ht : tag.gueltig = true) (ht2 : 2000 ≤ tag.jahr) (h : tag.toTag ≤ v.toTag + 7) :
     kuendigungAusgesprochen k .betriebsratBesteht (.am v) false tag = .unwirksamVorAblaufDerFrist := by
@@ -254,7 +254,7 @@ theorem zweiWochenEnde_ohne_feiertage (k : Kalender) (hk : k.freieTage = []) (z 
   rw [hw] at this
   exact this
 
-/-- **Zwei Wochen ab Zugang für den Arbeitnehmer** (§ 105 Abs 4 Satz 4 und 6, § 107 ArbVG): Besteht ein Betriebsrat, der nicht widersprochen hat (keine Stellungnahme oder Zustimmung), oder besteht keiner trotz Errichtungspflicht, gibt es für jeden Zugangstag, jede Verständigung vom Ausspruch und jeden Kalender ein Fristende `e` mit mindestens 14 und höchstens 28 Tagen Abstand zum Zugang. Das Ende ist ein gültiges Datum ab 2000. -/
+/-- **Zwei Wochen ab Zugang für den Arbeitnehmer** (§ 105 Abs 4, § 107 ArbVG): Besteht ein Betriebsrat, der nicht widersprochen hat (keine Stellungnahme oder Zustimmung), oder besteht keiner trotz Errichtungspflicht, gibt es für jeden Zugangstag, jede Verständigung vom Ausspruch und jeden Kalender ein Fristende `e` mit mindestens 14 und höchstens 28 Tagen Abstand zum Zugang (die 28 ist die Modellgrenze `maxVerschiebung`). Das Ende ist ein gültiges Datum ab 2000. -/
 theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
     (hl : lage = .betriebsratBesteht ∨ lage = .keinBetriebsratAberZuErrichten)
     (br : BrStellung) (hbr : lage = .betriebsratBesteht → br ≠ .widerspruch) (verlangt : Bool) (vom z : Datum) :
@@ -268,13 +268,13 @@ theorem anfechtung_zwei_wochen (k : Kalender) (lage : BrLage)
     cases br <;> simp_all [anfechtungsfrist]
   · simp [anfechtungsfrist]
 
-/-- **Der Betriebsrat hat nur dann eine Anfechtungsfrist, wenn er besteht, ausdrücklich widersprochen hat und der Arbeitnehmer es verlangt hat** (§ 105 Abs 4 Satz 1 und 2 ArbVG, RS0133000): In jedem anderen Fall liefert `anfechtungsfrist` für den Betriebsrat nie ein Fristende. -/
+/-- **Der Betriebsrat hat nur dann eine Anfechtungsfrist, wenn er besteht, ausdrücklich widersprochen hat und der Arbeitnehmer es verlangt hat** (§ 105 Abs 4 ArbVG, RS0133000): In jedem anderen Fall liefert `anfechtungsfrist` für den Betriebsrat nie ein Fristende. -/
 theorem betriebsrat_nur_nach_widerspruch_und_verlangen (k : Kalender) (lage : BrLage) (br : BrStellung) (verlangt : Bool)
     (vom z : Datum) (e : Datum) (h : anfechtungsfrist k lage .betriebsrat br verlangt vom z = .bis e) :
     lage = .betriebsratBesteht ∧ br = .widerspruch ∧ verlangt = true := by
   cases lage <;> cases br <;> cases verlangt <;> simp_all [anfechtungsfrist]
 
-/-- **Nach Widerspruch ficht der Arbeitnehmer nach dem Betriebsrat an:** Auf Verlangen des Arbeitnehmers endet die Frist des Betriebsrats mindestens sieben Tage nach der Verständigung, die des Arbeitnehmers mindestens 14 Tage nach dem Betriebsratsende (also strikt später) und höchstens 28 Tage danach (§ 105 Abs 4 Satz 2 und 3 ArbVG; Modellgrenze für die 28). -/
+/-- **Nach Widerspruch ficht der Arbeitnehmer nach dem Betriebsrat an:** Auf Verlangen des Arbeitnehmers endet die Frist des Betriebsrats mindestens sieben Tage nach der Verständigung, die des Arbeitnehmers mindestens 14 Tage nach dem Betriebsratsende (also strikt später) und höchstens 28 Tage danach (§ 105 Abs 4 ArbVG; Modellgrenze für die 28). -/
 theorem arbeitnehmer_nach_widerspruch (k : Kalender) (vom z : Datum) :
     ∃ eBr eAn, anfechtungsfrist k .betriebsratBesteht .betriebsrat .widerspruch true vom z = .bis eBr ∧
       anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .widerspruch true vom z = .bis eAn ∧
@@ -282,7 +282,7 @@ theorem arbeitnehmer_nach_widerspruch (k : Kalender) (vom z : Datum) :
   refine ⟨wochenfristEnde k vom, Datum.ofTag (AVG.Fristen.fristEndeWochen k (wochenfristEnde k vom).toTag 2), by simp [anfechtungsfrist], by simp [anfechtungsfrist], (wochenfrist_grenzen k vom).1, ?_⟩
   exact zweiWochenEnde_grenzen k _
 
-/-- **Wer später zugestellt bekommt, hat nie ein früheres Fristende** (Arbeitnehmer, Betriebsrat ohne Widerspruch; nicht streng: mehrere Zugangstage können dasselbe Fristende haben, siehe das Beispiel zu Samstag und Neujahr). -/
+/-- **Wer später zugestellt bekommt, hat nie ein früheres Fristende** (Arbeitnehmer bei bestehendem Betriebsrat ohne Widerspruch und ohne Stellungnahme; für Zustimmung und für einen fehlenden Betriebsrat mit Errichtungspflicht gilt dieselbe Rechnung, ist hier aber nicht eigens bewiesen; nicht streng: mehrere Zugangstage können dasselbe Fristende haben, siehe das Beispiel zu Samstag und Neujahr). -/
 theorem anfechtung_zugang_mono (k : Kalender) (z z' vom : Datum) (hz : z.toTag ≤ z'.toTag) (e e' : Datum)
     (h : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z = .bis e)
     (h' : anfechtungsfrist k .betriebsratBesteht .arbeitnehmer .keineStellungnahme false vom z' = .bis e') :
@@ -497,7 +497,7 @@ theorem dritterArbeitstag_montagBisFreitag (v : Datum) (hv : v.gueltig = true) (
 /-! ## Beispiele zu den allgemeinen Sätzen -/
 
 /-- Beispiel zu `wochenfrist_grenzen` und `wochenfristEnde_ohne_feiertage`: Verständigung am Samstag, 5. 12. 2026: Ohne Feiertage endet die Wochenfrist nach neun Tagen (Montag, 14. 12.), bei Verständigung am Montag, 7. 12. nach sieben (Montag, 14. 12.),
-    mit dem Kalender 2026 (der 8. 12. ist Feiertag) fällt das Ende bei Beginn am Montag, 7. 12. auf den 14. 12. -/
+    mit dem Kalender 2026 ergibt sich bei Beginn am Montag, 7. 12. dasselbe Ende (der Feiertag 8. 12. liegt in der Frist, nicht an ihrem Ende). -/
 example : (wochenfristEnde ({} : Kalender) ⟨2026, 12, 5⟩) = ⟨2026, 12, 14⟩ ∧
     (wochenfristEnde ({} : Kalender) ⟨2026, 12, 7⟩) = ⟨2026, 12, 14⟩ ∧
     (wochenfristEnde ({} : Kalender) ⟨2026, 12, 5⟩).toTag = Datum.toTag ⟨2026, 12, 5⟩ + 9 ∧
@@ -509,6 +509,17 @@ example : (wochenfristEnde ({} : Kalender) ⟨2026, 12, 5⟩) = ⟨2026, 12, 14�
 example : Datum.toTag ⟨2026, 12, 5⟩ + 7 ≤ (wochenfristEnde kalender2026 ⟨2026, 12, 5⟩).toTag ∧
     (wochenfristEnde kalender2026 ⟨2026, 12, 5⟩).toTag ≤ Datum.toTag ⟨2026, 12, 5⟩ + 7 + 14 :=
   wochenfrist_grenzen kalender2026 ⟨2026, 12, 5⟩
+
+/-- Beispiel zu `wochenfristEnde_ohne_feiertage` und `zweiWochenEnde_ohne_feiertage` (Sonntag und Samstag): Ohne Feiertage endet die Wochenfrist bei Beginn am Sonntag, 6. 12. 2026 nach acht Tagen (Montag, 14. 12.); zwei Wochen ab Samstag, 5. 12. enden nach 16 Tagen
+    (Montag, 21. 12.), ab Sonntag, 6. 12. nach 15 Tagen (Montag, 21. 12.), ab Montag, 7. 12. nach 14 Tagen. -/
+example : (wochenfristEnde ({} : Kalender) ⟨2026, 12, 6⟩) = ⟨2026, 12, 14⟩ ∧
+    (wochenfristEnde ({} : Kalender) ⟨2026, 12, 6⟩).toTag = Datum.toTag ⟨2026, 12, 6⟩ + 8 ∧
+    anfechtungsfrist ({} : Kalender) .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 5⟩ ⟨2026, 12, 5⟩ = .bis ⟨2026, 12, 21⟩ ∧
+    anfechtungsfrist ({} : Kalender) .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 6⟩ ⟨2026, 12, 6⟩ = .bis ⟨2026, 12, 21⟩ ∧
+    anfechtungsfrist ({} : Kalender) .betriebsratBesteht .arbeitnehmer .keineStellungnahme false ⟨2026, 12, 7⟩ ⟨2026, 12, 7⟩ = .bis ⟨2026, 12, 21⟩ ∧
+    (Datum.ofTag (AVG.Fristen.fristEndeWochen ({} : Kalender) (Datum.toTag ⟨2026, 12, 5⟩) 2)).toTag = Datum.toTag ⟨2026, 12, 5⟩ + 16 ∧
+    (Datum.ofTag (AVG.Fristen.fristEndeWochen ({} : Kalender) (Datum.toTag ⟨2026, 12, 6⟩) 2)).toTag = Datum.toTag ⟨2026, 12, 6⟩ + 15 := by
+  decide +kernel
 
 /-- Beispiel zu `kuendigung_bis_sieben_tage`: Verständigung am 2. 3. 2026, Kündigung am 9. 3. 2026 ohne Stellungnahme: unwirksam. -/
 example : kuendigungAusgesprochen kalender2026 .betriebsratBesteht (.am ⟨2026, 3, 2⟩) false ⟨2026, 3, 9⟩ = .unwirksamVorAblaufDerFrist :=
