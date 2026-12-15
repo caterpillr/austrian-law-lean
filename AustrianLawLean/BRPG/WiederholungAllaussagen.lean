@@ -5,8 +5,9 @@ import AustrianLawLean.BRPG.Pruefung
 
 Fassung: wie `AustrianLawLean.BRPG.Pruefung` (RIS, geltende Fassung am 13. Dezember 2026; § 7 `NOR40192072`).
 Dieses Modul ändert keine Definition von `Pruefung`; es beweist für alle gültigen Daten (ab dem Jahr 2000, dem Bereich
-von `Datum.toTag`), was dort nur an einzelnen Daten mit `decide` und als Abstand von 60 bis 63 Tagen
-(`wiederholung_abstand`) gezeigt ist.
+von `Datum.toTag`), was dort noch fehlt: die Monotonie der Frist, den Vergleich der beiden Lesarten des Fristbeginns
+und die Zahl der Antritte. Den Abstand von 60 bis 63 Tagen (`wiederholung_abstand`) beweist `Pruefung` schon für alle
+gültigen Daten ab 2000; er wird hier benutzt. Alle Sätze mit Daten gelten unter dieser Voraussetzung.
 
 § 7 Abs 4 BRPG: „Nicht bestandene Teilprüfungen oder Teilprüfungen, die gemäß Abs. 3 nicht beurteilt wurden, dürfen
 jeweils nach Ablauf von zwei Monaten höchstens dreimal wiederholt werden.“
@@ -23,21 +24,22 @@ Tag nicht, ab dem die zwei Monate laufen; das Modell nimmt den Tag der negativen
   Tag wiederholen darf, darf es an jedem späteren (`wiederholungZulaessig_mono`). Wegen der Klemmregel kann der früheste
   Tag gleich sein (Beurteilung am 30. und am 31. Dezember 2026: beide ab 1. März 2027,
   `fruehesteWiederholung_nicht_streng`).
-* **Die beiden Lesarten des Fristbeginns gehen um höchstens drei Tage über den Abstand der Anknüpfungstage hinaus
-  auseinander** (`lesarten_abstand`): Liegen Prüfungstag `p` und Tag der Beurteilung `b` `k` Tage auseinander, dann
+* **Die beiden Lesarten des Fristbeginns weichen um höchstens drei Tage vom Abstand der Anknüpfungstage ab**
+  (`lesarten_abstand`): Liegen Prüfungstag `p` und Tag der Beurteilung `b` `k` Tage auseinander, dann
   liegen die frühesten Wiederholungstage nach der einen und der anderen Lesart zwischen `k - 3` und `k + 3` Tagen
-  auseinander (die Monate haben 59 bis 62 Tage). Beide Enden werden erreicht (`lesarten_abstand_grenzen`).
+  auseinander (zwei Monate haben 59 bis 62 Tage). Beide Enden werden erreicht (`lesarten_abstand_grenzen`).
 * **Liegt die Beurteilung mehr als drei Tage nach dem Prüfungstag, ist die Lesart nie gleichgültig**
   (`lesarten_verschieden`): Der Beginn ab dem Prüfungstag ergibt dann einen strikt früheren Wiederholungstag als der ab
   der Beurteilung. Bei einer Korrekturdauer von bis zu drei Tagen kann es gleich ausgehen, muss es aber nicht.
   Beispiel des Issues: Klausur am 10. Jänner 2027, „Nicht genügend“ am 31. Jänner 2027 → 11. März oder 1. April 2027
   (`lesarten_beispiel_issue`).
-* **Höchstens vier Antritte je Teilprüfung:** Wer an einer Teilprüfung nach `n` Fehlversuchen noch antreten darf,
-  durfte es auch nach jeder kleineren Zahl (`weitererAntritt_antiton`).
+* **Monotonie der Antritte** (`weitererAntritt_antiton`, trivial, ausgewiesen): Wer an einer Teilprüfung nach `n`
+  Fehlversuchen noch antreten darf, durfte es auch nach jeder kleineren Zahl. Dass nach vier Fehlversuchen kein
+  Antritt mehr bleibt, zeigt `Pruefung.wiederholung_grenzen`.
 
 ## Nicht modelliert
 
-Welche Lesart gilt, ist offen (Issue #1053); nicht modelliert ist ferner, welche Teilprüfung bei einer Prüfung mit
+Welche Lesart gilt, ist offen (Issue #1053); eine dritte Anknüpfung (etwa Zustellung der Beurteilung) wird nicht gerechnet; nicht modelliert ist ferner, welche Teilprüfung bei einer Prüfung mit
 mehreren Teilen den Beginn setzt. Keine Aussage über die Auslegung durch Gerichte.
 
 Keine Rechtsauskunft. Siehe README.
