@@ -138,7 +138,8 @@ der geltenden Fassung keine Rechtsprechung gefunden).
   dann keinen Hauptwohnsitz, wenn an keinem Wohnsitz der Mittelpunkt der Lebensbeziehungen liegt. Nennt es einen Wohnsitz,
   dann liegt dort ein Mittelpunkt, und jeder andere Wohnsitz mit Mittelpunkt hat ein echt geringeres Naheverhältnis (das
   „überwiegende Naheverhältnis“ des § 1 Abs 7). Angefügte Wohnsitze ohne Mittelpunkt ändern das Ergebnis nie, wie hoch ihr
-  Naheverhältnis auch ist.
+  Naheverhältnis auch ist, und das an jeder Stelle der Liste (`ohne_mittelpunkt_ueberall_egal`); die Reihenfolge der Aufzählung
+  ändert das Ergebnis nie (`hauptwohnsitz_perm`).
 * **Wer länger bleibt, wird nie frei (`laenger_bleibt_pflicht`):** Ist eine Unterkunftnahme zu melden, dann auch jede gleiche,
   die später endet. Die Ausnahmen nach der Dauer (§ 2 Abs 2 Z 1: drei Tage; Abs 3 Z 1: zwei Monate unentgeltlich) und § 1 Abs 4
   wirken nur für kurze Aufenthalte. Grenzen beidseitig: `drei_tage_grenze`, `zwei_monate_grenze` (am Monatsende klemmt die
@@ -548,7 +549,8 @@ theorem eindeutig_ueberwiegt (ws : List Wohnsitz) (i : Nat) (h : hauptwohnsitz w
 
 /-- Befund (für jede Liste): Wohnsitze ohne Mittelpunkt der Lebensbeziehungen, die an die Liste angefügt werden, ändern das
     Ergebnis nicht, wie hoch ihr Naheverhältnis auch ist (etwa eine Ferienwohnung, in der man viel Zeit verbringt). Bewiesen
-    für das Anfügen am Ende; dass die Reihenfolge allgemein gleichgültig ist, ist nicht bewiesen. -/
+    für das Anfügen am Ende; für jede Stelle und jede Reihenfolge siehe `hauptwohnsitz_perm` und
+    `ohne_mittelpunkt_ueberall_egal`. -/
 theorem ohne_mittelpunkt_egal (ws extra : List Wohnsitz) (h : ∀ w ∈ extra, w.mittelpunkt = false) :
     hauptwohnsitz (ws ++ extra) = hauptwohnsitz ws := by
   have hk : kandidaten (ws ++ extra) = kandidaten ws := by
@@ -556,6 +558,85 @@ theorem ohne_mittelpunkt_egal (ws extra : List Wohnsitz) (h : ∀ w ∈ extra, w
     simp [kandidaten, List.filter_append, he]
   rw [hauptwohnsitz_eq, hauptwohnsitz_eq]
   simp only [spitze, hoechstesNaheverhaeltnis, hk]
+
+/-- Hilfssatz: Das höchste Naheverhältnis hängt nicht von der Reihenfolge ab (Maximum ist vertauschbar). -/
+theorem hoechstes_perm {ws ws' : List Wohnsitz} (h : ws.Perm ws') :
+    hoechstesNaheverhaeltnis ws = hoechstesNaheverhaeltnis ws' := by
+  unfold hoechstesNaheverhaeltnis kandidaten
+  exact (h.filter _).foldl_eq' (fun x _ y _ z => by simp only [Nat.max_assoc, Nat.max_comm x.naheverhaeltnis y.naheverhaeltnis]) 0
+
+/-- Hilfssatz: Eine Umordnung der Wohnsitze ordnet auch die Spitze nur um. -/
+theorem spitze_perm {ws ws' : List Wohnsitz} (h : ws.Perm ws') : (spitze ws).Perm (spitze ws') := by
+  unfold spitze
+  rw [hoechstes_perm h]
+  exact (h.filter _).filter _
+
+/-- Befund (für jede Umordnung, § 1 Abs 7): Die Reihenfolge, in der die Wohnsitze aufgezählt werden, ändert das Ergebnis
+    nie: Sind zwei Listen Umordnungen voneinander, liefert das Modell denselben Hauptwohnsitz (oder beide `keiner`
+    beziehungsweise `gleichstand`). Das Gesetz kennt keine Reihenfolge der Wohnsitze; das Modell führt keine ein. -/
+theorem hauptwohnsitz_perm {ws ws' : List Wohnsitz} (h : ws.Perm ws') :
+    hauptwohnsitz ws = hauptwohnsitz ws' := by
+  rw [hauptwohnsitz_eq, hauptwohnsitz_eq]
+  have hp := spitze_perm h
+  generalize spitze ws = a at *
+  generalize spitze ws' = b at *
+  match a, b, hp with
+  | [], b, hp => rw [List.perm_nil.mp hp.symm]
+  | [w], b, hp => rw [List.perm_singleton.mp hp.symm]
+  | a1 :: a2 :: a3, b, hp =>
+    cases b with
+    | nil => exact absurd (List.perm_nil.mp hp) (by simp)
+    | cons b1 bt =>
+      cases bt with
+      | nil => exact absurd (List.perm_singleton.mp hp) (by simp)
+      | cons b2 b3 => rfl
+
+/-- Befund (für jede Stelle): Wohnsitze ohne Mittelpunkt der Lebensbeziehungen ändern das Ergebnis nie, wo immer sie in die
+    Liste eingefügt werden (vorn, in der Mitte oder hinten) und wie hoch ihr Naheverhältnis auch ist. Verallgemeinert
+    `ohne_mittelpunkt_egal` (nur Anfügen am Ende). -/
+theorem ohne_mittelpunkt_ueberall_egal (vor extra nach : List Wohnsitz)
+    (h : ∀ w ∈ extra, w.mittelpunkt = false) :
+    hauptwohnsitz (vor ++ extra ++ nach) = hauptwohnsitz (vor ++ nach) := by
+  have hp : (vor ++ extra ++ nach).Perm ((vor ++ nach) ++ extra) := by
+    rw [List.append_assoc, List.append_assoc]
+    exact List.Perm.append_left vor List.perm_append_comm
+  rw [hauptwohnsitz_perm hp]
+  exact ohne_mittelpunkt_egal _ _ h
+
+/-- Beispiel für beide Sätze: Ein Wohnsitz ohne Mittelpunkt (Kennung 9, Naheverhältnis 99) vorn eingefügt oder
+    in der Mitte ändert nichts; umgekehrte Reihenfolge liefert denselben Hauptwohnsitz (Kennung 2). -/
+example :
+    hauptwohnsitz [{ id := 9, mittelpunkt := false, naheverhaeltnis := 99 },
+      { id := 1, mittelpunkt := true, naheverhaeltnis := 5 },
+      { id := 2, mittelpunkt := true, naheverhaeltnis := 8 }] = .eindeutig 2 ∧
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 },
+      { id := 9, mittelpunkt := false, naheverhaeltnis := 99 },
+      { id := 2, mittelpunkt := true, naheverhaeltnis := 8 }] = .eindeutig 2 ∧
+    hauptwohnsitz [{ id := 2, mittelpunkt := true, naheverhaeltnis := 8 },
+      { id := 1, mittelpunkt := true, naheverhaeltnis := 5 }] = .eindeutig 2 ∧
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 8 },
+      { id := 2, mittelpunkt := true, naheverhaeltnis := 8 }] = .gleichstand ∧
+    hauptwohnsitz [{ id := 2, mittelpunkt := true, naheverhaeltnis := 8 },
+      { id := 1, mittelpunkt := true, naheverhaeltnis := 8 }] = .gleichstand := by
+  decide
+
+/-- Anwendung von `hauptwohnsitz_perm` auf konkrete Listen: Vertauschen zweier Wohnsitze. -/
+example :
+    hauptwohnsitz [{ id := 2, mittelpunkt := true, naheverhaeltnis := 8 },
+      { id := 1, mittelpunkt := true, naheverhaeltnis := 5 }] =
+    hauptwohnsitz [{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 },
+      { id := 2, mittelpunkt := true, naheverhaeltnis := 8 }] :=
+  hauptwohnsitz_perm (List.Perm.swap _ _ [])
+
+/-- Anwendung von `ohne_mittelpunkt_ueberall_egal` auf konkrete Listen: Einfügen eines Wohnsitzes ohne Mittelpunkt in der
+    Mitte. -/
+example :
+    hauptwohnsitz ([{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 }] ++
+      [{ id := 9, mittelpunkt := false, naheverhaeltnis := 99 }] ++
+      [{ id := 2, mittelpunkt := true, naheverhaeltnis := 8 }]) =
+    hauptwohnsitz ([{ id := 1, mittelpunkt := true, naheverhaeltnis := 5 }] ++
+      [{ id := 2, mittelpunkt := true, naheverhaeltnis := 8 }]) :=
+  ohne_mittelpunkt_ueberall_egal _ _ _ (by decide)
 
 /-! ## § 2: Meldepflicht und Ausnahmen -/
 
