@@ -1,4 +1,5 @@
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
+import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 
 /-!
@@ -57,6 +58,40 @@ open TourismusAbg.Tourismusbeitrag in
     **Antwort:** Ja: Der Satz von 0,29 bis 0,32 Promille ergäbe unter 4 Euro, die Abgabe beträgt aber mindestens 16,35 Euro (§ 6 Abs 1 K-TAG, unabhängig von der Gruppe). Die Zuordnung deines Berufs zur Abgabegruppe wurde nicht gelesen. -/
 theorem frage_kaernten_mindestens :
     ktagBeitrag 7 0 1000000 = 1635 ∧ ktagBeitrag 7 2 1000000 = 1635 := by
+  decide
+
+/-! ## Silvester als 15. Geburtstag: Tirol und Niederösterreich -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Mein Kind ist am 1. Jänner 2011 geboren und übernachtet zu Silvester 2026 (31. Dezember) in einer Pension. Ist es in Tirol von der Aufenthaltsabgabe befreit?
+    **Antwort:** Ja: Tirol befreit Nächtigungen „bis zum Ende des Kalenderjahres, in dem sie das 15. Lebensjahr vollenden“, hier 2026. In Niederösterreich (Befreiung „bis zum vollendeten 15. Lebensjahr“, nach der Lesart des Modells: noch nicht 15 Jahre alt) wäre es am 31. Dezember 2026 mit genau 15 Jahren nicht mehr befreit.
+    Die Tiroler Grenze ist nie strenger als die niederösterreichische (`TourismusAbg.NaechtigungsabgabeAllaussagen.kalenderjahr_nie_strenger`). Die Lesart der niederösterreichischen Grenze ist nicht durch eine Entscheidung belegt. -/
+theorem frage_silvester_tirol_noe :
+    altersBefreit (abgabe .tirol).altersgrenze ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = true ∧
+    altersBefreit (abgabe .niederoesterreich).altersgrenze ⟨2011, 1, 1⟩ ⟨2026, 12, 31⟩ = false := by
+  decide
+
+/-! ## Gemeindesatz in Salzburg -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Darf eine Salzburger Gemeinde ohne Tourismusverband im Jänner 2027 eine allgemeine Nächtigungsabgabe von 0,60 Euro je Nacht festsetzen?
+    **Antwort:** Nein: Der Höchstbetrag beträgt ab 1. Oktober 2026 3,50 Euro, und „20 % des in Betracht kommenden Höchstbetrages dürfen nicht unterschritten werden“, also mindestens 0,70 Euro. Bis 30. September 2026 waren 0,60 Euro zulässig (Untergrenze 20 % von 3,00 Euro).
+    Dazu kommt der Mobilitätsbeitrag von 0,50 Euro je Nächtigung (ab 1. Mai 2027 1,10 Euro). -/
+theorem frage_salzburg_untergrenze :
+    betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 60) = .satzUnzulaessig ∧
+    betragOhneBefreiung .salzburg 202701 .beherbergung .gesetz (some 70) = .betrag 70 50 ∧
+    betragOhneBefreiung .salzburg 202609 .beherbergung .gesetz (some 60) = .betrag 60 50 := by
+  simp only [TourismusAbg.NaechtigungsabgabeAllaussagen.salzburg_rahmen_c]; decide
+
+/-! ## Eine Familie in Tirol -/
+
+open TourismusAbg.Naechtigungsabgabe in
+/-- **Frage:** Zwei Erwachsene und ein achtjähriges Kind übernachten im Februar 2027 drei Nächte in einer Pension in Tirol. Zahlen sie insgesamt mehr als 15 Euro Aufenthaltsabgabe?
+    **Antwort:** Ja: 15,60 Euro. Das Kind ist befreit (Lesart des Modells: bis zum Ende des Kalenderjahres der Vollendung des 15. Lebensjahres), die zwei Erwachsenen zahlen je Nacht 2,60 Euro (Betrag im Gesetz, ohne Verordnung für das Gebiet des Tourismusverbandes; welche Verordnung gilt, wurde nicht gelesen).
+    Die Abgabe für drei Nächte ist das Dreifache der Abgabe für eine Nacht (`TourismusAbg.NaechtigungsabgabeAllaussagen.summe_linear_in_naechten`). -/
+theorem frage_tirol_familie :
+    summe .tirol 202702 .beherbergung .gesetz none ⟨2027, 2, 1⟩ 3
+      [⟨⟨1985, 1, 1⟩, false, none⟩, ⟨⟨1987, 1, 1⟩, false, none⟩, ⟨⟨2018, 9, 1⟩, false, none⟩] = some 1560 := by
   decide
 
 end AustrianLawLean.Fragen.Tourismusabgaben
