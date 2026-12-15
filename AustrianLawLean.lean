@@ -1876,6 +1876,7 @@ import AustrianLawLean.HeimarbG.Urlaub
 import AustrianLawLean.BSchEG.Anspruch
 import AustrianLawLean.BSchEG.Hoehe
 import AustrianLawLean.Faelle.Schlechtwetter
+import AustrianLawLean.Faelle.ElternKindPass
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Campingplatz
 import AustrianLawLean.KtnCPG.Bewilligung
@@ -1900,6 +1901,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2050,3 +2052,5 @@ import AustrianLawLean.ABGB.UebergangFundHaftung
 import AustrianLawLean.ABGB.UebergangObsorge2001
 import AustrianLawLean.ABGB.UebergangSachwalter
 import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.EKPG.Datenhaltung
+import AustrianLawLean.EKPG.Untersuchungsprogramm
