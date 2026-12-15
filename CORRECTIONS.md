@@ -81,3 +81,4 @@ Nicht jeder gemeldete „Fehler“ ist ein Defekt im Modell — oft zeigt die Na
   Modell belässt aber `strafdrohung = none`. Bewusst so belassen: `Ergebnis` trägt die Norm (nach Definition von
   `Ergebnis.strafdrohung` gibt es genau bei `.norm _` eine Strafdrohung), und für die Diversion (§ 198 Abs 2 Z 2 StPO,
   „keine schwere Schuld“) sowie den Schuldspruch macht die Unterscheidung zwischen Abs 1 und Abs 2 einen Unterschied.
+* **`WKlG/Verfahren.lean` `ausgang` (Nachtrag zu #1047, VwGH 2006/05/0265):** alt: `unvollstaendig` an jedem Stichtag, sobald die Zustimmung am Fristende fehlt, und vor einer rechtskräftigen Untersagung oder Versagung; neu: bei fehlender Zustimmung am Fristende erst ab dem letzten Tag des dreimonatigen Zeitraums (davor `schwebend`, als Vereinfachung benannt), Untersagung und Versagung gehen vor. `zustimmung_am_fristende` hat die entsprechenden Annahmen.
