@@ -54,7 +54,9 @@ inductive Tatbestand where
   | verordnungUndWeisung
   /-- § 4 Abs 3 Z 1 bis 6: Tierhaltung, gefährliche Tiere, Bewilligungsauflagen, Zutritt, Pisten, Zelte. -/
   | aufzaehlungAbs3
-  /-- § 4a Abs 3: Jugendliche, deren soziale Leistung nicht erbracht wird oder ohne Zustimmung bleibt. -/
+  /-- § 4a Abs 3 (Sonderstrafrahmen für Jugendliche, keine Strafbestimmung des § 4): die soziale Leistung erscheint
+  nicht wirkungsvoll, oder der Jugendliche und der gesetzliche Vertreter haben nicht zugestimmt. Die Lesart, dass
+  schon eine der beiden Verweigerungen genügt, ist nicht geprüft. -/
   | jugendlicherOhneLeistung
   deriving DecidableEq, Repr
 
@@ -70,14 +72,15 @@ def strafrahmen : Tatbestand → Strafrahmen
 def geldstrafeZulaessig (t : Tatbestand) (betrag : Nat) : Bool :=
   decide (betrag ≤ (strafrahmen t).geldstrafeEuro)
 
-/-- Befund: Die Ersatzfreiheitsstrafe fehlt im Landesgesetz genau außer beim Jugendlichen-Fall. -/
-theorem stmk_ess_nur_vstg : ∀ t : Tatbestand, t ≠ .jugendlicherOhneLeistung →
-    (strafrahmen t).ersatz = .nichtBestimmt := by
+/-- Befund: Das Landesgesetz regelt die Ersatzfreiheitsstrafe genau außer beim Jugendlichen-Fall nicht
+(dort gilt § 16 Abs 2 VStG, zwei Wochen; siehe `Ersatz.hoechstWochen_nichtBestimmt`). -/
+theorem stmk_ess_nur_vstg : ∀ t : Tatbestand,
+    (strafrahmen t).ersatz = .nichtBestimmt ↔ t ≠ .jugendlicherOhneLeistung := by
   intro t; cases t <;> decide
 
-/-- Befund: Jugendliche ohne soziale Leistung haben keine Ersatzfreiheitsstrafe. -/
+/-- Befund: Jugendliche im Fall des § 4a Abs 3 bekommen höchstens 218 Euro und keine Ersatzfreiheitsstrafe. -/
 theorem stmk_jugend_keine_ersatzfreiheit :
-    (strafrahmen .jugendlicherOhneLeistung).ersatz = .verboten := rfl
+    strafrahmen .jugendlicherOhneLeistung = ⟨218, .verboten⟩ := rfl
 
 /-- Befund: Jeder Strafrahmen des StLSG liegt innerhalb von § 16 Abs 2 VStG. -/
 theorem stmk_ess_zulaessig : ∀ t : Tatbestand, (strafrahmen t).essZulaessig = true := by

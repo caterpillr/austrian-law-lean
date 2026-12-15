@@ -27,14 +27,14 @@ die Geldstrafe nicht eingebracht wird, eine Ersatzfreiheitsstrafe von sechs Woch
 **Antwort:** Ja, nach § 10 Abs 1 lit c Oö. Polizeistrafgesetz bis zu sechs Wochen, bei einer Geldstrafe bis
 14.500 Euro. -/
 theorem frage_ooe_veranlassen_sechs_wochen :
-    (strafrahmen .betteleiVeranlassen).ersatz = .wochen 6 := by decide
+    strafrahmen .betteleiVeranlassen = ⟨14500, .wochen 6⟩ := by decide
 
 open AustrianLawLean.StLSG.Strafen in
-/-- **Frage:** In der Steiermark erbringt eine Jugendliche die vorgeschriebene soziale Leistung nicht, und
-die Eltern stimmen ihr nicht zu. Kann sie zu einer Ersatzfreiheitsstrafe verurteilt werden?
+/-- **Frage:** In der Steiermark stimmen eine Jugendliche und ihr gesetzlicher Vertreter einer sozialen
+Leistung nicht zu. Kann sie zu einer Ersatzfreiheitsstrafe verurteilt werden?
 **Antwort:** Nein, nach § 4a Abs 3 Steiermärkisches Landes-Sicherheitsgesetz darf keine
 Ersatzfreiheitsstrafe verhängt werden; es droht eine Geldstrafe bis zu 218 Euro. -/
 theorem frage_stmk_jugend_keine_ersatzfreiheit :
-    (strafrahmen .jugendlicherOhneLeistung).ersatz = .verboten := rfl
+    strafrahmen .jugendlicherOhneLeistung = ⟨218, .verboten⟩ := rfl
 
 end AustrianLawLean.Fragen.Landespolizeistrafrecht

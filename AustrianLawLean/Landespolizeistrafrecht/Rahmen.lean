@@ -13,8 +13,8 @@ Fassung VStG 1991, Gesetzesnummer 10005770, RIS, Stand 15. Dezember 2026, CC BY 
   sechs Wochen ist nicht zulässig.“
 
 Die Aussage, dass ohne angedrohte Freiheitsstrafe zwei Wochen gelten, ist eine Anwendung des § 16 Abs 2 auf
-Landesgesetze; die Annahme, dass das VStG für Übertretungen nach Landesrecht gilt, ist nicht aus dem
-abgerufenen Text belegt (VStG § 1 wurde nicht abgerufen).
+Landesgesetze. Die Annahme, dass das VStG auf Übertretungen nach Landesrecht anzuwenden ist, ist nicht geprüft:
+VStG § 1 und die Vorschrift, die den Anwendungsbereich für die Landesverwaltung regelt, wurden nicht abgerufen.
 
 Keine Rechtsprechung abgefragt (VwGH, 15. Dezember 2026): Suche „Landes-Sicherheitsgesetz“ nur
 Rechtssätze ohne Treffer; Suche „Polizeistrafgesetz“ nur Rechtssätze: 24 Treffer, keiner zur
@@ -28,7 +28,7 @@ Strafbestimmung des Oö. Polizeistrafgesetzes (VwGH 2002/09/0156 betrifft §§ 5
 
 ## Nicht modelliert
 
-* Die Geldstrafe bei Uneinbringlichkeit wird nicht berechnet, nur ihre Höchstdauer.
+* Die Ersatzfreiheitsstrafe bei Uneinbringlichkeit wird nicht berechnet, nur ihre Höchstdauer.
 * Die Bemessung der Strafe innerhalb des Rahmens (§ 19 VStG) steht nicht hier.
 
 Keine Rechtsauskunft. Siehe README.

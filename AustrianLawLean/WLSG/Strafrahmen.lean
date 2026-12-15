@@ -39,10 +39,12 @@ Keine Rechtsprechung zu diesen Strafbestimmungen gefunden (VwGH-Suche, siehe `La
 * `bettelei_700`, `bettelei_701`: Die Geldstrafe für Bettelei ist bei 700 Euro noch zulässig, bei 701 nicht.
 * `betteleiVerwaltungsrechtlich_gerichtlich`: Ist die Tat gerichtlich strafbar oder nach dem
   Sammlungsgesetz zu bestrafen, gibt es keine Verwaltungsübertretung (`none`), nie einen Strafrahmen.
+* `wegweisungVerwaltungsrechtlich_gerichtlich`: Dieselbe Subsidiarität für § 3 Abs 4 (gerichtlich strafbare Handlung).
 
 ## Nicht modelliert
 
 * Die Tatbestände selbst (Wortlaut der Ziffern) stehen nur als Namen im Modell; geprüft wird der Rahmen.
+* § 2 Abs 2 WLSG (Verfall von durch Bettelei erworbenem Geld und geldwerten Sachen).
 * § 1 Abs 2 bis 6 (Sicherstellung von Lärmgeräten, Verfall, Verwertung) und § 3 Abs 1 bis 3 (Anweisung,
   Wegweisung) sind keine Strafbestimmungen oder nicht hier modelliert.
 * Die zuständige Behörde und die Strafbemessung innerhalb des Rahmens (§ 19 VStG).
@@ -78,6 +80,10 @@ Verwaltungsübertretung. -/
 def betteleiVerwaltungsrechtlich (ausgenommen : Bool) : Option Strafrahmen :=
   if ausgenommen then none else some (strafrahmen .bettelei)
 
+/-- § 3 Abs 4: Ausnahme, wenn die Tat gerichtlich strafbar ist (Tatsache, Pflichtfeld, keine Voreinstellung). -/
+def wegweisungVerwaltungsrechtlich (gerichtlichStrafbar : Bool) : Option Strafrahmen :=
+  if gerichtlichStrafbar then none else some (strafrahmen .wegweisungMissachtet)
+
 /-- Geldstrafe bis zum Höchstbetrag des Tatbestands. -/
 def geldstrafeZulaessig (t : Tatbestand) (betrag : Nat) : Bool :=
   decide (betrag ≤ (strafrahmen t).geldstrafeEuro)
@@ -100,6 +106,12 @@ example : strafrahmen .bettelei = ⟨700, .wochen 1⟩ := rfl
 
 /-- Beispiel: gerichtlich strafbare Bettelei ist keine Verwaltungsübertretung. -/
 example : betteleiVerwaltungsrechtlich true = none := rfl
+
+/-- Befund: Gerichtlich strafbare Bettelei ist keine Verwaltungsübertretung. -/
+theorem betteleiVerwaltungsrechtlich_gerichtlich : betteleiVerwaltungsrechtlich true = none := rfl
+
+/-- Befund: Gerichtlich strafbares Widersetzen ist keine Verwaltungsübertretung. -/
+theorem wegweisungVerwaltungsrechtlich_gerichtlich : wegweisungVerwaltungsrechtlich true = none := rfl
 
 /-- Beispiel: sonstige Bettelei hat den Strafrahmen. -/
 example : betteleiVerwaltungsrechtlich false = some ⟨700, .wochen 1⟩ := rfl

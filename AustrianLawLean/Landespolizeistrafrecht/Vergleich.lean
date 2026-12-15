@@ -29,7 +29,7 @@ def alleRahmen : List Strafrahmen :=
     AustrianLawLean.StLSG.Strafen.strafrahmen .verordnungUndWeisung,
     AustrianLawLean.StLSG.Strafen.strafrahmen .aufzaehlungAbs3,
     AustrianLawLean.StLSG.Strafen.strafrahmen .jugendlicherOhneLeistung,
-    AustrianLawLean.OoePolStG.Strafen.strafrahmen .ordnungUndWeisung,
+    AustrianLawLean.OoePolStG.Strafen.strafrahmen .paragraph1und3,
     AustrianLawLean.OoePolStG.Strafen.strafrahmen .bettelei,
     AustrianLawLean.OoePolStG.Strafen.strafrahmen .betteleiVeranlassen,
     AustrianLawLean.OoePolStG.Strafen.strafrahmen .verordnungNach4,
@@ -41,18 +41,20 @@ def alleRahmen : List Strafrahmen :=
 theorem alle_ess_zulaessig : alleRahmen.all (fun r => r.essZulaessig) = true := by
   decide
 
-/-- Befund: Die höchste Geldstrafe im Modell beträgt 14 500 Euro (Oberösterreich, Veranlassen). -/
-theorem groesste_geldstrafe : ∀ r ∈ alleRahmen, r.geldstrafeEuro ≤ 14500 := by
+/-- Befund: Die höchste Geldstrafe im Modell ist 14 500 Euro, und dieser Strafrahmen ist in der Liste
+(Oberösterreich, Veranlassen zum Betteln). -/
+theorem groesste_geldstrafe : (∀ r ∈ alleRahmen, r.geldstrafeEuro ≤ 14500) ∧
+    (∃ r ∈ alleRahmen, r = AustrianLawLean.OoePolStG.Strafen.strafrahmen .betteleiVeranlassen) := by
   decide
 
-/-- Befund: Sechs Wochen Ersatzfreiheitsstrafe gibt es im Modell nur beim Veranlassen zum Betteln in
-Oberösterreich (14 500 Euro). -/
+/-- Befund: Genau der Strafrahmen des Veranlassens zum Betteln in Oberösterreich (14 500 Euro, sechs Wochen)
+hat sechs Wochen Ersatzfreiheitsstrafe unter allen modellierten Zeilen. -/
 theorem sechs_wochen_nur_veranlassen : ∀ r ∈ alleRahmen,
-    r.ersatz = .wochen 6 → r.geldstrafeEuro = 14500 := by
+    (r.ersatz = .wochen 6 ↔ r = AustrianLawLean.OoePolStG.Strafen.strafrahmen .betteleiVeranlassen) := by
   decide
 
-/-- Beispiel (nicht leer): die Bettelei in allen drei Ländern hat einen eigenen Rahmen; Wien und
-Oberösterreich unterscheiden sich in der Höhe (700 gegen 720 Euro). -/
+/-- Beispiel: die Bettelei in Wien (700 Euro) liegt unter der in Oberösterreich (720 Euro, lit b). Die
+Steiermark ist hier nicht verglichen. -/
 example : (AustrianLawLean.WLSG.Strafen.strafrahmen .bettelei).geldstrafeEuro
     < (AustrianLawLean.OoePolStG.Strafen.strafrahmen .bettelei).geldstrafeEuro := by decide
 
