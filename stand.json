@@ -29163,7 +29163,8 @@
       "dokumentnummer": "NOR40273400",
       "dateien": [
         "AustrianLawLean/Faelle/Pkwjahr.lean",
-        "AustrianLawLean/KfzStG/Steuersatz.lean"
+        "AustrianLawLean/KfzStG/Steuersatz.lean",
+        "AustrianLawLean/KfzStG/SteuersatzAllaussagen.lean"
       ],
       "notiz": "Steuersatz je Monat (Abs 1 bis 6); Fassung bis 31.12.2026, ab 1.1.2027 NOR40273407 (elektrische Krafträder mit Gewichtsanteil und Deckel 40 Euro)",
       "bekannt": [

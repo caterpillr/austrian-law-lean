@@ -909,6 +909,7 @@ import AustrianLawLean.Fragen.Kfzsteuern
 import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
+import AustrianLawLean.KfzStG.SteuersatzAllaussagen
 import AustrianLawLean.VersStG.Gegenstand
 import AustrianLawLean.VersStG.Kraftraeder
 import AustrianLawLean.VersStG.Steuersatz
@@ -1989,6 +1990,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
