@@ -59,3 +59,14 @@ Keine Funde.
    * **Tatsächlicher Wortlaut / Modell:** § 10 Z 1a RATG (und ebenso Zeile 14, Zeile 38 sowie `Stoerungsklage.fruehesEnde` in Zeile 64) nennt neben dem Versäumungs- oder Anerkenntnisurteil und dem Vergleich ausdrücklich auch den **Versäumungs- oder Anerkenntnisendbeschluss**, der gerade für Besitzstörungsklagen die einschlägige Erledigungsform ist.
 
 Funde: Klasse 1: 0, Klasse 2: 0, Klasse 3: 2, Klasse 4: 2
+
+## Erledigung
+
+| Fund | Erledigung |
+| --- | --- |
+| Klasse 3.1: `kfz_streitig_bleibt_800` ohne Voraussetzung `besitzstoerung = true` in Docstring und Befund | Docstring und Befund nennen die Besitzstörungsklage; Beweis unverändert (`AustrianLawLean/RATG/Tarif.lean`) |
+| Klasse 3.2: `frage_anerkenntnis_fruh` und `frage_streitig_800` ohne Festlegung auf Besitzstörung | Fragetext nennt die Besitzstörungsklage; Antwort nennt Anerkenntnisendbeschluss (`AustrianLawLean/Fragen/Rechtsanwaltstarif.lean`) |
+| Klasse 4.1: „Ziffer 115“ im VfGH-Kopf | Angabe entfernt; die Begründung wird ohne Randziffer zitiert (`AustrianLawLean/RATG/Tarif.lean`) |
+| Klasse 4.2: Befund ohne Endbeschluss in Z 1a | Befund nennt Versäumungs- oder Anerkenntnisurteil, Endbeschluss und Vergleich |
+
+Ohne Änderung blieben die Funde Klasse 1 und 2 (keine) sowie die Lesarten (grammatische Lesart „noch vor einer Erörterung“, Eigentumsstörung unter Z 1a), die der Review bestätigt hat.
