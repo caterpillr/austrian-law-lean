@@ -2247,3 +2247,9 @@ import AustrianLawLean.UStG.Schlussbestimmungen
 import AustrianLawLean.UStG.Anlagen
 import AustrianLawLean.UStG.Uebergang2001
 import AustrianLawLean.UStG.Uebergang2009
+import AustrianLawLean.KtnOBG.Strafen
+import AustrianLawLean.Ortsbild.Vergleich
+import AustrianLawLean.Fragen.Ortsbild
+import AustrianLawLean.SbgOBG.Strafen
+import AustrianLawLean.StmkOBG.Strafen
+import AustrianLawLean.TirOBG.Strafen

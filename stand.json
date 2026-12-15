@@ -97113,6 +97113,66 @@
       "dateien": [
         "AustrianLawLean/UStG/Uebergang2009.lean"
       ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40048025",
+      "hash": "sha256:012e0be1ae3ac7603984dfe3183a2c66effe1ceac11c26c8afc6e7aff8cd50c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/TirOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40009893",
+      "hash": "sha256:16c05188a79b4007727d165079ba3edbb86bceaea72c9da2363cdc6fa3626cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40013485",
+      "hash": "sha256:b4510a367a61c239f5dd466adb49d991e5d565b143b0cb84bae406950ed57f2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/StmkOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40009806",
+      "hash": "sha256:2bee4001144255797ff76aaf29f4a7b314f738569126c6a0d17aaa32401667ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Strafen.lean",
+        "AustrianLawLean/Ortsbild/Vergleich.lean"
+      ]
     }
   ],
   "judikatur": [
