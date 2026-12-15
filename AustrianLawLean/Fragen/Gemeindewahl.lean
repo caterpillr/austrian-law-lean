@@ -20,8 +20,9 @@ namespace AustrianLawLean.Fragen.Gemeindewahl
 open AustrianLawLean.SbgGWO.Wahlrecht in
 /-- **Frage:** Im Land Salzburg (außer der Landeshauptstadt) wird unsere Tochter am 16. Dezember 2026 16 Jahre alt, die Wahl ist am
     15. Dezember 2026. Darf sie an der Gemeinderatswahl teilnehmen?
-    **Antwort:** Ja, nach § 19 Abs 1 Z 1 („bis zum Ende des Tages der Wahl“) ist das 16. Lebensjahr am Tag nach dem Wahltag
-    noch rechtzeitig vollendet (Lesart, siehe `SbgGWO.Wahlrecht`). -/
+    **Antwort:** Ja, nach der Lesart des § 19 Abs 1 Z 1 („bis zum Ende des Tages der Wahl“, VwGH 95/08/0240): das 16. Lebensjahr
+    ist am 15. Dezember mit Ablauf des Tages vollendet. Nach der Gegenlesart (VwGH 84/03/0354, Vollendung am Geburtstag) wäre
+    es nein; im RIS ist das nicht geprüft (siehe `SbgGWO.Wahlrecht`, Annahme 1). -/
 theorem salzburg_tochter_am_tag_nach_wahl :
     wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true := by
   decide
@@ -36,20 +37,30 @@ theorem burgenland_sohn_am_tag_nach_wahl :
   decide
 
 /-- **Satz (Der Unterschied zwischen den Ländern am Tag nach dem Wahltag):** Salzburg und die Steiermark lassen die Person zu, das
-    Burgenland nicht. Das ist der Unterschied der Lesarten (§ 19 Abs 1 Z 1 Sbg, § 22 Abs 1 Stmk, § 16 Abs 1 Bgld). -/
+    Burgenland nicht. Das ist der Unterschied der Lesarten (§ 19 Abs 1 Z 1 Sbg, § 22 Abs 1 Stmk, § 16 Abs 1 Bgld); wer die
+    Gegenlesart zu Salzburg und der Steiermark folgt, hat den Unterschied nicht mehr. -/
 theorem wahlalter_vergleich :
     AustrianLawLean.SbgGWO.Wahlrecht.wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧
     AustrianLawLean.StmkGWO.Wahlrecht.wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧
     AustrianLawLean.BgldGWO.Wahlrecht.wahlalter ⟨2010, 12, 16⟩ ⟨2026, 12, 15⟩ = false := by
   decide
 
+/-- **Satz (Wählbarkeit mit 18 am Wahltag):** Wer am 16. Dezember 2008 geboren ist, ist am 15. Dezember 2026 in der Steiermark
+    wählbar (18 spätestens am Wahltag vollendet), in Salzburg und im Burgenland (18 am Wahltag vollendet) nicht. -/
+theorem wahlbar_alter_vergleich :
+    AustrianLawLean.StmkGWO.Wahlrecht.wahlbarAlter ⟨2008, 12, 16⟩ ⟨2026, 12, 15⟩ = true ∧
+    AustrianLawLean.SbgGWO.Wahlrecht.wahlbarAlter ⟨2008, 12, 16⟩ ⟨2026, 12, 15⟩ = false ∧
+    AustrianLawLean.BgldGWO.Wahlrecht.wahlbarAlter ⟨2008, 12, 16⟩ ⟨2026, 12, 15⟩ = false := by
+  decide
+
 /-! ## Unterschriften und Frist: Salzburg -/
 
 open AustrianLawLean.SbgGWO.Wahlvorschlag in
-/-- **Frage:** In einer Salzburger Gemeinde mit 1 001 Einwohnern sollen eine Wählergruppe ohne Mitglied der Gemeindevertretung
-    einen Wahlvorschlag mit zehn Unterschriften von Wahlberechtigten einbringen. Genügt das?
-    **Antwort:** Nein, 1 % von 1 001 Einwohnern sind 10,01 und aufgerundet elf Unterschriften (§ 37 Abs 2 lit b, Lesart
-    „wenigstens“). -/
+/-- **Frage:** In einer Salzburger Gemeinde mit 1 001 Einwohnern soll eine Wählergruppe ohne Mitglied der Gemeindevertretung
+    einen Wahlvorschlag mit zehn Unterschriften von Wahlberechtigten einbringen, die alle nach der Wahlausschreibung geleistet
+    wurden. Genügt das?
+    **Antwort:** Nein, nach der Lesart der Aufrundung (Annahme 3 in `SbgGWO.Wahlvorschlag`): 1 % von 1 001 Einwohnern sind 10,01,
+    und „wenigstens“ verlangt elf Unterschriften (§ 37 Abs 2 lit b). -/
 theorem salzburg_zehn_unterschriften_reichen_nicht :
     unterzeichnet false 10 1001 = false := by
   decide
@@ -85,9 +96,8 @@ theorem burgenland_einbringung_am_fristtag :
 /-! ## Größe der Gemeindevertretung und Unterstützung: Steiermark -/
 
 open AustrianLawLean.StmkGWO.Wahlrecht in
-/-- **Frage:** Eine steirische Gemeinde hat 1 001 Einwohner. Wie viele Mitglieder hat ihr Gemeinderat?
-    **Antwort:** Ja, es sind 15 Mitglieder, denn „über 1.000 Einwohnerinnen/Einwohnern“ heißt 15 (§ 3 Abs 2); 1 000 Einwohner
-    haben noch neun Mitglieder. -/
+/-- **Frage:** Hat der Gemeinderat einer steirischen Gemeinde mit 1 001 Einwohnern 15 Mitglieder?
+    **Antwort:** Ja, denn „über 1.000 Einwohnerinnen/Einwohnern“ heißt 15 (§ 3 Abs 2); 1 000 Einwohner haben noch neun Mitglieder. -/
 theorem steiermark_gemeinderat_1001 :
     anzahlGemeinderaete 1001 = 15 ∧ anzahlGemeinderaete 1000 = 9 := by
   decide

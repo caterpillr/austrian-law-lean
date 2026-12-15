@@ -39,7 +39,7 @@ Abgefragt am 15. Dezember 2026 im RIS, Höchstgericht VwGH, mit den Normen „Ge
 Die Pflicht zur Verbesserung bei offensichtlichen Mängeln (§ 42 Abs 1 Sätze 2 bis 4), die Form der Unterstützungserklärungen
 (Muster Anlage 3, eigenhändige Unterschrift), der Inhalt des Wahlvorschlags (§ 42 Abs 3), die zustellungsbevollmächtigte Person
 (§ 44), die Überprüfung durch die Gemeindewahlbehörde (§ 45), Ergänzungsvorschläge (§ 46), die Ausnahme der Landeshauptstadt Graz
-(§ 4) und die Wahl mit Wahlvorschlägen nach § 94 (nicht angewendet).
+(§ 1 und § 4) und die Wahl mit Wahlvorschlägen nach § 94 (nicht angewendet).
 
 Keine Rechtsauskunft. Siehe README.
 -/

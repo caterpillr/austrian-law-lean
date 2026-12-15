@@ -37,7 +37,7 @@ Rechtsprechungsdatenbank des RIS wurde für diese Datei nicht abgefragt (Lesart-
 
 * **Wahlalter bis zum Ende des Wahltags (`wahlalter_grenze`):** Wer am Tag nach dem Wahltag 16 wird, ist noch wahlberechtigt
   (Lebensjahr mit Ablauf des Vortags des Geburtstags vollendet, `Datum.vollendetBisAblauf`); wer am Tag nach dem Wahltag 16 wird
-  und dies am Wahltag ist, ist es nicht mehr.
+  wer zwei Tage nach dem Wahltag 16 wird, ist es nicht mehr.
 * **Wählbarkeit mit 18 am Wahltag (`wahlbar_alter_grenze`):** Am Tag vor dem 18. Geburtstag ist die Person noch nicht wählbar, am
   Geburtstag selbst schon (Vollendung mit dem Beginn des Geburtstags).
 * **Verurteilung: Grenzen beidseitig (`verurteilung_grenzen`):** Sechs Monate unbedingt sind noch wählbar, sieben nicht; zwölf
@@ -48,7 +48,9 @@ Rechtsprechungsdatenbank des RIS wurde für diese Datei nicht abgefragt (Lesart-
 ## Annahmen (Lesarten)
 
 (1) „bis zum Ende des Tages der Wahl … vollendet haben“ (§ 19 Abs 1 Z 1): das 16. Lebensjahr ist mit Ablauf des Tages
-vollendet, der dem Geburtstag vorangeht (VwGH 95/08/0240, im Modell `Datum.vollendetBisAblauf`). Damit gilt die Wahlberechtigung
+vollendet, der dem Geburtstag vorangeht (VwGH 95/08/0240, im Modell `Datum.vollendetBisAblauf`). **Gegenlesart:** VwGH 84/03/0354 (Vollendung am Geburtstag, nach dem Vermerk in
+`Grundlagen/Lebensalter`): dann ist die Person am Tag nach dem Wahltag nicht wahlberechtigt, und der Unterschied in
+`wahlalter_vergleich` (`Fragen/Gemeindewahl`) entfällt. Beide Entscheidungen sind im RIS nicht geprüft. Damit gilt die Wahlberechtigung
 noch für die Person, deren 16. Geburtstag auf den Tag nach dem Wahltag fällt. (2) „am Tag der Wahl das 18. Lebensjahr vollendet“
 (§ 36 Abs 1): Vollendung mit dem Beginn des Geburtstags (`Datum.vollendetAmAnfang`, § 903 Satz 1 ABGB). (3) Die Angaben über
 Hauptwohnsitz, Staatsbürgerschaft, Ausschluss nach § 21 und die Verurteilungen sind Tatsachen, die der Aufrufer am Stichtag
@@ -60,7 +62,7 @@ Modell nicht; es nimmt die Angabe des Aufrufers.
 Die Dauer des Ausschlusses vom Wahlrecht und der Wählbarkeit (§ 21 Abs 2, § 36 Abs 3: Ende der Strafe, sechs Monate), das
 Wählerverzeichnis und die Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden (§§ 6, 20), die Stichtagsregel für den Wohnsitz im
 Einzelnen (§ 3), die Verurteilung zu Geldstrafen oder Freiheitsstrafen unter einem Monat (Monate sind ganze Zahlen), die
-Wählbarkeit für den Landtag und die Gemeinde Salzburg (§ 1: diese Gemeinde ist ausgenommen; das Modell gilt nur für die übrigen
+Strafen in Tagen (die Grenzen gelten nur für ganze Monate), die Wählbarkeit für den Landtag und die Gemeinde Salzburg (§ 1: diese Gemeinde ist ausgenommen; das Modell gilt nur für die übrigen
 Gemeinden des Landes), und der Bürgermeister außer dem Staatsbürgerschaftserfordernis (§ 36 Abs 2; Wahl- und Stichwahlregeln in
 §§ 78 bis 79 nicht gelesen).
 
