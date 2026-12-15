@@ -302,15 +302,21 @@ inductive Ausgang
   | unwirksam
   deriving DecidableEq, Repr
 
-/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). Reihenfolge: fehlende Zustimmung, rechtskräftige
-    Untersagung oder Versagung, Unwirksamkeit nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen
-    abgelaufen sind und keine Einwendung anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem
-    Ende der späteren Frist ein; dass die spätere die Nachbarfrist ist, zeigt `einwendungsfrist_nicht_frueher`. Ebenfalls
-    **Lesart**: Wird die Einreichung nach Abs 13 unwirksam, entfällt auch eine schon eingetretene Bewilligungsfiktion. -/
+/-- Der Ausgang am `stichtag` (nach seinem Ende, gezählt in ganzen Tagen). Reihenfolge: rechtskräftige Untersagung oder
+    Versagung (sie gehen einer fehlenden Zustimmung vor, denn der Bescheid steht fest), fehlende Zustimmung, Unwirksamkeit
+    nach Abs 13, dann die Bewilligungsfiktion des Abs 10, sobald beide Fristen abgelaufen sind und keine Einwendung
+    anhängig ist; sonst `schwebend`. **Lesart:** Die Fiktion tritt mit dem Tag nach dem Ende der späteren Frist ein; dass die
+    spätere die Nachbarfrist ist, zeigt `einwendungsfrist_nicht_frueher`. Ebenfalls **Lesart**: Wird die Einreichung nach
+    Abs 13 unwirksam, entfällt auch eine schon eingetretene Bewilligungsfiktion. **Vereinfachung (VwGH 2006/05/0265):** Die
+    Zustimmung bei der Vorlage fehlt, sobald sie fehlt, `unvollstaendig` gilt dann an jedem Stichtag; die Zustimmung am Ende
+    des dreimonatigen Zeitraums (`untersagungsfristEnde`) ist erst von diesem Tag an maßgeblich, davor bleibt der Ausgang
+    `schwebend`, auch wenn `zustimmungBeiFristende` schon `false` ist (der Rechtssatz sagt „bei Beendigung des dreimonatigen
+    Zeitraums nicht mehr gegeben“; ob eine schon zurückgezogene Zustimmung vorher schadet, sagt er nicht). -/
 def ausgang (e : Einreichung) (stichtag : Datum) : Ausgang :=
-  if !(e.zustimmungBeiVorlage && e.zustimmungBeiFristende) then .unvollstaendig
-  else if e.untersagt then .untersagt
+  if e.untersagt then .untersagt
   else if e.einwendungen = .versagung then .versagt
+  else if !e.zustimmungBeiVorlage
+      || (!e.zustimmungBeiFristende && !lt stichtag (untersagungsfristEnde e.vorlage)) then .unvollstaendig
   else if !einreichungWirksam e.vorlage stichtag e.baubeginn e.vollendung then .unwirksam
   else match e.baubeginn with
     | none => .schwebend
@@ -335,19 +341,57 @@ theorem ausgang_grenzen :
 
 /-- **Rechtsprechungssatz (VwGH 26. 2. 2009, 2006/05/0265; Analogie: zur Unterfertigung nach § 8 Abs 2 Z 1 alter Fassung,
     übertragen auf die Zustimmung nach Z 1a):** Die Zustimmung des Grundeigentümers muss am Anfang und am Ende
-    der Dreimonatsfrist vorliegen; zieht der Miteigentümer sie vor dem Fristende zurück, gilt der Bau nie als bewilligt,
-    gleich wann man fragt. Für jede Einreichung und jeden Stichtag. *Ausgewiesen:* folgt aus der ersten Zeile von `ausgang`;
-    die Rechtsaussage steckt dort. -/
+    der Dreimonatsfrist vorliegen. Fehlt sie bei der Vorlage, oder fehlt sie am Ende der Frist (am letzten Tag und danach),
+    gilt der Bau nie als bewilligt: Für jede Einreichung ohne rechtskräftige Untersagung oder Versagung und jeden Stichtag ab
+    dem Fristende. *Ausgewiesen:* folgt aus den ersten Zeilen von `ausgang`; die Rechtsaussage steckt dort. -/
 theorem zustimmung_am_fristende (e : Einreichung) (stichtag : Datum)
+    (hu : e.untersagt = false) (hv : e.einwendungen ≠ .versagung)
+    (hf : lt stichtag (untersagungsfristEnde e.vorlage) = false)
     (h : e.zustimmungBeiVorlage = false ∨ e.zustimmungBeiFristende = false) :
     ausgang e stichtag = .unvollstaendig := by
-  rcases h with h | h <;> simp [ausgang, h]
+  have hv' : (e.einwendungen = .versagung) = False := by simp [hv]
+  rcases h with h | h <;> simp [ausgang, hu, hv', hf, h]
 
-/-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig. -/
+/-- Beispiel dazu: Die Muster-Einreichung ohne Zustimmung am Fristende oder bei der Vorlage ist am 1. 8. 2027 unvollständig;
+    ohne Zustimmung am Fristende gilt das schon am letzten Tag der Frist (15. 6. 2027), nicht aber am Tag davor. -/
 example :
     ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 8, 1⟩ = .unvollstaendig ∧
-    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig :=
-  ⟨zustimmung_am_fristende _ _ (Or.inr rfl), zustimmung_am_fristende _ _ (Or.inl rfl)⟩
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig ∧
+    ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 6, 15⟩ = .unvollstaendig ∧
+    ausgang { mustereinreichung with zustimmungBeiFristende := false } ⟨2027, 6, 14⟩ = .schwebend := by
+  decide
+
+/-- **Satz (vor dem Fristende noch offen, Vereinfachung zu VwGH 2006/05/0265):** Vor dem Ende des dreimonatigen Zeitraums
+    ist die Einreichung, deren Zustimmung bei der Vorlage vorlag, nicht schon wegen einer am Ende fehlenden Zustimmung
+    `unvollstaendig`, sondern `schwebend` (ohne Untersagung, Versagung und solange sie wirksam ist, ohne Baubeginn). Für
+    jede Vorlage und jeden Stichtag vor dem Fristende. -/
+theorem fehlende_zustimmung_vor_fristende_schwebend (v : Datum) (stichtag : Datum) (ew : Einwendungen) (kb : Bool)
+    (hew : ew ≠ .versagung)
+    (hf : lt stichtag (untersagungsfristEnde v) = true)
+    (hw : einreichungWirksam v stichtag none none = true) :
+    ausgang ⟨v, true, false, none, none, false, ew, kb⟩ stichtag = .schwebend := by
+  have hew' : (ew = .versagung) = False := by simp [hew]
+  simp [ausgang, hew', hf, hw]
+
+/-- Die Annahmen des Satzes sind erfüllbar: Vorlage 15. 3. 2027, Stichtag 14. 6. 2027, keine Einwendung. -/
+example : ausgang ⟨⟨2027, 3, 15⟩, true, false, none, none, false, .keine, true⟩ ⟨2027, 6, 14⟩ = .schwebend :=
+  fehlende_zustimmung_vor_fristende_schwebend ⟨2027, 3, 15⟩ ⟨2027, 6, 14⟩ .keine true (by decide) (by decide) (by decide)
+
+/-- **Satz (Bescheid vor fehlender Zustimmung):** Eine rechtskräftige Untersagung nach Abs 6 geht jeder fehlenden Zustimmung
+    vor, eine rechtskräftige Versagung nach Abs 8 ebenso (**Lesart**: der Bescheid steht fest, auch wenn die Unterlagen als
+    unvollständig gälten). Für jede Einreichung und jeden Stichtag. -/
+theorem bescheid_vor_zustimmung (e : Einreichung) (stichtag : Datum) :
+    (e.untersagt = true → ausgang e stichtag = .untersagt) ∧
+    (e.untersagt = false → e.einwendungen = .versagung → ausgang e stichtag = .versagt) := by
+  refine ⟨fun h => by simp [ausgang, h], fun h h' => by simp [ausgang, h, h']⟩
+
+/-- Beispiel dazu: Ohne Zustimmung bei der Vorlage ist die Muster-Einreichung `untersagt` bzw. `versagt`, wenn der Bescheid
+    ergangen ist, sonst `unvollstaendig`. -/
+example :
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false, untersagt := true } ⟨2027, 8, 1⟩ = .untersagt ∧
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false, einwendungen := .versagung } ⟨2027, 8, 1⟩ = .versagt ∧
+    ausgang { mustereinreichung with zustimmungBeiVorlage := false } ⟨2027, 8, 1⟩ = .unvollstaendig := by
+  decide
 
 /-- **Satz (Bauen auf Risiko):** Wer am Tag der Vorlage beginnt (§ 8 Abs 4 erlaubt es), hat am Ende des dritten Monats noch
     keine Bewilligung: Für jeden Vorlagetag ist der Ausgang an diesem Tag `schwebend`, solange niemand untersagt, versagt

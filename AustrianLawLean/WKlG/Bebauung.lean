@@ -521,6 +521,24 @@ theorem huette_freigrenze :
     huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, false, false⟩ = false := by
   decide
 
+/-- **Beispiele (Gerätehütte, die übrigen Merkmale des § 12 Abs 4 einzeln):** Eine Hütte, die in allem anderen Abs 4
+    erfüllt (4 m², 2 m, fensterlos), fällt nicht darunter, wenn sie nicht freistehend ist (Satz „freistehendes … Nebengebäude“)
+    oder wenn sie unterkellert ist („nicht unterkellertes“). Zusammen mit `huette_freigrenze` ändert jedes der sechs Merkmale
+    für sich das Ergebnis. -/
+theorem huette_freistehend_unterkellert :
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, true, false⟩ = true ∧
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, false, true, false⟩ = false ∧
+    huetteNachAbs4 ⟨quadratmeter 4, 200, 8000, true, true, true⟩ = false := by
+  decide
+
+/-- **Beispiel (Kleingartenwohnhaus braucht einen Aufenthaltsraum, § 2 Abs 8):** Im Gebiet für ganzjähriges Wohnen ist ein
+    Gebäude für ständiges Wohnen mit Aufenthaltsraum ein Kleingartenwohnhaus, dasselbe ohne Aufenthaltsraum keine zulässige
+    Art (Wohnen ohne Aufenthaltsraum; **Lesart**: § 2 Abs 8 verlangt „zumindest einen Aufenthaltsraum“). -/
+theorem wohnhaus_ohne_aufenthaltsraum :
+    art .ganzjaehrigesWohnen ⟨true, true, quadratmeter 50, 550, kubikmeter 265⟩ = .kleingartenwohnhaus ∧
+    art .ganzjaehrigesWohnen ⟨false, true, quadratmeter 50, 550, kubikmeter 265⟩ = .keineZulaessigeArt := by
+  decide
+
 /-- Grenzen des § 2 Abs 9 beidseitig: 5 m² und 3 m sind ein Nebengebäude, 5 m² und 1 cm² oder 3,01 m nicht, am Beispiel
     mit Aufenthaltsraum ebenfalls nicht. -/
 theorem nebengebaeude_grenzen :
