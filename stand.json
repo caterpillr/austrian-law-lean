@@ -6032,6 +6032,7 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KrankenstandKuendigung.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
         "AustrianLawLean/Faelle/Planungsbuero.lean"
@@ -6049,6 +6050,7 @@
       "dateien": [
         "AustrianLawLean/ArbVG/Kuendigungsanfechtung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
       ]
     },
@@ -10496,6 +10498,7 @@
         "AustrianLawLean/AVG/Entscheidungsfrist.lean",
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
         "AustrianLawLean/Faelle/UmweltinformationVergleich.lean",
@@ -10517,6 +10520,7 @@
       "dateien": [
         "AustrianLawLean/AVG/Fristen.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/Befunde/Register.lean",
         "AustrianLawLean/Faelle/Strafverfuegung.lean",
         "AustrianLawLean/Faelle/StreitInDerWohnung.lean",
@@ -60462,7 +60466,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean"
+        "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean"
       ]
     },
     {
@@ -60519,6 +60524,7 @@
         "AustrianLawLean/ArbVG/Betriebsratsschutz.lean",
         "AustrianLawLean/ArbVG/Betriebsvereinbarung.lean",
         "AustrianLawLean/ArbVG/Kuendigungsverfahren.lean",
+        "AustrianLawLean/ArbVG/KuendigungsverfahrenAllaussagen.lean",
         "AustrianLawLean/ArbVG/Mitwirkung.lean"
       ]
     },
