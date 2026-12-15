@@ -2050,3 +2050,8 @@ import AustrianLawLean.ABGB.UebergangFundHaftung
 import AustrianLawLean.ABGB.UebergangObsorge2001
 import AustrianLawLean.ABGB.UebergangSachwalter
 import AustrianLawLean.ABGB.UebergangVormundschaft1989
+import AustrianLawLean.KtnFischG.Fischkarte
+import AustrianLawLean.SbgFischG.Fischkarte
+import AustrianLawLean.TirFischG.Fischkarte
+import AustrianLawLean.VbgFischG.Fischkarte
+import AustrianLawLean.WrFischG.Fischkarte

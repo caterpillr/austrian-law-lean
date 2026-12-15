@@ -89360,6 +89360,334 @@
       "dateien": [
         "AustrianLawLean/StGB/Voelkerstraftaten.lean"
       ]
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LKT40011424",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:f38aa4f38e97093deb681feb10681ca70be92c9e9ccb8b8e2256db0d441fd70b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LKT40016969",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:6c341465fc4efee9b65f933f75ed75ed4d71ed8fb2b7cfc0d6273a66956157c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LKT40001754",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:ccafa271de10932eb5c57c74cb41f28de904692db2e022c580b9af9889225c29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LKT40016972",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:10c8cdcf8c7c690627aa3edc2d1bc122bffbc5cab43c46125a6c74799dc689ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "K-FG",
+      "gesetzesnummer": "20000023",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LKT40001761",
+      "dateien": [
+        "AustrianLawLean/KtnFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)",
+      "hash": "sha256:19ee47cc00afb623b9a8676320cf26027084e1a9f89f8f4de3d030cccd479c9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LSB40023711",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:08b150b97a9f5416eeda79221be928fbadd8edd157787e0da2bcaa3fc2e7070c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40023721",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:4dec58d3a849281b8eb1112e2487019d1d5786f68c083ac3a56baac8ba72b203",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LSB40023722",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:87e4e0fc557527a35e7bd00a1e6ed45d59fd7de950f8d89fc0ade9ab66a3aff9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LSB40023725",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)",
+      "hash": "sha256:3163d3cf772820fda2084e8d307aa74e469c711e5bde56f524c185bb102a1ded",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2002",
+      "gesetzesnummer": "20000203",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40023738",
+      "dateien": [
+        "AustrianLawLean/SbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur im Wortlaut des § 16 Abs 3 lit d zitiert",
+      "hash": "sha256:973a0e1fad5cd477d2d7b5e665e78852fdf9df40918cda6fa1ef54cffdf35fc9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40050113",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:8b01f235388eadc8e2390cfcb85db72a0435c9418652ee14d9590ea64d191085",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40046284",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:1b8b3d28f9b1bf2c168cb650e1cb1ebcbb3ab4c4b37c91d75ca56d7868ae8e4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LTI40045324",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:f47bca5e0e3ccbd8d011f38603f04edb214461f39dd77019f8042cb57dfb61d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "LTI40045334",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:ad55a625d3ef69eae73c0236d39fdc549dc703e3d1c93d42f6bf0fb03287863e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40045338",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur in den Befunden erwähnt (Schonzeiten durch Verordnung)",
+      "hash": "sha256:f73fc88cfc2a74e9e7adbce759fed4f5906348b1859081077c7f11876b480ee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz 2020, Tiroler",
+      "gesetzesnummer": "20000855",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LTI40046288",
+      "dateien": [
+        "AustrianLawLean/TirFischG/Fischkarte.lean"
+      ],
+      "notiz": "nur im Wortlaut des § 16 Abs 3 lit a zitiert",
+      "hash": "sha256:5ae3ddf85fe7110b1a44bb2ea418985e659d8c2c249eb34ad39147ae1a688a3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Fischereigesetz",
+      "gesetzesnummer": "20000571",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LVB40007522",
+      "dateien": [
+        "AustrianLawLean/VbgFischG/Fischkarte.lean"
+      ],
+      "notiz": "Gesamtdokument des Gesetzes; Paragraphen im Dokument",
+      "hash": "sha256:c926d108522931e5604efc8f1c10b8c1eda6bf95d0cc1792a19668472575e26c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LWI40015034",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:7a9bdd48b63d99fd7cb64643fcc4f564aad664c4f1dc18668632e8f0ead235f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "27a",
+      "dokumentnummer": "LWI40012565",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:d0c5f1cc12623decfc393cebf943197b645cbc5e1e16048db23f035c942c230c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "28a",
+      "dokumentnummer": "LWI40016219",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:c04056dfb9670c3681ec3f9473a47f364e4ac3b7b5ca7643e15449da263b49f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "28b",
+      "dokumentnummer": "LWI40009797",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:27ce4087a640f8608866d5a63a3436921e8cbb7cd5bec002f55b5d6f94fef6ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LWI40015037",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:5d95dbae59381e246eb62b7dc668daf682ae86c6de7861ef7f778d2a34b6fa0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
+    },
+    {
+      "kurz": "Wiener Fischereigesetz",
+      "gesetzesnummer": "20000446",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LWI40013523",
+      "dateien": [
+        "AustrianLawLean/WrFischG/Fischkarte.lean"
+      ],
+      "hash": "sha256:ed9b3e51bc1e203c5e32cbe1e7f47b896c4a6e2c7f81423c3867034100a951cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15"
     }
   ],
   "judikatur": [
