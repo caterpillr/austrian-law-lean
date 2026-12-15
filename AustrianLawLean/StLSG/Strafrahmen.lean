@@ -8,16 +8,9 @@ Fassung: RIS, Landesrecht Steiermark, konsolidierte Fassung vom 15. Dezember 202
 § 3a `LST40034593` (13. August 2025). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
-* **§ 4 Abs 1 StLSG:** „Verwaltungsübertretungen nach § 1 Abs. 1, § 2 und § 3a Abs. 1 und 2 sind von den
-  Bezirksverwaltungsbehörden, im Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich
-  Sicherheitsbehörde ist, von der Landespolizeidirektion, mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“
-* **§ 4 Abs 2 StLSG:** „Verwaltungsübertretungen nach § 3 sowie nach den gemäß § 1 Abs. 2 und § 3a Abs. 3
-  erlassenen Verordnungen sind von den Bezirksverwaltungsbehörden mit Geldstrafe bis zu 5 000 Euro zu
-  bestrafen.“
-* **§ 4 Abs 3 StLSG (Auszug):** „Eine Verwaltungsübertretung begeht auch, wer 1. Tiere entgegen den
-  Bestimmungen des § 3b beaufsichtigt oder verwahrt; 2. gefährliche Tiere ohne eine Bewilligung gemäß
-  § 3c Abs. 1 hält; […] 6. ein Zelt, einen Wohnwagen, ein Wohnmobil oder eine ähnliche bewegliche
-  Unterkunft aufstellt, wo dies durch Verordnung gemäß § 1 Abs. 3 verboten ist.“
+* **§ 4 Abs 1 StLSG:** „Verwaltungsübertretungen nach § 1 Abs. 1, § 2 und § 3a Abs. 1 und 2 sind von den Bezirksverwaltungsbehörden, im Gebiet einer Gemeinde, für das die Landespolizeidirektion zugleich Sicherheitsbehörde ist, von der Landespolizeidirektion, mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“ (Zuständigkeit: Bezirksverwaltungsbehörde oder Landespolizeidirektion.)
+* **§ 4 Abs 2 StLSG:** „Verwaltungsübertretungen nach § 3 sowie nach den gemäß § 1 Abs. 2 und § 3a Abs. 3 erlassenen Verordnungen sind von den Bezirksverwaltungsbehörden mit Geldstrafe bis zu 5 000 Euro zu bestrafen.“
+* **§ 4 Abs 3 StLSG (Auszug):** „Eine Verwaltungsübertretung begeht auch, wer“, danach unter anderem: „Tiere entgegen den Bestimmungen des § 3b beaufsichtigt oder verwahrt;“, „gefährliche Tiere ohne eine Bewilligung gemäß § 3c Abs.1 hält;“, und „ein Zelt, einen Wohnwagen, ein Wohnmobil oder eine ähnliche bewegliche Unterkunft aufstellt, wo dies durch Verordnung gemäß § 1 Abs. 3 verboten ist.“
 * **§ 4 Abs 4 StLSG:** „Verwaltungsübertretungen gemäß Abs. 3 sind von der Bezirksverwaltungsbehörde mit
   Geldstrafe bis zu 5 000 Euro zu bestrafen.“
 * **§ 4a Abs 3 StLSG:** „Erscheint die Erbringung einer sozialen Leistung nicht wirkungsvoll oder haben

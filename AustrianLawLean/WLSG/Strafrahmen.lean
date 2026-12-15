@@ -72,8 +72,8 @@ Woche. -/
 def strafrahmen : Tatbestand → Strafrahmen
   | _ => ⟨700, .wochen 1⟩
 
-/-- § 2 Abs 3: Ausnahme. `ausgenommen` ist die Tatsache „gerichtlich strafbar oder nach § 8 des
-Sammlungsgesetzes zu bestrafen“ (Pflichtfeld, keine Voreinstellung). `none` heißt: keine
+/-- § 2 Abs 3: Ausnahme. `ausgenommen` ist die Tatsache, dass die Tat gerichtlich strafbar ist oder nach § 8 des
+Sammlungsgesetzes zu bestrafen ist (Pflichtfeld, keine Voreinstellung). `none` heißt: keine
 Verwaltungsübertretung. -/
 def betteleiVerwaltungsrechtlich (ausgenommen : Bool) : Option Strafrahmen :=
   if ausgenommen then none else some (strafrahmen .bettelei)

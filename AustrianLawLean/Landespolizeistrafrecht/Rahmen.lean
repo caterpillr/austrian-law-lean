@@ -12,7 +12,7 @@ Fassung VStG 1991, Gesetzesnummer 10005770, RIS, Stand 15. Dezember 2026, CC BY 
   nicht anderes bestimmt ist, zwei Wochen nicht übersteigen. Eine Ersatzfreiheitsstrafe von mehr als
   sechs Wochen ist nicht zulässig.“
 
-Die Aussage „ohne angedrohte Freiheitsstrafe gelten zwei Wochen“ ist eine Anwendung des § 16 Abs 2 auf
+Die Aussage, dass ohne angedrohte Freiheitsstrafe zwei Wochen gelten, ist eine Anwendung des § 16 Abs 2 auf
 Landesgesetze; die Annahme, dass das VStG für Übertretungen nach Landesrecht gilt, ist nicht aus dem
 abgerufenen Text belegt (VStG § 1 wurde nicht abgerufen).
 
@@ -47,7 +47,7 @@ inductive Ersatz where
   | verboten
   deriving DecidableEq, Repr
 
-/-- Höchstdauer in Wochen; `none` heißt „keine Ersatzfreiheitsstrafe“. Ausgewiesen: die Zuordnung
+/-- Höchstdauer in Wochen; `none` heißt: keine Ersatzfreiheitsstrafe. Ausgewiesen: die Zuordnung
 folgt unmittelbar aus den Konstruktoren. -/
 def Ersatz.hoechstWochen : Ersatz → Option Nat
   | .nichtBestimmt => some 2

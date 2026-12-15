@@ -8,15 +8,12 @@ Fassung: RIS, Landesrecht Oberösterreich, konsolidierte Fassung vom 15. Dezembe
 2014), § 1 `LOO40017867` (28. Juli 2017). CC BY 4.0.
 
 Zitate (Wortlaut im RIS):
-* **§ 10 Abs 1 Oö. PolStG:** „Verwaltungsübertretungen gemäß den §§ 1, 1a, § 2 Abs. 2 und § 3 sind von der
-  Bezirksverwaltungsbehörde […] bei Übertretungen nach a) den §§ 1 und 3 mit Geldstrafe bis 360 Euro,
-  b) § 1a Abs. 1, 3 und 4 und § 2 Abs. 2 mit Geldstrafe bis 720 Euro, im Fall der Uneinbringlichkeit mit
-  Freiheitsstrafe bis zu einer Woche, c) § 1a Abs. 2 mit Geldstrafe bis 14.500 Euro, im Fall der
-  Uneinbringlichkeit mit Freiheitsstrafe bis zu sechs Wochen zu bestrafen.“
-* **§ 10 Abs 2 Oö. PolStG:** „Verstöße gegen die auf Grund des § 4 erlassenen Verordnungen und
-  Verwaltungsübertretungen gemäß den §§ 5 und 6 sind von der Bezirkshauptmannschaft […] bei Übertretungen
-  nach a) § 4 mit Geldstrafe bis 360 Euro, b) § 5 mit Geldstrafe bis 1.450 Euro, c) § 6 mit Geldstrafe bis
-  3.600 Euro zu bestrafen.“
+* **§ 10 Abs 1 Oö. PolStG:** Verwaltungsübertretungen gemäß den §§ 1, 1a, § 2 Abs. 2 und § 3 sind von der
+  Bezirksverwaltungsbehörde zu bestrafen, bei Übertretungen nach lit a) den §§ 1 und 3 mit Geldstrafe bis 360 Euro; lit b)
+  „§ 1a Abs. 1, 3 und 4 und § 2 Abs. 2 mit Geldstrafe bis 720 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu einer Woche“;
+  lit c) „§ 1a Abs. 2 mit Geldstrafe bis 14.500 Euro, im Fall der Uneinbringlichkeit mit Freiheitsstrafe bis zu sechs Wochen“.
+* **§ 10 Abs 2 Oö. PolStG:** „Verstöße gegen die auf Grund des § 4 erlassenen Verordnungen und Verwaltungsübertretungen gemäß den §§ 5 und 6 sind von der Bezirkshauptmannschaft“,
+  in den Städten mit eigenem Statut vom Bürgermeister, mit Geldstrafen bis 360 Euro (§ 4), 1.450 Euro (§ 5) und 3.600 Euro (§ 6).
 * **§ 10 Abs 3 Oö. PolStG:** „Wer als Bewilligungsinhaber Auflagen gemäß § 6 Abs. 4 zuwiderhandelt oder den
   im § 7 Abs. 3 genannten Organen den Zutritt zu Liegenschaften und Räumen verweigert, ist von den im Abs. 2
   genannten Behörden mit einer Geldstrafe bis zu 360 Euro zu bestrafen.“
