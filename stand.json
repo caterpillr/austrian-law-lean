@@ -46198,7 +46198,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/LMSVG/Strafrahmen.lean"
+        "AustrianLawLean/LMSVG/Strafrahmen.lean",
+        "AustrianLawLean/Landespolizeistrafrecht/Rahmen.lean"
       ],
       "notiz": "nur Abs 2 (Ersatzfreiheitsstrafe) zitiert"
     },
@@ -82583,6 +82584,141 @@
       "notiz": "nur der erste Satzteil zitiert",
       "dateien": [
         "AustrianLawLean/RATG/Tarif.lean"
+      ]
+    },
+    {
+      "kurz": "WLSG",
+      "gesetzesnummer": "20000160",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40003089",
+      "hash": "sha256:ea375150fa4eea1f4249b227b32934085b764d4be01c717eea16d3fdaeaa416b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Wien",
+      "notiz": "Abs 1 Z 1 bis 3 (Strafbestimmung)",
+      "dateien": [
+        "AustrianLawLean/WLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "WLSG",
+      "gesetzesnummer": "20000160",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40003090",
+      "hash": "sha256:b0c9036fca7a4744aa0cb7c1c494ee24f301571873ca69bdbfefc6242edcada8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Wien",
+      "notiz": "Abs 1 (Bettelei) und Abs 3 (Ausnahme)",
+      "dateien": [
+        "AustrianLawLean/WLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "WLSG",
+      "gesetzesnummer": "20000160",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40003091",
+      "hash": "sha256:e6438b72ce320f01b532956b9bfc0606038d8c3e4ad9a103ab37bccb38bb830d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Wien",
+      "notiz": "Abs 4 (Widersetzen gegen Wegweisung)",
+      "dateien": [
+        "AustrianLawLean/WLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "LST40034593",
+      "hash": "sha256:883e824f6511a6a5d1c95e93aec08aae95ca899f8b04c380248c9783eabb12c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "notiz": "nur zitiert (Tatbestand in § 4 Abs 1)",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LST40034594",
+      "hash": "sha256:1bea145290825eccdef796f9fcd34cb6eb01f4e0a3f5fffe6b2837c38502e9c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "notiz": "Strafbestimmungen Abs 1 bis 4",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. LSG",
+      "gesetzesnummer": "20000211",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "LST40003196",
+      "hash": "sha256:465f8154b7ba8acdcef768bbd6c344987ff05f560cbabe3f1b6c3edc20820c93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Steiermark",
+      "notiz": "Abs 3: Jugendliche ohne soziale Leistung, 218 Euro, keine Ersatzfreiheitsstrafe",
+      "dateien": [
+        "AustrianLawLean/StLSG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LOO40017867",
+      "hash": "sha256:12414fd6c684bda228483606f2e9a20e17b4d1b15c64984dca2685228967abd8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Oberösterreich",
+      "notiz": "nur zitiert (Tatbestand in § 10 Abs 1 lit a)",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "1a",
+      "dokumentnummer": "LOO40015452",
+      "hash": "sha256:86d2b255dd7a111e6ecff901318e5f0a743dd8934103337b89a0e894bad7df03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Oberösterreich",
+      "notiz": "Abs 2 (Veranlassen der Bettelei) in § 10 Abs 1 lit c",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. PolStG",
+      "gesetzesnummer": "10000161",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40017866",
+      "hash": "sha256:3f12456c168dc61a656ba320cbbc2df54d0781681694222721576f8389ac898c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-15",
+      "land": "Oberösterreich",
+      "notiz": "Strafbestimmungen Abs 1 bis 3",
+      "dateien": [
+        "AustrianLawLean/OoePolStG/Strafrahmen.lean"
       ]
     }
   ],

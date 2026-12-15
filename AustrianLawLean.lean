@@ -1864,6 +1864,7 @@ import AustrianLawLean.ABGB.SachenBeweglichkeit
 import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
+import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -1916,3 +1917,8 @@ import AustrianLawLean.ABGB.FensterrechtDachtraufe
 import AustrianLawLean.ABGB.WegWasserServitutInhalt
 import AustrianLawLean.ABGB.WeiderechtTriebvieh
 import AustrianLawLean.ABGB.GebrauchsrechtNutzenLasten
+import AustrianLawLean.Landespolizeistrafrecht.Rahmen
+import AustrianLawLean.Landespolizeistrafrecht.Vergleich
+import AustrianLawLean.OoePolStG.Strafrahmen
+import AustrianLawLean.StLSG.Strafrahmen
+import AustrianLawLean.WLSG.Strafrahmen
