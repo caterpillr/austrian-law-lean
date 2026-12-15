@@ -27,7 +27,7 @@ bescheidmäßig untersagt.“
 § 17 Abs 4 WPG 2011 (Auszug): „[…] begeht eine Verwaltungsübertretung und ist mit einer Geldstrafe bis
 800 Euro, bei Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu sechs Tagen, im Wiederholungsfall mit
 einer Geldstrafe bis 1.600 Euro […], zu bestrafen.“ Die Tatbestände: a) entgegen den Beschränkungen des
-§ 4 Abs. 1; b) ohne dass eine Meldung gemäß § 5 Abs. 1, 3 oder 7 vorliegt; c) an verbotenen Orten.
+§ 4 Abs. 1; b) ohne dass eine Meldung gemäß § 5 Abs. 1, 3 oder 7 vorliegt; c) an verbotenen Orten (§ 6 Abs 1 lit a oder c).
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -52,9 +52,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Der Wiederholungszuschlag ist nicht einheitlich:** Die Höchststrafe wird bei „Minderjährigkeit“ und
   bei „ohne Meldung“ verdoppelt (800 auf 1.600), beim Betrieb ohne rechtskräftige Kenntnisnahme aber
   nur von 7.000 auf 10.000 (`betrieb_nicht_verdoppelt`).
-* **Straßenprostitution ist außerhalb von Wohngebieten zulässig, aber nur mit Erlaubniszone in
-  Wohngebieten.** Die Verordnung nach § 9 Abs 3 kann die Verbote des Abs 2 aufheben; das Modell nimmt sie
-  als Tatsache (`erlaubniszone`), prüft ihre Voraussetzungen aber nicht.
+* **Straßenprostitution ist zulässig, solange kein Verbot des § 9 Abs 2 greift** (Wohngebiet, Friedhof, Haltestelle,
+  Beschränkung nach § 10). Eine Erlaubniszone nach § 9 Abs 3 hebt die Verbote auf; das Modell nimmt sie als
+  Tatsache (`erlaubniszone`) und prüft ihre Voraussetzungen nicht.
 
 ## Nicht modelliert
 
@@ -65,7 +65,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (zeitliche und örtliche Beschränkungen), § 11 bis § 14 (Aufträge, Untersagung, Schließung), § 15
   (Befugnisse), § 17 Abs 1 bis 3, 5 bis 12 außer den modellierten Höchstsätzen.
 * Die Schließungsfrist von einem Monat (§ 14 Abs 2) und die Wiederholungsregeln des VStG.
-* Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und die Frist nach § 17 Abs 8.
+* Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und der Strafverzicht für 14- bis 17-Jährige
+  nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). `Delikt.minderjaehrig` gibt
+  die Höchststrafe ohne diesen Strafverzicht an.
+* § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c) und Abs 4a (Werbung nach § 10 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -100,6 +103,9 @@ theorem frist_eine_woche_grenze :
 
 /-- § 7 Abs 2 lit c und d WPG 2011: binnen einer Woche. -/
 def betreiberAnzeigeWoche (tage : Nat) : Bool := decide (tage ≤ 7)
+
+/-- Nicht-Leerheit: auch die Wochenfrist der Betreiber (§ 7 Abs 2 lit c, d) wird rechtzeitig eingehalten. -/
+example : betreiberAnzeigeWoche 7 = true := by decide
 
 /-- § 7 Abs 2 lit e und f WPG 2011: binnen zwei Wochen (14 Tage). -/
 def betreiberAnzeigeZweiWochen (tage : Nat) : Bool := decide (tage ≤ 14)

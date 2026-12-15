@@ -7,8 +7,8 @@ import AustrianLawLean.NOeProstG.Querschnitt
 # Landesrecht Prostitution im Vergleich (Wien, Steiermark, Kärnten, Niederösterreich)
 
 Vergleich der vier Module `WrProstG`, `StmkProstG`, `KtnProstG` und `NOeProstG`. Die Gesetze selbst sind in
-den Dateiköpfen der Module zitiert (RIS, Fassung vom 15. Dezember 2026). Verglichen werden nur die Regeln, die
-in allen vier Gesetzen ausdrücklich stehen oder ausdrücklich fehlen. Gesetze anderer Länder (Oberösterreich:
+den Dateiköpfen der Module zitiert (RIS, Fassung vom 15. Dezember 2026). Verglichen werden die Regeln, die
+in den jeweils genannten Gesetzen stehen; ungleiche Pflichten werden als solche genannt, nicht gleichgesetzt. Gesetze anderer Länder (Oberösterreich:
 Oö. Sexualdienstleistungsgesetz, Tirol, Salzburg, Vorarlberg, Burgenland) sind nicht Teil dieses Vergleichs.
 
 Keine Rechtsauskunft. Siehe README.
@@ -28,8 +28,8 @@ theorem altersgrenze_gleich :
     NOeProstG.verboten 17 false = true ∧ NOeProstG.verboten 18 false = false := by
   decide
 
-/-- Nicht-Leerheit: die Altersgrenze gilt unabhängig vom Land, aber nicht unabhängig von den übrigen
-Verboten; pflegschaftsbehördliche Bedenken wirken bei jeder Volljährigen in allen vier Ländern. -/
+/-- Nicht-Leerheit: pflegschaftsbehördliche Bedenken wirken bei Volljährigen in Wien, der Steiermark und NÖ.
+Kärnten kennt diesen Grund nicht. -/
 example : WrProstG.ausuebungVerboten 30 true false = true ∧ StmkProstG.ausuebungVerboten 30 true = true ∧
     NOeProstG.verboten 30 true = true := by decide
 
@@ -54,8 +54,9 @@ example : NOeProstG.umkreisAusreichend 260 = true ∧ KtnProstG.abstandAusreiche
 
 /-! ## Anzeige und Meldung -/
 
-/-- Die Fristen sind verschieden und nicht ineinander umrechenbar: Wien eine Woche für die Änderung, Steiermark
-drei Tage nach der Aufnahme, Kärnten einen Tag vor der Ausübung, Niederösterreich „vorher“ ohne Frist. -/
+/-- Die Fristen gelten für verschiedene Pflichten und sind nicht ineinander umrechenbar: Wien eine Woche für die
+Änderung der Daten Ausübender, Steiermark drei Tage nach der Aufnahme, Kärnten spätestens einen Tag vor der
+Ausübung (Lesart), Niederösterreich „vorher“ ohne Frist. -/
 theorem meldefristen_grenzen :
     WrProstG.aenderungAnzeigeRechtzeitig 7 = true ∧ WrProstG.aenderungAnzeigeRechtzeitig 8 = false ∧
     StmkProstG.meldungRechtzeitig 3 = true ∧ StmkProstG.meldungRechtzeitig 4 = false ∧
@@ -74,7 +75,7 @@ theorem fiktionen :
 
 /-! ## Höchststrafen -/
 
-/-- Die Steiermark droht für Bordelle ohne Bewilligung bis 10.000 Euro (Ziffer 4 des § 15 Abs 1), Kärnten bis
+/-- Die Steiermark droht für Bordelle ohne Bewilligung bis 10.000 Euro (§ 15 Abs 1 Z 4, Abs 2 Z 1), Kärnten bis
 5.400 Euro. Niederösterreich kennt kein Bewilligungserfordernis für Bordelle; sein Höchstsatz von 3.600 Euro
 gilt für alle Verstöße des § 6 und wird hier nicht verglichen. -/
 theorem stmk_hoeher_als_ktn :
