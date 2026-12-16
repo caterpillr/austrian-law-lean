@@ -685,6 +685,7 @@ import AustrianLawLean.Einfuhr.Zoll
 import AustrianLawLean.EisbBFG.Entschaedigung
 import AustrianLawLean.EisbBFG.Geltung
 import AustrianLawLean.EisbBFG.Schlichtung
+import AustrianLawLean.EisbBFG.ZeitkarteAllaussagen
 import AustrianLawLean.EisbG.Betrieb
 import AustrianLawLean.EisbG.Genehmigung
 import AustrianLawLean.EisbG.Kreuzung
@@ -1317,6 +1318,7 @@ import AustrianLawLean.Fragen.Wohnungseigentum
 import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
+import AustrianLawLean.Fragen.Zeitkarte
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
