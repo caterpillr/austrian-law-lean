@@ -94,14 +94,14 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
   (`schaltjahr_29_februar`).
 * `lebensalter geb stichtag` entspricht exakt der Frage, welche Geburtstage bis zum Stichtag erreicht
   wurden (`lebensalter_charakterisierung`), und steigt mit späterem Stichtag nie ab (`lebensalter_monoton`).
-* **Allaussagen zum Wechselpunkt (für jedes gültige Geburtsdatum und jeden gültigen Stichtag, nicht nur Beispiele):**
+* **Allaussagen zum Wechselpunkt (für jedes gültige Geburtsdatum und jeden gültigen Stichtag nicht vor der Geburt, nicht nur Beispiele; `lebensalter_jahresdifferenz` gilt ohne jede Voraussetzung):**
   Das Lebensalter ist genau `n` vom `n`-ten Geburtstag (einschließlich) bis zum `(n+1)`-ten (ausschließlich)
   (`lebensalter_wechselpunkt`), am `n`-ten Geburtstag selbst also `n` (`lebensalter_am_geburtstag`; auch bei
   Schalttagskindern, deren Geburtstag im Nicht-Schaltjahr der 28. Februar ist). Es weicht von der Differenz der
   Kalenderjahre um höchstens eins nach unten ab (`lebensalter_jahresdifferenz`) und steigt von einem Tag zum
-  Folgetag um höchstens ein Jahr (`lebensalter_hoechstens_ein_jahr_je_tag`). Die Ablaufregel nach OGH RS0103987
-  ist die zivilrechtliche Regel um einen Tag verschoben (`nach_ablauf_gdw_folgetag`). Das sind
-  Folgerungen aus den Definitionen (**ausgewiesen**: sie lesen nichts Neues in § 902 Abs 2 oder § 903 ABGB hinein);
+  Folgetag um höchstens ein Jahr (`lebensalter_hoechstens_ein_jahr_je_tag`). Für das Prädikat der Ablaufregel nach OGH RS0103987
+  gilt: `vollendetNachAblauf` ist genau dann wahr, wenn der Folgetag des Geburtstags am oder vor dem Stichtag liegt (`nach_ablauf_gdw_folgetag`). Das sind
+  Folgerungen aus den Modelldefinitionen (**ausgewiesen**, nicht neu aus dem Gesetz begründet; die Lesart steckt in den Definitionen);
   Hilfssätze: `lt_iff_le_folgetag`, `folgetag_gueltig`, `lt_folgetag`, `geburtstag_streng_monoton`, `geburtstag_null`.
 
 ## Nicht modelliert
@@ -332,8 +332,9 @@ theorem lebensalter_monoton (geb s1 s2 : Datum)
 
 /-! ## Allaussagen: wann sich das Lebensalter ändert
 
-Die folgenden Sätze gelten für jedes gültige Geburtsdatum und jeden gültigen Stichtag (Allaussagen, keine
-Stichproben). Sie sind Folgerungen aus der Definition von `geburtstag` (§ 902 Abs 2 ABGB) und
+Die folgenden Sätze gelten für jedes gültige Geburtsdatum und jeden gültigen Stichtag, soweit nicht
+„ab der Geburt“ verlangt ist (Allaussagen, keine Stichproben; wo der Stichtag nicht vor der Geburt liegen darf,
+steht `le geb stichtag` als Voraussetzung). Sie sind Folgerungen aus der Definition von `geburtstag` (§ 902 Abs 2 ABGB) und
 `lebensalter`; sie lesen nichts Neues in das Gesetz hinein. -/
 
 /-- Spätere Geburtstage liegen echt später: Der `m`-te Geburtstag liegt vor dem `n`-ten, wenn `m < n`
@@ -378,8 +379,8 @@ theorem lt_folgetag (d : Datum) (hd : d.gueltig = true) : lt d (folgetag d) = tr
     · simp only [hc1, hc2, ↓reduceIte, lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
       omega
 
-/-- Zwischen zwei aufeinanderfolgenden Kalendertagen liegt kein Datum: Liegt `a` vor `b`, so ist der
-    Folgetag von `a` nicht nach `b` (für gültige Daten). -/
+/-- Zwischen zwei aufeinanderfolgenden Kalendertagen liegt kein Datum: `a` liegt genau dann vor `b`, wenn
+    der Folgetag von `a` am oder vor `b` liegt (für gültige Daten). -/
 theorem lt_iff_le_folgetag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) :
     lt a b = true ↔ le (folgetag a) b = true := by
   simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at ha hb
