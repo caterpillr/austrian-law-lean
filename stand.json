@@ -62479,7 +62479,9 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ArbVG/Betriebsrat.lean",
-        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean"
+        "AustrianLawLean/ArbVG/BetriebsratAllaussagen.lean",
+        "AustrianLawLean/Faelle/KuendigungOhneBetriebsrat.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
       ]
     },
     {
@@ -62557,7 +62559,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ArbVG/Betriebsrat.lean"
+        "AustrianLawLean/ArbVG/Betriebsrat.lean",
+        "AustrianLawLean/ArbVG/BetriebsratAllaussagen.lean",
+        "AustrianLawLean/Fragen/Betriebsrat.lean"
       ]
     },
     {

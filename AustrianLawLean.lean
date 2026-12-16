@@ -158,6 +158,7 @@ import AustrianLawLean.ArbVG.Betriebsvereinbarung
 import AustrianLawLean.ArbVG.Mitwirkung
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.ArbVG.Betriebsratsschutz
+import AustrianLawLean.ArbVG.BetriebsratAllaussagen
 import AustrianLawLean.BAG.Aufloesung
 import AustrianLawLean.BMSVG.Abfertigung
 import AustrianLawLean.EFZG.Krankenstand
