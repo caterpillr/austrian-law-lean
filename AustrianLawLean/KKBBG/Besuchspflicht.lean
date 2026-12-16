@@ -43,11 +43,11 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht K
 * **Zwei Tatbestände, ein Pflichtjahr.** Die Pflicht hängt am Kindergartenjahr vor der Schulpflicht, nicht an einem
   Lebensalter (`pflichtig`). Ein Kind mit Hauptwohnsitz in Kärnten im falschen Jahr ist nicht pflichtig, auch wenn es
   alt genug wäre.
-* **Beitragsfreiheit und Pflicht sind nicht dasselbe.** Die Beitragsfreiheit reicht nur bis 20 Stunden, die Pflicht
-  verlangt 20 Stunden; beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`, `beitrag_grenze`).
+* **Beitragsfreiheit und Pflicht sind nicht dasselbe.** Die Beitragsfreiheit reicht nur bis 20 Stunden, die Pflicht verlangt 20 Stunden (Lesart Mindestmaß, siehe oben); beide Grenzen sind an der Schwelle geprüft (`umfang_grenze`, `beitrag_grenze`).
 
 ## Nicht modelliert
 
+* § 21 Abs 5 Satz 2: Die Beitragsfreiheit schließt Entgelte für Mahlzeiten, Spezialangebote, Ferienbetreuung und Materialien nicht aus. Modelliert ist nur der Elternbeitrag.
 * § 21 Abs 1 Satz 2 und § 21 Abs 4: Beginn der Pflicht am zweiten Montag im September, Ende mit den Hauptferien; Wahl
   des Kindergartens und Platzzuweisung nach § 19a.
 * § 21 Abs 2 lit b bis d: Ausnahmen wegen Behinderung, medizinischer Gründe und Entfernung (nur als Tatsache
@@ -91,7 +91,7 @@ theorem umfang_grenze :
     umfangErfuellt 20 4 = true ∧ umfangErfuellt 19 4 = false ∧ umfangErfuellt 20 3 = false := by
   decide
 
-/-- § 21 Abs 5: Beitragsfreiheit bis 20 Stunden im Pflichtjahr. Bei 21 Stunden oder außerhalb des Pflichtjahres nicht. -/
+/-- § 21 Abs 5: Beitragsfreiheit bis 20 Stunden im Pflichtjahr. Bei 21 Stunden oder außerhalb des Pflichtjahres gilt die Beitragsfreiheit nicht; ob dort ein Beitrag erhoben werden darf, ist nicht geregelt. -/
 theorem beitrag_grenze :
     elternbeitragFrei true 20 = true ∧ elternbeitragFrei true 21 = false ∧
       elternbeitragFrei false 10 = false := by

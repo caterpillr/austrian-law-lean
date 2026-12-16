@@ -2,12 +2,12 @@
 # Tiroler Kinderbildungs- und Kinderbetreuungsgesetz: Gruppengröße (§ 10)
 
 Wortlaut aus dem RIS, Fassung vom 14. Dezember 2026, Dokumentnummer des § 10: LTI40047727
-(Gesetz: Gesetzesnummer 20000439, Dokumentnummer des Gesetzes LTI30000441), CC BY 4.0. Zitiert ist § 10 Abs 1 mit
+(Gesetzesnummer 20000439), CC BY 4.0. Zitiert ist § 10 Abs 1 mit
 gekürzten Stellen „[…]“:
 
 „Die zulässige Zahl der Kinder beträgt, soweit in den Abs. 2 bis 5 nichts anderes bestimmt ist, a) in
 Kinderkrippengruppen mindestens acht und höchstens zwölf, abweichend davon jedoch höchstens sechs, wenn
-mindestens drei Kinder unter neun Monaten […], und höchstens zehn, wenn mindestens zwei Kinder unter
+mindestens drei Kinder unter neun Monaten und höchstens zehn, wenn mindestens zwei Kinder unter
 eineinhalb Jahren ohne den Einsatz von Stützstunden zu betreuen sind, b) in Kindergarten- und Hortgruppen
 mindestens zehn und höchstens 20, c) in Integrationskinderkrippengruppen mindestens sechs und höchstens zehn,
 darunter höchstens drei Kinder mit erhöhtem Förderbedarf oder Kinder, denen Leistungen nach dem Tiroler
@@ -40,7 +40,7 @@ Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft
 
 ## Befunde
 
-* **Grundregel mit Rand.** `grundregelZulaessig` ist für jede der vier Gruppenarten beidseitig geprüft:
+* **Grundregel mit Rand.** `grundregelZulaessig` ist für jede Gruppenart der lit a bis d (fünf Konstruktoren, lit b mit Kindergarten und Hort) beidseitig geprüft:
   `krippe_grenzen`, `kindergarten_grenzen`, `hort_grenzen`, `integration_krippe_grenzen`,
   `integration_kindergarten_hort_grenzen`.
 * **Ausnahme-Untergrenze.** Die Ausnahme auf höchstens sechs Kinder ist mit der Untergrenze acht nicht zugleich

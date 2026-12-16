@@ -3,8 +3,7 @@ import AustrianLawLean.TKBG.Besuchspflicht
 /-!
 # Vorarlberger Kinderbildungs- und -betreuungsgesetz: Besuchspflicht und Entgeltfreiheit (§§ 26, 27)
 
-Wortlaut aus dem RIS, Fassung vom 14. Dezember 2026 (Gesetzesnummer 20001711, Dokumentnummer des Gesetzes
-LVB40043050), CC BY 4.0. Zitiert ist mit gekürzten Stellen „[…]“:
+Wortlaut aus dem RIS, Fassung vom 14. Dezember 2026 (Gesetzesnummer 20001711), CC BY 4.0. Zitiert ist mit gekürzten Stellen „[…]“:
 
 § 26 Abs 1, Dokumentnummer LVB40043028:
 
@@ -60,6 +59,8 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht V
   mit Frist Ende Mai.
 * § 27 Abs 1 („jedenfalls aber vormittags bis 12.30 Uhr“) und Abs 2 (soziale Staffelung der Tarife): Die Entgeltfreiheit
   ist hier als Ja/Nein für den Besuch modelliert, ihr zeitlicher Umfang nicht; die Tarifhöhe ist nicht geregelt.
+* § 27 Abs 3: Ein Beitrag zu den Kosten für Mahlzeiten oder Spezialangebote wird nicht ausgeschlossen.
+* § 26 Abs 1 lit b: die Feststellung nach § 25 oder im Zuge des Besuches einer Kleinkindgruppe.
 * § 21 Abs 2 bis 5: Gruppenführung und Gruppengrößen (Verordnung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -94,15 +95,15 @@ def umfangErfuellt (stundenProWoche werktage : Nat) : Bool :=
 
 /-- § 27 Abs 1: entgeltfrei, wenn der Rechtsträger eine Gebietskörperschaft ist und am 31. August vor Beginn des
 Betreuungsjahres das fünfte Lebensjahr vollendet ist. `alterAm31August` ist die Zahl der vollendeten Lebensjahre. -/
-def entgeltfrei (gebietskoerperschaft : Bool) (alterAm31August : Nat) : Bool :=
+def entgeltfreiImAusmass (gebietskoerperschaft : Bool) (alterAm31August : Nat) : Bool :=
   gebietskoerperschaft && decide (5 ≤ alterAm31August)
 
 /-! ## Grenzen (beidseitig) -/
 
-/-- § 27 Abs 1: Der Besuch ist mit fünf vollendeten Jahren entgeltfrei, mit vier Jahren nicht, und das auch nur bei einer
+/-- § 27 Abs 1: Das Ergebnis `true` heißt: im Ausmaß der Besuchspflicht entgeltfrei (der Zeitumfang nach § 27 Abs 1 Satz 1 ist nicht geprüft). Mit fünf vollendeten Jahren entgeltfrei, mit vier Jahren nicht, und das auch nur bei einer
 Gebietskörperschaft als Rechtsträger. -/
 theorem entgeltfrei_grenze :
-    entgeltfrei true 4 = false ∧ entgeltfrei true 5 = true ∧ entgeltfrei false 5 = false := by
+    entgeltfreiImAusmass true 4 = false ∧ entgeltfreiImAusmass true 5 = true ∧ entgeltfreiImAusmass false 5 = false := by
   decide
 
 /-- § 26 Abs 2: 20 Stunden an vier Werktagen erfüllen den Umfang, 19 Stunden oder drei Werktage nicht. -/
@@ -136,12 +137,12 @@ theorem vorzeitig_befreit :
 
 /-! ## Vergleich mit Tirol -/
 
-/-- Vergleich mit Tirol (§ 40 Abs 1 TKBG): In Tirol ist der Besuch ab vier vollendeten Jahren entgeltfrei, in
+/-- Vergleich mit Tirol (§ 40 Abs 1 TKBG): In Tirol ist der Besuch ab vier vollendeten Jahren im Ausmaß der Besuchspflicht (20 Stunden) entgeltfrei, in
 Vorarlberg erst ab fünf, und nur bei Gebietskörperschaften. Beispiel: ein vierjähriges Kind in einer privaten
 Einrichtung in Tirol ist entgeltfrei, in Vorarlberg nicht. -/
 theorem vergleich_tirol_entgeltfrei :
-    AustrianLawLean.TKBG.Besuchspflicht.entgeltfrei 4 = true ∧ entgeltfrei false 4 = false ∧
-      entgeltfrei true 4 = false := by
+    AustrianLawLean.TKBG.Besuchspflicht.entgeltfreiImAusmass 4 = true ∧ entgeltfreiImAusmass false 4 = false ∧
+      entgeltfreiImAusmass true 4 = false := by
   decide
 
 end AustrianLawLean.VbgKBBG.Besuchspflicht

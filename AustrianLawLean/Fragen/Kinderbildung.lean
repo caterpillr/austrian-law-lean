@@ -46,7 +46,7 @@ open AustrianLawLean.TKBG.Besuchspflicht in
     Kindergartenjahr drei Jahre alt ist?
     **Antwort:** Nein, nach § 40 Abs 1 ist der Besuch entgeltfrei erst, wenn das vierte Lebensjahr am 31. August
     vollendet ist; dann nur im Ausmaß der Besuchspflicht. -/
-theorem frage_tirol_entgelt_drei_jahre : entgeltfrei 3 = false := by
+theorem frage_tirol_entgelt_drei_jahre : entgeltfreiImAusmass 3 = false := by
   decide
 
 /-! ## Kärnten: Gruppengröße und Besuchsverpflichtung -/
@@ -55,7 +55,7 @@ open AustrianLawLean.KKBBG.Gruppen in
 /-- **Frage:** Darf in Kärnten eine allgemeine Kindergartengruppe im Kindergartenjahr 2029/30 mit 22 Kindern geführt
     werden?
     **Antwort:** Nein, nach § 10 Abs 2 lit a Z 4 in der Fassung bis 31. Dezember 2026 ist die Obergrenze für 2029/30 21;
-    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Die Staffel gilt nur für diese Fassung (siehe Kopf des
+    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Nach der Grundregel ist das Nein; eine Erhöhung um höchstens zwei Kinder auf Antrag (Abs 4) ist nicht modelliert und könnte 22 Kinder zulassen. Die Staffel gilt nur für diese Fassung (siehe Kopf des
     Moduls `KKBBG/Gruppen`). -/
 theorem frage_kaernten_kindergarten_22_2029 : zulaessig 2029 .allgemeinerKindergarten 22 = false := by
   decide
@@ -71,16 +71,16 @@ theorem frage_kaernten_besuchspflicht_ja : pflichtig ⟨true, true, false⟩ = t
 open AustrianLawLean.KKBBG.Besuchspflicht in
 /-- **Frage:** Ist der Kindergartenbesuch in Kärnten bis 20 Stunden in der Woche auch dann beitragsfrei, wenn das Kind
     außerhalb des verpflichtenden Kindergartenjahres ist?
-    **Antwort:** Nein, § 21 Abs 5 gilt nur im Rahmen des verpflichtenden Kindergartenjahres. -/
+    **Antwort:** Nein, § 21 Abs 5 gilt nur im Rahmen des verpflichtenden Kindergartenjahres. Ob außerhalb ein Beitrag erhoben werden darf, ist nicht geregelt. -/
 theorem frage_kaernten_beitrag_ausserhalb : elternbeitragFrei false 20 = false := by
   decide
 
 /-! ## Vorarlberg: Besuchspflicht und Entgelt -/
 
 open AustrianLawLean.VbgKBBG.Besuchspflicht in
-/-- **Frage:** Muss ein vierjähriges Kind in Vorarlberg, bei dem am 31. August ein Sprachförderbedarf festgestellt ist,
+/-- **Frage:** Muss ein Kind in Vorarlberg, das am 31. August vor dem Betreuungsjahr vier Jahre alt ist und bei dem ein Sprachförderbedarf festgestellt ist oder festgestellt wird,
     eine Kindergartengruppe besuchen?
-    **Antwort:** Ja, nach § 26 Abs 1 lit b, im Ausmaß von 20 Stunden an mindestens vier Werktagen (§ 26 Abs 2). -/
+    **Antwort:** Ja, nach § 26 Abs 1 lit b, im Ausmaß von 20 Stunden an mindestens vier Werktagen (§ 26 Abs 2, Lesart Mindestmaß). -/
 theorem frage_vorarlberg_vier_jahre_sprachbedarf : besuchspflichtig ⟨false, false, true, true, false⟩ = true := by
   decide
 
@@ -88,7 +88,7 @@ open AustrianLawLean.VbgKBBG.Besuchspflicht in
 /-- **Frage:** Ist der Besuch einer Kindergartengruppe in Vorarlberg für ein fünfjähriges Kind in einer privaten
     Einrichtung entgeltfrei?
     **Antwort:** Nein, § 27 Abs 1 gilt nur für Einrichtungen, deren Rechtsträger eine Gebietskörperschaft ist. -/
-theorem frage_vorarlberg_privat_fuenf_jahre : entgeltfrei false 5 = false := by
+theorem frage_vorarlberg_privat_fuenf_jahre : entgeltfreiImAusmass false 5 = false := by
   decide
 
 end AustrianLawLean.Fragen.Kinderbildung

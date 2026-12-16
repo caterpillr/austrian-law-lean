@@ -21,8 +21,10 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht K
 
 ## Geltungsdauer
 
-Die abgerufene Fassung von § 10 (Dokumentnummer LKT40020077) ist im RIS mit den Daten 01.01.2025 und
-31.12.2026 ausgewiesen (Kopf der Paragrafanzeige, nicht Teil des Gesetzestextes). Gültig ist sie also nur bis zum 31. Dezember 2026. Was ab dem 1. Jänner 2027 gilt, ist **nicht geprüft**:
+Nach der RIS-Paragrafanzeige (Dokumentnummer LKT40020077) gilt die abgerufene Fassung von § 10 mit den Daten 01.01.2025
+und 31.12.2026. Diese Daten stehen nicht im Gesetzestext. Eine Außerkrafttretensnorm, die § 10 Abs 2 lit a Z 2 bis 5
+erfasst, ist im Textbestand nicht belegt; die Nachfolgefassung ist beim Reader angefragt. Gültig ist die Staffel
+nur bis zum 31. Dezember 2026. Was ab dem 1. Jänner 2027 gilt, ist **nicht geprüft**:
 Die Staffel 2027/28 bis 2030/31 im Modell stammt aus dieser auslaufenden Fassung und kann durch eine Nachfolgefassung
 ersetzt sein. Die Nachfolgefassung ist offen (RIS-Abfrage ausstehend, siehe Übergabe). Die Sätze über 2027 und
 später sind deshalb nur Aussagen über diese Fassung.
@@ -38,17 +40,18 @@ später sind deshalb nur Aussagen über diese Fassung.
 
 ## Befunde
 
-* **Die Obergrenze sinkt jedes Jahr.** Die allgemeine Kindergartengruppe darf von 24 Kindern (2026/27) bis 2030/31 auf 20
-  sinken, in jedem Jahr um eins; das Modell hat dafür eine nicht steigende Staffel (`kindergarten_staffel_fallend`).
+* **Die Obergrenze sinkt von Kindergartenjahr zu Kindergartenjahr nicht steigend (`kindergarten_staffel_fallend`); die
+  Tabelle gibt von 2026/27 (24) bis 2030/31 (20) je Jahr eine Stufe weniger, das ist für die Fassung bis 31. Dezember
+  2026 aus der Tabelle abgelesen, nicht als Satz bewiesen.
 * **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29
   zulässig, im Kindergartenjahr 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`).
-* **Kleinkinder sind gesondert begrenzt.** In einer alterserweiterten Gruppe nach lit c dürfen höchstens sieben Kinder unter
-  drei Jahren sein; das ist eine zweite Grenze neben der Gesamtzahl 20 (`kleinkind_grenzen`).
+* **Kleinkinder sind gesondert begrenzt.** In einer alterserweiterten Gruppe nach lit c dürfen höchstens sieben Kinder sein, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; das ist eine zweite Grenze neben der Gesamtzahl 20 (`kleinkind_grenzen`).
 
 ## Nicht modelliert
 
 * Abs 3: Kinder mit Behinderung zählen doppelt (höchstens fünf je Gruppe).
 * Abs 4: Erhöhung um höchstens zwei Kinder auf Antrag, mit Voraussetzungen zu Anwesenheit, Beruf und Familie.
+* Abs 2 lit d: die Grenze von höchstens neun schulpflichtigen Kindern in der alterserweiterten Gruppe ab drei Jahren.
 * Abs 5 bis 7 und § 17a (Sonderformen): nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -90,8 +93,7 @@ def hoechstzahl (jahr : Nat) : Gruppenart → Nat
 def zulaessig (jahr : Nat) (g : Gruppenart) (n : Nat) : Bool :=
   decide (n ≤ hoechstzahl jahr g)
 
-/-- § 10 Abs 2 lit c: In einer alterserweiterten Kleinkindgruppe dürfen höchstens sieben Kinder aufgenommen werden, die
-das dritte Lebensjahr noch nicht vollendet haben; die Gesamtzahl ist 20. `u3` zählt diese Kinder. -/
+/-- § 10 Abs 2 lit c: In einer alterserweiterten Kleinkindgruppe dürfen höchstens sieben Kinder aufgenommen werden, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; die Gesamtzahl ist 20. `u3` zählt diese Kinder. -/
 def kleinkindZulaessig (n u3 : Nat) : Bool :=
   decide (n ≤ 20 ∧ u3 ≤ 7)
 

@@ -34,14 +34,15 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht T
 ## Befunde
 
 * **Zwei Schwellen, die nicht zusammenfallen.** Die Entgeltfreiheit beginnt mit vier vollendeten Lebensjahren am
-  31. August (`entgeltfrei`), die Besuchspflicht mit fünf vollendeten Lebensjahren vor dem 1. September
-  (`besuchspflichtig`). Beide Schwellen sind je einzeln an der Grenze geprüft (`entgeltfrei_grenze`,
+  31. August (`entgeltfreiImAusmass`), die Besuchspflicht mit fünf vollendeten Lebensjahren vor dem 1. September
+  (`besuchspflichtig`). Die Entgeltschwelle (vier Jahre) und der Umfang sind an der Grenze geprüft; die Fünf-Jahre-Schwelle des § 26 Abs 1 ist ein Tatsachenfeld (`Bool`) ohne Grenzsatz (`entgeltfrei_grenze`,
   `umfang_grenze`).
 * **Pflicht nur bei allen drei Tatsachen.** `besuchspflichtig` verlangt alle drei Tatsachen zugleich
   (`besuchspflicht_nur_mit_allen_tatsachen`); fehlt eine, besteht keine Pflicht nach § 26 Abs 1.
 
 ## Nicht modelliert
 
+* § 26 Abs 2 Satz 2 (Unbenützbarkeit des Gebäudes, § 8 Abs 8 Schulzeitgesetz 1985) und Abs 3 (Informationspflicht der Gemeinde bis Dezember).
 * § 26 Abs 4 bis 7: Ausnahmen von der Besuchspflicht auf Anzeige (medizinische Gründe, vorzeitige Schule,
   Praxiskindergarten, sonstige Betreuung, häusliche Erziehung), Fristen und Genehmigungsfiktion.
 * § 26 Abs 7: Fernbleiben bei gerechtfertigter Verhinderung.
@@ -74,19 +75,20 @@ mindestens 20 Stunden in der Woche, verteilt auf mindestens vier Werktage. -/
 def umfangErfuellt (stundenProWoche werktage : Nat) : Bool :=
   decide (20 ≤ stundenProWoche ∧ 4 ≤ werktage)
 
-/-- § 40 Abs 1: entgeltfrei, wenn am 31. August vor dem Beginn des Kindergartenjahres das vierte Lebensjahr
-vollendet ist. `alterAm31August` ist die Zahl der vollendeten Lebensjahre an diesem Tag. -/
-def entgeltfrei (alterAm31August : Nat) : Bool :=
+/-- § 40 Abs 1: Der Besuch ist im Ausmaß der Besuchspflicht entgeltfrei, wenn am 31. August vor Beginn des
+Kindergartenjahres das vierte Lebensjahr vollendet ist. Das Ergebnis `true` heißt nur: im Ausmaß der Pflicht entgeltfrei.
+Zu Entgelten außerhalb der Pflicht (Satz 2) sagt das Modell nichts; ihre Höhe ist nicht geregelt. -/
+def entgeltfreiImAusmass (alterAm31August : Nat) : Bool :=
   decide (4 ≤ alterAm31August)
 
 /-! ## Grenzen (beidseitig) -/
 
-/-- § 40 Abs 1: Die Grenze liegt bei vier vollendeten Jahren. Mit drei Jahren ist der Besuch noch entgeltpflichtig,
+/-- § 40 Abs 1: Die Grenze liegt bei vier vollendeten Jahren. Mit drei Jahren ist der Besuch nicht nach § 40 Abs 1 entgeltfrei,
 mit vier Jahren nicht mehr. -/
-theorem entgeltfrei_grenze : entgeltfrei 3 = false ∧ entgeltfrei 4 = true := by
+theorem entgeltfrei_grenze : entgeltfreiImAusmass 3 = false ∧ entgeltfreiImAusmass 4 = true := by
   decide
 
-/-- § 26 Abs 2: Umfang an der Grenze. 20 Stunden an vier Werktagen erfüllen die Pflicht, 19 Stunden oder drei Werktage
+/-- § 26 Abs 2: Umfang an der Grenze. 20 Stunden an vier Werktagen erfüllen die Pflicht (Lesart Mindestmaß, siehe Kopf), 19 Stunden oder drei Werktage
 nicht. -/
 theorem umfang_grenze :
     umfangErfuellt 20 4 = true ∧ umfangErfuellt 19 4 = false ∧ umfangErfuellt 20 3 = false := by
@@ -105,16 +107,14 @@ theorem besuchspflicht_nur_mit_allen_tatsachen :
       besuchspflichtig ⟨true, true, false⟩ = false := by
   decide
 
-/-- Nicht-Leerheit der Umfangsregel: Der Umfang 20 an vier Werktagen wird von einem Umfang an vier Werktagen erreicht,
-der über 20 Stunden liegt, ebenfalls. Beispiel: 25 Stunden an fünf Werktagen. -/
+/-- Nicht-Leerheit der Umfangsregel (Lesart Mindestmaß): 25 Stunden an fünf Werktagen erfüllen sie. -/
 example : umfangErfuellt 25 5 = true := by decide
 
-/-- § 40 Abs 1 und § 26 Abs 1 sind getrennte Schwellen: Ein Kind mit vier vollendeten Jahren am 31. August ist
-entgeltfrei, aber nicht nach § 26 Abs 1 besuchspflichtig, wenn es das fünfte Lebensjahr noch nicht vor dem
-1. September vollendet hat. Beispiel: 4 vollendete Jahre am 31. August, die Tatsache fünf Jahre vor dem 1. September
-ist falsch. -/
+/-- § 40 Abs 1 und § 26 Abs 1 sind getrennte Schwellen. Der Satz hält zwei Aussagen nebeneinander, keine über ein
+Kind: Alter 4 ist entgeltfrei im Ausmaß der Pflicht, und das Tatsachenbündel aus Hauptwohnsitz in Tirol, fünf Jahren vor dem 1. September und Schulpflicht
+im Folgejahr ist ohne die Altersschwelle nicht besuchspflichtig. -/
 theorem entgelt_vor_pflicht :
-    entgeltfrei 4 = true ∧ besuchspflichtig ⟨true, false, false⟩ = false := by
+    entgeltfreiImAusmass 4 = true ∧ besuchspflichtig ⟨true, false, false⟩ = false := by
   decide
 
 end AustrianLawLean.TKBG.Besuchspflicht
