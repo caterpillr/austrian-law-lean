@@ -1,4 +1,5 @@
 import AustrianLawLean.ArbVG.Betriebsrat
+import AustrianLawLean.ArbVG.BetriebsratAllaussagen
 import AustrianLawLean.ArbVG.Kuendigungsverfahren
 import AustrianLawLean.ArbVG.Kuendigungsanfechtung
 import AustrianLawLean.ArbVG.Betriebsratsschutz
@@ -74,6 +75,24 @@ theorem frage_betriebsrat_kuendigen :
     kuendigungWirkung120 true .keine = .rechtsunwirksam ∧ kuendigungWirkung120 true .vorher = .nichtWegenSchutzUnwirksam ∧
     voraussetzung121 { einstellungOderEinschraenkung := nein, nachweisKeineWeiterbeschaeftigung := nein, arbeitsunfaehig := nein, wiederherstellungAbsehbar := ja,
                        weiterbeschaeftigungZumutbarKrank := ja, beharrlich := nein, unzumutbarDisziplin := nein, mandatsklausel := nein } = .nichtErfuellt := by
+  decide
+
+open AustrianLawLean.ArbVG.Betriebsrat in
+/-- **Frage:** Bei der Betriebsversammlung zur Wahl des Wahlvorstandes sind 900 Arbeitnehmer beschäftigt. Hat der künftige Betriebsrat ein Mitglied mehr, wenn an diesem Tag ein einziger Arbeitnehmer mehr beschäftigt ist?
+    **Antwort:** Ja, für die Zahl an diesem Stichtag: Bei 900 Arbeitnehmern hat er 12 Mitglieder, bei 901 dreizehn, denn für je weitere hundert Arbeitnehmer kommt ein Mitglied dazu und Bruchteile von hundert werden für voll gerechnet
+    (§ 50 Abs 1 ArbVG). Das gilt für jede Hunderterstelle von 101 bis 901 (`mitgliederzahl_sprung_gdw`); zwischen 901 und 1 000 Arbeitnehmern bleibt es bei 13. Maßgeblich ist die Zahl am Tag der
+    Betriebsversammlung zur Wahl des Wahlvorstandes, spätere Änderungen ändern die Mitgliederzahl nicht (§ 50 Abs 2). -/
+theorem frage_betriebsrat_ein_mehr :
+    mitgliederzahl 900 = 12 ∧ mitgliederzahl 901 = 13 ∧ mitgliederzahl 1000 = 13 := by
+  decide
+
+open AustrianLawLean.ArbVG.Betriebsrat in
+/-- **Frage:** Es gibt getrennte Betriebsräte der Arbeiter und der Angestellten mit je 151 Arbeitnehmern. Wie viele Mitglieder können sie auf Antrag freistellen lassen, und wie viele wären es bei einem gemeinsamen Betriebsrat für alle 302?
+    **Antwort:** Auf Antrag des Betriebsrates (§ 117 Abs 1) je Gruppe eines, zusammen zwei; bei einem gemeinsamen Betriebsrat für 302 Beschäftigte nur eines (§ 117 Abs 1 und 2 ArbVG, im Modell mit der Lesart, dass Bruchteile der weiteren dreitausend nicht
+    gerechnet werden). Umgekehrt können zwei Gruppen mit je 100 Beschäftigten keine Freistellung verlangen, ein gemeinsamer Betrieb mit 200 schon (`freistellung_getrennt_unvergleichbar`). -/
+theorem frage_freistellung_getrennt :
+    freistellungGetrennt 151 151 = 2 ∧ freistellungMindestens 302 = 1 ∧
+    freistellungGetrennt 100 100 = 0 ∧ freistellungMindestens 200 = 1 := by
   decide
 
 end AustrianLawLean.Fragen.Betriebsrat
