@@ -19,39 +19,42 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 ## Befunde
 
 * **Der Satz nimmt nie ab und hat nur vier Werte** (`satz_nur_vier_werte`, `satz_monoton_zeit`, `satz_none_gdw`): Für jeden Zeitpunkt
-  und jeden Energieträger ist der Satz 1 196, 6 600, 380 oder 2 100 Millicent je m³ (oder nicht modelliert, genau vor dem 1. Mai 2022);
-  zu einem späteren Zeitpunkt ist er nie niedriger als zu einem früheren. Biogas wird wie Erdgas besteuert (`satz_biogas_wie_erdgas`),
-  Wasserstoff stets niedriger (`satz_wasserstoff_unter_erdgas`). Der Sprung am 1. Jänner 2025 ist der einzige Wechsel zwischen
+  (Monate 1 bis 12; die Sätze rechnen mit dem Monatsindex) und jeden Energieträger ist der Satz 1 196, 6 600, 380 oder 2 100 Millicent je m³ (oder nicht modelliert, genau vor dem 1. Mai 2022);
+  zu einem späteren Zeitpunkt ist er nie niedriger als zu einem früheren. Biogas hat denselben Satz wie Erdgas (`satz_biogas_wie_erdgas`),
+  Wasserstoff stets einen niedrigeren (`satz_wasserstoff_unter_erdgas`); Biogas und Wasserstoff sind nach dem Stand vom 7. Dezember 2026
+  aber nicht Steuergegenstand (`steuergegenstand` in `Abgabe`, Kundmachungsvorbehalt), der Satz gälte erst mit Kundmachung. Der Sprung am 1. Jänner 2025 ist der einzige Wechsel zwischen
   Mai 2022 und Dezember 2026 (`satz_konstant_zwischen`).
-* **Die Absenkung 2022 bis 2024 ist für jede Menge etwas weniger als ein Fünftel, in Cent nicht** (`abgabe_absenkung_millicent`,
+* **Die Absenkung 2022 bis 2024 ist für jede Menge über null (Erdgas und Biogas) etwas weniger als ein Fünftel, in Cent nicht** (`abgabe_absenkung_millicent`,
   `absenkung_in_cent_nicht_immer`): In Millicent ist der Satz ab 2025 für jede Menge über null mehr als das Fünffache und weniger als das
   Sechsfache des abgesenkten. Nach der Rundung auf Cent gilt weniger als das Sechsfache nicht für jede Menge: 1 m³ kostet 2023 1 Cent,
   2025 aber 7 Cent (mehr als das Sechsfache).
 * **Rundung (Lesart der Rechnung je Kalendermonat)** (`cent_erdgas_voll`, `cent_erdgas_genau_gdw`, `rundung_teilung`,
   `abgabe_teilung_erdgas`): Bei 0,066 Euro je m³ sind es für jede Menge `k` genau `(66 k + 5) / 10` Cent, und der Betrag ist genau dann
   ein ganzer Cent-Betrag, wenn `k` durch 5 teilbar ist. Dass § 6 Abs 1 Satz 1 eine Berechnung „für die im Kalendermonat gelieferte oder
-  verbrauchte bzw. weitergeleitete Menge“ verlangt, ist der Grund, die Menge eines Monats zu **einem** Betrag zu rechnen. Eine Rundung je
-  Lieferung wäre eine andere Lesart und ist nicht modelliert; sie würde bis zu einen Cent je Zerlegung verändern, in beide Richtungen
-  (`teilung_teurer`, `teilung_billiger`). Das ist eine Aussage über die Arithmetik, keine über die Rechtslage.
-* **Vergütung: genau die Fälle des § 3 Abs 2** (`verguetung_gdw`, `verguetung_hoechstens_ein_grund`, `treibstoff_nie_verguetet`):
-  Für jede Verwendung gibt es höchstens einen Vergütungsgrund; es gibt ihn genau dann, wenn nachweislich versteuert wurde, der Stoff
+  verbrauchte bzw. weitergeleitete Menge“ verlangt, ist der Grund, die Menge eines Monats zu **einem** Betrag zu rechnen. Die Rundung auf Cent selbst ist § 204 BAO (`Energieabgaben.Gemeinsam.inCentGerundet`); dass sie auf den Monatsbetrag angewandt wird,
+  gehört zur selben Lesart. Eine Rundung je Lieferung wäre eine andere Lesart und ist nicht modelliert; bei Zerlegung in zwei
+  Teilmengen würde sie um höchstens einen Cent verändern, in beide Richtungen (`teilung_teurer`, `teilung_billiger`), bei mehr
+  Teilmengen entsprechend mehr (zehn Lieferungen zu 1 m³: 70 Cent gegen 66 Cent). Das ist eine Aussage über die Arithmetik, keine über die Rechtslage.
+* **Vergütung: genau die Fälle des § 3 Abs 2, im Modell mit einem Zweck je Verwendung** (`verguetung_gdw`, `verguetung_hoechstens_ein_grund`, `treibstoff_nie_verguetet`):
+  Für jede Verwendung (ein Zweck je Verwendung, keine gemischte Verwendung) gibt es höchstens einen Vergütungsgrund; es gibt ihn genau dann, wenn nachweislich versteuert wurde, der Stoff
   Steuergegenstand ist und der Zweck passt (Erdgas und Biogas: andere Zwecke oder Stromerzeugung; Wasserstoff: alles außer Treibstoff).
-  Treibstoff wird für keinen Stoff vergütet. Erdgas zum Verheizen nie, Wasserstoff zum Verheizen genau mit Kundmachung
+  Treibstoff wird für keinen Stoff vergütet. Erdgas zum Verheizen nie, Wasserstoff zum Verheizen, wenn nachweislich versteuert, genau mit Kundmachung
   (`verheizen_erdgas_nie`, `verheizen_wasserstoff_gdw_kundmachung`). Die Kundmachung ändert nie einen bestehenden Grund
   (`kundmachung_aendert_nichts_bestehendes`); ohne sie gibt es Gründe nur für Erdgas (`ohne_kundmachung_nur_erdgas`).
 * **Antrag und Fälligkeit für jedes Jahr und jeden Monat** (`antrag_gdw`, `antrag_scharf`, `faelligkeit_index`): Der Antrag ist genau dann
   rechtzeitig, wenn er spätestens im Jahr nach der Verwendung gestellt wird (das nächste Jahr ja, das übernächste nie); die Fälligkeit
   liegt für jeden Monat genau zwei Monate später. Das Modell prüft nicht, dass der Antrag nach der Verwendung liegt: Ein Antrag in einem
   Jahr vor der Verwendung gilt als rechtzeitig (`antrag_vor_verwendung`; Grenze des Modells, nicht des Gesetzes).
-* **Steuerbarkeit für jeden Sachverhalt** (`tatbestaende_ausserhalb`, `lieferung_gdw`, `verbrauch_gdw`, `selbsthergestellt_nur_mehr`,
-  `haftender_gdw`): Außerhalb des Steuergebiets entsteht nie ein Tatbestand. Die Lieferung ist Tatbestand genau bei Lieferung im
+* **Steuerbarkeit für jeden Sachverhalt des Modells** (`tatbestaende_ausserhalb`, `lieferung_gdw`, `verbrauch_gdw`,
+  `selbsthergestellt_nur_mehr`, `haftender_nie_schuldner`; Weiterlieferung nur ganz oder gar nicht, Lesart in `Vorgang.zurWeiterlieferung`): Außerhalb des Steuergebiets entsteht nie ein Tatbestand. Die Lieferung ist Tatbestand genau bei Lieferung im
   Steuergebiet ohne Bestimmung zur Weiterlieferung, der Verbrauch genau bei Verbrauch durch ein Erdgasunternehmen, von selbst hergestelltem
-  oder von verbrachtem Erdgas im Steuergebiet. Der Haftende nach § 4 Abs 2 ist nie derselbe wie der Schuldner.
+  oder von verbrachtem Erdgas im Steuergebiet. Die Rolle des Haftenden nach § 4 Abs 2 (Netzbetreiber) ist nie die des Schuldners nach § 4 Abs 1 (Rollen, nicht Personen).
 
 ## Nicht modelliert
 
 Wie in `Abgabe` (Kombinierte Nomenklatur, Erhebung, Zwölftel-Vorauszahlung, Jahresabgabenerklärung, Aufzeichnungspflichten,
-Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022). Die Rundung je Lieferung ist nicht modelliert (siehe Befunde).
+Weiterlieferung nur ganz oder gar nicht, Vorgänge vor dem 1. Mai 2022, Anträge nur für volle Kalendermonate nach § 6 Abs 6, gemischte
+Verwendung mit mehreren Zwecken). Die Rundung je Lieferung ist nicht modelliert (siehe Befunde).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -120,7 +123,8 @@ theorem satz_wasserstoff_unter_erdgas (z : Zeitpunkt) (w e : Nat) (hw : satz z .
   by_cases p : z.nichtVor 2025 1 = true <;> by_cases q : z.nichtVor 2022 5 = true <;> simp [p, q] at hw he <;> omega
 
 /-- Beispiel zu `satz_wasserstoff_unter_erdgas`: 2026 und 2023. -/
-example : 2100 < 6600 ∧ 380 < 1196 := by decide
+example : satz ⟨2026, 1⟩ .wasserstoff = some 2100 ∧ satz ⟨2026, 1⟩ .erdgas = some 6600 ∧
+    satz ⟨2023, 1⟩ .wasserstoff = some 380 ∧ satz ⟨2023, 1⟩ .erdgas = some 1196 := by decide
 
 /-! ## Absenkung 2022 bis 2024 und Rundung -/
 
@@ -147,7 +151,8 @@ theorem absenkung_in_cent_nicht_immer :
 /-- Beispiel zu `absenkung_in_cent_nicht_immer`: 1 m³ kostet abgesenkt 1 Cent, voll 7 Cent, das ist mehr als das Fünffache und mehr als das Sechsfache. -/
 example : inCentGerundet (abgabe 1 1196) = 1 ∧ inCentGerundet (abgabe 1 6600) = 7 ∧ 5 * 1 < 7 ∧ 6 * 1 < 7 := by decide
 
-/-- Bei 0,066 Euro je m³ sind es für jede Menge `k` genau `(66 k + 5) / 10` Cent (6,6 Cent je m³, kaufmännisch gerundet). -/
+/-- Bei 0,066 Euro je m³ sind es für jede Menge `k` genau `(66 k + 5) / 10` Cent (6,6 Cent je m³, kaufmännisch gerundet nach § 204 BAO,
+    `inCentGerundet`; Lesart: ein Betrag für die Menge des Monats). -/
 theorem cent_erdgas_voll (k : Nat) : inCentGerundet (abgabe k 6600) = (66 * k + 5) / 10 := by
   unfold inCentGerundet abgabe
   omega
@@ -355,21 +360,25 @@ example :
   decide
 
 /-- Das ErdgasAbgG zählt den Verbrauch von selbst hergestelltem Erdgas, die Kohleabgabe nicht (`selbstHergestelltZaehlt`): Jeder
-    Tatbestand ohne diese Alternative besteht auch mit ihr, und nur der Verbrauch kann dazukommen. -/
-theorem selbsthergestellt_nur_mehr (v : Vorgang) (t : Tatbestand) (h : t ∈ Energieabgaben.Gemeinsam.tatbestaende false v) :
-    t ∈ Abgabe.tatbestaende v := by
+    Tatbestand ohne diese Alternative besteht auch mit ihr, und was dazukommt, ist nur der Verbrauch. -/
+theorem selbsthergestellt_nur_mehr (v : Vorgang) (t : Tatbestand) :
+    (t ∈ Energieabgaben.Gemeinsam.tatbestaende false v → t ∈ Abgabe.tatbestaende v) ∧
+    (t ∈ Abgabe.tatbestaende v → t ∈ Energieabgaben.Gemeinsam.tatbestaende false v ∨ t = .verbrauch) := by
   obtain ⟨a, b, c, d, e, f⟩ := v
-  revert h
   cases t <;> cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> cases f <;>
     simp [Abgabe.tatbestaende, Energieabgaben.Gemeinsam.tatbestaende]
 
-/-- Der Haftende nach § 4 Abs 2 ist der Netzbetreiber, und zwar genau bei Verwendung des Netzes gegen Entgelt; er ist nie
-    derselbe wie der Schuldner nach § 4 Abs 1. -/
+/-- Beispiel zu `selbsthergestellt_nur_mehr`: Verbrauch von selbst Hergestelltem zählt nur beim ErdgasAbgG. -/
+example : Tatbestand.verbrauch ∈ Abgabe.tatbestaende ⟨true, false, false, false, true, false⟩ ∧
+    Tatbestand.verbrauch ∉ Energieabgaben.Gemeinsam.tatbestaende false ⟨true, false, false, false, true, false⟩ := by decide
+
+/-- Der Haftende nach § 4 Abs 2 ist der Netzbetreiber, und zwar genau bei Verwendung des Netzes gegen Entgelt. -/
 theorem haftender_gdw (b : Bool) (p : Person) :
     haftender b = some p ↔ (b = true ∧ p = .netzbetreiber) := by
   cases b <;> simp [haftender, eq_comm]
 
-/-- Der Haftende ist nie der Schuldner eines Tatbestands. -/
+/-- Die Rolle des Haftenden ist nie die des Schuldners eines Tatbestands (Rollen, nicht Personen: derselbe Rechtsträger kann beide Rollen
+    haben, das Modell sagt dazu nichts). -/
 theorem haftender_nie_schuldner (b : Bool) (t : Tatbestand) : haftender b ≠ some (schuldner t) := by
   rw [Ne, haftender_gdw]
   cases t <;> simp [schuldner]
