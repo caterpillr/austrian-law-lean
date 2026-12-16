@@ -154,8 +154,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Kuechenkauf.lean",
+        "AustrianLawLean/Fragen/KuendigungDauerschuld.lean",
         "AustrianLawLean/KSchG/Wiederkehrend.lean",
-        "AustrianLawLean/Faelle/Kuechenkauf.lean"
+        "AustrianLawLean/KSchG/WiederkehrendAllaussagen.lean"
       ]
     },
     {
