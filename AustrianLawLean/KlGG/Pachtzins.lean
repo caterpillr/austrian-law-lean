@@ -37,13 +37,13 @@ verjährt in jedem Fall innerhalb von drei Jahren, gerechnet vom Zeitpunkt der L
 
 Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer). Gelesen im Wortlaut:
 
-* **RS0119536** (OGH 5 Ob 75/04x, 3 Ob 62/05x, ECLI:AT:OGH0002:2004:RS0119536): Im Verfahren nach § 11 Abs 4 KlGG muss „in berichtigender Auslegung die zu
+* **RS0119536** (OGH 5 Ob 75/04x, 3 Ob 62/05x): Im Verfahren nach § 11 Abs 4 KlGG muss „in berichtigender Auslegung die zu
   prüfende ‚Angemessenheit‘ stets als ‚Zulässigkeit‘ verstanden werden“. Das Modell prüft deshalb nur, ob der verlangte
   Betrag den gesetzlichen Höchstanteil übersteigt (`betragZulaessig`), nicht, ob er „angemessen“ ist; ebenso nicht die
   Angemessenheit der Vertragsgestaltung zwischen Eigentümer und Generalpächter („In einem Verfahren zwischen Unterpächter und
   Generalpächter kann nicht die Angemessenheit der Vertragsgestaltung zwischen den Parteien des Generalpachtvertrages geprüft
   werden.“).
-* **RS0102762** (OGH 3 Ob 2090/96s, ECLI:AT:OGH0002:1996:RS0102762): § 27 MRG ist auf Ablösen nach § 11 Abs 5 KlGG „jedenfalls
+* **RS0102762** (OGH 3 Ob 2090/96s): § 27 MRG ist auf Ablösen nach § 11 Abs 5 KlGG „jedenfalls
   dann nicht anzuwenden, wenn es sich bei dem auf dem Areal errichteten Gebäude nicht um die einzige Wohnmöglichkeit des
   Unterpächters handelt“. Nicht modelliert.
 * **RS0143712** (OGH 5 Ob 126/25b, ECLI:AT:OGH0002:2026:RS0143712): Die Änderung des Pachtzinses nach § 5 Abs 2 KlGG setzt „eine
@@ -65,6 +65,8 @@ Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer).
   Kalenderjahr abzuschließen sind, muss die Auflage spätestens am 4. Dezember beginnen.
 
 ## Nicht modelliert
+
+* Übergangsrecht: § 11a gilt nur für Abrechnungsperioden, die nach dem 31. Dezember 1999 beginnen (Art. IX Z 10 BGBl. I Nr. 147/1999); `abrechnungRechtzeitig` rechnet unabhängig davon.
 
 * Die Hemmung der Verjährung bei anhängigem Verfahren (§ 11 Abs 6 Satz 2) und der Verzicht (Satz 3); `rueckforderungInFrist`
   rechnet die Frist ohne Hemmung und gibt damit bei Hemmung zu früh das Ende der Frist an.

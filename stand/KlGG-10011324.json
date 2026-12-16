@@ -190,38 +190,6 @@
         "AustrianLawLean/KlGG/Kuendigung.lean",
         "AustrianLawLean/KlGG/Pachtzins.lean"
       ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "KlGG Wr 1996 §12",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "KlGG Wr 1996 §13",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "KlGG Wr 1996 §16",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WKlG/Bebauung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "KlGG Wr 1996 §8",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WKlG/Verfahren.lean"
-      ]
     }
   ]
 }

@@ -58,7 +58,7 @@ Dienstverhältnis zwischen dem 1. April und dem 30. November eines Kalenderjahre
 
 Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Gelesen im Wortlaut:
 
-* **RS0075143** (OGH 7 Ob 562/95, ECLI:AT:OGH0002:1995:RS0075143, zu § 12 Abs 1 und § 18): Die Kündigungstermine „dienen dem
+* **RS0075143** (OGH 7 Ob 562/95, zu § 12 Abs 1 und § 18): Die Kündigungstermine „dienen dem
   Zweck, die Beendigung des Bestandverhältnisses nur zu den im Gesetz vorgesehenen Terminen zu ermöglichen, sodaß die
   Aufkündigung des Bestandverhältnissen zu anderen Terminen schlechthin ausgeschlossen ist, selbst wenn für den Aufgekündigten
   ein günstigerer Kündigungstermin gewählt wird.“ Das Modell folgt dem: `unterpachtKuendigungZulaessig` kennt nur die zwei
@@ -81,8 +81,8 @@ Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Geles
   `rueckstandsfrist_beispiele`).
 * **Zahlung heilt nur, wenn die Zahlung der einzige Grund ist** (`aufzuheben_nur_bei_einzigem_grund`), und ein offenes grobes
   Verschulden macht das Ergebnis offen (`aufzuheben_offen_bei_offenem_verschulden`).
-* **Entschädigung Zug um Zug nur bei vier der sechs Gründe** (`entschaedigung_nicht_bei_verschulden`, für alle sechs Gründe bewiesen): Bei Zahlungsverzug
-  (lit d) und Nichtunterverpachtung (lit e) gibt es sie nicht.
+* **Räumung Zug um Zug gegen Entschädigung nur bei vier der sechs Gründe** (`entschaedigung_nicht_bei_verschulden`, für alle sechs Gründe bewiesen): § 7 Abs 4 verlangt den Ausspruch
+  „Zug um Zug“ nur bei lit a, b, c und f; bei Zahlungsverzug (lit d) und Nichtunterverpachtung (lit e) verlangt § 7 Abs 4 ihn nicht. Ob der Generalpächter sonst Aufwendungsersatz nach § 9 Abs 1 verlangen kann, entscheidet das Modell nicht.
 * **Verhalten verfristet nach einem halben Jahr, aber nur bei lit b und c** (`verfristung_nur_b_und_c`).
 * **Rangfolge beim Eintritt nach dem Tod** (`ehegatte_und_kinder_verdraengen_andere`): Ist ein Ehegatte oder ein Kind unter
   den Bewerbern, kommt nur ein Ehegatte, Kind oder (Lesart) Wahlkind in Betracht; der Vorrang gilt nur, wenn keine Einigung zustande kommt
