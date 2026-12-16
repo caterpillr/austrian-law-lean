@@ -1211,6 +1211,7 @@ import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
+import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
@@ -1591,6 +1592,7 @@ import AustrianLawLean.KSchG.Vertretungsmacht
 import AustrianLawLean.KSchG.Verzug
 import AustrianLawLean.KSchG.Werkleistungen
 import AustrianLawLean.KSchG.Wiederkehrend
+import AustrianLawLean.KSchG.WiederkehrendAllaussagen
 import AustrianLawLean.KSchG.Zusatzzahlungen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
