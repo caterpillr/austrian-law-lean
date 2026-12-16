@@ -58,6 +58,8 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 9, 11, 12 StEG; OGH RS0126070, RS0126596 | `aufforderung_verlaengert`, `rechtskraft_haelt_offen`, `unpraejudizielle_antwort_beendet_nicht`, `grenze_drei_jahre`, `kostenersatz_offen_gdw`
+
 namespace AustrianLawLean.StEG.Verfahren
 
 open AustrianLawLean.AVG.Fristen

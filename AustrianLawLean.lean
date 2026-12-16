@@ -910,6 +910,7 @@ import AustrianLawLean.Faelle.Geruest
 import AustrianLawLean.Faelle.Gewaehrleistung
 import AustrianLawLean.Faelle.GroberUndankUndEnterbung
 import AustrianLawLean.Faelle.Grundstuecksabtrennung
+import AustrianLawLean.Faelle.Haftentschaedigung
 import AustrianLawLean.Faelle.Handyvertrag
 import AustrianLawLean.Faelle.HausdurchsuchungMitHandy
 import AustrianLawLean.Faelle.Heimarbeit
@@ -1189,6 +1190,7 @@ import AustrianLawLean.Fragen.Grundrechte
 import AustrianLawLean.Fragen.Grundsteuer
 import AustrianLawLean.Fragen.Grundstuecksteilung
 import AustrianLawLean.Fragen.Grundverkehr4
+import AustrianLawLean.Fragen.Haftentschaedigung
 import AustrianLawLean.Fragen.HaltenParkenAllgemein
 import AustrianLawLean.Fragen.Hausbesorger
 import AustrianLawLean.Fragen.Heeresgebuehren
@@ -1977,6 +1979,9 @@ import AustrianLawLean.StabAbgG.Abgabe
 import AustrianLawLean.StbG.Lebensunterhalt
 import AustrianLawLean.StbG.Verleihung
 import AustrianLawLean.StbG.Verlust
+import AustrianLawLean.StEG.Anspruch
+import AustrianLawLean.StEG.Hoehe
+import AustrianLawLean.StEG.Verfahren
 import AustrianLawLean.StGB.AllgemeinerTeil
 import AustrianLawLean.StGB.Amtsanmassung
 import AustrianLawLean.StGB.Amtsmissbrauch

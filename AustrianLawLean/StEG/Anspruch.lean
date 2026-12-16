@@ -60,6 +60,8 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 4, 10 StEG; OGH RS0122965, RS0131057, RS0131058, RS0123973 | `bindung_gibt_anspruch`, `gesetzwidrig_nie_ausgeschlossen`, `anspruch_ohne_ausschluss`, `mitverschulden_nie_bei_verletzung`, `pruefeArt_offen_gdw`
+
 namespace AustrianLawLean.StEG.Anspruch
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

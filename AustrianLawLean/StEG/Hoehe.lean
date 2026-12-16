@@ -42,6 +42,8 @@ Abfrage `ris.py judikatur "StEG 2005 §5"` und `"StEG 2005 §3"` (Justiz); zu §
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5 Abs 2, § 6, § 3 Abs 1 Z 1 StEG; OGH RS0124097, RS0134100 | `rahmen_additiv`, `anrechnung_senkt_rahmen`, `ganz_angerechnet_nichts`, `grenze_ein_tag`, `exekution_nur_unterhalt`
+
 namespace AustrianLawLean.StEG.Hoehe
 
 /-- § 5 Abs 2 Satz 2: Mindestbetrag der Entschädigung für die Beeinträchtigung je Tag des Freiheitsentzugs: 20 Euro, in Cent. -/

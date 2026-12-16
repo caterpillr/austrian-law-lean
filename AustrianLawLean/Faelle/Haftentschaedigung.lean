@@ -37,6 +37,8 @@ Judikatur: OGH RS0126070 (Antwort beendet die Hemmung nur, wenn eindeutig), RS01
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 6.24: Haftentschädigung nach Freispruch, Anrechnung, Verjährung (fiktiver Fall; StEG, PersFrBVG) | `anspruch_ungerechtfertigt`, `gesetzwidrig_bleibt_offen`, `rahmen_fall`, `betrag_grenzen`, `verjaehrung_fall`
+
 namespace AustrianLawLean.Faelle.Haftentschaedigung
 
 open AustrianLawLean.AVG.Fristen (tagNr)
