@@ -1508,6 +1508,7 @@ FRAGEN_GRUPPE = {
     "Bautraeger": 3,  # AustrianLawLean/Fragen/Bautraeger.lean
     "Teilzeitnutzung": 4,  # AustrianLawLean/Fragen/Teilzeitnutzung.lean
     "Streitbeilegung": 4,  # AustrianLawLean/Fragen/Streitbeilegung.lean
+    "StreitbeilegungFristen": 3,  # AustrianLawLean/Fragen/StreitbeilegungFristen.lean
     "Baurecht": 3,  # AustrianLawLean/Fragen/Baurecht.lean
     "Rechtsanwaltstarif": 7,  # AustrianLawLean/Fragen/Rechtsanwaltstarif.lean
     "Heeresgebuehren": 7,  # AustrianLawLean/Fragen/Heeresgebuehren.lean

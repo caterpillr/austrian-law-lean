@@ -410,6 +410,7 @@ import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
 import AustrianLawLean.AStG.Informationspflicht
 import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.AStG.VerfahrenAllaussagen
 import AustrianLawLean.AStG.Verjaehrungshemmung
 import AustrianLawLean.ASVG.Arbeitsunfall
 import AustrianLawLean.ASVG.Beitragsgrundlage
@@ -1282,6 +1283,7 @@ import AustrianLawLean.Fragen.Staatsbuergerschaft
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Streitbeilegung
+import AustrianLawLean.Fragen.StreitbeilegungFristen
 import AustrianLawLean.Fragen.Strom
 import AustrianLawLean.Fragen.Studentenheim
 import AustrianLawLean.Fragen.Studium
