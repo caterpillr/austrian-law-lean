@@ -776,6 +776,7 @@
 | [`EStG/Kapitalertraege.lean`](AustrianLawLean/EStG/Kapitalertraege.lean) | §§ 27, 27a, 93, 94, 95, 97 EStG 1988 | `dividende_gmbh_27_5`, `beispiel_ausschuettung`, `regelbesteuerung_bei_kleinem_einkommen`, `mutter_ohne_abzug` |
 | [`EStG/KapitalertragsteuerAbfuhr.lean`](AustrianLawLean/EStG/KapitalertragsteuerAbfuhr.lean) | § 96 EStG 1988, OGH RS0076083 | `abfuhr_termine`, `lit_d_einen_monat_nach_101`, `vorauszahlung_und_rest` |
 | [`EStG/Kinderzuschlag.lean`](AustrianLawLean/EStG/Kinderzuschlag.lean) | §§ 104 bis 106 EStG 1988 | `achtzehn_grenzmonat`, `valorisiere_rundung`, `valorisierung_nach_fussnoten` |
+| [`EStG/KinderzuschlagAllaussagen.lean`](AustrianLawLean/EStG/KinderzuschlagAllaussagen.lean) | § 104 EStG 1988 (Allaussagen zu Bescheidjahr, Betrag, Rundung, 18. Geburtstag und Anspruch) | `kinderzuschlag_zu_gdw`, `valorisiere_nah`, `bescheidjahr_mono`, `vorAchtz_offen_hoechstens_ein_monat` |
 | [`EStG/Krypto.lean`](AustrianLawLean/EStG/Krypto.lean) | §§ 27, 27a, 27b, 31 EStG, § 124b Z 384 | `krypto_tausch_keine_realisierung`, `altbestand_nach_einem_jahr_steuerfrei`, `krypto_verlust_nicht_gegen_sparzinsen`, `airdrop_voll_steuerpflichtig` |
 | [`EStG/KryptoAbzug.lean`](AustrianLawLean/EStG/KryptoAbzug.lean) | §§ 93, 95 EStG, § 124b Z 384 lit d | `ohne_angaben_pauschal`, `abzug_pflicht_ab_2024`, `gutschrift_hoechstens_27_5` |
 | [`EStG/Leitungsrechte.lean`](AustrianLawLean/EStG/Leitungsrechte.lean) | § 107 EStG 1988 | `interesse_hochwasser`, `abzugsteuer_beispiel`, `vorschreibung_wie_paragraph_100` |

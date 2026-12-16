@@ -771,6 +771,7 @@ import AustrianLawLean.EStG.Jahresausgleich
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 import AustrianLawLean.EStG.Kinderzuschlag
+import AustrianLawLean.EStG.KinderzuschlagAllaussagen
 import AustrianLawLean.EStG.Krypto
 import AustrianLawLean.EStG.KryptoAbzug
 import AustrianLawLean.EStG.Leitungsrechte
@@ -1205,6 +1206,7 @@ import AustrianLawLean.Fragen.KfzsteuernAllaussagen
 import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
+import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
