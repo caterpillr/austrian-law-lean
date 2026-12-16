@@ -59,13 +59,13 @@ triftiger Grund), nicht für das ganze Gesetz.
 * **Grenzminuten (Lesart, nicht Wortlaut):** Das Modell lässt für Kinder 23:00 Uhr und 5:00 Uhr
   sowie für 14- und 15-Jährige 1:00 Uhr und 5:00 Uhr als erlaubte Zeit zu (`Uhrzeit.zwischen`
   schließt beide Grenzen ein, siehe `Grundlagen.Uhrzeit`). Der Wortlaut verbietet den Aufenthalt „von
-  23.00 Uhr bis 5.00 Uhr“; nach ihm wäre 23:00 Uhr bereits verboten. Die Sätze
+  23.00 Uhr bis 5.00 Uhr“; nach seinem Sinn wäre 23:00 Uhr bereits verboten. Die Sätze
   `grenzminuten_lesart_kind` und `grenzminuten_lesart_jugendlich` zeigen genau, welche Minuten im Modell
   erlaubt sind, und kennzeichnen sie als Lesart. Ob 5:00 Uhr bereits wieder erlaubt ist, entscheidet
   der Wortlaut ebenfalls nicht („bis 5.00 Uhr“).
 * **Triftiger Grund (§ 8 Abs 2, Lesart):** Das Modell lässt ihn an einem allgemein zugänglichen Ort wirken,
   der keine öffentliche Veranstaltung ist, und bei einer Veranstaltung nicht (Abs 2 nennt nur „allgemein
-  zugänglichen Orten“; ein Straßenfest, bei dem beide Merkmale zutreffen, ist eine Anwendung). Gastgewerbebetriebe,
+  zugänglichen Orten“; bei einem Straßenfest, das beide Merkmale hat, ist das Modell strenger als der Wortlaut, denn dort ist es auch ein allgemein zugänglicher Ort: Lesart). Gastgewerbebetriebe,
   Buschenschanken und Vereinslokale (Abs 1) bildet das Modell über `allgemeinZugaenglich` ab; ein nicht
   öffentlich zugängliches Vereinslokal wäre im Modell „immer erlaubt“ (Grenze des Modells) (`grund_wirkungslos_bei_veranstaltung`,
   `grund_hilft_am_oeffentlichen_ort`).
@@ -132,9 +132,9 @@ theorem abgabeVerboten_gdw_stoffVerboten (alter : Nat) (s : Stoff) (h : Handlung
   cases s <;> simp [abgabeVerboten, stoffVerboten]
 
 /-- Bei ärztlicher Anordnung zu Heilzwecken (§ 12 Abs 4 Satz 2) entfällt nur das Verbot für
-    Rauschmittel (Abs 4 Satz 2 betrifft den Jungen). Die Abgabe bleibt im Modell verboten: Lesart,
-    Abs 5 hat keine ausdrückliche Heilzweck-Ausnahme, knüpft aber an „nach dieser Bestimmung“
-    Verbotenes an. Für alle Alter unter 18 und alle Orte. -/
+    Rauschmittel. Die Abgabe bleibt im Modell verboten: Lesart, Abs 5 hat keine ausdrückliche
+    Heilzweck-Ausnahme; ob die Abgabe auf ärztliche Anordnung trotz Abs 4 Satz 2 verboten bleibt,
+    sagt der Wortlaut nicht (der zweite Teil des Satzes entfaltet nur die Definition `abgabeVerboten`). Für alle Alter unter 18 und alle Orte. -/
 theorem heilzweck_nur_rauschmittel (alter : Nat) (hj : alter < 18) (s : Stoff) (h : Handlung) (o : Ort) :
     stoffVerboten alter s h o true = (if s = .rauschmittel then false else stoffVerboten alter s h o false) ∧
     (s = .rauschmittel → abgabeVerboten alter s o = true) := by
@@ -302,14 +302,15 @@ example :
 
 /-! ### § 4: Aufsicht durch Minderjährige -/
 
-/-- **Aufsicht durch Minderjährige (§ 4 Abs 2), scharfe Grenze für jedes Alter:** Die Ausnahme greift
-    genau, wenn ein begründeter Ausnahmefall vorliegt, das Kind unter 14 ist und die Aufsichtsperson
+/-- **Aufsicht durch Minderjährige (§ 4 Abs 2), scharfe Grenze für jedes Alter (nur für die
+    Modellfunktion `ausnahmeAufsichtFuerKind`, die Minderjährigkeit und Schulpflicht der Aufsichtsperson
+    nicht prüft; Hilfssatz, entfaltet die Definition):** Die Ausnahme greift im Modell genau, wenn ein begründeter Ausnahmefall vorliegt, das Kind unter 14 ist und die Aufsichtsperson
     mindestens zwei Jahre älter ist. -/
 theorem ausnahmeAufsicht_gdw (k a : Nat) (b : Bool) :
     ausnahmeAufsichtFuerKind k a b = true ↔ (k < 14 ∧ b = true ∧ k + 2 ≤ a) := by
   simp [ausnahmeAufsichtFuerKind, Bool.and_eq_true, decide_eq_true_eq, and_assoc]
 
-/-- Je älter die Aufsichtsperson, desto eher greift die Ausnahme (für alle Alter). -/
+/-- Je älter die Aufsichtsperson, desto eher greift die Ausnahme im Modell (für alle Alter; über 18 hinaus ein Modellartefakt, Abs 2 gilt nur für Minderjährige). -/
 theorem ausnahmeAufsicht_monoton (k a a' : Nat) (b : Bool) (h : a ≤ a')
     (he : ausnahmeAufsichtFuerKind k a b = true) : ausnahmeAufsichtFuerKind k a' b = true := by
   rw [ausnahmeAufsicht_gdw] at he ⊢

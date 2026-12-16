@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.KaerntnerJugendschutz
 open KJSG Grundlagen
 
 /-- **Frage:** Ich bin 16 und trinke zu Hause in Kärnten ein Bier. Ist das nach § 12 Abs 1 K-JSG verboten?
-**Antwort:** Nein nach § 12 Abs 1: Dort ist Alkohol nur bis zum vollendeten 16. Lebensjahr verboten (für jedes Alter
+**Antwort:** Nein nach § 12 Abs 1 (nach Abs 2 Satz 2 je nach Promillewert doch verboten): Dort ist Alkohol nur bis zum vollendeten 16. Lebensjahr verboten (für jedes Alter
 genau unter 16), und § 12 nennt keinen Ort. Aber Abs 2 Satz 2 begrenzt den Konsum für Jugendliche ab 16 auf weniger als
 0,5 Promille: bei 0,5 Promille ist das Bier verboten, bei 0,4 nicht. Annahmen: Bier ohne gebrannten Alkohol; Blutalkohol in
 Zehntelpromille (die Atemluftgrenze von 0,25 mg/l gilt alternativ und ist nicht modelliert). `stoffVerboten` allein zeigt die Promillegrenze nicht. -/
@@ -39,7 +39,7 @@ theorem frage_kind_23_uhr :
 
 /-- **Frage:** Mein 16-jähriger Sohn kommt um 3 Uhr nachts allein heim. Gibt es in Kärnten noch eine Ausgehzeit?
 **Antwort:** Nein, ab dem vollendeten 16. Lebensjahr nicht mehr (§ 8 Abs 1 lit b: nur bis zum vollendeten 16.; Abs 3 bis 5 sind nicht modelliert). Das gilt für jeden
-Aufenthalt; ein 15-Jähriger darf um 3 Uhr nur mit Aufsichtsperson (oder triftigem Grund an einem allgemein zugänglichen Ort). -/
+Aufenthalt; ein 15-Jähriger darf um 3 Uhr nur mit Aufsichtsperson (oder triftigem Grund an einem allgemein zugänglichen Ort); die Ausnahme minderjähriger Aufsichtspersonen nach § 4 Abs 2 prüft `aufenthaltErlaubt` nicht. -/
 theorem frage_ausgehzeit_16 :
     (∀ x : Aufenthalt, 16 ≤ x.alter → aufenthaltErlaubt x = true) ∧
     erlaubteZeit 15 (Uhrzeit.um 3 0) = false :=
