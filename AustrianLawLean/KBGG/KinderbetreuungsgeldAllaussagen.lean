@@ -5,17 +5,20 @@ import AustrianLawLean.KBGG.Kinderbetreuungsgeld
 
 Fassung: wie `AustrianLawLean.KBGG.Kinderbetreuungsgeld` (RIS, geltende Fassung am 4. Dezember 2026; § 3 `NOR40269655`,
 § 5 `NOR40182277`, § 5b `NOR40255886`, § 6 `NOR40272467`, § 24a `NOR40269656`, § 24d `NOR40269657`, § 51 `NOR40280964`).
-Dieses Modul ändert keine Definition; es beweist für alle Eingaben, was dort nur an einzelnen Werten mit `decide`
-geprüft oder mit Annahmen ohne Beweis behauptet ist.
+Dieses Modul ändert keine Definition; es beweist für alle Eingaben (Abschnitte Rundung, Höchstdauer, Bonus,
+Tagesbetrag, Ruhen), was dort nur an einzelnen Werten mit `decide` geprüft ist, und bindet die Zahlen des Gesetzes an
+beiden Seiten ihrer Grenze mit Beispielen (`zahlen_des_gesetzes`, `konto_dauer_grenzen`, `konto_max_raender`,
+`bezug_grenzen`, `einkuenfte_grenzen`; das sind `decide`-Beispiele, keine Allaussagen). Das Modell rechnet nur § 24a Abs 1
+Z 1 (Wochengeldbezieherin), nicht Z 2 bis 5.
 
 Quellen (wörtlich wie im Kopf von `Kinderbetreuungsgeld`):
-* **§ 5b Satz 1 und 3 KBGG:** „Haben die Eltern das Kinderbetreuungsgeld für dasselbe Kind zu annähernd gleichen Teilen,
+* **§ 5b Satz 1 und 2 KBGG:** „Haben die Eltern das Kinderbetreuungsgeld für dasselbe Kind zu annähernd gleichen Teilen,
   mindestens jedoch im Ausmaß von je 124 Tagen, beansprucht“ […] „Zu annähernd gleichen Teilen im Sinne dieses
   Bundesgesetzes beziehen Eltern nur dann, wenn der eine Elternteil mindestens 40 % und der andere Elternteil maximal
   60 % bezieht.“
 * **§ 24a Abs 2 KBGG:** „Das Kinderbetreuungsgeld nach Abs. 1 beträgt in jedem Fall mindestens den Tagsatz nach Abs. 1
   Z 5, höchstens jedoch 80,12 Euro täglich.“
-* **§ 24d Abs 1 Satz 1 KBGG:** „Liegt der nach § 24a Abs. 1 ermittelte Tagesbetrag unter 41,14 Euro“
+* **§ 24d Abs 1 Satz 1 KBGG:** „Liegt der nach § 24a Abs. 1 ermittelte Tagesbetrag unter 41,14 Euro“ […] „so gebührt bei Erfüllung sämtlicher anderer Anspruchsvoraussetzungen auf Antrag des Elternteiles ein Kinderbetreuungsgeld als Ersatz des Erwerbseinkommens in Höhe von 41,14 Euro täglich.“
 * **§ 6 Abs 1 KBGG:** „Der Anspruch auf Kinderbetreuungsgeld ruht, sofern ein Anspruch auf Wochengeld gemäß § 162 ASVG
   oder Sonderwochengeld gemäß § 163 ASVG oder vergleichbare Leistungen nach anderen österreichischen oder ausländischen
   Rechtsvorschriften besteht, in der Höhe des Wochengeldes, des Sonderwochengeldes oder vergleichbarer Leistungen.“
@@ -28,7 +31,7 @@ KBGG die Valorisierung für 2026 bis 2028 ausschließt) und unter den dort genan
 gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
 
 * **Das Konto verliert durch die Rundung höchstens einen Cent je Tag** (`konto_rundungsverlust`): Der Gesamtbetrag
-  (15 016,10 Euro) minus Tagesbetrag mal Dauer ist kleiner als die Dauer in Tagen, für jede Dauer. Bei 851 Tagen sind
+  (15 016,10 Euro) minus Tagesbetrag mal Dauer ist kleiner als die Dauer in Tagen, für jede Dauer über 0. Bei 851 Tagen sind
   das 446 Cent (`konto_rundungsverlust_beispiele`). Ob das Gesetz so rundet, ist offen (Lesart).
 * **Der Tagesbetrag des Kontos liegt für jede gültige Dauer zwischen 17,64 und 41,14 Euro**
   (`konto_tagesbetrag_bereich`) und ist nur bei 365 Tagen 41,14 Euro (`konto_tagesbetrag_365_gdw`).
@@ -45,12 +48,15 @@ gleichen Verhältnis“) und dass die 80 % des Wochengeldes abgerundet werden.
   Kontos mit einem zulässigen Bezugsplan erreichbar (`bonus_plan_jede_dauer`).
 * **Einkommensabhängig: Die Knickstellen liegen bei 51,43 und 100,15 Euro Wochengeld-Tagsatz**
   (`eae_mindestsatz_gdw`, `eae_hoechstsatz_gdw`, `eae_dazwischen_80_prozent`): Bis 51,43 Euro gilt der Mindestsatz von
-  41,14 Euro, ab 100,15 Euro der Höchstsatz von 80,12 Euro, dazwischen 80 % (abgerundet).
-* **Ruhen bei Wochengeld (Anwendung auf dasselbe Wochengeld):** Wird der Tagesbetrag um ein Wochengeld in derselben Höhe
-  vermindert, bleibt genau dann nichts übrig, wenn das Wochengeld mindestens 41,14 Euro am Tag beträgt
+  41,14 Euro, ab 100,15 Euro der Höchstsatz von 80,12 Euro, dazwischen 80 % (abgerundet). Die Stelle 51,43 gilt für die abgerundeten 80 % (Lesart; ohne Abrunden läge sie bei
+  51,425 Euro), die Stelle 100,15 ist rundungsfrei (80 % von 100,15 Euro sind genau 80,12 Euro); der Mindestsatz gilt nach
+  § 24d Abs 1 auf Antrag.
+* **Ruhen bei Wochengeld (Anwendung auf dasselbe Wochengeld):** An einem Tag, an dem Wochengeld besteht und der Tagesbetrag um ein Wochengeld in derselben Höhe
+  vermindert wird, bleibt genau dann nichts übrig, wenn das Wochengeld mindestens 41,14 Euro am Tag beträgt
   (`ruhen_eae_gdw`); übrig bleibt nie mehr als 41,14 Euro (`ruhen_eae_hoechstens_mindestsatz`). Das ist eine
   **Anwendung**: Sie nimmt an, dass das Wochengeld, das den Tagesbetrag nach § 24a Abs 1 Z 1 bestimmt, dasselbe ist wie
-  das, in dessen Höhe der Anspruch nach § 6 Abs 1 ruht, und dass beide an denselben Tagen gelten.
+  das, in dessen Höhe der Anspruch nach § 6 Abs 1 ruht, und dass beide an denselben Tagen gelten. Das Ruhen trifft nur die Tage mit Wochengeld; danach gebührt der Tagesbetrag
+  voll (die Tage selbst sind nicht modelliert).
 
 ## Nicht modelliert
 
@@ -80,7 +86,8 @@ theorem konto_dauer_grenzen :
     kontoDauerGueltig 851 = true ∧ kontoDauerGueltig 852 = false := by
   decide
 
-/-- Höchstdauer mit Partner an den Rändern: 456 bei 365 Tagen, 1063 bei 851 Tagen; die Werte dazwischen sind Lesart (siehe Kopf). -/
+/-- Höchstdauer mit Partner an den Rändern: 456 bei 365 Tagen, 1063 bei 851 Tagen (Gesetz); 454 bei 364 und 1064 bei 852
+    Tagen sind nur Werte der Modellformel außerhalb der gültigen Dauer, kein Gesetzesinhalt; die Werte dazwischen sind Lesart. -/
 theorem konto_max_raender :
     kontoMaxMitPartner 364 = 454 ∧ kontoMaxMitPartner 365 = 456 ∧ kontoMaxMitPartner 851 = 1063 ∧
     kontoMaxMitPartner 852 = 1064 := by
@@ -91,7 +98,7 @@ theorem konto_max_raender :
     mit Wechsel müssen beide Elternteile beziehen, ohne Wechsel nur einer. -/
 theorem bezug_grenzen :
     bezugGueltig 365 ⟨200, 256, 1, 100⟩ = true ∧ bezugGueltig 365 ⟨200, 257, 1, 100⟩ = false ∧
-    bezugGueltig 365 ⟨91, 365, 1, 91⟩ = true ∧ bezugGueltig 365 ⟨91, 366, 1, 91⟩ = false ∧
+    bezugGueltig 365 ⟨91, 365, 1, 91⟩ = true ∧ bezugGueltig 365 ⟨90, 366, 1, 90⟩ = false ∧
     bezugGueltig 365 ⟨366, 90, 1, 90⟩ = false ∧ bezugGueltig 365 ⟨200, 200, 2, 61⟩ = true ∧
     bezugGueltig 365 ⟨200, 200, 2, 60⟩ = false ∧ bezugGueltig 365 ⟨200, 200, 3, 61⟩ = false ∧
     bezugGueltig 365 ⟨200, 0, 0, 200⟩ = true ∧ bezugGueltig 365 ⟨0, 200, 0, 200⟩ = true ∧
@@ -240,8 +247,8 @@ theorem bonus_plan_jede_dauer (d : Nat) (h : kontoDauerGueltig d = true) :
 
 /-! ## Einkommensabhängiger Tagesbetrag (§ 24a Abs 1 Z 1, Abs 2, § 24d Abs 1) -/
 
-/-- Der Mindestsatz von 41,14 Euro gilt genau bis zu einem Wochengeld-Tagsatz von 51,43 Euro (5143 Cent); 80 % davon
-    (Lesart: abgerundet) sind noch nicht über 41,14 Euro. -/
+/-- Der Mindestsatz von 41,14 Euro gilt genau bis zu einem Wochengeld-Tagsatz von 51,43 Euro (5143 Cent). Die Grenze gilt
+    für die abgerundeten 80 % (Lesart). -/
 theorem eae_mindestsatz_gdw (w : Nat) : eaeTagesbetragCent w = 4114 ↔ w ≤ 5143 := by
   unfold eaeTagesbetragCent
   omega
