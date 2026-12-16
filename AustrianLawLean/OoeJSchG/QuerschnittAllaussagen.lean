@@ -23,7 +23,7 @@ dieses Modul zitiert keinen neuen Wortlaut.
 
 ## Befunde
 
-* **Genau 17 Stunden und eine Minute am Tag für unter 14 (`erlaubteZeit_unter14_gdw`):** Für
+* **Im Modell genau 17 Stunden und eine Minute am Tag für unter 14 (`erlaubteZeit_unter14_gdw`):** Für
   unter 14 ist die Menge der Minuten, in denen der Aufenthalt allein erlaubt ist, genau
   5:00 bis 22:00 einschließlich beider Grenzen, im Modell also 1021 Minuten von 1440
   (`erlaubteMinuten_unter14`). Der Wortlaut „von 5.00 bis 22.00 Uhr“ lässt offen, ob 22:00
@@ -38,6 +38,8 @@ dieses Modul zitiert keinen neuen Wortlaut.
 
 ## Nicht modelliert
 
+* Berufsausnahme (§ 8 Abs 3) beim Abgabeverbot (§ 8 Abs 2) und der Wortlaut von Abs 2 für sonstige
+  Rauschmittel (`abgabeVerboten` gibt dort `false` als „nicht erfasst“).
 * Alles, was `OoeJSchG.Querschnitt` nicht modelliert (Abs 1a Einverständnis, Wohl des
   Jugendlichen, Lokalverbote, Verordnungen nach Abs 3, Strafen).
 * **Lesart zur Begleitung (§ 5 Abs 1 Z 2):** Das Modell kennt die einschränkende Bedingung „sofern
@@ -95,16 +97,25 @@ theorem erlaubteZeit_gdw (alter : Nat) (t : Uhrzeit) :
     · rw [erlaubteZeit_14_bis_15_gdw alter (by omega) h2]; omega
     · exact ⟨fun _ => Or.inr (Or.inr (by omega)), fun _ => erlaubteZeit_ab16 alter (by omega) t⟩
 
-/-- Die erlaubten Minuten für unter 14: 1021 von 1440 (Zählung über alle Minuten des Tages; kleine
-    Rechnung, daher mit `decide +kernel`). -/
+/-- Die Minuten des Tages, in denen `erlaubteZeit` für 13 Jahre `true` ist: 1021 von 1440 (Zählung
+    über `erlaubteZeit` selbst; `decide +kernel` über 1440 Fälle). -/
 theorem erlaubteMinuten_unter14 :
-    ((List.range 1440).filter (fun m => 300 ≤ m ∧ m ≤ 1320)).length = 1021 := by
+    ((List.range 1440).filter (fun m =>
+      if h : m < 1440 then erlaubteZeit 13 ⟨m, by omega⟩ else false)).length = 1021 := by
   decide +kernel
 
-/-- Die erlaubten Minuten für 14 und 15: 1141 von 1440. -/
+/-- Dasselbe für 15 Jahre: 1141 von 1440. -/
 theorem erlaubteMinuten_14_bis_15 :
-    ((List.range 1440).filter (fun m => 300 ≤ m ∨ m = 0)).length = 1141 := by
+    ((List.range 1440).filter (fun m =>
+      if h : m < 1440 then erlaubteZeit 15 ⟨m, by omega⟩ else false)).length = 1141 := by
   decide +kernel
+
+/-- Beispiel zu den Altersgrenzen der Ausgehzeit: 13 Jahre um 23:00 nicht, 14 Jahre ja; 15 Jahre um
+    0:30 nicht, 16 Jahre ja. -/
+example :
+    erlaubteZeit 13 (Uhrzeit.um 23 0) = false ∧ erlaubteZeit 14 (Uhrzeit.um 23 0) = true ∧
+    erlaubteZeit 15 (Uhrzeit.um 0 30) = false ∧ erlaubteZeit 16 (Uhrzeit.um 0 30) = true := by
+  decide
 
 /-- Beispiel zu `erlaubteZeit_unter14_gdw`: 12 Jahre, 22:00 erlaubt, 22:01 nicht (Grenze beidseitig). -/
 example :
@@ -166,7 +177,9 @@ example :
 
 /-- § 8 Abs 1 und 1a: Das Verbot für einen Stoff (ohne Berufsausnahme) gilt genau so: Bier und Wein
     unter 16, Spirituosen und Nikotin unter 18, alkoholfreies nie, sonstige Rauschmittel unter 18,
-    soweit nicht medizinisch (Modell). Für jedes Alter. -/
+    soweit nicht medizinisch. Für jedes Alter. Die Zeile zu Rauschmitteln ist eine Modellentscheidung:
+    § 8 Abs 4 verbietet die „missbräuchliche Verwendung“, das Modell unterscheidet dort weder Handlung
+    noch Ort. -/
 theorem stoffVerboten_gdw (alter : Nat) (s : Stoff) (h : Handlung) (o : Ort) (med : Bool) :
     stoffVerboten alter s h o med = true ↔
       (match s with
