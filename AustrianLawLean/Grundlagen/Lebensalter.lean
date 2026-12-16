@@ -94,6 +94,15 @@ Der Datumstyp `Datum`, `folgetag` und die Tageszählung liegen im Kalendermodul 
   (`schaltjahr_29_februar`).
 * `lebensalter geb stichtag` entspricht exakt der Frage, welche Geburtstage bis zum Stichtag erreicht
   wurden (`lebensalter_charakterisierung`), und steigt mit späterem Stichtag nie ab (`lebensalter_monoton`).
+* **Allaussagen zum Wechselpunkt (für jedes gültige Geburtsdatum und jeden gültigen Stichtag, nicht nur Beispiele):**
+  Das Lebensalter ist genau `n` vom `n`-ten Geburtstag (einschließlich) bis zum `(n+1)`-ten (ausschließlich)
+  (`lebensalter_wechselpunkt`), am `n`-ten Geburtstag selbst also `n` (`lebensalter_am_geburtstag`; auch bei
+  Schalttagskindern, deren Geburtstag im Nicht-Schaltjahr der 28. Februar ist). Es weicht von der Differenz der
+  Kalenderjahre um höchstens eins nach unten ab (`lebensalter_jahresdifferenz`) und steigt von einem Tag zum
+  Folgetag um höchstens ein Jahr (`lebensalter_hoechstens_ein_jahr_je_tag`). Die Ablaufregel nach OGH RS0103987
+  ist die zivilrechtliche Regel um einen Tag verschoben (`nach_ablauf_gdw_folgetag`). Das sind
+  Folgerungen aus den Definitionen (**ausgewiesen**: sie lesen nichts Neues in § 902 Abs 2 oder § 903 ABGB hinein);
+  Hilfssätze: `lt_iff_le_folgetag`, `folgetag_gueltig`, `lt_folgetag`, `geburtstag_streng_monoton`, `geburtstag_null`.
 
 ## Nicht modelliert
 
@@ -320,6 +329,226 @@ theorem lebensalter_monoton (geb s1 s2 : Datum)
       simp only [le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h0
       omega
     simp [lebensalter, hlt]
+
+/-! ## Allaussagen: wann sich das Lebensalter ändert
+
+Die folgenden Sätze gelten für jedes gültige Geburtsdatum und jeden gültigen Stichtag (Allaussagen, keine
+Stichproben). Sie sind Folgerungen aus der Definition von `geburtstag` (§ 902 Abs 2 ABGB) und
+`lebensalter`; sie lesen nichts Neues in das Gesetz hinein. -/
+
+/-- Spätere Geburtstage liegen echt später: Der `m`-te Geburtstag liegt vor dem `n`-ten, wenn `m < n`
+    (die Jahre sind verschieden). -/
+theorem geburtstag_streng_monoton (geb : Datum) {m n : Nat} (hmn : m < n) :
+    lt (geburtstag geb m) (geburtstag geb n) = true := by
+  have hlt : geb.jahr + m < geb.jahr + n := by omega
+  simp [lt, geburtstag, hlt]
+
+/-- Der 0. Geburtstag ist der Tag der Geburt (für ein gültiges Geburtsdatum). -/
+theorem geburtstag_null (geb : Datum) (hg : geb.gueltig = true) : geburtstag geb 0 = geb := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hg
+  simp [geburtstag, Nat.min_eq_left hg.2]
+
+/-- Der Folgetag eines gültigen Datums ist ein gültiges Datum. -/
+theorem folgetag_gueltig (d : Datum) (hd : d.gueltig = true) : (folgetag d).gueltig = true := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
+  unfold folgetag
+  by_cases hc1 : d.tag < tageImMonat d.jahr d.monat
+  · simp only [hc1, ↓reduceIte, gueltig, Bool.and_eq_true, decide_eq_true_eq]
+    omega
+  · by_cases hc2 : d.monat < 12
+    · have hp := tageImMonat_pos d.jahr (d.monat + 1) (by omega) (by omega)
+      simp only [hc1, hc2, ↓reduceIte, gueltig, Bool.and_eq_true, decide_eq_true_eq]
+      omega
+    · have hp := tageImMonat_pos (d.jahr + 1) 1 (by omega) (by omega)
+      simp only [hc1, hc2, ↓reduceIte, gueltig, Bool.and_eq_true, decide_eq_true_eq]
+      omega
+
+/-- Der Folgetag liegt echt nach dem Tag (für ein gültiges Datum). -/
+theorem lt_folgetag (d : Datum) (hd : d.gueltig = true) : lt d (folgetag d) = true := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+  obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := hd
+  unfold folgetag
+  by_cases hc1 : d.tag < tageImMonat d.jahr d.monat
+  · simp only [hc1, ↓reduceIte, lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, true_and]
+    omega
+  · by_cases hc2 : d.monat < 12
+    · simp only [hc1, hc2, ↓reduceIte, lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq, true_and]
+      omega
+    · simp only [hc1, hc2, ↓reduceIte, lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+      omega
+
+/-- Zwischen zwei aufeinanderfolgenden Kalendertagen liegt kein Datum: Liegt `a` vor `b`, so ist der
+    Folgetag von `a` nicht nach `b` (für gültige Daten). -/
+theorem lt_iff_le_folgetag (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) :
+    lt a b = true ↔ le (folgetag a) b = true := by
+  simp only [gueltig, Bool.and_eq_true, decide_eq_true_eq] at ha hb
+  obtain ⟨⟨⟨ha1, ha2⟩, ha3⟩, ha4⟩ := ha
+  obtain ⟨⟨⟨hb1, hb2⟩, hb3⟩, hb4⟩ := hb
+  have hbt : b.jahr = a.jahr → b.monat = a.monat → b.tag ≤ tageImMonat a.jahr a.monat := by
+    intro hj hm; rw [hj, hm] at hb4; exact hb4
+  unfold folgetag
+  by_cases hc1 : a.tag < tageImMonat a.jahr a.monat
+  · simp only [hc1, ↓reduceIte]
+    simp only [lt, le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+    omega
+  · simp only [hc1, ↓reduceIte]
+    by_cases hc2 : a.monat < 12
+    · simp only [hc2, ↓reduceIte]
+      simp only [lt, le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+      by_cases hj : b.jahr = a.jahr
+      · by_cases hm : b.monat = a.monat
+        · have := hbt hj hm
+          omega
+        · omega
+      · omega
+    · simp only [hc2, ↓reduceIte]
+      simp only [lt, le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+      by_cases hj : b.jahr = a.jahr
+      · by_cases hm : b.monat = a.monat
+        · have := hbt hj hm
+          omega
+        · omega
+      · omega
+
+/-- **Genau am Geburtstag ändert sich das Lebensalter (`lebensalter_wechselpunkt`):** Für jedes gültige
+    Geburtsdatum und jeden gültigen Stichtag ab der Geburt gilt `lebensalter geb stichtag = n` genau
+    dann, wenn der `n`-te Geburtstag am oder vor dem Stichtag liegt und der `(n+1)`-te Geburtstag nach
+    ihm. Das Alter `n` gilt also an jedem Tag des Zeitraums vom `n`-ten Geburtstag (einschließlich) bis
+    zum `(n+1)`-ten (ausschließlich), und an keinem anderen. -/
+theorem lebensalter_wechselpunkt (geb stichtag : Datum) (n : Nat)
+    (hgeb : geb.gueltig = true) (hs : stichtag.gueltig = true) (hgeb_le : le geb stichtag = true) :
+    lebensalter geb stichtag = n ↔
+      le (geburtstag geb n) stichtag = true ∧ lt stichtag (geburtstag geb (n + 1)) = true := by
+  have hn := lebensalter_charakterisierung geb stichtag n hgeb hgeb_le
+  have hn1 := lebensalter_charakterisierung geb stichtag (n + 1) hgeb hgeb_le
+  have hg1 := geburtstag_gueltig geb (n + 1) hgeb
+  have hnot : lt stichtag (geburtstag geb (n + 1)) = true ↔
+      ¬ le (geburtstag geb (n + 1)) stichtag = true := by
+    rw [lt_iff_schluessel _ _ hs hg1, le_iff_schluessel _ _ hg1 hs]
+    omega
+  simp only [vollendetAmAnfang] at hn hn1
+  rw [hnot]
+  constructor
+  · intro h
+    refine ⟨hn.mpr (by omega), fun hc => ?_⟩
+    have := hn1.mp hc
+    omega
+  · rintro ⟨h1, h2⟩
+    have h3 := hn.mp h1
+    have h4 : ¬ n + 1 ≤ lebensalter geb stichtag := fun hc => h2 (hn1.mpr hc)
+    omega
+
+/-- Am `n`-ten Geburtstag selbst ist das Lebensalter genau `n` (zivilrechtlich: § 903 Satz 1 ABGB). -/
+theorem lebensalter_am_geburtstag (geb : Datum) (n : Nat) (hgeb : geb.gueltig = true) :
+    lebensalter geb (geburtstag geb n) = n := by
+  have hg := geburtstag_gueltig geb n hgeb
+  have hle : le geb (geburtstag geb n) = true := by
+    have := geburtstag_monoton geb (Nat.zero_le n)
+    rwa [geburtstag_null geb hgeb] at this
+  rw [lebensalter_wechselpunkt geb _ n hgeb hg hle]
+  refine ⟨by simp [le], ?_⟩
+  exact geburtstag_streng_monoton geb (Nat.lt_succ_self n)
+
+/-- Das Lebensalter weicht nie um mehr als ein Jahr von der Differenz der Kalenderjahre ab: Es ist
+    `stichtag.jahr - geb.jahr` oder um eins kleiner (und 0, solange der Stichtag nicht in einem späteren
+    Jahr liegt als die Geburt). -/
+theorem lebensalter_jahresdifferenz (geb stichtag : Datum) :
+    stichtag.jahr - geb.jahr - 1 ≤ lebensalter geb stichtag ∧
+    lebensalter geb stichtag ≤ stichtag.jahr - geb.jahr := by
+  dsimp only [lebensalter]
+  by_cases hj : stichtag.jahr ≤ geb.jahr
+  · simp only [hj, ↓reduceIte]; omega
+  · simp only [hj, ↓reduceIte]
+    by_cases hd : le (geburtstag geb (stichtag.jahr - geb.jahr)) stichtag = true
+    · simp only [hd, ↓reduceIte]; omega
+    · simp only [hd, Bool.false_eq_true, ↓reduceIte]; omega
+
+/-- **An einem Tag steigt das Lebensalter um höchstens ein Jahr (`lebensalter_hoechstens_ein_jahr_je_tag`):**
+    Für jeden gültigen Stichtag ab der Geburt ist `lebensalter geb (folgetag stichtag)` höchstens
+    `lebensalter geb stichtag + 1`. -/
+theorem lebensalter_hoechstens_ein_jahr_je_tag (geb stichtag : Datum)
+    (hgeb : geb.gueltig = true) (hs : stichtag.gueltig = true) (hgeb_le : le geb stichtag = true) :
+    lebensalter geb (folgetag stichtag) ≤ lebensalter geb stichtag + 1 := by
+  have hf := folgetag_gueltig stichtag hs
+  have hlt := lt_folgetag stichtag hs
+  have hle_f : le geb (folgetag stichtag) = true := by
+    rw [le_iff_schluessel _ _ hgeb hf]
+    rw [le_iff_schluessel _ _ hgeb hs] at hgeb_le
+    rw [lt_iff_schluessel _ _ hs hf] at hlt
+    omega
+  have hw := (lebensalter_wechselpunkt geb stichtag _ hgeb hs hgeb_le).mp rfl
+  have hn := lebensalter_charakterisierung geb (folgetag stichtag) (lebensalter geb stichtag + 2) hgeb hle_f
+  have h1 := (lt_iff_le_folgetag stichtag _ hs (geburtstag_gueltig geb _ hgeb)).mp hw.2
+  by_cases hc : lebensalter geb stichtag + 2 ≤ lebensalter geb (folgetag stichtag)
+  · exfalso
+    have h2 := hn.mpr hc
+    simp only [vollendetAmAnfang] at h2
+    simp only [le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 h2
+    dsimp only [geburtstag] at h1 h2
+    omega
+  · omega
+
+/-- Die Ablaufregel (OGH RS0103987, `vollendetNachAblauf`) ist die zivilrechtliche Regel, um einen Tag
+    verschoben: Das `n`-te Lebensjahr gilt nach Ablauf des Geburtstags genau dann als vollendet, wenn der
+    Folgetag des `n`-ten Geburtstags am oder vor dem Stichtag liegt (für gültige Daten). -/
+theorem nach_ablauf_gdw_folgetag (geb stichtag : Datum) (n : Nat)
+    (hgeb : geb.gueltig = true) (hs : stichtag.gueltig = true) :
+    vollendetNachAblauf geb stichtag n = true ↔
+      le (folgetag (geburtstag geb n)) stichtag = true :=
+  lt_iff_le_folgetag _ _ (geburtstag_gueltig geb n hgeb) hs
+
+/-! ### Beispiele zu den Allaussagen -/
+
+/-- Beispiel zu `geburtstag_streng_monoton` und `geburtstag_null`: Geburt am 15. Mai 2012. -/
+example :
+    lt (geburtstag ⟨2012, 5, 15⟩ 13) (geburtstag ⟨2012, 5, 15⟩ 14) = true ∧
+    geburtstag ⟨2012, 5, 15⟩ 0 = ⟨2012, 5, 15⟩ := by decide
+
+/-- Beispiel zu `lt_iff_le_folgetag` an einem Monats- und einem Jahreswechsel: Zwischen dem
+    31. Dezember 2026 und dem 1. Januar 2027 liegt kein Tag. -/
+example :
+    lt ⟨2026, 12, 31⟩ ⟨2027, 1, 1⟩ = true ∧ le (folgetag ⟨2026, 12, 31⟩) ⟨2027, 1, 1⟩ = true ∧
+    lt ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = false ∧ le (folgetag ⟨2026, 12, 31⟩) ⟨2026, 12, 31⟩ = false ∧
+    lt ⟨2028, 2, 28⟩ ⟨2028, 2, 29⟩ = true ∧ le (folgetag ⟨2028, 2, 28⟩) ⟨2028, 2, 29⟩ = true := by
+  decide
+
+/-- Beispiel zu `lebensalter_wechselpunkt`: Geburt am 15. Mai 2012. Am 14. Mai 2026 ist das
+    Lebensalter 13, am 15. Mai 2026 (14. Geburtstag) 14, am 14. Mai 2027 noch 14 und am 15. Mai 2027 15. -/
+example :
+    lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ = 13 ∧ lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = 14 ∧
+    lebensalter ⟨2012, 5, 15⟩ ⟨2027, 5, 14⟩ = 14 ∧ lebensalter ⟨2012, 5, 15⟩ ⟨2027, 5, 15⟩ = 15 := by
+  decide
+
+/-- Beispiel zu `lebensalter_am_geburtstag` bei einem Schalttagskind: Der 18. Geburtstag des am
+    29. Februar 2008 Geborenen ist im Nicht-Schaltjahr 2026 der 28. Februar, im Schaltjahr 2028 (20.
+    Geburtstag) der 29. Februar. -/
+example :
+    lebensalter ⟨2008, 2, 29⟩ (geburtstag ⟨2008, 2, 29⟩ 18) = 18 ∧
+    lebensalter ⟨2008, 2, 29⟩ (geburtstag ⟨2008, 2, 29⟩ 20) = 20 ∧
+    geburtstag ⟨2008, 2, 29⟩ 20 = ⟨2028, 2, 29⟩ := by decide
+
+/-- Beispiel zu `lebensalter_jahresdifferenz`: Vor dem Geburtstag eines Jahres ist das Alter die
+    Jahresdifferenz minus eins (13 am 14. Mai 2026 bei Geburt 2012), danach die Jahresdifferenz (14). -/
+example :
+    lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ = 2026 - 2012 - 1 ∧
+    lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = 2026 - 2012 := by decide
+
+/-- Beispiel zu `lebensalter_hoechstens_ein_jahr_je_tag`: Der Sprung von 13 auf 14 geschieht in der
+    Nacht auf den 15. Mai 2026 (ein Jahr, nicht mehr); an allen anderen Tagen um den Geburtstag bleibt
+    das Alter gleich. -/
+example :
+    lebensalter ⟨2012, 5, 15⟩ (folgetag ⟨2026, 5, 14⟩) = lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ + 1 ∧
+    lebensalter ⟨2012, 5, 15⟩ (folgetag ⟨2026, 5, 15⟩) = lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ := by
+  decide
+
+/-- Beispiel zu `nach_ablauf_gdw_folgetag`: Wer am 15. Mai 2012 geboren ist, ist nach der Ablaufregel am
+    16. Mai 2026 vierzehn, und der 16. Mai 2026 ist der Folgetag des 14. Geburtstags. -/
+example :
+    vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ 14 = true ∧
+    le (folgetag (geburtstag ⟨2012, 5, 15⟩ 14)) ⟨2026, 5, 16⟩ = true ∧
+    vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false ∧
+    le (folgetag (geburtstag ⟨2012, 5, 15⟩ 14)) ⟨2026, 5, 15⟩ = false := by decide
 
 end Datum
 end AustrianLawLean.Grundlagen
