@@ -102658,6 +102658,125 @@
       "dateien": [
         "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
       ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40256772",
+      "hash": "sha256:33be7dd901689ee37edb714b79c54b71fe044e731d96f19d3017686821f555b3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40243913",
+      "hash": "sha256:5a0bc9c57ddc1806da5bc71770165e9460aaa7883c4a6869e5cd50778e244a95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40243915",
+      "hash": "sha256:100c98375611007eda5294e61640d369eee81512845045b00821b709d572c340",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean",
+        "AustrianLawLean/Fragen/FreieBerufeZugang.lean"
+      ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40237531",
+      "hash": "sha256:1be1f52d85f1e3a011981b272064d72b53adc04b9715b017d3676c09d57af379",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "TÄG",
+      "gesetzesnummer": "20011642",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40237532",
+      "hash": "sha256:4a646c4cb97693d4f9bf8ab99b7b414edfe16b981bb6e89a61e7ab7294e767f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40213930",
+      "hash": "sha256:f2f64e5c5b8e5bb7a90121cd280082bf7700783f99f9e4d681aff3e7ec1c6504",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40213931",
+      "hash": "sha256:8989e5136a3e95ba5f8f4becc00e5f25d126a64927e676a41fd365821f72f499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40232099",
+      "hash": "sha256:7f01deaebddc7aadd751532d366230e3225c288fc1bdb63a6128dfa5e779be0c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean",
+        "AustrianLawLean/Fragen/FreieBerufeZugang.lean"
+      ]
+    },
+    {
+      "kurz": "ZTG 2019",
+      "gesetzesnummer": "20010625",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40213933",
+      "hash": "sha256:503230eca4ec42562309714b21b7239fce3c35a94e07f86016b24b459edb3b4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -121990,6 +122109,24 @@
       "dateien": [
         "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "TÄG §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TAeG/Berufsberechtigung.lean"
+      ],
+      "notiz": "0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "ZTG 2019 §6",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ZTG/Befugnis.lean"
+      ],
+      "notiz": "0 Treffer"
     }
   ],
   "abdeckung": [
