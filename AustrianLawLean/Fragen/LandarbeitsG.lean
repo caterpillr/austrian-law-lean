@@ -81,8 +81,7 @@ theorem frage_ruhepause_zwei_mal_15 :
 
 /-- **Frage:** Ich arbeite neun Stunden am Tag und habe eine Pause von 20 und eine von 10 Minuten. Das sind zusammen 30 Minuten: Reicht das?
     **Antwort:** Nein, nach der Lesart des Modells (**Lesart**, Issue #927): § 162 Satz 1 LAG verlangt „eine Ruhepause von mindestens einer halben Stunde“, Satz 2 lässt nur zwei Pausen von je einer Viertelstunde zu, und
-    jede andere Teilung ist dem Kollektivvertrag oder der Betriebsvereinbarung vorbehalten (Satz 3, nicht modelliert). Eine Entscheidung zu § 162 LAG 2021 gibt es nicht; zu § 11 AZG ist als Analogie die Rechtsprechung
-    zu nennen, dass der Umfang der Pausen im Voraus feststehen muss (RS0102995). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein. -/
+    jede andere Teilung ist dem Kollektivvertrag oder der Betriebsvereinbarung vorbehalten (Satz 3, nicht modelliert). Eine Entscheidung zu § 162 LAG 2021 wurde im RIS nicht gefunden; auch zu § 11 AZG fand sich keine zur Zusammenrechnung (RS0102995 verlangt nur, dass die Pausen im Voraus umfangmäßig feststehen, und trägt diese Antwort nicht). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein. -/
 theorem frage_ruhepause_zwanzig_zehn :
     LAG.Ruhezeit.ruhepauseGenuegt 540 false [20, 10] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [20, 10] = false := by
   decide

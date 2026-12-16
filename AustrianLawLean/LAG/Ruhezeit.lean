@@ -51,19 +51,19 @@ früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu de
 Stand der Suche (Issue #927, teilweise; Abfrage im RIS am 16. 12. 2026): Zu § 11 AZG, dessen Absatz 1 Satz 1 mit § 162 Satz 1 LAG
 wörtlich übereinstimmt, gibt es keine Rechtssätze, die sagen, ob kürzere Pausen (etwa 20 und 10 Minuten) zusammenzuzählen sind
 (Norm „AZG § 11“, Suchtext „Ruhepause“, Justiz: RS0051930, RS0102995, RS0051919, RS0118915; VwGH: 2011/02/0227, 94/11/0108,
-88/08/0114; keiner davon behandelt die Frage). Als **Analogie** zu § 11 AZG (nicht zu § 162 LAG; keine Entscheidung zum LAG 2021):
+88/08/0114; in den Treffern ist keine Aussage dazu erkennbar; die Suche lief nur über Rechtssätze, einzelne Kurzinformationen sind gekürzt). Als **Analogie** zu § 11 AZG (nicht zu § 162 LAG; keine Entscheidung zum LAG 2021):
 
 * OGH RS0102995 (ECLI:AT:OGH0002:1996:RS0102995, Kette von 8 ObA 2216/96g, 29. 8. 1996, bis 9 ObA 53/25x, 23. 9. 2025):
   „Der Zweck der Ruhepausen ist die Erholung des Arbeitnehmers; eine solche ist nur dann gewährleistet, wenn diese Pausen im voraus,
-  spätestens bei ihrem Beginn, umfangmäßig feststehen.“ Das trägt die Lesart nicht allein: Es sagt nichts über die Zusammenrechnung,
-  stützt aber, dass Umfang der Pausen feststehen muss, nicht erst nachträglich aus Teilstücken entsteht.
+  spätestens bei ihrem Beginn, umfangmäßig feststehen.“ Das trägt die Lesart nicht: Der Rechtssatz sagt nichts über die Zusammenrechnung. Beisatz T1 (9 ObA 167/02w) lässt es sogar genügen, dass
+  eine Pause „vom Arbeitnehmer innerhalb eines vorgegebenen Zeitraums frei gewählt werden“ kann. Als Hinweis auf die Bestimmtheit der Pausen ist die Stelle nur eine Analogie.
 * VwGH 93/18/0025, 8. 7. 1993 (Rechtssatz, Hinweis auf 92/18/0156, 12. 11. 1992): „In keiner Weise spezifizierte „Arbeitsunterbrechungen
   im Laufe des Nachmittags“ können nur als der Anzahl und der Dauer nach nicht genau fixierte Arbeitsunterbrechungen angesehen werden
   und sind solcherart nicht als Ruhepausen iSd § 11 Abs 1 AZG … sondern als Arbeitszeit zu qualifizieren.“ Das betrifft unbestimmte Unterbrechungen, nicht
   zwei bestimmte Pausen.
 * Unterschied im Wortlaut: § 11 Abs 1 Satz 2 AZG nennt zusätzlich „drei Ruhepausen von je zehn Minuten“; § 162 Satz 2 LAG nur zwei von
   je einer Viertelstunde, Satz 3 lässt „eine andere Teilung“ nur durch Kollektivvertrag oder Betriebsvereinbarung zu. Zehnminutenpausen
-  tragen im LAG also keine Teilung (`ruhepause_keine_zusammenzaehlung`).
+  tragen im LAG also keine Teilung nach Satz 2 (`ruhepause_keine_zusammenzaehlung`; `teilungErlaubt` bildet nur Satz 2 ab, eine Regelung nach Satz 3 ist nicht modelliert).
 
 ## Befunde
 
