@@ -79,6 +79,14 @@ theorem frage_ruhepause_zwei_mal_15 :
     LAG.Ruhezeit.ruhepauseGenuegt 540 false [15, 15] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [15, 15] = true := by
   decide
 
+/-- **Frage:** Ich arbeite neun Stunden am Tag und habe eine Pause von 20 und eine von 10 Minuten. Das sind zusammen 30 Minuten: Reicht das?
+    **Antwort:** Nein, nach der Lesart des Modells (**Lesart**, Issue #927): § 162 Satz 1 LAG verlangt „eine Ruhepause von mindestens einer halben Stunde“, Satz 2 lässt nur zwei Pausen von je einer Viertelstunde zu, und
+    jede andere Teilung ist dem Kollektivvertrag oder der Betriebsvereinbarung vorbehalten (Satz 3, nicht modelliert). Eine Entscheidung zu § 162 LAG 2021 gibt es nicht; zu § 11 AZG ist als Analogie die Rechtsprechung
+    zu nennen, dass der Umfang der Pausen im Voraus feststehen muss (RS0102995). Mit einer abweichenden Regelung nach Satz 3 kann es anders sein. -/
+theorem frage_ruhepause_zwanzig_zehn :
+    LAG.Ruhezeit.ruhepauseGenuegt 540 false [20, 10] = false ∧ LAG.Ruhezeit.ruhepauseGenuegt 540 true [20, 10] = false := by
+  decide
+
 /-- **Frage:** Im Schichtbetrieb auf einem Gutsbetrieb habe ich in vier Wochen zweimal nur 24 Stunden Wochenruhe, dafür zweimal 48 Stunden. Ist das zulässig?
     **Antwort:** Ja. Die wöchentliche Ruhezeit darf in den Fällen des § 163 Abs 4 bis auf 24 Stunden gekürzt werden, wenn (Fall des Abs 4 als gegeben angenommen) in einem Durchrechnungszeitraum von vier Wochen im Durchschnitt 36 Stunden gesichert sind (Abs 5): 24 + 24 + 48 + 48 = 144 Stunden, Durchschnitt genau 36.
     Nur eine Stunde weniger (24, 24, 48, 47) genügt nicht. -/
