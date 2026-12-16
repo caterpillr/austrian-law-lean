@@ -12,3 +12,4 @@ Geprüft: `AustrianLawLean/LAG/Ruhezeit.lean`, `AustrianLawLean/Fragen/Landarbei
 | 3 | „keine Teilung“ nur nach Satz 2 | Auf „nach Satz 2“ eingeschränkt, Satz 3 als nicht modelliert genannt. |
 | 4 | Frage: „gibt es nicht“ als Tatsache, Analogie als Stütze lesbar | „im RIS nicht gefunden“; RS0102995 trägt die Antwort ausdrücklich nicht. |
 | 5 | Zitat Zeile 108 nicht gefunden | Bestand, nicht Teil dieser Änderung. |
+| 6 | Beisatz T1 dem falschen Gericht zugeordnet (9 ObA statt 8 ObA 167/02w) | Gegen die gespeicherte RIS-Seite von RS0102995 geprüft und berichtigt. |
