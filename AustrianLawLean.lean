@@ -245,6 +245,7 @@ import AustrianLawLean.KBGG.MassgeblicheEinkuenfte
 import AustrianLawLean.KBGG.Beihilfe
 import AustrianLawLean.KBGG.Verstaendigung
 import AustrianLawLean.KBGG.ZustaendigkeitVerfahren
+import AustrianLawLean.KBGG.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.FamZeitbG.Anspruch
 import AustrianLawLean.FamZeitbG.Hoehe
 import AustrianLawLean.Fragen.Familienzeitbonus
@@ -2139,6 +2140,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
