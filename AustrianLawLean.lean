@@ -1210,6 +1210,7 @@ import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
+import AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 import AustrianLawLean.Fragen.Konsumentenschutz
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.Kraftstoff
@@ -1577,6 +1578,7 @@ import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
 import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.KommStG.Kommunalsteuer
+import AustrianLawLean.KommStG.SteuerAllaussagen
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente

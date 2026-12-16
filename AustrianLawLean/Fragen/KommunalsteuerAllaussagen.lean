@@ -7,6 +7,8 @@ Beispielfragen an das Modul `KommStG.SteuerAllaussagen`. Die Antworten gelten im
 Cent, siehe dort). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: KommStG: drei Fragen (steuerfrei bis 1 095,33 Euro, Sprung bei 1 460 Euro, Aufteilung auf zwei Unternehmen) | `frage_steuerfrei`, `frage_sprung`, `frage_aufteilung`
+
 namespace AustrianLawLean.Fragen.KommunalsteuerAllaussagen
 
 open KommStG.Kommunalsteuer
