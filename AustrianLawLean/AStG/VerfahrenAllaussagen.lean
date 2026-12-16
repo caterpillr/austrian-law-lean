@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.DatumJahre
 
 `AStG.Verfahren` rechnet die Fristen des Alternative-Streitbeilegung-Gesetzes (AStG, Gesetzesnummer 20009242) an einzelnen Daten
 durch. Dieses Modul sagt zu denselben Definitionen, was für **jedes** gültige Datum ab 2000 gilt: in wie viele Tage die
-Löschfrist des § 8 Abs 2 und die Einreichfrist des § 6 Abs 6 Z 4 fallen, dass eine spätere Eingabe die Lage nie verbessert, und
+Löschfrist des § 8 Abs 2 und die Einreichfrist des § 6 Abs 6 Z 4 fallen, dass die Lage der Löschung mit dem Tag nie zurückgeht, und
 wo die Grenzen scharf sind. Es ändert keine Definition und keinen Satz des Moduls `AStG.Verfahren`; der Wortlaut steht dort im Kopf
 (Fassung vom 16. Dezember 2026, `NOR40173787` für § 6, `NOR40202322` für § 8, `NOR40173795` für § 14).
 
@@ -30,14 +30,13 @@ Alle Befunde gelten für die Rechnung des Modells (Tagesfrist ohne Eingangstag, 
   bis 92 Tage (`monate_laenge`). Die Beispiele `loeschzeitraum_schranken_erreicht` erreichen jede dieser Schranken.
 * **Sicher in der Lage ist ein Tag nur außerhalb eines schmalen Bandes** (`loeschlage_sicher`): Bis 1095 Tage nach der Mitteilung ist
   die Löschung nie fällig, von 1097 bis 1184 Tagen danach nie anders als „im Zeitraum“, nach mehr als 1188 Tagen nie anders als überfällig.
-  Dazwischen (1096 und 1185 bis 1188 Tage) hängt die Lage vom Datum der Mitteilung ab (`loeschlage_band_beispiele`; die Schranke 1184 wird im Beispiel mit Beginn 2098 erreicht; ob sie außerhalb der Jahrhundertjahre-Lücke von 2100 höher liegt, ist nicht bewiesen).
+  Dazwischen (1096 und 1185 bis 1188 Tage) kann die Lage vom Datum der Mitteilung abhängen (`loeschlage_band_beispiele` belegt beide Ausgänge nur bei 1096, bei 1185 und 1188 je einen; die Schranke 1184 wird im Beispiel mit der Mitteilung am 31. Jänner 2098 erreicht; ob sie außerhalb der Jahrhundertjahre-Lücke von 2100 höher liegt, ist nicht bewiesen).
 * **Die Lage der Löschung geht nie zurück** (`loeschlage_rang_mono`, `ueberfaellig_bleibt`): Was an einem Tag überfällig ist, bleibt
   es an jedem späteren Tag; der Zeitraum ist nie leer (`loeschzeitraum_nie_leer`).
 * **Einreichfrist in Tagen** (`nicht_ablehnbar_binnen_365_tagen`, `ablehnbar_nach_obergrenze`, `ablehnbar_zwoelf_monate_nach_366`):
   Eine Beschwerde, die höchstens 365 Tage nach dem Vorbringen eingeht, wird nie wegen der Einreichfrist abgelehnt, gleich welche
   Frist die Verfahrensregeln setzen. Bei zwölf Monaten ist sie nach mehr als 366 Tagen immer ablehnbar; der 366. Tag ist es je nach Datum, beide Fälle kommen vor
-  (`einreichfrist_schranken_erreicht`). Ein späterer Eingang macht die Ablehnbarkeit nie rückgängig
-  (`ablehnbar_spaeter_bleibt`); ein späteres Vorbringen verschiebt sie nie nach vorn (`ablehnbar_spaeteres_vorbringen`).
+  (`einreichfrist_schranken_erreicht`). Ein späteres Vorbringen verschiebt sie nie nach vorn (`ablehnbar_spaeteres_vorbringen`).
 * **Abstand der Fristenden** (`verstaendigung_vor_ergebnisfrist`): Beginnen die drei Wochen des § 6 Abs 7 und die 90 Tage des § 14 am selben Tag (**Annahme**: das
   Gesetz knüpft die eine an die „vollständigen Unterlagen“, die andere an die „vollständige Beschwerde“), liegen die rechnerischen Fristenden 69 Tage
   auseinander, und eine feststehend rechtzeitige Verständigung ist auch innerhalb der 90 Tage.
@@ -54,6 +53,8 @@ Keine: zu §§ 6, 8 und 14 AStG gibt es nach `AStG.Verfahren` keine Entscheidung
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 6 Abs 6 Z 4 und Abs 7, 8 Abs 2, 14 Abs 1 AStG (Ergänzung zu `AStG/Verfahren.lean`; keine Rechtsprechung im RIS) | `loeschzeitraum_laenge`, `loeschlage_sicher`, `loeschlage_rang_mono`, `nicht_ablehnbar_binnen_365_tagen`, `ablehnbar_zwoelf_monate_nach_366`, `verstaendigung_vor_ergebnisfrist`
 
 namespace AustrianLawLean.AStG.VerfahrenAllaussagen
 
@@ -136,7 +137,7 @@ theorem loeschlage_gdw (m h : Datum)
 
 /-- **Satz (sichere Bereiche der Lage, § 8 Abs 2 Satz 2):** Für jede gültige Mitteilung ab 2000 und jeden Tag `h`, gezählt in Tagen
     nach dem Tag der Mitteilung: Bis 1095 Tage danach ist die Löschung noch nicht fällig; von 1097 bis 1184 Tagen danach ist sie im
-    Zeitraum; nach mehr als 1188 Tagen ist sie überfällig. Dazwischen hängt die Lage vom Datum der Mitteilung ab
+    Zeitraum; nach mehr als 1188 Tagen ist sie überfällig. Dazwischen kann die Lage vom Datum der Mitteilung ab
     (`loeschlage_band_beispiele`). -/
 theorem loeschlage_sicher (m h : Datum) (hd : m.gueltig = true) (h2000 : 2000 ≤ m.jahr) :
     (Datum.toTag h ≤ Datum.toTag m + 1095 → loeschlage m h = .nochNichtFaellig) ∧
@@ -213,7 +214,7 @@ theorem ablehnbar_nach_obergrenze (v e : Datum) (m : Nat) (hd : v.gueltig = true
   have := Datum.monate_obergrenze_scharf v m hd h2000
   exact (ablehnbar_gdw v e m).2 ⟨hm, by omega⟩
 
-/-- **Satz (zwölf Monate: nach 367 Tagen immer ablehnbar, bis 365 Tage nie):** Bei einer Einreichfrist von zwölf Monaten liegt die
+/-- **Satz (zwölf Monate: ab dem 367. Tag immer ablehnbar, bis 365 Tage nie):** Bei einer Einreichfrist von zwölf Monaten liegt die
     Grenze zwischen dem 365. und dem 367. Tag nach dem Vorbringen: der 366. Tag hängt davon ab, ob die Frist einen
     29. Februar enthält (`einreichfrist_schranken_erreicht`). -/
 theorem ablehnbar_zwoelf_monate_nach_366 (v e : Datum) (hd : v.gueltig = true) (h2000 : 2000 ≤ v.jahr) :
@@ -234,7 +235,7 @@ theorem ablehnbar_spaeteres_vorbringen (v v' e : Datum) (m : Nat) (hv : v.guelti
 
 /-! ## § 6 Abs 7 und § 14: Abstand der beiden Fristenden -/
 
-/-- **Satz (Anwendung auf beide Fristen bei gleichem Beginn; Annahme: Eingang der vollständigen Unterlagen und Eingang der vollständigen
+/-- **Satz (ausgewiesen: Folgerung aus `Verfahren.verstaendigung_gdw` und `Verfahren.mitteilung_rechtzeitig_gdw`; der 69-Tage-Teil gilt ohne die Voraussetzung) (Anwendung auf beide Fristen bei gleichem Beginn; Annahme: Eingang der vollständigen Unterlagen und Eingang der vollständigen
     Beschwerde fallen auf denselben Tag):** Ist die Verständigung über die Ablehnung nach § 6 Abs 7 feststehend rechtzeitig
     (`Verfahren.verstaendigung_gdw`), dann ist eine Mitteilung am selben Tag auch nach § 14 Abs 1 feststehend rechtzeitig, mit jeder Verlängerung und
     jeder Wertung zu „hochkomplex“ (`Verfahren.mitteilung_rechtzeitig_gdw`); die rechnerischen Fristenden liegen 69 Tage auseinander (drei Wochen

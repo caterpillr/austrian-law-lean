@@ -7,6 +7,8 @@ Beispielfragen zu `AStG/VerfahrenAllaussagen.lean`. Die Antworten gelten im Mode
 Tage, siehe Kopf von `AStG/Verfahren.lean`). Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: AStG: drei Fragen (Einreichfrist nach 365 Tagen, späteste Löschung der Daten, Ablehnung und Ergebnis) | `frage_einreichfrist_365_tage`, `frage_loeschung_spaetestens`, `frage_ablehnung_und_ergebnis`
+
 namespace AustrianLawLean.Fragen.StreitbeilegungFristen
 
 open AustrianLawLean.AStG
@@ -42,8 +44,7 @@ theorem frage_loeschung_spaetestens :
   exact (VerfahrenAllaussagen.loeschlage_sicher m h hm h2).2.2 hh
 
 /-- **Frage:** Die Stelle lehnt meine Beschwerde ab und teilt mir das am 25. Jänner 2027 mit; die vollständigen Unterlagen hat sie am
-    4. Jänner 2027 erhalten. War das rechtzeitig, und kann sie mir zugleich noch bis zum Ende der 90 Tage mitteilen, wie das Verfahren
-    ausgeht?
+    4. Jänner 2027 erhalten. War das rechtzeitig?
     **Antwort:** Ja, die drei Wochen des § 6 Abs 7 AStG enden nach der Rechnung des Modells am 25. Jänner 2027 (ein Montag, kein freier Tag; am 26. Jänner wäre die Verständigung feststehend verspätet). Ob dasselbe
     Datum für die Beschwerde gilt, wenn die Unterlagen erst später vollständig wurden, ist offen: § 6 Abs 7 knüpft an die „vollständigen
     Unterlagen“, § 14 Abs 1 an die „vollständige Beschwerde“. Fallen beide auf denselben Tag (Annahme), liegt das Ende der 90 Tage 69 Tage
