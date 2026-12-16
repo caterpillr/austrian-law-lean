@@ -44,6 +44,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KJSG/Allaussagen.lean",
         "AustrianLawLean/KJSG/Querschnitt.lean"
       ]
     },
@@ -58,6 +59,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KJSG/Allaussagen.lean",
         "AustrianLawLean/KJSG/Querschnitt.lean"
       ]
     }
