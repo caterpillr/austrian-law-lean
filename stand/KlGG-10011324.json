@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR12146546",
+      "hash": "sha256:269ada7ce68e5e80ca94c3d4116456985ec23eb9298aa790cceda87d81b7bf57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Begriff.lean"
       ]
@@ -20,6 +23,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR12146547",
+      "hash": "sha256:7652bc11c52d61ee8acf8c570b26df9d5f055bef6f67926c7b845c7624a40846",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Begriff.lean"
       ]
@@ -30,6 +36,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR12159413",
+      "hash": "sha256:df0ed088a1a4719702eaa56f0038bd30fb2dac0659cdac1ddf2fdaae35b645f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Begriff.lean"
       ]
@@ -40,6 +49,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR12146550",
+      "hash": "sha256:da9f8faf470cbb11f97829fbae2a04df114a2db377b3e2bfbd880d5f20831232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Pachtzins.lean"
       ]
@@ -50,6 +62,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR12146551",
+      "hash": "sha256:66afc478214bc6bd2abf0c7551a574a8807477ea1697088e2d3b6ecac191c2ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
@@ -60,6 +75,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "NOR12146552",
+      "hash": "sha256:2760c1506730c350748747442a6215cc1ffe336a8539878a0532aeb5457cd0db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
@@ -70,6 +88,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "NOR12146556",
+      "hash": "sha256:16ddd95051c97e2e113c891072947ec346e82d71349e2ad82d8955a4e85dc874",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Pachtzins.lean"
       ]
@@ -80,6 +101,9 @@
       "art": "§",
       "nummer": "11a",
       "dokumentnummer": "NOR40021790",
+      "hash": "sha256:6717eb199bcf2e19868cfcf4b9ea30906b0eda85766bdfaed5e2ba265d3f8c51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Pachtzins.lean"
       ]
@@ -90,6 +114,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "NOR12146557",
+      "hash": "sha256:44cddc062daf1047ff800438e596a5f4798e62f674c7df945853f5f14e4d89f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
@@ -100,6 +127,9 @@
       "art": "§",
       "nummer": "15",
       "dokumentnummer": "NOR12159417",
+      "hash": "sha256:544a4870d64efd23d675322004518667f0ae9d243c65f40d83222325b2bc1d6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
@@ -110,6 +140,9 @@
       "art": "§",
       "nummer": "17",
       "dokumentnummer": "NOR12146562",
+      "hash": "sha256:818ceb580222d2bcfc09d63fb8cf23c8cfb4aa334780c7b5856a002676935397",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/KlGG/Kuendigung.lean"
       ]
