@@ -1205,6 +1205,7 @@ import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.Fragen.Konsumentenschutz
@@ -1565,6 +1566,9 @@ import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
+import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.Kuendigung
+import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe

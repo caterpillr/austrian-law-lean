@@ -106,6 +106,8 @@ Abfrage im RIS (Justiz, Norm „KlGG“, „KlGG §12“, „KlGG §6“). Geles
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 12, 15, 17 KlGG, OGH RS0075143, RS0132944 | `unterpacht_letzter_zugang_maerz`, `entschaedigung_nicht_bei_verschulden`, `ehegatte_und_kinder_verdraengen_andere`
+
 namespace AustrianLawLean.KlGG.Kuendigung
 
 open AustrianLawLean.Grundlagen

@@ -76,6 +76,8 @@ Abfrage im RIS (Justiz, Norm „KlGG §11“, 3 Treffer, „KlGG“ 65 Treffer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5 Abs 4, 11, 11a KlGG, OGH RS0119536 | `weitergabe_nie_ueber_gesamtkosten`, `rueckforderung_grenzen`
+
 namespace AustrianLawLean.KlGG.Pachtzins
 
 open AustrianLawLean.Grundlagen

@@ -68,6 +68,8 @@ Treffer). Die Rechtssätze zu § 2 sind im Wortlaut gelesen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 3 KlGG, OGH RS0075141, RS0116787, RS0130823 | `groesse_grenzen`, `geltendeDauer_laenger_bleibt`, `weiterer_nie_bei_bestand`
+
 namespace AustrianLawLean.KlGG.Begriff
 
 /-! ## § 1: Begriff des Kleingartens -/
