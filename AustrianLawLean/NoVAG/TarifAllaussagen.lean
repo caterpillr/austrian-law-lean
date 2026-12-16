@@ -40,19 +40,19 @@ Modell (Rechnung mit ganzen Zahlen), keine Rechtsprechungssätze.
 
 ## Befunde
 
-* **Der Pkw-Satz steigt in Stufen von fünf g/km** (`satzPkw_null_gdw`, `satzPkw_hoechst_gdw`): Der Satz ist null, solange der CO2-Wert höchstens 2 g/km über dem Abzugsbetrag
-  liegt, und 1 % ab 3 g/km darüber (2026: null bis 93 g/km, 1 % ab 94 g/km). Das Höchststeuersatz-Dach (2026: 80 %) wird erst bei 489 g/km erreicht (`satzPkw_hoechst_beispiele`);
-  **Lesart:** das „Auf- bzw. Abrunden“ ist wie in `Tarif.gerundet` kaufmännisch gelesen (halbe Prozent aufwärts), der Wortlaut sagt es nicht.
+* **Der Pkw-Satz hat scharfe Randstellen** (`satzPkw_null_gdw`, `satzPkw_hoechst_gdw`; bewiesen sind Nullgrenze, Höchstgrenze, Dach und Monotonie, die Stufen dazwischen nur an Beispielen): Der Satz ist null, solange der CO2-Wert höchstens 2 g/km über dem Abzugsbetrag
+  liegt (2026: null bis 93 g/km, 1 % ab 94 g/km, `satzPkw_hoechst_beispiele`). Das Höchststeuersatz-Dach (2026: 80 %) wird erst bei 489 g/km erreicht (`satzPkw_hoechst_beispiele`);
+  **Lesart:** das „Auf- bzw. Abrunden“ ist wie in `Tarif.gerundet` kaufmännisch gelesen (halbe Prozent aufwärts), der Wortlaut sagt es nicht. Beim Pkw-Satz (Zähler durch fünf) hat sie keine Folge, weil nie genau ein halbes Prozent entsteht; bei den Schwellen für Krafträder (Zähler durch vier: `Abzugsbetrag + 1`, `+ 118`) und beim Hubraum (124/125, 1 575 ccm) **entscheidet** sie, dort gelten die Schwellen nur in dieser Lesart. Außerdem gilt der Hubraum-Satz nach § 2 Abs 1 Z 1 nur für Krafträder „mit einem Hubraum von mehr als 125 Kubikzentimetern“; die Grenze 124/125 ccm ist eine Eigenschaft der Formel, nicht des Anwendungsbereichs.
 * **Unter der Malusgrenze greift der Höchststeuersatz nie** (`satzPkw_unter_malusgrenze`): Mit den Werten ab 2024 (Malusgrenze 155 g/km, Höchstsatz 80 %) ist der Satz bei 155 g/km
-  höchstens 31 %; das Dach wirkt nur weit über der Malusgrenze. Gilt für die angewendeten Werte des Modells, nicht für Jahre mit anderen Schritten (2022, 2023).
+  höchstens 31 %; das Dach wirkt nur weit über der Malusgrenze. Gilt für die angewendeten Werte des Modells, nicht für Jahre mit anderen Schritten (2022, 2023). Die 31 % sind nur eine Schranke für alle Jahre; tatsächlich erreicht werden sie erst am Rand des Modells (2056, Abzugsbetrag 1); 2026 sind es 13 %. Ab 2057 gilt die Schranke nur, weil die `Nat`-Subtraktion den Abzugsbetrag bei null abschneidet (ohne Abschneiden wären es 2058 schon 32 %).
 * **Die 350 Euro Abzugsposten machen die Steuer bei kleinem Satz zur Schwelle** (`steuerPkw_null_gdw_ohne_malus`): Bei 1 % Satz ist die Steuer null bis zu einer Bemessungsgrundlage von
   35 000,99 Euro und ab 35 001,00 Euro 1 Cent (`steuerPkw_schwelle_beispiel`).
 * **Jedes g/km über der Malusgrenze kostet mindestens den Malusbetrag** (`steuerPkw_malus_je_gramm`), 2026 also mindestens 80 Euro, sobald überhaupt Steuer anfällt; steigt dabei der
   Satz, kommt dessen Anteil hinzu (Beispiel `steuerPkw_malus_beispiel`: 80 Euro Unterschied zwischen 180 und 181 g/km bei 30 000 Euro Bemessungsgrundlage, Satz in beiden Fällen 18 %).
-* **Das Modell hat einen Rand im Jahr 2057** (`abzugPkw_ab_2057_null`): Der Abzugsbetrag sinkt jährlich um 3 (Abs 7), die Subtraktion in `Nat` schneidet bei null ab. Das Gesetz sagt
-  über Jahre ab 2057 nichts (negativer Abzugsbetrag wäre sinnlos); das Modell ist dort **nicht** als Gesetzesaussage zu lesen.
+* **Das Modell hat einen Rand im Jahr 2057** (`abzugPkw_ab_2057_null`): Der Abzugsbetrag sinkt jährlich um 3 (Abs 7), die Subtraktion in `Nat` schneidet bei null ab. Abs 7 nennt kein Ende der
+  Absenkung und sagt nicht, was bei null geschieht; das Abschneiden bei null ist eine Annahme des Modells, es ist dort **nicht** als Gesetzesaussage zu lesen.
 * **Altwerte:** Die Dezember-Grenze und die Aprilgrenze sind scharf (`altwerte_gdw`). Annahme: Das Modell prüft nicht, dass die Lieferung nach dem Vertrag liegt (`altwerteAnwendbar` ist für
-  `lieferJahr = vertragJahr` mit früherem Liefermonat auch wahr); der Wortlaut verlangt ohnehin einen Vertrag vor der Lieferung.
+  `lieferJahr = vertragJahr` mit früherem Liefermonat auch wahr); der Wortlaut verlangt ohnehin einen Vertrag vor der Lieferung. **Bei Lieferung im Vertragsjahr** ist die Funktion zwar wahr, die „bis zum 31. Dezember eines Jahres geltenden Werte“ sind dann aber die laufenden Werte; `werteJahr` (Vorjahr) ist nur für eine Lieferung im Folgejahr gedacht, sonst entstünden falsche Vorjahreswerte.
 
 ## Nicht modelliert
 
@@ -134,7 +134,7 @@ theorem steuerPkw_monoton_bmg (j c : Nat) {b b' : Nat} (h : b ≤ b') :
   unfold steuerPkw
   omega
 
-/-- § 6 Abs 2 Satz 4 und 5 („Die Berechnung kann zu keiner Steuergutschrift führen“): Die Steuer ist genau dann null, wenn Satzbetrag und Malus zusammen höchstens den Abzugsposten
+/-- § 6 Abs 2 Satz 5 und 6 („Die Berechnung kann zu keiner Steuergutschrift führen“): Die Steuer ist genau dann null, wenn Satzbetrag und Malus zusammen höchstens den Abzugsposten
     von 350 Euro (35 000 Cent) ergeben. -/
 theorem steuerPkw_null_gdw (j c b : Nat) :
     steuerPkw j c b = 0 ↔
@@ -156,8 +156,8 @@ theorem steuerPkw_schwelle_beispiel :
     satzPkw 2026 94 = 1 ∧ steuerPkw 2026 94 3500099 = 0 ∧ steuerPkw 2026 94 3500100 = 1 := by
   decide
 
-/-- § 6 Abs 2 Satz 3 (Malus): Liegt der CO2-Wert an oder über dem Malusgrenzwert und ist schon Steuer zu zahlen, kostet jedes weitere g/km mindestens den Malusbetrag (in Cent
-    `100 · Malusbetrag`); der steigende Satz kommt hinzu. Für jedes Jahr, jeden CO2-Wert und jede Bemessungsgrundlage. -/
+/-- § 6 Abs 2 Satz 4 (Malus): Liegt der CO2-Wert an oder über dem Malusgrenzwert und ist schon Steuer zu zahlen, kostet jedes weitere g/km mindestens den Malusbetrag (in Cent
+    `100 · Malusbetrag`); der steigende Satz kommt hinzu. Voraussetzung ist `0 < Steuer` (bei null Steuer verschwindet der Malus im Abzugsposten). Für jedes Jahr, jeden CO2-Wert und jede Bemessungsgrundlage. -/
 theorem steuerPkw_malus_je_gramm (j c b : Nat) (hc : malusgrenzePkw j ≤ c) (hpos : 0 < steuerPkw j c b) :
     steuerPkw j c b + 100 * malusbetragPkw j ≤ steuerPkw j (c + 1) b := by
   have h1 := Nat.div_le_div_right (c := 100) (Nat.mul_le_mul_left b (satzPkw_monoton j (by omega : c ≤ c + 1)))
@@ -245,8 +245,6 @@ theorem satzKraftradOhneCo2_beispiele :
     satzKraftradOhneCo2 1575 = 30 := by
   decide
 
-/-! ## Altwerte (§ 6 Abs 7 letzter Satz) und Jahreswerte -/
-
 /-- `steuer` wählt die Rechnung nach Klasse und CO2-Wert (§ 6 Abs 1, 2 und 6): Pkw mit CO2-Wert (Abs 2), Pkw ohne Wert mit dem Zweifachen der Nennleistung (Abs 6 Z 2), Kraftrad mit CO2-Wert (Abs 1),
     Kraftrad ohne Wert nach Hubraum (Abs 6 Z 1); jeweils für 2026 und eine Bemessungsgrundlage von 10 000 Euro, dazu die Kraftrad-Abzugsbeträge vor 2024 (Ausgangswert 55). -/
 theorem steuer_klassen_beispiele :
@@ -257,6 +255,7 @@ theorem steuer_klassen_beispiele :
     abzugKraftrad 2022 = 55 ∧ abzugKraftrad 2023 = 55 ∧ abzugKraftrad 2024 = 53 := by
   decide
 
+/-! ## Altwerte (§ 6 Abs 7 letzter Satz) und Jahreswerte -/
 
 /-- § 6 Abs 7 letzter Satz: Für Monate 1 bis 12 sind die Altwerte genau dann anwendbar, wenn der Vertrag vor dem 1. Dezember geschlossen wurde (Monat höchstens 11) und die Lieferung im selben Jahr oder
     im Folgejahr bis einschließlich März erfolgt. -/
@@ -266,7 +265,7 @@ theorem altwerte_gdw (vj vm lj lm : Nat) (h1 : 1 ≤ vm) (h2 : vm ≤ 12) (h3 : 
   simp only [Bool.and_eq_true, decide_eq_true_eq]
   omega
 
-/-- Beispiele: Vertrag im November 2026, Lieferung im März 2027 ja, im April 2027 nein; Vertrag im Dezember nie; Lieferung im Dezember desselben Jahres ja. -/
+/-- Beispiele zu `altwerte_gdw`: Vertrag im November 2026, Lieferung im März 2027 ja, im April 2027 nein; Vertrag im Dezember nie; Lieferung im Dezember desselben Jahres ist für die Funktion wahr (Altwerte wären dann die laufenden Werte, siehe Befund). -/
 theorem altwerte_beispiele :
     altwerteAnwendbar 2026 11 2027 3 = true ∧ altwerteAnwendbar 2026 11 2027 4 = false ∧
     altwerteAnwendbar 2026 12 2027 1 = false ∧ altwerteAnwendbar 2026 3 2026 12 = true := by
@@ -285,7 +284,7 @@ theorem abzugPkw_ab_2057_null (j : Nat) (h : 2057 ≤ j) : abzugPkw j = 0 := by
   omega
 
 /-- § 6 Abs 1 mit Abs 7 Satz 1 („alle zwei Jahre jeweils um den Wert 2 abgesenkt“): Vom Jahr 2024 an bleibt der Kraftrad-Abzugsbetrag im zweiten Jahr eines Schritts gleich und sinkt im
-    nächsten Schritt um 2 (Schritte 2024/25, 2026/27, …; bis 2076, danach schneidet die `Nat`-Subtraktion ab). -/
+    nächsten Schritt um 2 (Schritte 2024/25, 2026/27, …; `k ≤ 25` heißt bis 2076, danach schneidet die `Nat`-Subtraktion ab). Der erste Schritt (2023 auf 2024, von 55 auf 53) steht in `steuer_klassen_beispiele`. -/
 theorem abzugKraftrad_zweijahresschritt (k : Nat) (hk : k ≤ 25) :
     abzugKraftrad (2024 + 2 * k + 1) = abzugKraftrad (2024 + 2 * k) ∧
     abzugKraftrad (2024 + 2 * k + 2) + 2 = abzugKraftrad (2024 + 2 * k) := by
