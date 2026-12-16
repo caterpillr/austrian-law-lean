@@ -1047,6 +1047,7 @@ import AustrianLawLean.FLAG.Freiwilligendienst
 import AustrianLawLean.FLAG.Kalender
 import AustrianLawLean.FlexKapGG.Anteile
 import AustrianLawLean.FlugAbgG.Abgabe
+import AustrianLawLean.FlugAbgG.AbgabeAllaussagen
 import AustrianLawLean.FlugAbgG.Schuld
 import AustrianLawLean.FMedG.Spende
 import AustrianLawLean.FMedG.Verfahren
@@ -1144,6 +1145,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.Fischerei
+import AustrianLawLean.Fragen.Flugabgabe
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei

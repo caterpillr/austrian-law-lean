@@ -70,7 +70,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FlugAbgG/Abgabe.lean"
+        "AustrianLawLean/FlugAbgG/Abgabe.lean",
+        "AustrianLawLean/FlugAbgG/AbgabeAllaussagen.lean"
       ],
       "historisch": [
         "NOR40191827",
