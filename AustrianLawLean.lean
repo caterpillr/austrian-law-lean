@@ -1573,6 +1573,7 @@ import AustrianLawLean.KommStG.Kommunalsteuer
 import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
+import AustrianLawLean.KOVG.RenteAllaussagen
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel

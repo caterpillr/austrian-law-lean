@@ -106,7 +106,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/KOVG/Rente.lean"
+        "AustrianLawLean/Fragen/Kriegsopfer.lean",
+        "AustrianLawLean/KOVG/Rente.lean",
+        "AustrianLawLean/KOVG/RenteAllaussagen.lean"
       ]
     }
   ],
