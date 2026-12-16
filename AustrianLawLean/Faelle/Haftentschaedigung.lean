@@ -82,7 +82,7 @@ theorem gesetzwidrig_bleibt_offen :
 
 /-- **Satz (Abgrenzung zu Art 7 PersFrBVG):** Der Anspruch aus Art 7 hängt an der Rechtswidrigkeit und ist hier offen, solange sie nicht feststeht. -/
 theorem art7_offen :
-    PersFrBVG.Genugtuung.pruefe { rechtswidrig := .offen } = .offen := by decide
+    PersFrBVG.Genugtuung.pruefe (.rechtswidrigkeit .offen) = .offen := by decide
 
 /-- **Satz (Ermessen ohne Verdachtslage):** Das Gericht darf die Verdachtslage nicht berücksichtigen, ein Mitverschulden schon. -/
 theorem ermessen_ohne_verdachtslage :
