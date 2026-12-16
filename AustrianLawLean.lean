@@ -2181,6 +2181,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
@@ -2433,3 +2434,8 @@ import AustrianLawLean.VfGG.BeratungAbstimmungProtokollVfGH
 import AustrianLawLean.VfGG.RechnungshofMeinungsverschiedenheitVfGH
 import AustrianLawLean.VfGG.KlageVermoegensrechtlichVfGH
 import AustrianLawLean.VfGG.KompetenzkonfliktVerfahrenVfGH
+import AustrianLawLean.KKBBG.Besuchspflicht
+import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.TKBG.Besuchspflicht
+import AustrianLawLean.TKBG.Gruppen
+import AustrianLawLean.VbgKBBG.Besuchspflicht

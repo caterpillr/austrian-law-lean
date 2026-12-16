@@ -105794,6 +105794,136 @@
       "dateien": [
         "AustrianLawLean/UGB/OGAufloesung.lean"
       ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40020077",
+      "hash": "sha256:8cecb5e31d5a88ce7cfc547bf2ea7ddd836edb71303e95944580a5237bec2f24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Gruppen.lean"
+      ],
+      "notiz": "Fassung 01.01.2025 bis 31.12.2026; Nachfolgefassung ab 01.01.2027 mit gleichem Staffel-Wortlaut in lit a, c, d (RIS-Abruf des Readers)"
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "LKT40017880",
+      "hash": "sha256:24d59bc321b585087151e2514a56675841796016ef74090cebd0bf2a1895cf68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "K-KBBG",
+      "gesetzesnummer": "20000229",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LKT40015033",
+      "hash": "sha256:9495bc3c76a30ea8a716153e3d1ad237efbec31b0e1507438a517c46f5c49942",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/KKBBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LTI40047727",
+      "hash": "sha256:7b3d262dd35f4264563bfe80470f9d729c85a8c14633af81e762c4bad7bf47fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TKBG/Gruppen.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LTI40051531",
+      "hash": "sha256:19ddd211044f975607d222ebc1c52a4f26a94fb4dc9d338011a6f868b962221f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "TKBG",
+      "gesetzesnummer": "20000439",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LTI40047749",
+      "hash": "sha256:149d4b0ef7e1c3974ec1b22d1df2ad208412078cd4cd8eab87b8872b199920ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TKBG/Besuchspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "LVB40043028",
+      "hash": "sha256:dfa9ff058bfcb5188ad1793f221e46fae15d3425a60fb378e3ddf846d8673e12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "RIS-Abkürzung des Gesetzes: KBBG"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "LVB40043029",
+      "hash": "sha256:912c4deb5113f675b5143ca9576237b99b786b762650a372bf3150a0470e8f0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "RIS-Abkürzung des Gesetzes: KBBG"
+    },
+    {
+      "kurz": "Vbg. KBBG",
+      "gesetzesnummer": "20001711",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "LVB40043024",
+      "hash": "sha256:38a9228fe53abc94df7b2112c0457fc5a64b230cc20b7d106bf3710a92b5a7f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/VbgKBBG/Besuchspflicht.lean"
+      ],
+      "notiz": "nur im Zitat (Betreuungsjahr), nicht modelliert"
     }
   ],
   "judikatur": [
