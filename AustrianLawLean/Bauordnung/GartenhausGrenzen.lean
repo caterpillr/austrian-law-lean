@@ -28,26 +28,32 @@ Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4.
 * **Die Grenzen je Land (`grenze_wien` bis `grenze_burgenland`):** Im Hausgarten mit 2,50 m Höhe, 3 m
   längster Seite, dreiseitiger Zugänglichkeit und eingehaltenen Abstandsflächen gilt für jede Grundfläche
   `f` (in dm²; 100 dm² sind 1 m²): Wien frei bis 12 m², darüber Baubewilligung; Niederösterreich frei bis
-  10 m², darüber Baubewilligung (das vereinfachte Verfahren hängt an den Maßen 10 m² und 3 m und tritt hier
+  10 m², darüber Baubewilligung (das vereinfachte Verfahren gibt es nur bis 10 m² und 3 m und tritt dort
   nur bei Schutzzone, vorderem Bauwich u. Ä. ein, siehe `NOeBO.Querschnitt`); Oberösterreich frei bis 15 m²,
   Anzeige bis 35 m², darüber Baubewilligung; Salzburg frei bis 12 m², darüber Baubewilligung; Steiermark
   Mitteilung bis 40 m², darüber vereinfachte Baubewilligung; Tirol frei bis 15 m², darüber Baubewilligung;
   Vorarlberg Anzeige bis 25 m², darüber Baubewilligung; Kärnten Mitteilung bis 25 m², darüber
-  Baubewilligung; Burgenland Mitteilung bis 20 m², darüber `none` (das Modell weiß es nicht).
+  Baubewilligung; Burgenland Mitteilung bis 20 m², darüber `none` (das Modell weiß es nicht, nicht „frei“).
 * **Über 40 m² verlangt kein Land etwas Milderes als die Bewilligung (`ueber_40_qm_immer_bewilligung`):**
   Für jede Grundfläche über 40 m² antwortet jedes Land mit Baubewilligung (auch im vereinfachten
   Verfahren) oder, im Burgenland, mit `none`; nie mit frei, Mitteilung oder Anzeige. Die Aussage gilt
   für die Annahmen des Modells (Hausgarten, 2,50 m, 3 m, freistehend), nicht für jedes Gartenhaus.
 * **Der Streifen zwischen 10 und 12 m² (`streifen_10_bis_12`):** Jedes Häuschen mit mehr als 10 m² und
   höchstens 12 m² ist in Wien, Salzburg, Oberösterreich und Tirol frei, in Niederösterreich dagegen
-  bewilligungspflichtig. Das verallgemeinert `Bauordnung.gartenhaus_wien_12_noe_10` (nur 11 m²) auf jeden
-  Wert des Streifens.
-* **Die Grenzen sind scharf (`frei_obergrenzen`):** Die größte freie Grundfläche ist im Modell 15 m²
-  (Oberösterreich und Tirol); Niederösterreich ist mit 10 m² das strengste der fünf Länder mit freiem
-  Gartenhaus.
+  bewilligungspflichtig. Das verallgemeinert `Bauordnung.gartenhaus_wien_12_noe_10` (nur 11 m², dort mit 2,40 m Höhe) auf jeden
+  Wert des Streifens bei 2,50 m Höhe.
+* **Die Grenzen sind scharf, im Modell der Querschnitte (`frei_obergrenzen`, `nie_frei_in_vier_laendern`):** Frei ist das Häuschen
+  genau in diesen fünf Ländern; die größte freie Grundfläche ist 15 m² (Oberösterreich und Tirol), Niederösterreich
+  ist mit 10 m² das strengste der fünf.
+
+* **Höhe und Seite ändern in diesem Bereich nichts (`hoehe_seite_ohne_einfluss`):** Jedes Häuschen mit höchstens
+  2,50 m Höhe und höchstens 3 m längster Seite (dreiseitig zugänglich) hat dieselbe Antwort wie `haus f`.
+* **In den übrigen vier Ländern nie frei (`nie_frei_in_vier_laendern`):** Steiermark, Vorarlberg, Kärnten und
+  Burgenland liefern für das Häuschen der Sätze bei keiner Grundfläche „frei“.
 
 **Annahmen:** (1) Alle Sätze gelten nur für das Gartenhaus mit den genannten Maßen (Höhe 2,50 m, längste
-Seite 3 m, dreiseitig zugänglich) in `Lage.hausgarten`; bei anderen Höhen oder Seitenlängen verschieben
+Seite 3 m, dreiseitig zugänglich, freistehend) in `Lage.hausgarten` (Bauland, geländegleich, Abstandsflächen
+eingehalten, keine Schutzzone, Freistellung noch nicht genutzt); bei anderen Höhen oder Seitenlängen verschieben
 sich Grenzen in Wien (Höhe), Niederösterreich (Höhe 3 m), Salzburg (Seite 4 m), Tirol (Höhe 2,80 m),
 Vorarlberg und Kärnten (Höhe 3,50 m). (2) Die Lesart der Strenge steht in `GartenhausMonoton`; hier wird nur
 nach Verfahren unterschieden.
@@ -137,7 +143,7 @@ theorem grenze_kaernten (f : Nat) :
   by_cases h2500 : f ≤ 2500
   all_goals simp [*]
 
-/-- Burgenland (§ 16 Abs 3 Bgld. BauG): Mitteilung bis 20 m², darüber `none` (nicht modelliert,
+/-- Burgenland (§ 16 Abs 3 Bgld. BauG): Mitteilung bis 20 m², darüber `none` (das Modell weiß es nicht;
     ausgewiesen). -/
 theorem grenze_burgenland (f : Nat) :
     Bauordnung.verfahren .burgenland (haus f) Lage.hausgarten =
@@ -196,7 +202,16 @@ theorem frei_obergrenzen (f : Nat) :
   unfold qm
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> split <;> simp_all <;> (try split) <;> simp_all <;> omega
 
-/-- Die Grenzen hängen für Höhen bis 2,50 m und längste Seiten bis 3 m nicht von diesen Maßen ab: Jedes Gartenhaus
+/-- Steiermark, Vorarlberg, Kärnten und Burgenland liefern für das Häuschen der Sätze bei keiner Grundfläche „frei“. -/
+theorem nie_frei_in_vier_laendern (f : Nat) :
+    Bauordnung.verfahren .steiermark (haus f) Lage.hausgarten ≠ some .frei ∧
+    Bauordnung.verfahren .vorarlberg (haus f) Lage.hausgarten ≠ some .frei ∧
+    Bauordnung.verfahren .kaernten (haus f) Lage.hausgarten ≠ some .frei ∧
+    Bauordnung.verfahren .burgenland (haus f) Lage.hausgarten ≠ some .frei := by
+  rw [grenze_steiermark, grenze_vorarlberg, grenze_kaernten, grenze_burgenland]
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> split <;> simp
+
+/-- Die Grenzen hängen für Höhen bis 2,50 m und längste Seiten bis 3 m nicht von diesen Maßen ab: Jedes dreiseitig zugängliche Gartenhaus
     mit derselben Grundfläche, höchstens 2,50 m Höhe und höchstens 3 m längster Seite hat in jedem Land
     dieselbe Antwort wie `haus f` (die Höhengrenzen der Länder liegen bei 2,50 m bis 3,50 m, die der Seitenlänge
     bei 4 m; ausgewiesen, soweit es die Querschnitte entfalten). -/
@@ -226,6 +241,32 @@ example :
     Bauordnung.verfahren .oberoesterreich (haus 3500) Lage.hausgarten = some .anzeige ∧
     Bauordnung.verfahren .oberoesterreich (haus 3501) Lage.hausgarten = some .bewilligung ∧
     Bauordnung.verfahren .burgenland (haus 2001) Lage.hausgarten = none := by
+  decide
+
+/-- Beispiele an den Grenzen jedes Landes (Grenze und ein Quadratdezimeter darüber). -/
+example :
+    Bauordnung.verfahren .wien (haus 1200) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahren .wien (haus 1201) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .niederoesterreich (haus 1000) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahren .niederoesterreich (haus 1001) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .oberoesterreich (haus 1500) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahren .oberoesterreich (haus 1501) Lage.hausgarten = some .anzeige ∧
+    Bauordnung.verfahren .salzburg (haus 1200) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahren .salzburg (haus 1201) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .tirol (haus 1500) Lage.hausgarten = some .frei ∧
+    Bauordnung.verfahren .tirol (haus 1501) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .vorarlberg (haus 2500) Lage.hausgarten = some .anzeige ∧
+    Bauordnung.verfahren .vorarlberg (haus 2501) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .kaernten (haus 2500) Lage.hausgarten = some .mitteilung ∧
+    Bauordnung.verfahren .kaernten (haus 2501) Lage.hausgarten = some .bewilligung ∧
+    Bauordnung.verfahren .burgenland (haus 2000) Lage.hausgarten = some .mitteilung := by
+  decide
+
+/-- Beispiele für beide Ausgänge von `ueber_40_qm_immer_bewilligung`: vereinfachtes Verfahren in der Steiermark,
+    `none` im Burgenland. -/
+example :
+    Bauordnung.verfahren .steiermark (haus 4100) Lage.hausgarten = some .bewilligungVereinfacht ∧
+    Bauordnung.verfahren .burgenland (haus 4100) Lage.hausgarten = none := by
   decide
 
 /-- Anwendung von `ueber_40_qm_immer_bewilligung` auf 41 m² in Wien: Baubewilligung oder vereinfachtes Verfahren. -/
