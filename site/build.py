@@ -1499,6 +1499,7 @@ FRAGEN_GRUPPE = {
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,
     "Nationalratswahl: Mandatsverteilung": 7, "Strafrecht (StGB)": 6,
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
+    "Jugendschutz in Oberösterreich (Ausgehzeit, Alkohol, Tabak)": 2,  # AustrianLawLean/Fragen/OoeJugendschutzAllaussagen.lean
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "Todeserklaerung": 1,  # AustrianLawLean/Fragen/Todeserklaerung.lean

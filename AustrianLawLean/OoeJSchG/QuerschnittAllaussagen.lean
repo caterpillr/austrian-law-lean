@@ -51,6 +51,8 @@ dieses Modul zitiert keinen neuen Wortlaut.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw`, `mitBeruf_hoechstens`
+
 namespace AustrianLawLean.OoeJSchG
 
 open Grundlagen

@@ -1247,6 +1247,7 @@ import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
+import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
 import AustrianLawLean.Fragen.Paketsteuer
@@ -1783,6 +1784,7 @@ import AustrianLawLean.OoeGVG.Genehmigung
 import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
+import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
 import AustrianLawLean.OoeLBG.Fristen
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeWBFG.Foerderungswerber

@@ -1533,6 +1533,7 @@
 | [`OoeGVG/Genehmigung.lean`](AustrianLawLean/OoeGVG/Genehmigung.lean) | §§ 1, 2, 4, 6, 7 Oö. GVG 1994 | `ergebnis`, `freigebiet_frei`, `untersagung_geht_vor`, `freizeitErgebnis` |
 | [`OoeJagdG/Jagdkarte.lean`](AustrianLawLean/OoeJagdG/Jagdkarte.lean) | §§ 30 bis 33, 35 Oö. Jagdgesetz 2024 | `unter_sechzehn_nie`, `waffenverbot_verweigert_immer`, `sonstige_verurteilung_nur_bei_zweifel`, `strafregister_sperrt_trotz_abs5`, `minderjaehrig_nur_begleitet` |
 | [`OoeJagdG/Wild.lean`](AustrianLawLean/OoeJagdG/Wild.lean) | §§ 42, 63, 64 Oö. Jagdgesetz 2024 | `ganzjaehrig_geschont_kein_ersatz`, `abgelehnte_schutzmassnahme_verliert`, `wechselwild_rueckgriff_nur_bei_fehlenden_vorkehrungen` |
+| [`OoeJSchG/QuerschnittAllaussagen.lean`](AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean) | §§ 5, 8 Oö. JSchG 2001 (Allaussagen) | `erlaubteZeit_unter14_gdw`, `erlaubteZeit_mono`, `stoffVerboten_gdw`, `mitBeruf_hoechstens` |
 | [`OoeLBG/Fristen.lean`](AustrianLawLean/OoeLBG/Fristen.lean) | § 15 Abs 1 OoeLBG (Oberösterreich) | `untergrenze`, `obergrenze_mit_kuehlung`, `kuehlung_verlaengert` |
 | [`OoePolStG/Strafrahmen.lean`](AustrianLawLean/OoePolStG/Strafrahmen.lean) | § 10 Abs 1 bis 3 Oö. PolStG (Oberösterreich) | `veranlassen_einzige_sechs_wochen`, `veranlassen_hoeher`, `veranlassen_14501` |
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |

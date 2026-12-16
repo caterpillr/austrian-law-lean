@@ -34,7 +34,8 @@
       "befristet": "2028-12-31",
       "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
       "dateien": [
-        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean",
+        "AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean"
       ]
     },
     {
@@ -50,7 +51,8 @@
       "befristet": "2028-12-31",
       "notiz": "Befristet bis 31. Dezember 2028 (§ 15 Abs 4 Oö. JSchG 2001).",
       "dateien": [
-        "AustrianLawLean/OoeJSchG/Querschnitt.lean"
+        "AustrianLawLean/OoeJSchG/Querschnitt.lean",
+        "AustrianLawLean/OoeJSchG/QuerschnittAllaussagen.lean"
       ]
     }
   ],
