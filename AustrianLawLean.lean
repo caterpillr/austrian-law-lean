@@ -646,6 +646,7 @@ import AustrianLawLean.AStG.Anwendungsbereich
 import AustrianLawLean.AStG.Beispielfall
 import AustrianLawLean.AStG.Informationspflicht
 import AustrianLawLean.AStG.Verfahren
+import AustrianLawLean.AStG.VerfahrenAllaussagen
 import AustrianLawLean.Fragen.Streitbeilegung
 import AustrianLawLean.Faelle.Timesharing
 import AustrianLawLean.Fragen.Teilzeitnutzung
@@ -2155,6 +2156,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.StreitbeilegungFristen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
