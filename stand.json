@@ -100732,6 +100732,154 @@
         "AustrianLawLean/BPGG/Gesetzeskopf.lean"
       ],
       "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40249142 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "GVBG 1962",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001642",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40030905",
+      "hash": "sha256:fffd2e2b84e65fae088db7181973186cbbff9da7585d83ef8d77eb2986e168db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Befristung.lean"
+      ],
+      "notiz": "Abs 4 Satz 2 bis 4 (Befristung, Probe)"
+    },
+    {
+      "kurz": "GVBG 1962",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001642",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LST40027538",
+      "hash": "sha256:f0285c1729a5adda60e6780d405a143455b85b458ffecb8cc14fa1554f1f3cda",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/StmkGVBG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "GVBG 1962",
+      "land": "Steiermark",
+      "gesetzesnummer": "20001642",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LST40027539",
+      "hash": "sha256:7b6d48490ad8ee0f7381e82d4f2779d13eed690822b3087bcde199bc8fc18aca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Kuendigungsfrist.lean"
+      ],
+      "notiz": "Abs 1 (Tabelle)"
+    },
+    {
+      "kurz": "GVBG 2001",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "10a",
+      "dokumentnummer": "LSB40027299",
+      "hash": "sha256:c91825f32d901dc6014acbf3bc1ecb9ae4fbacd56424ecb32a1dd378f11ad20c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Befristung.lean"
+      ]
+    },
+    {
+      "kurz": "GVBG 2001",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40026929",
+      "hash": "sha256:9b7243063d7f67d28bcc20d039d0b1ce5e8530f3273dde96692bf1bc3fbb856a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Befristung.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "GVBG 2001",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "LSB40031481",
+      "hash": "sha256:83766f080d60ee6bf78717e04327ca1ae6bd5b3c1684a3433674f463c3d69184",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/SbgGVBG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "GVBG 2001",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000153",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "LSB40026972",
+      "hash": "sha256:89cf8a50390a99acab0ca4206f3f6b6863e9766e39e955b1d78fd84d69dc9b1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Kuendigungsfrist.lean"
+      ]
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "land": "Tirol",
+      "gesetzesnummer": "20000488",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051640",
+      "hash": "sha256:6d87d11aed5a48048b40a18241d0076cf80184e7e262f72231799a59a0189b3b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TGVBG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 4 bis 6"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "land": "Tirol",
+      "gesetzesnummer": "20000488",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "LTI40049691",
+      "hash": "sha256:0c47ff84fca184a3d81026152d91f3fe82740b8e9ddf95d0ab389afebe52c359",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/TGVBG/Kuendigung.lean"
+      ],
+      "notiz": "Abs 1"
+    },
+    {
+      "kurz": "G-VBG 2012",
+      "land": "Tirol",
+      "gesetzesnummer": "20000488",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "LTI40032282",
+      "hash": "sha256:d7d7c0937859b10d8d5a866bb548e8a15f5068474977c38cdb027ef1d842ac34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
+      "dateien": [
+        "AustrianLawLean/GVBG/Kuendigungsfrist.lean"
+      ],
+      "notiz": "Abs 1 (Tabelle)"
     }
   ],
   "judikatur": [
