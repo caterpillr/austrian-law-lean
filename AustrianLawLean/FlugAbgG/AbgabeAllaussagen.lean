@@ -12,18 +12,18 @@ Alle Sätze gelten für das **Modell**; was ein Satz über das Gesetz sagt, steh
 
 ## Befunde
 
-* **Je weiter, desto billiger (`betrag_neu_fallend_in_entfernung`):** Seit 1. September 2020 ist der Tarif je Passagier in der Entfernung nicht steigend: 30 Euro unter 350 km,
+* **Mit der Entfernung nie teurer (`betrag_neu_fallend_in_entfernung`):** In der geltenden Fassung (`Fassung.ab2020`; sie gilt nach § 16 Abs 7 nicht für Abflüge, denen ein Rechtsgeschäft vor dem 1. September 2020 zugrunde liegt) ist der Tarif je Passagier in der Entfernung nicht steigend (schwach monoton, eine Stufe bei 350 km): 30 Euro unter 350 km,
   12 Euro ab 350 km (`betrag_neu_gdw`), unabhängig von der Zone. Das folgt aus § 5 Abs 1 und 2 FlugAbgG in der geltenden Fassung (Abs 2 „weniger als 350 km“) und ist eine
   Eigenschaft des Wortlauts, keine Lesart; beide Seiten der Grenze: 349 999 m und 350 000 m (Beispiel unten).
 * **Wann die Neufassung billiger ist (`neu_billiger_gdw`):** Für denselben Flug ist der Tarif seit 1. September 2020 genau dann niedriger als nach der Staffel bis 31. August 2020, wenn
   die Zone die Langstrecke ist und die Entfernung mindestens 350 km beträgt. Annahme: Die Zone der Anlage 1 und 2 ist Eingabe und für die alte Fassung richtig bestimmt.
 * **Welche Fassung gilt (`fassungFuer_frueher_gdw`, `fassungFuer_bis2020_gdw`, `fassungFuer_ab2020_gdw`, `fassungFuer_monoton`):** Die drei Fassungen sind eine vollständige Einteilung nach
-  Abflugdatum und Rechtsgeschäft (§ 16 Abs 7 Satz 3 und 4); mit festem Rechtsgeschäft geht die Fassung mit dem Abflugdatum nie zurück. Ein Rechtsgeschäft ab 1. September 2020 ändert nichts
+  Abflugdatum und Rechtsgeschäft (§ 16 Abs 7 Satz 3 und 4; die Grenze 1. Jänner 2018 stammt aus dem Modell von `fassungFuer`, § 16 Abs 5, der hier nicht zitiert ist); mit festem Rechtsgeschäft geht die Fassung mit dem Abflugdatum nie zurück. Ein Rechtsgeschäft ab 1. September 2020 ändert nichts
   (`rechtsgeschaeft_ab_2020_ohne_wirkung`), eines vor diesem Tag hält die alte Fassung für jeden späteren Abflug am Leben (`altes_rechtsgeschaeft_haelt_alt`; Lesart zum Wortlaut „in Fällen,
   in denen einem Abflug nach dem 31. August 2020 ein Rechtsgeschäft zu Grunde liegt“: das Modell prüft nicht, ob das Rechtsgeschäft zeitlich vor dem Abflug liegt).
 * **Abgabe eines Abflugs (`abgabe_gdw_pflichtig`, `abgabe_nicht_pflichtig_null`, `abgabe_neu_grenzen`):** Für die nicht modellierte Fassung vor 2018 ist das Ergebnis `none`; sonst ist die Abgabe
-  Tarif mal Zahl der nicht befreiten Personen, wenn der Abflug abgabepflichtig ist, und sonst 0. Seit 1. September 2020 liegt sie bei Pflicht zwischen 12 Euro und 30 Euro je zahlendem
-  Passagier. Die Umsatzsteuer ist nach § 5 Abs 3 im Betrag enthalten und nicht gesondert modelliert.
+  Tarif mal Zahl der nicht befreiten Personen, wenn der Abflug abgabepflichtig ist, und sonst 0. In der geltenden Fassung (`.ab2020`) liegt sie bei Pflicht zwischen 12 Euro und 30 Euro je zahlendem
+  Passagier (nicht für Abflüge mit altem Rechtsgeschäft, die nach der Staffel zahlen, auch weniger). Die Umsatzsteuer ist nicht gesondert modelliert (§ 5 Abs 3: Lesart, Annahme (5) in `FlugAbgG.Abgabe`). Das Ergebnis `none` für die Fassung vor 2018 zeigt hier kein Satz, nur ein Beispiel in `FlugAbgG.Abgabe`.
 * **Additivität (`abgabe_append`):** Teilt man die Passagiere eines Abflugs in zwei Listen, ist die Abgabe die Summe der beiden Abgaben (gleicher Tarif, gleicher Abflug).
 
 ## Nicht modelliert
@@ -54,7 +54,7 @@ theorem betrag_neu_zonenfrei (z z' : Zone) (e : Nat) : betrag .ab2020 z e = betr
 /-- Der Tarif der Staffel bis 31. August 2020 hängt nicht von der Entfernung ab (§ 5 Abs 1 alte Fassung nennt nur die Zone). -/
 theorem betrag_alt_entfernungsfrei (z : Zone) (e e' : Nat) : betrag .bis2020 z e = betrag .bis2020 z e' := rfl
 
-/-- Je weiter, desto billiger: Seit 1. September 2020 ist der Tarif je Passagier in der Entfernung nicht steigend. Das ist eine Eigenschaft des Wortlauts („weniger als 350 km“ kostet mehr). -/
+/-- Mit der Entfernung nie teurer (schwach monoton): In der geltenden Fassung `.ab2020` ist der Tarif je Passagier in der Entfernung nicht steigend. Das ist eine Eigenschaft des Wortlauts („weniger als 350 km“ kostet mehr); für Abflüge mit Rechtsgeschäft vor dem 1. September 2020 gilt die Staffel (`fassungFuer`). -/
 theorem betrag_neu_fallend_in_entfernung (z : Zone) (e e' : Nat) (h : e ≤ e') :
     ∀ b b', betrag .ab2020 z e = some b → betrag .ab2020 z e' = some b' → b' ≤ b := by
   intro b b' hb hb'
@@ -72,8 +72,9 @@ theorem neu_billiger_gdw (z : Zone) (e : Nat) :
   unfold betrag at ha hn
   by_cases h : e < kurzstreckeMeter <;> cases z <;> simp [h] at ha hn <;> subst ha <;> subst hn <;> simp [kurzstreckeMeter] at * <;> omega
 
-/-- Beispiele zu `neu_billiger_gdw`: Langstrecke ab 350 km billiger (12 statt 17,50), Langstrecke unter 350 km teurer (30 statt 17,50), Mittelstrecke ab 350 km teurer (12 statt 7,50). -/
-example : betrag .ab2020 .lang 350000 = some 1200 ∧ betrag .bis2020 .lang 350000 = some 1750 ∧
+/-- Beispiele zu `neu_billiger_gdw` (auch die Zonen `.kurz` und `.mittel` an beiden Seiten der Grenze): Kurz und Mittel sind nie billiger; Langstrecke ab 350 km billiger (12 statt 17,50), Langstrecke unter 350 km teurer (30 statt 17,50), Mittelstrecke ab 350 km teurer (12 statt 7,50). -/
+example : betrag .ab2020 .kurz 349999 = some 3000 ∧ betrag .bis2020 .kurz 349999 = some 350 ∧ betrag .ab2020 .kurz 350000 = some 1200 ∧
+    betrag .ab2020 .mittel 349999 = some 3000 ∧ betrag .ab2020 .lang 350000 = some 1200 ∧ betrag .bis2020 .lang 350000 = some 1750 ∧
     betrag .ab2020 .lang 349999 = some 3000 ∧ betrag .ab2020 .mittel 350000 = some 1200 ∧ betrag .bis2020 .mittel 350000 = some 750 := by decide
 
 /-! ## Fassungswechsel (§ 16 Abs 7) -/
@@ -117,7 +118,7 @@ theorem altes_rechtsgeschaeft_haelt_alt (a g : Nat) (ha : 20180101 ≤ a) (hg : 
 
 /-- Beispiele zu den Fassungen: ein Abflug im Jahr 2030 mit Ticket vom 31. August 2020 zahlt noch nach der Staffel, mit Ticket vom 1. September 2020 nach dem geltenden Tarif; mit dem Ticket
 vom 15. August 2020 gilt für den Abflug am 31. August 2020 selbst ebenfalls die alte Fassung. -/
-example : fassungFuer (datum 2030 6 1) (some (datum 2020 8 31)) = .bis2020 ∧ fassungFuer (datum 2030 6 1) (some (datum 2020 9 1)) = .ab2020 ∧
+example : fassungFuer (datum 2020 9 1) (some (datum 2020 8 31)) = .bis2020 ∧ fassungFuer (datum 2030 6 1) (some (datum 2020 8 31)) = .bis2020 ∧ fassungFuer (datum 2030 6 1) (some (datum 2020 9 1)) = .ab2020 ∧
     fassungFuer (datum 2020 8 31) (some (datum 2020 8 15)) = .bis2020 := by decide
 
 /-! ## Abgabe (§ 4) -/
@@ -136,12 +137,12 @@ theorem abgabe_nicht_pflichtig_null (f : Fassung) (z : Zone) (e : Nat) (a : Abfl
   · simp [abgabe, betrag, h]
   · simp [abgabe, betrag, h]
 
-/-- Ist der Abflug abgabepflichtig, ist die Abgabe der Tarif mal die Zahl der nicht befreiten Personen (§ 4: Lage des Zielflugplatzes und Zahl der beförderten Passagiere). -/
+/-- Implikation (kein „genau dann“): Ist der Abflug abgabepflichtig, ist die Abgabe der Tarif mal die Zahl der nicht befreiten Personen (§ 4: Lage des Zielflugplatzes und Zahl der beförderten Passagiere). -/
 theorem abgabe_gdw_pflichtig (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (b : Nat) (hb : betrag f z e = some b) (h : abgabepflichtig a = true) :
     abgabe f z e a ps = some (b * zahlende ps) := by
   simp [abgabe, hb, h, zahlende]
 
-/-- Seit 1. September 2020 liegt die Abgabe eines abgabepflichtigen Abflugs zwischen 12 Euro je zahlendem Passagier und 30 Euro je zahlendem Passagier. -/
+/-- In der geltenden Fassung `.ab2020` liegt die Abgabe eines abgabepflichtigen Abflugs zwischen 12 Euro je zahlendem Passagier und 30 Euro je zahlendem Passagier. -/
 theorem abgabe_neu_grenzen (z : Zone) (e : Nat) (a : Abflug) (ps : List Person) (h : abgabepflichtig a = true) :
     ∃ x, abgabe .ab2020 z e a ps = some x ∧ 1200 * zahlende ps ≤ x ∧ x ≤ 3000 * zahlende ps := by
   by_cases hk : e < kurzstreckeMeter
@@ -164,7 +165,8 @@ theorem abgabe_append (f : Fassung) (z : Zone) (e : Nat) (a : Abflug) (ps qs : L
     · simp [ha]
 
 /-- Beispiele: Das Beispiel `personenBeispiel` hat 88 zahlende Personen (88 mal 12 Euro bei 1 000 km, 88 mal 30 Euro bei 300 km); in zwei Hälften geteilt ergibt die Summe dasselbe. -/
-example : zahlende personenBeispiel = 88 ∧ abgabe .ab2020 .lang 1000000 linienflug (personenBeispiel.take 50) = some 60000 ∧
+example : abgabe .ab2020 .lang 349999 linienflug personenBeispiel = some (3000 * 88) ∧ abgabe .ab2020 .lang 350000 linienflug personenBeispiel = some (1200 * 88) ∧
+    zahlende personenBeispiel = 88 ∧ abgabe .ab2020 .lang 1000000 linienflug (personenBeispiel.take 50) = some 60000 ∧
     abgabe .ab2020 .lang 1000000 linienflug (personenBeispiel.drop 50) = some 45600 ∧
     abgabe .ab2020 .lang 1000000 linienflug (personenBeispiel.take 50 ++ personenBeispiel.drop 50) = some 105600 ∧
     abgabe .ab2020 .lang 300000 linienflug personenBeispiel = some (3000 * 88) := by decide
