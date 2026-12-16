@@ -6,7 +6,7 @@ import AustrianLawLean.EisbBFG.Entschaedigung
 Dieses Modul beweist Aussagen über `EisbBFG.Entschaedigung` für **alle** Eingaben (Cent-Beträge, Laufzeiten, verfehlte Monate),
 wo das Ausgangsmodul die 50-Cent-Rundung, die Schwelle von sechs Monaten und die beiden 4-Euro-Lesarten nur an einzelnen Werten
 prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut und Dokumentnummern von § 4 Abs 1 Z 5, Abs 5
-und § 5 EisbBFG stehen im Kopf von `EisbBFG.Entschaedigung` (geltende Fassung 10. Dezember 2026, `NOR40263470`, `NOR40263471`).
+und § 5 EisbBFG stehen im Kopf von `EisbBFG.Entschaedigung` (geltende Fassung 10. Dezember 2026, `NOR40263470`, `NOR40263471`); die 4-Euro-Grenze steht in § 9 Abs 3 Satz 2 EisbBFG (`NOR40263482`, „Erstattungsbeträge unter vier Euro pro Person können von einer Auszahlung ausgeschlossen werden“).
 
 Alle Sätze gelten für das **Modell**: Die doppelte Ganzzahldivision (Bahnanteil durch Laufzeit, dann durch zehn) und die Bezugsgröße
 der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
@@ -16,19 +16,20 @@ der 4-Euro-Grenze sind dort Lesarten (`BagatellLesart`). Was ein Satz über das 
 * **50-Cent-Rundung (`runde50Cent_abstand`, `runde50Cent_gleich_gdw`, `runde50Cent_null_gdw`):** Die Rundung weicht nie um mehr als 25 Cent
   nach unten und nie um mehr als 24 Cent nach oben vom Ausgangsbetrag ab; beide Schranken werden erreicht (25 Cent ergeben 0, 26 Cent ergeben 50).
   Sie ändert einen Betrag genau dann nicht, wenn er ein Vielfaches von 50 Cent ist, und ergibt genau dann 0, wenn der Betrag höchstens 25 Cent beträgt.
-  Das ist die Wortlautregel „Beträge von 1 bis 25 Cent sowie von 51 bis 75 Cent abgerundet und alle anderen Beträge aufgerundet“, für jeden Betrag.
+  Zusammen mit `runde50Cent_durch_50_teilbar` (Ausgangsmodul) legen diese Schranken das Ergebnis für jeden Betrag fest. Die Fortsetzung der Wortlautbereiche
+  „1 bis 25 Cent sowie 51 bis 75 Cent“ auf höhere Beträge (Rest 1 bis 25 modulo 50 abrunden) ist Lesart des Modells, nicht Wortlaut.
 * **Monatsbetrag (`monatsEntschaedigungCent_monoton`, `monatsEntschaedigungCent_null_gdw`):** Bei gleicher Laufzeit steigt der Betrag je verfehltem Monat
   mit dem Bahnanteil nie ab. Im Modell ist er null, solange der Monatsanteil unter 2,60 Euro liegt (259 Cent null, 260 Cent 50 Cent). Annahme:
-  anwendbare Karte nach § 3 und Laufzeit über null; die doppelte Abrundung ist eine Lesart (das Gesetz sagt „mindestens 10%“ und rundet danach).
-* **Sechs-Monats-Grenze (`unaufgefordert_gdw_ab_sechs_monate`):** Im Modell wird genau dann unaufgefordert ausgezahlt, wenn die Laufzeit
-  mindestens sechs Monate beträgt (§ 4 Abs 5 gegenüber § 5), für jede Karte und beide Einstellungen der Bagatellgrenze.
+  anwendbare Karte nach § 3 und Laufzeit über null (für die Nullgrenze; die Monotonie braucht das nicht); die Lesart ist das Abschneiden von Cent-Bruchteilen (das Gesetz sagt „mindestens 10%“ und rundet danach).
+* **Sechs-Monats-Grenze (`unaufgefordert_gdw_ab_sechs_monate`):** Das Modell wählt die Auszahlungsart „unaufgefordert“ genau ab einer Laufzeit von
+  sechs Monaten (§ 4 Abs 5 gegenüber § 5), für jede Karte und beide Einstellungen der Bagatellgrenze. Für Laufzeit 0 und Karten außerhalb von § 3 hat diese Art keine Rechtsaussage.
 * **Bagatell-Lesarten (`einzelmonat_nie_mehr_als_gesamtbetrag`, `bagatell_null_oder_mindestens_400`):** Die Lesart je Einzelmonat zahlt nie mehr aus als die Lesart
   je Gesamtbetrag der Karte; unter sechs Monaten ist die ausgezahlte Summe mit Bagatellgrenze beider Lesarten null oder mindestens 400 Cent. Welche Lesart das Gesetz
   meint, entscheidet kein Satz (Analogie, Rechtsprechung im RIS nicht gefunden, siehe `EisbBFG.Entschaedigung.BagatellLesart`).
 
 ## Nicht modelliert
 
-Pünktlichkeitsgrad, Jahresfrist und Gutschein-Form (`EisbBFG.Entschaedigung`), die Entschädigung nach Art. 19 VO (EU) 2021/782 und
+Laufzeit 0 oder über 12 Monate, mehrere Karten einer Person („pro Person“) und der Kann-Charakter der Bagatellgrenze (das Unternehmen kann sie anwenden), Pünktlichkeitsgrad, Jahresfrist und Gutschein-Form (`EisbBFG.Entschaedigung`), die Entschädigung nach Art. 19 VO (EU) 2021/782 und
 die Verkehrsart: dieses Modul sagt dazu nichts.
 
 Keine Rechtsauskunft. Siehe README.
@@ -86,7 +87,7 @@ theorem monatsEntschaedigungCent_monoton (z : Zeitkarte) {b : Nat} (h : z.bahnan
 example : monatsEntschaedigungCent ⟨12, 12000, 1, true⟩ ≤ monatsEntschaedigungCent ⟨12, 24000, 1, true⟩ := by decide
 
 /-- §§ 4 Abs 1 Z 5, 5 EisbBFG (Modell, anwendbare Karte mit Laufzeit über null): Der Betrag je verfehltem Monat ist genau dann null, wenn der
-auf den Monat entfallende Bahnanteil unter 260 Cent liegt. Annahme: doppelte Ganzzahlabrundung (Lesart, siehe Kopf). -/
+auf den Monat entfallende Bahnanteil unter 260 Cent liegt. Annahme: Abschneiden von Cent-Bruchteilen (Lesart, siehe Kopf). -/
 theorem monatsEntschaedigungCent_null_gdw (z : Zeitkarte) (hl : 0 < z.laufzeitMonate) (ha : z.anwendbarNachParagraph3 = true) :
     monatsEntschaedigungCent z = 0 ↔ z.bahnanteilCent / z.laufzeitMonate < 260 := by
   unfold monatsEntschaedigungCent
@@ -131,7 +132,7 @@ theorem einzelmonat_nie_mehr_als_gesamtbetrag (z : Zeitkarte) (b : Bool) :
         · simp [hp, Nat.not_lt.mpr hr]
         · simp [hp, hr]
 
-/-- Die Lesarten trennen sich (Fünfmonatskarte, zwei verfehlte Monate zu je 300 Cent): 0 gegen 600 Cent; die Schranke ist also scharf. -/
+/-- Die Lesarten trennen sich (Fünfmonatskarte, zwei verfehlte Monate zu je 300 Cent): 0 gegen 600 Cent; die Ungleichung ist also im Allgemeinen strikt. -/
 example : (zeitkartenEntschaedigungNach .jeEinzelmonat ⟨5, 15000, 2, true⟩ true).2 <
     (zeitkartenEntschaedigungNach .gesamtbetragProKarte ⟨5, 15000, 2, true⟩ true).2 := by decide
 
