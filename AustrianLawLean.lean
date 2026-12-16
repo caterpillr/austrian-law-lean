@@ -621,6 +621,7 @@ import AustrianLawLean.Faelle.Autokauf
 import AustrianLawLean.Fragen.AutoAbgaben
 import AustrianLawLean.NoVAG.Abgabe
 import AustrianLawLean.NoVAG.Tarif
+import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.VersStG.Motorbezogen
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.Faelle.DaheimOderHeim

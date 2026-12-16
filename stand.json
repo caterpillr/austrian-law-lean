@@ -19332,7 +19332,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/NoVAG/Tarif.lean"
+        "AustrianLawLean/NoVAG/Tarif.lean",
+        "AustrianLawLean/NoVAG/TarifAllaussagen.lean"
       ],
       "notiz": "nur Abs 1 Z 1 und 3 zitiert"
     },
@@ -19390,9 +19391,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/NoVAG/Tarif.lean",
+        "AustrianLawLean/Faelle/Autokauf.lean",
         "AustrianLawLean/NoVAG/Abgabe.lean",
-        "AustrianLawLean/Faelle/Autokauf.lean"
+        "AustrianLawLean/NoVAG/Tarif.lean",
+        "AustrianLawLean/NoVAG/TarifAllaussagen.lean"
       ],
       "notiz": "Abs 1, 2, 4, 6, 7 und 9 zitiert"
     },
