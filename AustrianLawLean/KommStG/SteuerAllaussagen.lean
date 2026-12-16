@@ -31,8 +31,9 @@ Rechenform.
   `steuer_ab_grenze_abgerundet` nicht.
 * **Abzug von der Bemessungsgrundlage:** „von ihr“ in Satz 2 bezieht sich nach dem Satzbau auf die
   Bemessungsgrundlage aus Satz 1; die Steuer ist 3 % der geminderten Bemessungsgrundlage. Die
-  Gegenprobe, der Abzug von 1 095 Euro von der Steuer, ergäbe bei 1 100 Euro Bemessungsgrundlage
-  einen negativen Betrag (`abzug_von_der_steuer_waere_negativ`).
+  Gegenprobe: Ein Abzug von 1 095 Euro von der Steuer ergäbe bei 1 100 Euro Bemessungsgrundlage
+  ohne Untergrenze null einen negativen Betrag (`abzug_von_der_steuer_waere_negativ`); das spricht
+  gegen diese Lesart, schließt sie aber nicht aus (ein Abzug bis null wäre denkbar).
 * **Je Unternehmen:** Die Freigrenze gilt je Unternehmen („bei einem Unternehmen“); Eingabe ist die
   Bemessungsgrundlage eines Unternehmens im Kalendermonat. Ob mehrere Unternehmen derselben Person
   steuerlich getrennt zu behandeln sind, ist nicht modelliert (insbesondere kein § 22 BAO).
@@ -46,7 +47,7 @@ Rechenform.
   Bemessungsgrundlage, deren Steuer zwischen 10,95 und 43,80 Euro liegt. Für jeden Cent mehr Lohn
   steigt die Steuer um höchstens einen Cent, außer von 1 460,00 auf 1 460,01 Euro (32,85 Euro mehr).
 * **Oberhalb der Freigrenze ist es genau 3 % abgerundet (`steuer_ab_grenze_abgerundet`).**
-* **Aufteilen auf mehrere Unternehmen senkt die Steuer, erhöht sie nie (`aufteilung`):** Die Summe der
+* **Aufteilen auf mehrere Unternehmen kann die Steuer senken, erhöht sie nie (`aufteilung`):** Die Summe der
   Steuern zweier Unternehmen ist höchstens die Steuer auf die zusammengerechneten Löhne; im Beispiel
   `aufteilung_beispiel` 21,90 Euro gegen 87,60 Euro. Ob eine solche Aufteilung anzuerkennen ist,
   entscheidet dieses Modul nicht.
@@ -92,8 +93,9 @@ theorem steuer_ab_grenze_abgerundet (b : Nat) (h : 146000 < b) :
 
 example : steuer 333334 = 10000 ∧ steuer 333333 = 9999 := by decide
 
-/-- Die Lesart ‚Abzug von der Steuer statt von der Bemessungsgrundlage‘ scheidet aus: Bei einer
-    Bemessungsgrundlage von 1 100 Euro wäre 3 % (33 Euro) kleiner als der Abzug von 1 095 Euro. -/
+/-- Gegen die Lesart ‚Abzug von der Steuer statt von der Bemessungsgrundlage‘ spricht: Bei einer
+    Bemessungsgrundlage von 1 100 Euro wäre 3 % (33 Euro) kleiner als der Abzug von 1 095 Euro,
+    ohne Untergrenze null also negativ. Ausgeschlossen ist sie damit nicht. -/
 theorem abzug_von_der_steuer_waere_negativ : 110000 * 3 / 100 < 109500 := by decide
 
 /-- Aufteilen auf zwei Unternehmen kann die Steuer nur senken: Die Summe der Einzelsteuern ist
@@ -107,8 +109,8 @@ theorem aufteilung (a b : Nat) : steuer a + steuer b ≤ steuer (a + b) := by
 theorem aufteilung_beispiel : steuer 146000 + steuer 146000 = 2190 ∧ steuer 292000 = 8760 := by
   decide
 
-/-- Wer kein Dienstnehmer ist, erhöht die Bemessungsgrundlage nicht: `bemessung` ist nie größer als
-    der Lohn (§ 5 Abs 1 Satz 1, § 2 lit a). -/
+/-- Die Bemessungsgrundlage ist nie größer als der Lohn (§ 5 Abs 1 Satz 1, § 2 lit a); ausgewiesen
+    als Hilfssatz, der nur `bemessung` entfaltet. -/
 theorem bemessung_le (p : Person) (lohn : Nat) : bemessung p lohn ≤ lohn := by
   unfold bemessung; split <;> omega
 

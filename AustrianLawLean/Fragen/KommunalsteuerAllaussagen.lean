@@ -19,21 +19,20 @@ theorem frage_steuerfrei :
     (∀ b : Nat, b ≤ 109500 → steuer b = 0) ∧ steuer 109533 = 0 ∧ steuer 109534 = 1 :=
   ⟨bis_1095_steuerfrei, by decide⟩
 
-/-- **Frage:** Kann es sein, dass meine Kommunalsteuer bei 1 460 Euro Löhnen im Monat 10,95 Euro und
-bei 1 460,01 Euro schon 43,80 Euro beträgt, und gibt es Löhne dazwischen, bei denen ich 20 Euro zahle?
-**Antwort:** Ja zum Sprung, Nein zu 20 Euro: Im Modell liegt die Steuer für jede Bemessungsgrundlage
-höchstens bei 10,95 Euro oder mindestens bei 43,80 Euro; dazwischen liegt kein Wert. -/
+/-- **Frage:** Springt meine Kommunalsteuer bei 1 460,01 Euro Löhnen im Monat auf 43,80 Euro, obwohl sie
+bei 1 460 Euro 10,95 Euro beträgt?
+**Antwort:** Ja. Im Modell liegt die Steuer außerdem für jede Bemessungsgrundlage höchstens bei 10,95 Euro oder
+mindestens bei 43,80 Euro; ein Wert dazwischen kommt nicht vor. -/
 theorem frage_sprung :
     steuer 146000 = 1095 ∧ steuer 146001 = 4380 ∧
     ∀ b : Nat, steuer b ≤ 1095 ∨ 4380 ≤ steuer b :=
   ⟨by decide, by decide, steuer_luecke⟩
 
-/-- **Frage:** Zwei Unternehmen mit je 1 460 Euro Löhnen im Monat zahlen zusammen weniger
-Kommunalsteuer, als wenn dieselben Löhne in einem Unternehmen anfielen. Gilt das immer?
-**Antwort:** Im Modell ja für jede Aufteilung der Bemessungsgrundlage auf zwei Unternehmen: Die Summe
-der beiden Steuern ist nie höher als die Steuer auf die zusammengerechnete Bemessungsgrundlage
-(Beispiel 21,90 Euro gegen 87,60 Euro). Ob eine solche Aufteilung steuerlich anzuerkennen ist, sagt
-das Modell nicht. -/
+/-- **Frage:** Kann ich die Kommunalsteuer erhöhen, indem ich die Löhne auf zwei Unternehmen aufteile?
+**Antwort:** Nein. Im Modell ist die Summe der beiden Steuern für jede Aufteilung höchstens so hoch wie die
+Steuer auf die zusammengerechnete Bemessungsgrundlage; bei zweimal 1 460 Euro ist sie mit 21,90 Euro gegen
+87,60 Euro deutlich niedriger, in manchen Fällen gleich hoch. Ob eine Aufteilung steuerlich anzuerkennen ist,
+sagt das Modell nicht. -/
 theorem frage_aufteilung :
     (∀ a b : Nat, steuer a + steuer b ≤ steuer (a + b)) ∧
     steuer 146000 + steuer 146000 = 2190 ∧ steuer 292000 = 8760 :=
