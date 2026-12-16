@@ -17,7 +17,7 @@ Tiroler Teilhabegesetz gewährt werden. […]“
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht und beim VwGH zu § 10 steht aus.
+Abgefragt am 16.12.2026 (Reader, Suchworte „Kinderbildungs- und Kinderbetreuungsgesetz“, LVwG und VwGH): kein Rechtssatz zu § 10 gefunden. Eine Entscheidung wegen überschrittener Kinderhöchstzahl (LVwG Tirol, Geschäftszahl LVwG-2024/32/2621-3, 09.12.2024) liegt als Entscheidungstext vor; ihr Spruch ist nicht ausgewertet, sie ist keine Quelle für den Wortlaut.
 
 ## Lesart
 

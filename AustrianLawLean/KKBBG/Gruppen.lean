@@ -17,17 +17,14 @@ mitgerechnet, die Grenze von höchstens neun schulpflichtigen Kindern in lit d i
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht Kärnten steht aus.
+Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten zu „Kinderbildungs Kinderbetreuung“ ohne Treffer; VwGH zu allen drei Ländern ohne Treffer zu K-KBBG § 10 (Suchworte, nicht nach Norm). Keine Rechtssätze zu § 10. Die Suche nach Norm je Paragraph steht aus.
 
 ## Geltungsdauer
 
-Nach der RIS-Paragrafanzeige (Dokumentnummer LKT40020077) gilt die abgerufene Fassung von § 10 mit den Daten 01.01.2025
-und 31.12.2026. Diese Daten stehen nicht im Gesetzestext. Eine Außerkrafttretensnorm, die § 10 Abs 2 lit a Z 2 bis 5
-erfasst, ist im Textbestand nicht belegt; die Nachfolgefassung ist beim Reader angefragt. Gültig ist die Staffel
-nur bis zum 31. Dezember 2026. Was ab dem 1. Jänner 2027 gilt, ist **nicht geprüft**:
-Die Staffel 2027/28 bis 2030/31 im Modell stammt aus dieser auslaufenden Fassung und kann durch eine Nachfolgefassung
-ersetzt sein. Die Nachfolgefassung ist offen (RIS-Abfrage ausstehend, siehe Übergabe). Die Sätze über 2027 und
-später sind deshalb nur Aussagen über diese Fassung.
+Zwei Fassungen von § 10: die Dokumentnummer LKT40020077 gilt von 01.01.2025 bis 31.12.2026 (Eintrag in stand.json);
+die Nachfolgefassung ab 01.01.2027 (eigene Dokumentnummer, noch ohne Eintrag, RIS-Abruf des Readers am 16.12.2026) hat in
+Abs 2 lit a, c und d denselben Wortlaut der Staffel (24, 23, 22, 21, 20; lit c mit dem Stichtag „zu Beginn des
+Kindergartenjahres“). Die übrigen Absätze sind nicht verglichen; das Modell stützt sich nur auf Abs 2.
 
 ## Lesart
 
@@ -41,8 +38,7 @@ später sind deshalb nur Aussagen über diese Fassung.
 ## Befunde
 
 * **Die Obergrenze sinkt von Kindergartenjahr zu Kindergartenjahr nicht steigend (`kindergarten_staffel_fallend`); die
-  Tabelle gibt von 2026/27 (24) bis 2030/31 (20) je Jahr eine Stufe weniger, das ist für die Fassung bis 31. Dezember
-  2026 aus der Tabelle abgelesen, nicht als Satz bewiesen.
+  Tabelle gibt von 2026/27 (24) bis 2030/31 (20) je Jahr eine Stufe weniger, das ist für beide Fassungen (bis 2026 und ab 2027) aus der Tabelle abgelesen, nicht als Satz bewiesen.
 * **Dieselbe Gruppe ist in zwei Jahren verschieden zulässig.** Eine Gruppe mit 22 Kindern ist im Kindergartenjahr 2028/29
   zulässig, im Kindergartenjahr 2029/30 nicht mehr (`zweiundzwanzig_nur_bis_2028`).
 * **Kleinkinder sind gesondert begrenzt.** In einer alterserweiterten Gruppe nach lit c dürfen höchstens sieben Kinder sein, die zu Beginn des Kindergartenjahres das dritte Lebensjahr noch nicht vollendet haben; das ist eine zweite Grenze neben der Gesamtzahl 20 (`kleinkind_grenzen`).

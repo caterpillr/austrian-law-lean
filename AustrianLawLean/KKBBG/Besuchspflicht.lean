@@ -25,7 +25,7 @@ für insgesamt 20 Stunden zu besuchen.“
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht Kärnten steht aus.
+Abgefragt am 16.12.2026 (Reader): Landesverwaltungsgericht Kärnten und VwGH zu K-KBBG mit Suchworten ohne Treffer. Keine Rechtssätze zu §§ 21, 23. Die Suche nach Norm je Paragraph steht aus.
 
 ## Lesart
 

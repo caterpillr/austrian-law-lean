@@ -55,7 +55,7 @@ open AustrianLawLean.KKBBG.Gruppen in
 /-- **Frage:** Darf in Kärnten eine allgemeine Kindergartengruppe im Kindergartenjahr 2029/30 mit 22 Kindern geführt
     werden?
     **Antwort:** Nein, nach § 10 Abs 2 lit a Z 4 in der Fassung bis 31. Dezember 2026 ist die Obergrenze für 2029/30 21;
-    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Nach der Grundregel ist das Nein; eine Erhöhung um höchstens zwei Kinder auf Antrag (Abs 4) ist nicht modelliert und könnte 22 Kinder zulassen. Die Staffel gilt nur für diese Fassung (siehe Kopf des
+    im Kindergartenjahr 2028/29 wären 22 Kinder noch zulässig. Nach der Grundregel ist das Nein; eine Erhöhung um höchstens zwei Kinder auf Antrag (Abs 4) ist nicht modelliert und könnte 22 Kinder zulassen. Die Staffel steht in beiden Fassungen (LKT40020077 bis 31. Dezember 2026, Nachfolgefassung ab 1. Januar 2027) (siehe Kopf des
     Moduls `KKBBG/Gruppen`). -/
 theorem frage_kaernten_kindergarten_22_2029 : zulaessig 2029 .allgemeinerKindergarten 22 = false := by
   decide

@@ -29,7 +29,7 @@ beginnt jeweils am zweiten Montag im September und dauert bis zum Beginn des nä
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht Vorarlberg steht aus.
+Abgefragt am 16.12.2026 (Reader, Landesverwaltungsgericht Vorarlberg und VwGH, Suchworte zum Gesetz): keine Treffer. Keine Rechtssätze zu §§ 26, 27.
 
 ## Lesart
 

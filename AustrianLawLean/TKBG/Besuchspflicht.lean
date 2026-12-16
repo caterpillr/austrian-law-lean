@@ -20,7 +20,7 @@ viertes Lebensjahr vollendet haben, im Ausmaß der Besuchspflicht (§ 26 Abs. 2)
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht Tirol und beim VwGH steht aus.
+Abgefragt am 16.12.2026 (Reader): kein Rechtssatz zu §§ 26, 40 gefunden. Entscheidungstext LVwG Tirol, LVwG-2022/27/2234-1, 05.09.2022: sinngemäß sieht der Gesetzgeber keine Abmeldung von der Besuchspflicht während eines laufenden Kindergartenjahres vor (Entscheidungstext, kein Wortlautzitat). Das ist eine Auslegung (kein Rechtssatz); das Modell bildet die Abmeldung nicht ab.
 
 ## Lesart
 
