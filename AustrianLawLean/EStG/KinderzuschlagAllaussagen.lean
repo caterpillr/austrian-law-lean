@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.Kinderzuschlag
 Dieses Modul beweist Aussagen über `EStG.Kinderzuschlag` für **alle** Eingaben (Jahre, Monate, Beträge, Geburtsdaten, Einkünfte), wo das Ausgangsmodul
 einzelne Werte mit `decide` prüft. Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern und Fassungsdatum
 (geltende Fassung 15. Dezember 2026, § 104 `NOR40274904`, § 105 `NOR40018905`, § 106 `NOR40115101`) stehen im Kopf von `EStG.Kinderzuschlag`.
-Neue Zitate enthält dieses Modul nicht.
+Neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell** (Beträge, Grenzbeträge und Rundung auf zehn Cent sind dort aus den Fußnoten und dem Wortlaut des Abs 4 gebildet, siehe
 `EStG.Kinderzuschlag.valorisiere`), nicht unmittelbar für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
@@ -18,16 +18,16 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
 
 ## Befunde
 
-* **Das Bescheidjahr ist je Anspruchszeitraum konstant und springt nur im Juli (`bescheidjahr_anspruchszeitraum`, `bescheidjahr_sprung_im_juli`, `bescheidjahr_mono`):**
-  Für jedes Jahr `j` zählt von Juli `j` bis Juni `j + 1` der Bescheid des Jahres `j - 1`; der Wert wächst mit der Zeit nie rückwärts.
-* **Beträge und Grenzbeträge sind für dieselben Monate modelliert, aber nicht umgekehrt (`betrag_hat_grenzbetrag`, `betrag_ohne_grenzbetrag_gegenbeispiel`):** Zu jedem Monat mit einem Kinderzuschlagsbetrag
-  gibt es im Modell einen Grenzbetrag; ab Jänner 2028 gibt es für das Bescheidjahr 2026 noch einen Grenzbetrag, aber keinen Betrag mehr.
-* **Der Betrag steigt nie, hat nur drei Werte und ändert sich innerhalb eines Anspruchszeitraums (`betrag_mono`, `betrag_nur_drei_werte`, `betrag_wechselt_im_anspruchszeitraum`):**
+* **Das Bescheidjahr ist je Anspruchszeitraum konstant, springt im Juli um eins und fällt nie (`bescheidjahr_anspruchszeitraum`, `bescheidjahr_sprung_im_juli`, `bescheidjahr_mono`):**
+  Für jedes Jahr `j` zählt in jedem Monat von Juli `j` bis Juni `j + 1` der Bescheid des Jahres `j - 1`; der Wert fällt mit der Zeit nie. Die Sätze folgen aus der Definition (ausgewiesen).
+* **Zu jedem Monat mit Betrag gibt es einen Grenzbetrag, die Umkehrung gilt nicht (`betrag_hat_grenzbetrag`, `betrag_ohne_grenzbetrag_gegenbeispiel`):** Zu jedem gültigen Monat mit einem Kinderzuschlagsbetrag
+  gibt es im Modell einen Grenzbetrag; von Jänner bis Juni 2028 gibt es für das Bescheidjahr 2026 noch einen Grenzbetrag, aber keinen Betrag mehr.
+* **Der Betrag sinkt nie, hat nur drei Werte und ändert sich innerhalb eines Anspruchszeitraums (`betrag_mono`, `betrag_nur_drei_werte`, `betrag_wechselt_im_anspruchszeitraum`):**
   Zwischen Dezember 2025 und Jänner 2026 gilt dasselbe Bescheidjahr, der Betrag wechselt aber von 60 auf 61,60 Euro (nach Abs 4 Satz 1 wird der Kinderzuschlag erstmals ab Jänner 2026 vervielfacht,
   der Grenzbetrag erst für Bescheide des Jahres 2025). Alle Beträge und Grenzbeträge des Modells sind durch zehn Cent teilbar (`betrag_durch_zehn`, `grenzbetrag_durch_zehn`);
   die Grenzbeträge wachsen mit dem Bescheidjahr streng (`grenzbetrag_streng_steigend`).
 * **Rundung auf zehn Cent (`valorisiere_nah`):** Das Ergebnis liegt in der Nähe des exakten Werts `betrag * zaehler / nenner`: Der exakte Wert liegt im halboffenen Intervall `[Ergebnis - 5 Cent, Ergebnis + 5 Cent)`.
-  Annahme (Lesart des Ausgangsmoduls): „kaufmännisch auf eine Dezimalstelle“ in Euro heißt auf zehn Cent, halbe Zehntel auf. Die Rundung ist in Betrag und Faktor monoton (`valorisiere_mono_betrag`,
+  Annahme (Lesart des Ausgangsmoduls): die Rundung „auf eine Dezimalstelle“ (§ 104 Abs 4 Satz 2, Wortlaut im Kopf von `EStG.Kinderzuschlag`) in Euro heißt auf zehn Cent, halbe Zehntel auf. Die Rundung ist in Betrag und Faktor monoton (`valorisiere_mono_betrag`,
   `valorisiere_mono_faktor`), senkt bei einem Faktor von mindestens 1 einen durch zehn Cent teilbaren Betrag nie (`valorisiere_nie_niedriger`) und lässt ihn beim Faktor 1 unverändert (`valorisiere_faktor_eins`).
 * **Nachzahlung (`nachzahlung_hoechstens_zwoelf`, `nachzahlung_mono`, `nachzahlung_ab_zwoelf`):** Nie mehr als zwölf Monatsbeträge, mit den Monaten nicht fallend, ab zwölf Monaten gleich.
 * **18. Geburtstag (`vorAchtz_nein_ab_geburtsmonat`, `vorAchtz_nein_bleibt`, `vorAchtz_ja_gdw`, `vorAchtz_offen_nur`, `vorAchtz_offen_hoechstens_ein_monat`):**
@@ -35,9 +35,8 @@ Eigenschaften des Modells, keine Rechtsprechungssätze.
   Offen ist es höchstens in einem einzigen Monat, dem Vormonat bei einem Geburtstag am Monatsersten (Lesart zur Vollendung des Lebensjahres, siehe `EStG.Kinderzuschlag.vorAchtzehntemGeburtstagsmonat`).
 * **Der Anspruch eines Monats, vollständig beschrieben (`kinderzuschlag_zu_gdw`, `kinderzuschlag_offen_gdw`, `kinderzuschlag_offen_nur_monatserster`):** `zu c` genau dann, wenn alle sieben Bedingungen des Modells erfüllt sind
   (Betrag vorhanden und gleich `c`, Grenzbetrag eingehalten, Kinderabsetzbetrag gewährt, Einkünfte nach § 2 Abs 3 Z 1 bis 4, Z 1, Z 3 und `ja` beim 18. Geburtstag). `lesartOffen` nur, wenn alles
-  andere schon feststeht und nur die Lesart zum Monatsersten fehlt: Innerhalb der Wertung schlägt Feststehendes Offenes. Mehr Einkünfte können den Anspruch nur beenden, nie begründen (`kinderzuschlag_mono_einkuenfte`).
-* **Grenze des Modells (`betragOffen_vor_nein`):** Für einen Monat ohne Betrag (etwa Jänner 2028) antwortet `kinderzuschlag` mit `betragOffen`, auch wenn schon feststeht, dass kein Kinderabsetzbetrag gewährt wird
-  und der Zuschlag deshalb nicht zusteht. Für die praktische Antwort „steht nicht zu“ wäre `stehtNichtZu` ehrlicher (AGENTS.md 3.2, „Feststehend schlägt offen“). Das Modul ändert die Definition nicht; der Satz hält den Unterschied fest.
+  andere schon feststeht und nur die Lesart zum Monatsersten fehlt: Innerhalb der Wertung schlägt Feststehendes Offenes. Bei sonst unveränderten Verhältnissen können mehr Gesamtbetrag der Einkünfte den Anspruch nur beenden, nie begründen (`kinderzuschlag_mono_einkuenfte`; nur für diesen Posten bewiesen, nicht für sonstige Bezüge und völkerrechtlich steuerfreie Einkünfte).
+* **Grenze des Modells (`betragOffen_vor_nein`):** Für einen Monat ohne Betrag (etwa Jänner 2028) antwortet `kinderzuschlag` mit `betragOffen`, auch wenn schon aus anderen Gründen feststeht, dass der Zuschlag nicht zusteht (der Satz zeigt es am fehlenden Kinderabsetzbetrag; dasselbe gilt für jeden anderen feststehenden Ausschluss, etwa das Alter ab 18). Für die praktische Antwort „steht nicht zu“ wäre `stehtNichtZu` ehrlicher (AGENTS.md 3.2, „Feststehend schlägt offen“). Das Modul ändert die Definition nicht; der Satz hält den Unterschied fest.
 
 ## Nicht modelliert
 
@@ -56,10 +55,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 
 /-! ## Bescheidjahr -/
-/-- **Satz (Bescheidjahr je Anspruchszeitraum, für jedes Jahr):** Von Juli `j` bis Dezember `j` und von Jänner bis Juni `j + 1` ist das Bescheidjahr `j - 1`. -/
-theorem bescheidjahr_anspruchszeitraum (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 6) :
-    bescheidjahr j 7 = j - 1 ∧ bescheidjahr j 12 = j - 1 ∧ bescheidjahr (j + 1) m = j - 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> unfold bescheidjahr <;> split <;> omega
+/-- **Satz (Bescheidjahr je Anspruchszeitraum, für jedes Jahr und jeden Monat; ausgewiesen: folgt aus der Definition):** Von Juli bis Dezember `j` und von Jänner bis Juni `j + 1` ist das Bescheidjahr `j - 1`. -/
+theorem bescheidjahr_anspruchszeitraum (j m : Nat) :
+    (7 ≤ m → m ≤ 12 → bescheidjahr j m = j - 1) ∧ (1 ≤ m → m ≤ 6 → bescheidjahr (j + 1) m = j - 1) := by
+  unfold bescheidjahr
+  constructor <;> intro h1 h2 <;> split <;> omega
 
 /-- Beispiel: Juli 2027 bis Juni 2028 gehört zum Bescheid 2026. -/
 example : bescheidjahr 2027 7 = 2026 ∧ bescheidjahr 2027 12 = 2026 ∧ bescheidjahr 2028 6 = 2026 := by decide
@@ -71,7 +71,7 @@ theorem bescheidjahr_sprung_im_juli (j : Nat) (hj : 2 ≤ j) : bescheidjahr j 7 
 /-- Beispiel: Juni 2026 Bescheid 2024, Juli 2026 Bescheid 2025. -/
 example : bescheidjahr 2026 6 = 2024 ∧ bescheidjahr 2026 7 = 2025 := by decide
 
-/-- **Satz (Bescheidjahr wächst mit der Zeit):** Für gültige Monate (1 bis 12) ist das Bescheidjahr eines späteren Monats nie kleiner als das eines früheren. -/
+/-- **Satz (Bescheidjahr fällt nie; ausgewiesen):** Für gültige Monate (1 bis 12) ist das Bescheidjahr eines späteren Monats nie kleiner als das eines früheren. -/
 theorem bescheidjahr_mono (j m j' m' : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) (h1' : 1 ≤ m') (h2' : m' ≤ 12)
     (h : monatsnummer j m ≤ monatsnummer j' m') : bescheidjahr j m ≤ bescheidjahr j' m' := by
   unfold monatsnummer at h; unfold bescheidjahr; split <;> split <;> omega
@@ -82,7 +82,7 @@ example : bescheidjahr 2025 12 ≤ bescheidjahr 2026 7 :=
 
 /-! ## Beträge und Grenzbeträge -/
 
-/-- **Satz (Grenzbetrag wächst streng):** Für zwei Bescheidjahre, für die das Modell einen Grenzbetrag kennt, ist der des späteren Jahres höher (Cent). -/
+/-- **Satz (Grenzbetrag wächst streng; ausgewiesen: folgt aus der Tabelle):** Für zwei Bescheidjahre, für die das Modell einen Grenzbetrag kennt, ist der des späteren Jahres höher (Cent). -/
 theorem grenzbetrag_streng_steigend (a b x y : Nat) (hab : a < b)
     (hx : grenzbetrag a = some x) (hy : grenzbetrag b = some y) : x < y := by
   unfold grenzbetrag at hx hy
@@ -100,7 +100,7 @@ theorem grenzbetrag_isSome_gdw (y : Nat) : (grenzbetrag y).isSome = true ↔ 202
 example : (grenzbetrag 2023).isSome = false ∧ (grenzbetrag 2024).isSome = true ∧ (grenzbetrag 2026).isSome = true ∧
     (grenzbetrag 2027).isSome = false := by decide
 
-/-- **Satz (Monate mit Betrag):** Das Modell kennt einen Kinderzuschlagsbetrag genau von Juli 2025 bis Dezember 2027 (ausgewiesen: folgt aus der Tabelle). -/
+/-- **Satz (Monate mit Betrag):** Das Modell kennt einen Kinderzuschlagsbetrag genau von Juli 2025 bis Dezember 2027, für jede Monatszahl `m` (auch ungültige; ausgewiesen: folgt aus der Tabelle). -/
 theorem betrag_isSome_gdw (j m : Nat) :
     (kinderzuschlagBetrag j m).isSome = true ↔ (2025 ≤ j ∧ j ≤ 2027 ∧ (j = 2025 → 7 ≤ m)) := by
   unfold kinderzuschlagBetrag
@@ -124,11 +124,11 @@ theorem betrag_hat_grenzbetrag (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12)
 example : (grenzbetrag (bescheidjahr 2025 7)).isSome = true :=
   betrag_hat_grenzbetrag 2025 7 (by decide) (by decide) (by decide)
 
-/-- **Satz (Gegenbeispiel zur Umkehrung):** Die Umkehrung gilt nicht: Für Jänner 2028 (Bescheidjahr 2026) gibt es einen Grenzbetrag, aber keinen Betrag. -/
+/-- **Satz (Gegenbeispiel zur Umkehrung; Tabellenwerte, ausgewiesen):** Die Umkehrung gilt nicht: Für Jänner 2028 (Bescheidjahr 2026) gibt es einen Grenzbetrag, aber keinen Betrag. -/
 theorem betrag_ohne_grenzbetrag_gegenbeispiel :
     kinderzuschlagBetrag 2028 1 = none ∧ (grenzbetrag (bescheidjahr 2028 1)).isSome = true := by decide
 
-/-- **Satz (Betrag steigt nie):** Für zwei gültige Monate mit Betrag ist der Betrag des späteren nie kleiner als der des früheren (Cent). -/
+/-- **Satz (ausgewiesen: folgt aus der Tabelle; Betrag sinkt nie, im Modell wächst er von 60 über 61,60 auf 63,70 Euro):** Für zwei gültige Monate mit Betrag ist der Betrag des späteren nie kleiner als der des früheren (Cent). -/
 theorem betrag_mono (j m j' m' x y : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) (h1' : 1 ≤ m') (h2' : m' ≤ 12)
     (h : monatsnummer j m ≤ monatsnummer j' m')
     (hx : kinderzuschlagBetrag j m = some x) (hy : kinderzuschlagBetrag j' m' = some y) : x ≤ y := by
@@ -141,7 +141,7 @@ theorem betrag_mono (j m j' m' x y : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) (h1' : 
 /-- Beispiel: Juli 2025 (60 Euro) bis Dezember 2027 (63,70 Euro). -/
 example : 6000 ≤ 6370 := betrag_mono 2025 7 2027 12 _ _ (by decide) (by decide) (by decide) (by decide) (by decide) rfl rfl
 
-/-- **Satz (Betrag wechselt im Anspruchszeitraum):** Dezember 2025 und Jänner 2026 haben dasselbe Bescheidjahr, aber verschiedene Beträge (60 und 61,60 Euro): Der Betrag ändert sich auch innerhalb eines Anspruchszeitraums, der Grenzbetrag nicht. -/
+/-- **Satz (Betrag wechselt im Anspruchszeitraum; Tabellenwerte, ausgewiesen):** Dezember 2025 und Jänner 2026 haben dasselbe Bescheidjahr, aber verschiedene Beträge (60 und 61,60 Euro): Der Betrag ändert sich auch innerhalb eines Anspruchszeitraums, der Grenzbetrag nicht. -/
 theorem betrag_wechselt_im_anspruchszeitraum :
     bescheidjahr 2025 12 = bescheidjahr 2026 1 ∧ kinderzuschlagBetrag 2025 12 = some 6000 ∧
     kinderzuschlagBetrag 2026 1 = some 6160 := by decide
@@ -258,7 +258,7 @@ example : valorisiere 6160 1000 1000 = 6160 := valorisiere_faktor_eins 6160 1000
 
 /-! ## Nachzahlung (§ 104 Abs 3 Satz 2) -/
 
-/-- **Satz (höchstens zwölf Monatsbeträge):** Die Nachzahlung übersteigt für jeden Monatsbetrag und jede Zahl unberücksichtigter Monate nie zwölf Monatsbeträge. -/
+/-- **Satz (höchstens zwölf Monatsbeträge; ausgewiesen):** Die Nachzahlung übersteigt für jeden Monatsbetrag und jede Zahl unberücksichtigter Monate nie zwölf Monatsbeträge. -/
 theorem nachzahlung_hoechstens_zwoelf (b m : Nat) : nachzahlung b m ≤ 12 * b := by
   unfold nachzahlung
   have := Nat.mul_le_mul_left b (show min m 12 ≤ 12 by omega)
@@ -267,7 +267,7 @@ theorem nachzahlung_hoechstens_zwoelf (b m : Nat) : nachzahlung b m ≤ 12 * b :
 /-- Beispiel: 100 unberücksichtigte Monate zu 61,60 Euro: höchstens 739,20 Euro. -/
 example : nachzahlung 6160 100 ≤ 12 * 6160 := nachzahlung_hoechstens_zwoelf 6160 100
 
-/-- **Satz (monoton in den Monaten):** Mehr unberücksichtigte Monate führen nie zu einer niedrigeren Nachzahlung. -/
+/-- **Satz (monoton in den Monaten; ausgewiesen):** Mehr unberücksichtigte Monate führen nie zu einer niedrigeren Nachzahlung. -/
 theorem nachzahlung_mono (b m m' : Nat) (h : m ≤ m') : nachzahlung b m ≤ nachzahlung b m' := by
   unfold nachzahlung
   exact Nat.mul_le_mul_left b (by omega)
@@ -275,7 +275,7 @@ theorem nachzahlung_mono (b m m' : Nat) (h : m ≤ m') : nachzahlung b m ≤ nac
 /-- Beispiel: Fünf gegen sieben Monate. -/
 example : nachzahlung 6160 5 ≤ nachzahlung 6160 7 := nachzahlung_mono 6160 5 7 (by decide)
 
-/-- **Satz (ab zwölf Monaten gleich):** Ab zwölf unberücksichtigten Monaten ändert sich die Nachzahlung nicht mehr (Deckel des Abs 3 Satz 2: höchstens die zwölf Monate des Anspruchszeitraums). -/
+/-- **Satz (ab zwölf Monaten gleich):** Ab zwölf unberücksichtigten Monaten ändert sich die Nachzahlung nicht mehr (der Anspruchszeitraum hat zwölf Monate; der Deckel folgt daraus, ausgewiesen). -/
 theorem nachzahlung_ab_zwoelf (b m : Nat) (h : 12 ≤ m) : nachzahlung b m = nachzahlung b 12 := by
   unfold nachzahlung
   have : min m 12 = min 12 12 := by omega
@@ -286,7 +286,7 @@ example : nachzahlung 6160 13 = nachzahlung 6160 12 := nachzahlung_ab_zwoelf 616
 
 /-! ## 18. Geburtstag (§ 104 Abs 1 Satz 2) -/
 
-/-- **Satz (kein Anspruch ab dem Monat des 18. Geburtstags):** Für jedes Geburtsdatum ist das Ergebnis ab dem Monat des 18. Geburtstags `nein` (verglichen über die Monatsnummer). -/
+/-- **Satz (kein Anspruch ab dem Monat des 18. Geburtstags; ausgewiesen):** Für jedes Geburtsdatum ist das Ergebnis ab dem Monat des 18. Geburtstags `nein` (verglichen über die Monatsnummer). -/
 theorem vorAchtz_nein_ab_geburtsmonat (g : Datum) (j m : Nat)
     (h : monatsnummer (g.jahr + 18) g.monat ≤ monatsnummer j m) :
     vorAchtzehntemGeburtstagsmonat g j m = .nein := by
@@ -316,7 +316,7 @@ theorem vorAchtz_nein_bleibt (g : Datum) (j m j' m' : Nat) (h : monatsnummer j m
 example : vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2029 12 = .nein :=
   vorAchtz_nein_bleibt _ 2028 3 2029 12 (by decide) (by decide)
 
-/-- **Satz (genau bis zum Geburtsmonat, nach dem Monatsersten):** Bei einem Geburtstag, der nicht auf den Monatsersten fällt, ist das Ergebnis genau dann `ja`, wenn der Monat vor dem Monat des 18. Geburtstags liegt (Monatsnummer). -/
+/-- **Satz (genau bis zum Geburtsmonat, nach dem Monatsersten; ausgewiesen):** Bei einem Geburtstag, der nicht auf den Monatsersten fällt, ist das Ergebnis genau dann `ja`, wenn der Monat vor dem Monat des 18. Geburtstags liegt (Monatsnummer). -/
 theorem vorAchtz_ja_gdw (g : Datum) (j m : Nat) (_h1 : g.tag ≠ 1) :
     vorAchtzehntemGeburtstagsmonat g j m = .ja ↔ monatsnummer j m < monatsnummer (g.jahr + 18) g.monat := by
   unfold vorAchtzehntemGeburtstagsmonat
@@ -331,7 +331,7 @@ theorem vorAchtz_ja_gdw (g : Datum) (j m : Nat) (_h1 : g.tag ≠ 1) :
 example : vorAchtzehntemGeburtstagsmonat ⟨2010, 3, 20⟩ 2028 2 = .ja :=
   (vorAchtz_ja_gdw _ 2028 2 (by decide)).2 (by decide)
 
-/-- **Satz (offen nur am Monatsersten):** Ist das Ergebnis `offen`, fällt der Geburtstag auf den Monatsersten, und der Monat liegt unmittelbar vor dem Monat des 18. Geburtstags. -/
+/-- **Satz (offen nur am Monatsersten; ausgewiesen):** Ist das Ergebnis `offen`, fällt der Geburtstag auf den Monatsersten, und der Monat liegt unmittelbar vor dem Monat des 18. Geburtstags. -/
 theorem vorAchtz_offen_nur (g : Datum) (j m : Nat)
     (h : vorAchtzehntemGeburtstagsmonat g j m = .offen) :
     g.tag = 1 ∧ monatsnummer j m + 1 = monatsnummer (g.jahr + 18) g.monat := by
@@ -364,7 +364,7 @@ example : ((List.range 24).filter (fun i => vorAchtzehntemGeburtstagsmonat ⟨20
 
 /-! ## Grenzbetrag und Anspruch eines Monats -/
 
-/-- **Satz (Grenzbetrag, monoton):** Hat eine Summe den Grenzbetrag eines Bescheidjahres nicht überschritten, hat ihn jede kleinere Summe auch nicht überschritten. -/
+/-- **Satz (Grenzbetrag, monoton; ausgewiesen):** Hat eine Summe den Grenzbetrag eines Bescheidjahres nicht überschritten, hat ihn jede kleinere Summe auch nicht überschritten. -/
 theorem grenze_monoton (y s s' : Nat) (h : s ≤ s') (hs : grenzbetragEingehalten y s' = some true) :
     grenzbetragEingehalten y s = some true := by
   unfold grenzbetragEingehalten at *
@@ -467,6 +467,14 @@ theorem kinderzuschlag_mono_einkuenfte (f : Fall) (c x : Nat) (hx : x ≤ f.gesa
 /-- Beispiel: Am Grenzbetrag (24 419,60 Euro Einkünfte plus 2 000 Euro sonstige Bezüge) steht er zu, mit 20 000 Euro Einkünften auch. -/
 example : kinderzuschlag { beispiel with gesamtbetragEinkuenfte := 2000000 } = .zu 6160 :=
   kinderzuschlag_mono_einkuenfte { beispiel with gesamtbetragEinkuenfte := 2441960 } 6160 2000000 (by decide) (by decide +kernel)
+
+/-- **Satz (Grenzbetrag genau):** Für ein Bescheidjahr mit Grenzbetrag `g` ist die Summe genau dann eingehalten, wenn sie höchstens `g` beträgt (der Grenzbetrag selbst genügt; ausgewiesen). -/
+theorem grenzbetragEingehalten_gdw (y s g : Nat) (h : grenzbetrag y = some g) :
+    grenzbetragEingehalten y s = some (decide (s ≤ g)) := by
+  unfold grenzbetragEingehalten; rw [h]; rfl
+
+/-- Beispiel: Bescheid 2025, Grenzbetrag 26 419,60 Euro: genau er genügt, ein Cent mehr nicht. -/
+example : grenzbetragEingehalten 2025 2641960 = some true ∧ grenzbetragEingehalten 2025 2641961 = some false := by decide
 
 /-- **Satz (Grenze des Modells: `betragOffen` vor `stehtNichtZu`):** Für Jänner 2028 ohne gewährten Kinderabsetzbetrag antwortet `kinderzuschlag` mit `betragOffen`, obwohl schon feststeht, dass der
     Zuschlag nicht zusteht. Mit Betrag (Oktober 2026) ist dieselbe Eingabe `stehtNichtZu`. Beobachtung über das Modell, kein Satz über das Gesetz; die Definition bleibt unverändert. -/
