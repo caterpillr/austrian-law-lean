@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "Steuergegenstand"
     },
@@ -43,6 +44,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
       "notiz": "Befreiungen; Biogas und Wasserstoff nur mit Kundmachung"
@@ -58,6 +60,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
       "notiz": "Abgabensatz 0,066 Euro je m3 (0,01196 in 2022 bis 2024)"
@@ -73,6 +76,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
       "notiz": "Vergütung bei Stromerzeugung"
@@ -87,8 +91,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
-        "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "Entstehen, Fälligkeit, Antrag auf Vergütung"
     },
@@ -117,7 +122,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ErdgasAbgG/Abgabe.lean"
+        "AustrianLawLean/ErdgasAbgG/Abgabe.lean",
+        "AustrianLawLean/ErdgasAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "In-Kraft-Treten; Vorbehalt Beihilfe (Abs 5, 8)"
     }

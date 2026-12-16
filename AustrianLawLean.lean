@@ -740,6 +740,7 @@ import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.ErbStG.Altrecht
 import AustrianLawLean.ErbStG.Rest
 import AustrianLawLean.ErdgasAbgG.Abgabe
+import AustrianLawLean.ErdgasAbgG.AbgabeAllaussagen
 import AustrianLawLean.ESAEG.Anlegerentschaedigung
 import AustrianLawLean.ESAEG.Deckung
 import AustrianLawLean.ESAEG.Erstattung
@@ -1140,6 +1141,7 @@ import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
 import AustrianLawLean.Fragen.ErbeUndStiften
+import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.Erwachsenenschutz
 import AustrianLawLean.Fragen.Europawahl
 import AustrianLawLean.Fragen.Fachhochschule
