@@ -37220,7 +37220,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/GemeindeAbg/VergnuegungssteuerAllaussagen.lean"
       ],
       "land": "Salzburg",
       "notiz": "Höchstausmaß vom Preis unter Einschluss der Abgabe; Freikarten"
@@ -37235,7 +37236,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/GemeindeAbg/VergnuegungssteuerAllaussagen.lean"
       ],
       "land": "Salzburg",
       "notiz": "Preis und Entgelt unter Einschluss der Abgabe"
@@ -37292,7 +37294,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/GemeindeAbg/VergnuegungssteuerAllaussagen.lean"
       ],
       "land": "Salzburg"
     },
@@ -37362,7 +37365,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean"
+        "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/GemeindeAbg/VergnuegungssteuerAllaussagen.lean"
       ],
       "land": "Salzburg"
     },

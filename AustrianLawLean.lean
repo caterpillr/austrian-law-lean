@@ -1068,10 +1068,12 @@ import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
 import AustrianLawLean.Faelle.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben1
+import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.GemeindeAbg.Gebrauchsabgabe
 import AustrianLawLean.GemeindeAbg.Hundeabgabe
 import AustrianLawLean.GemeindeAbg.Parkabgabe
 import AustrianLawLean.GemeindeAbg.Vergnuegungssteuer
+import AustrianLawLean.GemeindeAbg.VergnuegungssteuerAllaussagen
 import AustrianLawLean.Faelle.Gemeindeabgaben2
 import AustrianLawLean.Fragen.Gemeindeabgaben2
 import AustrianLawLean.GemeindeAbg.Abfall
