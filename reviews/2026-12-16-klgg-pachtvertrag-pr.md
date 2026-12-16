@@ -191,3 +191,10 @@ macht das Ergebnis offen“ ist richtig und trifft mit dem „feststehend schlä
   RS0119536: Zitat richtig, Schluss „deshalb“ siehe K4-7.
 
 Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 7, Klasse 4: 11
+
+## Erledigung
+
+* **K2-1 (ECLI ohne Beleg):** behoben. Die fünf ECLI (RS0075141, RS0075143, RS0116787, RS0119536, RS0102762) stehen nicht mehr in den Modulen; Geschäftszahl und Rechtssatznummer genügen. Die ECLI der drei übrigen Rechtssätze stehen im gespeicherten RIS-Dokument.
+* **K3-1 (Übergangsrecht):** in „Nicht modelliert“ von `Begriff.lean` (§ 20, Art. II BGBl. Nr. 158/1990, Art. IX Z 11) und `Pachtzins.lean` (Art. IX Z 10 zu § 11a) ausdrücklich genannt.
+* **K3-2, K3-3 (Befunde „Zwei Kleingärten gibt es nicht“, Entschädigung):** Wortlaut der Befunde auf das beschränkt, was § 3 Abs 1 und § 7 Abs 4 sagen; der Satz `weiterer_nie_bei_bestand` ist als Entfaltung der Definition benannt.
+* **Übrige Klasse-3- und Klasse-4-Funde** (Rechtsprechungssatz zu § 2 als Definitionsentfaltung, Beisatz T1 zu RS0075141, Antworttexte von `frage_rueckstand` und `frage_flaechenanteil`, Namen, Bool-Modellierung, fehlende Rundungsbeispiele): nicht geändert, zur Prüfung in der Endkontrolle offen.
