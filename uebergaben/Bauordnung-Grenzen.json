@@ -1,0 +1,13 @@
+{
+ "paket": "Bauordnung-Grenzen",
+ "basis": "37b811e90210",
+ "normen": [],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/Bauordnung/GartenhausGrenzen.lean",
+  "AustrianLawLean/Fragen/BauenGrenzen.lean"
+ ],
+ "readme": [
+  "| [`Bauordnung/GartenhausGrenzen.lean`](AustrianLawLean/Bauordnung/GartenhausGrenzen.lean) | Gartenhaus in den neun Bauordnungen, Querschnitte der Länder | `grenze_wien`, `ueber_40_qm_immer_bewilligung`, `streifen_10_bis_12`, `frei_obergrenzen`, `hoehe_seite_ohne_einfluss` |"
+ ]
+}

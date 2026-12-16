@@ -304,6 +304,7 @@ import AustrianLawLean.PSG.Privatstiftung
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.Bauordnung
 import AustrianLawLean.Bauordnung.GartenhausMonoton
+import AustrianLawLean.Bauordnung.GartenhausGrenzen
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.Faelle.Gartenhaus
 import AustrianLawLean.Fragen.Bauen
@@ -2038,6 +2039,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.BauenGrenzen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
