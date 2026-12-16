@@ -1016,6 +1016,7 @@ import AustrianLawLean.ErdgasAbgG.Abgabe
 import AustrianLawLean.Faelle.Energierechnung
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.KohleAbgG.Abgabe
+import AustrianLawLean.KohleAbgG.AbgabeAllaussagen
 import AustrianLawLean.AlkStG.Steuer
 import AustrianLawLean.AlkStG.Steuerschuld
 import AustrianLawLean.BierStG.SchaumweinWein
@@ -2164,6 +2165,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Kohleabgabe
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung

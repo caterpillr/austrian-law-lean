@@ -30518,7 +30518,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+        "AustrianLawLean/KohleAbgG/Abgabe.lean",
+        "AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "Entstehen der Abgabenschuld"
     },
@@ -30532,7 +30533,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KohleAbgG/Abgabe.lean"
+        "AustrianLawLean/KohleAbgG/Abgabe.lean",
+        "AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean"
       ],
       "notiz": "Entrichtung, Bagatelle unter 50 Euro"
     },

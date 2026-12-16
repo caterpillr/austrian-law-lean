@@ -1,0 +1,45 @@
+{
+ "paket": "KohleAbgG-allaussagen",
+ "basis": "55a63b6898de",
+ "normen": [
+  {
+   "kurz": "KohleAbgG",
+   "gesetzesnummer": "20002873",
+   "art": "§",
+   "nummer": "5",
+   "dokumentnummer": "NOR40043730",
+   "hash": "sha256:4b14ccc137b82f4925917b5a885a07d88aea38dc72177695acb250db536b90e0",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/KohleAbgG/Abgabe.lean",
+    "AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean"
+   ],
+   "notiz": "Entstehen der Abgabenschuld"
+  },
+  {
+   "kurz": "KohleAbgG",
+   "gesetzesnummer": "20002873",
+   "art": "§",
+   "nummer": "6",
+   "dokumentnummer": "NOR40258757",
+   "hash": "sha256:94a8d470478d76b9d1c27034d6a263e7edb117c09b6b39d2454910a1a8267450",
+   "hash_art": "norm-text-v1",
+   "hash_stand": "2026-12-13",
+   "dateien": [
+    "AustrianLawLean/KohleAbgG/Abgabe.lean",
+    "AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean"
+   ],
+   "notiz": "Entrichtung, Bagatelle unter 50 Euro"
+  }
+ ],
+ "judikatur": [],
+ "importe": [
+  "AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean",
+  "AustrianLawLean/Fragen/Kohleabgabe.lean"
+ ],
+ "readme": [
+  "| [`KohleAbgG/AbgabeAllaussagen.lean`](AustrianLawLean/KohleAbgG/AbgabeAllaussagen.lean) | §§ 5, 6 KohleAbgG (Sätze für alle Mengen) | `abgabe_cent`, `abgabe_gerundet_gleich_abgerundet`, `abgabe_add`, `zuEntrichten_abgabe_null_gdw`, `zuEntrichten_superadditiv`, `ausfall_hoechstens`, `ausfall_kohle_hoechstens`, `ausfall_jahr_hoechstens` |",
+  "| [`Fragen/Kohleabgabe.lean`](AustrianLawLean/Fragen/Kohleabgabe.lean) | KohleAbgG: drei Fragen (900 kg im Monat, Rundung bei Aufteilung, Jahr knapp unter der Grenze) | `frage_neunhundert_kilo`, `frage_rundung_aufteilung`, `frage_jahr_knapp_unter_grenze` |"
+ ]
+}
