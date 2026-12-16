@@ -48,6 +48,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "LAG 2021 §162" --gericht Justiz` (0 Treffer) und `"LAG"` (20 Treffer, alle zum LAG 1984 oder zu den
 früheren Landarbeitsordnungen, keiner zur Ruhezeit). Keine Rechtsprechung zu den §§ 161 bis 163 LAG 2021 im RIS gefunden.
 
+Stand der Suche (Issue #927, teilweise; Abfrage im RIS am 16. 12. 2026): Zu § 11 AZG, dessen Absatz 1 Satz 1 mit § 162 Satz 1 LAG
+wörtlich übereinstimmt, gibt es keine Rechtssätze, die sagen, ob kürzere Pausen (etwa 20 und 10 Minuten) zusammenzuzählen sind
+(Norm „AZG § 11“, Suchtext „Ruhepause“, Justiz: RS0051930, RS0102995, RS0051919, RS0118915; VwGH: 2011/02/0227, 94/11/0108,
+88/08/0114; keiner davon behandelt die Frage). Als **Analogie** zu § 11 AZG (nicht zu § 162 LAG; keine Entscheidung zum LAG 2021):
+
+* OGH RS0102995 (ECLI:AT:OGH0002:1996:RS0102995, Kette von 8 ObA 2216/96g, 29. 8. 1996, bis 9 ObA 53/25x, 23. 9. 2025):
+  „Der Zweck der Ruhepausen ist die Erholung des Arbeitnehmers; eine solche ist nur dann gewährleistet, wenn diese Pausen im voraus,
+  spätestens bei ihrem Beginn, umfangmäßig feststehen.“ Das trägt die Lesart nicht allein: Es sagt nichts über die Zusammenrechnung,
+  stützt aber, dass Umfang der Pausen feststehen muss, nicht erst nachträglich aus Teilstücken entsteht.
+* VwGH 93/18/0025, 8. 7. 1993 (Rechtssatz, Hinweis auf 92/18/0156, 12. 11. 1992): „In keiner Weise spezifizierte „Arbeitsunterbrechungen
+  im Laufe des Nachmittags“ können nur als der Anzahl und der Dauer nach nicht genau fixierte Arbeitsunterbrechungen angesehen werden
+  und sind solcherart nicht als Ruhepausen iSd § 11 Abs 1 AZG … sondern als Arbeitszeit zu qualifizieren.“ Das betrifft unbestimmte Unterbrechungen, nicht
+  zwei bestimmte Pausen.
+* Unterschied im Wortlaut: § 11 Abs 1 Satz 2 AZG nennt zusätzlich „drei Ruhepausen von je zehn Minuten“; § 162 Satz 2 LAG nur zwei von
+  je einer Viertelstunde, Satz 3 lässt „eine andere Teilung“ nur durch Kollektivvertrag oder Betriebsvereinbarung zu. Zehnminutenpausen
+  tragen im LAG also keine Teilung (`ruhepause_keine_zusammenzaehlung`).
+
 ## Befunde
 
 * **Die Feiertage sind dieselben dreizehn wie im ARG (`feiertage_wie_arg`):** § 163 Abs 7 LAG und § 7 Abs 2 ARG nennen dieselben Tage;
@@ -184,6 +201,24 @@ example : nachtruhe 7 true = Nachtruhe.verkuerztMitAusgleich 4 ∧ 7 + 4 = 11 �
 def ruhepauseGenuegt (tagesarbeitszeitMinuten : Nat) (teilungErlaubt : Bool) (pausen : List Nat) : Bool :=
   decide (tagesarbeitszeitMinuten ≤ 360) || pausen.any (fun p => decide (30 ≤ p)) ||
     (teilungErlaubt && decide (2 ≤ (pausen.filter (fun p => decide (15 ≤ p))).length))
+
+/-- Allaussage (§ 162 Satz 1 und 2, **Lesart** ohne Zusammenzählung, Refs #927): Auch mit erlaubter Teilung nach Satz 2 genügen weder eine
+    Pause unter 30 Minuten noch eine einzige Pause von mindestens 15 Minuten, solange nicht zwei Pausen von mindestens 15 Minuten
+    vorliegen. Beispiel neun Stunden, Pausen 20 und 10 Minuten: genügt weder ohne noch mit Teilung. -/
+theorem ruhepause_keine_zusammenzaehlung (t : Nat) (b : Bool) (pausen : List Nat)
+    (h30 : ∀ p ∈ pausen, p < 30) (h15 : (pausen.filter (fun p => decide (15 ≤ p))).length < 2) (ht : 360 < t) :
+    ruhepauseGenuegt t b pausen = false := by
+  have h1 : pausen.any (fun p => decide (30 ≤ p)) = false := by
+    simp only [List.any_eq_false]
+    intro p hp
+    have := h30 p hp
+    simp; omega
+  have h2 : decide (2 ≤ (pausen.filter (fun p => decide (15 ≤ p))).length) = false := by
+    simp; omega
+  have h3 : decide (t ≤ 360) = false := by simp; omega
+  simp [ruhepauseGenuegt, h1, h2, h3]
+
+example : ruhepauseGenuegt 540 false [20, 10] = false ∧ ruhepauseGenuegt 540 true [20, 10] = false := by decide
 
 /-- Befund (§ 162, beidseitig): Bei sechs Stunden (360 Minuten) ist keine Pause nötig, bei 361 Minuten ohne Pause nicht mehr ausreichend;
     30 Minuten genügen, 29 nicht; zwei Pausen zu 15 Minuten genügen nur bei erlaubter Teilung, 14 und 15 nicht. -/
