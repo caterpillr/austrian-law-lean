@@ -21,8 +21,8 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht K
 
 ## Geltungsdauer
 
-Die abgerufene Fassung von § 10 (Dokumentnummer LKT40020077) ist im RIS mit „ab 2025-01-01 bis 2026-12-31“
-ausgewiesen. Gültig ist sie also nur bis zum 31. Dezember 2026. Was ab dem 1. Jänner 2027 gilt, ist **nicht geprüft**:
+Die abgerufene Fassung von § 10 (Dokumentnummer LKT40020077) ist im RIS mit den Daten 01.01.2025 und
+31.12.2026 ausgewiesen (Kopf der Paragrafanzeige, nicht Teil des Gesetzestextes). Gültig ist sie also nur bis zum 31. Dezember 2026. Was ab dem 1. Jänner 2027 gilt, ist **nicht geprüft**:
 Die Staffel 2027/28 bis 2030/31 im Modell stammt aus dieser auslaufenden Fassung und kann durch eine Nachfolgefassung
 ersetzt sein. Die Nachfolgefassung ist offen (RIS-Abfrage ausstehend, siehe Übergabe). Die Sätze über 2027 und
 später sind deshalb nur Aussagen über diese Fassung.

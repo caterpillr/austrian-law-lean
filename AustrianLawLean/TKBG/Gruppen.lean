@@ -10,7 +10,10 @@ Kinderkrippengruppen mindestens acht und höchstens zwölf, abweichend davon jed
 mindestens drei Kinder unter neun Monaten […], und höchstens zehn, wenn mindestens zwei Kinder unter
 eineinhalb Jahren ohne den Einsatz von Stützstunden zu betreuen sind, b) in Kindergarten- und Hortgruppen
 mindestens zehn und höchstens 20, c) in Integrationskinderkrippengruppen mindestens sechs und höchstens zehn,
-[…] d) in Integrationskindergarten- und Integrationshortgruppen mindestens acht und höchstens 15, […]“
+darunter höchstens drei Kinder mit erhöhtem Förderbedarf oder Kinder, denen Leistungen nach dem Tiroler
+Teilhabegesetz gewährt werden, d) in Integrationskindergarten- und Integrationshortgruppen mindestens acht und
+höchstens 15, darunter höchstens drei Kinder mit erhöhtem Förderbedarf oder Kinder, denen Leistungen nach dem
+Tiroler Teilhabegesetz gewährt werden. […]“
 
 ## Rechtsprechung
 
@@ -27,6 +30,14 @@ der Wortlaut nicht; das Modell folgt dem Wortlaut und markiert die Lesart.
 Die Reihenfolge der beiden Ausnahmen (zuerst sechs, dann zehn) ist ebenfalls eine Lesart: Trifft beides zu, gilt die
 strengere Grenze 6 (`krippeObergrenze`).
 
+Die andere Lesart von „abweichend davon“ betrifft die ganze Spanne „mindestens acht und höchstens zwölf“: Dann wäre
+eine Krippengruppe mit sechs Kindern zulässig. Das Modell folgt der Wortlaut-Lesart oben; die Frage in
+`Fragen/Kinderbildung` weist die Gegenlesart aus.
+
+Die Teilgrenze „darunter höchstens drei Kinder mit erhöhtem Förderbedarf“ (lit c und d) zählt Kinder in der Gruppe;
+das Modell verlangt sie als Zahl `f` (`integrationZulaessig`). Für Krippen-, Kindergarten- und Hortgruppen ohne
+Integration gibt es diese Teilgrenze nicht; dort ist nur die Grundregel geprüft.
+
 ## Befunde
 
 * **Grundregel mit Rand.** `grundregelZulaessig` ist für jede der vier Gruppenarten beidseitig geprüft:
@@ -37,6 +48,8 @@ strengere Grenze 6 (`krippeObergrenze`).
   stehen oben.
 * **Nicht-Abnahme.** Mehr Kinder unter neun Monaten machen die Obergrenze nie größer
   (`krippe_obergrenze_fallend`).
+* **Teilgrenze bei Integration.** Eine Integrationsgruppe mit vier Kindern mit Förderbedarf ist unzulässig, auch wenn
+  die Gesamtzahl in der Spanne liegt (`integration_teilgrenze`).
 
 ## Nicht modelliert
 
@@ -122,6 +135,24 @@ theorem integration_kindergarten_hort_grenzen :
       grundregelZulaessig .integrationKindergartenHort 8 = true ∧
       grundregelZulaessig .integrationKindergartenHort 15 = true ∧
       grundregelZulaessig .integrationKindergartenHort 16 = false := by
+  decide
+
+/-- § 10 Abs 1 lit c und d: In einer Integrationsgruppe sind höchstens drei Kinder mit erhöhtem Förderbedarf oder mit
+Leistungen nach dem Tiroler Teilhabegesetz. `f` zählt diese Kinder. Die Teilgrenze gibt es nur für Integrationsgruppen;
+für die übrigen Arten fügt sie nichts zur Grundregel hinzu. -/
+def integrationZulaessig (g : Gruppenart) (n f : Nat) : Bool :=
+  match g with
+  | .integrationKrippe => grundregelZulaessig g n && decide (f ≤ 3)
+  | .integrationKindergartenHort => grundregelZulaessig g n && decide (f ≤ 3)
+  | _ => grundregelZulaessig g n
+
+/-- § 10 Abs 1 lit c und d, Teilgrenze: Eine Integrationskrippengruppe mit sechs Kindern, drei davon mit Förderbedarf,
+ist zulässig; mit vier solchen Kindern nicht. Eine Integrationskindergartengruppe mit acht Kindern und drei
+Förderkindern ist zulässig, mit vier nicht. -/
+theorem integration_teilgrenze :
+    integrationZulaessig .integrationKrippe 6 3 = true ∧ integrationZulaessig .integrationKrippe 6 4 = false ∧
+      integrationZulaessig .integrationKindergartenHort 8 3 = true ∧
+      integrationZulaessig .integrationKindergartenHort 8 4 = false := by
   decide
 
 /-! ## Krippen-Ausnahmen (Lesart) -/

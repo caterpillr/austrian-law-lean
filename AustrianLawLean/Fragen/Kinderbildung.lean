@@ -24,9 +24,11 @@ theorem frage_tirol_kindergarten_21 : grundregelZulaessig .kindergarten 21 = fal
 open AustrianLawLean.TKBG.Gruppen in
 /-- **Frage:** Darf eine Kinderkrippengruppe in Tirol mit sechs Kindern geführt werden, wenn drei Kinder unter neun
     Monaten sind?
-    **Antwort:** Nein, nach dem Wortlaut nicht: Die Ausnahme des § 10 Abs 1 lit a senkt die Obergrenze auf 6, die
-    Untergrenze 8 bleibt aber bestehen (Lesart, siehe Kopf des Moduls). -/
-theorem frage_tirol_krippe_sechs_kinder : ¬ (untergrenze .krippe ≤ 6) := by
+    **Antwort:** Nein, nach der Wortlaut-Lesart des § 10 Abs 1 lit a: Die Ausnahme senkt die Obergrenze auf 6, die
+    Untergrenze 8 bleibt aber bestehen. Die Gegenlesart („abweichend davon“ betrifft die ganze Spanne) würde Ja sagen;
+    siehe Kopf des Moduls `TKBG/Gruppen`. -/
+theorem frage_tirol_krippe_sechs_kinder :
+    decide (6 ≤ krippeObergrenze 3 0 false ∧ untergrenze .krippe ≤ 6) = false := by
   decide
 
 /-! ## Tirol: Besuchspflicht und Entgelt -/
@@ -79,7 +81,7 @@ open AustrianLawLean.VbgKBBG.Besuchspflicht in
 /-- **Frage:** Muss ein vierjähriges Kind in Vorarlberg, bei dem am 31. August ein Sprachförderbedarf festgestellt ist,
     eine Kindergartengruppe besuchen?
     **Antwort:** Ja, nach § 26 Abs 1 lit b, im Ausmaß von 20 Stunden an mindestens vier Werktagen (§ 26 Abs 2). -/
-theorem frage_vorarlberg_vier_jahre_sprachbedarf : besuchspflichtig ⟨false, false, true, true⟩ = true := by
+theorem frage_vorarlberg_vier_jahre_sprachbedarf : besuchspflichtig ⟨false, false, true, true, false⟩ = true := by
   decide
 
 open AustrianLawLean.VbgKBBG.Besuchspflicht in

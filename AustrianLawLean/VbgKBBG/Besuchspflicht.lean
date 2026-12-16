@@ -48,7 +48,9 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht V
   Besuchspflicht erst ab fünf vollendeten Jahren. Modelliert in `besuchspflichtig` (`vier_mit_sprachbedarf`).
 * **Entgeltfreiheit nur bei Gebietskörperschaften und erst ab fünf Jahren.** Anders als Tirol (ab vier Jahren, jeder
   Rechtsträger) gilt § 27 Abs 1 nur für Einrichtungen einer Gebietskörperschaft und erst für Kinder mit fünf
-  vollendeten Lebensjahren am 31. August (`entgeltfrei_nur_gebietskoerperschaft`, `vergleich_tirol_entgeltfrei`).
+  vollendeten Lebensjahren am 31. August (`entgeltfrei_grenze`, `vergleich_tirol_entgeltfrei`).
+* **Vorzeitige Schule befreit.** Nach dem Wortlaut („sofern sie nicht vorzeitig die Schule besuchen“) besteht die
+  Besuchspflicht für Kinder, die vorzeitig die Schule besuchen, nicht (`vorzeitig_befreit`).
 * **Gruppengröße nicht im Gesetz.** § 21 Abs 5 überlässt Anzahl der Kinder und Personaleinsatz einer Verordnung der
   Landesregierung; das Modell bildet sie nicht ab.
 
@@ -56,7 +58,8 @@ Keine. Abgefragt wurde noch nichts; eine Abfrage beim Landesverwaltungsgericht V
 
 * § 26 Abs 3 und 4: Ausnahmen auf Antrag (Behinderung, medizinische Gründe, Praxiskindergarten, häusliche Erziehung)
   mit Frist Ende Mai.
-* § 27 Abs 1 Satz 2 (Information bis 1. April) und Abs 2 (soziale Staffelung der Tarife): Tarifhöhe ist nicht geregelt.
+* § 27 Abs 1 („jedenfalls aber vormittags bis 12.30 Uhr“) und Abs 2 (soziale Staffelung der Tarife): Die Entgeltfreiheit
+  ist hier als Ja/Nein für den Besuch modelliert, ihr zeitlicher Umfang nicht; die Tarifhöhe ist nicht geregelt.
 * § 21 Abs 2 bis 5: Gruppenführung und Gruppengrößen (Verordnung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -75,11 +78,14 @@ structure Kind where
   vierJahreAm31August : Bool
   /-- Sprachförderbedarf festgestellt oder wird festgestellt (§ 26 Abs 1 lit b). -/
   sprachfoerderbedarf : Bool
+  /-- Das Kind besucht vorzeitig die Schule („sofern sie nicht vorzeitig die Schule besuchen“, § 26 Abs 1). -/
+  vorzeitigSchule : Bool
 
-/-- § 26 Abs 1: Besteht die Besuchspflicht? Entweder fünf vollendete Jahre und Schulpflicht im Folgejahr (lit a),
-oder vier vollendete Jahre und ein Sprachförderbedarf (lit b). Ausnahmen nach § 26 Abs 3 sind nicht berücksichtigt. -/
+/-- § 26 Abs 1: Besteht die Besuchspflicht? Nur wenn das Kind nicht vorzeitig die Schule besucht, und entweder fünf
+vollendete Jahre und Schulpflicht im Folgejahr (lit a), oder vier vollendete Jahre und ein Sprachförderbedarf (lit b).
+Ausnahmen nach § 26 Abs 3 sind nicht berücksichtigt. -/
 def besuchspflichtig (k : Kind) : Bool :=
-  (k.fuenfJahreAm31August && k.schulpflichtImFolgejahr) || (k.vierJahreAm31August && k.sprachfoerderbedarf)
+  !k.vorzeitigSchule && ((k.fuenfJahreAm31August && k.schulpflichtImFolgejahr) || (k.vierJahreAm31August && k.sprachfoerderbedarf))
 
 /-- § 26 Abs 2: Umfang, als Mindestmaß gelesen (Lesart, siehe Kopf): mindestens 20 Stunden in der Woche an mindestens
 vier Werktagen. -/
@@ -107,16 +113,25 @@ theorem umfang_grenze :
 /-! ## Besuchspflicht: beide Wege von § 26 Abs 1 -/
 
 /-- § 26 Abs 1 lit a: Ein Kind mit fünf vollendeten Jahren und Schulpflicht im Folgejahr ist besuchspflichtig. -/
-example : besuchspflichtig ⟨true, true, false, false⟩ = true := by decide
+example : besuchspflichtig ⟨true, true, false, false, false⟩ = true := by decide
 
 /-- § 26 Abs 1 lit b: Ein Kind mit vier vollendeten Jahren und festgestelltem Sprachförderbedarf ist besuchspflichtig,
 auch ohne Schulpflicht im Folgejahr. Beispiel: vier Jahre, Sprachförderbedarf, kein Schuleintritt. -/
 theorem vier_mit_sprachbedarf :
-    besuchspflichtig ⟨false, false, true, true⟩ = true ∧ besuchspflichtig ⟨false, false, true, false⟩ = false := by
+    besuchspflichtig ⟨false, false, true, true, false⟩ = true ∧
+      besuchspflichtig ⟨false, false, true, false, false⟩ = false := by
   decide
 
 /-- Der Sprachförderbedarf allein genügt nicht: ohne vier vollendete Jahre entsteht keine Pflicht nach lit b. -/
-theorem sprachbedarf_allein_genuegt_nicht : besuchspflichtig ⟨false, false, false, true⟩ = false := by
+theorem sprachbedarf_allein_genuegt_nicht : besuchspflichtig ⟨false, false, false, true, false⟩ = false := by
+  decide
+
+/-- § 26 Abs 1 („sofern sie nicht vorzeitig die Schule besuchen“): Ein Kind, das vorzeitig die Schule besucht, ist auch
+dann nicht besuchspflichtig, wenn es fünf Jahre alt ist und im Folgejahr schulpflichtig würde. Beispiel: fünf Jahre,
+Schulpflicht im Folgejahr, vorzeitiger Schulbesuch: nicht besuchspflichtig. -/
+theorem vorzeitig_befreit :
+    besuchspflichtig ⟨true, true, false, false, true⟩ = false ∧
+      besuchspflichtig ⟨false, false, true, true, true⟩ = false := by
   decide
 
 /-! ## Vergleich mit Tirol -/
