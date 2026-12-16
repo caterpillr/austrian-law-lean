@@ -241,6 +241,7 @@ import AustrianLawLean.Fragen.Familienzeitbonus
 import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren
+import AustrianLawLean.TEG.VerschollenheitAllaussagen
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Faelle.Verschollen
 import AustrianLawLean.MSchG.Mutterschutz
@@ -2121,6 +2122,7 @@ import AustrianLawLean.ABGB.SachenSchaetzung
 import AustrianLawLean.ABGB.DinglicheRechteBesitz
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Dienstleistungsscheck
+import AustrianLawLean.Fragen.Verschollenheitsfristen
 import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.ABGB.ObsorgeAndere
 import AustrianLawLean.ABGB.ObsorgeHaftung
