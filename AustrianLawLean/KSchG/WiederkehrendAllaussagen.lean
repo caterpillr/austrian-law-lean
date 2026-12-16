@@ -10,12 +10,15 @@ des Moduls wird geändert. Fassung und Wortlaut stehen im Kopf von `AustrianLawL
 Zitat (§ 15 Abs 4 KSchG): „Eine Kündigung des Verbrauchers, die nicht fristgerecht ausgesprochen worden ist,
 wird zum nächsten nach Ablauf der Kündigungsfrist liegenden Kündigungstermin wirksam.“
 
-* **Gesetzessätze** (aus dem Wortlaut gerechnet): `wirksamZum_ist_frueheste` (Abs 4: „nächsten“ Termin heißt
-  der früheste Termin, der nicht vor Fristablauf liegt), `rechtzeitig_gdw` (Abs 1: eine fristgerechte
-  Kündigung wirkt zum ersten Termin), `verspaetung_hoechstens_fuenf` mit Schärfe `verspaetung_fuenf_erreicht`.
-* **Lesart des Modells** (Abs 1 „zum Ablauf des ersten Jahres, nachher zum Ablauf jeweils eines halben
-  Jahres“ ist als Raster erster Termin + 6 k Monate gelesen, `istTermin`). Darauf bauen
-  `wirksamZum_mono_frist` und `abs1_raster_nicht_schlechter`.
+* **Zwei Lesarten des Modells, unter denen alle Sätze gelten:** (a) Abs 1 „zum Ablauf des ersten Jahres,
+  nachher zum Ablauf jeweils eines halben Jahres“ ist als Raster erster Termin + 6 k Monate gelesen
+  (`istTermin`); Zeitpunkte „Monat n“ sind n ganze Monate nach Vertragsbeginn. (b) „nach Ablauf der
+  Kündigungsfrist“ (Abs 4) ist als „nicht vor Ablauf“ gelesen: Endet die Frist genau an einem Termin, gilt
+  dieser. Bei strengem „nach“ wäre die Höchstverspätung sechs statt fünf Monate.
+* **Sätze unter diesen Lesarten:** `wirksamZum_ist_frueheste` (Abs 4: der früheste Termin, der nicht vor
+  Fristablauf liegt), `rechtzeitig_gdw` (Abs 1: eine Kündigung mit eingehaltener Frist wirkt zum ersten
+  Termin), `verspaetung_hoechstens_fuenf` mit Schärfe `verspaetung_fuenf_erreicht`, `wirksamZum_mono_frist`
+  und `abs1_raster_nicht_schlechter`.
 * **Grenze des Modells** (kein Rechtssatz, keine Aussage über die Wirksamkeit): `vereinbarung_raster_verschoben`
   zeigt, dass `vereinbarungWirksam` nur Termin und Frist je für sich mit Abs 1 vergleicht. Eine Regel mit
   erstem Termin im Monat 11 und Frist 2 gilt dort als wirksam, lässt den Verbraucher aber bei einer Kündigung
@@ -57,7 +60,9 @@ theorem abs1_rechtzeitig_bis_monat_10 (e : Nat) (h : e ≤ 10) : wirksamZum rege
   have := (rechtzeitig_gdw regelAbs1 e).2 (by simp only [regelAbs1]; omega)
   simpa [regelAbs1] using this
 
-/-- Verspätet (Fristablauf nach dem ersten Termin) wirkt die Kündigung höchstens fünf Monate nach Fristablauf. -/
+/-- Liegt der Fristablauf nicht vor dem ersten Termin (bei Gleichheit ist die Kündigung rechtzeitig, sonst verspätet
+    gegenüber dem ersten Termin), wirkt die Kündigung höchstens fünf Monate nach Fristablauf. Entspricht
+    `hoechstens_halbes_jahr_nach_fristablauf` (`< + 6`) als Fünf-Monate-Schranke. -/
 theorem verspaetung_hoechstens_fuenf (r : Regel) (e : Nat) (h : r.ersterTermin ≤ e + r.frist) :
     wirksamZum r e ≤ e + r.frist + 5 := by
   unfold wirksamZum
@@ -80,8 +85,8 @@ theorem wirksamZum_mono_frist (t f f' e : Nat) (h : f ≤ f') :
   split <;> split <;> omega
 
 /-- Ist der erste Termin einer Regel höchstens Monat 12 und liegt Monat 12 auf ihrem Halbjahresraster, ist die
-    Frist höchstens zwei Monate, so wirkt jede Kündigung nie später als nach der gesetzlichen Regel (Abs 1):
-    Das Raster von Abs 1 liegt in dem der Vereinbarung. -/
+    Frist höchstens zwei Monate (also erster Termin 0, 6 oder 12), so wirkt jede Kündigung nie später als nach der
+    gesetzlichen Regel (Abs 1): Das Raster von Abs 1 liegt in dem der Vereinbarung. -/
 theorem abs1_raster_nicht_schlechter (r : Regel) (h1 : r.ersterTermin ≤ 12)
     (h2 : (12 - r.ersterTermin) % 6 = 0) (h3 : r.frist ≤ 2) (e : Nat) :
     wirksamZum r e ≤ wirksamZum regelAbs1 e := by
@@ -108,8 +113,12 @@ theorem vereinbarung_raster_verschoben :
 
 /-! ## Beispiele für die Sätze -/
 
-/-- `wirksamZum_ist_frueheste`: Kündigung im Monat 11, Frist bis 13, der Termin 18 ist der früheste. -/
-example : wirksamZum regelAbs1 11 = 18 ∧ istTermin regelAbs1 18 = true ∧ 13 ≤ 18 := by decide
+/-- `wirksamZum_ist_frueheste`: Kündigung im Monat 11, Frist bis 13: Der Termin 12 liegt davor, der Termin 18 ist der früheste. -/
+example : wirksamZum regelAbs1 11 = 18 ∧ istTermin regelAbs1 12 = true ∧ ¬ 13 ≤ 12 ∧
+    istTermin regelAbs1 18 = true ∧ 13 ≤ 18 := by decide
+
+/-- Gegenseite der Grenze von Frage 3: Mit erstem Termin im Monat 11 wirkt die Kündigung im Monat 9 schon zu 11. -/
+example : wirksamZum { ersterTermin := 11, frist := 2 } 9 = 11 ∧ wirksamZum regelAbs1 9 = 12 := by decide
 
 /-- `abs1_rechtzeitig_bis_monat_10` und die Gegenseite: Monat 10 wirkt zu 12, Monat 11 erst zu 18. -/
 example : wirksamZum regelAbs1 10 = 12 ∧ wirksamZum regelAbs1 11 = 18 := by decide
