@@ -540,6 +540,7 @@ import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.Dienstunfall
 import AustrianLawLean.BKUVG.Hinterbliebenenrente
+import AustrianLawLean.BKUVG.HinterbliebenenrenteAllaussagen
 import AustrianLawLean.BKUVG.Leistungen
 import AustrianLawLean.BKUVG.Pflichtversicherung
 import AustrianLawLean.BKUVG.Versehrtenrente
@@ -1195,6 +1196,7 @@ import AustrianLawLean.Fragen.Heeresgebuehren
 import AustrianLawLean.Fragen.Heimarbeit
 import AustrianLawLean.Fragen.Heimopfer
 import AustrianLawLean.Fragen.Heizkosten
+import AustrianLawLean.Fragen.Hinterbliebenenrenten
 import AustrianLawLean.Fragen.Hunde
 import AustrianLawLean.Fragen.HundefuehrenNoe
 import AustrianLawLean.Fragen.Immobiliengesellschaft
