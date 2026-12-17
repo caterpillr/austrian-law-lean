@@ -10,6 +10,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "NOR40057724",
+      "hash": "sha256:d646dc64a8f0f494d587e07e4f542c0736d09dd6577985b198f7b048a60762d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Anspruch.lean"
       ]
@@ -20,6 +23,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "NOR40124551",
+      "hash": "sha256:dee591ad67c9d3965088761ab07e32d78def6b6154a129e999de253fb0d5a734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Anspruch.lean",
         "AustrianLawLean/Faelle/Haftentschaedigung.lean"
@@ -31,6 +37,9 @@
       "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40124552",
+      "hash": "sha256:9405400b3f334e03a9e2002fc191d951c965f386deed37721baba8901ae67499",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Anspruch.lean",
         "AustrianLawLean/StEG/Hoehe.lean",
@@ -43,6 +52,9 @@
       "art": "§",
       "nummer": "4",
       "dokumentnummer": "NOR40057727",
+      "hash": "sha256:b509bc4213c5bd269242399302e0735ce988abb721f370a64c6792f0d1927145",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Anspruch.lean"
       ]
@@ -53,6 +65,9 @@
       "art": "§",
       "nummer": "5",
       "dokumentnummer": "NOR40124553",
+      "hash": "sha256:139db12e97f635f4872c6a7c7a3297266c01bc79f334918b123b4478f5b09e9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Hoehe.lean",
         "AustrianLawLean/Faelle/Haftentschaedigung.lean"
@@ -64,6 +79,9 @@
       "art": "§",
       "nummer": "6",
       "dokumentnummer": "NOR40057729",
+      "hash": "sha256:39b6c9753341f41274ad7f0fbcfd6e76e4133454b34781995a3b554cb90fe86c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Hoehe.lean"
       ]
@@ -74,6 +92,9 @@
       "art": "§",
       "nummer": "7",
       "dokumentnummer": "NOR40057730",
+      "hash": "sha256:9106c05f6667cb07bd45103395f875422a21641f82d13c43c9e45dd0111dc6d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Verfahren.lean"
       ]
@@ -84,6 +105,9 @@
       "art": "§",
       "nummer": "8",
       "dokumentnummer": "NOR40057731",
+      "hash": "sha256:63f71cc508b722ef6c055cfa0494f5abaccb829ecd01f7a192b1a21f934f7c27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Verfahren.lean",
         "AustrianLawLean/Faelle/Haftentschaedigung.lean"
@@ -95,6 +119,9 @@
       "art": "§",
       "nummer": "9",
       "dokumentnummer": "NOR40057732",
+      "hash": "sha256:bdad784df644e19999632b1657a381135976d5b35efcc1c2d7f3b3777f798e51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Verfahren.lean",
         "AustrianLawLean/Faelle/Haftentschaedigung.lean"
@@ -106,6 +133,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "NOR40057733",
+      "hash": "sha256:618a78143498e70bf58e6b42bca66c3609a1244dedb6c261bf7da726ae8c9271",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Anspruch.lean"
       ]
@@ -116,6 +146,9 @@
       "art": "§",
       "nummer": "11",
       "dokumentnummer": "NOR40057734",
+      "hash": "sha256:024bd5ac0cb186f5dbfc08ee7a167805eab3105df3da0f86def78638a8b4581e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Verfahren.lean"
       ]
@@ -126,6 +159,9 @@
       "art": "§",
       "nummer": "12",
       "dokumentnummer": "NOR40057735",
+      "hash": "sha256:f33df5fe2d1e462320d9d5bb08bd06ca3c78dddfb4a7806b53234177719e51d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-16",
       "dateien": [
         "AustrianLawLean/StEG/Verfahren.lean"
       ]
