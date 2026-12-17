@@ -88,6 +88,8 @@ keine Rechtsprechung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 10, 36 Wiener Leichen- und Bestattungsgesetz (Tot- und Fehlgeburt, Anzeigepflicht in der Reihenfolge, vier Wochen Unterbringung) | `einordnung_gewichtsgrenze`, `einordnung_laengengrenze`, `anzeigegruppe_erste`, `zusage_ersetzt_familie`, `unterbringung_grenze`
+
 namespace AustrianLawLean.WrLBG.Totenbeschau
 
 open AustrianLawLean.Grundlagen.Wertung Wertung

@@ -62,6 +62,8 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 13 Wiener Leichen- und Bestattungsgesetz (Privatobduktion: Zustimmung, Todesbescheinigung, Arzt, Räume) | `lebzeiten_genuegt`, `angehoerige_eine_verweigert`, `privatobduktion_hindernis_schlaegt_offen`, `keine_angehoerigen_offen`
+
 namespace AustrianLawLean.WrLBG.Obduktion
 
 open AustrianLawLean.Grundlagen.Wertung Wertung

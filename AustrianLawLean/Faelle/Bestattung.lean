@@ -44,6 +44,8 @@ RIS, Fassung vom 13. Dezember 2026, CC BY 4.0. Wiener Leichen- und Bestattungsge
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Der Todesfall in der Mietwohnung (fiktiv), Wiener Leichen- und Bestattungsgesetz §§ 2, 19, 25a, 28, 30 | `anzeige`, `frist`, `art`, `urne`, `ausfolgung`
+
 namespace AustrianLawLean.Faelle.Bestattung
 
 open AustrianLawLean.WrLBG

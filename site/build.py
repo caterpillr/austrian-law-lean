@@ -295,7 +295,7 @@ THEMEN_ZUSATZ = {8: "Querschnitt und Grundlagen"}
 # Hauptthema eines Moduls nach seinem Verzeichnis (Gesetz); Ausnahmen je Datei in `THEMA_DATEI`.
 # Ein neues Gesetzesverzeichnis braucht hier einen Eintrag, sonst steht es unter „Weitere“.
 THEMA_GESETZ = {
-    1: "EheG EPG KBGG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG",
+    1: "EheG EPG KBGG FamZeitbG FMedG IVFFondsG FLAG PatVG OTPG NAeG UVG VKG AussStrG GKTG ErbStG AerzteG KAKuG GuKG UbG HeimAufG AMG ApothekenG PStG RelKEG TEG WrLBG",
     2: "AMPFG AMSG APG APSG APflG ARG ASVG ASchG AUeG AVRAG AZG AlVG AngG ArbVG AuslBG BAG BBG BEinstG BMSVG BPGG BSVG "
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG DLSG "
        "WrKGG WrJSchG BgldJSchG KOVG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG",
@@ -1494,7 +1494,7 @@ def sortier_schluessel(titel: str) -> tuple:
 # deren Seite. Die Gruppen sind dieselben wie bei den Fällen.
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
-    "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
+    "Bestattung": 1, "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,

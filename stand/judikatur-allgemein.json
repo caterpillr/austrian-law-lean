@@ -1430,6 +1430,42 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §25",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Urne.lean"
+      ],
+      "notiz": "Ra 2021/11/0167 (4. 5. 2023), Rechtssatz ECLI:AT:VWGH:2023:RA2021110167.L01 und Entscheidungstext gelesen (Fassung LGBl. Nr. 50/2018); Anwendung auf die geltende Fassung ist keine Entscheidung; Rechtssätze zum äußeren Erscheinungsbild betreffen ältere Fassung (§ 25 Abs 8 aF, § 25a Abs 3 aF)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Totenbeschau.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 1, 2, 10 (Abfrage der Norm 'LeichenbestattungsG Wr. 2004' bei Vwgh, Vfgh, Lvwg und Suchworte bei Justiz)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Obduktion.lean"
+      ],
+      "notiz": "keine Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "LeichenbestattungsG Wr 2004 §19",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrLBG/Bestattung.lean"
+      ],
+      "notiz": "keine Treffer zu §§ 18, 19, 27, 28, 30"
     }
   ]
 }

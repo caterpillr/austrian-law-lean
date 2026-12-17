@@ -114,6 +114,8 @@ Bestattungsanlagen (siehe `WrLBG/Urne.lean`); zu §§ 18, 19, 27, 28 und 30 gibt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 18, 19, 27, 28, 30 Abs 2 und 3 Wiener Leichen- und Bestattungsgesetz (fünf Tage mit Wochenend- und Feiertagsregel, Kosten der Stadt, Bestattungsart, Enterdigung, nahe Angehörige) | `fristende_ge_roh`, `fristende_lesarten_weichen_ab`, `stadt_kosten_null_gdw`, `seuche_feuerpflicht`, `verfuegung_geht_vor`, `enterdigungsweg_genau_halbes_jahr`, `lebensgefaehrte_unterschied`
+
 namespace AustrianLawLean.WrLBG.Bestattung
 
 open AustrianLawLean.AVG.Fristen

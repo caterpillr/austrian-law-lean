@@ -113,6 +113,8 @@ Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gat
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 25, 25a, 30 Abs 5 bis 7 Wiener Leichen- und Bestattungsgesetz, VwGH Ra 2021/11/0167 (Urne in der Wohnung, Privatbegräbnisstätte für Asche, Verstreuen) | `urne_ohne_eigentuemerzustimmung`, `urne_hindernis_schlaegt_offen`, `areal_anlage_nie_bewilligungsfaehig`, `verstreuen_nur_im_streubereich`, `beendigungsanzeige_grenze`
+
 namespace AustrianLawLean.WrLBG.Urne
 
 open AustrianLawLean.Grundlagen.Wertung Wertung
