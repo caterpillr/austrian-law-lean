@@ -13,7 +13,7 @@ am 17. Dezember 2026 gegen den RIS-Text gelesen; Punktwerte, Höchstpunkte je Gr
 darüber hinaus für **jede** Eingabe gilt, und zeigt es an Zahlenbeispielen:
 
 * Die Summen der Anlagen sind **scharf**: Es gibt Profile mit genau 100, 95 und 115 Punkten
-  (`hoechstpunkte_scharf_a`, `_b`, `_c`).
+  (`hoechstpunkte_scharf_a`, `hoechstpunkte_scharf_b`, `hoechstpunkte_scharf_c`).
 * Die **Altersstufen** sind beidseitig genau (`alterA_stufen`, `alterB_stufen`, `alterC_stufen`) und
   nie vorteilhaft für Ältere (`alter_antiton`).
 * **Jede Verbesserung hilft**: Ist ein Profil in jedem Kriterium mindestens so günstig, hat es nie weniger Punkte
@@ -22,15 +22,17 @@ darüber hinaus für **jede** Eingabe gilt, und zeigt es an Zahlenbeispielen:
   `zulassungFachkraft_mono_punkte`, `zulassungSchluesselkraft_mono_punkte`).
 * **Anlage A: ohne Qualifikationspunkte nie 70** (`anlageA_ohne_qualifikation_nie_70`); wer 70 erreicht, hat
   mindestens 20 Qualifikationspunkte (`anlageA_70_braucht_qualifikation`). In keiner der Anlagen A bis C
-  schließt das Alter allein die Mindestpunkte aus (`alter_sperrt_nicht`).
+  macht ein Alter die Mindestpunkte unerreichbar: Zu jedem Alter gibt es ein Profil mit den Mindestpunkten
+  (`alter_sperrt_nicht`, Zeuge ist das Höchstprofil mit diesem Alter).
 * **Sprachpunkte sättigen**: Mit Deutsch B1 und Englisch B1 sind die 25 Punkte der Anlagen B und C voll,
   weitere Sprachen ändern nichts (`spracheBC_gedeckelt`); in Anlage A genügt Deutsch A2 (`spracheA_deutsch_a2`).
-* **Englisch A1** zählt nur in Anlage A (`englisch_a1_nur_anlage_a`).
+* **Englisch A1** zählt im Modell nur in Anlage A; Beispiel und Gegenbeispiel zu ‚Sprachpunkte A höchstens B/C‘
+  (`englisch_a1_beispiel_anlage_a`).
 * **Mindestentgelt der sonstigen Schlüsselkraft** (§ 12b Z 1): die Grenze liegt bei ungerader Höchstbeitragsgrundlage
   auf der aufgerundeten Hälfte (`entgelt_schluesselkraft_grenze`), das Entgelt wirkt nur in eine Richtung
   (`zulassungSchluesselkraft_mono_entgelt`).
 * **Blaue Karte EU** (§ 12c Abs 1): eine Erhöhung durch Verordnung kann die Zulassung nur erschweren
-  (`blaueKarte_faktor_antiton`).
+  (`blaueKarte_faktor_antiton`); mehr Jahresgehalt macht sie nie schwerer (`blaueKarte_gehalt_mono`).
 
 Zitate (Wortlaut der Norm, RIS):
 * **§ 12b Z 1 AuslBG:** „die erforderliche Mindestpunkteanzahl für die in Anlage C angeführten Kriterien erreichen
@@ -43,7 +45,7 @@ Zitate (Wortlaut der Norm, RIS):
 ## Rechtsprechung
 
 Keine eigene Abfrage in diesem Modul. Die Rechtssätze zu `§ 12a` und `§ 12b Z 1` (VwGH Ra 2023/09/0009,
-`ECLI:AT:VWGH:2024:RA2023090009.L01`) stehen im Kopf von `AuslBG.Punkte`; `fachkraft_ausbildung_nicht_durch_punkte_ersetzbar`
+`ECLI:AT:VWGH:2024:RA2023090009.L01`) stehen im Kopf von `AuslBG.Punkte`; `fachkraft_ohne_ausbildung_nie_zugelassen`
 bildet nur den Wortlaut von § 12a Abs 1 Z 1 und Z 2 als zwei getrennte Voraussetzungen ab, nicht mehr.
 
 ## Befunde
@@ -244,7 +246,7 @@ theorem alter_antiton (a b : Nat) (h : a ≤ b) :
   · unfold alterC; repeat' split
     all_goals omega
 
-/-- Beispiele der Grenzen: 35 und 36 Jahre (Anlage A), 30 und 31 (B), 40 und 41 (C). -/
+/-- Beispiele der Grenzen: 35 und 36, 45 und 46 Jahre (Anlage A), 30 und 31, 50 und 51 (B), 40 und 41 (C). -/
 example :
     alterA 35 = 20 ∧ alterA 36 = 15 ∧ alterA 45 = 10 ∧ alterA 46 = 0 ∧
     alterB 30 = 15 ∧ alterB 31 = 10 ∧ alterB 50 = 5 ∧ alterB 51 = 0 ∧
@@ -417,13 +419,18 @@ theorem alter_sperrt_nicht (a : Nat) :
     unfold mindestpunkteC
     omega
 
-/-- § 12a Abs 1 Z 1 und Z 2 sind getrennte Voraussetzungen: Es gibt ein Profil der Anlage B mit den
-    Mindestpunkten, dem trotzdem ohne einschlägige abgeschlossene Berufsausbildung die Zulassung
-    versagt wird (hier mit dem Grund `berufsausbildungFehlt`, `einschlaegigeAusbildung := false`). -/
-theorem fachkraft_ausbildung_nicht_durch_punkte_ersetzbar :
-    ∃ p : ProfilB, mindestpunkteB ≤ punkteB p ∧
-      zulassungFachkraft p true false 300000 280000 10000 true = .abgelehnt .berufsausbildungFehlt :=
-  ⟨hoechstB, by decide, by decide⟩
+/-- § 12a Abs 1 Z 1 und Z 2 sind getrennte Voraussetzungen: Ohne einschlägige abgeschlossene Berufsausbildung
+    (Eingabe `einschlaegigeAusbildung := false`) wird im Modell **jedes** Profil der Anlage B nicht zugelassen,
+    gleich wie viele Punkte es hat. Dass Punkte vorhanden sein können, zeigt der Zeuge `hoechstB` (95 Punkte). Im
+    Modell ist die Ausbildung ein eigener Parameter neben dem Punktekriterium `berufsausbildung`; wie beide
+    zusammenhängen, regelt `AuslBG.Punkte` nicht. -/
+theorem fachkraft_ohne_ausbildung_nie_zugelassen :
+    (∀ (p : ProfilB) (m : Bool) (e m' u : Nat) (a : Bool),
+      zulassungFachkraft p m false e m' u a ≠ .zugelassen) ∧
+    (mindestpunkteB ≤ punkteB hoechstB ∧
+      zulassungFachkraft hoechstB true false 300000 280000 10000 true = .abgelehnt .berufsausbildungFehlt) := by
+  refine ⟨fun p m e m' u a => ?_, by decide, by decide⟩
+  cases m <;> simp [zulassungFachkraft, ersterGrund]
 
 /-! ## Sprachpunkte -/
 
@@ -442,9 +449,9 @@ theorem spracheA_deutsch_a2 (s : Sprachen) (h : 2 ≤ s.deutsch.rang) : spracheA
     revert h; cases s.deutsch <;> simp [Stufe.rang, stufeA]
   omega
 
-/-- Englisch auf A1 bringt nur in Anlage A Punkte (5), in den Anlagen B und C keinen; die Sprachpunkte
-    von A sind also nicht allgemein höchstens die von B und C. -/
-theorem englisch_a1_nur_anlage_a :
+/-- Beispiel und Gegenbeispiel: Englisch auf A1 bringt in Anlage A 5 Punkte, in den Anlagen B und C keinen
+    (Tabellen). Daraus folgt für alle Sprachkenntnisse nicht `spracheA s ≤ spracheBC s`: Der Satz ist falsch. -/
+theorem englisch_a1_beispiel_anlage_a :
     spracheA { englisch := .a1 } = 5 ∧ spracheBC { englisch := .a1 } = 0 ∧
     ¬ (∀ s : Sprachen, spracheA s ≤ spracheBC s) := by
   refine ⟨by decide, by decide, fun h => ?_⟩
@@ -471,14 +478,14 @@ theorem zulassungSchluesselkraft_mono_entgelt (p : ProfilC) (hbg e e' : Nat) (a 
     (have h3 : hbg ≤ 2 * e' := by omega) <;>
     simp [zulassungSchluesselkraft, entgeltSchluesselkraftOk, ersterGrund, h1, h3]
 
-/-- Beispiel: bei der Höchstbeitragsgrundlage 2026 (693 000 Cent) genügt 346 500; für eine ungerade Grundlage
-    wie 693 001 erst 346 501. -/
+/-- Beispiel: bei der Höchstbeitragsgrundlage 2026 (693 000 Cent) genügt 346 500; der Satz gilt für jede Eingabe; die
+    Grundlage 30 mal täglich ist im Modell stets gerade, eine ungerade wie 693 001 kommt dort nicht vor und zeigt nur die Rundungsrichtung: erst 346 501. -/
 example :
     entgeltSchluesselkraftOk 693000 346500 = true ∧ entgeltSchluesselkraftOk 693000 346499 = false ∧
     entgeltSchluesselkraftOk 693001 346500 = false ∧ entgeltSchluesselkraftOk 693001 346501 = true := by
   decide
 
-/-! ## Blaue Karte EU (§ 12c Abs 1) und Fachkraft: Entgelt und Faktor -/
+/-! ## Blaue Karte EU (§ 12c Abs 1): Gehalt und Faktor -/
 
 /-- Eine Erhöhung des Faktors durch Verordnung (100 bis 150 vH des Durchschnitts) kann die Zulassung nie
     erleichtern: Wer beim höheren Faktor zugelassen wird, wird es auch beim niedrigeren. -/
@@ -545,7 +552,8 @@ example :
 
 /-- Beispiele zu `zulassungSchluesselkraft_mono_entgelt` und `zulassungHochqualifiziert_mono`:
     mit 346 500 Cent zugelassen, mit 400 000 ebenfalls; `forscherin` ist zugelassen, ebenso mit Auszeichnung
-    zusätzlich. -/
+    zusätzlich (die Qualifikation ist dort schon auf 40 gedeckelt, die Punktzahl steigt nicht; der Satz sagt nur,
+    dass sie nie sinkt). -/
 example :
     zulassungSchluesselkraft akademikerC hoechstbeitragsgrundlageMonat2026 346500 true = .zugelassen ∧
     zulassungSchluesselkraft akademikerC hoechstbeitragsgrundlageMonat2026 400000 true = .zugelassen ∧
@@ -563,8 +571,8 @@ example :
     punkteA { absolventA with forschung := true, auszeichnung := true } = 55 := by
   decide
 
-/-- Anlage B: Das Profil `facharbeiter` (68 Punkte) gewinnt mit drei Jahren weniger Lebensalter nichts, weil
-    33 und 30 verschieden gewertet werden: bis 30 Jahre 15 statt 10 (Rechenbeispiel zu `punkteB_mono`). -/
+/-- Anlage B: Das Profil `facharbeiter` (68 Punkte) gewinnt mit drei Jahren weniger Lebensalter 5 Punkte:
+    bis 30 Jahre 15 statt 10 (Rechenbeispiel zu `punkteB_mono`). -/
 example :
     ProfilB.besser facharbeiter { facharbeiter with alter := 30 } ∧
     punkteB facharbeiter = 68 ∧ punkteB { facharbeiter with alter := 30 } = 73 := by
