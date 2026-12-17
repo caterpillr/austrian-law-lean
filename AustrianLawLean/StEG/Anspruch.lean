@@ -21,19 +21,30 @@ Zitate:
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein Treffer (0 Treffer, nur diese Norm abgefragt), zu § 2 und § 3 die Rechtssätze unten (im RIS gelesen).
-* **OGH RS0122965** (ECLI:AT:OGH0002:2007:RS0122965): „Eine Haft ist ungerechtfertigt iSd § 2 Abs 1 Z 2 StEG 2005, wenn der Straftäter von dem Vorwurf, der Anlass zu seiner Verhaftung gegeben hatte, endgültig „losgelöst“ wurde, auch wenn formell kein Freispruch oder ein „Außer Verfolgung-Setzen“ erfolgte, sondern eine Verurteilung wegen einer (wenngleich strafrechtlich als Einheit anzusehenden) Tat, die aber keinen Anlass zur Verhängung einer Haft gegeben hätte.“ Das Modell führt dafür den Ausgang `Ausgang.endgueltigLosgeloest` (Satz `losgeloest_ist_ungerechtfertigt`).
-* **OGH RS0131057** (ECLI:AT:OGH0002:2016:RS0131057): „Die Abweisung eines Antrags auf Anordnung der Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB ist als Freispruch iSd § 2 Abs 1 Z 2 StEG 2005 anzusehen.“ Das Modell führt dafür den Ausgang `Ausgang.unterbringungAbgewiesen`.
-* **OGH RS0131058** (ECLI:AT:OGH0002:2016:RS0131058): Bei Verneinung der Anlasstat durch die Geschworenen und Abweisung des Unterbringungsantrags „ist eine solche Abweisung bei Anwendung des § 3 Abs 2 StEG einem Freispruch gemäß § 259 Z 3 StPO gleichzuhalten, sodass der Tatverdacht nicht berücksichtigt werden darf.“ Das Feld `Lage.freispruchOhneVerdachtslage` ist so zu füllen.
-* **OGH RS0123973** (ECLI:AT:OGH0002:2008:RS0123973): „Die Bestimmung des § 3 Abs 2 2. Satz StEG 2005, wonach die Verdachtslage im Fall eines Freispruchs nach § 259 Z 3 StPO 1975 nicht berücksichtigt werden kann, ist auf den Fall eines Freispruchs nach § 336 StPO 1975 analog anzuwenden.“ (Analogie des OGH, gleiches Feld.)
-* **OGH RS0123972** (ECLI:AT:OGH0002:2008:RS0123972): Haftgründe „reichen für sich alleine nie für eine Anhaltung aus“ und „können für sich genommen nicht zu einer Mäßigung der Entschädigung nach einem [...] „qualifizierten“ Freispruch gemäß § 259 Z 3 StPO führen“. Das Modell rechnet die Minderung nicht (Ermessen), es sagt nur, welche Gründe das Gericht berücksichtigen kann.
-* **OGH RS0087692** (ECLI:AT:OGH0002:1986:RS0087692, zur Fassung vor 2005, Z 1 inhaltsgleich): Der Ersatzanspruch setzt einen Rechtswidrigkeitszusammenhang voraus, „Wäre auch bei gesetzmäßigem Vorgehen die strafgerichtliche Anhaltung [...] erfolgt, so besteht kein Ersatzanspruch.“ Nicht modelliert (Kausalitätsfrage, Tatsache).
+* **OGH RS0122965** (ECLI:AT:OGH0002:2007:RS0122965): »Eine Haft ist ungerechtfertigt iSd § 2 Abs 1 Z 2 StEG 2005, wenn der Straftäter von dem Vorwurf, der Anlass zu seiner Verhaftung gegeben hatte, endgültig ‚losgelöst‘ wurde, auch wenn formell kein Freispruch oder ein ‚Außer Verfolgung-Setzen‘ erfolgte, sondern eine Verurteilung wegen einer (wenngleich strafrechtlich als Einheit anzusehenden) Tat, die aber keinen Anlass zur Verhängung einer Haft gegeben hätte.« Dieser Rechtssatz erging zur Fassung vor dem Budgetbegleitgesetz 2011 (ohne „in Ansehung dieser Handlung“); der OGH hat ihn für die geltende Fassung nicht fortgeführt (siehe `## Spannungen`). Das Modell führt dafür den Ausgang `Ausgang.endgueltigLosgeloest`, der nach der geltenden Fassung keine ungerechtfertigte Haft ergibt (Satz `losgeloest_nicht_ungerechtfertigt`).
+* **OGH RS0131057** (ECLI:AT:OGH0002:2016:RS0131057): »Die Abweisung eines Antrags auf Anordnung der Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB ist als Freispruch iSd § 2 Abs 1 Z 2 StEG 2005 anzusehen.« Das Modell führt dafür den Ausgang `Ausgang.unterbringungAbgewiesen`.
+* **OGH RS0131058** (ECLI:AT:OGH0002:2016:RS0131058): Bei Verneinung der Anlasstat durch die Geschworenen und Abweisung des Unterbringungsantrags »ist eine solche Abweisung bei Anwendung des § 3 Abs 2 StEG einem Freispruch gemäß § 259 Z 3 StPO gleichzuhalten, sodass der Tatverdacht nicht berücksichtigt werden darf.« Das Feld `Lage.freispruchOhneVerdachtslage` ist so zu füllen.
+* **OGH RS0123973** (ECLI:AT:OGH0002:2008:RS0123973): »Die Bestimmung des § 3 Abs 2 2. Satz StEG 2005, wonach die Verdachtslage im Fall eines Freispruchs nach § 259 Z 3 StPO 1975 nicht berücksichtigt werden kann, ist auf den Fall eines Freispruchs nach § 336 StPO 1975 analog anzuwenden.« (Analogie des OGH, gleiches Feld.)
+* **OGH RS0123972** (ECLI:AT:OGH0002:2008:RS0123972): Haftgründe »reichen für sich alleine nie für eine Anhaltung aus« und »können für sich genommen nicht zu einer Mäßigung der Entschädigung nach einem [...] ‚qualifizierten‘ Freispruch gemäß § 259 Z 3 StPO führen«. Das Modell rechnet die Minderung nicht (Ermessen), es sagt nur, welche Gründe das Gericht berücksichtigen kann.
+* **OGH RS0087692** (ECLI:AT:OGH0002:1986:RS0087692, zur Fassung vor 2005, Z 1 inhaltsgleich): Der Ersatzanspruch setzt einen Rechtswidrigkeitszusammenhang voraus, »Wäre auch bei gesetzmäßigem Vorgehen die strafgerichtliche Anhaltung [...] erfolgt, so besteht kein Ersatzanspruch.« Nicht modelliert (Kausalitätsfrage, Tatsache).
 
 ## Lesarten und Anwendungen (nicht im Wortlaut)
 
 * **„soweit“ in § 3 Abs 1 Z 2 bis 5 (Lesart):** Das Gesetz schließt die Haftung aus, „soweit“ der Ausschlussgrund vorliegt. Das Modell behandelt Z 2 bis 5 als Ausschluss des ganzen Anspruchs dieses Falls, weil die Gründe („nur deshalb nicht verfolgt“, „nur deshalb eine günstigere“) den Verfahrensausgang als Ganzes betreffen; ein teilweiser Ausschluss ist nicht modelliert. Z 1 (Anrechnung) rechnet dagegen tageweise (`StEG.Hoehe`, ebenfalls Lesart).
 * **Mehrere Fälle (Anwendung):** Ein Sachverhalt kann gesetzwidrige und ungerechtfertigte Haft zugleich erfüllen; `pruefe` führt alle drei Fälle auf und rechnet nicht zusammen, ob dadurch ein höherer Ersatz zusteht.
 * **Mitverschulden bei der Wiederaufnahme (Anwendung):** § 4 Abs 1 spricht von einem Verschulden „an ihrer Festnahme oder Anhaltung“; das Modell lässt es nur bei einem Freiheitsentzug zu (`Lage.freiheitsentzug`), auch bei der Wiederaufnahme (Strafhaft ist Anhaltung).
-* **Die Rechtssätze zum Ausgang (Ausdehnung durch den OGH):** `Ausgang.unterbringungAbgewiesen` und `Ausgang.endgueltigLosgeloest` sind in § 2 Abs 1 Z 2 nicht genannt; sie folgen den Rechtssätzen RS0131057 und RS0122965.
+* **Die Rechtssätze zum Ausgang (Ausdehnung durch den OGH):** `Ausgang.unterbringungAbgewiesen` und `Ausgang.endgueltigLosgeloest` sind in § 2 Abs 1 Z 2 nicht genannt; `unterbringungAbgewiesen` folgt dem Rechtssatz RS0131057, `endgueltigLosgeloest` folgt dem Wortlaut der geltenden Fassung („in Ansehung dieser Handlung“) und OGH 1 Ob 116/17s, nicht dem älteren Rechtssatz RS0122965.
+
+## Spannungen
+
+### Der ältere Rechtssatz zur „Loslösung“ gilt für die Fassung vor 2011, die geltende Fassung verlangt Freispruch in Ansehung der Tat
+**Art:** Novelle
+
+**Wortlaut:** § 2 Abs 1 Z 2 StEG 2005 (`NOR40124551`): „wegen des Verdachts einer strafbaren Handlung festgenommen oder in Haft gehalten wurde und in der Folge durch ein inländisches Strafgericht in Ansehung dieser Handlung freigesprochen oder außer Verfolgung gesetzt wurde (ungerechtfertigte Haft)“
+
+**Rechtsprechung:** OGH RS0122965 (1 Ob 169/07w, 22. 10. 2007): »Eine Haft ist ungerechtfertigt iSd § 2 Abs 1 Z 2 StEG 2005, wenn der Straftäter von dem Vorwurf, der Anlass zu seiner Verhaftung gegeben hatte, endgültig ‚losgelöst‘ wurde«. Dagegen OGH 1 Ob 116/17s (15. 11. 2017, im Rechtssatz RS0122965 als »Abweichend« geführt, Beisatz T3): Ein Anspruch nach § 2 Abs 1 Z 2 StEG 2005 idF BBG 2011 »steht nur einer Person zu, die in Ansehung der – den Anlass zur Anhaltung oder Festnahme bietenden – einheitlichen Tat als historisches Geschehen („in Ansehung dieser Handlung“) überhaupt freigesprochen oder außer Verfolgung gesetzt wird; nicht aber dann, wenn sie zwar wegen derselben Tat, aber wegen einer anderen als in der Anklage angenommenen strafbaren Handlung verurteilt wird.«
+
+**Modell:** Das Modell nimmt Freiheitsentzug ab 1. Jänner 2011 an und folgt dem Wortlaut der geltenden Fassung und 1 Ob 116/17s: `Ausgang.endgueltigLosgeloest` ergibt keine ungerechtfertigte Haft (`losgeloest_nicht_ungerechtfertigt`, `beispiel_losgeloest`). Für Haft vor 2011 (Übergangsrecht nicht modelliert) trüge RS0122965.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
@@ -85,7 +96,7 @@ inductive Ausgang where
   | ausserVerfolgung
   /-- Die Abweisung des Antrags auf Unterbringung in einer Anstalt für geistig abnorme Rechtsbrecher nach § 21 Abs 1 StGB gilt als Freispruch (OGH RS0131057). -/
   | unterbringungAbgewiesen
-  /-- Weder Freispruch noch Außerverfolgungsetzung, aber vom Vorwurf endgültig „losgelöst“ (Verurteilung wegen einer Tat, die keine Haft gerechtfertigt hätte; OGH RS0122965). -/
+  /-- Weder Freispruch noch Außerverfolgungsetzung, aber vom Vorwurf endgültig „losgelöst“ (Verurteilung wegen derselben Tat, aber einer anderen strafbaren Handlung, die keine Haft gerechtfertigt hätte). Nach RS0122965 zur Fassung vor 2011 eine ungerechtfertigte Haft, nach der geltenden Fassung und OGH 1 Ob 116/17s nicht. -/
   | endgueltigLosgeloest
   /-- Verurteilung wegen der Handlung, laufendes Verfahren oder jeder andere Ausgang. -/
   | sonstiger
@@ -177,12 +188,12 @@ def gesetzwidrigWirksam (l : Lage) : Wertung :=
     (if l.bindend then .ja else l.gesetzwidrig)
   else .nein
 
-/-- § 2 Abs 1 Z 2: ungerechtfertigte Haft (mit den Rechtssätzen RS0131057 und RS0122965 zum Ausgang). -/
+/-- § 2 Abs 1 Z 2: ungerechtfertigte Haft (mit dem Rechtssatz RS0131057 zum Ausgang; `endgueltigLosgeloest` gehört nicht dazu, siehe `## Spannungen`). -/
 def ungerechtfertigt (l : Lage) : Bool :=
   l.freiheitsentzug && l.verdacht && l.inlaendischesGericht &&
     (match l.ausgang with
-     | .freispruch | .ausserVerfolgung | .unterbringungAbgewiesen | .endgueltigLosgeloest => true
-     | .sonstiger => false)
+     | .freispruch | .ausserVerfolgung | .unterbringungAbgewiesen => true
+     | .endgueltigLosgeloest | .sonstiger => false)
 
 /-- § 2 Abs 1 Z 3: Wiederaufnahme mit Freispruch, Außerverfolgungsetzung oder milderer neuer Entscheidung. -/
 def wiederaufnahmeErfuellt (l : Lage) : Bool :=
@@ -299,11 +310,11 @@ theorem pruefeArt_exakt (l : Lage) (a : Haftart) :
   refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩ <;>
     simp [Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert, pruefeArt, gesetzwidrigWirksam, hi, hf, hb]
 
-/-- **Satz (Rechtsprechung RS0122965):** Wer von dem Vorwurf endgültig losgelöst wurde, hat eine ungerechtfertigte Haft erlitten, auch ohne formellen Freispruch
-    (Voraussetzung: Freiheitsentzug wegen Verdachts, inländisches Gericht). -/
-theorem losgeloest_ist_ungerechtfertigt (l : Lage) (hf : l.freiheitsentzug = true) (hv : l.verdacht = true)
-    (hg : l.inlaendischesGericht = true) (ha : l.ausgang = .endgueltigLosgeloest) : ungerechtfertigt l = true := by
-  simp [ungerechtfertigt, hf, hv, hg, ha]
+/-- **Satz (Rechtsprechung 1 Ob 116/17s, Wortlaut der geltenden Fassung):** Wer wegen derselben Tat, aber einer anderen strafbaren Handlung verurteilt
+    wurde (`Ausgang.endgueltigLosgeloest`), hat nach der geltenden Fassung keine ungerechtfertigte Haft erlitten; der ältere Rechtssatz RS0122965 gilt für die
+    Fassung vor 2011 (Lesart des OGH, siehe `## Spannungen`). -/
+theorem losgeloest_nicht_ungerechtfertigt (l : Lage) (ha : l.ausgang = .endgueltigLosgeloest) : ungerechtfertigt l = false := by
+  simp [ungerechtfertigt, ha]
 
 /-- **Satz (§ 10, Bindung):** Hat ein inländisches Gericht die Rechtswidrigkeit rechtskräftig ausgesprochen und stammt der Freiheitsentzug von einer inländischen
     Stelle, besteht der Anspruch dem Grunde nach, gleich welche Wertung `gesetzwidrig` sonst hat. -/
@@ -423,9 +434,9 @@ theorem beispiel_gesetzwidrig_ausgaenge :
 theorem beispiel_bindung :
     pruefeArt { muster with bindend := true } .gesetzwidrig = .anspruch ⟨false, false, true⟩ := by decide
 
-/-- Beispiel (RS0122965): Verurteilung wegen einer Tat, die keine Haft gerechtfertigt hätte, ist bei endgültiger Loslösung vom Vorwurf eine ungerechtfertigte Haft. -/
+/-- Beispiel (1 Ob 116/17s): Verurteilung wegen derselben Tat, aber einer anderen strafbaren Handlung, begründet nach der geltenden Fassung keinen Anspruch wegen ungerechtfertigter Haft. -/
 theorem beispiel_losgeloest :
-    pruefeArt { muster with ausgang := .endgueltigLosgeloest } .ungerechtfertigt = .anspruch ⟨true, true, true⟩ := by decide
+    pruefeArt { muster with ausgang := .endgueltigLosgeloest } .ungerechtfertigt = .nichtErfuellt := by decide
 
 /-- Beispiel (Mehrere Fälle): Ein Sachverhalt kann mehrere Fälle erfüllen; hier gesetzwidrige und ungerechtfertigte Haft zugleich. -/
 theorem beispiel_mehrere_faelle :
