@@ -13,6 +13,9 @@
       "art": "§",
       "nummer": "1",
       "dokumentnummer": "LWI40012817",
+      "hash": "sha256:5815b770868939e1ef47943f451329e88b008a8cecc355b67988a7c00818da8f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Totenbeschau.lean"
       ]
@@ -24,6 +27,9 @@
       "art": "§",
       "nummer": "2",
       "dokumentnummer": "LWI40005112",
+      "hash": "sha256:1b056d436c2caa00a8646180bb26155a33814cc91b657821fce63ab53e8625c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Totenbeschau.lean"
       ]
@@ -35,6 +41,9 @@
       "art": "§",
       "nummer": "10",
       "dokumentnummer": "LWI40016399",
+      "hash": "sha256:399a270c2ecfa40434f365129702be1e5fec13d454eb6152506c97f62ec088e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Totenbeschau.lean"
       ]
@@ -46,6 +55,9 @@
       "art": "§",
       "nummer": "13",
       "dokumentnummer": "LWI40005123",
+      "hash": "sha256:acabedd68cb6f01b8e8646aec071b441475252f54b555441833e9cc5459da5e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Obduktion.lean"
       ]
@@ -57,6 +69,9 @@
       "art": "§",
       "nummer": "18",
       "dokumentnummer": "LWI40016400",
+      "hash": "sha256:9669e3b211d574ca9564d653b49c9379f61af9e3da2b106120d1da87ebcce4f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ]
@@ -68,6 +83,9 @@
       "art": "§",
       "nummer": "19",
       "dokumentnummer": "LWI40016401",
+      "hash": "sha256:14ec359b29a30358cfed5a1616c852efec0e192d75c812f8e0b3099ac6c18d23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ]
@@ -79,6 +97,9 @@
       "art": "§",
       "nummer": "27",
       "dokumentnummer": "LWI40005139",
+      "hash": "sha256:f6f933e14944df70b1088821df134d8dcfb96d83903ca21198636699bf2dc22a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ]
@@ -90,6 +111,9 @@
       "art": "§",
       "nummer": "28",
       "dokumentnummer": "LWI40012877",
+      "hash": "sha256:6f9b77d0126dbee20648bcc87277eb0fd427c827caf5e1e1bef6b723f04c1497",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ]
@@ -101,6 +125,9 @@
       "art": "§",
       "nummer": "25",
       "dokumentnummer": "LWI40016403",
+      "hash": "sha256:a59eb0283c0e73c7d8c5f2549c75529195c58cb04fe7ddd530ca271370f592f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Urne.lean"
       ]
@@ -112,6 +139,9 @@
       "art": "§",
       "nummer": "25a",
       "dokumentnummer": "LWI40016404",
+      "hash": "sha256:1c017dedcea7ce9a309b76b5fafe23367235125b7c1236a96bb40bafd02aca2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Urne.lean"
       ]
@@ -123,6 +153,9 @@
       "art": "§",
       "nummer": "30",
       "dokumentnummer": "LWI40016406",
+      "hash": "sha256:ecbeb75d944c98bec87272c00d022b874de9ff7d4e2adf61329268a4a172c2e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Bestattung.lean",
         "AustrianLawLean/WrLBG/Urne.lean"
@@ -135,6 +168,9 @@
       "art": "§",
       "nummer": "36",
       "dokumentnummer": "LWI40016408",
+      "hash": "sha256:51e59b92da4c1268f196561d450c11b9af521d84b746af36705f201cec5d36fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-17",
       "dateien": [
         "AustrianLawLean/WrLBG/Totenbeschau.lean",
         "AustrianLawLean/WrLBG/Obduktion.lean",
