@@ -21,7 +21,7 @@ Ausgehzeiten (nicht nur ein Vergleich mit Wien).
 
 * **Älter ist nie strenger (`erlaubteZeit_monoton`):** In jedem der neun Länder gilt für jede
   Uhrzeit: Ist eine Uhrzeit für ein Alter erlaubt, dann für jedes höhere Alter auch.
-* **Sieben Länder haben dieselbe Ausgehzeit (`standard_gleich`):** Burgenland, Kärnten,
+* **Sieben Länder haben dieselbe Ausgehzeit (`standard_gleich`, bei einheitlicher Lesart der Grenzminute, siehe unten):** Burgenland, Kärnten,
   Niederösterreich, Steiermark, Tirol, Vorarlberg und Wien stimmen für jedes Alter und jede Uhrzeit
   überein (unter 14 Jahren 5:00 bis 23:00 Uhr, 14 und 15 Jahre 5:00 bis 1:00 Uhr, ab 16 frei).
 * **Oberösterreich und Salzburg sind strenger, aber nicht gegeneinander ordenbar:** Jede Uhrzeit,
@@ -31,16 +31,23 @@ Ausgehzeiten (nicht nur ein Vergleich mit Wien).
   es keine Ordnung: Ein 13-Jähriger um 22:30 Uhr ist in Salzburg erlaubt, in Oberösterreich nicht;
   ein 11-Jähriger um 21:30 Uhr ist in Oberösterreich erlaubt, in Salzburg nicht
   (`ooe_salzburg_unvergleichbar`).
-* **Genau eine Gruppe (`laender_gleich_gdw`):** Zwei Länder haben in jedem Alter und zu jeder
+* **Drei Gruppen (`laender_gleich_gdw`):** Zwei Länder haben in jedem Alter und zu jeder
   Uhrzeit dieselbe erlaubte Zeit genau dann, wenn beide zur Standardgruppe gehören oder dasselbe
   Land sind; Oberösterreich und Salzburg weichen von allen anderen ab (und voneinander).
 
-**Lesart der Grenzen (Modellentscheidung, nicht Gesetzesinhalt):** Das Modell lässt die Grenzen der
-erlaubten Zeit selbst dazugehören (`Uhrzeit.zwischen`): 23:00 Uhr und 5:00 Uhr sind für Unter-14-Jährige erlaubt, 23:01
-Uhr nicht (`grenze_standard`). Die Gesetze beschreiben die verbotene Zeit „von … Uhr bis … Uhr“; ob die genaue Minute
-der Grenze dazugehört, sagt der Wortlaut nicht (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannung
-geführt). Die Sätze dieses Moduls gelten für diese Lesart; unter der Lesart „Grenzminute verboten“
-bleiben die Ordnung der Länder und die Monotonie im Alter dieselben, nur die Grenzminute wechselt.
+**Lesart der Grenzen (Modellentscheidung, nicht Gesetzesinhalt):** Das Modell lässt in allen neun
+Ländern die Grenzen der erlaubten Zeit selbst dazugehören (`Uhrzeit.zwischen`): 23:00 Uhr und 5:00
+Uhr sind für Unter-14-Jährige erlaubt, 23:01 Uhr nicht (`grenze_standard`). Die Gesetze formulieren
+verschieden: Wien, Burgenland, Niederösterreich, Steiermark und Oberösterreich beschreiben die
+erlaubte Zeit („von … Uhr bis … Uhr“; dort liegt „Grenzminute erlaubt“ nahe), Kärnten, Salzburg, Tirol
+und Vorarlberg die verbotene Zeit (dort liegt „Grenzminute verboten“ näher). Die einheitliche Lesart
+„Grenzminute erlaubt“ geht also in vier Ländern gegen den näherliegenden Wortlaut und dient der
+Vergleichbarkeit (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannung geführt). Die Sätze dieses
+Moduls gelten für diese einheitliche Lesart. Wird die Grenzminute in allen Ländern gleich als
+verboten gelesen, bleiben Ordnung und Monotonie dieselben. Wird sie länderweise nach der Fassung
+gelesen (erlaubt in den fünf, verboten in den vier Ländern), zerfällt die Standardgruppe an den
+Grenzminuten (23:00, 1:00, 5:00) in zwei Gruppen, und `standard_gleich`, `laender_gleich_gdw` und
+`ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht.
 
 ## Nicht modelliert
 
@@ -208,5 +215,34 @@ example : erlaubteZeit .tirol 15 (Uhrzeit.um 23 30) = true :=
     in Kärnten erlaubt. -/
 example : erlaubteZeit .kaernten 12 (Uhrzeit.um 22 0) = true :=
   salzburg_strenger_als_standard .kaernten rfl 12 (Uhrzeit.um 22 0) (by decide)
+
+/-- Beidseitige Grenzen (einheitliche Lesart): Standardgruppe 14 und 15 Jahre: 1:00 erlaubt, 1:01
+    nicht, 5:00 erlaubt, 4:59 nicht; 13 gegen 14 Jahre um 0:30 Uhr; 15 gegen 16 Jahre um 3:00 Uhr. -/
+theorem grenze_14_15 :
+    erlaubteZeit .tirol 15 (Uhrzeit.um 1 0) = true ∧ erlaubteZeit .tirol 15 (Uhrzeit.um 1 1) = false ∧
+    erlaubteZeit .tirol 15 (Uhrzeit.um 5 0) = true ∧ erlaubteZeit .tirol 15 (Uhrzeit.um 4 59) = false ∧
+    erlaubteZeit .tirol 13 (Uhrzeit.um 0 30) = false ∧ erlaubteZeit .tirol 14 (Uhrzeit.um 0 30) = true ∧
+    erlaubteZeit .tirol 15 (Uhrzeit.um 3 0) = false ∧ erlaubteZeit .tirol 16 (Uhrzeit.um 3 0) = true := by
+  decide
+
+/-- Beidseitige Grenzen Oberösterreich: unter 14 Jahren 22:00 erlaubt, 22:01 nicht; 14 und 15 Jahre
+    0:00 erlaubt, 0:01 nicht. -/
+theorem grenze_ooe :
+    erlaubteZeit .oberoesterreich 13 (Uhrzeit.um 22 0) = true ∧
+    erlaubteZeit .oberoesterreich 13 (Uhrzeit.um 22 1) = false ∧
+    erlaubteZeit .oberoesterreich 15 (Uhrzeit.um 0 0) = true ∧
+    erlaubteZeit .oberoesterreich 15 (Uhrzeit.um 0 1) = false := by
+  decide
+
+/-- Beidseitige Grenzen Salzburg: unter 12 Jahren 21:00 erlaubt, 21:01 nicht; 11 gegen 12 Jahre um
+    21:30 Uhr; 12 und 13 Jahre bis 23:00 Uhr. -/
+theorem grenze_salzburg :
+    erlaubteZeit .salzburg 11 (Uhrzeit.um 21 0) = true ∧
+    erlaubteZeit .salzburg 11 (Uhrzeit.um 21 1) = false ∧
+    erlaubteZeit .salzburg 11 (Uhrzeit.um 21 30) = false ∧
+    erlaubteZeit .salzburg 12 (Uhrzeit.um 21 30) = true ∧
+    erlaubteZeit .salzburg 13 (Uhrzeit.um 23 0) = true ∧
+    erlaubteZeit .salzburg 13 (Uhrzeit.um 23 1) = false := by
+  decide
 
 end AustrianLawLean.Jugendschutz
