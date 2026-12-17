@@ -795,6 +795,7 @@ import AustrianLawLean.EStG.SonstigeBezuegeSteuersaetze
 import AustrianLawLean.EStG.SonstigeEinkuenfte
 import AustrianLawLean.EStG.Spendenabzug
 import AustrianLawLean.EStG.StartUpBeteiligung
+import AustrianLawLean.EStG.StartUpBeteiligungAllaussagen
 import AustrianLawLean.EStG.Tarif
 import AustrianLawLean.EStG.Tarifstellen
 import AustrianLawLean.EStG.Uebergang1989
@@ -1292,6 +1293,7 @@ import AustrianLawLean.Fragen.Sozialbeitraege
 import AustrianLawLean.Fragen.Sozialhilfe
 import AustrianLawLean.Fragen.Sozialversicherung
 import AustrianLawLean.Fragen.Staatsbuergerschaft
+import AustrianLawLean.Fragen.StartUpBeteiligung
 import AustrianLawLean.Fragen.Strafprozess
 import AustrianLawLean.Fragen.Strafvollzug
 import AustrianLawLean.Fragen.Strassen
