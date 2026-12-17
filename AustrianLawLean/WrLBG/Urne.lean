@@ -53,19 +53,19 @@ vorweisen kann.“
 ## Rechtsprechung
 
 VwGH 4. 5. 2023, Ra 2021/11/0167, Rechtssatz ECLI:AT:VWGH:2023:RA2021110167.L01 (RIS-Rechtssatz zu § 22 und § 25 Abs 1 Wr.
-LBG, in der Fassung vor LGBl. Nr. 39/2023 entschieden): „§ 25 Abs. 1 Wr LeichenbestattungsG 2004 enthält implizit eine
+LBG, in der Fassung vor LGBl. Nr. 39/2023 entschieden): »§ 25 Abs. 1 Wr LeichenbestattungsG 2004 enthält implizit eine
 weitere Bewilligungsvoraussetzung für eine Privatbegräbnisstätte zur Bestattung von Leichenasche, nämlich diejenige, dass
 der Ort der geplanten Errichtung nicht in einer bzw. auf dem Areal einer - zulässigen oder unzulässigen -
-Bestattungsanlage von Leichen, Leichenresten oder Leichenasche liegt.“ Das geht über den Gesetzestext hinaus (Auslegung):
+Bestattungsanlage von Leichen, Leichenresten oder Leichenasche liegt.« Das geht über den Gesetzestext hinaus (Auslegung):
 Er sagt nur „außerhalb einer Bestattungsanlage“. Der Entscheidungstext (RIS-Webseite, Dokumentnummer JWT_2021110167_20230504L00) ist gelesen:
-Der VwGH entschied nach § 25 in der Fassung LGBl. Nr. 50/2018 (dort „eines Familienangehörigen“, Abs 1 mit zwei
+Der VwGH entschied nach § 25 in der Fassung LGBl. Nr. 50/2018 (dort ‚eines Familienangehörigen‘, Abs 1 mit zwei
 Voraussetzungen) und schließt die Voraussetzung aus „außerhalb einer Bestattungsanlage“ (Entscheidungstext, 3.2.3). In der geltenden Fassung
-steht „außerhalb einer Bestattungsanlage“ im § 25 Abs 1 unverändert, doch sind der Kreis („naher Angehöriger gemäß § 19 Abs. 5“) und
+steht „außerhalb einer Bestattungsanlage“ im § 25 Abs 1 unverändert, doch sind der Kreis (‚naher Angehöriger gemäß § 19 Abs. 5‘) und
 die Voraussetzungen (Z 3 und Z 4) anders gefasst; das Modell überträgt den Rechtssatz darauf (`aufAnlagenAreal`, *Anwendung auf
 die geltende Fassung*, nicht entschieden). Eine spätere Entscheidung des VwGH oder eines Landesverwaltungsgerichts zu diesen
-Bestimmungen fand die RIS-Webabfrage vom 15. 12. 2026 nicht (Suchworte „Leichenbestattungsgesetz Privatbegräbnisstätte“, ab 5. 5. 2023, Vwgh und Lvwg: keine Treffer; nach der Norm
+Bestimmungen fand die RIS-Webabfrage vom 15. 12. 2026 nicht (Suchworte ‚Leichenbestattungsgesetz Privatbegräbnisstätte‘, ab 5. 5. 2023, Vwgh und Lvwg: keine Treffer; nach der Norm
 selbst wurde nicht gesucht). Die Rechtssätze derselben
-Entscheidung zum „äußeren Erscheinungsbild einer Bestattungsanlage“ betreffen § 25 Abs 8 und § 25a Abs 3 in der älteren
+Entscheidung zum ‚äußeren Erscheinungsbild einer Bestattungsanlage‘ betreffen § 25 Abs 8 und § 25a Abs 3 in der älteren
 Fassung; diese Sätze stehen in der geltenden Fassung dort nicht mehr (§ 25 Abs 8 hat jetzt den Inhalt „Erlöschen der
 Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr.
 2004"` bei Vwgh (18 Rechtssätze), Vfgh (0), Lvwg (3); Suchworte „Leichen- und Bestattungsgesetz“ bei Justiz (0). Zu § 25a und
