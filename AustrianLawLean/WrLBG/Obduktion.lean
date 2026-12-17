@@ -44,8 +44,10 @@ Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr. 2004"` bei
 
 * Die Privatobduktion hat vier voneinander unabhängige Hindernisse: fehlende Zustimmung (Abs 1), fehlende
   Todesbescheinigung oder bereits behördliche Obduktion (Abs 2), kein berechtigter Arzt (Abs 3), und Räume, die nicht
-  geeignet sind (Abs 3). Ein festgestelltes Hindernis macht das Ergebnis „nein“, auch wenn eine andere Voraussetzung noch
-  offen ist (`privatobduktion_hindernis_schlaegt_offen`).
+  geeignet sind (Abs 3). Für die fehlende Todesbescheinigung ist bewiesen, dass sie das Ergebnis „nein“ macht, auch wenn andere Voraussetzungen
+  noch offen sind (`privatobduktion_hindernis_schlaegt_offen`); für die übrigen Hindernisse zeigen Beispiele auf dem
+  `muster` den Ausgang „nein“ (`kind_verweigert`, `nach_behoerdlicher_obduktion_unzulaessig`, `kein_arzt_unzulaessig`,
+  `raeume_nein_und_offen`).
 * Eine einzige verweigernde Angehörigengruppe sperrt die Zustimmung der Angehörigen (`angehoerige_eine_verweigert`).
 * Die Zustimmung zu Lebzeiten ersetzt die der Angehörigen (`lebzeiten_genuegt`).
 
@@ -153,7 +155,8 @@ theorem lebzeiten_beispiel :
 theorem kind_verweigert :
     zulaessig { muster with angehoerige := ⟨.zugestimmt, .nichtZugestimmt, .nichtVorhanden⟩ } = .nein := by decide
 
-/-- § 13 Abs 1 (Lesart): Ist keine Angehörigengruppe vorhanden und fehlt die Zustimmung zu Lebzeiten, bleibt es offen. -/
+/-- Beispiel zu § 13 Abs 1 (Lesart): Ist keine Angehörigengruppe vorhanden und fehlt die Zustimmung zu Lebzeiten, bleibt es
+    beim `muster` (alle übrigen Voraussetzungen erfüllt) offen. -/
 theorem keine_angehoerigen_offen :
     zulaessig { muster with angehoerige := ⟨.nichtVorhanden, .nichtVorhanden, .nichtVorhanden⟩ } = .offen := by decide
 
@@ -161,15 +164,15 @@ theorem keine_angehoerigen_offen :
 theorem ohne_todesbescheinigung_unzulaessig :
     zulaessig { muster with todesbescheinigungAusgestellt := false } = .nein := by decide
 
-/-- § 13 Abs 2 Satz 2: Nach einer behördlichen Obduktion unzulässig. -/
+/-- Beispiel zu § 13 Abs 2 Satz 2: Nach einer behördlichen Obduktion unzulässig. -/
 theorem nach_behoerdlicher_obduktion_unzulaessig :
     zulaessig { muster with bereitsBehoerdlichObduziert := true } = .nein := by decide
 
-/-- § 13 Abs 3 Satz 1: Kein berechtigter Arzt: unzulässig. -/
+/-- Beispiel zu § 13 Abs 3 Satz 1: Kein berechtigter Arzt: unzulässig. -/
 theorem kein_arzt_unzulaessig :
     zulaessig { muster with obduzentBerechtigterArzt := false } = .nein := by decide
 
-/-- § 13 Abs 3 Satz 2: Sind die Räume nicht geeignet, ist es unzulässig; sind sie offen, bleibt das Ergebnis offen. -/
+/-- Beispiel zu § 13 Abs 3 Satz 2: Sind die Räume nicht geeignet, ist es unzulässig; sind sie offen, bleibt das Ergebnis offen. -/
 theorem raeume_nein_und_offen :
     zulaessig { muster with raeumeGeeignet := .nein } = .nein ∧
     zulaessig { muster with raeumeGeeignet := .offen } = .offen := by decide

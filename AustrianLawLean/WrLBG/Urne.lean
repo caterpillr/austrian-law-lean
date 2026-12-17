@@ -57,9 +57,14 @@ LBG, in der Fassung vor LGBl. Nr. 39/2023 entschieden): „§ 25 Abs. 1 Wr Leich
 weitere Bewilligungsvoraussetzung für eine Privatbegräbnisstätte zur Bestattung von Leichenasche, nämlich diejenige, dass
 der Ort der geplanten Errichtung nicht in einer bzw. auf dem Areal einer - zulässigen oder unzulässigen -
 Bestattungsanlage von Leichen, Leichenresten oder Leichenasche liegt.“ Das geht über den Gesetzestext hinaus (Auslegung):
-Er sagt nur „außerhalb einer Bestattungsanlage“. In der geltenden Fassung steht „außerhalb einer Bestattungsanlage“ im
-§ 25 Abs 1 unverändert; das Modell überträgt den Rechtssatz darauf (`aufAnlagenAreal`, *Anwendung auf die geltende
-Fassung*; der Entscheidungstext war über die API nicht zugänglich und ist nicht gelesen). Die Rechtssätze derselben
+Er sagt nur „außerhalb einer Bestattungsanlage“. Der Entscheidungstext (RIS-Webseite, Dokumentnummer JWT_2021110167_20230504L00) ist gelesen:
+Der VwGH entschied nach § 25 in der Fassung LGBl. Nr. 50/2018 (dort „eines Familienangehörigen“, Abs 1 mit zwei
+Voraussetzungen) und schließt die Voraussetzung aus „außerhalb einer Bestattungsanlage“ (Entscheidungstext, 3.2.3). In der geltenden Fassung
+steht „außerhalb einer Bestattungsanlage“ im § 25 Abs 1 unverändert, doch sind der Kreis („naher Angehöriger gemäß § 19 Abs. 5“) und
+die Voraussetzungen (Z 3 und Z 4) anders gefasst; das Modell überträgt den Rechtssatz darauf (`aufAnlagenAreal`, *Anwendung auf
+die geltende Fassung*, nicht entschieden). Eine spätere Entscheidung des VwGH oder eines Landesverwaltungsgerichts zu diesen
+Bestimmungen fand die RIS-Webabfrage vom 15. 12. 2026 nicht (Suchworte „Leichenbestattungsgesetz Privatbegräbnisstätte“, ab 5. 5. 2023, Vwgh und Lvwg: keine Treffer; nach der Norm
+selbst wurde nicht gesucht). Die Rechtssätze derselben
 Entscheidung zum „äußeren Erscheinungsbild einer Bestattungsanlage“ betreffen § 25 Abs 8 und § 25a Abs 3 in der älteren
 Fassung; diese Sätze stehen in der geltenden Fassung dort nicht mehr (§ 25 Abs 8 hat jetzt den Inhalt „Erlöschen der
 Bewilligung“); das Modell übernimmt sie nicht. Abgefragt (ris.py, mit RIS-Gate): `judikatur "LeichenbestattungsG Wr.
@@ -177,12 +182,12 @@ theorem urne_hindernis_schlaegt_offen :
       { musterUrne with plombierteUnverrottbareUrne := false, verstoesstGegenAnstand := .offen, urnenhainEntsteht := .offen }
       = .nein := by decide
 
-/-- Sind Anstand und Urnenhain offen und alle Tatsachen erfüllt, bleibt das Ergebnis offen. -/
+/-- Beispiel: Sind Anstand oder Urnenhain (je einzeln) offen und alle Tatsachen des `musterUrne` erfüllt, bleibt das Ergebnis offen. -/
 theorem urne_offen :
     bewilligungsfaehig { musterUrne with verstoesstGegenAnstand := .offen } = .offen ∧
     bewilligungsfaehig { musterUrne with urnenhainEntsteht := .offen } = .offen := by decide
 
-/-- § 25a Abs 1 Z 5 und Z 3: Entsteht ein Urnenhain oder verstößt es gegen den Anstand, ist es nicht bewilligungsfähig. -/
+/-- Beispiel zu § 25a Abs 1 Z 5 und Z 3: Entsteht ein Urnenhain oder verstößt es gegen den Anstand, ist es nicht bewilligungsfähig. -/
 theorem urne_urnenhain_und_anstand :
     bewilligungsfaehig { musterUrne with urnenhainEntsteht := .ja } = .nein ∧
     bewilligungsfaehig { musterUrne with verstoesstGegenAnstand := .ja } = .nein := by decide
@@ -310,12 +315,12 @@ theorem areal_anlage_nie_bewilligungsfaehig (p : Privatbegraebnis) (h : p.aufAnl
     cases ho : p.oeffentlichesInteresseEntgegen <;> cases hs : p.schonBewilligtAufGrundstueck <;>
     cases hu : p.urnenhainEntsteht <;> simp [privatbegraebnisBewilligungsfaehig, h, he, ha, hn, hz, ho, hs, hu, ofBool, und, nicht]
 
-/-- § 25 Abs 1 Satz 2: Ein Grundeigentümer, der kein naher Angehöriger ist (etwa ein Freund oder die Lebensgefährtin),
+/-- Beispiel zu § 25 Abs 1 Satz 2: Ein Grundeigentümer, der kein naher Angehöriger ist (hier die Lebensgefährtin),
     sperrt die Bewilligung. -/
 theorem privat_eigentuemer_lebensgefaehrte :
     privatbegraebnisBewilligungsfaehig { musterPrivat with eigentuemer := .lebensgefaehrte } = .nein := by decide
 
-/-- § 25 Abs 1 Z 3: Pro Grundstück nur eine; ist schon eine bewilligt, ist die zweite nicht bewilligungsfähig. -/
+/-- Beispiel zu § 25 Abs 1 Z 3: Pro Grundstück nur eine; ist schon eine bewilligt, ist die zweite nicht bewilligungsfähig. -/
 theorem privat_zweite_bewilligung :
     privatbegraebnisBewilligungsfaehig { musterPrivat with schonBewilligtAufGrundstueck := true } = .nein := by decide
 

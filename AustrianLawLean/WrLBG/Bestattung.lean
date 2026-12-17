@@ -72,6 +72,9 @@ Anzeige gemäß § 18 Abs. 2 und 3 vornimmt“; Geldstrafe „bis zu 20 000 Euro
   nicht verbunden war, ist nicht naher Angehöriger im Sinn der Z 1 und 2, `Verhaeltnis.sonstige`).
 * **Kosten (§ 19 Abs 6 Satz 3):** „durch Dritte zu leisten“ und „in der Verlassenschaft ihre Deckung finden“ sind Beträge,
   die der Aufrufer angibt; das Modell rechnet nur den Rest (*Lesart*: beide Beträge werden zusammen abgezogen).
+* **Krankheitsgefahr** (§ 30 Abs 2): `gefahrKrankheit` ist eine Tatsache der Eingabe; für die im Gesetz mit „jedenfalls“
+  aufgezählten Krankheiten steht sie fest, für andere Krankheiten ist die Einschätzung nach dem Stand der Wissenschaft
+  Sache dessen, der die Eingabe füllt (*Lesart*).
 * **Halbes Jahr** (§ 18 Abs 1 und 2): sechs Monate (`Datum.plusMonate`, Klemmung am Monatsende). Das Gesetz sagt „weniger
   als“ (Bewilligung) und „mehr als“ (Anzeige); der Tag, an dem genau sechs Monate seit dem Tod erreicht sind, ist von
   keiner der beiden Formulierungen erfasst (*Lücke im Wortlaut*, siehe `enterdigungsweg_genau_halbes_jahr`); das Modell
@@ -246,7 +249,7 @@ theorem fristende_beispiel_wochenende :
     magistratMussVeranlassen (kalender 2026) false ⟨2026, 12, 14⟩ ⟨2026, 12, 22⟩ false = true := by decide
 
 /-- Beispiel für ein Fristende an einem Werktag: Ausgestellt am Mittwoch, 2. Dezember 2026, endet die Frist am Montag,
-    7. Dezember 2026 (kein Verschieben); am 8. Dezember (Feiertag) ist die Frist abgelaufen. -/
+    7. Dezember 2026 (kein Verschieben). -/
 theorem fristende_beispiel_werktag :
     fristEnde (kalender 2026) false ⟨2026, 12, 2⟩ = Datum.toTag ⟨2026, 12, 7⟩ := by decide
 
@@ -341,7 +344,8 @@ theorem verfuegung_geht_vor (b : Bestattungsart) (a : Art) (h1 : b.gefahrKrankhe
     (h2 : b.magistratBestattung = false) (h3 : b.verfuegung = some a) : massgeblich b = .verfuegung a := by
   simp [massgeblich, h1, h2, h3]
 
-/-- § 28 Abs 2 Satz 2: Ohne Verfügung entscheidet der Auftraggeber. -/
+/-- § 28 Abs 2 Satz 2: Ohne Verfügung entscheidet der Auftraggeber, sofern keine Krankheitsgefahr (§ 30 Abs 2) und keine
+    Bestattung durch den Magistrat vorliegt (Hypothesen `h1`, `h2`). -/
 theorem auftraggeber_ohne_verfuegung (b : Bestattungsart) (h1 : b.gefahrKrankheit = false)
     (h2 : b.magistratBestattung = false) (h3 : b.verfuegung = none) :
     massgeblich b = .auftraggeber b.auftraggeberWahl := by

@@ -69,8 +69,10 @@ keine Rechtsprechung.
 * Totgeburt, Fehlgeburt und lebendgeborenes Kind trennen sich an zwei scharfen Grenzen: 500 Gramm (`einordnung_gewichtsgrenze`)
   und 120 mm Scheitelsteißlänge (`einordnung_laengengrenze`). Ein Lebenszeichen schlägt jedes Gewicht
   (`lebenszeichen_ist_lebendgeboren`).
-* Die Anzeigepflicht nach § 2 Abs 2 und 3 trifft immer höchstens eine Gruppe, und zwar die erste der Reihenfolge mit
-  Kenntnis (`anzeigegruppe_erste`, `anzeigegruppe_none_gdw`).
+* Die Anzeigepflicht nach § 2 Abs 2 und 3 trifft in der Funktion `anzeigegruppe` höchstens eine Gruppe (Definition); bewiesen ist, dass
+  die Familie allen späteren Gruppen vorgeht (`anzeigegruppe_erste`), die Mitbewohner nur ohne Familie zum Zug kommen
+  (`mitbewohner_nur_ohne_familie`) und niemand genau dann verpflichtet ist, wenn niemand vorhanden ist
+  (`anzeigegruppe_none_gdw`); das sind Entfaltungen der Definition, keine eigene Rechtsfolge.
 * Die Frist des § 10 Abs 1 ist scharf: 28 Tage zulässig, 29 nicht (`unterbringung_grenze`); ausgenommene Verstorbene
   unterliegen ihr nie (`unterbringung_ausnahme`).
 
@@ -137,7 +139,8 @@ theorem lebenszeichen_ist_lebendgeboren (l : Leibesfrucht) (h : l.lebenszeichen 
   simp [einordnung, h]
 
 /-- § 1 Abs 3 Satz 2 und Abs 4: Gewichtsgrenze genau bei 500 Gramm (ohne Lebenszeichen): 500 Gramm ist Totgeburt,
-    499 Gramm Fehlgeburt. -/
+    499 Gramm Fehlgeburt (bei mindestens 120 mm Länge, Hypothese `hmm`; darunter ist die Fehlgeburt ohne Beschau eine
+    andere Einordnung). -/
 theorem einordnung_gewichtsgrenze (mm : Nat) (hmm : 120 ≤ mm) :
     einordnung ⟨false, 500, mm⟩ = .totgeburt ∧ einordnung ⟨false, 499, mm⟩ = .fehlgeburtMitBeschau := by
   simp [einordnung]
@@ -271,7 +274,7 @@ theorem arzt_hebamme_pflichtig (t : Todesfall) (h : t.totOderFehlgeburt = true) 
   refine ⟨Stelle.arztHebamme, by simp, ?_⟩
   simp [uebernahme, hz]
 
-/-- § 2 Abs 5: Hat das Bestattungsunternehmen der verpflichteten Familie die Anzeige zugesagt, ist das Unternehmen
+/-- Beispiel zu § 2 Abs 5: Hat das Bestattungsunternehmen der verpflichteten Familie die Anzeige zugesagt, ist das Unternehmen
     verpflichtet und die Familie ist es nicht mehr (kein Anstaltstod, keine Totgeburt). -/
 theorem zusage_ersetzt_familie :
     pflichtige ⟨false, ⟨true, true, false, false, true⟩, false, some (.gruppe .familie)⟩ = [.bestattungsunternehmen] := by
