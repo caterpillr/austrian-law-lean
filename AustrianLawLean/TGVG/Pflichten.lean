@@ -483,7 +483,7 @@ theorem eigentum_lw_genehmigung :
     genehmigung4 .landwirtschaftlich .eigentum = .ja ∧ genehmigung4 .bebautesBaugrundstueck .eigentum = .nein ∧
     genehmigung4 .unbebautesBaugrundstueck .eigentum = .nein := by decide
 
-/-- Ein Bestandrecht der Eingabe-Art „Pacht von 4 Hektar, nicht eingetragen“. -/
+/-- Ein Bestandrecht der Eingabe-Art ‚Pacht von 4 Hektar, nicht eingetragen‘. -/
 def pacht4ha (dauer : Bestanddauer) (betrieb : Bool) (flaeche : Nat) : Bestand :=
   { dauer := dauer, eingetragen := false, flaecheM2 := flaeche, landwirtschaftlichesWohngebaeude := false,
     erwerberBewirtschaftetBetrieb := betrieb, mrgAusnahme := false }
