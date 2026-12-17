@@ -1199,6 +1199,7 @@ import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
+import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
 import AustrianLawLean.Fragen.Kartellrecht
@@ -1522,6 +1523,7 @@ import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.Jugendschutz
+import AustrianLawLean.Jugendschutz.Ausgehzeiten
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
