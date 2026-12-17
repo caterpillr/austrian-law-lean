@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AuslBG/Punkte.lean"
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean"
       ]
     },
     {
@@ -28,6 +29,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean",
         "AustrianLawLean/Faelle/Elektrikerin.lean"
       ]
     },
@@ -42,6 +44,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean",
         "AustrianLawLean/Faelle/Elektrikerin.lean"
       ]
     },
@@ -55,7 +58,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AuslBG/Punkte.lean"
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean"
       ],
       "notiz": "Abs 1 und 5 zitiert"
     },
@@ -80,7 +84,8 @@
       "nummer": "1",
       "dokumentnummer": "NOR40252044",
       "dateien": [
-        "AustrianLawLean/AuslBG/Punkte.lean"
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean"
       ],
       "notiz": "Anlage A, in Zahlen wiedergegeben"
     },
@@ -92,6 +97,7 @@
       "dokumentnummer": "NOR40252045",
       "dateien": [
         "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean",
         "AustrianLawLean/Faelle/Elektrikerin.lean"
       ],
       "notiz": "Anlage B, in Zahlen wiedergegeben"
@@ -103,7 +109,8 @@
       "nummer": "3",
       "dokumentnummer": "NOR40252046",
       "dateien": [
-        "AustrianLawLean/AuslBG/Punkte.lean"
+        "AustrianLawLean/AuslBG/Punkte.lean",
+        "AustrianLawLean/AuslBG/PunkteAllaussagen.lean"
       ],
       "notiz": "Anlage C, in Zahlen wiedergegeben"
     }

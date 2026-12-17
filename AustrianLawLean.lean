@@ -434,6 +434,7 @@ import AustrianLawLean.AUeG.Haftung
 import AustrianLawLean.AUeG.Pflichten
 import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.AuslBG.Punkte
+import AustrianLawLean.AuslBG.PunkteAllaussagen
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.AVG.Akteneinsicht
 import AustrianLawLean.AVG.Anbringen
@@ -1093,6 +1094,7 @@ import AustrianLawLean.Fragen.Arbeitsvertragscheck
 import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
 import AustrianLawLean.Fragen.AutoAbgaben
