@@ -300,7 +300,7 @@ THEMA_GESETZ = {
        "EFZG GSVG GlBG HBeG IESG KJBG MSchG SchPflG SchUG SchZG SchOG StudFG SchBG UG FHG HSG UrlG SHGG WMG SOHAG NOeKGG FreiwG DLSG "
        "WrKGG WrJSchG BgldJSchG KOVG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG",
     3: "MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG NOeCPG KtnCPG SbgCampG",
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG NOeCPG KtnCPG SbgCampG TGVG",
     4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG WRG ForstG Naturschutz AWG UVPG IGL LMSVG",
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
@@ -1520,7 +1520,7 @@ FRAGEN_GRUPPE = {
     "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2,
     "Unternehmenssteuern": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Vergnuegungssteuer": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
     "Unfall": 6, "Fahrregeln": 6, "Parken": 6, "HaltenParkenAllgemein": 6, "Lenkberechtigung": 6, "Vormerkungen": 6, "FuehrerscheinKlassen": 6, "Fahrpruefung": 6, "Geschwindigkeit": 6, "Gleichheit": 7,
-    "Pflichten": 4, "FischereiLaender": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
+    "Pflichten": 4, "Grundverkehr": 3, "FischereiLaender": 4, "Baumschutz": 3, "Wohnbaufoerderung": 3, "WohnbaufoerderungLaender": 3, "Grundverkehr4": 3, "Wetten": 6, "Bausparen": 4, "JagdLaender": 4, "BestattungLaender": 1, "BestattungRest": 1, "VerwaltungspraxisWohnung": 5, "VerwaltungspraxisWertpapiere": 5, "VerwaltungspraxisWegzug": 5,
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean

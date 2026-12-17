@@ -1430,6 +1430,40 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/TGVG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
     }
   ]
 }

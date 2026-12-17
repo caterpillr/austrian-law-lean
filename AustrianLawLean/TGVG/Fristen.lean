@@ -96,6 +96,8 @@ anhängig“ heißt im Modell: Der Abschluss liegt nicht vor dem Tag, an dem die
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 14, 16, 23 TGVG, VwGH Ra 2024/11/0039 | `bebauungsfrist_grenze`, `parallele_fristen_unabhaengig`, `vorlage_grenze`
+
 namespace AustrianLawLean.TGVG.Fristen
 
 open AustrianLawLean.Grundlagen

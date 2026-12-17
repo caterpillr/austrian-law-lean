@@ -150,6 +150,8 @@ Sacheinlage, Privatstiftung und Überlassung nach § 4 Abs 2 lit b, c und Abs 1 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 5, 9, 10, 12, 14a TGVG, VwGH Ra 2024/11/0039 | `pflichten_unabhaengig`, `schwager_unterschied_5c_10b`, `bebaut_nie_erklaerung9`
+
 namespace AustrianLawLean.TGVG.Pflichten
 
 open AustrianLawLean.Grundlagen.Wertung
