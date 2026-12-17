@@ -3,6 +3,7 @@ import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Direktanspruch
 import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
+import AustrianLawLean.KHVG.VersicherungssummeAllaussagen
 
 /-!
 # Fragen: Kfz-Haftpflichtversicherung
@@ -71,6 +72,33 @@ theorem frage_summe_pkw :
     pauschal { art := .sonstiges } = 779000000 ∧ sachTeil = 134000000 ∧
     gesamtsumme { art := .sonstiges } = 787000000 := by
   decide
+
+open KHVG.Versicherungssumme in
+open KHVG.VersicherungssummeAllaussagen in
+/-- **Frage:** Wird die gesetzliche Versicherungssumme eines Reisebusses mit jedem zusätzlichen Platz (Sitz- oder Stehplatz außer dem Lenkerplatz) höher?
+    **Antwort:** Nein, im Modell: Sie wird nie kleiner, steigt aber erst ab dem 20. Platz und dann nur bei Platz 20, 25, 30, … um je
+    3 900 000 Euro (§ 9 Abs 3 Z 2 KHVG: „je weitere angefangene fünf Plätze“). Platz 21 bis 24 ändern nichts
+    (`pauschal_monoton_plaetze`, `pauschal_omnibus_schritt`; Plätze ohne den Lenkerplatz). -/
+theorem frage_summe_bus_plaetze :
+    (∀ p q : Nat, p ≤ q →
+      pauschal { art := .omnibus, plaetze := p } ≤ pauschal { art := .omnibus, plaetze := q }) ∧
+    (∀ p : Nat, pauschal { art := .omnibus, plaetze := p + 1 } = pauschal { art := .omnibus, plaetze := p } +
+      (if 19 ≤ p ∧ (p - 19) % 5 = 0 then 390000000 else 0)) ∧
+    pauschal { art := .omnibus, plaetze := 21 } = pauschal { art := .omnibus, plaetze := 20 } ∧
+    pauschal { art := .omnibus, plaetze := 25 } = pauschal { art := .omnibus, plaetze := 24 } + 390000000 := by
+  refine ⟨fun p q h => pauschal_monoton_plaetze .omnibus p q false h,
+    fun p => pauschal_omnibus_schritt p false, by decide, by decide⟩
+
+open KHVG.Versicherungssumme in
+open KHVG.VersicherungssummeAllaussagen in
+/-- **Frage:** Bei einem Unfall mit einem Pkw hat das Opfer 7 000 000 Euro Personenschaden, sonst nichts. Zahlt die Versicherung nur bis 6 450 000 Euro?
+    **Antwort:** Nein, im Modell (Lesart; der Wortlaut sagt es nicht ausdrücklich): Die 6 450 000 Euro sind der Teil, der innerhalb der Pauschalsumme „jedenfalls“ für Personenschäden voll zu decken ist
+    (§ 9 Abs 4 Z 1 lit d KHVG), keine Obergrenze. Gedeckt sind Personen- und Sachschäden zusammen bis 7 790 000 Euro (§ 9 Abs 2, 3 Z 4 KHVG). Das ist die
+    **Lesart** des Moduls `Versicherungssumme`; Rechtsprechung dazu ist nicht gefunden (`gedeckt_ohne_teilgrenzen`, `gedeckt_voll_gdw`). Angenommen: ein Pkw als „alle anderen Fahrzeuge“, kein Gefahrgut, keine höhere vereinbarte Summe, die Summe steht für den Fall allein zur Verfügung. -/
+theorem frage_personenschaden_ueber_teil :
+    personenTeil { art := .sonstiges } < 700000000 ∧
+    gedeckt { art := .sonstiges } 700000000 0 0 = 700000000 :=
+  ⟨by decide, gedeckt_ohne_teilgrenzen _ _ _ (by decide)⟩
 
 /-! ## Kündigung -/
 

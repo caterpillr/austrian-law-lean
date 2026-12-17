@@ -1605,6 +1605,7 @@ import AustrianLawLean.KHVG.Laufzeit
 import AustrianLawLean.KHVG.LaufzeitAllaussagen
 import AustrianLawLean.KHVG.Obliegenheit
 import AustrianLawLean.KHVG.Versicherungssumme
+import AustrianLawLean.KHVG.VersicherungssummeAllaussagen
 import AustrianLawLean.KJBG.Altersgrenzen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
