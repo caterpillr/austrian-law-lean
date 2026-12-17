@@ -51,6 +51,7 @@ Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS geles
 
 * Die Dauer des Kostenersatzes („für die Dauer von drei Monaten ab Geltendmachung, längstens jedoch bis zum Schluss der mündlichen Streitverhandlung“), die Höhe nach § 45 ZPO, die Verfahrenshilfe (§ 9 Abs 1 Satz 2), die Verordnung nach § 9 Abs 3.
 * Die Verweise des § 7 Satz 2 auf §§ 3 bis 6 Abs 2 AHG und des § 12 Abs 1 auf §§ 9, 10, 13, 14 AHG (die Rückersatzverjährung steht im `AHG.Haftung`-Modell nach § 6 Abs 2 AHG), die Zuständigkeit (§ 9 AHG), die Pflicht zur Verständigung der Finanzprokuratur (§ 11 Abs 1 Satz 2, Abs 3).
+* Eine Verschiebung des Fristendes auf einen Sonntag, Feiertag oder Samstag (§ 903 ABGB): Ob sie für diese Verjährungsfrist gilt, sagen weder § 8 StEG noch die zitierten Rechtssätze; das Modell rechnet das Datum ohne Verschiebung (`klagefristEnde` ist dann in diesem Fall möglicherweise zu früh) und nimmt keine Lesart vorweg.
 * Was „Verjährung“ im Streit bedeutet (Einwendung), das Verhältnis zu den allgemeinen Hemmungsgründen des ABGB, Zinsen.
 * § 12 Abs 2 (kein Anspruch gegen das Organ im ordentlichen Rechtsweg) und sein Verhältnis zum Amtshaftungsgesetz (§ 1 Abs 2 StEG); § 2 Abs 2 (das schädigende Organ haftet nicht).
 * Ob nach der Rechtskraft des wiederaufgenommenen Verfahrens überhaupt zurückzufordern ist (Ausgang des Verfahrens, § 11 Abs 2): `rueckforderbar` prüft nur den Verbrauch in gutem Glauben und die Verfahrenslage.
