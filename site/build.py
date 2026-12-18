@@ -308,7 +308,7 @@ THEMA_GESETZ = {
     5: "AktG BAO EStG FinStrG FlexKapGG GenG GewO GmbHG IO InvFG KStG KommStG KryptowaehrungsVO UGB UStG UmgrStG UmwG WAG KMG BoerseG VAG "
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
-       "WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg AbgEO",
+       "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG FSchStG TourismusAbg GemeindeAbg AbgEO",
     6: "AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht",
     7: "BVG EMRK StGG DSG DSGVO NRWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
@@ -1544,6 +1544,7 @@ FRAGEN_GRUPPE = {
     "WaldBegriff": 4, "DienstgeberabgabeAllgemein": 5, "NationalratAnfragen": 7, "Kriegsopfer": 2, "Heimopfer": 2,
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
+    "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
 }
 

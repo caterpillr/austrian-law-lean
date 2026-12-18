@@ -1,0 +1,53 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000606",
+  "indizes": [
+    "84 Gewerbe"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40017968",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40025129",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40013397",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40010425",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

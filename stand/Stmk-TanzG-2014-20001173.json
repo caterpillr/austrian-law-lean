@@ -1,0 +1,75 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001173",
+  "indizes": [
+    "7055 Tanzschule"
+  ],
+  "normen": [
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40016826",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40016828",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LST40016830",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LST40016835",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40016836",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. TanzG 2014",
+      "gesetzesnummer": "20001173",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LST40016845",
+      "dateien": [
+        "AustrianLawLean/StmkTanzG/Bewilligung.lean"
+      ]
+    }
+  ]
+}
