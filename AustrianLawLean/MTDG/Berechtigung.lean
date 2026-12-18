@@ -39,8 +39,8 @@ Modellierung allein.
 * **Randfälle des Strafrahmens (`strafrahmen_grenze`):** 5 000 Euro liegen im Rahmen, 5 001 nicht.
   `verboten_genau_ohne_berechtigung` und `fuehrung_ohne_berechtigung_uebertretung` entfalten nur die
   Definitionen (ausgewiesen) und sind kein Befund.
-* **Beruf als Einheit (Lesart, nicht geprüft):** § 3 Abs 1 spricht von „der entsprechenden Berufsbezeichnung gemäß § 1
-  Abs. 1“. Das Modell führt nur eine Eingabe `berechtigt` und prüft nicht, für welchen MTD-Beruf sie gilt; der
+* **Beruf als Einheit (Lesart, nicht geprüft):** § 3 Abs 1 spricht von ‚der entsprechenden Berufsbezeichnung gemäß § 1
+  Abs. 1‘. Das Modell führt nur eine Eingabe `berechtigt` und prüft nicht, für welchen MTD-Beruf sie gilt; der
   Aufrufer gibt sie je Beruf ein. Ob und wie die Berechtigung für einen anderen MTD-Beruf wirkt, ist nicht modelliert
   und kein Ergebnis des Modells. Ein Rechtssatz dazu liegt nicht vor.
 

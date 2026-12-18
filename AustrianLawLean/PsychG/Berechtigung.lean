@@ -38,12 +38,15 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
 * **Schwelle 300 ECTS, scharf (`grenze_300_ects`):** Nach § 4 Abs 1 berechtigt das Studium nur bei mindestens
   300 ECTS-Anrechnungspunkten, und nur bei anerkannter Bildungseinrichtung und erfolgreichem Abschluss; die beiden
   Bedingungen sind Eingaben. Bei 299 Punkten reicht Abs 1 nicht, bei 300 ist die Zahl erfüllt, jeweils ohne Abs 2 und 3.
-* **Abs 2 und 3 kommen ohne 300 ECTS aus (`abs2_ohne_ects`):** Wer in Österreich das Magister- oder Doktoratsstudium
-  der Psychologie abgeschlossen hat, ist berechtigt, auch mit 0 ECTS im Modell; ebenso bei Nostrifizierung. Das ist die
-  Lesart des Modells: ob jedes solche Studium die Voraussetzungen des Abs 1 erfüllt, ist nicht geprüft.
+* **Abs 2 kommt ohne 300 ECTS aus (`abs2_ohne_ects`):** Wer die Studienrichtung Psychologie in Österreich mit dem
+  Abschluss nach Abs 2 beendet hat (Magister der Philosophie oder der Naturwissenschaften; Doktorat der Philosophie nur
+  nach der Rigorosenordnung StGBl. Nr. 165/1945, Wortlaut im Einzelnen nicht geprüft), ist berechtigt, auch mit 0 ECTS im
+  Modell. Abs 3 (nostrifizierter Abschluss ‚gemäß Abs. 1‘) ist als Tatsache `abschlussAbs3` geführt und ebenfalls ohne
+  eigene ECTS-Prüfung verdrahtet; das ist eine Lesart (der Wortlaut schließt die 300 ECTS des Abs 1 nicht aus), für die kein
+  Satz einen Unterschied zeigt.
 * **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 4 Abs 4 untersagt Bezeichnungen,
   die „geeignet“ sind, die Führung vorzutäuschen. Das Modell führt das als `Wertung` (Voreinstellung `.offen`);
-  Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß auch bei berechtigter Person (der Satz entfaltet die Definition, ausgewiesen).
+  Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß auch bei berechtigter Person (Lesart: Abs 4 gilt unabhängig von der Berechtigung; der Wortlaut ‚jede Bezeichnung‘ nennt keine Ausnahme) (der Satz entfaltet die Definition, ausgewiesen).
 * **Monotonie (`verstoss_monoton`):** Entscheidet man die Täuschungswertung, verfeinert sich das Ergebnis.
 * **Der Titel ist ein Nachweis, kein Tätigkeitsrecht (Lesart):** Die Norm regelt die Führung der
   Bezeichnung, nicht die Ausübung. Das Modell führt deshalb nur den Titel; eine Tätigkeit wird nicht
@@ -74,7 +77,7 @@ namespace AustrianLawLean.PsychG.Berechtigung
 * `ects`: Gesamtausmaß des Psychologiestudiums in ECTS-Anrechnungspunkten (Abs 1).
 * `anerkannteEinrichtung`: das Studium wurde an einer anerkannten Bildungseinrichtung absolviert (Abs 1; inländisch, EU, EWR, Schweiz).
 * `erfolgreichAbsolviert`: das Studium wurde erfolgreich absolviert (Abs 1).
-* `abschlussAbs2`: in Österreich Studienrichtung Psychologie mit Magister oder Doktorat abgeschlossen (Abs 2).
+* `abschlussAbs2`: Abschluss nach Abs 2 (Magister der Philosophie oder der Naturwissenschaften, Doktorat der Philosophie nach der Rigorosenordnung; Wortlaut nicht geprüft).
 * `abschlussAbs3`: in Österreich nostrifizierter Abschluss nach Abs 3.
 * `fuehrtPsychologin`: führt die Bezeichnung „Psychologin“ oder „Psychologe“.
 * `fuehrtAndereBezeichnung`: führt eine andere Bezeichnung, die mit „Psychologin“ oder „Psychologe“ in Verbindung gebracht werden kann (Abs 4).
@@ -109,7 +112,7 @@ def imStrafrahmen (betrag : Nat) : Bool :=
 theorem strafrahmen_grenze : imStrafrahmen 15000 = true ∧ imStrafrahmen 15001 = false := by
   decide
 
-/-- Verstoß nach § 5 in Verbindung mit § 4 Abs 1 bis 3 (unbefugtes Führen) oder § 4 Abs 4: `ja` und `nein` stehen fest,
+/-- Verstoß gegen § 4 (`ja` heißt unbefugtes Führen oder Täuschung nach § 4; die Strafbarkeit nach § 5 steht unter dem Vorbehalt, dass keine gerichtlich strafbare Handlung vorliegt, nicht modelliert). Verstoß nach § 5 in Verbindung mit § 4 Abs 1 bis 3 (unbefugtes Führen) oder § 4 Abs 4: `ja` und `nein` stehen fest,
 `offen` solange die Täuschungswertung offen ist und das Führen nicht ohnehin einen Verstoß ergibt. -/
 def verstoss (f : Fall) : Wertung :=
   Wertung.oder (Wertung.ofBool (f.fuehrtPsychologin && !berechtigt f))
@@ -131,7 +134,7 @@ theorem abs1_braucht_anerkennung_und_erfolg (f : Fall) (h2 : f.abschlussAbs2 = f
   rw [h2, h3]
   rcases h with h | h <;> simp [h]
 
-/-- Abs 2 und 3 brauchen keine 300 ECTS: Wer in Österreich das Magister- oder Doktoratsstudium (Abs 2) abgeschlossen hat, ist
+/-- Abs 2 braucht keine 300 ECTS: Wer den Abschluss nach Abs 2 hat, ist
 berechtigt, gleich wie viele ECTS eingetragen sind. -/
 theorem abs2_ohne_ects (f : Fall) (h : f.abschlussAbs2 = true) : berechtigt f = true := by
   unfold berechtigt
