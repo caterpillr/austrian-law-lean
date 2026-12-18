@@ -39,7 +39,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt (13. 12. 2026): `ris.py judikatur "B-KJHG 2013 §37"` bei `Justiz` und bei `Vwgh` (je 0 Treffer) und eine Volltextsuche
-bei `Justiz` nach „Mitteilungspflicht Kinder- und Jugendhilfeträger Kindeswohlgefährdung“ (0 Treffer). Gefunden wurde keine
+bei `Justiz` nach ‚Mitteilungspflicht Kinder- und Jugendhilfeträger Kindeswohlgefährdung‘ (0 Treffer). Gefunden wurde keine
 Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); daher gibt es keinen Rechtsprechungssatz.
 
 ## Modell
