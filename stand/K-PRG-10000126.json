@@ -1,0 +1,108 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000126",
+  "indizes": [
+    "27 Bundespolizei und Bundesgendarmerie"
+  ],
+  "normen": [
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40008307",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40008308",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40009546",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009547",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LKT40008311",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40008312",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40008313",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40009548",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LKT40009550",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
+    }
+  ]
+}

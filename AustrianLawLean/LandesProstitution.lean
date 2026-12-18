@@ -14,6 +14,8 @@ Oö. Sexualdienstleistungsgesetz, Tirol, Salzburg, Vorarlberg, Burgenland) sind 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Vergleich der vier Gesetze (WPG 2011, Stmk ProstG, K-PRG, NÖ ProstG) | `altersgrenze_gleich`, `kaernten_strenger_als_noe`, `umkreis_grenzen`, `meldefristen_grenzen`, `fiktionen`, `stmk_hoeher_als_ktn`, `wiederholung_uneinheitlich`
+
 namespace AustrianLawLean.LandesProstitution
 
 /-! ## Mindestalter -/

@@ -1,0 +1,98 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000170",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016023",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016024",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40016025",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40016027",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40016029",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40016034",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "WPG 2011",
+      "land": "Wien",
+      "gesetzesnummer": "20000170",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LWI40016036",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WPG 2011 §14",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrProstG/Querschnitt.lean"
+      ],
+      "notiz": "Ra 2024/03/0002, 25.6.2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (Auslegung, nicht Wortlaut)"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000301",
+  "indizes": [
+    "4005 Sittlichkeitspolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40033176",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40004763",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40004764",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LST40033178",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "11a",
+      "dokumentnummer": "LST40004768",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "ProstG Stmk 1998",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000301",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LST40033179",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "ProstG Stmk 1998 §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/StmkProstG/Querschnitt.lean"
+      ],
+      "notiz": "LVwG Steiermark 30.33-547/2024, 2.5.2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024"
+    }
+  ]
+}

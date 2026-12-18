@@ -82,6 +82,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 5 Abs 4, 6 Abs 3, 7 lit a bis h, 8 Abs 2 lit d, 9, 10 Abs 2, 16 K-PRG, § 21 Abs 2 ABGB (Lesart) | `eigenberechtigt_grenze`, `abstand_grenze`, `verlaesslichkeit_grenze`, `meldung_ein_tag_grenze`, `fiktion_grenze`, `erloeschen_grenze`, `bescheid_grenze`, `wiederholung_hoeher`
+
 namespace AustrianLawLean.KtnProstG
 
 open AustrianLawLean.Grundlagen

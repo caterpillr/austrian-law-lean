@@ -80,6 +80,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 7 Z 1, 8, 10 Abs 2 Z 3 lit a, 11a, 15 Stmk ProstG, LVwG Steiermark 30.33-547/2024 | `ausuebungVerboten_grenze`, `meldung_drei_tage_grenze`, `erloeschen_grenze`, `fiktion_grenze`, `strafe_ziffer_grenze`, `wiederholung_nie_niedriger`
+
 namespace AustrianLawLean.StmkProstG
 
 open AustrianLawLean.Grundlagen

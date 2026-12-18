@@ -1,0 +1,42 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000520",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40055595",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40055596",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40055598",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    }
+  ]
+}
