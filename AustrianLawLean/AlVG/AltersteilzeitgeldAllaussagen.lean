@@ -13,25 +13,27 @@ und kein Befund.
 
 ## Befunde
 
-* **Die Arbeitszeit-Wertung von Z 2 hängt nur am Band, nie an der Lesart (`arbeitszeitVerringert_nein_ausserhalb_band`, `arbeitszeitVerringert_offen_gdw`, `arbeitszeitVerringert_ja_gdw`):**
-  Liegt die neue Arbeitszeit außerhalb von 40 bis 60 vH der bisherigen, ist das Ergebnis für jede gesetzliche oder kollektivvertragliche Normalarbeitszeit `nein`, nie `offen`.
+* **Die Arbeitszeit-Wertung von Z 2 hängt nicht an der Lesart zur Überschreitung der Normalarbeitszeit (`arbeitszeitVerringert_nein_ausserhalb_band`, `arbeitszeitVerringert_offen_gdw`, `arbeitszeitVerringert_ja_gdw`):**
+  Annahme (Lesart des Ausgangsmoduls): Das Band von 40 bis 60 vH bezieht sich auf die bisherige Arbeitszeit; der Text sagt nicht, ob bei einer bisherigen Arbeitszeit über der gesetzlichen Normalarbeitszeit stattdessen diese Bezugsgröße gilt (bisher 400, gesetzlich 385, neu 154: 38,5 vH der bisherigen, 40 vH der gesetzlichen). Bei dieser Lesart und ohne Durchrechnung nach Abs 3 (nicht in `anspruchDemGrunde` verdrahtet) ist das Ergebnis außerhalb des Bandes für jede gesetzliche oder kollektivvertragliche Normalarbeitszeit `nein`, nie `offen`.
   `offen` ist es genau dann, wenn das Band eingehalten ist und die bisherige Arbeitszeit über der gesetzlichen oder kollektivvertraglichen lag (der Text sagt dazu nichts);
   `ja` genau dann, wenn Band und beide Grenzen des letzten Jahres (nicht darüber, höchstens um 40 vH darunter) erfüllt sind.
 * **Mindest-Lohnausgleich: scharfe Schwelle (`lohnausgleichMindestens_gdw`, `entgeltUndAbfertigungErfuellt_gdw`):** Ein Lohnausgleich `L` genügt genau dann, wenn `Oberwert ≤ Unterwert + 2 · L`
-  (halbe Cent zugunsten des Arbeitnehmers aufgerundet, Lesart des Moduls); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`).
-* **Deckel des Aufwands (`lohnausgleichAufwand_gedeckelt`, `lohnausgleichAufwand_hoeher_ohne_wirkung`, `abgeltung_gedeckelt`):** Ein Lohnausgleich über 50 vH des Unterschiedsbetrags erhöht den
-  abzugeltenden Aufwand nicht; die Abgeltung je Monat ist für jeden Lohnausgleich höchstens 80 vH von (halber Unterschiedsbetrag + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand).
+  (halbe Cent zugunsten des Arbeitnehmers aufgerundet, Lesart des Moduls); jeder höhere Lohnausgleich genügt auch (`entgeltUndAbfertigungErfuellt_mono`). Die Aufrundung halber Cent ist Lesart: bei ungeradem Unterschied (4001) liegt die Schwelle bei 2001 Cent, also knapp über 50 vH.
+* **Deckel des Aufwands (`lohnausgleichAufwand_gedeckelt`, `lohnausgleichAufwand_hoeher_ohne_wirkung`, `abgeltung_gedeckelt`):** Ein Lohnausgleich über dem Mindest-Lohnausgleich (50 vH, halbe Cent aufgerundet, Lesart) erhöht den
+  Lohnausgleichs-Aufwand nach Abs 5 Satz 1 und 2 nicht (Dienstgeberbeiträge und Sozialversicherungs-Mehraufwand sind Eingaben und werden nicht berührt; Abs 5 Satz 3 knüpft Letzteren an das Entgelt einschließlich Lohnausgleich); die Abgeltung ist (Abs 5 Satz 4, monatliche Teilbeträge, nicht modelliert; die Eingaben gelten für denselben Zeitraum) für jeden Lohnausgleich höchstens 80 vH von (halber Unterschiedsbetrag + Dienstgeberbeiträge + Sozialversicherungs-Mehraufwand).
 * **Ein Ausschluss oder ein fehlendes Merkmal schlägt die offene Wertung (`anspruch_nein_wenn_ausgeschlossen`, `anspruch_nein_wenn_wochen_fehlen`, `anspruch_nein_wenn_nicht_pensionsnah`, `anspruch_offen_nur_wenn_alles_andere_erfuellt`):**
   Für jede Eingabe, auch bei offener Arbeitszeit-Wertung, ist der Anspruch dem Grunde nach `nein`, wenn ein Ausschluss nach Abs 4 vorliegt, weniger als 884 Wochen vorliegen oder die Pensionsnähe fehlt;
-  `offen` ist er nur, wenn alles andere erfüllt ist.
-* **Wiedereingliederungsgeld und Kurzarbeit (`anspruch_im_bezugszeitraum_unabhaengig_vom_tatsaechlichen`):** Im Zeitraum nach Abs 3 Satz 2 hängt das Ergebnis weder von der tatsächlichen bisherigen Arbeitszeit noch
+  `offen` ist er nur, wenn alles andere erfüllt ist. Annahmen: „alles andere“ und „Ausschluss“ meinen nur die in `anspruchDemGrunde` verdrahteten Merkmale; die Ausnahme des Abs 4 Satz 2 (`langeVersicherungAusnahme`), die Ausschlüsse nach § 28 und die Durchrechnung nach Abs 3 gehen nur über die Eingabe `ausgeschlossen` bzw. gar nicht ein.
+* **Wiedereingliederungsgeld und Kurzarbeit (ausgewiesen: entfaltet `massgeblicherWert`, kein Befund; `anspruch_im_bezugszeitraum_unabhaengig_vom_tatsaechlichen`):** Im Zeitraum nach Abs 3 Satz 2 hängt das Ergebnis weder von der tatsächlichen bisherigen Arbeitszeit noch
   vom tatsächlichen Oberwert ab (der Text ordnet an, sie so zu behandeln, als ob „keine Herabsetzung der Arbeitszeit und keine Verminderung des Entgelts vorgelegen wären“).
-* **Durchrechnung (`durchrechnung_ja_gdw`, `durchrechnung_nein_ueber_sechs_monate`):** `ja` nur bei genau sechs Monaten, Band 20 bis 80 vH und ausgeglichenen Schwankungen; über sechs Monate nie.
+* **Durchrechnung (`durchrechnung_ja_gdw`, `durchrechnung_nein_ueber_sechs_monate`):** Lesart des Ausgangsmoduls: `ja` nur bei genau sechs Monaten, Band 20 bis 80 vH und ausgeglichenen Schwankungen; unter sechs Monaten `offen`, über sechs Monate `nein`. Das `nein` heißt nur, dass Abs 3 Satz 1 („auch“ zulässig) nicht greift; ein flaches Band nach Abs 2 Z 2 bleibt unberührt.
 * **Anpassung der Teilbeträge (`anpassungErforderlich_gdw`, `anpassungErforderlich_symmetrisch`):** genau bei mehr als 2 000 Cent Unterschied, in beide Richtungen gleich.
 
 ## Nicht modelliert
 
 Dieses Modul fügt dem Ausgangsmodul nichts hinzu; was dort unter „Nicht modelliert“ steht, gilt weiter.
+
+* @nicht-modelliert art2p27/abs5/satz4: monatliche Teilbeträge; die Eingaben gelten für denselben Zeitraum.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -181,7 +183,7 @@ theorem durchrechnung_ja_gdw (monate bisher niedrigste hoechste : Nat) (ausgegli
   by_cases h1 : 20 * bisher ≤ 100 * niedrigste <;> by_cases h2 : 100 * hoechste ≤ 80 * bisher <;>
     cases ausgeglichen <;> by_cases h3 : monate < 6 <;> by_cases h4 : monate = 6 <;> simp [h1, h2, h3, h4] <;> omega
 
-/-- Über sechs Monate ist die Durchrechnung nie zulässig (`nein`), für jede Arbeitszeit. -/
+/-- Über sechs Monate greift Abs 3 Satz 1 nicht (`nein`, Lesart des Ausgangsmoduls zu „von sechs Monaten“), für jede Arbeitszeit; ein flaches Band nach Abs 2 Z 2 bleibt unberührt. -/
 theorem durchrechnung_nein_ueber_sechs_monate (monate bisher niedrigste hoechste : Nat) (ausgeglichen : Bool) (h : 6 < monate) :
     durchrechnungZulaessig monate bisher niedrigste hoechste ausgeglichen = .nein := by
   unfold durchrechnungZulaessig
@@ -236,7 +238,7 @@ theorem anspruch_offen_nur_wenn_alles_andere_erfuellt (beginn pv : Datum) (woche
     rw [hf] at h
     simp [Wertung.und, Wertung.ofBool] at h
 
-/-- Im Zeitraum mit Wiedereingliederungsgeld oder Kurzarbeit (Abs 3 Satz 2) hängt der Anspruch dem Grunde nach weder von der tatsächlichen bisherigen Arbeitszeit noch vom tatsächlichen
+/-- (Ausgewiesen: entfaltet `massgeblicherWert`.) Im Zeitraum mit Wiedereingliederungsgeld oder Kurzarbeit (Abs 3 Satz 2) hängt der Anspruch dem Grunde nach weder von der tatsächlichen bisherigen Arbeitszeit noch vom tatsächlichen
     Oberwert ab. -/
 theorem anspruch_im_bezugszeitraum_unabhaengig_vom_tatsaechlichen (beginn pv : Datum) (wochen : Nat)
     (bt bt' bu kv neu l ot ot' ou u : Nat) (b1 b2 ausg : Bool) :
@@ -268,14 +270,14 @@ theorem anpassungErforderlich_gdw (t i : Nat) :
   simp only [decide_eq_true_eq]
   omega
 
-/-- Die Anpassungsschwelle ist in beiden Argumenten symmetrisch. -/
+/-- Die Anpassungsschwelle ist in beiden Argumenten symmetrisch (ausgewiesen: folgt aus `max`/`min`). -/
 theorem anpassungErforderlich_symmetrisch (t i : Nat) : anpassungErforderlich t i = anpassungErforderlich i t := by
   unfold anpassungErforderlich
   have h1 : max t i = max i t := Nat.max_comm t i
   have h2 : min t i = min i t := Nat.min_comm t i
   rw [h1, h2]
 
-/-- Mehrarbeit schließt das Altersteilzeitgeld genau aus, wenn das übliche Einkommen die Geringfügigkeitsgrenze überschreitet (Gleichheit genügt nicht). -/
+/-- (Ausgewiesen: entfaltet die Definition.) Mehrarbeit schließt das Altersteilzeitgeld genau aus, wenn das übliche Einkommen die Geringfügigkeitsgrenze überschreitet (Gleichheit genügt nicht). -/
 theorem mehrarbeitSchliesstAus_gdw (uebliches grenze : Nat) :
     mehrarbeitSchliesstAus uebliches grenze = true ↔ grenze < uebliches := by
   unfold mehrarbeitSchliesstAus; simp
