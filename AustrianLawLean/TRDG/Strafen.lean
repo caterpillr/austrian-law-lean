@@ -55,6 +55,9 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 * Die Verfahrensregeln (Bezirksverwaltungsbehörde, Verwaltungsstrafverfahren, VStG) und die Frage, wer das Verfahren führt.
 * Die Verwendung der Geldstrafe und ihre Zweckbindung an das Rettungswesen (§ 17 Abs 4): nicht modelliert.
+* § 18 Abs 3 (`LTI40027201`): Die von den Gemeinden nach dem Tiroler Rettungsgesetz beauftragten Rettungsorganisationen „gelten
+  als Rettungseinrichtungen nach § 2 Abs. 3“. Das ändert, wer nach § 15 die Bezeichnung führen darf (Wertung `berechtigt` in
+  `litC`); das Modul wertet das nicht, die Wertung ist Eingabe.
 * Der Absatz 2 des § 17 (im RIS-Text nicht vorhanden, siehe oben).
 * Mehrere Verwaltungsübertretungen in einer Tat und das Verhältnis zu anderen Strafvorschriften (etwa des Strafgesetzbuchs).
 
