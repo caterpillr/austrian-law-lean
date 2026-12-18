@@ -1,0 +1,37 @@
+import AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
+
+/-!
+# Fragen: Altersteilzeitgeld des Arbeitgebers (§§ 27 und 28 AlVG)
+
+Beispielfragen an `AlVG.AltersteilzeitgeldAllaussagen`. Die Antworten gelten im Modell (Lesarten und Annahmen siehe die Köpfe von `AlVG.Altersteilzeitgeld` und
+`AlVG.AltersteilzeitgeldAllaussagen`); Beträge in Cent. Stand 18. 12. 2026. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Altersteilzeitgeld
+
+open AustrianLawLean.AlVG.Altersteilzeitgeld
+open AustrianLawLean.AlVG.AltersteilzeitgeldAllaussagen
+
+/-- **Frage:** Mein Arbeitgeber zahlt mir als Lohnausgleich mehr als die Hälfte des Unterschiedsbetrags zwischen meinem früheren und meinem jetzigen Entgelt. Bekommt er dafür mehr
+    Altersteilzeitgeld?
+    **Antwort:** Nein: Sobald das zusätzliche Entgelt den halben Unterschiedsbetrag erreicht, ändert jedes weitere nichts am abzugeltenden Aufwand (für alle Beträge, im Modell;
+    der Text: Abgegolten wird ein Lohnausgleich „in der Höhe von 50 vH des Unterschiedsbetrages“). -/
+theorem frage_hoeherer_lohnausgleich (z z' dgb o u : Nat) (hz : lohnausgleichMindestens o u ≤ z) (hz' : lohnausgleichMindestens o u ≤ z') :
+    lohnausgleichAufwand z dgb o u = lohnausgleichAufwand z' dgb o u :=
+  lohnausgleichAufwand_hoeher_ohne_wirkung z z' dgb o u hz hz'
+
+/-- **Frage:** Ich war bisher 385 Minuten je Woche beschäftigt (gleich der Normalarbeitszeit) und gehe auf 134 Minuten, das sind weniger als 40 vH. Kann der Anspruch des Arbeitgebers
+    nach der Arbeitszeit trotzdem noch „offen“ sein?
+    **Antwort:** Nein: Unter 40 vH der bisherigen Arbeitszeit ist Z 2 für jede Normalarbeitszeit `nein`, nicht offen (im Modell); bei 154 Minuten (40 vH) ist es `ja`. -/
+theorem frage_unter_vierzig_vh :
+    arbeitszeitVerringert 385 385 134 = .nein ∧ arbeitszeitVerringert 385 385 154 = .ja ∧
+    (∀ kv : Nat, arbeitszeitVerringert 385 kv 134 = .nein) :=
+  ⟨by decide, by decide, fun kv => arbeitszeitVerringert_nein_ausserhalb_band 385 kv 134 (by omega)⟩
+
+/-- **Frage:** Mir fehlt eine Woche an den 884 Wochen Beschäftigung, und ob meine Arbeitszeit-Verringerung ausreicht, ist unklar. Bleibt dann der Anspruch offen?
+    **Antwort:** Nein: Mit 883 Wochen ist der Anspruch dem Grunde nach für jede Eingabe `nein`; offen bleibt er nur, wenn alles andere feststeht (im Modell). -/
+theorem frage_883_wochen :
+    anspruchDemGrunde ⟨2026, 3, 1⟩ ⟨2028, 3, 1⟩ 883 false 400 400 385 160 1000 4000 4000 2000 true true false = .nein :=
+  anspruch_nein_wenn_wochen_fehlen _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega)
+
+end AustrianLawLean.Fragen.Altersteilzeitgeld
