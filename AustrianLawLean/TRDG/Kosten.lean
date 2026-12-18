@@ -75,6 +75,8 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 11 Abs 1, § 18 Abs 2 TRDG (Gemeindebeitrag nach Abs 1 ohne Abs 2 und 4, Aufnahme im Jahreslauf) | `lesarten_unterscheiden_sich`, `beitrag_monoton_hauptwohnsitze`, `aliquot_unter_voll`
+
 namespace AustrianLawLean.TRDG.Kosten
 
 /-- Tatsachen einer Gemeinde für das Jahr, in dem der Beitrag berechnet wird. Alle Felder sind Pflichtfelder. -/

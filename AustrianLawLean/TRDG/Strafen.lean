@@ -61,6 +61,8 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 15, 17 TRDG (Verwaltungsübertretungen mit Versuch, Bezeichnungsschutz) | `versuch_strafbar`, `ergebnis_monoton_vollendet`, `strafe_grenze`
+
 namespace AustrianLawLean.TRDG.Strafen
 
 open AustrianLawLean.Grundlagen.Wertung

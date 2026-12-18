@@ -74,6 +74,8 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 2 Abs 1 und 2 TRDG (Notfallrettung, qualifizierter Krankentransport; Gefahr als Wertung) | `gefahr_offen_ist_offen`, `leistung_monoton_gefahr`, `krankentransport_braucht_rettungsmittel`
+
 namespace AustrianLawLean.TRDG.Einsatz
 
 open AustrianLawLean.Grundlagen.Wertung

@@ -1309,6 +1309,7 @@ import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Reisepass
+import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
@@ -2264,6 +2265,9 @@ import AustrianLawLean.TNRSG.Rauchverbot
 import AustrianLawLean.TourismusAbg.Naechtigungsabgabe
 import AustrianLawLean.TourismusAbg.NaechtigungsabgabeAllaussagen
 import AustrianLawLean.TourismusAbg.Tourismusbeitrag
+import AustrianLawLean.TRDG.Einsatz
+import AustrianLawLean.TRDG.Kosten
+import AustrianLawLean.TRDG.Strafen
 import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
 import AustrianLawLean.TSchischG.Betrieb
