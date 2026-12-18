@@ -9,7 +9,7 @@ Prämien, Tage), wo das Ausgangsmodul einzelne Werte prüft (`sonderpraemie_beis
 Dokumentnummern (`NOR40069485`, `NOR40051941`, `NOR40099707`, `NOR40263380`) stehen im Kopf von `EStG.PraemienZukunftsvorsorge`.
 
 Alle Sätze gelten für das **Modell**; Rundung (Abrunden auf ganze Cent) ist dort eine Lesart, das Gesetz sagt dazu nichts. Was ein Satz über das
-Gesetz sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalten, sind als „ausgewiesen“ gekennzeichnet.
+Gesetz sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘ gekennzeichnet.
 
 ## Befunde
 
@@ -105,7 +105,7 @@ example :
 /-! ## § 108e: Investitionszuwachsprämie -/
 
 /-- Die Differenz ist genau dann null, wenn die begünstigten Kosten abzüglich der Kosten mit anderem Anspruch den Dreijahresdurchschnitt nicht
-    übersteigen (§ 108e Abs 3 Z 2: „höchstens in Höhe der Differenz“; eine negative Differenz ist kein Zuwachs). -/
+    übersteigen (§ 108e Abs 3 Z 2 Satz 2, Höchstgrenze in Höhe der Differenz; eine negative Differenz ist kein Zuwachs). -/
 theorem differenz_null_gdw (s a d : Nat) : differenz s a d = 0 ↔ s ≤ a + d := by
   unfold differenz
   omega
@@ -174,7 +174,7 @@ theorem ahkMehrjaehrig_append (xs ys : List Nat) :
 
 /-! ## § 108f: Lehrlingsausbildungsprämie -/
 
-/-- Die Prämienhöhe liegt für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro („auf bis zu 2 000 Euro“, Abs 2 Satz 4). -/
+/-- Die Prämienhöhe liegt für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro (Abs 2 Satz 4: Erhöhung auf bis zu 2 000 Euro). -/
 theorem praemienhoehe_zwischen (m : Bool) (v : Option Nat) :
     100000 ≤ praemienhoeheCent m v ∧ praemienhoeheCent m v ≤ 200000 := by
   cases m <;> cases v <;> simp only [praemienhoeheCent] <;> omega
@@ -289,14 +289,14 @@ theorem erstattung_nicht_bei_alterspension (z : Zukunftsvorsorge) (h : z.bezieht
     simp [h]
   simp [erstattungCent, this]
 
-/-- Unter 50 Jahren bei der Antragstellung zählt nur der Verzicht auf zehn Jahre (Z 3 gilt „ab 50“). -/
+/-- Unter 50 Jahren bei der Antragstellung zählt nur der Verzicht auf zehn Jahre (Z 3 gilt nur ab 50). -/
 theorem verzicht_unter_fuenfzig (z : Zukunftsvorsorge) (h : z.alterBeiAntrag < 50) :
     verzichtErklaert z = true ↔ z.verzichtZehnJahre = true := by
   unfold verzichtErklaert
   have : ¬ 50 ≤ z.alterBeiAntrag := by omega
   simp [this]
 
-/-- Bei der Höchstleistung ist der Erstattungsbetrag nie höher als der Satz auf die Höchstleistung des Abs 2 (Prämie nur „bis zu“ dieser Grenze). -/
+/-- Bei der Höchstleistung ist der Erstattungsbetrag nie höher als der Satz auf die Höchstleistung des Abs 2 (Prämie nur bis zu dieser Grenze). -/
 theorem erstattung_hoechstleistung (z : Zukunftsvorsorge) (p hb s e : Nat) (h : erstattungCent z p hb s = some e) :
     e ≤ hoechstleistungCent hb * erstattungssatzBp s / 10000 := by
   unfold erstattungCent at h

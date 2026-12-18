@@ -25,7 +25,7 @@ theorem frage_sonderpraemie_aufteilen :
 
 /-- **Frage:** Bei der Lehrlingsausbildungsprämie nach § 108f EStG hat das Ministerium die Prämie für Lehrlinge in Mangelberufen durch Verordnung auf einen sehr hohen Betrag
 festgesetzt. Kann die Prämie dann über 2 000 Euro liegen?
-**Antwort:** Nein. Im Modell liegt der Betrag für jede verordnete Höhe zwischen 1 000 und 2 000 Euro (Abs 2: „auf bis zu 2 000 Euro“); eine niedrigere Verordnung hebt nicht über 1 000 Euro
+**Antwort:** Nein. Im Modell liegt der Betrag für jede verordnete Höhe zwischen 1 000 und 2 000 Euro (Abs 2: Erhöhung auf bis zu 2 000 Euro); eine niedrigere Verordnung hebt nicht über 1 000 Euro
 an, eine höhere gilt nur bis 2 000 Euro. Ohne Mangelberuf ist die Verordnung ganz ohne Wirkung (Annahme: die übrigen Voraussetzungen des § 108f liegen vor). -/
 theorem frage_lehrlingspraemie_hoechstens_2000 :
     (∀ (m : Bool) (v : Option Nat), praemienhoeheCent m v ≤ 200000) ∧
