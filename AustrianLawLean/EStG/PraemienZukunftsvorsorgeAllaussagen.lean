@@ -21,14 +21,14 @@ Gesetz sagt, steht in seinem Docstring. Sätze, die nur eine Definition entfalte
 * **Investitionszuwachsprämie § 108e (`differenz_null_gdw`, `differenz_mono_summe`, `investitionszuwachs_gdw_jahr`, `investitionszuwachspraemie_abrundung`):**
   Der Investitionszuwachs besteht im Modell nur für 2002 bis 2004 (für jedes andere Jahr `none`); die Differenz ist genau dann null, wenn die begünstigten Kosten (abzüglich der Kosten mit anderem Anspruch) den Dreijahresdurchschnitt nicht
   übersteigen, sie fällt nie bei höheren Kosten, und sie steigt nie bei höherem Durchschnitt oder höheren Kosten mit anderem Anspruch.
-  Die Prämie ist die abgerundete Zehntel-Zahl und nie höher als ein Zehntel der Kosten.
+  Die Prämie ist die abgerundete Zehntel-Zahl und nie höher als ein Zehntel der Kosten (Lesart: Abrunden).
 * **Lehrlingsausbildungsprämie § 108f (`praemienhoehe_zwischen`, `praemienhoehe_ohne_mangelberuf`, `lehrlingspraemie_betrag_eigenschaften`,
-  `lehrlingspraemie_verordnung_unerheblich`):** Der Prämienbetrag liegt für jede Verordnung zwischen 1 000 und 2 000 Euro, die Verordnung ist ohne Mangelberuf
+  `lehrlingspraemie_verordnung_unerheblich`):** Der Prämienbetrag liegt für jede Verordnung zwischen 1 000 und 2 000 Euro (Lesart: Kappung einer Verordnung außerhalb dieses Bereichs, der Wortlaut schweigt dazu), die Verordnung ist ohne Mangelberuf
   unerheblich, und ein Betrag wird nur zugesprochen, wenn kein Lehrlingsfreibetrag geltend gemacht wird, das Lehrverhältnis vor dem 28. Juni 2008 begann
   und das Veranlagungsjahr nicht nach 2012 liegt. Ob eine Prämie überhaupt zusteht, hängt weder von Mangelberuf noch von der Verordnung ab.
   Die Frist des Abs 4 liefert nur dann einen nichtleeren Zeitraum, wenn die Rechtskraft nach dem Ende des Wirtschaftsjahres liegt (`geltendmachung_fenster`).
 * **Zukunftsvorsorge § 108g (`erstattung_gdw_voraussetzungen`, `erstattung_nur_laufend`, `erstattung_hoechstleistung`, `erstattung_saettigung`,
-  `erstattung_mono_praemie`, `verzicht_unter_fuenfzig`):** Eine Erstattung gibt es genau dann, wenn die Voraussetzungen vorliegen; Einmalprämien (jeder Art) und
+  `erstattung_mono_praemie`, `verzicht_unter_fuenfzig`):** Eine Erstattung gibt es im Modell genau dann, wenn die geprüften Voraussetzungen vorliegen (der Antrag nach Abs 1 und 3 ist nicht geprüft); Einmalprämien (jeder Art) und
   Bezieher einer Alterspension bekommen nie eine. Die Erstattung ist nie höher als der Satz auf die Höchstleistung, steigt mit der Prämie nie fallend und bleibt
   ab der Höchstleistung gleich. Unter 50 Jahren zählt nur der Verzicht auf zehn Jahre. Annahme: der Prozentsatz nach § 108 und die Höchstbeitragsgrundlage
   sind Parameter des Modells; die Beispielwerte in den `example`s sind angenommen und nicht der Kundmachung entnommen.
@@ -42,7 +42,7 @@ die Höchstbeitragsgrundlage bleiben Parameter; welche Werte sie in einem Jahr h
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 108d bis 108g EStG (Allaussagen) | `sonderpraemie_abrundung`, `investitionszuwachs_gdw_jahr`, `lehrlingspraemie_betrag_eigenschaften`, `erstattung_saettigung`
+-- Modultabelle: §§ 108d bis 108g EStG (Allaussagen) | `sonderpraemie_teilung`, `lehrlingspraemie_betrag_eigenschaften`, `differenz_anti_durchschnitt`, `erstattung_saettigung`
 
 namespace AustrianLawLean.EStG.PraemienZukunftsvorsorge
 
@@ -51,8 +51,7 @@ open AustrianLawLean.Grundlagen (Datum)
 /-! ## § 108d: Sonderprämie -/
 
 /-- Die Sonderprämie ist die abgerundete Prozentzahl der Aufwendungen: `100 * Prämie ≤ Aufwendungen * Prozentsatz < 100 * (Prämie + 1)` für jede
-    Aufwendung (Lesart: Abrunden auf ganze Cent; ausgewiesen als Entfaltung von `sonderpraemieCent`, mit der Division-Eigenschaft statt der Definition).
-    @key p108d/abs2/satz1 -/
+    Aufwendung (Lesart: Abrunden auf ganze Cent; ausgewiesen als Entfaltung von `sonderpraemieCent`, mit der Division-Eigenschaft statt der Definition). -/
 theorem sonderpraemie_abrundung (art : Steuerpflichtiger) (gut : Gut) (a : Nat) :
     100 * sonderpraemieCent art gut a ≤ a * sonderpraemieProzent art gut ∧
     a * sonderpraemieProzent art gut < 100 * (sonderpraemieCent art gut a + 1) := by
@@ -104,7 +103,7 @@ example :
 
 /-! ## § 108e: Investitionszuwachsprämie -/
 
-/-- Die Differenz ist genau dann null, wenn die begünstigten Kosten abzüglich der Kosten mit anderem Anspruch den Dreijahresdurchschnitt nicht
+/-- Ausgewiesen (Entfaltung von `differenz`): Die Differenz ist genau dann null, wenn die begünstigten Kosten abzüglich der Kosten mit anderem Anspruch den Dreijahresdurchschnitt nicht
     übersteigen (§ 108e Abs 3 Z 2 Satz 2, Höchstgrenze in Höhe der Differenz; eine negative Differenz ist kein Zuwachs). -/
 theorem differenz_null_gdw (s a d : Nat) : differenz s a d = 0 ↔ s ≤ a + d := by
   unfold differenz
@@ -132,7 +131,7 @@ theorem investitionszuwachs_gdw_jahr (jahr s a d : Nat) :
   unfold investitionszuwachs
   by_cases h : 2002 ≤ jahr ∧ jahr ≤ 2004 <;> simp [h]
 
-/-- Die Prämie ist die abgerundete Zehntelzahl des Zuwachses: `10 * Prämie ≤ Zuwachs < 10 * (Prämie + 1)` (Lesart: Abrunden auf ganze Cent). -/
+/-- Ausgewiesen (Entfaltung von `investitionszuwachspraemieCent`): Die Prämie ist die abgerundete Zehntelzahl des Zuwachses: `10 * Prämie ≤ Zuwachs < 10 * (Prämie + 1)` (Lesart: Abrunden auf ganze Cent). -/
 theorem investitionszuwachspraemie_abrundung (z : Nat) :
     10 * investitionszuwachspraemieCent z ≤ z ∧ z < 10 * (investitionszuwachspraemieCent z + 1) := by
   unfold investitionszuwachspraemieCent
@@ -174,7 +173,7 @@ theorem ahkMehrjaehrig_append (xs ys : List Nat) :
 
 /-! ## § 108f: Lehrlingsausbildungsprämie -/
 
-/-- Die Prämienhöhe liegt für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro (Abs 2 Satz 4: Erhöhung auf bis zu 2 000 Euro). -/
+/-- Die Prämienhöhe liegt im Modell für jede Verordnung und jeden Mangelberuf zwischen 1 000 und 2 000 Euro (Abs 2 Satz 4: Erhöhung auf bis zu 2 000 Euro). Lesart: eine Verordnung über 2 000 Euro wird auf 2 000 Euro gekappt und eine unter 1 000 Euro nicht berücksichtigt; der Wortlaut sagt dazu nichts. -/
 theorem praemienhoehe_zwischen (m : Bool) (v : Option Nat) :
     100000 ≤ praemienhoeheCent m v ∧ praemienhoeheCent m v ≤ 200000 := by
   cases m <;> cases v <;> simp only [praemienhoeheCent] <;> omega
@@ -239,8 +238,7 @@ theorem praemienhoehe_mangelberuf_ge (v : Option Nat) : praemienhoeheCent false 
   rw [praemienhoehe_ohne_mangelberuf]
   exact (praemienhoehe_zwischen true v).1
 
-/-- Die Geltendmachung nach Abs 4 Satz 1 ist genau dann zulässig, wenn die Einreichung nach dem Ende des Wirtschaftsjahres liegt und höchstens am Tag der
-    Rechtskraft; das Fenster ist leer, sobald die Rechtskraft nicht nach dem Wirtschaftsjahresende liegt, und sonst nicht leer (Beispiel unten). -/
+/-- Ist die Geltendmachung nach Abs 4 Satz 1 zulässig, liegt die Rechtskraft nach dem Ende des Wirtschaftsjahres (nur diese Richtung ist bewiesen; dass das Fenster sonst nicht leer ist, zeigt nur das Beispiel unten). -/
 theorem geltendmachung_fenster (ende e r : Datum) :
     geltendmachungZulaessig ende e r = true → Datum.lt ende r = true := by
   simp only [geltendmachungZulaessig, Datum.lt, Datum.le, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq,
@@ -267,7 +265,7 @@ example :
 
 /-! ## § 108g: Zukunftsvorsorge -/
 
-/-- Eine Erstattung gibt es genau dann, wenn die Voraussetzungen nach `erstattungVoraussetzungen` vorliegen. -/
+/-- Ausgewiesen (Entfaltung von `erstattungCent`): Eine Erstattung gibt es im Modell genau dann, wenn `erstattungVoraussetzungen` gilt; der Antrag nach Abs 1 und 3 ist darin nicht geprüft. -/
 theorem erstattung_gdw_voraussetzungen (z : Zukunftsvorsorge) (p hb s : Nat) :
     erstattungCent z p hb s ≠ none ↔ erstattungVoraussetzungen z = true := by
   unfold erstattungCent
@@ -296,7 +294,7 @@ theorem verzicht_unter_fuenfzig (z : Zukunftsvorsorge) (h : z.alterBeiAntrag < 5
   have : ¬ 50 ≤ z.alterBeiAntrag := by omega
   simp [this]
 
-/-- Bei der Höchstleistung ist der Erstattungsbetrag nie höher als der Satz auf die Höchstleistung des Abs 2 (Prämie nur bis zu dieser Grenze). -/
+/-- Für jede Prämie ist der Erstattungsbetrag nie höher als der Satz auf die Höchstleistung des Abs 2 (Prämie nur bis zu dieser Grenze). -/
 theorem erstattung_hoechstleistung (z : Zukunftsvorsorge) (p hb s e : Nat) (h : erstattungCent z p hb s = some e) :
     e ≤ hoechstleistungCent hb * erstattungssatzBp s / 10000 := by
   unfold erstattungCent at h
