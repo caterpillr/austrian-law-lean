@@ -77,6 +77,8 @@ Rechtsprechungssatz in diesem Modul.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 6, 7, 9 Wr. VG | `strafenGrund`, `unzuverlaessigW`, `geschaeftsfuehrer_noetig_gdw`
+
 namespace AustrianLawLean.WrVG.Zuverlaessigkeit
 
 open Grundlagen Datum

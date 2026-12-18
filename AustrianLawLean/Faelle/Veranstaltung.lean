@@ -46,6 +46,8 @@ Veranstaltungsgesetz 2020 §§ 1 bis 5 (`LWI40014294`, `LWI40014295`, `LWI400142
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall: Das Grätzelfest des Vereins (Wr. VG §§ 1 bis 7, 16, 23, 24, 43) | `faell_einstufung`, `faell_geschaeftsfuehrer`, `variante_anmeldepflichtig`
+
 namespace AustrianLawLean.Faelle.Veranstaltung
 
 open Grundlagen WrVG

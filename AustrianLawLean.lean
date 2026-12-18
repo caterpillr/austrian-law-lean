@@ -1012,6 +1012,7 @@ import AustrianLawLean.Faelle.Unterhaltsvorschuss
 import AustrianLawLean.Faelle.Unternehmensabgaben
 import AustrianLawLean.Faelle.UrlaubKreta
 import AustrianLawLean.Faelle.UrlaubUeberstunden
+import AustrianLawLean.Faelle.Veranstaltung
 import AustrianLawLean.Faelle.Verkehrskontrolle
 import AustrianLawLean.Faelle.Verlassenschaftsgebuehr
 import AustrianLawLean.Faelle.Vermoegensbelastung
@@ -1346,6 +1347,7 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
+import AustrianLawLean.Fragen.Veranstaltungen
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.Vergnuegungssteuer
@@ -2642,6 +2644,11 @@ import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Strafen
+import AustrianLawLean.WrVG.Anmeldung
+import AustrianLawLean.WrVG.Betrieb
+import AustrianLawLean.WrVG.Spielapparate
+import AustrianLawLean.WrVG.Verfahren
+import AustrianLawLean.WrVG.Zuverlaessigkeit
 import AustrianLawLean.WrWettG.Bewilligung
 import AustrianLawLean.WrWettG.Spielerschutz
 import AustrianLawLean.WTBG.Berufsberechtigung

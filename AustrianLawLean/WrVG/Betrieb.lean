@@ -78,6 +78,8 @@ den Strafdrohungen enthält keiner einen Rechtssatz. Zum Verschulden bei der Üb
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 24, 43 Wr. VG | `sperrzeit`, `hoechststrafe`, `ersatzfreiheitsstrafe_proportional`
+
 namespace AustrianLawLean.WrVG.Betrieb
 
 open Grundlagen

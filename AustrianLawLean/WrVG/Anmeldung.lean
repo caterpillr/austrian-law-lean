@@ -99,6 +99,8 @@ dieses Moduls:
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1 bis 5 Wr. VG, VwGH Ra 2026/02/0041, Ra 2023/02/0015 | `anmeldepflichtW`, `anzeigepflichtW`, `anmeldepflicht_feststehend_schlaegt_offen`
+
 namespace AustrianLawLean.WrVG.Anmeldung
 
 open Grundlagen.Wertung Grundlagen.Wertung.Wertung
