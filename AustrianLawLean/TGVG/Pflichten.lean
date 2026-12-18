@@ -122,7 +122,7 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
   (300 ja, 301 nein).
 * **Feststehend schlägt offen (`bestand_eingetragen_unbefristet`):** Ein ins Grundbuch einzutragendes Bestandrecht ist nach § 4 lit e genehmigungspflichtig,
   auch wenn die Dauer (§ 4 lit d bei unbefristetem Bestand) offen ist.
-* **Ausnahmen wirken nur, wenn sie feststehen (`ausnahme_nichtgeprueft_offen`, `erbe_ausnahme`):** Eine nicht geprüfte oder nicht erfüllte Ausnahme macht die Pflicht `offen`, nie `ja` oder `nein`; der Erbe, der durch Erbteilungsübereinkommen abgeht, hat nicht „sicher die Genehmigungspflicht“ (§ 5 lit b ist nicht modelliert).
+* **Ausnahmen wirken nur, wenn sie feststehen (`ausnahme_nichtgeprueft_offen`, `erbe_ausnahme`):** Eine nicht geprüfte oder nicht erfüllte Ausnahme macht die Pflicht `offen`, nie `ja` oder `nein`; der Erbe, der durch Erbteilungsübereinkommen abgeht, hat nicht ‚sicher die Genehmigungspflicht‘ (§ 5 lit b ist nicht modelliert).
 
 **Annahmen (Lesarten):** (0) Die Konstruktoren `Ausnahme5`, `Ausnahme10` und `Ausnahme12` benennen **eine** Ausnahme, auf die sich der Erwerb stützt: Ist sie
 erfüllt, greift sie (`ja`); ist sie nicht erfüllt, bleibt das Ergebnis `offen`, weil die übrigen Ausnahmen (etwa § 5 lit b, Erbteilungsübereinkommen) nicht geprüft sind (`beruft`);
