@@ -23,57 +23,58 @@ theorem frage_wien_17_jaehrig : ausuebungVerboten 17 false false = true := by
   decide
 
 open AustrianLawLean.WrProstG in
-/-- **Frage:** Ich übe in Wien Prostitution aus und ziehe um. Melde ich die neue Wohnadresse am achten Tag nach dem Umzug noch rechtzeitig?
-    **Antwort:** Nein. Änderungen der Daten sind nach § 5 Abs 3 WPG 2011 binnen einer Woche anzuzeigen; nach der Lesart, dass eine Woche sieben Tage sind, ist am achten Tag die Frist schon abgelaufen. -/
-theorem frage_wien_adresse_achter_tag : aenderungAnzeigeRechtzeitig 8 = false := by
-  decide
+/-- **Frage:** Ich übe in Wien Prostitution aus und ziehe am Montag, 1. 3. 2027 um. Melde ich die neue Wohnadresse am achten Tag nach dem Umzug (9. 3. 2027) noch rechtzeitig?
+    **Antwort:** Nein. Änderungen der Daten sind nach § 5 Abs 3 WPG 2011 binnen einer Woche anzuzeigen; nach der Lesart, dass der Tag des Umzugs nicht mitzählt, endet die Frist am 8. 3. 2027 (ein Montag, kein freier Tag), am 9. 3. ist sie abgelaufen. -/
+theorem frage_wien_adresse_achter_tag : aenderungAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein := by
+  decide +kernel
 
 open AustrianLawLean.WrProstG in
-/-- **Frage:** Darf ich in Wien in einem Wohngebiet auf der Straße Kunden anbahnen, wenn keine Erlaubniszone gilt?
-    **Antwort:** Nein. Straßenprostitution ist nach § 9 Abs 2 lit a WPG 2011 innerhalb von Wohngebieten unzulässig, solange keine Verordnung nach § 9 Abs 3 eine Ausnahme schafft. -/
-theorem frage_wien_strasse_wohngebiet : (Ort.mk true false false false).strassenZulaessig = false := by
+/-- **Frage:** Greift in Wien in einem Wohngebiet auf der Straße das Verbot der Straßenprostitution, wenn keine Verordnung eine Ausnahme schafft?
+    **Antwort:** Ja. Straßenprostitution ist nach § 9 Abs 2 lit a WPG 2011 innerhalb von Wohngebieten unzulässig, soweit keine Verordnung nach § 9 Abs 3 dieses Verbot ausnimmt. Dass sie außerhalb der verbotenen Orte erlaubt wäre, folgt daraus nicht. -/
+theorem frage_wien_strasse_wohngebiet : (Ort.mk true false false false false false).verbotNachAbs2 = true := by
   decide
 
 /-! ## Steiermark -/
 
 open AustrianLawLean.StmkProstG in
-/-- **Frage:** Ich habe in der Steiermark am 1. März in meinem Bordell die Prostitution aufgenommen. Ist die Bekanntgabe der Personen am dritten Tag danach noch rechtzeitig?
+/-- **Frage:** Ich habe in der Steiermark am Montag, 1. 3. 2027 in meinem Bordell die Prostitution aufgenommen. Ist die Bekanntgabe der Personen am Donnerstag, 4. 3. 2027 noch rechtzeitig?
     **Antwort:** Ja. Nach § 10 Abs 2 Z 3 lit a Stmk ProstG sind die Personen längstens binnen drei Tagen nach Aufnahme der Prostitution bekanntzugeben; nach der Lesart, dass der Aufnahmetag nicht mitzählt, ist der dritte Tag noch rechtzeitig. -/
-theorem frage_stmk_drei_tage : meldungRechtzeitig 3 = true := by
-  decide
+theorem frage_stmk_drei_tage : meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja := by
+  decide +kernel
 
 open AustrianLawLean.StmkProstG in
-/-- **Frage:** Ich soll in der Steiermark als verantwortliche Vertreterin eines Bordells bestellt werden. Die Behörde hat nach drei Monaten noch nicht entschieden. Gilt die Bestellung als genehmigt?
-    **Antwort:** Ja, wenn die Zustellung nach § 11a Abs 2 Stmk ProstG gesichert ist und der Antrag vollständig war (Abs 4). Nach § 11a Abs 1 gilt die Genehmigung eines Antrags nach § 9 als erteilt, wenn der Bescheid nicht innerhalb von drei Monaten erlassen wird; eine einmalige Verlängerung nach Abs 3 ist nicht modelliert. Für die Bordellbewilligung selbst gilt diese Regel nach dem Wortlaut nicht. -/
-theorem frage_stmk_vertreter_fiktion : fiktionVertreter 3 false = true := by
-  decide
+/-- **Frage:** Ich soll in der Steiermark als verantwortliche Vertreterin eines Bordells bestellt werden. Mein mängelfreier Antrag ist am 8. 3. 2027 eingelangt, am 9. 6. 2027 hat die Behörde noch nicht entschieden. Gilt die Bestellung als genehmigt?
+    **Antwort:** Ja, wenn die Zustellung nach § 11a Abs 2 Stmk ProstG gesichert ist (hier angenommen) und die Behörde die Entscheidungsfrist nicht nach Abs 3 verlängert hat. Nach § 11a Abs 1 gilt die Genehmigung eines Antrags nach § 9 als erteilt, wenn der Bescheid nicht innerhalb von drei Monaten erlassen wird; die Frist beginnt erst mit einem mängelfreien Antrag (Abs 4). Für die Bordellbewilligung selbst gilt diese Regel nach dem Wortlaut nicht. -/
+theorem frage_stmk_vertreter_fiktion : fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = .ja := by
+  decide +kernel
 
 /-! ## Kärnten -/
 
 open AustrianLawLean.KtnProstG in
 /-- **Frage:** Ich möchte in Kärnten ein Bordell in 300 Metern Entfernung zu einer Schule eröffnen. Ist der Standort erlaubt?
     **Antwort:** Nein. Nach § 7 lit b K-PRG darf im Umkreis von 300 m um den Standort keine der genannten Einrichtungen liegen; nach der Lesart, dass eine Schule in 300 m noch im Umkreis liegt, ist erst bei 301 m der Abstand ausreichend. -/
-theorem frage_ktn_300_meter : abstandAusreichend 300 = false := by
+theorem frage_ktn_300_meter : abstandAusreichend (some 300) = .nein := by
   decide
 
 open AustrianLawLean.KtnProstG in
-/-- **Frage:** Ich habe in Kärnten meinen Antrag auf eine Bordellbewilligung gestellt. Nach sechs Monaten ist noch kein Bescheid da. Gilt die Bewilligung als erteilt?
-    **Antwort:** Ja. Nach § 5 Abs 4 K-PRG gilt die Bordellbewilligung als erteilt, wenn die Behörde nicht binnen einer Entscheidungsfrist von sechs Monaten den Bescheid erlässt. Für das Verfahren gelten im Übrigen §§ 9 und 10 des Kärntner Dienstleistungsgesetzes sinngemäß; das ist hier nicht geprüft. -/
-theorem frage_ktn_sechs_monate : fiktionErteilt 6 false = true := by
-  decide
+/-- **Frage:** Ich habe in Kärnten meinen Antrag auf eine Bordellbewilligung gestellt. Nach sechs Monaten (Antrag am 8. 3. 2027, heute der 9. 9. 2027) ist noch kein Bescheid da. Gilt die Bewilligung als erteilt?
+    **Antwort:** Ja, vorbehaltlich der §§ 9 und 10 des Kärntner Dienstleistungsgesetzes, die nach § 5 Abs 4 Satz 2 K-PRG sinngemäß gelten; deren Voraussetzungen sind hier nicht geprüft und als erfüllt angenommen (ohne diese Annahme ist die Antwort „offen“). Nach § 5 Abs 4 Satz 1 K-PRG gilt die Bordellbewilligung als erteilt, wenn die Behörde nicht binnen einer Entscheidungsfrist von sechs Monaten den Bescheid erlässt. Das Beispiel: Antrag am 8. 3. 2027, kein Bescheid bis 9. 9. 2027. -/
+theorem frage_ktn_sechs_monate : fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .ja = .ja := by
+  decide +kernel
 
 /-! ## Niederösterreich -/
 
 open AustrianLawLean.NOeProstG in
 /-- **Frage:** In Niederösterreich möchte ich ein Bordell in 251 Metern Luftlinie zur nächsten Schule betreiben. Ist das zulässig?
     **Antwort:** Ja, jedenfalls was den Abstand angeht. Nach § 3 Abs 2 Z 2 NÖ ProstG liegt der Umkreis bei 250 m Luftlinie; nach der Lesart, dass 250 m noch im Umkreis liegen, ist bei 251 m der Abstand ausreichend. Die übrigen Verbote, etwa für Wohnungen mit Kindern, sind damit noch nicht geprüft. -/
-theorem frage_noe_251_meter : umkreisAusreichend 251 = true := by
+theorem frage_noe_251_meter : umkreisAusreichend (some 251) = .ja := by
   decide
 
 open AustrianLawLean.NOeProstG in
-/-- **Frage:** In Niederösterreich nehme ich die Dienste einer Prostituierten ausschließlich für mich in Anspruch und treffe sie in meiner Wohnung in einem Mehrparteienhaus, in dem auch Wohnungen liegen, die nicht zur Prostitution genutzt werden. Ist das erlaubt?
-    **Antwort:** Ja. Die Ausnahme für Hausbesuche in § 3 Abs 2 Z 4 NÖ ProstG betrifft die Wohnung der Person, die die Dienste ausschließlich für sich in Anspruch nimmt; deshalb ist meine Wohnung zulässig. Ohne diese Ausnahme wäre der Ort in einem Gebäude mit fremden Wohnungen verboten. -/
-theorem frage_noe_hausbesuch : (Ort.mk false 500 false true true false false).zulaessig = true := by
+/-- **Frage:** In Niederösterreich nehme ich die Dienste einer Prostituierten ausschließlich für mich in Anspruch und treffe sie in meiner Wohnung in einem Mehrparteienhaus, in dem auch Wohnungen liegen, die nicht zur Prostitution genutzt werden. Greift dann das Verbot der Z 4 (Gebäude mit fremden Wohnungen)?
+    **Antwort:** Nein. Die Ausnahme für Hausbesuche in § 3 Abs 2 Z 4 NÖ ProstG betrifft die Wohnung der Person, die die Dienste ausschließlich für sich in Anspruch nimmt; deshalb greift das Verbot der Z 4 nicht. Ob die Ausübung dort insgesamt erlaubt ist, folgt daraus nicht: die Verbote der Z 1 bis 3, 5 und 6 gelten weiter (Beispiel: 100 m Luftlinie zu einer Schule, `ausnahme_nur_z4`). -/
+theorem frage_noe_hausbesuch :
+    (Ort.mk .nein (some 500) .nein true true .nein false).verbotZ4 = false := by
   decide
 
 /-! ## Vergleich der Länder -/

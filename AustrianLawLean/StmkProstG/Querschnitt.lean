@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Steiermärkisches Prostitutionsgesetz (Querschnitt: Alter, Orte, Meldung, Erlöschen, Strafrahmen)
@@ -25,6 +26,8 @@ ist.“
 Dienstverhältnisses“ Vor- und Familiennamen, Geburtsdatum, Geburtsort, Wohnanschrift und Aufenthaltsberechtigung
 schriftlich bekanntzugeben.
 
+§ 9 Abs 1 Satz 2: „Die Bestellung bedarf der Bewilligung der Behörde (§ 12 Abs. 1).“
+
 § 11a Abs 1: „In Verfahren nach § 9 gilt die Genehmigung eines Antrages von Gesetzes wegen als erteilt, wenn
 der Bescheid nicht innerhalb der Entscheidungsfrist von drei Monaten erlassen wurde.“
 
@@ -46,16 +49,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
-* **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (Abs 2 bis 4 des § 11a unter „Nicht modelliert“), also für die
-  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters**, nicht für die
-  Bordellbewilligung nach § 4 (`fiktion_grenze` gilt nur für § 9). Ob die Bordellbewilligung dann ohne
-  Fiktion auskommt, ist im Gesetz nicht geregelt; das Modell sagt dazu nichts.
-* **Die Abstandsregel des § 7 Z 1 ist kein Zahlenwert:** „in der Nähe“ und „direkter Blickkontakt“ sind
-  unbestimmte Begriffe. Das Modell reicht eine Wertung unverändert durch (`standortNaheOffen`); es entscheidet
-  die Nähe nicht.
+* **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (§ 11a Abs 1)**, also für die
+  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (§ 9 Abs 1: „Die Bestellung bedarf der
+  Bewilligung der Behörde“), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
+  Gesetz nicht geregelt; das Modell sagt dazu nichts. Die Fiktion setzt den Antrag ohne Mängel (Abs 4: die Frist beginnt erst
+  mit dem Einlangen eines mängelfreien Antrags), die gesicherte Zustellung (Abs 2) und die Fristverlängerung (Abs 3) in die Rechnung
+  (`fiktion_grenze`, `fiktion_ohne_zustellung`).
+* **Die Abstandsregel des § 7 Z 1 ist kein Zahlenwert:** „in der Nähe“ und „direkter Blickkontakt“ sind zwei unbestimmte
+  Merkmale. Der Standort ist nur beanstandet, wenn eine genannte Einrichtung in der Nähe liegt **und** direkter Blickkontakt besteht;
+  das Modell führt zwei Wertungen und entscheidet beide nicht (`standort_frei`, `standort_blickkontakt_nein`).
 * **Drei Tage für die Meldung neuer Personen, Erlöschen nach einem Jahr und sechs Monaten:** Die Fristen
-  des § 8 und § 10 Abs 2 Z 3 sind ganze Zahlen im Modell (Tage, Monate); Lesart der Zählung (`meldung_drei_tage_grenze`,
-  `erloeschen_grenze`).
+  des § 8 und § 10 Abs 2 Z 3 rechnet das Modell mit Datum über `Grundlagen.Fristende` (Monate mit `Datum.plusMonate`) und gibt
+  eine `Wertung`; ob ein Fristende auf einem freien Tag verschoben wird, ist offen (`meldung_drei_tage_grenze`, `erloeschen_grenze`).
+  Die Unterbrechung „für mehr als sechs Monate“ zählt vom ersten Tag der Unterbrechung; der Tag, ab dem es „mehr als sechs Monate“
+  sind, ist eine Zählweise-Annahme (Lesart).
 
 ## Nicht modelliert
 
@@ -67,7 +74,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Gebäude mit anderen Zwecken, Hygiene, Brandschutz), § 9 (verantwortliche Vertretung im Einzelnen), § 10 Abs 3 bis 6
   (Zutritt, Auskunft, Hausverbot), § 11 (Schließung), § 13 (Verordnungen), § 15 Abs 1 (Einzelne Tatbestände mit
   Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
-* Die Genehmigungsfiktion in § 11a Abs 2 (Zustelladresse im Inland oder elektronische Zustellung), Abs 3 (einmalige Verlängerung der Frist) und Abs 4 (Frist läuft erst ab einem mängelfreien Antrag).
+* § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters) und § 8 Abs 2 (Entziehung).
+* § 8 Abs 1 Satz 2 (vorherige Anzeige von Aufnahme, Unterbrechung und Wiederaufnahme des Betriebs).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -75,6 +83,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.StmkProstG
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 3 Abs 1 Stmk ProstG: das 18. Lebensjahr noch nicht vollendet (vollendete Lebensjahre als Eingabe). -/
 def unter18 (vollendeteJahre : Nat) : Bool := decide (vollendeteJahre < 18)
@@ -92,39 +101,89 @@ theorem ausuebungVerboten_grenze :
 /-- Nicht-Leerheit: pflegschaftsbehördliche Bedenken wirken auch bei Volljährigen. -/
 example : ausuebungVerboten 40 true = true := by decide
 
-/-- § 7 Z 1 Stmk ProstG: die Nähe zu Schulen, Kindergärten und ähnlichen Einrichtungen mit direktem
-Blickkontakt ist ein unbestimmter Begriff. Das Modell reicht die Wertung der Nähe unverändert durch;
-es gibt keine Zahl und keine Entscheidung über die Nähe. -/
-def standortNaheOffen (nahe : Wertung.Wertung) : Wertung.Wertung := nahe
+/-- § 7 Z 1 Stmk ProstG: „in der Nähe des beabsichtigten Standortes keine der nachfolgend angeführten Einrichtungen mit direktem
+Blickkontakt gelegen ist“. Zwei unbestimmte Merkmale, je eine Wertung (`naehe`: eine genannte Einrichtung liegt in der Nähe;
+`blickkontakt`: direkter Blickkontakt zu ihr). Der Standort ist frei, wenn nicht beides zutrifft. Steht eines der Merkmale fest
+nicht vor, ist der Standort frei, auch wenn das andere offen ist (feststehend schlägt offen). -/
+def standortFrei (naehe blickkontakt : Wertung) : Wertung :=
+  Wertung.nicht (Wertung.und naehe blickkontakt)
 
-/-- Nicht-Leerheit: `offen` bleibt `offen`. -/
-example : standortNaheOffen .offen = .offen := rfl
+/-- Fehlt der Blickkontakt (oder die Nähe), ist der Standort frei, auch bei offenem anderem Merkmal; sind beide offen, bleibt es offen;
+liegt beides vor, ist er nicht frei. -/
+theorem standort_frei :
+    standortFrei .offen .nein = .ja ∧ standortFrei .nein .offen = .ja ∧ standortFrei .offen .offen = .offen ∧
+    standortFrei .ja .ja = .nein := by decide
 
-/-- § 10 Abs 2 Z 3 lit a Stmk ProstG: Bekanntgabe längstens binnen drei Tagen nach Aufnahme. Lesart: gezählt
-werden ganze Tage ab der Aufnahme, der dritte Tag ist der letzte rechtzeitige. -/
-def meldungRechtzeitig (tageNachAufnahme : Nat) : Bool := decide (tageNachAufnahme ≤ 3)
+/-- Der Standort ist nie frei, wenn Nähe und Blickkontakt feststehen; bei fehlendem Blickkontakt ist er es für jede Wertung der Nähe. -/
+theorem standort_blickkontakt_nein (naehe : Wertung) : standortFrei naehe .nein = .ja := by
+  cases naehe <;> decide
 
+/-- § 10 Abs 2 Z 3 lit a Stmk ProstG: Bekanntgabe „längstens binnen drei Tagen nach Aufnahme“. Eingaben: der Tag der Aufnahme und
+der Tag der Bekanntgabe. Der Tag der Aufnahme zählt nicht mit (Lesart, § 32 Abs 1 AVG); das Ende ist der dritte Tag danach. -/
+def meldungRechtzeitig (aufnahme bekanntgabe : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage aufnahme 3) bekanntgabe
+
+/-- Aufnahme am Montag, 1. 3. 2027: der dritte Tag danach (Donnerstag, 4. 3.) ist `ja`, der 5. 3. `nein`. Fällt der dritte Tag auf einen
+Samstag (Aufnahme am Mittwoch, 3. 3. 2027, Ende Samstag, 6. 3.), ist die Bekanntgabe am Montag, 8. 3. `offen`. -/
 theorem meldung_drei_tage_grenze :
-    meldungRechtzeitig 3 = true ∧ meldungRechtzeitig 4 = false := by decide
+    meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein ∧
+    meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
 
-/-- § 8 Abs 1 Stmk ProstG: die Bordellbewilligung erlischt, wenn der Betrieb nicht innerhalb eines Jahres
-aufgenommen oder für mehr als sechs Monate unterbrochen wurde. Gezählt in ganzen Monaten (Lesart). -/
-def erloescht (monateBisAufnahme monateUnterbrochen : Nat) : Bool :=
-  decide (12 < monateBisAufnahme) || decide (6 < monateUnterbrochen)
+/-- § 8 Abs 1 Satz 1 Stmk ProstG: die Bordellbewilligung erlischt, wenn der Betrieb nicht innerhalb eines Jahres nach Rechtskraft
+aufgenommen (Tag der Aufnahme `aufnahme`, `none`: bisher nicht) oder für mehr als sechs Monate unterbrochen wurde (`unterbrochenSeit`:
+erster Tag der laufenden Unterbrechung, `none`: keine). `heute` ist der Tag der Beurteilung.
+* Aufnahme: das Jahr ist `Datum.plusMonate` um 12 Monate; die Aufnahme ist eine Handlung (Fristende mit offener Verschiebung).
+* Unterbrechung: „mehr als sechs Monate“, gerechnet vom ersten Tag der Unterbrechung; erloschen, sobald `heute` nach dem Tag liegt, der
+  sechs Monate später ist (Lesart der Zählweise: der Zeitablauf, keine Handlung, daher ohne Verschiebung). -/
+def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) : Wertung :=
+  let ende := Datum.plusMonate rechtskraft 12
+  let aufnahmeVersaeumt : Wertung :=
+    Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende (aufnahme.getD heute))
+  let unterbrochenZuLang : Wertung :=
+    match unterbrochenSeit with
+    | none => .nein
+    | some u => Wertung.ofBool (decide ((Datum.plusMonate u 6).toTag < heute.toTag))
+  Wertung.oder aufnahmeVersaeumt unterbrochenZuLang
 
+/-- Grenzen: Rechtskraft am 4. 1. 2027 (Montag), das Jahr endet am Dienstag, 4. 1. 2028. Wer am 4. 1. 2028 noch nicht aufgenommen hat, ist nicht
+erloschen, am 5. 1. 2028 ja. Die Aufnahme am letzten Tag wahrt die Frist. Eine Unterbrechung ab 4. 1. 2027 dauert bis 4. 7. 2027 (Sonntag) genau
+sechs Monate: am 4. 7. nicht, am 5. 7. „mehr als sechs Monate“. -/
 theorem erloeschen_grenze :
-    erloescht 12 0 = false ∧ erloescht 13 0 = true ∧
-    erloescht 0 6 = false ∧ erloescht 0 7 = true := by decide
+    erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = .ja ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2028, 1, 4⟩) none ⟨2028, 6, 1⟩ = .nein ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = .nein ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .ja := by decide +kernel
 
-/-- § 11a Abs 1 Stmk ProstG (Lesart): die Genehmigung gilt als erteilt, wenn der Bescheid in Verfahren nach
-§ 9 nicht innerhalb von drei Monaten ergeht. Die Fiktion ist auf § 9 beschränkt. -/
-def fiktionVertreter (monateSeitAntrag : Nat) (bescheidErgangen : Bool) : Bool :=
-  !bescheidErgangen && decide (3 ≤ monateSeitAntrag)
+/-- § 11a Abs 1 Stmk ProstG mit Abs 2 bis 4: Die Genehmigung eines Antrags in Verfahren nach § 9 gilt als erteilt, wenn der Bescheid nicht
+innerhalb der Entscheidungsfrist von drei Monaten ergeht.
+* Beginn: das Einlangen eines **mängelfreien** Antrags (Abs 4 Satz 2).
+* Abs 3: die einmalige Verlängerung (`verlaengerungMonate`, 0 ohne wirksame Verlängerung; die Mitteilung vor Ablauf der Frist ist eine
+  Voraussetzung, die das Modell als erfüllt annimmt, wo es eine Verlängerung eingibt).
+* Abs 2: die gesicherte Zustellung (`zustellungGesichert`, Wertung).
+Die Fiktion tritt ein, wenn die Zustellung gesichert ist (Abs 2) und der Bescheid nicht innerhalb der Frist erging (ein später Bescheid
+oder keiner bis `heute`). Die Fiktion ist auf Verfahren nach § 9 beschränkt. -/
+def fiktionVertreter (einlangenMaengelfrei : Datum) (verlaengerungMonate : Nat) (bescheidAm : Option Datum) (heute : Datum)
+    (zustellungGesichert : Wertung) : Wertung :=
+  let ende := Datum.plusMonate einlangenMaengelfrei (3 + verlaengerungMonate)
+  let beurteilt := bescheidAm.getD heute
+  Wertung.und zustellungGesichert
+    (Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende beurteilt))
 
-/-- Die Fiktion gilt im Verfahren nach § 9 bei Ablauf der drei Monate, nicht bei einem Bescheid. -/
+/-- Grenze: mängelfreier Antrag am Montag, 8. 3. 2027; die Frist endet Dienstag, 8. 6. Am 8. 6. ist die Fiktion `nein`, am 9. 6. `ja`; ein
+Bescheid am 8. 6. schließt sie aus; eine einmalige Verlängerung um einen Monat verschiebt das Ende auf den 8. 7. Fällt das Ende auf einen
+Samstag (Antrag am 13. 3. 2027, Ende Sonntag 13. 6.), ist die Fiktion am Montag, 14. 6. `offen`. -/
 theorem fiktion_grenze :
-    fiktionVertreter 3 false = true ∧ fiktionVertreter 2 false = false ∧
-    fiktionVertreter 3 true = false := by decide
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 8⟩ .ja = .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = .ja ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 (some ⟨2027, 6, 8⟩) ⟨2027, 6, 30⟩ .ja = .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 1 none ⟨2027, 6, 9⟩ .ja = .nein ∧
+    fiktionVertreter ⟨2027, 3, 13⟩ 0 none ⟨2027, 6, 14⟩ .ja = .offen := by decide +kernel
+
+/-- Ohne gesicherte Zustellung (Abs 2) tritt die Fiktion nicht ein: `nein`, bei offener Zustellung `offen`. -/
+theorem fiktion_ohne_zustellung :
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .nein = .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .offen = .offen := by decide +kernel
 
 /-- Strafrahmen § 15 Abs 1 und 2 Stmk ProstG. Ziffern 1 bis 8: Geldstrafe 500 bis 10.000 Euro, im Wiederholungsfall
 1.000 bis 20.000 Euro. Ziffern 9 bis 12: bis 3.000 Euro, im Wiederholungsfall bis 6.000 Euro. Andere Ziffern:

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # NÖ Prostitutionsgesetz (Querschnitt: Alter, Orte, Umkreis, Anzeige, Strafrahmen)
 
@@ -40,27 +42,30 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Der Umkreis ist 250 Meter Luftlinie** (§ 3 Abs 2 Z 2) und damit kürzer als die 300 Meter in Kärnten.
   Die Listen unterscheiden sich: NÖ nennt Bahnhöfe, Kuranstalten und Jugendtreffs, Kärnten Kindergärten,
   Sanatorien sowie Alten- und Erholungsheime. Wohnungsprostitution ist in Niederösterreich über Z 4 geregelt.
-  Das Modell erfasst nur die Entfernung, nicht die Liste (`umkreis_grenze`).
+  Das Modell erfasst nur die Entfernung, nicht die Liste (`umkreis_grenze`); ohne Angabe der Entfernung ist das Ergebnis `offen`.
 * **Die Anzeige ist „vorher“ zu erstatten (§ 4), ohne Frist in Tagen.** Eine Ausnahme wie in Wien (eine Woche)
   oder in Kärnten (ein Tag) gibt es nicht; das Modell rechnet deshalb keine Anzeigefrist.
+* **Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf** (`ausnahme_nur_z4`); die Verbote der Z 1, 2, 3, 5 und 6 bleiben.
 * **Der Wiederholungszuschlag verdoppelt die Höchststrafe genau (3.600 auf 7.200 Euro)**, wie bei der
   Wiener Meldepflicht des § 17 Abs 4 (`strafe_verdoppelt`).
 
 ## Nicht modelliert
 
-* § 3 Abs 2 Z 1 (aufdringliche Weise, aufdringliche Kennzeichnung) und Z 6 (Orte und Zeiten nach einer
-  Verordnung der Gemeinde nach § 5 Abs 1): als Tatsachen im Modell, ohne Wertung der Aufdringlichkeit.
-* § 3 Abs 2 Z 5 (Wohnungen mit Kindern oder Jugendlichen) ist als Tatsache erfasst; die Frage, wer als
-  Jugendlicher gilt, ist nicht gelöst.
+* § 3 Abs 2 Z 1 (aufdringliche Weise, aufdringliche Kennzeichnung), Z 3 (unmittelbare Nähe zu Haltestellen) und Z 5 (Wohnungen, die auch
+  von Kindern oder Jugendlichen bewohnt werden) sind unbestimmte Begriffe und kommen als Wertung in die Rechnung (`Ort.aufdringlich`,
+  `Ort.haltestelleNah`, `Ort.kinderImWohnbereich`); das Modell entscheidet sie nicht. Z 6 (Orte und Zeiten nach einer Verordnung der Gemeinde nach
+  § 5 Abs 1) ist eine Tatsache. Wer als Jugendlicher gilt, ist nicht gelöst.
 * § 5 (Verordnungen der Gemeinde, Zuständigkeit), § 7 (Mitwirkung der Sicherheitsorgane), § 8 (Datenverwendung)
   und § 9 (Überwachung, Zutritt, Auskunft, Beweismittel) außer den Strafen.
-* § 6 Abs 1 Z 1 bis 7 im Einzelnen: Die Höchststrafe ist für alle Tatbestände gleich; der Tatbestand selbst wird
+* § 6 Abs 2 (weitere Bestimmungen der Strafbarkeit, nicht gelesen) und § 6 Abs 1 Z 1 bis 7 im Einzelnen: Die Höchststrafe ist für alle Tatbestände gleich; der Tatbestand selbst wird
   nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.NOeProstG
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 3 Abs 1 NÖ ProstG: das 18. Lebensjahr noch nicht vollendet (vollendete Lebensjahre als Eingabe). -/
 def unter18 (vollendeteJahre : Nat) : Bool := decide (vollendeteJahre < 18)
@@ -77,42 +82,67 @@ theorem verbot_grenze_18 :
 example : verboten 25 true = true := by decide
 
 /-- § 3 Abs 2 Z 2 NÖ ProstG: im Umkreis von 250 m Luftlinie zu den genannten Einrichtungen. Eingabe: Luftlinie in
-Metern zur nächsten genannten Einrichtung. Die Einrichtung liegt im Umkreis, wenn sie höchstens 250 m entfernt
-ist (Lesart des Wortes „Umkreis“). `true` heißt: der Abstand reicht. -/
-def umkreisAusreichend (meterLuftlinie : Nat) : Bool := decide (250 < meterLuftlinie)
+Metern zur nächsten genannten Einrichtung (`none`: nicht angegeben). Die Einrichtung liegt im Umkreis, wenn sie höchstens 250 m entfernt
+ist (Lesart des Wortes „Umkreis“). `ja`: der Abstand reicht; ohne Angabe `offen`. -/
+def umkreisAusreichend (meterLuftlinie : Option Nat) : Wertung :=
+  match meterLuftlinie with
+  | none => .offen
+  | some m => Wertung.ofBool (decide (250 < m))
 
 theorem umkreis_grenze :
-    umkreisAusreichend 250 = false ∧ umkreisAusreichend 251 = true := by decide
+    umkreisAusreichend (some 250) = .nein ∧ umkreisAusreichend (some 251) = .ja ∧ umkreisAusreichend none = .offen := by decide
 
-/-- Ort der Ausübung oder Anbahnung nach § 3 Abs 2 NÖ ProstG, soweit modelliert. Alle Felder sind Tatsachen. -/
+/-- Ort der Ausübung oder Anbahnung nach § 3 Abs 2 NÖ ProstG, soweit modelliert. Unbestimmte Begriffe sind Wertungen (Voreinstellung:
+keine, die Eingabe nennt sie), Tatsachen sind `Bool` oder `Option`. -/
 structure Ort where
-  /-- Z 1: aufdringliche Weise oder Kennzeichnung. -/
-  aufdringlich : Bool
-  /-- Z 2: Luftlinie in Metern zur nächsten genannten Einrichtung. -/
-  meterZurEinrichtung : Nat
-  /-- Z 3: unmittelbare Nähe zu einer Haltestelle öffentlicher Verkehrsmittel. -/
-  haltestelleNah : Bool
+  /-- Z 1: aufdringliche Weise oder aufdringliche Kennzeichnung (Wertung). -/
+  aufdringlich : Wertung
+  /-- Z 2: Luftlinie in Metern zur nächsten genannten Einrichtung (`none`: nicht angegeben). -/
+  meterZurEinrichtung : Option Nat
+  /-- Z 3: unmittelbare Nähe zu einer Haltestelle öffentlicher Verkehrsmittel (Wertung). -/
+  haltestelleNah : Wertung
   /-- Z 4: Gebäude mit Wohnungen, die nicht zur Prostitution genutzt werden, oder gemeinsamer Zugang. -/
   fremdeWohnungenImGebaeude : Bool
   /-- Z 4 Ausnahme: Wohnung jener Person, die die Dienste ausschließlich für sich in Anspruch nimmt (Hausbesuch). -/
   hausbesuch : Bool
-  /-- Z 5: Wohnung, die auch von Kindern oder Jugendlichen bewohnt wird. -/
-  kinderImWohnbereich : Bool
+  /-- Z 5: Wohnung, die auch von Kindern oder Jugendlichen bewohnt wird (Wertung). -/
+  kinderImWohnbereich : Wertung
   /-- Z 6: Ort oder Zeit, für die die Gemeinde ein Verbot erlassen hat (§ 5 Abs 1). -/
   verordnungsVerbot : Bool
 
-/-- § 3 Abs 2 NÖ ProstG, soweit modelliert: `true`, wenn kein Verbot greift. Die Ausnahme für Hausbesuche in
-Z 4 ist berücksichtigt. -/
-def Ort.zulaessig (o : Ort) : Bool :=
-  !(o.aufdringlich || decide (o.meterZurEinrichtung ≤ 250) || o.haltestelleNah ||
-    (o.fremdeWohnungenImGebaeude && !o.hausbesuch) || o.kinderImWohnbereich || o.verordnungsVerbot)
+/-- Das Verbot der Z 4 mit seiner Ausnahme (Hausbesuche): greift nur, wenn fremde Wohnungen im Gebäude liegen und kein Hausbesuch vorliegt. -/
+def Ort.verbotZ4 (o : Ort) : Bool := o.fremdeWohnungenImGebaeude && !o.hausbesuch
 
-/-- Nicht-Leerheit: ein Ort ohne Verbot in 500 m Abstand ist zulässig. -/
-example : (Ort.mk false 500 false false false false false).zulaessig = true := by decide
+/-- Z 2: ein Verbot greift, wenn die Einrichtung höchstens 250 m entfernt ist; ohne Angabe `offen`. -/
+def Ort.verbotZ2 (o : Ort) : Wertung := Wertung.nicht (umkreisAusreichend o.meterZurEinrichtung)
 
-/-- Nicht-Leerheit: ein Hausbesuch in einem Gebäude mit fremden Wohnungen ist zulässig, ohne Hausbesuch nicht. -/
-example : (Ort.mk false 500 false true true false false).zulaessig = true := by decide
-example : (Ort.mk false 500 false true false false false).zulaessig = false := by decide
+/-- § 3 Abs 2 NÖ ProstG, soweit modelliert (Z 1 bis 6): `ja`, wenn **keines** der modellierten Verbote greift, `nein`, wenn eines feststeht, sonst
+`offen`. Dass kein modelliertes Verbot greift, heißt nicht, dass der Ort sonst erlaubt ist. Die Ausnahme für Hausbesuche wirkt nur auf Z 4. -/
+def Ort.keinVerbotModelliert (o : Ort) : Wertung :=
+  Wertung.nicht
+    (Wertung.oder o.aufdringlich
+      (Wertung.oder o.verbotZ2
+        (Wertung.oder o.haltestelleNah
+          (Wertung.oder (Wertung.ofBool o.verbotZ4)
+            (Wertung.oder o.kinderImWohnbereich (Wertung.ofBool o.verordnungsVerbot))))))
+
+/-- Nicht-Leerheit: ein Ort ohne Verbot in 500 m Abstand: kein modelliertes Verbot. -/
+example : (Ort.mk .nein (some 500) .nein false false .nein false).keinVerbotModelliert = .ja := by decide
+
+/-- Nicht-Leerheit: ein Hausbesuch in einem Gebäude mit fremden Wohnungen: Z 4 greift nicht, ohne Hausbesuch greift es. -/
+example : (Ort.mk .nein (some 500) .nein true true .nein false).keinVerbotModelliert = .ja := by decide
+example : (Ort.mk .nein (some 500) .nein true false .nein false).keinVerbotModelliert = .nein := by decide
+
+/-- Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf: in 100 m Abstand zu einer Schule (Z 2) bleibt der Ort verboten. -/
+theorem ausnahme_nur_z4 :
+    (Ort.mk .nein (some 100) .nein true true .nein false).verbotZ4 = false ∧
+    (Ort.mk .nein (some 100) .nein true true .nein false).keinVerbotModelliert = .nein := by decide
+
+/-- Ein feststehendes Verbot schlägt offene Wertungen: in 100 m Abstand ist der Ort verboten, auch wenn die Aufdringlichkeit offen ist. -/
+example : (Ort.mk .offen (some 100) .offen false false .offen false).keinVerbotModelliert = .nein := by decide
+
+/-- Sind alle Unbestimmten offen und die Tatsachen ohne Verbot, bleibt das Ergebnis offen. -/
+example : (Ort.mk .offen (some 500) .nein false false .nein false).keinVerbotModelliert = .offen := by decide
 
 /-- § 6 Abs 1 NÖ ProstG: Höchststrafe in Euro für alle Verstöße des Absatzes (nicht nach Tatbeständen). -/
 def hoechststrafe (wiederholt : Bool) : Nat := if wiederholt then 7200 else 3600
