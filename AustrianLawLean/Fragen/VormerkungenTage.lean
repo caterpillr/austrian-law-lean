@@ -23,7 +23,7 @@ theorem frage_zweites_delikt_randtag :
   decide
 
 /-- **Frage:** Zwischen meinem ersten Vormerkdelikt (15. Jänner 2025) und dem zweiten (20. Jänner 2027) liegen genau 24 Kalendermonate. Gilt das zweite noch als innerhalb von zwei Jahren?
-    **Antwort:** Nein, im Modell: Der zweite Jahrestag (15. Jänner 2027) ist vorbei; die Rechnung des Moduls `FSG.Vormerksystem` in ganzen Monaten (höchstens 24) sagt hier fälschlich Ja (`monatsmodell_zu_grosszuegig`).
+    **Antwort:** Nein, im Modell: Der zweite Jahrestag (15. Jänner 2027) ist vorbei; die Rechnung des Moduls `FSG.Vormerksystem` in ganzen Monaten (höchstens 24) sagt hier Ja, der Kalender Nein (`monatsmodell_zu_grosszuegig`).
     Allgemein stimmen Kalender und Monatsraster überein, außer bei genau `12 n` Monaten Abstand (`binnenW_monatsabstand`, für gültige Daten, das zweite Delikt nicht vor dem ersten). -/
 theorem frage_vierundzwanzig_monate :
     binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 20⟩ = nein ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 20⟩ = true := by
@@ -31,7 +31,7 @@ theorem frage_vierundzwanzig_monate :
 
 /-- **Frage:** Delikte am 15. Jänner 2025 und 1. Februar 2025; das dritte am 10. Jänner 2028. Ist das nach § 7 Abs 3 Z 14 FSG noch rechtzeitig (drei Jahre)?
     **Antwort:** Ja, im Modell (Zeitraum ab dem ersten Delikt, Verlängerung auf drei Jahre wegen des zweiten Delikts innerhalb der ersten zwei Jahre); am 15. Jänner 2028, dem dritten Jahrestag, ist es `offen`; am
-    20. Jänner 2028 Nein (hier sagt das Monatsraster fälschlich Ja, `monatsmodell_z14_zu_grosszuegig`). Ob eine bestimmte Tatsache vorliegt, hängt außerdem davon ab, dass die Delikte vorgemerkt und zu berücksichtigen sind. -/
+    20. Jänner 2028 Nein (hier sagt das Monatsraster Ja, der Kalender Nein, `monatsmodell_z14_zu_grosszuegig`). Ob eine bestimmte Tatsache vorliegt, hängt außerdem davon ab, dass die Delikte vorgemerkt und zu berücksichtigen sind. -/
 theorem frage_drittes_delikt_tagesgenau :
     z14W ⟨2025, 1, 15⟩ ⟨2025, 2, 1⟩ ⟨2028, 1, 10⟩ = ja ∧
     z14W ⟨2025, 1, 15⟩ ⟨2025, 2, 1⟩ ⟨2028, 1, 15⟩ = offen ∧
