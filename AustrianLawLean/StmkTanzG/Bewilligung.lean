@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Wertung
 # Steiermärkisches Tanzschulgesetz 2014: Ausschluss (§ 5 Abs 1 Z 1), Berechtigung nach Anzeige, Fortbetrieb (§§ 5, 7, 15); Fristen §§ 9, 14 nur zitiert
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 14. Dezember 2026
-(LGBl. Nr. 65/2014 in der Fassung LGBl. Nr. 68/2025, geltend ab 1. September 2025).
+(LGBl. Nr. 65/2014; die gespeicherten Texte der zitierten Paragraphen tragen diese Fassung, spätere Änderungen sind nicht geprüft).
 
 Zitate (Dokumentnummern `LST…`):
 * **§ 5 Abs 1 Z 1** (`LST40016826`, Auszug): „Gewerbsmäßiger Tanzunterricht darf nicht erteilt werden,
@@ -39,7 +39,7 @@ Wortlaut gebildet.
 
 * **Ausschluss ohne Vorsatzerfordernis (`ausschlussNachZ1`):** Anders als § 4 Abs 1 Z 1 des Wiener
   Tanzschulgesetzes 1996 nennt § 5 Abs 1 Z 1 keinen Vorsatz. Nach dem Wortlaut schließt auch eine
-  fahrlässige Verurteilung zu zwölf Monaten Freiheitsstrafe aus (`fahrlaessig_ausschluss`). Ob der
+  fahrlässige Verurteilung zu zwölf Monaten Freiheitsstrafe aus (`zwoelf_monate_ausschluss`). Ob der
   Gesetzgeber das so meint, ist eine Frage der Auslegung; der Befund stellt nur den Wortlaut fest.
   `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘; Z 2 und Z 3 sind nicht modelliert.
 * **Grenzen beidseitig (`drei_monate_kein_ausschluss`, `drei_monate_ein_tag_ausschluss`,
@@ -51,7 +51,7 @@ Wortlaut gebildet.
   spätere Untersagung bewirkt, sagt der Text nicht; das Modell hat dafür den Ausgang `offen`
   (`spaete_untersagung_offen`), anders als das Wiener Gesetz, das die Befugnis an das Ausbleiben der
   Untersagung binnen eines Monats knüpft.
-* **Kinder im Fortbetrieb bis 24 (`fortbetriebKind`, `kind_23_fortbetrieb`, `kind_24_kein_fortbetrieb`):**
+* **Kinder im Fortbetrieb bis 24 (`fortbetriebAlterErfuellt`, `kind_23_fortbetrieb`, `kind_24_kein_fortbetrieb`):**
   Das Modell zählt vollendete Jahre: Bei 23 vollendeten Jahren läuft das 24. Lebensjahr noch, bei 24
   vollendeten Jahren ist es vorbei. Anders als im Wiener Recht gilt die Regel auch für Enkel (§ 15 Abs 1 Z 3).
 
@@ -61,7 +61,14 @@ Wortlaut gebildet.
   heißt: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder
   Jahren sind vorher umzurechnen.
 * *Lesart (Verurteilung):* Der Wortlaut sagt „verurteilt“ ohne Rechtskraft und ohne Vorsatz. Das Modell
-  nimmt die Verurteilung als Tatsache, die die Behörde festgestellt hat.
+  nimmt die Verurteilung als Tatsache, die die Behörde festgestellt hat, und hat dafür kein Feld für
+  Rechtskraft oder Vorsatz: Der Befund `zwoelf_monate_ausschluss` ist ein Zahlenbeispiel und sagt über
+  Fahrlässigkeit nichts. Ein Unterschied zur Lesart „nur rechtskräftig“ ist nicht gezeigt.
+* *Lesart (Altersgrenze):* „bis zur Vollendung des 24. Lebensjahres“ ist auf alle genannten Gruppen
+  (Kinder, Wahlkinder, Enkel, Kinder der Wahlkinder) bezogen; der Satzbau lässt auch den Bezug nur auf
+  die letzte Gruppe zu. Die Lesart ist nicht als Eingabe geführt.
+* *Annahme (Tage):* Die Normalform „Tage unter einem Monat“ erzwingt der Typ nicht; `freiheit 2 40` wäre
+  nicht normalisiert und wird von `strafeUebersteigt` als „nicht über drei Monate“ gewertet.
 * *Lesart (späte Untersagung):* Ob eine Untersagung nach den vier Monaten wirkungslos ist, sagt § 7
   Abs 2 nicht; § 5 („darf nicht erteilt werden“) gilt unabhängig davon. Das Modell entscheidet das nicht
   (`offen`).
@@ -74,14 +81,12 @@ Wortlaut gebildet.
 
 ## Nicht modelliert
 
-* § 2 Abs 2 (Formen des Unterrichts), § 3 (Nachweis der Eignung, Ziviltechniker-Gutachten, Aufenthalt),
-  § 4 (Fachliche Eignung, Befähigung im Einzelnen), § 5 Abs 1 Z 2 (sonstige schwerwiegende Verstöße,
-  Wertung) und Z 3 (Insolvenz), § 5 Abs 2 und 3 (juristische Personen), § 6 (Unterrichtsort), § 7 Abs 2 (Überprüfung im Einzelnen), § 8 (Bezeichnung), § 9 (Geschäftsführer, auch die Frist des
-  Abs 5), § 5 Abs 1 Z 1 Satz 2 („Bei Geldstrafen, die nicht in Tagessätzen bemessen sind, ist die
-  Ersatzfreiheitsstrafe maßgebend.“, `LST40016826`), § 10 und § 11 (Lehrberechtigte, Verordnung), § 12 (Fortbildung), § 13 (Titel und
-  Abzeichen), § 14 (Umgründung, Frist von sechs Monaten; Abs 2 Personengesellschaften), § 15 Abs 1 Z 1, 2, 4, 5 und Abs 2 bis 5 (Fortbetrieb
-  im Einzelnen), § 16 (Ruhendmeldung, drei Wochen), § 17 (Endigung), § 24 (Strafbestimmungen; der
-  Höchstbetrag 2 200 Euro ist nur zitiert), §§ 18 bis 26 (Anerkennung, Verband, EU-Recht, Übergang).
+Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert, nicht gelesen und
+nichts über ihren Inhalt behauptet: § 1, § 2, §§ 3, 4, § 5 Abs 1 Z 2 und Z 3 und Abs 2 und 3, § 5 Abs 1 Z 1
+Satz 2 („Bei Geldstrafen, die nicht in Tagessätzen bemessen sind, ist die Ersatzfreiheitsstrafe maßgebend.“,
+`LST40016826`), § 6, § 7 Abs 2 im Übrigen, §§ 8, 9 (auch die Frist des Abs 5), §§ 10 bis 13, § 14 (Frist von sechs
+Monaten und Abs 2), § 15 Abs 1 Z 1, 2, 4, 5 und Abs 2 bis 5, §§ 16 bis 23, § 24 (der Höchstbetrag 2 200 Euro ist
+nur zitiert) und §§ 25, 26.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -145,7 +150,7 @@ def berechtigtNachAbs1 (vollstaendig : Bool) : Untersagung → Wertung
 
 /-- § 15 Abs 1 Z 3: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres fortführen
     (nur das Alter). -/
-def fortbetriebKind (alter : Nat) : Bool := decide (alter < 24)
+def fortbetriebAlterErfuellt (alter : Nat) : Bool := decide (alter < 24)
 
 /-! ## Beispiele und Sätze -/
 
@@ -171,7 +176,7 @@ theorem _181_ausschluss : ausschlussNachZ1 (geldFall 181) = true := by decide
 /-- Befund: Der Wortlaut verlangt keinen Vorsatz (anders als § 4 Abs 1 Z 1 des Wiener Tanzschulgesetzes
     1996). Beispiel: zwölf Monate Freiheitsstrafe, nicht getilgt, schließt aus, ohne dass nach dem
     Vorsatz gefragt wird. -/
-theorem fahrlaessig_ausschluss : ausschlussNachZ1 { getilgt := false, strafe := .freiheit 12 0 } = true := by
+theorem zwoelf_monate_ausschluss : ausschlussNachZ1 { getilgt := false, strafe := .freiheit 12 0 } = true := by
   decide
 
 /-- Befund: Eine getilgte Verurteilung schließt nicht aus. -/
@@ -197,8 +202,8 @@ theorem spaete_untersagung_offen :
 theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false .keine = .offen := by decide
 
 /-- Befund: Bei 23 vollendeten Jahren gilt der Fortbetrieb noch, bei 24 nicht mehr. -/
-theorem kind_23_fortbetrieb : fortbetriebKind 23 = true := by decide
+theorem kind_23_fortbetrieb : fortbetriebAlterErfuellt 23 = true := by decide
 
-theorem kind_24_kein_fortbetrieb : fortbetriebKind 24 = false := by decide
+theorem kind_24_kein_fortbetrieb : fortbetriebAlterErfuellt 24 = false := by decide
 
 end AustrianLawLean.StmkTanzG.Bewilligung

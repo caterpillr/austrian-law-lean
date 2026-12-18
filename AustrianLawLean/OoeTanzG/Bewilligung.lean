@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 20000606, Fassung vom 14. Dezember 2026
 (LGBl. Nr. 30/2010 in der Fassung LGBl. Nr. 59/2024). Die zitierten Bestimmungen stammen aus dieser
-Fassung; § 2 mit Anmerkung LGBl. Nr. 59/2024, § 4 mit Anmerkung LGBl. Nr. 59/2024.
+Fassung.
 
 Zitate (Dokumentnummern `LOO…`):
 * **§ 4 Abs 1** (`LOO40025129`, Auszug): „Personen, die wegen einer Tat vorbestraft sind, die sie aus
@@ -51,7 +51,7 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
   Auskunft, schließt auch die Gewinnsuchtstat nicht aus (`nicht_in_auskunft_kein_ausschluss`); Tilgung
   und Auskunft sind nicht dasselbe (§ 6 Tilgungsgesetz 1972 ist nicht modelliert). Satz 2 ist nicht
   modelliert; ein Ergebnis `nein` heißt deshalb nur ‚nicht nach Satz 1 ausgeschlossen‘.
-* **Dreijährige Verwendung (`verwendungAusreichend`, `verwendung_drei_jahre`):** Mit drei Jahren ist nur
+* **Dreijährige Verwendung (`dreiJahreVerwendung`, `verwendung_drei_jahre`):** Mit drei Jahren ist nur
   der Teil „mindestens dreijährige berufsmäßige Verwendung“ des Nachweises nach § 3 Abs 1 Satz 1 erfüllt,
   mit zwei nicht. Der übrige Nachweis (Kenntnisse im Gesellschafts- und Volkstanz, Prüfung nach den
   Sätzen 2 und 3) ist nicht modelliert, ebenso die Nachsicht nach § 3 Abs 2.
@@ -66,15 +66,12 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 
 ## Nicht modelliert
 
-* § 1 Abs 3 (Formen des Unterrichts), § 2 Z 1 bis 3 (Dokumente bei der Anzeige, Bescheinigungen aus dem
-  Ausland), § 3 Abs 2 (Nachsicht), § 4 Abs 1 Satz 2 („Ebenso ist die Erteilung von Unterricht zu untersagen, wenn gegen die bzw. den
-  Anzeigenden Tatsachen vorliegen, welche die Annahme rechtfertigen, dass der Betrieb zur Förderung des
-  verbotenen Spiels, der Hehlerei, der Unsittlichkeit oder der Trunksucht missbraucht werden würde.“,
-  `LOO40025129`), § 3 Abs 1 Sätze 2 und 3 (Kenntnisse, Prüfung),
-  § 5 (Anerkennung nach dem Oö. BAG), § 6 (Räumlichkeiten, Verordnung), § 7 Abs 3 (Anhörung der
-  Gemeinde), § 8 (juristische Personen, Vereine), § 9 (Leitung, Stellvertretung), § 10 Abs 1 (die Anzeige innerhalb von zwei Monaten und die übrigen Voraussetzungen, auch die
-  Stellvertretung nach § 9 Abs 2) und Abs 2 (Mehrere Berechtigte), § 11 (Vorschriften, Verordnung), § 12 (Überwachung), § 13 (Strafen) und § 14
-  (Übergangsbestimmungen). Die Überschriften und Inhalte dieser Paragraphen sind nicht gelesen.
+Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert, nicht gelesen und
+nichts über ihren Inhalt behauptet: § 1, § 2, § 3 Abs 1 Sätze 2 und 3 und Abs 2, § 4 Abs 1 Satz 2 („Ebenso
+ist die Erteilung von Unterricht zu untersagen, wenn gegen die bzw. den Anzeigenden Tatsachen vorliegen, welche
+die Annahme rechtfertigen, dass der Betrieb zur Förderung des verbotenen Spiels, der Hehlerei, der
+Unsittlichkeit oder der Trunksucht missbraucht werden würde.“, `LOO40025129`) und Abs 2, §§ 5, 6, § 7 Abs 3,
+§§ 8, 9, § 10 Abs 1 (im Übrigen) und Abs 2, §§ 11 bis 14.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -110,7 +107,7 @@ def ausschlussNachSatz1 (t : Tat) (inBeschraenkterAuskunft : Bool) : Wertung :=
 
 /-- § 3 Abs 1 Satz 1, Teil „mindestens dreijährige berufsmäßige Verwendung“: mindestens drei Jahre
     (nur dieser Teil des Nachweises). -/
-def verwendungAusreichend (jahre : Nat) : Bool := decide (3 ≤ jahre)
+def dreiJahreVerwendung (jahre : Nat) : Bool := decide (3 ≤ jahre)
 
 /-! ## Beispiele und Sätze -/
 
@@ -156,8 +153,8 @@ theorem nicht_in_auskunft_nie_ausschluss (t : Tat) : ausschlussNachSatz1 t false
   cases t.gewinnsucht <;> cases t.sittlichkeit <;> rfl
 
 /-- Befund: Drei Jahre Verwendung genügen für diesen Teil des Nachweises, zwei nicht. -/
-theorem verwendung_drei_jahre : verwendungAusreichend 3 = true := by decide
+theorem verwendung_drei_jahre : dreiJahreVerwendung 3 = true := by decide
 
-theorem verwendung_zwei_jahre : verwendungAusreichend 2 = false := by decide
+theorem verwendung_zwei_jahre : dreiJahreVerwendung 2 = false := by decide
 
 end AustrianLawLean.OoeTanzG.Bewilligung

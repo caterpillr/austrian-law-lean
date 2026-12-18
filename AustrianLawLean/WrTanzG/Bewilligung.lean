@@ -55,6 +55,10 @@ Wortlaut gebildet.
   der Vollendung des 24. Lebensjahres (24 vollendete Jahre) endet sie.
 
 **Annahmen und Lesarten:**
+* *Annahme (Normalform):* Die Tage unter einem Monat erzwingt der Typ nicht; `freiheit 2 40` wäre nicht
+  normalisiert und gälte als „nicht über drei Monate“.
+* *Lesart (`nein`):* Das `nein` bei einer Untersagung binnen der Frist heißt nur: keine Befugnis nach § 2 Abs 1;
+  Befugnisse aus anderen Quellen (etwa § 13) sind nicht modelliert.
 * *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein
   (`Strafe.freiheit monate tage`, die Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
   heißt dann: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder

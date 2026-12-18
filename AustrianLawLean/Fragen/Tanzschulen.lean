@@ -38,9 +38,10 @@ open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich habe in Oberösterreich vollständig angezeigt. Ein Jahr später untersagt mir die
     Landesregierung den Unterricht mit Bescheid, nachdem sie überprüft und die Nichterfüllung festgestellt
     hat. Ist das zulässig? Angenommen ist, dass die Überprüfung die Nichterfüllung ergeben hat.
-    **Antwort:** Im Modell ja: Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
+    **Antwort:** Im Modell ja, soweit § 7 Abs 1 und 2 reichen: Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
     Untersagung keine Frist; mit Bescheid besteht keine Berechtigung mehr, ohne Bescheid bleibt sie
-    bestehen. Bloße Zweifel hätten dafür nicht gereicht. -/
+    bestehen (ein Ausschluss nach § 4 und die Untersagung nach § 4 Abs 1 Satz 2 sind hier nicht geprüft). Dass bloße
+    Zweifel nicht genügen, ist eine Lesart des Textes („im Fall der Nichterfüllung“). -/
 theorem frage_ooe_untersagung_spaet :
     berechtigtNachAbs1 true true = .nein ∧ berechtigtNachAbs1 true false = .ja := by
   decide
@@ -63,7 +64,8 @@ open StmkTanzG.Bewilligung in
     **Antwort:** Nach dem Wortlaut des § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014 nein: Eine nicht
     getilgte Freiheitsstrafe über drei Monate schließt aus, ohne dass der Wortlaut nach dem Vorsatz fragt;
     ob auch eine fahrlässige Tat gemeint ist, ist eine offene Auslegungsfrage, die hier nicht entschieden ist.
-    Das Modell hat dafür kein Feld; die Antwort gilt für den Wortlaut („gerichtlich strafbaren Handlung“). -/
+    Das Modell hat dafür kein Feld, auch keines für die Rechtskraft; die Antwort gilt für den Wortlaut („gerichtlich
+    strafbaren Handlung“) und beantwortet, ob Tanzunterricht erteilt werden darf, nicht die Frage der Anzeige. -/
 theorem frage_stmk_vier_monate : ausschlussNachZ1 (freiheitsFall 4 0) = true := by decide
 
 open OoeTanzG.Bewilligung in
@@ -94,7 +96,7 @@ open StmkTanzG.Bewilligung in
     **Antwort:** Offen, nach dem Alter ja: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres
     fortführen (§ 15 Abs 1 Z 3 Steiermärkisches Tanzschulgesetz 2014). Die übrigen Voraussetzungen des
     § 15 (Z 2, Anzeige, Ende nach Abs 5) sind hier nicht geprüft. -/
-theorem frage_stmk_kind_23 : fortbetriebKind 23 = true := by decide
+theorem frage_stmk_kind_23 : fortbetriebAlterErfuellt 23 = true := by decide
 
 /-! ## Gleiche Grenzen in mehreren Ländern -/
 
