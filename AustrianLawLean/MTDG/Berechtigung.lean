@@ -32,14 +32,17 @@ Modellierung allein.
 
 ## Befunde
 
-* **Gleiche Trennlinie wie im HebG (`verboten_genau_ohne_berechtigung`):** Das Führen einer
-  geschützten Berufsbezeichnung ist verboten genau dann, wenn die Person sie führt und für diesen
-  Beruf nicht berechtigt ist. Die Strafnorm (§ 57 Abs 1 Z 3) knüpft ebenfalls nur an die Titelführung
-  ohne Berechtigung an; eine Tätigkeit ist dafür nicht nötig (`fuehrung_ohne_taetigkeit`).
-* **Der Beruf ist die Einheit (Lesart):** § 3 Abs 1 und § 57 Abs 1 Z 3 knüpfen die Berechtigung an
-  den jeweiligen MTD-Beruf (die Berufsbezeichnung „gemäß § 1 Abs. 1“). Daraus folgt im Modell, dass eine Person, die nur für einen anderen MTD-Beruf
-  berechtigt ist, die Bezeichnung dieses Berufs nicht führen darf. Das Modell bildet das über die
-  Tatsache `berechtigt` ab; der Aufrufer gibt sie je Beruf ein. Ein Rechtssatz dazu liegt nicht vor.
+* **Modellgrenze (kein Befund über das Gesetz):** Das Modell hat kein Feld für eine Tätigkeit. § 57 Abs 1 Z 3
+  nennt zwei Alternativen („eine Tätigkeit … ausübt oder eine solche Berufsbezeichnung führt“); modelliert ist
+  nur das Führen der Bezeichnung ohne Berechtigung. Dass das bloße Führen strafbar ist, steht im Wortlaut („oder“);
+  das Modell beweist darüber nichts.
+* **Randfälle des Strafrahmens (`strafrahmen_grenze`):** 5 000 Euro liegen im Rahmen, 5 001 nicht.
+  `verboten_genau_ohne_berechtigung` und `fuehrung_ohne_berechtigung_uebertretung` entfalten nur die
+  Definitionen (ausgewiesen) und sind kein Befund.
+* **Beruf als Einheit (Lesart, nicht geprüft):** § 3 Abs 1 spricht von „der entsprechenden Berufsbezeichnung gemäß § 1
+  Abs. 1“. Das Modell führt nur eine Eingabe `berechtigt` und prüft nicht, für welchen MTD-Beruf sie gilt; der
+  Aufrufer gibt sie je Beruf ein. Ob und wie die Berechtigung für einen anderen MTD-Beruf wirkt, ist nicht modelliert
+  und kein Ergebnis des Modells. Ein Rechtssatz dazu liegt nicht vor.
 
 ## Nicht modelliert
 
@@ -49,12 +52,14 @@ Modellierung allein.
   und 3): nur die Hauptbezeichnungen nach § 1 Abs 1 sind erfasst.
 * Ausbildungsbezeichnungen aus dem EWR und der Schweiz (§ 3 Abs 3) und Zusatzbezeichnungen nach
   Sonderausbildung oder Spezialisierung (§ 3 Abs 4).
+* Die Tätigkeit unter der Berufsbezeichnung (§ 57 Abs 1 Z 3 erste Alternative) und die Doppelnorm: § 3 Abs 5 verbietet die Führung, § 57 Abs 1 Z 3 und Z 4 stellen sie unter Strafe; modelliert ist das Verbot nach Abs 5 Z 1 und die Strafe nach Z 3 für die Titelführung.
 * Tätigkeitsverbote (§ 57 Abs 1 Z 1 und Z 2; Ausnahmen des Abs 3 für Logopädie in Krankenanstalten)
   und die Anordnungen der Z 4, zu denen auch § 3 Abs 5 gehört: der Titelfall wird nur über Z 3 erfasst.
 * Versuch (Abs 2) und Mindeststrafe: nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 3 Abs 5 Z 1, § 57 Abs 1 Z 3 MTD-Gesetz 2024 | `strafrahmen_grenze`
 
 namespace AustrianLawLean.MTDG.Berechtigung
 
@@ -74,12 +79,12 @@ def fuehrungVerboten (p : Person) : Bool :=
 /-- § 57 Abs 1 („bis zu 5000 Euro“), Z 3 für die Titelführung. -/
 def hoechststrafeEuro : Nat := 5000
 
-/-- Geldstrafe nach § 57 Abs 1: höchstens `hoechststrafeEuro`; keine Mindeststrafe im Wortlaut. -/
-def strafeZulaessig (betrag : Nat) : Bool :=
+/-- Der Betrag liegt im Strafrahmen nach § 57 Abs 1 (höchstens `hoechststrafeEuro`; keine Mindeststrafe im Wortlaut). Die Funktion sagt nichts darüber, ob ein Verstoß vorliegt: sie prüft nur den Rahmen einer Geldstrafe, falls eine verhängt wird. -/
+def imStrafrahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechststrafeEuro)
 
 /-- Obergrenze beidseitig: 5 000 ja, 5 001 nein. -/
-theorem strafe_grenze : strafeZulaessig 5000 = true ∧ strafeZulaessig 5001 = false := by
+theorem strafrahmen_grenze : imStrafrahmen 5000 = true ∧ imStrafrahmen 5001 = false := by
   decide
 
 /-- Verwaltungsübertretung nach § 57 Abs 1 Z 3, soweit nur die Titelführung betroffen ist. -/
@@ -95,7 +100,7 @@ theorem verboten_genau_ohne_berechtigung (p : Person) :
 
 /-- Ohne Tätigkeit: das bloße Führen der Bezeichnung ohne Berechtigung ist eine Übertretung
 (§ 57 Abs 1 Z 3). Ausgewiesen: Auswertung der Definition an einem Fall. -/
-theorem fuehrung_ohne_taetigkeit :
+theorem fuehrung_ohne_berechtigung_uebertretung :
     uebertretungTitel { berechtigt := false, fuehrtBezeichnung := true } = true := by
   decide
 

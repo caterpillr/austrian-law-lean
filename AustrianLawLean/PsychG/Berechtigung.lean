@@ -1,10 +1,13 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Bezeichnung „Psychologin“ oder „Psychologe“ und Strafe (§ 4 Abs 1 bis 4, § 5 Psychologengesetz 2013)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026. Bundesgesetz über die Führung der Bezeichnung
 „Psychologin“ oder „Psychologe“ und über die Ausübung der Gesundheitspsychologie und der Klinischen
 Psychologie (Psychologengesetz 2013 – PlG 2013), BGBl. I Nr. 182/2013, zuletzt geändert durch BGBl. I
-Nr. 49/2024, in Kraft seit 1. Jänner 2025. Dokumentnummern: § 4 `NOR40155190`, § 5 `NOR40155191`.
+Nr. 49/2024 (Fassung der Gesamtfassung am 13. Dezember 2026; das Inkrafttreten des Gesetzes ist nicht das Fassungsdatum).
+Dokumentnummern: § 4 `NOR40155190`, § 5 `NOR40155191`.
 
 Zitate:
 * **§ 4 Abs 1 Psychologengesetz 2013:** „Zur Führung der Bezeichnung „Psychologin“ oder „Psychologe“
@@ -32,22 +35,26 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
 
 ## Befunde
 
-* **Schwelle 300 ECTS, scharf (`grenze_300_ects`):** Nach § 4 Abs 1 berechtigt das erfolgreich
-  absolvierte Studium der Psychologie nur bei mindestens 300 ECTS-Anrechnungspunkten. Bei 299 Punkten
-  reicht es nicht, bei 300 ist die Zahl erfüllt. Der Satz beweist das an beiden Nachbarwerten; der
-  erfolgreiche Abschluss und die anerkannte Einrichtung sind Annahmen des Aufrufers.
+* **Schwelle 300 ECTS, scharf (`grenze_300_ects`):** Nach § 4 Abs 1 berechtigt das Studium nur bei mindestens
+  300 ECTS-Anrechnungspunkten, und nur bei anerkannter Bildungseinrichtung und erfolgreichem Abschluss; die beiden
+  Bedingungen sind Eingaben. Bei 299 Punkten reicht Abs 1 nicht, bei 300 ist die Zahl erfüllt, jeweils ohne Abs 2 und 3.
+* **Abs 2 und 3 kommen ohne 300 ECTS aus (`abs2_ohne_ects`):** Wer in Österreich das Magister- oder Doktoratsstudium
+  der Psychologie abgeschlossen hat, ist berechtigt, auch mit 0 ECTS im Modell; ebenso bei Nostrifizierung. Das ist die
+  Lesart des Modells: ob jedes solche Studium die Voraussetzungen des Abs 1 erfüllt, ist nicht geprüft.
+* **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 4 Abs 4 untersagt Bezeichnungen,
+  die „geeignet“ sind, die Führung vorzutäuschen. Das Modell führt das als `Wertung` (Voreinstellung `.offen`);
+  Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß auch bei berechtigter Person (der Satz entfaltet die Definition, ausgewiesen).
+* **Monotonie (`verstoss_monoton`):** Entscheidet man die Täuschungswertung, verfeinert sich das Ergebnis.
 * **Der Titel ist ein Nachweis, kein Tätigkeitsrecht (Lesart):** Die Norm regelt die Führung der
   Bezeichnung, nicht die Ausübung. Das Modell führt deshalb nur den Titel; eine Tätigkeit wird nicht
   geprüft. Ob die Gesundheitspsychologie oder die Klinische Psychologie ausgeübt werden darf, richtet
   sich nach §§ 6 ff (nicht modelliert).
-* **Täuschung ist unabhängig von der Berechtigung verboten (`taeuschend_immer_verboten`):** Nach § 4
-  Abs 4 ist jede Bezeichnung untersagt, die den Titel vortäuscht, auch bei einer berechtigten Person.
 
 ## Nicht modelliert
 
-* Die anderen Ausbildungswege (Abs 2: Magister oder Doktorat der Studienrichtung Psychologie; Abs 3:
-  Nostrifizierung) sind nur als Tatsache `anderer` eingetragen; ihre Voraussetzungen werden nicht geprüft.
-  Der Aufrufer stellt sie fest.
+* Die Voraussetzungen der Wege nach Abs 2 (Magister oder Doktorat) und Abs 3 (Nostrifizierung) werden nicht geprüft; sie
+  sind Tatsachen (`abschlussAbs2`, `abschlussAbs3`), die der Aufrufer feststellt. Ebenso, wann eine Bildungseinrichtung
+  „anerkannt“ ist und wann das Studium „erfolgreich absolviert“ ist (Abs 1).
 * Die Bezeichnungen der Gesundheitspsychologie und der Klinischen Psychologie (§ 20 und § 29, mit den
   Berufslisten der §§ 17 bis 19 und 26 bis 28): Das Modell kennt nur die Bezeichnung nach § 4 Abs 1 bis 3.
 * Die Subsidiarität des § 5 („sofern die Tat nicht den Tatbestand einer … strafbaren Handlung erfüllt“)
@@ -56,65 +63,154 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 4 Abs 1 bis 4, § 5 Psychologengesetz 2013 | `grenze_300_ects`, `abs1_braucht_anerkennung_und_erfolg`, `abs2_ohne_ects`, `verstoss_monoton`
+
+open AustrianLawLean.Grundlagen.Wertung
 
 namespace AustrianLawLean.PsychG.Berechtigung
 
-/-- Berechtigung nach § 4 Abs 1 bis 3. `ects` ist das Gesamtausmaß eines erfolgreich absolvierten
-Studiums der Psychologie in ECTS-Anrechnungspunkten (Abs 1; der Aufrufer stellt den erfolgreichen
-Abschluss und die anerkannte Einrichtung fest). `anderer` fasst die Wege nach Abs 2 (Magister- oder
-Doktoratsstudium in Österreich) und Abs 3 (nostrifizierter Abschluss) als Tatsache zusammen, ohne deren
-Voraussetzungen zu prüfen (nicht modelliert). -/
-def berechtigt (ects : Nat) (anderer : Bool) : Bool :=
-  decide (300 ≤ ects) || anderer
+/-- Sachverhalt. Tatsachen sind Pflichtfelder, die Wertung hat die Voreinstellung `.offen`.
+
+* `ects`: Gesamtausmaß des Psychologiestudiums in ECTS-Anrechnungspunkten (Abs 1).
+* `anerkannteEinrichtung`: das Studium wurde an einer anerkannten Bildungseinrichtung absolviert (Abs 1; inländisch, EU, EWR, Schweiz).
+* `erfolgreichAbsolviert`: das Studium wurde erfolgreich absolviert (Abs 1).
+* `abschlussAbs2`: in Österreich Studienrichtung Psychologie mit Magister oder Doktorat abgeschlossen (Abs 2).
+* `abschlussAbs3`: in Österreich nostrifizierter Abschluss nach Abs 3.
+* `fuehrtPsychologin`: führt die Bezeichnung „Psychologin“ oder „Psychologe“.
+* `fuehrtAndereBezeichnung`: führt eine andere Bezeichnung, die mit „Psychologin“ oder „Psychologe“ in Verbindung gebracht werden kann (Abs 4).
+* `taeuschend`: Wertung, ob diese andere Bezeichnung geeignet ist, die Führung nach Abs 1 bis 3 vorzutäuschen (Abs 4). -/
+structure Fall where
+  ects : Nat
+  anerkannteEinrichtung : Bool
+  erfolgreichAbsolviert : Bool
+  abschlussAbs2 : Bool
+  abschlussAbs3 : Bool
+  fuehrtPsychologin : Bool
+  fuehrtAndereBezeichnung : Bool
+  taeuschend : Wertung := .offen
+
+/-- § 4 Abs 1: mindestens 300 ECTS an einer anerkannten Einrichtung, erfolgreich absolviert. -/
+def berechtigtAbs1 (f : Fall) : Bool :=
+  decide (300 ≤ f.ects) && f.anerkannteEinrichtung && f.erfolgreichAbsolviert
+
+/-- Berechtigung nach § 4 Abs 1 bis 3. -/
+def berechtigt (f : Fall) : Bool :=
+  berechtigtAbs1 f || f.abschlussAbs2 || f.abschlussAbs3
 
 /-- § 5: Geldstrafe bis zu 15 000 Euro (Obergrenze; keine Mindeststrafe im Wortlaut). -/
 def hoechststrafeEuro : Nat := 15000
 
-/-- Geldstrafe höchstens `hoechststrafeEuro`. -/
-def strafeZulaessig (betrag : Nat) : Bool :=
+/-- Der Betrag liegt im Strafrahmen (höchstens `hoechststrafeEuro`). Die Funktion sagt nichts darüber, ob ein Verstoß
+vorliegt: sie prüft nur den Rahmen einer Geldstrafe, falls eine verhängt wird. -/
+def imStrafrahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechststrafeEuro)
 
 /-- Obergrenze beidseitig: 15 000 ja, 15 001 nein. -/
-theorem strafe_grenze : strafeZulaessig 15000 = true ∧ strafeZulaessig 15001 = false := by
+theorem strafrahmen_grenze : imStrafrahmen 15000 = true ∧ imStrafrahmen 15001 = false := by
   decide
 
-/-- Sachverhalt. Alle Felder sind Tatsachen ohne Voreinstellung. -/
-structure Fall where
-  ects : Nat
-  anderer : Bool
-  fuehrtPsychologin : Bool
-  taeuschend : Bool
+/-- Verstoß nach § 5 in Verbindung mit § 4 Abs 1 bis 3 (unbefugtes Führen) oder § 4 Abs 4: `ja` und `nein` stehen fest,
+`offen` solange die Täuschungswertung offen ist und das Führen nicht ohnehin einen Verstoß ergibt. -/
+def verstoss (f : Fall) : Wertung :=
+  Wertung.oder (Wertung.ofBool (f.fuehrtPsychologin && !berechtigt f))
+    (Wertung.und (Wertung.ofBool f.fuehrtAndereBezeichnung) f.taeuschend)
 
-/-- Verstoß nach § 5 in Verbindung mit § 4 Abs 1 bis 3 (unbefugtes Führen) oder § 4 Abs 4. -/
-def verstoss (f : Fall) : Bool :=
-  (f.fuehrtPsychologin && !berechtigt f.ects f.anderer) || f.taeuschend
-
-/-- § 4 Abs 1: 299 ECTS berechtigen nicht, 300 ECTS berechtigen (beide Nachbarwerte; Annahme: erfolgreich
-absolviert, keine Abs 2 oder 3 Tatsache). -/
+/-- § 4 Abs 1: 299 ECTS berechtigen nicht, 300 ECTS berechtigen (beide Nachbarwerte; mit anerkannter Einrichtung und
+erfolgreichem Abschluss, ohne Abs 2 und 3). -/
 theorem grenze_300_ects :
-    berechtigt 299 false = false ∧ berechtigt 300 false = true := by
+    berechtigt { ects := 299, anerkannteEinrichtung := true, erfolgreichAbsolviert := true, abschlussAbs2 := false,
+                 abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false } = false ∧
+    berechtigt { ects := 300, anerkannteEinrichtung := true, erfolgreichAbsolviert := true, abschlussAbs2 := false,
+                 abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false } = true := by
   decide
 
-/-- Täuschung ist verboten, auch wenn die Person berechtigt ist (§ 4 Abs 4; Ausrollen der Definition, ausgewiesen). -/
-theorem taeuschend_immer_verboten (f : Fall) (h : f.taeuschend = true) :
-    verstoss f = true := by
-  unfold verstoss
+/-- Abs 1 verlangt auch Anerkennung und Erfolg: ohne sie berechtigen selbst 300 ECTS nicht (ohne Abs 2 und 3). -/
+theorem abs1_braucht_anerkennung_und_erfolg (f : Fall) (h2 : f.abschlussAbs2 = false) (h3 : f.abschlussAbs3 = false)
+    (h : f.anerkannteEinrichtung = false ∨ f.erfolgreichAbsolviert = false) : berechtigt f = false := by
+  unfold berechtigt berechtigtAbs1
+  rw [h2, h3]
+  rcases h with h | h <;> simp [h]
+
+/-- Abs 2 und 3 brauchen keine 300 ECTS: Wer in Österreich das Magister- oder Doktoratsstudium (Abs 2) abgeschlossen hat, ist
+berechtigt, gleich wie viele ECTS eingetragen sind. -/
+theorem abs2_ohne_ects (f : Fall) (h : f.abschlussAbs2 = true) : berechtigt f = true := by
+  unfold berechtigt
   simp [h]
 
-/-- Beispiel: 300 ECTS, führt den Titel, kein Verstoß. -/
-example : verstoss { ects := 300, anderer := false, fuehrtPsychologin := true, taeuschend := false } = false := by
+/-- Täuschung (`ja`) ergibt den Verstoß, auch bei berechtigter Person (§ 4 Abs 4; entfaltet die Definition, ausgewiesen). -/
+theorem taeuschend_ja_verstoss (f : Fall) (he : f.fuehrtAndereBezeichnung = true) (h : f.taeuschend = .ja) : verstoss f = .ja := by
+  unfold verstoss
+  rw [he, h]
+  cases f.fuehrtPsychologin && !berechtigt f <;> rfl
+
+/-- Bei offener Täuschungswertung (andere Bezeichnung geführt) und feststehend ohne unbefugtes Führen bleibt der Verstoß offen, nicht „nein“. -/
+theorem taeuschend_offen_offen (f : Fall) (he : f.fuehrtAndereBezeichnung = true) (h : f.taeuschend = .offen) (hb : (f.fuehrtPsychologin && !berechtigt f) = false) :
+    verstoss f = .offen := by
+  unfold verstoss
+  rw [he, h, hb]
+  rfl
+
+/-- **Monotonie:** Entscheidet man die Täuschungswertung, verfeinert sich das Ergebnis. -/
+theorem verstoss_monoton (f g : Fall) (h1 : f.ects = g.ects) (h2 : f.anerkannteEinrichtung = g.anerkannteEinrichtung)
+    (h3 : f.erfolgreichAbsolviert = g.erfolgreichAbsolviert) (h4 : f.abschlussAbs2 = g.abschlussAbs2)
+    (h5 : f.abschlussAbs3 = g.abschlussAbs3) (h6 : f.fuehrtPsychologin = g.fuehrtPsychologin)
+    (h6' : f.fuehrtAndereBezeichnung = g.fuehrtAndereBezeichnung)
+    (h7 : Wertung.Verfeinert f.taeuschend g.taeuschend) : Wertung.Verfeinert (verstoss f) (verstoss g) := by
+  unfold verstoss berechtigt berechtigtAbs1
+  rw [h1, h2, h3, h4, h5, h6, h6']
+  exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) h7)
+
+/-- Beispiel: 300 ECTS (Abs 1 erfüllt), führt den Titel, kein Verstoß. -/
+example : verstoss { ects := 300, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false,
+                     taeuschend := Wertung.nein } = Wertung.nein := by
   decide
 
-/-- Beispiel: 299 ECTS, führt den Titel, Verstoß. -/
-example : verstoss { ects := 299, anderer := false, fuehrtPsychologin := true, taeuschend := false } = true := by
+/-- Beispiel: 299 ECTS, ohne Abs 2 und 3, führt den Titel: Verstoß. -/
+example : verstoss { ects := 299, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false,
+                     taeuschend := Wertung.nein } = Wertung.ja := by
   decide
 
-/-- Beispiel: 299 ECTS, aber Magister nach Abs 2 (Tatsache), führt den Titel, kein Verstoß. -/
-example : verstoss { ects := 299, anderer := true, fuehrtPsychologin := true, taeuschend := false } = false := by
+/-- Beispiel: 299 ECTS, aber Magister nach Abs 2: kein Verstoß. -/
+example : verstoss { ects := 299, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := true, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false,
+                     taeuschend := Wertung.nein } = Wertung.nein := by
+  decide
+
+/-- Beispiel: berechtigt über Abs 2 mit 0 ECTS eingetragen, kein Verstoß. -/
+example : verstoss { ects := 0, anerkannteEinrichtung := false, erfolgreichAbsolviert := false,
+                     abschlussAbs2 := true, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false,
+                     taeuschend := Wertung.nein } = Wertung.nein := by
+  decide
+
+/-- Beispiel: berechtigte Person mit täuschender Zusatzbezeichnung: Verstoß. -/
+example : verstoss { ects := 300, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := true,
+                     taeuschend := Wertung.ja } = Wertung.ja := by
+  decide
+
+/-- Beispiel: 300 ECTS, aber Einrichtung nicht anerkannt, führt den Titel, Täuschung offen: Verstoß steht fest. -/
+example : verstoss { ects := 300, anerkannteEinrichtung := false, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := false } = Wertung.ja := by
+  decide
+
+/-- Beispiel: berechtigt, führt zusätzlich eine andere Bezeichnung, Täuschung offen: Ergebnis offen. -/
+example : verstoss { ects := 300, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true, fuehrtAndereBezeichnung := true } = Wertung.offen := by
   decide
 
 /-- Beispiel: nicht berechtigt, führt den Titel nicht, kein Verstoß. -/
-example : verstoss { ects := 0, anderer := false, fuehrtPsychologin := false, taeuschend := false } = false := by
+example : verstoss { ects := 0, anerkannteEinrichtung := false, erfolgreichAbsolviert := false,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := false, fuehrtAndereBezeichnung := false,
+                     taeuschend := Wertung.nein } = Wertung.nein := by
+  decide
+
+/-- Beispiel: berechtigt, führt nur den Titel und keine andere Bezeichnung, Täuschungswertung offen: kein Verstoß (die
+Wertung ist ohne andere Bezeichnung nicht gefragt). -/
+example : verstoss { ects := 300, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
+                     abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true,
+                     fuehrtAndereBezeichnung := false } = Wertung.nein := by
   decide
 
 end AustrianLawLean.PsychG.Berechtigung
