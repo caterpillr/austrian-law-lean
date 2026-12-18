@@ -69,6 +69,8 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 39, 41, 44 B-KJHG 2013 | `auskunft_ja_gdw`, `auskunft_einkommenshoehe_nicht_erfasst`, `befreiung_land_gemeinde_nicht`, `widerruf_nur_bei_beurkundendem_traeger`
+
 namespace AustrianLawLean.BKJHG.Verfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

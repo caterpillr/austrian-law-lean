@@ -92,6 +92,8 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 37 B-KJHG 2013 (keine Rechtsprechung im RIS) | `pflicht_nein_wenn_rolle_sonstige`, `pflicht_monoton`, `pflicht_ja_gdw`, `verschwiegenheit_abs1a_nicht_in_abs5`
+
 namespace AustrianLawLean.BKJHG.Mitteilung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
