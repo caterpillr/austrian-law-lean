@@ -1,0 +1,121 @@
+{
+  "gesetzesnummer": "10008502",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40144613",
+      "hash": "sha256:5c83364f9918d68d983266c9a29b38287f410060cdc3c9be30a7e83f3b5b5e0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "8",
+      "dokumentnummer": "NOR40144606",
+      "hash": "sha256:cd23817f8b7b9cf1c81f4d0428b108f0d41b33313f7ea53a05ebe0fe753efecc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "10",
+      "dokumentnummer": "NOR12099779",
+      "hash": "sha256:ec157f3a570af4389632f391b8edfea5582cb1aa5fd2d981af808a4d9d30f233",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "11",
+      "dokumentnummer": "NOR40144608",
+      "hash": "sha256:a60dd71bf25d29eb1798b48c67418fa9b1d2cb41a6c61a89d580cb03277fda4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR40151927",
+      "hash": "sha256:96d119d7732549bb7e01652a28b4cfc5d22dd00ba06699e27c8806baa8f05386",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    },
+    {
+      "kurz": "NSchG",
+      "gesetzesnummer": "10008502",
+      "art": "Art",
+      "nummer": "13",
+      "dokumentnummer": "NOR40269809",
+      "hash": "sha256:4818123857da3ca089631ccb80f8cc93649b70ef3032f80fc6e842c56a1cd57e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean",
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtVII",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtVII",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/NSchG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtXI",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NSchG ArtX",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/NSchG/Sonderruhegeld.lean"
+      ]
+    }
+  ]
+}

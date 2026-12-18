@@ -958,6 +958,7 @@ import AustrianLawLean.Faelle.Mediationsvergleich
 import AustrianLawLean.Faelle.Mietshaus
 import AustrianLawLean.Faelle.Mietwagenurlaub
 import AustrianLawLean.Faelle.MinderheitensprachVorAmt
+import AustrianLawLean.Faelle.Nachtschwerarbeit
 import AustrianLawLean.Faelle.Namensrecht
 import AustrianLawLean.Faelle.Nationalrat
 import AustrianLawLean.Faelle.Nebenberuflich
@@ -1258,6 +1259,7 @@ import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.Monatsfrist
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.Nachbarn
+import AustrianLawLean.Fragen.Nachtschwerarbeit
 import AustrianLawLean.Fragen.Namensrecht
 import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAnfragen
@@ -1836,6 +1838,9 @@ import AustrianLawLean.NoVAG.Tarif
 import AustrianLawLean.NoVAG.TarifAllaussagen
 import AustrianLawLean.NRWO.Mandatsverteilung
 import AustrianLawLean.NRWO.Wahlrecht
+import AustrianLawLean.NSchG.Begriffe
+import AustrianLawLean.NSchG.Monat
+import AustrianLawLean.NSchG.Sonderruhegeld
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Hinterbliebene
 import AustrianLawLean.NVG.Pension

@@ -759,6 +759,24 @@
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
       "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40269755",
+      "hash": "sha256:135c3e7fc0cb8971acd90ee66dd26b1d84c22b87ca2ec653472cbc83d6ad4b00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Verweis aus Art. VIII NSchG)",
+      "historisch": [
+        "NOR40088141",
+        "NOR40181329"
+      ]
     }
   ],
   "judikatur": [
