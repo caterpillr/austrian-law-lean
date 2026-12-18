@@ -1172,6 +1172,7 @@ import AustrianLawLean.Fragen.Freiberufler
 import AustrianLawLean.Fragen.Freiheit
 import AustrianLawLean.Fragen.Freiwilligendienst
 import AustrianLawLean.Fragen.Fremdenpolizei
+import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
@@ -1397,6 +1398,7 @@ import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Zucker
 import AustrianLawLean.FSVG.Beitrag
+import AustrianLawLean.FSVG.BeitragAllaussagen
 import AustrianLawLean.FSVG.Einkauf
 import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.Eintragung

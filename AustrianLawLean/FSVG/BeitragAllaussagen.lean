@@ -19,14 +19,15 @@ Normtext regelt die Rundung nicht).
   von 22,8 % und höchstens zwei Cent weniger. Das schließt die Lücke, die `Beitrag` offen lässt (dort steht nur das Beispiel `dreiteilung_zwei_cent`).
   Bei der Zweiteilung ist es höchstens ein Cent (`teile_hoechstens_ein_cent_weniger` in `Beitrag`).
 * **Der Anteil der Person samt Pensionsversicherung bleibt bei 20 %** (`abs6_person_und_pv`): Versicherte und Pensionsversicherung zusammen
-  ergeben nie mehr als der abgerundete Beitrag von 20 % und höchstens einen Cent weniger; der Bund zahlt in den Fällen des § 27 Abs 6 GSVG dasselbe wie sonst (`abs6_bund_unveraendert`).
-* **Abstand zum GSVG ab 2027, genau bestimmt** (`abs6_abstand_person`, `abs6_abstand_pv`): In den Fällen des § 27 Abs 6 GSVG zahlt die Person nach dem FSVG
+  ergeben nie mehr als der abgerundete Beitrag von 20 % und höchstens einen Cent weniger; der Bund zahlt im Modell in den Fällen des § 27 Abs 6 GSVG dasselbe wie sonst (`abs6_bund_unveraendert`, **Lesart**: der Wortlaut ordnet die Maßgabe nur für den Anteil der Person an, ausdrücklich gesagt ist es für den Bund nicht; ausgewiesen, Entfaltung von `teile2027`).
+* **Abstand zum GSVG ab 2027, auf einen Cent eingeschlossen** (`abs6_abstand_person`, `abs6_abstand_pv`): In den Fällen des § 27 Abs 6 GSVG zahlt die Person nach dem FSVG
   (11,01 %) gegenüber dem GSVG (10,18 %) für jede Beitragsgrundlage `bgl` mindestens `bgl · 83 / 10000` und höchstens einen Cent mehr
   als diese abgerundeten 0,83 Prozentpunkte (die Differenz zweier abgerundeter Beträge). Beide Enden werden erreicht
-  (`abs6_abstand_person_erreicht`). Die Pensionsversicherung zahlt nach dem FSVG (8,99 %) gegenüber dem GSVG (8,32 %) entsprechend `bgl · 67 / 10000` bis ein Cent mehr (8,99 − 8,32 = 0,67).
-  Der Abstand beider Teile zusammen entspricht dem Unterschied der Anteile von 20 % und 18,5 % (1,5 Prozentpunkte), den der Bund (2,8 % statt 4,3 %) ausgleicht.
-* **Pflegefall: § 27 Abs 6 GSVG ist unerheblich** (`pflege_abs6_unerheblich`): Trägt der Bund nach § 33 Abs 9 GSVG den ganzen Beitrag, ist es für jede Beitragsgrundlage gleich, ob die Fälle des § 27 Abs 6 GSVG vorliegen.
-* **Jeder Teil wächst mit der Beitragsgrundlage** (`teile2027_mono`): Eine höhere Beitragsgrundlage macht keinen der drei Teile kleiner (alle Fälle).
+  (`abs6_abstand_person_erreicht`, `abs6_abstand_pv_erreicht`). Die Pensionsversicherung zahlt nach dem FSVG (8,99 %) gegenüber dem GSVG (8,32 %) entsprechend `bgl · 67 / 10000` bis ein Cent mehr (8,99 − 8,32 = 0,67).
+  Beide Abstände zusammen sind 1,5 Prozentpunkte (0,83 + 0,67), so viel wie der Unterschied der Anteile von 20 % und 18,5 %; das ist eine Rechnung der Prozentsätze, kein Satz des Moduls.
+* **Ohne die Fälle des § 27 Abs 6 GSVG bleibt es bei der Fassung bis 2026** (`ohne_abs6_wie_2026`, ausgewiesen als Entfaltung von `teile2027`): Für jede Beitragsgrundlage, mit oder ohne Pflegefall (Eingabe `abs6`).
+* **Pflegefall: § 27 Abs 6 GSVG ist im Modell unerheblich** (`pflege_abs6_unerheblich`, ausgewiesen: Der Pflegefall geht in `teile2027` vor; **Lesart**, der Wortlaut sagt zum Zusammentreffen nichts): Trägt der Bund nach § 33 Abs 9 GSVG den ganzen Beitrag, ist es für jede Beitragsgrundlage gleich, ob die Fälle des § 27 Abs 6 GSVG vorliegen.
+* **Jeder Teil ist monoton in der Beitragsgrundlage** (`teile2027_mono`): Eine höhere Beitragsgrundlage macht keinen der drei Teile kleiner (alle Fälle).
 
 ## Nicht modelliert
 
@@ -79,10 +80,19 @@ theorem abs6_person_und_pv (bgl : Nat) :
   simp only [teile2027, Bool.false_eq_true, ↓reduceIte, beitrag, GSVG.Beitrag.beitrag, ASVG.Beitragsgrundlage.beitrag, pvVersicherte]
   omega
 
-/-- Der Anteil des Bundes ist in den Fällen des § 27 Abs 6 GSVG derselbe wie sonst (Lesart von `teile2027`: die Maßgabe betrifft nur den Anteil der Person). -/
+/-- Ausgewiesen (Entfaltung von `teile2027`): Der Anteil des Bundes ist in den Fällen des § 27 Abs 6 GSVG derselbe wie sonst (Lesart von `teile2027`: die Maßgabe betrifft nur den Anteil der Person). -/
 theorem abs6_bund_unveraendert (bgl : Nat) :
     (teile2027 false true bgl).bund = (teile2027 false false bgl).bund := by
   simp [teile2027]
+
+/-- Ausgewiesen (Entfaltung von `teile2027`): Außerhalb der Fälle des § 27 Abs 6 GSVG ändert die Fassung ab 2027 nichts: Für jede Beitragsgrundlage und mit oder ohne Pflegefall ergibt
+    `teile2027` mit `abs6 = false` dasselbe wie `teile2026` (11,01 % und 8,99 % gelten nur für die Fälle des § 27 Abs 6 GSVG). -/
+theorem ohne_abs6_wie_2026 (pflege : Bool) (bgl : Nat) : teile2027 pflege false bgl = teile2026 pflege bgl := by
+  cases pflege <;> simp [teile2027, teile2026]
+
+/-- Beispiel zu `ohne_abs6_wie_2026`: auf 8 085,00 Euro 1 617,00 Euro Versicherte und 226,38 Euro Bund in beiden Fassungen. -/
+example : teile2027 false false GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨161700, 0, 22638⟩ ∧
+    teile2026 false GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨161700, 0, 22638⟩ := by decide
 
 /-- Zahlenbeispiel zu `abs6_bund_unveraendert` und `abs6_person_und_pv`: auf 8 085,00 Euro 226,38 Euro Bund in beiden Fällen, Person und Pensionsversicherung
     zusammen 1 617,00 Euro (890,15 + 726,84 = 1 616,99, ein Cent weniger als 20 %). -/
@@ -114,7 +124,14 @@ theorem abs6_abstand_pv (bgl : Nat) :
     ASVG.Beitragsgrundlage.beitrag]
   omega
 
-/-- § 8 Satz 3 FSVG (Anwendung von § 33 Abs 9 GSVG) ab 2027: Im Pflegefall zahlt der Bund den ganzen Beitrag, gleich ob die Fälle des § 27 Abs 6 GSVG vorliegen. -/
+/-- Beide Enden von `abs6_abstand_pv` werden erreicht: bei 120 Cent Beitragsgrundlage zahlt die Pensionsversicherung 10 statt 9 Cent mehr
+    (`120 · 67 / 10000 = 0`, also einen Cent über der unteren Schranke), bei 0 Cent genau die untere Schranke. -/
+theorem abs6_abstand_pv_erreicht :
+    (∃ bgl, (teile2027 false true bgl).pensionsversicherung - (GSVG.Beitrag.pvPerson2027 true bgl).ausMitteln = bgl * 67 / 10000 + 1) ∧
+    (∃ bgl, (teile2027 false true bgl).pensionsversicherung - (GSVG.Beitrag.pvPerson2027 true bgl).ausMitteln = bgl * 67 / 10000) :=
+  ⟨⟨120, by decide⟩, ⟨0, by decide⟩⟩
+
+/-- Ausgewiesen (Entfaltung von `teile2027`, Lesart: der Pflegefall geht vor): § 8 Satz 3 FSVG (Anwendung von § 33 Abs 9 GSVG) ab 2027: Im Pflegefall zahlt der Bund den ganzen Beitrag, gleich ob die Fälle des § 27 Abs 6 GSVG vorliegen. -/
 theorem pflege_abs6_unerheblich (bgl : Nat) : teile2027 true true bgl = teile2027 true false bgl := by
   simp [teile2027]
 
@@ -122,7 +139,7 @@ theorem pflege_abs6_unerheblich (bgl : Nat) : teile2027 true true bgl = teile202
 example : teile2027 true true GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨0, 0, 184338⟩ ∧
     teile2027 true false GSVG.Beitragsgrundlage.hbgMonat2026 = ⟨0, 0, 184338⟩ := by decide
 
-/-- Jeder der drei Teile nach `teile2027` wächst mit der Beitragsgrundlage (alle Fälle der Eingaben `pflegeAbs9` und `abs6`). -/
+/-- Jeder der drei Teile nach `teile2027` ist monoton in der Beitragsgrundlage (alle Fälle der Eingaben `pflegeAbs9` und `abs6`). -/
 theorem teile2027_mono (pflege abs6 : Bool) (a b : Nat) (h : a ≤ b) :
     (teile2027 pflege abs6 a).versicherte ≤ (teile2027 pflege abs6 b).versicherte ∧
     (teile2027 pflege abs6 a).pensionsversicherung ≤ (teile2027 pflege abs6 b).pensionsversicherung ∧

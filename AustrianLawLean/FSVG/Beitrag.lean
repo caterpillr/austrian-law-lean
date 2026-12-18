@@ -65,12 +65,12 @@ Keine aus Rechtsprechung oder Materialien belegt. Auf eine Novelle weist der Bef
 * **Zahlen die Teile mehr als das Ganze? Nie (`teile_nie_mehr_als_ganzes`):** Für die Zweiteilung (Versicherte und Bund, bis 2026 und ab 2027
   ohne § 27 Abs 6 GSVG) ergeben die auf Cent abgerundeten Teile nie mehr als 22,8 Prozent und höchstens einen Cent weniger
   (`teile_hoechstens_ein_cent_weniger`, Annahme 2). Für die Dreiteilung ab 2027 nach § 27 Abs 6 GSVG ist nur das Beispiel
-  `dreiteilung_zwei_cent` bewiesen (zwei Cent weniger bei 71 Cent Beitragsgrundlage); eine allgemeine Ober- und Untergrenze dafür ist
-  nicht bewiesen.
+  `dreiteilung_zwei_cent` bewiesen (zwei Cent weniger bei 71 Cent Beitragsgrundlage); die allgemeine Ober- und Untergrenze dafür (höchstens zwei Cent)
+  steht in `FSVG.BeitragAllaussagen.dreiteilung_hoechstens_zwei_cent`.
 * **Ab 2027 zahlen die Pflichtversicherten nach § 27 Abs 6 GSVG 11,01 Prozent, 8,99 Prozent kommen aus Mitteln der
   Pensionsversicherung (`abs6_2027_summe`):** zusammen weiter 20 Prozent. Nach dem GSVG sind es 10,18 und 8,32 Prozent (Prozentsätze
   des Wortlauts, nicht Gegenstand des Satzes); bewiesen ist nur, dass die Personen nach dem FSVG nie weniger zahlen
-  (`abs6_2027_mindestens_gsvg`, schwache Ungleichung; die Differenz von 0,83 Prozentpunkten ist hier nicht bewiesen).
+  (`abs6_2027_mindestens_gsvg`, schwache Ungleichung; die Differenz von 0,83 Prozentpunkten bis auf einen Cent steht in `FSVG.BeitragAllaussagen.abs6_abstand_person`).
 * **Zusammentreffen mit gewerblicher Pflichtversicherung (`bglPv_hoechstens_hoechst`, `anteile_summe_hoechstens_hoechst`):** Die
   Beitragsgrundlage nach dem FSVG ist nie höher als die Höchstbeitragsgrundlage (wenn die Beitragsgrundlage der freiberuflichen
   Tätigkeit allein sie nicht übersteigt), und die zwei Anteile zusammen überschreiten sie nicht. Beispiel: Höchstbeitragsgrundlage 2026, Einkünfte 6 000 und 4 000 Euro im Monat: Anteil nach dem FSVG 4 851 Euro
