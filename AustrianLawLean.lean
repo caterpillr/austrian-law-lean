@@ -1268,6 +1268,7 @@ import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Ortsbild
 import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
 import AustrianLawLean.Fragen.Parteienfinanzierung
@@ -1671,6 +1672,7 @@ import AustrianLawLean.KtnBuG.Ausschank
 import AustrianLawLean.KtnCPG.Bewilligung
 import AustrianLawLean.KtnFischG.Fischkarte
 import AustrianLawLean.KtnFwG.Dienstpflicht
+import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnStrG.Bauabstand
@@ -1857,6 +1859,7 @@ import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Verfahren
+import AustrianLawLean.Ortsbild.Vergleich
 import AustrianLawLean.OTPG.Grundsaetze
 import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
@@ -1971,6 +1974,7 @@ import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
 import AustrianLawLean.SbgLBG.Fristen
+import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
@@ -2158,6 +2162,7 @@ import AustrianLawLean.StmkFwG.Dienstpflicht
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkWFG.Foerderungswerber
@@ -2210,6 +2215,7 @@ import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt

@@ -1,0 +1,24 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000128",
+  "indizes": [
+    "95 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "K-OBG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000128",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40009806",
+      "hash": "sha256:2bee4001144255797ff76aaf29f4a7b314f738569126c6a0d17aaa32401667ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/KtnOBG/Strafen.lean",
+        "AustrianLawLean/Ortsbild/Vergleich.lean"
+      ]
+    }
+  ]
+}

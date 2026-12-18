@@ -1,0 +1,24 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000161",
+  "indizes": [
+    "8040 Altstadterhaltung, Ortsbildschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40013485",
+      "hash": "sha256:b4510a367a61c239f5dd466adb49d991e5d565b143b0cb84bae406950ed57f2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/StmkOBG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000845",
+  "indizes": [
+    "8040 Altstadterhaltung, Ortsbildschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40048025",
+      "hash": "sha256:012e0be1ae3ac7603984dfe3183a2c66effe1ceac11c26c8afc6e7aff8cd50c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/TirOBG/Strafen.lean"
+      ]
+    }
+  ]
+}

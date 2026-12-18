@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000004",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40009893",
+      "hash": "sha256:16c05188a79b4007727d165079ba3edbb86bceaea72c9da2363cdc6fa3626cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/Ortsbild/Vergleich.lean",
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    }
+  ]
+}
