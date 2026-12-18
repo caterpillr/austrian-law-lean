@@ -120,17 +120,28 @@ def strafeUebersteigt : Strafe → Bool
 def ausschlussNachZ1 (v : Verurteilung) : Bool :=
   !v.getilgt && strafeUebersteigt v.strafe
 
-/-- § 7 Abs 1 und 2: Berechtigung nach vollständiger Anzeige. `binnenVierMonatenUntersagt` sagt, ob
-    die Bezirksverwaltungsbehörde binnen vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid
-    untersagt hat. Wurde so untersagt, besteht die Berechtigung nicht (`nein`); wurde nicht so
-    untersagt, berechtigt die vollständige Anzeige (`ja`). Eine spätere Untersagung ist hier nicht
-    erfasst: Der Text sagt nicht, ob sie wirkt (Lesart, `offen`). Ohne vollständige Anzeige sagt Abs 1
-    nichts (`offen`). -/
-def berechtigtNachAbs1 (vollstaendig : Bool) (binnenVierMonatenUntersagt : Wertung) : Wertung :=
-  match binnenVierMonatenUntersagt with
-  | .ja => .nein
-  | .nein => if vollstaendig then .ja else .offen
-  | .offen => .offen
+/-- Ob und wann die Bezirksverwaltungsbehörde nach § 7 Abs 2 untersagt hat (Tatsache). -/
+inductive Untersagung where
+  /-- Keine Untersagung ergangen. -/
+  | keine
+  /-- Untersagt binnen vier Monaten nach Erhalt der vollständigen Anzeige. -/
+  | binnenFrist
+  /-- Untersagt erst nach den vier Monaten. -/
+  | nachFrist
+  /-- Noch nicht entschieden, ob und wann untersagt wurde. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 1 und 2: Berechtigung nach vollständiger Anzeige. Wurde binnen vier Monaten nach Erhalt der
+    vollständigen Anzeige untersagt, besteht die Berechtigung nicht (`nein`); wurde nicht untersagt,
+    berechtigt die vollständige Anzeige (`ja`). Eine spätere Untersagung: Der Text sagt nicht, ob sie
+    wirkt (Lesart, `offen`). Ohne vollständige Anzeige sagt Abs 1 nichts (`offen`). Ob die Frist
+    eingehalten ist, ist Eingabe; das Fristende ist nicht gerechnet. -/
+def berechtigtNachAbs1 (vollstaendig : Bool) : Untersagung → Wertung
+  | .binnenFrist => .nein
+  | .keine => if vollstaendig then .ja else .offen
+  | .nachFrist => .offen
+  | .unbekannt => .offen
 
 /-- § 15 Abs 1 Z 3: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres fortführen
     (nur das Alter). -/
@@ -172,17 +183,18 @@ theorem getilgt_nie_ausschluss (v : Verurteilung) (h : v.getilgt = true) : aussc
   simp [ausschlussNachZ1, h]
 
 /-- Befund: Wurde binnen vier Monaten untersagt, besteht die Berechtigung nicht. -/
-theorem untersagung_binnen_vier_monaten : berechtigtNachAbs1 true .ja = .nein := by decide
+theorem untersagung_binnen_vier_monaten : berechtigtNachAbs1 true .binnenFrist = .nein := by decide
 
 /-- Befund: Ohne Untersagung binnen der Frist und mit vollständiger Anzeige ist die Berechtigung erteilt. -/
-theorem ohne_untersagung_berechtigt : berechtigtNachAbs1 true .nein = .ja := by decide
+theorem ohne_untersagung_berechtigt : berechtigtNachAbs1 true .keine = .ja := by decide
 
-/-- Befund: Ob eine spätere Untersagung die Berechtigung beendet, sagt der Text nicht; solange das
-    nicht entschieden ist, bleibt das Ergebnis `offen`. -/
-theorem spaete_untersagung_offen : berechtigtNachAbs1 true .offen = .offen := by decide
+/-- Befund: Ob eine Untersagung nach den vier Monaten die Berechtigung beendet, sagt der Text nicht;
+    das Ergebnis ist `offen`. Auch wenn unbekannt ist, ob untersagt wurde, bleibt es `offen`. -/
+theorem spaete_untersagung_offen :
+    berechtigtNachAbs1 true .nachFrist = .offen ∧ berechtigtNachAbs1 true .unbekannt = .offen := by decide
 
 /-- Befund: Ohne vollständige Anzeige sagt § 7 Abs 1 nichts, auch wenn nicht untersagt wurde. -/
-theorem unvollstaendig_offen : berechtigtNachAbs1 false .nein = .offen := by decide
+theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false .keine = .offen := by decide
 
 /-- Befund: Bei 23 vollendeten Jahren gilt der Fortbetrieb noch, bei 24 nicht mehr. -/
 theorem kind_23_fortbetrieb : fortbetriebKind 23 = true := by decide
