@@ -50,8 +50,8 @@ CC BY 4.0. Art. XI gilt in dieser Fassung seit 1. Jänner 2013 (`NOR40144608`), 
 
 Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei Justiz.
 
-* **OGH RS0153231** (10ObS60/26k, 20. 10. 2026; `ECLI:AT:OGH0002:2026:RS0153231`): „Bei der Ermittlung von Schwerarbeitsmonaten
-  iSd § 1 Abs 1 Z 1 SchwerarbeitsV ist Art XI Abs 6 NSchG nicht analog heranzuziehen.“ Der Rechtssatz betrifft die
+* **OGH RS0153231** (10ObS60/26k, 20. 10. 2026; `ECLI:AT:OGH0002:2026:RS0153231`): »Bei der Ermittlung von Schwerarbeitsmonaten
+  iSd § 1 Abs 1 Z 1 SchwerarbeitsV ist Art XI Abs 6 NSchG nicht analog heranzuziehen.« Der Rechtssatz betrifft die
   Schwerarbeitsmonate der Schwerarbeitsverordnung, nicht den Nachtschwerarbeitsmonat des Art. XI Abs. 6; er verbietet,
   die Zusammenrechnung der Monate (12 in zwei, 18 in drei, 36 in sechs Monaten) auf die Schwerarbeitsmonate zu übertragen.
   Das Modul wendet Abs 6 daher nur auf den Nachtschwerarbeitsmonat an (Quelle der Abgrenzung, kein eigener Satz).
@@ -104,6 +104,8 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: Art. VIII, XI, XIII Abs 12 NSchG, OGH RS0153231 | `nsm_monoton`, `nsm_grenzen`, `ersatz_hoechstens_110`, `meldefrist_nicht_bestimmbar`
 
 namespace AustrianLawLean.NSchG.Monat
 
