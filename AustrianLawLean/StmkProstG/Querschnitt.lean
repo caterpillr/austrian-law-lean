@@ -26,8 +26,6 @@ ist.“
 Dienstverhältnisses“ Vor- und Familiennamen, Geburtsdatum, Geburtsort, Wohnanschrift und Aufenthaltsberechtigung
 schriftlich bekanntzugeben.
 
-§ 9 Abs 1 Satz 2: „Die Bestellung bedarf der Bewilligung der Behörde (§ 12 Abs. 1).“
-
 § 11a Abs 1: „In Verfahren nach § 9 gilt die Genehmigung eines Antrages von Gesetzes wegen als erteilt, wenn
 der Bescheid nicht innerhalb der Entscheidungsfrist von drei Monaten erlassen wurde.“
 
@@ -40,9 +38,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * Auslegung (über den Wortlaut hinaus): LVwG Steiermark 30.33-547/2024, 2. Mai 2024, ECLI:AT:LVWGST:2024:LVwG.30.33.547.2024 (zu § 3 Abs 4 Z 3
-  und § 10): „Lediglich das Wissen über eine verbotene Werbung für Bordelle macht den Inhaber einer
+  und § 10): »Lediglich das Wissen über eine verbotene Werbung für Bordelle macht den Inhaber einer
   Bordellbewilligung noch nicht zum verwaltungsstrafrechtlich Verantwortlichen für die nicht unter § 10 Stmk
-  ProstG subsumierbare Übertretung des § 3 Abs 4 Z 3 Stmk ProstG.“ Das Modell bildet die Werbeverbote nicht ab.
+  ProstG subsumierbare Übertretung des § 3 Abs 4 Z 3 Stmk ProstG.« Das Modell bildet die Werbeverbote nicht ab.
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und „Bordellbewilligung“
   (VwGH, LVwG). Zur Abstandsregel des § 7 Z 1 und zur Genehmigungsfiktion des § 11a kein Rechtssatz im Ergebnis.
 
@@ -50,8 +48,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
 * **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (§ 11a Abs 1)**, also für die
-  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (§ 9 Abs 1: „Die Bestellung bedarf der
-  Bewilligung der Behörde“), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
+  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (nach § 9 Abs 1 Satz 2 bedarf die Bestellung ‚der Bewilligung der Behörde‘, so die Fassung
+  vom 15. Dezember 2026; der Paragraph steht noch nicht im Zwischenspeicher: RIS-PENDING), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
   Gesetz nicht geregelt; das Modell sagt dazu nichts. Die Fiktion setzt den Antrag ohne Mängel (Abs 4: die Frist beginnt erst
   mit dem Einlangen eines mängelfreien Antrags), die gesicherte Zustellung (Abs 2) und die Fristverlängerung (Abs 3) in die Rechnung
   (`fiktion_grenze`, `fiktion_ohne_zustellung`).
