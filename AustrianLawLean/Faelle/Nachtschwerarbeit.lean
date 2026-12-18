@@ -49,6 +49,8 @@ Art. VII Abs. 1, 2 (Z 3), Art. X Abs. 1, Art. XI Abs. 3, 6 NSchG (`NSchG/Begriff
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Art. VII, X, XI NSchG | `fall_nachtschwerarbeit`, `fall_monate`, `fall_sonderruhegeld`
+
 namespace AustrianLawLean.Faelle.Nachtschwerarbeit
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

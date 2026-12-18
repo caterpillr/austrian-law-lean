@@ -37,29 +37,29 @@ Abfrage mit `--datum 2028-01-01`).
 
 Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei Justiz und Vwgh, jeweils mit Text der Rechtssätze.
 
-* **VwGH Ra 2019/11/0191, 8. 10. 2020** (`ECLI:AT:VWGH:2020:RA2019110191.L02`): „Gemäß Art. VII Abs. 4 NSchG 1981 (insbesondere
+* **VwGH Ra 2019/11/0191, 8. 10. 2020** (`ECLI:AT:VWGH:2020:RA2019110191.L02`): »Gemäß Art. VII Abs. 4 NSchG 1981 (insbesondere
   dessen zweiten Satz) sind auch Zeiten der Arbeitsbereitschaft sowohl für die Berechnung der sechsstündigen Tätigkeit
   zwischen 22 Uhr und 6 Uhr als auch für die Frage, ob die Tätigkeit im Rahmen der Feuerwehr als Haupttätigkeit anzusehen
-  ist, zu berücksichtigen. Dabei hat die (bloße) Rufbereitschaft […] nach den Materialien […] außer Betracht zu bleiben.“
+  ist, zu berücksichtigen. Dabei hat die (bloße) Rufbereitschaft […] nach den Materialien […] außer Betracht zu bleiben.«
   Im Modell zählt die Eingabe `feuerwehrNachtschwerarbeit` die Minuten des Dienstplans (Einsatz und Arbeitsbereitschaft),
   nicht die Rufbereitschaft; das ist die Umsetzung der Aussage, kein eigener Satz.
 * **VwGH Ra 2019/11/0191** (`ECLI:AT:VWGH:2020:RA2019110191.L01`): Ob es um die Haupttätigkeit geht, ist bei nur einem
-  Arbeitsverhältnis danach zu beurteilen, „in welchem Verhältnis die Tätigkeiten für die Feuerwehr zu den anderen Tätigkeiten
-  im Rahmen dieser Beschäftigung standen“. Die Haupttätigkeit ist daher im Modell eine Wertung (`Wertung`), keine Zahl.
+  Arbeitsverhältnis danach zu beurteilen, »in welchem Verhältnis die Tätigkeiten für die Feuerwehr zu den anderen Tätigkeiten
+  im Rahmen dieser Beschäftigung standen«. Die Haupttätigkeit ist daher im Modell eine Wertung (`Wertung`), keine Zahl.
 * **VwGH Ra 2019/11/0191** (`ECLI:AT:VWGH:2020:RA2019110191.L03`): Es kommt nicht darauf an, ob die Arbeitsbereitschaft
-  „permanent“ gegeben war, sondern in welchem Ausmaß sie im Rahmen der Feuerwehr (fallbezogen nach 22:00 Uhr) bestand.
-* **OGH RS0125486** (10ObS128/09k; `ECLI:AT:OGH0002:2009:RS0125486`): „Im Hinblick darauf, dass der „Arbeitsablauf“ einen
+  »permanent« gegeben war, sondern in welchem Ausmaß sie im Rahmen der Feuerwehr (fallbezogen nach 22:00 Uhr) bestand.
+* **OGH RS0125486** (10ObS128/09k; `ECLI:AT:OGH0002:2009:RS0125486`): »Im Hinblick darauf, dass der „Arbeitsablauf“ einen
   „ständigen“ Wechsel erfordern muss, damit Schwerarbeit gegeben ist, bedeutet dies, dass der Wechsel zwischen
-  Tiefkühlräumen und sonstigen Arbeitsräumen bestimmend für den Arbeitsablauf ist, also zumindest sehr häufig vorkommt.“
+  Tiefkühlräumen und sonstigen Arbeitsräumen bestimmend für den Arbeitsablauf ist, also zumindest sehr häufig vorkommt.«
   (Zu Z 3; Anlass war § 4 Abs 3 APG, daher „Schwerarbeit“.) Im Modell ist der „ständige Wechsel“ Eingabe der Wertung
   `Belastungen.z3Kuehlraum`.
-* **OGH RS0051351** (8ObA225/94 u. a.; `ECLI:AT:OGH0002:1994:RS0051351`): „Arbeitsbereitschaft ist der Aufenthalt an einem vom
-  Arbeitgeber bestimmten Ort mit der Bereitschaft zur jederzeitigen Aufnahme der Arbeitsleistung im Bedarfsfall.“ Quelle für
+* **OGH RS0051351** (8ObA225/94 u. a.; `ECLI:AT:OGH0002:1994:RS0051351`): »Arbeitsbereitschaft ist der Aufenthalt an einem vom
+  Arbeitgeber bestimmten Ort mit der Bereitschaft zur jederzeitigen Aufnahme der Arbeitsleistung im Bedarfsfall.« Quelle für
   den Begriff der Arbeitsbereitschaft in Abs 1; ob sie „regelmäßig und in erheblichem Umfang“ in die Arbeitszeit fällt, sagt
   der Rechtssatz nicht, das ist die Wertung `bereitschaftErheblich`.
-* **VwGH 2011/11/0196, 24. 7. 2013** (`ECLI:AT:VWGH:2013:2011110196.X02`): „Die Beurteilung, ob Nachtschwerarbeit vorliegt,
+* **VwGH 2011/11/0196, 24. 7. 2013** (`ECLI:AT:VWGH:2013:2011110196.X02`): »Die Beurteilung, ob Nachtschwerarbeit vorliegt,
   setzt im Einzelfall detaillierte Feststellungen voraus, aus denen sich die zu beurteilende Tätigkeit sowohl quantitativ
-  als auch qualitativ einschätzen lässt.“ (Zu Z 7 Bildschirmarbeit.) Darum sind Z 7 und die übrigen Belastungen ohne Zahl
+  als auch qualitativ einschätzen lässt.« (Zu Z 7 Bildschirmarbeit.) Darum sind Z 7 und die übrigen Belastungen ohne Zahl
   Wertungen des Aufrufers.
 
 ## Befunde
@@ -76,7 +76,7 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
 * **Feststehend schlägt offen (`nachtschwerarbeit_ohne_nachtarbeit_nein`):** Steht fest, dass keine Nachtarbeit vorliegt, ist
   das Ergebnis `nein`, auch wenn alle Belastungen offen sind. Die Verknüpfung ist monoton (`nachtschwerarbeit_monoton`).
 * **Kühlraum: zwei Lesarten (`kuehlraum_eng_impliziert_weit`, `kuehlraum_weit_nicht_eng`):** Der Wortlaut von Z 3 lässt offen, ob der
-  „ständige Wechsel zwischen solchen Kühlräumen und sonstigen Arbeitsräumen“ nur Kühlräume unter –21 Grad meint (enge Lesart:
+  ‚ständige Wechsel zwischen solchen Kühlräumen und sonstigen Arbeitsräumen‘ nur Kühlräume unter –21 Grad meint (enge Lesart:
   Temperatur und (überwiegender Aufenthalt oder ständiger Wechsel)) oder irgendwelche begehbaren Kühlräume (weite Lesart:
   (überwiegender Aufenthalt und Temperatur) oder ständiger Wechsel). Die enge Lesart zieht stets die weite nach sich; die weite
   allein kann gelten, wo die enge nicht gilt. Beide verneinen Z 3 bei einem Kühlraum von –21 Grad ohne Wechsel.
@@ -91,7 +91,7 @@ niedriger als –21 Grad Celsius ist, oder wenn der Arbeitsablauf einen ständig
 sonstigen Arbeitsräumen erfordert“ (`NOR40144613`)
 
 **Rechtsprechung:** OGH RS0125486 (`ECLI:AT:OGH0002:2009:RS0125486`) sagt nur, was „ständiger Wechsel“ bedeutet (siehe oben:
-„Wechsel zwischen Tiefkühlräumen und sonstigen Arbeitsräumen“); ob die Kühlräume des Wechsels unter –21 Grad liegen müssen,
+»Wechsel zwischen Tiefkühlräumen und sonstigen Arbeitsräumen«); ob die Kühlräume des Wechsels unter –21 Grad liegen müssen,
 sagt der Rechtssatz nicht, und die Abfrage hat keine weitere Entscheidung ergeben.
 
 **Modell:** Zwei Lesarten, beide als Funktion der Tatsachen (`kuehlraumEng`, `kuehlraumWeit`). Eng: „solchen“ nimmt die
@@ -105,7 +105,7 @@ zeigt den Fall (ständiger Wechsel ohne Kühlraum unter –21 Grad), in dem sie 
   Grenzwerten der Verordnung), Z 2 (Hitze: 30 Grad und 50 % relative Luftfeuchtigkeit, Verordnung nach Abs 3 Z 1), Z 5
   (Erschütterung, Verordnung nach Abs 3 Z 2), Z 7 (Bildschirmarbeit), Z 8 (Schadstoffe, Verordnung nach Abs 3 Z 3), Z 9
   und Z 11 sind Wertungen des Aufrufers (`Belastungen`). Die Verordnungen nach Abs 3 (Gesetzesnummer 10008841
-  „Nachtschwerarbeitsgesetz - Belastungen“) sind nicht gelesen.
+  ‚Nachtschwerarbeitsgesetz - Belastungen‘) sind nicht gelesen.
 * **Z 4 (Lärm):** Das Modell liest „überschritten wird“ als „mehr als 85 dB (A)“ (Lesart, siehe `laermZ4`); eine Entscheidung dazu
   wurde nicht gefunden. Der wirkungsäquivalente Pegel bei nicht andauerndem Lärm ist nicht modelliert.
 * **Abs 5 und Abs 6:** der Bescheid des Krankenversicherungsträgers im Einzelfall (Abs 5) und die Gleichstellung sonstiger
@@ -119,6 +119,8 @@ zeigt den Fall (ständiger Wechsel ohne Kühlraum unter –21 Grad), in dem sie 
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: Art. VII NSchG, VwGH Ra 2019/11/0191, OGH RS0125486 | `unter_sechs_stunden_keine_nachtarbeit`, `nachtschwerarbeit_ohne_nachtarbeit_nein`, `kuehlraum_eng_impliziert_weit`
 
 namespace AustrianLawLean.NSchG.Begriffe
 
@@ -252,7 +254,7 @@ theorem atemschutz_grenzen :
 
 /-- Art. VII Abs. 2 Z 10 Satz 2: „Schwere körperliche Arbeit ist gegeben, wenn bei einer achtstündigen Arbeitszeit mindestens 2000
     Arbeitskilokalorien verbraucht werden“ (`kcal` bezogen auf acht Stunden). Das ist nur die Schwere der Arbeit; Z 10 Satz 1
-    verlangt zugleich „besonders belastende Hitzeexposition“ (mit einem um 10 vH abgesenkten Grenzwert der Z 2), die dieser Wert nicht
+    verlangt zugleich „bei gleichzeitiger besonders belastender Hitzeexposition“ (mit einem um 10 vH abgesenkten Grenzwert der Z 2), die dieser Wert nicht
     prüft. -/
 def schwereArbeitZ10 (kcal : Nat) : Bool := 2000 ≤ kcal
 
