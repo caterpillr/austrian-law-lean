@@ -48,11 +48,10 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 ## Befunde
 
-* **Die Auskunftspflicht nach § 39 hat vier Voraussetzungen zugleich** (`auskunft_ja_gdw`): Ersuchen des Trägers, Einzelfall,
-  unterhaltspflichtige Person, Mitwirkung nicht ausreichend. Fehlt eine feststehende, ist das Ergebnis `nein`, auch wenn die Mitwirkung
+* **Die Auskunftspflicht nach § 39 hat sechs Voraussetzungen zugleich** (`auskunft_ja_gdw`): genannter Auskunftgeber und Gegenstand, Ersuchen des Trägers,
+  Einzelfall, unterhaltspflichtige Person, Mitwirkung nicht ausreichend. Fehlt eine feststehende, ist das Ergebnis `nein`, auch wenn die Mitwirkung
   offen ist (`auskunft_nein_wenn_kein_ersuchen`). Die Einkommenshöhe bleibt offen.
-* **Befreit sind nur die drei genannten Bundesabgaben** (`befreiung_land_gemeinde_nicht`, `befreiung_sonstiges_nicht`): Eine
-  Verwaltungsabgabe eines Landes oder einer Gemeinde und andere Abgaben (etwa Gerichtsgebühren) sind von § 41 nicht erfasst. `nichtBefreitNachDieserNorm` sagt nur das; ob eine andere Vorschrift befreit, bleibt offen.
+* **Im Modell sind nur die genannten Bundesabgaben befreit** (bewiesen: `befreiung_land_gemeinde_nicht` für Land und Gemeinde, `befreiung_sonstiges_nicht` für ein sonstiges Schriftstück). Wer eine Abgabe als `sonstige` eingibt (etwa eine Gerichtsgebühr), ordnet sie selbst den Abgabenarten zu; die Zuordnung ist Eingabe und keine Aussage des Modells darüber, was „Rechtsgebühren“ umfasst (Beispiel statt Satz). `nichtBefreitNachDieserNorm` sagt nur das; ob eine andere Vorschrift befreit, bleibt offen.
 * **Widerruf beim Träger, der die Zustimmung beurkundet hat** (`widerruf_beim_beurkundenden_traeger`): Er muss ihn beurkunden
   (Abs 3 Satz 2). Bei einem anderen Träger ist das Ergebnis `offen`: Der Wortlaut sagt nicht, ob der Widerruf eine „damit im
   Zusammenhang stehende Erklärung“ nach Satz 1 ist.
@@ -68,6 +67,8 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 39, 41, 44 B-KJHG 2013 | `auskunft_ja_gdw`, `auskunft_einkommenshoehe_offen`, `befreiung_land_gemeinde_nicht`, `widerruf_beim_beurkundenden_traeger`
 
 namespace AustrianLawLean.BKJHG.Verfahren
 

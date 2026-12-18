@@ -53,8 +53,8 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
   `nein` heißt hier nur: **keine Mitteilungspflicht nach § 37**. Es sagt nicht, dass eine Mitteilung verboten oder unnötig ist
   (andere Vorschriften, etwa eine Anzeigepflicht oder die Befugnis zur Offenbarung, bleiben unberührt).
 * **Abs 1a** (Genitalverstümmelung der Mutter) steht in `pflichtAbs1a` für sich.
-* **Abs 2** (Zusammenwirken von zwei Fachkräften „erforderlichenfalls“): `abs2Eingehalten`. Nach dem Wortlaut gilt Abs 2 nur für
-  Abs 1 und 1a, nicht für die Personen des Abs 3; die Funktion hat keinen Rollen-Parameter und sagt dazu nichts.
+* **Abs 2** (Zusammenwirken von zwei Fachkräften „erforderlichenfalls“): `abs2Eingehalten`. Abs 2 nennt „Abs. 1 und 1a“; ob er auch für die Personen
+  des Abs 3 gilt, ist offen (zweite Lesart); die Funktion hat keinen Rollen-Parameter und entscheidet das nicht.
 * **Abs 1a neben Abs 1:** Krankenanstalten fallen auch unter Abs 1 Z 5; `pflichtAbs1a` ist die zusätzliche, engere Regel und ersetzt
   `pflicht` nicht.
 * **Abs 4** (Inhalt der Mitteilung): `maengel` listet fehlende Angaben, `erfuellt` verbindet das mit „unverzüglich“ (Wertung). **Lesart:**

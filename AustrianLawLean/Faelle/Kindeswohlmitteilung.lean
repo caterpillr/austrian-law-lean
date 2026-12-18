@@ -40,6 +40,8 @@ und Anzeigepflichten außerhalb des B-KJHG; Datenschutz; Folgen einer Unterlassu
 entschieden. Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: Fall 1.30: Die Lehrerin, die Hausärztin und die Nachbarin (§§ 37, 39 B-KJHG 2013) | `schule_offen`, `nachbarin_keine_pflicht`, `auskunft_gehalt_offen`
+
 namespace AustrianLawLean.Faelle.Kindeswohlmitteilung
 
 open AustrianLawLean.BKJHG.Mitteilung
