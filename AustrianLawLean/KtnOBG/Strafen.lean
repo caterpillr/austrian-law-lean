@@ -24,7 +24,7 @@ mit einer Geldstrafe bis zu 5.500 Euro zu bestrafen.“
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Modell:** Neun Verstöße (a bis i), alle mit derselben Obergrenze von 5 500 Euro. Eine Ersatzfreiheitsstrafe
-nennt das Gesetz nicht (VStG, nicht modelliert). Anders als in Salzburg gibt es keine Stufen nach Schwere.
+nennt das Gesetz nicht (VStG nicht gelesen, nicht modelliert). Anders als in Salzburg gibt es keine Stufen nach Schwere.
 
 ## Rechtsprechung
 
@@ -48,6 +48,8 @@ Abgefragt: `ris.py judikatur "Ortsbildpflegegesetz" --gericht Vwgh` (0 Treffer).
   Modell wendet den heutigen Text auf alle Sachverhalte an; für Altfälle gilt `geldstrafeBis` nicht ohne Weiteres.
 * Die Tatbestände selbst (§§ 4, 5, 6, 7a, 8, 9, 14): nur benannt.
 -/
+
+-- Modultabelle: § 15 K-OBG (Kärnten) | `kaerntenHoechststrafe_einheitlich`, `kaerntenErsatz_nicht_geregelt`
 
 namespace AustrianLawLean.KtnOBG.Strafen
 

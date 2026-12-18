@@ -20,8 +20,8 @@ theorem frage_tirol_abbruch_40000 :
   decide
 
 /-- **Frage:** Nennt das Tiroler Stadt- und Ortsbildschutzgesetz für einen Verstoß eine Ersatzfreiheitsstrafe?
-    **Antwort:** Nein. Die Vorschrift § 43 nennt nur die Geldstrafe; eine Ersatzfreiheitsstrafe richtet sich nach dem
-    VStG, das im Modell nicht vorkommt. -/
+    **Antwort:** Nein. Die Vorschrift § 43 nennt nur die Geldstrafe; eine Ersatzfreiheitsstrafe nennt es nicht (das
+    VStG ist nicht gelesen und im Modell nicht enthalten). -/
 theorem frage_tirol_ersatz (v : TirOBG.Strafen.Verstoss) :
     TirOBG.Strafen.ersatzfreiheitsstrafe v = none :=
   TirOBG.Strafen.tirolErsatz_nicht_geregelt v

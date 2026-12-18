@@ -25,8 +25,11 @@ Keine Rechtsauskunft. Siehe README.
 * **Die Steiermark trennt zwei Stufen, die Kärnten nicht kennt:** Das steirische Gebot (727 Euro) liegt
   unter der kärntnerischen Obergrenze (5 500 Euro); die steirische Zuwiderhandlung (7 267) liegt darüber.
 * **Nur Salzburg nennt eine Ersatzfreiheitsstrafe (`nur_salzburg_ersatz`, beide Seiten bewiesen):** Tirol, die Steiermark und
-  Kärnten verweisen dafür auf das VStG (nicht modelliert).
+  Kärnten sagen dazu nichts; ob und wie lang eine Ersatzfreiheitsstrafe festgesetzt wird, ergibt sich aus dem VStG
+  (nicht gelesen, nicht modelliert).
 -/
+
+-- Modultabelle: Vergleich der Höchstbeträge von § 43 SOG 2021, § 37 OSchG, § 18 Ortsbildgesetz 1977, § 15 K-OBG | `tirol_hoechste_drohung_salzburg`, `tirol_hoechste_drohung_steiermark`, `tirol_hoechste_drohung_kaernten`, `nur_salzburg_ersatz`
 
 namespace AustrianLawLean.Ortsbild.Vergleich
 
@@ -56,7 +59,7 @@ theorem stmk_zuwiderhandlung_ueber_ktn :
   decide
 
 /-- **Satz:** Nur Salzburg nennt im Landesgesetz eine Ersatzfreiheitsstrafe: in Tirol, der Steiermark und Kärnten
-    ist keine genannt, in Salzburg hat jeder Verstoß eine von mindestens einer Woche. -/
+    ist keine genannt, in Salzburg liegt für jeden Verstoß die Höchstgrenze („bis zu“) bei mindestens einer Woche. -/
 theorem nur_salzburg_ersatz :
     (∀ v : TirOBG.Strafen.Verstoss, TirOBG.Strafen.ersatzfreiheitsstrafe v = none) ∧
     (∀ v : StmkOBG.Strafen.Verstoss, StmkOBG.Strafen.ersatzfreiheitsstrafe v = none) ∧
@@ -65,7 +68,7 @@ theorem nur_salzburg_ersatz :
   refine ⟨fun v => TirOBG.Strafen.tirolErsatz_nicht_geregelt v,
     fun v => StmkOBG.Strafen.ersatz_nicht_geregelt v,
     fun v => KtnOBG.Strafen.kaerntenErsatz_nicht_geregelt v,
-    fun v => SbgOBG.Strafen.ersatz_mindestens_eine v⟩
+    fun v => SbgOBG.Strafen.ersatz_hoechstgrenze_mindestens_eine v⟩
 
 /-- Beispiel: Ein Abbruch in Tirol (40 000 Euro) gegen einen Plakatständer in Kärnten (5 500 Euro). -/
 example : KtnOBG.Strafen.geldstrafeBis .i < TirOBG.Strafen.geldstrafeBis .abbruch := by decide

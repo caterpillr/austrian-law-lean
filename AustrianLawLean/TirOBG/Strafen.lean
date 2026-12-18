@@ -16,7 +16,7 @@ Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 40.000,- Euro zu bestrafe
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Modell:** Die sieben Buchstaben a) bis g) sind die Verstöße. Jeder hat dieselbe Höchststrafe. Das Gesetz
-nennt keine Ersatzfreiheitsstrafe; sie richtet sich nach dem VStG und ist nicht modelliert (`none`).
+nennt keine Ersatzfreiheitsstrafe; das VStG ist nicht gelesen und nicht modelliert (`none`).
 Ob ein Verstoß nach lit. b und c vorliegt, hängt an Tatsachen (Schutzzone, charakteristisches Gebäude), die das
 Modell nicht berechnet; es modelliert nur die Strafdrohung je Verstoß.
 
@@ -39,6 +39,8 @@ Keine Rechtssätze zitiert.
   bezeichnet, nicht berechnet.
 * § 44 (Mitwirkung der Bundespolizei) und die Ersatzfreiheitsstrafe (VStG).
 -/
+
+-- Modultabelle: § 43 SOG 2021 (Tirol) | `tirolHoechststrafe_einheitlich`, `tirolErsatz_nicht_geregelt`
 
 namespace AustrianLawLean.TirOBG.Strafen
 

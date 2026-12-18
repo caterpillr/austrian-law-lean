@@ -21,7 +21,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Modell:** Zwei Arten von Verstößen: die Zuwiderhandlung gegen ein Verbot oder eine Anordnung (Abs 1, bis
 7 267 Euro) und die Nichtbefolgung eines Gebots aus § 4 Abs 2, § 11 Abs 5 oder § 12 Abs 4 (Abs 2, bis 727 Euro).
 Abs 1 nennt die Behörde (Bezirksverwaltungsbehörde), Abs 2 nicht ausdrücklich. Eine Ersatzfreiheitsstrafe
-nennt das Gesetz nicht; sie richtet sich nach dem VStG und ist nicht modelliert (`none`).
+nennt das Gesetz nicht; das Gesetz sagt dazu nichts (das VStG ist nicht gelesen und nicht modelliert) (`none`).
 Abs 1 verlangt, dass die Höhe nach der Schwere festgesetzt wird; das Modell gibt nur die Obergrenze an.
 
 ## Rechtsprechung
@@ -33,7 +33,7 @@ zitiert.
 
 * **Ein Gebot ohne Bescheid ist geringer bedroht als die Zuwiderhandlung (`gebot_geringer`):** Die Obergrenze
   von 727 Euro liegt unter der von 7 267 Euro. Das gilt für das Gebot des § 4 Abs 2, § 11 Abs 5 oder § 12 Abs 4
-  als solches. Wird dasselbe Gebot in einem Bescheid angeordnet und nicht befolgt, kommt Abs 1 („in Bescheiden
+  als solches. Wird dasselbe Gebot in einem Bescheid angeordnet und nicht befolgt, kommt Abs 1 („in Bescheiden und Erkenntnissen
   enthaltene Anordnungen“) in Betracht; das Gesetz regelt das Verhältnis beider Absätze nicht ausdrücklich. Das
   Modell nennt diese Konkurrenz nicht; `gebot_geringer` ist eine Aussage über den Verstoß ohne Bescheid.
   Es ist eine Aussage über die Strafdrohung, nicht über die verhängte Strafe.
@@ -43,7 +43,10 @@ zitiert.
 * Die Bemessung der Strafe nach Schwere und Beeinträchtigung (§ 18 Abs 1 Satz 2).
 * Die Pflichten der §§ 3, 4, 5, 6, 7, 8, 11 und 12, gegen die verstoßen wird: sie werden benannt, nicht geprüft.
 * Die Konkurrenz von Abs 1 und Abs 2 bei einem Gebot in einem Bescheid (siehe oben).
+* § 18 Abs 3 (Die Geldstrafen fließen der Gemeinde zu).
 -/
+
+-- Modultabelle: § 18 Ortsbildgesetz 1977 (Steiermark) | `gebot_geringer`, `obergrenzen_wortlaut`, `ersatz_nicht_geregelt`
 
 namespace AustrianLawLean.StmkOBG.Strafen
 

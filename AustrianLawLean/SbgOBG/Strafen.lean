@@ -38,7 +38,7 @@ zitiert.
   Abs 2 haben zugleich steigende Geldstrafen (5 000, 10 000, 25 000 Euro) und steigende Ersatzfreiheitsstrafen
   (eine, zwei, fünf Wochen).
 * **Die Obergrenze der Ersatzfreiheitsstrafe liegt bei fünf Wochen (`ersatz_hoechstens_fuenf`).**
-* **Jeder Verstoß hat eine Ersatzfreiheitsstrafe von mindestens einer Woche (`ersatz_mindestens_eine`).**
+* **Für jeden Verstoß liegt die Höchstgrenze der Ersatzfreiheitsstrafe bei mindestens einer Woche (`ersatz_hoechstgrenze_mindestens_eine`).** Das Gesetz sagt „bis zu“: Gemeint ist das Höchstmaß, kein Mindestmaß.
 * **Konkurrenz nicht modelliert:** Ein Verstoß gegen einen Bescheid (Z 7) kann mit einem Verstoß nach Z 1 bis 5
   zusammentreffen (etwa eine Ankündigung, die durch Bescheid zu entfernen ist). Das Gesetz regelt das nicht; die
   Aussagen gelten für den Einzeltatbestand.
@@ -51,6 +51,8 @@ zitiert.
 * Abs 2 Satz 2 (Erschwerungsgrund: verschuldete, nicht mehr vollständig behebbare Beeinträchtigung des Ortsbildes).
   Die Obergrenzen gelten also auch ohne diesen Grund; die Bemessung im Einzelfall ist nicht modelliert.
 -/
+
+-- Modultabelle: § 37 Abs 1 und 2 OSchG (Salzburg) | `ersatz_monoton`, `ersatz_hoechstens_fuenf`, `geldstrafe_gruppen_geordnet`
 
 namespace AustrianLawLean.SbgOBG.Strafen
 
@@ -82,7 +84,7 @@ def geldstrafeBis : Verstoss → Nat
   | .bauteilBeseitigt => 25000
   | .umgestaltung => 25000
 
-/-- Ersatzfreiheitsstrafe in Wochen für den Fall der Uneinbringlichkeit (§ 37 Abs 2). -/
+/-- Höchstmaß der Ersatzfreiheitsstrafe in Wochen („bis zu“) für den Fall der Uneinbringlichkeit (§ 37 Abs 2). -/
 def ersatzWochen : Verstoss → Nat
   | .ankuendigung => 1
   | .behinderung => 1
@@ -98,8 +100,9 @@ theorem ersatz_monoton (v w : Verstoss) (h : geldstrafeBis v ≤ geldstrafeBis w
     ersatzWochen v ≤ ersatzWochen w := by
   cases v <;> cases w <;> revert h <;> decide
 
-/-- **Satz:** Jeder Verstoß hat eine Ersatzfreiheitsstrafe von mindestens einer Woche. -/
-theorem ersatz_mindestens_eine (v : Verstoss) : 1 ≤ ersatzWochen v := by
+/-- **Satz:** Für jeden Verstoß liegt das Höchstmaß der Ersatzfreiheitsstrafe („bis zu“) bei mindestens einer Woche;
+    es ist kein Mindestmaß. -/
+theorem ersatz_hoechstgrenze_mindestens_eine (v : Verstoss) : 1 ≤ ersatzWochen v := by
   cases v <;> decide
 
 /-- **Satz:** Keine Ersatzfreiheitsstrafe nach § 37 Abs 2 geht über fünf Wochen. -/
