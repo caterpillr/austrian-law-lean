@@ -29,24 +29,25 @@ belegt. Der Wortlaut trägt die Modellierung allein.
 
 ## Befunde
 
-* **Titelschutz ohne Tätigkeit (`fuehrung_ohne_taetigkeit`):** Nach § 54a Abs 1 Z 3 ist schon das
-  bloße Führen der Berufsbezeichnung ohne Berechtigung strafbar, auch ohne eine Tätigkeit. Das Modell
-  trennt deshalb die beiden Tatbestände nicht: `fuehrungVerboten` hängt nur an `fuehrtBezeichnung`
-  und `berechtigt`.
-* **Berechtigung ist die einzige Trennlinie (`verboten_genau_ohne_berechtigung`):** Verboten ist das
-  Führen genau dann, wenn die Person die Bezeichnung führt und nicht berechtigt ist. Ob die Person
-  berechtigt ist, ist eine Tatfrage (Parameter), keine Wertung.
+* **Modellgrenze (kein Befund über das Gesetz):** Das Modell hat kein Feld für eine Tätigkeit. § 54a Abs 1
+  Z 3 nennt zwei Alternativen („eine Tätigkeit … ausübt oder eine solche Berufsbezeichnung führt“); modelliert
+  ist nur das Führen der Bezeichnung ohne Berechtigung. Dass die Strafnorm auch das bloße Führen erfasst, steht im
+  Wortlaut („oder“); das Modell beweist darüber nichts.
+* **Randfälle des Strafrahmens (`strafrahmen_grenze`):** 3 600 Euro liegen im Rahmen, 3 601 nicht.
+  Die Sätze `verboten_genau_ohne_berechtigung` und `fuehrung_ohne_berechtigung_uebertretung` entfalten nur
+  die Definitionen (ausgewiesen) und sind kein Befund.
 
 ## Nicht modelliert
 
 * Ausbildungsbezeichnungen (§ 1 Abs 2 HebG) und Anerkennung aus dem EWR (§ 12 HebG).
 * Der partielle Berufszugang mit eigener Bezeichnung (§ 12 Abs 2b Z 1 HebG).
 * Die verwechselbaren Bezeichnungen des § 1 Abs 3 HebG: nur die Hauptbezeichnung „Hebamme“ ist erfasst.
-* Die Tätigkeit selbst (§ 54a Abs 1 Z 1, 2, 4 und 5 HebG; Anordnungen nach § 4 bis § 6 HebG).
+* Die Tätigkeit unter der Berufsbezeichnung (§ 54a Abs 1 Z 3 erste Alternative: „eine Tätigkeit unter der … Berufsbezeichnung … ausübt“) und die Tatbestände der Z 1, 2, 4 und 5 (Anordnungen nach § 4 bis § 6 HebG).
 * Mindeststrafe, Versuch (Abs 2) und Zuweisung der Geldstrafe (Abs 3): nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 1 Abs 1 und 3, § 54a Abs 1 Z 3 HebG | `strafrahmen_grenze`
 
 namespace AustrianLawLean.HebG.Berechtigung
 
@@ -66,12 +67,12 @@ def fuehrungVerboten (p : Person) : Bool :=
 /-- § 54a Abs 1 Z 3 HebG: Geldstrafe bis zu 3 600 Euro. -/
 def hoechststrafeEuro : Nat := 3600
 
-/-- Geldstrafe höchstens `hoechststrafeEuro`; keine Mindeststrafe im Wortlaut. -/
-def strafeZulaessig (betrag : Nat) : Bool :=
+/-- Der Betrag liegt im Strafrahmen (höchstens `hoechststrafeEuro`; keine Mindeststrafe im Wortlaut). Die Funktion sagt nichts darüber, ob ein Verstoß vorliegt: sie prüft nur den Rahmen einer Geldstrafe, falls eine verhängt wird. -/
+def imStrafrahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechststrafeEuro)
 
 /-- Obergrenze beidseitig: 3 600 ja, 3 601 nein. -/
-theorem strafe_grenze : strafeZulaessig 3600 = true ∧ strafeZulaessig 3601 = false := by
+theorem strafrahmen_grenze : imStrafrahmen 3600 = true ∧ imStrafrahmen 3601 = false := by
   decide
 
 /-- Verwaltungsübertretung nach § 54a Abs 1 Z 3 HebG, soweit nur die Titelführung betroffen ist. -/
@@ -87,7 +88,7 @@ theorem verboten_genau_ohne_berechtigung (p : Person) :
 
 /-- Ohne Tätigkeit: das bloße Führen der Bezeichnung ohne Berechtigung ist eine Übertretung
 (§ 54a Abs 1 Z 3 HebG). Ausgewiesen: Auswertung der Definition an einem Fall. -/
-theorem fuehrung_ohne_taetigkeit :
+theorem fuehrung_ohne_berechtigung_uebertretung :
     uebertretungTitel { berechtigt := false, fuehrtBezeichnung := true } = true := by
   decide
 

@@ -1,8 +1,11 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Berufsbezeichnung „Psychotherapeut“ und Titelstrafe (§ 8 Abs 1, 4, 6, 7; § 55 Abs 4 und 5 PThG 2024)
 
 Fassung: RIS, geltende Fassung am 13. Dezember 2026. Bundesgesetz über die Ausübung der
-Psychotherapie (Psychotherapiegesetz 2024 – PThG 2024), BGBl. I Nr. 49/2024, in Kraft seit 1. Jänner 2025.
+Psychotherapie (Psychotherapiegesetz 2024 – PThG 2024), BGBl. I Nr. 49/2024, zuletzt geändert durch BGBl. I Nr. 50/2025 (die Fassung von § 8 und § 55 hat sich laut RIS-Kopf dadurch
+nicht geändert).
 Dokumentnummern: § 8 `NOR40261779`, § 55 `NOR40261826`.
 
 Zitate:
@@ -38,17 +41,19 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
 
 ## Befunde
 
-* **Titelschutz ohne Berechtigung (`verstoss_ohne_berechtigung`):** Wer die Bezeichnung
-  „Psychotherapeut“ führt, ohne berechtigt zu sein, verstößt gegen § 8 Abs 6 und ist nach § 55 Abs 4
-  Z 1 zu bestrafen. Die Ausnahme des § 8 Abs 4 (Hinweis auf Nichtausübung) ist als eigene Tatsache
-  eingetragen, nicht als Vermutung; ihre Voraussetzung „kein Bezug zu einer inländischen
-  Berufsausübung“ bestätigt der Aufrufer.
-* **Täuschende Bezeichnungen sind unabhängig von der Berechtigung verboten (`taeuschend_immer_verboten`):**
-  Nach § 8 Abs 7 sind Bezeichnungen, die eine Berechtigung vortäuschen, auch dann untersagt, wenn die
-  Person berechtigt ist.
-* **Strafe mit Untergrenze (`strafe_zulaessig`):** Nach § 55 Abs 5 beträgt die Geldstrafe mindestens
-  250 Euro und höchstens 5 000 Euro. Das Modell prüft beide Grenzen (249 nicht, 250 ja, 5 000 ja, 5 001 nicht).
-  Die Untergrenze gilt, weil § 55 Abs 5 von §§ 10 und 13 VStG ausdrücklich abweicht.
+* **Die Ausnahme des Abs 4 trägt drei Voraussetzungen (`ausnahme_nur_berufsangehoerige`, `inlandsbezug_offen`):**
+  Frei ist nur, wer „Berufsangehörige“ ist, in eine der drei Fallgruppen fällt (Berufstätigkeit beendet, Berechtigung ruht,
+  Beruf im Ausland) und den Hinweis führt, und nur „sofern kein Bezug zu einer inländischen Berufsausübung gegeben
+  ist“. Wer nie Berufsangehörige war, entgeht dem Verstoß auch mit Hinweis nicht. Der Inlandsbezug ist eine Wertung
+  (Voreinstellung `.offen`); steht der Rest fest, ist das Ergebnis offen, solange der Bezug offen ist.
+* **Feststehend schlägt offen (`kein_titel_ohne_fuehrung`):** Wer die Bezeichnung nicht führt, verstößt nicht gegen
+  Abs 6 – gleich, wie die Wertungen ausgehen.
+* **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 8 Abs 7 verbietet Bezeichnungen,
+  die „geeignet sind“, die Berechtigung vorzutäuschen. Das Modell führt die Eignung als `Wertung`; Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß, auch bei
+  berechtigter Person (der Satz entfaltet die Definition, ausgewiesen), `offen` lässt ihn offen.
+* **Monotonie (`verstoss_monoton`):** Entscheidet man Inlandsbezug oder Täuschung, verfeinert sich das Ergebnis.
+* **Strafrahmen (`strafrahmen_grenzen`):** 249 Euro liegen unter, 250 und 5 000 im, 5 001 über dem Rahmen. Die Untergrenze
+  gilt nach § 55 Abs 5 nur „bei Verhängung einer Geldstrafe“; die Funktion prüft nur den Rahmen, nicht einen Verstoß.
 
 ## Nicht modelliert
 
@@ -59,79 +64,172 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
 * Die übrigen Tatbestände des § 55 (unbefugte Ausübung, Heranziehung, Meldepflicht des § 17 Abs 5,
   Pflichten nach §§ 40 bis 50) und der Strafschärfung nach Abs 3.
 * Versuch und Zuweisung der Geldstrafe: nicht modelliert.
+* Die erste Hälfte des § 8 Abs 7 („andere verwechselbare Berufs- und Zusatzbezeichnungen“): nur die Täuschung über
+  die Berechtigung ist erfasst.
+* Wer „Berufsangehörige“ ist (Eintragung in die Berufsliste, §§ 22 ff): Tatsache `berufsangehoerig`, nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+-- Modultabelle: § 8 Abs 1, 4, 6, 7, § 55 Abs 4 und 5 PThG 2024 | `ausnahme_nur_berufsangehoerige`, `inlandsbezug_offen`, `verstoss_monoton`, `strafrahmen_grenzen`
+
+open AustrianLawLean.Grundlagen.Wertung
 
 namespace AustrianLawLean.PsychThG.Berechtigung
 
-/-- Sachverhalt. Alle Felder sind Tatsachen ohne Voreinstellung.
+/-- Sachverhalt. Tatsachen sind Pflichtfelder, Wertungen haben die Voreinstellung `.offen`.
 
 * `berechtigt`: zur selbständigen Ausübung der Psychotherapie berechtigt (§ 8 Abs 1 PThG 2024 verweist
   auf die Berechtigung nach diesem Bundesgesetz; die Voraussetzungen sind nicht modelliert).
 * `fuehrtBezeichnung`: führt die Berufsbezeichnung „Psychotherapeut“ (§ 8 Abs 1).
-* `hinweisNichtausuebung`: Ausnahme nach § 8 Abs 4 (Berufsende, Ruhen oder Ausübung im Ausland, mit
-  Hinweis auf die Nichtausübung). Die Voraussetzung „sofern kein Bezug zu einer inländischen
-  Berufsausübung gegeben ist“ ist eine Tatsache, die der Aufrufer bestätigt; das Modell prüft sie nicht.
-* `taeuschend`: führt eine Bezeichnung, die eine Berechtigung vortäuscht (§ 8 Abs 7). -/
+* `berufsangehoerig`: „Berufsangehörige“ im Sinn des Abs 4 (Tatsache, nicht geprüft).
+* `fallgruppeAbs4`: eine der Fallgruppen Z 1 bis 3 des Abs 4 liegt vor (Berufstätigkeit beendet, Berechtigung ruht
+  wegen zeitweiligen Verzichts, Beruf im Ausland).
+* `hinweisNichtausuebung`: die Bezeichnung wird mit einem Hinweis auf die Nichtausübung geführt (Abs 4).
+* `inlandsbezug`: Wertung, ob ein Bezug zu einer inländischen Berufsausübung gegeben ist (Abs 4: „sofern kein Bezug … gegeben ist“).
+* `fuehrtAndereBezeichnung`: führt eine andere (zusätzliche oder abweichende) Bezeichnung, die auf Psychotherapie hindeutet (§ 8 Abs 7).
+* `taeuschend`: Wertung, ob diese andere Bezeichnung geeignet ist, die Berechtigung vorzutäuschen (§ 8 Abs 7). -/
 structure Person where
   berechtigt : Bool
   fuehrtBezeichnung : Bool
+  berufsangehoerig : Bool
+  fallgruppeAbs4 : Bool
   hinweisNichtausuebung : Bool
-  taeuschend : Bool
+  fuehrtAndereBezeichnung : Bool
+  inlandsbezug : Wertung := .offen
+  taeuschend : Wertung := .offen
 
-/-- § 8 Abs 6 in Verbindung mit Abs 1 und Abs 4: die Bezeichnung ist den Berechtigten vorbehalten,
-außer bei der Ausnahme des Abs 4 mit Hinweis. -/
-def titelVerstoss (p : Person) : Bool :=
-  p.fuehrtBezeichnung && !p.berechtigt && !p.hinweisNichtausuebung
+/-- Die Ausnahme des § 8 Abs 4: Berufsangehörige einer Fallgruppe mit Hinweis, sofern kein Inlandsbezug besteht. -/
+def ausnahmeAbs4 (p : Person) : Wertung :=
+  Wertung.und (Wertung.ofBool (p.berufsangehoerig && p.fallgruppeAbs4 && p.hinweisNichtausuebung))
+    (Wertung.nicht p.inlandsbezug)
 
-/-- § 8 Abs 7: täuschende Bezeichnungen sind untersagt. -/
-def taeuschungVerstoss (p : Person) : Bool :=
-  p.taeuschend
+/-- § 8 Abs 6 in Verbindung mit Abs 1 und Abs 4: die Bezeichnung ist den Berechtigten vorbehalten, außer bei der
+Ausnahme des Abs 4. Wer die Bezeichnung nicht führt oder berechtigt ist, verstößt nicht (feststehend vor offen). -/
+def titelVerstoss (p : Person) : Wertung :=
+  Wertung.und (Wertung.ofBool (p.fuehrtBezeichnung && !p.berechtigt)) (Wertung.nicht (ausnahmeAbs4 p))
 
-/-- Verstoß gegen das Bezeichnungsrecht (§ 55 Abs 4 Z 1 in Verbindung mit § 8). -/
-def verstoss (p : Person) : Bool :=
-  titelVerstoss p || taeuschungVerstoss p
+/-- § 8 Abs 7: Bezeichnungen, die geeignet sind, die Berechtigung vorzutäuschen, sind untersagt. -/
+def taeuschungVerstoss (p : Person) : Wertung :=
+  Wertung.und (Wertung.ofBool p.fuehrtAndereBezeichnung) p.taeuschend
 
-/-- § 55 Abs 4 und 5: Geldstrafe zwischen 250 und 5 000 Euro. -/
-def strafeZulaessig (betrag : Nat) : Bool :=
+/-- Verstoß gegen das Bezeichnungsrecht (§ 55 Abs 4 Z 1 in Verbindung mit § 8): `ja` steht fest, `nein` ebenso, `offen`
+solange die Wertungen offen sind. -/
+def verstoss (p : Person) : Wertung :=
+  Wertung.oder (titelVerstoss p) (taeuschungVerstoss p)
+
+/-- § 55 Abs 4 und 5: der Betrag liegt im Strafrahmen von 250 bis 5 000 Euro (die Untergrenze gilt „bei Verhängung einer
+Geldstrafe“). Die Funktion sagt nichts darüber, ob ein Verstoß vorliegt. -/
+def imStrafrahmen (betrag : Nat) : Bool :=
   decide (250 ≤ betrag) && decide (betrag ≤ 5000)
 
-/-- Ohne die Ausnahme des Abs 4 und ohne täuschende Bezeichnung (`hinweisNichtausuebung = false`,
-`taeuschend = false`) ist der Verstoß genau das Führen ohne Berechtigung. Ohne diese beiden Annahmen gilt
-der Satz nicht. -/
-theorem verstoss_ohne_berechtigung (p : Person) (h : p.hinweisNichtausuebung = false)
-    (ht : p.taeuschend = false) :
-    verstoss p = true ↔ p.fuehrtBezeichnung = true ∧ p.berechtigt = false := by
+/-- Wer nicht Berufsangehörige ist, kann sich nicht auf Abs 4 berufen: ohne Täuschung ist der Verstoß genau das Führen ohne
+Berechtigung, auch mit Hinweis und gleich, wie der Inlandsbezug ausgeht. -/
+theorem ausnahme_nur_berufsangehoerige (p : Person) (hb : p.berufsangehoerig = false)
+    (ht : p.taeuschend = .nein) :
+    verstoss p = Wertung.ofBool (p.fuehrtBezeichnung && !p.berechtigt) := by
   cases p with
-  | mk b f hi t =>
-    simp only at h ht
-    subst h
-    subst ht
-    cases b <;> cases f <;> decide
+  | mk b f ba fg hi an il t =>
+    simp only at hb ht
+    subst hb ht
+    cases b <;> cases f <;> cases fg <;> cases hi <;> cases an <;> cases il <;> decide
 
-/-- Täuschung ist verboten, auch wenn die Person berechtigt ist (§ 8 Abs 7; Ausrollen der Definition, ausgewiesen). -/
-theorem taeuschend_immer_verboten (p : Person) (h : p.taeuschend = true) :
-    verstoss p = true := by
+/-- Der Inlandsbezug ist offen: Steht sonst alles fest (Berufsangehörige, Fallgruppe, Hinweis, keine Täuschung),
+bleibt der Verstoß offen. -/
+theorem inlandsbezug_offen (p : Person) (hf : p.fuehrtBezeichnung = true) (hb : p.berechtigt = false)
+    (hba : p.berufsangehoerig = true) (hfg : p.fallgruppeAbs4 = true) (hh : p.hinweisNichtausuebung = true)
+    (hi : p.inlandsbezug = .offen) (ht : p.taeuschend = .nein) :
+    verstoss p = .offen := by
+  cases p with
+  | mk b f ba fg hi' an il t =>
+    simp only at hf hb hba hfg hh hi ht
+    subst hf hb hba hfg hh hi ht
+    cases an <;> decide
+
+/-- Besteht ein Inlandsbezug (`ja`), greift die Ausnahme nicht: Verstoß. -/
+theorem inlandsbezug_ja_verstoss (p : Person) (hf : p.fuehrtBezeichnung = true) (hb : p.berechtigt = false)
+    (hi : p.inlandsbezug = .ja) : titelVerstoss p = .ja := by
+  cases p with
+  | mk b f ba fg hi' an il t =>
+    simp only at hf hb hi
+    subst hf hb hi
+    cases ba <;> cases fg <;> cases hi' <;> cases t <;> cases an <;> decide
+
+/-- Feststehend schlägt offen: Wer die Bezeichnung nicht führt, verstößt nicht gegen Abs 6, gleich wie die Wertungen ausgehen. -/
+theorem kein_titel_ohne_fuehrung (p : Person) (h : p.fuehrtBezeichnung = false) : titelVerstoss p = .nein := by
+  cases p with
+  | mk b f ba fg hi an il t =>
+    simp only at h
+    subst h
+    cases b <;> cases ba <;> cases fg <;> cases hi <;> cases il <;> cases t <;> cases an <;> decide
+
+/-- Täuschung (`ja`) ergibt den Verstoß, auch bei berechtigter Person (§ 8 Abs 7; entfaltet die Definition, ausgewiesen). -/
+theorem taeuschend_ja_verstoss (p : Person) (he : p.fuehrtAndereBezeichnung = true) (h : p.taeuschend = .ja) : verstoss p = .ja := by
   unfold verstoss taeuschungVerstoss
-  simp [h]
+  rw [he, h]
+  cases titelVerstoss p <;> rfl
+
+/-- Bei offener Täuschungswertung und feststehend ohne Titelverstoß bleibt der Verstoß offen (und wird nicht zu „nein“). -/
+theorem taeuschend_offen_offen (p : Person) (he : p.fuehrtAndereBezeichnung = true) (h : p.taeuschend = .offen)
+    (ht : titelVerstoss p = .nein) : verstoss p = .offen := by
+  unfold verstoss taeuschungVerstoss
+  rw [he, h, ht]
+  rfl
+
+/-- **Monotonie:** Gleichen sich zwei Sachverhalte in den Tatsachen und entscheidet der zweite Inlandsbezug und Täuschung
+mindestens so weit wie der erste, so verfeinert sich das Ergebnis. -/
+theorem verstoss_monoton (p q : Person) (h1 : p.berechtigt = q.berechtigt)
+    (h2 : p.fuehrtBezeichnung = q.fuehrtBezeichnung) (h3 : p.berufsangehoerig = q.berufsangehoerig)
+    (h4 : p.fallgruppeAbs4 = q.fallgruppeAbs4) (h5 : p.hinweisNichtausuebung = q.hinweisNichtausuebung)
+    (h5' : p.fuehrtAndereBezeichnung = q.fuehrtAndereBezeichnung)
+    (h6 : Wertung.Verfeinert p.inlandsbezug q.inlandsbezug) (h7 : Wertung.Verfeinert p.taeuschend q.taeuschend) :
+    Wertung.Verfeinert (verstoss p) (verstoss q) := by
+  unfold verstoss titelVerstoss ausnahmeAbs4 taeuschungVerstoss
+  rw [h1, h2, h3, h4, h5, h5']
+  exact Wertung.oder_mono
+    (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.nicht_mono (Wertung.und_mono (Wertung.verfeinert_refl _)
+      (Wertung.nicht_mono h6))))
+    (Wertung.und_mono (Wertung.verfeinert_refl _) h7)
 
 /-- Grenzen der Geldstrafe beidseitig: 249 nicht, 250 ja, 5 000 ja, 5 001 nicht. -/
-theorem strafe_grenzen :
-    strafeZulaessig 249 = false ∧ strafeZulaessig 250 = true ∧
-    strafeZulaessig 5000 = true ∧ strafeZulaessig 5001 = false := by
+theorem strafrahmen_grenzen :
+    imStrafrahmen 249 = false ∧ imStrafrahmen 250 = true ∧
+    imStrafrahmen 5000 = true ∧ imStrafrahmen 5001 = false := by
   decide
 
-/-- Beispiel: Psychotherapeutin ohne Berechtigung führt den Titel, Verstoß. -/
-example : verstoss { berechtigt := false, fuehrtBezeichnung := true, hinweisNichtausuebung := false, taeuschend := false } = true := by
+/-- Beispiel: Psychotherapeutin ohne Berechtigung führt den Titel, keine Berufsangehörige: Verstoß. -/
+example : verstoss { berechtigt := false, fuehrtBezeichnung := true, berufsangehoerig := false,
+                     fallgruppeAbs4 := false, hinweisNichtausuebung := false, fuehrtAndereBezeichnung := false, inlandsbezug := Wertung.nein, taeuschend := Wertung.nein } = Wertung.ja := by
   decide
 
-/-- Beispiel: Ausnahme nach § 8 Abs 4 mit Hinweis, kein Verstoß. -/
-example : verstoss { berechtigt := false, fuehrtBezeichnung := true, hinweisNichtausuebung := true, taeuschend := false } = false := by
+/-- Beispiel: Berufsangehörige im Ruhestand mit Hinweis ohne Inlandsbezug (Abs 4): kein Verstoß. -/
+example : verstoss { berechtigt := false, fuehrtBezeichnung := true, berufsangehoerig := true,
+                     fallgruppeAbs4 := true, hinweisNichtausuebung := true, fuehrtAndereBezeichnung := false, inlandsbezug := Wertung.nein, taeuschend := Wertung.nein } = Wertung.nein := by
+  decide
+
+/-- Beispiel: dieselbe Person, aber nie Berufsangehörige: Verstoß trotz Hinweis. -/
+example : verstoss { berechtigt := false, fuehrtBezeichnung := true, berufsangehoerig := false,
+                     fallgruppeAbs4 := true, hinweisNichtausuebung := true, fuehrtAndereBezeichnung := false, inlandsbezug := Wertung.nein, taeuschend := Wertung.nein } = Wertung.ja := by
+  decide
+
+/-- Beispiel: Berufsangehörige mit Hinweis, Inlandsbezug offen: Ergebnis offen. -/
+example : verstoss { berechtigt := false, fuehrtBezeichnung := true, berufsangehoerig := true,
+                     fallgruppeAbs4 := true, hinweisNichtausuebung := true, fuehrtAndereBezeichnung := false, taeuschend := Wertung.nein } = Wertung.offen := by
   decide
 
 /-- Beispiel: berechtigte Person ohne täuschende Bezeichnung, kein Verstoß. -/
-example : verstoss { berechtigt := true, fuehrtBezeichnung := true, hinweisNichtausuebung := false, taeuschend := false } = false := by
+example : verstoss { berechtigt := true, fuehrtBezeichnung := true, berufsangehoerig := true,
+                     fallgruppeAbs4 := false, hinweisNichtausuebung := false, fuehrtAndereBezeichnung := false, inlandsbezug := Wertung.nein, taeuschend := Wertung.nein } = Wertung.nein := by
+  decide
+
+/-- Beispiel: berechtigte Person mit täuschender Zusatzbezeichnung: Verstoß. -/
+example : verstoss { berechtigt := true, fuehrtBezeichnung := true, berufsangehoerig := true,
+                     fallgruppeAbs4 := false, hinweisNichtausuebung := false, fuehrtAndereBezeichnung := true, inlandsbezug := Wertung.nein, taeuschend := Wertung.ja } = Wertung.ja := by
+  decide
+
+/-- Beispiel: berechtigte Person, keine andere Bezeichnung, Täuschungswertung offen: kein Verstoß. -/
+example : verstoss { berechtigt := true, fuehrtBezeichnung := true, berufsangehoerig := true,
+                     fallgruppeAbs4 := false, hinweisNichtausuebung := false, fuehrtAndereBezeichnung := false,
+                     inlandsbezug := Wertung.nein } = Wertung.nein := by
   decide
 
 end AustrianLawLean.PsychThG.Berechtigung
