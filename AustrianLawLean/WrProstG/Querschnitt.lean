@@ -24,6 +24,8 @@ genannten Personen; f) binnen zwei Wochen Änderungen der Personendaten […]“
 Änderung vornehmen, sofern die Behörde diese nicht binnen einer Frist von vier Wochen ab Einlangen
 bescheidmäßig untersagt.“
 
+§ 9 Abs 1 WPG 2011: „Die Straßenprostitution (§ 2 Abs. 7) ist zulässig, sofern Abs. 2 nichts anderes bestimmt.“
+
 § 9 Abs 2 lit a und Abs 3 WPG 2011: „(2) Die Straßenprostitution ist unzulässig a) innerhalb von Wohngebieten (§ 2 Abs. 8); b) auf Flächen, die als Friedhöfe oder Haltestellenbereiche öffentlicher Verkehrsmittel verwendet werden; c) im Bereich einer Beschränkung gemäß § 10. (3) Die Behörde (§ 3 Abs. 3) kann durch Verordnung Ausnahmen von den Verboten des Abs. 2 bestimmen (Erlaubniszonen für Straßenprostitution) […]“
 
 § 17 Abs 4 WPG 2011 (Auszug): „[…] begeht eine Verwaltungsübertretung und ist mit einer Geldstrafe bis
@@ -59,9 +61,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   nur von 7.000 auf 10.000 (`betrieb_nicht_verdoppelt`).
 * **Straßenprostitution: ein Verbot des § 9 Abs 2 greift oder nicht** (Wohngebiet, Friedhof, Haltestelle, Beschränkung
   nach § 10). Eine Verordnung nach § 9 Abs 3 nimmt nur einzelne dieser Verbote aus; das Modell führt die Ausnahme je
-  Verbot (`ausnahme_nur_fuer_genanntes_verbot`) und nimmt sie als Tatsache, ohne die Verordnung zu prüfen. Fehlt ein Verbot,
-  folgt daraus nicht, dass die Straßenprostitution erlaubt ist (§ 17 Abs 5 lit a nennt „außerhalb eines nach diesem Gesetz erlaubten Bereiches“).
-* **Dieselbe Unterlassung der Anzeige hat zwei Strafsätze:** Ausübung ohne Meldung (§ 17 Abs 4 lit b) bis 800 Euro, Unterlassen der
+  Verbot (`ausnahme_nur_fuer_genanntes_verbot`) und nimmt sie als Tatsache, ohne die Verordnung zu prüfen. Ohne ein Verbot des
+  Abs 2 ist sie nach § 9 Abs 1 „zulässig, sofern Abs. 2 nichts anderes bestimmt“ (`Ort.strassenZulaessigNachAbs1`); die aggressive Anbahnung (Abs 4) und die
+  Beschränkungen des § 4 sind nicht mitgeprüft.
+* **Die Unterlassung der Anzeige nach § 5 Abs 3 kann unter zwei Tatbestände fallen (verschiedener Täterkreis, verschiedene Strafsätze):** Ausübung ohne Meldung (§ 17 Abs 4 lit b) bis 800 Euro, Unterlassen der
   Anzeige als Verpflichtete oder Verpflichteter (Abs 6b) bis 500 Euro (`anzeige_zwei_tatbestaende`).
 * **Änderung des Lokals (§ 7 Abs 3a Satz 1):** Ob schon vor dem Ablauf der vier Wochen begonnen werden darf, lässt der Satz
   offen; das Modell gibt dort `offen` (`aenderung_grenze`).
@@ -76,7 +79,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (Befugnisse), § 17 Abs 1 bis 3, 5 bis 12 außer den modellierten Höchstsätzen.
 * Die Schließungsfrist von einem Monat (§ 14 Abs 2) und die Wiederholungsregeln des VStG.
 * Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und der Strafverzicht für 14- bis 17-Jährige
-  nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). `Delikt.minderjaehrig` gibt
+  nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). `Delikt.ausuebungTrotzVerbot` gibt
   die Höchststrafe ohne diesen Strafverzicht an.
 * § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2), Abs 6 lit b
   und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die
@@ -151,7 +154,8 @@ example : betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ = .ja := by d
 theorem frist_zwei_wochen_grenze :
     betreiberAnzeigeZweiWochen ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .ja ∧
     betreiberAnzeigeZweiWochen ⟨2027, 3, 3⟩ ⟨2027, 3, 18⟩ = .nein ∧
-    betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .nein := by decide +kernel
+    betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .nein ∧
+    betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 11⟩ = .nein := by decide +kernel
 
 /-- § 7 Abs 3a Satz 1 WPG 2011: „Die Betreiberin oder der Betreiber kann die gemäß Abs. 2 lit. g) angezeigte
 Änderung vornehmen, sofern die Behörde diese nicht binnen einer Frist von vier Wochen ab Einlangen bescheidmäßig
@@ -235,7 +239,7 @@ theorem betrieb_nicht_verdoppelt :
     Delikt.betriebOhneKenntnis.hoechststrafe true ≠ 2 * Delikt.betriebOhneKenntnis.hoechststrafe false ∧
     Delikt.ohneMeldung.hoechststrafe true = 2 * Delikt.ohneMeldung.hoechststrafe false := by decide
 
-/-- Dieselbe Unterlassung der Anzeige nach § 5 Abs 3 hat zwei Tatbestände mit verschiedenen Höchststrafen: Die
+/-- Die Anzeige nach § 5 Abs 3 steht unter zwei Tatbeständen mit verschiedenen Höchststrafen (nur diese beiden Höchstbeträge sind bewiesen): Die
 Ausübung ohne Meldung (Abs 4 lit b) bis 800 Euro, das Unterlassen der Anzeige als Verpflichtete oder Verpflichteter
 (Abs 6b) bis 500 Euro. Das Gesetz sagt nicht, welcher Tatbestand bei derselben Person vorgeht (Lesart offen, nicht
 modelliert). -/
@@ -259,12 +263,14 @@ structure Ort where
   ausnahmeBeschraenkung : Bool
 
 /-- § 9 Abs 2 und 3 WPG 2011: ein Verbot des Abs 2 greift am Ort, soweit keine Verordnung nach Abs 3 gerade dieses Verbot
-ausnimmt. Das sagt nur, ob ein Verbot des § 9 Abs 2 greift; ob die Straßenprostitution dort sonst erlaubt ist (etwa
-§ 17 Abs 5 lit a „außerhalb eines nach diesem Gesetz erlaubten Bereiches“), wird nicht gefolgert (Schweigen ist nicht „zulässig“).
-`true` heißt: verboten. -/
+ausnimmt. `true` heißt: ein Verbot greift. -/
 def Ort.verbotNachAbs2 (o : Ort) : Bool :=
   (o.wohngebiet && !o.ausnahmeWohngebiet) || (o.friedhofOderHaltestelle && !o.ausnahmeFriedhofHaltestelle) ||
     (o.beschraenkung && !o.ausnahmeBeschraenkung)
+
+/-- § 9 Abs 1 WPG 2011: „Die Straßenprostitution (§ 2 Abs. 7) ist zulässig, sofern Abs. 2 nichts anderes bestimmt.“ Zulässig nach Abs 1 ist sie
+also genau dann, wenn kein Verbot des Abs 2 (mit den Ausnahmen des Abs 3) greift. Weitere Regeln (Abs 4 aggressive Anbahnung, § 4) sind nicht geprüft. -/
+def Ort.strassenZulaessigNachAbs1 (o : Ort) : Bool := !o.verbotNachAbs2
 
 /-- Nicht-Leerheit: im Wohngebiet greift das Verbot; eine Ausnahme nur für Wohngebiete hebt es auf. -/
 example : (Ort.mk true false false false false false).verbotNachAbs2 = true := by decide

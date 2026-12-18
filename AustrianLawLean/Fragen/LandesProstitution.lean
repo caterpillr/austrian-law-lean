@@ -30,7 +30,7 @@ theorem frage_wien_adresse_achter_tag : aenderungAnzeigeRechtzeitig ⟨2027, 3, 
 
 open AustrianLawLean.WrProstG in
 /-- **Frage:** Greift in Wien in einem Wohngebiet auf der Straße das Verbot der Straßenprostitution, wenn keine Verordnung eine Ausnahme schafft?
-    **Antwort:** Ja. Straßenprostitution ist nach § 9 Abs 2 lit a WPG 2011 innerhalb von Wohngebieten unzulässig, soweit keine Verordnung nach § 9 Abs 3 dieses Verbot ausnimmt. Dass sie außerhalb der verbotenen Orte erlaubt wäre, folgt daraus nicht. -/
+    **Antwort:** Ja. Straßenprostitution ist nach § 9 Abs 2 lit a WPG 2011 innerhalb von Wohngebieten unzulässig, soweit keine Verordnung nach § 9 Abs 3 dieses Verbot ausnimmt. Ohne ein solches Verbot ist sie nach § 9 Abs 1 zulässig (andere Regeln, etwa zur aggressiven Anbahnung, bleiben unberührt). -/
 theorem frage_wien_strasse_wohngebiet : (Ort.mk true false false false false false).verbotNachAbs2 = true := by
   decide
 
