@@ -50,7 +50,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
   Abs 6 – gleich, wie die Wertungen ausgehen.
 * **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 8 Abs 7 verbietet Bezeichnungen,
   die „geeignet sind“, die Berechtigung vorzutäuschen. Das Modell führt die Eignung als `Wertung`; Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß, auch bei
-  berechtigter Person (der Satz entfaltet die Definition, ausgewiesen), `offen` lässt ihn offen.
+  berechtigter Person (Lesart: Abs 7 gilt unabhängig von der Berechtigung; der Wortlaut nennt keine Ausnahme) (der Satz entfaltet die Definition, ausgewiesen), `offen` lässt ihn offen.
 * **Monotonie (`verstoss_monoton`):** Entscheidet man Inlandsbezug oder Täuschung, verfeinert sich das Ergebnis.
 * **Strafrahmen (`strafrahmen_grenzen`):** 249 Euro liegen unter, 250 und 5 000 im, 5 001 über dem Rahmen. Die Untergrenze
   gilt nach § 55 Abs 5 nur „bei Verhängung einer Geldstrafe“; die Funktion prüft nur den Rahmen, nicht einen Verstoß.
@@ -64,8 +64,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
 * Die übrigen Tatbestände des § 55 (unbefugte Ausübung, Heranziehung, Meldepflicht des § 17 Abs 5,
   Pflichten nach §§ 40 bis 50) und der Strafschärfung nach Abs 3.
 * Versuch und Zuweisung der Geldstrafe: nicht modelliert.
-* Die erste Hälfte des § 8 Abs 7 („andere verwechselbare Berufs- und Zusatzbezeichnungen“): nur die Täuschung über
+* Die erste Hälfte des § 8 Abs 7 (‚andere verwechselbare Berufs- und Zusatzbezeichnungen‘): nur die Täuschung über
   die Berechtigung ist erfasst.
+* Die Pflicht des Abs 1 (Berechtigte „haben … die Berufsbezeichnung … zu führen“) und Abs 8: nicht modelliert.
 * Wer „Berufsangehörige“ ist (Eintragung in die Berufsliste, §§ 22 ff): Tatsache `berufsangehoerig`, nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
@@ -78,7 +79,7 @@ namespace AustrianLawLean.PsychThG.Berechtigung
 
 /-- Sachverhalt. Tatsachen sind Pflichtfelder, Wertungen haben die Voreinstellung `.offen`.
 
-* `berechtigt`: zur selbständigen Ausübung der Psychotherapie berechtigt (§ 8 Abs 1 PThG 2024 verweist
+* `berechtigt`: (bei ruhender Berechtigung nach Abs 4 Z 2 ist die Eingabe `false`) zur selbständigen Ausübung der Psychotherapie berechtigt (§ 8 Abs 1 PThG 2024 verweist
   auf die Berechtigung nach diesem Bundesgesetz; die Voraussetzungen sind nicht modelliert).
 * `fuehrtBezeichnung`: führt die Berufsbezeichnung „Psychotherapeut“ (§ 8 Abs 1).
 * `berufsangehoerig`: „Berufsangehörige“ im Sinn des Abs 4 (Tatsache, nicht geprüft).
@@ -104,7 +105,7 @@ def ausnahmeAbs4 (p : Person) : Wertung :=
     (Wertung.nicht p.inlandsbezug)
 
 /-- § 8 Abs 6 in Verbindung mit Abs 1 und Abs 4: die Bezeichnung ist den Berechtigten vorbehalten, außer bei der
-Ausnahme des Abs 4. Wer die Bezeichnung nicht führt oder berechtigt ist, verstößt nicht (feststehend vor offen). -/
+Ausnahme des Abs 4. Wer die Bezeichnung nicht führt, verstößt nicht (feststehend vor offen; `kein_titel_ohne_fuehrung`); für Berechtigte zeigen es die Beispiele. -/
 def titelVerstoss (p : Person) : Wertung :=
   Wertung.und (Wertung.ofBool (p.fuehrtBezeichnung && !p.berechtigt)) (Wertung.nicht (ausnahmeAbs4 p))
 
