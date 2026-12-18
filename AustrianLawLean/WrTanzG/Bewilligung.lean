@@ -1,5 +1,7 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
-# Wiener Tanzschulgesetz 1996: Zuverlässigkeit, Befugnis nach Anzeige, Fortführung (§§ 2, 4, 13, 29)
+# Wiener Tanzschulgesetz 1996: Zuverlässigkeit (§ 4 Abs 1 Z 1), Befugnis nach Anzeige, Fortführung (§§ 2, 4, 13, 29)
 
 Fassung: RIS, Landesrecht Wien, Gesetzesnummer 20000174, Fassung vom 14. Dezember 2026. Die zitierten
 Bestimmungen gelten in der Fassung LGBl. Nr. 40/2024 (§ 2 seit 5. März 2025, § 4 seit 5. März 2025,
@@ -33,47 +35,62 @@ Wortlaut gebildet.
 
 ## Befunde
 
-* **Ausschluss nur bei vollen Voraussetzungen (`zuverlaessigkeitAusgeschlossen`):** Eine Verurteilung
-  schließt die Zuverlässigkeit nur aus, wenn sie vorsätzlich, rechtskräftig und nicht getilgt ist und
-  die Strafe über drei Monate Freiheit oder über 180 Tagessätze liegt. Fahrlässige, getilgte oder
-  nicht rechtskräftige Verurteilungen schließen nach diesem Satz nicht aus.
-* **Die Grenzen liegen beidseitig (`drei_monate_kein_ausschluss`, `vier_monate_ausschluss`,
-  `_180_tagessaetze_kein_ausschluss`, `_181_tagessaetze_ausschluss`):** Genau drei Monate und genau
-  180 Tagessätze genügen noch, der jeweils nächste Wert schließt aus.
-* **Befugnis nach Anzeige (`tanzlehrbefugt`):** Ohne Untersagung binnen eines Monats ist die Befugnis
-  erteilt, wenn die Voraussetzungen vorliegen. Eine Untersagung am Ende des ersten Monats kommt noch
-  rechtzeitig, eine Untersagung im zweiten Monat nicht mehr.
+* **Ausschluss nach Z 1 nur bei vollen Voraussetzungen (`ausschlussNachZ1`):** Eine Verurteilung
+  schließt die Zuverlässigkeit nach Z 1 nur aus, wenn sie vorsätzlich, rechtskräftig und nicht getilgt
+  ist und die Strafe über drei Monate Freiheit oder über 180 Tagessätze liegt. Fahrlässige, getilgte oder
+  nicht rechtskräftige Verurteilungen schließen nach Z 1 nicht aus. `false` heißt nur ‚nicht nach Z 1
+  ausgeschlossen‘: Z 2 (Insolvenz), Abs 3 (juristische Personen) und Abs 4 (vergleichbare ausländische
+  Straftaten) können dennoch ausschließen und sind nicht modelliert.
+* **Die Grenzen liegen beidseitig (`drei_monate_kein_ausschluss`, `drei_monate_ein_tag_ausschluss`,
+  `vier_monate_ausschluss`, `_180_tagessaetze_kein_ausschluss`, `_181_tagessaetze_ausschluss`):** Genau
+  drei Monate und genau 180 Tagessätze genügen noch; schon drei Monate und ein Tag oder 181 Tagessätze
+  schließen aus (die Freiheitsstrafe geht in Monaten und Tagen ein, siehe Lesart unten).
+* **Befugnis nach Anzeige (`befugnisNachAbs1`):** Die Befugnis nach § 2 Abs 1 setzt voraus, dass die
+  Behörde nicht binnen einem Monat untersagt. Ob eine Untersagung binnen der Frist ergangen ist, ist eine
+  Eingabe (`Wertung`); die Berechnung des Fristendes ist nicht modelliert (siehe „Nicht modelliert“).
+  Fehlen die Voraussetzungen (§§ 3, 14), sagt § 2 Abs 1 nichts: das Ergebnis ist `offen`, nicht `nein`.
 * **Fortführung durch Kinder (`kindFortfuehrungAlter`, `kind_23_fortfuehrung`, `kind_24_keine_fortfuehrung`):**
   Das Alter ist die einzige Bedingung des § 13 Abs 1 Z 3, die hier modelliert ist. Das Modell zählt
   vollendete Jahre: Bei 23 vollendeten Jahren läuft das 24. Lebensjahr noch, die Fortführung gilt. Mit
   der Vollendung des 24. Lebensjahres (24 vollendete Jahre) endet sie.
 
 **Annahmen und Lesarten:**
-* *Lesart (Monat):* „binnen einem Monat“ ist als Kalendermonat ohne Tagesgenauigkeit gelesen. Die
-  Berechnung der Frist nach dem AVG ist nicht modelliert.
-* *Lesart (`none`):* `none` bei der Untersagung bedeutet: bis zum Ende des Monats ist keine Untersagung
-  ergangen. Ein Ergebnis vor Fristende ist nicht modelliert.
+* *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein
+  (`Strafe.freiheit monate tage`, die Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
+  heißt dann: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder
+  Jahren sind vorher in Monate und Tage umzurechnen.
+* *Fristen:* Die Frist „binnen einem Monat ab Einlangen der vollständigen Anzeige“ ist nicht von Hand
+  gerechnet. Das Modell nimmt als Eingabe, ob binnen der Frist untersagt wurde; das Fristende nach den
+  Bausteinen in `Grundlagen.Fristende` (Feiertage, Regel des Verfahrens) ist nicht modelliert.
 * *Tatsachen als Eingabe:* Vorsatz, Rechtskraft und Tilgung sind Eingaben, keine Voreinstellungen.
 
 ## Nicht modelliert
 
-* § 2 Abs 2 und 3 (Umfang der Befugnis, Verantwortlichkeit des Inhabers), §§ 3, 5 (persönliche
-  Voraussetzungen, Befähigung und Tanzlehrprüfung), § 4 Abs 1 Z 2 (Insolvenz) und Abs 3, §§ 6, 8, 10
-  (Anzeige, Geschäftsführer), § 12 (Erlöschen und Entziehung), § 13 Abs 1 Z 1, 2, 4, 5 und Abs 3,
-  §§ 14 bis 15a (Unterrichtsstätte), §§ 16 bis 26 (Anerkennung ausländischer Qualifikationen,
-  Dienstleistungsfreiheit), § 29 Abs 2 bis auf den Höchstbetrag von 2 100 Euro und Abs 3 (Strafen der
-  Geschäftsführung), § 30 (Datenschutz),
-  § 31 (Übergangsbestimmungen).
+Die folgenden Paragraphen und Absätze sind nicht modelliert. Ihr Text ist nicht gelesen, soweit er
+oben nicht zitiert ist; die Aufzählung nennt nur ihre Stellen, keine Inhalte:
+* § 2 Abs 1 im Übrigen (das Fristende der Untersagung binnen einem Monat) und Abs 2 und 3, §§ 3, 5,
+  § 4 Abs 1 Z 2 (Insolvenz), Abs 2 (Sanierungsplan), Abs 3 (juristische Personen) und Abs 4 („Die Gründe
+  für den Ausschluss der Zuverlässigkeit liegen auch bei Verwirklichung vergleichbarer gerichtlicher
+  Straftatbestände im Ausland vor.“, `LWI40017088`), §§ 6, 8, 10, 12, § 13 Abs 1 Z 1, 2, 4, 5 und
+  Abs 2 und 3 (Anzeige des Fortführungsrechts, auf das § 29 Abs 1 Z 1 verweist), §§ 14 bis 15a, §§ 16
+  bis 26, § 29 Abs 1 Z 1 bis 3 und Ersatzfreiheitsstrafe, Abs 2 bis auf den Höchstbetrag von 2 100 Euro
+  und Abs 3, §§ 30, 31.
+* § 3 und § 14 sind nicht modelliert; die Befugnis nach § 2 Abs 1 fragt deshalb nach beiden zusammen
+  als einer Eingabe (`voraussetzungen`, Tatsache).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 13, 29 Wiener Tanzschulgesetz 1996 | `ausschlussNachZ1`, `befugnisNachAbs1`, `unter_grenze_nie_ausschluss`
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
 namespace AustrianLawLean.WrTanzG.Bewilligung
 
-/-- Strafe aus einer Verurteilung nach § 4 Abs 1 Z 1: Freiheitsstrafe in Monaten oder Geldstrafe in
-    Tagessätzen. -/
+/-- Strafe aus einer Verurteilung nach § 4 Abs 1 Z 1: Freiheitsstrafe in ganzen Monaten und
+    überzähligen Tagen (unter einem Monat) oder Geldstrafe in Tagessätzen. -/
 inductive Strafe where
-  | freiheit (monate : Nat)
+  | freiheit (monate tage : Nat)
   | geld (tagessaetze : Nat)
   deriving DecidableEq, Repr
 
@@ -90,24 +107,31 @@ structure Verurteilung where
   strafe : Strafe
   deriving Repr
 
-/-- § 4 Abs 1 Z 1: Die Zuverlässigkeit ist ausgeschlossen, wenn die Verurteilung vorsätzlich,
-    rechtskräftig und nicht getilgt ist und die Strafe über drei Monate Freiheit oder über 180
-    Tagessätze Geld liegt. -/
-def zuverlaessigkeitAusgeschlossen (v : Verurteilung) : Bool :=
-  v.vorsaetzlich && v.rechtskraeftig && !v.getilgt &&
-    (match v.strafe with
-      | .freiheit monate => decide (3 < monate)
-      | .geld tagessaetze => decide (180 < tagessaetze))
+/-- § 4 Abs 1 Z 1, Teil „drei Monate übersteigenden Freiheitsstrafe oder … mehr als 180 Tagessätzen“:
+    Eine Freiheitsstrafe übersteigt drei Monate, wenn sie mehr als drei Monate beträgt oder genau drei
+    Monate und mindestens einen Tag. -/
+def strafeUebersteigt : Strafe → Bool
+  | .freiheit monate tage => decide (3 < monate ∨ (monate = 3 ∧ 0 < tage))
+  | .geld tagessaetze => decide (180 < tagessaetze)
 
-/-- § 2 Abs 1: Befugnis nach Anzeige. `voraussetzungen` fasst § 3 und § 14 zusammen (Tatsache).
-    `untersagung` ist die Zahl der Monate ab vollständiger Anzeige, nach der die Behörde untersagt;
-    `none` heißt: bis zum Ende des Monats keine Untersagung. Untersagung bis zum Ende des ersten
-    Monats (1) ist rechtzeitig, danach nicht mehr. -/
-def tanzlehrbefugt (voraussetzungen : Bool) (untersagung : Option Nat) : Bool :=
-  voraussetzungen &&
-    (match untersagung with
-      | none => true
-      | some monate => decide (1 < monate))
+/-- § 4 Abs 1 Z 1: Die Zuverlässigkeit ist nach Z 1 nicht gegeben, wenn die Verurteilung vorsätzlich,
+    rechtskräftig und nicht getilgt ist und die Strafe über drei Monate Freiheit oder über 180
+    Tagessätze Geld liegt. `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘, nicht „zuverlässig“
+    (Z 2, Abs 3 und Abs 4 sind nicht modelliert). -/
+def ausschlussNachZ1 (v : Verurteilung) : Bool :=
+  v.vorsaetzlich && v.rechtskraeftig && !v.getilgt && strafeUebersteigt v.strafe
+
+/-- § 2 Abs 1: Befugnis nach Anzeige. `voraussetzungen` fasst die persönlichen Voraussetzungen (§ 3)
+    und die Eignung der Unterrichtsstätte (§ 14) zusammen (Tatsache). `binnenMonatUntersagt` sagt, ob
+    die Behörde binnen einem Monat ab Einlangen der vollständigen Anzeige untersagt hat (`ja`: ja, `nein`:
+    nein, `offen`: noch nicht entschieden). Wurde binnen der Frist untersagt, entsteht die Befugnis
+    nach Abs 1 nicht (`nein`); sind die Voraussetzungen erfüllt und wurde nicht binnen der Frist
+    untersagt, ist sie gegeben (`ja`). Fehlen die Voraussetzungen, sagt Abs 1 nichts (`offen`). -/
+def befugnisNachAbs1 (voraussetzungen : Bool) (binnenMonatUntersagt : Wertung) : Wertung :=
+  match binnenMonatUntersagt with
+  | .ja => .nein
+  | .nein => if voraussetzungen then .ja else .offen
+  | .offen => .offen
 
 /-- § 13 Abs 1 Z 3: Kinder können bis zur Vollendung des 24. Lebensjahres fortführen (nur das Alter). -/
 def kindFortfuehrungAlter (alter : Nat) : Bool := decide (alter < 24)
@@ -118,62 +142,61 @@ def strafeMax (abs1 : Bool) : Nat := if abs1 then 350000 else 210000
 /-! ## Beispiele und Sätze -/
 
 /-- Ein vorsätzlicher, rechtskräftiger, nicht getilgter Fall mit der angegebenen Freiheitsstrafe. -/
-def freiheitsFall (monate : Nat) : Verurteilung :=
-  { vorsaetzlich := true, rechtskraeftig := true, getilgt := false, strafe := .freiheit monate }
+def freiheitsFall (monate tage : Nat) : Verurteilung :=
+  { vorsaetzlich := true, rechtskraeftig := true, getilgt := false, strafe := .freiheit monate tage }
 
 /-- Ein vorsätzlicher, rechtskräftiger, nicht getilgter Fall mit der angegebenen Geldstrafe. -/
 def geldFall (tagessaetze : Nat) : Verurteilung :=
   { vorsaetzlich := true, rechtskraeftig := true, getilgt := false, strafe := .geld tagessaetze }
 
-/-- Befund: Genau drei Monate Freiheitsstrafe schließen nicht aus, vier Monate schon. -/
-theorem drei_monate_kein_ausschluss : zuverlaessigkeitAusgeschlossen (freiheitsFall 3) = false := by
-  decide
+/-- Befund: Genau drei Monate Freiheitsstrafe schließen nicht aus, drei Monate und ein Tag schon. -/
+theorem drei_monate_kein_ausschluss : ausschlussNachZ1 (freiheitsFall 3 0) = false := by decide
 
-theorem vier_monate_ausschluss : zuverlaessigkeitAusgeschlossen (freiheitsFall 4) = true := by
-  decide
+theorem drei_monate_ein_tag_ausschluss : ausschlussNachZ1 (freiheitsFall 3 1) = true := by decide
+
+theorem vier_monate_ausschluss : ausschlussNachZ1 (freiheitsFall 4 0) = true := by decide
 
 /-- Befund: Genau 180 Tagessätze schließen nicht aus, 181 schon. -/
-theorem _180_tagessaetze_kein_ausschluss : zuverlaessigkeitAusgeschlossen (geldFall 180) = false := by
-  decide
+theorem _180_tagessaetze_kein_ausschluss : ausschlussNachZ1 (geldFall 180) = false := by decide
 
-theorem _181_tagessaetze_ausschluss : zuverlaessigkeitAusgeschlossen (geldFall 181) = true := by
-  decide
+theorem _181_tagessaetze_ausschluss : ausschlussNachZ1 (geldFall 181) = true := by decide
 
 /-- Befund: Eine fahrlässige Tat (Vorsatz fehlt) schließt nach § 4 Abs 1 Z 1 nicht aus, auch bei
     langer Strafe. Beispiel: zwölf Monate Freiheitsstrafe. -/
 theorem fahrlaessig_kein_ausschluss :
-    zuverlaessigkeitAusgeschlossen
-      { vorsaetzlich := false, rechtskraeftig := true, getilgt := false, strafe := .freiheit 12 } = false := by
+    ausschlussNachZ1
+      { vorsaetzlich := false, rechtskraeftig := true, getilgt := false, strafe := .freiheit 12 0 } = false := by
   decide
 
 /-- Befund: Eine getilgte Verurteilung schließt nicht aus. Beispiel: 200 Tagessätze, getilgt. -/
 theorem getilgt_kein_ausschluss :
-    zuverlaessigkeitAusgeschlossen
+    ausschlussNachZ1
       { vorsaetzlich := true, rechtskraeftig := true, getilgt := true, strafe := .geld 200 } = false := by
   decide
 
-/-- Befund: Nicht rechtskräftig schließt nicht aus (Beispiel). -/
-theorem nicht_rechtskraeftig_kein_ausschluss :
-    zuverlaessigkeitAusgeschlossen
-      { vorsaetzlich := true, rechtskraeftig := false, getilgt := false, strafe := .freiheit 12 } = false := by
-  decide
-
-/-- Befund (allgemein): Ist die Verurteilung nicht rechtskräftig, schließt sie nie aus. -/
+/-- Befund (allgemein): Ist die Verurteilung nicht rechtskräftig, schließt sie nach Z 1 nie aus. -/
 theorem nicht_rechtskraeftig_nie_ausschluss (v : Verurteilung) (h : v.rechtskraeftig = false) :
-    zuverlaessigkeitAusgeschlossen v = false := by
-  simp [zuverlaessigkeitAusgeschlossen, h]
+    ausschlussNachZ1 v = false := by
+  simp [ausschlussNachZ1, h]
 
-/-- Befund: Untersagung im ersten Monat kommt noch rechtzeitig, im zweiten Monat nicht mehr. -/
-theorem untersagung_erster_monat : tanzlehrbefugt true (some 1) = false := by decide
+/-- Befund (allgemein): Eine Strafe, die die Grenze nicht übersteigt, schließt nach Z 1 nie aus, bei
+    allen Tatsachen. -/
+theorem unter_grenze_nie_ausschluss (v : Verurteilung) (h : strafeUebersteigt v.strafe = false) :
+    ausschlussNachZ1 v = false := by
+  simp [ausschlussNachZ1, h]
 
-theorem untersagung_zweiter_monat : tanzlehrbefugt true (some 2) = true := by decide
+/-- Befund: Wurde binnen eines Monats untersagt, besteht die Befugnis nach Abs 1 nicht, auch bei erfüllten
+    Voraussetzungen. -/
+theorem untersagung_binnen_monat : befugnisNachAbs1 true .ja = .nein := by decide
 
-/-- Befund: Ohne Untersagung und mit erfüllten Voraussetzungen ist die Befugnis erteilt. -/
-theorem ohne_untersagung_befugt : tanzlehrbefugt true none = true := by decide
+/-- Befund: Ohne Untersagung binnen der Frist und mit erfüllten Voraussetzungen ist die Befugnis erteilt. -/
+theorem ohne_untersagung_befugt : befugnisNachAbs1 true .nein = .ja := by decide
 
-/-- Befund (allgemein): Ohne erfüllte Voraussetzungen ist niemand befugt, bei keiner Untersagungsfrist. -/
-theorem ohne_voraussetzungen_nie_befugt (u : Option Nat) : tanzlehrbefugt false u = false := by
-  cases u <;> rfl
+/-- Befund: Fehlen die Voraussetzungen, sagt § 2 Abs 1 nichts, auch wenn nicht untersagt wurde. -/
+theorem ohne_voraussetzungen_offen : befugnisNachAbs1 false .nein = .offen := by decide
+
+/-- Befund: Ist die Untersagung binnen der Frist noch nicht entschieden, bleibt das Ergebnis offen. -/
+theorem untersagung_offen : befugnisNachAbs1 true .offen = .offen := by decide
 
 /-- Befund: Bei 23 vollendeten Jahren gilt die Fortführung noch, bei 24 nicht mehr. -/
 theorem kind_23_fortfuehrung : kindFortfuehrungAlter 23 = true := by decide

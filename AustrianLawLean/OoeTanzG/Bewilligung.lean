@@ -1,5 +1,7 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
-# Oö. Tanzschulgesetz 2010: Vertrauenswürdigkeit, fachliche Eignung, Untersagung, Nachfolge (§§ 3, 4, 7, 10)
+# Oö. Tanzschulgesetz 2010: Vertrauenswürdigkeit, fachliche Eignung, Berechtigung (§§ 3, 4, 7; § 10 nur zitiert)
 
 Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 20000606, Fassung vom 14. Dezember 2026
 (LGBl. Nr. 30/2010 in der Fassung LGBl. Nr. 59/2024). Die zitierten Bestimmungen stammen aus dieser
@@ -33,102 +35,127 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 
 ## Befunde
 
-* **Berechtigung mit Vorbehalt (`berechtigt`):** Eine vollständige Anzeige berechtigt zum Unterricht.
-  Die Landesregierung untersagt nach § 7 Abs 2 nur, wenn sie nach Überprüfung die Nichterfüllung
-  feststellt; bloße Zweifel genügen nicht. Das Gesetz setzt für die Untersagung keine Frist, anders als
-  das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat). Das Modell hat keine Zeitachse: dass keine Frist
-  gilt, ist der Wortlaut, und `untersagung_wirkt_spaet` zeigt nur den Einzelfall.
-* **Vertrauenswürdigkeit nur über die beschränkte Auskunft (`ausgeschlossen`):** Gewinnsucht- oder
-  Sittlichkeitsdelikte schließen aus, solange die Verurteilung in der beschränkten Auskunft steht.
-  Dieselbe Tat ohne Gewinnsucht und ohne Sittlichkeitsbezug schließt nach § 4 Abs 1 Satz 1 nicht aus
-  (`andere_tat_kein_ausschluss`). Steht die Verurteilung nicht mehr in der beschränkten Auskunft, schließt
-  auch die Gewinnsuchtstat nicht aus (`nicht_in_auskunft_kein_ausschluss`); Tilgung und Auskunft sind
-  nicht dasselbe (§ 6 Tilgungsgesetz 1972 ist nicht modelliert).
-* **Zwei Monate für die Anzeige nach dem Tod (`nachfolge_zweimonatsfrist`):** Die Grenze liegt beidseitig:
-  zwei Monate genügen, drei Monate nicht mehr.
-* **Dreijährige Verwendung (`verwendung_drei_jahre`):** Mit drei Jahren ist der Nachweis nach § 3 Abs 1
-  erbracht, mit zwei nicht. Die Nachsicht nach § 3 Abs 2 ist nicht modelliert.
+* **Berechtigung nach vollständiger Anzeige (`berechtigtNachAbs1`):** Eine vollständige Anzeige berechtigt
+  (§ 7 Abs 1). Eine Untersagung nach § 7 Abs 2 setzt voraus, dass die Landesregierung nach Überprüfung
+  die Nichterfüllung feststellt; bloße Zweifel genügen dafür nicht. Daneben kennt § 4 Abs 1 Satz 2 einen
+  eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). Das Gesetz
+  setzt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
+  Das Modell hat keine Zeitachse: Dass keine Frist gilt, ist der Wortlaut, und `untersagung_wirkt_spaet`
+  zeigt nur den Einzelfall.
+* **Ausschluss nach § 4 Abs 1 Satz 1 nur über die beschränkte Auskunft (`ausschlussNachSatz1`):**
+  Gewinnsucht- oder Sittlichkeitsdelikte schließen aus, solange die Verurteilung in der beschränkten
+  Auskunft steht. Ob die Tat „aus Gewinnsucht“ begangen wurde oder „die Sittlichkeit verletzt“, sind
+  unbestimmte Rechtsbegriffe und Eingaben der Art `Wertung`; offen bleibt das Ergebnis, solange keines
+  der beiden Merkmale feststeht (`gewinnsucht_offen`). Dieselbe Tat ohne beide Merkmale schließt nach
+  Satz 1 nicht aus (`andere_tat_kein_ausschluss`). Steht die Verurteilung nicht mehr in der beschränkten
+  Auskunft, schließt auch die Gewinnsuchtstat nicht aus (`nicht_in_auskunft_kein_ausschluss`); Tilgung
+  und Auskunft sind nicht dasselbe (§ 6 Tilgungsgesetz 1972 ist nicht modelliert). Satz 2 ist nicht
+  modelliert; ein Ergebnis `nein` heißt deshalb nur ‚nicht nach Satz 1 ausgeschlossen‘.
+* **Dreijährige Verwendung (`verwendungAusreichend`, `verwendung_drei_jahre`):** Mit drei Jahren ist nur
+  der Teil „mindestens dreijährige berufsmäßige Verwendung“ des Nachweises nach § 3 Abs 1 Satz 1 erfüllt,
+  mit zwei nicht. Der übrige Nachweis (Kenntnisse im Gesellschafts- und Volkstanz, Prüfung nach den
+  Sätzen 2 und 3) ist nicht modelliert, ebenso die Nachsicht nach § 3 Abs 2.
 
 **Annahmen und Lesarten:**
-* *Lesart (Monate):* „innerhalb von zwei Monaten“ ist als Kalendermonate ohne Tagesgenauigkeit
-  gelesen; die Fristberechnung nach dem AVG ist nicht modelliert.
-* *Tatsachen als Eingabe:* Gewinnsucht, Sittlichkeitsbezug und Eintrag in der beschränkten Auskunft
-  sind Eingaben. Die Prüfung der Auskunft nach § 4 Abs 2 (Datenverarbeitung) ist nicht modelliert.
+* *Tatsachen und Wertungen als Eingabe:* Der Eintrag in der beschränkten Auskunft ist eine Tatsache;
+  Gewinnsucht und Sittlichkeitsverletzung sind Wertungen mit Voreinstellung `.offen`. Die Prüfung der
+  Auskunft nach § 4 Abs 2 (Datenverarbeitung) ist nicht modelliert.
+* *Fristen:* § 10 Abs 1 nennt eine Anzeige „innerhalb von zwei Monaten“, ohne zu sagen, wann die Frist
+  beginnt (nach dem Tod?) und was bei Verspätung folgt. Das ist nicht modelliert und nicht von Hand
+  gerechnet.
 
 ## Nicht modelliert
 
 * § 1 Abs 3 (Formen des Unterrichts), § 2 Z 1 bis 3 (Dokumente bei der Anzeige, Bescheinigungen aus dem
-  Ausland), § 3 Abs 2 (Nachsicht), § 4 Abs 1 Satz 2 (Missbrauch des Betriebs zum verbotenen Spiel usw.),
+  Ausland), § 3 Abs 2 (Nachsicht), § 4 Abs 1 Satz 2 („Ebenso ist die Erteilung von Unterricht zu untersagen, wenn gegen die bzw. den
+  Anzeigenden Tatsachen vorliegen, welche die Annahme rechtfertigen, dass der Betrieb zur Förderung des
+  verbotenen Spiels, der Hehlerei, der Unsittlichkeit oder der Trunksucht missbraucht werden würde.“,
+  `LOO40025129`), § 3 Abs 1 Sätze 2 und 3 (Kenntnisse, Prüfung),
   § 5 (Anerkennung nach dem Oö. BAG), § 6 (Räumlichkeiten, Verordnung), § 7 Abs 3 (Anhörung der
-  Gemeinde), § 8 (juristische Personen, Vereine), § 9 (Leitung, Stellvertretung), § 10 Abs 2 (Mehrere
-  Berechtigte), § 11 (Vorschriften, Verordnung), § 12 (Überwachung), § 13 (Strafen, Höhe in Euro: 220
-  Euro nach Abs 2), § 14 (Übergangsbestimmungen).
+  Gemeinde), § 8 (juristische Personen, Vereine), § 9 (Leitung, Stellvertretung), § 10 Abs 1 (die Anzeige innerhalb von zwei Monaten und die übrigen Voraussetzungen, auch die
+  Stellvertretung nach § 9 Abs 2) und Abs 2 (Mehrere Berechtigte), § 11 (Vorschriften, Verordnung), § 12 (Überwachung), § 13 (Strafen) und § 14
+  (Übergangsbestimmungen). Die Überschriften und Inhalte dieser Paragraphen sind nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `berechtigtNachAbs1`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss`
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 namespace AustrianLawLean.OoeTanzG.Bewilligung
 
 /-- Berechtigung nach § 7 Abs 1 und 2: Eine vollständige Anzeige berechtigt, bis die Landesregierung
     die Erteilung mit Bescheid untersagt. Die Untersagung kennt keine Frist. `untersagt` ist eine
-    Tatsache (ein Bescheid liegt vor), keine Voreinstellung. -/
-def berechtigt (vollstaendig untersagt : Bool) : Bool := vollstaendig && !untersagt
+    Tatsache (ein Bescheid liegt vor), keine Voreinstellung. Ohne vollständige Anzeige sagt Abs 1
+    nichts (`offen`). -/
+def berechtigtNachAbs1 (vollstaendig untersagt : Bool) : Wertung :=
+  if untersagt then .nein else if vollstaendig then .ja else .offen
 
-/-- Tatsachen einer Vorstrafe für § 4 Abs 1. -/
+/-- Tatsachen und Wertungen einer Vorstrafe für § 4 Abs 1 Satz 1. Beide Merkmale sind unbestimmte
+    Rechtsbegriffe. -/
 structure Tat where
-  /-- Die Tat wurde aus Gewinnsucht begangen. -/
-  gewinnsucht : Bool
-  /-- Die Tat verletzt die Sittlichkeit. -/
-  sittlichkeit : Bool
+  /-- „aus Gewinnsucht begangen“ (Wertung). -/
+  gewinnsucht : Wertung := .offen
+  /-- „die Sittlichkeit verletzt“ (Wertung). -/
+  sittlichkeit : Wertung := .offen
   deriving Repr
 
 /-- § 4 Abs 1 Satz 1: Ausgeschlossen ist, wer wegen einer Tat aus Gewinnsucht oder mit Verletzung der
-    Sittlichkeit vorbestraft ist, solange die Verurteilung in der beschränkten Auskunft steht. -/
-def ausgeschlossen (t : Tat) (inBeschraenkterAuskunft : Bool) : Bool :=
-  (t.gewinnsucht || t.sittlichkeit) && inBeschraenkterAuskunft
+    Sittlichkeit vorbestraft ist, solange die Verurteilung in der beschränkten Auskunft steht. Steht
+    sie dort nicht (mehr), ist niemand nach Satz 1 ausgeschlossen. `nein` heißt nur ‚nicht nach Satz 1
+    ausgeschlossen‘ (Satz 2 ist nicht modelliert). -/
+def ausschlussNachSatz1 (t : Tat) (inBeschraenkterAuskunft : Bool) : Wertung :=
+  Wertung.und (Wertung.oder t.gewinnsucht t.sittlichkeit) (Wertung.ofBool inBeschraenkterAuskunft)
 
-/-- § 10 Abs 1: Anzeige nach dem Tod innerhalb von zwei Monaten (Lesart: Kalendermonate). -/
-def nachfolgeAnzeigeRechtzeitig (monate : Nat) : Bool := decide (monate ≤ 2)
-
-/-- § 3 Abs 1: mindestens drei Jahre berufsmäßige Verwendung an einer Tanzschule. -/
+/-- § 3 Abs 1 Satz 1, Teil „mindestens dreijährige berufsmäßige Verwendung“: mindestens drei Jahre
+    (nur dieser Teil des Nachweises). -/
 def verwendungAusreichend (jahre : Nat) : Bool := decide (3 ≤ jahre)
 
 /-! ## Beispiele und Sätze -/
 
-/-- Befund: Eine vollständige Anzeige berechtigt, solange keine Untersagung ergangen ist. -/
-theorem vollstaendig_ohne_untersagung : berechtigt true false = true := by decide
+/-- Befund: Eine vollständige Anzeige ohne Untersagung berechtigt. -/
+theorem vollstaendig_ohne_untersagung : berechtigtNachAbs1 true false = .ja := by decide
 
 /-- Befund: Ist untersagt, ist nicht berechtigt (Einzelfall; das Modell hat keine Zeitachse). -/
-theorem untersagung_wirkt_spaet : berechtigt true true = false := by decide
+theorem untersagung_wirkt_spaet : berechtigtNachAbs1 true true = .nein := by decide
 
-/-- Befund (allgemein): Ohne vollständige Anzeige ist niemand berechtigt, unabhängig von einer Untersagung. -/
-theorem unvollstaendig_nie_berechtigt (u : Bool) : berechtigt false u = false := by
-  cases u <;> rfl
+/-- Befund: Ohne vollständige Anzeige und ohne Untersagung sagt § 7 Abs 1 nichts. -/
+theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false false = .offen := by decide
+
+/-- Befund (allgemein): Ist untersagt, besteht keine Berechtigung, ob die Anzeige vollständig war oder nicht. -/
+theorem untersagt_nie_berechtigt (v : Bool) : berechtigtNachAbs1 v true = .nein := by
+  cases v <;> rfl
 
 /-- Befund: Gewinnsuchtdelikt, solange es in der beschränkten Auskunft steht, schließt aus. -/
 theorem gewinnsucht_ausschluss :
-    ausgeschlossen { gewinnsucht := true, sittlichkeit := false } true = true := by decide
+    ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .nein } true = .ja := by decide
 
 /-- Befund: Sittlichkeitsdelikt, solange es in der beschränkten Auskunft steht, schließt aus. -/
 theorem sittlichkeit_ausschluss :
-    ausgeschlossen { gewinnsucht := false, sittlichkeit := true } true = true := by decide
+    ausschlussNachSatz1 { gewinnsucht := .nein, sittlichkeit := .ja } true = .ja := by decide
 
-/-- Befund: Eine andere Tat (weder Gewinnsucht noch Sittlichkeit) schließt nicht aus, auch wenn sie
-    in der Auskunft steht. -/
+/-- Befund: Eine andere Tat (weder Gewinnsucht noch Sittlichkeit) schließt nach Satz 1 nicht aus, auch
+    wenn sie in der Auskunft steht. -/
 theorem andere_tat_kein_ausschluss :
-    ausgeschlossen { gewinnsucht := false, sittlichkeit := false } true = false := by decide
+    ausschlussNachSatz1 { gewinnsucht := .nein, sittlichkeit := .nein } true = .nein := by decide
+
+/-- Befund: Ist die Gewinnsucht nicht entschieden und kein anderes Merkmal gegeben, ist das Ergebnis offen. -/
+theorem gewinnsucht_offen :
+    ausschlussNachSatz1 { gewinnsucht := .offen, sittlichkeit := .nein } true = .offen := by decide
 
 /-- Befund: Steht die Verurteilung nicht mehr in der beschränkten Auskunft, schließt auch die
     Gewinnsuchtstat nicht aus. -/
 theorem nicht_in_auskunft_kein_ausschluss :
-    ausgeschlossen { gewinnsucht := true, sittlichkeit := true } false = false := by decide
+    ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .ja } false = .nein := by decide
 
-/-- Befund: Zwei Monate genügen für die Anzeige nach dem Tod, drei Monate nicht mehr. -/
-theorem nachfolge_zweimonatsfrist : nachfolgeAnzeigeRechtzeitig 2 = true := by decide
+/-- Befund (allgemein): Steht die Verurteilung nicht in der beschränkten Auskunft, ist niemand nach
+    Satz 1 ausgeschlossen, auch bei offenen Wertungen. -/
+theorem nicht_in_auskunft_nie_ausschluss (t : Tat) : ausschlussNachSatz1 t false = .nein := by
+  unfold ausschlussNachSatz1
+  cases t.gewinnsucht <;> cases t.sittlichkeit <;> rfl
 
-theorem nachfolge_drei_monate_zu_spaet : nachfolgeAnzeigeRechtzeitig 3 = false := by decide
-
-/-- Befund: Drei Jahre Verwendung genügen, zwei nicht. -/
+/-- Befund: Drei Jahre Verwendung genügen für diesen Teil des Nachweises, zwei nicht. -/
 theorem verwendung_drei_jahre : verwendungAusreichend 3 = true := by decide
 
 theorem verwendung_zwei_jahre : verwendungAusreichend 2 = false := by decide
