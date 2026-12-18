@@ -33,7 +33,7 @@ theorem nachbar_gefahr_offen : leistung ⟨.offen, false, false, false, false⟩
 open TRDG.Einsatz in
 /-- **Frage:** Meine Mutter wird nach einer Operation von der Klinik zur Dialyse gebracht. Der Arzt hat den Transport verordnet,
     sie braucht keine Intensivbetreuung und es ist kein Notfall. Ist das ein qualifizierter Krankentransport?
-    **Antwort:** Ja, nach § 2 Abs 2 TRDG: ärztlich notwendig, kein Notfallpatient, nicht fachärztlich begleitete
+    **Antwort:** Ja, nach § 2 Abs 2 TRDG: ärztlich notwendig, kein Notfallpatient, keine fachärztlich begleitete
     Intensivpatientin. **Annahme:** Die ärztliche Beurteilung liegt vor, und der Transport erfolgt mit einem Rettungsfahrzeug
     unter Begleitung durch Sanitäter (zur Fahrt mit dem Taxi siehe die nächste Frage). -/
 theorem mutter_dialyse : leistung ⟨.nein, true, false, true, true⟩ = .qualifizierterKrankentransport := by
@@ -70,10 +70,11 @@ theorem gemeinde_start_juli :
 open TRDG.Strafen in
 /-- **Frage:** Ich habe aus Mutwillen den öffentlichen Rettungsdienst alarmiert, obwohl niemand Hilfe brauchte. Bin ich strafbar?
     **Antwort:** Ja, eine Verwaltungsübertretung nach § 17 Abs 1 lit a TRDG; die Geldstrafe ist bis 5 000 Euro (500 000 Cent)
-    möglich. **Annahme:** Die Alarmierung des öffentlichen Rettungsdienstes ist erfolgt und die Mutwilligkeit festgestellt
+    möglich. **Annahme:** Die Alarmierung des öffentlichen Rettungsdienstes ist erfolgt und die Mutwilligkeit festgestellt;
+    Verschulden und die Voraussetzungen des VStG sind nicht geprüft
     (Wertung `ja`); wäre sie offen und kein Versuch bejaht, bliebe das Ergebnis offen. -/
 theorem mutwilliger_notruf :
-    (⟨litA .ja, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung ∧ strafeZulaessig 500000 = true := by
+    (⟨litA .ja, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung ∧ strafeImRahmen 500000 = true := by
   decide
 
 end AustrianLawLean.Fragen.Rettungsdienst

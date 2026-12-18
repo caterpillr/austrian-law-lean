@@ -25,7 +25,7 @@ dazu keine Regel.
 
 ## Rechtsprechung
 
-Keine. Abfragen am 14. Dezember 2026 (`ris.py judikatur`) mit den Suchbegriffen Suchbegriffe Tiroler Rettungsdienstgesetz und
+Keine. Abfragen am 14. Dezember 2026 (`ris.py judikatur`) mit den Suchbegriffen Tiroler Rettungsdienstgesetz und
 Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Befunde
@@ -53,6 +53,11 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Nicht modelliert
 
+* Die Voraussetzungen vor dem Merkmal: dass eine Alarmierung des öffentlichen Rettungsdienstes überhaupt veranlasst wurde
+  (lit a), dass der Gegenstand eine „Einrichtung des öffentlichen Rettungsdienstes“ ist (lit b) und ob eine ähnliche
+  Bezeichnung „verwechslungsfähig“ ist (lit c, Rechtsfrage; `litC` kennt nur das Führen der Bezeichnung als Tatfrage, bei
+  `false` steht lit c verneint): Die Wertung des Merkmals (`litA`, `litB`, `litC`) setzt sie voraus.
+* Verschulden und Rechtfertigung (VStG) und die Bindung der Strafe an die Übertretung (`strafeImRahmen` prüft nur die Höhe).
 * Die Verfahrensregeln (Bezirksverwaltungsbehörde, Verwaltungsstrafverfahren, VStG) und die Frage, wer das Verfahren führt.
 * Die Verwendung der Geldstrafe und ihre Zweckbindung an das Rettungswesen (§ 17 Abs 4): nicht modelliert.
 * § 18 Abs 3 (`LTI40027201`): Die von den Gemeinden nach dem Tiroler Rettungsgesetz beauftragten Rettungsorganisationen „gelten
@@ -150,11 +155,13 @@ theorem ergebnis_monoton_vollendet (s : Wertung) :
 /-- § 17 Abs 1: Geldstrafe bis zu 5 000,– Euro, in Cent: 500 000. -/
 def hoechststrafeCent : Nat := 500000
 
-/-- Eine Geldstrafe in Cent ist zulässig, wenn sie den Strafrahmen nicht übersteigt (die Untergrenze regelt das Gesetz nicht). -/
-def strafeZulaessig (cent : Nat) : Bool := decide (cent ≤ hoechststrafeCent)
+/-- Eine Geldstrafe in Cent liegt im Strafrahmen von Abs 1, wenn sie ihn nicht übersteigt (die Untergrenze regelt das Gesetz
+    nicht). Das sagt nichts darüber, ob eine Übertretung vorliegt (`Tat.ergebnis`) oder ob das VStG die Strafe erlaubt; beides
+    hängt am Ergebnis nicht an. -/
+def strafeImRahmen (cent : Nat) : Bool := decide (cent ≤ hoechststrafeCent)
 
-/-- Strafrahmen, beidseitig an der Grenze: 5 000,00 Euro zulässig, einen Cent darüber nicht. -/
-theorem strafe_grenze : strafeZulaessig 500000 = true ∧ strafeZulaessig 500001 = false := by
+/-- Ausgewiesen (Entfaltung der Definition): Strafrahmen, beidseitig an der Grenze: 5 000,00 Euro zulässig, einen Cent darüber nicht. -/
+theorem strafe_grenze : strafeImRahmen 500000 = true ∧ strafeImRahmen 500001 = false := by
   decide
 
 /-- Beispiel (lit a, mutwillig bejaht): Die Alarmierung ist mutwillig veranlasst; Übertretung. -/
@@ -178,6 +185,9 @@ example : litC false .offen = .nein := by decide
 
 /-- Beispiel (lit c, bejaht): Die Bezeichnung wird ohne Berechtigung geführt. -/
 example : (⟨litC true .nein, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
+
+/-- Beispiel (Versuch offen): Nichts vollendet, ob ein Versuch vorliegt, ist offen: das Ergebnis ist offen. -/
+example : (⟨.nein, .offen⟩ : Tat).ergebnis = .offen := by decide
 
 /-- Beispiel (offen): Ob die Alarmierung mutwillig war, ist nicht entschieden; das Ergebnis ist offen. -/
 example : (⟨litA .offen, .nein⟩ : Tat).ergebnis = .offen := by decide

@@ -41,7 +41,7 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
   Feld gleich); die Monotonie gilt für die abgeschnittene Cent-Form (schwach: durch das Abschneiden kann ein Schritt gleich
   bleiben).
 * **Die Aufnahme am 1. Jänner ergibt den vollen Jahresbetrag nach Abs 1** (`aufnahme_am_jahresanfang_voll`; ausgewiesen, folgt
-  aus der Definition), und jede spätere Aufnahme zahlt höchstens diesen Betrag (`aliquot_unter_voll`): Die Aliquotierung
+  aus der Definition), und jede spätere Aufnahme zahlt höchstens diesen Betrag (`aliquot_hoechstens_voll`): Die Aliquotierung
   nach § 18 Abs 2 greift nur bei einem späteren Aufnahmetag, und zwar nach der Lesart (aliquot) unten.
 
 ## Lesarten und Anwendungen
@@ -51,10 +51,10 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
   Lesart, die ganze Summe durch die Tage zu teilen (`beitragAndereLesartCent`), ergäbe für 2 000 Hauptwohnsitze 21,91 Euro
   statt 8 000 Euro (`lesarten_unterscheiden_sich`, ein Zahlenbeispiel, kein Allsatz); ob der Gesetzgeber das so gewollt hat,
   sagt der Wortlaut nicht ausdrücklich. Die Materialien
-  (ErläutRV, Landtag Tirol 318/2009) sind nicht geprüft; die Lesart ist offen und wird in der Übergabe benannt.
+  (ErläutRV, Landtag Tirol 318/2009) sind nicht geprüft; die Lesart ist offen und steht hier als Lesart (Zahlenvergleich `lesarten_unterscheiden_sich`).
 * **Lesart (Rechnung):** Das Gesetz sagt nicht, ob und wie gerundet wird. Das Modell rechnet mit ganzen Cent und schneidet ab
   (`beitragGanzCent`); das ist eine Darstellung, kein Gesetzesbefehl.
-* **Lesart (aliquot):** Der aliquote Teil ist die Zahl der Tage von der Aufnahme bis zum Jahresende im Verhältnis zur
+* **Lesart (aliquot):** Der Aufnahmetag zählt mit (184 Tage ab dem 1. Juli, nicht 183), und der Teil wird nach Tagen, nicht nach Monaten gerechnet (6/12 wären 50 %, 184/365 sind 50,4 %). Der aliquote Teil ist die Zahl der Tage von der Aufnahme bis zum Jahresende im Verhältnis zur
   Tageszahl des Jahres (`aliquotTage`). Das Gesetz nennt die Berechnung nicht; die Lesart folgt dem üblichen Verständnis
   eines Tagesanteils.
 * **Anwendung:** Die Beispiele rechnen einen erfundenen Fall mit erfundenen Zahlen; sie sagen nichts über eine echte
@@ -62,6 +62,9 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Nicht modelliert
 
+* § 18 Abs 1 (Fortbestand der Pflicht der Gemeinden nach dem Tiroler Rettungsgesetz bis zum Aufnahmezeitpunkt) und Abs 3
+  (beauftragte Rettungsorganisationen gelten als Rettungseinrichtungen): nicht modelliert; `aufnahmeTag ≤ 1` (auch 0) gilt als
+  Vollbetrag, eine Aufnahme in einem früheren Jahr hat keine eigene Eingabe.
 * § 10 TRDG (Kostentragung bei Rettungseinsätzen, mutwillige Veranlassung): nicht Teil dieses Moduls.
 * § 11 Abs 2 (zweiter, „weiters“ zu entrichtender Beitrag der Gemeinden und die Verteilung des Gesamtbeitrags auf die
   Gemeinden nach der Finanzkraft nach § 21 Abs 5 des Tiroler Mindestsicherungsgesetzes): Die Finanzkraft wird hier nicht
@@ -75,7 +78,7 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11 Abs 1, § 18 Abs 2 TRDG (Gemeindebeitrag nach Abs 1 ohne Abs 2 und 4, Aufnahme im Jahreslauf) | `lesarten_unterscheiden_sich`, `beitrag_monoton_hauptwohnsitze`, `aliquot_unter_voll`
+-- Modultabelle: § 11 Abs 1, § 18 Abs 2 TRDG (Gemeindebeitrag nach Abs 1 ohne Abs 2 und 4, Aufnahme im Jahreslauf) | `lesarten_unterscheiden_sich`, `beitrag_monoton_hauptwohnsitze`, `aliquot_hoechstens_voll`
 
 namespace AustrianLawLean.TRDG.Kosten
 
@@ -144,7 +147,7 @@ theorem beitrag_monoton_naechtigungen (a b : Gemeinde) (htage : a.tage = b.tage)
   exact Nat.add_le_add_left hn _
 
 /-- § 18 Abs 2: Der aliquote Betrag bleibt nie über dem Vollbetrag. -/
-theorem aliquot_unter_voll (g : Gemeinde) (t : Nat) :
+theorem aliquot_hoechstens_voll (g : Gemeinde) (t : Nat) :
     g.beitragAufnahmeTag t ≤ g.beitragGanzCent := by
   have hpos := g.tage_pos
   unfold Gemeinde.beitragAufnahmeTag Gemeinde.beitragGanzCent

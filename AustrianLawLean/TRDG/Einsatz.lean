@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine. Abfragen am 14. Dezember 2026 (`ris.py judikatur`) mit den Suchbegriffen Suchbegriffe Tiroler Rettungsdienstgesetz und
+Keine. Abfragen am 14. Dezember 2026 (`ris.py judikatur`) mit den Suchbegriffen Tiroler Rettungsdienstgesetz und
 Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Befunde
@@ -68,6 +68,8 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
   Wasserrettung): Definitionen ohne eigene Rechtsfolge im Modell.
 * Die Verträge nach § 3 und § 4 (Vergabe, Mindestinhalte, Frist von der Alarmierung bis zum Ausrücken): vertragliche Regeln,
   keine Eigenschaft einer einzelnen Person.
+* Bei offener Gefahr steht manchmal schon fest, dass der Einsatz unter Abs 1 oder Abs 2 fällt (wenn `krankentransportMoeglich`); das
+  Ergebnis `offen` trägt diesen Grund nicht, und eine Sicht darauf sowie ein Exaktheitssatz (`WertungSchnittstelle.Exakt`) fehlen.
 * Der Gefahrenbegriff selbst (Lebensgefahr, schwere Schäden): im Modell eine Wertung als Eingabe; die ärztliche Beurteilung
   ist eine Tatfrage, ebenfalls Eingabe.
 
@@ -188,6 +190,9 @@ example : leistung ⟨.nein, true, false, false, true⟩ = .keinLeistungsbegriff
 /-- Beispiel (kein Leistungsbegriff): ärztlich notwendiger Transport eines fachärztlich begleiteten Intensivpatienten ohne
     Notfall. -/
 example : leistung ⟨.nein, true, true, true, true⟩ = .keinLeistungsbegriff := by decide
+
+/-- Beispiel (ohne ärztliche Beurteilung): Begleitung und Rettungsfahrzeug, aber keine ärztliche Beurteilung der Notwendigkeit. -/
+example : leistung ⟨.nein, false, false, true, true⟩ = .keinLeistungsbegriff := by decide
 
 /-- Beispiel (kein Leistungsbegriff): kein Notfall und keine ärztliche Beurteilung. -/
 example : leistung ⟨.nein, false, false, false, false⟩ = .keinLeistungsbegriff := by decide
