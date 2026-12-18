@@ -344,6 +344,7 @@ import AustrianLawLean.AlVG.KontrollmeldungAuszahlung
 import AustrianLawLean.AlVG.KrankenfuersorgePflegekarenz
 import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 import AustrianLawLean.AlVG.Leistungshoehe
+import AustrianLawLean.AlVG.LeistungshoeheAllaussagen
 import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.AlVG.NotstandshilfeEinkommen
 import AustrianLawLean.AlVG.Pensionsleistungen
@@ -1261,6 +1262,7 @@ import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.Lebensmittel
 import AustrianLawLean.Fragen.Lehrerdienstrecht
 import AustrianLawLean.Fragen.Leiharbeit
+import AustrianLawLean.Fragen.LeistungshoeheAllaussagen
 import AustrianLawLean.Fragen.Lenkberechtigung
 import AustrianLawLean.Fragen.Lohnsteuer
 import AustrianLawLean.Fragen.Maut
