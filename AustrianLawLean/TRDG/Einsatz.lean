@@ -41,7 +41,7 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
   Notfallpatienten sind“).
 * **Die Intensiv-Ausnahme betrifft nur den Krankentransport** (`intensiv_ausnahme`; ausgewiesen): Ein fachärztlich begleiteter
   Intensivpatient ohne Notfall fällt nicht unter § 2 Abs 2; das Modell kennt nur § 2 Abs 1 und 2 und sagt daher
-  `keinLeistungsbegriff` im Sinn dieser beiden Absätze, nicht „unter keine Bestimmung des Gesetzes“. Ein Notfallpatient
+  `keinLeistungsbegriff` im Sinn dieser beiden Absätze, nicht ‚unter keine Bestimmung des Gesetzes‘. Ein Notfallpatient
   bleibt Notfallrettung (`notfall_vorrang`).
 * **Der Krankentransport verlangt Begleitung und Rettungsmittel** (`krankentransport_braucht_begleitung`,
   `krankentransport_braucht_rettungsmittel`; ausgewiesen): Ein ärztlich notwendiger Transport mit Taxi oder Fahrtendienst
