@@ -16,7 +16,7 @@ Rechtsfolgen auslösenden Delikte innerhalb von zwei Jahren begangen wurden. Wur
 
 * **Randtag.** Ob ein Delikt am Tag, an dem sich das erste Delikt zum zweiten Mal jährt, noch „innerhalb von zwei Jahren“ liegt, sagt der Text nicht. Lesart `bisJahrestag`: ja (Ende des Zeitraums ist der Jahrestag
   einschließlich); Lesart `vorJahrestag`: nein (der Zeitraum endet mit dem Vortag des Jahrestags). `binnenW` ist `ja`, wenn beide Lesarten bejahen, `nein`, wenn beide verneinen, sonst `offen`; das ist genau am Jahrestag der Fall
-  (`binnenW_offen_gdw`). Rechtsprechung dazu nicht abgefragt (im Modul `FSG.Vormerksystem` steht keine; hier keine neue Abfrage).
+  (`binnenW_offen_gdw`). Rechtsprechung dazu: siehe „Rechtsprechung“ (Abfrage vom 18. Dezember 2026, kein Rechtssatz zur Rechnung).
 * **Beginn des Zeitraums** ist das erste Delikt. Das übernimmt dieses Modul von `FSG.Vormerksystem` (`dritteImFenster`); § 30a Abs 4 sagt es nicht ausdrücklich. Eine Lesart, die den Zeitraum von einem anderen Delikt zählt, ist nicht modelliert.
 * **Zählweise.** Der Jahrestag wird mit `Datum.plusJahre` gebildet (Klemmregel: der 29. Februar wird im Nicht-Schaltjahr zum 28. Februar). Ob die Klemmregel des § 902 Abs 2 ABGB hier gilt (Rückwärts- und Verjährungsfristen werden nicht still
   verschoben), ist eine Lesart. Ein Zeitraum, der auf ein Wochenende oder einen Feiertag fällt, wird **nicht** verschoben (kein Verfahrensfristende, sondern der Zeitraum, in dem Delikte liegen müssen).
@@ -35,7 +35,7 @@ Die Befunde stehen unter „Was bewiesen ist“ (Vertiefung, keine neue Norm).
 
 ## Rechtsprechung
 
-Hier nicht abgefragt; die Sätze rechnen den Wortlaut des § 30a Abs 4 nach (`FSG.Vormerksystem` nennt keine Rechtsprechung).
+Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a“, Rechtssätze und Entscheidungstexte, 18 Treffer (9 Entscheidungen). Gelesen sind die Normzeilen und die Rechtssätze von Ro 2017/11/0010, Ro 2015/11/0012, 2009/11/0087, 2012/11/0014 und 2013/11/0101; sie betreffen § 109 Abs 1 lit g KFG, den Sicherheitsabstand (§ 30a Abs 2 Z 5), den gezogenen Anhänger (Abs 2 Z 12), den Mandatsbescheid und § 30b Abs 2. Kein gelesener Rechtssatz nennt § 30a Abs 4 oder äußert sich zur Rechnung von „innerhalb von zwei Jahren“ (Jahrestag, Beginn, Tatzeitpunkt). Nicht gelesen sind die Entscheidungstexte und die Beschlüsse Ra 2018/02/0001, Ra 2015/11/0069 und Ra 2015/11/0055. Die Sätze rechnen deshalb den Wortlaut des § 30a Abs 4 nach (`FSG.Vormerksystem` nennt keine Rechtsprechung).
 
 ## Nicht modelliert
 
