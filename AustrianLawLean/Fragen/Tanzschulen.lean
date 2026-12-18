@@ -32,14 +32,15 @@ open StmkTanzG.Bewilligung in
     Nichterfüllung „binnen vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid zu untersagen“;
     was eine spätere Untersagung bewirkt, sagt der Text nicht. Das Modell entscheidet es nicht
     (`spaete_untersagung_offen`); § 5 („darf nicht erteilt werden“) gilt unabhängig davon. -/
-theorem frage_stmk_untersagung_nach_fuenf_monaten : berechtigtNachAbs1 true .offen = .offen := by decide
+theorem frage_stmk_untersagung_nach_fuenf_monaten : berechtigtNachAbs1 true .nachFrist = .offen := by decide
 
 open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich habe in Oberösterreich vollständig angezeigt. Ein Jahr später untersagt mir die
     Landesregierung den Unterricht mit Bescheid, nachdem sie überprüft und die Nichterfüllung festgestellt
     hat. Ist das zulässig? Angenommen ist, dass die Überprüfung die Nichterfüllung ergeben hat.
-    **Antwort:** Ja, das Gesetz setzt für die Untersagung keine Frist (§ 7 Abs 2 Oö. Tanzschulgesetz 2010).
-    Bloße Zweifel hätten dafür nicht gereicht. Ohne Bescheid bleibt die Berechtigung bestehen. -/
+    **Antwort:** Im Modell ja: Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
+    Untersagung keine Frist; mit Bescheid besteht keine Berechtigung mehr, ohne Bescheid bleibt sie
+    bestehen. Bloße Zweifel hätten dafür nicht gereicht. -/
 theorem frage_ooe_untersagung_spaet :
     berechtigtNachAbs1 true true = .nein ∧ berechtigtNachAbs1 true false = .ja := by
   decide
@@ -69,7 +70,7 @@ open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich wurde wegen Betrugs verurteilt, der Eintrag steht noch in der beschränkten Auskunft.
     Darf ich in Oberösterreich Tanzunterricht anbieten?
     **Antwort:** Offen, solange nicht feststeht, ob der Betrug „aus Gewinnsucht begangen“ wurde (§ 4 Abs 1
-    Oö. Tanzschulgesetz 2010); das ist eine Wertung. Gilt die Tat als aus Gewinnsucht begangen, ist man
+    Oö. Tanzschulgesetz 2010); das ist eine Wertung. Angenommen ist, dass die Sittlichkeit nicht verletzt ist. Gilt die Tat als aus Gewinnsucht begangen, ist man
     ausgeschlossen, solange die Verurteilung in der beschränkten Auskunft steht; ist der Eintrag dort nicht
     mehr zu sehen, schließt Satz 1 nicht mehr aus. -/
 theorem frage_ooe_betrug_ausschluss :

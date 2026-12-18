@@ -206,4 +206,12 @@ theorem kind_24_keine_fortfuehrung : kindFortfuehrungAlter 24 = false := by deci
 /-- Befund: Der Höchstbetrag nach § 29 Abs 1 liegt über dem nach Abs 2. -/
 theorem abs1_hoeher_als_abs2 : strafeMax true > strafeMax false := by decide
 
+/-- Befund: Die Höchstbeträge sind 3 500 Euro (Abs 1) und 2 100 Euro (Abs 2), in Cent. -/
+theorem strafe_betraege : strafeMax true = 350000 ∧ strafeMax false = 210000 := by decide
+
+/-- Befund: Sind die Voraussetzungen erfüllt und wurde nicht binnen der Frist untersagt, ist die Befugnis
+    gegeben, bei fehlenden Voraussetzungen nicht. -/
+theorem voraussetzungen_entscheiden :
+    befugnisNachAbs1 true .nein = .ja ∧ befugnisNachAbs1 false .nein = .offen := by decide
+
 end AustrianLawLean.WrTanzG.Bewilligung
