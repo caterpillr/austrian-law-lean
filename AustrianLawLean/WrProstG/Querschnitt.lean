@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Wiener Prostitutionsgesetz 2011 (Querschnitt: Alter, Meldung, Fristen, Straßenprostitution, Strafrahmen)
 
@@ -27,14 +29,16 @@ bescheidmäßig untersagt.“
 § 17 Abs 4 WPG 2011 (Auszug): „[…] begeht eine Verwaltungsübertretung und ist mit einer Geldstrafe bis
 800 Euro, bei Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu sechs Tagen, im Wiederholungsfall mit
 einer Geldstrafe bis 1.600 Euro […], zu bestrafen.“ Die Tatbestände: a) entgegen den Beschränkungen des
-§ 4 Abs. 1; b) ohne dass eine Meldung gemäß § 5 Abs. 1, 3 oder 7 vorliegt; c) an verbotenen Orten (§ 6 Abs 1 lit a oder c).
+§ 4 Abs. 1; b) ohne dass eine Meldung gemäß § 5 Abs. 1, 3 oder 7 vorliegt; c) in Gebäuden, in denen die Ausübung nach § 6 Abs. 1 lit. a) oder c) verboten ist.
+
+§ 17 Abs 6b WPG 2011: „Wer es als Verpflichtete oder Verpflichteter unterlässt, die Anzeigen gemäß § 5 Abs. 3 oder 7 zu erstatten, begeht eine Verwaltungsübertretung und ist mit einer Geldstrafe bis 500 Euro, bei Uneinbringlichkeit mit Ersatzfreiheitsstrafe bis zu sechs Tagen, zu bestrafen.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
 * VwGH Ra 2024/03/0002, 25. Juni 2025, ECLI:AT:VWGH:2025:RA2024030002.L08 (zu § 14 Abs 1 WPG 2011):
-  Die Schließung setzt „der bloße Verdacht einer bestimmten Verwaltungsübertretung“ voraus. Der Satz
+  Die Schließung setzt »der bloße Verdacht einer bestimmten Verwaltungsübertretung« voraus. Der Satz
   geht über den Wortlaut („begründeter Verdacht“) hinaus und ist deshalb eine Auslegung, kein
   Gesetzessatz. Das Modell bildet ihn nicht ab (siehe `## Nicht modelliert`).
 * Abgefragt: `ris.py judikatur` mit den Suchworten „Prostitution“ (VfGH, VwGH, LVwG) und
@@ -47,14 +51,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   liegt bei 18 vollendeten Lebensjahren (`ausuebungVerboten_grenze`); der Tag der Vollendung ist nicht
   modelliert.
 * **Eine Woche für die Änderungsanzeige der Ausübenden, zwei Wochen für Betreiber:** § 5 Abs 3 verlangt
-  eine Woche, § 7 Abs 2 lit e und f zwei Wochen. Das Modell prüft beide Fristen am Tag 7 und Tag 14
-  (`frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`).
+  eine Woche, § 7 Abs 2 lit e und f zwei Wochen. Das Modell rechnet jede Frist ab dem Tag des Ereignisses über
+  `Grundlagen.Fristende` und gibt eine `Wertung`: Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, ist offen,
+  ob es sich auf den nächsten Werktag verschiebt (`frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`).
 * **Der Wiederholungszuschlag ist nicht einheitlich:** Die Höchststrafe wird bei „Minderjährigkeit“ und
   bei „ohne Meldung“ verdoppelt (800 auf 1.600), beim Betrieb ohne rechtskräftige Kenntnisnahme aber
   nur von 7.000 auf 10.000 (`betrieb_nicht_verdoppelt`).
-* **Straßenprostitution ist zulässig, solange kein Verbot des § 9 Abs 2 greift** (Wohngebiet, Friedhof, Haltestelle,
-  Beschränkung nach § 10). Eine Erlaubniszone nach § 9 Abs 3 hebt die Verbote auf; das Modell nimmt sie als
-  Tatsache (`erlaubniszone`) und prüft ihre Voraussetzungen nicht.
+* **Straßenprostitution: ein Verbot des § 9 Abs 2 greift oder nicht** (Wohngebiet, Friedhof, Haltestelle, Beschränkung
+  nach § 10). Eine Verordnung nach § 9 Abs 3 nimmt nur einzelne dieser Verbote aus; das Modell führt die Ausnahme je
+  Verbot (`ausnahme_nur_fuer_genanntes_verbot`) und nimmt sie als Tatsache, ohne die Verordnung zu prüfen. Fehlt ein Verbot,
+  folgt daraus nicht, dass die Straßenprostitution erlaubt ist (§ 17 Abs 5 lit a nennt „außerhalb eines nach diesem Gesetz erlaubten Bereiches“).
+* **Dieselbe Unterlassung der Anzeige hat zwei Strafsätze:** Ausübung ohne Meldung (§ 17 Abs 4 lit b) bis 800 Euro, Unterlassen der
+  Anzeige als Verpflichtete oder Verpflichteter (Abs 6b) bis 500 Euro (`anzeige_zwei_tatbestaende`).
+* **Änderung des Lokals (§ 7 Abs 3a Satz 1):** Ob schon vor dem Ablauf der vier Wochen begonnen werden darf, lässt der Satz
+  offen; das Modell gibt dort `offen` (`aenderung_grenze`).
 
 ## Nicht modelliert
 
@@ -68,15 +78,22 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * Der Verzicht auf Strafe bei Anbahnung im Fahrzeug (§ 17 Abs 9a) und der Strafverzicht für 14- bis 17-Jährige
   nach § 17 Abs 8 (Beratungsgespräch; bei Nichtteilnahme Geldstrafe bis 200 Euro). `Delikt.minderjaehrig` gibt
   die Höchststrafe ohne diesen Strafverzicht an.
-* § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c) und Abs 4a (Werbung nach § 10 Abs 2).
+* § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2), Abs 6 lit b
+  und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die
+  Strafrahmen des Moduls gelten nur, wenn das nicht der Fall ist.
+* § 7 Abs 3a Satz 2 bis 4 (Bestätigung der Ziviltechnikerin oder des Ziviltechnikers, Kenntnisnahme).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.WrProstG
 
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
 /-- § 4 Abs 1 lit a WPG 2011 mit § 21 Abs 2 ABGB: minderjährig ist, wer das 18. Lebensjahr noch nicht
-vollendet hat. Eingabe ist die Zahl der vollendeten Lebensjahre (Tatsache). -/
+vollendet hat. Eingabe ist die Zahl der vollendeten Lebensjahre (der Geburtstag ist die kleinste Einheit,
+die der Text unterscheidet). -/
 def minderjaehrig (vollendeteJahre : Nat) : Bool := decide (vollendeteJahre < 18)
 
 /-- § 4 Abs 1 WPG 2011: die Ausübung ist verboten bei Minderjährigkeit (lit a), pflegschaftsbehördlichen
@@ -93,43 +110,88 @@ theorem ausuebungVerboten_grenze :
 /-- Nicht-Leerheit: Pflegschaftsbedenken allein genügen, auch bei volljährigen Personen. -/
 example : ausuebungVerboten 30 true false = true := by decide
 
-/-- § 5 Abs 3 WPG 2011: Änderungen binnen einer Woche anzeigen. Lesart: eine Woche sind sieben Tage nach
-dem Tag der Änderung, der siebte Tag ist der letzte; eine Verschiebung auf den nächsten Werktag ist nicht
-modelliert. -/
-def aenderungAnzeigeRechtzeitig (tageNachAenderung : Nat) : Bool := decide (tageNachAenderung ≤ 7)
+/-! ## Fristen
 
+Jede Frist dieses Moduls endet über `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen
+Ende `ja`, nach dem auf den nächsten Werktag verschobenen Ende `nein`, dazwischen `offen`. Offen ist, ob § 33 Abs 2 AVG
+(Verfahrensfrist) auf die Frist anzuwenden ist, denn das Wiener Gesetz regelt die Verschiebung nicht; der Rahmen der
+Verschiebung ist damit keine feste Annahme (`AGENTS.md`, Fristen: Rahmen, Beginn, Richtung). Der Tag des Ereignisses
+zählt nicht mit (§ 32 Abs 1 AVG; Lesart). -/
+
+/-- § 5 Abs 3 WPG 2011: Änderungen der Daten „binnen einer Woche“ anzeigen. Eingaben: der Tag der Änderung und der Tag
+der Anzeige. Das rechnerische Ende ist der siebte Tag nach der Änderung. -/
+def aenderungAnzeigeRechtzeitig (aenderung anzeige : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage aenderung 7) anzeige
+
+/-- § 7 Abs 2 lit c und d WPG 2011: „binnen einer Woche“ (Zustelladresse, Ausscheiden einer betrieblichen
+Geschäftsführerin oder eines betrieblichen Geschäftsführers). -/
+def betreiberAnzeigeWoche (ereignis anzeige : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 7) anzeige
+
+/-- § 7 Abs 2 lit e und f WPG 2011: „binnen zwei Wochen“ (14 Tage). -/
+def betreiberAnzeigeZweiWochen (ereignis anzeige : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 14) anzeige
+
+/-- Grenzen der Wochenfrist (§ 5 Abs 3): Änderung am Mittwoch, 3. 3. 2027; der siebte Tag ist Mittwoch, 10. 3. 2027
+(`ja`), am Donnerstag, 11. 3. `nein`. Fällt der siebte Tag auf einen Samstag (Änderung am 6. 3. 2027, Ende 13. 3.), ist
+die Anzeige am Samstag `ja`, am Montag, 15. 3. `offen` (Verschiebung unter § 33 Abs 2 AVG) und am Dienstag, 16. 3. `nein`. -/
 theorem frist_eine_woche_grenze :
-    aenderungAnzeigeRechtzeitig 7 = true ∧ aenderungAnzeigeRechtzeitig 8 = false := by decide
+    aenderungAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    aenderungAnzeigeRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 11⟩ = .nein ∧
+    aenderungAnzeigeRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 13⟩ = .ja ∧
+    aenderungAnzeigeRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 15⟩ = .offen ∧
+    aenderungAnzeigeRechtzeitig ⟨2027, 3, 6⟩ ⟨2027, 3, 16⟩ = .nein := by decide +kernel
 
-/-- § 7 Abs 2 lit c und d WPG 2011: binnen einer Woche. -/
-def betreiberAnzeigeWoche (tage : Nat) : Bool := decide (tage ≤ 7)
+/-- Nicht-Leerheit: auch die Wochenfrist der Betreiber (§ 7 Abs 2 lit c, d) wird am siebten Tag noch eingehalten. -/
+example : betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 10⟩ = .ja := by decide +kernel
 
-/-- Nicht-Leerheit: auch die Wochenfrist der Betreiber (§ 7 Abs 2 lit c, d) wird rechtzeitig eingehalten. -/
-example : betreiberAnzeigeWoche 7 = true := by decide
-
-/-- § 7 Abs 2 lit e und f WPG 2011: binnen zwei Wochen (14 Tage). -/
-def betreiberAnzeigeZweiWochen (tage : Nat) : Bool := decide (tage ≤ 14)
-
+/-- Grenzen der Zweiwochenfrist (§ 7 Abs 2 lit e, f): Ereignis am Mittwoch, 3. 3. 2027; der 14. Tag ist Mittwoch,
+17. 3. (`ja`), Donnerstag, 18. 3. `nein`. Dieselbe Anzeige ist nach der Wochenfrist des § 7 Abs 2 lit c, d am 17. 3. schon
+`nein`: die beiden Fristen sind verschieden. -/
 theorem frist_zwei_wochen_grenze :
-    betreiberAnzeigeZweiWochen 14 = true ∧ betreiberAnzeigeZweiWochen 15 = false ∧
-    betreiberAnzeigeWoche 14 = false := by decide
+    betreiberAnzeigeZweiWochen ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .ja ∧
+    betreiberAnzeigeZweiWochen ⟨2027, 3, 3⟩ ⟨2027, 3, 18⟩ = .nein ∧
+    betreiberAnzeigeWoche ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .nein := by decide +kernel
 
-/-- § 7 Abs 3a Satz 1 WPG 2011 (Lesart): Die angezeigte Änderung darf vorgenommen werden, wenn die Behörde
-sie nicht binnen vier Wochen (28 Tage) ab Einlangen bescheidmäßig untersagt hat. Der Wortlaut lässt offen,
-ob vor Ablauf der vier Wochen begonnen werden darf; das Modell verlangt den Ablauf der Frist. -/
-def aenderungDarfBegonnen (tageSeitEinlangen : Nat) (untersagt : Bool) : Bool :=
-  !untersagt && decide (28 ≤ tageSeitEinlangen)
+/-- § 7 Abs 3a Satz 1 WPG 2011: „Die Betreiberin oder der Betreiber kann die gemäß Abs. 2 lit. g) angezeigte
+Änderung vornehmen, sofern die Behörde diese nicht binnen einer Frist von vier Wochen ab Einlangen bescheidmäßig
+untersagt.“ Eingaben: der Tag des Einlangens, der Tag der Untersagung (`none`: keine) und der heutige Tag.
+* Eine Untersagung innerhalb der vier Wochen: `nein`; eine Untersagung nach dem Ende der Frist wirkt nicht (die
+  Voraussetzung „nicht binnen“ ist dann erfüllt); liegt sie im Verschiebungsfenster, `offen`.
+* Nach dem Ablauf der Frist ohne Untersagung: `ja`.
+* **Lesart offen:** Ob die Änderung schon vor dem Ablauf der vier Wochen begonnen werden darf, sagt der Satz nicht. Das
+  Modell entscheidet das nicht: ohne Untersagung vor dem Ablauf ist das Ergebnis `offen`, nie `nein`. -/
+def aenderungDarfBegonnen (einlangen heute : Datum) (untersagtAm : Option Datum) : Wertung :=
+  let ende := Datum.plusTage einlangen 28
+  let untersagtInFrist : Wertung :=
+    match untersagtAm with
+    | some u => Fristende.rechtzeitigMitOderOhneVerschiebung ende u
+    | none => .nein
+  let abgelaufen := Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende heute)
+  match untersagtInFrist with
+  | .ja => .nein
+  | .offen => .offen
+  | .nein => if abgelaufen = .ja then .ja else .offen
 
+/-- Grenzen von § 7 Abs 3a Satz 1: Einlangen am Montag, 8. 3. 2027, die vier Wochen enden Montag, 5. 4. Am 5. 4. ohne
+Untersagung ist die Änderung `offen` (die Frist läuft noch), am 6. 4. `ja`; eine Untersagung am 5. 4. gilt als „binnen“
+(`nein`), am 6. 4. nicht mehr (`ja`, geprüft am 13. 4.). Endet die Frist am Ostermontag (Einlangen am 1. 3. 2027, rechnerisches
+Ende 29. 3.), ist am 30. 3. nur `offen`: die Verschiebung nach § 33 Abs 2 AVG ist offen. -/
 theorem aenderung_grenze :
-    aenderungDarfBegonnen 28 false = true ∧ aenderungDarfBegonnen 27 false = false ∧
-    aenderungDarfBegonnen 28 true = false := by decide
+    aenderungDarfBegonnen ⟨2027, 3, 8⟩ ⟨2027, 4, 5⟩ none = .offen ∧
+    aenderungDarfBegonnen ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ none = .ja ∧
+    aenderungDarfBegonnen ⟨2027, 3, 8⟩ ⟨2027, 4, 6⟩ (some ⟨2027, 4, 5⟩) = .nein ∧
+    aenderungDarfBegonnen ⟨2027, 3, 8⟩ ⟨2027, 4, 13⟩ (some ⟨2027, 4, 6⟩) = .ja ∧
+    aenderungDarfBegonnen ⟨2027, 3, 1⟩ ⟨2027, 3, 30⟩ none = .offen := by decide +kernel
 
 /-- Art der Verwaltungsübertretung nach § 17 WPG 2011, mit der Höchststrafe in Euro (je nach
 Wiederholung). Eine Auswahl der Tatbestände; die übrigen Absätze des § 17 stehen unter `## Nicht modelliert`. -/
 inductive Delikt where
-  /-- § 17 Abs 4 lit a: Ausübung trotz Verbot des § 4 Abs 1 (hier: Minderjährigkeit). -/
-  | minderjaehrig
-  /-- § 17 Abs 4 lit b: ohne Meldung nach § 5 Abs 1, 3 oder 7. -/
+  /-- § 17 Abs 4 lit a: Ausübung oder Anbahnung entgegen den Beschränkungen des § 4 Abs 1 (Minderjährigkeit,
+      pflegschaftsbehördliche Bedenken, fehlende gesundheitspolizeiliche Voraussetzungen). -/
+  | ausuebungTrotzVerbot
+  /-- § 17 Abs 4 lit b: Ausübung oder Anbahnung, ohne dass eine Meldung nach § 5 Abs 1, 3 oder 7 vorliegt (Täter ist die
+      ausübende Person). -/
   | ohneMeldung
   /-- § 17 Abs 5 lit a: außerhalb eines erlaubten Bereichs. Das Gesetz nennt keine Wiederholungsstufe. -/
   | ausserhalbErlaubt
@@ -137,14 +199,19 @@ inductive Delikt where
   | freierKontakt
   /-- § 17 Abs 2 lit a: Betrieb ohne rechtskräftige Kenntnisnahme nach § 7 Abs 3. -/
   | betriebOhneKenntnis
-  /-- § 17 Abs 6 lit a: Anzeige nach § 7 Abs 2 lit a bis f nicht fristgerecht. -/
+  /-- § 17 Abs 6 lit a: Anzeige nach § 7 Abs 2 lit a bis f nicht fristgerecht (Verpflichtete des Betriebs). -/
   | anzeigeUnterlassen
+  /-- § 17 Abs 6b: Verpflichtete oder Verpflichteter unterlässt die Anzeigen nach § 5 Abs 3 oder 7. Keine
+      Wiederholungsstufe. Das ist ein eigener Tatbestand neben Abs 4 lit b (dort die Ausübung ohne Meldung, bis 800 Euro). -/
+  | anzeigeMeldungUnterlassen
   deriving DecidableEq, Repr
 
-/-- Höchststrafe in Euro. `wiederholt` ist die Tatsache, ob eine frühere Strafe rechtskräftig ist. -/
+/-- Höchststrafe in Euro. `wiederholt` ist die Tatsache, ob eine frühere Strafe rechtskräftig ist. Wo das Gesetz keine
+Wiederholungsstufe nennt (Abs 3, Abs 5 lit a, Abs 6b), gilt der Grundsatz auch im Wiederholungsfall: das ist die Stufe
+des Gesetzes, nicht eine Annahme über die Wiederholung. -/
 def Delikt.hoechststrafe : Delikt → (wiederholt : Bool) → Nat
-  | .minderjaehrig, false => 800
-  | .minderjaehrig, true => 1600
+  | .ausuebungTrotzVerbot, false => 800
+  | .ausuebungTrotzVerbot, true => 1600
   | .ohneMeldung, false => 800
   | .ohneMeldung, true => 1600
   | .ausserhalbErlaubt, _ => 500
@@ -153,6 +220,7 @@ def Delikt.hoechststrafe : Delikt → (wiederholt : Bool) → Nat
   | .betriebOhneKenntnis, true => 10000
   | .anzeigeUnterlassen, false => 3500
   | .anzeigeUnterlassen, true => 7000
+  | .anzeigeMeldungUnterlassen, _ => 500
 
 /-- Die Wiederholung senkt nie die Höchststrafe. -/
 theorem wiederholung_nie_niedriger (d : Delikt) :
@@ -167,27 +235,48 @@ theorem betrieb_nicht_verdoppelt :
     Delikt.betriebOhneKenntnis.hoechststrafe true ≠ 2 * Delikt.betriebOhneKenntnis.hoechststrafe false ∧
     Delikt.ohneMeldung.hoechststrafe true = 2 * Delikt.ohneMeldung.hoechststrafe false := by decide
 
-/-- Ort für Straßenprostitution (§ 9 WPG 2011). Alle Felder sind Tatsachen. -/
+/-- Dieselbe Unterlassung der Anzeige nach § 5 Abs 3 hat zwei Tatbestände mit verschiedenen Höchststrafen: Die
+Ausübung ohne Meldung (Abs 4 lit b) bis 800 Euro, das Unterlassen der Anzeige als Verpflichtete oder Verpflichteter
+(Abs 6b) bis 500 Euro. Das Gesetz sagt nicht, welcher Tatbestand bei derselben Person vorgeht (Lesart offen, nicht
+modelliert). -/
+theorem anzeige_zwei_tatbestaende :
+    Delikt.ohneMeldung.hoechststrafe false = 800 ∧ Delikt.anzeigeMeldungUnterlassen.hoechststrafe false = 500 := by
+  decide
+
+/-- Straßenprostitution: Ort nach § 9 WPG 2011. Alle Felder sind Tatsachen. -/
 structure Ort where
-  /-- § 2 Abs 8: Wohngebiet. -/
+  /-- § 2 Abs 8: Wohngebiet (§ 9 Abs 2 lit a). -/
   wohngebiet : Bool
   /-- § 9 Abs 2 lit b: Friedhof oder Haltestellenbereich. -/
   friedhofOderHaltestelle : Bool
-  /-- § 9 Abs 2 lit c in Verbindung mit § 10: Beschränkung durch Bescheid. -/
+  /-- § 9 Abs 2 lit c in Verbindung mit § 10: Beschränkung. -/
   beschraenkung : Bool
-  /-- § 9 Abs 3: Ort liegt in einer Erlaubniszone nach Verordnung. -/
-  erlaubniszone : Bool
+  /-- § 9 Abs 3: Eine Verordnung nimmt den Ort vom Verbot der lit a (Wohngebiete) aus. -/
+  ausnahmeWohngebiet : Bool
+  /-- § 9 Abs 3: Eine Verordnung nimmt den Ort vom Verbot der lit b aus. -/
+  ausnahmeFriedhofHaltestelle : Bool
+  /-- § 9 Abs 3: Eine Verordnung nimmt den Ort vom Verbot der lit c aus. -/
+  ausnahmeBeschraenkung : Bool
 
-/-- § 9 Abs 1 bis 3 WPG 2011: Straßenprostitution ist zulässig, wenn kein Verbot des Abs 2 greift oder
-eine Erlaubniszone nach Abs 3 den Ort erfasst. Die Verordnung selbst wird nicht geprüft. -/
-def Ort.strassenZulaessig (o : Ort) : Bool :=
-  !(o.wohngebiet || o.friedhofOderHaltestelle || o.beschraenkung) || o.erlaubniszone
+/-- § 9 Abs 2 und 3 WPG 2011: ein Verbot des Abs 2 greift am Ort, soweit keine Verordnung nach Abs 3 gerade dieses Verbot
+ausnimmt. Das sagt nur, ob ein Verbot des § 9 Abs 2 greift; ob die Straßenprostitution dort sonst erlaubt ist (etwa
+§ 17 Abs 5 lit a „außerhalb eines nach diesem Gesetz erlaubten Bereiches“), wird nicht gefolgert (Schweigen ist nicht „zulässig“).
+`true` heißt: verboten. -/
+def Ort.verbotNachAbs2 (o : Ort) : Bool :=
+  (o.wohngebiet && !o.ausnahmeWohngebiet) || (o.friedhofOderHaltestelle && !o.ausnahmeFriedhofHaltestelle) ||
+    (o.beschraenkung && !o.ausnahmeBeschraenkung)
 
-/-- Nicht-Leerheit: in einem Wohngebiet unzulässig, in einer Erlaubniszone zulässig. -/
-example : (Ort.mk true false false false).strassenZulaessig = false := by decide
-example : (Ort.mk true false false true).strassenZulaessig = true := by decide
+/-- Nicht-Leerheit: im Wohngebiet greift das Verbot; eine Ausnahme nur für Wohngebiete hebt es auf. -/
+example : (Ort.mk true false false false false false).verbotNachAbs2 = true := by decide
+example : (Ort.mk true false false true false false).verbotNachAbs2 = false := by decide
 
-/-- Nicht-Leerheit: außerhalb von Wohngebiet, Friedhof und Beschränkung zulässig. -/
-example : (Ort.mk false false false false).strassenZulaessig = true := by decide
+/-- Eine Verordnung nach Abs 3, die nur das Wohngebiet ausnimmt, lässt das Verbot für Friedhof und Haltestelle bestehen
+(„Ausnahmen von den Verboten“, nicht von allen). -/
+theorem ausnahme_nur_fuer_genanntes_verbot :
+    (Ort.mk true true false true false false).verbotNachAbs2 = true ∧
+    (Ort.mk true true false true true false).verbotNachAbs2 = false := by decide
+
+/-- Ohne Verbotsgrund greift § 9 Abs 2 nicht (der Ort ist damit nicht schon „erlaubt“). -/
+example : (Ort.mk false false false false false false).verbotNachAbs2 = false := by decide
 
 end AustrianLawLean.WrProstG

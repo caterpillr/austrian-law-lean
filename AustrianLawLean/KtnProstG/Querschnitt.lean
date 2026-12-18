@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
+
 /-!
 # Kärntner Prostitutionsgesetz – K-PRG (Querschnitt: Bordellbewilligung, Abstand, Fristen, Strafrahmen)
 
@@ -26,7 +29,7 @@ Gemeinde als Bauland-Wohngebiet oder Bauland-Dorfgebiet ausgewiesen ist.“
 § 8 Abs 2 lit d Z 1 K-PRG: die Namen der Personen, die die Prostitution ausüben, „einen Tag vor Ausübung der
 Prostitution“ dem Bürgermeister und der Behörde (§ 16) schriftlich bekannt zu geben.
 
-§ 9 K-PRG: „Eine Bordellbewilligung erlischt, wenn der Betrieb des Bordells nicht innerhalb eines Jahres nach
+§ 9 Satz 1 K-PRG: „Eine Bordellbewilligung erlischt, wenn der Betrieb des Bordells nicht innerhalb eines Jahres nach
 dem Eintritt ihrer Rechtskraft aufgenommen oder für mehr als sechs Monate unterbrochen wird.“
 
 § 10 Abs 2 Satz 1 K-PRG: „hierüber ist jedoch binnen zwei Wochen ein schriftlicher Bescheid zu erlassen,
@@ -49,15 +52,18 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Das Kärntner Gesetz kennt eine Bewilligung statt einer Anzeige:** Ein Bordell darf nur mit Bewilligung
   betrieben werden (§ 4 Abs 1). Ein Standort, bei dem eine der genannten Einrichtungen höchstens 300 Meter
-  entfernt ist, scheidet aus (§ 7 lit b; Lesart des Wortes „Umkreis“). Im Modell ist das ein fester Grenzwert: bei 300 m ist der Standort
-  noch im Umkreis, bei 301 m nicht mehr (`abstand_grenze`).
-* **Die Genehmigung gilt nach sechs Monaten als erteilt (§ 5 Abs 4)**, die Frist ist länger als die drei Monate
-  der Steiermark und gilt für die Bordellbewilligung selbst (`fiktion_grenze`).
+  entfernt ist, scheidet aus (§ 7 lit b; Lesart des Wortes „Umkreis“, `abstand_grenze`: bei 300 m noch im Umkreis, bei 301 m nicht mehr). Ist der
+  Abstand nicht angegeben, ist das Ergebnis `offen`, nie „ausreichend“ (`abstand_unbekannt`).
+* **Die Genehmigung gilt nach sechs Monaten als erteilt (§ 5 Abs 4 Satz 1)**; die Frist ist länger als die drei Monate der Steiermark und
+  gilt für die Bordellbewilligung selbst. Satz 2 erklärt §§ 9 und 10 K-DLG für sinngemäß anwendbar; der Text dieser Vorschriften ist im
+  Modell nicht gelesen, ihre Voraussetzungen kommen als Wertung `kdlgVoraussetzungen` (offen) in die Rechnung. Eine Fiktion ohne
+  diese Wertung gibt es nicht: ohne sie ist das Ergebnis höchstens `offen` (`fiktion_grenze`, `fiktion_kdlg_offen`).
 * **Die Strafen für den Betrieb ohne Bewilligung (§ 16 Abs 1 lit a) sind die höchsten des Gesetzes:** bis
   5.400 Euro, bei Wiederholung bis 7.200 Euro, mit Untergrenzen; alle anderen Verstöße nach lit b sind nur
   nach oben begrenzt (`mindeststrafe_nur_ohne_bewilligung`).
-* **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1;
-  Lesart)**, die Frist ist anders gebaut als die Wiener Wochenfrist (`meldung_ein_tag_grenze`).
+* **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1)**: eine zurückgerechnete
+  Frist; wo das rechnerische Ende auf einen freien Tag fällt, ist offen, ob es auf den vorangehenden Werktag rückt (`Grundlagen.Fristende`,
+  `meldung_ein_tag_grenze`). Die Frist ist anders gebaut als die Wiener Wochenfrist.
 
 ## Nicht modelliert
 
@@ -70,12 +76,16 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Personen), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 2 (Befristung und Auflagen), § 7 lit a und c bis g
   (Gemeindeverbot, Wohnwagen, Nachbarschaft, Gebäudenutzung, Hygiene), § 11 (Änderungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 10 Abs 1 (Schließung)
   außer der Zuordnung im Dateikopf.
+* § 9 Satz 2 (vorherige Anzeige der Unterbrechung und der beabsichtigten Wiederaufnahme).
 * § 16 Abs 1 lit b Z 1 bis 5 im Einzelnen sowie § 16 Abs 2 (Versuch) und Abs 3 (Auskunftsverweigerung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.KtnProstG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Lesart zu § 3 Abs 1 lit a K-PRG („nicht eigenberechtigt“): vollendete Lebensjahre als Eingabe; eigenberechtigt
 ist, wer achtzehn Jahre vollendet hat (§ 21 Abs 2 ABGB). Sachwalterschaft wird nicht geprüft. -/
@@ -85,75 +95,121 @@ def eigenberechtigt (vollendeteJahre : Nat) : Bool := decide (18 ≤ vollendeteJ
 theorem eigenberechtigt_grenze : eigenberechtigt 17 = false ∧ eigenberechtigt 18 = true := by decide
 
 /-- § 7 lit b K-PRG: im Umkreis von 300 m keine der genannten Einrichtungen. Eingabe ist die Entfernung zur
-nächsten Einrichtung in Metern; die Einrichtung liegt im Umkreis, wenn sie höchstens 300 m entfernt ist
-(Lesart des Wortes „Umkreis“). Ergebnis ist `true`, wenn der Abstand ausreicht. -/
-def abstandAusreichend (meterZurNaechstenEinrichtung : Nat) : Bool :=
-  decide (300 < meterZurNaechstenEinrichtung)
+nächsten Einrichtung in Metern (`none`: nicht angegeben); die Einrichtung liegt im Umkreis, wenn sie höchstens 300 m entfernt ist
+(Lesart des Wortes „Umkreis“). Ergebnis `ja`, wenn der Abstand ausreicht; ohne Angabe `offen`. -/
+def abstandAusreichend (meterZurNaechstenEinrichtung : Option Nat) : Wertung :=
+  match meterZurNaechstenEinrichtung with
+  | none => .offen
+  | some m => Wertung.ofBool (decide (300 < m))
 
 theorem abstand_grenze :
-    abstandAusreichend 300 = false ∧ abstandAusreichend 301 = true := by decide
+    abstandAusreichend (some 300) = .nein ∧ abstandAusreichend (some 301) = .ja := by decide
+
+/-- Ohne Angabe des Abstands ist der Abstand weder ausreichend noch unzureichend. -/
+theorem abstand_unbekannt : abstandAusreichend none = .offen := rfl
 
 /-- Verlässlichkeit (§ 6 Abs 3 K-PRG), soweit modelliert: lit a (Verurteilung wegen einschlägiger Straftat, nicht
 getilgt) und lit c (mehr als zweimal bestraft). Ob lit b (bisheriges Verhalten) vorliegt, ist eine Wertung und
-bleibt hier außen vor. `true` heißt: einer der beiden modellierten Ausschlussgründe greift. -/
+bleibt hier außen vor. `true` heißt: einer der beiden modellierten Ausschlussgründe greift; `false` heißt nicht, dass die Person
+verlässlich ist (lit b und die Grundregel des Abs 3 Satz 1 sind nicht geprüft). -/
 def verlaesslichkeitAusgeschlossen (einschlaegigVerurteilt : Bool) (uebertretungenBisher : Nat) : Bool :=
   einschlaegigVerurteilt || decide (2 < uebertretungenBisher)
 
-/-- Grenze § 6 Abs 3 lit c: zwei frühere Strafen sind noch zulässig, die dritte schließt aus. -/
+/-- Grenze § 6 Abs 3 lit c: zwei frühere Strafen sind noch zulässig, die dritte schließt aus; lit a schließt für sich aus. -/
 theorem verlaesslichkeit_grenze :
-    verlaesslichkeitAusgeschlossen false 2 = false ∧ verlaesslichkeitAusgeschlossen false 3 = true := by decide
+    verlaesslichkeitAusgeschlossen false 2 = false ∧ verlaesslichkeitAusgeschlossen false 3 = true ∧
+    verlaesslichkeitAusgeschlossen true 0 = true := by decide
 
 /-- Standort einer Bordellbewilligung (§ 7 K-PRG), soweit modelliert: lit a (kein Gemeindeverbot), lit b (Abstand),
 lit c (kein Wohnwagen, Mobilheim oder Zelt), lit h (kein Bauland-Wohn- oder Dorfgebiet). Die übrigen lits d bis g
-sind Wertungen und fehlen; ein `true` heißt nur, dass die modellierten Kriterien erfüllt sind. -/
+sind Wertungen und fehlen; ein `ja` heißt nur, dass die modellierten Kriterien erfüllt sind. -/
 structure Standort where
   /-- § 7 lit a: Gemeinde hat für den Standort ein Verbot nach § 12 erlassen. -/
   gemeindeVerbot : Bool
-  /-- § 7 lit b: Entfernung zur nächsten Einrichtung in Metern. -/
-  meterZurEinrichtung : Nat
+  /-- § 7 lit b: Entfernung zur nächsten Einrichtung in Metern (`none`: nicht angegeben). -/
+  meterZurEinrichtung : Option Nat
   /-- § 7 lit c: Betrieb in Wohnwagen, Wohnmobil, Mobilheim, Zelt. -/
   mobil : Bool
   /-- § 7 lit h: Bauland-Wohngebiet oder Bauland-Dorfgebiet im Flächenwidmungsplan. -/
   baulandWohnOderDorf : Bool
 
-/-- Die modellierten Kriterien des § 7 K-PRG. -/
-def Standort.modelliertErfuellt (s : Standort) : Bool :=
-  !s.gemeindeVerbot && abstandAusreichend s.meterZurEinrichtung && !s.mobil && !s.baulandWohnOderDorf
+/-- Die modellierten Kriterien des § 7 K-PRG. Ein feststehender Ausschluss (Gemeindeverbot, mobil, Wohn- oder Dorfgebiet, Abstand
+höchstens 300 m) ergibt `nein`, auch wenn der Abstand sonst offen wäre; ohne Angabe des Abstands ist der Rest `offen`. -/
+def Standort.modelliertErfuellt (s : Standort) : Wertung :=
+  Wertung.und (Wertung.ofBool (!s.gemeindeVerbot && !s.mobil && !s.baulandWohnOderDorf))
+    (abstandAusreichend s.meterZurEinrichtung)
 
 /-- Nicht-Leerheit: ein Standort am Stadtrand mit 500 m Abstand erfüllt die modellierten Kriterien. -/
-example : (Standort.mk false 500 false false).modelliertErfuellt = true := by decide
+example : (Standort.mk false (some 500) false false).modelliertErfuellt = .ja := by decide
 
-/-- Nicht-Leerheit: ein Standort im Bauland-Wohngebiet scheidet aus, auch bei großem Abstand. -/
-example : (Standort.mk false 800 false true).modelliertErfuellt = false := by decide
+/-- Nicht-Leerheit: ein Standort im Bauland-Wohngebiet scheidet aus, auch bei großem Abstand oder unbekanntem Abstand. -/
+example : (Standort.mk false (some 800) false true).modelliertErfuellt = .nein := by decide
+example : (Standort.mk false none false true).modelliertErfuellt = .nein := by decide
 
-/-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingabe: Tage vor der Ausübung. Lesart: die Bekanntgabe
-muss spätestens einen Tag vorher erfolgen (ein Tag vorher genügt, das Gesetz nennt keine Obergrenze). -/
-def meldungRechtzeitig (tageVorAusuebung : Nat) : Bool := decide (1 ≤ tageVorAusuebung)
+/-- Ohne Angabe des Abstands bleibt ein sonst unbeanstandeter Standort `offen`. -/
+example : (Standort.mk false none false false).modelliertErfuellt = .offen := by decide
 
+/-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingaben: der Tag der Ausübung und der Tag der Bekanntgabe. Das ist eine
+zurückgerechnete Frist: das rechnerische Ende ist der Tag vor der Ausübung; fällt es auf einen freien Tag, ist offen, ob es auf den
+vorangehenden Werktag rückt (`Fristfunktion.rueckwaerts`). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig. -/
+def meldungRechtzeitig (ausuebung bekanntgabe : Datum) : Wertung :=
+  (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (ausuebung.toTag - 1)).rechtzeitig bekanntgabe.toTag
+
+/-- Grenzen: Ausübung am Mittwoch, 10. 3. 2027: Bekanntgabe am 9. 3. `ja`, am 10. 3. `nein`. Ausübung am Montag, 8. 3. 2027 (der Vortag ist
+Sonntag, 7. 3.; der vorangehende Werktag ist Samstag, 6. 3. nach § 903 ABGB): Bekanntgabe am Samstag, 6. 3. `ja`, am Sonntag, 7. 3. `offen`,
+am Montag, 8. 3. `nein`. -/
 theorem meldung_ein_tag_grenze :
-    meldungRechtzeitig 1 = true ∧ meldungRechtzeitig 0 = false := by decide
+    meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein ∧
+    meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 6⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ = .nein := by decide +kernel
 
-/-- § 5 Abs 4 K-PRG (Fiktion): die Bordellbewilligung gilt als erteilt, wenn in sechs Monaten kein Bescheid ergeht. -/
-def fiktionErteilt (monateSeitAntrag : Nat) (bescheidErgangen : Bool) : Bool :=
-  !bescheidErgangen && decide (6 ≤ monateSeitAntrag)
+/-- § 5 Abs 4 K-PRG: Die Bordellbewilligung gilt als erteilt, wenn die Behörde nicht binnen einer Entscheidungsfrist von sechs Monaten den
+Bescheid erlässt. Eingaben: der Tag des Antrags (Beginn der Frist: der Gesetzestext nennt keinen anderen), der Tag eines Bescheids (`none`: keiner),
+der heutige Tag und `kdlgVoraussetzungen` (Satz 2: §§ 9 und 10 K-DLG gelten sinngemäß; deren Voraussetzungen sind nicht modelliert, Wertung). -/
+def fiktionErteilt (antrag : Datum) (bescheidAm : Option Datum) (heute : Datum) (kdlgVoraussetzungen : Wertung) : Wertung :=
+  Wertung.und kdlgVoraussetzungen
+    (Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate antrag 6) (bescheidAm.getD heute)))
 
+/-- Grenzen: Antrag am Montag, 8. 3. 2027; die Frist endet Mittwoch, 8. 9. Am 8. 9. noch keine Fiktion (`nein`), am 9. 9. `ja`; ein Bescheid am
+8. 9. schließt sie aus. -/
 theorem fiktion_grenze :
-    fiktionErteilt 6 false = true ∧ fiktionErteilt 5 false = false ∧ fiktionErteilt 6 true = false := by
-  decide
+    fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 8⟩ .ja = .nein ∧
+    fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .ja = .ja ∧
+    fiktionErteilt ⟨2027, 3, 8⟩ (some ⟨2027, 9, 8⟩) ⟨2027, 9, 30⟩ .ja = .nein := by decide +kernel
 
-/-- § 9 K-PRG: Erlöschen nach einem Jahr ohne Aufnahme oder bei mehr als sechs Monaten Unterbrechung.
-Gezählt in ganzen Monaten (Lesart). -/
-def erloescht (monateBisAufnahme monateUnterbrochen : Nat) : Bool :=
-  decide (12 < monateBisAufnahme) || decide (6 < monateUnterbrochen)
+/-- Ohne Klärung von §§ 9 und 10 K-DLG kann die Fiktion höchstens `offen` sein; sind sie ausgeschlossen, tritt sie nicht ein. -/
+theorem fiktion_kdlg_offen :
+    fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .offen = .offen ∧
+    fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .nein = .nein := by decide +kernel
 
+/-- § 9 Satz 1 K-PRG: Erlöschen nach einem Jahr ohne Aufnahme oder bei mehr als sechs Monaten Unterbrechung; wie § 8 Abs 1 Stmk ProstG
+gerechnet: das Jahr mit `Datum.plusMonate` und offener Verschiebung des Fristendes, die Unterbrechung vom ersten Tag an (Lesart der Zählweise). -/
+def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) : Wertung :=
+  let ende := Datum.plusMonate rechtskraft 12
+  let aufnahmeVersaeumt : Wertung :=
+    Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende (aufnahme.getD heute))
+  let unterbrochenZuLang : Wertung :=
+    match unterbrochenSeit with
+    | none => .nein
+    | some u => Wertung.ofBool (decide ((Datum.plusMonate u 6).toTag < heute.toTag))
+  Wertung.oder aufnahmeVersaeumt unterbrochenZuLang
+
+/-- Grenzen wie in der Steiermark: Rechtskraft am 4. 1. 2027, Jahresende 4. 1. 2028 (Dienstag): am 4. 1. nicht erloschen, am 5. 1. ja; eine
+Unterbrechung ab 4. 1. 2027 ist am 4. 7. 2027 genau sechs Monate alt (nicht erloschen), am 5. 7. „mehr als sechs Monate“. -/
 theorem erloeschen_grenze :
-    erloescht 12 0 = false ∧ erloescht 13 0 = true ∧ erloescht 0 6 = false ∧ erloescht 0 7 = true := by
-  decide
+    erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = .ja ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = .nein ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .ja := by decide +kernel
 
-/-- § 10 Abs 2 K-PRG: der Bescheid über eine Sofortmaßnahme ist binnen zwei Wochen zu erlassen (Tage). -/
-def bescheidInFrist (tageSeitMassnahme : Nat) : Bool := decide (tageSeitMassnahme ≤ 14)
+/-- § 10 Abs 2 Satz 1 K-PRG: über die Sofortmaßnahme ist „binnen zwei Wochen“ ein schriftlicher Bescheid zu erlassen, „widrigenfalls die
+getroffene Maßnahme als aufgehoben gilt“. Eingaben: Tag der Maßnahme und Tag des Bescheids. `ja`: rechtzeitig (die Maßnahme bleibt). -/
+def bescheidInFrist (massnahme bescheid : Datum) : Wertung :=
+  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage massnahme 14) bescheid
 
-theorem bescheid_grenze : bescheidInFrist 14 = true ∧ bescheidInFrist 15 = false := by decide
+/-- Grenzen: Maßnahme am Mittwoch, 3. 3. 2027: der Bescheid am 17. 3. `ja`, am 18. 3. `nein`. -/
+theorem bescheid_grenze :
+    bescheidInFrist ⟨2027, 3, 3⟩ ⟨2027, 3, 17⟩ = .ja ∧ bescheidInFrist ⟨2027, 3, 3⟩ ⟨2027, 3, 18⟩ = .nein := by
+  decide +kernel
 
 /-- Tat nach § 16 K-PRG, mit Höchst- und Untergrenze in Euro. -/
 inductive Tat where

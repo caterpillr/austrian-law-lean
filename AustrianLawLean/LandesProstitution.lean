@@ -37,41 +37,51 @@ example : WrProstG.ausuebungVerboten 30 true false = true ∧ StmkProstG.ausuebu
 
 /-- Kärnten (300 m) ist strenger als Niederösterreich (250 m): jeder Abstand, der in Kärnten genügt, genügt
 auch in Niederösterreich. Die Listen der Einrichtungen unterscheiden sich, das wird hier nicht verglichen. -/
-theorem kaernten_strenger_als_noe (m : Nat) (h : KtnProstG.abstandAusreichend m = true) :
-    NOeProstG.umkreisAusreichend m = true := by
-  simp only [KtnProstG.abstandAusreichend, NOeProstG.umkreisAusreichend, decide_eq_true_eq] at h ⊢
-  omega
+theorem kaernten_strenger_als_noe (m : Nat) (h : KtnProstG.abstandAusreichend (some m) = .ja) :
+    NOeProstG.umkreisAusreichend (some m) = .ja := by
+  simp only [KtnProstG.abstandAusreichend, NOeProstG.umkreisAusreichend] at h ⊢
+  by_cases h1 : 300 < m
+  · have h2 : 250 < m := by omega
+    simp [h2, Grundlagen.Wertung.Wertung.ofBool]
+  · simp [h1, Grundlagen.Wertung.Wertung.ofBool] at h
 
 /-- Die Grenze ist in beiden Ländern scharf: 300 m in Kärnten, 250 m in Niederösterreich, jeweils der letzte
 Wert, der noch im Umkreis liegt. -/
 theorem umkreis_grenzen :
-    KtnProstG.abstandAusreichend 300 = false ∧ KtnProstG.abstandAusreichend 301 = true ∧
-    NOeProstG.umkreisAusreichend 250 = false ∧ NOeProstG.umkreisAusreichend 251 = true := by
+    KtnProstG.abstandAusreichend (some 300) = .nein ∧ KtnProstG.abstandAusreichend (some 301) = .ja ∧
+    NOeProstG.umkreisAusreichend (some 250) = .nein ∧ NOeProstG.umkreisAusreichend (some 251) = .ja := by
   decide
 
 /-- Nicht-Leerheit: 260 m genügen in Niederösterreich, nicht in Kärnten. -/
-example : NOeProstG.umkreisAusreichend 260 = true ∧ KtnProstG.abstandAusreichend 260 = false := by decide
+example : NOeProstG.umkreisAusreichend (some 260) = .ja ∧ KtnProstG.abstandAusreichend (some 260) = .nein := by decide
 
 /-! ## Anzeige und Meldung -/
 
 /-- Die Fristen gelten für verschiedene Pflichten und sind nicht ineinander umrechenbar: Wien eine Woche für die
 Änderung der Daten Ausübender, Steiermark drei Tage nach der Aufnahme, Kärnten spätestens einen Tag vor der
-Ausübung (Lesart), Niederösterreich „vorher“ ohne Frist. -/
+Ausübung, Niederösterreich „vorher“ ohne Frist. Beispiel mit einem Ereignis am Montag, 1. 3. 2027 (Wien, Steiermark) bzw. einer Ausübung am
+Mittwoch, 10. 3. 2027 (Kärnten); das Fristende ist hier kein freier Tag. -/
 theorem meldefristen_grenzen :
-    WrProstG.aenderungAnzeigeRechtzeitig 7 = true ∧ WrProstG.aenderungAnzeigeRechtzeitig 8 = false ∧
-    StmkProstG.meldungRechtzeitig 3 = true ∧ StmkProstG.meldungRechtzeitig 4 = false ∧
-    KtnProstG.meldungRechtzeitig 1 = true ∧ KtnProstG.meldungRechtzeitig 0 = false := by
-  decide
+    WrProstG.aenderungAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 8⟩ = .ja ∧
+    WrProstG.aenderungAnzeigeRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 9⟩ = .nein ∧
+    StmkProstG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 4⟩ = .ja ∧
+    StmkProstG.meldungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 3, 5⟩ = .nein ∧
+    KtnProstG.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .ja ∧
+    KtnProstG.meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein := by
+  decide +kernel
 
 /-! ## Genehmigung kraft Fristablauf -/
 
 /-- Kärnten: die Bordellbewilligung gilt nach sechs Monaten als erteilt (§ 5 Abs 4). Steiermark: die
 Genehmigung gilt nach drei Monaten nur in Verfahren nach § 9 (verantwortliche Vertretung), nicht für die
-Bordellbewilligung (§ 11a Abs 1). Die beiden Fristen sind deshalb nicht vergleichbar. -/
+Bordellbewilligung (§ 11a Abs 1). Die beiden Fristen sind deshalb nicht vergleichbar. Beispiel: derselbe Antragstag (Montag, 8. 3. 2027),
+am 9. 6. 2027 ist die steirische Frist von drei Monaten abgelaufen (`ja`), die Kärntner Frist von sechs Monaten noch nicht (`nein`); am 9. 9.
+2027 ist die Kärntner Fiktion eingetreten, unter der Annahme, dass die Voraussetzungen der §§ 9 und 10 K-DLG erfüllt sind. -/
 theorem fiktionen :
-    KtnProstG.fiktionErteilt 6 false = true ∧ KtnProstG.fiktionErteilt 5 false = false ∧
-    StmkProstG.fiktionVertreter 3 false = true ∧ StmkProstG.fiktionVertreter 2 false = false := by
-  decide
+    StmkProstG.fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = .ja ∧
+    KtnProstG.fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 6, 9⟩ .ja = .nein ∧
+    KtnProstG.fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .ja = .ja := by
+  decide +kernel
 
 /-! ## Höchststrafen -/
 
