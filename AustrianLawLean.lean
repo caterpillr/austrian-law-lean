@@ -797,6 +797,7 @@ import AustrianLawLean.EStG.NovellenAnwendung
 import AustrianLawLean.EStG.Pauschalierung
 import AustrianLawLean.EStG.PensionsvorsorgePraemie
 import AustrianLawLean.EStG.PraemienZukunftsvorsorge
+import AustrianLawLean.EStG.PraemienZukunftsvorsorgeAllaussagen
 import AustrianLawLean.EStG.Progressionsermaessigung
 import AustrianLawLean.EStG.Sonderausgaben
 import AustrianLawLean.EStG.Sonderzahlungen
@@ -1296,6 +1297,7 @@ import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
+import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
