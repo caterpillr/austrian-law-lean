@@ -1544,6 +1544,7 @@ FRAGEN_GRUPPE = {
     "Buschenschank": 5,  # AustrianLawLean/Fragen/Buschenschank.lean
     "Landespolizeistrafrecht": 6,  # AustrianLawLean/Fragen/Landespolizeistrafrecht.lean
     "Strassen": 3,  # AustrianLawLean/Fragen/Strassen.lean (Bauen neben Landesstraßen)
+    "JungeErwachsene": 1,  # AustrianLawLean/Fragen/JungeErwachsene.lean (Kinder- und Jugendhilfe)
 }
 
 

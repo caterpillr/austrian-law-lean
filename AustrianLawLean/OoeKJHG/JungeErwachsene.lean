@@ -66,6 +66,8 @@ Rechtsprechung zu § 48 im Modell.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 48 Oö. KJHG 2014 | `hilfeMoeglich`, `ohne_vereinbarung_nie_ja`, `grenze_21`
+
 namespace AustrianLawLean.OoeKJHG.JungeErwachsene
 
 open AustrianLawLean.Grundlagen

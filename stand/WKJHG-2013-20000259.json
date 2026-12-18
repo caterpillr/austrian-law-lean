@@ -1,0 +1,50 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000259",
+  "indizes": [
+    "60 Gesundheits- und Sozialrecht (S)",
+    "60/20 Jugendschutz und Jugendwohlfahrt, Kindertagesheimwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LWI40004875",
+      "dateien": [
+        "AustrianLawLean/WKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "kurz": "WKJHG 2013",
+      "gesetzesnummer": "20000259",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40004878",
+      "dateien": [
+        "AustrianLawLean/WKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "WKJHG 2013 §33",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WKJHG/JungeErwachsene.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WKJHG 2013 §33",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ]
+}

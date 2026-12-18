@@ -1,0 +1,24 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000777",
+  "indizes": [
+    "53 Familie, Jugend"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. KJHG 2014",
+      "gesetzesnummer": "20000777",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LOO40025738",
+      "bekannt": [
+        "LOO40025739"
+      ],
+      "notiz": "befristet bis 31. 12. 2028; LOO40025739 ab 1. 1. 2029",
+      "dateien": [
+        "AustrianLawLean/OoeKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ]
+}
