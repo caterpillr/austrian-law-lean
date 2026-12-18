@@ -32,10 +32,10 @@ kein späterer Fassungsbeginn kundgemacht (Abfrage mit `--datum 2028-01-01`).
 
 Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: keine Treffer.
 
-* **OGH RS0115904** (10ObS334/01t u. a.; `ECLI:AT:OGH0002:2001:RS0115904`): „Die vorzeitige Alterspension bei langer
+* **OGH RS0115904** (10ObS334/01t u. a.; `ECLI:AT:OGH0002:2001:RS0115904`): »Die vorzeitige Alterspension bei langer
   Versicherungsdauer nach § 253b ASVG ist als „Altersrente“ im Sinne der Ausnahmebestimmung des Art 7 Abs 1 lit a der Richtlinie
   79/7/EWG […] zu qualifizieren und daher ist eine geschlechtsspezifische Festsetzung des Rentenalters grundsätzlich zulässig.
-  […]“ Der Rechtssatz betrifft § 253b ASVG (und BSVG), mit Art X Abs 1 und 2 NSchG als zitierten Normen; er sagt nichts zu den
+  […]« Der Rechtssatz betrifft § 253b ASVG (und BSVG), mit Art X Abs 1 und 2 NSchG als zitierten Normen; er sagt nichts zu den
   Altersgrenzen 57 und 52 des Sonderruhegeldes selbst. Das Modell stellt sie nach dem Wortlaut unterschiedlich nach
   Geschlecht (Quelle der Einordnung als Eingabe, keine Aussage über die Zulässigkeit).
 
@@ -76,6 +76,8 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: Art. X, XII NSchG | `anspruch_monoton`, `frau_nie_schlechter`, `anspruch_grenzen`
 
 namespace AustrianLawLean.NSchG.Sonderruhegeld
 
