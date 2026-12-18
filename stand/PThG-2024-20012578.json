@@ -1,0 +1,28 @@
+{
+  "gesetzesnummer": "20012578",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261779",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40261826",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    }
+  ]
+}

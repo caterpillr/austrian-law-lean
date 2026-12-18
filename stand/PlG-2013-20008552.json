@@ -1,0 +1,28 @@
+{
+  "gesetzesnummer": "20008552",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40155190",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40155191",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "gesetzesnummer": "10010804",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40243905",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "HebG",
+      "gesetzesnummer": "10010804",
+      "art": "§",
+      "nummer": "54a",
+      "dokumentnummer": "NOR40243911",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    }
+  ]
+}
