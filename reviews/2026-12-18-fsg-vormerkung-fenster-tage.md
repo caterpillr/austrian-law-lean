@@ -61,7 +61,7 @@ Keine Rechtsauskunft. Siehe README.
 |---|---|
 | 3.1 | `klemmung_unterschied` zeigt, dass die Wahl der Klemmregel das Ergebnis ändert; Verschiebung auf Werktage bleibt im Kopf als nicht modellierte Lesart genannt |
 | 3.2 | Docstring auf „in beiden Beispielen“ umgestellt |
-| 3.3 | „nicht abgefragt“ statt „nicht gefunden“ |
+| 3.3 | „nicht abgefragt“ statt „nicht gefunden“ |; nach der Abfrage (18. 12. 2026) steht im Kopf nun das Ergebnis: kein Rechtssatz zu § 30a Abs 4
 | 4.1 | Datum ist das der RIS-Abfrage; unverändert |
 | 4.2 | „im Kalender Nein“ statt „fälschlich“ |
 | 4.3 | Abschnitt `## Befunde` mit Verweis |
