@@ -14,8 +14,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/TNG/Begriffe.lean",
-        "AustrianLawLean/Faelle/Timesharing.lean"
+        "AustrianLawLean/Faelle/Timesharing.lean",
+        "AustrianLawLean/TNG/Abgrenzung.lean",
+        "AustrianLawLean/TNG/Begriffe.lean"
       ]
     },
     {
@@ -214,6 +215,19 @@
         "AustrianLawLean/TNG/Begriffe.lean"
       ],
       "notiz": "gekürzt"
+    },
+    {
+      "kurz": "TNG 2011",
+      "gesetzesnummer": "20007145",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40126617",
+      "hash": "sha256:bd3fadcc6ea3685aeab7739a8e09ed984cb83017d6c96343b54293027480a3c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
     }
   ],
   "judikatur": [

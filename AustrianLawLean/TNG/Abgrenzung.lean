@@ -7,6 +7,12 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Quelle: RIS, Fassung vom 13. Dezember 2026, CC BY 4.0.
 
+Fassung: FAGG (Gesetzesnummer `20008847`): § 1 (`NOR40279239`), § 3 (`NOR40279250`).
+
+Fassung: KSchG (Gesetzesnummer `10002462`): § 3 (`NOR40204682`).
+
+Fassung: TNG 2011 (Gesetzesnummer `20007145`): § 1 (`NOR40126614`), § 4 (`NOR40126617`).
+
 * **§ 1 Abs 2 Z 9 FAGG** (Fern- und Auswärtsgeschäfte-Gesetz, Gesetzesnummer `20008847`, Paragraph `NOR40279239`):
   „Dieses Bundesgesetz gilt – soweit in § 8 Abs. 4 nicht anderes bestimmt ist – nicht für Verträge, […] 9. die in den
   Geltungsbereich der Richtlinie 2008/122/EG über den Schutz der Verbraucher im Hinblick auf bestimmte Aspekte von
@@ -131,6 +137,8 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: § 1 Abs 2 Z 9 FAGG, § 3 KSchG, §§ 1, 4, 8, 9 TNG 2011 (keine Rechtsprechung im RIS) | `z4_trifft_tng_nicht`, `kschg_und_tng_nebeneinander`, `ohne_information_kschg_laenger`, `gesamtende_monoton`, `gesamtende_exakt`
 
 namespace AustrianLawLean.TNG.Abgrenzung
 

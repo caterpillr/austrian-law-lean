@@ -2688,6 +2688,7 @@ import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Leistungen
+import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
