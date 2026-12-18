@@ -11,12 +11,15 @@ von `AlVG.Leistungshoehe`; hier werden Normen nur genannt, nicht neu zitiert.
 ## Was bewiesen ist
 
 * **Schulungszuschlag (§ 20 Abs 6 Satz 1 bis 5).** Für alle Eingaben: Der Träger-Zuschuss nimmt den Zuschlag ganz (`schulungszuschlag_traeger_null`); nie mehr als das
-  Fünffache (`schulungszuschlag_hoechstens_fuenffach`); mit höherer Dauerstufe nie weniger (`schulungszuschlag_stufen_geordnet`); mit höherem Arbeitslosengeld nie mehr
-  (`schulungszuschlag_antiton_alg`); ein Zuschuss eines anderen Trägers höchstens das Dreifache (`schulungszuschlag_anderer_hoechstens_dreifach`). **Die Grenze gilt nur
-  für das Fünffache:** Liegt das Arbeitslosengeld mit dem Dreifachen über dem Grenzbetrag, bleibt es beim Dreifachen und die Summe geht über die Grenze
-  (`schulungszuschlag_dreifach_nicht_gedeckelt`); passt das Dreifache unter die Grenze, bleibt die Summe unter ihr (`schulungszuschlag_soweit_summe_unter_grenze`).
-  Die beiden Lesarten (`Leistungshoehe.GrenzLesart`) gehen genau dann verschieden aus, wenn die Grenze zwischen dem Arbeitslosengeld plus Dreifachem und plus
-  Fünffachem liegt (`schulungszuschlag_lesarten_gdw`); „ganz oder gar nicht“ ist nie mehr als „soweit“ (`schulungszuschlag_ganz_le_soweit`).
+  Fünffache (`schulungszuschlag_hoechstens_fuenffach`); mit höherer Dauerstufe nie weniger (ohne Zuschuss, `schulungszuschlag_stufen_geordnet`); mit höherem Arbeitslosengeld nie mehr
+  (`schulungszuschlag_antiton_alg`); ein Zuschuss eines anderen Trägers höchstens das Dreifache (`schulungszuschlag_anderer_hoechstens_dreifach`). **Lesart des
+  Satzbaus (kein Rechtssatz, nicht entschieden):** Das Modell bindet den Grenzbetrag nur an das Fünffache (Satz 3: „soweit dadurch … nicht überschritten wird“ steht im Satz
+  über das Fünffache; Satz 2 nennt keine Grenze). Danach gebührt ab zwölf Monaten (ohne Zuschuss) in beiden `Leistungshoehe.GrenzLesart` mindestens das Dreifache
+  (`schulungszuschlag_mindestens_dreifach`), und übersteigt das Arbeitslosengeld plus Dreifaches den Grenzbetrag, genau das Dreifache, die Summe geht dann über die Grenze
+  (`schulungszuschlag_dreifach_bei_ueberschreitung`); eine Lesart, nach der die Grenze auch das Dreifache kappt, ist im Modell nicht dargestellt. Passt das Dreifache unter die Grenze,
+  ist nach der Lesart ‚soweit‘ die Summe höchstens gleich der Grenze (`schulungszuschlag_soweit_summe_unter_grenze`).
+  Die beiden Lesarten (ab zwölf Monaten, ohne Zuschuss) gehen genau dann verschieden aus, wenn die Grenze zwischen dem Arbeitslosengeld plus Dreifachem und plus
+  Fünffachem liegt (`schulungszuschlag_lesarten_gdw`); ‚ganz oder gar nicht‘ ist nie mehr als „soweit“ (`schulungszuschlag_ganz_le_soweit`).
 * **Anpassung (Abs 6 Satz 6).** Die kaufmännische Rundung liegt um höchstens einen halben Cent neben dem exakten Produkt (`valorisieren_rundung`), der Faktor 1000 ändert nichts
   (`valorisieren_faktor_tausend`), die Rundung ist in Betrag und Faktor monoton, und ein Faktor ab 1000 verkleinert nie (`valorisieren_nicht_kleiner`). Die Faltung
   Jahr für Jahr ist im Grundwert monoton (`wertNachAnpassungen_mono_grundwert`). **Lesart:** Das Rechnen aus dem gerundeten Vorjahreswert ist nicht dasselbe wie ein
@@ -27,10 +30,10 @@ von `AlVG.Leistungshoehe`; hier werden Normen nur genannt, nicht neu zitiert.
   (`familienzuschlagKind_nein_schlaegt_offen`, `familienzuschlagPartner_nein_schlaegt_offen`); ein `ja` setzt alle Voraussetzungen voraus
   (`familienzuschlagKind_ja_nur_wenn`, `familienzuschlagPartner_ja_nur_wenn`).
 * **Anrechnung (§ 21a).** Das Nettoeinkommen ist nie größer als das ausgewiesene Einkommen und wächst mit diesem (`nettoeinkommen_le`, `nettoeinkommen_mono`); die
-  Anrechnung ist genau dann null, wenn das Nettoeinkommen die Grenze nicht übersteigt (`anrechnungTag_null_gdw`), wächst mit dem Nettoeinkommen und sinkt mit der Grenze; bei
+  Anrechnung (genauer: der Zähler der Tagesanrechnung; der Nenner ist nur für Monate 1 bis 12 positiv) ist genau dann null, wenn das Nettoeinkommen die Grenze nicht übersteigt (`anrechnungTag_null_gdw`), wächst mit dem Nettoeinkommen und sinkt mit der Grenze; bei
   einem Nettoeinkommen bis zur Grenze bleibt das Arbeitslosengeld unverändert (`nach_anrechnung_unveraendert`), sonst nie über dem Ausgangswert und genau dann null,
   wenn die Tagesanrechnung das Arbeitslosengeld erreicht (`nach_anrechnung_null_gdw`). Ein Monat mit mehr Tagen hat bei gleichem Nettoeinkommen nie eine höhere
-  Tagesanrechnung (`anrechnungTag_tage_monoton`). „Vorübergehend“ ist nach unten abgeschlossen (`vorUebergehend_abwaerts`).
+  Tagesanrechnung (`anrechnungTag_tage_antiton`). ‚Vorübergehend‘ ist nach unten abgeschlossen (`vorUebergehend_abwaerts`).
 * **Dauerstufe (Abs 6 Satz 2 und 3).** Je späterem letzten Tag der Maßnahme nie eine niedrigere Stufe (`dauerstufe_mono_ende`; Ordnung der Kalendertage ohne
   Gültigkeitsvoraussetzung, weil `Datum.le` lexikografisch ordnet).
 
@@ -51,7 +54,7 @@ Wie in `AlVG.Leistungshoehe`; dieses Modul fügt keine Stelle hinzu.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 21a AlVG (Allaussagen) | `schulungszuschlag_lesarten_gdw`, `schulungszuschlag_dreifach_nicht_gedeckelt`, `valorisieren_rundung`, `anrechnungTag_null_gdw`
+-- Modultabelle: §§ 20, 21a AlVG (Allaussagen) | `schulungszuschlag_lesarten_gdw`, `schulungszuschlag_dreifach_bei_ueberschreitung`, `valorisieren_rundung`, `anrechnungTag_null_gdw`
 
 namespace AustrianLawLean.AlVG.LeistungshoeheAllaussagen
 
@@ -95,18 +98,25 @@ theorem schulungszuschlag_ganz_le_soweit (z g a : Nat) (s : Dauerstufe) (t b : B
     schulungszuschlag .ganzOderGar z g a s t b ≤ schulungszuschlag .soweit z g a s t b := by
   cases s <;> cases t <;> cases b <;> (try simp [schulungszuschlag]) <;> (repeat' split) <;> omega
 
-/-- **Wo sich die Lesarten unterscheiden:** Ab zwölf Monaten ohne Zuschuss gehen „soweit“ und „ganz oder gar nicht“ genau dann verschieden aus, wenn der Grenzbetrag
-    echt zwischen dem Arbeitslosengeld plus Dreifachem und dem Arbeitslosengeld plus Fünffachem liegt (und der Zuschlag nicht null ist). Für jedes andere
+/-- **Wo sich die Lesarten unterscheiden:** Ab zwölf Monaten ohne Zuschuss gehen „soweit“ und ‚ganz oder gar nicht‘ genau dann verschieden aus, wenn der Grenzbetrag
+    echt zwischen dem Arbeitslosengeld plus Dreifachem und dem Arbeitslosengeld plus Fünffachem liegt (bei Zuschlag null ist die Bedingung unerfüllbar). Für jedes andere
     Arbeitslosengeld ist die Lesart gleichgültig. Das ist eine Aussage über das Modell der Lesarten, keine Entscheidung zwischen ihnen. -/
-theorem schulungszuschlag_lesarten_gdw (z g a : Nat) (hz : 0 < z) :
+theorem schulungszuschlag_lesarten_gdw (z g a : Nat) :
     schulungszuschlag .soweit z g a .abZwoelfMonate false false ≠ schulungszuschlag .ganzOderGar z g a .abZwoelfMonate false false ↔
     a + 3 * z < g ∧ g < a + 5 * z := by
   by_cases h : a + 5 * z ≤ g <;> simp [schulungszuschlag, h] <;> omega
 
-/-- **Die Grenze deckelt das Dreifache nicht:** Passt das Arbeitslosengeld plus Dreifaches nicht unter den Grenzbetrag, bleibt es ab zwölf Monaten (ohne Zuschuss)
-    in beiden Lesarten beim Dreifachen; die Summe geht dann über die Grenze. Der Text bindet nur das Fünffache an den Grenzbetrag (Satz 3 gegenüber Satz 2).
+/-- **Lesart des Satzbaus (kein Rechtssatz):** Ab zwölf Monaten ohne Zuschuss gebührt in beiden Lesarten mindestens das Dreifache; das Modell bindet den Grenzbetrag nur
+    an das Fünffache (Satz 3), nicht an das Dreifache (Satz 2 nennt keine Grenze).
+    @key art2p20/abs6/satz2 -/
+theorem schulungszuschlag_mindestens_dreifach (l : GrenzLesart) (z g a : Nat) :
+    3 * z ≤ schulungszuschlag l z g a .abZwoelfMonate false false := by
+  cases l <;> (try simp [schulungszuschlag]) <;> (repeat' split) <;> omega
+
+/-- **Lesart des Satzbaus (kein Rechtssatz):** Übersteigt das Arbeitslosengeld plus Dreifaches den Grenzbetrag, bleibt es ab zwölf Monaten (ohne Zuschuss) in beiden
+    Lesarten beim Dreifachen; die Summe geht dann über die Grenze. Das gilt, weil das Modell den Grenzbetrag nur an das Fünffache bindet (Satz 3 gegenüber Satz 2).
     @key art2p20/abs6/satz3 -/
-theorem schulungszuschlag_dreifach_nicht_gedeckelt (l : GrenzLesart) (z g a : Nat) (h : g < a + 3 * z) :
+theorem schulungszuschlag_dreifach_bei_ueberschreitung (l : GrenzLesart) (z g a : Nat) (h : g < a + 3 * z) :
     schulungszuschlag l z g a .abZwoelfMonate false false = 3 * z := by
   cases l <;> (try simp [schulungszuschlag]) <;> (repeat' split) <;> omega
 
@@ -127,7 +137,7 @@ example :
     schulungszuschlag .soweit 227 4667 4400 .abZwoelfMonate false false =
       schulungszuschlag .ganzOderGar 227 4667 4400 .abZwoelfMonate false false := by decide
 
-/-- Beispiel zu `schulungszuschlag_dreifach_nicht_gedeckelt`: Bei 44,00 € Arbeitslosengeld gebührt nach beiden Lesarten das Dreifache (681); 4400 + 681 = 5081 liegt über 4667. -/
+/-- Beispiel zu `schulungszuschlag_dreifach_bei_ueberschreitung`: Bei 44,00 € Arbeitslosengeld gebührt nach beiden Lesarten das Dreifache (681); 4400 + 681 = 5081 liegt über 4667. -/
 example :
     schulungszuschlag .soweit 227 4667 4400 .abZwoelfMonate false false = 681 ∧ 4400 + 681 > 4667 := by decide
 
@@ -170,8 +180,8 @@ theorem wertNachAnpassungen_mono_grundwert (g g' : Nat) (fs : List Nat) (h : g �
     exact ih _ _ (valorisieren_mono_betrag _ _ _ h)
 
 /-- **Lesart (kein Rechtssatz):** Rechnet man Jahr für Jahr aus dem gerundeten Vorjahreswert (so das Modell, `wertNachAnpassungen`), kann das vom Rechnen in einem Schritt mit dem
-    Gesamtfaktor abweichen. Zwei Anpassungen von je 1,002 lassen 2,27 € bei 2,27 € (Rundung je Jahr: 227,454 → 227), in einem Schritt mit dem Gesamtfaktor 1,004 ergeben sich
-    2,28 € (227,908 → 228). Der Text (Satz 6: „jährlich … zu vervielfachen und kaufmännisch auf einen Cent zu runden“) sagt nicht, welche Lesart gilt. -/
+    Gesamtfaktor abweichen. Zwei Anpassungen von je 1,002 lassen 2,27 € bei 2,27 € (Rundung je Jahr: 227,454 → 227), in einem Schritt mit dem auf Tausendstel gerundeten Gesamtfaktor 1,004 (genau 1,004004) ergeben sich
+    2,28 € (227,908 → 228; mit 1,004004 ebenfalls 228). Der Text (Satz 6: „jährlich … zu vervielfachen und kaufmännisch auf einen Cent zu runden“) sagt nicht, welche Lesart gilt. -/
 theorem anpassung_je_jahr_gerundet_unterscheidet :
     wertNachAnpassungen 227 [1002, 1002] = 227 ∧ valorisieren 227 1004 = 228 ∧
     wertNachAnpassungen 227 [1002, 1002] ≠ valorisieren 227 1004 := by decide
@@ -237,7 +247,7 @@ theorem familienzuschlagPartner_ja_nur_wenn (e g : Nat) (w : Wertung) (n : Nat) 
 
 /-! ## Anrechnung vorübergehender Erwerbstätigkeit (§ 21a) -/
 
-/-- Abs 2: Das Nettoeinkommen ist nie größer als das ausgewiesene Einkommen.
+/-- Abs 2: Das Nettoeinkommen ist nie größer als das ausgewiesene Einkommen (im Modell: Subtraktion in ℕ, Abzüge über dem Einkommen ergeben null; der Text regelt das nicht).
     @key art2p21a/abs2 -/
 theorem nettoeinkommen_le (a s v : Nat) : nettoeinkommen a s v ≤ a := by
   simp only [nettoeinkommen]
@@ -278,9 +288,9 @@ theorem anrechnungTag_nenner_mindestens (n g j m : Nat) (h1 : 1 ≤ m) (h2 : m �
   rcases hm with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     simp [anrechnungTag, Datum.tageImMonat] <;> split <;> omega
 
-/-- Bei gleichem Nettoeinkommen ist die Tagesanrechnung in einem Monat mit mehr Tagen nie höher (als Bruch verglichen: `Zähler · Nenner'` gegen `Zähler · Nenner`),
-    für jedes Jahr und jeden Monat (`Datum.tageImMonat`). -/
-theorem anrechnungTag_tage_monoton (n g j m j' m' : Nat)
+/-- Bei gleichem Nettoeinkommen ist die Tagesanrechnung in einem Monat mit mehr Tagen nie höher (antiton in der Zahl der Tage; als Bruch verglichen:
+    `Zähler · Nenner ≤ Zähler · Nenner'` für `Nenner ≤ Nenner'`). Für Monate 1 bis 12 sinnvoll; bei ungültigen Monaten ist der Nenner null und die Aussage nichtssagend. -/
+theorem anrechnungTag_tage_antiton (n g j m j' m' : Nat)
     (h : Datum.tageImMonat j m ≤ Datum.tageImMonat j' m') :
     (anrechnungTag n g j m).1 * (anrechnungTag n g j m).2 ≤ (anrechnungTag n g j m).1 * (anrechnungTag n g j' m').2 := by
   simp only [anrechnungTag]
@@ -313,7 +323,7 @@ theorem nach_anrechnung_anti_netto (alg n n' g j m : Nat) (h : n ≤ n') :
   simp only [tagesbetragNachAnrechnung, anrechnungTag] at this ⊢
   omega
 
-/-- Abs 1 Satz 2: „Vorübergehend“ ist nach unten abgeschlossen: Was bei `t` Tagen vorübergehend ist, ist es bei weniger Tagen auch (Zählung: vier Wochen = 28 Tage, Lesart). -/
+/-- Abs 1 Satz 2: ‚Vorübergehend‘ ist nach unten abgeschlossen: Was bei `t` Tagen vorübergehend ist, ist es bei weniger Tagen auch (Zählung: vier Wochen = 28 Tage, Lesart; das Modell stellt ‚vereinbart‘ (Beschäftigung) und ‚ausgeübt‘ (selbständig) nur durch die Zahl der Tage dar). -/
 theorem vorUebergehend_abwaerts (t t' : Nat) (h : t' ≤ t) (hv : vorUebergehend t = true) : vorUebergehend t' = true := by
   simp only [vorUebergehend, decide_eq_true_eq] at hv ⊢
   omega

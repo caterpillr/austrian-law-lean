@@ -12,21 +12,24 @@ namespace AustrianLawLean.Fragen.LeistungshoeheAllaussagen
 open AustrianLawLean.AlVG.Leistungshoehe
 open AustrianLawLean.AlVG.LeistungshoeheAllaussagen
 
-/-- **Frage:** Ich besuche eine Schulung des Arbeitsmarktservice, die zwölf Monate dauert, und mein Arbeitslosengeld liegt schon über dem Grenzbetrag. Bekomme ich dann trotzdem
-den dreifachen Schulungszuschlag?
-**Antwort:** Ja. Im Modell bindet der Text den Grenzbetrag nur an das Fünffache (§ 20 Abs 6 Satz 3): Reicht schon das Arbeitslosengeld plus Dreifaches nicht unter die Grenze,
-bleibt es in beiden Lesarten beim Dreifachen. Beispiel: 44,00 € Arbeitslosengeld und 2,27 € Zuschlag ergeben 6,81 € täglich, zusammen 50,81 € über dem Grenzbetrag von 46,67 €.
+/-- **Frage:** Ich besuche eine Schulung des Arbeitsmarktservice, die zwölf Monate dauert; mein Arbeitslosengeld plus der dreifache Schulungszuschlag würde den Grenzbetrag
+von 46,67 € übersteigen. Bekomme ich trotzdem den dreifachen Schulungszuschlag?
+**Antwort:** Ja, nach der im Modell gewählten Lesart des Satzbaus. Der Text nennt den Grenzbetrag nur im Satz über das Fünffache (§ 20 Abs 6 Satz 3), nicht beim Dreifachen
+(Satz 2); er sagt nicht ausdrücklich, ob die Grenze auch das Dreifache kappt, und eine Entscheidung dazu ist nicht gefunden. Im Modell bleibt es dann in beiden Lesarten der Grenze
+beim Dreifachen. Beispiele: 44,00 € Arbeitslosengeld und 2,27 € Zuschlag ergeben 6,81 € täglich (zusammen 50,81 €); bei 48,00 € Arbeitslosengeld (über der Grenze) ebenso.
 (Annahme: kein Zuschuss des Trägers oder anderer Stellen.) -/
 theorem frage_ueber_grenze :
     (∀ (l : GrenzLesart) (z g a : Nat), g < a + 3 * z → schulungszuschlag l z g a .abZwoelfMonate false false = 3 * z) ∧
     schulungszuschlag .soweit 227 4667 4400 .abZwoelfMonate false false = 681 ∧
-    schulungszuschlag .ganzOderGar 227 4667 4400 .abZwoelfMonate false false = 681 :=
-  ⟨fun l z g a h => schulungszuschlag_dreifach_nicht_gedeckelt l z g a h, by decide, by decide⟩
+    schulungszuschlag .ganzOderGar 227 4667 4400 .abZwoelfMonate false false = 681 ∧
+    schulungszuschlag .soweit 227 4667 4800 .abZwoelfMonate false false = 681 ∧
+    schulungszuschlag .ganzOderGar 227 4667 4800 .abZwoelfMonate false false = 681 :=
+  ⟨fun l z g a h => schulungszuschlag_dreifach_bei_ueberschreitung l z g a h, by decide, by decide, by decide, by decide⟩
 
 /-- **Frage:** Kann ich als Teilnehmer einer zwölfmonatigen Schulung mit höherem Arbeitslosengeld mehr Zuschlag bekommen als mit niedrigerem?
 **Antwort:** Nein. Im Modell gibt es bei höherem Arbeitslosengeld nie
 mehr Zuschlag als bei niedrigerem (für jede Dauerstufe, beide Lesarten, ohne oder mit Zuschuss). Beispiel (Lesart „soweit“): 20,00 € Arbeitslosengeld: 11,35 €; 36,00 €:
-10,67 €; 44,00 €: 6,81 €. Welche Lesart gilt, sagt der Text nicht; nach „ganz oder gar nicht“ liegt der Wert bei 36,00 € bei 6,81 €. -/
+10,67 €; 44,00 €: 6,81 €. Welche Lesart gilt, sagt der Text nicht; nach ‚ganz oder gar nicht‘ liegt der Wert bei 36,00 € bei 6,81 €. -/
 theorem frage_hoeheres_alg :
     (∀ (l : GrenzLesart) (z g a a' : Nat) (s : Dauerstufe) (t b : Bool), a ≤ a' →
       schulungszuschlag l z g a' s t b ≤ schulungszuschlag l z g a s t b) ∧
@@ -37,7 +40,7 @@ theorem frage_hoeheres_alg :
   ⟨fun l z g a a' s t b h => schulungszuschlag_antiton_alg l z g a a' s t b h, by decide, by decide, by decide, by decide⟩
 
 /-- **Frage:** Ich habe als Arbeitsloser zwei Wochen lang bei einem Event gearbeitet und netto 450 € verdient. Wird mein Arbeitslosengeld im Monat gekürzt?
-**Antwort:** Nein, solange das Nettoeinkommen die Geringfügigkeitsgrenze nicht übersteigt. Im Modell ist die Anrechnung nach § 21a Abs 3 für jedes Nettoeinkommen bis zur Grenze null, und
+**Antwort:** Nein, soweit es um die Anrechnung nach § 21a geht und das Nettoeinkommen die Geringfügigkeitsgrenze (Eingabe, § 5 Abs 2 ASVG) nicht übersteigt; andere Vorschriften des AlVG sind nicht modelliert. Im Modell ist die Anrechnung nach § 21a Abs 3 (der Zähler der Tagesanrechnung) für jedes Nettoeinkommen bis zur Grenze null, und
 das tägliche Arbeitslosengeld bleibt unverändert (Annahme: die Beschäftigung war für weniger als vier Wochen vereinbart; die Geringfügigkeitsgrenze ist hier mit 551,10 €
 ein Beispielwert, nicht die geltende Grenze, die nicht im AlVG steht). Darüber werden 90 vH des übersteigenden Betrags, geteilt durch die Tage des Monats, angerechnet. -/
 theorem frage_nebenverdienst_unter_grenze :
