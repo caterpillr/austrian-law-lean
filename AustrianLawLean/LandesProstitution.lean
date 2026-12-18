@@ -14,7 +14,7 @@ Oö. Sexualdienstleistungsgesetz, Tirol, Salzburg, Vorarlberg, Burgenland) sind 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Vergleich der vier Gesetze (WPG 2011, Stmk ProstG, K-PRG, NÖ ProstG) | `altersgrenze_gleich`, `kaernten_strenger_als_noe`, `umkreis_grenzen`, `meldefristen_grenzen`, `fiktionen`, `stmk_hoeher_als_ktn`, `wiederholung_uneinheitlich`
+-- Modultabelle: Vergleich der vier Gesetze (WPG 2011, Stmk ProstG, K-PRG, NÖ ProstG) | `altersgrenze_gleich`, `kaernten_abstand_genuegt_auch_noe`, `umkreis_grenzen`, `meldefristen_grenzen`, `fiktionen`, `stmk_hoeher_als_ktn`, `wiederholung_uneinheitlich`
 
 namespace AustrianLawLean.LandesProstitution
 
@@ -39,7 +39,7 @@ example : WrProstG.ausuebungVerboten 30 true false = true ∧ StmkProstG.ausuebu
 
 /-- Kärnten (300 m) ist strenger als Niederösterreich (250 m): jeder Abstand, der in Kärnten genügt, genügt
 auch in Niederösterreich. Die Listen der Einrichtungen unterscheiden sich, das wird hier nicht verglichen. -/
-theorem kaernten_strenger_als_noe (m : Nat) (h : KtnProstG.abstandAusreichend (some m) = .ja) :
+theorem kaernten_abstand_genuegt_auch_noe (m : Nat) (h : KtnProstG.abstandAusreichend (some m) = .ja) :
     NOeProstG.umkreisAusreichend (some m) = .ja := by
   simp only [KtnProstG.abstandAusreichend, NOeProstG.umkreisAusreichend] at h ⊢
   by_cases h1 : 300 < m

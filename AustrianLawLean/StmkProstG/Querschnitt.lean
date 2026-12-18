@@ -48,8 +48,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
 * **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (§ 11a Abs 1)**, also für die
-  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (nach § 9 Abs 1 Satz 2 bedarf die Bestellung ‚der Bewilligung der Behörde‘, so die Fassung
-  vom 15. Dezember 2026; der Paragraph steht noch nicht im Zwischenspeicher: RIS-PENDING), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
+  Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (nach § 9 Abs 1 Satz 2 bedarf die Bestellung ‚der Bewilligung der Behörde‘, Fassung
+  vom 15. Dezember 2026), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
   Gesetz nicht geregelt; das Modell sagt dazu nichts. Die Fiktion setzt den Antrag ohne Mängel (Abs 4: die Frist beginnt erst
   mit dem Einlangen eines mängelfreien Antrags), die gesicherte Zustellung (Abs 2) und die Fristverlängerung (Abs 3) in die Rechnung
   (`fiktion_grenze`, `fiktion_ohne_zustellung`).
@@ -135,7 +135,7 @@ aufgenommen (Tag der Aufnahme `aufnahme`, `none`: bisher nicht) oder für mehr a
 erster Tag der laufenden Unterbrechung, `none`: keine). `heute` ist der Tag der Beurteilung.
 * Aufnahme: das Jahr ist `Datum.plusMonate` um 12 Monate; die Aufnahme ist eine Handlung (Fristende mit offener Verschiebung).
 * Unterbrechung: „mehr als sechs Monate“, gerechnet vom ersten Tag der Unterbrechung; erloschen, sobald `heute` nach dem Tag liegt, der
-  sechs Monate später ist (Lesart der Zählweise: der Zeitablauf, keine Handlung, daher ohne Verschiebung). -/
+  sechs Monate später ist (Lesart der Zählweise; ob das Ende auf einen freien Tag rückt, ist offen). -/
 def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) : Wertung :=
   let ende := Datum.plusMonate rechtskraft 12
   let aufnahmeVersaeumt : Wertung :=
@@ -143,17 +143,18 @@ def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (
   let unterbrochenZuLang : Wertung :=
     match unterbrochenSeit with
     | none => .nein
-    | some u => Wertung.ofBool (decide ((Datum.plusMonate u 6).toTag < heute.toTag))
+    | some u => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate u 6) heute)
   Wertung.oder aufnahmeVersaeumt unterbrochenZuLang
 
 /-- Grenzen: Rechtskraft am 4. 1. 2027 (Montag), das Jahr endet am Dienstag, 4. 1. 2028. Wer am 4. 1. 2028 noch nicht aufgenommen hat, ist nicht
 erloschen, am 5. 1. 2028 ja. Die Aufnahme am letzten Tag wahrt die Frist. Eine Unterbrechung ab 4. 1. 2027 dauert bis 4. 7. 2027 (Sonntag) genau
-sechs Monate: am 4. 7. nicht, am 5. 7. „mehr als sechs Monate“. -/
+sechs Monate: am 4. 7. nicht, am Montag, 5. 7. `offen` (das Ende, Sonntag 4. 7., rückt eventuell auf den 5. 7.), am 6. 7. „mehr als sechs Monate“. -/
 theorem erloeschen_grenze :
     erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = .ja ∧
     erloschen ⟨2027, 1, 4⟩ (some ⟨2028, 1, 4⟩) none ⟨2028, 6, 1⟩ = .nein ∧
     erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = .nein ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .ja := by decide +kernel
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .offen ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 6⟩ = .ja := by decide +kernel
 
 /-- § 11a Abs 1 Stmk ProstG mit Abs 2 bis 4: Die Genehmigung eines Antrags in Verfahren nach § 9 gilt als erteilt, wenn der Bescheid nicht
 innerhalb der Entscheidungsfrist von drei Monaten ergeht.
@@ -172,7 +173,7 @@ def fiktionVertreter (einlangenMaengelfrei : Datum) (verlaengerungMonate : Nat) 
 
 /-- Grenze: mängelfreier Antrag am Montag, 8. 3. 2027; die Frist endet Dienstag, 8. 6. Am 8. 6. ist die Fiktion `nein`, am 9. 6. `ja`; ein
 Bescheid am 8. 6. schließt sie aus; eine einmalige Verlängerung um einen Monat verschiebt das Ende auf den 8. 7. Fällt das Ende auf einen
-Samstag (Antrag am 13. 3. 2027, Ende Sonntag 13. 6.), ist die Fiktion am Montag, 14. 6. `offen`. -/
+Sonntag (Antrag am 13. 3. 2027, Ende Sonntag 13. 6.), ist die Fiktion am Montag, 14. 6. `offen`. -/
 theorem fiktion_grenze :
     fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 8⟩ .ja = .nein ∧
     fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = .ja ∧

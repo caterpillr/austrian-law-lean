@@ -153,7 +153,7 @@ example : (Standort.mk false none false false).modelliertErfuellt = .offen := by
 
 /-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingaben: der Tag der Ausübung und der Tag der Bekanntgabe. Das ist eine
 zurückgerechnete Frist: das rechnerische Ende ist der Tag vor der Ausübung; fällt es auf einen freien Tag, ist offen, ob es auf den
-vorangehenden Werktag rückt (`Fristfunktion.rueckwaerts`). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig. -/
+vorangehenden Werktag rückt (`Fristfunktion.rueckwaerts`; der vorangehende Werktag zählt den Samstag mit, Lesart nach § 903 ABGB, beide Lesarten sind dort `offen`). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig. -/
 def meldungRechtzeitig (ausuebung bekanntgabe : Datum) : Wertung :=
   (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (ausuebung.toTag - 1)).rechtzeitig bekanntgabe.toTag
 
@@ -185,7 +185,7 @@ theorem fiktion_kdlg_offen :
     fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .nein = .nein := by decide +kernel
 
 /-- § 9 Satz 1 K-PRG: Erlöschen nach einem Jahr ohne Aufnahme oder bei mehr als sechs Monaten Unterbrechung; wie § 8 Abs 1 Stmk ProstG
-gerechnet: das Jahr mit `Datum.plusMonate` und offener Verschiebung des Fristendes, die Unterbrechung vom ersten Tag an (Lesart der Zählweise). -/
+gerechnet: das Jahr mit `Datum.plusMonate` und offener Verschiebung des Fristendes, die Unterbrechung vom ersten Tag an (Lesart der Zählweise; Verschiebung des Endes offen). -/
 def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) : Wertung :=
   let ende := Datum.plusMonate rechtskraft 12
   let aufnahmeVersaeumt : Wertung :=
@@ -193,15 +193,16 @@ def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (
   let unterbrochenZuLang : Wertung :=
     match unterbrochenSeit with
     | none => .nein
-    | some u => Wertung.ofBool (decide ((Datum.plusMonate u 6).toTag < heute.toTag))
+    | some u => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate u 6) heute)
   Wertung.oder aufnahmeVersaeumt unterbrochenZuLang
 
 /-- Grenzen wie in der Steiermark: Rechtskraft am 4. 1. 2027, Jahresende 4. 1. 2028 (Dienstag): am 4. 1. nicht erloschen, am 5. 1. ja; eine
-Unterbrechung ab 4. 1. 2027 ist am 4. 7. 2027 genau sechs Monate alt (nicht erloschen), am 5. 7. „mehr als sechs Monate“. -/
+Unterbrechung ab 4. 1. 2027 ist am 4. 7. 2027 genau sechs Monate alt (nicht erloschen), am Montag, 5. 7. `offen` (das Ende, Sonntag 4. 7., rückt eventuell auf den 5. 7.), am 6. 7. „mehr als sechs Monate“. -/
 theorem erloeschen_grenze :
     erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = .ja ∧
     erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = .nein ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .ja := by decide +kernel
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .offen ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 6⟩ = .ja := by decide +kernel
 
 /-- § 10 Abs 2 Satz 1 K-PRG: über die Sofortmaßnahme ist „binnen zwei Wochen“ ein schriftlicher Bescheid zu erlassen, „widrigenfalls die
 getroffene Maßnahme als aufgehoben gilt“. Eingaben: Tag der Maßnahme und Tag des Bescheids. `ja`: rechtzeitig (die Maßnahme bleibt). -/
