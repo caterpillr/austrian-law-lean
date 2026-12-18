@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Verwaltungsübertretungen nach dem Tiroler Rettungsdienstgesetz (§§ 15, 17 TRDG)
@@ -29,21 +30,25 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Befunde
 
-* **Eine Übertretung setzt ein bejahtes Tatbestandsmerkmal voraus** (`strafbar_nur_bei_ja`): Eine Verwaltungsübertretung liegt nur
-  vor, wenn das Merkmal (mutwillig, missbräuchlich oder beschädigt, verwechslungsfähig ohne Berechtigung) bejaht ist. Bei
-  „nein“ liegt keine Übertretung vor; bei „offen“ bleibt das Ergebnis offen und wird nicht als straflos ausgegeben.
-* **Ein verneintes Merkmal ist kein Tatbestand, ein offenes bleibt offen** (`nein_kein_tatbestand`, `offen_bleibt_offen`).
-* **Der Versuch steht der Vollendung gleich** (`versuch_wie_vollendung`): Die Strafbarkeit des Versuchs (§ 17 Abs 3) ändert das
-  Ergebnis nicht.
+* **Eine Übertretung setzt ein bejahtes Tatbestandsmerkmal oder einen bejahten Versuch voraus** (`strafbar_nur_bei_ja`;
+  ausgewiesen, folgt aus `Tat.ergebnis`): Bei „nein“ für beides liegt keine Übertretung vor; ist das Merkmal offen und der
+  Versuch nicht bejaht, bleibt das Ergebnis offen und wird nicht als straflos ausgegeben.
+* **Der Versuch ist eine eigene Eingabe** (`versuch_strafbar`, `versuch_ohne_vollendung_strafbar`): Auch wenn das Merkmal des
+  Buchstabens verneint oder offen ist, ist die Tat nach § 17 Abs 3 eine Übertretung, sobald ein Versuch bejaht ist
+  (feststehend schlägt offen). Ob ein bloßer Versuch vorliegt, ist eine Rechtsfrage und eine Wertung.
+* **Ein offenes Ergebnis wird durch Verfeinerung nie umgestoßen** (`ergebnis_monoton_vollendet`).
 * **Der Strafrahmen ist eine harte Obergrenze** (`strafe_grenze`): 5 000 Euro sind zulässig, 5 000,01 Euro nicht. Die Untergrenze
   regelt das Gesetz nicht.
 
 ## Lesarten und Anwendungen
 
-* **Lesart:** Die Tatbestandsmerkmale „mutwillig“, „missbräuchlich“, „beschädigt“ und verwechslungsfähig ähnlich sind
-  Wertungen und stehen als Parameter im Feld `wertung`. Das Modell entscheidet sie nicht.
-* **Lesart:** Die Berechtigung nach § 15 (Rettungseinrichtung im Sinn des § 2 Abs 3) ist in die Wertung des Merkmals c
-  eingerechnet. Eine feststehende Tatsache „ist Rettungseinrichtung“ wäre ein eigenes Feld; das Modell führt es nicht.
+* **Wertung je Merkmal:** „mutwillig“ (lit a), „missbräuchlich verwendet“ und „beschädigt“ (lit b, zwei Alternativen,
+  `litB`) und „ohne dazu berechtigt zu sein“ (lit c, `litC`) sind je eine Wertung; das Modell entscheidet sie nicht.
+* **Lesart:** § 17 Abs 3 („Der Versuch ist strafbar.“) gilt für alle Buchstaben des Abs 1. Das Modell führt den Versuch als
+  eigene Wertung, nicht als Eigenschaft des Merkmals; wo ein Versuch vorliegt und wo nicht (etwa bei „mutwillig veranlasst“),
+  beantwortet es nicht.
+* **Lesart:** Die Berechtigung nach § 15 (Rettungseinrichtung im Sinn des § 2 Abs 3) ist die Wertung `berechtigt` in `litC`;
+  ob jemand Rettungseinrichtung ist, ist eine Rechtsfrage und wird hier nicht entschieden.
 * **Anwendung:** Die Beispiele zeigen den Ablauf an erfundenen Sachverhalten.
 
 ## Nicht modelliert
@@ -59,26 +64,27 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.TRDG.Strafen
 
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
-/-- Der Buchstabe des § 17 Abs 1 TRDG, der in Frage steht. -/
-inductive Merkmal
-  /-- § 17 Abs 1 lit a: Alarmierung mutwillig veranlasst. -/
-  | alarmierung
-  /-- § 17 Abs 1 lit b: Einrichtung missbräuchlich verwendet oder beschädigt. -/
-  | einrichtung
-  /-- § 17 Abs 1 lit c: Bezeichnung „Rettungsdienst Tirol“ ohne Berechtigung geführt (§ 15). -/
-  | bezeichnung
-  deriving DecidableEq, Repr
+/-- § 17 Abs 1 lit a: Die Alarmierung wurde veranlasst und mutwillig. Die Wertung „mutwillig“ ist die Eingabe. -/
+def litA (mutwillig : Wertung) : Wertung := mutwillig
+
+/-- § 17 Abs 1 lit b: Einrichtung missbräuchlich verwendet **oder** beschädigt (zwei Alternativen, je eine Wertung). -/
+def litB (missbraeuchlichVerwendet beschaedigt : Wertung) : Wertung := Wertung.oder missbraeuchlichVerwendet beschaedigt
+
+/-- § 17 Abs 1 lit c: Die Bezeichnung „Rettungsdienst Tirol“ (oder eine verwechslungsfähige ähnliche) wird geführt (Tatfrage)
+    und die Person ist dazu nicht berechtigt (§ 15, Wertung `berechtigt`). Wird die Bezeichnung nicht geführt, ist lit c
+    verneint, auch wenn die Berechtigung offen ist. -/
+def litC (fuehrtBezeichnung : Bool) (berechtigt : Wertung) : Wertung :=
+  if fuehrtBezeichnung then Wertung.nicht berechtigt else .nein
 
 /-- Ein Sachverhalt. Alle Felder sind Pflichtfelder; es gibt keine Voreinstellung. -/
 structure Tat where
-  merkmal : Merkmal
-  /-- Das Tatbestandsmerkmal des gewählten Buchstabens (mutwillig, missbräuchlich oder beschädigt, verwechslungsfähig ohne
-      Berechtigung). Eine Wertung: `ja`, `nein` oder `offen`; das Modell entscheidet sie nicht. -/
-  wertung : Wertung
-  /-- § 17 Abs 3: nur der Versuch. -/
-  versuch : Bool
-  deriving Repr
+  /-- Das Tatbestandsmerkmal des Buchstabens ist verwirklicht (`litA`, `litB` oder `litC`). -/
+  vollendet : Wertung
+  /-- § 17 Abs 3: Es liegt ein Versuch vor (Wertung). -/
+  versuch : Wertung
+  deriving Repr, DecidableEq
 
 /-- Das Ergebnis der Prüfung: eine Verwaltungsübertretung, kein Tatbestand oder offen. -/
 inductive Ergebnis
@@ -87,35 +93,54 @@ inductive Ergebnis
   | offen
   deriving DecidableEq, Repr
 
-/-- Die Wertung im Ergebnis: `ja` heißt Übertretung, `nein` heißt kein Tatbestand, `offen` bleibt offen. -/
-def ergebnisAusWertung : Wertung → Ergebnis
-  | .ja => .verwaltungsuebertretung
-  | .nein => .keinTatbestand
-  | .offen => .offen
+/-- § 17 Abs 1 und 3: Eine Übertretung liegt vor, wenn das Merkmal verwirklicht ist oder ein Versuch vorliegt (feststehend
+    schlägt offen); kein Tatbestand, wenn beides verneint ist; sonst offen. -/
+def Tat.ergebnis (t : Tat) : Ergebnis :=
+  match t.vollendet, t.versuch with
+  | .ja, _ => .verwaltungsuebertretung
+  | _, .ja => .verwaltungsuebertretung
+  | .nein, .nein => .keinTatbestand
+  | _, _ => .offen
 
-/-- § 17 Abs 1 und 3: Strafbar ist die Tat, wenn das Merkmal bejaht ist; der Versuch ist der Vollendung gleichgestellt. -/
-def Tat.ergebnis (t : Tat) : Ergebnis := ergebnisAusWertung t.wertung
+/-- Die Ergebnisse bilden einen flachen Typ mit `offen` als Offen-Ausgang. -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
 
-/-- Eine Verwaltungsübertretung liegt nur vor, wenn die Wertung „ja“ ist (Kleene-Logik: nicht entschieden heißt nicht
-    übertreten, sondern offen). -/
-theorem strafbar_nur_bei_ja (t : Tat) (h : t.ergebnis = .verwaltungsuebertretung) : t.wertung = .ja := by
-  unfold Tat.ergebnis ergebnisAusWertung at h
-  cases hw : t.wertung <;> simp_all
+/-- Ausgewiesen (folgt aus `Tat.ergebnis`): Eine Verwaltungsübertretung liegt nur vor, wenn das Merkmal oder der Versuch
+    bejaht ist. -/
+theorem strafbar_nur_bei_ja (t : Tat) (h : t.ergebnis = .verwaltungsuebertretung) :
+    t.vollendet = .ja ∨ t.versuch = .ja := by
+  unfold Tat.ergebnis at h
+  cases hv : t.vollendet <;> cases hs : t.versuch <;> simp_all
 
-/-- Ausgewiesen (Entfaltung der Definition): Ist das Merkmal verneint, liegt kein Tatbestand vor (und keine Übertretung). -/
-theorem nein_kein_tatbestand (t : Tat) (h : t.wertung = .nein) : t.ergebnis = .keinTatbestand := by
+/-- Ausgewiesen (folgt aus `Tat.ergebnis`): Sind Merkmal und Versuch verneint, liegt kein Tatbestand vor. -/
+theorem nein_kein_tatbestand (t : Tat) (h1 : t.vollendet = .nein) (h2 : t.versuch = .nein) :
+    t.ergebnis = .keinTatbestand := by
+  unfold Tat.ergebnis
+  rw [h1, h2]
+
+/-- § 17 Abs 3: Ein bejahter Versuch macht die Tat strafbar, ob das Merkmal des Buchstabens verneint, offen oder bejaht ist. -/
+theorem versuch_strafbar (t : Tat) (h : t.versuch = .ja) : t.ergebnis = .verwaltungsuebertretung := by
+  unfold Tat.ergebnis
+  cases hv : t.vollendet <;> simp [h]
+
+/-- § 17 Abs 3: Auch bei verneintem Merkmal (nichts vollendet) ist ein bejahter Versuch eine Übertretung. -/
+theorem versuch_ohne_vollendung_strafbar :
+    (⟨.nein, .ja⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
+
+/-- Ausgewiesen (folgt aus `Tat.ergebnis`): Ist das Merkmal offen und der Versuch nicht bejaht, bleibt das Ergebnis offen:
+    weder Strafe noch Freispruch. -/
+theorem offen_bleibt_offen (t : Tat) (h : t.vollendet = .offen) (hs : t.versuch ≠ .ja) : t.ergebnis = .offen := by
   unfold Tat.ergebnis
   rw [h]
-  rfl
+  cases hs' : t.versuch <;> simp_all
 
-/-- § 17 Abs 3, ausgewiesen (Entfaltung der Definition): Der Versuch ändert das Ergebnis nicht; er ist wie die Vollendung strafbar. -/
-theorem versuch_wie_vollendung (t : Tat) : ({ t with versuch := true } : Tat).ergebnis = t.ergebnis := rfl
-
-/-- Ausgewiesen (Entfaltung der Definition). Offen bleibt offen: Ist die Wertung offen, gibt es keine Strafe und auch keinen Freispruch. -/
-theorem offen_bleibt_offen (t : Tat) (h : t.wertung = .offen) : t.ergebnis = .offen := by
-  unfold Tat.ergebnis
-  rw [h]
-  rfl
+/-- **Monotonie:** Wird die Wertung des Merkmals entschieden (bei festem Versuch), ändert das kein schon entschiedenes
+    Ergebnis. -/
+theorem ergebnis_monoton_vollendet (s : Wertung) :
+    Monoton (fun v : Wertung => Tat.ergebnis ⟨v, s⟩) := by
+  intro a a' h
+  cases a <;> cases a' <;> cases s <;>
+    simp_all [Tat.ergebnis, Verfeinerbar.Verfeinert, Wertung.Verfeinert]
 
 /-- § 17 Abs 1: Geldstrafe bis zu 5 000,– Euro, in Cent: 500 000. -/
 def hoechststrafeCent : Nat := 500000
@@ -128,16 +153,31 @@ theorem strafe_grenze : strafeZulaessig 500000 = true ∧ strafeZulaessig 500001
   decide
 
 /-- Beispiel (lit a, mutwillig bejaht): Die Alarmierung ist mutwillig veranlasst; Übertretung. -/
-example : (⟨.alarmierung, .ja, false⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
+example : (⟨litA .ja, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
 
-/-- Beispiel (lit b, Versuch, bejaht): Die Beschädigung wurde nur versucht und ist trotzdem strafbar. -/
-example : (⟨.einrichtung, .ja, true⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
+/-- Beispiel (lit b, Beschädigung nur versucht): Die Beschädigung blieb im Versuch stecken (Merkmal „beschädigt“ verneint,
+    Verwendung nicht missbräuchlich); der bejahte Versuch ist nach Abs 3 strafbar. -/
+example : (⟨litB .nein .nein, .ja⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
 
-/-- Beispiel (lit c, verneint): Die Person ist eine Rettungseinrichtung, die Bezeichnung ist also nicht unberechtigt; kein
+/-- Beispiel (lit b, zwei Alternativen): Ist die Einrichtung beschädigt, genügt das, auch wenn „missbräuchlich verwendet“
+    offen ist. -/
+example : litB .offen .ja = .ja := by decide
+
+/-- Beispiel (lit c, verneint): Die Person ist berechtigt (Rettungseinrichtung), die Bezeichnung ist nicht unberechtigt; kein
     Tatbestand. -/
-example : (⟨.bezeichnung, .nein, false⟩ : Tat).ergebnis = .keinTatbestand := by decide
+example : (⟨litC true .ja, .nein⟩ : Tat).ergebnis = .keinTatbestand := by decide
+
+/-- Beispiel (lit c, ohne Bezeichnung): Wer die Bezeichnung nicht führt, erfüllt lit c nicht, auch wenn die Berechtigung offen
+    ist. -/
+example : litC false .offen = .nein := by decide
+
+/-- Beispiel (lit c, bejaht): Die Bezeichnung wird ohne Berechtigung geführt. -/
+example : (⟨litC true .nein, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
 
 /-- Beispiel (offen): Ob die Alarmierung mutwillig war, ist nicht entschieden; das Ergebnis ist offen. -/
-example : (⟨.alarmierung, .offen, false⟩ : Tat).ergebnis = .offen := by decide
+example : (⟨litA .offen, .nein⟩ : Tat).ergebnis = .offen := by decide
+
+/-- Beispiel (feststehend schlägt offen): Ist das Merkmal offen, der Versuch aber bejaht, steht die Übertretung fest. -/
+example : (⟨litA .offen, .ja⟩ : Tat).ergebnis = .verwaltungsuebertretung := by decide
 
 end AustrianLawLean.TRDG.Strafen

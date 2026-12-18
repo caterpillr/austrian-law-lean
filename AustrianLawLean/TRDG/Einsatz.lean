@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+
 /-!
 # Leistungsbegriffe des öffentlichen Rettungsdienstes in Tirol (§ 2 Abs 1 und 2 TRDG)
 
@@ -25,22 +28,32 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Befunde
 
-* **Die Notfallrettung hat Vorrang vor dem Krankentransport** (`notfall_vorrang`): Ist jemand Notfallpatient, ist die
-  Leistung Notfallrettung, gleichgültig, ob ein Arzt den Transport für notwendig hält oder ob er intensivpflichtig ist.
-* **Notfallrettung und qualifizierter Krankentransport schließen einander aus** (`krankentransport_nie_notfall`): Ein
+* **Die Notfallrettung hat Vorrang vor dem Krankentransport** (`notfall_vorrang`; ausgewiesen, folgt aus `leistung`): Ist
+  jemand Notfallpatient (Gefahr bejaht), ist die Leistung Notfallrettung, gleichgültig, ob ein Arzt den Transport für
+  notwendig hält oder ob er intensivpflichtig ist.
+* **Ist die Gefahr offen, ist die Einordnung offen** (`gefahr_offen_ist_offen`, `leistung_monoton_gefahr`): Notfallrettung und
+  Krankentransport schließen einander aus; ob die Person ein Notfallpatient ist, entscheidet daher, welcher Leistungsbegriff
+  gilt, und das Modell entscheidet die Gefahr nicht. Wird die Gefahr entschieden, ändert das nie ein schon entschiedenes
+  Ergebnis.
+* **Notfallrettung und qualifizierter Krankentransport schließen einander aus** (`krankentransport_nie_notfall`; ausgewiesen):
+  Ein
   Transport nach § 2 Abs 2 setzt voraus, dass die Person kein Notfallpatient ist; das folgt aus dem Wortlaut („die keine
   Notfallpatienten sind“).
-* **Die Intensiv-Ausnahme betrifft nur den Krankentransport** (`intensiv_ausnahme`): Ein fachärztlich begleiteter
-  Intensivpatient ohne Notfall fällt unter keinen Leistungsbegriff dieses Gesetzes; ein Notfallpatient bleibt
-  Notfallrettung (`notfall_vorrang`).
-* **Der Krankentransport verlangt die Begleitung mit Rettungsmitteln** (`krankentransport_braucht_begleitung`): Ein ärztlich
-  notwendiger Transport mit Taxi oder Fahrtendienst fällt nicht unter § 2 Abs 2 (das Modell prüft nur das Feld).
+* **Die Intensiv-Ausnahme betrifft nur den Krankentransport** (`intensiv_ausnahme`; ausgewiesen): Ein fachärztlich begleiteter
+  Intensivpatient ohne Notfall fällt nicht unter § 2 Abs 2; das Modell kennt nur § 2 Abs 1 und 2 und sagt daher
+  `keinLeistungsbegriff` im Sinn dieser beiden Absätze, nicht „unter keine Bestimmung des Gesetzes“. Ein Notfallpatient
+  bleibt Notfallrettung (`notfall_vorrang`).
+* **Der Krankentransport verlangt Begleitung und Rettungsmittel** (`krankentransport_braucht_begleitung`,
+  `krankentransport_braucht_rettungsmittel`; ausgewiesen): Ein ärztlich notwendiger Transport mit Taxi oder Fahrtendienst
+  fällt nicht unter § 2 Abs 2 (das Modell prüft die beiden Felder getrennt).
 
 ## Annahmen und Lesarten
 
-* **Lesart:** Die Gefahr nach § 2 Abs 1 lit a („wenn sie nicht unverzüglich … erhalten“) wird als Tatfrage im Feld
-  `gefahrOhneVersorgung` geführt: Das Feld ist wahr, wenn ohne unverzügliche Versorgung Lebensgefahr oder die Gefahr schwerer
-  gesundheitlicher Schäden bestünde. Das Modell bewertet sie nicht; das Rettungspersonal oder der Arzt stellt sie fest.
+* **Wertung:** Die Gefahr nach § 2 Abs 1 lit a („Lebensgefahr oder die Gefahr schwerer gesundheitlicher Schäden“, „wenn sie
+  nicht unverzüglich … erhalten“) ist ein unbestimmter Rechtsbegriff und steht als `Wertung` im Feld `gefahrOhneVersorgung`
+  (Voreinstellung gibt es nicht; `offen` ist darstellbar). Das Modell bewertet sie nicht.
+* **Lesart:** „Ärzten und/oder Sanitätern“ und „Rettungsfahrzeugen oder Hubschraubern“ sind zwei Merkmale; sie stehen in zwei
+  Feldern (`begleitetAerzteSanitaeter`, `rettungsfahrzeugOderHubschrauber`), beide Tatfragen.
 * **Lesart:** „Aufgrund ärztlicher Beurteilung notwendig“ ist ein Feld (`aerztlichNotwendig`), das die Tatfrage, ob eine
   ärztliche Beurteilung vorliegt, die den Transport für notwendig erklärt, beantwortet. Das Modell prüft nicht, ob die Beurteilung
   richtig ist.
@@ -49,101 +62,143 @@ Rettungsdienst bei Vfgh, Vwgh und Lvwg: jeweils 0 Treffer.
 
 ## Nicht modelliert
 
-* Ob die Begleitung und das Rettungsmittel tatsächlich gestellt werden, ist eine Tatfrage (Feld `begleitetMitRettungsmittel`).
+* Ob die Begleitung und das Rettungsmittel tatsächlich gestellt werden, ist eine Tatfrage (Felder `begleitetAerzteSanitaeter`
+  und `rettungsfahrzeugOderHubschrauber`); die Ausgestaltung der Sanitäter nach dem Sanitätergesetz ist nicht modelliert.
 * § 2 Abs 3 bis 11 (Rettungseinrichtung, Flugrettung, Meldung, Disponierung, Alarmierung, Bergrettung, Höhlenrettung,
   Wasserrettung): Definitionen ohne eigene Rechtsfolge im Modell.
 * Die Verträge nach § 3 und § 4 (Vergabe, Mindestinhalte, Frist von der Alarmierung bis zum Ausrücken): vertragliche Regeln,
   keine Eigenschaft einer einzelnen Person.
-* Der Gefahrenbegriff selbst (Lebensgefahr, schwere Schäden) und die ärztliche Beurteilung: Tatfragen, im Modell Eingaben.
+* Der Gefahrenbegriff selbst (Lebensgefahr, schwere Schäden): im Modell eine Wertung als Eingabe; die ärztliche Beurteilung
+  ist eine Tatfrage, ebenfalls Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.TRDG.Einsatz
 
-/-- Tatsachen über eine Person, die Hilfe braucht. Alle Felder sind Pflichtfelder; es gibt keine Voreinstellung. -/
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
+
+/-- Tatsachen und Wertungen über eine Person, die Hilfe braucht. Alle Felder sind Pflichtfelder; es gibt keine
+    Voreinstellung. -/
 structure Person where
   /-- § 2 Abs 1 lit a: Lebensgefahr oder Gefahr schwerer gesundheitlicher Schäden, wenn die Person nicht unverzüglich die
-      erforderliche medizinische Versorgung erhält (Lesart, Tatfrage). -/
-  gefahrOhneVersorgung : Bool
+      erforderliche medizinische Versorgung erhält (unbestimmter Rechtsbegriff: Wertung). -/
+  gefahrOhneVersorgung : Wertung
   /-- § 2 Abs 2: aufgrund ärztlicher Beurteilung notwendiger Transport (Tatfrage). -/
   aerztlichNotwendig : Bool
   /-- § 2 Abs 2, Ausnahme: fachärztlich begleiteter Intensivpatient (Tatfrage). -/
   intensivFachaerztlichBegleitet : Bool
-  /-- § 2 Abs 2: Transport unter Begleitung von Ärzten und/oder Sanitätern mit Rettungsfahrzeugen oder Hubschraubern
-      (Tatfrage: die Ausführung, nicht die Wahl eines Taxis oder Fahrtendienstes). -/
-  begleitetMitRettungsmittel : Bool
+  /-- § 2 Abs 2: Transport unter Begleitung von Ärzten und/oder Sanitätern im Sinn des Sanitätergesetzes (Tatfrage). -/
+  begleitetAerzteSanitaeter : Bool
+  /-- § 2 Abs 2: Transport mit Rettungsfahrzeugen oder Hubschraubern, nicht mit Taxi oder Fahrtendienst (Tatfrage). -/
+  rettungsfahrzeugOderHubschrauber : Bool
   deriving Repr, DecidableEq
 
-/-- Die Person ist ein Notfallpatient im Sinn des § 2 Abs 1 lit a. -/
-def Person.notfallpatient (p : Person) : Bool := p.gefahrOhneVersorgung
-
-/-- Der Leistungsbegriff, unter den der Einsatz fällt. -/
+/-- Der Leistungsbegriff, unter den der Einsatz fällt. `offen`: Das hängt an der offenen Gefahrenwertung. -/
 inductive Leistung
   | notfallrettung
   | qualifizierterKrankentransport
   | keinLeistungsbegriff
+  | offen
   deriving Repr, DecidableEq
 
+/-- Die Voraussetzungen des qualifizierten Krankentransports außer „keine Notfallpatienten“ (§ 2 Abs 2): ärztlich
+    notwendig, Begleitung, Rettungsfahrzeug oder Hubschrauber, keine fachärztlich begleiteten Intensivpatienten. -/
+def Person.krankentransportMoeglich (p : Person) : Bool :=
+  p.aerztlichNotwendig && !p.intensivFachaerztlichBegleitet && p.begleitetAerzteSanitaeter &&
+    p.rettungsfahrzeugOderHubschrauber
+
 /-- Einordnung nach § 2 Abs 1 und 2: Notfallrettung hat Vorrang. Der qualifizierte Krankentransport setzt voraus, dass die
-    Person kein Notfallpatient ist, dass eine ärztliche Beurteilung die Fahrt für notwendig hält, dass die Begleitung mit
-    Rettungsmitteln stattfindet und dass die Ausnahme für fachärztlich begleitete Intensivpatienten nicht greift. -/
+    Person kein Notfallpatient ist (Gefahr verneint) und die Voraussetzungen von `krankentransportMoeglich` vorliegen. Ist
+    die Gefahr offen, ist die Einordnung offen: Feststehend ist nichts, was einen der beiden Ausgänge ausschließt (der
+    Notfall wäre Notfallrettung, sonst entscheidet `krankentransportMoeglich`; der Unterschied zwischen den beiden
+    Verfeinerungen besteht in jedem Fall). -/
 def leistung (p : Person) : Leistung :=
-  if p.notfallpatient then .notfallrettung
-  else if p.aerztlichNotwendig && !p.intensivFachaerztlichBegleitet && p.begleitetMitRettungsmittel then
-    .qualifizierterKrankentransport
-  else .keinLeistungsbegriff
+  match p.gefahrOhneVersorgung with
+  | .ja => .notfallrettung
+  | .offen => .offen
+  | .nein => if p.krankentransportMoeglich then .qualifizierterKrankentransport else .keinLeistungsbegriff
 
-/-- Vorrang (§ 2 Abs 1 vor Abs 2): Ein Notfallpatient ist immer Notfallrettung, egal was die übrigen Felder sagen. -/
-theorem notfall_vorrang (p : Person) (h : p.notfallpatient = true) : leistung p = .notfallrettung := by
+/-- Vorrang (§ 2 Abs 1 vor Abs 2), ausgewiesen (folgt aus `leistung`): Ein Notfallpatient ist immer Notfallrettung, egal was
+    die übrigen Felder sagen. -/
+theorem notfall_vorrang (p : Person) (h : p.gefahrOhneVersorgung = .ja) : leistung p = .notfallrettung := by
   unfold leistung
-  simp [h]
+  rw [h]
 
-/-- Der qualifizierte Krankentransport betrifft nie einen Notfallpatienten (§ 2 Abs 2: „die keine Notfallpatienten sind“). -/
+/-- Ausgewiesen (folgt aus `leistung`): Der qualifizierte Krankentransport betrifft nie einen Notfallpatienten (§ 2 Abs 2:
+    „die keine Notfallpatienten sind“); die Gefahr ist dann verneint. -/
 theorem krankentransport_nie_notfall (p : Person) (h : leistung p = .qualifizierterKrankentransport) :
-    p.notfallpatient = false := by
+    p.gefahrOhneVersorgung = .nein := by
   unfold leistung at h
-  cases hn : p.notfallpatient
-  · rfl
-  · simp [hn] at h
+  cases hg : p.gefahrOhneVersorgung <;> simp_all
 
-/-- § 2 Abs 2: Ein qualifizierter Krankentransport setzt die Begleitung mit Rettungsmitteln voraus; ohne sie ist der Transport
-    kein Leistungsbegriff dieses Gesetzes. -/
+/-- Ausgewiesen (folgt aus `leistung`), § 2 Abs 2: Ein qualifizierter Krankentransport setzt die Begleitung durch Ärzte
+    und/oder Sanitäter voraus. -/
 theorem krankentransport_braucht_begleitung (p : Person)
-    (h : leistung p = .qualifizierterKrankentransport) : p.begleitetMitRettungsmittel = true := by
+    (h : leistung p = .qualifizierterKrankentransport) : p.begleitetAerzteSanitaeter = true := by
   unfold leistung at h
-  by_cases hn : p.notfallpatient = true
-  · simp [hn] at h
-  · by_cases hb : p.begleitetMitRettungsmittel = true
-    · exact hb
-    · simp [hn, hb] at h
+  cases hg : p.gefahrOhneVersorgung <;> simp_all [Person.krankentransportMoeglich]
 
-/-- Die Intensiv-Ausnahme des § 2 Abs 2 nimmt einen Transport aus dem Krankentransport, nicht aus der Notfallrettung
-    heraus: Ein fachärztlich begleiteter Intensivpatient ohne Notfall ist kein Krankentransport. -/
-theorem intensiv_ausnahme (p : Person) (hn : p.notfallpatient = false)
+/-- Ausgewiesen (folgt aus `leistung`), § 2 Abs 2: Ein qualifizierter Krankentransport setzt Rettungsfahrzeug oder
+    Hubschrauber voraus; Taxi oder Fahrtendienst genügen nicht. -/
+theorem krankentransport_braucht_rettungsmittel (p : Person)
+    (h : leistung p = .qualifizierterKrankentransport) : p.rettungsfahrzeugOderHubschrauber = true := by
+  unfold leistung at h
+  cases hg : p.gefahrOhneVersorgung <;> simp_all [Person.krankentransportMoeglich]
+
+/-- Ausgewiesen (folgt aus `leistung`), § 2 Abs 2 letzter Halbsatz: Ein fachärztlich begleiteter Intensivpatient ohne
+    Notfall ist kein qualifizierter Krankentransport im Sinn dieser beiden Absätze. -/
+theorem intensiv_ausnahme (p : Person) (hn : p.gefahrOhneVersorgung = .nein)
     (hi : p.intensivFachaerztlichBegleitet = true) : leistung p = .keinLeistungsbegriff := by
   unfold leistung
-  simp [hn, hi]
+  simp [hn, Person.krankentransportMoeglich, hi]
+
+/-- Ist die Gefahr offen, ist die Einordnung offen, welche Werte die übrigen Felder auch haben. -/
+theorem gefahr_offen_ist_offen (p : Person) (h : p.gefahrOhneVersorgung = .offen) : leistung p = .offen := by
+  unfold leistung
+  rw [h]
+
+/-- Die Einordnung ist flach: `offen` und die drei entschiedenen Ergebnisse (Schnittstelle der Offen-Ausgänge). -/
+instance : Verfeinerbar Leistung := Verfeinerbar.flach Leistung.offen
+
+/-- **Monotonie:** Wird die Gefahrenwertung entschieden (verfeinert), ändert das nie ein schon entschiedenes Ergebnis;
+    `offen` wird höchstens zu einem entschiedenen Ergebnis. Die übrigen Felder bleiben fest. -/
+theorem leistung_monoton_gefahr (p : Person) :
+    Monoton (fun g : Wertung => leistung { p with gefahrOhneVersorgung := g }) := by
+  intro a a' h
+  cases a <;> cases a' <;> simp_all [leistung, Verfeinerbar.Verfeinert, Wertung.Verfeinert]
 
 /-- Beispiel (Notfall): Lebensgefahr ohne sofortige Versorgung; der Notfall gilt auch dann, wenn kein Arzt den Transport
     bestellt hat. -/
-example : leistung ⟨true, false, false, false⟩ = .notfallrettung := by decide
+example : leistung ⟨.ja, false, false, false, false⟩ = .notfallrettung := by decide
 
-/-- Beispiel (Krankentransport): kein Notfall, ärztlich notwendiger Transport, kein Intensivpatient. -/
-example : leistung ⟨false, true, false, true⟩ = .qualifizierterKrankentransport := by decide
-
-/-- Beispiel (kein Krankentransport ohne Rettungsmittel): ärztlich notwendig, kein Intensivpatient, aber ein Taxi statt
+/-- Beispiel (Krankentransport): kein Notfall, ärztlich notwendiger Transport, kein Intensivpatient, Begleitung und
     Rettungsfahrzeug. -/
-example : leistung ⟨false, true, false, false⟩ = .keinLeistungsbegriff := by decide
+example : leistung ⟨.nein, true, false, true, true⟩ = .qualifizierterKrankentransport := by decide
+
+/-- Beispiel (kein Krankentransport ohne Rettungsfahrzeug): ärztlich notwendig, begleitet, aber mit dem Taxi. -/
+example : leistung ⟨.nein, true, false, true, false⟩ = .keinLeistungsbegriff := by decide
+
+/-- Beispiel (kein Krankentransport ohne Begleitung): ärztlich notwendig, Rettungsfahrzeug, aber ohne Arzt oder Sanitäter. -/
+example : leistung ⟨.nein, true, false, false, true⟩ = .keinLeistungsbegriff := by decide
 
 /-- Beispiel (kein Leistungsbegriff): ärztlich notwendiger Transport eines fachärztlich begleiteten Intensivpatienten ohne
     Notfall. -/
-example : leistung ⟨false, true, true, true⟩ = .keinLeistungsbegriff := by decide
+example : leistung ⟨.nein, true, true, true, true⟩ = .keinLeistungsbegriff := by decide
 
 /-- Beispiel (kein Leistungsbegriff): kein Notfall und keine ärztliche Beurteilung. -/
-example : leistung ⟨false, false, false, false⟩ = .keinLeistungsbegriff := by decide
+example : leistung ⟨.nein, false, false, false, false⟩ = .keinLeistungsbegriff := by decide
 
 /-- Beispiel für den Vorrang: Notfall trotz Intensivbegleitung. -/
-example : leistung ⟨true, true, true, true⟩ = .notfallrettung := by decide
+example : leistung ⟨.ja, true, true, true, true⟩ = .notfallrettung := by decide
+
+/-- Beispiel (offen): Ob Lebensgefahr besteht, ist nicht entschieden; der Transport wäre je nach Antwort Notfallrettung oder
+    qualifizierter Krankentransport, die Einordnung ist offen. -/
+example : leistung ⟨.offen, true, false, true, true⟩ = .offen := by decide
+
+/-- Beispiel für die Verfeinerung desselben Falls: Wird die Gefahr verneint, entsteht der Krankentransport, wird sie bejaht,
+    die Notfallrettung (zwei verschiedene entschiedene Ausgänge). -/
+example : leistung ⟨.nein, true, false, true, true⟩ ≠ leistung ⟨.ja, true, false, true, true⟩ := by decide
 
 end AustrianLawLean.TRDG.Einsatz
