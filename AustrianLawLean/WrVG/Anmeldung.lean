@@ -61,16 +61,16 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 Norm heißt im RIS „VeranstaltungsG Wr 2020“. Justiz und VfGH nicht abgefragt (Verwaltungsrecht). Rechtssätze zu den Pflichten
 dieses Moduls:
 * **VwGH Ra 2026/02/0041** (29. 6. 2026, `ECLI:AT:VWGH:2026:RA2026020041.L04`; Normen § 17 Abs 1, § 18 Abs 3, § 4 Abs 2 Z 8
-  Wr. VG): „Im Zusammenhang mit der Verwendung pyrotechnischer Gegenstände im Sinne des § 4 Abs. 2 Z 8 Wr. VG besteht eine
+  Wr. VG): »Im Zusammenhang mit der Verwendung pyrotechnischer Gegenstände im Sinne des § 4 Abs. 2 Z 8 Wr. VG besteht eine
   Anmeldepflicht nach § 17 Abs. 1 Wr. VG schon dann, wenn der Einsatz pyrotechnischer Gegenstände entsprechend den Vorgaben und
   Auflagen im Bescheid, mit dem die Veranstaltungsstätte […] gemäß § 18 Abs. 3 Wr. VG als speziell geeignet festgestellt wurde,
-  vorgesehen ist.“ Das Modell wendet das an: Ist der Einsatz vorgesehen, trifft § 4 Abs 2 Z 8 zu (`pyro_vorgesehen_anmeldepflichtig`,
+  vorgesehen ist.« Das Modell wendet das an: Ist der Einsatz vorgesehen, trifft § 4 Abs 2 Z 8 zu (`pyro_vorgesehen_anmeldepflichtig`,
   Anwendung auf eine unter 300 Personen kleine Veranstaltung; die Entscheidung betraf ein Stadion).
-* **VwGH Ra 2023/02/0015** (27. 11. 2025, `ECLI:AT:VWGH:2025:RA2023020015.L04`; Normen § 5 Z 4, § 4 Abs 2, § 18 Abs 1 Wr. VG): Eine
-  Kindereisenbahn, die zur Fortbewegung von Kindern auf einer Lok verwendet wird, ist ein Fahrgeschäft; sie „kann unter die
-  ‚einfachen fliegenden Bauten und Anlagen in Volksbelustigungsorten ohne Gefährdung für die in § 18 Abs. 1 genannten
-  Schutzinteressen‘ in Form einer Modellbahn im Sinn des § 5 Z 4 Wr. VG zu subsumieren sein, für die eine Anzeigepflicht
-  besteht“. Der Rechtssatz sagt „kann“: Die Einordnung bleibt eine Wertung (`Veranstaltung.einfacherBau`); das Modell lässt sie
+* **VwGH Ra 2023/02/0015** (27. 11. 2025, Entscheidungstext `ECLI:AT:VWGH:2025:RA2023020015.L00`; Normen § 5 Z 4, § 4 Abs 2, § 18 Abs 1 Wr. VG): Eine
+  Kindereisenbahn, die zur Fortbewegung von Kindern auf einer Lok verwendet wird, ist ein Fahrgeschäft; sie »kann unter die
+  „einfachen fliegenden Bauten und Anlagen in Volksbelustigungsorten ohne Gefährdung für die in § 18 Abs. 1 genannten
+  Schutzinteressen“ in Form einer Modellbahn im Sinn des § 5 Z 4 Wr. VG zu subsumieren sein, für die eine Anzeigepflicht
+  besteht«. Der Entscheidungstext (die Rechtssätze zu dieser Entscheidung sind nicht gelesen) sagt »kann«: Die Einordnung bleibt eine Wertung (`Veranstaltung.einfacherBau`); das Modell lässt sie
   offen, bis sie jemand trifft. Ist sie entschieden, folgt `einfacherBau_anzeige` bzw. `schaustellerei_ohne_einfachen_bau_anmeldepflichtig`.
 
 ## Befunde

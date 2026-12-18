@@ -35,10 +35,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht Vwgh --text` (6 Rechtssätze). **Keiner betrifft die
-Fristen dieses Moduls.** Zur Anmeldung selbst steht VwGH Ra 2025/02/0144 (16. 10. 2025, `ECLI:AT:VWGH:2025:RA2025020144.L01`): „Bei den
+Fristen dieses Moduls.** Zur Anmeldung selbst steht VwGH Ra 2025/02/0144 (16. 10. 2025, `ECLI:AT:VWGH:2025:RA2025020144.L01`): »Bei den
 Übertretungen der § 17 Abs. 1 und 18 Wr. VG handelt es sich um Ungehorsamsdelikte iSd § 5 Abs. 1 VStG, sodass nach der in § 5 Abs. 1
 zweiter Satz VStG normierten Vermutung das Verschulden in der Form von Fahrlässigkeit anzunehmen ist, es sei denn, ein Beschuldigter
-macht glaubhaft, dass ihn an der Verletzung der Verwaltungsvorschrift kein Verschulden trifft.“ Das Verschulden modelliert dieses
+macht glaubhaft, dass ihn an der Verletzung der Verwaltungsvorschrift kein Verschulden trifft.« Das Verschulden modelliert dieses
 Modul nicht.
 
 ## Befunde

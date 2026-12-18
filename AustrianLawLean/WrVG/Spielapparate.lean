@@ -29,7 +29,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht Vwgh --text` (6 Rechtssätze, alle gelesen).
-* **VwGH Ra 2021/02/0172** (9. 11. 2022, `ECLI:AT:VWGH:2022:RA2021020172.L03`; Normen § 15 Abs 1 Wr. VG): „Die gesetzliche Bestimmung
+* **VwGH Ra 2021/02/0172** (9. 11. 2022, `ECLI:AT:VWGH:2022:RA2021020172.L03`; Normen § 15 Abs 1 Wr. VG): »Die gesetzliche Bestimmung
   des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 gestattet den entgeltlichen Betrieb von nicht als Glücksspielapparate zu
   beurteilenden Spielapparaten unter zwei Voraussetzungen. Erstens darf der Einsatz pro Spiel den Betrag von einem Euro nicht
   übersteigen. Zweitens darf die in Aussicht gestellte Vermögensleistung in Form von Waren den Gegenwert von höchstens fünf Euro
@@ -39,7 +39,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   Wiener Veranstaltungsgesetz 2020 entspreche, erweist sich als unzutreffend. Eine derartige Ausgestaltung hätte nämlich eine
   Umgehung der normierten Wertgrenze von fünf Euro zur Folge […] Die ausgegebenen ‚Tickets‘, die gesammelt und in der Folge gegen
   Vermögensleistungen in Form von Waren eingetauscht werden können, sind daher als Wertgutscheine zu qualifizieren, die vom
-  Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.“ Der Rechtssatz (Normenkette § 15 Abs 1) nennt
+  Anwendungsbereich des § 15 Abs. 1 Wiener Veranstaltungsgesetz 2020 explizit ausgenommen sind.« Der Rechtssatz (Normenkette § 15 Abs 1) nennt
   Einsatz- und Wertgrenze, die im Gesetz in Abs 2 stehen, und fügt die Auslegung hinzu: Ein Gewinn, der erst über gesammelte
   Tickets (Wertgutscheine) zu einer Ware im Wert von 24 Euro führt, umgeht die Wertgrenze. Das Modell kennt kein Gerät, sondern nur die Gewinnart; die Einordnung der Tickets als Wertgutschein (`Gewinn.geldOderWertgutschein`)
   ist Eingabe, nach dem Rechtssatz zu treffen. `ticket_gewinn_unzulaessig` zeigt nur die Folge nach Abs 2 für beide Einordnungen (Anwendung).
@@ -65,7 +65,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 * **Lesart (Fläche pro Gerät):** „pro Unterhaltungsspielapparat mindestens eine Fläche von fünf Quadratmetern“ rechnet das Modell
   als Nutzfläche gleich oder größer 5 mal Gerätezahl (die Fläche muss nicht frei, nur vorhanden sein).
 * Die Anzeige (Abs 3: Gutachten, Inhalt), die Kennzeichnung (Abs 2 Satz 1), die Ausnahme des Abs 6 (Kinderunterhaltungsapparate,
-  rein mechanische Geräte, sportlicher Wettbewerb; dazu VwGH Ra 2023/02/0015, `ECLI:AT:VWGH:2025:RA2023020015.L06`: Eine Kindereisenbahn ist
+  rein mechanische Geräte, sportlicher Wettbewerb; dazu VwGH Ra 2023/02/0015, Entscheidungstext `ECLI:AT:VWGH:2025:RA2023020015.L00`: Eine Kindereisenbahn ist
   nicht schon deshalb ein Kinderunterhaltungsapparat, weil nur Kinder sie benutzen), die persönliche Bewilligung (§ 13) und die Strafen
   (§ 43 Abs 3 Z 4, siehe `WrVG.Betrieb`).
 
