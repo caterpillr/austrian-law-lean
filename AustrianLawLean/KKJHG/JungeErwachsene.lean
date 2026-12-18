@@ -18,12 +18,14 @@ jeweiligen grammatikalischen Form tritt.“
 
 ## Lesarten
 
-* **Junger Erwachsener.** § 48 definiert den Begriff nicht (andere Paragraphen sind nicht gelesen); das Modell liest 18 bis vor Vollendung des 21. Lebensjahres
+* **Junger Erwachsener.** § 48 definiert den Begriff nicht (andere Paragraphen sind nicht gelesen, ausgenommen Abs 3 des § 48); das Modell liest 18 bis vor Vollendung des 21. Lebensjahres
   (wie in den anderen Dateien dieser Familie). Abs 3 ersetzt nur die Worte „Kinder oder Jugendliche“ und definiert den
   Begriff nicht. **Lesart.**
 * **Präsens „gewährt werden“.** Abs 1 verlangt, dass zum Zeitpunkt der Vollendung des 18. Lebensjahres Erziehungshilfen
   „gewährt werden“. Das Modell liest Präsens und Präteritum (Wien: „gewährt wurden“) gleich: Die Erziehungshilfe lief am
   18. Geburtstag. **Lesart.** Ob eine davor schon beendete Hilfe zählt, ist damit offen.
+* **„wenn“.** Abs 1 sagt „können … gewährt werden, wenn …“, nicht „nur wenn“. Das Modell liest die Erziehungshilfe bei 18 als notwendige
+  Bedingung, weil § 48 die einzige gelesene Grundlage ist. **Lesart.**
 * **Feststehend vor offen.** Alter, fehlende Erziehungshilfe bei 18 und fehlende Zustimmung sind Tatsachen; stehen sie fest,
   ist die Antwort „nein“, auch wenn die beiden Wertungen offen sind.
 * **Wertungen.** „Dringend notwendig“ (Abs 1) und „solange … notwendig“ (Abs 2) sind Wertungen des Trägers.
@@ -38,16 +40,19 @@ und liefert für Kärnten nichts Gesondertes). Keine Rechtsprechung zu § 48 im 
 
 * **Gleiche Altersgrenze wie in Wien und Oberösterreich**: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie
   die Wertungen ausfallen (`keine_hilfe_ab_21`).
-* **Anders als Oberösterreich ist keine schriftliche Vereinbarung vorgesehen**: Das Modell kennt in Kärnten kein Vereinbarungsfeld.
-  Ein Beispiel mit „ja“-Wertungen zeigt die Antwort „ja“ (`ohne_vereinbarung_ist_kein_hindernis`); eine allgemeine Aussage für alle Alter folgt daraus nicht.
+* **§ 48 nennt keine schriftliche Vereinbarung** (anders als § 48 Abs 2 Oö. KJHG): Das Modell kennt in Kärnten kein Vereinbarungsfeld.
+  Abs 3 erklärt aber „die Bestimmungen dieses Gesetzes“ für anwendbar (anstelle der Worte „Kinder oder Jugendliche“ tritt „junger Erwachsener“);
+  ob eine andere Bestimmung eine Vereinbarung oder einen Hilfeplan verlangt, ist nicht gelesen und nicht modelliert. Das Beispiel `beispiel_alle_ja`
+  zeigt nur, was § 48 allein ergibt.
+* **Befugnis, keine Pflicht.** „können … gewährt werden“: `ja` heißt, die Hilfe darf gewährt werden.
 * **Betreuung bei Angehörigen ist anders gefasst als in Wien**: Kärnten nennt nahe Angehörige, Wien Verwandte und Verschwägerte bis zum dritten Grad. § 48 bestimmt den Kreis in Kärnten nicht näher. Das ist ein Befund über den Wortlaut,
   nicht über die Praxis; das Modell bildet den Kreis nicht ab.
 
 ## Nicht modelliert
 
 * Die Wahl der Hilfeart und die Frage, wer „nahe Angehörige“ sind: nicht geführt.
-* Abs 3: Die übrigen Bestimmungen des Gesetzes gelten für junge Erwachsene sinngemäß. Diese Bestimmungen (etwa Kostenersatz)
-  sind hier nicht gelesen.
+* Abs 3 (gelesen, Wortlaut oben): Die übrigen Bestimmungen des Gesetzes gelten für junge Erwachsene mit dem Austausch der Worte. Diese
+  Bestimmungen (etwa Kostenersatz, Hilfeplan, Vereinbarung) sind hier nicht gelesen und nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,8 +103,9 @@ theorem ohne_zustimmung_nein (l : Lage) (h : l.zustimmung = false) :
     hilfeMoeglich l = Wertung.Wertung.nein := by
   simp [hilfeMoeglich, h]
 
-/-- Anders als in Oberösterreich: Kärnten kennt kein Vereinbarungsfeld. Beispiel (19 Jahre, alle Voraussetzungen und Wertungen „ja“): die Antwort ist „ja“. -/
-theorem ohne_vereinbarung_ist_kein_hindernis :
+/-- Beispiel (19 Jahre, alle Voraussetzungen und Wertungen „ja“): nach § 48 allein ist die Antwort „ja“. Das Modell hat kein
+Vereinbarungsfeld; was Abs 3 über andere Bestimmungen bringt, ist nicht modelliert (Beispiel, keine Allaussage über Vereinbarungen). -/
+theorem beispiel_alle_ja :
     hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true,
                     dringendNotwendig := Wertung.Wertung.ja, weiterNotwendig := Wertung.Wertung.ja }
       = Wertung.Wertung.ja := by

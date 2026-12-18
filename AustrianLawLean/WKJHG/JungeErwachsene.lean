@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Wiener Kinder- und Jugendhilfegesetz 2013: Hilfen für junge Erwachsene (§ 33) und Rückwirkung des Kostenersatzes (§ 36 Abs 1)
@@ -21,11 +22,23 @@ Geltendmachung von Kostenersatz kann für drei Jahre rückwirkend erfolgen. […
 
 ## Lesarten
 
-* **Junger Erwachsener.** Das Gesetz definiert den Begriff nicht; im Inhaltsverzeichnis gibt es keinen allgemeinen Begriffsparagraphen (§ 38 betrifft nur Pflegekinder).
+* **Junger Erwachsener.** Das Gesetz definiert den Begriff in den gelesenen Paragraphen (§§ 25, 31, 33 bis 36) nicht; das Inhaltsverzeichnis
+  nennt keinen allgemeinen Begriffsparagraphen (§ 38 betrifft nur Pflegekinder; die übrigen Paragraphen sind nicht gelesen).
   Das Modell liest ihn als Spanne vom 18. Geburtstag bis vor dem 21. Geburtstag: die Untergrenze folgt aus dem
   Stichtag des § 33 Abs 1, die Obergrenze aus § 33 Abs 2 Satz 2. **Lesart.**
-* **Rückwirkung des Kostenersatzes.** Der Wortlaut „für drei Jahre rückwirkend“ wird als höchstens drei Jahre zurück gelesen.
-  **Lesart**, weil der Wortlaut auch genau drei Jahre zuließe.
+* **Zeitpunkt der Erziehungshilfe.** „zum Zeitpunkt der Vollendung des 18. Lebensjahres bereits Erziehungshilfen gewährt wurden“:
+  Das Modell liest, dass die Erziehungshilfe am 18. Geburtstag lief (`erziehungshilfeBei18`). „bereits … gewährt wurden“ ließe
+  auch eine früher beendete Hilfe zu. **Lesart** (kein Satz im Modul unterscheidet beide).
+* **„wenn“.** Abs 1 sagt „können … gewährt werden, wenn …“, nicht „nur wenn“. Das Modell liest die Bedingung der Erziehungshilfe
+  bei 18 als notwendig, weil § 33 die einzige gelesene Grundlage für Hilfen an junge Erwachsene ist. **Lesart.** Für die Zustimmung trägt
+  Abs 2 („nur mit Zustimmung“) das ausdrücklich.
+* **Rückwirkung des Kostenersatzes.** Der Wortlaut „für drei Jahre rückwirkend“ wird als höchstens drei Jahre zurück gelesen,
+  gerechnet vom Tag der Geltendmachung zurück zum Beginn des Zeitraums (`rueckwirkendMoeglich` rechnet mit Daten, nicht mit ganzen Jahren; die Klemmregel
+  von `Datum.plusJahre` gilt, ohne Verschiebung auf einen Werktag). **Lesart**, weil der Wortlaut auch genau drei Jahre zuließe
+  und die Zählweise nicht sagt.
+* **Vereinbarung.** § 33 nennt keine schriftliche Vereinbarung. § 31 Abs 1 verlangt sie für Erziehungshilfen, mit denen die Eltern
+  oder sonst mit Pflege und Erziehung betraute Personen einverstanden sind; ob das für Hilfen an junge Erwachsene gilt, sagt § 33
+  nicht, und das Modul führt dazu keine Eingabe. Das Modell sagt dazu nichts (weder „verlangt“ noch „nicht verlangt“).
 * **Feststehend vor offen.** Alter außerhalb der Spanne, fehlende Erziehungshilfe bei Vollendung des 18. Lebensjahres und
   fehlende Zustimmung sind Tatsachen. Stehen sie fest, ist die Antwort „nein“, auch wenn die beiden Wertungen („dringend
   notwendig“, „solange notwendig“) offen sind.
@@ -46,7 +59,8 @@ im Modell.
 * **Grenzen beidseitig**: Die letzte Hilfe ist bei 20 vollendeten Lebensjahren möglich, bei 21 nicht mehr (`grenze_21`); 17 ist ausgeschlossen,
   18 nicht (`grenze_18`).
 * **Keine Hilfe ohne Zustimmung und ohne frühere Erziehungshilfe** (`ohne_zustimmung_nein`, `ohne_erziehungshilfe_nein`).
-* **Kostenersatz nur bis drei Jahre zurück** (`rueckwirkend_grenze`), unter der Lesart oben.
+* **Kostenersatz nur bis drei Jahre zurück** (`rueckwirkend_grenze`: am Tag genau drei Jahre nach dem Beginn noch möglich, einen Tag später nicht), unter der Lesart oben.
+* **Befugnis, keine Pflicht.** § 33 Abs 1 sagt „können … gewährt werden“: `hilfeMoeglich = ja` heißt, die Hilfe darf gewährt werden, nicht dass sie gewährt werden muss.
 
 ## Nicht modelliert
 
@@ -54,7 +68,11 @@ im Modell.
   Frage, ob der Verwandtschaftsgrad erfüllt ist: als Tatsache nicht geführt.
 * Die Lebensverhältnisse der Eltern (§ 36 Abs 1 „im Stande sind“, eine Wertung): nicht modelliert, Höhe des Kostenersatzes
   nicht berechnet.
-* § 34 (Durchführung) ist nicht gelesen. § 35 regelt nur die vorläufige Kostentragung durch das Land Wien.
+* § 34 (Durchführung, Abs 1 bis 4: Träger, Maßnahme nach Persönlichkeit, Änderung und Aufhebung, Aufsuchen) ist gelesen und nicht modelliert;
+  er nennt keine Vereinbarung. § 35 regelt nur die vorläufige Kostentragung durch das Land Wien.
+* § 36 Abs 1 Satz 1 (Ersatzpflicht der Eltern, „im Stande sind“), Satz 3 („Von der Einhebung von Kostenersatz kann abgesehen werden, wenn der Aufwand
+  dafür in keinem Verhältnis zum Nutzen steht“) und Abs 2 (Kostenersatz zwischen örtlich zuständigen Trägern): nicht modelliert.
+* § 25 (Hilfeplanung) und § 31 (Vereinbarung): gelesen, nicht modelliert; ob § 31 für junge Erwachsene gilt, ist hier nicht entschieden.
 * Die Hilfen für Kinder und Jugendliche (§§ 29 bis 32) und die Zuständigkeit (§ 4) sind nicht Gegenstand dieses Moduls.
 
 Keine Rechtsauskunft. Siehe README.
@@ -88,8 +106,11 @@ def hilfeMoeglich (l : Lage) : Wertung.Wertung :=
   else
     Wertung.Wertung.und l.dringendNotwendig l.weiterNotwendig
 
-/-- § 36 Abs 1 Satz 2 (Lesart: höchstens drei Jahre rückwirkend): Kostenersatz für Zeiträume bis drei Jahre zurück. -/
-def rueckwirkendMoeglich (jahre : Nat) : Bool := decide (jahre ≤ 3)
+/-- § 36 Abs 1 Satz 2 (Lesart: höchstens drei Jahre rückwirkend, Klemmregel von `Datum.plusJahre`, keine Verschiebung):
+Kostenersatz für einen Zeitraum, der am Tag `beginn` anfängt, kann am Tag `geltendmachung` noch verlangt werden, wenn
+`geltendmachung` nicht nach `beginn` plus drei Jahren liegt. -/
+def rueckwirkendMoeglich (beginn geltendmachung : Datum) : Bool :=
+  Datum.le geltendmachung (Datum.plusJahre beginn 3)
 
 /-- Feststehend schlägt offen: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
 (§ 33 Abs 2 Satz 2: „enden jedenfalls mit der Vollendung des 21. Lebensjahres“). -/
@@ -134,6 +155,14 @@ theorem grenze_18 :
       = Wertung.Wertung.ja := by
   decide
 
+/-- Befugnis, keine Pflicht (§ 33 Abs 1 „können“): Das Ergebnis `ja` heißt nur, dass die Hilfe gewährt werden darf; die Funktion
+liefert mit `offen` auch dann kein `ja`, wenn die Hilfe sonst möglich ist, solange eine Wertung offen ist. -/
+theorem offen_bleibt_offen (l : Lage) (h : l.dringendNotwendig = Wertung.Wertung.offen)
+    (hj : l.weiterNotwendig = Wertung.Wertung.ja) (hn : jungerErwachsener l.alter = true)
+    (he : l.erziehungshilfeBei18 = true) (hz : l.zustimmung = true) :
+    hilfeMoeglich l = Wertung.Wertung.offen := by
+  simp [hilfeMoeglich, h, hj, hn, he, hz, Wertung.Wertung.und]
+
 /-- Alle Ausgänge werden erreicht: „ja“, „nein“ (durch Zustimmung) und „offen“ (dringend notwendig ist offen). -/
 theorem ausgaenge_erreicht :
     hilfeMoeglich { alter := 19, erziehungshilfeBei18 := true, zustimmung := true,
@@ -147,8 +176,11 @@ theorem ausgaenge_erreicht :
       = Wertung.Wertung.ja := by
   decide
 
-/-- Kostenersatz nach § 36 Abs 1 (Lesart): drei Jahre rückwirkend ja, vier Jahre nein. -/
-theorem rueckwirkend_grenze : rueckwirkendMoeglich 3 = true ∧ rueckwirkendMoeglich 4 = false := by
+/-- Kostenersatz nach § 36 Abs 1 Satz 2 (Lesart, siehe Kopf): Zeitraum ab 1. März 2023; am 1. März 2026 (genau drei Jahre) ist
+die Geltendmachung noch möglich, einen Tag später (2. März 2026) nicht mehr. -/
+theorem rueckwirkend_grenze :
+    rueckwirkendMoeglich ⟨2023, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧
+    rueckwirkendMoeglich ⟨2023, 3, 1⟩ ⟨2026, 3, 2⟩ = false := by
   decide
 
 end AustrianLawLean.WKJHG.JungeErwachsene
