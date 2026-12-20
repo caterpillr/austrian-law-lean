@@ -55,7 +55,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0125117** (`ECLI:AT:OGH0002:2009:RS0125117`, 15Os110/09d; 2025-09-09; zu § 176 Abs 3 Satz 2): »Die Vertretung durch einen unzuständigen Verteidiger (hier: den früheren Verfahrenshilfeverteidiger anstelle des aktuellen Wahlverteidigers ) ändert nichts daran, dass der Beschuldigte in der Haftverhandlung durch einen Verteidiger vertreten ist (§ 176 Abs 3 zweiter Satz StPO). Nur auf die in § 48 Abs 1 Z 4 erster Satzteil StPO definierte Berechtigung zur Verteidigung, nicht auf den Akt der Bestellung kommt es an, sonst hätte das Gesetz nicht einen unbestimmten Artikel verwendet (vgl RIS-Justiz RS0098186; Ratz, WK-StPO § 281 Rz 146 f).«
   Gerechnet in `vertretungErfuellt`: Es kommt auf die Berechtigung zur Verteidigung an (§ 48 Abs 1 Z 4), nicht auf den Akt der Bestellung.
 * **OGH RS0131221** (`ECLI:AT:OGH0002:2017:RS0131221`, 12Os146/16m (12Os147/16h); 2017-01-26; zu § 176 Abs 1 Z 3 mit § 177 Abs 3): »Gemäß § 176 Abs 1 Z 3 StPO hat das Gericht bei Bedenken gegen die Fortsetzung der Untersuchungshaft eine Haftverhandlung anzuberaumen. Eine Enthaftung ohne Haftverhandlung ist nur zulässig, wenn die Staatsanwaltschaft die Aufhebung der Untersuchungshaft beantragt (§ 177 Abs 3 StPO). In allen anderen Fällen darf die Freilassung nur nach Durchführung einer Haftverhandlung erfolgen.«
-  Gerechnet in `enthaftungOhneHaftverhandlungZulaessig`: Eine Enthaftung ohne Haftverhandlung ist nur zulässig, wenn die Staatsanwaltschaft die Aufhebung beantragt (‚nur‘: sonst `ausgeschlossen`).
+  Gerechnet in `enthaftungOhneHaftverhandlungZulaessig`: Der Rechtssatz nennt eine notwendige Bedingung (‚nur zulässig, wenn‘): Ohne Antrag der Staatsanwaltschaft auf Aufhebung ist die Enthaftung ohne Haftverhandlung `ausgeschlossen`. Dass mit Antrag die Enthaftung ohne Haftverhandlung zulässig ist (`besteht`), sagt nicht der ‚nur‘-Satz des Rechtssatzes, sondern § 177 Abs 3 (das Gericht hat dann sogleich freizulassen).
 * **OGH RS0130186** (`ECLI:AT:OGH0002:2015:RS0130186`, 14Os75/15h (14Os76/15f); 2015-08-04; zu § 176 Abs 4 Satz 1): »Richteramtsanwärter ohne Richteramtsprüfung können in Haftverhandlungen als Vertreter der Staatsanwaltschaft einschreiten und sind dort ermächtigt, die für Verhängung und Fortsetzung der Haft (der vorläufigen Anhaltung) zwingend erforderlichen (§§ 173 Abs 1, 176 Abs 4 StPO) Anträge zu stellen. Dies gilt auch für Rechtspraktikanten, die im Rahmen der Ausbildung zu Tätigkeiten innerhalb der Staatsanwaltschaft heranzuziehen sind. Der in § 5 Abs 2 letzter Satz RechtspraktikantenG enthaltene Verweis auf § 32 Abs 3 StAG bedeutet nämlich nichts anderes, als dass Rechtspraktikanten hinsichtlich der Vertretungsbefugnis vor Gericht Richteramtsanwärtern, die die Richteramtsprüfung noch nicht abgelegt haben, gleichgestellt sind.«
   Gerechnet in `vertreterDerStaatsanwaltschaftBefugt`: Richteramtsanwärter ohne Richteramtsprüfung und Rechtspraktikanten sind befugt; für andere Personen sagt der Rechtssatz nichts.
 * **OLG Graz RG0000147** (`ECLI:AT:OLG0639:2017:RG0000147`, 10Bs334/17v; 2017-11-09; zu § 176 Abs 1): »Wurde die Untersuchungshaft unter der auflösenden Bedingung des Erlags einer Sicherheit fortgesetzt, ist über die Frage der Annahme einer vom Angeklagten angebotenen Sicherheit (ohne Durchführung einer Haftverhandlung) mit Beschluss zu entscheiden. Dieser ist mit Beschwerde anfechtbar.«
@@ -81,6 +81,8 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
+**Grenze zu `StPO.Haft` (Folgearbeit):** § 175 Abs 4 StPO (Verzicht des Beschuldigten durch seinen Verteidiger auf eine bevorstehende Haftverhandlung; der Beschluss über Aufhebung oder Fortsetzung kann dann ohne mündliche Verhandlung schriftlich ergehen) ist in `StPO.Haft` nicht gerechnet. Er berührt `haftverhandlungAnzuberaumen`: Die Pflicht des Gerichts, vor Ablauf der Haftfrist eine Haftverhandlung anzuberaumen (Z 1), kann bei einem Verzicht entfallen; das Modell rechnet die Pflicht ohne diese Ausnahme. Nach einem Verzicht ist das Ergebnis `besteht` also zu weit. Ebenso nicht gerechnet: § 174 Abs 3 Z 6 und 7 (siehe `gilt174Abs3SinngemaessFuer`). § 175 Abs 3 (Verlegung auf einen der drei folgenden Arbeitstage) rechnet `haftverhandlungRechtzeitig` mit `Haft.verlegbar`.
+
 * **Bedingte Entlassung bei der Verhältnismäßigkeit (Art: Einschränkung):** RS0061308 (OGH): Bei der Prüfung der Verhältnismäßigkeit der Untersuchungshaft in Bezug auf die zu erwartende Strafe ist die Möglichkeit einer bedingten Entlassung zu berücksichtigen. RS0123343 (OGH): Im Grundrechtsbeschwerdeverfahren ist es dafür ohne Bedeutung, ob nach der Verurteilung die Möglichkeit einer bedingten Entlassung besteht. Das Modell hält beide Lesarten offen (`bedingteEntlassungMitrechnen` führt je Prüfungsrahmen die Lesart; `haftdauerUnverhaeltnismaessig` nimmt sie als Wertung entgegen): Mit der Entlassung gerechnet kann dieselbe Haftdauer unverhältnismäßig sein, ohne sie bleibt es offen (`lesarten_bedingte_entlassung`). Dass RS0123343 nur den Prüfungsrahmen der Grundrechtsbeschwerde nennt und RS0061308 allgemein spricht, ändert nichts an der Spannung im Wortlaut.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
@@ -96,7 +98,7 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Anberaumung (`haftverhandlung_anberaumung_beispiele`, `haftverhandlung_bruecke_hausarrest`):** Haftfrist, Freilassungsantrag mit Widerspruch der Staatsanwaltschaft oder Hausarrestantrag (Brücke zu `HausarrestBewaehrungshilfe`) und Bedenken des Gerichts; Terminvorgabe ‚vor Ablauf der Haftfrist‘ und ‚ohne Verzug‘.
+* **Anberaumung (`haftverhandlung_anberaumung_beispiele`, `haftverhandlung_bruecke_hausarrest`):** Haftfrist, Freilassungsantrag mit Widerspruch der Staatsanwaltschaft oder Hausarrestantrag (Brücke zu `HausarrestBewaehrungshilfe`) und Bedenken des Gerichts; Terminvorgabe ‚vor Ablauf der Haftfrist‘ (auch mit Verlegung nach § 175 Abs 3) und ‚ohne Verzug‘; ohne die Ausnahme des Verzichts nach § 175 Abs 4 (siehe Spannungen).
 * **Ablauf und Beteiligte (`haftverhandlung_ablauf_beispiele`, `haftverhandlung_beteiligte_beispiele`):** Die Staatsanwaltschaft trägt zuerst vor; das Gericht entscheidet zuletzt, nach der letzten Äußerung; Verständigung der Beteiligten; Vertretung durch einen zur Verteidigung Berechtigten (RS0125117).
 * **Inhalt des Beschlusses (`haftbeschluss_inhalt_beispiele`):** Abs 4 Satz 8 verweist auf § 174 Abs 3 Z 1 bis 5 und 8; die Z 6 und 7 gelten nicht.
 * **Beschwerde (`beschwerdefrist_haft_beispiele`):** Drei Tage statt 14 (`Beschluesse.beschwerdefristEnde`).
@@ -106,7 +108,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 96 Mutanten, 93 gültig, 91 getötet, 2 überlebt, 3 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `haftbeschluss_inhalt_beispiele`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 100 Mutanten, 95 gültig, 93 getötet, 2 überlebt, 5 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `haftbeschluss_inhalt_beispiele`.
 
 ## Nicht modelliert
 
@@ -134,7 +136,7 @@ inductive Terminvorgabe where
   | ohneVerzug
   deriving DecidableEq, Repr
 
-/-- § 176 Abs 1: Eine Haftverhandlung hat das Gericht von Amts wegen anzuberaumen: vor Ablauf der Haftfrist (Z 1); ohne Verzug, wenn der Beschuldigte seine Freilassung beantragt und sich die Staatsanwaltschaft dagegen ausspricht oder die Anordnung des Hausarrests beantragt wird (Z 2); sofern das Gericht Bedenken gegen die Fortsetzung der Untersuchungshaft hegt (Z 3). Hinreichend (jede Ziffer für sich): `besteht`, wenn eine Ziffer erfüllt ist; sonst `nichtGeregelt`; bei offener Wertung der Bedenken `offen`.
+/-- § 176 Abs 1: Eine Haftverhandlung hat das Gericht von Amts wegen anzuberaumen: vor Ablauf der Haftfrist (Z 1); ohne Verzug, wenn der Beschuldigte seine Freilassung beantragt und sich die Staatsanwaltschaft dagegen ausspricht oder die Anordnung des Hausarrests beantragt wird (Z 2); sofern das Gericht Bedenken gegen die Fortsetzung der Untersuchungshaft hegt (Z 3). Hinreichend (jede Ziffer für sich): `besteht`, wenn eine Ziffer erfüllt ist; sonst `nichtGeregelt`; bei offener Wertung der Bedenken `offen`. Grenze: Der Verzicht des Beschuldigten auf die Haftverhandlung (§ 175 Abs 4) ist nicht gerechnet (siehe Spannungen im Modulkopf).
     * @key p176/abs1/satz1
     * @key p176/abs1/z1
     * @key p176/abs1/z2
@@ -151,13 +153,19 @@ def terminvorgaben (haftfristLaeuft freilassungBeantragtUndStaWiderspricht hausa
   (if haftfristLaeuft then [Terminvorgabe.vorAblaufDerHaftfrist] else []) ++
     (if freilassungBeantragtUndStaWiderspricht || hausarrestBeantragt then [Terminvorgabe.ohneVerzug] else [])
 
-/-- § 176 Abs 1 Z 1: Ist die Haftverhandlung am Tag `termin` noch vor Ablauf der Haftfrist? Das Ende steht fest oder ist offen (`StPO.HaftHoechstdauer.haftfristEnde`, Monatsfristen mit und ohne Verschiebung nach § 84 Abs 1 Z 5): `ja` bis zum rechnerischen Ende einschließlich, `nein` danach, dazwischen `offen`.
+/-- § 176 Abs 1 Z 1: Ist die Haftverhandlung an einem bestimmten Tag noch vor Ablauf der Haftfrist? Das Ende steht fest oder ist offen (`StPO.HaftHoechstdauer.haftfristEnde`, Monatsfristen mit und ohne Verschiebung nach § 84 Abs 1 Z 5): `ja` bis zum rechnerischen Ende einschließlich, `nein` danach, dazwischen `offen`.
     * @key p176/abs1/z1 -/
 def haftverhandlungVorAblauf (haftfristEnde : Ende) (termin : Tag) : Wertung :=
   haftfristEnde.rechtzeitig termin
 
-/-- RS0131221 (OGH): Eine Enthaftung ohne Haftverhandlung ist nur zulässig, wenn die Staatsanwaltschaft die Aufhebung der Untersuchungshaft beantragt (§ 177 Abs 3): `besteht` mit diesem Antrag, sonst `ausgeschlossen` (‚nur‘, ‚in allen anderen Fällen‘).
+/-- § 176 Abs 1 Z 1 mit § 175 Abs 3: Ist die Durchführung der Haftverhandlung vor Ablauf der Haftfrist wegen eines unvorhersehbaren oder unabwendbaren Ereignisses unmöglich, kann sie auf einen der drei dem Fristablauf folgenden Arbeitstage verlegt werden (`Haft.verlegbar`); die Haftfrist verlängert sich entsprechend (die verlängerte Frist rechnet das Modell nicht). Die Haftverhandlung ist rechtzeitig, wenn sie vor Ablauf der Haftfrist liegt (`haftverhandlungVorAblauf`) oder, bei einem solchen Ereignis, auf einen der drei folgenden Arbeitstage verlegt ist (Kleene-„oder“); die Zahl der Arbeitstage nach dem Ablauf ist Eingabe (0, wenn der Termin vor dem Ablauf liegt). Das Ereignis ist eine Tatsache, die der Aufrufer feststellt.
+    * @key p176/abs1/z1 -/
+def haftverhandlungRechtzeitig (haftfristEnde : Ende) (termin : Tag) (ereignisMachtVerhandlungUnmoeglich : Bool) (arbeitstageNachAblauf : Nat) : Wertung :=
+  Wertung.oder (haftverhandlungVorAblauf haftfristEnde termin) (Wertung.ofBool (Haft.verlegbar ereignisMachtVerhandlungUnmoeglich arbeitstageNachAblauf))
+
+/-- Zwei Teile mit verschiedener Grundlage: Ohne Antrag der Staatsanwaltschaft auf Aufhebung ist die Enthaftung ohne Haftverhandlung `ausgeschlossen`; das ist die notwendige Bedingung des Rechtssatzes RS0131221 (OGH: ‚nur zulässig, wenn‘, ‚in allen anderen Fällen‘ nach Durchführung einer Haftverhandlung). Mit diesem Antrag `besteht` die Zulässigkeit; das trägt § 177 Abs 3 (Freilassung sogleich durch das Gericht), nicht der ‚nur‘-Satz des Rechtssatzes, der für sich nur die notwendige Bedingung nennt.
     * @key p176/abs1/z3
+    * @key p177/abs3
     * Rechtsprechung zu § 176 Abs 1 Z 3 (RS0131221). -/
 def enthaftungOhneHaftverhandlungZulaessig (staatsanwaltschaftBeantragtAufhebung : Bool) : Ausgang :=
   if staatsanwaltschaftBeantragtAufhebung then .besteht else .ausgeschlossen
@@ -238,7 +246,7 @@ inductive Schritt where
   | entscheidung
   deriving DecidableEq, Repr
 
-/-- § 176 Abs 4 Satz 1, 6 und 7: Zunächst trägt die Staatsanwaltschaft ihren Antrag vor (Satz 1); dem Beschuldigten oder seinem Verteidiger gebührt das Recht der letzten Äußerung (Satz 6); sodann entscheidet das Gericht (Satz 7). `besteht`, wenn `a` vor `b` kommt: der Antrag vor jedem anderen Schritt, alle Schritte vor der Entscheidung, die letzte Äußerung nach allen Schritten außer der Entscheidung; sonst `nichtGeregelt` (der Wortlaut ordnet die übrigen Schritte nicht).
+/-- § 176 Abs 4 Satz 1, 6 und 7: Zunächst trägt die Staatsanwaltschaft ihren Antrag vor (Satz 1); dem Beschuldigten oder seinem Verteidiger gebührt das Recht der letzten Äußerung (Satz 6); sodann entscheidet das Gericht (Satz 7). `besteht`, wenn der erste Schritt vor dem zweiten kommt: der Antrag vor jedem anderen Schritt, alle Schritte vor der Entscheidung, die letzte Äußerung nach allen Schritten außer der Entscheidung; sonst `nichtGeregelt` (der Wortlaut ordnet die übrigen Schritte nicht).
     * @key p176/abs4/satz1
     * @key p176/abs4/satz6
     * @key p176/abs4/satz7 -/
@@ -328,7 +336,7 @@ def gilt174Abs3SinngemaessFuer : Beschlussinhalt → Ausgang
 def haftBeschwerdefristEnde (k : Fristkalender) (verkuendungOderBekanntmachung : Tag) : Tag :=
   fristende k verkuendungOderBekanntmachung 3
 
-/-- § 176 Abs 5 (mit § 174 Abs 4 Satz 2): Ein auf die Beschwerde ergehender Beschluss des Oberlandesgerichts auf Fortsetzung der Untersuchungshaft löst die nächste Haftfrist aus (`Haft.haftfrist`): nach `fortsetzungenBisher` bisherigen Fortsetzungen die Frist der nächsten.
+/-- § 176 Abs 5 (mit § 174 Abs 4 Satz 2): Ein auf die Beschwerde ergehender Beschluss des Oberlandesgerichts auf Fortsetzung der Untersuchungshaft löst die nächste Haftfrist aus (`Haft.haftfrist`): nach der Zahl der bisherigen Fortsetzungen die Frist der nächsten.
     * @key p176/abs5 -/
 def naechsteHaftfristNachBeschwerde (fortsetzungenBisher : Nat) : Haft.Dauer :=
   Haft.haftfrist (fortsetzungenBisher + 1)
@@ -376,7 +384,7 @@ def bedingteEntlassungMitrechnen : Pruefungsrahmen → Wertung
   | .haftentscheidung => .ja
   | .grundrechtsbeschwerde => .nein
 
-/-- Die Haftdauer ist unverhältnismäßig (Wertung): Sicher `ja`, wenn die Haft länger dauert als die zu erwartende Strafe (`strafMonate`), oder, wenn die bedingte Entlassung mitgerechnet wird (Lesart `mitEntlassung`), länger als bis zur frühestmöglichen bedingten Entlassung (`fruehesteEntlassungMonate`); sonst bleibt es offen (die Verhältnismäßigkeit unterhalb der Strafdauer ist eine Wertung).
+/-- Die Haftdauer ist unverhältnismäßig (Wertung): Sicher `ja`, wenn die Haft länger dauert als die zu erwartende Strafe, oder, wenn die bedingte Entlassung mitgerechnet wird (Lesart je Prüfungsrahmen, siehe Spannungen), länger als bis zur frühestmöglichen bedingten Entlassung; sonst bleibt es offen (die Verhältnismäßigkeit unterhalb der Strafdauer ist eine Wertung).
     * @key p177/abs2 -/
 def haftdauerUnverhaeltnismaessig (mitEntlassung : Wertung) (haftMonate strafMonate fruehesteEntlassungMonate : Nat) : Wertung :=
   if strafMonate < haftMonate then .ja
@@ -428,7 +436,7 @@ def kriminalpolizeiZuInformieren (freigelassen : Bool) : Ausgang :=
 
 /-! ## Beispiele -/
 
-/-- Beispiele zu § 176 Abs 1: Haftfrist, Freilassungsantrag mit Widerspruch, Hausarrestantrag oder Bedenken lösen die Anberaumung aus; ohne alles `nichtGeregelt`, bei offenen Bedenken `offen`; die Terminvorgaben folgen den Ziffern; ‚vor Ablauf‘ rechnet das Ende der Haftfrist (Ende am 24. Dezember 2026: bis dahin `ja`, am Tag danach `nein`, bei offenem Ende `offen`); Enthaftung ohne Haftverhandlung nur auf Antrag der Staatsanwaltschaft; die Annahme der Sicherheit ohne Haftverhandlung. -/
+/-- Beispiele zu § 176 Abs 1: Haftfrist, Freilassungsantrag mit Widerspruch, Hausarrestantrag oder Bedenken lösen die Anberaumung aus; ohne alles `nichtGeregelt`, bei offenen Bedenken `offen`; die Terminvorgaben folgen den Ziffern; ‚vor Ablauf‘ rechnet das Ende der Haftfrist (Ende am 24. Dezember 2026: bis dahin `ja`, am Tag danach `nein`, bei offenem Ende `offen`); Verlegung wegen eines Ereignisses auf einen der drei folgenden Arbeitstage (§ 175 Abs 3); Enthaftung ohne Haftverhandlung nur auf Antrag der Staatsanwaltschaft (ohne Antrag ausgeschlossen, mit Antrag zulässig nach § 177 Abs 3); die Annahme der Sicherheit ohne Haftverhandlung. -/
 theorem haftverhandlung_anberaumung_beispiele :
     haftverhandlungAnzuberaumen true false false .nein = .besteht ∧ haftverhandlungAnzuberaumen false true false .nein = .besteht ∧
     haftverhandlungAnzuberaumen false false true .nein = .besteht ∧ haftverhandlungAnzuberaumen false false false .ja = .besteht ∧
@@ -438,6 +446,11 @@ theorem haftverhandlung_anberaumung_beispiele :
     haftverhandlungVorAblauf (.am (tagNr 2026 12 24)) (tagNr 2026 12 24) = .ja ∧
     haftverhandlungVorAblauf (.am (tagNr 2026 12 24)) (tagNr 2026 12 25) = .nein ∧
     haftverhandlungVorAblauf (.offen (tagNr 2027 1 10) (tagNr 2027 1 11)) (tagNr 2027 1 11) = .offen ∧
+    haftverhandlungRechtzeitig (.am (tagNr 2026 12 24)) (tagNr 2026 12 28) true 1 = .ja ∧
+    haftverhandlungRechtzeitig (.am (tagNr 2026 12 24)) (tagNr 2026 12 30) true 3 = .ja ∧
+    haftverhandlungRechtzeitig (.am (tagNr 2026 12 24)) (tagNr 2026 12 31) true 4 = .nein ∧
+    haftverhandlungRechtzeitig (.am (tagNr 2026 12 24)) (tagNr 2026 12 28) false 1 = .nein ∧
+    haftverhandlungRechtzeitig (.am (tagNr 2026 12 24)) (tagNr 2026 12 24) false 0 = .ja ∧
     enthaftungOhneHaftverhandlungZulaessig true = .besteht ∧ enthaftungOhneHaftverhandlungZulaessig false = .ausgeschlossen ∧
     annahmeDerSicherheitOhneHaftverhandlung true = .ausgeschlossen ∧ annahmeDerSicherheitOhneHaftverhandlung false = .nichtGeregelt ∧
     annahmeBeschwerdefaehig true = .besteht ∧ annahmeBeschwerdefaehig false = .nichtGeregelt := by

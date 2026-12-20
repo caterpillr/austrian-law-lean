@@ -52,7 +52,7 @@ Keine Spannung zwischen Rechtssätzen.
 ## Befunde
 
 * **Anspruch (`anspruch_beitrag_beispiele`):** Einstellung nach § 190 oder § 108 und Antrag; ohne Antrag oder bei anderer Einstellung nichts Geregeltes.
-* **Bestandteile und Höhe (`bestandteile_beispiele`, `hoechstmass_beispiele`, `beitrag_nie_ueber_hoechstmass`):** Bare Auslagen immer, der Verteidigerbeitrag nicht beim Verfahrenshilfeverteidiger; höchstens 6 000 Euro, 9 000 Euro bei außergewöhnlichem Umfang, besonderer Komplexität oder überschrittener Höchstdauer, 12 000 Euro bei extremem Umfang; kein Beitrag darüber (bewiesen).
+* **Bestandteile und Höhe (`bestandteile_beispiele`, `hoechstmass_beispiele`, `beitrag_ueber_grundbetrag_nur_mit_erhoehung`):** Bare Auslagen immer, der Verteidigerbeitrag nicht beim Verfahrenshilfeverteidiger; höchstens 6 000 Euro, 9 000 Euro bei außergewöhnlichem Umfang, besonderer Komplexität oder überschrittener Höchstdauer, 12 000 Euro bei extremem Umfang; ein Beitrag über 6 000 Euro setzt einen Erhöhungsgrund des Abs 2 voraus (bewiesen: `beitrag_ueber_grundbetrag_nur_mit_erhoehung`).
 * **Ausschluss (`ausschluss_beitrag_beispiele`):** Vorsätzlich herbeigeführter Verdacht, Beendigung nur wegen zurückgenommener Ermächtigung oder Wegfall der Strafbarkeit nach Beginn des Verfahrens nehmen den Anspruch.
 * **Antrag und Entscheidung (`antrag_frist_beitrag_beispiele`, `entscheidung_beitrag_beispiele`):** Drei Jahre nach der Verständigung bei der Staatsanwaltschaft; weiterleiten, Gericht weist unzulässige oder verspätete Anträge zurück, entscheidet sonst in der Sache; die Beschwerde hat aufschiebende Wirkung (Brücke zu § 87 Abs 3).
 
@@ -60,7 +60,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 47 Mutanten, 44 gültig, 39 getötet, 5 überlebt, 3 ungültig. Die 5 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) sowie `600000 + 600001 / 2` (ganzzahlige Division, gleicher Wert).
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 55 Mutanten, 52 gültig, 47 getötet, 5 überlebt, 3 ungültig. Die 5 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) sowie `600000 + 600001 / 2` (ganzzahlige Division, gleicher Wert).
 
 ## Nicht modelliert
 
@@ -71,7 +71,7 @@ Alle übrigen Stellen sind einer Definition oder einem Satz zugeordnet (`@key`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 196a StPO | `anspruch_beitrag_beispiele`, `bestandteile_beispiele`, `hoechstmass_beispiele`, `beitrag_nie_ueber_hoechstmass`, `ausschluss_beitrag_beispiele`, `antrag_frist_beitrag_beispiele`, `entscheidung_beitrag_beispiele`
+-- Modultabelle: § 196a StPO | `anspruch_beitrag_beispiele`, `bestandteile_beispiele`, `hoechstmass_beispiele`, `beitrag_ueber_grundbetrag_nur_mit_erhoehung`, `ausschluss_beitrag_beispiele`, `antrag_frist_beitrag_beispiele`, `entscheidung_beitrag_beispiele`
 
 namespace AustrianLawLean.StPO.BeitragKostenVerteidigung
 
@@ -129,13 +129,32 @@ def erhoehungMoeglich (h : Hoechstmass) (aussergewoehnlicherUmfang besondereKomp
   | .eineinhalbfach => vonWertungHinreichend (Wertung.oder (Wertung.oder aussergewoehnlicherUmfang besondereKomplexitaet) hoechstdauerUeberschritten)
   | .doppelt => vonWertungHinreichend extremerUmfang
 
-/-- § 196a Abs 1 Satz 3 und 4: Der Beitrag ist unter Bedachtnahme auf den Umfang der Ermittlungen, die Komplexität der Tat- und Rechtsfragen und das Ausmaß des notwendigen oder zweckmäßigen Einsatzes des Verteidigers festzusetzen (das Ergebnis dieser Bemessung ist die Eingabe `bemessen`) und darf das Höchstmaß nicht übersteigen.
-    * @key p196a/abs1/satz3 -/
-def beitragFestgesetzt (bemessen : Nat) (h : Hoechstmass) : Nat := min bemessen (hoechstmassCent h)
+/-- Das Höchstmaß, das nach den Wertungen sicher gilt: das Doppelte (12 000 Euro), wenn extremer Umfang des Verfahrens feststeht (Abs 2), die Hälfte mehr (9 000 Euro), wenn außergewöhnlicher Umfang, besondere Komplexität oder überschrittene Höchstdauer feststeht, sonst der Grundbetrag (6 000 Euro, Abs 1 Satz 4). Bleibt eine Voraussetzung offen, gilt sicher nur das niedrigere Höchstmaß (`erhoehungMoeglich` ist dann `offen`, nicht `besteht`).
+    * @key p196a/abs1/satz4
+    * @key p196a/abs2 -/
+def sicheresHoechstmass (aussergewoehnlicherUmfang besondereKomplexitaet hoechstdauerUeberschritten extremerUmfang : Wertung) : Hoechstmass :=
+  if erhoehungMoeglich .doppelt aussergewoehnlicherUmfang besondereKomplexitaet hoechstdauerUeberschritten extremerUmfang = .besteht then .doppelt
+  else if erhoehungMoeglich .eineinhalbfach aussergewoehnlicherUmfang besondereKomplexitaet hoechstdauerUeberschritten extremerUmfang = .besteht then .eineinhalbfach
+  else .grundbetrag
 
-/-- Befund (§ 196a Abs 1 Satz 4, Abs 2): Der festgesetzte Beitrag übersteigt das jeweilige Höchstmaß nie. -/
-theorem beitrag_nie_ueber_hoechstmass (bemessen : Nat) (h : Hoechstmass) : beitragFestgesetzt bemessen h ≤ hoechstmassCent h :=
-  Nat.min_le_right _ _
+/-- § 196a Abs 1 Satz 3 und 4 mit Abs 2: Der Beitrag ist unter Bedachtnahme auf den Umfang der Ermittlungen, die Komplexität der Tat- und Rechtsfragen und das Ausmaß des notwendigen oder zweckmäßigen Einsatzes des Verteidigers festzusetzen (das Ergebnis dieser Bemessung ist die Eingabe in Cent) und darf das Höchstmaß nicht übersteigen. Das Höchstmaß folgt den Wertungen des Abs 2 (`sicheresHoechstmass`): Ohne außergewöhnlichen Umfang, besondere Komplexität, überschrittene Höchstdauer oder extremen Umfang ist es der Grundbetrag, der Beitrag lässt sich nicht über 6 000 Euro festsetzen.
+    * @key p196a/abs1/satz3 -/
+def beitragFestgesetzt (bemessen : Nat) (aussergewoehnlicherUmfang besondereKomplexitaet hoechstdauerUeberschritten extremerUmfang : Wertung) : Nat :=
+  min bemessen (hoechstmassCent (sicheresHoechstmass aussergewoehnlicherUmfang besondereKomplexitaet hoechstdauerUeberschritten extremerUmfang))
+
+/-- Befund (§ 196a Abs 1 Satz 4, Abs 2): Ein festgesetzter Beitrag über dem Grundbetrag von 6 000 Euro setzt voraus, dass die Erhöhung um die Hälfte oder auf das Doppelte nach Abs 2 möglich ist (`erhoehungMoeglich` ergibt `besteht`); ohne diese Voraussetzung (und bei offener) bleibt er beim Grundbetrag. -/
+theorem beitrag_ueber_grundbetrag_nur_mit_erhoehung (bemessen : Nat) (a b c d : Wertung)
+    (h : 600000 < beitragFestgesetzt bemessen a b c d) :
+    erhoehungMoeglich .eineinhalbfach a b c d = .besteht ∨ erhoehungMoeglich .doppelt a b c d = .besteht := by
+  unfold beitragFestgesetzt sicheresHoechstmass at h
+  split at h
+  · rename_i hd
+    exact Or.inr hd
+  · split at h
+    · rename_i _ he
+      exact Or.inl he
+    · simp only [hoechstmassCent] at h
+      omega
 
 /-! ## Abs 3: Ausschluss -/
 
@@ -211,7 +230,7 @@ theorem bestandteile_beispiele :
     umfasst .bareAuslagen .ja true true = .besteht := by
   decide
 
-/-- Beispiele zum Höchstmaß: 6 000, 9 000 und 12 000 Euro in Cent; die Erhöhung um die Hälfte bei außergewöhnlichem Umfang, besonderer Komplexität oder überschrittener Höchstdauer (jeder Grund genügt), die Verdoppelung nur bei extremem Umfang; der festgesetzte Beitrag wird gekappt. -/
+/-- Beispiele zum Höchstmaß: 6 000, 9 000 und 12 000 Euro in Cent; die Erhöhung um die Hälfte bei außergewöhnlichem Umfang, besonderer Komplexität oder überschrittener Höchstdauer (jeder Grund genügt), die Verdoppelung nur bei extremem Umfang; der festgesetzte Beitrag wird auf das jeweils geltende Höchstmaß gekappt (ohne Erhöhungsgrund auf 6 000 Euro, bei offener Voraussetzung auf das niedrigere Höchstmaß). -/
 theorem hoechstmass_beispiele :
     hoechstmassCent .grundbetrag = 600000 ∧
     hoechstmassCent .eineinhalbfach = 900000 ∧
@@ -224,9 +243,12 @@ theorem hoechstmass_beispiele :
     erhoehungMoeglich .doppelt .nein .nein .nein .ja = .besteht ∧
     erhoehungMoeglich .doppelt .nein .nein .nein .offen = .offen ∧
     erhoehungMoeglich .grundbetrag .nein .nein .nein .nein = .besteht ∧
-    beitragFestgesetzt 700000 .grundbetrag = 600000 ∧
-    beitragFestgesetzt 700000 .eineinhalbfach = 700000 ∧
-    beitragFestgesetzt 1300000 .doppelt = 1200000 := by
+    beitragFestgesetzt 700000 .nein .nein .nein .nein = 600000 ∧
+    beitragFestgesetzt 700000 .ja .nein .nein .nein = 700000 ∧
+    beitragFestgesetzt 1000000 .nein .nein .ja .nein = 900000 ∧
+    beitragFestgesetzt 700000 .offen .nein .nein .nein = 600000 ∧
+    beitragFestgesetzt 1300000 .nein .nein .nein .ja = 1200000 ∧
+    beitragFestgesetzt 1300000 .ja .ja .ja .nein = 900000 := by
   decide
 
 /-- Beispiele zum Ausschluss: ohne Ausschlussgrund bleibt es beim Anspruch; vorsätzlich herbeigeführter Verdacht, Beendigung nur wegen zurückgenommener Ermächtigung und Wegfall der Strafbarkeit nach Beginn nehmen ihn; offen bleibt offen. -/

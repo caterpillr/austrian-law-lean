@@ -46,20 +46,20 @@ Keine Spannung zwischen Rechtssätzen.
 * **‚Bekannter Täter‘ in Abs 3:** Der Text bindet ‚einen bekannten Täter‘ an die Abbrechung; für die Fortsetzung oder Einleitung des Verfahrens nennt er keine Einschränkung. Das Modell verlangt den bekannten Täter nur bei der Abbrechung.
 * **‚Sinngemäß‘ (Abs 2, Abs 2b):** Abs 2 wendet Abs 1 auf Verfahren gegen unbekannte Täter an (Fortführung zur Sicherung, Abbrechung, Fortsetzung); die Ausschreibung und die Abwesenheit des Beschuldigten (Sätze 2 und 3) setzen einen bekannten Beschuldigten voraus und sind dort nicht gerechnet. Abs 2b wendet Abs 2a Satz 1 an: Abbrechung bei schwerwiegender Erkrankung, Fortsetzung nach Wegfall; Satz 2 des Abs 2a (Beschränkung der Beweissicherung) ist nicht übertragen.
 * **‚Wirkung des sicheren Geleits‘ (Abs 4 Satz 1):** ‚Soll von der Haft befreit bleiben‘ ist als Wirkung bis zur Urteilsfällung in erster Instanz gelesen und nur für die Straftat, für die das Geleit erteilt wurde.
-* **‚Sinngemäß § 180‘ (Abs 4 Satz 2):** Das Modell überträgt die Arten der Sicherheit (§ 180 Abs 3) und den Verfall bei Entziehung vom Verfahren (§ 180 Abs 4); der Entzug von der Strafvollstreckung (Strafantritt) kommt beim Geleit nicht vor, weil es bis zur Urteilsfällung wirkt. Wann die Wirkung des Geleits verloren geht, sagt der Satz mit dem Verweis auf den Verfall (Gleichsetzung des Verlusts mit dem Verfall der Sicherheit).
+* **‚Sinngemäß § 180‘ (Abs 4 Satz 2):** Das Modell überträgt, wenn das Geleit gegen Sicherheitsleistung erteilt ist, die Höhe (Abs 2, Gericht auf Antrag der Staatsanwaltschaft; ob ‚sinngemäß‘ die Zuständigkeit verschiebt, sagt der Text nicht), die Arten der Sicherheit (Abs 3), den Verfall (Abs 4) und die Einziehung mit Opfervorrang (Abs 5). Der Entzug vom Antritt der Strafe (Abs 4 Satz 1) kommt beim Geleit nach dem Wortlaut kaum vor, weil es nur bis zur Urteilsfällung in erster Instanz wirkt; er geht als eigene Eingabe in den Verfall ein (nicht fest ‚nein‘) und bleibt eine Lesart. Der ‚Verlust der Wirkung‘ ist im Text nur im Verweis genannt; das Modell setzt ihn bei Entziehen vom Verfahren an (§ 180 Abs 4 Satz 1: ohne Erlaubnis vom Wohnort entfernen, Ladung nicht befolgen) und lässt die Haftbefreiung dann enden. Welche weiteren Gründe zum Verlust führen (etwa die Fälle des § 181 Abs 1, den § 197 nicht nennt), ist offen und nicht gerechnet.
 
 ## Befunde
 
 * **Fortführung und Beweise (`fortfuehrung_abbrechung_beispiele`):** Bei flüchtigem oder unbekanntem Beschuldigten oder unbekanntem Täter so weit, wie es zur Sicherung erforderlich ist; Beweisaufnahmen mit Beteiligungsrecht auch in Abwesenheit; die Ausschreibung ist möglich.
 * **Abbrechung und Fortsetzung (`abbrechung_beispiele`, `fortsetzung_abbrechung_beispiele`):** Bei flüchtigem Beschuldigten oder unbekanntem Täter erst nach Sicherung und Ausschreibung; bei Verfolgungshindernis und schwerwiegender Erkrankung sofort; Fortsetzung nach Ausforschung oder Wegfall des Hindernisses; im Hindernisfall Beweissicherung nur, soweit die Bestimmungen es zulassen.
 * **Verständigung und Beschwerde (`verstaendigung_abbrechung_beispiele`, `beschwerde_abbrechung_beispiele`):** Kriminalpolizei und Opfer bei Abbrechung gegen bekannten Täter sowie bei Fortsetzung und Einleitung; keine Beschwerde gegen die gerichtliche Abbrechung.
-* **Sicheres Geleit (`geleit_beispiele`):** Das Bundesministerium für Justiz erteilt es nach Stellungnahme der Oberstaatsanwaltschaft, Sicherheitsarten und Verfall wie bei der Kaution (Brücke zu `KautionSicherheitsleistung`).
+* **Sicheres Geleit (`geleit_beispiele`):** Das Bundesministerium für Justiz erteilt es nach Stellungnahme der Oberstaatsanwaltschaft; bei Geleit gegen Sicherheit gelten Höhe, Arten, Verfall und Einziehung wie bei der Kaution (Brücke zu `KautionSicherheitsleistung`); der Verlust der Wirkung beendet die Haftbefreiung.
 
 **Annahmen:** Alle Wertungen sind Eingaben.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 28 Mutanten, 28 gültig, 27 getötet, 1 überlebt, 0 ungültig. Die 1 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `beschwerde_abbrechung_beispiele`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 48 Mutanten, 47 gültig, 44 getötet, 3 überlebt, 1 ungültig. Die 3 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die Argumente des symmetrischen `Wertung.oder` in `verfallZuErklaeren` und des symmetrischen `&&` in `opferVorrang` (über `geleitVerfaellt` und `geleitOpferVorrang`). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `beschwerde_abbrechung_beispiele`.
 
 ## Nicht modelliert
 
@@ -74,7 +74,7 @@ namespace AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
-open AustrianLawLean.StPO.KautionSicherheitsleistung (Sicherheitsart sicherheitsartGenuegt verfallZuErklaeren)
+open AustrianLawLean.StPO.KautionSicherheitsleistung (Sicherheitsart sicherheitsartGenuegt verfallZuErklaeren hoeheBestimmt einziehungFuerBund opferVorrang)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## Abs 1, 2, 2a, 2b: Fortführung, Abbrechung, Fortsetzung -/
@@ -165,18 +165,40 @@ def sicheresGeleitErteilbar (s : Stelle) (abwesendOderFluechtig freiwilligStelle
   if s = .bundesministerJustiz ∧ abwesendOderFluechtig = true ∧ freiwilligStellenWollen = true ∧ stellungnahmeDerZustaendigenOberstaatsanwaltschaft = true then .besteht
   else .nichtGeregelt
 
-/-- § 197 Abs 4 Satz 1, Wirkung: Der Beschuldigte soll wegen der Straftat, für die das sichere Geleit erteilt wurde, bis zur Urteilsfällung in erster Instanz von der Haft befreit bleiben (`besteht` während der Wirkung; danach und für andere Straftaten `nichtGeregelt`).
+/-- § 197 Abs 4 Satz 1, Wirkung: Der Beschuldigte soll wegen der Straftat, für die das sichere Geleit erteilt wurde, bis zur Urteilsfällung in erster Instanz von der Haft befreit bleiben (`besteht` während der Wirkung; danach, für andere Straftaten und nach Verlust der Wirkung (`geleitWirkungVerloren`) `nichtGeregelt`).
     * @key p197/abs4/satz1 -/
-def haftbefreiung (geleitErteilt urteilErsterInstanzGefaellt dieselbeStraftat : Bool) : Ausgang :=
-  if geleitErteilt && !urteilErsterInstanzGefaellt && dieselbeStraftat then .besteht else .nichtGeregelt
+def haftbefreiung (geleitErteilt urteilErsterInstanzGefaellt dieselbeStraftat wirkungVerloren : Bool) : Ausgang :=
+  if geleitErteilt && !urteilErsterInstanzGefaellt && dieselbeStraftat && !wirkungVerloren then .besteht else .nichtGeregelt
 
-/-- § 197 Abs 4 Satz 2 (sinngemäß § 180 Abs 3): Die Sicherheitsleistung für das sichere Geleit ist in einer der Arten des § 180 Abs 3 zu erbringen (Brücke zu `KautionSicherheitsleistung.sicherheitsartGenuegt`).
+/-- § 197 Abs 4 Satz 2 mit § 180 Abs 3 sinngemäß: Wird das sichere Geleit gegen Sicherheitsleistung erteilt (‚allenfalls gegen Sicherheitsleistung‘, Satz 1), ist die Sicherheit in einer der Arten des § 180 Abs 3 Satz 1 zu erbringen (Brücke zu `KautionSicherheitsleistung.sicherheitsartGenuegt`); ohne Sicherheitsleistung gibt es nichts zu beurteilen (`nichtGeregelt`).
     * @key p197/abs4/satz2 -/
-def sicherheitFuerGeleitGenuegt (a : Sicherheitsart) : Ausgang := sicherheitsartGenuegt a
+def sicherheitFuerGeleitGenuegt (gegenSicherheitserteilt : Bool) (a : Sicherheitsart) : Ausgang :=
+  if gegenSicherheitserteilt then sicherheitsartGenuegt a else .nichtGeregelt
 
-/-- § 197 Abs 4 Satz 2 (sinngemäß § 180 Abs 4): Die Sicherheit verfällt und das sichere Geleit verliert seine Wirkung, wenn sich der Beschuldigte dem Verfahren entzieht (Brücke zu `KautionSicherheitsleistung.verfallZuErklaeren`, ohne den Entzug von der Strafvollstreckung, der beim Geleit nicht vorkommt).
+/-- § 197 Abs 4 Satz 2 mit § 180 Abs 2 sinngemäß: Die Höhe der Sicherheitsleistung ist unter Bedachtnahme auf das Gewicht der Straftat, die Verhältnisse des Beschuldigten und das Vermögen des Leistenden zu bestimmen; das Gericht bestimmt sie auf Antrag der Staatsanwaltschaft (Brücke zu `KautionSicherheitsleistung.hoeheBestimmt`). Ob ‚sinngemäß‘ die Zuständigkeit auf das Bundesministerium für Justiz verschiebt, das das Geleit erteilt, sagt der Text nicht; das Modell nennt nur das Gericht auf Antrag (`besteht`), jede andere Stelle bleibt `nichtGeregelt`, ebenso ohne Sicherheitsleistung.
     * @key p197/abs4/satz2 -/
-def geleitVerfaellt (entziehtSichDemVerfahren : Wertung) : Ausgang := verfallZuErklaeren entziehtSichDemVerfahren .nein
+def geleitSicherheitHoeheBestimmt (gegenSicherheitserteilt : Bool) (s : Stelle) (antragDerStaatsanwaltschaft : Bool) : Ausgang :=
+  if gegenSicherheitserteilt then hoeheBestimmt s antragDerStaatsanwaltschaft else .nichtGeregelt
+
+/-- § 197 Abs 4 Satz 2 mit § 180 Abs 4 Satz 1 sinngemäß: Die für das sichere Geleit geleistete Sicherheit ist für verfallen zu erklären, wenn sich der Beschuldigte dem Verfahren entzieht oder, falls die Sicherheit nach der Urteilsfällung fortwirkt, dem Antritt der Strafe (beide Wertungen sind Eingaben, Kleene-„oder“; ein Entzug von der Strafvollstreckung kommt nach dem Wortlaut des Satzes 1, der Wirkung nur bis zur Urteilsfällung in erster Instanz, kaum vor, ist aber nicht ausgeschlossen: Lesart, siehe Spannungen). Pflicht (`besteht`) bei Entziehen; sonst `nichtGeregelt`, bei offener Wertung `offen`; ohne Sicherheitsleistung `nichtGeregelt`.
+    * @key p197/abs4/satz2 -/
+def geleitVerfaellt (gegenSicherheitserteilt : Bool) (entziehtSichDemVerfahren entziehtSichDemStrafantritt : Wertung) : Ausgang :=
+  if gegenSicherheitserteilt then verfallZuErklaeren entziehtSichDemVerfahren entziehtSichDemStrafantritt else .nichtGeregelt
+
+/-- § 197 Abs 4 Satz 2 (‚Verlust der Wirkung des sicheren Geleits‘) mit § 180 Abs 4 Satz 1 sinngemäß: Das sichere Geleit verliert seine Wirkung (die Haftbefreiung), wenn sich der Beschuldigte dem Verfahren entzieht, insbesondere indem er sich ohne Erlaubnis von seinem Wohnort entfernt oder eine Ladung nicht befolgt. Der Satz nennt die Rechtsfolge ‚Verlust der Wirkung‘ nur im Verweis; das Modell setzt sie bei Entziehen vom Verfahren an (Lesart, siehe Spannungen). Hinreichend: Entziehen (Wertung) ergibt `besteht`, sonst `nichtGeregelt`, bei offener Wertung `offen`; ohne erteiltes Geleit `nichtGeregelt`. Das Entziehen von der Strafvollstreckung wirkt hier nicht, weil die Wirkung ohnehin mit der Urteilsfällung in erster Instanz endet.
+    * @key p197/abs4/satz2 -/
+def geleitWirkungVerloren (geleitErteilt : Bool) (entziehtSichDemVerfahren : Wertung) : Ausgang :=
+  if geleitErteilt then vonWertungHinreichend entziehtSichDemVerfahren else .nichtGeregelt
+
+/-- § 197 Abs 4 Satz 2 mit § 180 Abs 5 Satz 1 sinngemäß: Mit Rechtskraft des Verfallsbeschlusses ist die verfallene Sicherheit für den Bund einzuziehen (Brücke zu `KautionSicherheitsleistung.einziehungFuerBund`); ohne Sicherheitsleistung `nichtGeregelt`.
+    * @key p197/abs4/satz2 -/
+def geleitSicherheitEinzuziehen (gegenSicherheitserteilt verfallsbeschlussRechtskraeftig : Bool) : Ausgang :=
+  if gegenSicherheitserteilt then einziehungFuerBund verfallsbeschlussRechtskraeftig else .nichtGeregelt
+
+/-- § 197 Abs 4 Satz 2 mit § 180 Abs 5 letzter Teil sinngemäß: Das Opfer kann verlangen, dass seine Entschädigungsansprüche aus der verfallenen Sicherheit oder ihrem Verwertungserlös vorrangig befriedigt werden (Brücke zu `KautionSicherheitsleistung.opferVorrang`); ohne Sicherheitsleistung `nichtGeregelt`.
+    * @key p197/abs4/satz2 -/
+def geleitOpferVorrang (gegenSicherheitserteilt verfallsbeschlussRechtskraeftig opferVerlangt : Bool) : Ausgang :=
+  if gegenSicherheitserteilt then opferVorrang verfallsbeschlussRechtskraeftig opferVerlangt else .nichtGeregelt
 
 /-! ## Beispiele -/
 
@@ -233,21 +255,39 @@ theorem beschwerde_abbrechung_beispiele :
     beschwerdeGegenAbbrechung .staatsanwaltschaft = .nichtGeregelt := by
   decide
 
-/-- Beispiele zum sicheren Geleit: Das Bundesministerium für Justiz erteilt es, wenn der Beschuldigte abwesend oder flüchtig ist, freiwillig sich stellen will und die Oberstaatsanwaltschaft Stellung genommen hat; eine andere Stelle oder fehlende Voraussetzung ergibt nichts Geregeltes; die Haftbefreiung wirkt bis zum Urteil erster Instanz und nur für dieselbe Straftat; die Sicherheit in Bargeld genügt, die andere Art nicht; der Verfall folgt dem Entziehen vom Verfahren. -/
+/-- Beispiele zum sicheren Geleit: Das Bundesministerium für Justiz erteilt es, wenn der Beschuldigte abwesend oder flüchtig ist, freiwillig sich stellen will und die Oberstaatsanwaltschaft Stellung genommen hat; eine andere Stelle oder fehlende Voraussetzung ergibt nichts Geregeltes; die Haftbefreiung wirkt bis zum Urteil erster Instanz und nur für dieselbe Straftat; bei Geleit gegen Sicherheit genügt Bargeld, die andere Art nicht (ohne Sicherheitsleistung ist nichts zu beurteilen); die Höhe bestimmt das Gericht auf Antrag; der Verfall folgt dem Entziehen vom Verfahren oder vom Strafantritt, der Verlust der Wirkung nur dem Entziehen vom Verfahren und beendet die Haftbefreiung; Einziehung und Opfervorrang erst ab Rechtskraft des Verfallsbeschlusses. -/
 theorem geleit_beispiele :
     sicheresGeleitErteilbar .bundesministerJustiz true true true = .besteht ∧
     sicheresGeleitErteilbar .oberstaatsanwaltschaft true true true = .nichtGeregelt ∧
     sicheresGeleitErteilbar .bundesministerJustiz true true false = .nichtGeregelt ∧
     sicheresGeleitErteilbar .bundesministerJustiz false true true = .nichtGeregelt ∧
-    haftbefreiung true false true = .besteht ∧
-    haftbefreiung true true true = .nichtGeregelt ∧
-    haftbefreiung true false false = .nichtGeregelt ∧
-    haftbefreiung false false true = .nichtGeregelt ∧
-    sicherheitFuerGeleitGenuegt .bargeld = .besteht ∧
-    sicherheitFuerGeleitGenuegt .andere = .nichtGeregelt ∧
-    geleitVerfaellt .ja = .besteht ∧
-    geleitVerfaellt .nein = .nichtGeregelt ∧
-    geleitVerfaellt .offen = .offen := by
+    haftbefreiung true false true false = .besteht ∧
+    haftbefreiung true true true false = .nichtGeregelt ∧
+    haftbefreiung true false false false = .nichtGeregelt ∧
+    haftbefreiung false false true false = .nichtGeregelt ∧
+    haftbefreiung true false true true = .nichtGeregelt ∧
+    sicherheitFuerGeleitGenuegt true .bargeld = .besteht ∧
+    sicherheitFuerGeleitGenuegt true .andere = .nichtGeregelt ∧
+    sicherheitFuerGeleitGenuegt false .bargeld = .nichtGeregelt ∧
+    geleitSicherheitHoeheBestimmt true .gericht true = .besteht ∧
+    geleitSicherheitHoeheBestimmt true .gericht false = .nichtGeregelt ∧
+    geleitSicherheitHoeheBestimmt true .bundesministerJustiz true = .nichtGeregelt ∧
+    geleitSicherheitHoeheBestimmt false .gericht true = .nichtGeregelt ∧
+    geleitVerfaellt true .ja .nein = .besteht ∧
+    geleitVerfaellt true .nein .ja = .besteht ∧
+    geleitVerfaellt true .nein .nein = .nichtGeregelt ∧
+    geleitVerfaellt true .nein .offen = .offen ∧
+    geleitVerfaellt false .ja .ja = .nichtGeregelt ∧
+    geleitWirkungVerloren true .ja = .besteht ∧
+    geleitWirkungVerloren true .nein = .nichtGeregelt ∧
+    geleitWirkungVerloren true .offen = .offen ∧
+    geleitWirkungVerloren false .ja = .nichtGeregelt ∧
+    geleitSicherheitEinzuziehen true true = .besteht ∧
+    geleitSicherheitEinzuziehen true false = .nichtGeregelt ∧
+    geleitSicherheitEinzuziehen false true = .nichtGeregelt ∧
+    geleitOpferVorrang true true true = .besteht ∧
+    geleitOpferVorrang true true false = .nichtGeregelt ∧
+    geleitOpferVorrang false true true = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.StPO.AbbrechungErmittlungsverfahren

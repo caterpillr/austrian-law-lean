@@ -75,7 +75,7 @@ Keine Spannung zwischen Rechtssätzen.
 * **‚Sonst‘ in Z 2 des Abs 3 in § 194:** Das Modell liest es als ‚im Übrigen‘: Z 2 gilt für jedes Verfahren, das seine Voraussetzungen erfüllt; beide Ziffern führen zur Verständigung des Rechtsschutzbeauftragten, daher ändert die Lesart das Ergebnis nicht.
 * **‚Sechs Monate‘ (§ 194 Abs 3 Schlussteil Satz 2):** ‚Mit dem Einlangen des Aktes auf sechs Monate verlängert‘: Der Text sagt nicht, ob die sechs Monate ab dem Einlangen des Aktes oder ab der Verständigung zählen; `Sechsmonatsfrist` führt beide, jeweils mit beiden Enden.
 * **Frist des Vorbehalts (§ 192 Abs 2 Satz 1):** Der Text nennt weder, ob § 84 Abs 1 Z 5 die nach Monaten gerechnete Frist verschiebt, noch, welches Strafverfahren maßgeblich ist, wenn es ein inländisches und ein ausländisches gibt; das Ergebnis führt beide Enden, das Strafverfahren ist eine Eingabe (`Strafverfahren`).
-* **Verweis des § 193 Abs 3 auf § 192 Abs 2:** Der Verweis ‚vorbehalten hat (§ 192 Abs 2)‘ kann die Dreimonats- und Einjahresfrist mitmeinen oder nur den Vorbehalt; das Modell rechnet die Frist mit (Eingabe `innerhalbDerFrist`, `Wertung`). Die Verjährung nennt Abs 3 nicht (anders als Abs 2 Satz 1); sie wird dort nicht geprüft.
+* **Verweis des § 193 Abs 3 auf § 192 Abs 2:** Der Verweis ‚vorbehalten hat (§ 192 Abs 2)‘ kann die Dreimonats- und Einjahresfrist mitmeinen oder nur den Vorbehalt; das Modell rechnet die Frist mit (Eingabe: die Wertung, ob die Frist eingehalten ist). Die Verjährung nennt Abs 3 nicht (anders als Abs 2 Satz 1); sie wird dort nicht geprüft.
 * **Beginn der 14 Tage (§ 194 Abs 2 Satz 2):** ‚Binnen 14 Tagen eine Begründung verlangen‘: Der Text nennt keinen Beginn; das Modell rechnet ab der Verständigung (`begruendungVerlangenRechtzeitig`), ohne den Tag der Verständigung mitzuzählen (§ 84 Abs 1 Z 3).
 * **‚Und wenn‘ (§ 193 Abs 2 Satz 1):** Die Verjährung und die Z 1 oder Z 2 sind Voraussetzungen der Ermächtigung (‚kann … anordnen‘); fehlen sie, folgt daraus kein Verbot (`nichtGeregelt`).
 
@@ -196,7 +196,7 @@ def vorbehaltsMonate : Strafverfahren → Nat
 def wiederaufnahmeEnde (k : Fristkalender) (v : Strafverfahren) (abschluss : { d : Datum // d.gueltig = true }) : Ende :=
   endeMitOderOhneVerschiebung k (abschluss.val.plusMonate (vorbehaltsMonate v)).toTag
 
-/-- Ob die Wiederaufnahme am Tag `heute` noch innerhalb der Frist liegt: `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+/-- Ob die Wiederaufnahme an einem gegebenen Tag noch innerhalb der Frist liegt: `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def wiederaufnahmeInFrist (k : Fristkalender) (v : Strafverfahren) (abschluss : { d : Datum // d.gueltig = true }) (heute : Tag) : Wertung :=
   (wiederaufnahmeEnde k v abschluss).rechtzeitig heute
 
@@ -308,7 +308,7 @@ inductive Z1Lesart where
   | nurImKatalogverfahren
   deriving DecidableEq, Repr
 
-/-- § 194 Abs 3 Z 1: Das Verfahren wurde von der WKStA nach §§ 20a oder 20b oder von einer anderen Staatsanwaltschaft wegen der dort genannten Delikte geführt (`inKatalogverfahren`) und es besteht wegen der Bedeutung der Straftat oder der Person des Beschuldigten ein besonderes öffentliches Interesse, oder es wurden noch nicht hinreichend geklärte Rechtsfragen von grundsätzlicher Bedeutung beurteilt.
+/-- § 194 Abs 3 Z 1: Das Verfahren wurde von der WKStA nach §§ 20a oder 20b oder von einer anderen Staatsanwaltschaft wegen der dort genannten Delikte geführt (Merkmal des Katalogverfahrens) und es besteht wegen der Bedeutung der Straftat oder der Person des Beschuldigten ein besonderes öffentliches Interesse, oder es wurden noch nicht hinreichend geklärte Rechtsfragen von grundsätzlicher Bedeutung beurteilt.
     * @key p194/abs3/z1 -/
 def z1Verfahren (lesart : Z1Lesart) (inKatalogverfahren : Bool) (besonderesOeffentlichesInteresse ungeklaerteRechtsfragen : Wertung) : Wertung :=
   match lesart with

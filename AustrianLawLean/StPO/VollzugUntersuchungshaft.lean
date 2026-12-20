@@ -70,7 +70,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0113913** (`ECLI:AT:OGH0002:2000:RS0113913`, 14Os121/00; 2026-10-28; zu § 182 Abs 4): »Die Behauptung krankheitsbedingter Vollzugsuntauglichkeit (§ 5 StVG) ist nicht Gegenstand der Prüfung im Rahmen der Untersuchungshaft.«
   Gerechnet in `vollzugsuntauglichkeitPruefbar`.
 * **OGH RS0099293** (`ECLI:AT:OGH0002:1996:RS0099293`, 13Os80/96; 1996-06-19; zu § 182 Abs 4 (früher § 183)): »Die Bestimmungen der §§ 5, 113 StVG über die Vollzugs(un)tauglichkeit kommen bei der Untersuchungshaft nicht in Betracht (LSK 1986/51).«
-  Gerechnet in `vollzugsuntauglichkeitPruefbar`: Der Rechtssatz nennt die Bestimmungen in der früheren Zählung (§ 183), sein Inhalt (die Vorschriften über die Vollzugs(un)tauglichkeit gelten bei der Untersuchungshaft nicht) passt zur sinngemäßen Anwendung des Strafvollzugsgesetzes nach § 182 Abs 4.
+  **Rechtssatz zu einer früheren Fassung** (1996, vor der Reform; die Norm hieß damals § 183): Er stützt `vollzugsuntauglichkeitPruefbar` nicht, sondern zeigt nur, dass RS0113913 (derselbe Inhalt, zur geltenden Gliederung) schon früher so galt. Der Satz rechnet allein mit RS0113913; ein Rechtssatz zu früherem Recht ist keine harte Bedingung des geltenden Textes.
 * **OGH RS0135211** (`ECLI:AT:OGH0002:2024:RS0135211`, 1Ob76/24v; 2024-07-24; zu § 185 Abs 1): »Die Bestimmungen über die getrennte Anhaltung und Verwahrung bestimmter Gefangener nach den §§ 185 Abs 1 StPO und 129 StVG bezwecken keinen Schutz eines Justizwacheorgans vor Verletzungen durch einen Häftling, der entgegen diesen Normen nicht gesondert angehalten oder verwahrt wurde.«
   Gerechnet in `schutzzweckDerTrennung`.
 
@@ -97,7 +97,7 @@ Keine Spannung zwischen Rechtssätzen.
 ## Befunde
 
 * **Flucht (`flucht_beispiele`):** Das Opfer wird auf Antrag oder, bei Opfern nach § 65 Abs 1 Z 1 lit a und besonders schutzbedürftigen Opfern, von Amts wegen verständigt; die Justizanstalt verständigt die Staatsanwaltschaft, diese das Opfer.
-* **Haftzweck und Beschränkungen (`beschraenkung_vollzug_beispiele`, `waffengebrauch_beispiele`, `strafvollzug_beispiele`):** Beschränkungen nur bei gesetzlicher Zulässigkeit und Notwendigkeit; Waffengebrauch nur bei Verdacht eines Verbrechens (§ 17 StGB) und besonderer Gefahr; das Strafvollzugsgesetz gilt im Übrigen dem Sinn nach; die Vollzugsuntauglichkeit ist in der Untersuchungshaft nicht zu prüfen (RS0113913).
+* **Haftzweck und Beschränkungen (`beschraenkung_vollzug_beispiele`, `waffengebrauch_beispiele`, `strafvollzug_beispiele`):** Beschränkungen nur bei gesetzlicher Zulässigkeit und Notwendigkeit; Waffengebrauch nur bei Verdacht eines Verbrechens (§ 17 StGB) und besonderer Gefahr; das Strafvollzugsgesetz gilt im Übrigen dem Sinn nach (wo die StPO anderes bestimmt, ‚nicht geregelt‘, kein Ausschluss); die Vollzugsuntauglichkeit ist in der Untersuchungshaft nicht zu prüfen (RS0113913).
 * **Haftort (`haftort_beispiele`):** Die Anstalt des zuständigen Gerichts; Frauen in der Anstalt eines benachbarten Gerichts; Anordnungen des Bundesministeriums; Anhörung vor, Verständigung nach dem Wechsel.
 * **Trennung (`trennung_vollzug_beispiele`):** Erstmals Inhaftierte und die in einer anderen Anstalt nach § 183 Abs 3 Angehaltenen sind jedenfalls getrennt von Strafgefangenen anzuhalten; Frauen immer von Männern und männlichen Strafgefangenen; Tatverdächtige bis zur Entscheidung der Staatsanwaltschaft; die Trennung schützt nicht das Justizwacheorgan (RS0135211).
 * **Kleidung, Arbeit (`kleidung_beispiele`, `arbeit_vollzug_beispiele`):** Eigene Kleidung nur bei Reinigungsmöglichkeit; Arbeit freiwillig; die Vergütung ist nach Abzug des Vollzugskostenbeitrags Hausgeld, der Beitrag wird bei Freispruch, Rücktritt und Einstellung ausgezahlt.
@@ -106,7 +106,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 83 Mutanten, 79 gültig, 72 getötet, 7 überlebt, 4 ungültig. Die 7 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 80 Mutanten, 74 gültig, 67 getötet, 7 überlebt, 6 ungültig. Die 7 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
 
 ## Nicht modelliert
 
@@ -120,7 +120,7 @@ Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 181a, 182, 183, 184, 185, 186, 187 StPO, OGH RS0113913, RS0099293, RS0135211 | `flucht_beispiele`, `beschraenkung_vollzug_beispiele`, `waffengebrauch_beispiele`, `strafvollzug_beispiele`, `haftort_beispiele`, `ausfuehrung_beispiele`, `trennung_vollzug_beispiele`, `kleidung_beispiele`, `arbeit_vollzug_beispiele`
+-- Modultabelle: §§ 181a, 182, 183, 184, 185, 186, 187 StPO, OGH RS0113913, RS0135211 | `flucht_beispiele`, `beschraenkung_vollzug_beispiele`, `waffengebrauch_beispiele`, `strafvollzug_beispiele`, `haftort_beispiele`, `ausfuehrung_beispiele`, `trennung_vollzug_beispiele`, `kleidung_beispiele`, `arbeit_vollzug_beispiele`
 
 namespace AustrianLawLean.StPO.VollzugUntersuchungshaft
 
@@ -163,7 +163,7 @@ def verstaendigungspflicht (von an : Akteur) : Ausgang :=
 def angleichungGeboten (moeglich : Wertung) : Ausgang :=
   vonWertungHinreichend moeglich
 
-/-- § 182 Abs 1 und Abs 2 Satz 2: Zweck der Anhaltung ist, dem Haftgrund entgegenzuwirken (Abs 1; `zurErreichungDesHaftzwecksNotwendig` geht als Eingabe ein). Beschränkungen dürfen nur insoweit auferlegt werden, als dies gesetzlich zulässig und zur Erreichung des Haftzwecks oder zur Aufrechterhaltung der Sicherheit und Ordnung in der Justizanstalt notwendig ist: Notwendige Bedingung (‚nur insoweit‘): Fehlt eine der beiden Voraussetzungen, `ausgeschlossen`; sind sie gegeben, folgt daraus keine Ermächtigung (`nichtGeregelt`); offen bleibt `offen`.
+/-- § 182 Abs 1 und Abs 2 Satz 2: Zweck der Anhaltung ist, dem Haftgrund entgegenzuwirken (Abs 1; ob die Beschränkung zur Erreichung des Haftzwecks notwendig ist, geht als Eingabe ein). Beschränkungen dürfen nur insoweit auferlegt werden, als dies gesetzlich zulässig und zur Erreichung des Haftzwecks oder zur Aufrechterhaltung der Sicherheit und Ordnung in der Justizanstalt notwendig ist: Notwendige Bedingung (‚nur insoweit‘): Fehlt eine der beiden Voraussetzungen, `ausgeschlossen`; sind sie gegeben, folgt daraus keine Ermächtigung (`nichtGeregelt`); offen bleibt `offen`.
     * @key p182/abs1
     * @key p182/abs2/satz2 -/
 def beschraenkungZulaessig (gesetzlichZulaessig zurErreichungDesHaftzwecksNotwendig fuerSicherheitUndOrdnungNotwendig : Wertung) : Ausgang :=
@@ -174,15 +174,22 @@ def beschraenkungZulaessig (gesetzlichZulaessig zurErreichungDesHaftzwecksNotwen
 def waffengebrauchZulaessig (vorsaetzlich : Bool) (drohung : Strafdrohung) (besondereGefahr : Wertung) : Ausgang :=
   vonWertungNotwendig (Wertung.und (Wertung.ofBool (deliktsart vorsaetzlich drohung == .verbrechen)) besondereGefahr)
 
-/-- § 182 Abs 4: Im Übrigen sind, soweit die StPO im Einzelnen nichts anderes bestimmt, auf den Vollzug der Untersuchungshaft die Bestimmungen des Strafvollzugsgesetzes über den Vollzug von Freiheitsstrafen, deren Strafzeit 18 Monate nicht übersteigt, dem Sinn nach anzuwenden: `besteht`, wenn die StPO nichts anderes bestimmt; sonst `ausgeschlossen` (die StPO geht vor).
+/-- § 182 Abs 4: Im Übrigen sind, soweit die StPO im Einzelnen nichts anderes bestimmt, auf den Vollzug der Untersuchungshaft die Bestimmungen des Strafvollzugsgesetzes über den Vollzug von Freiheitsstrafen, deren Strafzeit 18 Monate nicht übersteigt, dem Sinn nach anzuwenden: `besteht`, wenn die StPO nichts anderes bestimmt; wo sie im Einzelnen anderes bestimmt, geht diese Bestimmung vor und die Verweisung sagt dazu nichts (`nichtGeregelt`, kein Ausschluss: ohne ‚nur‘ ist ‚soweit nichts anderes bestimmt‘ eine Vorrangklausel); bei offener Wertung `offen`. Dieselbe Rechnung wie bei Abs 5 (`vollzugsbestimmungenGelten`) und bei § 188 Abs 1 Satz 2 (`StPO.VerkehrAussenwelt.strafvollzugsgesetzGiltBeiBesuchen`).
     * @key p182/abs4 -/
-def strafvollzugsgesetzGilt (stpoBestimmtAnderes : Bool) : Ausgang :=
-  if stpoBestimmtAnderes then .ausgeschlossen else .besteht
+def strafvollzugsgesetzGilt (stpoBestimmtAnderes : Wertung) : Ausgang :=
+  match stpoBestimmtAnderes with
+  | .nein => .besteht
+  | .ja => .nichtGeregelt
+  | .offen => .offen
 
-/-- § 182 Abs 5: Soweit im Einzelnen nichts anderes bestimmt wird, gelten die Bestimmungen über den Vollzug der Untersuchungshaft für alle Anhaltungen nach der StPO, die in einer Justizanstalt vollzogen werden: `besteht` für eine solche Anhaltung ohne abweichende Bestimmung; sonst `nichtGeregelt`.
+/-- § 182 Abs 5: Soweit im Einzelnen nichts anderes bestimmt wird, gelten die Bestimmungen über den Vollzug der Untersuchungshaft für alle Anhaltungen nach der StPO, die in einer Justizanstalt vollzogen werden: `besteht` für eine solche Anhaltung ohne abweichende Bestimmung; sonst `nichtGeregelt` (Vorrangklausel, wie bei Abs 4); bei offener Wertung `offen`.
     * @key p182/abs5 -/
-def vollzugsbestimmungenGelten (anhaltungNachStpoInJustizanstalt abweichendBestimmt : Bool) : Ausgang :=
-  if anhaltungNachStpoInJustizanstalt && !abweichendBestimmt then .besteht else .nichtGeregelt
+def vollzugsbestimmungenGelten (anhaltungNachStpoInJustizanstalt : Bool) (abweichendBestimmt : Wertung) : Ausgang :=
+  if !anhaltungNachStpoInJustizanstalt then .nichtGeregelt
+  else match abweichendBestimmt with
+    | .nein => .besteht
+    | .ja => .nichtGeregelt
+    | .offen => .offen
 
 /-- Was in der Untersuchungshaft geprüft wird. -/
 inductive Pruefgegenstand where
@@ -190,9 +197,9 @@ inductive Pruefgegenstand where
   | anderes
   deriving DecidableEq, Repr
 
-/-- RS0113913 und RS0099293 (OGH): Die Behauptung krankheitsbedingter Vollzugsuntauglichkeit (§ 5 StVG) ist nicht Gegenstand der Prüfung im Rahmen der Untersuchungshaft; die Bestimmungen über die Vollzugs(un)tauglichkeit kommen bei der Untersuchungshaft nicht in Betracht (`ausgeschlossen`); für anderes sagen sie nichts (`nichtGeregelt`).
+/-- RS0113913 (OGH): Die Behauptung krankheitsbedingter Vollzugsuntauglichkeit (§ 5 StVG) ist nicht Gegenstand der Prüfung im Rahmen der Untersuchungshaft (`ausgeschlossen`); für anderes sagt der Rechtssatz nichts (`nichtGeregelt`). Der inhaltsgleiche RS0099293 (1996, zur früheren Gliederung, damals § 183) ist ein Rechtssatz zu früherem Recht und trägt die Rechnung nicht.
     * @key p182/abs4
-    * Rechtsprechung zu § 182 Abs 4 (RS0113913, RS0099293). -/
+    * Rechtsprechung zu § 182 Abs 4 (RS0113913). -/
 def vollzugsuntauglichkeitPruefbar : Pruefgegenstand → Ausgang
   | .vollzugsuntauglichkeit => .ausgeschlossen
   | .anderes => .nichtGeregelt
@@ -439,11 +446,11 @@ theorem waffengebrauch_beispiele :
     waffengebrauchZulaessig true (.freiheitsstrafeMonate 0 37) .offen = .offen := by
   decide
 
-/-- Beispiele zu § 182 Abs 4 und 5 sowie zur Vollzugsuntauglichkeit: Das Strafvollzugsgesetz gilt dem Sinn nach, außer die StPO bestimmt anderes; die Vorschriften gelten für alle Anhaltungen in einer Justizanstalt; die Vollzugsuntauglichkeit ist nicht zu prüfen (RS0113913). -/
+/-- Beispiele zu § 182 Abs 4 und 5 sowie zur Vollzugsuntauglichkeit: Das Strafvollzugsgesetz gilt dem Sinn nach, wo die StPO nichts anderes bestimmt (sonst nicht geregelt, kein Ausschluss; offen bleibt offen); die Vorschriften gelten für alle Anhaltungen in einer Justizanstalt; die Vollzugsuntauglichkeit ist nicht zu prüfen (RS0113913). -/
 theorem strafvollzug_beispiele :
-    strafvollzugsgesetzGilt false = .besteht ∧ strafvollzugsgesetzGilt true = .ausgeschlossen ∧
-    vollzugsbestimmungenGelten true false = .besteht ∧ vollzugsbestimmungenGelten true true = .nichtGeregelt ∧
-    vollzugsbestimmungenGelten false false = .nichtGeregelt ∧
+    strafvollzugsgesetzGilt .nein = .besteht ∧ strafvollzugsgesetzGilt .ja = .nichtGeregelt ∧ strafvollzugsgesetzGilt .offen = .offen ∧
+    vollzugsbestimmungenGelten true .nein = .besteht ∧ vollzugsbestimmungenGelten true .ja = .nichtGeregelt ∧
+    vollzugsbestimmungenGelten true .offen = .offen ∧ vollzugsbestimmungenGelten false .nein = .nichtGeregelt ∧
     vollzugsuntauglichkeitPruefbar .vollzugsuntauglichkeit = .ausgeschlossen ∧ vollzugsuntauglichkeitPruefbar .anderes = .nichtGeregelt := by
   decide
 

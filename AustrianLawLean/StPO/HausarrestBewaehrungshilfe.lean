@@ -47,11 +47,15 @@ Gelesen und nicht übernommen: Die Rechtssätze zu § 179 (10 gelesen) nennen di
 
 Keine Spannung zwischen Rechtssätzen.
 
+**Grenze zu `StVG` (Lesart, Folgearbeit):** § 173a Abs 5 verweist sinngemäß auf § 3 Abs 2 StVG. `strafantrittsfristEnde` ruft dafür `StVG.Strafzeit.antrittsfristEnde` auf, und diese Definition führt nur ein Fristende (Lesart: ein Monat mit Klemmregel ab der Zustellung, ohne Hinausschieben bei Samstag, Sonntag oder Feiertag; die Lesart ist im StVG-Modul benannt). Das Modul hat dazu keine zweite Lesart und keine Frist mit zwei Enden; ob die sinngemäße Anwendung des § 3 Abs 2 StVG ein Hinausschieben kennt, ist offen. Das Ergebnis ist deshalb nur die Lesart ‚ohne Hinausschieben‘. Folgearbeit liegt im StVG-Modul (zwei Enden mit Kalender), nicht hier.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Zulässig, wenn‘ (§ 173a Abs 1 Satz 2):** hinreichende Bedingung für die Zulässigkeit, kein ‚nur‘; sind die Voraussetzungen nicht erfüllt, sagt der Satz nichts (`nichtGeregelt`).
 * **‚Weil‘ (§ 173a Abs 1 Satz 2):** ‚Weil sich der Beschuldigte in geordneten Lebensverhältnissen befindet und er zustimmt‘ nennt den Grund der Erreichbarkeit des Zwecks, nicht eine zusätzliche Voraussetzung; das Modell rechnet die vier Teile (nicht gegen gelindere Mittel aufgehoben, Zweck erreichbar, geordnete Lebensverhältnisse, Zustimmung) nebeneinander und die Erreichbarkeit als eigene Wertung.
 * **‚Außer … nicht zulässig‘ (§ 173a Abs 2 Satz 3):** Die drei Ausnahmen sind abschließend (Verbot mit Ausnahmen); ‚notwendig‘ beim Lebensbedarf und bei der medizinischen Hilfe ist eine Wertung (Eingabe).
+* **‚Auf Antrag‘ (§ 173a Abs 1 Satz 1) und Satz 2:** Satz 2 nennt als Voraussetzungen der Zulässigkeit nur vier Teile, nicht den Antrag. Das Modell rechnet den Antrag als fünften Teil mit (Lesart: ‚auf Antrag … kann fortgesetzt werden‘ in Satz 1 verlangt ihn); er ist ein Feld der Lage des Hausarrests (Voreinstellung offen), und das Beispiel `hausarrest_anordnung_beispiele` zeigt den Unterschied (ohne Antrag nicht geregelt). Wer den Wortlaut des Satzes 2 allein für maßgebend hält, setzt den Antrag auf ja.
+* **‚In der Unterkunft zu vollziehen, in welcher der Beschuldigte seinen inländischen Wohnsitz begründet hat‘ (§ 173a Abs 1 Satz 1):** Der Hausarrest ist an einem bestimmten Ort zu vollziehen (`hausarrestVollzugsort`). Der Text sagt nicht, ob die Anordnung ohne inländischen Wohnsitz unzulässig ist (kein ‚nur‘); das Modell lässt die Zulässigkeit unberührt und rechnet nur den Ort (andere Unterkunft: nicht geregelt).
 * **‚Gegebenenfalls‘ (§ 173a Abs 2 Satz 2):** Die sofortige Anordnung der vorläufigen Bewährungshilfe gilt, wenn die Voraussetzungen des § 179 Abs 1 vorliegen (Brücke `bewaehrungshilfeBeiAntrag`).
 * **‚Dem Sinne nach‘ (§ 179 Abs 3 Satz 2):** Die Bestimmungen des Bewährungshilfegesetzes gelten ‚dem Sinne nach‘; das Modell rechnet nur die Anordnung (Abs 1), die Mitteilung (Abs 2) und das Ende (Abs 3 Satz 1).
 
@@ -60,18 +64,18 @@ Keine Spannung zwischen Rechtssätzen.
 * **Anordnung (`hausarrest_anordnung_beispiele`):** Antrag, nicht gegen gelindere Mittel aufgehoben, Zweck erreichbar, geordnete Lebensverhältnisse und Zustimmung ergeben `besteht`; fehlt eines, ist es `nichtGeregelt`.
 * **Verlassen der Unterkunft (`verlassen_beispiele`):** Nur zu Arbeit oder Ausbildung, notwendigem Lebensbedarf oder notwendiger medizinischer Hilfe, jeweils auf der kürzesten Wegstrecke.
 * **Widerruf (`hausarrest_nach_stattgabe_beispiele`):** Bei Widerruf der Zustimmung zwingend; sonst auf Antrag der Staatsanwaltschaft bei Gelöbnisbruch oder fehlender Zweckerreichung.
-* **Strafantritt (`strafantritt_beispiele`):** Nach Rechtskraft ohne Widerruf Aufforderung zum Strafantritt binnen eines Monats nach Zustellung (`StVG.Strafzeit.antrittsfristEnde`).
+* **Strafantritt (`strafantritt_beispiele`):** Nach Rechtskraft ohne Widerruf Aufforderung zum Strafantritt binnen eines Monats nach Zustellung (`StVG.Strafzeit.antrittsfristEnde`, nur ein Fristende, Lesart ohne Hinausschieben; siehe Spannungen).
 * **Vorläufige Bewährungshilfe (`bewaehrungshilfe_beispiele`):** Anzuordnen bei Zustimmung und Gebotenheit; Mitteilung an den gesetzlichen Vertreter; Ende spätestens mit der rechtskräftigen Beendigung.
 
 **Annahmen:** Alle Wertungen sind Eingaben (‚geordnete Lebensverhältnisse‘, ‚Zweck erreichbar‘, ‚notwendig‘, ‚geboten‘). Die Dauer der Bewährungshilfe selbst und die Bedingungen des Vollzugs sind nicht gerechnet.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 42 Mutanten, 39 gültig, 35 getötet, 4 überlebt, 3 ungültig. Die 4 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 49 Mutanten, 46 gültig, 42 getötet, 4 überlebt, 3 ungültig. Die 4 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
 
 ## Nicht modelliert
 
-Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Der Inhalt der Berichte der Bewährungshilfe und die einzelnen Bedingungen des Vollzugs (§ 173a Abs 2 Satz 2) stehen nur im Text der Definition, nicht als eigene Rechenregeln.
+Alle Stellen sind einer Definition oder einem Satz zugeordnet (`@key`). Der Inhalt der Berichte der Bewährungshilfe und die einzelnen Bedingungen des Vollzugs (§ 173a Abs 2 Satz 2) stehen nur im Text der Definition, nicht als eigene Rechenregeln; gerechnet sind der Auftrag zu berichten, die Frist des Berichts (spätestens in der Haftverhandlung) und das Gelöbnis in der Haftverhandlung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -108,9 +112,23 @@ def hausarrestAntragsberechtigt : Antragsteller → Ausgang
   | .beschuldigter => .besteht
   | .andere => .nichtGeregelt
 
+/-- Wo der Hausarrest vollzogen werden soll (§ 173a Abs 1 Satz 1): in der Unterkunft, in der der Beschuldigte seinen inländischen Wohnsitz begründet hat, in einer anderen Unterkunft oder ohne inländischen Wohnsitz. -/
+inductive Vollzugsort where
+  | unterkunftMitInlaendischemWohnsitz
+  | andereUnterkunft
+  | keinInlaendischerWohnsitz
+  deriving DecidableEq, Repr
+
+/-- § 173a Abs 1 Satz 1 zweiter Teil: Der Hausarrest ist in der Unterkunft zu vollziehen, in welcher der Beschuldigte seinen inländischen Wohnsitz begründet hat: Für diese Unterkunft `besteht` das Gebot; für eine andere Unterkunft und ohne inländischen Wohnsitz sagt der Satz nichts (`nichtGeregelt`, kein ‚nur‘).
+    * @key p173a/abs1/satz1 -/
+def hausarrestVollzugsort : Vollzugsort → Ausgang
+  | .unterkunftMitInlaendischemWohnsitz => .besteht
+  | .andereUnterkunft => .nichtGeregelt
+  | .keinInlaendischerWohnsitz => .nichtGeregelt
+
 /-- Die Lage für die Anordnung des Hausarrests nach § 173a Abs 1 Satz 2; alle Teile sind Wertungen oder Tatsachen (Voreinstellung `offen`). -/
 structure Hausarrestlage where
-  /-- Ein Antrag nach Abs 1 Satz 1 liegt vor (Tatsache). -/
+  /-- Ein Antrag nach Abs 1 Satz 1 liegt vor. Lesart: Satz 2 nennt den Antrag nicht; er wird hier als zusätzliche Voraussetzung gerechnet, weil Satz 1 die Fortsetzung als Hausarrest ‚auf Antrag‘ vorsieht (Wertung, Voreinstellung offen). -/
   antrag : Wertung := .offen
   /-- Die Untersuchungshaft wird nicht gegen gelindere Mittel (§ 173 Abs 5) aufgehoben. -/
   nichtGegenGelindereMittelAufgehoben : Wertung := .offen
@@ -122,7 +140,7 @@ structure Hausarrestlage where
   zustimmung : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 173a Abs 1 Satz 2: Die Anordnung des Hausarrests ist zulässig, wenn die Untersuchungshaft nicht gegen gelindere Mittel aufgehoben wird, der Zweck der Anhaltung aber auch durch diese Art des Vollzugs erreicht werden kann, weil sich der Beschuldigte in geordneten Lebensverhältnissen befindet und er zustimmt (und der Antrag nach Satz 1 vorliegt). Hinreichend (kein ‚nur‘): alle Teile zusammen (Kleene-„und“) ergeben `besteht`, sonst `nichtGeregelt`, bei offenem Teil `offen`.
+/-- § 173a Abs 1 Satz 2: Die Anordnung des Hausarrests ist zulässig, wenn die Untersuchungshaft nicht gegen gelindere Mittel aufgehoben wird, der Zweck der Anhaltung aber auch durch diese Art des Vollzugs erreicht werden kann, weil sich der Beschuldigte in geordneten Lebensverhältnissen befindet und er zustimmt. Der Wortlaut des Satzes 2 nennt vier Teile; der Antrag (Satz 1) ist eine Lesart: Das Modell rechnet ihn als fünften Teil mit, weil Satz 1 die Fortsetzung als Hausarrest ‚auf Antrag‘ vorsieht (siehe Spannungen); fehlt er, bleibt es bei `nichtGeregelt`. Hinreichend (kein ‚nur‘): alle Teile zusammen (Kleene-„und“) ergeben `besteht`, sonst `nichtGeregelt`, bei offenem Teil `offen`.
     * @key p173a/abs1/satz2 -/
 def hausarrestAnordnungZulaessig (l : Hausarrestlage) : Ausgang :=
   vonWertungHinreichend
@@ -185,6 +203,21 @@ def vorlaeufigeBewaehrungshilfe (zustimmung geboten : Wertung) : Ausgang :=
 def bewaehrungshilfeBeiAntrag (antragGestellt : Bool) (zustimmung geboten : Wertung) : Ausgang :=
   if antragGestellt then vorlaeufigeBewaehrungshilfe zustimmung geboten else .nichtGeregelt
 
+/-- § 173a Abs 2 Satz 2 zweiter Teil: Das Gericht hat die Bewährungshilfe zu beauftragen, dem Gericht zu berichten (über Lebensverhältnisse, soziale Bindungen, Beschäftigung oder Ausbildung und die mit dem Beschuldigten vereinbarten Bedingungen für den Vollzug): Pflicht (`besteht`), wenn die vorläufige Bewährungshilfe nach § 179 angeordnet ist (‚und‘ verbindet den Auftrag mit der Anordnung); sonst `nichtGeregelt`.
+    * @key p173a/abs2/satz2 -/
+def berichtsauftragAnBewaehrungshilfe (vorlaeufigeBewaehrungshilfeAngeordnet : Bool) : Ausgang :=
+  if vorlaeufigeBewaehrungshilfeAngeordnet then .besteht else .nichtGeregelt
+
+/-- § 173a Abs 2 Satz 2 zweiter Teil, Frist: Die Bewährungshilfe hat dem Gericht spätestens in der Haftverhandlung zu berichten: Der Bericht ist rechtzeitig (`ja`), wenn er am Tag der Haftverhandlung oder früher vorliegt, sonst verspätet (`nein`). Die Tage sind Kalendertage.
+    * @key p173a/abs2/satz2 -/
+def berichtSpaetestensInHaftverhandlung (berichtTag haftverhandlungTag : Tag) : Wertung :=
+  Wertung.ofBool (decide (berichtTag ≤ haftverhandlungTag))
+
+/-- § 173a Abs 2 Satz 2 letzter Teil: Der Beschuldigte hat die Einhaltung der mit ihm vereinbarten Bedingungen für den Vollzug des Hausarrests in der Haftverhandlung durch Gelöbnis zu bekräftigen: Pflicht (`besteht`), wenn Bedingungen vereinbart sind und es um die Haftverhandlung geht; sonst `nichtGeregelt`. Das Gelöbnis ist Grundlage des Widerrufs nach Abs 4 Satz 2 (`widerrufAufAntrag`).
+    * @key p173a/abs2/satz2 -/
+def gelobnisBekraeftigungPflicht (bedingungenVereinbart inDerHaftverhandlung : Bool) : Ausgang :=
+  if bedingungenVereinbart && inDerHaftverhandlung then .besteht else .nichtGeregelt
+
 /-- Die Gründe, aus denen die Unterkunft verlassen werden darf (§ 173a Abs 2 Satz 3), oder ein anderer Grund. -/
 inductive Verlassensgrund where
   | arbeitsOderAusbildungsplatz
@@ -193,7 +226,7 @@ inductive Verlassensgrund where
   | anderer
   deriving DecidableEq, Repr
 
-/-- § 173a Abs 2 Satz 3: Das Verlassen der Unterkunft ist außer zur Erreichung des Arbeits- oder Ausbildungsplatzes, zur Beschaffung des notwendigen Lebensbedarfs und zur Inanspruchnahme notwendiger medizinischer Hilfe auf der jeweils kürzesten Wegstrecke nicht zulässig. Die drei Gründe sind abschließend (Verbot mit Ausnahmen): ein anderer Grund oder ein anderer Weg als der kürzeste ergibt `ausgeschlossen`; bei den genannten Gründen und dem kürzesten Weg `besteht`, wenn der Lebensbedarf oder die medizinische Hilfe ‚notwendig‘ ist (Wertung `notwendig`, `nein` ergibt `ausgeschlossen`).
+/-- § 173a Abs 2 Satz 3: Das Verlassen der Unterkunft ist außer zur Erreichung des Arbeits- oder Ausbildungsplatzes, zur Beschaffung des notwendigen Lebensbedarfs und zur Inanspruchnahme notwendiger medizinischer Hilfe auf der jeweils kürzesten Wegstrecke nicht zulässig. Die drei Gründe sind abschließend (Verbot mit Ausnahmen): ein anderer Grund oder ein anderer Weg als der kürzeste ergibt `ausgeschlossen`; bei den genannten Gründen und dem kürzesten Weg `besteht`, wenn der Lebensbedarf oder die medizinische Hilfe ‚notwendig‘ ist (die Wertung der Notwendigkeit geht als Eingabe ein, `nein` ergibt `ausgeschlossen`).
     * @key p173a/abs2/satz3 -/
 def verlassenZulaessig (g : Verlassensgrund) (notwendig : Wertung) (kuerzesteWegstrecke : Bool) : Ausgang :=
   if !kuerzesteWegstrecke then .ausgeschlossen
@@ -260,10 +293,12 @@ def uebrigeBestimmungenSinngemaess (betrifftEndeMitRechtskraft : Bool) : Ausgang
 
 /-! ## Beispiele -/
 
-/-- Beispiele zu § 173a Abs 1: Antragsberechtigt sind die Staatsanwaltschaft und der Beschuldigte; die Anordnung braucht alle Teile; fehlt einer, bleibt es bei `nichtGeregelt`, ist einer offen, bei `offen`; vom Antrag an gelten die Bestimmungen über Fortsetzung, Aufhebung und Höchstdauer, von Amts wegen finden ab Anordnung keine Haftverhandlungen mehr statt; Grundrechtsbeschwerde nur gegen die Fortsetzung als Hausarrest (RS0126401). -/
+/-- Beispiele zu § 173a Abs 1: Antragsberechtigt sind die Staatsanwaltschaft und der Beschuldigte; der Hausarrest ist in der Unterkunft mit dem inländischen Wohnsitz zu vollziehen; die Anordnung braucht alle Teile (der Antrag als Lesart); fehlt einer, bleibt es bei `nichtGeregelt`, ist einer offen, bei `offen`; vom Antrag an gelten die Bestimmungen über Fortsetzung, Aufhebung und Höchstdauer, von Amts wegen finden ab Anordnung keine Haftverhandlungen mehr statt; Grundrechtsbeschwerde nur gegen die Fortsetzung als Hausarrest (RS0126401). -/
 theorem hausarrest_anordnung_beispiele :
     hausarrestAntragsberechtigt .staatsanwaltschaft = .besteht ∧ hausarrestAntragsberechtigt .beschuldigter = .besteht ∧
     hausarrestAntragsberechtigt .andere = .nichtGeregelt ∧
+    hausarrestVollzugsort .unterkunftMitInlaendischemWohnsitz = .besteht ∧ hausarrestVollzugsort .andereUnterkunft = .nichtGeregelt ∧
+    hausarrestVollzugsort .keinInlaendischerWohnsitz = .nichtGeregelt ∧
     hausarrestAnordnungZulaessig { antrag := .ja, nichtGegenGelindereMittelAufgehoben := .ja, zweckErreichbar := .ja, geordneteLebensverhaeltnisse := .ja, zustimmung := .ja } = .besteht ∧
     hausarrestAnordnungZulaessig { antrag := .ja, nichtGegenGelindereMittelAufgehoben := .ja, zweckErreichbar := .ja, geordneteLebensverhaeltnisse := .ja, zustimmung := .nein } = .nichtGeregelt ∧
     hausarrestAnordnungZulaessig { antrag := .ja, nichtGegenGelindereMittelAufgehoben := .nein, zweckErreichbar := .ja, geordneteLebensverhaeltnisse := .ja, zustimmung := .ja } = .nichtGeregelt ∧
@@ -285,11 +320,17 @@ theorem verlassen_beispiele :
     verlassenZulaessig .anderer .ja true = .ausgeschlossen := by
   decide
 
-/-- Beispiele zu Abs 2 Satz 1 und 2, Abs 3 und 4: Entscheidung in der Haftverhandlung bei Antrag; vorläufige Bewährungshilfe sogleich nur mit Antrag und bei Zustimmung und Gebotenheit; nach der Stattgabe Verständigung der Kriminalpolizei und der Sicherheitsbehörde sowie Auftrag an die Justizanstalt; Widerruf zwingend bei Entzug der Zustimmung, sonst nur mit Antrag und Grund; die Kriminalpolizei überstellt. -/
+/-- Beispiele zu Abs 2 Satz 1 und 2, Abs 3 und 4: Entscheidung in der Haftverhandlung bei Antrag; vorläufige Bewährungshilfe sogleich nur mit Antrag und bei Zustimmung und Gebotenheit; Auftrag an die Bewährungshilfe zu berichten, spätestens am Tag der Haftverhandlung, und Gelöbnis in der Haftverhandlung; nach der Stattgabe Verständigung der Kriminalpolizei und der Sicherheitsbehörde sowie Auftrag an die Justizanstalt; Widerruf zwingend bei Entzug der Zustimmung, sonst nur mit Antrag und Grund; die Kriminalpolizei überstellt. -/
 theorem hausarrest_nach_stattgabe_beispiele :
     entscheidungInHaftverhandlung true = .besteht ∧ entscheidungInHaftverhandlung false = .nichtGeregelt ∧
     bewaehrungshilfeBeiAntrag true .ja .ja = .besteht ∧ bewaehrungshilfeBeiAntrag true .ja .nein = .nichtGeregelt ∧
     bewaehrungshilfeBeiAntrag false .ja .ja = .nichtGeregelt ∧ bewaehrungshilfeBeiAntrag true .ja .offen = .offen ∧
+    berichtsauftragAnBewaehrungshilfe true = .besteht ∧ berichtsauftragAnBewaehrungshilfe false = .nichtGeregelt ∧
+    berichtSpaetestensInHaftverhandlung (tagNr 2026 12 15) (tagNr 2026 12 15) = .ja ∧
+    berichtSpaetestensInHaftverhandlung (tagNr 2026 12 14) (tagNr 2026 12 15) = .ja ∧
+    berichtSpaetestensInHaftverhandlung (tagNr 2026 12 16) (tagNr 2026 12 15) = .nein ∧
+    gelobnisBekraeftigungPflicht true true = .besteht ∧ gelobnisBekraeftigungPflicht true false = .nichtGeregelt ∧
+    gelobnisBekraeftigungPflicht false true = .nichtGeregelt ∧
     pflichtDerStaatsanwaltschaft true .kriminalpolizei = .besteht ∧ pflichtDerStaatsanwaltschaft true .sicherheitsbehoerdeDesVollzugsorts = .besteht ∧
     pflichtDerStaatsanwaltschaft true .justizanstalt = .besteht ∧ pflichtDerStaatsanwaltschaft true .andere = .nichtGeregelt ∧
     pflichtDerStaatsanwaltschaft false .justizanstalt = .nichtGeregelt ∧

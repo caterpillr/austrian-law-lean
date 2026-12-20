@@ -89,7 +89,7 @@ Gelesen und nicht übernommen:
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 66 Mutanten, 62 gültig, 56 getötet, 6 überlebt, 4 ungültig. Die 6 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die Argumente des symmetrischen `&&` in `belehrungEntspricht`. Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `gesondert_zuzubewilligen_beispiele`. Definitionen ohne Killer (der einzige Mutant ist gleichwertig): `einlieferungAnUnzustaendigeAnstaltZulaessig`, `uebertragungVernehmungUndVerkuendung`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 68 Mutanten, 64 gültig, 58 getötet, 6 überlebt, 4 ungültig. Die 6 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die Argumente des symmetrischen `&&` in `belehrungEntspricht`. Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `gesondert_zuzubewilligen_beispiele`. Definitionen ohne Killer (der einzige Mutant ist gleichwertig): `einlieferungAnUnzustaendigeAnstaltZulaessig`, `uebertragungVernehmungUndVerkuendung`.
 
 ## Nicht modelliert
 
@@ -265,11 +265,12 @@ inductive Belehrungsform where
 def belehrungsform (schriftlichInVerstandenerSpracheVerfuegbar : Bool) : Belehrungsform :=
   if schriftlichInVerstandenerSpracheVerfuegbar then .schriftlich else .muendlichDannSchriftlichNachreichen
 
-/-- § 171 Abs 4 Schlussteil Satz 2: Der Umstand der erteilten Belehrung ist in jedem Fall schriftlich festzuhalten (§§ 95 und 96), gleich in welcher Form sie erteilt wurde („in jedem Fall“: das Ergebnis hängt von der Form nicht ab; `belehrung_form_beispiele`).
+/-- § 171 Abs 4 Schlussteil Satz 2: Der Umstand der erteilten Belehrung ist in jedem Fall schriftlich festzuhalten (§§ 95 und 96): Pflicht (`besteht`), sobald eine Belehrung erteilt wurde, gleich in welcher Form (‚in jedem Fall‘: die Form der Belehrung ist keine Eingabe, sie ändert die Pflicht nicht); wurde noch nicht belehrt, sagt der Satz nichts (`nichtGeregelt`).
     * @key p171/abs4/s1/satz2 -/
-def umstandFestzuhalten (_form : Belehrungsform) : Ausgang := .besteht
+def umstandFestzuhalten (belehrungErteilt : Bool) : Ausgang :=
+  if belehrungErteilt then .besteht else .nichtGeregelt
 
-/-- § 171 Abs 4 mit § 50 (`Rechte.belehrungOrdnungsgemaess`): Die Belehrung ist ordnungsgemäß, wenn alle geschuldeten Punkte enthalten sind (`geschuldeteBelehrung`), sie in einer verständlichen Art und Sprache erteilt (`sprachlichVerstaendlich`) und schriftlich festgehalten wurde. -/
+/-- § 171 Abs 4 mit § 50 (`Rechte.belehrungOrdnungsgemaess`): Die Belehrung ist ordnungsgemäß, wenn alle geschuldeten Punkte enthalten sind (`geschuldeteBelehrung`), sie in einer verständlichen Art und Sprache erteilt und schriftlich festgehalten wurde. -/
 def belehrungEntspricht (freizulassen : Bool) (erteilt : List Belehrungspunkt) (sprachlichVerstaendlich festgehalten : Bool) : Bool :=
   (geschuldeteBelehrung freizulassen).all (fun p => erteilt.contains p) && Rechte.belehrungOrdnungsgemaess sprachlichVerstaendlich festgehalten
 
@@ -285,10 +286,10 @@ theorem belehrung_festnahme_beispiele :
     belehrungEntspricht true [.verstaendigungAngehoerigerUndVerteidiger, .beschwerdeUndFreilassungsantrag, .konsularischeVertretung, .aerztlicheBetreuung] true false = false := by
   decide
 
-/-- Beispiele zur Form: Ist die schriftliche Belehrung in der verstandenen Sprache verfügbar, ist sie schriftlich zu erteilen; sonst zunächst mündlich und dann nachzureichen; festzuhalten ist der Umstand in beiden Fällen. -/
+/-- Beispiele zur Form: Ist die schriftliche Belehrung in der verstandenen Sprache verfügbar, ist sie schriftlich zu erteilen; sonst zunächst mündlich und dann nachzureichen; festzuhalten ist der Umstand der erteilten Belehrung in jedem Fall (nicht, solange nicht belehrt ist). -/
 theorem belehrung_form_beispiele :
     belehrungsform true = .schriftlich ∧ belehrungsform false = .muendlichDannSchriftlichNachreichen ∧
-    umstandFestzuhalten .schriftlich = .besteht ∧ umstandFestzuhalten .muendlichDannSchriftlichNachreichen = .besteht := by
+    umstandFestzuhalten true = .besteht ∧ umstandFestzuhalten false = .nichtGeregelt := by
   decide
 
 /-! ## § 172 Abs 1: Verständigung, Einlieferung binnen 48 Stunden -/

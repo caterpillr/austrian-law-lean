@@ -58,7 +58,7 @@ Keine Spannung zwischen Rechtssätzen.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚So oft … als … gewährleistet werden kann‘ (§ 188 Abs 1 Satz 1):** Das Recht besteht, soweit die Abwicklung ohne unvertretbaren Aufwand möglich ist (`besteht` bei erfüllter Bedingung, sonst `ausgeschlossen`).
-* **‚Wenigstens zweimal in jeder Woche … mindestens einer halben Stunde‘ (Abs 1 Z 1):** Ein Mindestanspruch: Das Modell schließt die Verwehrung aus, solange in der Woche weniger als zwei Besuche stattgefunden haben und die gewünschte Dauer höchstens 30 Minuten beträgt; für darüber hinausgehende Besuche regelt Satz 1.
+* **‚Wenigstens zweimal in jeder Woche … mindestens einer halben Stunde‘ (Abs 1 Z 1):** Ein Mindestanspruch, unabhängig von der gewünschten Dauer: Das Modell schließt die Verwehrung aus, solange in der Woche weniger als zwei Besuche stattgefunden haben. Wer länger als eine halbe Stunde besuchen will, darf ebenso nicht ganz abgewiesen werden; die halbe Stunde ist ein Mindestmaß, keine Obergrenze des Anspruchs. Für weitere Besuche und für die Dauer darüber hinaus regelt Satz 1.
 * **‚Nur zu erstrecken, wenn … anordnet‘ (Abs 1 Z 2):** notwendige Bedingung: Ohne Anordnung der Staatsanwaltschaft (Haftzweck) oder des Anstaltsleiters (Sicherheit) darf sich die Überwachung nicht auf den Inhalt erstrecken; mit Anordnung sagt der Satz nichts über die Zulässigkeit (`nichtGeregelt`).
 * **‚Kann untersagt oder abgebrochen werden‘ (Abs 1 Z 3):** Befugnis, hinreichend: bei zu befürchtender Gefährdung `besteht`, sonst `nichtGeregelt`.
 * **‚In keinem Fall zurückgehalten‘ (Abs 2 Satz 4):** Das Verbot geht dem Zurückhalten nach Satz 3 vor.
@@ -75,7 +75,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 38 Mutanten, 38 gültig, 36 getötet, 2 überlebt, 0 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 34 Mutanten, 32 gültig, 30 getötet, 2 überlebt, 2 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
 
 ## Nicht modelliert
 
@@ -100,15 +100,18 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 def besuchErlaubt (innerhalbDerBesuchszeiten : Bool) (aufwandUnvertretbar : Wertung) : Ausgang :=
   rechtSoweit (Wertung.und (Wertung.ofBool innerhalbDerBesuchszeiten) (Wertung.nicht aufwandUnvertretbar))
 
-/-- § 188 Abs 1 Satz 2: Im Übrigen gelten für den Empfang von Besuchen die §§ 85 bis 87 und 93 bis 96 StVG sinngemäß mit den Maßgaben der Z 1 bis 3: `besteht` für alles, was die Maßgaben nicht abweichend regeln; sonst `ausgeschlossen` (die Maßgabe geht vor).
+/-- § 188 Abs 1 Satz 2: Im Übrigen gelten für den Empfang von Besuchen die §§ 85 bis 87 und 93 bis 96 StVG sinngemäß mit den Maßgaben der Z 1 bis 3: `besteht` für alles, was die Maßgaben nicht abweichend regeln; wo eine Maßgabe abweichend regelt, sagt die Verweisung dazu nichts (`nichtGeregelt`; es gilt die Maßgabe, kein Ausschluss), bei offener Wertung `offen`. Dieselbe Rechnung wie bei § 182 Abs 4 und Abs 5 (`StPO.VollzugUntersuchungshaft.strafvollzugsgesetzGilt`, `StPO.VollzugUntersuchungshaft.vollzugsbestimmungenGelten`).
     * @key p188/abs1/satz2 -/
-def strafvollzugsgesetzGiltBeiBesuchen (massgabeRegeltAbweichend : Bool) : Ausgang :=
-  if massgabeRegeltAbweichend then .ausgeschlossen else .besteht
+def strafvollzugsgesetzGiltBeiBesuchen (massgabeRegeltAbweichend : Wertung) : Ausgang :=
+  match massgabeRegeltAbweichend with
+  | .nein => .besteht
+  | .ja => .nichtGeregelt
+  | .offen => .offen
 
-/-- § 188 Abs 1 Z 1: Beschuldigten darf nicht verwehrt werden, wenigstens zweimal in jeder Woche einen Besuch in der Dauer von mindestens einer halben Stunde zu empfangen: Die Verwehrung ist `ausgeschlossen`, solange in der Woche weniger als zwei Besuche stattgefunden haben und die gewünschte Dauer höchstens 30 Minuten beträgt; sonst sagt die Ziffer nichts (`nichtGeregelt`; Satz 1 gilt).
+/-- § 188 Abs 1 Z 1: Beschuldigten darf nicht verwehrt werden, wenigstens zweimal in jeder Woche einen Besuch in der Dauer von mindestens einer halben Stunde zu empfangen: Die Verwehrung ist `ausgeschlossen`, solange in der Woche weniger als zwei Besuche stattgefunden haben; die gewünschte Dauer spielt keine Rolle (die halbe Stunde ist ein Mindestmaß des Anspruchs, keine Bedingung dafür). Sonst sagt die Ziffer nichts (`nichtGeregelt`; Satz 1 gilt).
     * @key p188/abs1/z1 -/
-def verwehrungDesMindestbesuchs (besucheInDerWoche gewuenschteDauerMinuten : Nat) : Ausgang :=
-  if besucheInDerWoche < 2 && gewuenschteDauerMinuten ≤ 30 then .ausgeschlossen else .nichtGeregelt
+def verwehrungDesMindestbesuchs (besucheInDerWoche : Nat) : Ausgang :=
+  if besucheInDerWoche < 2 then .ausgeschlossen else .nichtGeregelt
 
 /-- Wer die Überwachung des Gesprächsinhalts anordnen kann. -/
 inductive Anordnender where
@@ -219,13 +222,22 @@ def entscheidungNach16Abs2StVG (e : Entscheider) : Ausgang :=
 def uebrigeEntscheidung (e : Entscheider) (bereitsNachAbs1Oder2Zugewiesen : Bool) : Ausgang :=
   if e = .anstaltsleiter && !bereitsNachAbs1Oder2Zugewiesen then .besteht else .nichtGeregelt
 
-/-- § 189 Abs 3 Satz 2: Vor jeder Entscheidung nach den §§ 185 Abs 2, 186 Abs 2 und 187 Abs 1 ist im Ermittlungsverfahren die Staatsanwaltschaft, nach Einbringung der Anklage das Gericht zu hören: Pflicht (`besteht`) zur Anhörung der Staatsanwaltschaft vor der Anklage und des Gerichts nach Einbringung der Anklage; sonst `nichtGeregelt`.
+/-- Die Entscheidungen im Vollzug der Untersuchungshaft, vor denen angehört wird (§ 189 Abs 3 Satz 2): nach § 185 Abs 2, § 186 Abs 2 oder § 187 Abs 1; alle anderen Entscheidungen des Anstaltsleiters nennt der Satz nicht. -/
+inductive Vollzugsentscheidung where
+  | nach185Abs2
+  | nach186Abs2
+  | nach187Abs1
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 189 Abs 3 Satz 2: Vor jeder Entscheidung nach den §§ 185 Abs 2, 186 Abs 2 und 187 Abs 1 ist im Ermittlungsverfahren die Staatsanwaltschaft, nach Einbringung der Anklage das Gericht zu hören: Pflicht (`besteht`) zur Anhörung der Staatsanwaltschaft vor der Anklage und des Gerichts nach Einbringung der Anklage, aber nur bei einer dieser drei Entscheidungen; bei jeder anderen Entscheidung und bei einer anderen Stelle sagt der Satz nichts (`nichtGeregelt`).
     * @key p189/abs3/satz2 -/
-def anzuhoeren (e : Entscheider) (anklageEingebracht : Bool) : Ausgang :=
-  match e with
-  | .staatsanwaltschaft => if anklageEingebracht then .nichtGeregelt else .besteht
-  | .gericht => if anklageEingebracht then .besteht else .nichtGeregelt
-  | _ => .nichtGeregelt
+def anzuhoeren (art : Vollzugsentscheidung) (e : Entscheider) (anklageEingebracht : Bool) : Ausgang :=
+  if art = .andere then .nichtGeregelt
+  else match e with
+    | .staatsanwaltschaft => if anklageEingebracht then .nichtGeregelt else .besteht
+    | .gericht => if anklageEingebracht then .besteht else .nichtGeregelt
+    | _ => .nichtGeregelt
 
 /-- § 189 Abs 3 Satz 3: Ordnungswidrigkeiten, die von angehaltenen Beschuldigten begangen wurden, sind der Staatsanwaltschaft und dem Gericht mitzuteilen: Pflicht (`besteht`) gegenüber beiden bei begangener Ordnungswidrigkeit; sonst `nichtGeregelt`.
     * @key p189/abs3/satz3 -/
@@ -239,13 +251,14 @@ def vorfallMitzuteilen (beeintraechtigungDerHaftzweckeZuBefuerchten : Wertung) (
 
 /-! ## Beispiele -/
 
-/-- Beispiele zu § 188 Abs 1: Besuche innerhalb der Besuchszeiten ohne unvertretbaren Aufwand; die Strafvollzugsbestimmungen gelten, soweit die Maßgaben nichts anderes bestimmen; Mindestbesuch (der erste und der zweite Besuch der Woche, 30 Minuten: ausgeschlossen zu verwehren; der dritte Besuch oder 31 Minuten: nicht geregelt); Überwachung nur auf Anordnung; Untersagung bei Gefährdung. -/
+/-- Beispiele zu § 188 Abs 1: Besuche innerhalb der Besuchszeiten ohne unvertretbaren Aufwand; die Strafvollzugsbestimmungen gelten, soweit die Maßgaben nichts anderes bestimmen; Mindestbesuch (der erste und der zweite Besuch der Woche sind ausgeschlossen zu verwehren, gleichgültig wie lange der Beschuldigte besuchen will; der dritte Besuch: nicht geregelt); Überwachung nur auf Anordnung; Untersagung bei Gefährdung. -/
 theorem besuch_beispiele :
     besuchErlaubt true .nein = .besteht ∧ besuchErlaubt false .nein = .ausgeschlossen ∧ besuchErlaubt true .ja = .ausgeschlossen ∧
     besuchErlaubt true .offen = .offen ∧
-    strafvollzugsgesetzGiltBeiBesuchen false = .besteht ∧ strafvollzugsgesetzGiltBeiBesuchen true = .ausgeschlossen ∧
-    verwehrungDesMindestbesuchs 0 30 = .ausgeschlossen ∧ verwehrungDesMindestbesuchs 1 30 = .ausgeschlossen ∧
-    verwehrungDesMindestbesuchs 2 30 = .nichtGeregelt ∧ verwehrungDesMindestbesuchs 1 31 = .nichtGeregelt ∧
+    strafvollzugsgesetzGiltBeiBesuchen .nein = .besteht ∧ strafvollzugsgesetzGiltBeiBesuchen .ja = .nichtGeregelt ∧
+    strafvollzugsgesetzGiltBeiBesuchen .offen = .offen ∧
+    verwehrungDesMindestbesuchs 0 = .ausgeschlossen ∧ verwehrungDesMindestbesuchs 1 = .ausgeschlossen ∧
+    verwehrungDesMindestbesuchs 2 = .nichtGeregelt ∧ verwehrungDesMindestbesuchs 3 = .nichtGeregelt ∧
     inhaltsueberwachung .staatsanwaltschaft .ja .nein = .nichtGeregelt ∧ inhaltsueberwachung .staatsanwaltschaft .nein .ja = .ausgeschlossen ∧
     inhaltsueberwachung .anstaltsleiter .nein .ja = .nichtGeregelt ∧ inhaltsueberwachung .anstaltsleiter .ja .nein = .ausgeschlossen ∧
     inhaltsueberwachung .andere .ja .ja = .ausgeschlossen ∧ inhaltsueberwachung .staatsanwaltschaft .offen .nein = .offen ∧
@@ -273,7 +286,7 @@ theorem telefon_verkehr_beispiele :
     telefonkontaktUntersagbar .nein .ja = .nichtGeregelt ∧ telefonkontaktUntersagbar .ja .offen = .offen := by
   decide
 
-/-- Beispiele zu § 189: Zuständig sind die Staatsanwaltschaft im Ermittlungsverfahren und das Gericht im Hauptverfahren (nicht für Paketüberwachung); der Anstaltsleiter im Übrigen; das Gericht nach § 16 Abs 2 Z 4 und 5 StVG; Anhörung vor und nach Einbringung der Anklage; Mitteilungen; das Absehen von der Überwachung nur ohne befürchtete Beeinträchtigung. -/
+/-- Beispiele zu § 189: Zuständig sind die Staatsanwaltschaft im Ermittlungsverfahren und das Gericht im Hauptverfahren (nicht für Paketüberwachung); der Anstaltsleiter im Übrigen; das Gericht nach § 16 Abs 2 Z 4 und 5 StVG; Anhörung vor und nach Einbringung der Anklage, nur vor den Entscheidungen nach §§ 185 Abs 2, 186 Abs 2 und 187 Abs 1; Mitteilungen; das Absehen von der Überwachung nur ohne befürchtete Beeinträchtigung. -/
 theorem zustaendigkeit_verkehr_beispiele :
     entscheidungUeberVerkehr .staatsanwaltschaft .ermittlungsverfahren false = .besteht ∧ entscheidungUeberVerkehr .gericht .hauptverfahren false = .besteht ∧
     entscheidungUeberVerkehr .gericht .ermittlungsverfahren false = .nichtGeregelt ∧ entscheidungUeberVerkehr .staatsanwaltschaft .hauptverfahren false = .nichtGeregelt ∧
@@ -281,8 +294,11 @@ theorem zustaendigkeit_verkehr_beispiele :
     absehenVonUeberwachung .nein = .nichtGeregelt ∧ absehenVonUeberwachung .ja = .ausgeschlossen ∧ absehenVonUeberwachung .offen = .offen ∧
     entscheidungNach16Abs2StVG .gericht = .besteht ∧ entscheidungNach16Abs2StVG .anstaltsleiter = .nichtGeregelt ∧
     uebrigeEntscheidung .anstaltsleiter false = .besteht ∧ uebrigeEntscheidung .anstaltsleiter true = .nichtGeregelt ∧ uebrigeEntscheidung .gericht false = .nichtGeregelt ∧
-    anzuhoeren .staatsanwaltschaft false = .besteht ∧ anzuhoeren .staatsanwaltschaft true = .nichtGeregelt ∧
-    anzuhoeren .gericht true = .besteht ∧ anzuhoeren .gericht false = .nichtGeregelt ∧ anzuhoeren .anstaltsleiter false = .nichtGeregelt ∧
+    anzuhoeren .nach185Abs2 .staatsanwaltschaft false = .besteht ∧ anzuhoeren .nach186Abs2 .staatsanwaltschaft false = .besteht ∧
+    anzuhoeren .nach187Abs1 .staatsanwaltschaft true = .nichtGeregelt ∧
+    anzuhoeren .nach187Abs1 .gericht true = .besteht ∧ anzuhoeren .nach185Abs2 .gericht false = .nichtGeregelt ∧
+    anzuhoeren .nach185Abs2 .anstaltsleiter false = .nichtGeregelt ∧
+    anzuhoeren .andere .staatsanwaltschaft false = .nichtGeregelt ∧ anzuhoeren .andere .gericht true = .nichtGeregelt ∧
     ordnungswidrigkeitMitzuteilen true .staatsanwaltschaft = .besteht ∧ ordnungswidrigkeitMitzuteilen true .gericht = .besteht ∧
     ordnungswidrigkeitMitzuteilen false .gericht = .nichtGeregelt ∧ ordnungswidrigkeitMitzuteilen true .anstaltsleiter = .nichtGeregelt ∧
     vorfallMitzuteilen .ja .gericht = .besteht ∧ vorfallMitzuteilen .nein .gericht = .nichtGeregelt ∧ vorfallMitzuteilen .offen .staatsanwaltschaft = .offen ∧

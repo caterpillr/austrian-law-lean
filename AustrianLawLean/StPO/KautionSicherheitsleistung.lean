@@ -62,13 +62,13 @@ Keine Spannung zwischen Rechtssätzen (keiner der gelesenen betrifft die geltend
 * **Sicherheitsleistung bei Festnahme (`sicherheit_172a_beispiele`):** Der Auftrag ist bei dringendem Tatverdacht, Vernehmung und Besorgnis des Entziehens zulässig; angeordnet von der Staatsanwaltschaft, durchgeführt von der Kriminalpolizei; Sicherstellung mitgeführter Gegenstände, wenn nicht unverzüglich bar bezahlt wird.
 * **Freiwerden und Verfall (`freiwerden_beispiele`, `verfall_kaution_beispiele`):** Bei Verurteilung wird die Sicherheit erst nach Zahlung und, bei unbedingter Freiheitsstrafe, nach Strafantritt frei (§ 172a Abs 3) bzw. nach Antritt der Freiheitsstrafe (§ 181 Abs 2).
 * **Kaution (`kaution_180_beispiele`, `kaution_setzt_haftgrund_voraus`):** Gegen Sicherheit freizulassen, wenn ausschließlich Fluchtgefahr vorliegt und die Strafdrohung fünf Jahre nicht übersteigt; die Brücke zu `Haft.haftgrund` ist bewiesen.
-* **Festnahme trotz Sicherheit (`festnahme_trotz_sicherheit_beispiele`):** Bei Fluchtvorbereitung oder neuen Umständen; die Sicherheit wird dann frei.
+* **Festnahme trotz Sicherheit (`festnahme_trotz_sicherheit_beispiele`):** Bei Fluchtvorbereitung oder neuen Umständen (`festnahmeTrotzSicherheit`); die Sicherheit wird dann frei (`sicherheitFrei181Abs1`, zweiter Halbsatz des Abs 1).
 
 **Annahmen:** Alle Wertungen sind Eingaben. Die Höhe der Sicherheit und die Bemessungsgesichtspunkte des § 180 Abs 2 gehen nicht ein (Ermessen des Gerichts).
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 78 Mutanten, 62 gültig, 59 getötet, 3 überlebt, 16 ungültig. Die 3 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 80 Mutanten, 64 gültig, 60 getötet, 4 überlebt, 16 ungültig. Die 4 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig).
 
 ## Nicht modelliert
 
@@ -206,9 +206,14 @@ def herkunftErmittlungPflicht (verdachtNahegelegt : Wertung) : Ausgang :=
 
 /-! ## § 181: Festnahme trotz Sicherheit, Freigabe -/
 
-/-- § 181 Abs 1: Bereitet der Beschuldigte nach der Freilassung gegen Sicherheit seine Flucht vor oder kommen neue Umstände hervor, die seine Verhaftung erfordern, so ist er ungeachtet der Sicherheit festzunehmen; in diesen Fällen wird die Sicherheitsleistung frei. Hinreichend: einer der beiden Fälle ergibt `besteht` (Kleene-„oder“), sonst `nichtGeregelt`.
+/-- § 181 Abs 1 erster Teil: Bereitet der Beschuldigte nach der Freilassung gegen Sicherheit seine Flucht vor oder kommen neue Umstände hervor, die seine Verhaftung erfordern, so ist er ungeachtet der Sicherheit festzunehmen. Hinreichend: einer der beiden Fälle ergibt `besteht` (Kleene-„oder“), sonst `nichtGeregelt`. Das Freiwerden der Sicherheit in diesen Fällen (zweiter Halbsatz) rechnet `sicherheitFrei181Abs1`.
     * @key p181/abs1 -/
 def festnahmeTrotzSicherheit (fluchtVorbereitet neueUmstaendeErfordernVerhaftung : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.oder fluchtVorbereitet neueUmstaendeErfordernVerhaftung)
+
+/-- § 181 Abs 1 zweiter Halbsatz: ‚Doch wird in diesen Fällen die Sicherheitsleistung frei‘: In den Fällen, in denen der Beschuldigte ungeachtet der Sicherheit festzunehmen ist (Fluchtvorbereitung oder neue Umstände, die die Verhaftung erfordern), wird die Sicherheit frei (`besteht`; dieselben Bedingungen wie bei `festnahmeTrotzSicherheit`, Kleene-„oder“); sonst sagt der Halbsatz nichts (`nichtGeregelt`), bei offener Wertung `offen`. Anders als bei der Beendigung des Verfahrens (Abs 2, `sicherheitFrei181`) kommt es auf Verurteilung und Strafantritt nicht an.
+    * @key p181/abs1 -/
+def sicherheitFrei181Abs1 (fluchtVorbereitet neueUmstaendeErfordernVerhaftung : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.oder fluchtVorbereitet neueUmstaendeErfordernVerhaftung)
 
 /-- § 181 Abs 2: Dasselbe (Freiwerden der Sicherheit) ist der Fall, sobald das Strafverfahren rechtswirksam beendet ist, bei Verurteilung zu einer nicht bedingt nachgesehenen Freiheitsstrafe aber erst, sobald der Verurteilte die Strafe angetreten hat. Ohne Beendigung `nichtGeregelt`; bei Beendigung ohne unbedingte Freiheitsstrafe `besteht`, mit unbedingter Freiheitsstrafe `besteht` erst nach Strafantritt, vorher `ausgeschlossen`.
@@ -280,10 +285,12 @@ theorem sicherheitsarten_beispiele :
     sicherheitsartGenuegt .andere = .nichtGeregelt := by
   decide
 
-/-- Beispiele zu § 181 Abs 1: Fluchtvorbereitung oder neue Umstände ergeben die Festnahme trotz Sicherheit; ohne beides `nichtGeregelt`; die Freigabe entscheidet das Gericht. -/
+/-- Beispiele zu § 181 Abs 1: Fluchtvorbereitung oder neue Umstände ergeben die Festnahme trotz Sicherheit und das Freiwerden der Sicherheit; ohne beides `nichtGeregelt`; die Freigabe entscheidet das Gericht. -/
 theorem festnahme_trotz_sicherheit_beispiele :
     festnahmeTrotzSicherheit .ja .nein = .besteht ∧ festnahmeTrotzSicherheit .nein .ja = .besteht ∧
     festnahmeTrotzSicherheit .nein .nein = .nichtGeregelt ∧ festnahmeTrotzSicherheit .nein .offen = .offen ∧
+    sicherheitFrei181Abs1 .ja .nein = .besteht ∧ sicherheitFrei181Abs1 .nein .ja = .besteht ∧
+    sicherheitFrei181Abs1 .nein .nein = .nichtGeregelt ∧ sicherheitFrei181Abs1 .nein .offen = .offen ∧
     freigabeEntscheidet .gericht = .besteht ∧ freigabeEntscheidet .staatsanwaltschaft = .nichtGeregelt := by
   decide
 

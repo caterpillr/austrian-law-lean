@@ -57,6 +57,7 @@ Keine Spannung zwischen Rechtssätzen.
 * **‚Jahre‘ und ‚Monate‘ (Abs 1):** § 84 sagt nicht, wie Monate und Jahre zu zählen sind; das Modell rechnet kalendermonatlich (`Datum.plusMonate`: Tag mit gleicher Zahl, sonst letzter Tag des Monats).
 * **Verschiebung nach § 84 Abs 1 Z 5:** Der Text nennt die Dauer eine ‚Frist‘, sagt aber nicht, ob das Ende auf den nächsten Werktag rückt; das Ergebnis führt beide Enden.
 * **‚Jeweils … sechs weitere Wochen‘ (Abs 3):** Die Höchstdauer ist eine Grenze (‚darf höchstens‘), keine Pflicht zur Haft; das Ergebnis `besteht` heißt nur, dass die Haft bis zu diesem Tag zulässig ist.
+* **Fristen mit einem Ende und mit zwei Enden (Hinweis, Review 20. 12. 2026):** Tagesfristen und Wochenfristen (die sechs Wochen des Abs 3, die 14 Tage der Haftfrist) stehen fest und werden mit einem Ende nach `Fristberechnung84` gerechnet (`neuerlicheHaftEnde`, `haftfristEnde` bei Tagen); Monatsfristen führen dagegen zwei Enden, weil offen ist, ob § 84 Abs 1 Z 5 das Ende verschiebt. Die Uneinheitlichkeit hat diesen Grund; dieselbe Unterscheidung gilt in `StPO.Haftverhandlung` (`haftBeschwerdefristEnde`), `StPO.EinstellungFortfuehrung` und `StPO.AntragFortfuehrung`.
 * **‚Unvermeidbar‘ (Abs 2):** ‚Dann‘ in ‚nur dann‘ macht beide Teile (besondere Schwierigkeit oder Umfang, Unvermeidbarkeit im Hinblick auf das Gewicht des Haftgrundes) zur notwendigen Bedingung.
 
 ## Befunde
@@ -118,12 +119,12 @@ theorem hoechstdauer_setzt_haftgrund_voraus (l : Haft.Haftlage) (v : Bool) (n : 
   unfold hoechstdauerMonate at h
   cases hg : Haft.haftgrund l <;> simp_all
 
-/-- Das Ende der Höchstdauer: `monate` ab dem Beginn der Untersuchungshaft (`Datum.plusMonate`, Tag gleicher Zahl, sonst letzter Tag des Monats), mit und ohne Verschiebung nach § 84 Abs 1 Z 5 (`StPO.AntragEinstellung.endeMitOderOhneVerschiebung`). Der Beginn ist ein Kalendertag (`Datum.gueltig`).
+/-- Das Ende der Höchstdauer: die Zahl der Monate ab dem Beginn der Untersuchungshaft (`Datum.plusMonate`, Tag gleicher Zahl, sonst letzter Tag des Monats), mit und ohne Verschiebung nach § 84 Abs 1 Z 5 (`StPO.AntragEinstellung.endeMitOderOhneVerschiebung`). Der Beginn ist ein Kalendertag (`Datum.gueltig`).
     * @key p178/abs1/satz1 -/
 def hoechstdauerEnde (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (monate : Nat) : Ende :=
   endeMitOderOhneVerschiebung k (beginn.val.plusMonate monate).toTag
 
-/-- Ob die Höchstdauer am Tag `heute` noch eingehalten ist: `ja` bis zum rechnerischen Ende, `nein` nach dem nach Z 5 verschobenen Ende, dazwischen `offen`. -/
+/-- Ob die Höchstdauer an einem gegebenen Tag noch eingehalten ist: `ja` bis zum rechnerischen Ende, `nein` nach dem nach Z 5 verschobenen Ende, dazwischen `offen`. -/
 def hoechstdauerEingehalten (k : Fristkalender) (beginn : { d : Datum // d.gueltig = true }) (monate : Nat) (heute : Tag) : Wertung :=
   (hoechstdauerEnde k beginn monate).rechtzeitig heute
 

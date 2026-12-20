@@ -59,9 +59,9 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer je Parag
 * **OGH RS0126210** (`ECLI:AT:OGH0002:2010:RS0126210`, 12Os29/10x; 2023-01-18; zu § 195 und § 196): »Der Fortführungsantrag begrenzt den Prüfungsumfang. Das Gericht ist weder befugt, vom Fortführungswerber nicht geltend gemachte, sich aus dem Akt ergebende Argumente gegen die Einstellung zu berücksichtigen, noch ist es berechtigt, die Wirkung des stattgebenden Beschlusses amtswegig auf Taten oder Beschuldigte zu erstrecken, hinsichtlich derer eine Fortführung des Verfahrens gar nicht beantragt wurde«
   Gerechnet in `gerichtBefugtZuBeruecksichtigen`: Argumente und Taten oder Beschuldigte, die der Antrag nicht nennt, darf das Gericht nicht berücksichtigen.
 * **OGH RS0126211** (`ECLI:AT:OGH0002:2010:RS0126211`, 12Os29/10x; 2020-06-23; zu § 195 Abs 1 Z 2): »Lediglich in einem die Erheblichkeitsschwelle erreichenden Umfang kann unter der Bedingung und nach Maßgabe deutlich und bezeichneter Beweismittel auch die Beweiswürdigung der Staatsanwaltschaft als geradezu willkürlich thematisiert werden«
-  Gerechnet in `z2Bedenken`: Kritik an der Beweiswürdigung setzt eine unerträgliche Fehlentscheidung und bestimmt bezeichnete Beweismittel voraus (notwendige Bedingung).
+  Gerechnet in `z2Bedenken`: Kritik an der Beweiswürdigung der Staatsanwaltschaft kann nur in einem die Erheblichkeitsschwelle erreichenden Umfang, als geradezu willkürlich und unter Bezeichnung von Beweismitteln thematisiert werden (notwendige Bedingung, drei Teile: Erheblichkeitsschwelle, geradezu willkürlich, Beweismittel bezeichnet; der Rechtssatz sagt nichts über ‚unerträgliche‘ Fehlentscheidungen).
 * **OGH RS0133040** (`ECLI:AT:OGH0002:2020:RS0133040`, 14Os5/20x; 2020-02-25; zu § 195 Abs 1 Z 1 und 2, Abs 2 Satz 4): »Bekämpft somit ein Antrag auf Fortführung des Ermittlungsverfahrens nicht alle die Täterschaft eines Beschuldigten ausschließenden Umstände, die der Einstellungsbegründung zugrunde liegen, oder teilt das Gericht die Argumente des Fortführungswerbers nicht hinsichtlich aller tatbestandausschließenden Annahmen der Staatsanwaltschaft, ist eine Verfahrensfortführung ausgeschlossen«
-  Gerechnet in `fortfuehrungsgrund`: Nach Z 1 oder Z 2 wird nur fortgeführt, wenn der Antrag alle tragenden Annahmen der Einstellung bekämpft und das Gericht die Argumente hinsichtlich aller teilt.
+  Gerechnet in `fortfuehrungsgrund`, **nur soweit** die Einstellung auf Annahmen beruht, die die Täterschaft oder den Tatbestand ausschließen (so sagt es der Rechtssatz): Dann wird nach Z 1 oder Z 2 nur fortgeführt, wenn der Antrag alle diese Annahmen bekämpft und das Gericht die Argumente hinsichtlich aller teilt. Für andere Einstellungsgründe (etwa Rechtfertigung, Schuld, Strafausschluss, Verfahrenshindernis) sagt der Rechtssatz nichts; das Modell überträgt die Bedingung nicht (Analogie wäre eine eigene Lesart).
 * **OGH RS0127792** (`ECLI:AT:OGH0002:2012:RS0127792`, 1Präs2690-2113/12i; 2013-06-27; zu § 195 Abs 1 Satz 1): »Wenn die Staatsanwaltschaft einen zur Kenntnis genommenen Sachverhalt ohne Ermittlungen zum Anlass für eine - sozusagen vom Blatt weg getroffene - Entscheidung nach §§ 191 f StPO macht, begründet sie dadurch noch kein Ermittlungsverfahren. Da einer solchen Entscheidung jedoch bejahte Strafbarkeit der angezeigten Tat zugrunde liegt, erscheint die Wertung angebracht, in Betreff solcher Entscheidungen Fortführungsanträge auch zuzulassen«
   Gerechnet in `bezugspunktDesAntrags`: Eine Zurücklegung vom Blatt weg auf Grundlage der Bewertung als Straftat nach § 191 oder § 192 ist als Bezugspunkt gleichgestellt; die Verständigung des Anzeigers als Opfer ohne Bewertung ist es nicht.
 * **OGH RS0128150** (`ECLI:AT:OGH0002:2012:RS0128150`, 15Os93/12h; 2014-10-09; zu § 196 Abs 1 Satz 2): »§ 196 Abs 1 zweiter Satz StPO ist so auszulegen, dass dem Beschuldigten neben der Stellungnahme der Staatsanwaltschaft jedenfalls auch der Antrag auf Fortführung zur Äußerung zuzustellen ist«
@@ -83,6 +83,11 @@ Gelesen und nicht übernommen:
 
 Keine Spannung zwischen Rechtssätzen.
 
+**Lesarten und Grenzen der Rechtssätze** (Review 20. 12. 2026):
+
+* **RS0126211 (Beweiswürdigung):** Der Rechtssatz nennt drei Bedingungen für die Kritik an der Beweiswürdigung: Erheblichkeitsschwelle, ‚geradezu willkürlich‘, bezeichnete Beweismittel. Das Modell führt die ersten beiden als Wertungen (Eingabe), die dritte als Tatsache; es erfindet keinen weiteren Maßstab.
+* **RS0133040 (alle ausschließenden Annahmen):** Der Rechtssatz handelt von Umständen, die die Täterschaft ausschließen, und von tatbestandausschließenden Annahmen. Nur dafür rechnet `fortfuehrungsgrund` die Bedingung (Eingabe, ob die Einstellung darauf beruht). Ob sie auch bei anderen Einstellungsgründen gilt, ist eine Auslegungsfrage ohne Rechtssatz; das Modell bejaht sie dort nicht.
+
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Ist die Beendigung erfasst, wenn das Opfer nicht verständigt wurde?‘ (Abs 2 Satz 1):** Für das nicht verständigte Opfer läuft die Frist drei Monate ab der Einstellung; wurde es verständigt, laufen vierzehn Tage; die Dreimonatsgrenze gilt nach RS0127939 in beiden Fällen.
@@ -93,7 +98,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Befunde
 
-* **Antragsberechtigung und Gründe (`berechtigung_antrag_beispiele`, `fortfuehrungsgrund_beispiele`):** Das Opfer, in den Fällen des § 194 Abs 3 der Rechtsschutzbeauftragte; Gründe sind Z 1 (Gesetzesverletzung), Z 2 (erhebliche Bedenken, nur bei unerträglicher Beweiswürdigung) und Z 3 (neue Tatsachen, mit § 55 Abs 1).
+* **Antragsberechtigung und Gründe (`berechtigung_antrag_beispiele`, `fortfuehrungsgrund_beispiele`):** Das Opfer, in den Fällen des § 194 Abs 3 der Rechtsschutzbeauftragte; Gründe sind Z 1 (Gesetzesverletzung), Z 2 (erhebliche Bedenken; Kritik an der Beweiswürdigung nur in erheblichem Umfang, als geradezu willkürlich und mit bezeichneten Beweismitteln) und Z 3 (neue Tatsachen, mit § 55 Abs 1).
 * **Frist (`opfer_frist_beispiele`, `rechtsschutzbeauftragter_frist_beispiele`):** Vierzehn Tage ab Verständigung oder Zustellung der Begründung, drei Monate ab der Einstellung bei fehlender Verständigung und als Obergrenze; für den Rechtsschutzbeauftragten sechs Monate mit Akt.
 * **Form (`formalia_beispiele`):** Das Verfahren ist bezeichnet, die Gründe einzeln und bestimmt, bei neuen Tatsachen genügt der Antrag den Anforderungen des § 55 Abs 1; beim Minderjährigen entfällt die Genehmigung.
 * **Entscheidung (`entscheidung_antrag_beispiele`, `kosten_antrag_beispiele`):** Unzulässig: zurückweisen; zulässig und begründet: stattgeben; zulässig, aber unbegründet: abweisen; Pauschalkostenbeitrag 90 Euro bei Zurück- und Abweisung, nie bei Minderjährigen und dem Rechtsschutzbeauftragten, mehrere Opfer zur ungeteilten Hand.
@@ -103,7 +108,7 @@ Keine Spannung zwischen Rechtssätzen.
 
 ## Mutationstest
 
-Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 99 Mutanten, 87 gültig, 74 getötet, 13 überlebt, 12 ungültig. Die 13 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `rechtsmittel_antrag_beispiele`.
+Siehe den Bericht zum Paket (`reviews/2026-12-20-stpo-paket-07.md`). Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 99 Mutanten, 91 gültig, 78 getötet, 13 überlebt, 8 ungültig. Die 13 Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (gleichwertig) und die beiden Zahlenargumente von `fristende` (die Addition ist vertauschbar). Sätze ohne brechenden Mutanten (die geprüften Definitionen haben keinen gültigen Mutanten, oder ihre einzigen gültigen Mutanten sind gleichwertig): `rechtsmittel_antrag_beispiele`.
 
 ## Nicht modelliert
 
@@ -160,11 +165,11 @@ def bezugspunktDesAntrags : Bezugspunkt → Ausgang
     * @key p195/abs1/z1 -/
 def z1Gesetzesverletzung (verletzt unrichtigAngewendet : Wertung) : Wertung := Wertung.oder verletzt unrichtigAngewendet
 
-/-- § 195 Abs 1 Z 2: Erhebliche Bedenken gegen die Richtigkeit der Tatsachen, die der Entscheidung über die Beendigung zugrunde gelegt wurden. Stützt sich der Antrag auf Kritik an der Beweiswürdigung, genügt das nur bei unerträglicher Fehlentscheidung und bestimmt bezeichneten Beweismitteln (RS0126211, notwendige Bedingung).
+/-- § 195 Abs 1 Z 2: Erhebliche Bedenken gegen die Richtigkeit der Tatsachen, die der Entscheidung über die Beendigung zugrunde gelegt wurden. Stützt sich der Antrag auf Kritik an der Beweiswürdigung der Staatsanwaltschaft, genügt das nur, wenn die Kritik die Erheblichkeitsschwelle erreicht, die Beweiswürdigung als geradezu willkürlich thematisiert wird und Beweismittel bezeichnet sind (RS0126211, notwendige Bedingung, drei Teile). Die Wertungen (Erheblichkeit, geradezu willkürlich) sind Eingaben; einen weiteren Maßstab nennt der Rechtssatz nicht.
     * @key p195/abs1/z2 -/
-def z2Bedenken (bedenken : Wertung) (kritikAnDerBeweiswuerdigung : Bool) (unertraeglicheFehlentscheidung : Wertung) (beweismittelBestimmtBezeichnet : Bool) : Wertung :=
+def z2Bedenken (bedenken : Wertung) (kritikAnDerBeweiswuerdigung : Bool) (erheblichkeitsschwelleErreicht geradezuWillkuerlich : Wertung) (beweismittelBezeichnet : Bool) : Wertung :=
   if kritikAnDerBeweiswuerdigung then
-    Wertung.und bedenken (Wertung.und unertraeglicheFehlentscheidung (Wertung.ofBool beweismittelBestimmtBezeichnet))
+    Wertung.und bedenken (Wertung.und erheblichkeitsschwelleErreicht (Wertung.und geradezuWillkuerlich (Wertung.ofBool beweismittelBezeichnet)))
   else bedenken
 
 /-- § 195 Abs 1 Z 3: Neue Tatsachen oder Beweismittel werden beigebracht, die für sich allein oder im Zusammenhalt mit den übrigen Verfahrensergebnissen geeignet erscheinen, den Sachverhalt so weit zu klären, dass nach dem 11. oder 12. Hauptstück vorgegangen werden kann; alle drei Teile sind erforderlich.
@@ -173,11 +178,16 @@ def z2Bedenken (bedenken : Wertung) (kritikAnDerBeweiswuerdigung : Bool) (unertr
 def z3NeueTatsachen (beigebracht geeignet : Wertung) (nach11Oder12HauptstueckVorgehbar : Wertung) : Wertung :=
   Wertung.und (Wertung.und beigebracht geeignet) nach11Oder12HauptstueckVorgehbar
 
-/-- Der Grund zur Fortführung nach Abs 1 Z 1 bis 3: Z 1 oder Z 2 nur, wenn der Antrag alle tragenden Annahmen der Einstellung bekämpft und das Gericht die Argumente hinsichtlich aller teilt (RS0133040, Verfahrensfortführung sonst ausgeschlossen); Z 3 steht für sich. Solange die Strafbarkeit nicht verjährt ist (Satz 1).
+/-- Der Grund zur Fortführung nach Abs 1 Z 1 bis 3: Z 1 oder Z 2; beruht die Einstellung auf Annahmen, die die Täterschaft oder den Tatbestand ausschließen, nur, wenn der Antrag alle diese Annahmen bekämpft und das Gericht die Argumente hinsichtlich aller teilt (RS0133040, Verfahrensfortführung sonst ausgeschlossen; der Rechtssatz handelt nur davon, die Bedingung wird für andere Einstellungsgründe nicht übertragen); Z 3 steht für sich. Solange die Strafbarkeit nicht verjährt ist (Satz 1).
     * @key p195/abs1/satz1 -/
-def fortfuehrungsgrund (verjaehrt : Bool) (z1 z2 z3 : Wertung) (antragBekaempftAlleTragendenAnnahmen : Bool) (gerichtTeiltAlleArgumente : Wertung) : Wertung :=
+def fortfuehrungsgrund (verjaehrt : Bool) (z1 z2 z3 : Wertung) (einstellungStuetztSichAufTaeterschaftOderTatbestand : Bool)
+    (antragBekaempftAlleAusschliessendenAnnahmen : Bool) (gerichtTeiltAlleArgumente : Wertung) : Wertung :=
+  let bedingung133040 :=
+    if einstellungStuetztSichAufTaeterschaftOderTatbestand then
+      Wertung.und (Wertung.ofBool antragBekaempftAlleAusschliessendenAnnahmen) gerichtTeiltAlleArgumente
+    else .ja
   Wertung.und (Wertung.ofBool !verjaehrt)
-    (Wertung.oder (Wertung.und (Wertung.oder z1 z2) (Wertung.und (Wertung.ofBool antragBekaempftAlleTragendenAnnahmen) gerichtTeiltAlleArgumente)) z3)
+    (Wertung.oder (Wertung.und (Wertung.oder z1 z2) bedingung133040) z3)
 
 /-- Rechtsprechung zu § 195 und § 196 (RS0126210): Der Antrag begrenzt den Prüfungsumfang. Argumente gegen die Einstellung, die der Antrag nicht geltend macht, und Taten oder Beschuldigte, hinsichtlich derer keine Fortführung beantragt wurde, darf das Gericht nicht berücksichtigen (notwendige Bedingung: geltend gemacht).
     * @key p196/abs2/satz1 -/
@@ -222,7 +232,7 @@ def opferFristEnde (k : Fristkalender) (b : Fristbeginn) (einstellung : { d : Da
 def dreimonatsgrenzeEnde (k : Fristkalender) (einstellung : { d : Datum // d.gueltig = true }) (neuerBeginn : Option { d : Datum // d.gueltig = true }) : Ende :=
   endeMitOderOhneVerschiebung k ((neuerBeginn.getD einstellung).val.plusMonate 3).toTag
 
-/-- Ob der Antrag des Opfers am Tag `heute` rechtzeitig bei der Staatsanwaltschaft eingebracht ist: innerhalb der Frist des Fristbeginns und innerhalb der Dreimonatsgrenze (RS0127939). Beginnt die Frist erst mit der noch ausstehenden Zustellung der Begründung, bleibt die Frist des Satzes offen und nur die Grenze zählt. `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
+/-- Ob der Antrag des Opfers am gegebenen Tag rechtzeitig bei der Staatsanwaltschaft eingebracht ist: innerhalb der Frist des Fristbeginns und innerhalb der Dreimonatsgrenze (RS0127939). Beginnt die Frist erst mit der noch ausstehenden Zustellung der Begründung, bleibt die Frist des Satzes offen und nur die Grenze zählt. `ja` bis zum rechnerischen Ende, `nein` nach dem verschobenen, dazwischen `offen`. -/
 def opferAntragRechtzeitig (k : Fristkalender) (b : Fristbeginn) (einstellung : { d : Datum // d.gueltig = true })
     (neuerBeginn : Option { d : Datum // d.gueltig = true }) (heute : Tag) : Wertung :=
   Wertung.und
@@ -283,7 +293,7 @@ inductive Kontrolle where
   | nichtigkeitNach281Z9litb
   deriving DecidableEq, Repr
 
-/-- Die Kontrolle nach dem Verfahrensabschnitt (RS0130196). -/
+/-- Die Kontrolle nach dem Verfahrensabschnitt (RS0130196). `none` heißt hier: Der Rechtssatz nennt für diesen Abschnitt keine Kontrolle (nicht geregelt, kein ‚keine Kontrolle‘). -/
 def kontrolleDerFortfuehrung : Verfahrensabschnitt → Option Kontrolle
   | .ermittlungsverfahren => some .einspruchNach106
   | .rechtsmittelverfahren => some .nichtigkeitNach281Z9litb
@@ -374,13 +384,13 @@ def entscheidung (e : Entscheidung) (rechtzeitig berechtigt formErfuellt : Wertu
   | .stattgabe => vonWertungAusloesend (Wertung.und zulaessig grundZurFortfuehrung)
   | .abweisung => vonWertungAusloesend (Wertung.und zulaessig (Wertung.nicht grundZurFortfuehrung))
 
-/-- Der Pauschalkostenbeitrag in Cent (90 Euro), der bei Zurück- oder Abweisung aufzutragen ist (Abs 2 Satz 2); bei Stattgabe fällt keiner an, für Minderjährige und den Rechtsschutzbeauftragten in keinem Fall (Satz 4). Die Höhe hängt nicht von der Zahl der Opfer ab (Satz 3: ein Betrag, zur ungeteilten Hand).
+/-- Der Pauschalkostenbeitrag in Cent (90 Euro, also 9000 Cent), der bei Zurück- oder Abweisung aufzutragen ist (Abs 2 Satz 2); bei Stattgabe fällt keiner an, für Minderjährige und den Rechtsschutzbeauftragten in keinem Fall (Satz 4): dort ist der Betrag 0 Cent (kein Beitrag aufzutragen; das ist geregelt, nicht ‚unbekannt‘). Die Höhe hängt nicht von der Zahl der Opfer ab (Satz 3: ein Betrag, zur ungeteilten Hand).
     * @key p196/abs2/satz2
     * @key p196/abs2/satz4 -/
-def pauschalkostenbeitragCent (e : Entscheidung) (a : Antragsteller) (minderjaehrigesOpfer : Bool) : Option Nat :=
+def pauschalkostenbeitragCent (e : Entscheidung) (a : Antragsteller) (minderjaehrigesOpfer : Bool) : Nat :=
   match e with
-  | .stattgabe => none
-  | _ => if a = .rechtsschutzbeauftragter ∨ minderjaehrigesOpfer = true then none else some 9000
+  | .stattgabe => 0
+  | _ => if a = .rechtsschutzbeauftragter ∨ minderjaehrigesOpfer = true then 0 else 9000
 
 /-- Die Haftung für den Pauschalkostenbeitrag: einzeln oder, bei mehreren Opfern, die wegen derselben Handlung erfolglos eine Fortführung beantragt haben, zur ungeteilten Hand. -/
 inductive Haftung where
@@ -409,7 +419,7 @@ def staatsanwaltschaftMussFortfuehren (stattgabe : Bool) : Ausgang := if stattga
 
 /-! ## Beispiele -/
 
-/-- Beispiele zur Berechtigung und den Gründen: Das Opfer ist berechtigt, der Rechtsschutzbeauftragte nur im Fall des § 194 Abs 3; kein Opfer: nicht berechtigt; eine Zurücklegung vom Blatt weg ist Bezugspunkt, die Verständigung als Opfer nicht; Z 2 verlangt bei Kritik an der Beweiswürdigung eine unerträgliche Fehlentscheidung und bestimmt bezeichnete Beweismittel; Z 1 oder Z 2 nur bei Bekämpfung aller tragenden Annahmen; Z 3 für sich; Verjährung nimmt alles. -/
+/-- Beispiele zur Berechtigung und den Gründen: Das Opfer ist berechtigt, der Rechtsschutzbeauftragte nur im Fall des § 194 Abs 3; kein Opfer: nicht berechtigt; eine Zurücklegung vom Blatt weg ist Bezugspunkt, die Verständigung als Opfer nicht; Z 2 verlangt bei Kritik an der Beweiswürdigung Erheblichkeit, geradezu willkürliche Beweiswürdigung und bezeichnete Beweismittel; Z 1 oder Z 2 bei einer Einstellung wegen Täterschaft oder Tatbestand nur bei Bekämpfung aller ausschließenden Annahmen, bei anderen Einstellungsgründen nicht; Z 3 für sich; Verjährung nimmt alles. -/
 theorem berechtigung_antrag_beispiele :
     berechtigt .opfer true .nein = .ja ∧
     berechtigt .opfer false .nein = .nein ∧
@@ -422,19 +432,21 @@ theorem berechtigung_antrag_beispiele :
 /-- Beispiele zu den Gründen (Abs 1). -/
 theorem fortfuehrungsgrund_beispiele :
     z1Gesetzesverletzung .nein .ja = .ja ∧
-    z2Bedenken .ja true .ja true = .ja ∧
-    z2Bedenken .ja true .nein true = .nein ∧
-    z2Bedenken .ja true .ja false = .nein ∧
-    z2Bedenken .ja false .nein false = .ja ∧
+    z2Bedenken .ja true .ja .ja true = .ja ∧
+    z2Bedenken .ja true .nein .ja true = .nein ∧
+    z2Bedenken .ja true .ja .nein true = .nein ∧
+    z2Bedenken .ja true .ja .ja false = .nein ∧
+    z2Bedenken .ja false .nein .nein false = .ja ∧
     z3NeueTatsachen .ja .ja .ja = .ja ∧
     z3NeueTatsachen .ja .ja .nein = .nein ∧
     z3NeueTatsachen .ja .nein .ja = .nein ∧
     z3NeueTatsachen .nein .ja .ja = .nein ∧
-    fortfuehrungsgrund false .ja .nein .nein true .ja = .ja ∧
-    fortfuehrungsgrund false .ja .nein .nein false .ja = .nein ∧
-    fortfuehrungsgrund false .ja .nein .nein true .nein = .nein ∧
-    fortfuehrungsgrund false .nein .nein .ja false .nein = .ja ∧
-    fortfuehrungsgrund true .ja .nein .ja true .ja = .nein ∧
+    fortfuehrungsgrund false .ja .nein .nein true true .ja = .ja ∧
+    fortfuehrungsgrund false .ja .nein .nein true false .ja = .nein ∧
+    fortfuehrungsgrund false .ja .nein .nein true true .nein = .nein ∧
+    fortfuehrungsgrund false .ja .nein .nein false false .nein = .ja ∧
+    fortfuehrungsgrund false .nein .nein .ja true false .nein = .ja ∧
+    fortfuehrungsgrund true .ja .nein .ja true true .ja = .nein ∧
     gerichtBefugtZuBeruecksichtigen false = .ausgeschlossen ∧
     gerichtBefugtZuBeruecksichtigen true = .nichtGeregelt := by
   decide
@@ -524,11 +536,11 @@ theorem verfahren_196_beispiele :
 
 /-- Beispiele zu den Kosten: 90 Euro (9000 Cent) bei Zurück- und Abweisung, keiner bei Stattgabe, nie beim Rechtsschutzbeauftragten oder einem minderjährigen Opfer; mehrere Opfer haften zur ungeteilten Hand; eintreibbar nur, soweit der notwendige Unterhalt nicht gefährdet ist; uneinbringlich zu erklären bei anzunehmender Mittellosigkeit und Tunlichkeit. -/
 theorem kosten_antrag_beispiele :
-    pauschalkostenbeitragCent .zurueckweisung .opfer false = some 9000 ∧
-    pauschalkostenbeitragCent .abweisung .opfer false = some 9000 ∧
-    pauschalkostenbeitragCent .stattgabe .opfer false = none ∧
-    pauschalkostenbeitragCent .abweisung .rechtsschutzbeauftragter false = none ∧
-    pauschalkostenbeitragCent .zurueckweisung .opfer true = none ∧
+    pauschalkostenbeitragCent .zurueckweisung .opfer false = 9000 ∧
+    pauschalkostenbeitragCent .abweisung .opfer false = 9000 ∧
+    pauschalkostenbeitragCent .stattgabe .opfer false = 0 ∧
+    pauschalkostenbeitragCent .abweisung .rechtsschutzbeauftragter false = 0 ∧
+    pauschalkostenbeitragCent .zurueckweisung .opfer true = 0 ∧
     haftungDerOpfer 1 = .einzeln ∧
     haftungDerOpfer 2 = .ungeteilteHand ∧
     einzutreiben .nein = .nichtGeregelt ∧
