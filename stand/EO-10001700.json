@@ -1838,6 +1838,292 @@
       "dateien": [
         "AustrianLawLean/EO/Versteigerung84a.lean"
       ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40096257",
+      "hash": "sha256:8582d89fe9acea97a3c4a6ad699af5520df31f586dac7e48db325a118f18ff5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "NOR40233606",
+      "hash": "sha256:d1f4f75a445f71c085eed5458c87785b018f89c751e8157c7e325547779cb198",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "99b",
+      "dokumentnummer": "NOR40233607",
+      "hash": "sha256:8028228fe5a9cb144c66c916ed24054c2a204462d79e4f968c91710d85cd3cad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "99c",
+      "dokumentnummer": "NOR40233631",
+      "hash": "sha256:d49dafa446d3265edb16985eb087d85b5177ff6bc34b39604d5a8be2310305f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40234050",
+      "hash": "sha256:6d914fb0a9a7ca69da3ba64becbd1e7bbdc11f066130b1c1e1fa6a6abf02bb6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "101",
+      "dokumentnummer": "NOR40233673",
+      "hash": "sha256:ddef49a2c79d43b27cae051eb53d5735e4cf14194a671e8541333ccdfd4a7f7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Bestellung99.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40233595",
+      "hash": "sha256:568313b1c97e4ada6253a2b288e12b08782353a41eb6d3ab091f73b8160edea7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40233596",
+      "hash": "sha256:518f28d57f5a7a5409c504e01ca885edccbbbc56da67aa7e0d88aca9c88c0ca1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40233597",
+      "hash": "sha256:b449c1b242586a9a48af527ace4ca7369a04a1300a9c39e9cdb3d1bc34cdbd3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40233598",
+      "hash": "sha256:8d3dab4d0b05b075675443bffd3355aebb7fe891ed8c23789b2052b108872b08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR40233599",
+      "hash": "sha256:50150fd005a749d49e3d84512de35afb2cdc0bebd8d8cb9dae104ba43d02b36f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40233600",
+      "hash": "sha256:dece29104b0ba9b94a056076cf39ddadac41b469f961c2d207bc51ff508adf26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40233601",
+      "hash": "sha256:83751f7a08ee5d887472c47611547b6997c8d5329aa3b47399a0c6448a98566d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Weiterer94.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40233602",
+      "hash": "sha256:7dc0272a60ed20b437bcccfa167ce57204e890e46bc48929188aaa58e2d0c3e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Weiterer94.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40233603",
+      "hash": "sha256:21a1e5bb6a0dcb6da6900cafa05d5ff405f529eb289ce4b1ba1530a67993baf3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Weiterer94.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "102",
+      "dokumentnummer": "NOR40233674",
+      "hash": "sha256:348aa09afc128cfd229f714f0233662d94af937f5d26ac6f2d341e9fb817498b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Wirkung102.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "103",
+      "dokumentnummer": "NOR40234051",
+      "hash": "sha256:b965020b820a56b3507dc1ae2adcf6078714b9e6b3c35b47c4f5e833917a81da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Wirkung102.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40234052",
+      "hash": "sha256:f493902ff0d858d6336085a324a9ccd7905ecaaac23fea32bcc886756741c038",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Wirkung102.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40234053",
+      "hash": "sha256:253f32086714088f79a58ea92039a99d285899068b3db6d0d364d960966075c5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Wirkung102.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40234048",
+      "hash": "sha256:f25c1a552e9ce0dd30ce4ebcf3b8ccd005a2dae4ca6582f57620fcf585c81dff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zwangsverwaltung97.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40233604",
+      "hash": "sha256:a569325ef3825f0fa6a6c303827f04163266d8f70eab97b442982a4b5faf2c4c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zwangsverwaltung97.lean"
+      ]
+    },
+    {
+      "kurz": "EO",
+      "gesetzesnummer": "10001700",
+      "art": "§",
+      "nummer": "98a",
+      "dokumentnummer": "NOR40233605",
+      "hash": "sha256:b29610abda48237dd89e0141aed3bc61ce6dbf3292c87472a799357d9418e761",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Zwangsverwaltung97.lean"
+      ]
     }
   ],
   "judikatur": [

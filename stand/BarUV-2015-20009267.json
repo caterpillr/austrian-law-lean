@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "20009267",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40174692",
+      "hash": "sha256:e6c003f74e28ec4852bb0e25c71526ee8a216d4c86b0c2eeccfe2dd12a5f5ff1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274671",
+      "hash": "sha256:b3d3a05d460fc1f22b0b42d63574b0d80e21c92bbafab0aa42deea1e1a6e231c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40185801",
+      "hash": "sha256:65e3a94d35aba7936b1789f456aff9292161f22ee45125ac30f13f7dcf38a7be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40174695",
+      "hash": "sha256:7a749c02e3a44766a1d13ddc5737db8204eaeda737615d5108e0647a20995df8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40174696",
+      "hash": "sha256:0e99b7a2ea9c69a61760ac3a413cf04fdb283efdc8022c4bba93b4b9e35741ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40174697",
+      "hash": "sha256:988667bfcecd523dfaec3b19c2735db09561f7a7410f7149a9a8cfedf11a055d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BarUV 2015",
+      "gesetzesnummer": "20009267",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40274672",
+      "hash": "sha256:a526eca91c0441665fea4b43da0f00422fc89890f4d67f017264e2a7ad2d5620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    }
+  ]
+}

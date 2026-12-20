@@ -3567,6 +3567,7 @@
     "wortlaut_vollstaendig": true,
     "status": "gilt",
     "dateien": [
+      "AustrianLawLean/UStG/Belegformen.lean",
       "AustrianLawLean/UStG/Vorsteuer.lean"
     ]
   },
@@ -3604,6 +3605,150 @@
     "status": "gilt",
     "dateien": [
       "AustrianLawLean/UStG/Vorsteuer.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-2121",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "2121",
+      "kapitel": "12.13. Bagatellregelung"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-10",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "907242d3-2912-4494-866e-4b8c4e95e089"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=907242d3-2912-4494-866e-4b8c4e95e089#RZ_2121",
+    "abgerufen": "2026-12-20",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e1d8c50118949cdba144b8b7c9e7d4a8fc215e52e9489cdfb4a4a535326d5c08",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Gemäß § 12 Abs. 13 UStG 1994 ist eine Berichtigung des Vorsteuerabzuges bei Gegenständen des Anlagevermögens nicht durchzuführen, wenn der Betrag, um den der Vorsteuerabzug für einen Gegenstand für das Kalenderjahr zu berichtigen ist, 60 Euro nicht übersteigt. Durch das Abstellen auf den jährlich zu berichtigenden Vorsteuerbetrag in Höhe von 60 Euro entfällt eine laufende Vorsteuerberichtigung, wenn die auf den Gegenstand entfallende Vorsteuer 300 Euro bzw. bei Grundstücken 1.200 Euro (bei Anwendung des zwanzigjährigen Betrachtungszeitraums) nicht überstieg. Zudem ist die Vorsteuerberichtigung in Zukunft auch bei Gegenständen, auf die eine höhere Vorsteuer entfällt, nicht vorzunehmen, wenn sich die Verhältnisse im Vergleich zum Kalenderjahr der erstmaligen Verwendung nur in geringem Ausmaß ändern. Beispiel 1: Ein Unternehmer erwirbt einen Computer um 1.500 Euro zuzüglich 300 Euro Umsatzsteuer und nutzt den Gegenstand im Jahr der Anschaffung ausschließlich für steuerpflichtige Umsätze. Wird der Gegenstand in den folgenden Jahren während des Vorsteuerberichtigungszeitraumes für unecht steuerbefreite Umsätze verwendet, hat keine Berichtigung zu erfolgen, weil der jährliche (maximale) Berichtigungsbetrag 60 Euro (300 Euro / 5 Jahre = 60 Euro) nicht übersteigt. Beispiel 2: Ein Unternehmer erwirbt einen Computer um 3.000 Euro zuzüglich 600 Euro Umsatzsteuer und nutzt den Gegenstand im Jahr der Anschaffung zu 40% für steuerpflichtige und zu 60% für steuerbefreite Umsätze. Wird der Gegenstand in den folgenden Jahren während des Vorsteuerberichtigungszeitraumes zur Gänze für unecht steuerbefreite Umsätze verwendet, hat keine Berichtigung zu erfolgen, weil der jährliche (maximale) Berichtigungsbetrag 60 Euro (600 Euro x 40% / 5 Jahre = 48 Euro) nicht übersteigt. Wird der Gegenstand in den folgenden Jahren während des Vorsteuerberichtigungszeitraumes zur Gänze für steuerpflichtige Umsätze verwendet, hat eine jährliche Berichtigung in Höhe von 72 Euro (600 Euro x 60% / 5 Jahre = 72 Euro) zu erfolgen. Beispiel 3: Ein Unternehmer erwirbt ein Gebäude um 100.000 Euro zuzüglich 20.000 Euro Umsatzsteuer und nutzt den Gegenstand im Jahr der Anschaffung zu 60% für steuerpflichtige und zu 40% für unecht steuerbefreite Umsätze. Ändert sich das Verhältnis der Umsätze im Vergleich zum Jahr der erstmaligen Verwendung in diesem Fall um weniger als 6%, hat eine Berichtigung des Vorsteuerabzugs gemäß § 12 Abs. 13 UStG 1994 zu unterbleiben (20.000 Euro x 6% / 20 Jahre = 60 Euro). Bis einschließlich 2016 gilt: Eine Vorsteuerberichtigung nach § 12 Abs. 10 UStG 1994 (nicht auch nach Abs. 11) unterbleibt, wenn die auf den einzelnen Gegenstand entfallende Vorsteuer 220 Euro nicht übersteigt. Maßgebend ist daher die im Zusammenhang mit der Anschaffung oder Herstellung angefallene Vorsteuer und nicht der Berichtigungsbetrag oder der tatsächlich als Vorsteuer abgezogene Betrag. Die Vorschrift wirkt sowohl zu Gunsten als auch zu Lasten des Unternehmers. Nachträgliche Anschaffungskosten, Großreparaturen usw. sind jeweils gesondert zu beurteilen. Randzahlen 2122 bis 2125: Derzeit frei.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-2751",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "2751",
+      "kapitel": "21.1.1. Verpflichtung zur Einreichung einer Voranmeldung"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "de418e28-ce0a-4599-af5d-75b96e4660a7"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=de418e28-ce0a-4599-af5d-75b96e4660a7#RZ_2751",
+    "abgerufen": "2026-12-20",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:14769976a2e9ccb198ac7af91b9b3b8e622f93820e9f7f457fbf24cff6933e5d",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Gemäß § 21 Abs. 1 erster und zweiter Unterabsatz UStG 1994 in Verbindung mit § 1 der Verordnung des BM für Finanzen, BGBl. II Nr. 206/1998 idF BGBl. II Nr. 401/2024 entfällt für Unternehmer, deren Umsätze gemäß § 1 Abs. 1 Z 1 und 2 UStG 1994 im vorangegangenen Kalenderjahr 55.000 Euro (bis 31.12.2024: 35.000; bis 31.12.2019: 30.000 Euro) nicht überstiegen haben, die Verpflichtung zur Einreichung der Voranmeldung, wenn die nach Maßgabe der gesetzlichen Bestimmungen (§ 21 Abs. 1 UStG 1994) errechnete Vorauszahlung zur Gänze spätestens am Fälligkeitstag entrichtet wird oder sich für einen Voranmeldungszeitraum keine Vorauszahlung ergibt. Bei dieser Umsatzgrenze bleiben Umsätze, die nach § 6 Abs. 1 Z 7 bis 28 UStG 1994 steuerfrei sind, außer Ansatz, sofern sich für den Voranmeldungszeitraum weder eine Vorauszahlung noch ein Überschuss ergibt. Wurde die genannte Umsatzgrenze hingegen überschritten, besteht die Verpflichtung zur Abgabe von Voranmeldungen. Beispiel: Ein Arzt, dessen Umsätze gemäß § 6 Abs. 1 Z 19 UStG 1994 im Jahr 2024 500.000 Euro und dessen steuerpflichtige Umsätze im Jahr 2024 100.000 Euro betrugen, tätigt im Voranmeldungszeitraum 01/2025 Umsätze gemäß § 6 Abs. 1 Z 19 UStG 1994 in Höhe von 40.000 Euro. Daneben tätigt er keine anderen Umsätze. Da er nur steuerbefreite Umsätze ausführt, ergibt sich gemäß § 21 Abs. 1 erster Satz UStG 1994 keine Verpflichtung zur Abgabe einer Umsatzsteuervoranmeldung. Im Voranmeldungszeitraum 02/2025 tätigt der Arzt neben seinen Umsätzen gemäß § 6 Abs. 1 Z 19 UStG 1994 in Höhe von 48.000 Euro auch steuerpflichtige Umsätze (zB Vorträge, schriftstellerische Tätigkeit unter Verzicht auf die Kleinunternehmerbefreiung) in Höhe von 3.000 Euro. Da der Arzt nicht ausschließlich steuerfreie Umsätze tätigt und seine Umsätze im vorangegangenen Kalenderjahr 55.000 Euro überstiegen haben (bei dieser Umsatzgrenze bleiben Umsätze nach § 6 Abs. 1 Z 7 bis 28 UStG 1994 außer Ansatz), ist er verpflichtet, für den Voranmeldungszeitraum 02/2025 eine Umsatzsteuervoranmeldung abzugeben. Im Voranmeldungszeitraum 03/2025 erwirbt der Arzt ein medizinisches Gerät um 15.000 Euro aus Deutschland. Der Erwerb muss in Österreich versteuert werden. Aus diesem Grund ergibt sich eine Vorauszahlung und der Unternehmer ist verpflichtet, für den Voranmeldungszeitraum 03/2025 eine Umsatzsteuervoranmeldung abzugeben.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Meldepflicht.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-4296",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "4296",
+      "kapitel": "125.3. Rechnung"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "5b724e9f-0f75-4ed4-8014-041a71169846"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=5b724e9f-0f75-4ed4-8014-041a71169846#RZ_4296",
+    "abgerufen": "2026-12-20",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:33f6056de56a9fc7fda90b4ddc2af1571d5092d7def38d0e055fde64faca7630",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die vom Erwerber gemäß Art. 25 Abs. 4 UStG 1994 auszustellende Rechnung hat neben den zusätzlichen Erfordernissen auch den Vorschriften des § 11 UStG 1994 zu entsprechen. Die Umsatzsteuer darf jedoch nicht in Rechnung gestellt werden. Seit 1.1.2013 richtet sich für den Erwerber die Rechnungsausstellung an den Abnehmer nach dem UStG 1994, wenn er in Österreich sein Unternehmen betreibt. Dies gilt jedoch nicht, wenn die Lieferung von einer in einem anderen Mitgliedstaat gelegenen Betriebsstätte des österreichischen Erwerbers ausgeführt wird: hier ist das Recht des Mitgliedstaates maßgebend, in dem sich die Betriebsstätte befindet; der Abnehmer, auf den die Steuerschuld übergeht, mittels Gutschrift abrechnet: hier richtet sich die Rechnungsausstellung nach den Vorschriften des Mitgliedstaates, in dem die Lieferung ausgeführt wird. Wurde eine den Vorschriften des Art. 25 Abs. 4 iVm § 11 UStG 1994 entsprechende Rechnung nicht fristgerecht ausgestellt, wobei der ausdrückliche Hinweis auf das Vorliegen eines innergemeinschaftlichen Dreiecksgeschäftes und die Steuerschuldnerschaft des Abnehmers auch bspw. in englischer Sprache erfolgen kann, liegt kein Dreiecksgeschäft vor (Art. 25 Abs. 3 lit. d UStG 1994, vgl. EuGH 8.12.2022, Rs C-247/21, Luxury Trust Automobil GmbH; VwGH 15.12.2022, Ro 2020/13/0016).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Handelsfaelle.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/ustr-2000/rz-4296a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "UStR 2000",
+    "titel": "Umsatzsteuerrichtlinien 2000",
+    "stelle": {
+      "rz": "4296a",
+      "kapitel": "125.4. Zusammenfassende Meldung"
+    },
+    "fassung": {
+      "nr": 23,
+      "gilt_ab": "2026-11-25",
+      "gz": "2026-0.986.140",
+      "in_findok_seit": "2026-12-02"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2026-11-25",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "c0778c81-c031-43f1-bda3-031667614224",
+      "segment": "5b724e9f-0f75-4ed4-8014-041a71169846"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=5b724e9f-0f75-4ed4-8014-041a71169846#RZ_4296a",
+    "abgerufen": "2026-12-20",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:a6a9444ef8a6311350e83553aa8d187d3917a1c7d6c360f03f66cdf148d17193",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Für das Vorliegen eines Dreiecksgeschäfts hat auch der Erwerber, der als mittlerer Unternehmer im Mitgliedstaat des Abnehmers steuerpflichtige Lieferungen getätigt hat, eine ZM abzugeben, die den Vorschriften des Art. 25 Abs. 6 UStG 1994 entspricht. Bei verspäteter Abgabe einer den Vorgaben des Art. 25 Abs. 6 UStG 1994 entsprechenden ZM gilt der innergemeinschaftliche Erwerb im Sinne des Art. 3 Abs. 8 zweiter Satz UStG 1994 als besteuert, wenn die ZM eingebracht wurde und alle materiellen Voraussetzungen für das Dreiecksgeschäft vorliegen. Das ist dann der Fall, wenn neben der Einreichung der korrekten ZM der Nachweis erbracht worden ist, dass der innergemeinschaftliche Erwerb im Sinne des Art. 3 Abs. 8 zweiter Satz UStG 1994 für die Zwecke einer anschließenden Lieferung getätigt wurde, die im Gebiet des Bestimmungsmitgliedstaats der Liefergegenstände bewirkt worden ist, und dass der Abnehmer der Lieferung als Steuerschuldner bestimmt wurde (EuGH 19.4.2018, Rs C-580/16, Firma Hans Bühler KG; zur Bestimmung des Abnehmers als Steuerschuldner siehe Rz 4296).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/UStG/Handelsfaelle.lean"
     ]
   },
   {

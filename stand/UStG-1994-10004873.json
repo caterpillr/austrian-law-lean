@@ -20,6 +20,7 @@
         "AustrianLawLean/Faelle/Genussmittelkauf.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Steuersatz.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ]
@@ -34,9 +35,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
+        "AustrianLawLean/UStG/Belegformen.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
+        "AustrianLawLean/UStG/Rechnungsbetraege.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {
@@ -49,13 +55,19 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean",
         "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
+        "AustrianLawLean/UStG/Belegformen.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vermietung.lean",
-        "AustrianLawLean/UStG/Vorsteuer.lean"
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
       ]
     },
     {
@@ -68,8 +80,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
+        "AustrianLawLean/UStG/Rechnungsbetraege.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {
@@ -88,6 +104,7 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
         "AustrianLawLean/GebG/Wettgebuehr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ],
@@ -151,8 +168,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
-        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ],
       "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
     },
@@ -206,7 +226,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/OrtSonstigeLeistung.lean"
+        "AustrianLawLean/UStG/OrtSonstigeLeistung.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ]
     },
     {
@@ -219,7 +240,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/Ausfuhr.lean"
+        "AustrianLawLean/UStG/Ausfuhr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
     },
     {
@@ -297,6 +319,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/Belegformen.lean",
         "AustrianLawLean/UStG/Bemessungsaenderung.lean"
       ]
     },
@@ -323,6 +346,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/UStG/Aufzeichnung.lean"
       ]
     },
@@ -349,6 +373,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Rechnungsbetraege.lean",
         "AustrianLawLean/UStG/Veranlagung.lean"
       ]
     },
@@ -362,7 +388,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/Veranlagung.lean"
+        "AustrianLawLean/UStG/Meldepflicht.lean",
+        "AustrianLawLean/UStG/Veranlagung.lean",
+        "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
       ]
     },
     {
@@ -402,6 +430,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/EinfuhrVerfahren.lean"
       ],
       "bekannt": [
@@ -497,6 +526,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Sonderregelungen.lean"
       ]
     },

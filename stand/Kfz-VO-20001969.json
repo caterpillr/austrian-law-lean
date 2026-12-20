@@ -1,0 +1,74 @@
+{
+  "gesetzesnummer": "20001969",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag",
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "Kfz-VO",
+      "gesetzesnummer": "20001969",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40030727",
+      "hash": "sha256:e267345c75a889d17f819c245263c6f8990665deb3c9afdfc41a896cce96a602",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Kfz-VO",
+      "gesetzesnummer": "20001969",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40030728",
+      "hash": "sha256:d75f108b6cdb31fec30e8ece31fde2c8e76d4ae15a065a7cf365adbdad3ef2fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Kfz-VO",
+      "gesetzesnummer": "20001969",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40030729",
+      "hash": "sha256:5b9b36e999ab52377e27859d4a6526183bfda2538504e2f859c4a42787afb9c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Kfz-VO",
+      "gesetzesnummer": "20001969",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40030730",
+      "hash": "sha256:c74387417574685b1c3714ac3b869b8afdc6e31a709f9a92dfafcba90d2b6b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "Kfz-VO",
+      "gesetzesnummer": "20001969",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40030731",
+      "hash": "sha256:cfa6153f341efc2ba4906f3189d6113a3851bae3f22491b50bac916bebe3878e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean"
+      ]
+    }
+  ]
+}

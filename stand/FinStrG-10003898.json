@@ -287,6 +287,32 @@
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
       "notiz": "nur Abs 2 zitiert (Fristen nach dem 3. Abschnitt der BAO; Issue #41)"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49d",
+      "dokumentnummer": "NOR40218700",
+      "hash": "sha256:6d52d30fdaaa03a5ef26fa73500b91a054de79b274968764592cd09cc7caafe6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "51a",
+      "dokumentnummer": "NOR40273561",
+      "hash": "sha256:3c42fb85c1e3de9d51b7ef568ba7e5c779ba9d25ea56be488592400395240fec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
     }
   ],
   "judikatur": [
