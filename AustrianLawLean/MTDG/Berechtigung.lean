@@ -36,7 +36,7 @@ Modellierung allein.
   nennt zwei Alternativen („eine Tätigkeit … ausübt oder eine solche Berufsbezeichnung führt“); modelliert ist
   nur das Führen der Bezeichnung ohne Berechtigung. Dass das bloße Führen strafbar ist, steht im Wortlaut („oder“);
   das Modell beweist darüber nichts.
-* **Randfälle des Strafrahmens (`strafrahmen_grenze`):** 5 000 Euro liegen im Rahmen, 5 001 nicht.
+* **Randfälle des Strafrahmens (`strafrahmen_grenze`, ausgewiesen: Auswertung der Konstante):** 5 000 Euro liegen im Rahmen, 5 001 nicht.
   `verboten_genau_ohne_berechtigung` und `fuehrung_ohne_berechtigung_uebertretung` entfalten nur die
   Definitionen (ausgewiesen) und sind kein Befund.
 * **Beruf als Einheit (Lesart, nicht geprüft):** § 3 Abs 1 spricht von ‚der entsprechenden Berufsbezeichnung gemäß § 1
@@ -59,7 +59,7 @@ Modellierung allein.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 3 Abs 5 Z 1, § 57 Abs 1 Z 3 MTD-Gesetz 2024 | `strafrahmen_grenze`
+-- Modultabelle: § 3 Abs 5 Z 1, § 57 Abs 1 Z 3 MTD-Gesetz 2024 | `uebertretungTitel`
 
 namespace AustrianLawLean.MTDG.Berechtigung
 
@@ -83,7 +83,7 @@ def hoechststrafeEuro : Nat := 5000
 def imStrafrahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechststrafeEuro)
 
-/-- Obergrenze beidseitig: 5 000 ja, 5 001 nein. -/
+/-- Obergrenze beidseitig: 5 000 ja, 5 001 nein. Reine Auswertung der Konstante `hoechststrafeEuro`, ausgewiesen (kein Befund über das Gesetz). -/
 theorem strafrahmen_grenze : imStrafrahmen 5000 = true ∧ imStrafrahmen 5001 = false := by
   decide
 
@@ -104,11 +104,11 @@ theorem fuehrung_ohne_berechtigung_uebertretung :
     uebertretungTitel { berechtigt := false, fuehrtBezeichnung := true } = true := by
   decide
 
-/-- Beispiel: berechtigte Person führt die Bezeichnung, keine Übertretung. -/
+/-- Beispiel: berechtigte Person führt die Bezeichnung, keine Übertretung durch Titelführung (Tätigkeit, übrige Ziffern und Verschulden nicht modelliert). -/
 example : uebertretungTitel { berechtigt := true, fuehrtBezeichnung := true } = false := by
   decide
 
-/-- Beispiel: nicht berechtigte Person führt keine Bezeichnung, keine Übertretung. -/
+/-- Beispiel: nicht berechtigte Person führt keine Bezeichnung, keine Übertretung durch Titelführung. -/
 example : uebertretungTitel { berechtigt := false, fuehrtBezeichnung := false } = false := by
   decide
 

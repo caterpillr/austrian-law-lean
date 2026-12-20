@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Gesundheitsberufe
 
 open AustrianLawLean.HebG.Berechtigung in
 /-- **Frage:** Ich habe keine Hebammenausbildung und keine Berechtigung, nenne mich aber auf meiner Visitenkarte „Hebamme“. Ist das erlaubt?
-    **Antwort:** Nein. Die Bezeichnung darf nur führen, wer nach dem Hebammengesetz berechtigt ist (§ 1 Abs 1 HebG). Das Führen ist nach § 54a Abs 1 Z 3 HebG auch ohne Tätigkeit eine Verwaltungsübertretung mit einer Geldstrafe bis zu 3 600 Euro. Ob eine Tätigkeit als Hebamme (§ 54a Abs 1 Z 1) dazukommt, wird hier nicht geprüft. -/
+    **Antwort:** Nein. Die Bezeichnung darf nur führen, wer nach dem Hebammengesetz berechtigt ist (§ 1 Abs 1 HebG). Das Führen ist nach § 54a Abs 1 Z 3 HebG auch ohne Tätigkeit eine Verwaltungsübertretung mit einer Geldstrafe bis zu 3 600 Euro (Rahmen: `HebG.Berechtigung.strafrahmen_grenze`; Verschulden wird nicht geprüft). Ob eine Tätigkeit als Hebamme (§ 54a Abs 1 Z 1) dazukommt, wird hier nicht geprüft. -/
 theorem frage_hebamme_ohne_ausbildung :
     uebertretungTitel { berechtigt := false, fuehrtBezeichnung := true } = true := by
   decide
@@ -41,7 +41,7 @@ theorem frage_psychotherapeutin_nicht_praktiziert :
 open AustrianLawLean.Grundlagen.Wertung in
 open AustrianLawLean.PsychG.Berechtigung in
 /-- **Frage:** Ich habe im Psychologiestudium an einer österreichischen Universität 299 ECTS erworben und nenne mich „Psychologin“. Ist das erlaubt?
-    **Antwort:** Nein, unter den Annahmen, dass das Studium erfolgreich abgeschlossen ist, an einer anerkannten Einrichtung stattfand und ich keinen Abschluss nach Abs 2 (Magister der Philosophie oder der Naturwissenschaften, Doktorat nach der Rigorosenordnung) und keinen nostrifizierten Abschluss nach Abs 3 habe (nach dem Modell reichen diese ohne eigene 300-ECTS-Prüfung). Dann braucht es nach § 4 Abs 1 Psychologengesetz 2013 mindestens 300 ECTS-Anrechnungspunkte; mit 299 fehlt ein Punkt. Das unbefugte Führen ist nach § 5 eine Verwaltungsübertretung mit Geldstrafe bis zu 15 000 Euro, soweit keine gerichtliche Straftat vorliegt. -/
+    **Antwort:** Nein, unter den Annahmen, dass das Studium erfolgreich abgeschlossen ist, an einer anerkannten Einrichtung stattfand und ich keinen Abschluss nach Abs 2 (Magister der Philosophie oder der Naturwissenschaften, Doktorat nach der Rigorosenordnung) und keinen nostrifizierten Abschluss nach Abs 3 habe (nach dem Modell reichen diese ohne eigene 300-ECTS-Prüfung). Dann braucht es nach § 4 Abs 1 Psychologengesetz 2013 mindestens 300 ECTS-Anrechnungspunkte; mit 299 fehlt ein Punkt. Das unbefugte Führen ist nach § 5 eine Verwaltungsübertretung mit Geldstrafe bis zu 15 000 Euro (Rahmen: `PsychG.Berechtigung.strafrahmen_grenze`), soweit keine gerichtliche Straftat vorliegt. -/
 theorem frage_psychologin_299_ects :
     verstoss { ects := 299, anerkannteEinrichtung := true, erfolgreichAbsolviert := true,
                abschlussAbs2 := false, abschlussAbs3 := false, fuehrtPsychologin := true,

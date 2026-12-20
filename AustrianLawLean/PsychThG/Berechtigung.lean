@@ -44,21 +44,23 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
 * **Die Ausnahme des Abs 4 trägt drei Voraussetzungen (`ausnahme_nur_berufsangehoerige`, `inlandsbezug_offen`):**
   Frei ist nur, wer „Berufsangehörige“ ist, in eine der drei Fallgruppen fällt (Berufstätigkeit beendet, Berechtigung ruht,
   Beruf im Ausland) und den Hinweis führt, und nur „sofern kein Bezug zu einer inländischen Berufsausübung gegeben
-  ist“. Wer nie Berufsangehörige war, entgeht dem Verstoß auch mit Hinweis nicht. Der Inlandsbezug ist eine Wertung
+  ist“. Lesart zur Fallgruppe Z 3 (Beruf im Ausland): Das Modell führt `berechtigt` als Tatsache; bei ruhender Berechtigung ist
+  sie `false` zu setzen, bei einer im Inland weiter berechtigten Person mit Auslandstätigkeit sagt der Text nicht, ob der
+  Hinweis nötig ist (Eingabe `berechtigt = true` ergibt dann „kein Verstoß“, eine Lesart). Wer nie Berufsangehörige war, entgeht dem Verstoß auch mit Hinweis nicht (ohne Täuschung, `taeuschend = .nein`). Der Inlandsbezug ist eine Wertung
   (Voreinstellung `.offen`); steht der Rest fest, ist das Ergebnis offen, solange der Bezug offen ist.
 * **Feststehend schlägt offen (`kein_titel_ohne_fuehrung`):** Wer die Bezeichnung nicht führt, verstößt nicht gegen
   Abs 6 – gleich, wie die Wertungen ausgehen.
 * **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 8 Abs 7 verbietet Bezeichnungen,
-  die „geeignet sind“, die Berechtigung vorzutäuschen. Das Modell führt die Eignung als `Wertung`; Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß, auch bei
+  die „geeignet sind“, die Berechtigung vorzutäuschen. Das Modell führt die Eignung als `Wertung`; führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß, auch bei
   berechtigter Person (Lesart: Abs 7 gilt unabhängig von der Berechtigung; der Wortlaut nennt keine Ausnahme) (der Satz entfaltet die Definition, ausgewiesen), `offen` lässt ihn offen.
 * **Monotonie (`verstoss_monoton`):** Entscheidet man Inlandsbezug oder Täuschung, verfeinert sich das Ergebnis.
-* **Strafrahmen (`strafrahmen_grenzen`):** 249 Euro liegen unter, 250 und 5 000 im, 5 001 über dem Rahmen. Die Untergrenze
+* **Strafrahmen (`strafrahmen_grenzen`, ausgewiesen: Auswertung der Konstanten):** 249 Euro liegen unter, 250 und 5 000 im, 5 001 über dem Rahmen. Die Untergrenze
   gilt nach § 55 Abs 5 nur „bei Verhängung einer Geldstrafe“; die Funktion prüft nur den Rahmen, nicht einen Verstoß.
 
 ## Nicht modelliert
 
 * Die Berechtigung zur selbständigen Ausübung (§§ 10 bis 17 PThG 2024) und die Berufsliste (§§ 23 ff).
-* Zusatzbezeichnungen nach Ausrichtung oder Weiterbildung (§ 8 Abs 2 und 3) und die Bezeichnung für
+* Zusatzbezeichnungen nach Ausrichtung oder Weiterbildung (§ 8 Abs 2 und 3, auch der Vorbehalt für Berechtigte in Abs 6) und die Bezeichnung für
   Fachausbildung unter Lehrsupervision (§ 8 Abs 8).
 * Ausbildungsbezeichnungen aus dem EWR (§ 8 Abs 5), Übergangsrecht (§§ 59 bis 63).
 * Die übrigen Tatbestände des § 55 (unbefugte Ausübung, Heranziehung, Meldepflicht des § 17 Abs 5,
@@ -71,7 +73,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PThG 2024 §8"` bei Vwgh und 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 8 Abs 1, 4, 6, 7, § 55 Abs 4 und 5 PThG 2024 | `ausnahme_nur_berufsangehoerige`, `inlandsbezug_offen`, `verstoss_monoton`, `strafrahmen_grenzen`
+-- Modultabelle: § 8 Abs 1, 4, 6, 7, § 55 Abs 4 und 5 PThG 2024 | `ausnahme_nur_berufsangehoerige`, `inlandsbezug_offen`, `verstoss_monoton`
 
 open AustrianLawLean.Grundlagen.Wertung
 
@@ -191,7 +193,7 @@ theorem verstoss_monoton (p q : Person) (h1 : p.berechtigt = q.berechtigt)
       (Wertung.nicht_mono h6))))
     (Wertung.und_mono (Wertung.verfeinert_refl _) h7)
 
-/-- Grenzen der Geldstrafe beidseitig: 249 nicht, 250 ja, 5 000 ja, 5 001 nicht. -/
+/-- Grenzen der Geldstrafe beidseitig: 249 nicht, 250 ja, 5 000 ja, 5 001 nicht. Reine Auswertung der Konstanten, ausgewiesen (kein Befund über das Gesetz). -/
 theorem strafrahmen_grenzen :
     imStrafrahmen 249 = false ∧ imStrafrahmen 250 = true ∧
     imStrafrahmen 5000 = true ∧ imStrafrahmen 5001 = false := by

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 13. Dezember 2026. Bundesgesetz über die Führung der Bezeichnung
 „Psychologin“ oder „Psychologe“ und über die Ausübung der Gesundheitspsychologie und der Klinischen
 Psychologie (Psychologengesetz 2013 – PlG 2013), BGBl. I Nr. 182/2013, zuletzt geändert durch BGBl. I
-Nr. 49/2024 (Fassung der Gesamtfassung am 13. Dezember 2026; das Inkrafttreten des Gesetzes ist nicht das Fassungsdatum).
+Nr. 50/2025 (Fassung der Gesamtfassung am 13. Dezember 2026; das Inkrafttreten des Gesetzes ist nicht das Fassungsdatum).
 Dokumentnummern: § 4 `NOR40155190`, § 5 `NOR40155191`.
 
 Zitate:
@@ -16,7 +16,8 @@ Zitate:
   erfolgreich absolviert hat.“
 * **§ 4 Abs 2 und 3 (Auszug):** Berechtigt sind außerdem, wer in Österreich die Studienrichtung
   Psychologie mit dem akademischen Grad Magister oder Doktorat abgeschlossen hat, und wer einen in
-  Österreich nostrifizierten Abschluss eines Studiums der Psychologie nach Abs 1 nachweist.
+  Österreich nostrifizierten Abschluss eines Studiums der Psychologie nach Abs 1 nachweist (Abs 3: ein Studium
+  ‚gemäß Abs. 1‘, das außerhalb der in Abs 1 genannten Vertragsparteien erfolgreich absolviert wurde).
 * **§ 4 Abs 4 Psychologengesetz 2013:** „Jede Bezeichnung, die geeignet ist, die Führung der
   Bezeichnung gemäß Abs. 1 bis 3 vorzutäuschen, ist untersagt.“
 * **§ 5 Psychologengesetz 2013 (Strafbestimmung):** „Wer die in diesem Bundesgesetz geschützte
@@ -42,8 +43,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
   Abschluss nach Abs 2 beendet hat (Magister der Philosophie oder der Naturwissenschaften; Doktorat der Philosophie nur
   nach der Rigorosenordnung StGBl. Nr. 165/1945, Wortlaut im Einzelnen nicht geprüft), ist berechtigt, auch mit 0 ECTS im
   Modell. Abs 3 (nostrifizierter Abschluss ‚gemäß Abs. 1‘) ist als Tatsache `abschlussAbs3` geführt und ebenfalls ohne
-  eigene ECTS-Prüfung verdrahtet; das ist eine Lesart (der Wortlaut schließt die 300 ECTS des Abs 1 nicht aus), für die kein
-  Satz einen Unterschied zeigt.
+  eigene ECTS-Prüfung verdrahtet; das ist eine Lesart (der Wortlaut schließt die 300 ECTS des Abs 1 nicht aus), dass sie den Unterschied zeigt, ist
+  `abs3_ohne_ects`: Mit `abschlussAbs3` und 0 ECTS ist `berechtigt` im Modell wahr; ein Leser, der die 300 ECTS auch für
+  Abs 3 verlangt, kommt zu `false`.
 * **Täuschung ist eine Wertung (`taeuschend_ja_verstoss`, `taeuschend_offen_offen`):** § 4 Abs 4 untersagt Bezeichnungen,
   die „geeignet“ sind, die Führung vorzutäuschen. Das Modell führt das als `Wertung` (Voreinstellung `.offen`);
   Führt die Person eine andere Bezeichnung (`fuehrtAndereBezeichnung`), ergibt `ja` den Verstoß auch bei berechtigter Person (Lesart: Abs 4 gilt unabhängig von der Berechtigung; der Wortlaut ‚jede Bezeichnung‘ nennt keine Ausnahme) (der Satz entfaltet die Definition, ausgewiesen).
@@ -66,7 +68,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "PlG 2013 §4"` bei Vwgh und b
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 4 Abs 1 bis 4, § 5 Psychologengesetz 2013 | `grenze_300_ects`, `abs1_braucht_anerkennung_und_erfolg`, `abs2_ohne_ects`, `verstoss_monoton`
+-- Modultabelle: § 4 Abs 1 bis 4, § 5 Psychologengesetz 2013 | `grenze_300_ects`, `abs1_braucht_anerkennung_und_erfolg`, `abs2_ohne_ects`, `abs3_ohne_ects`, `verstoss_monoton`
 
 open AustrianLawLean.Grundlagen.Wertung
 
@@ -108,7 +110,7 @@ vorliegt: sie prüft nur den Rahmen einer Geldstrafe, falls eine verhängt wird.
 def imStrafrahmen (betrag : Nat) : Bool :=
   decide (betrag ≤ hoechststrafeEuro)
 
-/-- Obergrenze beidseitig: 15 000 ja, 15 001 nein. -/
+/-- Obergrenze beidseitig: 15 000 ja, 15 001 nein. Reine Auswertung der Konstante `hoechststrafeEuro`, ausgewiesen (kein Befund über das Gesetz). -/
 theorem strafrahmen_grenze : imStrafrahmen 15000 = true ∧ imStrafrahmen 15001 = false := by
   decide
 
@@ -137,6 +139,12 @@ theorem abs1_braucht_anerkennung_und_erfolg (f : Fall) (h2 : f.abschlussAbs2 = f
 /-- Abs 2 braucht keine 300 ECTS: Wer den Abschluss nach Abs 2 hat, ist
 berechtigt, gleich wie viele ECTS eingetragen sind. -/
 theorem abs2_ohne_ects (f : Fall) (h : f.abschlussAbs2 = true) : berechtigt f = true := by
+  unfold berechtigt
+  simp [h]
+
+/-- Lesart (§ 4 Abs 3, ‚gemäß Abs. 1‘): Das Modell verlangt für den nostrifizierten Abschluss keine eigenen 300 ECTS;
+`abs3_ohne_ects` zeigt den Unterschied zur strengeren Lesart. Der Satz entfaltet die Definition, ausgewiesen. -/
+theorem abs3_ohne_ects (f : Fall) (h : f.abschlussAbs3 = true) : berechtigt f = true := by
   unfold berechtigt
   simp [h]
 
