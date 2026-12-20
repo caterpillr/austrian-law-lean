@@ -133,3 +133,7 @@ drei Rechtssätze zu Ra 2021/11/0091 wurden am 20. 12. 2026 aus dem RIS geholt u
 MTDG 7, 7 getötet, 0 überlebt (0/5); PlG 23, 20 gültig, 20 getötet, 0 überlebt, 3 ungültig (0/10); PThG 38, 36 gültig, 36 getötet, 0 überlebt, 2 ungültig (die beiden Hilfsdefinitionen);
 Sätze ohne brechenden Mutanten bei PThG 2/13 (`ohne_fallgruppe_verstoss_pthg`, `inlandsbezug_ja_titelverstoss`; die Standard-Mutanten löschen keinen einzelnen Faktor der Ausnahme, die beiden Hand-Mutanten zu Hinweis und Fallgruppe werden getötet).
 Geprüft: Bau der vier Module und von `Fragen.Gesundheitsberufe`, `tools/stellen.py --streng` (keine Module mit Stellen-Tags), `tools/hinweise.py` 0/0, `tools/zitate.py` OK, `tools/module_erzeugen.py` und `--pruefen`, `verify/check_sources.sh`, `verify/kernlogik.py`. Nicht gelaufen: Gate, Vollbau, `site/build.py`.
+
+## Gate (20. Dezember 2026, PR #1216)
+
+Gate auf dem Stand nach dem Fix (74595d99, mit main 52031534): build=0 src=0 ax=0 ris=0 richtlinien=0 verweise=0 hoeflich=0 snap=0 links=0 kern=0 size=0 dot=0 neg=0 golden=0 karte=0 stellen=0 hinweise=0 zitate=0 werkzeuge=0. Danach main mit #1215 hineingemergt (nur `site/befunde.md` mit Konflikt, beide Einträge behalten); `module_erzeugen --pruefen` OK, die Fragen-Module bauen.
