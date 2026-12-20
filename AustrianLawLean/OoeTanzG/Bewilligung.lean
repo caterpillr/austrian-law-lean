@@ -1,9 +1,9 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Tanzschulen.Gemeinsam
 
 /-!
 # Oö. Tanzschulgesetz 2010: Vertrauenswürdigkeit, fachliche Eignung, Berechtigung (§§ 3, 4, 7; § 10 nur zitiert)
 
-Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 20000606, Fassung vom 14. Dezember 2026
+Fassung: RIS, Landesrecht Oberösterreich, Gesetzesnummer 20000606, Fassung vom 20. Dezember 2026
 (LGBl. Nr. 30/2010 in der Fassung LGBl. Nr. 59/2024). Die zitierten Bestimmungen stammen aus dieser
 Fassung.
 
@@ -35,15 +35,16 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 
 ## Befunde
 
-* **Berechtigung nach vollständiger Anzeige (`berechtigtNachAbs1`):** Eine vollständige Anzeige berechtigt
+* **Berechtigung nach vollständiger Anzeige (`ooe_berechtigung_grenze`):** Eine vollständige Anzeige berechtigt
   (§ 7 Abs 1). Eine Untersagung nach § 7 Abs 2 setzt voraus, dass die Landesregierung nach Überprüfung
   die Nichterfüllung feststellt; bloße Zweifel genügen dafür nicht. Daneben kennt § 4 Abs 1 Satz 2 einen
   eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). § 7 Abs 2
   nennt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
   Auch die übrigen Bestimmungen nennen für die Untersagung keine Frist (Gesamtfassung vom 20. Dezember 2026: die Wörter ‚Frist‘ und
-  ‚binnen‘ kommen nicht vor). Das Modell hat keine Zeitachse, und `untersagt_nicht_berechtigt_beispiel` zeigt nur den Einzelfall.
-  `berechtigtNachAbs1` kennt den Ausschluss nach § 4 Abs 1 Satz 1 nicht und kann `ja` liefern, obwohl er
-  feststeht; die praktische Antwort gibt `berechtigtW` (`ausschluss_schlaegt_berechtigung`).
+  ‚binnen‘ kommen nicht vor). Das Modell hat deshalb keine Zeitachse. Was eine Untersagung für die Berechtigung bewirkt, sagt § 7 nicht ausdrücklich; das Modell
+  entscheidet es nicht: mit Untersagung ist die Berechtigung `offen`, nie `nein` (`untersagung_nie_nein`). Die Berechtigung ist `ja` genau dann, wenn die Anzeige vollständig und nicht untersagt ist
+  (`ooe_berechtigt_gdw`). Die Berechtigung kennt den Ausschluss nach § 4 Abs 1 Satz 1 nicht und kann `ja` liefern, obwohl er
+  feststeht; die praktische Antwort gibt `Gemeinsam.berechtigtW` (`ooe_ausschluss_schlaegt_berechtigung`).
 * **Ausschluss nach § 4 Abs 1 Satz 1 nur über die beschränkte Auskunft (`ausschlussNachSatz1`):**
   Gewinnsucht- oder Sittlichkeitsdelikte schließen aus, solange die Verurteilung in der beschränkten
   Auskunft steht. Ob die Tat „aus Gewinnsucht“ begangen wurde oder „die Sittlichkeit verletzt“, sind
@@ -76,24 +77,37 @@ Unsittlichkeit oder der Trunksucht missbraucht werden würde.“, `LOO40025129`)
 §§ 8, 9, § 10 Abs 1 (im Übrigen) und Abs 2, §§ 11 bis 14.
 
 Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 1 (Anzeigepflicht für die erwerbsmäßige
-Erteilung, Formen des Unterrichts), § 2 (was der Anzeige beizulegen ist; darauf verweist „gemäß § 2 vollständig“, im Modell die Eingabe
-`vollstaendig`), § 14 (Übergang: frühere Bewilligungen gelten als Berechtigungen).
+Erteilung, Formen des Unterrichts), § 2 (was der Anzeige beizulegen ist; darauf verweist „gemäß § 2 vollständig“, im Modell eine Eingabe
+zur Vollständigkeit), § 14 (Übergang: frühere Bewilligungen gelten als Berechtigungen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `berechtigtNachAbs1`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss`
+-- Modultabelle: §§ 3, 4, 7 Oö. Tanzschulgesetz 2010 (§ 10 zitiert) | `ooe_berechtigung_grenze`, `ooe_berechtigt_gdw`, `ausschlussNachSatz1`, `nicht_in_auskunft_nie_ausschluss`
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Tanzschulen.Gemeinsam
 
 namespace AustrianLawLean.OoeTanzG.Bewilligung
 
-/-- Berechtigung nach § 7 Abs 1 und 2: Eine vollständige Anzeige berechtigt, bis die Landesregierung
-    die Erteilung mit Bescheid untersagt. Die Untersagung kennt keine Frist. `untersagt` ist eine
-    Tatsache (ein Bescheid liegt vor), keine Voreinstellung. Ohne vollständige Anzeige sagt Abs 1
-    nichts (`offen`). -/
+/-- Berechtigung nach § 7 Abs 1 und 2: Eine vollständige Anzeige berechtigt, solange die Landesregierung die Erteilung nicht mit Bescheid untersagt. Die Untersagung kennt keine Frist;
+was sie für die Berechtigung bewirkt, sagt § 7 nicht ausdrücklich (`offen`, nie `nein`). Die Eingabe zur Untersagung ist eine Tatsache (ein Bescheid liegt vor), keine
+Voreinstellung. Ohne vollständige Anzeige sagt Abs 1 nichts (`offen`). -/
 def berechtigtNachAbs1 (vollstaendig untersagt : Bool) : Wertung :=
-  if untersagt then .nein else if vollstaendig then .ja else .offen
+  if vollstaendig && !untersagt then .ja else .offen
+
+/-- Grenzen: vollständig und nicht untersagt `ja`; unvollständig oder untersagt `offen`. -/
+theorem ooe_berechtigung_grenze :
+    berechtigtNachAbs1 true false = .ja ∧ berechtigtNachAbs1 false false = .offen ∧
+    berechtigtNachAbs1 true true = .offen ∧ berechtigtNachAbs1 false true = .offen := by decide
+
+/-- Befund (allgemein): Die Berechtigung ist `ja` genau dann, wenn die Anzeige vollständig und nicht untersagt ist. -/
+theorem ooe_berechtigt_gdw (v u : Bool) : berechtigtNachAbs1 v u = .ja ↔ (v = true ∧ u = false) := by
+  cases v <;> cases u <;> simp [berechtigtNachAbs1]
+
+/-- Befund (allgemein): Die Berechtigung ist nie `nein`: § 7 Abs 1 und 2 sagen nicht, dass sie mit der Untersagung endet. -/
+theorem untersagung_nie_nein (v u : Bool) : berechtigtNachAbs1 v u ≠ .nein := by
+  cases v <;> cases u <;> simp [berechtigtNachAbs1]
 
 /-- Tatsachen und Wertungen einer Vorstrafe für § 4 Abs 1 Satz 1. Beide Merkmale sind unbestimmte
     Rechtsbegriffe. -/
@@ -115,34 +129,11 @@ def ausschlussNachSatz1 (t : Tat) (inBeschraenkterAuskunft : Bool) : Wertung :=
     (nur dieser Teil des Nachweises). -/
 def dreiJahreVerwendung (jahre : Nat) : Bool := decide (3 ≤ jahre)
 
-/-- Praktische Antwort auf „darf ich unterrichten?“: Ein Ausschluss nach § 4 Abs 1 Satz 1 („jedenfalls
-    ausgeschlossen“) geht der Berechtigung nach § 7 Abs 1 vor (Feststehendes schlägt offen); ein offener
-    Ausschluss lässt `ja` zu `offen` werden. -/
-def berechtigtW (ausschluss : Wertung) (vollstaendig untersagt : Bool) : Wertung :=
-  Wertung.und (Wertung.nicht ausschluss) (berechtigtNachAbs1 vollstaendig untersagt)
-
-/-! ## Beispiele und Sätze -/
-
-/-- Eine vollständige Anzeige ohne Untersagung berechtigt (entfaltet die Definition). -/
-theorem vollstaendig_ohne_untersagung : berechtigtNachAbs1 true false = .ja := by decide
-
-/-- Beispiel: Mit Bescheid besteht keine Berechtigung (Einzelfall; das Modell hat keine Zeitachse und sagt
-    nichts darüber, wann oder ob die Untersagung zulässig ist). -/
-theorem untersagt_nicht_berechtigt_beispiel : berechtigtNachAbs1 true true = .nein := by decide
-
-/-- Ohne vollständige Anzeige und ohne Untersagung sagt § 7 Abs 1 nichts (entfaltet die Definition). -/
-theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false false = .offen := by decide
-
-/-- Befund (allgemein): Ist untersagt, besteht keine Berechtigung, ob die Anzeige vollständig war oder nicht. -/
-theorem untersagt_nie_berechtigt (v : Bool) : berechtigtNachAbs1 v true = .nein := by
-  cases v <;> rfl
-
-/-- Befund: Steht der Ausschluss nach Satz 1 fest, ist trotz vollständiger Anzeige ohne Bescheid die
-    praktische Antwort `nein`, bei offenem Ausschluss `offen`. -/
-theorem ausschluss_schlaegt_berechtigung :
-    berechtigtW (ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .nein } true) true false = .nein ∧
+/-- Befund: Steht der Ausschluss nach Satz 1 fest, ist trotz vollständiger Anzeige ohne Bescheid die praktische Antwort `nein` (die Berechtigung allein wäre `ja`), bei offenem Ausschluss `offen`. -/
+theorem ooe_ausschluss_schlaegt_berechtigung :
+    berechtigtW (ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .nein } true) (berechtigtNachAbs1 true false) = .nein ∧
     berechtigtNachAbs1 true false = .ja ∧
-    berechtigtW .offen true false = .offen := by decide
+    berechtigtW .offen (berechtigtNachAbs1 true false) = .offen := by decide
 
 /-- Gewinnsuchtdelikt, solange es in der beschränkten Auskunft steht, schließt aus (Beispiel). -/
 theorem gewinnsucht_ausschluss :
@@ -173,8 +164,6 @@ theorem nicht_in_auskunft_nie_ausschluss (t : Tat) : ausschlussNachSatz1 t false
   cases t.gewinnsucht <;> cases t.sittlichkeit <;> rfl
 
 /-- Drei Jahre Verwendung genügen für diesen Teil des Nachweises, zwei nicht (Grenze). -/
-theorem verwendung_drei_jahre : dreiJahreVerwendung 3 = true := by decide
-
-theorem verwendung_zwei_jahre : dreiJahreVerwendung 2 = false := by decide
+theorem verwendung_drei_jahre : dreiJahreVerwendung 3 = true ∧ dreiJahreVerwendung 2 = false := by decide
 
 end AustrianLawLean.OoeTanzG.Bewilligung

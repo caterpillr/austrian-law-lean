@@ -1,9 +1,9 @@
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Tanzschulen.Gemeinsam
 
 /-!
 # Steiermärkisches Tanzschulgesetz 2014: Ausschluss (§ 5 Abs 1 Z 1), Berechtigung nach Anzeige, Fortbetrieb (§§ 5, 7, 15); Fristen §§ 9, 14 nur zitiert
 
-Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 14. Dezember 2026
+Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 20. Dezember 2026
 (LGBl. Nr. 65/2014 in der Fassung LGBl. Nr. 68/2025; die zitierten Paragraphen gelten unverändert in der Stammfassung LGBl. Nr. 65/2014,
 abgeglichen mit der Gesamtfassung vom 20. Dezember 2026).
 
@@ -38,50 +38,30 @@ Wortlaut gebildet.
 
 ## Befunde
 
-* **Wortlaut nennt keinen Vorsatz (`ausschlussNachZ1`):** Anders als § 4 Abs 1 Z 1 des Wiener
-  Tanzschulgesetzes 1996 nennt § 5 Abs 1 Z 1 weder Vorsatz noch Rechtskraft. Das Modell hat für beides kein
-  Feld und fragt nicht danach; `zwoelf_monate_ausschluss` ist nur ein Zahlenbeispiel (Strafe über drei
-  Monate, nicht getilgt) und sagt über Vorsatz oder Fahrlässigkeit nichts. Ob eine fahrlässige oder eine
-  nicht rechtskräftige Verurteilung gemeint ist, ist eine offene Auslegungsfrage, die das Modell nicht
-  entscheidet. `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘; Z 2 und Z 3 sind nicht modelliert.
-* **Grenzen beidseitig (`drei_monate_kein_ausschluss`, `drei_monate_ein_tag_ausschluss`,
-  `_180_kein_ausschluss`, `_181_ausschluss`):** Genau drei Monate und genau 180 Tagessätze schließen
-  nicht aus; schon drei Monate und ein Tag oder 181 Tagessätze schließen aus.
-* **Berechtigung nach Anzeige (`berechtigtNachAbs1`):** Eine vollständige Anzeige berechtigt (§ 7 Abs 1).
-  Die Bezirksverwaltungsbehörde hat „im Fall der Nichterfüllung die Erteilung von Tanzunterricht binnen
-  vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid zu untersagen“ (Abs 2). Was eine
-  spätere Untersagung bewirkt, sagt der Text nicht; das Modell hat dafür den Ausgang `offen`
-  (`spaete_untersagung_offen`), anders als das Wiener Gesetz, das die Befugnis an das Ausbleiben der
-  Untersagung binnen eines Monats knüpft. `berechtigtNachAbs1` kennt den Ausschluss nach § 5 nicht und
-  kann deshalb `ja` liefern, obwohl er feststeht; die praktische Antwort gibt `berechtigtW`
-  (`ausschluss_schlaegt_berechtigung`: steht der Ausschluss nach Z 1 fest, ist das Ergebnis `nein`).
-* **Kinder im Fortbetrieb bis 24 (`fortbetriebAlterErfuellt`, `kind_23_fortbetrieb`, `kind_24_kein_fortbetrieb`):**
-  Das Modell zählt vollendete Jahre: Bei 23 vollendeten Jahren läuft das 24. Lebensjahr noch, bei 24
-  vollendeten Jahren ist es vorbei. Anders als im Wiener Recht gilt die Regel auch für Enkel (§ 15 Abs 1 Z 3).
+* **Wortlaut nennt weder Vorsatz noch Rechtskraft:** Anders als § 4 Abs 1 Z 1 des Wiener Tanzschulgesetzes 1996 sagt § 5 Abs 1 Z 1 nur „verurteilt“. Ob
+  Vorsatz oder Rechtskraft gemeint sind, ist eine offene Auslegungsfrage; das Modell führt beide Lesarten als Eingaben (ohne Voreinstellung) und die Tatsachen
+  (vorsätzlich, rechtskräftig) als Felder der Verurteilung (`stmk_ausschluss_lesart`). Liegen beide vor, ist der Ausschluss in jeder Lesart gegeben; fehlt eines und
+  ist es nach der Lesart verlangt, ist er nicht gegeben; sonst bleibt er offen. Ein Wert `some .nein` heißt nur ‚nicht nach Z 1 ausgeschlossen‘; Z 2 und Z 3 sind nicht modelliert.
+* **Grenzen beidseitig (`stmk_ausschluss_grenze`):** Genau drei Monate und genau 180 Tagessätze schließen nicht aus; schon drei Monate und ein Tag oder 181 Tagessätze schließen aus.
+  Eine getilgte Verurteilung schließt nie aus (`getilgt_nie_ausschluss`).
+* **Berechtigung nach Anzeige (`stmk_berechtigung_grenze`):** Eine vollständige Anzeige berechtigt (§ 7 Abs 1). Die Bezirksverwaltungsbehörde hat „im Fall der Nichterfüllung die
+  Erteilung von Tanzunterricht binnen vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid zu untersagen“ (Abs 2). Die Frist ist über `Grundlagen.Fristende` gerechnet
+  (`Gemeinsam.untersagtBinnenMonaten`, `untersagungInFrist`). Was eine Untersagung bewirkt, sagt der Text nicht, weder die binnen der Frist noch die spätere; das Modell hat für jede
+  Untersagung den Ausgang `offen` (`jede_untersagung_offen`), und ohne Untersagung ist die Berechtigung `ja`, wenn die Anzeige vollständig ist. Anders als das Wiener Gesetz knüpft das
+  steirische die Berechtigung nicht an das Ausbleiben der Untersagung. `berechtigtNachAbs1` kennt den Ausschluss nach § 5 nicht und kann deshalb `ja` liefern, obwohl er feststeht;
+  die praktische Antwort gibt `Gemeinsam.berechtigtW`.
+* **Fortbetrieb durch Nachkommen bis 24 (`stmk_fortbetrieb_grenze`):** Das Alter rechnet aus Geburtstag und Stichtag (`Gemeinsam.fortfuehrungAlter`): vor dem 24. Geburtstag steht es nicht
+  entgegen, am Geburtstag selbst ist es offen, danach steht es entgegen. Anders als im Wiener Recht nennt § 15 Abs 1 Z 3 auch Enkel. Ob die Altersgrenze für alle Gruppen oder nur
+  für die zuletzt genannte (Kinder der Wahlkinder) gilt, ist eine Eingabe.
 
 **Annahmen und Lesarten:**
-* *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein
-  (`Strafe.freiheit monate tage`, Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
-  heißt: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder
-  Jahren sind vorher umzurechnen.
-* *Lesart (Verurteilung):* Der Wortlaut sagt „verurteilt“ ohne Rechtskraft und ohne Vorsatz. Das Modell
-  nimmt die Verurteilung als Tatsache, die die Behörde festgestellt hat, und hat dafür kein Feld für
-  Rechtskraft oder Vorsatz: Der Befund `zwoelf_monate_ausschluss` ist ein Zahlenbeispiel und sagt über
-  Fahrlässigkeit nichts. Ein Unterschied zur Lesart „nur rechtskräftig“ ist nicht gezeigt.
-* *Lesart (Altersgrenze):* „bis zur Vollendung des 24. Lebensjahres“ ist auf alle genannten Gruppen
-  (Kinder, Wahlkinder, Enkel, Kinder der Wahlkinder) bezogen; der Satzbau lässt auch den Bezug nur auf
-  die letzte Gruppe zu. Die Lesart ist nicht als Eingabe geführt.
-* *Annahme (Tage):* Die Normalform „Tage unter einem Monat“ erzwingt der Typ nicht; `freiheit 2 40` wäre
-  nicht normalisiert und wird von `strafeUebersteigt` als „nicht über drei Monate“ gewertet.
-* *Lesart (späte Untersagung):* Ob eine Untersagung nach den vier Monaten wirkungslos ist, sagt § 7
-  Abs 2 nicht; § 5 („darf nicht erteilt werden“) gilt unabhängig davon. Das Modell entscheidet das nicht
-  (`offen`).
-* *Fristen:* Die Fristen der §§ 7 Abs 2, 9 Abs 5 und 14 Abs 1 sind nicht von Hand gerechnet. Das Modell
-  nimmt als Eingabe, ob binnen der Frist untersagt wurde; Fristende nach `Grundlagen.Fristende` ist nicht
-  modelliert. §§ 9 Abs 5 und 14 Abs 1 sind nur zitiert (Folge der Fristversäumnis nicht modelliert).
+* *Annahme (Freiheitsstrafe):* Die Freiheitsstrafe geht in ganzen Monaten und überzähligen Tagen ein (Tage unter einem Monat, höchstens 27). „Drei Monate übersteigend“
+  heißt: mehr als drei Monate, oder genau drei Monate und mindestens ein Tag. Strafen in Wochen oder Jahren sind vorher umzurechnen; mehr überzählige Tage geben `none`.
+* *Fristen:* Die Frist des § 7 Abs 2 („binnen vier Monaten nach Erhalt der vollständigen Anzeige“) ist über `Grundlagen.Fristende` gerechnet; ob ein auf einen freien Tag fallendes Ende
+  verschoben wird, ist offen. Die Fristen der §§ 9 Abs 5 und 14 Abs 1 sind nur zitiert (Folge der Fristversäumnis nicht modelliert).
 * *Rechtsprechung:* Gezeigt wurden 4 von 9 Vwgh-Treffern zu „Tanzschule“; die gezeigten betreffen andere
   Gesetze, die übrigen 5 sind nicht geprüft. Keine Abfrage des LVwG Steiermark.
-* *Tatsachen als Eingabe:* Verurteilung, Strafe und Tilgung sind Eingaben.
+* *Tatsachen als Eingabe:* Verurteilung, Strafe, Vorsatz, Rechtskraft, Tilgung und der Tag einer Untersagung sind Eingaben.
 
 ## Nicht modelliert
 
@@ -99,132 +79,94 @@ Berechtigung), § 26a (Bezeichnungen), § 27 und § 27a (Inkrafttreten 24. Juni 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 7, 15 Steiermärkisches Tanzschulgesetz 2014 (§§ 9, 14, 24 zitiert) | `ausschlussNachZ1`, `berechtigtNachAbs1`, `getilgt_nie_ausschluss`
+-- Modultabelle: §§ 5, 7, 15 Steiermärkisches Tanzschulgesetz 2014 (§§ 9, 14, 24 zitiert) | `stmk_ausschluss_grenze`, `stmk_ausschluss_lesart`, `getilgt_nie_ausschluss`, `stmk_berechtigung_grenze`, `stmk_fortbetrieb_grenze`
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Tanzschulen.Gemeinsam
 
 namespace AustrianLawLean.StmkTanzG.Bewilligung
 
-/-- Strafe aus einer Verurteilung nach § 5 Abs 1 Z 1: Freiheitsstrafe in ganzen Monaten und
-    überzähligen Tagen (unter einem Monat) oder Geldstrafe in Tagessätzen. -/
-inductive Strafe where
-  | freiheit (monate tage : Nat)
-  | geld (tagessaetze : Nat)
-  deriving DecidableEq, Repr
-
-/-- Eine Verurteilung nach § 5 Abs 1 Z 1. Alle Felder sind Tatsachen aus den Eingaben. -/
+/-- Eine Verurteilung nach § 5 Abs 1 Z 1. Alle Felder sind Tatsachen aus den Eingaben und haben keine Voreinstellung. Vorsatz und Rechtskraft nennt der Wortlaut nicht; ob sie
+verlangt sind, ist eine Lesart (Eingabe von `ausschlussNachZ1`). -/
 structure Verurteilung where
   /-- Die Verurteilung ist getilgt (`true`) oder nicht getilgt (`false`) (§ 5 Abs 1 Z 1). -/
   getilgt : Bool
   /-- Die verhängte Strafe. -/
   strafe : Strafe
+  /-- Die Tat wurde mit Vorsatz begangen. -/
+  vorsaetzlich : Bool
+  /-- Die Verurteilung ist rechtskräftig. -/
+  rechtskraeftig : Bool
   deriving Repr
 
-/-- § 5 Abs 1 Z 1: ‚drei Monate übersteigende Freiheitsstrafe‘ (mehr als drei Monate, oder genau drei
-    Monate und mindestens ein Tag) oder „Geldstrafe von mehr als 180 Tagessätzen“. -/
-def strafeUebersteigt : Strafe → Bool
-  | .freiheit monate tage => decide (3 < monate ∨ (monate = 3 ∧ 0 < tage))
-  | .geld tagessaetze => decide (180 < tagessaetze)
+/-- § 5 Abs 1 Z 1: Tanzunterricht darf nicht erteilt werden, wenn die Verurteilung nicht getilgt ist und die Strafe über drei Monate Freiheit oder über 180 Tagessätze Geld liegt.
+Eingaben sind zwei Lesarten (ohne Voreinstellung): Ist Vorsatz verlangt, und ist Rechtskraft verlangt (`Gemeinsam.merkmal`)? Das sind zwei getrennte Fragen; der Wortlaut nennt beides nicht. Liegt das Merkmal vor, ist es in jeder Lesart
+erfüllt; fehlt es, entscheidet die Lesart. `some (.nein)` heißt nur ‚nicht nach Z 1 ausgeschlossen‘ (Z 2 und Z 3 sind nicht modelliert). `none`: eine Strafe, die es nicht geben kann. -/
+def ausschlussNachZ1 (verlangtVorsatz verlangtRechtskraft : Wertung) (v : Verurteilung) : Option Wertung :=
+  (strafeUebersteigt v.strafe).map fun u =>
+    Wertung.und (Wertung.ofBool (!v.getilgt && u))
+      (Wertung.und (merkmal verlangtVorsatz v.vorsaetzlich) (merkmal verlangtRechtskraft v.rechtskraeftig))
 
-/-- § 5 Abs 1 Z 1: Tanzunterricht darf nicht erteilt werden, wenn die Verurteilung nicht getilgt ist und
-    die Strafe über drei Monate Freiheit oder über 180 Tagessätze Geld liegt. Ein Vorsatzerfordernis
-    steht im Wortlaut nicht. `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘ (Z 2 und Z 3 sind nicht
-    modelliert). -/
-def ausschlussNachZ1 (v : Verurteilung) : Bool :=
-  !v.getilgt && strafeUebersteigt v.strafe
-
-/-- Ob und wann die Bezirksverwaltungsbehörde nach § 7 Abs 2 untersagt hat (Tatsache). -/
-inductive Untersagung where
-  /-- Keine Untersagung ergangen. -/
-  | keine
-  /-- Untersagt binnen vier Monaten nach Erhalt der vollständigen Anzeige. -/
-  | binnenFrist
-  /-- Untersagt erst nach den vier Monaten. -/
-  | nachFrist
-  /-- Noch nicht entschieden, ob und wann untersagt wurde. -/
-  | unbekannt
-  deriving DecidableEq, Repr
-
-/-- § 7 Abs 1 und 2: Berechtigung nach vollständiger Anzeige. Wurde binnen vier Monaten nach Erhalt der
-    vollständigen Anzeige untersagt, besteht die Berechtigung nicht (`nein`); wurde nicht untersagt,
-    berechtigt die vollständige Anzeige (`ja`). Eine spätere Untersagung: Der Text sagt nicht, ob sie
-    wirkt (Lesart, `offen`). Ohne vollständige Anzeige sagt Abs 1 nichts (`offen`). Ob die Frist
-    eingehalten ist, ist Eingabe; das Fristende ist nicht gerechnet. -/
-def berechtigtNachAbs1 (vollstaendig : Bool) : Untersagung → Wertung
-  | .binnenFrist => .nein
-  | .keine => if vollstaendig then .ja else .offen
-  | .nachFrist => .offen
-  | .unbekannt => .offen
-
-/-- Praktische Antwort auf „darf ich unterrichten?“: Ein Ausschluss nach § 5 Abs 1 Z 1 ‚darf nicht erteilt
-    werden‘ geht der Berechtigung nach § 7 Abs 1 vor (Feststehendes schlägt offen); sonst gilt
-    `berechtigtNachAbs1`. Ein offener Ausschluss lässt `ja` zu `offen` werden. -/
-def berechtigtW (ausschluss : Wertung) (vollstaendig : Bool) (u : Untersagung) : Wertung :=
-  Wertung.und (Wertung.nicht ausschluss) (berechtigtNachAbs1 vollstaendig u)
-
-/-- § 15 Abs 1 Z 3: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres fortführen
-    (nur das Alter). -/
-def fortbetriebAlterErfuellt (alter : Nat) : Bool := decide (alter < 24)
-
-/-! ## Beispiele und Sätze -/
-
-/-- Eine Verurteilung mit der angegebenen Freiheitsstrafe, nicht getilgt. -/
+/-- Eine Verurteilung mit der angegebenen Freiheitsstrafe, vorsätzlich, rechtskräftig, nicht getilgt. -/
 def freiheitsFall (monate tage : Nat) : Verurteilung :=
-  { getilgt := false, strafe := .freiheit monate tage }
+  { getilgt := false, strafe := .freiheit monate tage, vorsaetzlich := true, rechtskraeftig := true }
 
-/-- Eine Verurteilung mit der angegebenen Geldstrafe, nicht getilgt. -/
-def geldFall (tagessaetze : Nat) : Verurteilung := { getilgt := false, strafe := .geld tagessaetze }
+/-- Eine Verurteilung mit der angegebenen Geldstrafe, vorsätzlich, rechtskräftig, nicht getilgt. -/
+def geldFall (tagessaetze : Nat) : Verurteilung :=
+  { getilgt := false, strafe := .geld tagessaetze, vorsaetzlich := true, rechtskraeftig := true }
 
-/-- Befund: Genau drei Monate schließen nicht aus, drei Monate und ein Tag schon. -/
-theorem drei_monate_kein_ausschluss : ausschlussNachZ1 (freiheitsFall 3 0) = false := by decide
+/-- Grenzen von § 5 Abs 1 Z 1 auf beiden Seiten (bei vorsätzlicher, rechtskräftiger, nicht getilgter Verurteilung, also in jeder Lesart): Genau drei Monate und genau 180 Tagessätze schließen nicht aus, drei Monate und
+ein Tag und 181 Tagessätze schon; 28 überzählige Tage sind keine mögliche Eingabe (`none`). -/
+theorem stmk_ausschluss_grenze :
+    ausschlussNachZ1 .offen .offen (freiheitsFall 3 0) = some .nein ∧ ausschlussNachZ1 .offen .offen (freiheitsFall 3 1) = some .ja ∧
+    ausschlussNachZ1 .offen .offen (freiheitsFall 4 0) = some .ja ∧ ausschlussNachZ1 .offen .offen (geldFall 180) = some .nein ∧
+    ausschlussNachZ1 .offen .offen (geldFall 181) = some .ja ∧ ausschlussNachZ1 .offen .offen (freiheitsFall 3 28) = none := by decide
 
-theorem drei_monate_ein_tag_ausschluss : ausschlussNachZ1 (freiheitsFall 3 1) = true := by decide
-
-theorem vier_monate_ausschluss : ausschlussNachZ1 (freiheitsFall 4 0) = true := by decide
-
-/-- Befund: Genau 180 Tagessätze schließen nicht aus, 181 schon. -/
-theorem _180_kein_ausschluss : ausschlussNachZ1 (geldFall 180) = false := by decide
-
-theorem _181_ausschluss : ausschlussNachZ1 (geldFall 181) = true := by decide
-
-/-- Zahlenbeispiel: zwölf Monate Freiheitsstrafe, nicht getilgt, schließen nach Z 1 aus. Das Modell hat
-    kein Feld für Vorsatz oder Rechtskraft; der Satz sagt darüber nichts (der Wortlaut nennt beides nicht,
-    anders als § 4 Abs 1 Z 1 des Wiener Tanzschulgesetzes 1996). -/
-theorem zwoelf_monate_ausschluss : ausschlussNachZ1 { getilgt := false, strafe := .freiheit 12 0 } = true := by
+/-- Die Lesarten zu Vorsatz und Rechtskraft (vier Monate Freiheitsstrafe, nicht getilgt, Tat fahrlässig, rechtskräftig): Ist Vorsatz verlangt, schließt es nicht aus (`nein`); ist es
+nicht verlangt, schließt es aus (`ja`); bei offener Lesart bleibt es `offen`. Ist die Tat vorsätzlich, aber nicht rechtskräftig, gilt dasselbe für die Rechtskraft. -/
+theorem stmk_ausschluss_lesart :
+    ausschlussNachZ1 .ja .offen { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := false, rechtskraeftig := true } = some .nein ∧
+    ausschlussNachZ1 .nein .offen { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := false, rechtskraeftig := true } = some .ja ∧
+    ausschlussNachZ1 .offen .offen { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := false, rechtskraeftig := true } = some .offen ∧
+    ausschlussNachZ1 .offen .ja { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := true, rechtskraeftig := false } = some .nein ∧
+    ausschlussNachZ1 .offen .nein { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := true, rechtskraeftig := false } = some .ja := by
   decide
 
-/-- Befund: Eine getilgte Verurteilung schließt nicht aus. -/
-theorem getilgt_kein_ausschluss : ausschlussNachZ1 { getilgt := true, strafe := .geld 200 } = false := by
-  decide
+/-- Befund (allgemein): Eine getilgte Verurteilung schließt nach Z 1 nie aus, bei jeder Strafe und jeder Lesart. -/
+theorem getilgt_nie_ausschluss (a b : Wertung) (v : Verurteilung) (h : v.getilgt = true) :
+    ausschlussNachZ1 a b v ≠ some .ja ∧ ausschlussNachZ1 a b v ≠ some .offen := by
+  unfold ausschlussNachZ1
+  cases strafeUebersteigt v.strafe <;> simp [h, Wertung.und, Wertung.ofBool]
 
-/-- Befund (allgemein): Eine getilgte Verurteilung schließt nach Z 1 nie aus, bei jeder Strafe. -/
-theorem getilgt_nie_ausschluss (v : Verurteilung) (h : v.getilgt = true) : ausschlussNachZ1 v = false := by
-  simp [ausschlussNachZ1, h]
+/-- § 7 Abs 2: Wurde die Erteilung binnen vier Monaten nach Erhalt der vollständigen Anzeige untersagt? Eingaben: Erhalt, heutiger Tag und Tag der Untersagung (`none`: keine). -/
+def untersagungInFrist (erhalt heute : Datum) (untersagtAm : Option Datum) : Option Wertung :=
+  untersagtBinnenMonaten 4 erhalt heute untersagtAm
 
-/-- Wurde binnen vier Monaten untersagt, besteht die Berechtigung nicht (entfaltet die Definition). -/
-theorem untersagung_binnen_vier_monaten : berechtigtNachAbs1 true .binnenFrist = .nein := by decide
+/-- § 7 Abs 1 und 2: Berechtigung nach vollständiger Anzeige. Ohne Untersagung berechtigt die vollständige Anzeige (`ja`); ohne vollständige Anzeige sagt Abs 1 nichts (`offen`).
+Was eine Untersagung bewirkt, sagt der Text nicht, auch nicht für die binnen der Frist ergangene; jede Untersagung ergibt deshalb `offen`, nie `nein`. -/
+def berechtigtNachAbs1 (vollstaendig : Bool) (untersagtAm : Option Datum) : Wertung :=
+  match untersagtAm with
+  | some _ => .offen
+  | none => if vollstaendig then .ja else .offen
 
-/-- Ohne Untersagung und mit vollständiger Anzeige ist die Berechtigung erteilt (entfaltet die Definition). -/
-theorem ohne_untersagung_berechtigt : berechtigtNachAbs1 true .keine = .ja := by decide
+/-- Berechtigung (Erhalt Montag, 1. 3. 2027; vier Monate bis Donnerstag, 1. 7.): ohne Untersagung bei vollständiger Anzeige `ja`; ohne vollständige Anzeige `offen`. Eine Untersagung am 1. 7. ist
+binnen der Frist, am 2. 7. und nach fünf Monaten nicht (`untersagungInFrist`); die Berechtigung bleibt in jedem dieser Fälle `offen`. -/
+theorem stmk_berechtigung_grenze :
+    berechtigtNachAbs1 true none = .ja ∧ berechtigtNachAbs1 false none = .offen ∧
+    untersagungInFrist ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 7, 1⟩) = some .ja ∧
+    untersagungInFrist ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 7, 2⟩) = some .nein ∧
+    untersagungInFrist ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 8, 1⟩) = some .nein ∧
+    berechtigtNachAbs1 true (some ⟨2027, 7, 1⟩) = .offen ∧ berechtigtNachAbs1 true (some ⟨2027, 8, 1⟩) = .offen := by decide +kernel
 
-/-- Befund: Ob eine Untersagung nach den vier Monaten die Berechtigung beendet, sagt der Text nicht;
-    das Ergebnis ist `offen`. Auch wenn unbekannt ist, ob untersagt wurde, bleibt es `offen` (entfaltet die Definition). -/
-theorem spaete_untersagung_offen :
-    berechtigtNachAbs1 true .nachFrist = .offen ∧ berechtigtNachAbs1 true .unbekannt = .offen := by decide
+/-- Befund (allgemein): Jede Untersagung, binnen der Frist oder nicht, ergibt `offen`, bei jeder Anzeige. -/
+theorem jede_untersagung_offen (v : Bool) (d : Datum) : berechtigtNachAbs1 v (some d) = .offen := by
+  rfl
 
-/-- Ohne vollständige Anzeige sagt § 7 Abs 1 nichts, auch wenn nicht untersagt wurde (entfaltet die Definition). -/
-theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false .keine = .offen := by decide
-
-/-- Befund: Steht der Ausschluss nach Z 1 fest, ist trotz vollständiger Anzeige ohne Untersagung die
-    praktische Antwort `nein`; bei offenem Ausschluss `offen`. -/
-theorem ausschluss_schlaegt_berechtigung :
-    berechtigtW (.ofBool (ausschlussNachZ1 (freiheitsFall 4 0))) true .keine = .nein ∧
-    berechtigtNachAbs1 true .keine = .ja ∧
-    berechtigtW .offen true .keine = .offen := by decide
-
-/-- Befund: Bei 23 vollendeten Jahren gilt der Fortbetrieb noch, bei 24 nicht mehr. -/
-theorem kind_23_fortbetrieb : fortbetriebAlterErfuellt 23 = true := by decide
-
-theorem kind_24_kein_fortbetrieb : fortbetriebAlterErfuellt 24 = false := by decide
+/-- Grenzen von § 15 Abs 1 Z 3 (Alter über `Gemeinsam.fortfuehrungAlter`, Geburtstag 1. 3. 2003): Ein Enkel ist am Vortag des 24. Geburtstags im Alter (`ja`), am Geburtstag `offen`, danach nicht mehr (`nein`). -/
+theorem stmk_fortbetrieb_grenze :
+    fortfuehrungAlter .ja .enkel ⟨2003, 3, 1⟩ ⟨2027, 2, 28⟩ = some .ja ∧
+    fortfuehrungAlter .ja .enkel ⟨2003, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    fortfuehrungAlter .ja .enkel ⟨2003, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein := by decide +kernel
 
 end AustrianLawLean.StmkTanzG.Bewilligung

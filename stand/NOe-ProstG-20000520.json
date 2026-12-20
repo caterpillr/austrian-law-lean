@@ -46,6 +46,20 @@
       "dateien": [
         "AustrianLawLean/NOeProstG/Querschnitt.lean"
       ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40055603",
+      "hash": "sha256:ac360cddc36c010e8e29abea2ca18d6dd4ebdb3af290cd34ecce9af726252461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
     }
   ]
 }

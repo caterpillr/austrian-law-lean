@@ -17,33 +17,36 @@ namespace AustrianLawLean.Fragen.Tanzschulen
 /-! ## Anzeige und Untersagung -/
 
 open WrTanzG.Bewilligung in
-/-- **Frage:** Ich habe in Wien Tanzunterricht angezeigt, alle Unterlagen sind vollständig, und die
-    Behörde meldet sich nicht. Darf ich nach einem Monat unterrichten?
+/-- **Frage:** Ich habe in Wien am Montag, 1. 3. 2027 Tanzunterricht angezeigt, alle Unterlagen sind vollständig, und die
+    Behörde meldet sich nicht. Darf ich am Freitag, 2. 4. 2027 unterrichten?
     **Antwort:** Ja, wenn die persönlichen Voraussetzungen erfüllt sind und der Raum geeignet ist und die
     Behörde nicht binnen einem Monat ab vollständiger Anzeige untersagt hat (§ 2 Abs 1 Wiener
-    Tanzschulgesetz 1996). Angenommen ist, dass das Ausbleiben der Untersagung binnen der Frist feststeht;
-    das Fristende ist hier nicht gerechnet. -/
-theorem frage_wien_ohne_untersagung : befugnisNachAbs1 true .nein = .ja := by decide
+    Tanzschulgesetz 1996): Der Monat endet am Donnerstag, 1. 4. 2027. Am 1. 4. selbst ist es noch offen, weil die Frist läuft; hat die
+    Behörde binnen der Frist untersagt, sagt § 2 Abs 1 nichts (offen), nicht „nein“. -/
+theorem frage_wien_ohne_untersagung :
+    befugnisNachAbs1 true ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ none = some .ja ∧
+    befugnisNachAbs1 true ⟨2027, 3, 1⟩ ⟨2027, 4, 1⟩ none = some .offen ∧
+    befugnisNachAbs1 true ⟨2027, 3, 1⟩ ⟨2027, 4, 2⟩ (some ⟨2027, 3, 20⟩) = some .offen := by decide +kernel
 
 open StmkTanzG.Bewilligung in
-/-- **Frage:** Die Bezirksverwaltungsbehörde in Graz untersagt meine vollständig angezeigte Tanzschule
-    erst nach fünf Monaten. Wirkt das noch?
-    **Antwort:** Offen. § 7 Abs 2 Steiermärkisches Tanzschulgesetz 2014 sagt, die Behörde habe im Fall der
+/-- **Frage:** Ich habe in der Steiermark am 1. 3. 2027 vollständig angezeigt. Die Bezirksverwaltungsbehörde in Graz untersagt
+    erst am 1. 8. 2027, nach fünf Monaten. Wirkt das noch?
+    **Antwort:** Offen. Die Frist von vier Monaten des § 7 Abs 2 Steiermärkisches Tanzschulgesetz 2014 endete am 1. 7. 2027, die Untersagung kam nach der Frist. Die Behörde hat im Fall der
     Nichterfüllung „binnen vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid zu untersagen“;
-    was eine spätere Untersagung bewirkt, sagt der Text nicht. Das Modell entscheidet es nicht
-    (`spaete_untersagung_offen`); § 5 („darf nicht erteilt werden“) gilt unabhängig davon. -/
-theorem frage_stmk_untersagung_nach_fuenf_monaten : berechtigtNachAbs1 true .nachFrist = .offen := by decide
+    was eine spätere Untersagung bewirkt, sagt der Text nicht. Das Modell entscheidet es nicht; § 5 („darf nicht erteilt werden“) gilt unabhängig davon. -/
+theorem frage_stmk_untersagung_nach_fuenf_monaten :
+    untersagungInFrist ⟨2027, 3, 1⟩ ⟨2027, 9, 1⟩ (some ⟨2027, 8, 1⟩) = some .nein ∧
+    berechtigtNachAbs1 true (some ⟨2027, 8, 1⟩) = .offen := by decide +kernel
 
 open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich habe in Oberösterreich vollständig angezeigt. Ein Jahr später untersagt mir die
     Landesregierung den Unterricht mit Bescheid. Entfällt meine Berechtigung mit dem Bescheid?
-    **Antwort:** Ja, im Modell; ob die Untersagung rechtmäßig ist, beantwortet es nicht (die Überprüfung und
-    ihr Ergebnis sind keine Eingabe). Das Oö. Tanzschulgesetz 2010 (§ 7 Abs 2 und der übrige Text) nennt für die
-    Untersagung keine Frist; mit Bescheid besteht im Modell keine Berechtigung, ohne Bescheid bleibt sie
-    bestehen (ein Ausschluss nach § 4 und die Untersagung nach § 4 Abs 1 Satz 2 sind hier nicht geprüft). Dass bloße
-    Zweifel nicht genügen, ist eine Lesart des Textes („im Fall der Nichterfüllung“). -/
+    **Antwort:** Offen. Das Oö. Tanzschulgesetz 2010 (§ 7 Abs 2 und der übrige Text) nennt für die
+    Untersagung keine Frist, und § 7 sagt nicht ausdrücklich, was die Untersagung für die Berechtigung bewirkt; das Modell entscheidet es nicht (mit Bescheid `offen`).
+    Ohne Bescheid bleibt die Berechtigung bestehen (`ja`). Ob die Untersagung rechtmäßig ist, beantwortet das Modell nicht; ein Ausschluss nach § 4 und die Untersagung
+    nach § 4 Abs 1 Satz 2 sind hier nicht geprüft. Dass bloße Zweifel nicht genügen, ist eine Lesart des Textes („im Fall der Nichterfüllung“). -/
 theorem frage_ooe_untersagung_spaet :
-    berechtigtNachAbs1 true true = .nein ∧ berechtigtNachAbs1 true false = .ja := by
+    berechtigtNachAbs1 true true = .offen ∧ berechtigtNachAbs1 true false = .ja := by
   decide
 
 /-! ## Zuverlässigkeit und Vorstrafen -/
@@ -56,17 +59,21 @@ open WrTanzG.Bewilligung in
     Zuverlässigkeit nicht aus; bei drei Monaten und einem Tag wäre es anders (§ 4 Abs 1 Z 1 Wiener
     Tanzschulgesetz 1996). Insolvenz (Z 2) und ausländische Straftaten (Abs 4) sind hier nicht geprüft. -/
 theorem frage_wien_drei_monate :
-    ausschlussNachZ1 (freiheitsFall 3 0) = false ∧ ausschlussNachZ1 (freiheitsFall 3 1) = true := by decide
+    ausschlussNachZ1 (freiheitsFall 3 0) = some false ∧ ausschlussNachZ1 (freiheitsFall 3 1) = some true := by decide
 
 open StmkTanzG.Bewilligung in
 /-- **Frage:** In der Steiermark bin ich zu vier Monaten Freiheitsstrafe verurteilt, nicht getilgt. Darf
     ich Tanzunterricht erteilen?
-    **Antwort:** Nein, nach dem Wortlaut des § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014: Eine nicht
-    getilgte Freiheitsstrafe über drei Monate schließt aus, ohne dass der Wortlaut nach dem Vorsatz fragt;
-    ob auch eine fahrlässige Tat gemeint ist, ist eine offene Auslegungsfrage, die hier nicht entschieden ist.
-    Das Modell hat dafür kein Feld, auch keines für die Rechtskraft; die Antwort gilt für den Wortlaut („gerichtlich
-    strafbaren Handlung“); sie betrifft nur den Ausschluss nach Z 1 (Z 2 und Z 3 sind nicht geprüft). -/
-theorem frage_stmk_vier_monate : ausschlussNachZ1 (freiheitsFall 4 0) = true := by decide
+    **Antwort:** Offen, wenn die Tat fahrlässig war oder die Verurteilung nicht rechtskräftig ist. § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014 sagt „verurteilt“ und nennt weder Vorsatz noch Rechtskraft;
+    ob sie gemeint sind, ist eine offene Auslegungsfrage, die das Modell nicht entscheidet. War die Tat vorsätzlich und die Verurteilung rechtskräftig, ist man in jeder Lesart nach Z 1 ausgeschlossen
+    (Ja); ist Vorsatz nach der Lesart verlangt und die Tat fahrlässig, ist man nicht ausgeschlossen (Nein). Die Antwort betrifft nur den Ausschluss nach Z 1 (Z 2 und Z 3 sind nicht geprüft). -/
+theorem frage_stmk_vier_monate :
+    ausschlussNachZ1 .offen .offen (freiheitsFall 4 0) = some .ja ∧
+    ausschlussNachZ1 .offen .offen
+      { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := false, rechtskraeftig := true } = some .offen ∧
+    ausschlussNachZ1 .ja .offen
+      { getilgt := false, strafe := .freiheit 4 0, vorsaetzlich := false, rechtskraeftig := true } = some .nein := by
+  decide
 
 open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich wurde wegen Betrugs verurteilt, der Eintrag steht noch in der beschränkten Auskunft.
@@ -82,21 +89,24 @@ theorem frage_ooe_betrug_ausschluss :
 
 /-! ## Kinder -/
 
-open WrTanzG.Bewilligung in
-/-- **Frage:** Die Tanzschule meiner Mutter in Wien übernehme ich als Kind. Ich bin 24 Jahre alt. Darf
+open Tanzschulen.Gemeinsam in
+/-- **Frage:** Die Tanzschule meiner Mutter in Wien übernehme ich als Kind. Ich bin am 1. 3. 2003 geboren und habe den 24. Geburtstag erst vor einem Tag gehabt (Stichtag 2. 3. 2027). Darf
     ich sie fortführen?
-    **Antwort:** Nein, das Fortführungsrecht der Kinder endet mit der Vollendung des 24. Lebensjahres
-    (§ 13 Abs 1 Z 3 Wiener Tanzschulgesetz 1996). Mit 23 vollendeten Jahren, also im 24. Lebensjahr, wäre
-    das Alter noch in Ordnung; die übrigen Bedingungen des § 13 sind hier nicht geprüft. -/
-theorem frage_wien_kind_24 : kindFortfuehrungAlter 24 = false ∧ kindFortfuehrungAlter 23 = true := by decide
+    **Antwort:** Nein, soweit das Alter betroffen ist: Das Fortführungsrecht der Kinder endet mit der Vollendung des 24. Lebensjahres
+    (§ 13 Abs 1 Z 3 Wiener Tanzschulgesetz 1996), und bei der Lesart, dass die Altersgrenze für alle genannten Gruppen gilt, ist das Alter überschritten. Am 24. Geburtstag selbst (1. 3. 2027)
+    ist es offen, am Tag davor (28. 2. 2027) in Ordnung; die übrigen Bedingungen des § 13 sind hier nicht geprüft. -/
+theorem frage_wien_kind_24 :
+    WrTanzG.Bewilligung.fortfuehrungAlter .ja .kind ⟨2003, 3, 1⟩ ⟨2027, 3, 2⟩ = some .nein ∧
+    WrTanzG.Bewilligung.fortfuehrungAlter .ja .kind ⟨2003, 3, 1⟩ ⟨2027, 3, 1⟩ = some .offen ∧
+    WrTanzG.Bewilligung.fortfuehrungAlter .ja .kind ⟨2003, 3, 1⟩ ⟨2027, 2, 28⟩ = some .ja := by decide +kernel
 
-open StmkTanzG.Bewilligung in
-/-- **Frage:** In der Steiermark führe ich die Tanzschule meines Vaters nach dessen Tod fort. Ich bin
-    23 Jahre alt, und die Fortführung ist der Behörde angezeigt. Bin ich dazu berechtigt?
-    **Antwort:** Offen, nach dem Alter ja: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres
-    fortführen (§ 15 Abs 1 Z 3 Steiermärkisches Tanzschulgesetz 2014). Die übrigen Voraussetzungen des
+open Tanzschulen.Gemeinsam in
+/-- **Frage:** In der Steiermark führe ich die Tanzschule meines Vaters nach dessen Tod fort. Ich bin am 1. 3. 2004 geboren (Stichtag 1. 3. 2027, 23 vollendete Jahre), und die Fortführung ist
+    der Behörde angezeigt. Bin ich dazu berechtigt?
+    **Antwort:** Ja nach dem Alter: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres
+    fortführen (§ 15 Abs 1 Z 3 Steiermärkisches Tanzschulgesetz 2014); mit 23 Jahren ist man im Alter. Die übrigen Voraussetzungen des
     § 15 (Z 2, Anzeige, Ende nach Abs 5) sind hier nicht geprüft. -/
-theorem frage_stmk_kind_23 : fortbetriebAlterErfuellt 23 = true := by decide
+theorem frage_stmk_kind_23 : fortfuehrungAlter .ja .kind ⟨2004, 3, 1⟩ ⟨2027, 3, 1⟩ = some .ja := by decide +kernel
 
 /-! ## Gleiche Grenzen in mehreren Ländern -/
 
@@ -112,14 +122,14 @@ theorem frage_stmk_kind_23 : fortbetriebAlterErfuellt 23 = true := by decide
 theorem frage_gleiche_180_grenze :
     AustrianLawLean.WrTanzG.Bewilligung.ausschlussNachZ1
         { vorsaetzlich := true, rechtskraeftig := true, getilgt := false,
-          strafe := .geld 181 } = true ∧
-    AustrianLawLean.StmkTanzG.Bewilligung.ausschlussNachZ1
-        { getilgt := false, strafe := .geld 181 } = true ∧
+          strafe := .geld 181 } = some true ∧
+    AustrianLawLean.StmkTanzG.Bewilligung.ausschlussNachZ1 .offen .offen
+        { getilgt := false, strafe := .geld 181, vorsaetzlich := true, rechtskraeftig := true } = some .ja ∧
     AustrianLawLean.WrTanzG.Bewilligung.ausschlussNachZ1
         { vorsaetzlich := true, rechtskraeftig := true, getilgt := false,
-          strafe := .geld 180 } = false ∧
-    AustrianLawLean.StmkTanzG.Bewilligung.ausschlussNachZ1
-        { getilgt := false, strafe := .geld 180 } = false := by
+          strafe := .geld 180 } = some false ∧
+    AustrianLawLean.StmkTanzG.Bewilligung.ausschlussNachZ1 .offen .offen
+        { getilgt := false, strafe := .geld 180, vorsaetzlich := true, rechtskraeftig := true } = some .nein := by
   decide
 
 end AustrianLawLean.Fragen.Tanzschulen

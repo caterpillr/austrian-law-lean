@@ -130,6 +130,20 @@
       "dateien": [
         "AustrianLawLean/KtnProstG/Querschnitt.lean"
       ]
+    },
+    {
+      "kurz": "K-PRG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000126",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LKT12001598",
+      "hash": "sha256:5499f2c2ab2707f2d0f6f044dcfa56c13f8671338e1cd34b5ea10f7cab95af8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KtnProstG/Querschnitt.lean"
+      ]
     }
   ]
 }

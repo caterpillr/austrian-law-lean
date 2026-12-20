@@ -1829,6 +1829,7 @@ import AustrianLawLean.LandesAbg.Wohnsitzabgaben
 import AustrianLawLean.Landespolizeistrafrecht.Rahmen
 import AustrianLawLean.Landespolizeistrafrecht.Vergleich
 import AustrianLawLean.LandesProstitution
+import AustrianLawLean.LandesProstitution.Gemeinsam
 import AustrianLawLean.Landesverfassung.Aufloesung
 import AustrianLawLean.Landesverfassung.Organe
 import AustrianLawLean.Landesverfassung.Tabelle
@@ -2407,6 +2408,7 @@ import AustrianLawLean.StVWien.Minderheitenrechte
 import AustrianLawLean.TabMG.Handelsspanne
 import AustrianLawLean.TabStG.Steuer
 import AustrianLawLean.TabStG.Steuerschuld
+import AustrianLawLean.Tanzschulen.Gemeinsam
 import AustrianLawLean.TBO.Querschnitt
 import AustrianLawLean.TEG.Todeszeitpunkt
 import AustrianLawLean.TEG.Verfahren

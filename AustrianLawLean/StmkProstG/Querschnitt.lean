@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.LandesProstitution.Gemeinsam
 
 /-!
 # Steiermärkisches Prostitutionsgesetz (Querschnitt: Alter, Orte, Meldung, Erlöschen, Strafrahmen)
 
 Fassung: RIS, Steiermärkisches Prostitutionsgesetz, LGBl. Nr. 16/1998 zuletzt geändert durch LGBl. Nr. 68/2025,
-abgefragt am 15. Dezember 2026. Gesetzesnummer 20000301. Dokumentnummern: § 3 LST40033176, § 8 LST40004764,
-§ 10 LST40033178, § 11a LST40004768, § 15 LST40033179 (Fassung LGBl. Nr. 97/2024), § 7 LST40004763.
+abgefragt am 20. Dezember 2026. Gesetzesnummer 20000301. Dokumentnummern: § 3 LST40033176, § 7 LST40004763,
+§ 8 LST40004764, § 10 LST40033178, § 11a LST40004768, § 15 LST40033179 (Fassung LGBl. Nr. 97/2024).
 
 § 3 Abs 1 des Steiermärkischen Prostitutionsgesetzes: „Personen, die das 18. Lebensjahr noch nicht
 vollendet haben, und Personen, gegen deren Prostitutionsausübung pflegschaftsbehördliche Bedenken
@@ -46,19 +47,21 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell zählt vollendete Lebensjahre (`ausuebungVerboten_grenze`).
+* **Die Altersgrenze ist ausdrücklich das 18. Lebensjahr (§ 3 Abs 1)**, dieselbe Grenze wie in § 21 Abs 2 ABGB. Das Modell rechnet aus Geburtstag und Stichtag
+  über `Grundlagen.Lebensalter`: am 18. Geburtstag ist das Lebensjahr vollendet (`stmk_ausuebungVerboten_grenze`).
 * **Die Genehmigungsfiktion nach drei Monaten gilt nach dem Wortlaut nur für Verfahren nach § 9 (§ 11a Abs 1)**, also für die
   Bestellung einer verantwortlichen Vertreterin oder eines verantwortlichen Vertreters (nach § 9 Abs 1 Satz 2 bedarf die Bestellung ‚der Bewilligung der Behörde‘, Fassung
-  vom 15. Dezember 2026), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
+  vom 20. Dezember 2026), nicht für die Bordellbewilligung nach § 4. Ob die Bordellbewilligung ohne Fiktion auskommt, ist im
   Gesetz nicht geregelt; das Modell sagt dazu nichts. Die Fiktion setzt den Antrag ohne Mängel (Abs 4: die Frist beginnt erst
   mit dem Einlangen eines mängelfreien Antrags), die gesicherte Zustellung (Abs 2) und die Fristverlängerung (Abs 3) in die Rechnung
-  (`fiktion_grenze`, `fiktion_ohne_zustellung`).
+  (`stmk_fiktion_grenze`, `fiktion_ohne_zustellung`).
 * **Die Abstandsregel des § 7 Z 1 ist kein Zahlenwert:** „in der Nähe“ und „direkter Blickkontakt“ sind zwei unbestimmte
   Merkmale. Der Standort ist nur beanstandet, wenn eine genannte Einrichtung in der Nähe liegt **und** direkter Blickkontakt besteht;
   das Modell führt zwei Wertungen und entscheidet beide nicht (`standort_frei`, `standort_blickkontakt_nein`).
 * **Drei Tage für die Meldung neuer Personen, Erlöschen nach einem Jahr und sechs Monaten:** Die Fristen
   des § 8 und § 10 Abs 2 Z 3 rechnet das Modell mit Datum über `Grundlagen.Fristende` (Monate mit `Datum.plusMonate`) und gibt
-  eine `Wertung`; ob ein Fristende auf einem freien Tag verschoben wird, ist offen (`meldung_drei_tage_grenze`, `erloeschen_grenze`).
+  eine `Wertung`; ob ein Fristende auf einem freien Tag verschoben wird, ist offen (`meldung_drei_tage_grenze`, `stmk_erloeschen_grenze`).
+  Die gemeinsame Rechnung für Steiermark und Kärnten steht in `LandesProstitution.Gemeinsam.erloschen`.
   Die Unterbrechung „für mehr als sechs Monate“ zählt vom ersten Tag der Unterbrechung; der Tag, ab dem es „mehr als sechs Monate“
   sind, ist eine Zählweise-Annahme (Lesart).
 
@@ -82,32 +85,31 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 7 Z 1, 8, 10 Abs 2 Z 3 lit a, 11a, 15 Stmk ProstG, LVwG Steiermark 30.33-547/2024 | `ausuebungVerboten_grenze`, `meldung_drei_tage_grenze`, `erloeschen_grenze`, `fiktion_grenze`, `strafe_ziffer_grenze`, `wiederholung_nie_niedriger`
+-- Modultabelle: §§ 3, 7 Z 1, 8, 10 Abs 2 Z 3 lit a, 11a, 15 Stmk ProstG, LVwG Steiermark 30.33-547/2024 | `stmk_ausuebungVerboten_grenze`, `meldung_drei_tage_grenze`, `stmk_erloeschen_grenze`, `stmk_fiktion_grenze`, `mindest_unter_hoechst`, `stmk_wiederholung_nie_niedriger`
 
 namespace AustrianLawLean.StmkProstG
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.LandesProstitution.Gemeinsam
 
-/-- § 3 Abs 1 Stmk ProstG: das 18. Lebensjahr noch nicht vollendet (vollendete Lebensjahre als Eingabe). -/
-def unter18 (vollendeteJahre : Nat) : Bool := decide (vollendeteJahre < 18)
+/-- § 3 Abs 1 Stmk ProstG: Ausübung und Anbahnung verboten, wer das 18. Lebensjahr noch nicht vollendet hat (aus Geburtstag und Stichtag über
+`Grundlagen.Lebensalter` gerechnet) oder gegen wessen Prostitutionsausübung pflegschaftsbehördliche Bedenken bestehen (Tatsache ohne
+Voreinstellung). `none`: Stichtag vor der Geburt oder kein Kalendertag. -/
+def ausuebungVerboten (geburt stichtag : Datum) (pflegschaftsBedenken : Bool) : Option Bool :=
+  (unter18 geburt stichtag).map (fun u => u || pflegschaftsBedenken)
 
-/-- § 3 Abs 1 Stmk ProstG: Ausübung und Anbahnung verboten bei unter 18 oder pflegschaftsbehördlichen
-Bedenken (Tatsache ohne Voreinstellung). -/
-def ausuebungVerboten (vollendeteJahre : Nat) (pflegschaftsBedenken : Bool) : Bool :=
-  unter18 vollendeteJahre || pflegschaftsBedenken
-
-/-- Grenze am 18. Geburtstag: bei 17 Lebensjahren verboten, bei 18 nicht (ohne pflegschaftsbehördliche
-Bedenken). -/
-theorem ausuebungVerboten_grenze :
-    ausuebungVerboten 17 false = true ∧ ausuebungVerboten 18 false = false := by decide
+/-- Grenze am 18. Geburtstag (1. 3. 2009): am Vortag verboten, am Geburtstag nicht (ohne pflegschaftsbehördliche Bedenken). -/
+theorem stmk_ausuebungVerboten_grenze :
+    ausuebungVerboten ⟨2009, 3, 1⟩ ⟨2027, 2, 28⟩ false = some true ∧
+    ausuebungVerboten ⟨2009, 3, 1⟩ ⟨2027, 3, 1⟩ false = some false := by decide +kernel
 
 /-- Nicht-Leerheit: pflegschaftsbehördliche Bedenken wirken auch bei Volljährigen. -/
-example : ausuebungVerboten 40 true = true := by decide
+example : ausuebungVerboten ⟨1980, 5, 5⟩ ⟨2027, 3, 1⟩ true = some true := by decide +kernel
 
 /-- § 7 Z 1 Stmk ProstG: „in der Nähe des beabsichtigten Standortes keine der nachfolgend angeführten Einrichtungen mit direktem
-Blickkontakt gelegen ist“. Zwei unbestimmte Merkmale, je eine Wertung (`naehe`: eine genannte Einrichtung liegt in der Nähe;
-`blickkontakt`: direkter Blickkontakt zu ihr). Der Standort ist frei, wenn nicht beides zutrifft. Steht eines der Merkmale fest
+Blickkontakt gelegen ist“. Zwei unbestimmte Merkmale, je eine Wertung (Nähe: eine genannte Einrichtung liegt in der Nähe;
+Blickkontakt: direkter Blickkontakt zu ihr). Der Standort ist frei, wenn nicht beides zutrifft. Steht eines der Merkmale fest
 nicht vor, ist der Standort frei, auch wenn das andere offen ist (feststehend schlägt offen). -/
 def standortFrei (naehe blickkontakt : Wertung) : Wertung :=
   Wertung.nicht (Wertung.und naehe blickkontakt)
@@ -134,61 +136,58 @@ theorem meldung_drei_tage_grenze :
     meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 6⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 8⟩ = .offen ∧
     meldungRechtzeitig ⟨2027, 3, 3⟩ ⟨2027, 3, 9⟩ = .nein := by decide +kernel
 
-/-- § 8 Abs 1 Satz 1 Stmk ProstG: die Bordellbewilligung erlischt, wenn der Betrieb nicht innerhalb eines Jahres nach Rechtskraft
-aufgenommen (Tag der Aufnahme `aufnahme`, `none`: bisher nicht) oder für mehr als sechs Monate unterbrochen wurde (`unterbrochenSeit`:
-erster Tag der laufenden Unterbrechung, `none`: keine). `heute` ist der Tag der Beurteilung.
-* Aufnahme: das Jahr ist `Datum.plusMonate` um 12 Monate; die Aufnahme ist eine Handlung (Fristende mit offener Verschiebung).
-* Unterbrechung: „mehr als sechs Monate“, gerechnet vom ersten Tag der Unterbrechung; erloschen, sobald `heute` nach dem Tag liegt, der
-  sechs Monate später ist (Lesart der Zählweise; ob das Ende auf einen freien Tag rückt, ist offen). -/
-def erloschen (rechtskraft : Datum) (aufnahme unterbrochenSeit : Option Datum) (heute : Datum) : Wertung :=
-  let ende := Datum.plusMonate rechtskraft 12
-  let aufnahmeVersaeumt : Wertung :=
-    Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende (aufnahme.getD heute))
-  let unterbrochenZuLang : Wertung :=
-    match unterbrochenSeit with
-    | none => .nein
-    | some u => Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate u 6) heute)
-  Wertung.oder aufnahmeVersaeumt unterbrochenZuLang
+/-- § 8 Abs 1 Satz 1 Stmk ProstG: die Bordellbewilligung erlischt, wenn der Betrieb des Bordells nicht innerhalb eines Jahres nach Rechtskraft
+der Bewilligung aufgenommen oder für mehr als sechs Monate unterbrochen worden ist; gerechnet über `LandesProstitution.Gemeinsam.erloschen`
+(dieselbe Regel wie § 9 Satz 1 K-PRG).
 
-/-- Grenzen: Rechtskraft am 4. 1. 2027 (Montag), das Jahr endet am Dienstag, 4. 1. 2028. Wer am 4. 1. 2028 noch nicht aufgenommen hat, ist nicht
-erloschen, am 5. 1. 2028 ja. Die Aufnahme am letzten Tag wahrt die Frist. Eine Unterbrechung ab 4. 1. 2027 dauert bis 4. 7. 2027 (Sonntag) genau
-sechs Monate: am 4. 7. nicht, am Montag, 5. 7. `offen` (das Ende, Sonntag 4. 7., rückt eventuell auf den 5. 7.), am 6. 7. „mehr als sechs Monate“. -/
-theorem erloeschen_grenze :
-    erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = .ja ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2028, 1, 4⟩) none ⟨2028, 6, 1⟩ = .nein ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = .nein ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = .offen ∧
-    erloschen ⟨2027, 1, 4⟩ (some ⟨2027, 1, 5⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 6⟩ = .ja := by decide +kernel
+Grenzen: Rechtskraft am 4. 1. 2027 (Montag), das Jahr endet am Dienstag, 4. 1. 2028. Wer am 4. 1. 2028 noch nicht aufgenommen hat, ist nicht
+erloschen, am 5. 1. 2028 ja. Die Aufnahme am letzten Tag wahrt die Frist. Rechtskraft am 1. 12. 2026, Aufnahme am 15. 12. 2026: eine Unterbrechung ab
+4. 1. 2027 dauert bis 4. 7. 2027 (Sonntag) genau sechs Monate: am 4. 7. nicht erloschen, am Montag, 5. 7. `offen` (das Ende, Sonntag 4. 7., rückt eventuell
+auf den 5. 7.), am 6. 7. „mehr als sechs Monate“. Eine Aufnahme vor der Rechtskraft und eine Unterbrechung vor der Aufnahme sind keine möglichen Eingaben (`none`). -/
+theorem stmk_erloeschen_grenze :
+    erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 4⟩ = some .nein ∧ erloschen ⟨2027, 1, 4⟩ none none ⟨2028, 1, 5⟩ = some .ja ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2028, 1, 4⟩) none ⟨2028, 6, 1⟩ = some .nein ∧
+    erloschen ⟨2026, 12, 1⟩ (some ⟨2026, 12, 15⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 4⟩ = some .nein ∧
+    erloschen ⟨2026, 12, 1⟩ (some ⟨2026, 12, 15⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 5⟩ = some .offen ∧
+    erloschen ⟨2026, 12, 1⟩ (some ⟨2026, 12, 15⟩) (some ⟨2027, 1, 4⟩) ⟨2027, 7, 6⟩ = some .ja ∧
+    erloschen ⟨2027, 1, 4⟩ (some ⟨2026, 12, 15⟩) none ⟨2027, 3, 1⟩ = none ∧
+    erloschen ⟨2027, 1, 4⟩ none (some ⟨2027, 2, 1⟩) ⟨2027, 7, 6⟩ = none ∧
+    erloschen ⟨2026, 12, 1⟩ (some ⟨2026, 12, 15⟩) (some ⟨2026, 12, 10⟩) ⟨2027, 1, 10⟩ = none := by decide +kernel
 
 /-- § 11a Abs 1 Stmk ProstG mit Abs 2 bis 4: Die Genehmigung eines Antrags in Verfahren nach § 9 gilt als erteilt, wenn der Bescheid nicht
 innerhalb der Entscheidungsfrist von drei Monaten ergeht.
 * Beginn: das Einlangen eines **mängelfreien** Antrags (Abs 4 Satz 2).
-* Abs 3: die einmalige Verlängerung (`verlaengerungMonate`, 0 ohne wirksame Verlängerung; die Mitteilung vor Ablauf der Frist ist eine
+* Abs 3: die einmalige Verlängerung (in Monaten, null ohne wirksame Verlängerung; die Mitteilung vor Ablauf der Frist ist eine
   Voraussetzung, die das Modell als erfüllt annimmt, wo es eine Verlängerung eingibt).
-* Abs 2: die gesicherte Zustellung (`zustellungGesichert`, Wertung).
+* Abs 2: die gesicherte Zustellung (Wertung).
 Die Fiktion tritt ein, wenn die Zustellung gesichert ist (Abs 2) und der Bescheid nicht innerhalb der Frist erging (ein später Bescheid
-oder keiner bis `heute`). Die Fiktion ist auf Verfahren nach § 9 beschränkt. -/
+oder keiner bis zum heutigen Tag). Die Fiktion ist auf Verfahren nach § 9 beschränkt. `none`: eine Zeitfolge, die es nicht geben kann (ein Bescheid vor dem
+Einlangen oder nach dem heutigen Tag, das Einlangen nach dem heutigen Tag). -/
 def fiktionVertreter (einlangenMaengelfrei : Datum) (verlaengerungMonate : Nat) (bescheidAm : Option Datum) (heute : Datum)
-    (zustellungGesichert : Wertung) : Wertung :=
-  let ende := Datum.plusMonate einlangenMaengelfrei (3 + verlaengerungMonate)
-  let beurteilt := bescheidAm.getD heute
-  Wertung.und zustellungGesichert
-    (Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende beurteilt))
+    (zustellungGesichert : Wertung) : Option Wertung :=
+  if zeitfolgeMitErledigung einlangenMaengelfrei heute bescheidAm then
+    let ende := Datum.plusMonate einlangenMaengelfrei (3 + verlaengerungMonate)
+    let beurteilt := bescheidAm.getD heute
+    some (Wertung.und zustellungGesichert
+      (Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung ende beurteilt)))
+  else none
 
 /-- Grenze: mängelfreier Antrag am Montag, 8. 3. 2027; die Frist endet Dienstag, 8. 6. Am 8. 6. ist die Fiktion `nein`, am 9. 6. `ja`; ein
 Bescheid am 8. 6. schließt sie aus; eine einmalige Verlängerung um einen Monat verschiebt das Ende auf den 8. 7. Fällt das Ende auf einen
-Sonntag (Antrag am 13. 3. 2027, Ende Sonntag 13. 6.), ist die Fiktion am Montag, 14. 6. `offen`. -/
-theorem fiktion_grenze :
-    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 8⟩ .ja = .nein ∧
-    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = .ja ∧
-    fiktionVertreter ⟨2027, 3, 8⟩ 0 (some ⟨2027, 6, 8⟩) ⟨2027, 6, 30⟩ .ja = .nein ∧
-    fiktionVertreter ⟨2027, 3, 8⟩ 1 none ⟨2027, 6, 9⟩ .ja = .nein ∧
-    fiktionVertreter ⟨2027, 3, 13⟩ 0 none ⟨2027, 6, 14⟩ .ja = .offen := by decide +kernel
+Sonntag (Antrag am 13. 3. 2027, Ende Sonntag 13. 6.), ist die Fiktion am Montag, 14. 6. `offen`. Ein Bescheid vor dem Einlangen ist keine mögliche
+Eingabe (`none`). -/
+theorem stmk_fiktion_grenze :
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 8⟩ .ja = some .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .ja = some .ja ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 (some ⟨2027, 6, 8⟩) ⟨2027, 6, 30⟩ .ja = some .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 1 none ⟨2027, 6, 9⟩ .ja = some .nein ∧
+    fiktionVertreter ⟨2027, 3, 13⟩ 0 none ⟨2027, 6, 14⟩ .ja = some .offen ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 (some ⟨2027, 3, 1⟩) ⟨2027, 6, 30⟩ .ja = none := by decide +kernel
 
 /-- Ohne gesicherte Zustellung (Abs 2) tritt die Fiktion nicht ein: `nein`, bei offener Zustellung `offen`. -/
 theorem fiktion_ohne_zustellung :
-    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .nein = .nein ∧
-    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .offen = .offen := by decide +kernel
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .nein = some .nein ∧
+    fiktionVertreter ⟨2027, 3, 8⟩ 0 none ⟨2027, 6, 9⟩ .offen = some .offen := by decide +kernel
 
 /-- Strafrahmen § 15 Abs 1 und 2 Stmk ProstG. Ziffern 1 bis 8: Geldstrafe 500 bis 10.000 Euro, im Wiederholungsfall
 1.000 bis 20.000 Euro. Ziffern 9 bis 12: bis 3.000 Euro, im Wiederholungsfall bis 6.000 Euro. Andere Ziffern:
@@ -203,12 +202,6 @@ Ziffern 9 bis 12 ist keine Untergrenze genannt (`none`). -/
 def mindeststrafe (ziffer : Nat) (wiederholt : Bool) : Option Nat :=
   if 1 ≤ ziffer ∧ ziffer ≤ 8 then some (if wiederholt then 1000 else 500) else none
 
-/-- Untergrenze und Höchststrafe der Ziffer 4, ohne und mit Wiederholung (entfaltet die Definitionen; der Vergleich aller Ziffern
-steht in `mindest_unter_hoechst`). -/
-theorem mindest_hoechst_ziffer_4 :
-    mindeststrafe 4 false = some 500 ∧ mindeststrafe 4 true = some 1000 ∧
-    hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide
-
 /-- Wo § 15 Abs 2 eine Untergrenze nennt, liegt sie unter der Höchststrafe, für jede Ziffer und mit oder ohne Wiederholung. -/
 theorem mindest_unter_hoechst (z : Nat) (w : Bool) (a b : Nat)
     (ha : mindeststrafe z w = some a) (hb : hoechststrafe z w = some b) : a < b := by
@@ -222,13 +215,15 @@ theorem mindest_unter_hoechst (z : Nat) (w : Bool) (a b : Nat)
 /-- Nicht-Leerheit: Ziffer 4 (Bordell ohne Bewilligung) trägt bis 10.000 Euro, im Wiederholungsfall bis 20.000. -/
 example : hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide
 
-/-- Ziffer 9 (Anzeige des Betriebs nicht erstattet) trägt nur bis 3.000 Euro, Ziffer 13 ist nicht geregelt. -/
+/-- Die Ziffern 1 bis 8 und 9 bis 12 (ausgewiesen: gibt die Definitionen wieder). Ziffer 9 (Anzeige des Betriebs nicht erstattet) trägt nur bis 3.000 Euro,
+Ziffer 13 ist nicht geregelt. -/
 theorem strafe_ziffer_grenze :
+    mindeststrafe 4 false = some 500 ∧ mindeststrafe 4 true = some 1000 ∧
     hoechststrafe 8 false = some 10000 ∧ hoechststrafe 9 false = some 3000 ∧
-    hoechststrafe 12 true = some 6000 ∧ hoechststrafe 13 false = none := by decide
+    hoechststrafe 12 true = some 6000 ∧ hoechststrafe 13 false = none ∧ hoechststrafe 0 false = none := by decide
 
 /-- Die Wiederholung senkt die Höchststrafe nie, für alle Ziffern 0 bis 12 (außerhalb: nicht geregelt). -/
-theorem wiederholung_nie_niedriger :
+theorem stmk_wiederholung_nie_niedriger :
     (List.range 13).all (fun z =>
       match hoechststrafe z false, hoechststrafe z true with
       | some a, some b => decide (a ≤ b)

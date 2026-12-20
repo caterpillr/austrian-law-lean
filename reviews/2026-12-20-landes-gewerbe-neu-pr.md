@@ -204,3 +204,36 @@ Gebaut mit `--wfail` (alle Prostitutions- und Tanzschulmodule samt Fragen), `too
 * **Befunde in `site/befunde.md`:** Kärnten „Eigenberechtigung (Lesart Volljährigkeit)“ statt „Mindestalter 18 in allen vier Ländern“;
   Steiermark „nennt weder Vorsatz noch Rechtskraft (offen)“ statt „verlangt keinen Vorsatz“.
 
+## Review und Fix (PR #1215, 20. 12. 2026)
+
+Review: `reviews/2026-12-20-landesrecht-prostitution-tanzschulen-review.md` (0× Klasse 1, 1× Klasse 2, 11× Klasse 3, 7× Klasse 4). Alle Befunde sind am Code behoben; die Normtexte der sieben Gesetze
+(Wr WPG, Stmk ProstG, K-PRG, NÖ ProstG, Wr TanzG, Oö TanzG, Stmk TanzG) wurden dafür aus dem RIS geholt (`tools/zitate.py`) und gegen Zitate, Beträge, Fristen und Abstände gelesen: keine inhaltlichen Fehler, nur die unten genannten Ergänzungen.
+
+**Klasse 2**
+* 2.1 WPG § 17: Abs 2 lit a, Abs 3, Abs 5 lit a und Abs 6 lit a mit den Beträgen im Kopf wörtlich zitiert (Abs 6 lit a umfasst auch die Anzeige nach lit g); § 9 Abs 4 zitiert.
+
+**Klasse 3**
+* 3.1 Lesarten als Eingabe: Kärnten 300 m und NÖ 250 m über `Gemeinsam.abstandAusreichend` (Grenze genau bei 300/250 m folgt der Lesart, Voreinstellung `offen`); Kärnten „eigenberechtigt“ mit Lesart ‚Volljährigkeit‘ und beschränkter Handlungsfähigkeit als Eingaben; „bis zur Vollendung des 24. Lebensjahres“ rechnet aus Geburtstag und Stichtag über `Grundlagen.Lebensalter`, am 24. Geburtstag `offen`, die Reichweite der Grenze auf Enkel und Kinder als Eingabe; alle Altersgrenzen der Prostitutionsgesetze rechnen über `Grundlagen.Lebensalter` (`Gemeinsam.unter18`).
+* 3.2 Altbestand als Feld: NÖ § 10 Abs 3 (`Ort.altlokal`, Umkreis und Z 3 entfallen, `altlokal_grenze`; § 10 neu zitiert, `stand/NOe-ProstG-20000520.json` ergänzt), Kärnten Art II Abs 2 Novelle 105/2012 (`Standort.altbewilligung`, `hoechstzahlAnhebung`, `ktn_altbewilligung_grenze`; § 17 K-PRG zitiert, `stand/K-PRG-10000126.json` ergänzt).
+* 3.3 Tanzschul-Fristen über `Grundlagen.Fristende` (Wien ein Monat, Steiermark vier Monate: `Tanzschulen.Gemeinsam.untersagtBinnenMonaten`, `fristAbgelaufen`).
+* 3.4 „wenn nicht untersagt“ nur hinreichend: Wien (`befugnisNachAbs1`), Steiermark und Oö.: Untersagung ergibt `offen`, nie `nein` (`untersagung_in_frist_nie_ja`, `jede_untersagung_offen`, `untersagung_nie_nein`).
+* 3.5 Doppelter Code in gemeinsame Module: `LandesProstitution/Gemeinsam` (Zeitfolge, Alter, Abstand, Erlöschen), `Tanzschulen/Gemeinsam` (Strafe, Untersagungsfrist, Fortführung, `berechtigtW`).
+* 3.6 `Strafe.freiheit monate tage` mit 28 oder mehr Tagen: `strafeUebersteigt` gibt `none`.
+* 3.7 Unmögliche Zeitfolgen geben `none` (`zeitfolge`, `zeitfolgeMitErledigung`) in allen Fristfunktionen und in `erloschen`.
+* 3.8 Brückensätze in `LandesProstitution` gestrichen, `altersgrenze_gleich` jetzt Allsatz über Geburtstag und Stichtag; Entfaltungssätze und `rfl` über wirkungslose Parameter gestrichen (`untersagt_nie_berechtigt`, `abs1_hoeher_als_abs2`, `strafe_betraege`, `voraussetzungen_entscheiden` u. a.); Strafbeträge nur dort, wo ein ausgewiesener Tabellensatz bleibt (`wr_hoechststrafe_tabelle`, `ktn_strafe_tabelle`, `strafe_verdoppelt`); Wien TanzG § 29 nur zitiert, die Cent-Konstante entfällt.
+* 3.9 Wien `Ort.strassenZulaessig`: ein Verbot nach Abs 2 ergibt `nein`, sonst folgt `ja` nur, wenn Aggressivität (Abs 4) und Beschränkung nach § 4 ausgeschlossen sind; „sofern“ ist nicht „genau dann“.
+* 3.10 Negative Prosa ohne Textgrundlage entfernt („Kärnten kennt diesen Grund nicht“ jetzt „§ 3 Abs 1 lit a und b nennen ihn nicht“, nach dem Text geprüft; „NÖ kennt kein Bewilligungserfordernis“ jetzt „nach § 4 genügt die Anzeige“).
+* 3.11 `frage_stmk_vier_monate`: Antwort „Offen“ für fahrlässig oder nicht rechtskräftig, „Ja“ bei Vorsatz und Rechtskraft (Lesarten `verlangtVorsatz`, `verlangtRechtskraft`); weitere Fragen mit Daten statt vollendeter Jahre.
+
+**Klasse 4**
+* 4.1 Fassung in allen Köpfen einheitlich 20. 12. 2026.
+* 4.2 Keine Code-Schrift um Parameternamen in Köpfen und Docstrings.
+* 4.3 Satznamen in den Modultabellen projektweit eindeutig (Präfixe `wr_`, `stmk_`, `ktn_`, `ooe_`, `tanz_`; vorher grep), Tanz-Tabellen führen Sätze statt Definitionen; `site/module.md` und `AustrianLawLean.lean` neu erzeugt (`tools/module_erzeugen.py`, `--pruefen` OK).
+* 4.4 Rechtssatz zu VwGH Ra 2024/03/0002 sprachlich berichtigt, Wortlaut im RIS (Rechtssatz L08) gelesen.
+* 4.5 Wien TanzG § 31 nur in einer Liste („gelesen“).
+* 4.6 „Altersgrenze 18 ausdrücklich in drei Ländern“ berichtigt: ausdrücklich nur Steiermark und NÖ; Wien „minderjährig“, Kärnten „eigenberechtigt“ (`site/befunde.md`, `LandesProstitution.lean`, `Fragen/LandesProstitution.lean`).
+* 4.7 Stmk ProstG Kopf: Dokumentnummern in der Reihenfolge der Paragraphen.
+
+**Prüfläufe (alle ohne Gate und ohne Vollbau, einzeln gebaut):** `lake build` der zwölf Module, `tools/zitate.py` OK, `tools/hinweise.py` 0 Fehler/0 Hinweise (2 Rechtssatz-Zitate nicht prüfbar, kein Text im Zwischenspeicher), `tools/stellen.py --streng` (keine Stellen-Tags), `verify/check_sources.sh` OK, `verify/kernlogik.py` (Bestand unverändert, 0 harte Verstöße), `tools/module_erzeugen.py --pruefen` OK.
+
+**Mutation** (`tools/mutiere.py`, `-j 2`, Endstände): `Tanzschulen/Gemeinsam` 39/41 gültige getötet, `WrProstG` 56/57, `StmkProstG` 47/49, `KtnProstG` 47/48, `NOeProstG` 28/29, `WrTanzG` 24/24, `StmkTanzG` 17/18, `OoeTanzG` 12/13, `LandesProstitution/Gemeinsam` (mit den Sätzen der vier Länder) 25/26 beim zweiten Lauf der Definitionen `zeitfolge`, `erloschen`. Alle überlebenden Mutanten vertauschen die Argumente der kommutativen Kleene-Verknüpfungen `und`/`oder` (äquivalent), oder ändern `argKalender .offen` (ohne Wirkung auf die rückwärts gerechnete Frist), oder `8 ≤ ziffer` hinter der schon geprüften Ziffer 8 (äquivalent). Gekillt wurden mit neuen Sätzen: die Grenzen der Beschränkung (`ausnahme_nur_fuer_genanntes_verbot`), die Untersagung im Verschiebungsfenster (`aenderung_grenze`), die Ziffer 0 (`strafe_ziffer_grenze`), die Einzelverbote in NÖ (`noe_verbote_einzeln`), die Beträge Kärntens (`ktn_strafe_tabelle`), die Unterbrechung vor der Aufnahme (`stmk_erloeschen_grenze`). Allsätze ohne brechenden Mutanten (`wr_wiederholung_nie_niedriger`, `stmk_erloeschen_grenze` im eigenen Modul, `ohne_bewilligung_hoeher_als_sonstige`) sind Aussagen über alle Eingaben und kein Zahlenbeispiel.
