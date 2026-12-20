@@ -47,7 +47,7 @@ ErläutRV 1534 BlgNR XXVII. GP zum AbgÄG 2022 betreffen Teilstrich 1 und 2 von 
 
 ## Mutationstest
 
-`tools/mutiere.py` (20. Dezember 2026, dieses Modul): 178 Mutanten, 168 gültig, 166 getötet, 2 überlebt, 10 ungültig (Fehler in einer Definition). Die zwei Überlebenden in `erheblich` sind gleichwertig: `≤` statt `<` beim Unterschied ändert nichts, weil bei Gleichheit der Unterschied 0 ist, und `10001` statt `10000` ändert im Wertebereich (Basispunkte bis 10 000) kein Ergebnis. Sätze ohne brechenden Mutanten: `schranken`, `lt_falsch`, `vierzig_wie_vermietung`, `foldl_mem` (Hilfs- und Gleichheitssätze). Definitionen ohne Killer: keine. Nicht mutiert: `beispielV`, `beispielZ`.
+`tools/mutiere.py` (20. Dezember 2026, dieses Modul): 178 Mutanten, 168 gültig, 166 getötet, 2 überlebt, 10 ungültig (Fehler in einer Definition). Die zwei Überlebenden in `erheblich` sind gleichwertig: `≤` statt `<` beim Unterschied ändert nichts, weil bei Gleichheit der Unterschied 0 ist; der zweite betraf die frühere Konstante für 50 %, die beim Integrationsreview durch den Vergleich mit dem Doppelten der Abweichung ersetzt wurde (die Beispiele zu `erheblich` decken die Grenze bei genau 50 % von beiden Seiten ab). Sätze ohne brechenden Mutanten: `schranken`, `lt_falsch`, `vierzig_wie_vermietung`, `foldl_mem` (Hilfs- und Gleichheitssätze). Definitionen ohne Killer: keine. Nicht mutiert: `beispielV`, `beispielZ`.
 
 ## Nicht modelliert
 
@@ -475,17 +475,14 @@ inductive AbweichungBezug where
   | vomTatsaechlichenAnteil
   deriving DecidableEq, Repr
 
-/-- Die erhebliche Abweichung in Basispunkten der Abweichung: 50 % (§ 3 Abs 2 Satz 2). -/
-def erheblichBp : Nat := 5000
-
-/-- Weicht der tatsächliche Anteil „um zumindest 50 %“ vom pauschalen ab? Die Abweichung ist der Betrag der Differenz; die Bezugsgröße bestimmt die Lesart.
+/-- Weicht der tatsächliche Anteil „um zumindest 50 %“ vom pauschalen ab? Die Abweichung ist der Betrag der Differenz; die Bezugsgröße bestimmt die Lesart. Zumindest 50 % heißt: das Doppelte der Abweichung ist mindestens die Bezugsgröße.
     @key 20009521/p3/abs2/satz2 -/
 def erheblich (l : AbweichungBezug) (pauschalBp tatsaechlichBp : Nat) : Bool :=
   let diff := if pauschalBp ≤ tatsaechlichBp then tatsaechlichBp - pauschalBp else pauschalBp - tatsaechlichBp
   let bezug := match l with
     | .vomPauschalanteil => pauschalBp
     | .vomTatsaechlichenAnteil => tatsaechlichBp
-  decide (erheblichBp * bezug ≤ 10000 * diff)
+  decide (bezug ≤ 2 * diff)
 
 /-- Ergebnis der Ermittlung des Anteils des Grund und Bodens. -/
 inductive Ergebnis where
