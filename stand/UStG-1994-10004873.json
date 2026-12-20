@@ -36,6 +36,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
@@ -55,6 +56,7 @@
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
@@ -73,6 +75,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
       ]

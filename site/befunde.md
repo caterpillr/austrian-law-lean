@@ -123,6 +123,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. (`steuerfrage_imZweifel1`)
 - **Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?** Im Beispiel bleibt es bei zehn Prozent. (`steuerfrage_vorrang1`)
 - **Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?** Die Zeitregel begrenzt auf 15. September. (`steuerfrage_steuertag1`)
+- **Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. (`praxis_Anzahlungsabgleich`)
+- **Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?** Nein, die Abfolge ist offen. (`praxis_Anzahlungsabgleich_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.
