@@ -348,6 +348,7 @@ import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.AlVG.NotstandshilfeEinkommen
 import AustrianLawLean.AlVG.Pensionsleistungen
 import AustrianLawLean.AlVG.Pflegekarenzversicherung
+import AustrianLawLean.AlVG.PflegekarenzversicherungAllaussagen
 import AustrianLawLean.AlVG.Rahmenfristerstreckung
 import AustrianLawLean.AlVG.Rueckforderung
 import AustrianLawLean.AlVG.Ruhen
@@ -1360,6 +1361,7 @@ import AustrianLawLean.Fragen.PensionskasseErtrag
 import AustrianLawLean.Fragen.Personenstand
 import AustrianLawLean.Fragen.Pflege
 import AustrianLawLean.Fragen.Pflegegeld
+import AustrianLawLean.Fragen.PflegekarenzVersicherung
 import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen

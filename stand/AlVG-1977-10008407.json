@@ -485,7 +485,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean",
+        "AustrianLawLean/AlVG/PflegekarenzversicherungAllaussagen.lean"
       ]
     },
     {
@@ -498,7 +499,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean",
+        "AustrianLawLean/AlVG/PflegekarenzversicherungAllaussagen.lean"
       ]
     },
     {
