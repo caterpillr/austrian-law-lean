@@ -1275,6 +1275,7 @@ import AustrianLawLean.Fragen.Kindergarten
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
+import AustrianLawLean.Fragen.KleingartenFristen
 import AustrianLawLean.Fragen.Kleingartengesetz
 import AustrianLawLean.Fragen.Koerperverletzung
 import AustrianLawLean.Fragen.Kohleabgabe
@@ -1743,6 +1744,7 @@ import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
 import AustrianLawLean.KlGG.Begriff
+import AustrianLawLean.KlGG.FristenAllaussagen
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KMG.Prospektpflicht
