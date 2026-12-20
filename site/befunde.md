@@ -112,6 +112,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 
 - **Welche Beträge gelten im Juni 2026 je kWh qualifizierten Bahnstroms?** 180 Millicent Satz und 640 Millicent Vergütungsbetrag. (`steuerfrage_bahn1`)
 - **Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?** Ein Cent bei einem Betrieb in einer Gemeinde. (`steuerfrage_steuerSelbstberechnung20261`)
+- **Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?** Genau dieser Grenztag bleibt offen. (`steuerfrage_zeitraum1`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

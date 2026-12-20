@@ -1,5 +1,6 @@
 import AustrianLawLean.ElAbgG.Jahresabrechnung
 import AustrianLawLean.BAO.Abgabentermine
+import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1191,5 +1192,14 @@ theorem steuerfrage_steuerSelbstberechnung20261 :
     **Antwort:** Bei 1.095,16 Euro bleiben es null Cent. -/
 theorem steuerfrage_steuerSelbstberechnung20262 :
     AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109516 = 0 := by decide +kernel
+/-- **Frage:** Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?
+    **Antwort:** Genau dieser Grenztag bleibt offen. -/
+theorem steuerfrage_zeitraum1 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨2028,2,29⟩ ⟨2029,2,28⟩ = .grenzfall := by decide +kernel
+
+/-- **Frage:** Kann ein Geschäftsjahr zehn Jahre umfassen?
+    **Antwort:** Das überschreitet die modellierte Höchstdauer auch vor dem Jahr 2000. -/
+theorem steuerfrage_zeitraum2 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨1990,1,1⟩ ⟨1999,12,31⟩ = .zuLang := by decide +kernel
 
 end AustrianLawLean.Fragen

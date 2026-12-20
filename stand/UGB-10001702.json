@@ -84,6 +84,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Verwaltungskostenbeitrag.lean",
         "AustrianLawLean/Faelle/Nebenberuflich.lean",
+        "AustrianLawLean/UGB/GeschaeftsjahrUndGroesse.lean",
         "AustrianLawLean/UGB/Rechnungslegung.lean"
       ]
     },
@@ -1864,6 +1865,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/UGB/GeschaeftsjahrUndGroesse.lean",
         "AustrianLawLean/UGB/Jahresabschluss.lean"
       ]
     },

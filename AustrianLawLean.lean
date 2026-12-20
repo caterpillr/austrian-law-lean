@@ -2464,6 +2464,7 @@ import AustrianLawLean.UGB.FirmenbuchVerlegungPublizitaet
 import AustrianLawLean.UGB.Frachtgeschaeft
 import AustrianLawLean.UGB.FrachtvertragSeetuechtigkeitLadeplatz
 import AustrianLawLean.UGB.Geschaeftsbriefe
+import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UGB.Gesetzeskopf
 import AustrianLawLean.UGB.Gewinnausschuettung
 import AustrianLawLean.UGB.GremiumUmsetzung
