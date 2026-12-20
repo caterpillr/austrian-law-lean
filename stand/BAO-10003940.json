@@ -355,10 +355,9 @@
         "AustrianLawLean/MinStG/Steuersaetze.lean",
         "AustrianLawLean/NEHG/Literpreis.lean",
         "AustrianLawLean/StabAbgG/Abgabe.lean",
-        "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent) Abs 4 zum Tageszinssatz in Zahlungsfolgen."
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent). Abs 4 zum Tageszinssatz in Zahlungsfolgen."
     },
     {
       "kurz": "BAO",
