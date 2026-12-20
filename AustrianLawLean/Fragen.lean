@@ -9,6 +9,7 @@ import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.EStG.KapitalUndKryptomeldung
+import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1281,5 +1282,14 @@ theorem steuerfrage_imZweifel1 :
     **Antwort:** Nein, die Eingabe bleibt ohne Ergebnis. -/
 theorem steuerfrage_imZweifel2 :
     AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 0 = none := by decide +kernel
+/-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
+    **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
+theorem steuerfrage_vorrang1 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = some .zehn := by decide +kernel
+
+/-- **Frage:** Was gilt für denselben Umsatz am 1. Juli 2026?
+    **Antwort:** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. -/
+theorem steuerfrage_vorrang2 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = some .viereinhalbNeun := by decide +kernel
 
 end AustrianLawLean.Fragen

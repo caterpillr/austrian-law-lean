@@ -2592,6 +2592,7 @@ import AustrianLawLean.UStG.LandForst
 import AustrianLawLean.UStG.Lieferung
 import AustrianLawLean.UStG.OrtSonstigeLeistung
 import AustrianLawLean.UStG.Rechnung
+import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.Reisebuero
 import AustrianLawLean.UStG.Schlussbestimmungen
 import AustrianLawLean.UStG.Sonderregelungen

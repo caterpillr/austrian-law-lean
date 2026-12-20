@@ -119,7 +119,7 @@ Abgefragt am 15. Dezember 2026, Justiz: Die für die Anlagen gebildeten Abfragen
 
 ## Mutationstest
 
-Letzter Lauf (`tools/mutiere.py`): 144 Mutanten, 138 gültig, 138 getötet, 0 überlebt, 6 ungültig. Keine Zeile offen; `Anlagen.satzEinfuhr` und `Anlagen.satzLieferung` sind mit allen drei Werten der Wertung zur Anlage 3 belegt (`Anlagen.satz_je_anlage_einfuhr`).
+Vor Änderung der Prüfung für Anlage 3 (`tools/mutiere.py`): 144 Mutanten, 138 gültig, 138 getötet, 0 überlebt, 6 ungültig. Keine Zeile offen; `Anlagen.satzEinfuhr` und `Anlagen.satzLieferung` sind mit allen drei Werten der Wertung zur Anlage 3 belegt (`Anlagen.satz_je_anlage_einfuhr`).
 
 ## Nicht modelliert
 
@@ -249,10 +249,11 @@ theorem anlage1_ohne_ziffer35 : Anlage.eins.hatZiffer 35 = false ∧ Anlage.eins
 /-- Der Satz für die Einfuhr einer Ware, die in Anlage `a` steht: 10 % für Anlage 1 (§ 10 Abs 2 Z 1 lit a), 13 % für alle Ziffern der Anlage 2
     (§ 10 Abs 3 Z 1 lit a für Z 1 bis 9, lit b für Z 10 bis 13), 4,9 % für Anlage 3 (§ 10 Abs 1a). Steht die Ware zugleich in Anlage 3, geht
     Abs 1a vor; ob das zutrifft (einschließlich der Ausschließlichkeitsprüfung des Abs 1a Satz 2), ist die Eingabe `auchAnlage3`.
+    Auch bei Anlage 3 muss die Ausschließlichkeit bestätigt sein. Bei .nein ist ein anderer Satz separat zu ermitteln.
     Ohne Angabe (`.offen`) bleibt das Ergebnis `none`. Der Beginn der Anwendung der Anlage 3 ist hier nicht modelliert. -/
 def satzEinfuhr (a : Anlage) (auchAnlage3 : Wertung) : Option Satz :=
   match a, auchAnlage3 with
-  | .drei, _ => some .viereinhalbNeun
+  | .drei, .nein | .drei, .offen => none
   | _, .ja => some .viereinhalbNeun
   | .eins, .nein => some .zehn
   | .zwei, .nein => some .dreizehn
@@ -266,7 +267,7 @@ def satzEinfuhr (a : Anlage) (auchAnlage3 : Wertung) : Option Satz :=
     über die Eingabe `auchAnlage3` berücksichtigt; ohne Angabe (`.offen`) ist das Ergebnis `none`. -/
 def satzLieferung (a : Anlage) (z : Nat) (z10Bedingung : Bool) (auchAnlage3 : Wertung) : Option Satz :=
   match a, auchAnlage3 with
-  | .drei, _ => some .viereinhalbNeun
+  | .drei, .nein | .drei, .offen => none
   | _, .ja => some .viereinhalbNeun
   | _, .offen => none
   | .eins, .nein => some .zehn
@@ -294,17 +295,17 @@ theorem positionen_je_anlage :
     Anlage.eins.positionen = anlage1 ∧ Anlage.zwei.positionen = anlage2 ∧ Anlage.drei.positionen = anlage3 :=
   ⟨rfl, rfl, rfl⟩
 
-/-- Ohne Überschneidung mit Anlage 3 gilt der Satz der Anlage; die Überschneidung (Abs 1a) geht vor; ohne Angabe bleibt es offen. -/
+/-- Anlage 3 braucht die Bestätigung nach § 10 Abs 1a Satz 2. Sonst liefert sie keinen eigenen Satz. Die Überschneidung (Abs 1a) geht vor; ohne Angabe bleibt es offen. -/
 theorem satz_je_anlage_einfuhr :
-    satzEinfuhr .eins .nein = some .zehn ∧ satzEinfuhr .zwei .nein = some .dreizehn ∧ satzEinfuhr .drei .nein = some .viereinhalbNeun ∧
+    satzEinfuhr .eins .nein = some .zehn ∧ satzEinfuhr .zwei .nein = some .dreizehn ∧ satzEinfuhr .drei .nein = none ∧
     satzEinfuhr .eins .ja = some .viereinhalbNeun ∧ satzEinfuhr .zwei .ja = some .viereinhalbNeun ∧
-    satzEinfuhr .eins .offen = none ∧ satzEinfuhr .zwei .offen = none ∧ satzEinfuhr .drei .offen = some .viereinhalbNeun := by
+    satzEinfuhr .eins .offen = none ∧ satzEinfuhr .zwei .offen = none ∧ satzEinfuhr .drei .offen = none := by
   decide
 
 theorem satz_lieferung_anlage_1_und_3 (z : Nat) (b : Bool) :
-    satzLieferung .eins z b .nein = some .zehn ∧ satzLieferung .drei z b .nein = some .viereinhalbNeun ∧
+    satzLieferung .eins z b .nein = some .zehn ∧ satzLieferung .drei z b .nein = none ∧
     satzLieferung .eins z b .ja = some .viereinhalbNeun ∧ satzLieferung .zwei z b .ja = some .viereinhalbNeun ∧
-    satzLieferung .eins z b .offen = none ∧ satzLieferung .zwei z b .offen = none := by
+    satzLieferung .drei z b .offen = none ∧ satzLieferung .eins z b .offen = none ∧ satzLieferung .zwei z b .offen = none := by
   simp [satzLieferung]
 
 end AustrianLawLean.UStG.Anlagen

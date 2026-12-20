@@ -20,6 +20,7 @@
         "AustrianLawLean/Faelle/Genussmittelkauf.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/TabMG/Handelsspanne.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Steuersatz.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ]
@@ -36,6 +37,7 @@
       "dateien": [
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
@@ -54,6 +56,7 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vermietung.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
@@ -69,6 +72,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
@@ -153,7 +157,8 @@
       "dateien": [
         "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
-        "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
+        "AustrianLawLean/Faelle/Energiegemeinschaften.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ],
       "notiz": "Abs 62 und 63: Nullsteuersatz für Photovoltaikmodule bis 2025"
     },
@@ -207,7 +212,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/OrtSonstigeLeistung.lean"
+        "AustrianLawLean/UStG/OrtSonstigeLeistung.lean",
+        "AustrianLawLean/UStG/RechnungUndTarif.lean"
       ]
     },
     {
@@ -499,6 +505,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/UStG/RechnungUndTarif.lean",
         "AustrianLawLean/UStG/Sonderregelungen.lean"
       ]
     },
