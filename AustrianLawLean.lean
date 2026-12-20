@@ -1415,6 +1415,7 @@ import AustrianLawLean.Fragen.Unternehmenssteuern
 import AustrianLawLean.Fragen.Urheberrecht
 import AustrianLawLean.Fragen.Urlaub
 import AustrianLawLean.Fragen.Urlaubskarenz
+import AustrianLawLean.Fragen.VeranlagungAllaussagen
 import AustrianLawLean.Fragen.Verband
 import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.Vergnuegungssteuer
@@ -2669,6 +2670,7 @@ import AustrianLawLean.UStG.Uebergang2001
 import AustrianLawLean.UStG.Uebergang2009
 import AustrianLawLean.UStG.Unternehmer
 import AustrianLawLean.UStG.Veranlagung
+import AustrianLawLean.UStG.VeranlagungAllaussagen
 import AustrianLawLean.UStG.Vermietung
 import AustrianLawLean.UStG.Vorsteuer
 import AustrianLawLean.UStG.VorsteuerPauschalen

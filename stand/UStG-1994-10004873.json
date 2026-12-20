@@ -375,7 +375,8 @@
       "dateien": [
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Rechnungsbetraege.lean",
-        "AustrianLawLean/UStG/Veranlagung.lean"
+        "AustrianLawLean/UStG/Veranlagung.lean",
+        "AustrianLawLean/UStG/VeranlagungAllaussagen.lean"
       ]
     },
     {
@@ -388,8 +389,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/Fragen/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UStG/Veranlagung.lean",
+        "AustrianLawLean/UStG/VeranlagungAllaussagen.lean",
         "AustrianLawLean/UStG/Vorsteuerwechsel.lean"
       ]
     },
