@@ -4,6 +4,7 @@ import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.KStG.KoerperschaftenUndGruppen
+import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1231,5 +1232,14 @@ theorem steuerfrage_viertel1 :
     **Antwort:** Null Euro für dieses Quartal. -/
 theorem steuerfrage_viertel2 :
     AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .nichtVoll = 0 := by decide +kernel
+/-- **Frage:** Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?
+    **Antwort:** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. -/
+theorem steuerfrage_grundProzent1 :
+    AustrianLawLean.Grundanteil.grundProzent 100000 40000 11 = 30 := by decide +kernel
+
+/-- **Frage:** Was ändert die zehnte statt der elften Einheit?
+    **Antwort:** Bei sonst gleichen Voraussetzungen steigt der Ansatz auf 40 Prozent. -/
+theorem steuerfrage_grundProzent2 :
+    AustrianLawLean.Grundanteil.grundProzent 100000 40000 10 = 40 := by decide +kernel
 
 end AustrianLawLean.Fragen

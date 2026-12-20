@@ -16,6 +16,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 77 zitiert"
@@ -30,6 +31,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 58 und 90a zitiert"
@@ -44,6 +46,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"

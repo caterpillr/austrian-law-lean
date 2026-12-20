@@ -794,6 +794,7 @@ import AustrianLawLean.EStG.Arbeitgeberleistungen
 import AustrianLawLean.EStG.Bausparpraemie
 import AustrianLawLean.EStG.Belastung
 import AustrianLawLean.EStG.Dienstverhaeltnis
+import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten
 import AustrianLawLean.EStG.Forschungspraemie
 import AustrianLawLean.EStG.Freibetragsbescheid

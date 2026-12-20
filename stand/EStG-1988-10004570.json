@@ -262,6 +262,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
         "AustrianLawLean/EStG/Krypto.lean",
@@ -361,6 +362,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Krypto.lean"
       ]
     },
@@ -770,6 +772,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Einkunftsarten.lean"
       ]
     },
@@ -2534,6 +2537,7 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/EStG/Werbungskosten.lean",
         "AustrianLawLean/EStG/WerbungskostenAllgemein.lean",
