@@ -346,6 +346,7 @@ import AustrianLawLean.AlVG.KrankenversicherungLeistungsbezug
 import AustrianLawLean.AlVG.Leistungshoehe
 import AustrianLawLean.AlVG.Notstandshilfe
 import AustrianLawLean.AlVG.NotstandshilfeEinkommen
+import AustrianLawLean.AlVG.NotstandshilfeEinkommenAllaussagen
 import AustrianLawLean.AlVG.Pensionsleistungen
 import AustrianLawLean.AlVG.Pflegekarenzversicherung
 import AustrianLawLean.AlVG.Rahmenfristerstreckung
@@ -1329,6 +1330,7 @@ import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
+import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
 import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen

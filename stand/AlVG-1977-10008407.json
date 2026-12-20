@@ -537,7 +537,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -550,7 +551,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -563,7 +565,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -589,7 +592,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
