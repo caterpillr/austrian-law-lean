@@ -106,21 +106,20 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Beginn und Erscheinen (`beginn_beispiele_239`, `erscheinen_beispiele_239`):** Die Verhandlung beginnt mit dem Aufruf in Anwesenheit; der Angeklagte erscheint ungefesselt; die Zuschaltung ist nur in den Fällen des § 174 Abs 1 möglich; eine Fesselung macht das Urteil nicht nichtig.
-* **Befragung (`befragung_beispiele_240`):** Die persönlichen Verhältnisse sind zu erfragen, andere erforderlichenfalls.
+* **Befragung (`befragung_beispiele_240`):** Die persönlichen Verhältnisse des Angeklagten sind zu erfragen, andere erforderlichenfalls.
 * **Beeidigung der Schöffen (`beeidigung_beispiele_240a`):** Je Kalenderjahr einmal, Eid oder bei fehlendem Bekenntnis oder Eidesverbot Handschlag; ohne Beeidigung im Jahr Nichtigkeit, sonst nicht.
 * **Zeugen (`aufruf_beispiele_241`):** Zeugen und Sachverständige werden aufgerufen, soweit sie nicht für später geladen sind; der Vorsitzende kann Sachverständige im Saal behalten.
-* **Anklagevortrag (`anklagevortrag_beispiele_244`):** Alle Anklagepunkte außer den entfallenen, mit Bezug auf jeden Angeklagten; Mängel des Vortrags begründen keine Nichtigkeit.
+* **Anklagevortrag (`anklagevortrag_beispiele_244`):** Alle Anklagepunkte außer den entfallenen, mit Bezug auf jeden Angeklagten; nach dem Vortrag vergewissert sich der Vorsitzende; Mängel des Vortrags begründen keine Nichtigkeit.
 
 **Annahmen:** Alle Wertungen sind Eingaben; die Voreinstellung ist ‚offen‘. Der Inhalt von § 174 Abs 1 (Fall der Zuschaltung) ist als Eingabe geführt und nicht gelesen.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 52 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 1 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` und `Wertung.und`; sie sind gleichwertig. Der Satz `befragung_beispiele_240` prüft nur `befragungUeber`, für das das Werkzeug keinen gültigen Mutanten bildet (Aufzählung über `Personaldatum`); die Beispiele decken beide Ausprägungen (nicht von Hand mutiert).
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 53 Mutanten, 53 gültig, 51 getötet, 2 überlebt, 0 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` und `Wertung.und`; sie sind gleichwertig. Der Satz `befragung_beispiele_240` hat keinen brechenden Mutanten des Werkzeugs; von Hand: ohne die Rolle des Befragten (`befragungUeber`) schlagen die Beispiele zu Zeugen und Sachverständigen fehl.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p240a/abs1/satz2: Wortlaut der Eidesformel und Ablauf des Aufstehens (Anrede des Vorsitzenden) ohne Voraussetzung, Zahl, Frist oder Ausnahme.
-* @nicht-modelliert p244/abs2: Die Vergewisserung des Vorsitzenden, dass der Angeklagte von Gegenstand und Umfang der Anklage ausreichend in Kenntnis gesetzt ist, ist eine Pflicht ohne Voraussetzung, Zahl, Frist oder Ausnahme; die Wertung ‚ausreichend‘ trifft der Vorsitzende im Einzelfall.
 
 Nicht gerechnet: der Inhalt des § 174 Abs 1 (Fälle der Zuschaltung), die Anklageausdehnung, die Beurkundung der Beeidigung über das Verhandlungsprotokoll hinaus und das Recht der Beweisaufnahme nach dem Vortrag.
 
@@ -230,21 +229,24 @@ inductive Personaldatum where
   | anderePersoenlicheVerhaeltnisse
   deriving DecidableEq, Repr
 
-/-- § 240: Der Vorsitzende befragt den Angeklagten um seinen Vor- und Familiennamen sowie alle früher geführten Namen, Tag und Ort seiner Geburt, seine Staatsangehörigkeit, die Vornamen seiner Eltern, seinen Beruf, seine Anschrift und erforderlichenfalls über andere persönliche Verhältnisse und ermahnt ihn zur Aufmerksamkeit auf die vorzutragende Anklage und auf den Gang der Verhandlung: Die Befragung über die ausdrücklich genannten Daten besteht (`besteht`); über andere persönliche Verhältnisse nur, wenn es erforderlich ist (hinreichende Bedingung, sonst `nichtGeregelt`).
+/-- § 240: Der Vorsitzende befragt den Angeklagten um seinen Vor- und Familiennamen sowie alle früher geführten Namen, Tag und Ort seiner Geburt, seine Staatsangehörigkeit, die Vornamen seiner Eltern, seinen Beruf, seine Anschrift und erforderlichenfalls über andere persönliche Verhältnisse und ermahnt ihn zur Aufmerksamkeit auf die vorzutragende Anklage und auf den Gang der Verhandlung: Die Befragung des Angeklagten über die ausdrücklich genannten Daten besteht (`besteht`); über andere persönliche Verhältnisse nur, wenn es erforderlich ist (hinreichende Bedingung, sonst `nichtGeregelt`); für andere Personen (Zeugen, Sachverständige) sagt der Satz nichts (`nichtGeregelt`).
     * @key p240/t1 -/
-def befragungUeber (d : Personaldatum) (erforderlich : Wertung) : Ausgang :=
-  match d with
-  | .anderePersoenlicheVerhaeltnisse => vonWertungHinreichend erforderlich
-  | _ => .besteht
+def befragungUeber (befragter : Rolle) (d : Personaldatum) (erforderlich : Wertung) : Ausgang :=
+  if befragter = .angeklagter then
+    match d with
+    | .anderePersoenlicheVerhaeltnisse => vonWertungHinreichend erforderlich
+    | _ => .besteht
+  else .nichtGeregelt
 
 /-- Beispiele zu § 240. -/
 theorem befragung_beispiele_240 :
-    befragungUeber .vornameUndFamilienname .nein = .besteht ∧ befragungUeber .frueherGefuehrteNamen .nein = .besteht ∧
-    befragungUeber .tagDerGeburt .nein = .besteht ∧ befragungUeber .ortDerGeburt .nein = .besteht ∧
-    befragungUeber .staatsangehoerigkeit .nein = .besteht ∧ befragungUeber .vornamenDerEltern .nein = .besteht ∧
-    befragungUeber .beruf .nein = .besteht ∧ befragungUeber .anschrift .nein = .besteht ∧
-    befragungUeber .anderePersoenlicheVerhaeltnisse .ja = .besteht ∧ befragungUeber .anderePersoenlicheVerhaeltnisse .nein = .nichtGeregelt ∧
-    befragungUeber .anderePersoenlicheVerhaeltnisse .offen = .offen := by
+    befragungUeber .angeklagter .vornameUndFamilienname .nein = .besteht ∧ befragungUeber .angeklagter .frueherGefuehrteNamen .nein = .besteht ∧
+    befragungUeber .angeklagter .tagDerGeburt .nein = .besteht ∧ befragungUeber .angeklagter .ortDerGeburt .nein = .besteht ∧
+    befragungUeber .angeklagter .staatsangehoerigkeit .nein = .besteht ∧ befragungUeber .angeklagter .vornamenDerEltern .nein = .besteht ∧
+    befragungUeber .angeklagter .beruf .nein = .besteht ∧ befragungUeber .angeklagter .anschrift .nein = .besteht ∧
+    befragungUeber .angeklagter .anderePersoenlicheVerhaeltnisse .ja = .besteht ∧ befragungUeber .angeklagter .anderePersoenlicheVerhaeltnisse .nein = .nichtGeregelt ∧
+    befragungUeber .angeklagter .anderePersoenlicheVerhaeltnisse .offen = .offen ∧
+    befragungUeber .zeuge .vornameUndFamilienname .ja = .nichtGeregelt ∧ befragungUeber .sachverstaendiger .anderePersoenlicheVerhaeltnisse .ja = .nichtGeregelt := by
   decide
 
 /-! ## § 240a: Beeidigung der Schöffen -/
@@ -369,10 +371,15 @@ def anklagepunktAnzufuehren (entfaelltNachBeschlussDesOberlandesgerichts : Bool)
 def begruendungImVortrag (zumVerstaendnisErforderlich : Wertung) : Ausgang :=
   vonWertungHinreichend zumVerstaendnisErforderlich
 
-/-- § 244 Abs 1 Satz 3: Bei mehreren Angeklagten ist auf jeden einzelnen von ihnen Bezug zu nehmen: Bei mindestens zwei Angeklagten besteht der Bezug auf jeden (`besteht`), wenn die Zahl der Bezugnahmen der Zahl der Angeklagten entspricht; sonst `nichtGeregelt`.
+/-- § 244 Abs 1 Satz 3: Bei mehreren Angeklagten ist auf jeden einzelnen von ihnen Bezug zu nehmen: Die Eingabe führt je Angeklagtem, ob im Vortrag auf ihn Bezug genommen wurde (die Länge der Liste ist die Zahl der Angeklagten, mehr Bezugnahmen als Angeklagte sind damit nicht darstellbar). Bei mindestens zwei Angeklagten besteht der Bezug auf jeden (`besteht`), wenn auf jeden Bezug genommen wurde; sonst `nichtGeregelt`.
     * @key p244/abs1/satz3 -/
-def bezugAufJedenAngeklagten (anzahlAngeklagte anzahlBezuege : Nat) : Ausgang :=
-  if 2 ≤ anzahlAngeklagte && anzahlBezuege = anzahlAngeklagte then .besteht else .nichtGeregelt
+def bezugAufJedenAngeklagten (bezugJeAngeklagtem : List Bool) : Ausgang :=
+  if 2 ≤ bezugJeAngeklagtem.length && bezugJeAngeklagtem.all id then .besteht else .nichtGeregelt
+
+/-- § 244 Abs 2: Nach dem Vortrag der Anklage hat sich der Vorsitzende zu vergewissern, dass der Angeklagte von Gegenstand und Umfang der Anklage ausreichend in Kenntnis gesetzt ist: Die Pflicht besteht (`besteht`), wenn die Anklage vorgetragen ist; vorher sagt der Absatz nichts (`nichtGeregelt`). Ob der Angeklagte ausreichend in Kenntnis gesetzt ist, ist der Gegenstand der Vergewisserung und die Wertung des Vorsitzenden im Einzelfall (nicht gerechnet).
+    * @key p244/abs2 -/
+def vergewisserungNachVortrag (anklageVorgetragen : Bool) : Ausgang :=
+  if anklageVorgetragen then .besteht else .nichtGeregelt
 
 /-- Mängel im Zusammenhang mit dem Vortrag der Anklage. -/
 inductive Vortragsmangel where
@@ -410,10 +417,12 @@ def imEinzelnenImProtokoll : Protokollgegenstand → Ausgang
 /-- Beispiele zu § 244. -/
 theorem anklagevortrag_beispiele_244 :
     wortZumVortragDerAnklage true = .besteht ∧ wortZumVortragDerAnklage false = .nichtGeregelt ∧
+    vergewisserungNachVortrag true = .besteht ∧ vergewisserungNachVortrag false = .nichtGeregelt ∧
     anklagepunktAnzufuehren false = .besteht ∧ anklagepunktAnzufuehren true = .ausgeschlossen ∧
     begruendungImVortrag .ja = .besteht ∧ begruendungImVortrag .nein = .nichtGeregelt ∧ begruendungImVortrag .offen = .offen ∧
-    bezugAufJedenAngeklagten 2 2 = .besteht ∧ bezugAufJedenAngeklagten 3 3 = .besteht ∧ bezugAufJedenAngeklagten 3 2 = .nichtGeregelt ∧
-    bezugAufJedenAngeklagten 1 1 = .nichtGeregelt ∧ bezugAufJedenAngeklagten 2 3 = .nichtGeregelt ∧
+    bezugAufJedenAngeklagten [true, true] = .besteht ∧ bezugAufJedenAngeklagten [true, true, true] = .besteht ∧
+    bezugAufJedenAngeklagten [true, true, false] = .nichtGeregelt ∧ bezugAufJedenAngeklagten [false, true] = .nichtGeregelt ∧
+    bezugAufJedenAngeklagten [true] = .nichtGeregelt ∧ bezugAufJedenAngeklagten [] = .nichtGeregelt ∧
     nichtigkeitWegen .mangelhafterMuendlicherVortrag = .ausgeschlossen ∧ nichtigkeitWegen .verlesenStattVorgetragen = .ausgeschlossen ∧
     nichtigkeitWegen .gegenaeusserungVerweigert = .ausgeschlossen ∧ nichtigkeitWegen .sonstigerMangel = .nichtGeregelt ∧
     gegenaeusserungMoeglich .verteidiger = .besteht ∧ gegenaeusserungMoeglich .angeklagter = .nichtGeregelt ∧

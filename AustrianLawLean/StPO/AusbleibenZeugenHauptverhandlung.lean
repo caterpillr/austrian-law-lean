@@ -71,6 +71,7 @@ Gelesen und nicht übernommen:
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Ausgebliebener‘ in § 242 Abs 3:** Das Modell liest den Ausgebliebenen als Zeugen oder Sachverständigen, der trotz Ladung nicht erschienen ist; ob die Ladung ordnungsgemäß war, sagt § 243 Abs 2 Satz 1 (Nachsicht) und der Rechtssatz RS0097988 (Voraussetzung der Vorführung).
+* **Wer die Beschwerde erhebt, § 243 Abs 1:** Der Text nennt nur den Ort der Einbringung und die aufschiebende Wirkung; dass der Zeuge beschwerdeberechtigt ist, stützt sich auf RS0125789 und RS0129965 (`beschwerdeBerechtigt`); ob der Sachverständige es ebenso ist, sagen die Rechtssätze nicht, das Modell nimmt die Lesart als Eingabe.
 * **‚Bis zu 1 000 Euro‘ in § 242 Abs 3 Satz 1:** Das ist ein Höchstmaß; ein höherer Betrag ist ‚ausgeschlossen‘ (`geldstrafeHoehe`).
 * **‚Gemäß § 252 zu entscheiden‘ in § 242 Abs 2:** Ob die Verlesung zulässig ist, rechnet `StPO.VerlesungProtokolle` (§ 252); das Modul nimmt das Ergebnis als Eingabe.
 * **RS0097990 und das ‚Einspruch‘-Verfahren:** Der Rechtssatz von 1962 spricht vom Einspruch des § 243 Abs 3 alter Fassung; der geltende § 243 kennt die Beschwerde. Das Modell überträgt die Prüfpflicht nur, wenn die Lesart ‚gilt auch für die Beschwerde‘ lautet.
@@ -78,14 +79,14 @@ Gelesen und nicht übernommen:
 ## Befunde
 
 * **Vorführung und Folgen (`ausbleiben_beispiele_242`, `folgen_beispiele_242`):** Die Vorführung setzt voraus, dass die Ladung dem Zeugen persönlich zugekommen ist und er sie missachtet; im Ausland wohnhafte Zeugen werden nicht zwangsweise vorgeführt; die Ungehorsamsfolgen gelten nicht für Dolmetscher; die Geldstrafe geht bis 1 000 Euro; der Kostenersatz tritt bei Vertagung hinzu.
-* **Beschwerde und Nachsicht (`beschwerde_beispiele_243`, `nachsicht_beispiele_243`):** Nur der Ausgebliebene beschwert sich, beim erkennenden Schöffengericht, mit aufschiebender Wirkung; der Vorsitzende sieht nach, wenn die Ladung nicht ordnungsgemäß zugestellt wurde oder ein unvorhergesehenes unabwendbares Hindernis bescheinigt ist; sonst legt er dem Oberlandesgericht vor.
+* **Beschwerde und Nachsicht (`beschwerde_beispiele_243`, `nachsicht_beispiele_243`):** Der Zeuge beschwert sich (der Sachverständige nach der Lesart als Eingabe), beim erkennenden Schöffengericht, mit aufschiebender Wirkung; der Vorsitzende sieht nach, wenn die Ladung nicht ordnungsgemäß zugestellt wurde oder ein unvorhergesehenes unabwendbares Hindernis bescheinigt ist; sonst legt er dem Oberlandesgericht vor.
 * **Brücken (`bruecke_vertagung_242`, `bruecke_vertretung_243`, `bruecke_anfechtung_243`):** Die Vertagung kommt aus § 226, die Vertretung des Zeugen aus § 154 und die Anfechtbarkeit von Zwischenentscheidungen aus § 220.
 
 **Annahmen:** Alle Wertungen und Lesarten sind Eingaben; die Voreinstellung ist ‚offen‘. Die Zulässigkeit der Verlesung nach § 252 ist als Eingabe geführt.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 30 Mutanten, 28 gültig, 26 getötet, 2 überlebt, 2 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` (in `vorfuehrungAnordenbar`) und `Wertung.oder` (in `strafeNachzusehen`); sie sind gleichwertig. Nach dem ersten Lauf waren zwei echte Überlebende (`und` durch `oder` im Zweig des Sachverständigen) durch zwei Beispiele getötet. Der Satz `bruecke_vertretung_243` prüft nur Definitionen anderer Module (Brücke zu `ZeugenAussagepflichtBefreiung.vertretungMoeglich`), die dort geprüft sind; ein Mutant in diesem Modul gibt es dafür nicht.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 35 Mutanten, 32 gültig, 30 getötet, 2 überlebt, 3 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.und` (in `vorfuehrungAnordenbar`) und `Wertung.oder` (in `strafeNachzusehen`); sie sind gleichwertig. Nach dem ersten Lauf waren zwei echte Überlebende (`und` durch `oder` im Zweig des Sachverständigen) durch zwei Beispiele getötet. Der Satz `bruecke_vertretung_243` prüft nur Definitionen anderer Module (Brücke zu `ZeugenAussagepflichtBefreiung.vertretungMoeglich`), die dort geprüft sind; ein Mutant in diesem Modul gibt es dafür nicht.
 
 ## Nicht modelliert
 
@@ -207,22 +208,25 @@ theorem bruecke_vertagung_242 :
 
 /-! ## § 243: Beschwerde und Nachsicht -/
 
-/-- § 243 Abs 1 Satz 1: Eine Beschwerde gegen einen Beschluss gemäß § 242 Abs 3 ist beim erkennenden Schöffengericht einzubringen: Die Beschwerde steht (`besteht`) dem ausgebliebenen Zeugen oder Sachverständigen gegen einen solchen Beschluss zu; für andere Rollen sagt der Absatz nichts (`nichtGeregelt`).
-    * @key p243/abs1 -/
-def beschwerdeBerechtigt (r : Rolle) (gegenBeschlussNach242Abs3 : Bool) : Ausgang :=
-  match r with
-  | .zeuge | .sachverstaendiger => if gegenBeschlussNach242Abs3 then .besteht else .nichtGeregelt
-  | _ => .nichtGeregelt
+/-- Rechtsprechung (RS0129965, RS0125789) zu § 243 Abs 1: Der Text des Absatzes sagt nicht, wer die Beschwerde erheben kann (er regelt nur, wo sie einzubringen ist, und ihre Wirkung). RS0125789 nennt § 243 Abs 1 als ausdrücklich gesetzlich normierte Ausnahme vom Anfechtungsausschluss für Nichtbeteiligte (etwa Zeugen), RS0129965 spricht von der Einbringung einer Beschwerde nach § 243 Abs 1 durch den Zeugen: Für den Zeugen besteht die Beschwerde gegen einen Beschluss nach § 242 Abs 3 (`besteht`). Die Rechtssätze nennen den Sachverständigen nicht; ob er ebenso beschwerdeberechtigt ist, ist eine Lesart (Eingabe: `ja` gibt `besteht`, `nein` gibt `nichtGeregelt`, `offen` bleibt `offen`); für andere Rollen und andere Beschlüsse sagen sie nichts (`nichtGeregelt`).
+    * Rechtsprechung zu § 243. -/
+def beschwerdeBerechtigt (r : Rolle) (gegenBeschlussNach242Abs3 : Bool) (sachverstaendigerGleichDemZeugen : Wertung) : Ausgang :=
+  if !gegenBeschlussNach242Abs3 then .nichtGeregelt
+  else
+    match r with
+    | .zeuge => .besteht
+    | .sachverstaendiger => vonWertungHinreichend sachverstaendigerGleichDemZeugen
+    | _ => .nichtGeregelt
 
 /-- § 243 Abs 1: Die Beschwerde ist beim erkennenden Schöffengericht einzubringen (Ordnungsvorschrift, `besteht`, wenn sie dort eingebracht wurde; sonst `nichtGeregelt`).
     * @key p243/abs1 -/
 def beschwerdeEinbringung (beimErkennendenSchoeffengericht : Bool) : Ausgang :=
   if beimErkennendenSchoeffengericht then .besteht else .nichtGeregelt
 
-/-- § 243 Abs 1: Der Beschwerde gegen einen Beschluss nach § 242 Abs 3 kommt aufschiebende Wirkung zu (`besteht`); für Beschwerden gegen andere Beschlüsse sagt der Absatz nichts (`nichtGeregelt`).
+/-- § 243 Abs 1: Der Beschwerde gegen einen Beschluss nach § 242 Abs 3 kommt aufschiebende Wirkung zu (`besteht`, wenn eine Beschwerde erhoben ist und sie sich gegen einen solchen Beschluss richtet); ohne Beschwerde oder für Beschwerden gegen andere Beschlüsse sagt der Absatz nichts (`nichtGeregelt`).
     * @key p243/abs1 -/
-def aufschiebendeWirkung (gegenBeschlussNach242Abs3 : Bool) : Ausgang :=
-  if gegenBeschlussNach242Abs3 then .besteht else .nichtGeregelt
+def aufschiebendeWirkung (gegenBeschlussNach242Abs3 beschwerdeErhoben : Bool) : Ausgang :=
+  if gegenBeschlussNach242Abs3 && beschwerdeErhoben then .besteht else .nichtGeregelt
 
 /-- Was den Zeugen oder Sachverständigen vom Erscheinen abgehalten hat. -/
 inductive Hinderungsgrund where
@@ -237,6 +241,10 @@ def hindernisUnvorhergesehenUndUnabwendbar (g : Hinderungsgrund) (sonstigeWertun
   match g with
   | .fortbildungskurs | .vergessenDesTermins => .nein
   | .sonstiger => sonstigeWertung
+
+/-- Ob ein bescheinigtes Hindernis ein unvorhergesehenes und unabwendbares Hindernis ist: Ohne Bescheinigung ist es nicht bescheinigt (`nein`); mit Bescheinigung entscheidet der angegebene Grund (`hindernisUnvorhergesehenUndUnabwendbar`). Die Wertung, ob ein Grund ein solches Hindernis ist, ist nicht die Bescheinigung selbst. -/
+def hindernisBescheinigt (bescheinigungVorgelegt : Bool) (g : Hinderungsgrund) (sonstigeWertung : Wertung) : Wertung :=
+  if bescheinigungVorgelegt then hindernisUnvorhergesehenUndUnabwendbar g sonstigeWertung else .nein
 
 /-- § 243 Abs 2 Satz 1: Der Vorsitzende hat die verhängte Strafe nachzusehen, wenn der Zeuge oder Sachverständige bescheinigt, dass ihm die Ladung zur Hauptverhandlung nicht ordnungsgemäß zugestellt worden ist oder dass ihn ein unvorhergesehenes und unabwendbares Hindernis von der Teilnahme abgehalten hat: Die Pflicht besteht (`besteht`), wenn eine der beiden Bescheinigungen vorliegt (hinreichende Bedingung), sonst `nichtGeregelt`.
     * @key p243/abs2/satz1 -/
@@ -270,10 +278,12 @@ def behauptungenVonAmtsWegenZuPruefen (behauptungenAufgestellt auchFuerBeschwerd
 
 /-- Beispiele zu § 243 Abs 1 und Abs 3. -/
 theorem beschwerde_beispiele_243 :
-    beschwerdeBerechtigt .zeuge true = .besteht ∧ beschwerdeBerechtigt .sachverstaendiger true = .besteht ∧
-    beschwerdeBerechtigt .zeuge false = .nichtGeregelt ∧ beschwerdeBerechtigt .angeklagter true = .nichtGeregelt ∧
+    beschwerdeBerechtigt .zeuge true .nein = .besteht ∧ beschwerdeBerechtigt .sachverstaendiger true .ja = .besteht ∧
+    beschwerdeBerechtigt .sachverstaendiger true .nein = .nichtGeregelt ∧ beschwerdeBerechtigt .sachverstaendiger true .offen = .offen ∧
+    beschwerdeBerechtigt .zeuge false .nein = .nichtGeregelt ∧ beschwerdeBerechtigt .sachverstaendiger false .ja = .nichtGeregelt ∧
+    beschwerdeBerechtigt .angeklagter true .ja = .nichtGeregelt ∧
     beschwerdeEinbringung true = .besteht ∧ beschwerdeEinbringung false = .nichtGeregelt ∧
-    aufschiebendeWirkung true = .besteht ∧ aufschiebendeWirkung false = .nichtGeregelt ∧
+    aufschiebendeWirkung true true = .besteht ∧ aufschiebendeWirkung true false = .nichtGeregelt ∧ aufschiebendeWirkung false true = .nichtGeregelt ∧
     vorlageAn false = some .oberlandesgericht ∧ vorlageAn true = none ∧
     weiteresRechtsmittel true = .ausgeschlossen ∧ weiteresRechtsmittel false = .nichtGeregelt ∧
     beschwerdeAnOgh true .ja = .ausgeschlossen ∧ beschwerdeAnOgh true .nein = .besteht ∧ beschwerdeAnOgh true .offen = .offen ∧
@@ -289,8 +299,9 @@ theorem nachsicht_beispiele_243 :
     milderungMoeglich .ja = .besteht ∧ milderungMoeglich .nein = .nichtGeregelt ∧ milderungMoeglich .offen = .offen ∧
     hindernisUnvorhergesehenUndUnabwendbar .fortbildungskurs .ja = .nein ∧ hindernisUnvorhergesehenUndUnabwendbar .vergessenDesTermins .ja = .nein ∧
     hindernisUnvorhergesehenUndUnabwendbar .sonstiger .ja = .ja ∧ hindernisUnvorhergesehenUndUnabwendbar .sonstiger .offen = .offen ∧
-    strafeNachzusehen .nein (hindernisUnvorhergesehenUndUnabwendbar .fortbildungskurs .ja) = .nichtGeregelt ∧
-    strafeNachzusehen .nein (hindernisUnvorhergesehenUndUnabwendbar .sonstiger .ja) = .besteht := by
+    strafeNachzusehen .nein (hindernisBescheinigt true .fortbildungskurs .ja) = .nichtGeregelt ∧
+    strafeNachzusehen .nein (hindernisBescheinigt true .sonstiger .ja) = .besteht ∧
+    strafeNachzusehen .nein (hindernisBescheinigt false .sonstiger .ja) = .nichtGeregelt := by
   decide
 
 /-- Brücke zu `StPO.ZeugenAussagepflichtBefreiung.vertretungMoeglich` (RS0129965): Der Zeuge kann sich zur Einbringung der Beschwerde nach § 243 Abs 1 eines Vertreters bedienen (prozessuales Recht), nicht aber zur Aussage. -/
@@ -301,7 +312,7 @@ theorem bruecke_vertretung_243 :
 /-- Brücke zu `StPO.VorbereitungHauptverhandlung.zwischenentscheidungAnfechtbar` (RS0125789): Ein Zeuge ist nicht Beteiligter; er kann Zwischenentscheidungen in der Hauptverhandlung nicht anfechten, außer in dem ausdrücklich gesetzlich geregelten Fall, zu dem § 243 Abs 1 gehört. -/
 theorem bruecke_anfechtung_243 :
     zwischenentscheidungAnfechtbar .zeuge false = .ausgeschlossen ∧ zwischenentscheidungAnfechtbar .zeuge true = .nichtGeregelt ∧
-    beschwerdeBerechtigt .zeuge true = .besteht := by
+    beschwerdeBerechtigt .zeuge true .nein = .besteht := by
   decide
 
 end AustrianLawLean.StPO.AusbleibenZeugenHauptverhandlung

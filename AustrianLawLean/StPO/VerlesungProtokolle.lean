@@ -1,6 +1,5 @@
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.VorbereitungHauptverhandlung
-import AustrianLawLean.StPO.KontradiktorischeVernehmung
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 
 /-!
@@ -65,7 +64,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 * **‚Nur in den folgenden Fällen‘ in Abs 1 Satz 1:** Das Modell liest den Satz als notwendige Bedingung: Trifft keine der Ziffern zu, ist die Verlesung ‚ausgeschlossen‘; trifft eine zu, ist sie möglich. Bei den Schriftstücken des Abs 2 sagt Abs 1 nichts.
 * **‚Die für die Sache von Bedeutung sind‘ in Abs 2:** Ob der Nebensatz alle drei Gruppen (Amtsvermerke und Befunde, frühere Straferkenntnisse, Urkunden anderer Art) oder nur die Urkunden anderer Art betrifft, sagt der Text nicht; das Modell nimmt die Lesart als Eingabe (`vorlesungPflicht`).
 * **‚Beteiligten des Verfahrens‘ in Abs 2a:** Das Modell liest die Zustimmung als Zustimmung aller Beteiligten; es rechnet die Eingabe ‚alle stimmen zu‘.
-* **‚Staatsanwaltschaft und Angeklagte‘ in Z 2a:** Beide mussten Gelegenheit haben, sich an der gerichtlichen Vernehmung zu beteiligen (Brücke `StPO.KontradiktorischeVernehmung.beteiligungsGelegenheit`).
+* **‚Staatsanwaltschaft und Angeklagte‘ in Z 2a:** Beide mussten Gelegenheit haben, sich an der gerichtlichen Vernehmung zu beteiligen (Tatsachen als Eingaben; die Pflicht des Gerichts, die Gelegenheit zu geben, steht in § 165 Abs 2 Satz 2, `StPO.KontradiktorischeVernehmung.beteiligungsGelegenheit`, und ersetzt die Tatsache nicht).
 * **‚Füglich nicht bewerkstelligt werden konnte‘ in Z 1:** Das ist eine Wertung der Eingabe; die Rechtsprechung (RS0098248, RS0099579) liefert Fälle.
 * **‚Die Vernommenen‘ und ‚Mitbeschuldigte‘ in Abs 1:** Das Modell rechnet nur die Gegenstände des Satzes 1 in der aufgezählten Gliederung (`Schriftstueck`), nicht den persönlichen Rang der Vernommenen.
 
@@ -136,7 +135,7 @@ def z1Grund (gestorben aufenthaltUnbekannt ausforschungErfolglosVersucht erschei
     * @key p252/abs1/z2 -/
 def z2Grund (weichtInWesentlichenPunktenAb : Wertung) : Wertung := weichtInWesentlichenPunktenAb
 
-/-- § 252 Abs 1 Z 2a: Verlesung, wenn Zeugen die Aussage berechtigt verweigern (§§ 156, 157 und 158) und die Staatsanwaltschaft und der Angeklagte Gelegenheit hatten, sich an einer gerichtlichen Vernehmung zu beteiligen (§§ 165, 247) (Brücke zu `StPO.KontradiktorischeVernehmung.beteiligungsGelegenheit`): Der Fall liegt vor (`ja`), wenn die Verweigerung berechtigt ist und beide Gelegenheit hatten.
+/-- § 252 Abs 1 Z 2a: Verlesung, wenn Zeugen die Aussage berechtigt verweigern (§§ 156, 157 und 158) und die Staatsanwaltschaft und der Angeklagte Gelegenheit hatten, sich an einer gerichtlichen Vernehmung zu beteiligen (§§ 165, 247): Der Fall liegt vor (`ja`), wenn die Verweigerung berechtigt ist und beide Gelegenheit hatten.
     * @key p252/abs1/z2a -/
 def z2aGrund (verweigerungBerechtigt staatsanwaltschaftHatteGelegenheit angeklagterHatteGelegenheit : Wertung) : Wertung :=
   Wertung.und verweigerungBerechtigt (Wertung.und staatsanwaltschaftHatteGelegenheit angeklagterHatteGelegenheit)
@@ -206,8 +205,7 @@ theorem z1_beispiele_252 :
     rechtshilfeNichtZuErlangen .ja .ja .offen = .offen ∧
     auslandsaufenthaltRechtfertigtVerlesung .ja .ja .nein = .ja ∧ auslandsaufenthaltRechtfertigtVerlesung .ja .ja .ja = .nein ∧
     auslandsaufenthaltRechtfertigtVerlesung .nein .ja .nein = .nein ∧ auslandsaufenthaltRechtfertigtVerlesung .ja .nein .nein = .nein ∧
-    z1Grund .nein .nein .nein (auslandsaufenthaltRechtfertigtVerlesung .ja .ja .nein) = .ja ∧
-    KontradiktorischeVernehmung.beteiligungsGelegenheit .staatsanwaltschaft = .besteht ∧ KontradiktorischeVernehmung.beteiligungsGelegenheit .beschuldigter = .besteht := by
+    z1Grund .nein .nein .nein (auslandsaufenthaltRechtfertigtVerlesung .ja .ja .nein) = .ja := by
   decide
 
 /-! ## Abs 2 bis 4: Vorlesung, Vortrag, Befragung, Umgehung -/

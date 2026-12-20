@@ -1,6 +1,5 @@
 import AustrianLawLean.StPO.Verfahrensstellen
 import AustrianLawLean.StPO.VorbereitungHauptverhandlung
-import AustrianLawLean.StPO.Beweisantraege
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 
 /-!
@@ -8,7 +7,7 @@ import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 232 (`NOR40164031`), § 233 (`NOR40059285`), § 234 (`NOR40092962`), § 235 (`NOR40092963`), § 236 (`NOR40181053`), § 236a (`NOR40092965`), § 237 (`NOR40092966`).
 
-Das Modul rechnet, **was der Vorsitzende in der Hauptverhandlung leitet und wozu er verpflichtet ist** (§ 232: Wahrheitsermittlung, Verzögerungen, abgesonderte Verhandlung mehrerer Anklagepunkte, Kontinuität), **die Ordnung im Saal** (§ 233: Sitz, Zeichen des Beifalls oder der Missbilligung, Ermahnung, Entfernung von Zuhörern, Ordnungsstrafen bis 1 000 Euro oder acht Tage), **die Entfernung des Angeklagten** (§ 234 mit der Fortsetzung in seiner Abwesenheit und ihrer Nichtigkeitsfolge), **unzulässige Äußerungen** (§ 235), **das Verhalten von Verteidigern und Vertretern** (§§ 236, 236a: Verweis, Geldstrafe, Wortentziehung, Aufforderung zur Wahl eines anderen Vertreters, Entziehung der Vertretungsbefugnis durch das Oberlandesgericht) und **die sofortige Vollstreckung** der Ordnungsbeschlüsse (§ 237). Brücken führen zu `StPO.Beweisantraege` (§ 232 Abs 2 mit der amtswegigen Beweisaufnahme), `StPO.VorbereitungHauptverhandlung` (Vertagung nach § 226; die Rollen) und `StPO.ZwangsgewaltBeugemittelOrdnungsstrafen` (§ 94 Satz 3 und 4: dieselben Ordnungsvorschriften im Ermittlungsverfahren).
+Das Modul rechnet, **was der Vorsitzende in der Hauptverhandlung leitet und wozu er verpflichtet ist** (§ 232: Wahrheitsermittlung, Verzögerungen, abgesonderte Verhandlung mehrerer Anklagepunkte, Kontinuität), **die Ordnung im Saal** (§ 233: Sitz, Zeichen des Beifalls oder der Missbilligung, Ermahnung, Entfernung von Zuhörern, Ordnungsstrafen bis 1 000 Euro oder acht Tage), **die Entfernung des Angeklagten** (§ 234 mit der Fortsetzung in seiner Abwesenheit und ihrer Nichtigkeitsfolge), **unzulässige Äußerungen** (§ 235), **das Verhalten von Verteidigern und Vertretern** (§§ 236, 236a: Verweis, Geldstrafe, Wortentziehung, Aufforderung zur Wahl eines anderen Vertreters, Entziehung der Vertretungsbefugnis durch das Oberlandesgericht) und **die sofortige Vollstreckung** der Ordnungsbeschlüsse (§ 237). Brücken führen zu `StPO.VorbereitungHauptverhandlung` (Vertagung nach § 226; die Rollen) und `StPO.ZwangsgewaltBeugemittelOrdnungsstrafen` (die Lesart `nachLesart`; im Ermittlungsverfahren gelten nach § 94 Satz 3 und 4 dieselben Ordnungsvorschriften, dort gerechnet). Die amtswegige Beweisaufnahme (RS0125728) ist in `StPO.Beweisantraege` gerechnet.
 
 Zitate:
 * **§ 232 StPO:**
@@ -48,7 +47,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 232
 * **OGH RS0124397** (`ECLI:AT:OGH0002:2008:RS0124397`, 14Os123/08g (14Os124/08d, 14Os125/08a, 14Os126/08y); 14Os127/09x; 15Os85/21w (15Os86/21t, 15Os87/21i, 15Os88/21m); 2021-10-20; zu § 232): »Der aus den Prinzipien der Unmittelbarkeit und Mündlichkeit sowie dem - nunmehr ausdrücklich gesetzlich normierten - Beschleunigungsgebot (§§ 9, 232 Abs 2 StPO; § 34 Abs 2 StGB; Art 6 Abs 1 MRK) ableitbare Grundsatz der Kontinuität der Hauptverhandlung (Verfahrenskonzentration) beinhaltet auch, dass die einmal begonnene Hauptverhandlung möglichst in einem Zug durchgeführt und (in der Regel) mit Urteil beendet werden soll. Nur aus den in §§ 273 bis 276 StPO (in Verbindung mit § 226 StPO) genannten Gründen darf es somit zu einer Vertagung kommen.«
   Gerechnet in `vertagungDarfStattfinden` (notwendige Bedingung: „Nur aus den … genannten Gründen darf es somit zu einer Vertagung kommen“; die Gründe des § 226 kommen aus `StPO.VorbereitungHauptverhandlung.vertagungMoeglich`).
 * **OGH RS0125728** (`ECLI:AT:OGH0002:2010:RS0125728`, 11Os22/10k; 14Os48/12h; 12Os111/14m; 2014-12-18; zu § 232): »Aufgrund der amtswegigen Aufklärungspflicht nach § 2 Abs 2 StPO ist das Gericht durch die ihm gemäß §§ 232 Abs 2, 254 StPO eingeräumte diskretionäre Gewalt ermächtigt, (gerade) auch ohne Antrag der Beteiligten des Verfahrens nicht nur Zeugen und Sachverständige zu laden, sondern ganz allgemein (und auch schon vor der Hauptverhandlung) die Aufnahme von Beweisen anzuordnen, auch wenn dies mit Grundrechtseingriffen verbunden ist. Dabei ist es nicht an die für die Antragstellung der Beteiligten geltenden Regeln des § 55 Abs 1 StPO gebunden. Vielmehr ist maßgebend, dass die Beweisaufnahme Aufklärung über erhebliche Tatsachen erwarten lässt, wobei das Gericht nicht willkürlich von einer solchen Erwartung ausgehen darf.«
-  Gerechnet in `amtswegigeBeweisaufnahmeWieParagraph55` (Brückensatz zu `StPO.Beweisantraege.gerichtNimmtVonAmtsWegenAuf`; dort ist der Rechtssatz schon gerechnet).
+  Gerechnet in `StPO.Beweisantraege.gerichtNimmtVonAmtsWegenAuf` (dort; in diesem Modul keine eigene Rechenregel, die amtswegige Beweisaufnahme nach § 254 steht in `StPO.BeweisverfahrenHauptverhandlung.ladungVonAmtsWegen`).
 * **OGH RS0098890** (`ECLI:AT:OGH0002:1990:RS0098890`, 11Os100/90; 15Os65/11i; 2011-09-21; zu § 232): »Die Nichtzulassung einer Frage, wiewohl hierüber ein Senatsbeschluss beantragt worden war, verstößt zwar gegen § 238 StPO, doch steht dann, wenn der Vorsitzende (berechtigterweise) in Ausübung seiner Prozessleistungsbefugnis, überflüssige und nur der Verfahrensverzögerung dienende Fragen hintanzuhalten (§ 232 Abs 2 StPO) handelte, jedenfalls fest, dass diese Formverletzung keinen nachteiligen Einfluss auf die Entscheidung in der Sache selbst üben konnte (§ 281 Abs 3 StPO).«
   Gerechnet in `keinNachteiligerEinflussFeststeht` (hinreichende Bedingung für das Feststehen des fehlenden nachteiligen Einflusses).
 * **OGH RS0098319** (`ECLI:AT:OGH0002:1959:RS0098319`, 9Os132/59; 7Os53/60; 15Os135/89; 9Ob190/99b; 13Os12/06y; 15Os65/11i; 2011-09-21; zu § 232): »Unerhebliche und offenbar nur auf eine Verzögerung des Verfahrens abzielende Beweisaufnahmen braucht das Gericht nicht durchzuführen.«
@@ -139,17 +138,17 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Leitung und Aufklärung (`leitung_beweis_beispiele_232`, `bruecke_vertagung_232`, `amtswegigeBeweisaufnahmeWieParagraph55`):** Erörterungen, die die Verhandlung ohne Nutzen verzögern, sind zu unterbinden; Beweisaufnahmen dürfen nur bei Unerheblichkeit oder Verzögerungsabsicht unterbleiben; die Vertagung braucht einen gesetzlichen Grund.
+* **Leitung und Aufklärung (`leitung_beweis_beispiele_232`, `bruecke_vertagung_232`):** Erörterungen, die die Verhandlung ohne Nutzen verzögern, sind zu unterbinden; Beweisaufnahmen dürfen nur bei Unerheblichkeit oder Verzögerungsabsicht unterbleiben; die Vertagung braucht einen gesetzlichen Grund.
 * **Ordnung (`ordnung_beispiele_233`, `ordnungsstrafe_nie_ueber_hoechstmass_233`):** Ermahnung und Entfernung von Zuhörern bei Störung, Ordnungsstrafen nur bis 1 000 Euro und acht Tage, nie gegen vorführende Beamte.
 * **Entfernung des Angeklagten (`entfernung_beispiele_234`, `entfernung_ohne_verschulden_234`, `entfernung_ohne_ermahnung_ausgeschlossen_234`, `nichtigkeit_beispiele_234`):** Nur nach Ermahnung, Androhung und Fortsetzung des Benehmens, ohne Rücksicht auf Verschulden; Fortsetzung in Abwesenheit ohne Nichtigkeit.
-* **Äußerungen und Vertreter (`aeusserung_beispiele_235`, `ordnung_bruecke_94`, `vertreter_beispiele_236`, `sanktion_hoechstmass_236`):** Das Schöffengericht entscheidet; der Vorsitzende allein kann nicht; Verweis oder Geldstrafe bis 1 000 Euro; Entziehung der Vertretungsbefugnis ein bis sechs Monate durch das Oberlandesgericht.
+* **Äußerungen und Vertreter (`aeusserung_beispiele_235`, `vertreter_beispiele_236`, `sanktion_hoechstmass_236`):** Das Schöffengericht entscheidet; der Vorsitzende allein kann nicht; Verweis oder Geldstrafe bis 1 000 Euro; Entziehung der Vertretungsbefugnis ein bis sechs Monate durch das Oberlandesgericht.
 * **Vollstreckung (`vollstreckung_beispiele_237`):** Die Ordnungsbeschlüsse sind sofort zu vollstrecken; eine Ordnungsstrafe für ein strafbares Verhalten ist nicht zu verhängen, außer bei den genannten Umständen.
 
 **Annahmen:** Alle Wertungen und Lesarten sind Eingaben; die Voreinstellung ist `offen`. Die Umstände des § 71 Abs 2 zweiter Satz und des § 92 Abs 1 zweiter Satz (§ 237 Abs 2 Satz 1) sind nicht gelesen und als Eingabe geführt.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 105 Mutanten, 97 gültig, 91 getötet, 6 überlebt, 8 ungültig. Die 6 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` (in `eroerterungZuUnterbinden`, `beweisaufnahmeEntbehrlich`, `vertagungDarfStattfinden`, `sitzungsmassnahmeBerechtigt`, `unzulaessigeAeusserung`); sie sind gleichwertig. Nach dem ersten Lauf waren fünf echte Überlebende (`ordnungsstrafeBeiWiderstand` mit Freiheitsstrafe gegen den Angeklagten, `vorgehenNach235` für Privatankläger und Privatbeteiligte, drei vertauschte Argumente von `beideVoraussetzungen`, die nicht kommutativ ist) durch weitere Beispiele getötet. Die Sätze `amtswegigeBeweisaufnahmeWieParagraph55`, `entfernung_ohne_verschulden_234`, `ordnung_bruecke_94` und `vollstreckung_beispiele_237` prüfen Brücken auf Definitionen anderer Module, Allsätze über Aufzählungen oder Definitionen, für die das Werkzeug keinen gültigen Mutanten bildet; sie sind nicht von Hand gegengeprüft.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 109 Mutanten, 101 gültig, 95 getötet, 6 überlebt, 8 ungültig. Die 6 Überlebenden vertauschen nur die Operanden von `Wertung.und` und `Wertung.oder` (in `eroerterungZuUnterbinden`, `beweisaufnahmeEntbehrlich`, `vertagungDarfStattfinden`, `sitzungsmassnahmeBerechtigt`, `unzulaessigeAeusserung`); sie sind gleichwertig. Nach dem ersten Lauf waren fünf echte Überlebende (`ordnungsstrafeBeiWiderstand` mit Freiheitsstrafe gegen den Angeklagten, `vorgehenNach235` für Privatankläger und Privatbeteiligte, drei vertauschte Argumente von `beideVoraussetzungen`, die nicht kommutativ ist) durch weitere Beispiele getötet. Die Sätze `entfernung_ohne_verschulden_234` und `vollstreckung_beispiele_237` sind Allsätze über Aufzählungen oder prüfen Definitionen, für die das Werkzeug keinen gültigen Mutanten bildet; sie sind nicht von Hand gegengeprüft. Nach dem Review sind drei Sätze gestrichen (`amtswegigeBeweisaufnahmeWieParagraph55`, `ordnung_bruecke_94`; dazu der Brückensatz im Modul `ZeugenvernehmungHauptverhandlung`), und `vorgehenNach235` (Haftungsbeteiligter, Sachverständiger) und `massnahmeBeiStandesvertreter` (Stelle der Abmahnung) haben Beispiele und brechende Mutanten.
 
 ## Nicht modelliert
 
@@ -163,14 +162,14 @@ Nicht gerechnet: die Strafbarkeit der Handlungen, auf die § 237 Abs 2 verweist 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 232, 233, 234, 235, 236, 236a, 237 StPO, OGH RS0124397, RS0125728, RS0098890, RS0098319, RS0074897, RS0096481, RS0098272, RS0059585, RS0098910, RS0098917, RS0098928, RS0131478, RS0098944, RS0098931, RS0098937, RS0098949, RS0096559, RS0098960, RS0059615, RS0098957, RS0097949, RS0097961, RS0097955, RS0097943, RS0132096, OLG Innsbruck RI0000122 | `leitung_beweis_beispiele_232`, `bruecke_vertagung_232`, `amtswegigeBeweisaufnahmeWieParagraph55`, `ordnung_beispiele_233`, `ordnungsstrafe_beispiele_233`, `ordnungsstrafe_nie_ueber_hoechstmass_233`, `entfernung_ohne_verschulden_234`, `entfernung_ohne_ermahnung_ausgeschlossen_234`, `nichtigkeit_beispiele_234`, `aeusserung_beispiele_235`, `vertreter_beispiele_236`, `sanktion_hoechstmass_236`, `vollstreckung_beispiele_237`
+-- Modultabelle: §§ 232, 233, 234, 235, 236, 236a, 237 StPO, OGH RS0124397, RS0125728, RS0098890, RS0098319, RS0074897, RS0096481, RS0098272, RS0059585, RS0098910, RS0098917, RS0098928, RS0131478, RS0098944, RS0098931, RS0098937, RS0098949, RS0096559, RS0098960, RS0059615, RS0098957, RS0097949, RS0097961, RS0097955, RS0097943, RS0132096, OLG Innsbruck RI0000122 | `leitung_beweis_beispiele_232`, `bruecke_vertagung_232`, `ordnung_beispiele_233`, `ordnungsstrafe_beispiele_233`, `ordnungsstrafe_nie_ueber_hoechstmass_233`, `entfernung_beispiele_234`, `entfernung_ohne_verschulden_234`, `entfernung_ohne_ermahnung_ausgeschlossen_234`, `nichtigkeit_beispiele_234`, `aeusserung_beispiele_235`, `vertreter_beispiele_236`, `sanktion_hoechstmass_236`, `vollstreckung_beispiele_237`
 
 namespace AustrianLawLean.StPO.VerhandlungsleitungOrdnung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.Verfahrensstellen
 open AustrianLawLean.StPO.VorbereitungHauptverhandlung (Rolle vertagungMoeglich Vertagungszweck)
-open AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen (nachLesart ordnungsmassnahmeEntscheidung)
+open AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen (nachLesart)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-! ## § 232: Leitung und Pflichten des Vorsitzenden -/
@@ -519,10 +518,10 @@ def vertagungNachAufforderung (kannSogleichAnderenVerteidigerBetrauen verzichtet
 def enthebungsbeschlussErforderlich (aufforderungErgangen : Bool) : Ausgang :=
   if aufforderungErgangen then .ausgeschlossen else .nichtGeregelt
 
-/-- § 236 Abs 2 Satz 2: Kommt der Angeklagte einer solchen Aufforderung nicht nach, so kann ihm auch von Amts wegen ein Verteidiger beigegeben werden (Befugnis, `besteht`, wenn er der Aufforderung nicht nachkommt; sonst `nichtGeregelt`).
+/-- § 236 Abs 2 Satz 2: Kommt der Angeklagte einer solchen Aufforderung nicht nach, so kann ihm auch von Amts wegen ein Verteidiger beigegeben werden: Die Befugnis besteht (`besteht`), wenn die Aufforderung nach Satz 1 ergangen ist (`aufforderungBeiWortentzug`) und der Angeklagte ihr nicht nachkommt (beides Eingaben); ist keine Aufforderung ergangen oder kommt er ihr nach, sagt der Satz nichts (`nichtGeregelt`).
     * @key p236/abs2/satz2 -/
-def verteidigerVonAmtsWegenBeigeben (angeklagterKommtAufforderungNach : Bool) : Ausgang :=
-  if angeklagterKommtAufforderungNach then .nichtGeregelt else .besteht
+def verteidigerVonAmtsWegenBeigeben (aufforderungErgangen angeklagterKommtAufforderungNach : Bool) : Ausgang :=
+  if aufforderungErgangen && !angeklagterKommtAufforderungNach then .besteht else .nichtGeregelt
 
 /-- § 236 Abs 3: Bei erschwerenden Umständen kann das Oberlandesgericht auf Antrag der Staatsanwaltschaft dem schuldigen Vertreter auch die Befugnis, als Vertreter in Strafsachen vor Gericht zu erscheinen, für die Dauer von einem bis zu sechs Monaten entziehen. Die Befugnis besteht (`besteht`) beim Oberlandesgericht auf Antrag der Staatsanwaltschaft bei erschwerenden Umständen für eine Dauer von einem bis zu sechs Monaten; eine kürzere oder längere Dauer ist ausgeschlossen (Grenzen); fehlt der Antrag oder entscheidet ein anderes Gericht, sagt der Text nichts (`nichtGeregelt`).
     * @key p236/abs3 -/
@@ -531,16 +530,16 @@ def entziehungDerVertretungsbefugnis (entscheidendeStufe : Gerichtsstufe) (antra
   else if entscheidendeStufe = .oberlandesgericht && antragDerStaatsanwaltschaft then vonWertungHinreichend erschwerendeUmstaende
   else .nichtGeregelt
 
-/-- Die Befugnis des Vorsitzenden nach Abmahnung (§ 236a) und wer sie hat. -/
+/-- Die Befugnis zur Abmahnung (§ 236a) und wer sie hat (RS0132096): Sie kommt ausschließlich dem Vorsitzenden zu (`besteht`), nicht dem Schöffengericht (`ausgeschlossen`). -/
 def abmahnungsbefugnis (e : Entscheidender) : Ausgang :=
   match e with
   | .vorsitzenderAllein => .besteht
   | .schoeffengericht => .ausgeschlossen
 
-/-- § 236a: Macht sich ein Vertreter eines Beteiligten des Verfahrens, der der Disziplinargewalt einer Standesbehörde unterliegt, des im § 235 umschriebenen Verhaltens schuldig oder verletzt er die dem Gerichte gebührende Achtung, so kann der Vorsitzende nach Abmahnung die im § 236 Abs 2 vorgesehenen Maßnahmen treffen (Befugnis, `besteht`, bei einem solchen Verhalten, nach Abmahnung und für einen Vertreter, der der Disziplinargewalt unterliegt; sonst `nichtGeregelt`). Die Abmahnung selbst ist dem Vorsitzenden vorbehalten (RS0132096: ein Antrag auf Entscheidung durch das Schöffengericht, sie zurückzunehmen, ist nicht zulässig, `abmahnungsbefugnis`).
+/-- § 236a: Macht sich ein Vertreter eines Beteiligten des Verfahrens, der der Disziplinargewalt einer Standesbehörde unterliegt, des im § 235 umschriebenen Verhaltens schuldig oder verletzt er die dem Gerichte gebührende Achtung, so kann der Vorsitzende nach Abmahnung die im § 236 Abs 2 vorgesehenen Maßnahmen treffen (Befugnis, `besteht`, bei einem solchen Verhalten, nach Abmahnung und für einen Vertreter, der der Disziplinargewalt unterliegt; sonst `nichtGeregelt`). Die Abmahnung selbst ist dem Vorsitzenden vorbehalten (RS0132096: ein Antrag auf Entscheidung durch das Schöffengericht, sie zurückzunehmen, ist nicht zulässig, `abmahnungsbefugnis`); das Modell zählt als Abmahnung nur eine solche, die die Stelle mit der Befugnis erteilt hat (die Abmahnung einer anderen Stelle erfüllt die Voraussetzung nicht: `nichtGeregelt`; der Rechtssatz sagt dazu nichts weiter, die Folgerung aus ‚ausschließlich‘ ist eine Lesart).
     * @key p236a/t1 -/
-def massnahmeBeiStandesvertreter (unterliegtDisziplinargewaltEinerStandesbehoerde : Bool) (verhaltenNach235OderAchtungsverletzung : Wertung) (abgemahnt : Bool) : Ausgang :=
-  if unterliegtDisziplinargewaltEinerStandesbehoerde && abgemahnt then vonWertungHinreichend verhaltenNach235OderAchtungsverletzung else .nichtGeregelt
+def massnahmeBeiStandesvertreter (unterliegtDisziplinargewaltEinerStandesbehoerde : Bool) (verhaltenNach235OderAchtungsverletzung : Wertung) (abgemahnt : Bool) (abmahnendeStelle : Entscheidender) : Ausgang :=
+  if unterliegtDisziplinargewaltEinerStandesbehoerde && abgemahnt && abmahnungsbefugnis abmahnendeStelle = .besteht then vonWertungHinreichend verhaltenNach235OderAchtungsverletzung else .nichtGeregelt
 
 /-! ## § 237: Vollstreckung und Ordnungsstrafen bei strafbarem Verhalten -/
 
@@ -594,11 +593,6 @@ theorem bruecke_vertagung_232 :
     vertagungDarfStattfinden (vertagungMoeglich .beweisergebnisAusAnderemVerfahrenAbwarten .ja .ja .ja .ja) .nein = .ausgeschlossen ∧
     vertagungDarfStattfinden (vertagungMoeglich .sonstiger .offen .nein .nein .nein) .nein = .offen := by
   decide
-
-/-- Brückensatz zu `StPO.Beweisantraege.gerichtNimmtVonAmtsWegenAuf` (RS0125728): Die amtswegige Beweisaufnahme nach § 232 Abs 2 folgt derselben hinreichenden Bedingung wie nach § 55. -/
-theorem amtswegigeBeweisaufnahmeWieParagraph55 (w : Wertung) :
-    breiteBeweisaufnahmeNotwendig w = AustrianLawLean.StPO.Beweisantraege.gerichtNimmtVonAmtsWegenAuf w := by
-  cases w <;> rfl
 
 /-- Beispiele zu § 233: Sitz, Zeichen, Ermahnung und Entfernung, Reichweite der Sitzungspolizei. -/
 theorem ordnung_beispiele_233 :
@@ -674,18 +668,17 @@ theorem aeusserung_beispiele_235 :
     vorgehenNach235 .staatsanwaltschaft .ordnungsstrafeNach233Abs3 .ja .besteht = .nichtGeregelt ∧ vorgehenNach235 .opfer .ordnungsstrafeNach233Abs3 .nein .besteht = .nichtGeregelt ∧
     vorgehenNach235 .opfer .ordnungsstrafeNach233Abs3 .ja .ausgeschlossen = .ausgeschlossen ∧ vorgehenNach235 .opfer .ordnungsstrafeNach233Abs3 .offen .besteht = .offen ∧
     vorgehenNach235 .opfer .ordnungsstrafeNach233Abs3 .offen .ausgeschlossen = .ausgeschlossen ∧
+    vorgehenNach235 .haftungsbeteiligter .ordnungsstrafeNach233Abs3 .ja .besteht = .besteht ∧ vorgehenNach235 .haftungsbeteiligter .ordnungsstrafeNach233Abs3 .nein .besteht = .nichtGeregelt ∧
+    vorgehenNach235 .haftungsbeteiligter .entfernungNach234 .ja .besteht = .nichtGeregelt ∧
+    vorgehenNach235 .sachverstaendiger .ordnungsstrafeNach233Abs3 .ja .besteht = .besteht ∧ vorgehenNach235 .sachverstaendiger .ordnungsstrafeNach233Abs3 .nein .besteht = .nichtGeregelt ∧
+    vorgehenNach235 .sachverstaendiger .entfernungNach234 .ja .besteht = .nichtGeregelt ∧
+    vorgehenNach235 .vertreterEinesBeteiligten .ordnungsstrafeNach233Abs3 .ja .besteht = .nichtGeregelt ∧
     antragBerechtigt .betroffener = .besteht ∧ antragBerechtigt .staatsanwaltschaft = .besteht ∧ antragBerechtigt .vonAmtsWegen = .besteht ∧ antragBerechtigt .andere = .nichtGeregelt ∧
     ordnungsdeliktSchuldhaft true = .nichtGeregelt ∧ ordnungsdeliktSchuldhaft false = .ausgeschlossen ∧
     zeugeNachEntlassung true = .ausgeschlossen ∧ zeugeNachEntlassung false = .nichtGeregelt ∧
     beschuldigungAlsGrundlage .ja = .ausgeschlossen ∧ beschuldigungAlsGrundlage .nein = .nichtGeregelt ∧ beschuldigungAlsGrundlage .offen = .offen ∧
     entscheidungUeberOrdnungsstrafe235 .schoeffengericht = .besteht ∧ entscheidungUeberOrdnungsstrafe235 .vorsitzenderAllein = .ausgeschlossen ∧
     belehrungUeberRechte .ja = .besteht ∧ belehrungUeberRechte .nein = .nichtGeregelt ∧ belehrungUeberRechte .offen = .offen := by
-  decide
-
-/-- Brücke zu `StPO.ZwangsgewaltBeugemittelOrdnungsstrafen` (§ 94 Satz 4): Im Ermittlungsverfahren entscheidet über die Ordnungsstrafen des § 235 das Gericht; im Hauptverfahren das Schöffengericht, der Vorsitzende allein nicht. -/
-theorem ordnung_bruecke_94 :
-    ordnungsmassnahmeEntscheidung .paragraph235 .gericht = .besteht ∧ entscheidungUeberOrdnungsstrafe235 .schoeffengericht = .besteht ∧
-    entscheidungUeberOrdnungsstrafe235 .vorsitzenderAllein = .ausgeschlossen := by
   decide
 
 /-- Beispiele zu §§ 236 und 236a: Anwendungsbereich mit den Lesarten, Rechtssätze zum Verteidiger, Sanktionen, Wortentzug, Entziehung der Vertretungsbefugnis (ein und sechs Monate ja, null und sieben nein), Abmahnung. -/
@@ -703,15 +696,17 @@ theorem vertreter_beispiele_236 :
     aufforderungBeiWortentzug true = .besteht ∧ aufforderungBeiWortentzug false = .nichtGeregelt ∧
     vertagungNachAufforderung false false = .besteht ∧ vertagungNachAufforderung false true = .nichtGeregelt ∧ vertagungNachAufforderung true false = .nichtGeregelt ∧
     enthebungsbeschlussErforderlich true = .ausgeschlossen ∧ enthebungsbeschlussErforderlich false = .nichtGeregelt ∧
-    verteidigerVonAmtsWegenBeigeben false = .besteht ∧ verteidigerVonAmtsWegenBeigeben true = .nichtGeregelt ∧
+    verteidigerVonAmtsWegenBeigeben true false = .besteht ∧ verteidigerVonAmtsWegenBeigeben true true = .nichtGeregelt ∧
+    verteidigerVonAmtsWegenBeigeben false false = .nichtGeregelt ∧ verteidigerVonAmtsWegenBeigeben false true = .nichtGeregelt ∧
     entziehungDerVertretungsbefugnis .oberlandesgericht true .ja 1 = .besteht ∧ entziehungDerVertretungsbefugnis .oberlandesgericht true .ja 6 = .besteht ∧
     entziehungDerVertretungsbefugnis .oberlandesgericht true .ja 0 = .ausgeschlossen ∧ entziehungDerVertretungsbefugnis .oberlandesgericht true .ja 7 = .ausgeschlossen ∧
     entziehungDerVertretungsbefugnis .oberlandesgericht false .ja 3 = .nichtGeregelt ∧ entziehungDerVertretungsbefugnis .landesgericht true .ja 3 = .nichtGeregelt ∧
     entziehungDerVertretungsbefugnis .oberlandesgericht true .nein 3 = .nichtGeregelt ∧ entziehungDerVertretungsbefugnis .oberlandesgericht true .offen 3 = .offen ∧
     abmahnungsbefugnis .vorsitzenderAllein = .besteht ∧ abmahnungsbefugnis .schoeffengericht = .ausgeschlossen ∧
-    massnahmeBeiStandesvertreter true .ja true = .besteht ∧ massnahmeBeiStandesvertreter true .ja false = .nichtGeregelt ∧
-    massnahmeBeiStandesvertreter false .ja true = .nichtGeregelt ∧ massnahmeBeiStandesvertreter true .nein true = .nichtGeregelt ∧
-    massnahmeBeiStandesvertreter true .offen true = .offen := by
+    massnahmeBeiStandesvertreter true .ja true .vorsitzenderAllein = .besteht ∧ massnahmeBeiStandesvertreter true .ja false .vorsitzenderAllein = .nichtGeregelt ∧
+    massnahmeBeiStandesvertreter true .ja true .schoeffengericht = .nichtGeregelt ∧
+    massnahmeBeiStandesvertreter false .ja true .vorsitzenderAllein = .nichtGeregelt ∧ massnahmeBeiStandesvertreter true .nein true .vorsitzenderAllein = .nichtGeregelt ∧
+    massnahmeBeiStandesvertreter true .offen true .vorsitzenderAllein = .offen := by
   decide
 
 /-- Allsatz zu § 236 Abs 1: Eine Geldstrafe über 1 000 Euro (100 000 Cent) ist unter allen Umständen ausgeschlossen. -/

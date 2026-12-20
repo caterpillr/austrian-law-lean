@@ -53,7 +53,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **RS0120768 und ‚§ 245 Abs 2‘:** Der Rechtssatz stützt das Recht zu schweigen auf § 245 Abs 2; der Wortlaut des Absatzes verweist nur auf § 164 Abs 4. Das Modell rechnet die Aussagen des Rechtssatzes in `StPO.Verfahrensgrundsaetze.schluesseAusSchweigen` (§ 7 Abs 2) und verweist hier mit einer Brücke darauf.
+* **RS0120768 und ‚§ 245 Abs 2‘:** Der Rechtssatz stützt das Recht zu schweigen auf § 245 Abs 2; der Wortlaut des Absatzes verweist nur auf § 164 Abs 4. Das Modell rechnet die Aussagen des Rechtssatzes in `StPO.Verfahrensgrundsaetze.schluesseAusSchweigen` (§ 7 Abs 2) und verweist hier mit einer Brücke darauf (`bruecke_schweigen_245`: die Ergebnisse gelten über die Verweisnorm des Absatzes 2 für den Angeklagten).
 * **RS0101197 zu ‚privatrechtlichen Ansprüchen‘:** Der Rechtssatz stammt aus der Zeit vor der Neufassung des Hauptverfahrens und bezieht sich auf das Anhören des Beschuldigten zu den privatrechtlichen Ansprüchen (früher § 365 Abs 2). Das Modell übernimmt ihn für den heutigen Abs 1a als notwendige Bedingung der Entscheidung über die Ansprüche (Annahme, gestützt auf den Wortlaut ‚auch über die gegen ihn erhobenen privatrechtlichen Ansprüche zu vernehmen‘).
 * **RS0113446 und ‚§ 248 Abs 4‘:** Der Rechtssatz verweist für Vorhalte aus Zeugenaussagen auf § 248 Abs 4; der geltende § 248 hat nur drei Absätze (Modul `StPO.ZeugenvernehmungHauptverhandlung`). Das Modell rechnet nur den Kern (die Anführung bei der Vernehmung fällt nicht unter das Verlesungsverbot).
 * **‚In diesem Falle‘ in § 245 Abs 1 Satz 4:** Das Modell liest den Verweis als Abweichung von früheren Aussagen (Satz 3); dazu kommt die Verweigerung einer Antwort. Beide Fälle sind hinreichende Bedingungen der Befugnis.
@@ -63,7 +63,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 * **Vernehmung (`vernehmung_beispiele_245`):** Der Angeklagte wird nach dem Anklagevortrag vernommen; bei der Erklärung ‚nicht schuldig‘ eröffnet der Vorsitzende das Recht zur zusammenhängenden Erklärung; bei einer Abweichung wird er nach den Gründen befragt, der Vorsitzende kann Protokolle vorlesen und technische Aufnahmen vorführen lassen; Vorhalte fallen nicht unter das Verlesungsverbot des § 252.
 * **Privatrechtliche Ansprüche (`ansprueche_beispiele_245`):** Die Vernehmung dazu ist geboten; ohne Anhören keine Entscheidung.
-* **Verteidigerbesprechung und Schweigen (`besprechung_beispiele_245`, `bruecke_164_abs4_245`):** Besprechung ja, aber nicht über einzelne Antworten und nicht jederzeit; § 164 Abs 4 gilt für den Angeklagten.
+* **Verteidigerbesprechung und Schweigen (`besprechung_beispiele_245`, `bruecke_164_abs4_245`, `bruecke_schweigen_245`):** Besprechung ja, aber nicht über einzelne Antworten und nicht jederzeit; § 164 Abs 4 gilt für den Angeklagten (Verweisnorm: seine Ergebnisse gelten bei der Vernehmung des Angeklagten, für andere nicht).
 
 **Annahmen:** Alle Wertungen sind Eingaben; die Voreinstellung ist ‚offen‘.
 
@@ -78,7 +78,7 @@ Nicht gerechnet: der Inhalt der Anklage und der Erklärung des Angeklagten, die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 245 StPO, OGH RS0098061, RS0113446, RS0117390, RS0101197, RS0126899, RS0120768, RS0132356, RS0097675 | `vernehmung_beispiele_245`, `ansprueche_beispiele_245`, `besprechung_beispiele_245`, `bruecke_164_abs4_245`
+-- Modultabelle: § 245 StPO, OGH RS0098061, RS0113446, RS0117390, RS0101197, RS0126899, RS0120768, RS0132356, RS0097675 | `vernehmung_beispiele_245`, `ansprueche_beispiele_245`, `besprechung_beispiele_245`, `bruecke_164_abs4_245`, `bruecke_schweigen_245`
 
 namespace AustrianLawLean.StPO.VernehmungAngeklagterHauptverhandlung
 
@@ -138,10 +138,10 @@ def vernehmungUeberAnsprueche (privatrechtlicheAnspruecheGegenAngeklagtenErhoben
 def entscheidungUeberAnsprueche (angeklagterAngehoert : Bool) : Ausgang :=
   if angeklagterAngehoert then .nichtGeregelt else .ausgeschlossen
 
-/-- § 245 Abs 2: Für die Vernehmung des Angeklagten gilt § 164 Abs 4 (Verbot von Versprechungen, Drohungen und Zwangsmitteln, Anforderungen an die Fragen): Die Geltung besteht (`besteht`) bei der Vernehmung des Angeklagten, für andere Rollen sagt der Absatz nichts (`nichtGeregelt`). Brücke zu den Funktionen in `StPO.VernehmungBeschuldigter`.
+/-- § 245 Abs 2: Für die Vernehmung des Angeklagten gilt § 164 Abs 4 (Verbot von Versprechungen, Drohungen und Zwangsmitteln, Anforderungen an die Fragen): Verweisnorm. Bei der Vernehmung des Angeklagten gilt das Ergebnis der Prüfung nach § 164 Abs 4 (Eingabe: das Ergebnis einer Funktion aus `StPO.VernehmungBeschuldigter`, etwa `frageAlsZugestandenBehandelt` oder `vorhaltFrageNachAbs4`); für andere Rollen sagt der Absatz nichts (`nichtGeregelt`).
     * @key p245/abs2 -/
-def paragraph164Abs4Gilt (r : Rolle) : Ausgang :=
-  if r = .angeklagter then .besteht else .nichtGeregelt
+def paragraph164Abs4Gilt (r : Rolle) (ergebnisNachParagraph164Abs4 : Ausgang) : Ausgang :=
+  if r = .angeklagter then ergebnisNachParagraph164Abs4 else .nichtGeregelt
 
 /-- Worüber sich der Angeklagte mit dem Verteidiger bespricht. -/
 inductive Besprechungsgegenstand where
@@ -175,18 +175,27 @@ theorem ansprueche_beispiele_245 :
 
 /-- Beispiele zu § 245 Abs 2 und 3. -/
 theorem besprechung_beispiele_245 :
-    paragraph164Abs4Gilt .angeklagter = .besteht ∧ paragraph164Abs4Gilt .zeuge = .nichtGeregelt ∧
+    paragraph164Abs4Gilt .angeklagter .ausgeschlossen = .ausgeschlossen ∧ paragraph164Abs4Gilt .angeklagter .besteht = .besteht ∧
+    paragraph164Abs4Gilt .zeuge .ausgeschlossen = .nichtGeregelt ∧ paragraph164Abs4Gilt .verteidiger .besteht = .nichtGeregelt ∧
     besprechungMitVerteidiger .allgemein false = .besteht ∧ besprechungMitVerteidiger .allgemein true = .ausgeschlossen ∧
     besprechungMitVerteidiger .beantwortungEinzelnerFragen false = .ausgeschlossen ∧ besprechungMitVerteidiger .beantwortungEinzelnerFragen true = .ausgeschlossen := by
   decide
 
-/-- Brücke zu § 164 Abs 4 (`StPO.VernehmungBeschuldigter`) und § 7 Abs 2 (`StPO.Verfahrensgrundsaetze`): Für den Angeklagten gilt § 164 Abs 4; die Fragen, die den Beschuldigten als zugestanden behandeln, sind unzulässig, das Verteidigungsverhalten darf keinen Nachteil bringen, und eine Verurteilung darf nicht ausschließlich oder hauptsächlich auf das Schweigen gestützt werden. -/
+/-- Brücke zu § 164 Abs 4 (`StPO.VernehmungBeschuldigter`): Die Ergebnisse der Prüfung nach § 164 Abs 4 gelten über § 245 Abs 2 für den Angeklagten, nicht für andere Rollen. Die Fragen, die eine nicht zugestandene Tatsache als zugestanden behandeln, sind danach auch in der Hauptverhandlung unzulässig; Vorhaltfragen ohne Erforderlichkeit zum Verständnis des Zusammenhangs ebenso. -/
 theorem bruecke_164_abs4_245 :
-    paragraph164Abs4Gilt .angeklagter = .besteht ∧
-    VernehmungBeschuldigter.frageAlsZugestandenBehandelt true = .ausgeschlossen ∧
-    VernehmungBeschuldigter.vorhaltFrageNachAbs4 .ja = .nichtGeregelt ∧ VernehmungBeschuldigter.vorhaltFrageNachAbs4 .nein = .ausgeschlossen ∧
-    VernehmungBeschuldigter.nachteilAusVerteidigungsverhalten .nein = .ausgeschlossen ∧
-    Verfahrensgrundsaetze.schluesseAusSchweigen true .ja = .ausgeschlossen ∧ Verfahrensgrundsaetze.schluesseAusSchweigen false .nein = .ausgeschlossen := by
+    paragraph164Abs4Gilt .angeklagter (VernehmungBeschuldigter.frageAlsZugestandenBehandelt true) = .ausgeschlossen ∧
+    paragraph164Abs4Gilt .angeklagter (VernehmungBeschuldigter.frageAlsZugestandenBehandelt false) = .nichtGeregelt ∧
+    paragraph164Abs4Gilt .zeuge (VernehmungBeschuldigter.frageAlsZugestandenBehandelt true) = .nichtGeregelt ∧
+    paragraph164Abs4Gilt .angeklagter (VernehmungBeschuldigter.vorhaltFrageNachAbs4 .nein) = .ausgeschlossen ∧
+    paragraph164Abs4Gilt .angeklagter (VernehmungBeschuldigter.vorhaltFrageNachAbs4 .ja) = .nichtGeregelt ∧
+    paragraph164Abs4Gilt .zeuge (VernehmungBeschuldigter.vorhaltFrageNachAbs4 .nein) = .nichtGeregelt := by
+  decide
+
+/-- Brücke zu RS0120768 (`StPO.Verfahrensgrundsaetze.schluesseAusSchweigen`) und RS0132356 (`StPO.VernehmungBeschuldigter.nachteilAusVerteidigungsverhalten`): Der Rechtssatz stützt das Recht zu schweigen auf § 245 Abs 2; die Ergebnisse gelten damit in der Hauptverhandlung für den Angeklagten (über die Verweisnorm), nicht für andere Rollen. -/
+theorem bruecke_schweigen_245 :
+    paragraph164Abs4Gilt .angeklagter (Verfahrensgrundsaetze.schluesseAusSchweigen true .ja) = .ausgeschlossen ∧
+    paragraph164Abs4Gilt .angeklagter (VernehmungBeschuldigter.nachteilAusVerteidigungsverhalten .nein) = .ausgeschlossen ∧
+    paragraph164Abs4Gilt .zeuge (VernehmungBeschuldigter.nachteilAusVerteidigungsverhalten .nein) = .nichtGeregelt := by
   decide
 
 end AustrianLawLean.StPO.VernehmungAngeklagterHauptverhandlung

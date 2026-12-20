@@ -118,6 +118,9 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 * **‚Grundsätzlich‘ in § 248 Abs 1 Satz 1:** Das Modell liest den Satz als Regel mit Ausnahmen: Gilt eine Ausnahme (Eingabe), sagt der Satz nichts (‚nicht geregelt‘).
 * **‚Und deren Vertreter‘ in § 249 Abs 1 Satz 1:** Ob der Verteidiger ein ‚Vertreter‘ im Sinn des Satzes ist, sagt der Text nicht; das Modell nimmt die Lesart als Eingabe (`fragerecht`, Verteidiger).
+* **‚Nach Tunlichkeit‘ in § 249 Abs 1 Satz 2:** Wann die Gewährung in Abschnitten tunlich ist, sagt der Text nicht; das Modell nimmt die Tunlichkeit als Wertung und Eingabe (`fragenInAbschnitten`); bei großem Verfahrensumfang allein ist die Gewährung noch nicht angeordnet.
+* **‚Zeugen, Sachverständigen oder Mitangeklagten‘ in § 248 Abs 3:** Der Mitangeklagte ist eine eigene Eingabe (`moeglichkeitZurStellungnahme`), nicht die Rolle des Angeklagten, dem die Möglichkeit geboten wird.
+* **Wer fragt, § 249 Abs 1 Satz 1:** Der Satz nennt die übrigen Mitglieder des Schöffengerichts, die Beteiligten, Opfer und deren Vertreter; für alle anderen (Zeugen, Sachverständige) sagt er nichts, auch ohne Wort (`nichtGeregelt`), nur für die Genannten ist das Wort notwendig (‚nachdem‘).
 * **‚Opfer‘ in § 250 Abs 3 Satz 1:** Das Modell gibt die Eigenschaft ‚Opfer nach § 65 Z 1 lit a oder besonders schutzbedürftiges Opfer‘ als Eingabe; die Berechnung steht in `StPO.OpferSchutzInformation.besondersSchutzbeduerftig`.
 * **‚Sinngemäß‘ in § 250 Abs 3 Satz 1 zweiter Halbsatz:** Wie weit § 165 bei der Vernehmung anderer Zeugen sinngemäß gilt, sagt der Text nicht; das Modell nimmt die Lesart als Eingabe (`vernehmungNachParagraph165`).
 * **‚Während der Abhörung eines Zeugen oder eines Mitangeklagten‘ in § 250 Abs 1 Satz 1:** Das Modell liest den Wortlaut als Anlass für das Abtreten; er sagt nicht, ob das Abtreten auch bei der Vernehmung von Sachverständigen möglich ist (RS0098941 nennt Zeugen und Sachverständige für die Mitteilung).
@@ -137,7 +140,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 73 Mutanten, 70 gültig, 68 getötet, 2 überlebt, 3 ungültig. Die 2 Überlebenden vertauschen nur die Operanden von `Wertung.oder` (in `abklaerungInDerHauptverhandlung` und `abtretenZulaessig`); sie sind gleichwertig. Die Brückensätze `bruecke_vorzeitige_wuerdigung_248` und `bruecke_165_abs3_250` prüfen nur Definitionen anderer Module (`VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken`, `ZeugenAussagepflichtBefreiung.istZeuge`, `KontradiktorischeVernehmung.begegnungZuVermeiden` und `beteiligungBeschraenken`), die dort geprüft sind; ein Mutant in diesem Modul gibt es dafür nicht.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 82 Mutanten, 78 gültig, 74 getötet, 4 überlebt, 4 ungültig. Die 4 Überlebenden vertauschen die Operanden von `Wertung.oder` (in `abklaerungInDerHauptverhandlung` und `abtretenZulaessig`) und von `Wertung.und` (in `fragenInAbschnitten`) oder setzen die Lesart zu ‚sinngemäß‘ in `gelegenheitFuerNichtAnwesendeMitglieder` auf ‚offen‘ (nur `besteht` zählt, gleichwertig); sie sind gleichwertig. Die Mutanten des Reviews sind getötet: das Wort-Erfordernis nur für Beteiligte (`fragerecht` mit Zeugen, Sachverständigen und Verteidiger ohne Wort) und der Kreis in `vorgehenNach235`. Der Brückensatz `bruecke_165_abs3_250` verknüpft `vernehmungNachParagraph165` und `gelegenheitFuerNichtAnwesendeMitglieder` mit `KontradiktorischeVernehmung.begegnungZuVermeiden`; `beweisZurueckweisung` ruft `VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken` selbst auf.
 
 ## Nicht modelliert
 
@@ -146,7 +149,7 @@ Nicht gerechnet: die Belehrung im Einzelnen (§§ 156, 157), die Art der Fragest
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 247, 247a, 248, 249, 250, 251 StPO, OGH RS0131757, RS0127314, RS0115712, RS0096368, RS0113408, RS0121344, RS0098224, RS0098194, RS0098196, RS0097675, RS0097540, RS0118060, RS0126900, RS0133037, RS0121737, RS0097971, RS0133044, RS0098245, RS0116769, RS0098271, RS0098941, RS0098296, RS0098250, RS0098257, RS0098252, RS0110266, RS0098286 | `vernehmung_beispiele_247`, `video_beispiele_247a`, `vorgehen_beispiele_248`, `bruecke_vorzeitige_wuerdigung_248`, `fragerecht_beispiele_249`, `abtreten_beispiele_250`, `bruecke_165_abs3_250`, `entfernung_beispiele_251`
+-- Modultabelle: §§ 247, 247a, 248, 249, 250, 251 StPO, OGH RS0131757, RS0127314, RS0115712, RS0096368, RS0113408, RS0121344, RS0098224, RS0098194, RS0098196, RS0097675, RS0097540, RS0118060, RS0126900, RS0133037, RS0121737, RS0097971, RS0133044, RS0098245, RS0116769, RS0098271, RS0098941, RS0098296, RS0098250, RS0098257, RS0098252, RS0110266, RS0098286 | `vernehmung_beispiele_247`, `video_beispiele_247a`, `vorgehen_beispiele_248`, `fragerecht_beispiele_249`, `abtreten_beispiele_250`, `bruecke_165_abs3_250`, `entfernung_beispiele_251`
 
 namespace AustrianLawLean.StPO.ZeugenvernehmungHauptverhandlung
 
@@ -257,23 +260,15 @@ inductive Zurueckweisungsgrund where
   | sonstiger
   deriving DecidableEq, Repr
 
-/-- Rechtsprechung (RS0096368) zu § 248: Beweismittel, die der Wahrheitsermittlung in wesentlichen Punkten dienlich sein können, dürfen nicht ungenützt bleiben; es geht nicht an, einem Zeugen, ohne ihn gehört zu haben, die Glaubwürdigkeit abzusprechen, und ein Entlastungsbeweis darf nicht mit der Begründung zurückgewiesen werden, die Sachlage sei auf Grund der Belastungsbeweise ausreichend geklärt: Beide Gründe sind `ausgeschlossen`; für sonstige Gründe sagt der Rechtssatz nichts (`nichtGeregelt`). Brücke zu `StPO.VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken` (RS0096481).
+/-- Rechtsprechung (RS0096368) zu § 248: Beweismittel, die der Wahrheitsermittlung in wesentlichen Punkten dienlich sein können, dürfen nicht ungenützt bleiben; es geht nicht an, einem Zeugen, ohne ihn gehört zu haben, die Glaubwürdigkeit abzusprechen, und ein Entlastungsbeweis darf nicht mit der Begründung zurückgewiesen werden, die Sachlage sei auf Grund der Belastungsbeweise ausreichend geklärt: Beide Gründe sind `ausgeschlossen`; für sonstige Gründe sagt der Rechtssatz nichts (`nichtGeregelt`). Beide Gründe sind vorzeitig gewonnene Überzeugungen und werden über `StPO.VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken` (RS0096481) gerechnet.
     * Rechtsprechung zu § 248. -/
 def beweisZurueckweisung (grund : Zurueckweisungsgrund) : Ausgang :=
-  match grund with
-  | .glaubwuerdigkeitOhneVernehmungAbgesprochen | .sachlageDurchBelastungsbeweiseGeklaert => .ausgeschlossen
-  | .sonstiger => .nichtGeregelt
-
-/-- Wer über die Art der Befragung entscheidet. -/
-inductive Entscheider where
-  | vorsitzender
-  | schoeffengericht
-  deriving DecidableEq, Repr
+  VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken (grund != .sonstiger)
 
 /-- Rechtsprechung (RS0113408) zu §§ 248 ff: Werden von den Parteien in Hinsicht auf die Art der Befragung von Zeugen keine Anträge (§ 238) gestellt, fällt sie in die alleinige Kompetenz des Vorsitzenden, nicht des Gerichtshofs; wird ein Antrag gestellt, entscheidet nach § 238 das Schöffengericht.
     * Rechtsprechung zu § 248. -/
-def entscheiderUeberBefragung (antragNach238Gestellt : Bool) : Entscheider :=
-  if antragNach238Gestellt then .schoeffengericht else .vorsitzender
+def entscheiderUeberBefragung (antragNach238Gestellt : Bool) : VerhandlungsleitungOrdnung.Entscheidender :=
+  if antragNach238Gestellt then .schoeffengericht else .vorsitzenderAllein
 
 /-- Rechtsprechung (RS0113408) zu §§ 248 ff: Prozessleitende Verfügungen des Vorsitzenden zur Befragung sind nur dann Gegenstand einer Anfechtung vor dem Obersten Gerichtshof, wenn sie eine ausdrücklich mit Nichtigkeit bedrohte Gesetzesverletzung betreffen (notwendige Bedingung: sonst `ausgeschlossen`); § 250 Abs 3 sieht keine solche Nichtigkeit vor.
     * Rechtsprechung zu § 248. -/
@@ -302,12 +297,17 @@ def anwesenheitNachVernehmung (r : Rolle) (vomVorsitzendenEntlassen : Bool) : Au
 def einanderZurRedeStellen (beideZeugen wegenIhrerAussagen : Bool) : Ausgang :=
   if beideZeugen && wegenIhrerAussagen then .ausgeschlossen else .nichtGeregelt
 
-/-- § 248 Abs 3: Dem Angeklagten muss nach der Vernehmung eines jeden Zeugen, Sachverständigen oder Mitangeklagten die Möglichkeit zur Stellungnahme zu den jeweiligen Aussagen geboten werden: Die Pflicht besteht (`besteht`) nach der Vernehmung eines Zeugen, Sachverständigen oder Mitangeklagten; für andere Rollen sagt der Absatz nichts (`nichtGeregelt`).
+/-- Wer vernommen wurde, wenn der Angeklagte nach § 248 Abs 3 Stellung nehmen kann: der Mitangeklagte (eine eigene Rolle neben dem Angeklagten, dem die Möglichkeit geboten wird) oder eine Person in einer der Rollen. -/
+inductive Vernommener where
+  | mitangeklagter
+  | andere (r : Rolle)
+  deriving DecidableEq, Repr
+
+/-- § 248 Abs 3: Dem Angeklagten muss nach der Vernehmung eines jeden Zeugen, Sachverständigen oder Mitangeklagten die Möglichkeit zur Stellungnahme zu den jeweiligen Aussagen geboten werden: Die Pflicht besteht (`besteht`) nach der Vernehmung eines Zeugen, Sachverständigen oder Mitangeklagten; für andere Vernommene (auch den Angeklagten selbst, dem die Möglichkeit geboten wird) sagt der Absatz nichts (`nichtGeregelt`). Der Mitangeklagte ist eine eigene Eingabe und nicht die Rolle des Angeklagten.
     * @key p248/abs3 -/
-def moeglichkeitZurStellungnahme (nachVernehmungVon : Rolle) : Ausgang :=
-  match nachVernehmungVon with
-  | .zeuge | .sachverstaendiger | .angeklagter => .besteht
-  | _ => .nichtGeregelt
+def moeglichkeitZurStellungnahme : Vernommener → Ausgang
+  | .mitangeklagter | .andere .zeuge | .andere .sachverstaendiger => .besteht
+  | .andere _ => .nichtGeregelt
 
 /-- Beispiele zu § 248. -/
 theorem vorgehen_beispiele_248 :
@@ -320,7 +320,7 @@ theorem vorgehen_beispiele_248 :
     sachverstaendigerAbhoerungVerhinderbar .nein false = .nichtGeregelt ∧
     beweisZurueckweisung .glaubwuerdigkeitOhneVernehmungAbgesprochen = .ausgeschlossen ∧ beweisZurueckweisung .sachlageDurchBelastungsbeweiseGeklaert = .ausgeschlossen ∧
     beweisZurueckweisung .sonstiger = .nichtGeregelt ∧
-    entscheiderUeberBefragung false = .vorsitzender ∧ entscheiderUeberBefragung true = .schoeffengericht ∧
+    entscheiderUeberBefragung false = .vorsitzenderAllein ∧ entscheiderUeberBefragung true = .schoeffengericht ∧
     verfuegungVorOghAnfechtbar true = .nichtGeregelt ∧ verfuegungVorOghAnfechtbar false = .ausgeschlossen ∧
     abklaerungInDerHauptverhandlung .nein .nein = .besteht ∧ abklaerungInDerHauptverhandlung .ja .ja = .besteht ∧
     abklaerungInDerHauptverhandlung .ja .nein = .nichtGeregelt ∧ abklaerungInDerHauptverhandlung .ja .offen = .offen ∧
@@ -329,14 +329,9 @@ theorem vorgehen_beispiele_248 :
     anwesenheitNachVernehmung .zeuge false = .besteht ∧ anwesenheitNachVernehmung .sachverstaendiger false = .besteht ∧
     anwesenheitNachVernehmung .zeuge true = .ausgeschlossen ∧ anwesenheitNachVernehmung .verteidiger false = .nichtGeregelt ∧
     einanderZurRedeStellen true true = .ausgeschlossen ∧ einanderZurRedeStellen true false = .nichtGeregelt ∧ einanderZurRedeStellen false true = .nichtGeregelt ∧
-    moeglichkeitZurStellungnahme .zeuge = .besteht ∧ moeglichkeitZurStellungnahme .sachverstaendiger = .besteht ∧
-    moeglichkeitZurStellungnahme .angeklagter = .besteht ∧ moeglichkeitZurStellungnahme .privatbeteiligter = .nichtGeregelt := by
-  decide
-
-/-- Brücke zu `StPO.VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken` (RS0096481) und zu `StPO.ZeugenAussagepflichtBefreiung.istZeuge`: Ein Beweis darf nicht auf Grund einer vorzeitig gewonnenen Überzeugung zurückgewiesen werden; ein Angeklagter der Hauptverhandlung ist nicht Zeuge. -/
-theorem bruecke_vorzeitige_wuerdigung_248 :
-    VerhandlungsleitungOrdnung.beweisverfahrenVorzeitigEinschraenken true = beweisZurueckweisung .sachlageDurchBelastungsbeweiseGeklaert ∧
-    ZeugenAussagepflichtBefreiung.istZeuge true true true = .ausgeschlossen := by
+    moeglichkeitZurStellungnahme (.andere .zeuge) = .besteht ∧ moeglichkeitZurStellungnahme (.andere .sachverstaendiger) = .besteht ∧
+    moeglichkeitZurStellungnahme .mitangeklagter = .besteht ∧ moeglichkeitZurStellungnahme (.andere .angeklagter) = .nichtGeregelt ∧
+    moeglichkeitZurStellungnahme (.andere .privatbeteiligter) = .nichtGeregelt := by
   decide
 
 /-! ## § 249: Fragerecht -/
@@ -346,16 +341,26 @@ theorem bruecke_vorzeitige_wuerdigung_248 :
 def alsAntragAufzufassen (deutlichUndBestimmtFormuliert : Bool) : Ausgang :=
   if deutlichUndBestimmtFormuliert then .nichtGeregelt else .ausgeschlossen
 
-/-- § 249 Abs 1 Satz 1: Außer dem Vorsitzenden sind auch die übrigen Mitglieder des Schöffengerichts, die Beteiligten des Verfahrens und Opfer sowie deren Vertreter befugt, an jede zu vernehmende Person, nachdem sie das Wort hiezu vom Vorsitzenden erhalten haben, Fragen zu stellen: Die Befugnis besteht (`besteht`), wenn das Wort erteilt ist, für Beteiligte (Brücke zu `StPO.VorbereitungHauptverhandlung.beteiligterDesHauptverfahrens`), Opfer und Vertreter von Beteiligten; ohne Wort ist sie `ausgeschlossen` (notwendige Bedingung: ‚nachdem‘). Ob der Verteidiger ‚Vertreter‘ ist, ist eine Lesart (`offen` bleibt `offen`); für andere Rollen sagt der Satz nichts (`nichtGeregelt`).
+/-- Wer nach § 249 Abs 1 Satz 1 fragen will: ein übriges Mitglied des Schöffengerichts, ein Vertreter des Opfers oder eine Person in einer der Rollen. -/
+inductive Fragender where
+  | uebrigesMitgliedDesSchoeffengerichts
+  | vertreterDesOpfers
+  | rolle (r : Rolle)
+  deriving DecidableEq, Repr
+
+/-- § 249 Abs 1 Satz 1: Außer dem Vorsitzenden sind auch die übrigen Mitglieder des Schöffengerichts, die Beteiligten des Verfahrens und Opfer sowie deren Vertreter befugt, an jede zu vernehmende Person, nachdem sie das Wort hiezu vom Vorsitzenden erhalten haben, Fragen zu stellen: Zuerst ist die Person einer genannten Gruppe zuzuordnen: übrige Mitglieder des Schöffengerichts, Beteiligte (Brücke zu `StPO.VorbereitungHauptverhandlung.beteiligterDesHauptverfahrens`), Opfer und Vertreter von Beteiligten oder des Opfers. Für sie besteht die Befugnis (`besteht`), wenn das Wort erteilt ist, und ist `ausgeschlossen`, wenn das Wort fehlt (notwendige Bedingung: ‚nachdem‘). Ob der Verteidiger ‚Vertreter‘ ist, ist eine Lesart (`offen` bleibt `offen`; `nein` ist `nichtGeregelt`). Für alle übrigen (Zeugen, Sachverständige, der Vorsitzende selbst) sagt der Satz nichts (`nichtGeregelt`), auch ohne Wort.
     * @key p249/abs1/satz1 -/
-def fragerecht (r : Rolle) (wortVomVorsitzendenErteilt : Bool) (verteidigerIstVertreter : Wertung) : Ausgang :=
-  if !wortVomVorsitzendenErteilt then .ausgeschlossen
-  else if beteiligterDesHauptverfahrens r = .besteht then .besteht
-  else
-    match r with
-    | .opfer | .vertreterEinesBeteiligten => .besteht
-    | .verteidiger => vonWertungHinreichend verteidigerIstVertreter
-    | _ => .nichtGeregelt
+def fragerecht (f : Fragender) (wortVomVorsitzendenErteilt : Bool) (verteidigerIstVertreter : Wertung) : Ausgang :=
+  let mitWort : Ausgang := if wortVomVorsitzendenErteilt then .besteht else .ausgeschlossen
+  match f with
+  | .uebrigesMitgliedDesSchoeffengerichts | .vertreterDesOpfers => mitWort
+  | .rolle .verteidiger =>
+    match verteidigerIstVertreter with
+    | .ja => mitWort
+    | .nein => .nichtGeregelt
+    | .offen => .offen
+  | .rolle r =>
+    if beteiligterDesHauptverfahrens r = .besteht || r = .opfer || r = .vertreterEinesBeteiligten then mitWort else .nichtGeregelt
 
 /-- Rechtsprechung (RS0133037) zu § 249 Abs 1: § 249 Abs 1 ist nicht dahin zu verstehen, dass den Beteiligten zwecks direkter Befragung von Zeugen nur ‚ausnahmsweise‘ das Wort zu erteilen ist: Die Beschränkung auf Ausnahmefälle ist `ausgeschlossen`, wenn die Beteiligten direkt befragen wollen; sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 249. -/
@@ -372,10 +377,10 @@ def anspruchAufBestimmteFormDesFragerechts (verlangtBestimmteForm : Bool) : Ausg
 def nichtigkeitWegenFragerecht (fragerechtAnVonPrivatbeteiligterBeauftragtenZeugenGewaehrt : Bool) : Ausgang :=
   if fragerechtAnVonPrivatbeteiligterBeauftragtenZeugenGewaehrt then .ausgeschlossen else .nichtGeregelt
 
-/-- § 249 Abs 1 Satz 2: Bei großem Verfahrensumfang ist dies nach Tunlichkeit zu thematisch zusammenhängenden Abschnitten zu gewähren: Die Gewährung in Abschnitten besteht (`besteht`), wenn der Verfahrensumfang groß ist (hinreichende Bedingung), sonst `nichtGeregelt`.
+/-- § 249 Abs 1 Satz 2: Bei großem Verfahrensumfang ist dies nach Tunlichkeit zu thematisch zusammenhängenden Abschnitten zu gewähren: Die Gewährung in Abschnitten besteht (`besteht`), wenn der Verfahrensumfang groß ist und es tunlich ist (beides hinreichend, zusammen; ‚nach Tunlichkeit‘ ist eine Wertung und Eingabe); steht die Tunlichkeit offen, bleibt es `offen`; sonst `nichtGeregelt` (eine Sollvorschrift ohne Rechtsfolge ist kein Ausschlussgrund).
     * @key p249/abs1/satz2 -/
-def fragenInAbschnitten (grosserVerfahrensumfang : Wertung) : Ausgang :=
-  vonWertungHinreichend grosserVerfahrensumfang
+def fragenInAbschnitten (grosserVerfahrensumfang tunlich : Wertung) : Ausgang :=
+  vonWertungHinreichend (Wertung.und grosserVerfahrensumfang tunlich)
 
 /-- § 249 Abs 2 Satz 1: Der Vorsitzende hat unzulässige Fragen zurückzuweisen (Pflicht `besteht`, wenn die Frage unzulässig ist; sonst `nichtGeregelt`).
     * @key p249/abs2 -/
@@ -389,7 +394,7 @@ def unangemesseneFrageUntersagbar (frageErscheintUnangemessen : Wertung) : Ausga
 
 /-- Rechtsprechung (RS0097971) zu § 249 Abs 2: Die Zurückweisung von Fragen durch den Vorsitzenden erfolgt, wenn ein Antrag nach § 238 gestellt ist, durch Zwischenerkenntnis des Gerichtshofs; sonst entscheidet der Vorsitzende (Brücke zu `entscheiderUeberBefragung`).
     * Rechtsprechung zu § 249. -/
-def zurueckweisungDurchZwischenerkenntnis (antragNach238Gestellt : Bool) : Entscheider :=
+def zurueckweisungDurchZwischenerkenntnis (antragNach238Gestellt : Bool) : VerhandlungsleitungOrdnung.Entscheidender :=
   entscheiderUeberBefragung antragNach238Gestellt
 
 /-- § 249 Abs 3 Satz 1: Der Angeklagte kann zur Befragung eines Sachverständigen eine Person mit besonderem Fachwissen beiziehen, der ein Sitz neben dem Verteidiger zu gestatten ist: Die Beiziehung besteht (`besteht`) für den Angeklagten bei der Befragung eines Sachverständigen; für andere Rollen oder Befragungen sagt der Satz nichts (`nichtGeregelt`).
@@ -413,18 +418,26 @@ def fachpersonDarf : Fachpersonhandlung → Ausgang
 /-- Beispiele zu § 249. -/
 theorem fragerecht_beispiele_249 :
     alsAntragAufzufassen true = .nichtGeregelt ∧ alsAntragAufzufassen false = .ausgeschlossen ∧
-    fragerecht .staatsanwaltschaft true .nein = .besteht ∧ fragerecht .angeklagter true .nein = .besteht ∧ fragerecht .privatbeteiligter true .nein = .besteht ∧
-    fragerecht .opfer true .nein = .besteht ∧ fragerecht .vertreterEinesBeteiligten true .nein = .besteht ∧
-    fragerecht .staatsanwaltschaft false .nein = .ausgeschlossen ∧
-    fragerecht .verteidiger true .ja = .besteht ∧ fragerecht .verteidiger true .nein = .nichtGeregelt ∧ fragerecht .verteidiger true .offen = .offen ∧
-    fragerecht .zeuge true .ja = .nichtGeregelt ∧
+    fragerecht (.rolle .staatsanwaltschaft) true .nein = .besteht ∧ fragerecht (.rolle .angeklagter) true .nein = .besteht ∧
+    fragerecht (.rolle .privatbeteiligter) true .nein = .besteht ∧
+    fragerecht (.rolle .opfer) true .nein = .besteht ∧ fragerecht (.rolle .vertreterEinesBeteiligten) true .nein = .besteht ∧
+    fragerecht .vertreterDesOpfers true .nein = .besteht ∧ fragerecht .uebrigesMitgliedDesSchoeffengerichts true .nein = .besteht ∧
+    fragerecht (.rolle .staatsanwaltschaft) false .nein = .ausgeschlossen ∧ fragerecht (.rolle .opfer) false .nein = .ausgeschlossen ∧
+    fragerecht (.rolle .vertreterEinesBeteiligten) false .nein = .ausgeschlossen ∧ fragerecht .vertreterDesOpfers false .nein = .ausgeschlossen ∧
+    fragerecht .uebrigesMitgliedDesSchoeffengerichts false .nein = .ausgeschlossen ∧
+    fragerecht (.rolle .verteidiger) true .ja = .besteht ∧ fragerecht (.rolle .verteidiger) false .ja = .ausgeschlossen ∧
+    fragerecht (.rolle .verteidiger) true .nein = .nichtGeregelt ∧ fragerecht (.rolle .verteidiger) false .nein = .nichtGeregelt ∧
+    fragerecht (.rolle .verteidiger) true .offen = .offen ∧
+    fragerecht (.rolle .zeuge) true .ja = .nichtGeregelt ∧ fragerecht (.rolle .zeuge) false .ja = .nichtGeregelt ∧
+    fragerecht (.rolle .sachverstaendiger) false .ja = .nichtGeregelt ∧
     wortFuerDirekteBefragung true true = .ausgeschlossen ∧ wortFuerDirekteBefragung true false = .nichtGeregelt ∧ wortFuerDirekteBefragung false true = .nichtGeregelt ∧
     anspruchAufBestimmteFormDesFragerechts true = .ausgeschlossen ∧ anspruchAufBestimmteFormDesFragerechts false = .nichtGeregelt ∧
     nichtigkeitWegenFragerecht true = .ausgeschlossen ∧ nichtigkeitWegenFragerecht false = .nichtGeregelt ∧
-    fragenInAbschnitten .ja = .besteht ∧ fragenInAbschnitten .nein = .nichtGeregelt ∧
+    fragenInAbschnitten .ja .ja = .besteht ∧ fragenInAbschnitten .ja .nein = .nichtGeregelt ∧ fragenInAbschnitten .nein .ja = .nichtGeregelt ∧
+    fragenInAbschnitten .ja .offen = .offen ∧ fragenInAbschnitten .offen .ja = .offen ∧
     unzulaessigeFrageZurueckzuweisen .ja = .besteht ∧ unzulaessigeFrageZurueckzuweisen .nein = .nichtGeregelt ∧
     unangemesseneFrageUntersagbar .ja = .besteht ∧ unangemesseneFrageUntersagbar .offen = .offen ∧
-    zurueckweisungDurchZwischenerkenntnis true = .schoeffengericht ∧ zurueckweisungDurchZwischenerkenntnis false = .vorsitzender ∧
+    zurueckweisungDurchZwischenerkenntnis true = .schoeffengericht ∧ zurueckweisungDurchZwischenerkenntnis false = .vorsitzenderAllein ∧
     fachpersonBeiziehbar .angeklagter true = .besteht ∧ fachpersonBeiziehbar .angeklagter false = .nichtGeregelt ∧ fachpersonBeiziehbar .zeuge true = .nichtGeregelt ∧
     fachpersonDarf .verteidigerBeiFragestellungUnterstuetzen = .besteht ∧ fachpersonDarf .selbstFragenZuBefundUndGutachten = .besteht ∧
     fachpersonDarf .andereHandlung = .nichtGeregelt := by
@@ -484,10 +497,10 @@ def vernehmungNachParagraph165 (opferNachParagraph65Z1LitAOderBesondersSchutzbed
   if opferNachParagraph65Z1LitAOderBesondersSchutzbeduerftig && antragGestellt then .besteht
   else vonWertungHinreichend sinngemaessGiltAuchFuerSonstigeZeugen
 
-/-- § 250 Abs 3 Satz 2: Dabei hat der Vorsitzende auch den bei der Befragung nicht anwesenden Mitgliedern des Schöffengerichts Gelegenheit zu geben, die Vernehmung des Zeugen mitzuverfolgen und den Zeugen zu befragen (`besteht`, wenn eine Vernehmung nach § 165 Abs 3 stattfindet; sonst `nichtGeregelt`).
+/-- § 250 Abs 3 Satz 2: Dabei hat der Vorsitzende auch den bei der Befragung nicht anwesenden Mitgliedern des Schöffengerichts Gelegenheit zu geben, die Vernehmung des Zeugen mitzuverfolgen und den Zeugen zu befragen: ‚Dabei‘ ist die Vernehmung auf die in § 165 Abs 3 beschriebene Art (Satz 1, Opfer auf Antrag); die Gelegenheit besteht (`besteht`), wenn Satz 1 eine solche Vernehmung ergibt (`vernehmungNachParagraph165`, ohne die Lesart zu ‚sinngemäß‘), sonst `nichtGeregelt`.
     * @key p250/abs3/satz2 -/
-def gelegenheitFuerNichtAnwesendeMitglieder (vernehmungNach165Abs3 : Bool) : Ausgang :=
-  if vernehmungNach165Abs3 then .besteht else .nichtGeregelt
+def gelegenheitFuerNichtAnwesendeMitglieder (opferNachParagraph65Z1LitAOderBesondersSchutzbeduerftig antragGestellt : Bool) : Ausgang :=
+  if vernehmungNachParagraph165 opferNachParagraph65Z1LitAOderBesondersSchutzbeduerftig antragGestellt .nein = .besteht then .besteht else .nichtGeregelt
 
 /-- Beispiele zu § 250. -/
 theorem abtreten_beispiele_250 :
@@ -504,13 +517,15 @@ theorem abtreten_beispiele_250 :
     vernehmungNachParagraph165 true true .nein = .besteht ∧ vernehmungNachParagraph165 true false .nein = .nichtGeregelt ∧
     vernehmungNachParagraph165 false true .ja = .besteht ∧ vernehmungNachParagraph165 false true .nein = .nichtGeregelt ∧
     vernehmungNachParagraph165 false true .offen = .offen ∧
-    gelegenheitFuerNichtAnwesendeMitglieder true = .besteht ∧ gelegenheitFuerNichtAnwesendeMitglieder false = .nichtGeregelt := by
+    gelegenheitFuerNichtAnwesendeMitglieder true true = .besteht ∧ gelegenheitFuerNichtAnwesendeMitglieder true false = .nichtGeregelt ∧
+    gelegenheitFuerNichtAnwesendeMitglieder false true = .nichtGeregelt := by
   decide
 
-/-- Brücke zu `StPO.KontradiktorischeVernehmung` (§ 165 Abs 3): Bei der Vernehmung nach § 165 Abs 3 ist die Begegnung des Zeugen mit dem Beschuldigten möglichst zu vermeiden und die Beteiligung beschränkt. -/
+/-- Brücke zu `StPO.KontradiktorischeVernehmung.begegnungZuVermeiden` (§ 165 Abs 3 Satz 3): Wird ein Opfer auf Antrag nach § 250 Abs 3 Satz 1 auf die in § 165 Abs 3 beschriebene Art vernommen, so ist die Begegnung mit dem Beschuldigten möglichst zu vermeiden, und die nicht anwesenden Mitglieder des Schöffengerichts erhalten die Gelegenheit nach Satz 2; ohne eine solche Vernehmung folgt weder das eine noch das andere. -/
 theorem bruecke_165_abs3_250 :
-    KontradiktorischeVernehmung.begegnungZuVermeiden true = .besteht ∧ KontradiktorischeVernehmung.begegnungZuVermeiden false = .nichtGeregelt ∧
-    KontradiktorischeVernehmung.beteiligungBeschraenken .ja .nein = .besteht := by
+    ∀ o a : Bool,
+      (KontradiktorischeVernehmung.begegnungZuVermeiden (decide (vernehmungNachParagraph165 o a .nein = .besteht)) = .besteht ↔ (o && a) = true) ∧
+      (gelegenheitFuerNichtAnwesendeMitglieder o a = .besteht ↔ (o && a) = true) := by
   decide
 
 /-! ## § 251: Erneute Vernehmung nach Entfernung -/
