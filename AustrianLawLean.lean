@@ -747,6 +747,7 @@ import AustrianLawLean.EMRK.Zwangsarbeit
 import AustrianLawLean.EnAbgVergG.Verguetung
 import AustrianLawLean.Energieabgaben.Gemeinsam
 import AustrianLawLean.EO.Antraege50
+import AustrianLawLean.EO.Aufschiebung153
 import AustrianLawLean.EO.Aufschiebung42
 import AustrianLawLean.EO.Beschluesse60
 import AustrianLawLean.EO.Bestellung99
@@ -755,6 +756,7 @@ import AustrianLawLean.EO.Bewilligung7
 import AustrianLawLean.EO.Bewilligungsverfahren54b
 import AustrianLawLean.EO.Ediktsdatei71
 import AustrianLawLean.EO.Einstellung128
+import AustrianLawLean.EO.Einstellung148
 import AustrianLawLean.EO.Einstellung39
 import AustrianLawLean.EO.Einwendungen35
 import AustrianLawLean.EO.Ertraege113
@@ -768,11 +770,13 @@ import AustrianLawLean.EO.Pfandrecht88
 import AustrianLawLean.EO.Rechnungslegung83
 import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.EO.Saeumnis55a
+import AustrianLawLean.EO.Schaetzung140
 import AustrianLawLean.EO.Taetigkeit81
 import AustrianLawLean.EO.Unterhaltsexekution
 import AustrianLawLean.EO.Verbindung23
 import AustrianLawLean.EO.Verbindung33
 import AustrianLawLean.EO.Vermoegensverzeichnis47
+import AustrianLawLean.EO.Versteigerung133
 import AustrianLawLean.EO.Versteigerung84a
 import AustrianLawLean.EO.Verteilung122
 import AustrianLawLean.EO.Verwalter79

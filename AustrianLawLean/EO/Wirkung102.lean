@@ -83,6 +83,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 102 (0 Treffer), § 103 (7 
 
 * **Beschreibung bei hinterlegter Urkunde (§ 102 Abs 1 Satz 3):** Satz 3 sagt nicht, ob die pfandweise Beschreibung nur für das Superädifikat des Satzes 1 (ohne hinterlegte Urkunde) oder für jedes Superädifikat anzuordnen ist; Abs 2, Abs 3 und § 104 Abs 2 setzen die Anmerkung im Protokoll für jedes Superädifikat voraus. Lesart als Eingabe (`Lesart102`, `beschreibung102_lesarten`).
 * **‚nur im Wege der Zwangsverwaltung‘ (§ 103 Abs 1):** Das ‚nur‘ trägt den Ausschluss der anderen Wege (`ertraegnisse103`). Ob eine Exekution im selben Zeitpunkt wie die Anmerkung früher ist, sagt der Text nicht (`offen`).
+* **‚Liegenschaft‘ und § 131 (§ 98 Abs 2 über `gegenErwerber102`, § 104 Abs 1):** Ob die Bestimmungen mit dem Wort ‚Liegenschaft‘ beim Anteil und beim Baurecht anderes bestimmen, sagt der Text nicht; die Frage ist Eingabe (Wertung) und rechnet über `Zwangsverwaltung97.liegenschaft131` wie `Einstellung128.verweis131`. Das Superädifikat regeln § 102 Abs 3 und § 104 Abs 2 selbst.
 * **Gleicher Zeitpunkt (§ 104 Abs 1 Satz 2):** ‚erst nach diesem Zeitpunkte‘ erfasst den gleichen Zeitpunkt nicht; dazu § 29 Abs 2 GBG (`vorrang104`: ‚nicht geregelt‘).
 * **‚zur Zeit der Bewilligung‘ (§ 105 Abs 1 Satz 1):** Gerechnet wird nach Tagen; Einzug oder Auszug am Tag der Bewilligung bleibt `offen` (`wohnt105`).
 * **Räumung (§ 105 Abs 2):** Abs 2 schließt die Räumung aus, solange die Gesundheit gefährdet ist; die Befugnis zur Räumung selbst (Entziehung nach Abs 1 Satz 3) ist Eingabe (`raeumung105`).
@@ -93,10 +94,10 @@ Das Modul `Wirkung102` bildet §§ 102 bis 105 EO in Definitionen und Sätzen ab
 
 * **Superädifikat und § 297 ABGB (`gegenstand297_superaedifikat`, `gegenstand297_teil`, `anmerkungZeitpunkt102_superaedifikat`):** Für alle Lesarten und Bauwerke, die § 297 ABGB nicht dem Grundstück zuordnet, gilt § 102 (pfandweise Beschreibung, Anmerkung im Protokoll) und nicht § 98 (bücherliche Anmerkung); für die übrigen umgekehrt.
 * **§ 102 und § 98 (`anmerkung102_ergaenzt_98`):** Für alle Objekte ordnet nach der Bewilligung genau eine der beiden Bestimmungen die Anmerkung an.
-* **Erwerber (`gegenErwerber102_wie_98`, `gegenErwerber102_beispiele`):** Für alle Einleitungen einer Liegenschaft oder eines Superädifikats wirkt die Zwangsverwaltung gegen jeden späteren Erwerber, gleich ob im Grundbuch oder im Protokoll angemerkt. Beim Baurecht und beim Liegenschaftsanteil ist die Wirkung nach § 98 Abs 2 `offen` (Wortlautfrage in `EO.Zwangsverwaltung97`).
+* **Erwerber (`gegenErwerber102_wie_98`, `gegenErwerber102_beispiele`):** Für alle Einleitungen einer Liegenschaft oder eines Superädifikats wirkt die Zwangsverwaltung gegen jeden späteren Erwerber, gleich ob im Grundbuch oder im Protokoll angemerkt. Beim Baurecht und beim Liegenschaftsanteil rechnet die Wirkung nach § 98 Abs 2 über § 131 mit der Wertung als Eingabe (ohne andere Bestimmung wie bei der Liegenschaft, offen `offen`, anders bestimmt ‚nicht geregelt‘; Wortlautfrage in `EO.Zwangsverwaltung97`).
 * **Erträgnisse (`ertraegnisse103_entzogen`, `ertraegnisse103_beispiele`):** Für alle Einleitungen ist nach der Anmerkung die Exekution auf die Erträgnisse auf anderem Weg ausgeschlossen (RS0123188), früher erworbene Rechte bleiben unberührt.
 * **Beitritt (`weitererGlaeubiger103_keine_besondere`, `weitererGlaeubiger103_beispiele`):** Für alle Eingaben gibt es keine besondere Zwangsverwaltung; weitere Gläubiger treten bei.
-* **Priorität (`zeitpunkt104_wie_anmerkung`, `vorrang104_rang`, `vorrang104_nicht_wechselseitig`):** Für alle Einleitungen ohne Bewilligung durch das Buchgericht ist der Zeitpunkt der Priorität der der Anmerkung; beitretende Gläubiger haben je eigenen Rang (RS0121903); zwei Gläubiger gehen einander nie wechselseitig vor.
+* **Priorität (`zeitpunkt104_wie_anmerkung`, `vorrang104_rang`, `vorrang104_nicht_wechselseitig`):** Für alle Einleitungen ohne Bewilligung durch das Buchgericht ist der Zeitpunkt der Priorität der der Anmerkung; beitretende Gläubiger haben je eigenen Rang (RS0121903); zwei Gläubiger gehen einander für alle Wertungen und Gegenstände nie wechselseitig vor. Beim Anteil und beim Baurecht rechnet der Vorrang über § 131 (`vorrang104_beispiele`).
 * **Wohnräume (`wohnt105_beispiele`, `ueberlassung105_spannung`, `ueberlassung105_wohnt`, `entscheidung105_lesarten`):** Bewilligt am 1. 12. 2026: eingezogen 2020 und geblieben `ja`, am 30. 11. ausgezogen `nein`, am Tag der Bewilligung `offen`. Für alle Sichten sind die unentbehrlichen Räume zu überlassen, wenn er dort wohnt.
 * **Räumung (`raeumung105_beispiele`):** Bei Gefährdung der Gesundheit ist die Räumung ausgeschlossen, auch nach einer Entziehung auf Antrag wegen Gefährdung der Verwaltung; ohne Gefährdung bleibt die Befugnis, bei ungewisser Gefährdung `offen`.
 
@@ -118,6 +119,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 98 Mutanten, 79 gültig, 54
 * `ertraegnisse103` und `weitererGlaeubiger103` mit vertauschten Argumenten von `GBG.Rangordnung.gleicherRang`: die Gleichheit ist symmetrisch.
 
 Handmutanten (Definitionen ohne gültigen Mutanten und Sätze ohne brechenden Mutanten): `gegenstand297` in beide Richtungen, `entscheidung105` dreifach, `raeumung105` (Gesundheit gefährdet auf `offen`), `ueberlassungNach105` (Unentbehrlichkeit übergangen): alle sieben getötet.
+
+Nachlauf in Paket 9 (`vorrang104` und `gegenErwerber102` mit der Wertung nach § 131 über `Zwangsverwaltung97.liegenschaft131`; das Superädifikat bleibt bei § 104 Abs 2 und § 102), `--def` für beide, `-j 1`: 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition).
 
 ## Nicht modelliert
 
@@ -191,10 +194,10 @@ def beschreibung102 (g : Gegenstand97) (urkundeHinterlegt bewilligt : Bool) : Au
 def anmerkungZeitpunkt102 (e : Einleitung97) (protokoll : Option Nat) : Option Nat :=
   if buecherlich97 e.gegenstand then e.anmerkung else protokoll
 
-/-- **§ 102 Abs 3 mit § 98 Abs 2:** Kann die bewilligte Zwangsverwaltung gegen den Erwerber durchgeführt werden? Beim Superädifikat ‚sobald die Bewilligung der Zwangsverwaltung angemerkt wurde … gegen jeden späteren Erwerber‘: angemerkt im Protokoll und der Erwerb (Zeitpunkt, im selben Maß wie die Anmerkung) später (`GBG.Rangordnung.geht_vor`; gleicher Zeitpunkt ist nicht später): `besteht`; sonst sagt Abs 3 nichts. Beim Objekt im öffentlichen Buch rechnet § 98 Abs 2 (`Zwangsverwaltung97.wirkung98`, ohne angemerkte Rangordnung; beim Baurecht und beim Anteil `offen`).
+/-- **§ 102 Abs 3 mit § 98 Abs 2:** Kann die bewilligte Zwangsverwaltung gegen den Erwerber durchgeführt werden? Beim Superädifikat ‚sobald die Bewilligung der Zwangsverwaltung angemerkt wurde … gegen jeden späteren Erwerber‘: angemerkt im Protokoll und der Erwerb (Zeitpunkt, im selben Maß wie die Anmerkung) später (`GBG.Rangordnung.geht_vor`; gleicher Zeitpunkt ist nicht später): `besteht`; sonst sagt Abs 3 nichts. Beim Objekt im öffentlichen Buch rechnet § 98 Abs 2 (`Zwangsverwaltung97.wirkung98`, ohne angemerkte Rangordnung; beim Baurecht und beim Anteil über § 131, ob das Gesetz anderes bestimmt, ist Eingabe).
     * @key p102/abs3 -/
-def gegenErwerber102 (e : Einleitung97) (protokoll : Option Nat) (erwerb : Nat) : Ausgang :=
-  if buecherlich97 e.gegenstand then Zwangsverwaltung97.wirkung98 e none erwerb
+def gegenErwerber102 (andersBestimmt : Wertung) (e : Einleitung97) (protokoll : Option Nat) (erwerb : Nat) : Ausgang :=
+  if buecherlich97 e.gegenstand then Zwangsverwaltung97.wirkung98 andersBestimmt e none erwerb
   else match protokoll with
     | some p => if GBG.Rangordnung.geht_vor p erwerb then .besteht else .nichtGeregelt
     | none => .nichtGeregelt
@@ -274,13 +277,14 @@ inductive Person104 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 104 Abs 1 Satz 2:** Geht der betreibende Gläubiger mit seiner Forderung samt Nebengebühren aus den Erträgnissen der Person vor? Ist sein Zeitpunkt (`zeitpunkt104`) früher als der, in dem die Person ‚erst nach diesem Zeitpunkte‘ bücherliche Rechte erwirbt oder die Zwangsverwaltung erwirkt (`GBG.Rangordnung.geht_vor`): `besteht`; sonst und für andere Personen sagt Satz 2 nichts (gleicher Zeitpunkt: § 29 Abs 2 GBG, `GBG.Rangordnung.gleicherRang`).
+/-- **§ 104 Abs 1 Satz 2:** Geht der betreibende Gläubiger mit seiner Forderung samt Nebengebühren aus den Erträgnissen der Person vor? Ist sein Zeitpunkt (`zeitpunkt104`) früher als der, in dem die Person ‚erst nach diesem Zeitpunkte‘ bücherliche Rechte erwirbt oder die Zwangsverwaltung erwirkt (`GBG.Rangordnung.geht_vor`): `besteht`; sonst und für andere Personen sagt Satz 2 nichts (gleicher Zeitpunkt: § 29 Abs 2 GBG, `GBG.Rangordnung.gleicherRang`). ‚an der Liegenschaft‘: beim Superädifikat setzt Abs 2 den Vorrang voraus (wie bei der Liegenschaft); beim Anteil und beim Baurecht über § 131 (`Zwangsverwaltung97.liegenschaft131`, ob das Gesetz anderes bestimmt, ist Eingabe).
     * @key p104/abs1/satz2 -/
-def vorrang104 (eigen : Option Nat) (p : Person104) (anderer : Nat) : Ausgang :=
-  match eigen, p with
-  | _, .sonstige => .nichtGeregelt
-  | none, _ => .nichtGeregelt
-  | some z, _ => if GBG.Rangordnung.geht_vor z anderer then .besteht else .nichtGeregelt
+def vorrang104 (andersBestimmt : Wertung) (g : Gegenstand97) (eigen : Option Nat) (p : Person104) (anderer : Nat) : Ausgang :=
+  let x : Ausgang := match eigen, p with
+    | _, .sonstige => .nichtGeregelt
+    | none, _ => .nichtGeregelt
+    | some z, _ => if GBG.Rangordnung.geht_vor z anderer then .besteht else .nichtGeregelt
+  if g = .superaedifikat then x else Zwangsverwaltung97.liegenschaft131 andersBestimmt g x
 
 /-! ## Wohnungsräume des Verpflichteten (§ 105) -/
 
@@ -384,20 +388,20 @@ theorem anmerkungZeitpunkt102_superaedifikat (e : Einleitung97) (h : e.gegenstan
 theorem gegenstand297_superaedifikat (l : ABGB.SachenBeweglichkeit.LesartAbsicht297) (b : ABGB.SachenBeweglichkeit.Bauwerk297)
     (h : ABGB.SachenBeweglichkeit.zuordnung297 l b = .superaedifikat) (u : Bool) :
     buecherlich97 (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) = false ∧
-    Zwangsverwaltung97.anmerkung98 (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) = .nichtGeregelt ∧
+    Zwangsverwaltung97.anmerkung98 .nein (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) = .nichtGeregelt ∧
     beschreibungNach102 .jedesSuperaedifikat (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) u true = .besteht := by
   rw [h]; cases u <;> decide
 
 /-- **§ 297 ABGB und § 98:** Für alle Lesarten und Bauwerke, die § 297 ABGB dem Grundstück zuordnet, gilt die bücherliche Anmerkung nach § 98 und nicht § 102. -/
 theorem gegenstand297_teil (l : ABGB.SachenBeweglichkeit.LesartAbsicht297) (b : ABGB.SachenBeweglichkeit.Bauwerk297)
-    (h : ABGB.SachenBeweglichkeit.zuordnung297 l b = .teilDesGrundstuecks) (u : Bool) :
-    Zwangsverwaltung97.anmerkung98 (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) = .besteht ∧
+    (h : ABGB.SachenBeweglichkeit.zuordnung297 l b = .teilDesGrundstuecks) (u : Bool) (w : Wertung) :
+    Zwangsverwaltung97.anmerkung98 w (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) = .besteht ∧
     beschreibung102 (gegenstand297 (ABGB.SachenBeweglichkeit.zuordnung297 l b)) u true = .nichtGeregelt := by
-  rw [h]; cases u <;> decide
+  rw [h]; cases u <;> cases w <;> decide
 
-/-- **§ 102 Abs 2 und § 98 Abs 1:** Für alle Objekte ordnet nach der Bewilligung genau eine der beiden Bestimmungen die Anmerkung an: das Buchgericht bei Objekten im öffentlichen Buch (§ 98), das Protokoll beim Superädifikat ohne hinterlegte Urkunde (§ 102, nach beiden Lesarten). -/
+/-- **§ 102 Abs 2 und § 98 Abs 1:** Für alle Objekte ordnet nach der Bewilligung genau eine der beiden Bestimmungen die Anmerkung an: das Buchgericht bei Objekten im öffentlichen Buch (§ 98), das Protokoll beim Superädifikat ohne hinterlegte Urkunde (§ 102, nach beiden Lesarten), wenn das Gesetz für Anteil und Baurecht nichts anderes bestimmt (§ 131). -/
 theorem anmerkung102_ergaenzt_98 (g : Gegenstand97) :
-    (Zwangsverwaltung97.anmerkung98 g = .besteht) ≠ (beschreibung102 g false true = .besteht) := by
+    (Zwangsverwaltung97.anmerkung98 .nein g = .besteht) ≠ (beschreibung102 g false true = .besteht) := by
   cases g with
   | anteil w => cases w <;> decide
   | _ => decide
@@ -421,27 +425,29 @@ theorem beschreibung102_lesarten :
     beschreibung102 .baurecht false true = .nichtGeregelt := by
   decide
 
-/-- **§ 102 Abs 3 und § 98 Abs 2:** Für alle Einleitungen und Zeitpunkte: Ist die Zwangsverwaltung im Zeitpunkt der Anmerkung angemerkt und erwirbt jemand danach, kann sie bei einer Liegenschaft (§ 98 Abs 2, Grundbuch) und einem Superädifikat (§ 102 Abs 3, Protokoll) gegen ihn durchgeführt werden; beim Baurecht und beim Anteil ist das nach § 98 Abs 2 `offen`. -/
-theorem gegenErwerber102_wie_98 (e : Einleitung97) (protokoll : Option Nat) (a erwerb : Nat)
+/-- **§ 102 Abs 3 und § 98 Abs 2:** Für alle Einleitungen und Zeitpunkte: Ist die Zwangsverwaltung im Zeitpunkt der Anmerkung angemerkt und erwirbt jemand danach, kann sie bei einer Liegenschaft (§ 98 Abs 2, Grundbuch) und einem Superädifikat (§ 102 Abs 3, Protokoll) gegen ihn durchgeführt werden; beim Baurecht und beim Anteil nach § 98 Abs 2 mit § 131 (`Zwangsverwaltung97.liegenschaft131`). -/
+theorem gegenErwerber102_wie_98 (w : Wertung) (e : Einleitung97) (protokoll : Option Nat) (a erwerb : Nat)
     (h : anmerkungZeitpunkt102 e protokoll = some a) (hl : a < erwerb) :
-    gegenErwerber102 e protokoll erwerb =
-      (if e.gegenstand = .liegenschaft ∨ e.gegenstand = .superaedifikat then .besteht else .offen) := by
+    gegenErwerber102 w e protokoll erwerb =
+      (if e.gegenstand = .superaedifikat then .besteht else Zwangsverwaltung97.liegenschaft131 w e.gegenstand .besteht) := by
   obtain ⟨g, b, z, an⟩ := e
   cases g <;>
     simp_all [anmerkungZeitpunkt102, gegenErwerber102, Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.spaetererErwerber97,
       buecherlich97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang]
 
-/-- **§ 102 Abs 3:** Superädifikat, im Protokoll im Zeitpunkt 50 angemerkt: gegen einen Erwerber im Zeitpunkt 60 `besteht`, im selben Zeitpunkt und davor sagt Abs 3 nichts; ohne Anmerkung auch nicht. Liegenschaft (Rang 100): Erwerb im Rang 120 `besteht`, ein Protokoll zählt nicht. Baurecht mit demselben Rang: Erwerb im Rang 120 `offen` (§ 98 Abs 2 nennt nur die Liegenschaft), im gleichen Rang ‚nicht geregelt‘. -/
+/-- **§ 102 Abs 3:** Superädifikat, im Protokoll im Zeitpunkt 50 angemerkt: gegen einen Erwerber im Zeitpunkt 60 `besteht`, im selben Zeitpunkt und davor sagt Abs 3 nichts; ohne Anmerkung auch nicht. Liegenschaft (Rang 100): Erwerb im Rang 120 `besteht`, ein Protokoll zählt nicht. Baurecht mit demselben Rang: Erwerb im Rang 120 `offen`, wenn offen ist, ob das Gesetz anderes bestimmt (§ 98 Abs 2 nennt nur die Liegenschaft, § 131), bestimmt es nichts anderes, `besteht`, beim Anteil mit anderer Bestimmung ‚nicht geregelt‘; im gleichen Rang ‚nicht geregelt‘. -/
 theorem gegenErwerber102_beispiele :
-    gegenErwerber102 superaedifikat102 (some 50) 60 = .besteht ∧
-    gegenErwerber102 superaedifikat102 (some 50) 50 = .nichtGeregelt ∧
-    gegenErwerber102 superaedifikat102 (some 50) 40 = .nichtGeregelt ∧
-    gegenErwerber102 superaedifikat102 none 60 = .nichtGeregelt ∧
-    gegenErwerber102 liegenschaft102 none 120 = .besteht ∧
-    gegenErwerber102 liegenschaft102 (some 200) 120 = .besteht ∧
-    gegenErwerber102 liegenschaft102 (some 50) 60 = .nichtGeregelt ∧
-    gegenErwerber102 { liegenschaft102 with gegenstand := .baurecht } none 120 = .offen ∧
-    gegenErwerber102 { liegenschaft102 with gegenstand := .baurecht } none 100 = .nichtGeregelt := by
+    gegenErwerber102 .offen superaedifikat102 (some 50) 60 = .besteht ∧
+    gegenErwerber102 .offen superaedifikat102 (some 50) 50 = .nichtGeregelt ∧
+    gegenErwerber102 .offen superaedifikat102 (some 50) 40 = .nichtGeregelt ∧
+    gegenErwerber102 .offen superaedifikat102 none 60 = .nichtGeregelt ∧
+    gegenErwerber102 .offen liegenschaft102 none 120 = .besteht ∧
+    gegenErwerber102 .offen liegenschaft102 (some 200) 120 = .besteht ∧
+    gegenErwerber102 .offen liegenschaft102 (some 50) 60 = .nichtGeregelt ∧
+    gegenErwerber102 .offen { liegenschaft102 with gegenstand := .baurecht } none 120 = .offen ∧
+    gegenErwerber102 .offen { liegenschaft102 with gegenstand := .baurecht } none 100 = .nichtGeregelt ∧
+    gegenErwerber102 .nein { liegenschaft102 with gegenstand := .baurecht } none 120 = .besteht ∧
+    gegenErwerber102 .ja { liegenschaft102 with gegenstand := .anteil true } none 120 = .nichtGeregelt := by
   decide
 
 /-- **§ 103 Abs 1 (OGH RS0123188):** Für alle Einleitungen, angemerkt im Zeitpunkt a, nicht rechtskräftig eingestellt, ohne früher erworbenes Recht: Eine spätere Exekution auf die Erträgnisse auf anderem Weg ist ausgeschlossen, ‚Ab der Anmerkung … einer abgesonderten Exekutionsführung entzogen‘. -/
@@ -499,24 +505,35 @@ theorem zeitpunkt104_beispiele :
   decide
 
 /-- **§ 104 Abs 1 Satz 2 (OGH RS0121903):** Für alle Zeitpunkte geht der betreibende Gläubiger einem beitretenden genau dann vor, wenn sein Zeitpunkt nach `GBG.Rangordnung.geht_vor` früher ist; jeder Beitritt hat ‚eigene Befriedigungsrechte im Rang der jeweiligen bücherlichen Anmerkungen‘. -/
-theorem vorrang104_rang (x y : Nat) :
-    vorrang104 (some x) .zwangsverwaltung y = .besteht ↔ GBG.Rangordnung.geht_vor x y = true := by
-  simp [vorrang104]
+theorem vorrang104_rang (w : Wertung) (x y : Nat) :
+    vorrang104 w .liegenschaft (some x) .zwangsverwaltung y = .besteht ↔ GBG.Rangordnung.geht_vor x y = true := by
+  by_cases h : GBG.Rangordnung.geht_vor x y = true <;> simp [vorrang104, Zwangsverwaltung97.liegenschaft131, h]
 
-/-- **§ 104 Abs 1 Satz 2 (OGH RS0121903):** Für alle Zeitpunkte gehen zwei Gläubiger einander nie wechselseitig vor. -/
-theorem vorrang104_nicht_wechselseitig (x y : Nat) (p q : Person104) :
-    ¬ (vorrang104 (some x) p y = .besteht ∧ vorrang104 (some y) q x = .besteht) := by
+/-- **§ 104 Abs 1 Satz 2 (OGH RS0121903):** Für alle Zeitpunkte, Gegenstände und Wertungen gehen zwei Gläubiger einander nie wechselseitig vor. -/
+theorem vorrang104_nicht_wechselseitig (w : Wertung) (g : Gegenstand97) (x y : Nat) (p q : Person104) :
+    ¬ (vorrang104 w g (some x) p y = .besteht ∧ vorrang104 w g (some y) q x = .besteht) := by
   intro ⟨h1, h2⟩
-  cases p <;> cases q <;> simp [vorrang104, GBG.Rangordnung.geht_vor] at h1 h2 <;> omega
+  have k : ∀ a : Ausgang, Zwangsverwaltung97.liegenschaft131 w g a = .besteht → a = .besteht := by
+    intro a ha
+    cases g <;> cases w <;> cases a <;> simp_all [Zwangsverwaltung97.liegenschaft131]
+  simp only [vorrang104] at h1 h2
+  split at h1 <;> split at h2 <;>
+    (first | (have h1 := k _ h1) | skip) <;> (first | (have h2 := k _ h2) | skip) <;>
+    cases p <;> cases q <;> simp_all [GBG.Rangordnung.geht_vor] <;> omega
 
-/-- **§ 104 Abs 1 Satz 2:** Zeitpunkt 100: vor einer Hypothek im Rang 120 und einem Beitritt im Zeitpunkt 130; vor einem Recht im selben Rang oder früher nicht; für andere Personen und ohne Zeitpunkt sagt Satz 2 nichts. -/
+/-- **§ 104 Abs 1 Satz 2:** Zeitpunkt 100: vor einer Hypothek im Rang 120 und einem Beitritt im Zeitpunkt 130; vor einem Recht im selben Rang oder früher nicht; für andere Personen und ohne Zeitpunkt sagt Satz 2 nichts. Baurecht und Anteil nach § 131 (offen `offen`, nichts anderes bestimmt wie die Liegenschaft, anderes bestimmt nicht geregelt); das Superädifikat wie die Liegenschaft (§ 104 Abs 2). -/
 theorem vorrang104_beispiele :
-    vorrang104 (some 100) .buecherlichesRecht 120 = .besteht ∧
-    vorrang104 (some 100) .zwangsverwaltung 130 = .besteht ∧
-    vorrang104 (some 100) .buecherlichesRecht 100 = .nichtGeregelt ∧
-    vorrang104 (some 100) .zwangsverwaltung 90 = .nichtGeregelt ∧
-    vorrang104 (some 100) .sonstige 120 = .nichtGeregelt ∧
-    vorrang104 none .buecherlichesRecht 120 = .nichtGeregelt := by
+    vorrang104 .offen .liegenschaft (some 100) .buecherlichesRecht 120 = .besteht ∧
+    vorrang104 .offen .liegenschaft (some 100) .zwangsverwaltung 130 = .besteht ∧
+    vorrang104 .offen .liegenschaft (some 100) .buecherlichesRecht 100 = .nichtGeregelt ∧
+    vorrang104 .offen .liegenschaft (some 100) .zwangsverwaltung 90 = .nichtGeregelt ∧
+    vorrang104 .offen .liegenschaft (some 100) .sonstige 120 = .nichtGeregelt ∧
+    vorrang104 .offen .liegenschaft none .buecherlichesRecht 120 = .nichtGeregelt ∧
+    vorrang104 .offen .baurecht (some 100) .buecherlichesRecht 120 = .offen ∧
+    vorrang104 .nein (.anteil false) (some 100) .zwangsverwaltung 130 = .besteht ∧
+    vorrang104 .ja .baurecht (some 100) .buecherlichesRecht 120 = .nichtGeregelt ∧
+    vorrang104 .ja .superaedifikat (some 100) .buecherlichesRecht 120 = .besteht ∧
+    vorrang104 .offen .baurecht (some 100) .buecherlichesRecht 100 = .nichtGeregelt := by
   decide
 
 /-- **§ 105 Abs 1 Satz 1:** Bewilligt am 1. 12. 2026: eingezogen am 1. 3. 2020 und noch dort `ja`; ausgezogen am 30. 11. `nein`; eingezogen oder ausgezogen am Tag der Bewilligung `offen`; eingezogen am 2. 12. `nein`; am selben Tag 2020 ein- und ausgezogen `nein`; Auszug vor Einzug `none`. -/
