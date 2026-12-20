@@ -55,7 +55,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Verwaltungspraxis (Richtlinie, kein Gesetz):** UStR 2000 Rz 1819, 1828 und 1875 (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitte 12.1.2.1 und 12.1.4, Kapitelfassung ab 25. 11. 2026; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/ustr-2000/rz-1819`, `bmf-findok/ustr-2000/rz-1828` und `bmf-findok/ustr-2000/rz-1875`; Quelle: Bundesministerium für Finanzen, Findok):
-* **UStR 2000 Rz 1819:** „Für Umsätze an Istbesteuerer gilt als zusätzliche Voraussetzung für den Vorsteuerabzug, dass die Zahlung geleistet worden ist.“ Und: „Wird eine Lieferung oder eine sonstige Leistung von einem der von § 12 Abs. 1 Z 1 lit. a zweiter Satz UStG 1994 erfassten Istbesteuerer in Raten bezahlt, steht der Vorsteuerabzug entsprechend der bereits entrichteten Teilzahlungen zu.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a UStG 1994): **deckt** das Zahlungserfordernis samt 2-Mio.-Euro- und Überrechnungsausnahme und **ergänzt** es um den anteiligen Vorsteuerabzug bei Ratenzahlungen (im Modell nur als Ganzes modelliert).
+* **UStR 2000 Rz 1819:** „Für Umsätze an Istbesteuerer gilt als zusätzliche Voraussetzung für den Vorsteuerabzug, dass die Zahlung geleistet worden ist.“ Und: „Wird eine Lieferung oder eine sonstige Leistung von einem der von § 12 Abs. 1 Z 1 lit. a zweiter Satz UStG 1994 erfassten Istbesteuerer in Raten bezahlt, steht der Vorsteuerabzug entsprechend der bereits entrichteten Teilzahlungen zu.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a UStG 1994): **deckt** das Zahlungserfordernis samt 2-Mio.-Euro- und Überrechnungsausnahme und **ergänzt** es um den anteiligen Vorsteuerabzug bei Ratenzahlungen (siehe `abzugBeiRaten`, kumulative Abrundung als Lesart).
 * **UStR 2000 Rz 1828:** „Wurde für eine an den Unternehmer bewirkte Lieferung oder sonstige Leistung ein Beleg ausgestellt, der grundsätzlich als Rechnung zu qualifizieren ist, aber Mängel (zB unvollständige Angabe des Abnehmers) aufweist, so berechtigt diese Abrechnung nur nach entsprechender Rechnungsberichtigung durch den Leistenden, oder wenn die Finanzverwaltung aus vom Leistungsempfänger beigebrachten Unterlagen über alle notwendigen Informationen für den Nachweis der materiellen Voraussetzungen verfügt, zum Vorsteuerabzug“. Und: „Der Vorsteuerabzug darf im Fall der Rechnungsberichtigung erst in dem Veranlagungs-(Voranmeldungs-)zeitraum vorgenommen werden, in dem die Berichtigung der mangelhaften Rechnung erfolgt (keine Rückwirkung).“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a iVm § 11 UStG 1994): **weiter** hinsichtlich der Zulassung eines anderweitigen Nachweises der materiellen Voraussetzungen (in Anlehnung an EuGH *Barlis 06* und VwGH Ro 2019/13/0030; im Modell verlangt der Abzug eine formal mangelfreie Rechnung) und **offen** bzw. spannungsreich hinsichtlich des Ausschlusses der Rückwirkung einer Rechnungsberichtigung (gegenüber unionsrechtlicher Judikatur).
 * **UStR 2000 Rz 1875:** „Der Leistungsempfänger darf - bei Vorliegen der weiteren Voraussetzungen - zum selben Zeitpunkt (für denselben Voranmeldungszeitraum, in dem die Steuerschuld entsteht) diese Umsatzsteuer als Vorsteuer abziehen, sodass es bei zu vollem Vorsteuerabzug berechtigten Unternehmern zu keiner (auch nicht zu einer vorübergehenden) Umsatzsteuerbelastung kommt.“ Und: „In den Fällen des Übergangs der Steuerschuld steht auch bei Versteuerung nach vereinnahmten Entgelten (§ 17 UStG 1994) der Vorsteuerabzug für denselben Voranmeldungszeitraum zu, in dem die Steuerschuld entsteht, unabhängig vom Zeitpunkt der Bezahlung der Leistung.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 3 iVm § 19 UStG 1994): **deckt** die Neutralität des Reverse Charge und **ergänzt** die Klarstellung, dass die Zahlungsvoraussetzung für Istbesteuerer bei § 12 Abs 1 Z 3 nicht gilt.
 
@@ -300,6 +300,72 @@ theorem reverse_charge_neutral (s : Nat) :
       .abziehbar s := by
   simp [abzug]
 
+/-! ## Raten nach ausgeführter Leistung (UStR 2000 Rz 1819) -/
+
+/-- Kumulierte Cent aus einem bereits geprüften Vorsteuerbetrag. Lesart für eine einheitliche
+    Leistung: den Anteil an der Bruttosumme kumulativ auf ganze Cent abrunden. Die Richtlinie
+    gibt keine Cent-Rundung vor. Die Eingabegrenzen prüft `abzugBeiRaten`. -/
+def ratenAnteil (vorsteuer entrichtet brutto : Nat) : Nat :=
+  vorsteuer * entrichtet / brutto
+
+/-- Mit der Summe der Zahlungen sinkt der kumulierte Abzug nie. -/
+theorem ratenAnteil_monoton (v a b g : Nat) (h : a ≤ b) :
+    ratenAnteil v a g ≤ ratenAnteil v b g :=
+  Nat.div_le_div_right (Nat.mul_le_mul_left v h)
+
+/-- Bei vollständiger Zahlung bleibt kein Rundungsrest. -/
+theorem ratenAnteil_voll (v g : Nat) (hg : 0 < g) : ratenAnteil v g g = v :=
+  Nat.mul_div_cancel v hg
+
+/-- Bis zur Vollzahlung ist der kumulierte Anteil durch die volle Vorsteuer begrenzt. -/
+theorem ratenAnteil_hoechstens (v a g : Nat) (h : a ≤ g) (hg : 0 < g) :
+    ratenAnteil v a g ≤ v := by
+  exact Nat.le_trans (ratenAnteil_monoton v a g g h) (Nat.le_of_eq (ratenAnteil_voll v g hg))
+
+/-- Die Summe aus bisherigem Abzug und dem Zuwachs bei der letzten Rate ist die volle Vorsteuer. -/
+theorem ratenAnteil_letzte_rate (v a g : Nat) (h : a ≤ g) (hg : 0 < g) :
+    ratenAnteil v a g + (ratenAnteil v g g - ratenAnteil v a g) = v := by
+  rw [ratenAnteil_voll v g hg, Nat.add_sub_of_le (ratenAnteil_hoechstens v a g h hg)]
+
+/-- Die Zahlungsdaten können fehlen oder außerhalb des Modells liegen. -/
+inductive Ratenabzug where
+  | entschieden (ergebnis : Ergebnis)
+  | zahlungOffen
+  | betragUngueltig
+  deriving DecidableEq, Repr
+
+/-- Ein Bezug nach Leistung, keine Anzahlung. Die kumulierte Zahlung in Cent ersetzt hier
+    `Bezug.gezahlt`. Nur wenn allein die Zahlung fehlt, ist die Rate maßgeblich. Alle anderen
+    Entscheidungen (auch Reverse Charge und Überrechnung) übernimmt die bisherige Prüfung.
+    Der Rechnungsbetrag ist das Brutto der einen Leistung. Bei positivem Teilbetrag kann der
+    abgerundete Abzug noch null Cent sein. -/
+def abzugBeiRaten (b : Bezug) (entrichtet : Option Nat) : Ratenabzug :=
+  match abzug { b with gezahlt := false } with
+  | .nichtAbziehbar .zahlungFehlt =>
+    let g := b.rechnung.gesamtbetrag
+    if g = 0 then .betragUngueltig else
+    match entrichtet with
+    | none => .zahlungOffen
+    | some 0 => .entschieden (.nichtAbziehbar .zahlungFehlt)
+    | some p =>
+      if g < p then .betragUngueltig else
+      match abzug { b with gezahlt := true } with
+      | .abziehbar v => .entschieden (.abziehbar (ratenAnteil v p g))
+      | e => .entschieden e
+  | e => .entschieden e
+
+/-- Eine vollständige Rate führt beim zahlungspflichtigen Bezug zum bisherigen Abzug. -/
+theorem ratenabzug_voll (b : Bezug) (hg : 0 < b.rechnung.gesamtbetrag)
+    (h : abzug { b with gezahlt := false } = .nichtAbziehbar .zahlungFehlt) :
+    abzugBeiRaten b (some b.rechnung.gesamtbetrag) =
+      .entschieden (abzug { b with gezahlt := true }) := by
+  unfold abzugBeiRaten
+  rw [h]
+  cases he : b.rechnung.gesamtbetrag with
+  | zero => omega
+  | succ n =>
+    cases abzug { b with gezahlt := true } <;> simp [ratenAnteil_voll]
+
 /-! ## Beispiele: jeder Ausgang -/
 
 /-- Eine Rechnung über 1 200 Euro an einen Unternehmer mit allen Angaben. -/
@@ -317,6 +383,28 @@ def muster : Bezug where
   steuer := 20000
 
 example : abzug muster = .abziehbar 20000 := by decide
+
+/-- Bei 1 200 Euro brutto und 200 Euro Steuer ergeben 300 Euro Zahlung 50 Euro Vorsteuer. -/
+example :
+    let b := { muster with istbesteuerer := true, vorjahresumsatz := 200000000 }
+    abzugBeiRaten b none = .zahlungOffen ∧
+    abzugBeiRaten b (some 0) = .entschieden (.nichtAbziehbar .zahlungFehlt) ∧
+    abzugBeiRaten b (some 1) = .entschieden (.abziehbar 0) ∧
+    abzugBeiRaten b (some 30000) = .entschieden (.abziehbar 5000) ∧
+    abzugBeiRaten b (some 120000) = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten b (some 120001) = .betragUngueltig ∧
+    abzugBeiRaten { b with rechnung := { musterRechnung with gesamtbetrag := 0 } }
+      (some 0) = .betragUngueltig := by decide
+
+/-- Ausnahmen vom Zahlungserfordernis und ein Rechnungsmangel bleiben bestehen. -/
+example :
+    let b := { muster with istbesteuerer := true }
+    abzugBeiRaten { b with vorjahresumsatz := 200000001 } none = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten { b with ueberrechnung := true } none = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten { b with umstaende := { musterUmstaende with reverseCharge := true } }
+      (some 1) = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten { b with rechnung := { musterRechnung with leistungsdatum := false } }
+      (some 30000) = .entschieden (.nichtAbziehbar .rechnungMangelhaft) := by decide
 
 /-- Ohne Leistungsdatum: nichts. -/
 example : abzug { muster with rechnung := { musterRechnung with leistungsdatum := false } } =
