@@ -1244,6 +1244,7 @@ import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
+import AustrianLawLean.Fragen.Gesundheitsberufe
 import AustrianLawLean.Fragen.Gewaehrleistung
 import AustrianLawLean.Fragen.Gewaltschutz
 import AustrianLawLean.Fragen.Gewerbe
@@ -1659,6 +1660,7 @@ import AustrianLawLean.HBeG.Foerderung
 import AustrianLawLean.HbG.Beendigung
 import AustrianLawLean.HbG.Entgelt
 import AustrianLawLean.HbG.Geltung
+import AustrianLawLean.HebG.Berechtigung
 import AustrianLawLean.HeimarbG.Entgelt
 import AustrianLawLean.HeimarbG.Pflichten
 import AustrianLawLean.HeimarbG.Urlaub
@@ -1933,6 +1935,7 @@ import AustrianLawLean.MSchG.Entlassungsschutz
 import AustrianLawLean.MSchG.Mutterschutz
 import AustrianLawLean.MSchG.Schutzfristen
 import AustrianLawLean.MSchG.SchutzfristenAllgemein
+import AustrianLawLean.MTDG.Berechtigung
 import AustrianLawLean.NAeG.Namensaenderung
 import AustrianLawLean.NAG.DauerFamilie
 import AustrianLawLean.NAG.RWRKarte
@@ -2097,6 +2100,8 @@ import AustrianLawLean.PStG.Eheschliessung
 import AustrianLawLean.PStG.Urkunden
 import AustrianLawLean.PStG.Vornamen
 import AustrianLawLean.PStG.Zustaendigkeit
+import AustrianLawLean.PsychG.Berechtigung
+import AustrianLawLean.PsychThG.Berechtigung
 import AustrianLawLean.PunzG.Gebuehren
 import AustrianLawLean.RAO.Eintragung
 import AustrianLawLean.RAO.Fassung2028

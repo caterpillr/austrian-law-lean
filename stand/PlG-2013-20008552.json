@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20008552",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40155190",
+      "hash": "sha256:ffed9f0ea36d0d9b55aa8368e5855797c816f0d7a76db0c965de2a0f10e65fb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PlG 2013",
+      "gesetzesnummer": "20008552",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40155191",
+      "hash": "sha256:d20effd815a17dcf2416cc14cd27c3ad0fa59e190ee04e95a107c93e6636c413",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    }
+  ]
+}

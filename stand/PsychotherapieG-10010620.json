@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "10010620",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "PsychotherapieG",
+      "gesetzesnummer": "10010620",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40161840",
+      "hash": "sha256:82854cbaa7b1f49ec0909bd8bedf09211ae46b44fdae41a7c8a1d4db9fe8a579",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2022-11-09",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [
+        "JWR_2021110091_20221109L01@2026-12-20",
+        "JWR_2021110091_20221109L02@2026-12-20"
+      ],
+      "norm": "PsychotherapieG §13",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    }
+  ]
+}
