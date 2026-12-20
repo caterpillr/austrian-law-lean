@@ -122,6 +122,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?** Für den Nullfall wird kein Termin ausgegeben. (`steuerfrage_zahlung1`)
 - **Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. (`steuerfrage_imZweifel1`)
 - **Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?** Im Beispiel bleibt es bei zehn Prozent. (`steuerfrage_vorrang1`)
+- **Was gilt für denselben Umsatz am 1. Juli 2026?** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. (`steuerfrage_vorrang2`)
 - **Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?** Die Zeitregel begrenzt auf 15. September. (`steuerfrage_steuertag1`)
 - **Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. (`praxis_Anzahlungsabgleich`)
 - **Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?** Nein, die Abfolge ist offen. (`praxis_Anzahlungsabgleich_grenze`)

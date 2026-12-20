@@ -119,7 +119,7 @@ Abgefragt am 15. Dezember 2026, Justiz: Die für die Anlagen gebildeten Abfragen
 
 ## Mutationstest
 
-Vor Änderung der Prüfung für Anlage 3 (`tools/mutiere.py`): 144 Mutanten, 138 gültig, 138 getötet, 0 überlebt, 6 ungültig. Keine Zeile offen; `Anlagen.satzEinfuhr` und `Anlagen.satzLieferung` sind mit allen drei Werten der Wertung zur Anlage 3 belegt (`Anlagen.satz_je_anlage_einfuhr`).
+Nach der Änderung der Prüfung für Anlage 3 (`tools/mutiere.py --def satzEinfuhr --def satzLieferung`, 20. Dezember 2026): 24 Mutanten, 14 gültig, 14 getötet, 0 überlebt, 10 ungültig. Keine Zeile offen; `Anlagen.satzEinfuhr` und `Anlagen.satzLieferung` sind mit allen drei Werten der Wertung zur Anlage 3 belegt (`Anlagen.satz_je_anlage_einfuhr`). Die Sätze ohne brechenden Mutanten (die Zählsätze zu den Ziffern) prüfen nicht diese beiden Definitionen.
 
 ## Nicht modelliert
 

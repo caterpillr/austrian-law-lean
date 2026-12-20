@@ -1296,12 +1296,12 @@ theorem steuerfrage_imZweifel2 :
 /-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
     **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
 theorem steuerfrage_vorrang1 :
-    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = some .zehn := by decide +kernel
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = .satz .zehn := by decide +kernel
 
 /-- **Frage:** Was gilt für denselben Umsatz am 1. Juli 2026?
     **Antwort:** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. -/
 theorem steuerfrage_vorrang2 :
-    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = some .viereinhalbNeun := by decide +kernel
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = .satz .viereinhalbNeun := by decide +kernel
 /-- **Frage:** Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?
     **Antwort:** Die Zeitregel begrenzt auf 15. September. -/
 theorem steuerfrage_steuertag1 :
