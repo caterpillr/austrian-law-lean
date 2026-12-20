@@ -2467,6 +2467,331 @@
       "dateien": [
         "AustrianLawLean/StPO/ErgebnisseEinsichtVerwendung.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "141",
+      "dokumentnummer": "NOR40202499",
+      "hash": "sha256:d1bc7e09a7f2b855203e25e12fddac9f61ca8c9769277333fb22c1cafa7e7f5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Datenabgleich.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "142",
+      "dokumentnummer": "NOR40202500",
+      "hash": "sha256:596e1d6fb4408bb3c64dd50eac2cebc6d65426a6dd4dd7e929564a080bcc5f4d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Datenabgleich.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "143",
+      "dokumentnummer": "NOR40202501",
+      "hash": "sha256:7fa7b391e81cd8dca76f3b3db6b0af2dbce9c3e38bde924cad6ad0b4877ec050",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Datenabgleich.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40202522",
+      "hash": "sha256:011461cfa9b409a896c383d0a1a23b7f335c49ee93ea476df1425a3cd80c658b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/SchutzBerufsgeheimnisse.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "145",
+      "dokumentnummer": "NOR40202524",
+      "hash": "sha256:a1f62caaeab867467bfd1db73f71f6db7d8af014015ed52f00438794dcd5f8cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/UeberwachungDurchfuehrungSchadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40202526",
+      "hash": "sha256:66e43f7b7c1d84bcdc97d8fd3ff92f9ca1dc29e200f8ff8e06168dd97eb13c6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/UeberwachungDurchfuehrungSchadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40202527",
+      "hash": "sha256:b11fb898d46adf3b14e98d6ac1c8cbd8eba379ed269cd3c45f602f596b729405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/UeberwachungDurchfuehrungSchadenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40050608",
+      "hash": "sha256:80395a4ecdc6a1e944db7772a036741b4f4a8f6214a16c6a39ba9abf8d15238a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AugenscheinTatrekonstruktion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40050609",
+      "hash": "sha256:84f414055886e2341450af6d731360b5e32eac73cfb847c4d2150971c4b23028",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AugenscheinTatrekonstruktion.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40050610",
+      "hash": "sha256:ad3eb75555a04e215281fa8ffd59a93a51779f7181347f5fd6fd014a8822dd39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErkundigungenVernehmungen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40050611",
+      "hash": "sha256:52e00cf3d615b315819074dddbd66d2e28f9c9b3ff9f511b4199e5c087c5b421",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErkundigungenVernehmungen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "153",
+      "dokumentnummer": "NOR40124602",
+      "hash": "sha256:c5cdf6a0437e805a8c1aec9022b945a4f4a7d49c8408d23c86b3346a12d106e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ErkundigungenVernehmungen.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "154",
+      "dokumentnummer": "NOR40050613",
+      "hash": "sha256:164e50aec8f689f73a9ae48cbf722b52bd9f89ec29106187ef6457207c0ae0be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenAussagepflichtBefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40270830",
+      "hash": "sha256:538f76b03d782b8aeb3e771142439cef1017ea2082b88d2178101697ccec5b6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenAussagepflichtBefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40187509",
+      "hash": "sha256:4a545ece3e6fb32e135475017af668fcbc717ab03b0c17dcd6b97e414b5f459f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenAussagepflichtBefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "158",
+      "dokumentnummer": "NOR40050617",
+      "hash": "sha256:d03759188555ec0ff15ebea416ee5721a35b69cd5c138a4cf4ec0e703d0dd1fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenAussagepflichtBefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40050618",
+      "hash": "sha256:5832da74344b4a1f7252d24df526604234a44b7cf04ca53331e6e8165335a31d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenAussagepflichtBefreiung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40221673",
+      "hash": "sha256:d27a0b9455b07210cf1e7261a48855b01a76fe8927767c96335f602434f9c9bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "161",
+      "dokumentnummer": "NOR40173767",
+      "hash": "sha256:2418762028eb616853d8375dc36ec43ab8d5e552a27e775b9b4b0d2bf3cb23bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40050621",
+      "hash": "sha256:6d09e87db28bdc5017d7f734b8277d43470c2ac43658dc7cae8bef2c5bc615d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40181043",
+      "hash": "sha256:a071a176f8e5ac6fa47fb0b2428d6b4452b81923c45036a33408ed21f236a34a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "164",
+      "dokumentnummer": "NOR40261195",
+      "hash": "sha256:f4b65b8833fdc1c742aea741c036b84f9c9a25729a99392cd348d40b559efa70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VernehmungBeschuldigter.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40092939",
+      "hash": "sha256:83769f0516320f8342ae55dc236e611227ec1e63e2bf32157e8d845eaa0b321a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VernehmungBeschuldigter.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "165",
+      "dokumentnummer": "NOR40217880",
+      "hash": "sha256:61639623e008d2d8cf4dc06a000717b84800b15e416493b1ddc19407b6bef4a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KontradiktorischeVernehmung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40050626",
+      "hash": "sha256:5d7d26c0325e4aae70f6b40477b3a542259659ca638e311dfdb4703db632529a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/FahndungDefinitionen.lean"
+      ]
     }
   ],
   "judikatur": [
