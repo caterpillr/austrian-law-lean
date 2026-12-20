@@ -2792,6 +2792,370 @@
       "dateien": [
         "AustrianLawLean/StPO/FahndungDefinitionen.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR40050627",
+      "hash": "sha256:9484068ba959319ae19574105a7ab88972f3f2a4c928f511d808ca09e6b1cd2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/FahndungAnordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40123717",
+      "hash": "sha256:27f9b072404f1bd4fea8e1e95d4df3b7c5e8aad767b0ac994321df10f6a6e3d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/FahndungAnordnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40261196",
+      "hash": "sha256:da8f5fd94eb770ff6718b7dc8dcd532f016172cc9358e39781d9b282c9ae99bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/FestnahmeAnordnungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40181047",
+      "hash": "sha256:66b9eb26532999de6c6e90802a024af5c2e84a5c13e701d72e0420363bcef076",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/FestnahmeAnordnungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "172a",
+      "dokumentnummer": "NOR40173768",
+      "hash": "sha256:a9499fd7e494636fb372c0e0dcd85fbf3f84a0c7e6744b2cbf656e78cae2f1b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KautionSicherheitsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40050639",
+      "hash": "sha256:53e677ce397ef50f0c8e43504599a5605baccfd6796e0744fc9d5240a72f2542",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KautionSicherheitsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40050640",
+      "hash": "sha256:cef761d4875617cb23cc5d45ca3806beb99d865a28b68740442822e726bafd1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/KautionSicherheitsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "173a",
+      "dokumentnummer": "NOR40120416",
+      "hash": "sha256:b35d1bc0dd776faefae97b69181707f7b5a1f604f5d75318858c7435a6c383a0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/HausarrestBewaehrungshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40050638",
+      "hash": "sha256:d1cd4a020f22b864d332efb7f76f28641b909cb59b581cb7450938975705c3a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/HausarrestBewaehrungshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "178",
+      "dokumentnummer": "NOR40164026",
+      "hash": "sha256:235b7da96f6d6224eceec741d3a7c852622d6adfcb919bf78d4724a7c26ff134",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/HaftHoechstdauer.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40281255",
+      "hash": "sha256:1867565a6cef1e91ed63f81547ebd71ccdfa5770e9e05891f9a581f389363bfc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Haftverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "177",
+      "dokumentnummer": "NOR40181048",
+      "hash": "sha256:a5cdc01910fc8f937fff86286a5315ed216bdbede24b0e98cd9aa43158e34683",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/Haftverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "181a",
+      "dokumentnummer": "NOR40181064",
+      "hash": "sha256:8dc459b1c651734e48778f20269756cdb90a3447072712e74e6f33d383b631fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40106003",
+      "hash": "sha256:2835c8d8f471df416a9a5ec756741b18355dd4a2b757c897f738821641f16358",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40168003",
+      "hash": "sha256:71223ad7bf4deab0b9173700ca69da672683458c999570ce3a87f9fe2fbe0b6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40050643",
+      "hash": "sha256:ef636eccc29753be9d8e72207a9e2121171cda462481b7a02542eb4bba317246",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40145193",
+      "hash": "sha256:46e88412b7cf4d3934281449020e97c420804dfb70785b8b9ac47f8dd4a80c5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "186",
+      "dokumentnummer": "NOR40050645",
+      "hash": "sha256:54b4cf068925081f1d968b839fc68493560c4d04e644131c95640b27727c6e83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "187",
+      "dokumentnummer": "NOR40124604",
+      "hash": "sha256:af5097a6267260fd4b7b3a7d33ef322b66362e4e4b3792a7b85520e581830ece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VollzugUntersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "188",
+      "dokumentnummer": "NOR40189440",
+      "hash": "sha256:870270ac07f861c908f0ee144a238bf208965dab1ae9a052b719139e35268782",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerkehrAussenwelt.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "189",
+      "dokumentnummer": "NOR40189441",
+      "hash": "sha256:cecf1afa75c5a5904858aa7fe5ab9e3266f27aa3b83b3614a7b5dd8cb1f864f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerkehrAussenwelt.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "192",
+      "dokumentnummer": "NOR40173769",
+      "hash": "sha256:d893bd0edf3f72b8c8bf3daa5a135d7929682e24ccd84cc6946c3d65bbc6e395",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "193",
+      "dokumentnummer": "NOR40050652",
+      "hash": "sha256:4003c8f78bb6fe16410d4e9190f913dcddfd0ca73823f666e94e233633162fe7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "194",
+      "dokumentnummer": "NOR40164027",
+      "hash": "sha256:2d80ba5cadaf3e913209412c03e2b3de17716691545eca12823c4c8cca3c0bbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/EinstellungFortfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "195",
+      "dokumentnummer": "NOR40267189",
+      "hash": "sha256:cc47fa9ffd695e7f924515833c93c8e7af4b6e08fc7ff76b030db8d57bee70cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AntragFortfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "196",
+      "dokumentnummer": "NOR40181051",
+      "hash": "sha256:b394e50eb77afcb265067c246c5f8cbdf314d3865eced026e7e238dd12d41705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AntragFortfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "196a",
+      "dokumentnummer": "NOR40279862",
+      "hash": "sha256:58e7039c258ee389fd38df556a76c595ba894a95465c3d4e589b05c767b3a7ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeitragKostenVerteidigung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "197",
+      "dokumentnummer": "NOR40181052",
+      "hash": "sha256:0d88cd6da178b4c720540e4a5b632716b24dfa38d9819dc14231fa00f5d035a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AbbrechungErmittlungsverfahren.lean"
+      ]
     }
   ],
   "judikatur": [
