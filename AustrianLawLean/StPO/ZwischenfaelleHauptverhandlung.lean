@@ -65,7 +65,7 @@ Gelesen und nicht übernommen: RS0096683 (Befangenheit durch Verhaftung eines Ze
 
 ## Nicht modelliert
 
-* `p277/t1` (zweiter Halbsatz): Die Vorführung ‚dem Einzelrichter des Landesgerichts‘ ist der Zielgegenstand der Festnahme und steht in der Beschreibung von `Massnahme277.festnehmenUndVorfuehren`; ein eigener Rechenschritt wäre eine Konstante.
+Keine Stelle ausgenommen. Die Vorführung ‚dem Einzelrichter des Landesgerichts‘ (§ 277, zweiter Halbsatz) ist der Zielgegenstand der Festnahme und steht in der Beschreibung von `Massnahme277.festnehmenUndVorfuehren`; ein eigener Rechenschritt wäre eine Konstante.
 
 Keine Rechtsauskunft. Siehe README.
 -/
