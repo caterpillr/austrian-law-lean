@@ -76,9 +76,9 @@ dieses Moduls:
 ## Befunde
 
 * **Wertung offen, Rechtsfolge doch entschieden:** Steht eine der festen Schwellen des § 4 Abs 1 oder ein fester Fall des § 4 Abs 2
-  fest, ist die Anmeldepflicht `ja`, auch wenn die Wertungen (Lärm, Gefahrenpotenzial, Einordnung als einfacher Bau, Ausnahme
-  nach § 2 Abs 1 und 2) offen sind (`anmeldepflicht_feststehend_schlaegt_offen`). Ist dagegen die Ausnahme nach § 2 Abs 1 und 2
-  offen, bleibt auch die Anmeldepflicht offen (`ausnahme_offen_laesst_anmeldung_offen`).
+  fest und steht die Ausnahme nach § 2 Abs 1 und 2 als nicht gegeben fest, ist die Anmeldepflicht `ja`, auch wenn die übrigen
+  Wertungen (Lärm, Gefahrenpotenzial, Einordnung als einfacher Bau) offen sind (`anmeldepflicht_feststehend_schlaegt_offen`).
+  Ist dagegen die Ausnahme nach § 2 Abs 1 und 2 offen, bleibt auch die Anmeldepflicht offen (`ausnahme_offen_laesst_anmeldung_offen`).
 * **Familienfeier ist nie anmeldepflichtig:** Nach § 1 Abs 3 ist sie „jedenfalls“ nicht öffentlich; deshalb fällt auch eine
   Familienfeier mit 5 000 Gästen nicht unter das Gesetz (`nicht_oeffentlich_nie_anmeldepflichtig`).
 * **Anmelden oder anzeigen, nie beides:** `anmeldepflicht_und_anzeigepflicht_nie_beide` folgt aus der Definition von `anzeigepflichtW`, die
