@@ -1206,12 +1206,12 @@ theorem steuerfrage_bahn2 :
 /-- **Frage:** Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?
     **Antwort:** Ein Cent bei einem Betrieb in einer Gemeinde. -/
 theorem steuerfrage_steuerSelbstberechnung20261 :
-    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109517 = 1 := by decide +kernel
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109517 = some 1 := by decide +kernel
 
 /-- **Frage:** Was ergibt sich einen Cent darunter?
     **Antwort:** Bei 1.095,16 Euro bleiben es null Cent. -/
 theorem steuerfrage_steuerSelbstberechnung20262 :
-    AustrianLawLean.KommStG.Kommunalsteuer.steuerSelbstberechnung2026 109516 = 0 := by decide +kernel
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109516 = some 0 := by decide +kernel
 /-- **Frage:** Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?
     **Antwort:** Genau dieser Grenztag bleibt offen. -/
 theorem steuerfrage_zeitraum1 :
@@ -1231,7 +1231,7 @@ theorem steuerfrage_zurechnung1 :
 theorem steuerfrage_zurechnung2 :
     AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true (some true) = some .ersatzstichtag := by decide +kernel
 /-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
-    **Antwort:** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. -/
+    **Antwort:** Nein, § 6 BarUV nimmt diesen Fall nicht aus; ob eine andere Vorschrift ihn befreit, sagt § 6 nicht. -/
 theorem steuerfrage_onlineKassenausnahme1 :
     AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = false := by decide +kernel
 

@@ -113,6 +113,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Wie viel Vergütung steht für 10 000 kWh nicht selbst erzeugten, zum Normalsatz versteuerten Bahnstroms im Juni 2026 zu?** 64 Euro (6 400 Cent), bei 0,0064 Euro je kWh. (`steuerfrage_bahn1`)
 - **Gibt es für Bahnstrom aus dem Juni 2023 eine Antragsfrist auf Vergütung?** Nein: Für Vorgänge von Mai 2022 bis Ende 2024 besteht kein Vergütungsanspruch (§ 7 Abs 12 ElAbgG). (`steuerfrage_bahn2`)
 - **Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?** Ein Cent bei einem Betrieb in einer Gemeinde. (`steuerfrage_steuerSelbstberechnung20261`)
+- **Was ergibt sich einen Cent darunter?** Bei 1.095,16 Euro bleiben es null Cent. (`steuerfrage_steuerSelbstberechnung20262`)
 - **Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?** Genau dieser Grenztag bleibt offen. (`steuerfrage_zeitraum1`)
 - **Reicht eine rechtzeitige Meldung ohne geklärte Zurechnung am Ersatzstichtag?** Das Ergebnis bleibt offen. (`steuerfrage_zurechnung1`)
 - **Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. (`steuerfrage_onlineKassenausnahme1`)
