@@ -117,6 +117,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. (`steuerfrage_onlineKassenausnahme1`)
 - **Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?** 875 Euro. (`steuerfrage_viertel1`)
 - **Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. (`steuerfrage_grundProzent1`)
+- **Reicht eine Fahrtaufzeichnung ohne Zweck?** Im geprüften Nachweisschema fehlt dann eine Angabe. (`steuerfrage_nachweis1`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

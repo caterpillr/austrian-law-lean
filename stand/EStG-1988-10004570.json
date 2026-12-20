@@ -229,6 +229,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
@@ -262,6 +263,7 @@
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/EStG/Altbestand.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/GeerbteWohnung.lean",
         "AustrianLawLean/EStG/Gewinnermittlung.lean",
@@ -362,6 +364,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Krypto.lean"
       ]
@@ -903,7 +906,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     },
     {
@@ -929,7 +933,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean"
+        "AustrianLawLean/EStG/AbsetzungAbnutzung.lean",
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     },
     {
@@ -968,6 +973,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
         "AustrianLawLean/EStG/Arbeitgeberleistungen.lean"
       ]
     },
@@ -2825,6 +2831,14 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/EStG/SonstigeBezuegeSteuersaetze.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EStG 1988 §20 Abs1 Z2 litb",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
       ]
     }
   ]

@@ -1,0 +1,73 @@
+{
+  "gesetzesnummer": "20012716",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag"
+  ],
+  "normen": [
+    {
+      "kurz": "KmGV",
+      "gesetzesnummer": "20012716",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40265938",
+      "hash": "sha256:e3fb45dfd34f2dbe31771e346c622ba2eb0d31ec7529fc0c227aeca84a7271ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "KmGV",
+      "gesetzesnummer": "20012716",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40265939",
+      "hash": "sha256:a8441e4eef8fcc63bb8507fb5b3aacc9f5e1c6a548e0bb82f23daa0e83887ecb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "KmGV",
+      "gesetzesnummer": "20012716",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40265940",
+      "hash": "sha256:e87b81df4a36efa2f78ea4095e1f110f3eff0e56acd62c59750deb97281cca05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "KmGV",
+      "gesetzesnummer": "20012716",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40265941",
+      "hash": "sha256:e39ae5f0e0f2d94a1517e2eb778d508e75169632d7584bb8cb96f22fb2900ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "KmGV",
+      "gesetzesnummer": "20012716",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40265942",
+      "hash": "sha256:f71d8e1a5092b2dd66ee0100aadf658cb2d00067016c1cb29435a24ff598a681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    }
+  ]
+}

@@ -788,6 +788,7 @@ import AustrianLawLean.EStG.Abzugsteuer
 import AustrianLawLean.EStG.Altbestand
 import AustrianLawLean.EStG.Anlage1Unterstuetzung
 import AustrianLawLean.EStG.Anlage2MutterTochter
+import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.EStG.Anwendungsbeginn
 import AustrianLawLean.EStG.Arbeitgebererklaerung
 import AustrianLawLean.EStG.Arbeitgeberleistungen

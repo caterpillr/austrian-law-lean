@@ -5,6 +5,7 @@ import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
+import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1241,5 +1242,14 @@ theorem steuerfrage_grundProzent1 :
     **Antwort:** Bei sonst gleichen Voraussetzungen steigt der Ansatz auf 40 Prozent. -/
 theorem steuerfrage_grundProzent2 :
     AustrianLawLean.Grundanteil.grundProzent 100000 40000 10 = 40 := by decide +kernel
+/-- **Frage:** Reicht eine Fahrtaufzeichnung ohne Zweck?
+    **Antwort:** Im geprüften Nachweisschema fehlt dann eine Angabe. -/
+theorem steuerfrage_nachweis1 :
+    AustrianLawLean.Kilometer.nachweis true true true true false true = false := by decide +kernel
+
+/-- **Frage:** Genügen alle Felder bei unzuverlässiger Aufzeichnung?
+    **Antwort:** Nein, die Verlässlichkeit ist gesondert vorausgesetzt. -/
+theorem steuerfrage_nachweis2 :
+    AustrianLawLean.Kilometer.nachweis true true true true true false = false := by decide +kernel
 
 end AustrianLawLean.Fragen
