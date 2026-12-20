@@ -89,6 +89,7 @@
       "nummer": "7",
       "dokumentnummer": "NOR40254578",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/VersStG/Steuerschuld.lean"
       ],
       "notiz": "Steuerschuldner und Haftung (Abs 1 bis 3); ab 1. Jänner 2027 NOR40273613 (Fiskalvertreter, Neufassung; Inkrafttreten verschiebbar bis 1.1.2028, § 12 Abs 3 Z 36)",
@@ -103,6 +104,7 @@
       "nummer": "8",
       "dokumentnummer": "NOR40218888",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/VersStG/Steuerschuld.lean"
       ],
       "notiz": "Steuererhebung, Fälligkeit, Sondervorauszahlung (Abs 1, 1a, 3); ab 1. Jänner 2027 NOR40280864 (elektronische Anmeldung, 5-Prozent-Grenze, Jahreserklärung; Inkrafttreten verschiebbar)",
@@ -117,6 +119,7 @@
       "nummer": "9",
       "dokumentnummer": "NOR40007753",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/Faelle/Pkwjahr.lean",
         "AustrianLawLean/VersStG/Steuerschuld.lean"
       ],
@@ -135,6 +138,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/VersStG/Kraftraeder.lean"
       ],
       "notiz": "nur Abs 3 Z 36 (Übergang: § 6 Abs 1 Z 1 lit a ab 1.1.2027 für nach dem 31.12.2026 abgeschlossene Versicherungsverhältnisse)"

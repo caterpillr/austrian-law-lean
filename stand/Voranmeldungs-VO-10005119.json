@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "10005119",
+  "indizes": [
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "Voranmeldungs-VO",
+      "gesetzesnummer": "10005119",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40267483",
+      "hash": "sha256:b70efe5466848b8d5a7f9df94a170e9726394b030523af497b3df4039a65a191",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Voranmeldungs-VO",
+      "gesetzesnummer": "10005119",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12056698",
+      "hash": "sha256:c7e3b80d8c0e1fa7561ecfbc065c9ce8f79a791b3cd129d34aa57192873b42bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "Voranmeldungs-VO",
+      "gesetzesnummer": "10005119",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40267484",
+      "hash": "sha256:dac5a5b650d6569cccbad3342989e12cba301db1169c16822d1b34f1d4b6670b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
+    }
+  ]
+}

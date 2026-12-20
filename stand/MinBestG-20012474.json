@@ -28,6 +28,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
       "notiz": "Umsatzgrenze 750 Mio. Euro, Abs 1 und 2"
@@ -140,9 +141,36 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/MinBestG/Ergaenzungssteuer.lean"
       ],
       "notiz": "nur Abs 2 (zeitlicher Anwendungsbereich) zitiert"
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40258690",
+      "hash": "sha256:e32c09bd2fcbc0ccf83e1a04c0d26c768d2aeaa33de04d8a0f42d14de6f9f911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean"
+      ]
+    },
+    {
+      "kurz": "MinBestG",
+      "gesetzesnummer": "20012474",
+      "art": "§",
+      "nummer": "79a",
+      "dokumentnummer": "NOR40263449",
+      "hash": "sha256:34c3c1a2ecb77b1adff31a09ddf63b1c94d517f09663fe9189144611a6ccb46d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean"
+      ]
     }
   ],
   "judikatur": [

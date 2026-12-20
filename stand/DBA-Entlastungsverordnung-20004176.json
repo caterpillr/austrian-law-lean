@@ -17,6 +17,45 @@
         "AustrianLawLean/EStG/Abzugsteuer.lean"
       ],
       "notiz": "Z 4 und Abs 3 aufgehoben durch BGBl. II Nr. 318/2022; nur als Befund zitiert"
+    },
+    {
+      "kurz": "DBA-Entlastungsverordnung",
+      "gesetzesnummer": "20004176",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40065885",
+      "hash": "sha256:2cb779b57a16e494feab96b0adafcba5638f6c37ce1325d9f9352b879d87df30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
+      ]
+    },
+    {
+      "kurz": "DBA-Entlastungsverordnung",
+      "gesetzesnummer": "20004176",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40065886",
+      "hash": "sha256:0ceaf6de143f6dedc36c8b8791d17925b7ecc479795c2a493200fc5babd1d68a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
+      ]
+    },
+    {
+      "kurz": "DBA-Entlastungsverordnung",
+      "gesetzesnummer": "20004176",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40065887",
+      "hash": "sha256:ab274e054f5d13803b1d4f5380bbcdffef3d0ed12d529bd9657a95098f80fe4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
+      ]
     }
   ]
 }

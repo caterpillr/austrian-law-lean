@@ -29,9 +29,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean",
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
-        "AustrianLawLean/Faelle/Kryptowaehrungen.lean"
+        "AustrianLawLean/Faelle/Kryptowaehrungen.lean",
+        "AustrianLawLean/KryptowaehrungsVO/Anschaffungskosten.lean"
       ]
     },
     {

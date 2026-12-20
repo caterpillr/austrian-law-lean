@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20008656",
+  "indizes": [
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "UStBBKV",
+      "gesetzesnummer": "20008656",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40158518",
+      "hash": "sha256:b34b3c1d3c207650e7bb4abb212a6e0030afe85cb4a85075467c2ca63920b1a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Warenuebergang.lean"
+      ]
+    },
+    {
+      "kurz": "UStBBKV",
+      "gesetzesnummer": "20008656",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40162522",
+      "hash": "sha256:cb9bfa82074aa93c3b193d091844fefc1db703fd681ee418e7f0343e2d1c9db6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Warenuebergang.lean"
+      ]
+    }
+  ]
+}

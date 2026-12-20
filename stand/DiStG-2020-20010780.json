@@ -28,6 +28,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/DigiStG/Steuer.lean"
       ],
       "notiz": "Onlinewerbeleister, Schwellen 750 Mio. Euro und 25 Mio. Euro"
@@ -42,6 +43,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/DigiStG/Steuer.lean"
       ],
       "notiz": "Bemessungsgrundlage und Satz 5 %"
@@ -70,6 +72,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/DigiStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 zitiert; Fälligkeit nicht modelliert"

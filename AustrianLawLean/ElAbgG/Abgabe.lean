@@ -6,7 +6,9 @@ import AustrianLawLean.Energieabgaben.Gemeinsam
 Fassung: RIS, geltende Fassung vom 7. Dezember 2026 (und vom 2. Jänner 2027 und 2. Jänner 2028, unverändert), CC BY 4.0.
 Elektrizitätsabgabegesetz (ElAbgG, BGBl. Nr. 201/1996, Art 60 des Strukturanpassungsgesetzes 1996) § 1 (`NOR40241795`), § 2
 (`NOR40246252`), § 3 (`NOR40163388`), § 4 (`NOR40246253`), § 5 (`NOR40258734`), § 6 (`NOR40043791`), § 7 (`NOR40273847`, zuletzt
-geändert durch BGBl. I Nr. 95/2025). Stromkostenzuschussgesetz (SKZG, BGBl. I Nr. 156/2022) § 4 (`NOR40250760`) und Anlage I
+geändert durch BGBl. I Nr. 95/2025).
+
+Stromkostenzuschussgesetz (SKZG, BGBl. I Nr. 156/2022) § 4 (`NOR40250760`) und Anlage I
 (`NOR40250766`), beide in der Fassung vom 1. Dezember 2025: Das SKZG ist mit Ablauf des 31. Dezember 2025 außer Kraft getreten
 (§ 14 SKZG, `NOR40259270`); sein § 4 Abs 1 wird in § 7 Abs 16 ElAbgG nur noch als Beschreibung des Personenkreises verwendet.
 
@@ -130,6 +132,15 @@ befreit) widerspricht ihm nicht und ist nicht durch Rechtsprechung ausgeschlosse
 **Annahme 5 (Rundung):** Das Modell rechnet in Millicent (`Energieabgaben.Gemeinsam`) und rundet beim Übergang zu Cent nach § 204 BAO
 kaufmännisch. Diese Regel gilt für den selbstberechneten Abgabenbetrag (die Summe), nicht für den einzelnen Rechnungsposten.
 
+## Stellen außerhalb der Kernregel
+
+@nicht-modelliert 10005027/p1/abs2: Der Ort der Lieferung ist Eingabe des Vorgangs (Steuergebiet ja oder nein), keine Rechenregel.
+@nicht-modelliert 10005027/p2/abs1/z5/satz2-4: Der Begriff des Eisenbahnunternehmens, der Bahnstrom und die selbst erzeugten Mengen sind Eingaben (Verwendung.bahnstromErneuerbar), nicht abgebildet.
+@nicht-modelliert 10005027/p2/abs3: Verordnungsermächtigung ohne Rechtsfolge im Modell.
+@nicht-modelliert 10005027/p6/abs1-3: Aufzeichnung, Ausweis der Abgabe auf der Rechnung und Ersatz durch den Empfänger sind keine Rechenregeln (der Ersatz ist im Fall `Faelle.Energierechnung` als Voraussetzung angenommen).
+@nicht-modelliert 10005027/p7/abs12/satz2: Für Vorgänge vor dem 1. Mai 2022 rechnet das Modell nicht (`bahnstromVerguetung` liefert dort `none`).
+@nicht-modelliert 20012046/p4/abs2: Der Stromkostenzuschuss für Hauptwohnsitze ist nicht Teil des Verweises in § 7 Abs 16 Z 1.
+
 ## Nicht modelliert
 
 * Die Zuordnung zu Elektrizitätsunternehmen (§ 7 Abs 1 Z 11 ElWOG 2010), „sonstige Wiederverkäufer“ und die Netzbetreiber im Einzelnen
@@ -156,11 +167,13 @@ open Energieabgaben.Gemeinsam
 /-! ## Steuergegenstand und Schuldner -/
 
 /-- § 1 Abs 1 ElAbgG: die Tatbestände eines Vorgangs. Elektrizität: Der Verbrauch von selbst hergestellter elektrischer Energie
-    zählt (`selbstHergestelltZaehlt = true`). Siehe `Energieabgaben.Gemeinsam.tatbestaende`. -/
+    zählt (`selbstHergestelltZaehlt = true`). Siehe `Energieabgaben.Gemeinsam.tatbestaende`.
+    @key 10005027/p1/abs1, 10005027/p1/abs3 -/
 def tatbestaende (v : Vorgang) : List Tatbestand := Energieabgaben.Gemeinsam.tatbestaende true v
 
 /-- § 3 Abs 2 ElAbgG: Wird das Leitungsnetz eines Netzbetreibers gegen Entgelt verwendet, entrichtet der Netzbetreiber, aus dessen
-    Netz entnommen wird, die Abgabe „als Haftender für Rechnung des Abgabenschuldners“. -/
+    Netz entnommen wird, die Abgabe „als Haftender für Rechnung des Abgabenschuldners“.
+    @key 10005027/p3/abs2 -/
 def haftender (netzGegenEntgelt : Bool) : Option Person := if netzGegenEntgelt then some .netzbetreiber else none
 
 /-! ## Befreiungen (§ 2) -/
@@ -211,7 +224,8 @@ def Verwendung.keine : Verwendung := ⟨false, false, false, 0, false, false⟩
 
 /-- § 2 Abs 1 Z 1 bis 5 ElAbgG: die Befreiungen, die für die Verwendung zutreffen. Z 3 gilt nur, wenn die selbst verbrauchte Menge
     „nicht größer als 5 000 kWh pro Jahr“ ist (Freigrenze, siehe `eigenerzeugung_freigrenze`). Die leere Liste: keine
-    Befreiung nach § 2 Abs 1. -/
+    Befreiung nach § 2 Abs 1.
+    @key 10005027/p2/abs1/satz1, 10005027/p2/abs1/z1, 10005027/p2/abs1/z2, 10005027/p2/abs1/z3, 10005027/p2/abs1/z4, 10005027/p2/abs1/z5/satz1 -/
 def befreiungen (v : Verwendung) : List Befreiung :=
   (if v.fuerErzeugungFortleitung then [Befreiung.erzeugungFortleitung] else []) ++
   (if v.nichtenergetisch then [Befreiung.nichtenergetisch] else []) ++
@@ -220,7 +234,8 @@ def befreiungen (v : Verwendung) : List Befreiung :=
   (if v.bahnstromErneuerbar then [Befreiung.bahnstromErneuerbar] else [])
 
 /-- § 2 Abs 2 ElAbgG: Z 2 im Wege der Vergütung, Z 1 auf Antrag im Wege der Vergütung; für Z 3 bis 5 sagt Abs 2 nichts, die
-    Abgabe fällt dann nicht an (Modell: unmittelbar). -/
+    Abgabe fällt dann nicht an (Modell: unmittelbar).
+    @key 10005027/p2/abs2 -/
 def weg : Befreiung → Weg
   | .erzeugungFortleitung => .verguetungAufAntrag
   | .nichtenergetisch => .verguetung
@@ -239,13 +254,15 @@ structure Abnehmer where
   haushaltsLastprofil : Bool
   deriving DecidableEq, Repr
 
-/-- § 7 Abs 16 Z 1 ElAbgG mit § 4 Abs 1 SKZG und Anlage I: Der Abnehmer erfüllt die Voraussetzungen (Annahme 1 im Kopf). -/
+/-- § 7 Abs 16 Z 1 ElAbgG mit § 4 Abs 1 SKZG und Anlage I: Der Abnehmer erfüllt die Voraussetzungen (Annahme 1 im Kopf).
+    @key 10005027/p7/abs16/z1, 20012046/p4/abs1 -/
 def Abnehmer.skzgVoraussetzung (a : Abnehmer) : Bool := a.natuerlichePerson && a.zahlungspflichtig && a.haushaltsLastprofil
 
 /-- Der Satz der Abgabe in Millicent je kWh (`0,001 Euro` sind 100, `0,0082 Euro` sind 820, `0,015 Euro` sind 1 500 Millicent) für
     einen Vorgang im Monat `z`: § 4 Abs 2, § 7 Abs 11 (nach dem 30. April 2022 und vor 2025: 0,001 Euro), § 7 Abs 16 (2026: bei
     Lieferung an Personen, die die Voraussetzungen des SKZG erfüllen (`skzg`), 0,001 Euro, sonst 0,0082 Euro; Verbrauch nach Z 2
-    ebenfalls 0,0082 Euro); ab 1. Jänner 2027 wieder 0,015 Euro. `none`: Vorgänge vor dem 1. Mai 2022 (nicht modelliert). -/
+    ebenfalls 0,0082 Euro); ab 1. Jänner 2027 wieder 0,015 Euro. `none`: Vorgänge vor dem 1. Mai 2022 (nicht modelliert).
+    @key 10005027/p4/abs2, 10005027/p4/abs3/satz5, 10005027/p4/abs3/z1, 10005027/p4/abs3/z2, 10005027/p7/abs11, 10005027/p7/abs16/satz1, 10005027/p7/abs16/z1, 10005027/p7/abs16/z2 -/
 def satz (z : Zeitpunkt) (t : Tatbestand) (skzg : Bool) : Option Nat :=
   if z.nichtVor 2027 1 then some 1500
   else if z.nichtVor 2026 1 then
@@ -256,31 +273,36 @@ def satz (z : Zeitpunkt) (t : Tatbestand) (skzg : Bool) : Option Nat :=
   else if z.nichtVor 2022 5 then some 100
   else none
 
-/-- Die Abgabe in Millicent: Bemessungsgrundlage (gelieferte oder verbrauchte Menge in kWh, § 4 Abs 1) mal Satz. -/
+/-- Die Abgabe in Millicent: Bemessungsgrundlage (gelieferte oder verbrauchte Menge in kWh, § 4 Abs 1) mal Satz.
+    @key 10005027/p4/abs1 -/
 def abgabe (kwh satz : Nat) : Millicent := kwh * satz
 
 /-- § 4 Abs 3 Satz 1 mit § 7 Abs 11: der Satz für Bahnstrom aus anderen als erneuerbaren Energieträgern oder nicht selbst erzeugten
-    (Millicent je kWh): 0,001 Euro vom 1. Mai 2022 bis Ende 2024, sonst 0,0018 Euro. `none` vor dem 1. Mai 2022. -/
+    (Millicent je kWh): 0,001 Euro vom 1. Mai 2022 bis Ende 2024, sonst 0,0018 Euro. `none` vor dem 1. Mai 2022.
+    @key 10005027/p4/abs3/satz1, 10005027/p4/abs3/satz3 -/
 def bahnstromSatz (z : Zeitpunkt) : Option Nat :=
-  if z.nichtVor 2025 1 then some 18 else if z.nichtVor 2022 5 then some 100 else none
+  if z.nichtVor 2025 1 then some 180 else if z.nichtVor 2022 5 then some 100 else none
 
 /-- § 4 Abs 3 Satz 2 mit § 7 Abs 12 und 17: der Vergütungsbetrag für nicht selbst erzeugten, zum Satz nach Abs 2 versteuerten
-    Bahnstrom (Millicent je kWh): 2025 und ab 2027 0,0132 Euro, 2026 0,0064 Euro; vom 1. Mai 2022 bis Ende 2024 kein Anspruch (0). -/
+    Bahnstrom (Millicent je kWh): 2025 und ab 2027 0,0132 Euro, 2026 0,0064 Euro; vom 1. Mai 2022 bis Ende 2024 kein Anspruch (0).
+    @key 10005027/p4/abs3/satz2, 10005027/p4/abs3/s1/satz1, 10005027/p4/abs3/s1/satz2, 10005027/p7/abs12/satz1, 10005027/p7/abs17/satz1, 10005027/p7/abs17/satz2 -/
 def bahnstromVerguetung (z : Zeitpunkt) : Option Nat :=
-  if z.nichtVor 2027 1 then some 132
-  else if z.nichtVor 2026 1 then some 64
-  else if z.nichtVor 2025 1 then some 132
+  if z.nichtVor 2027 1 then some 1320
+  else if z.nichtVor 2026 1 then some 640
+  else if z.nichtVor 2025 1 then some 1320
   else if z.nichtVor 2022 5 then some 0
   else none
 
 /-! ## Bagatellgrenzen (§ 5 Abs 6 und 7) -/
 
 /-- § 5 Abs 7 ElAbgG: Ist die gesamte Steuerschuld eines Jahres (in Cent) nicht höher als 50 Euro, wird die Abgabe nicht erhoben;
-    sonst in voller Höhe (Freigrenze, kein Freibetrag). -/
+    sonst in voller Höhe (Freigrenze, kein Freibetrag).
+    @key 10005027/p5/abs7 -/
 def jahresabgabeErhoben (jahresschuldCent : Nat) : Nat := if jahresschuldCent ≤ 5000 then 0 else jahresschuldCent
 
 /-- § 5 Abs 6 ElAbgG: Beträgt die monatliche Steuerschuld (in Cent) nicht mehr als 50 Euro, ist sie nur einmal jahresweise zu
-    entrichten. -/
+    entrichten.
+    @key 10005027/p5/abs6 -/
 def nurJaehrlichZuEntrichten (monatsschuldCent : Nat) : Bool := decide (monatsschuldCent ≤ 5000)
 
 /-! ## Beispiele (jeder Ausgang) -/
@@ -412,19 +434,20 @@ theorem eigenverbrauch_steuerbar :
 
 /-- Befund: Die Lieferung an einen Haushalt in Österreich ist steuerbar, Schuldner ist der Lieferer (nicht der Haushalt); der
     Haushalt hat dem Lieferer die weiterverrechnete Abgabe zu ersetzen (§ 6 Abs 3). Eine Lieferung in Jungholz oder Mittelberg
-    ist nicht steuerbar. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+    ist nicht steuerbar. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.)
+    @key 10005027/p3/abs1 -/
 theorem lieferung_an_haushalt :
     tatbestaende ⟨true, true, false, false, false, false⟩ = [Tatbestand.lieferung] ∧
     schuldner Tatbestand.lieferung = Person.lieferer ∧
     tatbestaende ⟨false, true, false, false, false, false⟩ = [] := by
   decide
 
-/-- Befund Bahnstrom: 2026 beträgt der Satz nach Abs 3 0,0018 Euro (18 Millicent), der Vergütungsbetrag 0,0064 Euro (64); 2025
-    der Vergütungsbetrag 0,0132 Euro (132); von Mai 2022 bis Ende 2024 gibt es keinen Vergütungsanspruch (0). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+/-- Befund Bahnstrom: 2026 beträgt der Satz nach Abs 3 0,0018 Euro (180 Millicent), der Vergütungsbetrag 0,0064 Euro (640); 2025
+    der Vergütungsbetrag 0,0132 Euro (1320); von Mai 2022 bis Ende 2024 gibt es keinen Vergütungsanspruch (0). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem bahnstrom_saetze :
-    bahnstromSatz ⟨2026, 6⟩ = some 18 ∧ bahnstromSatz ⟨2023, 6⟩ = some 100 ∧ bahnstromSatz ⟨2022, 1⟩ = none ∧
-    bahnstromVerguetung ⟨2026, 6⟩ = some 64 ∧ bahnstromVerguetung ⟨2025, 6⟩ = some 132 ∧
-    bahnstromVerguetung ⟨2023, 6⟩ = some 0 ∧ bahnstromVerguetung ⟨2027, 1⟩ = some 132 := by
+    bahnstromSatz ⟨2026, 6⟩ = some 180 ∧ bahnstromSatz ⟨2023, 6⟩ = some 100 ∧ bahnstromSatz ⟨2022, 1⟩ = none ∧
+    bahnstromVerguetung ⟨2026, 6⟩ = some 640 ∧ bahnstromVerguetung ⟨2025, 6⟩ = some 1320 ∧
+    bahnstromVerguetung ⟨2023, 6⟩ = some 0 ∧ bahnstromVerguetung ⟨2027, 1⟩ = some 1320 := by
   decide
 
 end AustrianLawLean.ElAbgG.Abgabe

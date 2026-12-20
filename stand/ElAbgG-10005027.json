@@ -58,6 +58,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
       "notiz": "Abgabensatz je Zeitraum (Abs 1 bis 3), Fassung BGBl. I Nr. 95/2025"
@@ -73,6 +74,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean"
       ],
       "notiz": "Vergütung der Bahnstromabgabe"
@@ -103,6 +105,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ElAbgG/Abgabe.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Energierechnung.lean"
       ],
       "notiz": "In-Kraft-Treten, Abs 11 (Sätze 2026)"

@@ -1,0 +1,70 @@
+{
+  "gesetzesnummer": "20001654",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag"
+  ],
+  "normen": [
+    {
+      "kurz": "Mitteilungen nach § 109a EStG",
+      "gesetzesnummer": "20001654",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40282084",
+      "hash": "sha256:5f85c503a7338cb2e5eb25bacc6faa91f7673f92ac2ca6d8c134d293db75ecd7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean"
+      ],
+      "historisch": [
+        "NOR40274882"
+      ],
+      "historische_hashes": {
+        "NOR40274882": {
+          "hash": "sha256:e1e3e5741eff56696ea5cc4dfc5e057409d5d5ee8fdb663c656b37fcec2e7b47",
+          "hash_art": "norm-text-v1",
+          "hash_stand": "2026-06-30"
+        }
+      }
+    },
+    {
+      "kurz": "Mitteilungen nach § 109a EStG",
+      "gesetzesnummer": "20001654",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40025334",
+      "hash": "sha256:fed02be64dd98563b1b0a44a6a7d67b7d6ffb6a653bc8b87d9198c705c5acf36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean"
+      ]
+    },
+    {
+      "kurz": "Mitteilungen nach § 109a EStG",
+      "gesetzesnummer": "20001654",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40074917",
+      "hash": "sha256:885d0a0550c5e8132da325d8b717e67538b7abadbe5dc617ff6b1ce517ce560a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean"
+      ]
+    },
+    {
+      "kurz": "Mitteilungen nach § 109a EStG",
+      "gesetzesnummer": "20001654",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40282085",
+      "hash": "sha256:4151bdf17a9f8810307c1bb38653bb6dc71d4197aba84eeacd9e259cbd7d39d5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean"
+      ]
+    }
+  ]
+}

@@ -16,9 +16,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
-      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 77 zitiert"
+      "notiz": "In EinkuenfteUndVermietung als Abgrenzung der Betätigung (Eingabe) geführt; in Vermietung nur als Gegenüberstellung zu LRL 2012 Rz 77 zitiert"
     },
     {
       "kurz": "LVO",
@@ -30,9 +31,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
-      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 58 und 90a zitiert"
+      "notiz": "In EinkuenfteUndVermietung gerechnet (Anlaufzeitraum Abs 2, absehbarer Zeitraum Abs 3 und 4); in Vermietung nur als Gegenüberstellung zu LRL 2012 Rz 58 und 90a zitiert"
     },
     {
       "kurz": "LVO",
@@ -44,9 +46,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
+        "AustrianLawLean/EStG/EinkuenfteUndVermietung.lean",
         "AustrianLawLean/EStG/Vermietung.lean"
       ],
-      "notiz": "nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"
+      "notiz": "In EinkuenfteUndVermietung gerechnet (Abs 3 Satz 1, 3 und 4: Anwendung der Fassungen ab 14. 11. 1997 und ab 2024); in Vermietung nur als Gegenüberstellung zu LRL 2012 Rz 90a zitiert"
     }
   ]
 }

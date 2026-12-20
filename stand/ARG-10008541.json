@@ -57,9 +57,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ARG/Feiertage.lean",
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/Faelle/Adventsgeschaeft.lean",
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean"
       ]
     },
     {

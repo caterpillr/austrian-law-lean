@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10008156",
+  "indizes": [
+    "63/05 Reisegebührenvorschrift"
+  ],
+  "normen": [
+    {
+      "kurz": "RGV",
+      "gesetzesnummer": "10008156",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40269627",
+      "hash": "sha256:7a36ec262f784113a899365a54d63319eb384e69502ca1951e0c8cb7d8750c7d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    }
+  ]
+}
