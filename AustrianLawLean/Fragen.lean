@@ -1321,14 +1321,14 @@ theorem praxis_Anzahlungsabgleich :
 theorem praxis_Anzahlungsabgleich_grenze :
     AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = none := by decide +kernel
 /-- **Frage:** Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?
-    **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer. -/
+    **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer (Umsatz am 20. Dezember 2026, Ende der EU-Ermächtigung 31. Dezember 2030). -/
 theorem praxis_Warenuebergang :
-    AustrianLawLean.UStG.Warenuebergang.schuld .konsoleLaptopTablet true 500000 = some .empfaenger := by decide +kernel
+    AustrianLawLean.UStG.Warenuebergang.schuld AustrianLawLean.UStG.Warenuebergang.art199aEnde ⟨2026,12,20⟩ .konsoleLaptopTablet true 500000 = some .ja := by decide +kernel
 
 /-- **Frage:** Werden 3.000 Euro Mobiltelefone und 3.000 Euro Laptops gemeinsam geprüft?
-    **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle. -/
+    **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle; die Steuerschuld geht in keiner Gruppe über. -/
 theorem praxis_Warenuebergang_grenze :
-    AustrianLawLean.UStG.Warenuebergang.gruppen 300000 0 300000 0 = (some .leistender, some .leistender) := by decide +kernel
+    AustrianLawLean.UStG.Warenuebergang.gruppen AustrianLawLean.UStG.Warenuebergang.art199aEnde ⟨2026,12,20⟩ 300000 0 300000 0 = (some .nein, some .nein) := by decide +kernel
 /-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest?
     **Antwort:** Nein. Die Bauart muss mehr als sechs Personen zulassen. -/
 theorem praxis_Fahrzeugabgrenzung :
@@ -1353,7 +1353,7 @@ theorem praxis_Meldepflicht :
     AustrianLawLean.UStG.Meldepflicht.entfall 2026 5500000 0 false (.zahlung 100 (some 99)) = some false := by decide +kernel
 
 /-- **Frage:** Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?
-    **Antwort:** Ja, auch bei niedrigem laufendem Umsatz. -/
+    **Antwort:** Ja, nach der im Modell angenommenen Betragsbedingung von 50 000 Euro je Quartal, auch bei niedrigem laufendem Umsatz. Der Wortlaut von Art 263 Abs 1a MwStSystRL wurde nicht gelesen. -/
 theorem praxis_Meldepflicht_grenze :
     AustrianLawLean.UStG.Meldepflicht.quartalsbedingung 1 [0,5000001,0,0] = some false := by decide +kernel
 /-- **Frage:** Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?
@@ -1384,22 +1384,22 @@ theorem praxis_Belegformen :
 theorem praxis_Belegformen_grenze :
     AustrianLawLean.UStG.Belegformen.abzugstage ⟨2025,12,10⟩ ⟨2025,12,12⟩ ⟨2026,1,7⟩ (.uidEmpfaenger 1000001 true) true true = .vergleich ⟨2025,12,12⟩ ⟨2026,1,7⟩ := by decide +kernel
 /-- **Frage:** Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?
-    **Antwort:** Ja. Die Bagatellgrenze ist im laufenden Nutzungsfall nicht überschritten. -/
+    **Antwort:** Ja. Im laufenden Nutzungsfall (ohne Lieferung) ist die Bagatellgrenze nicht überschritten; bei Lieferung hängt das Ergebnis von der Lesart der Grenze ab. -/
 theorem praxis_Vorsteuerwechsel :
-    AustrianLawLean.UStG.Vorsteuerwechsel.korrekturbetrag 2025 2026 30000 10000 0 false = some 0 := by decide +kernel
+    AustrianLawLean.UStG.Vorsteuerwechsel.korrekturbetrag .offen 2025 2026 30000 10000 0 false = some (.betrag 0) := by decide +kernel
 
 /-- **Frage:** Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?
-    **Antwort:** Nein, der Wechselbetrag entfällt auf diesem Prüfweg. -/
+    **Antwort:** Nach dem Modell (VwGH Ro 2021/15/0017, nicht gelesen) liegt kein Wechsel vor, es gibt keine Berichtigung nach § 12 Abs 11 und 12. Wie die ursprüngliche Fehlbeurteilung selbst zu korrigieren ist, regelt das Modell nicht. -/
 theorem praxis_Vorsteuerwechsel_grenze :
-    AustrianLawLean.UStG.Vorsteuerwechsel.folge .nurRechtsirrtum 0 10000 = none := by decide +kernel
+    AustrianLawLean.UStG.Vorsteuerwechsel.folge .nurRechtsirrtum false true 0 10000 = .neubewertungKeinWechsel := by decide +kernel
 /-- **Frage:** Bleibt ein Erwerb beim erstmaligen Überschreiten um einen Cent von der Erwerbsschwelle gedeckt?
     **Antwort:** Nein. Im geprüften Fall ist der gesamte auslösende Erwerb außerhalb der Ausnahme. -/
 theorem praxis_Handelsfaelle :
-    AustrianLawLean.UStG.Handelsfaelle.schwelle true false false 0 1000000 100001 = false := by decide +kernel
+    AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle true false false 0 1000000 100001 = false := by decide +kernel
 
 /-- **Frage:** Genügt beim Systemausfall allein der richtige Stempel des Bewilligungsinhabers?
     **Antwort:** Nein, die Zustimmung der Zollbehörde ist erforderlich. -/
 theorem praxis_Handelsfaelle_grenze :
-    AustrianLawLean.UStG.Handelsfaelle.formGeprueft (.notfall false true) = false := by decide +kernel
+    AustrianLawLean.UStG.Handelsfaelle.formFestgestellt (.notfall false true) = false := by decide +kernel
 
 end AustrianLawLean.Fragen
