@@ -122,6 +122,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. (`steuerfrage_grundProzent1`)
 - **Reicht eine Fahrtaufzeichnung ohne Zweck?** Im geprüften Nachweisschema fehlt dann eine Angabe. (`steuerfrage_nachweis1`)
 - **Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. (`steuerfrage_konsens1`)
+- **Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?** Beide Lesarten ergeben 2031. (`steuerfrage_konsens2`)
 - **Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?** Für den Nullfall wird kein Termin ausgegeben. (`steuerfrage_zahlung1`)
 - **Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. (`steuerfrage_imZweifel1`)
 - **Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?** Im Beispiel bleibt es bei zehn Prozent. (`steuerfrage_vorrang1`)

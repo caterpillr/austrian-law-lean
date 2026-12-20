@@ -1269,12 +1269,12 @@ theorem steuerfrage_nachweis2 :
 /-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
     **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
 theorem steuerfrage_konsens1 :
-    AustrianLawLean.Einhebungsvergleich.konsens 2024 [2030] 2031 = none := by decide +kernel
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [2030] 2031 = none := by decide +kernel
 
 /-- **Frage:** Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?
     **Antwort:** Beide Lesarten ergeben 2031. -/
 theorem steuerfrage_konsens2 :
-    AustrianLawLean.Einhebungsvergleich.konsens 2024 [] 2031 = some 2031 := by decide +kernel
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [] 2031 = some 2031 := by decide +kernel
 /-- **Frage:** Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?
     **Antwort:** Für den Nullfall wird kein Termin ausgegeben. -/
 theorem steuerfrage_zahlung1 :
