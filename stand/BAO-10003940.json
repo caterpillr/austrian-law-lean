@@ -47,6 +47,7 @@
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
         "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
@@ -153,7 +154,8 @@
         "AustrianLawLean/BAO/Saeumnis.lean",
         "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
-        "AustrianLawLean/FinStrG/Tatbestand.lean"
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
     },

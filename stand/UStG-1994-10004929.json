@@ -14,9 +14,88 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Einfuhr/Befreiungen.lean"
+        "AustrianLawLean/Einfuhr/Befreiungen.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
       ],
       "notiz": "Anhang (Binnenmarkt) Art. 6 Abs 3: Einfuhr vor innergemeinschaftlicher Lieferung; der Anhang ist im RIS ein eigenes Gesetz (Gesetzesnummer 10004929), Abgleich 9. 12. 2026: gilt unverändert, die Meldung „gilt heute nicht mehr“ kam von der falschen Gesetzesnummer 10004873"
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40254357",
+      "hash": "sha256:5b0bd8a0a8697fb300388a1ba514d79fc0961b866b655c8cf32c62e2786f3019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR40273706",
+      "hash": "sha256:786e2a3870716e4a5df6e64663f9625fc882d01fee4cfae69c6b6c486c33b084",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "7",
+      "dokumentnummer": "NOR40219087",
+      "hash": "sha256:14989410e341728347a3b311173a3a83e03e3e8fea66c3cad587f54b5c727ad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "12",
+      "dokumentnummer": "NOR40263813",
+      "hash": "sha256:6fba44b416d8c73d2b0af721c1ce7f9e6e4af4f6de084cbd50560ebfb5f60f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "19",
+      "dokumentnummer": "NOR40044041",
+      "hash": "sha256:85e3002d3b4b7937e08296cb713546ec42a9c69c00ffdea3881aac7454eceaad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "21",
+      "dokumentnummer": "NOR40278432",
+      "hash": "sha256:9cfc2347725eba34682273a431e9ab6431d9a109ba6401ef272aeb39185451b8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
     }
   ]
 }
