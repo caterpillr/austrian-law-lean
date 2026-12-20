@@ -18,7 +18,7 @@ theorem frage_teilaufhebung :
     anspruchNach47bis51 .revisionswerber .teilaufhebung false false false false = .besteht := by decide
 
 /-- **Frage:** Der Revisionswerber zieht die Revision nach der Vorlage an den Verwaltungsgerichtshof zurück. Kann er dann Aufwandersatz verlangen, und kann ihn die Gegenseite verlangen?
-    **Antwort:** Er nicht, die Gegenseite (Rechtsträger und Mitbeteiligte) ja: Nach § 51 VwGG wird beurteilt, als wäre die Revision abgewiesen worden. Im Modell hat nie zugleich der
+    **Antwort:** Nein für den Revisionswerber, Ja für die Gegenseite (Rechtsträger, gelesen als Partei nach § 21 Abs 1 Z 2, und Mitbeteiligte; diese Gleichsetzung ist eine Lesart, siehe `VwGG.Aufwandersatz`): Nach § 51 VwGG wird beurteilt, als wäre die Revision abgewiesen worden. Im Modell hat nie zugleich der
     Revisionswerber und die Gegenseite einen Anspruch (`revisionswerber_und_traeger_nie_beide`, `revisionswerber_und_mitbeteiligter_nie_beide`). Annahme: kein Fall des Art 133 B-VG. -/
 theorem frage_zurueckziehung_nach_vorlage :
     anspruchNach47bis51 .revisionswerber .zurueckziehung true false false false ≠ .besteht ∧
@@ -26,13 +26,13 @@ theorem frage_zurueckziehung_nach_vorlage :
     anspruchNach47bis51 .mitbeteiligter .zurueckziehung true false false false = .besteht := by decide
 
 /-- **Frage:** Die Revision wird zurückgezogen, bevor sie dem Verwaltungsgerichtshof vorgelegt ist (keine außerordentliche Revision). Haben die Mitbeteiligten dann einen Anspruch?
-    **Antwort:** Offen. Die §§ 47 bis 51 sagen dazu nichts: Das Modell nimmt keinen Anspruch aus diesen Paragraphen an (`nichtBegruendet`), das ist kein „Nein“ des Gesetzes; § 51 gilt nur für die Revision
+    **Antwort:** Offen. Die §§ 47 bis 51 sagen dazu nichts: Das Modell nimmt keinen Anspruch aus diesen Paragraphen an (`nichtBegruendet`), das ist kein Nein des Gesetzes; § 51 gilt nur für die Revision
     nach der Vorlage und für die außerordentliche Revision nach Einleitung des Vorverfahrens. Andere Bestimmungen sind in diesem Modul nicht gelesen. -/
 theorem frage_zurueckziehung_vor_vorlage :
     anspruchNach47bis51 .mitbeteiligter .zurueckziehung false false false false = .nichtBegruendet := by decide
 
-/-- **Frage:** Drei Mitbeteiligte bilden eine Partei und haben 1000 Cent Schriftsatzaufwand zu bekommen. Wie viel erhält jeder, und was geschieht mit dem Rest?
-    **Antwort:** Jeder 333 Cent; ein Cent bleibt. Wer ihn erhält, sagt § 49 Abs 6 Satz 2 VwGG nicht (zu gleichen Teilen); das Modell weist ihn aus und entscheidet nicht darüber. Der Rest ist im Modell immer
+/-- **Frage:** Drei Mitbeteiligte bilden eine Partei und haben 1000 Cent Schriftsatzaufwand zu bekommen (Annahme: Einbringung der Revisionsbeantwortung durch einen Berufsvertreter, § 48 Abs 3 Z 2). Erhält jeder 333 Cent, und was geschieht mit dem Rest?
+    **Antwort:** Ja, im Modell je 333 Cent; ein Cent bleibt übrig. Wer ihn erhält, sagt § 49 Abs 6 Satz 2 VwGG nicht (zu gleichen Teilen); das Modell weist ihn aus und entscheidet nicht darüber. Der Rest ist im Modell immer
     kleiner als die Zahl der Mitbeteiligten (`gleicheTeile_zerlegung`). -/
 theorem frage_drei_mitbeteiligte :
     gleicheTeile 1000 3 = some (333, 1) := by decide
