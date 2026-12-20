@@ -8,7 +8,7 @@ Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, D
 (geltende Fassung 16. Dezember 2026) stehen im Kopf von `AlVG.Rueckforderung`. Neue wörtliche Zitate enthält dieses Modul nicht.
 
 Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
-Sätze, die nur eine Definition ausrollen, sind als „ausgewiesen“ gekennzeichnet und zählen nicht als Befund.
+Der einzige Satz, der nur eine Definition ausrollt (`dritte_gdw`), ist als „ausgewiesen“ gekennzeichnet und zählt nicht als Befund. Die Wochen- und Sonderbeitragssätze sowie `dritte_gdw` gelten unter Lesarten (Untergrenze als Wert, Umkehrschluss), die in ihren Docstrings stehen.
 
 ## Befunde
 
@@ -18,7 +18,7 @@ Sätze, die nur eine Definition ausrollen, sind als „ausgewiesen“ gekennzeic
   kein Tatbestand vorliegt und „erkennen musste“ `nein` ist; `offen` genau dann, wenn die Maßnahme getroffen ist, kein anderer Tatbestand feststeht und allein „erkennen
   musste“ offen ist. In diesem Fall entscheidet die Wertung das Ergebnis (`ja` und `nein` führen zu `ja` und `nein`): Der Offen-Ausgang ist exakt.
 * **Rückforderungsbetrag (`rueckforderungsBetrag_le`, `rueckforderungsBetrag_deckel`).** Der Betrag übersteigt nie den unberechtigten Bezug und bei
-  Rückforderung nur wegen des Steuerbescheids nie das erzielte Einkommen (Abs 1 Satz 3).
+  Rückforderung nur wegen des Steuerbescheids (Modell: der Höchstwert ist der Betrag) nie das erzielte Einkommen (Abs 1 Satz 3).
 * **Wochen der Rückforderung (`rueckforderungWochen_grenzen`, `rueckforderungWochen_mono`).** Die Zahl der Wochen liegt im Modell stets bei sechs oder acht, und
   weitere Betretungen verkürzen sie nie (Abs 2 Satz 2).
 * **Sonderbeitrag (`sonderbeitrag_nur_bei_verspaeteter_meldung`, `sonderbeitrag_hoehe`).** Der Sonderbeitrag fällt nur im Fall bei fehlender oder verspäteter
@@ -112,13 +112,13 @@ example : rueckforderungsBetrag true 5000 3000 ≤ 3000 ∧ rueckforderungsBetra
 
 /-! ## § 25 Abs 2: Wochen und Sonderbeitrag -/
 
-/-- **Sechs oder acht Wochen:** Wird für Wochen zurückgefordert, sind es mindestens sechs und höchstens acht; ohne Betretung gibt es keine Angabe (`none`). -/
+/-- **Sechs oder acht Wochen (Lesart des Modells):** Der Text sagt ‚zumindest‘ sechs Wochen und nennt keine Obergrenze; `rueckforderungWochen` führt die Untergrenze als Wert. Im Modell liegt die Zahl deshalb stets bei sechs bis acht; über das Gesetz sagt der Satz nichts. Ohne Betretung gibt es keine Angabe (`none`). -/
 theorem rueckforderungWochen_grenzen (n w : Nat) (h : rueckforderungWochen n = some w) : 6 ≤ w ∧ w ≤ 8 := by
   unfold rueckforderungWochen at h
   split at h <;> try simp at h
   split at h <;> simp at h <;> omega
 
-/-- **Weitere Betretungen verkürzen nie:** Je Betretung (ab der ersten) steigt die Wochenzahl, nie sinkt sie. -/
+/-- **Weitere Betretungen verkürzen im Modell nie:** Die Wochenzahl ist schwach monoton in der Zahl der Betretungen (Modell der Untergrenzen, siehe `rueckforderungWochen_grenzen`). -/
 theorem rueckforderungWochen_mono (n m w1 w2 : Nat) (hnm : n ≤ m) (h1 : rueckforderungWochen n = some w1)
     (h2 : rueckforderungWochen m = some w2) : w1 ≤ w2 := by
   unfold rueckforderungWochen at h1 h2
@@ -127,12 +127,12 @@ theorem rueckforderungWochen_mono (n m w1 w2 : Nat) (hnm : n ≤ m) (h1 : rueckf
 
 example : rueckforderungWochen 1 = some 6 ∧ rueckforderungWochen 7 = some 8 := by decide
 
-/-- **Sonderbeitrag nur bei fehlender oder verspäteter Meldung:** Liegt kein solcher Fall vor oder war die Meldung zeitgerecht, gibt es keinen Sonderbeitrag. -/
+/-- **Sonderbeitrag nur bei fehlender oder verspäteter Meldung (Lesart: Abs 2 Satz 3 ‚ist vorzuschreiben‘ wird als einzige Rechtsgrundlage gelesen, ein Umkehrschluss):** Im Modell gibt es ohne diesen Fall oder bei zeitgerechter Meldung keinen Sonderbeitrag. -/
 theorem sonderbeitrag_nur_bei_verspaeteter_meldung (fall meldung : Bool) (d n : Nat) (h : sonderbeitragsHoehe fall meldung d n ≠ none) :
     fall = true ∧ meldung = false := by
   cases fall <;> cases meldung <;> simp_all [sonderbeitragsHoehe]
 
-/-- **Höhe des Sonderbeitrags:** Ist er vorzuschreiben, beträgt er das Doppelte der Summe beider Anteile (insbesondere eine gerade Zahl). -/
+/-- **Höhe des Sonderbeitrags im Modell:** Ist er vorzuschreiben, beträgt er das Doppelte der Summe beider Anteile (insbesondere eine gerade Zahl). -/
 theorem sonderbeitrag_hoehe (d n h : Nat) (hh : sonderbeitragsHoehe true false d n = some h) : h = 2 * (d + n) ∧ h % 2 = 0 := by
   simp [sonderbeitragsHoehe] at hh; omega
 
@@ -145,8 +145,8 @@ theorem dritte_vorsatz_oder_grobe_gleich (a v g b : Bool) :
     drittePersonErsatzMoeglich a v g b = drittePersonErsatzMoeglich a g v b := by
   cases a <;> cases v <;> cases g <;> cases b <;> rfl
 
-/-- **Alle drei Voraussetzungen sind nötig:** Der Ersatz ist genau dann möglich, wenn Anzeige unterlassen oder falsche Angabe, Vorsatz oder grobe Fahrlässigkeit
-    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus, hält aber das „genau dann“ fest). -/
+/-- **Alle drei Voraussetzungen sind im Modell nötig (Lesart: Abs 3 ‚kann‘ nennt hinreichende Gründe; die Umkehr ist ein Umkehrschluss):** Der Ersatz ist genau dann möglich, wenn Anzeige unterlassen oder falsche Angabe, Vorsatz oder grobe Fahrlässigkeit
+    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus). -/
 theorem dritte_gdw (a v g b : Bool) :
     drittePersonErsatzMoeglich a v g b = true ↔ (a = true ∧ (v = true ∨ g = true) ∧ b = true) := by
   cases a <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich]
@@ -169,10 +169,10 @@ theorem aufrechnung_scharf (l : Nat) :
 
 example : hoechstensAufrechenbar 3001 = 1500 ∧ 3001 - hoechstensAufrechenbar 3001 = 1501 ∧ ¬ (1501 ≤ 3001 - 1501) := by decide
 
-/-! ## § 24 Abs 2 Satz 3 und § 25 Abs 6: Frist von drei Jahren -/
+/-! ## § 24 Abs 2 Satz 4 und § 25 Abs 6 Satz 2 und 3: Frist von drei Jahren -/
 
 /-- **Bis zum Tag gleichen Datums immer `ja`:** Für jeden Leistungstag ist die Maßnahme (der Antrag) an jedem Tag bis einschließlich des Tages gleichen Datums drei Jahre
-    danach rechtzeitig. Gilt für alle Tage, auch wenn das Fristende auf einen freien Tag fällt (dann beginnt erst nach diesem Tag das Offene). -/
+    danach rechtzeitig. Gilt für alle Tage (die Klemmung am 29. Februar liegt in `Datum.plusJahre`, im Kopf von `AlVG.Rueckforderung` nicht als Annahme genannt), auch wenn das Fristende auf einen freien Tag fällt (dann beginnt erst nach diesem Tag das Offene). -/
 theorem nichtLaenger_ja_bis_gleiches_datum (tag zeitpunkt : Datum) (h : zeitpunkt.toTag ≤ (Datum.plusJahre tag 3).toTag) :
     nichtLaengerAlsDreiJahreZurueck tag zeitpunkt = .ja := by
   unfold nichtLaengerAlsDreiJahreZurueck rechtzeitigMitOderOhneVerschiebung
