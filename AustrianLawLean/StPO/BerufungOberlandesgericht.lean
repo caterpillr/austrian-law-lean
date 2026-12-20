@@ -63,7 +63,7 @@ Gelesen und nicht übernommen: RS0090610 (§ 31 StGB: Rücksicht auf das zwische
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 54 Mutanten, 53 gültig, 53 getötet, 0 überlebt, 1 ungültig. Definition ohne gültigen Mutanten: `bindungAnAusspruch`.
 
 ## Nicht modelliert
 

@@ -53,7 +53,7 @@ Gelesen und nicht übernommen: RS0096683 (Befangenheit durch Verhaftung eines Ze
 
 ## Befunde
 
-* **Das Gericht entscheidet nach seinem Ermessen (`massnahme_beispiele`):** Bei der Wahrscheinlichkeit einer falschen Aussage hat der Vorsitzende die Befugnis; ohne sie sagt § 277 nichts.
+* **Das Gericht entscheidet nach seinem Ermessen (`massnahme_277_beispiele`):** Bei der Wahrscheinlichkeit einer falschen Aussage hat der Vorsitzende die Befugnis; ohne sie sagt § 277 nichts.
 * **Der Angeklagte ist ausgenommen (`sofortige_aburteilung_beispiele`):** § 278 gilt nach RS0098879 nicht für den Angeklagten; für ihn bleibt § 279 mit § 263.
 * **Rechtsmittel ohne aufschiebende Wirkung (`aufschiebung_278_beispiele`):** Gegen ein Urteil nach § 278 Abs 1 hat das Rechtsmittel keine aufschiebende Wirkung, auch wenn die allgemeine Regel (§ 284 Abs 3 Satz 1) sie sonst gibt.
 
@@ -61,7 +61,7 @@ Gelesen und nicht übernommen: RS0096683 (Befangenheit durch Verhaftung eines Ze
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 38 Mutanten, 37 gültig, 36 getötet, 1 überlebt, 1 ungültig. Der Überlebende vertauscht nur die Operanden von `Wertung.oder` (kommutativ, auch mit ‚offen‘) in `vorfuehrungAnDenEinzelrichter`; er ist gleichwertig. Definition ohne gültigen Mutanten: `bezirksgerichtReaktion`.
 
 ## Nicht modelliert
 
@@ -70,7 +70,7 @@ Keine Stelle ausgenommen. Die Vorführung ‚dem Einzelrichter des Landesgericht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 277, 278, 279 StPO, OGH RS0096356, RS0099086, RS0099076, RS0098879, RS0098859, RS0098863, RS0097258, RS0098910 | `massnahme_beispiele`, `sofortige_aburteilung_beispiele`, `aufschiebung_278_beispiele`, `paragraph279_beispiele`
+-- Modultabelle: §§ 277, 278, 279 StPO, OGH RS0096356, RS0099086, RS0099076, RS0098879, RS0098859, RS0098863, RS0097258, RS0098910 | `massnahme_277_beispiele`, `sofortige_aburteilung_beispiele`, `aufschiebung_278_beispiele`, `paragraph279_beispiele`
 
 namespace AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
 
@@ -202,7 +202,7 @@ def richterDarfSelbstAburteilen (beleidigungRichtetSichAuchGegenDenRichter : Boo
 /-! ## Beispiele -/
 
 /-- Beispiele zu § 277 und zur Rechtsprechung: Bei Wahrscheinlichkeit besteht die Befugnis, ohne sie sagt § 277 nichts; die Unterfertigung setzt Vorlesung und Genehmigung voraus; das Bezirksgericht darf nach § 277 vorgehen, aber weder Unzuständigkeit aussprechen noch abtreten; die Abweisung des Antrags und die Beschwerde der Partei sind ausgeschlossen. -/
-theorem massnahme_beispiele :
+theorem massnahme_277_beispiele :
     massnahmeNach277 .protokollAufnehmen .ja false = .besteht ∧ massnahmeNach277 .festnehmenUndVorfuehren .ja false = .besteht ∧
     massnahmeNach277 .unterfertigenLassen .ja true = .besteht ∧ massnahmeNach277 .unterfertigenLassen .ja false = .nichtGeregelt ∧
     massnahmeNach277 .protokollAufnehmen .nein true = .nichtGeregelt ∧ massnahmeNach277 .festnehmenUndVorfuehren .offen true = .offen ∧
@@ -247,6 +247,8 @@ theorem paragraph279_beispiele :
     paragraph263Anwendbar true (.hauptverhandlung .schoeffengericht) = .besteht ∧ paragraph263Anwendbar true (.hauptverhandlung .bezirksgericht) = .besteht ∧
     paragraph263Anwendbar true .berufungsverfahren = .ausgeschlossen ∧ paragraph263Anwendbar false (.hauptverhandlung .schoeffengericht) = .nichtGeregelt ∧
     ausdehnungAufHandlungDesAngeklagten true (.hauptverhandlung .schoeffengericht) .staatsanwalt true true = .besteht ∧
+    ausdehnungAufHandlungDesAngeklagten true (.hauptverhandlung .schoeffengericht) .zurPrivatanklageBerechtigter false true = .besteht ∧
+    ausdehnungAufHandlungDesAngeklagten true (.hauptverhandlung .schoeffengericht) .staatsanwalt true false = .ausgeschlossen ∧
     ausdehnungAufHandlungDesAngeklagten true (.hauptverhandlung .schoeffengericht) .andere true true = .nichtGeregelt ∧
     ausdehnungAufHandlungDesAngeklagten true .berufungsverfahren .staatsanwalt true true = .nichtGeregelt ∧
     ausdehnungAufHandlungDesAngeklagten false (.hauptverhandlung .schoeffengericht) .staatsanwalt true true = .nichtGeregelt ∧

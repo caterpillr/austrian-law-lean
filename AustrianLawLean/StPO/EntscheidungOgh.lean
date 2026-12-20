@@ -85,7 +85,7 @@ Gelesen und nicht übernommen: RS0100279 (auch der Einzelrichter ist gebunden: �
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 112 Mutanten, 103 gültig, 101 getötet, 2 überlebt, 9 ungültig. Beide Überlebenden sind gleichwertig: `entwederAnlass` ist in den Anlässen symmetrisch (Vertauschung in `pruefungVonAmtsWegen`), und der Zweig `offen` von `beschwerdeNach281aBegruendet` ist nicht erreichbar, weil `nichtigkeitNach281a` nie `offen` liefert. Definitionen ohne gültigen Mutanten: `hauptverhandlungVernichten`, `beschraenkungAufGeltendgemachte`, `entwederAnlass`, `gleichschriftMitteilen`, `gesetzesverletzungAussprechen`.
 
 ## Nicht modelliert
 
@@ -455,7 +455,7 @@ def foermlicheAufhebungNoetig (beruhtAufKassiertemAusspruch : Bool) : Ausgang :=
 
 /-- Beispiele zu § 292: anzuwendende Vorschriften; Mitteilung; Unterbleiben der Zustellung; Ausspruch; Wirkung auf den Angeklagten. -/
 theorem wahrung_292_beispiele :
-    verfahrenNachParagraph 286 1 = .besteht ∧ verfahrenNachParagraph 286 3 = .besteht ∧ verfahrenNachParagraph 286 4 = .nichtGeregelt ∧
+    verfahrenNachParagraph 286 0 = .nichtGeregelt ∧ verfahrenNachParagraph 286 1 = .besteht ∧ verfahrenNachParagraph 286 3 = .besteht ∧ verfahrenNachParagraph 286 4 = .nichtGeregelt ∧
     verfahrenNachParagraph 287 1 = .besteht ∧ verfahrenNachParagraph 291 1 = .besteht ∧ verfahrenNachParagraph 292 1 = .nichtGeregelt ∧
     verfahrenNachParagraph 285 1 = .nichtGeregelt ∧
     gleichschriftMitteilen .angeklagter = .besteht ∧ gleichschriftMitteilen .privatbeteiligter = .nichtGeregelt ∧

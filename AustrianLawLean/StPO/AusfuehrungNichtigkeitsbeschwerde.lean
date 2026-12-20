@@ -77,7 +77,7 @@ Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: G
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 129 Mutanten, 112 gültig, 107 getötet, 5 überlebt, 17 ungültig. Alle fünf Überlebenden sind gleichwertig: Zwei vertauschen in `wiedervorlageEnde`, `einsendungEnde` und im zweiten Zweig von `ausfuehrungsfristEndeMitVerlaengerung` nur die Argumente von `fristende` (`fristende k e n` rechnet mit der Summe `e + n`, symmetrisch); `antragstag < beginn` statt `≤` ändert nichts, weil bei gleichem Tag beide Zweige denselben Wert liefern (28 − 0); `none => true` in `anmeldungWirksam` ist für die festen Eingaben `landesgerichtKollegial` und `nichtigkeitsbeschwerde` nicht erreichbar. Definitionen ohne gültigen Mutanten: `beschwerdegruendeBezeichnet`, `beschwerdeNach285bEnde`.
 
 ## Nicht modelliert
 
@@ -88,7 +88,7 @@ Gelesen und nicht übernommen: RS0111311 (Instruktionsrüge bei Eventualfrage: G
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 285, 285a, 285b, 285j StPO, OGH RS0100170, RS0106655, RS0100183, RS0116751, RS0132571, RS0135501, RS0100049, RS0130473 | `ausfuehrung_beispiele`, `verlaengerung_beispiele`, `zurueckweisung_beispiele`, `beschwerde_285b_beispiele`, `paragraph285j_beispiele`
+-- Modultabelle: §§ 285, 285a, 285b, 285j StPO, OGH RS0100170, RS0106655, RS0100183, RS0116751, RS0132571, RS0135501, RS0100049, RS0130473 | `ausfuehrung_285_beispiele`, `verlaengerung_285_beispiele`, `zurueckweisung_285a_beispiele`, `beschwerde_285b_beispiele`, `paragraph285j_beispiele`
 
 namespace AustrianLawLean.StPO.AusfuehrungNichtigkeitsbeschwerde
 
@@ -191,7 +191,7 @@ def gegenausfuehrungZuzustellen (gegenausfuehrungUeberreicht : Bool) : Ausgang :
   if gegenausfuehrungUeberreicht then .besteht else .nichtGeregelt
 
 /-- Beispiele zur Ausführungsfrist: Vier Wochen ab Anmeldung (Anmeldung am Freitag, dem 4. Dezember 2026: rechnerisch der 1. Jänner 2027, ein Feiertag, daher Montag, der 4. Jänner); eine spätere Zustellung der Urteilsabschrift verschiebt den Beginn; die frühere Ausführung ist beachtlich; Verlängerung und Hemmung (Antrag nach 7 Tagen, Bekanntmachung nach 5 weiteren, 14 Tage Verlängerung). -/
-theorem ausfuehrung_beispiele :
+theorem ausfuehrung_285_beispiele :
     nichtigkeitsbeschwerdeAusfuehrungEnde (argKalender .offen) (tagNr 2026 12 4) none = tagNr 2027 1 4 ∧
     nichtigkeitsbeschwerdeAusfuehrungEnde (argKalender .offen) (tagNr 2026 12 1) none = tagNr 2026 12 29 ∧
     nichtigkeitsbeschwerdeAusfuehrungEnde (argKalender .offen) (tagNr 2026 12 1) (some (tagNr 2026 12 3)) = tagNr 2026 12 31 ∧
@@ -203,7 +203,7 @@ theorem ausfuehrung_beispiele :
     beachtlicheAusfuehrung (tagNr 2026 12 1) (tagNr 2026 12 1) = none := by
   decide
 
-theorem verlaengerung_beispiele :
+theorem verlaengerung_285_beispiele :
     verlaengerungGeboten true .ja .ja = .besteht ∧ verlaengerungGeboten true .ja .nein = .nichtGeregelt ∧ verlaengerungGeboten true .offen .ja = .offen ∧
     verlaengerungGeboten false .ja .ja = .nichtGeregelt ∧
     antragFormUndFristGewahrt true (tagNr 2026 12 8) (tagNr 2026 12 29) = true ∧ antragFormUndFristGewahrt false (tagNr 2026 12 8) (tagNr 2026 12 29) = false ∧
@@ -213,6 +213,11 @@ theorem verlaengerung_beispiele :
     ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 1) (tagNr 2026 12 14) 14 = some (tagNr 2027 1 25) ∧
     ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 14) (tagNr 2026 12 8) 14 = none ∧
     ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2027 1 15) (tagNr 2027 1 20) 14 = none ∧
+    antragFormUndFristGewahrt true (tagNr 2026 12 29) (tagNr 2026 12 29) = true ∧
+    ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 8) (tagNr 2026 12 8) 14 = some (tagNr 2027 1 12) ∧
+    ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 8) (tagNr 2026 12 8) (tagNr 2026 12 15) 14 = some (tagNr 2027 1 26) ∧
+    ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 29) (tagNr 2026 12 30) 14 = some (tagNr 2027 1 13) ∧
+    ausfuehrungsfristEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2027 1 4) (tagNr 2027 1 6) 14 = none ∧
     gegenausfuehrungEnde (argKalender .offen) (tagNr 2026 12 1) = tagNr 2026 12 29 ∧
     gegenausfuehrungEndeMitVerlaengerung (argKalender .offen) (tagNr 2026 12 1) (tagNr 2026 12 8) (tagNr 2026 12 14) 14 = some (tagNr 2027 1 18) ∧
     gegenausfuehrungZuzustellen true = .besteht ∧ gegenausfuehrungZuzustellen false = .nichtGeregelt := by
@@ -285,7 +290,8 @@ def zurueckweisungNach285a (z1 z2 z3 : Ausgang) : Ausgang :=
   else .nichtGeregelt
 
 /-- Beispiele zu § 285a: Anmeldung drei Tage nach der Verkündung (am Donnerstag, dem 10. Dezember 2026: Ende Sonntag, dem 13., daher bis Montag, dem 14. Dezember rechtzeitig), mündliche Anmeldung nur unmittelbar; Zurückweisungsgründe einzeln und verbunden; Zurückstellung und Wiedervorlage. -/
-theorem zurueckweisung_beispiele :
+theorem zurueckweisung_285a_beispiele :
+    wiedervorlageEnde (argKalender .offen) (tagNr 2026 12 1) = tagNr 2026 12 15 ∧
     anmeldungWirksam (argKalender .offen) true false false (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 14) = true ∧
     anmeldungWirksam (argKalender .offen) true false false (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 15) = false ∧
     anmeldungWirksam (argKalender .offen) true false false (tagNr 2026 12 10) (tagNr 2026 12 10) (tagNr 2026 12 13) = true ∧
@@ -368,6 +374,7 @@ theorem beschwerde_285b_beispiele :
     beschlussFruehestens .z3 false true = .nichtGeregelt ∧ beschlussFruehestens .z1 false false = .nichtGeregelt ∧
     beschwerdeNach285bEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
     einsendungEnde (argKalender .offen) (tagNr 2026 12 24) = tagNr 2026 12 28 ∧
+    einsendungEnde (argKalender .offen) (tagNr 2026 12 14) = tagNr 2026 12 17 ∧
     aufschiebendeWirkungBeschwerde true = .ausgeschlossen ∧ aufschiebendeWirkungBeschwerde false = .nichtGeregelt ∧
     entscheidungOghNachAnhoerung true = .besteht ∧ entscheidungOghNachAnhoerung false = .ausgeschlossen ∧
     ausfuehrungsfristNachStattgebung (argKalender .offen) .z1 (tagNr 2026 12 1) false = some (tagNr 2026 12 29) ∧

@@ -70,7 +70,7 @@ Gelesen und nicht übernommen: RS0105625 und RS0105664 (EGMR: Waffengleichheit u
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 57 Mutanten, 49 gültig, 48 getötet, 1 überlebt, 8 ungültig. Der Überlebende vertauscht nur die Operanden einer `Wertung.oder`-Verbindung in `sofortFolgeGeben` (kommutativ); er ist gleichwertig. Definition ohne gültigen Mutanten: `z11ZumVorteilNichtoeffentlich`.
 
 ## Nicht modelliert
 

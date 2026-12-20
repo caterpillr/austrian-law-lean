@@ -101,7 +101,7 @@ Gelesen und nicht übernommen: RS0120944 (der Verzicht auf die Geltendmachung de
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 98 Mutanten, 76 gültig, 69 getötet, 7 überlebt, 22 ungültig. Alle sieben Überlebenden sind gleichwertig: vier vertauschen nur Operanden von `Wertung.und` (`z1AusnahmeGesperrt`, `z8Anklageueberschreitung`, `z10aDiversion`, `z234ZumNachteil`; kommutativ und assoziativ, auch mit ‚offen‘); drei betreffen Zweige von `z3ProtokollBeschwerde`, die die Brücke `nichtigkeitWegenFehlendemProtokoll` mit einer Bool-Eingabe nie liefert (`ausgeschlossen`, `offen`) oder die Wahl der Vorschrift in `some …`, die `z3Nichtigkeit` nicht unterscheidet. Der Satz `geltendmachung_281_beispiele` bricht keinen Mutanten, weil das Werkzeug für `sperrenVerbinden` und `geltendmachungMoeglich` keinen gültigen Mutanten bildet; von Hand sind alle fünf Zeilen je Funktion durch ein Beispiel belegt. Die Rangzahlen von `Nichtigkeitsgrund.reihenfolge` sind durch den Satz `katalog_281_beispiele` festgelegt. Definitionen ohne gültigen Mutanten: `ergreifbarGegenUrteil`, `z2NichtigerVorerhebungsakt`, `z2Verwahrung`, `z3Nichtigkeit`, `z4AntragBeschwerde`, `z11Nichtigkeit`, `z11Nachsicht`, `z7Nichterledigung`, `abs2Sperre`, `z234ZumVorteil`, `sperrenVerbinden`, `geltendmachungMoeglich`.
 
 ## Nicht modelliert
 
@@ -112,7 +112,7 @@ Gelesen und nicht übernommen: RS0120944 (der Verzicht auf die Geltendmachung de
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 281, 281a StPO, OGH RS0106091, RS0119225, RS0099146, RS0126676, RS0098019, RS0129161, RS0099257, RS0099358, RS0099326, RS0116040, RS0097908, RS0098944, RS0098023, RS0098495, RS0098653, RS0099244, RS0098840, RS0099866, RS0099868, RS0126141, RS0125453, RS0088035, RS0099865, RS0133791, RS0133152, RS0099629, RS0121607, RS0099656, RS0113142, RS0132243, RS0125740, RS0116299 | `richtung_urteil_beispiele`, `katalog_beispiele`, `z1_beispiele`, `z1a_beispiele`, `z2_z3_beispiele`, `z4_z5_beispiele`, `z6_bis_z11_beispiele`, `abs3_beispiele`, `paragraph281a_beispiele`, `geltendmachung_beispiele`
+-- Modultabelle: §§ 281, 281a StPO, OGH RS0106091, RS0119225, RS0099146, RS0126676, RS0098019, RS0129161, RS0099257, RS0099358, RS0099326, RS0116040, RS0097908, RS0098944, RS0098023, RS0098495, RS0098653, RS0099244, RS0098840, RS0099866, RS0099868, RS0126141, RS0125453, RS0088035, RS0099865, RS0133791, RS0133152, RS0099629, RS0121607, RS0099656, RS0113142, RS0132243, RS0125740, RS0116299 | `richtung_urteil_beispiele`, `katalog_281_beispiele`, `z1_281_beispiele`, `z1a_beispiele`, `z2_z3_beispiele`, `z4_z5_beispiele`, `z6_bis_z11_beispiele`, `abs3_281_beispiele`, `paragraph281a_beispiele`, `geltendmachung_281_beispiele`
 
 namespace AustrianLawLean.StPO.Nichtigkeitsgruende
 
@@ -200,7 +200,9 @@ theorem richtung_urteil_beispiele :
   decide
 
 /-- Beispiele zum Katalog: Die Bereiche der Aufzählung (Z 1 bis 5a, Z 6 bis 7 und so weiter) und die gemeinsame Stelle der drei Fälle der Z 9. -/
-theorem katalog_beispiele :
+theorem katalog_281_beispiele :
+    [Nichtigkeitsgrund.z1, .z1a, .z2, .z3, .z4, .z5, .z5a, .z6, .z7, .z8, .z9a, .z9b, .z9c, .z10, .z10a, .z11].map Nichtigkeitsgrund.reihenfolge =
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 11, 11, 12, 13, 14] ∧
     Nichtigkeitsgrund.z1.imBereich .z1 .z5a = true ∧ Nichtigkeitsgrund.z5a.imBereich .z1 .z5a = true ∧
     Nichtigkeitsgrund.z6.imBereich .z1 .z5a = false ∧ Nichtigkeitsgrund.z6.imBereich .z6 .z7 = true ∧ Nichtigkeitsgrund.z8.imBereich .z6 .z7 = false ∧
     Nichtigkeitsgrund.z9a.imBereich .z9b .z9c = true ∧ Nichtigkeitsgrund.z10.imBereich .z9a .z9c = false ∧
@@ -220,7 +222,7 @@ def besetzungMangelNichtigkeit (entscheidungDurchGerichtHoehererOrdnung : Bool) 
   if entscheidungDurchGerichtHoehererOrdnung then .ausgeschlossen else .nichtGeregelt
 
 /-- Beispiele zu Z 1: Bekannt und nicht rechtzeitig gerügt sperrt; fehlt eine der beiden Bedingungen, sagt die Ausnahme nichts; offene Wertungen bleiben offen; höhere Ordnung begründet keine Nichtigkeit. -/
-theorem z1_beispiele :
+theorem z1_281_beispiele :
     z1AusnahmeGesperrt .ja .nein = .ausgeschlossen ∧ z1AusnahmeGesperrt .ja .ja = .nichtGeregelt ∧
     z1AusnahmeGesperrt .nein .nein = .nichtGeregelt ∧ z1AusnahmeGesperrt .ja .offen = .offen ∧
     z1AusnahmeGesperrt .offen .nein = .offen ∧ z1AusnahmeGesperrt .nein .offen = .nichtGeregelt ∧
@@ -468,7 +470,7 @@ def z234ZumNachteil (g : Nichtigkeitsgrund) (r : Richtung) (fallDes282Abs2 : Boo
   | _, _ => .nichtGeregelt
 
 /-- Beispiele zu Abs 2 und Abs 3: Z 1a und Z 5a nie zum Nachteil; Z 2 bis 4 zum Vorteil nicht bei unzweifelhaft fehlendem Einfluss; zum Nachteil nur bei allen vier Bedingungen (eine fehlende sperrt, offene bleiben offen), der Fall des Privatbeteiligten ist ausgenommen. -/
-theorem abs3_beispiele :
+theorem abs3_281_beispiele :
     abs2Sperre .z1a .zumNachteil = .ausgeschlossen ∧ abs2Sperre .z5a .zumNachteil = .ausgeschlossen ∧
     abs2Sperre .z1a .zumVorteil = .nichtGeregelt ∧ abs2Sperre .z4 .zumNachteil = .nichtGeregelt ∧
     z234ZumVorteil .z4 .zumVorteil .ja = .ausgeschlossen ∧ z234ZumVorteil .z2 .zumVorteil .nein = .nichtGeregelt ∧
@@ -476,6 +478,8 @@ theorem abs3_beispiele :
     z234ZumVorteil .z4 .zumNachteil .ja = .nichtGeregelt ∧
     z234ZumNachteil .z4 .zumNachteil false .ja .ja .ja .ja = .nichtGeregelt ∧
     z234ZumNachteil .z4 .zumNachteil false .ja .nein .ja .ja = .ausgeschlossen ∧
+    z234ZumNachteil .z4 .zumNachteil false .ja .ja .nein .ja = .ausgeschlossen ∧
+    z234ZumNachteil .z4 .zumNachteil false .ja .ja .ja .nein = .ausgeschlossen ∧
     z234ZumNachteil .z3 .zumNachteil false .ja .ja .ja .offen = .offen ∧
     z234ZumNachteil .z2 .zumNachteil false .nein .ja .ja .ja = .ausgeschlossen ∧
     z234ZumNachteil .z4 .zumNachteil true .nein .nein .nein .nein = .nichtGeregelt ∧
@@ -520,7 +524,7 @@ def geltendmachungMoeglich (sperre grundLiegtVor : Ausgang) : Ausgang :=
   | _, .nichtGeregelt => .nichtGeregelt
 
 /-- Beispiele zur Verbindung: Eine Sperre schlägt den vorliegenden Grund; offene Sperre oder offener Grund bleiben offen; ohne Sperre trägt der vorliegende Grund; Beispielrechnung: ein Freispruch zum Vorteil sperrt auch den vorliegenden Grund der Z 4. -/
-theorem geltendmachung_beispiele :
+theorem geltendmachung_281_beispiele :
     sperrenVerbinden .ausgeschlossen .nichtGeregelt = .ausgeschlossen ∧ sperrenVerbinden .nichtGeregelt .ausgeschlossen = .ausgeschlossen ∧
     sperrenVerbinden .offen .nichtGeregelt = .offen ∧ sperrenVerbinden .nichtGeregelt .offen = .offen ∧
     sperrenVerbinden .nichtGeregelt .nichtGeregelt = .nichtGeregelt ∧ sperrenVerbinden .offen .ausgeschlossen = .ausgeschlossen ∧

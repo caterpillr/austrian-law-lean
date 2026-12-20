@@ -66,7 +66,7 @@ Gelesen und nicht übernommen: RS0106264 (die Frage, welchen rechtserheblichen I
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 40 Mutanten, 36 gültig, 35 getötet, 1 überlebt, 4 ungültig. Der Überlebende vertauscht nur Operanden von `Wertung.und` in `zumNachteilBerechtigt` (kommutativ); er ist gleichwertig. Definitionen ohne gültigen Mutanten: `rechtsmittelOffen`, `beschwerVoraussetzung`, `privatbeteiligtenAntragGeruegt`, `berufungsausspruch`, `nichtigkeitsbeschwerdeGegenAusspruch`, `berufungWegenStrafe`, `berufungGegenPrivatrechtlicheAnsprueche`, `berufungGegenVerweisung`.
 
 ## Nicht modelliert
 

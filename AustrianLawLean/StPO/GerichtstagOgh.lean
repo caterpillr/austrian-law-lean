@@ -66,7 +66,7 @@ Gelesen und nicht übernommen: RS0074875 (die gesetzliche Verteidigerpflicht ver
 
 ## Mutationstest
 
-(Endstand siehe `reviews/2026-12-20-stpo-paket-11.md`.)
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 43 Mutanten, 39 gültig, 39 getötet, 0 überlebt, 4 ungültig. Definitionen ohne gültigen Mutanten: `verteidigerNach61Abs2`, `oeffentlichkeitGerichtstag`, `letzteAeusserungRecht`.
 
 ## Nicht modelliert
 
@@ -79,7 +79,7 @@ Gelesen und nicht übernommen: RS0074875 (die gesetzliche Verteidigerpflicht ver
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 286, 287, 291 StPO, OGH RS0115803, RS0074885, RS0100163, RS0097890, RS0100134, RS0100169, RS0099923, RS0097951 | `ladung_beispiele`, `vorfuehrung_beispiele`, `verhandlung_287_beispiele`, `urteil_291_beispiele`
+-- Modultabelle: §§ 286, 287, 291 StPO, OGH RS0115803, RS0074885, RS0100163, RS0097890, RS0100134, RS0100169, RS0099923, RS0097951 | `ladung_286_beispiele`, `vorfuehrung_286_beispiele`, `verhandlung_287_beispiele`, `urteil_291_beispiele`
 
 namespace AustrianLawLean.StPO.GerichtstagOgh
 
@@ -129,7 +129,7 @@ def gerichtstagBeiEntziehungVonDerZustellung (ladungUnzustellbar angeklagterEntz
   if ladungUnzustellbar && angeklagterEntziehtSichDerZustellung then .besteht else .nichtGeregelt
 
 /-- Beispiele zu § 286 Abs 1: Wer zu verständigen und zu laden ist; acht Tage (die Ladung am 1. Dezember trägt den Gerichtstag ab 9. Dezember, nicht am 8.); Entziehung von der Zustellung. -/
-theorem ladung_beispiele :
+theorem ladung_286_beispiele :
     verstaendigung true = .besteht ∧ verstaendigung false = .nichtGeregelt ∧
     ladungMitHinweis .angeklagter false = .besteht ∧ ladungMitHinweis .verteidiger false = .besteht ∧
     ladungMitHinweis .privatbeteiligter true = .besteht ∧ ladungMitHinweis .privatanklaeger true = .besteht ∧
@@ -174,7 +174,7 @@ def gerichtstagDurchfuehrbar (verteidigungNotwendig hatVerteidiger : Bool) : Aus
   else .ausgeschlossen
 
 /-- Beispiele zu § 286 Abs 2 und 4: Vorführung des verhafteten Angeklagten, außer bei Verzicht durch den Verteidiger und bei der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes; Beigabe eines Verteidigers; Durchführung mit abwesendem Verteidiger. -/
-theorem vorfuehrung_beispiele :
+theorem vorfuehrung_286_beispiele :
     vorfuehrungNach286Abs2 true false false = .besteht ∧ vorfuehrungNach286Abs2 true true false = .nichtGeregelt ∧
     vorfuehrungNach286Abs2 false false false = .nichtGeregelt ∧ vorfuehrungNach286Abs2 true false true = .ausgeschlossen ∧
     vorfuehrungNach286Abs2 true true true = .ausgeschlossen ∧
@@ -250,6 +250,7 @@ def verhinderungAmGerichtstag (geplanteUrlaubsreise : Bool) (unabwendbareVerhind
 
 /-- Beispiele zu § 287: Die Öffentlichkeit folgt dem Ausschluss nach den §§ 228 bis 230a (Brücke: ein Ausschluss von Amts wegen aus Gründen des § 229 Abs 1 Z 1 macht die Verhandlung nicht öffentlich); die Reihenfolge der Vorträge; die letzte Äußerung; die Vorlesung bei Abwesenheit; die Erweiterung im Gerichtstag; die Verhinderung. -/
 theorem verhandlung_287_beispiele :
+    Vortrag.berichterstatter.rang = 1 ∧ Vortrag.beschwerdefuehrer.rang = 2 ∧ Vortrag.gegner.rang = 3 ∧ Vortrag.letzteAeusserung.rang = 4 ∧
     oeffentlichkeitGerichtstag .besteht = .ausgeschlossen ∧ oeffentlichkeitGerichtstag .ausgeschlossen = .besteht ∧
     oeffentlichkeitGerichtstag .nichtGeregelt = .besteht ∧ oeffentlichkeitGerichtstag .offen = .offen ∧
     oeffentlichkeitGerichtstag (AustrianLawLean.StPO.OeffentlichkeitHauptverhandlung.ausschlussZulaessig .vonAmtsWegen .ja .nein .nein) = .ausgeschlossen ∧
