@@ -19,10 +19,10 @@ Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
 ## Befunde
 
 * **Höchstsätze des Pauschbetrags (`hoechstPauschbetrag_mono`, `hoechstPauschbetrag_koerperlich_halb`, `hoechstPauschbetrag_unter_sechstel`):** Der Höchstbetrag wächst mit den Bezügen nie fallend; der für
-  ausschließlich körperlich tätige Arbeitnehmer (7,5 %) ist verdoppelt nie höher als der für die anderen Gruppen (15 %), und beide bleiben unter einem Sechstel der Bezüge.
+  ausschließlich körperlich tätige Arbeitnehmer (7,5 %) ist verdoppelt nie höher als der für die Künstler-Gruppe (15 %; die statistischen Erhebungen haben denselben Satz), und beide bleiben höchstens bei einem Sechstel der Bezüge.
 * **Gestattung (`pauschbetrag_nie_ja`, `pauschbetrag_offen_gdw`, `pauschbetrag_ab_acht_tage_nein`, `pauschbetrag_weniger_tage`):** Im Modell ist die Antwort für **keine** Eingabe `ja`: Auch wenn alle Voraussetzungen des Abs 1 erfüllt
   sind, bleibt die Gestattung (Ermessen des Bundesministers, Verordnung) `offen`; `offen` genau dann, wenn eine der drei Gruppen vorliegt, die Beschäftigung höchstens sieben Tage dauert und die Lohngrenze nicht überschritten
-  ist. Annahme: „ununterbrochen nicht länger als eine Woche“ sind sieben Tage (Lesart des Ausgangsmoduls). Weniger Tage machen die Gestattung nie unmöglich, wo sie bei mehr Tagen offen war.
+  ist. Annahme (Lesart des Ausgangsmoduls, in den drei Sätzen mitzulesen): die in Abs 1 Schlussteil genannte Dauer „eine Woche“ sind sieben Tage. Weniger Tage machen die Gestattung nie unmöglich, wo sie bei mehr Tagen offen war.
 * **Lohngrenzen (`lohnGrenze_mono`):** Wer mit dem Taglohn oder Wochenlohn über der Grenze liegt, bleibt es bei höherem Lohn.
 * **Einbehalt bei Kranken- und Unfallversorgung (`einbehaltKranken_mono`, `einbehaltKranken_tage_anti`, `einbehaltKranken_null_gdw`, `einbehaltKranken_erster_cent`, `einbehaltKranken_hoechstens_fuenftel`):**
   Der Einbehalt wächst mit den Bezügen nie fallend und sinkt nie, wenn die Zahl der Tage kleiner wird (die Tagesgrenze trifft weniger Bezüge). Er ist genau dann null, wenn die Bezüge höchstens vier Cent
@@ -30,20 +30,20 @@ Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
 * **Heeresgebühren, beide Lesarten (`heeresA_null_gdw`, `heeresA_genau_zwei_euro_je_tag_mehr`, `heeresA_hoechstens_fuenftel`, `heeresB_hoechstens_heeresA`):** Lesart A (20 % des Überschusses über 20 Euro täglich)
   ist ab 30 Euro täglich **genau** um 2 Euro je Tag höher als der Einbehalt bei Kranken- und Unfallversorgung (zwei Grenzen im Abstand von 10 Euro, davon 20 %); darunter ist sie nie niedriger.
   Lesart B (20 % der Tarifsteuer) ist nie höher als Lesart A, solange die Tarifsteuer des Überschusses diesen nicht übersteigt (Hypothese des Satzes). Welche Lesart gilt, entscheiden die Sätze nicht (Wortlautfrage des Ausgangsmoduls).
-* **Prozentsätze (`winterfeiertag_mono`, `winterfeiertag_null_gdw`, `sechsProzent_mono`, `sechsProzent_null_gdw`, `sechsProzent_teilung`):** Beide sind in den Bezügen nie fallend und unter einem Fünftel (20 %) bzw. einem Zehntel
+* **Prozentsätze (`winterfeiertag_mono`, `winterfeiertag_null_gdw`, `sechsProzent_mono`, `sechsProzent_null_gdw`, `sechsProzent_teilung`):** Beide sind in den Bezügen nie fallend und höchstens ein Fünftel (20 %) bzw. ein Zehntel
   (6 %); die Bezüge zählen ab fünf Cent (20 %) bzw. 17 Cent (6 %). Zahlt man einen sonstigen Bezug in zwei Teilen, ist die Summe der Steuern nie höher als die Steuer auf die Summe und um höchstens einen Cent niedriger.
 * **Siebentel (`siebentel_nah`, `siebentel_nur_vier_faelle`):** Wo der Text das Siebentel anordnet, gilt für jeden Bezug `7 · Siebentel ≤ Bezug < 7 · Siebentel + 7` (Abrunden, Lesart des Ausgangsmoduls); bei Bauarbeiter-Kasse,
   Insolvenz-Entgelt und Abs 9 ordnet der Text nichts an (`none`).
-* **Schweigen ist nicht „nein“ (`vorlaeufigerAbzug_nie_nein`, `lohnzettelUnterbleibt_nie_nein`):** Weder der vorläufige Abzug (`vorlaeufigerAbzugUnterbleibt`) noch das Unterbleiben des Lohnzettels (`lohnzettelUnterbleibt`) ergibt für
-  irgendeine Eingabe ein ausdrückliches „nein“; wo der Text nichts sagt, steht `none` bzw. `offen`. `lohnzettelUnterbleibt` ist `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro
+* **Schweigen ist nicht „nein“ (`vorlaeufigerAbzug_nie_nein`, `abzugVom13Oder14_nie_nein`):** Der vorläufige Abzug (`vorlaeufigerAbzugUnterbleibt`, `abzugVom13Oder14Unterbleibt`) ergibt für
+  keine Eingabe `some false`; wo der Text nichts anordnet, steht `none`. (Offener Punkt am Ausgangsmodul, hier nicht geändert: `lohnzettelUnterbleibt` gibt bei quotaler Auszahlung über 100 Euro `offen`, obwohl Abs 6 Z 2 Satz 1 den Lohnzettel anordnet und Satz 2 nur Bezüge bis 100 Euro ausnimmt; „feststehend schlägt offen“ spräche für `nein`.) `lohnzettelUnterbleibt` ist `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro
   und fällt mit höheren Bezügen nie von `offen` zu `ja` (`lohnzettelUnterbleibt_ja_gdw`, `lohnzettelUnterbleibt_anti`).
-* **Stichtage (`stichtag_jaenner_immer`, `stichtagQuartal_monat`, `stichtag_insolvenz_abgelaufen`):** Außer bei Insolvenz-Entgelt für ein abgelaufenes Kalenderjahr ist der Stichtag für jede Auszahlung und jedes Datum der
-  31. Jänner des folgenden Jahres. Das Ende des Monats nach dem Quartal der Zahlung ist für jeden Monat 30. April, 31. Juli, 31. Oktober oder 31. Jänner des Folgejahres (Monatsende bei den Zahlungsmonaten Jänner bis März, April bis Juni, Juli bis September, Oktober bis Dezember).
+* **Stichtage (`stichtag_jaenner_immer`, `stichtagQuartal_monat`, `stichtag_insolvenz_abgelaufen`):** Außer bei der Auszahlung nach Abs 6 (im Modell `insolvenzEntgelt`, das auch die quotale Auszahlung durch den Insolvenzverwalter trägt) für ein abgelaufenes Kalenderjahr ist der Stichtag für jede Auszahlung und jedes Datum der
+  31. Jänner des folgenden Jahres (`stichtag_jaenner_immer` mit Hypothese; ausgewiesen: folgt aus der Definition). Der Monat des Quartalsstichtags ist April, Juli, Oktober (gleiches Jahr) oder Jänner (Folgejahr) für Zahlungen im ersten, zweiten, dritten bzw. vierten Quartal; der Tag ist das Monatsende (der Satz nennt nur Monat und Jahr).
 * **Beschränkt Steuerpflichtige (`steuerZ2_mono`, `steuerZ2MitWK_mono_bezuege`, `steuerZ2MitWK_fast_mono_bisher`, `steuerZ2MitWK_anti_werbungskosten`, `steuerZ2MitWK_zwischen`, `steuerZ2MitWK_unter_grenze`, `steuerZ2MitWK_ueber_grenze`):**
   Die Steuer wächst mit den Bezügen nie fallend und sinkt mit höheren Werbungskosten nie. Sie ist nie höher als 25 % der Einkünfte und höchstens einen Cent unter 20 % davon; bleiben alle Einkünfte
   bis 20 000 Euro (einschließlich der bisherigen), sind es genau 20 %, sind die 20 000 Euro schon erreicht, genau 25 %. **Grenze des Modells:** Wegen des Abrundens je Teil (20 % und 25 % getrennt, Annahme des Ausgangsmoduls) ist die Steuer in den
   schon zugeflossenen Einkünften nicht ganz monoton: Sie kann mit mehr Vorbezügen um einen Cent sinken (`steuerZ2MitWK_nicht_monoton_bisher`), und höchstens um einen Cent (`steuerZ2MitWK_fast_mono_bisher`); ebenso kann sie einen Cent unter 20 % liegen (`steuerZ2MitWK_unter_20_gegenbeispiel`).
-* **Werbungskosten können die Steuer erhöhen (`werbungskosten_nachteil`, `werbungskosten_vorteil`, `werbungskosten_nachteil_beispiel`):** Im Modell (Vorbezüge null; Lesart: Satz 2 und 3 vergleichen den Abzug mit dem Zustand
+* **Werbungskosten können die Steuer erhöhen (`werbungskosten_nachteil`, `werbungskosten_vorteil`, `werbungskosten_nachteil_beispiel`):** Im Modell (Vorbezüge null, Werbungskosten echt positiv, Voraussetzungen des Satzes 2 erfüllt, eine einzige Auszahlung; Einkünfte = Bezüge minus Werbungskosten, nicht unter null; Lesart: Satz 2 und 3 vergleichen den Abzug mit dem Zustand
   ohne Abzug, den Satz 1 mit 20 % des vollen Betrags regelt) ist die Steuer mit Abzug der Werbungskosten höher als ohne, wenn die Bezüge die Werbungskosten fünffach plus 20 000 Euro um mehr als 15 Cent übersteigen, und nie höher,
   wenn sie das Fünffache der Werbungskosten plus 20 000 Euro nicht übersteigen. Beispiel: Bezüge 30 000 Euro, Werbungskosten 100 Euro: 6 000 Euro ohne Abzug, 6 475 Euro mit Abzug. Ob der Arbeitgeber den Abzug dennoch vornimmt oder
   ablehnen darf, sagt der Wortlaut nicht; das Modell entscheidet es nicht.
@@ -51,7 +51,7 @@ Moduls sind Eigenschaften des Modells, keine Rechtsprechungssätze.
   „vorübergehende Dauer“ bewertet wird; `ja` nur, wenn alles zutrifft.
 * **Mehrere Arbeitgeber (`berechnungsart_nichtGeregelt_gdw`, `berechnungsart_47_gdw`):** `nichtGeregelt` genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen (Schweigen ist nicht „gesondert“).
 * **Nichtvorlage der Lohnsteuerkarte (`hinzurechnung_ausgenommen`, `hinzurechnung_kein_verschulden`, `hinzurechnung_schilling_gdw`, `hinzurechnung_offen_gdw`, `hinzurechnung_vielfache`):** Für Ausgenommene (§§ 69, 70, 92) ist Abs 1 für jedes Verschulden,
-  auch ein offenes, nicht anzuwenden (Feststehendes schlägt Offenes); bei verneintem Verschulden ebenso. Ein Betrag kommt nur bei bejahtem Verschulden und einem der drei Zeiträume heraus; `offen` genau bei offenem Verschulden oder anderem Zeitraum.
+  auch ein offenes, nicht anzuwenden (Feststehendes schlägt Offenes); bei verneintem Verschulden ebenso. Für nicht Ausgenommene kommt ein Betrag nur bei bejahtem Verschulden und einem der drei Zeiträume heraus; `offen` genau bei offenem Verschulden oder, bei bejahtem Verschulden, bei einem anderen Zeitraum. Beide Sätze sind Wiedergaben der Definition (ausgewiesen).
   Zahlen: 1 110 S sind sechs und 4 810 S sind 26 Tagesbeträge zu 185 S (nachgerechnet; der Text sagt nicht, dass diese Zahl von Tagen gemeint ist).
 
 ## Nicht modelliert
@@ -86,7 +86,7 @@ theorem hoechstPauschbetrag_koerperlich_halb (g : Gruppe) (b : Nat) :
   · cases g <;> simp only [hoechstPauschbetragCent, hoechstsatzBp] <;> omega
   · simp only [hoechstPauschbetragCent, hoechstsatzBp]; omega
 
-/-- **Satz (unter einem Sechstel, für jede Gruppe und alle Bezüge):** Der Höchstbetrag überschreitet nie ein Sechstel der Bezüge (15 % sind weniger als 16,7 %). -/
+/-- **Satz (unter einem Sechstel, für jede Gruppe und alle Bezüge):** Der Höchstbetrag ist höchstens ein Sechstel der Bezüge (15 % sind weniger als 16,7 %). -/
 theorem hoechstPauschbetrag_unter_sechstel (g : Gruppe) (b : Nat) :
     hoechstPauschbetragCent g b ≤ b / 6 := by
   cases g <;> simp only [hoechstPauschbetragCent, hoechstsatzBp] <;> omega
@@ -107,20 +107,20 @@ theorem pauschbetrag_nie_ja (g : Option Gruppe) (t : Nat) (l : Lohn) : pauschbet
   split <;> simp
 
 /-- **Satz (genau die drei Voraussetzungen, für alle Eingaben):** `offen` genau dann, wenn eine der drei Gruppen vorliegt, die Beschäftigung höchstens sieben Tage dauert und die Lohngrenze nicht überschritten ist;
-sonst `nein`. -/
+sonst `nein`.  Lesart: eine Woche sind sieben Tage. -/
 theorem pauschbetrag_offen_gdw (g : Option Gruppe) (t : Nat) (l : Lohn) :
     pauschbetragMoeglich g t l = .offen ↔ (g.isSome = true ∧ t ≤ 7 ∧ lohnUeberGrenze l = false) := by
   unfold pauschbetragMoeglich
   by_cases h1 : g.isSome = true <;> by_cases h2 : t ≤ 7 <;> by_cases h3 : lohnUeberGrenze l = false <;> simp_all
 
-/-- **Satz (ab acht Tagen `nein`, für alle Gruppen und Löhne):** Dauert die Beschäftigung länger als sieben Tage, kann die Gestattung nicht auf Abs 1 gestützt werden. -/
+/-- **Satz (ab acht Tagen `nein`, für alle Gruppen und Löhne):** Dauert die Beschäftigung länger als sieben Tage, kann die Gestattung nicht auf Abs 1 gestützt werden.  Lesart: eine Woche sind sieben Tage. -/
 theorem pauschbetrag_ab_acht_tage_nein (g : Option Gruppe) (t : Nat) (l : Lohn) (h : 8 ≤ t) :
     pauschbetragMoeglich g t l = .nein := by
   unfold pauschbetragMoeglich
   have : ¬ t ≤ 7 := by omega
   simp [this]
 
-/-- **Satz (weniger Tage, für alle Eingaben):** Was bei `t` Tagen offen ist, ist es bei weniger Tagen auch. -/
+/-- **Satz (weniger Tage, für alle Eingaben):** Was bei `t` Tagen offen ist, ist es bei weniger Tagen auch.  Lesart: eine Woche sind sieben Tage. -/
 theorem pauschbetrag_weniger_tage (g : Option Gruppe) (t t' : Nat) (l : Lohn) (h : t' ≤ t)
     (ho : pauschbetragMoeglich g t l = .offen) : pauschbetragMoeglich g t' l = .offen := by
   rw [pauschbetrag_offen_gdw] at ho ⊢
@@ -153,7 +153,7 @@ theorem einbehaltKranken_hoechstens_fuenftel (b t : Nat) : einbehaltKrankenCent 
 /-- Beispiel: 10 Tage, 400 Euro Bezüge: 100 Euro über der Grenze, 20 Euro Einbehalt; 300,04 Euro: null; 300,05 Euro: ein Cent. -/
 example : einbehaltKrankenCent 40000 10 = 2000 ∧ einbehaltKrankenCent 30004 10 = 0 ∧ einbehaltKrankenCent 30005 10 = 1 := by decide
 
-/-- **Satz (Heeresgebühren, Lesart A, genau wann null, für alle Bezüge und Tage):** Die Bemessung nach Lesart A ist genau dann null, wenn die Bezüge höchstens vier Cent über 20 Euro mal Tage liegen. -/
+/-- **Satz (Heeresgebühren, Lesart A, genau wann null, für alle Bezüge und Tage):** Der Einbehalt nach Lesart A ist genau dann null, wenn die Bezüge höchstens vier Cent über 20 Euro mal Tage liegen. -/
 theorem heeresA_null_gdw (b t : Nat) : heeresEinbehaltLesartA b t = 0 ↔ b ≤ 2000 * t + 4 := by
   simp only [heeresEinbehaltLesartA, heeresBemessungCent, ueberschussCent]; omega
 
@@ -175,16 +175,16 @@ theorem heeresB_hoechstens_heeresA (b t tarif : Nat) (h : tarif ≤ heeresBemess
     heeresEinbehaltLesartB tarif ≤ heeresEinbehaltLesartA b t := by
   simp only [heeresEinbehaltLesartA, heeresEinbehaltLesartB]; omega
 
-/-- Beispiel: 5 Tage, 1 000 Euro: Kranken 200 Euro über 150 Euro = 850 Euro mal 20 % = 170 Euro; Heeres A 900 Euro mal 20 % = 180 Euro (Unterschied 2 Euro mal 5 Tage = 10 Euro). -/
+/-- Beispiel: 5 Tage, 1 000 Euro: Kranken: 1 000 Euro minus 150 Euro = 850 Euro Überschuss mal 20 % = 170 Euro; Heeres A 900 Euro mal 20 % = 180 Euro (Unterschied 2 Euro mal 5 Tage = 10 Euro). -/
 example : einbehaltKrankenCent 100000 5 = 17000 ∧ heeresEinbehaltLesartA 100000 5 = 18000 := by decide
 
 /-! ## Prozentsätze -/
 
-/-- **Satz (Winterfeiertagsvergütung, für alle Beträge):** Die Steuer wächst nie fallend mit der Vergütung und ist nie höher als ein Fünftel. -/
+/-- **Satz (Winterfeiertagsvergütung, für alle Beträge):** Die Steuer wächst nie fallend mit der Vergütung und ist nie höher als ein Fünftel (ausgewiesen: Entfaltung der Definition; ohne Abrunden Gleichheit). -/
 theorem winterfeiertag_mono (a b : Nat) (h : a ≤ b) : winterfeiertagCent a ≤ winterfeiertagCent b ∧ winterfeiertagCent b ≤ b / 5 := by
   simp only [winterfeiertagCent]; omega
 
-/-- **Satz (Winterfeiertagsvergütung: genau wann null, für alle Beträge):** Die Steuer ist genau bei Vergütungen bis vier Cent null. -/
+/-- **Satz (Winterfeiertagsvergütung: genau wann null, für alle Beträge):** Die Steuer ist genau bei Vergütungen bis vier Cent null.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem winterfeiertag_null_gdw (v : Nat) : winterfeiertagCent v = 0 ↔ v ≤ 4 := by
   simp only [winterfeiertagCent]; omega
 
@@ -215,7 +215,7 @@ theorem sechsProzent_gleich (b : Nat) : sonstigerBezug6Cent b = sonstigerBezug6P
 theorem siebentel_nah (a : Auszahlung) (b s : Nat) (h : siebentelAusweisen a b = some s) : 7 * s ≤ b ∧ b < 7 * s + 7 := by
   cases a <;> simp [siebentelAusweisen] at h <;> omega
 
-/-- **Satz (vier Fälle, für alle Bezüge):** Das Siebentel wird nur bei den Auszahlungen der Abs 2, 3 Satz 1 bis 3, 5 und 7 angeordnet; bei den anderen (Bauarbeiter-Kasse, Insolvenz-Entgelt, Abs 9) schweigt der Text (`none`). -/
+/-- **Satz (vier Fälle, für alle Bezüge):** Das Siebentel wird nur bei den Auszahlungen der Abs 2, 3 Satz 1 bis 3, 5 und 7 angeordnet; bei den anderen (Bauarbeiter-Kasse, Insolvenz-Entgelt, Abs 9) schweigt der Text (`none`).  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem siebentel_nur_vier_faelle (a : Auszahlung) (b : Nat) :
     (siebentelAusweisen a b).isSome = true ↔
       (a = .krankenUnfall ∨ a = .heeresgebuehren ∨ a = .bezuegeNach25Z3d ∨ a = .dienstleistungsscheck) := by
@@ -229,11 +229,6 @@ theorem vorlaeufigerAbzug_nie_nein (a : Auszahlung) : vorlaeufigerAbzugUnterblei
 theorem abzugVom13Oder14_nie_nein (z : Bool) : abzugVom13Oder14Unterbleibt z ≠ some false := by
   cases z <;> simp [abzugVom13Oder14Unterbleibt]
 
-/-- **Satz (Lohnzettel entfällt nie ausdrücklich nicht, für alle Eingaben):** Das Ergebnis ist nie `nein`: Abs 6 Z 2 Satz 2 sagt nur, wann der Lohnzettel unterbleibt. -/
-theorem lohnzettelUnterbleibt_nie_nein (q : Bool) (b : Nat) : lohnzettelUnterbleibt q b ≠ .nein := by
-  unfold lohnzettelUnterbleibt
-  split <;> simp
-
 /-- **Satz (genau wann `ja`, für alle Eingaben):** `ja` genau bei quotaler Auszahlung durch den Insolvenzverwalter mit Bezügen bis 100 Euro. -/
 theorem lohnzettelUnterbleibt_ja_gdw (q : Bool) (b : Nat) : lohnzettelUnterbleibt q b = .ja ↔ (q = true ∧ b ≤ 10000) := by
   unfold lohnzettelUnterbleibt
@@ -246,7 +241,7 @@ theorem lohnzettelUnterbleibt_anti (q : Bool) (b b' : Nat) (h : b' ≤ b) (hj : 
   obtain ⟨h1, h2⟩ := hj
   exact ⟨h1, by omega⟩
 
-/-- **Satz (Stichtag Jänner, für alle Auszahlungen und Daten):** Außer bei Insolvenz-Entgelt für ein abgelaufenes Kalenderjahr ist der Stichtag der 31. Jänner des folgenden Jahres. -/
+/-- **Satz (Stichtag Jänner, für alle Auszahlungen und Daten):** Außer bei Insolvenz-Entgelt für ein abgelaufenes Kalenderjahr ist der Stichtag der 31. Jänner des folgenden Jahres.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem stichtag_jaenner_immer (a : Auszahlung) (z : Datum) (f : Bool) (h : ¬ (a = .insolvenzEntgelt ∧ f = true)) :
     stichtagAuszahlung a z f = stichtagJaenner z.jahr := by
   cases a <;> cases f <;> simp_all [stichtagAuszahlung]
@@ -314,10 +309,10 @@ theorem steuerZ2MitWK_ueber_grenze (bis b w : Nat) (h : 2000000 ≤ bis) :
     steuerZ2MitWerbungskostenCent bis b w = (b - w) * 25 / 100 := by
   simp only [steuerZ2MitWerbungskostenCent, grenze20000Cent]; omega
 
-/-- **Satz (Werbungskosten können die Steuer erhöhen, für alle Bezüge und Werbungskosten; Vorbezüge null):** Übersteigen die Bezüge das Fünffache der Werbungskosten plus 20 000 Euro um mehr als 15 Cent,
+/-- **Satz (Werbungskosten können die Steuer erhöhen, für alle Bezüge und echt positiven Werbungskosten; Vorbezüge null):** Übersteigen die Bezüge das Fünffache der Werbungskosten plus 20 000 Euro um mehr als 15 Cent,
 ist die Steuer mit dem Abzug der Werbungskosten (Z 2 Satz 3) höher als die 20 % des vollen Betrags (Z 2 Satz 1): Der 25 %-Satz auf den Teil über 20 000 Euro wiegt dann schwerer als der Abzug.
-Lesart: Der Vergleich stellt den Abzug nach Satz 2 und 3 dem Zustand ohne Abzug nach Satz 1 gegenüber; ob der Arbeitgeber abziehen muss, sagt der Wortlaut nicht. -/
-theorem werbungskosten_nachteil (b w : Nat) (h : 5 * w + 2000016 ≤ b) :
+Lesart (zwei Annahmen): Die Einkünfte sind Bezüge minus Werbungskosten (bei Werbungskosten über den Bezügen null); der Vergleich stellt den Abzug nach Satz 2 und 3 dem Zustand ohne Abzug nach Satz 1 gegenüber; ob der Arbeitgeber abziehen muss, sagt der Wortlaut nicht. -/
+theorem werbungskosten_nachteil (b w : Nat) (hw : 0 < w) (h : 5 * w + 2000016 ≤ b) :
     steuerZ2Cent b < steuerZ2MitWerbungskostenCent 0 b w := by
   simp only [steuerZ2Cent, steuerZ2MitWerbungskostenCent, grenze20000Cent]; omega
 
@@ -341,12 +336,12 @@ theorem schiffsausnahme_ja_gdw (a s : Bool) (w : Wertung) : schiffsausnahme a s 
 
 /-! ## Mehrere Arbeitgeber (§ 71) -/
 
-/-- **Satz (Schweigen, für alle Eingaben):** Der Text regelt nichts (`nichtGeregelt`) genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen. -/
+/-- **Satz (Schweigen, für alle Eingaben):** Der Text regelt nichts (`nichtGeregelt`) genau dann, wenn weder mehrere Arbeitgeber noch mehrere Bezugsarten desselben Arbeitgebers vorliegen.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem berechnungsart_nichtGeregelt_gdw (m b w : Bool) :
     berechnungsart m b w = .nichtGeregelt ↔ (m = false ∧ b = false) := by
   cases m <;> cases b <;> cases w <;> simp [berechnungsart]
 
-/-- **Satz (§ 47 Abs 4, für alle Eingaben):** Nach § 47 Abs 4 wird gerechnet genau dann, wenn mehrere Bezüge vorliegen und die Regel angewendet wird. -/
+/-- **Satz (§ 47 Abs 4, für alle Eingaben; Annahme: ob § 47 Abs 4 angewendet wird, ist eine Tatsache je Aufruf, der Text sagt „soweit“):** Nach § 47 Abs 4 wird gerechnet genau dann, wenn mehrere Bezüge vorliegen und die Regel angewendet wird.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem berechnungsart_47_gdw (m b w : Bool) :
     berechnungsart m b w = .nachAbs47Abs4 ↔ ((m = true ∨ b = true) ∧ w = true) := by
   cases m <;> cases b <;> cases w <;> simp [berechnungsart]
@@ -362,18 +357,19 @@ theorem hinzurechnung_ausgenommen (s : Wertung) (z : Zeitraum) : hinzurechnung t
 theorem hinzurechnung_kein_verschulden (a : Bool) (z : Zeitraum) : hinzurechnung a .nein z = .nichtAnzuwenden := by
   cases a <;> simp [hinzurechnung]
 
-/-- **Satz (wann ein Betrag, für alle Eingaben):** Ein Schillingbetrag kommt nur heraus, wenn die Person nicht ausgenommen ist, das Verschulden bejaht ist und der Zeitraum Monat, Woche oder Tag ist; dann der jeweilige Betrag. -/
+/-- **Satz (wann ein Betrag, für alle Eingaben):** Ein Schillingbetrag kommt nur heraus, wenn die Person nicht ausgenommen ist, das Verschulden bejaht ist und der Zeitraum Monat, Woche oder Tag ist; dann der jeweilige Betrag.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem hinzurechnung_schilling_gdw (a : Bool) (s : Wertung) (z : Zeitraum) (n : Nat) :
     hinzurechnung a s z = .schilling n ↔
       (a = false ∧ s = .ja ∧ ((z = .monat ∧ n = 4810) ∨ (z = .woche ∧ n = 1110) ∨ (z = .tag ∧ n = 185))) := by
   cases a <;> cases s <;> cases z <;> simp [hinzurechnung, eq_comm]
 
-/-- **Satz (wann offen, für alle Eingaben):** `offen` genau dann, wenn die Person nicht ausgenommen ist und entweder das Verschulden offen ist oder bei bejahtem Verschulden ein anderer Zeitraum vorliegt. -/
+/-- **Satz (wann offen, für alle Eingaben):** `offen` genau dann, wenn die Person nicht ausgenommen ist und entweder das Verschulden offen ist oder bei bejahtem Verschulden ein anderer Zeitraum vorliegt.  (Ausgewiesen: Entfaltung der Definition.) -/
 theorem hinzurechnung_offen_gdw (a : Bool) (s : Wertung) (z : Zeitraum) :
     hinzurechnung a s z = .offen ↔ (a = false ∧ (s = .offen ∨ (s = .ja ∧ z = .anderer))) := by
   cases a <;> cases s <;> cases z <;> simp [hinzurechnung]
 
-/-- **Satz (Beträge als Vielfache, nachgerechnet):** Der Wochenbetrag ist das Sechsfache, der Monatsbetrag das 26-fache des Tagesbetrags (Zahlenbefund; der Text sagt nicht, dass diese Zahl von Tagen gemeint ist). -/
-theorem hinzurechnung_vielfache : 1110 = 6 * 185 ∧ 4810 = 26 * 185 ∧ 185 < 1110 ∧ 1110 < 4810 := by decide
+/-- **Satz (Beträge als Vielfache, nachgerechnet am Modell; Zahlenbefund):** Der Wochenbetrag ist das Sechsfache, der Monatsbetrag das 26-fache des Tagesbetrags (Zahlenbefund; der Text sagt nicht, dass diese Zahl von Tagen gemeint ist). -/
+theorem hinzurechnung_vielfache :
+    hinzurechnung false .ja .woche = .schilling (6 * 185) ∧ hinzurechnung false .ja .monat = .schilling (26 * 185) := by decide
 
 end AustrianLawLean.EStG.LohnsteuerBesondere
