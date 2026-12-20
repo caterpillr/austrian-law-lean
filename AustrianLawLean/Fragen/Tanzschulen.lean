@@ -37,8 +37,8 @@ theorem frage_stmk_untersagung_nach_fuenf_monaten : berechtigtNachAbs1 true .nac
 open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich habe in Oberösterreich vollständig angezeigt. Ein Jahr später untersagt mir die
     Landesregierung den Unterricht mit Bescheid. Entfällt meine Berechtigung mit dem Bescheid?
-    **Antwort:** Im Modell ja; ob die Untersagung rechtmäßig ist, beantwortet es nicht (die Überprüfung und
-    ihr Ergebnis sind keine Eingabe). Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
+    **Antwort:** Ja, im Modell; ob die Untersagung rechtmäßig ist, beantwortet es nicht (die Überprüfung und
+    ihr Ergebnis sind keine Eingabe). Das Oö. Tanzschulgesetz 2010 (§ 7 Abs 2 und der übrige Text) nennt für die
     Untersagung keine Frist; mit Bescheid besteht im Modell keine Berechtigung, ohne Bescheid bleibt sie
     bestehen (ein Ausschluss nach § 4 und die Untersagung nach § 4 Abs 1 Satz 2 sind hier nicht geprüft). Dass bloße
     Zweifel nicht genügen, ist eine Lesart des Textes („im Fall der Nichterfüllung“). -/
@@ -52,7 +52,7 @@ open WrTanzG.Bewilligung in
 /-- **Frage:** Ich wurde in Wien wegen einer vorsätzlichen Straftat zu drei Monaten Freiheitsstrafe
     verurteilt, rechtskräftig, und die Verurteilung ist noch nicht getilgt. Schließt mich das von der
     Tanzschule aus?
-    **Antwort:** Nach Z 1 nein: Eine Freiheitsstrafe von höchstens drei Monaten schließt die
+    **Antwort:** Nein, nicht nach Z 1: Eine Freiheitsstrafe von höchstens drei Monaten schließt die
     Zuverlässigkeit nicht aus; bei drei Monaten und einem Tag wäre es anders (§ 4 Abs 1 Z 1 Wiener
     Tanzschulgesetz 1996). Insolvenz (Z 2) und ausländische Straftaten (Abs 4) sind hier nicht geprüft. -/
 theorem frage_wien_drei_monate :
@@ -61,7 +61,7 @@ theorem frage_wien_drei_monate :
 open StmkTanzG.Bewilligung in
 /-- **Frage:** In der Steiermark bin ich zu vier Monaten Freiheitsstrafe verurteilt, nicht getilgt. Darf
     ich Tanzunterricht erteilen?
-    **Antwort:** Nach dem Wortlaut des § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014 nein: Eine nicht
+    **Antwort:** Nein, nach dem Wortlaut des § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014: Eine nicht
     getilgte Freiheitsstrafe über drei Monate schließt aus, ohne dass der Wortlaut nach dem Vorsatz fragt;
     ob auch eine fahrlässige Tat gemeint ist, ist eine offene Auslegungsfrage, die hier nicht entschieden ist.
     Das Modell hat dafür kein Feld, auch keines für die Rechtskraft; die Antwort gilt für den Wortlaut („gerichtlich
