@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003090",
+  "indizes": [
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "E-Rechnung-UStV",
+      "gesetzesnummer": "20003090",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40188444",
+      "hash": "sha256:94734d2ecb4855bef50a78eccf3b661778bc5e3717d8b8b51839c98c0ae2cab7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Belegformen.lean"
+      ]
+    }
+  ]
+}

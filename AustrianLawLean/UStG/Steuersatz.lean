@@ -54,10 +54,22 @@ gegeben (Parameter `Leistung`); die Abgrenzung von Haupt- und Nebenleistung nich
   1 Cent Entgelt aber 0 Cent).
 * **Mehr Entgelt, nie weniger Steuer (`steuer_monoton`), niedrigerer Satz, nie mehr Steuer
   (`steuer_satz_monoton`).**
+* **Die Wahl der Rundung ändert einen Betrag um höchstens einen Cent (`rundung_quotient_ein_cent`):** Die
+  kaufmännische Rundung liegt nie unter der Abrundung und höchstens einen Cent darüber. Zwei Positionen zum selben
+  Satz weichen bei kaufmännischer Rundung in beide Richtungen um höchstens einen Cent von der Rundung der Summe ab
+  (`steuer_kaufmaennisch_zwei_positionen`). Das gilt im Modell; das Gesetz schreibt keine Methode vor.
 
-**Annahmen:** Beträge in Cent, Rundung auf volle Cent nach unten (das Gesetz regelt hier keine
-Rundung der Steuer im Einzelnen, § 11 Abs 5 und § 20 UStG nicht modelliert). Satz in Promille: 49,
+**Annahmen:** Beträge in Cent. Das UStG enthält keine Vorschrift zur Rundung der Steuer auf ganze Cent
+(Volltextsuche in der Gesamtfassung ohne Treffer). Die Rundung ist deshalb eine Eingabe (`Rundung`: abschneiden
+oder ab einem halben Cent aufrunden), die auch die Module `UStG.Vorsteuer` (Raten), `UStG.Anzahlungsabgleich` und
+`UStG.Rechnungsbetraege` verwenden; `steuer` ist die Rundung nach unten. Zur Rechnungsstellung gehören § 11 Abs 5
+(Steuerbeträge nach Sätzen getrennt, `UStG.Rechnungsbetraege`) und § 20 Abs 6 (Umrechnung von Fremdwährung,
+ebenda), soweit dort modelliert; diesem Modul gehören sie nicht. Satz in Promille: 49,
 100, 130, 190, 200. Die Zuordnung zu `Leistung` ersetzt nicht die Anlagen 1 bis 3.
+
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 61 Mutanten, 59 gültig, 53 getötet, 6 überlebt, 2 ungültig. Die sechs überlebenden Mutanten betreffen `Leistung.satz` (vorbestehend, nicht Gegenstand von #1183); die neue `Rundung` ist vollständig gebunden. `ermaessigt_nie_hoeher` hat keinen brechenden Mutanten.
 
 ## Nicht modelliert
 
@@ -71,7 +83,7 @@ Rundung der Steuer im Einzelnen, § 11 Abs 5 und § 20 UStG nicht modelliert). S
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 UStG 1994 | `vorrang_niedrigster`, `steuer_monoton`, `steuer_satz_monoton`, `netto_plus_steuer_brutto`
+-- Modultabelle: § 10 UStG 1994 | `vorrang_niedrigster`, `steuer_monoton`, `steuer_satz_monoton`, `netto_plus_steuer_brutto`, `rundung_quotient_ein_cent`, `steuer_kaufmaennisch_zwei_positionen`
 
 namespace AustrianLawLean.UStG.Steuersatz
 
@@ -208,5 +220,128 @@ theorem netto_plus_steuer_brutto (s : Satz) (b : Nat) :
     Die beiden Rechenwege (Steuer aus dem Entgelt, Steuer aus dem Brutto) können in Cent
     auseinanderfallen. -/
 example : steuerAusBrutto .normal 1 = 1 ∧ steuer .normal 1 = 0 := by decide
+
+/-! ## Rundung je Position oder für die Summe
+
+Das UStG schreibt keine Rundung auf ganze Cent vor. Die Wahl der Methode ist deshalb eine Eingabe (`Rundung`) und keine
+Voreinstellung. Dieselbe Eingabe verwenden die Module `UStG.Vorsteuer` (Raten), `UStG.Anzahlungsabgleich` und
+`UStG.Rechnungsbetraege`. Die Sätze dieses Abschnitts entscheiden keine Frage des Steuerausweises; sie zeigen, wie weit
+die beiden Methoden auseinanderliegen können. -/
+
+/-- Die Rundung auf ganze Cent ist eine Rechenannahme des Modells, keine Vorschrift des UStG. -/
+inductive Rundung where
+  /-- Den Bruchteil eines Cents weglassen. -/
+  | abschneiden
+  /-- Ab einem halben Cent aufrunden, sonst abrunden. -/
+  | kaufmaennisch
+  deriving DecidableEq, Repr
+
+/-- Der Quotient `zaehler / nenner` in ganzen Cent nach der gewählten Rundung. Bei der kaufmännischen Rundung
+    ist der Bruchteil ab genau einem halben Cent aufzurunden (`(2 · zähler + nenner) / (2 · nenner)`). -/
+def Rundung.quotient : Rundung → Nat → Nat → Nat
+  | .abschneiden, z, n => z / n
+  | .kaufmaennisch, z, n => (2 * z + n) / (2 * n)
+
+/-- Die Steuer in Cent auf ein Entgelt in Cent nach der gewählten Rundung. -/
+def Rundung.steuer (r : Rundung) (s : Satz) (entgelt : Nat) : Nat :=
+  r.quotient (entgelt * s.promille) 1000
+
+/-- Ab einem halben Cent aufrunden, sonst abrunden (die Rundung `Rundung.kaufmaennisch`, ausgeschrieben). -/
+def steuerKaufmaennisch (s : Satz) (entgelt : Nat) : Nat :=
+  (entgelt * s.promille + 500) / 1000
+
+/-- `Rundung.abschneiden` ist die bestehende Funktion `steuer` (Verbindung der beiden Schreibweisen). -/
+theorem rundung_abschneiden_steuer (s : Satz) (e : Nat) : Rundung.abschneiden.steuer s e = steuer s e := rfl
+
+/-- `Rundung.kaufmaennisch` ist `steuerKaufmaennisch` (Verbindung der beiden Schreibweisen). -/
+theorem rundung_kaufmaennisch_steuer (s : Satz) (e : Nat) :
+    Rundung.kaufmaennisch.steuer s e = steuerKaufmaennisch s e := by
+  unfold Rundung.steuer steuerKaufmaennisch
+  simp only [Rundung.quotient]
+  have h : 2 * (e * s.promille) + 1000 = 2 * (e * s.promille + 500) := by omega
+  rw [h]
+  exact Nat.mul_div_mul_left _ _ (by omega)
+
+/-- Die kaufmännische Rundung liegt nie unter der Abrundung und höchstens einen Cent darüber: Die Wahl der
+    Methode verschiebt einen Betrag um höchstens einen Cent. -/
+theorem rundung_quotient_ein_cent (z n : Nat) (hn : 0 < n) :
+    Rundung.abschneiden.quotient z n ≤ Rundung.kaufmaennisch.quotient z n ∧
+    Rundung.kaufmaennisch.quotient z n ≤ Rundung.abschneiden.quotient z n + 1 := by
+  obtain ⟨q, r, hr, rfl⟩ : ∃ q r, r < n ∧ z = n * q + r :=
+    ⟨z / n, z % n, Nat.mod_lt _ hn, (Nat.div_add_mod z n).symm⟩
+  have h1 : (n * q + r) / n = q := by
+    rw [Nat.mul_add_div hn, Nat.div_eq_of_lt hr, Nat.add_zero]
+  have h2 : (2 * (n * q + r) + n) / (2 * n) = q + (2 * r + n) / (2 * n) := by
+    have : 2 * (n * q + r) + n = 2 * n * q + (2 * r + n) := by
+      rw [Nat.mul_add, ← Nat.mul_assoc, Nat.add_assoc]
+    rw [this, Nat.mul_add_div (by omega)]
+  simp only [Rundung.quotient]
+  rw [h1, h2]
+  have h3 : (2 * r + n) / (2 * n) < 2 := by
+    rw [Nat.div_lt_iff_lt_mul (by omega)]; omega
+  generalize (2 * r + n) / (2 * n) = d at h3 ⊢
+  omega
+
+/-- Beide Methoden wachsen mit dem Zähler. -/
+theorem rundung_quotient_monoton (r : Rundung) (n : Nat) {a b : Nat} (h : a ≤ b) :
+    r.quotient a n ≤ r.quotient b n := by
+  cases r
+  · exact Nat.div_le_div_right h
+  · exact Nat.div_le_div_right (by omega)
+
+/-- Wird ein Betrag durch seinen eigenen Nenner geteilt, bleibt bei beiden Methoden kein Rest. -/
+theorem rundung_quotient_voll (r : Rundung) (v g : Nat) (hg : 0 < g) : r.quotient (v * g) g = v := by
+  cases r
+  · exact Nat.mul_div_cancel v hg
+  · simp only [Rundung.quotient]
+    have : 2 * (v * g) + g = 2 * g * v + g := by
+      simp only [Nat.mul_comm, Nat.mul_assoc]
+    rw [this, Nat.mul_add_div (by omega), Nat.div_eq_of_lt (by omega)]
+    rfl
+
+/-- Der Mehrbetrag der kaufmännischen Rundung gegenüber der Abrundung ist genau dann ein Cent, wenn der Rest
+    mindestens einen halben Cent ausmacht. Der Satz verbindet die beiden Rechenwege `steuer` und
+    `steuerKaufmaennisch`; er bildet nicht die Definition ab, denn er nennt den Rest modulo 1000. -/
+theorem steuer_kaufmaennisch_rest (s : Satz) (e : Nat) :
+    steuerKaufmaennisch s e =
+      steuer s e + if e * s.promille % 1000 ≥ 500 then 1 else 0 := by
+  unfold steuerKaufmaennisch steuer
+  split <;> omega
+
+/-- Auch bei kaufmännischer Rundung wächst die Steuer monoton mit dem Entgelt. -/
+theorem steuer_kaufmaennisch_monoton (s : Satz) {a b : Nat} (h : a ≤ b) :
+    steuerKaufmaennisch s a ≤ steuerKaufmaennisch s b :=
+  Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right _ h) _)
+
+/-- Zwei Positionen zum selben Satz: Bei Abrundung ist die Steuer auf die Summe
+    höchstens einen Cent höher als die Summe der beiden Steuerbeträge und nie niedriger. -/
+theorem steuer_zwei_positionen (s : Satz) (a b : Nat) :
+    steuer s a + steuer s b ≤ steuer s (a + b) ∧
+    steuer s (a + b) ≤ steuer s a + steuer s b + 1 := by
+  unfold steuer
+  rw [Nat.add_mul]
+  omega
+
+/-- Bei kaufmännischer Rundung kann der Unterschied in beide Richtungen gehen: Die Steuer auf die Summe
+    liegt höchstens einen Cent über und höchstens einen Cent unter der Summe der Einzelsteuern. -/
+theorem steuer_kaufmaennisch_zwei_positionen (s : Satz) (a b : Nat) :
+    steuerKaufmaennisch s a + steuerKaufmaennisch s b ≤ steuerKaufmaennisch s (a + b) + 1 ∧
+    steuerKaufmaennisch s (a + b) ≤ steuerKaufmaennisch s a + steuerKaufmaennisch s b + 1 := by
+  unfold steuerKaufmaennisch
+  rw [Nat.add_mul]
+  omega
+
+/-- Genau ein halber Cent und die beiden Richtungen der Abweichung bei zwei Positionen: Bei 20 % ergeben die
+    Entgelte 2 und 2 je 0 Cent Steuer (zusammen 0), das Entgelt 4 aber 1 Cent; die Entgelte 3 und 3 ergeben je
+    1 Cent (zusammen 2), das Entgelt 6 aber 1 Cent. -/
+example :
+    steuer .zehn 5 = 0 ∧ steuerKaufmaennisch .zehn 5 = 1 ∧
+    steuerKaufmaennisch .normal 2 + steuerKaufmaennisch .normal 2 = 0 ∧ steuerKaufmaennisch .normal 4 = 1 ∧
+    steuerKaufmaennisch .normal 3 + steuerKaufmaennisch .normal 3 = 2 ∧ steuerKaufmaennisch .normal 6 = 1 := by decide
+
+/-- Die gemeinsame Rundung an einem Beispiel: 1 Cent Entgelt bei 10 % sind abgeschnitten 0 und kaufmännisch 0
+    Cent, 5 Cent sind 0 und 1 Cent. -/
+example : Rundung.abschneiden.steuer .zehn 5 = 0 ∧ Rundung.kaufmaennisch.steuer .zehn 5 = 1 ∧
+    Rundung.abschneiden.steuer .zehn 4 = 0 ∧ Rundung.kaufmaennisch.steuer .zehn 4 = 0 := by decide
 
 end AustrianLawLean.UStG.Steuersatz

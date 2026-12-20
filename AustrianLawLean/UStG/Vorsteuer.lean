@@ -1,4 +1,5 @@
 import AustrianLawLean.UStG.Rechnung
+import AustrianLawLean.UStG.Steuersatz
 
 /-!
 # Vorsteuerabzug und Reverse Charge (§ 12 und § 19 UStG 1994)
@@ -55,7 +56,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Verwaltungspraxis (Richtlinie, kein Gesetz):** UStR 2000 Rz 1819, 1828 und 1875 (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitte 12.1.2.1 und 12.1.4, Kapitelfassung ab 25. 11. 2026; abgerufen am 14. 12. 2026; Register-Ids `bmf-findok/ustr-2000/rz-1819`, `bmf-findok/ustr-2000/rz-1828` und `bmf-findok/ustr-2000/rz-1875`; Quelle: Bundesministerium für Finanzen, Findok):
-* **UStR 2000 Rz 1819:** „Für Umsätze an Istbesteuerer gilt als zusätzliche Voraussetzung für den Vorsteuerabzug, dass die Zahlung geleistet worden ist.“ Und: „Wird eine Lieferung oder eine sonstige Leistung von einem der von § 12 Abs. 1 Z 1 lit. a zweiter Satz UStG 1994 erfassten Istbesteuerer in Raten bezahlt, steht der Vorsteuerabzug entsprechend der bereits entrichteten Teilzahlungen zu.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a UStG 1994): **deckt** das Zahlungserfordernis samt 2-Mio.-Euro- und Überrechnungsausnahme und **ergänzt** es um den anteiligen Vorsteuerabzug bei Ratenzahlungen (im Modell nur als Ganzes modelliert).
+* **UStR 2000 Rz 1819:** „Für Umsätze an Istbesteuerer gilt als zusätzliche Voraussetzung für den Vorsteuerabzug, dass die Zahlung geleistet worden ist.“ Und: „Wird eine Lieferung oder eine sonstige Leistung von einem der von § 12 Abs. 1 Z 1 lit. a zweiter Satz UStG 1994 erfassten Istbesteuerer in Raten bezahlt, steht der Vorsteuerabzug entsprechend der bereits entrichteten Teilzahlungen zu.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a UStG 1994): **deckt** das Zahlungserfordernis samt 2-Mio.-Euro- und Überrechnungsausnahme und **ergänzt** es um den anteiligen Vorsteuerabzug bei Ratenzahlungen (siehe `abzugBeiRaten`; die Richtlinie gibt keine Rundung auf ganze Cent vor, sie ist die Eingabe `Rundung`).
 * **UStR 2000 Rz 1828:** „Wurde für eine an den Unternehmer bewirkte Lieferung oder sonstige Leistung ein Beleg ausgestellt, der grundsätzlich als Rechnung zu qualifizieren ist, aber Mängel (zB unvollständige Angabe des Abnehmers) aufweist, so berechtigt diese Abrechnung nur nach entsprechender Rechnungsberichtigung durch den Leistenden, oder wenn die Finanzverwaltung aus vom Leistungsempfänger beigebrachten Unterlagen über alle notwendigen Informationen für den Nachweis der materiellen Voraussetzungen verfügt, zum Vorsteuerabzug“. Und: „Der Vorsteuerabzug darf im Fall der Rechnungsberichtigung erst in dem Veranlagungs-(Voranmeldungs-)zeitraum vorgenommen werden, in dem die Berichtigung der mangelhaften Rechnung erfolgt (keine Rückwirkung).“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 1 lit a iVm § 11 UStG 1994): **weiter** hinsichtlich der Zulassung eines anderweitigen Nachweises der materiellen Voraussetzungen (in Anlehnung an EuGH *Barlis 06* und VwGH Ro 2019/13/0030; im Modell verlangt der Abzug eine formal mangelfreie Rechnung) und **offen** bzw. spannungsreich hinsichtlich des Ausschlusses der Rückwirkung einer Rechnungsberichtigung (gegenüber unionsrechtlicher Judikatur).
 * **UStR 2000 Rz 1875:** „Der Leistungsempfänger darf - bei Vorliegen der weiteren Voraussetzungen - zum selben Zeitpunkt (für denselben Voranmeldungszeitraum, in dem die Steuerschuld entsteht) diese Umsatzsteuer als Vorsteuer abziehen, sodass es bei zu vollem Vorsteuerabzug berechtigten Unternehmern zu keiner (auch nicht zu einer vorübergehenden) Umsatzsteuerbelastung kommt.“ Und: „In den Fällen des Übergangs der Steuerschuld steht auch bei Versteuerung nach vereinnahmten Entgelten (§ 17 UStG 1994) der Vorsteuerabzug für denselben Voranmeldungszeitraum zu, in dem die Steuerschuld entsteht, unabhängig vom Zeitpunkt der Bezahlung der Leistung.“ Verhältnis zum modellierten Gesetz (§ 12 Abs 1 Z 3 iVm § 19 UStG 1994): **deckt** die Neutralität des Reverse Charge und **ergänzt** die Klarstellung, dass die Zahlungsvoraussetzung für Istbesteuerer bei § 12 Abs 1 Z 3 nicht gilt.
 
@@ -90,16 +91,27 @@ Abfrage: `ris.py judikatur "UStG 1994 §12" --gericht Vwgh` (599 Treffer, die er
   `abzug_hoechstens_steuer`), und nur ab 10 % (`unter_zehn_prozent`).**
 * **Reverse Charge ist bei vollem Abzugsrecht neutral (`reverse_charge_neutral`):** Der Empfänger
   schuldet die Steuer und zieht sie als Vorsteuer wieder ab.
+* **Raten nach der Leistung (`ratenAnteil_monoton`, `ratenabzug_voll`):** Mit jeder weiteren Zahlung sinkt der
+  kumulierte Abzug nie, und eine Zahlung in voller Höhe führt zum bisherigen Abzug. Das beruht allein auf UStR 2000
+  Rz 1819 (Richtlinie, kein Gesetz). Die Wahl der Rundung verschiebt den Abzug höchstens um einen Cent
+  (`ratenAnteil_rundung_ein_cent`).
 
 **Annahmen:** Der Betrag der Vorsteuer ist die ausgewiesene (bei Reverse Charge die geschuldete) Steuer
 in Cent, abgerundet auf den unternehmerischen Anteil in Prozent. Ob der Unternehmer die Leistung „für
-sein Unternehmen“ bezieht, ergibt sich nur aus dem Anteil in Prozent, den der Aufrufer angibt.
+sein Unternehmen“ bezieht, ergibt sich nur aus dem Anteil in Prozent, den der Aufrufer angibt. Bei Zahlung in
+Raten (`abzugBeiRaten`) ist die Rundung des anteiligen Abzugs auf ganze Cent eine Eingabe (`Steuersatz.Rundung`,
+dieselbe wie in `UStG.Anzahlungsabgleich` und `UStG.Rechnungsbetraege`), weil weder § 12 noch Rz 1819 eine
+Methode nennen.
+
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 67 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 12 ungültig. Der überlebende Mutant betrifft `steuerschuldner` (vorbestehend, nicht Gegenstand von #1182). Ohne brechenden Mutanten bleiben die Sätze `kein_abzug_ohne_leistungsdatum` und `ratenAnteil_hoechstens`.
 
 ## Nicht modelliert
 
 * Einfuhrumsatzsteuer (Abs 1 Z 2), innergemeinschaftlicher Erwerb (Abs 1 Z 3 für den Erwerb), die
   Verordnungen nach Abs 1 Z 3, Abs 2 Z 3 und 4, § 12 Abs 3 (Ausschluss bei steuerfreien Umsätzen) und
-  Abs 10 bis 12 (Berichtigung des Vorsteuerabzugs), Anzahlungen (Abs 1 Z 1 lit b), der Ausnahme für
+  Abs 10 bis 12 (Berichtigung des Vorsteuerabzugs), Anzahlungen (Abs 1 Z 1 lit b; der Beginn des Abzugs steht in `UStG.Anzahlungsabgleich`, nicht hier), der Ausnahme für
   § 17 Abs 1 zweiter Satz, die Zuordnung des Gegenstandes zum Unternehmen (Abs 2 Z 1 lit b Satz 2:
   schriftliche Mitteilung), die Eigenverbrauchsbesteuerung (§ 1 Abs 1 Z 2), der Begriff der
   Bauleistung im Einzelnen und die Haftung des Leistenden (§ 19 Abs 1 und 1b), Abs 1b bis 1e.
@@ -107,7 +119,7 @@ sein Unternehmen“ bezieht, ergibt sich nur aus dem Anteil in Prozent, den der 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 19 UStG 1994, VwGH Ra 2026/13/0071, Ra 2023/15/0099 | `abzug_braucht_rechnung`, `kein_abzug_ohne_leistungsdatum`, `pkw_kein_abzug`, `reverse_charge_neutral`
+-- Modultabelle: §§ 12, 19 UStG 1994, VwGH Ra 2026/13/0071, Ra 2023/15/0099 | `abzug_braucht_rechnung`, `kein_abzug_ohne_leistungsdatum`, `pkw_kein_abzug`, `reverse_charge_neutral`, `ratenAnteil_monoton`, `ratenabzug_voll`
 
 namespace AustrianLawLean.UStG.Vorsteuer
 
@@ -300,6 +312,105 @@ theorem reverse_charge_neutral (s : Nat) :
       .abziehbar s := by
   simp [abzug]
 
+/-! ## Raten nach ausgeführter Leistung (UStR 2000 Rz 1819)
+
+Das Gesetz (§ 12 Abs 1 Z 1 lit a Satz 2) kennt keine Teilzahlung; der anteilige Abzug beruht allein auf der Richtlinie
+UStR 2000 Rz 1819. Die Rundung auf ganze Cent gibt die Richtlinie nicht vor und ist deshalb eine Eingabe. -/
+
+/-- Anteiliger Vorsteuerabzug bei Raten (UStR 2000 Rz 1819, Richtlinie): Der bereits geprüfte Vorsteuerbetrag
+    mal entrichteter Betrag durch Bruttobetrag, gerundet nach der Eingabe `Rundung`. Die Eingabegrenzen prüft
+    `abzugBeiRaten`. -/
+def ratenAnteil (r : Steuersatz.Rundung) (vorsteuer entrichtet brutto : Nat) : Nat :=
+  r.quotient (vorsteuer * entrichtet) brutto
+
+/-- Mit der Summe der Zahlungen sinkt der kumulierte Abzug nie. -/
+theorem ratenAnteil_monoton (r : Steuersatz.Rundung) (v a b g : Nat) (h : a ≤ b) :
+    ratenAnteil r v a g ≤ ratenAnteil r v b g :=
+  Steuersatz.rundung_quotient_monoton r g (Nat.mul_le_mul_left v h)
+
+/-- Bei vollständiger Zahlung bleibt bei jeder Rundung kein Rest. -/
+theorem ratenAnteil_voll (r : Steuersatz.Rundung) (v g : Nat) (hg : 0 < g) : ratenAnteil r v g g = v :=
+  Steuersatz.rundung_quotient_voll r v g hg
+
+/-- Bis zur Vollzahlung ist der kumulierte Anteil bei jeder Rundung durch die volle Vorsteuer begrenzt. -/
+theorem ratenAnteil_hoechstens (r : Steuersatz.Rundung) (v a g : Nat) (h : a ≤ g) (hg : 0 < g) :
+    ratenAnteil r v a g ≤ v :=
+  Nat.le_trans (ratenAnteil_monoton r v a g g h) (Nat.le_of_eq (ratenAnteil_voll r v g hg))
+
+/-- Die Wahl der Rundung verschiebt den Abzug um höchstens einen Cent: Die kaufmännische Rundung liegt nie unter
+    der Abrundung und höchstens einen Cent darüber. -/
+theorem ratenAnteil_rundung_ein_cent (v a g : Nat) (hg : 0 < g) :
+    ratenAnteil .abschneiden v a g ≤ ratenAnteil .kaufmaennisch v a g ∧
+    ratenAnteil .kaufmaennisch v a g ≤ ratenAnteil .abschneiden v a g + 1 :=
+  Steuersatz.rundung_quotient_ein_cent (v * a) g hg
+
+/-- Die Zahlungsdaten können fehlen oder außerhalb des Modells liegen. -/
+inductive Ratenabzug where
+  /-- Entschieden: der Abzug nach der bisherigen Prüfung (bei Raten anteilig). -/
+  | entschieden (ergebnis : Ergebnis)
+  /-- Die Zahlung ist nicht angegeben; der Abzug hängt daran und bleibt offen. -/
+  | zahlungOffen
+  /-- Unmögliche Eingabe: Rechnungsbetrag null oder mehr bezahlt als der Rechnungsbetrag. -/
+  | betragUngueltig
+  deriving DecidableEq, Repr
+
+/-- Ein Bezug nach Leistung, keine Anzahlung (§ 12 Abs 1 Z 1 lit a Satz 2 mit UStR 2000 Rz 1819). Die
+    kumulierte Zahlung in Cent ersetzt hier die Eingabe `Bezug.gezahlt`. Nur wenn allein die Zahlung fehlt, ist
+    die Rate maßgeblich. Alle anderen Entscheidungen (auch Reverse Charge und Überrechnung) übernimmt die
+    bisherige Prüfung. Der Rechnungsbetrag ist das Brutto der einen Leistung. Die Rundung des Anteils auf ganze
+    Cent ist die Eingabe `Rundung` ohne Voreinstellung. Bei positivem Teilbetrag kann der Abzug noch null Cent
+    sein. -/
+def abzugBeiRaten (rundung : Steuersatz.Rundung) (b : Bezug) (entrichtet : Option Nat) : Ratenabzug :=
+  match abzug { b with gezahlt := false } with
+  | .nichtAbziehbar .zahlungFehlt =>
+    let g := b.rechnung.gesamtbetrag
+    if g = 0 then .betragUngueltig else
+    match entrichtet with
+    | none => .zahlungOffen
+    | some 0 => .entschieden (.nichtAbziehbar .zahlungFehlt)
+    | some p =>
+      if g < p then .betragUngueltig else
+      match abzug { b with gezahlt := true } with
+      | .abziehbar v => .entschieden (.abziehbar (ratenAnteil rundung v p g))
+      | e => .entschieden e
+  | e => .entschieden e
+
+/-- Eine vollständige Zahlung führt beim zahlungspflichtigen Bezug bei jeder Rundung zum bisherigen Abzug. -/
+theorem ratenabzug_voll (rundung : Steuersatz.Rundung) (b : Bezug) (hg : 0 < b.rechnung.gesamtbetrag)
+    (h : abzug { b with gezahlt := false } = .nichtAbziehbar .zahlungFehlt) :
+    abzugBeiRaten rundung b (some b.rechnung.gesamtbetrag) =
+      .entschieden (abzug { b with gezahlt := true }) := by
+  unfold abzugBeiRaten
+  rw [h]
+  cases he : b.rechnung.gesamtbetrag with
+  | zero => omega
+  | succ n =>
+    cases abzug { b with gezahlt := true } <;> simp [ratenAnteil_voll]
+
+/-- Bei Zahlung in Raten liegt der Abzug nie über dem Abzug bei voller Zahlung. -/
+theorem ratenabzug_hoechstens_voll (rundung : Steuersatz.Rundung) (b : Bezug) (p x : Nat)
+    (hg : 0 < b.rechnung.gesamtbetrag)
+    (h : abzug { b with gezahlt := false } = .nichtAbziehbar .zahlungFehlt)
+    (hr : abzugBeiRaten rundung b (some p) = .entschieden (.abziehbar x)) :
+    ∃ v, abzug { b with gezahlt := true } = .abziehbar v ∧ x ≤ v := by
+  unfold abzugBeiRaten at hr
+  rw [h] at hr
+  simp only [Nat.ne_of_gt hg, ite_false] at hr
+  cases p with
+  | zero => simp at hr
+  | succ p' =>
+    simp only at hr
+    split at hr
+    · simp at hr
+    · cases hv : abzug { b with gezahlt := true } with
+      | abziehbar v =>
+        simp only [hv] at hr
+        simp at hr
+        refine ⟨v, rfl, ?_⟩
+        rw [← hr]
+        exact ratenAnteil_hoechstens rundung v (p' + 1) _ (by omega) hg
+      | nichtAbziehbar g => simp [hv] at hr
+
 /-! ## Beispiele: jeder Ausgang -/
 
 /-- Eine Rechnung über 1 200 Euro an einen Unternehmer mit allen Angaben. -/
@@ -317,6 +428,36 @@ def muster : Bezug where
   steuer := 20000
 
 example : abzug muster = .abziehbar 20000 := by decide
+
+/-- Bei 1 200 Euro brutto und 200 Euro Steuer ergeben 300 Euro Zahlung 50 Euro Vorsteuer. Bei 1 Cent Zahlung
+    zeigen die beiden Rundungen den Unterschied: abgeschnitten 0 Cent, kaufmännisch ebenfalls 0 (Anteil
+    20000 · 1 / 120000 liegt unter einem halben Cent); bei 4 Cent Zahlung 0 gegen 1 Cent
+    (20000 · 4 / 120000 ist 0,67 Cent). -/
+example :
+    let b := { muster with istbesteuerer := true, vorjahresumsatz := 200000000 }
+    abzugBeiRaten .abschneiden b none = .zahlungOffen ∧
+    abzugBeiRaten .abschneiden b (some 0) = .entschieden (.nichtAbziehbar .zahlungFehlt) ∧
+    abzugBeiRaten .abschneiden b (some 1) = .entschieden (.abziehbar 0) ∧
+    abzugBeiRaten .kaufmaennisch b (some 1) = .entschieden (.abziehbar 0) ∧
+    abzugBeiRaten .abschneiden b (some 4) = .entschieden (.abziehbar 0) ∧
+    abzugBeiRaten .kaufmaennisch b (some 4) = .entschieden (.abziehbar 1) ∧
+    abzugBeiRaten .abschneiden b (some 30000) = .entschieden (.abziehbar 5000) ∧
+    abzugBeiRaten .kaufmaennisch b (some 30000) = .entschieden (.abziehbar 5000) ∧
+    abzugBeiRaten .abschneiden b (some 120000) = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten .kaufmaennisch b (some 120000) = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten .abschneiden b (some 120001) = .betragUngueltig ∧
+    abzugBeiRaten .abschneiden { b with rechnung := { musterRechnung with gesamtbetrag := 0 } }
+      (some 0) = .betragUngueltig := by decide
+
+/-- Ausnahmen vom Zahlungserfordernis und ein Rechnungsmangel bleiben bestehen. -/
+example :
+    let b := { muster with istbesteuerer := true }
+    abzugBeiRaten .abschneiden { b with vorjahresumsatz := 200000001 } none = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten .abschneiden { b with ueberrechnung := true } none = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten .abschneiden { b with umstaende := { musterUmstaende with reverseCharge := true } }
+      (some 1) = .entschieden (.abziehbar 20000) ∧
+    abzugBeiRaten .abschneiden { b with rechnung := { musterRechnung with leistungsdatum := false } }
+      (some 30000) = .entschieden (.nichtAbziehbar .rechnungMangelhaft) := by decide
 
 /-- Ohne Leistungsdatum: nichts. -/
 example : abzug { muster with rechnung := { musterRechnung with leistungsdatum := false } } =

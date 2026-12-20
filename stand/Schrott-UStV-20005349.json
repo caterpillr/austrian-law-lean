@@ -1,0 +1,47 @@
+{
+  "gesetzesnummer": "20005349",
+  "indizes": [
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "Schrott-UStV",
+      "gesetzesnummer": "20005349",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40087858",
+      "hash": "sha256:e8bb31efa417e9bbd08b7fc16e8592f54a868000b7c395a99e43ea389ed5f881",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Warenuebergang.lean"
+      ]
+    },
+    {
+      "kurz": "Schrott-UStV",
+      "gesetzesnummer": "20005349",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40142548",
+      "hash": "sha256:6573539e817d3eb7b4e4d8484033d7a20e8d83eadb0842fed09f8f0c16d077d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Warenuebergang.lean"
+      ]
+    },
+    {
+      "kurz": "Schrott-UStV",
+      "gesetzesnummer": "20005349",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40087860",
+      "hash": "sha256:a5753ea5b241611316044f610d105d299e459cc09e92900e410514fc3e015df4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Warenuebergang.lean"
+      ]
+    }
+  ]
+}

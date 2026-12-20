@@ -56,9 +56,36 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean",
         "AustrianLawLean/WKG/Neugruendung.lean"
       ],
       "notiz": "Zeitliche Begrenzung"
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "5a",
+      "dokumentnummer": "NOR40062134",
+      "hash": "sha256:57f92c85639006122686fee90a85f484639632cb6425615b199432ccd692b90c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
+      ]
+    },
+    {
+      "kurz": "NeuFöG",
+      "gesetzesnummer": "10005172",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40192173",
+      "hash": "sha256:e1be4a01d7d34214abad0ebfb609675afbda4f7b831f7268b0142624351b428b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
+      ]
     }
   ]
 }

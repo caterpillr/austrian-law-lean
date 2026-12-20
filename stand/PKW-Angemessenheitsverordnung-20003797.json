@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "20003797",
+  "indizes": [
+    "32/02 Steuern vom Einkommen und Ertrag"
+  ],
+  "normen": [
+    {
+      "kurz": "PKW-Angemessenheitsverordnung",
+      "gesetzesnummer": "20003797",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40058879",
+      "hash": "sha256:08af95bd51c1eb07019010355a807791621e43f7c22d44b5e1c16e6a1fa14734",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "PKW-Angemessenheitsverordnung",
+      "gesetzesnummer": "20003797",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40058880",
+      "hash": "sha256:4dd5546625a5589235d593684639cb1a36b1e1d83ef86dadd9d0f9e58de3f8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "PKW-Angemessenheitsverordnung",
+      "gesetzesnummer": "20003797",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40058881",
+      "hash": "sha256:e7a67662254e9b36091b0ca07331a42b57ff4675c3fd72ab97e633434486d622",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    },
+    {
+      "kurz": "PKW-Angemessenheitsverordnung",
+      "gesetzesnummer": "20003797",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40058882",
+      "hash": "sha256:45e8a00d9f9107d9c2c204fbebd73eed3567ecbe5f763eb17c808448892e3773",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean"
+      ]
+    }
+  ]
+}

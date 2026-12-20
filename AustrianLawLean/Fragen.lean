@@ -1,3 +1,26 @@
+import AustrianLawLean.ElAbgG.Jahresabrechnung
+import AustrianLawLean.BAO.Abgabentermine
+import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
+import AustrianLawLean.UmgrStG.UebertragungUndGruendung
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.KStG.KoerperschaftenUndGruppen
+import AustrianLawLean.EStG.EinkuenfteUndVermietung
+import AustrianLawLean.EStG.AnlagenUndFahrzeuge
+import AustrianLawLean.BAO.ErhebungUndNachweise
+import AustrianLawLean.BAO.SelbstberechneteAbgaben
+import AustrianLawLean.EStG.KapitalUndKryptomeldung
+import AustrianLawLean.UStG.RechnungUndTarif
+import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
+import AustrianLawLean.UStG.Anzahlungsabgleich
+import AustrianLawLean.UStG.Warenuebergang
+import AustrianLawLean.EStG.Fahrzeugabgrenzung
+import AustrianLawLean.BAO.Zahlungsfolgen
+import AustrianLawLean.UStG.Meldepflicht
+import AustrianLawLean.UStG.Rechnungsbetraege
+import AustrianLawLean.EStG.BetrieblicheMeldung
+import AustrianLawLean.UStG.Belegformen
+import AustrianLawLean.UStG.Vorsteuerwechsel
+import AustrianLawLean.UStG.Handelsfaelle
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1193,228 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Wie viel Vergütung steht für 10 000 kWh nicht selbst erzeugten, zum Normalsatz versteuerten Bahnstroms im Juni 2026 zu?
+    **Antwort:** 64 Euro (6 400 Cent), bei 0,0064 Euro je kWh. -/
+theorem steuerfrage_bahn1 :
+    AustrianLawLean.Stromabrechnung.bahnVerguetungCent ⟨2026, 6⟩ 10000 = some 6400 := by decide +kernel
+
+/-- **Frage:** Gibt es für Bahnstrom aus dem Juni 2023 eine Antragsfrist auf Vergütung?
+    **Antwort:** Nein: Für Vorgänge von Mai 2022 bis Ende 2024 besteht kein Vergütungsanspruch (§ 7 Abs 12 ElAbgG). -/
+theorem steuerfrage_bahn2 :
+    AustrianLawLean.Stromabrechnung.bahnAntragsende 2023 6 true = .keinVerguetungsanspruch := by decide +kernel
+/-- **Frage:** Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?
+    **Antwort:** Ein Cent bei einem Betrieb in einer Gemeinde. -/
+theorem steuerfrage_steuerSelbstberechnung20261 :
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109517 = some 1 := by decide +kernel
+
+/-- **Frage:** Was ergibt sich einen Cent darunter?
+    **Antwort:** Bei 1.095,16 Euro bleiben es null Cent. -/
+theorem steuerfrage_steuerSelbstberechnung20262 :
+    AustrianLawLean.BAO.Lohnabgaben.steuerSelbstberechnet 2026 109516 = some 0 := by decide +kernel
+/-- **Frage:** Darf ein am 29. Februar 2028 begonnenes Geschäftsjahr am 28. Februar 2029 enden?
+    **Antwort:** Genau dieser Grenztag bleibt offen. -/
+theorem steuerfrage_zeitraum1 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨2028,2,29⟩ ⟨2029,2,28⟩ = .grenzfall := by decide +kernel
+
+/-- **Frage:** Ist ein Geschäftsjahr vom 1. Jänner 1990 bis 31. Dezember 1999 zulässig?
+    **Antwort:** Nein, es überschreitet zwölf Monate; das Modell rechnet die Dauer auch vor dem Jahr 2000 (Zahlenbeispiel, kein Allsatz). -/
+theorem steuerfrage_zeitraum2 :
+    AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨1990,1,1⟩ ⟨1999,12,31⟩ = .zuLang := by decide +kernel
+/-- **Frage:** Reicht eine rechtzeitige Meldung für den Ersatzstichtag, wenn man verlangt, dass das Vermögen auch am Ersatzstichtag zuzurechnen war, und das offen ist?
+    **Antwort:** Offen: Nach dieser Lesart hängt der Ersatzstichtag an der Zurechnung am Ersatzstichtag; der Wortlaut von Satz 3 verlangt sie nicht. -/
+theorem steuerfrage_zurechnung1 :
+    AustrianLawLean.UmgrStG.Zurechnung.zurechnung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026,3,1⟩ ⟨2026,1,1⟩ (some ⟨2026,2,1⟩)
+      false false true (.gefordert .offen) = .ersatzstichtagOffen := by decide +kernel
+
+/-- **Frage:** Was ergibt dieselbe Meldung nach dem Wortlaut von Satz 3, ohne die Zurechnung am Ersatzstichtag zu verlangen?
+    **Antwort:** Der Tag des Vertragsabschlusses gilt als Einbringungsstichtag. -/
+theorem steuerfrage_zurechnung2 :
+    AustrianLawLean.UmgrStG.Zurechnung.zurechnung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026,3,1⟩ ⟨2026,1,1⟩ (some ⟨2026,2,1⟩)
+      false false true .nichtGefordert = .ersatzstichtag := by decide +kernel
+/-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
+    **Antwort:** Nein, § 6 BarUV nimmt diesen Fall nicht aus; ob eine andere Vorschrift ihn befreit, sagt § 6 nicht. -/
+theorem steuerfrage_onlineKassenausnahme1 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = .nichtGeregelt := by decide +kernel
+
+/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung von der Registrierkassenpflicht ausgenommen?
+    **Antwort:** Ja, § 6 BarUV nimmt ihn von der Registrierkassenpflicht aus; die Belegerteilung bleibt. -/
+theorem steuerfrage_onlineKassenausnahme2 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = .erfuellt := by decide +kernel
+/-- **Frage:** Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?
+    **Antwort:** 875 Euro. -/
+theorem steuerfrage_viertel1 :
+    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .wieGmbH .ag = 87500 := by decide +kernel
+
+/-- **Frage:** Beginnt ein Wirtschaftsjahr am 1. Juli 2027, welche Körperschaftsteuer fällt bei 2 Millionen Euro Einkommen an?
+    **Antwort:** 460.000 Euro: Es gilt der Satz von 23 % auch über 1 Million Euro, weil die zweite Stufe erst für Wirtschaftsjahre gilt, die nach dem 31. Dezember 2027 beginnen. -/
+theorem steuerfrage_tarifWJ1 :
+    AustrianLawLean.KStG.Koerperschaftsteuer.tarifWJ ⟨2027, 7, 1⟩ 200000000 =
+      .steuer 46000000 := by decide +kernel
+
+/-- **Frage:** Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?
+    **Antwort:** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. -/
+theorem steuerfrage_grundProzent1 :
+    AustrianLawLean.Grundanteil.grundProzent 100000 40000 11 = 30 := by decide +kernel
+
+/-- **Frage:** Was ändert die zehnte statt der elften Einheit?
+    **Antwort:** Bei sonst gleichen Voraussetzungen steigt der Ansatz auf 40 Prozent. -/
+theorem steuerfrage_grundProzent2 :
+    AustrianLawLean.Grundanteil.grundProzent 100000 40000 10 = 40 := by decide +kernel
+
+/-- **Frage:** Welche Einwohnerzahl zählt für die erste Absetzung im Jahr 2026, wenn die letzte Volkszählung am 1. Jänner 2026 veröffentlicht wurde und die davor am 31. Dezember 2015?
+    **Antwort:** Die frühere (99.999): Es zählt das letzte Ergebnis, das vor dem Beginn des Kalenderjahres der ersten Absetzung veröffentlicht worden ist (§ 2 Abs 3 GrundanteilV). -/
+theorem steuerfrage_grundProzent3 :
+    AustrianLawLean.Grundanteil.massgebliche
+      [⟨⟨2015, 12, 31⟩, 99999⟩, ⟨⟨2026, 1, 1⟩, 120000⟩] 2026 = .zahl 99999 := by decide +kernel
+
+/-- **Frage:** Reicht eine Fahrtaufzeichnung ohne Zweck?
+    **Antwort:** Nein. Im geprüften Nachweisschema fehlt dann eine Pflichtangabe (§ 2 Abs 2 KmGV). -/
+theorem steuerfrage_nachweis1 :
+    AustrianLawLean.Kilometer.nachweis true true true true false .ja = .nein := by decide +kernel
+
+/-- **Frage:** Genügen alle Felder bei unzuverlässiger Aufzeichnung?
+    **Antwort:** Nein. Die Verlässlichkeit ist gesondert vorausgesetzt (§ 2 Abs 1 KmGV). -/
+theorem steuerfrage_nachweis2 :
+    AustrianLawLean.Kilometer.nachweis true true true true true .nein = .nein := by decide +kernel
+/-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
+    **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
+theorem steuerfrage_konsens1 :
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [2030] 2031 = none := by decide +kernel
+
+/-- **Frage:** Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?
+    **Antwort:** Beide Lesarten ergeben 2031. -/
+theorem steuerfrage_konsens2 :
+    AustrianLawLean.BAO.ErhebungUndNachweise.konsens 2024 [] 2031 = some 2031 := by decide +kernel
+/-- **Frage:** Entsteht bei null Entgelt im Oktober 2026 ein Zahlungstermin der Werbeabgabe?
+    **Antwort:** Nein, das Ergebnis lautet ‚kein Umsatz‘ und nennt keinen Termin. -/
+theorem steuerfrage_zahlung1 :
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 10 0 0 =
+      .keinUmsatz := by decide +kernel
+
+/-- **Frage:** Wie behandelt das Modell bei der Werbeabgabe einen Monat 13?
+    **Antwort:** Es weist die Eingabe als ungültig zurück. -/
+theorem steuerfrage_zahlung2 :
+    AustrianLawLean.BAO.Werbungstermine.zahlung AustrianLawLean.AVG.Fristen.kalender2026 ⟨2026, 2027⟩ .freigrenze .klassisch 2026 13 0 1 =
+      .ungueltig := by decide +kernel
+/-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
+    **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
+theorem steuerfrage_imZweifel1 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 3 = .aufteilung ⟨2,0,45000,⟨2,90000⟩⟩ := by decide +kernel
+
+/-- **Frage:** Wird der Durchschnittspool angetastet, solange die pauschale Menge für die Veräußerung reicht?
+    **Antwort:** Nein. Bei einer Einheit aus zwei pauschalen Einheiten bleibt der Pool unverändert (§ 2 Abs 3 KryptowährungsVO). -/
+theorem steuerfrage_imZweifel2 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 1 = .aufteilung ⟨1,1,0,⟨3,135000⟩⟩ := by decide +kernel
+/-- **Frage:** Gilt der neue Satz für den qualifizierten Umsatz bereits am 30. Juni 2026?
+    **Antwort:** Im Beispiel bleibt es bei zehn Prozent. -/
+theorem steuerfrage_vorrang1 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,6,30⟩ (.position 1 .ja) (some .zehn) = .satz .zehn := by decide +kernel
+
+/-- **Frage:** Was gilt für denselben Umsatz am 1. Juli 2026?
+    **Antwort:** Bei bestätigter Ausschließlichkeit haben 4,9 Prozent Vorrang. -/
+theorem steuerfrage_vorrang2 :
+    AustrianLawLean.UStG.Anlagen.vorrang ⟨2026,7,1⟩ (.position 1 .ja) (some .zehn) = .satz .viereinhalbNeun := by decide +kernel
+/-- **Frage:** Verschiebt die Oktoberrechnung einen Erwerb vom 31. August bis Oktober?
+    **Antwort:** Die Zeitregel begrenzt auf 15. September. -/
+theorem steuerfrage_steuertag1 :
+    AustrianLawLean.UStG.ErwerbEU.steuertag ⟨2026,8,31⟩ (some ⟨2026,10,5⟩) = some ⟨2026,9,15⟩ := by decide +kernel
+
+/-- **Frage:** Was gilt ohne Rechnung beim Erwerb am 31. Dezember?
+    **Antwort:** Der späteste Zeitpunkt fällt auf 15. Jänner des Folgejahres. -/
+theorem steuerfrage_steuertag2 :
+    AustrianLawLean.UStG.ErwerbEU.steuertag ⟨2026,12,31⟩ none = some ⟨2027,1,15⟩ := by decide +kernel
+/-- **Frage:** Kann eine vor Leistung vereinnahmte Zahlung bei Quartalsmeldung erst mit Quartalsende steuerwirksam werden?
+    **Antwort:** Ja. Bei Leistung im Juli und Vereinnahmung im April ist das Ende des zweiten Quartals maßgeblich. -/
+theorem praxis_Anzahlungsabgleich :
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = .ende ⟨2026,6,30⟩ := by decide +kernel
+
+/-- **Frage:** Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?
+    **Antwort:** Nein, die Abfolge ist offen. -/
+theorem praxis_Anzahlungsabgleich_grenze :
+    AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = .abfolgeOffen := by decide +kernel
+/-- **Frage:** Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?
+    **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer (Umsatz am 20. Dezember 2026, Ende der EU-Ermächtigung 31. Dezember 2030). -/
+theorem praxis_Warenuebergang :
+    AustrianLawLean.UStG.Warenuebergang.schuld AustrianLawLean.UStG.Warenuebergang.art199aEnde ⟨2026,12,20⟩ .konsoleLaptopTablet true 500000 = some .ja := by decide +kernel
+
+/-- **Frage:** Werden 3.000 Euro Mobiltelefone und 3.000 Euro Laptops gemeinsam geprüft?
+    **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle; die Steuerschuld geht in keiner Gruppe über. -/
+theorem praxis_Warenuebergang_grenze :
+    AustrianLawLean.UStG.Warenuebergang.gruppen AustrianLawLean.UStG.Warenuebergang.art199aEnde ⟨2026,12,20⟩ 300000 0 300000 0 = (some .nein, some .nein) := by decide +kernel
+/-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest, auch wenn das Äußere kastenwagenförmig ist?
+    **Antwort:** Nein. Die Bauart muss mehr als sechs Personen einschließlich des Lenkers zulassen (§ 5 Kfz-VO); der Kleinbus ist dann nicht ausgenommen. -/
+theorem praxis_Fahrzeugabgrenzung :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus .ja 6 = .verfehlt := by decide +kernel
+
+/-- **Frage:** Ist ein Fahrzeug mit sieben zulässigen Plätzen ein Kleinbus, solange nicht beurteilt ist, ob sein Äußeres kastenwagenförmig ist?
+    **Antwort:** Das ist offen: Die Kapazität genügt, das kastenwagenförmige Äußere ist noch zu entscheiden. -/
+theorem praxis_Fahrzeugabgrenzung_grenze :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus .offen 7 = .offen := by decide +kernel
+/-- **Frage:** Mindert die bloße Bekanntgabe einer noch unbezahlten Anzahlung die Zinsbasis?
+    **Antwort:** Nein. Maßgeblich ist auch die Entrichtung. -/
+theorem praxis_Zahlungsfolgen :
+    AustrianLawLean.BAO.Zahlungsfolgen.basis 50000 (.nachforderung 10000 0) = 50000 := by decide +kernel
+
+/-- **Frage:** Ist eine Bundesabgabe von 499,94 Euro im Modell zuschlagsfähig?
+    **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
+theorem praxis_Zahlungsfolgen_grenze :
+    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag .bund true (some false) 49994 = .ausgeschlossen := by decide +kernel
+/-- **Frage:** Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?
+    **Antwort:** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. -/
+theorem praxis_Meldepflicht :
+    AustrianLawLean.UStG.Meldepflicht.entfall 2026 5500000 0 false (.zahlung 100 (some 99)) = some false := by decide +kernel
+
+/-- **Frage:** Verhindert ein einziges Vorquartal mit 50.000,01 Euro die EU-Betragsbedingung?
+    **Antwort:** Ja, nach der im Modell angenommenen Betragsbedingung von 50 000 Euro je Quartal, auch bei niedrigem laufendem Umsatz. Der Wortlaut von Art 263 Abs 1a MwStSystRL wurde nicht gelesen. -/
+theorem praxis_Meldepflicht_grenze :
+    AustrianLawLean.UStG.Meldepflicht.quartalsbedingung 1 [0,5000001,0,0] = some false := by decide +kernel
+/-- **Frage:** Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?
+    **Antwort:** Nein. Im geprüften Fall fehlt der Kursnachweis. -/
+theorem praxis_Rechnungsbetraege :
+    AustrianLawLean.UStG.Rechnungsbetraege.umrechnen (.tag false) (.tag ⟨2026,1,15⟩) 100 100 1 1 =
+      .tageskursNichtBelegt := by decide +kernel
+
+/-- **Frage:** Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?
+    **Antwort:** Ja, für diese einzelne Position im kaufmännischen Modell; das Gesetz schreibt keine Rundung vor, bei abgeschnittener Rundung weicht 20,01 Euro vom Modell ab. -/
+theorem praxis_Rechnungsbetraege_grenze :
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .kaufmaennisch = .passt ∧
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) .jePosten .abschneiden = .weichtAb := by decide +kernel
+/-- **Frage:** Kann eine geringe Lizenzgebühr ab 2026 allein wegen der Höhe von der Mitteilung ausgenommen werden?
+    **Antwort:** Nein. Die Ausnahme erfasst nur die Ziffern 1 bis 8. -/
+theorem praxis_BetrieblicheMeldung :
+    AustrianLawLean.EStG.BetrieblicheMeldung.honorar 2026 true [(.lizenz99a,1)] .lizenz99a = .melden := by decide +kernel
+
+/-- **Frage:** Gilt der bisherige Pauschalbetrag bei einem 2027 begonnenen Wirtschaftsjahr weiter?
+    **Antwort:** Nein. Für Wirtschaftsjahre, die nach dem 31. Dezember 2026 beginnen, gilt § 4 Abs 4 Z 8 in der neuen Fassung (§ 124b Z 495): nur ergonomisches Mobiliar bis 300 Euro; das Modell gibt `nurMobiliarPruefen` zurück. -/
+theorem praxis_BetrieblicheMeldung_grenze :
+    AustrianLawLean.EStG.BetrieblicheMeldung.wohnung 2027 12 0 false = .nurMobiliarPruefen := by decide +kernel
+/-- **Frage:** Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?
+    **Antwort:** Offen. Die ausdrücklich genannten Wege sind hinreichend. -/
+theorem praxis_Belegformen :
+    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true .offen = .echtheitOffen := by decide +kernel
+
+/-- **Frage:** Welche Daten stehen bei einer allein fehlenden Empfänger-UID bei 10.000,01 Euro brutto im inländischen Unternehmergeschäft gegenüber?
+    **Antwort:** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. -/
+theorem praxis_Belegformen_grenze :
+    AustrianLawLean.UStG.Belegformen.abzugstage ⟨2025,12,10⟩ ⟨2025,12,12⟩ ⟨2026,1,7⟩ (.uidEmpfaenger 1000001 true) true true = .vergleich ⟨2025,12,12⟩ ⟨2026,1,7⟩ := by decide +kernel
+/-- **Frage:** Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?
+    **Antwort:** Ja. Im laufenden Nutzungsfall (ohne Lieferung) ist die Bagatellgrenze nicht überschritten; bei Lieferung hängt das Ergebnis von der Lesart der Grenze ab. -/
+theorem praxis_Vorsteuerwechsel :
+    AustrianLawLean.UStG.Vorsteuerwechsel.korrekturbetrag .offen 2025 2026 30000 10000 0 false = some (.betrag 0) := by decide +kernel
+
+/-- **Frage:** Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?
+    **Antwort:** Nach dem Modell (VwGH Ro 2021/15/0017, nicht gelesen) liegt kein Wechsel vor, es gibt keine Berichtigung nach § 12 Abs 11 und 12. Wie die ursprüngliche Fehlbeurteilung selbst zu korrigieren ist, regelt das Modell nicht. -/
+theorem praxis_Vorsteuerwechsel_grenze :
+    AustrianLawLean.UStG.Vorsteuerwechsel.folge .nurRechtsirrtum false true 0 10000 = .neubewertungKeinWechsel := by decide +kernel
+/-- **Frage:** Bleibt ein Erwerb beim erstmaligen Überschreiten um einen Cent von der Erwerbsschwelle gedeckt?
+    **Antwort:** Nein. Im geprüften Fall ist der gesamte auslösende Erwerb außerhalb der Ausnahme. -/
+theorem praxis_Handelsfaelle :
+    AustrianLawLean.UStG.Handelsfaelle.unterErwerbsschwelle true false false 0 1000000 100001 = false := by decide +kernel
+
+/-- **Frage:** Genügt beim Systemausfall allein der richtige Stempel des Bewilligungsinhabers?
+    **Antwort:** Nein, die Zustimmung der Zollbehörde ist erforderlich. -/
+theorem praxis_Handelsfaelle_grenze :
+    AustrianLawLean.UStG.Handelsfaelle.formFestgestellt (.notfall false true) = false := by decide +kernel
 
 end AustrianLawLean.Fragen

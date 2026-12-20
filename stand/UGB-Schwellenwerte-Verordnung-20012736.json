@@ -14,9 +14,23 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/UGB/GeschaeftsjahrUndGroesse.lean",
         "AustrianLawLean/UGB/Rechnungslegung.lean"
       ],
       "notiz": "BGBl. II Nr. 318/2024, nur § 1"
+    },
+    {
+      "kurz": "UGB-Schwellenwerte-Verordnung",
+      "gesetzesnummer": "20012736",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40266330",
+      "hash": "sha256:0b0744a3361601079b71e9c119a59adb26e39ba9d3fbbc9f57e6a6b169d0bcc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UGB/GeschaeftsjahrUndGroesse.lean"
+      ]
     }
   ]
 }
