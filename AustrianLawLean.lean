@@ -2276,7 +2276,9 @@ import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkVAG.Anzeige
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
+import AustrianLawLean.StPO.AbsehenEinleitung
 import AustrianLawLean.StPO.Akteneinsicht
+import AustrianLawLean.StPO.AnklageErhebung
 import AustrianLawLean.StPO.AntragEinstellung
 import AustrianLawLean.StPO.AntragFortfuehrung
 import AustrianLawLean.StPO.AnzeigeBekanntmachung
@@ -2292,7 +2294,9 @@ import AustrianLawLean.StPO.Beweisantraege
 import AustrianLawLean.StPO.Datenabgleich
 import AustrianLawLean.StPO.DatenAmtshilfe
 import AustrianLawLean.StPO.Diversion
+import AustrianLawLean.StPO.DiversionBestimmungen
 import AustrianLawLean.StPO.Durchsuchung
+import AustrianLawLean.StPO.EinspruchAnklageschrift
 import AustrianLawLean.StPO.EinspruchRechtsverletzung
 import AustrianLawLean.StPO.EinstellungFortfuehrung
 import AustrianLawLean.StPO.ErgebnisseEinsichtVerwendung
@@ -2316,8 +2320,10 @@ import AustrianLawLean.StPO.KautionSicherheitsleistung
 import AustrianLawLean.StPO.KontradiktorischeVernehmung
 import AustrianLawLean.StPO.Kriminalpolizei
 import AustrianLawLean.StPO.KriminalpolizeiErmittlungsverfahren
+import AustrianLawLean.StPO.KronzeugenRuecktritt
 import AustrianLawLean.StPO.MolekulargenetischeUntersuchung
 import AustrianLawLean.StPO.ObservationVerdeckteErmittlung
+import AustrianLawLean.StPO.OeffentlichkeitHauptverhandlung
 import AustrianLawLean.StPO.OertlicheZustaendigkeit
 import AustrianLawLean.StPO.OpferAkteneinsichtAnsprueche
 import AustrianLawLean.StPO.OpferSchutzInformation
@@ -2347,6 +2353,7 @@ import AustrianLawLean.StPO.VerwahrungRechtsschutzDaten
 import AustrianLawLean.StPO.VerwertungVermoegenswerte
 import AustrianLawLean.StPO.VollstreckungGeldFreiheitsstrafen
 import AustrianLawLean.StPO.VollzugUntersuchungshaft
+import AustrianLawLean.StPO.VorbereitungHauptverhandlung
 import AustrianLawLean.StPO.Wahrung
 import AustrianLawLean.StPO.Wirtschaftsstaatsanwaltschaft
 import AustrianLawLean.StPO.ZeugenAussagepflichtBefreiung
