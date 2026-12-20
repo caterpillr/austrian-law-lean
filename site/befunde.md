@@ -141,6 +141,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Welche Daten stehen bei einer allein fehlenden Empfänger-UID bei 10.000,01 Euro brutto im inländischen Unternehmergeschäft gegenüber?** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. (`praxis_Belegformen_grenze`)
 - **Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?** Ja. Die Bagatellgrenze ist im laufenden Nutzungsfall nicht überschritten. (`praxis_Vorsteuerwechsel`)
 - **Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?** Nein, der Wechselbetrag entfällt auf diesem Prüfweg. (`praxis_Vorsteuerwechsel_grenze`)
+- **Bleibt ein Erwerb beim erstmaligen Überschreiten um einen Cent von der Erwerbsschwelle gedeckt?** Nein. Im geprüften Fall ist der gesamte auslösende Erwerb außerhalb der Ausnahme. (`praxis_Handelsfaelle`)
+- **Genügt beim Systemausfall allein der richtige Stempel des Bewilligungsinhabers?** Nein, die Zustimmung der Zollbehörde ist erforderlich. (`praxis_Handelsfaelle_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

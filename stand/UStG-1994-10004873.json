@@ -104,6 +104,7 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
         "AustrianLawLean/GebG/Wettgebuehr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean",
         "AustrianLawLean/UStG/Kleinunternehmer.lean",
         "AustrianLawLean/UStG/Vermietung.lean"
       ],
@@ -239,7 +240,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/UStG/Ausfuhr.lean"
+        "AustrianLawLean/UStG/Ausfuhr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
     },
     {

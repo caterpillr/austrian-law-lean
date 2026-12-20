@@ -2592,6 +2592,7 @@ import AustrianLawLean.UStG.Durchschnittssaetze
 import AustrianLawLean.UStG.EinfuhrVerfahren
 import AustrianLawLean.UStG.Gesetzeskopf
 import AustrianLawLean.UStG.Haftung
+import AustrianLawLean.UStG.Handelsfaelle
 import AustrianLawLean.UStG.Istbesteuerung
 import AustrianLawLean.UStG.Kleinunternehmer
 import AustrianLawLean.UStG.LandForst

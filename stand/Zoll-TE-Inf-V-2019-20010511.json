@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20010511",
+  "indizes": [
+    "35/02 Zollgesetz"
+  ],
+  "normen": [
+    {
+      "kurz": "Zoll-TE-Inf-V 2019",
+      "gesetzesnummer": "20010511",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40230733",
+      "hash": "sha256:41eb5e02ce893eee7ff3008b0671b517a05b5585bbfcc4a02e3cd8faf7a09b66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "Zoll-TE-Inf-V 2019",
+      "gesetzesnummer": "20010511",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40230734",
+      "hash": "sha256:3af7ec5dedc434223d185e9059dc9f90239ebcd28b185a68c0a80265c802a461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ]
+    }
+  ]
+}

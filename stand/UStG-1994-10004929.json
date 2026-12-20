@@ -29,7 +29,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
     },
     {
@@ -68,7 +69,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
     },
     {
@@ -96,6 +98,32 @@
       "dateien": [
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40263815",
+      "hash": "sha256:86596b97821f2011bce4893e4e2f2308b462a3ddd40493647a504c46b9cb432b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
+      "art": "Art",
+      "nummer": "25",
+      "dokumentnummer": "NOR40246183",
+      "hash": "sha256:ed79218157320306ad1f6a80029004d43531f6762d5e9c1f6b72672af244555e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
       ]
     }
   ]
