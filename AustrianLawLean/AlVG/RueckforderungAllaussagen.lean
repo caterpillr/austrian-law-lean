@@ -1,0 +1,183 @@
+import AustrianLawLean.AlVG.Rueckforderung
+
+/-!
+# Einstellung, Widerruf und Rückforderung (§§ 24, 25 AlVG): Allaussagen statt Einzelwerte
+
+Dieses Modul beweist Aussagen über `AlVG.Rueckforderung` für **alle** Eingaben, wo das Ausgangsmodul einzelne Werte mit `decide` prüft.
+Es ändert keine Definition und fügt dem Gesetzestext nichts hinzu; Wortlaut, Dokumentnummern (`NOR40191789`, `NOR40280222`) und Fassungsdatum
+(geltende Fassung 16. Dezember 2026) stehen im Kopf von `AlVG.Rueckforderung`. Neue wörtliche Zitate enthält dieses Modul nicht.
+
+Alle Sätze gelten für das **Modell**, nicht unmittelbar für den Gesetzestext. Was ein Satz über das Gesetz sagt, steht in seinem Docstring.
+Sätze, die nur eine Definition ausrollen, sind als „ausgewiesen“ gekennzeichnet und zählen nicht als Befund.
+
+## Befunde
+
+* **Ersatzpflicht (`ersatz_ohne_massnahme`, `ersatz_ja_bei_feststehendem_tatbestand`, `ersatz_nein_gdw`, `ersatz_offen_gdw`, `ersatz_offen_entscheidet`).**
+  Im Modell gilt für jede Eingabe: Ohne getroffene Maßnahme gibt es keine Ersatzpflicht; steht ein Tatbestand außer „erkennen musste“ fest, ist die Pflicht
+  `ja`, auch wenn die Wertung „erkennen musste“ offen oder `nein` ist (feststehend schlägt offen); `nein` genau dann, wenn keine Maßnahme getroffen ist oder
+  kein Tatbestand vorliegt und „erkennen musste“ `nein` ist; `offen` genau dann, wenn die Maßnahme getroffen ist, kein anderer Tatbestand feststeht und allein „erkennen
+  musste“ offen ist. In diesem Fall entscheidet die Wertung das Ergebnis (`ja` und `nein` führen zu `ja` und `nein`): Der Offen-Ausgang ist exakt.
+* **Rückforderungsbetrag (`rueckforderungsBetrag_le`, `rueckforderungsBetrag_deckel`).** Der Betrag übersteigt nie den unberechtigten Bezug und bei
+  Rückforderung nur wegen des Steuerbescheids nie das erzielte Einkommen (Abs 1 Satz 3).
+* **Wochen der Rückforderung (`rueckforderungWochen_grenzen`, `rueckforderungWochen_mono`).** Die Zahl der Wochen liegt im Modell stets bei sechs oder acht, und
+  weitere Betretungen verkürzen sie nie (Abs 2 Satz 2).
+* **Sonderbeitrag (`sonderbeitrag_nur_bei_verspaeteter_meldung`, `sonderbeitrag_hoehe`).** Der Sonderbeitrag fällt nur im Fall bei fehlender oder verspäteter
+  Meldung an und ist dann das Doppelte der Summe der Anteile (Abs 2 Satz 3).
+* **Aufrechnung (`aufrechnung_maximal`, `aufrechnung_mono`, `aufrechnung_scharf`).** Die Hälfte der Leistung (abgerundet) ist die **größte** aufrechenbare Zahl,
+  deren Rest mindestens ebenso groß bleibt (Abs 4 Satz 1: „die Hälfte des Leistungsbezuges freibleiben muß“); der Rest ist höchstens einen Cent größer als die Hälfte.
+* **Dritte Person (`dritte_vorsatz_oder_grobe_gleich`, `dritte_gdw`).** Vorsatz und grobe Fahrlässigkeit wirken im Modell gleich (Abs 3 „oder“); jede der drei
+  Voraussetzungen ist notwendig.
+* **Frist (`nichtLaenger_ja_bis_gleiches_datum`).** Bis zum Tag gleichen Datums drei Jahre nach dem Leistungstag ist der Tag stets `ja` (alle Tage, nicht nur die
+  Beispiele des Ausgangsmoduls).
+
+**Annahmen:** Die Wertung „erkennen musste“ (RS0050739) bleibt Eingabe. Alle Sätze gelten unter den Lesarten, die `AlVG.Rueckforderung` im Kopf nennt.
+
+## Nicht modelliert
+
+Nichts über das Ausgangsmodul hinaus.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 24, 25 AlVG (Allaussagen) | `ersatz_ja_bei_feststehendem_tatbestand`, `ersatz_offen_entscheidet`, `aufrechnung_maximal`, `rueckforderungWochen_mono`
+
+namespace AustrianLawLean.AlVG.Rueckforderung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## § 25 Abs 1: Ersatzpflicht -/
+
+/-- **Ohne Maßnahme keine Ersatzpflicht:** Für jede Belegung der Tatbestände ist das Ergebnis `nein`, wenn keine Einstellung, Herabsetzung, Widerruf oder
+    Berichtigung getroffen ist (Abs 1 Satz 1 „bei Einstellung, Herabsetzung, Widerruf oder Berichtigung“; Lesart des Modells: die Maßnahme ist Voraussetzung). -/
+theorem ersatz_ohne_massnahme (t : Tatbestaende) : ersatzPflicht false t = .nein := by
+  simp [ersatzPflicht, Wertung.ofBool, Wertung.und]
+
+/-- **Feststehend schlägt offen:** Steht bei getroffener Maßnahme ein Tatbestand mit Tatsachenfeststellung fest (unwahre Angaben, Beschäftigung, Steuerbescheid,
+    Anrechnung nach § 21a, aufschiebende Wirkung), ist die Ersatzpflicht `ja`, gleichgültig, wie die Wertung „erkennen musste“ steht. -/
+theorem ersatz_ja_bei_feststehendem_tatbestand (t : Tatbestaende)
+    (h : (t.unwahreAngaben || t.beschaeftigungFestgestellt || t.steuerbescheid || t.anrechnungNach21a || t.aufschiebendeWirkung) = true) :
+    ersatzPflicht true t = .ja := by
+  obtain ⟨u, e, b, s, a, w⟩ := t
+  cases e <;> cases u <;> cases b <;> cases s <;> cases a <;> cases w <;>
+    simp_all [ersatzPflicht, Wertung.ofBool, Wertung.und, Wertung.oder]
+
+/-- **Wann die Ersatzpflicht `nein` ist:** genau dann, wenn keine Maßnahme getroffen ist oder (bei getroffener Maßnahme) kein Tatbestand vorliegt und „erkennen
+    musste“ verneint ist. -/
+theorem ersatz_nein_gdw (m : Bool) (t : Tatbestaende) :
+    ersatzPflicht m t = .nein ↔
+      (m = false ∨ ((t.unwahreAngaben || t.beschaeftigungFestgestellt || t.steuerbescheid || t.anrechnungNach21a || t.aufschiebendeWirkung) = false
+        ∧ t.erkennenMusste = .nein)) := by
+  obtain ⟨u, e, b, s, a, w⟩ := t
+  cases m <;> cases e <;> cases u <;> cases b <;> cases s <;> cases a <;> cases w <;>
+    simp [ersatzPflicht, Wertung.ofBool, Wertung.und, Wertung.oder]
+
+/-- **Wann die Ersatzpflicht `offen` ist:** genau dann, wenn die Maßnahme getroffen ist, kein anderer Tatbestand feststeht und allein „erkennen musste“ offen ist. -/
+theorem ersatz_offen_gdw (m : Bool) (t : Tatbestaende) :
+    ersatzPflicht m t = .offen ↔
+      (m = true ∧ (t.unwahreAngaben || t.beschaeftigungFestgestellt || t.steuerbescheid || t.anrechnungNach21a || t.aufschiebendeWirkung) = false
+        ∧ t.erkennenMusste = .offen) := by
+  obtain ⟨u, e, b, s, a, w⟩ := t
+  cases m <;> cases e <;> cases u <;> cases b <;> cases s <;> cases a <;> cases w <;>
+    simp [ersatzPflicht, Wertung.ofBool, Wertung.und, Wertung.oder]
+
+/-- **Der Offen-Ausgang ist exakt:** Ist die Ersatzpflicht offen, so führt jede Entscheidung der Wertung „erkennen musste“ zu einem bestimmten Ergebnis, und
+    beide Entscheidungen führen zu verschiedenen: `ja` zu `ja`, `nein` zu `nein`. -/
+theorem ersatz_offen_entscheidet (m : Bool) (t : Tatbestaende) (h : ersatzPflicht m t = .offen) :
+    ersatzPflicht m { t with erkennenMusste := .ja } = .ja ∧ ersatzPflicht m { t with erkennenMusste := .nein } = .nein := by
+  obtain ⟨u, e, b, s, a, w⟩ := t
+  cases m <;> cases e <;> cases u <;> cases b <;> cases s <;> cases a <;> cases w <;>
+    simp_all [ersatzPflicht, Wertung.ofBool, Wertung.und, Wertung.oder]
+
+/-- Beispiel zu `ersatz_offen_entscheidet`: Maßnahme getroffen, kein Tatbestand außer der offenen Wertung. -/
+example :
+    ersatzPflicht true ⟨false, .offen, false, false, false, false⟩ = .offen ∧
+    ersatzPflicht true ⟨false, .ja, false, false, false, false⟩ = .ja ∧
+    ersatzPflicht true ⟨false, .nein, false, false, false, false⟩ = .nein := by decide
+
+/-! ## § 25 Abs 1 Satz 3: Rückforderungsbetrag -/
+
+/-- **Nie mehr als der unberechtigte Bezug** (für jede Eingabe). -/
+theorem rueckforderungsBetrag_le (n : Bool) (u e : Nat) : rueckforderungsBetrag n u e ≤ u := by
+  unfold rueckforderungsBetrag; split <;> omega
+
+/-- **Deckel beim Steuerbescheid:** Beruht die Rückforderung nur auf dem Steuerbescheid, übersteigt der Betrag das erzielte Einkommen nie (und ist
+    das Minimum beider); sonst bleibt er der unberechtigte Bezug. -/
+theorem rueckforderungsBetrag_deckel (u e : Nat) :
+    rueckforderungsBetrag true u e ≤ e ∧ rueckforderungsBetrag true u e = min u e ∧ rueckforderungsBetrag false u e = u := by
+  simp [rueckforderungsBetrag]; omega
+
+example : rueckforderungsBetrag true 5000 3000 ≤ 3000 ∧ rueckforderungsBetrag false 5000 3000 = 5000 := by decide
+
+/-! ## § 25 Abs 2: Wochen und Sonderbeitrag -/
+
+/-- **Sechs oder acht Wochen:** Wird für Wochen zurückgefordert, sind es mindestens sechs und höchstens acht; ohne Betretung gibt es keine Angabe (`none`). -/
+theorem rueckforderungWochen_grenzen (n w : Nat) (h : rueckforderungWochen n = some w) : 6 ≤ w ∧ w ≤ 8 := by
+  unfold rueckforderungWochen at h
+  split at h <;> try simp at h
+  split at h <;> simp at h <;> omega
+
+/-- **Weitere Betretungen verkürzen nie:** Je Betretung (ab der ersten) steigt die Wochenzahl, nie sinkt sie. -/
+theorem rueckforderungWochen_mono (n m w1 w2 : Nat) (hnm : n ≤ m) (h1 : rueckforderungWochen n = some w1)
+    (h2 : rueckforderungWochen m = some w2) : w1 ≤ w2 := by
+  unfold rueckforderungWochen at h1 h2
+  by_cases a : n = 0 <;> by_cases b : n = 1 <;> by_cases c : m = 0 <;> by_cases d : m = 1 <;>
+    simp [a, b, c, d] at h1 h2 <;> omega
+
+example : rueckforderungWochen 1 = some 6 ∧ rueckforderungWochen 7 = some 8 := by decide
+
+/-- **Sonderbeitrag nur bei fehlender oder verspäteter Meldung:** Liegt kein solcher Fall vor oder war die Meldung zeitgerecht, gibt es keinen Sonderbeitrag. -/
+theorem sonderbeitrag_nur_bei_verspaeteter_meldung (fall meldung : Bool) (d n : Nat) (h : sonderbeitragsHoehe fall meldung d n ≠ none) :
+    fall = true ∧ meldung = false := by
+  cases fall <;> cases meldung <;> simp_all [sonderbeitragsHoehe]
+
+/-- **Höhe des Sonderbeitrags:** Ist er vorzuschreiben, beträgt er das Doppelte der Summe beider Anteile (insbesondere eine gerade Zahl). -/
+theorem sonderbeitrag_hoehe (d n h : Nat) (hh : sonderbeitragsHoehe true false d n = some h) : h = 2 * (d + n) ∧ h % 2 = 0 := by
+  simp [sonderbeitragsHoehe] at hh; omega
+
+example : sonderbeitragsHoehe true false 40 25 = some 130 ∧ sonderbeitragsHoehe true true 40 25 = none := by decide
+
+/-! ## § 25 Abs 3: dritte Person -/
+
+/-- **Vorsatz und grobe Fahrlässigkeit wirken gleich** (Abs 3 „oder“): Vertauscht man beide, bleibt das Ergebnis. -/
+theorem dritte_vorsatz_oder_grobe_gleich (a v g b : Bool) :
+    drittePersonErsatzMoeglich a v g b = drittePersonErsatzMoeglich a g v b := by
+  cases a <;> cases v <;> cases g <;> cases b <;> rfl
+
+/-- **Alle drei Voraussetzungen sind nötig:** Der Ersatz ist genau dann möglich, wenn Anzeige unterlassen oder falsche Angabe, Vorsatz oder grobe Fahrlässigkeit
+    und Verursachung des Bezugs vorliegen (ausgewiesen: rollt die Definition aus, hält aber das „genau dann“ fest). -/
+theorem dritte_gdw (a v g b : Bool) :
+    drittePersonErsatzMoeglich a v g b = true ↔ (a = true ∧ (v = true ∨ g = true) ∧ b = true) := by
+  cases a <;> cases v <;> cases g <;> cases b <;> simp [drittePersonErsatzMoeglich]
+
+/-! ## § 25 Abs 4: Aufrechnung -/
+
+/-- **Die Hälfte ist das Maximum:** Jeder Betrag, bei dem mindestens ebenso viel freibleibt, wie aufgerechnet wird, ist höchstens der aufrechenbare Betrag
+    (Lesart: ‚die Hälfte bleibt frei‘ als ‚der freibleibende Rest ist mindestens so groß wie die Aufrechnung‘). -/
+theorem aufrechnung_maximal (l a : Nat) (h : a ≤ l - a) : a ≤ hoechstensAufrechenbar l := by
+  unfold hoechstensAufrechenbar; omega
+
+/-- **Der aufrechenbare Betrag wächst mit der Leistung.** -/
+theorem aufrechnung_mono (l l' : Nat) (h : l ≤ l') : hoechstensAufrechenbar l ≤ hoechstensAufrechenbar l' := by
+  unfold hoechstensAufrechenbar; omega
+
+/-- **Scharf:** Der Rest nach der Aufrechnung ist höchstens einen Cent größer als der aufgerechnete Betrag (bei ungerader Leistung genau einen Cent). -/
+theorem aufrechnung_scharf (l : Nat) :
+    hoechstensAufrechenbar l ≤ l - hoechstensAufrechenbar l ∧ l - hoechstensAufrechenbar l ≤ hoechstensAufrechenbar l + 1 := by
+  unfold hoechstensAufrechenbar; omega
+
+example : hoechstensAufrechenbar 3001 = 1500 ∧ 3001 - hoechstensAufrechenbar 3001 = 1501 ∧ ¬ (1501 ≤ 3001 - 1501) := by decide
+
+/-! ## § 24 Abs 2 Satz 3 und § 25 Abs 6: Frist von drei Jahren -/
+
+/-- **Bis zum Tag gleichen Datums immer `ja`:** Für jeden Leistungstag ist die Maßnahme (der Antrag) an jedem Tag bis einschließlich des Tages gleichen Datums drei Jahre
+    danach rechtzeitig. Gilt für alle Tage, auch wenn das Fristende auf einen freien Tag fällt (dann beginnt erst nach diesem Tag das Offene). -/
+theorem nichtLaenger_ja_bis_gleiches_datum (tag zeitpunkt : Datum) (h : zeitpunkt.toTag ≤ (Datum.plusJahre tag 3).toTag) :
+    nichtLaengerAlsDreiJahreZurueck tag zeitpunkt = .ja := by
+  unfold nichtLaengerAlsDreiJahreZurueck rechtzeitigMitOderOhneVerschiebung
+  exact rechtzeitig_ja_wenn_le_frueh _ _ (by rw [aus_frueh]; exact h)
+
+example : nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 5, 31⟩ = .ja := by decide +kernel
+
+end AustrianLawLean.AlVG.Rueckforderung
