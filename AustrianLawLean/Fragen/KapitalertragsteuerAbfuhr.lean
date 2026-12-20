@@ -23,7 +23,7 @@ theorem frage_termin_hangt_nicht_vom_tag :
   show some (Datum.plusMonate ⟨2027, 1, 15⟩ 2) = _
   decide
 
-/-- **Frage:** Bleiben der Bank nach dem Einbehalten immer mehr als sechs Wochen bis zum Zahlungstermin? **Antwort:** Ja, im Modell (Z 2 und lit d): mindestens 43 Tage (Einbehaltung am 31. Jänner 2027,
+/-- **Frage:** Bleiben der Bank nach dem Einbehalten auf Gewinne aus Wertpapierverkäufen (Z 2; ebenso lit d) immer mehr als sechs Wochen bis zum Zahlungstermin? **Antwort:** Ja, im Modell (nur Z 2 und lit d; bei lit a ist es eine Woche): mindestens 43 Tage (Einbehaltung am 31. Jänner 2027,
     Termin 15. März 2027), höchstens 76 Tage (Einbehaltung am 1. Dezember 2026, Termin 15. Februar 2027); sechs Wochen sind 42 Tage (`termin_litd_tage`, `termin_litd_tage_scharf`). Ob der Termin bei
     einem Samstag, Sonntag oder Feiertag später ist, sagt § 96 nicht; das Modell rechnet den Kalendertag. -/
 theorem frage_mehr_als_sechs_wochen (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
@@ -38,7 +38,7 @@ theorem frage_lit_d_gegen_101 :
     AustrianLawLean.EStG.Abzugsteuer.abfuhrMonat 2026 11 = (2026, 12) := by decide +kernel
 
 /-- **Frage:** Die Jahressteuer auf Zinsen aus Spareinlagen beträgt 787,50 Euro. Bleibt neben der Vorauszahlung am 15. Dezember immer noch etwas für den 30. September des Folgejahres? **Antwort:** Ja im Modell:
-    Vorauszahlung 708,75 Euro, Rest 78,75 Euro. Bei jeder positiven Jahressteuer bleibt mindestens ein Cent (`rest_positiv`); das gilt unter der Annahme, dass die Vorauszahlung auf ganze Cent abgerundet wird (der
+    Vorauszahlung 708,75 Euro, Rest 78,75 Euro. Bei jeder positiven Jahressteuer bleibt mindestens ein Cent (`rest_positiv`); das gilt unter zwei Lesarten: Der Rest wird als Jahressteuer minus Vorauszahlung gerechnet (`restzahlung`), und die Vorauszahlung auf ganze Cent abgerundet wird (der
     Text sagt dazu nichts: bei Aufrundung wäre der Rest bei einem Cent Jahressteuer null). -/
 theorem frage_rest_bleibt :
     vorauszahlung 78750 = 70875 ∧ restzahlung 78750 = 7875 ∧ (∀ s : Nat, 0 < s → 1 ≤ restzahlung s) :=
