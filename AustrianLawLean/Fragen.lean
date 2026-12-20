@@ -6,6 +6,7 @@ import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.AnlagenUndFahrzeuge
+import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1251,5 +1252,14 @@ theorem steuerfrage_nachweis1 :
     **Antwort:** Nein, die Verlässlichkeit ist gesondert vorausgesetzt. -/
 theorem steuerfrage_nachweis2 :
     AustrianLawLean.Kilometer.nachweis true true true true true false = false := by decide +kernel
+/-- **Frage:** Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?
+    **Antwort:** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. -/
+theorem steuerfrage_konsens1 :
+    AustrianLawLean.Einhebungsvergleich.konsens 2024 [2030] 2031 = none := by decide +kernel
+
+/-- **Frage:** Wo liegt das Ende im selben Jahresmodell ohne Unterbrechung?
+    **Antwort:** Beide Lesarten ergeben 2031. -/
+theorem steuerfrage_konsens2 :
+    AustrianLawLean.Einhebungsvergleich.konsens 2024 [] 2031 = some 2031 := by decide +kernel
 
 end AustrianLawLean.Fragen

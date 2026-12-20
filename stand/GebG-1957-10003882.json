@@ -34,6 +34,7 @@
       "nummer": "33",
       "dokumentnummer": "NOR40273691",
       "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/Faelle/Mietshaus.lean",
         "AustrianLawLean/Faelle/Wettanbieter.lean",
         "AustrianLawLean/GebG/Mietvertrag.lean",
@@ -101,6 +102,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/GebG/Wettgebuehr.lean"
       ],
       "notiz": "Abs 51 und 53: Inkrafttreten der Sätze und der elektronischen Abrechnung"

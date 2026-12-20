@@ -195,6 +195,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/BAO/Verjaehrung.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -743,6 +744,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §238",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
       ]
     }
   ]
