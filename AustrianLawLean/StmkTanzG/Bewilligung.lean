@@ -37,11 +37,12 @@ Wortlaut gebildet.
 
 ## Befunde
 
-* **Ausschluss ohne Vorsatzerfordernis (`ausschlussNachZ1`):** Anders als § 4 Abs 1 Z 1 des Wiener
-  Tanzschulgesetzes 1996 nennt § 5 Abs 1 Z 1 keinen Vorsatz. Nach dem Wortlaut schließt auch eine
-  fahrlässige Verurteilung zu zwölf Monaten Freiheitsstrafe aus (`zwoelf_monate_ausschluss`). Ob der
-  Gesetzgeber das so meint, ist eine Frage der Auslegung; der Befund stellt nur den Wortlaut fest.
-  `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘; Z 2 und Z 3 sind nicht modelliert.
+* **Wortlaut nennt keinen Vorsatz (`ausschlussNachZ1`):** Anders als § 4 Abs 1 Z 1 des Wiener
+  Tanzschulgesetzes 1996 nennt § 5 Abs 1 Z 1 weder Vorsatz noch Rechtskraft. Das Modell hat für beides kein
+  Feld und fragt nicht danach; `zwoelf_monate_ausschluss` ist nur ein Zahlenbeispiel (Strafe über drei
+  Monate, nicht getilgt) und sagt über Vorsatz oder Fahrlässigkeit nichts. Ob eine fahrlässige oder eine
+  nicht rechtskräftige Verurteilung gemeint ist, ist eine offene Auslegungsfrage, die das Modell nicht
+  entscheidet. `false` heißt nur ‚nicht nach Z 1 ausgeschlossen‘; Z 2 und Z 3 sind nicht modelliert.
 * **Grenzen beidseitig (`drei_monate_kein_ausschluss`, `drei_monate_ein_tag_ausschluss`,
   `_180_kein_ausschluss`, `_181_ausschluss`):** Genau drei Monate und genau 180 Tagessätze schließen
   nicht aus; schon drei Monate und ein Tag oder 181 Tagessätze schließen aus.
@@ -50,7 +51,9 @@ Wortlaut gebildet.
   vier Monaten nach Erhalt der vollständigen Anzeige mit Bescheid zu untersagen“ (Abs 2). Was eine
   spätere Untersagung bewirkt, sagt der Text nicht; das Modell hat dafür den Ausgang `offen`
   (`spaete_untersagung_offen`), anders als das Wiener Gesetz, das die Befugnis an das Ausbleiben der
-  Untersagung binnen eines Monats knüpft.
+  Untersagung binnen eines Monats knüpft. `berechtigtNachAbs1` kennt den Ausschluss nach § 5 nicht und
+  kann deshalb `ja` liefern, obwohl er feststeht; die praktische Antwort gibt `berechtigtW`
+  (`ausschluss_schlaegt_berechtigung`: steht der Ausschluss nach Z 1 fest, ist das Ergebnis `nein`).
 * **Kinder im Fortbetrieb bis 24 (`fortbetriebAlterErfuellt`, `kind_23_fortbetrieb`, `kind_24_kein_fortbetrieb`):**
   Das Modell zählt vollendete Jahre: Bei 23 vollendeten Jahren läuft das 24. Lebensjahr noch, bei 24
   vollendeten Jahren ist es vorbei. Anders als im Wiener Recht gilt die Regel auch für Enkel (§ 15 Abs 1 Z 3).
@@ -148,6 +151,12 @@ def berechtigtNachAbs1 (vollstaendig : Bool) : Untersagung → Wertung
   | .nachFrist => .offen
   | .unbekannt => .offen
 
+/-- Praktische Antwort auf „darf ich unterrichten?“: Ein Ausschluss nach § 5 Abs 1 Z 1 ‚darf nicht erteilt
+    werden‘ geht der Berechtigung nach § 7 Abs 1 vor (Feststehendes schlägt offen); sonst gilt
+    `berechtigtNachAbs1`. Ein offener Ausschluss lässt `ja` zu `offen` werden. -/
+def berechtigtW (ausschluss : Wertung) (vollstaendig : Bool) (u : Untersagung) : Wertung :=
+  Wertung.und (Wertung.nicht ausschluss) (berechtigtNachAbs1 vollstaendig u)
+
 /-- § 15 Abs 1 Z 3: Kinder und Enkel können bis zur Vollendung des 24. Lebensjahres fortführen
     (nur das Alter). -/
 def fortbetriebAlterErfuellt (alter : Nat) : Bool := decide (alter < 24)
@@ -173,9 +182,9 @@ theorem _180_kein_ausschluss : ausschlussNachZ1 (geldFall 180) = false := by dec
 
 theorem _181_ausschluss : ausschlussNachZ1 (geldFall 181) = true := by decide
 
-/-- Befund: Der Wortlaut verlangt keinen Vorsatz (anders als § 4 Abs 1 Z 1 des Wiener Tanzschulgesetzes
-    1996). Beispiel: zwölf Monate Freiheitsstrafe, nicht getilgt, schließt aus, ohne dass nach dem
-    Vorsatz gefragt wird. -/
+/-- Zahlenbeispiel: zwölf Monate Freiheitsstrafe, nicht getilgt, schließen nach Z 1 aus. Das Modell hat
+    kein Feld für Vorsatz oder Rechtskraft; der Satz sagt darüber nichts (der Wortlaut nennt beides nicht,
+    anders als § 4 Abs 1 Z 1 des Wiener Tanzschulgesetzes 1996). -/
 theorem zwoelf_monate_ausschluss : ausschlussNachZ1 { getilgt := false, strafe := .freiheit 12 0 } = true := by
   decide
 
@@ -200,6 +209,13 @@ theorem spaete_untersagung_offen :
 
 /-- Befund: Ohne vollständige Anzeige sagt § 7 Abs 1 nichts, auch wenn nicht untersagt wurde. -/
 theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false .keine = .offen := by decide
+
+/-- Befund: Steht der Ausschluss nach Z 1 fest, ist trotz vollständiger Anzeige ohne Untersagung die
+    praktische Antwort `nein`; bei offenem Ausschluss `offen`. -/
+theorem ausschluss_schlaegt_berechtigung :
+    berechtigtW (.ofBool (ausschlussNachZ1 (freiheitsFall 4 0))) true .keine = .nein ∧
+    berechtigtNachAbs1 true .keine = .ja ∧
+    berechtigtW .offen true .keine = .offen := by decide
 
 /-- Befund: Bei 23 vollendeten Jahren gilt der Fortbetrieb noch, bei 24 nicht mehr. -/
 theorem kind_23_fortbetrieb : fortbetriebAlterErfuellt 23 = true := by decide

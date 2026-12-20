@@ -38,10 +38,12 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 * **Berechtigung nach vollständiger Anzeige (`berechtigtNachAbs1`):** Eine vollständige Anzeige berechtigt
   (§ 7 Abs 1). Eine Untersagung nach § 7 Abs 2 setzt voraus, dass die Landesregierung nach Überprüfung
   die Nichterfüllung feststellt; bloße Zweifel genügen dafür nicht. Daneben kennt § 4 Abs 1 Satz 2 einen
-  eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). Das Gesetz
-  setzt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
-  Das Modell hat keine Zeitachse: Dass keine Frist gilt, ist der Wortlaut, und `untersagung_wirkt_spaet`
-  zeigt nur den Einzelfall.
+  eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). § 7 Abs 2
+  nennt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
+  Das Modell hat keine Zeitachse: § 7 Abs 2 nennt in dem gelesenen Text keine Frist (die übrigen Bestimmungen
+  sind nicht gelesen), und `untersagt_nicht_berechtigt_beispiel` zeigt nur den Einzelfall.
+  `berechtigtNachAbs1` kennt den Ausschluss nach § 4 Abs 1 Satz 1 nicht und kann `ja` liefern, obwohl er
+  feststeht; die praktische Antwort gibt `berechtigtW` (`ausschluss_schlaegt_berechtigung`).
 * **Ausschluss nach § 4 Abs 1 Satz 1 nur über die beschränkte Auskunft (`ausschlussNachSatz1`):**
   Gewinnsucht- oder Sittlichkeitsdelikte schließen aus, solange die Verurteilung in der beschränkten
   Auskunft steht. Ob die Tat „aus Gewinnsucht“ begangen wurde oder „die Sittlichkeit verletzt“, sind
@@ -109,13 +111,20 @@ def ausschlussNachSatz1 (t : Tat) (inBeschraenkterAuskunft : Bool) : Wertung :=
     (nur dieser Teil des Nachweises). -/
 def dreiJahreVerwendung (jahre : Nat) : Bool := decide (3 ≤ jahre)
 
+/-- Praktische Antwort auf „darf ich unterrichten?“: Ein Ausschluss nach § 4 Abs 1 Satz 1 („jedenfalls
+    ausgeschlossen“) geht der Berechtigung nach § 7 Abs 1 vor (Feststehendes schlägt offen); ein offener
+    Ausschluss lässt `ja` zu `offen` werden. -/
+def berechtigtW (ausschluss : Wertung) (vollstaendig untersagt : Bool) : Wertung :=
+  Wertung.und (Wertung.nicht ausschluss) (berechtigtNachAbs1 vollstaendig untersagt)
+
 /-! ## Beispiele und Sätze -/
 
 /-- Befund: Eine vollständige Anzeige ohne Untersagung berechtigt. -/
 theorem vollstaendig_ohne_untersagung : berechtigtNachAbs1 true false = .ja := by decide
 
-/-- Befund: Ist untersagt, ist nicht berechtigt (Einzelfall; das Modell hat keine Zeitachse). -/
-theorem untersagung_wirkt_spaet : berechtigtNachAbs1 true true = .nein := by decide
+/-- Beispiel: Mit Bescheid besteht keine Berechtigung (Einzelfall; das Modell hat keine Zeitachse und sagt
+    nichts darüber, wann oder ob die Untersagung zulässig ist). -/
+theorem untersagt_nicht_berechtigt_beispiel : berechtigtNachAbs1 true true = .nein := by decide
 
 /-- Befund: Ohne vollständige Anzeige und ohne Untersagung sagt § 7 Abs 1 nichts. -/
 theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false false = .offen := by decide
@@ -123,6 +132,13 @@ theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false false =
 /-- Befund (allgemein): Ist untersagt, besteht keine Berechtigung, ob die Anzeige vollständig war oder nicht. -/
 theorem untersagt_nie_berechtigt (v : Bool) : berechtigtNachAbs1 v true = .nein := by
   cases v <;> rfl
+
+/-- Befund: Steht der Ausschluss nach Satz 1 fest, ist trotz vollständiger Anzeige ohne Bescheid die
+    praktische Antwort `nein`, bei offenem Ausschluss `offen`. -/
+theorem ausschluss_schlaegt_berechtigung :
+    berechtigtW (ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .nein } true) true false = .nein ∧
+    berechtigtNachAbs1 true false = .ja ∧
+    berechtigtW .offen true false = .offen := by decide
 
 /-- Befund: Gewinnsuchtdelikt, solange es in der beschränkten Auskunft steht, schließt aus. -/
 theorem gewinnsucht_ausschluss :

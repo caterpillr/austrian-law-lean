@@ -72,7 +72,7 @@ theorem frage_noe_251_meter : umkreisAusreichend (some 251) = .ja := by
 
 open AustrianLawLean.NOeProstG in
 /-- **Frage:** In Niederösterreich nehme ich die Dienste einer Prostituierten ausschließlich für mich in Anspruch und treffe sie in meiner Wohnung in einem Mehrparteienhaus, in dem auch Wohnungen liegen, die nicht zur Prostitution genutzt werden. Greift dann das Verbot der Z 4 (Gebäude mit fremden Wohnungen)?
-    **Antwort:** Nein. Die Ausnahme für Hausbesuche in § 3 Abs 2 Z 4 NÖ ProstG betrifft die Wohnung der Person, die die Dienste ausschließlich für sich in Anspruch nimmt; deshalb greift das Verbot der Z 4 nicht. Ob die Ausübung dort insgesamt erlaubt ist, folgt daraus nicht: die Verbote der Z 1 bis 3, 5 und 6 gelten weiter (Beispiel: 100 m Luftlinie zu einer Schule, `ausnahme_nur_z4`). -/
+    **Antwort:** Nein. Die Ausnahme für Hausbesuche in § 3 Abs 2 Z 4 NÖ ProstG betrifft die Wohnung der Person, die die Dienste ausschließlich für sich in Anspruch nimmt; deshalb greift das Verbot der Z 4 nicht. Ob die Ausübung dort insgesamt erlaubt ist, folgt daraus nicht: die Verbote der Z 1 bis 3, 5 und 6 gelten weiter (`ausnahme_nur_z4` zeigt es für jeden Ort; Beispiel: 100 m Luftlinie zu einer Schule). -/
 theorem frage_noe_hausbesuch :
     (Ort.mk .nein (some 500) .nein true true .nein false).verbotZ4 = false := by
   decide
@@ -80,7 +80,7 @@ theorem frage_noe_hausbesuch :
 /-! ## Vergleich der Länder -/
 
 /-- **Frage:** Gilt in allen vier Ländern, dass eine 17-Jährige die Prostitution nicht ausüben darf?
-    **Antwort:** Ja. Die Altersgrenze 18 steht in den vier Gesetzen; in Kärnten als Eigenberechtigung, die das Modell als Volljährigkeit nach § 21 Abs 2 ABGB liest. -/
+    **Antwort:** Ja. Die Altersgrenze 18 steht in drei Gesetzen ausdrücklich; in Kärnten steht „eigenberechtigt“ (§ 3 Abs 1 lit a K-PRG), das das Modell als Volljährigkeit nach § 21 Abs 2 ABGB liest (Lesart). -/
 theorem frage_vier_laender_alter :
     WrProstG.ausuebungVerboten 17 false false = true ∧ StmkProstG.ausuebungVerboten 17 false = true ∧
     KtnProstG.eigenberechtigt 17 = false ∧ NOeProstG.verboten 17 false = true := by

@@ -52,8 +52,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   pflegschaftsbehördliche Bedenken und fehlende gesundheitspolizeiliche Voraussetzungen. Die Grenze
   liegt bei 18 vollendeten Lebensjahren (`ausuebungVerboten_grenze`); der Tag der Vollendung ist nicht
   modelliert.
-* **Eine Woche für die Änderungsanzeige der Ausübenden, zwei Wochen für Betreiber:** § 5 Abs 3 verlangt
-  eine Woche, § 7 Abs 2 lit e und f zwei Wochen. Das Modell rechnet jede Frist ab dem Tag des Ereignisses über
+* **Eine Woche für die Änderungsanzeige der Ausübenden und für Betreiber nach lit c und d, zwei Wochen für Betreiber nach lit e und f:**
+  § 5 Abs 3 und § 7 Abs 2 lit c und d verlangen eine Woche, § 7 Abs 2 lit e und f zwei Wochen. Das Modell rechnet jede Frist ab dem Tag des Ereignisses über
   `Grundlagen.Fristende` und gibt eine `Wertung`: Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, ist offen,
   ob es sich auf den nächsten Werktag verschiebt (`frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`).
 * **Der Wiederholungszuschlag ist nicht einheitlich:** Die Höchststrafe wird bei „Minderjährigkeit“ und
@@ -128,8 +128,8 @@ der Anzeige. Das rechnerische Ende ist der siebte Tag nach der Änderung. -/
 def aenderungAnzeigeRechtzeitig (aenderung anzeige : Datum) : Wertung :=
   Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage aenderung 7) anzeige
 
-/-- § 7 Abs 2 lit c und d WPG 2011: „binnen einer Woche“ (Zustelladresse, Ausscheiden einer betrieblichen
-Geschäftsführerin oder eines betrieblichen Geschäftsführers). -/
+/-- § 7 Abs 2 lit c und d WPG 2011: „binnen einer Woche“ (lit c: Zustelladresse; lit d: nach dem Ausscheiden einer betrieblichen
+Geschäftsführerin oder eines betrieblichen Geschäftsführers die Neubestellung). -/
 def betreiberAnzeigeWoche (ereignis anzeige : Datum) : Wertung :=
   Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ereignis 7) anzeige
 

@@ -1398,16 +1398,6 @@
         "AustrianLawLean/KtnStrG/Bauabstand.lean"
       ],
       "notiz": "RIS-Kürzel LStG Krnt 2017; zu §§ 7, 47 bis 49 am 17. 12. 2026 0 Treffer"
-    },
-    {
-      "gesichtet": [],
-      "norm": "VeranstaltungsG Wr 2020",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/WrVG/Anmeldung.lean",
-        "AustrianLawLean/WrVG/Spielapparate.lean",
-        "AustrianLawLean/WrVG/Verfahren.lean"
-      ]
     }
   ]
 }

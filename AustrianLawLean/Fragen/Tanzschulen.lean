@@ -36,10 +36,10 @@ theorem frage_stmk_untersagung_nach_fuenf_monaten : berechtigtNachAbs1 true .nac
 
 open OoeTanzG.Bewilligung in
 /-- **Frage:** Ich habe in Oberösterreich vollständig angezeigt. Ein Jahr später untersagt mir die
-    Landesregierung den Unterricht mit Bescheid, nachdem sie überprüft und die Nichterfüllung festgestellt
-    hat. Ist das zulässig? Angenommen ist, dass die Überprüfung die Nichterfüllung ergeben hat.
-    **Antwort:** Im Modell ja, soweit § 7 Abs 1 und 2 reichen: Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
-    Untersagung keine Frist; mit Bescheid besteht keine Berechtigung mehr, ohne Bescheid bleibt sie
+    Landesregierung den Unterricht mit Bescheid. Entfällt meine Berechtigung mit dem Bescheid?
+    **Antwort:** Im Modell ja; ob die Untersagung rechtmäßig ist, beantwortet es nicht (die Überprüfung und
+    ihr Ergebnis sind keine Eingabe). Der gelesene Text des § 7 Abs 2 Oö. Tanzschulgesetz 2010 nennt für die
+    Untersagung keine Frist; mit Bescheid besteht im Modell keine Berechtigung, ohne Bescheid bleibt sie
     bestehen (ein Ausschluss nach § 4 und die Untersagung nach § 4 Abs 1 Satz 2 sind hier nicht geprüft). Dass bloße
     Zweifel nicht genügen, ist eine Lesart des Textes („im Fall der Nichterfüllung“). -/
 theorem frage_ooe_untersagung_spaet :
@@ -60,12 +60,12 @@ theorem frage_wien_drei_monate :
 
 open StmkTanzG.Bewilligung in
 /-- **Frage:** In der Steiermark bin ich zu vier Monaten Freiheitsstrafe verurteilt, nicht getilgt. Darf
-    ich eine Tanzschule anzeigen?
+    ich Tanzunterricht erteilen?
     **Antwort:** Nach dem Wortlaut des § 5 Abs 1 Z 1 Steiermärkisches Tanzschulgesetz 2014 nein: Eine nicht
     getilgte Freiheitsstrafe über drei Monate schließt aus, ohne dass der Wortlaut nach dem Vorsatz fragt;
     ob auch eine fahrlässige Tat gemeint ist, ist eine offene Auslegungsfrage, die hier nicht entschieden ist.
     Das Modell hat dafür kein Feld, auch keines für die Rechtskraft; die Antwort gilt für den Wortlaut („gerichtlich
-    strafbaren Handlung“) und beantwortet, ob Tanzunterricht erteilt werden darf, nicht die Frage der Anzeige. -/
+    strafbaren Handlung“); sie betrifft nur den Ausschluss nach Z 1 (Z 2 und Z 3 sind nicht geprüft). -/
 theorem frage_stmk_vier_monate : ausschlussNachZ1 (freiheitsFall 4 0) = true := by decide
 
 open OoeTanzG.Bewilligung in
@@ -104,8 +104,9 @@ theorem frage_stmk_kind_23 : fortbetriebAlterErfuellt 23 = true := by decide
     der Steiermark gleich?
     **Antwort:** Ja für die Zahl: In beiden Ländern schließt nach Z 1 eine nicht getilgte Geldstrafe über
     180 Tagessätze aus, nicht aber 180 selbst (§ 4 Abs 1 Z 1 Wiener Tanzschulgesetz 1996; § 5 Abs 1 Z 1
-    Steiermärkisches Tanzschulgesetz 2014). Sonst sind die Voraussetzungen verschieden: Wien verlangt
-    zusätzlich Vorsatz und Rechtskraft (hier angenommen), die Steiermark nicht; in der Steiermark gilt bei
+    Steiermärkisches Tanzschulgesetz 2014). Sonst sind die Voraussetzungen verschieden: Wien nennt
+    zusätzlich Vorsatz und Rechtskraft (hier angenommen), die Steiermark nennt sie im Wortlaut nicht
+    (ob sie gemeint sind, ist offen und im Modell nicht entschieden); in der Steiermark gilt bei
     nicht in Tagessätzen bemessenen Geldstrafen die Ersatzfreiheitsstrafe (§ 5 Abs 1 Z 1 Satz 2, nicht
     modelliert). -/
 theorem frage_gleiche_180_grenze :

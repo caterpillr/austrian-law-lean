@@ -27,6 +27,9 @@ Wohnungen jener Personen, die die Dienste von Prostituierten ausschließlich fü
 Ersatzfreiheitsstrafe bis zu 3 Wochen, im Falle der Wiederholung mit einer Geldstrafe bis € 7.200,– und im Fall
 der Uneinbringlichkeit mit einer Ersatzfreiheitsstrafe bis zu 6 Wochen“.
 
+§ 6 Abs 2 NÖ ProstG: „Keine Verwaltungsübertretung liegt vor, wenn die jeweilige Tathandlung (Unterlassung) zugleich
+den Tatbestand einer in die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“
+
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -45,7 +48,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Das Modell erfasst nur die Entfernung, nicht die Liste (`umkreis_grenze`); ohne Angabe der Entfernung ist das Ergebnis `offen`.
 * **Die Anzeige ist „vorher“ zu erstatten (§ 4), ohne Frist in Tagen.** Eine Ausnahme wie in Wien (eine Woche)
   oder in Kärnten (ein Tag) gibt es nicht; das Modell rechnet deshalb keine Anzeigefrist.
-* **Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf** (`ausnahme_nur_z4`); die Verbote der Z 1, 2, 3, 5 und 6 bleiben.
+* **Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf** (`ausnahme_nur_z4`, für jeden Ort, nicht nur im
+  Beispiel): Das Ergebnis hängt von `hausbesuch` nur über das Verbot der Z 4 ab; die Verbote der Z 1, 2, 3, 5 und 6 bleiben
+  im Modell unberührt.
 * **Der Wiederholungszuschlag verdoppelt die Höchststrafe genau (3.600 auf 7.200 Euro)**, wie bei der
   Wiener Meldepflicht des § 17 Abs 4 (`strafe_verdoppelt`).
 
@@ -57,8 +62,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   § 5 Abs 1) ist eine Tatsache. Wer als Jugendlicher gilt, ist nicht gelöst.
 * § 5 (Verordnungen der Gemeinde, Zuständigkeit), § 7 (Mitwirkung der Sicherheitsorgane), § 8 (Datenverwendung)
   und § 9 (Überwachung, Zutritt, Auskunft, Beweismittel) außer den Strafen.
-* § 6 Abs 2 (weitere Bestimmungen der Strafbarkeit, nicht gelesen) und § 6 Abs 1 Z 1 bis 7 im Einzelnen: Die Höchststrafe ist für alle Tatbestände gleich; der Tatbestand selbst wird
-  nicht geprüft.
+* § 6 Abs 2 („Keine Verwaltungsübertretung liegt vor, wenn die jeweilige Tathandlung (Unterlassung) zugleich den Tatbestand einer in
+  die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“, `LNO40055598`): Der Strafrahmen des Abs 1 gilt also nur, wenn keine
+  gerichtlich strafbare Handlung vorliegt; das Modell prüft das nicht (`hoechststrafe` gilt unter dieser Annahme). § 6 Abs 1 Z 1 bis 7 im Einzelnen:
+  Die Höchststrafe ist für alle Tatbestände gleich; der Tatbestand selbst wird nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,8 +142,15 @@ example : (Ort.mk .nein (some 500) .nein false false .nein false).keinVerbotMode
 example : (Ort.mk .nein (some 500) .nein true true .nein false).keinVerbotModelliert = .ja := by decide
 example : (Ort.mk .nein (some 500) .nein true false .nein false).keinVerbotModelliert = .nein := by decide
 
-/-- Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf: in 100 m Abstand zu einer Schule (Z 2) bleibt der Ort verboten. -/
-theorem ausnahme_nur_z4 :
+/-- Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf: Für jeden Ort ist das Ergebnis mit
+`hausbesuch := true` dasselbe wie bei einem Ort ohne fremde Wohnungen im Gebäude (Z 4 greift nicht), alle übrigen Merkmale gleich. -/
+theorem ausnahme_nur_z4 (o : Ort) :
+    { o with hausbesuch := true }.keinVerbotModelliert =
+      { o with fremdeWohnungenImGebaeude := false, hausbesuch := false }.keinVerbotModelliert := by
+  simp [Ort.keinVerbotModelliert, Ort.verbotZ2, Ort.verbotZ4]
+
+/-- Beispiel: in 100 m Abstand zu einer Schule (Z 2) bleibt der Ort trotz Hausbesuch verboten. -/
+example :
     (Ort.mk .nein (some 100) .nein true true .nein false).verbotZ4 = false ∧
     (Ort.mk .nein (some 100) .nein true true .nein false).keinVerbotModelliert = .nein := by decide
 

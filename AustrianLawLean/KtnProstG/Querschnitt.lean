@@ -57,10 +57,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Die Genehmigung gilt nach sechs Monaten als erteilt (§ 5 Abs 4 Satz 1)**; die Frist ist länger als die drei Monate der Steiermark und
   gilt für die Bordellbewilligung selbst. Satz 2 erklärt §§ 9 und 10 K-DLG für sinngemäß anwendbar; der Text dieser Vorschriften ist im
   Modell nicht gelesen, ihre Voraussetzungen kommen als Wertung `kdlgVoraussetzungen` (offen) in die Rechnung. Eine Fiktion ohne
-  diese Wertung gibt es nicht: ohne sie ist das Ergebnis höchstens `offen` (`fiktion_grenze`, `fiktion_kdlg_offen`).
-* **Die Strafen für den Betrieb ohne Bewilligung (§ 16 Abs 1 lit a) sind die höchsten des Gesetzes:** bis
-  5.400 Euro, bei Wiederholung bis 7.200 Euro, mit Untergrenzen; alle anderen Verstöße nach lit b sind nur
-  nach oben begrenzt (`mindeststrafe_nur_ohne_bewilligung`).
+  diese Wertung gibt es nicht: ohne sie ist das Ergebnis höchstens `offen` (`fiktion_grenze`, `fiktion_kdlg_nie_ja`).
+* **Strafen (§ 16 Abs 1 lit a):** Der Betrieb ohne Bewilligung kostet bis 5.400 Euro, bei Wiederholung bis 7.200 Euro,
+  mit Untergrenzen. Im Modell steht für lit b nur der Platzhalter `sonstigerVerstoss` mit den Beträgen „bis zu 1800 Euro“
+  und „bis zu 3600 Euro“ ohne Untergrenze; verglichen sind nur diese beiden Tatbestände (`ohne_bewilligung_hoeher_als_sonstige`,
+  `mindeststrafe_nur_ohne_bewilligung`). Ob lit a die höchsten Strafen des ganzen Gesetzes enthält, sagt das Modell nicht
+  (andere Absätze sind nicht geprüft).
 * **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1)**: eine zurückgerechnete
   Frist; wo das rechnerische Ende auf einen freien Tag fällt, ist offen, ob es auf den vorangehenden Werktag rückt (`Grundlagen.Fristende`,
   `meldung_ein_tag_grenze`). Die Frist ist anders gebaut als die Wiener Wochenfrist.
@@ -179,7 +181,15 @@ theorem fiktion_grenze :
     fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .ja = .ja ∧
     fiktionErteilt ⟨2027, 3, 8⟩ (some ⟨2027, 9, 8⟩) ⟨2027, 9, 30⟩ .ja = .nein := by decide +kernel
 
-/-- Ohne Klärung von §§ 9 und 10 K-DLG kann die Fiktion höchstens `offen` sein; sind sie ausgeschlossen, tritt sie nicht ein. -/
+/-- Für jeden Antrag, jeden Bescheidtag und jeden Tag: Bleiben die Voraussetzungen der §§ 9 und 10 K-DLG offen, ist die Fiktion nie `ja`;
+sind sie ausgeschlossen, tritt sie nie ein. -/
+theorem fiktion_kdlg_nie_ja (a : Datum) (b : Option Datum) (h : Datum) :
+    fiktionErteilt a b h .offen ≠ .ja ∧ fiktionErteilt a b h .nein = .nein := by
+  unfold fiktionErteilt
+  generalize Wertung.nicht (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate a 6) (b.getD h)) = x
+  cases x <;> simp [Wertung.und]
+
+/-- Zwei Einzelfälle zur Fiktion ohne geklärte Voraussetzungen der §§ 9 und 10 K-DLG (Allsatz: `fiktion_kdlg_nie_ja`). -/
 theorem fiktion_kdlg_offen :
     fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .offen = .offen ∧
     fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9, 9⟩ .nein = .nein := by decide +kernel
@@ -243,6 +253,12 @@ example : Tat.bordellOhneBewilligung.mindeststrafe true = some 3600 ∧
 theorem mindeststrafe_nur_ohne_bewilligung :
     Tat.sonstigerVerstoss.mindeststrafe false = none ∧ Tat.sonstigerVerstoss.mindeststrafe true = none := by
   decide
+
+/-- Befund (nur die beiden modellierten Tatbestände): Der Betrieb ohne Bewilligung hat höhere Höchststrafen als der Platzhalter
+`sonstigerVerstoss` (lit b), mit und ohne Wiederholung. -/
+theorem ohne_bewilligung_hoeher_als_sonstige (w : Bool) :
+    Tat.sonstigerVerstoss.hoechststrafe w < Tat.bordellOhneBewilligung.hoechststrafe w := by
+  cases w <;> decide
 
 /-- Die Wiederholung hebt die Höchststrafe beider Tatbestände an. -/
 theorem wiederholung_hoeher :
