@@ -1,0 +1,35 @@
+{
+  "gesetzesnummer": "20013076",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht",
+    "32/08 Sonstiges Steuerrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Krypto-MPfG-VO",
+      "gesetzesnummer": "20013076",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40274859",
+      "hash": "sha256:7e6055d6266536a1b36cbb03ad69b37578b4970402f339d11826557b616ac66f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ]
+    },
+    {
+      "kurz": "Krypto-MPfG-VO",
+      "gesetzesnummer": "20013076",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40274860",
+      "hash": "sha256:34b79216239d14b00ee1a6e2ae5c53025810198ea21d6031cc291ba843a9b116",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ]
+    }
+  ]
+}

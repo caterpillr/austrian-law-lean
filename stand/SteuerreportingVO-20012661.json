@@ -14,6 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean"
       ],
       "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
@@ -28,6 +29,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean"
       ],
       "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
@@ -59,6 +61,19 @@
         "AustrianLawLean/EStG/Verlustausgleich.lean"
       ],
       "notiz": "nur geprüft, ob eine Regel zum 31. 12. für den Verlustausgleich der Bank besteht (keine; Issue #85), nicht zitiert"
+    },
+    {
+      "kurz": "SteuerreportingVO",
+      "gesetzesnummer": "20012661",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40264561",
+      "hash": "sha256:ada5b8bb767d97713f01b1321c8dab9b74467094be86efeee1efdc4984d965e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean"
+      ]
     }
   ]
 }

@@ -44,6 +44,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",

@@ -8,6 +8,7 @@ import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.SelbstberechneteAbgaben
+import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1271,5 +1272,14 @@ theorem steuerfrage_zahlung1 :
     **Antwort:** Es weist die Eingabe zurück. -/
 theorem steuerfrage_zahlung2 :
     AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 13 0 1 = .ungueltig := by decide +kernel
+/-- **Frage:** Was wird im Zweifel bei drei verkauften Einheiten zuerst verbraucht?
+    **Antwort:** Zwei pauschale Einheiten vor einer aus dem Durchschnittspool. -/
+theorem steuerfrage_imZweifel1 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 3 = some ⟨2,0,45000,⟨2,90000⟩⟩ := by decide +kernel
+
+/-- **Frage:** Wird eine Veräußerung ohne Menge ausgewertet?
+    **Antwort:** Nein, die Eingabe bleibt ohne Ergebnis. -/
+theorem steuerfrage_imZweifel2 :
+    AustrianLawLean.KryptoKosten.imZweifel ⟨3,135000⟩ 2 0 = none := by decide +kernel
 
 end AustrianLawLean.Fragen

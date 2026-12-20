@@ -137,6 +137,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/EStG/Verlustausgleich.lean",
@@ -169,6 +170,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
         "AustrianLawLean/EStG/Kapitalertraege.lean",
         "AustrianLawLean/EStG/KryptoAbzug.lean",
         "AustrianLawLean/Faelle/Kryptowaehrungen.lean"

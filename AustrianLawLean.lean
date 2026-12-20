@@ -811,6 +811,7 @@ import AustrianLawLean.EStG.ImmoEStParteienvertreter
 import AustrianLawLean.EStG.Jahresausgleich
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
+import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.EStG.Kinderzuschlag
 import AustrianLawLean.EStG.KinderzuschlagAllaussagen
 import AustrianLawLean.EStG.Krypto
