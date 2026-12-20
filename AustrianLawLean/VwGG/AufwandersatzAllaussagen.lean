@@ -27,19 +27,19 @@ Dieses Modul enthält keinen Rechtsprechungssatz.
 Alle Befunde gelten für die Funktionen des Basismoduls unter deren Annahmen (Beträge in ganzen Cent als Eingabe, Tatsachen als Eingaben).
 
 * **Die Seiten sind getrennt (`revisionswerber_und_traeger_nie_beide`, `revisionswerber_und_mitbeteiligter_nie_beide`):** Für jeden Ausgang, jede Kombination der Gleichstellungen nach §§ 50, 51 und für beide Werte der Art-133-Eingabe hat im
-  Modell nie zugleich der Revisionswerber und der Rechtsträger oder der Revisionswerber und ein Mitbeteiligter einen Anspruch; Rechtsträger und Mitbeteiligter haben ihn dagegen immer zusammen oder gar nicht, soweit nicht Abs 4 den Rechtsträger ausschließt
+  Modell der §§ 47 bis 51 nie zugleich der Revisionswerber und der Rechtsträger oder der Revisionswerber und ein Mitbeteiligter einen Anspruch; Rechtsträger und Mitbeteiligter haben ihn dagegen immer zusammen oder gar nicht, soweit nicht Abs 4 den Rechtsträger ausschließt
   (`traeger_gdw_mitbeteiligter_ohne_art133`, `traeger_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`). Das folgt aus dem Wortlaut (Aufhebung oder Sachentscheidung einerseits, Abweisung andererseits) und ist hier für alle Eingaben bewiesen.
-* **Genau wann der Anspruch besteht (`revisionswerber_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`, `traeger_anspruch_gdw`):** Äquivalenzen für alle Ausgänge einschließlich der Gleichstellungen nach §§ 50 und 51.
-* **Abs 4 trifft nur zwei Seiten (`ausgeschlossen_gdw`):** `ausgeschlossen` kommt genau dann vor, wenn die Art-133-Eingabe gesetzt ist und die Partei nicht Mitbeteiligter ist.
+* **Genau wann der Anspruch besteht (`revisionswerber_anspruch_gdw`, `mitbeteiligter_anspruch_gdw`, `traeger_anspruch_gdw`):** Äquivalenzen für alle Ausgänge einschließlich der Gleichstellungen nach §§ 50 und 51, im Modell der §§ 47 bis 51 (die §§ 52 bis 59 sind nicht modelliert und könnten weitere Ansprüche begründen).
+* **Abs 4 trifft nur zwei Seiten (`anspruch_ausgeschlossen_gdw`):** `ausgeschlossen` kommt genau dann vor, wenn die Art-133-Eingabe gesetzt ist und die Partei nicht Mitbeteiligter ist.
 * **Die Gleichstellungen sind stabil (`massgeblicherAusgang_idempotent`):** Wendet man sie zweimal an, ändert sich nichts mehr.
 * **Teilen (`gleicheTeile_zerlegung`, `gleicheTeile_rest_scharf`):** `n · Anteil + Rest = Betrag` und `Rest < n`; der Rest kann jeden Wert bis `n − 1` erreichen. Wer den Rest bekommt, sagt der Text nicht (Wortlautfrage des Basismoduls, bleibt offen).
-* **Innenverhältnis (`innenanteil_le_zahlung`, `innenanteile_summe_le`, `innenanteil_mono`, `innenanteile_zwei_verlust_hoechstens_ein_cent`):** Kein Anteil übersteigt die Zahlung, die Anteile aller Mitbeteiligten zusammen auch nicht (die Abrundung verteilt nie mehr als gezahlt wurde), und bei zwei Mitbeteiligten gehen höchstens
+* **Innenverhältnis (`innenanteil_le_zahlung`, `innenanteile_summe_le`, `innenanteil_mono`, `innenanteile_zwei_verlust_hoechstens_ein_cent`):** Kein Anteil übersteigt die Zahlung (sofern der eigene Betrag die Summe nicht übersteigt), die Anteile aller Mitbeteiligten zusammen auch nicht (die Abrundung verteilt nie mehr als gezahlt wurde), und bei zwei Mitbeteiligten gehen höchstens
   ein Cent verloren (scharf, `innenanteile_zwei_verlust_beispiele`). Das ist eine Eigenschaft der Abrundung des Modells (Lesart: der Text sagt nicht, wie ein nicht teilbarer Betrag verteilt wird), nicht des Gesetzes.
 * **Größte Entfernung (`weitesteEntfernung_max`, `weitesteEntfernung_isSome_gdw`):** Das Ergebnis kommt in der Liste vor und ist von keinem Eintrag übertroffen; es gibt genau dann keines, wenn es keine Mitbeteiligten gibt.
 * **Fahrkosten (`fahrkostenErsatz_le_tarif`, `fahrkostenErsatz_mono_tarif`, `fahrkostenErsatz_anti_ermaessigung`, `fahrkostenErsatz_null_gdw`):** Nie mehr als der Tarif, steigend im Tarif, fallend in der Ermäßigung, null genau ab Ermäßigung gleich Tarif.
 * **Pauschale der Behörde (`pauschaleBehoerdeZulaessig_gdw_halbe`, `pauschaleBehoerdeZulaessig_anti`):** Zulässig genau bis zur abgerundeten Hälfte; bei ungeradem Betrag liegt die Grenze eine halbe Einheit unter der Hälfte (zum Beispiel 999 Cent: höchstens 499).
 * **Keine Scheinparameter (`ersatzfaehig_reisekosten_immer`, `ersatzfaehig_paragraph21_ohne_bedingung`, `ersatzfaehig_gebuehren_nur_nicht_paragraph21`, `massgebendeVerhaeltnisse_paragraph21_unabhaengig_vom_berufsvertreter`, `massgebendeVerhaeltnisse_ohne_paragraph21_unabhaengig_von_23`):**
-  Was der Text als „ohne diese Bedingung“ verlangt (Reisekosten für alle, Partei nach § 21 ohne Berufsvertreter), hängt im Modell wirklich nicht von der jeweiligen Eingabe ab.
+  Was § 48 ohne die Bedingung der Vertretung durch einen Berufsvertreter gewährt (Reisekosten auf der Ebene des § 48, Partei nach § 21 ohne Berufsvertreter), hängt im Modell wirklich nicht von der jeweiligen Eingabe ab.
 * **`aufenthaltskostenErsatz`:** `none` genau bei offener Notwendigkeit (`aufenthaltskostenErsatz_offen_gdw`); feststehend schlägt offen, weil der Wert nur an dieser einen Wertung hängt.
 
 **Annahmen:** Wie im Basismodul; die Pauschalbeträge sind Eingaben der Verordnung, nie Konstanten. Sätze, die nur eine Definition entfalten, sind im Docstring als „ausgewiesen“ gekennzeichnet und stehen nicht in der Modultabelle.
@@ -86,7 +86,7 @@ theorem mitbeteiligter_anspruch_gdw (a : Ausgang) (nachVorlage aoRevision vorver
       (a = .abweisung ∨ ((a = .zurueckweisung ∨ a = .zurueckziehung) ∧ (nachVorlage = true ∨ (aoRevision = true ∧ vorverfahren = true)))) := by
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
-/-- **Satz (Rechtsträger und Mitbeteiligter zusammen):** Greift Abs 4 nicht ein, hat der Rechtsträger genau dann einen Anspruch, wenn ihn der Mitbeteiligte hat (für jeden Ausgang). -/
+/-- **Satz (Rechtsträger und Mitbeteiligter zusammen; ausgewiesen: folgt aus den beiden Äquivalenzen darüber, wird hier eigens bewiesen):** Greift Abs 4 nicht ein, hat der Rechtsträger genau dann einen Anspruch, wenn ihn der Mitbeteiligte hat (für jeden Ausgang). -/
 theorem traeger_gdw_mitbeteiligter_ohne_art133 (a : Ausgang) (nachVorlage aoRevision vorverfahren : Bool) :
     anspruchNach47bis51 .parteiNachParagraph21 a nachVorlage aoRevision vorverfahren false = .besteht ↔
       anspruchNach47bis51 .mitbeteiligter a nachVorlage aoRevision vorverfahren false = .besteht := by
@@ -105,7 +105,7 @@ theorem revisionswerber_und_mitbeteiligter_nie_beide (a : Ausgang) (nachVorlage 
   cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
 /-- **Satz (Abs 4):** `ausgeschlossen` kommt genau dann vor, wenn die Art-133-Eingabe gesetzt ist und die Partei nicht Mitbeteiligter ist (für jeden Ausgang). -/
-theorem ausgeschlossen_gdw (p : Partei) (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
+theorem anspruch_ausgeschlossen_gdw (p : Partei) (a : Ausgang) (nachVorlage aoRevision vorverfahren art133 : Bool) :
     anspruchNach47bis51 p a nachVorlage aoRevision vorverfahren art133 = .ausgeschlossen ↔ (art133 = true ∧ p ≠ .mitbeteiligter) := by
   cases p <;> cases a <;> cases nachVorlage <;> cases aoRevision <;> cases vorverfahren <;> cases art133 <;> decide
 
@@ -119,11 +119,11 @@ example :
 
 /-! ## Kostenarten (§ 48) und Verhältnisse (§ 49 Abs 5) -/
 
-/-- **Satz (§ 48 Abs 1 Z 3, Abs 2 Z 2, Abs 3 Z 3):** Reisekosten sind für jede Partei und unabhängig von der Vertretung ersatzfähig. -/
+/-- **Satz (§ 48 Abs 1 Z 3, Abs 2 Z 2, Abs 3 Z 3):** Auf der Ebene des § 48 sind Reisekosten für jede Partei und unabhängig von der Vertretung ersatzfähig; § 49 Abs 5 Satz 2 (Reisekosten der Partei neben denen des Berufsvertreters nur bei Ladung, `parteiReisekostenNebenAnwalt`) schränkt das ein und ist hier nicht berücksichtigt. -/
 theorem ersatzfaehig_reisekosten_immer (p : Partei) (b : Bool) : ersatzfaehig p .reisekosten b = true := by
   cases p <;> cases b <;> decide
 
-/-- **Satz (§ 48 Abs 2 Z 1 und Z 3):** Die Partei nach § 21 Abs 1 Z 2 hat Schriftsatz- und Verhandlungsaufwand ohne die Bedingung der Vertretung durch einen Berufsvertreter. -/
+/-- **Satz (§ 48 Abs 2 Z 1 und Z 3, ausgewiesen: folgt durch Entfalten):** Die Partei nach § 21 Abs 1 Z 2 hat Schriftsatz- und Verhandlungsaufwand ohne die Bedingung der Vertretung durch einen Berufsvertreter. -/
 theorem ersatzfaehig_paragraph21_ohne_bedingung (k : Kostenart) (b : Bool) (hk : k ≠ .gebuehrenUndBarauslagen) :
     ersatzfaehig .parteiNachParagraph21 k b = true := by
   cases k <;> cases b <;> simp_all [ersatzfaehig]
@@ -134,16 +134,16 @@ theorem ersatzfaehig_gebuehren_nur_nicht_paragraph21 (p : Partei) (b : Bool) :
   cases p <;> cases b <;> decide
 
 /-- **Satz (§ 48 Abs 1 Z 2 und Z 4, Abs 3 Z 2 und Z 4):** Schriftsatz- und Verhandlungsaufwand von Revisionswerber und Mitbeteiligtem sind genau bei Vertretung durch einen Berufsvertreter ersatzfähig. -/
-theorem ersatzfaehig_aufwand_gdw_berufsvertreter (p : Partei) (k : Kostenart) (b : Bool) (hp : p ≠ .parteiNachParagraph21)
+theorem ersatzfaehig_aufwand_gleich_berufsvertreter (p : Partei) (k : Kostenart) (b : Bool) (hp : p ≠ .parteiNachParagraph21)
     (hk : k = .schriftsatzaufwand ∨ k = .verhandlungsaufwand) : ersatzfaehig p k b = b := by
   cases p <;> cases b <;> rcases hk with rfl | rfl <;> simp_all [ersatzfaehig]
 
-/-- **Satz (§ 49 Abs 5 Satz 3):** Für die Partei nach § 21 Abs 1 Z 2 hängen die maßgebenden Verhältnisse nicht davon ab, ob ein Berufsvertreter teilgenommen hat. -/
+/-- **Satz (§ 49 Abs 5 Satz 3, ausgewiesen: folgt durch Entfalten):** Für die Partei nach § 21 Abs 1 Z 2 hängen die maßgebenden Verhältnisse nicht davon ab, ob ein Berufsvertreter teilgenommen hat. -/
 theorem massgebendeVerhaeltnisse_paragraph21_unabhaengig_vom_berufsvertreter (v : Bool) (b b' : Bool) :
     massgebendeVerhaeltnisse .parteiNachParagraph21 b v = massgebendeVerhaeltnisse .parteiNachParagraph21 b' v := by
   simp [massgebendeVerhaeltnisse]
 
-/-- **Satz (§ 49 Abs 5 Satz 1):** Für Revisionswerber und Mitbeteiligten hängen die maßgebenden Verhältnisse nicht von der Vertretung nach § 23 Abs 3 ab (diese betrifft nur die Fälle des § 48 Abs 2). -/
+/-- **Satz (§ 49 Abs 5 Satz 1, ausgewiesen: folgt durch Entfalten):** Für Revisionswerber und Mitbeteiligten hängen die maßgebenden Verhältnisse nicht von der Vertretung nach § 23 Abs 3 ab (diese betrifft nur die Fälle des § 48 Abs 2). -/
 theorem massgebendeVerhaeltnisse_ohne_paragraph21_unabhaengig_von_23 (p : Partei) (hp : p ≠ .parteiNachParagraph21) (b v v' : Bool) :
     massgebendeVerhaeltnisse p b v = massgebendeVerhaeltnisse p b v' := by
   cases p <;> simp_all [massgebendeVerhaeltnisse]
@@ -156,7 +156,7 @@ example :
 
 /-! ## Pauschalen und Fahrtkosten (§ 49 Abs 2 bis 4) -/
 
-/-- **Satz (§ 49 Abs 2 Satz 2, Lesart „Hälfte ohne Rundung“ wie im Basismodul):** Die Pauschale der Behörde ist genau dann zulässig, wenn sie höchstens die abgerundete Hälfte der Pauschale des Revisionswerbers beträgt. -/
+/-- **Satz (§ 49 Abs 2 Satz 2, ausgewiesen: Umformung der Definition; Lesart ‚Hälfte ohne Rundung‘ wie im Basismodul):** Die Pauschale der Behörde ist genau dann zulässig, wenn sie höchstens die abgerundete Hälfte der Pauschale des Revisionswerbers beträgt. -/
 theorem pauschaleBehoerdeZulaessig_gdw_halbe (b r : Nat) : pauschaleBehoerdeZulaessig b r = true ↔ b ≤ r / 2 := by
   unfold pauschaleBehoerdeZulaessig
   simp only [decide_eq_true_eq]
@@ -184,8 +184,12 @@ theorem fahrkostenErsatz_mono_tarif (t t' e : Nat) (h : t ≤ t') : fahrkostenEr
 theorem fahrkostenErsatz_anti_ermaessigung (t e e' : Nat) (h : e ≤ e') : fahrkostenErsatz t e' ≤ fahrkostenErsatz t e := by
   unfold fahrkostenErsatz; omega
 
-/-- **Satz (Grenze beidseitig):** Der Ersatz ist genau dann null, wenn die Ermäßigung den Tarif erreicht; ein Cent weniger Ermäßigung lässt einen Cent Ersatz übrig. -/
+/-- **Satz (Grenze beidseitig):** Der Ersatz ist genau dann null, wenn die Ermäßigung den Tarif erreicht; der Fall „ein Cent weniger“ steht in `fahrkostenErsatz_ein_cent`. -/
 theorem fahrkostenErsatz_null_gdw (t e : Nat) : fahrkostenErsatz t e = 0 ↔ t ≤ e := by
+  unfold fahrkostenErsatz; omega
+
+/-- **Satz (Grenze, ein Cent unter dem Tarif):** Liegt die Ermäßigung einen Cent unter dem Tarif, bleibt genau ein Cent Ersatz. -/
+theorem fahrkostenErsatz_ein_cent (t e : Nat) (h : e + 1 = t) : fahrkostenErsatz t e = 1 := by
   unfold fahrkostenErsatz; omega
 
 /-- **Beispiel:** Beide Seiten der Grenze bei 1000 Cent Tarif. -/
@@ -195,13 +199,13 @@ example : fahrkostenErsatz 1000 1000 = 0 ∧ fahrkostenErsatz 1000 999 = 1 := by
 theorem aufenthaltskostenErsatz_offen_gdw (w : Wertung) (pauschale : Nat) : aufenthaltskostenErsatz w pauschale = none ↔ w = .offen := by
   cases w <;> simp [aufenthaltskostenErsatz]
 
-/-- **Satz (feststehend schlägt offen, Monotonie):** Wird die Notwendigkeit entschieden, ist der Ersatz höchstens die Pauschale. -/
+/-- **Satz (Schranke):** Ist ein Ergebnis da (Notwendigkeit entschieden), ist der Ersatz höchstens die Pauschale. -/
 theorem aufenthaltskostenErsatz_le_pauschale (w : Wertung) (pauschale x : Nat) (h : aufenthaltskostenErsatz w pauschale = some x) : x ≤ pauschale := by
   cases w <;> simp [aufenthaltskostenErsatz] at h <;> omega
 
 /-! ## Mehrere Mitbeteiligte (§ 49 Abs 6) -/
 
-/-- **Satz (§ 49 Abs 6 Satz 2):** Der Anteil und der Rest ergeben zusammen den Betrag, und der Rest ist kleiner als die Zahl der Mitbeteiligten. -/
+/-- **Satz (§ 49 Abs 6 Satz 2, ausgewiesen: Divisionsidentität):** Der Anteil und der Rest ergeben zusammen den Betrag, und der Rest ist kleiner als die Zahl der Mitbeteiligten. -/
 theorem gleicheTeile_zerlegung (betrag n q r : Nat) (h : gleicheTeile betrag n = some (q, r)) : n * q + r = betrag ∧ r < n := by
   by_cases hn : n = 0
   · simp [gleicheTeile, hn] at h
@@ -222,7 +226,7 @@ theorem gleicheTeile_rest_scharf (n r : Nat) (h : r < n) : gleicheTeile r n = so
 /-- **Beispiel:** Bei drei Mitbeteiligten und 1000 Cent bleibt ein Cent, bei 1001 zwei, bei 1002 keiner. -/
 example : gleicheTeile 1000 3 = some (333, 1) ∧ gleicheTeile 1001 3 = some (333, 2) ∧ gleicheTeile 1002 3 = some (334, 0) := by decide
 
-/-- Das Abrunden verschenkt nie mehr als gezahlt wird: Der Anteil ist die abgerundete Division (für Summe 0 ist er 0, `none` dort ist die Antwort des Modells). -/
+/-- Hilfssatz (ausgewiesen: folgt durch Entfalten): Mit `getD 0` ist der Anteil die abgerundete Division (für Summe 0 ist er 0; `none` ist dort die Antwort des Modells). -/
 theorem innenanteil_getD (z e s : Nat) : (innenanteil z e s).getD 0 = z * e / s := by
   unfold innenanteil
   by_cases hs : s = 0 <;> simp [hs]
@@ -262,7 +266,7 @@ private theorem summe_div_mul_le (s : Nat) (l : List Nat) : (l.map (· / s)).sum
     omega
 
 /-- Hilfssatz: Die Summe der mit `z` multiplizierten Teile ist `z` mal die Summe. -/
-private theorem summe_mal (z : Nat) (l : List Nat) : (l.map (fun e => z * e)).sum = z * l.sum := by
+private theorem summe_mal_vwgg (z : Nat) (l : List Nat) : (l.map (fun e => z * e)).sum = z * l.sum := by
   induction l with
   | nil => simp
   | cons a t ih => simp only [List.map_cons, List.sum_cons, Nat.mul_add, ih]
@@ -282,7 +286,7 @@ theorem innenanteile_summe_le (z : Nat) (es : List Nat) :
   by_cases hs : es.sum = 0
   · rw [hs, summe_div_null]; exact Nat.zero_le z
   · have h1 := summe_div_mul_le es.sum (es.map (fun e => z * e))
-    rw [summe_mal] at h1
+    rw [summe_mal_vwgg] at h1
     exact Nat.le_of_mul_le_mul_right h1 (Nat.pos_of_ne_zero hs)
 
 /-- **Satz (zwei Mitbeteiligte, scharf):** Bei zwei Mitbeteiligten mit Beträgen `a` und `b` (Summe `s > 0`) gehen durch die Abrundung höchstens ein Cent verloren. -/
@@ -298,9 +302,9 @@ theorem innenanteile_zwei_verlust_hoechstens_ein_cent (z a b : Nat) (hs : 0 < a 
   rw [Nat.mul_add, Nat.mul_add] at h6
   omega
 
-/-- **Beispiel (beide Enden):** Zwei gleiche Beträge, Zahlung 1 Cent: beide bekommen 0, ein Cent geht verloren; Zahlung 2 Cent: nichts geht verloren. -/
+/-- **Beispiel (beide Enden, mit `innenanteil`):** Zwei gleiche Beträge, Zahlung 1 Cent: beide Anteile 0, ein Cent geht verloren; Zahlung 2 Cent: je 1, nichts geht verloren. -/
 theorem innenanteile_zwei_verlust_beispiele :
-    1 - (1 * 1 / 2 + 1 * 1 / 2) = 1 ∧ 2 - (2 * 1 / 2 + 2 * 1 / 2) = 0 := by decide
+    innenanteil 1 1 2 = some 0 ∧ 1 - (0 + 0) = 1 ∧ innenanteil 2 1 2 = some 1 ∧ 2 - (1 + 1) = 0 := by decide
 
 /-- Hilfssatz: Die größte Entfernung als Faltung mit `max` (Anfangswert `x`). -/
 private theorem foldl_max_eig (l : List Nat) (x : Nat) :
