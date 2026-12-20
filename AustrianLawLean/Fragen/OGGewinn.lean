@@ -23,16 +23,16 @@ theorem frage_rest_bei_drei :
 theorem frage_abrede_nur_gewinn :
     gewichte (.nurGewinn [1, 1]) [60, 40] false false = [1, 1] ∧ gewichte (.nurGewinn [1, 1]) [60, 40] true false = [60, 40] := by decide
 
-/-- **Frage:** Darf ich als Gesellschafter über den auszahlbaren Gewinn hinaus entnehmen, wenn die anderen nicht einwilligen?
-    **Antwort:** Nein. Ohne Einwilligung ist eine Entnahme über dem Bereich, der auch bei offenem Schaden sicher oder möglich ist, nicht zulässig (§ 122 Abs 2 UGB); mit Einwilligung ist das
-    Ergebnis im Modell `offen`, nie ein sicheres `ja` (`entnahme_nein_gdw`, `entnahme_einwilligung_aendert_ja_nicht`). -/
+/-- **Frage:** Darf ich als Gesellschafter über meinen gesamten Gewinnanteil hinaus entnehmen, wenn die anderen nicht einwilligen (angenommen: kein Beschluss der Gesellschafter, kein Einlagenrückstand, der offenbare Schaden ist verneint)?
+    **Antwort:** Nein. Ohne Einwilligung ist eine Entnahme über dem Gewinnanteil nicht zulässig (§ 122 Abs 2 UGB); mit Einwilligung ist das Ergebnis im Modell `offen`. Über dem Gewinnanteil ist eine Entnahme nie sicher zulässig
+    (`entnahme_ueber_gewinnanteil_nie_ja`); bis zum sicher auszahlbaren Betrag braucht es im Modell keine Einwilligung (Lesart: Gewinnanspruch nach Abs 1). Bei offenem Schaden gilt zwischen dem sicheren und dem möglichen Betrag ohne Einwilligung `offen`, nicht `nein` (`entnahme_nein_gdw`). -/
 theorem frage_entnahme_ohne_einwilligung :
     entnahmeZulaessig 1001 (auszahlbar 1000 ⟨.nein, false, 0, 0⟩) false = .nein ∧
     entnahmeZulaessig 1001 (auszahlbar 1000 ⟨.nein, false, 0, 0⟩) true = .offen := by decide
 
-/-- **Frage:** Kann ich meinen Gesellschaftsanteil ohne Abrede im Vertrag an einen Dritten übertragen, wenn alle Gesellschafter zustimmen?
-    **Antwort:** Offen. Nach § 124 Abs 1 UGB ist die Zustimmung aller notwendig; das Modell nimmt sie nicht als hinreichend. Nach RS0061550 (über den Wortlaut hinaus) muss bei der Übertragung an einen
-    Dritten auch der Beitretende zustimmen, sonst `nein` (`verfuegung_nie_ja_ohne_vertrag`: ohne Abrede nie `ja`). -/
+/-- **Frage:** Kann ich meinen Gesellschaftsanteil ohne Abrede im Vertrag an einen Dritten übertragen, wenn alle Gesellschafter zustimmen und der Dritte als Beitretender ebenfalls zustimmt?
+    **Antwort:** Offen. Nach § 124 Abs 1 UGB ist die Zustimmung aller notwendig; das Modell nimmt sie nicht als hinreichend. Stimmt der Beitretende nicht zu, ist die Antwort im Modell Nein: Das ist eine Lesart aus RS0061550
+    (Rechtssatz aus 1977, nennt die Zustimmung aller und des Beitretenden als Weg; der Umkehrschluss geht über den Wortlaut hinaus). Ohne Abrede im Vertrag nie ein sicheres Ja (`verfuegung_nie_ja_ohne_vertrag`). -/
 theorem frage_anteil_an_dritten :
     verfuegungUeberAnteilZulaessig none true true true = .offen ∧ verfuegungUeberAnteilZulaessig none true true false = .nein := by decide
 
