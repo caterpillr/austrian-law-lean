@@ -31,9 +31,13 @@ Abgefragt (17. 12. 2026, RIS): `judikatur "K-SHG 2021 §12"` beim `Vwgh` und bei
 * **Mehr erwachsene Personen, nie weniger Prozent (`haushalt_steigt`):** Der Prozentsatz der Erwachsenen (`haushaltErwachsenPct`) sinkt nie,
   wenn eine erwachsene Person dazukommt (für jede Personenzahl `n`, auch 0 und 1; er steigt sogar streng: 70, 140, 185, 230 v. H.; für
   den Übergang von eins auf zwei gilt die Lesart der Z 2). Die Aussage gilt für diese Prozentsätze, nicht für die ganze Summe mit
-  minderjährigen Personen (`summe_steigt` zeigt die Summe bei gleichem Richtsatz). **Je Person weniger
-  (`pro_kopf_drei_gegen_zwei`):** Nur ein Zahlenbeispiel für den Übergang von zwei auf drei Erwachsene (185 v. H. auf drei, 140 v. H. auf
-  zwei); eine allgemeine Aussage über alle Personenzahlen ist nicht bewiesen.
+  minderjährigen Personen (`summe_steigt` zeigt die Summe bei gleichem Richtsatz). **Je Person nie mehr, ab zwei
+  Erwachsenen echt weniger (`pro_kopf_steigt_nie`, `pro_kopf_sinkt_streng`):** Für jede Personenzahl `n ≥ 1` gilt: Kommt eine erwachsene
+  Person dazu, steigt der Prozentsatz je Person nie (Kreuzmultiplikation); von einer auf zwei Personen bleibt er gleich (70 v. H.), ab
+  zwei Personen sinkt er echt (Lesart der Z 2; Aussage über die Prozentsätze der Erwachsenen, ohne Minderjährige).
+  `pro_kopf_drei_gegen_zwei` ist nur das Zahlenbeispiel dazu. **Grenzzuwachs (`alleinerziehend_zuwachs`):** Jedes
+  minderjährige Kind, das bei einer alleinerziehenden Person (Z 1) dazukommt, erhöht den Prozentsatz um 24 bis 33 v. H. (Zuschläge der
+  Z 5 bis 7 nicht einbezogen; der Satz für eine erwachsene Person ist der der Z 2 lit a, 70 v. H., nicht der der Z 1)
 * **Die Werte der Stufen sind einzeln festgelegt (`prozent_werte`):** 0, 70, 140, 185 v. H. für null bis drei Erwachsene, 0, 12, 21, 27 v. H.
   Zuschlag für null bis drei minderjährige Personen bei Alleinerziehenden.
 * **Der Wohnbedarf ist ein Viertel der Summe (`wohnbedarf_hoechstens_viertel`, `wohnbedarf_viertel`):** Die Summe nach Abs 2
@@ -105,6 +109,72 @@ theorem haushalt_steigt (n : Nat) : haushaltErwachsenPct n ≤ haushaltErwachsen
 /-- Zahlenbeispiel (kein Allsatz): Je Person sinkt der Anteil von zwei auf drei Erwachsene; drei Erwachsene zusammen (185 v. H.) bleiben
     unter dem Anderthalbfachen von zwei (140 v. H.), das heißt je Person 61,7 gegen 70 v. H. -/
 theorem pro_kopf_drei_gegen_zwei : haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 := by
+  decide
+
+/-- Geschlossene Form (Folgerung aus der Lesart der Z 2 lit a und b): Ab zwei Erwachsenen sind es `50 + 45 * n` v. H.; jede weitere
+    erwachsene Person ab der dritten bringt genau 45 v. H. (Ausweis: entfaltet `haushaltErwachsenPct`, Hilfssatz für den Pro-Kopf-Satz). -/
+theorem haushaltErwachsenPct_ab_zwei (n : Nat) : haushaltErwachsenPct (n + 2) = 50 + 45 * (n + 2) := by
+  match n with
+  | 0 => decide
+  | n + 1 => show 140 + 45 * (n + 1) = 50 + 45 * (n + 1 + 2); omega
+
+/-- **Pro-Kopf-Satz für alle Personenzahlen** (Lesart der Z 2 lit a und b; Aussage über die Prozentsätze der Erwachsenen, nicht über die
+    Summe mit Minderjährigen): Bei `n ≥ 1` Erwachsenen steigt der Prozentsatz je Person mit einer weiteren erwachsenen Person nie, das
+    heißt `pct (n+1) * n ≤ pct n * (n+1)` (Kreuzmultiplikation statt Bruch). Bei einer Person zu zwei bleibt er gleich (70 v. H. je Person). -/
+theorem pro_kopf_steigt_nie (n : Nat) (h : 1 ≤ n) :
+    haushaltErwachsenPct (n + 1) * n ≤ haushaltErwachsenPct n * (n + 1) := by
+  match n, h with
+  | 1, _ => decide
+  | n + 2, _ =>
+    rw [haushaltErwachsenPct_ab_zwei (n + 1), haushaltErwachsenPct_ab_zwei n]
+    grind
+
+/-- **Genauer Abstand ab zwei Erwachsenen** (Lesart wie oben): Für `n ≥ 2` ist `pct (n+1) * n + 50 = pct n * (n+1)`, der Abstand in
+    der Kreuzmultiplikation also immer genau 50; daraus folgt die strenge Ungleichung `pro_kopf_sinkt_streng`. -/
+theorem pro_kopf_abstand_fuenfzig (n : Nat) (h : 2 ≤ n) :
+    haushaltErwachsenPct (n + 1) * n + 50 = haushaltErwachsenPct n * (n + 1) := by
+  match n, h with
+  | n + 2, _ =>
+    rw [haushaltErwachsenPct_ab_zwei (n + 1), haushaltErwachsenPct_ab_zwei n]
+    grind
+
+/-- **Streng ab zwei Erwachsenen** (Lesart wie oben): Für `n ≥ 2` sinkt der Prozentsatz je Person echt, `pct (n+1) * n < pct n * (n+1)`. -/
+theorem pro_kopf_sinkt_streng (n : Nat) (h : 2 ≤ n) :
+    haushaltErwachsenPct (n + 1) * n < haushaltErwachsenPct n * (n + 1) := by
+  have := pro_kopf_abstand_fuenfzig n h
+  omega
+
+/-- Anwendung auf Zahlen: eine zu zwei Erwachsene (gleich, 70 v. H. je Person), zwei zu drei und drei zu vier (echt weniger). -/
+example :
+    haushaltErwachsenPct 2 * 1 = haushaltErwachsenPct 1 * 2 ∧
+    haushaltErwachsenPct 3 * 2 + 50 = haushaltErwachsenPct 2 * 3 ∧
+    haushaltErwachsenPct 4 * 3 + 50 = haushaltErwachsenPct 3 * 4 := by
+  decide
+
+/-- **Grenzzuwachs der Alleinerziehenden** (Z 1, 3, 4): Jedes minderjährige Kind, das zu `k` Kindern hinzukommt, erhöht den Prozentsatz um 21 v. H.
+    (Z 3) plus den Zuwachs des Zuschlags der Z 4 (12, 9, 6, dann 3; der Zuschlag selbst ist 12, 21, 27, 30, …), also um mindestens 24 und
+    höchstens 33 v. H.; beide Schranken werden angenommen (33 beim ersten Kind, 24 ab dem vierten). -/
+theorem alleinerziehend_zuwachs (k : Nat) :
+    24 ≤ alleinerziehendPct (k + 1) - alleinerziehendPct k ∧ alleinerziehendPct (k + 1) - alleinerziehendPct k ≤ 33 ∧
+    alleinerziehendPct k ≤ alleinerziehendPct (k + 1) := by
+  unfold alleinerziehendPct minderjaehrigPct
+  match k with
+  | 0 => decide
+  | 1 => decide
+  | 2 => decide
+  | k + 3 =>
+    show 24 ≤ _ ∧ _ ≤ 33 ∧ _
+    have h4 : alleinerziehendZuschlagPct (k + 3 + 1) = 27 + 3 * (k + 1) := rfl
+    cases k with
+    | zero => decide
+    | succ k =>
+      have h5 : alleinerziehendZuschlagPct (k + 1 + 3 + 1) = 27 + 3 * (k + 1 + 1) := rfl
+      have h6 : alleinerziehendZuschlagPct (k + 1 + 3) = 27 + 3 * (k + 1) := rfl
+      omega
+
+/-- Anwendung: vom ersten Kind 21 + 12 = 33 v. H., von zwei zu drei Kindern wächst der Satz um 21 + 6 = 27 v. H., von vier zu fünf um 21 + 3 = 24 v. H. -/
+example :
+    alleinerziehendPct 1 - alleinerziehendPct 0 = 33 ∧ alleinerziehendPct 3 - alleinerziehendPct 2 = 27 ∧ alleinerziehendPct 5 - alleinerziehendPct 4 = 24 := by
   decide
 
 /-- Die Stufenwerte: Erwachsene 0, 70, 140, 185 v. H. (null bis drei); Zuschlag für Alleinerziehende 0, 12, 21, 27 v. H. -/
