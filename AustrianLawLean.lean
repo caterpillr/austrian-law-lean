@@ -1781,6 +1781,7 @@ import AustrianLawLean.KSchG.Werkleistungen
 import AustrianLawLean.KSchG.Wiederkehrend
 import AustrianLawLean.KSchG.WiederkehrendAllaussagen
 import AustrianLawLean.KSchG.Zusatzzahlungen
+import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KtnBStG.Angehoerige

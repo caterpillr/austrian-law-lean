@@ -50,7 +50,8 @@
         "AustrianLawLean/GmbHG/Gruendung.lean",
         "AustrianLawLean/GmbHG/GruendungAllaussagen.lean",
         "AustrianLawLean/GmbHG/Schlussbestimmungen121.lean",
-        "AustrianLawLean/GmbHG/Uebergang1998.lean"
+        "AustrianLawLean/GmbHG/Uebergang1998.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean"
       ],
       "historisch": [
         "NOR12022991",

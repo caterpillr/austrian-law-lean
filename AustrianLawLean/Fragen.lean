@@ -3,6 +3,7 @@ import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.BAO.AufzeichnungenUndKasse
+import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1221,5 +1222,14 @@ theorem steuerfrage_onlineKassenausnahme1 :
     **Antwort:** Ja, hier geht es allein um die Registrierkasse. -/
 theorem steuerfrage_onlineKassenausnahme2 :
     AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = true := by decide +kernel
+/-- **Frage:** Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?
+    **Antwort:** 875 Euro. -/
+theorem steuerfrage_viertel1 :
+    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .ag = 87500 := by decide +kernel
+
+/-- **Frage:** Wie viel ergibt ein nicht volles Quartal im Mindeststeuermodell?
+    **Antwort:** Null Euro für dieses Quartal. -/
+theorem steuerfrage_viertel2 :
+    AustrianLawLean.KStG.KoerperschaftenUndGruppen.viertel .nichtVoll = 0 := by decide +kernel
 
 end AustrianLawLean.Fragen
