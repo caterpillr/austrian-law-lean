@@ -1,0 +1,34 @@
+{
+  "gesetzesnummer": "20012653",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40264008",
+      "hash": "sha256:56cba5f3676780d9b1e12ad63cf2ef8e6b277f9d860dd37993e73946cebd2d60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40264062",
+      "hash": "sha256:d9040d58b60aa4afdc7694764fbdcf2099cf6d0d851710228caf8cab48df76be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    }
+  ]
+}
