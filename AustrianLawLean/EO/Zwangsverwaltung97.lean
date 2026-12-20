@@ -87,7 +87,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 * **Nur die Ausfertigung (§ 97 Abs 3):** Der Text erlässt die Vorlage einer Ausfertigung des Exekutionstitels, nicht die Bestätigung der Vollstreckbarkeit nach § 54 Abs 3; das Modell bleibt beim Wortlaut (`urkunde97`). Ein Pfandrecht ‚an der Liegenschaft‘: Ob die Regel auch für ein Pfandrecht an einem Anteil, Baurecht oder Superädifikat gilt, sagt der Text nicht (`offen`, wo es das Ergebnis ändert).
 * **Bezugstag und Ende des ‚letzten Jahres‘ (§ 97 Abs 4):** Ob das Jahr vom Antrag oder von der Bewilligung zurück zählt, sagt der Text nicht: `abs4_97` rechnet beide, wo sie abweichen `offen`. Ob eine Einstellung genau ein Jahr vor dem Bezugstag (am Jahrestag, `Datum.plusJahre`) noch ‚innerhalb des letzten Jahres‘ liegt, ist eine Frage der Zählweise: `offen`. Das Jahr ist keine Frist für eine Prozesshandlung; ein Jahrestag an einem Samstag, Sonntag oder Feiertag wird darum nicht verschoben (`abs4_97_feiertag`).
 * **‚Ab Zustellung‘ (§ 98a Satz 2):** Eine Rechtshandlung am Tag der Zustellung kann vor oder nach der Zustellung liegen; die Uhrzeit ist keine Eingabe: `offen` (`unwirksam98a_beispiele`).
-* **Baurecht und Liegenschaftsanteil in § 98 Abs 2:** Abs 2 nennt nur den ‚späteren Erwerber der Liegenschaft‘. § 97 Abs 1 nennt das Baurecht neben der Liegenschaft, den Anteil gar nicht; für die Zwangsverwaltung ordnet § 131 (wie § 96 für die Pfandrechtsbegründung) die Anwendung auf Anteile, Superädifikate und Baurechte an, ‚soweit das Gesetz nichts anderes bestimmt‘. Ob § 98 Abs 2 mit seinem Wort ‚Liegenschaft‘ etwas anderes bestimmt, sagt der Text nicht: `wirkung98` gibt beim Baurecht und beim Anteil dort `offen`, wo die Wirkung bei einer Liegenschaft bestünde (wie `Einstellung128.verweis131` mit offener Frage, `Einstellung128.wirkung98_wie_131`). Bei der Pfandrechtsbegründung nennt § 89 Abs 3 Satz 2 den Anteil ausdrücklich, das Baurecht erfasst § 96 (`Pfandrecht88.wirkung89_gegen_98`).
+* **‚Liegenschaft‘ in §§ 98 und 98a mit § 131 (Anteil, Superädifikat, Baurecht):** Abs 2 nennt nur den ‚späteren Erwerber der Liegenschaft‘. § 97 Abs 1 nennt das Baurecht neben der Liegenschaft, den Anteil gar nicht; für die Zwangsverwaltung ordnet § 131 (wie § 96 für die Pfandrechtsbegründung) die Anwendung auf Anteile, Superädifikate und Baurechte an, ‚soweit das Gesetz nichts anderes bestimmt‘. Ob § 98 mit seinem Wort ‚Liegenschaft‘ (Abs 2, und § 98a) etwas anderes bestimmt, sagt der Text nicht. Das Modell rechnet die Frage nicht hier, sondern einheitlich über `liegenschaft131`: die Wertung, ob das Gesetz anderes bestimmt, ist Eingabe ohne Voreinstellung von `anmerkung98`, `wirkung98`, `unwirksam98a` und `Wirkung102.vorrang104`; `nein` gibt den Ausgang für die Liegenschaft, `ja` ‚nicht geregelt‘, `offen` dort `offen`, wo bei der Liegenschaft etwas gilt. Das rechnet für alle Eingaben wie `Einstellung128.verweis131` (`Einstellung128.liegenschaft131_wie_verweis131`, `Einstellung128.wirkung98_wie_131`) und wie `Versteigerung133.liegenschaft238`. Das Superädifikat bleibt bei seinen eigenen Regeln: die Anmerkung und ihre Wirkung gegen Erwerber nach § 102 (‚nicht geregelt‘ in `anmerkung98` und `wirkung98`), der Vorrang nach § 104 Abs 2; die Unwirksamkeit nach § 98a rechnet für das Superädifikat über § 131, weil § 102 sie nicht eigens regelt. Bei der Pfandrechtsbegründung nennt § 89 Abs 3 Satz 2 den Anteil ausdrücklich, das Baurecht erfasst § 96 (`Pfandrecht88.wirkung89_gegen_98`).
 * **Hinweis (§ 98a Satz 3):** Der Text nennt keine Folge eines fehlenden Hinweises; die Unwirksamkeit nach Satz 2 hängt nicht an ihm (`unwirksam98a` liest ihn nicht), der fehlende Hinweis ist ein Mangel des Beschlusses (`mangel98a`).
 
 ## Befunde
@@ -97,8 +97,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 97 (31 Treffer; nur die ers
 * **Einstellung im letzten Jahr (`abs4_97_grenzen`, `abs4_97_feiertag`):** Einstellung am 1. 3. 2025 mangels Erträgnissen, ohne Bescheinigung: Bewilligung am 28. 2. 2026 ausgeschlossen, am 1. 3. 2026 `offen`, am 2. 3. 2026 ‚nicht geregelt‘. Antrag am 28. 2., Bewilligung am 2. 3.: `offen` (Bezugstag).
 * **Abgleich mit `Antraege50.urkunde54` (`urkunde97_wie_54`, `urkunde97_beispiele`):** Ohne rechtskräftiges Pfandrecht rechnet § 97 Abs 3 für alle Eingaben wie § 54 Abs 3; mit Pfandrecht an der Liegenschaft entfällt die Ausfertigung, nicht die Bestätigung der Vollstreckbarkeit.
 * **Abgleich mit `Zustaendigkeit5b.gerichte5b` (`ersuchenAnmerkung98_nach_5b`, `vollzugsersuchen98_nach_5b`):** Ist das Bewilligungsgericht nach § 5b Abs 1 das Buchgericht, braucht es nie um die Anmerkung zu ersuchen (für alle Gerichte); um den Vollzug ersucht es genau dann, wenn die Liegenschaft nicht im Sprengel des Buchgerichts liegt (wie § 6a).
-* **Späterer Erwerber nach dem Rang (`wirkung98_ohne_rangordnung`, `wirkung98_beispiele`):** Ohne Rangordnung wirkt die Zwangsverwaltung gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung (für alle Zeitpunkte); eine vorher angemerkte Rangordnung für die Veräußerung schützt ihn, wenn er innerhalb ihrer Frist einverleibt wird. Beim Baurecht und beim Anteil ist die Wirkung `offen` (Wortlautfrage).
-* **Unwirksamkeit ab Zustellung (`unwirksam98a_ab_zustellung`, `unwirksam98a_beispiele`):** Nach dem Tag der Zustellung ist jede nicht ordentliche Rechtshandlung über die Liegenschaft den Gläubigern gegenüber unwirksam (für alle Tage); am Tag der Zustellung `offen`, davor ‚nicht geregelt‘.
+* **Späterer Erwerber nach dem Rang (`wirkung98_ohne_rangordnung`, `wirkung98_beispiele`):** Ohne Rangordnung wirkt die Zwangsverwaltung gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung (für alle Zeitpunkte); eine vorher angemerkte Rangordnung für die Veräußerung schützt ihn, wenn er innerhalb ihrer Frist einverleibt wird. Beim Baurecht und beim Anteil rechnet die Wirkung über § 131 mit der Wertung als Eingabe (`liegenschaft131_beispiele`, `wirkung98_beispiele`): ohne andere Bestimmung wie bei der Liegenschaft, sonst ‚nicht geregelt‘, bei offener Frage `offen`.
+* **Unwirksamkeit ab Zustellung (`unwirksam98a_ab_zustellung`, `unwirksam98a_beispiele`):** Nach dem Tag der Zustellung ist jede nicht ordentliche Rechtshandlung über die Liegenschaft den Gläubigern gegenüber unwirksam (für alle Tage); am Tag der Zustellung `offen`, davor ‚nicht geregelt‘. Bei Anteil, Superädifikat und Baurecht gilt das, wenn das Gesetz nichts anderes bestimmt (Wertung `nein`), für alle Tage ebenso.
 
 **Annahmen:**
 
@@ -112,6 +112,8 @@ Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def wirkung98`,
 Zweiter Lauf (voll, nach der neuen Eingabe für das Objekt des Verpflichteten in `bewilligung97`; `tools/mutiere.py` mit `-j 1`): 74 Mutanten, 59 gültig, 57 getötet, 2 überlebt, 15 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `bewilligung97` (kommutativ) und vertauschte Sichten in `erfasstBeide97` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `wegenLast97`, `erfasst97`, `ansuchen98` und `bewilligungBeide97` haben keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Zwangsverwaltung97/hand/`), alle getötet: in `wegenLast97` die Substitution ohne vorrangigen Fruchtgenuss, ‚nicht geregelt‘ statt `ausgeschlossen`, die Sicht Wortlaut statt Rechtsprechung, ein zusätzliches Hindernis durch das Veräußerungs- und Belastungsverbot (getötet von `verbot97_unerheblich`); in `erfasst97` die Dienstbarkeit nach dem Wortlaut `besteht` und nach der Rechtsprechung `offen`, das Unternehmen ohne Forst- oder Landwirtschaft `besteht`, die Nutzung ‚nicht geregelt‘; in `ansuchen98` der Verwalter nach § 328 nach der Rechtsprechung ‚nicht geregelt‘, ein anderer `besteht`, der Zwangsverwalter ‚nicht geregelt‘; in `bewilligungBeide97` und `erfasstBeide97` zweimal die Sicht Rechtsprechung: 13 Mutanten, alle getötet (`bewilligung97_last`, `erfasst97_beispiele`, `ansuchen98_beispiele`, `verbot97_unerheblich`).
 
 Erster Lauf (`-j 1`, vor der neuen Eingabe): 71 Mutanten, 58 gültig, 56 getötet, 2 überlebt, 13 ungültig; die Überlebenden waren die vertauschten Sichten in `bewilligungBeide97` und `erfasstBeide97` (gleichwertig).
+
+Nachlauf in Paket 9 (‚Liegenschaft‘ über § 131: neue gemeinsame Rechnung `liegenschaft131`, die Wertung, ob das Gesetz anderes bestimmt, als Eingabe von `anmerkung98`, `wirkung98` und `unwirksam98a`), `--def` für diese vier Definitionen, `-j 1`: 18 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 6 ungültig (Fehler in einer Definition).
 
 ## Nicht modelliert
 
@@ -296,12 +298,25 @@ def urkunde97 (g : Gegenstand97) (pfandrechtRechtskraeftig : Bool) (o : Ort2) (t
     | _ => if regel = .ausgeschlossen then .ausgeschlossen else .offen
   else regel
 
+/-! ## ‚Liegenschaft‘ und § 131 -/
+
+/-- **§ 131 (gemeinsame Rechnung):** Der Ausgang einer Bestimmung, die nur die Liegenschaft nennt, für den Gegenstand. Bei der Liegenschaft der Ausgang selbst. Beim Anteil, beim Superädifikat und beim Baurecht gilt die Bestimmung nach § 131, ‚soweit das Gesetz nichts anderes bestimmt‘ (Wertung, Eingabe ohne Voreinstellung): bestimmt es nichts anderes, der Ausgang für die Liegenschaft; bestimmt es anderes, nicht geregelt; offen: `offen`, außer die Bestimmung sagt auch bei der Liegenschaft nichts. Rechnet für alle Eingaben wie `Einstellung128.verweis131` (`Einstellung128.liegenschaft131_wie_verweis131`); die Versteigerung rechnet ebenso über § 238 (`Versteigerung133.liegenschaft238`). Wo eine Bestimmung das Superädifikat eigens regelt (§ 102, § 104 Abs 2), ruft das Modell die Rechnung für das Superädifikat nicht auf.
+    * Keine Stelle der §§ 97 bis 98a; gemeinsame Rechnung für § 131 (Stelle in `EO.Einstellung128`). -/
+def liegenschaft131 (andersBestimmt : Wertung) (g : Gegenstand97) (fuerLiegenschaft : Ausgang) : Ausgang :=
+  match g with
+  | .liegenschaft => fuerLiegenschaft
+  | _ =>
+    match andersBestimmt with
+    | .nein => fuerLiegenschaft
+    | .ja => .nichtGeregelt
+    | .offen => if fuerLiegenschaft = .nichtGeregelt then .nichtGeregelt else .offen
+
 /-! ## Anmerkung der Zwangsverwaltung (§ 98 Abs 1 bis 3) -/
 
-/-- **§ 98 Abs 1 Satz 1:** Hat das Bewilligungsgericht von Amts wegen die bücherliche Anmerkung der Zwangsverwaltung anzuordnen? Bei einem Objekt im öffentlichen Buch (`buecherlich97`) `besteht`; beim Superädifikat sagt § 98 nichts (die Anmerkung im Protokoll regelt § 102 Abs 2).
+/-- **§ 98 Abs 1 Satz 1:** Hat das Bewilligungsgericht von Amts wegen die bücherliche Anmerkung der Zwangsverwaltung anzuordnen? Bei der Liegenschaft `besteht`. Beim Anteil und beim Baurecht (im öffentlichen Buch, `buecherlich97`) über § 131 (`liegenschaft131`, ob das Gesetz anderes bestimmt, ist Eingabe). Beim Superädifikat sagt § 98 nichts (die Anmerkung im Protokoll regelt § 102 Abs 2).
     * @key p98/abs1/satz1 -/
-def anmerkung98 (g : Gegenstand97) : Ausgang :=
-  if buecherlich97 g then .besteht else .nichtGeregelt
+def anmerkung98 (andersBestimmt : Wertung) (g : Gegenstand97) : Ausgang :=
+  if buecherlich97 g then liegenschaft131 andersBestimmt g .besteht else .nichtGeregelt
 
 /-- Was die Anmerkung angeben soll (§ 98 Abs 1 Satz 1 und 3). -/
 inductive Angabe98 where
@@ -342,16 +357,14 @@ def vollzugsersuchen98 (g : Gegenstand97) (bewilligungsgericht exekutionsgericht
 
 /-! ## Wirkung gegen spätere Erwerber und nicht eingetragener Verpflichteter (§ 98 Abs 2 und 4) -/
 
-/-- **§ 98 Abs 2:** Kann die Zwangsverwaltung gegen den Erwerber durchgeführt werden? Die Anmerkung hat die Folge, dass die Zwangsverwaltung ‚gegen jeden späteren Erwerber der Liegenschaft durchgeführt werden kann‘: bei einer Liegenschaft, angemerkt und der Erwerber später im Rang (`spaetererErwerber97`; mit einer für die Veräußerung angemerkten Rangordnung, keine: `none`), `besteht`. Abs 2 nennt nur die Liegenschaft, § 97 Abs 1 daneben das Baurecht, und § 131 überträgt die Bestimmungen über die Zwangsverwaltung auf Baurecht und Anteil nur, ‚soweit das Gesetz nichts anderes bestimmt‘: Ob Abs 2 mit dem Wort ‚Liegenschaft‘ beim Baurecht und beim Liegenschaftsanteil anderes bestimmt, ist offen (Wortlautfrage), dort `offen`, wo er bei einer Liegenschaft wirkte. Zu früheren Erwerbern, ohne Anmerkung und beim Superädifikat (§ 102 Abs 3) sagt Abs 2 nichts.
+/-- **§ 98 Abs 2:** Kann die Zwangsverwaltung gegen den Erwerber durchgeführt werden? Die Anmerkung hat die Folge, dass die Zwangsverwaltung ‚gegen jeden späteren Erwerber der Liegenschaft durchgeführt werden kann‘: bei einer Liegenschaft, angemerkt und der Erwerber später im Rang (`spaetererErwerber97`; mit einer für die Veräußerung angemerkten Rangordnung, keine: `none`), `besteht`. Abs 2 nennt nur die Liegenschaft, § 97 Abs 1 daneben das Baurecht, und § 131 überträgt die Bestimmungen über die Zwangsverwaltung auf Baurecht und Anteil nur, ‚soweit das Gesetz nichts anderes bestimmt‘: Ob Abs 2 mit dem Wort ‚Liegenschaft‘ beim Baurecht und beim Liegenschaftsanteil anderes bestimmt, ist Eingabe (Wertung): gerechnet über `liegenschaft131`. Zu früheren Erwerbern, ohne Anmerkung und beim Superädifikat (§ 102 Abs 3) sagt Abs 2 nichts.
     * @key p98/abs2 -/
-def wirkung98 (e : Einleitung97) (rangordnung : Option GBG.Rangordnung.Anmerkung) (erwerbEingelangt : Nat) : Ausgang :=
+def wirkung98 (andersBestimmt : Wertung) (e : Einleitung97) (rangordnung : Option GBG.Rangordnung.Anmerkung) (erwerbEingelangt : Nat) :
+    Ausgang :=
   match e.anmerkung with
   | some r =>
     if spaetererErwerber97 r rangordnung erwerbEingelangt then
-      match e.gegenstand with
-      | .liegenschaft => .besteht
-      | .superaedifikat => .nichtGeregelt
-      | _ => .offen
+      if e.gegenstand = .superaedifikat then .nichtGeregelt else liegenschaft131 andersBestimmt e.gegenstand .besteht
     else .nichtGeregelt
   | none => .nichtGeregelt
 
@@ -401,9 +414,9 @@ def mangel98a (anGlaeubiger anVerpflichteten hinweis : Bool) : List Mangel98a :=
   (if anGlaeubiger then [] else [.keineZustellungGlaeubiger]) ++
     (if anVerpflichteten then [] else [.keineZustellungVerpflichteter]) ++ (if hinweis then [] else [.keinHinweis])
 
-/-- **§ 98a Satz 2:** Ist die Rechtshandlung des Verpflichteten am Tag der Handlung den Gläubigern gegenüber unwirksam? ‚Ab Zustellung dieses Beschlusses an den Verpflichteten‘: vor dem Tag der Zustellung und ohne Zustellung sagt Satz 2 nichts; danach `besteht`, wenn die Handlung die Liegenschaft oder ihr Zubehör betrifft (Tatsache) und nicht zur ordentlichen Verwaltung gehört (Wertung; gehört sie dazu, sagt Satz 2 nichts). Am Tag der Zustellung selbst ist die Reihenfolge nicht bekannt: `offen`, außer Satz 2 greift ohnehin nicht. Zustellung vor der Bewilligung: `none`. Ob der Hinweis nach Satz 3 erteilt wurde, ist unerheblich.
+/-- **§ 98a Satz 2:** Ist die Rechtshandlung des Verpflichteten am Tag der Handlung den Gläubigern gegenüber unwirksam? ‚Ab Zustellung dieses Beschlusses an den Verpflichteten‘: vor dem Tag der Zustellung und ohne Zustellung sagt Satz 2 nichts; danach `besteht`, wenn die Handlung die Liegenschaft oder ihr Zubehör betrifft (Tatsache) und nicht zur ordentlichen Verwaltung gehört (Wertung; gehört sie dazu, sagt Satz 2 nichts). Am Tag der Zustellung selbst ist die Reihenfolge nicht bekannt: `offen`, außer Satz 2 greift ohnehin nicht. Zustellung vor der Bewilligung: `none`. Ob der Hinweis nach Satz 3 erteilt wurde, ist unerheblich. ‚die Liegenschaft‘: beim Anteil, beim Superädifikat (keine eigene Regel in § 102) und beim Baurecht über § 131 (`liegenschaft131`, ob das Gesetz anderes bestimmt, ist Eingabe).
     * @key p98a/t1/satz2 -/
-def unwirksam98a (e : Einleitung97) (handlung : KalenderTag) (betrifftLiegenschaftOderZubehoer : Bool) (ordentlicheVerwaltung : Wertung) :
+def unwirksam98a (andersBestimmt : Wertung) (e : Einleitung97) (handlung : KalenderTag) (betrifftLiegenschaftOderZubehoer : Bool) (ordentlicheVerwaltung : Wertung) :
     Option Ausgang :=
   if !e.moeglich then none
   else match e.zustellungVerpflichteter with
@@ -412,7 +425,8 @@ def unwirksam98a (e : Einleitung97) (handlung : KalenderTag) (betrifftLiegenscha
       if handlung.val.toTag < z.val.toTag then some .nichtGeregelt
       else
         let w := if betrifftLiegenschaftOderZubehoer then folgeWenn (Wertung.nicht ordentlicheVerwaltung) else .nichtGeregelt
-        if handlung.val.toTag = z.val.toTag ∧ w ≠ .nichtGeregelt then some .offen else some w
+        let x := if handlung.val.toTag = z.val.toTag ∧ w ≠ .nichtGeregelt then .offen else w
+        some (liegenschaft131 andersBestimmt e.gegenstand x)
 
 /-! ## Beispiele und Sätze -/
 
@@ -420,11 +434,18 @@ def unwirksam98a (e : Einleitung97) (handlung : KalenderTag) (betrifftLiegenscha
 def musterEinleitung97 : Einleitung97 :=
   { gegenstand := .liegenschaft, bewilligung := kt 2026 12 1, zustellungVerpflichteter := some (kt 2026 12 9), anmerkung := some 100 }
 
-/-- **Gegenstände:** Liegenschaft, Anteil (mit und ohne Wohnungseigentum) und Baurecht stehen im öffentlichen Buch, das Superädifikat nicht; darum ist nur bei ihnen die bücherliche Anmerkung anzuordnen. -/
+/-- **Gegenstände:** Liegenschaft, Anteil (mit und ohne Wohnungseigentum) und Baurecht stehen im öffentlichen Buch, das Superädifikat nicht; darum ist nur bei ihnen eine bücherliche Anmerkung möglich. Bei der Liegenschaft ist sie anzuordnen; beim Baurecht und beim Anteil, wenn das Gesetz nichts anderes bestimmt (§ 131), bestimmt es anderes, nicht geregelt, offen `offen`; beim Superädifikat nicht geregelt. -/
 theorem gegenstand97_beispiele :
     buecherlich97 .liegenschaft = true ∧ buecherlich97 (.anteil true) = true ∧ buecherlich97 (.anteil false) = true ∧
     buecherlich97 .baurecht = true ∧ buecherlich97 .superaedifikat = false ∧
-    anmerkung98 .baurecht = .besteht ∧ anmerkung98 .superaedifikat = .nichtGeregelt := by decide
+    anmerkung98 .ja .liegenschaft = .besteht ∧ anmerkung98 .nein .baurecht = .besteht ∧ anmerkung98 .offen .baurecht = .offen ∧
+    anmerkung98 .ja (.anteil false) = .nichtGeregelt ∧ anmerkung98 .nein .superaedifikat = .nichtGeregelt := by decide
+
+/-- **§ 131 (gemeinsame Rechnung):** Liegenschaft: der Ausgang selbst, für jede Wertung; sonst nichts anderes bestimmt: der Ausgang, anderes bestimmt: nicht geregelt, offen: `offen`, außer der Ausgang ist ‚nicht geregelt‘. -/
+theorem liegenschaft131_beispiele :
+    liegenschaft131 .ja .liegenschaft .besteht = .besteht ∧ liegenschaft131 .nein .baurecht .ausgeschlossen = .ausgeschlossen ∧
+    liegenschaft131 .ja (.anteil true) .besteht = .nichtGeregelt ∧ liegenschaft131 .offen .superaedifikat .besteht = .offen ∧
+    liegenschaft131 .offen .baurecht .nichtGeregelt = .nichtGeregelt := by decide
 
 /-- **§ 97 Abs 1:** Antrag des Gläubigers, vollstreckbare Geldforderung und Objekt des Verpflichteten: `besteht`; Objekt nicht des Verpflichteten ‚nicht geregelt‘, offen `offen`; Vollstreckbarkeit verneint ‚nicht geregelt‘, offen `offen`; ein Antrag eines anderen oder kein Antrag `offen` (Lesarten des § 54); Abs 4 ausgeschlossen schlägt alles, Abs 4 offen macht die Befugnis `offen`. -/
 theorem bewilligung97_beispiele :
@@ -533,21 +554,24 @@ theorem vollzugsersuchen98_beispiele :
     vollzugsersuchen98 .superaedifikat 3 5 = .nichtGeregelt := by decide
 
 /-- **Satz (§ 98 Abs 2, für alle Zeitpunkte):** Ohne Rangordnung wirkt die angemerkte Zwangsverwaltung einer Liegenschaft gegen den Erwerber genau dann, wenn seine Eingabe später eingelangt ist als das Ersuchen um die Anmerkung. -/
-theorem wirkung98_ohne_rangordnung (b : KalenderTag) (z : Option KalenderTag) (r x : Nat) :
-    wirkung98 ⟨.liegenschaft, b, z, some r⟩ none x = .besteht ↔ r < x := by
-  by_cases h : r < x <;> simp [wirkung98, spaetererErwerber97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang, h]
+theorem wirkung98_ohne_rangordnung (w : Wertung) (b : KalenderTag) (z : Option KalenderTag) (r x : Nat) :
+    wirkung98 w ⟨.liegenschaft, b, z, some r⟩ none x = .besteht ↔ r < x := by
+  by_cases h : r < x <;> simp [wirkung98, liegenschaft131, spaetererErwerber97, GBG.Rangordnung.geht_vor, GBG.Rangordnung.rang, h]
 
-/-- **§ 98 Abs 2:** Anmerkung zum Zeitpunkt 100: Erwerber mit Eingabe zum Zeitpunkt 101 ist späterer Erwerber, mit 100 (gleicher Rang) oder 99 nicht. Rangordnung für die Veräußerung angesucht zum Zeitpunkt 90, Frist bis 200: Einverleibung zum Zeitpunkt 150 hat den Rang 90 (nicht später), zum Zeitpunkt 201 nach der Frist schon. Ohne Anmerkung und beim Superädifikat ‚nicht geregelt‘; beim Baurecht und beim Anteil `offen` (Wortlautfrage), bei gleichem Rang auch dort ‚nicht geregelt‘. -/
+/-- **§ 98 Abs 2:** Anmerkung zum Zeitpunkt 100: Erwerber mit Eingabe zum Zeitpunkt 101 ist späterer Erwerber, mit 100 (gleicher Rang) oder 99 nicht. Rangordnung für die Veräußerung angesucht zum Zeitpunkt 90, Frist bis 200: Einverleibung zum Zeitpunkt 150 hat den Rang 90 (nicht später), zum Zeitpunkt 201 nach der Frist schon. Ohne Anmerkung und beim Superädifikat ‚nicht geregelt‘; beim Baurecht und beim Anteil nach § 131: bestimmt das Gesetz nichts anderes, wie bei der Liegenschaft, bestimmt es anderes, nicht geregelt, offen `offen`; bei gleichem Rang auch dort ‚nicht geregelt‘. -/
 theorem wirkung98_beispiele :
-    wirkung98 musterEinleitung97 none 101 = .besteht ∧ wirkung98 musterEinleitung97 none 100 = .nichtGeregelt ∧
-    wirkung98 musterEinleitung97 none 99 = .nichtGeregelt ∧
-    wirkung98 musterEinleitung97 (some ⟨90, 200⟩) 150 = .nichtGeregelt ∧
-    wirkung98 musterEinleitung97 (some ⟨90, 200⟩) 201 = .besteht ∧
-    wirkung98 { musterEinleitung97 with anmerkung := none } none 101 = .nichtGeregelt ∧
-    wirkung98 { musterEinleitung97 with gegenstand := .superaedifikat } none 101 = .nichtGeregelt ∧
-    wirkung98 { musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen ∧
-    wirkung98 { musterEinleitung97 with gegenstand := .anteil true } none 101 = .offen ∧
-    wirkung98 { musterEinleitung97 with gegenstand := .baurecht } none 100 = .nichtGeregelt := by decide +kernel
+    wirkung98 .offen musterEinleitung97 none 101 = .besteht ∧ wirkung98 .offen musterEinleitung97 none 100 = .nichtGeregelt ∧
+    wirkung98 .offen musterEinleitung97 none 99 = .nichtGeregelt ∧
+    wirkung98 .offen musterEinleitung97 (some ⟨90, 200⟩) 150 = .nichtGeregelt ∧
+    wirkung98 .offen musterEinleitung97 (some ⟨90, 200⟩) 201 = .besteht ∧
+    wirkung98 .offen { musterEinleitung97 with anmerkung := none } none 101 = .nichtGeregelt ∧
+    wirkung98 .offen { musterEinleitung97 with gegenstand := .superaedifikat } none 101 = .nichtGeregelt ∧
+    wirkung98 .offen { musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen ∧
+    wirkung98 .offen { musterEinleitung97 with gegenstand := .anteil true } none 101 = .offen ∧
+    wirkung98 .nein { musterEinleitung97 with gegenstand := .baurecht } none 101 = .besteht ∧
+    wirkung98 .ja { musterEinleitung97 with gegenstand := .anteil false } none 101 = .nichtGeregelt ∧
+    wirkung98 .nein { musterEinleitung97 with gegenstand := .superaedifikat } none 101 = .nichtGeregelt ∧
+    wirkung98 .offen { musterEinleitung97 with gegenstand := .baurecht } none 100 = .nichtGeregelt := by decide +kernel
 
 /-- **§ 98 Abs 4:** Nicht eingetragen, Bewilligung nach § 335 angemerkt: kein Hindernis (`ausgeschlossen`); nicht angemerkt oder eingetragen: ‚nicht geregelt‘. -/
 theorem eigentum98_beispiele :
@@ -566,25 +590,31 @@ theorem mangel98a_beispiele :
     mangel98a true true true = [] ∧ mangel98a true false false = [.keineZustellungVerpflichteter, .keinHinweis] ∧
     mangel98a false true true = [.keineZustellungGlaeubiger] := by decide
 
-/-- **§ 98a Satz 2:** Zustellung an den Verpflichteten am 9. 12. 2026: eine nicht ordentliche Rechtshandlung über die Liegenschaft am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. unwirksam; eine ordentliche ‚nicht geregelt‘, offen `offen`; eine, die die Liegenschaft nicht betrifft, ‚nicht geregelt‘ (auch am Zustelltag). Ohne Zustellung ‚nicht geregelt‘; Zustellung vor der Bewilligung: `none`. -/
+/-- **§ 98a Satz 2:** Zustellung an den Verpflichteten am 9. 12. 2026: eine nicht ordentliche Rechtshandlung über die Liegenschaft am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. unwirksam; eine ordentliche ‚nicht geregelt‘, offen `offen`; eine, die die Liegenschaft nicht betrifft, ‚nicht geregelt‘ (auch am Zustelltag). Ohne Zustellung ‚nicht geregelt‘; Zustellung vor der Bewilligung: `none`. Baurecht nach § 131: offen `offen`, nichts anderes bestimmt wie die Liegenschaft; Superädifikat und Anteil mit anderer Bestimmung nicht geregelt. -/
 theorem unwirksam98a_beispiele :
-    unwirksam98a musterEinleitung97 (kt 2026 12 8) true .nein = some .nichtGeregelt ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 9) true .nein = some .offen ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 10) true .nein = some .besteht ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 10) true .ja = some .nichtGeregelt ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 10) true .offen = some .offen ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 10) false .nein = some .nichtGeregelt ∧
-    unwirksam98a musterEinleitung97 (kt 2026 12 9) false .nein = some .nichtGeregelt ∧
-    unwirksam98a { musterEinleitung97 with zustellungVerpflichteter := none } (kt 2026 12 10) true .nein = some .nichtGeregelt ∧
-    unwirksam98a { musterEinleitung97 with zustellungVerpflichteter := some (kt 2026 11 30) } (kt 2026 12 10) true .nein = none := by
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 8) true .nein = some .nichtGeregelt ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 9) true .nein = some .offen ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 10) true .nein = some .besteht ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 10) true .ja = some .nichtGeregelt ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 10) true .offen = some .offen ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 10) false .nein = some .nichtGeregelt ∧
+    unwirksam98a .offen musterEinleitung97 (kt 2026 12 9) false .nein = some .nichtGeregelt ∧
+    unwirksam98a .offen { musterEinleitung97 with zustellungVerpflichteter := none } (kt 2026 12 10) true .nein = some .nichtGeregelt ∧
+    unwirksam98a .offen { musterEinleitung97 with zustellungVerpflichteter := some (kt 2026 11 30) } (kt 2026 12 10) true .nein = none ∧
+    unwirksam98a .offen { musterEinleitung97 with gegenstand := .baurecht } (kt 2026 12 10) true .nein = some .offen ∧
+    unwirksam98a .nein { musterEinleitung97 with gegenstand := .baurecht } (kt 2026 12 10) true .nein = some .besteht ∧
+    unwirksam98a .ja { musterEinleitung97 with gegenstand := .superaedifikat } (kt 2026 12 10) true .nein = some .nichtGeregelt ∧
+    unwirksam98a .ja { musterEinleitung97 with gegenstand := .anteil true } (kt 2026 12 9) true .nein = some .nichtGeregelt := by
   decide +kernel
 
-/-- **Satz (§ 98a Satz 2, für alle Tage):** Ist die Bewilligung dem Verpflichteten an einem Tag nach der Bewilligung zugestellt, ist jede Rechtshandlung nach diesem Tag, die die Liegenschaft betrifft und feststehend nicht zur ordentlichen Verwaltung gehört, den Gläubigern gegenüber unwirksam. -/
-theorem unwirksam98a_ab_zustellung (g : Gegenstand97) (b z t : KalenderTag) (a : Option Nat)
-    (hb : b.val.toTag ≤ z.val.toTag) (ht : z.val.toTag < t.val.toTag) :
-    unwirksam98a ⟨g, b, some z, a⟩ t true .nein = some .besteht := by
+/-- **Satz (§ 98a Satz 2 mit § 131, für alle Tage und Gegenstände):** Ist die Bewilligung dem Verpflichteten an einem Tag nach der Bewilligung zugestellt, ist jede Rechtshandlung nach diesem Tag, die das Objekt betrifft und feststehend nicht zur ordentlichen Verwaltung gehört, den Gläubigern gegenüber unwirksam: bei der Liegenschaft stets, bei den übrigen Gegenständen, wenn das Gesetz nichts anderes bestimmt. -/
+theorem unwirksam98a_ab_zustellung (w : Wertung) (g : Gegenstand97) (hg : g = .liegenschaft ∨ w = .nein) (b z t : KalenderTag)
+    (a : Option Nat) (hb : b.val.toTag ≤ z.val.toTag) (ht : z.val.toTag < t.val.toTag) :
+    unwirksam98a w ⟨g, b, some z, a⟩ t true .nein = some .besteht := by
   have h1 : ¬ t.val.toTag < z.val.toTag := by omega
   have h2 : ¬ t.val.toTag = z.val.toTag := by omega
-  simp [unwirksam98a, Einleitung97.moeglich, hb, h1, h2, folgeWenn, Wertung.nicht]
+  rcases hg with rfl | rfl
+  · simp [unwirksam98a, Einleitung97.moeglich, hb, h1, h2, folgeWenn, Wertung.nicht, liegenschaft131]
+  · cases g <;> simp [unwirksam98a, Einleitung97.moeglich, hb, h1, h2, folgeWenn, Wertung.nicht, liegenschaft131]
 
 end AustrianLawLean.EO.Zwangsverwaltung97

@@ -228,6 +228,19 @@
       "dateien": [
         "AustrianLawLean/EO/Pfandrecht88.lean"
       ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12025573",
+      "hash": "sha256:f4ac7ffdc004c7a65b3f96a298bff7be9c86373b834117bd14d2a71c1344112f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Versteigerung133.lean"
+      ]
     }
   ],
   "judikatur": [

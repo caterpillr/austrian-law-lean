@@ -99,7 +99,7 @@ Das Modul `Bestellung99` bildet §§ 99 bis 101 EO in Definitionen und Sätzen a
 **Annahmen:**
 
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`, sonst ‚nicht geregelt‘); ‚keinen neuen Verwalter‘, ‚ist nicht zu veranlassen‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
-* Tage als `KalenderTag`. Erlag, Zustellung, Übergabe, Genehmigung, Auftrag, Ersuchen, Ernennung, Verständigung, Rechtskraft, Gericht des Antrags, angewendeter Vorbehalt, ein anderer Antrag mit Zustimmung des Verpflichteten und ob nach § 110 jemand aufgefordert wurde sind Tatsachen; der Restbetrag aus der Schlussrechnung ist Eingabe in Cent; das Exekutionsobjekt (Anteil ohne Wohnungseigentum) kommt als `Zwangsverwaltung97.Gegenstand97`; Undurchführbarkeit und Beseitigbarkeit sind Wertungen; der Ablauf der Frist rechnet aus Zustellung, Tagen und Tag des Dartuns; der voraussichtlich pfändbare Jahresbetrag ist Eingabe (Prognose).
+* Tage als `KalenderTag`. Erlag, Zustellung, Übergabe, Genehmigung, Auftrag, Ersuchen, Ernennung, Verständigung, Rechtskraft, Gericht des Antrags, angewendeter Vorbehalt, ein anderer Antrag mit Zustimmung des Verpflichteten und ob nach § 110 jemand aufgefordert wurde sind Tatsachen; der Restbetrag aus der Schlussrechnung ist Eingabe in Cent; das Exekutionsobjekt (Anteil ohne Wohnungseigentum) kommt als `Zwangsverwaltung97.Gegenstand97`; Undurchführbarkeit, Beseitigbarkeit und ob das Gesetz bei Anteil und Baurecht anderes bestimmt (§ 131, für die Löschung der Anmerkung) sind Wertungen; der Ablauf der Frist rechnet aus Zustellung, Tagen und Tag des Dartuns; der voraussichtlich pfändbare Jahresbetrag ist Eingabe (Prognose).
 * Unmögliche Eingaben ergeben `none`: Forderung null (`aufschiebung99b`), Frist von null Tagen und Dartun vor der Zustellung (`abweisung101`, `einstellung101`).
 
 ## Mutationstest
@@ -117,6 +117,8 @@ Handmutanten (Definitionen ohne Killer oder ohne gültigen Mutanten): `bekanntma
 Nachlauf nach dem Review (Abtretung vor der Zustellung ‚nicht geregelt‘, Frist des § 101 Satz 3 über `Saeumnis55a.fristVersaeumt56`, zwei Sätze gestrichen) mit `--def` für die geänderten und berührten Definitionen (`enthaltungNach99`, `enthaltung99`, `einstellung101`, `folge99c`, `folge130`, `nachAufschiebung99`): 35 Mutanten, 29 gültig, 26 getötet, 3 überlebt, 6 ungültig (Typfehler im Mutanten, keine Störung durch parallele Builds). Die drei Überlebenden sind die oben begründeten gleichwertigen Mutanten von `enthaltung99`.
 
 Nachlauf nach dem Review von Paket 8 (`folge130` wie `Einstellung128.einstellungsfolge130`: Löschung über `Zwangsverwaltung97.anmerkung98`, Anweisung je Art mit der Aufforderung nach § 110, Herausgabe nur bei einem Restbetrag), `--def` für `folge130` und `folge99c`, `-j 1`: 14 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 2 ungültig (Typfehler im Mutanten). Handmutanten unter `~/scratch/eo/tmp-Bestellung99/` mit den drei früheren Fassungen (Löschung stets `besteht`, Anweisung zur Verständigung ohne Aufforderung `besteht`, Herausgabe ohne Restbetrag `besteht`): alle drei brechen `folge99c_beispiele`.
+
+Nachlauf in Paket 9 (`folge130` und `folge99c` mit der Wertung nach § 131 für die Löschung der Anmerkung, neue Beispiele für Baurecht und Anteil in `folge99c_beispiele`), `--def` für beide, `-j 1`: 15 Mutanten, 12 gültig, 12 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition).
 
 ## Nicht modelliert
 
@@ -314,16 +316,16 @@ inductive Folge99c where
   | herausgabeDesRestbetrags
   deriving DecidableEq, Repr
 
-/-- **§ 130 (sinngemäß über § 99c Satz 3):** Die Folge, wenn der Aufschiebungsbeschluss an die Stelle des Einstellungsbeschlusses tritt. Rechtskraft, Exekutionsobjekt, anderer Antrag des betreibenden Gläubigers mit Zustimmung des Verpflichteten und ob nach § 110 jemand aufgefordert wurde sind Tatsachen; der Restbetrag aus der Schlussrechnung in Cent. Abs 1: Verpflichteter und betreibender Gläubiger stets zu verständigen; Verwalter, Abgabenorgane und die Miteigentümer des § 99 Abs 2 (`zustellung99`) nach Eintritt der Rechtskraft (vorher ‚nicht geregelt‘). Abs 2: mit Rechtskraft erlangt der Verpflichtete die Befugnisse wieder; die ‚bücherliche Löschung der Anmerkung‘ nur, wo § 98 Abs 1 eine bücherliche Anmerkung anordnet (`Zwangsverwaltung97.anmerkung98`; beim Superädifikat ‚nicht geregelt‘); den Verwalter anzuweisen zur Übergabe und zur Schlussrechnung stets, zur Verständigung ‚jener Personen, die gemäß § 110 … aufgefordert wurden‘, nur wenn es solche gibt (sonst ‚nicht geregelt‘); ein Restbetrag über null ist dem Verpflichteten herauszugeben, ‚sofern der betreibende Gläubiger mit Zustimmung des Verpflichteten nichts anderes beantragt‘ (sonst und ohne Restbetrag ‚nicht geregelt‘). Rechnet für alle Eingaben wie das Original `Einstellung128.einstellungsfolge130` (`Einstellung128.folge130_wie_99`). Die Sätze 1 und 2 des § 99c sind keine Folgen des § 130 (‚nicht geregelt‘).
+/-- **§ 130 (sinngemäß über § 99c Satz 3):** Die Folge, wenn der Aufschiebungsbeschluss an die Stelle des Einstellungsbeschlusses tritt. Rechtskraft, Exekutionsobjekt, anderer Antrag des betreibenden Gläubigers mit Zustimmung des Verpflichteten und ob nach § 110 jemand aufgefordert wurde sind Tatsachen; der Restbetrag aus der Schlussrechnung in Cent. Abs 1: Verpflichteter und betreibender Gläubiger stets zu verständigen; Verwalter, Abgabenorgane und die Miteigentümer des § 99 Abs 2 (`zustellung99`) nach Eintritt der Rechtskraft (vorher ‚nicht geregelt‘). Abs 2: mit Rechtskraft erlangt der Verpflichtete die Befugnisse wieder; die ‚bücherliche Löschung der Anmerkung‘ nur, wo § 98 Abs 1 eine bücherliche Anmerkung anordnet (`Zwangsverwaltung97.anmerkung98`; beim Superädifikat ‚nicht geregelt‘; bei Anteil und Baurecht nach § 131 mit der Wertung, ob das Gesetz anderes bestimmt, als Eingabe); den Verwalter anzuweisen zur Übergabe und zur Schlussrechnung stets, zur Verständigung ‚jener Personen, die gemäß § 110 … aufgefordert wurden‘, nur wenn es solche gibt (sonst ‚nicht geregelt‘); ein Restbetrag über null ist dem Verpflichteten herauszugeben, ‚sofern der betreibende Gläubiger mit Zustimmung des Verpflichteten nichts anderes beantragt‘ (sonst und ohne Restbetrag ‚nicht geregelt‘). Rechnet für alle Eingaben wie das Original `Einstellung128.einstellungsfolge130` (`Einstellung128.folge130_wie_99`). Die Sätze 1 und 2 des § 99c sind keine Folgen des § 130 (‚nicht geregelt‘).
     * Keine Stelle des § 99c allein; Verweisziel für `folge99c`. -/
-def folge130 (rechtskraeftig : Bool) (g : Zwangsverwaltung97.Gegenstand97) (andererAntrag aufgefordert110 : Bool) (restbetrag : Nat) :
+def folge130 (rechtskraeftig : Bool) (g : Zwangsverwaltung97.Gegenstand97) (andersBestimmt : Wertung) (andererAntrag aufgefordert110 : Bool) (restbetrag : Nat) :
     Folge99c → Ausgang
   | .verstaendigung .betreibenderGlaeubiger => .besteht
   | .verstaendigung .verpflichteter => .besteht
   | .verstaendigung .sonstiger => .nichtGeregelt
   | .verstaendigung e => if rechtskraeftig then zustellung99 g e else .nichtGeregelt
   | .befugnisDesVerpflichteten => if rechtskraeftig then .besteht else .nichtGeregelt
-  | .loeschungDerAnmerkung => Zwangsverwaltung97.anmerkung98 g
+  | .loeschungDerAnmerkung => Zwangsverwaltung97.anmerkung98 andersBestimmt g
   | .anweisungDesVerwalters .verstaendigungAufgeforderter => if aufgefordert110 then .besteht else .nichtGeregelt
   | .anweisungDesVerwalters _ => .besteht
   | .herausgabeDesRestbetrags =>
@@ -334,14 +336,14 @@ def folge130 (rechtskraeftig : Bool) (g : Zwangsverwaltung97.Gegenstand97) (ande
     * @key p99c/t1/satz1
     * @key p99c/t1/satz2
     * @key p99c/t1/satz3 -/
-def folge99c (aufschiebung : Ausgang) (rechtskraeftig : Bool) (g : Zwangsverwaltung97.Gegenstand97) (andererAntrag aufgefordert110 : Bool)
+def folge99c (aufschiebung : Ausgang) (rechtskraeftig : Bool) (g : Zwangsverwaltung97.Gegenstand97) (andersBestimmt : Wertung) (andererAntrag aufgefordert110 : Bool)
     (restbetrag : Nat) (f : Folge99c) : Ausgang :=
   let r : Ausgang := match f with
     | .aufhebungVollzogenerAkte => .besteht
     | .pfandrangErhalten => .besteht
     | .loeschungDerAnmerkung => .ausgeschlossen
     | .enthebung => .besteht
-    | _ => folge130 rechtskraeftig g andererAntrag aufgefordert110 restbetrag f
+    | _ => folge130 rechtskraeftig g andersBestimmt andererAntrag aufgefordert110 restbetrag f
   match aufschiebung with
   | .besteht => r
   | .offen => if r = .nichtGeregelt then .nichtGeregelt else .offen
@@ -547,45 +549,48 @@ theorem aufschiebung99b_monoton (w : Bool) (p p' f n : Nat) (v : Option Vorbehal
       · simp [hn] at h
     · simp [hw] at h
 
-/-- **§ 99c (Aufschiebung nach § 45a besteht):** vollzogene Akte aufgehoben, Pfandrang erhalten, keine Löschung der Anmerkung, Enthebung; im Übrigen § 130: Gläubiger und Verpflichteter verständigt, Verwalter erst nach Rechtskraft, Miteigentümer nur beim Anteil ohne Wohnungseigentum; Befugnis des Verpflichteten nach Rechtskraft; Anweisungen zur Übergabe und Schlussrechnung stets, zur Verständigung der nach § 110 Aufgeforderten nur, wenn es sie gibt; beim Superädifikat keine bücherliche Löschung nach § 130; Restbetrag von 500 Euro oder einem Cent an den Verpflichteten, außer anderem Antrag; ohne Restbetrag ‚nicht geregelt‘. Aufschiebung `offen`: `offen`; keine Aufschiebung: ‚nicht geregelt‘. -/
+/-- **§ 99c (Aufschiebung nach § 45a besteht):** vollzogene Akte aufgehoben, Pfandrang erhalten, keine Löschung der Anmerkung, Enthebung; im Übrigen § 130: Gläubiger und Verpflichteter verständigt, Verwalter erst nach Rechtskraft, Miteigentümer nur beim Anteil ohne Wohnungseigentum; Befugnis des Verpflichteten nach Rechtskraft; Anweisungen zur Übergabe und Schlussrechnung stets, zur Verständigung der nach § 110 Aufgeforderten nur, wenn es sie gibt; beim Superädifikat keine bücherliche Löschung nach § 130, beim Baurecht und beim Anteil nach § 131 je nach Wertung (ohne andere Bestimmung `besteht`, offen `offen`, anders bestimmt ‚nicht geregelt‘); Restbetrag von 500 Euro oder einem Cent an den Verpflichteten, außer anderem Antrag; ohne Restbetrag ‚nicht geregelt‘. Aufschiebung `offen`: `offen`; keine Aufschiebung: ‚nicht geregelt‘. -/
 theorem folge99c_beispiele :
-    folge99c .besteht false .liegenschaft false true 50000 .aufhebungVollzogenerAkte = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 .pfandrangErhalten = .besteht ∧
-    folge130 true .liegenschaft false true 50000 .loeschungDerAnmerkung = .besteht ∧
-    folge99c .besteht true .liegenschaft false true 50000 .loeschungDerAnmerkung = .ausgeschlossen ∧
-    folge99c .besteht false .liegenschaft false true 50000 .enthebung = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 (.verstaendigung .betreibenderGlaeubiger) = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 (.verstaendigung .verpflichteter) = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 (.verstaendigung .verwalter) = .nichtGeregelt ∧
-    folge99c .besteht true .liegenschaft false true 50000 (.verstaendigung .verwalter) = .besteht ∧
-    folge99c .besteht true .liegenschaft false true 50000 (.verstaendigung .abgabenorgan) = .besteht ∧
-    folge99c .besteht true .liegenschaft false true 50000 (.verstaendigung .miteigentuemer) = .nichtGeregelt ∧
-    folge99c .besteht true (.anteil false) false true 50000 (.verstaendigung .miteigentuemer) = .besteht ∧
-    folge99c .besteht true (.anteil false) false true 50000 (.verstaendigung .sonstiger) = .nichtGeregelt ∧
-    folge99c .besteht false .liegenschaft false true 50000 .befugnisDesVerpflichteten = .nichtGeregelt ∧
-    folge99c .besteht true .liegenschaft false true 50000 .befugnisDesVerpflichteten = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 (.anweisungDesVerwalters .uebergabe) = .besteht ∧
-    folge99c .besteht false .liegenschaft false false 50000 (.anweisungDesVerwalters .schlussrechnung) = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 50000 (.anweisungDesVerwalters .verstaendigungAufgeforderter) = .besteht ∧
-    folge99c .besteht false .liegenschaft false false 50000 (.anweisungDesVerwalters .verstaendigungAufgeforderter) = .nichtGeregelt ∧
-    folge130 true .superaedifikat false true 50000 .loeschungDerAnmerkung = .nichtGeregelt ∧
-    folge99c .besteht false .liegenschaft false true 50000 .herausgabeDesRestbetrags = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 1 .herausgabeDesRestbetrags = .besteht ∧
-    folge99c .besteht false .liegenschaft false true 0 .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    folge99c .besteht false .liegenschaft true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    folge99c .offen false .liegenschaft false true 50000 .enthebung = .offen ∧
-    folge99c .offen false .liegenschaft true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    folge99c .nichtGeregelt false .liegenschaft false true 50000 .enthebung = .nichtGeregelt ∧
-    folge99c .ausgeschlossen false .liegenschaft false true 50000 .aufhebungVollzogenerAkte = .nichtGeregelt := by decide
+    folge99c .besteht false .liegenschaft .nein false true 50000 .aufhebungVollzogenerAkte = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 .pfandrangErhalten = .besteht ∧
+    folge130 true .liegenschaft .nein false true 50000 .loeschungDerAnmerkung = .besteht ∧
+    folge99c .besteht true .liegenschaft .nein false true 50000 .loeschungDerAnmerkung = .ausgeschlossen ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 .enthebung = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 (.verstaendigung .betreibenderGlaeubiger) = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 (.verstaendigung .verpflichteter) = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 (.verstaendigung .verwalter) = .nichtGeregelt ∧
+    folge99c .besteht true .liegenschaft .nein false true 50000 (.verstaendigung .verwalter) = .besteht ∧
+    folge99c .besteht true .liegenschaft .nein false true 50000 (.verstaendigung .abgabenorgan) = .besteht ∧
+    folge99c .besteht true .liegenschaft .nein false true 50000 (.verstaendigung .miteigentuemer) = .nichtGeregelt ∧
+    folge99c .besteht true (.anteil false) .nein false true 50000 (.verstaendigung .miteigentuemer) = .besteht ∧
+    folge99c .besteht true (.anteil false) .nein false true 50000 (.verstaendigung .sonstiger) = .nichtGeregelt ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 .befugnisDesVerpflichteten = .nichtGeregelt ∧
+    folge99c .besteht true .liegenschaft .nein false true 50000 .befugnisDesVerpflichteten = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 (.anweisungDesVerwalters .uebergabe) = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false false 50000 (.anweisungDesVerwalters .schlussrechnung) = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 (.anweisungDesVerwalters .verstaendigungAufgeforderter) = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false false 50000 (.anweisungDesVerwalters .verstaendigungAufgeforderter) = .nichtGeregelt ∧
+    folge130 true .superaedifikat .nein false true 50000 .loeschungDerAnmerkung = .nichtGeregelt ∧
+    folge130 true .baurecht .nein false true 50000 .loeschungDerAnmerkung = .besteht ∧
+    folge130 true .baurecht .offen false true 50000 .loeschungDerAnmerkung = .offen ∧
+    folge130 true (.anteil false) .ja false true 50000 .loeschungDerAnmerkung = .nichtGeregelt ∧
+    folge99c .besteht false .liegenschaft .nein false true 50000 .herausgabeDesRestbetrags = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 1 .herausgabeDesRestbetrags = .besteht ∧
+    folge99c .besteht false .liegenschaft .nein false true 0 .herausgabeDesRestbetrags = .nichtGeregelt ∧
+    folge99c .besteht false .liegenschaft .nein true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
+    folge99c .offen false .liegenschaft .nein false true 50000 .enthebung = .offen ∧
+    folge99c .offen false .liegenschaft .nein true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
+    folge99c .nichtGeregelt false .liegenschaft .nein false true 50000 .enthebung = .nichtGeregelt ∧
+    folge99c .ausgeschlossen false .liegenschaft .nein false true 50000 .aufhebungVollzogenerAkte = .nichtGeregelt := by decide
 
 /-- **Abweichung von § 43 Abs 1 (`EO.Aufschiebung42`) und Abgleich mit `EO.Zahlungsvereinbarung45a`:** Übergabe am 1. 12., Aufschiebungsansuchen am 9. 12. 2026: nach § 43 Abs 1 bleibt der Vollzug bestehen; bei der Aufschiebung nach § 45a (Antrag des Gläubigers, Zahlungsvereinbarung) wird er nach § 99c aufgehoben und der Verwalter enthoben. Ist die Zahlungsvereinbarung offen, ist auch die Enthebung `offen`. -/
 theorem folge99c_und_43 :
     Aufschiebung42.bestehenBleiben43 false (kt 2026 12 1) (kt 2026 12 9) = .besteht ∧
     Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .ja = .besteht ∧
-    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .ja) false .liegenschaft false true 50000 .aufhebungVollzogenerAkte
+    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .ja) false .liegenschaft .nein false true 50000 .aufhebungVollzogenerAkte
       = .besteht ∧
-    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .ja) false .liegenschaft false true 50000 .enthebung = .besteht ∧
-    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .offen) false .liegenschaft false true 50000 .enthebung = .offen := by
+    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .ja) false .liegenschaft .nein false true 50000 .enthebung = .besteht ∧
+    folge99c (Zahlungsvereinbarung45a.aufschiebungBeide45a .geldforderung true .nein .offen) false .liegenschaft .nein false true 50000 .enthebung = .offen := by
   decide
 
 /-- **§ 99c Satz 3, Lesarten:** Nach der einen ist ein anderer Verwalter zu bestellen (§ 80c Abs 4 Satz 1), nach der anderen sagt § 79 Abs 4 nichts; beide zusammen `offen`. -/
