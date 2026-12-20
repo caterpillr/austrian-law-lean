@@ -540,6 +540,71 @@
         "AustrianLawLean/VerG/Statuten.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40274681",
+      "hash": "sha256:45a23998a48b222dbd0819ba25c933899aad4934309caa6ce1c5dd0ca4129564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "NOR40186000",
+      "hash": "sha256:230f3fda3e4316917aa89798580f8fecf6f89cb48e00e7a1b7e1358dcca62fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12057374",
+      "hash": "sha256:4e11aa0a8db9cf737599a9cf8a63b5389795a415c260016da6a37de20a028bec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40274682",
+      "hash": "sha256:b3bb8d2d1b0155d36fc2ae85709cbf92c20f6bd81faedf6511e485af3d44c8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "323",
+      "dokumentnummer": "NOR40279883",
+      "hash": "sha256:25278aec4a60ddf88acc5811b6a02abfbfa4a627cc5c925db13e190e2d5ea16a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
     }
   ],
   "judikatur": [

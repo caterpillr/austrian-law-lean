@@ -34,9 +34,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
-        "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
     {
@@ -68,8 +68,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/UStG/Vorsteuer.lean",
-        "AustrianLawLean/Pruefungen/Rechnung.lean"
+        "AustrianLawLean/Pruefungen/Rechnung.lean",
+        "AustrianLawLean/UStG/Vorsteuer.lean"
       ]
     },
     {
@@ -151,6 +151,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/EAG/Steuerfolgen.lean",
         "AustrianLawLean/Faelle/Energiegemeinschaften.lean"
       ],
@@ -323,6 +324,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
         "AustrianLawLean/UStG/Aufzeichnung.lean"
       ]
     },

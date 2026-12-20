@@ -2,6 +2,7 @@ import AustrianLawLean.ElAbgG.Jahresabrechnung
 import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
 import AustrianLawLean.UmgrStG.UebertragungUndGruendung
+import AustrianLawLean.BAO.AufzeichnungenUndKasse
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1211,5 +1212,14 @@ theorem steuerfrage_zurechnung1 :
     **Antwort:** Für diese Eingaben gilt der Ersatzstichtag. -/
 theorem steuerfrage_zurechnung2 :
     AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true (some true) = some .ersatzstichtag := by decide +kernel
+/-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
+    **Antwort:** Nein, die unmittelbare Barzahlung schließt diesen Weg aus. -/
+theorem steuerfrage_onlineKassenausnahme1 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = false := by decide +kernel
+
+/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung begünstigt?
+    **Antwort:** Ja, hier geht es allein um die Registrierkasse. -/
+theorem steuerfrage_onlineKassenausnahme2 :
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = true := by decide +kernel
 
 end AustrianLawLean.Fragen
