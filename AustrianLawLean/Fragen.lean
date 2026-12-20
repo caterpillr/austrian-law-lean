@@ -7,6 +7,7 @@ import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.AnlagenUndFahrzeuge
 import AustrianLawLean.BAO.ErhebungUndNachweise
+import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1261,5 +1262,14 @@ theorem steuerfrage_konsens1 :
     **Antwort:** Beide Lesarten ergeben 2031. -/
 theorem steuerfrage_konsens2 :
     AustrianLawLean.Einhebungsvergleich.konsens 2024 [] 2031 = some 2031 := by decide +kernel
+/-- **Frage:** Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?
+    **Antwort:** Für den Nullfall wird kein Termin ausgegeben. -/
+theorem steuerfrage_zahlung1 :
+    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 10 0 0 = .keinUmsatz := by decide +kernel
+
+/-- **Frage:** Wie behandelt das Modell einen Monat 13?
+    **Antwort:** Es weist die Eingabe zurück. -/
+theorem steuerfrage_zahlung2 :
+    AustrianLawLean.Werbungstermine.zahlung .klassisch 2026 13 0 1 = .ungueltig := by decide +kernel
 
 end AustrianLawLean.Fragen

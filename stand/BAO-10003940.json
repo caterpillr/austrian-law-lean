@@ -150,6 +150,7 @@
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
@@ -329,6 +330,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Abgabentermine.lean",
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",

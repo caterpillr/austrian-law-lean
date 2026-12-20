@@ -119,6 +119,7 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Wie hoch ist der pauschale Grundanteil bei 100.000 Einwohnern und elf Einheiten?** Bei anwendbarer Pauschale und 400 Euro je Quadratmeter sind es 30 Prozent. (`steuerfrage_grundProzent1`)
 - **Reicht eine Fahrtaufzeichnung ohne Zweck?** Im geprüften Nachweisschema fehlt dann eine Angabe. (`steuerfrage_nachweis1`)
 - **Ändert die Amtshandlung 2030 das Ende der Einhebungsverjährung?** Bei Fälligkeit 2024 und Festsetzungsende 2031 unterscheiden sich die Lesarten. (`steuerfrage_konsens1`)
+- **Entsteht im laufenden Modell bei null Werbeabgabe ein Zahlungstermin?** Für den Nullfall wird kein Termin ausgegeben. (`steuerfrage_zahlung1`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

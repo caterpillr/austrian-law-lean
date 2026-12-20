@@ -492,6 +492,7 @@ import AustrianLawLean.BAO.ErhebungUndNachweise
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.BAO.Saeumnis
 import AustrianLawLean.BAO.Schenkungsmeldung
+import AustrianLawLean.BAO.SelbstberechneteAbgaben
 import AustrianLawLean.BAO.Verjaehrung
 import AustrianLawLean.BAO.Verwaltungskostenbeitrag
 import AustrianLawLean.BAO.Wiederaufnahme
