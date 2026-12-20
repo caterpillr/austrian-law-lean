@@ -25,6 +25,10 @@ Weitere Bezugspunkte, jeweils nur im beschriebenen Umfang:
 Der Wortlaut und die Randnummern dieser Entscheidungen sind für dieses Modul nicht abgefragt; die Angaben sind Anwendung im Modell, kein Rechtssatz.
 * VwGH 28. 6. 2017, Ro 2015/15/0039 (ECLI:AT:VWGH:2017:RO2015150039.J00) und Ro 2015/15/0016 (Rn 11–12), Frage der nachgereichten UID des Leistungsempfängers: **Anwendung** (nicht im Rechtssatz): Das Modell stellt zwei Lesarten des Abzugstags gegenüber, den Rückbezug auf die ursprüngliche Rechnung und den Berichtigungszeitpunkt. Fremdbelege nach Ro 2019/13/0030 bleiben gesondert zu würdigen.
 
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 94 Mutanten, 84 gültig, 83 getötet, 1 überlebt, 10 ungültig. Der überlebende Mutant vertauscht die Argumente der symmetrischen Hilfsfunktion `spaeter` und ist gleichwertig.
+
 ## Nicht modelliert
 Nur der jeweils angegebene Nachweisweg. Der vollständige Anspruch und andere Belegarten werden hier nicht entschieden.
 Die ausgewiesenen Stellen sind Bezugspunkte der jeweiligen Teilprüfung.
@@ -406,7 +410,11 @@ example :
     selbstabrechnung {kleinunternehmer := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
     selbstabrechnung {reverseCharge := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
     selbstabrechnung {} {gesamtbetrag := 1200} false true true true true 200 0 = .nichtAnwendbar ∧
-    selbstabrechnung {} {gesamtbetrag := 100} true true true true true 200 0 = .unplausibel := by decide
+    selbstabrechnung {} {gesamtbetrag := 100} true true true true true 200 0 = .unplausibel ∧
+    selbstabrechnung {} {gesamtbetrag := 200} true true true true true 200 0 = .unplausibel ∧
+    selbstabrechnung {} {gesamtbetrag := 201} true true true true true 200 0 = .wirksam 200 ∧
+    selbstabrechnung {} {gesamtbetrag := 1200} true true true true true 1 0 = .wirksam 1 ∧
+    selbstabrechnung {} {gesamtbetrag := 1200} true true true true true 0 0 = .unplausibel := by decide
 
 /-- Abzugstage: Bis zur Grenze gibt es keinen Mangel, darüber stehen die zwei Lesarten nebeneinander, bei fehlender
     Voraussetzung der Rückwirkung, erstmaligem Steuerausweis und anderen Mängeln bleibt es offen. Entsteht der Anspruch
