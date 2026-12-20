@@ -1086,7 +1086,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1099,7 +1100,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1112,7 +1114,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
@@ -1125,7 +1128,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/UGB/OGGewinnVertretung.lean"
+        "AustrianLawLean/UGB/OGGewinnVertretung.lean",
+        "AustrianLawLean/UGB/OGGewinnVertretungAllaussagen.lean"
       ]
     },
     {
