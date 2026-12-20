@@ -39,7 +39,8 @@
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/Rechnung.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
-        "AustrianLawLean/UStG/Vorsteuer.lean"
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {
@@ -77,7 +78,8 @@
         "AustrianLawLean/Pruefungen/Rechnung.lean",
         "AustrianLawLean/UStG/Anzahlungsabgleich.lean",
         "AustrianLawLean/UStG/RechnungUndTarif.lean",
-        "AustrianLawLean/UStG/Vorsteuer.lean"
+        "AustrianLawLean/UStG/Vorsteuer.lean",
+        "AustrianLawLean/UStG/Warenuebergang.lean"
       ]
     },
     {

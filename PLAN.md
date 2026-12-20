@@ -429,3 +429,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 ## Steuerrecht – weitere Modellgrenzen
 
 - [ ] Anzahlungen und Endrechnungen (`AustrianLawLean/UStG/Anzahlungsabgleich.lean`). Die Belegidentität muss verlässlich sein. Mehrere Sätze, Rückzahlungen und nicht auflösbare taggleiche Abfolgen bleiben gesonderte Fälle. Ergänzt den Ratenfall nach Leistung aus #1182. Die erstmalige Ausübung setzt Rechnungsbesitz voraus. EuGH C-152/02 Terra Baubedarf betrifft keine rückwirkende Berichtigung. Liegt das Quartalsende nach dem Leistungsmonat, bleibt das Verhältnis zu Satz 1 offen. Bei nicht stornierten Teilrechnungen ist § 11 Abs 12 separat zu prüfen. Unterschiedliche Centreste bei vollständig abgesetztem Netto bleiben offen.
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Steuerschuld bei inländischen Lieferungen und bestimmten Leistungen (`AustrianLawLean/UStG/Warenuebergang.lean`). KN-Zuordnung, Steuerpflicht und Sonderfälle sind vorzuprüfen. Gemischte Bündel verschiedener Warengruppen bleiben offen. BMF-FAQ zur UStBBKV für getrennt zuordenbare Entgelte. Stand 20.12.2026 gilt Art 199a MwStSystRL bis Ende 2026. RL (EU) 2026/2653 verlängert die Ermächtigung ab 21.12.2026 bis Ende 2030. Die nationale Schwelle folgt daraus nicht.

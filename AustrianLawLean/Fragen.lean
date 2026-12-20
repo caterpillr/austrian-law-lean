@@ -12,6 +12,7 @@ import AustrianLawLean.EStG.KapitalUndKryptomeldung
 import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
 import AustrianLawLean.UStG.Anzahlungsabgleich
+import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1311,5 +1312,14 @@ theorem praxis_Anzahlungsabgleich :
     **Antwort:** Nein, die Abfolge ist offen. -/
 theorem praxis_Anzahlungsabgleich_grenze :
     AustrianLawLean.UStG.Anzahlungsabgleich.steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = none := by decide +kernel
+/-- **Frage:** Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?
+    **Antwort:** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer. -/
+theorem praxis_Warenuebergang :
+    AustrianLawLean.UStG.Warenuebergang.schuld .konsoleLaptopTablet true 500000 = some .empfaenger := by decide +kernel
+
+/-- **Frage:** Werden 3.000 Euro Mobiltelefone und 3.000 Euro Laptops gemeinsam geprüft?
+    **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle. -/
+theorem praxis_Warenuebergang_grenze :
+    AustrianLawLean.UStG.Warenuebergang.gruppen 300000 0 300000 0 = (some .leistender, some .leistender) := by decide +kernel
 
 end AustrianLawLean.Fragen
