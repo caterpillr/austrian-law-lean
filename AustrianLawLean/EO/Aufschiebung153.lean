@@ -103,7 +103,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 
 **Wortlaut:** § 155 Abs 1 EO: „… wenn der durchschnittliche jährliche Ertragsüberschuss aus der Bewirtschaftung der zu versteigernden Liegenschaft hinreicht, um die bei Begründung des Schuldverhältnisses oder nachträglich zwischen dem Gläubiger und Schuldner vereinbarten Annuitäten oder sonstigen Kapitalsabschlagszahlungen samt den laufenden Zinsen zu decken.“ (`NOR40233734`)
 
-**Rechtsprechung:** OGH RS0002913, 3Ob1070/36, 1937-01-19 (zum gleich lautenden früheren § 201): »Der voraussichtliche jährliche Ertragsüberschuß muß nicht nur zur Deckung der für den betreibenden Gläubiger erforderlichen Abstattungen, sondern auch zur Berichtigung der aneren nach den Verteilungsvorschriften der §§ 120 ff EO zu berücksichtigenden Ansprüche ausreichen.« Einzige verzeichnete Entscheidung von 1937, ohne Folgeentscheidung; widersprechende spätere Rechtsprechung ist nicht verzeichnet. Für Abs 2 nennt der Rechtssatz nichts (dort **Folgerung**).
+**Rechtsprechung:** OGH RS0002913, 3Ob1070/36, 1937-01-19 (zum gleich lautenden früheren § 201): »Der voraussichtliche jährliche Ertragsüberschuß muß nicht nur zur Deckung der für den betreibenden Gläubiger erforderlichen Abstattungen, sondern auch zur Berichtigung der aneren nach den Verteilungsvorschriften der §§ 120 ff EO zu berücksichtigenden Ansprüche ausreichen.« Einzige verzeichnete Entscheidung von 1937, ohne Folgeentscheidung; widersprechende spätere Rechtsprechung ist nicht verzeichnet. Für Abs 2 nennt der Rechtssatz nichts (dort **Folgerung**). Fortgeltung nach der Neugliederung durch BGBl. I Nr. 86/2021: Der frühere § 201 (Fassung vom 1. 10. 2000 bis 30. 6. 2021, `NOR40009571`, gelesen) lautet in Abs 1 und 2 wörtlich wie der geltende § 155, bis auf die Schreibweise (‚Capitalsabschlagszahlungen sammt‘, ‚sammt Nebengebüren‘); die Neugliederung hat nur die Nummer geändert. Die alte Schreibweise zeigt, dass der Text seit der Stammfassung unverändert ist (**Folgerung**; die Fassung von 1937 ist nicht eigens gelesen). Die ‚Verteilungsvorschriften der §§ 120 ff EO‘ sind weiter die der Zwangsverwaltung (`Ertraege113`, `Verteilung122`). Der Vergleich trägt die Fortgeltung; eine Lesart-Eingabe ist daher nicht nötig.
 
 **Modell:** `deckung155` vergleicht nach dem Wortlaut den Überschuss (`Ertraege113.ueberschuss121`) mit der Jahresleistung bzw. der Forderung, nach der Rechtsprechung mit dieser samt den vorgehenden Ansprüchen (Eingabe). `deckung155_rechtsprechung_enger` zeigt für alle Eingaben, dass die Rechtsprechung enger ist; `anordnung155_wortlaut_und_rechtsprechung` die Grenze bei 2 000 und 2 000,01 Euro.
 
@@ -136,7 +136,7 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht` bei der Frage nach der Befugnis); ‚nur auf Antrag‘ und ‚bei sonstigem Ausschluss‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚möglich bis‘ = danach `ausgeschlossen`; ‚keinen Kostenersatz‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Pfändbarer Betrag im Jahr, Erträgnisse, Auslagen, Jahresleistung, Forderung samt Nebengebühren und die vorgehenden Ansprüche sind Eingaben (Prognosen); die Deckung durch gepfändete Objekte, die Vergeblichkeit der Kosten, die Merkmale des § 158 und der Wegfall seiner Voraussetzungen sind Wertungen. `Ertraege113.ueberschuss121` zieht die Auslagen mit natürlicher Subtraktion ab: übersteigen sie die Erträgnisse, ist der Überschuss null.
 * Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.
-* Unmögliche Eingaben ergeben `none`: Forderung, Jahresleistung oder Forderung null (`aufschiebung153`, `deckung155`), eine Entscheidung vor dem Beginn auf einen Antrag danach (`aufschiebungNach157`), ein Tag vor dem Einlangen (`fortsetzung158`).
+* Unmögliche Eingaben ergeben `none`: Forderung null bei der Exekution auf wiederkehrende Geldforderungen (`aufschiebung153` über `Bestellung99.aufschiebung99b`), Jahresleistung oder Forderung null (`deckung155`), eine Entscheidung vor dem Beginn auf einen Antrag danach (`aufschiebungNach157`), ein Tag vor dem Einlangen (`fortsetzung158`).
 
 ## Mutationstest
 
@@ -148,6 +148,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Aufschiebu
 * `kosten158` mit verneintem Verlangen: die Sonderregel `ausgeschlossen` geht in `Kosten74.ersatz74` dem Verlangen vor.
 
 Für `vernehmung158` erzeugt das Werkzeug keinen gültigen Mutanten, `kosten158` hat nur den gleichwertigen; die Sätze `vernehmung158_und_45` und `kosten158_nie` bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Aufschiebung153/`): `kosten158` mit ‚nicht geregelt‘ statt `ausgeschlossen` in jeder Richtung (zwei Mutanten) bricht `kosten158_nie`; `vernehmung158` mit ‚nicht geregelt‘ für den Gläubiger oder `besteht` für andere (zwei Mutanten) bricht `vernehmung158_und_45`.
+
+Nachlauf nach dem Review (Forderung null nur noch im Fall der wiederkehrenden Forderungen über `Bestellung99.aufschiebung99b`), `--def aufschiebung153`, `-j 1`: 10 Mutanten, 9 gültig, 9 getötet, 0 überlebt, 1 ungültig.
 
 ## Nicht modelliert
 
@@ -196,13 +198,12 @@ inductive Andere153 where
     * Erster Fall (wiederkehrende Geldforderungen): gleich lautend mit § 99b, gerechnet über `Bestellung99.aufschiebung99b` (pfändbarer Betrag im Jahr mindestens Forderung samt Nebengebühren: Pflicht; mit dem Vorbehalt der §§ 14, 27 Abs 1 und 41 Abs 2 ‚nicht geregelt‘).
     * Zweiter Fall (Sache oder Vermögensrecht): decken die gepfändeten Objekte die Forderung voraussichtlich (Wertung), Pflicht (`besteht`); wendet das Gericht einen der Vorbehalte an, ‚nicht geregelt‘ wie bei § 99b.
     * Satz 2: ‚Bei einer anderen unbeweglichen Sache ist das Verfahren nur auf Antrag aufzuschieben‘: ohne Antrag `ausgeschlossen`, mit ihm wie Satz 1. Wer den Antrag stellt, sagt der Text nicht (Tatsache: ob einer vorliegt). In den übrigen Fällen liest die Rechnung den Antrag nicht (von Amts wegen, `aufschiebung153_antrag_unerheblich`).
-    * Forderung null (kein Betrag): `none`.
+    * Forderung null (kein Betrag): im ersten Fall `none` wie bei `Bestellung99.aufschiebung99b`; im zweiten Fall liest die Rechnung den Betrag nicht.
     * @key p153/t1/satz1
     * @key p153/t1/satz2 -/
 def aufschiebung153 (dieselbeForderung : Bool) (a : Andere153) (forderung nebengebuehren : Nat) (antrag : Bool)
     (vorbehalt : Option Vorbehalt99b) : Option Ausgang :=
-  if forderung = 0 then none
-  else match a with
+  match a with
     | .wiederkehrend p => Bestellung99.aufschiebung99b dieselbeForderung p forderung nebengebuehren vorbehalt
     | .objekt o d =>
       if !dieselbeForderung then some .nichtGeregelt
@@ -443,7 +444,7 @@ theorem aufschiebung153_grenze :
     aufschiebung153 false (.wiederkehrend 120000) 100000 20000 false none = some .nichtGeregelt ∧
     aufschiebung153 true (.wiederkehrend 120000) 0 20000 false none = none := by decide
 
-/-- **§ 153 Satz 1 zweiter Fall und Satz 2:** Exekution auf bewegliche Sachen, Deckung zu erwarten: aufzuschieben, auch ohne Antrag; Deckung offen: `offen`; keine Deckung: ‚nicht geregelt‘. Auf eine andere unbewegliche Sache: ohne Antrag `ausgeschlossen`, mit Antrag aufzuschieben; Vermögensrecht mit Vorbehalt (§ 14) ‚nicht geregelt‘; andere Forderung ‚nicht geregelt‘. -/
+/-- **§ 153 Satz 1 zweiter Fall und Satz 2:** Exekution auf bewegliche Sachen, Deckung zu erwarten: aufzuschieben, auch ohne Antrag; Deckung offen: `offen`; keine Deckung: ‚nicht geregelt‘. Auf eine andere unbewegliche Sache: ohne Antrag `ausgeschlossen`, mit Antrag aufzuschieben; Vermögensrecht mit Vorbehalt (§ 14) ‚nicht geregelt‘; andere Forderung ‚nicht geregelt‘; ohne Angabe eines Betrags (null) wie mit Betrag, denn der zweite Fall liest ihn nicht. -/
 theorem aufschiebung153_beispiele :
     aufschiebung153 true (.objekt .beweglich .ja) 100000 0 false none = some .besteht ∧
     aufschiebung153 true (.objekt .beweglich .offen) 100000 0 false none = some .offen ∧
@@ -452,12 +453,12 @@ theorem aufschiebung153_beispiele :
     aufschiebung153 true (.objekt .unbeweglich .ja) 100000 0 true none = some .besteht ∧
     aufschiebung153 true (.objekt .vermoegensrecht .ja) 100000 0 false (some .p14) = some .nichtGeregelt ∧
     aufschiebung153 false (.objekt .unbeweglich .ja) 100000 0 false none = some .nichtGeregelt ∧
-    aufschiebung153 true (.objekt .beweglich .ja) 0 0 false none = none := by decide
+    aufschiebung153 true (.objekt .beweglich .ja) 0 0 false none = some .besteht := by decide
 
-/-- **§ 153 Satz 2 (‚nur auf Antrag‘, für alle Eingaben):** Bei derselben Forderung über null und einer Exekution auf eine andere unbewegliche Sache ist ohne Antrag die Aufschiebung ausgeschlossen, gleich ob Deckung zu erwarten ist und ob ein Vorbehalt angewendet wird. -/
-theorem aufschiebung153_nur_auf_antrag (d : Wertung) (f n : Nat) (hf : f ≠ 0) (v : Option Vorbehalt99b) :
+/-- **§ 153 Satz 2 (‚nur auf Antrag‘, für alle Eingaben):** Bei derselben Forderung und einer Exekution auf eine andere unbewegliche Sache ist ohne Antrag die Aufschiebung ausgeschlossen, gleich ob Deckung zu erwarten ist und ob ein Vorbehalt angewendet wird. -/
+theorem aufschiebung153_nur_auf_antrag (d : Wertung) (f n : Nat) (v : Option Vorbehalt99b) :
     aufschiebung153 true (.objekt .unbeweglich d) f n false v = some .ausgeschlossen := by
-  simp [aufschiebung153, hf]
+  simp [aufschiebung153]
 
 /-- **§ 153 Satz 1 (von Amts wegen, für alle Eingaben):** Außer bei einer anderen unbeweglichen Sache hängt das Ergebnis nicht davon ab, ob ein Antrag vorliegt. -/
 theorem aufschiebung153_antrag_unerheblich (b : Bool) (a : Andere153) (f n : Nat) (v : Option Vorbehalt99b)

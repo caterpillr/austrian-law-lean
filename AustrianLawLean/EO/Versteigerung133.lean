@@ -191,7 +191,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Liegenschaft‘ und § 238:** §§ 133 bis 139 nennen meist nur die Liegenschaft; § 238 wendet die Bestimmungen über die Zwangsversteigerung von Liegenschaften auf Anteile, Superädifikate und Baurechte an, ‚soweit das Gesetz nichts anderes bestimmt‘. Ob ein Satz mit dem Wort ‚Liegenschaft‘ anderes bestimmt, sagt der Text nicht. Das Modell behandelt das Wort überall gleich (`liegenschaft238`): beim Anteil, beim Baurecht und beim Superädifikat `offen`, wo es bei der Liegenschaft eine Folge gäbe, außer der Satz nennt den Gegenstand selbst (§ 133 Abs 2: Superädifikat; § 137 Abs 2 und § 138 Abs 1 Satz 3: Superädifikate). Gerechnet wird über die gemeinsame Rechnung der Zwangsverwaltung für § 131 (`Zwangsverwaltung97.liegenschaft131`, für alle Eingaben wie `Einstellung128.verweis131`, `liegenschaft238_gegen_zwangsverwaltung`). Dort ist die Wertung, ob das Gesetz anderes bestimmt, Eingabe ohne Voreinstellung; hier setzt `liegenschaft238` sie fest auf `offen`. Grund: Die §§ 133 bis 158 nennen die Liegenschaft an mehr als zwanzig Stellen; eine eigene Eingabe je Stelle trüge die Frage durch alle Definitionen der Versteigerung, ohne dass Text oder gelesene Rechtsprechung sie für eine Stelle beantworten (einzige Ausnahme RS0002784 zum Beitritt beim Anteil, als eigene Sicht in `beitrittNach139`). Mit der Wertung `offen` rechnen Anmerkung, Wirkung gegen Erwerber und Vorrang wie bei der Zwangsverwaltung mit derselben Wertung (`liegenschaft238_gegen_zwangsverwaltung`, `wirkung138_wie_98`, `vorrang138_wie_104`); mit `nein` oder `ja` weicht die Zwangsverwaltung ab (`liegenschaft238_beispiele`).
-* **Anteil in § 133 Abs 1:** Abs 1 nennt den Anteil nicht; § 238 erfasst ihn. `bewilligung133` unterscheidet die Gegenstände nicht (wie `Zwangsverwaltung97.bewilligung97`).
+* **Anteil in § 133 Abs 1:** Abs 1 nennt Liegenschaft, Superädifikat und Baurecht, den Anteil nicht; § 238 erfasst ihn, ‚soweit das Gesetz nichts anderes bestimmt‘. `bewilligung133` rechnet den Anteil deshalb über `liegenschaft238` (`offen`, wo bei der Liegenschaft bewilligt oder ausgeschlossen wäre), anders als `Zwangsverwaltung97.bewilligung97`, das die Gegenstände nicht unterscheidet (dort trägt die Wertung, ob das Objekt dem Verpflichteten gehört, auch den Anteil).
 * **Frist nach § 133 Abs 2 Satz 2:** Der Text nennt keine Folge, wenn das Verzeichnis nicht binnen der Frist vorgelegt wird; die Frist ist darum nicht gerechnet, und die Abweisung aus diesem Grund bleibt nach Satz 1 ausgeschlossen (`verzeichnis133`).
 * **‚Gerichtsvollzieher‘ (§ 134 Satz 2):** § 102 Abs 1 Satz 2 sagt ‚Vollstreckungsorgan‘; das Modell rechnet beide gleich (`superaedifikat134` über `Wirkung102.vorBewilligung102`). Ob § 134 Satz 3 nur für das Superädifikat ohne hinterlegte Urkunde gilt, ist dieselbe Lesart wie in § 102 (`Wirkung102.Lesart102`, beide gerechnet).
 * **Rang nach § 135 und Priorität nach § 138 Abs 1 Satz 2:** Ist die Exekution im Rang des Pfandrechts bewilligt, nimmt das Modell diesen Rang als Zeitpunkt der Priorität (`zeitpunkt138`; **Folgerung** aus dem Wortlaut ‚im Rang dieses Pfandrechts zu bewilligen‘). Den Rang der Anmerkung nach § 335 Abs 3 Satz 3 rechnet das Modell nicht.
@@ -204,11 +204,11 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 ## Befunde
 
 * **Grundtyp (`Einleitung133`, `liegenschaft238`):** für §§ 133 bis 158 (Einstellung und Aufschiebung lesen die Anmerkung und den Gegenstand).
-* **Bewilligung wie bei der Zwangsverwaltung (`bewilligung133_wie_97`, `bewilligung133_beispiele`):** Ohne Hindernis rechnet § 133 Abs 1 für alle Eingaben wie § 97 Abs 1 ohne Last und ohne Abs 4. Ein vorausgehendes Veräußerungsverbot ohne Zustimmung schließt die Zwangsversteigerung nach der Rechtsprechung aus, die Zwangsverwaltung nicht (`verbot133_gegen_97`).
+* **Bewilligung wie bei der Zwangsverwaltung (`bewilligung133_wie_97`, `bewilligung133_beispiele`):** Ohne Hindernis rechnet § 133 Abs 1 für Liegenschaft, Superädifikat und Baurecht für alle Eingaben wie § 97 Abs 1 ohne Last und ohne Abs 4; beim Anteil über § 238 `offen`, wo dort eine Folge bestünde. Ein vorausgehendes Veräußerungsverbot ohne Zustimmung schließt die Zwangsversteigerung nach der Rechtsprechung aus, die Zwangsverwaltung nicht (`verbot133_gegen_97`).
 * **Verzeichnis (`verzeichnis133_beispiele`):** Ohne Verzeichnis ist der Antrag bei Liegenschaft und Superädifikat aus diesem Grund nicht abzuweisen, beim Anteil und Baurecht `offen` (§ 238).
 * **Pfandrecht (`urkunde135_wie_97`, `urkunde135_beispiele`, `rang135_beispiele`):** Außer beim Notariatsakt rechnet § 135 erster Halbsatz für alle Eingaben wie § 97 Abs 3; der Rang des Pfandrechts nur auf Antrag und mit Nachweis der Identität.
 * **Wiederkauf (`ausschluss136_feiertag`, `ausschluss136_grenzen`):** Verständigung zugestellt am 8. 11. 2026, die Monatsfrist endet am Feiertag 8. 12. oder am 9. 12.: ohne Ausübung am 9. 12. `offen`, ab 10. 12. ausgeschlossen. Am Tag der Zustellung ist nichts versäumt.
-* **Kostenvorschuss (`vorschussfrist136_grenzen`):** 27 Tage zu kurz, 28 Tage genügen.
+* **Kostenvorschuss (`vorschussfrist136_grenzen`):** Der Auftrag ist mit der Bewilligung zu erteilen (`vorschussauftrag136`); zur Länge der Frist sind 27 Tage zu kurz (`ausgeschlossen`), ab 28 Tagen sagt das Gesetz nichts mehr (‚nicht geregelt‘, `vorschussfrist136`).
 * **Späterer Erwerber (`wirkung138_wie_98`, `wirkung138_beispiele`, `wirkung138_superaedifikat`):** Für alle Objekte im öffentlichen Buch wirkt die Anmerkung nach dem Wortlaut wie die der Zwangsverwaltung mit offener Wertung nach § 131 (`Zwangsverwaltung97.wirkung98`); beim Superädifikat `offen`, bei der Zwangsverwaltung `besteht` (§ 102 Abs 3, `Wirkung102.gegenErwerber102`).
 * **Priorität (`zeitpunkt138_beispiele`, `vorrang138_wie_104`, `rangvorbehalt138_beispiele`):** Der Vorrang rechnet für alle Gegenstände und Zeitpunkte wie § 104 Abs 1 Satz 2 mit offener Wertung nach § 131, bei Liegenschaft und Superädifikat mit jeder Wertung; ein Rangvorbehalt ohne Gebrauch bis zur Anmerkung bleibt unberücksichtigt, gleicher Zeitpunkt `offen`.
 * **Unwirksamkeit (`unwirksam138_ab_anmerkung`, `unwirksam138_beispiele`):** Nach der Anmerkung ist jede nicht ordentliche Rechtshandlung über die Liegenschaft den Gläubigern und dem Ersteher gegenüber unwirksam (für alle Zeitpunkte, nach dem Wortlaut); § 98a knüpft bei der Zwangsverwaltung an die Zustellung, § 138 Abs 2 an die Anmerkung (`unwirksam138_gegen_98a`).
@@ -226,6 +226,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 133 (54 Treffer; nur die er
 
 Nachlauf (`liegenschaft238` über `Zwangsverwaltung97.liegenschaft131` mit der Wertung `offen`, `anmerkung137` über `Zwangsverwaltung97.anmerkung98` mit derselben Wertung; `liegenschaft238_gegen_zwangsverwaltung` für alle Eingaben, neu `liegenschaft238_beispiele`), `--def` für `liegenschaft238`, `anmerkung137` und `vorrang138`, `-j 1`: 8 Mutanten, 6 gültig, 6 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition).
 
+Nachlauf nach dem Review (`bewilligung133` mit dem Gegenstand, Anteil über `liegenschaft238`; § 136 Abs 2 Satz 1 getrennt in `vorschussauftrag136` und `vorschussfrist136`, diese ab 28 Tagen ‚nicht geregelt‘), `--def` für die drei Definitionen, `-j 1`: 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig (Fehler in einer Definition); für `bewilligung133` und `vorschussauftrag136` kein gültiger Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Versteigerung133/hand-fix/`): Anteil ohne § 238, § 238 für alle Gegenstände, Anteil fest `offen`, offene Bewilligung `besteht`, sonst `besteht`, bewilligt ‚nicht geregelt‘: 6 Mutanten, alle getötet (`bewilligung133_wie_97`, `bewilligung133_beispiele`, `bewilligung133_verbot`, `vorschussfrist136_grenzen`).
+
 ## Nicht modelliert
 
 Nicht abgebildet sind die Folgen eines nicht vorgelegten Verzeichnisses und eines nicht erlegten Kostenvorschusses, der Parteiwechsel auf den Erwerber (RS0114377), die Rechte des Erstehers gegen Mieter (RS0008346, RS0002700), der Rang der Anmerkung nach § 335 Abs 3 Satz 3 und das Verhalten des Buchgerichts bei einem Hindernis (RS0002868).
@@ -235,7 +237,7 @@ Nicht abgebildet sind die Folgen eines nicht vorgelegten Verzeichnisses und eine
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 133, 134, 135, 135a, 136, 137, 138, 139 EO, OGH RS0002625, RS0001570, RS0125447, RS0126911, RS0002779, RS0002784 | `bewilligung133_wie_97`, `verbot133_gegen_97`, `ausschluss136_feiertag`, `wirkung138_wie_98`, `vorrang138_wie_104`, `liegenschaft238_gegen_zwangsverwaltung`, `unwirksam138_ab_anmerkung`, `beitritt139_gegen_103`
+-- Modultabelle: §§ 133, 134, 135, 135a, 136, 137, 138, 139 EO, OGH RS0002625, RS0001570, RS0125447, RS0126911, RS0002779, RS0002784 | `bewilligung133_wie_97`, `bewilligung133_beispiele`, `verbot133_gegen_97`, `ausschluss136_feiertag`, `wirkung138_wie_98`, `vorrang138_wie_104`, `liegenschaft238_gegen_zwangsverwaltung`, `unwirksam138_ab_anmerkung`, `beitritt139_gegen_103`
 
 namespace AustrianLawLean.EO.Versteigerung133
 
@@ -310,10 +312,14 @@ def hindernis133 (l : Last97) (art : ArtVerbot133) (rangVerbot rangGlaeubiger : 
   beide5b (hindernisNach133 .wortlaut l art rangVerbot rangGlaeubiger zustimmung)
     (hindernisNach133 .rechtsprechung l art rangVerbot rangGlaeubiger zustimmung)
 
-/-- **§ 133 Abs 1:** Kann die Zwangsversteigerung bewilligt werden? Der Wortlaut gleicht § 97 Abs 1; das Modell rechnet über `Zwangsverwaltung97.bewilligung97` ohne Last: der Anstoß nach `Antraege50.bewilligungAuf54` (anderer Anstoß `offen` wie dort), dann die Befugnis bei vollstreckbarer Geldforderung und einem Objekt des Verpflichteten (je eine Wertung): `besteht`. Das Hindernis (etwa `hindernis133`) steht an der Stelle des § 97 Abs 4: `ausgeschlossen` schließt aus, `offen` macht eine bestehende Befugnis `offen`. Das Exekutionsobjekt unterscheidet die Bewilligung nicht (Liegenschaft, Superädifikat und Baurecht nach Abs 1, der Anteil nach § 238).
+/-- **§ 133 Abs 1:** Kann die Zwangsversteigerung bewilligt werden? Der Wortlaut gleicht § 97 Abs 1; das Modell rechnet über `Zwangsverwaltung97.bewilligung97` ohne Last: der Anstoß nach `Antraege50.bewilligungAuf54` (anderer Anstoß `offen` wie dort), dann die Befugnis bei vollstreckbarer Geldforderung und einem Objekt des Verpflichteten (je eine Wertung): `besteht`. Das Hindernis (etwa `hindernis133`) steht an der Stelle des § 97 Abs 4: `ausgeschlossen` schließt aus, `offen` macht eine bestehende Befugnis `offen`. Liegenschaft, Superädifikat und Baurecht nennt Abs 1 selbst; den Anteil nennt er nicht, für ihn gilt Abs 1 über § 238 (`liegenschaft238`: `offen`, wo bei der Liegenschaft etwas gilt).
     * @key p133/abs1 -/
-def bewilligung133 (a : Anstoss54) (vollstreckbareGeldforderung objektDesVerpflichteten : Wertung) (hindernis : Ausgang) : Ausgang :=
-  Zwangsverwaltung97.bewilligung97 .wortlaut a vollstreckbareGeldforderung objektDesVerpflichteten .keine hindernis
+def bewilligung133 (g : Gegenstand97) (a : Anstoss54) (vollstreckbareGeldforderung objektDesVerpflichteten : Wertung) (hindernis : Ausgang) :
+    Ausgang :=
+  let x := Zwangsverwaltung97.bewilligung97 .wortlaut a vollstreckbareGeldforderung objektDesVerpflichteten .keine hindernis
+  match g with
+  | .anteil _ => liegenschaft238 g x
+  | _ => x
 
 /-- Was das Gericht wegen eines fehlenden Verzeichnisses tun könnte (§ 133 Abs 2). -/
 inductive Schritt133 where
@@ -422,10 +428,18 @@ def uebersendungNach136 (l : Lesart136) (g : Gegenstand97) (grundbuch antrag : N
 def uebersendung136 (g : Gegenstand97) (grundbuch antrag : Nat) (titel : Option Nat) : Ausgang :=
   beide5b (uebersendungNach136 .eineAdresse g grundbuch antrag titel) (uebersendungNach136 .beideAdressen g grundbuch antrag titel)
 
-/-- **§ 136 Abs 2 Satz 1:** Ist der Auftrag zum Erlag des Kostenvorschusses mit einer Frist dieser Länge (in Tagen) zulässig? ‚binnen einer mindestens vierwöchigen Frist‘: 28 Tage oder mehr `besteht` (der Auftrag ist zugleich mit der Bewilligung zu erteilen), weniger `ausgeschlossen`; die Länge darüber ist Ermessen. Ende und Säumnis der Frist rechnen wie `Saeumnis55a.fristEnde56` (§ 146 Abs 2, `EO.Schaetzung140`).
+/-- **§ 136 Abs 2 Satz 1 (Auftrag):** Ist dem betreibenden Gläubiger der Erlag eines Kostenvorschusses aufzutragen? ‚zugleich‘ mit der Bewilligung (Ausgang der Bewilligung, etwa `bewilligung133`): wird bewilligt, `besteht`; ist die Bewilligung `offen`, `offen`; sonst sagt Satz 1 nichts. Die Länge der Frist prüft `vorschussfrist136`.
+    * @key p136/abs2/satz1 -/
+def vorschussauftrag136 (bewilligung : Ausgang) : Ausgang :=
+  match bewilligung with
+  | .besteht => .besteht
+  | .offen => .offen
+  | _ => .nichtGeregelt
+
+/-- **§ 136 Abs 2 Satz 1 (Länge der Frist):** Steht die Länge der Frist (in Tagen) dem Auftrag entgegen? ‚binnen einer mindestens vierwöchigen Frist‘: weniger als 28 Tage `ausgeschlossen`; 28 Tage oder mehr sind zulässig, darüber sagt das Gesetz nichts (‚nicht geregelt‘, die Länge ist Ermessen). Ob der Auftrag zu erteilen ist, rechnet `vorschussauftrag136`. Ende und Säumnis der Frist rechnen wie `Saeumnis55a.fristEnde56` (§ 146 Abs 2, `EO.Schaetzung140`).
     * @key p136/abs2/satz1 -/
 def vorschussfrist136 (tage : Nat) : Ausgang :=
-  if 28 ≤ tage then .besteht else .ausgeschlossen
+  if 28 ≤ tage then .nichtGeregelt else .ausgeschlossen
 
 /-- **§ 136 Abs 2 Satz 2 (Fristende):** Ende der Frist der Wiederkaufsberechtigten, ‚innerhalb eines Monats nach Zustellung dieser Verständigung‘ (Monat nach `Grundlagen.Datum.plusMonate`); ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`, offener Rahmen).
     * @key p136/abs2/satz2 -/
@@ -675,20 +689,28 @@ theorem einleitung133_moeglich :
     { musterEinleitung133 with zustellungVerpflichteter := some (kt 2026 11 30) }.moeglich = false ∧
     { musterEinleitung133 with zustellungVerpflichteter := none }.moeglich = true := by decide +kernel
 
-/-- **Satz (§ 133 Abs 1 und § 97 Abs 1, für alle Eingaben):** Ohne bücherliche Last rechnet die Bewilligung der Zwangsversteigerung in beiden Sichten wie die der Zwangsverwaltung ohne Last und ohne Hindernis nach § 97 Abs 4. -/
-theorem bewilligung133_wie_97 (a : Anstoss54) (v o : Wertung) (art : ArtVerbot133) (r q : Nat) (z : Wertung) :
-    bewilligung133 a v o (hindernis133 .keine art r q z) = Zwangsverwaltung97.bewilligungBeide97 a v o .keine .nichtGeregelt := by
-  cases a <;> cases v <;> cases o <;> rfl
+/-- **Satz (§ 133 Abs 1 und § 97 Abs 1, für alle Eingaben):** Ohne bücherliche Last rechnet die Bewilligung der Zwangsversteigerung einer Liegenschaft, eines Superädifikats oder eines Baurechts in beiden Sichten wie die der Zwangsverwaltung ohne Last und ohne Hindernis nach § 97 Abs 4; beim Anteil über § 238 aus diesem Ausgang (`liegenschaft238`). -/
+theorem bewilligung133_wie_97 (g : Gegenstand97) (a : Anstoss54) (v o : Wertung) (art : ArtVerbot133) (r q : Nat) (z : Wertung) :
+    bewilligung133 g a v o (hindernis133 .keine art r q z) =
+      match g with
+      | .anteil _ => liegenschaft238 g (Zwangsverwaltung97.bewilligungBeide97 a v o .keine .nichtGeregelt)
+      | _ => Zwangsverwaltung97.bewilligungBeide97 a v o .keine .nichtGeregelt := by
+  cases g <;> cases a <;> cases v <;> cases o <;> rfl
 
-/-- **§ 133 Abs 1:** Antrag des Gläubigers, vollstreckbare Geldforderung, Objekt des Verpflichteten: bewilligt; Geldforderung offen: `offen`; nicht vollstreckbar: ‚nicht geregelt‘; Hindernis `offen`: `offen`; Hindernis `ausgeschlossen`: ausgeschlossen. -/
+/-- **§ 133 Abs 1:** Antrag des Gläubigers, vollstreckbare Geldforderung, Objekt des Verpflichteten: bewilligt; Geldforderung offen: `offen`; nicht vollstreckbar: ‚nicht geregelt‘; Hindernis `offen`: `offen`; Hindernis `ausgeschlossen`: ausgeschlossen. Baurecht und Superädifikat wie die Liegenschaft (Abs 1); Anteil über § 238 `offen`, wo bei der Liegenschaft bewilligt oder ausgeschlossen wäre, ‚nicht geregelt‘ bleibt. -/
 theorem bewilligung133_beispiele :
-    bewilligung133 .antragDesGlaeubigers .ja .ja .nichtGeregelt = .besteht ∧
-    bewilligung133 .antragDesGlaeubigers .offen .ja .nichtGeregelt = .offen ∧
-    bewilligung133 .antragDesGlaeubigers .nein .ja .nichtGeregelt = .nichtGeregelt ∧
-    bewilligung133 .antragDesGlaeubigers .ja .ja .offen = .offen ∧
-    bewilligung133 .antragDesGlaeubigers .ja .ja .ausgeschlossen = .ausgeschlossen := by decide
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja .nichtGeregelt = .besteht ∧
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .offen .ja .nichtGeregelt = .offen ∧
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .nein .ja .nichtGeregelt = .nichtGeregelt ∧
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja .offen = .offen ∧
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja .ausgeschlossen = .ausgeschlossen ∧
+    bewilligung133 .baurecht .antragDesGlaeubigers .ja .ja .nichtGeregelt = .besteht ∧
+    bewilligung133 .superaedifikat .antragDesGlaeubigers .ja .ja .ausgeschlossen = .ausgeschlossen ∧
+    bewilligung133 (.anteil false) .antragDesGlaeubigers .ja .ja .nichtGeregelt = .offen ∧
+    bewilligung133 (.anteil true) .antragDesGlaeubigers .ja .ja .ausgeschlossen = .offen ∧
+    bewilligung133 (.anteil false) .antragDesGlaeubigers .nein .ja .nichtGeregelt = .nichtGeregelt := by decide
 
-/-- **Spannung (RS0002625, RS0002534):** Veräußerungsverbot im Rang 10, Pfandrecht des Gläubigers im Rang 20. Rechtsgeschäftliches Verbot ohne Zustimmung: nach dem Wortlaut kein Hindernis, nach der Rechtsprechung ausgeschlossen, beide zusammen `offen`; mit Zustimmung kein Hindernis, Zustimmung offen `offen`. Gesetzliches Verbot ohne Zustimmung: `offen`. Nachgehendes Verbot (Rang 30) und gleicher Rang: kein Hindernis. Substitution: kein Hindernis. -/
+/-- **Spannung (RS0002625, RS0002534):** Veräußerungsverbot im Rang 10, Pfandrecht des Gläubigers im Rang 20. Rechtsgeschäftliches Verbot ohne Zustimmung: nach dem Wortlaut kein Hindernis, nach der Rechtsprechung ausgeschlossen, beide zusammen `offen`; mit Zustimmung kein Hindernis, Zustimmung offen `offen`. Gesetzliches Verbot ohne Zustimmung: `offen`. Nachgehendes Verbot (Rang 30) und gleicher Rang: kein Hindernis. Substitution: kein Hindernis. Beim Anteil macht § 238 aus dem Ausschluss `offen`. -/
 theorem bewilligung133_verbot :
     hindernisNach133 .wortlaut .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein = .nichtGeregelt ∧
     hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein = .ausgeschlossen ∧
@@ -700,13 +722,15 @@ theorem bewilligung133_verbot :
     hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 30 20 .nein = .nichtGeregelt ∧
     hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 20 20 .nein = .nichtGeregelt ∧
     hindernisNach133 .rechtsprechung (.substitution true) .rechtsgeschaeftlich 10 20 .nein = .nichtGeregelt ∧
-    bewilligung133 .antragDesGlaeubigers .ja .ja (hindernis133 .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein) = .offen ∧
-    bewilligung133 .antragDesGlaeubigers .ja .ja (hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein)
-      = .ausgeschlossen := by decide
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja (hindernis133 .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein) = .offen ∧
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja (hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein)
+      = .ausgeschlossen ∧
+    bewilligung133 (.anteil false) .antragDesGlaeubigers .ja .ja
+      (hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein) = .offen := by decide
 
 /-- **Abgleich mit `Zwangsverwaltung97.bewilligung97`:** Dasselbe vorausgehende Veräußerungsverbot ohne Zustimmung schließt die Zwangsversteigerung nach der Rechtsprechung aus; die Zwangsverwaltung bleibt in beiden Sichten bewilligt (das Verbot hindert sie nicht, `Zwangsverwaltung97.verbot97_unerheblich`). -/
 theorem verbot133_gegen_97 :
-    bewilligung133 .antragDesGlaeubigers .ja .ja (hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein)
+    bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja (hindernisNach133 .rechtsprechung .veraeusserungsBelastungsverbot .rechtsgeschaeftlich 10 20 .nein)
       = .ausgeschlossen ∧
     Zwangsverwaltung97.bewilligungBeide97 .antragDesGlaeubigers .ja .ja .veraeusserungsBelastungsverbot .nichtGeregelt = .besteht := by decide
 
@@ -771,9 +795,12 @@ theorem zustellung136_beispiele :
     uebersendung136 .liegenschaft 3 1 none = .besteht ∧ uebersendung136 .liegenschaft 3 3 none = .nichtGeregelt ∧
     uebersendung136 .liegenschaft 3 3 (some 2) = .offen ∧ uebersendung136 .superaedifikat 3 1 (some 2) = .nichtGeregelt := by decide
 
-/-- **§ 136 Abs 2 Satz 1:** Eine Frist von 27 Tagen ist zu kurz, 28 Tage (vier Wochen) und mehr genügen. -/
+/-- **§ 136 Abs 2 Satz 1:** Eine Frist von 27 Tagen ist zu kurz (`ausgeschlossen`); bei 28 Tagen (vier Wochen) und mehr sagt das Gesetz zur Länge nichts mehr. Der Auftrag selbst ist bei bewilligter Versteigerung zu erteilen, bei offener Bewilligung `offen`, sonst ‚nicht geregelt‘. -/
 theorem vorschussfrist136_grenzen :
-    vorschussfrist136 27 = .ausgeschlossen ∧ vorschussfrist136 28 = .besteht ∧ vorschussfrist136 60 = .besteht := by decide
+    vorschussfrist136 27 = .ausgeschlossen ∧ vorschussfrist136 28 = .nichtGeregelt ∧ vorschussfrist136 60 = .nichtGeregelt ∧
+    vorschussauftrag136 (bewilligung133 .liegenschaft .antragDesGlaeubigers .ja .ja .nichtGeregelt) = .besteht ∧
+    vorschussauftrag136 (bewilligung133 (.anteil false) .antragDesGlaeubigers .ja .ja .nichtGeregelt) = .offen ∧
+    vorschussauftrag136 .ausgeschlossen = .nichtGeregelt ∧ vorschussauftrag136 .nichtGeregelt = .nichtGeregelt := by decide
 
 /-- **§ 136 Abs 2 Satz 2, Fristende auf einem Feiertag:** Verständigung zugestellt am Sonntag, 8. 11. 2026: die Monatsfrist endet am Feiertag 8. 12. oder (§ 126 Abs 2 ZPO) am 9. 12. Ohne Ausübung am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, ab 10. 12. ausgeschlossen. Ausübung am 9. 12.: `offen`; am 8. 12.: kein Ausschluss. Am Tag der Zustellung ist nichts versäumt. -/
 theorem ausschluss136_feiertag :

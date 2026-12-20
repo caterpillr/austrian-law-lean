@@ -12,7 +12,7 @@ Das Modul erfasst die Einstellung des Versteigerungsverfahrens durch Beschluss n
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 148 (`NOR40233730`), § 149 (`NOR40233737`), § 150 (`NOR40233738`), § 151 (`NOR40233739`), § 152 (`NOR40237087`).
 
-Frühere Gliederung (gelesen, nur zum Einordnen der Rechtsprechung, gleiche Gesetzesnummer): Die §§ 148 bis 152 standen vor der Neugliederung durch BGBl. I Nr. 86/2021 als §§ 200, 205, 206, 207 und 208 in der EO (RIS-Anmerkung ‚früher § …‘ bei den geltenden Paragraphen). Fassung vom 30. Juni 2021 gelesen: § 200 (`NOR40009569`; die damaligen Z 2, 3 und 4 entsprechen den geltenden Z 1, 2 und 3, Z 1 aufgehoben durch BGBl. I Nr. 59/2000), § 205 (`NOR40009573`), § 206 (`NOR40009574`), § 208 (`NOR40009576`); § 207 ist nicht gelesen. Zum Vergleich gelesen: der geltende § 208 (Rückerstattung der Früchte durch den Ersteher nach Aufhebung des Zuschlags; Dokumentnummer nicht ermittelt).
+Frühere Gliederung (gelesen, nur zum Einordnen der Rechtsprechung, gleiche Gesetzesnummer): Die §§ 148 bis 152 standen vor der Neugliederung durch BGBl. I Nr. 86/2021 als §§ 200, 205, 206, 207 und 208 in der EO (RIS-Anmerkung ‚früher § …‘ bei den geltenden Paragraphen). Fassung vom 30. Juni 2021 gelesen: § 200 (`NOR40009569`; die damaligen Z 2, 3 und 4 entsprechen den geltenden Z 1, 2 und 3, Z 1 aufgehoben durch BGBl. I Nr. 59/2000), § 205 (`NOR40009573`), § 206 (`NOR40009574`), § 208 (`NOR40009576`); § 207 ist nicht gelesen. Zum Vergleich gelesen: der geltende § 208 (`NOR40233714`; Rückerstattung der Früchte durch den Ersteher nach Aufhebung des Zuschlags).
 
 Zitate:
 * **§ 148 EO:**
@@ -158,7 +158,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, unter der geltenden Nummer: §
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚nach § 208‘ (§ 149 Satz 3, Verweisfehler):** Der geltende § 208 regelt die Rückerstattung der Früchte durch den Ersteher und nennt keine Frist; die Befugnisse mit Frist stehen in § 152 (früher § 208, BGBl. I Nr. 86/2021). Lesart als Eingabe (`Verweis149`, `belehrung149_lesarten`).
+* **‚nach § 208‘ (§ 149 Satz 3, Verweisfehler):** Der geltende § 208 (`NOR40233714`) regelt die Rückerstattung der Früchte durch den Ersteher und nennt keine Frist; die Befugnisse mit Frist stehen in § 152 (früher § 208, BGBl. I Nr. 86/2021). Lesart als Eingabe (`Verweis149`, `belehrung149_lesarten`).
 * **‚eine neue Versteigerung‘ (§ 148 Z 2):** Ob nur die Versteigerung derselben Liegenschaft gesperrt ist, sagt der Text nicht: Lesart als Eingabe (`Lesart148`, `sperre148_feiertag`).
 * **Die Klammer in § 150:** Ob sie bestimmt, dass Gründe aus den genannten Bestimmungen nicht gegen alle wirken, oder nur verweist: Lesart als Eingabe (`Lesart150`, `fortsetzung150_klammer`).
 * **Ende des halben Jahres (§ 148 Z 2):** Ob sich das Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`sperrEnde148`).
@@ -361,9 +361,9 @@ def verstaendigung149 (m : Massnahme149) (g : Gegenstand97) (rechtskraeftig : Bo
   | .andere b => if b then .besteht else .nichtGeregelt
   | .verwalter v => if v && m = .einstellung && rechtskraeftig then .besteht else .nichtGeregelt
 
-/-- Worauf ‚nach § 208‘ in § 149 Satz 3 verweist (Lesart, keine Voreinstellung). Der geltende § 208 regelt die Rückerstattung der Früchte durch den Ersteher nach Aufhebung des Zuschlags und nennt keine Frist; die Befugnisse mit Frist stehen in § 152 (früher § 208, Neugliederung durch BGBl. I Nr. 86/2021). -/
+/-- Worauf ‚nach § 208‘ in § 149 Satz 3 verweist (Lesart, keine Voreinstellung). Der geltende § 208 (`NOR40233714`) regelt die Rückerstattung der Früchte durch den Ersteher nach Aufhebung des Zuschlags und nennt keine Frist; die Befugnisse mit Frist stehen in § 152 (früher § 208, Neugliederung durch BGBl. I Nr. 86/2021). -/
 inductive Verweis149 where
-  /-- Wörtlich der geltende § 208. -/
+  /-- Wörtlich der geltende § 208 (`NOR40233714`). -/
   | woertlich
   /-- Redaktionsversehen: gemeint ist § 152. -/
   | p152
