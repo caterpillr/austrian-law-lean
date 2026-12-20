@@ -4170,6 +4170,86 @@
       "dateien": [
         "AustrianLawLean/StPO/VertagungHauptverhandlung.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "277",
+      "dokumentnummer": "NOR40093267",
+      "dateien": [
+        "AustrianLawLean/StPO/ZwischenfaelleHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "278",
+      "dokumentnummer": "NOR40093268",
+      "dateien": [
+        "AustrianLawLean/StPO/ZwischenfaelleHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "279",
+      "dokumentnummer": "NOR12030590",
+      "dateien": [
+        "AustrianLawLean/StPO/ZwischenfaelleHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "281",
+      "dokumentnummer": "NOR40267191",
+      "dateien": [
+        "AustrianLawLean/StPO/Nichtigkeitsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "281a",
+      "dokumentnummer": "NOR40093271",
+      "dateien": [
+        "AustrianLawLean/StPO/Nichtigkeitsgruende.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "280",
+      "dokumentnummer": "NOR40093269",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsmittelBerechtigte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "282",
+      "dokumentnummer": "NOR40110150",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsmittelBerechtigte.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "283",
+      "dokumentnummer": "NOR40093273",
+      "dateien": [
+        "AustrianLawLean/StPO/RechtsmittelBerechtigte.lean"
+      ]
     }
   ],
   "judikatur": [
