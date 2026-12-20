@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000255",
+  "indizes": [
+    "45 Sozialrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-KJHG",
+      "gesetzesnummer": "20000255",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LKT40008934",
+      "hash": "sha256:6a6a7bf8e7137e148270d794dd15eb18d70eba5d7fd69861759679dae6328faa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/KKJHG/JungeErwachsene.lean"
+      ]
+    }
+  ]
+}

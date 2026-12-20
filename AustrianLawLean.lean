@@ -541,6 +541,8 @@ import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.BKJHG.Mitteilung
+import AustrianLawLean.BKJHG.Verfahren
 import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.Dienstunfall
@@ -976,6 +978,7 @@ import AustrianLawLean.Faelle.Kfzhaftpflicht
 import AustrianLawLean.Faelle.Kindergartenpflicht
 import AustrianLawLean.Faelle.Kindergartenplatz
 import AustrianLawLean.Faelle.Kinderwunsch
+import AustrianLawLean.Faelle.Kindeswohlmitteilung
 import AustrianLawLean.Faelle.Kleingarten
 import AustrianLawLean.Faelle.Kommanditgesellschaft
 import AustrianLawLean.Faelle.Konzertueberfall
@@ -1260,6 +1263,7 @@ import AustrianLawLean.Fragen.JagdLaender
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.Kapitalmarkt
@@ -1272,6 +1276,7 @@ import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
@@ -1742,6 +1747,7 @@ import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Begriff
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
@@ -2793,6 +2799,7 @@ import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
+import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen

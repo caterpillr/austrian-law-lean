@@ -78,6 +78,8 @@ im Modell.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 33, 36 WKJHG 2013 | `hilfeMoeglich`, `keine_hilfe_ab_21`, `grenze_21`, `rueckwirkend_grenze`
+
 namespace AustrianLawLean.WKJHG.JungeErwachsene
 
 open AustrianLawLean.Grundlagen

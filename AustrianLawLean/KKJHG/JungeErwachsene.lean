@@ -57,6 +57,8 @@ und liefert für Kärnten nichts Gesondertes). Keine Rechtsprechung zu § 48 im 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 48 K-KJHG | `hilfeMoeglich`, `beispiel_alle_ja`, `grenze_21`
+
 namespace AustrianLawLean.KKJHG.JungeErwachsene
 
 open AustrianLawLean.Grundlagen
