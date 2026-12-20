@@ -53,7 +53,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KlGG/Pachtzins.lean"
+        "AustrianLawLean/KlGG/Pachtzins.lean",
+        "AustrianLawLean/KlGG/PachtzinsAllaussagen.lean"
       ]
     },
     {
@@ -92,7 +93,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KlGG/Pachtzins.lean"
+        "AustrianLawLean/KlGG/Pachtzins.lean",
+        "AustrianLawLean/KlGG/PachtzinsAllaussagen.lean"
       ]
     },
     {
