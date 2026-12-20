@@ -55,9 +55,10 @@ gegeben (Parameter `Leistung`); die Abgrenzung von Haupt- und Nebenleistung nich
 * **Mehr Entgelt, nie weniger Steuer (`steuer_monoton`), niedrigerer Satz, nie mehr Steuer
   (`steuer_satz_monoton`).**
 
-**Annahmen:** Beträge in Cent, Rundung auf volle Cent nach unten (das Gesetz regelt hier keine
+**Annahmen:** Beträge in Cent, in `steuer` Rundung auf volle Cent nach unten (das Gesetz regelt hier keine
 Rundung der Steuer im Einzelnen, § 11 Abs 5 und § 20 UStG nicht modelliert). Satz in Promille: 49,
-100, 130, 190, 200. Die Zuordnung zu `Leistung` ersetzt nicht die Anlagen 1 bis 3.
+100, 130, 190, 200. Die Vergleichsrechnung `steuerKaufmaennisch` rundet ab einem halben Cent auf.
+Die Zuordnung zu `Leistung` ersetzt nicht die Anlagen 1 bis 3.
 
 ## Nicht modelliert
 
@@ -208,5 +209,51 @@ theorem netto_plus_steuer_brutto (s : Satz) (b : Nat) :
     Die beiden Rechenwege (Steuer aus dem Entgelt, Steuer aus dem Brutto) können in Cent
     auseinanderfallen. -/
 example : steuerAusBrutto .normal 1 = 1 ∧ steuer .normal 1 = 0 := by decide
+
+/-! ## Rundung je Position oder für die Summe
+
+Die bestehende Funktion `steuer` rundet ab. Zum Vergleich steht hier eine zweite Lesart
+für nichtnegative Nettobeträge. Die Wahl der Methode und der Abrechnungsebene ist eine
+Rechenannahme. Die Sätze entscheiden keine Frage des Steuerausweises. -/
+
+/-- Ab einem halben Cent aufrunden, sonst abrunden. -/
+def steuerKaufmaennisch (s : Satz) (entgelt : Nat) : Nat :=
+  (entgelt * s.promille + 500) / 1000
+
+/-- Der Mehrbetrag gegenüber der Abrundung ist genau dann ein Cent, wenn der Rest
+    mindestens einen halben Cent ausmacht. -/
+theorem steuer_kaufmaennisch_rest (s : Satz) (e : Nat) :
+    steuerKaufmaennisch s e =
+      steuer s e + if e * s.promille % 1000 ≥ 500 then 1 else 0 := by
+  unfold steuerKaufmaennisch steuer
+  split <;> omega
+
+/-- Auch bei kaufmännischer Rundung wächst die Steuer monoton mit dem Entgelt. -/
+theorem steuer_kaufmaennisch_monoton (s : Satz) {a b : Nat} (h : a ≤ b) :
+    steuerKaufmaennisch s a ≤ steuerKaufmaennisch s b :=
+  Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right _ h) _)
+
+/-- Zwei Positionen zum selben Satz: Bei Abrundung ist die Steuer auf die Summe
+    höchstens einen Cent höher als die Summe der beiden Steuerbeträge und nie niedriger. -/
+theorem steuer_zwei_positionen (s : Satz) (a b : Nat) :
+    steuer s a + steuer s b ≤ steuer s (a + b) ∧
+    steuer s (a + b) ≤ steuer s a + steuer s b + 1 := by
+  unfold steuer
+  rw [Nat.add_mul]
+  omega
+
+/-- Bei kaufmännischer Rundung kann der Unterschied in beide Richtungen gehen. -/
+theorem steuer_kaufmaennisch_zwei_positionen (s : Satz) (a b : Nat) :
+    steuerKaufmaennisch s a + steuerKaufmaennisch s b ≤ steuerKaufmaennisch s (a + b) + 1 ∧
+    steuerKaufmaennisch s (a + b) ≤ steuerKaufmaennisch s a + steuerKaufmaennisch s b + 1 := by
+  unfold steuerKaufmaennisch
+  rw [Nat.add_mul]
+  omega
+
+/-- Genau ein halber Cent und die beiden Richtungen der Abweichung bei zwei Positionen. -/
+example :
+    steuer .zehn 5 = 0 ∧ steuerKaufmaennisch .zehn 5 = 1 ∧
+    steuerKaufmaennisch .normal 2 = 0 ∧ steuerKaufmaennisch .normal 4 = 1 ∧
+    steuerKaufmaennisch .normal 3 = 1 ∧ steuerKaufmaennisch .normal 6 = 1 := by decide
 
 end AustrianLawLean.UStG.Steuersatz
