@@ -26,13 +26,13 @@ Rechtsprechungssätze.
   (gleich ist möglich: alle Tage eines Monats haben bei lit d denselben Termin).
 * **Eine Woche (lit a) sind sieben Tage (`termin_lita_sieben_tage`), lit c und Z 3 liegen 46 bis 411 Tage nach der Einbehaltung (`termin_jahresende_tage`, `termin_jahresende_tage_scharf`):**
   Einbehaltung am 31. Dezember: 46 Tage; am 1. Jänner eines Schaltjahres: 411 Tage.
-* **Vorauszahlung und Rest (Lesart: Rundung der Vorauszahlung nach unten) (`vorauszahlung_plus_rest`, `rest_zehntel`, `rest_positiv`, `vorauszahlung_mono`, `rest_mono`):**
+* **Vorauszahlung und Rest (Lesart: Rundung der Vorauszahlung nach unten) (`vorauszahlung_plus_rest`, `rest_positiv`, `vorauszahlung_rest_mono`; ausgewiesen: Entfaltung der Definitionen, der Rest ist Lesart):**
   Vorauszahlung und Rest ergeben genau die Jahressteuer; der Rest ist ein Zehntel der Jahressteuer, aufgerundet auf ganze Cent (Folge der Abrundung der Vorauszahlung); bei positiver Jahressteuer
   bleibt immer ein Rest für den 30. September des Folgejahres. Beide Teile wachsen mit der Jahressteuer nie fallend. Der Rest als Rechengröße ist eine Lesart dieses Moduls (`restzahlung`).
-* **Die Schätzung der Jahressteuer wächst in jedem der drei Werte nie fallend (`jahressteuer_mono`)** und der „um 15 %“ erhöhte Zinsaufwand ist der Zinsaufwand plus 15 Prozent davon, abgerundet
+* **Die Schätzung der Jahressteuer (Lesart des Ausgangsmoduls) wächst in jedem der drei Werte nie fallend (`jahressteuer_mono`)** und der um 15 Prozent erhöhte Zinsaufwand ist der Zinsaufwand plus 15 Prozent davon, abgerundet
   (`aufschlag_gleich`, ausgewiesen: folgt aus der Definition). Die Verknüpfung der drei Werte ist eine Lesart des Ausgangsmoduls; der Satz gilt für diese Lesart.
-* **Die Termine der Vorauszahlung liegen in jedem Jahr nach den Stichtagen der Werte und vor dem Restbetrag (`stichtage_vor_vorauszahlung`).**
-* **Anmeldung (`anmeldung_ohne_maengel_gdw`, `anmeldung_begruendung_gdw`, `anmeldung_verspaetet_gdw`):** Die Anmeldung hat keinen Mangel genau dann, wenn sie elektronisch und rechtzeitig übermittelt ist und
+* **Die Termine der Vorauszahlung liegen in jedem Jahr nach den Stichtagen des Zinssatzes und des Zinsaufwands (der Bestand hat keinen Stichtag) und vor dem Restbetrag (`stichtage_vor_vorauszahlung`).**
+* **Anmeldung (`anmeldung_ohne_maengel_gdw`, `anmeldung_maengel_einzeln`):** Die Anmeldung hat keinen Mangel genau dann, wenn sie elektronisch und rechtzeitig übermittelt ist und
   entweder ein Steuerabzug vorzunehmen war oder das Unterbleiben begründet ist; der Mangel „Begründung fehlt“ besteht genau dann, wenn weder abgezogen noch begründet ist.
 * **Bescheinigung (`bescheinigungspflicht_entfaellt_gdw`):** Die Pflicht entfällt genau dann, wenn beide Voraussetzungen vorliegen (alle vier Fälle der beiden Eingaben, ausgewiesen:
   das Ausgangsmodul prüft sie als `decide`-Beispiel).
@@ -68,7 +68,8 @@ theorem termin_lita_sieben_tage (d : Datum) :
   ⟨d.plusTage 7, rfl, toTag_plusTage d 7⟩
 
 /-- **Beispiel zu `termin_lita_sieben_tage`:** Zufließen am 10. März 2027 ergibt den 17. März 2027, sieben Tage später. -/
-example : toTag ⟨2027, 3, 17⟩ = toTag ⟨2027, 3, 10⟩ + 7 := by decide +kernel
+example : ∃ t, abfuhrTermin .ueberlassungSchuldnerAbzugsverpflichteter ⟨2027, 3, 10⟩ = some t ∧ t = ⟨2027, 3, 17⟩ :=
+  ⟨_, rfl, by decide +kernel⟩
 
 /-- Hilfssatz: Der 15. eines Monats ist in jedem Monat ein gültiger Tag. -/
 theorem fuenfzehnter_gueltig (j m : Nat) (h1 : 1 ≤ m) (h2 : m ≤ 12) :
@@ -157,8 +158,9 @@ theorem termin_jahresende_tage (d : Datum) (hd : d.gueltig = true) (h2000 : 2000
 
 /-- **Beide Schranken von `termin_jahresende_tage` werden erreicht:** Einbehaltung am 31. Dezember 2026: 46 Tage bis 15. Februar 2027; am 1. Jänner 2028 (ein Schaltjahr): 411 Tage bis zum 15. Februar 2029. -/
 theorem termin_jahresende_tage_scharf :
-    toTag ⟨2027, 2, 15⟩ = toTag ⟨2026, 12, 31⟩ + 46 ∧ toTag ⟨2029, 2, 15⟩ = toTag ⟨2028, 1, 1⟩ + 411 := by
-  decide +kernel
+    (∃ t, abfuhrTermin .zinsenBeschraenkt ⟨2026, 12, 31⟩ = some t ∧ toTag t = toTag ⟨2026, 12, 31⟩ + 46) ∧
+    (∃ t, abfuhrTermin .krypto ⟨2028, 1, 1⟩ = some t ∧ toTag t = toTag ⟨2028, 1, 1⟩ + 411) := by
+  refine ⟨⟨⟨2027, 2, 15⟩, rfl, ?_⟩, ⟨⟨2029, 2, 15⟩, rfl, ?_⟩⟩ <;> decide +kernel
 
 /-- Hilfssatz: Liegt `a` nicht nach `b` (beide gültig, `a` ab 2000), so liegt die Tageszahl von `a` nicht über der von `b`. -/
 theorem toTag_mono_le (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (h2000 : 2000 ≤ a.jahr)
@@ -218,7 +220,8 @@ theorem termin_mono (e : Ertragsart) (a b : Datum) (ha : a.gueltig = true) (hb :
       (by simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]; omega)
 
 /-- **Beispiel zu `termin_mono`:** Zufließen am 28. Februar und am 1. März 2027 (lit a): die Termine sind der 7. und der 8. März 2027. -/
-example : toTag ⟨2027, 3, 7⟩ ≤ toTag ⟨2027, 3, 8⟩ := by decide +kernel
+example : abfuhrTermin .ueberlassungSchuldnerAbzugsverpflichteter ⟨2027, 2, 28⟩ = some ⟨2027, 3, 7⟩ ∧
+    abfuhrTermin .ueberlassungSchuldnerAbzugsverpflichteter ⟨2027, 3, 1⟩ = some ⟨2027, 3, 8⟩ := by decide +kernel
 
 /-! ## Vorauszahlung und Rest -/
 
@@ -226,19 +229,19 @@ example : toTag ⟨2027, 3, 7⟩ ≤ toTag ⟨2027, 3, 8⟩ := by decide +kernel
     nennt den Rest nicht; der Text sagt nur „die restliche Kapitalertragsteuer“. -/
 def restzahlung (jahressteuer : Nat) : Nat := jahressteuer - vorauszahlung jahressteuer
 
-/-- **Satz (Vorauszahlung und Rest ergeben die Jahressteuer; Rest = Zehntel aufgerundet):** Für jede Jahressteuer ist Vorauszahlung plus Rest gleich der Jahressteuer,
+/-- **Satz (Vorauszahlung und Rest ergeben die Jahressteuer; Rest = Zehntel aufgerundet; ausgewiesen: Entfaltung der Definitionen, der Rest ist Lesart):** Für jede Jahressteuer ist Vorauszahlung plus Rest gleich der Jahressteuer,
     und der Rest ist ein Zehntel der Jahressteuer, aufgerundet. -/
 theorem vorauszahlung_plus_rest (s : Nat) : vorauszahlung s + restzahlung s = s ∧ restzahlung s = (s + 9) / 10 := by
   unfold restzahlung vorauszahlung
   omega
 
-/-- **Satz (bei positiver Jahressteuer bleibt ein Rest):** Ist die Jahressteuer positiv, ist die Vorauszahlung kleiner als die Jahressteuer und der Rest mindestens ein Cent
+/-- **Satz (bei positiver Jahressteuer bleibt ein Rest; ausgewiesen: Entfaltung, Lesart):** Ist die Jahressteuer positiv, ist die Vorauszahlung kleiner als die Jahressteuer und der Rest mindestens ein Cent
     (Lesart: Rundung der Vorauszahlung nach unten). -/
 theorem rest_positiv (s : Nat) (h : 0 < s) : vorauszahlung s < s ∧ 1 ≤ restzahlung s := by
   unfold restzahlung vorauszahlung
   omega
 
-/-- **Satz (Monotonie):** Vorauszahlung und Rest wachsen mit der Jahressteuer nicht fallend. -/
+/-- **Satz (Monotonie, ausgewiesen: Entfaltung):** Vorauszahlung und Rest wachsen mit der Jahressteuer nicht fallend. -/
 theorem vorauszahlung_rest_mono (s s' : Nat) (h : s ≤ s') :
     vorauszahlung s ≤ vorauszahlung s' ∧ restzahlung s ≤ restzahlung s' := by
   unfold restzahlung vorauszahlung
@@ -264,7 +267,7 @@ theorem jahressteuer_mono (b b' z z' a a' : Nat) (hb : b ≤ b') (hz : z ≤ z')
 example : jahressteuerSchaetzung 10000000 200 100000 ≤ jahressteuerSchaetzung 20000000 200 100000 := by decide
 
 /-- **Satz (Reihenfolge der Termine, für jedes Jahr):** In jedem Kalenderjahr liegen der Stichtag des Zinsaufwands (30. Oktober) und der des Zinssatzes (1. Dezember) vor dem Termin der
-    Vorauszahlung (15. Dezember), und der Termin des Rests (30. September des Folgejahres) liegt nach ihm. Der Termin der Vorauszahlung ist der 15. Dezember des Jahres (ausgewiesen: folgt aus der Definition). -/
+    Vorauszahlung (15. Dezember), und der Termin des Rests (30. September des Folgejahres) liegt nach ihm. Die Konjunkte über die Daten sind ausgewiesen (Konstantenrechnung): nur der Termin der Vorauszahlung als 15. Dezember ist an die Definition gebunden. -/
 theorem stichtage_vor_vorauszahlung (j : Nat) :
     (∃ t, stichtag j .zinsaufwand = some t ∧ t.lt (vorauszahlungTermin j) = true) ∧
     (∃ t, stichtag j .zinssatz = some t ∧ t.lt (vorauszahlungTermin j) = true) ∧
