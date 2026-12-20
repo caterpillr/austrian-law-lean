@@ -1233,12 +1233,12 @@ theorem steuerfrage_zurechnung2 :
 /-- **Frage:** Genügt ein Onlinevertrag bei direkter Barzahlung für die Ausnahme?
     **Antwort:** Nein, § 6 BarUV nimmt diesen Fall nicht aus; ob eine andere Vorschrift ihn befreit, sagt § 6 nicht. -/
 theorem steuerfrage_onlineKassenausnahme1 :
-    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = false := by decide +kernel
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true true = .nichtGeregelt := by decide +kernel
 
-/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung begünstigt?
-    **Antwort:** Ja, hier geht es allein um die Registrierkasse. -/
+/-- **Frage:** Ist der qualifizierte Onlineumsatz ohne direkte Barzahlung von der Registrierkassenpflicht ausgenommen?
+    **Antwort:** Ja, § 6 BarUV nimmt ihn von der Registrierkassenpflicht aus; die Belegerteilung bleibt. -/
 theorem steuerfrage_onlineKassenausnahme2 :
-    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = true := by decide +kernel
+    AustrianLawLean.BAO.AufzeichnungenUndKasse.onlineKassenausnahme true false = .erfuellt := by decide +kernel
 /-- **Frage:** Welche Mindeststeuer ergibt ein volles Quartal einer gewöhnlichen AG 2026?
     **Antwort:** 875 Euro. -/
 theorem steuerfrage_viertel1 :
