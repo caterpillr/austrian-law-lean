@@ -90,7 +90,7 @@ Das Modul `Bewilligung63` bildet §§ 63, 63a, 63b und 64 in Definitionen und S�
 * **Ersatz und Einspruch (`ersatz63a_mit_54c`, `ersatz63a_beispiele`):** Für alle Einspruchsgründe gilt: Folgt aus dem Grund die Ersatzpflicht nach § 63a Abs 1 (bei feststehendem Vermögensnachteil), dann steht dem Verpflichteten gegen eine im vereinfachten Verfahren ergangene Bewilligung der Einspruch nach § 54c zu (`Bewilligungsverfahren54b.einspruch54c`); das ist genau der fehlende Titel samt Bestätigung.
 * **Pauschalen (`einspruchskosten63a_grenze`, `kostenDritter63a_grenze`):** Die Kosten des Einspruchs sind 20 Euro, die Kosten des einbezogenen Dritten 50 Euro, außer höhere Kosten sind nachgewiesen; ein nachgewiesener Betrag bis zur Pauschale ändert nichts, ein Cent darüber gilt.
 * **Rechtskräftiger Ersatzbeschluss als Titel (`exekution63a_titel1`):** Für alle Lesarten findet nach der Rechtskraft die Exekution statt, und ein rechtskräftiger Beschluss eines Zivilgerichts ist Exekutionstitel nach § 1 Z 1 (`Exekutionstitel1.titel1`).
-* **Mutwillensstrafe (`strafe63b_grenze`):** 99,99 Euro sind zu wenig, 100 Euro genügen; über 4 000 Euro hängt die Zulässigkeit davon ab, ob der Höchstbetrag des § 220 Abs 1 ZPO gilt (`ZPO.Strafen220.mutwillensstrafeZulaessig`).
+* **Mutwillensstrafe (`strafe63b_grenze`):** Bei Mutwillen ist die Strafe aufzuerlegen; 99,99 Euro sind zu wenig, ab 100 Euro ist der Betrag zulässig (die Bemessung im Rahmen ist Ermessen); über 4 000 Euro hängt die Zulässigkeit davon ab, ob der Höchstbetrag des § 220 Abs 1 ZPO gilt (`ZPO.Strafen220.mutwillensstrafeZulaessig`). Ist der Mutwille offen, ist jeder Betrag `offen`.
 * **Bekanntgabe wie in der ZPO, mit drei Abweichungen (`zustellung64_wie_427`, `verkuendung64_gegen_426`, `ausfertigung64_gegen_426`, `ausfertigungAbwesende64_wie_426`):** Außerhalb einer Tagsatzung (ohne andere angeordnete Form) rechnet § 64 Abs 1 für alle Eingaben wie § 427 Abs 1 ZPO, an Abwesende wie § 426 Abs 2 ZPO. Abweichend verlangt § 64 die Verkündung auch bei einer Exekutionshandlung, die Ausfertigung an Anwesende nur bei einem abgesonderten Rechtsmittel (nicht schon bei einem Rechtsmittel mit der nächsten Entscheidung), und er kennt keinen Verzicht auf die Zustellung (OGH RS0124527 zu § 426 ZPO).
 
 **Annahmen:**
@@ -101,7 +101,9 @@ Das Modul `Bewilligung63` bildet §§ 63, 63a, 63b und 64 in Definitionen und S�
 
 ## Mutationstest
 
-Lauf (`tools/mutiere.py` mit `-j 1`, voll): 109 Mutanten, 97 gültig, 87 getötet, 10 überlebt, 12 ungültig. Alle zehn Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `zinsen63`, `inhalt63` und `ersatz63a` (kommutativ); vertauschte Lesarten in `freieUeberzeugungBeide63a`, `exekutionBeide63a` und `strafeBeide63b` (`Zustaendigkeit5b.beide5b` ist symmetrisch); in `einspruchskosten63a` und `kostenDritter63a` `≤` statt `<` und die Grenze um eins kleiner (bei einem Nachweis genau in Höhe der Pauschale ergeben beide Fassungen denselben Betrag). Da keine neuen Sätze nötig waren, ist dieser Lauf der Endstand.
+Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def strafe63b --def auferlegung63b`, `-j 1`): `strafe63b` gibt seitdem bei offenem Mutwillen für jeden Betrag `offen` und liest ‚mindestens 100 Euro‘ als Rahmen (zulässiger Betrag); die Pflicht, die Strafe aufzuerlegen, rechnet `auferlegung63b`. 10 Mutanten, 7 gültig, 7 getötet, 0 überlebt, 3 ungültig. `auferlegung63b` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Bewilligung63/fix5/`): stets `besteht`, `ZPO.Revisionszulaessigkeit502.notwendigeBedingung` und `ZPO.FristenFestsetzung.befugnis` statt `ZPO.Revisionszulaessigkeit502.folgeWenn`, alle getötet von `strafe63b_grenze`.
+
+Lauf (`tools/mutiere.py` mit `-j 1`, voll): 109 Mutanten, 97 gültig, 87 getötet, 10 überlebt, 12 ungültig. Alle zehn Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚und‘ in `zinsen63`, `inhalt63` und `ersatz63a` (kommutativ); vertauschte Lesarten in `freieUeberzeugungBeide63a`, `exekutionBeide63a` und `strafeBeide63b` (`Zustaendigkeit5b.beide5b` ist symmetrisch); in `einspruchskosten63a` und `kostenDritter63a` `≤` statt `<` und die Grenze um eins kleiner (bei einem Nachweis genau in Höhe der Pauschale ergeben beide Fassungen denselben Betrag). Da keine neuen Sätze nötig waren, war dieser Lauf der Endstand vor dem Review.
 
 Handmutanten für `verkuendung64` (keine gültigen Werkzeug-Mutanten) und den Satz ohne brechenden Werkzeug-Mutanten `verkuendung64_gegen_426` (Kopien unter `~/scratch/eo/tmp-Bewilligung63/`): 3 Mutanten (Exekutionshandlung oder Tagsatzung ‚nicht geregelt‘, sonst `besteht`), alle getötet, unter anderem von `verkuendung64_gegen_426`.
 
@@ -247,7 +249,7 @@ def freieUeberzeugung63a (l : LesartUeberzeugung63a) (ersatz : Ausgang) (beweisU
 def freieUeberzeugungBeide63a (ersatz : Ausgang) (beweisUnzumutbar : Wertung) : Ausgang :=
   beide5b (freieUeberzeugung63a .nurArt ersatz beweisUnzumutbar) (freieUeberzeugung63a .mitVoraussetzung273 ersatz beweisUnzumutbar)
 
-/-- **§ 63a Abs 2 Satz 2:** Die Kosten des Einspruchs in Cent: 20 Euro (2 000 Cent), ‚wenn der Verpflichtete nicht höhere Kosten nachweist‘; weist er höhere nach (`nachgewiesen`), diese. Kein Nachweis: `none`.
+/-- **§ 63a Abs 2 Satz 2:** Die Kosten des Einspruchs in Cent: 20 Euro (2 000 Cent), ‚wenn der Verpflichtete nicht höhere Kosten nachweist‘; weist er höhere nach (`nachgewiesen`), diese. Ohne Nachweis (Eingabe `none`) oder bei einem nachgewiesenen Betrag bis 20 Euro: 2 000 Cent.
     * @key p63a/abs2/satz2 -/
 def einspruchskosten63a (nachgewiesen : Option Nat) : Nat :=
   match nachgewiesen with
@@ -285,7 +287,7 @@ def feststehend63a (einstellung : Option Grund39) (sonst : Wertung) : Wertung :=
 def ersatzDritter63a (neueAngabe : Bool) (einstellung : Option Grund39) (dritterEinbezogen : Wertung) : Ausgang :=
   if neueAngabe then folgeWenn (feststehend63a einstellung dritterEinbezogen) else .nichtGeregelt
 
-/-- **§ 63a Abs 3 Satz 2:** Diese Kosten in Cent: 50 Euro (5 000 Cent), ‚wenn nicht höhere Kosten nachgewiesen werden‘; sonst die nachgewiesenen. Kein Nachweis: `none`.
+/-- **§ 63a Abs 3 Satz 2:** Diese Kosten in Cent: 50 Euro (5 000 Cent), ‚wenn nicht höhere Kosten nachgewiesen werden‘; sonst die nachgewiesenen (`nachgewiesen`). Ohne Nachweis (Eingabe `none`) oder bei einem nachgewiesenen Betrag bis 50 Euro: 5 000 Cent.
     * @key p63a/abs3/satz2 -/
 def kostenDritter63a (nachgewiesen : Option Nat) : Nat :=
   match nachgewiesen with
@@ -302,7 +304,12 @@ inductive LesartHoechstbetrag63b where
   | wie220ZPO
   deriving DecidableEq, Repr
 
-/-- **§ 63b (eine Lesart):** Ist dem betreibenden Gläubiger eine Mutwillensstrafe in Höhe von `betragCent` aufzuerlegen? Wurde die Bewilligung mutwillig erwirkt (`mutwillig`, Wertung), ist eine Strafe ‚von mindestens 100 Euro aufzuerlegen‘: unter 10 000 Cent `ausgeschlossen`; ab 100 Euro nach `LesartHoechstbetrag63b.ohneHoechstbetrag` `besteht`, nach `LesartHoechstbetrag63b.wie220ZPO` bis 4 000 Euro (`ZPO.Strafen220.mutwillensstrafeZulaessig`). Nicht mutwillig: ‚nicht geregelt‘; offen: `offen`, außer der Betrag ist feststehend zu niedrig. Die Bemessung im Einzelfall ist Ermessen und nicht gerechnet. Betrag null (keine Strafe): `none`.
+/-- **§ 63b:** Ist dem betreibenden Gläubiger eine Mutwillensstrafe aufzuerlegen? ‚Wurde die Exekutionsbewilligung mutwillig erwirkt‘ (`mutwillig`, Wertung), ‚so ist … eine … Mutwillensstrafe … aufzuerlegen‘: `besteht`; offen bleibt offen; sonst sagt § 63b nichts (eine Strafe nach anderer Grundlage, etwa § 220 ZPO über § 78 EO, bleibt möglich). Die Höhe rechnet `strafe63b`.
+    * @key p63b/t1 -/
+def auferlegung63b (mutwillig : Wertung) : Ausgang :=
+  folgeWenn mutwillig
+
+/-- **§ 63b (eine Lesart):** Ist eine Mutwillensstrafe in Höhe von `betragCent` mit § 63b verträglich? ‚von mindestens 100 Euro‘ ist ein Mindestmaß; die Höhe ist ‚mit Rücksicht auf die besonderen Umstände des Einzelfalls‘ zu bemessen (Ermessen, nicht gerechnet). `besteht` heißt daher nur, dass der Betrag im zulässigen Rahmen liegt, nicht, dass genau er aufzuerlegen ist. Wurde die Bewilligung mutwillig erwirkt (`mutwillig`, Wertung): unter 10 000 Cent `ausgeschlossen`; ab 100 Euro nach `LesartHoechstbetrag63b.ohneHoechstbetrag` `besteht`, nach `LesartHoechstbetrag63b.wie220ZPO` bis 4 000 Euro (`ZPO.Strafen220.mutwillensstrafeZulaessig`). Nicht mutwillig: ‚nicht geregelt‘ (§ 63b gilt nicht; eine Strafe nach anderer Grundlage, auch unter 100 Euro, bleibt möglich). Offen: `offen` für jeden Betrag, weil die beiden Fälle ‚mutwillig‘ und ‚nicht mutwillig‘ nie dasselbe ergeben. Betrag null (keine Strafe): `none`.
     * @key p63b/t1 -/
 def strafe63b (l : LesartHoechstbetrag63b) (mutwillig : Wertung) (betragCent : Nat) : Option Ausgang :=
   if betragCent = 0 then none
@@ -315,7 +322,7 @@ def strafe63b (l : LesartHoechstbetrag63b) (mutwillig : Wertung) (betragCent : N
     match mutwillig with
     | .nein => some .nichtGeregelt
     | .ja => some hoehe
-    | .offen => some (if hoehe = .ausgeschlossen then .ausgeschlossen else .offen)
+    | .offen => some .offen
 
 /-- **§ 63b (beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen`. Betrag null: `none`.
     * @key p63b/t1 -/
@@ -495,15 +502,17 @@ theorem ersatzDritter63a_beispiele :
     ersatzDritter63a true (some .z6) .nein = .nichtGeregelt ∧
     ersatzDritter63a false (some .z10) .ja = .nichtGeregelt := by decide
 
-/-- **§ 63b, Grenzen:** Mutwillig: 99,99 Euro `ausgeschlossen`, 100 Euro `besteht` (beide Lesarten); 4 000 Euro beide `besteht`; 4 000,01 Euro ohne Höchstbetrag `besteht`, mit § 220 ZPO `ausgeschlossen`, zusammen `offen`. Nicht mutwillig: ‚nicht geregelt‘; offen: `offen`, unter 100 Euro aber `ausgeschlossen`. Null: `none`. -/
+/-- **§ 63b, Grenzen:** Mutwillig: 99,99 Euro `ausgeschlossen`, 100 Euro zulässig (`besteht`, beide Lesarten); 4 000 Euro beide `besteht`; 4 000,01 Euro ohne Höchstbetrag `besteht`, mit § 220 ZPO `ausgeschlossen`, zusammen `offen`. Nicht mutwillig: ‚nicht geregelt‘, auch unter 100 Euro; offen: `offen`, auch unter 100 Euro. Null: `none`. Die Strafe ist bei Mutwillen aufzuerlegen (`besteht`), offen `offen`, sonst ‚nicht geregelt‘. -/
 theorem strafe63b_grenze :
     strafe63b .ohneHoechstbetrag .ja 9999 = some .ausgeschlossen ∧ strafe63b .wie220ZPO .ja 9999 = some .ausgeschlossen ∧
     strafe63b .ohneHoechstbetrag .ja 10000 = some .besteht ∧ strafe63b .wie220ZPO .ja 10000 = some .besteht ∧
     strafe63b .wie220ZPO .ja 400000 = some .besteht ∧ strafe63b .ohneHoechstbetrag .ja 400001 = some .besteht ∧
     strafe63b .wie220ZPO .ja 400001 = some .ausgeschlossen ∧ strafeBeide63b .ja 400001 = some .offen ∧
     strafeBeide63b .ja 10000 = some .besteht ∧ strafeBeide63b .nein 10000 = some .nichtGeregelt ∧
-    strafeBeide63b .offen 10000 = some .offen ∧ strafeBeide63b .offen 9999 = some .ausgeschlossen ∧
-    strafe63b .ohneHoechstbetrag .ja 0 = none ∧ strafeBeide63b .ja 0 = none := by decide
+    strafeBeide63b .offen 10000 = some .offen ∧ strafeBeide63b .offen 9999 = some .offen ∧
+    strafeBeide63b .nein 9999 = some .nichtGeregelt ∧ strafe63b .wie220ZPO .offen 400001 = some .offen ∧
+    strafe63b .ohneHoechstbetrag .ja 0 = none ∧ strafeBeide63b .ja 0 = none ∧
+    auferlegung63b .ja = .besteht ∧ auferlegung63b .offen = .offen ∧ auferlegung63b .nein = .nichtGeregelt := by decide
 
 /-- **§ 64 Abs 1 Satz 1:** Außerhalb einer Tagsatzung `besteht`, mit anderer angeordneter Form ‚nicht geregelt‘; in einer Tagsatzung ‚nicht geregelt‘; bei einer Exekutionshandlung `offen` (Wortlautfrage). -/
 theorem zustellung64_beispiele :

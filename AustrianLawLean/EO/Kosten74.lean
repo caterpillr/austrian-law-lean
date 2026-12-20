@@ -22,7 +22,7 @@ import AustrianLawLean.EO.Rekurs65
 /-!
 # Kosten des Exekutionsverfahrens und sinngemäße Anwendung der ZPO (§§ 74, 74a, 74b, 75, 76, 77, 78 EO)
 
-Das Modul erfasst den Ersatz der Exekutionskosten (§ 74 Abs 1), ihr Erlöschen mangels rechtzeitiger Bestimmung (§ 74 Abs 2), die Bestimmung erst nach dem Bericht des Vollstreckungsorgans bei der Fahrnisexekution (§ 74 Abs 3), die Vollstreckbarkeit der Kostenbestimmung (§ 74 Abs 4), die Belegpflicht für kleine Barauslagen (§ 74a), die Pauschalbeträge für Kinder- und Jugendhilfeträger (§ 74b), die Aberkennung der Kosten bei bestimmten Einstellungen (§ 75), die Einhebungskosten (§ 76), die fruchtbringende Anlage erlegter Beträge (§ 77) und die sinngemäße Anwendung von JN und ZPO mit ihren Ausnahmen (§ 78). Der Ersatz wird mit `ZPO.Kostenersatz41.postenErsatz` (§ 41 ZPO), die Zinsen mit `ZPO.Kostenzinsen54a.verzugszinsenGeschuldet`, die spät entstandenen Kosten mit `ZPO.Kostenentscheidung48.ergaenzungRechtzeitig` (§ 54 Abs 2 ZPO), die Hemmung mit `ZPO.Fristberechnung125.hemmungsende` (§ 222 ZPO), die Frist mit `EO.Saeumnis55a.erstreckung58` und `EO.Saeumnis55a.wiedereinsetzung58`, die Aufforderung und der Einspruch mit `EO.Bewilligungsverfahren54b.aufforderung54b` und `EO.Bewilligungsverfahren54b.einspruch54c`, die Einstellung mit `EO.Einwendungen35.einstellungNachKlage35`, `EO.Einstellung39.kosten39` und `EO.Bewilligungsverfahren54b.einstellung54e`, der Ersatz nach § 63a mit `EO.Bewilligung63.ersatz63a`, `EO.Bewilligung63.ersatzDritter63a`, `EO.Bewilligung63.einspruchskosten63a`, `EO.Bewilligung63.kostenDritter63a` und `EO.Bewilligung63.exekution63a`, das Ruhen mit `ZPO.RuhenVerfahren168.ruhenWirksam` und `EO.Zahlungsunfaehigkeit49a.ruht49a`, die Sicherheitsleistung mit `ZPO.Sicherheitsleistung56.sicherheitZuLeisten` der Revisionsrekurs mit `ZPO.Revisionsrekurs526.revisionsrekursZ2_528`, das zweiseitige Rekursverfahren mit `EO.Rekurs65.zweiseitig65` und `ZPO.Rekursverfahren521.zustellungDerRekursschrift521a` und der Vollzug mit `EO.Rekurs65.vollzug67` abgeglichen. Fristenden rechnen über `Bewilligung7.rahmen7`, die Sichten über `Zustaendigkeit5b.Sicht5b`.
+Das Modul erfasst den Ersatz der Exekutionskosten (§ 74 Abs 1), ihr Erlöschen mangels rechtzeitiger Bestimmung (§ 74 Abs 2), die Bestimmung erst nach dem Bericht des Vollstreckungsorgans bei der Fahrnisexekution (§ 74 Abs 3), die Vollstreckbarkeit der Kostenbestimmung (§ 74 Abs 4), die Belegpflicht für kleine Barauslagen (§ 74a), die Pauschalbeträge für Kinder- und Jugendhilfeträger (§ 74b), die Aberkennung der Kosten bei bestimmten Einstellungen (§ 75), die Einhebungskosten (§ 76), die fruchtbringende Anlage erlegter Beträge (§ 77) und die sinngemäße Anwendung von JN und ZPO mit ihren Ausnahmen (§ 78). Der Ersatz wird mit `ZPO.Kostenersatz41.postenErsatz` (§ 41 ZPO), die Zinsen mit `ZPO.Kostenzinsen54a.verzugszinsenGeschuldet`, die spät entstandenen Kosten mit `ZPO.Kostenentscheidung48.ergaenzungRechtzeitig` (§ 54 Abs 2 ZPO), die Hemmung mit `ZPO.Fristberechnung125.hemmungsende` (§ 222 ZPO), die Frist mit `EO.Saeumnis55a.erstreckung58` und `EO.Saeumnis55a.wiedereinsetzung58`, die Aufforderung und der Einspruch mit `EO.Bewilligungsverfahren54b.aufforderung54b` und `EO.Bewilligungsverfahren54b.einspruch54c`, die Einstellung mit `EO.Einwendungen35.einstellungNachKlage35`, `EO.Einstellung39.kosten39` und `EO.Bewilligungsverfahren54b.einstellung54e`, der Ersatz nach § 63a mit `EO.Bewilligung63.ersatz63a`, `EO.Bewilligung63.ersatzDritter63a`, `EO.Bewilligung63.einspruchskosten63a`, `EO.Bewilligung63.kostenDritter63a` und `EO.Bewilligung63.exekution63a`, das Ruhen mit `ZPO.RuhenVerfahren168.ruhenWirksam` und `EO.Zahlungsunfaehigkeit49a.ruht49a`, die Sicherheitsleistung mit `ZPO.Sicherheitsleistung56.sicherheitZuLeisten` der Revisionsrekurs mit `ZPO.Revisionsrekurs526.revisionsrekursZ2_528`, das zweiseitige Rekursverfahren mit `EO.Rekurs65.zweiseitig65` und `ZPO.Rekursverfahren521.zustellungDerRekursschrift521a` und der Vollzug mit `EO.Rekurs65.vollzug67` abgeglichen. Fristenden rechnen über `Bewilligung7.rahmen7` (für die vier Wochen mit der Tagesfrist `EO.Saeumnis55a.fristEnde56`), die Sichten über `Zustaendigkeit5b.Sicht5b`.
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 74 (`NOR40234045`), § 74a (`NOR40009497`), § 74b (`NOR40279798`), § 75 (`NOR40233591`), § 76 (`NOR40233592`), § 77 (`NOR40234047`), § 78 (`NOR40233593`).
 
@@ -71,11 +71,11 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 74 (102 Treffer, nur die er
 * § 74, LG für ZRS Graz **RGZ0000101** (`ECLI:AT:LG00638:2025:RGZ0000101`, 4R183/24x; 4R117/25t; 4R131/25a; 4R169/25i; 4R161/25p; 2026-01-14; Gericht zweiter Instanz, nicht bindend): »Im Fall der Ausdehnung der Exekutionsbewilligung (Fahrnisexekution) gemäß § 54f EO auf das weitere Exekutionsmittel der Forderungsexekution nach § 294 EO oder § 295 EO (wie auch im umgekehrten Fall) ist der Ausdehnungsantrag ungeachtet seiner fehlenden Nennung in TP 1 und 3 RATG nicht nach TP 2 RATG, sondern - in analoger Anwendung von TP 1 Z III lit a oder b RATG - nach TP 1 RATG zu honorieren.« Einordnung: Honorierung eines Ausdehnungsantrags nach § 54f nach dem RATG (TP 1 analog); die Höhe der Kosten ist nicht modelliert.
 * § 74, OGH **RS0002209** (`ECLI:AT:OGH0002:1980:RS0002209`, 6Ob760/80; 1Ob582/81; 5Ob667/81; 8Ob520/84; 8Ob83/22x; 10Ob50/23k; 2024-11-19): »Von der öffentlich-rechtlichen Natur des Kostenanspruches kann nur solange ausgegangen werden, als nicht die Akzessorietät durch die Verselbständigung des Kostenanspruches untergegangen ist. Dies ist dann der Fall, wenn eine abschließende über die Verfahrensvorschriften der Exekutionsordnung hinausgehende und von der zwangsweisen Durchsetzung des Hauptanspruches unabhängige vertragliche Regelung über die Tragung der Kosten vorliegt.« Einordnung: Öffentlich-rechtliche Natur des Kostenanspruchs bis zu einer abschließenden vertraglichen Kostenregelung; als ‚für einzelne Fälle etwas anderes angeordnet‘ nicht einschlägig (eine Vereinbarung ist keine Anordnung), nicht modelliert.
 * § 74, LG für ZRS Graz **RGZ0000098** (`ECLI:AT:LG00638:2023:RGZ0000098`, 4R140/23x; 4R145/23g; 4R163/23d; 4R196/23g; 4R257/23b; 2024-02-14; Gericht zweiter Instanz, nicht bindend): »1. Solange ein Exekutionsverfahren gegen den Verpflichteten zur Hereinbringung einer Geldforderung auf das bewegliche Vermögen anhängig ist, ist eine Ausdehnung der bereits erteilten Exekutionsbewilligung auf ein weiteres Exekutionsmittel möglich. 2. Als „anhängig“ wird nach herrschender Meinung eine bewilligte und noch nicht eingestellte oder beendete Exekution verstanden. 3. Eine Forderungsexekution auf unbeschränkt pfändbare einmalige Forderungen wie Bankguthaben ist grundsätzlich mit der Zustellung der Exekutionsbewilligung an den Drittschuldner, spätestens aber mit der Ausfolgung des Erlöses an den Betreibenden beendet; beendet ist sie auch dann, wenn ein weiterer Erfolg der Forderungsexekution auszuschließen ist, etwa wenn gewiss ist, dass die zur Einziehung überwiesene gepfändete Forderung geringer als die betriebene Forderung war und sich daher nicht zur vollständigen Befriedigung des betreibenden Gläubigers eignet. 4. Ein „weiteres Exekutionsmittel“ iSd § 54f EO liegt auch dann vor, wenn dasselbe Exekutionsmittel zwar bewilligt wurde, diese Exekution aber im Zeitpunkt der Entscheidung über den Antrag nach § 54f EO bereits beendet oder eingestellt und daher nicht mehr anhängig ist. Als „weiteres Exekutionsmittel“ ist daher nicht nur ein bisher nicht bewilligtes neues, sondern auch ein nicht mehr anhängiges Exekutionsmittel anzusehen.« Einordnung: Betrifft die Ausdehnung nach § 54f (Anhängigkeit, Beendigung einer Forderungsexekution), nicht die Kosten; die Beendigung ist in `erloschen74` Eingabe.
-* § 74, OGH **RS0002189** (`ECLI:AT:OGH0002:1972:RS0002189`, 3Ob138/72; 3Ob92/75; 3Ob130/75 (3Ob150/75); 3Ob172/76; 3Ob76/77; 3Ob18/84; 3Ob38/84; 3Ob93/85; 3Ob2220/96h; 3Ob218/98z; 3Ob139/98g; 3Ob224/01i; 3Ob114/10a; 3Ob226/10x; 3Ob129/16s; 3Ob3/18i; 2018-04-25): »Dem Verpflichteten steht ein Kostenersatzanspruch nach § 41 ZPO, § 78 EO zu, wenn er in einem Zwischenstreit (RMVerf) obsiegt hat (vergleiche MietSlg 2161) hier § 355 EO - ergibt sich aus dem Spruch.« Einordnung: Über § 78 gilt § 41 ZPO im Zwischenstreit: der obsiegende Verpflichtete hat Kostenersatz. Gerechnet in `sinngemaess78` mit `ZPO.Kostenersatz41.postenErsatz` (`sinngemaess78_wie_41ZPO`).
+* § 74, OGH **RS0002189** (`ECLI:AT:OGH0002:1972:RS0002189`, 3Ob138/72; 3Ob92/75; 3Ob130/75 (3Ob150/75); 3Ob172/76; 3Ob76/77; 3Ob18/84; 3Ob38/84; 3Ob93/85; 3Ob2220/96h; 3Ob218/98z; 3Ob139/98g; 3Ob224/01i; 3Ob114/10a; 3Ob226/10x; 3Ob129/16s; 3Ob3/18i; 2018-04-25): »Dem Verpflichteten steht ein Kostenersatzanspruch nach § 41 ZPO, § 78 EO zu, wenn er in einem Zwischenstreit (RMVerf) obsiegt hat (vergleiche MietSlg 2161) hier § 355 EO - ergibt sich aus dem Spruch.« Einordnung: Über § 78 gilt § 41 ZPO im Zwischenstreit: der obsiegende Verpflichtete hat Kostenersatz. Gerechnet in `sinngemaess78` mit `ZPO.Kostenersatz41.postenErsatz` (`sinngemaess78_umfang`).
 * § 74, LG Klagenfurt **RKL0000142** (`ECLI:AT:LG00729:2018:RKL0000142`, 3R18/18h; 2018-03-01; Gericht zweiter Instanz, nicht bindend): »1) Wenn der Gerichtsvollzieher beim Termin zur zwangsweisen Räumung dieselbe eingeleitet hat, sind auch nachher entstandene, zur Räumung notwendige Kosten von der verpflichteten Partei zu ersetzen (Kosten für Arbeitskräfte, Fachkräfte, Transport, Verpackung, Entrümpelung) 2) Das Gericht hat lediglich zu prüfen, ob die Transport-leistungen im verrechneten Umfang notwendig waren und auch tatsächlich erbracht wurden. Die Preisangemessenheit ist nur dann zu prüfen, wenn eine Überhöhung offensichtlich ist.« Einordnung: Quelle: Nach Einleitung der Räumung entstandene, zur Räumung notwendige Kosten sind zu ersetzen; die Preisangemessenheit nur bei offensichtlicher Überhöhung zu prüfen. Wertung der Eingabe ‚notwendig‘ von `ersatz74`.
 * § 74, LG Wiener Neustadt **RWN0000024** (`ECLI:AT:LG00239:2017:RWN0000024`, 17R11/17i; 2017-04-20; Gericht zweiter Instanz, nicht bindend): »Nur eine gemäß § 26a EO zulässige Öffnung einer Haus- oder Wohnungstür stellt eine im Sinne des § 74 EO notwendige Maßnahme für den Fortgang des Exekutionsverfahrens dar.« Einordnung: Quelle: Nur eine nach § 26a zulässige Türöffnung ist notwendig im Sinn des § 74; Wertung der Eingabe ‚notwendig‘ von `ersatz74`.
 * § 74, OGH **RS0002207** (`ECLI:AT:OGH0002:1952:RS0002207`, 2Ob855/52; 3Ob143/62; 3Ob18/65; 3Ob143/73; 3Ob113/74; 3Ob41/85; 3Ob214/07b; 3Ob33/16y; 2017-02-22): »Das Verfahren zur Teilung körperlicher Liegenschaften nach § 351 EO, §§ 841 ff ABGB ist ein Exekutionsverfahren und es finden daher die Bestimmungen des § 74 EO über den Kostenersatz Anwendung.« Einordnung: Quelle: Das Teilungsverfahren nach § 351 ist Exekutionsverfahren, § 74 gilt; Tatsache der Eingabe ‚Kosten des Exekutionsverfahrens‘, nicht eigens modelliert.
-* § 74, OGH **RS0107415** (`ECLI:AT:OGH0002:1997:RS0107415`, 3Ob2141/96s; 3Ob2152/96h; 3Ob137/98p; 3Ob54/99h; 8Ob271/00m; 3Ob289/01y; 3Ob113/02t; 3Ob254/04f; 3Ob228/07m; 3Ob278/07i; 3Ob7/09i; 3Ob105/15k; 2015-06-17): »Bei einem durch den Widerspruch einer Partei im Rahmen des Meistbotsverteilungsverfahrens ausgelösten Zwischenstreit, sind für die Kostenentscheidung nicht die Grundsätze des Jud 201, sondern die Vorschriften der ZPO (hier § 52 ZPO in Verbindung mit § 78 EO) maßgebend.« Einordnung: Im Zwischenstreit über einen Widerspruch im Meistbotsverteilungsverfahren gilt die ZPO (§ 52 ZPO iVm § 78); gerechnet wie RS0002189 (`sinngemaess78_wie_41ZPO`).
+* § 74, OGH **RS0107415** (`ECLI:AT:OGH0002:1997:RS0107415`, 3Ob2141/96s; 3Ob2152/96h; 3Ob137/98p; 3Ob54/99h; 8Ob271/00m; 3Ob289/01y; 3Ob113/02t; 3Ob254/04f; 3Ob228/07m; 3Ob278/07i; 3Ob7/09i; 3Ob105/15k; 2015-06-17): »Bei einem durch den Widerspruch einer Partei im Rahmen des Meistbotsverteilungsverfahrens ausgelösten Zwischenstreit, sind für die Kostenentscheidung nicht die Grundsätze des Jud 201, sondern die Vorschriften der ZPO (hier § 52 ZPO in Verbindung mit § 78 EO) maßgebend.« Einordnung: Im Zwischenstreit über einen Widerspruch im Meistbotsverteilungsverfahren gilt die ZPO (§ 52 ZPO iVm § 78); gerechnet wie RS0002189 (`sinngemaess78_umfang`).
 * § 74a, LG für ZRS Graz **RGZ0000007** (`ECLI:AT:LG00638:2005:RGZ0000007`, 4R19/05a; 2005-03-01; Gericht zweiter Instanz, nicht bindend): »Diese Bestimmung ist dahin auszulegen, dass dem betreibenden Gläubiger der "Freibetrag" von EUR 30« (im Original `30,--`) »für jeden Verpflichteten zusteht, wenn ihm zwei (oder mehrere) verpflichtete Parteien gegenüberstehen.« Einordnung: Über den Wortlaut hinaus: Die Grenze von 30 Euro gilt je verpflichteter Partei. Gerechnet in `belegpflicht74a` (Sicht Rechtsprechung, siehe Spannungen).
 * § 74a, LG St. Pölten **RSP0000024** (`ECLI:AT:LG00199:2003:RSP0000024`, 36R191/03m; 2003-07-31; Gericht zweiter Instanz, nicht bindend): »Die Kosten einer Online-Meldeanfrage im Einzelfall lassen sich praktisch gar nicht bestimmen und bescheinigen, weil sie neben der Abfragengebühr von € 3« (im Original `3,--`) »gemäß § 15 Abs. 2 MeldeG-Durchführungsverordnung/MeldeV, nicht auf die einzelne Abfrage bezogene Kosten, wie den pauschalen Kostenersatz gemäß § 14 MeldeG-Durchführungsverordnung/MeldeV, aber auch Online-Gebühren etc. enthalten. Die Schwierigkeiten der Ermittlung der Kosten einer Online-Abfrage sind im Kostenrecht der ZPO nicht geregelt, es liegt daher eine planwidrige Lücke vor. Aus § 74a EO lässt sich die Wertung des Gesetzgebers gewinnen, dass bei relativ geringfügigen Barauslagen die Bescheinigung im Einzelfall nur dort erforderlich scheint, wo Bedenken gegen die Höhe der Gebühr bestehen. Übersteigen die geltend gemachten Kosten nicht jene für eine amtliche Meldeanfrage (Eingabengebühr € 13« (im Original `13,--`) »gem. § 14 TP 6 GebG zuzüglich € 3« (im Original `3,--`) »Abfragegebühr gem. § 15 Abs. 2 MeldeG-Durchführungsverordnung/MeldeV), so bestehen gegen die Bestimmung in dieser Höhe keine Bedenken.« Einordnung: Wertung des § 74a im Kostenrecht der ZPO (Online-Meldeanfrage, Analogie außerhalb der EO); im Exekutionsverfahren nicht einschlägig, nicht modelliert.
 * § 75, OGH **RS0001793** (`ECLI:AT:OGH0002:1974:RS0001793`, 3Ob198/74; 3Ob25/13t; 3Ob52/14i; 3Ob143/14x; 3Ob116/25t; 5Ob196/25x; 2026-04-14): »1.) Bei den Kosten der Ersatzvornahme handelt es sich, obwohl sie auf Grund eines neuen, selbständigen Exekutionstitels in einem neuen Exekutionsverfahrens hereinzubringen sind, um Kosten der Exekution nach § 353 EO. 2.) Wird den Einwendungen gegen den Anspruch, zu dessen Durchsetzung die Exekution nach § 353 EO bewilligt wurde, mit rechtskräftigem Urteil gemäß § 35 EO stattgeben, so geht der betreibende Gläubiger aller Kosten des eingestellten Exekutionsverfahrens verlustig. Die zugunsten des betreibenden Gläubigers ergangenen Kostenbestimmungsbeschlüsse sind trotz ihrer formellen Rechtskraft aufzuheben. 3.) Daraus folgt, daß die zur Hereinbringung der Kosten der Ersatzvornahme bewilligte Exekution aus Anlaß der Einwendungen gegen den Anspruch aufgeschoben werden kann.« Einordnung: Quelle zu Satz 1 (§ 35): Der betreibende Gläubiger geht aller Kosten des eingestellten Verfahrens verlustig, rechtskräftige Kostenbestimmungsbeschlüsse sind aufzuheben (`aberkennung75`). Kosten der Ersatzvornahme und Aufschiebung: nicht modelliert.
@@ -89,7 +89,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 74 (102 Treffer, nur die er
 * § 75, OGH **RS0050092** (`ECLI:AT:OGH0002:1995:RS0050092`, 3Ob40/95; 3Ob62/95; 3Ob315/99s; 3Ob234/00h; 5Ob218/04a; 3Ob37/05w; 3Ob132/05s; 2005-08-24): »Das hypothetische Ergebnis eines außerordentlichen Revisionsrekurses, wäre das Anfechtungsinteresse nicht nach Einbringung des Rechtsmittels weggefallen, bedarf dann keiner Erörterung aus kostenrechtlichen Gründen, wenn wegen Wegfalles des Exekutionstitels und rechtskräftiger Abweisung des Antrages auf Exekutionsbewilligung die Schaffung eines sich auf Exekutionskosten des betreibenden Gläubigers beziehenden Titels im Hinblick auf die §§ 39 und 75 EO ohnehin nicht mehr in Betracht kommt.« Einordnung: Kostenrechtliche Prüfung eines weggefallenen Rechtsmittelinteresses; bestätigt nur, dass nach §§ 39 und 75 kein Kostentitel mehr entsteht; nicht modelliert.
 * § 75, LG Leoben **RLE0000014** (`ECLI:AT:LG00609:2004:RLE0000014`, 32R91/04h; 2004-11-08; Gericht zweiter Instanz, nicht bindend): »Kosten sind dem betreibenden Gläubiger im Rahmen der gebotenen bereicherungsrechtlichen Abwicklung abzuerkennen, wenn nach rechtskräftiger Einstellung der Exekution aus einem nicht in § 75 EO namentlich angeführten Tatbestand (hier: § 39 Abs.1 Z 6 EO) ein Einstellungsgrund bekannt wird, bei dessen Wahrnehmung dem betreibenden Gläubiger die Kosten des Exekutionsverfahrens nach § 75 EO abzuerkennen gewesen wären.« Einordnung: Wie RWN0000018 (zweiter Satz): Wird nach rechtskräftiger Einstellung aus einem nicht genannten Grund ein Grund des § 75 bekannt, sind die Kosten bereicherungsrechtlich abzuerkennen. Gerechnet in `rueckersatz75` (Sicht Rechtsprechung).
 * § 77, OGH **RS0013501** (`ECLI:AT:OGH0002:1993:RS0013501`, 3Ob128/93 (3Ob129/93); 1993-10-20): »Zinsen der fruchtbringenden Anlegung des Meistbotes können in Prozentsätzen der aus der sonstigen Verteilungsmasse zuerkannten Beträge zugewiesen werden.« Einordnung: Verteilung der Zinsen aus der Anlage des Meistbots; die Verteilung ist nicht modelliert.
-* § 78, OGH **RS0002321** (`ECLI:AT:OGH0002:1983:RS0002321`, 3Ob157/83; 3Ob93/84; 3Ob106/84; 3Ob127/84; 2Ob672/84; 3Ob134/84; 6Ob504/85; 3Ob16/85; 3Ob28/85; 3Ob1020/85; 3Ob1024/85; 3Ob1022/85; 3Ob84/85; 3Ob101/85; 3Ob94/85; 3Ob95/85; 3Ob126/85; 3Ob130/85; 3Ob18/86; 3Ob8/86; 3Ob49/86; 3Ob54/86 (3Ob55/86); 8Ob600/86; 8Ob596/86; 3Ob80/86; 3Ob69/86; 3Ob99/86; 3Ob127/86; 3Ob26/87; 3Ob121/86; 3Ob9/87; 3Ob25/87; 2Ob590/87; 3Ob18/87; 7Ob562/87; 3Ob64/87; 3Ob40/87; 3Ob79/87; 3Ob101/87; 3Ob121/87; 3Ob109/87; 1Ob701/87; 3Ob138/87; 3Ob157/87; 3Ob67/88; 3Ob8/88; 3Ob86/88; 3Ob124/88; 5Ob613/88; 7Ob651/88; 3Ob117/88 (3Ob118/88); 3Ob25/89; 3Ob31/89; 8Ob515/89; 3Ob20/90; 8Ob513/90; 1Ob541/90; 3Ob61/90; 3Ob140/90; 3Ob85/91 (3Ob86/91); 3Ob76/91; 3Ob38/92; 3Ob30/92; 3Ob47/92; 3Ob55/92; 3Ob58/92; 3Ob67/92; 3Ob4/93 (3Ob5/93); 3Ob16/93; 3Ob44/93; 3Ob202/93; 3Ob181/93 (3Ob185/93); 3Ob9/94; 3Ob53/94; 3Ob179/94; 3Ob5/95; 1Ob2082/96z; 3Ob2272/96f; 3Ob141/98a; 3Ob216/98f; 3Ob340/99t; 3Ob125/01f; 3Ob127/01z; 3Ob45/03v; 3Ob191/03i; 3Ob77/04a; 3Ob189/04x; 3Ob205/04z; 3Ob195/04d; 3Ob38/05t; 3Ob284/04t; 3Ob126/06k; 3Ob140/06v (3Ob141/06s); 3Ob189/06z; 3Ob199/06w; 3Ob277/08v; 3Ob43/09h; 3Ob116/09v; 3Ob225/09y; 3Ob22/10x; 3Ob123/10z; 3Ob222/10h; 4Ob189/10p; 3Ob24/11t; 3Ob52/11k (3Ob53/11g); 1Ob79/11s; 3Ob64/11z; 3Ob85/11p; 3Ob73/11y; 3Ob61/11h; 3Ob133/11x; 3Ob16/12t; 3Ob89/12b; 3Ob120/12m; 3Ob121/12h; 3Ob17/13s; 3Ob8/13t; 3Ob100/14y; 3Ob146/14p; 3Ob199/15h; 3Ob18/16t; 3Ob196/16v; 3Ob253/16a; 3Ob254/16y; 3Ob111/17w; 3Ob74/18f; 3Ob23/18f; 3Ob169/20d; 4Ob126/21i (4Ob127/21m; 4Ob128/21h); 10Ob4/24x; 3Ob118/25m; 3Ob120/25f; 3Ob126/25p; 3Ob11/26b; 3Ob35/26g; 3Ob17/26k; 3Ob101/26p (3Ob102/26k); 3Ob24/26i; 3Ob167/26v; 2026-10-28): »Die Bestimmung des § 528 ZPO ist eine "allgemeine" Bestimmung der ZPO über das Rechtsmittel des Rekurses und gilt daher gemäß § 78 EO auch im Exekutionsverfahren. Auch wenn man aus § 65 EO ableiten könnte, dass die Frage, ob wider die im Exekutionsverfahren ergehenden gerichtlichen Beschlüsse das Rechtsmittel des Rekurses zulässig ist oder nicht, nur in der EO selbst und nicht gemäß § 78 EO, § 514 f ZPO auch in der ZPO geregelt sein kann, kommt man zum Ergebnis der Geltung des § 528 ZPO; denn durch die Bestimmungen der §§ 83 Abs 3, 239 Abs 3 EO ist klargestellt, dass die EO selbst von der Geltung des § 528 ZPO auch ohne Heranziehung des § 78 EO ausgeht.« Einordnung: Quelle: § 528 ZPO gilt über § 78 im Exekutionsverfahren; gerechnet in `sinngemaess78` mit `ZPO.Revisionsrekurs526.revisionsrekursZ2_528` (`sinngemaess78_wie_528`). Die genannten §§ 83 Abs 3 und 239 Abs 3 sind nicht modelliert.
+* § 78, OGH **RS0002321** (`ECLI:AT:OGH0002:1983:RS0002321`, 3Ob157/83; 3Ob93/84; 3Ob106/84; 3Ob127/84; 2Ob672/84; 3Ob134/84; 6Ob504/85; 3Ob16/85; 3Ob28/85; 3Ob1020/85; 3Ob1024/85; 3Ob1022/85; 3Ob84/85; 3Ob101/85; 3Ob94/85; 3Ob95/85; 3Ob126/85; 3Ob130/85; 3Ob18/86; 3Ob8/86; 3Ob49/86; 3Ob54/86 (3Ob55/86); 8Ob600/86; 8Ob596/86; 3Ob80/86; 3Ob69/86; 3Ob99/86; 3Ob127/86; 3Ob26/87; 3Ob121/86; 3Ob9/87; 3Ob25/87; 2Ob590/87; 3Ob18/87; 7Ob562/87; 3Ob64/87; 3Ob40/87; 3Ob79/87; 3Ob101/87; 3Ob121/87; 3Ob109/87; 1Ob701/87; 3Ob138/87; 3Ob157/87; 3Ob67/88; 3Ob8/88; 3Ob86/88; 3Ob124/88; 5Ob613/88; 7Ob651/88; 3Ob117/88 (3Ob118/88); 3Ob25/89; 3Ob31/89; 8Ob515/89; 3Ob20/90; 8Ob513/90; 1Ob541/90; 3Ob61/90; 3Ob140/90; 3Ob85/91 (3Ob86/91); 3Ob76/91; 3Ob38/92; 3Ob30/92; 3Ob47/92; 3Ob55/92; 3Ob58/92; 3Ob67/92; 3Ob4/93 (3Ob5/93); 3Ob16/93; 3Ob44/93; 3Ob202/93; 3Ob181/93 (3Ob185/93); 3Ob9/94; 3Ob53/94; 3Ob179/94; 3Ob5/95; 1Ob2082/96z; 3Ob2272/96f; 3Ob141/98a; 3Ob216/98f; 3Ob340/99t; 3Ob125/01f; 3Ob127/01z; 3Ob45/03v; 3Ob191/03i; 3Ob77/04a; 3Ob189/04x; 3Ob205/04z; 3Ob195/04d; 3Ob38/05t; 3Ob284/04t; 3Ob126/06k; 3Ob140/06v (3Ob141/06s); 3Ob189/06z; 3Ob199/06w; 3Ob277/08v; 3Ob43/09h; 3Ob116/09v; 3Ob225/09y; 3Ob22/10x; 3Ob123/10z; 3Ob222/10h; 4Ob189/10p; 3Ob24/11t; 3Ob52/11k (3Ob53/11g); 1Ob79/11s; 3Ob64/11z; 3Ob85/11p; 3Ob73/11y; 3Ob61/11h; 3Ob133/11x; 3Ob16/12t; 3Ob89/12b; 3Ob120/12m; 3Ob121/12h; 3Ob17/13s; 3Ob8/13t; 3Ob100/14y; 3Ob146/14p; 3Ob199/15h; 3Ob18/16t; 3Ob196/16v; 3Ob253/16a; 3Ob254/16y; 3Ob111/17w; 3Ob74/18f; 3Ob23/18f; 3Ob169/20d; 4Ob126/21i (4Ob127/21m; 4Ob128/21h); 10Ob4/24x; 3Ob118/25m; 3Ob120/25f; 3Ob126/25p; 3Ob11/26b; 3Ob35/26g; 3Ob17/26k; 3Ob101/26p (3Ob102/26k); 3Ob24/26i; 3Ob167/26v; 2026-10-28): »Die Bestimmung des § 528 ZPO ist eine "allgemeine" Bestimmung der ZPO über das Rechtsmittel des Rekurses und gilt daher gemäß § 78 EO auch im Exekutionsverfahren. Auch wenn man aus § 65 EO ableiten könnte, dass die Frage, ob wider die im Exekutionsverfahren ergehenden gerichtlichen Beschlüsse das Rechtsmittel des Rekurses zulässig ist oder nicht, nur in der EO selbst und nicht gemäß § 78 EO, § 514 f ZPO auch in der ZPO geregelt sein kann, kommt man zum Ergebnis der Geltung des § 528 ZPO; denn durch die Bestimmungen der §§ 83 Abs 3, 239 Abs 3 EO ist klargestellt, dass die EO selbst von der Geltung des § 528 ZPO auch ohne Heranziehung des § 78 EO ausgeht.« Einordnung: Quelle: § 528 ZPO gilt über § 78 im Exekutionsverfahren; gerechnet in `sinngemaess78` mit `ZPO.Revisionsrekurs526.revisionsrekursZ2_528` (`sinngemaess78_umfang`). Die genannten §§ 83 Abs 3 und 239 Abs 3 sind nicht modelliert.
 * § 78, OGH **RS0132903** (`ECLI:AT:OGH0002:2019:RS0132903`, 3Ob174/19p; 3Ob41/20f (3Ob42/20b); 3Ob65/20k; 3Ob137/20y; 3Ob169/20d; 3Ob120/25f; 3Ob100/25i; 3Ob126/25p; 3Ob11/26b; 3Ob17/26k; 3Ob101/26p (3Ob102/26k); 3Ob46/26z (3Ob47/26x); 3Ob167/26v; 2026-10-28): »Von § 528 Abs 2 Z 2 ZPO iVm § 78 EO macht die EO nur in den Fällen des § 402 Abs 1 letzter Satz (Entscheidung im Provisorialverfahren), § 411 Abs 4 EO (Erteilung oder Versagung der Vollstreckbarerklärung eines ausländischen Exekutionstitels) und § 418 Abs 4 EO (Entscheidungen über den Antrag auf Versagung der Vollstreckung) eine Ausnahme. Wegen des generellen Verweises in § 88 Abs 2 EO auf das GBG gilt das nach der Rechtsprechung auch für die zwangsweise Pfandrechtsbegründung (so schon 3 Ob 43/18x).« Einordnung: Quelle: Die EO ordnet nur in den Fällen der §§ 402 Abs 1 letzter Satz, 411 Abs 4 und 418 Abs 4 (und über § 88 Abs 2 für die zwangsweise Pfandrechtsbegründung) etwas anderes an als § 528 Abs 2 Z 2 ZPO; Wertung der Eingabe ‚die EO ordnet etwas anderes an‘ von `sinngemaess78`.
 * § 78, OGH **RS0012387** (`ECLI:AT:OGH0002:1993:RS0012387`, 3Ob176/93; 3Ob128/93 (3Ob129/93); 3Ob200/93; 3Ob55/94; 3Ob111/94; 3Ob109/94; 3Ob159/94; 3Ob23/95; 1Ob501/95; 3Ob289/97i; 3Ob109/99x; 3Ob340/99t; 3Ob97/99g; 3Ob152/00z; 3Ob119/01y; 3Ob222/01w; 3Ob247/01x; 3Ob261/01f; 3Ob265/01v; 3Ob216/01p; 3Ob110/02a; 3Ob217/02m; 1Ob226/02w; 3Ob249/03v; 3Ob77/04a; 3Ob189/04x; 3Ob195/04d; 3Ob38/05t; 3Ob200/05s; 3Ob321/05k; 3Ob69/06b; 3Ob140/06v (3Ob141/06s); 3Ob189/06z; 3Ob199/06w; 3Ob231/06a; 3Ob230/06d; 3Ob219/06m; 3Ob251/06t; 3Ob74/07i; 3Ob174/08x; 3Ob277/08v; 3Ob116/09v; 3Ob266/09b; 3Ob90/10x; 3Ob123/10z; 3Ob178/10p; 3Ob233/10a; 4Ob189/10p; 3Ob52/11k (3Ob53/11g); 3Ob64/11z; 3Ob73/11y; 3Ob61/11h; 3Ob157/11a; 3Ob15/12w; 3Ob12/12d; 3Ob17/13s; 3Ob116/13z; 3Ob8/15w; 3Ob233/14g; 3Ob42/15w; 3Ob120/15s; 3Ob252/15b; 3Ob183/16g (3Ob184/16d); 3Ob233/16k; 3Ob196/16v; 3Ob13/17h; 3Ob253/16a; 3Ob254/16y; 3Ob37/17p; 3Ob27/17t (3Ob42/17y); 3Ob38/17k; 3Ob102/17x; 3Ob111/17w; 3Ob218/17f; 3Ob216/17m; 3Ob74/18f; 3Ob43/18x; 3Ob158/18h; 3Ob220/18a; 3Ob10/19w; 3Ob42/19a; 3Ob51/19z (3Ob52/19x; 3Ob53/19v; 3Ob54/19s; 3Ob55/19p; 3Ob56/19k); 3Ob70/19v; 3Ob104/19v; 3Ob151/19f; 3Ob174/19p; 3Ob169/20d; 3Ob7/21g; 3Ob36/21x; 3Ob83/25i; 3Ob118/25m; 3Ob120/25f; 3Ob111/25g; 3Ob100/25i; 3Ob129/25d; 3Ob126/25p; 3Ob125/25s; 3Ob153/25h; 3Ob189/25b; 3Ob11/26b; 4Ob204/25s (4Ob7/26x); 3Ob17/26k; 3Ob90/26w; 3Ob101/26p (3Ob102/26k); 3Ob46/26z (3Ob47/26x); 3Ob167/26v; 2026-10-28): »Von der Regelung des § 528 Abs 2 Z 2 ZPO nimmt die EO nur in den Fällen des § 83 Abs 3 EO, § 239 Abs 3 EO und § 402 Abs 1 letzter Satz EO Abstand. In allen anderen Fällen ist im Exekutionsverfahren ein weiterer Rechtszug gegen die zur Gänze bestätigende Rekursentscheidung unzulässig, daher auch im Verfahren zur Entscheidung über den Antrag auf Aufschiebung der Exekution nach § 34a MRG.« Einordnung: Wie RS0132903, nennt aber §§ 83 Abs 3 und 239 Abs 3; § 83 hat in der geltenden Fassung keinen Abs 3 (insoweit Rechtssatz zu früherer Fassung). Wertung der Eingabe von `sinngemaess78`.
 * § 78, OGH **RS0041371** (`ECLI:AT:OGH0002:1983:RS0041371`, 6Ob742/83; 6Ob1511/83; 6Ob803/83; 6Ob793/83; 2Ob602/83; 6Ob732/83; 8Ob620/84; 8Ob46/85; 8Ob1027/85; 8Ob1028/85; 8Ob551/85; 8Ob71/85; 8Ob634/85; 8Ob503/86; 6Ob530/88; 4Ob9/89; 8Ob648/89; 7Ob534/90; 7Ob542/90; 3Ob1035/92; 8Ob533/93; 1Ob574/94 (1Ob575/94); 1Ob1702/94; 8ObA333/99z; 6Ob253/00z; 3Ob48/01g; 3Ob138/01t; 3Ob324/00v; 3Ob86/01w; 3Ob169/01a; 1Ob299/01d; 7Ob89/04w; 3Ob164/04w; 3Ob132/05s; 3Ob45/05x; 3Ob151/05k; 10ObS141/06t; 3Ob192/06s; 3Ob54/07y; 9Ob5/07m; 4Ob21/08d; 3Ob81/08w; 2Ob121/08w; 7Ob212/08i; 6Ob200/09v; 3Ob100/10t; 3Ob133/10w; 3Ob132/10y; 7Ob47/10b; 3Ob2/11g; 3Ob186/12t; 5Ob41/13k; 4Ob19/14v; 3Ob255/13s; 8Ob62/14x; 5Ob152/14k; 5Ob221/14g; 8Ob42/15g; 6Ob230/16s; 7Ob234/16m; 9ObA73/17a; 7Ob155/18x; 2Ob211/19x; 6Ob52/20w; 5Ob176/22a; 6Ob206/22w; 1Ob136/23s; 10ObS6/24s; 9Ob20/25v; 5Ob2/25t; 3Ob112/25d; 8Ob111/25v; 4Ob39/26b; 5Ob60/26y; 7Ob130/26g; 8Ob112/26t; 2026-10-22): »In den Fällen in denen ein für die Beurteilung der Anfechtungszulässigkeit notwendiger Ausspruch in der anzufechtenden oder angefochtenen Entscheidung fehlt, hat das Gericht zweiter Instanz in sinngemäßer Anwendung des § 423 ZPO diesen nachzutragen.« Einordnung: § 423 ZPO gilt sinngemäß (Nachtrag des Ausspruchs über die Anfechtbarkeit); bestätigt die sinngemäße Anwendung (`anwendung78`), nicht eigens modelliert.
@@ -98,7 +98,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 74 (102 Treffer, nur die er
 * § 78, OGH **RS0116198** (`ECLI:AT:OGH0002:2002:RS0116198`, 3Ob216/01p; 3Ob149/02m; 3Ob20/03t; 3Ob162/03z (3Ob163/03x); 3Ob28/05x; 3Ob61/06a; 3Ob202/06m; 3Ob176/08s; 3Ob7/09i; 3Ob98/10y; 3Ob157/10z; 3Ob189/10f; 3Ob152/10i; 8Ob27/11w; 3Ob118/11s; 3Ob32/12w; 3Ob12/12d; 3Ob223/11g; 3Ob31/12y; 3Ob65/12y; 3Ob81/12a; 3Ob176/12x; 3Ob73/13a; 3Ob90/14b; 3Ob197/14p; 3Ob97/14g; 3Ob32/15z; 7Ob123/15m; 3Ob219/15z; 3Ob46/16k; 3Ob63/16k; 3Ob3/17p; 3Ob7/21g; 3Ob16/21f; 3Ob70/26d; 2026-06-23): »Der Rekurs (und auch der Revisionsrekurs) ist im Verfahren nach der EO - sieht man von den Ausnahmen nach § 84 Abs 1 und § 402 Abs 1 EO ab - stets einseitig.« Einordnung: Der Rekurs ist im Exekutionsverfahren einseitig, außer nach §§ 84 Abs 1 und 402 Abs 1; die EO ordnet insoweit etwas anderes an als die ZPO (`anwendung78`); Rekursverfahren nicht modelliert.
 * § 78, OGH **RS0002439** (`ECLI:AT:OGH0002:1967:RS0002439`, 3Ob72/67; 4Nd9/75; 3Ob617/79; 3Nd1/80; 2Nd502/82; 3Nd523/82; 3Nd1/86; 3Nd3/88; 3Nd4/88; 3Nd509/88; 3Nd3/89; 3Nd5/89; 3Nd4/90; 3Nd3/91; 3Nd1/91; 3Nd1/93; 8Ob19/95; 3Nd1/97; 8Nd2/99; 3Nd5/99; 8Nd515/01; 5Ob292/02f; 3Nc34/03k; 5Nc35/04y; 5Nc16/06g; 6Nc19/08h; Ds7/09; 4Nc3/10v; 5Nc9/10h; 3Nc18/10t; 5Nc15/10s; 7Nc1/11y; 3Nc12/11m; 9Nc9/11i; 2Nc20/11f; 8Nc63/11y; 3Nc6/12f; 7Nc4/12s; 7Nc18/12z; 6Nc19/12i; 4Nc2/13a; 4Nc12/14y; 9Nc1/15v; 2Nc4/15h; 7Nc2/15a; 5Nc33/15w; 5Nc12/16h; 3Nc4/17v; 3Nc7/17k; 4Nc2/17g; 3Nc4/17v; 5Nc2/18s; 4Nc7/18v; 5Nc8/18y; 9Nc20/18t; 3Nc6/19s; 3Nc20/19z; 10Nc27/20g; 6Nc30/22x; 7Nc2/23p; 3Nc6/23x; 8Nc2/25y; 2Nc22/25w; 4Nc5/25k; 1Nc40/25k; 9Nc8/26i; 5Nc5/26v; 2026-06-16): »Der rechtskräftige Überweisungsbeschluss gemäß § 44 JN bindet das Gericht, an das die Sache überwiesen wurde, zumindest insoferne, als letzteres Gericht seine Zuständigkeit nicht wegen der Zuständigkeit des überweisenden Gerichtes verneinen kann. (Ob die Bindung an den Überweisungsbeschluss auch besteht, wenn nach Ansicht des Gerichtes, dem die Sache überwiesen worden ist, zwar nicht das überweisende, aber ein drittes Gericht zuständig ist, brauchte hier nicht erörtert zu werden.)« Einordnung: Bindung an einen Überweisungsbeschluss nach § 44 JN über § 78; bestätigt die Anwendung der JN, nicht eigens modelliert.
 * § 78, OGH **RS0002386** (`ECLI:AT:OGH0002:1977:RS0002386`, 6Ob705/77; 5Ob666/78; 1Ob615/81; 7Ob557/82; 1Ob554/84; 4Ob323/87; 4Ob17/89; 4Ob69/94; 4Ob138/94; 4Ob2386/96b; 4Ob2391/96p; 3Ob332/98i; 1Ob276/99s; 3Ob42/01z; 3Ob311/00g (3Ob88/01i; 3Ob89/01m); 4Ob114/03y; 7Ob242/03v; 4Ob60/26s; 2026-05-19): »Die durch die Konkurseröffnung erfolgte Unterbrechung des Rechtsstreites wirkt auch auf das im Zuge desselben durchgeführte Verfahren zur Erlassung einer einstweiligen Verfügung. Über Rekurse die vor Eröffnung des Konkurses eingebracht wurden, ist vorerst nicht zu entscheiden, sondern der Akt dem Erstgericht zurückzustellen.« Einordnung: Unterbrechung durch Konkurseröffnung im Provisorialverfahren; die Unterbrechung nennt § 78 Abs 2 nicht (anders als das Ruhen), nicht modelliert.
-* § 78, OGH **RS0002511** (`ECLI:AT:OGH0002:1970:RS0002511`, 3Ob96/70; 3Ob74/70; 3Ob108/70; 8Ob192/70; 3Ob131/71 (3Ob132/71); 3Ob31/72; 3Ob98/72; 3Ob94/72 (3Ob95/72); 3Ob99/73; 3Ob10/74; 3Ob201/74; 7Ob60/75; 3Ob245/75; 4Ob337/76; 3Ob117/76; 2Ob534/76; 3Ob170/76; 3Ob33/77; 3Ob40/77; 5Ob638/77; 4Ob366/78; 4Ob576/78; 6Ob773/78; 1Ob513/79; 4Ob304/81; 3Ob68/81; 3Ob120/81; 3Ob105/81; 1Ob812/81; 3Ob125/81; 3Ob61/82; 3Ob90/82; 3Ob80/82; 3Ob89/82; 2Ob576/82; 1Ob768/82; 7Ob532/83; 3Ob20/83; 3Ob200/82; 3Ob61/83; 3Ob64/83; 3Ob124/83; 3Ob153/83; 3Ob152/83; 7Ob503/84; 3Ob189/83; 3Ob1/84; 3Ob57/84 (3Ob58/84); 3Ob75/85; 3Ob118/85; 3Ob130/85; 3Ob66/86; 8Ob614/86; 3Ob95/86; 8Ob541/87; 3Ob59/87 (3Ob60/87); 3Ob30/88; 3Ob138/88; 3Ob167/88; 3Ob143/88; 3Ob146/88; 3Ob1048/88; 3Ob83/89; 3Ob85/89; 3Ob115/89; 3Ob8/90; 3Ob42/90; 3Ob70/90; 3Ob89/90; 3Ob101/90; 3Ob1096/90; 3Ob106/91 (3Ob107/91; 3Ob1089/91); 3Ob18/92 (3Ob19/92-3Ob24/92); 3Ob47/92; 3Ob87/92; 3Ob6/93; 3Ob155/93; 3Ob18/94; 3Ob200/93; 3Ob31/94 (3Ob87/94); 3Ob154/94 (3Ob155/94; 3Ob156/94); 1Ob501/95; 4Ob89/95; 1Ob2082/96z; 3Ob374/97i; 9Ob17/02v; 3Ob138/05y; 3Ob126/06k; 3Ob123/10z; 3Ob24/11t; 3Ob52/11k (3Ob53/11g); 3Ob64/11z; 3Ob73/11y; 3Ob61/11h; 3Ob121/12h; 3Ob17/13s; 3Ob100/14y; 3Ob8/15w; 3Ob42/15w; 3Ob83/15z; 3Ob18/16t; 3Ob61/16s; 3Ob196/16v; 3Ob111/17w; 3Ob74/18f; 3Ob169/20d; 3Ob76/23g; 3Ob167/25t; 3Ob35/26g; 3Ob24/26i; 2026-04-29): »§ 528 ZPO gilt auch im Exekutionsverfahren.« Einordnung: Quelle: § 528 ZPO gilt auch im Exekutionsverfahren; gerechnet in `sinngemaess78` (`sinngemaess78_wie_528`).
+* § 78, OGH **RS0002511** (`ECLI:AT:OGH0002:1970:RS0002511`, 3Ob96/70; 3Ob74/70; 3Ob108/70; 8Ob192/70; 3Ob131/71 (3Ob132/71); 3Ob31/72; 3Ob98/72; 3Ob94/72 (3Ob95/72); 3Ob99/73; 3Ob10/74; 3Ob201/74; 7Ob60/75; 3Ob245/75; 4Ob337/76; 3Ob117/76; 2Ob534/76; 3Ob170/76; 3Ob33/77; 3Ob40/77; 5Ob638/77; 4Ob366/78; 4Ob576/78; 6Ob773/78; 1Ob513/79; 4Ob304/81; 3Ob68/81; 3Ob120/81; 3Ob105/81; 1Ob812/81; 3Ob125/81; 3Ob61/82; 3Ob90/82; 3Ob80/82; 3Ob89/82; 2Ob576/82; 1Ob768/82; 7Ob532/83; 3Ob20/83; 3Ob200/82; 3Ob61/83; 3Ob64/83; 3Ob124/83; 3Ob153/83; 3Ob152/83; 7Ob503/84; 3Ob189/83; 3Ob1/84; 3Ob57/84 (3Ob58/84); 3Ob75/85; 3Ob118/85; 3Ob130/85; 3Ob66/86; 8Ob614/86; 3Ob95/86; 8Ob541/87; 3Ob59/87 (3Ob60/87); 3Ob30/88; 3Ob138/88; 3Ob167/88; 3Ob143/88; 3Ob146/88; 3Ob1048/88; 3Ob83/89; 3Ob85/89; 3Ob115/89; 3Ob8/90; 3Ob42/90; 3Ob70/90; 3Ob89/90; 3Ob101/90; 3Ob1096/90; 3Ob106/91 (3Ob107/91; 3Ob1089/91); 3Ob18/92 (3Ob19/92-3Ob24/92); 3Ob47/92; 3Ob87/92; 3Ob6/93; 3Ob155/93; 3Ob18/94; 3Ob200/93; 3Ob31/94 (3Ob87/94); 3Ob154/94 (3Ob155/94; 3Ob156/94); 1Ob501/95; 4Ob89/95; 1Ob2082/96z; 3Ob374/97i; 9Ob17/02v; 3Ob138/05y; 3Ob126/06k; 3Ob123/10z; 3Ob24/11t; 3Ob52/11k (3Ob53/11g); 3Ob64/11z; 3Ob73/11y; 3Ob61/11h; 3Ob121/12h; 3Ob17/13s; 3Ob100/14y; 3Ob8/15w; 3Ob42/15w; 3Ob83/15z; 3Ob18/16t; 3Ob61/16s; 3Ob196/16v; 3Ob111/17w; 3Ob74/18f; 3Ob169/20d; 3Ob76/23g; 3Ob167/25t; 3Ob35/26g; 3Ob24/26i; 2026-04-29): »§ 528 ZPO gilt auch im Exekutionsverfahren.« Einordnung: Quelle: § 528 ZPO gilt auch im Exekutionsverfahren; gerechnet in `sinngemaess78` (`sinngemaess78_umfang`).
 
 ## Spannungen
 
@@ -140,28 +140,29 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 74 (102 Treffer, nur die er
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚binnen vier Wochen‘ ab ‚Beendigung oder Einstellung‘ (§ 74 Abs 2):** Der Tag der Beendigung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO verschoben wird, sagt § 74 nicht: `offen` zwischen beiden Enden (`fristEnde74`, `erloschen74_feiertag`). Die Frist des § 54 Abs 2 ZPO für erst danach entstandene Kosten rechnet `ZPO.Kostenentscheidung48.ergaenzungsfristEnde` fest mit der Verschiebung; das ist eine Uneinheitlichkeit der Modelle, keine Rechtsabweichung.
+* **‚binnen vier Wochen‘ ab ‚Beendigung oder Einstellung‘ (§ 74 Abs 2):** Der Tag der Beendigung zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO verschoben wird, sagt § 74 nicht: `offen` zwischen beiden Enden (`EO.Saeumnis55a.fristEnde56`, `erloschen74_feiertag`). Die Frist des § 54 Abs 2 ZPO für erst danach entstandene Kosten rechnet `ZPO.Kostenentscheidung48.ergaenzungsfristEnde` fest mit der Verschiebung; das ist eine Uneinheitlichkeit der Modelle, keine Rechtsabweichung.
 * **‚30 Euro‘ (§ 74a Satz 1):** Ob die Grenze für jede Barauslage oder für ihre Summe gilt, sagt der Text nicht ausdrücklich; das Modell rechnet wie RGZ0000007 (‚Freibetrag‘) mit der Summe der verzeichneten Barauslagen.
 * **‚jedem von ihnen‘ (§ 74b Abs 3):** Ob der Pauschalbetrag für jeden Minderjährigen aus seinem eigenen Gesamtbetrag oder aus dem Gesamtbetrag des Verfahrens zu rechnen ist, sagt der Text nicht: Lesart als Eingabe (`Lesart74b`, `pauschaleMehrere74b_lesarten`).
 * **Nachweis höherer Kosten (§ 74b Abs 4):** Abs 4 verweist nur auf die Pauschalbeträge nach Abs 2 und 3, nicht auf Abs 1 (‚mangels Nachweises höherer Kosten‘); ob der Träger höhere Kosten nachweisen kann, ist `offen` (`pauschal74b`).
 * **‚erfolgen musste‘ (§ 75 Satz 1):** Das Modell nimmt als Eingabe, ob die Einstellung nach der jeweiligen Bestimmung erfolgt oder erfolgen muss (`aberkennung75`; etwa `EO.Bewilligungsverfahren54b.einstellung54e`).
+* **‚nach Streitanhängigkeit‘ (§ 78 Abs 1 mit § 521a Abs 1 Satz 1 ZPO):** Ob das Exekutionsverfahren bei sinngemäßer Anwendung des § 521a ZPO wie ein Prozess nach Streitanhängigkeit zu behandeln ist (anhängig mit dem Antrag), sagt weder § 78 noch § 65 Abs 3. Lesart als Eingabe ohne Voreinstellung (`LesartStreitanhaengigkeit78`); beide Lesarten zusammen in `rekursschriftLesarten78` (`rekursschrift78_lesarten`).
 * **‚nach § 222 ZPO‘ (§ 78 Abs 2 Z 3):** Das Modell liest den Verweis für die Hemmung von Fristen und die Erstreckung von Tagsatzungen (`Bereich78`).
 
 ## Befunde
 
 Das Modul `Kosten74` bildet §§ 74 bis 78 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Ersatz wie § 41 ZPO (`ersatz74_wie_41ZPO`, `ersatz74_beispiele`):** Ohne Sonderregel und auf Verlangen rechnet § 74 Abs 1 für jeden Kostenposten wie `ZPO.Kostenersatz41.postenErsatz`; eine Aberkennung nach § 75 oder der Ausschluss nach § 39 Abs 5 gehen vor.
+* **Ersatz mit § 41 ZPO (`ersatz74_beispiele`, `aberkennung75_mit_54e`):** Ohne Sonderregel und auf Verlangen rechnet § 74 Abs 1 den Kostenposten mit `ZPO.Kostenersatz41.postenErsatz`; eine Aberkennung nach § 75 (für alle Sichten und Kostenposten bei der Einstellung nach § 54e) oder der Ausschluss nach § 39 Abs 5 gehen vor.
 * **Keine Zinsen nach § 54a ZPO (`zinsen74_gegen_54a`):** Für alle Tage besteht der Zinsanspruch nach § 54a ZPO auf Exekutionskosten nie; ohne Zahlung, wo ihn `ZPO.Kostenzinsen54a.verzugszinsenGeschuldet` gäbe, ist er ausgeschlossen.
-* **Erlöschen (`fristEnde74_wie_126`, `erloschen74_feiertag`, `erloschen74_ohne_222`, `erloschen74_unerstreckbar`):** Für alle Kalender und Beendigungstage liegt das Ende der vier Wochen zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12.; vom 26. bis 28. 12. `offen`, ab 29. 12. erloschen; erst danach entstandene Kosten mit Fristbeginn am 27. 11. erlöschen nach § 54 Abs 2 ZPO ab 29. 12. Beendigung am 1. 7. 2026: ab 30. 7. erloschen, obwohl § 222 ZPO die Frist bis 1. 9. verlängerte. Für alle Kalender, Beendigungstage und Tage nach dem Ende nach § 126 Abs 2 ZPO ist der Anspruch ohne Antrag erloschen; die Frist ist nach § 58 Abs 1 unerstreckbar, eine Wiedereinsetzung im Exekutionsverfahren ausgeschlossen.
-* **Vollstreckbarkeit (`vollstreckbar74_gegen_63a`):** Für alle Tage ab der Erlassung ist ein Kostenbestimmungsbeschluss vollstreckbar; die Exekution aus dem Ersatzbeschluss nach § 63a Abs 2 Satz 3 besteht vor der Rechtskraft in keiner Lesart (`EO.Bewilligung63.exekution63a`).
+* **Erlöschen (`erloschen74_feiertag`, `erloschen74_ohne_222`, `erloschen74_unerstreckbar`):** Das Ende der vier Wochen liegt zwischen dem rechnerischen Ende und dem Ende nach § 126 Abs 2 ZPO (`EO.Saeumnis55a.fristEnde56`). Beendigung am 27. 11. 2026: rechnerisches Ende am Feiertag 25. 12.; vom 26. bis 28. 12. `offen`, ab 29. 12. erloschen; erst danach entstandene Kosten mit Fristbeginn am 27. 11. erlöschen nach § 54 Abs 2 ZPO ab 29. 12. Beendigung am 1. 7. 2026: ab 30. 7. erloschen, obwohl § 222 ZPO die Frist bis 1. 9. verlängerte. Für alle Kalender, Beendigungstage und Tage nach dem Ende nach § 126 Abs 2 ZPO ist der Anspruch ohne Antrag erloschen; die Frist ist nach § 58 Abs 1 unerstreckbar, eine Wiedereinsetzung im Exekutionsverfahren ausgeschlossen.
+* **Vollstreckbarkeit (`vollstreckbar74_gegen_63a`):** Für alle Lesarten und Tage ab der Erlassung ist ein Kostenbestimmungsbeschluss vollstreckbar; ein am selben Tag erlassener Ersatzbeschluss nach § 63a Abs 2 Satz 3 (`EO.Bewilligung63.exekution63a`) ist es genau dann ebenso, wenn er rechtskräftig ist, vorher in keiner Lesart.
 * **Barauslagen (`belegpflicht74a_sichten`, `aufforderung74a_wie_54b`, `einspruch74a_gegen_54c`):** Ohne Verlangen des Verpflichteten ist die Aufforderung wie nach § 54b Abs 2 Z 3 zu erlassen; mit keinem Grund des § 54c Abs 1 Satz 2 kann der Verpflichtete Einspruch gegen Barauslagen erheben.
 * **Pauschalbetrag (`pauschale74b_grenzen`, `gesamt74b_gegen_54b`, `pauschaleMehrere74b_lesarten`, `betrag74b_wie_63a`):** 5 000 Euro: 100 Euro; 5 000,01 bis 6 000 Euro: 120 Euro; ab 24 000,01 Euro: 500 Euro. Die künftigen Leistungen zählen mit ihrem Jahresbetrag, anders als in § 54b Abs 1 Z 2. Zwei Kinder mit je 3 000 Euro: 200 Euro (je Kind) oder 240 Euro (gemeinsam). ‚mangels Nachweises höherer Kosten‘ rechnet für alle Nachweise wie § 63a Abs 2 Satz 2 und Abs 3 Satz 2.
-* **Aberkennung (`aberkennung75_mit_54e`, `aberkennung75_titel_und_63a`, `aberkennung75_dritter_und_63a`, `aberkennung75_mit_35`):** Für alle Sichten und Kostenposten: Wird nach § 54e oder nach § 35 eingestellt, verliert der Gläubiger seine Kosten; fehlt der Titel, ersetzt er überdies die Vermögensnachteile (§ 63a Abs 1); wird ein Dritter nach § 39 Abs 1 Z 10 einbezogen, verliert er die Kosten und ersetzt dem Dritten die seinen (§ 63a Abs 3).
+* **Aberkennung (`aberkennung75_mit_54e`, `aberkennung75_titel_und_63a`, `aberkennung75_dritter_und_63a`, `aberkennung75_mit_35`):** Für alle Sichten und Kostenposten: Wird nach § 54e oder nach § 35 eingestellt, verliert der Gläubiger seine Kosten. Muss er nach § 63a Abs 1 Vermögensnachteile ersetzen, weil er nicht über den Titel samt Bestätigung verfügt, verliert er nach § 54e und § 75 stets auch seine Kosten (ohne Nachteil nur diese). Muss er einem einbezogenen Dritten allein wegen der Einstellung dessen Kosten ersetzen (§ 63a Abs 3), ist nach § 39 Abs 1 Z 10 eingestellt und er verliert auch seine eigenen.
 * **Einhebungskosten (`einhebung76_gegen_54ZPO`):** Eine nachträgliche Bestimmung ist ausgeschlossen, auch wo § 54 Abs 2 ZPO über § 74 Abs 2 Satz 3 eine Ergänzung rechtzeitig fände.
-* **Rekursschrift (`rekursschrift78_mit_65`):** Für alle Sichten und Eingaben gilt § 521a Abs 1 Satz 1 ZPO über § 78 Abs 1 bei Kostenentscheidungen wie in der ZPO; bei Entscheidungen außerhalb des § 65 Abs 3 schließt `EO.Rekurs65.zweiseitig65` ihn aus.
+* **Rekursschrift (`rekursschrift78_mit_65`, `rekursschrift78_lesarten`):** Für alle Sichten, Lesarten und Eingaben gilt § 521a Abs 1 Satz 1 ZPO über § 78 Abs 1 bei Kostenentscheidungen wie in der ZPO; bei Entscheidungen außerhalb des § 65 Abs 3 schließt `EO.Rekurs65.zweiseitig65` ihn aus. Ohne Streitanhängigkeit gibt § 521a nie eine Zustellungspflicht; bei einer nicht verfahrensleitenden Kostenentscheidung sind beide Lesarten zusammen `offen`.
 * **Vollstreckbar nach der Rekursfrist (`vollstreckbar74_gegen_67`):** Für alle Tage nach dem Ende der Rekursfrist (`EO.Rekurs65.rekursfristEnde65`) sagt § 67 Abs 1 nichts mehr (`EO.Rekurs65.vollzug67`); der Kostenbestimmungsbeschluss bleibt nach § 74 Abs 4 vollstreckbar.
-* **ZPO im Exekutionsverfahren (`sinngemaess78_wie_41ZPO`, `sinngemaess78_wie_528`, `ruhen78_gegen_168`, `sicherheit78_gegen_57`):** Ordnet die EO nichts anderes an, rechnet § 78 für alle Kostenposten wie § 41 ZPO und für alle Lagen wie § 528 Abs 2 Z 2 ZPO; ein Ruhen nach § 168 ZPO und eine Sicherheitsleistung nach § 57 ZPO entstehen im Exekutionsverfahren für keine Eingabe, das Ruhen nach § 49a Abs 2 schon.
+* **ZPO im Exekutionsverfahren (`sinngemaess78_umfang`, `ruhen78_gegen_168`, `sicherheit78_gegen_57`):** Für alle Bereiche, Wertungen und Ausgänge tritt eine Rechtsfolge der ZPO (etwa § 41 oder § 528 Abs 2 Z 2 ZPO) genau dann ein, wenn die Bestimmung unter Abs 1 fällt und die EO nichts anderes anordnet; ein Ruhen nach § 168 ZPO und eine Sicherheitsleistung nach § 57 ZPO entstehen im Exekutionsverfahren für keine Eingabe, das Ruhen nach § 49a Abs 2 schon.
 
 **Annahmen:**
 
@@ -171,13 +172,15 @@ Das Modul `Kosten74` bildet §§ 74 bis 78 in Definitionen und Sätzen ab; alle 
 
 ## Mutationstest
 
+Nachlauf nach dem Review (geänderte oder neue Definitionen `erloschen74`, `pauschale74b`, `rekursschrift78`, `rekursschriftLesarten78` und die Definitionen, deren Sätze ersetzt wurden: `sinngemaess78`, `anwendung78`, `ersatz74`, `vollstreckbar74`, `aberkennung75`; `tools/mutiere.py` mit `-j 1`): 72 Mutanten, 61 gültig, 56 getötet, 5 überlebt, 11 ungültig. Alle Überlebenden sind gleichwertig: in `erloschen74` die beiden schon unten begründeten Vergleiche (Antrag und Tag; Tag und Beendigung); in `pauschale74b` `<` statt `≤` und 4 999,99 statt 5 000 Euro bei der Grenze der Z 1 (bei genau 5 000 Euro ergibt auch die Rechnung der Z 2 null angefangene Tausender, also 100 Euro); in `rekursschriftLesarten78` die Verneinung des zurückgewiesenen Rekurses in der Lesart ohne Streitanhängigkeit (diese Lesart gibt ohne Streitanhängigkeit unabhängig davon ‚nicht geregelt‘). `anwendung78` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Kosten74/hm5/`), alle getötet: `anwendung78` ohne Verneinung (`sinngemaess78_umfang`, `rekursschrift78_mit_65`, `rekursschrift78_lesarten`), `anwendung78` mit `nichtGeregelt` außerhalb der sonstigen Bereiche (`sinngemaess78_umfang`, `ruhen78_gegen_168`, `sicherheit78_gegen_57`), `rekursschrift78` stets nach Streitanhängigkeit (`rekursschrift78_mit_65`, `rekursschrift78_lesarten`) und `genannt75` ohne § 54e (`aberkennung75_mit_54e`, auf dem `aberkennung75_titel_und_63a` aufbaut). `aberkennung75_dritter_und_63a` wird von Werkzeug-Mutanten in `aberkennung75` gebrochen. Nach dem Wechsel von `erloschen74` auf `EO.Saeumnis55a.fristEnde56` nur diese Definition noch einmal: 18 Mutanten, 15 gültig, 13 getötet, 2 überlebt (die beiden gleichwertigen Vergleiche oben), 3 ungültig.
+
 Dritter Lauf (voll, nach `zinsen74_beispiele`; `tools/mutiere.py` mit `-j 1`): 120 Mutanten, 99 gültig, 93 getötet, 6 überlebt, 21 ungültig. Zweiter Lauf (voll, nach den Änderungen aus dem ersten Lauf und mit `rekursschrift78`): dieselben Zahlen.
 
 Erster Lauf (`-j 1`): 119 Mutanten, 99 gültig, 89 getötet, 10 überlebt, 20 ungültig. Danach getötet mit neuen Gliedern: `erloschen74` mit `≤` statt `<` beim Vergleich von Beginn und Beendigung (`erloschen74_feiertag`, Beginn am Tag der Beendigung) und `einspruch74a` mit vertauschten Tagen beim Grund ‚nicht in dieser Höhe‘ (`einspruch74a_feiertag`, 10. 12.). Zwei Überlebende in `pauschale74b` (Grenze 5 000 Euro mit `<` oder 4 999,99 Euro) entfielen mit der vereinfachten Formel (die Differenz endet bis 5 000 Euro bei null).
 
 Gleichwertig und deshalb überlebend (6): in `erloschen74` `<` statt `≤` beim Vergleich von Antrag und Tag (am Tag des Antrags ist beides derselbe Tag) und `≤` statt `<` beim Vergleich von Tag und Beendigung im Zweig ‚danach‘ (am Tag der Beendigung ist die Frist nicht abgelaufen: beides `nichtGeregelt`); vertauschte Sichten in `belegpflichtBeide74a` (`Zustaendigkeit5b.beide5b` ist symmetrisch); vertauschte Wertungen ‚vor der Tatsache‘ und ‚trotz Kenntnis‘ beim Aufruf der Wortlaut-Sicht in `aberkennungBeide75` und `offen` statt `nein` für diese Wertungen in `rueckersatz75` (die Wortlaut-Sicht liest beide nicht).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-Kosten74/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`nichtAnzuwenden74`, `zinsen74`, `anwendung78`), die Definition ohne Killer (`rueckersatz75`), `rekursschrift78` und die Sätze ohne brechenden Werkzeug-Mutanten: 15 Mutanten, alle getötet (einer, `zinsen74` ohne Zahlungstag, erst mit dem neuen `zinsen74_beispiele`). Gebrochen werden `zinsen74_gegen_54a`, `zinsen74_beispiele`, `einspruch74a_gegen_54c` (`einspruch74a` ohne Ausschluss beim Grund des § 54c), `sinngemaess78_wie_41ZPO`, `sinngemaess78_wie_528` (`anwendung78` ohne Verneinung), `ruhen78_gegen_168` und `sicherheit78_gegen_57` (`anwendung78` mit `nichtGeregelt` außerhalb der sonstigen Bereiche). `aberkennung75_titel_und_63a` folgt aus `aberkennung75_mit_54e` (von jedem Mutanten der Ausschlussgründe in `aberkennung75` gebrochen) und einem Satz über `EO.Bewilligung63.ersatz63a`; selbst bricht er nur mit Mutanten in jenen Modulen.
+Handmutanten (Kopien unter `~/scratch/eo/tmp-Kosten74/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`nichtAnzuwenden74`, `zinsen74`, `anwendung78`), die Definition ohne Killer (`rueckersatz75`), `rekursschrift78` und die Sätze ohne brechenden Werkzeug-Mutanten: 15 Mutanten, alle getötet (einer, `zinsen74` ohne Zahlungstag, erst mit dem neuen `zinsen74_beispiele`). Gebrochen werden `zinsen74_gegen_54a`, `zinsen74_beispiele`, `einspruch74a_gegen_54c` (`einspruch74a` ohne Ausschluss beim Grund des § 54c), `ruhen78_gegen_168` und `sicherheit78_gegen_57` (`anwendung78` mit `nichtGeregelt` außerhalb der sonstigen Bereiche); `anwendung78` ohne Verneinung brach die damaligen Sätze über § 41 und § 528 ZPO, heute `sinngemaess78_umfang`.
 
 ## Nicht modelliert
 
@@ -188,7 +191,7 @@ Nicht abgebildet sind die Höhe der Kosten nach RATG und GGG (RGZ0000101), die K
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 74, 74a, 74b, 75, 76, 77, 78 EO, OGH RS0001356, RS0002321, LG für ZRS Graz RGZ0000007 | `ersatz74_wie_41ZPO`, `erloschen74_feiertag`, `erloschen74_ohne_222`, `belegpflicht74a_sichten`, `pauschale74b_grenzen`, `aberkennung75_sichten`, `aberkennung75_titel_und_63a`, `sinngemaess78_wie_528`
+-- Modultabelle: §§ 74, 74a, 74b, 75, 76, 77, 78 EO, OGH RS0001356, RS0002321, LG für ZRS Graz RGZ0000007 | `aberkennung75_mit_54e`, `erloschen74_feiertag`, `erloschen74_ohne_222`, `belegpflicht74a_sichten`, `pauschale74b_grenzen`, `aberkennung75_sichten`, `aberkennung75_titel_und_63a`, `sinngemaess78_umfang`
 
 namespace AustrianLawLean.EO.Kosten74
 
@@ -239,13 +242,7 @@ inductive Entstehung74 where
   | danach (beginn : KalenderTag)
   deriving DecidableEq
 
-/-- **§ 74 Abs 2 Satz 1 und 2:** Das Ende der vier Wochen ab der Beendigung oder Einstellung der Exekution (Tag `beendigung`, zählt nicht mit, § 125 Abs 1 ZPO über § 78). Ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3).
-    * @key p74/abs2/satz1
-    * @key p74/abs2/satz2 -/
-def fristEnde74 (k : Fristkalender) (beendigung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (beendigung.val.toTag + 28)
-
-/-- **§ 74 Abs 2:** Ist der Anspruch auf Ersatz am Tag `tag` erloschen? Rechtskräftig zuerkannte Kosten (`zuerkannt`): Abs 2 sagt nichts. Sonst maßgebend ist der Tag des Antrags auf Bestimmung (`antrag`, wenn bis `tag` gestellt), sonst `tag`. Bis zur Beendigung entstandene Kosten: nach dem spätesten Ende der vier Wochen (`fristEnde74`) erloschen (`besteht`), bis zum frühesten nicht, dazwischen `offen`. Erst danach entstandene: ‚so gilt § 54 Abs. 2 ZPO‘ (`ZPO.Kostenentscheidung48.ergaenzungRechtzeitig`): nach dem Ende dieser Frist erloschen. Vor der Beendigung: ‚nicht geregelt‘. Fristbeginn nach § 54 Abs 2 vor der Beendigung: `none`.
+/-- **§ 74 Abs 2:** Ist der Anspruch auf Ersatz am Tag `tag` erloschen? Rechtskräftig zuerkannte Kosten (`zuerkannt`): Abs 2 sagt nichts. Sonst maßgebend ist der Tag des Antrags auf Bestimmung (`antrag`, wenn bis `tag` gestellt), sonst `tag`. Bis zur Beendigung entstandene Kosten: Die vier Wochen (28 Tage) laufen ab der Beendigung oder Einstellung (Tag `beendigung`, zählt nicht mit, § 125 Abs 1 ZPO über § 78); ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, sagt § 74 nicht, das Ende liegt im offenen Rahmen der gemeinsamen Tagesfrist `EO.Saeumnis55a.fristEnde56` (`Bewilligung7.rahmen7` zwischen keiner Verschiebung und § 126 Abs 2 ZPO); keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3). Nach dem spätesten Ende erloschen (`besteht`), bis zum frühesten nicht, dazwischen `offen`. Erst danach entstandene: ‚so gilt § 54 Abs. 2 ZPO‘ (`ZPO.Kostenentscheidung48.ergaenzungRechtzeitig`): nach dem Ende dieser Frist erloschen. Vor der Beendigung: ‚nicht geregelt‘. Fristbeginn nach § 54 Abs 2 vor der Beendigung: `none`.
     * @key p74/abs2/satz1
     * @key p74/abs2/satz2
     * @key p74/abs2/satz3 -/
@@ -257,7 +254,7 @@ def erloschen74 (k : Fristkalender) (zuerkannt : Bool) (beendigung : KalenderTag
   match e with
   | .bisBeendigung =>
     if zuerkannt || tag.val.toTag < beendigung.val.toTag then some .nichtGeregelt
-    else some (folgeWenn (Wertung.nicht ((fristEnde74 k beendigung).rechtzeitig stichtag)))
+    else some (folgeWenn (Wertung.nicht ((EO.Saeumnis55a.fristEnde56 k beendigung 28).rechtzeitig stichtag)))
   | .danach beginn =>
     if beginn.val.toTag < beendigung.val.toTag then none
     else if zuerkannt || tag.val.toTag < beendigung.val.toTag then some .nichtGeregelt
@@ -323,10 +320,11 @@ def einspruch74a (k : Fristkalender) (zustellung einbringung : KalenderTag) (g :
 
 /-! ## Pauschalbeträge (§ 74b) -/
 
-/-- **§ 74b Abs 2 Satz 1:** Der Pauschalbetrag in Cent bei einem Gesamtbetrag `gesamt` (Cent): bis 5 000 Euro 100 Euro, darüber zuzüglich 20 Euro ‚pro angefangene 1 000 Euro‘ (Zahl der angefangenen 1 000 Euro über 5 000 Euro, aufgerundet; bis 5 000 Euro null, weil die Differenz in den natürlichen Zahlen bei null endet), höchstens 500 Euro. Gesamtbetrag null: `none`.
+/-- **§ 74b Abs 2 Satz 1:** Der Pauschalbetrag in Cent bei einem Gesamtbetrag `gesamt` (Cent): Z 1 bis 5 000 Euro 100 Euro; Z 2 darüber zuzüglich 20 Euro ‚pro angefangene 1 000 Euro‘ (Zahl der angefangenen 1 000 Euro über 5 000 Euro, aufgerundet; die Differenz ist hier positiv), höchstens 500 Euro. Gesamtbetrag null: `none`.
     * @key p74b/abs2/satz1 -/
 def pauschale74b (gesamt : Nat) : Option Nat :=
   if gesamt = 0 then none
+  else if gesamt ≤ 500000 then some 10000
   else some (min 50000 (10000 + 2000 * ((gesamt - 500000 + 99999) / 100000)))
 
 /-- **§ 74b Abs 2 Satz 2:** Der Gesamtbetrag der vollstreckbaren Forderung: der Rückstand (`rueckstand`) und, sofern künftig fällig werdende Forderungen in Exekution gezogen werden, deren einfacher Jahresbetrag (`jahresbetrag`, `none`: keine).
@@ -388,7 +386,7 @@ def betrag74b (pauschale : Nat) (nachgewiesen : Option Nat) : Nat :=
 inductive Grund75 where
   /-- Einwendungen gegen den Anspruch (§ 35). -/
   | oppositionsklage35
-  /-- Widerspruch gegen die Exekutionsbewilligung (§ 36). -/
+  /-- Klage nach § 36 (Impugnationsklage: Einwendungen gegen die Exekutionsbewilligung). -/
   | impugnationsklage36
   /-- Ein Grund des § 39 Abs 1 (Ziffer `g`), außer der Wiedereinsetzung im Titelverfahren. -/
   | nach39 (g : Grund39)
@@ -491,15 +489,31 @@ def sinngemaess78 (b : Bereich78) (eoOrdnetAnderesAn : Wertung) (zpo : Ausgang) 
   | .offen => if zpo = .nichtGeregelt then .nichtGeregelt else .offen
   | .nichtGeregelt => .nichtGeregelt
 
-/-- **§ 78 Abs 1 mit § 65 Abs 3 EO und § 521a Abs 1 Satz 1 ZPO (je Sicht):** Ist die Rekursschrift dem Gegner zuzustellen (zweiseitiges Rekursverfahren)? Wo § 65 Abs 3 § 521a ZPO ausschließt (`EO.Rekurs65.zweiseitig65`: `ausgeschlossen`), ordnet die EO etwas anderes an: `ausgeschlossen`. Sonst gilt § 521a Abs 1 Satz 1 ZPO sinngemäß (`sinngemaess78` mit `ZPO.Rekursverfahren521.zustellungDerRekursschrift521a`; das Exekutionsverfahren gilt dabei als anhängig wie ein Prozess nach Streitanhängigkeit), mit `zurueckgewiesen` (der Rekurs wurde zurückgewiesen) und `blossVerfahrensleitend` (Wertung) wie dort; ist offen, ob § 65 Abs 3 ausschließt, `offen`.
+/-- Wie ‚nach Streitanhängigkeit‘ (§ 521a Abs 1 Satz 1 ZPO) bei sinngemäßer Anwendung über § 78 Abs 1 auf das Exekutionsverfahren zu lesen ist (Lesart, keine Voreinstellung). -/
+inductive LesartStreitanhaengigkeit78 where
+  /-- Das Exekutionsverfahren ist mit dem Antrag anhängig und steht einem Prozess nach Streitanhängigkeit gleich. -/
+  | wieNachStreitanhaengigkeit
+  /-- Das Exekutionsverfahren kennt keine Streitanhängigkeit; die Voraussetzung des § 521a ZPO ist nicht erfüllt. -/
+  | ohneStreitanhaengigkeit
+  deriving DecidableEq, Repr
+
+/-- **§ 78 Abs 1 mit § 65 Abs 3 EO und § 521a Abs 1 Satz 1 ZPO (je Sicht und Lesart):** Ist die Rekursschrift dem Gegner zuzustellen (zweiseitiges Rekursverfahren)? Wo § 65 Abs 3 § 521a ZPO ausschließt (`EO.Rekurs65.zweiseitig65`: `ausgeschlossen`), ordnet die EO etwas anderes an: `ausgeschlossen`. Sonst gilt § 521a Abs 1 Satz 1 ZPO sinngemäß (`sinngemaess78` mit `ZPO.Rekursverfahren521.zustellungDerRekursschrift521a`), mit `zurueckgewiesen` (der Rekurs wurde zurückgewiesen) und `blossVerfahrensleitend` (Wertung) wie dort. Ob das Exekutionsverfahren dabei wie ein Prozess nach Streitanhängigkeit zu behandeln ist, sagt weder § 78 noch § 65: Lesart `l` (`LesartStreitanhaengigkeit78`). Ist offen, ob § 65 Abs 3 ausschließt, `offen`.
     * @key p78/abs1 -/
-def rekursschrift78 (s : Sicht5b) (e : EO.Rekurs65.Entscheidung65) (waffengleichheitGeboten : Wertung) (zurueckgewiesen : Bool)
-    (blossVerfahrensleitend : Wertung) : Ausgang :=
-  let zpo := ZPO.Rekursverfahren521.zustellungDerRekursschrift521a true zurueckgewiesen blossVerfahrensleitend
+def rekursschrift78 (l : LesartStreitanhaengigkeit78) (s : Sicht5b) (e : EO.Rekurs65.Entscheidung65) (waffengleichheitGeboten : Wertung)
+    (zurueckgewiesen : Bool) (blossVerfahrensleitend : Wertung) : Ausgang :=
+  let zpo := ZPO.Rekursverfahren521.zustellungDerRekursschrift521a (l == .wieNachStreitanhaengigkeit) zurueckgewiesen
+    blossVerfahrensleitend
   match EO.Rekurs65.zweiseitig65 s e waffengleichheitGeboten with
   | .ausgeschlossen => .ausgeschlossen
   | .offen => sinngemaess78 .sonstige .offen zpo
   | _ => sinngemaess78 .sonstige .nein zpo
+
+/-- **§ 78 Abs 1 mit § 65 Abs 3 EO und § 521a Abs 1 Satz 1 ZPO (je Sicht, beide Lesarten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
+    * @key p78/abs1 -/
+def rekursschriftLesarten78 (s : Sicht5b) (e : EO.Rekurs65.Entscheidung65) (waffengleichheitGeboten : Wertung) (zurueckgewiesen : Bool)
+    (blossVerfahrensleitend : Wertung) : Ausgang :=
+  beide5b (rekursschrift78 .wieNachStreitanhaengigkeit s e waffengleichheitGeboten zurueckgewiesen blossVerfahrensleitend)
+    (rekursschrift78 .ohneStreitanhaengigkeit s e waffengleichheitGeboten zurueckgewiesen blossVerfahrensleitend)
 
 /-! ## Sätze: § 74 Abs 1 -/
 
@@ -517,10 +531,6 @@ theorem ersatz74_beispiele :
     ersatz74 .offen false (musterPosten74 .ja .ja) = .nichtGeregelt ∧
     ersatz74 (EO.Einstellung39.kosten39 true true) true (musterPosten74 .ja .ja) = .ausgeschlossen := by
   decide
-
-/-- Ohne Sonderregel und auf Verlangen rechnet § 74 Abs 1 für jeden Kostenposten wie § 41 ZPO. -/
-theorem ersatz74_wie_41ZPO (p : Posten) : ersatz74 .nichtGeregelt true p = postenErsatz p := by
-  simp [ersatz74]
 
 /-- Für alle Tage: Zinsen nach § 54a ZPO schuldet der Verpflichtete auf Exekutionskosten nie; ohne Zahlung, wo § 54a ZPO sie immer gäbe, sind sie ausgeschlossen. -/
 theorem zinsen74_gegen_54a (v : KalenderTag) (z : Option KalenderTag) :
@@ -565,23 +575,6 @@ theorem erloschen74_ohne_222 :
     sinngemaess78 .hemmung222 .nein .besteht = .ausgeschlossen := by
   decide +kernel
 
-/-- Für alle Kalender und Beendigungstage liegt das Ende der vier Wochen im Rahmen vom rechnerischen Ende bis zum Ende nach § 126 Abs 2 ZPO (`ZPO.Bevollmaechtigte34.tagesfristEnde`). -/
-theorem fristEnde74_wie_126 (k : Fristkalender) (b : KalenderTag) :
-    fristEnde74 k b = Ende.aus (b.val.toTag + 28) (ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28) := by
-  have ht : ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28 = Regel.zpo126.verschiebe k false (b.val.toTag + 28) := rfl
-  have hle := Grundlagen.Fristende.verschiebe_nie_frueher .zpo126 k false (b.val.toTag + 28)
-  have hz := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k b.val.toTag 28
-  rw [ht] at hz ⊢
-  have hk : ∀ c, Regel.keine.verschiebe k c (b.val.toTag + 28) = b.val.toTag + 28 := by
-    intro c
-    unfold Regel.verschiebe
-    exact Grundlagen.Fristende.verschiebeP_werktag_bleibt _ _ _ rfl
-  have hkeine : Regel.keine.ende k (b.val.toTag + 28) = .am (b.val.toTag + 28) := by
-    unfold Regel.ende
-    cases k.karfreitagNotifiziert <;> simp [hk, Ende.aus]
-  simp only [fristEnde74, Bewilligung7.rahmen7, hkeine, hz, Ende.frueh, Ende.spaet]
-  rw [Nat.max_eq_right hle, Nat.min_eq_left hle]
-
 /-- Für alle Kalender, Beendigungstage, Tage nach dem Ende nach § 126 Abs 2 ZPO, Sichten und Wiedereinsetzungsanträge: Ohne Antrag ist der Anspruch erloschen; die Frist ist als im Gesetz bestimmte nach § 58 Abs 1 unerstreckbar, eine Wiedereinsetzung im Exekutionsverfahren nach § 58 Abs 2 ausgeschlossen. -/
 theorem erloschen74_unerstreckbar (k : Fristkalender) (b t : KalenderTag)
     (h : ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28 < t.val.toTag)
@@ -595,8 +588,21 @@ theorem erloschen74_unerstreckbar (k : Fristkalender) (b t : KalenderTag)
   have hlt : b.val.toTag + 28 < t.val.toTag := Nat.lt_of_le_of_lt hle h
   have hb : ¬ t.val.toTag < b.val.toTag := Nat.not_lt.mpr (Nat.le_of_lt (Nat.lt_of_le_of_lt (Nat.le_add_right _ 28) hlt))
   have hf : ¬ t.val.toTag ≤ b.val.toTag + 28 := Nat.not_le.mpr hlt
-  have hr : (fristEnde74 k b).rechtzeitig t.val.toTag = .nein := by
-    rw [fristEnde74_wie_126]
+  have he : EO.Saeumnis55a.fristEnde56 k b 28 = Ende.aus (b.val.toTag + 28) (ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28) := by
+    have ht : ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28 = Regel.zpo126.verschiebe k false (b.val.toTag + 28) := rfl
+    have hz := ZPO.Bevollmaechtigte34.tagesfristEnde_ist_zpo126_ende k b.val.toTag 28
+    rw [ht] at hz hle ⊢
+    have hk : ∀ c, Regel.keine.verschiebe k c (b.val.toTag + 28) = b.val.toTag + 28 := by
+      intro c
+      unfold Regel.verschiebe
+      exact Grundlagen.Fristende.verschiebeP_werktag_bleibt _ _ _ rfl
+    have hkeine : Regel.keine.ende k (b.val.toTag + 28) = .am (b.val.toTag + 28) := by
+      unfold Regel.ende
+      cases k.karfreitagNotifiziert <;> simp [hk, Ende.aus]
+    simp only [EO.Saeumnis55a.fristEnde56, Bewilligung7.rahmen7, hkeine, hz, Ende.frueh, Ende.spaet]
+    rw [Nat.max_eq_right hle, Nat.min_eq_left hle]
+  have hr : (EO.Saeumnis55a.fristEnde56 k b 28).rechtzeitig t.val.toTag = .nein := by
+    rw [he]
     unfold Ende.aus
     by_cases hc : b.val.toTag + 28 = ZPO.Bevollmaechtigte34.tagesfristEnde k b.val.toTag 28
     · rw [ite_eq_left_of_eq_true _ _ (eq_true hc)]
@@ -612,11 +618,17 @@ theorem bestimmung74_beispiele :
     bestimmung74 .fahrnis false false = .nichtGeregelt ∧ bestimmung74 .unbeweglich true false = .nichtGeregelt := by
   decide
 
-/-- Für alle Tage ab der Erlassung ist ein Kostenbestimmungsbeschluss vollstreckbar; die Exekution aus dem Ersatzbeschluss nach § 63a Abs 2 Satz 3 besteht vor der Rechtskraft in keiner Lesart. -/
-theorem vollstreckbar74_gegen_63a (e t : KalenderTag) (h : e.val.toTag ≤ t.val.toTag) (l : EO.Bewilligung63.LesartRechtskraft63a) :
-    vollstreckbar74 e t = .besteht ∧ EO.Bewilligung63.exekution63a l false ≠ .besteht := by
-  refine ⟨by simp [vollstreckbar74, h], ?_⟩
-  cases l <;> simp [EO.Bewilligung63.exekution63a]
+/-- Für alle Lesarten, Tage der Erlassung und der Rechtskraft und alle Tage ab der Erlassung: Ein Beschluss, der am Tag der Erlassung ergeht und am Tag der Rechtskraft rechtskräftig wird, ist als Kostenbestimmung (§ 74 Abs 4) und als Ersatzbeschluss nach § 63a Abs 2 Satz 3 genau dann gleich vollstreckbar, wenn er rechtskräftig ist; zwischen Erlassung und Rechtskraft ist die Kostenbestimmung vollstreckbar, die Exekution aus dem Ersatzbeschluss in keiner Lesart. -/
+theorem vollstreckbar74_gegen_63a (l : EO.Bewilligung63.LesartRechtskraft63a) (e r t : KalenderTag)
+    (het : e.val.toTag ≤ t.val.toTag) :
+    vollstreckbar74 e t = .besteht ∧
+    (EO.Bewilligung63.exekution63a l (decide (r.val.toTag ≤ t.val.toTag)) = vollstreckbar74 e t ↔ r.val.toTag ≤ t.val.toTag) := by
+  have hv : vollstreckbar74 e t = .besteht := by simp [vollstreckbar74, het]
+  refine ⟨hv, ?_⟩
+  rw [hv]
+  by_cases hr : r.val.toTag ≤ t.val.toTag
+  · simp [EO.Bewilligung63.exekution63a, hr]
+  · cases l <;> simp [EO.Bewilligung63.exekution63a, hr]
 
 theorem vollstreckbar74_beispiele :
     vollstreckbar74 (kt 2026 12 9) (kt 2026 12 8) = .nichtGeregelt ∧ vollstreckbar74 (kt 2026 12 9) (kt 2026 12 9) = .besteht ∧
@@ -738,17 +750,29 @@ theorem aberkennung75_mit_35 (s : Sicht5b) (b t : Wertung) :
     aberkennung75 s (EO.Einwendungen35.einstellungNachKlage35 true .abgewiesen) .oppositionsklage35 b .nein t = .nichtGeregelt := by
   cases s <;> cases b <;> cases t <;> decide
 
-/-- Für alle Sichten und Wertungen: Fehlt der Titel samt Bestätigung und wird nach § 54e eingestellt, verliert der Gläubiger seine Kosten (§ 75) und hat dem Verpflichteten bei einem Vermögensnachteil diesen zu ersetzen (§ 63a Abs 1). -/
-theorem aberkennung75_titel_und_63a (s s' : Sicht5b) (a : EO.Bewilligungsverfahren54b.Abweichung54e) (b v t : Wertung) :
-    aberkennung75 s (EO.Bewilligungsverfahren54b.einstellung54e s' .ja a) .einspruch54e b v t = .ausgeschlossen ∧
-    EO.Bewilligung63.ersatz63a true (EO.Bewilligung63.verfuegt63a .titelFehlt) .ja = .besteht := by
-  refine ⟨(aberkennung75_mit_54e s s' a b v t (musterPosten74 .ja .ja)).1, by decide⟩
+/-- Für alle Sichten, Abweichungen und Wertungen, mit gemeinsamer Wertung, ob der Gläubiger über den Titel samt Bestätigung verfügt (fehlt er, ist Z 1 des § 54e erfüllt): Muss der Gläubiger nach § 63a Abs 1 die Vermögensnachteile ersetzen, so wird nach § 54e eingestellt und er verliert nach § 75 auch seine Kosten. Umgekehrt nicht: Ohne Vermögensnachteil sagt § 63a Abs 1 nichts, die Kosten sind trotzdem aberkannt. -/
+theorem aberkennung75_titel_und_63a (s s' : Sicht5b) (a : EO.Bewilligungsverfahren54b.Abweichung54e) (verfuegt nachteil b v t : Wertung) :
+    (EO.Bewilligung63.ersatz63a true verfuegt nachteil = .besteht →
+      aberkennung75 s (EO.Bewilligungsverfahren54b.einstellung54e s' (Wertung.nicht verfuegt) a) .einspruch54e b v t = .ausgeschlossen) ∧
+    (verfuegt = .nein → nachteil = .nein →
+      EO.Bewilligung63.ersatz63a true verfuegt nachteil = .nichtGeregelt ∧
+      aberkennung75 s (EO.Bewilligungsverfahren54b.einstellung54e s' (Wertung.nicht verfuegt) a) .einspruch54e b v t = .ausgeschlossen) := by
+  have hja := (aberkennung75_mit_54e s s' a b v t (musterPosten74 .ja .ja)).1
+  constructor
+  · intro h
+    cases verfuegt <;> cases nachteil <;>
+      simp [EO.Bewilligung63.ersatz63a, folgeWenn, Wertung.und, Wertung.nicht] at h ⊢ <;> exact hja
+  · intro hv hn
+    subst hv; subst hn
+    exact ⟨by decide, hja⟩
 
-/-- Für alle Sichten und Wertungen: Wird ein Dritter durch eine neue Anschrift einbezogen und gegen ihn nach § 39 Abs 1 Z 10 eingestellt, verliert der Gläubiger seine Kosten (§ 75) und hat dem Dritten dessen notwendige Kosten zu ersetzen (§ 63a Abs 3). -/
-theorem aberkennung75_dritter_und_63a (s : Sicht5b) (b v t w : Wertung) :
-    aberkennung75 s .besteht (.nach39 .z10) b v t = .ausgeschlossen ∧
-    EO.Bewilligung63.ersatzDritter63a true (some .z10) w = .besteht := by
-  refine ⟨by cases s <;> simp [aberkennung75, genannt75], by cases w <;> decide⟩
+/-- Für alle Sichten, Gründe des § 39 Abs 1 und Wertungen, mit gemeinsamem Einstellungsgrund: Hat der Gläubiger einem durch eine neue Anschrift oder einen neuen Namen einbezogenen Dritten dessen Kosten allein wegen der Einstellung gegen ihn zu ersetzen (§ 63a Abs 3, ohne sonst feststehende Einbeziehung), so ist nach § 39 Abs 1 Z 10 eingestellt, und der Gläubiger verliert nach § 75 auch seine eigenen Kosten. -/
+theorem aberkennung75_dritter_und_63a (s : Sicht5b) (g : Grund39) (b v t : Wertung) :
+    EO.Bewilligung63.ersatzDritter63a true (some g) .nein = .besteht →
+      g = .z10 ∧ aberkennung75 s .besteht (.nach39 g) b v t = .ausgeschlossen := by
+  intro h
+  cases g <;> cases s <;> simp_all [EO.Bewilligung63.ersatzDritter63a, EO.Bewilligung63.feststehend63a, folgeWenn,
+    aberkennung75, genannt75]
 
 /-- Für alle Gründe und Wertungen sagt der Wortlaut zum Rückersatz nichts; nach der Rechtsprechung besteht er bei jedem angeführten Grund und bei einem bekannten anderen, nicht bei der Wiedereinsetzung. -/
 theorem rueckersatz75_sichten (g : Grund75) (b : Wertung) :
@@ -789,15 +813,12 @@ theorem anwendung78_beispiele :
     sinngemaess78 .ruhen .nein .offen = .ausgeschlossen := by
   decide
 
-/-- Ordnet die EO nichts anderes an, rechnet § 78 für jeden Kostenposten wie § 41 ZPO (Zwischenstreit, OGH RS0002189, RS0107415). -/
-theorem sinngemaess78_wie_41ZPO (p : Posten) : sinngemaess78 .sonstige .nein (postenErsatz p) = postenErsatz p := by
-  rfl
-
-/-- Ordnet die EO nichts anderes an, rechnet § 78 für jede Lage wie § 528 Abs 2 Z 2 ZPO (OGH RS0002321, RS0002511); ordnet sie anderes an (OGH RS0132903), sagt § 78 nichts. -/
-theorem sinngemaess78_wie_528 (l : ZPO.Revisionsrekurs526.Revisionsrekurslage528) :
-    sinngemaess78 .sonstige .nein (ZPO.Revisionsrekurs526.revisionsrekursZ2_528 l) = ZPO.Revisionsrekurs526.revisionsrekursZ2_528 l ∧
-    sinngemaess78 .sonstige .ja (ZPO.Revisionsrekurs526.revisionsrekursZ2_528 l) = .nichtGeregelt := by
-  exact ⟨rfl, rfl⟩
+/-- Umfangssatz für die Verweisfunktion `sinngemaess78`, für alle Bereiche, Wertungen und Ausgänge der ZPO-Bestimmung: Eine Rechtsfolge (`besteht`) der ZPO tritt im Exekutionsverfahren genau dann ein, wenn die Bestimmung unter Abs 1 fällt, die EO nichts anderes anordnet und die ZPO sie gibt (so § 41 ZPO im Zwischenstreit, OGH RS0002189, RS0107415, und § 528 Abs 2 Z 2 ZPO, OGH RS0002321, RS0002511). Ausgeschlossen ist sie genau dann, wenn die ZPO unter Abs 1 ausschließt oder eine Bestimmung des Abs 2 sie gäbe oder offen ließe. -/
+theorem sinngemaess78_umfang (b : Bereich78) (w : Wertung) (zpo : Ausgang) :
+    (sinngemaess78 b w zpo = .besteht ↔ b = .sonstige ∧ w = .nein ∧ zpo = .besteht) ∧
+    (sinngemaess78 b w zpo = .ausgeschlossen ↔
+      (b = .sonstige ∧ w = .nein ∧ zpo = .ausgeschlossen) ∨ (b ≠ .sonstige ∧ (zpo = .besteht ∨ zpo = .offen))) := by
+  cases b <;> cases w <;> cases zpo <;> decide
 
 /-- Für alle Eingaben des § 168 ZPO und Wertungen: Ein Ruhen nach § 168 ZPO tritt im Exekutionsverfahren nie ein; das Ruhen nach § 49a Abs 2 Satz 2 schon. -/
 theorem ruhen78_gegen_168 (v : Bool) (a : Option Tag) (h : Tag) (e z n : Bool) (w : Wertung) :
@@ -813,19 +834,34 @@ theorem sicherheit78_gegen_57 (k : ZPO.Sicherheitsleistung56.Klaeger57) (w : Wer
   simp only [sinngemaess78, anwendung78, nichtAnzuwenden74]
   split <;> simp
 
-/-- Für alle Sichten und Eingaben: Bei Entscheidungen über die Kosten gilt § 521a ZPO über § 78 Abs 1 wie in der ZPO; bei anderen Entscheidungen schließt § 65 Abs 3 ihn aus. Über die Bewilligung nach der Rechtsprechung, wenn die Waffengleichheit es gebietet, wie in der ZPO. -/
-theorem rekursschrift78_mit_65 (s : Sicht5b) (w : Wertung) (z : Bool) (b : Wertung) :
-    rekursschrift78 s .kosten w z b = ZPO.Rekursverfahren521.zustellungDerRekursschrift521a true z b ∧
-    rekursschrift78 s .anderer w z b = .ausgeschlossen ∧
-    rekursschrift78 .wortlaut .bewilligung w z b = .ausgeschlossen ∧
-    rekursschrift78 .rechtsprechung .bewilligung .ja z b = ZPO.Rekursverfahren521.zustellungDerRekursschrift521a true z b := by
-  cases s <;> cases w <;> cases z <;> cases b <;> decide
+/-- Für alle Sichten, Lesarten und Eingaben: Bei Entscheidungen über die Kosten gilt § 521a ZPO über § 78 Abs 1 wie in der ZPO, nach Streitanhängigkeit oder nicht je nach Lesart; bei anderen Entscheidungen schließt § 65 Abs 3 ihn in jeder Lesart aus. Über die Bewilligung nach der Rechtsprechung, wenn die Waffengleichheit es gebietet, wie in der ZPO. -/
+theorem rekursschrift78_mit_65 (l : LesartStreitanhaengigkeit78) (s : Sicht5b) (w : Wertung) (z : Bool) (b : Wertung) :
+    rekursschrift78 l s .kosten w z b =
+      ZPO.Rekursverfahren521.zustellungDerRekursschrift521a (l == .wieNachStreitanhaengigkeit) z b ∧
+    rekursschrift78 l s .anderer w z b = .ausgeschlossen ∧
+    rekursschrift78 l .wortlaut .bewilligung w z b = .ausgeschlossen ∧
+    rekursschrift78 l .rechtsprechung .bewilligung .ja z b =
+      ZPO.Rekursverfahren521.zustellungDerRekursschrift521a (l == .wieNachStreitanhaengigkeit) z b := by
+  cases l <;> cases s <;> cases w <;> cases z <;> cases b <;> decide
+
+/-- Für alle Sichten, Entscheidungen und Eingaben: Ohne Streitanhängigkeit gibt § 521a ZPO über § 78 nie eine Zustellungspflicht; die Lesarten stimmen überein, wo § 65 Abs 3 ausschließt, und sonst gibt die Lesart ohne Streitanhängigkeit ‚nicht geregelt‘. Kosten, nicht verfahrensleitend: nach der einen Lesart Pflicht, nach der anderen nichts, beide zusammen `offen`. -/
+theorem rekursschrift78_lesarten (s : Sicht5b) (e : EO.Rekurs65.Entscheidung65) (w : Wertung) (z : Bool) (b : Wertung) :
+    rekursschrift78 .ohneStreitanhaengigkeit s e w z b =
+      (if rekursschrift78 .wieNachStreitanhaengigkeit s e w z b = .ausgeschlossen then .ausgeschlossen else .nichtGeregelt) ∧
+    rekursschrift78 .wieNachStreitanhaengigkeit s .kosten w false .nein = .besteht ∧
+    rekursschrift78 .ohneStreitanhaengigkeit s .kosten w false .nein = .nichtGeregelt ∧
+    rekursschriftLesarten78 s .kosten w false .nein = .offen := by
+  cases s <;> cases e <;> cases w <;> cases z <;> cases b <;> decide
 
 theorem rekursschrift78_beispiele :
-    rekursschrift78 .wortlaut .kosten .nein false .nein = .besteht ∧ rekursschrift78 .wortlaut .einstellungAntrag .nein false .ja = .nichtGeregelt ∧
-    rekursschrift78 .wortlaut .angeordnet .nein true .nein = .nichtGeregelt ∧
-    rekursschrift78 .rechtsprechung .bewilligung .offen false .nein = .offen ∧
-    rekursschrift78 .rechtsprechung .bewilligung .nein false .nein = .ausgeschlossen := by
+    rekursschrift78 .wieNachStreitanhaengigkeit .wortlaut .kosten .nein false .nein = .besteht ∧
+    rekursschrift78 .wieNachStreitanhaengigkeit .wortlaut .einstellungAntrag .nein false .ja = .nichtGeregelt ∧
+    rekursschrift78 .wieNachStreitanhaengigkeit .wortlaut .angeordnet .nein true .nein = .nichtGeregelt ∧
+    rekursschrift78 .wieNachStreitanhaengigkeit .rechtsprechung .bewilligung .offen false .nein = .offen ∧
+    rekursschrift78 .ohneStreitanhaengigkeit .rechtsprechung .bewilligung .offen false .nein = .nichtGeregelt ∧
+    rekursschrift78 .wieNachStreitanhaengigkeit .rechtsprechung .bewilligung .nein false .nein = .ausgeschlossen ∧
+    rekursschriftLesarten78 .wortlaut .anderer .nein false .nein = .ausgeschlossen ∧
+    rekursschriftLesarten78 .wortlaut .einstellungAntrag .nein false .ja = .nichtGeregelt := by
   decide
 
 /-- Für alle Sichten, Kalender, Beschlussarten und Tage: Nach dem Ende der Rekursfrist sagt § 67 Abs 1 nichts mehr über den Vollzug; ein Kostenbestimmungsbeschluss ist nach § 74 Abs 4 ab der Erlassung vollstreckbar, auch dann. -/

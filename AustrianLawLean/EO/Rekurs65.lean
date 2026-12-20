@@ -52,7 +52,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 65 (270 Treffer, nur die ersten zehn gelesen), § 66 (16 Treffer, nur die ersten zehn gelesen), § 67 (9 Treffer), § 68 (25 Treffer, nur die ersten zehn gelesen), § 69 (7 Treffer), § 70 (10 Treffer). VwGH/VfGH: nicht abgefragt. Bis 2021 regelte § 70 Abs 1 und 2 EO (‚Executionsgericht‘), was heute § 67 Abs 3 und 4 regeln (RIS, § 70 in der Fassung vom 30. Juni 2021, `NOR12038096`); die Rechtssätze zu § 70 betreffen daher die frühere Gliederung, nicht den heutigen Widerspruch. Ebenso betreffen die Rechtssätze zu § 69 Abs 1 und 2 die frühere Gliederung. Rechtssätze im Wortlaut:
 * § 65, OGH **RS0002321** (`ECLI:AT:OGH0002:1983:RS0002321`, 3Ob157/83; 3Ob93/84; 3Ob106/84; 3Ob167/26v; 2026-10-28): »Die Bestimmung des § 528 ZPO ist eine "allgemeine" Bestimmung der ZPO über das Rechtsmittel des Rekurses und gilt daher gemäß § 78 EO auch im Exekutionsverfahren.« Einordnung: Betrifft den Revisionsrekurs (§ 528 ZPO über § 78 EO); § 65 Abs 1 schließt die Regeln der ZPO über die Zulässigkeit nicht aus. Hier nicht eigens modelliert (die Anwendung der ZPO regelt § 78).
-* § 65, OGH **RS0002396** (`ECLI:AT:OGH0002:1964:RS0002396`, 3Ob65/64; 3Ob69/64; 1Ob171/64; 2Ob102/26b; 2026-10-01): »Das bezüglich der Hauptsache fehlende Anfechtungsinteresse kann nicht durch das Interesse an der Beseitigung der Kostenentscheidung der zweiten Instanz ersetzt werden.« Einordnung: Rechtsschutzinteresse als Voraussetzung des Rekurses; gerechnet als Eingabe `rechtsschutzinteresse` in `rekurs65` (Sicht Rechtsprechung, über `ZPO.Rekurs514.rekursZulaessig514`).
+* § 65, OGH **RS0002396** (`ECLI:AT:OGH0002:1964:RS0002396`, 3Ob65/64; 3Ob69/64; 1Ob171/64; 2Ob102/26b; 2026-10-01): »Das bezüglich der Hauptsache fehlende Anfechtungsinteresse kann nicht durch das Interesse an der Beseitigung der Kostenentscheidung der zweiten Instanz ersetzt werden.« Einordnung: Rechtsschutzinteresse als Voraussetzung des Rekurses; gerechnet als Eingabe Rechtsschutzinteresse in `rekurs65` (Sicht Rechtsprechung, über `ZPO.Rekurs514.rekursZulaessig514`).
 * § 65, OGH **RS0002495** (`ECLI:AT:OGH0002:1973:RS0002495`, 3Ob137/73; 8Ob272/73; 3Ob31/74; 9ObA60/26b; 2026-09-30): »Das für die Zulässigkeit des Rechtsmittels im Zeitpunkt der Rechtsmittelentscheidung erforderliche Rechtsschutzinteresse fehlt, wenn der Entscheidung nur mehr theoretisch-abstrakte Bedeutung zukäme« Einordnung: Wie RS0002396; in `rekurs65` (Sicht Rechtsprechung) gerechnet.
 * § 65, OGH **RS0123123** (`ECLI:AT:OGH0002:2007:RS0123123`, 3Ob205/07d; 3Ob172/09d; 3Ob206/09d; 3Ob95/26f; 2026-09-29): »Bestreitet der Verpflichtete, dass der behauptete Sachverhalt rechtlich ein Zuwiderhandeln gegen das titelmäßige Duldungs- oder Unterlassungsgebot darstellt, steht ihm dafür nur der Rekurs, nicht auch die Impugnationsklage zur Verfügung.« Einordnung: Abgrenzung von Rekurs und Impugnationsklage bei der Unterlassungsexekution (§§ 36, 355); nicht modelliert.
 * § 65, OGH **RS0002445** (`ECLI:AT:OGH0002:1966:RS0002445`, 8Ob81/66; 5Ob226/68; 6Ob71/67; 9Ob52/26a; 2026-07-31): »Das Neuerungsverbot gilt auch im Rechtsmittelverfahren gegen eine einstweilige Verfügung.« Einordnung: Betrifft das Rekursverfahren über einstweilige Verfügungen (§ 402); nicht modelliert.
@@ -60,7 +60,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 65 (270 Treffer, nur die er
 * § 65, OGH **RS0106417** (`ECLI:AT:OGH0002:1996:RS0106417`, 3Ob2155/96z; 3Ob87/26d; 2026-06-23): »Der Zessionar der gepfändeten Geldforderung hat keine Beteiligtenstellung im Exekutionsverfahren und damit keine Legitimation zum Antrag auf Einstellung der Exekution.« Einordnung: Betrifft die Antragslegitimation zur Einstellung (§ 39); nicht modelliert.
 * § 65, OGH **RS0116198** (`ECLI:AT:OGH0002:2002:RS0116198`, 3Ob216/01p; 3Ob149/02m; 3Ob20/03t; 3Ob70/26d; 2026-06-23): »Der Rekurs (und auch der Revisionsrekurs) ist im Verfahren nach der EO - sieht man von den Ausnahmen nach § 84 Abs 1 und § 402 Abs 1 EO ab - stets einseitig.« Einordnung: Rechtssatz zu einer früheren Fassung (vor Abs 3 Z 1 und 2); für Entscheidungen außerhalb des Abs 3 deckt er sich mit `zweiseitig65` (`ausgeschlossen`).
 * § 65, OGH **RS0043815** (`ECLI:AT:OGH0002:1958:RS0043815`, 2Ob672/57; 3Ob354/59; 4Ob146/61; 4Ob38/26f; 2026-06-02): »Das Rechtsschutzbedürfnis ist eine Voraussetzung der Rechtsmittelzulässigkeit.« Einordnung: Wie RS0002396; in `rekurs65` (Sicht Rechtsprechung) gerechnet.
-* § 65, OGH **RS0106418** (`ECLI:AT:OGH0002:1996:RS0106418`, 3Ob2286/96i; 3Ob207/25z; 3Ob196/25g; 2026-03-25): »der Verpflichtete ist damit antragslegitimiert und rechtsmittellegitimiert.« Einordnung: Beschwer des Verpflichteten schon ab dem Exekutionsantrag; Eingabe `beschwer` in `rekurs65`, nicht eigens modelliert.
+* § 65, OGH **RS0106418** (`ECLI:AT:OGH0002:1996:RS0106418`, 3Ob2286/96i; 3Ob207/25z; 3Ob196/25g; 2026-03-25): »der Verpflichtete ist damit antragslegitimiert und rechtsmittellegitimiert.« Einordnung: Beschwer des Verpflichteten schon ab dem Exekutionsantrag; Eingabe Beschwer in `rekurs65`, nicht eigens modelliert.
 * § 66, OGH **RS0109013** (`ECLI:AT:OGH0002:1997:RS0109013`, 3Ob275/97f; 1997-11-26): »ist nicht abgesondert anfechtbar.« Einordnung: Über die Z 1 bis 4 hinaus; gerechnet in `abgesondert66` (Fall `Beschluss66.wertnachweis`, siehe Spannungen).
 * § 66, OGH **RS0028000** (`ECLI:AT:OGH0002:1994:RS0028000`, 3Ob56/94; 1994-09-07): »handelt es sich bei der gemäß § 131 Z 3 Geo notwendigen Weisung der Übergabe an den Grundbuchsführer zum Vollzug um keinen mit Rekurs anfechtbaren Beschluß.« Einordnung: Über die Z 1 bis 4 hinaus; gerechnet in `abgesondert66` (Fall `Beschluss66.uebergabeGrundbuch`, siehe Spannungen).
 * § 66, OGH **RS0002054** (`ECLI:AT:OGH0002:1985:RS0002054`, 3Ob57/85 (3Ob58/85 - 3Ob60/85); 1985-06-12): »ist von der Rechtmittelbeschränkung des § 66 EO nicht betroffen und daher durch ein abgesondertes Rechtmittel anfechtbar.« Einordnung: Bestätigt, dass Z 1 nur Anberaumung und Erstreckung erfasst; `abgesondert66` (Fall `Beschluss66.verlegungVerworfen`: ‚nicht geregelt‘).
@@ -93,7 +93,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 65 (270 Treffer, nur die er
 * § 69, OGH **RS0002137** (`ECLI:AT:OGH0002:1990:RS0002137`, 3Nd2/90; 1990-04-25): »iSd § 69 Abs 1 EO funktionell zuständig ist, obliegt es dem ersuchten Gericht, auch über die dabei entstehenden Kosten« Einordnung: Rechtssatz zur früheren Gliederung (§ 69 Abs 1 aF); betrifft die Kostenbestimmung, nicht modelliert.
 * § 69, OGH **RS0002139** (`ECLI:AT:OGH0002:1990:RS0002139`, 3Nd2/90; 1990-04-25): »Zur Kostenbestimmung ist das Gericht berufen, bei dem die Handlung vorgenommen wurde, für die Kosten angesprochen werden.« Einordnung: Betrifft die Kostenbestimmung (§ 74); nicht modelliert.
 * § 69, OGH **RS0000016** (`ECLI:AT:OGH0002:1984:RS0000016`, 3Ob2/84; 1984-02-22): »Das Exekutionsgericht darf den Vollzug ablehnen« Einordnung: Gerechnet in `Vollzug16.vollzugVerweigern17`; hier nicht eigens modelliert.
-* § 69, OGH **RS0002278** (`ECLI:AT:OGH0002:1984:RS0002278`, 3Ob2/84; 1984-02-22): »Der EO kann nicht entnommen werden, daß der Vollzugsbeschluß des Exekutionsgerichtes nicht oder doch nicht abgesondert bekämpfbar wäre.« Einordnung: Entspricht § 65 Abs 1 (kein Ausschluss): `rekurs65` mit `unanfechtbar` und `abgesondertVersagt` `nein`.
+* § 69, OGH **RS0002278** (`ECLI:AT:OGH0002:1984:RS0002278`, 3Ob2/84; 1984-02-22): »Der EO kann nicht entnommen werden, daß der Vollzugsbeschluß des Exekutionsgerichtes nicht oder doch nicht abgesondert bekämpfbar wäre.« Einordnung: Entspricht § 65 Abs 1 (kein Ausschluss): `rekurs65` mit den Wertungen ‚unanfechtbar‘ und ‚abgesondertes Rechtsmittel versagt‘ jeweils `nein`.
 * § 69, OGH **RS0000169** (`ECLI:AT:OGH0002:1950:RS0000169`, 3Nd349/50; 2Nd394/53; 7Nd35/57; 3Nd3/65; 1965-08-18): »eine neuerliche Exekutionsbewilligung ist nicht notwendig.« Einordnung: Betrifft den neuerlichen Vollzug nach § 18 Abs 4; nicht modelliert.
 * § 69, OGH **RS0000603** (`ECLI:AT:OGH0002:1959:RS0000603`, 3Nd55/59; 1959-07-14): »In diesen Fällen hat das Exekutionsgericht das Gericht des neuen Wohnsitzes der verpflichteten Partei um den weiteren Vollzug zu ersuchen (§ 69 Abs 2 EO« Einordnung: Rechtssatz zur früheren Gliederung (§ 69 Abs 2 aF, heute § 69 Satz 2); entspricht `ersuchen69`.
 * § 69, OGH **RS0001800** (`ECLI:AT:OGH0002:1952:RS0001800`, 3Nd331/52; 1952-11-05): »sondern es ist mit Rechtshilfeersuchen vorzugehen.« Einordnung: Entspricht `ersuchen69` (Mitwirkung eines anderen Gerichts); die Abgrenzung zu § 44 JN ist nicht modelliert.
@@ -168,8 +168,8 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 65 (270 Treffer, nur die er
 
 * **‚nur anzuwenden, wenn‘ (§ 65 Abs 3):** ‚nur‘ nennt eine notwendige Bedingung. Dass § 521a ZPO in den Fällen der Z 1 bis 3 anzuwenden ist, folgt erst aus § 78 Abs 1 EO; `zweiseitig65` gibt dort ‚nicht geregelt‘.
 * **Vollzug vor der Zustellung (§ 67 Abs 1):** ‚schon vor Ablauf der Rekursfrist‘ umfasst auch die Zeit vor ihrem Beginn; `vollzug67` gibt vor der Zustellung `besteht` (RS0030813). Nach Ablauf der Frist sagt Abs 1 nichts.
-* **Rekursfrist und Vollzugsbeschwerde am freien Tag:** Die Rekursfrist ist die des § 521 ZPO; ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt § 126 Abs 2 ZPO (`rekursfristEnde65`). Die Fristen der §§ 68 und 70 bestimmt die EO selbst; ob § 126 Abs 2 ZPO über § 78 EO auf sie anzuwenden ist, sagt der Text nicht: offener Rahmen `Bewilligung7.rahmen7` wie bei § 54c (`widerspruchsfrist70_wie_54c`).
-* **Widerspruch vor der Zustellung (§ 70 Abs 1 Satz 2):** Ob ein Widerspruch vor der Zustellung des Beschlusses schon rechtzeitig ist, sagt der Text nicht: `offen` (`rechtzeitig70`), wie beim Einspruch nach § 54c.
+* **Rekursfrist und Vollzugsbeschwerde am freien Tag:** Die Rekursfrist ist die des § 521 ZPO; ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt § 126 Abs 2 ZPO (`rekursfristEnde65`). Die Fristen der §§ 68 und 70 bestimmt die EO selbst; ob § 126 Abs 2 ZPO über § 78 EO auf sie anzuwenden ist, sagt der Text nicht: offener Rahmen `Bewilligung7.rahmen7`, gerechnet mit der Einspruchsfrist des § 54c (`Bewilligungsverfahren54b.einspruchsfristEnde54c` in `rechtzeitig68`, `Bewilligungsverfahren54b.rechtzeitig54c` in `widerspruch70`).
+* **Widerspruch vor der Zustellung (§ 70 Abs 1 Satz 2):** Ob ein Widerspruch vor der Zustellung des Beschlusses schon rechtzeitig ist, sagt der Text nicht: `offen` (`widerspruch70`), wie beim Einspruch nach § 54c.
 * **Gericht, das die Entscheidung getroffen hat (§ 70 Abs 1 Satz 2):** ‚muss … bei dem Gericht erhoben werden‘: Ein bei einem anderen Gericht erhobener Widerspruch ist `ausgeschlossen` (`widerspruch70`).
 
 ## Befunde
@@ -180,20 +180,22 @@ Das Modul `Rekurs65` bildet §§ 65 bis 70 in Definitionen und Sätzen ab; alle 
 * **§ 517 ZPO (`beschraenkung517_65_grenze`):** Ein Beschluss außerhalb der Liste des § 517 ZPO bei einem Streitgegenstand von 2 700 Euro ist nicht anfechtbar, bei der Bewilligung schon (‚gilt nicht‘); bei 2 700,01 Euro gilt die Beschränkung nicht.
 * **Weisung und § 25 (`weisung66_wie_25`):** Für alle Sichten: Der Auftrag an das Vollstreckungsorgan ist ohne abgesondertes Rechtsmittel wie die Weisung nach `Vollstreckungsorgan24.rechtsmittelGegenWeisung25`.
 * **Sicherheitsleistung (`sicherheit66_grenze`):** 2 700 Euro nicht anfechtbar, 2 700,01 Euro schon; die Grenze war bis 2026 gleich der Grenze des § 517 ZPO (`ZPO.Verfahrensgang.grenzeBagatelle`), ab 2027 nicht mehr.
-* **Rekursfrist (`rekursfrist65_feiertag`, `rekursfrist65_wie_521`):** Zustellung am 24. 11. 2026: Ende nach § 126 ZPO am 9. 12. (der 8. 12. ist Feiertag); am 10. 12. verspätet. Für alle Kalender, Beschlussarten und Tage rechnet der Wortlaut wie `ZPO.Rekursverfahren521.rekursRechtzeitig521` ohne Hemmung und Verfahrenshilfe.
+* **Rekursfrist (`rekursfrist65_feiertag`, `rekursfrist65_verfahrenshilfe`, `rekursfrist65_wie_521`, `rekursfristEnde65_ohne_antrag`):** Zustellung am 24. 11. 2026: Ende nach § 126 ZPO am 9. 12. (der 8. 12. ist Feiertag); am 10. 12. verspätet, mit einem noch unentschiedenen Antrag auf Beigebung eines Rechtsanwalts `offen`. Für alle Kalender, Beschlussarten, Tage und Anträge rechnet der Wortlaut wie `ZPO.Rekursverfahren521.rekursRechtzeitig521` ohne Hemmung; ohne Antrag endet die Frist für alle Sichten an `rekursfristEnde65`.
 * **Hemmung (`hemmung67_gegen_524`, `hemmung70_gegen_54c`):** Eine Strafverfügung hemmt der Rekurs nach § 524 Abs 1 ZPO, nach § 67 Abs 2 nicht (RS0002069). Der Widerspruch hemmt die Vollziehung nie; der Einspruch nach § 54c Abs 3 verlangt dagegen das Innehalten vor der Verwertung.
-* **Vollzugsbeschwerde (`vollzugsbeschwerde68_statt_61`, `beschwerde68_feiertag`, `beschwerdefrist68_spaet_wie_126`, `fristen68_70_mit_58`):** Eine Partei kann keine Weisung beantragen, aber gegen die Amtshandlung des Vollstreckungsorgans Beschwerde erheben (für alle Sichten). Kenntnis am 24. 11. 2026: rechtzeitig am 8. 12., `offen` am 9. 12., verspätet am 10. 12.; vor der Kenntnis unmöglich. Die Fristen der §§ 68 und 70 sind nach § 58 unerstreckbar, Wiedereinsetzung gibt es nicht.
-* **Widerspruch wie Einspruch (`widerspruchsfrist70_wie_54c`):** Für alle Kalender und Tage endet die Widerspruchsfrist wie die Einspruchsfrist nach § 54c Abs 2 (`Bewilligungsverfahren54b.einspruchsfristEnde54c`).
+* **Vollzugsbeschwerde (`vollzugsbeschwerde68_statt_61`, `beschwerde68_feiertag`, `fristen68_70_mit_58`):** Eine Partei kann keine Weisung beantragen, aber gegen die Amtshandlung des Vollstreckungsorgans Beschwerde erheben (für alle Sichten). Kenntnis am 24. 11. 2026: rechtzeitig am 8. 12., `offen` am 9. 12., verspätet am 10. 12.; vor der Kenntnis unmöglich. Die Fristen der §§ 68 und 70 sind nach § 58 unerstreckbar, Wiedereinsetzung gibt es nicht.
+* **Widerspruch (`widerspruch70_feiertag`, `hemmung70_gegen_54c`):** Zustellung am 24. 11. 2026: rechtzeitig am 8. 12., `offen` am 9. 12., verspätet am 10. 12., vor der Zustellung `offen`; die Frist rechnet mit `Bewilligungsverfahren54b.rechtzeitig54c`, eine eigene Fristfunktion gibt es nicht.
 
 **Annahmen:**
 
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘, ‚nicht gestattet‘, ‚kein Rekurs zulässig‘, ‚keine Vertretungspflicht‘, ‚gilt nicht‘ und ‚nicht gehemmt‘ = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘.
-* Tage als `KalenderTag`; die Fristen beginnen mit der Zustellung oder Kenntnis (der Tag zählt nicht mit). Eine Hemmung nach § 222 ZPO gibt es im Exekutionsverfahren nicht (§ 78 Abs 2 Z 3 EO); Verfahrenshilfe (§ 464 Abs 3 ZPO) ist nicht gerechnet. Eine Vollzugsbeschwerde vor der Kenntnis ist unmöglich (`none`).
+* Tage als `KalenderTag`; die Fristen beginnen mit der Zustellung oder Kenntnis (der Tag zählt nicht mit). Eine Hemmung nach § 222 ZPO gibt es im Exekutionsverfahren nicht (§ 78 Abs 2 Z 3 EO); ein Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO und § 78 EO) ist Eingabe der Rekursfrist (`ZPO.Berufungsbeantwortung468.Antrag464`). Eine Vollzugsbeschwerde vor der Kenntnis ist unmöglich (`none`).
 * Beträge in Cent; eine Sicherheitsleistung von null ist unmöglich (`none`).
 
 ## Mutationstest
 
-Zweiter Lauf (voll, nach den neuen Gliedern in `rekursfrist65_feiertag`; `tools/mutiere.py` mit `-j 1`): 85 Mutanten, 68 gültig, 62 getötet, 6 überlebt, 17 ungültig. Alle sechs Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚oder‘ in `rekurs65` und `ersuchen69` (kommutativ); vertauschte Beschwer und Rechtsschutzinteresse in `rekursBeide65` (`ZPO.Rekurs514.rekursZulaessig514` verknüpft sie mit dem kommutativen Kleene-‚und‘); vertauschte Sichten in `abgesondertBeide66` (`Zustaendigkeit5b.beide5b` ist symmetrisch); `beschwerdefristEnde68` statt `widerspruchsfristEnde70` in `rechtzeitig70` (beide Fristen sind gleich definiert).
+Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def rekursRechtzeitig65 --def rechtzeitig68 --def widerspruch70`, `-j 1`): Die Rekursfrist rechnet seitdem mit dem Antrag auf Beigebung eines Rechtsanwalts als Eingabe (über `ZPO.Rekursverfahren521.rechtzeitigNachFrist`), die Fristen der §§ 68 und 70 mit `Bewilligungsverfahren54b.einspruchsfristEnde54c` und `Bewilligungsverfahren54b.rechtzeitig54c`; die eigenen Fristfunktionen und die Sätze, die nur ihre Gleichheit mit § 54c zeigten, sind entfernt. 8 Mutanten, 3 gültig, 3 getötet, 0 überlebt, 5 ungültig (vertauschte Argumente verschiedenen Typs). `rekursRechtzeitig65` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Rekurs65/fix5/`), alle getötet: vertauschte Zustellung und Einbringung, Fristlage mit Hemmung nach § 222 ZPO (getötet von `rekursfristEnde65_ohne_antrag` und `rekursfrist65_verfahrenshilfe`, wegen der Hemmung vom 24. 12. an), Antrag stets ‚keiner‘, Frist ohne Sicht (`ZPO.Rekursverfahren521.rekursfristTage`); dazu in `rechtzeitig68` die Frist ab der Einbringung statt ab der Kenntnis, in `widerspruch70` vertauschte Zustellung und Erhebung sowie `ZPO.Revisionszulaessigkeit502.folgeWenn` statt `ZPO.FristenFestsetzung.befugnis`.
+
+Zweiter Lauf (voll, nach den neuen Gliedern in `rekursfrist65_feiertag`; `tools/mutiere.py` mit `-j 1`): 85 Mutanten, 68 gültig, 62 getötet, 6 überlebt, 17 ungültig. Alle sechs Überlebenden sind gleichwertig: vertauschte Glieder des Kleene-‚oder‘ in `rekurs65` und `ersuchen69` (kommutativ); vertauschte Beschwer und Rechtsschutzinteresse in `rekursBeide65` (`ZPO.Rekurs514.rekursZulaessig514` verknüpft sie mit dem kommutativen Kleene-‚und‘); vertauschte Sichten in `abgesondertBeide66` (`Zustaendigkeit5b.beide5b` ist symmetrisch); in der damaligen eigenen Rechtzeitigkeit des Widerspruchs die Frist des § 68 statt der des § 70 (beide Fristen waren gleich definiert; die eigenen Fristfunktionen der §§ 68 und 70 sind seit dem Nachlauf entfernt).
 
 Erster Lauf (`-j 1`): 85 Mutanten, 68 gültig, 60 getötet, 8 überlebt, 17 ungültig. Danach getötet mit zwei neuen Gliedern von `rekursfrist65_feiertag` (Fristende des Aufhebungsbeschlusses nach der Rechtsprechung bei Zustellung am 24. und 25. 11.): `rekursfristTage65` mit 13 und mit 15 Tagen.
 
@@ -208,7 +210,7 @@ Nicht abgebildet sind die Rechtsschutzvoraussetzungen außer Beschwer und Rechts
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 65, 66, 67, 68, 69, 70 EO, OGH RS0118686, RS0000671, RS0001854, RS0132685, RS0002125, RS0113436 | `rekurs65_mit_66`, `weisung66_wie_25`, `rekursfrist65_wie_521`, `hemmung67_gegen_524`, `vollzugsbeschwerde68_statt_61`, `widerspruchsfrist70_wie_54c`
+-- Modultabelle: §§ 65, 66, 67, 68, 69, 70 EO, OGH RS0118686, RS0000671, RS0001854, RS0132685, RS0002125, RS0113436 | `rekurs65_mit_66`, `weisung66_wie_25`, `rekursfrist65_wie_521`, `hemmung67_gegen_524`, `vollzugsbeschwerde68_statt_61`, `rekursfrist65_verfahrenshilfe`
 
 namespace AustrianLawLean.EO.Rekurs65
 
@@ -221,6 +223,7 @@ open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.ZPO.Rekursverfahren521 (Beschlussart521)
+open AustrianLawLean.ZPO.Berufungsbeantwortung468 (Antrag464)
 
 /-! ## Rekurs (§ 65) -/
 
@@ -319,17 +322,17 @@ def rekursfristTage65 (s : Sicht5b) (art : Beschlussart521) : Nat :=
   | .rechtsprechung, .aufhebungsbeschlussNach519Abs1Z2 => 14
   | _, _ => ZPO.Rekursverfahren521.rekursfristTage art
 
-/-- **§ 65 Abs 1 mit § 521 ZPO (Fristende):** Die Rekursfrist endet `rekursfristTage65` Tage nach der Zustellung (der Tag der Zustellung zählt nicht mit); ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt nach § 126 Abs 2 ZPO auf den nächsten Werktag (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO).
+/-- **§ 65 Abs 1 mit § 521 ZPO (Fristende):** Die Rekursfrist endet `rekursfristTage65` Tage nach der Zustellung (der Tag der Zustellung zählt nicht mit); ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag rückt nach § 126 Abs 2 ZPO auf den nächsten Werktag (`ZPO.Bevollmaechtigte34.tagesfristEnde`). Keine Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO). Das ist das Ende ohne Antrag auf Beigebung eines Rechtsanwalts; einen solchen Antrag (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO) rechnet `rekursRechtzeitig65` (Satz `rekursfristEnde65_ohne_antrag`).
     * @key p65/abs1 -/
 def rekursfristEnde65 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung : KalenderTag) : Tag :=
   ZPO.Bevollmaechtigte34.tagesfristEnde k zustellung.val.toTag (rekursfristTage65 s art)
 
-/-- **§ 65 Abs 1 mit § 521 ZPO:** Ist der am Tag `einbringung` eingebrachte Rekurs rechtzeitig? Vom Tag der Zustellung bis zum Fristende `besteht`, danach `ausgeschlossen`; vor der Zustellung ‚nicht geregelt‘ (wie `ZPO.Rekursverfahren521.rekursRechtzeitig521`).
+/-- **§ 65 Abs 1 mit § 521 ZPO:** Ist der am Tag `einbringung` eingebrachte Rekurs rechtzeitig? Gerechnet über `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit der Frist `rekursfristTage65`, ohne Hemmung nach § 222 ZPO (§ 78 Abs 2 Z 3 EO) und mit dem Antrag auf Beigebung eines Rechtsanwalts `a` (§ 464 Abs 3 ZPO, nach § 521 Abs 3 ZPO sinngemäß): Vom Tag der Zustellung bis zum Fristende `besteht`, danach `ausgeschlossen`; ein rechtzeitiger Antrag verschiebt den Beginn (Beigebung: Zustellung an den Anwalt; Abweisung: Rechtskraft); ist über ihn nicht entschieden, ist ein Rekurs nach dem Fristende `offen`. Vor der Zustellung ‚nicht geregelt‘.
     * @key p65/abs1 -/
-def rekursRechtzeitig65 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung einbringung : KalenderTag) : Ausgang :=
-  if einbringung.val.toTag < zustellung.val.toTag then .nichtGeregelt
-  else if einbringung.val.toTag ≤ rekursfristEnde65 s k art zustellung then .besteht
-  else .ausgeschlossen
+def rekursRechtzeitig65 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung einbringung : KalenderTag)
+    (a : Antrag464) : Ausgang :=
+  ZPO.Rekursverfahren521.rechtzeitigNachFrist k .rekurs ZPO.Fristberechnung125.Notfristlage.ohneHemmung (rekursfristTage65 s art)
+    zustellung.val.toTag einbringung.val.toTag a
 
 /-! ## Rekursbeschränkungen (§ 66) -/
 
@@ -480,16 +483,11 @@ def vollzugsbeschwerde68 (s : Sicht5b) (v : Vorgang68) (beschwertErachtet : Bool
     | .entscheidung, .rechtsprechung => .ausgeschlossen
     | _, _ => .besteht
 
-/-- **§ 68 Satz 2 (Fristende):** 14 Tage nach Kenntnis vom Vollzug oder von der Verweigerung (der Tag der Kenntnis zählt nicht mit). Ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`); keine Hemmung nach § 222 ZPO.
-    * @key p68/t1/satz2 -/
-def beschwerdefristEnde68 (k : Fristkalender) (kenntnis : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (kenntnis.val.toTag + 14)
-
-/-- **§ 68 Satz 2:** Ist die am Tag `einbringung` eingebrachte Vollzugsbeschwerde rechtzeitig? Bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Kenntnis unmöglich (`none`).
+/-- **§ 68 Satz 2:** Ist die am Tag `einbringung` eingebrachte Vollzugsbeschwerde rechtzeitig? Die Frist von 14 Tagen nach Kenntnis vom Vollzug oder von der Verweigerung (der Tag der Kenntnis zählt nicht mit) rechnet wie die Einspruchsfrist nach § 54c Abs 2 (`Bewilligungsverfahren54b.einspruchsfristEnde54c`, ab der Kenntnis): Ein Ende an einem freien Tag liegt im offenen Rahmen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Bewilligung7.rahmen7`); keine Hemmung nach § 222 ZPO. Bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Vor der Kenntnis unmöglich (`none`).
     * @key p68/t1/satz2 -/
 def rechtzeitig68 (k : Fristkalender) (kenntnis einbringung : KalenderTag) : Option Wertung :=
   if einbringung.val.toTag < kenntnis.val.toTag then none
-  else some ((beschwerdefristEnde68 k kenntnis).rechtzeitig einbringung.val.toTag)
+  else some ((Bewilligungsverfahren54b.einspruchsfristEnde54c k kenntnis).rechtzeitig einbringung.val.toTag)
 
 /-- **§ 68 (je Sicht):** Satz 1 und Satz 2 zusammen: Steht die Beschwerde nach Satz 1 zu, entscheidet die Frist (rechtzeitig `besteht`, verspätet `ausgeschlossen`, `offen`); ist sie offen, ergibt eine verspätete Beschwerde `ausgeschlossen`, sonst `offen`; sonst gilt Satz 1. Vor der Kenntnis `none`.
     * @key p68/t1/satz1
@@ -511,24 +509,13 @@ def ersuchen69 (gerichtNotwendig behoerdeNotwendig : Wertung) : Ausgang :=
 
 /-! ## Widerspruch (§ 70) -/
 
-/-- **§ 70 Abs 1 Satz 2 (Fristende):** 14 Tage nach Zustellung des Beschlusses (der Tag der Zustellung zählt nicht mit); offener Rahmen wie `beschwerdefristEnde68`.
-    * @key p70/abs1/satz2 -/
-def widerspruchsfristEnde70 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (zustellung.val.toTag + 14)
-
-/-- **§ 70 Abs 1 Satz 2:** Ist der am Tag `erhebung` erhobene Widerspruch rechtzeitig? Bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`; vor der Zustellung `offen` (Wortlautfrage).
-    * @key p70/abs1/satz2 -/
-def rechtzeitig70 (k : Fristkalender) (zustellung erhebung : KalenderTag) : Wertung :=
-  if erhebung.val.toTag < zustellung.val.toTag then .offen
-  else (widerspruchsfristEnde70 k zustellung).rechtzeitig erhebung.val.toTag
-
-/-- **§ 70 Abs 1:** Kann der Widerspruch erhoben werden? ‚wenn dies in diesem Gesetz vorgesehen ist‘ (`vorgesehen`; sonst ‚nicht geregelt‘); er ‚muss‘ bei dem Gericht erhoben werden, das entschieden hat (sonst `ausgeschlossen`), und innerhalb der Frist (`rechtzeitig70`: rechtzeitig `besteht`, verspätet `ausgeschlossen`, `offen`).
+/-- **§ 70 Abs 1:** Kann der Widerspruch erhoben werden? ‚wenn dies in diesem Gesetz vorgesehen ist‘ (`vorgesehen`; sonst ‚nicht geregelt‘); er ‚muss‘ bei dem Gericht erhoben werden, das entschieden hat (sonst `ausgeschlossen`), und ‚innerhalb von vierzehn Tagen nach Zustellung des Beschlusses‘: Diese Frist und ihre Rechtzeitigkeit rechnen wie der Einspruch nach § 54c Abs 2 (`Bewilligungsverfahren54b.rechtzeitig54c`: offener Rahmen bei einem Ende an einem freien Tag, keine Hemmung nach § 222 ZPO; vor der Zustellung `offen`, Wortlautfrage); rechtzeitig `besteht`, verspätet `ausgeschlossen`, sonst `offen`.
     * @key p70/abs1/satz1
     * @key p70/abs1/satz2 -/
 def widerspruch70 (vorgesehen beimEntscheidendenGericht : Bool) (k : Fristkalender) (zustellung erhebung : KalenderTag) : Ausgang :=
   if !vorgesehen then .nichtGeregelt
   else if !beimEntscheidendenGericht then .ausgeschlossen
-  else befugnis (rechtzeitig70 k zustellung erhebung)
+  else befugnis (Bewilligungsverfahren54b.rechtzeitig54c k zustellung erhebung)
 
 /-- **§ 70 Abs 2:** Hemmt die Erhebung des Widerspruchs die Vollziehung? ‚nicht gehemmt‘: `ausgeschlossen`; ohne Widerspruch sagt Abs 2 nichts.
     * @key p70/abs2 -/
@@ -624,26 +611,50 @@ theorem ueberweisung66_und_6a (b v : Nat) (h : b ≠ v) :
   have : v ≠ b := fun e => h e.symm
   simp [this]
 
-/-- **Rekursfrist, Feiertag:** Zustellung am 24. 11. 2026: Fristende am 9. 12. (der 8. 12. ist Feiertag, § 126 ZPO); Rekurs am 9. 12. `besteht`, am 10. 12. `ausgeschlossen`, am 23. 11. ‚nicht geregelt‘. Aufhebungsbeschluss: nach dem Wortlaut (§ 521 ZPO) 28 Tage, Rekurs am 10. 12. `besteht`; nach der Rechtsprechung 14 Tage, `ausgeschlossen` (RS0117667), Ende am 9. 12. bei Zustellung am 24. 11. (verschoben) wie am 25. 11. (rechnerisch). -/
+/-- **Rekursfrist, Feiertag:** Zustellung am 24. 11. 2026, kein Antrag auf Beigebung eines Rechtsanwalts: Fristende am 9. 12. (der 8. 12. ist Feiertag, § 126 ZPO); Rekurs am 9. 12. `besteht`, am 10. 12. `ausgeschlossen`, am 23. 11. ‚nicht geregelt‘. Aufhebungsbeschluss: nach dem Wortlaut (§ 521 ZPO) 28 Tage, Rekurs am 10. 12. `besteht`; nach der Rechtsprechung 14 Tage, `ausgeschlossen` (RS0117667), Ende am 9. 12. bei Zustellung am 24. 11. (verschoben) wie am 25. 11. (rechnerisch). -/
 theorem rekursfrist65_feiertag :
     rekursfristEnde65 .wortlaut kalender2026 .anderer (kt 2026 11 24) = (kt 2026 12 9).val.toTag ∧
-    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 9) = .besteht ∧
-    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
-    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 11 24) = .besteht ∧
-    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 11 23) = .nichtGeregelt ∧
-    rekursRechtzeitig65 .wortlaut kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 24) (kt 2026 12 10) = .besteht ∧
-    rekursRechtzeitig65 .rechtsprechung kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen ∧
-    rekursRechtzeitig65 .rechtsprechung kalender2026 .endbeschluss (kt 2026 11 24) (kt 2026 12 10) = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 9) .keiner = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 10) .keiner = .ausgeschlossen ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 11 24) .keiner = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 11 23) .keiner = .nichtGeregelt ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 24) (kt 2026 12 10) .keiner = .besteht ∧
+    rekursRechtzeitig65 .rechtsprechung kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 24) (kt 2026 12 10) .keiner = .ausgeschlossen ∧
+    rekursRechtzeitig65 .rechtsprechung kalender2026 .endbeschluss (kt 2026 11 24) (kt 2026 12 10) .keiner = .besteht ∧
     rekursfristEnde65 .rechtsprechung kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 24) = (kt 2026 12 9).val.toTag ∧
     rekursfristEnde65 .rechtsprechung kalender2026 .aufhebungsbeschlussNach519Abs1Z2 (kt 2026 11 25) = (kt 2026 12 9).val.toTag := by decide
 
-/-- **§ 65 Abs 1 mit § 521 ZPO (für alle Kalender, Beschlussarten und Tage):** Nach dem Wortlaut ist der Rekurs genau dann rechtzeitig, wenn er es nach `ZPO.Rekursverfahren521.rekursRechtzeitig521` ohne Hemmung (`ZPO.Fristberechnung125.Notfristlage.ohneHemmung`) und ohne Verfahrenshilfeantrag ist. -/
-theorem rekursfrist65_wie_521 (k : Fristkalender) (art : Beschlussart521) (z e : KalenderTag) (v : Bool) :
-    rekursRechtzeitig65 .wortlaut k art z e =
-      ZPO.Rekursverfahren521.rekursRechtzeitig521 k .ohneHemmung art z.val.toTag e.val.toTag .keiner v := by
-  simp only [rekursRechtzeitig65, rekursfristEnde65, rekursfristTage65, ZPO.Rekursverfahren521.rekursRechtzeitig521,
-    ZPO.Rekursverfahren521.rechtzeitigNachFrist, ZPO.Rekursverfahren521.fristBeginnNachAntrag,
-    ZPO.Fristberechnung125.notfristEndeTag, ZPO.Fristberechnung125.Notfristlage.ohneHemmung, ZPO.Fristberechnung125.hemmung222]
+/-- **Rekursfrist mit Antrag auf Beigebung eines Rechtsanwalts (§ 464 Abs 3 ZPO über § 521 Abs 3 ZPO):** Zustellung am 24. 11. 2026, Antrag am 1. 12. (innerhalb der Frist). Unentschieden: Rekurs am 10. 12. `offen` (ohne Antrag `ausgeschlossen`), am 9. 12. `besteht`. Beigegeben, Bescheid am 15. 12., Ausfertigung an den Anwalt am 16. 12.: Rekurs am 30. 12. `besteht`, am 31. 12. `ausgeschlossen`. Abgewiesen, rechtskräftig am 14. 12.: am 28. 12. `besteht`, am 29. 12. `ausgeschlossen`. Ein Antrag erst am 10. 12. (nach dem Fristende) ändert nichts: `ausgeschlossen`. -/
+theorem rekursfrist65_verfahrenshilfe :
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 10)
+      (.gestelltUnentschieden (kt 2026 12 1).val.toTag) = .offen ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 9)
+      (.gestelltUnentschieden (kt 2026 12 1).val.toTag) = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 30)
+      (.gestelltBeigegeben (kt 2026 12 1).val.toTag (kt 2026 12 15).val.toTag (kt 2026 12 16).val.toTag) = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 31)
+      (.gestelltBeigegeben (kt 2026 12 1).val.toTag (kt 2026 12 15).val.toTag (kt 2026 12 16).val.toTag) = .ausgeschlossen ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 28)
+      (.gestelltAbgewiesen (kt 2026 12 1).val.toTag (kt 2026 12 14).val.toTag) = .besteht ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 29)
+      (.gestelltAbgewiesen (kt 2026 12 1).val.toTag (kt 2026 12 14).val.toTag) = .ausgeschlossen ∧
+    rekursRechtzeitig65 .wortlaut kalender2026 .anderer (kt 2026 11 24) (kt 2026 12 10)
+      (.gestelltUnentschieden (kt 2026 12 10).val.toTag) = .ausgeschlossen := by decide
+
+/-- **§ 65 Abs 1 mit § 521 ZPO (Umfangssatz des Verweises, für alle Kalender, Beschlussarten, Tage und Anträge):** Nach dem Wortlaut ist der Rekurs genau dann rechtzeitig, wenn er es nach `ZPO.Rekursverfahren521.rekursRechtzeitig521` ohne Hemmung (`ZPO.Fristberechnung125.Notfristlage.ohneHemmung`, § 78 Abs 2 Z 3 EO) mit demselben Antrag auf Beigebung eines Rechtsanwalts ist. -/
+theorem rekursfrist65_wie_521 (k : Fristkalender) (art : Beschlussart521) (z e : KalenderTag) (a : Antrag464) (v : Bool) :
+    rekursRechtzeitig65 .wortlaut k art z e a =
+      ZPO.Rekursverfahren521.rekursRechtzeitig521 k .ohneHemmung art z.val.toTag e.val.toTag a v := by
+  cases art <;> rfl
+
+/-- **§ 65 Abs 1 mit § 126 ZPO (für alle Sichten, Kalender, Beschlussarten und Tage):** Ohne Antrag auf Beigebung eines Rechtsanwalts ist der Rekurs vom Tag der Zustellung bis einschließlich `rekursfristEnde65` rechtzeitig (§ 126 Abs 2 ZPO, `ZPO.Bevollmaechtigte34.tagesfristEnde`), danach verspätet: Das Ende nach § 521 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeTag`) ist dasselbe. -/
+theorem rekursfristEnde65_ohne_antrag (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (z e : KalenderTag) :
+    rekursRechtzeitig65 s k art z e .keiner =
+      if e.val.toTag < z.val.toTag then .nichtGeregelt
+      else if e.val.toTag ≤ rekursfristEnde65 s k art z then .besteht else .ausgeschlossen := by
+  simp only [rekursRechtzeitig65, rekursfristEnde65, ZPO.Rekursverfahren521.rechtzeitigNachFrist,
+    ZPO.Rekursverfahren521.fristBeginnNachAntrag, ZPO.Fristberechnung125.notfristEndeTag,
+    ZPO.Fristberechnung125.Notfristlage.ohneHemmung, ZPO.Fristberechnung125.hemmung222]
   simp
   rfl
 
@@ -725,18 +736,6 @@ theorem beschwerde68_feiertag :
     beschwerde68 .rechtsprechung .entscheidung true .nein kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .ausgeschlossen ∧
     beschwerde68 .wortlaut .amtshandlungOrgan false .nein kalender2026 (kt 2026 11 24) (kt 2026 12 8) = some .nichtGeregelt := by decide
 
-/-- **§ 68 Satz 2 und § 70 Abs 1 (für alle Kalender und Tage):** Das späteste Ende der Fristen ist das Ende nach § 126 ZPO ohne Hemmung (`ZPO.Fristberechnung125.notfristEndeImVerfahren`), gleich dem der Einspruchsfrist nach § 54c. -/
-theorem beschwerdefrist68_spaet_wie_126 (k : Fristkalender) (z : KalenderTag) (a : ZPO.Fristberechnung125.Verfahrensart222) (g : Bool) :
-    (beschwerdefristEnde68 k z).spaet = (ZPO.Fristberechnung125.notfristEndeImVerfahren k .anderes a g z.val.toTag 14).spaet ∧
-    beschwerdefristEnde68 k z = widerspruchsfristEnde70 k z := by
-  refine ⟨?_, rfl⟩
-  exact (Bewilligungsverfahren54b.einspruchsfrist54c_spaet_wie_126 k z a g).2
-
-/-- **§ 70 Abs 1 wie § 54c Abs 2 (für alle Kalender und Tage):** Widerspruchsfrist und Einspruchsfrist enden gleich, und die Rechtzeitigkeit rechnet gleich (`Bewilligungsverfahren54b.rechtzeitig54c`). -/
-theorem widerspruchsfrist70_wie_54c (k : Fristkalender) (z e : KalenderTag) :
-    widerspruchsfristEnde70 k z = Bewilligungsverfahren54b.einspruchsfristEnde54c k z ∧
-    rechtzeitig70 k z e = Bewilligungsverfahren54b.rechtzeitig54c k z e := ⟨rfl, rfl⟩
-
 /-- **§ 70 Abs 1:** Zustellung am 24. 11. 2026, vorgesehen, beim entscheidenden Gericht: am 8. 12. `besteht`, am 9. 12. `offen`, am 10. 12. `ausgeschlossen`, am 23. 11. `offen`. Beim falschen Gericht `ausgeschlossen`; nicht vorgesehen ‚nicht geregelt‘. -/
 theorem widerspruch70_feiertag :
     widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 8) = .besteht ∧
@@ -751,7 +750,7 @@ theorem fristen68_70_mit_58 (a : ZPO.VersaeumungWiedereinsetzung.Wiedereinsetzun
     Saeumnis55a.erstreckung58 true false = .ausgeschlossen ∧
     Saeumnis55a.wiedereinsetzungBeide58 (.allgemein .exekutionsverfahren) a = .ausgeschlossen ∧
     rechtzeitig68 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = some .nein ∧
-    rechtzeitig70 kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .nein := by
+    widerspruch70 true true kalender2026 (kt 2026 11 24) (kt 2026 12 10) = .ausgeschlossen := by
   refine ⟨rfl, ?_, by decide, by decide⟩
   simp [Saeumnis55a.wiedereinsetzungBeide58, Saeumnis55a.wiedereinsetzung58, beide5b]
 

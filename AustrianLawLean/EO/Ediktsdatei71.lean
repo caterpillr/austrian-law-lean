@@ -2,7 +2,6 @@ import AustrianLawLean.ZPO.Revisionszulaessigkeit502
 import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.ZPO.ZustellungOeffentlichKurator
 import AustrianLawLean.ZPO.Akten218
-import AustrianLawLean.ZPO.FristenFestsetzung
 import AustrianLawLean.ZPO.Bevollmaechtigte34
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Datum
@@ -83,28 +82,29 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 71 (8 Treffer), § 71a (0 T
 * **‚nach Aufnahme in die Ediktsdatei‘ (§ 71a Abs 2b Z 3):** Ob der Antrag oder die Abweisung nach der Aufnahme liegen muss, sagt der Text nicht. Liegt die Abweisung vor der Aufnahme, ist Z 3 nicht erfüllt; liegen Antrag und Abweisung nach dem Tag der Aufnahme, ist sie erfüllt; dazwischen `offen` (`z3_71a`, `z3_71a_beispiele`).
 * **‚seit der Aufnahme … vergangen‘ (§ 71a Abs 2b Z 1, Abs 3):** Am Tag, der durch seine Zahl der Aufnahme entspricht, ist offen, ob die Frist schon vergangen ist, und ob § 126 Abs 2 ZPO über § 78 EO ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt der Text nicht: `offen` vom Tag gleicher Zahl bis zum verschobenen Ende (`vergangen71a`). So rechnet auch der gleichlautende § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`).
 * **‚falls nicht im gegenwärtigen Gesetz etwas anderes bestimmt ist‘ (§ 72):** Der Vorbehalt steht in Abs 1; ob er auch die schriftliche Zustellung nach Abs 2 und den Vermerk betrifft, sagt der Text nicht. Das Modell gibt bei anderer Bestimmung für beide Absätze ‚nicht geregelt‘ (`form72`, `vermerk72`).
-* **‚insoweit‘ (§ 73 Satz 2):** Die Einsicht Dritter ist eine Befugnis des Gerichts (‚kann … gestattet werden‘), ‚insoweit‘ ist ihre notwendige Bedingung: ohne glaubhaftes rechtliches Interesse `ausgeschlossen`. Eine Einsicht Dritter mit Zustimmung beider Parteien (§ 219 Abs 2 Satz 1 ZPO) nennt § 73 nicht; das Modul rechnet nur § 73 (`einsicht73_dritter_wie_219`).
+* **‚insoweit‘ (§ 73 Satz 2):** Die Einsicht Dritter ist eine Befugnis des Gerichts (‚kann … gestattet werden‘). ‚insoweit‘ steht ohne ‚nur‘: Mit glaubhaftem rechtlichem Interesse `besteht` die Befugnis, ohne es sagt § 73 nichts (‚nicht geregelt‘, kein Umkehrschluss). Ob dann § 219 Abs 2 ZPO über § 78 EO ergänzt (mit Zustimmung beider Parteien Einsicht, ohne sie nicht), sagt der Text nicht; § 219 Abs 2 ZPO entscheidet diese Fälle je nach der Zustimmung (`einsicht73_dritter_wie_219`).
 
 ## Befunde
 
 Das Modul `Ediktsdatei71` bildet §§ 71, 71a, 72 und 73 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **Weg wie § 115 ZPO (`bekanntmachung71_wie_115ZPO`):** Für alle Eingaben ist die Aufnahme in die Ediktsdatei Pflicht; ohne Versteigerungsedikt sagt § 71 für jeden anderen Weg so wenig wie § 115 Satz 2 ZPO (`ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg`).
+* **Weg gegen § 115 ZPO (`bekanntmachung71_gegen_115ZPO`):** Für alle Wege und Eingaben weicht § 71 von § 115 Satz 2 ZPO (`ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg`) genau dann ab, wenn ein Versteigerungsedikt auf Verfügung des Gerichts auch in Zeitungen oder sonst bekannt gemacht wird.
 * **Zeitung ohne Kostenschranke (`verfuegung71_gegen_117ZPO`):** Für jede Wertung ist die Befugnis nach § 71 Abs 2 die des § 117 Abs 2 Satz 2 ZPO ohne zu großen Kostenaufwand; bei zu großem Kostenaufwand trägt § 117 die Einschaltung nicht, § 71 schon.
-* **Kurator wie § 119 Abs 1 ZPO (`kurator71a_wie_119ZPO`):** Ist nichts anderes bestimmt, rechnet § 71a Abs 2 für alle Eingaben wie `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen`.
 * **Übrige Daten wie § 119 Abs 2 ZPO (`uebrige71a_wie_119ZPO`, `uebrige71a_feiertag`):** Für alle Kalender, Aufnahme- und Stichtage rechnet § 71a Abs 3 wie `ZPO.ZustellungOeffentlichKurator.mitteilungZuLoeschen` ohne längere Bekanntmachungsdauer. Aufnahme am 8. 11. 2026: Monatstag am Feiertag 8. 12.; am 8. und 9. 12. `offen`, ab 10. 12. zu löschen.
 * **Zwei Jahre (`z1_71a_samstag`):** Aufnahme am 12. 12. 2024: Der Tag gleicher Zahl, 12. 12. 2026, ist ein Samstag; bis Montag, 14. 12., `offen`, ab 15. 12. zu löschen, auch von Amts wegen.
 * **Abweisung des Insolvenzantrags (`z3_71a_gegen_49a`):** Für alle Tage: Eine Abweisung mangels kostendeckenden Vermögens erfüllt Z 3 nicht, ist aber ein Grund der Fortsetzung nach § 49a Abs 3 Z 2 (`EO.Zahlungsunfaehigkeit49a.gruende49a`).
 * **Löschung nach Fristende (`loeschung71a1_feiertag`):** Einspruchsfrist nach § 54c Abs 2 ab Zustellung am 24. 11. 2026: Ende am Feiertag 8. 12. oder am 9. 12. (`EO.Bewilligungsverfahren54b.einspruchsfristEnde54c`); am 8. 12. noch nicht zu löschen, am 9. 12. `offen`, ab 10. 12. zu löschen.
-* **Akteneinsicht wie § 219 ZPO (`einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`):** Für alle Sichten und Wertungen rechnet die Einsicht der Parteien in sonstige Aktenstücke wie `ZPO.Akten218.einsichtParteien`, die eines Dritten wie `ZPO.Akten218.einsichtDritte` ohne Zustimmung und ohne entgegenstehende Interessen; die Sichten weichen nur bei ausdrücklich entzogenen Aktenstücken ab.
+* **Akteneinsicht wie § 219 ZPO (`einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`):** Für alle Sichten und Wertungen rechnet die Einsicht der Parteien in sonstige Aktenstücke wie `ZPO.Akten218.einsichtParteien`. Wo § 73 Satz 2 die Einsicht eines Dritten regelt, rechnet er wie `ZPO.Akten218.einsichtDritte` ohne Zustimmung und ohne entgegenstehende Interessen; wo er nichts sagt (kein glaubhaftes Interesse), schließt § 219 Abs 2 ZPO die Einsicht ohne Zustimmung aus und gibt sie mit Zustimmung beider Parteien. Die Sichten weichen nur bei ausdrücklich entzogenen Aktenstücken ab.
 
 **Annahmen:**
 
-* Kodierung: Pflicht oder Rechtsfolge = `besteht`; Befugnis, deren Voraussetzung erfüllt ist = `besteht`; ‚insoweit‘ = notwendige Bedingung (`ausgeschlossen`, wo sie fehlt); ‚dürfen … nicht‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
+* Kodierung: Pflicht oder Rechtsfolge = `besteht`; Befugnis, deren Voraussetzung erfüllt ist = `besteht`; ‚insoweit‘ ohne ‚nur‘ = keine notwendige Bedingung (‚nicht geregelt‘, wo sie fehlt); ‚dürfen … nicht‘ = `ausgeschlossen`; der Text schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`. Aufnahme, Antrag, Abweisung, rechtskräftige Enthebung und Einstellung, Anwesenheit, Zustellung und Verfügung des Gerichts sind Tatsachen (Eingaben); die offenkundige Wirkung auf Kaufinteressenten, die Bescheinigung, das rechtliche Interesse und das dringende Benötigen sind Wertungen.
 * Der Tag der Aufnahme zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO); die Monate und Jahre rechnen nach `Grundlagen.Datum.plusMonate` und `Grundlagen.Datum.plusJahre` (fehlt der Tag gleicher Zahl, der letzte Tag des Monats).
 
 ## Mutationstest
+
+Nachlauf nach dem Review (geänderte Definitionen `einsicht73`, `einsichtBeide73`, `kurator71a` und `bekanntmachung71` mit dem neuen `bekanntmachung71_gegen_115ZPO`; `tools/mutiere.py` mit `-j 1`): 11 Mutanten, 10 gültig, 8 getötet, 2 überlebt, 1 ungültig. Beide Überlebenden sind gleichwertig: vertauschte Argumente von `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen` in `kurator71a` (das ‚oder‘ ist kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch). `einsicht73` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm5/`): Dritter wieder als notwendige Bedingung, Dritter immer befugt, Partei nur mit Interesse, Ausnahmen ‚nicht geregelt‘ statt `offen`, entzogenes Aktenstück nach der Rechtsprechung `offen`: 5 Mutanten, alle getötet (`einsicht73_beispiele`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`).
 
 Zweiter Lauf (voll, nach dem neuen Glied in `z1_71a_samstag`; `tools/mutiere.py` mit `-j 1`): 59 Mutanten, 51 gültig, 49 getötet, 2 überlebt, 8 ungültig.
 
@@ -112,7 +112,7 @@ Erster Lauf (`-j 1`): 59 Mutanten, 51 gültig, 48 getötet, 3 überlebt, 8 ungü
 
 Gleichwertig und deshalb überlebend (2): vertauschte Glieder des Kleene-‚oder‘ in `zahlungsunfaehigkeit71a` (kommutativ) und vertauschte Sichten in `einsichtBeide73` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
 
-Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen` oder `ausgeschlossen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`). `rahmen71a_spaet` spricht nur über `Bewilligung7.rahmen7` und `ZPO.Bevollmaechtigte34.tagesfristEnde`; Mutanten dieses Moduls können ihn nicht brechen.
+Handmutanten (Kopien unter `~/scratch/eo/tmp-Ediktsdatei71/hm/`) für die Definitionen ohne gültigen Werkzeug-Mutanten (`loeschung71a1`, `entziehung73`, `auskunft73`), die Definition ohne Killer (`einsichtBeide73`) und die Sätze ohne brechenden Werkzeug-Mutanten: 13 Mutanten, 12 getötet (`loeschung71a1_beispiele`, `loeschung71a1_feiertag`, `entziehung73_beispiele`, `auskunft73_sichten`, `einsicht73_wie_219`, `einsicht73_dritter_wie_219`, `einsicht73_sichten`), 1 überlebt, gleichwertig: `einsichtBeide73` nur mit der Wortlaut-Sicht. Beim ausdrücklich entzogenen Aktenstück gibt der Wortlaut `offen`, die Rechtsprechung `ausgeschlossen`; `beide5b` ergibt dann stets den Wortlaut, sonst sind beide Sichten gleich (`einsicht73_sichten`). `rahmen71a_spaet` spricht nur über `Bewilligung7.rahmen7` und `ZPO.Bevollmaechtigte34.tagesfristEnde`; Mutanten dieses Moduls können ihn nicht brechen.
 
 ## Nicht modelliert
 
@@ -123,7 +123,7 @@ Nicht abgebildet sind die Rechtsfolgen von Fehlern bei der Kundmachung (RS000215
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 71, 71a, 72, 73 EO, OGH RS0126769, LG Leoben RLE0000032 | `bekanntmachung71_wie_115ZPO`, `uebrige71a_wie_119ZPO`, `z1_71a_samstag`, `z3_71a_gegen_49a`, `einsicht73_sichten`
+-- Modultabelle: §§ 71, 71a, 72, 73 EO, OGH RS0126769, LG Leoben RLE0000032 | `bekanntmachung71_gegen_115ZPO`, `uebrige71a_wie_119ZPO`, `z1_71a_samstag`, `z3_71a_gegen_49a`, `einsicht73_sichten`
 
 namespace AustrianLawLean.EO.Ediktsdatei71
 
@@ -133,7 +133,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn ausschlussWenn)
-open AustrianLawLean.ZPO.FristenFestsetzung (befugnis)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Akten218 (Aktenstueck)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
@@ -171,10 +170,10 @@ def verfuegung71 (versteigerungsedikt : Bool) (offenkundigMehrKaufinteressenten 
 def loeschung71a1 (ende : Ende) (heute : KalenderTag) : Ausgang :=
   folgeWenn (Wertung.nicht (ende.rechtzeitig heute.val.toTag))
 
-/-- **§ 71a Abs 2:** Ist die Bestellung eines Kurators zu löschen? ‚Soweit nichts anderes bestimmt ist‘ (`andersBestimmt`, Tatsache: dann ‚nicht geregelt‘), sobald der Kurator rechtskräftig seines Amtes enthoben wurde oder die Kuratel sonst erloschen ist: `besteht`.
+/-- **§ 71a Abs 2:** Ist die Bestellung eines Kurators zu löschen? ‚Soweit nichts anderes bestimmt ist‘ (`andersBestimmt`, Tatsache: dann ‚nicht geregelt‘), sobald der Kurator rechtskräftig seines Amtes enthoben wurde oder die Kuratel sonst erloschen ist: `besteht`. Der Rest hat den Wortlaut des § 119 Abs 1 ZPO und rechnet mit dessen Funktion `ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen`.
     * @key p71a/abs2 -/
 def kurator71a (andersBestimmt rechtskraeftigEnthoben kuratelErloschen : Bool) : Ausgang :=
-  if !andersBestimmt && (rechtskraeftigEnthoben || kuratelErloschen) then .besteht else .nichtGeregelt
+  if andersBestimmt then .nichtGeregelt else ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen rechtskraeftigEnthoben kuratelErloschen
 
 /-- **§ 71a Abs 2a:** Sind die Daten einer Zwangsverwaltung zu löschen? Sobald dieses Verfahren (`hauptRechtskraeftigEingestellt`) und alle beigetretenen Verfahren (`beigetreteneRechtskraeftigEingestellt`, je Verfahren) rechtskräftig eingestellt wurden: `besteht`; sonst sagt Abs 2a nichts.
     * @key p71a/abs2a -/
@@ -262,17 +261,16 @@ inductive Person73 where
   | dritter
   deriving DecidableEq, Repr
 
-/-- **§ 73 Satz 1 und 2 (je Sicht):** Kann die Person `p` Einsicht in das Aktenstück `a` nehmen und (auf ihre Kosten) Abschriften verlangen? Parteien und sonstige Beteiligte: `besteht`. Dritten ‚kann‘ sie gestattet werden, ‚insoweit sie ein rechtliches Interesse glaubhaft machen‘ (`rechtlichesInteresseGlaubhaft`): Befugnis, notwendige Bedingung (`ZPO.FristenFestsetzung.befugnis`). Für die Aktenstücke, die § 219 Abs 1 ZPO ausnimmt, sagt der **Wortlaut** des § 73 nichts; ob § 219 Abs 1 über § 78 gilt, ist `offen` (fehlt die Voraussetzung schon sonst, bleibt es `ausgeschlossen`). Nach der **Rechtsprechung** ist ein kraft ausdrücklicher Anordnung entzogenes Aktenstück ausgeschlossen (OGH RS0126769).
+/-- **§ 73 Satz 1 und 2 (je Sicht):** Kann die Person `p` Einsicht in das Aktenstück `a` nehmen und (auf ihre Kosten) Abschriften verlangen? Parteien und sonstige Beteiligte: `besteht`. Dritten ‚kann‘ sie gestattet werden, ‚insoweit sie ein rechtliches Interesse glaubhaft machen‘ (`rechtlichesInteresseGlaubhaft`): Befugnis (`besteht`); ‚insoweit‘ steht ohne ‚nur‘, ohne glaubhaftes Interesse sagt Satz 2 nichts (‚nicht geregelt‘, `folgeWenn`). Für die Aktenstücke, die § 219 Abs 1 ZPO ausnimmt, sagt der **Wortlaut** des § 73 nichts; ob § 219 Abs 1 über § 78 gilt, ist `offen`. Nach der **Rechtsprechung** ist ein kraft ausdrücklicher Anordnung entzogenes Aktenstück ausgeschlossen (OGH RS0126769).
     * @key p73/t1/satz1
     * @key p73/t1/satz2 -/
 def einsicht73 (s : Sicht5b) (p : Person73) (a : Aktenstueck) (rechtlichesInteresseGlaubhaft : Wertung) : Ausgang :=
-  let grund : Ausgang := match p with
-    | .dritter => befugnis rechtlichesInteresseGlaubhaft
-    | _ => .besteht
   match a, s with
-  | .sonstiges, _ => grund
+  | .sonstiges, _ => match p with
+    | .dritter => folgeWenn rechtlichesInteresseGlaubhaft
+    | _ => .besteht
   | .ausdruecklichEntzogen, .rechtsprechung => .ausgeschlossen
-  | _, _ => if grund = .ausgeschlossen then .ausgeschlossen else .offen
+  | _, _ => .offen
 
 /-- **§ 73 Satz 1 und 2 (beide Sichten):** gleich, dann dieser Ausgang; sonst `offen` (`Zustaendigkeit5b.beide5b`).
     * @key p73/t1/satz1
@@ -311,11 +309,12 @@ theorem bekanntmachung71_beispiele :
     bekanntmachung71 .zeitung false true = .nichtGeregelt ∧ bekanntmachung71 .sonst false false = .nichtGeregelt := by
   decide
 
-/-- Die Aufnahme in die Ediktsdatei ist für alle Eingaben der Weg des § 115 Satz 2 ZPO; ohne Versteigerungsedikt sagt § 71 für jeden anderen Weg so wenig wie § 115 ZPO. -/
-theorem bekanntmachung71_wie_115ZPO (v f : Bool) (w : Weg71) (hw : w ≠ .ediktsdatei) :
-    bekanntmachung71 .ediktsdatei v f = ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg .ediktsdatei ∧
-    bekanntmachung71 w false f = ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg .andere := by
-  cases w <;> simp_all [bekanntmachung71, ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg]
+/-- Für alle Wege und Eingaben: § 71 weicht von § 115 Satz 2 ZPO (Ediktsdatei Pflicht, zu anderen Wegen nichts) genau dann ab, wenn ein Versteigerungsedikt auf Verfügung des Gerichts auf einem anderen Weg als der Ediktsdatei bekannt gemacht wird. -/
+theorem bekanntmachung71_gegen_115ZPO (w : Weg71) (v f : Bool) :
+    bekanntmachung71 w v f ≠
+        ZPO.ZustellungOeffentlichKurator.bekanntmachungsweg (if w = .ediktsdatei then .ediktsdatei else .andere) ↔
+      (w ≠ .ediktsdatei ∧ v = true ∧ f = true) := by
+  cases w <;> cases v <;> cases f <;> decide
 
 theorem verfuegung71_beispiele :
     verfuegung71 true .ja = .besteht ∧ verfuegung71 true .nein = .nichtGeregelt ∧ verfuegung71 true .offen = .offen ∧
@@ -347,11 +346,6 @@ theorem kurator71a_beispiele :
     kurator71a false true false = .besteht ∧ kurator71a false false true = .besteht ∧
     kurator71a false false false = .nichtGeregelt ∧ kurator71a true true true = .nichtGeregelt := by
   decide
-
-/-- Ist nichts anderes bestimmt, rechnet § 71a Abs 2 für alle Eingaben wie § 119 Abs 1 ZPO (gleicher Wortlaut). -/
-theorem kurator71a_wie_119ZPO (e k : Bool) :
-    kurator71a false e k = ZPO.ZustellungOeffentlichKurator.ediktZuLoeschen e k := by
-  cases e <;> cases k <;> decide
 
 theorem zwangsverwaltung71a_beispiele :
     zwangsverwaltung71a true [] = .besteht ∧ zwangsverwaltung71a true [true, true] = .besteht ∧
@@ -453,11 +447,11 @@ theorem vermerk72_beispiele :
 
 theorem einsicht73_beispiele :
     einsicht73 .wortlaut .partei .sonstiges .nein = .besteht ∧ einsicht73 .wortlaut .beteiligter .sonstiges .nein = .besteht ∧
-    einsicht73 .wortlaut .dritter .sonstiges .ja = .besteht ∧ einsicht73 .wortlaut .dritter .sonstiges .nein = .ausgeschlossen ∧
+    einsicht73 .wortlaut .dritter .sonstiges .ja = .besteht ∧ einsicht73 .wortlaut .dritter .sonstiges .nein = .nichtGeregelt ∧
     einsicht73 .wortlaut .dritter .sonstiges .offen = .offen ∧
     einsicht73 .wortlaut .partei .entwurfUrteilOderBeschluss .nein = .offen ∧
     einsicht73 .rechtsprechung .partei .entwurfUrteilOderBeschluss .nein = .offen ∧
-    einsicht73 .wortlaut .dritter .disziplinarverfuegung .nein = .ausgeschlossen ∧
+    einsicht73 .wortlaut .dritter .disziplinarverfuegung .nein = .offen ∧
     einsicht73 .wortlaut .partei .ausdruecklichEntzogen .ja = .offen ∧
     einsicht73 .rechtsprechung .partei .ausdruecklichEntzogen .ja = .ausgeschlossen ∧
     einsichtBeide73 .partei .ausdruecklichEntzogen .ja = .offen ∧ einsichtBeide73 .dritter .sonstiges .ja = .besteht := by
@@ -469,10 +463,12 @@ theorem einsicht73_wie_219 (s : Sicht5b) (r : Wertung) :
     einsicht73 .rechtsprechung .partei .ausdruecklichEntzogen r = ZPO.Akten218.einsichtParteien .ausdruecklichEntzogen false := by
   cases s <;> cases r <;> decide
 
-/-- Für alle Sichten und Wertungen: Ein Dritter sieht sonstige Aktenstücke ein wie nach § 219 Abs 2 ZPO ohne Zustimmung der Parteien und ohne entgegenstehende Interessen. Mit Zustimmung beider Parteien ließe § 219 ZPO die Einsicht ohne rechtliches Interesse zu, § 73 nicht. -/
+/-- Für alle Sichten und Wertungen: Wo § 73 Satz 2 die Einsicht eines Dritten in sonstige Aktenstücke regelt, rechnet er wie § 219 Abs 2 ZPO ohne Zustimmung der Parteien und ohne entgegenstehende Interessen. Wo er nichts sagt (kein glaubhaftes Interesse), entscheidet § 219 Abs 2 ZPO nach der Zustimmung: ohne sie ausgeschlossen, mit Zustimmung beider Parteien besteht die Einsicht. Ob § 219 Abs 2 über § 78 EO diese Fälle ergänzt, sagt der Text nicht. -/
 theorem einsicht73_dritter_wie_219 (s : Sicht5b) (r : Wertung) :
-    einsicht73 s .dritter .sonstiges r = ZPO.Akten218.einsichtDritte false .nein r ∧
-    einsicht73 s .dritter .sonstiges .nein = .ausgeschlossen ∧ ZPO.Akten218.einsichtDritte true .nein .nein = .besteht := by
+    (einsicht73 s .dritter .sonstiges r ≠ .nichtGeregelt →
+      einsicht73 s .dritter .sonstiges r = ZPO.Akten218.einsichtDritte false .nein r) ∧
+    (einsicht73 s .dritter .sonstiges r = .nichtGeregelt →
+      ZPO.Akten218.einsichtDritte false .nein r = .ausgeschlossen ∧ ZPO.Akten218.einsichtDritte true .nein r = .besteht) := by
   cases s <;> cases r <;> decide
 
 /-- Für alle Personen, Aktenstücke und Wertungen: Die Sichten weichen nur beim ausdrücklich entzogenen Aktenstück ab. -/
