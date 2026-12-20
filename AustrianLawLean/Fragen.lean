@@ -1348,7 +1348,7 @@ theorem praxis_Zahlungsfolgen :
 /-- **Frage:** Ist eine Bundesabgabe von 499,94 Euro im Modell zuschlagsfähig?
     **Antwort:** Nein, der Höchstbetrag bleibt nach Rundung unter 50 Euro. -/
 theorem praxis_Zahlungsfolgen_grenze :
-    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag true (some false) 49994 = .ausgeschlossen := by decide +kernel
+    AustrianLawLean.BAO.Zahlungsfolgen.zuschlag .bund true (some false) 49994 = .ausgeschlossen := by decide +kernel
 /-- **Frage:** Reicht bei 55.000 Euro maßgeblichem Vorjahresumsatz eine um einen Cent zu niedrige Vorauszahlung für den Entfall?
     **Antwort:** Nein. Der geschuldete Betrag muss im geprüften Fall bis zur Fälligkeit vollständig entrichtet sein. -/
 theorem praxis_Meldepflicht :
