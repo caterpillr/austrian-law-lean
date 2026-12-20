@@ -1,0 +1,67 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000174",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40017086",
+      "hash": "sha256:0fc13577b5b720ef091c66d4ff62848d22bab66d8701064efdfcbd194d2a7c0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Bewilligung.lean"
+      ],
+      "notiz": "Kurz-Abkürzung vorläufig, im RIS-Feld Abkuerzung prüfen"
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40017088",
+      "hash": "sha256:1e71c7af147fca9b8650fe1fe7a146ecb57a67880b0389305f5681aefbfee055",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LWI40017097",
+      "hash": "sha256:7be1a585eb729f062f63e5b30f0c8a089879012c80da735aa5bcdf1885f26e03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr TanzG 1996",
+      "gesetzesnummer": "20000174",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LWI40017104",
+      "hash": "sha256:d2b758dd62fd2fc3b5941f61785fba4d0315500870cbaceba1ea685c788ea1b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/WrTanzG/Bewilligung.lean"
+      ]
+    }
+  ]
+}
