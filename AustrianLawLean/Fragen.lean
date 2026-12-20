@@ -19,6 +19,7 @@ import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.UStG.Rechnungsbetraege
 import AustrianLawLean.EStG.BetrieblicheMeldung
 import AustrianLawLean.UStG.Belegformen
+import AustrianLawLean.UStG.Vorsteuerwechsel
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1381,5 +1382,14 @@ theorem praxis_Belegformen :
     **Antwort:** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. -/
 theorem praxis_Belegformen_grenze :
     AustrianLawLean.UStG.Belegformen.abzugstage ⟨2025,12,10⟩ ⟨2025,12,12⟩ ⟨2026,1,7⟩ (.uidEmpfaenger 1000001 true) true true = .vergleich ⟨2025,12,12⟩ ⟨2026,1,7⟩ := by decide +kernel
+/-- **Frage:** Bleibt der Jahresbetrag von genau 60 Euro ohne Berichtigung?
+    **Antwort:** Ja. Die Bagatellgrenze ist im laufenden Nutzungsfall nicht überschritten. -/
+theorem praxis_Vorsteuerwechsel :
+    AustrianLawLean.UStG.Vorsteuerwechsel.korrekturbetrag 2025 2026 30000 10000 0 false = some 0 := by decide +kernel
+
+/-- **Frage:** Ist eine ursprünglich falsche Beurteilung allein ein nachträglicher Wechsel?
+    **Antwort:** Nein, der Wechselbetrag entfällt auf diesem Prüfweg. -/
+theorem praxis_Vorsteuerwechsel_grenze :
+    AustrianLawLean.UStG.Vorsteuerwechsel.folge .nurRechtsirrtum 0 10000 = none := by decide +kernel
 
 end AustrianLawLean.Fragen
