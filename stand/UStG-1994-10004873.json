@@ -53,6 +53,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean",
         "AustrianLawLean/Einfuhr/Einfuhrumsatzsteuer.lean",
         "AustrianLawLean/Faelle/Drittlandbestellung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",

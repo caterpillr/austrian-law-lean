@@ -799,6 +799,7 @@ import AustrianLawLean.EStG.Belastung
 import AustrianLawLean.EStG.Dienstverhaeltnis
 import AustrianLawLean.EStG.EinkuenfteUndVermietung
 import AustrianLawLean.EStG.Einkunftsarten
+import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.EStG.Forschungspraemie
 import AustrianLawLean.EStG.Freibetragsbescheid
 import AustrianLawLean.EStG.GeerbteWohnung

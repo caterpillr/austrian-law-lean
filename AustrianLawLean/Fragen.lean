@@ -13,6 +13,7 @@ import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.BinnenmarktUndEinfuhr
 import AustrianLawLean.UStG.Anzahlungsabgleich
 import AustrianLawLean.UStG.Warenuebergang
+import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1321,5 +1322,14 @@ theorem praxis_Warenuebergang :
     **Antwort:** Nein, beide Gruppen bleiben jeweils unter der Schwelle. -/
 theorem praxis_Warenuebergang_grenze :
     AustrianLawLean.UStG.Warenuebergang.gruppen 300000 0 300000 0 = (some .leistender, some .leistender) := by decide +kernel
+/-- **Frage:** Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest?
+    **Antwort:** Nein. Die Bauart muss mehr als sechs Personen zulassen. -/
+theorem praxis_Fahrzeugabgrenzung :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus true 6 = none := by decide +kernel
+
+/-- **Frage:** Genügen sieben Plätze ohne die erforderliche Bauform?
+    **Antwort:** Nein, dieser Prüfweg liefert keine positive Einordnung. -/
+theorem praxis_Fahrzeugabgrenzung_grenze :
+    AustrianLawLean.EStG.Fahrzeugabgrenzung.bus false 7 = none := by decide +kernel
 
 end AustrianLawLean.Fragen

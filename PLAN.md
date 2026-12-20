@@ -432,3 +432,6 @@ Semantisches Review nach `.agents/skills/semantische-pruefung/SKILL.md` mit Abla
 ## Steuerrecht – weitere Modellgrenzen
 
 - [ ] Steuerschuld bei inländischen Lieferungen und bestimmten Leistungen (`AustrianLawLean/UStG/Warenuebergang.lean`). KN-Zuordnung, Steuerpflicht und Sonderfälle sind vorzuprüfen. Gemischte Bündel verschiedener Warengruppen bleiben offen. BMF-FAQ zur UStBBKV für getrennt zuordenbare Entgelte. Stand 20.12.2026 gilt Art 199a MwStSystRL bis Ende 2026. RL (EU) 2026/2653 verlängert die Ermächtigung ab 21.12.2026 bis Ende 2030. Die nationale Schwelle folgt daraus nicht.
+## Steuerrecht – weitere Modellgrenzen
+
+- [ ] Kleinbus, Kleinlastwagen und Leasing-Aktivposten (`AustrianLawLean/EStG/Fahrzeugabgrenzung.lean`). Die technische Begutachtung ist Eingabe. Die Kostenquote ist eine andere Frage als die zeitliche Verteilung. Kein vorzeitiges Ausscheiden. Der Sitzplatzzahl allein kommt keine abschließende Wirkung für die Fahrzeugform zu. Die angemessene Kostenbasis einschließlich der Behandlung der Vorsteuer ist vorzugeben. § 1 und § 4 der Kfz-VO sind Vorbedingungen. Beim Leasing ist die Behandlung des Restbestands am Vertragsende gesondert zu prüfen.

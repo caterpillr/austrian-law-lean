@@ -127,6 +127,8 @@ Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, 
 - **Ist der gleichzeitige Zahlungstag ohne Uhrzeit eindeutig eine Anzahlung?** Nein, die Abfolge ist offen. (`praxis_Anzahlungsabgleich_grenze`)
 - **Greift bei erfassten Laptops die Grenze schon bei genau 5.000 Euro Entgelt?** Ja. Der unternehmerische Empfänger schuldet im geprüften Fall die Steuer. (`praxis_Warenuebergang`)
 - **Werden 3.000 Euro Mobiltelefone und 3.000 Euro Laptops gemeinsam geprüft?** Nein, beide Gruppen bleiben jeweils unter der Schwelle. (`praxis_Warenuebergang_grenze`)
+- **Reichen sechs zulässige Plätze samt Lenker für den Kleinbustest?** Nein. Die Bauart muss mehr als sechs Personen zulassen. (`praxis_Fahrzeugabgrenzung`)
+- **Genügen sieben Plätze ohne die erforderliche Bauform?** Nein, dieser Prüfweg liefert keine positive Einordnung. (`praxis_Fahrzeugabgrenzung_grenze`)
 - **Die Rundung schlägt den Tarif.** Ohne Rundung bedeutet mehr Einkommen nie weniger netto (`mehr_brutto_mehr_netto`), das ist bewiesen.
   Weil die festgesetzte Einkommensteuer auf volle Euro gerundet wird (§ 39 Abs 3 EStG), kann im Modell ein Cent
   mehr Einkommen 99 Cent weniger netto bedeuten (`ein_cent_mehr`). Mehr als einen Euro kostet die Rundung nie (`rundung_kostet_weniger_als_einen_euro`), auch das ist bewiesen.

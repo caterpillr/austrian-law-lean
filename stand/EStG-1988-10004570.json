@@ -232,10 +232,11 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EStG/AnlagenUndFahrzeuge.lean",
+        "AustrianLawLean/EStG/Fahrzeugabgrenzung.lean",
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Abs 1 und 1a"
+      "notiz": "Abs 1 und 1a Abs 6 Z 2 zum Leasing-Aktivposten in Fahrzeugabgrenzung."
     },
     {
       "kurz": "EStG 1988",
