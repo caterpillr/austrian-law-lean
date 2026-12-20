@@ -1194,15 +1194,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
 
-/-- **Frage:** Welche Beträge gelten im Juni 2026 je kWh qualifizierten Bahnstroms?
-    **Antwort:** 180 Millicent Satz und 640 Millicent Vergütungsbetrag. -/
+/-- **Frage:** Wie viel Vergütung steht für 10 000 kWh nicht selbst erzeugten, zum Normalsatz versteuerten Bahnstroms im Juni 2026 zu?
+    **Antwort:** 64 Euro (6 400 Cent), bei 0,0064 Euro je kWh. -/
 theorem steuerfrage_bahn1 :
-    AustrianLawLean.Stromabrechnung.bahn 2026 6 = some (180,640) := by decide +kernel
+    AustrianLawLean.Stromabrechnung.bahnVerguetungCent ⟨2026, 6⟩ 10000 = some 6400 := by decide +kernel
 
-/-- **Frage:** Welche Vergütung ergibt sich im Juni 2023?
-    **Antwort:** Bei 100 Millicent Satz ist die Vergütung null. -/
+/-- **Frage:** Gibt es für Bahnstrom aus dem Juni 2023 eine Antragsfrist auf Vergütung?
+    **Antwort:** Nein: Für Vorgänge von Mai 2022 bis Ende 2024 besteht kein Vergütungsanspruch (§ 7 Abs 12 ElAbgG). -/
 theorem steuerfrage_bahn2 :
-    AustrianLawLean.Stromabrechnung.bahn 2023 6 = some (100,0) := by decide +kernel
+    AustrianLawLean.Stromabrechnung.bahnAntragsende 2023 6 true = .keinVerguetungsanspruch := by decide +kernel
 /-- **Frage:** Wie hoch ist die gerundete Kommunalsteuer bei 1.095,17 Euro Monatsbasis 2026?
     **Antwort:** Ein Cent bei einem Betrieb in einer Gemeinde. -/
 theorem steuerfrage_steuerSelbstberechnung20261 :
