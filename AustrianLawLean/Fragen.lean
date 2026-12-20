@@ -1379,7 +1379,7 @@ theorem praxis_BetrieblicheMeldung_grenze :
 /-- **Frage:** Schließt ein anderer elektronischer Prüfpfad die Echtheit automatisch aus?
     **Antwort:** Offen. Die ausdrücklich genannten Wege sind hinreichend. -/
 theorem praxis_Belegformen :
-    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true true = none := by decide +kernel
+    AustrianLawLean.UStG.Belegformen.elektronisch .anderer true true true true .offen = .echtheitOffen := by decide +kernel
 
 /-- **Frage:** Welche Daten stehen bei einer allein fehlenden Empfänger-UID bei 10.000,01 Euro brutto im inländischen Unternehmergeschäft gegenüber?
     **Antwort:** Bei Ergänzung am 7. Jänner im laufenden Verfahren stehen der 12. Dezember und der 7. Jänner gegenüber. -/
