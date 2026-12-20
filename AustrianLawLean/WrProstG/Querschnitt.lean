@@ -89,6 +89,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 2, 4, 5, 7, 9, 14, 17 WPG 2011 (Wien), § 21 Abs 2 ABGB (Lesart), VwGH Ra 2024/03/0002 | `ausuebungVerboten_grenze`, `frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`, `aenderung_grenze`, `wiederholung_nie_niedriger`, `betrieb_nicht_verdoppelt`
+
 namespace AustrianLawLean.WrProstG
 
 open AustrianLawLean.Grundlagen

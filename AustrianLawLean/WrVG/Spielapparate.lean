@@ -72,6 +72,8 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 15 Wr. VG, VwGH Ra 2021/02/0172 | `einsatzZulaessig`, `anzahlZulaessig`, `hoechstens_zweihundert`
+
 namespace AustrianLawLean.WrVG.Spielapparate
 
 open Grundlagen Datum WrVG.Verfahren

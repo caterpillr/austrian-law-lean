@@ -63,6 +63,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 3, 4, 6 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `strafe_verdoppelt`
+
 namespace AustrianLawLean.NOeProstG
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

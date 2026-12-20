@@ -73,6 +73,8 @@ Modul nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 14 bis 17, 21, 23 Abs 8 Wr. VG | `entscheidungsEnde`, `vereinfacht_nie_spaeter`, `rechtzeitigVorher`
+
 namespace AustrianLawLean.WrVG.Verfahren
 
 open Grundlagen Datum

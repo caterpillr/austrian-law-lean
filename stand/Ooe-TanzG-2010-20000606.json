@@ -1,0 +1,65 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000606",
+  "indizes": [
+    "84 Gewerbe"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LOO40017968",
+      "hash": "sha256:31d827fa6bc29b054562ea603c0d3a184d457b98b27f0d9a4d658a695d790d18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LOO40025129",
+      "hash": "sha256:2129a14f724a3500a7e32544dd1bfd97fefb2f5218005fb0277df888da20bd95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LOO40013397",
+      "hash": "sha256:165d68d406bc8b8805872f1176a5c9f6951697dae145f7e921a5a0167ae785fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Oö. TanzG 2010",
+      "gesetzesnummer": "20000606",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40010425",
+      "hash": "sha256:f0202640e29f19ae695ef91abd540223f218f98d018fea00677adc0fda853cdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/OoeTanzG/Bewilligung.lean"
+      ]
+    }
+  ]
+}
