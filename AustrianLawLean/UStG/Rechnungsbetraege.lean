@@ -24,6 +24,10 @@ Weitere Bezugspunkte, jeweils nur im beschriebenen Umfang:
 ## Rechtsprechung
 EuGH C-484/06 Koninklijke Ahold und C-302/07 Wetherspoon entscheiden keine konkrete österreichische Rundungsmethode. Die Varianten erlauben einen Vergleich ohne Wahl eines verbindlichen Verfahrens.
 
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 55 Mutanten, 50 gültig, 50 getötet, 0 überlebt, 5 ungültig. Keine Zeile offen.
+
 ## Nicht modelliert
 Prüfung der Darstellung und Umrechnung. Steuerbarkeit, Satzwahl und andere Rechnungsmerkmale werden vorausgesetzt.
 Die ausgewiesenen Stellen sind Bezugspunkte der jeweiligen Teilprüfung.
@@ -326,7 +330,12 @@ example : passend muster (.gesamt true true true 3000) .jePosten .abschneiden = 
     passend muster (.gesamt true true false 3000) .jePosten .abschneiden = .trennungFehlt ∧
     passend muster (.getrennt (fun _ => (10000,1500))) .jePosten .abschneiden = .weichtAb ∧
     passend muster (.getrennt (fun s => gruppe muster s .jePosten .abschneiden)) .jePosten .abschneiden = .passt ∧
-    passend [] (.gesamt true true true 0) .jePosten .abschneiden = .keinePosten := by decide
+    passend [] (.gesamt true true true 0) .jePosten .abschneiden = .keinePosten ∧
+    -- Jeder Satz wird einzeln geprüft: Ein falscher Betrag allein beim ersten oder beim letzten Satz genügt.
+    passend [(.normal,10000)] (.getrennt (fun s => if s = .normal then (10000,1999) else (0,0))) .jePosten .abschneiden = .weichtAb ∧
+    passend [(.normal,10000)] (.getrennt (fun s => if s = .normal then (10000,2000) else (0,0))) .jePosten .abschneiden = .passt ∧
+    passend [(.jungholzMittelberg,10000)] (.getrennt (fun s => if s = .jungholzMittelberg then (10000,1999) else (0,0))) .jePosten .abschneiden = .weichtAb ∧
+    passend [(.jungholzMittelberg,10000)] (.getrennt (fun s => if s = .jungholzMittelberg then (10000,1900) else (0,0))) .jePosten .abschneiden = .passt := by decide
 
 /-- Der Bezugstag: Zahlung vor der Leistung zählt, Zahlung danach bei Sollbesteuerung nicht, bei Istbesteuerung ohne
     Zahlung ist der Bezug offen, bei Reverse Charge zählt für noch nicht vereinnahmte Entgelte der Leistungsmonat. -/
@@ -336,7 +345,8 @@ example : bezug ⟨2026,1,15⟩ (some ⟨2026,1,10⟩) false false = .tag ⟨202
     bezug ⟨2026,1,15⟩ (some ⟨2026,2,10⟩) true true = .tag ⟨2026,1,15⟩ ∧
     bezug ⟨2026,1,15⟩ none true false = .nochNichtVereinnahmt ∧
     bezug ⟨2026,1,15⟩ none false false = .tag ⟨2026,1,15⟩ ∧
-    bezug ⟨2026,2,30⟩ none false false = .ungueltig := by decide
+    bezug ⟨2026,2,30⟩ none false false = .ungueltig ∧
+    bezug ⟨2026,1,15⟩ (some ⟨2026,2,30⟩) false false = .ungueltig := by decide
 
 /-- Umrechnung: 101 Fremdwährungs-Cent bei zwei Währungseinheiten je Euro sind 50,5 Euro-Cent (Abrundung 50,
     kaufmännisch 51); 16 000 Yen bei 160 Yen je Euro sind 100 Euro. Ein Durchschnittskurs gilt nur im Zeitraum, ein
@@ -350,7 +360,8 @@ example : umrechnen .letzterEZB (.tag ⟨2026,1,15⟩) 101 100 2 1 = .bruch 1010
     umrechnen (.tag false) (.tag ⟨2026,1,15⟩) 100 100 1 1 = .tageskursNichtBelegt ∧
     umrechnen (.tag true) (.tag ⟨2026,1,15⟩) 101 100 92 100 = .bruch 1010000 9200 ∧
     umrechnen .letzterEZB (.tag ⟨2026,1,15⟩) 42 100 1 0 = .unmoeglich ∧
-    umrechnen .letzterEZB (.tag ⟨2026,1,15⟩) 42 0 1 1 = .unmoeglich := by decide
+    umrechnen .letzterEZB (.tag ⟨2026,1,15⟩) 42 0 1 1 = .unmoeglich ∧
+    umrechnen (.bmfDurchschnitt ⟨2026,1,1⟩ ⟨2026,1,31⟩) .ungueltig 100 100 1 1 = .unmoeglich := by decide
 
 /-- Satz 4: Der angegebene Betrag zählt (auch wenn er von der Rundung abweicht); fehlt er, zählt die Methode; ohne
     nachvollziehbare Methode bleibt es offen; der Abgleich zeigt die Abweichung vom Modell, ohne den Betrag abzulehnen. -/
