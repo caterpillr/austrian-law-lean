@@ -1,0 +1,65 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000520",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40055595",
+      "hash": "sha256:3d523f045328e5761f2fc7523ff18cdfd1d79231f38c90dbb960e3d0aeaf7488",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LNO40055596",
+      "hash": "sha256:3cd06b30681ce836b8e930fd1231226b14d26abed7af039ab7a6af6130ce9040",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40055598",
+      "hash": "sha256:3304ddb23b7783dfdd2e38d04661b6d946dd0ecd1d3e1e50d1393abe3dcc8595",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ ProstG",
+      "land": "Niederösterreich",
+      "gesetzesnummer": "20000520",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LNO40055603",
+      "hash": "sha256:ac360cddc36c010e8e29abea2ca18d6dd4ebdb3af290cd34ecce9af726252461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/NOeProstG/Querschnitt.lean"
+      ]
+    }
+  ]
+}

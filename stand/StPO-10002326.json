@@ -3481,6 +3481,344 @@
       "dateien": [
         "AustrianLawLean/StPO/OeffentlichkeitHauptverhandlung.lean"
       ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "232",
+      "dokumentnummer": "NOR40164031",
+      "hash": "sha256:a6ecde2b0555eae64abef097b34f60e8b705b5773225affd05f38f21af15bde8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "233",
+      "dokumentnummer": "NOR40059285",
+      "hash": "sha256:6f50fde2b24709222f489f9c8ecd6b3c38aa49701d6973be014dc9f60ccc9752",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "234",
+      "dokumentnummer": "NOR40092962",
+      "hash": "sha256:58f75574f11c7865c32413001988e69bf33249a6d842531235c5d897d2c09a51",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "235",
+      "dokumentnummer": "NOR40092963",
+      "hash": "sha256:a9d0fcb66e34e5074068467d7be17edf47abbfd91ef24ec5d53609b34fd2862c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "236",
+      "dokumentnummer": "NOR40181053",
+      "hash": "sha256:db7d9a46c6f8c014adbf9496e4bda3150e6f8b22a8f5bda7f0482312961e1f19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "236a",
+      "dokumentnummer": "NOR40092965",
+      "hash": "sha256:8f8e364b1b547a0bf2f06158e186745cb132726b010620066389d41389336362",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "237",
+      "dokumentnummer": "NOR40092966",
+      "hash": "sha256:ee8b20983c415bffeab98aa1331b3447a6a6dfa2a853016a408294884f4ba2ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerhandlungsleitungOrdnung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "238",
+      "dokumentnummer": "NOR40092967",
+      "hash": "sha256:3fe47f6ff98f5c7126d7a2f9d20cc890b80ce836b5aeea626aff0b5cf3bef38c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeweisverfahrenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "246",
+      "dokumentnummer": "NOR12030553",
+      "hash": "sha256:fabd5d4f4220b7fd1a4a2935b6a72db4177fb86c3cc99ab688dde23c89e3a1a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeweisverfahrenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "253",
+      "dokumentnummer": "NOR12030560",
+      "hash": "sha256:c82c5d8b3965611f69a49950eafacc5b220c0e0e1413bda5497e7ec5210bc267",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeweisverfahrenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "254",
+      "dokumentnummer": "NOR40093221",
+      "hash": "sha256:debd68d74759c8006c84515d6317f34591b58c8c500eaf2888c4a0793ec08fc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeweisverfahrenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "239",
+      "dokumentnummer": "NOR40221595",
+      "hash": "sha256:01d410a349bc4507ad3ff005388f905efd8021cea33696cad7ebb5f53e7242de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "240",
+      "dokumentnummer": "NOR12030546",
+      "hash": "sha256:d6771372626db96ff4e532d5f27934dde4879eb8e1ac15df90f2340b3561be85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "240a",
+      "dokumentnummer": "NOR40092968",
+      "hash": "sha256:4b38542f7121f7ce6bb9be9551a045e100a9677bb3f42b28d5d615853591806a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "241",
+      "dokumentnummer": "NOR40092969",
+      "hash": "sha256:c6583526a7e913b0ae770ea45ab83b533ccb1b04c1a14c257b7f3d8b8546197d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "244",
+      "dokumentnummer": "NOR40092972",
+      "hash": "sha256:47b80dd0b784896ee0a17f2a4f8880b272e9c19b636f51ebcb62c8ab76f73853",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/BeginnHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "242",
+      "dokumentnummer": "NOR40092970",
+      "hash": "sha256:3d85e0f746c66befc2aa3663e0b3a22000b240c7c669b11157d40555281d1242",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AusbleibenZeugenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "243",
+      "dokumentnummer": "NOR40092971",
+      "hash": "sha256:e81f09e15a2578eef8605171b0af12daf0728b14161d43c0e39d930f0e60e8cd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/AusbleibenZeugenHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "245",
+      "dokumentnummer": "NOR40093205",
+      "hash": "sha256:34c00b6d4f4ff7f68a6af64599d282ed2585ff6ee4c74cc370ea6c3f5ee67810",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VernehmungAngeklagterHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "247",
+      "dokumentnummer": "NOR40093206",
+      "hash": "sha256:9bcda17e17b125dde988172f77b8948d25424689ab3944e6503b85b83efae66b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "247a",
+      "dokumentnummer": "NOR40106008",
+      "hash": "sha256:964f197d45c0f097662bec8e9becd010a9691e00f2ec41198cc86eb976d478ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "248",
+      "dokumentnummer": "NOR40093207",
+      "hash": "sha256:d9b935ca2f61c8fb7914d8408bbe24cf812639d3b35291d83442919ad2e44c9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "249",
+      "dokumentnummer": "NOR40181054",
+      "hash": "sha256:a39370e0869ba64111a85771e8eda645d1c8df7d6556fbfc7696a556d63c6fc4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "250",
+      "dokumentnummer": "NOR40217883",
+      "hash": "sha256:43c9d52a1d65003f9a9e7e47c871fbb54de698aa932ade717f2ac6cbe1144d48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "251",
+      "dokumentnummer": "NOR40093216",
+      "hash": "sha256:4daa305943e8067d508ab639c18a5714da65f538d486146d77830e0b009d8da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/ZeugenvernehmungHauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "StPO",
+      "gesetzesnummer": "10002326",
+      "art": "§",
+      "nummer": "252",
+      "dokumentnummer": "NOR40258339",
+      "hash": "sha256:fdd6dd19a9ac6d27d4a43a87a8bc636321f239c7e680be5c7234317de3d79190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/StPO/VerlesungProtokolle.lean"
+      ]
     }
   ],
   "judikatur": [

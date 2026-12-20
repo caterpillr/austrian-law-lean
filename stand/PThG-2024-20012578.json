@@ -1,0 +1,133 @@
+{
+  "gesetzesnummer": "20012578",
+  "indizes": [
+    "82/03 Ärzte, sonstiges Sanitätspersonal"
+  ],
+  "normen": [
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40261779",
+      "hash": "sha256:35cd5a3d59f7255fea48de1192ea93e7da7ef01beb07bf3366ca553f029f6e01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40261826",
+      "hash": "sha256:dc86d709d23192eb6cbea68487f0cf3b42b7baec352847272de3b47e7d1ecb2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40261775",
+      "hash": "sha256:c8c2745a851ea070a9f4054eaa49a2ae5900d2d9cd953724c283613abef4c9eb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40261830",
+      "hash": "sha256:73b963a24b42fbf41e4fd907f5ea7ddad1719167d47e6d8d6f5467e7605c46f1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40261834",
+      "hash": "sha256:b3247efa37d915549f542359823386ac890e3a1b2ebcab862c7c9090a62fdac9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40271125",
+      "hash": "sha256:15e4305686f297edc9bad427edd6c3cf33780a04900b0c1722c06e6b288977fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "PThG 2024",
+      "gesetzesnummer": "20012578",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40261839",
+      "hash": "sha256:5defb56a998af96c191a1b0878188f9841b562e700641f4ef02a771ca9876f27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §55",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §8",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychotherapieG 2024 §55",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychThG/Berechtigung.lean"
+      ]
+    }
+  ]
+}

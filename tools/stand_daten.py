@@ -52,6 +52,8 @@ JUDIKATUR_ALIAS = {
     "B-KUVG": "BKUVG",
     "GelVerkG 1996": "GelverkG",
     "ParkometerG Wr 2006": "Parkometergesetz 2006",
+    "PsychotherapieG 2024": "PThG 2024",
+    "PsychologenG 2013": "PlG 2013",
 }
 
 
