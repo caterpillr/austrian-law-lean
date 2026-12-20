@@ -91,3 +91,45 @@ keine Wertung als Bool; Voreinstellung nur `.offen`.
 * PlG-Kopf: letzte Änderung BGBl. I Nr. 50/2025; Abs 3 mit dem Merkmal der Vertragsparteien. Behoben.
 * Satznamen sind nur durch den Namensraum getrennt (`strafrahmen_grenze` in drei Modulen): bewusst belassen, die Namen sind qualifiziert eindeutig und das Gate meldet nichts.
 * Offen, Klasse 3: Rechtsbegriffe (`anerkannteEinrichtung`, `berufsangehoerig`, `berechtigt`) sind Tatsachen-Eingaben, nicht Wertungen; so im Kopf ausgewiesen. Der Hinweis auf „§ 54a Abs 1 Z 1“ in der HebG-Frage nennt eine nicht modellierte Alternative und behauptet nichts. Die „Ja“-Antworten nennen `berechtigt` als vorgegebene Tatsache.
+
+---
+
+# Review und Fix (Bericht `reviews/2026-12-20-gesundheitsberufe-review.md`: 0 × K1, 3 × K2, 8 × K3, 7 × K4)
+
+Alle acht Normen, die Schlussbestimmungen (MTDG §§ 59, 60; PThG §§ 59, 63, 67, 68), der alte § 13 PThG 1990 (Fassung vom 9. 11. 2022) und die
+drei Rechtssätze zu Ra 2021/11/0091 wurden am 20. 12. 2026 aus dem RIS geholt und gegen die Zitate, Zahlen und Köpfe gelesen
+(`tools/saetze.py --holen`, `tools/rechtsprechung.py`). Ergebnis der Lektüre: alle Zahlen und Zitate stimmen (3 600, 5 000, 250 bis 5 000, 15 000;
+`tools/hinweise.py` 3 Rechtssatz-Zitate geprüft, 0 Fehler; `tools/zitate.py` OK). Die Auslassung in § 8 Abs 4 PThG war „sowie die erlernte Methode“.
+
+**Klasse 2**
+* 2.1 Inkrafttreten, Außerkrafttreten, Übergang: MTDG-Kopf und PThG-Kopf haben je einen Abschnitt „Zeitlicher Geltungsbereich“ (MTDG: 1. 9. 2024,
+  MTD-Gesetz 1992 außer Kraft mit Ablauf 31. 8. 2024, nur dessen § 3 Abs 5 bis 31. 8. 2027 und ohne Bezug zum Titel, § 59 Abs 1 Berechtigungen bleiben;
+  PThG: 1. 1. 2025, §§ 9 bis 19 erst 1. 10. 2026, § 68 PThG 1990 außer Kraft, § 59 Abs 1 Altberechtigte, § 63 Abs 3 Strafen nur für spätere Sachverhalte)
+  mit Modellgrenze und Grund (kein Bezugstag: Vorgängerrecht nicht modelliert). Neue Dokumentnummern im Stand (`stand/`), auch der alte § 13 (neue Datei `stand/PsychotherapieG-10010620.json`).
+* 2.2 Wiederholungsrahmen: HebG (§ 54a) und MTDG (§ 57) gelesen, kein höherer Rahmen; im Kopf vermerkt, Funktionen heißen jetzt `…HebG`, `…MTDG`, `…PlG` (Rahmen ist der volle).
+  PThG § 55 Abs 3 (zwei frühere Bestrafungen wegen unbefugter Ausübung: bis 25 000 Euro) wird gerechnet: `imStrafrahmenPThG` liefert eine Wertung, ob Abs 3 auch den Bezeichnungsverstoß erfasst, ist offene Lesart; Sätze `strafrahmen_ohne_vorstrafen_pthg`, `wiederholung_hebt_obergrenze_an_pthg`.
+* 2.3 Auslassung § 8 Abs 4: Zitat vollständig („sowie die erlernte Methode“); Methode und Zusatzbezeichnung stehen unter „Nicht modelliert“.
+
+**Klasse 3**
+* 3.1 Mutationsüberlebende: zwei Negativ-Sätze `ohne_hinweis_verstoss_pthg`, `ohne_fallgruppe_verstoss_pthg` (für jeden Inlandsbezug); Hand-Mutanten (Faktor Fallgruppe bzw. Hinweis aus `ausnahmeAbs4` gelöscht) werden von genau diesen Sätzen getötet. In der Modultabelle.
+* 3.2 Textgrundlage Abs 4: Kopf und Befund nennen § 8 Abs 6 („den dort genannten Personen vorbehalten“) als Grundlage; kein „nur“ in Abs 4; Hinweis und Inlandsbezug als Bedingungen sind die Lesart des Modells. Befund in `site/befunde.md` angepasst.
+* 3.3 PlG § 4 Abs 4 und PThG § 8 Abs 7 gleich: Wertung zur Reichweite (`abs4AuchBerechtigte`, Voreinstellung offen) im PlG, neue Sätze `berechtigte_taeuschung_haengt_an_lesart_plg`, `taeuschend_ja_verstoss_plg`, `taeuschend_offen_offen_plg`; Beispiel zeigt offen, ja und nein.
+* 3.4 `uebertretungTitel` war nur `fuehrungVerboten`: beide entfallen, ein Ergebnistyp `Titelbefund` (HebG: `hebammenTitelbefund`, MTDG: `mtdTitelbefund`). Modultabelle HebG „keine Schlüsselsätze“ (alle Sätze entfalten die Definition), MTDG mit zwei echten Sätzen.
+* 3.5 Satznamen eindeutig: `verstoss_monoton_pthg`, `verstoss_monoton_plg`, `strafrahmen_grenze_hebg`, `strafrahmen_grenze_mtdg`, `strafrahmen_grenze_plg`, `strafrahmen_grenzen_pthg` (ersetzt durch zwei Sätze), `taeuschend_ja_verstoss_pthg/plg`, `taeuschend_offen_offen_pthg/plg`, `titelbefund_hebg_gdw`, `titelbefund_mtdg_gdw`, `ohne_berechtigung_uebertretung_hebg/mtdg`; vorher grep über `AustrianLawLean`. Köpfe, Fragen, `site/befunde.md` nachgezogen.
+* 3.6 Unmögliche Eingabe: PThG hat den Typ `Stellung` (nicht Berufsangehörige, Berufsangehörige ohne Berechtigung, berechtigt); „berechtigt, aber nicht berufsangehörig“ ist nicht ausdrückbar.
+* 3.7 MTDG je Beruf: Typ `Beruf` (sieben Berufe des § 1 Abs 1), Eingaben „berechtigt für“ und „führt“ als Listen; Sätze `anderer_beruf_genuegt_nicht_mtdg`, `eigener_beruf_nicht_erfasst_mtdg`; Lesart des Wortes „hiezu“ im Kopf. Frage Logopädin sagt, dass die Berechtigung nicht für andere Berufe trägt.
+* 3.8 `Bool` für „keine Übertretung“: Ergebnis `uebertretung` oder `nichtErfasst` (HebG, MTDG), im Kopf und in Beispielen „nicht erfasst, nicht straflos“; Frage 1 und 2 angepasst.
+
+**Klasse 4**
+* 4.1 Code-Schrift: keine Backticks mehr um Parameter- und Feldnamen in Köpfen und Docstrings (nur Satznamen, NOR, Modulnamen); `hoechststrafeEuro`, `imStrafrahmen` je Gesetz umbenannt (eindeutig); statische Zählung: jeder Satzname in Code-Schrift ist projektweit genau einmal deklariert. Die Auflösung in `site/build.py` und `check_links.sh` ist nicht gelaufen (kein Vollbau).
+* 4.2 Label `negativkontrollen`: GitHub-Sache, nicht bearbeitet.
+* 4.3 PThG-Kopf: der Hinweis zur Übertragung der Verwechslungsfähigkeit steht jetzt im Docstring des Beispiels, der Kopf ist gekürzt.
+* 4.4 PlG `verstoss`: Docstring gestrafft.
+* 4.5 Zitatformen: „gemäß Abs. 1“ und „anderer verwechselbarer Berufs- und Zusatzbezeichnungen“ in „…“ (geprüft), eigene Wörter ohne Anführungszeichen.
+* 4.6 `stand/`: PThG und PlG liegen jetzt wie HebG und MTDG im Stand ihres Gesetzes (`JUDIKATUR_ALIAS` in `tools/stand_daten.py` um „PsychotherapieG 2024“ und „PsychologenG 2013“ ergänzt); Justiz-Abfragen aus den Köpfen stehen als Einträge (HebG §§ 1, 54a; MTDG 2024 §§ 3, 57 und MTDG § 3 alt mit den drei gelesenen Rechtssätzen; PThG §§ 8, 55; PlG § 4).
+* 4.7 PlG-Kopf: der Klammersatz zum Fassungsdatum ist gestrichen.
+
+**Mutation (`tools/mutiere.py --mut ~/scratch/mut/p1216f -j 2`), Endstände:** HebG 8 Mutanten, 8 getötet, 0 überlebt (Sätze ohne brechenden Mutanten 0/3);
+MTDG 7, 7 getötet, 0 überlebt (0/5); PlG 23, 20 gültig, 20 getötet, 0 überlebt, 3 ungültig (0/10); PThG 38, 36 gültig, 36 getötet, 0 überlebt, 2 ungültig (die beiden Hilfsdefinitionen);
+Sätze ohne brechenden Mutanten bei PThG 2/13 (`ohne_fallgruppe_verstoss_pthg`, `inlandsbezug_ja_titelverstoss`; die Standard-Mutanten löschen keinen einzelnen Faktor der Ausnahme, die beiden Hand-Mutanten zu Hinweis und Fallgruppe werden getötet).
+Geprüft: Bau der vier Module und von `Fragen.Gesundheitsberufe`, `tools/stellen.py --streng` (keine Module mit Stellen-Tags), `tools/hinweise.py` 0/0, `tools/zitate.py` OK, `tools/module_erzeugen.py` und `--pruefen`, `verify/check_sources.sh`, `verify/kernlogik.py`. Nicht gelaufen: Gate, Vollbau, `site/build.py`.

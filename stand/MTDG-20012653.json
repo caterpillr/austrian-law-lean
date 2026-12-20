@@ -29,6 +29,45 @@
       "dateien": [
         "AustrianLawLean/MTDG/Berechtigung.lean"
       ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40264006",
+      "hash": "sha256:3060465d2aeb530afb02b9e7b279e34aa7b448b8bf8073956458be8f19b52cde",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40264064",
+      "hash": "sha256:06c160f1a2f3a0db87e4ed3e6c9c679467e2d1badcc1f069da2a84e95aaadd30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "kurz": "MTDG",
+      "gesetzesnummer": "20012653",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40264065",
+      "hash": "sha256:9554357156043c66ab0c6f9420e9178471dfcf9866907e24e174835e64a4a920",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -47,6 +86,44 @@
       "dateien": [
         "AustrianLawLean/MTDG/Berechtigung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTDG 2024 §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTDG 2024 §57",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [
+        "JWR_2023110117_20240613L04@2026-12-20",
+        "JWR_2009100223_20130425X03@2026-12-20",
+        "JWR_2003110249_20071120X03@2026-12-20"
+      ],
+      "norm": "MTDG §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ],
+      "notiz": "Vorgängerfassung MTD-Gesetz 1992 (Rechtssätze am 20. 12. 2026 gelesen, nicht als Beleg verwendet)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTDG §3",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ],
+      "notiz": "Vorgängerfassung MTD-Gesetz 1992; 0 Treffer"
     }
   ]
 }

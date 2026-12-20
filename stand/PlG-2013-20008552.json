@@ -30,5 +30,31 @@
         "AustrianLawLean/PsychG/Berechtigung.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "PsychologenG 2013 §4",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/PsychG/Berechtigung.lean"
+      ]
+    }
   ]
 }

@@ -47,6 +47,22 @@
       "dateien": [
         "AustrianLawLean/HebG/Berechtigung.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HebG 1994 §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HebG 1994 §54a",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HebG/Berechtigung.lean"
+      ]
     }
   ]
 }
