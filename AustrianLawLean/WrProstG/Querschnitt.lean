@@ -58,21 +58,24 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   ob es sich auf den nächsten Werktag verschiebt (`frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`).
 * **Der Wiederholungszuschlag ist nicht einheitlich:** Die Höchststrafe wird bei „Minderjährigkeit“ und
   bei „ohne Meldung“ verdoppelt (800 auf 1.600), beim Betrieb ohne rechtskräftige Kenntnisnahme aber
-  nur von 7.000 auf 10.000 (`betrieb_nicht_verdoppelt`).
+  nur von 7.000 auf 10.000 (so stehen die Beträge in § 17 Abs 2 und 4; `betrieb_nicht_verdoppelt` entfaltet nur die Tabelle).
 * **Straßenprostitution: ein Verbot des § 9 Abs 2 greift oder nicht** (Wohngebiet, Friedhof, Haltestelle, Beschränkung
   nach § 10). Eine Verordnung nach § 9 Abs 3 nimmt nur einzelne dieser Verbote aus; das Modell führt die Ausnahme je
   Verbot (`ausnahme_nur_fuer_genanntes_verbot`) und nimmt sie als Tatsache, ohne die Verordnung zu prüfen. Ohne ein Verbot des
   Abs 2 ist sie nach § 9 Abs 1 „zulässig, sofern Abs. 2 nichts anderes bestimmt“ (`Ort.strassenZulaessigNachAbs1`); die aggressive Anbahnung (Abs 4) und die
   Beschränkungen des § 4 sind nicht mitgeprüft.
 * **Die Unterlassung der Anzeige nach § 5 Abs 3 kann unter zwei Tatbestände fallen (verschiedener Täterkreis, verschiedene Strafsätze):** Ausübung ohne Meldung (§ 17 Abs 4 lit b) bis 800 Euro, Unterlassen der
-  Anzeige als Verpflichtete oder Verpflichteter (Abs 6b) bis 500 Euro (`anzeige_zwei_tatbestaende`).
+  Anzeige als Verpflichtete oder Verpflichteter (Abs 6b) bis 500 Euro (Wortlaut; `anzeige_zwei_tatbestaende` entfaltet nur die Tabelle).
 * **Änderung des Lokals (§ 7 Abs 3a Satz 1):** Ob schon vor dem Ablauf der vier Wochen begonnen werden darf, lässt der Satz
   offen; das Modell gibt dort `offen` (`aenderung_grenze`).
 
 ## Nicht modelliert
 
-* § 2 Abs 8 (Wohngebiet über den Flächenwidmungsplan) ist Tatsache im Modell; die Flächenwidmung wird
+* § 1 (Geltungsbereich), § 2 (Begriffe; Abs 2 Satz 2: die Einschränkungen für die Ausübung gelten auch für die Anbahnung, so auch
+  `ausuebungVerboten`) und § 3 (Behörden). § 2 Abs 8 (Wohngebiet über den Flächenwidmungsplan) ist Tatsache im Modell; die Flächenwidmung wird
   nicht hergeleitet.
+* § 16 (Kontaktverbot für Freier) außer dem Strafsatz des § 17 Abs 3 (`Delikt.freierKontakt`), § 18 (Kosten), § 19 (Daten) und § 20
+  (Inkrafttreten 2011 und Übergang; Abs 3: Anpassungsfrist für damals bestehende Lokale, abgelaufen).
 * § 5 (Meldeverfahren, Beratung, Löschung), § 6 und § 7 Abs 1 bis 3b (Lokalbewilligung, Kenntnisnahme,
   Änderungsanzeigen samt Pläne und Ziviltechnikerbestätigung), § 8 (Betreiberprüfung), § 10 Abs 1
   (zeitliche und örtliche Beschränkungen), § 11 bis § 14 (Aufträge, Untersagung, Schließung), § 15
@@ -84,12 +87,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * § 17 Abs 4 lit c (Gebäude mit verbotener Ausübung nach § 6 Abs 1 lit a oder c), Abs 4a (Werbung nach § 10 Abs 2), Abs 6 lit b
   und Abs 6a. § 17 Abs 7 (keine Verwaltungsübertretung, wenn die Tat zugleich einen gerichtlich strafbaren Tatbestand bildet): die
   Strafrahmen des Moduls gelten nur, wenn das nicht der Fall ist.
-* § 7 Abs 3a Satz 2 bis 4 (Bestätigung der Ziviltechnikerin oder des Ziviltechnikers, Kenntnisnahme).
+* § 7 Abs 3a Satz 2 bis 6 (Bestätigung der Ziviltechnikerin oder des Ziviltechnikers, Kenntnisnahme; Betrieb der veränderten Teile erst
+  ab der rechtskräftigen Kenntnisnahme). `aenderungDarfBegonnen` sagt nur, ob die Änderung nach Satz 1 vorgenommen werden darf, nicht,
+  ob die veränderten Teile betrieben werden dürfen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 4, 5, 7, 9, 14, 17 WPG 2011 (Wien), § 21 Abs 2 ABGB (Lesart), VwGH Ra 2024/03/0002 | `ausuebungVerboten_grenze`, `frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`, `aenderung_grenze`, `wiederholung_nie_niedriger`, `betrieb_nicht_verdoppelt`
+-- Modultabelle: §§ 2, 4, 5, 7, 9, 14, 17 WPG 2011 (Wien), § 21 Abs 2 ABGB (Lesart), VwGH Ra 2024/03/0002 | `ausuebungVerboten_grenze`, `frist_eine_woche_grenze`, `frist_zwei_wochen_grenze`, `aenderung_grenze`, `wiederholung_nie_niedriger`, `ausnahme_nur_fuer_genanntes_verbot`
 
 namespace AustrianLawLean.WrProstG
 
@@ -236,12 +241,14 @@ theorem wiederholung_nie_niedriger (d : Delikt) :
 /-- Nicht-Leerheit: beim Betrieb ohne Kenntnisnahme steigt die Höchststrafe im Wiederholungsfall. -/
 example : Delikt.betriebOhneKenntnis.hoechststrafe true = 10000 := by decide
 
-/-- Der Wiederholungszuschlag ist nicht einheitlich: 800 wird verdoppelt auf 1.600, 7.000 nur auf 10.000. -/
+/-- Der Wiederholungszuschlag ist nicht einheitlich: 800 wird verdoppelt auf 1.600, 7.000 nur auf 10.000 (Vergleich der Beträge aus
+§ 17 Abs 2 und 4; entfaltet die Definition `Delikt.hoechststrafe`). -/
 theorem betrieb_nicht_verdoppelt :
     Delikt.betriebOhneKenntnis.hoechststrafe true ≠ 2 * Delikt.betriebOhneKenntnis.hoechststrafe false ∧
     Delikt.ohneMeldung.hoechststrafe true = 2 * Delikt.ohneMeldung.hoechststrafe false := by decide
 
-/-- Die Anzeige nach § 5 Abs 3 steht unter zwei Tatbeständen mit verschiedenen Höchststrafen (nur diese beiden Höchstbeträge sind bewiesen): Die
+/-- Die Anzeige nach § 5 Abs 3 steht unter zwei Tatbeständen mit verschiedenen Höchststrafen (nur diese beiden Höchstbeträge sind bewiesen;
+entfaltet die Definition): Die
 Ausübung ohne Meldung (Abs 4 lit b) bis 800 Euro, das Unterlassen der Anzeige als Verpflichtete oder Verpflichteter
 (Abs 6b) bis 500 Euro. Das Gesetz sagt nicht, welcher Tatbestand bei derselben Person vorgeht (Lesart offen, nicht
 modelliert). -/

@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Steiermärkisches Tanzschulgesetz 2014: Ausschluss (§ 5 Abs 1 Z 1), Berechtigung nach Anzeige, Fortbetrieb (§§ 5, 7, 15); Fristen §§ 9, 14 nur zitiert
 
 Fassung: RIS, Landesrecht Steiermark, Gesetzesnummer 20001173, Fassung vom 14. Dezember 2026
-(LGBl. Nr. 65/2014; die gespeicherten Texte der zitierten Paragraphen tragen diese Fassung, spätere Änderungen sind nicht geprüft).
+(LGBl. Nr. 65/2014 in der Fassung LGBl. Nr. 68/2025; die zitierten Paragraphen gelten unverändert in der Stammfassung LGBl. Nr. 65/2014,
+abgeglichen mit der Gesamtfassung vom 20. Dezember 2026).
 
 Zitate (Dokumentnummern `LST…`):
 * **§ 5 Abs 1 Z 1** (`LST40016826`, Auszug): „Gewerbsmäßiger Tanzunterricht darf nicht erteilt werden,
@@ -84,12 +85,16 @@ Wortlaut gebildet.
 
 ## Nicht modelliert
 
-Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert, nicht gelesen und
+Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert oder unten als gelesen genannt, nicht ausgewertet und
 nichts über ihren Inhalt behauptet: § 1, § 2, §§ 3, 4, § 5 Abs 1 Z 2 und Z 3 und Abs 2 und 3, § 5 Abs 1 Z 1
 Satz 2 („Bei Geldstrafen, die nicht in Tagessätzen bemessen sind, ist die Ersatzfreiheitsstrafe maßgebend.“,
 `LST40016826`), § 6, § 7 Abs 2 im Übrigen, §§ 8, 9 (auch die Frist des Abs 5), §§ 10 bis 13, § 14 (Frist von sechs
 Monaten und Abs 2), § 15 Abs 1 Z 1, 2, 4, 5 und Abs 2 bis 5, §§ 16 bis 23, § 24 (der Höchstbetrag 2 200 Euro ist
 nur zitiert) und §§ 25, 26.
+
+Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 26 (frühere Bewilligungen gelten als
+Berechtigung), § 26a (Bezeichnungen), § 27 und § 27a (Inkrafttreten 24. Juni 2014, Novelle LGBl. Nr. 136/2016 zu §§ 12, 19, 25), § 28
+(Außerkrafttreten des Gesetzes von 2000).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -196,18 +201,18 @@ theorem getilgt_kein_ausschluss : ausschlussNachZ1 { getilgt := true, strafe := 
 theorem getilgt_nie_ausschluss (v : Verurteilung) (h : v.getilgt = true) : ausschlussNachZ1 v = false := by
   simp [ausschlussNachZ1, h]
 
-/-- Befund: Wurde binnen vier Monaten untersagt, besteht die Berechtigung nicht. -/
+/-- Wurde binnen vier Monaten untersagt, besteht die Berechtigung nicht (entfaltet die Definition). -/
 theorem untersagung_binnen_vier_monaten : berechtigtNachAbs1 true .binnenFrist = .nein := by decide
 
-/-- Befund: Ohne Untersagung binnen der Frist und mit vollständiger Anzeige ist die Berechtigung erteilt. -/
+/-- Ohne Untersagung und mit vollständiger Anzeige ist die Berechtigung erteilt (entfaltet die Definition). -/
 theorem ohne_untersagung_berechtigt : berechtigtNachAbs1 true .keine = .ja := by decide
 
 /-- Befund: Ob eine Untersagung nach den vier Monaten die Berechtigung beendet, sagt der Text nicht;
-    das Ergebnis ist `offen`. Auch wenn unbekannt ist, ob untersagt wurde, bleibt es `offen`. -/
+    das Ergebnis ist `offen`. Auch wenn unbekannt ist, ob untersagt wurde, bleibt es `offen` (entfaltet die Definition). -/
 theorem spaete_untersagung_offen :
     berechtigtNachAbs1 true .nachFrist = .offen ∧ berechtigtNachAbs1 true .unbekannt = .offen := by decide
 
-/-- Befund: Ohne vollständige Anzeige sagt § 7 Abs 1 nichts, auch wenn nicht untersagt wurde. -/
+/-- Ohne vollständige Anzeige sagt § 7 Abs 1 nichts, auch wenn nicht untersagt wurde (entfaltet die Definition). -/
 theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false .keine = .offen := by decide
 
 /-- Befund: Steht der Ausschluss nach Z 1 fest, ist trotz vollständiger Anzeige ohne Untersagung die

@@ -40,8 +40,8 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
   die Nichterfüllung feststellt; bloße Zweifel genügen dafür nicht. Daneben kennt § 4 Abs 1 Satz 2 einen
   eigenen Untersagungsgrund, der keine Feststellung nach § 7 Abs 2 verlangt (nicht modelliert). § 7 Abs 2
   nennt für die Untersagung keine Frist, anders als das Wiener Tanzschulgesetz (§ 2 Abs 1, ein Monat).
-  Das Modell hat keine Zeitachse: § 7 Abs 2 nennt in dem gelesenen Text keine Frist (die übrigen Bestimmungen
-  sind nicht gelesen), und `untersagt_nicht_berechtigt_beispiel` zeigt nur den Einzelfall.
+  Auch die übrigen Bestimmungen nennen für die Untersagung keine Frist (Gesamtfassung vom 20. Dezember 2026: die Wörter ‚Frist‘ und
+  ‚binnen‘ kommen nicht vor). Das Modell hat keine Zeitachse, und `untersagt_nicht_berechtigt_beispiel` zeigt nur den Einzelfall.
   `berechtigtNachAbs1` kennt den Ausschluss nach § 4 Abs 1 Satz 1 nicht und kann `ja` liefern, obwohl er
   feststeht; die praktische Antwort gibt `berechtigtW` (`ausschluss_schlaegt_berechtigung`).
 * **Ausschluss nach § 4 Abs 1 Satz 1 nur über die beschränkte Auskunft (`ausschlussNachSatz1`):**
@@ -68,12 +68,16 @@ oder § 7 des Oö. Tanzschulgesetzes 2010 in den gezeigten Treffern. Keine Abfra
 
 ## Nicht modelliert
 
-Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert, nicht gelesen und
+Nur die Stellen sind genannt; der Text dieser Bestimmungen ist, soweit nicht oben zitiert oder unten als gelesen genannt, nicht ausgewertet und
 nichts über ihren Inhalt behauptet: § 1, § 2, § 3 Abs 1 Sätze 2 und 3 und Abs 2, § 4 Abs 1 Satz 2 („Ebenso
 ist die Erteilung von Unterricht zu untersagen, wenn gegen die bzw. den Anzeigenden Tatsachen vorliegen, welche
 die Annahme rechtfertigen, dass der Betrieb zur Förderung des verbotenen Spiels, der Hehlerei, der
 Unsittlichkeit oder der Trunksucht missbraucht werden würde.“, `LOO40025129`) und Abs 2, §§ 5, 6, § 7 Abs 3,
 §§ 8, 9, § 10 Abs 1 (im Übrigen) und Abs 2, §§ 11 bis 14.
+
+Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 1 (Anzeigepflicht für die erwerbsmäßige
+Erteilung, Formen des Unterrichts), § 2 (was der Anzeige beizulegen ist; darauf verweist „gemäß § 2 vollständig“, im Modell die Eingabe
+`vollstaendig`), § 14 (Übergang: frühere Bewilligungen gelten als Berechtigungen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -119,14 +123,14 @@ def berechtigtW (ausschluss : Wertung) (vollstaendig untersagt : Bool) : Wertung
 
 /-! ## Beispiele und Sätze -/
 
-/-- Befund: Eine vollständige Anzeige ohne Untersagung berechtigt. -/
+/-- Eine vollständige Anzeige ohne Untersagung berechtigt (entfaltet die Definition). -/
 theorem vollstaendig_ohne_untersagung : berechtigtNachAbs1 true false = .ja := by decide
 
 /-- Beispiel: Mit Bescheid besteht keine Berechtigung (Einzelfall; das Modell hat keine Zeitachse und sagt
     nichts darüber, wann oder ob die Untersagung zulässig ist). -/
 theorem untersagt_nicht_berechtigt_beispiel : berechtigtNachAbs1 true true = .nein := by decide
 
-/-- Befund: Ohne vollständige Anzeige und ohne Untersagung sagt § 7 Abs 1 nichts. -/
+/-- Ohne vollständige Anzeige und ohne Untersagung sagt § 7 Abs 1 nichts (entfaltet die Definition). -/
 theorem unvollstaendig_ohne_untersagung_offen : berechtigtNachAbs1 false false = .offen := by decide
 
 /-- Befund (allgemein): Ist untersagt, besteht keine Berechtigung, ob die Anzeige vollständig war oder nicht. -/
@@ -140,11 +144,11 @@ theorem ausschluss_schlaegt_berechtigung :
     berechtigtNachAbs1 true false = .ja ∧
     berechtigtW .offen true false = .offen := by decide
 
-/-- Befund: Gewinnsuchtdelikt, solange es in der beschränkten Auskunft steht, schließt aus. -/
+/-- Gewinnsuchtdelikt, solange es in der beschränkten Auskunft steht, schließt aus (Beispiel). -/
 theorem gewinnsucht_ausschluss :
     ausschlussNachSatz1 { gewinnsucht := .ja, sittlichkeit := .nein } true = .ja := by decide
 
-/-- Befund: Sittlichkeitsdelikt, solange es in der beschränkten Auskunft steht, schließt aus. -/
+/-- Sittlichkeitsdelikt, solange es in der beschränkten Auskunft steht, schließt aus (Beispiel). -/
 theorem sittlichkeit_ausschluss :
     ausschlussNachSatz1 { gewinnsucht := .nein, sittlichkeit := .ja } true = .ja := by decide
 
@@ -168,7 +172,7 @@ theorem nicht_in_auskunft_nie_ausschluss (t : Tat) : ausschlussNachSatz1 t false
   unfold ausschlussNachSatz1
   cases t.gewinnsucht <;> cases t.sittlichkeit <;> rfl
 
-/-- Befund: Drei Jahre Verwendung genügen für diesen Teil des Nachweises, zwei nicht. -/
+/-- Drei Jahre Verwendung genügen für diesen Teil des Nachweises, zwei nicht (Grenze). -/
 theorem verwendung_drei_jahre : dreiJahreVerwendung 3 = true := by decide
 
 theorem verwendung_zwei_jahre : dreiJahreVerwendung 2 = false := by decide

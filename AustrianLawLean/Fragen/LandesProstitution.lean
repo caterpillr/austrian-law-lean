@@ -66,7 +66,7 @@ theorem frage_ktn_sechs_monate : fiktionErteilt ⟨2027, 3, 8⟩ none ⟨2027, 9
 
 open AustrianLawLean.NOeProstG in
 /-- **Frage:** In Niederösterreich möchte ich ein Bordell in 251 Metern Luftlinie zur nächsten Schule betreiben. Ist das zulässig?
-    **Antwort:** Ja, jedenfalls was den Abstand angeht. Nach § 3 Abs 2 Z 2 NÖ ProstG liegt der Umkreis bei 250 m Luftlinie; nach der Lesart, dass 250 m noch im Umkreis liegen, ist bei 251 m der Abstand ausreichend. Die übrigen Verbote, etwa für Wohnungen mit Kindern, sind damit noch nicht geprüft. -/
+    **Antwort:** Ja, jedenfalls was den Abstand angeht. Nach § 3 Abs 2 Z 2 NÖ ProstG liegt der Umkreis bei 250 m Luftlinie; nach der Lesart, dass 250 m noch im Umkreis liegen, ist bei 251 m der Abstand ausreichend. Die übrigen Verbote, etwa für Wohnungen mit Kindern, sind damit noch nicht geprüft. Für ein Lokal, das schon vor dem 14. 4. 2021 ordnungsgemäß angezeigt war, gilt der Umkreis nach § 10 Abs 3 gar nicht. -/
 theorem frage_noe_251_meter : umkreisAusreichend (some 251) = .ja := by
   decide
 

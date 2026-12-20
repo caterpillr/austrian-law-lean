@@ -60,8 +60,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   diese Wertung gibt es nicht: ohne sie ist das Ergebnis höchstens `offen` (`fiktion_grenze`, `fiktion_kdlg_nie_ja`).
 * **Strafen (§ 16 Abs 1 lit a):** Der Betrieb ohne Bewilligung kostet bis 5.400 Euro, bei Wiederholung bis 7.200 Euro,
   mit Untergrenzen. Im Modell steht für lit b nur der Platzhalter `sonstigerVerstoss` mit den Beträgen „bis zu 1800 Euro“
-  und „bis zu 3600 Euro“ ohne Untergrenze; verglichen sind nur diese beiden Tatbestände (`ohne_bewilligung_hoeher_als_sonstige`,
-  `mindeststrafe_nur_ohne_bewilligung`). Ob lit a die höchsten Strafen des ganzen Gesetzes enthält, sagt das Modell nicht
+  und „bis zu 3600 Euro“ ohne Untergrenze; verglichen sind nur diese beiden Tatbestände (Vergleich der Beträge des Wortlauts: `ohne_bewilligung_hoeher_als_sonstige`,
+  `mindeststrafe_nur_ohne_bewilligung` entfalten nur die Tabelle). Ob lit a die höchsten Strafen des ganzen Gesetzes enthält, sagt das Modell nicht
   (andere Absätze sind nicht geprüft).
 * **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1)**: eine zurückgerechnete
   Frist; wo das rechnerische Ende auf einen freien Tag fällt, ist offen, ob es auf den vorangehenden Werktag rückt (`Grundlagen.Fristende`,
@@ -74,17 +74,23 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   (Lesart, `eigenberechtigt`).
 * § 3 Abs 1 lit b (Gesundheitsausweis) und § 8 Abs 1 (Untersuchungsvermerk, AIDS-Test) als Tatsachen; die
   Ausweispflicht selbst ist hier nicht geprüft.
-* § 6 Abs 3 lit b (bisheriges Verhalten als Wertung), § 6 Abs 4 und 5 (Geschäftsführer und verantwortliche
-  Personen), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 2 (Befristung und Auflagen), § 7 lit a und c bis g
-  (Gemeindeverbot, Wohnwagen, Nachbarschaft, Gebäudenutzung, Hygiene), § 11 (Änderungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 10 Abs 1 (Schließung)
+* § 1 (Geltungsbereich: die der Öffentlichkeit gegenüber in Erscheinung tretende Prostitution) und § 2 (Begriffe, Bordell: mehr als
+  eine Person); das Modell setzt voraus, dass das Gesetz anwendbar ist.
+* § 6 Abs 1 und 1a (Staatsbürgerschaft, Sitz), § 6 Abs 3 lit b (bisheriges Verhalten als Wertung), § 6 Abs 4 und 5 (Geschäftsführer und verantwortliche
+  Personen), § 4 Abs 3 und 4 (Antragsinhalt, Belege), § 5 Abs 1 bis 3 (Erteilung, Befristung und Auflagen, Verständigung), § 7 lit d bis g
+  (Nachbarschaft, dörflicher Charakter, Gebäudenutzung, Hygiene; Wertungen), § 11 (Änderungen), § 12 (Gemeinderatsverordnung), § 13 und § 14 (Überwachung, Bundespolizei), § 15 (Behörde), § 10 Abs 1 (Schließung)
   außer der Zuordnung im Dateikopf.
+* § 17 (Inkrafttreten 1990, Übergang für damals bestehende Bordelle) und die Übergangsbestimmungen der Novellen: Art II Abs 2 der Novelle
+  LGBl. Nr. 105/2012 lässt die damals rechtskräftigen Bordellbewilligungen von der Änderung des § 7 lit b und h unberührt, Abs 3 nimmt
+  die damals anhängigen Verfahren von § 5 Abs 4 aus. Das Modell prüft neue Bewilligungen nach dem geltenden Text; für solche
+  Altbewilligungen gilt `Standort.modelliertErfuellt` nicht.
 * § 9 Satz 2 (vorherige Anzeige der Unterbrechung und der beabsichtigten Wiederaufnahme).
 * § 16 Abs 1 lit b Z 1 bis 5 im Einzelnen sowie § 16 Abs 2 (Versuch) und Abs 3 (Auskunftsverweigerung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 5 Abs 4, 6 Abs 3, 7 lit a bis h, 8 Abs 2 lit d, 9, 10 Abs 2, 16 K-PRG, § 21 Abs 2 ABGB (Lesart) | `eigenberechtigt_grenze`, `abstand_grenze`, `verlaesslichkeit_grenze`, `meldung_ein_tag_grenze`, `fiktion_grenze`, `erloeschen_grenze`, `bescheid_grenze`, `wiederholung_hoeher`
+-- Modultabelle: §§ 3, 5 Abs 4, 6 Abs 3, 7 lit a bis c und h, 8 Abs 2 lit d, 9, 10 Abs 2, 16 K-PRG, § 21 Abs 2 ABGB (Lesart) | `eigenberechtigt_grenze`, `abstand_grenze`, `verlaesslichkeit_grenze`, `meldung_ein_tag_grenze`, `fiktion_kdlg_nie_ja`, `erloeschen_grenze`, `bescheid_grenze`
 
 namespace AustrianLawLean.KtnProstG
 
@@ -109,7 +115,7 @@ def abstandAusreichend (meterZurNaechstenEinrichtung : Option Nat) : Wertung :=
 theorem abstand_grenze :
     abstandAusreichend (some 300) = .nein ∧ abstandAusreichend (some 301) = .ja := by decide
 
-/-- Ohne Angabe des Abstands ist der Abstand weder ausreichend noch unzureichend. -/
+/-- Ohne Angabe des Abstands ist der Abstand weder ausreichend noch unzureichend (entfaltet die Definition). -/
 theorem abstand_unbekannt : abstandAusreichend none = .offen := rfl
 
 /-- Verlässlichkeit (§ 6 Abs 3 K-PRG), soweit modelliert: lit a (Verurteilung wegen einschlägiger Straftat, nicht
@@ -249,7 +255,7 @@ def Tat.mindeststrafe : Tat → Bool → Option Nat
 example : Tat.bordellOhneBewilligung.mindeststrafe true = some 3600 ∧
     Tat.bordellOhneBewilligung.hoechststrafe true = 7200 := by decide
 
-/-- Befund: Untergrenzen gibt es nur beim Bordellbetrieb ohne Bewilligung. -/
+/-- Untergrenzen gibt es nur beim Bordellbetrieb ohne Bewilligung (entfaltet die Definition `Tat.mindeststrafe`; „bis zu“ in lit b). -/
 theorem mindeststrafe_nur_ohne_bewilligung :
     Tat.sonstigerVerstoss.mindeststrafe false = none ∧ Tat.sonstigerVerstoss.mindeststrafe true = none := by
   decide
@@ -260,7 +266,7 @@ theorem ohne_bewilligung_hoeher_als_sonstige (w : Bool) :
     Tat.sonstigerVerstoss.hoechststrafe w < Tat.bordellOhneBewilligung.hoechststrafe w := by
   cases w <;> decide
 
-/-- Die Wiederholung hebt die Höchststrafe beider Tatbestände an. -/
+/-- Die Wiederholung hebt die Höchststrafe beider Tatbestände an (Vergleich der eingetragenen Beträge, entfaltet die Definition). -/
 theorem wiederholung_hoeher :
     Tat.bordellOhneBewilligung.hoechststrafe false < Tat.bordellOhneBewilligung.hoechststrafe true ∧
     Tat.sonstigerVerstoss.hoechststrafe false < Tat.sonstigerVerstoss.hoechststrafe true := by decide

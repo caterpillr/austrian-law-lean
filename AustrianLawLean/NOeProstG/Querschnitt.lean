@@ -46,13 +46,20 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Die Listen unterscheiden sich: NÖ nennt Bahnhöfe, Kuranstalten und Jugendtreffs, Kärnten Kindergärten,
   Sanatorien sowie Alten- und Erholungsheime. Wohnungsprostitution ist in Niederösterreich über Z 4 geregelt.
   Das Modell erfasst nur die Entfernung, nicht die Liste (`umkreis_grenze`); ohne Angabe der Entfernung ist das Ergebnis `offen`.
-* **Die Anzeige ist „vorher“ zu erstatten (§ 4), ohne Frist in Tagen.** Eine Ausnahme wie in Wien (eine Woche)
-  oder in Kärnten (ein Tag) gibt es nicht; das Modell rechnet deshalb keine Anzeigefrist.
+* **Die Anzeige ist „vorher“ zu erstatten (§ 4), ohne Frist in Tagen.** Anders als bei den Meldungen in Wien (§ 5 Abs 3 WPG 2011:
+  Änderungen binnen einer Woche) oder in Kärnten (§ 8 Abs 2 lit d Z 1 K-PRG: Namen einen Tag vor der Ausübung) nennt § 4 keine Zahl von
+  Tagen; das Modell rechnet deshalb keine Anzeigefrist. Die Pflichten sind verschieden (in NÖ die Anzeige des Lokals durch die
+  Verfügungsberechtigten).
 * **Die Ausnahme für Hausbesuche (Z 4) hebt nur das Verbot der Z 4 auf** (`ausnahme_nur_z4`, für jeden Ort, nicht nur im
   Beispiel): Das Ergebnis hängt von `hausbesuch` nur über das Verbot der Z 4 ab; die Verbote der Z 1, 2, 3, 5 und 6 bleiben
   im Modell unberührt.
 * **Der Wiederholungszuschlag verdoppelt die Höchststrafe genau (3.600 auf 7.200 Euro)**, wie bei der
-  Wiener Meldepflicht des § 17 Abs 4 (`strafe_verdoppelt`).
+  Wiener Meldepflicht des § 17 Abs 4 (die Beträge stehen so im Text; `strafe_verdoppelt` entfaltet nur die Definition).
+
+**Annahme (Altlokale, § 10 Abs 3):** Für Prostitutionslokale, die beim Inkrafttreten der Fassung LGBl. Nr. 27/2021 (14. April 2021)
+nach § 4 ordnungsgemäß angezeigt waren, gelten nach § 10 Abs 3 der Umkreis von 250 m (Z 2 letzter Spiegelstrich) und Z 3 nicht. Das
+Modell nimmt an, dass der Ort nicht in einem solchen Lokal liegt; für Altlokale geben `Ort.verbotZ2`, `umkreisAusreichend` und
+`Ort.keinVerbotModelliert` beim Abstand und bei der Haltestelle ein Ergebnis, das das Gesetz dort nicht trifft.
 
 ## Nicht modelliert
 
@@ -60,8 +67,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   von Kindern oder Jugendlichen bewohnt werden) sind unbestimmte Begriffe und kommen als Wertung in die Rechnung (`Ort.aufdringlich`,
   `Ort.haltestelleNah`, `Ort.kinderImWohnbereich`); das Modell entscheidet sie nicht. Z 6 (Orte und Zeiten nach einer Verordnung der Gemeinde nach
   § 5 Abs 1) ist eine Tatsache. Wer als Jugendlicher gilt, ist nicht gelöst.
-* § 5 (Verordnungen der Gemeinde, Zuständigkeit), § 7 (Mitwirkung der Sicherheitsorgane), § 8 (Datenverwendung)
+* § 1 (Geltungsbereich) und § 2 (Begriffe Prostitution, Anbahnung, Gewerbsmäßigkeit, Prostitutionslokal): das Modell setzt voraus,
+  dass Prostitution im Sinn des § 2 vorliegt.
+* § 5 (Verordnungen der Gemeinde, Mitteilung der Anzeigen, eigener Wirkungsbereich), § 7 (Mitwirkung der Sicherheitsorgane), § 8 (Datenverwendung)
   und § 9 (Überwachung, Zutritt, Auskunft, Beweismittel) außer den Strafen.
+* § 10 Abs 1 und 2 (Inkrafttreten 1984, Verordnungen) und Abs 3 (Altlokale; siehe die Annahme unter `## Befunde`).
 * § 6 Abs 2 („Keine Verwaltungsübertretung liegt vor, wenn die jeweilige Tathandlung (Unterlassung) zugleich den Tatbestand einer in
   die Zuständigkeit der Gerichte fallenden strafbaren Handlung bildet.“, `LNO40055598`): Der Strafrahmen des Abs 1 gilt also nur, wenn keine
   gerichtlich strafbare Handlung vorliegt; das Modell prüft das nicht (`hoechststrafe` gilt unter dieser Annahme). § 6 Abs 1 Z 1 bis 7 im Einzelnen:
@@ -70,7 +80,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 6 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `strafe_verdoppelt`
+-- Modultabelle: §§ 3, 4, 6 NÖ ProstG | `verbot_grenze_18`, `umkreis_grenze`, `ausnahme_nur_z4`
 
 namespace AustrianLawLean.NOeProstG
 
@@ -122,7 +132,8 @@ structure Ort where
 /-- Das Verbot der Z 4 mit seiner Ausnahme (Hausbesuche): greift nur, wenn fremde Wohnungen im Gebäude liegen und kein Hausbesuch vorliegt. -/
 def Ort.verbotZ4 (o : Ort) : Bool := o.fremdeWohnungenImGebaeude && !o.hausbesuch
 
-/-- Z 2: ein Verbot greift, wenn die Einrichtung höchstens 250 m entfernt ist; ohne Angabe `offen`. -/
+/-- Z 2: ein Verbot greift, wenn die Einrichtung höchstens 250 m entfernt ist; ohne Angabe `offen`. Nicht für Altlokale nach § 10 Abs 3
+(Annahme im Dateikopf). -/
 def Ort.verbotZ2 (o : Ort) : Wertung := Wertung.nicht (umkreisAusreichend o.meterZurEinrichtung)
 
 /-- § 3 Abs 2 NÖ ProstG, soweit modelliert (Z 1 bis 6): `ja`, wenn **keines** der modellierten Verbote greift, `nein`, wenn eines feststeht, sonst
@@ -166,7 +177,7 @@ def hoechststrafe (wiederholt : Bool) : Nat := if wiederholt then 7200 else 3600
 /-- Ersatzfreiheitsstrafe in Wochen (§ 6 Abs 1): 3 Wochen im Regelfall, 6 Wochen im Wiederholungsfall. -/
 def ersatzfreiheitWochen (wiederholt : Bool) : Nat := if wiederholt then 6 else 3
 
-/-- Befund: die Wiederholung verdoppelt die Höchststrafe genau. -/
+/-- Die Wiederholung verdoppelt die Höchststrafe genau (entfaltet die Definition; die Beträge stehen so in § 6 Abs 1). -/
 theorem strafe_verdoppelt : hoechststrafe true = 2 * hoechststrafe false := by decide
 
 /-- Nicht-Leerheit: Ersatzfreiheitsstrafe bei Wiederholung sechs Wochen, sonst drei. -/

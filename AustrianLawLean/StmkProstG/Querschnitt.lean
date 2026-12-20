@@ -65,7 +65,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Nicht modelliert
 
 * § 15 Abs 3 (Versuch der Ziffern 1 bis 8 strafbar) und § 15 Abs 1 Z 9 bis 12 im Einzelnen.
-* § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 4 (Verbote der
+* § 3 Abs 2 Z 1 und Abs 3 (Anbahnung und Ausübung nur in bewilligten Örtlichkeiten), Abs 2 Z 2 (Hausbesuche; nur zitiert), Abs 4 (Verbote der
   Wohnungsprostitution, der Kennzeichnung und der Werbung) und Abs 5 (Ausweis nach § 10 Abs 1 Z 2).
 * § 4 Abs 4 und Abs 5 (Antrag, Unterlagen), § 5 (mündliche Verhandlung, Ortsaugenschein), § 6 (persönliche
   Voraussetzungen im Einzelnen: Verurteilungen, Verwaltungsübertretungen), § 7 Z 2 bis 6 (Schiffe, Wohnwagen,
@@ -74,6 +74,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Strafrahmen; im Modell nur die Höchst- und Mindestbeträge der Ziffern 1 bis 12).
 * § 11a Abs 5 und 6 (Bestätigung des Eintritts der Genehmigung, Anwendung der §§ 68 bis 70 AVG) und die Einzelheiten der elektronischen Zustellung nach Abs 2; § 9 Abs 2 (persönliche Voraussetzungen der Vertreterin oder des Vertreters) und § 8 Abs 2 (Entziehung).
 * § 8 Abs 1 Satz 2 (vorherige Anzeige von Aufnahme, Unterbrechung und Wiederaufnahme des Betriebs).
+* § 1 (Geltungsbereich) und § 2 (Begriffe); das Modell setzt voraus, dass das Gesetz anwendbar ist. § 4 Abs 1 bis 3 (Bewilligungspflicht für
+  Bordelle und deren Änderung), § 10 Abs 1 (Überlassung der Räume nur an Personen ohne Verbot nach § 3 Abs 1 und mit Ausweis), § 10 Abs 2 Z 1,
+  Z 2 und Z 3 lit b, § 12 (Behörden), § 14 (Mitwirkung der Sicherheitsorgane), §§ 15a und 15b, § 16 bis § 16c (Übergang, Bezeichnungen),
+  § 17 und § 18 (Inkrafttreten und Inkrafttreten der Novellen; für die Beispiele ab 2027 gilt die zitierte geltende Fassung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -199,10 +203,21 @@ Ziffern 9 bis 12 ist keine Untergrenze genannt (`none`). -/
 def mindeststrafe (ziffer : Nat) (wiederholt : Bool) : Option Nat :=
   if 1 ≤ ziffer ∧ ziffer ≤ 8 then some (if wiederholt then 1000 else 500) else none
 
-/-- Die Untergrenze liegt unter der Höchststrafe, in beiden Fällen. -/
-theorem mindest_unter_hoechst :
+/-- Untergrenze und Höchststrafe der Ziffer 4, ohne und mit Wiederholung (entfaltet die Definitionen; der Vergleich aller Ziffern
+steht in `mindest_unter_hoechst`). -/
+theorem mindest_hoechst_ziffer_4 :
     mindeststrafe 4 false = some 500 ∧ mindeststrafe 4 true = some 1000 ∧
     hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide
+
+/-- Wo § 15 Abs 2 eine Untergrenze nennt, liegt sie unter der Höchststrafe, für jede Ziffer und mit oder ohne Wiederholung. -/
+theorem mindest_unter_hoechst (z : Nat) (w : Bool) (a b : Nat)
+    (ha : mindeststrafe z w = some a) (hb : hoechststrafe z w = some b) : a < b := by
+  unfold mindeststrafe at ha
+  unfold hoechststrafe at hb
+  by_cases h : 1 ≤ z ∧ z ≤ 8
+  · simp only [h] at ha hb
+    cases w <;> simp at ha hb <;> omega
+  · simp [h] at ha
 
 /-- Nicht-Leerheit: Ziffer 4 (Bordell ohne Bewilligung) trägt bis 10.000 Euro, im Wiederholungsfall bis 20.000. -/
 example : hoechststrafe 4 false = some 10000 ∧ hoechststrafe 4 true = some 20000 := by decide

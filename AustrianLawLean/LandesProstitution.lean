@@ -14,7 +14,7 @@ Oö. Sexualdienstleistungsgesetz, Tirol, Salzburg, Vorarlberg, Burgenland) sind 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Vergleich der vier Gesetze (WPG 2011, Stmk ProstG, K-PRG, NÖ ProstG) | `altersgrenze_gleich`, `kaernten_abstand_genuegt_auch_noe`, `umkreis_grenzen`, `meldefristen_grenzen`, `fiktionen`, `stmk_hoeher_als_ktn`, `wiederholung_uneinheitlich`
+-- Modultabelle: Vergleich der vier Gesetze (WPG 2011, Stmk ProstG, K-PRG, NÖ ProstG) | `altersgrenze_gleich`, `kaernten_abstand_genuegt_auch_noe`, `umkreis_grenzen`, `meldefristen_grenzen`, `fiktionen`
 
 namespace AustrianLawLean.LandesProstitution
 
@@ -89,14 +89,16 @@ theorem fiktionen :
 
 /-- Die Steiermark droht für Bordelle ohne Bewilligung bis 10.000 Euro (§ 15 Abs 1 Z 4, Abs 2 Z 1), Kärnten bis
 5.400 Euro. Niederösterreich kennt kein Bewilligungserfordernis für Bordelle; sein Höchstsatz von 3.600 Euro
-gilt für alle Verstöße des § 6 und wird hier nicht verglichen. -/
+gilt für alle Verstöße des § 6 und wird hier nicht verglichen. Vergleich der eingetragenen Beträge (entfaltet die
+Definitionen). -/
 theorem stmk_hoeher_als_ktn :
     StmkProstG.hoechststrafe 4 false = some 10000 ∧ KtnProstG.Tat.hoechststrafe .bordellOhneBewilligung false = 5400 ∧
     StmkProstG.hoechststrafe 4 false ≠ some (KtnProstG.Tat.hoechststrafe .bordellOhneBewilligung false) := by
   decide
 
 /-- Die Wiederholung verdoppelt die Höchststrafe nicht überall: Steiermark (10.000 auf 20.000) und
-Niederösterreich (3.600 auf 7.200) verdoppeln, Kärnten (5.400 auf 7.200) nicht. -/
+Niederösterreich (3.600 auf 7.200) verdoppeln, Kärnten (5.400 auf 7.200) nicht. Vergleich der eingetragenen Beträge (entfaltet
+die Definitionen). -/
 theorem wiederholung_uneinheitlich :
     StmkProstG.hoechststrafe 4 true = some (2 * 10000) ∧
     NOeProstG.hoechststrafe true = 2 * NOeProstG.hoechststrafe false ∧

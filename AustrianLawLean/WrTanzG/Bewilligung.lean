@@ -70,8 +70,8 @@ Wortlaut gebildet.
 
 ## Nicht modelliert
 
-Die folgenden Paragraphen und Absätze sind nicht modelliert. Ihr Text ist nicht gelesen, soweit er
-oben nicht zitiert ist; die Aufzählung nennt nur ihre Stellen, keine Inhalte:
+Die folgenden Paragraphen und Absätze sind nicht modelliert. Ihr Text ist nicht ausgewertet, soweit er
+oben nicht zitiert oder unten als gelesen genannt ist; die Aufzählung nennt nur ihre Stellen, keine Inhalte:
 * § 2 Abs 1 im Übrigen (das Fristende der Untersagung binnen einem Monat) und Abs 2 und 3, §§ 3, 5,
   § 4 Abs 1 Z 2 (Insolvenz), Abs 2 (Sanierungsplan), Abs 3 (juristische Personen) und Abs 4 („Die Gründe
   für den Ausschluss der Zuverlässigkeit liegen auch bei Verwirklichung vergleichbarer gerichtlicher
@@ -79,6 +79,10 @@ oben nicht zitiert ist; die Aufzählung nennt nur ihre Stellen, keine Inhalte:
   Abs 2 und 3 (Anzeige des Fortführungsrechts, auf das § 29 Abs 1 Z 1 verweist), §§ 14 bis 15a, §§ 16
   bis 26, § 29 Abs 1 Z 1 bis 3 und Ersatzfreiheitsstrafe, Abs 2 bis auf den Höchstbetrag von 2 100 Euro
   und Abs 3, §§ 30, 31.
+* Gelesen (Gesamtfassung vom 20. Dezember 2026) und ohne Einfluss auf die modellierten Stellen: § 1 (Geltungsbereich: gewerbsmäßiger
+  Unterricht in Gesellschaftstänzen, nicht künstlerische Tänze und Pflege traditioneller Volkstänze), § 7 und § 9 (entfallen,
+  LGBl. Nr. 40/2024), § 11 (Verlegung), §§ 27, 28 (Wirkungsbereich, Zuständigkeit), § 31 (frühere Bewilligungen), § 32 (Inkrafttreten),
+  § 33 (Umsetzungshinweis).
 * § 3 und § 14 sind nicht modelliert; die Befugnis nach § 2 Abs 1 fragt deshalb nach beiden zusammen
   als einer Eingabe (`voraussetzungen`, Tatsache).
 
@@ -189,17 +193,17 @@ theorem unter_grenze_nie_ausschluss (v : Verurteilung) (h : strafeUebersteigt v.
     ausschlussNachZ1 v = false := by
   simp [ausschlussNachZ1, h]
 
-/-- Befund: Wurde binnen eines Monats untersagt, besteht die Befugnis nach Abs 1 nicht, auch bei erfüllten
-    Voraussetzungen. -/
+/-- Wurde binnen eines Monats untersagt, besteht die Befugnis nach Abs 1 nicht, auch bei erfüllten
+    Voraussetzungen (entfaltet die Definition). -/
 theorem untersagung_binnen_monat : befugnisNachAbs1 true .ja = .nein := by decide
 
-/-- Befund: Ohne Untersagung binnen der Frist und mit erfüllten Voraussetzungen ist die Befugnis erteilt. -/
+/-- Ohne Untersagung binnen der Frist und mit erfüllten Voraussetzungen ist die Befugnis erteilt (entfaltet die Definition). -/
 theorem ohne_untersagung_befugt : befugnisNachAbs1 true .nein = .ja := by decide
 
-/-- Befund: Fehlen die Voraussetzungen, sagt § 2 Abs 1 nichts, auch wenn nicht untersagt wurde. -/
+/-- Fehlen die Voraussetzungen, sagt § 2 Abs 1 nichts, auch wenn nicht untersagt wurde (entfaltet die Definition). -/
 theorem ohne_voraussetzungen_offen : befugnisNachAbs1 false .nein = .offen := by decide
 
-/-- Befund: Ist die Untersagung binnen der Frist noch nicht entschieden, bleibt das Ergebnis offen. -/
+/-- Ist die Untersagung binnen der Frist noch nicht entschieden, bleibt das Ergebnis offen (entfaltet die Definition). -/
 theorem untersagung_offen : befugnisNachAbs1 true .offen = .offen := by decide
 
 /-- Befund: Bei 23 vollendeten Jahren gilt die Fortführung noch, bei 24 nicht mehr. -/
@@ -207,14 +211,14 @@ theorem kind_23_fortfuehrung : kindFortfuehrungAlter 23 = true := by decide
 
 theorem kind_24_keine_fortfuehrung : kindFortfuehrungAlter 24 = false := by decide
 
-/-- Befund: Der Höchstbetrag nach § 29 Abs 1 liegt über dem nach Abs 2. -/
+/-- Der Höchstbetrag nach § 29 Abs 1 liegt über dem nach Abs 2 (Vergleich der Beträge, entfaltet die Definition). -/
 theorem abs1_hoeher_als_abs2 : strafeMax true > strafeMax false := by decide
 
-/-- Befund: Die Höchstbeträge sind 3 500 Euro (Abs 1) und 2 100 Euro (Abs 2), in Cent. -/
+/-- Die Höchstbeträge sind 3 500 Euro (Abs 1) und 2 100 Euro (Abs 2), in Cent (entfaltet die Definition). -/
 theorem strafe_betraege : strafeMax true = 350000 ∧ strafeMax false = 210000 := by decide
 
-/-- Befund: Sind die Voraussetzungen erfüllt und wurde nicht binnen der Frist untersagt, ist die Befugnis
-    gegeben, bei fehlenden Voraussetzungen nicht. -/
+/-- Sind die Voraussetzungen erfüllt und wurde nicht binnen der Frist untersagt, ist die Befugnis
+    gegeben; fehlen sie, sagt Abs 1 nichts (`offen`) (entfaltet die Definition). -/
 theorem voraussetzungen_entscheiden :
     befugnisNachAbs1 true .nein = .ja ∧ befugnisNachAbs1 false .nein = .offen := by decide
 

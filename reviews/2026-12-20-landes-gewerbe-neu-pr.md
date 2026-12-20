@@ -1,6 +1,6 @@
 # Review: Branch `pr/landes-gewerbe-neu` (Landes-Prostitutionsgesetze, Tanzschulgesetze, Wr. Veranstaltungsgesetz 2020), 20. 12. 2026
 
-Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und AGENTS.md 3.2: alle 17 neuen Lean-Dateien (`git diff upstream/main...HEAD -- AustrianLawLean`)
+Geprüft nach `.agents/skills/semantische-pruefung/SKILL.md` und AGENTS.md 3.2: alle 17 neuen Lean-Dateien des Beitrags
 gegen die Normtexte in `.ris-cache/` (LWI…, LST…, LKT…, LNO…, LOO…). Nur gelesen, kein Netz, kein Build, keine Lean-Datei geändert.
 Die Rechtssatz-Texte (Ra 2026/02/0041, Ra 2023/02/0015, Ra 2021/02/0172, Ra 2025/02/0144, Ra 2024/03/0002, LVwG 30.33-547/2024) liegen nicht im
 Zwischenspeicher dieses Worktrees; ihre Wortlaute habe ich **nicht** geprüft (offen für `tools/hinweise.py`/`verify/zitate_gate.py`). NÖ ProstG § 10 Abs 3
@@ -180,3 +180,27 @@ Gebaut mit `--wfail` (alle Prostitutions- und Tanzschulmodule samt Fragen), `too
 * **4.5 (`frage_vier_laender_alter`):** „in drei Gesetzen ausdrücklich, in Kärnten ‚eigenberechtigt‘ (Lesart)“.
 * **Ktn/NÖ Befunde auf Platzhalter oder Einzelbeispiel (aus dem Satzreview 2.5, 2.6):** siehe dort.
 * **Nicht geändert (Klasse 3):** 3.1 (Lesarten Umkreis, Unterbrechung, Fristbeginn), 3.3 (Tage-Normalform), 3.4 (Wr TanzSchG Frist des § 2 Abs 1), 3.8 (NÖ § 10 Abs 3, Text nicht im Zwischenspeicher), 3.10, 3.13 bis 3.15, 4 sonst.
+
+## Erledigung bei der Schlussprüfung (20. 12. 2026)
+
+* **3.8 (NÖ § 10 Abs 3):** Text der Gesamtfassung vom 20. 12. 2026 gelesen. Der Umkreis (Z 2 letzter Spiegelstrich) und Z 3 gelten nicht für
+  Lokale, die beim Inkrafttreten der Fassung LGBl. Nr. 27/2021 ordnungsgemäß angezeigt waren. Im Kopf von `NOeProstG/Querschnitt.lean` als
+  ausgewiesene Annahme (`## Befunde`) und unter `## Nicht modelliert`, an `Ort.verbotZ2`, in `frage_noe_251_meter` und in `site/befunde.md`.
+* **Abdeckung je Gesetz:** Die Köpfe nennen jetzt jeden Paragraphen (Begriffe, Geltungsbereich, Behörden, Inkrafttreten, Übergang). Neu
+  gelesen und vermerkt: K-PRG Art II Abs 2 und 3 der Novelle LGBl. Nr. 105/2012 (Altbewilligungen bleiben von § 7 lit b und h unberührt),
+  WPG 2011 §§ 1 bis 3, 16, 18 bis 20, Stmk ProstG §§ 1, 2, 4 Abs 1 bis 3, 10 Abs 1, 12, 14 bis 18, NÖ ProstG §§ 1, 2, 5, 10. Bei den
+  Tanzschulgesetzen sind die Begriffs-, Übergangs- und Inkrafttretensbestimmungen gelesen und als ohne Einfluss auf die modellierten Stellen
+  vermerkt; Oö.: das ganze Gesetz nennt für die Untersagung keine Frist. Kärnten: die Zeile der Modultabelle und `## Nicht modelliert`
+  widersprachen sich bei § 7 (lit a und c sind modelliert, lit d bis g nicht); berichtigt.
+* **Sätze, die nur eine Tabelle oder Definition entfalten** (`betrieb_nicht_verdoppelt`, `anzeige_zwei_tatbestaende`, `wiederholung_hoeher`,
+  `mindeststrafe_nur_ohne_bewilligung`, `abstand_unbekannt`, `strafe_verdoppelt`, `stmk_hoeher_als_ktn`, `wiederholung_uneinheitlich` und die
+  Beispiele zu `befugnisNachAbs1`/`berechtigtNachAbs1`): im Docstring als solche ausgewiesen, aus den Modultabellen genommen. Neu
+  `StmkProstG.mindest_unter_hoechst` als Allsatz (der frühere Einzelfall heißt `mindest_hoechst_ziffer_4`).
+* **Fassung Stmk TanzSchG:** Die zitierten Paragraphen gelten unverändert in der Stammfassung; der Satz „spätere Änderungen sind nicht
+  geprüft“ ist durch den Abgleich mit der Gesamtfassung ersetzt. Alle zitierten Bestimmungen der sieben Gesetze stimmen mit der jeweiligen
+  Gesamtfassung vom 20. 12. 2026 überein.
+* **Rechtsprechung:** VwGH Ra 2024/03/0002 (ECLI:AT:VWGH:2025:RA2024030002.L08) und LVwG Steiermark 30.33-547/2024 (Rechtssatz und
+  Entscheidungstext) im RIS gelesen; die Zitate in »…« stehen wörtlich dort.
+* **Befunde in `site/befunde.md`:** Kärnten „Eigenberechtigung (Lesart Volljährigkeit)“ statt „Mindestalter 18 in allen vier Ländern“;
+  Steiermark „nennt weder Vorsatz noch Rechtskraft (offen)“ statt „verlangt keinen Vorsatz“.
+
