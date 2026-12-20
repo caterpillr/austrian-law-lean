@@ -25,6 +25,10 @@ Weitere Bezugspunkte, jeweils nur im beschriebenen Umfang:
 ## Rechtsprechung
 EuGH C-419/02 BUPA betrifft unbestimmte künftige Lieferungen. Eine hinreichend bestimmte Leistung wird hier vorausgesetzt. Terra Baubedarf (C-152/02) ist nur ein Vergleich zum Rechnungsbesitz.
 
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 69 Mutanten, 58 gültig, 58 getötet, 0 überlebt, 11 ungültig. Keine Zeile offen. Die Hilfssätze (`le_refl'`, `le_of_not_le'`, `lt_of_not_lt_ne'`) und `steuerschuld_monat` haben keinen brechenden Mutanten.
+
 ## Nicht modelliert
 Nur Zahlung vor Leistung und Absetzung in der Endrechnung. Rechnungseigenschaft und allgemeines Abzugsrecht sind Voraussetzungen.
 Die ausgewiesenen Stellen sind Bezugspunkte der jeweiligen Teilprüfung.
@@ -297,32 +301,34 @@ theorem abzugsbeginn_zwischen (l : Datum) (t : Tranche) (b : Datum) (h : abzugsb
     have hle' : p.le t.eingang = false := by simpa using hle
     exact ⟨le_refl' _, le_of_not_le' _ _ hle', lt_of_not_lt_ne' _ _ h1a h2a⟩
 
-private def rate : Tranche := ⟨1,300000,60000,⟨2026,2,28⟩,⟨2026,3,1⟩,some ⟨2026,4,1⟩⟩
+private def beispielRate : Tranche := ⟨1,300000,60000,⟨2026,2,28⟩,⟨2026,3,1⟩,some ⟨2026,4,1⟩⟩
 
 /-- Der Beginn: der spätere von Rechnung (1. 3.) und Zahlung (1. 4.); später als die Leistung, am Leistungstag, ohne
     Zahlung, mit ungültigem Datum oder ohne Steuerbetrag ergibt je einen eigenen Ausgang. -/
-example : abzugsbeginn ⟨2026,5,1⟩ rate = .ab ⟨2026,4,1⟩ ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with zahlung := some ⟨2026,3,1⟩, eingang := ⟨2026,3,5⟩} = .ab ⟨2026,3,5⟩ ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with zahlung := some ⟨2026,5,2⟩} = .keineAnzahlung ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with eingang := ⟨2026,5,2⟩, ausstellung := ⟨2026,5,1⟩} = .keineAnzahlung ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with zahlung := none} = .keineAnzahlung ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with steuer := 0} = .keineAnzahlung ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with zahlung := some ⟨2026,5,1⟩} = .abfolgeOffen ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with eingang := ⟨2026,5,1⟩} = .abfolgeOffen ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with eingang := ⟨2026,2,31⟩} = .unmoeglich ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with ausstellung := ⟨2026,3,2⟩} = .unmoeglich ∧
-    abzugsbeginn ⟨2026,5,1⟩ {rate with netto := 0} = .unmoeglich := by decide
+example : abzugsbeginn ⟨2026,5,1⟩ beispielRate = .ab ⟨2026,4,1⟩ ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with zahlung := some ⟨2026,3,1⟩, eingang := ⟨2026,3,5⟩} = .ab ⟨2026,3,5⟩ ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with zahlung := some ⟨2026,5,2⟩} = .keineAnzahlung ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with eingang := ⟨2026,5,2⟩, ausstellung := ⟨2026,5,1⟩} = .keineAnzahlung ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with zahlung := none} = .keineAnzahlung ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with steuer := 0} = .keineAnzahlung ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with zahlung := some ⟨2026,5,1⟩} = .abfolgeOffen ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with eingang := ⟨2026,5,1⟩} = .abfolgeOffen ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with eingang := ⟨2026,2,31⟩} = .unmoeglich ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with ausstellung := ⟨2026,3,2⟩} = .unmoeglich ∧
+    abzugsbeginn ⟨2026,5,1⟩ {beispielRate with netto := 0} = .unmoeglich ∧
+    Tranche.moeglich {beispielRate with netto := 1} = true ∧ Tranche.moeglich {beispielRate with netto := 0} = false := by decide
 
 /-- Die Endrechnung: Die bezahlte Teilrechnung wird abgesetzt, die unbezahlte bleibt, eine doppelte Kennung, eine
     Zahlung am Leistungstag, eine Überzahlung und ein Cent-Rest haben je einen eigenen Ausgang. -/
-example : rest ⟨2026,5,1⟩ 1000000 200000 [rate] = .rest 700000 140000 ∧
-    rest ⟨2026,5,1⟩ 1000000 200000 [rate,rate] = .unmoeglich ∧
-    rest ⟨2026,5,1⟩ 1000000 200000 [rate,{rate with id := 2}] = .rest 400000 80000 ∧
-    rest ⟨2026,5,1⟩ 1000000 200000 [{rate with zahlung := none}] = .rest 1000000 200000 ∧
-    rest ⟨2026,5,1⟩ 1000000 200000 [{rate with zahlung := some ⟨2026,5,1⟩}] = .abfolgeOffen ∧
-    rest ⟨2026,5,1⟩ 300000 60001 [rate] = .centrestOffen ∧
-    rest ⟨2026,5,1⟩ 300000 59999 [rate] = .unmoeglich ∧
-    rest ⟨2026,5,1⟩ 300000 60000 [{rate with eingang := ⟨2026,2,31⟩}] = .unmoeglich := by decide
+example : rest ⟨2026,5,1⟩ 1000000 200000 [beispielRate] = .rest 700000 140000 ∧
+    rest ⟨2026,5,1⟩ 1000000 200000 [beispielRate,beispielRate] = .unmoeglich ∧
+    rest ⟨2026,5,1⟩ 1000000 200000 [beispielRate,{beispielRate with id := 2}] = .rest 400000 80000 ∧
+    rest ⟨2026,5,1⟩ 1000000 200000 [{beispielRate with zahlung := none}] = .rest 1000000 200000 ∧
+    rest ⟨2026,5,1⟩ 1000000 200000 [{beispielRate with zahlung := some ⟨2026,5,1⟩}] = .abfolgeOffen ∧
+    rest ⟨2026,5,1⟩ 300000 60001 [beispielRate] = .centrestOffen ∧
+    rest ⟨2026,5,1⟩ 400000 60000 [beispielRate] = .centrestOffen ∧
+    rest ⟨2026,5,1⟩ 300000 59999 [beispielRate] = .unmoeglich ∧
+    rest ⟨2026,5,1⟩ 300000 60000 [{beispielRate with eingang := ⟨2026,2,31⟩}] = .unmoeglich := by decide
 
 /-- Das Ende der Steuerschuld: Quartalsende bei Leistung im Juli und Zahlung im April; Ende des Monats bei
     Monatsmeldung; Zahlung nach der Leistung, am Leistungstag, Quartalsende nach dem Leistungsmonat und ungültiges
@@ -332,21 +338,23 @@ example : steuerschuld .quartal ⟨2026,7,1⟩ ⟨2026,4,1⟩ = .ende ⟨2026,6,
     steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,1⟩ = .abfolgeOffen ∧
     steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,5,2⟩ = .keineVorauszahlung ∧
     steuerschuld .quartal ⟨2026,5,1⟩ ⟨2026,4,1⟩ = .verhaeltnisSatz1Offen ∧
+    steuerschuld .quartal ⟨2026,6,15⟩ ⟨2026,4,1⟩ = .ende ⟨2026,6,30⟩ ∧
+    steuerschuld .monat ⟨2026,4,20⟩ ⟨2026,4,10⟩ = .ende ⟨2026,4,30⟩ ∧
     steuerschuld .quartal ⟨2027,1,15⟩ ⟨2026,11,1⟩ = .ende ⟨2026,12,31⟩ ∧
     steuerschuld .monat ⟨2026,5,1⟩ ⟨2026,2,30⟩ = .unmoeglich := by decide
 
 /-- Die Rundung als Eingabe: Eine Teilrechnung über 100,03 Euro netto mit 20,01 Euro Steuer passt zur kaufmännischen,
     nicht zur abgeschnittenen Rundung; mit 20,00 Euro Steuer umgekehrt. Die Steuer nach Satz und Rundung entscheidet,
     ob das Modul den Beleg bestimmt oder `steuerWeichtAb` meldet. -/
-example : geprueftBeginn .kaufmaennisch .normal ⟨2026,5,1⟩ {rate with netto := 10003, steuer := 2001} = .ab ⟨2026,4,1⟩ ∧
-    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {rate with netto := 10003, steuer := 2001} = .steuerWeichtAb ∧
-    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {rate with netto := 10003, steuer := 2000} = .ab ⟨2026,4,1⟩ ∧
-    geprueftBeginn .kaufmaennisch .normal ⟨2026,5,1⟩ {rate with netto := 10003, steuer := 2000} = .steuerWeichtAb ∧
-    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {rate with steuer := 1} = .steuerWeichtAb := by decide
+example : geprueftBeginn .kaufmaennisch .normal ⟨2026,5,1⟩ {beispielRate with netto := 10003, steuer := 2001} = .ab ⟨2026,4,1⟩ ∧
+    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {beispielRate with netto := 10003, steuer := 2001} = .steuerWeichtAb ∧
+    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {beispielRate with netto := 10003, steuer := 2000} = .ab ⟨2026,4,1⟩ ∧
+    geprueftBeginn .kaufmaennisch .normal ⟨2026,5,1⟩ {beispielRate with netto := 10003, steuer := 2000} = .steuerWeichtAb ∧
+    geprueftBeginn .abschneiden .normal ⟨2026,5,1⟩ {beispielRate with steuer := 1} = .steuerWeichtAb := by decide
 
 example : geprueftRest .abschneiden .normal ⟨2026,5,1⟩ 1000000
-      [{rate with ausstellung := ⟨2026,5,2⟩, eingang := ⟨2026,5,3⟩}] = .rest 700000 140000 ∧
-    geprueftRest .abschneiden .normal ⟨2026,5,1⟩ 1000000 [{rate with eingang := ⟨2026,6,1⟩}] = .rest 700000 140000 ∧
-    geprueftRest .abschneiden .zehn ⟨2026,5,1⟩ 1000000 [rate] = .steuerWeichtAb := by decide
+      [{beispielRate with ausstellung := ⟨2026,5,2⟩, eingang := ⟨2026,5,3⟩}] = .rest 700000 140000 ∧
+    geprueftRest .abschneiden .normal ⟨2026,5,1⟩ 1000000 [{beispielRate with eingang := ⟨2026,6,1⟩}] = .rest 700000 140000 ∧
+    geprueftRest .abschneiden .zehn ⟨2026,5,1⟩ 1000000 [beispielRate] = .steuerWeichtAb := by decide
 
 end AustrianLawLean.UStG.Anzahlungsabgleich
