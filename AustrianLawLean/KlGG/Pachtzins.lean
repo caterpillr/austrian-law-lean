@@ -79,7 +79,7 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §11‘, 3 Treffer, ‚KlGG‘ 65 Treffer).
   und Beginn ist das Ergebnis `offen` (strengere Zählung: ganze zwei Wochen vor dem Beginn); ab 15 Tagen `ja`, unter 14 `nein`. Ist der rechnerisch letzte Tag der Bekanntmachung ein freier Tag,
   gilt rückwärts weder Art 5 EuFrÜb noch der **nächste** Werktag; zwischen dem vorangehenden Werktag und dem rechnerischen Tag ist das Ergebnis `offen` (10 ObS 90/20p).
 * **Ablöse und Pachtzins (Allsatz, Lesart `rueckforderungInFrist`)** (`abloese_ja_dann_pachtzins_ja`, `pachtzins_nein_dann_abloese_nein`, `pachtzins_ende_nicht_vor_abloese`): Für jede gültige Leistung ab 2000,
-  jeden Stichtag, jede Regel und jeden Kalender gilt: Ist die Ablöse `ja` rückforderbar, ist es der Pachtzins aus derselben Leistung auch; ist der Pachtzins `nein`, ist es die Ablöse auch. Die Umkehrungen gelten nicht
+  jeden Stichtag, jede Regel und jeden Kalender gilt: Ist die Ablöse `ja` rückforderbar, ist es der Pachtzins bei gleichem Zeitpunkt der Leistung auch; ist der Pachtzins `nein`, ist es die Ablöse auch (Ablöse und Pachtzins sind verschiedene Leistungen; verglichen werden nur die Fristen für denselben Leistungstag). Die Umkehrungen gelten nicht
   (`rueckforderung_fristen_vergleich`). Aussage nur über die modellierten Fristen (ein und drei Jahre ab der Leistung), nicht über Hemmung oder Unterbrechung.
 
 ## Fristen und freie Tage
@@ -288,7 +288,7 @@ theorem pachtzins_ende_nicht_vor_abloese (r : Fristende.Regel) (k : Fristende.Fr
   Fristende.ende_mono r k _ _ (Datum.plusMonate_mono_monate leistung (12 * 1) (12 * 3) hg h2000 (by omega))
 
 /-- **Wer die Ablöse zurückfordern kann, kann auch den Pachtzins zurückfordern** (für **jede** gültige Leistung ab 2000, jeden Stichtag, jede Regel,
-    jeden Kalender; Lesart: `rueckforderungInFrist`): Ist die Ablöse `ja` rückforderbar, ist es der Pachtzins aus derselben Leistung auch.
+    jeden Kalender; Lesart: `rueckforderungInFrist`): Ist die Ablöse `ja` rückforderbar, ist es der Pachtzins bei gleichem Zeitpunkt der Leistung auch.
     Die Umkehrung gilt nicht: `rueckforderung_fristen_vergleich` (Ablöse `nein`, Pachtzins `ja`). -/
 theorem abloese_ja_dann_pachtzins_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
     (hg : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
