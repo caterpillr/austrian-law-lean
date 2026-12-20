@@ -1,6 +1,7 @@
 import AustrianLawLean.ElAbgG.Jahresabrechnung
 import AustrianLawLean.BAO.Abgabentermine
 import AustrianLawLean.UGB.GeschaeftsjahrUndGroesse
+import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1201,5 +1202,14 @@ theorem steuerfrage_zeitraum1 :
     **Antwort:** Das überschreitet die modellierte Höchstdauer auch vor dem Jahr 2000. -/
 theorem steuerfrage_zeitraum2 :
     AustrianLawLean.UGB.Jahresabschluss.zeitraum ⟨1990,1,1⟩ ⟨1999,12,31⟩ = .zuLang := by decide +kernel
+/-- **Frage:** Reicht eine rechtzeitige Meldung ohne geklärte Zurechnung am Ersatzstichtag?
+    **Antwort:** Das Ergebnis bleibt offen. -/
+theorem steuerfrage_zurechnung1 :
+    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true none = none := by decide +kernel
+
+/-- **Frage:** Was ergibt die bestätigte Ersatzzurechnung bei sonst erfüllten Voraussetzungen?
+    **Antwort:** Für diese Eingaben gilt der Ersatzstichtag. -/
+theorem steuerfrage_zurechnung2 :
+    AustrianLawLean.Zurechnung.zurechnung ⟨2026,1,1⟩ (some ⟨2026,2,1⟩) false false true (some true) = some .ersatzstichtag := by decide +kernel
 
 end AustrianLawLean.Fragen

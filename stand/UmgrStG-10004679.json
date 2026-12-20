@@ -136,7 +136,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Umgruendung.lean",
-        "AustrianLawLean/UmgrStG/Einbringung.lean"
+        "AustrianLawLean/UmgrStG/Einbringung.lean",
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
     },
     {
@@ -150,7 +151,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Umgruendung.lean",
-        "AustrianLawLean/UmgrStG/Einbringung.lean"
+        "AustrianLawLean/UmgrStG/Einbringung.lean",
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
     },
     {

@@ -2556,6 +2556,7 @@ import AustrianLawLean.UmgrStG.Einbringung
 import AustrianLawLean.UmgrStG.Gesellschaftsrecht
 import AustrianLawLean.UmgrStG.Grunderwerbsteuer
 import AustrianLawLean.UmgrStG.Spaltung
+import AustrianLawLean.UmgrStG.UebertragungUndGruendung
 import AustrianLawLean.UmgrStG.Umwandlung
 import AustrianLawLean.UmgrStG.Verschmelzung
 import AustrianLawLean.UmgrStG.Zusammenschluss

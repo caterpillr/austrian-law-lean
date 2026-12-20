@@ -46,7 +46,8 @@
         "AustrianLawLean/BAO/Fristen.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
-        "AustrianLawLean/UmgrStG/Einbringung.lean"
+        "AustrianLawLean/UmgrStG/Einbringung.lean",
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
     },
     {
