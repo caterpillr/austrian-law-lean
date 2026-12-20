@@ -45,7 +45,8 @@ und Vorarlberg die verbotene Zeit (dort liegt „Grenzminute verboten“ näher)
 „Grenzminute erlaubt“ geht also in vier Ländern gegen den näherliegenden Wortlaut und dient der
 Vergleichbarkeit (Wortlautfrage ohne eigenen Rechtssatz, nicht als Spannung geführt). Die Sätze dieses
 Moduls gelten für diese einheitliche Lesart. Wird die Grenzminute in allen Ländern gleich als
-verboten gelesen, ist zu erwarten, dass Ordnung und Monotonie bleiben (nicht bewiesen). Wird sie länderweise nach der Fassung
+verboten gelesen, bleiben Ordnung und Monotonie (`Jugendschutz/AusgehzeitenGrenzlesart.lean`, `erlaubteZeitStreng_monoton`,
+`streng_laender_gleich_gdw`). Wird sie länderweise nach der Fassung
 gelesen (erlaubt in den fünf, verboten in den vier Ländern), zerfällt die Standardgruppe an den
 Grenzminuten (23:00, 1:00, 5:00) in zwei Gruppen, und `standard_gleich`, `laender_gleich_gdw` und
 `ooe_strenger_als_standard` gelten dann nur für die übrigen Minuten; das beweist dieses Modul nicht.

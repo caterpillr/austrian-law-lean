@@ -1,11 +1,13 @@
 import AustrianLawLean.Jugendschutz.Ausgehzeiten
+import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzlesart
 
 /-!
 # Fragen: Ausgehzeiten Jugendlicher in den neun Ländern
 
 Beispielfragen an `Jugendschutz/Ausgehzeiten.lean`. Die Antworten gelten im Modell der Ausgehzeiten
 (ohne Begleitung, Heimweg und Ausnahmen) und mit der Lesart, dass die Grenzminute zur erlaubten Zeit
-gehört (siehe Dateikopf des Moduls). Keine Rechtsauskunft. Siehe README.
+gehört (siehe Dateikopf des Moduls); die beiden letzten Fragen gelten für die Lesart ‚Grenzminute verboten‘
+(`Jugendschutz/AusgehzeitenGrenzlesart.lean`). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.JugendschutzAusgehzeiten
@@ -32,5 +34,17 @@ theorem frage_ooe_oder_salzburg :
     (erlaubteZeit .oberoesterreich 11 (Uhrzeit.um 21 30) = true ∧
       erlaubteZeit .salzburg 11 (Uhrzeit.um 21 30) = false) :=
   ooe_salzburg_unvergleichbar
+
+/-- **Frage:** Die Grenzminute (zum Beispiel 23:00 Uhr bei Kindern unter 14) gilt als verboten. Ist eine Uhrzeit für mein 12-jähriges Kind erlaubt, dann auch für seine 15-jährige Schwester?
+    **Antwort:** Ja, in jedem der neun Länder und für jede Uhrzeit (im Modell der Ausgehzeiten, in der Lesart ‚Grenzminute verboten‘ für alle neun Länder, ohne Begleitung und Ausnahmen). Ein Beispiel (Standardgruppe, nicht Oberösterreich): 23:00 Uhr ist mit 13 Jahren Grenzminute und damit verboten, mit 14 Jahren erlaubt. -/
+theorem frage_grenzminute_verboten_aelter_nie_strenger (land : Bundesland) (t : Uhrzeit)
+    (h : erlaubteZeitStreng land 12 t = true) : erlaubteZeitStreng land 15 t = true :=
+  erlaubteZeitStreng_monoton land t (by decide) h
+
+/-- **Frage:** Wird eine Uhrzeit für ein Kind erlaubt, wenn man die Grenzminute plötzlich als verboten liest?
+    **Antwort:** Nein, nie: In keinem der neun Länder erlaubt die Lesart ‚Grenzminute verboten‘ eine Uhrzeit, die in der Lesart ‚Grenzminute erlaubt‘ verboten ist (im Modell der Ausgehzeiten, jedes Alter und jede Uhrzeit). -/
+theorem frage_grenzminute_verboten_erlaubt_nie_mehr (land : Bundesland) (alter : Nat) (t : Uhrzeit)
+    (h : erlaubteZeitStreng land alter t = true) : erlaubteZeit land alter t = true :=
+  streng_erlaubt land alter t h
 
 end AustrianLawLean.Fragen.JugendschutzAusgehzeiten
