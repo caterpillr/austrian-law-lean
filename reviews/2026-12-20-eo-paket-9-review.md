@@ -1,9 +1,3 @@
-Review EO Paket 9 (Kopf c9ee4363): 0 Befunde Klasse 1, 0 Klasse 2, 3 Klasse 3, 2 Klasse 4. Der Nachzug in Paket 7/8 und die stand/-Änderungen sind in Ordnung. Das frühe Gate läuft noch.
-
-Bitte die Befunde 1–3 beheben. Zu Befund 5 eine Begründung im Kopf oder eine Lesart-Eingabe. Bei der Lücke in stand/ (§ 207, Dokumentnummer des geltenden § 208) bitte nachsehen. Den Fehler in `ris.html_url` (Umlaute in Dokumentnummern) behebe ich selbst als Review-Commit.
-
-<details><summary>Review-Bericht</summary>
-
 # Review EO Paket 9 (PR #1219, Kopf c9ee4363)
 
 ## Befunde
@@ -65,8 +59,3 @@ nicht gemacht.
 * `Bestellung99.folge130`-Einzelergebnisse und Beweise der Sätze (nur Signaturen, Gleichheitssätze und Docstrings gelesen, kein Lean-Lauf).
 * Ob RS0002784 (Beitritt beim Anteil) tatsächlich die im Modell angenommene eigene Sicht trägt (Zitat von der Automatik, Inhalt nicht inhaltlich geprüft).
 * Schlusssatz „Keine Rechtsauskunft. Siehe README.“: in allen vier Modulen vorhanden. Parameternamen in Code-Schrift in Docstrings: Skriptlauf über die acht berührten Module ohne Treffer. Doppelte Module oder Namenskollisionen mit main: nicht gefunden (Dateien neu, Importe von `Versteigerung133` nur in Paket 9).
-
-</details>
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
