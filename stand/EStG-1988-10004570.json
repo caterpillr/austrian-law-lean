@@ -247,7 +247,7 @@
         "AustrianLawLean/EStG/Vermietung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Abs 1 und 1a Abs 6 Z 2 zum Leasing-Aktivposten in Fahrzeugabgrenzung."
+      "notiz": "Abs 6 Z 1 (Ausnahmen und Verordnungsermächtigung) und Z 2 (Leasing-Aktivposten) in Fahrzeugabgrenzung."
     },
     {
       "kurz": "EStG 1988",
@@ -295,7 +295,7 @@
         "AustrianLawLean/Faelle/Wertpapierdepot.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean"
       ],
-      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028) Z 495 für das Arbeitsplatzpauschale in BetrieblicheMeldung."
+      "notiz": "Z 357 (Anwendung der Dreifach-Regel auf nach dem 30. 6. 2020 angeschaffte Gebäude); Z 496 (§ 10 Abs 5), Z 497 (§ 16 Abs 1 Z 7 und 7a, § 41 Abs 1 Z 12, Inkrafttreten 1.1.2027), Z 500 (§ 2 Abs 2, § 41 Abs 1), Z 502 (§ 67 Abs 8 lit e, 1.1.2028); Z 495 für das Arbeitsplatzpauschale in BetrieblicheMeldung."
     },
     {
       "kurz": "EStG 1988",
