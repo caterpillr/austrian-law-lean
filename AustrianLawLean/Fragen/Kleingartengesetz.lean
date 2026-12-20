@@ -92,4 +92,14 @@ theorem frage_flaechenanteil :
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = .nein := by
   decide
 
+open KlGG.Pachtzins in
+/-- **Frage:** Kann ich eine überhöhte Ablöse noch zurückfordern, wenn ich den überhöhten Pachtzins aus derselben Leistung noch nicht mehr zurückfordern kann?
+    **Antwort:** Nein. Die Frist der Ablöse (ein Jahr, § 11 Abs 5) endet nie nach der des Pachtzinses (drei Jahre, § 5 Abs 4, § 11 Abs 6): Ist der Pachtzins nicht mehr rückforderbar, ist es die Ablöse erst recht nicht. Umgekehrt kann der Pachtzins noch rückforderbar sein, wenn die Ablöse es nicht mehr ist. Beispiel (Leistung am 10. Mai 2027, Rückforderung am 11. Mai 2030). Annahme (Lesart): die Berechnung der Fristen nach § 902 ABGB, Verschiebung nach Art 5 EuFrÜb. Der allgemeine Satz: `KlGG.Pachtzins.pachtzins_nein_dann_abloese_nein`. -/
+theorem frage_ablose_nach_pachtzins :
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = .nein ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = .nein ∧
+    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .nein ∧
+    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .ja := by
+  decide
+
 end AustrianLawLean.Fragen.Kleingartengesetz
