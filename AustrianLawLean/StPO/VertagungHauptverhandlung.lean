@@ -80,9 +80,9 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 273
 * **OGH RS0087014** (`ECLI:AT:OGH0002:1981:RS0087014`, 11Os84/81; 9Os8/82; 13Os168/88; 13Os110/89; 15Os112/91; 12Os59/96; 1996-12-12; zu § 273): »Der Umstand, daß Abgabenbescheide der im § 55 FinStrG bezeichneten Art mit Beschwerden an den VfGH oder den VwGH bekämpft werden, berechtigt nicht zu einer "Unterbrechung" des gerichtlichen Finanzstrafverfahren bis zur Erledigung der außerordentlichen Rechtsmittel an die Gerichtshöfe des öffentlichen Rechtes; ein Erfolg eines außerordentlichen Rechtsmittels dieser Art wäre Grundlage für eine Wiederaufnahme des Strafverfahrens nach den §§ 222, 223 FinStrG.«
   Gelesen und nicht übernommen, siehe unten.
 * **OGH RS0132094** (`ECLI:AT:OGH0002:2018:RS0132094`, 14Os39/18v; 2018-07-03; zu § 276): »Eine Vertagung der Hauptverhandlung zum Zweck, Beweisergebnisse abzuwarten, die in einem anderen Strafverfahren erst gewonnen werden sollen, entspricht nicht dem Gesetz.«
-  Gerechnet in `VorbereitungHauptverhandlung.vertagungMoeglich` (eine Vertagung zum Abwarten von Beweisergebnissen aus einem anderen Strafverfahren entspricht nicht dem Gesetz), hier als Brücke `bruecke_vertagung_276`.
+  Gerechnet in `VorbereitungHauptverhandlung.vertagungMoeglich` (eine Vertagung zum Abwarten von Beweisergebnissen aus einem anderen Strafverfahren entspricht nicht dem Gesetz), hier als Eingabe von `vertagungNach276Moeglich`.
 * **OGH RS0124430** (`ECLI:AT:OGH0002:2009:RS0124430`, 7Bkd2/08; 2009-02-04; zu § 276): »Der - weder im Disziplinarstatut noch in der subsidiär sinngemäß anzuwendenden Strafprozessordnung (§ 77 Abs 3 DSt) vorgesehene - Unterbrechungsbeschluss stellt sich der Sache nach als Beschluss auf Vertagung der Disziplinarverhandlung auf unbestimmte Zeit (hier: bis zum Vorliegen der bezughabenden Entscheidung des Verfassungsgerichtshofs [§ 15 StPO]) im Sinne des § 276 StPO dar. Nach der dafür geltenden - hier gleichfalls sinngemäße anzuwendenden - Bestimmung des § 226 Abs 4 StPO steht jedoch gegen einen derartigen Beschluss ein Rechtsmittel nicht zu.«
-  Gerechnet in `VorbereitungHauptverhandlung.selbstaendigesRechtsmittel` (gegen den Vertagungsbeschluss steht ein Rechtsmittel nicht zu), hier als Brücke `bruecke_vertagung_276`.
+  Gerechnet in `VorbereitungHauptverhandlung.selbstaendigesRechtsmittel` (gegen den Vertagungsbeschluss steht ein Rechtsmittel nicht zu), hier als Eingabe von `rechtsmittelGegenVertagungNach276`.
 * **OGH RS0131476** (`ECLI:AT:OGH0002:2017:RS0131476`, 15Os137/16k; 2017-05-24; zu § 276): »Von der – vom Schöffensenat zu beschließenden – Abbrechung der Hauptverhandlung nach § 263 Abs 3 StPO ist die – der Entscheidung des Vorsitzenden obliegende – Vertagung der Hauptverhandlung nach § 276 StPO zu unterscheiden. Letztere hat nicht die in § 263 Abs 4 StPO genannte Konsequenz und führt (selbst wenn die Verhandlung gemäß § 276a StPO wiederholt wird) auch nicht zum Entfall der temporären Wirksamkeit der Anklageausdehnung.«
   Gerechnet in `anklageausdehnungEntfaelltDurch` (die Vertagung nach § 276 hat nicht die Folge des § 263 Abs 4 und führt, auch bei Wiederholung nach § 276a, nicht zum Entfall der temporären Wirksamkeit der Anklageausdehnung).
 * **OGH RS0098035** (`ECLI:AT:OGH0002:1984:RS0098035`, 11Os31/84; 10Os98/85 (10Os99/85); 12Os15/93; 15Os202/96; 15Os124/04; 15Os22/07k; 13Os9/10p; 14Os107/10g; 15Os50/12k; 13Os27/15t (13Os30/15h); 13Os68/15x; 14Os46/17x; 2017-05-30; zu § 276): »Gemäß § 193 Abs 5 StPO entfällt die zeitliche Beschränkung einer dort beschriebenen Untersuchungshaft mit dem Beginn der Hauptverhandlung endgültig und zwar auch dann, wenn die Hauptverhandlung vertagt wird - selbst wenn sie sodann gemäß § 276 a StPO neu durchzuführen ist - oder wenn die Sache durch das Rechtsmittelgericht an die erste Instanz zurückverwiesen wird - und sei es auch nach den §§ 468 Abs 1 Z 1 und 2, 489 Abs 1 StPO. Lediglich wenn das Gericht nach Verhandlungsbeginn gemäß § 276 StPO verfügt, dass die gesamte Strafsache wieder in die Phase des Ermittlungsverfahrens zurücktritt (Rückleitung an den Untersuchungsrichter), darf die Untersuchungshaft nur unter der Voraussetzung aufrecht erhalten werden, dass die gesetzliche Haftfrist (§ 193 Abs 3 und 4 StPO) noch nicht abgelaufen ist.«
@@ -140,27 +140,27 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
-**Spannung: Verhandlungsfähigkeit (RS0098977, RS0117395, RS0098980) – Modell folgt der dreiteiligen Fassung:** RS0098980 stellt für die Verhandlungsfähigkeit allein darauf ab, dass der Angeklagte ‚animo et corpore dem Verhandlungsverlauf folgen kann‘; RS0098977 und RS0117395 nennen daneben, sich verständlich zu äußern und die Rechte sinnvoll wahrzunehmen. Das Modell rechnet die Verhandlungsfähigkeit als Verbindung aller drei Fähigkeiten (`verhandlungsfaehig`), weil die beiden jüngeren Rechtssätze sie ausdrücklich verbinden und das Folgen-Können als Kern in jedem Fall verlangt wird; die beiden Fassungen unterscheiden sich nur, wenn jemand folgen, sich aber nicht verständlich äußern kann.
+**Spannung: Verhandlungsfähigkeit (RS0098977, RS0117395, RS0098980) – das Modell entscheidet nicht, die Lesart ist Eingabe:** RS0098980 stellt für die Verhandlungsfähigkeit allein darauf ab, dass der Angeklagte animo et corpore dem Verhandlungsverlauf folgen kann; RS0098977 und RS0117395 nennen daneben, sich verständlich zu äußern und die Rechte sinnvoll wahrzunehmen. Die beiden Fassungen gehen verschieden aus, wenn der Angeklagte folgen, sich aber nicht verständlich äußern oder seine Rechte nicht sinnvoll wahrnehmen kann. Alle drei Rechtssätze werden bis 2026 zitiert (RS0098977 und RS0098980 von 11Ns76/26d), keiner ist überholt. `verhandlungsfaehig` rechnet beide Sichten (Eingabe der engen Sicht); bei offener Lesart ist das Ergebnis in diesem Fall offen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Mehr als zwei Monate verstrichen‘ in § 276a Satz 2:** Das ist ein Zeitablauf, keine Frist zu einer Handlung; das Modell rechnet ihn mit `Datum.plusMonate` vom Tag der Vertagung und ohne Verschiebung nach § 84 Abs 1 Z 5 (kein Handlungsfristende). Die Wiederholung ist fällig, wenn der Tag der späteren Verhandlung nach dem Ablauf der zwei Monate liegt.
 * **‚Beide Teile … auf die Wiederholung wegen Überschreitung der Frist von zwei Monaten verzichten‘ in § 276a Satz 2:** Der Verzicht betrifft nach dem Wortlaut nur die Überschreitung der Zweimonatsfrist, nicht die Änderung der Zusammensetzung; das Modell wendet ihn nur auf die Fristüberschreitung an.
-* **‚Erkrankt der Angeklagte … in dem Maße, dass er ihr nicht weiter beiwohnen kann‘ in § 275 Satz 1:** Das Modell nimmt die Erkrankung als Eingabe (Wertung); wann die Verhandlungsfähigkeit fehlt, rechnet `verhandlungsfaehig`.
+* **‚Erkrankt der Angeklagte … in dem Maße, dass er ihr nicht weiter beiwohnen kann‘ in § 275 Satz 1:** Das Modell nimmt die Erkrankung als Eingabe (Wertung); wann die Verhandlungsfähigkeit fehlt, rechnet `verhandlungsfaehig` (beide Sichten).
 * **‚§ 197 Abs 2b gilt sinngemäß‘ in § 275 Satz 2:** Wie die Bestimmung über die Abbrechung des Ermittlungsverfahrens auf die Hauptverhandlung zu übertragen ist, sagt der Text nicht; das Modell nimmt die Übertragung als Lesart-Eingabe (`abbrechungWegenSchwererErkrankung`).
 * **‚Unverzügliche Herbeischaffung von Beweismitteln‘ in § 273 Satz 1:** Eine Zahl oder Frist nennt der Text nicht; die Erforderlichkeit ‚findet‘ der Vorsitzende nach seinem Ermessen und ist Eingabe.
 
 ## Befunde
 
 * **Unterbrechung und Vertagungsgründe (`unterbrechung_beispiele_273`):** Die Unterbrechung ist nur zur Erholung oder zur Herbeischaffung von Beweismitteln zulässig, nicht für eine Überlegungsfrist; das Fortsetzen an Sonn- und Feiertagen setzt einen dringenden Fall voraus; kein Anspruch auf Vertagung aus verspätetem Delegierungsantrag oder mangelndem Vertrauen.
-* **Verteidiger und Erkrankung (`verteidiger_beispiele_274`, `erkrankung_beispiele_275`):** Die Vertagung ist zu verfügen, wenn der Verteidiger ausfällt und kein anderer ohne Beeinträchtigung bestellbar ist; bei Erkrankung des Angeklagten, wenn er nicht einwilligt; die Verhandlungsfähigkeit braucht alle drei Fähigkeiten.
+* **Verteidiger und Erkrankung (`verteidiger_beispiele_274`, `erkrankung_beispiele_275`):** Die Vertagung ist zu verfügen, wenn der Verteidiger ausfällt und kein anderer ohne Beeinträchtigung bestellbar ist; bei Erkrankung des Angeklagten, wenn er nicht einwilligt; die Verhandlungsfähigkeit braucht nach der weiten Sicht alle drei Fähigkeiten, nach der engen nur das Folgen-Können (Lesart).
 * **Wiederholung (`wiederholung_beispiele_276a`):** Die Wiederholung folgt aus der Änderung der Zusammensetzung oder der Zweimonatsüberschreitung, außer bei beiderseitigem Verzicht; dann gilt die frühere Verhandlung nicht mehr, Anträge sind zu erneuern und frühere Nichtigkeiten entfallen.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Das Modell rechnet nicht, wer ‚Teil‘ im Sinn des § 276a ist (die Verfahrensbeteiligten, Eingabe).
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 51 Mutanten, 46 gültig, 43 getötet, 3 überlebt, 5 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Der Satz `bruecke_vertagung_276` hat keinen brechenden Mutanten: er prüft Definitionen anderer Module (`VorbereitungHauptverhandlung.vertagungMoeglich`, `selbstaendigesRechtsmittel`, `UnzustaendigkeitAusdehnung.abbruchDerHauptverhandlung`), die dort geprüft sind. Definitionen ohne gültigen Mutanten: `unterbrechungZulaessig`, `anspruchAufVertagung`, `kostenTraegtVerteidiger`, `hauptverhandlungDarfStattfinden`, `nichtigkeitWegenVerhandlungsunfaehigkeit`, `abbrechungWegenSchwererErkrankung`, `anklageausdehnungEntfaelltDurch`, `fortgesetzteVerhandlung`, `neudurchfuehrungWirksam`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 57 Mutanten, 52 gültig, 49 getötet, 3 überlebt, 5 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Definitionen ohne gültigen Mutanten: `unterbrechungZulaessig`, `anspruchAufVertagung`, `kostenTraegtVerteidiger`, `hauptverhandlungDarfStattfinden`, `nichtigkeitWegenVerhandlungsunfaehigkeit`, `abbrechungWegenSchwererErkrankung`, `anklageausdehnungEntfaelltDurch`, `fortgesetzteVerhandlung`, `neudurchfuehrungWirksam`.
 
 ## Nicht modelliert
 
@@ -169,7 +169,7 @@ Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 51 Mutanten, 46 gülti
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 273, 274, 275, 276, 276a StPO, OGH RS0098260, RS0120362, RS0097103, RS0119383, RS0098940, RS0097299, RS0098951, RS0098955, RS0098977, RS0098980, RS0117395, RS0098974, RS0097914, RS0097803, RS0098966, RS0132094, RS0124430, RS0131476, RS0117403, RS0129952, RS0099052, RS0099022, RS0099049, RS0098869, RS0099030, RS0099033, RS0130725 | `unterbrechung_beispiele_273`, `verteidiger_beispiele_274`, `erkrankung_beispiele_275`, `bruecke_vertagung_276`, `wiederholung_beispiele_276a`
+-- Modultabelle: §§ 273, 274, 275, 276, 276a StPO, OGH RS0098260, RS0120362, RS0097103, RS0119383, RS0098940, RS0097299, RS0098951, RS0098955, RS0098977, RS0098980, RS0117395, RS0098974, RS0097914, RS0097803, RS0098966, RS0132094, RS0124430, RS0131476, RS0117403, RS0129952, RS0099052, RS0099022, RS0099049, RS0098869, RS0099030, RS0099033, RS0130725 | `unterbrechung_beispiele_273`, `verteidiger_beispiele_274`, `erkrankung_beispiele_275`, `vertagung_beispiele_276`, `wiederholung_beispiele_276a`
 
 namespace AustrianLawLean.StPO.VertagungHauptverhandlung
 
@@ -307,10 +307,16 @@ theorem verteidiger_beispiele_274 :
 
 /-! ## § 275: Erkrankung des Angeklagten -/
 
-/-- Rechtsprechung (RS0098977, RS0098980, RS0117395) zu § 275: Die Verhandlungsfähigkeit ist die mit Blick auf die körperliche und geistige Verfassung zu beurteilende Fähigkeit des Angeklagten, dem Verlauf der Verhandlung zu folgen, sich verständlich zu äußern und seine Rechte sinnvoll wahrzunehmen (`ja`, wenn alle drei vorliegen; `nein`, wenn eine fehlt; `offen` sonst). Sie ist von der zivilrechtlichen Prozessfähigkeit und von der Beteiligungsfähigkeit des § 430 Abs 5 zu unterscheiden, siehe Spannungen.
+/-- Wählt je nach Lesart (`ja`: erste, `nein`: zweite Sicht) das Ergebnis; ist die Lesart offen, bleibt es offen, soweit die beiden Sichten verschieden ausgehen. -/
+def nachLesart (a b : Wertung) : Wertung → Wertung
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
+
+/-- Rechtsprechung (RS0098977, RS0098980, RS0117395) zu § 275: Die Verhandlungsfähigkeit ist die mit Blick auf die körperliche und geistige Verfassung zu beurteilende Fähigkeit des Angeklagten. Es gibt zwei Sichten, siehe Spannungen. Nach RS0098980 liegt sie vor, wenn der Angeklagte animo et corpore dem Verhandlungsverlauf folgen kann (enge Sicht: allein das Folgen-Können). Nach RS0098977 und RS0117395 ist es die Fähigkeit, dem Verlauf der Verhandlung zu folgen, sich verständlich zu äußern und seine Rechte sinnvoll wahrzunehmen (weite Sicht: alle drei, `ja`, wenn alle drei vorliegen, `nein`, wenn eine fehlt). Welche Sicht gilt, ist die Eingabe der engen Sicht (`ja`: eng; `nein`: weit; `offen`: beide rechnen, offen, soweit sie verschieden ausgehen, also wenn der Angeklagte folgen, sich aber nicht verständlich äußern oder seine Rechte nicht sinnvoll wahrnehmen kann). Die Verhandlungsfähigkeit ist von der zivilrechtlichen Prozessfähigkeit und von der Beteiligungsfähigkeit des § 430 Abs 5 zu unterscheiden.
     * Rechtsprechung zu § 275. -/
-def verhandlungsfaehig (folgenKoennen sichVerstaendlichAeussernKoennen rechteSinnvollWahrnehmenKoennen : Wertung) : Wertung :=
-  Wertung.und folgenKoennen (Wertung.und sichVerstaendlichAeussernKoennen rechteSinnvollWahrnehmenKoennen)
+def verhandlungsfaehig (engeSichtNachRS0098980Massgebend : Wertung) (folgenKoennen sichVerstaendlichAeussernKoennen rechteSinnvollWahrnehmenKoennen : Wertung) : Wertung :=
+  nachLesart folgenKoennen (Wertung.und folgenKoennen (Wertung.und sichVerstaendlichAeussernKoennen rechteSinnvollWahrnehmenKoennen)) engeSichtNachRS0098980Massgebend
 
 /-- Rechtsprechung (RS0097914) zu § 275: Bezüglich eines Angeklagten, dessen Verhandlungsfähigkeit nicht außer Zweifel steht, darf vor Behebung dieser Zweifel eine Hauptverhandlung nicht angeordnet werden, beziehungsweise ist die trotzdem angeordnete Hauptverhandlung zu vertagen (notwendige Bedingung: Steht die Verhandlungsfähigkeit nicht außer Zweifel (`nein`), ist die Hauptverhandlung `ausgeschlossen`; steht sie außer Zweifel (`ja`), sagt der Rechtssatz nichts: `nichtGeregelt`).
     * Rechtsprechung zu § 275. -/
@@ -344,10 +350,13 @@ def abbrechungWegenSchwererErkrankung (uebertragungAufDieHauptverhandlung : Wert
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-/-- Beispiele zu § 275: Die Verhandlungsfähigkeit braucht alle drei Fähigkeiten; bei Zweifeln darf die Hauptverhandlung nicht stattfinden; die Nichtigkeit braucht die unbegründete Ablehnung; die Vertagung bei Erkrankung ist ausgeschlossen, wenn der Angeklagte einwilligt, und die Fortsetzung ist dann zulässig; der Verweis auf § 197 Abs 2b (Brücke zu `AbbrechungErmittlungsverfahren.abzubrechen`). -/
+/-- Beispiele zu § 275: Die Verhandlungsfähigkeit braucht nach der weiten Sicht alle drei Fähigkeiten, nach der engen nur das Folgen-Können (bei offener Lesart offen, wenn die Sichten verschieden ausgehen); bei Zweifeln darf die Hauptverhandlung nicht stattfinden; die Nichtigkeit braucht die unbegründete Ablehnung; die Vertagung bei Erkrankung ist ausgeschlossen, wenn der Angeklagte einwilligt, und die Fortsetzung ist dann zulässig; der Verweis auf § 197 Abs 2b (Brücke zu `AbbrechungErmittlungsverfahren.abzubrechen`). -/
 theorem erkrankung_beispiele_275 :
-    verhandlungsfaehig .ja .ja .ja = .ja ∧ verhandlungsfaehig .nein .ja .ja = .nein ∧ verhandlungsfaehig .ja .nein .ja = .nein ∧
-    verhandlungsfaehig .ja .ja .nein = .nein ∧ verhandlungsfaehig .ja .offen .ja = .offen ∧ verhandlungsfaehig .nein .offen .offen = .nein ∧
+    verhandlungsfaehig .nein .ja .ja .ja = .ja ∧ verhandlungsfaehig .nein .nein .ja .ja = .nein ∧ verhandlungsfaehig .nein .ja .nein .ja = .nein ∧
+    verhandlungsfaehig .nein .ja .ja .nein = .nein ∧ verhandlungsfaehig .nein .ja .offen .ja = .offen ∧ verhandlungsfaehig .nein .nein .offen .offen = .nein ∧
+    verhandlungsfaehig .ja .ja .nein .nein = .ja ∧ verhandlungsfaehig .ja .nein .ja .ja = .nein ∧
+    verhandlungsfaehig .offen .ja .nein .ja = .offen ∧ verhandlungsfaehig .offen .ja .ja .ja = .ja ∧ verhandlungsfaehig .offen .nein .nein .nein = .nein ∧
+    verhandlungsfaehig .offen .nein .ja .ja = .nein ∧ verhandlungsfaehig .offen .offen .ja .ja = .offen ∧
     hauptverhandlungDarfStattfinden .ja = .nichtGeregelt ∧ hauptverhandlungDarfStattfinden .nein = .ausgeschlossen ∧ hauptverhandlungDarfStattfinden .offen = .offen ∧
     nichtigkeitWegenVerhandlungsunfaehigkeit .ja = .nichtGeregelt ∧ nichtigkeitWegenVerhandlungsunfaehigkeit .nein = .ausgeschlossen ∧
     nichtigkeitWegenVerhandlungsunfaehigkeit .offen = .offen ∧
@@ -378,14 +387,27 @@ def anklageausdehnungEntfaelltDurch (e : Verhandlungsende) : Ausgang :=
   | .abbrechungNach263Abs3 => .nichtGeregelt
   | .vertagungNach276 => .ausgeschlossen
 
-/-- Brücke zu § 226 für § 276: Für die Vertagung gilt § 226: Die Gründe und das Verbot, auf Beweisergebnisse aus einem anderen Strafverfahren zu warten (`VorbereitungHauptverhandlung.vertagungMoeglich`, RS0132094), und der Ausschluss eines selbständigen Rechtsmittels gegen den Vertagungsbeschluss (`VorbereitungHauptverhandlung.selbstaendigesRechtsmittel`, RS0124430).
+/-- § 276: Für die Vertagung der Hauptverhandlung gilt § 226. Die Vertagung der begonnenen Hauptverhandlung ist unter den Voraussetzungen des § 226 Abs 1 möglich: Eingabe ist das Ergebnis von `VorbereitungHauptverhandlung.vertagungMoeglich` (Gründe der Z 1 bis 4, mit dem Ausschluss des Abwartens auf Beweisergebnisse aus einem anderen Strafverfahren, RS0132094). Ist die Hauptverhandlung nicht begonnen, regelt § 226 die Vertagung unmittelbar und § 276 sagt nichts (`nichtGeregelt`).
     * @key p276/t1 -/
-theorem bruecke_vertagung_276 :
-    VorbereitungHauptverhandlung.vertagungMoeglich .sonstiger .ja .nein .nein .nein = .besteht ∧
-    VorbereitungHauptverhandlung.vertagungMoeglich .beweisergebnisAusAnderemVerfahrenAbwarten .ja .ja .ja .ja = .ausgeschlossen ∧
-    VorbereitungHauptverhandlung.selbstaendigesRechtsmittel .vertagungNachAbs1 true .nein = .ausgeschlossen ∧
-    anklageausdehnungEntfaelltDurch .vertagungNach276 = .ausgeschlossen ∧ anklageausdehnungEntfaelltDurch .abbrechungNach263Abs3 = .nichtGeregelt ∧
-    UnzustaendigkeitAusdehnung.abbruchDerHauptverhandlung true .ja = .besteht := by
+def vertagungNach276Moeglich (hauptverhandlungBegonnen : Bool) (vertagungNach226Abs1 : Ausgang) : Ausgang :=
+  if hauptverhandlungBegonnen then vertagungNach226Abs1 else .nichtGeregelt
+
+/-- § 276 mit § 226 Abs 4 und RS0124430: Gegen den Beschluss, mit dem die begonnene Hauptverhandlung vertagt wird, steht den Beteiligten ein selbständiges, die weitere Verhandlung hemmendes Rechtsmittel nicht zu (Eingabe ist das Ergebnis von `VorbereitungHauptverhandlung.selbstaendigesRechtsmittel`, `ausgeschlossen`); ohne begonnene Hauptverhandlung sagt § 276 nichts (`nichtGeregelt`).
+    * @key p276/t1 -/
+def rechtsmittelGegenVertagungNach276 (hauptverhandlungBegonnen : Bool) (rechtsmittelNach226Abs4 : Ausgang) : Ausgang :=
+  if hauptverhandlungBegonnen then rechtsmittelNach226Abs4 else .nichtGeregelt
+
+/-- Beispiele zu § 276: Die Gründe und der Ausschluss eines selbständigen Rechtsmittels des § 226 gelten für die Vertagung der begonnenen Hauptverhandlung (Brücke zu `VorbereitungHauptverhandlung.vertagungMoeglich`, RS0132094, und `VorbereitungHauptverhandlung.selbstaendigesRechtsmittel`, RS0124430); die Vertagung lässt die temporäre Wirksamkeit der Anklageausdehnung bestehen (RS0131476). -/
+theorem vertagung_beispiele_276 :
+    vertagungNach276Moeglich true (VorbereitungHauptverhandlung.vertagungMoeglich .sonstiger .ja .nein .nein .nein) = .besteht ∧
+    vertagungNach276Moeglich true (VorbereitungHauptverhandlung.vertagungMoeglich .beweisergebnisAusAnderemVerfahrenAbwarten .ja .ja .ja .ja) = .ausgeschlossen ∧
+    vertagungNach276Moeglich true (VorbereitungHauptverhandlung.vertagungMoeglich .sonstiger .nein .nein .nein .nein) = .nichtGeregelt ∧
+    vertagungNach276Moeglich true (VorbereitungHauptverhandlung.vertagungMoeglich .sonstiger .offen .nein .nein .nein) = .offen ∧
+    vertagungNach276Moeglich false (VorbereitungHauptverhandlung.vertagungMoeglich .sonstiger .ja .nein .nein .nein) = .nichtGeregelt ∧
+    rechtsmittelGegenVertagungNach276 true (VorbereitungHauptverhandlung.selbstaendigesRechtsmittel .vertagungNachAbs1 true .nein) = .ausgeschlossen ∧
+    rechtsmittelGegenVertagungNach276 true (VorbereitungHauptverhandlung.selbstaendigesRechtsmittel .vertagungNachAbs1 false .nein) = .nichtGeregelt ∧
+    rechtsmittelGegenVertagungNach276 false (VorbereitungHauptverhandlung.selbstaendigesRechtsmittel .vertagungNachAbs1 true .nein) = .nichtGeregelt ∧
+    anklageausdehnungEntfaelltDurch .vertagungNach276 = .ausgeschlossen ∧ anklageausdehnungEntfaelltDurch .abbrechungNach263Abs3 = .nichtGeregelt := by
   decide
 
 /-! ## § 276a: Wiederholung der Hauptverhandlung -/

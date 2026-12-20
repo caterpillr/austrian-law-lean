@@ -1,4 +1,5 @@
 import AustrianLawLean.StPO.Verfahrensstellen
+import AustrianLawLean.StGB.BedingteNachsicht
 import AustrianLawLean.StVG.BedingteEntlassung
 
 /-!
@@ -6,7 +7,7 @@ import AustrianLawLean.StVG.BedingteEntlassung
 
 Fassung: RIS, geltende Fassung vom 20. Dezember 2026, CC BY 4.0, StPO (Gesetzesnummer `10002326`): § 265 (`NOR40093937`), § 265a (`NOR12030573`), § 265b (`NOR12030574`), § 265c (`NOR12030575`), § 266 (`NOR40164033`).
 
-Das Modul rechnet, **wann das erkennende Gericht den Rest einer Freiheitsstrafe bedingt nachsieht, weil die zeitlichen Voraussetzungen der bedingten Entlassung schon im Zeitpunkt des Urteils vorliegen** (§ 265 Abs 1: Anrechnung von Vorhaft, Auslandsstrafe und verbüßtem Teil, Hälfte und mindestens drei Monate, Brücke zu `StVG.BedingteEntlassung`), **welches Gericht in welchem Zeitpunkt zuständig ist** (RS0116527, RS0126239, RG0000191) und **wann das Gericht im Urteil ausspricht, dass der elektronisch überwachte Hausarrest für einen bestimmten Zeitraum nicht in Betracht kommt** (§ 266: Voraussetzungen, Höchstzeitraum nach § 46 Abs 1 StGB, Aufhebung bei nachträglichen Umständen). Die §§ 265a, 265b und 265c sind aufgehoben.
+Das Modul rechnet, **wann das erkennende Gericht den Rest einer Freiheitsstrafe bedingt nachsieht, weil die zeitlichen Voraussetzungen der bedingten Entlassung schon im Zeitpunkt des Urteils vorliegen** (§ 265 Abs 1: Anrechnung von Vorhaft, Auslandsstrafe und verbüßtem Teil, Hälfte und mindestens drei Monate, Brücke zu `StVG.BedingteEntlassung`), **welches Gericht in welchem Zeitpunkt zuständig ist** (RS0116527, RS0126239, RG0000191) und **wann das Gericht im Urteil ausspricht, dass der elektronisch überwachte Hausarrest für einen bestimmten Zeitraum nicht in Betracht kommt** (§ 266: Voraussetzungen, Prognosemaßstab nach § 43 Abs 1 StGB, Höchstzeitraum nach § 46 Abs 1 StGB, Anfechtung mit Berufung, Aufhebung bei nachträglichen Umständen). Die §§ 265a, 265b und 265c sind aufgehoben.
 
 Zitate:
 * **§ 265 StPO:**
@@ -116,26 +117,26 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 * **‚Zeitliche Voraussetzungen … infolge Anrechnung‘ in § 265 Abs 1 Satz 1:** Das Modell rechnet die zeitlichen Voraussetzungen als Hälfte der Strafe, mindestens drei Monate, mit der Summe aus Vorhaft, im Ausland verbüßter Strafe und verbüßtem Teil nach §§ 31, 40 StGB als angerechneter Zeit (`StVG.BedingteEntlassung.haelfteErreicht`, `dreiMonateTage`); den Beginn der Drei-Monats-Rechnung nimmt es als Eingabe.
 * **‚Längstens für den im § 46 Abs 1 StGB genannten Zeitraum‘ in § 266 Abs 1 Satz 1:** Das Modell liest den Zeitraum als die Zeit bis zur Hälfte der Strafe, mindestens drei Monate (derselbe Zeitraum wie bei der bedingten Entlassung); ein längerer Zeitraum ist ausgeschlossen (Obergrenze).
 * **‚Dem Sinne nach‘ in § 265 Abs 2:** Das Modell nimmt die sinngemäße Geltung des 24. Hauptstücks als Lesart-Eingabe (sinngemaessAnwendbar); das 24. Hauptstück selbst ist in diesem Paket nicht gerechnet.
+* **‚§ 43 Abs. 1 letzter Satz StGB‘ in § 266 Abs 1 Satz 2:** § 43 Abs 1 StGB hat im Repo zwei Sätze; ‚letzter Satz‘ ist Satz 2 (die Gesichtspunkte Art der Tat, Person des Rechtsbrechers, Grad der Schuld, Vorleben, Verhalten nach der Tat). Das Modell liest die sinngemäße Geltung so, dass diese Gesichtspunkte in die beiden Wertungen des Satzes 1 eingehen, und rechnet den Maßstab über die gespiegelte Prognose von `StGB.BedingteNachsicht.nachsicht43` (`hausarrestAusschlussNachMassstab43`); ob der Verweis auch Satz 1 des § 43 Abs 1 (die Prognosefrage) mitmeint, sagt der Wortlaut nicht.
 * **‚Oder‘ in § 266 Abs 1 Satz 1:** Das Modell liest die beiden Voraussetzungen (nicht genügende Abhaltung, Vollstreckung in der Anstalt) als gleichrangige Gründe, von denen jeder genügt.
 
 ## Befunde
 
 * **Nachsicht im Urteil (`nachsicht_beispiele_265`):** Die Voraussetzungen liegen bei Hälfte und mindestens drei Monaten angerechneter Zeit vor; das erkennende Gericht und das Rechtsmittelgericht entscheiden, nicht das Vollzugsgericht; mit Berufungsanmeldung und Strafantritt kommt keine bedingte Entlassung in Betracht.
 * **Hausarrest (`hausarrest_beispiele_266`):** Der Ausspruch ist möglich, wenn eine der Voraussetzungen vorliegt und der Zeitraum nicht über die Hälfte der Strafe (mindestens drei Monate) hinausgeht; nachträgliche Umstände heben ihn auf.
+* **Maßstab und Anfechtung (`hausarrest_beispiele_266`):** Die Prognose nach § 43 StGB steht gespiegelt (genügt die Androhung und bedarf es nicht der Vollstreckung, fehlt jede Voraussetzung des Ausspruchs); die fünf Gesichtspunkte sind zu berücksichtigen; Ausspruch und Unterbleiben sind mit Berufung anfechtbar.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Das Modell rechnet nicht, ob die übrigen Voraussetzungen des § 46 StGB (Prognose) vorliegen.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 25 Mutanten, 25 gültig, 23 getötet, 2 überlebt, 0 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Der echte Überlebende des ersten Laufs (`≤` statt `<` bei der Drei-Monats-Grenze in `zeitlicheVoraussetzungenErreicht`) ist durch Beispiele an der Grenze (180 Tage Strafe, 90 und 89 Tage angerechnet) getötet. Definitionen ohne gültigen Mutanten: `nachsichtNachParagraph265`, `hauptstueck24Gilt`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026, nach dem Review): 27 Mutanten, 26 gültig, 24 getötet, 2 überlebt, 1 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Der echte Überlebende des ersten Laufs (`≤` statt `<` bei der Drei-Monats-Grenze in `zeitlicheVoraussetzungenErreicht`) ist durch Beispiele an der Grenze (180 Tage Strafe, 90 und 89 Tage angerechnet) getötet. Definitionen ohne gültigen Mutanten: `nachsichtNachParagraph265`, `hauptstueck24Gilt`, `Prognosegesichtspunkt.beruecksichtigen`, `berufungGegenAusspruch` (Aufzählungen und `match`).
 
 ## Nicht modelliert
 
 * @nicht-modelliert p265a/t1: Aufhebungsvermerk (BGBl. Nr. 423/1974, Art. I Z. 82) ohne Rechtsinhalt.
 * @nicht-modelliert p265b/t1: Aufhebungsvermerk ohne Rechtsinhalt.
 * @nicht-modelliert p265c/t1: Aufhebungsvermerk (BGBl. Nr. 423/1974, Art. I Z. 82) ohne Rechtsinhalt.
-* @nicht-modelliert p266/abs1/satz2: Verweis auf den Prognosemaßstab des § 43 Abs 1 letzter Satz StGB (hier nur zitiert, nicht abgefragt), der keine Zahl, Frist oder Ausnahme vorschreibt, sondern die Wertung der Eingabe zu Satz 1 lenkt.
-* @nicht-modelliert p266/abs1/satz3: Anfechtbarkeit des Ausspruchs oder seines Unterbleibens mit Berufung (zugunsten und zum Nachteil des Angeklagten) ohne Voraussetzung, Zahl, Frist oder Ausnahme; die Berufung selbst steht in den Rechtsmittelvorschriften.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -164,7 +165,7 @@ def bedingteNachsichtDesStrafrests (zeitlicheVoraussetzungenImUrteil uebrigeVora
   vonWertungHinreichend (Wertung.und zeitlicheVoraussetzungenImUrteil uebrigeVoraussetzungenNachParagraph46)
 
 /-- Der Zeitpunkt, zu dem die zeitlichen Voraussetzungen der bedingten Entlassung vorliegen. -/
-inductive Zeitpunkt where
+inductive Voraussetzungszeitpunkt where
   /-- Im Zeitpunkt des Urteils. -/
   | urteil
   /-- Im Zeitpunkt der Entscheidung über die Nichtigkeitsbeschwerde oder Berufung. -/
@@ -176,7 +177,7 @@ inductive Zeitpunkt where
   deriving DecidableEq, Repr
 
 /-- Welches Gericht entscheidet. -/
-inductive Gericht where
+inductive Entscheidungsgericht where
   | erkennendesGericht
   | rechtsmittelgericht
   | vollzugsgericht
@@ -184,14 +185,14 @@ inductive Gericht where
 
 /-- Rechtsprechung (RS0116527, RS0126239) zu § 265 Abs 1: Im Zeitpunkt des Urteils entscheidet das erkennende Gericht, im Zeitpunkt der Entscheidung über die Nichtigkeitsbeschwerde oder Berufung das Rechtsmittelgericht (Abs 1 Satz 1 und 2); treten die zeitlichen Voraussetzungen nach dem Urteil erster Instanz, aber vor der Einleitung des Strafvollzugs ein, ist in analoger Anwendung des § 265 das erkennende Gericht zuständig; nach dem Beginn des Strafvollzugs entscheidet das Vollzugsgericht, das § 265 Abs 1 nicht analog anwendet.
     * Rechtsprechung zu § 265 Abs 1. -/
-def zustaendigesGericht : Zeitpunkt → Gericht
+def zustaendigesGericht : Voraussetzungszeitpunkt → Entscheidungsgericht
   | .urteil | .nachUrteilVorBeginnDesStrafvollzugs => .erkennendesGericht
   | .entscheidungUeberNichtigkeitsbeschwerdeOderBerufung => .rechtsmittelgericht
   | .nachBeginnDesStrafvollzugs => .vollzugsgericht
 
 /-- § 265 Abs 1 Satz 2 mit RS0116527 und RS0126239: Gleiches gilt, wenn die Voraussetzungen im Zeitpunkt der Entscheidung über die Nichtigkeitsbeschwerde oder Berufung vorliegen; ebenso (analog) vor der Einleitung des Strafvollzugs. Nach dem Beginn des Strafvollzugs wendet das Vollzugsgericht § 265 nicht analog an (`ausgeschlossen`). Sonst entspricht der Ausgang dem von `bedingteNachsichtDesStrafrests` (Eingabe voraussetzungen).
     * @key p265/abs1/satz2 -/
-def nachsichtNachParagraph265 (z : Zeitpunkt) (voraussetzungen : Ausgang) : Ausgang :=
+def nachsichtNachParagraph265 (z : Voraussetzungszeitpunkt) (voraussetzungen : Ausgang) : Ausgang :=
   match z with
   | .nachBeginnDesStrafvollzugs => .ausgeschlossen
   | _ => voraussetzungen
@@ -249,18 +250,56 @@ def zeitraumImRahmen (gesamtTage zeitraumTage : Nat) (beginn : Datum) : Bool :=
   | 0 => true
   | z + 1 => !(haelfteErreicht gesamtTage z && decide (dreiMonateTage beginn ≤ z))
 
-/-- § 266 Abs 1 Satz 1: Das Gericht kann im Strafurteil aussprechen, dass eine Anhaltung im elektronisch überwachten Hausarrest für einen bestimmten, längstens für den im § 46 Abs 1 StGB genannten Zeitraum nicht in Betracht kommt, wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass eine solche Anhaltung nicht genügen werde, um den Verurteilten von weiteren strafbaren Handlungen abzuhalten, oder es ausnahmsweise der Vollstreckung der Strafe in der Anstalt bedarf, um der Begehung strafbarer Handlungen durch andere entgegenzuwirken. Eine der beiden Voraussetzungen genügt (`besteht`; sonst `nichtGeregelt`); ein längerer Zeitraum ist ausgeschlossen (`ausgeschlossen`, Obergrenze). Eingabe `zeitraumImRahmen` ist das Ergebnis von `zeitraumImRahmen`.
+/-- § 266 Abs 1 Satz 1: Das Gericht kann im Strafurteil aussprechen, dass eine Anhaltung im elektronisch überwachten Hausarrest für einen bestimmten, längstens für den im § 46 Abs 1 StGB genannten Zeitraum nicht in Betracht kommt, wenn auf Grund bestimmter Tatsachen anzunehmen ist, dass eine solche Anhaltung nicht genügen werde, um den Verurteilten von weiteren strafbaren Handlungen abzuhalten, oder es ausnahmsweise der Vollstreckung der Strafe in der Anstalt bedarf, um der Begehung strafbarer Handlungen durch andere entgegenzuwirken. Eine der beiden Voraussetzungen genügt (`besteht`; sonst `nichtGeregelt`); ein längerer Zeitraum ist ausgeschlossen (`ausgeschlossen`, Obergrenze). Die Eingabe zeitraumImRahmenDesParagraph46 ist das Ergebnis von `zeitraumImRahmen`.
     * @key p266/abs1/satz1 -/
 def hausarrestAusschlussAusspruch (anhaltungGenuegtNichtZurAbhaltung anstaltsvollstreckungAusnahmsweiseNoetig : Wertung) (zeitraumImRahmenDesParagraph46 : Bool) : Ausgang :=
   if zeitraumImRahmenDesParagraph46 then vonWertungHinreichend (Wertung.oder anhaltungGenuegtNichtZurAbhaltung anstaltsvollstreckungAusnahmsweiseNoetig)
   else .ausgeschlossen
+
+/-- Die Gesichtspunkte der Prognose nach § 43 Abs 1 Satz 2 StGB. -/
+inductive Prognosegesichtspunkt where
+  | artDerTat
+  | personDesRechtsbrechers
+  | gradDerSchuld
+  | vorleben
+  | verhaltenNachDerTat
+  /-- Ein sonstiger Gesichtspunkt (der Katalog ist nicht abschließend). -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 266 Abs 1 Satz 2: Der Satz verweist auf den letzten Satz des § 43 Abs 1 StGB; das ist dort Satz 2, der die Gesichtspunkte der Prognose nennt (Art der Tat, Person des Rechtsbrechers, Grad der Schuld, Vorleben, Verhalten nach der Tat). Die Gesichtspunkte sind zu berücksichtigen (`besteht`); der Katalog ist nicht abschließend („insbesondere“), für einen anderen Gesichtspunkt sagt der Satz nichts (`nichtGeregelt`).
+    * @key p266/abs1/satz2 -/
+def Prognosegesichtspunkt.beruecksichtigen : Prognosegesichtspunkt → Ausgang
+  | .artDerTat | .personDesRechtsbrechers | .gradDerSchuld | .vorleben | .verhaltenNachDerTat => .besteht
+  | .anderer => .nichtGeregelt
+
+/-- § 266 Abs 1 Satz 2: Der Maßstab des § 43 Abs 1 StGB gilt sinngemäß. Die Prognose der bedingten Nachsicht (`StGB.BedingteNachsicht.nachsicht43`: spezial = die Androhung genügt, general = es bedarf nicht der Vollstreckung) steht beim Hausarrest-Ausspruch gespiegelt: Die erste Voraussetzung des Satzes 1 (die Anhaltung genügt nicht) ist das Gegenteil von spezial, die zweite (es bedarf der Vollstreckung in der Anstalt) das Gegenteil von general. Die Gesichtspunkte des Satzes 2 gehen in diese beiden Wertungen ein. Das Ergebnis ist das von `hausarrestAusschlussAusspruch`.
+    * @key p266/abs1/satz2 -/
+def hausarrestAusschlussNachMassstab43 (anhaltungGenuegtZurAbhaltung vollstreckungInAnstaltUnnoetig : Wertung) (zeitraumImRahmenDesParagraph46 : Bool) : Ausgang :=
+  hausarrestAusschlussAusspruch (Wertung.nicht anhaltungGenuegtZurAbhaltung) (Wertung.nicht vollstreckungInAnstaltUnnoetig) zeitraumImRahmenDesParagraph46
+
+/-- Was an einem Hausarrest-Ausspruch angefochten wird. -/
+inductive Anfechtungsgegenstand where
+  /-- Der Ausspruch nach Abs 1 Satz 1. -/
+  | ausspruch
+  /-- Das Unterbleiben des Ausspruchs. -/
+  | unterbleibenDesAusspruchs
+  /-- Etwas anderes. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 266 Abs 1 Satz 3: Der Ausspruch oder sein Unterbleiben bildet einen Teil des Ausspruchs über die Strafe und kann zugunsten und zum Nachteil des Angeklagten mit Berufung angefochten werden (`besteht` für den Ausspruch und sein Unterbleiben, gleich in welche Richtung; für anderes sagt der Satz nichts, `nichtGeregelt`).
+    * @key p266/abs1/satz3 -/
+def berufungGegenAusspruch : Anfechtungsgegenstand → Ausgang
+  | .ausspruch | .unterbleibenDesAusspruchs => .besteht
+  | .anderes => .nichtGeregelt
 
 /-- § 266 Abs 2: Wenn nachträglich Umstände eintreten oder bekannt werden, bei deren Vorliegen im Zeitpunkt des Urteils kein Ausspruch nach Abs 1 gefällt worden wäre, so hat das Gericht diesen aufzuheben (hinreichende Bedingung: beide Wertungen `ja`, dann `besteht`; sonst `nichtGeregelt`; offen bleibt `offen`).
     * @key p266/abs2 -/
 def ausspruchAufzuheben (umstaendeNachtraeglichEingetretenOderBekannt keinAusspruchWaereGefaellt : Wertung) : Ausgang :=
   vonWertungHinreichend (Wertung.und umstaendeNachtraeglichEingetretenOderBekannt keinAusspruchWaereGefaellt)
 
-/-- Beispiele zu § 266: Bei 360 Tagen Strafe und Beginn 1. Jänner 2026 sind bis zu 180 Tage zulässig (Hälfte), 181 nicht; bei 100 Tagen sind es 90 Tage (drei Monate), 91 nicht; eine der beiden Voraussetzungen genügt, ein zu langer Zeitraum schließt den Ausspruch aus; nachträgliche Umstände heben ihn auf. -/
+/-- Beispiele zu § 266: Bei 360 Tagen Strafe und Beginn 1. Jänner 2026 sind bis zu 180 Tage zulässig (Hälfte), 181 nicht; bei 100 Tagen sind es 90 Tage (drei Monate), 91 nicht; eine der beiden Voraussetzungen genügt, ein zu langer Zeitraum schließt den Ausspruch aus; der Maßstab des § 43 StGB spiegelt `nachsicht43` (genügt die Androhung und bedarf es nicht der Vollstreckung, fehlen beide Voraussetzungen); die Gesichtspunkte sind zu berücksichtigen; Ausspruch und Unterbleiben sind mit Berufung anfechtbar; nachträgliche Umstände heben ihn auf. -/
 theorem hausarrest_beispiele_266 :
     zeitraumImRahmen 360 180 ⟨2026, 1, 1⟩ = true ∧ zeitraumImRahmen 360 181 ⟨2026, 1, 1⟩ = false ∧
     zeitraumImRahmen 100 90 ⟨2026, 1, 1⟩ = true ∧ zeitraumImRahmen 100 91 ⟨2026, 1, 1⟩ = false ∧
@@ -271,6 +310,14 @@ theorem hausarrest_beispiele_266 :
     hausarrestAusschlussAusspruch .ja .ja false = .ausgeschlossen ∧
     hausarrestAusschlussAusspruch .ja .nein (zeitraumImRahmen 360 180 ⟨2026, 1, 1⟩) = .besteht ∧
     hausarrestAusschlussAusspruch .ja .nein (zeitraumImRahmen 360 181 ⟨2026, 1, 1⟩) = .ausgeschlossen ∧
+    Prognosegesichtspunkt.beruecksichtigen .artDerTat = .besteht ∧ Prognosegesichtspunkt.beruecksichtigen .personDesRechtsbrechers = .besteht ∧
+    Prognosegesichtspunkt.beruecksichtigen .gradDerSchuld = .besteht ∧ Prognosegesichtspunkt.beruecksichtigen .vorleben = .besteht ∧
+    Prognosegesichtspunkt.beruecksichtigen .verhaltenNachDerTat = .besteht ∧ Prognosegesichtspunkt.beruecksichtigen .anderer = .nichtGeregelt ∧
+    hausarrestAusschlussNachMassstab43 .nein .ja true = .besteht ∧ hausarrestAusschlussNachMassstab43 .ja .nein true = .besteht ∧
+    hausarrestAusschlussNachMassstab43 .ja .ja true = .nichtGeregelt ∧ hausarrestAusschlussNachMassstab43 .ja .offen true = .offen ∧
+    hausarrestAusschlussNachMassstab43 .nein .nein false = .ausgeschlossen ∧
+    StGB.BedingteNachsicht.nachsicht43 6 false false .ja .ja = .ja ∧ StGB.BedingteNachsicht.nachsicht43 6 false false .nein .ja = .nein ∧
+    berufungGegenAusspruch .ausspruch = .besteht ∧ berufungGegenAusspruch .unterbleibenDesAusspruchs = .besteht ∧ berufungGegenAusspruch .anderes = .nichtGeregelt ∧
     ausspruchAufzuheben .ja .ja = .besteht ∧ ausspruchAufzuheben .ja .nein = .nichtGeregelt ∧ ausspruchAufzuheben .nein .ja = .nichtGeregelt ∧
     ausspruchAufzuheben .ja .offen = .offen := by
   decide +kernel

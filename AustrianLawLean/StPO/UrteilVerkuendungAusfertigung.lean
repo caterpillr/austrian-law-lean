@@ -63,7 +63,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 268
 * **OGH RS0130724** (`ECLI:AT:OGH0002:2016:RS0130724`, 15Os182/15a (15Os15/16v); 2016-03-14; zu § 268): »Der Oberste Gerichtshof ist bei seiner Entscheidung über eine von der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes behauptete Abweichung des verkündeten Urteils von der Beschlussfassung des Schöffengerichts an den Inhalt des Beratungsprotokolls nicht gebunden.«
   Gelesen und nicht übernommen, siehe unten.
 * **OGH RS0098856** (`ECLI:AT:OGH0002:1963:RS0098856`, 11Os47/63; 12Os156/83; 1984-12-06; zu § 269): »Im Falle einer auf die §§ 269 und 341 StPO gestützten Urteilsverkündung in Abwesenheit des Angeklagten müssen die Voraussetzungen des § 427 StPO nicht erfüllt sein.«
-  Gerechnet in `voraussetzungenDesParagraph427Noetig` (bei einer auf §§ 269 und 341 gestützten Urteilsverkündung in Abwesenheit des Angeklagten müssen die Voraussetzungen des § 427 nicht erfüllt sein; Entscheidung von 1984).
+  Gerechnet in `voraussetzungenDesParagraph427Noetig` (bei einer auf §§ 269 und 341 gestützten Urteilsverkündung in Abwesenheit des Angeklagten müssen die Voraussetzungen des § 427 nicht erfüllt sein; Entscheidungen von 1963 und 1984 zur früheren Fassung, nicht gegen §§ 341 und 427 von heute geprüft: Lesart als Eingabe).
 * **OGH RS0123008** (`ECLI:AT:OGH0002:2007:RS0123008`, 13Os73/07w; 2007-06-20; zu § 269): »§ 284 Abs 1 zweiter Satz StPO stellt im auffallenden Unterschied zu § 466 Abs 2 StPO gezielt nur auf Abwesenheit des Angeklagten oder Betroffenen (§ 430 Abs 2 StPO) bei der Urteilsverkündung infolge seiner aus Gründen der Sitzungspolizei veranlassten Entfernung ab (WK-StPO § 284 Rz 3).«
   Gelesen und nicht übernommen, siehe unten.
 * **OGH RS0086856** (`ECLI:AT:OGH0002:1961:RS0086856`, 8Os174/61; 1961-09-20; zu § 269): »Bei einem in Anwesenheit des gehörig geladenen Angeklagten durchgeführten Finanzstrafverfahrens, bei dem sich der durch einen gewählten und ordnungsgemäß ausgewiesenen Verteidiger vertretene Angeklagte eigenmächtig vor der Urteilsverkündigung entfernt hat, kann das Urteil gegenüber dem Angeklagten durch Zustellung an den ausgewiesenen Verteidiger wirksam gemacht und damit der Lauf der Rechtsmittelfristen und überhaupt der daran sich anschließenden Fristen in Gang gesetzt werden.«
@@ -109,19 +109,20 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 * **‚Die nicht die im § 260 Abs 1 Z 1 bis 3 und Abs 2 erwähnten Punkte betreffen‘ in § 270 Abs 3 Satz 1:** Der Text lässt offen, ob der Relativsatz auch die Schreib- und Rechenfehler erfasst oder nur die Formgebrechen und Auslassungen (‚ferner solche … die‘). Das Modell nimmt die Lesart als Eingabe (`Lesart`).
 * **‚Allenfalls nach Anhörung der Beteiligten‘ in § 270 Abs 3 Satz 1:** Das Modell rechnet die Anhörung nicht; der Text macht sie nicht zur Voraussetzung der Berichtigung.
 * **‚Verzichten die Beteiligten … oder melden sie … kein Rechtsmittel an‘ in § 270 Abs 4 Satz 1:** Das Modell nimmt das als eine Wertung der gesamten Beteiligten (`ja`, wenn alle verzichten oder keines anmelden).
-* **‚Binnen vier Wochen vom Tage der Verkündung‘ in § 270 Abs 1:** Das Modell rechnet die Frist als 28 Tage nach `Fristberechnung84.wochenfristEnde`; der Tag der Verkündung zählt nicht mit.
+* **‚Binnen vier Wochen vom Tage der Verkündung‘ in § 270 Abs 1:** Das Modell rechnet die Frist als 28 Tage nach `Fristberechnung84.wochenfristEnde`; der Tag der Verkündung zählt nicht mit. Es ist eine Frist für das Gericht (Ordnungsvorschrift, der Text nennt keine Rechtsfolge der Überschreitung); § 84 Abs 1 gilt nach seinem Wortlaut für alle Fristen der StPO, die Verschiebung auf den nächsten Werktag ist deshalb mitgerechnet (Lesart). Der Satz `ausfertigung_beispiele_270` zeigt das Ende mit Verschiebung (Neujahr), eine Rechtsfolge der Überschreitung wird nicht gerechnet.
+* **Rechtssatz RS0098856 zu § 269 (Entscheidungen von 1963 und 1984):** Die Bezugsnormen §§ 341 und 427 haben heute einen anderen Inhalt (§ 341: Verkündung im Verfahren vor dem Geschworenengericht, § 427 Abs 1: Hauptverhandlung in Abwesenheit des Angeklagten bei Vergehen); die Übertragung des Rechtssatzes ist nicht geprüft. Das Modell führt ihn als Lesart-Eingabe (`voraussetzungenDesParagraph427Noetig`), nicht als hartes Ergebnis.
 
 ## Befunde
 
 * **Verkündung und Belehrung (`verkuendung_beispiele_268`):** Die Verkündung ist nur dann vollständig, wenn alle Bestandteile vorliegen; die Belehrung genügt nur vollständig und, bei Dolmetschrecht, übersetzt; die Anmeldefrist beträgt drei Tage; die Abweichung vom Beschluss ist nur mit der Nichtigkeitsbeschwerde zur Wahrung des Gesetzes anzufechten.
 * **Abwesenheit (`abwesenheit_beispiele_269`):** Der Vorsitzende hat drei Möglichkeiten, die der Fall allein nicht aufrechnet; die Voraussetzungen des § 427 entfallen.
-* **Ausfertigung (`ausfertigung_beispiele_270`, `berichtigung_beispiele_270`, `gekuerzt_beispiele_270`):** Die Frist endet nach 28 Tagen mit Verschiebung auf einen Werktag; die Bestandteile hängen von der Urteilsart ab; nach der Verkündung nur im Rechtsmittelweg; die gekürzte Ausfertigung scheidet bei langer Strafe und vorbeugender Maßnahme aus.
+* **Ausfertigung (`ausfertigung_beispiele_270`, `berichtigung_beispiele_270`, `gekuerzt_beispiele_270`):** Die Frist endet nach 28 Tagen mit Verschiebung auf einen Werktag; die Bestandteile hängen von der Urteilsart ab; nach der Verkündung nur im Rechtsmittelweg; die Beschwerde gegen die Berichtigung ist binnen vierzehn Tagen einzubringen; die gekürzte Ausfertigung scheidet bei langer Strafe und vorbeugender Maßnahme aus.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Die Rechtsprechung zur Beweiswürdigung im Urteil (Begründungsmängel) ist nur soweit gerechnet, als sie eine Voraussetzung und Rechtsfolge nennt.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 66 Mutanten, 64 gültig, 63 getötet, 1 überlebt, 2 ungültig. Der eine Überlebende vertauscht die Operanden von `Wertung.und` in `begruendungGenuegt`; er ist gleichwertig. Der Satz `bruecke_ogh_270` hat keinen brechenden Mutanten: er prüft `Schuldspruch.oghEntscheidetAuchUeberBeschwerde`, das dort geprüft ist. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenMangelsDerVerkuendung`, `abweichungAnfechtbarMit`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 84 Mutanten, 76 gültig, 75 getötet, 1 überlebt, 8 ungültig. Der eine Überlebende vertauscht die Operanden von `Wertung.und` in `begruendungGenuegt`; er ist gleichwertig. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenMangelsDerVerkuendung`, `abweichungAnfechtbarMit`.
 
 ## Nicht modelliert
 
@@ -245,7 +246,7 @@ theorem verkuendung_beispiele_268 :
 /-! ## § 269: Abwesenheit des Angeklagten bei der Verkündung -/
 
 /-- Was der Vorsitzende bei Abwesenheit anordnen kann. -/
-inductive Massnahme where
+inductive Abwesenheitsmassnahme where
   /-- Der Angeklagte wird zur Verkündung vorgeführt. -/
   | vorfuehren
   /-- Das Urteil wird ihm durch einen abgeordneten Richter mündlich eröffnet. -/
@@ -258,29 +259,35 @@ inductive Massnahme where
 
 /-- § 269: Hat sich der Angeklagte zur Urteilsverkündung nicht eingefunden, so kann der Vorsitzende ihn zu diesem Zweck vorführen lassen oder anordnen, dass ihm das Urteil entweder durch einen hierzu abgeordneten Richter mündlich eröffnet oder in Abschrift zugestellt werde: Jede der drei Maßnahmen ist zulässig (`besteht`), wenn der Angeklagte sich nicht eingefunden hat; für andere Maßnahmen und bei Anwesenheit sagt der Paragraph nichts (`nichtGeregelt`).
     * @key p269/t1 -/
-def massnahmeBeiAbwesenheit (angeklagterHatSichNichtEingefunden : Bool) (m : Massnahme) : Ausgang :=
+def massnahmeBeiAbwesenheit (angeklagterHatSichNichtEingefunden : Bool) (m : Abwesenheitsmassnahme) : Ausgang :=
   if angeklagterHatSichNichtEingefunden then
     (match m with
       | .vorfuehren | .muendlicheEroeffnungDurchAbgeordnetenRichter | .zustellungInAbschrift => .besteht
       | .andere => .nichtGeregelt)
   else .nichtGeregelt
 
-/-- Rechtsprechung (RS0098856) zu § 269: Bei einer auf die §§ 269 und 341 gestützten Urteilsverkündung in Abwesenheit des Angeklagten müssen die Voraussetzungen des § 427 nicht erfüllt sein (`ausgeschlossen`); sonst sagt der Rechtssatz nichts (`nichtGeregelt`). Die Entscheidung stammt aus dem Jahr 1984.
+/-- Rechtsprechung (RS0098856, OGH, Entscheidungen von 1963 und 1984) zu § 269: Bei einer auf die §§ 269 und 341 gestützten Urteilsverkündung in Abwesenheit des Angeklagten müssen die Voraussetzungen des § 427 nicht erfüllt sein. Der Rechtssatz ist zur früheren Fassung ergangen: Die Bezugsnormen §§ 341 und 427 haben heute einen anderen Inhalt (§ 341 betrifft heute die Verkündung im Verfahren vor dem Geschworenengericht, § 427 Abs 1 die Hauptverhandlung in Abwesenheit des Angeklagten bei Vergehen), die Übertragung ist nicht geprüft. Sie ist daher Eingabe der Lesart (`ja`: der Rechtssatz gilt für die heutige Fassung, dann sind die Voraussetzungen des § 427 nicht nötig, `ausgeschlossen`; `nein`: er gilt nicht, `nichtGeregelt`; `offen`: offen). Ohne Verkündung in Abwesenheit sagt er nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 269. -/
-def voraussetzungenDesParagraph427Noetig (verkuendungAufGrundVon269Und341InAbwesenheit : Bool) : Ausgang :=
-  if verkuendungAufGrundVon269Und341InAbwesenheit then .ausgeschlossen else .nichtGeregelt
+def voraussetzungenDesParagraph427Noetig (verkuendungInAbwesenheitNach269 : Bool) (rechtssatzAufHeutigeFassungUebertragbar : Wertung) : Ausgang :=
+  if verkuendungInAbwesenheitNach269 then
+    (match rechtssatzAufHeutigeFassungUebertragbar with
+      | .ja => .ausgeschlossen
+      | .nein => .nichtGeregelt
+      | .offen => .offen)
+  else .nichtGeregelt
 
-/-- Beispiele zu § 269: Jede der drei Maßnahmen steht offen, wenn der Angeklagte nicht erschien; die Voraussetzungen des § 427 entfallen. -/
+/-- Beispiele zu § 269: Jede der drei Maßnahmen steht offen, wenn der Angeklagte nicht erschien; ob die Voraussetzungen des § 427 entfallen, hängt von der Übertragung des Rechtssatzes auf die heutige Fassung ab (Eingabe, bei offener Lesart offen). -/
 theorem abwesenheit_beispiele_269 :
     massnahmeBeiAbwesenheit true .vorfuehren = .besteht ∧ massnahmeBeiAbwesenheit true .muendlicheEroeffnungDurchAbgeordnetenRichter = .besteht ∧
     massnahmeBeiAbwesenheit true .zustellungInAbschrift = .besteht ∧ massnahmeBeiAbwesenheit true .andere = .nichtGeregelt ∧
     massnahmeBeiAbwesenheit false .vorfuehren = .nichtGeregelt ∧
-    voraussetzungenDesParagraph427Noetig true = .ausgeschlossen ∧ voraussetzungenDesParagraph427Noetig false = .nichtGeregelt := by
+    voraussetzungenDesParagraph427Noetig true .ja = .ausgeschlossen ∧ voraussetzungenDesParagraph427Noetig true .nein = .nichtGeregelt ∧
+    voraussetzungenDesParagraph427Noetig true .offen = .offen ∧ voraussetzungenDesParagraph427Noetig false .ja = .nichtGeregelt := by
   decide
 
 /-! ## § 270 Abs 1 und 2: Frist, Bestandteile und Gründe der Ausfertigung -/
 
-/-- § 270 Abs 1: Jedes Urteil muss binnen vier Wochen vom Tag der Verkündung schriftlich ausgefertigt und vom Vorsitzenden unterschrieben werden: Das Ende der Frist ist vier Wochen (28 Tage) nach dem Tag der Verkündung (`Fristberechnung84.wochenfristEnde`), verschoben auf den nächsten Werktag.
+/-- § 270 Abs 1: Jedes Urteil muss binnen vier Wochen vom Tag der Verkündung schriftlich ausgefertigt und vom Vorsitzenden unterschrieben werden: Das Ende der Frist ist vier Wochen (28 Tage) nach dem Tag der Verkündung (`Fristberechnung84.wochenfristEnde`), verschoben auf den nächsten Werktag. § 84 Abs 1 gilt für die Berechnung der Fristen der StPO, soweit nichts anderes bestimmt wird; die Frist des § 270 Abs 1 ist eine Frist für das Gericht, die Verschiebung nach § 84 Abs 1 Z 5 gilt für sie nach diesem Wortlaut mit (Lesart). Eine Rechtsfolge der Überschreitung nennt der Text nicht (Ordnungsvorschrift): Das Modell rechnet nur das Ende, keinen Ausgang für die Überschreitung.
     * @key p270/abs1 -/
 def ausfertigungsfristEnde (k : Fristkalender) (verkuendung : Tag) : Tag := wochenfristEnde k verkuendung 4
 
@@ -306,7 +313,7 @@ inductive Ausfertigungsbestandteil where
   | freispruchsgrund
   deriving DecidableEq, Repr
 
-/-- § 270 Abs 2: Die Urteilsausfertigung muss die Bestandteile enthalten: Z 1 bis 4 und die Entscheidungsgründe samt Tatsachen und Erwägungen immer (`besteht`); die Erschwerungs- und Milderungsumstände im Fall einer Verurteilung; die Tagessatzumstände im Fall einer Verurteilung zu einer in Tagessätzen bemessenen Geldstrafe; den Freispruchsgrund bei einem freisprechenden Urteil (`besteht` bei Erfüllung der Bedingung, sonst `nichtGeregelt`). Der Ausspruch zu Z 4 rechnet für den Schuldspruch `Schuldspruch.urteilssatzInhaltVorgeschrieben`.
+/-- § 270 Abs 2: Die Urteilsausfertigung muss die Bestandteile enthalten (Aufzählung): Z 1 bis 4 und die Entscheidungsgründe samt Tatsachen und Erwägungen bei jedem Urteil; bei einer Verurteilung zusätzlich die Erschwerungs- und Milderungsumstände und, wenn auf eine in Tagessätzen bemessene Geldstrafe erkannt wurde, die Tagessatzumstände; bei einem freisprechenden Urteil zusätzlich den Freispruchsgrund. Die Liste ist die Aufzählung des Textes (‚muss enthalten‘); der Ausspruch zu Z 4 rechnet für den Schuldspruch `Schuldspruch.urteilssatzInhaltVorgeschrieben`.
     * @key p270/abs2/satz1
     * @key p270/abs2/z1
     * @key p270/abs2/z2
@@ -316,19 +323,24 @@ inductive Ausfertigungsbestandteil where
     * @key p270/abs2/z5/satz2
     * @key p270/abs2/z5/satz3
     * @key p270/abs2/z5/satz4 -/
-def ausfertigungMussEnthalten (u : Urteilsart) (b : Ausfertigungsbestandteil) (geldstrafeInTagessaetzen : Bool) : Ausgang :=
-  match b with
-  | .erschwerungsUndMilderungsumstaende => if u = .schuldspruch then .besteht else .nichtGeregelt
-  | .tagessatzumstaende => if u = .schuldspruch && geldstrafeInTagessaetzen then .besteht else .nichtGeregelt
-  | .freispruchsgrund => if u = .freispruch then .besteht else .nichtGeregelt
-  | _ => .besteht
+def ausfertigungsbestandteile (u : Urteilsart) (geldstrafeInTagessaetzen : Bool) : List Ausfertigungsbestandteil :=
+  [.gerichtUndAnwesende, .personalangaben, .tageDerHauptverhandlungUndDesUrteils, .ausspruchUeberDieSchuld, .entscheidungsgruende, .tatsachenUndRechtserwaegungen]
+  ++ (match u with
+    | .schuldspruch => [.erschwerungsUndMilderungsumstaende] ++ (if geldstrafeInTagessaetzen then [.tagessatzumstaende] else [])
+    | .freispruch => [.freispruchsgrund])
 
-/-- Rechtsprechung (RS0098642) zu § 270: Versagt das Gericht einem Zeugen die Glaubwürdigkeit, stellt es keine Unvollständigkeit dar, wenn nicht mehr auf die Aussage selbst eingegangen wird (`ausgeschlossen`); sonst gilt die Regel zur Unvollständigkeit (`BeweiswuerdigungFreispruch.nichtigkeitWegenUnvollstaendigkeit` für eine entscheidende Tatsache). Die Eingabe aussageUebergangen ist die Wertung, ob die Aussage übergangen wurde.
+/-- § 270 Abs 2 (Auswertung der Aufzählung `ausfertigungsbestandteile`): Gehört der Bestandteil zur Aufzählung, muss die Ausfertigung ihn enthalten (`besteht`); sonst sagt der Text nichts (`nichtGeregelt`).
+    * @key p270/abs2/satz1 -/
+def ausfertigungMussEnthalten (u : Urteilsart) (b : Ausfertigungsbestandteil) (geldstrafeInTagessaetzen : Bool) : Ausgang :=
+  if (ausfertigungsbestandteile u geldstrafeInTagessaetzen).contains b then .besteht else .nichtGeregelt
+
+/-- Rechtsprechung (RS0098642) zu § 270: Versagt das Gericht einem Zeugen die Glaubwürdigkeit, stellt es keine Unvollständigkeit dar, wenn nicht mehr auf die Aussage selbst eingegangen wird (`ausgeschlossen`); sonst gilt die Regel zur Unvollständigkeit (`BeweiswuerdigungFreispruch.nichtigkeitWegenUnvollstaendigkeit`), die eine entscheidende Tatsache voraussetzt. Eingaben sind die Wertung, ob die Aussage übergangen wurde, und ob die Feststellung eine entscheidende Tatsache betrifft; bleibt die Glaubwürdigkeit offen, bleibt das Ergebnis offen.
     * Rechtsprechung zu § 270. -/
-def unvollstaendigkeitMitZeugenaussage (glaubwuerdigkeitVersagt aussageUebergangen : Wertung) : Ausgang :=
+def unvollstaendigkeitMitZeugenaussage (glaubwuerdigkeitVersagt aussageUebergangen : Wertung) (entscheidendeTatsache : Bool) : Ausgang :=
   match glaubwuerdigkeitVersagt with
   | .ja => .ausgeschlossen
-  | _ => nichtigkeitWegenUnvollstaendigkeit true aussageUebergangen
+  | .nein => nichtigkeitWegenUnvollstaendigkeit entscheidendeTatsache aussageUebergangen
+  | .offen => .offen
 
 /-- Rechtsprechung (RS0098717) zu § 270 Abs 2 Z 5: Das Gericht muss nicht zu jedem Vorbringen Stellung nehmen; es genügt, wenn das Urteil in gedrängter Form, aber nicht oberflächlich begründet, wie es zur Überzeugung von der Richtigkeit seiner Annahme gelangte (hinreichende Bedingung: beide `ja`, dann `besteht`; sonst `nichtGeregelt`).
     * Rechtsprechung zu § 270 Abs 2. -/
@@ -358,8 +370,10 @@ theorem ausfertigung_beispiele_270 :
     ausfertigungMussEnthalten .freispruch .freispruchsgrund false = .besteht ∧
     ausfertigungMussEnthalten .schuldspruch .freispruchsgrund false = .nichtGeregelt ∧
     Schuldspruch.urteilssatzInhaltVorgeschrieben .schuldspruch .strafe false = .besteht ∧
-    unvollstaendigkeitMitZeugenaussage .ja .ja = .ausgeschlossen ∧ unvollstaendigkeitMitZeugenaussage .nein .ja = .besteht ∧
-    unvollstaendigkeitMitZeugenaussage .nein .nein = .nichtGeregelt ∧ unvollstaendigkeitMitZeugenaussage .offen .offen = .offen ∧
+    unvollstaendigkeitMitZeugenaussage .ja .ja true = .ausgeschlossen ∧ unvollstaendigkeitMitZeugenaussage .nein .ja true = .besteht ∧
+    unvollstaendigkeitMitZeugenaussage .nein .ja false = .nichtGeregelt ∧ unvollstaendigkeitMitZeugenaussage .nein .nein true = .nichtGeregelt ∧
+    unvollstaendigkeitMitZeugenaussage .nein .offen true = .offen ∧ unvollstaendigkeitMitZeugenaussage .offen .ja true = .offen ∧
+    unvollstaendigkeitMitZeugenaussage .offen .offen false = .offen ∧
     begruendungGenuegt .ja .ja = .besteht ∧ begruendungGenuegt .ja .nein = .nichtGeregelt ∧ begruendungGenuegt .nein .ja = .nichtGeregelt ∧
     begruendungGenuegt .ja .offen = .offen ∧
     haerteklauselBegruendungspflicht true true = .besteht ∧ haerteklauselBegruendungspflicht true false = .nichtGeregelt ∧
@@ -391,16 +405,16 @@ def berichtigungDurchDenVorsitzenden (art : Fehlerart) (betrifftPunkteNachParagr
   | .schreibfehler, .nurFormgebrechenUndAuslassungen | .rechenfehler, .nurFormgebrechenUndAuslassungen => .besteht
   | _, _ => if betrifftPunkteNachParagraph260 then .nichtGeregelt else .besteht
 
-/-- § 270 Abs 3 Satz 2: Die Zurückweisung eines auf eine solche Berichtigung abzielenden Antrags sowie die vorgenommene Berichtigung können von jedem zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten oder sonst Beteiligten mit der binnen vierzehn Tagen einzubringenden Beschwerde an das Oberlandesgericht angefochten werden (`besteht`, wenn der Anfechtende zu einer der beiden Gruppen gehört; sonst `nichtGeregelt`). Die Frist von vierzehn Tagen rechnet `Beschluesse.beschwerdefristEnde`.
+/-- § 270 Abs 3 Satz 2: Die Zurückweisung eines auf eine solche Berichtigung abzielenden Antrags sowie die vorgenommene Berichtigung können von jedem zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten oder sonst Beteiligten mit der binnen vierzehn Tagen einzubringenden Beschwerde an das Oberlandesgericht angefochten werden. Die Beschwerde steht dem Berechtigten oder sonst Beteiligten zu; sie ist rechtzeitig, wenn sie spätestens am Ende der Frist von vierzehn Tagen eingebracht wird (`besteht`); danach ist sie verspätet (`ausgeschlossen`, ‚binnen‘); gehört der Anfechtende zu keiner der beiden Gruppen, sagt der Satz nichts (`nichtGeregelt`). Das Fristende rechnet `Beschluesse.beschwerdefristEnde` (§ 88 Abs 1 Satz 2, § 84); den Beginn nennt § 270 nicht, Eingabe ist der Tag der Bekanntmachung.
     * @key p270/abs3/satz2 -/
-def beschwerdeGegenBerichtigung (zurNichtigkeitsbeschwerdeBerechtigt sonstBeteiligt : Bool) : Ausgang :=
-  if zurNichtigkeitsbeschwerdeBerechtigt || sonstBeteiligt then .besteht else .nichtGeregelt
+def beschwerdeGegenBerichtigung (k : Fristkalender) (bekanntmachung eingebrachtAm : Tag) (zurNichtigkeitsbeschwerdeBerechtigt sonstBeteiligt : Bool) : Ausgang :=
+  if !(zurNichtigkeitsbeschwerdeBerechtigt || sonstBeteiligt) then .nichtGeregelt
+  else if eingebrachtAm ≤ Beschluesse.beschwerdefristEnde k bekanntmachung then .besteht else .ausgeschlossen
 
-/-- Brücke zu `Schuldspruch.oghEntscheidetAuchUeberBeschwerde`: § 270 Abs 3 Satz 3 lautet wie § 260 Abs 3 Satz 3: Ist außer über die Beschwerde noch über eine Nichtigkeitsbeschwerde zu entscheiden, entscheidet der Oberste Gerichtshof auch über die Beschwerde.
+/-- § 270 Abs 3 Satz 3: Ist außer über die Beschwerde noch über eine von wem immer ergriffene Nichtigkeitsbeschwerde zu entscheiden, so entscheidet der Oberste Gerichtshof auch über die Beschwerde. Voraussetzung ist eine Beschwerde nach Satz 2; dann entscheidet der Oberste Gerichtshof auch über sie, wenn eine Nichtigkeitsbeschwerde zu entscheiden ist (`besteht`, das Ergebnis rechnet `Schuldspruch.oghEntscheidetAuchUeberBeschwerde`, der Satz lautet wie § 260 Abs 3 Satz 3); sonst bleibt es beim Oberlandesgericht (`nichtGeregelt`).
     * @key p270/abs3/satz3 -/
-theorem bruecke_ogh_270 :
-    Schuldspruch.oghEntscheidetAuchUeberBeschwerde true = .besteht ∧ Schuldspruch.oghEntscheidetAuchUeberBeschwerde false = .nichtGeregelt := by
-  decide
+def oghEntscheidetUeberBerichtigungsbeschwerde (beschwerdeNachSatz2Erhoben nichtigkeitsbeschwerdeZuEntscheiden : Bool) : Ausgang :=
+  if beschwerdeNachSatz2Erhoben then Schuldspruch.oghEntscheidetAuchUeberBeschwerde nichtigkeitsbeschwerdeZuEntscheiden else .nichtGeregelt
 
 /-- § 270 Abs 3 Satz 4: Die beschlossene Verbesserung ist am Rand des Urteils beizusetzen und muss allen Ausfertigungen beigefügt werden (`besteht`, wenn eine Verbesserung beschlossen ist; sonst `nichtGeregelt`).
     * @key p270/abs3/satz4 -/
@@ -417,7 +431,7 @@ def aenderungNachVerkuendung (angleichungAnDasVerkuendeteUrteil betrifftPunkteNa
     | .nein => .nichtGeregelt
     | .offen => .offen
 
-/-- Beispiele zu § 270 Abs 3: Schreib- und Rechenfehler sind nach der engeren Lesart immer zu berichtigen, Formgebrechen und Auslassungen nur außerhalb der Punkte des § 260; die Beschwerde steht Berechtigten und sonst Beteiligten zu (vierzehn Tage, Brücke zu `Beschluesse.beschwerdefristEnde`); nach der richtigen und vollständigen Verkündung ist die Änderung der Punkte ausgeschlossen, die Angleichung an das Verkündete aber zulässig. -/
+/-- Beispiele zu § 270 Abs 3: Schreib- und Rechenfehler sind nach der engeren Lesart immer zu berichtigen, Formgebrechen und Auslassungen nur außerhalb der Punkte des § 260; die Beschwerde steht Berechtigten und sonst Beteiligten zu und ist binnen vierzehn Tagen einzubringen (Brücke zu `Beschluesse.beschwerdefristEnde`; der 24. Dezember ist ein Werktag nach § 84 Abs 1 Z 5), bei einer Nichtigkeitsbeschwerde entscheidet der Oberste Gerichtshof auch über sie; nach der richtigen und vollständigen Verkündung ist die Änderung der Punkte ausgeschlossen, die Angleichung an das Verkündete aber zulässig. -/
 theorem berichtigung_beispiele_270 :
     berichtigungDurchDenVorsitzenden .schreibfehler false .nurFormgebrechenUndAuslassungen = .besteht ∧
     berichtigungDurchDenVorsitzenden .schreibfehler true .nurFormgebrechenUndAuslassungen = .besteht ∧
@@ -428,9 +442,13 @@ theorem berichtigung_beispiele_270 :
     berichtigungDurchDenVorsitzenden .formgebrechen true .nurFormgebrechenUndAuslassungen = .nichtGeregelt ∧
     berichtigungDurchDenVorsitzenden .auslassung true .alleFehler = .nichtGeregelt ∧
     berichtigungDurchDenVorsitzenden .auslassung false .alleFehler = .besteht ∧
-    beschwerdeGegenBerichtigung true false = .besteht ∧ beschwerdeGegenBerichtigung false true = .besteht ∧
-    beschwerdeGegenBerichtigung false false = .nichtGeregelt ∧
-    Beschluesse.beschwerdefristEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 ∧
+    beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) true false = .besteht ∧
+    beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) false true = .besteht ∧
+    beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 25) true false = .ausgeschlossen ∧
+    beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) false false = .nichtGeregelt ∧
+    beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 25) false false = .nichtGeregelt ∧
+    oghEntscheidetUeberBerichtigungsbeschwerde true true = .besteht ∧ oghEntscheidetUeberBerichtigungsbeschwerde true false = .nichtGeregelt ∧
+    oghEntscheidetUeberBerichtigungsbeschwerde false true = .nichtGeregelt ∧
     verbesserungBeizusetzen true = .besteht ∧ verbesserungBeizusetzen false = .nichtGeregelt ∧
     aenderungNachVerkuendung false true .ja = .ausgeschlossen ∧ aenderungNachVerkuendung false true .nein = .nichtGeregelt ∧
     aenderungNachVerkuendung false true .offen = .offen ∧ aenderungNachVerkuendung false false .ja = .nichtGeregelt ∧

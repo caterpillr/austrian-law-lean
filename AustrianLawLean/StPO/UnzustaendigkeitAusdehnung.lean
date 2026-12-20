@@ -136,7 +136,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 58 Mutanten, 46 gültig, 42 getötet, 4 überlebt, 12 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Die Sätze `bruecke_bezeichnung_262` und `bruecke_ruecktritt_263` haben keinen brechenden Mutanten: sie prüfen Definitionen anderer Module (`Schuldspruch.gerichtGebundenAn`, `DiversionBestimmungen.weg`), die dort geprüft sind. Definitionen ohne gültigen Mutanten: `unzustaendigkeitAuszusprechen`, `beweisaufnahmeVorUnzustaendigkeitNoetig`, `handlungGenuegt`, `neueAnklageschriftNoetig`, `urspruenglicheAnklageschriftZuVerlesen`, `schutzzweckDesParagraph262Erfuellt`, `nichtigkeitNachZ8`, `vorbereitungsfristAnspruch`, `zustimmungDesAngeklagtenErforderlich`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 73 Mutanten, 58 gültig, 52 getötet, 6 überlebt, 15 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Definitionen ohne gültigen Mutanten: `beweisaufnahmeVorUnzustaendigkeitNoetig`, `handlungGenuegt`, `neueAnklageschriftNoetig`, `urspruenglicheAnklageschriftZuVerlesen`, `schutzzweckDesParagraph262Erfuellt`, `nichtigkeitNachZ8`, `vorbereitungsfristAnspruch`, `zustimmungDesAngeklagtenErforderlich`, `handlungNach263Abs4Genuegt`.
 
 ## Nicht modelliert
 
@@ -164,10 +164,10 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 def anschuldigungsbeweis (verdachtsdichteWieBeiAnklageerhebung rechtmaessigVorgekommeneBeweismittel : Wertung) : Wertung :=
   Wertung.und verdachtsdichteWieBeiAnklageerhebung rechtmaessigVorgekommeneBeweismittel
 
-/-- § 261 Abs 1 mit RS0098830: Erachtet das Schöffengericht, dass die der Anklage zugrunde liegenden Tatsachen an sich oder in Verbindung mit den in der Hauptverhandlung hervorgetretenen Umständen eine zur Zuständigkeit des Geschworenengerichts gehörige strafbare Handlung begründen, so spricht es seine Unzuständigkeit aus. Bloße Zweifel reichen nicht hin; die Verdachtslage muss sich zum Anschuldigungsbeweis verdichtet haben: Mit ihm (`ja`) ist die Unzuständigkeit auszusprechen (`besteht`), ohne ihn (`nein`) nicht (`ausgeschlossen`).
+/-- § 261 Abs 1 mit RS0098830: Erachtet das Schöffengericht, dass die der Anklage zugrunde liegenden Tatsachen an sich oder in Verbindung mit den in der Hauptverhandlung hervorgetretenen Umständen eine zur Zuständigkeit des Geschworenengerichts gehörige strafbare Handlung begründen, so spricht es seine Unzuständigkeit aus. Zwei Voraussetzungen sind Eingabe: die Tatsachen begründen eine zur Zuständigkeit des Geschworenengerichts gehörige strafbare Handlung (Wertung), und die Verdachtslage hat sich zum Anschuldigungsbeweis verdichtet (bloße Zweifel reichen nicht hin). Sind beide gegeben (`ja`), ist die Unzuständigkeit auszusprechen (`besteht`); fehlt eine (`nein`), nicht (`ausgeschlossen`).
     * @key p261/abs1 -/
-def unzustaendigkeitAuszusprechen (anschuldigungsbeweisVorhanden : Wertung) : Ausgang :=
-  vonWertungAusloesend anschuldigungsbeweisVorhanden
+def unzustaendigkeitAuszusprechen (tatsachenBegruendenGeschworenengerichtsdelikt anschuldigungsbeweisVorhanden : Wertung) : Ausgang :=
+  vonWertungAusloesend (Wertung.und tatsachenBegruendenGeschworenengerichtsdelikt anschuldigungsbeweisVorhanden)
 
 /-- Rechtsprechung (RS0124013) zu § 261: Vor einem Unzuständigkeitsurteil bedarf es weder einer vollständigen Beweisaufnahme zum angeklagten Sachverhalt noch der Durchführung von Kontrollbeweisen, wenn der auf die Qualifikation bezogene Verdacht anklagetauglich ist (`ja` ergibt `ausgeschlossen`: die Beweisaufnahme ist nicht nötig); sonst sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 261. -/
@@ -201,9 +201,8 @@ def handlungGenuegt (h : Staatsanwaltshandlung) (weitereErmittlungenErforderlich
   | .antragAufHauptverhandlungVorDemGeschworenengericht => vonWertungHinreichend (Wertung.nicht weitereErmittlungenErforderlich)
   | .nichts => .nichtGeregelt
 
-/-- § 261 Abs 2 Satz 1 und § 263 Abs 4: Binnen der Dreimonatsfrist hat die Handlung bei sonstigem Verlust des Verfolgungsrechts zu erfolgen: Fehlt eine genügende Handlung (`false`) und ist das Fristende überschritten (`rechtzeitig` ergibt `nein`), besteht der Verlust (`besteht`); bei offenem Fristende bleibt es `offen`; mit genügender Handlung ist er nicht geregelt (`nichtGeregelt`). Die Eingabe ist das Ende von `dreimonatsfristEnde`.
-    * @key p261/abs2/satz1
-    * @key p263/abs4 -/
+/-- § 261 Abs 2 Satz 1: Binnen der Dreimonatsfrist hat die Handlung bei sonstigem Verlust des Verfolgungsrechts zu erfolgen: Fehlt eine genügende Handlung (`false`) und ist das Fristende überschritten (`rechtzeitig` ergibt `nein`), besteht der Verlust (`besteht`); bei offenem Fristende bleibt es `offen`; mit genügender Handlung ist er nicht geregelt (`nichtGeregelt`). Die Eingabe ist das Ende von `dreimonatsfristEnde`.
+    * @key p261/abs2/satz1 -/
 def verlustDesVerfolgungsrechts (e : Ende) (heute : Tag) (genuegendeHandlungInDerFrist : Bool) : Ausgang :=
   if genuegendeHandlungInDerFrist then .nichtGeregelt else vonWertungHinreichend (Wertung.nicht (e.rechtzeitig heute))
 
@@ -219,12 +218,13 @@ def urspruenglicheAnklageschriftZuVerlesen : Staatsanwaltshandlung → Ausgang
   | .antragAufHauptverhandlungVorDemGeschworenengericht => .besteht
   | _ => .nichtGeregelt
 
-/-- Beispiele zu § 261: Der Anschuldigungsbeweis braucht beide Voraussetzungen; die Frist ab 10. Dezember 2026 endet am 10. März 2027 (Mittwoch), ab 13. Dezember 2026 liegt das rechnerische Ende auf Samstag, dem 13. März 2027, mit Verschiebung auf Montag, den 15. März; ohne genügende Handlung geht das Verfolgungsrecht nach dem Fristende verloren. -/
+/-- Beispiele zu § 261: Der Anschuldigungsbeweis braucht beide Voraussetzungen, die Unzuständigkeit zusätzlich die Tatsachen, die ein Geschworenengerichtsdelikt begründen; die Frist ab 10. Dezember 2026 endet am 10. März 2027 (Mittwoch), ab 13. Dezember 2026 liegt das rechnerische Ende auf Samstag, dem 13. März 2027, mit Verschiebung auf Montag, den 15. März; ohne genügende Handlung geht das Verfolgungsrecht nach dem Fristende verloren. -/
 theorem unzustaendigkeit_beispiele_261 :
     anschuldigungsbeweis .ja .ja = .ja ∧ anschuldigungsbeweis .ja .nein = .nein ∧ anschuldigungsbeweis .nein .ja = .nein ∧
     anschuldigungsbeweis .ja .offen = .offen ∧
-    unzustaendigkeitAuszusprechen (anschuldigungsbeweis .ja .ja) = .besteht ∧ unzustaendigkeitAuszusprechen (anschuldigungsbeweis .ja .nein) = .ausgeschlossen ∧
-    unzustaendigkeitAuszusprechen .offen = .offen ∧
+    unzustaendigkeitAuszusprechen .ja (anschuldigungsbeweis .ja .ja) = .besteht ∧ unzustaendigkeitAuszusprechen .ja (anschuldigungsbeweis .ja .nein) = .ausgeschlossen ∧
+    unzustaendigkeitAuszusprechen .nein (anschuldigungsbeweis .ja .ja) = .ausgeschlossen ∧
+    unzustaendigkeitAuszusprechen .ja .offen = .offen ∧ unzustaendigkeitAuszusprechen .offen .ja = .offen ∧ unzustaendigkeitAuszusprechen .nein .offen = .ausgeschlossen ∧
     beweisaufnahmeVorUnzustaendigkeitNoetig .ja = .ausgeschlossen ∧ beweisaufnahmeVorUnzustaendigkeitNoetig .nein = .nichtGeregelt ∧
     beweisaufnahmeVorUnzustaendigkeitNoetig .offen = .offen ∧
     dreimonatsfristEnde (argKalender .offen) ⟨⟨2026, 12, 10⟩, by decide⟩ = .am (tagNr 2027 3 10) ∧
@@ -260,14 +260,16 @@ def ueberVertagungsantragZuEntscheiden (anhoerung : Ausgang) (vertagungsantragGe
   | .offen => if vertagungsantragGestellt then .offen else .nichtGeregelt
   | _ => .nichtGeregelt
 
-/-- Brücke zu `Schuldspruch.gerichtGebundenAn`: § 262 Satz 2 sagt, das Gericht schöpfe das Urteil nach seiner rechtlichen Überzeugung, ohne an die in der Anklageschrift enthaltene Bezeichnung der Tat gebunden zu sein; in `Schuldspruch` ist die Bindung an die rechtliche Beurteilung des Anklägers `ausgeschlossen`.
+/-- § 262 Satz 2: Das Urteil schöpft es nach seiner rechtlichen Überzeugung, ohne an die in der Anklageschrift enthaltene Bezeichnung der Tat gebunden zu sein. Hat das Gericht eine von der Bezeichnung der Tat in der Anklageschrift abweichende rechtliche Überzeugung (Wertung), ist die Bindung an die Bezeichnung ausgeschlossen (`ausgeschlossen`); Eingabe ist das Ergebnis von `Schuldspruch.gerichtGebundenAn` für die rechtliche Beurteilung durch den Ankläger (RS0097725). Hat es keine abweichende Überzeugung, sagt der Satz nichts (`nichtGeregelt`).
     * @key p262/t1/satz2 -/
-theorem bruecke_bezeichnung_262 :
-    Schuldspruch.gerichtGebundenAn .rechtlicheBeurteilungDurchDenAnklaeger = .ausgeschlossen := by
-  decide
+def bindungAnBezeichnungDerTat (gerichtHatAbweichendeRechtlicheUeberzeugung : Wertung) (bindungAnRechtlicheBeurteilungNachParagraph267 : Ausgang) : Ausgang :=
+  match gerichtHatAbweichendeRechtlicheUeberzeugung with
+  | .ja => bindungAnRechtlicheBeurteilungNachParagraph267
+  | .nein => .nichtGeregelt
+  | .offen => if bindungAnRechtlicheBeurteilungNachParagraph267 = .nichtGeregelt then .nichtGeregelt else .offen
 
 /-- Was getan wurde, um den Schutzzweck des § 262 zu erfüllen. -/
-inductive Massnahme where
+inductive Schutzzweckmassnahme where
   /-- Der Ankläger hat in der Hauptverhandlung abweichend beurteilt. -/
   | abweichendeBeurteilungDesAnklaegersInDerHauptverhandlung
   /-- Der geänderte Gesichtspunkt wurde im Rechtsmittelverfahren erörtert (neu durchzuführendes Verfahren nach Urteilsaufhebung). -/
@@ -280,7 +282,7 @@ inductive Massnahme where
 
 /-- Rechtsprechung (RS0113755, RS0123609) zu § 262: Die abweichende Beurteilung durch den Ankläger in der Hauptverhandlung wird dem Schutzzweck gerecht, ebenso die Erörterung im Rechtsmittelverfahren, die im neu durchzuführenden Verfahren keiner neuerlichen Erörterung bedarf (`besteht`); die Frage des Vorsitzenden nach § 245 Abs 1 Satz 1 für sich allein genügt nicht (`ausgeschlossen`); ohne Maßnahme sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 262. -/
-def schutzzweckDesParagraph262Erfuellt : Massnahme → Ausgang
+def schutzzweckDesParagraph262Erfuellt : Schutzzweckmassnahme → Ausgang
   | .abweichendeBeurteilungDesAnklaegersInDerHauptverhandlung | .erorterungImRechtsmittelverfahren => .besteht
   | .frageDesVorsitzendenNachParagraph245Allein => .ausgeschlossen
   | .keine => .nichtGeregelt
@@ -290,11 +292,11 @@ def schutzzweckDesParagraph262Erfuellt : Massnahme → Ausgang
 def anhoerungVorAbweichungNoetig (andereTatSchuldiggesprochen : Wertung) (gesamtsachverhaltUnveraendert : Bool) : Ausgang :=
   if gesamtsachverhaltUnveraendert then vonWertungHinreichend andereTatSchuldiggesprochen else .nichtGeregelt
 
-/-- Rechtsprechung (RS0121419, RS0126786) zu § 262: Wird der Angeklagte einer gegenüber dem inkriminierten Sachverhalt anderen Tat im materiellen Sinn schuldig erkannt und decken sich die Tatbilder nicht (`nein`), liegt der Nichtigkeitsgrund der Z 8 vor, wenn dem Schutzzweck nicht entsprochen wurde (`besteht`; war ihm entsprochen, `ausgeschlossen`). Decken sich die Tatbilder (`ja`), liegt es am Beschwerdeführer, plausibel zu machen, dass er eine andere Verteidigungsstrategie gewählt hätte: ohne dieses Vorbringen (`nein`) ist die Nichtigkeit nicht darzustellen (`ausgeschlossen`), mit ihm sagt der Rechtssatz nichts (`nichtGeregelt`). Eingabe schutzzweck ist der Ausgang von `schutzzweckDesParagraph262Erfuellt`.
+/-- Rechtsprechung (RS0121419, RS0126786) zu § 262: Wird der Angeklagte einer gegenüber dem inkriminierten Sachverhalt anderen Tat im materiellen Sinn schuldig erkannt und decken sich die Tatbilder nicht (`nein`), liegt der Nichtigkeitsgrund der Z 8 vor, wenn dem Schutzzweck nicht entsprochen wurde (`besteht`); war ihm entsprochen, sagt der Rechtssatz nichts (`nichtGeregelt`, kein Umkehrschluss). Decken sich die Tatbilder (`ja`), liegt es am Beschwerdeführer, plausibel zu machen, dass er eine andere Verteidigungsstrategie gewählt hätte: ohne dieses Vorbringen (`nein`) ist die Nichtigkeit nicht darzustellen (`ausgeschlossen`), mit ihm sagt der Rechtssatz nichts (`nichtGeregelt`). Eingabe schutzzweck ist der Ausgang von `schutzzweckDesParagraph262Erfuellt`.
     * Rechtsprechung zu § 262. -/
 def nichtigkeitNachZ8 (tatbilderUeberdecken : Wertung) (schutzzweck : Ausgang) (vorbringenMachtPlausibel : Wertung) : Ausgang :=
   match tatbilderUeberdecken with
-  | .nein => (match schutzzweck with | .besteht => .ausgeschlossen | .offen => .offen | _ => .besteht)
+  | .nein => (match schutzzweck with | .besteht => .nichtGeregelt | .offen => .offen | _ => .besteht)
   | .ja => (match vorbringenMachtPlausibel with | .nein => .ausgeschlossen | .ja => .nichtGeregelt | .offen => .offen)
   | .offen => .offen
 
@@ -320,7 +322,7 @@ def vorbereitungsfristAnspruch : Anklageaenderung → Ausgang
   | .ausdehnungNachParagraph263 | .modifizierungOhneAenderungDerTatidentitaet => .ausgeschlossen
   | .sonstige => .nichtGeregelt
 
-/-- Beispiele zu § 262: Die Anhörung ist bei einer anderen, nicht höher vorbehaltenen strafbaren Handlung nötig; über einen Vertagungsantrag ist zu entscheiden; die Frage des Vorsitzenden allein genügt nicht; die Nichtigkeit nach Z 8 besteht bei verschiedenen Tatbildern ohne Erfüllung des Schutzzwecks; ohne Vorbringen bei überdeckenden Tatbildern ist sie nicht darzustellen; kein Recht auf eine Vorbereitungsfrist bei Ausdehnung. -/
+/-- Beispiele zu § 262: Die Anhörung ist bei einer anderen, nicht höher vorbehaltenen strafbaren Handlung nötig; über einen Vertagungsantrag ist zu entscheiden; die Bezeichnung der Tat in der Anklageschrift bindet nicht; die Frage des Vorsitzenden allein genügt nicht; die Nichtigkeit nach Z 8 besteht bei verschiedenen Tatbildern ohne Erfüllung des Schutzzwecks (war er erfüllt, sagt der Rechtssatz nichts); ohne Vorbringen bei überdeckenden Tatbildern ist sie nicht darzustellen; kein Recht auf eine Vorbereitungsfrist bei Ausdehnung. -/
 theorem gesichtspunkt_beispiele_262 :
     anhoerungNoetig .ja .nein = .besteht ∧ anhoerungNoetig .ja .ja = .nichtGeregelt ∧ anhoerungNoetig .nein .nein = .nichtGeregelt ∧
     anhoerungNoetig .ja .offen = .offen ∧
@@ -329,6 +331,10 @@ theorem gesichtspunkt_beispiele_262 :
     ueberVertagungsantragZuEntscheiden (anhoerungNoetig .ja .offen) true = .offen ∧
     ueberVertagungsantragZuEntscheiden (anhoerungNoetig .ja .offen) false = .nichtGeregelt ∧
     ueberVertagungsantragZuEntscheiden (anhoerungNoetig .nein .nein) true = .nichtGeregelt ∧
+    bindungAnBezeichnungDerTat .ja (Schuldspruch.gerichtGebundenAn .rechtlicheBeurteilungDurchDenAnklaeger) = .ausgeschlossen ∧
+    bindungAnBezeichnungDerTat .nein (Schuldspruch.gerichtGebundenAn .rechtlicheBeurteilungDurchDenAnklaeger) = .nichtGeregelt ∧
+    bindungAnBezeichnungDerTat .offen (Schuldspruch.gerichtGebundenAn .rechtlicheBeurteilungDurchDenAnklaeger) = .offen ∧
+    bindungAnBezeichnungDerTat .ja (Schuldspruch.gerichtGebundenAn .individualisierterSachverhalt) = .besteht ∧
     schutzzweckDesParagraph262Erfuellt .abweichendeBeurteilungDesAnklaegersInDerHauptverhandlung = .besteht ∧
     schutzzweckDesParagraph262Erfuellt .erorterungImRechtsmittelverfahren = .besteht ∧
     schutzzweckDesParagraph262Erfuellt .frageDesVorsitzendenNachParagraph245Allein = .ausgeschlossen ∧
@@ -337,7 +343,7 @@ theorem gesichtspunkt_beispiele_262 :
     anhoerungVorAbweichungNoetig .nein true = .nichtGeregelt ∧ anhoerungVorAbweichungNoetig .offen true = .offen ∧
     nichtigkeitNachZ8 .nein (schutzzweckDesParagraph262Erfuellt .frageDesVorsitzendenNachParagraph245Allein) .nein = .besteht ∧
     nichtigkeitNachZ8 .nein (schutzzweckDesParagraph262Erfuellt .keine) .nein = .besteht ∧
-    nichtigkeitNachZ8 .nein (schutzzweckDesParagraph262Erfuellt .erorterungImRechtsmittelverfahren) .ja = .ausgeschlossen ∧
+    nichtigkeitNachZ8 .nein (schutzzweckDesParagraph262Erfuellt .erorterungImRechtsmittelverfahren) .ja = .nichtGeregelt ∧
     nichtigkeitNachZ8 .nein .offen .ja = .offen ∧
     nichtigkeitNachZ8 .ja .besteht .nein = .ausgeschlossen ∧ nichtigkeitNachZ8 .ja .besteht .ja = .nichtGeregelt ∧
     nichtigkeitNachZ8 .ja .besteht .offen = .offen ∧ nichtigkeitNachZ8 .offen .besteht .ja = .offen ∧
@@ -376,10 +382,12 @@ def ausdehnungMoeglich (a : Antragsteller) (vonAmtsWegenZuVerfolgen angeklagterA
 def zustimmungDesAngeklagtenErforderlich (strengereAbstrakteStrafdrohung : Wertung) : Ausgang :=
   vonWertungNotwendig strengereAbstrakteStrafdrohung
 
-/-- § 263 Abs 2 (erster Teil): Verweigert der Angeklagte seine Zustimmung zur sofortigen Aburteilung (nur bedeutsam, wenn sie nach Abs 1 Satz 2 erforderlich ist, siehe `zustimmungDesAngeklagtenErforderlich`) oder kann nicht sofort geurteilt werden, weil eine sorgfältigere Vorbereitung nötig erscheint oder weil das Schöffengericht zur Aburteilung nicht zuständig ist (RS0128975: auch das Bezirksgericht), so hat sich das Urteil auf den Gegenstand der Anklage zu beschränken (hinreichende Bedingung: eine der drei Wertungen `ja`, dann `besteht`; sonst `nichtGeregelt`).
+/-- § 263 Abs 2 (erster Teil): Verweigert in einem solchen Falle der Angeklagte seine Zustimmung zur sofortigen Aburteilung oder kann nicht sofort geurteilt werden, weil eine sorgfältigere Vorbereitung nötig erscheint oder weil das Schöffengericht zur Aburteilung nicht zuständig ist (RS0128975: auch das Bezirksgericht), so hat sich das Urteil auf den Gegenstand der Anklage zu beschränken. ‚In einem solchen Falle‘ meint den Fall des Abs 1 Satz 2, in dem die Zustimmung erforderlich ist: Die Verweigerung zählt nur, wenn die Zustimmung erforderlich war. Eingabe ist das Ergebnis von `zustimmungDesAngeklagtenErforderlich` (`ausgeschlossen`: nicht erforderlich, die Verweigerung bleibt ohne Wirkung; `offen`: offen). Hinreichende Bedingung: eine der drei Voraussetzungen, dann `besteht`; sonst `nichtGeregelt`.
     * @key p263/abs2 -/
-def urteilBeschraenktSich (zustimmungVerweigert sorgfaeltigereVorbereitungNoetig gerichtNichtZustaendig : Wertung) : Ausgang :=
-  vonWertungHinreichend (Wertung.oder zustimmungVerweigert (Wertung.oder sorgfaeltigereVorbereitungNoetig gerichtNichtZustaendig))
+def urteilBeschraenktSich (zustimmungErforderlich : Ausgang) (zustimmungVerweigert sorgfaeltigereVorbereitungNoetig gerichtNichtZustaendig : Wertung) : Ausgang :=
+  let verweigerungMassgebend : Wertung :=
+    Wertung.und (match zustimmungErforderlich with | .ausgeschlossen => .nein | .offen => .offen | _ => .ja) zustimmungVerweigert
+  vonWertungHinreichend (Wertung.oder verweigerungMassgebend (Wertung.oder sorgfaeltigereVorbereitungNoetig gerichtNichtZustaendig))
 
 /-- § 263 Abs 2 (zweiter Teil): Dem Ankläger ist auf sein Verlangen die selbständige Verfolgung wegen der hinzugekommenen Tat vorzubehalten: Ist das Urteil auf den Anklagegegenstand beschränkt und verlangt der Ankläger es, besteht die Pflicht (`besteht`; bei offener Beschränkung `offen`); sonst `nichtGeregelt`. Eingabe ist der Ausgang von `urteilBeschraenktSich`.
     * @key p263/abs2 -/
@@ -402,13 +410,37 @@ def verfolgungWegenHinzugekommenerTatZulaessig (beschraenkt : Ausgang) (verfolgu
 def abbruchDerHauptverhandlung (hinzugekommeneTatNichtSofortAbgeurteilt : Bool) (nachUmstaendenAngezeigt : Wertung) : Ausgang :=
   if hinzugekommeneTatNichtSofortAbgeurteilt then vonWertungHinreichend nachUmstaendenAngezeigt else .nichtGeregelt
 
-/-- Brücke zu `DiversionBestimmungen.weg` (§ 209 Abs 1) für § 263 Abs 4: Für die hinzugekommene Tat ist noch keine Anklage eingebracht; der Rücktritt von der Verfolgung ist möglich (`besteht`), wenn die Staatsanwaltschaft nach dem 11. Hauptstück vorgeht.
-    * @key p263/abs4 -/
-theorem bruecke_ruecktritt_263 :
-    DiversionBestimmungen.weg .ruecktritt false .ja = .besteht ∧ DiversionBestimmungen.weg .ruecktritt false .nein = .nichtGeregelt := by
-  decide
+/-- Die Handlungen, mit denen der Ankläger nach § 263 Abs 4 binnen dreier Monate das Verfolgungsrecht wahrt. -/
+inductive Handlung263Abs4 where
+  /-- Der Rücktritt von der Verfolgung (§ 209 Abs 1). -/
+  | ruecktrittVonDerVerfolgung
+  /-- Die Einbringung der Anklage. -/
+  | anklageEinbringen
+  /-- Die Fortführung des Ermittlungsverfahrens. -/
+  | ermittlungsverfahrenFortfuehren
+  /-- Keine dieser Handlungen. -/
+  | keine
+  deriving DecidableEq, Repr
 
-/-- Beispiele zu § 263: Antragsteller bei Offizial- und Privatanklagedelikten; Zustimmung nur bei strengerem Strafgesetz; Beschränkung des Urteils und Vorbehalt; ohne Vorbehalt keine Verfolgung mehr; Abbruch nach den Umständen; die Dreimonatsfrist (Beginn 3. November 2026, Ende 3. Februar 2027, ein Mittwoch). -/
+/-- § 263 Abs 4 (Handlungen): In beiden Fällen muss der Ankläger binnen dreier Monate bei sonstigem Verlust des Verfolgungsrechts von der Verfolgung zurücktreten (§ 209 Abs 1), die Anklage einbringen oder das Ermittlungsverfahren fortführen. Die Anklage und die Fortführung genügen (`besteht`); der Rücktritt genügt, soweit er nach § 209 Abs 1 möglich ist: Eingabe ist das Ergebnis von `DiversionBestimmungen.weg` für den Rücktritt (die Anklage ist für die hinzugekommene Tat noch nicht eingebracht; `besteht`, wenn die Staatsanwaltschaft nach dem 11. Hauptstück vorgeht). Ohne eine der Handlungen sagt der Satz nichts (`nichtGeregelt`).
+    * @key p263/abs4 -/
+def handlungNach263Abs4Genuegt (h : Handlung263Abs4) (ruecktrittNach209Abs1 : Ausgang) : Ausgang :=
+  match h with
+  | .ruecktrittVonDerVerfolgung => ruecktrittNach209Abs1
+  | .anklageEinbringen | .ermittlungsverfahrenFortfuehren => .besteht
+  | .keine => .nichtGeregelt
+
+/-- § 263 Abs 4 (Verlust): Hat der Ankläger nicht binnen dreier Monate eine genügende Handlung gesetzt (`handlungNach263Abs4Genuegt` ist nicht `besteht`) und ist das Fristende überschritten, besteht der Verlust des Verfolgungsrechts (`besteht`); bei offenem Fristende oder offener Handlung bleibt es `offen`; mit genügender Handlung `nichtGeregelt`. Eingabe ist das Ende von `dreimonatsfristEnde` (Beginn: Eingabe, der Text nennt ihn nicht).
+    * @key p263/abs4 -/
+def verlustNach263Abs4 (e : Ende) (heute : Tag) (h : Handlung263Abs4) (ruecktrittNach209Abs1 : Ausgang) : Ausgang :=
+  let handlungGenuegt : Wertung :=
+    match handlungNach263Abs4Genuegt h ruecktrittNach209Abs1 with
+    | .besteht => .ja
+    | .offen => .offen
+    | _ => .nein
+  vonWertungHinreichend (Wertung.und (Wertung.nicht handlungGenuegt) (Wertung.nicht (e.rechtzeitig heute)))
+
+/-- Beispiele zu § 263: Antragsteller bei Offizial- und Privatanklagedelikten; Zustimmung nur bei strengerem Strafgesetz (die Verweigerung zählt nur dann); Beschränkung des Urteils und Vorbehalt; ohne Vorbehalt keine Verfolgung mehr; Abbruch nach den Umständen; die Dreimonatsfrist (Beginn 3. November 2026, Ende 3. Februar 2027, ein Mittwoch) mit den drei Handlungen des Abs 4 (der Rücktritt über `DiversionBestimmungen.weg`) und dem Verlust des Verfolgungsrechts. -/
 theorem ausdehnung_beispiele_263 :
     ausdehnungMoeglich .staatsanwalt true true = .besteht ∧ ausdehnungMoeglich .opfer true true = .besteht ∧
     ausdehnungMoeglich .zurPrivatanklageBerechtigter true true = .nichtGeregelt ∧
@@ -417,9 +449,15 @@ theorem ausdehnung_beispiele_263 :
     ausdehnungMoeglich .staatsanwalt true false = .ausgeschlossen ∧
     zustimmungDesAngeklagtenErforderlich .nein = .ausgeschlossen ∧ zustimmungDesAngeklagtenErforderlich .ja = .nichtGeregelt ∧
     zustimmungDesAngeklagtenErforderlich .offen = .offen ∧
-    urteilBeschraenktSich .ja .nein .nein = .besteht ∧ urteilBeschraenktSich .nein .ja .nein = .besteht ∧
-    urteilBeschraenktSich .nein .nein .ja = .besteht ∧ urteilBeschraenktSich .nein .nein .nein = .nichtGeregelt ∧
-    urteilBeschraenktSich .nein .nein .offen = .offen ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .ja) .ja .nein .nein = .besteht ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .nein) .ja .nein .nein = .nichtGeregelt ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .offen) .ja .nein .nein = .offen ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .ja) .nein .ja .nein = .besteht ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .nein) .ja .ja .nein = .besteht ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .nein) .ja .nein .ja = .besteht ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .ja) .nein .nein .ja = .besteht ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .ja) .nein .nein .nein = .nichtGeregelt ∧
+    urteilBeschraenktSich (zustimmungDesAngeklagtenErforderlich .ja) .nein .nein .offen = .offen ∧
     vorbehaltGebuehrt .besteht true = .besteht ∧ vorbehaltGebuehrt .besteht false = .nichtGeregelt ∧
     vorbehaltGebuehrt .offen true = .offen ∧ vorbehaltGebuehrt .nichtGeregelt true = .nichtGeregelt ∧
     verfolgungWegenHinzugekommenerTatZulaessig .besteht false = .ausgeschlossen ∧
@@ -428,7 +466,19 @@ theorem ausdehnung_beispiele_263 :
     verfolgungWegenHinzugekommenerTatZulaessig .nichtGeregelt false = .nichtGeregelt ∧
     abbruchDerHauptverhandlung true .ja = .besteht ∧ abbruchDerHauptverhandlung true .nein = .nichtGeregelt ∧
     abbruchDerHauptverhandlung false .ja = .nichtGeregelt ∧ abbruchDerHauptverhandlung true .offen = .offen ∧
-    dreimonatsfristEnde (argKalender .offen) ⟨⟨2026, 11, 3⟩, by decide⟩ = .am (tagNr 2027 2 3) := by
+    dreimonatsfristEnde (argKalender .offen) ⟨⟨2026, 11, 3⟩, by decide⟩ = .am (tagNr 2027 2 3) ∧
+    handlungNach263Abs4Genuegt .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt false .ja) = .besteht ∧
+    handlungNach263Abs4Genuegt .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt false .nein) = .nichtGeregelt ∧
+    handlungNach263Abs4Genuegt .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt true .ja) = .nichtGeregelt ∧
+    handlungNach263Abs4Genuegt .anklageEinbringen .nichtGeregelt = .besteht ∧ handlungNach263Abs4Genuegt .ermittlungsverfahrenFortfuehren .nichtGeregelt = .besteht ∧
+    handlungNach263Abs4Genuegt .keine .besteht = .nichtGeregelt ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 4) .keine .nichtGeregelt = .besteht ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 3) .keine .nichtGeregelt = .nichtGeregelt ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 4) .anklageEinbringen .nichtGeregelt = .nichtGeregelt ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 4) .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt false .ja) = .nichtGeregelt ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 4) .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt false .nein) = .besteht ∧
+    verlustNach263Abs4 (.am (tagNr 2027 2 3)) (tagNr 2027 2 4) .ruecktrittVonDerVerfolgung (DiversionBestimmungen.weg .ruecktritt false .offen) = .offen ∧
+    verlustNach263Abs4 (.offen (tagNr 2027 2 6) (tagNr 2027 2 8)) (tagNr 2027 2 7) .keine .nichtGeregelt = .offen := by
   decide +kernel
 
 /-! ## § 264: Wirkung des Vorbehalts -/
@@ -443,7 +493,7 @@ def vorbehaltHindertVollstreckung (strafurteilGefaellt verfolgungVorbehalten : B
 def vollstreckungAufschiebbar (anklaegerMachtVomVorbehaltGebrauch : Bool) : Ausgang :=
   if anklaegerMachtVomVorbehaltGebrauch then .besteht else .nichtGeregelt
 
-/-- § 264 Abs 2 Satz 2 mit RS0096731: In diesem Falle (Aufschub der Vollstreckung nach Satz 1) sind beide Urteile hinsichtlich der Rechtsmittel so zu behandeln, als wären sie gleichzeitig gefällt worden; ebenso in analoger Anwendung, wenn die Hauptverhandlung nach Ausscheiden von Fakten vertagt wird, das erste Urteil ergeht und die Ausfertigungen gemeinsam zugestellt werden (die Entscheidung stammt aus dem Jahr 1990). Eines von beiden genügt (`besteht`); sonst `nichtGeregelt`.
+/-- § 264 Abs 2 Satz 2 mit RS0096731: In diesem Falle (Aufschub der Vollstreckung nach Satz 1) sind beide Urteile hinsichtlich der Rechtsmittel so zu behandeln, als wären sie gleichzeitig gefällt worden; ebenso nach RS0096731 (OGH, Entscheidung von 1990) in analoger Anwendung (Analogie der Rechtsprechung, nicht des Gesetzes), wenn die Hauptverhandlung nach Ausscheiden von Fakten vertagt wird, das erste Urteil ergeht und die Ausfertigungen gemeinsam zugestellt werden. Die Bezugsnormen des Rechtssatzes (§ 263 Abs 2 und der letzte Satz des § 264 Abs 2) sind mit der heutigen Fassung verglichen und stimmen überein (§ 264 Abs 2 Satz 2). Eines von beiden genügt (`besteht`); sonst `nichtGeregelt`.
     * @key p264/abs2/satz2 -/
 def urteileAlsGleichzeitigBehandelt (aufschubAngeordnet ausscheidungVertagungUndGemeinsameZustellung : Bool) : Ausgang :=
   if aufschubAngeordnet || ausscheidungVertagungUndGemeinsameZustellung then .besteht else .nichtGeregelt

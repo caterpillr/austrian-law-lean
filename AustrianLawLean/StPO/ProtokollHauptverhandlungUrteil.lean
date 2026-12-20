@@ -65,7 +65,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 271
 * **OGH RS0129953** (`ECLI:AT:OGH0002:2015:RS0129953`, 15Os52/14g (15Os53/14d); 11Os106/15w (11Os107/15t; 11Os110/15h; 11Os121/15a); 15Os131/17d (15Os132/17a); 13Os37/26d; 2026-06-24; zu § 271): »Ein getrennt nach Verhandlungstagen in mehreren gesonderten ‑ vom Vorsitzenden (und Schriftführer) jeweils unterfertigten ‑ Schriftstücken verfasstes Hauptverhandlungsprotokoll ist als Einheit anzusehen. Fertig gestellt ist dieses erst mit der Unterschriftsleistung des Vorsitzenden unter dem letzten Teil. Erst danach kann ein Protokollberichtigungsverfahren iSd § 271 Abs 7 StPO Platz greifen; zuvor steht es den Beteiligten aber gemäß § 271 Abs 1 letzter Satz StPO frei, in der Hauptverhandlung die Feststellung einzelner Punkte im Protokoll zur Wahrung ihrer Rechte zu verlangen.«
   Gerechnet in `berichtigungsverfahrenMoeglich` (ein auf mehrere Verhandlungstage verteiltes Protokoll ist eine Einheit, fertig gestellt erst mit der Unterschrift unter dem letzten Teil; vorher nur Feststellungsverlangen nach Abs 1 letzter Satz).
 * **OGH RS0110681** (`ECLI:AT:OGH0002:1998:RS0110681`, 14Os101/98; 15Os90/04; 11Os141/05b; 13Os93/06k; 15Os125/06f; 12Os129/06x; 12Os167/07m; 15Os187/08a; 12Os23/09p; 15Os4/11v; 15Os104/12a (15Os105/12y; 15Os106/12w); 15Os123/14y; 11Os103/15d; 11Os13/17x; 14Os27/16a (14Os124/16s); 11Os9/18k (11Os11/18d); 15Os4/18d; 15Os107/18a; 15Os136/23y; 15Os78/25x; 23Ds6/25x; 2026-04-29; zu § 271): »Die Formulierung im Hauptverhandlungsprotokoll: "Verlesen wird der wesentliche Akteninhalt" ist undeutlich und wird der Vorschrift zur Beurkundung aller wesentlichen Förmlichkeiten des Verfahrens (§ 271 Abs 1 StPO) nicht gerecht, weil daraus nicht zu ersehen ist, welche Aktenstücke verlesen worden sind und daher nicht beurteilt werden kann, inwieweit die Verlesungen zulässig (§ 252 Abs 1 Z 1 bis 4 StPO) oder geboten (§ 252 Abs 2 StPO) waren.«
-  Gerechnet in `protokollinhaltVollstaendig` (die Formulierung ‚Verlesen wird der wesentliche Akteninhalt‘ genügt der Beurkundung der verlesenen Aktenstücke nicht).
+  Gerechnet in `protokollinhaltUnvollstaendig` (die Formulierung ‚Verlesen wird der wesentliche Akteninhalt‘ genügt der Beurkundung der verlesenen Aktenstücke nicht).
 * **OGH RS0126057** (`ECLI:AT:OGH0002:2010:RS0126057`, 14Os10/10t (14Os11/10i); 11Os75/10d (11Os109/10d); 15Os76/10f (15Os77/10b); 15Os100/11m (15Os105/11x); 12Os106/11x (12Os108/11s); 15Os69/11b (15Os70/11z; 15Os78/11a); 15Os170/11f (15Os171/11b); 13Os141/11a (13Os160/11w); 13Os107/12b (13Os108/12z); 15Bkd6/12 (15Bkd8/12); 15Os22/13v (15Os23/13s); 17Os4/13m (17Os5/13h); 11Os83/13k (11Os84/13g; 11Os99/13p); 15Os145/13g (15Os147/113d); 17Os40/14g (17Os41/14d); 14Os119/14b (14Os120/14z); 12Os141/14y (12Os142/14w); 11Os142/14p (11Os143/14k); 17Os53/14v (17Os54/14s); 15Os163/14f (15Os164/15b); 28Os15/14m; 11Os36/15a (11Os70/15a); 14Os63/15v (14Os64/15s); 12Os127/15s (12Os137/15m); 11Os6/16s; 13Os134/15b (13Os135/15z; 13Os136/15x); 11Os106/15w (11Os107/15t; 11Os110/15h; 11Os121/15a); 14Os20/16x (14Os21/16v; 14Os22/16s); 14Os29/16w (14Os42/16g); 13Os34/16y (13Os35/16w); 15Os83/16v (15Os84/16s); 14Os88/17y (14Os115/17v); 14Os5/18v (14Os8/18k); 14Os35/19g (14Os46/19z); 15Os118/19w (15Os119/19t); 30Ds6/19i (30Ds7/19m); 14Os103/20h (14Os107/20x); 13Os11/21y (13Os26/21d); 13Os121/20y (13Os122/20w); 12Os76/21z (12Os104/21t); 14Os22/22z (14Os23/22x); 11Os87/22m (11Os88/22h); 14Os111/22p (14Os113/22g); 24Ds1/22i; 15Os13/22h (15Os14/22f); 11Os78/23i (11Os79/23m; 11Os123/23g); 13Os115/23w (13Os116/23t); 15Os96/24t (15Os97/24i); 12Os50/25g (12Os75/25h); 15Os52/25y (15Os53/25w; 15Os54/25t); 14Os56/25d (14Os57/25a); 15Os9/26a (15Os12/26t); 2026-03-25; zu § 271): »Sinngemäße Geltung des zweiten und dritten Satzes von § 270 Abs 3 StPO bedeutet nichts anderes, als dass jede von der StPO für zulässig erklärte Anfechtung eines nach § 271 Abs 7 zweiter Satz StPO gefassten Beschlusses diesen inhaltlich außer Kraft setzt und über das in der Hauptverhandlung tatsächlich Vorgefallene das jeweils zur Entscheidung über die Urteilsanfechtung berufene Rechtsmittelgericht entscheidet.«
   Gerechnet in `beschlussWirkungslosDurchAnfechtung` (jede zulässige Anfechtung des Beschlusses nach Abs 7 zweiter Satz setzt ihn inhaltlich außer Kraft; das Rechtsmittelgericht entscheidet über das tatsächlich Vorgefallene).
 * **OGH RS0123941** (`ECLI:AT:OGH0002:2008:RS0123941`, 13Os64/08y (13Os99/08w); 15Os142/13s (15Os143/13p); 14Os119/14b (14Os120/14z); 14Os63/15v (14Os64/15s); 13Os121/25f (13Os122/25b); 2026-01-07; zu § 271): »Umstände, die nicht von der amtswegigen Protokollierungspflicht nach § 271 Abs 1 Z 1 bis 7 und Abs 3 StPO umfasst sind, können nur dann Gegenstand eines Berichtigungsantrags sein, wenn diesbezüglich in der Hauptverhandlung ein entsprechender Protokollierungsantrag gestellt worden ist (WK-StPO § 271 Rz 44).«
@@ -75,7 +75,7 @@ Abgefragt am 20. Dezember 2026 (RIS, Justiz, mit Text, erste 10 Treffer): § 271
 * **OGH RS0117026** (`ECLI:AT:OGH0002:2002:RS0117026`, 11Os58/02; 11Os73/08g; 13Os62/25d (13Os63/25a); 2025-09-24; zu § 271): »Eine Urteilszustellung vor Fertigstellung des Protokolls kann keine Urteilsnichtigkeit, sondern nur eine Änderung des Beginns der Rechtsmittelausführungsfrist bewirken.«
   Gerechnet in `nichtigkeitWegenZustellungVorFertigstellung` (Urteilszustellung vor Fertigstellung des Protokolls ist keine Urteilsnichtigkeit, ändert nur den Beginn der Ausführungsfrist).
 * **OGH RS0098552** (`ECLI:AT:OGH0002:1995:RS0098552`, 14Os3/95 (14Os4/95); 13Os100/03; 11Os124/03; 15Os164/07t; 12Os90/08i (12Os110/08f); 12Os156/10y (12Os168/10g; 12Os169/10k; 12Os170/10g; 12Os171/10d; 12Os172/10a); 15Os39/11s (15Os40/11p); 11Os128/11z (11Os129/11x; 11Os130/11v; 11Os131/11s); 11Os105/14x (11Os106/14v; 11Os107/14s; 11Os108/14p; 11Os109/14k; 11Os110/14g; 11Os111/14d; 11Os112/14a; 11Os113/14y); 12Os9/15p; 11Os106/15w (11Os107/15t; 11Os110/15h; 11Os121/15a); 14Os86/18f (14Os87/18b; 14Os88/18z; 14Os89/18x); 11Os139/20f; 15Os85/21w (15Os86/21t; 15Os87/21i; 15Os88/21m); 15Os145/21v; 12Os108/22g (12Os109/22d; 12Os110/22a; 12Os111/22y); 14Os129/22k (14Os130/22g; 14Os131/22d; 14Os132/22a); 12Os108/23h; 12Os150/24m (12Os151/24h; 12Os152/24f; 12Os153/24b; 12Os154/24z; 12Os155/24x); 12Os71/25w; 14Os78/25i (14Os79/25m; 14Os80/25h); 2025-08-05; zu § 271): »Die im § 260 Abs 1 Z 1 bis 3 StPO angeführten Punkte eines Strafurteils sind zwar bei sonstiger Nichtigkeit zu verkünden, aber nicht unbedingt zu protokollieren. Die schriftliche Dokumentation des Urteilsinhalts ist vielmehr der Ausfertigung des Urteils vorbehalten (§ 270 StPO). Im Protokoll über die Hauptverhandlung genügt zur Beurkundung der Urteilsverkündung als einer "wesentlichen Förmlichkeit des Verfahrens" (§ 271 Abs 1 StPO) im allgemeinen die auch hier verwendete Formulierung, dass "der Vorsitzende das Urteil samt den wesentlichen Entscheidungsgründen verkündet" hat.«
-  Gerechnet in `protokollinhaltVollstaendig` (zur Beurkundung der Urteilsverkündung genügt die Angabe, dass der Vorsitzende das Urteil samt den wesentlichen Entscheidungsgründen verkündet hat, siehe Spannungen).
+  Gerechnet in `protokollinhaltUnvollstaendig` (zur Beurkundung der Urteilsverkündung genügt die Angabe, dass der Vorsitzende das Urteil samt den wesentlichen Entscheidungsgründen verkündet hat, siehe Spannungen).
 * **OGH RS0125616** (`ECLI:AT:OGH0002:2010:RS0125616`, 13Os187/08m (13Os155/09g); 11Os75/10d (11Os109/10d); 12Os10/11d (12Os11/11a, 12Os12/11y); 15Os20/11x; 11Os139/12v (11Os140/12s, 11Os141/12p, 11Os142/12k); 14Os46/14t; 13Os34/16y (13Os35/16w); 14Os59/18k; 14Os117/20t; 15Os74/21b (15Os75/21z); 2021-09-15; zu § 268): »Die Anmeldung von Nichtigkeitsbeschwerde oder Berufung ist, selbst wenn sie unmittelbar nach der (noch zur Hauptverhandlung im weiteren Sinn zählenden - § 268 zweiter Satz StPO) Rechtsmittelbelehrung erfolgt, nicht mehr Gegenstand der mit dieser jedenfalls endenden Hauptverhandlung. Wird „im Zuge“ der Urteilsverkündung ein Rechtsmittel angemeldet, ist dieser Vorgang zwar zu protokollieren (§ 84 Abs 2 erster Satz StPO); dieser Protokollsinhalt gehört aber nicht zu dem „über die Hauptverhandlung“ aufzunehmenden Protokoll des § 271 StPO, hinsichtlich dessen die - solcherart als Ausnahme angelegte (mit BGBl I 2004/164 eingefügte) - Vorschrift des § 271 Abs 7 StPO beschlussförmige (§ 35 Abs 2 erster Fall StPO) und mit Beschwerde bekämpfbare Berichtigung kennt. Demnach sind innerhalb derselben Gerichtssitzung unmittelbar nach der Urteilsverkündung abgegebene Rechtsmittelerklärungen (auch der Staatsanwaltschaft nach §32 Abs 1 StAG) zwar - der Übersichtlichkeit halber im Anschluss an Urteilsspruch (§ 271 Abs 1 Z 7 StPO) und der „zugleich“ (§ 268 zweiter Satz StPO) erteilten Rechtsmittelbelehrung - zu protokollieren, jedoch nicht Gegenstand einer Beschlussfassung nach § 271 Abs 7 StPO. Ein gleichwohl unter Berufung auf diese Vorschrift ergangener Beschluss ist wirkungslos. Eine dagegen eingebrachte Beschwerde ist mangels des vom Gesetz geforderten Bezugspunkts dieses Rechtsmittels (nämlich eines Beschlusses nach § 35 Abs 2 erster Fall StPO) zurückzuweisen.«
   Gerechnet in `rechtsmittelerklaerungImProtokoll` (unmittelbar nach der Urteilsverkündung abgegebene Rechtsmittelerklärungen sind zu protokollieren, gehören aber nicht zum Protokoll nach § 271 und sind nicht Gegenstand eines Beschlusses nach Abs 7).
 * **OGH RS0132085** (`ECLI:AT:OGH0002:2018:RS0132085`, 15Os50/18v (15Os51/18s, 15Os52/18p, 15Os53/18k, 15Os54/18g, 15Os55/18d, 15Os56/18a); 13Os72/21v; 2021-09-29; zu § 263): »Die Abfassung eines Protokollvermerks setzt die rechtskräftige Erledigung der gesamten Anklage mit Urteil voraus.«
@@ -100,12 +100,13 @@ Gelesen und nicht übernommen:
 
 ## Spannungen
 
-**Spannung: Protokollvermerk nach § 271 Abs 1a und § 271a Abs 3 (Gesetz, Rechtsprechung) – Modell folgt der Rechtsprechung für den Zusatz:** Das Gesetz lässt den Vermerk ‚lediglich‘ die Angaben nach § 271 Abs 1 Z 1 bis 3 enthalten; RS0130529 verlangt daneben den Spruch eines nach § 494 Abs 1 verkündeten rechtskräftigen Beschlusses (ohne Begründung). Das Modell rechnet die Rechtsprechung (`vermerkEnthaelt`), weil sie die Lücke für den Beschlussspruch schließt und dem Wortlaut für die Angaben nach Z 1 bis 3 nicht widerspricht.
+**Spannung: Protokollvermerk nach § 271 Abs 1a und § 271a Abs 3 (Gesetz, Rechtsprechung) – das Modell entscheidet nicht, die Lesart ist Eingabe:** Das Gesetz lässt den Vermerk „lediglich“ die in § 271 Abs 1 Z 1 bis 3 angeführten Angaben enthalten; das schließt den Spruch eines Beschlusses nach § 494 Abs 1 aus. RS0130529 (OGH) verlangt neben diesen Angaben auch den Spruch (nicht die Begründung) eines in der Hauptverhandlung verkündeten rechtskräftigen Beschlusses. Das ist ein Widerspruch zum Wortlaut, keine bloße Ergänzung. `vermerkEnthaelt` rechnet beide Sichten (Eingabe der Rechtsprechungslesart); bei offener Lesart ist das Ergebnis für den Beschlussspruch offen, soweit ein solcher Beschluss vorliegt.
 
-**Spannung: Spruch des Urteils im Protokoll (§ 271 Abs 1 Z 7, RS0098552) – Modell folgt der Rechtsprechung:** Nach Z 7 hat das Protokoll den Spruch mit den Angaben nach § 260 Abs 1 Z 1 bis 3 zu enthalten; RS0098552 lässt die Beurkundung der Verkündung genügen. Das Modell lässt beides genügen (`protokollinhaltVollstaendig`: der Spruch im Protokoll oder die beurkundete Verkündung samt wesentlichen Entscheidungsgründen). Die Entscheidung stammt aus 1995, wird aber bis 2025 wiederholt.
+**Spannung: Spruch des Urteils im Protokoll (§ 271 Abs 1 Z 7, RS0098552) – das Modell entscheidet nicht, die Lesart ist Eingabe:** Nach Z 7 hat das Protokoll den Spruch mit den Angaben nach § 260 Abs 1 Z 1 bis 3 zu enthalten; RS0098552 lässt im Allgemeinen die Beurkundung der Verkündung genügen. `protokollinhaltUnvollstaendig` rechnet beide Sichten (Eingabe der Rechtsprechungslesart); ist nur die Verkündung beurkundet und die Lesart offen, bleibt das Ergebnis offen. Die Entscheidung stammt aus 1995, wird aber bis 2025 wiederholt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
+* **‚Insbesondere zu enthalten‘ in § 271 Abs 1 Satz 1:** Die Aufzählung der Z 1 bis 7 ist nicht abschließend; sind alle sieben Angaben vorhanden, sagt der Satz nichts über die Vollständigkeit (`protokollinhaltUnvollstaendig`: `nichtGeregelt`), fehlt eine, ist das Protokoll unvollständig.
 * **‚Soweit … erhebliche Umstände … zu Unrecht nicht erwähnt oder unrichtig wiedergegeben wurden‘ in § 271 Abs 7 Satz 2:** Das Modell nimmt die Erheblichkeit und die Unrichtigkeit als Wertungen (Eingabe) und rechnet nach RS0120683 die Entscheidungswesentlichkeit als Erheblichkeit.
 * **‚Den Beteiligten des Verfahrens steht es frei, die Feststellung einzelner Punkte im Protokoll … zu verlangen‘ in § 271 Abs 1 Schlussteil:** Das Gesetz nennt keine Frist oder Rechtsfolge; das Modell rechnet nur, wer das Recht hat (`feststellungVerlangbar`).
 * **‚Binnen vierzehn Tagen nach Verkündung‘ in § 271a Abs 3 Satz 2:** Das Modell rechnet die Frist als Tagesfrist (14 Tage) nach `Fristberechnung84`; der Tag der Verkündung zählt nicht mit.
@@ -113,21 +114,21 @@ Gelesen und nicht übernommen:
 
 ## Befunde
 
-* **Protokollinhalt (`inhalt_beispiele_271`):** Das Protokoll ist nur vollständig, wenn alle Angaben vorliegen; die Verkündung genügt statt des Spruchs; Aussagen werden zusammengefasst, bei Wiederholung nur Abweichungen, Schlussvorträge gar nicht im Einzelnen.
-* **Vermerk (`vermerk_beispiele_271`):** Der Vermerk braucht Verzicht oder Nichtanmeldung, kein verhängtes Strafübel nach § 270 Abs 4 und die rechtskräftige Erledigung der gesamten Anklage; die Herstellung des Protokolls kann nur beim Vermerk nach § 271a Abs 3 binnen vierzehn Tagen verlangt werden.
+* **Protokollinhalt (`inhalt_beispiele_271`):** Fehlt eine Angabe, ist das Protokoll unvollständig; sind alle vorhanden, bleibt die Vollständigkeit nicht geregelt (‚insbesondere‘); die Verkündung genügt statt des Spruchs nur nach der Rechtsprechung (Lesart); Aussagen werden zusammengefasst, bei Wiederholung nur Abweichungen, Schlussvorträge gar nicht im Einzelnen.
+* **Vermerk (`vermerk_beispiele_271`):** Der Beschlussspruch gehört nach der Rechtsprechung zum Vermerk, nach dem Wortlaut nicht (Lesart, bei offener Lesart offen). Der Vermerk braucht Verzicht oder Nichtanmeldung, kein verhängtes Strafübel nach § 270 Abs 4 und die rechtskräftige Erledigung der gesamten Anklage; die Herstellung des Protokolls kann nur beim Vermerk nach § 271a Abs 3 binnen vierzehn Tagen verlangt werden.
 * **Berichtigung (`berichtigung_beispiele_271`):** Der Antrag ist nur bis zum Ende der Ausführungsfrist zulässig; die amtswegige Berichtigung bleibt bis zur Entscheidung des Rechtsmittelgerichts zulässig, auch bei den Punkten, bei denen das Urteil nach der Verkündung nicht mehr geändert werden darf.
 * **Aufnahme und Beratung (`fuehrung_beispiele_271`, `aufnahme_beispiele_271a`, `beratung_beispiele_272`):** Die Übertragung der Aufnahme setzt Zweckmäßigkeit oder Interesse und Kostenübernahme voraus; die Beratung hat ein eigenes Protokoll, das den Parteien nicht offensteht.
+* **Hilfsmittel und Stellungnahme (`fuehrung_beispiele_271`):** Der Schriftführer darf technische Hilfsmittel nur verwenden, wenn ein Schriftführer beigezogen ist und das Hilfsmittel der Unterstützung dient; zur Berichtigung ist den Beteiligten Gelegenheit zur Stellungnahme innerhalb angemessener Frist einzuräumen, wenn eine Berichtigung in Aussicht genommen oder begehrt wird.
 
 **Annahmen:** Alle Wertungen und Tatsachen sind Eingaben. Das Modell rechnet nicht, wie ein Schriftführer geeignet ist; das ist Eingabe.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 75 Mutanten, 71 gültig, 69 getötet, 2 überlebt, 4 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Definitionen ohne gültigen Mutanten: `mitschriftDurchSchriftfuehrerMoeglich`, `berichtigungsverfahrenMoeglich`, `protokollberichtigungVonAmtsWegen`, `aufnahmeUnterstuetztProtokollfuehrung`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 86 Mutanten, 81 gültig, 79 getötet, 2 überlebt, 5 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Definitionen ohne gültigen Mutanten: `mitschriftDurchSchriftfuehrerMoeglich`, `berichtigungsverfahrenMoeglich`, `protokollberichtigungVonAmtsWegen`, `aufnahmeUnterstuetztProtokollfuehrung`.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p271/abs7/satz4: Gelegenheit zur Stellungnahme binnen ‚festzusetzender angemessener Frist‘: keine Zahl, kein Ende und keine Rechtsfolge im Text, die Frist setzt das Gericht nach Ermessen.
-* @nicht-modelliert p271/abs2/satz2: Der Schriftführer ‚darf‘ ein technisches Hilfsmittel verwenden: eine Erlaubnis ohne Voraussetzung, Frist oder Rechtsfolge.
+Nichts: Alle Sätze des § 271, § 271a und § 272 sind gerechnet (die Stellen § 271 Abs 2 Satz 2 und Abs 7 Satz 4 seit dem Review).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -175,7 +176,13 @@ structure Protokollangaben where
   urteilsverkuendungBeurkundet : Bool
   deriving DecidableEq, Repr
 
-/-- § 271 Abs 1 Z 1 bis 7 mit RS0110681 und RS0098552: Das Protokoll ist vollständig (`ja`), wenn alle Angaben vorliegen; zu Z 7 genügt der Spruch mit den Angaben oder, nach der Rechtsprechung, die beurkundete Verkündung; zu Z 5 genügt nicht die Formulierung ‚Verlesen wird der wesentliche Akteninhalt‘, die einzelnen Schriftstücke sind zu bezeichnen. Sonst ist es nicht vollständig (`nein`). Keine Rechtsfolge im Text außer der Nichtigkeit nach Satz 1, siehe `nichtigkeitWegenFehlendemProtokoll`.
+/-- Wählt je nach Lesart (`ja`: erste, `nein`: zweite Sicht) das Ergebnis; ist die Lesart offen, bleibt es offen, soweit die beiden Sichten verschieden ausgehen. -/
+def nachLesart (a b : Ausgang) : Wertung → Ausgang
+  | .ja => a
+  | .nein => b
+  | .offen => if a = b then a else .offen
+
+/-- § 271 Abs 1 Satz 1 und Z 1 bis 7 mit RS0110681 und RS0098552: Das Protokoll hat ‚insbesondere‘ die Angaben der Z 1 bis 7 zu enthalten. Fehlt eine der Angaben Z 1 bis 6, ist das Protokoll unvollständig (`besteht`; zu Z 5 genügt nicht die Formulierung ‚Verlesen wird der wesentliche Akteninhalt‘, die einzelnen Schriftstücke sind zu bezeichnen). Zu Z 7 gibt es zwei Sichten: Nach dem Wortlaut muss das Protokoll den Spruch des Urteils mit den Angaben nach § 260 Abs 1 Z 1 bis 3 enthalten; nach RS0098552 genügt im Allgemeinen die Beurkundung, dass der Vorsitzende das Urteil samt den wesentlichen Entscheidungsgründen verkündet hat. Welche Sicht gilt, ist die Eingabe der Rechtsprechungslesart (`ja`: Rechtsprechung; `offen`: beide rechnen, offen, soweit sie verschieden ausgehen, also wenn nur die Verkündung beurkundet ist). Sind alle Angaben vorhanden, bleibt die Vollständigkeit nicht geregelt (`nichtGeregelt`): ‚insbesondere‘ nennt eine nicht abschließende Liste, weitere Angaben können nötig sein. Keine Rechtsfolge im Text außer der Nichtigkeit nach Satz 1, siehe `nichtigkeitWegenFehlendemProtokoll`.
     * @key p271/abs1/z1
     * @key p271/abs1/z2
     * @key p271/abs1/z3
@@ -183,9 +190,12 @@ structure Protokollangaben where
     * @key p271/abs1/z5
     * @key p271/abs1/z6
     * @key p271/abs1/z7 -/
-def protokollinhaltVollstaendig (a : Protokollangaben) : Wertung :=
-  Wertung.ofBool (a.gerichtOrtBeginnEnde && a.namenDerBeteiligten && a.namenVonDolmetschernZeugenSachverstaendigen && a.wesentlicheFoermlichkeiten
-    && a.verleseneSchriftstueckeEinzelnBezeichnet && a.antraegeUndEntscheidungen && (a.urteilsspruchMitAngaben || a.urteilsverkuendungBeurkundet))
+def protokollinhaltUnvollstaendig (a : Protokollangaben) (rechtsprechungZuZ7Massgebend : Wertung) : Ausgang :=
+  if !(a.gerichtOrtBeginnEnde && a.namenDerBeteiligten && a.namenVonDolmetschernZeugenSachverstaendigen && a.wesentlicheFoermlichkeiten
+      && a.verleseneSchriftstueckeEinzelnBezeichnet && a.antraegeUndEntscheidungen) then .besteht
+  else
+    nachLesart (if a.urteilsspruchMitAngaben || a.urteilsverkuendungBeurkundet then .nichtGeregelt else .besteht)
+      (if a.urteilsspruchMitAngaben then .nichtGeregelt else .besteht) rechtsprechungZuZ7Massgebend
 
 /-- § 271 Abs 1 Schlussteil: Den Beteiligten des Verfahrens steht es frei, die Feststellung einzelner Punkte im Protokoll zur Wahrung ihrer Rechte zu verlangen (`besteht` für einen Beteiligten; sonst `nichtGeregelt`).
     * @key p271/abs1/s1 -/
@@ -241,17 +251,23 @@ where
     | .nein => .zusammengefasst
     | .offen => .offen
 
-/-- Beispiele zu § 271 Abs 1 und 3: Das Protokoll ist nur mit allen Angaben vollständig (die Verkündung ersetzt den Spruch, aber die Aktenstücke sind einzeln zu bezeichnen); die Nichtigkeit droht nur ohne Protokoll; die Zustellung vor der Fertigstellung macht nicht nichtig; Aussagen werden zusammengefasst, bei Wiederholung nur Abweichungen. -/
+/-- Beispiele zu § 271 Abs 1 und 3: Fehlt eine Angabe, ist das Protokoll unvollständig, sind alle vorhanden, bleibt die Vollständigkeit nicht geregelt (die Verkündung ersetzt den Spruch nach der Rechtsprechung, nicht nach dem Wortlaut; die Aktenstücke sind einzeln zu bezeichnen); die Nichtigkeit droht nur ohne Protokoll; die Zustellung vor der Fertigstellung macht nicht nichtig; Aussagen werden zusammengefasst, bei Wiederholung nur Abweichungen. -/
 theorem inhalt_beispiele_271 :
-    protokollinhaltVollstaendig ⟨true, true, true, true, true, true, true, false⟩ = .ja ∧
-    protokollinhaltVollstaendig ⟨true, true, true, true, true, true, false, true⟩ = .ja ∧
-    protokollinhaltVollstaendig ⟨true, true, true, true, true, true, false, false⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨false, true, true, true, true, true, true, true⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨true, false, true, true, true, true, true, true⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨true, true, false, true, true, true, true, true⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨true, true, true, false, true, true, true, true⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨true, true, true, true, false, true, true, true⟩ = .nein ∧
-    protokollinhaltVollstaendig ⟨true, true, true, true, true, false, true, true⟩ = .nein ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, true, false⟩ .ja = .nichtGeregelt ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, true, false⟩ .nein = .nichtGeregelt ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, true⟩ .ja = .nichtGeregelt ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, true⟩ .nein = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, true⟩ .offen = .offen ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, true, true⟩ .offen = .nichtGeregelt ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, false⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, false⟩ .nein = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, true, false, false⟩ .offen = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨false, true, true, true, true, true, true, true⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, false, true, true, true, true, true, true⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, false, true, true, true, true, true⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, false, true, true, true, true⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, false, true, true, true⟩ .ja = .besteht ∧
+    protokollinhaltUnvollstaendig ⟨true, true, true, true, true, false, true, true⟩ .ja = .besteht ∧
     nichtigkeitWegenFehlendemProtokoll false = .besteht ∧ nichtigkeitWegenFehlendemProtokoll true = .nichtGeregelt ∧
     nichtigkeitWegenZustellungVorFertigstellung true = .ausgeschlossen ∧ nichtigkeitWegenZustellungVorFertigstellung false = .nichtGeregelt ∧
     feststellungVerlangbar true = .besteht ∧ feststellungVerlangbar false = .nichtGeregelt ∧
@@ -298,13 +314,14 @@ inductive Vermerkbestandteil where
   | begruendungDesBeschlusses
   deriving DecidableEq, Repr
 
-/-- § 271 Abs 1a und § 271a Abs 3 mit RS0130529: Der Vermerk enthält ‚lediglich‘ die Angaben nach § 271 Abs 1 Z 1 bis 3 (`besteht`); nach der Rechtsprechung daneben den Spruch (nicht die Begründung, `ausgeschlossen`) eines nach § 494 Abs 1 in der Hauptverhandlung verkündeten rechtskräftigen Beschlusses, soweit es einen solchen gibt (sonst `nichtGeregelt`), siehe Spannungen.
+/-- § 271 Abs 1a und § 271a Abs 3 mit RS0130529: Der Vermerk enthält die in § 271 Abs 1 Z 1 bis 3 angeführten Angaben (`besteht`); die Begründung eines Beschlusses nach § 494 Abs 1 gehört in beiden Sichten nicht dazu (`ausgeschlossen`). Für den Spruch eines in der Hauptverhandlung verkündeten rechtskräftigen Beschlusses nach § 494 Abs 1 gibt es zwei Sichten. Nach dem Wortlaut enthält der Vermerk ‚lediglich‘ die Angaben nach Z 1 bis 3, der Spruch gehört also nicht dazu (`ausgeschlossen`). Nach RS0130529 (OGH) hat der Vermerk neben den Angaben nach Z 1 bis 3 auch den Spruch zu enthalten (`besteht`). Welche Sicht gilt, ist die Eingabe der Rechtsprechungslesart (`ja`: Rechtsprechung; `offen`: beide rechnen, offen, soweit sie verschieden ausgehen); gibt es keinen solchen Beschluss, sagt keine Sicht etwas über den Spruch (`nichtGeregelt`). Siehe Spannungen.
     * @key p271/abs1a
     * Rechtsprechung zu § 271a. -/
-def vermerkEnthaelt (b : Vermerkbestandteil) (beschlussNachParagraph494Abs1VerkuendetUndRechtskraeftig : Bool) : Ausgang :=
+def vermerkEnthaelt (b : Vermerkbestandteil) (beschlussNachParagraph494Abs1VerkuendetUndRechtskraeftig : Bool) (rechtsprechungMassgebend : Wertung) : Ausgang :=
   match b with
   | .angabenNachZ1bis3 => .besteht
-  | .spruchDesBeschlussesNachParagraph494Abs1 => if beschlussNachParagraph494Abs1VerkuendetUndRechtskraeftig then .besteht else .nichtGeregelt
+  | .spruchDesBeschlussesNachParagraph494Abs1 =>
+    if beschlussNachParagraph494Abs1VerkuendetUndRechtskraeftig then nachLesart .besteht .ausgeschlossen rechtsprechungMassgebend else .nichtGeregelt
   | .begruendungDesBeschlusses => .ausgeschlossen
 
 /-- § 271a Abs 3 Satz 2 mit RL0000130 (OLG Linz): Sofern sie ein rechtliches Interesse glaubhaft machen, können die Beteiligten binnen vierzehn Tagen nach Verkündung des Urteils die Herstellung des Protokolls und die Zustellung einer Ausfertigung verlangen (hinreichende Bedingung für den Vermerk nach § 271a Abs 3: Interesse glaubhaft und Verlangen rechtzeitig, dann `besteht`, sonst `nichtGeregelt`). Beim Vermerk nach § 271 Abs 1a besteht mangels Rechtsgrundlage kein Anspruch (`ausgeschlossen`). Die Frist rechnet `Fristberechnung84.tagesfristRechtzeitig` (14 Tage ab der Verkündung).
@@ -316,7 +333,7 @@ def herstellungDesProtokollsVerlangbar (art : Vermerkart) (k : Fristkalender) (v
   | .nachParagraph271aAbs3 =>
     vonWertungHinreichend (Wertung.und rechtlichesInteresseGlaubhaft (Wertung.ofBool (tagesfristRechtzeitig k verkuendung 14 verlangtAm)))
 
-/-- Beispiele zum Protokollvermerk: Ohne rechtskräftige Erledigung der gesamten Anklage ist der Vermerk ausgeschlossen; sonst entscheidet bei § 271 Abs 1a die gekürzte Ausfertigung (Brücke zu `UrteilVerkuendungAusfertigung.gekuerzteAusfertigungMoeglich`), bei § 271a Abs 3 die Aufnahme und der Verzicht; der Beschlussspruch gehört dazu, die Begründung nicht; die Herstellung ist nur beim Vermerk nach § 271a Abs 3 binnen vierzehn Tagen zu verlangen (Verkündung am 4. Dezember 2026: bis 18. Dezember). -/
+/-- Beispiele zum Protokollvermerk: Ohne rechtskräftige Erledigung der gesamten Anklage ist der Vermerk ausgeschlossen; sonst entscheidet bei § 271 Abs 1a die gekürzte Ausfertigung (Brücke zu `UrteilVerkuendungAusfertigung.gekuerzteAusfertigungMoeglich`), bei § 271a Abs 3 die Aufnahme und der Verzicht; der Beschlussspruch gehört nach der Rechtsprechung dazu, nach dem Wortlaut nicht, die Begründung in keiner Sicht; die Herstellung ist nur beim Vermerk nach § 271a Abs 3 binnen vierzehn Tagen zu verlangen (Verkündung am 4. Dezember 2026: bis 18. Dezember). -/
 theorem vermerk_beispiele_271 :
     protokollvermerkMoeglich .nachParagraph271Abs1a (UrteilVerkuendungAusfertigung.gekuerzteAusfertigungMoeglich .ja false false false) true .ja .ja = .besteht ∧
     protokollvermerkMoeglich .nachParagraph271Abs1a (UrteilVerkuendungAusfertigung.gekuerzteAusfertigungMoeglich .ja true false false) true .ja .ja = .ausgeschlossen ∧
@@ -327,8 +344,10 @@ theorem vermerk_beispiele_271 :
     protokollvermerkMoeglich .nachParagraph271aAbs3 .nichtGeregelt false .ja .ja = .nichtGeregelt ∧
     protokollvermerkMoeglich .nachParagraph271aAbs3 .besteht true .ja .nein = .ausgeschlossen ∧
     protokollvermerkMoeglich .nachParagraph271aAbs3 .besteht true .offen .ja = .offen ∧
-    vermerkEnthaelt .angabenNachZ1bis3 false = .besteht ∧ vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 true = .besteht ∧
-    vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 false = .nichtGeregelt ∧ vermerkEnthaelt .begruendungDesBeschlusses true = .ausgeschlossen ∧
+    vermerkEnthaelt .angabenNachZ1bis3 false .nein = .besteht ∧ vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 true .ja = .besteht ∧
+    vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 true .nein = .ausgeschlossen ∧ vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 true .offen = .offen ∧
+    vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 false .offen = .nichtGeregelt ∧ vermerkEnthaelt .spruchDesBeschlussesNachParagraph494Abs1 false .ja = .nichtGeregelt ∧
+    vermerkEnthaelt .begruendungDesBeschlusses true .ja = .ausgeschlossen ∧ vermerkEnthaelt .begruendungDesBeschlusses true .nein = .ausgeschlossen ∧
     herstellungDesProtokollsVerlangbar .nachParagraph271Abs1a (argKalender .offen) (tagNr 2026 12 4) (tagNr 2026 12 10) .ja = .ausgeschlossen ∧
     herstellungDesProtokollsVerlangbar .nachParagraph271aAbs3 (argKalender .offen) (tagNr 2026 12 4) (tagNr 2026 12 18) .ja = .besteht ∧
     herstellungDesProtokollsVerlangbar .nachParagraph271aAbs3 (argKalender .offen) (tagNr 2026 12 4) (tagNr 2026 12 21) .ja = .nichtGeregelt ∧
@@ -341,6 +360,11 @@ theorem vermerk_beispiele_271 :
 /-- § 271 Abs 2 Satz 1: Dem Schriftführer kann bei entsprechender Eignung die selbstständige Abfassung der Verhandlungsmitschrift und deren Übertragung überlassen werden (hinreichende Bedingung: bei Eignung `besteht`, sonst `nichtGeregelt`, dann ist nach Abs 4 zweiter Satz zu verfahren; `offen` bleibt `offen`).
     * @key p271/abs2/satz1 -/
 def mitschriftDurchSchriftfuehrerMoeglich (eignung : Wertung) : Ausgang := vonWertungHinreichend eignung
+
+/-- § 271 Abs 2 Satz 2: Der Schriftführer darf sich zur Unterstützung eines technischen Hilfsmittels bedienen. Die Befugnis besteht (`besteht`), wenn ein Schriftführer beigezogen ist und das Hilfsmittel seiner Unterstützung dient (hinreichende Bedingung, ‚darf‘: eine Befugnis, keine Pflicht); ohne Schriftführer sagt der Satz nichts (`nichtGeregelt`); ob das Hilfsmittel unterstützt, ist eine Wertung (`offen` bleibt `offen`).
+    * @key p271/abs2/satz2 -/
+def hilfsmittelFuerSchriftfuehrerErlaubt (schriftfuehrerBeigezogen : Bool) (hilfsmittelDientDerUnterstuetzung : Wertung) : Ausgang :=
+  if schriftfuehrerBeigezogen then vonWertungHinreichend hilfsmittelDientDerUnterstuetzung else .nichtGeregelt
 
 /-- § 271 Abs 4 Satz 1: Hat der Vorsitzende von der Beiziehung eines Schriftführers abgesehen, so sind die Angaben nach Abs 1 Z 1 bis 3 in Vollschrift festzuhalten (`besteht`; mit Schriftführer `nichtGeregelt`).
     * @key p271/abs4/satz1 -/
@@ -412,9 +436,11 @@ def fuehrungsMaengel (p : Protokollfuehrung) : List Fuehrungsmangel :=
   ++ (if p.vorsitzenderHatUnterschrieben then [] else [.vorsitzenderHatNichtUnterschrieben])
   ++ (if !p.schriftfuehrerBeigezogen || p.schriftfuehrerHatUnterschrieben then [] else [.schriftfuehrerHatNichtUnterschrieben])
 
-/-- Beispiele zu § 271 Abs 2 bis 6: Mit Eignung darf der Schriftführer selbst abfassen; ohne Schriftführer sind die Angaben nach Z 1 bis 3 in Vollschrift festzuhalten; der Vorsitzende und das beauftragte Mitglied diktieren, der Sachverständige nur auf Anordnung; die Zustellung entfällt nach Verzicht. Für Kurzschrift und Tonaufnahme verweist § 96 Abs 5 Satz 3 auf Abs 6 (Brücke zu `Protokollierung.paragraph271Abs6AufProtokollAnzuwenden`). -/
+/-- Beispiele zu § 271 Abs 2 bis 6: Mit Eignung darf der Schriftführer selbst abfassen, mit einem technischen Hilfsmittel unterstützt er sich; ohne Schriftführer sind die Angaben nach Z 1 bis 3 in Vollschrift festzuhalten; der Vorsitzende und das beauftragte Mitglied diktieren, der Sachverständige nur auf Anordnung; die Zustellung entfällt nach Verzicht. Für Kurzschrift und Tonaufnahme verweist § 96 Abs 5 Satz 3 auf Abs 6 (Brücke zu `Protokollierung.paragraph271Abs6AufProtokollAnzuwenden`). -/
 theorem fuehrung_beispiele_271 :
     mitschriftDurchSchriftfuehrerMoeglich .ja = .besteht ∧ mitschriftDurchSchriftfuehrerMoeglich .nein = .nichtGeregelt ∧ mitschriftDurchSchriftfuehrerMoeglich .offen = .offen ∧
+    hilfsmittelFuerSchriftfuehrerErlaubt true .ja = .besteht ∧ hilfsmittelFuerSchriftfuehrerErlaubt true .nein = .nichtGeregelt ∧
+    hilfsmittelFuerSchriftfuehrerErlaubt true .offen = .offen ∧ hilfsmittelFuerSchriftfuehrerErlaubt false .ja = .nichtGeregelt ∧
     angabenInVollschriftFestzuhalten false = .besteht ∧ angabenInVollschriftFestzuhalten true = .nichtGeregelt ∧
     diktatZulaessig .vorsitzender false = .besteht ∧ diktatZulaessig .beauftragtesRichterlichesMitglied false = .besteht ∧
     diktatZulaessig .sachverstaendiger true = .besteht ∧ diktatZulaessig .sachverstaendiger false = .nichtGeregelt ∧ diktatZulaessig .andere true = .nichtGeregelt ∧
@@ -454,7 +480,7 @@ def berichtigungVorzunehmen (entscheidungswesentlich erweislichUnrichtigOderUnvo
   | _ => vonWertungHinreichend erweislichUnrichtigOderUnvollstaendig
 
 /-- Wann die amtswegige Berichtigung vorgenommen wird. -/
-inductive Zeitpunkt where
+inductive Berichtigungszeitpunkt where
   /-- Vor der Vorlage des Rechtsmittels an das Rechtsmittelgericht. -/
   | vorVorlage
   /-- Nach der Vorlage, aber vor der Entscheidung des Rechtsmittelgerichts. -/
@@ -465,7 +491,7 @@ inductive Zeitpunkt where
 
 /-- Rechtsprechung (RS0121892) zu § 271 Abs 7: Eine amtswegige Protokollberichtigung ist gesetzlich nicht befristet, muss aber sinnvollerweise noch vor Vorlage des Rechtsmittels vorgenommen werden; auch eine spätere amtswegige Berichtigung ist bis zur Entscheidung des Rechtsmittelgerichts zulässig. Die Einschränkung des § 270 Abs 3 (Punkte nach § 260 Abs 1 Z 1 bis 3 und Abs 2) gilt nicht für Protokollberichtigungen; sie steht der Berichtigung nicht entgegen. Zulässig ist die Berichtigung (`besteht`), wenn Umstände zu Unrecht nicht erwähnt oder unrichtig wiedergegeben sind und die Entscheidung des Rechtsmittelgerichts noch aussteht; nach der Entscheidung sagt der Rechtssatz nichts (`nichtGeregelt`).
     * Rechtsprechung zu § 271. -/
-def protokollberichtigungVonAmtsWegen (z : Zeitpunkt) (zuUnrechtNichtErwaehntOderUnrichtig : Wertung) : Ausgang :=
+def protokollberichtigungVonAmtsWegen (z : Berichtigungszeitpunkt) (zuUnrechtNichtErwaehntOderUnrichtig : Wertung) : Ausgang :=
   match z with
   | .nachEntscheidungDesRechtsmittelgerichts => .nichtGeregelt
   | _ => vonWertungHinreichend zuUnrechtNichtErwaehntOderUnrichtig
@@ -493,6 +519,16 @@ def rechtsmittelerklaerungImProtokoll (unmittelbarNachVerkuendungInDerselbenSitz
 def antragZulaessigNachFrist (eingebrachtAm ausfuehrungsfristEnde : Tag) : Ausgang :=
   if eingebrachtAm ≤ ausfuehrungsfristEnde then .nichtGeregelt else .ausgeschlossen
 
+/-- § 271 Abs 7 Satz 4: Den Parteien ist Gelegenheit zur Stellungnahme zur in Aussicht genommenen oder begehrten Berichtigung oder Ergänzung und zu den Ergebnissen der gepflogenen Erhebungen binnen festzusetzender angemessener Frist einzuräumen. Die Pflicht besteht (`besteht`), wenn die Berichtigung oder Ergänzung in Aussicht genommen oder begehrt ist (hinreichend; die Erhebungen sind dann ebenfalls Gegenstand der Stellungnahme); sonst sagt der Satz nichts (`nichtGeregelt`). Die Frist setzt das Gericht; ob sie angemessen ist, ist eine Wertung (Eingabe), keine Zahl.
+    * @key p271/abs7/satz4 -/
+def stellungnahmeEinzuraeumen (berichtigungInAussichtGenommen berichtigungBegehrt : Bool) : Ausgang :=
+  if berichtigungInAussichtGenommen || berichtigungBegehrt then .besteht else .nichtGeregelt
+
+/-- § 271 Abs 7 Satz 4: Die Gelegenheit zur Stellungnahme ist binnen festzusetzender angemessener Frist einzuräumen. Die Pflicht ist erfüllt (`ja`), wenn die Gelegenheit eingeräumt und die Frist angemessen war; wurde keine Gelegenheit eingeräumt, ist sie nicht erfüllt (`nein`, die Frist spielt dann keine Rolle); ist die Angemessenheit offen, bleibt die Erfüllung offen. Die Angemessenheit ist eine Wertung ohne Zahl im Text.
+    * @key p271/abs7/satz4 -/
+def stellungnahmepflichtErfuellt (gelegenheitEingeraeumt : Bool) (fristAngemessen : Wertung) : Wertung :=
+  if gelegenheitEingeraeumt then fristAngemessen else .nein
+
 /-- § 271 Abs 7 Satz 5 und RS0126057: § 270 Abs 3 zweiter bis vierter Satz gilt sinngemäß: Die Anfechtung des Beschlusses ist mit der Beschwerde möglich (Brücke zu `UrteilVerkuendungAusfertigung.beschwerdeGegenBerichtigung`); jede zulässige Anfechtung setzt den Beschluss inhaltlich außer Kraft (`besteht`), und das Rechtsmittelgericht entscheidet über das in der Hauptverhandlung tatsächlich Vorgefallene; ohne Anfechtung sagt der Rechtssatz nichts (`nichtGeregelt`).
     * @key p271/abs7/satz5
     * Rechtsprechung zu § 271. -/
@@ -505,7 +541,7 @@ def fristenAusgeloestDurchNeuerlicheZustellung (berichtigungNachZustellungDerUrt
   if !berichtigungNachZustellungDerUrteilsabschrift then .nichtGeregelt
   else if neuerlicheZustellungErfolgt then .besteht else .ausgeschlossen
 
-/-- Beispiele zu § 271 Abs 7: Das Berichtigungsverfahren erst nach der Fertigstellung; Schreib- und Rechenfehler nach der engeren Lesart immer; die Berichtigung nur bei Erheblichkeit, Unrichtigkeit und, bei Verbindung mit einem Rechtsmittel, Bedeutung für die Ausführung; die amtswegige Berichtigung bis zur Entscheidung des Rechtsmittelgerichts, anders als die Änderung des verkündeten Urteils (Brücke zu `UrteilVerkuendungAusfertigung.aenderungNachVerkuendung`); der Antrag nach der Frist ist unzulässig (Berufung: Anmeldung am 10. Dezember 2026, Fristende nach 28 Tagen, Brücke zu `Beendigung.ausfuehrungsfristEnde`); die Anfechtung setzt den Beschluss außer Kraft; die Rechtsmittelerklärung gehört nicht zum Protokoll; erst die neuerliche Zustellung löst die Fristen aus. -/
+/-- Beispiele zu § 271 Abs 7: Das Berichtigungsverfahren erst nach der Fertigstellung; Schreib- und Rechenfehler nach der engeren Lesart immer; die Berichtigung nur bei Erheblichkeit, Unrichtigkeit und, bei Verbindung mit einem Rechtsmittel, Bedeutung für die Ausführung; die amtswegige Berichtigung bis zur Entscheidung des Rechtsmittelgerichts, anders als die Änderung des verkündeten Urteils (Brücke zu `UrteilVerkuendungAusfertigung.aenderungNachVerkuendung`); der Antrag nach der Frist ist unzulässig (Berufung: Anmeldung am 10. Dezember 2026, Fristende nach 28 Tagen, Brücke zu `Beendigung.ausfuehrungsfristEnde`); die Parteien erhalten Gelegenheit zur Stellungnahme in angemessener Frist; die Anfechtung setzt den Beschluss außer Kraft; die Rechtsmittelerklärung gehört nicht zum Protokoll; erst die neuerliche Zustellung löst die Fristen aus. -/
 theorem berichtigung_beispiele_271 :
     berichtigungsverfahrenMoeglich .ja = .nichtGeregelt ∧ berichtigungsverfahrenMoeglich .nein = .ausgeschlossen ∧ berichtigungsverfahrenMoeglich .offen = .offen ∧
     schreibUndRechenfehlerBerichtigen .schreibfehler .nurFormgebrechenUndAuslassungen = .besteht ∧
@@ -524,7 +560,10 @@ theorem berichtigung_beispiele_271 :
     rechtsmittelerklaerungImProtokoll false .zuProtokollieren = .nichtGeregelt ∧
     Beendigung.ausfuehrungsfristEnde (tagNr 2026 12 10) none = tagNr 2026 12 10 + 28 ∧
     antragZulaessigNachFrist (tagNr 2027 1 7) (tagNr 2027 1 7) = .nichtGeregelt ∧ antragZulaessigNachFrist (tagNr 2027 1 8) (tagNr 2027 1 7) = .ausgeschlossen ∧
-    UrteilVerkuendungAusfertigung.beschwerdeGegenBerichtigung true false = .besteht ∧
+    UrteilVerkuendungAusfertigung.beschwerdeGegenBerichtigung (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) true false = .besteht ∧
+    stellungnahmeEinzuraeumen true false = .besteht ∧ stellungnahmeEinzuraeumen false true = .besteht ∧ stellungnahmeEinzuraeumen false false = .nichtGeregelt ∧
+    stellungnahmepflichtErfuellt true .ja = .ja ∧ stellungnahmepflichtErfuellt true .nein = .nein ∧ stellungnahmepflichtErfuellt true .offen = .offen ∧
+    stellungnahmepflichtErfuellt false .ja = .nein ∧
     beschlussWirkungslosDurchAnfechtung true = .besteht ∧ beschlussWirkungslosDurchAnfechtung false = .nichtGeregelt ∧
     fristenAusgeloestDurchNeuerlicheZustellung true false = .ausgeschlossen ∧ fristenAusgeloestDurchNeuerlicheZustellung true true = .besteht ∧
     fristenAusgeloestDurchNeuerlicheZustellung false true = .nichtGeregelt := by

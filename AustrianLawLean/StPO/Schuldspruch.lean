@@ -102,7 +102,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 59 Mutanten, 48 gültig, 46 getötet, 2 überlebt, 11 ungültig. Die 2 Überlebenden sind gleichwertig: ein Operandentausch in `undeutlichkeitDerFeststellung` und die Rangzahl 2 → 3 für `mehrAlsEinJahr` in `Strafhoehe.rang` (es wird nur verglichen, die Reihenfolge bleibt). Die echten Überlebenden des ersten Laufs (Rangzahl 1 → 2 und 2 → 1, die den Teil über der ganzen Strafe nicht mehr als unmöglich erkannten) sind durch ergänzte Beispiele zu `feststellungVorgeschrieben` getötet. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenFehlendemAusspruch`, `nichtigkeitWegenVerfehlterSpruchfassung`, `tatzeitMangelErheblich`, `ersetztFehlendeKonstatierungen`, `gerichtGebundenAn`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 61 Mutanten, 49 gültig, 47 getötet, 2 überlebt, 12 ungültig. Die 2 Überlebenden sind gleichwertig: ein Operandentausch in `undeutlichkeitDerFeststellung` und die Rangzahl 2 → 3 für `mehrAlsEinJahr` in `Strafhoehe.rang` (es wird nur verglichen, die Reihenfolge bleibt). Die echten Überlebenden des ersten Laufs (Rangzahl 1 → 2 und 2 → 1, die den Teil über der ganzen Strafe nicht mehr als unmöglich erkannten) sind durch ergänzte Beispiele zu `feststellungVorgeschrieben` getötet. Definitionen ohne gültigen Mutanten: `nichtigkeitWegenFehlendemAusspruch`, `nichtigkeitWegenVerfehlterSpruchfassung`, `tatzeitMangelErheblich`, `ersetztFehlendeKonstatierungen`, `gerichtGebundenAn`.
 
 ## Nicht modelliert
 
@@ -115,8 +115,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StPO.Schuldspruch
 
-open AustrianLawLean.AVG.Fristen (tagNr)
-open AustrianLawLean.Grundlagen.Fristende (argKalender)
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StPO.BeweiswuerdigungFreispruch (Urteilsart)
 open AustrianLawLean.StPO.Verfahrensstellen
@@ -293,10 +293,11 @@ def nachholungDerFeststellung (vorgeschrieben : Option Ausgang) (unterblieben : 
   | some .offen => some (if unterblieben then .offen else .nichtGeregelt)
   | some _ => some .nichtGeregelt
 
-/-- § 260 Abs 3 Satz 2: Gegen den Beschluss, der dem Ankläger und dem Angeklagten zuzustellen ist, steht jedem zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten die binnen vierzehn Tagen einzubringende Beschwerde an das Oberlandesgericht zu (`besteht`, wenn der Betroffene zur Nichtigkeitsbeschwerde berechtigt ist; sonst sagt der Satz nichts, `nichtGeregelt`). Die Frist von vierzehn Tagen rechnet `Beschluesse.beschwerdefristEnde` (§ 88 Abs 1 Satz 2, § 84); ihren Beginn nennt § 260 nicht.
+/-- § 260 Abs 3 Satz 2: Gegen den Beschluss, der dem Ankläger und dem Angeklagten zuzustellen ist, steht jedem zur Ergreifung der Nichtigkeitsbeschwerde Berechtigten die binnen vierzehn Tagen einzubringende Beschwerde an das Oberlandesgericht zu. Ist der Betroffene zur Nichtigkeitsbeschwerde berechtigt, ist die Beschwerde rechtzeitig, wenn sie spätestens am Ende der Frist von vierzehn Tagen eingebracht wird (`besteht`); danach ist sie verspätet (`ausgeschlossen`, ‚binnen‘); ist er nicht berechtigt, sagt der Satz nichts (`nichtGeregelt`). Das Fristende rechnet `Beschluesse.beschwerdefristEnde` (§ 88 Abs 1 Satz 2, § 84); ihren Beginn nennt § 260 nicht, Eingabe ist der Tag der Zustellung.
     * @key p260/abs3/satz2 -/
-def beschwerdeAnDasOberlandesgericht (zurNichtigkeitsbeschwerdeBerechtigt : Bool) : Ausgang :=
-  if zurNichtigkeitsbeschwerdeBerechtigt then .besteht else .nichtGeregelt
+def beschwerdeAnDasOberlandesgericht (k : Fristkalender) (zustellung eingebrachtAm : Tag) (zurNichtigkeitsbeschwerdeBerechtigt : Bool) : Ausgang :=
+  if !zurNichtigkeitsbeschwerdeBerechtigt then .nichtGeregelt
+  else if eingebrachtAm ≤ Beschluesse.beschwerdefristEnde k zustellung then .besteht else .ausgeschlossen
 
 /-- § 260 Abs 3 Satz 3: Ist außer über die Beschwerde noch über eine von wem immer ergriffene Nichtigkeitsbeschwerde zu entscheiden, so entscheidet der Oberste Gerichtshof auch über die Beschwerde (`besteht`, wenn eine Nichtigkeitsbeschwerde zu entscheiden ist; sonst `nichtGeregelt`, es bleibt beim Oberlandesgericht nach Satz 2).
     * @key p260/abs3/satz3 -/
@@ -320,7 +321,9 @@ theorem feststellung_beispiele_260 :
     nachholungDerFeststellung (some .besteht) true = some .besteht ∧ nachholungDerFeststellung (some .besteht) false = some .nichtGeregelt ∧
     nachholungDerFeststellung (some .nichtGeregelt) true = some .nichtGeregelt ∧ nachholungDerFeststellung (some .offen) true = some .offen ∧
     nachholungDerFeststellung none true = none ∧
-    beschwerdeAnDasOberlandesgericht true = .besteht ∧ beschwerdeAnDasOberlandesgericht false = .nichtGeregelt ∧
+    beschwerdeAnDasOberlandesgericht (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) true = .besteht ∧
+    beschwerdeAnDasOberlandesgericht (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 25) true = .ausgeschlossen ∧
+    beschwerdeAnDasOberlandesgericht (argKalender .offen) (tagNr 2026 12 10) (tagNr 2026 12 24) false = .nichtGeregelt ∧
     oghEntscheidetAuchUeberBeschwerde true = .besteht ∧ oghEntscheidetAuchUeberBeschwerde false = .nichtGeregelt ∧
     Beschluesse.beschwerdefristEnde (argKalender .offen) (tagNr 2026 12 10) = tagNr 2026 12 24 := by
   decide +kernel

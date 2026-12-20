@@ -87,7 +87,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 ## Befunde
 
-* **Urteilsgrundlage (`grundlage_beispiele_258`):** Nur verlesene oder vorgetragene Aktenstücke dienen als Beweismittel; die bloße Kenntnis der Parteien genügt nicht; ein nicht vorgekommenes Beweismittel macht das Urteil nur dann nichtig, wenn sich die Überzeugung auch darauf stützt.
+* **Urteilsgrundlage (`grundlage_beispiele_258`):** Nur verlesene oder vorgetragene Aktenstücke dienen als Beweismittel; die bloße Kenntnis der Parteien genügt nicht; ein nicht vorgekommenes Beweismittel macht das Urteil nur dann nichtig, wenn sich die Überzeugung auch darauf stützt; ein vorgekommenes Beweismittel (verlesen oder vorgetragen, Zustimmung zum Vortrag) schließt die Nichtigkeit aus; die Pflicht zur sorgfältigen Prüfung besteht, wenn das Beweismittel vorgekommen ist (`pruefpflichtBeweismittel`).
 * **Beweiswürdigung (`beweiswuerdigung_beispiele_258`):** Gesetzliche Beweisregeln sind ausgeschlossen; der Maßstab ist die aus der Prüfung gewonnene Überzeugung; das Stillschweigen über eine entscheidende Tatsache macht das Urteil nichtig; die Notorietät entbindet vom Beweisverfahren, nicht von der Feststellung.
 * **Freispruch (`freispruch_beispiele_259`):** Jeder der Gründe Z 1, Z 2 und Z 3 genügt; ein Rücktritt durch bloßes Schweigen genügt nicht; ein Freispruch kommt nur von der Tat in Betracht, nicht von einer Qualifikation, einem Zeitraum oder einem Strafzumessungsaspekt.
 
@@ -95,11 +95,11 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 
 ## Mutationstest
 
-Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 22 Mutanten, 16 gültig, 14 getötet, 2 überlebt, 6 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Der Satz `grundlage_beispiele_258` hat keinen brechenden Mutanten des Werkzeugs (seine Definitionen haben für das Werkzeug keinen gültigen Mutanten: `beruecksichtigungMoeglich`, `aktenstueckAlsBeweismittel`, `nichtigkeitWegenNichtVorgekommenemBeweismittel`, Aufzählungen und `match`); nach dem ersten Lauf wurden die bis dahin ungeprüften Eingaben `nichtGeregelt` und `offen` als Beispiele ergänzt. Eine Gegenprüfung von Hand an allen Zweigen ist nicht erfolgt. Weitere Definitionen ohne gültigen Mutanten: `ruecktrittDurchVerhalten`, `freispruchDurchUrteil`, `freispruchNachZ2`, `freispruchMoeglich`, `berufungGegenUrteil`.
+Endstand (`tools/mutiere.py`, `-j 2`, 20. Dezember 2026): 23 Mutanten, 16 gültig, 14 getötet, 2 überlebt, 7 ungültig. Alle Überlebenden vertauschen nur die Operanden von `Wertung.und` oder `Wertung.oder` (kommutativ, auch mit ‚offen‘); sie sind gleichwertig. Der Satz `grundlage_beispiele_258` hat keinen brechenden Mutanten des Werkzeugs (seine Definitionen haben für das Werkzeug keinen gültigen Mutanten: `beruecksichtigungMoeglich`, `aktenstueckAlsBeweismittel`, `nichtigkeitWegenNichtVorgekommenemBeweismittel`, `pruefpflichtBeweismittel`, Aufzählungen und `match`); nach dem ersten Lauf wurden die bis dahin ungeprüften Eingaben `nichtGeregelt` und `offen` als Beispiele ergänzt. Von Hand gegengeprüft (sechs Mutanten): Jeder Zweig von `nichtigkeitWegenNichtVorgekommenemBeweismittel` (drei Ergebniswechsel und der Wechsel der Eingabe `nichtGeregelt` auf `ausgeschlossen`) und der Wechsel von `vonWertungHinreichend` auf `vonWertungNotwendig` in `pruefpflichtBeweismittel` bricht `grundlage_beispiele_258` beziehungsweise `beweiswuerdigung_beispiele_258`. Weitere Definitionen ohne gültigen Mutanten: `ruecktrittDurchVerhalten`, `freispruchDurchUrteil`, `freispruchNachZ2`, `freispruchMoeglich`, `berufungGegenUrteil`.
 
 ## Nicht modelliert
 
-* @nicht-modelliert p258/abs2/satz1: Pflicht zur sorgfältigen und gewissenhaften Prüfung der Beweismittel einzeln und im inneren Zusammenhang ohne Voraussetzung, Zahl, Frist oder Ausnahme; die Rechtsfolge des Verstoßes rechnet `nichtigkeitWegenUnvollstaendigkeit` (RS0098495).
+Nichts: Alle Sätze sind gerechnet (§ 258 Abs 2 Satz 1 in `pruefpflichtBeweismittel`).
 
 Nicht gerechnet: die Beweiswürdigung im Einzelfall und die Rügen der Nichtigkeitsbeschwerde gegen sie.
 
@@ -130,17 +130,22 @@ def beruecksichtigungMoeglich (vorgekommenInDerHauptverhandlung : Ausgang) : Aus
 def aktenstueckAlsBeweismittel (a : Vorbringensart) (vortragZulaessig : Ausgang) : Ausgang :=
   beruecksichtigungMoeglich (inDerHauptverhandlungVorgekommen a vortragZulaessig)
 
-/-- Rechtsprechung (RS0113209) zu § 258 Abs 1: Ein Urteil, das die Feststellung entscheidender Tatsachen auf Beweismittel gründet, die in der Hauptverhandlung nicht vorgekommen sind, ist nach § 281 Abs 1 Z 5 nichtig (`besteht`); die bloß illustrative Erwähnung nicht verlesener Aktenstücke in den Entscheidungsgründen genügt nicht, die Mangelhaftigkeit liegt nur dann vor, wenn sich die volle Überzeugung der Tatrichter vom Vorliegen einer entscheidenden Tatsache auch auf das nicht vorgekommene Beweismittel stützt (notwendige Bedingung: ohne diese Stützung `ausgeschlossen`). Ist das Beweismittel vorgekommen, fehlt die Voraussetzung dieses Mangels (`ausgeschlossen`). Eingaben sind die Ausgänge der Brücke (`aktenstueckAlsBeweismittel` zeigt, ob das Beweismittel vorgekommen ist: `besteht` bedeutet vorgekommen) und die Wertung der Stützung.
+/-- Rechtsprechung (RS0113209) zu § 258 Abs 1: Ein Urteil, das die Feststellung entscheidender Tatsachen auf Beweismittel gründet, die in der Hauptverhandlung nicht vorgekommen sind, ist nach § 281 Abs 1 Z 5 nichtig (`besteht`); die bloß illustrative Erwähnung nicht verlesener Aktenstücke in den Entscheidungsgründen genügt nicht, die Mangelhaftigkeit liegt nur dann vor, wenn sich die volle Überzeugung der Tatrichter vom Vorliegen einer entscheidenden Tatsache auch auf das nicht vorgekommene Beweismittel stützt (notwendige Bedingung: ohne diese Stützung `ausgeschlossen`). Dieser Nichtigkeitsgrund setzt ein nicht vorgekommenes Beweismittel voraus: Ist das Aktenstück vorgekommen, fehlt die Voraussetzung (`ausgeschlossen`). Die Kette läuft über die Brücke `aktenstueckAlsBeweismittel`: Ist das Aktenstück dort als Beweismittel ausgeschlossen (nicht verlesen, nicht vorgeführt, nicht zulässig vorgetragen), kommt es auf die Stützung der Überzeugung an; ist es dort `nichtGeregelt` (es ist vorgekommen), fehlt die Voraussetzung; ist es `offen`, bleibt es `offen`, es sei denn, die Stützung ist verneint (dann `ausgeschlossen`). Eingaben sind die Art des Vorbringens, der Ausgang des Vortrags nach § 252 Abs 2a und die Wertung der Stützung.
     * Rechtsprechung zu § 258 Abs 1. -/
-def nichtigkeitWegenNichtVorgekommenemBeweismittel (vorgekommen : Ausgang) (ueberzeugungStuetztSichAuchDarauf : Wertung) : Ausgang :=
-  match vorgekommen, ueberzeugungStuetztSichAuchDarauf with
-  | .besteht, _ => .ausgeschlossen
+def nichtigkeitWegenNichtVorgekommenemBeweismittel (a : Vorbringensart) (vortragZulaessig : Ausgang)
+    (ueberzeugungStuetztSichAuchDarauf : Wertung) : Ausgang :=
+  match aktenstueckAlsBeweismittel a vortragZulaessig, ueberzeugungStuetztSichAuchDarauf with
+  | .nichtGeregelt, _ => .ausgeschlossen
   | _, .nein => .ausgeschlossen
   | .ausgeschlossen, .ja => .besteht
-  | .nichtGeregelt, _ => .nichtGeregelt
   | _, _ => .offen
 
 /-! ## § 258 Abs 2 und 3: Beweiswürdigung -/
+
+/-- § 258 Abs 2 Satz 1: Das Gericht hat die Beweismittel auf ihre Glaubwürdigkeit und Beweiskraft sowohl einzeln als auch in ihrem inneren Zusammenhange sorgfältig und gewissenhaft zu prüfen. Eingabe ist, ob das Beweismittel in der Hauptverhandlung vorgekommen ist (Wertung, bei einem Aktenstück das Ergebnis von `VerlesungProtokolle.inDerHauptverhandlungVorgekommen`: `besteht` ist ja, `ausgeschlossen` ist nein): Die Pflicht zur Prüfung besteht für die vorgekommenen Beweismittel (`besteht`, hinreichende Bedingung; das Wort ‚Beweismittel‘ knüpft an Abs 1 an, RS0098495: ‚alle vorgekommenen entscheidenden Beweismittel‘); für ein nicht vorgekommenes Beweismittel sagt der Satz nichts (`nichtGeregelt`). Die Rechtsfolge einer unterlassenen Prüfung rechnet `nichtigkeitWegenUnvollstaendigkeit`.
+    * @key p258/abs2/satz1 -/
+def pruefpflichtBeweismittel (beweismittelInDerHauptverhandlungVorgekommen : Wertung) : Ausgang :=
+  vonWertungHinreichend beweismittelInDerHauptverhandlungVorgekommen
 
 /-- § 258 Abs 2 Satz 2: Über die Frage, ob eine Tatsache als erwiesen anzunehmen sei, entscheiden die Richter nicht nach gesetzlichen Beweisregeln, sondern nur nach ihrer freien, aus der gewissenhaften Prüfung aller für und wider vorgebrachten Beweismittel gewonnenen Überzeugung. Maßgebend ist eine gesetzliche Beweisregel: `ausgeschlossen`. Sonst gilt allein die Überzeugung (‚nur‘): `ja` bedeutet, die Tatsache ist als erwiesen anzunehmen (`besteht`); `nein`, sie ist es nicht (`ausgeschlossen`); `offen` bleibt `offen`.
     * @key p258/abs2/satz2 -/
@@ -187,19 +192,25 @@ theorem grundlage_beispiele_258 :
     aktenstueckAlsBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .ja .ja) = .nichtGeregelt ∧
     aktenstueckAlsBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .nein .ja) = .ausgeschlossen ∧
     aktenstueckAlsBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .ja .offen) = .offen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel (aktenstueckAlsBeweismittel .nichtsDergleichen .besteht) .ja = .besteht ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .ausgeschlossen .nein = .ausgeschlossen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .besteht .ja = .ausgeschlossen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .ausgeschlossen .offen = .offen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .nichtGeregelt .ja = .nichtGeregelt ∧ nichtigkeitWegenNichtVorgekommenemBeweismittel .offen .ja = .offen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .offen .ja = .offen ∧
-    nichtigkeitWegenNichtVorgekommenemBeweismittel .nichtGeregelt .ja = .nichtGeregelt := by
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .nichtsDergleichen .besteht .ja = .besteht ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .nichtsDergleichen .besteht .nein = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .nichtsDergleichen .besteht .offen = .offen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .verlesungsfiktion .besteht .ja = .besteht ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .verlesungOderVorfuehrung .ausgeschlossen .ja = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .verlesungOderVorfuehrung .ausgeschlossen .nein = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .verlesungOderVorfuehrung .ausgeschlossen .offen = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .ja .ja) .ja = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .nein .ja) .ja = .besteht ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .nein .ja) .nein = .ausgeschlossen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .ja .offen) .ja = .offen ∧
+    nichtigkeitWegenNichtVorgekommenemBeweismittel .vortragNachAbs2a (VerlesungProtokolle.vortragStattVorlesung .ja .offen) .nein = .ausgeschlossen := by
   decide
 
 /-- Beispiele zu § 258 Abs 2 und 3: Gesetzliche Beweisregeln sind ausgeschlossen; maßgebend ist die Überzeugung; Stillschweigen über eine entscheidende Tatsache macht nichtig; die Notorietät entbindet vom Beweisverfahren, nicht von der Feststellung; bei Gestattung nach § 162 ist die Gelegenheit zur Auseinandersetzung zu prüfen. -/
 theorem beweiswuerdigung_beispiele_258 :
     tatsacheAlsErwiesenAnzunehmen true .ja = .ausgeschlossen ∧ tatsacheAlsErwiesenAnzunehmen false .ja = .besteht ∧
     tatsacheAlsErwiesenAnzunehmen false .nein = .ausgeschlossen ∧ tatsacheAlsErwiesenAnzunehmen false .offen = .offen ∧
+    pruefpflichtBeweismittel .ja = .besteht ∧ pruefpflichtBeweismittel .nein = .nichtGeregelt ∧ pruefpflichtBeweismittel .offen = .offen ∧
     nichtigkeitWegenUnvollstaendigkeit true .ja = .besteht ∧ nichtigkeitWegenUnvollstaendigkeit true .nein = .nichtGeregelt ∧
     nichtigkeitWegenUnvollstaendigkeit true .offen = .offen ∧ nichtigkeitWegenUnvollstaendigkeit false .ja = .nichtGeregelt ∧
     notorietaetEntbindetVon .ja false .beweisverfahren = .besteht ∧ notorietaetEntbindetVon .ja false .begruendung = .besteht ∧

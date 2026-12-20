@@ -75,6 +75,7 @@ Keine Spannung zwischen Gesetz und Rechtsprechung gefunden.
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚Der Ankläger‘ in § 255 Abs 1 Satz 1:** Das Modell reiht den Staatsanwalt und den Privatankläger als Ankläger an die erste Stelle; ob der Subsidiarankläger ebenfalls Ankläger im Sinn des § 255 ist, sagt der Text nicht (kein Rang, ‚nicht geregelt‘).
+* **Gegenrichtung der Reihenfolge in § 255 Abs 1 bis 3:** Der Text nennt die Reihenfolge nur in einer Richtung (‚zuerst‘ der Ankläger, der Privatbeteiligte ‚zunächst nach dem Staatsanwalte‘, der Angeklagte ‚darauf‘ zu antworten); dass die umgekehrte Reihenfolge ausgeschlossen ist, ist ein Umkehrschluss aus ‚zuerst‘ und ‚darauf zu antworten‘, kein Wortlaut. Vom Privatbeteiligten zum Angeklagten sagt der Text die Reihenfolge nur mittelbar (‚darauf‘ bezieht sich auf die Vorträge des Anklägers und des Privatbeteiligten). Das Modell rechnet die Gegenrichtung als `ausgeschlossen`, kennzeichnet sie aber als Lesart (siehe `sprichtVor`).
 * **‚Darauf zu antworten‘ in § 255 Abs 3 Satz 1:** Das Modell liest ‚darauf‘ als die Vorträge nach Abs 1 und 2; die Reihenfolge von Angeklagtem und Verteidiger untereinander sagt der Text nicht (gleicher Rang, ‚nicht geregelt‘).
 * **‚Findet … etwas zu erwidern‘ in § 255 Abs 3 Satz 2:** Das Modell nimmt die Erwiderung als Tatsache (hinreichende Bedingung für die Schlussrede); ohne Erwiderung sagt Satz 2 nichts (‚nicht geregelt‘), Satz 1 bleibt unberührt.
 * **‚In der Regel‘ in § 256 Abs 1:** Das Modell liest die Regel als Grundsatz ohne Rechtsfolge bei Abweichung; ohne Verfügung nach Abs 2 besteht der Grundsatz, mit der Verfügung sagt Abs 1 nichts.
@@ -118,7 +119,7 @@ def vortragsrang : Rolle → Option Nat
   | .angeklagter | .verteidiger => some 3
   | _ => none
 
-/-- § 255 Abs 1 Satz 1, Abs 2 und Abs 3 Satz 1: Nachdem der Vorsitzende das Beweisverfahren für geschlossen erklärt hat, erhält zuerst der Ankläger das Wort; der Privatbeteiligte erhält zunächst nach dem Staatsanwalt das Wort; dem Angeklagten und seinem Verteidiger steht das Recht zu, darauf zu antworten. Spricht `a` vor `b` (niedrigerer Rang), besteht die Reihenfolge (`besteht`); spräche `a` nach `b`, ist sie ausgeschlossen (`ausgeschlossen`); bei gleichem Rang (Staatsanwalt und Privatankläger, Angeklagter und Verteidiger) und für Rollen ohne Rang sagt der Text nichts (`nichtGeregelt`).
+/-- § 255 Abs 1 Satz 1, Abs 2 und Abs 3 Satz 1: Nachdem der Vorsitzende das Beweisverfahren für geschlossen erklärt hat, erhält zuerst der Ankläger das Wort; der Privatbeteiligte erhält zunächst nach dem Staatsanwalt das Wort; dem Angeklagten und seinem Verteidiger steht das Recht zu, darauf zu antworten. Spricht `a` vor `b` (niedrigerer Rang), besteht die Reihenfolge (`besteht`); spräche `a` nach `b`, ist sie ausgeschlossen (`ausgeschlossen`; das ist ein Umkehrschluss aus ‚zuerst‘ und ‚darauf zu antworten‘, der Text nennt nur die erste Richtung); bei gleichem Rang (Staatsanwalt und Privatankläger, Angeklagter und Verteidiger) und für Rollen ohne Rang sagt der Text nichts (`nichtGeregelt`).
     * @key p255/abs1/satz1
     * @key p255/abs2
     * @key p255/abs3/satz1 -/
