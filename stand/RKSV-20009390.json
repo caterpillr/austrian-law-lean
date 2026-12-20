@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20009390",
+  "indizes": [
+    "32/01 Finanzverfahren, allgemeines Abgabenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "RKSV",
+      "gesetzesnummer": "20009390",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40185855",
+      "hash": "sha256:95fa044b25a63fc3a08d1619b9220ce839e7d788e8ec8e010f0571e0fe12067b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    }
+  ]
+}

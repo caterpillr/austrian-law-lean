@@ -134,6 +134,19 @@
         "AustrianLawLean/Einfuhr/Zoll.lean"
       ],
       "notiz": "Abs 2: Abgabenerhöhung bis 1 000 Euro"
+    },
+    {
+      "kurz": "ZollR-DG",
+      "gesetzesnummer": "10004913",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40218124",
+      "hash": "sha256:b123a4625b9008697065176067890a7d6c46b9ac6b28c834f9f8719228c3aac0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/Handelsfaelle.lean"
+      ]
     }
   ]
 }

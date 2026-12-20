@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/FlexKapGG/Anteile.lean"
+        "AustrianLawLean/FlexKapGG/Anteile.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean"
       ]
     },
     {

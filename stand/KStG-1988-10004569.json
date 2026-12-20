@@ -45,6 +45,7 @@
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ]
     },
@@ -57,6 +58,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
       "notiz": "NOR40279876 (ab 2028-01-01, BGBl. I Nr. 62/2026, § 26c Z 102 lit a und c NOR40279878): neuer Abs 2a (Steuerabzug gilt unter Bedingung nicht als abgegolten) und Abs 7 Z 1 Abzugsteuer 7,75 % statt 7,5 %; Abs 4 (im Modell) wörtlich gleich, Modell unverändert. Davor: nur Abs 4 zitiert.",
@@ -75,6 +77,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Aenderungen.lean",
+        "AustrianLawLean/KStG/KoerperschaftenUndGruppen.lean",
         "AustrianLawLean/KStG/Koerperschaftsteuer.lean"
       ],
       "notiz": "nur Z 102 lit a und c (Inkrafttreten § 22 Abs 1, § 24 Abs 2a und Abs 7 Z 1 am 1. Jänner 2028, BGBl. I Nr. 62/2026), Fassung ab 1. Jänner 2028"

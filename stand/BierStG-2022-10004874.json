@@ -42,6 +42,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/BierStG/Steuer.lean",
         "AustrianLawLean/BierStG/SteuerAllaussagen.lean",
         "AustrianLawLean/Faelle/Genussmittelkauf.lean"

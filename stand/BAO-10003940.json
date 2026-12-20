@@ -42,9 +42,17 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
+        "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
+        "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
-        "AustrianLawLean/UmgrStG/Einbringung.lean"
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean",
+        "AustrianLawLean/UmgrStG/Einbringung.lean",
+        "AustrianLawLean/UmgrStG/UebertragungUndGruendung.lean"
       ]
     },
     {
@@ -145,9 +153,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Abgabentermine.lean",
         "AustrianLawLean/BAO/Saeumnis.lean",
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
-        "AustrianLawLean/FinStrG/Tatbestand.lean"
+        "AustrianLawLean/FinStrG/Tatbestand.lean",
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
       ],
       "notiz": "nur Abs 1 Satz 1 und Abs 3 zitiert"
     },
@@ -191,6 +202,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean",
         "AustrianLawLean/BAO/Verjaehrung.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"
@@ -306,12 +318,16 @@
       "nummer": "211",
       "dokumentnummer": "NOR40274683",
       "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/FinStrG/Tatbestand.lean"
       ],
       "bekannt": [
         "NOR40274685"
       ],
-      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, im Modell nur als offener Punkt erwähnt) wörtlich gleich, Modell unverändert."
+      "notiz": "NOR40274685 (ab 2027-01-01, BGBl. I Nr. 97/2025, § 323 Abs 88): Abs 3 (Zumutbarkeit der elektronischen Überweisung) und neuer Abs 3a („Finanzamtszahlung“ oder „eps“-Verfahren); Abs 2 (Dreitagesfrist, in Zahlungsfolgen für Überweisungen modelliert) wörtlich gleich, Modell unverändert.",
+      "hash": "sha256:23fbd1f0ce0cfd05661658b9366b2cfb6704ab409728f05c0e8641ac63e21019",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20"
     },
     {
       "kurz": "BAO",
@@ -323,8 +339,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BAO/Abgabentermine.lean",
+        "AustrianLawLean/BAO/SelbstberechneteAbgaben.lean",
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
@@ -337,7 +357,7 @@
         "AustrianLawLean/StabAbgG/Abgabe.lean",
         "AustrianLawLean/WerbeAbgG/Abgabe.lean"
       ],
-      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent)"
+      "notiz": "Abs 1 Satz 1 und 2 zitiert (Rundung auf Cent). Abs 4 zum Tageszinssatz in Zahlungsfolgen."
     },
     {
       "kurz": "BAO",
@@ -534,6 +554,111 @@
         "AustrianLawLean/VerG/Statuten.lean"
       ],
       "notiz": "nur als Gegenüberstellung zu VereinsR 2001 Rz 106, 108 und 115 zitiert"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "131",
+      "dokumentnummer": "NOR40274681",
+      "hash": "sha256:45a23998a48b222dbd0819ba25c933899aad4934309caa6ce1c5dd0ca4129564",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "131b",
+      "dokumentnummer": "NOR40186000",
+      "hash": "sha256:230f3fda3e4316917aa89798580f8fecf6f89cb48e00e7a1b7e1358dcca62fdf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "132",
+      "dokumentnummer": "NOR12057374",
+      "hash": "sha256:4e11aa0a8db9cf737599a9cf8a63b5389795a415c260016da6a37de20a028bec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "132a",
+      "dokumentnummer": "NOR40274682",
+      "hash": "sha256:b3bb8d2d1b0155d36fc2ae85709cbf92c20f6bd81faedf6511e485af3d44c8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "323",
+      "dokumentnummer": "NOR40279883",
+      "hash": "sha256:25278aec4a60ddf88acc5811b6a02abfbfa4a627cc5c925db13e190e2d5ea16a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "135",
+      "dokumentnummer": "NOR40043933",
+      "hash": "sha256:6ae3cfa51e07113c6342155638787b4fae49e23b9e7a757c24b04fe6e3076071",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean",
+        "AustrianLawLean/UStG/Meldepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "135a",
+      "dokumentnummer": "NOR40104659",
+      "hash": "sha256:eda879fef39b450d379caf0f02d5c28aabbe8d73faa1798194cea3edbe543813",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+      ]
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40246307",
+      "hash": "sha256:25ac9971d674ca2229d0fc36ba1f2db3a69c83227e1d8012387e2f5a4641fa63",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BAO/Zahlungsfolgen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -672,6 +797,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/AbgEO/Vollstreckbarkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "BAO §238",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BAO/ErhebungUndNachweise.lean"
       ]
     }
   ]

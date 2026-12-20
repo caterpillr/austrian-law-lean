@@ -1,0 +1,60 @@
+{
+  "gesetzesnummer": "10005042",
+  "indizes": [
+    "32/04 Steuern vom Umsatz"
+  ],
+  "normen": [
+    {
+      "kurz": "NachweisVO ig Lieferung",
+      "gesetzesnummer": "10005042",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12055211",
+      "hash": "sha256:d2e4cdb2052dc67b7b50c28d20a6c3193ed8f35aa8b26b8057fd8f03c6ebb6d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "NachweisVO ig Lieferung",
+      "gesetzesnummer": "10005042",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12055214",
+      "hash": "sha256:6c83d58c69a8052229c248f630e826531eeb4ee1f628a3532f14c96819ef353b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "NachweisVO ig Lieferung",
+      "gesetzesnummer": "10005042",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12055215",
+      "hash": "sha256:62f686a810577a682ff00b70de3eefd57ac2bf0dbc11a088d9f7b38a5235af7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    },
+    {
+      "kurz": "NachweisVO ig Lieferung",
+      "gesetzesnummer": "10005042",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40118649",
+      "hash": "sha256:07759d924040d023f02f3e42b13b4609162d46d735638b9e6565b83690384285",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean"
+      ]
+    }
+  ]
+}
