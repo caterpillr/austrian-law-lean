@@ -67,6 +67,10 @@ oder ab einem halben Cent aufrunden), die auch die Module `UStG.Vorsteuer` (Rate
 ebenda), soweit dort modelliert; diesem Modul gehören sie nicht. Satz in Promille: 49,
 100, 130, 190, 200. Die Zuordnung zu `Leistung` ersetzt nicht die Anlagen 1 bis 3.
 
+## Mutationstest
+
+`tools/mutiere.py` (20. Dezember 2026): 61 Mutanten, 59 gültig, 53 getötet, 6 überlebt, 2 ungültig. Die sechs überlebenden Mutanten betreffen `Leistung.satz` (vorbestehend, nicht Gegenstand von #1183); die neue `Rundung` ist vollständig gebunden. `ermaessigt_nie_hoeher` hat keinen brechenden Mutanten.
+
 ## Nicht modelliert
 
 * Die Anlagen 1 (10 %), 2 (13 %) und 3 (4,9 %) mit ihren Positionen der Kombinierten Nomenklatur, die
