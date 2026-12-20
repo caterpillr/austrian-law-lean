@@ -829,6 +829,7 @@ import AustrianLawLean.EStG.GewinnRueckstellungen
 import AustrianLawLean.EStG.Immobilienertragsteuer
 import AustrianLawLean.EStG.ImmoEStParteienvertreter
 import AustrianLawLean.EStG.Jahresausgleich
+import AustrianLawLean.EStG.JahresausgleichAllaussagen
 import AustrianLawLean.EStG.Kapitalertraege
 import AustrianLawLean.EStG.KapitalertragsteuerAbfuhr
 import AustrianLawLean.EStG.KapitalUndKryptomeldung
@@ -1279,6 +1280,7 @@ import AustrianLawLean.Fragen.Insolvenz
 import AustrianLawLean.Fragen.Jagd
 import AustrianLawLean.Fragen.Jagdabgaben
 import AustrianLawLean.Fragen.JagdLaender
+import AustrianLawLean.Fragen.JahresausgleichAllaussagen
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender

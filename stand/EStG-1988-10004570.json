@@ -1579,7 +1579,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
     {
@@ -1592,7 +1594,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
+        "AustrianLawLean/Fragen/JahresausgleichAllaussagen.lean"
       ]
     },
     {
@@ -1605,7 +1609,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/EStG/Jahresausgleich.lean"
+        "AustrianLawLean/EStG/Jahresausgleich.lean",
+        "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean"
       ]
     },
     {
