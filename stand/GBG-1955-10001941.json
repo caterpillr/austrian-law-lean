@@ -189,6 +189,45 @@
         "AustrianLawLean/GBG/Rangordnung.lean"
       ],
       "notiz": "nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40047035",
+      "hash": "sha256:70ff74a7e51435ad1a1b834835f15ba62178fd1e08b4401918926d3b8fbbd906",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12025638",
+      "hash": "sha256:4cd5bcf8fe5c7c7c63b966816d631d60ad6598b2e4a02a01cd563267a2f725d6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
+    },
+    {
+      "kurz": "GBG 1955",
+      "gesetzesnummer": "10001941",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40047036",
+      "hash": "sha256:590442cc40abbcbdede5dc206aaf7afcce3512a64553afcf6ed35792ecb03e6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/EO/Pfandrecht88.lean"
+      ]
     }
   ],
   "judikatur": [
