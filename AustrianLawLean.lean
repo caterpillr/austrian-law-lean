@@ -2597,6 +2597,7 @@ import AustrianLawLean.UStG.Lieferung
 import AustrianLawLean.UStG.Meldepflicht
 import AustrianLawLean.UStG.OrtSonstigeLeistung
 import AustrianLawLean.UStG.Rechnung
+import AustrianLawLean.UStG.Rechnungsbetraege
 import AustrianLawLean.UStG.RechnungUndTarif
 import AustrianLawLean.UStG.Reisebuero
 import AustrianLawLean.UStG.Schlussbestimmungen

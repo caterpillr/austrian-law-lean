@@ -2299,6 +2299,7 @@
 | [`UStG/Meldepflicht.lean`](AustrianLawLean/UStG/Meldepflicht.lean) | UVA-Entfall und Quartals-ZM | `uva_ueberschuss_aufstellung`, `zm_quartal_umfasst` |
 | [`UStG/OrtSonstigeLeistung.lean`](AustrianLawLean/UStG/OrtSonstigeLeistung.lean) | § 3a UStG 1994, OGH RS0114955 | `verwendung_ohne_vorsteuerabzug`, `grundstueck_verwendung_offen`, `aufmerksamkeit_nicht_gleichgestellt`, `besorgung_wie_besorgte`, `kurzfristig_grenzen` |
 | [`UStG/Rechnung.lean`](AustrianLawLean/UStG/Rechnung.lean) | § 11 UStG 1994, VwGH Ra 2026/13/0071 | `voll_genuegt_klein`, `klein_ohne_uid_genuegt`, `grenze_400`, `uid_empfaenger_ab_10000`, `reverse_charge_ohne_steuerausweis`, `leistungsdatum_pflicht` |
+| [`UStG/Rechnungsbetraege.lean`](AustrianLawLean/UStG/Rechnungsbetraege.lean) | Gemischte Sätze und Fremdwährungsbelege | `maschine_braucht_positionen`, `tageskurs_ohne_nachweis` |
 | [`UStG/RechnungUndTarif.lean`](AustrianLawLean/UStG/RechnungUndTarif.lean) | Rechnungsmerkmale und Steuersatzwechsel | `Fall.auslandErforderlich`, `pruefung`, `widerspruchOhneErgebnis` |
 | [`UStG/Reisebuero.lean`](AustrianLawLean/UStG/Reisebuero.lean) | § 23 UStG 1994 | `verlustreise_keine_aussage`, `margeNetto_le`, `nachweis_noetig`, `vorsteuer_ausgeschlossen` |
 | [`UStG/Schlussbestimmungen.lean`](AustrianLawLean/UStG/Schlussbestimmungen.lean) | §§ 29, 30, 31 UStG 1994, OGH RS0133369, RS0114341, RS0114342 | `stichtag1997_beidseitig`, `abs7_beidseitig`, `fernmelde_beidseitig`, `ausgleich_grenzen`, `ausschluss_schlaegt_offen` |

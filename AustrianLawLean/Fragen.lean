@@ -16,6 +16,7 @@ import AustrianLawLean.UStG.Warenuebergang
 import AustrianLawLean.EStG.Fahrzeugabgrenzung
 import AustrianLawLean.BAO.Zahlungsfolgen
 import AustrianLawLean.UStG.Meldepflicht
+import AustrianLawLean.UStG.Rechnungsbetraege
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1351,5 +1352,14 @@ theorem praxis_Meldepflicht :
     **Antwort:** Ja, auch bei niedrigem laufendem Umsatz. -/
 theorem praxis_Meldepflicht_grenze :
     AustrianLawLean.UStG.Meldepflicht.quartalsbedingung 1 [0,5000001,0,0] = some false := by decide +kernel
+/-- **Frage:** Reicht beim Tageskurs die bloße Angabe eines Zahlenwerts?
+    **Antwort:** Nein. Im geprüften Fall fehlt der Kursnachweis. -/
+theorem praxis_Rechnungsbetraege :
+    AustrianLawLean.UStG.Rechnungsbetraege.euro (.tag false) 100 1 1 = none := by decide +kernel
+
+/-- **Frage:** Sind für 100,03 Euro netto bei 20 Prozent im kaufmännischen Modell 20,01 Euro möglich?
+    **Antwort:** Ja, für diese einzelne Position. -/
+theorem praxis_Rechnungsbetraege_grenze :
+    AustrianLawLean.UStG.Rechnungsbetraege.passend [(.normal,10003)] (.gesamt false false false 2001) true true = true := by decide +kernel
 
 end AustrianLawLean.Fragen
