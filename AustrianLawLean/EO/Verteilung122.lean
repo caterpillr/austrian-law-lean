@@ -137,7 +137,7 @@ Das Modul `Verteilung122` bildet §§ 122 bis 127 EO in Definitionen und Sätzen
 * **§ 124 Z 1 verweist auf ‚Vorschüsse (§ 113)‘:** Der geltende § 113 (`NOR40233680`) nennt keine Vorschüsse; die Ermächtigung stand in § 113 Abs 2 idF bis 30. 6. 2021 (`NOR40096287`). § 124 gilt in der Fassung seit 1. 7. 2021 (`NOR40233687`) und verweist weiter auf § 113. Die Ermächtigung steht heute in § 82 Abs 5 (`Taetigkeit81.vorschuss82`, über § 79 Abs 4, so der Kopf von `Ertraege113`). `verwalter124` nimmt die gewährten Vorschüsse als Eingabe; decken sie Entlohnung und Barauslagen, ist nach Z 1 nichts zu berichtigen (`verwalter124_gedeckt`).
 * **Reihenfolge (`verteilung126_beispiel`, `zurueckstehend125`, `stufen124_erhaltung`, `rundung125_grenze`, `bestimmt126_beispiele`):** Erträgnisse 10 000 Euro, Auslagen 3 000 Euro: alle Stufen gedeckt, dem Verpflichteten bleiben 500 Euro; bei 6 000 Euro erhalten zwei gleichrangige betreibende Gläubiger 750 und 250 Euro, die nachstehenden nichts. Für alle Überschüsse und Stufen erhält eine Stufe nur etwas, wenn die vorige ganz berichtigt ist, und Zuweisungen und Rest übersteigen die Ertragsüberschüsse nie; sind alle Stufen gedeckt, ergeben sie sie genau. Das gilt nach beiden Rundungen; sie weichen je Stufe um weniger Cent ab, als die Stufe Forderungen hat. Ist offen, ob § 125 Abs 2 Satz 1 in Z 2 gilt, ist die Teilung von 300 Euro auf Abgaben von 200 und 400 Euro nicht bestimmt.
 * **Abgleich mit `Ertraege113` (`stufen124_wie_121`, `offen124_beispiele`):** Stufen aus je einer Forderung rechnen für alle Beträge wie `Ertraege113.zahlungen121`; was unmittelbar berichtigt ist, bleibt in Z 2 und Z 3 außer Ansatz (Grundsteuer 500 Euro, davon 200 Euro berichtigt: 300 Euro in Z 2).
-* **§ 125 und § 104 (`vorgehend125_wie_104`, `vorgehend125_beispiele`):** Ohne vorher erworbenes Pfandrecht geht ein betreibender Gläubiger für alle Zeitpunkte genau dann vor, wenn `Wirkung102.vorrang104` ihn gegenüber dem später Betreibenden vorgehen lässt; ein früheres Pfandrecht kehrt die Reihenfolge um.
+* **§ 125 und § 104 (`vorgehend125_wie_104`, `vorgehend125_beispiele`):** Ohne vorher erworbenes Pfandrecht geht ein betreibender Gläubiger für alle Zeitpunkte genau dann vor, wenn `Wirkung102.vorrang104` ihn gegenüber dem später Betreibenden vorgehen lässt (bei der Liegenschaft, für alle Wertungen der Frage nach § 131); ein früheres Pfandrecht kehrt die Reihenfolge um.
 * **Z 3 und § 126 getrennt (`stelle124_getrennt`, `stelle124_beispiele`):** Für alle Eingaben steht eine Leistung nie zugleich vor und nach dem betreibenden Gläubiger.
 * **Bekanntmachung (`bekanntmachung123_wie_71`):** Für alle Wege rechnet § 123 Abs 2 wie § 71 für ein Edikt, das kein Versteigerungsedikt ist.
 * **Fristen am Feiertag (`gebuehr124_feiertag`, `abgabe125_feiertag`, `kosten127_feiertag`):** Der Zeitraum von drei Jahren vor der Bewilligung am 8. 12. 2026 endet am Jahrestag ohne Verschiebung. Bei der Tagsatzung am 22. 12. 2026 fällt das rechnerische Ende der Anmeldefrist auf den Feiertag 8. 12.: offen bis zum 7. 12.
@@ -707,10 +707,10 @@ theorem stelle124_getrennt (ein : Einleitung97) (ende : Option KalenderTag) (si 
     cases hl : leistung124 ein ende si p <;> cases v <;> simp_all [Wertung.und, Wertung.nicht]
 
 /-- **§ 125 Abs 1 Satz 2 und § 104 (für alle Zeitpunkte):** Ohne vorher erworbenes Pfandrecht geht ein betreibender Gläubiger dem anderen genau dann vor, wenn er nach § 104 Abs 1 Satz 2 dem vorgeht, der die Zwangsverwaltung erst nach seinem Zeitpunkt erwirkt (`Wirkung102.vorrang104`). -/
-theorem vorgehend125_wie_104 (za zb ba bb : Nat) :
+theorem vorgehend125_wie_104 (w : Wertung) (za zb ba bb : Nat) :
     (vorgehend125 ⟨za, none, ba⟩ ⟨zb, none, bb⟩ = .besteht) ↔
-      Wirkung102.vorrang104 (some za) .zwangsverwaltung zb = .besteht := by
-  simp only [vorgehend125, rang125, Wirkung102.vorrang104]
+      Wirkung102.vorrang104 w .liegenschaft (some za) .zwangsverwaltung zb = .besteht := by
+  simp only [vorgehend125, rang125, Wirkung102.vorrang104, Zwangsverwaltung97.liegenschaft131]
   by_cases h : GBG.Rangordnung.geht_vor za zb = true
   · simp [h]
   · by_cases h2 : GBG.Rangordnung.geht_vor zb za = true <;> simp [h, h2]

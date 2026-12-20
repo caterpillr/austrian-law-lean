@@ -95,6 +95,8 @@ def get(url: str) -> bytes:
     _CLIENT.abfragen = _ABFRAGEN
     _CLIENT.pause = PAUSE_SEKUNDEN
     _CLIENT.max_abfragen = MAX_ABFRAGEN
+    # RIS-Dokumentnummern können Umlaute enthalten (etwa JJR_…_000RÄS…); urllib verlangt ASCII.
+    url = urllib.parse.quote(url, safe=":/?&=%#+,;~@!$'()*")
     try:
         return _CLIENT.get(url)
     finally:

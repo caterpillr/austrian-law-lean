@@ -104,7 +104,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 * **Bewilligung und Lasten (`bewilligung88_beispiele`, `last88_und_97`, `bewilligung88_wie_97`):** Ohne Last und ohne die Voraussetzung des § 97 Abs 4 rechnen die zwangsweise Pfandrechtsbegründung und die Zwangsverwaltung für alle Eingaben gleich; bei einem Veräußerungs- und Belastungsverbot ist nach der Rechtsprechung die Pfandrechtsbegründung ausgeschlossen (LG Eisenstadt, zweite Instanz), die Zwangsverwaltung nicht (OGH).
 * **Abgleich mit `GBG.Eintragung` (`eintragung89_unbedingt`):** Die Pfandrechtsbegründung ist genau bei den Objekten im öffentlichen Buch eine Einverleibung und wirkt dann als unbedingter Erwerb (§ 8 Z 1 GBG); beim Superädifikat wird das Pfandrecht durch pfandweise Beschreibung erworben (für alle Gegenstände).
 * **Abweichung von `Rekurs65` (`rekursfrist89_gegen_65`, `rekursfrist89_beispiele`, `rechtzeitig89_gegen_65`):** Das späteste Ende des Rahmens nach § 89 Abs 2 ist für alle Zustelltage das Ende der allgemeinen Rekursfrist der EO (`Rekurs65.rekursfristEnde65`, 14 Tage). Fällt das rechnerische Ende auf einen freien Tag, ist das Ende nach § 89 Abs 2 aber offen: Zustellung am 24. 11. 2026, rechnerisches Ende am Feiertag 8. 12.; ein Rekurs am 9. 12. ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Mit einem Antrag auf Beigebung eines Rechtsanwalts weicht auch ein späterer Rekurs ab: Rekurs am 20. 12. nach Antrag und Beigebung ist nach § 65 rechtzeitig, nach § 89 Abs 2 `offen`. Ohne die Maßgabe gälten die 30 Tage des § 123 Abs 1 GBG.
-* **Abweichung von `EO.Zwangsverwaltung97` (`wirkung89_gegen_98`, `wirkung89_beispiele`):** Bei Liegenschaft und Superädifikat rechnet die Wirkung der Einverleibung gegen spätere Erwerber für alle Ränge wie die Wirkung der Anmerkung der Zwangsverwaltung (§ 98 Abs 2). Beim Anteil weichen sie ab: § 89 Abs 3 Satz 2 nennt ihn (`besteht`), § 98 Abs 2 nicht (`offen`). Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts (das Baurecht erfasst erst § 96, `Weiterer94.wirkung96_baurecht`), § 98 Abs 2 gibt `offen`.
+* **Abgleich mit `EO.Zwangsverwaltung97` (`wirkung89_gegen_98`, `wirkung89_beispiele`):** Bei Liegenschaft und Superädifikat rechnet die Wirkung der Einverleibung gegen spätere Erwerber für alle Ränge wie die Wirkung der Anmerkung der Zwangsverwaltung (§ 98 Abs 2). Beim Anteil und beim Baurecht rechnet die Zwangsverwaltung über § 131 (`Zwangsverwaltung97.liegenschaft131`, ob das Gesetz anderes bestimmt, ist Eingabe); bestimmt es nichts anderes, wirkt sie beim Anteil wie das Pfandrecht, das § 89 Abs 3 Satz 2 für den Anteil ausdrücklich anordnet. Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts (das Baurecht erfasst erst § 96, `Weiterer94.wirkung96_baurecht`). Die frühere Abweichung (Zwangsverwaltung fest `offen`) ist mit `Zwangsverwaltung97` nachgezogen.
 * **Superädifikat (`pfaendung92_beispiele`, `bekanntmachung93_umfang`):** Ohne ziffernmäßig bestimmte Geldsumme oder ohne Besitz des Verpflichteten ist die Pfändung ausgeschlossen; die öffentliche Bekanntmachung erfolgt durch die Ediktsdatei (§ 71 Abs 1), in Zeitungen nur bei Versteigerungsedikten.
 
 **Annahmen:**
@@ -114,7 +114,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 ## Mutationstest
 
-Zweiter Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende ist seitdem ein offener Rahmen nach `Bewilligung7.rahmen7` (§ 81 GBG gelesen, Verschiebung nach § 126 Abs 2 ZPO offen), die Rechtzeitigkeit vergleicht die Lesart der ZPO (`ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag) mit dem Rahmen ohne Antrag. 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig (Argumente verschiedenen Typs). Die Wirkung gegen Erwerber ist seitdem über alle Gegenstände mit `Zwangsverwaltung97.wirkung98` abgeglichen (`wirkung89_gegen_98`); `wirkung89` ist unverändert.
+Zweiter Nachlauf nach dem Review (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende ist seitdem ein offener Rahmen nach `Bewilligung7.rahmen7` (§ 81 GBG gelesen, Verschiebung nach § 126 Abs 2 ZPO offen), die Rechtzeitigkeit vergleicht die Lesart der ZPO (`ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag) mit dem Rahmen ohne Antrag. 8 Mutanten, 5 gültig, 5 getötet, 0 überlebt, 3 ungültig (Argumente verschiedenen Typs). Die Wirkung gegen Erwerber ist seitdem über alle Gegenstände mit `Zwangsverwaltung97.wirkung98` abgeglichen (`wirkung89_gegen_98`, seit Paket 9 für alle Wertungen der Frage nach § 131); `wirkung89` ist unverändert.
 
 Erster Nachlauf nach dem Nachauftrag (20. Dezember 2026, `tools/mutiere.py --def rekursfristEnde89 --def rekursRechtzeitig89`, `-j 1`): Das Fristende rechnet seitdem über `ZPO.Fristberechnung125.notfristEndeTag` im Rekursverfahren ohne Hemmung (§ 75 Abs 2 GBG, § 23 Abs 1 AußStrG), die Rechtzeitigkeit über `ZPO.Rekursverfahren521.rechtzeitigNachFrist` mit dem Antrag auf Beigebung eines Rechtsanwalts als Eingabe. 6 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 2 ungültig. Handmutanten (Kopien unter `~/scratch/eo/tmp-Pfandrecht88/fix/`): Rechtzeitigkeit stets mit Antrag, stets ohne Antrag, Fristende mit Hemmung nach § 222 ZPO: 3 Mutanten, alle getötet (Sätze `rechtzeitig89_gegen_65` und `rekursfrist89_beispiele` sowie der damalige Gleichheitssatz mit § 65).
 
@@ -441,15 +441,23 @@ theorem bezeichnung89_beispiele :
     bezeichnung89 .liegenschaft = .besteht ∧ bezeichnung89 .baurecht = .besteht ∧
     bezeichnung89 .superaedifikat = .nichtGeregelt := by decide
 
-/-- **Abweichung von `EO.Zwangsverwaltung97` (§ 89 Abs 3 Satz 2 und § 98 Abs 2, für alle Gegenstände und Ränge):** Bei Liegenschaft und Superädifikat wirken die Einverleibung des Pfandrechts und die angemerkte Zwangsverwaltung mit demselben Rang gegen den Erwerber gleich. Beim Anteil nennt § 89 Abs 3 Satz 2 die Wirkung, § 98 Abs 2 nicht: wo das Pfandrecht wirkt, ist die Zwangsverwaltung `offen`. Beim Baurecht sagt § 89 Abs 3 Satz 2 nichts; die Zwangsverwaltung ist dort `offen`, wo sie bei einer Liegenschaft wirkte. -/
-theorem wirkung89_gegen_98 (g : Gegenstand97) (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) (b : KalenderTag)
-    (z : Option KalenderTag) :
-    ((g = .liegenschaft ∨ g = .superaedifikat) → wirkung89 g r ro x = Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x) ∧
-    (∀ w, g = .anteil w → wirkung89 g r ro x = .besteht → Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x = .offen) ∧
-    (g = .baurecht → wirkung89 g r ro x = .nichtGeregelt ∧
-      (wirkung89 .liegenschaft r ro x = .besteht → Zwangsverwaltung97.wirkung98 ⟨g, b, z, some r⟩ ro x = .offen)) := by
-  cases g <;> cases h : spaetererErwerber97 r ro x <;>
-    simp [wirkung89, Zwangsverwaltung97.wirkung98, h]
+/-- **Abgleich mit `EO.Zwangsverwaltung97` (§ 89 Abs 3 Satz 2 und § 98 Abs 2 mit § 131, für alle Wertungen, Gegenstände und Ränge):** Bei Liegenschaft und Superädifikat wirken die Einverleibung des Pfandrechts und die angemerkte Zwangsverwaltung mit demselben Rang gegen den Erwerber gleich. Beim Anteil und beim Baurecht rechnet die Zwangsverwaltung über § 131 aus der Wirkung bei der Liegenschaft (`Zwangsverwaltung97.liegenschaft131`); bestimmt das Gesetz nichts anderes, wirkt sie beim Anteil wie das Pfandrecht nach § 89 Abs 3 Satz 2. Zum Baurecht sagt § 89 Abs 3 Satz 2 nichts (dafür § 96, `Weiterer94.wirkung96_baurecht`). -/
+theorem wirkung89_gegen_98 (w : Wertung) (g : Gegenstand97) (r : Nat) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat)
+    (b : KalenderTag) (z : Option KalenderTag) :
+    ((g = .liegenschaft ∨ g = .superaedifikat) → wirkung89 g r ro x = Zwangsverwaltung97.wirkung98 w ⟨g, b, z, some r⟩ ro x) ∧
+    ((g = .baurecht ∨ ∃ u, g = .anteil u) →
+      Zwangsverwaltung97.wirkung98 w ⟨g, b, z, some r⟩ ro x = Zwangsverwaltung97.liegenschaft131 w g (wirkung89 .liegenschaft r ro x)) ∧
+    (∀ u, wirkung89 (.anteil u) r ro x = Zwangsverwaltung97.wirkung98 .nein ⟨.anteil u, b, z, some r⟩ ro x) ∧
+    wirkung89 .baurecht r ro x = .nichtGeregelt := by
+  refine ⟨?_, ?_, fun u => ?_, rfl⟩
+  · intro hg
+    rcases hg with h | h <;> subst h <;> cases h : spaetererErwerber97 r ro x <;>
+      simp [wirkung89, Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.liegenschaft131, h]
+  · intro hg
+    rcases hg with h | ⟨u, h⟩ <;> subst h <;> cases h : spaetererErwerber97 r ro x <;> cases w <;>
+      simp [wirkung89, Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.liegenschaft131, h]
+  · cases h : spaetererErwerber97 r ro x <;>
+      simp [wirkung89, Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.liegenschaft131, h]
 
 /-- **§ 89 Abs 3 Satz 2:** Pfandrecht mit Rang 100: Erwerber eines Anteils mit Rang 101 ist späterer Erwerber, mit 100 nicht; Rangordnung 90 bis 200 schützt die Einverleibung zum Zeitpunkt 150. Baurecht und Superädifikat: ‚nicht geregelt‘ (Baurecht über § 96). -/
 theorem wirkung89_beispiele :

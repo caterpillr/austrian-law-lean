@@ -129,7 +129,7 @@ Das Modul `Einstellung128` bildet §§ 128 bis 132 EO in Definitionen und Sätze
 * **Mehrere Gläubiger (`antrag129_einer`, `antrag129_beispiele`):** Beantragt von mehreren genau einer die Einstellung, ist die Einstellung der ganzen Zwangsverwaltung für alle Zahlen und Lesarten ausgeschlossen; er verliert seine Stellung als betreibender Gläubiger.
 * **§ 130 und `Bestellung99.folge130` (`folge130_wie_99`, `folge130_und_99c`):** Für alle Eingaben rechnet das Original wie die sinngemäße Fassung in `Bestellung99` (deren ‚anderer Antrag‘ ist der Antrag des Gläubigers mit Zustimmung des Verpflichteten), auch beim Superädifikat, ohne nach § 110 Aufgeforderte und ohne Restbetrag; § 99c rechnet jede Folge außer der Löschung wie das Original. Die früheren Abweichungen (dort `besteht`, hier ‚nicht geregelt‘) sind in `Bestellung99` nachgezogen.
 * **Rechtskraft (`rechtskraft130_feiertag`, `folgeAm130_satz2_und_3`):** Zustellung am 24. 11. 2026, Rekursfrist bis 9. 12. (8. 12. Feiertag): Den Verwalter zu verständigen ist am 10. 12. Pflicht, am 9. 12. noch nicht. Die Herausgabe des Restbetrags und die Anweisung zur Verständigung der nach § 110 Aufgeforderten hängen für alle Tage nicht von der Rechtskraft ab.
-* **§ 131 neben § 96 (`verweis131_wie_96`, `wirkung98_wie_131`, `verweis131_wirkung98`, `folge130_wie_131`):** Für alle Eingaben rechnet § 131 bei Anteil und Baurecht wie § 96 und erfasst zusätzlich das Superädifikat. `Zwangsverwaltung97.wirkung98` rechnet für alle Einleitungen und Ränge so, als wäre offen, ob das Gesetz anderes bestimmt; nach § 131 ohne andere Bestimmung wirkt die Anmerkung am Baurecht gegen den späteren Erwerber wie bei der Liegenschaft. Der Kopf von `Zwangsverwaltung97` nennt § 131 als diese Regel; offen ist dort nur, ob § 98 Abs 2 anderes bestimmt.
+* **§ 131 neben § 96 (`verweis131_wie_96`, `wirkung98_wie_131`, `verweis131_wirkung98`, `folge130_wie_131`):** Für alle Eingaben rechnet § 131 bei Anteil und Baurecht wie § 96 und erfasst zusätzlich das Superädifikat. Die Rechnung für ‚Liegenschaft‘ in `EO.Zwangsverwaltung97` (`Zwangsverwaltung97.liegenschaft131`, verwendet von `anmerkung98`, `wirkung98`, `unwirksam98a` und `Wirkung102.vorrang104`) rechnet für alle Eingaben wie `verweis131` (`liegenschaft131_wie_verweis131`); ob das Gesetz anderes bestimmt, ist dort wie hier Eingabe ohne Voreinstellung. `Zwangsverwaltung97.wirkung98` rechnet für alle Wertungen, Einleitungen und Ränge beim Anteil und beim Baurecht wie `verweis131` aus dem Ausgang für die Liegenschaft (`wirkung98_wie_131`), die Löschung der Anmerkung in `einstellungsfolge130` ebenso (`folge130_wie_131`). Die frühere Abweichung (dort fest `offen`) ist nachgezogen.
 * **Rekurs (`rekurs132_mit_65`, `rekurs132_wie_79`):** Gegen die in § 132 genannten Beschlüsse ist der Rekurs für alle Sichten und Wertungen ausgeschlossen; gegen die Bestellung des Zwangsverwalters rechnen § 132 und § 79 Abs 3 gleich.
 
 **Annahmen:**
@@ -153,6 +153,8 @@ Für `grund97` und `einvernehmungNach129` erzeugt das Werkzeug keinen gültigen 
 
 Nachlauf nach dem Review (`Bestellung99.folge130` nachgezogen, `Anweisung130` nach `Bestellung99` verlegt, `folge130_wie_99` für alle Eingaben, `folge130_abweichungen` entfallen), `--def` für `Einstellungsfolge130.nach99c` und `einstellungsfolge130`, `-j 1`: 15 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 2 ungültig (Typfehler im Mutanten).
 
+Nachlauf in Paket 9 (`einstellungsfolge130` und `folgeAm130` mit der Wertung nach § 131 für die Löschung der Anmerkung; neu `liegenschaft131_wie_verweis131`, `wirkung98_wie_131` und `folge130_wie_131` für alle Wertungen), `--def` für beide, `-j 1`: 30 Mutanten, 27 gültig, 27 getötet, 0 überlebt, 3 ungültig (Fehler in einer Definition).
+
 ## Nicht modelliert
 
 Alle Stellen der §§ 128 bis 132 sind mit `@key` abgebildet, außer:
@@ -164,7 +166,7 @@ Von den Verweiszielen des § 128 Abs 4 Satz 1 ist nur die Rechtsfolge der versä
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 128, 129, 130, 131, 132 EO, OGH RS0002650, RS0002678, RS0002559, RS0124638 | `widerspruch128_wie_verhandlung`, `ausfuehrung128_feiertag`, `einstellung129abs2_jeder_fall`, `einstellung129_und_97`, `antrag129_einer`, `folge130_wie_99`, `folge130_und_99c`, `wirkung98_wie_131`, `rekurs132_mit_65`
+-- Modultabelle: §§ 128, 129, 130, 131, 132 EO, OGH RS0002650, RS0002678, RS0002559, RS0124638 | `widerspruch128_wie_verhandlung`, `ausfuehrung128_feiertag`, `einstellung129abs2_jeder_fall`, `einstellung129_und_97`, `antrag129_einer`, `folge130_wie_99`, `folge130_und_99c`, `liegenschaft131_wie_verweis131`, `wirkung98_wie_131`, `rekurs132_mit_65`
 
 namespace AustrianLawLean.EO.Einstellung128
 
@@ -456,14 +458,14 @@ def befugnis130 (rechtskraeftig : Bool) (b : Befugnis130) : Ausgang :=
     * @key p130/abs2/satz1
     * @key p130/abs2/satz2
     * @key p130/abs2/satz3 -/
-def einstellungsfolge130 (rechtskraeftig : Bool) (g : Gegenstand97) (andererAntrag zustimmung aufgefordert110 : Bool) (restbetrag : Nat) :
+def einstellungsfolge130 (rechtskraeftig : Bool) (g : Gegenstand97) (andersBestimmt : Wertung) (andererAntrag zustimmung aufgefordert110 : Bool) (restbetrag : Nat) :
     Einstellungsfolge130 → Ausgang
   | .verstaendigung .betreibenderGlaeubiger => .besteht
   | .verstaendigung .verpflichteter => .besteht
   | .verstaendigung .sonstiger => .nichtGeregelt
   | .verstaendigung e => if rechtskraeftig then Bestellung99.zustellung99 g e else .nichtGeregelt
   | .befugnisDesVerpflichteten => befugnis130 rechtskraeftig .bewirtschaftung
-  | .loeschungDerAnmerkung => Zwangsverwaltung97.anmerkung98 g
+  | .loeschungDerAnmerkung => Zwangsverwaltung97.anmerkung98 andersBestimmt g
   | .anweisung .verstaendigungAufgeforderter => if aufgefordert110 then .besteht else .nichtGeregelt
   | .anweisung _ => .besteht
   | .herausgabeDesRestbetrags =>
@@ -482,13 +484,13 @@ def rechtskraft130 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zu
     * @key p130/abs1
     * @key p130/abs2/satz1 -/
 def folgeAm130 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung : KalenderTag) (rekursErhoben : Bool)
-    (tag : KalenderTag) (g : Gegenstand97) (andererAntrag zustimmung aufgefordert110 : Bool) (restbetrag : Nat) (f : Einstellungsfolge130) :
+    (tag : KalenderTag) (g : Gegenstand97) (andersBestimmt : Wertung) (andererAntrag zustimmung aufgefordert110 : Bool) (restbetrag : Nat) (f : Einstellungsfolge130) :
     Ausgang :=
   match rechtskraft130 s k art zustellung rekursErhoben tag with
-  | .ja => einstellungsfolge130 true g andererAntrag zustimmung aufgefordert110 restbetrag f
-  | .nein => einstellungsfolge130 false g andererAntrag zustimmung aufgefordert110 restbetrag f
-  | .offen => beide5b (einstellungsfolge130 true g andererAntrag zustimmung aufgefordert110 restbetrag f)
-      (einstellungsfolge130 false g andererAntrag zustimmung aufgefordert110 restbetrag f)
+  | .ja => einstellungsfolge130 true g andersBestimmt andererAntrag zustimmung aufgefordert110 restbetrag f
+  | .nein => einstellungsfolge130 false g andersBestimmt andererAntrag zustimmung aufgefordert110 restbetrag f
+  | .offen => beide5b (einstellungsfolge130 true g andersBestimmt andererAntrag zustimmung aufgefordert110 restbetrag f)
+      (einstellungsfolge130 false g andersBestimmt andererAntrag zustimmung aufgefordert110 restbetrag f)
 
 /-- Was der Verwalter nach der Einstellung tun will (OGH RS0002678, RS0002559, RS0002573). -/
 inductive Handlung130 where
@@ -727,8 +729,8 @@ theorem antrag129_einer (l : LesartAntrag129) (n : Nat) (h : 2 ≤ n) :
 /-! ## Sätze zu § 130 -/
 
 /-- **Abgleich mit `Bestellung99.folge130` (§ 130 sinngemäß über § 99c, für alle Eingaben):** `einstellungsfolge130` rechnet jede Folge wie `Bestellung99.folge130`, wenn dessen anderer Antrag der Antrag des Gläubigers mit Zustimmung des Verpflichteten ist; auch beim Superädifikat, ohne nach § 110 Aufgeforderte und ohne Restbetrag. -/
-theorem folge130_wie_99 (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : Nat) (f : Einstellungsfolge130) :
-    einstellungsfolge130 r g a z auf rest f = Bestellung99.folge130 r g (a && z) auf rest f.nach99c := by
+theorem folge130_wie_99 (r : Bool) (g : Gegenstand97) (w : Wertung) (a z auf : Bool) (rest : Nat) (f : Einstellungsfolge130) :
+    einstellungsfolge130 r g w a z auf rest f = Bestellung99.folge130 r g w (a && z) auf rest f.nach99c := by
   cases f with
   | verstaendigung e => cases e <;> cases r <;> rfl
   | befugnisDesVerpflichteten => cases r <;> rfl
@@ -737,12 +739,12 @@ theorem folge130_wie_99 (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : N
   | herausgabeDesRestbetrags => rfl
 
 /-- **Satz (§ 99c Satz 3 mit § 130, für alle Eingaben):** Bei bestehender Aufschiebung nach § 45a rechnet `Bestellung99.folge99c` jede Folge des § 130 außer der Löschung wie das Original; die Löschung verdrängt § 99c Satz 2 (`ausgeschlossen`). -/
-theorem folge130_und_99c (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : Nat)
+theorem folge130_und_99c (r : Bool) (g : Gegenstand97) (w : Wertung) (a z auf : Bool) (rest : Nat)
     (f : Einstellungsfolge130) (hf : f ≠ .loeschungDerAnmerkung) :
-    Bestellung99.folge99c .besteht r g (a && z) auf rest f.nach99c = einstellungsfolge130 r g a z auf rest f ∧
-    Bestellung99.folge99c .besteht r g (a && z) auf rest Folge99c.loeschungDerAnmerkung = .ausgeschlossen := by
+    Bestellung99.folge99c .besteht r g w (a && z) auf rest f.nach99c = einstellungsfolge130 r g w a z auf rest f ∧
+    Bestellung99.folge99c .besteht r g w (a && z) auf rest Folge99c.loeschungDerAnmerkung = .ausgeschlossen := by
   refine ⟨?_, rfl⟩
-  rw [folge130_wie_99 r g a z auf rest f]
+  rw [folge130_wie_99 r g w a z auf rest f]
   cases f with
   | verstaendigung e => cases e <;> rfl
   | befugnisDesVerpflichteten => rfl
@@ -752,25 +754,25 @@ theorem folge130_und_99c (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : 
 
 /-- **§ 130:** Liegenschaft, nicht rechtskräftig: Gläubiger und Verpflichteter zu verständigen, Verwalter noch nicht; rechtskräftig: auch Verwalter und Abgabenorgane, Miteigentümer beim Anteil ohne Wohnungseigentum; Befugnis des Verpflichteten erst mit Rechtskraft; Löschung bei der Liegenschaft und beim Baurecht; Anweisungen; Restbetrag 500 Euro herauszugeben, auf Antrag des Gläubigers mit Zustimmung nicht, ohne Zustimmung doch. -/
 theorem folge130_beispiele :
-    einstellungsfolge130 false .liegenschaft false false true 50000 (.verstaendigung .betreibenderGlaeubiger) = .besteht ∧
-    einstellungsfolge130 false .liegenschaft false false true 50000 (.verstaendigung .verpflichteter) = .besteht ∧
-    einstellungsfolge130 false .liegenschaft false false true 50000 (.verstaendigung .verwalter) = .nichtGeregelt ∧
-    einstellungsfolge130 true .liegenschaft false false true 50000 (.verstaendigung .verwalter) = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false false true 50000 (.verstaendigung .abgabenorgan) = .besteht ∧
-    einstellungsfolge130 true (.anteil false) false false true 50000 (.verstaendigung .miteigentuemer) = .besteht ∧
-    einstellungsfolge130 true (.anteil true) false false true 50000 (.verstaendigung .miteigentuemer) = .nichtGeregelt ∧
-    einstellungsfolge130 true .liegenschaft false false true 50000 (.verstaendigung .sonstiger) = .nichtGeregelt ∧
-    einstellungsfolge130 false .liegenschaft false false true 50000 .befugnisDesVerpflichteten = .nichtGeregelt ∧
-    einstellungsfolge130 true .liegenschaft false false true 50000 .befugnisDesVerpflichteten = .besteht ∧
-    einstellungsfolge130 false .baurecht false false true 50000 .loeschungDerAnmerkung = .besteht ∧
-    einstellungsfolge130 false .liegenschaft false false true 50000 (.anweisung .uebergabe) = .besteht ∧
-    einstellungsfolge130 false .liegenschaft false false false 50000 (.anweisung .schlussrechnung) = .besteht ∧
-    einstellungsfolge130 false .liegenschaft false false true 50000 (.anweisung .verstaendigungAufgeforderter) = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false false true 50000 .herausgabeDesRestbetrags = .besteht ∧
-    einstellungsfolge130 true .liegenschaft true true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    einstellungsfolge130 true .liegenschaft true false true 50000 .herausgabeDesRestbetrags = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false true true 50000 .herausgabeDesRestbetrags = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false false true 1 .herausgabeDesRestbetrags = .besteht := by decide
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 (.verstaendigung .betreibenderGlaeubiger) = .besteht ∧
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 (.verstaendigung .verpflichteter) = .besteht ∧
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 (.verstaendigung .verwalter) = .nichtGeregelt ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 50000 (.verstaendigung .verwalter) = .besteht ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 50000 (.verstaendigung .abgabenorgan) = .besteht ∧
+    einstellungsfolge130 true (.anteil false) .nein false false true 50000 (.verstaendigung .miteigentuemer) = .besteht ∧
+    einstellungsfolge130 true (.anteil true) .nein false false true 50000 (.verstaendigung .miteigentuemer) = .nichtGeregelt ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 50000 (.verstaendigung .sonstiger) = .nichtGeregelt ∧
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 .befugnisDesVerpflichteten = .nichtGeregelt ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 50000 .befugnisDesVerpflichteten = .besteht ∧
+    einstellungsfolge130 false .baurecht .nein false false true 50000 .loeschungDerAnmerkung = .besteht ∧
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 (.anweisung .uebergabe) = .besteht ∧
+    einstellungsfolge130 false .liegenschaft .nein false false false 50000 (.anweisung .schlussrechnung) = .besteht ∧
+    einstellungsfolge130 false .liegenschaft .nein false false true 50000 (.anweisung .verstaendigungAufgeforderter) = .besteht ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 50000 .herausgabeDesRestbetrags = .besteht ∧
+    einstellungsfolge130 true .liegenschaft .nein true true true 50000 .herausgabeDesRestbetrags = .nichtGeregelt ∧
+    einstellungsfolge130 true .liegenschaft .nein true false true 50000 .herausgabeDesRestbetrags = .besteht ∧
+    einstellungsfolge130 true .liegenschaft .nein false true true 50000 .herausgabeDesRestbetrags = .besteht ∧
+    einstellungsfolge130 true .liegenschaft .nein false false true 1 .herausgabeDesRestbetrags = .besteht := by decide
 
 /-- **Rechtskraft (§ 130 mit § 65), Fristende auf einem Feiertag:** Einstellungsbeschluss zuletzt zugestellt am Dienstag, 24. 11. 2026, 14 Tage: das Ende fiele auf den Feiertag 8. 12. und rückt auf den 9. 12. Am 9. 12. nicht rechtskräftig, am 10. 12. schon; mit Rekurs `offen`. Den Verwalter zu verständigen: am 9. 12. ‚nicht geregelt‘, am 10. 12. `besteht`, mit Rekurs `offen`; Gläubiger stets. -/
 theorem rechtskraft130_feiertag :
@@ -779,23 +781,23 @@ theorem rechtskraft130_feiertag :
     rechtskraft130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 9) = .nein ∧
     rechtskraft130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 10) = .ja ∧
     rechtskraft130 .wortlaut kalender2026 .anderer (kt 2026 11 24) true (kt 2026 12 10) = .offen ∧
-    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 9) .liegenschaft false false true 100
+    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 9) .liegenschaft .nein false false true 100
       (.verstaendigung .verwalter) = .nichtGeregelt ∧
-    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 10) .liegenschaft false false true 100
+    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) false (kt 2026 12 10) .liegenschaft .nein false false true 100
       (.verstaendigung .verwalter) = .besteht ∧
-    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) true (kt 2026 12 10) .liegenschaft false false true 100
+    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) true (kt 2026 12 10) .liegenschaft .nein false false true 100
       (.verstaendigung .verwalter) = .offen ∧
-    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) true (kt 2026 12 10) .liegenschaft false false true 100
+    folgeAm130 .wortlaut kalender2026 .anderer (kt 2026 11 24) true (kt 2026 12 10) .liegenschaft .nein false false true 100
       (.verstaendigung .betreibenderGlaeubiger) = .besteht := by decide +kernel
 
 /-- **§ 130 Abs 2 Satz 2 und 3 am Tag (für alle Sichten, Kalender, Beschlussarten, Zustellungen, Rekurse, Tage, Gegenstände und Restbeträge über null):** Beantragt der betreibende Gläubiger mit Zustimmung des Verpflichteten anderes, sagt Satz 3 nichts; ohne seinen Antrag ist der Restbetrag herauszugeben, auch wenn der Verpflichtete zustimmt; ohne nach § 110 Aufgeforderte sagt Satz 2 zu ihrer Verständigung nichts, sonst ist der Verwalter dazu anzuweisen. Die Rechtskraft am Tag ändert daran nichts. -/
 theorem folgeAm130_satz2_und_3 (s : Sicht5b) (k : Fristkalender) (art : Beschlussart521) (zustellung : KalenderTag)
-    (rekurs : Bool) (tag : KalenderTag) (g : Gegenstand97) (rest : Nat) (hr : 0 < rest) :
-    folgeAm130 s k art zustellung rekurs tag g true true false rest .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    folgeAm130 s k art zustellung rekurs tag g false true false rest .herausgabeDesRestbetrags = .besteht ∧
-    folgeAm130 s k art zustellung rekurs tag g false false false rest (.anweisung .verstaendigungAufgeforderter)
+    (rekurs : Bool) (tag : KalenderTag) (g : Gegenstand97) (w : Wertung) (rest : Nat) (hr : 0 < rest) :
+    folgeAm130 s k art zustellung rekurs tag g w true true false rest .herausgabeDesRestbetrags = .nichtGeregelt ∧
+    folgeAm130 s k art zustellung rekurs tag g w false true false rest .herausgabeDesRestbetrags = .besteht ∧
+    folgeAm130 s k art zustellung rekurs tag g w false false false rest (.anweisung .verstaendigungAufgeforderter)
       = .nichtGeregelt ∧
-    folgeAm130 s k art zustellung rekurs tag g false false true rest (.anweisung .verstaendigungAufgeforderter)
+    folgeAm130 s k art zustellung rekurs tag g w false false true rest (.anweisung .verstaendigungAufgeforderter)
       = .besteht := by
   have h0 : rest ≠ 0 := by omega
   unfold folgeAm130
@@ -830,32 +832,42 @@ theorem verweis131_wie_96 (w : Wertung) (a : Ausgang) (g : Gegenstand97) :
   refine ⟨fun h => ?_, rfl, rfl⟩
   cases g <;> cases w <;> simp_all [verweis131, Weiterer94.verweis96]
 
-/-- **Satz (§ 131 und § 98 Abs 2, für alle Einleitungen, Ränge und Gegenstände):** `Zwangsverwaltung97.wirkung98` rechnet beim Anteil und beim Baurecht so, als wäre offen, ob das Gesetz anderes bestimmt: wie `verweis131` mit offener Wertung aus dem Ausgang für die Liegenschaft. -/
-theorem wirkung98_wie_131 (e : Einleitung97) (he : e.gegenstand = .liegenschaft) (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat)
-    (g : Gegenstand97) (hg : g = .baurecht ∨ ∃ w, g = .anteil w) :
-    Zwangsverwaltung97.wirkung98 { e with gegenstand := g } ro x = verweis131 .offen (Zwangsverwaltung97.wirkung98 e ro x) g := by
+/-- **Satz (§ 131 und `Zwangsverwaltung97.liegenschaft131`, für alle Eingaben):** Die gemeinsame Rechnung für ‚Liegenschaft‘ in `EO.Zwangsverwaltung97` rechnet bei Anteil, Superädifikat und Baurecht wie `verweis131`, bei der Liegenschaft gibt sie den Ausgang selbst. -/
+theorem liegenschaft131_wie_verweis131 (w : Wertung) (g : Gegenstand97) (x : Ausgang) :
+    Zwangsverwaltung97.liegenschaft131 w g x = if g = .liegenschaft then x else verweis131 w x g := by
+  cases g <;> rfl
+
+/-- **Satz (§ 131 und § 98 Abs 2, für alle Wertungen, Einleitungen, Ränge und Gegenstände):** `Zwangsverwaltung97.wirkung98` rechnet beim Anteil und beim Baurecht wie `verweis131` mit derselben Wertung aus dem Ausgang für die Liegenschaft. -/
+theorem wirkung98_wie_131 (w : Wertung) (e : Einleitung97) (he : e.gegenstand = .liegenschaft)
+    (ro : Option GBG.Rangordnung.Anmerkung) (x : Nat) (g : Gegenstand97) (hg : g = .baurecht ∨ ∃ u, g = .anteil u) :
+    Zwangsverwaltung97.wirkung98 w { e with gegenstand := g } ro x = verweis131 w (Zwangsverwaltung97.wirkung98 w e ro x) g := by
   obtain ⟨gg, b, zv, an⟩ := e
   simp only at he
   subst he
-  rcases hg with h | ⟨w, h⟩ <;> subst h <;> cases an <;>
-    simp [Zwangsverwaltung97.wirkung98, verweis131] <;>
+  rcases hg with h | ⟨u, h⟩ <;> subst h <;> cases an <;> cases w <;>
+    simp [Zwangsverwaltung97.wirkung98, Zwangsverwaltung97.liegenschaft131, verweis131] <;>
     split <;> simp_all
 
-/-- **§ 131 und § 98 Abs 2, Befund:** Die angemerkte Zwangsverwaltung eines Baurechts (Rang 100) wirkt gegen einen Erwerber mit Rang 101 nach `Zwangsverwaltung97.wirkung98` nur `offen`; § 131 überträgt die Wirkung bei der Liegenschaft (`besteht`), wenn das Gesetz nichts anderes bestimmt. -/
+/-- **§ 131 und § 98 Abs 2:** Die angemerkte Zwangsverwaltung eines Baurechts (Rang 100) wirkt gegen einen Erwerber mit Rang 101, wenn das Gesetz nichts anderes bestimmt (`besteht`, wie bei der Liegenschaft); bestimmt es anderes, ‚nicht geregelt‘; ist das offen, `offen`. Dasselbe rechnet `verweis131`. -/
 theorem verweis131_wirkung98 :
-    Zwangsverwaltung97.wirkung98 { Zwangsverwaltung97.musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen ∧
-    verweis131 .nein (Zwangsverwaltung97.wirkung98 Zwangsverwaltung97.musterEinleitung97 none 101) .baurecht = .besteht ∧
-    verweis131 .nein (Zwangsverwaltung97.wirkung98 Zwangsverwaltung97.musterEinleitung97 none 101) (.anteil true) = .besteht ∧
-    verweis131 .ja (Zwangsverwaltung97.wirkung98 Zwangsverwaltung97.musterEinleitung97 none 101) .baurecht = .nichtGeregelt ∧
+    Zwangsverwaltung97.wirkung98 .nein { Zwangsverwaltung97.musterEinleitung97 with gegenstand := .baurecht } none 101 = .besteht ∧
+    Zwangsverwaltung97.wirkung98 .offen { Zwangsverwaltung97.musterEinleitung97 with gegenstand := .baurecht } none 101 = .offen ∧
+    Zwangsverwaltung97.wirkung98 .ja { Zwangsverwaltung97.musterEinleitung97 with gegenstand := .baurecht } none 101 = .nichtGeregelt ∧
+    verweis131 .nein (Zwangsverwaltung97.wirkung98 .nein Zwangsverwaltung97.musterEinleitung97 none 101) .baurecht = .besteht ∧
+    verweis131 .nein (Zwangsverwaltung97.wirkung98 .nein Zwangsverwaltung97.musterEinleitung97 none 101) (.anteil true) = .besteht ∧
+    verweis131 .ja (Zwangsverwaltung97.wirkung98 .ja Zwangsverwaltung97.musterEinleitung97 none 101) .baurecht = .nichtGeregelt ∧
     verweis131 .nein .besteht .liegenschaft = .nichtGeregelt := by decide +kernel
 
 /-- **§ 131 und § 130 (Befund):** Die Löschung der bücherlichen Anmerkung beim Superädifikat: aus der Regel für die Liegenschaft über § 131 `besteht`, wenn das Gesetz nichts anderes bestimmt; § 130 selbst setzt eine bücherliche Anmerkung voraus (`einstellungsfolge130`: ‚nicht geregelt‘), weil § 102 Abs 2 beim Superädifikat die Anmerkung im Protokoll vorsieht. Für die übrigen Folgen außer der Verständigung der Miteigentümer (§ 99 Abs 2 Satz 3 bestimmt anderes) rechnet `einstellungsfolge130` bei Anteil und Baurecht wie § 131 ohne andere Bestimmung. -/
 theorem folge130_wie_131 (r a z q : Bool) (rest : Nat) (g : Gegenstand97) (hg : g = .baurecht ∨ ∃ w, g = .anteil w) (f : Einstellungsfolge130)
     (hf : f ≠ .verstaendigung .miteigentuemer) :
-    verweis131 .nein (einstellungsfolge130 r .liegenschaft a z q rest f) g = einstellungsfolge130 r g a z q rest f ∧
-    verweis131 .nein (einstellungsfolge130 r .liegenschaft a z q rest .loeschungDerAnmerkung) .superaedifikat = .besteht ∧
-    einstellungsfolge130 r .superaedifikat a z q rest .loeschungDerAnmerkung = .nichtGeregelt := by
-  refine ⟨?_, rfl, rfl⟩
+    verweis131 .nein (einstellungsfolge130 r .liegenschaft .nein a z q rest f) g = einstellungsfolge130 r g .nein a z q rest f ∧
+    verweis131 .nein (einstellungsfolge130 r .liegenschaft .nein a z q rest .loeschungDerAnmerkung) .superaedifikat = .besteht ∧
+    einstellungsfolge130 r .superaedifikat .nein a z q rest .loeschungDerAnmerkung = .nichtGeregelt ∧
+    ∀ w : Wertung, einstellungsfolge130 r g w a z q rest .loeschungDerAnmerkung =
+      verweis131 w (einstellungsfolge130 r .liegenschaft w a z q rest .loeschungDerAnmerkung) g := by
+  refine ⟨?_, rfl, rfl, fun w => ?_⟩
+  case refine_2 => rcases hg with h | ⟨u, h⟩ <;> subst h <;> cases w <;> rfl
   rcases hg with h | ⟨w, h⟩ <;> subst h <;>
     cases f with
     | verstaendigung e => cases e <;> cases r <;> simp_all [verweis131, einstellungsfolge130, Bestellung99.zustellung99]
