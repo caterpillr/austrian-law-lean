@@ -43,6 +43,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/BAO/Fristen.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean"
       ]
@@ -325,6 +326,7 @@
       "dateien": [
         "AustrianLawLean/EStG/Abzugsteuer.lean",
         "AustrianLawLean/Einfuhr/Zoll.lean",
+        "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ErbStG/Altrecht.lean",
         "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",

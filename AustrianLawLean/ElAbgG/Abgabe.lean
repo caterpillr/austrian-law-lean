@@ -262,14 +262,14 @@ def abgabe (kwh satz : Nat) : Millicent := kwh * satz
 /-- § 4 Abs 3 Satz 1 mit § 7 Abs 11: der Satz für Bahnstrom aus anderen als erneuerbaren Energieträgern oder nicht selbst erzeugten
     (Millicent je kWh): 0,001 Euro vom 1. Mai 2022 bis Ende 2024, sonst 0,0018 Euro. `none` vor dem 1. Mai 2022. -/
 def bahnstromSatz (z : Zeitpunkt) : Option Nat :=
-  if z.nichtVor 2025 1 then some 18 else if z.nichtVor 2022 5 then some 100 else none
+  if z.nichtVor 2025 1 then some 180 else if z.nichtVor 2022 5 then some 100 else none
 
 /-- § 4 Abs 3 Satz 2 mit § 7 Abs 12 und 17: der Vergütungsbetrag für nicht selbst erzeugten, zum Satz nach Abs 2 versteuerten
     Bahnstrom (Millicent je kWh): 2025 und ab 2027 0,0132 Euro, 2026 0,0064 Euro; vom 1. Mai 2022 bis Ende 2024 kein Anspruch (0). -/
 def bahnstromVerguetung (z : Zeitpunkt) : Option Nat :=
-  if z.nichtVor 2027 1 then some 132
-  else if z.nichtVor 2026 1 then some 64
-  else if z.nichtVor 2025 1 then some 132
+  if z.nichtVor 2027 1 then some 1320
+  else if z.nichtVor 2026 1 then some 640
+  else if z.nichtVor 2025 1 then some 1320
   else if z.nichtVor 2022 5 then some 0
   else none
 
@@ -419,12 +419,12 @@ theorem lieferung_an_haushalt :
     tatbestaende ⟨false, true, false, false, false, false⟩ = [] := by
   decide
 
-/-- Befund Bahnstrom: 2026 beträgt der Satz nach Abs 3 0,0018 Euro (18 Millicent), der Vergütungsbetrag 0,0064 Euro (64); 2025
-    der Vergütungsbetrag 0,0132 Euro (132); von Mai 2022 bis Ende 2024 gibt es keinen Vergütungsanspruch (0). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
+/-- Befund Bahnstrom: 2026 beträgt der Satz nach Abs 3 0,0018 Euro (180 Millicent), der Vergütungsbetrag 0,0064 Euro (640); 2025
+    der Vergütungsbetrag 0,0132 Euro (1320); von Mai 2022 bis Ende 2024 gibt es keinen Vergütungsanspruch (0). (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
 theorem bahnstrom_saetze :
-    bahnstromSatz ⟨2026, 6⟩ = some 18 ∧ bahnstromSatz ⟨2023, 6⟩ = some 100 ∧ bahnstromSatz ⟨2022, 1⟩ = none ∧
-    bahnstromVerguetung ⟨2026, 6⟩ = some 64 ∧ bahnstromVerguetung ⟨2025, 6⟩ = some 132 ∧
-    bahnstromVerguetung ⟨2023, 6⟩ = some 0 ∧ bahnstromVerguetung ⟨2027, 1⟩ = some 132 := by
+    bahnstromSatz ⟨2026, 6⟩ = some 180 ∧ bahnstromSatz ⟨2023, 6⟩ = some 100 ∧ bahnstromSatz ⟨2022, 1⟩ = none ∧
+    bahnstromVerguetung ⟨2026, 6⟩ = some 640 ∧ bahnstromVerguetung ⟨2025, 6⟩ = some 1320 ∧
+    bahnstromVerguetung ⟨2023, 6⟩ = some 0 ∧ bahnstromVerguetung ⟨2027, 1⟩ = some 1320 := by
   decide
 
 end AustrianLawLean.ElAbgG.Abgabe

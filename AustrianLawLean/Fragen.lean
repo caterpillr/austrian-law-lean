@@ -1,3 +1,4 @@
+import AustrianLawLean.ElAbgG.Jahresabrechnung
 import AustrianLawLean.Altersgrenzen
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.MRG.Mietvertrag
@@ -1170,5 +1171,15 @@ theorem keine_kompetenzluecke {A : Type} (bundesKompetenz : A → Bool) :
       BVG.Kompetenz.zustaendig bundesKompetenz a ≠ .land := by
   rintro ⟨a, h1, h2⟩
   rcases BVG.Kompetenz.lueckenlos bundesKompetenz a with h | h <;> contradiction
+
+/-- **Frage:** Welche Beträge gelten im Juni 2026 je kWh qualifizierten Bahnstroms?
+    **Antwort:** 180 Millicent Satz und 640 Millicent Vergütungsbetrag. -/
+theorem steuerfrage_bahn1 :
+    AustrianLawLean.Stromabrechnung.bahn 2026 6 = some (180,640) := by decide +kernel
+
+/-- **Frage:** Welche Vergütung ergibt sich im Juni 2023?
+    **Antwort:** Bei 100 Millicent Satz ist die Vergütung null. -/
+theorem steuerfrage_bahn2 :
+    AustrianLawLean.Stromabrechnung.bahn 2023 6 = some (100,0) := by decide +kernel
 
 end AustrianLawLean.Fragen
