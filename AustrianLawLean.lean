@@ -1285,6 +1285,7 @@ import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
+import AustrianLawLean.Fragen.Entschaedigungen
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.Erwachsenenschutz
@@ -1838,6 +1839,8 @@ import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
 import AustrianLawLean.KfzStG.SteuersatzAllaussagen
+import AustrianLawLean.KGEG.Anspruch
+import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -2135,6 +2138,8 @@ import AustrianLawLean.PKG.Kosten
 import AustrianLawLean.PKG.Kuendigung
 import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
+import AustrianLawLean.PolBEG.Anspruch
+import AustrianLawLean.PolBEG.Verfahren
 import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 import AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
@@ -2944,6 +2949,8 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
+import AustrianLawLean.VOEG.Anspruch
+import AustrianLawLean.VOEG.Sachschaden
 import AustrianLawLean.VOG.Anspruch
 import AustrianLawLean.VOG.Antrag
 import AustrianLawLean.VOG.Ausschluss
