@@ -23,8 +23,8 @@ theorem frage_dreizehn_um_2230 (land : Bundesland) :
     erlaubteZeitG .verboten land 13 (Uhrzeit.um 22 30) = erlaubteZeitG .erlaubt land 13 (Uhrzeit.um 22 30) :=
   lesarten_gleich_ausser_grenzen land 13 _ (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
 
-/-- **Frage:** Wenn eine Uhrzeit für ein 12-jähriges Kind erlaubt ist, ist sie dann bei jeder Lesart der Grenzminute auch für ein 15-jähriges erlaubt?
-    **Antwort:** Ja, in jedem der neun Länder und in beiden einheitlichen Lesarten sowie in der Lesart nach der Fassung: Älter ist nie strenger (im Modell, jede Uhrzeit). -/
+/-- **Frage:** Wenn eine Uhrzeit für ein 12-jähriges Kind erlaubt ist, ist sie dann bei beiden einheitlichen Lesarten der Grenzminute auch für ein 15-jähriges erlaubt?
+    **Antwort:** Ja, in jedem der neun Länder und in beiden einheitlichen Lesarten (auch in der Lesart nach der Fassung, `erlaubteZeitFassung_monoton`): Älter ist nie strenger (im Modell, jede Uhrzeit). -/
 theorem frage_aelter_nie_strenger_lesart (g : Grenzminute) (land : Bundesland) (t : Uhrzeit)
     (h : erlaubteZeitG g land 12 t = true) : erlaubteZeitG g land 15 t = true :=
   erlaubteZeitG_monoton g land t (by decide) h
