@@ -350,6 +350,7 @@ import AustrianLawLean.AlVG.Pensionsleistungen
 import AustrianLawLean.AlVG.Pflegekarenzversicherung
 import AustrianLawLean.AlVG.Rahmenfristerstreckung
 import AustrianLawLean.AlVG.Rueckforderung
+import AustrianLawLean.AlVG.RueckforderungAllaussagen
 import AustrianLawLean.AlVG.Ruhen
 import AustrianLawLean.AlVG.Sanktionen
 import AustrianLawLean.AlVG.Sonderregeln67bis70
@@ -1341,6 +1342,7 @@ import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Reisepass
+import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
