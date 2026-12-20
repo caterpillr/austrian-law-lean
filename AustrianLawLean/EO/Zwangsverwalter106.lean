@@ -160,7 +160,7 @@ Das Modul `Zwangsverwalter106` bildet §§ 106, 107 und 109 bis 112 EO in Defini
 * **Beginn der Befugnisse (`befugt109_beispiele`, `befugt109_rechtsprechung_spaeter`):** Zwischen Zustellung und Übergabe gehen Wortlaut und Rechtsprechung auseinander; für alle Tage ist der Verwalter nach dem Wortlaut befugt, wenn er es nach der Rechtsprechung ist und die Übergabe nicht vor der Zustellung lag.
 * **Rechtsgeschäfte (`vornahme109_ohne_zustimmung`, `vornahme109_beispiele`, `beduerftig112_grenzen`):** Für alle Wertungen ist eine zustimmungsbedürftige Verfügung ohne Zustimmung ausgeschlossen, auch eine erforderliche; ein Mietvertrag auf genau die voraussichtliche Dauer fällt nicht unter Z 1, einen Monat länger schon.
 * **Zahlungen Dritter (`befreit110_beispiele`, `befreit110_nach_aufforderung`, `befreit110_spannung`):** Für alle Zahlungen und Sichten befreit nach einer vollständigen Aufforderung keine spätere Zahlung an den Verpflichteten.
-* **Miet- und Pachtverträge (`unberuehrt111_beispiele`, `beendigung111_beispiele`, `sonstMRG111_wirksam`, `mietvertrag111_eindeutig`):** Für alle Ausgänge des Kündigungsverfahrens nach dem MRG ist die gerichtliche Kündigung des Verwalters genau dann wirksam, wenn sie es dort ist. Für alle Dauern ist ein Mietvertrag bis zur ortsüblichen und voraussichtlichen Dauer in allen Lesarten zulässig, einer über beiden in keiner.
+* **Miet- und Pachtverträge (`unberuehrt111_beispiele`, `beendigung111_beispiele`, `sonstMRG111_wirksam`, `mietvertrag111_eindeutig`):** Für alle Ausgänge des Kündigungsverfahrens nach dem MRG ist die gerichtliche Kündigung des Verwalters genau dann wirksam, wenn sie es dort ist. Für alle Dauern ist ein Mietvertrag bis zur ortsüblichen und voraussichtlichen Dauer in allen Lesarten zulässig, einer über beiden in keiner. Die Zustimmung des Gerichts hebt nur den Ausschluss auf (notwendige Bedingung): über der ortsüblichen Dauer bleibt der Vertrag auch mit ihr ‚nicht geregelt‘ (`mietvertrag111_beispiele`).
 * **Einvernehmung (`einvernehmung112_immer`, `einvernehmung112_beispiele`):** Für alle Wertungen hängt die Einvernehmung der Miteigentümer nicht davon ab, ob sie rechtzeitig möglich ist.
 
 **Annahmen:**
@@ -177,6 +177,8 @@ Das Modul `Zwangsverwalter106` bildet §§ 106, 107 und 109 bis 112 EO in Defini
 * vertauschte Argumente von `beide5b` (`befugt109`, `einziehung109`, `gueltig112`, `befreit110`, `unberuehrt111`, `beendigung111`), von Kleene-‚und‘ und ‚oder‘ (`anforderungen106`, `einvernehmung112`) und von `GBG.Rangordnung.gleicherRang` (`unberuehrtNach111`): alle symmetrisch;
 * Negation der Zustimmung in der Wortlaut-Sicht von `gueltig112`: Diese Sicht ergibt immer ‚nicht geregelt‘;
 * vier Mutanten der Lesart in `mietvertrag111`: Wo die Lesart zählt, gehen beide Sichten gleich aus, und das andere Paar ergibt weiter `offen`.
+
+**Lauf 3 nach dem Review (Zustimmung in `mietvertragNach111` nur notwendige Bedingung; `--def` auf `mietvertragNach111` und `mietvertrag111`):** 19 Mutanten, 15 gültig, 11 getötet, 4 überlebt, 4 ungültig. Der Grenzmutant (`<` statt `≤` bei der ortsüblichen Dauer mit Zustimmung) ist getötet (`mietvertrag111_beispiele`, 36 Monate). Die 4 Überlebenden sind die oben begründeten Mutanten der Lesart in `mietvertrag111`.
 
 Handmutanten für Definitionen ohne gültigen Mutanten (12: `bestellbar106` zweimal, `anfrage106` zweimal, `besserGeeignet107`, `massnahme109`, `einziehungNach109` zweimal, `versteigerung112`, `aufforderung110`, `beendigungNach111` zweimal): alle getötet. Die Muster `eignung106`, `gleich107` und `einleitung106` sind ohne eigenen Inhalt.
 
@@ -571,11 +573,11 @@ inductive Lesart111 where
   | vorrang111
   deriving DecidableEq, Repr
 
-/-- **§ 111 Satz 2 mit § 112 Abs 1 Z 1 (eine Lesart, je Sicht):** Kann der Verwalter einen neuen Mietvertrag der Dauer (Monate) ohne Zustimmung des Gerichts abschließen? Ortsübliche und voraussichtliche Dauer sind Eingaben (Monate). Mit Zustimmung: `besteht`. Ohne sie: bis zur ortsüblichen Dauer und nicht über der voraussichtlichen (`beduerftig112`) `besteht`; über beiden `ausgeschlossen`; bis zur ortsüblichen, aber über der voraussichtlichen nach der Lesart. Über der ortsüblichen, nicht über der voraussichtlichen Dauer: nach dem **Wortlaut** nicht geregelt, nach der **Rechtsprechung** nur mit Genehmigung (OGH RS0002670: ‚nur Mietverträge zu den üblichen Bedingungen und auf die übliche Dauer‘, `ausgeschlossen`). Die übrigen Bedingungen bleiben außer Betracht (ordentliche Verwaltung als `ja`).
+/-- **§ 111 Satz 2 mit § 112 Abs 1 Z 1 (eine Lesart, je Sicht):** Kann der Verwalter einen neuen Mietvertrag der Dauer (Monate) abschließen? Ortsübliche und voraussichtliche Dauer sind Eingaben (Monate). Die Zustimmung ist nach § 112 Abs 1 (‚bedarf‘) nur notwendige Bedingung, wie in `gueltigNach112`: Mit ihr entfällt nur der Ausschluss; dann gibt § 111 Satz 2 bis zur ortsüblichen Dauer die Befugnis (`besteht`), darüber sagt er nichts (‚nicht geregelt‘). Ohne sie: bis zur ortsüblichen Dauer und nicht über der voraussichtlichen (`beduerftig112`) `besteht`; über beiden `ausgeschlossen`; bis zur ortsüblichen, aber über der voraussichtlichen nach der Lesart. Über der ortsüblichen, nicht über der voraussichtlichen Dauer: nach dem **Wortlaut** nicht geregelt, nach der **Rechtsprechung** nur mit Genehmigung (OGH RS0002670: ‚nur Mietverträge zu den üblichen Bedingungen und auf die übliche Dauer‘, `ausgeschlossen`). Die übrigen Bedingungen bleiben außer Betracht (ordentliche Verwaltung als `ja`).
     * @key p111/t1/satz2
     * @key p112/abs1/z1 -/
 def mietvertragNach111 (s : Sicht5b) (l : Lesart111) (ortsueblich voraussichtlich dauer : Nat) (zugestimmt : Bool) : Ausgang :=
-  if zugestimmt then .besteht
+  if zugestimmt then (if dauer ≤ ortsueblich then .besteht else .nichtGeregelt)
   else
     let ueber := beduerftig112 voraussichtlich .ja (.mietvertrag (some dauer)) = .ja
     if dauer ≤ ortsueblich then
@@ -848,14 +850,17 @@ theorem sonstMRG111_wirksam (a : MRG.Kuendigung.Ausgang) :
     beendigung111 .kuendigung .verwalter (sonstMRG111 .gerichtlich a) = .besteht ↔ a = .kuendigungWirksam := by
   cases a <;> decide
 
-/-- **§ 111 Satz 2 mit § 112 Abs 1 Z 1 (Beispiele, Lesarten und Spannung):** Ortsüblich 36 Monate, voraussichtlich 24 Monate: 24 Monate `besteht`; 30 Monate nach der Lesart (Vorrang § 112: ausgeschlossen, Vorrang § 111: besteht), zusammen `offen`; 48 Monate `ausgeschlossen`; mit Zustimmung `besteht`. Ortsüblich 12, voraussichtlich 24 Monate, Vertrag auf 18 Monate: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung nur mit Genehmigung (RS0002670), zusammen `offen`. -/
+/-- **§ 111 Satz 2 mit § 112 Abs 1 Z 1 (Beispiele, Lesarten und Spannung):** Ortsüblich 36 Monate, voraussichtlich 24 Monate: 24 Monate `besteht`; 30 Monate nach der Lesart (Vorrang § 112: ausgeschlossen, Vorrang § 111: besteht), zusammen `offen`; 48 Monate `ausgeschlossen`. Mit Zustimmung: 30 und genau 36 Monate `besteht` (§ 111 Satz 2), 48 Monate ‚nicht geregelt‘ (die Zustimmung ist nur notwendige Bedingung). Ortsüblich 12, voraussichtlich 24 Monate, Vertrag auf 18 Monate: nach dem Wortlaut nicht geregelt, nach der Rechtsprechung nur mit Genehmigung (RS0002670), zusammen `offen`. -/
 theorem mietvertrag111_beispiele :
     mietvertrag111 36 24 24 false = .besteht ∧
     mietvertragNach111 .wortlaut .vorrang112 36 24 30 false = .ausgeschlossen ∧
     mietvertragNach111 .wortlaut .vorrang111 36 24 30 false = .besteht ∧
     mietvertrag111 36 24 30 false = .offen ∧
     mietvertrag111 36 24 48 false = .ausgeschlossen ∧
-    mietvertrag111 36 24 48 true = .besteht ∧
+    mietvertrag111 36 24 30 true = .besteht ∧
+    mietvertrag111 36 24 36 true = .besteht ∧
+    mietvertrag111 36 24 48 true = .nichtGeregelt ∧
+    mietvertrag111 12 24 18 true = .nichtGeregelt ∧
     mietvertragNach111 .wortlaut .vorrang112 12 24 18 false = .nichtGeregelt ∧
     mietvertragNach111 .rechtsprechung .vorrang112 12 24 18 false = .ausgeschlossen ∧
     mietvertrag111 12 24 18 false = .offen := by

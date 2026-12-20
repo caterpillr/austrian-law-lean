@@ -65,9 +65,9 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 122 (2 Tr
 * § 125, OGH **RS0002638** (`ECLI:AT:OGH0002:1934:RS0002638`, 2Ob85/34; 1934-02-08): »§ 125 Abs 1 EO bezieht sich nur auf das Verhältnis mehrerer betreibender Gläubiger untereinander, nicht aber auf Rechtsverhältnisse zwischen den Hypothekargläubiger.« Einordnung: Deckt sich mit dem Wortlaut (Quelle); `vorgehend125` vergleicht nur betreibende Gläubiger, die Hypothekargläubiger ordnet Z 3 und § 126 nach ihrem Rang (`vorrang124`).
 * § 126, OGH **RS0002198** (`ECLI:AT:OGH0002:1983:RS0002198`, 3Ob95/82; 1983-02-23): »Wem der Anspruch des Verpflichteten im Sinne des § 126 EO gepfändet und überwiesen wurde, ist nicht zum Rekurs gegen eine vorher in Durchführung der Zwangsverwaltung ergangenen Anordnung legitimiert.« Einordnung: Betrifft die Rekurslegitimation; nicht modelliert.
 * § 127, OGH **RS0002606**: wie bei § 124 (Quelle).
-* § 127, OGH **RS0002643** (`ECLI:AT:OGH0002:1985:RS0002643`, 3Ob76/85; 1985-07-03): »Im § 127 Abs 2 EO fehlt das Erfordernis des § 210 EO, daß die angemeldeten Ansprüche, wenn sie nicht aus dem Grundbuch oder den Exekutionsakten entnommen werden können, durch Urkunden nachzuweisen sind, die spätestens bei der Verteilungstagsatzung vorgelegt werden müssen.« Einordnung: Rechtssatz zu einer früheren Fassung; § 127 Abs 2 idF bis 29. 2. 2008 (`NOR12021050`) verwies nicht auf § 210, seit 1. 3. 2008 (`NOR40096434`) gilt § 210 sinngemäß (siehe Spannungen); gerechnet als Rechtsprechungs-Sicht in `beruecksichtigungNach127`.
+* § 127, OGH **RS0002643** (`ECLI:AT:OGH0002:1985:RS0002643`, 3Ob76/85; 1985-07-03): »Im § 127 Abs 2 EO fehlt das Erfordernis des § 210 EO, daß die angemeldeten Ansprüche, wenn sie nicht aus dem Grundbuch oder den Exekutionsakten entnommen werden können, durch Urkunden nachzuweisen sind, die spätestens bei der Verteilungstagsatzung vorgelegt werden müssen.« Einordnung: Rechtssatz zu einer früheren Fassung; § 127 Abs 2 idF bis 29. 2. 2008 (`NOR12021050`) verwies nicht auf § 210, seit 1. 3. 2008 (`NOR40096434`) gilt § 210 sinngemäß (siehe Spannungen); überholt, nicht gerechnet: `beruecksichtigungNach127` folgt in beiden Sichten dem geltenden Wortlaut.
 * § 127, OGH **RS0002634**: wie bei § 124 (frühere Fassung, Rechtsprechungs-Sicht für die Anmeldung nach der Tagsatzung).
-* § 127, OGH **RS0002648** (`ECLI:AT:OGH0002:1985:RS0002648`, 3Ob76/85; 1985-07-03): »Der urkundliche Nachweis der Höhe einer pfandrechtlich sichergestellten Forderung wird aber im § 127 Abs 2 EO in der Anmeldung nicht verlangt.« Einordnung: wie RS0002643 (frühere Fassung, siehe Spannungen).
+* § 127, OGH **RS0002648** (`ECLI:AT:OGH0002:1985:RS0002648`, 3Ob76/85; 1985-07-03): »Der urkundliche Nachweis der Höhe einer pfandrechtlich sichergestellten Forderung wird aber im § 127 Abs 2 EO in der Anmeldung nicht verlangt.« Einordnung: wie RS0002643 (Rechtsprechung zur früheren Fassung, überholt, nicht gerechnet; siehe Spannungen).
 * § 127, OGH **RS0002641** (`ECLI:AT:OGH0002:1985:RS0002641`, 3Ob76/85; 1985-07-03): »Es ist zu prüfen, inwieweit die Anmeldung den Anforderungen des § 127 Abs 2 EO entspricht und eine Grundlage für die Zuweisung angemeldeter Forderungen aus den Ertragsüberschüssen bildet.« Einordnung: Prüfauftrag ohne eigene Rechtsfolge (Quelle); die Grundlage der Zuweisung rechnen `beruecksichtigungNach127` und `zuweisungNach127`.
 * § 127, OGH **RS0002645** (`ECLI:AT:OGH0002:1985:RS0002645`, 3Ob76/85; 1985-07-03): »Eine Barzuweisung des Ertragserlöses an den im Rang dem Betreibenden vorangehenden Höchstbetragsgläubiger darf nicht deshalb abgelehnt werden, weil seine Anmeldung an Zinsen unvollständig und daher nicht zu berücksichtigen war.« Einordnung: Folgerung: Die Anmeldung wirkt je Anspruch; das Modell prüft jeden Anspruch für sich (`beruecksichtigungNach127`); nicht eigens modelliert.
 
@@ -107,7 +107,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 122 (2 Tr
 
 **Rechtsprechung:** OGH RS0002643, 3Ob76/85, 1985-07-03: »Im § 127 Abs 2 EO fehlt das Erfordernis des § 210 EO, daß die angemeldeten Ansprüche, wenn sie nicht aus dem Grundbuch oder den Exekutionsakten entnommen werden können, durch Urkunden nachzuweisen sind, die spätestens bei der Verteilungstagsatzung vorgelegt werden müssen.«
 
-**Modell:** `beruecksichtigungNach127` rechnet nach dem Wortlaut mit § 210 Abs 1 sinngemäß (ohne Urkunden nur, soweit der Anspruch aus dem Grundbuch hervorgeht), nach der Rechtsprechung ohne Urkundenerfordernis. Der Rechtssatz stammt aus der Zeit vor dem Verweis auf § 210 (seit 1. 3. 2008, `NOR40096434`; die Fassung bis 29. 2. 2008, `NOR12021050`, verweist nicht auf § 210). `beruecksichtigung127_beispiele` zeigt den Unterschied (`offen`).
+**Modell:** Wortlaut und Rechtssatz widersprechen sich; der Rechtssatz erging zur Fassung bis 29. 2. 2008 (`NOR12021050`), die nicht auf § 210 verwies; seit 1. 3. 2008 (`NOR40096434`) gilt § 210 sinngemäß. Das Modell folgt dem geltenden Wortlaut und rechnet den Rechtssatz nicht: `beruecksichtigungNach127` berücksichtigt in beiden Sichten einen Anspruch ohne Urkunden nur, soweit er aus dem Grundbuch hervorgeht (§ 210 Abs 1 sinngemäß); `beruecksichtigung127_beispiele` zeigt das Ergebnis ohne Urkunden (nach Grundbuch, nicht `offen`). Dasselbe gilt für den Rechtssatz RS0002648.
 
 ### Zuweisung nur im Rahmen der Anmeldung
 **Art:** Ergänzung
@@ -123,17 +123,18 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 122 (2 Tr
 * **‚in der Regel‘ (§ 122 Satz 1):** Ob Satz 2 die Ausnahmen abschließend nennt, sagt der Text nicht: Lesart als Eingabe (`Lesart122`); ohne die Voraussetzungen des Satzes 2 `ausgeschlossen` oder ‚nicht geregelt‘ (`zeitpunkt122_beispiele`).
 * **Gebühren, die erst ab der Bewilligung fällig werden (§ 124 Z 2):** Z 2 nennt nur Gebühren, die ‚nicht länger als drei Jahre vor Bewilligung‘ rückständig sind; ob später fällige darunter fallen, sagt der Text nicht (`gebuehr124`: `offen`).
 * **Tilgung innerhalb einer Stufe der §§ 124 und 126 (Analogie):** § 124 Satz 1 ordnet die Ziffern; wie unter mehreren Forderungen der Z 2 oder unter Leistungen der Z 3 (oder des § 126 Satz 1) gleichen Rangs zu teilen ist, sagt der Wortlaut der §§ 124 und 126 nicht. § 125 Abs 2 Satz 1 (‚Forderungen, die untereinander in gleicher Rangordnung stehen, sind nach Verhältnis ihrer Gesamtbeträge zu tilgen‘) steht bei der Tilgung der Forderungen der betreibenden Gläubiger (Abs 1; RS0002638: Abs 1 betrifft nur sie); ihn auf die Stufen der §§ 124 und 126 zu übertragen, ist eine Analogie. Unter den abgefragten Rechtssätzen zu §§ 124 bis 126 sagt keiner etwas dazu. Lesart `Teilung124` (nach dem Verhältnis oder offen): Die Zahlen von `verteilung126` folgen dem Verhältnis, `bestimmt126` sagt, ob sie nach der Lesart bestimmt sind (`bestimmt126_beispiele`); `rangstufen126` führt die Z 2 als eine Stufe.
+* **Kapitalsabschlagszahlungen und Sicherstellung (§ 124 Z 3):** ‚einschließlich der im § 120 Abs. 2 Z 5 bezeichneten Kapitalsabschlagszahlungen‘ steht nach den ‚Leistungen aus Forderungen und Rechten, die auf der Liegenschaft sichergestellt sind‘; das Modell liest sie als Teil dieser Leistungen und verlangt die Sicherstellung auch für sie (`leistung124`, `stelle124_beispiele`).
 * **‚dem betreibenden Gläubiger‘ (§ 124 Z 3, § 126 Satz 1):** Bei mehreren betreibenden Gläubigern sagt der Text nicht, wessen Rang maßgebend ist; der Rang ist Eingabe (`vorrang124`). Gleicher Rang ist weder ‚Vorrang‘ noch ‚im Range nachstehen‘ (`offen`).
 * **Bezugstag der ‚länger als drei Jahre rückständigen‘ Abgaben (§ 125 Abs 2 Satz 2):** Anders als § 124 Z 2 nennt Satz 2 keinen Bezugstag: Lesart Bewilligung oder Tagsatzung (`Bezug125`, `abgabe125_feiertag`).
 * **‚dreijährigen Zinsen‘ (§ 125 Abs 1 Satz 3):** Von wann an die drei Jahre zählen, sagt der Text nicht; der Betrag samt Zinsen und Kosten ist Eingabe (`Glaeubiger125`).
-* **§ 210 sinngemäß (§ 127 Abs 2 Satz 2):** § 210 Abs 1 lässt einen nicht angemeldeten Anspruch zu, soweit er aus dem Grundbuch hervorgeht; § 127 Abs 1 Satz 1 berücksichtigt Ansprüche ‚nur nach Anmeldung‘. Das Modell folgt § 127 Abs 1 (ohne Anmeldung ausgeschlossen) und wendet die Grundbuchregel nur auf fehlende Urkunden an. Eine Anmeldung erst nach der Tagsatzung regeln weder § 127 noch § 210 Abs 2 Satz 1 (‚spätestens aber bei der Tagsatzung‘) ausdrücklich, und kein Rechtssatz zur geltenden Fassung: Lesart `Spaet127` (wie keine Anmeldung oder nach dem Grundbuchstand nach § 210 Abs 1); RS0002634 zur früheren Fassung (‚bei sonstigem Ausschluß‘) ist die Rechtsprechungs-Sicht. Die Frist des § 210 Abs 1 (14 Tage vor der Tagsatzung) wirkt wegen § 210 Abs 2 Satz 1 nur auf die Kosten der Erstreckung (`kosten127`).
-* **Rundung (§ 125 Abs 2 Satz 1):** Eine Rundung nennt der Text nicht: Lesart `Rundung125` (abwärts mit unverteiltem Restcent oder Restcent an die erste Forderung der Stufe), beide zusammen als Rahmen je Forderung (`tilgung125`). Für alle Eingaben ist die Summe der Zuweisungen nach beiden Lesarten höchstens die Summe, und die Lesarten weichen um weniger Cent ab, als die Stufe Forderungen hat, nur bei der ersten (`tilgung125_hoechstens`, `rundung125_grenze`, `tilgung125_beispiele`).
+* **§ 210 sinngemäß (§ 127 Abs 2 Satz 2):** § 210 Abs 1 lässt einen nicht angemeldeten Anspruch zu, soweit er aus dem Grundbuch hervorgeht; § 127 Abs 1 Satz 1 berücksichtigt Ansprüche ‚nur nach Anmeldung‘. Das Modell folgt § 127 Abs 1 (ohne Anmeldung ausgeschlossen) und wendet die Grundbuchregel nur auf fehlende Urkunden an. Eine Anmeldung erst nach der Tagsatzung regeln weder § 127 noch § 210 Abs 2 Satz 1 (‚spätestens aber bei der Tagsatzung‘) ausdrücklich, und kein Rechtssatz zur geltenden Fassung: Lesart `Spaet127` (wie keine Anmeldung oder nach dem Grundbuchstand nach § 210 Abs 1); RS0002634 zur früheren Fassung (‚bei sonstigem Ausschluß‘) ist die Rechtsprechungs-Sicht; sie widerspricht dem geltenden Text nicht, anders als RS0002643 und RS0002648 zu den Urkunden (überholt, siehe Spannungen). Die Frist des § 210 Abs 1 (14 Tage vor der Tagsatzung) wirkt wegen § 210 Abs 2 Satz 1 nur auf die Kosten der Erstreckung (`kosten127`).
+* **Rundung (§ 125 Abs 2 Satz 1):** Eine Rundung nennt der Text nicht: Lesart `Rundung125` (abwärts mit unverteiltem Restcent oder Restcent der Reihe nach an die ersten Forderungen der Stufe, je nur bis zu ihrem Betrag; findet er keine Luft, bleibt er unverteilt), beide zusammen als Rahmen je Forderung (`tilgung125`). Für alle Eingaben ist nach beiden Lesarten die Summe der Zuweisungen höchstens die Summe und keine Zuweisung höher als die Forderung; die Lesarten weichen um weniger Cent ab, als die Stufe Forderungen hat, und nach der zweiten erhält jede Forderung mindestens so viel wie nach der ersten (`tilgung125_hoechstens`, `rundung125_grenze`, `tilgung125_beispiele`).
 
 ## Befunde
 
 Das Modul `Verteilung122` bildet §§ 122 bis 127 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **§ 124 Z 1 verweist auf ‚Vorschüsse (§ 113)‘:** Der geltende § 113 (`NOR40233680`) nennt keine Vorschüsse; die Ermächtigung stand in § 113 Abs 2 idF bis 30. 6. 2021 (`NOR40096287`). § 124 gilt in der Fassung seit 1. 7. 2021 (`NOR40233687`) und verweist weiter auf § 113. Die Ermächtigung steht heute in § 82 Abs 5 (`Taetigkeit81.vorschuss82`, über § 79 Abs 4, so der Kopf von `Ertraege113`). `verwalter124` nimmt die gewährten Vorschüsse als Eingabe.
+* **§ 124 Z 1 verweist auf ‚Vorschüsse (§ 113)‘:** Der geltende § 113 (`NOR40233680`) nennt keine Vorschüsse; die Ermächtigung stand in § 113 Abs 2 idF bis 30. 6. 2021 (`NOR40096287`). § 124 gilt in der Fassung seit 1. 7. 2021 (`NOR40233687`) und verweist weiter auf § 113. Die Ermächtigung steht heute in § 82 Abs 5 (`Taetigkeit81.vorschuss82`, über § 79 Abs 4, so der Kopf von `Ertraege113`). `verwalter124` nimmt die gewährten Vorschüsse als Eingabe; decken sie Entlohnung und Barauslagen, ist nach Z 1 nichts zu berichtigen (`verwalter124_gedeckt`).
 * **Reihenfolge (`verteilung126_beispiel`, `zurueckstehend125`, `stufen124_erhaltung`, `rundung125_grenze`, `bestimmt126_beispiele`):** Erträgnisse 10 000 Euro, Auslagen 3 000 Euro: alle Stufen gedeckt, dem Verpflichteten bleiben 500 Euro; bei 6 000 Euro erhalten zwei gleichrangige betreibende Gläubiger 750 und 250 Euro, die nachstehenden nichts. Für alle Überschüsse und Stufen erhält eine Stufe nur etwas, wenn die vorige ganz berichtigt ist, und Zuweisungen und Rest übersteigen die Ertragsüberschüsse nie; sind alle Stufen gedeckt, ergeben sie sie genau. Das gilt nach beiden Rundungen; sie weichen je Stufe um weniger Cent ab, als die Stufe Forderungen hat. Ist offen, ob § 125 Abs 2 Satz 1 in Z 2 gilt, ist die Teilung von 300 Euro auf Abgaben von 200 und 400 Euro nicht bestimmt.
 * **Abgleich mit `Ertraege113` (`stufen124_wie_121`, `offen124_beispiele`):** Stufen aus je einer Forderung rechnen für alle Beträge wie `Ertraege113.zahlungen121`; was unmittelbar berichtigt ist, bleibt in Z 2 und Z 3 außer Ansatz (Grundsteuer 500 Euro, davon 200 Euro berichtigt: 300 Euro in Z 2).
 * **§ 125 und § 104 (`vorgehend125_wie_104`, `vorgehend125_beispiele`):** Ohne vorher erworbenes Pfandrecht geht ein betreibender Gläubiger für alle Zeitpunkte genau dann vor, wenn `Wirkung102.vorrang104` ihn gegenüber dem später Betreibenden vorgehen lässt; ein früheres Pfandrecht kehrt die Reihenfolge um.
@@ -147,7 +148,7 @@ Das Modul `Verteilung122` bildet §§ 122 bis 127 EO in Definitionen und Sätzen
 * Kodierung: Pflicht oder Befugnis = `besteht`; ‚nur nach Anmeldung‘, ‚nur dann … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚vorausgesetzt, dass‘ = Bedingung der Zuordnung; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Entlohnung, Barauslagen, Vorschüsse, berichtigte Beträge, Erträgnisse, Auslagen und die Forderungen der betreibenden Gläubiger samt Zinsen und Kosten sind Eingaben; die Einordnung der Ansprüche in die Stufen nimmt der Aufrufer mit `abgabe124`, `stelle124` und `vorgehend125` vor. Ränge sind Zahlen (kleiner ist früher, `GBG.Rangordnung`).
 * Tage als `KalenderTag`. Hinreichende Zahlungsmittel, Feststehen des Überschusses, Unzweckmäßigkeit, Leiden der Rechte, Sicherstellung, Unanfechtbarkeit und Grundbuchstand sind Wertungen; Antrag, Ausweis, unmittelbare Befriedigung, Urkunden, Pfandrecht und Erstreckung sind Tatsachen. Die Jahre zählen mit `Verwalter79.innerhalb80b` (Jahrestag `offen`, keine Verschiebung); die Anmeldefrist ist zurückberechnet (`Fristfunktion.rueckwaerts`).
-* Unmögliche Eingaben ergeben `none`: Ende der Zwangsverwaltung vor der Bewilligung (`abgabe124`), keine Leistung der Z 5 (`vorrang124`, `stelle124`).
+* Unmögliche Eingaben ergeben `none`: Ende der Zwangsverwaltung vor der Bewilligung (`abgabe124`), keine Leistung der Z 5 (`vorrang124`, `stelle124`), mehr berichtigt als der Betrag der Auslage (`offen124`, `offen124_unmoeglich`).
 
 ## Mutationstest
 
@@ -157,7 +158,9 @@ Werkzeug `tools/mutiere.py` mit `-j 1`, ohne das Muster `zinsen124`. Erster Lauf
 * `zeitpunkt122` mit der anderen Lesart in drei der vier Aufrufe: Die Lesarten unterscheiden sich nur über den Ausgang ohne die Voraussetzungen des Satzes 2 (`ausgeschlossen` gegen ‚nicht geregelt‘). Unterscheiden sie sich in einer Sicht, ist die andere Sicht entweder ebenfalls verschieden oder gibt `ausgeschlossen`, das die Wortlaut-Sicht mit der offenen Regel nie gibt; das Ergebnis bleibt `offen`. Der vierte Mutant (Wortlaut-Sicht, offene Regel) wird getötet.
 * `beruecksichtigung127` mit verneinten Urkunden in der Rechtsprechungs-Sicht: sie liest die Urkunden nicht.
 
-Nachlauf nach den Lesarten `Rundung125`, `Teilung124` und `Spaet127` (nur die geänderten Definitionen `tilgungNach125`, `tilgung125`, `kopfPlus125`, `stufen124`, `ersteUngedeckte124`, `verteilung126`, `bestimmt126`, `beruecksichtigungNach127`, `beruecksichtigung127`, `--def`, `-j 1`): 69 Mutanten, 55 gültig, 48 getötet, 7 überlebt, 14 ungültig. Danach weitere Fälle in `bestimmt126_beispiele`; ein Lauf über `ersteUngedeckte124` und `bestimmt126`: 32 Mutanten, 28 gültig, 28 getötet, 4 ungültig. Die fünf übrigen Überlebenden in `beruecksichtigung127` sind gleichwertig: Die Rechtsprechungs-Sicht liest weder die Lesart noch die Urkunden (vier Mutanten: andere Lesart oder verneinte Urkunden in ihren beiden Aufrufen); setzt man in der Wortlaut-Sicht beide Lesarten auf ‚Grundbuch‘ (fünfter Mutant), ändert das nur Fälle mit einer Anmeldung nach der Tagsatzung, in denen die Rechtsprechungs-Sicht `ausgeschlossen` gibt und das Ergebnis `offen` bleibt, oder in denen beide Lesarten ohnehin gleich rechnen.
+Nachlauf nach den Lesarten `Rundung125`, `Teilung124` und `Spaet127` (nur die geänderten Definitionen `tilgungNach125`, `tilgung125`, den damaligen Baustein für den Restcent, `stufen124`, `ersteUngedeckte124`, `verteilung126`, `bestimmt126`, `beruecksichtigungNach127`, `beruecksichtigung127`, `--def`, `-j 1`): 69 Mutanten, 55 gültig, 48 getötet, 7 überlebt, 14 ungültig. Danach weitere Fälle in `bestimmt126_beispiele`; ein Lauf über `ersteUngedeckte124` und `bestimmt126`: 32 Mutanten, 28 gültig, 28 getötet, 4 ungültig. Die fünf übrigen Überlebenden in `beruecksichtigung127` sind gleichwertig: Die Rechtsprechungs-Sicht liest weder die Lesart noch die Urkunden (vier Mutanten: andere Lesart oder verneinte Urkunden in ihren beiden Aufrufen); setzt man in der Wortlaut-Sicht beide Lesarten auf ‚Grundbuch‘ (fünfter Mutant), ändert das nur Fälle mit einer Anmeldung nach der Tagsatzung, in denen die Rechtsprechungs-Sicht `ausgeschlossen` gibt und das Ergebnis `offen` bleibt, oder in denen beide Lesarten ohnehin gleich rechnen.
+
+Nachlauf nach dem Review (Restcent nur bis zum Betrag der Forderung, `luft125` statt des früheren Bausteins; Kapitalsabschlagszahlungen mit Sicherstellung; `offen124` mit `none`, `verwalter124` ausdrücklich gedeckt; RS0002643 und RS0002648 nicht mehr als Sicht gerechnet), `--def` für `luft125`, `tilgungNach125`, `tilgung125`, `beruecksichtigungNach127`, `beruecksichtigung127`, `leistung124`, `verwalter124`, `offen124`, `-j 1`: 61 Mutanten, 53 gültig, 48 getötet, 5 überlebt, 8 ungültig (Typfehler im Mutanten). Die fünf Überlebenden sind gleichwertig: zwei vertauschte Argumente von `Wertung.und` in `leistung124` (symmetrisch); in `beruecksichtigung127` zwei Mal die andere Lesart in der Rechtsprechungs-Sicht (sie liest die Lesart nicht) und beide Wortlaut-Lesarten auf ‚Grundbuch‘ (bei einer Anmeldung nach der Tagsatzung gibt die Rechtsprechungs-Sicht `ausgeschlossen`, das Ergebnis bleibt gleich). Handmutanten unter `~/scratch/eo/tmp-Verteilung122/`: der Restcent ohne Grenze an die erste Forderung (der frühere Fehler) bricht `tilgung125_beispiele` und `luft125_summe`; die Rechtsprechungs-Sicht ohne Urkunden wieder `besteht` bricht `beruecksichtigung127_beispiele`: beide getötet.
 
 Für `bekanntmachung123` und `rangstufen126` erzeugt das Werkzeug keinen gültigen Mutanten. Handmutanten (Kopien unter `~/scratch/eo/tmp-Verteilung122/`): `bekanntmachung123` mit ‚nicht geregelt‘ für die Ediktsdatei oder `besteht` für andere Wege bricht `bekanntmachung123_wie_71`; `rangstufen126` mit vertauschten Stufen (Z 1 und Z 2, Z 3 und § 125, § 125 und § 126) bricht `verteilung126_beispiel` (und `einstellung129_aus_verteilung`). Sätze ohne brechenden Mutanten des Werkzeugs sind Hilfssätze (`add_div125`, `summe_anteile125`, `summe_null124`, `summe_null124_stufen`, `zahlungen121_null`) oder lesen nur `bekanntmachung123`.
 
@@ -275,10 +278,10 @@ def bekanntmachung123 (w : Weg71) : Ausgang :=
 
 /-! ## Reihenfolge vor dem betreibenden Gläubiger (§ 124) -/
 
-/-- **§ 124 Z 1:** Der zu berichtigende Betrag des Verwalters in Cent: Entlohnung und Barauslagen, ‚soweit sie nicht schon durch die gewährten Vorschüsse (§ 113) gedeckt sind‘. Die Vorschüsse sind Eingabe (der geltende § 113 nennt keine Vorschüsse, siehe Befunde).
+/-- **§ 124 Z 1:** Der zu berichtigende Betrag des Verwalters in Cent: Entlohnung und Barauslagen, ‚soweit sie nicht schon durch die gewährten Vorschüsse (§ 113) gedeckt sind‘. Die Vorschüsse sind Eingabe (der geltende § 113 nennt keine Vorschüsse, siehe Befunde). Decken die Vorschüsse Entlohnung und Barauslagen ganz oder übersteigen sie sie, ist nach Z 1 nichts zu berichtigen (0, `verwalter124_gedeckt`); was mit dem Überschuss der Vorschüsse geschieht, sagt Z 1 nicht (nicht modelliert).
     * @key p124/z1 -/
 def verwalter124 (entlohnung barauslagen vorschuesse : Nat) : Nat :=
-  entlohnung + barauslagen - vorschuesse
+  if vorschuesse ≤ entlohnung + barauslagen then entlohnung + barauslagen - vorschuesse else 0
 
 /-- **§ 124 Z 2, erster Teil:** Ist die von der Liegenschaft zu entrichtende Vermögensübertragungsgebühr (Fälligkeit als Eingabe) ‚nicht länger als drei Jahre vor Bewilligung der Zwangsverwaltung rückständig‘? Vor der Bewilligung fällig: gezählt mit `Verwalter79.innerhalb80b` (Jahrestag; genau am Jahrestag `offen`; keine Verschiebung an freien Tagen, das ist keine Frist für eine Handlung). Ab der Bewilligung fällig: ob Z 2 sie erfasst, sagt der Text nicht (`offen`).
     * @key p124/z2 -/
@@ -300,11 +303,11 @@ def abgabe124 (ein : Einleitung97) (ende : Option KalenderTag) (p : Posten120) :
     | none => none
     | some _ => some .nein
 
-/-- **§ 124 Z 2 und Z 3:** Der zu berichtigende Betrag einer Auslage in Cent, ‚soweit nicht … schon im Sinne des § 120 unmittelbar aus den Erträgnissen berichtigt‘ (der berichtigte Betrag in Cent, etwa aus `Ertraege113.zahlungen121`).
+/-- **§ 124 Z 2 und Z 3:** Der zu berichtigende Betrag einer Auslage in Cent, ‚soweit nicht … schon im Sinne des § 120 unmittelbar aus den Erträgnissen berichtigt‘ (der berichtigte Betrag in Cent, etwa aus `Ertraege113.zahlungen121`). Mehr berichtigt als der Betrag der Auslage ist eine unmögliche Eingabe: `none` (`offen124_unmoeglich`).
     * @key p124/z2
     * @key p124/z3 -/
-def offen124 (p : Posten120) (berichtigt : Nat) : Nat :=
-  p.betrag - berichtigt
+def offen124 (p : Posten120) (berichtigt : Nat) : Option Nat :=
+  if berichtigt ≤ p.betrag then some (p.betrag - berichtigt) else none
 
 /-- Wann die Sicherstellung nach § 124 Z 3 bestehen muss (OGH RS0113915). -/
 inductive Sicherstellung124 where
@@ -328,14 +331,15 @@ def sichergestelltNach124 (s : Sicht5b) (x : Sicherstellung124) : Wertung :=
   | .nurBeiFaelligkeit, .rechtsprechung => .ja
   | .nurBeiTagsatzung, .rechtsprechung => .nein
 
-/-- **§ 124 Z 3, Leistung:** Ist die Auslage eine der in Z 3 bezeichneten Leistungen? Wiederkehrende Leistungen (`Auslage120.wiederkehrend`; ob die Forderung unangefochten ist, verlangt Z 3 anders als § 120 Abs 2 Z 5 nicht): ‚während der Zwangsverwaltung fällig werdenden oder aus dem letzten Jahre vor Bewilligung der Zwangsverwaltung rückständigen‘ (`Ertraege113.zeitraum120` mit einem Jahr) und sichergestellt (Wertung, etwa aus `sichergestelltNach124`). Kapitalsabschlagszahlungen, wie § 120 Abs 2 Z 5 sie bezeichnet (Vereinbarung vor der Bewilligung, Raten in Abschnitten von höchstens einem Jahr, Tatsachen; Vereinbarung unanfechtbar, Wertung): im Zeitraum nach der Wertung, außerhalb `offen` (ob der Zeitraum sie begrenzt, sagt der Satzbau nicht, wie bei `Ertraege113.unmittelbarNach120`). Andere: `nein`.
+/-- **§ 124 Z 3, Leistung:** Ist die Auslage eine der in Z 3 bezeichneten Leistungen? Wiederkehrende Leistungen (`Auslage120.wiederkehrend`; ob die Forderung unangefochten ist, verlangt Z 3 anders als § 120 Abs 2 Z 5 nicht): ‚während der Zwangsverwaltung fällig werdenden oder aus dem letzten Jahre vor Bewilligung der Zwangsverwaltung rückständigen‘ (`Ertraege113.zeitraum120` mit einem Jahr) und sichergestellt (Wertung, etwa aus `sichergestelltNach124`). Kapitalsabschlagszahlungen, wie § 120 Abs 2 Z 5 sie bezeichnet (Vereinbarung vor der Bewilligung, Raten in Abschnitten von höchstens einem Jahr, Tatsachen; Vereinbarung unanfechtbar, Wertung): ‚einschließlich‘ ordnet sie den Leistungen ‚aus Forderungen und Rechten, die auf der Liegenschaft sichergestellt sind‘, zu, daher verlangt das Modell auch für sie die Sicherstellung (dieselbe Wertung); im Zeitraum nach den Wertungen, außerhalb `offen` (ob der Zeitraum sie begrenzt, sagt der Satzbau nicht, wie bei `Ertraege113.unmittelbarNach120`). Andere: `nein`.
     * @key p124/z3 -/
 def leistung124 (ein : Einleitung97) (ende : Option KalenderTag) (sichergestellt : Wertung) (p : Posten120) : Wertung :=
   match p.auslage with
   | .wiederkehrend _ _ _ _ => Wertung.und (Ertraege113.zeitraum120 ein ende 1 p.faellig) sichergestellt
   | .abschlag vor unanfechtbar raten _ _ =>
     if vor && raten then
-      Wertung.und unanfechtbar (if Ertraege113.zeitraum120 ein ende 1 p.faellig = .ja then .ja else .offen)
+      Wertung.und (Wertung.und unanfechtbar sichergestellt)
+        (if Ertraege113.zeitraum120 ein ende 1 p.faellig = .ja then .ja else .offen)
     else .nein
   | _ => .nein
 
@@ -388,25 +392,25 @@ def vorgehend125 (a b : Glaeubiger125) : Ausgang :=
 inductive Rundung125 where
   /-- Jeder Anteil wird abgerundet; der Rundungsrest bleibt unverteilt. -/
   | abwaerts
-  /-- Jeder Anteil wird abgerundet; der Rundungsrest geht an die erste Forderung der Stufe. -/
+  /-- Jeder Anteil wird abgerundet; der Rundungsrest geht der Reihe nach an die ersten Forderungen der Stufe, je nur bis zu ihrem Betrag. -/
   | restAnErsten
   deriving DecidableEq, Repr
 
-/-- Der Rest an die erste Forderung der Liste (Cent).
+/-- Der Rest (Cent) der Reihe nach an die Forderungen, je bis zu ihrer Luft (Betrag minus abgerundeter Anteil, der Anteil nach der Funktion); was keine Luft findet, bleibt unverteilt.
     * Keine Stelle des Gesetzes; Baustein für `tilgungNach125`. -/
-def kopfPlus125 (n : Nat) : List Nat → List Nat
+def luft125 (n : Nat) (f : Nat → Nat) : List Nat → List Nat
   | [] => []
-  | x :: xs => (x + n) :: xs
+  | b :: bs => (f b + min n (b - f b)) :: luft125 (n - min n (b - f b)) f bs
 
-/-- **§ 125 Abs 2 Satz 1 (je Rundung):** Die Tilgung von Forderungen gleicher Rangordnung (Beträge in Cent) aus der Summe in Cent: reicht sie, jede ganz; sonst ‚nach Verhältnis ihrer Gesamtbeträge‘, auf ganze Cent nach `Rundung125`.
+/-- **§ 125 Abs 2 Satz 1 (je Rundung):** Die Tilgung von Forderungen gleicher Rangordnung (Beträge in Cent) aus der Summe in Cent: reicht sie, jede ganz; sonst ‚nach Verhältnis ihrer Gesamtbeträge‘, auf ganze Cent nach `Rundung125`. Keine Forderung erhält mehr als ihren Betrag (`tilgung125_hoechstens`).
     * @key p125/abs2/satz1 -/
 def tilgungNach125 (r : Rundung125) (summe : Nat) (betraege : List Nat) : List Nat :=
   if betraege.sum ≤ summe then betraege
   else
-    let ab := betraege.map fun b => b * summe / betraege.sum
+    let f := fun b => b * summe / betraege.sum
     match r with
-    | .abwaerts => ab
-    | .restAnErsten => kopfPlus125 (summe - ab.sum) ab
+    | .abwaerts => betraege.map f
+    | .restAnErsten => luft125 (summe - (betraege.map f).sum) f betraege
 
 /-- **§ 125 Abs 2 Satz 1 (beide Rundungen):** je Forderung der Rahmen zwischen der Zuweisung nach `Rundung125.abwaerts` und der nach `Rundung125.restAnErsten` (gleich, wo die Rundung nichts ändert).
     * @key p125/abs2/satz1 -/
@@ -514,7 +518,7 @@ inductive Spaet127 where
   | grundbuch
   deriving DecidableEq, Repr
 
-/-- **§ 127 (je Sicht und Lesart):** Ist der Anspruch bei der Verteilung im angemeldeten Umfang zu berücksichtigen? Forderungen, zu deren Gunsten die Zwangsverwaltung bewilligt wurde: von Amts wegen (`besteht`, Abs 1 Satz 2). Sonst ‚nur nach Anmeldung‘ (Abs 1 Satz 1): ohne Anmeldung `ausgeschlossen`; bis zur Tagsatzung sind auch verspätete Anmeldungen zu berücksichtigen (§ 210 Abs 2 Satz 1 sinngemäß, ‚spätestens aber bei der Tagsatzung‘). Eine Anmeldung erst nach der Tagsatzung (Tag der Anmeldung als Eingabe) regelt weder § 127 noch § 210 Abs 2 ausdrücklich: nach dem **Wortlaut** je Lesart `Spaet127` wie keine (`ausgeschlossen`) oder nach dem Grundbuchstand (Wertung); nach der **Rechtsprechung** zur früheren Fassung ‚bei sonstigem Ausschluß … spätestens bei der Tagsatzung‘ (OGH RS0002634): `ausgeschlossen`. Nach dem **Wortlaut** mit § 210 Abs 1 sinngemäß: Fehlen die Urkunden zum Nachweis und liegen sie nicht schon bei den Akten (Tatsache), wird der Anspruch ‚nur insoweit berücksichtigt …, als [er sich] aus dem Grundbuch als rechtsbeständig und zur Befriedigung geeignet [ergibt]‘ (Wertung: ja `besteht`, nein `ausgeschlossen`). Nach der **Rechtsprechung** zur früheren Fassung fehlt in § 127 Abs 2 ‚das Erfordernis des § 210 EO, daß die angemeldeten Ansprüche … durch Urkunden nachzuweisen sind‘ (OGH RS0002643, RS0002648): ohne Urkunden `besteht`.
+/-- **§ 127 (je Sicht und Lesart):** Ist der Anspruch bei der Verteilung im angemeldeten Umfang zu berücksichtigen? Forderungen, zu deren Gunsten die Zwangsverwaltung bewilligt wurde: von Amts wegen (`besteht`, Abs 1 Satz 2). Sonst ‚nur nach Anmeldung‘ (Abs 1 Satz 1): ohne Anmeldung `ausgeschlossen`; bis zur Tagsatzung sind auch verspätete Anmeldungen zu berücksichtigen (§ 210 Abs 2 Satz 1 sinngemäß, ‚spätestens aber bei der Tagsatzung‘). Eine Anmeldung erst nach der Tagsatzung (Tag der Anmeldung als Eingabe) regelt weder § 127 noch § 210 Abs 2 ausdrücklich: nach dem **Wortlaut** je Lesart `Spaet127` wie keine (`ausgeschlossen`) oder nach dem Grundbuchstand (Wertung); nach der **Rechtsprechung** zur früheren Fassung ‚bei sonstigem Ausschluß … spätestens bei der Tagsatzung‘ (OGH RS0002634): `ausgeschlossen`. Nach dem **Wortlaut** mit § 210 Abs 1 sinngemäß: Fehlen die Urkunden zum Nachweis und liegen sie nicht schon bei den Akten (Tatsache), wird der Anspruch ‚nur insoweit berücksichtigt …, als [er sich] aus dem Grundbuch als rechtsbeständig und zur Befriedigung geeignet [ergibt]‘ (Wertung: ja `besteht`, nein `ausgeschlossen`). Das gilt in beiden Sichten: Die Rechtsprechung, nach der in § 127 Abs 2 das Erfordernis des § 210 fehle, erging zur Fassung vor dem Verweis auf § 210 und ist nicht gerechnet (siehe Spannungen).
     * @key p127/abs1/satz1
     * @key p127/abs1/satz2
     * @key p127/abs2/satz2 -/
@@ -533,9 +537,7 @@ def beruecksichtigungNach127 (s : Sicht5b) (l : Spaet127) (betrieben : Bool) (an
         | .wortlaut, .grundbuch => nachGrundbuch
         | _, _ => .ausgeschlossen
       else if urkunden then .besteht
-      else match s with
-        | .rechtsprechung => .besteht
-        | .wortlaut => nachGrundbuch
+      else nachGrundbuch
 
 /-- **§ 127 (beide Sichten und Lesarten):** gleich, dann dieser Ausgang; sonst `offen`.
     * @key p127/abs1/satz1 -/
@@ -609,6 +611,17 @@ theorem verwalter124_beispiele :
     verwalter124 100000 20000 50000 = 70000 ∧ verwalter124 100000 20000 150000 = 0 ∧
     verwalter124 100000 20000 120000 = 0 ∧ verwalter124 100000 20000 119999 = 1 := by decide
 
+/-- **§ 124 Z 1 (für alle Beträge):** Decken die Vorschüsse Entlohnung und Barauslagen, ist nichts zu berichtigen; sonst ergeben zu berichtigender Betrag und Vorschüsse zusammen genau Entlohnung und Barauslagen. -/
+theorem verwalter124_gedeckt (e b v : Nat) :
+    (e + b ≤ v → verwalter124 e b v = 0) ∧ (v ≤ e + b → verwalter124 e b v + v = e + b) := by
+  constructor
+  · intro h
+    by_cases hv : v ≤ e + b
+    · simp only [verwalter124, hv, ↓reduceIte]; omega
+    · simp only [verwalter124, hv, ↓reduceIte]
+  · intro h
+    simp only [verwalter124, h, ↓reduceIte]; omega
+
 /-- **§ 124 Z 2 (Zeitraum am Feiertag):** Bewilligung am 8. 12. 2026 (Feiertag, `Ertraege113.einleitung113`). Gebühr fällig am 9. 12. 2023: nicht länger als drei Jahre rückständig; am 8. 12. 2023 `offen` (der Jahrestag ist der Feiertag, nichts verschiebt sich); am 7. 12. 2023 länger. Ab der Bewilligung fällig: `offen`. Grundsteuer zwei Jahre rückständig: Abgabe der Z 2; fällig am Jahrestag 8. 12. 2023: `offen`; Lohn: keine. -/
 theorem gebuehr124_feiertag :
     gebuehr124 Ertraege113.einleitung113 (kt 2023 12 9) = .ja ∧
@@ -628,9 +641,20 @@ theorem gebuehr124_feiertag :
 
 /-- **§ 124 Z 2 und Z 3 (Beispiele):** Grundsteuer von 500 Euro, davon 200 Euro schon nach § 120 unmittelbar berichtigt: in Z 2 noch 300 Euro. Ganz berichtigt: nichts mehr. Nichts berichtigt: 500 Euro. -/
 theorem offen124_beispiele :
-    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 20000 = 30000 ∧
-    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 50000 = 0 ∧
-    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 0 = 50000 := by decide
+    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 20000 = some 30000 ∧
+    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 50000 = some 0 ∧
+    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 0 = some 50000 ∧
+    offen124 (Ertraege113.posten113 (.abgabe .steuerLiegenschaft) (kt 2026 1 15) 50000) 50001 = none := by decide
+
+/-- **§ 124 Z 2 und Z 3 (für alle Auslagen und Beträge):** Mehr berichtigt als der Betrag ist eine unmögliche Eingabe (`none`); sonst ergeben der offene und der berichtigte Betrag zusammen genau den Betrag der Auslage. -/
+theorem offen124_unmoeglich (p : Posten120) (x : Nat) :
+    (p.betrag < x → offen124 p x = none) ∧ (x ≤ p.betrag → (offen124 p x).map (· + x) = some p.betrag) := by
+  constructor
+  · intro h
+    have : ¬ x ≤ p.betrag := by omega
+    simp only [offen124, this, ↓reduceIte]
+  · intro h
+    simp only [offen124, h, ↓reduceIte, Option.map_some, Option.some.injEq]; omega
 
 /-- **Spannung (OGH RS0113915):** Das Pfandrecht ist bei der Tagsatzung schon gelöscht, bestand aber bei Fälligkeit: nach dem Wortlaut `offen`, nach der Rechtsprechung sichergestellt. Bestand es zu beiden Zeiten, nach beiden. -/
 theorem sichergestellt124_wortlaut_und_rechtsprechung :
@@ -645,7 +669,7 @@ theorem sichergestellt124_wortlaut_und_rechtsprechung :
 def zinsen124 (rang : Nat) (faellig : KalenderTag) : Posten120 :=
   Ertraege113.posten113 (.wiederkehrend .ja .ja .ja rang) faellig 50000
 
-/-- **§ 124 Z 3 und § 126 Satz 1 (Beispiele, Bewilligung am 8. 12. 2026):** Zinsen mit Rang 3, fällig am 1. 6. 2026: Der betreibende Gläubiger hat Rang 5: Z 3; Rang 2: § 126; Rang 3 (gleicher Rang): `offen`. Fällig am 1. 6. 2025 (außerhalb des letzten Jahres): weder Z 3 noch § 126. Eine Abschlagszahlung nach einer Vereinbarung erst nach der Bewilligung oder nach einer anfechtbaren: nicht erfasst; nach einer unanfechtbaren aus der Zeit vor der Bewilligung, fällig im letzten Jahr: Z 3, fällig am 1. 6. 2025: `offen`. Lohn: keine Leistung der Z 5 (`none`). -/
+/-- **§ 124 Z 3 und § 126 Satz 1 (Beispiele, Bewilligung am 8. 12. 2026):** Zinsen mit Rang 3, fällig am 1. 6. 2026: Der betreibende Gläubiger hat Rang 5: Z 3; Rang 2: § 126; Rang 3 (gleicher Rang): `offen`. Fällig am 1. 6. 2025 (außerhalb des letzten Jahres): weder Z 3 noch § 126. Eine Abschlagszahlung nach einer Vereinbarung erst nach der Bewilligung oder nach einer anfechtbaren: nicht erfasst; nach einer unanfechtbaren aus der Zeit vor der Bewilligung, fällig im letzten Jahr: Z 3, fällig am 1. 6. 2025: `offen`; nicht sichergestellt: nicht erfasst, Sicherstellung offen: `offen`. Lohn: keine Leistung der Z 5 (`none`). -/
 theorem stelle124_beispiele :
     stelle124 Ertraege113.einleitung113 none .ja (zinsen124 3 (kt 2026 6 1)) 5 true = some .ja ∧
     stelle124 Ertraege113.einleitung113 none .ja (zinsen124 3 (kt 2026 6 1)) 5 false = some .nein ∧
@@ -663,6 +687,10 @@ theorem stelle124_beispiele :
       (Ertraege113.posten113 (.abschlag true .nein true .ja 3) (kt 2026 6 1) 1000) 5 true = some .nein ∧
     stelle124 Ertraege113.einleitung113 none .ja
       (Ertraege113.posten113 (.abschlag true .ja true .ja 3) (kt 2025 6 1) 1000) 5 true = some .offen ∧
+    stelle124 Ertraege113.einleitung113 none .nein
+      (Ertraege113.posten113 (.abschlag true .ja true .ja 3) (kt 2026 6 1) 1000) 5 true = some .nein ∧
+    stelle124 Ertraege113.einleitung113 none .offen
+      (Ertraege113.posten113 (.abschlag true .ja true .ja 3) (kt 2026 6 1) 1000) 5 true = some .offen ∧
     leistung124 Ertraege113.einleitung113 none .ja (Ertraege113.posten113 (.lohn .anderes) (kt 2026 6 1) 1000) = .nein ∧
     stelle124 Ertraege113.einleitung113 none .ja (Ertraege113.posten113 (.lohn .anderes) (kt 2026 6 1) 1000) 5 true
       = none := by decide
@@ -695,7 +723,7 @@ theorem vorgehend125_beispiele :
     vorgehend125 ⟨10, none, 100⟩ ⟨10, none, 300⟩ = .nichtGeregelt ∧
     vorgehend125 ⟨10, none, 100⟩ ⟨20, some 30, 100⟩ = .besteht := by decide
 
-/-- **§ 125 Abs 2 Satz 1 (Beispiele):** 1 000 Euro für Forderungen von 3 000 und 1 000 Euro gleichen Rangs: 750 und 250 Euro nach beiden Rundungen. Reicht die Summe, jede ganz. 100 Euro für drei Forderungen zu je 100 Euro: abwärts je 33,33 Euro und ein Cent unverteilt, sonst erhält die erste 33,34 Euro. Drei Forderungen zu je einem Cent und zwei Cent: abwärts je null, sonst zwei Cent an die erste; der Rahmen je Forderung reicht von null bis zwei Cent. -/
+/-- **§ 125 Abs 2 Satz 1 (Beispiele):** 1 000 Euro für Forderungen von 3 000 und 1 000 Euro gleichen Rangs: 750 und 250 Euro nach beiden Rundungen. Reicht die Summe, jede ganz. 100 Euro für drei Forderungen zu je 100 Euro: abwärts je 33,33 Euro und ein Cent unverteilt, sonst erhält die erste 33,34 Euro. Zwei Cent für drei Forderungen zu je einem Cent: abwärts je null, sonst je ein Cent an die ersten beiden (keine mehr als ihren Betrag); der Rahmen je Forderung reicht von null bis einen Cent. Ein Cent für Forderungen von null, einem und einem Cent: die erste hat keine Luft, der Cent geht an die zweite. -/
 theorem tilgung125_beispiele :
     tilgungNach125 .abwaerts 100000 [300000, 100000] = [75000, 25000] ∧
     tilgungNach125 .restAnErsten 100000 [300000, 100000] = [75000, 25000] ∧
@@ -703,8 +731,9 @@ theorem tilgung125_beispiele :
     tilgungNach125 .abwaerts 10000 [10000, 10000, 10000] = [3333, 3333, 3333] ∧
     tilgungNach125 .restAnErsten 10000 [10000, 10000, 10000] = [3334, 3333, 3333] ∧
     tilgungNach125 .abwaerts 2 [1, 1, 1] = [0, 0, 0] ∧
-    tilgungNach125 .restAnErsten 2 [1, 1, 1] = [2, 0, 0] ∧
-    tilgung125 2 [1, 1, 1] = [(0, 2), (0, 0), (0, 0)] ∧
+    tilgungNach125 .restAnErsten 2 [1, 1, 1] = [1, 1, 0] ∧
+    tilgungNach125 .restAnErsten 1 [0, 1, 1] = [0, 1, 0] ∧
+    tilgung125 2 [1, 1, 1] = [(0, 1), (0, 1), (0, 0)] ∧
     tilgung125 100000 [300000, 100000] = [(75000, 75000), (25000, 25000)] := by decide
 
 /-- Hilfssatz: Die Summe zweier abgerundeter Anteile ist höchstens der abgerundete Anteil der Summe.
@@ -740,36 +769,96 @@ theorem summe_null124_stufen : ∀ ls : List (List Nat), ((ls.map fun m => m.map
   | [] => rfl
   | m :: ls => by simp only [List.map_cons, List.sum_cons, summe_null124 m, summe_null124_stufen ls]
 
-/-- Hilfssatz: Summe und Länge nach `kopfPlus125`.
+/-- Hilfssatz: In einer Liste, die mit sich selbst gepaart ist, ist jedes erste Glied höchstens das zweite.
     * Keine Stelle des Gesetzes; Baustein für `tilgung125_hoechstens`. -/
-theorem kopfPlus125_summe (n : Nat) : ∀ l : List Nat,
-    (kopfPlus125 n l).sum = l.sum + (if l = [] then 0 else n) ∧ (kopfPlus125 n l).length = l.length
-  | [] => by simp [kopfPlus125]
-  | x :: xs => by simp [kopfPlus125]; omega
+theorem zip_selbst125 : ∀ l : List Nat, ∀ p ∈ l.zip l, p.1 ≤ p.2
+  | [] => by simp
+  | b :: l => by
+    intro p hp
+    simp only [List.zip_cons_cons, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · exact Nat.le_refl _
+    · exact zip_selbst125 l p hp
 
-/-- **§ 125 Abs 2 Satz 1 (für alle Rundungen, Summen und Beträge):** Die Tilgung nach dem Verhältnis verteilt nie mehr als die Summe und gibt jeder Forderung einen Betrag. -/
+/-- Hilfssatz: Ist jeder Anteil höchstens der Betrag, so auch in der gepaarten Liste.
+    * Keine Stelle des Gesetzes; Baustein für `tilgung125_hoechstens`. -/
+theorem zip_map125 (f : Nat → Nat) (hf : ∀ b, f b ≤ b) : ∀ l : List Nat, ∀ p ∈ (l.map f).zip l, p.1 ≤ p.2
+  | [] => by simp
+  | b :: l => by
+    intro p hp
+    simp only [List.map_cons, List.zip_cons_cons, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · exact hf b
+    · exact zip_map125 f hf l p hp
+
+/-- Hilfssatz: Länge und Summe nach `luft125`: so lang wie die Beträge, mindestens die Summe der Anteile, höchstens sie plus der Rest.
+    * Keine Stelle des Gesetzes; Baustein für `tilgung125_hoechstens` und `rundung125_grenze`. -/
+theorem luft125_summe (f : Nat → Nat) : ∀ (n : Nat) (l : List Nat),
+    (luft125 n f l).length = l.length ∧ (l.map f).sum ≤ (luft125 n f l).sum ∧ (luft125 n f l).sum ≤ (l.map f).sum + n
+  | _, [] => by simp [luft125]
+  | n, b :: l => by
+    have ih := luft125_summe f (n - min n (b - f b)) l
+    simp only [luft125, List.length_cons, List.map_cons, List.sum_cons]
+    have hm : min n (b - f b) ≤ n := Nat.min_le_left _ _
+    generalize min n (b - f b) = m at *
+    omega
+
+/-- Hilfssatz: Ist jeder Anteil höchstens der Betrag, erhält nach `luft125` keine Forderung mehr als ihren Betrag.
+    * Keine Stelle des Gesetzes; Baustein für `tilgung125_hoechstens`. -/
+theorem luft125_je (f : Nat → Nat) (hf : ∀ b, f b ≤ b) : ∀ (n : Nat) (l : List Nat), ∀ p ∈ (luft125 n f l).zip l, p.1 ≤ p.2
+  | _, [] => by simp [luft125]
+  | n, b :: l => by
+    intro p hp
+    simp only [luft125, List.zip_cons_cons, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · have := hf b
+      have : min n (b - f b) ≤ b - f b := Nat.min_le_right _ _
+      show f b + min n (b - f b) ≤ b
+      omega
+    · exact luft125_je f hf _ l p hp
+
+/-- Hilfssatz: Nach `luft125` erhält jede Forderung mindestens ihren abgerundeten Anteil.
+    * Keine Stelle des Gesetzes; Baustein für `rundung125_grenze`. -/
+theorem luft125_ueber (f : Nat → Nat) : ∀ (n : Nat) (l : List Nat), ∀ p ∈ (l.map f).zip (luft125 n f l), p.1 ≤ p.2
+  | _, [] => by simp [luft125]
+  | n, b :: l => by
+    intro p hp
+    simp only [luft125, List.map_cons, List.zip_cons_cons, List.mem_cons] at hp
+    rcases hp with rfl | hp
+    · exact Nat.le_add_right _ _
+    · exact luft125_ueber f _ l p hp
+
+/-- Hilfssatz: Ist die Summe kleiner als der Nenner, ist jeder abgerundete Anteil höchstens der Betrag.
+    * Keine Stelle des Gesetzes; Baustein für `tilgung125_hoechstens`. -/
+theorem anteil125 (s t : Nat) (h : s ≤ t) (b : Nat) : b * s / t ≤ b := by
+  apply Nat.div_le_of_le_mul
+  rw [Nat.mul_comm t b]
+  exact Nat.mul_le_mul_left b h
+
+/-- **§ 125 Abs 2 Satz 1 (für alle Rundungen, Summen und Beträge):** Die Tilgung nach dem Verhältnis verteilt nie mehr als die Summe, gibt jeder Forderung einen Betrag und keiner Forderung mehr als ihren Betrag. -/
 theorem tilgung125_hoechstens (r : Rundung125) (s : Nat) (l : List Nat) :
-    (tilgungNach125 r s l).sum ≤ s ∧ (tilgungNach125 r s l).length = l.length := by
+    (tilgungNach125 r s l).sum ≤ s ∧ (tilgungNach125 r s l).length = l.length ∧
+    ∀ p ∈ (tilgungNach125 r s l).zip l, p.1 ≤ p.2 := by
   by_cases h : l.sum ≤ s
   · have e : tilgungNach125 r s l = l := by simp [tilgungNach125, h]
-    rw [e]; exact ⟨h, rfl⟩
+    rw [e]; exact ⟨h, rfl, zip_selbst125 l⟩
   · have h1 := summe_anteile125 s l.sum l
     have h2 : l.sum * s / l.sum ≤ s := by
       rcases Nat.eq_zero_or_pos l.sum with h0 | h0
       · omega
       · rw [Nat.mul_comm]; exact Nat.le_of_eq (Nat.mul_div_cancel s h0)
+    have hf : ∀ b, b * s / l.sum ≤ b := anteil125 s l.sum (by omega)
     cases r with
     | abwaerts =>
       have e : tilgungNach125 .abwaerts s l = l.map fun b => b * s / l.sum := by simp [tilgungNach125, h]
-      rw [e]; exact ⟨by omega, by simp⟩
+      rw [e]; exact ⟨by omega, by simp, zip_map125 _ hf l⟩
     | restAnErsten =>
       have e : tilgungNach125 .restAnErsten s l
-          = kopfPlus125 (s - (l.map fun b => b * s / l.sum).sum) (l.map fun b => b * s / l.sum) := by
+          = luft125 (s - (l.map fun b => b * s / l.sum).sum) (fun b => b * s / l.sum) l := by
         simp [tilgungNach125, h]
       rw [e]
-      have k := kopfPlus125_summe (s - (l.map fun b => b * s / l.sum).sum) (l.map fun b => b * s / l.sum)
-      refine ⟨?_, by rw [k.2]; simp⟩
-      rw [k.1]; split <;> omega
+      have k := luft125_summe (fun b => b * s / l.sum) (s - (l.map fun b => b * s / l.sum).sum) l
+      exact ⟨by omega, k.1, luft125_je _ hf _ l⟩
 
 /-- Hilfssatz: Jeder abgerundete Anteil verliert weniger als einen Cent: Summe mal Anteil plus Zahl der Forderungen ist höchstens der Nenner mal (Summe der Anteile plus Zahl).
     * Keine Stelle des Gesetzes; Baustein für `rundung125_grenze`. -/
@@ -786,27 +875,22 @@ theorem rest_anteile125 (s t : Nat) (ht : 0 < t) : ∀ l : List Nat,
     generalize t * q = tq at *
     omega
 
-/-- **§ 125 Abs 2 Satz 1, Rundung (für alle Summen und Beträge):** Nach beiden Rundungen ist die Summe der Zuweisungen höchstens die Summe (`tilgung125_hoechstens`); die Lesarten weichen in der Summe um weniger Cent ab, als die Stufe Forderungen hat, und nur bei der ersten Forderung. -/
+/-- **§ 125 Abs 2 Satz 1, Rundung (für alle Summen und Beträge):** Nach beiden Rundungen ist die Summe der Zuweisungen höchstens die Summe und keine Zuweisung höher als die Forderung (`tilgung125_hoechstens`); die Lesarten weichen in der Summe um weniger Cent ab, als die Stufe Forderungen hat, und nach der zweiten erhält jede Forderung mindestens so viel wie nach der ersten. -/
 theorem rundung125_grenze (s : Nat) (l : List Nat) (hl : l ≠ []) :
     (tilgungNach125 .abwaerts s l).sum ≤ (tilgungNach125 .restAnErsten s l).sum ∧
     (tilgungNach125 .restAnErsten s l).sum < (tilgungNach125 .abwaerts s l).sum + l.length ∧
-    (tilgungNach125 .restAnErsten s l).tail = (tilgungNach125 .abwaerts s l).tail := by
+    ∀ p ∈ (tilgungNach125 .abwaerts s l).zip (tilgungNach125 .restAnErsten s l), p.1 ≤ p.2 := by
   have hlen : 0 < l.length := List.length_pos_iff.mpr hl
   by_cases h : l.sum ≤ s
-  · simp only [tilgungNach125, h, ↓reduceIte]; exact ⟨Nat.le_refl _, by omega, trivial⟩
+  · simp only [tilgungNach125, h, ↓reduceIte]; exact ⟨Nat.le_refl _, by omega, zip_selbst125 l⟩
   · have ht : 0 < l.sum := by omega
-    have hs := (tilgung125_hoechstens .abwaerts s l).1
+    have hs := (tilgung125_hoechstens .restAnErsten s l).1
     simp only [tilgungNach125, h, ↓reduceIte] at hs ⊢
-    have k := kopfPlus125_summe (s - (l.map fun b => b * s / l.sum).sum) (l.map fun b => b * s / l.sum)
-    have hne : (l.map fun b => b * s / l.sum) ≠ [] := by simpa using hl
-    rw [k.1]; simp only [hne, ↓reduceIte]
+    have k := luft125_summe (fun b => b * s / l.sum) (s - (l.map fun b => b * s / l.sum).sum) l
     have hr := rest_anteile125 s l.sum ht l
     have hlt : l.sum * s < l.sum * ((l.map fun b => b * s / l.sum).sum + l.length) := by omega
     have := Nat.lt_of_mul_lt_mul_left hlt
-    refine ⟨by omega, by omega, ?_⟩
-    cases hm : (l.map fun b => b * s / l.sum) with
-    | nil => exact absurd hm hne
-    | cons x xs => rfl
+    exact ⟨k.2.1, by omega, luft125_ueber _ _ l⟩
 
 /-- Hilfssatz: `zahlungen121` ohne Erträgnisse zahlt nichts.
     * Keine Stelle des Gesetzes; Baustein für `stufen124_wie_121`. -/
@@ -825,7 +909,7 @@ theorem stufen124_wie_121 (r : Rundung125) : ∀ (u : Nat) (l : List Nat),
     · simp only [hs, h, ↓reduceIte, Nat.min_eq_right h, stufen124_wie_121 r (u - b) l]
     · have h0 : 0 < b := by omega
       have e : tilgungNach125 r u [b] = [u] := by
-        cases r <;> simp [tilgungNach125, h, Nat.mul_div_cancel_left u h0, kopfPlus125]
+        cases r <;> simp [tilgungNach125, h, Nat.mul_div_cancel_left u h0, luft125]
       simp only [hs, h, ↓reduceIte, e, Nat.min_eq_left (Nat.le_of_lt (Nat.lt_of_not_le h)), Nat.sub_self,
         zahlungen121_null, List.map_map]
       rfl
@@ -894,7 +978,7 @@ theorem kosten127_feiertag :
     kosten127 (argKalender .offen) (kt 2026 12 9) (kt 2026 12 22) false = .nichtGeregelt ∧
     kosten127 (argKalender .offen) (kt 2026 12 23) (kt 2026 12 22) true = .nichtGeregelt := by decide +kernel
 
-/-- **§ 127 (Beispiele):** Tagsatzung am 22. 12. 2026. Die betriebene Forderung: stets. Ohne Anmeldung: ausgeschlossen. Anmeldung am 23. 12.: nach der Rechtsprechung zur früheren Fassung und nach der Lesart ‚wie keine‘ ausgeschlossen, nach der Lesart ‚Grundbuch‘ soweit der Anspruch aus dem Grundbuch hervorgeht (zusammen `offen`, nicht ersichtlich: ausgeschlossen). Anmeldung am 22. 12. mit Urkunden: zu berücksichtigen. Ohne Urkunden, nicht aus dem Grundbuch ersichtlich: nach dem Wortlaut (§ 210 Abs 1 sinngemäß) ausgeschlossen, nach der Rechtsprechung zur früheren Fassung zu berücksichtigen (`offen`); aus dem Grundbuch ersichtlich: nach beiden. Das ist die Spannung zu OGH RS0002643. -/
+/-- **§ 127 (Beispiele):** Tagsatzung am 22. 12. 2026. Die betriebene Forderung: stets. Ohne Anmeldung: ausgeschlossen. Anmeldung am 23. 12.: nach der Rechtsprechung zur früheren Fassung und nach der Lesart ‚wie keine‘ ausgeschlossen, nach der Lesart ‚Grundbuch‘ soweit der Anspruch aus dem Grundbuch hervorgeht (zusammen `offen`, nicht ersichtlich: ausgeschlossen). Anmeldung am 22. 12. mit Urkunden: zu berücksichtigen. Ohne Urkunden, nicht aus dem Grundbuch ersichtlich: nach § 210 Abs 1 sinngemäß in beiden Sichten ausgeschlossen (die überholte Rechtsprechung zur früheren Fassung ist nicht gerechnet, Spannung zu OGH RS0002643); aus dem Grundbuch ersichtlich: zu berücksichtigen; offen: `offen`. -/
 theorem beruecksichtigung127_beispiele :
     beruecksichtigung127 true none (kt 2026 12 22) false .nein = .besteht ∧
     beruecksichtigung127 false none (kt 2026 12 22) true .ja = .ausgeschlossen ∧
@@ -907,8 +991,8 @@ theorem beruecksichtigung127_beispiele :
     beruecksichtigung127 false (some (kt 2026 12 23)) (kt 2026 12 22) true .offen = .offen ∧
     beruecksichtigung127 false (some (kt 2026 12 22)) (kt 2026 12 22) true .nein = .besteht ∧
     beruecksichtigungNach127 .wortlaut .wieKeine false (some (kt 2026 12 1)) (kt 2026 12 22) false .nein = .ausgeschlossen ∧
-    beruecksichtigungNach127 .rechtsprechung .wieKeine false (some (kt 2026 12 1)) (kt 2026 12 22) false .nein = .besteht ∧
-    beruecksichtigung127 false (some (kt 2026 12 1)) (kt 2026 12 22) false .nein = .offen ∧
+    beruecksichtigungNach127 .rechtsprechung .wieKeine false (some (kt 2026 12 1)) (kt 2026 12 22) false .nein = .ausgeschlossen ∧
+    beruecksichtigung127 false (some (kt 2026 12 1)) (kt 2026 12 22) false .nein = .ausgeschlossen ∧
     beruecksichtigung127 false (some (kt 2026 12 1)) (kt 2026 12 22) false .ja = .besteht ∧
     beruecksichtigung127 false (some (kt 2026 12 1)) (kt 2026 12 22) false .offen = .offen := by decide
 

@@ -127,9 +127,9 @@ Das Modul `Einstellung128` bildet §§ 128 bis 132 EO in Definitionen und Sätze
 * **§ 129 Abs 2 und § 97 Abs 4 (`einstellung129_und_97`, `einstellung129_und_97_beispiel`):** Nach einer Einstellung im zweiten Fall (keine Erträgnisse) verlangt eine neue Bewilligung innerhalb eines Jahres die Bescheinigung (Beispiel); nach dem dritten Fall (unter 25 % der Zinsen) ist für alle Tage und Wertungen nichts zu bescheinigen, obwohl auch dann kaum Erträgnisse zu erwarten sind.
 * **§ 129 Abs 2 und § 39 Abs 1 Z 8 (`einstellung129_und_39`, `einstellung129_und_39_abweichung`):** Ohne zu erwartende Erträgnisse führen für alle Eingaben beide Bestimmungen zur Einstellung; § 129 Abs 2 reicht weiter: 200 Euro Erträgnisse bei 100 Euro Kosten und 1 000 Euro Zinsen sind kein Fall der Z 8, aber einer des § 129 Abs 2.
 * **Mehrere Gläubiger (`antrag129_einer`, `antrag129_beispiele`):** Beantragt von mehreren genau einer die Einstellung, ist die Einstellung der ganzen Zwangsverwaltung für alle Zahlen und Lesarten ausgeschlossen; er verliert seine Stellung als betreibender Gläubiger.
-* **§ 130 und `Bestellung99.folge130` (`folge130_wie_99`, `folge130_und_99c`, `folge130_abweichungen`):** Bei einem Objekt im öffentlichen Buch, einem Restbetrag und einer Aufforderung nach § 110 rechnet das Original für alle Eingaben wie die sinngemäße Fassung in `Bestellung99` (deren ‚anderer Antrag‘ ist der Antrag des Gläubigers mit Zustimmung des Verpflichteten), und § 99c rechnet jede Folge außer der Löschung wie das Original. Abweichungen: Beim Superädifikat, ohne Restbetrag und ohne nach § 110 Aufgeforderte gibt `Bestellung99.folge130` `besteht`, das Original ‚nicht geregelt‘.
+* **§ 130 und `Bestellung99.folge130` (`folge130_wie_99`, `folge130_und_99c`):** Für alle Eingaben rechnet das Original wie die sinngemäße Fassung in `Bestellung99` (deren ‚anderer Antrag‘ ist der Antrag des Gläubigers mit Zustimmung des Verpflichteten), auch beim Superädifikat, ohne nach § 110 Aufgeforderte und ohne Restbetrag; § 99c rechnet jede Folge außer der Löschung wie das Original. Die früheren Abweichungen (dort `besteht`, hier ‚nicht geregelt‘) sind in `Bestellung99` nachgezogen.
 * **Rechtskraft (`rechtskraft130_feiertag`, `folgeAm130_satz2_und_3`):** Zustellung am 24. 11. 2026, Rekursfrist bis 9. 12. (8. 12. Feiertag): Den Verwalter zu verständigen ist am 10. 12. Pflicht, am 9. 12. noch nicht. Die Herausgabe des Restbetrags und die Anweisung zur Verständigung der nach § 110 Aufgeforderten hängen für alle Tage nicht von der Rechtskraft ab.
-* **§ 131 neben § 96 (`verweis131_wie_96`, `wirkung98_wie_131`, `verweis131_wirkung98`, `folge130_wie_131`):** Für alle Eingaben rechnet § 131 bei Anteil und Baurecht wie § 96 und erfasst zusätzlich das Superädifikat. `Zwangsverwaltung97.wirkung98` rechnet für alle Einleitungen und Ränge so, als wäre offen, ob das Gesetz anderes bestimmt; nach § 131 ohne andere Bestimmung wirkt die Anmerkung am Baurecht gegen den späteren Erwerber wie bei der Liegenschaft. Der Kopf von `Zwangsverwaltung97` und `Weiterer94.wirkung96_beispiel` sagen, für die Zwangsverwaltung fehle eine Regel wie § 96: § 131 ist diese Regel.
+* **§ 131 neben § 96 (`verweis131_wie_96`, `wirkung98_wie_131`, `verweis131_wirkung98`, `folge130_wie_131`):** Für alle Eingaben rechnet § 131 bei Anteil und Baurecht wie § 96 und erfasst zusätzlich das Superädifikat. `Zwangsverwaltung97.wirkung98` rechnet für alle Einleitungen und Ränge so, als wäre offen, ob das Gesetz anderes bestimmt; nach § 131 ohne andere Bestimmung wirkt die Anmerkung am Baurecht gegen den späteren Erwerber wie bei der Liegenschaft. Der Kopf von `Zwangsverwaltung97` nennt § 131 als diese Regel; offen ist dort nur, ob § 98 Abs 2 anderes bestimmt.
 * **Rekurs (`rekurs132_mit_65`, `rekurs132_wie_79`):** Gegen die in § 132 genannten Beschlüsse ist der Rekurs für alle Sichten und Wertungen ausgeschlossen; gegen die Bestellung des Zwangsverwalters rechnen § 132 und § 79 Abs 3 gleich.
 
 **Annahmen:**
@@ -151,6 +151,8 @@ Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 147 Mutanten, 121 gültig, 
 
 Für `grund97` und `einvernehmungNach129` erzeugt das Werkzeug keinen gültigen Mutanten. Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung128/`): `grund97` mit vertauschten Fällen (zwei Mutanten) bricht `einstellung129_und_97` oder `einstellung129_und_97_beispiel`; `einvernehmungNach129` mit `besteht` statt ‚nicht geregelt‘ oder mit der anderen Lesart bricht `einvernehmung129_beispiele`. Sätze ohne brechenden Mutanten des Werkzeugs (`einstellung129_und_97`, `einstellung129_und_97_beispiel`, `verweis131_wirkung98`, `folge130_wie_131`, `rekurs132_wie_79`) gleichen mit Definitionen anderer Module ab oder lesen nur `grund97`.
 
+Nachlauf nach dem Review (`Bestellung99.folge130` nachgezogen, `Anweisung130` nach `Bestellung99` verlegt, `folge130_wie_99` für alle Eingaben, `folge130_abweichungen` entfallen), `--def` für `Einstellungsfolge130.nach99c` und `einstellungsfolge130`, `-j 1`: 15 Mutanten, 13 gültig, 13 getötet, 0 überlebt, 2 ungültig (Typfehler im Mutanten).
+
 ## Nicht modelliert
 
 Alle Stellen der §§ 128 bis 132 sind mit `@key` abgebildet, außer:
@@ -162,7 +164,7 @@ Von den Verweiszielen des § 128 Abs 4 Satz 1 ist nur die Rechtsfolge der versä
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 128, 129, 130, 131, 132 EO, OGH RS0002650, RS0002678, RS0002559, RS0124638 | `widerspruch128_wie_verhandlung`, `ausfuehrung128_feiertag`, `einstellung129abs2_jeder_fall`, `einstellung129_und_97`, `antrag129_einer`, `folge130_wie_99`, `folge130_abweichungen`, `wirkung98_wie_131`, `rekurs132_mit_65`
+-- Modultabelle: §§ 128, 129, 130, 131, 132 EO, OGH RS0002650, RS0002678, RS0002559, RS0124638 | `widerspruch128_wie_verhandlung`, `ausfuehrung128_feiertag`, `einstellung129abs2_jeder_fall`, `einstellung129_und_97`, `antrag129_einer`, `folge130_wie_99`, `folge130_und_99c`, `wirkung98_wie_131`, `rekurs132_mit_65`
 
 namespace AustrianLawLean.EO.Einstellung128
 
@@ -176,7 +178,7 @@ open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Rekursverfahren521 (Beschlussart521)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Zwangsverwaltung97 (Gegenstand97 Einleitung97 buecherlich97)
-open AustrianLawLean.EO.Bestellung99 (Empfaenger99 Folge99c)
+open AustrianLawLean.EO.Bestellung99 (Empfaenger99 Folge99c Anweisung130)
 
 /-! ## Verteilungstagsatzung (§ 128) -/
 
@@ -401,16 +403,6 @@ def antrag129 (glaeubiger antragsteller : Nat) (f : Folge129) : Option Ausgang :
 
 /-! ## Verständigung und Folgen der Einstellung (§ 130) -/
 
-/-- Wozu das Exekutionsgericht den Verwalter anzuweisen hat (§ 130 Abs 2 Satz 2). -/
-inductive Anweisung130 where
-  /-- Zur Übergabe der Liegenschaft an den Verpflichteten. -/
-  | uebergabe
-  /-- Zur Verständigung der nach § 110 zur Zahlung an den Verwalter aufgeforderten Personen. -/
-  | verstaendigungAufgeforderter
-  /-- Zur Erstattung der Schlussrechnung. -/
-  | schlussrechnung
-  deriving DecidableEq, Repr
-
 /-- Eine Folge der Einstellung der Zwangsverwaltung (§ 130). -/
 inductive Einstellungsfolge130 where
   /-- Verständigung des Empfängers von der Einstellung (Abs 1); die Empfänger wie in § 99 Abs 2 (`Bestellung99.Empfaenger99`). -/
@@ -419,19 +411,19 @@ inductive Einstellungsfolge130 where
   | befugnisDesVerpflichteten
   /-- Bücherliche Löschung der Anmerkung der Zwangsverwaltung (Abs 2 Satz 2). -/
   | loeschungDerAnmerkung
-  /-- Anweisung des Verwalters (Abs 2 Satz 2). -/
+  /-- Anweisung des Verwalters (Abs 2 Satz 2; `Bestellung99.Anweisung130`). -/
   | anweisung (a : Anweisung130)
   /-- Herausgabe des Restbetrags aus der Schlussrechnung an den Verpflichteten (Abs 2 Satz 3). -/
   | herausgabeDesRestbetrags
   deriving DecidableEq, Repr
 
-/-- Die Folge in der Gliederung des § 99c (`Bestellung99.Folge99c`), der § 130 sinngemäß anwendet: die drei Anweisungen fallen dort zusammen.
+/-- Die Folge in der Gliederung des § 99c (`Bestellung99.Folge99c`), der § 130 sinngemäß anwendet.
     * Keine Stelle des Gesetzes; Baustein für den Abgleich mit `Bestellung99.folge130`. -/
 def Einstellungsfolge130.nach99c : Einstellungsfolge130 → Folge99c
   | .verstaendigung e => .verstaendigung e
   | .befugnisDesVerpflichteten => .befugnisDesVerpflichteten
   | .loeschungDerAnmerkung => .loeschungDerAnmerkung
-  | .anweisung _ => .anweisungDesVerwalters
+  | .anweisung a => .anweisungDesVerwalters a
   | .herausgabeDesRestbetrags => .herausgabeDesRestbetrags
 
 /-- Worauf sich die wiedererlangte Befugnis des Verpflichteten bezieht (§ 130 Abs 2 Satz 1, OGH RS0002678). -/
@@ -734,35 +726,23 @@ theorem antrag129_einer (l : LesartAntrag129) (n : Nat) (h : 2 ≤ n) :
 
 /-! ## Sätze zu § 130 -/
 
-/-- **Abgleich mit `Bestellung99.folge130` (§ 130 sinngemäß über § 99c, für alle gemeinsamen Eingaben):** Bei einem Objekt im öffentlichen Buch, einem Restbetrag über null und einer Aufforderung nach § 110 rechnet `einstellungsfolge130` jede Folge wie `Bestellung99.folge130`, wenn dessen anderer Antrag der Antrag des Gläubigers mit Zustimmung des Verpflichteten ist. -/
-theorem folge130_wie_99 (r : Bool) (g : Gegenstand97) (hg : buecherlich97 g = true) (a z : Bool) (rest : Nat) (hr : 0 < rest)
-    (f : Einstellungsfolge130) :
-    einstellungsfolge130 r g a z true rest f = Bestellung99.folge130 r g (a && z) f.nach99c := by
-  have hr' : rest ≠ 0 := by omega
-  have hl : Zwangsverwaltung97.anmerkung98 g = .besteht := by simp [Zwangsverwaltung97.anmerkung98, hg]
+/-- **Abgleich mit `Bestellung99.folge130` (§ 130 sinngemäß über § 99c, für alle Eingaben):** `einstellungsfolge130` rechnet jede Folge wie `Bestellung99.folge130`, wenn dessen anderer Antrag der Antrag des Gläubigers mit Zustimmung des Verpflichteten ist; auch beim Superädifikat, ohne nach § 110 Aufgeforderte und ohne Restbetrag. -/
+theorem folge130_wie_99 (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : Nat) (f : Einstellungsfolge130) :
+    einstellungsfolge130 r g a z auf rest f = Bestellung99.folge130 r g (a && z) auf rest f.nach99c := by
   cases f with
   | verstaendigung e => cases e <;> cases r <;> rfl
   | befugnisDesVerpflichteten => cases r <;> rfl
-  | loeschungDerAnmerkung => simp [einstellungsfolge130, Einstellungsfolge130.nach99c, Bestellung99.folge130, hl]
+  | loeschungDerAnmerkung => rfl
   | anweisung x => cases x <;> rfl
-  | herausgabeDesRestbetrags => cases a <;> cases z <;> simp [einstellungsfolge130, Einstellungsfolge130.nach99c, Bestellung99.folge130, hr']
+  | herausgabeDesRestbetrags => rfl
 
-/-- **Abweichungen von `Bestellung99.folge130` (Befund):** Beim Superädifikat gibt es keine bücherliche Anmerkung: § 130 im Original ‚nicht geregelt‘, `Bestellung99.folge130` `besteht`. Ohne Restbetrag ist nichts herauszugeben, ohne nach § 110 Aufgeforderte ist niemand zu verständigen: jeweils ‚nicht geregelt‘, dort `besteht`. -/
-theorem folge130_abweichungen :
-    einstellungsfolge130 true .superaedifikat false false true 100 .loeschungDerAnmerkung = .nichtGeregelt ∧
-    Bestellung99.folge130 true .superaedifikat false .loeschungDerAnmerkung = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false false true 0 .herausgabeDesRestbetrags = .nichtGeregelt ∧
-    Bestellung99.folge130 true .liegenschaft false .herausgabeDesRestbetrags = .besteht ∧
-    einstellungsfolge130 true .liegenschaft false false false 100 (.anweisung .verstaendigungAufgeforderter) = .nichtGeregelt ∧
-    Bestellung99.folge130 true .liegenschaft false .anweisungDesVerwalters = .besteht := by decide
-
-/-- **Satz (§ 99c Satz 3 mit § 130, für alle gemeinsamen Eingaben):** Bei bestehender Aufschiebung nach § 45a rechnet `Bestellung99.folge99c` jede Folge des § 130 außer der Löschung wie das Original; die Löschung verdrängt § 99c Satz 2 (`ausgeschlossen`). -/
-theorem folge130_und_99c (r : Bool) (g : Gegenstand97) (hg : buecherlich97 g = true) (a z : Bool) (rest : Nat) (hr : 0 < rest)
+/-- **Satz (§ 99c Satz 3 mit § 130, für alle Eingaben):** Bei bestehender Aufschiebung nach § 45a rechnet `Bestellung99.folge99c` jede Folge des § 130 außer der Löschung wie das Original; die Löschung verdrängt § 99c Satz 2 (`ausgeschlossen`). -/
+theorem folge130_und_99c (r : Bool) (g : Gegenstand97) (a z auf : Bool) (rest : Nat)
     (f : Einstellungsfolge130) (hf : f ≠ .loeschungDerAnmerkung) :
-    Bestellung99.folge99c .besteht r g (a && z) f.nach99c = einstellungsfolge130 r g a z true rest f ∧
-    Bestellung99.folge99c .besteht r g (a && z) Folge99c.loeschungDerAnmerkung = .ausgeschlossen := by
+    Bestellung99.folge99c .besteht r g (a && z) auf rest f.nach99c = einstellungsfolge130 r g a z auf rest f ∧
+    Bestellung99.folge99c .besteht r g (a && z) auf rest Folge99c.loeschungDerAnmerkung = .ausgeschlossen := by
   refine ⟨?_, rfl⟩
-  rw [folge130_wie_99 r g hg a z rest hr f]
+  rw [folge130_wie_99 r g a z auf rest f]
   cases f with
   | verstaendigung e => cases e <;> rfl
   | befugnisDesVerpflichteten => rfl
