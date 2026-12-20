@@ -8,9 +8,14 @@ Ergänzt `AustrianLawLean.KtnSHG.Lebensunterhalt`. Dort steht der Pro-Kopf-Vergl
 Grundmoduls wird geändert.
 
 Fassung: wie im Grundmodul, K-SHG 2021 (Gesetzesnummer 20000380), § 12 (`LKT40019897`, Fassung ab 1. Jänner 2025). Der Wortlaut der
-Z 1 bis 4 steht im Kopf des Grundmoduls. Die Rechenwege der Prozentstufen sind dort Lesarten (Z 2 lit a und b: je 70 v. H. für die
-ersten zwei, 45 v. H. ab der dritten volljährigen Person; Z 4: die Zuschläge der Stufen lit a bis d werden für die Kinder in der
-Reihenfolge ihrer Zählung zusammengerechnet).
+Z 1 bis 4 steht im Kopf des Grundmoduls. Drei Rechenwege sind Lesarten des Wortlauts: **Z 2 lit a und b** (je 70 v. H. für die ersten zwei,
+45 v. H. ab der dritten volljährigen Person; im Grundmodul als Lesart gekennzeichnet), **Z 3** (21 v. H. je minderjähriger Person; der Text sagt bei
+Z 3 nicht ‚pro‘ wie bei Z 2 lit a) und **Z 4** (die Zuschläge der Stufen lit a bis d werden für die Kinder in der Reihenfolge ihrer
+Zählung zusammengerechnet, also 12, 21, 27, 30 …; nur für alleinerziehende Personen, nie für Paare). Die Gegenlesart von Z 3 und Z 4 zeigt
+`gegenlesart_zuschlag_nur_letzte_stufe`. Dass der Anteil ‚je Person‘ der Prozentsatz geteilt durch die Zahl der volljährigen
+leistungsberechtigten Personen ist, folgt aus § 12 Abs 4 Satz 1 (gleichmäßige Aufteilung der Summe nach Abs 2 Z 2; hier nur auf die Zahl der
+Erwachsenen bezogen, ohne die Frage, wer ‚leistungsberechtigt‘ ist). Die Deckelung nach § 13 Abs 1 (175 v. H. des Richtsatzes je
+Haushaltsgemeinschaft für die volljährigen Personen) ist nicht modelliert; bei drei und mehr Erwachsenen (185 v. H. und mehr) greift sie.
 
 ## Rechtsprechung
 
@@ -19,21 +24,21 @@ Keine; das Grundmodul nennt die Abfrage vom 17. 12. 2026 (0 Treffer beim Vwgh un
 ## Befunde
 
 * **Je Person nie mehr (`pro_kopf_nicht_steigend`, `pro_kopf_ab_zwei_streng`):** Im Modell steigt der Anteil je volljähriger Person
-  (Prozentsatz geteilt durch Personenzahl) nie, wenn eine volljährige Person dazukommt: von einer auf zwei Personen bleibt er bei 70 v. H.
-  (gleich), ab zwei Personen sinkt er streng (zwei auf drei: 70 auf 61,7 v. H.). Gilt für die Prozentstufen der Z 2 nach der Lesart
-  des Grundmoduls, ohne minderjährige Personen und ohne Rundung. Die Ungleichung ist ganzzahlig über Kreuzmultiplikation ausgedrückt.
-* **Geschlossene Form (`haushalt_ab_zwei`):** Ab zwei volljährigen Personen sind es `45 · n + 50` v. H.
+  (Prozentsatz geteilt durch Personenzahl) nie, wenn eine volljährige Person dazukommt: von einer auf zwei volljährige Personen der Z 2 bleibt er bei 70 v. H.
+  (gleich; der Übergang von der alleinstehenden Person der Z 1 mit 100 v. H. zum Paar gehört nicht dazu), ab zwei Personen sinkt er streng (zwei auf drei: 70 auf 61,7 v. H.). Gilt für die Prozentstufen der Z 2 nach der Lesart
+  des Grundmoduls, ohne minderjährige Personen und ohne Rundung. Die Ungleichung ist ganzzahlig über Kreuzmultiplikation ausgedrückt. Ohne Deckelung nach § 13: ab drei Erwachsenen (185 v. H.) liegt die Summe über der Grenze von 175 v. H.
+* **Hilfssatz (ausgewiesen, nur Entfaltung der Definition; `haushalt_ab_zwei`):** Ab zwei volljährigen Personen sind es `45 · n + 50` v. H.
 * **Zuwachs je Kind bei Alleinerziehenden (`alleinerziehend_zuwachs`, `zuwachs_grenzen`):** Jedes weitere Kind erhöht den Prozentsatz um
   21 v. H. (Z 3) plus die Stufe der Z 4 (12, 9, 6, danach 3 v. H.), also um 33, 30, 27, danach 24 v. H.; der Zuwachs liegt immer zwischen
-  24 und 33 v. H. und sinkt nie, wenn ein Kind dazukommt (`zuwachs_nicht_steigend`).
+  24 und 33 v. H. und steigt nie, wenn ein Kind dazukommt (`zuwachs_nicht_steigend`; er sinkt von 33 auf 30, 27, 24 und bleibt dann gleich).
 * **Folge der Lesart, kein Wortlaut (`alleinerziehend_gegen_paar`):** Eine alleinerziehende Person mit `k` Kindern erhält höchstens so
   viel wie zwei volljährige Personen mit denselben `k` Kindern (140 + 21 · k v. H.) genau dann, wenn `k ≤ 7`; ab acht Kindern liegt der
   Prozentsatz der Alleinerziehenden darüber (Zuschlag 42 v. H. gegen den Unterschied von 40 v. H. zwischen 140 und 100). Das Gesetz vergleicht beide
-  Haushaltstypen nicht; der Satz zeigt nur, wo die Rechenwege der Z 1 bis 4 sich im Modell kreuzen. Nicht modelliert: Deckelung nach § 13.
+  Haushaltstypen nicht (die Zuschläge der Z 4 gibt es nur für Alleinerziehende, nicht für Paare); der Satz zeigt nur, wo die Rechenwege der Z 1 bis 4 sich im Modell kreuzen. Nicht modelliert: Deckelung nach § 13.
 * **Rundung (`summe_abgerundet`, `summe_zerlegung`):** Die Summe in Cent ist abgerundet und weicht um weniger als einen Cent vom exakten
   Wert ab. Setzt man die Summe aus Teilsummen zusammen (Erwachsene, Kinder), ist das Ergebnis höchstens um einen Cent kleiner als die Summe
-  der Gesamtrechnung. Das Gesetz sagt nichts zur Rundung; für Richtsätze in vollen Euro tritt der Unterschied nicht auf
-  (`summe_voller_euro`). Lesart: Rundung nach unten.
+  der Gesamtrechnung. Das Gesetz sagt nichts zur Rundung; für Richtsätze in vollen Euro geht die Rechnung ohne Rest auf
+  (`summe_voller_euro`), und Teilsummen ergeben dann genau die Gesamtsumme (`summe_zerlegung_voller_euro`). Lesart: Rundung nach unten.
 
 ## Nicht modelliert
 
@@ -49,8 +54,7 @@ namespace AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 open AustrianLawLean.KtnSHG.Lebensunterhalt
 
 /-- Geschlossene Form der Lesart von Z 2 lit a und b: Ab zwei volljährigen Personen sind es `45 · n + 50` v. H. (Entfaltung der Definition
-    `haushaltErwachsenPct`, hier ausgewiesen als Hilfssatz).
-    @key p12/abs2/z2 -/
+    `haushaltErwachsenPct`, hier ausgewiesen als Hilfssatz). -/
 theorem haushalt_ab_zwei (n : Nat) (h : 2 ≤ n) : haushaltErwachsenPct n = 45 * n + 50 := by
   match n, h with
   | 2, _ => decide
@@ -111,7 +115,7 @@ theorem zuwachs_grenzen (k : Nat) :
   | 0 | 1 | 2 => simp <;> omega
   | k + 3 => simp <;> omega
 
-/-- Der Zuwachs je Kind sinkt nie, wenn ein Kind dazukommt (Stufen 33, 30, 27, dann 24). -/
+/-- Der Zuwachs je Kind steigt nie, wenn ein Kind dazukommt (Stufen 33, 30, 27, dann 24: er sinkt, bis er bei 24 gleich bleibt). -/
 theorem zuwachs_nicht_steigend (k : Nat) :
     alleinerziehendPct (k + 2) - alleinerziehendPct (k + 1) ≤ alleinerziehendPct (k + 1) - alleinerziehendPct k := by
   rw [alleinerziehend_zuwachs (k + 1), alleinerziehend_zuwachs k]
@@ -136,6 +140,12 @@ example : alleinerziehendPct 7 = 286 ∧ haushaltErwachsenPct 2 + minderjaehrigP
     alleinerziehendPct 8 = 310 ∧ haushaltErwachsenPct 2 + minderjaehrigPct 8 = 308 := by
   decide
 
+/-- **Gegenlesart zu Z 3 und Z 4** (Beispiel, kein Wortlaut): Zählte man als Zuschlag der Z 4 nur die Stufe der letzten Person (12, 9, 6, 3
+    statt 12, 21, 27, 30), wären es bei drei Kindern 6 statt 27 v. H.; dann läge die Alleinerziehende bei acht Kindern mit 100 + 168 + 3 = 271
+    v. H. unter dem Paar mit 308 v. H., die Kippstelle von `alleinerziehend_gegen_paar` hinge also an der kumulativen Lesart. -/
+example : 100 + minderjaehrigPct 8 + 3 < haushaltErwachsenPct 2 + minderjaehrigPct 8 ∧ alleinerziehendZuschlagPct 3 = 27 := by
+  decide
+
 /-- **Rundung:** Die Summe in Cent ist abgerundet: `100 · summe ≤ Richtsatz · Prozent < 100 · summe + 100`. -/
 theorem summe_abgerundet (r p : Nat) : summe r p * 100 ≤ r * p ∧ r * p < summe r p * 100 + 100 := by
   unfold summe; omega
@@ -157,6 +167,11 @@ theorem summe_voller_euro (r p : Nat) (h : r % 100 = 0) : summe r p = r / 100 * 
   have : r = 100 * (r / 100) := by omega
   rw [this, Nat.mul_assoc, Nat.mul_div_cancel_left _ (by decide : 0 < 100)]
   simp [Nat.mul_div_cancel_left _ (by decide : 0 < 100)]
+
+/-- Bei Richtsatz in vollen Euro ist die Zerlegung exakt: Teilsummen ergeben genau die Gesamtsumme. -/
+theorem summe_zerlegung_voller_euro (r a b : Nat) (h : r % 100 = 0) :
+    summe r a + summe r b = summe r (a + b) := by
+  rw [summe_voller_euro r a h, summe_voller_euro r b h, summe_voller_euro r (a + b) h, Nat.mul_add]
 
 /-- Beispiel zu `summe_voller_euro`: 1 000 Euro Richtsatz (100 000 Cent) und 185 v. H. sind 185 000 Cent. -/
 example : summe 100000 185 = 1000 * 185 := by decide

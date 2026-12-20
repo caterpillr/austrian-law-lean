@@ -13,7 +13,7 @@ open AustrianLawLean.KtnSHG.Lebensunterhalt AustrianLawLean.KtnSHG.Lebensunterha
 
 /-- **Frage:** Wir sind drei Erwachsene in einem Haushalt. Bekommt jeder von uns weniger als ein Paar je Person?
     **Antwort:** Ja, im Modell (Lesart: 70 v. H. für die ersten zwei, 45 v. H. ab der dritten Person; ohne Kinder, ohne Rundung): je Person
-    gut 61 statt 70 v. H. des Richtsatzes. Allgemein gilt das bei jeder weiteren Person ab der zweiten (`pro_kopf_ab_zwei_streng`). -/
+    gut 61 statt 70 v. H. des Richtsatzes. Allgemein gilt das bei jeder weiteren Person ab der zweiten (`pro_kopf_ab_zwei_streng`). Annahme: ohne Deckelung nach § 13 Abs 1; bei drei Erwachsenen (185 v. H.) liegt die Summe über der Grenze von 175 v. H., der Betrag nach § 12 allein wird also nicht ausbezahlt. Der Anteil je Person folgt aus § 12 Abs 4. -/
 theorem frage_drei_erwachsene_je_person :
     haushaltErwachsenPct 3 * 2 < haushaltErwachsenPct 2 * 3 :=
   pro_kopf_ab_zwei_streng 2 (by decide)
@@ -26,9 +26,9 @@ theorem frage_alleinerziehend_acht_kinder :
     alleinerziehendPct 7 < haushaltErwachsenPct 2 + minderjaehrigPct 7 := by
   decide
 
-/-- **Frage:** Der Richtsatz beträgt 1 000 Euro. Rundet die Summe für drei Erwachsene auf oder ab?
-    **Antwort:** Das Gesetz regelt keine Rundung (Lesart: nach unten). Bei einem Richtsatz in vollen Euro geht die Rechnung ohne Rest auf:
-    1 850 Euro (`summe_voller_euro`). -/
+/-- **Frage:** Der Richtsatz beträgt 1 000 Euro. Geht die Rechnung nach § 12 Abs 2 für drei Erwachsene ohne Rest auf?
+    **Antwort:** Ja, bei einem Richtsatz in vollen Euro: 1 850 Euro (`summe_voller_euro`); das Gesetz regelt keine Rundung (Lesart: nach unten),
+    sie spielt hier nicht. Annahme: ohne Deckelung nach § 13 Abs 1 (175 v. H.), die bei drei Erwachsenen greift. -/
 theorem frage_rundung_voller_euro : summe 100000 (haushaltErwachsenPct 3) = 185000 :=
   by decide
 
