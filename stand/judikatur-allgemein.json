@@ -1401,22 +1401,6 @@
     },
     {
       "gesichtet": [],
-      "norm": "MTD-G 2024 §3",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/MTDG/Berechtigung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
-      "norm": "MTD-G 2024 §57",
-      "gericht": "Vwgh",
-      "dateien": [
-        "AustrianLawLean/MTDG/Berechtigung.lean"
-      ]
-    },
-    {
-      "gesichtet": [],
       "norm": "PsychotherapieG 2024 §8",
       "gericht": "Vwgh",
       "dateien": [

@@ -26,9 +26,12 @@ in das Modell ein.
 
 Abgefragt am 13. Dezember 2026: `ris.py judikatur "MTDG §3"` bei Vwgh (3 Treffer) und bei Justiz
 (0 Treffer). Die drei Vwgh-Treffer betreffen die Vorgängerfassung MTDG 1992 (Ra 2023/11/0117 zu § 3
-Abs 7 MTDG 1992; 2009/10/0223; 2003/11/0249 zu § 3 Abs 1 Z 3 und Abs 3 MTDG 1992). Sie sind nicht
-zur Fassung 2024 ausgewertet und werden hier nicht als Beleg verwendet. Der Wortlaut trägt die
-Modellierung allein.
+Abs 7 MTDG 1992; 2009/10/0223; 2003/11/0249 zu § 3 Abs 1 Z 3 und Abs 3 MTDG 1992). Am 20. Dezember 2026 gelesen (Rechtssätze):
+Sie betreffen die Anerkennung ausländischer Qualifikationen in der COVID-19-Regelung, die Begründung von Bescheiden über
+Fachhochschul-Studiengänge und die Berufsausübung als Heilpraktiker, nicht die Berufsbezeichnung, und werden hier nicht als Beleg
+verwendet. Zum MTD-Gesetz 2024 am 20. Dezember 2026: `ris.py judikatur "MTDG 2024 §3"` und `"MTDG 2024 §57"` bei Vwgh und bei
+Justiz, jeweils 0 Treffer; die Volltextsuche `--suchworte "MTD-Gesetz 2024"` fand bei Vwgh nur einen Rechtssatz zur Umsatzsteuer.
+Der Wortlaut trägt die Modellierung allein.
 
 ## Befunde
 

@@ -30,5 +30,23 @@
         "AustrianLawLean/MTDG/Berechtigung.lean"
       ]
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "MTDG 2024 §3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "MTDG 2024 §57",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/MTDG/Berechtigung.lean"
+      ]
+    }
   ]
 }

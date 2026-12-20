@@ -23,8 +23,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die B
 
 ## Rechtsprechung
 
-Abgefragt am 13. Dezember 2026: `ris.py judikatur "HebG §1"` bei Vwgh und bei Justiz, jeweils
-0 Treffer. Keine Entscheidung, die über den Wortlaut von § 1 Abs 1 HebG hinausginge, ist damit
+Abgefragt am 20. Dezember 2026 mit der Normbezeichnung des RIS (`HebG 1994`, wie bei den Treffern zu § 10):
+`ris.py judikatur "HebG 1994 §1"` und `"HebG 1994 §54a"` bei Vwgh und bei Justiz, jeweils 0 Treffer; die Volltextsuche
+`--suchworte "Hebammengesetz Berufsbezeichnung"` bei Vwgh ebenfalls 0 Treffer (am 13. Dezember 2026 schon `"HebG §1"`, 0 Treffer). Keine Entscheidung, die über den Wortlaut von § 1 Abs 1 HebG hinausginge, ist damit
 belegt. Der Wortlaut trägt die Modellierung allein.
 
 ## Befunde
